@@ -1,0 +1,1681 @@
+篇 DAO-CANON-COMMUNICATION 「达通典·局生、局依、修证、系钥串流与适同创生」 「DaoCanonCommunication」。
+
+// 纯「理」壁（wall_bits == 0），零立据公设，零 sorry，双语同核（dual_edition_verified == true）。
+// 全部新声明之英文标识皆以 `canon_c_` 为唯一前缀，免与语料库它篇相撞。
+// 对应 Lean 原典：formal/Dao/Core/Communication/ 下七篇：
+//   - LocalRegeneration.lean   （第一章：局生复原与读出判准）
+//   - LocalDependence.lean     （第二章：局依不变与单点变判）
+//   - RepairEvidence.lean      （第三章：修证之分与被动之盲）
+//   - SerialStream.lean        （第四章：系钥串流与收缩同步）
+//   - ProbeCycle.lean          （第五章：探环、适同步与算子创生）
+//   - OperatorGenesis.lean     （第五章：探环、适同步与算子创生）
+//   - AdaptiveSerialSync.lean  （第五章：探环、适同步与算子创生）
+
+// 通用逻辑记号与定读（零领域硬编码，纯「理」壁）
+记法 中缀 〔a〕 = 〔b〕 := (@ 同 省阶(〔a〕)) 省型(〔a〕) 〔a〕 〔b〕。
+记法 前缀 ¬ 〔P〕 := 非 〔P〕。
+记法 中缀 〔P〕 ∧ 〔Q〕 := 合 〔P〕 〔Q〕。
+记法 中缀 〔P〕 ∨ 〔Q〕 := 分命 〔P〕 〔Q〕。
+记法 中缀 〔P〕 ↔ 〔Q〕 := 合 (〔P〕 → 〔Q〕) (〔Q〕 → 〔P〕)。
+定读 = 先于 ∧。
+定读 ∧ 先于 ∨。
+定读 ∨ 先于 ↔。
+定读 ∧ 右结合。
+定读 ∨ 右结合。
+定读 ↔ 不结合。
+定读 = 不结合。
+
+// ============================================================
+// 基础器物：泛用串（List）、成员（Mem）、串接（Append）与左折（Foldl）
+// ============================================================
+
+立型 串|canon_c_list 归 串归|canon_c_list_rec 设阶 u (α : Type u) : Type u
+  | 构 空串|canon_c_nil : (@ 串 u) α
+  | 构 接串|canon_c_cons (hd : α) (tl : (@ 串 u) α) : (@ 串 u) α。
+
+定义 属串|canon_c_mem 设阶 u (α : Type u) (xs : (@ 串 u) α) (target : α) : 理境 :=
+  析 xs 归 (λ (_ : (@ 串 u) α) => 理境) {
+    | 空串 () => 空
+    | 接串 (hd _tl ih) => (target = hd) ∨ ih
+  }。
+
+定义 串接|canon_c_append 设阶 u (α : Type u) (xs : (@ 串 u) α) (ys : (@ 串 u) α) : (@ 串 u) α :=
+  析 xs 归 (λ (_ : (@ 串 u) α) => (@ 串 u) α) {
+    | 空串 () => ys
+    | 接串 (hd _tl ih) => (@ 接串 u) α hd ih
+  }。
+
+定义 串折核|canon_c_foldl_aux 设阶 u v
+  (S : Type u) (W : Type v) (step : S → W → S) (ws : (@ 串 v) W) : S → S :=
+  析 ws 归 (λ (_ : (@ 串 v) W) => S → S) {
+    | 空串 () => λ (st : S) => st
+    | 接串 (w _rest ih) => λ (st : S) => ih (step st w)
+  }。
+
+定义 串折|canon_c_foldl 设阶 u v
+  (S : Type u) (W : Type v) (step : S → W → S) (st : S) (ws : (@ 串 v) W) : S :=
+  (@ 串折核 u v) S W step ws st。
+
+定义 串长|canon_c_length 设阶 u (α : Type u) (xs : (@ 串 u) α) : 数 :=
+  析 xs 归 (λ (_ : (@ 串 u) α) => 数) {
+    | 空串 () => 数零
+    | 接串 (_hd _tl ih) => 数继 ih
+  }。
+
+// 通用辅助：纤维分裂与依读判别（对应 Dao.Core.Kernel.Observation）
+定义 纤裂|canon_c_fiber_split 设阶 u v
+  (X : Type u) (Q : Type v) (obs : X → Q) (pred : X → 理境) : 理境 :=
+  ∃ (x1 : X) (x2 : X), (obs x1 = obs x2) ∧ (pred x1 ∧ (¬ (pred x2)))。
+
+// 通用辅助：布尔「或」「计数」「至少二」及四元观测
+定义 布尔非空|canon_c_bool_to_nat (b : 然否) : 数 :=
+  析 b 归 (λ (_ : 然否) => 数) {
+    | 真然 () => 1
+    | 假然 () => 0
+  }。
+
+定义 火跃|canon_c_fire (b1 : 然否) (b2 : 然否) (b3 : 然否) (b4 : 然否) : 然否 :=
+  数逾然 2
+    (数加 (布尔非空 b1)
+      (数加 (布尔非空 b2)
+        (数加 (布尔非空 b3) (布尔非空 b4))))。
+
+// 四元中心窗读数 (s(-1), s(0), s(1), s(2))
+定义 四窗|canon_c_quad : Type 0 :=
+  (@ 积 0 0) 然否 ((@ 积 0 0) 然否 ((@ 积 0 0) 然否 然否))。
+
+定义 造四窗|canon_c_mk_quad (v1 : 然否) (v2 : 然否) (v3 : 然否) (v4 : 然否) : 四窗 :=
+  (@ 积立 0 0) 然否 ((@ 积 0 0) 然否 ((@ 积 0 0) 然否 然否))
+    v1 ((@ 积立 0 0) 然否 ((@ 积 0 0) 然否 然否)
+      v2 ((@ 积立 0 0) 然否 然否 v3 v4))。
+
+定义 窗次|canon_c_quad_c0 (q : 四窗) : 然否 :=
+  (@ 积首 0 0) 然否 ((@ 积 0 0) 然否 然否)
+    ((@ 积次 0 0) 然否 ((@ 积 0 0) 然否 ((@ 积 0 0) 然否 然否)) q)。
+
+// ============================================================
+// 第一章：局生复原与读出判准（LocalRegeneration）
+// ============================================================
+// 问：若两个局域演化之种，其未经扰动之中心读数于一切时刻皆全同，
+//     只看中心记录者能辨其「删二后能否复原」乎？
+// 答：不能。旁翼支持位虽匿于窗外，删右二后却定生死。
+
+// 抽象迭代演化（对应 LocalRegeneration.evolve）
+定义 迭演|canon_c_evolve 设阶 u (S : Type u) (step : S → S) (st : S) (n : 数) : S :=
+  析 n 归 (λ (_ : 数) => S) {
+    | 数零 () => st
+    | 数继 (_k ih) => step ih
+  }。
+
+// 律 1（对应 Dao.Core.Communication.LocalRegeneration.repairedForever）：
+// 确定性动力学下，若删扰轨与原轨于第 2 拍全同，则此后一切时刻永同。
+// 其故在于一步决定论将当前全态之同单向传向下一拍。
+律曰 局复永同律|canon_c_repaired_forever 设阶 u
+  (S : Type u) (step : S → S) (same : S → S → 理境)
+  (hStepSame : ∀ (st1 : S) (st2 : S), same st1 st2 → same (step st1) (step st2))
+  (orig2 : S) (cut2 : S)
+  (hAgree2 : same cut2 orig2)
+  (n : 数) :
+  same ((@ 迭演 u) S step cut2 n) ((@ 迭演 u) S step orig2 n)
+  证 :=
+    (@ 数归 0)
+      (λ (k : 数) =>
+        same ((@ 迭演 u) S step cut2 k) ((@ 迭演 u) S step orig2 k))
+      hAgree2
+      (λ (k : 数)
+         (ih : same ((@ 迭演 u) S step cut2 k) ((@ 迭演 u) S step orig2 k)) =>
+        hStepSame ((@ 迭演 u) S step cut2 k) ((@ 迭演 u) S step orig2 k) ih)
+      n。
+
+// 两隙种子：六隙（旁翼距近，第 1 拍 {-2, 3} 亮）与七隙（旁翼距远，第 1 拍 {-2, 3} 灭）
+立型 隙型|canon_c_gap 归 隙型归|canon_c_gap_rec : Type 0
+  | 构 六隙|canon_c_gap_six : 隙型
+  | 构 七隙|canon_c_gap_seven : 隙型。
+
+定义 隙相|canon_c_phase (t : 数) : 然否 :=
+  析 t 归 (λ (_ : 数) => 然否) {
+    | 数零 () => 假然
+    | 数继 (_k ih) => 然反 ih
+  }。
+
+// 八邻窗 (-3,-2,-1,0,1,2,3,4)，足以依原规则火跃精确算出中心四位 (-1,0,1,2) 之次拍
+定义 邻态|canon_c_win8 : Type 0 :=
+  (@ 积 0 0) 然否 ((@ 积 0 0) 然否 ((@ 积 0 0) 然否 ((@ 积 0 0) 然否
+    ((@ 积 0 0) 然否 ((@ 积 0 0) 然否 ((@ 积 0 0) 然否 然否))))))。
+
+// 直接按原规则 step(i) = fire(s(i-2), s(i-1), s(i+1), s(i+2)) 计算中心四位 (-1, 0, 1, 2)
+定义 演中窗|canon_c_step_central
+  (m3 : 然否) (m2 : 然否) (m1 : 然否) (z0 : 然否)
+  (p1 : 然否) (p2 : 然否) (p3 : 然否) (p4 : 然否) : 四窗 :=
+  造四窗
+    (火跃 m3 m2 z0 p1)
+    (火跃 m2 m1 p1 p2)
+    (火跃 m1 z0 p2 p3)
+    (火跃 z0 p1 p3 p4)。
+
+// 第 1 拍两隙之真实中心八邻值（对照 LocalRegeneration.orbit g false）：
+//   六隙：[-6,-5,-2,-1,2,3,6,7] -> (-3:F, -2:T, -1:T, 0:F, 1:F, 2:T, 3:T, 4:F)
+//   七隙：[-7,-6,-1,2,7,8]      -> (-3:F, -2:F, -1:T, 0:F, 1:F, 2:T, 3:F, 4:F)
+定义 第拍右支|canon_c_run1_site3 (g : 隙型) : 然否 :=
+  析 g 归 (λ (_ : 隙型) => 然否) {
+    | 六隙 () => 真然
+    | 七隙 () => 假然
+  }。
+
+// 未删扰时，两隙第 2 拍经火跃算出之中心窗皆为 (F, T, T, F)
+定义 静拍中窗|canon_c_undisturbed_tick2 (g : 隙型) : 四窗 :=
+  析 g 归 (λ (_ : 隙型) => 四窗) {
+    | 六隙 () => 演中窗 假然 真然 真然 假然 假然 真然 真然 假然
+    | 七隙 () => 演中窗 假然 假然 真然 假然 假然 真然 假然 假然
+  }。
+
+// 删去第 1 拍右端位 `2` 后，经同一火跃规则算出之第 2 拍中心窗
+定义 删二拍中窗|canon_c_after_cut2_tick2 (g : 隙型) : 四窗 :=
+  析 g 归 (λ (_ : 隙型) => 四窗) {
+    | 六隙 () => 演中窗 假然 真然 真然 假然 假然 假然 真然 假然
+    | 七隙 () => 演中窗 假然 假然 真然 假然 假然 假然 假然 假然
+  }。
+
+// 全时未扰中心记录（第 0 拍 (F,T,T,F)，此后依相交替 (T,F,F,T) 与 (F,T,T,F)）
+定义 中心全录|canon_c_central_run (g : 隙型) (t : 数) : 四窗 :=
+  析 t 归 (λ (_ : 数) => 四窗) {
+    | 数零 () => 造四窗 假然 真然 真然 假然
+    | 数继 (k _ih) =>
+      析 (隙相 k) 归 (λ (_ : 然否) => 四窗) {
+        | 假然 () => 造四窗 真然 假然 假然 真然
+        | 真然 () => 静拍中窗 g
+      }
+  }。
+
+// 删二后第 2 拍中心窗是否与未扰第 2 拍中心窗相合
+定义 删二可复|canon_c_repairs (g : 隙型) : 理境 :=
+  删二拍中窗 g = 静拍中窗 g。
+
+// 律 2【反例见证甲】（对应 LocalRegeneration.sameCentral + centralSplit + repairIffSupport）：
+// 同一火跃局部规则下，六隙与七隙之全时未扰中心记录完全重合；
+// 删右二后，六隙仍复原为 (F,T,T,F)，七隙坍灭为 (F,F,F,F)；
+// 故任何仅依全时未扰中心记录之摘要必生纤维分裂，唯右支支持位 (site 3) 精准判修。
+律曰 中读恒同与删二分裂|canon_c_central_split_witness 设阶 u
+  (Q : Type u) (summ : 隙型 → Q)
+  (hOnlyCentral : ∀ (g1 : 隙型) (g2 : 隙型),
+    (∀ (t : 数), 中心全录 g1 t = 中心全录 g2 t) → summ g1 = summ g2) :
+  (∀ (t : 数), 中心全录 六隙 t = 中心全录 七隙 t) ∧
+  ((@ 纤裂 0 u) 隙型 Q summ 删二可复) ∧
+  (∀ (g : 隙型), 删二可复 g ↔ 第拍右支 g = 真然)
+  证 :=
+    置 hSameCentral : ∀ (t : 数), 中心全录 六隙 t = 中心全录 七隙 t 为
+      λ (t : 数) =>
+        析 t 归 (λ (r : 数) => 中心全录 六隙 r = 中心全录 七隙 r) {
+          | 数零 () => 同反(造四窗 假然 真然 真然 假然)
+          | 数继 (k _ih) =>
+            析 (隙相 k) 归 (λ (ph : 然否) =>
+              析 ph 归 (λ (_ : 然否) => 四窗) {
+                | 假然 () => 造四窗 真然 假然 假然 真然
+                | 真然 () => 静拍中窗 六隙
+              } =
+              析 ph 归 (λ (_ : 然否) => 四窗) {
+                | 假然 () => 造四窗 真然 假然 假然 真然
+                | 真然 () => 静拍中窗 七隙
+              }) {
+              | 假然 () => 同反(造四窗 真然 假然 假然 真然)
+              | 真然 () => 同反(造四窗 假然 真然 真然 假然)
+            }
+        };
+    置 hRepSix : 删二可复 六隙 为 同反(造四窗 假然 真然 真然 假然);
+    置 hNoRepSeven : ¬ (删二可复 七隙) 为
+      λ (hEq : 删二拍中窗 七隙 = 静拍中窗 七隙) =>
+        真异假 (同对(同映(窗次, hEq)));
+    合立
+      (∀ (t : 数), 中心全录 六隙 t = 中心全录 七隙 t)
+      (((@ 纤裂 0 u) 隙型 Q summ 删二可复) ∧
+       (∀ (g : 隙型), 删二可复 g ↔ 第拍右支 g = 真然))
+      hSameCentral
+      (合立
+        ((@ 纤裂 0 u) 隙型 Q summ 删二可复)
+        (∀ (g : 隙型), 删二可复 g ↔ 第拍右支 g = 真然)
+        ((@ 有立 1) 隙型
+          (λ (g1 : 隙型) => ∃ (g2 : 隙型),
+            (summ g1 = summ g2) ∧ (删二可复 g1 ∧ (¬ (删二可复 g2))))
+          六隙
+          ((@ 有立 1) 隙型
+            (λ (g2 : 隙型) =>
+              (summ 六隙 = summ g2) ∧ (删二可复 六隙 ∧ (¬ (删二可复 g2))))
+            七隙
+            (合立
+              (summ 六隙 = summ 七隙)
+              (删二可复 六隙 ∧ (¬ (删二可复 七隙)))
+              (hOnlyCentral 六隙 七隙 hSameCentral)
+              (合立 (删二可复 六隙) (¬ (删二可复 七隙)) hRepSix hNoRepSeven))))
+        (λ (g : 隙型) =>
+          析 g 归 (λ (gv : 隙型) => 删二可复 gv ↔ 第拍右支 gv = 真然) {
+            | 六隙 () =>
+              合立 (删二可复 六隙 → 第拍右支 六隙 = 真然)
+                (第拍右支 六隙 = 真然 → 删二可复 六隙)
+                (λ (_h : 删二可复 六隙) => 同反(真然))
+                (λ (_h : 真然 = 真然) => hRepSix)
+            | 七隙 () =>
+              合立 (删二可复 七隙 → 第拍右支 七隙 = 真然)
+                (第拍右支 七隙 = 真然 → 删二可复 七隙)
+                (λ (hr : 删二可复 七隙) => 空消命 (假然 = 真然) (hNoRepSeven hr))
+                (λ (hf : 假然 = 真然) => 空消命 (删二可复 七隙) (真异假 (同对(hf))))
+          }))。
+
+// 律 3（对应 LocalRegeneration.repairReadableIff）：
+// 在二种删二族上，某摘要能精确读出「可修否」，当且仅当该摘要把六隙与七隙分开。
+律曰 修判充要律|canon_c_repair_readable_iff 设阶 u
+  (Q : Type u) (summ : 隙型 → Q) :
+  (∃ (dec : Q → 理境), ∀ (g : 隙型), 删二可复 g ↔ dec (summ g)) ↔
+    (¬ (summ 六隙 = summ 七隙))
+  证 :=
+    置 hRepSix : 删二可复 六隙 为 同反(造四窗 假然 真然 真然 假然);
+    置 hNoRepSeven : ¬ (删二可复 七隙) 为
+      λ (hEq : 删二拍中窗 七隙 = 静拍中窗 七隙) =>
+        真异假 (同对(同映(窗次, hEq)));
+    合立
+      ((∃ (dec : Q → 理境), ∀ (g : 隙型), 删二可复 g ↔ dec (summ g)) →
+        ¬ (summ 六隙 = summ 七隙))
+      ((¬ (summ 六隙 = summ 七隙)) →
+        ∃ (dec : Q → 理境), ∀ (g : 隙型), 删二可复 g ↔ dec (summ g))
+      (λ (hDec : ∃ (dec : Q → 理境), ∀ (g : 隙型), 删二可复 g ↔ dec (summ g))
+         (hEq : summ 六隙 = summ 七隙) =>
+        拆 hDec 得 (dec, hAll);
+        hNoRepSeven
+          (合右 (删二可复 七隙 → dec (summ 七隙)) (dec (summ 七隙) → 删二可复 七隙)
+            (hAll 七隙)
+            (同延(dec, hEq,
+              合左 (删二可复 六隙 → dec (summ 六隙)) (dec (summ 六隙) → 删二可复 六隙)
+                (hAll 六隙) hRepSix))))
+      (λ (hNe : ¬ (summ 六隙 = summ 七隙)) =>
+        (@ 有立 (升 u)) (Q → 理境)
+          (λ (dec : Q → 理境) => ∀ (g : 隙型), 删二可复 g ↔ dec (summ g))
+          (λ (qv : Q) => qv = summ 六隙)
+          (λ (g : 隙型) =>
+            析 g 归 (λ (gv : 隙型) => 删二可复 gv ↔ summ gv = summ 六隙) {
+              | 六隙 () =>
+                合立 (删二可复 六隙 → summ 六隙 = summ 六隙)
+                  (summ 六隙 = summ 六隙 → 删二可复 六隙)
+                  (λ (_h : 删二可复 六隙) => 同反(summ 六隙))
+                  (λ (_h : summ 六隙 = summ 六隙) => hRepSix)
+              | 七隙 () =>
+                合立 (删二可复 七隙 → summ 七隙 = summ 六隙)
+                  (summ 七隙 = summ 六隙 → 删二可复 七隙)
+                  (λ (hr : 删二可复 七隙) => 空消命 (summ 七隙 = summ 六隙) (hNoRepSeven hr))
+                  (λ (hs : summ 七隙 = summ 六隙) => 空消命 (删二可复 七隙) (hNe (同对(hs))))
+            }))。
+
+// ============================================================
+// 第二章：局依不变与单点变判（LocalDependence）
+// ============================================================
+// 问：在可能无穷多的独立输入位上，何时逐位消息足够判定「全场是否复原」？
+// 答：每输出只依赖有限输入支持（局依），于是单点改值（不需一次性遍查无穷位）
+//     即可拼接任意有限支持；二值输入下，恰须在所有「单点致败」位上区分真假。
+
+定义 局依|canon_c_local 设阶 u v a b
+  (I : Type u) (J : Type v) (V : Type a) (W : Type b)
+  (field : (I → V) → J → W) : 理境 :=
+  ∀ (j : J), ∃ (sup : (@ 串 u) I),
+    ∀ (x : I → V) (y : I → V),
+      (∀ (i : I), (@ 属串 u) I sup i → x i = y i) → field x j = field y j。
+
+定义 全返|canon_c_returns 设阶 u v a b
+  (I : Type u) (J : Type v) (V : Type a) (W : Type b)
+  (field : (I → V) → J → W) (tgt : J → W) (x : I → V) : 理境 :=
+  ∀ (j : J), field x j = tgt j。
+
+定义 消息充分|canon_c_sufficient 设阶 u v a b d
+  (I : Type u) (J : Type v) (V : Type a) (W : Type b) (Q : I → Type d)
+  (msg : ∀ (i : I), V → Q i)
+  (field : (I → V) → J → W) (tgt : J → W) : 理境 :=
+  ∀ (x : I → V) (y : I → V),
+    (∀ (i : I), msg i (x i) = msg i (y i)) →
+    ((@ 全返 u v a b) I J V W field tgt x ↔ (@ 全返 u v a b) I J V W field tgt y)。
+
+定义 需辨|canon_c_needed 设阶 u v b
+  (I : Type u) (J : Type v) (W : Type b)
+  (field : (I → 然否) → J → W) (tgt : J → W) (i : I) : 理境 :=
+  ∃ (x : I → 然否) (y : I → 然否),
+    (∀ (k : I), ¬ (k = i) → x k = y k) ∧
+    ((@ 全返 u v 0 b) I J 然否 W field tgt x ∧
+     (∃ (j : J), ¬ (field y j = tgt j)))。
+
+// 内部辅助：属串与串接之双向引理（以定义而非律曰承载，保持主律精纯）
+定义 属串左|canon_c_mem_append_l 设阶 u
+  (α : Type u) (xs : (@ 串 u) α) (ys : (@ 串 u) α) (el : α) :
+  (@ 属串 u) α xs el → (@ 属串 u) α ((@ 串接 u) α xs ys) el :=
+  析 xs 归 (λ (l : (@ 串 u) α) =>
+    (@ 属串 u) α l el → (@ 属串 u) α ((@ 串接 u) α l ys) el) {
+    | 空串 () => λ (hm : 空) => 空消命 ((@ 属串 u) α ys el) hm
+    | 接串 (hd _tl ih) => λ (hm : (el = hd) ∨ (@ 属串 u) α _tl el) =>
+      析 hm 归 (λ (_ : (el = hd) ∨ (@ 属串 u) α _tl el) =>
+        (el = hd) ∨ (@ 属串 u) α ((@ 串接 u) α _tl ys) el) {
+        | 分命左 (heq) => 分命左 (el = hd) ((@ 属串 u) α ((@ 串接 u) α _tl ys) el) heq
+        | 分命右 (hrest) => 分命右 (el = hd) ((@ 属串 u) α ((@ 串接 u) α _tl ys) el) (ih hrest)
+      }
+  }。
+
+定义 属串右|canon_c_mem_append_r 设阶 u
+  (α : Type u) (xs : (@ 串 u) α) (ys : (@ 串 u) α) (el : α) :
+  (@ 属串 u) α ys el → (@ 属串 u) α ((@ 串接 u) α xs ys) el :=
+  析 xs 归 (λ (l : (@ 串 u) α) =>
+    (@ 属串 u) α ys el → (@ 属串 u) α ((@ 串接 u) α l ys) el) {
+    | 空串 () => λ (hm : (@ 属串 u) α ys el) => hm
+    | 接串 (hd _tl ih) => λ (hm : (@ 属串 u) α ys el) =>
+      分命右 (el = hd) ((@ 属串 u) α ((@ 串接 u) α _tl ys) el) (ih hm)
+  }。
+
+// 内部辅助：局依场在有限输出串上具联合有限输入支持（对应 LocalDependence.onList）
+定义 串支持|canon_c_on_list 设阶 u v a b
+  (I : Type u) (J : Type v) (V : Type a) (W : Type b)
+  (field : (I → V) → J → W)
+  (hLoc : (@ 局依 u v a b) I J V W field)
+  (js : (@ 串 v) J) :
+  ∃ (sup : (@ 串 u) I),
+    ∀ (x : I → V) (y : I → V),
+      (∀ (i : I), (@ 属串 u) I sup i → x i = y i) →
+      ∀ (j : J), (@ 属串 v) J js j → field x j = field y j :=
+  析 js 归 (λ (ls : (@ 串 v) J) =>
+    ∃ (sup : (@ 串 u) I),
+      ∀ (x : I → V) (y : I → V),
+        (∀ (i : I), (@ 属串 u) I sup i → x i = y i) →
+        ∀ (j : J), (@ 属串 v) J ls j → field x j = field y j) {
+    | 空串 () =>
+      (@ 有立 (升 u)) ((@ 串 u) I)
+        (λ (sup : (@ 串 u) I) =>
+          ∀ (x : I → V) (y : I → V),
+            (∀ (i : I), (@ 属串 u) I sup i → x i = y i) →
+            ∀ (j : J), 空 → field x j = field y j)
+        ((@ 空串 u) I)
+        (λ (_x : I → V) (_y : I → V)
+           (_he : ∀ (i : I), (@ 属串 u) I ((@ 空串 u) I) i → _x i = _y i)
+           (j : J) (hm : 空) =>
+          空消命 (field _x j = field _y j) hm)
+    | 接串 (jh jtl ih) =>
+      拆 (hLoc jh) 得 (lhead, hhead);
+      拆 ih 得 (ltail, htail);
+      (@ 有立 (升 u)) ((@ 串 u) I)
+        (λ (sup : (@ 串 u) I) =>
+          ∀ (x : I → V) (y : I → V),
+            (∀ (i : I), (@ 属串 u) I sup i → x i = y i) →
+            ∀ (j : J), (j = jh) ∨ (@ 属串 v) J jtl j → field x j = field y j)
+        ((@ 串接 u) I lhead ltail)
+        (λ (x : I → V) (y : I → V)
+           (he : ∀ (i : I), (@ 属串 u) I ((@ 串接 u) I lhead ltail) i → x i = y i)
+           (j : J) (hm : (j = jh) ∨ (@ 属串 v) J jtl j) =>
+          析 hm 归 (λ (_ : (j = jh) ∨ (@ 属串 v) J jtl j) => field x j = field y j) {
+            | 分命左 (hj) =>
+              同延(λ (jv : J) => field x jv = field y jv, 同对(hj),
+                hhead x y (λ (i : I) (hi : (@ 属串 u) I lhead i) =>
+                  he i ((@ 属串左 u) I lhead ltail i hi)))
+            | 分命右 (hrest) =>
+              htail x y (λ (i : I) (hi : (@ 属串 u) I ltail i) =>
+                he i ((@ 属串右 u) I lhead ltail i hi)) j hrest
+          })
+  }。
+
+// 律 4（对应 Dao.Core.Communication.LocalDependence.Local.comp）：
+// 局依算子之复合仍为局依；无需整场具统一有限支持。
+律曰 局依复合律|canon_c_local_comp 设阶 u v w a b c
+  (I : Type u) (J : Type v) (K : Type w)
+  (V : Type a) (W : Type b) (Y : Type c)
+  (F : (I → V) → J → W) (G : (J → W) → K → Y)
+  (hG : (@ 局依 v w b c) J K W Y G)
+  (hF : (@ 局依 u v a b) I J V W F) :
+  (@ 局依 u w a c) I K V Y (λ (x : I → V) => G (F x))
+  证 :=
+    λ (k : K) =>
+      拆 (hG k) 得 (js, huse);
+      拆 ((@ 串支持 u v a b) I J V W F hF js) 得 (sup, henough);
+      (@ 有立 (升 u)) ((@ 串 u) I)
+        (λ (l : (@ 串 u) I) =>
+          ∀ (x : I → V) (y : I → V),
+            (∀ (i : I), (@ 属串 u) I l i → x i = y i) →
+            G (F x) k = G (F y) k)
+        sup
+        (λ (x : I → V) (y : I → V)
+           (he : ∀ (i : I), (@ 属串 u) I sup i → x i = y i) =>
+          huse (F x) (F y) (henough x y he))。
+
+// 内部辅助：单点拼接引理（对应 oneChangeIff 证明中之 splice 归纳；以构造性 `可判` 替代排中律）
+定义 拼域|canon_c_splice 设阶 u v a b d
+  (I : Type u) (J : Type v) (V : Type a) (W : Type b) (Q : I → Type d)
+  (decI : ∀ (i1 : I) (i2 : I), 可判 (i1 = i2))
+  (msg : ∀ (i : I), V → Q i)
+  (field : (I → V) → J → W) (tgt : J → W)
+  (hOne : ∀ (i : I) (u1 : I → V) (u2 : I → V),
+    (∀ (k : I), ¬ (k = i) → u1 k = u2 k) →
+    msg i (u1 i) = msg i (u2 i) →
+    (@ 全返 u v a b) I J V W field tgt u1 →
+    (@ 全返 u v a b) I J V W field tgt u2)
+  (x : I → V) (y : I → V)
+  (hOk : (@ 全返 u v a b) I J V W field tgt x)
+  (hMsgEq : ∀ (i : I), msg i (x i) = msg i (y i))
+  (sup : (@ 串 u) I) :
+  ∃ (z : I → V),
+    (@ 全返 u v a b) I J V W field tgt z ∧
+    ((∀ (i : I), msg i (z i) = msg i (y i)) ∧
+     (∀ (i : I), (@ 属串 u) I sup i → z i = y i)) :=
+  析 sup 归 (λ (ls : (@ 串 u) I) =>
+    ∃ (z : I → V),
+      (@ 全返 u v a b) I J V W field tgt z ∧
+      ((∀ (i : I), msg i (z i) = msg i (y i)) ∧
+       (∀ (i : I), (@ 属串 u) I ls i → z i = y i))) {
+    | 空串 () =>
+      (@ 有立 (升 (大 u a))) (I → V)
+        (λ (z : I → V) =>
+          (@ 全返 u v a b) I J V W field tgt z ∧
+          ((∀ (i : I), msg i (z i) = msg i (y i)) ∧
+           (∀ (i : I), 空 → z i = y i)))
+        x
+        (合立 ((@ 全返 u v a b) I J V W field tgt x)
+          ((∀ (i : I), msg i (x i) = msg i (y i)) ∧ (∀ (i : I), 空 → x i = y i))
+          hOk
+          (合立 (∀ (i : I), msg i (x i) = msg i (y i)) (∀ (i : I), 空 → x i = y i)
+            hMsgEq
+            (λ (i : I) (hm : 空) => 空消命 (x i = y i) hm)))
+    | 接串 (ihd _itl ih) =>
+      拆 ih 得 (z, hGood, hEqM, hMatch);
+      置 tfn : I → V 为
+        λ (k : I) =>
+          析 (decI k ihd) 归 (λ (_ : 可判 (k = ihd)) => V) {
+            | 可判非 (_hn) => z k
+            | 可判是 (_he) => y k
+          };
+      置 hAtI : tfn ihd = y ihd 为
+        析 (decI ihd ihd) 归 (λ (dc : 可判 (ihd = ihd)) =>
+          析 dc 归 (λ (_ : 可判 (ihd = ihd)) => V) {
+            | 可判非 (_hn) => z ihd
+            | 可判是 (_he) => y ihd
+          } = y ihd) {
+          | 可判非 (hno) => 空消命 (z ihd = y ihd) (hno (同反(ihd)))
+          | 可判是 (_he) => 同反(y ihd)
+        };
+      置 hOff : ∀ (k : I), ¬ (k = ihd) → z k = tfn k 为
+        λ (k : I) (hkn : ¬ (k = ihd)) =>
+          析 (decI k ihd) 归 (λ (dc : 可判 (k = ihd)) =>
+            z k = 析 dc 归 (λ (_ : 可判 (k = ihd)) => V) {
+              | 可判非 (_hn) => z k
+              | 可判是 (_he) => y k
+            }) {
+            | 可判非 (_hn) => 同反(z k)
+            | 可判是 (heq) => 空消命 (z k = y k) (hkn heq)
+          };
+      置 hGoodT : (@ 全返 u v a b) I J V W field tgt tfn 为
+        hOne ihd z tfn hOff
+          (同传(hEqM ihd, 同映(msg ihd, 同对(hAtI)))) hGood;
+      置 hMsgT : ∀ (k : I), msg k (tfn k) = msg k (y k) 为
+        λ (k : I) =>
+          析 (decI k ihd) 归 (λ (dc : 可判 (k = ihd)) =>
+            msg k (析 dc 归 (λ (_ : 可判 (k = ihd)) => V) {
+              | 可判非 (_hn) => z k
+              | 可判是 (_he) => y k
+            }) = msg k (y k)) {
+            | 可判非 (_hn) => hEqM k
+            | 可判是 (_he) => 同反(msg k (y k))
+          };
+      置 hMatchT : ∀ (k : I), ((k = ihd) ∨ (@ 属串 u) I _itl k) → tfn k = y k 为
+        λ (k : I) (hm : (k = ihd) ∨ (@ 属串 u) I _itl k) =>
+          析 (decI k ihd) 归 (λ (dc : 可判 (k = ihd)) =>
+            析 dc 归 (λ (_ : 可判 (k = ihd)) => V) {
+              | 可判非 (_hn) => z k
+              | 可判是 (_he) => y k
+            } = y k) {
+            | 可判非 (hno) =>
+              析 hm 归 (λ (_ : (k = ihd) ∨ (@ 属串 u) I _itl k) => z k = y k) {
+                | 分命左 (heq) => 空消命 (z k = y k) (hno heq)
+                | 分命右 (hrest) => hMatch k hrest
+              }
+            | 可判是 (_he) => 同反(y k)
+          };
+      (@ 有立 (升 (大 u a))) (I → V)
+        (λ (z0 : I → V) =>
+          (@ 全返 u v a b) I J V W field tgt z0 ∧
+          ((∀ (i : I), msg i (z0 i) = msg i (y i)) ∧
+           (∀ (i : I), ((i = ihd) ∨ (@ 属串 u) I _itl i) → z0 i = y i)))
+        tfn
+        (合立 ((@ 全返 u v a b) I J V W field tgt tfn)
+          ((∀ (i : I), msg i (tfn i) = msg i (y i)) ∧
+           (∀ (i : I), ((i = ihd) ∨ (@ 属串 u) I _itl i) → tfn i = y i))
+          hGoodT
+          (合立 (∀ (i : I), msg i (tfn i) = msg i (y i))
+            (∀ (i : I), ((i = ihd) ∨ (@ 属串 u) I _itl i) → tfn i = y i)
+            hMsgT hMatchT))
+  }。
+
+// 律 5【旗舰 #1】（对应 Dao.Core.Communication.LocalDependence.oneChangeIff）：
+// 局依场上，逐位消息充分当且仅当在任意背景配置下「单点改写且同消息」皆保返。
+// 注意：无须排中律，仅需构造性可判等 `decI`。
+律曰 单点充分律|canon_c_one_change_iff 设阶 u v a b d
+  (I : Type u) (J : Type v) (V : Type a) (W : Type b) (Q : I → Type d)
+  (decI : ∀ (i1 : I) (i2 : I), 可判 (i1 = i2))
+  (msg : ∀ (i : I), V → Q i)
+  (field : (I → V) → J → W) (tgt : J → W)
+  (hLoc : (@ 局依 u v a b) I J V W field) :
+  (@ 消息充分 u v a b d) I J V W Q msg field tgt ↔
+    (∀ (i : I) (x : I → V) (y : I → V),
+      (∀ (k : I), ¬ (k = i) → x k = y k) →
+      msg i (x i) = msg i (y i) →
+      (@ 全返 u v a b) I J V W field tgt x →
+      (@ 全返 u v a b) I J V W field tgt y)
+  证 :=
+    合立
+      ((@ 消息充分 u v a b d) I J V W Q msg field tgt →
+        ∀ (i : I) (x : I → V) (y : I → V),
+          (∀ (k : I), ¬ (k = i) → x k = y k) →
+          msg i (x i) = msg i (y i) →
+          (@ 全返 u v a b) I J V W field tgt x →
+          (@ 全返 u v a b) I J V W field tgt y)
+      ((∀ (i : I) (x : I → V) (y : I → V),
+          (∀ (k : I), ¬ (k = i) → x k = y k) →
+          msg i (x i) = msg i (y i) →
+          (@ 全返 u v a b) I J V W field tgt x →
+          (@ 全返 u v a b) I J V W field tgt y) →
+        (@ 消息充分 u v a b d) I J V W Q msg field tgt)
+      (λ (hSuf : (@ 消息充分 u v a b d) I J V W Q msg field tgt)
+         (i : I) (x : I → V) (y : I → V)
+         (hOff : ∀ (k : I), ¬ (k = i) → x k = y k)
+         (hEqI : msg i (x i) = msg i (y i))
+         (hOkX : (@ 全返 u v a b) I J V W field tgt x) =>
+        置 hAllMsg : ∀ (k : I), msg k (x k) = msg k (y k) 为
+          λ (k : I) =>
+            析 (decI k i) 归 (λ (_ : 可判 (k = i)) => msg k (x k) = msg k (y k)) {
+              | 可判非 (hkn) =>
+                同映(msg k, hOff k hkn)
+              | 可判是 (hki) =>
+                同延(λ (iv : I) => msg iv (x iv) = msg iv (y iv), 同对(hki), hEqI)
+            };
+        合左 ((@ 全返 u v a b) I J V W field tgt x → (@ 全返 u v a b) I J V W field tgt y)
+          ((@ 全返 u v a b) I J V W field tgt y → (@ 全返 u v a b) I J V W field tgt x)
+          (hSuf x y hAllMsg) hOkX)
+      (λ (hOne : ∀ (i : I) (u1 : I → V) (u2 : I → V),
+          (∀ (k : I), ¬ (k = i) → u1 k = u2 k) →
+          msg i (u1 i) = msg i (u2 i) →
+          (@ 全返 u v a b) I J V W field tgt u1 →
+          (@ 全返 u v a b) I J V W field tgt u2)
+         (x : I → V) (y : I → V)
+         (hMsgEq : ∀ (i : I), msg i (x i) = msg i (y i)) =>
+        置 tr : ∀ (a1 : I → V) (a2 : I → V),
+          (∀ (i : I), msg i (a1 i) = msg i (a2 i)) →
+          (@ 全返 u v a b) I J V W field tgt a1 →
+          (@ 全返 u v a b) I J V W field tgt a2 为
+          λ (a1 : I → V) (a2 : I → V)
+             (hMe : ∀ (i : I), msg i (a1 i) = msg i (a2 i))
+             (hOk : (@ 全返 u v a b) I J V W field tgt a1)
+             (j : J) =>
+            拆 (hLoc j) 得 (sup, hUse);
+            拆 ((@ 拼域 u v a b d) I J V W Q decI msg field tgt hOne a1 a2 hOk hMe sup)
+              得 (z, hGoodZ, _hMz, hMatch);
+            同传(同对(hUse z a2 hMatch), hGoodZ j);
+        合立 ((@ 全返 u v a b) I J V W field tgt x → (@ 全返 u v a b) I J V W field tgt y)
+          ((@ 全返 u v a b) I J V W field tgt y → (@ 全返 u v a b) I J V W field tgt x)
+          (tr x y hMsgEq)
+          (tr y x (λ (i : I) => 同对(hMsgEq i))))。
+
+// 律 6【旗舰 #2】（对应 Dao.Core.Communication.LocalDependence.sufficientIff）：
+// 二值输入（然否）下，消息充分当且仅当每一个「需辨」位都把假然与真然分开。
+律曰 二值必区分律|canon_c_sufficient_iff 设阶 u v b d
+  (I : Type u) (J : Type v) (W : Type b) (Q : I → Type d)
+  (decI : ∀ (i1 : I) (i2 : I), 可判 (i1 = i2))
+  (decW : ∀ (w1 : W) (w2 : W), 可判 (w1 = w2))
+  (msg : ∀ (i : I), 然否 → Q i)
+  (field : (I → 然否) → J → W) (tgt : J → W)
+  (hLoc : (@ 局依 u v 0 b) I J 然否 W field) :
+  (@ 消息充分 u v 0 b d) I J 然否 W Q msg field tgt ↔
+    (∀ (i : I), (@ 需辨 u v b) I J W field tgt i → ¬ (msg i 假然 = msg i 真然))
+  证 :=
+    置 hOneIff :
+      (@ 消息充分 u v 0 b d) I J 然否 W Q msg field tgt ↔
+        (∀ (i : I) (x : I → 然否) (y : I → 然否),
+          (∀ (k : I), ¬ (k = i) → x k = y k) →
+          msg i (x i) = msg i (y i) →
+          (@ 全返 u v 0 b) I J 然否 W field tgt x →
+          (@ 全返 u v 0 b) I J 然否 W field tgt y)
+      为 (@ 单点充分律 u v 0 b d) I J 然否 W Q decI msg field tgt hLoc;
+    置 pL : 理境 为 (@ 消息充分 u v 0 b d) I J 然否 W Q msg field tgt;
+    置 pR : 理境 为
+      ∀ (i : I) (x : I → 然否) (y : I → 然否),
+        (∀ (k : I), ¬ (k = i) → x k = y k) →
+        msg i (x i) = msg i (y i) →
+        (@ 全返 u v 0 b) I J 然否 W field tgt x →
+        (@ 全返 u v 0 b) I J 然否 W field tgt y;
+    合立
+      (pL → ∀ (i : I), (@ 需辨 u v b) I J W field tgt i → ¬ (msg i 假然 = msg i 真然))
+      ((∀ (i : I), (@ 需辨 u v b) I J W field tgt i → ¬ (msg i 假然 = msg i 真然)) → pL)
+      (λ (hSuf : pL)
+         (i : I) (hNeed : (@ 需辨 u v b) I J W field tgt i)
+         (hCol : msg i 假然 = msg i 真然) =>
+        置 hOne : pR 为 合左 (pL → pR) (pR → pL) hOneIff hSuf;
+        拆 hNeed 得 (x, y, hOff, hOkX, hFail);
+        拆 hFail 得 (j, hBad);
+        置 hMsgSame : msg i (x i) = msg i (y i) 为
+          析 (x i) 归 (λ (b1 : 然否) => msg i b1 = msg i (y i)) {
+            | 假然 () =>
+              析 (y i) 归 (λ (b2 : 然否) => msg i 假然 = msg i b2) {
+                | 假然 () => 同反(msg i 假然)
+                | 真然 () => hCol
+              }
+            | 真然 () =>
+              析 (y i) 归 (λ (b2 : 然否) => msg i 真然 = msg i b2) {
+                | 假然 () => 同对(hCol)
+                | 真然 () => 同反(msg i 真然)
+              }
+          };
+        hBad (hOne i x y hOff hMsgSame hOkX j))
+      (λ (hSep : ∀ (i : I), (@ 需辨 u v b) I J W field tgt i → ¬ (msg i 假然 = msg i 真然)) =>
+        合右 (pL → pR) (pR → pL) hOneIff
+          (λ (i : I) (x : I → 然否) (y : I → 然否)
+             (hOff : ∀ (k : I), ¬ (k = i) → x k = y k)
+             (hMsgI : msg i (x i) = msg i (y i))
+             (hOkX : (@ 全返 u v 0 b) I J 然否 W field tgt x)
+             (j : J) =>
+            析 (decW (field y j) (tgt j)) 归 (λ (_ : 可判 (field y j = tgt j)) =>
+              field y j = tgt j) {
+              | 可判是 (hBack) => hBack
+              | 可判非 (hBad) =>
+                置 hNeedI : (@ 需辨 u v b) I J W field tgt i 为
+                  (@ 有立 (升 u)) (I → 然否)
+                    (λ (u1 : I → 然否) => ∃ (u2 : I → 然否),
+                      (∀ (k : I), ¬ (k = i) → u1 k = u2 k) ∧
+                      ((@ 全返 u v 0 b) I J 然否 W field tgt u1 ∧
+                       (∃ (jv : J), ¬ (field u2 jv = tgt jv))))
+                    x
+                    ((@ 有立 (升 u)) (I → 然否)
+                      (λ (u2 : I → 然否) =>
+                        (∀ (k : I), ¬ (k = i) → x k = u2 k) ∧
+                        ((@ 全返 u v 0 b) I J 然否 W field tgt x ∧
+                         (∃ (jv : J), ¬ (field u2 jv = tgt jv))))
+                      y
+                      (合立 (∀ (k : I), ¬ (k = i) → x k = y k)
+                        ((@ 全返 u v 0 b) I J 然否 W field tgt x ∧
+                         (∃ (jv : J), ¬ (field y jv = tgt jv)))
+                        hOff
+                        (合立 ((@ 全返 u v 0 b) I J 然否 W field tgt x)
+                          (∃ (jv : J), ¬ (field y jv = tgt jv))
+                          hOkX
+                          ((@ 有立 (升 v)) J (λ (jv : J) => ¬ (field y jv = tgt jv)) j hBad))));
+                置 hApart : ¬ (msg i 假然 = msg i 真然) 为 hSep i hNeedI;
+                置 hSameI : x i = y i 为
+                  析 (x i) 归 (λ (b1 : 然否) => msg i b1 = msg i (y i) → b1 = y i) {
+                    | 假然 () =>
+                      析 (y i) 归 (λ (b2 : 然否) => msg i 假然 = msg i b2 → 假然 = b2) {
+                        | 假然 () => λ (_h : msg i 假然 = msg i 假然) => 同反(假然)
+                        | 真然 () => λ (he : msg i 假然 = msg i 真然) =>
+                          空消命 (假然 = 真然) (hApart he)
+                      }
+                    | 真然 () =>
+                      析 (y i) 归 (λ (b2 : 然否) => msg i 真然 = msg i b2 → 真然 = b2) {
+                        | 假然 () => λ (he : msg i 真然 = msg i 假然) =>
+                          空消命 (真然 = 假然) (hApart (同对(he)))
+                        | 真然 () => λ (_h : msg i 真然 = msg i 真然) => 同反(真然)
+                      }
+                  } hMsgI;
+                拆 (hLoc j) 得 (sup, hUse);
+                同传(同对(hUse x y (λ (k : I) (_hk : (@ 属串 u) I sup k) =>
+                  析 (decI k i) 归 (λ (_ : 可判 (k = i)) => x k = y k) {
+                    | 可判非 (hkn) => hOff k hkn
+                    | 可判是 (hki) =>
+                      同延(λ (iv : I) => x iv = y iv, 同对(hki), hSameI)
+                  })), hOkX j)
+            }))。
+
+// 局场样本：输出 0 仅读位 0，其余输出 j+1 恒为真然；故位 0 为近局必辨，位 1 为远扰无关
+定义 局场样|canon_c_local_field (x : 数 → 然否) (j : 数) : 然否 :=
+  析 j 归 (λ (_ : 数) => 然否) {
+    | 数零 () => x 0
+    | 数继 (_k _ih) => 真然
+  }。
+
+// 律 7【反例见证丙】（远扰不变 vs 近扰失返）：
+// 局场样满足局依；扰动远位 1 时全场皆不变，恒保返；扰动近位 0 时输出 0 立即失返；
+// 于是「需辨 0」成立而「¬ 需辨 1」成立。
+律曰 远近扰分律|canon_c_distant_vs_local_witness :
+  ((@ 局依 0 0 0 0) 数 数 然否 然否 局场样) ∧
+  (((@ 需辨 0 0 0) 数 数 然否 局场样 (λ (_ : 数) => 真然) 0) ∧
+   (¬ ((@ 需辨 0 0 0) 数 数 然否 局场样 (λ (_ : 数) => 真然) 1)))
+  证 :=
+    置 hLocSample : (@ 局依 0 0 0 0) 数 数 然否 然否 局场样 为
+      λ (j : 数) =>
+        析 j 归 (λ (jv : 数) => ∃ (sup : (@ 串 0) 数),
+          ∀ (x : 数 → 然否) (y : 数 → 然否),
+            (∀ (i : 数), (@ 属串 0) 数 sup i → x i = y i) →
+            局场样 x jv = 局场样 y jv) {
+          | 数零 () =>
+            (@ 有立 1) ((@ 串 0) 数)
+              (λ (sup : (@ 串 0) 数) =>
+                ∀ (x : 数 → 然否) (y : 数 → 然否),
+                  (∀ (i : 数), (@ 属串 0) 数 sup i → x i = y i) →
+                  x 0 = y 0)
+              ((@ 接串 0) 数 0 ((@ 空串 0) 数))
+              (λ (x : 数 → 然否) (y : 数 → 然否)
+                 (he : ∀ (i : 数), (i = 0) ∨ 空 → x i = y i) =>
+                he 0 (分命左 (0 = 0) 空 (同反(0))))
+          | 数继 (_k _ih) =>
+            (@ 有立 1) ((@ 串 0) 数)
+              (λ (sup : (@ 串 0) 数) =>
+                ∀ (x : 数 → 然否) (y : 数 → 然否),
+                  (∀ (i : 数), (@ 属串 0) 数 sup i → x i = y i) →
+                  真然 = 真然)
+              ((@ 空串 0) 数)
+              (λ (_x : 数 → 然否) (_y : 数 → 然否)
+                 (_he : ∀ (i : 数), (@ 属串 0) 数 ((@ 空串 0) 数) i → _x i = _y i) => 同反(真然))
+        };
+    置 cfgAllTrue : 数 → 然否 为 λ (_ : 数) => 真然;
+    置 cfgFlip0 : 数 → 然否 为
+      λ (k : 数) => 析 k 归 (λ (_ : 数) => 然否) {
+        | 数零 () => 假然
+        | 数继 (_r _ih) => 真然
+      };
+    置 hNeed0 : (@ 需辨 0 0 0) 数 数 然否 局场样 (λ (_ : 数) => 真然) 0 为
+      (@ 有立 1) (数 → 然否)
+        (λ (u1 : 数 → 然否) => ∃ (u2 : 数 → 然否),
+          (∀ (k : 数), ¬ (k = 0) → u1 k = u2 k) ∧
+          ((@ 全返 0 0 0 0) 数 数 然否 然否 局场样 (λ (_ : 数) => 真然) u1 ∧
+           (∃ (jv : 数), ¬ (局场样 u2 jv = 真然))))
+        cfgAllTrue
+        ((@ 有立 1) (数 → 然否)
+          (λ (u2 : 数 → 然否) =>
+            (∀ (k : 数), ¬ (k = 0) → cfgAllTrue k = u2 k) ∧
+            ((@ 全返 0 0 0 0) 数 数 然否 然否 局场样 (λ (_ : 数) => 真然) cfgAllTrue ∧
+             (∃ (jv : 数), ¬ (局场样 u2 jv = 真然))))
+          cfgFlip0
+          (合立
+            (∀ (k : 数), ¬ (k = 0) → cfgAllTrue k = cfgFlip0 k)
+            ((@ 全返 0 0 0 0) 数 数 然否 然否 局场样 (λ (_ : 数) => 真然) cfgAllTrue ∧
+             (∃ (jv : 数), ¬ (局场样 cfgFlip0 jv = 真然)))
+            (λ (k : 数) (hkn : ¬ (k = 0)) =>
+              析 k 归 (λ (kv : 数) => ¬ (kv = 0) → 真然 = cfgFlip0 kv) {
+                | 数零 () => λ (h0 : ¬ (0 = 0)) => 空消命 (真然 = 假然) (h0 (同反(0)))
+                | 数继 (_r _ih) => λ (_h : ¬ (数继 _r = 0)) => 同反(真然)
+              } hkn)
+            (合立
+              ((@ 全返 0 0 0 0) 数 数 然否 然否 局场样 (λ (_ : 数) => 真然) cfgAllTrue)
+              (∃ (jv : 数), ¬ (局场样 cfgFlip0 jv = 真然))
+              (λ (j : 数) =>
+                析 j 归 (λ (jv : 数) => 局场样 cfgAllTrue jv = 真然) {
+                  | 数零 () => 同反(真然)
+                  | 数继 (_r _ih) => 同反(真然)
+                })
+              ((@ 有立 1) 数 (λ (jv : 数) => ¬ (局场样 cfgFlip0 jv = 真然)) 0
+                (λ (hf : 假然 = 真然) => 真异假 (同对(hf)))))));
+    置 hNotNeed1 : ¬ ((@ 需辨 0 0 0) 数 数 然否 局场样 (λ (_ : 数) => 真然) 1) 为
+      λ (hn1 : (@ 需辨 0 0 0) 数 数 然否 局场样 (λ (_ : 数) => 真然) 1) =>
+        拆 hn1 得 (u1, u2, hOff, hOk1, hFail);
+        拆 hFail 得 (j, hBad);
+        析 j 归 (λ (jv : 数) => ¬ (局场样 u2 jv = 真然) → 空) {
+          | 数零 () => λ (hb : ¬ (u2 0 = 真然)) =>
+            hb (同传(同对(hOff 0 (λ (he : 0 = 1) => 继非零 0 (同对(he)))), hOk1 0))
+          | 数继 (_r _ih) => λ (hb : ¬ (真然 = 真然)) => hb (同反(真然))
+        } hBad;
+    合立
+      ((@ 局依 0 0 0 0) 数 数 然否 然否 局场样)
+      (((@ 需辨 0 0 0) 数 数 然否 局场样 (λ (_ : 数) => 真然) 0) ∧
+       (¬ ((@ 需辨 0 0 0) 数 数 然否 局场样 (λ (_ : 数) => 真然) 1)))
+      hLocSample
+      (合立
+        ((@ 需辨 0 0 0) 数 数 然否 局场样 (λ (_ : 数) => 真然) 0)
+        (¬ ((@ 需辨 0 0 0) 数 数 然否 局场样 (λ (_ : 数) => 真然) 1))
+        hNeed0 hNotNeed1)。
+
+// ============================================================
+// 第三章：修证之分与被动之盲（RepairEvidence）
+// ============================================================
+// 问：若被动演化下两条轨之当前与一切未来中心读数皆同，如何仍能分辨二者？
+//     又若两读者各只准报「己所确证之必败」，其合议能择修乎？
+// 答：扩入一记删二之主动操作即刻破盲；反之，局部必败警报在双障世界中恒默无声。
+
+// 确定性后继全同（对应 Dao.Core.Kernel.Continuation.Same）
+定义 后同|canon_c_cont_same 设阶 u v w
+  (S : Type u) (A : Type v) (Q : Type w)
+  (step : S → A → S) (ask : Q → S → 理境) (s1 : S) (s2 : S) : 理境 :=
+  ∀ (acts : (@ 串 v) A) (q : Q),
+    ask q ((@ 串折 u v) S A step s1 acts) ↔ ask q ((@ 串折 u v) S A step s2 acts)。
+
+// 律 8（对应 Continuation.sameOfClosed，RepairEvidence.passive 之总基石）：
+// 凡能被一个「保当前问读、保单步封闭」之二元关系囊括之两态，于一切未来操作序列后皆同。
+律曰 闭关保同律|canon_c_same_of_closed 设阶 u v w
+  (S : Type u) (A : Type v) (Q : Type w)
+  (step : S → A → S) (ask : Q → S → 理境)
+  (rel : S → S → 理境)
+  (hObs : ∀ (x : S) (y : S), rel x y → ∀ (q : Q), ask q x ↔ ask q y)
+  (hCl : ∀ (x : S) (y : S), rel x y → ∀ (act : A), rel (step x act) (step y act))
+  (s1 : S) (s2 : S) (h0 : rel s1 s2) :
+  (@ 后同 u v w) S A Q step ask s1 s2
+  证 :=
+    λ (acts : (@ 串 v) A) (q : Q) =>
+      (析 acts 归 (λ (ws : (@ 串 v) A) =>
+        ∀ (x : S) (y : S), rel x y →
+          ask q ((@ 串折 u v) S A step x ws) ↔ ask q ((@ 串折 u v) S A step y ws)) {
+        | 空串 () => λ (x : S) (y : S) (hr : rel x y) => hObs x y hr q
+        | 接串 (act _rest ih) => λ (x : S) (y : S) (hr : rel x y) =>
+          ih (step x act) (step y act) (hCl x y hr act)
+      }) s1 s2 h0。
+
+// 两态动模：供被动演化与主动删二比较（直接呼应第一章之六隙/七隙真实火跃结果）
+立型 动容态|canon_c_dyn_state 归 动容态归|canon_c_dyn_state_rec : Type 0
+  | 构 活轨|canon_c_live (g : 隙型) (t : 数) : 动容态
+  | 构 删态|canon_c_cut_res (g : 隙型) : 动容态。
+
+立型 动容操|canon_c_dyn_act 归 动容操归|canon_c_dyn_act_rec : Type 0
+  | 构 拍操|canon_c_tick : 动容操
+  | 构 删操|canon_c_cut2 : 动容操。
+
+定义 动容读|canon_c_dyn_obs (ds : 动容态) : 四窗 :=
+  析 ds 归 (λ (_ : 动容态) => 四窗) {
+    | 活轨 (g t) => 中心全录 g t
+    | 删态 (g) => 删二拍中窗 g
+  }。
+
+定义 静拍步|canon_c_tick_step (ds : 动容态) (_u : 一元) : 动容态 :=
+  析 ds 归 (λ (_ : 动容态) => 动容态) {
+    | 活轨 (g t) => 活轨 g (数继 t)
+    | 删态 (g) => 删态 g
+  }。
+
+定义 扩操步|canon_c_ext_step (ds : 动容态) (act : 动容操) : 动容态 :=
+  析 act 归 (λ (_ : 动容操) => 动容态) {
+    | 拍操 () => 静拍步 ds 一元立
+    | 删操 () =>
+      析 ds 归 (λ (_ : 动容态) => 动容态) {
+        | 活轨 (g _t) => 删态 g
+        | 删态 (g) => 删态 g
+      }
+  }。
+
+// 律 9（对应 RepairEvidence.passive 与 RepairEvidence.cutSeparates）：
+// 仅用被动步进 `静拍步` 时，六隙与七隙在一切未来拍数下读数全同（被动之盲）；
+// 一旦准许单一删二操作 `删操`，两者即刻分离（主动破盲）。
+律曰 删二破盲律|canon_c_cut_separates_passive :
+  (@ 后同 0 0 0) 动容态 一元 四窗 静拍步 (λ (zv : 四窗) (ds : 动容态) => 动容读 ds = zv) (活轨 六隙 1) (活轨 七隙 1) ∧
+  (¬ ((@ 后同 0 0 0) 动容态 动容操 四窗 扩操步 (λ (zv : 四窗) (ds : 动容态) => 动容读 ds = zv) (活轨 六隙 1) (活轨 七隙 1)))
+  证 :=
+    置 relPair : 动容态 → 动容态 → 理境 为
+      λ (s1 : 动容态) (s2 : 动容态) =>
+        ∃ (k : 数), (s1 = 活轨 六隙 k) ∧ (s2 = 活轨 七隙 k);
+    置 hSameC : ∀ (t : 数), 中心全录 六隙 t = 中心全录 七隙 t 为
+      λ (t : 数) =>
+        析 t 归 (λ (r : 数) => 中心全录 六隙 r = 中心全录 七隙 r) {
+          | 数零 () => 同反(造四窗 假然 真然 真然 假然)
+          | 数继 (k _ih) =>
+            析 (隙相 k) 归 (λ (ph : 然否) =>
+              析 ph 归 (λ (_ : 然否) => 四窗) {
+                | 假然 () => 造四窗 真然 假然 假然 真然
+                | 真然 () => 静拍中窗 六隙
+              } =
+              析 ph 归 (λ (_ : 然否) => 四窗) {
+                | 假然 () => 造四窗 真然 假然 假然 真然
+                | 真然 () => 静拍中窗 七隙
+              }) {
+              | 假然 () => 同反(造四窗 真然 假然 假然 真然)
+              | 真然 () => 同反(造四窗 假然 真然 真然 假然)
+            }
+        };
+    置 hPass : (@ 后同 0 0 0) 动容态 一元 四窗 静拍步
+      (λ (zv : 四窗) (ds : 动容态) => 动容读 ds = zv) (活轨 六隙 1) (活轨 七隙 1) 为
+      (@ 闭关保同律 0 0 0) 动容态 一元 四窗 静拍步
+        (λ (zv : 四窗) (ds : 动容态) => 动容读 ds = zv) relPair
+        (λ (s1 : 动容态) (s2 : 动容态) (hr : relPair s1 s2) (zv : 四窗) =>
+          拆 hr 得 (k, hs1, hs2);
+          置 heqObs : 动容读 s1 = 动容读 s2 为
+            同传(同映(动容读, hs1),同传(hSameC k, 同对(同映(动容读, hs2))));
+          合立 (动容读 s1 = zv → 动容读 s2 = zv) (动容读 s2 = zv → 动容读 s1 = zv)
+            (λ (h1 : 动容读 s1 = zv) => 同传(同对(heqObs), h1))
+            (λ (h2 : 动容读 s2 = zv) => 同传(heqObs, h2)))
+        (λ (s1 : 动容态) (s2 : 动容态) (hr : relPair s1 s2) (_u : 一元) =>
+          拆 hr 得 (k, hs1, hs2);
+          (@ 有立 1) 数
+            (λ (r : 数) => (静拍步 s1 一元立 = 活轨 六隙 r) ∧ (静拍步 s2 一元立 = 活轨 七隙 r))
+            (数继 k)
+            (合立 (静拍步 s1 一元立 = 活轨 六隙 (数继 k)) (静拍步 s2 一元立 = 活轨 七隙 (数继 k))
+              (同映(λ (d : 动容态) => 静拍步 d 一元立, hs1))
+              (同映(λ (d : 动容态) => 静拍步 d 一元立, hs2))))
+        (活轨 六隙 1) (活轨 七隙 1)
+        ((@ 有立 1) 数 (λ (r : 数) => (活轨 六隙 1 = 活轨 六隙 r) ∧ (活轨 七隙 1 = 活轨 七隙 r))
+          1 (合立 (活轨 六隙 1 = 活轨 六隙 1) (活轨 七隙 1 = 活轨 七隙 1)
+            (同反(活轨 六隙 1)) (同反(活轨 七隙 1))));
+    置 hCut : ¬ ((@ 后同 0 0 0) 动容态 动容操 四窗 扩操步
+      (λ (zv : 四窗) (ds : 动容态) => 动容读 ds = zv) (活轨 六隙 1) (活轨 七隙 1)) 为
+      λ (hSame : (@ 后同 0 0 0) 动容态 动容操 四窗 扩操步
+        (λ (zv : 四窗) (ds : 动容态) => 动容读 ds = zv) (活轨 六隙 1) (活轨 七隙 1)) =>
+        置 hBadEq : 删二拍中窗 七隙 = 删二拍中窗 六隙 为
+          合左 (删二拍中窗 六隙 = 删二拍中窗 六隙 → 删二拍中窗 七隙 = 删二拍中窗 六隙)
+            (删二拍中窗 七隙 = 删二拍中窗 六隙 → 删二拍中窗 六隙 = 删二拍中窗 六隙)
+            (hSame ((@ 接串 0) 动容操 删操 ((@ 接串 0) 动容操 拍操 ((@ 空串 0) 动容操)))
+              (删二拍中窗 六隙))
+            (同反(删二拍中窗 六隙));
+        真异假 (同对(同映(窗次, hBadEq)));
+    合立
+      ((@ 后同 0 0 0) 动容态 一元 四窗 静拍步 (λ (zv : 四窗) (ds : 动容态) => 动容读 ds = zv) (活轨 六隙 1) (活轨 七隙 1))
+      (¬ ((@ 后同 0 0 0) 动容态 动容操 四窗 扩操步 (λ (zv : 四窗) (ds : 动容态) => 动容读 ds = zv) (活轨 六隙 1) (活轨 七隙 1)))
+      hPass hCut。
+
+// 双障模型（对应 RepairEvidence.Damage）：(centerCut, supportsCut)
+定义 双障|canon_c_damage : Type 0 := (@ 积 0 0) 然否 然否。
+定义 障甲位|canon_c_dmg_first (d : 双障) : 然否 := 然反 ((@ 积首 0 0) 然否 然否 d)。
+定义 障乙位|canon_c_dmg_second (d : 双障) : 然否 := 然反 ((@ 积次 0 0) 然否 然否 d)。
+定义 障自愈|canon_c_dmg_recovers (d : 双障) : 理境 := 然或 (障甲位 d) (障乙位 d) = 真然。
+
+// 律 10（对应 Dao.Core.Communication.RepairEvidence.localSilence）：
+// 在六隙双障世界中，若两局部警报各仅准报「确证必败」，则二者于一切障态下恒为假然。
+// 其故在于任一位灭时，另一位仍可能存而自愈，故单看一位永无权确证必败。
+律曰 双障局默律|canon_c_local_silence
+  (alA : 然否 → 然否) (alB : 然否 → 然否)
+  (hA : ∀ (d : 双障), alA (障甲位 d) = 真然 → ¬ (障自愈 d))
+  (hB : ∀ (d : 双障), alB (障乙位 d) = 真然 → ¬ (障自愈 d))
+  (d : 双障) :
+  (alA (障甲位 d) = 假然) ∧ (alB (障乙位 d) = 假然)
+  证 :=
+    置 hLeft : ∀ (b : 然否), alA b = 假然 为
+      λ (b : 然否) =>
+        析 b 归 (λ (bv : 然否) => alA bv = 假然) {
+          | 假然 () =>
+            析 (alA 假然) 归 (λ (v : 然否) => (alA 假然 = v) → alA 假然 = 假然) {
+              | 真然 () => λ (ht : alA 假然 = 真然) =>
+                空消命 (alA 假然 = 假然) (hA ((@ 积立 0 0) 然否 然否 真然 假然) ht (同反(真然)))
+              | 假然 () => λ (hf : alA 假然 = 假然) => hf
+            } (同反(alA 假然))
+          | 真然 () =>
+            析 (alA 真然) 归 (λ (v : 然否) => (alA 真然 = v) → alA 真然 = 假然) {
+              | 真然 () => λ (ht : alA 真然 = 真然) =>
+                空消命 (alA 真然 = 假然) (hA ((@ 积立 0 0) 然否 然否 假然 假然) ht (同反(真然)))
+              | 假然 () => λ (hf : alA 真然 = 假然) => hf
+            } (同反(alA 真然))
+        };
+    置 hRight : ∀ (b : 然否), alB b = 假然 为
+      λ (b : 然否) =>
+        析 b 归 (λ (bv : 然否) => alB bv = 假然) {
+          | 假然 () =>
+            析 (alB 假然) 归 (λ (v : 然否) => (alB 假然 = v) → alB 假然 = 假然) {
+              | 真然 () => λ (ht : alB 假然 = 真然) =>
+                空消命 (alB 假然 = 假然) (hB ((@ 积立 0 0) 然否 然否 假然 真然) ht (同反(真然)))
+              | 假然 () => λ (hf : alB 假然 = 假然) => hf
+            } (同反(alB 假然))
+          | 真然 () =>
+            析 (alB 真然) 归 (λ (v : 然否) => (alB 真然 = v) → alB 真然 = 假然) {
+              | 真然 () => λ (ht : alB 真然 = 真然) =>
+                空消命 (alB 真然 = 假然) (hB ((@ 积立 0 0) 然否 然否 假然 假然) ht (同反(真然)))
+              | 假然 () => λ (hf : alB 真然 = 假然) => hf
+            } (同反(alB 真然))
+        };
+    合立 (alA (障甲位 d) = 假然) (alB (障乙位 d) = 假然)
+      (hLeft (障甲位 d)) (hRight (障乙位 d))。
+
+// 律 11（对应 Dao.Core.Communication.RepairEvidence.alarmsInsufficient）：
+// 任何下游决策规程若仅收两枚「必败局部警报」，绝无可能实现精确择修（当且仅当自愈时不出手）。
+律曰 择修失警律|canon_c_alarms_insufficient
+  (alA : 然否 → 然否) (alB : 然否 → 然否) (pol : 然否 → 然否 → 然否)
+  (hA : ∀ (d : 双障), alA (障甲位 d) = 真然 → ¬ (障自愈 d))
+  (hB : ∀ (d : 双障), alB (障乙位 d) = 真然 → ¬ (障自愈 d)) :
+  ¬ (∀ (d : 双障), pol (alA (障甲位 d)) (alB (障乙位 d)) = 假然 ↔ 障自愈 d)
+  证 :=
+    λ (hSel : ∀ (d : 双障), pol (alA (障甲位 d)) (alB (障乙位 d)) = 假然 ↔ 障自愈 d) =>
+      置 hFix : ∀ (d : 双障), pol 假然 假然 = 假然 ↔ 障自愈 d 为
+        λ (d : 双障) =>
+          拆 (双障局默律 alA alB hA hB d) 得 (hl, hr);
+          同延(λ (v : 然否) => pol v 假然 = 假然 ↔ 障自愈 d, hl,
+            同延(λ (w : 然否) => pol (alA (障甲位 d)) w = 假然 ↔ 障自愈 d, hr, hSel d));
+      置 hOneOk : 障自愈 ((@ 积立 0 0) 然否 然否 真然 假然) 为 同反(真然);
+      置 hP : pol 假然 假然 = 假然 为
+        合右
+          (pol 假然 假然 = 假然 → 障自愈 ((@ 积立 0 0) 然否 然否 真然 假然))
+          (障自愈 ((@ 积立 0 0) 然否 然否 真然 假然) → pol 假然 假然 = 假然)
+          (hFix ((@ 积立 0 0) 然否 然否 真然 假然)) hOneOk;
+      置 hBad : 假然 = 真然 为
+        合左
+          (pol 假然 假然 = 假然 → 障自愈 ((@ 积立 0 0) 然否 然否 真然 真然))
+          (障自愈 ((@ 积立 0 0) 然否 然否 真然 真然) → pol 假然 假然 = 假然)
+          (hFix ((@ 积立 0 0) 然否 然否 真然 真然)) hP;
+      真异假 (同对(hBad))。
+
+// ============================================================
+// 第四章：系钥串流与收缩同步（SerialStream）
+// ============================================================
+// 问：何时带上下文键之算子串流可塌缩为无键裸流？
+//     又何时两异构系统能在同一词上达成联合同步？
+// 答：可塌缩为裸流当且仅当单步早已与键无关；联合同步当且仅当两侧共同复位到同一读数；
+//     凡单步满射（如可逆翻转）者，永不复位、永不同步。
+
+定义 钥行|canon_c_run_under 设阶 u v w
+  (K : Type u) (S : Type v) (W : Type w)
+  (step : K → S → W → S) (k : K) (st : S) (ws : (@ 串 w) W) : S :=
+  (@ 串折 v w) S W (step k) st ws。
+
+定义 复位|canon_c_resets_on 设阶 u v w
+  (S : Type u) (W : Type v) (Z : Type w)
+  (step : S → W → S) (q : S → Z) (ws : (@ 串 v) W) (zv : Z) : 理境 :=
+  ∀ (st : S), q ((@ 串折 u v) S W step st ws) = zv。
+
+定义 齐同|canon_c_synced 设阶 u v w z
+  (S1 : Type u) (S2 : Type v) (W : Type w) (Z : Type z)
+  (step1 : S1 → W → S1) (step2 : S2 → W → S2)
+  (q1 : S1 → Z) (q2 : S2 → Z) (ws : (@ 串 w) W) : 理境 :=
+  ∀ (s1 : S1) (s2 : S2),
+    q1 ((@ 串折 u w) S1 W step1 s1 ws) = q2 ((@ 串折 v w) S2 W step2 s2 ws)。
+
+定义 均桥|canon_c_bridge 设阶 u v w z
+  (S1 : Type u) (S2 : Type v) (W : Type w) (Z : Type z)
+  (step1 : S1 → W → S1) (step2 : S2 → W → S2)
+  (q1 : S1 → Z) (q2 : S2 → Z) (mp : S1 → S2) : 理境 :=
+  (∀ (s1 : S1), q2 (mp s1) = q1 s1) ∧
+  (∀ (s1 : S1) (tok : W), mp (step1 s1 tok) = step2 (mp s1) tok)。
+
+// 律 12【旗舰 #3】（对应 Dao.Core.Communication.SerialStream.bareStreamExactIffKeyIndep）：
+// 存在无键裸转移函数于一切键、初态、词上复现 `钥行`，当且仅当原单步本身与键无关。
+律曰 裸流等价律|canon_c_bare_stream_iff_key_indep 设阶 u v w
+  (K : Type u) (S : Type v) (W : Type w)
+  (k0 : K) (step : K → S → W → S) :
+  (∃ (bare : S → W → S),
+    ∀ (k : K) (st : S) (ws : (@ 串 w) W),
+      (@ 串折 v w) S W bare st ws = (@ 钥行 u v w) K S W step k st ws) ↔
+    (∀ (k1 : K) (k2 : K) (st : S) (tok : W), step k1 st tok = step k2 st tok)
+  证 :=
+    合立
+      ((∃ (bare : S → W → S),
+          ∀ (k : K) (st : S) (ws : (@ 串 w) W),
+            (@ 串折 v w) S W bare st ws = (@ 钥行 u v w) K S W step k st ws) →
+        ∀ (k1 : K) (k2 : K) (st : S) (tok : W), step k1 st tok = step k2 st tok)
+      ((∀ (k1 : K) (k2 : K) (st : S) (tok : W), step k1 st tok = step k2 st tok) →
+        ∃ (bare : S → W → S),
+          ∀ (k : K) (st : S) (ws : (@ 串 w) W),
+            (@ 串折 v w) S W bare st ws = (@ 钥行 u v w) K S W step k st ws)
+      (λ (hEx : ∃ (bare : S → W → S),
+          ∀ (k : K) (st : S) (ws : (@ 串 w) W),
+            (@ 串折 v w) S W bare st ws = (@ 钥行 u v w) K S W step k st ws)
+         (k1 : K) (k2 : K) (st : S) (tok : W) =>
+        拆 hEx 得 (bare, hBare);
+        同传(
+          同对(hBare k1 st ((@ 接串 w) W tok ((@ 空串 w) W))),
+          hBare k2 st ((@ 接串 w) W tok ((@ 空串 w) W))))
+      (λ (hIndep : ∀ (k1 : K) (k2 : K) (st : S) (tok : W), step k1 st tok = step k2 st tok) =>
+        (@ 有立 (升 (大 v (大 w v)))) (S → W → S)
+          (λ (bare : S → W → S) =>
+            ∀ (k : K) (st : S) (ws : (@ 串 w) W),
+              (@ 串折 v w) S W bare st ws = (@ 钥行 u v w) K S W step k st ws)
+          (step k0)
+          (λ (k : K) (st : S) (ws : (@ 串 w) W) =>
+            (析 ws 归 (λ (ls : (@ 串 w) W) =>
+              ∀ (cur : S),
+                (@ 串折 v w) S W (step k0) cur ls =
+                (@ 串折 v w) S W (step k) cur ls) {
+              | 空串 () => λ (cur : S) => 同反(cur)
+              | 接串 (tok _rest ih) => λ (cur : S) =>
+                同传(
+                  ih (step k0 cur tok),
+                  同映(λ (nx : S) => (@ 串折 v w) S W (step k) nx _rest,
+                    hIndep k0 k cur tok))
+            }) st))。
+
+// 三键布尔异或转移 (cover, prior, alt)（对应 SerialStream.ablationStep）
+定义 三键型|canon_c_tri_key : Type 0 := (@ 积 0 0) 然否 ((@ 积 0 0) 然否 然否)。
+定义 造三键|canon_c_mk_tri (c : 然否) (pr : 然否) (al : 然否) : 三键型 :=
+  (@ 积立 0 0) 然否 ((@ 积 0 0) 然否 然否) c ((@ 积立 0 0) 然否 然否 pr al)。
+
+定义 消融步|canon_c_ablation_step (k : 三键型) (st : 然否) (_u : 一元) : 然否 :=
+  然异 ((@ 积首 0 0) 然否 ((@ 积 0 0) 然否 然否) k)
+    (然异 ((@ 积首 0 0) 然否 然否 ((@ 积次 0 0) 然否 ((@ 积 0 0) 然否 然否) k))
+      (然异 ((@ 积次 0 0) 然否 然否 ((@ 积次 0 0) 然否 ((@ 积 0 0) 然否 然否) k)) st))。
+
+// 律 13【反例见证乙】（对应 SerialStream.{coverAblationSplits, priorAblationSplits, altAblationSplits, ablationNotBareRepresentable}）：
+// 仅一词长 [一元立]，cover / prior / alt 三键各自单键消融皆分裂输出；故不可被任何裸流复现。
+律曰 消融拒裸律|canon_c_ablation_not_bare_representable :
+  (¬ ((@ 钥行 0 0 0) 三键型 然否 一元 消融步 (造三键 假然 假然 假然) 假然 ((@ 接串 0) 一元 一元立 ((@ 空串 0) 一元)) =
+      (@ 钥行 0 0 0) 三键型 然否 一元 消融步 (造三键 真然 假然 假然) 假然 ((@ 接串 0) 一元 一元立 ((@ 空串 0) 一元)))) ∧
+  ((¬ ((@ 钥行 0 0 0) 三键型 然否 一元 消融步 (造三键 假然 假然 假然) 假然 ((@ 接串 0) 一元 一元立 ((@ 空串 0) 一元)) =
+       (@ 钥行 0 0 0) 三键型 然否 一元 消融步 (造三键 假然 真然 假然) 假然 ((@ 接串 0) 一元 一元立 ((@ 空串 0) 一元)))) ∧
+   ((¬ ((@ 钥行 0 0 0) 三键型 然否 一元 消融步 (造三键 假然 假然 假然) 假然 ((@ 接串 0) 一元 一元立 ((@ 空串 0) 一元)) =
+        (@ 钥行 0 0 0) 三键型 然否 一元 消融步 (造三键 假然 假然 真然) 假然 ((@ 接串 0) 一元 一元立 ((@ 空串 0) 一元)))) ∧
+    (¬ (∃ (bare : 然否 → 一元 → 然否),
+          ∀ (k : 三键型) (st : 然否) (ws : (@ 串 0) 一元),
+            (@ 串折 0 0) 然否 一元 bare st ws = (@ 钥行 0 0 0) 三键型 然否 一元 消融步 k st ws))))
+  证 :=
+    置 w1 : (@ 串 0) 一元 为 (@ 接串 0) 一元 一元立 ((@ 空串 0) 一元);
+    置 c1 : 理境 为
+      ¬ ((@ 钥行 0 0 0) 三键型 然否 一元 消融步 (造三键 假然 假然 假然) 假然 w1 =
+         (@ 钥行 0 0 0) 三键型 然否 一元 消融步 (造三键 真然 假然 假然) 假然 w1);
+    置 c2 : 理境 为
+      ¬ ((@ 钥行 0 0 0) 三键型 然否 一元 消融步 (造三键 假然 假然 假然) 假然 w1 =
+         (@ 钥行 0 0 0) 三键型 然否 一元 消融步 (造三键 假然 真然 假然) 假然 w1);
+    置 c3 : 理境 为
+      ¬ ((@ 钥行 0 0 0) 三键型 然否 一元 消融步 (造三键 假然 假然 假然) 假然 w1 =
+         (@ 钥行 0 0 0) 三键型 然否 一元 消融步 (造三键 假然 假然 真然) 假然 w1);
+    置 c4 : 理境 为
+      ¬ (∃ (bare : 然否 → 一元 → 然否),
+          ∀ (k : 三键型) (st : 然否) (ws : (@ 串 0) 一元),
+            (@ 串折 0 0) 然否 一元 bare st ws = (@ 钥行 0 0 0) 三键型 然否 一元 消融步 k st ws);
+    置 hCov : c1 为 λ (h : 假然 = 真然) => 真异假 (同对(h));
+    置 hPri : c2 为 λ (h : 假然 = 真然) => 真异假 (同对(h));
+    置 hAlt : c3 为 λ (h : 假然 = 真然) => 真异假 (同对(h));
+    置 hNoBare : c4 为
+      λ (hBare : ∃ (bare : 然否 → 一元 → 然否),
+        ∀ (k : 三键型) (st : 然否) (ws : (@ 串 0) 一元),
+          (@ 串折 0 0) 然否 一元 bare st ws = (@ 钥行 0 0 0) 三键型 然否 一元 消融步 k st ws) =>
+        置 pB : 理境 为
+          ∃ (bare : 然否 → 一元 → 然否),
+            ∀ (k : 三键型) (st : 然否) (ws : (@ 串 0) 一元),
+              (@ 串折 0 0) 然否 一元 bare st ws = (@ 钥行 0 0 0) 三键型 然否 一元 消融步 k st ws;
+        置 pI : 理境 为
+          ∀ (k1 : 三键型) (k2 : 三键型) (st : 然否) (tok : 一元),
+            消融步 k1 st tok = 消融步 k2 st tok;
+        置 hIndep : pI 为
+          合左 (pB → pI) (pI → pB)
+            ((@ 裸流等价律 0 0 0) 三键型 然否 一元 (造三键 假然 假然 假然) 消融步) hBare;
+        hCov (hIndep (造三键 假然 假然 假然) (造三键 真然 假然 假然) 假然 一元立);
+    合立 c1 (c2 ∧ (c3 ∧ c4)) hCov
+      (合立 c2 (c3 ∧ c4) hPri
+        (合立 c3 c4 hAlt hNoBare))。
+
+// 律 14【旗舰 #4】（对应 Dao.Core.Communication.SerialStream.syncedIffJointReset）：
+// 两异构系统于词 ws 上联合同步，当且仅当存在共同读数 zv，使两侧皆在 ws 上复位到 zv。
+律曰 齐同合位律|canon_c_synced_iff_joint_reset 设阶 u v w z
+  (S1 : Type u) (S2 : Type v) (W : Type w) (Z : Type z)
+  (s10 : S1) (s20 : S2)
+  (step1 : S1 → W → S1) (step2 : S2 → W → S2)
+  (q1 : S1 → Z) (q2 : S2 → Z) (ws : (@ 串 w) W) :
+  (@ 齐同 u v w z) S1 S2 W Z step1 step2 q1 q2 ws ↔
+    (∃ (zv : Z),
+      ((@ 复位 u w z) S1 W Z step1 q1 ws zv) ∧
+      ((@ 复位 v w z) S2 W Z step2 q2 ws zv))
+  证 :=
+    合立
+      ((@ 齐同 u v w z) S1 S2 W Z step1 step2 q1 q2 ws →
+        ∃ (zv : Z),
+          ((@ 复位 u w z) S1 W Z step1 q1 ws zv) ∧
+          ((@ 复位 v w z) S2 W Z step2 q2 ws zv))
+      ((∃ (zv : Z),
+          ((@ 复位 u w z) S1 W Z step1 q1 ws zv) ∧
+          ((@ 复位 v w z) S2 W Z step2 q2 ws zv)) →
+        (@ 齐同 u v w z) S1 S2 W Z step1 step2 q1 q2 ws)
+      (λ (hSync : (@ 齐同 u v w z) S1 S2 W Z step1 step2 q1 q2 ws) =>
+        置 zv0 : Z 为 q1 ((@ 串折 u w) S1 W step1 s10 ws);
+        (@ 有立 (升 z)) Z
+          (λ (zv : Z) =>
+            ((@ 复位 u w z) S1 W Z step1 q1 ws zv) ∧
+            ((@ 复位 v w z) S2 W Z step2 q2 ws zv))
+          zv0
+          (合立
+            ((@ 复位 u w z) S1 W Z step1 q1 ws zv0)
+            ((@ 复位 v w z) S2 W Z step2 q2 ws zv0)
+            (λ (s1 : S1) => 同传(hSync s1 s20, 同对(hSync s10 s20)))
+            (λ (s2 : S2) => 同对(hSync s10 s2))))
+      (λ (hRes : ∃ (zv : Z),
+          ((@ 复位 u w z) S1 W Z step1 q1 ws zv) ∧
+          ((@ 复位 v w z) S2 W Z step2 q2 ws zv))
+         (s1 : S1) (s2 : S2) =>
+        拆 hRes 得 (zv, h1, h2);
+        同传(h1 s1, 同对(h2 s2)))。
+
+// 律 15（对应 Dao.Core.Communication.SerialStream.resetWithSurjBridgeSynced）：
+// 若一侧已在 ws 上复位到 zv，且经满射等变读出桥映往另一侧，则两侧达成联合同步。
+律曰 桥传合位律|canon_c_reset_surj_bridge_synced 设阶 u v w z
+  (S1 : Type u) (S2 : Type v) (W : Type w) (Z : Type z)
+  (step1 : S1 → W → S1) (step2 : S2 → W → S2)
+  (q1 : S1 → Z) (q2 : S2 → Z) (mp : S1 → S2)
+  (ws : (@ 串 w) W) (zv : Z)
+  (hReset : (@ 复位 u w z) S1 W Z step1 q1 ws zv)
+  (hBr : (@ 均桥 u v w z) S1 S2 W Z step1 step2 q1 q2 mp)
+  (hSurj : ∀ (s2 : S2), ∃ (s1 : S1), mp s1 = s2) :
+  (@ 齐同 u v w z) S1 S2 W Z step1 step2 q1 q2 ws
+  证 :=
+    拆 hBr 得 (hQ, hEqv);
+    置 hFold : ∀ (ls : (@ 串 w) W) (s1 : S1),
+      mp ((@ 串折 u w) S1 W step1 s1 ls) = (@ 串折 v w) S2 W step2 (mp s1) ls 为
+      λ (ls : (@ 串 w) W) =>
+        析 ls 归 (λ (l : (@ 串 w) W) =>
+          ∀ (s1 : S1),
+            mp ((@ 串折 u w) S1 W step1 s1 l) = (@ 串折 v w) S2 W step2 (mp s1) l) {
+          | 空串 () => λ (s1 : S1) => 同反(mp s1)
+          | 接串 (tok _rest ih) => λ (s1 : S1) =>
+            同传(
+              ih (step1 s1 tok),
+              同映(λ (nx : S2) => (@ 串折 v w) S2 W step2 nx _rest, hEqv s1 tok))
+        };
+    λ (s1 : S1) (s2 : S2) =>
+      拆 (hSurj s2) 得 (u1, hu);
+      置 hs2 : (@ 串折 v w) S2 W step2 s2 ws = mp ((@ 串折 u w) S1 W step1 u1 ws) 为
+        同传(
+          同映(λ (init : S2) => (@ 串折 v w) S2 W step2 init ws, 同对(hu)),
+          同对(hFold ws u1));
+      同传(
+        hReset s1,
+        同对(同传(同映(q2, hs2), 同传(hQ ((@ 串折 u w) S1 W step1 u1 ws), hReset u1))))。
+
+// 律 16（对应 Dao.Core.Communication.SerialStream.surjectiveStreamNeverSyncs）：
+// 单步满射者，任一有限词之复合仍为满射；故只要读出非恒常，绝无任何有限词能令其同步。
+律曰 满射绝合律|canon_c_surj_stream_never_syncs 设阶 u v w z
+  (S1 : Type u) (S2 : Type v) (W : Type w) (Z : Type z)
+  (s10 : S1) (s20 : S2)
+  (step1 : S1 → W → S1) (step2 : S2 → W → S2)
+  (q1 : S1 → Z) (q2 : S2 → Z)
+  (hSurj : ∀ (tok : W) (tgt : S1), ∃ (src : S1), step1 src tok = tgt)
+  (hSep : ∃ (a1 : S1) (a2 : S1), ¬ (q1 a1 = q1 a2))
+  (ws : (@ 串 w) W) :
+  ¬ ((@ 齐同 u v w z) S1 S2 W Z step1 step2 q1 q2 ws)
+  证 :=
+    置 hFoldSurj : ∀ (ls : (@ 串 w) W) (tgt : S1),
+      ∃ (src : S1), (@ 串折 u w) S1 W step1 src ls = tgt 为
+      λ (ls : (@ 串 w) W) =>
+        析 ls 归 (λ (l : (@ 串 w) W) =>
+          ∀ (tgt : S1), ∃ (src : S1), (@ 串折 u w) S1 W step1 src l = tgt) {
+          | 空串 () => λ (tgt : S1) =>
+            (@ 有立 (升 u)) S1 (λ (src : S1) => src = tgt) tgt (同反(tgt))
+          | 接串 (tok _rest ih) => λ (tgt : S1) =>
+            拆 (ih tgt) 得 (mid, hMid);
+            拆 (hSurj tok mid) 得 (src, hSrc);
+            (@ 有立 (升 u)) S1
+              (λ (s0 : S1) => (@ 串折 u w) S1 W step1 (step1 s0 tok) _rest = tgt)
+              src
+              (同传(
+                同映(λ (init : S1) => (@ 串折 u w) S1 W step1 init _rest, hSrc),
+                hMid))
+        };
+    λ (hSync : (@ 齐同 u v w z) S1 S2 W Z step1 step2 q1 q2 ws) =>
+      置 pS : 理境 为 (@ 齐同 u v w z) S1 S2 W Z step1 step2 q1 q2 ws;
+      置 pR : 理境 为
+        ∃ (zv : Z),
+          ((@ 复位 u w z) S1 W Z step1 q1 ws zv) ∧
+          ((@ 复位 v w z) S2 W Z step2 q2 ws zv);
+      拆 ((合左 (pS → pR) (pR → pS)
+            ((@ 齐同合位律 u v w z) S1 S2 W Z s10 s20 step1 step2 q1 q2 ws)) hSync)
+        得 (zv, hRes1, _hRes2);
+      拆 hSep 得 (a1, a2, hNe);
+      拆 (hFoldSurj ws a1) 得 (sa, hsa);
+      拆 (hFoldSurj ws a2) 得 (sb, hsb);
+      hNe (同传(
+        同传(同映(q1, 同对(hsa)), hRes1 sa),
+        同对(同传(同映(q1, 同对(hsb)), hRes1 sb))))。
+
+// ============================================================
+// 第五章：探环·适同步与算子创生（ProbeCycle · OperatorGenesis · AdaptiveSerialSync）
+// ============================================================
+// 问：若被测两态在原动作词上一切观察皆同，探针从何而来？
+//     若允许依据对方回报动态分叉之对话树，同步何时成立？
+// 答：被动全同则绝无任何无神谕词探可分；反之，一旦某动作词产出异读，即可就地合成布尔探针；
+//     动态对话同步仍恰等价于「沿全部分支共同复位到同一读数」。
+
+// 探环二相系统（对应 ProbeCycle.{passive, readOdd, readEven} 之精炼同构）
+// 未探前，两相于间隙位 (-3) 上一切拍皆读假然；单次点探后，偶拍仍暗，奇拍忠实吐露隐相 b。
+定义 探环静察|canon_c_probe_passive (_ph : 然否) (_t : 数) : 然否 := 假然。
+
+定义 探环动察|canon_c_probe_trace (ph : 然否) (t : 数) : 然否 :=
+  析 (隙相 t) 归 (λ (_ : 然否) => 然否) {
+    | 假然 () => 假然
+    | 真然 () => ph
+  }。
+
+// 律 17【反例见证丁】（对应 ProbeCycle.{passive, readOdd, readEven}）：
+// 被动观察在一切拍数上恒为假然（两相不可分）；一次探针介入后，偶拍恒暗而一切奇拍 `2*k+1` 精准显相 ph。
+律曰 探环辨相律|canon_c_probe_cycle_witness :
+  (∀ (ph : 然否) (t : 数), 探环静察 ph t = 假然) ∧
+  ((∀ (ph : 然否) (k : 数), 探环动察 ph (数乘 2 k) = 假然) ∧
+   (∀ (ph : 然否) (k : 数), 探环动察 ph (数继 (数乘 2 k)) = ph))
+  证 :=
+    置 hOddPhase : ∀ (k : 数), 隙相 (数乘 2 k) = 假然 为
+      λ (k : 数) =>
+        (@ 数归 0)
+          (λ (r : 数) => 隙相 (数乘 2 r) = 假然)
+          (同反(假然))
+          (λ (r : 数) (ih : 隙相 (数乘 2 r) = 假然) =>
+            置 hStep : 数乘 2 (数继 r) = 数继 (数继 (数乘 2 r)) 为
+              同传(
+                乘继右 2 r,
+                同反(数继 (数继 (数乘 2 r))));
+            同传(
+              同映(隙相, hStep),
+              同传(
+                同映(λ (b : 然否) => 然反 (然反 b), ih),
+                同反(假然))))
+          k;
+    合立
+      (∀ (ph : 然否) (t : 数), 探环静察 ph t = 假然)
+      ((∀ (ph : 然否) (k : 数), 探环动察 ph (数乘 2 k) = 假然) ∧
+       (∀ (ph : 然否) (k : 数), 探环动察 ph (数继 (数乘 2 k)) = ph))
+      (λ (_ph : 然否) (_t : 数) => 同反(假然))
+      (合立
+        (∀ (ph : 然否) (k : 数), 探环动察 ph (数乘 2 k) = 假然)
+        (∀ (ph : 然否) (k : 数), 探环动察 ph (数继 (数乘 2 k)) = ph)
+        (λ (ph : 然否) (k : 数) =>
+          同延(λ (b : 然否) =>
+            析 b 归 (λ (_ : 然否) => 然否) {
+              | 假然 () => 假然
+              | 真然 () => ph
+            } = 假然,
+            同对(hOddPhase k),
+            同反(假然)))
+        (λ (ph : 然否) (k : 数) =>
+          同延(λ (b : 然否) =>
+            析 (然反 b) 归 (λ (_ : 然否) => 然否) {
+              | 假然 () => 假然
+              | 真然 () => ph
+            } = ph,
+            同对(hOddPhase k),
+            同反(ph))))。
+
+// 无神谕词察与词探（对应 Dao.Core.Communication.OperatorGenesis）
+定义 词察|canon_c_word_obs 设阶 u v w
+  (S : Type u) (A : Type v) (O : Type w)
+  (step : S → A → S) (obs : S → O) (ws : (@ 串 v) A) (st : S) : O :=
+  obs ((@ 串折 u v) S A step st ws)。
+
+定义 词探|canon_c_word_probe 设阶 u v w
+  (S : Type u) (A : Type v) (O : Type w)
+  (step : S → A → S) (obs : S → O) (ws : (@ 串 v) A) (rd : O → 然否) (st : S) : 然否 :=
+  rd ((@ 词察 u v w) S A O step obs ws st)。
+
+定义 察问|canon_c_obs_ask 设阶 u w (S : Type u) (O : Type w) (obs : S → O) (ov : O) (st : S) : 理境 :=
+  obs st = ov。
+
+// 律 18【旗舰 #5】（对应 OperatorGenesis.{sameIffAllWordObsEq, sameRefutesAllWordProbes}）：
+// 续篇全同 `后同` 恰等价于「一切有限动作词之终读数皆同」；
+// 故一旦续篇全同，绝无任何无神谕词探能将两态区分。
+律曰 词察全同律|canon_c_same_iff_all_word_obs_eq 设阶 u v w
+  (S : Type u) (A : Type v) (O : Type w)
+  (step : S → A → S) (obs : S → O) (s1 : S) (s2 : S) :
+  (@ 后同 u v w) S A O step ((@ 察问 u w) S O obs) s1 s2 ↔
+    (∀ (ws : (@ 串 v) A),
+      (@ 词察 u v w) S A O step obs ws s1 = (@ 词察 u v w) S A O step obs ws s2)
+  证 :=
+    合立
+      ((@ 后同 u v w) S A O step ((@ 察问 u w) S O obs) s1 s2 →
+        ∀ (ws : (@ 串 v) A),
+          (@ 词察 u v w) S A O step obs ws s1 = (@ 词察 u v w) S A O step obs ws s2)
+      ((∀ (ws : (@ 串 v) A),
+          (@ 词察 u v w) S A O step obs ws s1 = (@ 词察 u v w) S A O step obs ws s2) →
+        (@ 后同 u v w) S A O step ((@ 察问 u w) S O obs) s1 s2)
+      (λ (hSame : (@ 后同 u v w) S A O step ((@ 察问 u w) S O obs) s1 s2)
+         (ws : (@ 串 v) A) =>
+        置 o2 : O 为 (@ 词察 u v w) S A O step obs ws s2;
+        合右
+          ((@ 词察 u v w) S A O step obs ws s1 = o2 → (@ 词察 u v w) S A O step obs ws s2 = o2)
+          ((@ 词察 u v w) S A O step obs ws s2 = o2 → (@ 词察 u v w) S A O step obs ws s1 = o2)
+          (hSame ws o2)
+          (同反(o2)))
+      (λ (hAll : ∀ (ws : (@ 串 v) A),
+          (@ 词察 u v w) S A O step obs ws s1 = (@ 词察 u v w) S A O step obs ws s2)
+         (ws : (@ 串 v) A) (ov : O) =>
+        置 hEq : (@ 词察 u v w) S A O step obs ws s1 = (@ 词察 u v w) S A O step obs ws s2 为 hAll ws;
+        合立
+          ((@ 词察 u v w) S A O step obs ws s1 = ov → (@ 词察 u v w) S A O step obs ws s2 = ov)
+          ((@ 词察 u v w) S A O step obs ws s2 = ov → (@ 词察 u v w) S A O step obs ws s1 = ov)
+          (λ (h1 : (@ 词察 u v w) S A O step obs ws s1 = ov) => 同传(同对(hEq), h1))
+          (λ (h2 : (@ 词察 u v w) S A O step obs ws s2 = ov) => 同传(hEq, h2)))。
+
+// 律 19【旗舰 #6】（对应 Dao.Core.Communication.OperatorGenesis.probeOfDistinguishingWord）：
+// 无需预喂任何外部神谕 `probe : S → Bool`；只要存在区分词 ws 使两态终读数相异，
+// 即可构造性合成布尔读出器 rd，令词探 (ws, rd) 在 s1 得真然、在 s2 得假然，且反驳续篇全同。
+律曰 异词造探律|canon_c_probe_of_distinguishing_word 设阶 u v w
+  (S : Type u) (A : Type v) (O : Type w)
+  (step : S → A → S) (obs : S → O)
+  (eqO : O → O → 然否)
+  (hEqO : ∀ (x : O) (y : O), eqO x y = 真然 ↔ x = y)
+  (s1 : S) (s2 : S) (ws : (@ 串 v) A)
+  (hNe : ¬ ((@ 词察 u v w) S A O step obs ws s1 = (@ 词察 u v w) S A O step obs ws s2)) :
+  ∃ (rd : O → 然否),
+    ((@ 词探 u v w) S A O step obs ws rd s1 = 真然) ∧
+    (((@ 词探 u v w) S A O step obs ws rd s2 = 假然) ∧
+     (¬ ((@ 后同 u v w) S A O step ((@ 察问 u w) S O obs) s1 s2)))
+  证 :=
+    置 o1 : O 为 (@ 词察 u v w) S A O step obs ws s1;
+    置 rd0 : O → 然否 为 λ (ov : O) => eqO ov o1;
+    置 h1 : (@ 词探 u v w) S A O step obs ws rd0 s1 = 真然 为
+      合右
+        (eqO o1 o1 = 真然 → o1 = o1)
+        (o1 = o1 → eqO o1 o1 = 真然)
+        (hEqO o1 o1) (同反(o1));
+    置 h2 : (@ 词探 u v w) S A O step obs ws rd0 s2 = 假然 为
+      析 ((@ 词探 u v w) S A O step obs ws rd0 s2) 归 (λ (bv : 然否) =>
+        (@ 词探 u v w) S A O step obs ws rd0 s2 = bv →
+        (@ 词探 u v w) S A O step obs ws rd0 s2 = 假然) {
+        | 真然 () => λ (ht : (@ 词探 u v w) S A O step obs ws rd0 s2 = 真然) =>
+          置 o2 : O 为 (@ 词察 u v w) S A O step obs ws s2;
+          空消命 ((@ 词探 u v w) S A O step obs ws rd0 s2 = 假然)
+            (hNe (同对(合左 (eqO o2 o1 = 真然 → o2 = o1) (o2 = o1 → eqO o2 o1 = 真然) (hEqO o2 o1) ht)))
+        | 假然 () => λ (hf : (@ 词探 u v w) S A O step obs ws rd0 s2 = 假然) => hf
+      } (同反((@ 词探 u v w) S A O step obs ws rd0 s2));
+    置 hNotSame : ¬ ((@ 后同 u v w) S A O step ((@ 察问 u w) S O obs) s1 s2) 为
+      λ (hSame : (@ 后同 u v w) S A O step ((@ 察问 u w) S O obs) s1 s2) =>
+        置 pS : 理境 为 (@ 后同 u v w) S A O step ((@ 察问 u w) S O obs) s1 s2;
+        置 pA : 理境 为
+          ∀ (ls : (@ 串 v) A),
+            (@ 词察 u v w) S A O step obs ls s1 = (@ 词察 u v w) S A O step obs ls s2;
+        hNe (合左 (pS → pA) (pA → pS)
+          ((@ 词察全同律 u v w) S A O step obs s1 s2) hSame ws);
+    (@ 有立 (升 (大 w 0))) (O → 然否)
+      (λ (rd : O → 然否) =>
+        ((@ 词探 u v w) S A O step obs ws rd s1 = 真然) ∧
+        (((@ 词探 u v w) S A O step obs ws rd s2 = 假然) ∧
+         (¬ ((@ 后同 u v w) S A O step ((@ 察问 u w) S O obs) s1 s2))))
+      rd0
+      (合立
+        ((@ 词探 u v w) S A O step obs ws rd0 s1 = 真然)
+        (((@ 词探 u v w) S A O step obs ws rd0 s2 = 假然) ∧
+         (¬ ((@ 后同 u v w) S A O step ((@ 察问 u w) S O obs) s1 s2)))
+        h1
+        (合立
+          ((@ 词探 u v w) S A O step obs ws rd0 s2 = 假然)
+          (¬ ((@ 后同 u v w) S A O step ((@ 察问 u w) S O obs) s1 s2))
+          h2 hNotSame))。
+
+// 动态多轮对话树与噪通道适同步（对应 Dao.Core.Communication.AdaptiveSerialSync）
+立型 话树|canon_c_dialogue_tree 归 话树归|canon_c_dialogue_tree_rec 设阶 u v
+  (W : Type u) (O : Type v) : Type (大 u v)
+  | 构 话叶|canon_c_dt_leaf : (@ 话树 u v) W O
+  | 构 话发|canon_c_dt_send (tok : W) (nxt : O → (@ 话树 u v) W O) : (@ 话树 u v) W O。
+
+// 噪通道：关系型转移 move 与关系型回报 report（以积承载，免多构造）
+定义 噪道|canon_c_peer_channel 设阶 u v w
+  (S : Type u) (W : Type v) (O : Type w) : Type (大 u (大 v (大 w 0))) :=
+  (@ 积 (大 u (大 v (大 u 0))) (大 u (大 v (大 u (大 w 0)))))
+    (S → W → S → 理境)
+    (S → W → S → O → 理境)。
+
+定义 道移|canon_c_ch_move 设阶 u v w
+  (S : Type u) (W : Type v) (O : Type w) (ch : (@ 噪道 u v w) S W O) : S → W → S → 理境 :=
+  (@ 积首 (大 u (大 v (大 u 0))) (大 u (大 v (大 u (大 w 0)))))
+    (S → W → S → 理境) (S → W → S → O → 理境) ch。
+
+定义 道报|canon_c_ch_report 设阶 u v w
+  (S : Type u) (W : Type v) (O : Type w) (ch : (@ 噪道 u v w) S W O) : S → W → S → O → 理境 :=
+  (@ 积次 (大 u (大 v (大 u 0))) (大 u (大 v (大 u (大 w 0)))))
+    (S → W → S → 理境) (S → W → S → O → 理境) ch。
+
+// 全支安全且可达非空（对应 AllBranchesSafeAndEnabled）
+定义 支安可达|canon_c_all_branches_safe 设阶 u v w
+  (S : Type u) (W : Type v) (O : Type w)
+  (ch : (@ 噪道 u v w) S W O) (grd : S → 理境) (tree : (@ 话树 v w) W O) : S → 理境 :=
+  析 tree 归 (λ (_ : (@ 话树 v w) W O) => S → 理境) {
+    | 话叶 () => λ (st : S) => grd st
+    | 话发 (tok _nxt ih) => λ (st : S) =>
+      grd st ∧
+      ((∃ (mid : S), (@ 道移 u v w) S W O ch st tok mid) ∧
+       (∀ (mid : S), (@ 道移 u v w) S W O ch st tok mid →
+         (∃ (ov : O), (@ 道报 u v w) S W O ch st tok mid ov) ∧
+         (∀ (ov : O), (@ 道报 u v w) S W O ch st tok mid ov → ih ov mid)))
+  }。
+
+// 实现对话迹（对应 DialogueTrace）
+立型 话迹|canon_c_dialogue_trace 归 话迹归|canon_c_dialogue_trace_rec 设阶 u v w
+  (S : Type u) (W : Type v) (O : Type w)
+  (ch : (@ 噪道 u v w) S W O) : S → (@ 话树 v w) W O → (@ 串 w) O → S → 理境
+  | 构 叶迹|canon_c_dtr_leaf (st : S) :
+      (@ 话迹 u v w) S W O ch st ((@ 话叶 v w) W O) ((@ 空串 w) O) st
+  | 构 发迹|canon_c_dtr_send
+      (st : S) (mid : S) (fin : S) (tok : W)
+      (nxt : O → (@ 话树 v w) W O) (ov : O) (ovs : (@ 串 w) O)
+      (hMv : (@ 道移 u v w) S W O ch st tok mid)
+      (hRp : (@ 道报 u v w) S W O ch st tok mid ov)
+      (hRest : (@ 话迹 u v w) S W O ch mid (nxt ov) ovs fin) :
+      (@ 话迹 u v w) S W O ch st ((@ 话发 v w) W O tok nxt) ((@ 接串 w) O ov ovs) fin。
+
+// 非空性见证：每支安全可达之树必产生至少一条完整对话迹（对应 allBranchesProducesWitness）
+定义 支产迹|canon_c_branch_witness 设阶 u v w
+  (S : Type u) (W : Type v) (O : Type w)
+  (ch : (@ 噪道 u v w) S W O) (grd : S → 理境) (tree : (@ 话树 v w) W O) :
+  ∀ (st : S), (@ 支安可达 u v w) S W O ch grd tree st →
+    ∃ (ovs : (@ 串 w) O) (fin : S),
+      (@ 话迹 u v w) S W O ch st tree ovs fin ∧ grd fin :=
+  析 tree 归 (λ (tr : (@ 话树 v w) W O) =>
+    ∀ (st : S), (@ 支安可达 u v w) S W O ch grd tr st →
+      ∃ (ovs : (@ 串 w) O) (fin : S),
+        (@ 话迹 u v w) S W O ch st tr ovs fin ∧ grd fin) {
+    | 话叶 () => λ (st : S) (hG : grd st) =>
+      (@ 有立 (升 w)) ((@ 串 w) O)
+        (λ (ovs : (@ 串 w) O) => ∃ (fin : S),
+          (@ 话迹 u v w) S W O ch st ((@ 话叶 v w) W O) ovs fin ∧ grd fin)
+        ((@ 空串 w) O)
+        ((@ 有立 (升 u)) S
+          (λ (fin : S) =>
+            (@ 话迹 u v w) S W O ch st ((@ 话叶 v w) W O) ((@ 空串 w) O) fin ∧ grd fin)
+          st
+          (合立
+            ((@ 话迹 u v w) S W O ch st ((@ 话叶 v w) W O) ((@ 空串 w) O) st)
+            (grd st)
+            ((@ 叶迹 u v w) S W O ch st) hG))
+    | 话发 (tok _nxt ih) => λ (st : S)
+        (hSafe : (@ 支安可达 u v w) S W O ch grd ((@ 话发 v w) W O tok _nxt) st) =>
+      拆 hSafe 得 (_hG, hEn, hNext);
+      拆 hEn 得 (mid, hMv);
+      拆 (hNext mid hMv) 得 (hExO, hCont);
+      拆 hExO 得 (ov, hRp);
+      拆 (ih ov mid (hCont ov hRp)) 得 (ovs, fin, hTr, hGf);
+      (@ 有立 (升 w)) ((@ 串 w) O)
+        (λ (os0 : (@ 串 w) O) => ∃ (f0 : S),
+          (@ 话迹 u v w) S W O ch st ((@ 话发 v w) W O tok _nxt) os0 f0 ∧ grd f0)
+        ((@ 接串 w) O ov ovs)
+        ((@ 有立 (升 u)) S
+          (λ (f0 : S) =>
+            (@ 话迹 u v w) S W O ch st ((@ 话发 v w) W O tok _nxt) ((@ 接串 w) O ov ovs) f0 ∧ grd f0)
+          fin
+          (合立
+            ((@ 话迹 u v w) S W O ch st ((@ 话发 v w) W O tok _nxt) ((@ 接串 w) O ov ovs) fin)
+            (grd fin)
+            ((@ 发迹 u v w) S W O ch st mid fin tok _nxt ov ovs hMv hRp hTr) hGf))
+  }。
+
+// 适复位与适同步（对应 AdaptiveNonVacResetsOn 与 AdaptiveSyncedOn）
+定义 适复位|canon_c_adaptive_resets 设阶 u v w z
+  (S : Type u) (W : Type v) (O : Type w) (Z : Type z)
+  (ch : (@ 噪道 u v w) S W O) (ad : S → 理境) (grd : S → 理境)
+  (q : S → Z) (tree : (@ 话树 v w) W O) (zv : Z) : 理境 :=
+  (∃ (st : S), ad st) ∧
+  (∀ (st : S), ad st →
+    (@ 支安可达 u v w) S W O ch grd tree st ∧
+    (∀ (ovs : (@ 串 w) O) (fin : S), (@ 话迹 u v w) S W O ch st tree ovs fin → q fin = zv))。
+
+定义 适同步|canon_c_adaptive_synced 设阶 u1 u2 v w z
+  (S1 : Type u1) (S2 : Type u2) (W : Type v) (O : Type w) (Z : Type z)
+  (ch1 : (@ 噪道 u1 v w) S1 W O) (ch2 : (@ 噪道 u2 v w) S2 W O)
+  (ad1 : S1 → 理境) (ad2 : S2 → 理境)
+  (grd1 : S1 → 理境) (grd2 : S2 → 理境)
+  (q1 : S1 → Z) (q2 : S2 → Z) (tree : (@ 话树 v w) W O) : 理境 :=
+  (∃ (s1 : S1), ad1 s1) ∧
+  ((∃ (s2 : S2), ad2 s2) ∧
+   ((∀ (s1 : S1), ad1 s1 → (@ 支安可达 u1 v w) S1 W O ch1 grd1 tree s1) ∧
+    ((∀ (s2 : S2), ad2 s2 → (@ 支安可达 u2 v w) S2 W O ch2 grd2 tree s2) ∧
+     (∀ (s1 : S1) (os1 : (@ 串 w) O) (t1 : S1) (s2 : S2) (os2 : (@ 串 w) O) (t2 : S2),
+       ad1 s1 → (@ 话迹 u1 v w) S1 W O ch1 s1 tree os1 t1 →
+       ad2 s2 → (@ 话迹 u2 v w) S2 W O ch2 s2 tree os2 t2 →
+       q1 t1 = q2 t2))))。
+
+// 律 20【旗舰 #7】（对应 Dao.Core.Communication.AdaptiveSerialSync.adaptiveSyncIffJointNonVacReset）：
+// 双噪通道沿动态多轮对话树非空同步，当且仅当存在共同读数 zv，使两侧皆沿该树非空复位至 zv。
+律曰 适同合位律|canon_c_adaptive_sync_iff_joint_reset 设阶 u1 u2 v w z
+  (S1 : Type u1) (S2 : Type u2) (W : Type v) (O : Type w) (Z : Type z)
+  (ch1 : (@ 噪道 u1 v w) S1 W O) (ch2 : (@ 噪道 u2 v w) S2 W O)
+  (ad1 : S1 → 理境) (ad2 : S2 → 理境)
+  (grd1 : S1 → 理境) (grd2 : S2 → 理境)
+  (q1 : S1 → Z) (q2 : S2 → Z) (tree : (@ 话树 v w) W O) :
+  (@ 适同步 u1 u2 v w z) S1 S2 W O Z ch1 ch2 ad1 ad2 grd1 grd2 q1 q2 tree ↔
+    (∃ (zv : Z),
+      ((@ 适复位 u1 v w z) S1 W O Z ch1 ad1 grd1 q1 tree zv) ∧
+      ((@ 适复位 u2 v w z) S2 W O Z ch2 ad2 grd2 q2 tree zv))
+  证 :=
+    合立
+      ((@ 适同步 u1 u2 v w z) S1 S2 W O Z ch1 ch2 ad1 ad2 grd1 grd2 q1 q2 tree →
+        ∃ (zv : Z),
+          ((@ 适复位 u1 v w z) S1 W O Z ch1 ad1 grd1 q1 tree zv) ∧
+          ((@ 适复位 u2 v w z) S2 W O Z ch2 ad2 grd2 q2 tree zv))
+      ((∃ (zv : Z),
+          ((@ 适复位 u1 v w z) S1 W O Z ch1 ad1 grd1 q1 tree zv) ∧
+          ((@ 适复位 u2 v w z) S2 W O Z ch2 ad2 grd2 q2 tree zv)) →
+        (@ 适同步 u1 u2 v w z) S1 S2 W O Z ch1 ch2 ad1 ad2 grd1 grd2 q1 q2 tree)
+      (λ (hSync : (@ 适同步 u1 u2 v w z) S1 S2 W O Z ch1 ch2 ad1 ad2 grd1 grd2 q1 q2 tree) =>
+        拆 hSync 得 (hInh1, hInh2, hPref1, hPref2, hEq);
+        拆 hInh1 得 (s10, hs10);
+        拆 hInh2 得 (s20, hs20);
+        拆 ((@ 支产迹 u1 v w) S1 W O ch1 grd1 tree s10 (hPref1 s10 hs10)) 得 (os10, t10, hTr10, _hG10);
+        拆 ((@ 支产迹 u2 v w) S2 W O ch2 grd2 tree s20 (hPref2 s20 hs20)) 得 (os20, t20, hTr20, _hG20);
+        置 zv0 : Z 为 q1 t10;
+        (@ 有立 (升 z)) Z
+          (λ (zv : Z) =>
+            ((@ 适复位 u1 v w z) S1 W O Z ch1 ad1 grd1 q1 tree zv) ∧
+            ((@ 适复位 u2 v w z) S2 W O Z ch2 ad2 grd2 q2 tree zv))
+          zv0
+          (合立
+            ((@ 适复位 u1 v w z) S1 W O Z ch1 ad1 grd1 q1 tree zv0)
+            ((@ 适复位 u2 v w z) S2 W O Z ch2 ad2 grd2 q2 tree zv0)
+            (合立
+              (∃ (st : S1), ad1 st)
+              (∀ (st : S1), ad1 st →
+                (@ 支安可达 u1 v w) S1 W O ch1 grd1 tree st ∧
+                (∀ (ovs : (@ 串 w) O) (fin : S1), (@ 话迹 u1 v w) S1 W O ch1 st tree ovs fin → q1 fin = zv0))
+              ((@ 有立 (升 u1)) S1 ad1 s10 hs10)
+              (λ (s1 : S1) (hs1 : ad1 s1) =>
+                合立
+                  ((@ 支安可达 u1 v w) S1 W O ch1 grd1 tree s1)
+                  (∀ (ovs : (@ 串 w) O) (fin : S1), (@ 话迹 u1 v w) S1 W O ch1 s1 tree ovs fin → q1 fin = zv0)
+                  (hPref1 s1 hs1)
+                  (λ (os1 : (@ 串 w) O) (t1 : S1) (hTr1 : (@ 话迹 u1 v w) S1 W O ch1 s1 tree os1 t1) =>
+                    同传(
+                      hEq s1 os1 t1 s20 os20 t20 hs1 hTr1 hs20 hTr20,
+                      同对(hEq s10 os10 t10 s20 os20 t20 hs10 hTr10 hs20 hTr20)))))
+            (合立
+              (∃ (st : S2), ad2 st)
+              (∀ (st : S2), ad2 st →
+                (@ 支安可达 u2 v w) S2 W O ch2 grd2 tree st ∧
+                (∀ (ovs : (@ 串 w) O) (fin : S2), (@ 话迹 u2 v w) S2 W O ch2 st tree ovs fin → q2 fin = zv0))
+              ((@ 有立 (升 u2)) S2 ad2 s20 hs20)
+              (λ (s2 : S2) (hs2 : ad2 s2) =>
+                合立
+                  ((@ 支安可达 u2 v w) S2 W O ch2 grd2 tree s2)
+                  (∀ (ovs : (@ 串 w) O) (fin : S2), (@ 话迹 u2 v w) S2 W O ch2 s2 tree ovs fin → q2 fin = zv0)
+                  (hPref2 s2 hs2)
+                  (λ (os2 : (@ 串 w) O) (t2 : S2) (hTr2 : (@ 话迹 u2 v w) S2 W O ch2 s2 tree os2 t2) =>
+                    同对(hEq s10 os10 t10 s2 os2 t2 hs10 hTr10 hs2 hTr2))))))
+      (λ (hJoint : ∃ (zv : Z),
+          ((@ 适复位 u1 v w z) S1 W O Z ch1 ad1 grd1 q1 tree zv) ∧
+          ((@ 适复位 u2 v w z) S2 W O Z ch2 ad2 grd2 q2 tree zv)) =>
+        拆 hJoint 得 (zv, hR1, hR2);
+        拆 hR1 得 (hInh1, hAll1);
+        拆 hR2 得 (hInh2, hAll2);
+        置 pP1 : 理境 为 ∀ (s1 : S1), ad1 s1 → (@ 支安可达 u1 v w) S1 W O ch1 grd1 tree s1;
+        置 pP2 : 理境 为 ∀ (s2 : S2), ad2 s2 → (@ 支安可达 u2 v w) S2 W O ch2 grd2 tree s2;
+        置 pEq : 理境 为
+          ∀ (s1 : S1) (os1 : (@ 串 w) O) (t1 : S1) (s2 : S2) (os2 : (@ 串 w) O) (t2 : S2),
+            ad1 s1 → (@ 话迹 u1 v w) S1 W O ch1 s1 tree os1 t1 →
+            ad2 s2 → (@ 话迹 u2 v w) S2 W O ch2 s2 tree os2 t2 →
+            q1 t1 = q2 t2;
+        合立 (∃ (s1 : S1), ad1 s1) ((∃ (s2 : S2), ad2 s2) ∧ (pP1 ∧ (pP2 ∧ pEq))) hInh1
+          (合立 (∃ (s2 : S2), ad2 s2) (pP1 ∧ (pP2 ∧ pEq)) hInh2
+            (合立 pP1 (pP2 ∧ pEq)
+              (λ (s1 : S1) (hs1 : ad1 s1) =>
+                合左
+                  ((@ 支安可达 u1 v w) S1 W O ch1 grd1 tree s1)
+                  (∀ (ovs : (@ 串 w) O) (fin : S1), (@ 话迹 u1 v w) S1 W O ch1 s1 tree ovs fin → q1 fin = zv)
+                  (hAll1 s1 hs1))
+              (合立 pP2 pEq
+                (λ (s2 : S2) (hs2 : ad2 s2) =>
+                  合左
+                    ((@ 支安可达 u2 v w) S2 W O ch2 grd2 tree s2)
+                    (∀ (ovs : (@ 串 w) O) (fin : S2), (@ 话迹 u2 v w) S2 W O ch2 s2 tree ovs fin → q2 fin = zv)
+                    (hAll2 s2 hs2))
+                (λ (s1 : S1) (os1 : (@ 串 w) O) (t1 : S1)
+                   (s2 : S2) (os2 : (@ 串 w) O) (t2 : S2)
+                   (hs1 : ad1 s1) (hTr1 : (@ 话迹 u1 v w) S1 W O ch1 s1 tree os1 t1)
+                   (hs2 : ad2 s2) (hTr2 : (@ 话迹 u2 v w) S2 W O ch2 s2 tree os2 t2) =>
+                  同传(
+                    (合右
+                      ((@ 支安可达 u1 v w) S1 W O ch1 grd1 tree s1)
+                      (∀ (ovs : (@ 串 w) O) (fin : S1), (@ 话迹 u1 v w) S1 W O ch1 s1 tree ovs fin → q1 fin = zv)
+                      (hAll1 s1 hs1)) os1 t1 hTr1,
+                    同对((合右
+                      ((@ 支安可达 u2 v w) S2 W O ch2 grd2 tree s2)
+                      (∀ (ovs : (@ 串 w) O) (fin : S2), (@ 话迹 u2 v w) S2 W O ch2 s2 tree ovs fin → q2 fin = zv)
+                      (hAll2 s2 hs2)) os2 t2 hTr2)))))))。
