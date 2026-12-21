@@ -30,11 +30,11 @@ test('交接须为每席留足撤回空间，预留不写入模拟票', () => {
   const reserve = r => handoff([r], {reserveWithdrawals: true});
   // Fill the record with ignored deliveries. Use the actual withdrawal
   // history to size the gap and ASCII text for the last few bytes.
-  function nearLimit(target) {
+  function nearLimit(target, base = pair) {
     const spare = maxBytes - Buffer.byteLength(handoff([target]));
     const old = change(pair, {type: 'redeliver', actor: '丙'}).events.at(-1);
     const step = Buffer.byteLength(',' + JSON.stringify(old));
-    const large = structuredClone(pair);
+    const large = structuredClone(base);
     large.events.push(...Array(Math.floor(spare / step)).fill(old));
     large.first.action += 'x'.repeat(spare % step);
     return large;
@@ -52,6 +52,19 @@ test('交接须为每席留足撤回空间，预留不写入模拟票', () => {
   }
   assert.equal(Buffer.byteLength(reserve(current)), maxBytes);
   assert.deepEqual(review(current).consent.active, []);
+
+  // The old self-report must fit alongside every withdrawal and release.
+  const waiting = reflect(change(pair, {type: 'pause', actor: '丙'}));
+  const rewrite = r => reflect(r, {...note, kept: '待核'});
+  const release = r => change(withdraw(withdraw(r, '甲'), '乙'), {type: 'resume', actor: '丙'});
+  const fits = nearLimit(release(rewrite(waiting)), waiting);
+  assert.equal(reserve(rewrite(fits)), handoff([rewrite(fits)]));
+  assert.equal(Buffer.byteLength(reserve(release(rewrite(fits)))), maxBytes);
+  const extra = {...fits, first: {...fits.first, action: fits.first.action + 'x'}};
+  const before = reserve(extra);
+  assert.doesNotThrow(() => handoff([rewrite(extra)]));
+  assert.throws(() => reserve(rewrite(extra)), /file size/);
+  assert.equal(reserve(extra), before);
 });
 
 test('同一改判可以留下两种后续行动，自述不产生证据、表态或执行授权', () => {
@@ -79,6 +92,54 @@ test('同一改判可以留下两种后续行动，自述不产生证据、表�
     return reopened.history[0].versions[1].reflection.next;
   });
   assert.deepEqual(actions, [note.next, '仍按原计划出门。']);
+});
+
+test('同稿只按保存顺序保留改动，重存不添项，改回旧说仍留痕', () => {
+  const first = reflect(begin(initial, '怀疑', '先问', 1));
+  const reordered = Object.fromEntries(Object.entries(note).reverse());
+  assert.equal(handoff([reflect(first, reordered)]), handoff([first]));
+  assert.equal(JSON.parse(handoff([first])).schema, 'wen-review-v2');
+  const past = [note];
+  let round = first;
+  for (const key of Object.keys(note)) {
+    const updated = {...past.at(-1), [key]: '未定'};
+    const saved = reflect(round, updated);
+    assert.equal(handoff([reflect(saved, updated)]), handoff([saved]));
+    assert.deepEqual(saved.versions[0].earlierReflections, past);
+    past.push(updated);
+    round = saved;
+  }
+  const restored = reflect(round);
+  const revised = change(restored, {type: 'reconsider', text: usable});
+  const next = begin(usable, '接受', '问站点', 1);
+  const wire = handoff([revised, next]);
+  assert.equal(JSON.parse(wire).schema, 'wen-review-v5');
+  const {history} = receive(wire);
+  assert.equal(handoff(history), wire);
+  assert.deepEqual(history[0].versions[0], {...first.versions[0], earlierReflections: past});
+  assert.deepEqual(history[0].versions[1], next.versions[0]);
+  assert.deepEqual(history[1], next);
+});
+
+test('旧自述须逐条合法、相邻有别且有末次自述，格式核对不能证实内容', () => {
+  const first = reflect(endorse(begin(usable, '接受', '取件', 1), '甲'));
+  const latest = {...note, next: '改去站点'};
+  const wire = handoff([execute(reflect(first, latest))]);
+  const edit = fn => {
+    const data = JSON.parse(wire);
+    fn(data.rounds[0].versions[0], data);
+    return JSON.stringify(data);
+  };
+  for (const bad of [null, [], note, [null], [{...note, kept: ''}], [{...note, approved: true}],
+    [note, {next: '未定'}], [note, latest], [note, Object.fromEntries(Object.entries(note).reverse())]]) {
+    assert.throws(() => receive(edit(v => { v.earlierReflections = bad; })), TypeError);
+  }
+  assert.throws(() => receive(edit(v => { delete v.reflection; })), TypeError);
+  assert.throws(() => receive(edit(v => { delete v.earlierReflections; })), /版本/);
+  assert.throws(() => receive(edit((v, d) => { d.schema = 'wen-review-v4'; })), /版本/);
+  const plausible = edit(v => { v.earlierReflections[0].reason = '未定'; });
+  const [edited] = receive(plausible).history;
+  assert.deepEqual(review(edited), review(execute(first)));
 });
 
 test('双轮往返保留同一稿的两种行动，接手人独立初判且不继承票', () => {

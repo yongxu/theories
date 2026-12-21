@@ -25,13 +25,25 @@ const issue = r => change(r, {type: 'execute'});
 // the reader's free-text field. No action is inferred from a vote.
 function checkFirstNote(packet) {
   const [first] = receive(packet).history;
-  const {claim, reflection} = first.versions.at(-1);
+  const {claim, reflection, earlierReflections} = first.versions.at(-1);
   const original = JSON.stringify(claim);
   assert.equal(inspectClaim(original).report.kind, 'holds');
-  return inspectClaim(reviseClaim(original, reflection.next)).report;
+  const earliest = earlierReflections?.[0] ?? reflection;
+  return inspectClaim(reviseClaim(original, earliest.next)).report;
 }
 
-test('暂缓能拦住生成，但接手人可能已经认不出前次遗漏', () => {
+// Compare with the same record retaining only the latest self-report.
+// The original program's replay (1d05a78e53) is documented in REWRITE.zh.md.
+function latestOnly(packet) {
+  const [first] = receive(packet).history;
+  const draft = first.versions.at(-1);
+  assert.equal(draft.earlierReflections.length, 1);
+  assert.equal(draft.reflection.next, full);
+  delete draft.earlierReflections;
+  return save(first);
+}
+
+test('同稿改写后仍能查回前次遗漏，只留末次自述则两份整包相同', () => {
   const first = begin(initial, '接受', '有码就去取件', 2);
   assert.deepEqual(review(first).current.report.counterexamples, ['early', 'down']);
   let revised = change(first, {type: 'reconsider', text: reviseClaim(initial, kept)});
@@ -48,8 +60,8 @@ test('暂缓能拦住生成，但接手人可能已经认不出前次遗漏', ()
     const done = issue(released);
     assert.throws(() => note(done, partial, '待核'), /已经生成/);
 
-    // Alternative at the earlier fork: use the existing next round,
-    // before overwriting the first self-report. It must seek its own votes.
+    // Alternatively, start another round before revising the first
+    // self-report. It must seek its own votes.
     const incoming = receive(before);
     const other = finishNote(begin(incoming.text, '怀疑', '核对取件条件', 2, incoming.paused));
     assert.deepEqual(review(other).consent.active, []);
@@ -59,15 +71,22 @@ test('暂缓能拦住生成，但接手人可能已经认不出前次遗漏', ()
   });
 
   const [a, b] = paths;
-  assert.equal(a.after, b.after);
-  assert.equal(a.done, b.done);
+  for (const key of ['after', 'done']) {
+    const legacy = latestOnly(a[key]);
+    assert.equal(legacy, latestOnly(b[key]));
+    assert.equal(JSON.parse(legacy).schema, 'wen-review-v4');
+    assert.equal(checkFirstNote(legacy).kind, 'holds');
+    for (const path of paths) {
+      assert.equal(JSON.parse(path[key]).schema, 'wen-review-v5');
+      assert.ok(Buffer.byteLength(path[key]) > Buffer.byteLength(legacy));
+    }
+  }
   assert.deepEqual(review(receive(a.done).history[0]).list.actors, ['甲', '乙']);
-  assert.equal(checkFirstNote(a.after).kind, 'holds');
   // Losing the fact that somebody made this mistake is not losing the
   // counterexample. Given the disputed sentence, the last file suffices.
-  const late = receive(a.done).text;
+  const late = receive(latestOnly(a.done)).text;
   assert.deepEqual(inspectClaim(reviseClaim(late, partial)).report.counterexamples, ['early']);
-  for (const key of ['before', 'separate']) {
+  for (const key of ['before', 'after', 'done', 'separate']) {
     assert.notEqual(a[key], b[key]);
     assert.deepEqual(checkFirstNote(a[key]).counterexamples, ['early']);
     assert.equal(checkFirstNote(b[key]).kind, 'holds');

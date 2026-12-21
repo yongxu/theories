@@ -20,12 +20,38 @@ function validNote(value) {
 
 // These are the writer's words about a particular draft. They carry no
 // votes and are never used to check the claim or generate the list.
+const reflectionKeys = ['reason', 'kept', 'next', 'reopen'];
+
+function sameReflection(a, b) {
+  return reflectionKeys.every(key => a[key] === b[key]);
+}
+
 function checkReflection(note) {
-  const keys = ['reason', 'kept', 'next', 'reopen'];
-  fields(note, keys);
-  if (!keys.every(key => validNote(note[key]))) {
+  fields(note, reflectionKeys);
+  if (!reflectionKeys.every(key => validNote(note[key]))) {
     throw new TypeError('自述四项各写 1 至 500 个字。还没想清的地方可以写「未定」。');
   }
+}
+
+function checkDraft(entry) {
+  const recorded = Object.hasOwn(entry ?? {}, 'reflection');
+  const revised = Object.hasOwn(entry ?? {}, 'earlierReflections');
+  fields(entry, revised ? ['claim', 'hinted', 'reflection', 'earlierReflections']
+    : recorded ? ['claim', 'hinted', 'reflection'] : ['claim', 'hinted']);
+  if (recorded) checkReflection(entry.reflection);
+  if (revised) {
+    const earlier = entry.earlierReflections;
+    if (!Array.isArray(earlier) || !earlier.length) throw new TypeError('请核对本稿的旧自述。');
+    // A return to an earlier answer is a change. Resaving the same one isn't.
+    let next = entry.reflection;
+    for (let i = earlier.length - 1; i >= 0; i--) {
+      checkReflection(earlier[i]);
+      if (sameReflection(earlier[i], next)) throw new TypeError('同稿相邻的自述应有改动。');
+      next = earlier[i];
+    }
+  }
+  if (typeof entry.hinted !== 'boolean') throw new TypeError('请核对提示记录。');
+  return inspectClaim(serializeJson(entry.claim));
 }
 
 // Opening a row refers to the first draft's current table, even when
@@ -78,13 +104,7 @@ export function review(round) {
   if (!Array.isArray(versions) || versions.length !== consent.version) {
     throw new TypeError('原话与表态的版本数不符。');
   }
-  const claims = versions.map(entry => {
-    const recorded = Object.hasOwn(entry ?? {}, 'reflection');
-    fields(entry, recorded ? ['claim', 'hinted', 'reflection'] : ['claim', 'hinted']);
-    if (recorded) checkReflection(entry.reflection);
-    if (typeof entry.hinted !== 'boolean') throw new TypeError('请核对提示记录。');
-    return inspectClaim(serializeJson(entry.claim));
-  });
+  const claims = versions.map(checkDraft);
   if (hasInquiry) checkInquiry(first.inquiry, claims[0].record.bundle.current);
   const current = claims.at(-1);
   const {record, report} = current;
@@ -114,7 +134,14 @@ export function change(round, command) {
   else if (type === 'reflect') {
     fields(command, ['type', 'reflection']);
     checkReflection(command.reflection);
-    versions[v - 1] = {...versions[v - 1], reflection: {...command.reflection}};
+    const draft = versions[v - 1];
+    if (!draft.reflection || !sameReflection(draft.reflection, command.reflection)) {
+      const updated = {...draft, reflection: {...command.reflection}};
+      if (draft.reflection) {
+        updated.earlierReflections = [...(draft.earlierReflections ?? []), {...draft.reflection}];
+      }
+      versions[v - 1] = updated;
+    }
   } else if (type === 'reconsider') {
     versions.push(version(text));
     events.push({type, version: v + 1});
@@ -141,7 +168,7 @@ export function change(round, command) {
 function encodeArchive(rounds, reserveWithdrawals = false) {
   if (!Array.isArray(rounds) || !rounds.length) throw new TypeError('交接记录为空。');
   let previous, list, consent;
-  let hasPause = false, hasInquiry = false, hasReflection = false;
+  let hasEarlier = false, hasPause = false, hasInquiry = false, hasReflection = false;
   for (const round of rounds) {
     const result = review(round);
     // A new file can start from the last draft of a full archive. Within
@@ -154,13 +181,14 @@ function encodeArchive(rounds, reserveWithdrawals = false) {
     hasPause ||= inherited.length > 0 || round.events.some(e => e.type === 'pause' || e.type === 'resume');
     hasInquiry ||= Object.hasOwn(round.first, 'inquiry');
     hasReflection ||= round.versions.some(v => Object.hasOwn(v, 'reflection'));
+    hasEarlier ||= round.versions.some(v => Object.hasOwn(v, 'earlierReflections'));
     const first = serializeJson(round.versions[0].claim);
     if (previous && first !== previous) throw new Error('接手的原话或材料与上一轮末稿不符。');
     previous = serializeJson(round.versions.at(-1).claim);
     list = result.list;
     consent = result.consent;
   }
-  const schema = hasPause ? 'wen-review-v4'
+  const schema = hasEarlier ? 'wen-review-v5' : hasPause ? 'wen-review-v4'
     : hasInquiry ? 'wen-review-v3' : hasReflection ? 'wen-review-v2' : 'wen-review-v1';
   // Withdrawals and releases do not change each other's size or sequence.
   // Reserve space for both, in any order, without writing either to the file.
@@ -186,7 +214,7 @@ export function receive(text) {
     return {text: serializeJson(data), history: [], paused: []};
   }
   fields(data, ['schema', 'list', 'rounds']);
-  if (!['wen-review-v1', 'wen-review-v2', 'wen-review-v3', 'wen-review-v4'].includes(data.schema)) {
+  if (!['wen-review-v1', 'wen-review-v2', 'wen-review-v3', 'wen-review-v4', 'wen-review-v5'].includes(data.schema)) {
     throw new TypeError('请打开单句文件或交接记录。');
   }
   const {schema, list: expected, paused} = encodeArchive(data.rounds);
