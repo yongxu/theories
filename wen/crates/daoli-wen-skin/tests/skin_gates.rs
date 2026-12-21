@@ -4,8 +4,9 @@
 
 use daoli_wen_li::{LiError, Rejection, WenLiLaw, Xing};
 use daoli_wen_skin::{
-    admit_source, admit_unit, elaborate_unit, parse_term, parse_wenz, to_wenz_en, to_wenz_zh, unit_to_wenz,
-    Kw, Skin, SkinError, SkinSideTable, Term, UnitNames, KEYWORDS,
+    admit_source, admit_unit, elaborate_unit, parse_term, parse_wenz, parse_wenz_with_spans,
+    to_wenz_en, to_wenz_zh, unit_to_wenz, Kw, Skin, SkinError, SkinSideTable, Term, UnitNames,
+    KEYWORDS,
 };
 use daoli_wen_ti::{CommitError, FaceId, Fuel, Role, RootId, Store};
 
@@ -56,6 +57,71 @@ fn keyword_table_is_a_bijection() {
     assert_eq!(zh.len(), n);
     assert_eq!(en.len(), n);
     assert!(KEYWORDS.iter().any(|k| k.0 == Kw::Zi && k.1 == "子"));
+}
+
+#[test]
+fn spans_track_written_terms_and_only_explicit_parameters() {
+    let src = r#"(子 A|"前提 ; (出 律 藏 一|one)"|"empty")
+    (子 B (格 2)
+      (出 体 透 箱 箱归 (理) () : (型 零) (构 装 ([前提 : 理境]) : 箱))
+      ; (出 律 藏 一|one (理) ([前提 : 理境]) : 理境 := 前提)
+      (出 律 藏 一|one (理) ([命題 : 理境] [前提𠀀 : 命題])
+        : (全 ([内层 : 命題]) 命題) ; type ends before the comment
+        := (函 ([内层 : 命題]) 前提𠀀)   )
+      (出 用 立 据 (验) () : 理境 ))"#;
+    let (units, spans) = parse_wenz_with_spans(src, Skin::Zh).unwrap();
+    assert_eq!(units, parse_wenz(src, Skin::Zh).unwrap());
+    assert_eq!(spans.len(), 2);
+    assert!(spans[0].is_empty());
+    assert_eq!(spans[1].len(), 3);
+    let ind = &spans[1][0];
+    assert!(ind.params.is_empty());
+    assert_eq!(&src[ind.name.clone()], "箱");
+    assert!(ind.value.is_none());
+    let law = &spans[1][1];
+    assert_eq!(law.decl.start, src.rfind("(出 律").unwrap());
+    assert!(src[law.decl.clone()].ends_with("前提𠀀)   )"));
+    assert_eq!(&src[law.name.clone()], "一|one");
+    assert_eq!(law.params.len(), 2);
+    assert_eq!(&src[law.params[0].clone()], "命題");
+    assert_eq!(&src[law.params[1].clone()], "前提𠀀");
+    assert_eq!(law.params[1].start, src.find("前提𠀀").unwrap());
+    assert_eq!(&src[law.ty.clone()], "(全 ([内层 : 命題]) 命題)");
+    assert_eq!(&src[law.value.clone().unwrap()], "(函 ([内层 : 命題]) 前提𠀀)");
+    let posited = &spans[1][2];
+    assert_eq!(&src[posited.ty.clone()], "理境");
+    assert!(posited.value.is_none());
+}
+
+#[test]
+fn spans_follow_english_source_order_and_preserve_parse_errors() {
+    let src = "(zi A (out lv hidden id|同 (li) ([h : P]) : P := h ; trailing\r\n))";
+    let (_, spans) = parse_wenz_with_spans(src, Skin::En).unwrap();
+    let id = &spans[0][0];
+    assert_eq!(&src[id.name.clone()], "id|同");
+    assert_eq!(&src[id.value.clone().unwrap()], "h");
+    for bad in ["(zi A (out lv hidden id (li) ([h : ]) : P := h))", "(zi A|\""] {
+        assert_eq!(
+            parse_wenz_with_spans(bad, Skin::En).unwrap_err(),
+            parse_wenz(bad, Skin::En).unwrap_err()
+        );
+    }
+}
+
+#[test]
+fn spans_locate_the_rejected_item_even_on_type_mismatch() {
+    let src = "(子 BAD (出 用 透 对 (理) () : 然否 := 真然) (出 律 藏 伪证|bogus (理) () : 空 := 真立))";
+    let (_, spans) = parse_wenz_with_spans(src, Skin::Zh).unwrap();
+    let Err(SkinError::Commit {
+        error: CommitError::Law(Rejection { item: Some(i), error: LiError::TypeMismatch }),
+        ..
+    }) = with_logic(src) else {
+        panic!("expected a type mismatch on the second declaration");
+    };
+    let bad = &spans[0][i.0 as usize];
+    assert_eq!(&src[bad.decl.clone()], "(出 律 藏 伪证|bogus (理) () : 空 := 真立)");
+    assert_eq!(&src[bad.ty.clone()], "空");
+    assert_eq!(&src[bad.value.clone().unwrap()], "真立");
 }
 
 #[test]

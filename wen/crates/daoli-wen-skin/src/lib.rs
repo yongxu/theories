@@ -6,7 +6,8 @@
 //!
 //! * [`parse_wenz`] reads top-level `(子 ID|"zh"|"en" [(格 n)] decl…)` units in
 //!   either skin ([`Skin::Zh`] or [`Skin::En`]); inside a declaration `子` is an
-//!   ordinary identifier, never a new unit.
+//!   ordinary identifier, never a new unit. [`parse_wenz_with_spans`] also
+//!   records where declarations and their explicit parameters were written.
 //! * [`elaborate_unit`] lowers one unit into a [`daoli_wen_ti::Yun`] of
 //!   [`daoli_wen_li::Xing`] nodes and closes it: one item per declaration, an
 //!   inductive as an item whose `Shown` body *is* its `Ind` node, `析` compiled
@@ -48,7 +49,7 @@ pub use elab::{admit_source, admit_unit, elaborate_unit, Elaborated, FORMAT_VERS
 pub use error::SkinError;
 pub use keywords::{Kw, Skin, KEYWORDS};
 pub use lexer::{tokenize, Token, TokenKind};
-pub use parser::{parse_term, parse_wenz};
+pub use parser::{parse_term, parse_wenz, parse_wenz_with_spans, DeclSpans};
 pub use printer::{
     candidate_to_wenz, to_wenz, to_wenz_en, to_wenz_zh, unit_to_wenz, zi_to_wenz,
 };

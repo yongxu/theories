@@ -4,6 +4,7 @@ use alloc::boxed::Box;
 use alloc::format;
 use alloc::string::String;
 use alloc::vec::Vec;
+use core::ops::Range;
 
 use daoli_wen_ti::{Reach, Role};
 
@@ -18,6 +19,22 @@ const MAX_LEVEL_LIT: u32 = 128;
 
 type R<T> = Result<T, SkinError>;
 
+/// Half-open UTF-8 byte ranges in the original `.wenz` input. These describe
+/// surface syntax only. They carry no claim about which assumptions were used.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct DeclSpans {
+    /// Entire declaration, including its parentheses.
+    pub decl: Range<usize>,
+    /// Declared name, including both spellings when written as a pair.
+    pub name: Range<usize>,
+    /// One name per [`DeclAst::params`] entry. Excludes nested binders and fields.
+    pub params: Vec<Range<usize>>,
+    /// Written type after the declaration's colon.
+    pub ty: Range<usize>,
+    /// Written term after `:=`, absent for inductives and posited declarations.
+    pub value: Option<Range<usize>>,
+}
+
 struct P<'a> {
     toks: &'a [Token],
     i: usize,
@@ -31,6 +48,18 @@ impl<'a> P<'a> {
             .get(self.i)
             .or_else(|| self.toks.last())
             .map_or(0, |t| t.pos)
+    }
+
+    /// A successfully parsed name, term or declaration always ends in an
+    /// unescaped atom or ')'. The next token's offset would include trivia.
+    fn span_from(&self, start: usize) -> Range<usize> {
+        let last = &self.toks[self.i - 1];
+        let width = match &last.kind {
+            TokenKind::Atom(s) => s.len(),
+            TokenKind::RParen => 1,
+            _ => unreachable!("name, term or declaration terminator"),
+        };
+        start..last.pos + width
     }
 
     fn err<X>(&self, msg: impl Into<String>) -> R<X> {
@@ -178,20 +207,20 @@ impl<'a> P<'a> {
 
     // ------------------------------------------------------------ terms
 
-    fn binder(&mut self) -> R<Binder> {
-        self.expect(TokenKind::LBracket, "`[`")?;
-        let name = String::from(self.atom()?);
-        self.expect(TokenKind::Colon, "`:` in a binder")?;
-        let ty = self.term()?;
-        self.expect(TokenKind::RBracket, "`]` after a binder")?;
-        Ok(Binder { name, ty })
-    }
-
-    fn binders(&mut self) -> R<Vec<Binder>> {
+    fn binders(&mut self, mut names: Option<&mut Vec<Range<usize>>>) -> R<Vec<Binder>> {
         self.expect(TokenKind::LParen, "`(` before binders")?;
         let mut v = Vec::new();
         while !self.at(&TokenKind::RParen) {
-            v.push(self.binder()?);
+            self.expect(TokenKind::LBracket, "`[`")?;
+            let start = self.pos();
+            let name = String::from(self.atom()?);
+            if let Some(names) = &mut names {
+                names.push(start..start + name.len());
+            }
+            self.expect(TokenKind::Colon, "`:` in a binder")?;
+            let ty = self.term()?;
+            self.expect(TokenKind::RBracket, "`]` after a binder")?;
+            v.push(Binder { name, ty });
         }
         self.bump()?;
         Ok(v)
@@ -258,7 +287,7 @@ impl<'a> P<'a> {
             if is_kw(s, Kw::Forall, sk) || is_kw(s, Kw::Fun, sk) {
                 let pi = is_kw(s, Kw::Forall, sk);
                 self.bump()?;
-                let binders = self.binders()?;
+                let binders = self.binders(None)?;
                 if binders.is_empty() {
                     return self.err("a binder form needs at least one binder");
                 }
@@ -326,7 +355,8 @@ impl<'a> P<'a> {
 
     // ------------------------------------------------------------ declarations
 
-    fn decl(&mut self) -> R<DeclAst> {
+    fn decl(&mut self, spans: Option<&mut Vec<DeclSpans>>) -> R<DeclAst> {
+        let start = self.pos();
         self.expect(TokenKind::LParen, "`(` opening a declaration")?;
         let sk = self.skin;
         let w = self.atom()?;
@@ -360,7 +390,9 @@ impl<'a> P<'a> {
             self.i -= 1;
             return self.err(format!("expected a body keyword, found `{}`", w));
         };
+        let name_start = self.pos();
         let name = self.dual()?;
+        let name_span = self.span_from(name_start);
         let rec_name = if role == Role::Ti && body != BodyKind::Posited && matches!(self.peek(), Some(TokenKind::Atom(_)))
         {
             Some(self.dual()?)
@@ -399,17 +431,21 @@ impl<'a> P<'a> {
             }
         }
         self.bump()?;
-        let params = self.binders()?;
+        let mut param_names = Vec::new();
+        let params = self.binders(spans.as_ref().map(|_| &mut param_names))?;
         self.expect(TokenKind::Colon, "`:` before the type")?;
+        let ty_start = self.pos();
         let ty = self.term()?;
+        let ty_span = self.span_from(ty_start);
         let mut ctors = Vec::new();
         let mut value = None;
+        let mut value_span = None;
         if rec_name.is_some() {
             while self.paren_kw(Kw::Ctor) {
                 self.bump()?;
                 self.bump()?;
                 let name = self.dual()?;
-                let fields = self.binders()?;
+                let fields = self.binders(None)?;
                 self.expect(TokenKind::Colon, "`:` before a constructor's type")?;
                 let ret = self.term()?;
                 self.expect(TokenKind::RParen, "`)` closing a constructor")?;
@@ -417,13 +453,24 @@ impl<'a> P<'a> {
             }
         } else if body != BodyKind::Posited {
             self.expect(TokenKind::Assign, "`:=` before the body")?;
+            let value_start = self.pos();
             value = Some(self.term()?);
+            value_span = Some(self.span_from(value_start));
         }
         self.expect(TokenKind::RParen, "`)` closing a declaration")?;
+        if let Some(spans) = spans {
+            spans.push(DeclSpans {
+                decl: self.span_from(start),
+                name: name_span,
+                params: param_names,
+                ty: ty_span,
+                value: value_span,
+            });
+        }
         Ok(DeclAst { reach, role, body, name, rec_name, univs, walls, params, ty, ctors, value })
     }
 
-    fn unit(&mut self) -> R<UnitAst> {
+    fn unit(&mut self, mut spans: Option<&mut Vec<DeclSpans>>) -> R<UnitAst> {
         self.expect(TokenKind::LParen, "`(` opening a unit")?;
         if !self.atom_is(Kw::Zi) {
             return self.err("a top-level form must be a unit (子 / zi)");
@@ -460,7 +507,7 @@ impl<'a> P<'a> {
             if self.peek().is_none() {
                 return self.err("unit not closed");
             }
-            decls.push(self.decl()?);
+            decls.push(self.decl(spans.as_deref_mut())?);
         }
         self.bump()?;
         Ok(UnitAst { id, zh_label, en_label, stratum, decls })
@@ -491,12 +538,32 @@ fn check_token_depth(toks: &[Token]) -> R<()> {
 
 /// Parse every top-level unit of `.wenz` text written in `skin`.
 pub fn parse_wenz(src: &str, skin: Skin) -> Result<Vec<UnitAst>, SkinError> {
+    parse_units(src, skin, None)
+}
+
+/// Parse as [`parse_wenz`], also returning source ranges indexed by unit and
+/// declaration in the same order as the AST. Within a unit, a law rejection's
+/// item index identifies the corresponding declaration, even on failed admission.
+pub fn parse_wenz_with_spans(
+    src: &str,
+    skin: Skin,
+) -> Result<(Vec<UnitAst>, Vec<Vec<DeclSpans>>), SkinError> {
+    let mut spans = Vec::new();
+    let units = parse_units(src, skin, Some(&mut spans))?;
+    Ok((units, spans))
+}
+
+fn parse_units(src: &str, skin: Skin, mut spans: Option<&mut Vec<Vec<DeclSpans>>>) -> R<Vec<UnitAst>> {
     let toks = tokenize(src)?;
     check_token_depth(&toks)?;
     let mut p = P { toks: &toks, i: 0, skin, depth: 0 };
     let mut units = Vec::new();
     while p.peek().is_some() {
-        units.push(p.unit()?);
+        let mut decls = Vec::new();
+        units.push(p.unit(spans.as_ref().map(|_| &mut decls))?);
+        if let Some(spans) = &mut spans {
+            spans.push(decls);
+        }
     }
     Ok(units)
 }
