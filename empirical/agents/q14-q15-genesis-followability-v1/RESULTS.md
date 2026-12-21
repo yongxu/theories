@@ -1,5 +1,7 @@
 # `Q14` Distinction Genesis, `Q15` Generational Followability & `Q10+Q14+Q15` Stress Suite Results (`q14-q15-genesis-followability-v1`)
 
+> **[Correction · Part I, Experiment A](ERRATUM.md)** — We retract the v1 zero-answer-leakage claim. Three public shortcuts each recover the rule on 48/48 diagnostic tasks before feedback. Comparing the two prediction columns without a draft reproduces 56/56 decisions in each draft arm. The original PASS below records a scripted contrast only. It cannot establish that drafting helps learners choose questions or revise beliefs.
+
 > **Standing (`DE-30` / `DE-31` Honest Separation — NOT External-World Validation):**
 > - **Part I (Controlled Exact-Fraction Stress & Refutation Suite):** `author-built` deterministic exact-`Fraction` / `int` suite verifying and stress-testing `Q14` (`DistinctionGenesis`), `Q15` (`FollowableHarmony`), and coupled `Q10 + Q14 + Q15` across both **positive witnesses** and **intentional defeats / boundary walls**. Passing Part I is **NOT** external-world validation (`DE-31`).
 > - **Part II (Prospective Live Multi-LLM / Human Protocol):** **`PENDING_LIVE_RUNS`** — [`live_runs_ledger.jsonl`](live_runs_ledger.jsonl) is strictly **`0` bytes** (`SHA-256 = e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`), with `0` fabricated live runs (`DE-31`). Frozen prospective schema and kill criteria `K1`–`K3` live in [`LIVE_LLM_HARNESS_SPEC.json`](LIVE_LLM_HARNESS_SPEC.json).
@@ -9,7 +11,7 @@
 
 ## 1. Experiment A (`Q14` Distinction Genesis + `FUTURES.md:146-162` 4-Arm Control)
 
-- **Task Family Audit:** Fresh `dual_channel_routing_v1` (`24` primary diagnostic tasks, `24` unannounced vocabulary-renamed shift tasks, `8` warranted-claim control tasks). Zero reuse of old `352`/`96` cases (`reuses_old_352_or_96_cases = false`), **`0` forbidden oracle key leaks**, exact `1/2` (`0.500000`) counterfactual label balance on both splits.
+- **Task Family Audit:** Fresh `dual_channel_routing_v1` (`24` primary diagnostic tasks, `24` unannounced vocabulary-renamed shift tasks, `8` warranted-claim control tasks). Zero reuse of old `352`/`96` cases (`reuses_old_352_or_96_cases = false`), **`0` forbidden key string matches**, exact `1/2` (`0.500000`) counterfactual label balance on both splits.
 - **Verdict:** `PASS_DRAFT_SEPARATES_CONTROLS_AND_DEFEATS_VERIFIED`
 
 ### 1.1 Four Draft Arms, Matched-Pause Replay & Fixed Baselines
