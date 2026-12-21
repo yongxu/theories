@@ -16,6 +16,7 @@
 | **处境中的共同体** | [当我们说「受到了损害」，这个「我们」是谁？](SITUATED-SELF.zh.md) | 追到[改道的那一夜](SITUATED-SELF.zh.md#ports)，从[各自需要知道什么](SITUATED-SELF.zh.md#messages)问到[何时共同决定，何时可以交还权力](SITUATED-SELF.zh.md#govern) |
 | **从失败里找问题** | [接手时，哪一句值得问？](ONE-REPLY.zh.md) | Q15 四条赛程里的固定轮换、一次答复及其代价。用敞镜和 Lean 核对同一行动表 |
 | **长期数学主线建议** | [今天的选择，给后来者留下什么？](MATHEMATICAL-DIRECTION.zh.md) | 从分票、渔场和取件交接，推到撤项、重查、改变优先权与共同执行的条件 |
+| **生生与共同选择** | [生生之界，也有平常的位置](BEING-AND-POSSIBILITY.zh.md) | 局部表合成与重复履约的 Lean 判据、轮值与两港的复算、暂缓后的恢复路径。总余量与各人机会分别判断 |
 | **让道理自己表达道理** | [从两块门牌到一次交接](REASON-IN-USE.zh.md) | [亲手补一行](REASON-IN-USE.zh.md#try)，检查旧牌、消息与行动的区别。含可重放的两版输入和投票交接证明 |
 | **`shengsheng-boundary/`** | [`README.zh.md`](shengsheng-boundary/README.zh.md) · [`CORE-ARCHITECTURE.zh.md`](shengsheng-boundary/CORE-ARCHITECTURE.zh.md) · [`UNIFICATION-ARCHITECTURE.zh.md`](shengsheng-boundary/UNIFICATION-ARCHITECTURE.zh.md) · [`WEN-BRIDGE-MAP.zh.md`](shengsheng-boundary/WEN-BRIDGE-MAP.zh.md) | **生生不息之界（v2.0 核心架构与统一核）**：对应零公理形式化 [`CompatCore.lean`](../../formal/Dao/Alignment/Theory/CompatCore.lean) · [`VortexAndRepair.lean`](../../formal/Dao/Alignment/Theory/VortexAndRepair.lean) · [`CompatBoundary.lean`](../../formal/Dao/Alignment/Theory/CompatBoundary.lean) |
 | **`CLOCK-FAIRNESS-AND-SUNSET.zh.md`** | [`CLOCK-FAIRNESS-AND-SUNSET.zh.md`](CLOCK-FAIRNESS-AND-SUNSET.zh.md) | **外部时钟公平性与日落必然释放**：三计数器解耦与 `#[]` 零公理 `fairClockSunsetInevitable` / `boundedFairSunsetDeadline`（[`GovFairness.lean`](../../formal/Dao/Alignment/Governance/GovFairness.lean)） |
