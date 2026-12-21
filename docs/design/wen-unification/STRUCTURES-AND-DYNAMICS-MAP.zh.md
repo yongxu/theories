@@ -1,8 +1,8 @@
 # 结构与动力学全景图（`STRUCTURES-AND-DYNAMICS-MAP`）
 
-> **定位**：`formal/Dao/` 与 `wen/` 中已形式化结构、动力学族、Wave 2（已合入 `main`）、Wave 3（已合入 `main`）与 Wave 4 伴随模块及验证工具，以及全部 7 篇 General 《文》 `.gwen` 语料与 7 座零公理跨核桥的总索引。  
+> **定位**：`formal/Dao/` 与 `wen/` 中已形式化结构、动力学族、Wave 2–4 伴随模块与验证工具、Wave 5 五卷纯「理」正典与 `318` 锥导出（Phase 5A 已合入 `main` `5a9f51abcd`）及 `GeneralGuard` 跨核桥的总索引。  
 > **诚实契约**：严格区分「`#[]` 零公理（`Init`-only）」「Mathlib 标准三公理」「永久数学边界」与「开放欠账」；**不**虚标未合入模块，**不**把局部模型夸大为完备，**不**借用历史档案或未核验实现充数。  
-> **相关入口**：[`formal/layers.toml`](../../../formal/layers.toml) · [`docs/LOOP.md`](../../LOOP.md) · [`WEN-CORE-SPEC-V1.zh.md`](WEN-CORE-SPEC-V1.zh.md) · [`WEN-SOUL-AND-GENERAL-COMPILER.zh.md`](WEN-SOUL-AND-GENERAL-COMPILER.zh.md) · [`ONE-WEN.zh.md`](ONE-WEN.zh.md)
+> **相关入口**：[`WEN-CANON-ATLAS.zh.md`](WEN-CANON-ATLAS.zh.md)（**《文》五谱系道理总谱**） · [`formal/layers.toml`](../../../formal/layers.toml) · [`docs/LOOP.md`](../../LOOP.md) · [`WEN-CORE-SPEC-V1.zh.md`](WEN-CORE-SPEC-V1.zh.md) · [`WEN-SOUL-AND-GENERAL-COMPILER.zh.md`](WEN-SOUL-AND-GENERAL-COMPILER.zh.md) · [`ONE-WEN.zh.md`](ONE-WEN.zh.md)
 
 ---
 
@@ -51,6 +51,14 @@
 | [`FieldNoether.lean`](../../../formal/Dao/Analysis/Dynamics/FieldNoether.lean) | Mathlib 3-ax（Rank 1，`0 sorryAx`） | `field-noether` / `f8e0b952ad` | 经典场论第一与第二诺特定理：`fieldNoetherFirstTheorem`、`fieldNoetherQuasiSymmetryTheorem`（`∑ μ, ∂_μ J^μ = 0`），经多项式检验函数严格在壳外推出的第二诺特定理 `fieldNoetherSecondQuasiTheorem`/`fieldNoetherSecondTheorem` 与 `doubleDivAntisymZero`，`U(1)` 守恒流 `u1GlobalCurrentConserved`、`C³` 麦克斯韦规范恒等式 `maxwellGaugeNoetherSecondIdentity` 及普罗卡质量项破规范反例 `procaMassTermBreaksGaugeSymmetry`。 |
 | [`counterexample.rs`](../../../wen/crates/daoli-wen-skin/src/classical/general/counterexample.rs) · [`wen_counterexample.rs`](../../../wen/crates/daoli-wen-skin/examples/wen_counterexample.rs) · [`counterexample_synth.rs`](../../../wen/crates/daoli-wen-skin/tests/counterexample_synth.rs) | `#![no_std]` + `alloc`、`#![forbid(unsafe_code)]`、零浮点 | `counterexample-synth` / `e28c846329` | 有界有限载体穷举迭代加深反例综合器（5 族：`NonSymmetricMonoidOrbit`、`LeakyCarrierExpansion`、`PrefixSplitMonitorFailure`、`NonCommutingGeneratorsBreakConservation`、`BrokenDiscreteNoether`），最小尺寸 `n = 2, 2, 2, 3, 2`（在 `minimal_n - 1` 逐一穷举排除）；所生成 5 份 `.gwen` 见证均为纯 `理`（`wall_bits == 0`、`dual_edition_verified == true`、零 `立据`），所生成 5 份 Lean 4 片段均通过 `#[]` 零公理校验。 |
 | [`wen/bridges/general/`](../../../wen/bridges/general/) · [`export_general_bridges.rs`](../../../wen/crates/daoli-wen-referee/examples/export_general_bridges.rs) | `#[]` 零公理（7 座桥，183 导出锥） | `general-wen-bridges` / `399f568467` | [`GeneralCorpus.lean`](../../../wen/bridges/general/export/GeneralCorpus.lean)（`import Init`，10 单元、183 律、183 锥，零 `axiom`/`sorry`）、[`Common.lean`](../../../wen/bridges/general/Common.lean)（`GeneralGuard.run` 精确型校验与传递可达隔离）、[`general_bridges_ledger.json`](../../../wen/bridges/general/general_bridges_ledger.json)、[`verify_general_bridges.py`](../../../wen/bridges/general/verify_general_bridges.py)；7 座桥：[`TransformInfoBridge.lean`](../../../wen/bridges/general/TransformInfoBridge.lean)（`equiv_preserves_safety`）、[`XingLevelBridge.lean`](../../../wen/bridges/general/XingLevelBridge.lean)（`imax_succ_right`、`imax_zero_right`、`inst_level_eval`、`inst_level_id`）、[`OpenCarrierMonoidBridge.lean`](../../../wen/bridges/general/OpenCarrierMonoidBridge.lean)（`monoid_orbit_refl`、`monoid_orbit_trans`）。 |
+
+---
+
+## 2.7 Wave 5 五卷纯「理」正典与 Phase-5B 跨核桥（总谱见 [`WEN-CANON-ATLAS.zh.md`](WEN-CANON-ATLAS.zh.md)）
+
+- **Phase 5A（已合入 `main` `5a9f51abcd`）**：新增 `wen/examples/general/canon/` 五卷纯 `理` 正典（`01_kernel_canon.gwen`、`02_dissipation_canon.gwen`、`03_structure_canon.gwen`、`04_communication_canon.gwen`、`05_alignment_canon.gwen`），共 **13 个新单元、135 条已证 `律曰`（含 20 个构造性反例 `字`）**，零 `立据`/零 `sorry`、100% `canon_{k,d,s,c,a}_*` 命名隔离。[`GeneralCorpus.lean`](../../../wen/bridges/general/export/GeneralCorpus.lean) 同步扩展为 **23 单元、318 律、318 锥（`3,520,825` 字节）**。
+- **Phase 5B（5 座新桥文件已在各自独立分支通过 `-DwarningAsError=true` 与 `GeneralGuard.run` `#[]` 核验，待 `integrator-5b` 汇合）**：新增 **30 座**双向 `#[]` 零公理桥（`grade=c`、`direction=both`，合计 **888 条**受守卫零公理声明），分布为 `CanonKernelBridge.lean`（**7**）、`CanonDissipationBridge.lean`（**6**）、`CanonStructureBridge.lean`（**6**；另诚实省略 `twistHolonomyRefutesGlobalSection` 与 `noExtraneousRootsIffInjective`）、`CanonCommunicationBridge.lean`（**7**）、`CanonAlignmentBridge.lean`（**4**；另诚实省略 `noQuorumAfterInvocation`、`losingAdvImpliesNotViable`、`obsViableToPhysViable` 并记录 `steadyOperate` 分支差异）。汇合后 `wen/bridges/general/` 共计 **37 座** `#[]` 零公理桥。
+- **人类可读总谱**：逐卷白话精读、五谱系相生图、20 个反例 `字` 与 30 座新桥精确对照表及诚实边界详见 [`WEN-CANON-ATLAS.zh.md`](WEN-CANON-ATLAS.zh.md)。
 
 ---
 
