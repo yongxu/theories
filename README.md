@@ -78,7 +78,7 @@ Full pre-registered metrics, confounds, and `FREEZE-SPEC` links live in [`empiri
 |---|---|---|
 | **Alignment Honesty Ledger** | [`docs/LOOP.md`](docs/LOOP.md) | 11-row 4-leg verification ledger (receipts + open gaps) |
 | **Normative Stance (`独 ⊭`)** | [`THEWAY.md`](THEWAY.md) | Explicit non-domination, agency, and open-future commitments (EN + ZH, zero Lean links) |
-| **Full-Picture Docs & Papers** | [`docs/README.md`](docs/README.md) · [`COMMONS.md`](docs/COMMONS.md) | 8-row panorama, plain-language walkthrough (`LIVING-SEED.md`), 15 papers, shared attribution |
+| **Full-Picture Docs & Papers** | [`docs/README.md`](docs/README.md) · [`COMMONS.md`](docs/COMMONS.md) | 8-row panorama, plain-language walkthrough (`LIVING-SEED.md`), 16 papers, shared attribution |
 | **Formal Proofs (Lean 4)** | [`formal/README.md`](formal/README.md) · [`docs/KERNEL.md`](docs/KERNEL.md) · [`formal/INDEX.md`](formal/INDEX.md) | 4-rank / 19-sub-namespace Lean 4 spine, 7-chapter math guide, auto-generated module index |
 | **Empirical Scoreboard (`验 ⊭`)** | [`empirical/TESTS.md`](empirical/TESTS.md) · [`Health Audit`](empirical/EMPIRICAL-HEALTH-AUDIT.md) | Substrate-stratified GPU runs, agent trajectories, ecological defeats, `EX9` offline replay |
 | **Open Mirror Tooling** | [`mirror/`](mirror/README.md) | Zero-dependency Python stdlib CLI (`verify-seed`), `127.0.0.1` UI, action gate, Dual-WASM bridge, MCP |

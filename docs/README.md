@@ -97,10 +97,11 @@
 
 ---
 
-## 主论文 · Primary Papers (15 Manuscripts)
+## 主论文 · Primary Papers (16 Manuscripts)
 
 - **[KL 散度在这个世界的本质](papers/the-nature-of-kl-divergence/paper-zh.md)**（中文） · 一次观察替什么解释添了多少根据，今天的选择怎样改变后来人还能拿到的证据？[历史原件、现役证明与反例](design/INFORMATION-AND-TIME.zh.md#integration)
 - **[残差连接在这个世界的本质](papers/the-nature-of-residual-connections/paper-zh.md)**（中文） · 今天看不出的两格之差，明天谁还用得上？[六个起点的复算](papers/the-nature-of-residual-connections/verify_examples.py) · [PT2 为什么撤回必要性判断](../empirical/synthetic/pt2-revisit/README.zh.md)
+- **[同一次失败，为什么只改了这一处？](papers/learning-to-change/paper-zh.md)**（中文） · 从一次没有改变答案的成功，追到[保留重学机会所需的四种状态](papers/learning-to-change/paper-zh.md#capacity)和[改变了的证据](papers/learning-to-change/paper-zh.md#evidence)。
 - **Real-LLM Alignment Walls & Resident Guard (5 open-weight families, 36 checkpoints, honest defeats & offline `EX9` erratum included):**
   [`papers/real-llm-alignment-walls-and-resident-guard/paper-en.md`](papers/real-llm-alignment-walls-and-resident-guard/paper-en.md)
 - **Beyond Instrumental Convergence & Second-Order Capture (finite-MDP Turner orbits, Blackwell refinement, and endogenous escalation):**
