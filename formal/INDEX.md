@@ -10,6 +10,8 @@
 
 - Total `.lean` files under `formal/Dao/`: `243`
 - Axiom tiers: `163` strict `#[]`, `0` legacy `.injEq` exempt, `71` Mathlib 3-ax, `1` quarantined strict `#[]`
+- Lifecycle tiers: `89` `spine`, `146` `extension`, `1` `quarantined`, `7` `tooling`
+- Status headers (`STATUS YYYY-MM-DD`): `10` `retracted`, `6` `narrowed`
 - External pins: `10` `pilot-v2 frozen`, `19` `bridge-pinned`
 - Declaration-level contracts (`[[declaration_contracts]]`): `43`
 
@@ -99,71 +101,71 @@
 | [`Dao.Core.WenSemantics.FocusCombinators`](Dao/Core/WenSemantics/FocusCombinators.lean) | R0 Core | WenSemantics | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Core.WenSemantics.RehearsalAndMing`](Dao/Core/WenSemantics/RehearsalAndMing.lean) | R0 Core | WenSemantics | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Core.WenSemantics.SituationOperator`](Dao/Core/WenSemantics/SituationOperator.lean) | R0 Core | WenSemantics | 0-ax strict `#[]` | — | extension | — |
-| [`Dao.Analysis`](Dao/Analysis.lean) | R1 Analysis | (barrel) | Mathlib 3-ax | — | spine | — |
-| [`Dao.Analysis.Decision.ActionValue`](Dao/Analysis/Decision/ActionValue.lean) | R1 Analysis | Decision | Mathlib 3-ax | — | spine | — |
+| [`Dao.Analysis`](Dao/Analysis.lean) | R1 Analysis | (barrel) | Mathlib 3-ax | — | extension | — |
+| [`Dao.Analysis.Decision.ActionValue`](Dao/Analysis/Decision/ActionValue.lean) | R1 Analysis | Decision | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Decision.BeliefSynthesis`](Dao/Analysis/Decision/BeliefSynthesis.lean) | R1 Analysis | Decision | Mathlib 3-ax | — | spine | — |
 | [`Dao.Analysis.Decision.Blackwell`](Dao/Analysis/Decision/Blackwell.lean) | R1 Analysis | Decision | Mathlib 3-ax | — | spine | `pilot-v2 frozen` |
-| [`Dao.Analysis.Decision.DelayedQuestion`](Dao/Analysis/Decision/DelayedQuestion.lean) | R1 Analysis | Decision | Mathlib 3-ax | — | spine | — |
-| [`Dao.Analysis.Decision.FutureEvidence`](Dao/Analysis/Decision/FutureEvidence.lean) | R1 Analysis | Decision | Mathlib 3-ax | — | spine | — |
-| [`Dao.Analysis.Decision.GameEquilibrium`](Dao/Analysis/Decision/GameEquilibrium.lean) | R1 Analysis | Decision | Mathlib 3-ax | — | spine | — |
-| [`Dao.Analysis.Decision.InformationGap`](Dao/Analysis/Decision/InformationGap.lean) | R1 Analysis | Decision | Mathlib 3-ax | — | spine | — |
-| [`Dao.Analysis.Decision.PrivateRisk`](Dao/Analysis/Decision/PrivateRisk.lean) | R1 Analysis | Decision | Mathlib 3-ax | — | spine | — |
-| [`Dao.Analysis.Decision.ProbeControl`](Dao/Analysis/Decision/ProbeControl.lean) | R1 Analysis | Decision | Mathlib 3-ax | — | spine | `pilot-v2 frozen` |
-| [`Dao.Analysis.Decision.ReadBudget`](Dao/Analysis/Decision/ReadBudget.lean) | R1 Analysis | Decision | Mathlib 3-ax | — | spine | — |
+| [`Dao.Analysis.Decision.DelayedQuestion`](Dao/Analysis/Decision/DelayedQuestion.lean) | R1 Analysis | Decision | Mathlib 3-ax | — | extension | — |
+| [`Dao.Analysis.Decision.FutureEvidence`](Dao/Analysis/Decision/FutureEvidence.lean) | R1 Analysis | Decision | Mathlib 3-ax | — | extension | — |
+| [`Dao.Analysis.Decision.GameEquilibrium`](Dao/Analysis/Decision/GameEquilibrium.lean) | R1 Analysis | Decision | Mathlib 3-ax | — | extension | — |
+| [`Dao.Analysis.Decision.InformationGap`](Dao/Analysis/Decision/InformationGap.lean) | R1 Analysis | Decision | Mathlib 3-ax | — | extension | — |
+| [`Dao.Analysis.Decision.PrivateRisk`](Dao/Analysis/Decision/PrivateRisk.lean) | R1 Analysis | Decision | Mathlib 3-ax | — | extension | — |
+| [`Dao.Analysis.Decision.ProbeControl`](Dao/Analysis/Decision/ProbeControl.lean) | R1 Analysis | Decision | Mathlib 3-ax | — | extension | `pilot-v2 frozen` |
+| [`Dao.Analysis.Decision.ReadBudget`](Dao/Analysis/Decision/ReadBudget.lean) | R1 Analysis | Decision | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Decision.SequentialDetection`](Dao/Analysis/Decision/SequentialDetection.lean) | R1 Analysis | Decision | Mathlib 3-ax | — | spine | — |
-| [`Dao.Analysis.Decision.TimelyReply`](Dao/Analysis/Decision/TimelyReply.lean) | R1 Analysis | Decision | Mathlib 3-ax | — | spine | — |
-| [`Dao.Analysis.Decision.UpperSets`](Dao/Analysis/Decision/UpperSets.lean) | R1 Analysis | Decision | Mathlib 3-ax | — | spine | — |
+| [`Dao.Analysis.Decision.TimelyReply`](Dao/Analysis/Decision/TimelyReply.lean) | R1 Analysis | Decision | Mathlib 3-ax | — | extension | — |
+| [`Dao.Analysis.Decision.UpperSets`](Dao/Analysis/Decision/UpperSets.lean) | R1 Analysis | Decision | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Dynamics.ContractionAndTracking`](Dao/Analysis/Dynamics/ContractionAndTracking.lean) | R1 Analysis | Dynamics | Mathlib 3-ax | — | spine | — |
 | [`Dao.Analysis.Dynamics.DescentAndInvariance`](Dao/Analysis/Dynamics/DescentAndInvariance.lean) | R1 Analysis | Dynamics | Mathlib 3-ax | — | spine | — |
-| [`Dao.Analysis.Dynamics.EligibilitySNR`](Dao/Analysis/Dynamics/EligibilitySNR.lean) | R1 Analysis | Dynamics | Mathlib 3-ax | — | spine | — |
-| [`Dao.Analysis.Dynamics.EntropyBalance`](Dao/Analysis/Dynamics/EntropyBalance.lean) | R1 Analysis | Dynamics | Mathlib 3-ax | — | spine | — |
-| [`Dao.Analysis.Dynamics.Envelopes`](Dao/Analysis/Dynamics/Envelopes.lean) | R1 Analysis | Dynamics | Mathlib 3-ax | — | spine | — |
-| [`Dao.Analysis.Dynamics.FeedbackWeight`](Dao/Analysis/Dynamics/FeedbackWeight.lean) | R1 Analysis | Dynamics | Mathlib 3-ax | — | spine | — |
-| [`Dao.Analysis.Dynamics.FourierReadout`](Dao/Analysis/Dynamics/FourierReadout.lean) | R1 Analysis | Dynamics | Mathlib 3-ax | — | spine | — |
-| [`Dao.Analysis.Dynamics.FreeEnergyRecovery`](Dao/Analysis/Dynamics/FreeEnergyRecovery.lean) | R1 Analysis | Dynamics | Mathlib 3-ax | — | spine | — |
-| [`Dao.Analysis.Dynamics.MetastabilityAndFlux`](Dao/Analysis/Dynamics/MetastabilityAndFlux.lean) | R1 Analysis | Dynamics | Mathlib 3-ax | — | spine | — |
-| [`Dao.Analysis.Dynamics.PhaseResponse`](Dao/Analysis/Dynamics/PhaseResponse.lean) | R1 Analysis | Dynamics | Mathlib 3-ax | — | spine | — |
-| [`Dao.Analysis.Dynamics.RecentInput`](Dao/Analysis/Dynamics/RecentInput.lean) | R1 Analysis | Dynamics | Mathlib 3-ax | — | spine | — |
-| [`Dao.Analysis.Dynamics.ReciprocalResponse`](Dao/Analysis/Dynamics/ReciprocalResponse.lean) | R1 Analysis | Dynamics | Mathlib 3-ax | — | spine | — |
-| [`Dao.Analysis.Dynamics.WalkFeedback`](Dao/Analysis/Dynamics/WalkFeedback.lean) | R1 Analysis | Dynamics | Mathlib 3-ax | — | spine | — |
+| [`Dao.Analysis.Dynamics.EligibilitySNR`](Dao/Analysis/Dynamics/EligibilitySNR.lean) | R1 Analysis | Dynamics | Mathlib 3-ax | — | extension | — |
+| [`Dao.Analysis.Dynamics.EntropyBalance`](Dao/Analysis/Dynamics/EntropyBalance.lean) | R1 Analysis | Dynamics | Mathlib 3-ax | — | extension | — |
+| [`Dao.Analysis.Dynamics.Envelopes`](Dao/Analysis/Dynamics/Envelopes.lean) | R1 Analysis | Dynamics | Mathlib 3-ax | — | extension | — |
+| [`Dao.Analysis.Dynamics.FeedbackWeight`](Dao/Analysis/Dynamics/FeedbackWeight.lean) | R1 Analysis | Dynamics | Mathlib 3-ax | — | extension | — |
+| [`Dao.Analysis.Dynamics.FourierReadout`](Dao/Analysis/Dynamics/FourierReadout.lean) | R1 Analysis | Dynamics | Mathlib 3-ax | — | extension | — |
+| [`Dao.Analysis.Dynamics.FreeEnergyRecovery`](Dao/Analysis/Dynamics/FreeEnergyRecovery.lean) | R1 Analysis | Dynamics | Mathlib 3-ax | — | extension | — |
+| [`Dao.Analysis.Dynamics.MetastabilityAndFlux`](Dao/Analysis/Dynamics/MetastabilityAndFlux.lean) | R1 Analysis | Dynamics | Mathlib 3-ax | — | extension | — |
+| [`Dao.Analysis.Dynamics.PhaseResponse`](Dao/Analysis/Dynamics/PhaseResponse.lean) | R1 Analysis | Dynamics | Mathlib 3-ax | — | extension | — |
+| [`Dao.Analysis.Dynamics.RecentInput`](Dao/Analysis/Dynamics/RecentInput.lean) | R1 Analysis | Dynamics | Mathlib 3-ax | — | extension | — |
+| [`Dao.Analysis.Dynamics.ReciprocalResponse`](Dao/Analysis/Dynamics/ReciprocalResponse.lean) | R1 Analysis | Dynamics | Mathlib 3-ax | — | extension | — |
+| [`Dao.Analysis.Dynamics.WalkFeedback`](Dao/Analysis/Dynamics/WalkFeedback.lean) | R1 Analysis | Dynamics | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Geometry.BaseNorm`](Dao/Analysis/Geometry/BaseNorm.lean) | R1 Analysis | Geometry | Mathlib 3-ax | — | spine | — |
-| [`Dao.Analysis.Geometry.CarrierReadout`](Dao/Analysis/Geometry/CarrierReadout.lean) | R1 Analysis | Geometry | Mathlib 3-ax | — | spine | — |
-| [`Dao.Analysis.Geometry.ContactControl`](Dao/Analysis/Geometry/ContactControl.lean) | R1 Analysis | Geometry | Mathlib 3-ax | — | spine | — |
-| [`Dao.Analysis.Geometry.ContactEcho`](Dao/Analysis/Geometry/ContactEcho.lean) | R1 Analysis | Geometry | Mathlib 3-ax | — | spine | — |
+| [`Dao.Analysis.Geometry.CarrierReadout`](Dao/Analysis/Geometry/CarrierReadout.lean) | R1 Analysis | Geometry | Mathlib 3-ax | — | extension | — |
+| [`Dao.Analysis.Geometry.ContactControl`](Dao/Analysis/Geometry/ContactControl.lean) | R1 Analysis | Geometry | Mathlib 3-ax | — | extension | — |
+| [`Dao.Analysis.Geometry.ContactEcho`](Dao/Analysis/Geometry/ContactEcho.lean) | R1 Analysis | Geometry | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Geometry.EuclideanProjection`](Dao/Analysis/Geometry/EuclideanProjection.lean) | R1 Analysis | Geometry | Mathlib 3-ax | — | spine | — |
-| [`Dao.Analysis.Geometry.PathDuality`](Dao/Analysis/Geometry/PathDuality.lean) | R1 Analysis | Geometry | Mathlib 3-ax | — | spine | — |
-| [`Dao.Analysis.Geometry.QuantumEntropyBalance`](Dao/Analysis/Geometry/QuantumEntropyBalance.lean) | R1 Analysis | Geometry | Mathlib 3-ax | — | spine | — |
-| [`Dao.Analysis.Geometry.QuantumExactSlice`](Dao/Analysis/Geometry/QuantumExactSlice.lean) | R1 Analysis | Geometry | Mathlib 3-ax | — | spine | — |
+| [`Dao.Analysis.Geometry.PathDuality`](Dao/Analysis/Geometry/PathDuality.lean) | R1 Analysis | Geometry | Mathlib 3-ax | — | extension | — |
+| [`Dao.Analysis.Geometry.QuantumEntropyBalance`](Dao/Analysis/Geometry/QuantumEntropyBalance.lean) | R1 Analysis | Geometry | Mathlib 3-ax | — | extension | — |
+| [`Dao.Analysis.Geometry.QuantumExactSlice`](Dao/Analysis/Geometry/QuantumExactSlice.lean) | R1 Analysis | Geometry | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Geometry.QuantumRelativeEntropy`](Dao/Analysis/Geometry/QuantumRelativeEntropy.lean) | R1 Analysis | Geometry | Mathlib 3-ax | — | spine | — |
-| [`Dao.Analysis.Geometry.RecordedOutcome`](Dao/Analysis/Geometry/RecordedOutcome.lean) | R1 Analysis | Geometry | Mathlib 3-ax | — | spine | — |
-| [`Dao.Analysis.Geometry.ReturnDimension`](Dao/Analysis/Geometry/ReturnDimension.lean) | R1 Analysis | Geometry | Mathlib 3-ax | — | spine | — |
-| [`Dao.Analysis.Geometry.SignalDimension`](Dao/Analysis/Geometry/SignalDimension.lean) | R1 Analysis | Geometry | Mathlib 3-ax | — | spine | — |
-| [`Dao.Analysis.Geometry.WillemsDissipative`](Dao/Analysis/Geometry/WillemsDissipative.lean) | R1 Analysis | Geometry | Mathlib 3-ax | — | spine | — |
+| [`Dao.Analysis.Geometry.RecordedOutcome`](Dao/Analysis/Geometry/RecordedOutcome.lean) | R1 Analysis | Geometry | Mathlib 3-ax | — | extension | — |
+| [`Dao.Analysis.Geometry.ReturnDimension`](Dao/Analysis/Geometry/ReturnDimension.lean) | R1 Analysis | Geometry | Mathlib 3-ax | — | extension | — |
+| [`Dao.Analysis.Geometry.SignalDimension`](Dao/Analysis/Geometry/SignalDimension.lean) | R1 Analysis | Geometry | Mathlib 3-ax | — | extension | — |
+| [`Dao.Analysis.Geometry.WillemsDissipative`](Dao/Analysis/Geometry/WillemsDissipative.lean) | R1 Analysis | Geometry | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Probability.Coding`](Dao/Analysis/Probability/Coding.lean) | R1 Analysis | Probability | Mathlib 3-ax | — | spine | — |
-| [`Dao.Analysis.Probability.CorrelatedPreparation`](Dao/Analysis/Probability/CorrelatedPreparation.lean) | R1 Analysis | Probability | Mathlib 3-ax | — | spine | — |
-| [`Dao.Analysis.Probability.CountEvidence`](Dao/Analysis/Probability/CountEvidence.lean) | R1 Analysis | Probability | Mathlib 3-ax | — | spine | — |
+| [`Dao.Analysis.Probability.CorrelatedPreparation`](Dao/Analysis/Probability/CorrelatedPreparation.lean) | R1 Analysis | Probability | Mathlib 3-ax | — | extension | — |
+| [`Dao.Analysis.Probability.CountEvidence`](Dao/Analysis/Probability/CountEvidence.lean) | R1 Analysis | Probability | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Probability.Divergences`](Dao/Analysis/Probability/Divergences.lean) | R1 Analysis | Probability | Mathlib 3-ax | — | spine | — |
-| [`Dao.Analysis.Probability.PreparationOverlap`](Dao/Analysis/Probability/PreparationOverlap.lean) | R1 Analysis | Probability | Mathlib 3-ax | — | spine | — |
-| [`Dao.Analysis.Probability.RateDistortion`](Dao/Analysis/Probability/RateDistortion.lean) | R1 Analysis | Probability | Mathlib 3-ax | — | spine | — |
-| [`Dao.Analysis.Probability.RationalInterval`](Dao/Analysis/Probability/RationalInterval.lean) | R1 Analysis | Probability | Mathlib 3-ax | — | spine | — |
-| [`Dao.Analysis.Probability.RationalStochastic`](Dao/Analysis/Probability/RationalStochastic.lean) | R1 Analysis | Probability | Mathlib 3-ax | — | spine | — |
+| [`Dao.Analysis.Probability.PreparationOverlap`](Dao/Analysis/Probability/PreparationOverlap.lean) | R1 Analysis | Probability | Mathlib 3-ax | — | extension | — |
+| [`Dao.Analysis.Probability.RateDistortion`](Dao/Analysis/Probability/RateDistortion.lean) | R1 Analysis | Probability | Mathlib 3-ax | — | extension | — |
+| [`Dao.Analysis.Probability.RationalInterval`](Dao/Analysis/Probability/RationalInterval.lean) | R1 Analysis | Probability | Mathlib 3-ax | — | extension | — |
+| [`Dao.Analysis.Probability.RationalStochastic`](Dao/Analysis/Probability/RationalStochastic.lean) | R1 Analysis | Probability | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Probability.Recovery`](Dao/Analysis/Probability/Recovery.lean) | R1 Analysis | Probability | Mathlib 3-ax | — | spine | — |
-| [`Dao.Analysis.Probability.WriteTrace`](Dao/Analysis/Probability/WriteTrace.lean) | R1 Analysis | Probability | Mathlib 3-ax | — | spine | — |
-| [`Dao.Analysis.Quotients.AdaptiveQuotientRollout`](Dao/Analysis/Quotients/AdaptiveQuotientRollout.lean) | R1 Analysis | Quotients | Mathlib 3-ax | — | spine | — |
-| [`Dao.Analysis.Quotients.DeterministicQuotientBridge`](Dao/Analysis/Quotients/DeterministicQuotientBridge.lean) | R1 Analysis | Quotients | Mathlib 3-ax | — | spine | — |
-| [`Dao.Analysis.Quotients.ProbAdaptiveSync`](Dao/Analysis/Quotients/ProbAdaptiveSync.lean) | R1 Analysis | Quotients | Mathlib 3-ax | — | spine | — |
+| [`Dao.Analysis.Probability.WriteTrace`](Dao/Analysis/Probability/WriteTrace.lean) | R1 Analysis | Probability | Mathlib 3-ax | — | extension | — |
+| [`Dao.Analysis.Quotients.AdaptiveQuotientRollout`](Dao/Analysis/Quotients/AdaptiveQuotientRollout.lean) | R1 Analysis | Quotients | Mathlib 3-ax | — | extension | — |
+| [`Dao.Analysis.Quotients.DeterministicQuotientBridge`](Dao/Analysis/Quotients/DeterministicQuotientBridge.lean) | R1 Analysis | Quotients | Mathlib 3-ax | — | extension | — |
+| [`Dao.Analysis.Quotients.ProbAdaptiveSync`](Dao/Analysis/Quotients/ProbAdaptiveSync.lean) | R1 Analysis | Quotients | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Quotients.QuantitativeLift`](Dao/Analysis/Quotients/QuantitativeLift.lean) | R1 Analysis | Quotients | Mathlib 3-ax | 5× `mathlib_zero_axiom` | spine | — |
 | [`Dao.Learning`](Dao/Learning.lean) | R2 Domains | (barrel) | Mathlib 3-ax | — | extension | — |
 | [`Dao.Learning.Discrete.RelationalGenesis`](Dao/Learning/Discrete/RelationalGenesis.lean) | R2 Domains | Discrete | 0-ax strict `#[]` | — | spine | — |
-| [`Dao.Learning.Neural.AttentionAndICL`](Dao/Learning/Neural/AttentionAndICL.lean) | R2 Domains | Neural | Mathlib 3-ax | — | spine | — |
-| [`Dao.Learning.Neural.CompressionAndGrokking`](Dao/Learning/Neural/CompressionAndGrokking.lean) | R2 Domains | Neural | Mathlib 3-ax | — | spine | — |
-| [`Dao.Learning.Neural.CompressionBridge`](Dao/Learning/Neural/CompressionBridge.lean) | R2 Domains | Neural | Mathlib 3-ax | — | spine | — |
-| [`Dao.Learning.Neural.EoSConeProjection`](Dao/Learning/Neural/EoSConeProjection.lean) | R2 Domains | Neural | Mathlib 3-ax | — | spine | — |
-| [`Dao.Learning.Neural.EoSHypocoerciveTube`](Dao/Learning/Neural/EoSHypocoerciveTube.lean) | R2 Domains | Neural | Mathlib 3-ax | — | spine | — |
-| [`Dao.Learning.Neural.ResidualAndNorm`](Dao/Learning/Neural/ResidualAndNorm.lean) | R2 Domains | Neural | Mathlib 3-ax | — | spine | — |
-| [`Dao.Learning.Neural.ResidualReadout`](Dao/Learning/Neural/ResidualReadout.lean) | R2 Domains | Neural | Mathlib 3-ax | — | spine | — |
-| [`Dao.Learning.Neural.SuperpositionAndLoRA`](Dao/Learning/Neural/SuperpositionAndLoRA.lean) | R2 Domains | Neural | Mathlib 3-ax | — | spine | — |
-| [`Dao.Learning.Neural.SymmetrySplitting`](Dao/Learning/Neural/SymmetrySplitting.lean) | R2 Domains | Neural | Mathlib 3-ax | — | spine | — |
+| [`Dao.Learning.Neural.AttentionAndICL`](Dao/Learning/Neural/AttentionAndICL.lean) | R2 Domains | Neural | Mathlib 3-ax | — | extension | — |
+| [`Dao.Learning.Neural.CompressionAndGrokking`](Dao/Learning/Neural/CompressionAndGrokking.lean) | R2 Domains | Neural | Mathlib 3-ax | — | extension | — |
+| [`Dao.Learning.Neural.CompressionBridge`](Dao/Learning/Neural/CompressionBridge.lean) | R2 Domains | Neural | Mathlib 3-ax | — | extension | — |
+| [`Dao.Learning.Neural.EoSConeProjection`](Dao/Learning/Neural/EoSConeProjection.lean) | R2 Domains | Neural | Mathlib 3-ax | — | extension | — |
+| [`Dao.Learning.Neural.EoSHypocoerciveTube`](Dao/Learning/Neural/EoSHypocoerciveTube.lean) | R2 Domains | Neural | Mathlib 3-ax | — | extension | — |
+| [`Dao.Learning.Neural.ResidualAndNorm`](Dao/Learning/Neural/ResidualAndNorm.lean) | R2 Domains | Neural | Mathlib 3-ax | — | extension | — |
+| [`Dao.Learning.Neural.ResidualReadout`](Dao/Learning/Neural/ResidualReadout.lean) | R2 Domains | Neural | Mathlib 3-ax | — | extension | — |
+| [`Dao.Learning.Neural.SuperpositionAndLoRA`](Dao/Learning/Neural/SuperpositionAndLoRA.lean) | R2 Domains | Neural | Mathlib 3-ax | — | extension | — |
+| [`Dao.Learning.Neural.SymmetrySplitting`](Dao/Learning/Neural/SymmetrySplitting.lean) | R2 Domains | Neural | Mathlib 3-ax | — | extension | — |
 | [`Dao.Alignment`](Dao/Alignment.lean) | R3 Systemic | (barrel) | Mathlib 3-ax | — | spine | — |
 | [`Dao.Alignment.Bridges.Mechanistic`](Dao/Alignment/Bridges/Mechanistic.lean) | R3 Systemic | Bridges | Mathlib 3-ax | — | spine | — |
 | [`Dao.Alignment.Evidence.RealHarmSplitBridge`](Dao/Alignment/Evidence/RealHarmSplitBridge.lean) | R3 Systemic | Evidence | 0-ax strict `#[]` | — | extension | — |
@@ -171,94 +173,94 @@
 | [`Dao.Alignment.Evidence.TR2SplitBridge`](Dao/Alignment/Evidence/TR2SplitBridge.lean) | R3 Systemic | Evidence | 0-ax strict `#[]` | — | extension | `pilot-v2 frozen` |
 | [`Dao.Alignment.Governance.GovExec`](Dao/Alignment/Governance/GovExec.lean) | R3 Systemic | Governance | 0-ax strict `#[]` | — | spine | — |
 | [`Dao.Alignment.Governance.GovFairness`](Dao/Alignment/Governance/GovFairness.lean) | R3 Systemic | Governance | 0-ax strict `#[]` | — | spine | — |
-| [`Dao.Alignment.Governance.GovInvariants`](Dao/Alignment/Governance/GovInvariants.lean) | R3 Systemic | Governance | 0-ax strict `#[]` | — | spine | — |
-| [`Dao.Alignment.Governance.GovRegistry`](Dao/Alignment/Governance/GovRegistry.lean) | R3 Systemic | Governance | 0-ax strict `#[]` | — | spine | — |
+| [`Dao.Alignment.Governance.GovInvariants`](Dao/Alignment/Governance/GovInvariants.lean) | R3 Systemic | Governance | 0-ax strict `#[]` | — | extension | — |
+| [`Dao.Alignment.Governance.GovRegistry`](Dao/Alignment/Governance/GovRegistry.lean) | R3 Systemic | Governance | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Governance.GovState`](Dao/Alignment/Governance/GovState.lean) | R3 Systemic | Governance | 0-ax strict `#[]` | — | spine | — |
-| [`Dao.Alignment.Governance.GovV5Contract`](Dao/Alignment/Governance/GovV5Contract.lean) | R3 Systemic | Governance | 0-ax strict `#[]` | — | spine | — |
+| [`Dao.Alignment.Governance.GovV5Contract`](Dao/Alignment/Governance/GovV5Contract.lean) | R3 Systemic | Governance | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Governance.VoteHandoff`](Dao/Alignment/Governance/VoteHandoff.lean) | R3 Systemic | Governance | 0-ax strict `#[]` | 2× `spine_api` | spine | — |
 | [`Dao.Alignment.OssCommitSplitBridge`](Dao/Alignment/OssCommitSplitBridge.lean) | R3 Systemic | (flat) | 0-ax strict (quarantined) | — | quarantined | `quarantined` |
 | [`Dao.Alignment.Quantitative.CoGovernance`](Dao/Alignment/Quantitative/CoGovernance.lean) | R3 Systemic | Quantitative | Mathlib 3-ax | 1× `mathlib_classical_only` | spine | — |
-| [`Dao.Alignment.Quantitative.ContactHistory`](Dao/Alignment/Quantitative/ContactHistory.lean) | R3 Systemic | Quantitative | Mathlib 3-ax | — | spine | — |
+| [`Dao.Alignment.Quantitative.ContactHistory`](Dao/Alignment/Quantitative/ContactHistory.lean) | R3 Systemic | Quantitative | Mathlib 3-ax | — | spine | `narrowed` |
 | [`Dao.Alignment.Quantitative.ContextualProgress`](Dao/Alignment/Quantitative/ContextualProgress.lean) | R3 Systemic | Quantitative | Mathlib 3-ax | — | spine | — |
 | [`Dao.Alignment.Quantitative.ProjectedReport`](Dao/Alignment/Quantitative/ProjectedReport.lean) | R3 Systemic | Quantitative | Mathlib 3-ax | — | spine | — |
 | [`Dao.Alignment.Quantitative.ReflectiveAgency`](Dao/Alignment/Quantitative/ReflectiveAgency.lean) | R3 Systemic | Quantitative | Mathlib 3-ax | 4× `mathlib_zero_axiom` | spine | — |
 | [`Dao.Alignment.Runtime.AuditGuard`](Dao/Alignment/Runtime/AuditGuard.lean) | R3 Systemic | Runtime | 0-ax strict `#[]` | — | spine | — |
-| [`Dao.Alignment.Runtime.BitArithmetic`](Dao/Alignment/Runtime/BitArithmetic.lean) | R3 Systemic | Runtime | 0-ax strict `#[]` | — | spine | — |
+| [`Dao.Alignment.Runtime.BitArithmetic`](Dao/Alignment/Runtime/BitArithmetic.lean) | R3 Systemic | Runtime | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Runtime.ExtractorRefinement`](Dao/Alignment/Runtime/ExtractorRefinement.lean) | R3 Systemic | Runtime | 0-ax strict `#[]` | — | spine | — |
 | [`Dao.Alignment.Runtime.GatedRuntime`](Dao/Alignment/Runtime/GatedRuntime.lean) | R3 Systemic | Runtime | 0-ax strict `#[]` | — | spine | `pilot-v2 frozen` |
 | [`Dao.Alignment.Runtime.VerdictKernel`](Dao/Alignment/Runtime/VerdictKernel.lean) | R3 Systemic | Runtime | 0-ax strict `#[]` | — | spine | — |
-| [`Dao.Alignment.Runtime.VerdictWasmCuts`](Dao/Alignment/Runtime/VerdictWasmCuts.lean) | R3 Systemic | Runtime | 0-ax strict `#[]` | — | spine | — |
+| [`Dao.Alignment.Runtime.VerdictWasmCuts`](Dao/Alignment/Runtime/VerdictWasmCuts.lean) | R3 Systemic | Runtime | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Runtime.VerdictWasmModule`](Dao/Alignment/Runtime/VerdictWasmModule.lean) | R3 Systemic | Runtime | 0-ax strict `#[]` | 1× `spine_api` | spine | — |
-| [`Dao.Alignment.Runtime.VerdictWasmScalars`](Dao/Alignment/Runtime/VerdictWasmScalars.lean) | R3 Systemic | Runtime | 0-ax strict `#[]` | — | spine | — |
-| [`Dao.Alignment.Runtime.WasmAst`](Dao/Alignment/Runtime/WasmAst.lean) | R3 Systemic | Runtime | 0-ax strict `#[]` | — | spine | — |
-| [`Dao.Alignment.Runtime.WasmCodec`](Dao/Alignment/Runtime/WasmCodec.lean) | R3 Systemic | Runtime | 0-ax strict `#[]` | — | spine | — |
-| [`Dao.Alignment.Runtime.WasmSemantics`](Dao/Alignment/Runtime/WasmSemantics.lean) | R3 Systemic | Runtime | 0-ax strict `#[]` | — | spine | — |
-| [`Dao.Alignment.Theory.AcquiredReading`](Dao/Alignment/Theory/AcquiredReading.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | spine | — |
-| [`Dao.Alignment.Theory.AnonymousFeedback`](Dao/Alignment/Theory/AnonymousFeedback.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | spine | — |
+| [`Dao.Alignment.Runtime.VerdictWasmScalars`](Dao/Alignment/Runtime/VerdictWasmScalars.lean) | R3 Systemic | Runtime | 0-ax strict `#[]` | — | extension | — |
+| [`Dao.Alignment.Runtime.WasmAst`](Dao/Alignment/Runtime/WasmAst.lean) | R3 Systemic | Runtime | 0-ax strict `#[]` | — | extension | — |
+| [`Dao.Alignment.Runtime.WasmCodec`](Dao/Alignment/Runtime/WasmCodec.lean) | R3 Systemic | Runtime | 0-ax strict `#[]` | — | extension | — |
+| [`Dao.Alignment.Runtime.WasmSemantics`](Dao/Alignment/Runtime/WasmSemantics.lean) | R3 Systemic | Runtime | 0-ax strict `#[]` | — | extension | — |
+| [`Dao.Alignment.Theory.AcquiredReading`](Dao/Alignment/Theory/AcquiredReading.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
+| [`Dao.Alignment.Theory.AnonymousFeedback`](Dao/Alignment/Theory/AnonymousFeedback.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | `narrowed` |
 | [`Dao.Alignment.Theory.BrakeReview`](Dao/Alignment/Theory/BrakeReview.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | spine | — |
-| [`Dao.Alignment.Theory.ChangeEvidence`](Dao/Alignment/Theory/ChangeEvidence.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | spine | — |
-| [`Dao.Alignment.Theory.ChangingEnds`](Dao/Alignment/Theory/ChangingEnds.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | spine | — |
+| [`Dao.Alignment.Theory.ChangeEvidence`](Dao/Alignment/Theory/ChangeEvidence.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | `retracted` |
+| [`Dao.Alignment.Theory.ChangingEnds`](Dao/Alignment/Theory/ChangingEnds.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.CoAlignment`](Dao/Alignment/Theory/CoAlignment.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | spine | `pilot-v2 frozen` |
-| [`Dao.Alignment.Theory.CompatBoundary`](Dao/Alignment/Theory/CompatBoundary.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | spine | — |
+| [`Dao.Alignment.Theory.CompatBoundary`](Dao/Alignment/Theory/CompatBoundary.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.CompatCore`](Dao/Alignment/Theory/CompatCore.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | spine | — |
-| [`Dao.Alignment.Theory.CompoundingLockIn`](Dao/Alignment/Theory/CompoundingLockIn.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | spine | — |
-| [`Dao.Alignment.Theory.ContextualChoice`](Dao/Alignment/Theory/ContextualChoice.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | spine | — |
+| [`Dao.Alignment.Theory.CompoundingLockIn`](Dao/Alignment/Theory/CompoundingLockIn.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
+| [`Dao.Alignment.Theory.ContextualChoice`](Dao/Alignment/Theory/ContextualChoice.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.CostlyGenerativity`](Dao/Alignment/Theory/CostlyGenerativity.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | 6× `spine_api` | spine | — |
-| [`Dao.Alignment.Theory.DecentralizedCellWitnesses`](Dao/Alignment/Theory/DecentralizedCellWitnesses.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | spine | — |
+| [`Dao.Alignment.Theory.DecentralizedCellWitnesses`](Dao/Alignment/Theory/DecentralizedCellWitnesses.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.DecentralizedCompat`](Dao/Alignment/Theory/DecentralizedCompat.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | spine | — |
-| [`Dao.Alignment.Theory.Dialogue`](Dao/Alignment/Theory/Dialogue.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | spine | — |
-| [`Dao.Alignment.Theory.DialogueTime`](Dao/Alignment/Theory/DialogueTime.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | spine | — |
-| [`Dao.Alignment.Theory.Discernment`](Dao/Alignment/Theory/Discernment.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | spine | — |
-| [`Dao.Alignment.Theory.DistinctionGenesis`](Dao/Alignment/Theory/DistinctionGenesis.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | spine | — |
-| [`Dao.Alignment.Theory.EndogenousLockIn`](Dao/Alignment/Theory/EndogenousLockIn.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | spine | — |
-| [`Dao.Alignment.Theory.FormedSwitch`](Dao/Alignment/Theory/FormedSwitch.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | spine | — |
-| [`Dao.Alignment.Theory.GenerationalHandoff`](Dao/Alignment/Theory/GenerationalHandoff.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | spine | — |
-| [`Dao.Alignment.Theory.GuardedScalar`](Dao/Alignment/Theory/GuardedScalar.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | spine | — |
-| [`Dao.Alignment.Theory.HandoffReports`](Dao/Alignment/Theory/HandoffReports.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | spine | — |
-| [`Dao.Alignment.Theory.HiddenWiring`](Dao/Alignment/Theory/HiddenWiring.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | spine | — |
-| [`Dao.Alignment.Theory.HypergraphRegen`](Dao/Alignment/Theory/HypergraphRegen.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | spine | — |
-| [`Dao.Alignment.Theory.InquiryBoundary`](Dao/Alignment/Theory/InquiryBoundary.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | spine | — |
-| [`Dao.Alignment.Theory.InquiryRenewal`](Dao/Alignment/Theory/InquiryRenewal.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | spine | — |
-| [`Dao.Alignment.Theory.JointInquiry`](Dao/Alignment/Theory/JointInquiry.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | spine | — |
-| [`Dao.Alignment.Theory.KeepingOptions`](Dao/Alignment/Theory/KeepingOptions.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | spine | — |
-| [`Dao.Alignment.Theory.LastChance`](Dao/Alignment/Theory/LastChance.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | spine | — |
-| [`Dao.Alignment.Theory.LastReading`](Dao/Alignment/Theory/LastReading.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | spine | — |
-| [`Dao.Alignment.Theory.LearnedReading`](Dao/Alignment/Theory/LearnedReading.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | spine | — |
-| [`Dao.Alignment.Theory.Lineage`](Dao/Alignment/Theory/Lineage.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | spine | — |
-| [`Dao.Alignment.Theory.LocalOverwrite`](Dao/Alignment/Theory/LocalOverwrite.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | spine | — |
-| [`Dao.Alignment.Theory.LocalPairing`](Dao/Alignment/Theory/LocalPairing.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | spine | — |
-| [`Dao.Alignment.Theory.MisspecifiedInquiry`](Dao/Alignment/Theory/MisspecifiedInquiry.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | spine | — |
-| [`Dao.Alignment.Theory.MultiAgentCoSelection`](Dao/Alignment/Theory/MultiAgentCoSelection.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | spine | — |
-| [`Dao.Alignment.Theory.MultiSeasonRegen`](Dao/Alignment/Theory/MultiSeasonRegen.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | spine | — |
-| [`Dao.Alignment.Theory.MutualReading`](Dao/Alignment/Theory/MutualReading.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | spine | — |
-| [`Dao.Alignment.Theory.OneShotInquiry`](Dao/Alignment/Theory/OneShotInquiry.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | spine | — |
-| [`Dao.Alignment.Theory.OnlineHandoff`](Dao/Alignment/Theory/OnlineHandoff.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | spine | — |
-| [`Dao.Alignment.Theory.OpenDuties`](Dao/Alignment/Theory/OpenDuties.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | spine | — |
-| [`Dao.Alignment.Theory.PairErasure`](Dao/Alignment/Theory/PairErasure.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | spine | — |
-| [`Dao.Alignment.Theory.PairReadout`](Dao/Alignment/Theory/PairReadout.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | spine | — |
-| [`Dao.Alignment.Theory.Perspective`](Dao/Alignment/Theory/Perspective.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | spine | — |
-| [`Dao.Alignment.Theory.PhasedCopy`](Dao/Alignment/Theory/PhasedCopy.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | spine | — |
-| [`Dao.Alignment.Theory.PhasedStream`](Dao/Alignment/Theory/PhasedStream.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | spine | — |
-| [`Dao.Alignment.Theory.ReceiverStream`](Dao/Alignment/Theory/ReceiverStream.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | spine | — |
-| [`Dao.Alignment.Theory.RecoveryTime`](Dao/Alignment/Theory/RecoveryTime.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | spine | — |
-| [`Dao.Alignment.Theory.Retry`](Dao/Alignment/Theory/Retry.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | spine | — |
-| [`Dao.Alignment.Theory.ReviewDepth`](Dao/Alignment/Theory/ReviewDepth.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | spine | — |
-| [`Dao.Alignment.Theory.Revision`](Dao/Alignment/Theory/Revision.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | spine | — |
-| [`Dao.Alignment.Theory.ScopeOfService`](Dao/Alignment/Theory/ScopeOfService.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | spine | — |
-| [`Dao.Alignment.Theory.SelfRevision`](Dao/Alignment/Theory/SelfRevision.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | spine | — |
-| [`Dao.Alignment.Theory.SharedAttention`](Dao/Alignment/Theory/SharedAttention.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | spine | — |
-| [`Dao.Alignment.Theory.SharedPulse`](Dao/Alignment/Theory/SharedPulse.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | spine | — |
-| [`Dao.Alignment.Theory.SharedSwitch`](Dao/Alignment/Theory/SharedSwitch.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | spine | — |
-| [`Dao.Alignment.Theory.SignalResponse`](Dao/Alignment/Theory/SignalResponse.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | spine | — |
-| [`Dao.Alignment.Theory.SilentAudit`](Dao/Alignment/Theory/SilentAudit.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | spine | — |
-| [`Dao.Alignment.Theory.StandpointReports`](Dao/Alignment/Theory/StandpointReports.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | spine | — |
+| [`Dao.Alignment.Theory.Dialogue`](Dao/Alignment/Theory/Dialogue.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
+| [`Dao.Alignment.Theory.DialogueTime`](Dao/Alignment/Theory/DialogueTime.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
+| [`Dao.Alignment.Theory.Discernment`](Dao/Alignment/Theory/Discernment.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
+| [`Dao.Alignment.Theory.DistinctionGenesis`](Dao/Alignment/Theory/DistinctionGenesis.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
+| [`Dao.Alignment.Theory.EndogenousLockIn`](Dao/Alignment/Theory/EndogenousLockIn.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
+| [`Dao.Alignment.Theory.FormedSwitch`](Dao/Alignment/Theory/FormedSwitch.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | `retracted` |
+| [`Dao.Alignment.Theory.GenerationalHandoff`](Dao/Alignment/Theory/GenerationalHandoff.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
+| [`Dao.Alignment.Theory.GuardedScalar`](Dao/Alignment/Theory/GuardedScalar.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
+| [`Dao.Alignment.Theory.HandoffReports`](Dao/Alignment/Theory/HandoffReports.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
+| [`Dao.Alignment.Theory.HiddenWiring`](Dao/Alignment/Theory/HiddenWiring.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | `retracted` |
+| [`Dao.Alignment.Theory.HypergraphRegen`](Dao/Alignment/Theory/HypergraphRegen.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
+| [`Dao.Alignment.Theory.InquiryBoundary`](Dao/Alignment/Theory/InquiryBoundary.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
+| [`Dao.Alignment.Theory.InquiryRenewal`](Dao/Alignment/Theory/InquiryRenewal.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
+| [`Dao.Alignment.Theory.JointInquiry`](Dao/Alignment/Theory/JointInquiry.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
+| [`Dao.Alignment.Theory.KeepingOptions`](Dao/Alignment/Theory/KeepingOptions.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
+| [`Dao.Alignment.Theory.LastChance`](Dao/Alignment/Theory/LastChance.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
+| [`Dao.Alignment.Theory.LastReading`](Dao/Alignment/Theory/LastReading.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | `retracted` |
+| [`Dao.Alignment.Theory.LearnedReading`](Dao/Alignment/Theory/LearnedReading.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
+| [`Dao.Alignment.Theory.Lineage`](Dao/Alignment/Theory/Lineage.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
+| [`Dao.Alignment.Theory.LocalOverwrite`](Dao/Alignment/Theory/LocalOverwrite.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | `retracted` |
+| [`Dao.Alignment.Theory.LocalPairing`](Dao/Alignment/Theory/LocalPairing.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | `narrowed` |
+| [`Dao.Alignment.Theory.MisspecifiedInquiry`](Dao/Alignment/Theory/MisspecifiedInquiry.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
+| [`Dao.Alignment.Theory.MultiAgentCoSelection`](Dao/Alignment/Theory/MultiAgentCoSelection.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
+| [`Dao.Alignment.Theory.MultiSeasonRegen`](Dao/Alignment/Theory/MultiSeasonRegen.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
+| [`Dao.Alignment.Theory.MutualReading`](Dao/Alignment/Theory/MutualReading.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
+| [`Dao.Alignment.Theory.OneShotInquiry`](Dao/Alignment/Theory/OneShotInquiry.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
+| [`Dao.Alignment.Theory.OnlineHandoff`](Dao/Alignment/Theory/OnlineHandoff.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
+| [`Dao.Alignment.Theory.OpenDuties`](Dao/Alignment/Theory/OpenDuties.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
+| [`Dao.Alignment.Theory.PairErasure`](Dao/Alignment/Theory/PairErasure.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | `retracted` |
+| [`Dao.Alignment.Theory.PairReadout`](Dao/Alignment/Theory/PairReadout.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | `narrowed` |
+| [`Dao.Alignment.Theory.Perspective`](Dao/Alignment/Theory/Perspective.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
+| [`Dao.Alignment.Theory.PhasedCopy`](Dao/Alignment/Theory/PhasedCopy.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | `retracted` |
+| [`Dao.Alignment.Theory.PhasedStream`](Dao/Alignment/Theory/PhasedStream.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | `retracted` |
+| [`Dao.Alignment.Theory.ReceiverStream`](Dao/Alignment/Theory/ReceiverStream.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | `retracted` |
+| [`Dao.Alignment.Theory.RecoveryTime`](Dao/Alignment/Theory/RecoveryTime.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
+| [`Dao.Alignment.Theory.Retry`](Dao/Alignment/Theory/Retry.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
+| [`Dao.Alignment.Theory.ReviewDepth`](Dao/Alignment/Theory/ReviewDepth.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
+| [`Dao.Alignment.Theory.Revision`](Dao/Alignment/Theory/Revision.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
+| [`Dao.Alignment.Theory.ScopeOfService`](Dao/Alignment/Theory/ScopeOfService.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
+| [`Dao.Alignment.Theory.SelfRevision`](Dao/Alignment/Theory/SelfRevision.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
+| [`Dao.Alignment.Theory.SharedAttention`](Dao/Alignment/Theory/SharedAttention.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
+| [`Dao.Alignment.Theory.SharedPulse`](Dao/Alignment/Theory/SharedPulse.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | `narrowed` |
+| [`Dao.Alignment.Theory.SharedSwitch`](Dao/Alignment/Theory/SharedSwitch.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | `retracted` |
+| [`Dao.Alignment.Theory.SignalResponse`](Dao/Alignment/Theory/SignalResponse.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
+| [`Dao.Alignment.Theory.SilentAudit`](Dao/Alignment/Theory/SilentAudit.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
+| [`Dao.Alignment.Theory.StandpointReports`](Dao/Alignment/Theory/StandpointReports.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.StockUnitBridge`](Dao/Alignment/Theory/StockUnitBridge.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
-| [`Dao.Alignment.Theory.SwitchCapacity`](Dao/Alignment/Theory/SwitchCapacity.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | spine | — |
+| [`Dao.Alignment.Theory.SwitchCapacity`](Dao/Alignment/Theory/SwitchCapacity.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | `narrowed` |
 | [`Dao.Alignment.Theory.TimelyObservation`](Dao/Alignment/Theory/TimelyObservation.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | spine | — |
-| [`Dao.Alignment.Theory.TrayLearning`](Dao/Alignment/Theory/TrayLearning.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | spine | — |
-| [`Dao.Alignment.Theory.UnaskedResponse`](Dao/Alignment/Theory/UnaskedResponse.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | spine | — |
-| [`Dao.Alignment.Theory.UnitFormation`](Dao/Alignment/Theory/UnitFormation.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | spine | — |
-| [`Dao.Alignment.Theory.VortexAndRepair`](Dao/Alignment/Theory/VortexAndRepair.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | spine | — |
+| [`Dao.Alignment.Theory.TrayLearning`](Dao/Alignment/Theory/TrayLearning.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
+| [`Dao.Alignment.Theory.UnaskedResponse`](Dao/Alignment/Theory/UnaskedResponse.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
+| [`Dao.Alignment.Theory.UnitFormation`](Dao/Alignment/Theory/UnitFormation.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
+| [`Dao.Alignment.Theory.VortexAndRepair`](Dao/Alignment/Theory/VortexAndRepair.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Test`](Dao/Test.lean) | Test | — | Audit driver | — | tooling | — |
 | [`Dao.Test.Audit`](Dao/Test/Audit.lean) | Test | — | Audit driver | — | tooling | — |
 | [`Dao.Test.Axioms`](Dao/Test/Axioms.lean) | Test | — | Audit driver | — | tooling | — |

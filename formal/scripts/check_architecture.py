@@ -34,6 +34,14 @@ THEWAY_LEAN_LINK_RE = re.compile(r"\.lean\b", re.IGNORECASE)
 THEWAY_IDENT_RE = re.compile(r"\b(?:Becoming|Dao)\.")
 THEWAY_FENCE_RE = re.compile(r"```\s*lean\b", re.IGNORECASE)
 THEWAY_AXIOM_RE = re.compile(r"#print\s+axioms|\bcollectAxioms\b")
+STATUS_HEADER_RE = re.compile(r"STATUS\s+\d{4}-\d{2}-\d{2}:\s*(RETRACTED|NARROWED)\b")
+
+
+def scan_status_header(raw_text: str) -> str | None:
+    """Return 'retracted' or 'narrowed' if the first 30 lines carry a STATUS header."""
+    head = "\n".join(raw_text.splitlines()[:30])
+    match = STATUS_HEADER_RE.search(head)
+    return match.group(1).lower() if match else None
 
 DECL_KEYWORDS = frozenset({
     "def",
@@ -702,6 +710,19 @@ def check_repo(repo_root: Path, *, check_index: bool = True) -> list[str]:
         raw_text = lean_file.read_text(encoding="utf-8", errors="replace")
         scrubbed = scrub_lean_comments_and_strings(raw_text)
 
+        # Retracted modules must never be classified as 'spine' in formal/layers.toml.
+        raw_tiers = policy.get("prefix_tiers", {})
+        if isinstance(raw_tiers, dict) and importer_rank is not None and not is_test and not is_tool:
+            status_tag = scan_status_header(raw_text)
+            if status_tag == "retracted":
+                tier_key = match_prefix(mod_name, list(raw_tiers.keys()))
+                tier_val = raw_tiers.get(tier_key) if tier_key is not None else None
+                if tier_val == "spine":
+                    errors.append(
+                        f"{rel_path}:1: module '{mod_name}' has STATUS RETRACTED header and "
+                        "must not be classified as 'spine' in formal/layers.toml"
+                    )
+
         # Parse and validate imports
         imports_by_line = import_lines(scrubbed)
         for lineno, imports in imports_by_line.items():
@@ -914,6 +935,7 @@ def check_repo(repo_root: Path, *, check_index: bool = True) -> list[str]:
                 f"{sync_formal_docs.INDEX_REL}:1: stale auto-generated index "
                 "(run sync_formal_docs.py --write)"
             )
+        errors.extend(sync_formal_docs.check_count_markers(repo_root))
 
     return errors
 

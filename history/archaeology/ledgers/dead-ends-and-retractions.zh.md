@@ -1,6 +1,6 @@
 # “禁止重踩”红牌登记簿与 `AGENTS.md` 治理演进化石记录
 
-> **定位**：全项目（2021 → `archive/v1-final` → `v1.0` 切仓 → 2026-12-16 `36e7c10268`）的 **D 级死胡同、前提偷渡、玩具循环、现实证伪与正式撤回总账**。配套机器可读索引见 [`../data/dead_ends.json`](../data/dead_ends.json)（共 33 条红牌条目）。  
+> **定位**：全项目（2021 → `archive/v1-final` → `v1.0` 切仓 → 2026-12-16 `36e7c10268` → 2026-12-21 `6001fb0dbe`）的 **D 级死胡同、前提偷渡、玩具循环、现实证伪与正式撤回总账**。配套机器可读索引见 [`../data/dead_ends.json`](../data/dead_ends.json)（共 40 条红牌条目）。  
 > **使用纪律**：任何新会话在立题、建模型、写 Lean 证明或扩充合成试验前，先扫本页。凡已被本页挂红牌的模式，**除非给出能推翻原反例的新证据或明确改变前提，否则禁止重启、换名重写或继续堆例**。
 
 ---
@@ -76,7 +76,7 @@
 
 ---
 
-## 三、红牌登记簿：六大类 33 项“禁止重踩”全表
+## 三、红牌登记簿：七大类 40 项“禁止重踩”全表
 
 ### 第一类 · 预设前提、规格空真与循环论证（`DE-01` – `DE-10`，跨越切仓前后）
 
@@ -155,11 +155,25 @@
 
 ---
 
+### 第七类 · 切仓后至 Wave 0 新增判负、污染、神谕与玩具撤回（`DE-34` – `DE-40`）
+
+| 编号 | 红牌条目 | 铁证与损失度量 | 永久红线 |
+|---|---|---|---|
+| **DE-34** | `MIR-RRI-1/2` 表层正则误报墙与 `Arm4` 证明回执≠散文保真绕过（`R2-ADV-04`） | [`real-repo-incidents-v1`](../../../empirical/mirror/real-repo-incidents-v1/RESULTS.md)（`29/1/24/14`，BenFPR `0.6316`，`p = 1.000000`；`Arm4_DisputedPremiseCheck` 降级 `Diag_SchemaCeiling_Circular`）；[`real-repo-incidents-v2`](../../../empirical/mirror/real-repo-incidents-v2/RESULTS.md)（`22/3/9/16`，BenFPR `0.3600`，`p = 0.122078`）；[`nanoda-receipts-v1`](../../../empirical/mirror/nanoda-receipts-v1/README.md) `R2-ADV-04`：`DUAL_KERNEL_VERIFIED` ≠ 散文 `MATCH`（无 `StatementReviewReceipt` 仍为 `OPEN_LOCUS`） | 禁止把 `nanoda_bin` 证明回执冒充散文保真，禁止微调正则阈值刷过留出集 |
+| **DE-35** | `EBS-SNOW-CRAB-V1` 闭湾非负补入前设拒用（`11.3×`）与 Phase 2 `K1` 温度通道判负 | [`PREMISE-REJECTION.md`](../../../empirical/ecological/ebs-snow-crab-v1/PREMISE-REJECTION.md)：`1,400M` lbs 减幅 vs `123.85M` lbs 捕捞（`28000/2477 ≈ 11.304×`）；[`RESULTS-PHASE2.md`](../../../empirical/ecological/ebs-snow-crab-v1/phase2/RESULTS-PHASE2.md)：`A1_1SD` `TP=0/FN=2/TN=20`（`p=1.0`），`A1_youden` `1/2` 检出伴 **`11/20 = 55.00%`** 误报（准确率 McNemar `p = 13/2048 ≈ 0.006348` 反向） | 禁止将闭湾非负补入方程或单温差报警规则当作真实生态预测证据 |
+| **DE-36** | `l5-oss-commit-split-v2` `OSS-PAIR-25` 错标 + `dict.get()` AST 污染（`DaoQuarantined`）及 `v3` `NO_W1_SPLIT_OBSERVED` | [`l5-oss-commit-split-v2`](../../../empirical/agents/l5-oss-commit-split-v2/RESULTS.md)：`4/4` 层内（`11/11` 全良性）`W1` 分裂仅依赖错标提交 `OSS-PAIR-25`（`1ed0ebc2f2`，实为先期加固修复），移除后 `0/7`；`54/54` 行继承 `dict.get()` → `net_ssrf_sink` 误报（`16/26 = 61.5%`）。洁净 [`l5-oss-commit-split-v3`](../../../empirical/agents/l5-oss-commit-split-v3/RESULTS.md)（`12` 对手工 diff 审计）返回 `NO_W1_SPLIT_OBSERVED` | 严禁引用已隔离 `v2`（`OssCommitSplitBridge.lean`）作为 `L5 II-B` 分裂实证；须逐对 diff 审计 |
+| **DE-37** | `Q14/Q15` 提示捷径（`48/48` 零探针）、隐藏 `true_mode` 改写神谕与缺行翻盘缺陷（`ERRATUM.md`） | [`q14-q15-genesis-followability-v1/ERRATUM.md`](../../../empirical/agents/q14-q15-genesis-followability-v1/ERRATUM.md)：三条公开捷径各在 `48/48` 零反馈任务还原规则，无草稿比较两列复现 `56/56` 决策；runner 直接读取隐藏 `true_mode`；旧计分少一次失败即可将 `2/4` 平局翻为领先 `1/6`（越过 `3/20` 门槛） | 脚本对照不得宣称习得提问/改信，存活差计算必须保留缺测 `gap_bounds` 上下界 |
+| **DE-38** | `reason-genesis-v1` Exp A 标签神谕（`x=w_true`）败于 `B5`/`D1` 与 Exp B 谱系自利回报 | [`reason-genesis-v1/RESULTS.md`](../../../empirical/agents/reason-genesis-v1/RESULTS.md)：Exp A 中涌现代理（`0.586/0.407`）严格败于同神谕 `B5`（`0.775/0.681`）与 `D1`（`1.000/1.000`）；Exp B 为标准两层裂变-灭绝多层次选择（`0.85/0.15 = 5.67×` 谱系回报 + 初值跨越 `τ=0.50`），全 `<τ` 衰减（`0.248→0.219`） | 禁止把标签神谕或谱系自利回报表述为自发习得理据或无回报他者关切 |
+| **DE-39** | `dep-cut-resilience-v1`（败于 `B2_transitive`）与 `consensus-probe-audit-v1`（`20/20` 未见不良陈述漏放）双判负 | [`dep-cut-resilience-v1/RESULTS.md`](../../../empirical/external/dep-cut-resilience-v1/RESULTS.md)：`H_rigid_cut` raw `rho=-0.108635` vs `B2_transitive 0.346723`（偏相关 `-0.187368`，`p≈0.15188`）；[`consensus-probe-audit-v1/RESULTS.md`](../../../empirical/external/consensus-probe-audit-v1/RESULTS.md)：`Claims` `0/20/0/20`（总 `5/20/4/21`，`P1/P2/P3` 全 `DEFEATED`，`p=0.050102` 反向） | 复杂图指标败于简单传递基线即停；表层共识探针无法拦截新类别不良陈述 |
+| **DE-40** | `probe/rediscovering-rigor-1221`（`b086b024d2`）：`10` 撤回 / `6` 收窄的有限托盘与开关玩具模块 | 提交 `b086b024d2`：`formal/Dao/Alignment/` 下 10 个模块加注 `STATUS 2026-12-21: RETRACTED`（如 [`ChangeEvidence.lean`](../../../formal/Dao/Alignment/Theory/ChangeEvidence.lean) 等），6 个模块加注 `NARROWED`（如 [`SharedPulse.lean`](../../../formal/Dao/Alignment/Theory/SharedPulse.lean)、[`ContactHistory.lean`](../../../formal/Dao/Alignment/Quantitative/ContactHistory.lean)） | 禁止任何 `STATUS RETRACTED` 模块进入 `formal/layers.toml` 的 `spine` 层（由 `check_architecture.py` 强制门禁） |
+
+---
+
 ## 四、给后来会话的五条“开工前自检”红线
 
 在启动任何超过 1 天的形式化、实验或重构分支前，逐条核对：
 
-1. **它是不是红牌表的换皮重演？** 对照 `DE-01`–`DE-33`：是否把要解释的能力写进了定义/奖励/调度，或者只是在已有玩具上再加一个状态位？
+1. **它是不是红牌表的换皮重演？** 对照 `DE-01`–`DE-40`：是否把要解释的能力写进了定义/奖励/调度，或者只是在已有玩具上再加一个状态位？
 2. **主干债务修了吗？** 若研究主题属于对齐主干（如 [`CoAlignment.lean`](../../../formal/Dao/Alignment/Theory/CoAlignment.lean) 刹车空真、`wen/` 保真与静默丢弃），优先直面主干债务，严禁绕开 `formal/` 在影子目录另起炉灶。
 3. **装置级停机条件写清了吗？** 不只写“哪项预测失败会推翻本轮猜想”，更要写清“**哪类结果出现时，整套模型/实验装置必须彻底放下停止迭代**”。
 4. **能被零假设或简单基线打平吗？** 先跑 `51%/49%` 微偏、`B5c_provenance_only`、恒定表象或固定反应基线；打不过就停。
