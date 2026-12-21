@@ -8,9 +8,9 @@
 
 ## Summary
 
-- Total `.lean` files under `formal/Dao/`: `261`
-- Axiom tiers: `174` strict `#[]`, `0` legacy `.injEq` exempt, `78` Mathlib 3-ax, `1` quarantined strict `#[]`
-- Lifecycle tiers: `93` `spine`, `160` `extension`, `1` `quarantined`, `7` `tooling`
+- Total `.lean` files under `formal/Dao/`: `263`
+- Axiom tiers: `176` strict `#[]`, `0` legacy `.injEq` exempt, `78` Mathlib 3-ax, `1` quarantined strict `#[]`
+- Lifecycle tiers: `93` `spine`, `162` `extension`, `1` `quarantined`, `7` `tooling`
 - Status headers (`STATUS YYYY-MM-DD`): `10` `retracted`, `6` `narrowed`
 - External pins: `10` `pilot-v2 frozen`, `19` `bridge-pinned`
 - Declaration-level contracts (`[[declaration_contracts]]`): `43`
@@ -184,6 +184,7 @@
 | [`Dao.Learning.Neural.SymmetrySplitting`](Dao/Learning/Neural/SymmetrySplitting.lean) | R2 Domains | Neural | Mathlib 3-ax | — | extension | — |
 | [`Dao.Alignment`](Dao/Alignment.lean) | R3 Systemic | (barrel) | Mathlib 3-ax | — | spine | — |
 | [`Dao.Alignment.Bridges.Mechanistic`](Dao/Alignment/Bridges/Mechanistic.lean) | R3 Systemic | Bridges | Mathlib 3-ax | — | spine | — |
+| [`Dao.Alignment.Evidence.OssCommitSplitV5Bridge`](Dao/Alignment/Evidence/OssCommitSplitV5Bridge.lean) | R3 Systemic | Evidence | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Evidence.RealHarmSplitBridge`](Dao/Alignment/Evidence/RealHarmSplitBridge.lean) | R3 Systemic | Evidence | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Evidence.SeasonReward`](Dao/Alignment/Evidence/SeasonReward.lean) | R3 Systemic | Evidence | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Evidence.TR2SplitBridge`](Dao/Alignment/Evidence/TR2SplitBridge.lean) | R3 Systemic | Evidence | 0-ax strict `#[]` | — | extension | `pilot-v2 frozen` |
@@ -250,6 +251,7 @@
 | [`Dao.Alignment.Theory.MultiSeasonRegen`](Dao/Alignment/Theory/MultiSeasonRegen.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.MutualReading`](Dao/Alignment/Theory/MutualReading.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.OneShotInquiry`](Dao/Alignment/Theory/OneShotInquiry.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
+| [`Dao.Alignment.Theory.OnlineDistinctionGenesis`](Dao/Alignment/Theory/OnlineDistinctionGenesis.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.OnlineHandoff`](Dao/Alignment/Theory/OnlineHandoff.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.OpenDuties`](Dao/Alignment/Theory/OpenDuties.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.PairErasure`](Dao/Alignment/Theory/PairErasure.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | `retracted` |
