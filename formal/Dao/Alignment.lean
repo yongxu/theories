@@ -27,6 +27,7 @@ import Dao.Alignment.Theory.AnonymousFeedback
 import Dao.Alignment.Theory.UnaskedResponse
 import Dao.Alignment.Theory.Perspective
 import Dao.Alignment.Theory.Dialogue
+import Dao.Alignment.Theory.JointInquiry
 import Dao.Alignment.Theory.SharedAttention
 import Dao.Alignment.Theory.DialogueTime
 import Dao.Alignment.Theory.StandpointReports
@@ -39,8 +40,10 @@ import Dao.Alignment.Theory.ScopeOfService
 import Dao.Alignment.Theory.LastChance
 import Dao.Alignment.Theory.ReviewDepth
 import Dao.Alignment.Theory.InquiryBoundary
+import Dao.Alignment.Theory.AcquiredReading
 import Dao.Alignment.Theory.MutualReading
 import Dao.Alignment.Theory.Revision
+import Dao.Alignment.Theory.InquiryRenewal
 import Dao.Alignment.Theory.UnitFormation
 import Dao.Alignment.Theory.GuardedScalar
 import Dao.Alignment.Theory.StockUnitBridge

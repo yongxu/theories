@@ -101,7 +101,9 @@ theorem reachesIff (finite : FiniteOutcomes P) (s : S) :
   obtain ⟨n, bound⟩ := commonTime ts (fun t m => all t ((listed t).mpr m))
   exact ⟨n + 1, .inr ⟨a, on, fun t st => bound t ((listed t).mp st)⟩⟩
 
-private theorem badReply (finite : FiniteOutcomes P) {K : S → Prop}
+/-- If an enabled action cannot guarantee the target, an enumerated reply
+can exhibit the failure whenever target membership is decidable. -/
+theorem badReply (finite : FiniteOutcomes P) {K : S → Prop}
     (test : ∀ t, Decidable (K t)) {a : A} (on : Enabled P s a) (miss : ¬ can P K s) :
     ∃ t, P.step s a t ∧ ¬ K t := by
   obtain ⟨ts, listed⟩ := finite s a on
