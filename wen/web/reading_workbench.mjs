@@ -1,3 +1,5 @@
+import {knownPolicy} from './choice_order.mjs';
+import {renderOrder, resetOrder} from './choice_panel.mjs';
 import {renderClaim} from './claim_panel.mjs';
 import {carryDraft, sampleClaim} from './claim_draft.mjs';
 import {parseClaimRecord} from './claim_record.mjs';
@@ -73,6 +75,20 @@ function loadExample(which) {
   const next = structuredClone(examples.get(['open', 'joke'].includes(which) ? 'access' : which));
   for (const side of ['before', 'current']) {
     const table = next[side];
+    if (which === 'adapter') {
+      if (lang === 'en') {
+        table.question = 'Which single cable should I bring for tomorrow’s presentation?';
+        table.observer = 'The person packing today';
+        table.scope = 'The laptop outputs USB-C or Mini DP. The projector takes HDMI or VGA. We know the first port and can ask about the second. Assume each cable works exactly when both ends match. No swaps.';
+        table.columns[0].label = 'Laptop outputs USB-C';
+        table.columns[1].label = 'Projector takes HDMI';
+        table.actions.forEach((a, i) => {
+          a.label = ['USB-C to HDMI', 'USB-C to VGA', 'Mini DP to HDMI', 'Mini DP to VGA'][i];
+          table.rows[i].label = a.label;
+        });
+      }
+      continue;
+    }
     if (which === 'pickup' || which === 'rehearsal') {
       if (lang === 'en') {
         const choice = which === 'rehearsal';
@@ -115,12 +131,15 @@ function loadExample(which) {
   return next;
 }
 
-function commit(next, selected = null, nextDraft = null) {
+function commit(next, selected = null, nextDraft = null, freshTable = false) {
   engine(next).serializeBundle(next); // Refuse a draft that the next reader could not open.
   if (bundle) {
     if (history.length === 24) history.shift();
     history.push({bundle, example, draft});
   }
+  if (selected || freshTable || !bundle || ['question', 'observer', 'scope'].some(k => bundle.current[k] !== next.current[k])
+      || JSON.stringify(bundle.current.columns) !== JSON.stringify(next.current.columns)
+      || JSON.stringify(bundle.current.actions) !== JSON.stringify(next.current.actions)) resetOrder();
   version++;
   bundle = next;
   draft = nextDraft;
@@ -437,7 +456,9 @@ function explainChoice(table, result) {
   const row = id => caseName(table, id);
   const action = id => actionName(table, id);
   const section = el('section', result.kind);
-  const heading = result.noAction.length ? t('有的处境没有可行选项', 'Some cases rule out every option')
+  const fallback = knownPolicy(table, result);
+  const heading = fallback ? t('略去缺读数的列也有办法', 'A rule works without incomplete signals')
+    : result.noAction.length ? t('有的处境没有可行选项', 'Some cases rule out every option')
     : result.kind === 'blocked' ? t('无法提前选定', 'No common choice')
     : result.kind === 'pending' ? t('还要问清楚', 'More information needed')
     : t('可以按读数来选', 'A choice for each reading');
@@ -494,6 +515,15 @@ function nextChoice(result) {
     block.append(list);
   } else if (result.unresolved.length) {
     const table = bundle.current;
+    const fallback = knownPolicy(table, result);
+    if (fallback) {
+      const advice = fallback.visible.length
+        ? t('只保留以下读数也能选对。', 'These readings suffice. ') + names(table, fallback.visible)
+        : t('每一行都能选', 'All cases accept ') + actionName(table, fallback.cells[0].lower[0]);
+      block.append(el('p', '', advice), button(t('试用这个选法', 'Use this rule'),
+        () => update(next => { next.visible = fallback.visible; })));
+      return block;
+    }
     const id = result.unresolved[0];
     const row = table.rows.find(r => r.id === id);
     const key = table.visible.find(k => row.values[k] === null);
@@ -603,6 +633,10 @@ function render() {
     editing: () => { version++; },
     apply: (next, claim) => commit(next, null, claim),
   });
+  renderOrder({
+    bundle, enabled: lang !== 'en', el, button, download,
+    useVisible: visible => update(table => { table.visible = visible; }),
+  });
   $('undo').disabled = !history.length;
   $('new-column').disabled = current.columns.length === maxColumns;
   $('new-action').hidden = !choosing;
@@ -612,12 +646,15 @@ function render() {
   for (const [id, label] of [
     ['access', t('推车进店', 'Stroller')], ['open', t('至少一门开', 'Open door')],
     ['joke', t('老板的要求', 'The joke')], ['pickup', t('自助取件', 'Parcel pickup')],
-    ['rehearsal', t('订排练时间', 'Rehearsal')], ['own', t('自己提问', 'Ask your own')], ['choice', t('自己选行动', 'Your decision')],
+    ['rehearsal', t('订排练时间', 'Rehearsal')], ['adapter', t('带哪根线', 'Cable')], ['own', t('自己提问', 'Ask your own')], ['choice', t('自己选行动', 'Your decision')],
   ]) {
     if (!['own', 'choice'].includes(id) && !examples.has(['open', 'joke'].includes(id) ? 'access' : id)) continue;
     const sample = button(label, () => {
       if (['own', 'choice'].includes(id)) startQuestion(id);
-      else commit(loadExample(id), id, lang === 'en' ? null : sampleClaim(id));
+      else {
+        commit(loadExample(id), id, lang === 'en' ? null : sampleClaim(id));
+        if (id === 'adapter') $('order').open = true;
+      }
     });
     sample.setAttribute('aria-pressed', String(id === example));
     $('samples').append(sample);
@@ -659,6 +696,7 @@ $('lang').onclick = () => {
 $('undo').onclick = () => {
   const prior = history.pop();
   if (!prior) return;
+  resetOrder();
   ({bundle, example, draft} = prior);
   version++;
   $('message').textContent = '';
@@ -702,9 +740,13 @@ $('file').onchange = async event => {
     const input = parseJson(text);
     if (input?.schema === 'wen-claim-v1') {
       const {bundle: tables, sentence, meaning} = parseClaimRecord(text);
-      commit(tables, null, {sentence, meaning});
+      commit(tables, null, {sentence, meaning}, true);
       $('claims').open = true;
-    } else commit(input);
+    } else {
+      commit(input, null, null, true);
+      if (input.current.actions && input.current.visible.length === input.before.visible.length + 1
+          && input.before.visible.every((id, i) => id === input.current.visible[i])) $('order').open = true;
+    }
     $('message').textContent = t('已打开并重算 · ', 'Recomputed · ') + file.name;
   } catch (error) {
     if (request === version) $('message').textContent = t('文件未载入，原表未动。', 'File not loaded. No changes. ') + error.message;
@@ -712,7 +754,7 @@ $('file').onchange = async event => {
 };
 
 const sources = [['access', 'reading-doors', schema], ['pickup', 'reading-pickup', schema],
-  ['rehearsal', 'response-rehearsal', responseSchema]];
+  ['rehearsal', 'response-rehearsal', responseSchema], ['adapter', 'response-adapter', responseSchema]];
 await Promise.all(sources.map(async ([id, file, kind]) => {
   try {
     const response = await fetch('./' + file + '.json');
@@ -724,5 +766,6 @@ if (!bundle) {
   const id = examples.has(requested) ? requested : examples.has('access') ? 'access' : 'own';
   commit(loadExample(id), id, lang === 'en' ? null : sampleClaim(id));
   if (new URLSearchParams(location.search).get('claim') === '1') $('claims').open = true;
+  if (new URLSearchParams(location.search).get('order') === '1' || id === 'adapter') $('order').open = true;
   if (examples.size !== sources.length) $('message').textContent = t('部分样例未载入。', 'Some examples are unavailable.');
 } else render();

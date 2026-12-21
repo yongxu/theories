@@ -55,6 +55,42 @@
       </div>
     </div>
   </details>
+  <details id="order" class="order" hidden>
+    <summary>每种情形都有办法，能事先选对吗？</summary>
+    <div class="order-pair" id="order-fixed"></div>
+    <div class="order-bar">
+      <label>把哪条消息提早？ <select id="order-signal"></select></label>
+      <small id="order-rest"></small>
+    </div>
+    <div class="order-pair" id="order-stages"></div>
+    <div id="order-change"></div>
+    <details class="order-clock">
+      <summary>等这条消息，还来得及吗？</summary>
+      <small>假设消息可靠，获得消息不会改变处境。各选项耗时相同，等到答复才开始办理，恰好赶上也算。未核实权限与代价。</small>
+      <div class="tools">
+        <label>距截止 <input id="order-left" inputmode="numeric" maxlength="9" autocomplete="off"> 分钟</label>
+        <label>等消息 <input id="order-wait" inputmode="numeric" maxlength="9" autocomplete="off"> 分钟</label>
+        <label>办理需 <input id="order-act" inputmode="numeric" maxlength="9" autocomplete="off"> 分钟</label>
+      </div>
+      <p id="order-time" aria-live="polite"></p>
+    </details>
+    <div class="bar order-bottom">
+      <small>只比较当前表。另存的两版只差一条消息，不带分钟数，也不覆盖上次对照。</small>
+      <div class="tools">
+        <button type="button" id="order-export">导出消息早晚两版</button>
+        <button type="button" id="order-source">下载两种量词的《文》源码</button>
+      </div>
+    </div>
+    <div id="order-warning" class="pending" role="status"></div>
+    <details class="order-check">
+      <summary>怎样复查这四种问法？</summary>
+      <p>导出两版后，在仓库根用 Lean 复算这四问。原表先决定，现表先知道。逐行检验不会给决定者增加行号这条消息。</p>
+      <pre>python3 -B wen/bridges/replay_order.py --input-json order.json</pre>
+      <p>浏览器生成的《文》尚未过核，只涉及各行能否分别选和能否统一选。编好 wen_m0 后，查询任一条会先核验整个单元。</p>
+      <pre>wen/target/debug/wen_m0 explain --wenz order.wenz --item 共同判定 --split 0 --render zh</pre>
+      <small>这些命令不检查现实中能否及时得到消息，也不验证分钟试算。</small>
+    </details>
+  </details>
   <div class="spread">
     <section class="sheet" aria-labelledby="cases">
       <div class="bar">

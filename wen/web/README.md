@@ -15,6 +15,8 @@
 
 **试一句「只要」或「只有」。** 打开 `http://127.0.0.1:8787/reading.html?example=pickup&lang=zh&claim=1`，先看哪两行推翻了「只要码有效，现在就能取件」。换成「只有」再看同一行。也可以点「从原话新建」，把自己的问题和想核对的一句话写进去。见[三种写法、导出和复核](../examples/in-use/README.md#claim)。
 
+**看消息早到一分钟有什么用。** 打开 `http://127.0.0.1:8787/reading.html?example=rehearsal&order=1&lang=zh`。同一张表可以逐行各选、事先统一选，或按早晚两种次序选择。另试 `?example=adapter&order=1&lang=zh`，电脑与投影仪两端都得清楚。见[四种问法与复核](../examples/in-use/README.md#order)。
+
 还可在 [换一处，再看](reading.html) 里试这两句。
 
 - **自助取件**（`?example=pickup`）先只看码。件还没到、柜机停用，码都可能有效。按提示补上读数，再点「换个问法」，改问「今天关门前能取吗？」。假设下午能补码，把「旧码过期」这一行填成「是」，对比同一行原先的「否」。

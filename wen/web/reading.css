@@ -158,3 +158,28 @@ dialog .tools { justify-content: flex-end; margin-top: 1rem }
   #claim-editor { padding: 1rem }
 }
 #claim-result pre { white-space: pre-wrap; overflow-wrap: anywhere }
+.order { margin: -.5rem 0 1.25rem; border-bottom: 1px solid var(--line); padding: .2rem 0 .65rem }
+.order-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: .72rem 0 }
+.order-pair > section { padding: .85rem 1rem; border-radius: 8px; background: var(--surface) }
+.order-pair h3 { font-size: 1rem; font-weight: 500 }
+.order-pair strong { display: inline-block; margin-left: .65rem; font-size: .88rem; white-space: nowrap }
+.order-pair p { font-size: .9rem; margin-top: .45rem }
+.order-bar, #order-change { display: flex; align-items: center; flex-wrap: wrap; gap: .35rem 1rem }
+.order-bar { margin-top: 1rem }
+.order-bar label, #order-signal { max-width: 100% }
+#order-signal { color: var(--jade); margin-left: .1rem; max-width: min(85vw, 28rem) }
+.order-bottom { margin: .65rem 0; padding-top: .75rem; border-top: 1px solid var(--line) }
+.order-clock { margin: .3rem 0 }
+.order-clock input { background: var(--surface); border: 1px solid #547765; color: var(--ink); padding: .34rem; width: 5.5em; font: inherit; border-radius: .3rem }
+.order-clock .tools { margin: .7rem 0; font-size: .9rem }
+.order-check pre { overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere }
+#order-change button, .order-pair button { color: var(--jade); font-size: .85rem }
+#order-change p { color: var(--jade) }
+#order-warning { font-size: .85rem; overflow-wrap: anywhere }
+#order-time { color: var(--jade) }
+@media (max-width: 700px) {
+  .order-pair { grid-template-columns: minmax(0, 1fr); gap: .6rem }
+  .order-clock .tools { display: grid; grid-template-columns: 1fr }
+  .order-bar label { width: 100% }
+  #order-signal { margin: .35rem 0 0; width: 100% }
+}
