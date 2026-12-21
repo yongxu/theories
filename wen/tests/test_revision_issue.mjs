@@ -138,3 +138,40 @@ test('本稿仍有效的同意用尽序号时，留足字节也无法撤回', ()
   withdrawn.events.push({type: 'withdraw', version: 1, actor: '乙', seq: Number.MAX_SAFE_INTEGER});
   assert.equal(issueWindow([withdrawn]).status, 'ready');
 });
+
+test('乙暂缓再解除，甲丙仍足票。按已存记录，能否立即再暂缓且仍可撤票和解除', () => {
+  // Stay in the same round. Each pause and resume adds 87 bytes in this fixture.
+  for (const cycles of [1, 2]) {
+    const limit = 195 + 87 * cycles;
+    const [previous, first] = withSpace(limit);
+    for (const extra of ['', 'x']) {
+      const old = {...previous, first: {...previous.first, action: previous.first.action + extra}};
+      let last = first;
+      assert.equal(maxBytes - bytes([old, last]), limit - extra.length);
+      for (let i = 0; i < cycles; i++) {
+        assert.equal(issueWindow([old, last]).status, 'ready');
+        const waiting = pause(last, '乙');
+        reserve([old, waiting]);
+        last = change(waiting, {type: 'resume', actor: '乙'});
+        assert.deepEqual(review(last), review(first));
+        assert.equal(maxBytes - bytes([old, last]), limit - extra.length - 87 * (i + 1));
+      }
+      if (extra) {
+        assert.throws(() => reserve([old, pause(last, '乙')]), /file size/);
+        refused([old, last], 'no-room-to-pause', /暂缓/);
+        // Asking for a hint writes true in place of false, saving one byte once.
+        assert.equal(last.versions.at(-1).hinted, false);
+        last = change(last, {type: 'hint'});
+        assert.equal(last.versions.at(-1).hinted, true);
+        assert.deepEqual(review(last), review(first));
+        assert.deepEqual(change(last, {type: 'hint'}), last);
+      }
+      const rounds = [old, last];
+      assert.equal(maxBytes - bytes(rounds), 195);
+      reserve([old, pause(last, '乙')]);
+      const {text} = issueReview(rounds);
+      assert.equal(Buffer.byteLength(text) - bytes(rounds), 151);
+      assert.deepEqual(receive(text).history.at(-1), execute(last));
+    }
+  }
+});
