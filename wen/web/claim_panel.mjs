@@ -1,3 +1,5 @@
+import {mountBuilder} from './claim_builder.mjs';
+import {comparisonPanel} from './claim_compare.mjs';
 import {parseClaim} from './claim_parse.mjs';
 import {assessClaim, repairs} from './claim_logic.mjs';
 import {emitClaim} from './claim_wenz.mjs';
@@ -67,6 +69,17 @@ function edit({bundle, draft, apply, editing, button}, fresh = false) {
       $('preview').textContent = '';
     }
   }
+  mountBuilder($('builder'), {
+    table: fresh ? null : table,
+    draft: fresh ? null : draft,
+    use(next) {
+      input.value = next.sentence;
+      if (choosing) option.value = next.meaning;
+      else if (!fresh) $('outcome').value = next.meaning;
+      preview();
+      input.focus();
+    },
+  });
   input.oninput = preview;
   preview();
   $('cancel').onclick = () => box.close();
@@ -99,6 +112,7 @@ export function renderClaim(ui) {
   $('line').textContent = draft?.sentence ?? '这句判断经得起哪一行？';
   $('meaning').textContent = '';
   $('contrast').textContent = '';
+  $('compare').replaceChildren();
   tools.replaceChildren(button(draft?.stale ? '重新核对含义' : draft ? '改写这句' : '用现表写一句', () => edit(ui), 'primary'));
   result.replaceChildren();
   if (!draft) {
@@ -118,6 +132,7 @@ export function renderClaim(ui) {
   const words = explainClaim(table, rule, outcome, report);
   $('meaning').textContent = mapping(table, outcome) + words.reading;
   $('contrast').textContent = words.contrast;
+  $('compare').append(comparisonPanel(ui, rule, modes));
   for (const [mode, name] of Object.entries(modes)) {
     if (mode !== rule.mode) tools.append(button('换成“' + name + '”', () => apply(bundle, reviseClaim(draft, mode))));
   }
