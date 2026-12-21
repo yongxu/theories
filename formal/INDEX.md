@@ -8,9 +8,9 @@
 
 ## Summary
 
-- Total `.lean` files under `formal/Dao/`: `257`
-- Axiom tiers: `172` strict `#[]`, `0` legacy `.injEq` exempt, `76` Mathlib 3-ax, `1` quarantined strict `#[]`
-- Lifecycle tiers: `93` `spine`, `156` `extension`, `1` `quarantined`, `7` `tooling`
+- Total `.lean` files under `formal/Dao/`: `261`
+- Axiom tiers: `174` strict `#[]`, `0` legacy `.injEq` exempt, `78` Mathlib 3-ax, `1` quarantined strict `#[]`
+- Lifecycle tiers: `93` `spine`, `160` `extension`, `1` `quarantined`, `7` `tooling`
 - Status headers (`STATUS YYYY-MM-DD`): `10` `retracted`, `6` `narrowed`
 - External pins: `10` `pilot-v2 frozen`, `19` `bridge-pinned`
 - Declaration-level contracts (`[[declaration_contracts]]`): `43`
@@ -108,6 +108,8 @@
 | [`Dao.Core.WenSemantics.FocusCombinators`](Dao/Core/WenSemantics/FocusCombinators.lean) | R0 Core | WenSemantics | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Core.WenSemantics.RehearsalAndMing`](Dao/Core/WenSemantics/RehearsalAndMing.lean) | R0 Core | WenSemantics | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Core.WenSemantics.SituationOperator`](Dao/Core/WenSemantics/SituationOperator.lean) | R0 Core | WenSemantics | 0-ax strict `#[]` | — | extension | — |
+| [`Dao.Core.WenSemantics.XingDependentMeta`](Dao/Core/WenSemantics/XingDependentMeta.lean) | R0 Core | WenSemantics | 0-ax strict `#[]` | — | extension | — |
+| [`Dao.Core.WenSemantics.XingInductiveMeta`](Dao/Core/WenSemantics/XingInductiveMeta.lean) | R0 Core | WenSemantics | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Analysis`](Dao/Analysis.lean) | R1 Analysis | (barrel) | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Decision.ActionValue`](Dao/Analysis/Decision/ActionValue.lean) | R1 Analysis | Decision | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Decision.BeliefSynthesis`](Dao/Analysis/Decision/BeliefSynthesis.lean) | R1 Analysis | Decision | Mathlib 3-ax | — | spine | — |
@@ -130,7 +132,9 @@
 | [`Dao.Analysis.Dynamics.FeedbackWeight`](Dao/Analysis/Dynamics/FeedbackWeight.lean) | R1 Analysis | Dynamics | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Dynamics.FourierReadout`](Dao/Analysis/Dynamics/FourierReadout.lean) | R1 Analysis | Dynamics | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Dynamics.FreeEnergyRecovery`](Dao/Analysis/Dynamics/FreeEnergyRecovery.lean) | R1 Analysis | Dynamics | Mathlib 3-ax | — | extension | — |
+| [`Dao.Analysis.Dynamics.LieAlgebraDynamics`](Dao/Analysis/Dynamics/LieAlgebraDynamics.lean) | R1 Analysis | Dynamics | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Dynamics.MetastabilityAndFlux`](Dao/Analysis/Dynamics/MetastabilityAndFlux.lean) | R1 Analysis | Dynamics | Mathlib 3-ax | — | extension | — |
+| [`Dao.Analysis.Dynamics.NoetherConservation`](Dao/Analysis/Dynamics/NoetherConservation.lean) | R1 Analysis | Dynamics | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Dynamics.PhaseResponse`](Dao/Analysis/Dynamics/PhaseResponse.lean) | R1 Analysis | Dynamics | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Dynamics.RecentInput`](Dao/Analysis/Dynamics/RecentInput.lean) | R1 Analysis | Dynamics | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Dynamics.ReciprocalResponse`](Dao/Analysis/Dynamics/ReciprocalResponse.lean) | R1 Analysis | Dynamics | Mathlib 3-ax | — | extension | — |

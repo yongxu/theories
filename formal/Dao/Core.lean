@@ -18,6 +18,8 @@ import Dao.Core.WenSemantics.DifferentialRing
 import Dao.Core.WenSemantics.FocusCombinators
 import Dao.Core.WenSemantics.RehearsalAndMing
 import Dao.Core.WenSemantics.SituationOperator
+import Dao.Core.WenSemantics.XingDependentMeta
+import Dao.Core.WenSemantics.XingInductiveMeta
 import Dao.Core.Extensions.AdaptiveHorizons
 import Dao.Core.Extensions.AttentionAndCompression
 import Dao.Core.Extensions.CompoundDynamics

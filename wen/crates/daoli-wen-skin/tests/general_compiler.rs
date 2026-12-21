@@ -1445,6 +1445,10 @@ fn regression_meta_corpus_gwen_files_pure_li_and_dual_edition() {
             "open_carrier_and_monoid.gwen",
             include_str!("../../../examples/general/open_carrier_and_monoid.gwen"),
         ),
+        (
+            "xing_dependent_and_noether_laws.gwen",
+            include_str!("../../../examples/general/xing_dependent_and_noether_laws.gwen"),
+        ),
     ];
 
     for (name, src) in cases {
