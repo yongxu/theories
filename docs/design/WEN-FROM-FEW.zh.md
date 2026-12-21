@@ -267,6 +267,7 @@ python3 -B -m unittest discover -s wen/examples/induction -p 'test_ticket_words.
 
 若所有失败都只写「未」，便没有说出哪里值得添一问。若可行动作本来就没有，给再多消息也不能修复。复用[诊断](../../formal/Dao/Core/Kernel/ResponseDiagnosis.lean)的区别。这里若走通，就可以省掉独立写三套「分票、交接、纠错」规则的计划。
 
+<a id="reuse-audit"></a>
 ### 第三段　让旧字指出它自己最容易错在哪里
 
 沿着[第八问](WEN-INDUCTION.zh.md#repair)重来。先不开放 `distinct=True`，也不告诉提问者哪一张表叫票。追踪旧推导里哪几列曾获准合用、换序或省去。对确实使用过的更换规则，从已经成功的实例产生按旧说也应成功的变体。第六次成功的 `AB / AC / BC`，若准许几列共用一个替代，就能全落到一张 ABC 上。**找出这次值得怀疑的合用，不必先会讲「一人一票」。**
