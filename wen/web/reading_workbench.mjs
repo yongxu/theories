@@ -487,8 +487,17 @@ function nextChoice(result) {
     const list = el('div', 'choices');
     for (const c of options) list.append(button('+ ' + names(bundle.current, [c.id]), () => update(next => next.visible.push(c.id))));
     block.append(list);
+  } else if (result.unresolved.length) {
+    const table = bundle.current;
+    const id = result.unresolved[0];
+    const row = table.rows.find(r => r.id === id);
+    const key = table.visible.find(k => row.values[k] === null);
+    block.append(el('p', '', t('有的行还没分组。即使每组暂时都有办法，补完也可能无解。可以先试填「是」，撤销后再试「否」。',
+      'Some cases are still ungrouped. Even if each group has a choice now, completing the readings could rule out every policy. Try Yes, undo, then try No.')),
+    button(t('先看 ', 'Check ') + caseName(table, id) + ' · ' + names(table, [key]),
+      () => $('signal-' + id + '-' + key).focus(), 'link pending'));
   } else if (result.kind === 'pending') {
-    block.append(el('p', '', t('先核对缺的读数和选项。未知的格子不能当作否。', 'Check the missing readings and options. Unknown is not a refusal.')));
+    block.append(el('p', '', t('先核对还没填的选项。未知的格子不能当作否。', 'Check the missing options. Unknown is not a refusal.')));
   } else {
     block.append(el('p', '', t('把这次选择留作对照。再补一种可能的情形，看看旧办法还行不行。', 'Save this rule as a baseline, then try another case.')));
   }

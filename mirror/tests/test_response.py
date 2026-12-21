@@ -89,6 +89,20 @@ class ResponseTests(unittest.TestCase):
         old["rows"][0]["ok"]["east"] = old["rows"][1]["ok"]["east"] = True
         self.assertEqual(response.evaluate(bundle)["before"]["kind"], "rule")
 
+    def test_pending_reading_need_not_have_a_working_completion(self):
+        # Dao.Test.BookingClient.unknownReading, with doors instead of slots.
+        bundle = doors()
+        old = bundle["before"]
+        old["visible"] = ["lamp"]
+        old["rows"] = [case("a", True, True, False, False), case("b", False, True, False, False),
+                       case("c", None, False, True, False)]
+        report = response.evaluate(bundle)
+        self.assertEqual(report["before"]["kind"], "pending")
+        self.assertIn("补完也可能无解", response.format_report(bundle, report))
+        for reply in (True, False):
+            old["rows"][2]["values"]["lamp"] = reply
+            self.assertEqual(response.evaluate(bundle)["before"]["kind"], "blocked")
+
     def test_one_row_can_refute_the_menu_without_a_reading(self):
         bundle = doors()
         old = bundle["before"]

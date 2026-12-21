@@ -144,6 +144,19 @@ test('bounds match all completions, and Mirror agrees on both snapshots and repl
   missing.current.rows[2].values.early = null;
   missing.current.rows[2].ok = {morning: false, noon: false, evening: false};
   const inputs = [rehearsal(), replayCase(), changed, missing, {...missing, before: missing.current}];
+  // Dao.Test.BookingClient.unknownReading. Both known groups have a
+  // choice, yet neither assignment of the last reading works.
+  for (const answer of [null, true, false]) {
+    const b = rehearsal(), t = b.current;
+    t.columns = [{id: 'red', label: '红牌'}];
+    t.visible = ['red'];
+    t.rows.forEach((row, i) => {
+      row.values = {red: [true, false, answer][i]};
+      row.ok = {morning: i < 2, noon: false, evening: i === 2};
+    });
+    assert.equal(evaluate(b).current.kind, answer === null ? 'pending' : 'blocked');
+    inputs.push(b);
+  }
   const actions = rehearsal().current.actions.map(a => a.id);
   const complete = Array.from({length: 64}, (_, n) =>
     Array.from({length: 6}, (_, i) => Boolean(n & (1 << i))));

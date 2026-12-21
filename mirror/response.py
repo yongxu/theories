@@ -132,6 +132,8 @@ def format_report(bundle: Object, result: Object) -> str:
         for rid in audit["unresolved"]:
             gaps = [columns[c] for c in snapshot["visible"] if rows[rid]["values"][c] is None]
             lines.append(f"  {names[rid]} 待补读数 {'、'.join(gaps)}")
+        if audit["unresolved"] and audit["kind"] == "pending":
+            lines.append("  有的行还没分组。即使每组暂时都有办法，补完也可能无解。")
         for cell in audit["cells"]:
             seen = "，".join("是" if x else "否" for x in cell["seen"]) or "不看读数"
             lines.append(f"  [{seen}] {'、'.join(names[r] for r in cell['rows'])}")
