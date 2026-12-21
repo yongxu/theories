@@ -134,3 +134,27 @@ dialog .tools { justify-content: flex-end; margin-top: 1rem }
 #context, #original p { white-space: pre-wrap }
 #answer { overflow-wrap: anywhere }
 #instructions pre { overflow-x: auto }
+.claims { border-block: 1px solid var(--line); padding: .55rem 0; margin-bottom: 1.25rem }
+.claim-layout { display: grid; grid-template-columns: 1fr 1.12fr; gap: 1.6rem; margin: .8rem 0 1rem }
+.claim-layout > div { min-width: 0 }
+.claim-layout h2 { color: var(--ink); white-space: pre-wrap }
+.claim-layout p, #claim-editor p { margin-top: .5rem }
+.claim-layout .tools { margin-top: .85rem }
+.claim-layout .tools button { font-size: .85rem }
+#claim-result { border-left: 2px solid var(--line); padding: 0 0 0 1.2rem }
+#claim-result .link { display: block; text-align: left; font-size: .91rem; margin-top: .3rem }
+#claim-result .choices { margin: .4rem 0 0 }
+#claim-contrast, #claim-about { font-size: .86rem; color: var(--muted) }
+.claim-bottom { padding-top: .8rem; padding-bottom: .55rem; border-top: 1px solid var(--line) }
+#claim-editor { width: min(93vw, 38rem) }
+#claim-editor select { max-width: 100% }
+#claim-input { font: 1.06rem/1.65 var(--serif) }
+#claim-tokens { justify-content: flex-start; margin-top: .4rem }
+#claim-tokens button { font-size: .84rem; color: var(--jade); max-width: 100% }
+#claim-preview { color: var(--jade) }
+@media (max-width: 760px) {
+  .claim-layout { grid-template-columns: minmax(0, 1fr); gap: .9rem }
+  #claim-result { padding-left: .8rem }
+  #claim-editor { padding: 1rem }
+}
+#claim-result pre { white-space: pre-wrap; overflow-wrap: anywhere }

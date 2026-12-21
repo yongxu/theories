@@ -1,3 +1,6 @@
+import {renderClaim} from './claim_panel.mjs';
+import {carryDraft, sampleClaim} from './claim_draft.mjs';
+import {parseClaimRecord} from './claim_record.mjs';
 import {
   alternatives, maxBytes, maxColumns, maxRows, parseJson, schema,
 } from './reading.mjs';
@@ -45,7 +48,7 @@ function button(label, action, cls, hint) {
   return node;
 }
 
-let bundle;
+let bundle, draft = null;
 const examples = new Map();
 let version = 0;
 let example = null;
@@ -112,14 +115,15 @@ function loadExample(which) {
   return next;
 }
 
-function commit(next, selected = null) {
+function commit(next, selected = null, nextDraft = null) {
   engine(next).serializeBundle(next); // Refuse a draft that the next reader could not open.
   if (bundle) {
     if (history.length === 24) history.shift();
-    history.push({bundle, example});
+    history.push({bundle, example, draft});
   }
   version++;
   bundle = next;
+  draft = nextDraft;
   example = selected;
   $('message').textContent = '';
   render();
@@ -129,7 +133,7 @@ function update(edit, focusId) {
   const next = structuredClone(bundle);
   try {
     edit(next.current);
-    commit(next);
+    commit(next, null, carryDraft(bundle, next, draft));
     if (focusId) $(focusId)?.focus({preventScroll: true});
     return true;
   } catch (error) {
@@ -192,9 +196,9 @@ function startQuestion(which) {
   ], t('原话会留在原表里。接下来点「改问题和条件」，说明谁在什么时候要知道什么。',
     'Your words stay in the original table. Next, edit the question and scope to specify who needs to know what, and when.'),
   question => {
-    const draft = loadExample(which);
-    draft.before.question = draft.current.question = question;
-    commit(draft);
+    const initial = loadExample(which);
+    initial.before.question = initial.current.question = question;
+    commit(initial);
   });
 }
 
@@ -221,7 +225,8 @@ function compareQuestion() {
     'Use the current table as the new baseline. Keep its observations and clear all answers. Find a case where the answers differ. Export first to keep the earlier pair.'),
   (question, scope) => {
     if (question === current.question) throw new Error(t('请改写问句。', 'Change the question first.'));
-    commit(reconsider(current, question, scope));
+    const next = reconsider(current, question, scope);
+    commit(next, null, carryDraft(bundle, next, draft));
   });
 }
 
@@ -591,6 +596,13 @@ function render() {
   };
   for (const [id, label] of Object.entries(labels)) $(id).textContent = label;
   $('save').disabled = $('lang').disabled = false;
+  if (draft) $('save').textContent = t('只导出两版表', 'Tables only');
+  $('claims').hidden = lang === 'en' && !draft;
+  renderClaim({
+    bundle, draft, el, button, download,
+    editing: () => { version++; },
+    apply: (next, claim) => commit(next, null, claim),
+  });
   $('undo').disabled = !history.length;
   $('new-column').disabled = current.columns.length === maxColumns;
   $('new-action').hidden = !choosing;
@@ -605,7 +617,7 @@ function render() {
     if (!['own', 'choice'].includes(id) && !examples.has(['open', 'joke'].includes(id) ? 'access' : id)) continue;
     const sample = button(label, () => {
       if (['own', 'choice'].includes(id)) startQuestion(id);
-      else commit(loadExample(id), id);
+      else commit(loadExample(id), id, lang === 'en' ? null : sampleClaim(id));
     });
     sample.setAttribute('aria-pressed', String(id === example));
     $('samples').append(sample);
@@ -637,14 +649,17 @@ function render() {
 $('lang').onclick = () => {
   lang = t('en', 'zh');
   try { localStorage.setItem(storageKey, lang); } catch { /* session only */ }
-  if (example) bundle = loadExample(example);
+  if (example) {
+    bundle = loadExample(example);
+    draft = lang === 'en' ? null : sampleClaim(example);
+  }
   version++;
   render();
 };
 $('undo').onclick = () => {
   const prior = history.pop();
   if (!prior) return;
-  ({bundle, example} = prior);
+  ({bundle, example, draft} = prior);
   version++;
   $('message').textContent = '';
   render();
@@ -657,19 +672,22 @@ $('new-column').onclick = () => editSignal();
 $('add').onclick = () => editRow();
 $('pin').onclick = () => {
   try {
-    commit({...bundle, before: structuredClone(bundle.current)});
+    commit({...bundle, before: structuredClone(bundle.current)}, null, draft);
   } catch (error) {
     $('message').textContent = t('原表未变。', 'Baseline unchanged. ') + error.message;
   }
 };
-$('save').onclick = () => {
-  const blob = new Blob([engine(bundle).serializeBundle(bundle)], {type: 'application/json'});
+$('save').onclick = () => download(engine(bundle).serializeBundle(bundle),
+  bundle.current.actions ? 'response.json' : 'reading.json');
+
+function download(text, name, type = 'application/json') {
+  const blob = new Blob([text], {type});
   const link = el('a');
   link.href = URL.createObjectURL(blob);
-  link.download = bundle.current.actions ? 'response.json' : 'reading.json';
+  link.download = name;
   link.click();
   setTimeout(() => URL.revokeObjectURL(link.href), 1000);
-};
+}
 $('open').onclick = () => $('file').click();
 $('file').onchange = async event => {
   const file = event.target.files[0];
@@ -680,7 +698,13 @@ $('file').onchange = async event => {
     if (file.size > maxBytes) throw new Error(t('文件超过 1 MiB。', 'File exceeds 1 MiB.'));
     const bytes = await file.arrayBuffer();
     if (request !== version) return;
-    commit(parseJson(new TextDecoder('utf-8', {fatal: true, ignoreBOM: true}).decode(bytes)));
+    const text = new TextDecoder('utf-8', {fatal: true, ignoreBOM: true}).decode(bytes);
+    const input = parseJson(text);
+    if (input?.schema === 'wen-claim-v1') {
+      const {bundle: tables, sentence, meaning} = parseClaimRecord(text);
+      commit(tables, null, {sentence, meaning});
+      $('claims').open = true;
+    } else commit(input);
     $('message').textContent = t('已打开并重算 · ', 'Recomputed · ') + file.name;
   } catch (error) {
     if (request === version) $('message').textContent = t('文件未载入，原表未动。', 'File not loaded. No changes. ') + error.message;
@@ -698,6 +722,7 @@ await Promise.all(sources.map(async ([id, file, kind]) => {
 if (!bundle) {
   const requested = new URLSearchParams(location.search).get('example');
   const id = examples.has(requested) ? requested : examples.has('access') ? 'access' : 'own';
-  commit(loadExample(id), id);
+  commit(loadExample(id), id, lang === 'en' ? null : sampleClaim(id));
+  if (new URLSearchParams(location.search).get('claim') === '1') $('claims').open = true;
   if (examples.size !== sources.length) $('message').textContent = t('部分样例未载入。', 'Some examples are unavailable.');
 } else render();

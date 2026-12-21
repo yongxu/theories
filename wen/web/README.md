@@ -13,6 +13,8 @@
 
 **想先试两块门牌？** 在仓库根运行 `node --no-maglev wen/web/serve_local.mjs`，打开 `http://127.0.0.1:8787/reading.html`。只需静态文件。[动手补一行](../../docs/design/REASON-IN-USE.zh.md#try)，把两版记录带到下一位读者手里。
 
+**试一句「只要」或「只有」。** 打开 `http://127.0.0.1:8787/reading.html?example=pickup&lang=zh&claim=1`，先看哪两行推翻了「只要码有效，现在就能取件」。换成「只有」再看同一行。也可以点「从原话新建」，把自己的问题和想核对的一句话写进去。见[三种写法、导出和复核](../examples/in-use/README.md#claim)。
+
 还可在 [换一处，再看](reading.html) 里试这两句。
 
 - **自助取件**（`?example=pickup`）先只看码。件还没到、柜机停用，码都可能有效。按提示补上读数，再点「换个问法」，改问「今天关门前能取吗？」。假设下午能补码，把「旧码过期」这一行填成「是」，对比同一行原先的「否」。

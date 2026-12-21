@@ -36,6 +36,25 @@
     </div>
     <p id="context"></p>
   </section>
+  <details id="claims" class="claims">
+    <summary>试写一句「只要」或「只有」</summary>
+    <div class="claim-layout">
+      <div>
+        <h2 id="claim-line"></h2>
+        <p id="claim-meaning"></p>
+        <div id="claim-tools" class="tools"></div>
+        <p id="claim-contrast"></p>
+      </div>
+      <div id="claim-result" aria-live="polite"></div>
+    </div>
+    <div class="bar claim-bottom">
+      <small>只查当前表，不推断因果。改写会替换这句，可撤销。另存文件可留住不同写法。</small>
+      <div class="tools">
+        <button type="button" id="claim-start">从原话新建</button>
+        <button type="button" id="claim-save">导出这句和两版表</button>
+      </div>
+    </div>
+  </details>
   <div class="spread">
     <section class="sheet" aria-labelledby="cases">
       <div class="bar">
@@ -78,6 +97,32 @@
       <button id="remove" type="button"></button>
       <button id="cancel" type="button">取消</button>
       <button id="apply" class="primary" type="submit">保存</button>
+    </div>
+  </form>
+</dialog>
+<dialog id="claim-editor">
+  <form method="dialog">
+    <h2 id="claim-title">写一句判断</h2>
+    <label id="claim-origin">你原来想问什么？
+      <textarea id="claim-question" rows="2" placeholder="我今天能借到这本书吗？"></textarea>
+    </label>
+    <p id="claim-about"></p>
+    <label>想核对的这句话
+      <textarea id="claim-input" rows="3" placeholder="只要「书在馆」，就「今天能借到」。"></textarea>
+    </label>
+    <small>用「」括住词语，多个条件用“且”相连。支持“只要…就…”“只有…才…”和“「结果」当且仅当「条件」”。</small>
+    <div class="tools" id="claim-tokens"></div>
+    <label id="claim-yes">你把表中答案「是」理解为
+      <textarea rows="1" id="claim-outcome" placeholder="今天能借到"></textarea>
+    </label>
+    <label id="claim-option">你要核对哪个选项是否可行？
+      <select id="claim-action"></select>
+    </label>
+    <p id="claim-preview"></p>
+    <p id="claim-error" role="alert" class="wrong"></p>
+    <div class="tools">
+      <button id="claim-cancel" type="button">取消</button>
+      <button id="claim-submit" type="submit" class="primary">确认含义并核对</button>
     </div>
   </form>
 </dialog>
