@@ -98,7 +98,9 @@ fn bind<'a>(scope: &Scope, s: &'a str) -> Read<(Vec<&'a str>, &'a str)> {
 
 impl Scope {
     fn occupied(&self, name: &str) -> bool {
-        self.general_name(name) || self.reuse.occupied(name)
+        self.general_name(name)
+            || self.reuse.occupied(name)
+            || self.numbers.as_ref().is_some_and(|pair| pair.uses(name))
     }
 
     fn general_name(&self, name: &str) -> bool {
@@ -197,7 +199,8 @@ impl Scope {
         }
         if self.occupied(sign)
             || (han
-                && (self.defs.iter().any(|d| d.name.contains(sign))
+                && (self.numbers.as_ref().is_some_and(|pair| pair.captures(sign))
+                    || self.defs.iter().any(|d| d.name.contains(sign))
                     || self
                         .forms
                         .iter()
@@ -540,8 +543,7 @@ pub fn check(source: &str) -> Read<Page> {
     if sentences.len() > 48 {
         return Err("一篇至多四十八句，请另起一篇。".into());
     }
-    let mut order: Option<order::Order> = None;
-    let mut closed_pair = false;
+    let mut trials = order::Trials::default();
     let mut scope = Scope::default();
     let mut chinese = format!("(子 篇{title}\n");
     let mut readings = Vec::new();
@@ -556,9 +558,9 @@ pub fn check(source: &str) -> Read<Page> {
         cursor += 1;
         let read = (|| -> Read<(String, String, String)> {
             if let Some(n) = s.strip_prefix("续篇曰").and_then(|t| t.strip_suffix('。')) {
-                if let Some(ctx) = order.take() {
+                if let Some(ctx) = &scope.numbers {
                     ctx.finish()?;
-                    closed_pair = true;
+                    trials = order::Trials::default();
                 }
                 scope.reuse.leave_chapter();
                 let n = n.trim();
@@ -576,23 +578,30 @@ pub fn check(source: &str) -> Read<Page> {
                 return Ok((
                     String::new(),
                     format!("续篇　{n}"),
-                    "沿用上文的句法、推式和已证的律。数例里的「其」「之」到此为止。".into(),
+                    "沿用上文已命名的法、句法、推式和已证的律。数例里的「其」「之」到此为止。".into(),
                 ));
             }
-            if let Some(ctx) = order.as_mut() {
-                return ctx.read(&scope, s, sentence);
-            }
-            if !s.contains("，谓之") && ["今有", "所得之法", "名之曰"].iter().any(|k| s.starts_with(k))
-            {
-                return scope.read_reuse(s, sentence);
+            if let Some(pair) = scope.numbers.as_mut().filter(|p| !p.complete()) {
+                return pair.define(s);
             }
             if s.starts_with("有二法焉") {
-                if closed_pair || scope.reuse.started() {
+                if scope.numbers.is_some() || scope.reuse.started() {
                     return Err("「有二法焉」另立一对数法，请另起一篇独立的文稿。".into());
                 }
-                let (ctx, intro) = order::Order::begin(s, &scope)?;
-                order = Some(ctx);
+                let (pair, intro) = order::Order::begin(s, &scope)?;
+                scope.numbers = Some(pair);
                 return Ok(intro);
+            }
+            // Once numbers have been named, no chapter may fall back to the
+            // separate successor example (even if a name happens to be 增).
+            if let Some(pair) = &scope.numbers {
+                if trials.accepts(s) {
+                    return trials.read(&scope, pair, s, sentence);
+                }
+            } else if !s.contains("，谓之")
+                && ["今有", "所得之法", "名之曰"].iter().any(|k| s.starts_with(k))
+            {
+                return scope.read_reuse(s, sentence);
             }
             if let Some(q) = s.strip_prefix("问读曰，").and_then(|s| s.strip_suffix('？')) {
                 questions += 1;
@@ -661,7 +670,7 @@ pub fn check(source: &str) -> Read<Page> {
             detail,
         });
     }
-    if let Some(ctx) = order {
+    if let Some(ctx) = &scope.numbers {
         ctx.finish()?;
     }
     close_chapter(&mut scope, &mut chinese, declarations, first_form)?;

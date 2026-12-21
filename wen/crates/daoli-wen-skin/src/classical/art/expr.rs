@@ -46,6 +46,7 @@ pub(super) struct Scope {
     pub lessons: Vec<super::reading::Lesson>,
     pub grammar: super::grammar::Grammar,
     pub reuse: super::reuse::Reuse,
+    pub numbers: Option<super::order::Order>,
 }
 
 impl Expr {

@@ -1,4 +1,4 @@
-//! The discourse has one local pair of named Nat maps. Keep the source
+//! Names belong to the whole book, trial pronouns to one chapter. Keep the source
 //! of an input, even if two computations happen to return the same numeral.
 use super::{
     expr, gap,
@@ -36,6 +36,10 @@ enum Focus {
 pub(super) struct Order {
     names: [String; 2],
     rules: Vec<Rule>,
+}
+
+#[derive(Default)]
+pub(super) struct Trials {
     focus: Focus,
 }
 
@@ -74,7 +78,6 @@ impl Order {
             Self {
                 names: names.map(String::from),
                 rules: Vec::new(),
-                focus: Focus::None,
             },
             (String::new(), "本篇记法".into(), intro),
         ))
@@ -87,20 +90,49 @@ impl Order {
         Ok(())
     }
 
-    pub fn read(&mut self, scope: &Scope, s: &str, i: usize) -> Read<Entry> {
+    pub(super) fn uses(&self, name: &str) -> bool {
+        self.names.iter().any(|n| n == name)
+    }
+
+    pub(super) fn captures(&self, sign: &str) -> bool {
+        self.names.iter().any(|n| n.contains(sign))
+    }
+
+    pub(super) fn complete(&self) -> bool {
+        self.rules.len() == self.names.len()
+    }
+
+    pub(super) fn define(&mut self, s: &str) -> Read<Entry> {
         let names = self.names.each_ref().map(String::as_str);
         let k = self.rules.len();
-        if k < 2 {
-            let body = s
-                .strip_suffix("也。")
-                .and_then(|s| s.split_once("者，"))
-                .filter(|(n, _)| n.trim() == names[k])
-                .map(|(_, body)| body)
-                .ok_or_else(|| format!("请按列名先后写「{}者，…也。」", names[k]))?;
-            let rule = Rule::parse(body)?;
-            let (native, detail) = rule.declare(IDS[k], names[k]);
-            self.rules.push(rule);
-            return Ok((native, "立法".into(), detail));
+        let body = s
+            .strip_suffix("也。")
+            .and_then(|s| s.split_once("者，"))
+            .filter(|(n, _)| n.trim() == names[k])
+            .map(|(_, body)| body)
+            .ok_or_else(|| format!("请按列名先后写「{}者，…也。」", names[k]))?;
+        let rule = Rule::parse(body)?;
+        let (native, detail) = rule.declare(IDS[k], names[k]);
+        self.rules.push(rule);
+        Ok((native, "立法".into(), detail))
+    }
+}
+
+impl Trials {
+    // After a trial, only its continuations or a new trial belong to
+    // this discourse. Another chapter starts with no antecedent.
+    pub(super) fn accepts(&self, s: &str) -> bool {
+        !matches!(self.focus, Focus::None)
+            || ["今有", "故", "易其次", "以其所得", "取前者所得", "取后者所得"]
+                .iter()
+                .any(|t| s.starts_with(t))
+            || s == "凡数，其序皆不可易乎？"
+    }
+
+    pub(super) fn read(&mut self, scope: &Scope, order: &Order, s: &str, i: usize) -> Read<Entry> {
+        let names = order.names.each_ref().map(String::as_str);
+        if s.ends_with("得何法？") {
+            return Err(format!("本稿还不能给这组数法经造法所得的结果另行命名。若只想试算，可写「今有一，{}，得几何？」。",names[0]));
         }
         if matches!(self.focus, Focus::Closed) && !s.starts_with("今有") {
             return Err("已问过所有起点，原例和另举的数不能混指。请用「今有…」重新点明从何处起。".into());
@@ -110,9 +142,9 @@ impl Order {
                 return Err("还没有可比的两路。在一次「今有…」之后写「易其次，得几何？」。".into());
             };
             if s.starts_with('故') {
-                return pair.conclude(&self.rules, names, i, s);
+                return pair.conclude(&order.rules, names, i, s);
             }
-            let judgment = pair.general(&self.rules, names, i)?;
+            let judgment = pair.general(&order.rules, names, i)?;
             self.focus = Focus::Closed;
             return Ok(judgment);
         }
@@ -187,7 +219,7 @@ impl Order {
         let mut trace = format!("{input}");
         let mut prefix = format!("所从{i}");
         for (pos, &which) in word.iter().enumerate() {
-            output = self.rules[which].eval(output);
+            output = order.rules[which].eval(output);
             trace.push_str(&format!(" ─{}→ {output}", names[which]));
             if output > LIMIT {
                 return Err(format!("{trace}。本页逐步复算只收到 {LIMIT}，请换小一点的起数。"));
