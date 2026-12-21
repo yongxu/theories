@@ -2,14 +2,15 @@
 //!
 //! Renders an admitted [`VerifiedChapter`] or [`UnitAst`] back into clean,
 //! human-readable general Wen (`篇`/`立型`/`定义`/`律曰`, `∀`/`∃`/`→`/`↦`, `=`/`∧`/`¬`/`↔`,
-//! Peano numerals, and active author infix/prefix/postfix notations) instead of
-//! raw S-expression `.wenz`.
+//! `拆 ... 得`, Peano numerals, and active author infix/prefix/postfix/mixfix notations)
+//! instead of raw S-expression `.wenz`.
 
+use alloc::collections::BTreeMap;
 use alloc::format;
 use alloc::string::String;
 use alloc::vec::Vec;
 
-use daoli_wen_ti::Role;
+use daoli_wen_ti::{Reach, Role};
 
 use crate::ast::{BodyKind, DeclAst, LevelAst, Term, UnitAst, WallTag};
 use crate::keywords::Skin;
@@ -17,8 +18,8 @@ use crate::parser::parse_wenz;
 
 use super::bundle::VerifiedChapter;
 use super::elab_bridge::GeneralError;
-use super::notation::{GenTerm, NotationTable};
-use super::precedence::PrecTable;
+use super::notation::{GenTerm, MixfixPart, MixfixTemplate, NotationTable};
+use super::precedence::{Assoc, PrecTable};
 
 /// Render an admitted [`VerifiedChapter`] into readable general Wen text using
 /// its saved active notations and precedence rules.
@@ -60,8 +61,13 @@ pub fn render_unit_readable(
 /// Render a single [`DeclAst`] into readable general Wen syntax.
 pub fn render_decl_readable(d: &DeclAst, notations: &NotationTable, prec: &PrecTable) -> String {
     let mut out = String::new();
-    if d.body == BodyKind::Hidden && d.role != Role::Lv {
-        out.push_str("藏 ");
+    if d.reach == Reach::In {
+        out.push_str("内 ");
+    }
+    match (d.role, d.body) {
+        (Role::Lv, BodyKind::Shown) => out.push_str("透 "),
+        (Role::Ti | Role::Yong, BodyKind::Hidden) => out.push_str("藏 "),
+        _ => {}
     }
     let kw = match (d.role, d.body) {
         (Role::Ti, _) => "立型",
@@ -147,9 +153,46 @@ pub fn render_decl_readable(d: &DeclAst, notations: &NotationTable, prec: &PrecT
 }
 
 /// Render a [`Term`] into readable general Wen syntax, matching active simple
-/// author-defined infix/prefix/postfix notations when unambiguous.
+/// author-defined infix/prefix/postfix/mixfix notations when unambiguous.
 pub fn render_term_readable(t: &Term, notations: &NotationTable, prec: &PrecTable) -> String {
-    render_term_prec(t, notations, prec, 0)
+    render_term_prec(t, notations, prec, ParentCtx::Bp(0))
+}
+
+#[derive(Clone, Copy)]
+enum ParentCtx<'a> {
+    Bp(u8),
+    InfixLeft { parent_op: &'a str },
+    InfixRight { parent_op: &'a str },
+}
+
+fn needs_parens_in_infix(prec: &PrecTable, child_op: &str, parent_op: &str, is_left: bool) -> bool {
+    if child_op == parent_op {
+        let expected = if is_left { Assoc::Left } else { Assoc::Right };
+        prec.assoc_of(parent_op) != Some(expected)
+    } else {
+        !prec.is_tighter(child_op, parent_op)
+    }
+}
+
+fn wrap_for_ctx(
+    s: String,
+    ctx: ParentCtx<'_>,
+    prec: &PrecTable,
+    op_sym: Option<&str>,
+    self_bp: u8,
+) -> String {
+    let need = match ctx {
+        ParentCtx::Bp(parent_bp) => parent_bp > self_bp,
+        ParentCtx::InfixLeft { parent_op } => match op_sym {
+            Some(sym) => needs_parens_in_infix(prec, sym, parent_op, true),
+            None => self_bp <= 45,
+        },
+        ParentCtx::InfixRight { parent_op } => match op_sym {
+            Some(sym) => needs_parens_in_infix(prec, sym, parent_op, false),
+            None => self_bp <= 45,
+        },
+    };
+    if need { format!("({s})") } else { s }
 }
 
 fn render_level(l: &LevelAst) -> String {
@@ -185,61 +228,208 @@ fn try_peano_nat(t: &Term) -> Option<u32> {
     }
 }
 
-fn match_author_infix<'a>(
-    notations: &'a NotationTable,
-    hname: &str,
-) -> Option<&'a str> {
+fn match_author_infix<'a>(notations: &'a NotationTable, hname: &str) -> Option<&'a str> {
+    let mut found: Option<&'a str> = None;
     for op in notations.infix_ops() {
         if let GenTerm::App { head, args } = &op.body {
             if let GenTerm::Ident(body_h) = &**head {
                 if body_h == hname && args.len() == 2 {
                     if let (GenTerm::Slot(s0), GenTerm::Slot(s1)) = (&args[0], &args[1]) {
                         if s0 == &op.slots[0] && s1 == &op.slots[1] {
-                            return Some(op.symbol.as_str());
+                            if found.is_some() {
+                                return None;
+                            }
+                            found = Some(op.symbol.as_str());
                         }
                     }
                 }
             }
         }
     }
-    None
+    found
 }
 
 fn match_author_prefix<'a>(notations: &'a NotationTable, hname: &str) -> Option<&'a str> {
+    let mut found: Option<&'a str> = None;
     for op in notations.prefix_ops() {
         if let GenTerm::App { head, args } = &op.body {
             if let GenTerm::Ident(body_h) = &**head {
                 if body_h == hname && args.len() == 1 {
                     if let GenTerm::Slot(s0) = &args[0] {
                         if s0 == &op.slots[0] {
-                            return Some(op.symbol.as_str());
+                            if found.is_some() {
+                                return None;
+                            }
+                            found = Some(op.symbol.as_str());
                         }
                     }
                 }
             }
         }
     }
-    None
+    found
 }
 
 fn match_author_postfix<'a>(notations: &'a NotationTable, hname: &str) -> Option<&'a str> {
+    let mut found: Option<&'a str> = None;
     for op in notations.postfix_ops() {
         if let GenTerm::App { head, args } = &op.body {
             if let GenTerm::Ident(body_h) = &**head {
                 if body_h == hname && args.len() == 1 {
                     if let GenTerm::Slot(s0) = &args[0] {
                         if s0 == &op.slots[0] {
-                            return Some(op.symbol.as_str());
+                            if found.is_some() {
+                                return None;
+                            }
+                            found = Some(op.symbol.as_str());
                         }
                     }
                 }
             }
         }
     }
+    found
+}
+
+fn match_author_mixfix<'a>(
+    notations: &'a NotationTable,
+    hname: &str,
+    term_args: &[Term],
+) -> Option<(&'a MixfixTemplate, BTreeMap<&'a str, usize>)> {
+    let mut found: Option<(&'a MixfixTemplate, BTreeMap<&'a str, usize>)> = None;
+    for tmpl in notations.mixfix_templates() {
+        let GenTerm::App { head, args: body_args } = &tmpl.body else {
+            continue;
+        };
+        let GenTerm::Ident(body_h) = &**head else {
+            continue;
+        };
+        if body_h != hname || body_args.len() != term_args.len() {
+            continue;
+        }
+        let mut slot_map: BTreeMap<&'a str, usize> = BTreeMap::new();
+        let mut ok = true;
+        for (i, ba) in body_args.iter().enumerate() {
+            let GenTerm::Slot(slot_name) = ba else {
+                ok = false;
+                break;
+            };
+            if let Some(&prev_idx) = slot_map.get(slot_name.as_str()) {
+                if term_args[prev_idx] != term_args[i] {
+                    ok = false;
+                    break;
+                }
+            } else {
+                slot_map.insert(slot_name.as_str(), i);
+            }
+        }
+        if !ok || !tmpl.slots.iter().all(|s| slot_map.contains_key(s.as_str())) {
+            continue;
+        }
+        if found.is_some() {
+            return None;
+        }
+        found = Some((tmpl, slot_map));
+    }
+    found
+}
+
+fn term_has_free_var(t: &Term, var: &str) -> bool {
+    match t {
+        Term::Prop | Term::Type(_) | Term::Sort(_) | Term::Inst { .. } => false,
+        Term::Ident(s) => s == var,
+        Term::Arrow { doms, cod } => {
+            doms.iter().any(|d| term_has_free_var(d, var)) || term_has_free_var(cod, var)
+        }
+        Term::Forall { binders, body } | Term::Fun { binders, body } => {
+            for b in binders {
+                if term_has_free_var(&b.ty, var) {
+                    return true;
+                }
+                if b.name == var {
+                    return false;
+                }
+            }
+            term_has_free_var(body, var)
+        }
+        Term::App { head, args } => {
+            term_has_free_var(head, var) || args.iter().any(|a| term_has_free_var(a, var))
+        }
+        Term::Let { name, ty, val, body } => {
+            term_has_free_var(ty, var)
+                || term_has_free_var(val, var)
+                || (name != var && term_has_free_var(body, var))
+        }
+        Term::Fix { name, ty, body } => {
+            term_has_free_var(ty, var) || (name != var && term_has_free_var(body, var))
+        }
+        Term::Match { scrutinee, motive, arms } => {
+            term_has_free_var(scrutinee, var)
+                || term_has_free_var(motive, var)
+                || arms.iter().any(|a| {
+                    !a.binders.iter().any(|b| b == var) && term_has_free_var(&a.body, var)
+                })
+        }
+    }
+}
+
+fn extract_two_binders(t: &Term) -> Option<(&str, &str, &Term)> {
+    let Term::Fun { binders, body } = t else {
+        return None;
+    };
+    if binders.len() == 2 {
+        return Some((binders[0].name.as_str(), binders[1].name.as_str(), body));
+    }
+    if binders.len() == 1 {
+        if let Term::Fun { binders: inner, body: inner_body } = &**body {
+            if inner.len() == 1 {
+                return Some((binders[0].name.as_str(), inner[0].name.as_str(), inner_body));
+            }
+        }
+    }
     None
 }
 
-fn render_term_prec(t: &Term, notations: &NotationTable, prec: &PrecTable, parent_bp: u8) -> String {
+fn try_render_unpack(
+    head: &Term,
+    args: &[Term],
+    notations: &NotationTable,
+    prec: &PrecTable,
+    ctx: ParentCtx<'_>,
+) -> Option<String> {
+    if args.len() != 5 {
+        return None;
+    }
+    let hname = head_name(head)?;
+    if !matches!(hname, "有归" | "Exists.rec" | "合归" | "And.rec") {
+        return None;
+    }
+    let Term::Fun { binders: m_binders, body: m_body } = &args[2] else {
+        return None;
+    };
+    if m_binders.len() != 1 || term_has_free_var(m_body, &m_binders[0].name) {
+        return None;
+    }
+    let (b0, b1, body) = extract_two_binders(&args[3])?;
+    if b0.is_empty() || b1.is_empty() {
+        return None;
+    }
+    let s = format!(
+        "拆 {} 得 ({}, {}); {}",
+        render_term_prec(&args[4], notations, prec, ParentCtx::Bp(0)),
+        b0,
+        b1,
+        render_term_prec(body, notations, prec, ParentCtx::Bp(0))
+    );
+    Some(wrap_for_ctx(s, ctx, prec, None, 10))
+}
+
+fn render_term_prec(
+    t: &Term,
+    notations: &NotationTable,
+    prec: &PrecTable,
+    ctx: ParentCtx<'_>,
+) -> String {
     if let Some(n) = try_peano_nat(t) {
         return format!("{n}");
     }
@@ -259,54 +449,65 @@ fn render_term_prec(t: &Term, notations: &NotationTable, prec: &PrecTable, paren
         Term::Arrow { doms, cod } => {
             let mut parts: Vec<String> = doms
                 .iter()
-                .map(|d| render_term_prec(d, notations, prec, 25))
+                .map(|d| render_term_prec(d, notations, prec, ParentCtx::Bp(25)))
                 .collect();
-            parts.push(render_term_prec(cod, notations, prec, 15));
-            let s = parts.join(" → ");
-            if parent_bp > 20 { format!("({s})") } else { s }
+            parts.push(render_term_prec(cod, notations, prec, ParentCtx::Bp(15)));
+            wrap_for_ctx(parts.join(" → "), ctx, prec, None, 20)
         }
         Term::Forall { binders, body } => {
             let bs: Vec<String> = binders
                 .iter()
-                .map(|b| format!("({} : {})", b.name, render_term_prec(&b.ty, notations, prec, 0)))
+                .map(|b| {
+                    format!(
+                        "({} : {})",
+                        b.name,
+                        render_term_prec(&b.ty, notations, prec, ParentCtx::Bp(0))
+                    )
+                })
                 .collect();
             let s = format!(
                 "∀ {}, {}",
                 bs.join(" "),
-                render_term_prec(body, notations, prec, 0)
+                render_term_prec(body, notations, prec, ParentCtx::Bp(0))
             );
-            if parent_bp > 10 { format!("({s})") } else { s }
+            wrap_for_ctx(s, ctx, prec, None, 10)
         }
         Term::Fun { binders, body } => {
             let bs: Vec<String> = binders
                 .iter()
-                .map(|b| format!("({} : {})", b.name, render_term_prec(&b.ty, notations, prec, 0)))
+                .map(|b| {
+                    format!(
+                        "({} : {})",
+                        b.name,
+                        render_term_prec(&b.ty, notations, prec, ParentCtx::Bp(0))
+                    )
+                })
                 .collect();
             let s = format!(
                 "{} ↦ {}",
                 bs.join(" "),
-                render_term_prec(body, notations, prec, 0)
+                render_term_prec(body, notations, prec, ParentCtx::Bp(0))
             );
-            if parent_bp > 10 { format!("({s})") } else { s }
+            wrap_for_ctx(s, ctx, prec, None, 10)
         }
         Term::Let { name, ty, val, body } => {
             let s = format!(
                 "置 {} : {} := {} ; {}",
                 name,
-                render_term_prec(ty, notations, prec, 0),
-                render_term_prec(val, notations, prec, 0),
-                render_term_prec(body, notations, prec, 0)
+                render_term_prec(ty, notations, prec, ParentCtx::Bp(0)),
+                render_term_prec(val, notations, prec, ParentCtx::Bp(0)),
+                render_term_prec(body, notations, prec, ParentCtx::Bp(0))
             );
-            if parent_bp > 10 { format!("({s})") } else { s }
+            wrap_for_ctx(s, ctx, prec, None, 10)
         }
         Term::Fix { name, ty, body } => {
             let s = format!(
                 "驻 ({} : {}) => {}",
                 name,
-                render_term_prec(ty, notations, prec, 0),
-                render_term_prec(body, notations, prec, 0)
+                render_term_prec(ty, notations, prec, ParentCtx::Bp(0)),
+                render_term_prec(body, notations, prec, ParentCtx::Bp(0))
             );
-            if parent_bp > 10 { format!("({s})") } else { s }
+            wrap_for_ctx(s, ctx, prec, None, 10)
         }
         Term::Match { scrutinee, motive, arms } => {
             let as_: Vec<String> = arms
@@ -316,19 +517,23 @@ fn render_term_prec(t: &Term, notations: &NotationTable, prec: &PrecTable, paren
                         "| {} ({}) => {}",
                         a.ctor,
                         a.binders.join(" "),
-                        render_term_prec(&a.body, notations, prec, 0)
+                        render_term_prec(&a.body, notations, prec, ParentCtx::Bp(0))
                     )
                 })
                 .collect();
             let s = format!(
                 "析 {} 归 ({}) {{ {} }}",
-                render_term_prec(scrutinee, notations, prec, 0),
-                render_term_prec(motive, notations, prec, 0),
+                render_term_prec(scrutinee, notations, prec, ParentCtx::Bp(0)),
+                render_term_prec(motive, notations, prec, ParentCtx::Bp(0)),
                 as_.join(" ")
             );
-            if parent_bp > 80 { format!("({s})") } else { s }
+            wrap_for_ctx(s, ctx, prec, None, 80)
         }
         Term::App { head, args } => {
+            // Recognize non-dependent `有归`/`合归` eliminations back into `拆 s 得 (a, b); body`.
+            if let Some(unpacked) = try_render_unpack(head, args, notations, prec, ctx) {
+                return unpacked;
+            }
             if args.len() == 2 {
                 if let Some(hname) = head_name(head) {
                     // Recognize existential `(@ 有 _) T (λ (x : T) => body)` -> `∃ (x : T), body`.
@@ -339,10 +544,10 @@ fn render_term_prec(t: &Term, notations: &NotationTable, prec: &PrecTable, paren
                                 let s = format!(
                                     "∃ ({} : {}), {}",
                                     b.name,
-                                    render_term_prec(&b.ty, notations, prec, 0),
-                                    render_term_prec(body, notations, prec, 0)
+                                    render_term_prec(&b.ty, notations, prec, ParentCtx::Bp(0)),
+                                    render_term_prec(body, notations, prec, ParentCtx::Bp(0))
                                 );
-                                return if parent_bp > 10 { format!("({s})") } else { s };
+                                return wrap_for_ctx(s, ctx, prec, None, 10);
                             }
                         }
                     }
@@ -356,46 +561,58 @@ fn render_term_prec(t: &Term, notations: &NotationTable, prec: &PrecTable, paren
                             if d1.len() == 1 && d2.len() == 1 && d1[0] == **c2 && d2[0] == **c1 {
                                 let s = format!(
                                     "{} ↔ {}",
-                                    render_term_prec(&d1[0], notations, prec, 28),
-                                    render_term_prec(c1, notations, prec, 28)
+                                    render_term_prec(&d1[0], notations, prec, ParentCtx::Bp(28)),
+                                    render_term_prec(c1, notations, prec, ParentCtx::Bp(28))
                                 );
-                                return if parent_bp > 25 { format!("({s})") } else { s };
+                                return wrap_for_ctx(s, ctx, prec, Some("↔"), 25);
                             }
                         }
                         let s = format!(
                             "{} ∧ {}",
-                            render_term_prec(&args[0], notations, prec, 35),
-                            render_term_prec(&args[1], notations, prec, 30)
+                            render_term_prec(&args[0], notations, prec, ParentCtx::Bp(35)),
+                            render_term_prec(&args[1], notations, prec, ParentCtx::Bp(30))
                         );
-                        return if parent_bp > 30 { format!("({s})") } else { s };
+                        return wrap_for_ctx(s, ctx, prec, Some("∧"), 30);
                     }
                     // Recognize arithmetic `数加 a b` -> `a + b`, `数乘 a b` -> `a × b`.
                     if hname == "数加" || hname == "Nat.add" {
                         let s = format!(
                             "{} + {}",
-                            render_term_prec(&args[0], notations, prec, 50),
-                            render_term_prec(&args[1], notations, prec, 51)
+                            render_term_prec(&args[0], notations, prec, ParentCtx::Bp(50)),
+                            render_term_prec(&args[1], notations, prec, ParentCtx::Bp(51))
                         );
-                        return if parent_bp > 50 { format!("({s})") } else { s };
+                        return wrap_for_ctx(s, ctx, prec, Some("+"), 50);
                     }
                     if hname == "数乘" || hname == "Nat.mul" {
                         let s = format!(
                             "{} × {}",
-                            render_term_prec(&args[0], notations, prec, 60),
-                            render_term_prec(&args[1], notations, prec, 61)
+                            render_term_prec(&args[0], notations, prec, ParentCtx::Bp(60)),
+                            render_term_prec(&args[1], notations, prec, ParentCtx::Bp(61))
                         );
-                        return if parent_bp > 60 { format!("({s})") } else { s };
+                        return wrap_for_ctx(s, ctx, prec, Some("×"), 60);
                     }
-                    // Match author-defined simple binary infix notation (`〔a〕 op 〔b〕 := f 〔a〕 〔b〕`).
+                }
+                // Match author-defined simple binary infix notation (`〔a〕 op 〔b〕 := f 〔a〕 〔b〕`),
+                // preserving explicit universe levels (only matching bare idents or empty-level Inst).
+                if let Some(hname) = ident_head_name(head) {
                     if let Some(sym) = match_author_infix(notations, hname) {
-                        let bp = if prec.assoc_of(sym).is_some() { 55 } else { 52 };
                         let s = format!(
                             "{} {} {}",
-                            render_term_prec(&args[0], notations, prec, bp),
+                            render_term_prec(
+                                &args[0],
+                                notations,
+                                prec,
+                                ParentCtx::InfixLeft { parent_op: sym }
+                            ),
                             sym,
-                            render_term_prec(&args[1], notations, prec, bp)
+                            render_term_prec(
+                                &args[1],
+                                notations,
+                                prec,
+                                ParentCtx::InfixRight { parent_op: sym }
+                            )
                         );
-                        return if parent_bp > 45 { format!("({s})") } else { s };
+                        return wrap_for_ctx(s, ctx, prec, Some(sym), 45);
                     }
                 }
             }
@@ -405,10 +622,10 @@ fn render_term_prec(t: &Term, notations: &NotationTable, prec: &PrecTable, paren
                     if hname == "同" || hname == "Eq" {
                         let s = format!(
                             "{} = {}",
-                            render_term_prec(&args[1], notations, prec, 41),
-                            render_term_prec(&args[2], notations, prec, 41)
+                            render_term_prec(&args[1], notations, prec, ParentCtx::Bp(41)),
+                            render_term_prec(&args[2], notations, prec, ParentCtx::Bp(41))
                         );
-                        return if parent_bp > 40 { format!("({s})") } else { s };
+                        return wrap_for_ctx(s, ctx, prec, Some("="), 40);
                     }
                 }
             }
@@ -416,27 +633,65 @@ fn render_term_prec(t: &Term, notations: &NotationTable, prec: &PrecTable, paren
             if args.len() == 1 {
                 if let Some(hname) = head_name(head) {
                     if hname == "非" || hname == "Not" {
-                        let s = format!("¬{}", render_term_prec(&args[0], notations, prec, 75));
-                        return if parent_bp > 70 { format!("({s})") } else { s };
+                        let s = format!(
+                            "¬{}",
+                            render_term_prec(&args[0], notations, prec, ParentCtx::Bp(75))
+                        );
+                        return wrap_for_ctx(s, ctx, prec, None, 70);
                     }
+                }
+                if let Some(hname) = ident_head_name(head) {
                     if let Some(sym) = match_author_prefix(notations, hname) {
-                        let s = format!("{} {}", sym, render_term_prec(&args[0], notations, prec, 75));
-                        return if parent_bp > 70 { format!("({s})") } else { s };
+                        let s = format!(
+                            "{} {}",
+                            sym,
+                            render_term_prec(&args[0], notations, prec, ParentCtx::Bp(75))
+                        );
+                        return wrap_for_ctx(s, ctx, prec, None, 70);
                     }
                     if let Some(sym) = match_author_postfix(notations, hname) {
-                        let s = format!("{} {}", render_term_prec(&args[0], notations, prec, 82), sym);
-                        return if parent_bp > 80 { format!("({s})") } else { s };
+                        let s = format!(
+                            "{} {}",
+                            render_term_prec(&args[0], notations, prec, ParentCtx::Bp(82)),
+                            sym
+                        );
+                        return wrap_for_ctx(s, ctx, prec, None, 80);
                     }
+                }
+            }
+            // Match unambiguous simple author `句曰` mixfix templates (`body = f slot...`).
+            if let Some(hname) = ident_head_name(head) {
+                if let Some((tmpl, slot_map)) = match_author_mixfix(notations, hname, args) {
+                    let mut parts = Vec::with_capacity(tmpl.parts.len());
+                    for (idx, part) in tmpl.parts.iter().enumerate() {
+                        match part {
+                            MixfixPart::Lit(lit) => parts.push(lit.clone()),
+                            MixfixPart::Hole(slot_name) => {
+                                let arg_idx = slot_map[slot_name.as_str()];
+                                let inner_bp = if idx > 0 && idx + 1 < tmpl.parts.len() {
+                                    0
+                                } else {
+                                    75
+                                };
+                                parts.push(render_term_prec(
+                                    &args[arg_idx],
+                                    notations,
+                                    prec,
+                                    ParentCtx::Bp(inner_bp),
+                                ));
+                            }
+                        }
+                    }
+                    return wrap_for_ctx(parts.join(" "), ctx, prec, None, 45);
                 }
             }
             // General application.
             let mut parts = Vec::with_capacity(1 + args.len());
-            parts.push(render_term_prec(head, notations, prec, 85));
+            parts.push(render_term_prec(head, notations, prec, ParentCtx::Bp(85)));
             for a in args {
-                parts.push(render_term_prec(a, notations, prec, 90));
+                parts.push(render_term_prec(a, notations, prec, ParentCtx::Bp(90)));
             }
-            let s = parts.join(" ");
-            if parent_bp > 85 { format!("({s})") } else { s }
+            wrap_for_ctx(parts.join(" "), ctx, prec, None, 85)
         }
     }
 }
@@ -446,5 +701,420 @@ fn head_name(t: &Term) -> Option<&str> {
         Term::Ident(s) => Some(s.as_str()),
         Term::Inst { name, .. } => Some(name.as_str()),
         _ => None,
+    }
+}
+
+fn ident_head_name(t: &Term) -> Option<&str> {
+    match t {
+        Term::Ident(s) => Some(s.as_str()),
+        Term::Inst { name, levels } if levels.is_empty() => Some(name.as_str()),
+        _ => None,
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use alloc::boxed::Box;
+    use alloc::string::String;
+    use alloc::vec;
+
+    use daoli_wen_ti::{Reach, Role};
+
+    use crate::ast::{Binder, BodyKind, DeclAst, DualName, LevelAst, Term, WallTag};
+    use crate::classical::general::notation::{
+        Fixity, GenTerm, MixfixPart, MixfixTemplate, NotationTable, OpNotation,
+    };
+    use crate::classical::general::precedence::{Assoc, PrecTable};
+
+    use super::{render_decl_readable, render_term_readable};
+
+    fn id(s: &str) -> Term {
+        Term::Ident(String::from(s))
+    }
+
+    fn app(head: &str, args: alloc::vec::Vec<Term>) -> Term {
+        Term::App { head: Box::new(id(head)), args }
+    }
+
+    fn app_t(head: Term, args: alloc::vec::Vec<Term>) -> Term {
+        Term::App { head: Box::new(head), args }
+    }
+
+    fn binder(name: &str, ty: Term) -> Binder {
+        Binder { name: String::from(name), ty }
+    }
+
+    fn base_decl(reach: Reach, role: Role, body: BodyKind, name: &str) -> DeclAst {
+        DeclAst {
+            reach,
+            role,
+            body,
+            name: DualName::new(name, name),
+            rec_name: None,
+            univs: vec![],
+            walls: vec![WallTag::Li],
+            params: vec![],
+            ty: Term::Prop,
+            ctors: vec![],
+            value: Some(id("真立")),
+        }
+    }
+
+    #[test]
+    fn reach_in_and_shown_lv_and_hidden_def_preserved() {
+        let nt = NotationTable::new();
+        let pt = PrecTable::new();
+
+        let d_in_def = base_decl(Reach::In, Role::Yong, BodyKind::Shown, "秘定");
+        assert!(render_decl_readable(&d_in_def, &nt, &pt).starts_with("内 定义 秘定"));
+
+        let d_shown_lv = base_decl(Reach::Out, Role::Lv, BodyKind::Shown, "透律");
+        assert!(render_decl_readable(&d_shown_lv, &nt, &pt).starts_with("透 律曰 透律"));
+
+        let d_in_shown_lv = base_decl(Reach::In, Role::Lv, BodyKind::Shown, "内透律");
+        assert!(render_decl_readable(&d_in_shown_lv, &nt, &pt).starts_with("内 透 律曰 内透律"));
+
+        let d_hidden_def = base_decl(Reach::Out, Role::Yong, BodyKind::Hidden, "藏定");
+        assert!(render_decl_readable(&d_hidden_def, &nt, &pt).starts_with("藏 定义 藏定"));
+
+        let d_default_lv = base_decl(Reach::Out, Role::Lv, BodyKind::Hidden, "常律");
+        assert!(render_decl_readable(&d_default_lv, &nt, &pt).starts_with("律曰 常律"));
+
+        let d_in_posited = DeclAst {
+            value: None,
+            ..base_decl(Reach::In, Role::Yong, BodyKind::Posited, "内据")
+        };
+        assert!(render_decl_readable(&d_in_posited, &nt, &pt).starts_with("内 立据 内据"));
+    }
+
+    #[test]
+    fn imax_and_level_rendering() {
+        let nt = NotationTable::new();
+        let pt = PrecTable::new();
+        let l = LevelAst::IMax(
+            Box::new(LevelAst::Param(String::from("u"))),
+            Box::new(LevelAst::Max(
+                Box::new(LevelAst::Succ(Box::new(LevelAst::Zero))),
+                Box::new(LevelAst::Param(String::from("v"))),
+            )),
+        );
+        assert_eq!(render_term_readable(&Term::Sort(l), &nt, &pt), "界 (极大 u (大 1 v))");
+    }
+
+    #[test]
+    fn prec_table_guides_infix_parenthesization() {
+        let mut nt = NotationTable::new();
+        nt.add_op(OpNotation {
+            fixity: Fixity::Infix,
+            symbol: String::from("⊕"),
+            slots: vec![String::from("a"), String::from("b")],
+            body: GenTerm::App {
+                head: Box::new(GenTerm::Ident(String::from("add_op"))),
+                args: vec![GenTerm::Slot(String::from("a")), GenTerm::Slot(String::from("b"))],
+            },
+        })
+        .unwrap();
+        nt.add_op(OpNotation {
+            fixity: Fixity::Infix,
+            symbol: String::from("⊗"),
+            slots: vec![String::from("a"), String::from("b")],
+            body: GenTerm::App {
+                head: Box::new(GenTerm::Ident(String::from("mul_op"))),
+                args: vec![GenTerm::Slot(String::from("a")), GenTerm::Slot(String::from("b"))],
+            },
+        })
+        .unwrap();
+
+        let add = |x: Term, y: Term| app("add_op", vec![x, y]);
+        let mul = |x: Term, y: Term| app("mul_op", vec![x, y]);
+
+        // Without precedence rules: unordered and unassociated ops MUST keep parens.
+        let empty_prec = PrecTable::new();
+        assert_eq!(
+            render_term_readable(&add(mul(id("a"), id("b")), id("c")), &nt, &empty_prec),
+            "(a ⊗ b) ⊕ c"
+        );
+        assert_eq!(
+            render_term_readable(&add(add(id("a"), id("b")), id("c")), &nt, &empty_prec),
+            "(a ⊕ b) ⊕ c"
+        );
+
+        // Declare `⊗ 先于 ⊕`, `⊕` left-assoc, `⊗` right-assoc.
+        let mut pt = PrecTable::new();
+        pt.declare_tighter("⊗", "⊕").unwrap();
+        pt.declare_assoc("⊕", Assoc::Left).unwrap();
+        pt.declare_assoc("⊗", Assoc::Right).unwrap();
+
+        // Tighter inside looser -> no parens; looser inside tighter -> parens.
+        assert_eq!(
+            render_term_readable(&add(mul(id("a"), id("b")), id("c")), &nt, &pt),
+            "a ⊗ b ⊕ c"
+        );
+        assert_eq!(
+            render_term_readable(&mul(add(id("a"), id("b")), id("c")), &nt, &pt),
+            "(a ⊕ b) ⊗ c"
+        );
+        // Left-assoc: left chain flat, right chain parenthesized.
+        assert_eq!(
+            render_term_readable(&add(add(id("a"), id("b")), id("c")), &nt, &pt),
+            "a ⊕ b ⊕ c"
+        );
+        assert_eq!(
+            render_term_readable(&add(id("a"), add(id("b"), id("c"))), &nt, &pt),
+            "a ⊕ (b ⊕ c)"
+        );
+        // Right-assoc: right chain flat, left chain parenthesized.
+        assert_eq!(
+            render_term_readable(&mul(id("a"), mul(id("b"), id("c"))), &nt, &pt),
+            "a ⊗ b ⊗ c"
+        );
+        assert_eq!(
+            render_term_readable(&mul(mul(id("a"), id("b")), id("c")), &nt, &pt),
+            "(a ⊗ b) ⊗ c"
+        );
+        // Explicit universe instantiation must NOT lose levels via author infix sugar.
+        let inst_mul = app_t(
+            Term::Inst {
+                name: String::from("mul_op"),
+                levels: vec![LevelAst::Param(String::from("u"))],
+            },
+            vec![id("a"), id("b")],
+        );
+        assert_eq!(render_term_readable(&inst_mul, &nt, &pt), "(@ mul_op u) a b");
+
+        // NonAssoc: always parenthesized on both sides.
+        let mut na = PrecTable::new();
+        na.declare_assoc("⊕", Assoc::NonAssoc).unwrap();
+        assert_eq!(
+            render_term_readable(&add(add(id("a"), id("b")), id("c")), &nt, &na),
+            "(a ⊕ b) ⊕ c"
+        );
+        assert_eq!(
+            render_term_readable(&add(id("a"), add(id("b"), id("c"))), &nt, &na),
+            "a ⊕ (b ⊕ c)"
+        );
+    }
+
+    #[test]
+    fn mixfix_reverse_match_simple_reordered_repeated_and_ambiguous() {
+        let mut nt = NotationTable::new();
+        let pt = PrecTable::new();
+
+        // Ternary mixfix: `若 〔c〕 则 〔t〕 否 〔e〕 := ite 〔c〕 〔t〕 〔e〕`.
+        nt.add_mixfix(MixfixTemplate {
+            raw_pattern: String::from("若 〔c〕 则 〔t〕 否 〔e〕"),
+            parts: vec![
+                MixfixPart::Lit(String::from("若")),
+                MixfixPart::Hole(String::from("c")),
+                MixfixPart::Lit(String::from("则")),
+                MixfixPart::Hole(String::from("t")),
+                MixfixPart::Lit(String::from("否")),
+                MixfixPart::Hole(String::from("e")),
+            ],
+            slots: vec![String::from("c"), String::from("t"), String::from("e")],
+            body: GenTerm::App {
+                head: Box::new(GenTerm::Ident(String::from("ite"))),
+                args: vec![
+                    GenTerm::Slot(String::from("c")),
+                    GenTerm::Slot(String::from("t")),
+                    GenTerm::Slot(String::from("e")),
+                ],
+            },
+        })
+        .unwrap();
+
+        // Reordered mixfix: `以 〔x〕 映 〔f〕 := map 〔f〕 〔x〕`.
+        nt.add_mixfix(MixfixTemplate {
+            raw_pattern: String::from("以 〔x〕 映 〔f〕"),
+            parts: vec![
+                MixfixPart::Lit(String::from("以")),
+                MixfixPart::Hole(String::from("x")),
+                MixfixPart::Lit(String::from("映")),
+                MixfixPart::Hole(String::from("f")),
+            ],
+            slots: vec![String::from("x"), String::from("f")],
+            body: GenTerm::App {
+                head: Box::new(GenTerm::Ident(String::from("map"))),
+                args: vec![GenTerm::Slot(String::from("f")), GenTerm::Slot(String::from("x"))],
+            },
+        })
+        .unwrap();
+
+        // Repeated slot mixfix: `自 〔x〕 := pair 〔x〕 〔x〕`.
+        nt.add_mixfix(MixfixTemplate {
+            raw_pattern: String::from("自 〔x〕"),
+            parts: vec![MixfixPart::Lit(String::from("自")), MixfixPart::Hole(String::from("x"))],
+            slots: vec![String::from("x")],
+            body: GenTerm::App {
+                head: Box::new(GenTerm::Ident(String::from("pair"))),
+                args: vec![GenTerm::Slot(String::from("x")), GenTerm::Slot(String::from("x"))],
+            },
+        })
+        .unwrap();
+
+        assert_eq!(
+            render_term_readable(&app("ite", vec![id("c"), id("x"), id("y")]), &nt, &pt),
+            "若 c 则 x 否 y"
+        );
+        assert_eq!(
+            render_term_readable(&app("g", vec![app("ite", vec![id("c"), id("x"), id("y")])]), &nt, &pt),
+            "g (若 c 则 x 否 y)"
+        );
+        assert_eq!(
+            render_term_readable(&app("map", vec![id("f"), id("x")]), &nt, &pt),
+            "以 x 映 f"
+        );
+        assert_eq!(
+            render_term_readable(&app("pair", vec![id("a"), id("a")]), &nt, &pt),
+            "自 a"
+        );
+        assert_eq!(
+            render_term_readable(&app("pair", vec![id("a"), id("b")]), &nt, &pt),
+            "pair a b"
+        );
+        // Universe-instantiated call must NOT be swallowed by non-level template.
+        let inst_ite = app_t(
+            Term::Inst { name: String::from("ite"), levels: vec![LevelAst::Lit(1)] },
+            vec![id("c"), id("x"), id("y")],
+        );
+        assert_eq!(render_term_readable(&inst_ite, &nt, &pt), "(@ ite 1) c x y");
+
+        // Ambiguous reverse match: two distinct templates expand to `ambig 〔a〕 〔b〕`.
+        nt.add_mixfix(MixfixTemplate {
+            raw_pattern: String::from("甲 〔a〕 乙 〔b〕"),
+            parts: vec![
+                MixfixPart::Lit(String::from("甲")),
+                MixfixPart::Hole(String::from("a")),
+                MixfixPart::Lit(String::from("乙")),
+                MixfixPart::Hole(String::from("b")),
+            ],
+            slots: vec![String::from("a"), String::from("b")],
+            body: GenTerm::App {
+                head: Box::new(GenTerm::Ident(String::from("ambig"))),
+                args: vec![GenTerm::Slot(String::from("a")), GenTerm::Slot(String::from("b"))],
+            },
+        })
+        .unwrap();
+        nt.add_mixfix(MixfixTemplate {
+            raw_pattern: String::from("丙 〔a〕 丁 〔b〕"),
+            parts: vec![
+                MixfixPart::Lit(String::from("丙")),
+                MixfixPart::Hole(String::from("a")),
+                MixfixPart::Lit(String::from("丁")),
+                MixfixPart::Hole(String::from("b")),
+            ],
+            slots: vec![String::from("a"), String::from("b")],
+            body: GenTerm::App {
+                head: Box::new(GenTerm::Ident(String::from("ambig"))),
+                args: vec![GenTerm::Slot(String::from("a")), GenTerm::Slot(String::from("b"))],
+            },
+        })
+        .unwrap();
+        assert_eq!(
+            render_term_readable(&app("ambig", vec![id("p"), id("q")]), &nt, &pt),
+            "ambig p q"
+        );
+    }
+
+    #[test]
+    fn non_dependent_unpack_vs_dependent_elimination() {
+        let nt = NotationTable::new();
+        let pt = PrecTable::new();
+
+        // Non-dependent `有归` -> `拆 h 得 (w, pf); pf`.
+        let non_dep_exists = app_t(
+            Term::Inst { name: String::from("有归"), levels: vec![LevelAst::Lit(1)] },
+            vec![
+                id("A"),
+                id("P"),
+                Term::Fun { binders: vec![binder("x", id("Ex"))], body: Box::new(id("R")) },
+                Term::Fun {
+                    binders: vec![binder("w", id("A")), binder("pf", app("P", vec![id("w")]))],
+                    body: Box::new(id("pf")),
+                },
+                id("h"),
+            ],
+        );
+        assert_eq!(render_term_readable(&non_dep_exists, &nt, &pt), "拆 h 得 (w, pf); pf");
+
+        // Non-dependent `合归` with curried minor `λ a => λ b => a` -> `拆 p 得 (a, b); a`.
+        let curried_and = app(
+            "合归",
+            vec![
+                id("P"),
+                id("Q"),
+                Term::Fun { binders: vec![binder("s", id("PQ"))], body: Box::new(id("P")) },
+                Term::Fun {
+                    binders: vec![binder("a", id("P"))],
+                    body: Box::new(Term::Fun {
+                        binders: vec![binder("b", id("Q"))],
+                        body: Box::new(id("a")),
+                    }),
+                },
+                id("p"),
+            ],
+        );
+        assert_eq!(render_term_readable(&curried_and, &nt, &pt), "拆 p 得 (a, b); a");
+
+        // Shadowed motive binder inside `∀ (x : T), x` is genuinely non-dependent.
+        let shadowed_motive = app(
+            "合归",
+            vec![
+                id("P"),
+                id("Q"),
+                Term::Fun {
+                    binders: vec![binder("x", id("PQ"))],
+                    body: Box::new(Term::Forall {
+                        binders: vec![binder("x", id("T"))],
+                        body: Box::new(id("x")),
+                    }),
+                },
+                Term::Fun {
+                    binders: vec![binder("a", id("P")), binder("b", id("Q"))],
+                    body: Box::new(id("k")),
+                },
+                id("p"),
+            ],
+        );
+        assert_eq!(render_term_readable(&shadowed_motive, &nt, &pt), "拆 p 得 (a, b); k");
+
+        // Dependent motive `λ (x : Ex) => M x` MUST NOT be printed as `拆`!
+        let dep_exists = app_t(
+            Term::Inst { name: String::from("有归"), levels: vec![LevelAst::Lit(1)] },
+            vec![
+                id("A"),
+                id("P"),
+                Term::Fun {
+                    binders: vec![binder("x", id("Ex"))],
+                    body: Box::new(app("M", vec![id("x")])),
+                },
+                Term::Fun {
+                    binders: vec![binder("w", id("A")), binder("pf", app("P", vec![id("w")]))],
+                    body: Box::new(id("body")),
+                },
+                id("h"),
+            ],
+        );
+        let dep_out = render_term_readable(&dep_exists, &nt, &pt);
+        assert!(!dep_out.contains("拆 "), "dependent motive must NOT print as 拆: {dep_out}");
+        assert!(dep_out.contains("有归"));
+
+        // Opaque (non-lambda) motive `M` might depend on scrutinee -> MUST NOT print as `拆`!
+        let opaque_motive = app(
+            "合归",
+            vec![
+                id("P"),
+                id("Q"),
+                id("M"),
+                Term::Fun {
+                    binders: vec![binder("a", id("P")), binder("b", id("Q"))],
+                    body: Box::new(id("body")),
+                },
+                id("p"),
+            ],
+        );
+        let opaque_out = render_term_readable(&opaque_motive, &nt, &pt);
+        assert!(!opaque_out.contains("拆 "), "opaque motive must NOT print as 拆: {opaque_out}");
+        assert!(opaque_out.contains("合归"));
     }
 }
