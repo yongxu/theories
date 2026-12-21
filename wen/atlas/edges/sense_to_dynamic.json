@@ -581,7 +581,7 @@
       "sense_id": "凭@píng@H4",
       "dynamic_id": "D-CORE-031",
       "fit": "partial_facet",
-      "note": "被动告警不足（`alarmsInsufficient`），须凭主动证据确认修复。"
+      "note": "只求恢复，直接写入即可（`alwaysWrite`）。若还要避免多写，站点 2 暗时须问站点 3，亮时可免问（`askSecondIff`）。"
     },
     {
       "sense_id": "分@fèn@H3",
@@ -1487,7 +1487,7 @@
       "sense_id": "察@chá@H1",
       "dynamic_id": "D-ALN-001",
       "fit": "structural_analogy",
-      "note": "明察细微冲突方能触发条件纠偏，无冲突则不需探针（`commonActionEliminatesProbeNeed`）。"
+      "note": "「察」可比作探查同一读数背后的差异。若一个动作能应对所有相容情形，就无需再探（`commonActionEliminatesProbeNeed`）。"
     },
     {
       "sense_id": "察@chá@H4",
@@ -3875,7 +3875,7 @@
       "sense_id": "盲@máng@H4",
       "dynamic_id": "D-CORE-031",
       "fit": "counter_regime",
-      "note": "被动告警不足以区分修复完成与隐损（`alarmsInsufficient`）。"
+      "note": "若各处只有确信系统无法自行恢复时才报警，汇总两处告警也无法既保证全线恢复，又在能自愈时免写（`alarmsInsufficient`）。"
     },
     {
       "sense_id": "直@zhí@H4",

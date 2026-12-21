@@ -1,4 +1,5 @@
 import Dao.Core.Kernel.Observation
+import Dao.Core.Kernel.FiniteResponse
 import Dao.Core.Kernel.FiniteLog
 import Dao.Core.Kernel.Handoff
 
@@ -7,10 +8,9 @@ set_option genInjectivity false
 /-!
 # Timely Observation Criterion `K(z)` (`Dao.Alignment.Theory.TimelyObservation`)
 
-Pure `0`-axiom (`Init` + `Dao.Core.{Observation,FiniteLog}` ONLY, zero `Dao.Core.Meta`, zero `Lean`,
-zero `.injEq` `propext` exemption) formalization connecting `FiniteLog` (epistemic prefix split),
-`Observation.Response` (common acceptable actions over an observation fibre), deadline feasibility,
-and bearer agency/cost constraints in one operational criterion:
+A finite report can only justify an action that works for every admissible
+state behind it. The probe itself must be safe, and waiting for it uses time
+and resources. `FiniteResponse` gives short, reusable obstructions to a choice.
 
 Let `Cell B q z s := B s ∧ q s = z` be the admissible states compatible with reading `z`, and
 `CommonOK B q OK z a := ∀ s, Cell B q z s → OK s a` be the common acceptable set
@@ -27,6 +27,9 @@ Let `Cell B q z s := B s ∧ q s = z` be the admissible states compatible with r
    `(probeCost + actionCost a ≤ agency s)` admit a common timely selector across each occupied
    post-probe cell (`timelyObservationPointwiseFiniteIff` gives the pointwise version over a finite
    exact state list and candidate menu without classical choice).
+   `timelyObservationSplitsIff` only requires the menu to retain one common
+   timely action wherever possible. If an occupied report has no common
+   timely menu action, at most one row per menu entry witnesses that fact.
 3. **Deadline & agency obstruction (`lateProbeRefutesCorrection`, `agencyShortfallRefutesCorrection`,
    `twoStateTimelyVsLateProbe`):** a probe that arrives too late (`deadline < delay + actionTime`)
    or exceeds bearer agency fails even when it separates every hidden state.
@@ -104,12 +107,27 @@ def TimelyOK (OK : S → A → Prop) (e : ProbeSpec S A E) (s : S) (a : A) : Pro
     e.probeDelay + e.actionTime a ≤ e.deadline s ∧
     e.probeCost + e.actionCost a ≤ e.agency s
 
+/-- Reuse the decision on the action itself. Permission to run the probe
+is checked separately in `TimelyContingentCorrection`. -/
+instance instDecidableTimelyOK (OK : S → A → Prop) (e : ProbeSpec S A E)
+    (s : S) (a : A) [Decidable (OK s a)] : Decidable (TimelyOK OK e s a) := by
+  unfold TimelyOK
+  infer_instance
+
 /-- Contingent policy `π : E → A` safely probes every state in `Cell B q z` and always yields a
 timely, affordable, acceptable action. -/
 def TimelyContingentCorrection (B : S → Prop) (q : S → Q) (OK : S → A → Prop)
     (z : Q) (e : ProbeSpec S A E) (π : E → A) : Prop :=
   (∀ s, Cell B q z s → e.probeSafe s) ∧
     (∀ s, Cell B q z s → TimelyOK OK e s (π (e.probeOut s)))
+
+private theorem timelyIffShared
+    (B : S → Prop) (q : S → Q) (OK : S → A → Prop) (z : Q) (e : ProbeSpec S A E) :
+    (∃ π : E → A, TimelyContingentCorrection B q OK z e π) ↔
+      (∀ s, Cell B q z s → e.probeSafe s) ∧
+        Response.Shared (Cell B q z) e.probeOut (TimelyOK OK e) :=
+  ⟨fun ⟨π, safe, works⟩ => ⟨safe, π, works⟩,
+   fun ⟨safe, π, works⟩ => ⟨π, safe, works⟩⟩
 
 /-- **Case 2 (selector form, constructive without classical choice):**
 A timely contingent corrective policy exists iff the probe is safe across `Cell B q z` and some
@@ -118,14 +136,24 @@ theorem timelyObservationCreatesCorrectionIff
     (B : S → Prop) (q : S → Q) (OK : S → A → Prop) (z : Q) (e : ProbeSpec S A E) :
     (∃ π : E → A, TimelyContingentCorrection B q OK z e π) ↔
       (∀ s, Cell B q z s → e.probeSafe s) ∧
-        (∃ π : E → A, ∀ r, Response.Common (Cell B q z) e.probeOut (TimelyOK OK e) r (π r)) := by
-  constructor
-  · rintro ⟨π, hSafe, hPost⟩
-    refine ⟨hSafe, (Response.sharedIffCommon (Cell B q z) e.probeOut (TimelyOK OK e)).mp ⟨π, hPost⟩⟩
-  · rintro ⟨hSafe, hCommon⟩
-    obtain ⟨π, hPost⟩ :=
-      (Response.sharedIffCommon (Cell B q z) e.probeOut (TimelyOK OK e)).mpr hCommon
-    exact ⟨π, hSafe, hPost⟩
+        (∃ π : E → A, ∀ r, Response.Common (Cell B q z) e.probeOut (TimelyOK OK e) r (π r)) :=
+  (timelyIffShared B q OK z e).trans (and_congr Iff.rfl (Response.sharedIffCommon _ _ _))
+
+open Dao.Core.Kernel in
+/-- A safe probe permits a timely policy iff its signal splits every short
+obstruction to a common timely action, with a total function type available
+even at unused reports. Keep only one common choice per solvable report. -/
+theorem timelyObservationSplitsIff
+    (B : S → Prop) (q : S → Q) (OK : S → A → Prop) (z : Q) (e : ProbeSpec S A E)
+    (states : List S) (cover : ∀ s, Cell B q z s ↔ s ∈ states)
+    (menu : List A)
+    (keep : FiniteResponse.KeepsAChoice states menu (TimelyOK OK e) e.probeOut)
+    [DecidableEq E] [∀ s a, Decidable (OK s a)] :
+    (∃ π : E → A, TimelyContingentCorrection B q OK z e π) ↔
+      (∀ s, Cell B q z s → e.probeSafe s) ∧
+        Nonempty (E → A) ∧ FiniteResponse.SplitsAll states menu (TimelyOK OK e) e.probeOut :=
+  (timelyIffShared B q OK z e).trans (and_congr Iff.rfl
+    (FiniteResponse.sharedIff cover keep))
 
 /-- Pure finite-list checker: does `a` satisfy decidable `okb s a = true` for every state in `states`
 matching `r` under `out`? -/
@@ -197,8 +225,9 @@ private theorem allInCellMatch_true_iff {S : Type u} {E : Type x} {A : Type w}
         rw [hOk]
         exact ih.mpr (fun s hTl hOut => hAll s (List.Mem.tail hd hTl) hOut)
 
-/-- Constructive finite selector searching `menu : List A` relative to an exact finite state list
-`states`. -/
+/-- Low-level total selector. If no row matches, every action passes and the
+first menu entry wins. If none passes, return `dflt`. To distinguish an absent
+reading from a failed or successful choice use `FiniteResponse.ask`. -/
 def selectFromMenu {S : Type u} {E : Type x} {A : Type w}
     (out : S → E) (eqE : E → E → Bool) (okb : S → A → Bool)
     (states : List S) (menu : List A) (dflt : A) (r : E) : A :=
@@ -235,6 +264,24 @@ private theorem selectFromMenu_sound {S : Type u} {E : Type x} {A : Type w}
       | tail _ hTl =>
         exact ⟨a, hTl, ha⟩
 
+/-- A common action at an occupied report suffices to justify the total
+selector there, provided the Boolean tests and both lists are faithful. -/
+theorem selectFromMenuCommon {B : S → Prop} {out : S → E} {OK : S → A → Prop}
+    {states : List S} (cover : ∀ s, B s ↔ s ∈ states)
+    {menu : List A} (full : ∀ s a, B s → OK s a → a ∈ menu)
+    {eqE : E → E → Bool} (eq : ∀ x y, eqE x y = true ↔ x = y)
+    {okb : S → A → Bool} (test : ∀ s a, okb s a = true ↔ OK s a)
+    (dflt : A) {r : E} (seen : ∃ s, B s ∧ out s = r)
+    (possible : ∃ a, Response.Common B out OK r a) :
+    Response.Common B out OK r (selectFromMenu out eqE okb states menu dflt r) := by
+  obtain ⟨s, hs, e⟩ := seen
+  obtain ⟨a, good⟩ := possible
+  have mem := full s a hs (good s hs e)
+  have all : ∀ t, t ∈ states → out t = r → okb t a = true :=
+    fun t m he => (test t a).mpr (good t ((cover t).mpr m) he)
+  intro t ht same
+  exact (test t _).mp (selectFromMenu_sound eq menu dflt ⟨a, mem, all⟩ t ((cover t).mp ht) same)
+
 /-- **Case 2 (pointwise finite-menu equivalence, `#[]` axioms):** when `Cell B q z` coincides with a
 finite list `states` and acceptable actions lie in `menu`, a timely contingent policy exists iff
 the probe is safe across the cell and every occupied post-probe cell has at least one common timely
@@ -255,14 +302,10 @@ theorem timelyObservationPointwiseFiniteIff
     refine ⟨hSafe, fun r _ => ⟨π r, fun s ⟨hsCell, hOut⟩ => hOut ▸ hPost s hsCell⟩⟩
   · rintro ⟨hSafe, hPointwise⟩
     refine ⟨selectFromMenu e.probeOut eqE okb states menu dflt, hSafe, fun s hs => ?_⟩
-    obtain ⟨a, ha⟩ := hPointwise (e.probeOut s) ⟨s, hs, rfl⟩
-    have haTimely : TimelyOK OK e s a := ha s ⟨hs, rfl⟩
-    have haMem : a ∈ menu := hMenu s a hs haTimely.1
-    have hEx : ∃ a', a' ∈ menu ∧ ∀ s', s' ∈ states → e.probeOut s' = e.probeOut s →
-        okb s' a' = true :=
-      ⟨a, haMem, fun s' hs' hOut =>
-        (hOkb s' a).mpr (ha s' ⟨(hCover s').mpr hs', hOut⟩)⟩
-    exact (hOkb s _).mp (selectFromMenu_sound hEqE menu dflt hEx s ((hCover s).mp hs) rfl)
+    have seen : ∃ t, Cell B q z t ∧ e.probeOut t = e.probeOut s := ⟨s, hs, rfl⟩
+    obtain ⟨a, good⟩ := hPointwise _ seen
+    exact selectFromMenuCommon hCover (fun t b ht ok => hMenu t b ht ok.1) hEqE hOkb dflt
+      seen ⟨a, (commonOK_iff_responseCommon _ _ _ _ _).mp good⟩ s hs rfl
 
 /-- **Deadline obstruction:** if some admissible state in `Cell B q z` has a deadline strictly
 earlier than `e.probeDelay + e.actionTime a` for every acceptable `a`, NO contingent policy

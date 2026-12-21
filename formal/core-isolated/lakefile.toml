@@ -1,6 +1,7 @@
 name = "daoCoreIsolated"
 version = "0.1.0"
 srcDir = ".."
+testDriver = "DaoClients"
 defaultTargets = ["DaoCore", "DaoZeroAxiomDomains"]
 
 [[lean_lib]]
@@ -18,3 +19,7 @@ globs = [
   "Dao.Alignment.Evidence.+",
   "Dao.Alignment.OssCommitSplitBridge",
 ]
+
+[[lean_lib]]
+name = "DaoClients"
+roots = ["Dao.Test.ReadingClient", "Dao.Test.ResponseClient"]

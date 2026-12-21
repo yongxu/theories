@@ -266,7 +266,11 @@ class AtlasRepoTest(unittest.TestCase):
         # Keep the constructive result and the limits on its scope visible together.
         dynamics = {d["id"]: d for d in embedded["dynamics"]}
         for did, module, anchors in (
+            ("D-CORE-014", "Dao.Core.Kernel.FiniteResponse", ("ask", "solve", "repairIff", "onDemandIff", "sharp", "sharedIff")),
+            ("D-CORE-031", "Dao.Core.Communication.RepairEvidence", ("alwaysWrite", "Selective", "askSecondIff")),
             ("D-CORE-062", "Dao.Core.Kernel.FiniteReading", ("solve", "extendIff", "extraIff")),
+            ("D-ALN-001", "Dao.Alignment.Theory.TimelyObservation",
+             ("timelyObservationPointwiseFiniteIff", "timelyObservationSplitsIff")),
             ("D-ALN-023", "Dao.Alignment.Governance.VoteHandoff",
              ("sameAfterMail", "reauthorizeIff", "TwoSeats.tallyFails",
               "TwoSeats.bitAtOne", "TwoSeats.bitAloneFails")),
@@ -274,6 +278,11 @@ class AtlasRepoTest(unittest.TestCase):
             self.assertIn(module, dynamics[did]["modules"])
             for anchor in anchors:
                 self.assertIn(f"{module}.{anchor}", dynamics[did]["lean_anchors"])
+        applications = {
+            r["to"] for r in embedded["dynamic_relations"]
+            if r["from"] == "D-CORE-014" and r["evidence"] == "lean_import"
+        }
+        self.assertLessEqual({"D-CORE-031", "D-ALN-001"}, applications)
         self.assertEqual(embedded["stats"]["dynamics_by_rank"]["CrossRank"], 12)
         self.assertEqual(len(embedded["dynamics"]), res["stats"]["dynamics"])
         self.assertEqual(len(embedded["dynamic_relations"]), res["stats"]["dynamic_relations"])

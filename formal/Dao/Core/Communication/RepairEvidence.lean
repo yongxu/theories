@@ -1,6 +1,7 @@
 import Dao.Core.Communication.LocalDependence
 import Dao.Core.Kernel.Continuation
 import Dao.Core.Kernel.FiniteReading
+import Dao.Core.Kernel.FiniteResponse
 import Dao.Core.Communication.LocalRegeneration
 
 /-!
@@ -61,6 +62,17 @@ set_option genInjectivity false in
 structure Damage where
   center : Bool
   supports : Bool
+
+/-- All combinations of the two disturbances in this model. -/
+def damages : List Damage := [⟨false, false⟩, ⟨false, true⟩, ⟨true, false⟩, ⟨true, true⟩]
+
+theorem memDamages (d : Damage) : d ∈ damages := by
+  rcases d with ⟨a, b⟩
+  cases a <;> cases b
+  · exact .head _
+  · exact .tail _ (.head _)
+  · exact .tail _ (.tail _ (.head _))
+  · exact .tail _ (.tail _ (.tail _ (.head _)))
 
 def cuts : Damage → List Int
   | ⟨false, false⟩ => []
@@ -380,22 +392,34 @@ def Correct (d : Damage) (write : Bool) : Prop :=
 
 def Selective (policy : Damage → Bool) : Prop := ∀ d, Correct d (policy d)
 
+/-- The decidable test for an action is derived from recovery of the whole
+field and the requirement not to intervene on spontaneous recovery. -/
+theorem correctIff (d : Damage) (a : Bool) :
+    Correct d a ↔ a = decideWrite (first d) (second d) := by
+  constructor
+  · intro ok
+    have iff := ok.2.trans (selectiveRepair d).2.symm
+    revert iff
+    cases a <;> cases decideWrite (first d) (second d) <;> intro iff
+    · rfl
+    · exact (iff.mp rfl).symm
+    · exact iff.mpr rfl
+    · rfl
+  · rintro rfl
+    exact selectiveRepair d
+
+instance (d : Damage) (a : Bool) : Decidable (Correct d a) :=
+  if h : a = decideWrite (first d) (second d) then .isTrue ((correctIff d a).mpr h)
+  else .isFalse (fun ok => h ((correctIff d a).mp ok))
+
 /-- Arbitrary joint records, even ones that hide both individual readings.
 The required bit comes from the physical recovery test. -/
 theorem selectiveIffDecode {Q : Type u} (record : Damage → Q) :
     (∃ f : Q → Bool, Selective fun d => f (record d)) ↔
       ∃ f : Q → Bool, ∀ d, f (record d) = decideWrite (first d) (second d) := by
   let need (d : Damage) := decideWrite (first d) (second d)
-  have forced (d : Damage) (_ : True) (a : Bool) (ok : Correct d a) : a = need d := by
-    have iff : a = false ↔ need d = false := ok.2.trans (selectiveRepair d).2.symm
-    revert iff
-    cases a <;> cases need d <;> intro iff
-    · rfl
-    · exact (iff.mp rfl).symm
-    · exact iff.mpr rfl
-    · rfl
   have bridge := Response.sharedIffDecode (fun _ => True) record Correct need id id
-    forced (fun d _ => selectiveRepair d)
+    (fun d _ a => (correctIff d a).mp) (fun d _ => selectiveRepair d)
   constructor
   · rintro ⟨f, h⟩
     obtain ⟨g, hg⟩ := bridge.mp ⟨f, fun d _ => h d⟩
@@ -411,27 +435,19 @@ theorem protocol {O : Type u} [DecidableEq O] {M : Type v} [DecidableEq M]
     (record : Damage → O) (msg : Damage → M) :
     (∃ f : O × M → Bool, Selective fun d => f (record d, msg d)) ↔
     ∀ a b : Damage, record a = record b → recovers a → ¬ recovers b → msg a ≠ msg b := by
-  let all : List Damage := [⟨false, false⟩, ⟨false, true⟩, ⟨true, false⟩, ⟨true, true⟩]
-  have full (d : Damage) : d ∈ all := by
-    rcases d with ⟨a, b⟩
-    cases a <;> cases b
-    · exact .head _
-    · exact .tail _ (.head _)
-    · exact .tail _ (.tail _ (.head _))
-    · exact .tail _ (.tail _ (.tail _ (.head _)))
   -- The question is recovery without intervention. The required write is its negation.
   let q (d : Damage) := first d || second d
   refine (selectiveIffDecode (fun d => (record d, msg d))).trans
-    (Iff.trans ?_ ((FiniteReading.extraIff all record q msg).trans ?_))
+    (Iff.trans ?_ ((FiniteReading.extraIff damages record q msg).trans ?_))
   · constructor
     · rintro ⟨f, h⟩
       refine ⟨fun z => !(f z), fun d => ?_⟩
       exact (congrArg Bool.not (h d)).trans (Bool.not_not _)
     · rintro ⟨f, h⟩
-      exact ⟨fun z => !(f z), fun d => congrArg Bool.not (h ⟨d, full d⟩)⟩
+      exact ⟨fun z => !(f z), fun d => congrArg Bool.not (h ⟨d, memDamages d⟩)⟩
   · constructor
     · intro h a b same yes no
-      exact h ⟨a, full a⟩ ⟨b, full b⟩ same ((recoveryIff a).mp yes)
+      exact h ⟨a, memDamages a⟩ ⟨b, memDamages b⟩ same ((recoveryIff a).mp yes)
         (fun good => no ((recoveryIff b).mpr good))
     · intro h a b same yes no
       exact h a b same ((recoveryIff a).mpr yes) (fun good => no ((recoveryIff b).mp good))
@@ -450,6 +466,54 @@ theorem protocolIff {Q : Type u} [DecidableEq Q] (m : Bool → Q) :
     obtain ⟨f, h⟩ := (protocol first (fun d => m (second d))).mpr
       (fun a b same yes no e => no ((agree a b (Prod.ext same e)).mp yes))
     exact ⟨fun x y => f (x, y), h⟩
+
+/-! ## When must the first reader consult the second? -/
+
+/-- The two actions are leave alone and write. Both the action menu and the
+table are exhaustive here. An obstruction left unsplit by this reading
+rules out a policy. -/
+theorem selectiveIffSplits {Q : Type u} [DecidableEq Q] (read : Damage → Q) :
+    (∃ f : Q → Bool, Selective fun d => f (read d)) ↔
+      FiniteResponse.SplitsAll damages [false, true] Correct read := by
+  have keep : FiniteResponse.KeepsAChoice damages [false, true] Correct read := by
+    apply FiniteResponse.fromFullMenu
+    intro _ a _ _
+    cases a with
+    | false => exact .head _
+    | true => exact .tail _ (.head _)
+  have shared := FiniteResponse.sharedIff
+    (B := fun _ => True) (fun d => ⟨fun _ => memDamages d, fun _ => trivial⟩) keep
+  constructor
+  · rintro ⟨f, works⟩
+    exact (shared.mp ⟨f, fun d _ => works d⟩).2
+  · intro split
+    obtain ⟨f, works⟩ := shared.mpr ⟨⟨fun _ => false⟩, split⟩
+    exact ⟨f, fun d => works d trivial⟩
+
+/-- A lit first site already settles the choice. A dark one does not. -/
+theorem firstBlocked (z : Bool) :
+    (FiniteResponse.ask damages [false, true] Correct first z).obstruction?.isSome = !z := by
+  cases z <;> rfl
+
+/-- If consultation leaves time to act and changes neither damage nor the
+task, only the dark first reading forces a request. For recovery alone
+`alwaysWrite` needs no request even there. -/
+theorem askSecondIff {Q : Type u} [DecidableEq Q] (request : Bool → Bool) (m : Bool → Q) :
+    (∃ f : Bool × Option Q → Bool, Selective fun d =>
+      f (FiniteResponse.onDemand first (fun t => m (second t)) request d)) ↔
+    m false ≠ m true ∧ request false = true := by
+  refine (selectiveIffSplits _).trans
+    ((FiniteResponse.onDemandIff _ _ _ _ _ _).trans (and_congr ?_ ?_))
+  · refine (selectiveIffSplits _).symm.trans (Iff.trans ?_ (protocolIff m))
+    exact ⟨fun ⟨f, h⟩ => ⟨fun x y => f (x, y), h⟩, fun ⟨g, h⟩ => ⟨fun p => g p.1 p.2, h⟩⟩
+  · constructor
+    · intro needed
+      exact needed false (firstBlocked false)
+    · intro dark z blocked
+      rw [firstBlocked] at blocked
+      cases z with
+      | false => exact dark
+      | true => cases blocked
 
 /-- No downstream decision rule on the two local certificates can do this. -/
 theorem alarmsInsufficient (a b : Bool → Bool) (f : Bool → Bool → Bool)

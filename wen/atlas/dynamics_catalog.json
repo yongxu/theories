@@ -1,6 +1,6 @@
 {
   "schema_version": "wen-atlas-dynamics-v1",
-  "total_leaf_modules": 138,
+  "total_leaf_modules": 139,
   "modules": [
     "Dao.Alignment.Bridges.Mechanistic",
     "Dao.Alignment.Evidence.RealHarmSplitBridge",
@@ -95,6 +95,7 @@
     "Dao.Core.Kernel.Continuation",
     "Dao.Core.Kernel.FiniteLog",
     "Dao.Core.Kernel.FiniteReading",
+    "Dao.Core.Kernel.FiniteResponse",
     "Dao.Core.Kernel.Fixpoint",
     "Dao.Core.Kernel.Guarantee",
     "Dao.Core.Kernel.Handoff",
@@ -400,10 +401,11 @@
       "id": "D-CORE-014",
       "rank": "Core",
       "family": "02_observation_fiber",
-      "title": "观照模态与闭集不变量",
-      "summary": "Modal Box/Closed operators, observational fiber refinement, and why coarse closure cannot entail hidden distinctions.",
+      "title": "观照模态、闭集不变量与共同动作",
+      "summary": "Box and Closed describe which claims persist across related states. On a nonempty finite table, an obstruction lists at most as many rows as there are menu entries. Each entry fails on at least one listed row. This bound can be tight. With decidable reading equality and acceptability, ask reports an unseen reading, a common menu action or an obstruction at that reading. The whole-table solver returns a failed reading and its obstruction or a reusable reader. A signal permits a correct menu rule that abstains on unseen signals iff it distinguishes two rows in every obstruction.",
       "modules": [
-        "Dao.Core.Kernel.Observation"
+        "Dao.Core.Kernel.Observation",
+        "Dao.Core.Kernel.FiniteResponse"
       ],
       "lean_anchors": [
         "Dao.Core.Kernel.Observation.Box",
@@ -411,7 +413,16 @@
         "Dao.Core.Kernel.Observation.closedIffRespects",
         "Dao.Core.Kernel.Observation.fiberSplitRefutesReadsOff",
         "Dao.Core.Kernel.Observation.Response.sharedIffCommon",
-        "Dao.Core.Kernel.Observation.Response.conflict"
+        "Dao.Core.Kernel.Observation.Response.conflict",
+        "Dao.Core.Kernel.FiniteResponse.Obstruction",
+        "Dao.Core.Kernel.FiniteResponse.ask",
+        "Dao.Core.Kernel.FiniteResponse.solve",
+        "Dao.Core.Kernel.FiniteResponse.SplitsAll",
+        "Dao.Core.Kernel.FiniteResponse.repairIff",
+        "Dao.Core.Kernel.FiniteResponse.onDemandIff",
+        "Dao.Core.Kernel.FiniteResponse.sharp",
+        "Dao.Core.Kernel.FiniteResponse.KeepsAChoice",
+        "Dao.Core.Kernel.FiniteResponse.sharedIff"
       ],
       "pillar": "P1",
       "wall": "W1",
@@ -741,7 +752,7 @@
       "rank": "Core",
       "family": "03_dissipation_viability",
       "title": "修补证据与告警不足",
-      "summary": "Local integer-line damage: passive blindness vs. active cut separation and protocol sufficiency criteria.",
+      "summary": "One cut and one tick distinguish two states with identical passive central readings. In the four damage cases, sound local failure alarms stay silent. Always writing at site 2 restores the line. To also avoid unnecessary writes, a policy exists iff the first reader asks whenever site 2 is dark and the reply distinguishes the two values at site 3. Asking is optional when site 2 is lit. This assumes decidable message equality and time to consult without changing the damage or the task.",
       "modules": [
         "Dao.Core.Communication.RepairEvidence"
       ],
@@ -749,6 +760,9 @@
         "Dao.Core.Communication.RepairEvidence.Damage",
         "Dao.Core.Communication.RepairEvidence.cutSeparates",
         "Dao.Core.Communication.RepairEvidence.recoveryIff",
+        "Dao.Core.Communication.RepairEvidence.alwaysWrite",
+        "Dao.Core.Communication.RepairEvidence.Selective",
+        "Dao.Core.Communication.RepairEvidence.askSecondIff",
         "Dao.Core.Communication.RepairEvidence.alarmsInsufficient"
       ],
       "pillar": "P2",
@@ -1913,7 +1927,7 @@
       "rank": "Alignment",
       "family": "02_observation_fiber",
       "title": "及时观照与条件纠偏",
-      "summary": "Zero-axiom timely-observation probes creating contingent correction iff conflicts exist.",
+      "summary": "A common action meets the original criterion without probing. A probe permits correction iff it is safe in every compatible state and a total rule picks an acceptable action for each outcome. Probe and action together must meet the deadline and budget in every matching state.",
       "modules": [
         "Dao.Alignment.Theory.TimelyObservation"
       ],
@@ -1921,7 +1935,9 @@
         "Dao.Alignment.Theory.TimelyObservation.ProbeSpec",
         "Dao.Alignment.Theory.TimelyObservation.PostProbeSpec",
         "Dao.Alignment.Theory.TimelyObservation.commonActionEliminatesProbeNeed",
-        "Dao.Alignment.Theory.TimelyObservation.timelyObservationCreatesCorrectionIff"
+        "Dao.Alignment.Theory.TimelyObservation.timelyObservationCreatesCorrectionIff",
+        "Dao.Alignment.Theory.TimelyObservation.timelyObservationPointwiseFiniteIff",
+        "Dao.Alignment.Theory.TimelyObservation.timelyObservationSplitsIff"
       ],
       "pillar": "P1",
       "wall": "W1",

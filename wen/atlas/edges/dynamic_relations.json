@@ -1004,6 +1004,13 @@
     },
     {
       "from": "D-CORE-014",
+      "to": "D-ALN-001",
+      "type": "lifts_to",
+      "evidence": "lean_import",
+      "note": "Dao.Alignment.Theory.TimelyObservation imports Dao.Core.Kernel.FiniteResponse. With an exact table, decidable tests and a menu retaining a common timely action wherever possible, timelyObservationSplitsIff applies sharedIff. A timely policy exists iff the probe is safe throughout, some total function from outcomes to actions exists and the probe splits every obstruction to a common timely action."
+    },
+    {
+      "from": "D-CORE-014",
       "to": "D-ALN-002",
       "type": "lifts_to",
       "evidence": "lean_import",
@@ -1078,6 +1085,13 @@
       "type": "lifts_to",
       "evidence": "lean_import",
       "note": "Dao.Alignment.Evidence.RealHarmSplitBridge imports Dao.Core.Kernel.Observation, lifting D-CORE-014 to D-ALN-037."
+    },
+    {
+      "from": "D-CORE-014",
+      "to": "D-CORE-031",
+      "type": "composes_with",
+      "evidence": "lean_import",
+      "note": "Dao.Core.Communication.RepairEvidence imports Dao.Core.Kernel.FiniteResponse. In askSecondIff the request depends only on the first reading. By onDemandIff the resulting record splits every obstruction iff the full pair does and every blocked first reading triggers a request."
     },
     {
       "from": "D-CORE-014",

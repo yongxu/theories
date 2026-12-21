@@ -184,73 +184,6 @@ theorem guardedScalarGuidesSafePolicy {S : Type u} {A : Type v} {Ctx : Type w}
   · intro s hReach
     exact ⟨hDomCert.kernel hInitK s hReach, (), sys.step s (π (sys.obs s)), rfl⟩
 
-private theorem localAllInCellMatchIff {S : Type u} {O : Type x} {A : Type v}
-    (obs : S → O) (eqO : O → O → Bool) (hEqO : ∀ a b, eqO a b = true ↔ a = b)
-    (safeb : S → A → Bool) (o : O) (a : A) :
-    ∀ (states : List S),
-      allInCellMatch obs eqO safeb states o a = true ↔
-        ∀ s, s ∈ states → obs s = o → safeb s a = true
-  | [] => ⟨fun _ _ hm _ => (nomatch hm), fun _ => rfl⟩
-  | sh :: st => by
-    dsimp only [allInCellMatch]
-    cases hE : eqO (obs sh) o with
-    | false =>
-      constructor
-      · intro h s hm ho
-        cases hm with
-        | head =>
-          have hTrue := (hEqO (obs sh) o).mpr ho
-          rw [hE] at hTrue
-          exact False.elim (Bool.noConfusion hTrue)
-        | tail _ htl =>
-          exact ((localAllInCellMatchIff obs eqO hEqO safeb o a st).mp h) s htl ho
-      · intro h
-        exact (localAllInCellMatchIff obs eqO hEqO safeb o a st).mpr
-          (fun s htl ho => h s (List.Mem.tail sh htl) ho)
-    | true =>
-      cases hB : safeb sh a with
-      | false =>
-        constructor
-        · intro h; exact False.elim (Bool.noConfusion h)
-        · intro h
-          have hTrue := h sh (List.Mem.head st) ((hEqO (obs sh) o).mp hE)
-          rw [hB] at hTrue
-          exact False.elim (Bool.noConfusion hTrue)
-      | true =>
-        constructor
-        · intro h s hm ho
-          cases hm with
-          | head => exact hB
-          | tail _ htl =>
-            exact ((localAllInCellMatchIff obs eqO hEqO safeb o a st).mp h) s htl ho
-        · intro h
-          exact (localAllInCellMatchIff obs eqO hEqO safeb o a st).mpr
-            (fun s htl ho => h s (List.Mem.tail sh htl) ho)
-
-private theorem localSelectFromMenuSound {S : Type u} {O : Type x} {A : Type v}
-    (obs : S → O) (eqO : O → O → Bool) (hEqO : ∀ a b, eqO a b = true ↔ a = b)
-    (safeb : S → A → Bool) (states : List S) (dflt : A) (o : O) :
-    ∀ (ms : List A),
-      (∃ x, x ∈ ms ∧ ∀ s, s ∈ states → obs s = o → safeb s x = true) →
-      ∀ s, s ∈ states → obs s = o →
-        safeb s (selectFromMenu obs eqO safeb states ms dflt o) = true
-  | [], ⟨_, hM, _⟩ => nomatch hM
-  | hd :: tl, hEx => by
-    dsimp only [selectFromMenu]
-    cases hMatch : allInCellMatch obs eqO safeb states o hd with
-    | true =>
-      exact (localAllInCellMatchIff obs eqO hEqO safeb o hd states).mp hMatch
-    | false =>
-      apply localSelectFromMenuSound obs eqO hEqO safeb states dflt o tl
-      rcases hEx with ⟨x, hxMem, hxAll⟩
-      cases hxMem with
-      | head =>
-        have hT := (localAllInCellMatchIff obs eqO hEqO safeb o hd states).mpr hxAll
-        rw [hMatch] at hT
-        exact False.elim (Bool.noConfusion hT)
-      | tail _ htl =>
-        exact ⟨x, htl, hxAll⟩
-
 /-- Constructive finite-menu instantiation of `guardedScalarGuidesSafePolicy` using
 `TimelyObservation.selectFromMenu` (zero classical choice!). -/
 theorem guardedScalarFiniteMenuPolicy {S : Type u} {A : Type v} {Ctx : Type w}
@@ -267,16 +200,9 @@ theorem guardedScalarFiniteMenuPolicy {S : Type u} {A : Type v} {Ctx : Type w}
   let π := selectFromMenu sys.obs eqO safeb states menu dflt
   refine ⟨π, ?_⟩
   apply ((guardedScalarGuidesSafePolicy sys gs).2.2 π ?_).1
-  intro o hOcc
-  obtain ⟨a, haCommon⟩ := (guardedScalarGuidesSafePolicy sys gs).1 o hOcc
-  obtain ⟨s₀, hs₀, ho₀⟩ := hOcc
-  have ha₀ : SafeStep sys s₀ a := haCommon s₀ hs₀ ho₀
-  have haMem : a ∈ menu := hMenu s₀ a hs₀ ha₀
-  have haAll : ∀ s, s ∈ states → sys.obs s = o → safeb s a = true :=
-    fun s hsMem hoS => (hSafeb s a).mpr (haCommon s ((hCover s).mpr hsMem) hoS)
-  have hPicked := localSelectFromMenuSound sys.obs eqO hEqO safeb states dflt o menu ⟨a, haMem, haAll⟩
-  intro s hs ho
-  exact (hSafeb s (π o)).mp (hPicked s ((hCover s).mp hs) ho)
+  intro o seen
+  exact selectFromMenuCommon hCover hMenu hEqO hSafeb dflt seen
+    ((guardedScalarGuidesSafePolicy sys gs).1 o seen)
 
 /-! ### True 4-Way Mutual Independence Countermodels -/
 
