@@ -244,6 +244,36 @@ name = "Dao.Alignment.Runtime.VerdictWasmModule.verifiedVerdictWasm_zero_imports
 max_axioms = []
 kind = "spine_api"
 
+[[declaration_contracts]]
+name = "Dao.Alignment.Theory.CostlyGenerativity.BudgetedOptions.jointBudgetFeasibleIff"
+max_axioms = []
+kind = "spine_api"
+
+[[declaration_contracts]]
+name = "Dao.Alignment.Theory.CostlyGenerativity.BudgetedOptions.envRestrictionBreaksKeepsAndTransfer"
+max_axioms = []
+kind = "spine_api"
+
+[[declaration_contracts]]
+name = "Dao.Alignment.Theory.CostlyGenerativity.ChannelDominance.zeroErrorDominanceEquiv"
+max_axioms = []
+kind = "spine_api"
+
+[[declaration_contracts]]
+name = "Dao.Alignment.Theory.CostlyGenerativity.ChannelDominance.regimesExhaustiveFin"
+max_axioms = []
+kind = "spine_api"
+
+[[declaration_contracts]]
+name = "Dao.Alignment.Theory.CostlyGenerativity.CostlyPluralism.universalSustainabilityIff"
+max_axioms = []
+kind = "spine_api"
+
+[[declaration_contracts]]
+name = "Dao.Alignment.Theory.CostlyGenerativity.CostlyPluralism.pluralismIsOughtBoundary"
+max_axioms = []
+kind = "spine_api"
+
 [[ranks]]
 rank = 0
 name = "Core"

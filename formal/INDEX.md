@@ -8,10 +8,10 @@
 
 ## Summary
 
-- Total `.lean` files under `formal/Dao/`: `238`
-- Axiom tiers: `160` strict `#[]`, `0` legacy `.injEq` exempt, `69` Mathlib 3-ax, `1` quarantined strict `#[]`
+- Total `.lean` files under `formal/Dao/`: `239`
+- Axiom tiers: `161` strict `#[]`, `0` legacy `.injEq` exempt, `69` Mathlib 3-ax, `1` quarantined strict `#[]`
 - External pins: `10` `pilot-v2 frozen`, `19` `bridge-pinned`
-- Declaration-level contracts (`[[declaration_contracts]]`): `37`
+- Declaration-level contracts (`[[declaration_contracts]]`): `43`
 
 ## Quarantined Evidence (Tier 3)
 
@@ -201,6 +201,7 @@
 | [`Dao.Alignment.Theory.CompatCore`](Dao/Alignment/Theory/CompatCore.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | spine | — |
 | [`Dao.Alignment.Theory.CompoundingLockIn`](Dao/Alignment/Theory/CompoundingLockIn.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | spine | — |
 | [`Dao.Alignment.Theory.ContextualChoice`](Dao/Alignment/Theory/ContextualChoice.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | spine | — |
+| [`Dao.Alignment.Theory.CostlyGenerativity`](Dao/Alignment/Theory/CostlyGenerativity.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | 6× `spine_api` | spine | — |
 | [`Dao.Alignment.Theory.DecentralizedCellWitnesses`](Dao/Alignment/Theory/DecentralizedCellWitnesses.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | spine | — |
 | [`Dao.Alignment.Theory.DecentralizedCompat`](Dao/Alignment/Theory/DecentralizedCompat.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | spine | — |
 | [`Dao.Alignment.Theory.Dialogue`](Dao/Alignment/Theory/Dialogue.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | spine | — |
@@ -303,3 +304,9 @@
 | [`Dao.Alignment.Governance.VoteHandoff.TwoSeats.handoffIff`](Dao/Alignment/Governance/VoteHandoff.lean) | `#[]` | `spine_api` |
 | [`Dao.Alignment.Governance.VoteHandoff.TwoSeats.continueVotesCorrect`](Dao/Alignment/Governance/VoteHandoff.lean) | `#[]` | `spine_api` |
 | [`Dao.Alignment.Runtime.VerdictWasmModule.verifiedVerdictWasm_zero_imports`](Dao/Alignment/Runtime/VerdictWasmModule.lean) | `#[]` | `spine_api` |
+| [`Dao.Alignment.Theory.CostlyGenerativity.BudgetedOptions.jointBudgetFeasibleIff`](Dao/Alignment/Theory/CostlyGenerativity.lean) | `#[]` | `spine_api` |
+| [`Dao.Alignment.Theory.CostlyGenerativity.BudgetedOptions.envRestrictionBreaksKeepsAndTransfer`](Dao/Alignment/Theory/CostlyGenerativity.lean) | `#[]` | `spine_api` |
+| [`Dao.Alignment.Theory.CostlyGenerativity.ChannelDominance.zeroErrorDominanceEquiv`](Dao/Alignment/Theory/CostlyGenerativity.lean) | `#[]` | `spine_api` |
+| [`Dao.Alignment.Theory.CostlyGenerativity.ChannelDominance.regimesExhaustiveFin`](Dao/Alignment/Theory/CostlyGenerativity.lean) | `#[]` | `spine_api` |
+| [`Dao.Alignment.Theory.CostlyGenerativity.CostlyPluralism.universalSustainabilityIff`](Dao/Alignment/Theory/CostlyGenerativity.lean) | `#[]` | `spine_api` |
+| [`Dao.Alignment.Theory.CostlyGenerativity.CostlyPluralism.pluralismIsOughtBoundary`](Dao/Alignment/Theory/CostlyGenerativity.lean) | `#[]` | `spine_api` |

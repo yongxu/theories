@@ -85,7 +85,13 @@ private def policy : PolicySpec := {
     { name := `Dao.Core.Kernel.FiniteResponse.diagnose, maxAxioms := #[] },
     { name := `Dao.Alignment.Governance.VoteHandoff.TwoSeats.handoffIff, maxAxioms := #[] },
     { name := `Dao.Alignment.Governance.VoteHandoff.TwoSeats.continueVotesCorrect, maxAxioms := #[] },
-    { name := `Dao.Alignment.Runtime.VerdictWasmModule.verifiedVerdictWasm_zero_imports, maxAxioms := #[] }
+    { name := `Dao.Alignment.Runtime.VerdictWasmModule.verifiedVerdictWasm_zero_imports, maxAxioms := #[] },
+    { name := `Dao.Alignment.Theory.CostlyGenerativity.BudgetedOptions.jointBudgetFeasibleIff, maxAxioms := #[] },
+    { name := `Dao.Alignment.Theory.CostlyGenerativity.BudgetedOptions.envRestrictionBreaksKeepsAndTransfer, maxAxioms := #[] },
+    { name := `Dao.Alignment.Theory.CostlyGenerativity.ChannelDominance.zeroErrorDominanceEquiv, maxAxioms := #[] },
+    { name := `Dao.Alignment.Theory.CostlyGenerativity.ChannelDominance.regimesExhaustiveFin, maxAxioms := #[] },
+    { name := `Dao.Alignment.Theory.CostlyGenerativity.CostlyPluralism.universalSustainabilityIff, maxAxioms := #[] },
+    { name := `Dao.Alignment.Theory.CostlyGenerativity.CostlyPluralism.pluralismIsOughtBoundary, maxAxioms := #[] }
   ]
 }
 
