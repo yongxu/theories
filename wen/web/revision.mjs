@@ -1,3 +1,4 @@
+import {verifiedRepair} from './claim_repair.mjs';
 import {recordOf, sampleClaim, reviseClaim as suggest} from './claim_draft.mjs';
 import {repairs} from './claim_logic.mjs';
 import {parseClaim} from './claim_parse.mjs';
@@ -107,12 +108,9 @@ function showHints({record, rule, report}) {
   $('suggestions').replaceChildren(el('p', text));
   const choices = [];
   for (const ids of options) {
-    try {
-      const sentence = suggest(record, rule.mode, ids.map(id => itemLabel(table.columns, id))).sentence;
-      reviseClaim(currentText(), sentence);
-      choices.push(sentence);
-      if (choices.length === 3) break;
-    } catch { /* Ambiguous column labels cannot be used in a new sentence. */ }
+    const draft = verifiedRepair(record, rule, ids);
+    if (draft) choices.push(draft.sentence);
+    if (choices.length === 3) break;
   }
   if (options.length && !choices.length) {
     $('suggestions').replaceChildren(el('p', '请先区分同名的条件，或检查条件名是否可写入句子。'));

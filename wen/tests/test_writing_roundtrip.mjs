@@ -1,0 +1,83 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import {fromQuestion, recordOf} from '../web/claim_draft.mjs';
+import {formatClaim} from '../web/claim_parse.mjs';
+import {parseClaimRecord, resolveClaim, serializeClaim} from '../web/claim_record.mjs';
+import {evaluate} from '../web/reading.mjs';
+import {compareClaims} from '../web/revision_claims.mjs';
+import {begin, change, handoff, receive} from '../web/revision_session.mjs';
+import {verifiedRepair} from '../web/claim_repair.mjs';
+import {prepareUse} from '../web/use_review.mjs';
+import {editRecord} from '../web/writing_changes.mjs';
+import {suggestReading} from '../web/writing_phrase.mjs';
+import {nextQuestion} from '../web/writing_question.mjs';
+import {story} from '../web/writing_story.mjs';
+
+test('能录下整场演出吗？补条件后新句成立，却不能让场务从一盏灯判明结果', () => {
+  const raw = '只要控台亮灯，就能录下演出。';
+  const guess = suggestReading(raw);
+  assert.deepEqual(guess, {mode: 'if', conditions: ['控台亮灯'], outcome: '能录下演出'});
+  const {bundle, draft} = fromQuestion(raw, formatClaim({...guess, outcome: '能录下整场演出'}));
+  for (const table of [bundle.before, bundle.current]) table.observer = '开场前的场务';
+  let record = recordOf(bundle, draft);
+  const edit = change => { record = editRecord(record, change); };
+  edit({type: 'column', label: '存储卡已插入'});
+  const [{id: lamp}, {id: card}] = record.bundle.current.columns;
+  const first = record.bundle.current.rows[0].id;
+  edit({type: 'visible', ids: [lamp]});
+  edit({type: 'case', id: first, label: '彩排', values: {[lamp]: true, [card]: true}, answer: true});
+  edit({type: 'case', label: '停电', values: {[lamp]: false, [card]: true}, answer: false});
+  edit({type: 'pin'});
+
+  const missing = {type: 'case', label: '卡被借走', values: {[lamp]: true, [card]: false}};
+  edit({...missing, answer: null});
+  const open = record.bundle.current.rows.at(-1);
+  const ask = nextQuestion(record.bundle.current, resolveClaim(record));
+  assert.deepEqual([ask.id, ask.column, ask.yes.kind, ask.no.kind], [open.id, null, 'holds', 'refuted']);
+  assert.equal(open.answer, null);
+  edit({...missing, id: open.id, answer: false});
+  const failed = serializeClaim(record);
+  const sentence = '只要「控台亮灯」且「存储卡已插入」，就「能录下整场演出」。';
+  edit({type: 'sentence', sentence});
+  const article = story(record);
+  for (const detail of [raw, sentence, '彩排', '卡被借走']) assert.ok(article.includes(detail), detail);
+
+  const {text, history} = receive(serializeClaim(record));
+  assert.deepEqual(history, []);
+  const reopened = parseClaimRecord(text);
+  const comparison = compareClaims(failed, text);
+  assert.equal(comparison.factsChanged, false);
+  assert.deepEqual(comparison.beforeOnCurrent.counterexamples, [open.id]);
+  assert.equal(comparison.after.report.kind, 'holds');
+  assert.deepEqual(comparison.after.report.support, [first]);
+  const {current, replay} = evaluate(reopened.bundle);
+  assert.deepEqual(current.witness, [first, open.id]);
+  assert.deepEqual(replay.map(r => r.status), ['correct', 'correct', 'wrong']);
+  const informed = editRecord(reopened, {type: 'visible', ids: [lamp, card]});
+  assert.equal(evaluate(informed.bundle).current.kind, 'rule');
+  assert.deepEqual(evaluate(informed.bundle).replay, replay);
+});
+
+test('交接当时成立，后来借书证过期。旧清单没有这一件，使用前仍能找到它', () => {
+  const raw = '只要书在馆，就能借到书。';
+  const {bundle, draft} = fromQuestion(raw, formatClaim(suggestReading(raw)));
+  let record = recordOf(bundle, draft);
+  const edit = change => { record = editRecord(record, change); };
+  edit({type: 'column', label: '无人预约'});
+  edit({type: 'case', id: 'r1', label: '如愿借到', values: {c1: true, c2: true}, answer: true});
+  edit({type: 'case', label: '被人预约', values: {c1: true, c2: false}, answer: false});
+  const fix = verifiedRepair(record, resolveClaim(record), ['c2']);
+  edit({type: 'sentence', sentence: fix.sentence});
+  const round = begin(serializeClaim(record), '接受', '先查预约', 1);
+  const issued = handoff([change(change(round, {type: 'endorse', actor: '甲'}), {type: 'execute'})]);
+
+  edit({type: 'pin'});
+  edit({type: 'case', label: '借书证已过期', values: {c1: true, c2: true}, answer: false});
+  const review = prepareUse(issued, serializeClaim(record));
+  assert.equal(review.original.report.kind, 'holds');
+  assert.equal(review.disposition, 'refuted');
+  assert.deepEqual(review.replay.report.counterexamples, ['r3']);
+  assert.deepEqual(review.omitted, ['r3']);
+  assert.deepEqual(receive(review.replayText).history, []);
+  assert.match(story(parseClaimRecord(review.replayText)), /借书证已过期/);
+});

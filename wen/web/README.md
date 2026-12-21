@@ -11,7 +11,11 @@
 
 ## 本地运行 · Local Quickstart
 
-**想先试两块门牌？** 在仓库根运行 `node --no-maglev wen/web/serve_local.mjs`，打开 `http://127.0.0.1:8787/reading.html`。只需静态文件。[动手补一行](../../docs/design/REASON-IN-USE.zh.md#try)，把两版记录带到下一位读者手里。
+在仓库根运行 `node --no-maglev wen/web/serve_local.mjs`。下面几页只需静态文件。
+
+**从自己的一句话起笔。** 打开[起笔](http://127.0.0.1:8787/write.html)或[接着写录音例子](http://127.0.0.1:8787/write.html?example=studio)。先核实下午那场有没有录下来，再看补上的条件能不能去掉，场务当时又能看见什么。[怎样把正文和材料交给下一人](../examples/in-use/README.md#writing)。
+
+**想先试两块门牌？** 打开 `http://127.0.0.1:8787/reading.html`。[动手补一行](../../docs/design/REASON-IN-USE.zh.md#try)，把两版记录带到下一位读者手里。
 
 **让下一人改你的改判。** 打开 [复核与交接](http://127.0.0.1:8787/revision.html)。先记初判，再看取件反例、一次真实引文移位或两席旧票。试试乙撤回后重送旧票，再让甲丙独立同意。见[操作、文件和复算范围](../../docs/design/CONCERN-AND-REVISION.zh.md#review)。
 
