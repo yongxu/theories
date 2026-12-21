@@ -177,6 +177,18 @@ const steps = [
       "wen/tests/test_replay_claim.mjs"],
   },
   {
+    name: "revision-handoff",
+    cmd: nodeBin,
+    args: ["--no-maglev", "--test", "wen/tests/test_revision_claims.mjs",
+      "wen/tests/test_revision_consent.mjs", "wen/tests/test_revision_contrasts.mjs",
+      "wen/tests/test_revision_session.mjs"],
+  },
+  {
+    name: "revision-vote",
+    cmd: nodeBin,
+    args: ["--no-maglev", "--test", "wen/tests/test_vote_replay.mjs"],
+  },
+  {
     name: "reading-bridge-contract",
     cmd: py,
     args: ["-B", "-O", "-m", "unittest", "discover", "-s", "wen/tests", "-p", "test_reading_bridge.py"],
