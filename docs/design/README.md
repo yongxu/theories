@@ -17,6 +17,7 @@
 | **关切与不确定性** | [不必知道永远，今天能辨到哪一步？](UNCERTAINTY-AND-CONCERN.zh.md) | [允许失误的航表](UNCERTAINTY-AND-CONCERN.zh.md#scope) · [预先付费](UNCERTAINTY-AND-CONCERN.zh.md#private) · [关切从何而来](UNCERTAINTY-AND-CONCERN.zh.md#origin) · [当你能自己判断](UNCERTAINTY-AND-CONCERN.zh.md#different) · [待写论文，预测与纠正](UNCERTAINTY-AND-CONCERN.zh.md#paper) |
 | **关切与传授** | [我教会你以后，你还教得了别人吗？](LEARNING-TO-TEACH.zh.md) | [反过来教前人](LEARNING-TO-TEACH.zh.md#return) · [一问能传多远](LEARNING-TO-TEACH.zh.md#one) · [旧定义上的十项 Lean 核查](LEARNING-TO-TEACH.zh.md#check) |
 | **学习中的自我** | [我在学习，那个「我」又怎样改变？](SELF-IN-LEARNING.zh.md) | [Ren 的提醒](SELF-IN-LEARNING.zh.md#ren) · [今天同答，明天怎样学](SELF-IN-LEARNING.zh.md#today) · [关切与自我的变化](SELF-IN-LEARNING.zh.md#self) · [十项 Lean 核查](SELF-IN-LEARNING.zh.md#check) |
+| **求真的边界** | [在什么意义上，越过认知边界就无法求真？](INQUIRY-BOUNDARY.zh.md) | 从[暂缓时的那一句](INQUIRY-BOUNDARY.zh.md#packet)到[逐问的成败判据](INQUIRY-BOUNDARY.zh.md#finite)和[反复改判的充要条件](INQUIRY-BOUNDARY.zh.md#limit)。含 Lean 证明与敞镜重放 |
 | **改判的机会** | [还来得及改，为什么已经查不清了？](REVISION-WINDOW.zh.md) | 从[行动抹去辨认机会](REVISION-WINDOW.zh.md#loss)，到[最后还能等多久](REVISION-WINDOW.zh.md#deadline)和[纠错怎样交给下一人](REVISION-WINDOW.zh.md#again)。含 Lean 证明、失效反例与程序重放 |
 | **尺度与时间** | [谁是「我们」，共同的未来有多长？](SHARED-HORIZONS.zh.md) | 从关系中的我到共同改向。分开预见、兑现与后来者的纠错能力。 |
 | **处境中的共同体** | [当我们说「受到了损害」，这个「我们」是谁？](SITUATED-SELF.zh.md) | 追到[改道的那一夜](SITUATED-SELF.zh.md#ports)，从[各自需要知道什么](SITUATED-SELF.zh.md#messages)问到[何时共同决定，何时可以交还权力](SITUATED-SELF.zh.md#govern) |
