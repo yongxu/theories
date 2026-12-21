@@ -117,3 +117,6 @@ footer a {display: inline-block; margin-left: 8px}
 @media(max-width: 600px) {
   #reflection-fields {grid-template-columns: 1fr}
 }
+@media(max-width: 480px) {
+  nav[aria-label="选择例子"] button {white-space: nowrap; font-size: 12px}
+}

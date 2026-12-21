@@ -47,3 +47,7 @@ td details summary {color: var(--leaf)}
   nav {flex-wrap: wrap}
   nav button {flex: 1 0 auto; padding: 6px}
 }
+@media(max-width: 650px) {
+  nav[aria-label="材料来源"] {flex-wrap: wrap}
+  nav[aria-label="材料来源"] button {flex: 1 0 auto}
+}

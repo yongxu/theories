@@ -10,6 +10,8 @@ const tabs = document.querySelectorAll('[data-case]');
 const sourceInfo = {
   citations: ['源码快照 · 44091d2067 → b208cd78fa',
     '两处引用来自本仓库的固定版本。wellStratified 迁到了 Carrier.lean 第 55 行，原第 129 行不可再引。另一条仍在原位。实时检查须另读本地源码。'],
+  brake: ['原问审计 · Q10 表决撤销',
+    '四行从 Lean 的制动规则算出。固定门槛与倒计时均为一，从安全初态放宽到任意钥匙状态。这里没有说这些状态在启用后都能到达。'],
   pickup: ['取件演示 · 增加两种情形',
     '旧清单只列了到站可取的一行。试试上方的筛选框。新材料的作者把“只要”改成了“只有”，两句话要分别核对。'],
   deleted: ['删行演示 · 两轮交接',
@@ -178,6 +180,8 @@ function show(id, r) {
   $('nextStep').textContent = r.pastGaps.length ? '只导出两版材料会丢失缺行记录。请保留原清单，取回前稿核对。'
     : r.replay ? '待核稿只含原话与两版材料。在“复核与交接”中打开后，可自行修订并重新表态。'
     : '请先在“复核与交接”中重新确认问题和用词。';
+  $('readBrake').hidden = id !== 'brake';
+  $('readAudit').hidden = id !== 'citations';
   $('reproduce').hidden = id === 'mine';
   $('provenance').textContent = sourceInfo[id]?.[1] ?? '';
   showResult(r);
