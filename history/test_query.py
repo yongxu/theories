@@ -335,7 +335,13 @@ class HistoryQueryRegressionTests(unittest.TestCase):
         decls = fq["lean_declarations"]
         self.assertEqual(len(decls), 1)
         self.assertEqual(decls[0]["path"], "formal/Dao/Core/Kernel/FiniteLog.lean")
-        self.assertEqual(decls[0]["line"], 95)
+        # Follow the declaration when imports move. Check the actual source
+        # independently of the query's comment stripper and namespace parser.
+        source = (REPO_ROOT / decls[0]["path"]).read_text(encoding="utf-8").splitlines()
+        line = decls[0]["line"]
+        self.assertGreaterEqual(line, 1)
+        self.assertLessEqual(line, len(source))
+        self.assertRegex(source[line - 1], r"^\s*theorem\s+splitPassesBad\b")
         self.assertEqual(decls[0]["kind"], "theorem")
         self.assertEqual(decls[0]["name"], "splitPassesBad")
         self.assertEqual(decls[0]["full_name"], "Dao.Core.Kernel.FiniteLog.splitPassesBad")
