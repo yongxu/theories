@@ -21,6 +21,7 @@ import Dao.Core.Structure.MacroUnit
 import Dao.Core.Structure.OrderAndCycles
 import Dao.Core.Structure.SelfReferenceBoundary
 import Dao.Core.Structure.SurgicalIntervention
+import Dao.Core.Structure.TransformDynamicsBridge
 import Dao.Core.Structure.ZiOperator
 import Dao.Core.Communication.AdaptiveSerialSync
 import Dao.Core.Communication.Segments

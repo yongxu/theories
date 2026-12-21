@@ -1421,3 +1421,39 @@ fn regression_sem_equality_combinators_group_cancellation_and_poly_subst() {
 "#;
     assert_eq!(compile_document(bad_dep_congr).unwrap_err().code, "E-GEN-EQSUGAR");
 }
+
+#[test]
+fn regression_meta_corpus_gwen_files_pure_li_and_dual_edition() {
+    let cases = [
+        (
+            "group_dynamics_bridge.gwen",
+            include_str!("../../../examples/general/group_dynamics_bridge.gwen"),
+        ),
+        (
+            "transform_information_laws.gwen",
+            include_str!("../../../examples/general/transform_information_laws.gwen"),
+        ),
+        (
+            "stratified_meta_level1.gwen",
+            include_str!("../../../examples/general/stratified_meta_level1.gwen"),
+        ),
+    ];
+
+    for (name, src) in cases {
+        let mut sess = GeneralSession::with_bootstrap().unwrap();
+        let bundle = sess
+            .compile(src)
+            .unwrap_or_else(|e| panic!("{name} failed to compile: {e:?}"));
+        assert_eq!(bundle.chapters.len(), 1, "{name} should produce 1 chapter");
+        let ch = &bundle.chapters[0];
+        assert!(
+            ch.dual_edition_verified,
+            "{name} must pass dual-edition ZH/EN bit-identity"
+        );
+        assert_eq!(
+            ch.wall_bits, 0,
+            "{name} must be pure Li wall (wall_bits == 0), got {}",
+            ch.wall_bits
+        );
+    }
+}
