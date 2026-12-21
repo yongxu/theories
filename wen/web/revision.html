@@ -55,7 +55,7 @@
             <input id="replacement" type="file" accept=".json,application/json" hidden>
             <button id="revise" class="solid">保存新稿</button>
           </div>
-          <p>可改「只要」「只有」「当且仅当」。要换表或换问题，请导入一份单句文件。新稿需要重新同意。</p>
+          <p>可改「只要」「只有」「当且仅当」。换表请导入单句文件。读取失败会保留原稿和现有票。需要继续等时，可在「交给下一人」中暂缓生成。</p>
           <details id="reflection">
             <summary>留给下一人 <span id="reflection-state" role="status"></span></summary>
             <p>这是你对本稿的自述，不影响复核结果和表态。每项最多 500 字，还说不准的可写「未定」。</p>
@@ -92,11 +92,11 @@
           <button class="full own" type="submit" id="inspect">记下初判，先自己查</button>
           <button class="solid full" type="submit" id="commit">记下初判，直接看结果</button>
           <div id="capacity" hidden>
-            <p class="warning">加上本轮会超过 1 MiB。也可只用末稿和表中材料重新开始。新记录不含前轮，原文件不变，记下初判后可另存前轮记录。</p>
+            <p class="warning">加上本轮会超过 1 MiB。也可从末稿重新开始，未解除的暂缓仍保留。新记录不含前轮，原文件不变，记下初判后可另存前轮记录。</p>
             <button class="full own" type="submit" id="fresh-inspect">只用末稿，先自己查</button>
             <button class="full" type="submit" id="fresh">只用末稿，直接看结果</button>
           </div>
-          <p>自己查时暂不显示程序判断和前人自述。导出会保留展开的行与填写的内容。换人后旧表态仅供回看。</p>
+          <p>自己查时暂不显示程序判断和前人自述。导出会保留展开的行与填写的内容。换人后重新投票，未解除的暂缓会保留。</p>
         </form>
         <form class="paper pad" id="inquiry" autocomplete="off" hidden>
           <span class="label">先自己查</span>
@@ -114,13 +114,19 @@
         </form>
         <section class="paper pad" id="approval" hidden>
           <span class="label">交给下一人</span>
-          <h2 id="status"></h2>
+          <h2 id="status" aria-live="polite"></h2>
           <p id="reason"></p>
           <div id="seats"></div>
-          <p>各席只对本稿原句表态，同意这句话不代表赞同自述中的行动。下载的清单是完整交接包，包含历轮自述和表态。</p>
+          <p id="seat-rule"></p>
+          <details id="pause-panel">
+            <summary>试一条更强的规则 · 一席可暂缓生成</summary>
+            <p>暂缓保留票数，让所有席位都等。读取失败、换稿或换人后仍然有效。每席只能解除自己的暂缓。若一席不再回来，整份清单可能一直等下去。</p>
+            <div id="pauses"></div>
+            <p id="pause-note" role="status"></p>
+          </details>
           <button class="solid full" id="execute">生成并下载复核清单</button>
           <button id="next" class="full">换一人独立复核</button>
-          <p>你可以扮演三席。仅在本页本轮生成清单前能撤回。导出是独立副本，打开后重新表态。</p>
+          <p>一人可扮演三席，页面不核验身份。清单含历轮自述和表态。暂缓随完整记录交接，管不到已导出的其他副本。</p>
         </section>
         <section class="paper pad" id="past" hidden>
           <div class="line"><h3>改判经过</h3><span id="count"></span></div>

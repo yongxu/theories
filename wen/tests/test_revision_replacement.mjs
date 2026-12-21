@@ -221,6 +221,7 @@ test('末稿本身能存、复制到下一轮却超限时，保留原轮并能�
   await open(input);
   $('action').value = '先问清楚';
   await $('start').onsubmit({preventDefault() {}});
+  await request($, '丙暂缓');
   await $('next').onclick();
   assert.match($('error').textContent, /本轮已保留/);
   assert.equal($('single').hidden, false);
@@ -236,7 +237,9 @@ test('末稿本身能存、复制到下一轮却超限时，保留原轮并能�
   assert.equal($('prior').hidden, false);
   await $('prior').onclick();
   assert.equal(await downloads.at(-1).text(), archive);
-  assert.equal((await saved()).first.action, '另开一轮');
+  const fresh = await saved();
+  assert.equal(fresh.first.action, '另开一轮');
+  assert.deepEqual(review(fresh).consent.paused, ['丙']);
   // Now that the latest draft fits twice, leaving could silently drop the
   // earlier separate record. Cancelling the switch must keep it retrievable.
   $('replacement').files = [new File([replacement], 'small.json')];
@@ -303,4 +306,118 @@ test('同问换表后不再套用旧票不可撤回的示例说明，换人也�
   assert.equal($('note').textContent, '');
   await begin();
   assert.equal($('note').textContent, '');
+});
+
+async function request($, label) {
+  const button = $('pauses').children.find(b => b.textContent === label);
+  assert.ok(button && !button.disabled, label);
+  await button.onclick();
+  assert.equal($('error').hidden, true, $('error').textContent);
+}
+
+// SECOND-READER, same failed replacement and same two live votes. Look at
+// what was actually downloaded, not just whether the button was enabled.
+for (const wait of [false, true]) {
+  test(wait ? '读失败，乙明确暂缓，甲乙足票也不能生成' : '读失败，只试读，仍可生成甲乙的原稿', async t => {
+    const {$, select, downloads} = await desk(t);
+    const pending = select();
+    if (wait) await request($, '乙暂缓');
+    await pending.fail();
+    assert.equal($('execute').disabled, wait);
+    await $('execute').onclick();
+    if (wait) {
+      assert.match($('error').textContent, /暂缓/);
+      assert.equal(downloads.length, 0);
+      await request($, '乙解除');
+      assert.equal(downloads.length, 0);
+      await $('execute').onclick();
+    }
+    assert.equal(downloads.length, 1);
+    const {list, rounds} = JSON.parse(await downloads[0].text());
+    assert.equal(list.version, 2);
+    assert.deepEqual(list.actors, ['甲', '乙']);
+    assert.match($('seat-rule').textContent, /不能追改/);
+    assert.equal($('pause-panel').hidden, true);
+    assert.deepEqual(rounds[0].events.slice(4).map(e => e.type), wait ? ['pause', 'resume', 'execute'] : ['execute']);
+  });
+}
+
+test('撤回后甲丙足票，乙另有暂缓。原封不动重交第 2 稿不能代替乙解除', async t => {
+  const {$, vote, select, downloads, saved} = await desk(t);
+  await $('single').onclick();
+  const same = await downloads.pop().text();
+  await vote('乙撤回');
+  await vote('丙同意');
+  assert.equal($('execute').disabled, false);
+  await request($, '乙暂缓');
+  await select(same).finish();
+  assert.equal($('error').hidden, true);
+  const {consent} = review(await saved());
+  assert.equal(consent.version, 3);
+  assert.deepEqual(consent.active, []);
+  assert.deepEqual(consent.paused, ['乙']);
+  await vote('甲同意');
+  await vote('丙同意');
+  assert.equal($('execute').disabled, true);
+  await request($, '乙解除');
+  await $('execute').onclick();
+  const {list} = JSON.parse(await downloads.at(-1).text());
+  assert.deepEqual([list.version, list.actors], [3, ['甲', '丙']]);
+});
+
+test('有未保存的文字时仍能暂缓、撤票。换人自查完才显示暂缓，不继承票', async t => {
+  const {$, vote, downloads, saved} = await desk(t);
+  $('revision').value = '待核';
+  $('revision').oninput();
+  await request($, '乙暂缓');
+  await vote('乙撤回');
+  assert.equal($('revision').value, '待核');
+  await $('undo').onclick();
+  await $('next').onclick();
+  $('action').value = '重新确认';
+  await $('start').onsubmit({preventDefault() {}, submitter: $('inspect')});
+  assert.ok($('past').hidden && $('approval').hidden);
+  assert.deepEqual($('pauses').children, []);
+  assert.equal($('pause-panel').open, false);
+  assert.equal($('execute').textContent, '生成并下载复核清单');
+  assert.equal($('result').className, '');
+  window.confirm = () => true;
+  await $('skip').onclick();
+  assert.match($('status').textContent, /乙已暂缓/);
+  const {consent} = review(await saved());
+  assert.deepEqual(consent.active, []);
+  assert.deepEqual(consent.paused, ['乙']);
+  await vote('甲同意');
+  await vote('丙同意');
+  await request($, '甲暂缓');
+  await request($, '甲解除');
+  assert.equal($('execute').disabled, true);
+  await request($, '乙解除');
+  await $('execute').onclick();
+  const record = receive(await downloads.at(-1).text());
+  assert.deepEqual(record.paused, []);
+  assert.deepEqual(review(record.history[1]).list.actors, ['甲', '丙']);
+});
+
+test('只差一条乙暂缓。收到旧副本的人仍能靠甲丙生成，收到新副本的人须等', async t => {
+  const {$, vote, saved, downloads} = await desk(t);
+  const earlier = await saved();
+  const oldFile = await downloads.pop().text();
+  await request($, '乙暂缓');
+  const later = await saved();
+  const newFile = await downloads.pop().text();
+  assert.deepEqual(later, {...earlier, events: [...earlier.events, {type: 'pause', actor: '乙', version: 2}]});
+  window.confirm = () => true;
+  for (const [text, wait] of [[oldFile, false], [newFile, true]]) {
+    $('file').files = [new File([text], 'review.json')];
+    await $('file').onchange();
+    $('action').value = '重新核对';
+    await $('start').onsubmit({preventDefault() {}});
+    await vote('甲同意');
+    await vote('丙同意');
+    assert.equal($('execute').disabled, wait);
+    await $('execute').onclick();
+    if (wait) assert.equal(downloads.length, 0);
+    else assert.deepEqual(JSON.parse(await downloads.pop().text()).list.actors, ['甲', '丙']);
+  }
 });

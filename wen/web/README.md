@@ -19,7 +19,7 @@
 
 **想先试两块门牌？** 打开 `http://127.0.0.1:8787/reading.html`。[动手补一行](../../docs/design/REASON-IN-USE.zh.md#try)，把两版记录带到下一位读者手里。
 
-**让下一人改你的改判。** 打开 [复核与交接](http://127.0.0.1:8787/revision.html)。先记初判。选「先自己查」，逐行展开材料，写下判断再看反例。或直接看取件、一次真实引文移位或两席旧票的结果。试试乙撤回后重送旧票，再让甲丙独立同意。见[操作、文件和复算范围](../../docs/design/CONCERN-AND-REVISION.zh.md#review)。
+**让下一人改你的改判。** 打开 [复核与交接](http://127.0.0.1:8787/revision.html)。先记初判。选「先自己查」，逐行展开材料，写下判断再看反例。或直接看取件、一次真实引文移位或两席旧票的结果。试试乙撤回后重送旧票，再让甲丙独立同意。[乙只想去名，还是希望甲丙也等一等？](../../docs/design/CONCERN-AND-REVISION.zh.md#pause) 暂缓前后各导出一份记录，换人打开比较。见[操作、文件和复算范围](../../docs/design/CONCERN-AND-REVISION.zh.md#review)。
 
 **用之前再查一次。** 在[使用前复核](http://127.0.0.1:8787/use.html)看两处真实引文，试着只停下移位的一处。再看[删去的反例](http://127.0.0.1:8787/use.html?example=deleted)，取回五行原稿。也可以选本机清单和新材料，见[复算方法和适用范围](../../docs/design/CONCERN-AND-REVISION.zh.md#at-use)。
 

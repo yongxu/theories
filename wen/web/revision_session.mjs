@@ -1,5 +1,5 @@
 // A round is one reader's local exercise. Imported rounds stay as history.
-// No votes, hints or answers are carried into the next reader's decision.
+// Open pauses carry over. Votes, hints and answers do not.
 import {inspectClaim} from './revision_claims.mjs';
 import {replayConsent} from './revision_consent.mjs';
 import {parseJson, serializeJson} from './reading.mjs';
@@ -50,15 +50,17 @@ function version(text) {
   return {claim: parseJson(text), hinted: false};
 }
 
-export function begin(text, decision, action, quorum) {
-  const round = {first: {decision, action}, versions: [version(text)],
-    events: [{type: 'propose', version: 1, quorum}]};
+export function begin(text, decision, action, quorum, paused = []) {
+  if (!Array.isArray(paused)) throw new TypeError('请核对暂缓席位。');
+  const proposal = {type: 'propose', version: 1, quorum};
+  if (paused.length) proposal.paused = [...paused];
+  const round = {first: {decision, action}, versions: [version(text)], events: [proposal]};
   review(round);
   return round;
 }
 
-export function beginInquiry(text, decision, action, quorum, inquiry) {
-  const round = begin(text, decision, action, quorum);
+export function beginInquiry(text, decision, action, quorum, inquiry, paused = []) {
+  const round = begin(text, decision, action, quorum, paused);
   checkInquiry(inquiry, round.versions[0].claim.bundle.current);
   const {opened, response} = inquiry;
   round.first.inquiry = {opened: [...opened], response: response === null ? null : {...response}};
@@ -125,6 +127,9 @@ export function change(round, command) {
   } else if (type === 'execute') events.push({type, version: v});
   else if (type === 'endorse' || type === 'withdraw') {
     events.push(ballot(consent, type, actor));
+  } else if (type === 'pause' || type === 'resume') {
+    fields(command, ['type', 'actor']);
+    events.push({type, actor, version: v});
   } else throw new TypeError('没有这项操作。');
   const next = {...round, versions, events};
   review(next);
@@ -133,12 +138,20 @@ export function change(round, command) {
 
 // This file remains editable. Consistency checks do not authenticate a reader.
 // Recompute the list independently, including on import of an executed round.
-export function handoff(rounds, {reserveWithdrawals = false} = {}) {
+function encodeArchive(rounds, reserveWithdrawals = false) {
   if (!Array.isArray(rounds) || !rounds.length) throw new TypeError('交接记录为空。');
   let previous, list, consent;
-  let hasInquiry = false, hasReflection = false;
+  let hasPause = false, hasInquiry = false, hasReflection = false;
   for (const round of rounds) {
     const result = review(round);
+    // A new file can start from the last draft of a full archive. Within
+    // one file, every inherited pause must match the previous round exactly.
+    const inherited = round.events[0].paused ?? [];
+    if (consent && (inherited.length !== consent.paused.length
+      || inherited.some((actor, i) => actor !== consent.paused[i]))) {
+      throw new Error('接手的暂缓席位与上一轮末记录不符。');
+    }
+    hasPause ||= inherited.length > 0 || round.events.some(e => e.type === 'pause' || e.type === 'resume');
     hasInquiry ||= Object.hasOwn(round.first, 'inquiry');
     hasReflection ||= round.versions.some(v => Object.hasOwn(v, 'reflection'));
     const first = serializeJson(round.versions[0].claim);
@@ -147,33 +160,41 @@ export function handoff(rounds, {reserveWithdrawals = false} = {}) {
     list = result.list;
     consent = result.consent;
   }
-  const schema = hasInquiry ? 'wen-review-v3' : hasReflection ? 'wen-review-v2' : 'wen-review-v1';
-  // Check capacity before accepting an edit. The only live seats are in the
-  // last unfinished round. These possible withdrawals never enter the file.
-  if (reserveWithdrawals && !list && consent.active.length) {
+  const schema = hasPause ? 'wen-review-v4'
+    : hasInquiry ? 'wen-review-v3' : hasReflection ? 'wen-review-v2' : 'wen-review-v1';
+  // Withdrawals and releases do not change each other's size or sequence.
+  // Reserve space for both, in any order, without writing either to the file.
+  const {active, paused, version} = consent;
+  if (reserveWithdrawals && !list && (active.length || paused.length)) {
     const last = rounds.at(-1);
-    const events = last.events.concat(consent.active.map(actor => ballot(consent, 'withdraw', actor)));
+    const events = last.events.concat(
+      active.map(actor => ballot(consent, 'withdraw', actor)),
+      paused.map(actor => ({type: 'resume', actor, version})));
     serializeJson({schema, list, rounds: [...rounds.slice(0, -1), {...last, events}]});
   }
-  return serializeJson({schema, list, rounds});
+  return {schema, list, paused, text: serializeJson({schema, list, rounds})};
+}
+
+export function handoff(rounds, {reserveWithdrawals = false} = {}) {
+  return encodeArchive(rounds, reserveWithdrawals).text;
 }
 
 export function receive(text) {
   const data = parseJson(text);
   if (data?.schema === 'wen-claim-v1') {
     inspectClaim(text);
-    return {text: serializeJson(data), history: []};
+    return {text: serializeJson(data), history: [], paused: []};
   }
   fields(data, ['schema', 'list', 'rounds']);
-  if (!['wen-review-v1', 'wen-review-v2', 'wen-review-v3'].includes(data.schema)) {
+  if (!['wen-review-v1', 'wen-review-v2', 'wen-review-v3', 'wen-review-v4'].includes(data.schema)) {
     throw new TypeError('请打开单句文件或交接记录。');
   }
-  const {schema, list: expected} = parseJson(handoff(data.rounds));
-  if (schema !== data.schema) throw new TypeError('交接文件版本与自查或自述记录不符。');
+  const {schema, list: expected, paused} = encodeArchive(data.rounds);
+  if (schema !== data.schema) throw new TypeError('交接文件版本与暂缓、自查或自述记录不符。');
   if (expected && data.list) fields(data.list, Object.keys(expected));
   if (expected === null ? data.list !== null : !data.list
     || Object.keys(expected).some(k => JSON.stringify(data.list[k]) !== JSON.stringify(expected[k]))) {
     throw new Error('复核清单与重算结果不符。');
   }
-  return {text: serializeJson(data.rounds.at(-1).versions.at(-1).claim), history: data.rounds};
+  return {text: serializeJson(data.rounds.at(-1).versions.at(-1).claim), history: data.rounds, paused};
 }
