@@ -158,3 +158,7 @@ dialog .tools { justify-content: flex-end; margin-top: 1.3rem }
   .ask-turn .tools { flex: 1 }
   .ask-turn .tools button { flex: 1; margin: 0 }
 }
+
+.reuse { margin-top:1rem; font-size:.94rem }
+.name-method .tools { margin-top:.8rem }
+.name-method input { background:#fffefa; border:1px solid var(--edge); border-radius:.32rem; padding:.48rem .68rem; font:inherit; max-width:100% }

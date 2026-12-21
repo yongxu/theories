@@ -12,7 +12,7 @@ const reasons = {
 
 // Only the simulated path changes. A real edit rebuilds it from the table.
 // Parameters and answers here never become observations or travel in a claim.
-export function inquiryPanel(host, record, excluded, {el, button, focus, download}) {
+export function inquiryPanel(host, record, excluded, {el, button, focus, download, nameMethod}) {
   const {before, current: table} = record.bundle;
   const column = id => '「' + itemLabel(table.columns, id) + '」';
   const label = id => '「' + itemLabel(table.rows, id) + '」';
@@ -32,7 +32,7 @@ export function inquiryPanel(host, record, excluded, {el, button, focus, downloa
     box.onchange = () => {
       if (box.checked) excluded.delete(id);
       else excluded.add(id);
-      inquiryPanel(host, record, excluded, {el, button, focus, download});
+      inquiryPanel(host, record, excluded, {el, button, focus, download, nameMethod});
       host.querySelector('input[value="' + id + '"]').focus({preventScroll: true});
     };
     choices.append(el('label', 'builder-pick', box, itemLabel(table.columns, id)));
@@ -89,6 +89,7 @@ export function inquiryPanel(host, record, excluded, {el, button, focus, downloa
     host.append(walk);
     walkTree(walk, plan, {el, button, column, visit});
     walk.append(button('下载推荐问法（不含试改）', () => download(inquiryNote(record, plan) + '\n', 'text/plain;charset=utf-8', '追问.txt'), 'link'));
+    nameMethod(walk, permitted);
   }
   if (JSON.stringify(before) !== JSON.stringify(table)) {
     const previous = planInquiry(before);

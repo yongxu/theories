@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>一名两用 · 文</title>
+  <link rel="stylesheet" href="./writing.css">
+  <link rel="stylesheet" href="./method.css">
+  <script type="module" src="./method_page.mjs"></script>
+</head>
+<body>
+  <header>
+    <nav class="wrap bar">
+      <a class="brand" href="./write.html"><span>文</span>起笔</a>
+      <div class="tools">
+        <button id="reset">取书与试播</button>
+        <button id="import-source">打开问法</button><input id="source-file" type="file" accept=".json,application/json" hidden>
+        <button id="import-target">打开新单句</button><input id="target-file" type="file" accept=".json,application/json" hidden>
+      </div>
+    </nav>
+  </header>
+  <main class="wrap">
+    <noscript>请允许这个本地页面运行 JavaScript。</noscript>
+    <div class="eyebrow">一名两用</div>
+    <h1>换一件事，还能这样问吗？</h1>
+    <p id="intro"></p>
+    <p id="notice" role="status"></p>
+    <div class="pair">
+      <section class="source">
+        <div id="old-label" class="caption"></div>
+        <h2 id="title"></h2>
+        <p id="from"></p>
+        <details id="origin">
+          <summary>展开这个名字</summary>
+          <pre id="expansion"></pre>
+          <div class="tools">
+            <button id="download-method">下载问法</button>
+            <button id="source-claim">取回原单句</button>
+          </div>
+          <small>问法文件带有原单句和两版材料。重新打开会核对每个分支，不能据此确认材料来源。</small>
+        </details>
+      </section>
+      <section class="target">
+        <div id="new-label" class="caption"></div>
+        <h2 id="meaning"></h2>
+        <p id="to"></p>
+        <details id="evidence">
+          <summary id="target-summary">展开新材料</summary>
+          <div id="facts" class="scroll" tabindex="0" aria-label="目标表读数和实际结果"></div>
+          <button id="target-claim">下载新单句</button>
+        </details>
+      </section>
+    </div>
+    <section class="map">
+      <div class="bar"><h2>哪一项接哪一项？</h2><label class="builder-pick"><input type="checkbox" id="two">再试一种接法</label></div>
+      <p id="guidance"></p>
+      <button id="restore" class="link" hidden>填回上一次的对应，重新核对含义</button>
+      <div id="bindings"></div>
+      <details id="permissions">
+        <summary>哪些消息可以问？</summary>
+        <p id="known"></p>
+        <div id="permitted" class="tools"></div>
+        <small>勾选只用来试算。假定消息独立可得且准确，提问不改变处境。能否及时取得、谁有权问，需要另核。</small>
+      </details>
+      <div class="bar run">
+        <button id="check" class="primary">按上面的对应逐件核对</button>
+        <button id="search" class="link">不用列名，试遍可能的接法</button>
+      </div>
+      <div id="matches" role="status"></div>
+      <p id="error" role="alert"></p>
+    </section>
+    <section id="out" hidden>
+      <div id="tally" class="bar"></div>
+      <div id="difference"></div>
+      <div class="bar" id="advance"><button id="more" class="primary"></button><button id="again" class="link">回到最初四次</button></div>
+      <details id="trace"><summary>逐件看它问过什么，在哪里答错或停下</summary><div id="paths"></div></details>
+      <div id="substitution"></div>
+      <div class="tools"><button id="text" class="link">下载这次核对的正文</button></div>
+    </section>
+    <section id="next" hidden>
+      <h2>若只用新表，能问到哪一步？</h2>
+      <div id="renew"></div>
+    </section>
+    <footer>各次试播都是构造的例子。真实材料只在本机处理。本页不保存文件，离开前请下载需要的内容。
+      <a href="./write.html" target="_blank" rel="noopener">从自己的话起笔 ↗</a></footer>
+  </main>
+</body>
+</html>
