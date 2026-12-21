@@ -69,6 +69,7 @@
 | [**《文》怎样从已有的理生出新字？**](design/WEN-GENERATION.zh.md) | 中文 | 同一对次数如何因接法而成加、乘、幂。拿掉所有自定名，重放[原生证明](../wen/examples/iteration.wenz)。再问什么样的名本身能作算子 |
 | [**让《文》自己选一问**](design/WEN-INDUCTION.zh.md) | 中文 | [藏一条约定试试](../wen/examples/induction/README.zh.md)。从匿名答复学出哪些位置共用，拿排练的字去写转接线。第八问怎样推翻七问后的唯一解释？ |
 | [**从少数字生出整门《文》**](design/WEN-FROM-FEW.zh.md) | 中文 | 怎样从「取」推得「同」？[藏一堆票试六问](design/WEN-FROM-FEW.zh.md#try)，再看合字如何带着条件回到下一次推演 |
+| [**《文》的数学本性**](design/WEN-MATHEMATICAL-NATURE.zh.md) | 中文 | 写下、证明、运行与接着用时，哪些区别必须保留？原问与三个检验，论文暂缓 |
 | [**`LOOP.md`**](LOOP.md) | EN | **对齐诚实核对账本（11 行）**：4 腿核验自检（`formal`/`empirical`/`runnable`/`fidelity`）与敞开欠账 |
 | [**`LIVING-SEED.zh.md`**](LIVING-SEED.zh.md) · [**`LIVING-SEED.md`**](LIVING-SEED.md) | 中文 · EN | **一体之言与 10 分钟实作入口**：从同一份记录能容许的不同后果，谈 AI 对齐与共同判断 |
 | [**`KERNEL.zh.md`**](KERNEL.zh.md) · [**`KERNEL.md`**](KERNEL.md) | 中文 · EN | **7 章形式数学核导读**：从单个观测单元 `Triple`/`ZiCore` 经 `BestSound` 到 `验 ⊭`/`独 ⊭` 与四层主干 |
