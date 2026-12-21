@@ -87,6 +87,14 @@ fn trial_stone_1_dependent_math_notations_mixfix_and_dual_edition() {
     = x + 3 由 加换 3 x
   止。
 
+// 11. Chinese & multi-char universe parameter names with `型` / `Type` (BUG-4)
+定义 阶甲恒|zh_univ_id 设阶 阶甲 (T : 型 阶甲) (x : T) : T := x。
+定义 多字阶恒|multichar_univ_id 设阶 lvl_a (T : Type lvl_a) (x : T) : T := x。
+
+// 12. Same-chapter `省型` referencing a `Shown` def that contains `析` (BUG-5)
+律曰 列长零核|list_len_zero_check : ((@ 列长 0) 数 ((@ 空列 0) 数)) = 0
+  证 := (@ 同反 1) 数 0。
+
 律曰 推法再用|derived_rule_reuse (m : 数) (n : 数) (k : 数) : (m + n) + k = (m + k) + n
   证 := 推 用重排(m, n, k)。
 "#;
@@ -132,13 +140,12 @@ fn trial_stone_2a_dao_finite_log_boundary_in_general_wen() {
 定读 ↔ 不结合。
 定读 = 不结合。
 
-// 1. Definitions directly mirroring Dao.Core.Kernel.FiniteLog
+// 1. Definitions directly mirroring Dao.Core.Kernel.FiniteLog (using native `∃` quantifier!)
 定义 前缀分裂|PrefixSplit 设阶 u v
   (Tr : Type u) (Q : Type v) (prefixOf : 数 → Tr → Q)
   (D : Tr → 理境) (Safe : Tr → 理境) (T : 数) : 理境 :=
-  (@ 有 (升 u)) Tr (λ (g : Tr) =>
-    (@ 有 (升 u)) Tr (λ (b : Tr) =>
-      D g ∧ (D b ∧ ((prefixOf T g = prefixOf T b) ∧ (Safe g ∧ (¬ (Safe b)))))))。
+  ∃ (g : Tr) (b : Tr),
+    D g ∧ (D b ∧ ((prefixOf T g = prefixOf T b) ∧ (Safe g ∧ (¬ (Safe b)))))。
 
 定义 无误警报|SoundAlarm 设阶 u v
   (Tr : Type u) (Q : Type v) (prefixOf : 数 → Tr → Q)
@@ -148,8 +155,7 @@ fn trial_stone_2a_dao_finite_log_boundary_in_general_wen() {
 定义 精确前缀证|ExactPrefixCert 设阶 u v
   (Tr : Type u) (Q : Type v) (prefixOf : 数 → Tr → Q)
   (D : Tr → 理境) (Safe : Tr → 理境) (T : 数) : 理境 :=
-  (@ 有 (大 (升 v) 1)) (Q → 理境) (λ (clf : Q → 理境) =>
-    ∀ (x : Tr), D x → (Safe x ↔ clf (prefixOf T x)))。
+  ∃ (clf : Q → 理境), ∀ (x : Tr), D x → (Safe x ↔ clf (prefixOf T x))。
 
 // 2. `soundAlarmPassesMate`: any sound alarm stays silent on a trajectory sharing a safe mate's T-prefix
 律曰 无误纵同首|soundAlarmPassesMate 设阶 u v
@@ -630,6 +636,32 @@ fn golden_g6_rule_a1_ambiguity_cycles_overlap_nonretroactivity_and_unused_hyp() 
 定义 歧句|ambig_mixfix (x : 数) (y : 数) (z : 数) : 数 := 以 x 加 y 乘 z。
 "#;
     assert_eq!(compile_document(mixfix_overlap).unwrap_err().code, "E-GEN-AMBIGUOUS");
+
+    // (h) Custom `推曰` body audits (BUG-2): duplicate params, undeclared slot, ignored theorem, smuggled posited axiom
+    let rule_dup_param = r#"
+篇 G6H1 「重参推法」 「DupParamRule」。
+推曰 坏推1 依 加换 (a, a) := 加换 〔a〕 〔a〕。
+"#;
+    assert_eq!(compile_document(rule_dup_param).unwrap_err().code, "E-GEN-RULE");
+
+    let rule_bad_slot = r#"
+篇 G6H2 「未声明槽推法」 「UndeclaredSlotRule」。
+推曰 坏推2 依 加换 (a) := 加换 〔a〕 〔b〕。
+"#;
+    assert_eq!(compile_document(rule_bad_slot).unwrap_err().code, "E-GEN-RULE");
+
+    let rule_ignores_thm = r#"
+篇 G6H3 「挂羊头推法」 「IgnoredTheoremRule」。
+推曰 坏推3 依 加换 (a, b) := 加零右 〔a〕。
+"#;
+    assert_eq!(compile_document(rule_ignores_thm).unwrap_err().code, "E-GEN-RULE");
+
+    let rule_smuggles_posited = r#"
+篇 G6H4 「夹带公设推法」 「SmuggledPositedRule」。
+立据 私设|secret_ax 壁 (验) : 理境。
+推曰 坏推4 依 加换 (a, b) := 合立 ((@ 同 1) 数 (数加 〔a〕 〔b〕) (数加 〔b〕 〔a〕)) 私设 (加换 〔a〕 〔b〕) 私设。
+"#;
+    assert_eq!(compile_document(rule_smuggles_posited).unwrap_err().code, "E-GEN-RULE-UNPROVED");
 }
 
 #[test]
@@ -653,6 +685,10 @@ fn golden_g7_independent_authors_definition_comparison() {
         | 数继 (m _ih2) => 数加 (数继 (数继 m)) (数继 (数继 m))
       }
   }。
+// Incompatible signature (`然否 → 然否`) and opaque (`藏`) definitions for BUG-3 checks
+定义 否法|bool_id (b : 然否) : 然否 := b。
+藏 定义 隐甲|opaque_a (n : 数) : 数 := 数加 n n。
+藏 定义 隐乙|opaque_b (n : 数) : 数 := 数加 n n。
 "#;
 
     let mut session = GeneralSession::with_bootstrap().unwrap();
@@ -670,7 +706,7 @@ fn golden_g7_independent_authors_definition_comparison() {
         EquivalenceVerdict::AgreedOnSamplesOnly { tested_count: 2 }
     );
 
-    // (c) Adding input `1` exposes the real divergence (`2` vs `0`)!
+    // (c) Adding input `1` exposes the real constructor divergence (`数继(数继(数零))` vs `数零`)!
     let diverged =
         compare_definitions(&session, "倍甲", "倍乙", &[vec!["0"], vec!["2"], vec!["1"]]).unwrap();
     match diverged.verdict {
@@ -678,5 +714,22 @@ fn golden_g7_independent_authors_definition_comparison() {
             assert_eq!(witness, "1");
         }
         other => panic!("expected WitnessedDivergence at witness `1`, got {:?}", other),
+    }
+
+    // (d) BUG-3: Wrong-typed sample (`真然` for `数 → 数`) MUST error (`E-GEN-CMP`), never fake divergence!
+    let bad_sample = compare_definitions(&session, "倍甲", "倍乙", &[vec!["真然"]]).unwrap_err();
+    assert_eq!(bad_sample.code, "E-GEN-CMP");
+
+    // (e) BUG-3: Incompatible signatures (`数 → 数` vs `然否 → 然否`) MUST error (`E-GEN-CMP`)!
+    let bad_sig = compare_definitions(&session, "倍甲", "否法", &[]).unwrap_err();
+    assert_eq!(bad_sig.code, "E-GEN-CMP");
+
+    // (f) BUG-3: Opaque/hidden defs do not reduce to distinct constructors -> `Unresolved` (未), NEVER false `WitnessedDivergence`!
+    let stuck = compare_definitions(&session, "隐甲", "隐乙", &[vec!["1"]]).unwrap();
+    match stuck.verdict {
+        EquivalenceVerdict::Unresolved { sample, .. } => {
+            assert_eq!(sample, "1");
+        }
+        other => panic!("expected Unresolved for opaque defs, got {:?}", other),
     }
 }

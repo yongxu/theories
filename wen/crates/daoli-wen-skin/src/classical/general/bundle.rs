@@ -182,14 +182,24 @@ pub fn compare_bundles(a: &GeneralBundle, b: &GeneralBundle) -> BundleComparison
     }
 }
 
-/// Three-way epistemic verdict when comparing two independently authored definitions (G7).
+/// Four-way epistemic verdict when comparing two independently authored definitions (G7):
+/// distinguishes universal proof (`定`), witnessed constructor divergence (`悖`),
+/// unreduced/opaque undecidability (`未`), and finite sample agreement only.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum EquivalenceVerdict {
     /// Proved definitionally equal for ALL inputs by `WenLiLaw` (`Eq.refl`).
     DefinitionallyEquivalent,
-    /// Separated by a concrete witness input where `lhs` and `rhs` diverge in the kernel.
+    /// Separated by a concrete witness input where `lhs` and `rhs` reduce to
+    /// genuinely distinct constructors in the kernel.
     WitnessedDivergence {
         witness: String,
+        lhs_whnf: String,
+        rhs_whnf: String,
+    },
+    /// At a well-typed sample input, `lhs` and `rhs` are neither definitionally
+    /// equal nor separated by distinct constructors (e.g. opaque/hidden or stuck terms).
+    Unresolved {
+        sample: String,
         lhs_whnf: String,
         rhs_whnf: String,
     },

@@ -31,7 +31,7 @@ use super::bundle::{
     DerivedRuleSnapshot, GeneralBundle, ReadingClass, ReadingEntry, ReadingReport, VerifiedChapter,
 };
 use super::notation::{
-    fmt_gen_term, instantiate_template, GenBinder, GenLevel, GenTerm, NotationTable,
+    collect_slots, fmt_gen_term, instantiate_template, GenBinder, GenLevel, GenTerm, NotationTable,
 };
 use super::parser::{parse_statement, split_statements, GenCtorDecl, ParseError, Stmt};
 use super::precedence::PrecTable;
@@ -553,7 +553,58 @@ impl GeneralSession {
 
         // Locate backing theorem in current chapter OR committed store, verify it is
         // proved (NOT Body::Posited!), and check G6: no declared Prop hypothesis may be unused!
-        let (theorem_univs, hypothesis_count) = self.audit_rule_theorem(prior_decls, &theorem, pos)?;
+        let (theorem_univs, hypothesis_count, theorem_dual) =
+            self.audit_rule_theorem(prior_decls, &theorem, pos)?;
+
+        // Audit custom rule template body (BUG-2): reject duplicate params, undeclared
+        // slots, bodies that ignore `theorem`, or bodies smuggling a `Posited` item.
+        if let Some(b) = &body {
+            let mut seen_params = BTreeSet::new();
+            for p in &params {
+                if !seen_params.insert(p.as_str()) {
+                    return Err(GeneralError::new(
+                        "E-GEN-RULE",
+                        pos,
+                        format!("推法「{}」的参数「{}」重复声明", name, p),
+                    ));
+                }
+            }
+            let mut used_slots = BTreeSet::new();
+            collect_slots(b, &mut used_slots);
+            for s in &used_slots {
+                if !seen_params.contains(s.as_str()) {
+                    return Err(GeneralError::new(
+                        "E-GEN-RULE",
+                        pos,
+                        format!("推法「{}」展开式引用了未声明的占位符「{}」", name, s),
+                    ));
+                }
+            }
+            let mut refs = BTreeSet::new();
+            collect_term_refs(b, &mut refs);
+            if !refs.contains(&theorem_dual.zh) && !refs.contains(&theorem_dual.en) {
+                return Err(GeneralError::new(
+                    "E-GEN-RULE",
+                    pos,
+                    format!(
+                        "推法「{}」声称依「{}」，但其展开式并未实际引用该已证律",
+                        name, theorem
+                    ),
+                ));
+            }
+            for r in &refs {
+                if self.is_posited_item(prior_decls, r) {
+                    return Err(GeneralError::new(
+                        "E-GEN-RULE-UNPROVED",
+                        pos,
+                        format!(
+                            "推法「{}」展开式夹带了无证公设（立）「{}」，不得充作推法根据",
+                            name, r
+                        ),
+                    ));
+                }
+            }
+        }
 
         self.derived_rules.insert(
             name.clone(),
@@ -562,9 +613,23 @@ impl GeneralSession {
         Ok(())
     }
 
+    fn is_posited_item(&self, prior_decls: &[DeclAst], name: &str) -> bool {
+        if let Some(d) = prior_decls.iter().find(|d| d.name.is(name)) {
+            return d.body == BodyKind::Posited;
+        }
+        if let Some((face, item_idx)) = self.table.item_by_name(name) {
+            if let Some(zi) = self.store.get(face) {
+                if let Some(meta) = zi.items().get(item_idx.0 as usize) {
+                    return matches!(meta.body, Body::Posited);
+                }
+            }
+        }
+        false
+    }
+
     /// Audit that `theorem` is an existing, proved (non-posited) theorem whose
     /// proof body genuinely uses EVERY declared proposition hypothesis (G6).
-    fn audit_rule_theorem(&self, prior_decls: &[DeclAst], theorem: &str, pos: usize) -> R<(usize, usize)> {
+    fn audit_rule_theorem(&self, prior_decls: &[DeclAst], theorem: &str, pos: usize) -> R<(usize, usize, DualName)> {
         // Case 1: declared earlier in the current chapter.
         if let Some(idx) = prior_decls.iter().position(|d| d.name.is(theorem)) {
             let decl = &prior_decls[idx];
@@ -618,7 +683,7 @@ impl GeneralSession {
                 .clone();
             let mut l = self.build_lowerer(&prior_decls[..idx])?;
             let hyps = check_hypotheses_used(&mut l.sem, &sig, &body, theorem, pos)?;
-            return Ok((decl.univs.len(), hyps));
+            return Ok((decl.univs.len(), hyps, decl.name.clone()));
         }
 
         // Case 2: already admitted in the store.
@@ -659,7 +724,12 @@ impl GeneralSession {
             .clone();
         let mut sem = Sem::new(self.store.view());
         let hyps = check_hypotheses_used(&mut sem, &sig, &body, theorem, pos)?;
-        Ok((meta.univ_params as usize, hyps))
+        let dual = self
+            .table
+            .item_names(face, item_idx)
+            .map(|n| n.name.clone())
+            .unwrap_or_else(|| DualName::new(theorem, theorem));
+        Ok((meta.univ_params as usize, hyps, dual))
     }
 
     // ------------------------------------------------------------ 问读 (kernel-checked groupings)
@@ -985,7 +1055,10 @@ impl GeneralSession {
         self.chapters.push(chapter);
 
         // Independent dual-edition reload verification from an EMPTY store!
-        self.verify_dual_edition_all()?;
+        if let Err(e) = self.verify_dual_edition_all() {
+            self.chapters.pop();
+            return Err(e);
+        }
         if let Some(last) = self.chapters.last_mut() {
             last.dual_edition_verified = true;
         }
@@ -1219,7 +1292,7 @@ impl<'v> Lowerer<'v> {
             let ty = self.ast_to_tm(&decl.univs, None, &mut sc, &decl.ty)?;
             let sig_t = wrap_pi(&ptys, ty);
             let sem_body = match (&decl.value, decl.body) {
-                (Some(v), BodyKind::Shown) => {
+                (Some(v), BodyKind::Shown) if !term_contains_match(v) => {
                     let vtm = self.ast_to_tm(&decl.univs, None, &mut sc, v)?;
                     SemBody::Def(wrap_lam(&ptys, vtm))
                 }
@@ -2080,6 +2153,17 @@ pub(crate) fn probe_definition_equivalence(
     let ret_lvl_ast = level_to_ast(&ret_lvl, &univs)
         .map_err(|e| GeneralError::new("E-GEN-CMP", 0, e.msg))?;
 
+    // 0. Verify both `name_a` and `name_b` actually type-check at the shared signature!
+    if !session.kernel_def_eq_probe(&[], &univs, &params, &ret_lvl_ast, &ret_ty_ast, &lhs, &lhs)
+        || !session.kernel_def_eq_probe(&[], &univs, &params, &ret_lvl_ast, &ret_ty_ast, &rhs, &rhs)
+    {
+        return Err(GeneralError::new(
+            "E-GEN-CMP",
+            0,
+            format!("待比较的两项「{}」与「{}」签名类型不相容", name_a, name_b),
+        ));
+    }
+
     // 1. Check universal definitional equality via real `WenLiLaw` `Eq.refl` probe!
     if session.kernel_def_eq_probe(&[], &univs, &params, &ret_lvl_ast, &ret_ty_ast, &lhs, &rhs) {
         return Ok(super::bundle::DefinitionComparison {
@@ -2089,9 +2173,20 @@ pub(crate) fn probe_definition_equivalence(
         });
     }
 
-    // 2. Test concrete sample inputs; if any sample fails `Eq.refl`, report WitnessedDivergence!
+    // 2. Test concrete sample inputs:
+    //    - Reject ill-typed samples with `Err(E-GEN-CMP)` (never conflate type errors with divergence!)
+    //    - Only report `WitnessedDivergence` when WHNF separates distinct constructors;
+    //      otherwise report `Unresolved` (preserving 定/悖/未 epistemic discipline).
     let mut tested = 0usize;
+    let mut unresolved: Option<(String, String, String)> = None;
     for sample in sample_arg_lists {
+        if sample.len() != params.len() {
+            return Err(GeneralError::new(
+                "E-GEN-CMP",
+                0,
+                format!("样例参数个数不符：需要 {} 个，实给 {} 个", params.len(), sample.len()),
+            ));
+        }
         let mut s_args = Vec::with_capacity(sample.len());
         let mut s_labels = Vec::with_capacity(sample.len());
         for &arg_src in sample {
@@ -2131,6 +2226,17 @@ pub(crate) fn probe_definition_equivalence(
         let slvl_ast = level_to_ast(&slvl, &univs)
             .map_err(|e| GeneralError::new("E-GEN-CMP", 0, e.msg))?;
 
+        // Validate that BOTH applications are individually well-typed in `WenLiLaw`!
+        let lhs_ok = session.kernel_def_eq_probe(&[], &univs, &[], &slvl_ast, &sty_ast, &s_lhs, &s_lhs);
+        let rhs_ok = session.kernel_def_eq_probe(&[], &univs, &[], &slvl_ast, &sty_ast, &s_rhs, &s_rhs);
+        if !lhs_ok || !rhs_ok {
+            return Err(GeneralError::new(
+                "E-GEN-CMP",
+                0,
+                format!("样例 ({}) 类型不合法，无法送入内核比较", s_labels.join(", ")),
+            ));
+        }
+
         let agrees = session.kernel_def_eq_probe(&[], &univs, &[], &slvl_ast, &sty_ast, &s_lhs, &s_rhs);
         if !agrees {
             let l_nf = l
@@ -2145,17 +2251,35 @@ pub(crate) fn probe_definition_equivalence(
                 .and_then(|w| l.tm_to_ast(&w, &empty_sc.names, &univs, 0).map_err(|e| e.msg))
                 .map(|a| fmt_ast_term(&a))
                 .unwrap_or_else(|_| fmt_ast_term(&s_rhs));
-            return Ok(super::bundle::DefinitionComparison {
-                name_a: String::from(name_a),
-                name_b: String::from(name_b),
-                verdict: super::bundle::EquivalenceVerdict::WitnessedDivergence {
-                    witness: s_labels.join(", "),
-                    lhs_whnf: l_nf,
-                    rhs_whnf: r_nf,
-                },
-            });
+            if ctors_definitely_distinct(&mut l.sem, &empty_sc.ctx, &sl_tm, &sr_tm, 0) {
+                return Ok(super::bundle::DefinitionComparison {
+                    name_a: String::from(name_a),
+                    name_b: String::from(name_b),
+                    verdict: super::bundle::EquivalenceVerdict::WitnessedDivergence {
+                        witness: s_labels.join(", "),
+                        lhs_whnf: l_nf,
+                        rhs_whnf: r_nf,
+                    },
+                });
+            }
+            if unresolved.is_none() {
+                unresolved = Some((s_labels.join(", "), l_nf, r_nf));
+            }
+            continue;
         }
         tested += 1;
+    }
+
+    if let Some((sample, lhs_whnf, rhs_whnf)) = unresolved {
+        return Ok(super::bundle::DefinitionComparison {
+            name_a: String::from(name_a),
+            name_b: String::from(name_b),
+            verdict: super::bundle::EquivalenceVerdict::Unresolved {
+                sample,
+                lhs_whnf,
+                rhs_whnf,
+            },
+        });
     }
 
     Ok(super::bundle::DefinitionComparison {
@@ -2163,6 +2287,131 @@ pub(crate) fn probe_definition_equivalence(
         name_b: String::from(name_b),
         verdict: super::bundle::EquivalenceVerdict::AgreedOnSamplesOnly { tested_count: tested },
     })
+}
+
+/// Recursively check whether two closed terms reduce via WHNF to distinct
+/// constructors of the same inductive type (genuine constructive separation).
+fn ctors_definitely_distinct(
+    sem: &mut Sem<'_>,
+    ctx: &[Entry],
+    a: &T,
+    b: &T,
+    depth: u32,
+) -> bool {
+    if depth >= 64 {
+        return false;
+    }
+    let (Ok(wa), Ok(wb)) = (sem.whnf(ctx, a), sem.whnf(ctx, b)) else {
+        return false;
+    };
+    let (ha, args_a) = spine(&wa);
+    let (hb, args_b) = spine(&wb);
+    match (&*ha, &*hb) {
+        (Tm::Ctor(g1, c1, _), Tm::Ctor(g2, c2, _)) if g1 == g2 => {
+            if c1 != c2 {
+                return true;
+            }
+            if args_a.len() == args_b.len() {
+                return args_a
+                    .iter()
+                    .zip(&args_b)
+                    .any(|(x, y)| ctors_definitely_distinct(sem, ctx, x, y, depth + 1));
+            }
+            false
+        }
+        _ => false,
+    }
+}
+
+fn term_contains_match(t: &Term) -> bool {
+    match t {
+        Term::Match { .. } => true,
+        Term::Arrow { doms, cod } => doms.iter().any(term_contains_match) || term_contains_match(cod),
+        Term::Forall { binders, body } | Term::Fun { binders, body } => {
+            binders.iter().any(|b| term_contains_match(&b.ty)) || term_contains_match(body)
+        }
+        Term::App { head, args } => term_contains_match(head) || args.iter().any(term_contains_match),
+        Term::Let { ty, val, body, .. } => {
+            term_contains_match(ty) || term_contains_match(val) || term_contains_match(body)
+        }
+        Term::Fix { ty, body, .. } => term_contains_match(ty) || term_contains_match(body),
+        Term::Prop | Term::Type(_) | Term::Sort(_) | Term::Ident(_) | Term::Inst { .. } => false,
+    }
+}
+
+fn collect_term_refs(t: &GenTerm, out: &mut BTreeSet<String>) {
+    match t {
+        GenTerm::Ident(s) => {
+            out.insert(s.clone());
+        }
+        GenTerm::Inst { name, levels } => {
+            out.insert(name.clone());
+            for l in levels {
+                collect_level_refs(l, out);
+            }
+        }
+        GenTerm::Type(l) | GenTerm::Sort(l) => collect_level_refs(l, out),
+        GenTerm::Arrow { doms, cod } => {
+            for d in doms {
+                collect_term_refs(d, out);
+            }
+            collect_term_refs(cod, out);
+        }
+        GenTerm::Forall { binders, body } | GenTerm::Fun { binders, body } => {
+            for b in binders {
+                collect_term_refs(&b.ty, out);
+            }
+            collect_term_refs(body, out);
+        }
+        GenTerm::App { head, args } => {
+            collect_term_refs(head, out);
+            for a in args {
+                collect_term_refs(a, out);
+            }
+        }
+        GenTerm::Let { ty, val, body, .. } => {
+            collect_term_refs(ty, out);
+            collect_term_refs(val, out);
+            collect_term_refs(body, out);
+        }
+        GenTerm::Match { scrutinee, motive, arms } => {
+            collect_term_refs(scrutinee, out);
+            collect_term_refs(motive, out);
+            for arm in arms {
+                collect_term_refs(&arm.body, out);
+            }
+        }
+        GenTerm::Fix { ty, body, .. } => {
+            collect_term_refs(ty, out);
+            collect_term_refs(body, out);
+        }
+        GenTerm::InferType(e) | GenTerm::InferCtx(e) => collect_term_refs(e, out),
+        GenTerm::EqChain { start, steps } => {
+            collect_term_refs(start, out);
+            for st in steps {
+                collect_term_refs(&st.rhs, out);
+                collect_term_refs(&st.justification, out);
+            }
+        }
+        GenTerm::RuleCall { args, .. } => {
+            for a in args {
+                collect_term_refs(a, out);
+            }
+        }
+        GenTerm::Prop | GenTerm::Slot(_) => {}
+    }
+}
+
+fn collect_level_refs(l: &GenLevel, out: &mut BTreeSet<String>) {
+    match l {
+        GenLevel::Concrete(_) => {}
+        GenLevel::Succ(a) => collect_level_refs(a, out),
+        GenLevel::Max(a, b) | GenLevel::IMax(a, b) => {
+            collect_level_refs(a, out);
+            collect_level_refs(b, out);
+        }
+        GenLevel::InferOf(e) | GenLevel::InferSortOf(e) => collect_term_refs(e, out),
+    }
 }
 
 /// Silence unused import lint when `inst_univ`/`DNode` are used only via sibling modules.

@@ -354,6 +354,7 @@ pub fn parse_statement(
         notations,
         prec,
         known_words,
+        active_univs: Vec::new(),
         depth: 0,
         allow_slots: false,
     };
@@ -475,6 +476,7 @@ struct Parser<'a> {
     notations: &'a NotationTable,
     prec: &'a PrecTable,
     known_words: &'a BTreeSet<String>,
+    active_univs: Vec<String>,
     depth: u32,
     allow_slots: bool,
 }
@@ -851,6 +853,7 @@ impl<'a> Parser<'a> {
             DualName::new(format!("{}归", name.zh), format!("{}.rec", name.en))
         };
         let univs = self.parse_optional_univs()?;
+        self.active_univs = univs.clone();
         let walls = self.parse_optional_walls()?;
         let params = self.parse_param_list()?;
         self.expect(&GenTok::Colon, "`:`")?;
@@ -872,6 +875,7 @@ impl<'a> Parser<'a> {
     fn parse_def(&mut self, reach: Reach, body_kind: BodyKind) -> R<Stmt> {
         let name = self.parse_dual_name()?;
         let univs = self.parse_optional_univs()?;
+        self.active_univs = univs.clone();
         let walls = self.parse_optional_walls()?;
         let params = self.parse_param_list()?;
         self.expect(&GenTok::Colon, "`:`")?;
@@ -887,6 +891,7 @@ impl<'a> Parser<'a> {
     fn parse_theorem(&mut self, reach: Reach, body_kind: BodyKind) -> R<Stmt> {
         let name = self.parse_dual_name()?;
         let univs = self.parse_optional_univs()?;
+        self.active_univs = univs.clone();
         let walls = self.parse_optional_walls()?;
         let params = self.parse_param_list()?;
         self.expect(&GenTok::Colon, "`:`")?;
@@ -1067,6 +1072,7 @@ impl<'a> Parser<'a> {
 
     fn parse_ask_readings(&mut self) -> R<Stmt> {
         let univs = self.parse_optional_univs()?;
+        self.active_univs = univs.clone();
         let params = self.parse_param_list()?;
         self.expect(&GenTok::Colon, "`:`")?;
         // Read flat top-level infix chain without consulting precedence table!
@@ -1271,6 +1277,28 @@ impl<'a> Parser<'a> {
             let body = self.parse_expr_bounded(stops, stop_idents, stop_syms)?;
             return Ok(GenTerm::Forall { binders, body: Box::new(body) });
         }
+        if self.eat(&GenTok::Exists) || self.eat_ident("存在") || self.eat_ident("exists") {
+            let binders = self.parse_param_list()?;
+            if binders.is_empty() {
+                return self.err("E-GEN-SYNTAX", "∃/存在 后须至少有一个参数组，如 `(x : T)`");
+            }
+            self.eat(&GenTok::Comma);
+            let body = self.parse_expr_bounded(stops, stop_idents, stop_syms)?;
+            let folded = binders.into_iter().rev().fold(body, |acc, b| {
+                let ty = b.ty.clone();
+                GenTerm::App {
+                    head: Box::new(GenTerm::Inst {
+                        name: String::from("有"),
+                        levels: vec![GenLevel::InferSortOf(Box::new(ty.clone()))],
+                    }),
+                    args: vec![
+                        ty,
+                        GenTerm::Fun { binders: vec![b], body: Box::new(acc) },
+                    ],
+                }
+            });
+            return Ok(folded);
+        }
         if self.eat(&GenTok::Lambda) || self.eat_ident("fun") || self.eat_ident("函") {
             let binders = self.parse_param_list()?;
             if binders.is_empty() {
@@ -1461,6 +1489,7 @@ impl<'a> Parser<'a> {
                         notations: self.notations,
                         prec: self.prec,
                         known_words: self.known_words,
+                        active_univs: self.active_univs.clone(),
                         depth: self.depth + 1,
                         allow_slots: self.allow_slots,
                     };
@@ -1733,10 +1762,7 @@ impl<'a> Parser<'a> {
                 | GenTok::Exists
                 | GenTok::Lambda,
             ) => false,
-            Some(GenTok::Sym(s)) => {
-                // Infix/postfix symbols end application arguments; prefix/unknown symbols do not start bare args.
-                !self.notations.has_infix(s) && self.notations.get_postfix(s).is_none() && false
-            }
+            Some(GenTok::Sym(_)) => false,
             Some(GenTok::Ident(s)) => {
                 if self.notations.has_infix(s) || self.notations.get_postfix(s).is_some() {
                     return false;
@@ -1806,7 +1832,14 @@ impl<'a> Parser<'a> {
                         let lvl = if matches!(
                             self.peek(),
                             Some(GenTok::Nat(_) | GenTok::LParen)
-                        ) || matches!(self.peek(), Some(GenTok::Ident(w)) if w == "零" || w == "省阶" || w == "省型阶" || (w.len() == 1 && w.chars().all(|c| c.is_ascii_alphabetic()))) {
+                        ) || matches!(
+                            self.peek(),
+                            Some(GenTok::Ident(w))
+                                if w == "零"
+                                    || w == "省阶"
+                                    || w == "省型阶"
+                                    || self.active_univs.iter().any(|u| u == w)
+                        ) {
                             self.parse_level()?
                         } else {
                             GenLevel::Concrete(LevelAst::Zero)
