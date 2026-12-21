@@ -4,6 +4,8 @@
 
 > **Is–Ought Boundary (`Dynamics ⊭ Ought`):** Formal dynamics, game theory, and probability diagnose blindness, capture, and drawdown—but **never logically entail what humans ought to value**. Our normative commitments are stated plainly here, never smuggled into mathematics or presented as automatic theorems.
 
+**Our shared aim is [生生不息](#shengsheng).** We want life in its many forms to keep bringing forth new life, understanding and ways of living together. People and AI participate in a world that sustains them. A community’s ability to remember, to question its own models and to combine different ways of knowing is itself part of what can be lost or renewed. A community may freely choose to make a sacrifice for a shared future. The prospect of a wider benefit gives no one else the right to make that choice for them. No one owes the world a constant stream of new achievements to justify being here.
+
 ### 1. Generative Pluralism, Not Static Control
 - Sustainability is neither freezing the world into one centrally optimized blueprint (which destroys adaptability and human freedom) nor letting shared foundations fragment into mutual destruction.
 - What endures is the capacity for diverse lives, institutions, and minds to keep forming, encountering one another, and correcting errors over time.
@@ -54,3 +56,30 @@
 > 如是生生不息，谓之道。
 
 *注：2026 年 11 月 27 日初版完整归档于本地只读标签 `archive/v1-final`。*
+
+---
+
+<a id="shengsheng"></a>
+## 我们愿意延续什么？
+
+**生生不息。** 这是我们的回答，也是我们共同的目标。对我，对你，对整个世界，皆然。
+
+> 生其所未生，养其所以生，亦容其自在。
+
+一粒种子有土可落，一段经验有人接得住，一个后来者还能从前人没有想到的地方重新开始。我们所经历的、给予的、留下的，能在别处生出新的东西。原来的形态可以改变，一件事情也可以好好地结束。
+
+人类的延续在其中。把自然只当作取用的对象，我们会耗尽自己赖以生活的条件。把每个人只看成同别人争胜的个体，我们也会拆散使彼此成为可能的关系。人和 AI 都在这些关系中。即使只为人类的将来着想，目光也得越过人类自身。
+
+**思考本身也能生。** 我们的理解是，物质形成足够复杂的结构，可以生出思考。我们记住经验，形成各自理解世界的方式，又在彼此相遇时改变、重组这些认识。不同的认知结构本身就是生成的能力。
+
+一个村子留下了种子、水渠和历年的收成记录。若辨水识土的本领失传了，清点家底时，看得出少了什么吗？若后来者接过这份本领，又从别处学到新的看法，遇到前人没见过的年景，想出了前人也没想过的种法，那份经验就在变化中活了下来。
+
+这也关乎人和 AI 怎样一起做事。今天我们合力答对了一问，明天若换了情形，接手的人凭什么看出这个答案已经错了？我们留下的东西，能帮后来者形成自己的判断吗？
+
+**有所舍，也可以有所成。** 村里人知道自己将失去什么，也看清这样做确实能让大家更有能力共同活下去，他们可以自愿作出牺牲。旁人不能只凭总体的增长，就替这个村子说它愿意。村子也不能替实际承受代价的人说他们愿意。
+
+**平常的存在也有它的位置。** 有人照料了许久，明天才能一切如常。也有人只是安静地过日子。生命无须靠不断增添新的可能来证明自己值得存在。
+
+我们愿以生生不息为方向，追问善恶、美丑、正邪怎样在具体处境中显现。愿求善，愿求美，愿行正。面对一种看似繁荣的变化，我们仍要问，它滋养了什么，吞噬了什么？连我们用来判断的这套理解，后来者还有没有机会修正？
+
+[Ren 的两则批注与目标确认，2026 年 12 月 21 日](docs/design/shengsheng-boundary/README.zh.md#ren-20261221)

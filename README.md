@@ -1,5 +1,7 @@
 # Seeing the Way — How Structures Persist, Learn, and Keep Futures Open
 
+**[生生不息 is our shared aim.](THEWAY.md#shengsheng)** What we do and leave behind should give others room to live, learn and begin things we could not foresee.
+
 **Which interactions regenerate the conditions for their own continuation, and which quietly use them up?** *Seeing the Way* is a search for **truth** (what actually holds, where boundaries lie, and how illusions fail) and **living situational wisdom** (seeing clearly and choosing well inside real situations while keeping futures open — *生其所未生，而不绝其所由生*). It keeps the full panorama (foundations, physics, ecology, learning, executable language, and governance) inside **one living project**, with **Alignment as today's urgent practical stake**.
 
 - **Alignment Honesty Ledger ([`docs/LOOP.md`](docs/LOOP.md))**: Concise 4-leg engineering check (`formal` / `empirical` / `runnable` / `fidelity`) keeping live Alignment claims tethered to proofs, real-world measurements, and runnable tools — including the closed `L1–L4`, `L6`, `L7`, `L8` (`B5` live run `INCONCLUSIVE`), `L9` records, `L5` partial (`TR2` I + `AD1` II-A closed; external OSS II-B open, `OssCommitSplitBridge` quarantined), and open `L10` / `L11` debts.

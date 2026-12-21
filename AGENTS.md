@@ -15,13 +15,13 @@
 <a id="what-we-are-doing"></a>
 ## 我们在做什么
 
-**[Alignment 是我们当下的第一目标。](history/explorations/direction-review-20261216/ALIGNMENT-2026-12-14.zh.md#ren)** 一种做法越来越成功，怎么会反过来消耗它赖以成功的条件，甚至让人越来越难察觉这种损害？[人和 AI 怎样在还来得及的时候共同改变方向？](history/explorations/direction-review-20261216/ROADMAP-2026-12-12.zh.md#alignment)倘若这次调节也错了，后来者凭什么发现，又怎样改得动？
+**[生生不息是我们的共同目标。](THEWAY.md#shengsheng)** [生生之问](history/explorations/direction-review-20261216/THE-WHOLE-QUESTION-2026-12-12.zh.md#shengsheng)贯穿[全景](history/explorations/direction-review-20261216/ROADMAP-2026-12-12.zh.md#whole)。什么因一次相遇或消散才得以开始？所生之物，又怎样改变后来之所以能生的条件？生命、智能、语言、数学和共同组织也在其中生成。
 
-[生生之问](history/explorations/direction-review-20261216/THE-WHOLE-QUESTION-2026-12-12.zh.md#shengsheng)贯穿[全景](history/explorations/direction-review-20261216/ROADMAP-2026-12-12.zh.md#whole)。什么因一次相遇或消散才得以开始？所生之物，又怎样改变后来之所以能生的条件？生命、智能、语言、数学和共同组织也在其中生成。
+**[Alignment 是我们当下的第一目标。](history/explorations/direction-review-20261216/ALIGNMENT-2026-12-14.zh.md#ren)** 一种做法越来越成功，怎么会反过来消耗它赖以成功的条件，甚至让人越来越难察觉这种损害？[人和 AI 怎样在还来得及的时候共同改变方向？](history/explorations/direction-review-20261216/ROADMAP-2026-12-12.zh.md#alignment)倘若这次调节也错了，后来者凭什么发现，又怎样改得动？
 
 各自看都行得通的事，放回整体，会怎样改变彼此赖以成立的条件？从无我看智能，分辨、推演与纠错可以由不同的人、器物和环境接续。原承载者离去，所知仍可能让另一件事开始，也可能让旧任务就此结束。
 
-[生其所未生，而不绝其所由生。](THEWAY.md#zh-original) 这是我们愿意承担的方向。换个尺度，换到承受后果的一方，会看见同一个选择为谁打开了什么，又让谁从此失去了什么。
+[生其所未生，养其所以生，亦容其自在。](THEWAY.md#shengsheng) 不同的认识能被保存、改变和重新组合，本身就是生成的能力。有人看清代价，愿为共同的将来有所舍。也有人只是平常地生活。换个尺度，换到承受后果的一方，会看见同一个选择为谁打开了什么，又让谁从此失去了什么。
 
 **真正的方向是求真与活智慧，而不是「过家家」或机械刷表。** 我们要找的是在真实处境里立得住的理与看得清、选得对的智慧；一切核验、账本、红牌与停机线（包括 [`docs/LOOP.md`](docs/LOOP.md)）都是防漂移、防失忆的朴素仆人，绝不是研究目的本身，更不是为了刷绿而不断自我迭代的循环。对齐是当下最紧迫的主线，但有界的基础探路（如《文》、生态、学习与审美）按各自判据立身：彼此不借声望充数，也不互相抹杀。
 
