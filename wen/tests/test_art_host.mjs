@@ -154,3 +154,18 @@ if(wasm) test('只交字义，两个续篇能各自约定读法',async()=>{
     assert.throws(()=>continueBook(dictionary,tail.slice(tail.indexOf('续篇曰')),check),/尚未约定/u);
   }
 });
+
+if(wasm) test('整篇互换两个同义记号的名字，核稿相同仍不足以决定续篇的读法',async()=>{
+  const check=await reader(readFileSync(wasm));
+  const first='篇曰并用。「甲夹乙」者，依次行甲、乙、甲也。「甲绕乙」者，依次行甲、乙、甲也。'+
+    '定读「甲夹乙夹丙」，如「(甲夹乙)夹丙」。定读「甲绕乙绕丙」，如「甲绕(乙绕丙)」。';
+  const other=first.replace(/[夹绕]/gu,c=>c==='夹'?'绕':'夹');
+  const a=check(first),b=check(other);
+  assert.equal(a.zh,b.zh);
+  assert.equal(a.root,b.root);
+  assert.notEqual(manuscript(a),manuscript(b));
+  assert.match(comparison(a,b),/核对用字和读法/u);
+  const tail='续篇曰验数。有二法焉，一曰增，一曰倍。增者，益其一也。倍者，自加也。今有一，增夹倍夹恒，得几何？';
+  const run=p=>continueBook(reopen(manuscript(p),check),tail,check).readings.at(-1).title;
+  assert.deepEqual([run(a),run(b)],['施行　得 13','施行　得 9']);
+});

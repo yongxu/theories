@@ -39,7 +39,8 @@ export function reopen(file,check){
 export function comparison(a,b){
   if(a.face!==b.face) return '两篇的公开内容有别。请对照定义和所问的次序。';
   if(a.root!==b.root) return '公开内容相同，证明或内部内容有别。';
-  return a.zh===b.zh ? '两篇生成的原生正文逐字相同，含证明。' : '核对后的陈述与证明相同，原生写法有别。';
+  const result=a.zh===b.zh ? '两篇生成的原生正文逐字相同，含证明。' : '核对后的陈述与证明相同，原生写法有别。';
+  return a.source===b.source?result:result+'原文有别，续写前请核对用字和读法。';
 }
 
 // Keep the source of the language extensions. A receipt by itself does not
