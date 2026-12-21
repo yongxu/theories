@@ -11,8 +11,10 @@ import Mathlib.Tactic.Ring
 
 Time is measured in radians of a 1 Hz clock. Each undamped oscillator starts
 at rest at zero. The sources are prescribed and receive no back reaction.
-For three equally spaced unit tones, `sameEnergyIff` identifies the exact
-phase statistic needed for the final energy after squaring their sum.
+For unit tones at integer frequencies n, n+m, n+2m with 0 < m < n,
+`sameEnergyIff` identifies the exact phase statistic for the final energy of
+the oscillator at m driven by their squared sum. The readout is twice the
+normalized mechanical energy.
 `noPowerDecoder` compares this to measuring the original sum at every
 positive integer frequency over the same window.
 

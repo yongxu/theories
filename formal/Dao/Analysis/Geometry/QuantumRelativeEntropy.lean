@@ -649,7 +649,8 @@ end Classical
 
 section VariationalResolvent
 
-/-- Spectral resolvent form `F_t(ρ, σ) = ∑ i j, ‖W i j‖^2 * λ_i^2 / (μ_j + t * λ_i)`. -/
+/-- Spectral resolvent form `F_t(ρ, σ) = ∑ i j, ‖W i j‖^2 * λ_i^2 / (μ_j + t * λ_i)`
+over positive denominators. -/
 noncomputable def resolventForm {n : Type*} [Fintype n] [DecidableEq n]
     {ρ σ : Matrix n n ℂ} (wρ : SpectralWitness ρ) (wσ : SpectralWitness σ) (t : ℝ) : ℝ :=
   ∑ i : n, ∑ j : n,
@@ -915,8 +916,8 @@ theorem tendstoLogRatioLimit (c lam mu : ℝ) (hlam : 0 < lam) (hmu : 0 < mu) :
     (hlim_ev.const_mul lam).const_mul c
   rwa [← mul_sub]
 
-/-- Smooth antiderivative `G(R)` on `[0, ∞)` satisfying `G(0) = 0`, `G'(t) = F_t(ρ, σ) - Tr(ρ)/(1+t)`,
-and `G(R) → D(ρ ‖ σ)` as `R → +∞`. -/
+/-- For PSD pairs with `SupportLe ρ σ`, `G` is continuous on `[0, ∞)`, starts at zero,
+has derivative `F_t(ρ, σ) - Tr(ρ)/(1+t)` for `t > 0` and tends to `D(ρ ‖ σ)` at infinity. -/
 noncomputable def antiderivG {n : Type*} [Fintype n] [DecidableEq n]
     {ρ σ : Matrix n n ℂ} (wρ : SpectralWitness ρ) (wσ : SpectralWitness σ) (R : ℝ) : ℝ :=
   ∑ i : n, ∑ j : n,

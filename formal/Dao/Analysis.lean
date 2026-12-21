@@ -3,6 +3,7 @@ import Dao.Analysis.Geometry.WillemsDissipative
 import Dao.Analysis.Geometry.EuclideanProjection
 import Dao.Analysis.Geometry.QuantumExactSlice
 import Dao.Analysis.Geometry.QuantumRelativeEntropy
+import Dao.Analysis.Geometry.QuantumEntropyBalance
 import Dao.Analysis.Geometry.ContactEcho
 import Dao.Analysis.Geometry.SignalDimension
 import Dao.Analysis.Probability.Divergences
@@ -19,6 +20,8 @@ import Dao.Analysis.Dynamics.FeedbackWeight
 import Dao.Analysis.Dynamics.WalkFeedback
 import Dao.Analysis.Dynamics.MetastabilityAndFlux
 import Dao.Analysis.Dynamics.EntropyBalance
+import Dao.Analysis.Dynamics.FreeEnergyRecovery
+import Dao.Analysis.Dynamics.FourierReadout
 import Dao.Analysis.Dynamics.PhaseResponse
 import Dao.Analysis.Quotients.QuantitativeLift
 import Dao.Analysis.Quotients.DeterministicQuotientBridge
