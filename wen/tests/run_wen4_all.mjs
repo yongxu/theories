@@ -167,7 +167,8 @@ const steps = [
     name: "reading-handoff",
     cmd: nodeBin,
     args: ["--no-maglev", "--test", "wen/tests/test_reading.mjs", "wen/tests/test_reading_edits.mjs", "wen/tests/test_response.mjs",
-      "wen/tests/test_choice_order.mjs", "wen/tests/test_choice_words.mjs", "wen/tests/test_choice_time.mjs"],
+      "wen/tests/test_choice_order.mjs", "wen/tests/test_choice_words.mjs", "wen/tests/test_choice_time.mjs",
+      "wen/tests/test_choice_reply.mjs", "wen/tests/test_choice_reply_oracle.mjs"],
   },
   {
     name: "claim-handoff",
