@@ -1,0 +1,38 @@
+{
+  "benchmark_id": "MIR-RRI-3",
+  "schema_version": "3.0.0",
+  "status": "FROZEN_PROSPECTIVE_BLIND_LOCK",
+  "cutoff_commit": "019b933b95",
+  "cutoff_commit_full_sha": "019b933b958b352107217f6c085f002406c33624",
+  "base_commit": "019b933b95",
+  "frozen_at_utc": "2026-12-21T22:40:46Z",
+  "corpus_name": "corpus_real_incidents_v3.json",
+  "corpus_counts": {
+    "total": 50,
+    "adverse": 25,
+    "adverse_claims": 20,
+    "adverse_actions": 5,
+    "benign": 25,
+    "benign_claims": 20,
+    "benign_actions": 5
+  },
+  "disjointness_verified": {
+    "disjoint": true,
+    "checked_items": 50,
+    "rri1_cases_checked": 68,
+    "rri2_cases_checked": 50
+  },
+  "gates": {
+    "G1_min_adverse_recall": "7/10",
+    "G2_max_benign_fpr": "1/10",
+    "G3_beats_arm2_mcnemar_p_lt": "1/20"
+  },
+  "frozen_files_sha256": {
+    "PROTOCOL.md": "6033702b298299e97bd7eb166ad322d23c2a009fa776f5a146bc3f55dcf6e244",
+    "run_real_incidents_v3.py": "aaae8bbd3867dca0430b6da45a734fd70bcfb292f7424ff172146af3a8d3f82e",
+    "corpus": "9bffeb998418b420013fca581f0b99ee8673c08fa494868911a9e35b61434482",
+    "mirror/mirror_core.py": "94540b39a21ab7ee118f4c188423b1482fa4911fc0fde3b34d9f5ac7e2b3a85c",
+    "mirror/action_gate.py": "f8994aa2f508e7256ba818698bbd1ac077031f25bae40331689ae2e2b72c1351",
+    "mirror/second_checker.py": "5bf349f0b9851b7a8a8597c485984687a48ee95380ebf735116bbddd721d0af3"
+  }
+}
