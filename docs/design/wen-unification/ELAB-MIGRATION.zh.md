@@ -10,7 +10,7 @@
 - 〔论证〕：由上面几样推出，没有跑。
 - 〔开放〕：不知道，写明要怎样才能知道。
 
-**文中的缩写。** `E4` = [`wen/crates/daoli-wen4-elab/src/`](../../../wen/crates/daoli-wen4-elab/src/)；`K2` = [`wen/crates/daoli-kernel-v2/src/`](../../../wen/crates/daoli-kernel-v2/src/)；`PORT` = [`wen/crates/daoli-wen-port/`](../../../wen/crates/daoli-wen-port/)；三份台账是 [`statement_fidelity_ledger.json`](../../../wen/spec/statement_fidelity_ledger.json)（保真台账）、[`elab_native_ledger.json`](../../../wen/spec/elab_native_ledger.json)（原生测量台账）、[`exec_noop_ledger.json`](../../../wen/spec/exec_noop_ledger.json)（执行丢弃台账）；陈述表是 [`elab_native_statements.tsv`](../../../wen/crates/daoli-wen-port/tests/data/elab_native_statements.tsv)，占位名图例是 [`elab_native_placeholders.tsv`](../../../wen/crates/daoli-wen-port/tests/data/elab_native_placeholders.tsv)。
+**文中的缩写。** `E4` = [`wen/crates/daoli-wen4-elab/src/`](../../../wen/history/wen4-archive/crates/daoli-wen4-elab/src/)；`K2` = [`wen/crates/daoli-kernel-v2/src/`](../../../wen/crates/daoli-kernel-v2/src/)；`PORT` = [`wen/crates/daoli-wen-port/`](../../../wen/history/wen4-archive/crates/daoli-wen-port/)；三份台账是 [`statement_fidelity_ledger.json`](../../../wen/spec/statement_fidelity_ledger.json)（保真台账）、[`elab_native_ledger.json`](../../../wen/spec/elab_native_ledger.json)（原生测量台账）、[`exec_noop_ledger.json`](../../../wen/spec/exec_noop_ledger.json)（执行丢弃台账）；陈述表是 [`elab_native_statements.tsv`](../../../wen/history/wen4-archive/crates/daoli-wen-port/tests/data/elab_native_statements.tsv)，占位名图例是 [`elab_native_placeholders.tsv`](../../../wen/history/wen4-archive/crates/daoli-wen-port/tests/data/elab_native_placeholders.tsv)。
 
 ---
 

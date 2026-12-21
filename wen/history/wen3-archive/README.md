@@ -22,7 +22,7 @@ The legacy Wen 3.0 (`WEN5–WEN9` / `WENLI1–WENLI5`) source directories carrie
 | [`wen-sitop/`](wen-sitop/) | Legacy `04c` situation-operator mirror | [`../../wen4-seed-spec/`](../../wen4-seed-spec/种机五律.wen4) (`3` pure bracketless Seed/Precond/FullGlyphDelta modules) + [`../../crates/daoli-seed/`](../../crates/daoli-seed/Cargo.toml) |
 | [`wen-becoming/`](wen-becoming/) | Exhaustive `Becoming.Kernel.*` theorem mirror | [`../../wen4-li/`](../../wen4-li/文理四律.wen4) + [`../../../formal/Dao/Core/`](../../../formal/Dao/Core.lean) |
 | [`wen-ideal/`](wen-ideal/) | Legacy Ideal Wen MDL workshop | [`../../tests/wen4_corpus/`](../../tests/wen4_corpus/verify_wen4_corpus.py) (`16` bracketless benchmarks) + [`../../spec/wen4_grammar_v1.json`](../../spec/wen4_grammar_v1.json) |
-| [`wen-equivalence/`](wen-equivalence/) | Legacy `Becoming` ↔ Wen 3.0 bridge harness | [`../../crates/daoli-wen4-goal/`](../../crates/daoli-wen4-goal/Cargo.toml) × [`../../crates/daoli-wen4-elab/`](../../crates/daoli-wen4-elab/Cargo.toml) × [`../../crates/daoli-kernel-v2/`](../../crates/daoli-kernel-v2/Cargo.toml) (`"DGOAL\x02"` × `"DCERT\x02"` + native `export_v2_to_lean4`) |
+| [`wen-equivalence/`](wen-equivalence/) | Legacy `Becoming` ↔ Wen 3.0 bridge harness | [`../../crates/daoli-wen4-goal/`](../../crates/daoli-wen4-goal/Cargo.toml) × [`../../crates/daoli-wen4-elab/`](../../history/wen4-archive/crates/daoli-wen4-elab/Cargo.toml) × [`../../crates/daoli-kernel-v2/`](../../crates/daoli-kernel-v2/Cargo.toml) (`"DGOAL\x02"` × `"DCERT\x02"` + native `export_v2_to_lean4`) |
 
 ## Retained Regression Anchors (Untouched Outside Archive)
 

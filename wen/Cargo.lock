@@ -165,18 +165,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "daoli-wen-port"
-version = "0.1.0"
-dependencies = [
- "daoli-kernel-v2",
- "daoli-wen-li",
- "daoli-wen-referee",
- "daoli-wen-skin",
- "daoli-wen-ti",
- "daoli-wen4-elab",
-]
-
-[[package]]
 name = "daoli-wen-referee"
 version = "0.1.0"
 dependencies = [
@@ -198,15 +186,6 @@ dependencies = [
 [[package]]
 name = "daoli-wen-ti"
 version = "0.1.0"
-
-[[package]]
-name = "daoli-wen4-elab"
-version = "0.1.0"
-dependencies = [
- "daoli-kernel-v2",
- "daoli-seed",
- "daoli-wen4-goal",
-]
 
 [[package]]
 name = "daoli-wen4-goal"

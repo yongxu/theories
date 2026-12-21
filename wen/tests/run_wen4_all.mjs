@@ -4,12 +4,10 @@
  *
  * Usage:
  *   node --no-maglev wen/tests/run_wen4_all.mjs
- *   node --no-maglev wen/tests/run_wen4_all.mjs --with-legacy-wen4-elab
  *
- * Phase C-2 archival: retired (C) `daoli-wen4-exec`, `wen4-kernel/`, and `wen4-compiler/`
- * gates were removed upon archival into `wen/history/wen4-archive/`. Legacy (C)
- * `daoli-wen4-elab` (`cargo-test-daoli-wen4-elab`) is removed from default
- * `cargo-test-wen4-workspace` and skipped unless `--with-legacy-wen4-elab` or `--only` is passed.
+ * Phase C-2/C-3 archival: retired (C) `daoli-wen4-exec`, `wen4-kernel/`, `wen4-compiler/`
+ * (Phase C-2) and `daoli-wen4-elab`, `daoli-wen-port` (Phase C-3) were archived into
+ * `wen/history/wen4-archive/` and their gates removed from this runner.
  *
  * Per change, run only the gates for what you touched (AGENTS.md rule 6):
  *   node --no-maglev wen/tests/run_wen4_all.mjs --list
@@ -29,7 +27,6 @@ const repoRoot = path.resolve(wenDir, "..");
 
 const argv = process.argv.slice(2);
 const args = new Set(argv);
-const withLegacyWen4Elab = args.has("--with-legacy-wen4-elab");
 const listOnly = args.has("--list");
 // --only a,b  |  --only=a,b  (repeatable): run just the named gates.
 const only = new Set();
@@ -110,14 +107,6 @@ const steps = [
       "daoli-seed",
     ],
     extraEnv: { RUSTFLAGS: "-D warnings" },
-  },
-  {
-    // Legacy (C) elaborator crate: skipped by default in Phase C-2 unless --with-legacy-wen4-elab or --only.
-    name: "cargo-test-daoli-wen4-elab",
-    cmd: "cargo",
-    args: ["test", "--manifest-path", "wen/Cargo.toml", "-p", "daoli-wen4-elab"],
-    extraEnv: { RUSTFLAGS: "-D warnings" },
-    skipIf: () => !onlyGiven && !withLegacyWen4Elab,
   },
   {
     name: "compression-tree-spec-gate",

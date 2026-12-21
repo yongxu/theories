@@ -957,7 +957,7 @@ node --no-maglev wen/tests/run_wen4_all.mjs \
   --only retirement-inventory,wen-bridges-verify
 ```
 
-不启用账本写入或允许回退的环境变量。两套账本的实际检查见 [`fidelity_ledger.rs`](../../../wen/crates/daoli-wen4-elab/tests/fidelity_ledger.rs#L939-L969)、[`noop_ledger.rs`](../../../wen/history/wen4-archive/daoli-wen4-exec/tests/noop_ledger.rs#L582-L636)。
+不启用账本写入或允许回退的环境变量。两套账本的实际检查见 [`fidelity_ledger.rs`](../../../wen/history/wen4-archive/crates/daoli-wen4-elab/tests/fidelity_ledger.rs#L939-L969)、[`noop_ledger.rs`](../../../wen/history/wen4-archive/daoli-wen4-exec/tests/noop_ledger.rs#L582-L636)。
 
 **停止条件：** 基线存在未解释的不一致，先隔离该不一致。禁止用重写账本消除失败。
 
@@ -1126,7 +1126,7 @@ node --no-maglev wen/tests/run_wen4_all.mjs \
   --only cargo-test-wen-native-crates,retirement-inventory,wen-bridges-verify
 ```
 
-若修改现役展开器、`wen-ti`、`wen-li`、`wen-referee`、`wen-skin` 等影响迁移账本的组件，[`wen/crates/daoli-wen-port/tests/ledger.rs`](../../../wen/crates/daoli-wen-port/tests/ledger.rs#L4-L11) 还明确要求运行被忽略的完整测量：
+若修改现役展开器、`wen-ti`、`wen-li`、`wen-referee`、`wen-skin` 等影响迁移账本的组件，[`wen/crates/daoli-wen-port/tests/ledger.rs`](../../../wen/history/wen4-archive/crates/daoli-wen-port/tests/ledger.rs#L4-L11) 还明确要求运行被忽略的完整测量：
 
 ```bash
 cargo test --manifest-path wen/Cargo.toml \
