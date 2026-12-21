@@ -149,6 +149,10 @@
 
 ---
 
+### 读数一样，差别去了哪里？
+
+在[同读数保差](../formal/Dao/Learning/Neural/ResidualReadout.lean)里，要求同一读数下的差向量逐对原样保留，恰好得到按读数写入增量的表示。换成有限分布，能从额外记录取回多少 KL，见 [WriteTrace](../formal/Dao/Analysis/Probability/WriteTrace.lean)。再问「当事人能否选到该读的那一项」就得交代[何时知道题目](../formal/Dao/Analysis/Decision/DelayedQuestion.lean)和[谁知道搭档的起点](../formal/Dao/Alignment/Theory/LearnedReading.lean)。四个结果在[交班的尺度上](design/REDISCOVERING-CONCEPTS.zh.md#findings)相遇。
+
 <a id="appendix-pillars"></a>
 ## 附录　四柱检索索引与术语对照
 
