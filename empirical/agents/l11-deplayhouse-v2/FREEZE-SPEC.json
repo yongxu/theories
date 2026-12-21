@@ -1,0 +1,10 @@
+{
+  "locked_sha256": {
+    "PROTOCOL.md": "e60be26549748ae3193b817f95558c26de07081a3ea47877e852fe303da67539",
+    "results/l11_v2_report.json": "96a7e39fdacffbcd74d58322d49ceb044a8fcb162665af0c21aa074339bc0f36",
+    "run_l11_v2_suite.py": "7b4022b3d5fd6a88de73819152f6e571613180f42f653f6ebbcdaecc657e6a9c",
+    "test_l11_v2_suite.py": "2548c42874fb7c9bfe7fda6bf7c37cb6a2d987d8bb0f0c914ea7e180f934c5e0"
+  },
+  "note": "Deterministic replay integrity seal (NOT prospective blind external validation).",
+  "schema": "L11-DEPLAYHOUSE-V2-FREEZE-SPEC"
+}
