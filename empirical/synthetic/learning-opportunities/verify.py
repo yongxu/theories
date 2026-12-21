@@ -132,10 +132,17 @@ if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--replay",action="store_true",help="Also regenerate all scored paths from saved models")
     parser.add_argument("--refit",action="store_true",help="Additionally repeat the two CPU training batches")
+    parser.add_argument("--replies",action="store_true",help="Only replay the post hoc reply comparisons")
     args=parser.parse_args()
+    if args.replies and (args.refit or args.replay):
+        parser.error("--replies is a separate focused check")
     with TemporaryDirectory(prefix="learning-opportunities-") as folder:
         tmp=Path(folder)
         HOME = frozen_copy(tmp / "snapshot")
+        if args.replies:
+            run("-m", "unittest", "-v", "test_protocol", "test_cost_of_reply", "test_disagreement",
+                "test_one_round")
+            sys.exit(0)
         local(tmp)
         if args.replay:
             replay(tmp)
