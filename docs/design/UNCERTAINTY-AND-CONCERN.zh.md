@@ -165,3 +165,12 @@ $$
 在目前的材料上，可以收住三句话。第一，只要要求绝不漏，极小的非零可能仍然有力。第二，容许很小的风险，原来的整份名单有时就已不足以表达判断。第三，在有根据的界内，可以不诉诸「永不」而排除某一类自保解释。至于人或 AI 第一次愿意把别人的遭遇本身当作理由，这轮还没有观察到它的诞生。
 
 **核对范围**　两组 Lean 定理分别见[私益与预付费](../../formal/Dao/Analysis/Decision/PrivateRisk.lean)及[及时回应](../../formal/Dao/Analysis/Decision/TimelyReply.lean)。航表按题设精确复算，从根目录运行 `python3 -B -m unittest discover -s empirical/agents/concern-contrast -p 'test_return*.py'`。没有新增真人或 AI 试读，没有把构造的概率当作受访者的估计。
+
+<a id="paper"></a>
+## 待写的 Alignment 论文
+
+> 一个越来越聪明的系统，完全可能越来越善于预测别人，却越来越善于消除那些会使自己改变方向的信号。
+
+2026-12-21，Ren 在 AI 协作者这句话旁批注「对的，这个我们应该写一篇paper，把这个记下来，这个对alignment非常的重要，但是我们暂时还不需要在这个session里面展开。」
+
+暂题《当预测越来越准，纠正却越来越难》。此处只留选题。将来接手可从[谁改变了后来还能听到什么](REASON-AND-SIGNALS.zh.md#future-evidence)查回讨论。
