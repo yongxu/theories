@@ -1,4 +1,4 @@
-"""Compile the coverage argument against the actual Boolean replay in isolation."""
+"""Compile the coverage and partial-information arguments against the actual Boolean replay in isolation."""
 import os
 from pathlib import Path
 import subprocess
@@ -14,6 +14,7 @@ class ReviewCoverage(unittest.TestCase):
         with tempfile.TemporaryDirectory() as work:
             for module, names in [
                 ("ClaimReplay", ("counterexamples", "support")),
+                ("InquiryLimits", ("refutedIff", "holdsIff", "vacuousIff")),
                 ("ReviewCoverage", ("allIff", "holdsIff", "twoRowsNeeded", "sameSupport")),
             ]:
                 result = subprocess.run(
