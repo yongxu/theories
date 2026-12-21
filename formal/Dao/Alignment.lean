@@ -48,6 +48,7 @@ import Dao.Alignment.Theory.SelfRevision
 import Dao.Alignment.Theory.OpenDuties
 import Dao.Alignment.Theory.Retry
 import Dao.Alignment.Theory.ScopeOfService
+import Dao.Alignment.Theory.KeepingOptions
 import Dao.Alignment.Theory.LastChance
 import Dao.Alignment.Theory.ReviewDepth
 import Dao.Alignment.Theory.InquiryBoundary
