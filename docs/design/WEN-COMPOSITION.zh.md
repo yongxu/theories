@@ -161,7 +161,7 @@ u ≈ u′，v ≈ v′   ⇒   合(u,v) ≈ 合(u′,v′)
 
 设甲只欲鱼，乙只欲熊掌。这是为检验作用域而造的例子，刻意区别于《孟子》说两者皆欲的原句。如果把「所」直接作用到关系 V(x,y) 上，[模型的 `suoPatientImage`](../../formal/Dao/Core/WenSemantics/FocusCombinators.lean#L831)给出「存在某个 x 欲 y」，鱼和熊掌都在里面。要回答甲的「我所欲」，应当先把关系限制在 x = 甲，再取像，或直接取 V(甲,y)。一旦只剩不分人的物品集合，便无法从中复原各人的愿望。原句碰巧两样都要，恰好遮住了这个区别。
 
-[文4的组合式](../../wen/crates/daoli-wen4-goal/src/combinator.rs#L683)确能保存「主君所见」里的施事。再往下查，[单绑定且无引语的特定目标分支](../../wen/crates/daoli-wen4-goal/src/compiler.rs#L1943)从句中匹配已注册的「P者」或「所P」片段，单用该片段重建。对普通一元谓词，[辅助函数](../../wen/crates/daoli-wen4-goal/src/combinator.rs#L1110)和[对应展开分支](../../wen/crates/daoli-wen4-elab/src/elab.rs#L2640)可得到「对任意 x，由 P(x) 可得存在 y 使 P(y)」。[现成例子](../../wen/crates/daoli-wen4-elab/tests/corpus_tests.rs#L1182)分别检查「同蕴者」和「所见」的存在见证。它们不足以证明人换了以后，欲求对象会跟着换。这是源码检查和纸面反例，本轮没有把「我所欲」送入该分支，也未发现原生解析器把它错译的实测证据。
+[文4的组合式](../../wen/crates/daoli-wen4-goal/src/combinator.rs#L683)确能保存「主君所见」里的施事。再往下查，[单绑定且无引语的特定目标分支](../../wen/crates/daoli-wen4-goal/src/compiler.rs#L1943)从句中匹配已注册的「P者」或「所P」片段，单用该片段重建。对普通一元谓词，[辅助函数](../../wen/crates/daoli-wen4-goal/src/combinator.rs#L1110)和[对应展开分支](../../wen/history/wen4-archive/crates/daoli-wen4-elab/src/elab.rs#L2640)可得到「对任意 x，由 P(x) 可得存在 y 使 P(y)」。[现成例子](../../wen/history/wen4-archive/crates/daoli-wen4-elab/tests/corpus_tests.rs#L1182)分别检查「同蕴者」和「所见」的存在见证。它们不足以证明人换了以后，欲求对象会跟着换。这是源码检查和纸面反例，本轮没有把「我所欲」送入该分支，也未发现原生解析器把它错译的实测证据。
 
 [文4处置表](nature-of-wen/30-wen4-vs-v5-disposition.zh.md)与[归档说明](../../wen/history/wen4-archive/README.md)区分保留的目标层、兼容用展开器、已归档执行器和原生路径。旧执行遗漏账不能算到今天的原生引擎头上，原生证明也不能反向担保旧文4每句保真。
 

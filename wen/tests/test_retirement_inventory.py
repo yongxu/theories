@@ -321,7 +321,7 @@ class OracleRegistry(unittest.TestCase):
         oracles, errors = ri.load_oracles(ri.WorkTree(ri.ROOT))
         self.assertEqual(errors, [])
         ids = {o["id"] for o in oracles}
-        self.assertIn("daoli-wen-port-ledger", ids)
+        self.assertNotIn("daoli-wen-port-ledger", ids)
         self.assertIn("phase4b-proof-oracles", ids)
 
     def test_phase4b_lists_every_oracle_and_cert_source_it_opens(self) -> None:

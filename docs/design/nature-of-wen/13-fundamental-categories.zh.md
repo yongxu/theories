@@ -143,7 +143,7 @@
 
 - **病灶诊断（`[读码·已核]`）：**  
   仓库旧栈中这五件事确实裂成了五个互不相通的代码世界：
-  - **证：** `daoli-wen4-elab`（含 [`elab.rs#L3552`](../../../wen/crates/daoli-wen4-elab/src/elab.rs#L3552) 第 6 路模板与恒真骨架，[`DE-27`](../../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md#L141)）+ `daoli-kernel-v2` + `daoli-wen-ti/li`；
+  - **证：** `daoli-wen4-elab`（含 [`elab.rs#L3552`](../../../wen/history/wen4-archive/crates/daoli-wen4-elab/src/elab.rs#L3552) 第 6 路模板与恒真骨架，[`DE-27`](../../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md#L141)）+ `daoli-kernel-v2` + `daoli-wen-ti/li`；
   - **懂：** `daoli-wen-dong` 为绕过 `DuplicateFace` 被迫粘贴 95 行 `twin_gates`（[`verdict.rs#L224`](../../../wen/crates/daoli-wen-dong/src/verdict.rs#L224)）；
   - **说：** `daoli-wen-dong` 只产出 `定/未`、无法自主搜 `缺`（[`ONE-WEN §6 L175`](../wen-unification/ONE-WEN.zh.md#L175)），且缺少带 `Alt` 的 `验路` 探针与期限；
   - **行：** `daoli-wen4-exec` 另起一套无类型 `立运曰` 解析器，导致 `wen4-kernel` 静默丢弃 `24.71%` 子句（[`DE-28`](../../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md#L142)）；

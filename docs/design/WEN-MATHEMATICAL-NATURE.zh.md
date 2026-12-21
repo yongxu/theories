@@ -8,7 +8,7 @@
 
 - [原生 .wenz](../../wen/crates/daoli-wen-skin/src/ast.rs) 有十二类表层项。中文和英文共享展开规则，[文言](../../wen/crates/daoli-wen-skin/tests/classical_gates.rs#L77)回读的是签名，沿用原正文。五份语料共 1,097 项，删掉「闭蕴破证」里的「非」仍合语法，原证已不适用。[理](../../wen/crates/daoli-wen-li/src/lib.rs)检查依赖类型与归纳规则，[体](../../wen/crates/daoli-wen-ti/src/store.rs#L396)检查依赖，所依的验、愿、闻、运、归不可暗中抹去。[懂与说](../../wen/crates/daoli-wen-dong/src/lib.rs)从已核的构造重建前提和可代入处。一份证明用了某前提，结论是否非它不可还需另问。
 - [原生账本](../../wen/spec/native_port_ledger.json)记 541 条律，539 条纯理经[另一核复核和 Lean 导出](../../wen/crates/daoli-wen-referee/src/lib.rs)。[与 Dao 的对应](../../wen/bridges/README.md#grades-of-correspondence)又要另证。[30 项登记](../../wen/spec/bridges_ledger.json)有 9 项逐项等价、19 项特例（可能兼有弱化）、2 项弱化。后两类只登记从 Dao 推到《文》的方向，也有[两条合推回去](../../wen/bridges/GfpFixed.lean#L260)的证明。Lean 是独立检查器，Dao 是用它写的理论库。Linux 是可运行这些程序的宿主之一。字义[图谱](../../wen/atlas/README.md)的名称能找到定理，还需核对给它的解释。
-- 早期 .wenc 的[四壁分层证](../../wen/wen-native/01_c1_four_laws.wenz#L3834)移植时保留了命题，删去逐项格与跨层述，直接用展隙。旧 .wen4 的[陈述账本](../../wen/spec/statement_fidelity_ledger.json)另有 256 份证书，84 核对原句，148 核对骨架，24 核对模板。比如[全变差](../../wen/crates/daoli-wen4-elab/src/elab.rs#L3660)挑出双币模板，却没有把原句的分布传进去。这个分母只属于该账本。漏掉 368 个子句的旧编译器[已经归档](../../wen/history/wen4-archive/README.md)。
+- 早期 .wenc 的[四壁分层证](../../wen/wen-native/01_c1_four_laws.wenz#L3834)移植时保留了命题，删去逐项格与跨层述，直接用展隙。旧 .wen4 的[陈述账本](../../wen/spec/statement_fidelity_ledger.json)另有 256 份证书，84 核对原句，148 核对骨架，24 核对模板。比如[全变差](../../wen/history/wen4-archive/crates/daoli-wen4-elab/src/elab.rs#L3660)挑出双币模板，却没有把原句的分布传进去。这个分母只属于该账本。漏掉 368 个子句的旧编译器[已经归档](../../wen/history/wen4-archive/README.md)。
 
 ## 在动手之前，先写下能推翻判断的改动
 

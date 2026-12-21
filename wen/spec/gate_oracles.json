@@ -3,19 +3,6 @@
   "meaning": "Checks that are NOT among the named gates of wen/tests/run_wen4_all.mjs, each with what it guards and who owns it. A retirement must not drop one of these silently: wen/scripts/retirement_inventory.py --check fails if a file listed here no longer exists, or if an id here is one of the named gates. 'owner' is the line that decides when the check runs and answers for it; 协调线 (the coordination line of KERNEL-0-PLAN) holds every check until a lane is named for it. 'runs_in' says where the check runs today.",
   "oracles": [
     {
-      "id": "daoli-wen-port-ledger",
-      "command": "CARGO_BUILD_JOBS=2 RUSTFLAGS='-D warnings' cargo test --manifest-path wen/Cargo.toml -p daoli-wen-port -- --test-threads=1",
-      "guards": "The native port ledger agrees with what it records: the prelude and the two ported files match the ledger; the ledger's theorems are the fidelity ledger's; its totals are the sums of its entries; hand-made declarations cross both checkers and come back the same; every construct without a native form is refused by name; a chronicle notice is a posit behind the wall. Run whenever a ledger is touched (KERNEL-0-PLAN section 10).",
-      "owner": "协调线",
-      "runs_in": "wen/tests/run_all.mjs stage 1 in full mode (cargo test on the whole wen/Cargo.toml workspace, no -p; daoli-wen-port is a member); not in run_wen4_all.mjs (cargo-test-wen-native-crates leaves daoli-wen-port out); by hand with the command above",
-      "files": [
-        "wen/crates/daoli-wen-port/tests/ledger.rs",
-        "wen/crates/daoli-wen-port/tests/translator.rs",
-        "wen/spec/native_port_ledger.json",
-        "wen/spec/statement_fidelity_ledger.json"
-      ]
-    },
-    {
       "id": "phase4b-proof-oracles",
       "command": "python3 -B wen/scripts/verify_phase4b_proofs.py",
       "guards": "The three Phase 4B theorems (taint preserved across erasure and lowering, tri-surface round trip, finite-witness replay and kernel soundness) compile, match independent type oracles and have an empty transitive axiom report; the compact certificate sources agree with the rich proofs (TaintCorrespondence, SurfaceCorrespondence); without --standalone-only, the kernel exports dumped by test_phase4b_proofs.mjs match the export_* oracles. The files below are every file the command opens, the computed names (ORACLES / f\"{stem}.lean\", f\"export_{stem}.lean\") spelled out. cert_sources/Finite.lean and FiniteRows.lean are read by finite_cert.py and finite_rows.py, not by this command.",

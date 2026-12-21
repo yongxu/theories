@@ -38,7 +38,7 @@
 ### 2.1 两面红牌镜子：假语法模板（`DE-27`）与静默擦除伪自举（`DE-28`）
 
 1. **假语法模板（`DE-27`，[`statement_fidelity_ledger.json`](../../../wen/spec/statement_fidelity_ledger.json)）：** `[实证锚点]`  
-   全仓 52 个 `.wen4` 文件中 9 个编译失败；256 条定理证书里**只有 84 条（`checks_the_written_sentence: 84`）真正把纸上原句降成对应核项**，其余 **172 条未形式化**（`148` 条落入 `RelationalSkeleton` 恒真式骨架 + `24` 条走 `template` 形状模板），其中 `wen4-li` 仅 `1/72`、`wen4-meta` 仅 `1/60`、`wen4-seed-spec` 为 `0/23`。正如 [`ONE-WEN.zh.md`](../wen-unification/ONE-WEN.zh.md#L78-L80) 与 [`elab.rs`](../../../wen/crates/daoli-wen4-elab/src/elab.rs) 所揭露的：第 6 路看到「模块有三个以上自然数字段记录且文本含『至』和『之映』」就直接调用手写的 `synthesize_retentive_safe_theorem`，陈述正文与证明步骤不决定核内定理；另一条兜底路只扫「若…则」就送进 `P → P`。**表面全绿，实则在用模板演「过家家」。**
+   全仓 52 个 `.wen4` 文件中 9 个编译失败；256 条定理证书里**只有 84 条（`checks_the_written_sentence: 84`）真正把纸上原句降成对应核项**，其余 **172 条未形式化**（`148` 条落入 `RelationalSkeleton` 恒真式骨架 + `24` 条走 `template` 形状模板），其中 `wen4-li` 仅 `1/72`、`wen4-meta` 仅 `1/60`、`wen4-seed-spec` 为 `0/23`。正如 [`ONE-WEN.zh.md`](../wen-unification/ONE-WEN.zh.md#L78-L80) 与 [`elab.rs`](../../../wen/history/wen4-archive/crates/daoli-wen4-elab/src/elab.rs) 所揭露的：第 6 路看到「模块有三个以上自然数字段记录且文本含『至』和『之映』」就直接调用手写的 `synthesize_retentive_safe_theorem`，陈述正文与证明步骤不决定核内定理；另一条兜底路只扫「若…则」就送进 `P → P`。**表面全绿，实则在用模板演「过家家」。**
 2. **静默擦除死 DSL（`DE-28`，[`exec_noop_ledger.json`](../../../wen/spec/exec_noop_ledger.json)）：** `[实证锚点]`  
    `立运曰` 执行编译器在 16 个文件 219 例程 4,038 条子句中，经 Round 2B 修复后仍有 **368 句（`9.11%`）被静默丢弃**为 `NoOp`/跳过（其中 `wen4-kernel` 高达 **`24.71%` = `194/785`**），另有 **482 次静默回落**（变量/字段读 `0` 等）。更要命的是，[`docs/LOOP.md`](../../LOOP.md#L23) 指明 **`stage1 == stage2 == stage3` 的逐比特自举不动点当时就已经成立，却同时带着超过两成的核子句静默丢失**——这说明「自举跑通 / DSL 语法不报错」绝不等于「语义保真」。
 

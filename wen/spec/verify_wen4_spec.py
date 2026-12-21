@@ -449,8 +449,8 @@ def verify_grammar_v1(grammar: dict) -> None:
         isinstance(import_forms, list)
         and len(import_forms) == 1
         and import_forms[0].get("head") == "引"
-        and import_forms[0].get("shared_identically_by") == ["daoli-wen4-goal", "daoli-wen4-elab"],
-        "module_import_forms must declare the single cross-file form 引, shared by goal and elab",
+        and import_forms[0].get("shared_identically_by") == ["daoli-wen4-goal"],
+        "module_import_forms must declare the single cross-file form 引 owned by daoli-wen4-goal (daoli-wen4-elab archived in Phase C-3)",
     )
     import_codes = import_forms[0].get("error_codes", [])
     require(
@@ -463,7 +463,6 @@ def verify_grammar_v1(grammar: dict) -> None:
         (crates_dir / crate / "src" / "module_loader.rs").read_text(encoding="utf-8")
         for crate in import_forms[0]["shared_identically_by"]
     ]
-    require(loaders[0] == loaders[1], "module_loader.rs differs between daoli-wen4-goal and daoli-wen4-elab")
     for code in import_codes:
         require(code in err_codes, f"mandatory_error_codes missing import code {code}")
         require(f'"{code}"' in loaders[0], f"module_loader.rs does not define import code {code}")
@@ -474,8 +473,8 @@ def verify_grammar_v1(grammar: dict) -> None:
         and power.get("exponent_carrier") == "自然数"
         and power.get("base_carriers") == ["自然数", "有理"]
         and power.get("non_nat_exponent_error") == "E-TYPE-MISMATCH"
-        and power.get("shared_identically_by") == ["daoli-wen4-goal", "daoli-wen4-elab"],
-        "power_form must declare a 自然数 exponent over 自然数/有理 bases, rejected otherwise with E-TYPE-MISMATCH",
+        and power.get("shared_identically_by") == ["daoli-wen4-goal"],
+        "power_form must declare a 自然数 exponent over 自然数/有理 bases, rejected otherwise with E-TYPE-MISMATCH (daoli-wen4-elab archived in Phase C-3)",
     )
     for crate in power["shared_identically_by"]:
         dep_src = (crates_dir / crate / "src" / "dep_expr.rs").read_text(encoding="utf-8")
@@ -499,12 +498,12 @@ def verify_grammar_v1(grammar: dict) -> None:
     )
     dep_exprs = [
         (crates_dir / crate / "src" / "dep_expr.rs").read_text(encoding="utf-8")
-        for crate in ("daoli-wen4-goal", "daoli-wen4-elab")
+        for crate in ("daoli-wen4-goal",)
     ]
     for src in dep_exprs:
         require(
             "pub fn applied_predicate" in src and "let is_pred = ret_ty == Term::prop()" in src,
-            "dep_expr.rs of both crates must lower predicates and guard their application",
+            "daoli-wen4-goal/src/dep_expr.rs must lower predicates and guard their application",
         )
 
     decl04 = next(f for f in grammar["top_level_forms"] if f["id"] == "DECL-04")

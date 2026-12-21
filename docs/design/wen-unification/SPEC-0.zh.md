@@ -40,7 +40,7 @@
 > | `LI` | [`wen/crates/daoli-wen-li/src/`](../../../wen/crates/daoli-wen-li/src/) |
 > | `SK` | [`wen/crates/daoli-wen-skin/src/`](../../../wen/crates/daoli-wen-skin/src/) |
 > | `RF` | [`wen/crates/daoli-wen-referee/src/`](../../../wen/crates/daoli-wen-referee/src/) |
-> | `E4` | [`wen/crates/daoli-wen4-elab/src/`](../../../wen/crates/daoli-wen4-elab/src/) |
+> | `E4` | [`wen/crates/daoli-wen4-elab/src/`](../../../wen/history/wen4-archive/crates/daoli-wen4-elab/src/) |
 > | `SEED` | [`wen/crates/daoli-seed/src/`](../../../wen/crates/daoli-seed/src/) |
 > | `DAO` | [`formal/Dao/Core/`](../../../formal/Dao/Core/) |
 > | `BR` | [`wen/bridges/`](../../../wen/bridges/) |
@@ -88,7 +88,7 @@
 | 不收尾的表层步骤各自产出一段可辨认的子项。收尾的 `算得 X` 不看 X。`由 A、B、C` 不限制算术能看到的假设。另有四种步骤被合并或自动补上 | ONE-WEN §11〔开放〕 | 〔实测·G〕（归纳、分枝、举证三种步骤的项形只读了代码） | §11 |
 | 原生语料：13 个单元，187 个条目，0 个设定。按墙：185 纯、1 `验`、1 `愿`；没有条目用第 4 位。11 个纯单元的 184 个条目都进了 `kernel-v2` 的证书环境并被检查，其中 181 个出条目对着面上的目标。有一个纯条目（`参无关`）住在非纯单元里，从未被 `kernel-v2` 检查 | 计数是按行首数的 | 〔实测·G〕 | §6、§12 |
 | 导出的 Lean 文本有人运行了：桥的验证器重新生成导出，逐字节比对，再用 Lean 编译 `BR verify_bridges.py:140–151、317` | 「没有找到哪个门去运行它」 | 〔实测·桥〕。仍没有任何门调用这个验证器 `BR README.md:114` | §4、§12 |
-| 每条 `.wen4` 定理走哪一路，有了台账：58 个文件（15 个展开失败），256 条定理，82 条带类型、26 条模板、148 条骨架；14 个类型为 `True` 的开放算子 | 「没有逐条打印」 | 〔读码〕[`statement_fidelity_ledger.json`](../../../wen/spec/statement_fidelity_ledger.json) 的 `totals.overall`；它的棘轮在 [`fidelity_ledger.rs`](../../../wen/crates/daoli-wen4-elab/tests/fidelity_ledger.rs)，本版没有跑 | §5、§9、§12 |
+| 每条 `.wen4` 定理走哪一路，有了台账：58 个文件（15 个展开失败），256 条定理，82 条带类型、26 条模板、148 条骨架；14 个类型为 `True` 的开放算子 | 「没有逐条打印」 | 〔读码〕[`statement_fidelity_ledger.json`](../../../wen/spec/statement_fidelity_ledger.json) 的 `totals.overall`；它的棘轮在 [`fidelity_ledger.rs`](../../../wen/history/wen4-archive/crates/daoli-wen4-elab/tests/fidelity_ledger.rs)，本版没有跑 | §5、§9、§12 |
 | `kernel-v2` 的 ι 在带指标的族上代换错了变量，已修（`5c66dc3d92`），连同十二条测试 | 「ι 的逐情形对照没有做」 | 〔读码〕[`iota_indexed_ih.rs`](../../../wen/crates/daoli-kernel-v2/tests/iota_indexed_ih.rs)。同一组例子已搬到两核的差分里（[`differential_indexed.rs`](../../../wen/crates/daoli-wen-referee/tests/differential_indexed.rs)，`c0de13818b` 起），见 §3.7 第 3 条 | §3 |
 | 加固之前，`kernel-v2` 在递归出现处不比参数，收下非一致的 `nest : (A : Type) → P Nat → P A`，并由此检查通过一个空类型的闭项。这是健全性的缺陷，不只是读法不同。`wen-li` 一直拒它 | 〔论证，未试〕（§3.7 第 4 条） | 〔实测·加固〕先由 `5737196a02` 的差分钉住，`05ac33a36d` 修掉；现在两核都拒 | §3 |
 | 加固之后，两核还有两处判决不同：自指处的参数，`wen-li` 按可换比、`kernel-v2` 按字面比；归纳条目单独给的签名，`wen-li` 先查它是类型，裁判只按定义等同把它与元数比，于是收下 `let x : Nat := Type in Type`。两处都已改成一致（`9d852b52f5`） | 没有 | 〔实测·加固〕 | §3 |
@@ -1144,7 +1144,7 @@ F self x = (λ _ : 数. 0) (self x)        B′ x r = 0
 
 今天已有的两样〔读码〕：
 
-- [`statement_fidelity_ledger.json`](../../../wen/spec/statement_fidelity_ledger.json) 和它的棘轮 [`fidelity_ledger.rs`](../../../wen/crates/daoli-wen4-elab/tests/fidelity_ledger.rs)`:1–22`。它按**路**分类：每条定理记下产生核目标的那条路和那条路的类别（带类型、模板、骨架），以及每个类型为 `True` 的开放算子。类别变差、新增的定理不是带类型的、原来能展开的文件现在失败，都判为回退。它不是逐句的保真证明：「带类型」说的是那条路会把操作数降成核项。
+- [`statement_fidelity_ledger.json`](../../../wen/spec/statement_fidelity_ledger.json) 和它的棘轮 [`fidelity_ledger.rs`](../../../wen/history/wen4-archive/crates/daoli-wen4-elab/tests/fidelity_ledger.rs)`:1–22`。它按**路**分类：每条定理记下产生核目标的那条路和那条路的类别（带类型、模板、骨架），以及每个类型为 `True` 的开放算子。类别变差、新增的定理不是带类型的、原来能展开的文件现在失败，都判为回退。它不是逐句的保真证明：「带类型」说的是那条路会把操作数降成核项。
 - 桥上对重述的陈述的检查（`BR README.md:12–15、23–33、93–105`）。《文》一侧的陈述逐项重述；Lean 里的守卫核对重述的陈述就是导出定理的类型（只差绑定的名字和种类）；验证器把绑定的名字与 `.wenz` 源比对，并核对源里有那一对中英文名。这是对原生 `.wenz` 这条源路、在架了桥的律上的检查。今天只有一条桥。
 
 **规则 12.6**〔已定·本稿〕一边接受、一边被拒：结果是 `未`，原因写「两个检查器不一致」，并且这是一个要查的缺陷，在某个检查器里，或在翻译里。任何一边耗尽或不支持：也是 `未`，但不是缺陷。都不给徽章。
@@ -1197,7 +1197,7 @@ F self x = (λ _ : 数. 0) (self x)        B′ x r = 0
 - `TI`：[`node.rs`](../../../wen/crates/daoli-wen-ti/src/node.rs)、[`types.rs`](../../../wen/crates/daoli-wen-ti/src/types.rs)、[`wall.rs`](../../../wen/crates/daoli-wen-ti/src/wall.rs) 全文；[`yun.rs`](../../../wen/crates/daoli-wen-ti/src/yun.rs)（1–60、150–300、380–490）；[`store.rs`](../../../wen/crates/daoli-wen-ti/src/store.rs)（20–30、195–240、300–460）。
 - `RF`：[`verify.rs`](../../../wen/crates/daoli-wen-referee/src/verify.rs) 全文；[`linearize.rs`](../../../wen/crates/daoli-wen-referee/src/linearize.rs)（15–50、100–290、340–400、470–500）。
 - `K2`：[`env.rs`](../../../wen/crates/daoli-kernel-v2/src/env.rs)（1004–1160、1373–1700、1735–2032）；[`check.rs`](../../../wen/crates/daoli-kernel-v2/src/check.rs)（74–385、395–657）；[`term.rs`](../../../wen/crates/daoli-kernel-v2/src/term.rs)（14–30、55–90）；[`level.rs`](../../../wen/crates/daoli-kernel-v2/src/level.rs)（360–400）；[`lean_export.rs`](../../../wen/crates/daoli-kernel-v2/src/lean_export.rs)（120–175）；[`dcert.rs`](../../../wen/crates/daoli-kernel-v2/src/dcert.rs)（40–50、1188–1208）；[`iota_indexed_ih.rs`](../../../wen/crates/daoli-kernel-v2/tests/iota_indexed_ih.rs)（文件头、测试名表、783–820、1012–1043、1118–1130、1384–1392、1436–1500）。
-- `E4`：[`elab.rs`](../../../wen/crates/daoli-wen4-elab/src/elab.rs)（1381–1440、2008–2040、2688–2700、3620–3700、3756–3814、4630–4636、4676–4681、6846–6868）；[`universe_head.rs`](../../../wen/crates/daoli-wen4-elab/src/universe_head.rs)（60–82）；[`fidelity_ledger.rs`](../../../wen/crates/daoli-wen4-elab/tests/fidelity_ledger.rs)（1–80）。
+- `E4`：[`elab.rs`](../../../wen/history/wen4-archive/crates/daoli-wen4-elab/src/elab.rs)（1381–1440、2008–2040、2688–2700、3620–3700、3756–3814、4630–4636、4676–4681、6846–6868）；[`universe_head.rs`](../../../wen/history/wen4-archive/crates/daoli-wen4-elab/src/universe_head.rs)（60–82）；[`fidelity_ledger.rs`](../../../wen/history/wen4-archive/crates/daoli-wen4-elab/tests/fidelity_ledger.rs)（1–80）。
 - `SEED`：[`precond.rs`](../../../wen/crates/daoli-seed/src/precond.rs)（600–640、704–740、1060–1075、1094–1165）。
 - `DAO`：[`Observation.lean`](../../../formal/Dao/Core/Kernel/Observation.lean)（28–40、98–135、180–200）；[`CoproductAndCovering.lean`](../../../formal/Dao/Core/Structure/CoveringAndGluing.lean)（664–700、796–830、905–930、940–1010、1040–1062）。
 - 其余：[`verify_bridges.py`](../../../wen/bridges/verify_bridges.py)（130–160、300–330）；[`statement_fidelity_ledger.json`](../../../wen/spec/statement_fidelity_ledger.json)（用脚本数了类别、各路、六个元文件和语料 01、05、06、09 的条目）；[`01_c1_four_laws.wenz`](../../../wen/wen-native/01_c1_four_laws.wenz)（1–10、904–948、1000–1012；另对三个 `.wenz` 文件按行首数了条目）；`归约保义.wen4`（70–100，另按字搜）；`SK` 的 [`elab.rs`](../../../wen/crates/daoli-wen-skin/src/elab.rs)（38–44、538–548、626–642）和 [`table.rs`](../../../wen/crates/daoli-wen-skin/src/table.rs)（140–148）；`li_gates.rs` 的测试名表和 636–700；`native_corpus_e2e.rs`（150–170、232–260）。

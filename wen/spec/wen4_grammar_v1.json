@@ -59,7 +59,7 @@
         "legacy_untyped_form": "立定曰<名>，入<参>属自然数，谓<含同零之命题>。 (the only untyped definition read as a predicate; any other definition without 属<型> lowers to nothing, as before)",
         "parameter_carriers": ["自然数", "整数", "有理", "然否", "命题", "立定域曰 record", "立型曰 ADT"],
         "body": "any proposition of the statement language (同/异/不逾/严不及/逾/非零, 且/或/非/若…则/凡/有…使, applied predicates); with 属命题 also 循<参>而归：于<造子>，<命题>；…合归 by structural recursion",
-        "lowering": "transparent Def λ params. body : Π params, Prop, identical in daoli-wen4-goal and daoli-wen4-elab (shared dep_expr::lower_dep_fn_def)",
+        "lowering": "transparent Def λ params. body : Π params, Prop in daoli-wen4-goal (dep_expr::lower_dep_fn_def; daoli-wen4-elab archived to wen/history/wen4-archive/crates/ in Phase C-3)",
         "application": "<名>于<实参>（与<实参>）*, each argument at its parameter's carrier",
         "type_error_code": "E-TYPE-MISMATCH",
         "proofs": "a goal or hypothesis headed by a predicate is δβ-unfolded where 算得/Farkas classify it; whnf-based steps (得自同, 得左枝/得右枝, 合证, 取, 反设) and 易 (setoid_rewrite δ) see through it"
@@ -320,7 +320,8 @@
   "power_form": {
     "surface": ["<底>幂<指>", "<底>之幂<指>", "<底>平方", "<底>立方"],
     "binding": "幂 紧于 乘 与 益：甲幂次乘乙 读作「甲幂次」乘乙；合成之指须以「」括之，如 甲幂「次益再」",
-    "shared_identically_by": ["daoli-wen4-goal", "daoli-wen4-elab"],
+    "shared_identically_by": ["daoli-wen4-goal"],
+    "archive_note": "daoli-wen4-elab archived to wen/history/wen4-archive/crates/daoli-wen4-elab in Phase C-3 (refs/salvage/wen4-c3-pre-archive-20261222)",
     "base_carriers": ["自然数", "有理"],
     "lowering": {"自然数": "dpow", "有理": "dsrat_pow"},
     "exponent_carrier": "自然数",
@@ -330,7 +331,8 @@
   },
   "shared_universe_header_rule": {
     "deterministic_stateless_rule": true,
-    "shared_identically_by": ["daoli-wen4-goal", "daoli-wen4-elab"],
+    "shared_identically_by": ["daoli-wen4-goal"],
+    "archive_note": "daoli-wen4-elab archived to wen/history/wen4-archive/crates/daoli-wen4-elab in Phase C-3 (refs/salvage/wen4-c3-pre-archive-20261222)",
     "zero_constraint_unification": true,
     "rules": [
       "1. Scan top-level 立通域曰<名> declarations in source order 0..k-1 and assign deterministic Level::Param(0)..Level::Param(k-1).",
@@ -370,7 +372,8 @@
       "module_name_rule": "非空之汉字串；余以「引」起首之句（如带「，」「：」者）仍循常句之径",
       "goal_dfa_action": "RecordImportThenLoadClosure",
       "load_order": "Deterministic 3-color depth-first post-order over the import graph, imports visited in source order; a diamond's shared base is loaded once",
-      "shared_identically_by": ["daoli-wen4-goal", "daoli-wen4-elab"],
+      "shared_identically_by": ["daoli-wen4-goal"],
+      "archive_note": "daoli-wen4-elab archived to wen/history/wen4-archive/crates/daoli-wen4-elab in Phase C-3 (refs/salvage/wen4-c3-pre-archive-20261222)",
       "env_effect": "Dependencies' declarations enter the shared Env before the root module in load order; only the root module's own theorems are emitted; imported theorems are citable by 由<外部定理>",
       "wall_firewall": "A dependency carrying 验 / 愿 / 闻 may be imported only by a module that declares the same walls itself and emits no pure 理 theorem",
       "error_codes": ["E-WEN4-IMPORT-NOT-FOUND", "E-WEN4-IMPORT-CYCLE", "E-WEN4-IMPORT-TAINT-LEAK"]

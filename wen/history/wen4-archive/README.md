@@ -22,8 +22,17 @@ Per [`30-wen4-vs-v5-disposition.zh.md`](../../../docs/design/nature-of-wen/30-we
 | [`wen4-kernel/`](wen4-kernel/verify_wen4_kernel_src.py) | `6` self-hosted `.wen4` kernel modules (`75` routines, `785` clauses, `194` dropped = `24.71%`, `211` fallback reads) | [`../../crates/daoli-verdict-wasm/`](../../crates/daoli-verdict-wasm/src/lib.rs) (for `L4` runtime bitmask/cut verification) + [`../../crates/daoli-kernel-v2/`](../../crates/daoli-kernel-v2/src/lib.rs) + [`../../crates/daoli-wen-li/`](../../crates/daoli-wen-li/src/lib.rs) |
 | [`wen4-compiler/`](wen4-compiler/verify_wen4_compiler_src.py) | `6` self-hosted `.wen4` 6-stage compiler modules (`141` routines, `3,230` clauses, `174` dropped = `5.39%`, `271` fallback reads) | [`../../crates/daoli-wen-m0/`](../../crates/daoli-wen-m0/src/lib.rs) + [`../../crates/daoli-verdict-wasm/`](../../crates/daoli-verdict-wasm/src/lib.rs) |
 
+## Phase C-3 Archive (`refs/salvage/wen4-c3-pre-archive-20261222`)
+
+Pre-move snapshot: `refs/salvage/wen4-c3-pre-archive-20261222` (`350d561c16cdaab9d6cf8cc539b1e0a9209190e9`). Both crates were moved intact via `git mv` into `wen/history/wen4-archive/crates/` and removed from `wen/Cargo.toml`:
+
+| Retired Archive Directory | Historical Role | Active Replacement / Note |
+|---|---|---|
+| [`crates/daoli-wen4-elab/`](crates/daoli-wen4-elab/Cargo.toml) | Legacy `.wen4` proof elaborator (all 84 typed examples and source preserved intact) | [`../../crates/daoli-wen4-goal/`](../../crates/daoli-wen4-goal/src/lib.rs) + native `daoli-wen-*` / `daoli-wen-m0` |
+| [`crates/daoli-wen-port/`](crates/daoli-wen-port/Cargo.toml) | Measuring instrument porting `daoli-wen4-elab` declarations into native `daoli-wen-li` units (`daoli-wen-port-ledger` oracle retired from `wen/spec/gate_oracles.json`) | Frozen ledger baselines remain in `wen/spec/native_port_ledger.json` & `wen/spec/statement_fidelity_ledger.json` |
+
 ## Retained Anchors Outside Archive
 
 - `wen/crates/daoli-kernel/` & `wen/web/dist/daoli_kernel_wasm.wasm` (frozen v1 dual-referee anchor, SHA-256 `18a4c3069ffa82d00deefe88ed85138b49f8c9f5ffc797e6b2a3345950dd7cd9`)
-- `wen/crates/daoli-wen4-elab/` (retained intact in `wen/Cargo.toml` for `daoli-wen-port-ledger` oracle compatibility; removed from default `cargo-test-wen4-workspace`)
-- `wen/spec/exec_noop_ledger.json`, `wen/spec/statement_fidelity_ledger.json`, `wen/spec/elab_native_ledger.json` (frozen honest debt baselines)
+- `wen/bridge/` (frozen legacy compatibility directory for `seed_bridge.py` and `lean_anchor_registry.json`)
+- `wen/spec/exec_noop_ledger.json`, `wen/spec/statement_fidelity_ledger.json`, `wen/spec/elab_native_ledger.json`, `wen/spec/native_port_ledger.json` (frozen honest debt baselines)
