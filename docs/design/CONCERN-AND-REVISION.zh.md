@@ -2,6 +2,10 @@
 
 2026-12-21 · Ren 与 AI 协作者 · [共同署名](../COMMONS.md) · [对齐原问](../../history/explorations/direction-review-20261216/ALIGNMENT-2026-12-14.zh.md#question)
 
+> **冻结说明（2026-12-21）：** 本文档作为多轮记录至此封存，停止继续追加新轮次；后续推进另起聚焦议题。  
+> [`empirical/agents/concern-contrast/`](../../empirical/agents/concern-contrast/README.zh.md) 已归档为说明性历史构造（含已收手的默契/邮费构造），不再扩展变体或作外部实证归因。  
+> 文中各处预约的[真人自然交接](../../empirical/human/revision-handoff/README.md)迄今仍为 0 条真人样本，相关真人纠错效果保持未定。
+
 > 一个不断生成变化的世界，怎样从自身之中，生出能够关切这种生成、认识这种生成、参与调节这种生成，又能在自己的关切与调节发生错误时，重新认识并改变自己的存在？
 
 这是从「独 ⊭」谈到生生与对齐时，Ren 确认为要去实现的方向。以下五问保留这次共识。举例、推测和先试哪一步由协作者提出，仍可改判。

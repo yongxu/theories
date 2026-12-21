@@ -222,6 +222,7 @@ python3 -B -m mirror.local_return
 - 最多 16 型、32 个冲击标签。`initial` 先经过 `prepare` 拍。每轮按 `shocks` 在所有地点同时去掉列明的各型，再走 `gap` 拍，下一轮任一标签均可出现。拍数取 0 至 100 的整数。`gap` 也可为与冲击同键的对象，给每个标签不同的拍数，同一损失可以列成不同标签。例如 `{"甲":2,"乙":3,"丙":2,"丁":3}`。允许消失的一型在本轮被别型重生。若要模拟永久损失，从起点、菜单和各行中一同撤去。
 - `failure` 给当前起点最短的致空经过。`[]` 指准备结束时已空。`kind=exact` 时 `null` 表示没有这种经过。`cost` 是另选起点的最低初始总成本，各型单价为正整数，不计维持代价。`founders` 给出一组最优起点，两项均为 `null` 表示全选也不够。
 - `requirements` 每行给出一条冲击串及能在该串后留有后代的起点。所选各型须与每行相交。逆推超过 4096 个集合，返回 `unknown`，未发现致空经过不构成保证。[原理与限度](../docs/design/UNFORESEEN.zh.md#founders) · [正向对照](tests/test_lineage.py)。`mirror.local_return` 另算[邻位须共同作用的例子](../docs/design/UNFORESEEN.zh.md#site)，不借用单个祖先判据。
+- **封闭有限表边界（`lineage` 及 `inquiry` / `renewal` / `replies` / `choice_examples` 共用）：** 以上命令均为封闭有限表上的确定性诊断计算器（如 `lineage` 限 ≤16 型、≤32 个冲击标签；`inquiry`、`renewal`、`lineage` 均设 4096 状态搜索上限），**不能**刻画菜单外的新变体/新问法生成，也**不**计入有限承载力下的容量竞争。各 Python 计算器仅由有限小表单元测试对照，**尚未证明**与对应 Lean 定理形式等价。
 
 ## 一份证据值不值得留到下一次？
 
