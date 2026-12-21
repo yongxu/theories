@@ -1437,6 +1437,14 @@ fn regression_meta_corpus_gwen_files_pure_li_and_dual_edition() {
             "stratified_meta_level1.gwen",
             include_str!("../../../examples/general/stratified_meta_level1.gwen"),
         ),
+        (
+            "stratified_l0_binders_meta.gwen",
+            include_str!("../../../examples/general/stratified_l0_binders_meta.gwen"),
+        ),
+        (
+            "open_carrier_and_monoid.gwen",
+            include_str!("../../../examples/general/open_carrier_and_monoid.gwen"),
+        ),
     ];
 
     for (name, src) in cases {

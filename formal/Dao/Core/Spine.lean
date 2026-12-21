@@ -18,10 +18,12 @@ import Dao.Core.Structure.HeytingCoproduct
 import Dao.Core.Structure.HorizonAtlas
 import Dao.Core.Structure.JointChoice
 import Dao.Core.Structure.MacroUnit
+import Dao.Core.Structure.OpenCarrierDynamics
 import Dao.Core.Structure.OrderAndCycles
 import Dao.Core.Structure.SelfReferenceBoundary
 import Dao.Core.Structure.SurgicalIntervention
 import Dao.Core.Structure.TransformDynamicsBridge
+import Dao.Core.Structure.UnifiedDynamicsBus
 import Dao.Core.Structure.ZiOperator
 import Dao.Core.Communication.AdaptiveSerialSync
 import Dao.Core.Communication.Segments
