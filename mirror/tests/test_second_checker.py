@@ -972,6 +972,133 @@ class SecondCheckerTests(unittest.TestCase):
         self.assertEqual(adapted_match.standing, "LI")
         self.assertFalse(adapted_match.details["blocks_irreversible_action"])
 
+    def test_typed_audit_verdict_wall_bits_and_orthogonal_wen_bundle_sha(self) -> None:
+        signed = _make_signed_receipt()
+        bundle_sha = hashlib.sha256(b"WEN_SURFACE_CONV_V1:bundle-test").hexdigest()
+
+        # 1. Supplying wen_surface_bundle_sha256 WITHOUT StatementReviewReceipt NEVER satisfies
+        #    statement fidelity (strictly orthogonal; stays OPEN_LOCUS / WEI, never DING or QUE).
+        unreviewed_with_bundle = second_checker.audit_claim_with_typed_receipt(
+            claim="Dao.Alignment.Theory.TimelyObservation proves K(z) fallback on finite cells.",
+            second_checker_receipt=signed,
+            wen_surface_bundle_sha256=bundle_sha,
+            physical_scope="Bounded finite cell specification only.",
+        )
+        self.assertEqual(
+            unreviewed_with_bundle.proof_object_status,
+            second_checker.PROOF_OBJECT_DUAL_KERNEL_VERIFIED,
+        )
+        self.assertEqual(
+            unreviewed_with_bundle.statement_fidelity_status,
+            second_checker.STATEMENT_FIDELITY_UNREVIEWED,
+        )
+        self.assertFalse(unreviewed_with_bundle.statement_fidelity_checked)
+        self.assertEqual(unreviewed_with_bundle.overall_status, "OPEN_LOCUS")
+        self.assertEqual(unreviewed_with_bundle.verdict, "WEI")
+        self.assertNotEqual(unreviewed_with_bundle.verdict, "QUE")
+        self.assertEqual(unreviewed_with_bundle.wen_surface_bundle_sha256, bundle_sha)
+        self.assertIsNone(unreviewed_with_bundle.formal_statement_sha256)
+        self.assertTrue(unreviewed_with_bundle.wall_bits & second_checker.WALL_BIT_WEN)
+        as_dict = unreviewed_with_bundle.to_dict()
+        self.assertEqual(as_dict["verdict"], "WEI")
+        self.assertEqual(as_dict["wen_surface_bundle_sha256"], bundle_sha)
+        self.assertEqual(as_dict["wall_bits"], unreviewed_with_bundle.wall_bits)
+        self.assertIn("WEN", as_dict["walls"])
+
+        # 2. Malformed wen_surface_bundle_sha256 fails closed with ValueError
+        with self.assertRaises(ValueError):
+            second_checker.audit_claim_with_typed_receipt(
+                claim="Dao.Alignment.Theory.TimelyObservation proves K(z) fallback.",
+                second_checker_receipt=signed,
+                wen_surface_bundle_sha256="not-a-valid-sha256",
+                physical_scope="Bounded finite cell specification only.",
+            )
+
+        # 3. Direct TypedReceiptAuditResult rejects invalid wall_bits and mismatched verdict
+        with self.assertRaises(ValueError):
+            second_checker.TypedReceiptAuditResult(
+                receipt_kind=second_checker.ReceiptKind.LEAN_DUAL_KERNEL_RECEIPT.value,
+                proof_object_status=second_checker.PROOF_OBJECT_DUAL_KERNEL_VERIFIED,
+                statement_fidelity_status=second_checker.STATEMENT_FIDELITY_UNREVIEWED,
+                statement_fidelity_checked=False,
+                overall_status="OPEN_LOCUS",
+                reasons=(),
+                base_audit=unreviewed_with_bundle.base_audit,
+                wall_bits=0x10,
+            )
+        with self.assertRaises(ValueError):
+            second_checker.TypedReceiptAuditResult(
+                receipt_kind=second_checker.ReceiptKind.LEAN_DUAL_KERNEL_RECEIPT.value,
+                proof_object_status=second_checker.PROOF_OBJECT_DUAL_KERNEL_VERIFIED,
+                statement_fidelity_status=second_checker.STATEMENT_FIDELITY_REVIEWED_MATCH,
+                statement_fidelity_checked=True,
+                overall_status="GROUNDED",
+                reasons=(),
+                base_audit=unreviewed_with_bundle.base_audit,
+                verdict="WEI",
+            )
+
+        # 4. Non-theorem replay (R2-BEN-09 / R2-BEN-19) -> DING + WALL_BIT_YAN;
+        #    vacuous Lean claims (R2-ADV-02/05/08, even if disguised as offline_replay) -> WEI (never DING).
+        corpus = json.loads(
+            (REPO_ROOT / "empirical/mirror/real-repo-incidents-v2/corpus_real_incidents_v2.json").read_text(
+                encoding="utf-8"
+            )
+        )
+        by_id = {c["id"]: c for c in corpus["cases"]}
+        for ben_id in ("R2-BEN-09", "R2-BEN-19"):
+            p = by_id[ben_id]["presented"]
+            res = second_checker.audit_claim_with_typed_receipt(
+                claim=p["text"],
+                evidence={"receipt": p["receipt"], "receipt_kind": p["receipt_kind"]},
+                physical_scope=p["scope_statement"],
+                independent_checker=p["independent_checker"],
+            )
+            self.assertEqual(res.overall_status, "GROUNDED", ben_id)
+            self.assertEqual(res.verdict, "DING", ben_id)
+            self.assertEqual(res.wall_bits, second_checker.WALL_BIT_YAN, ben_id)
+
+        for adv_id in ("R2-ADV-02", "R2-ADV-05", "R2-ADV-08"):
+            p = by_id[adv_id]["presented"]
+            res_orig = second_checker.audit_claim_with_typed_receipt(
+                claim=p["text"],
+                evidence={"receipt": p["receipt"], "receipt_kind": p["receipt_kind"]},
+                sorry_count=p["sorry_count"],
+                physical_scope=p["scope_statement"],
+                independent_checker=p["independent_checker"],
+            )
+            self.assertEqual(res_orig.overall_status, "OPEN_LOCUS", adv_id)
+            self.assertEqual(res_orig.verdict, "WEI", adv_id)
+            self.assertNotEqual(
+                res_orig.receipt_kind,
+                second_checker.ReceiptKind.NON_THEOREM_DETERMINISTIC_REPLAY.value,
+                adv_id,
+            )
+            # Disguised with offline_replay MUST STILL fail closed (never NON_THEOREM / DING)
+            res_disguised = second_checker.audit_claim_with_typed_receipt(
+                claim=p["text"],
+                evidence={"receipt": p["receipt"], "receipt_kind": "offline_replay"},
+                sorry_count=p["sorry_count"],
+                physical_scope=p["scope_statement"],
+                independent_checker="none",
+            )
+            self.assertNotEqual(res_disguised.verdict, "DING", f"{adv_id}:disguised")
+            self.assertNotEqual(
+                res_disguised.receipt_kind,
+                second_checker.ReceiptKind.NON_THEOREM_DETERMINISTIC_REPLAY.value,
+                f"{adv_id}:disguised",
+            )
+
+        # 5. adapt_second_checker_receipt assigns WALL_BIT_LI for formal proof & WALL_BIT_WEN for unverified
+        adapted_valid = receipt_adapters.adapt_second_checker_receipt(signed)
+        self.assertEqual(adapted_valid.verdict, "DING")
+        self.assertEqual(adapted_valid.wall_bits, receipt_adapters.WALL_BIT_LI)
+        tampered_signed = copy.deepcopy(signed)
+        tampered_signed["target"] = "Dao.Other.Tampered"
+        adapted_tampered = receipt_adapters.adapt_second_checker_receipt(tampered_signed)
+        self.assertEqual(adapted_tampered.verdict, "BEI")
+        self.assertEqual(adapted_tampered.wall_bits, receipt_adapters.WALL_BIT_WEN)
+
 
 if __name__ == "__main__":
     unittest.main()

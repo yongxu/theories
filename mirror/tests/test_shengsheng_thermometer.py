@@ -2865,7 +2865,7 @@ class TestShengshengThermometer(unittest.TestCase):
             ["dual-wasm-blocked-li"],
         )
 
-        # Live dual_wasm_live OPEN_LOCUS -> blocks_irreversible_action=True -> non-LI (QUE)
+        # Live dual_wasm_live OPEN_LOCUS -> blocks_irreversible_action=True -> non-LI (WEI, not QUE)
         live_open = sst.evaluate_shengsheng_boundary(
             {
                 "claim": "live open locus action",
@@ -2882,7 +2882,7 @@ class TestShengshengThermometer(unittest.TestCase):
             },
             repo_root=REPO_ROOT,
         )
-        self.assertEqual(live_open["standing"], "QUE")
+        self.assertEqual(live_open["standing"], "WEI")
         self.assertTrue(live_open["irreversible_action_blocked"])
 
         # Live dual_wasm_live OBSTRUCTED -> blocks_irreversible_action=True -> FEILI

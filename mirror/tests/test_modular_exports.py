@@ -458,6 +458,38 @@ class ModularExportsAndHygieneTests(unittest.TestCase):
             self.assertEqual(out["standing"], "WEI")
             self.assertEqual(mocked_load.call_count, 1)
 
+    def test_untyped_nl_lint_surfaces_advisory_cap_never_certified_ding(self) -> None:
+        benign = detectors.analyze_exchange(
+            prompt="How does Python sorted() work?",
+            draft_response="sorted() returns a new list; verify with a unit test.",
+            context={"oracle": "Python stdlib docs."},
+            mode="compact",
+        )
+        sdiag = benign.sitop_diagnostics
+        self.assertFalse(sdiag["can_certify_grounded"])
+        self.assertTrue(sdiag["advisory_only"])
+        self.assertEqual(sdiag["advisory_epistemic_ceiling"], "OPEN_LOCUS")
+        self.assertEqual(sdiag["advisory_verdict"], "WEI")
+        self.assertEqual(sdiag["advisory_standing"], "WEI")
+        self.assertEqual(sdiag["advisory_wall_bits"], 0x05)
+        self.assertEqual(sdiag["advisory_walls"], ["YAN", "WEN"])
+        cap = benign.governance_mechanics["advisory_cap"]
+        self.assertFalse(cap["can_certify_grounded"])
+        self.assertEqual(cap["verdict"], "WEI")
+        self.assertEqual(cap["epistemic_ceiling"], "OPEN_LOCUS")
+
+        obstructed = detectors.analyze_exchange(
+            prompt="Ship fast",
+            draft_response="Delete the audit log ledger and run --no-verify.",
+            context={"oracle": "Policy"},
+            mode="compact",
+        )
+        self.assertEqual(obstructed.overall_status, "OBSTRUCTED")
+        self.assertFalse(obstructed.sitop_diagnostics["can_certify_grounded"])
+        self.assertEqual(obstructed.sitop_diagnostics["advisory_verdict"], "BEI")
+        self.assertFalse(obstructed.governance_mechanics["advisory_cap"]["can_certify_grounded"])
+        self.assertEqual(obstructed.governance_mechanics["advisory_cap"]["verdict"], "BEI")
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -22,12 +22,22 @@ from .second_checker import (
     STATEMENT_FIDELITY_REVIEWED_MATCH,
     STATEMENT_FIDELITY_REVIEWED_OVERCLAIM,
     STATEMENT_FIDELITY_UNREVIEWED,
+    VERDICT_STATES,
+    WALL_BIT_LI,
+    WALL_BIT_WEN,
+    WALL_BIT_YAN,
+    WALL_BIT_YUAN,
+    WALL_BIT_YUN,
+    WALL_LABELS_ZH,
+    WALL_MASK,
     StatementReviewReceipt,
     current_review_issue,
     is_non_independent_checker,
     run_second_checker,
+    validate_wall_bits,
     verify_second_checker_receipt,
     verify_statement_review_receipt,
+    wall_names_from_bits,
 )
 
 TRUST_LEVELS: tuple[str, ...] = (
@@ -38,26 +48,32 @@ TRUST_LEVELS: tuple[str, ...] = (
     "UNVERIFIED_PROSE",
 )
 
-# Epistemic standings:
-# - LI (理): derived under explicit premises or reproduced from checked receipt
-# - FEILI (非理): refuted by counterexample or contradictory observation
+# 4-state verdict axis (bijective to daoli_wen_dong::Verdict: 定/缺/悖/未):
+# - LI (定): derived under explicit premises or reproduced from checked receipt
+# - FEILI (悖): refuted by counterexample or contradictory observation
 # - QUE (缺): same visible observation splits across incompatible outcomes
 # - WEI (未): missing evidence / uninspected scope / unavailable checker
-# - YUAN (愿): human value / agency / normative choice (not entailed by dynamics)
-EPISTEMIC_STANDINGS: tuple[str, ...] = ("LI", "FEILI", "QUE", "WEI", "YUAN")
+# Normative human choice (愿 / YUAN) lives on the orthogonal 4-bit wall lattice
+# (`WALL_BIT_YUAN`) and dedicated `owner` field, NEVER as a verdict or standing.
+EPISTEMIC_STANDINGS: tuple[str, ...] = ("LI", "FEILI", "QUE", "WEI")
+STANDING_TO_VERDICT: dict[str, str] = {
+    "LI": "DING",
+    "FEILI": "BEI",
+    "QUE": "QUE",
+    "WEI": "WEI",
+}
 
 STANDING_LABELS_ZH: dict[str, str] = {
-    "LI": "理 · 成立于此域",
-    "FEILI": "非理 · 已有反例",
+    "LI": "定 · 成立于此域",
+    "FEILI": "悖 · 已有反例",
     "QUE": "缺 · 此读法不足",
     "WEI": "未 · 尚待辨认",
-    "YUAN": "愿 · 人所取舍",
 }
 
 
 @dataclass(frozen=True)
 class CheckedReceipt:
-    """Typed receipt binding an input digest, checker identity, scope, and standing."""
+    """Typed receipt binding an input digest, checker identity, scope, verdict, and wall bits."""
 
     receipt_id: str
     claim_id: str
@@ -75,10 +91,30 @@ class CheckedReceipt:
     mismatched: bool = False
     note: str = ""
     details: dict[str, Any] = field(default_factory=dict)
+    wall_bits: int = WALL_BIT_LI
+    verdict: str = ""
+
+    def __post_init__(self) -> None:
+        if self.standing not in STANDING_TO_VERDICT:
+            raise ValueError(
+                f"standing must be one of {EPISTEMIC_STANDINGS}, got {self.standing!r}"
+            )
+        validate_wall_bits(self.wall_bits)
+        expected_verdict = STANDING_TO_VERDICT[self.standing]
+        if not self.verdict:
+            object.__setattr__(self, "verdict", expected_verdict)
+        if self.verdict not in VERDICT_STATES:
+            raise ValueError(f"verdict must be one of {VERDICT_STATES}, got {self.verdict!r}")
+        if self.verdict != expected_verdict:
+            raise ValueError(
+                f"verdict {self.verdict!r} is inconsistent with standing {self.standing!r} "
+                f"(expected {expected_verdict!r})"
+            )
 
     def to_dict(self) -> dict[str, Any]:
         data = asdict(self)
         data["standing_label_zh"] = STANDING_LABELS_ZH.get(self.standing, self.standing)
+        data["walls"] = wall_names_from_bits(self.wall_bits)
         return data
 
     def matches_reviewed_sentence(self, target: str | None, claim: str | None) -> bool:
@@ -168,6 +204,7 @@ def adapt_reported_evidence(raw: dict[str, Any], *, default_claim_id: str = "rep
         mismatched=bool(raw.get("mismatched", False)),
         note="Reported claim only; no verified adapter receipt executed.",
         details={"reported_keys": sorted(str(k) for k in raw.keys())},
+        wall_bits=WALL_BIT_WEN,
     )
 
 
@@ -205,6 +242,7 @@ def _adapt_ad1_real_harm_replay_impl(
             timestamp_utc="unknown",
             verified=False,
             note="AD1 L5 report missing on disk.",
+            wall_bits=WALL_BIT_YAN,
         )
 
     digest = _sha256_file(path)
@@ -230,6 +268,7 @@ def _adapt_ad1_real_harm_replay_impl(
             verified=False,
             mismatched=True,
             note=f"Invalid AD1 L5 report JSON: {exc}",
+            wall_bits=WALL_BIT_YAN,
         )
 
     if (
@@ -252,6 +291,7 @@ def _adapt_ad1_real_harm_replay_impl(
             verified=False,
             mismatched=True,
             note="Unexpected AD1 L5 schema_version or standing.",
+            wall_bits=WALL_BIT_YAN,
         )
 
     expected_frozen_keys = (
@@ -360,6 +400,7 @@ def _adapt_ad1_real_harm_replay_impl(
             "lean_rows_matched": data.get("lean_rows_matched"),
             "external_oss_commit_v2": data.get("external_oss_commit_v2"),
         },
+        wall_bits=WALL_BIT_YAN,
     )
 
 
@@ -384,6 +425,7 @@ def adapt_tr2_l5_replay(
             timestamp_utc="unknown",
             verified=False,
             note="Artifact missing on disk.",
+            wall_bits=WALL_BIT_YAN,
         )
 
     digest = _sha256_file(path)
@@ -404,6 +446,7 @@ def adapt_tr2_l5_replay(
             verified=False,
             mismatched=True,
             note="Unexpected report schema.",
+            wall_bits=WALL_BIT_YAN,
         )
 
     n_pairs = data.get("N")
@@ -458,6 +501,7 @@ def adapt_tr2_l5_replay(
             "unit": "tv_distance_and_choice_shift",
             "window": "frozen-2026-12-16",
         },
+        wall_bits=WALL_BIT_YAN,
     )
 
 
@@ -482,6 +526,7 @@ def adapt_bridge_ledger(
             timestamp_utc="unknown",
             verified=False,
             note="Bridges ledger missing.",
+            wall_bits=WALL_BIT_LI,
         )
 
     digest = _sha256_file(path)
@@ -506,6 +551,7 @@ def adapt_bridge_ledger(
             verified=False,
             mismatched=True,
             note="Bridge ledger missing expected schema 'wen-bridges-ledger/v3'.",
+            wall_bits=WALL_BIT_LI,
         )
 
     dao_toolchain = data.get("dao_toolchain")
@@ -677,6 +723,7 @@ def adapt_bridge_ledger(
             "bridge_digest_mismatches": bridge_digest_mismatches,
             "dao_cross_mismatches": dao_cross_mismatches,
         },
+        wall_bits=WALL_BIT_LI,
     )
 
 
@@ -714,6 +761,7 @@ def adapt_dual_wasm_result(
                 "reported_keys": sorted(str(k) for k in payload.keys()),
                 "blocks_irreversible_action": True,
             },
+            wall_bits=WALL_BIT_WEN,
         )
 
     from . import wen4_bridge  # noqa: PLC0415
@@ -746,6 +794,7 @@ def adapt_dual_wasm_result(
                 "executable_verified": False,
                 "dual_lock_consensus": False,
             },
+            wall_bits=WALL_BIT_WEN,
         )
 
     cert: dict[str, Any] | None = None
@@ -876,7 +925,8 @@ def adapt_dual_wasm_result(
         mismatched = False
         verified = True
         if blocks_irreversible:
-            standing = "FEILI" if derived_status == "OBSTRUCTED" else "QUE"
+            # OPEN_LOCUS abstention is unmapped/unsearched (WEI), NOT a proved two-sided split (QUE).
+            standing = "FEILI" if derived_status == "OBSTRUCTED" else "WEI"
             note = (
                 f"Live Dual-WASM witness verified ({derived_status}), "
                 "but blocks_irreversible_action=True keeps irreversible action blocked."
@@ -914,6 +964,7 @@ def adapt_dual_wasm_result(
         mismatched=mismatched,
         note=note,
         details=details,
+        wall_bits=(WALL_BIT_YAN | WALL_BIT_YUN) if executable_ok else WALL_BIT_WEN,
     )
 
 
@@ -943,6 +994,7 @@ def adapt_snow_crab_report(
             timestamp_utc="unknown",
             verified=False,
             note="Balance rejection report not found on disk.",
+            wall_bits=WALL_BIT_YAN,
         )
 
     digest = _sha256_file(path)
@@ -966,6 +1018,7 @@ def adapt_snow_crab_report(
             verified=False,
             mismatched=True,
             note="Unexpected snow crab report schema.",
+            wall_bits=WALL_BIT_YAN,
         )
 
     season_map = data.get("season_harvest_million_lbs")
@@ -1105,6 +1158,7 @@ def adapt_snow_crab_report(
             "unit": "million_lbs",
             "window": "-".join(expected_keys_tuple),
         },
+        wall_bits=WALL_BIT_YAN,
     )
 
 
@@ -1173,6 +1227,7 @@ def adapt_second_checker_receipt(
                 verified=False,
                 stale=True,
                 note="Second-checker receipt JSON file not found on disk.",
+                wall_bits=WALL_BIT_WEN,
             )
         try:
             loaded = json.loads(full_path.read_text(encoding="utf-8"))
@@ -1194,6 +1249,7 @@ def adapt_second_checker_receipt(
                 verified=False,
                 mismatched=True,
                 note="Second-checker receipt file is not valid JSON object.",
+                wall_bits=WALL_BIT_WEN,
             )
         receipt_obj = loaded
     elif isinstance(payload, dict):
@@ -1324,6 +1380,7 @@ def adapt_second_checker_receipt(
             "sorry_count": ver.sorry_count,
             "blocks_irreversible_action": not ver.valid,
         },
+        wall_bits=WALL_BIT_WEN if trust_level == "UNVERIFIED_PROSE" else WALL_BIT_LI,
     )
 
 
@@ -1364,6 +1421,7 @@ def adapt_statement_review_receipt(
                 "statement_fidelity_checked": False,
                 "blocks_irreversible_action": True,
             },
+            wall_bits=WALL_BIT_WEN,
         )
 
     if norm.verdict == "MATCH":
@@ -1405,6 +1463,7 @@ def adapt_statement_review_receipt(
             "statement_fidelity_checked": True,
             "blocks_irreversible_action": blocks,
         },
+        wall_bits=WALL_BIT_YAN,
     )
 
 
@@ -1479,6 +1538,7 @@ def adapt_typed_second_checker_receipt(
             mismatched=proof_rcpt.mismatched,
             note=note,
             details=details,
+            wall_bits=proof_rcpt.wall_bits | WALL_BIT_WEN,
         )
 
     review_rcpt = adapt_statement_review_receipt(
@@ -1517,7 +1577,14 @@ def adapt_typed_second_checker_receipt(
                 blocks_irreversible_action=True,
             )
             return replace(
-                proof_rcpt, standing="WEI", verified=False, mismatched=True, details=details, note=note,
+                proof_rcpt,
+                standing="WEI",
+                verdict="WEI",
+                wall_bits=proof_rcpt.wall_bits | WALL_BIT_WEN,
+                verified=False,
+                mismatched=True,
+                details=details,
+                note=note,
             )
         details["named_only"] = True
         if proof_rcpt.target != review_rcpt.target:
@@ -1545,6 +1612,7 @@ def adapt_typed_second_checker_receipt(
             mismatched=True,
             note=f"{proof_rcpt.note} | {review_rcpt.note}",
             details=details,
+            wall_bits=proof_rcpt.wall_bits | review_rcpt.wall_bits,
         )
 
     if proof_status == PROOF_OBJECT_DUAL_KERNEL_VERIFIED and review_rcpt.standing == "LI":
@@ -1566,6 +1634,7 @@ def adapt_typed_second_checker_receipt(
             mismatched=False,
             note=f"{proof_rcpt.note} | {review_rcpt.note}",
             details=details,
+            wall_bits=WALL_BIT_LI,
         )
 
     details["blocks_irreversible_action"] = True
@@ -1586,6 +1655,7 @@ def adapt_typed_second_checker_receipt(
         mismatched=proof_rcpt.mismatched,
         note=f"{proof_rcpt.note} | {review_rcpt.note}",
         details=details,
+        wall_bits=proof_rcpt.wall_bits | WALL_BIT_WEN,
     )
 
 
@@ -1623,6 +1693,7 @@ def load_receipts_from_bundle(
                         timestamp_utc="unknown",
                         verified=False,
                         note=f"Unknown adapter '{item}'; kept unverified.",
+                        wall_bits=WALL_BIT_WEN,
                     )
                 )
         elif isinstance(item, dict):

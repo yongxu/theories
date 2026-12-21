@@ -45,6 +45,37 @@ SECOND_CHECKER_RECEIPT_SCHEMA = "open-mirror-second-checker-receipt/v1"
 STATEMENT_REVIEW_RECEIPT_SCHEMA = "open-mirror-statement-review-receipt/v1"
 EXPECTED_EXPORT_FORMAT_MAJOR_MINOR = "3.1."
 
+# 4-state verdict axis (bijective to daoli_wen_dong::Verdict: 定/缺/悖/未)
+VERDICT_STATES: tuple[str, ...] = ("DING", "QUE", "BEI", "WEI")
+OVERALL_STATUS_TO_VERDICT: dict[str, str] = {
+    "GROUNDED": "DING",
+    "OBSTRUCTED": "BEI",
+    "OPEN_LOCUS": "WEI",
+}
+
+# 4-bit orthogonal wall lattice (bit-identical to daoli_wen_ti::Wall & Lean WallTaint):
+# 0=理 (pure formal), 1<<0=验 (S2 empirical), 1<<1=愿 (S3 normative),
+# 1<<2=闻 (U hearsay/unverified prose), 1<<3=运 (Eff runtime execution)
+WALL_BIT_LI: int = 0x00
+WALL_BIT_YAN: int = 0x01
+WALL_BIT_YUAN: int = 0x02
+WALL_BIT_WEN: int = 0x04
+WALL_BIT_YUN: int = 0x08
+WALL_MASK: int = 0x0F
+WALL_LABELS_ZH: dict[int, str] = {
+    WALL_BIT_LI: "理",
+    WALL_BIT_YAN: "验",
+    WALL_BIT_YUAN: "愿",
+    WALL_BIT_WEN: "闻",
+    WALL_BIT_YUN: "运",
+}
+_WALL_BIT_NAMES: tuple[tuple[int, str], ...] = (
+    (WALL_BIT_YAN, "YAN"),
+    (WALL_BIT_YUAN, "YUAN"),
+    (WALL_BIT_WEN, "WEN"),
+    (WALL_BIT_YUN, "YUN"),
+)
+
 
 class ReceiptKind(str, Enum):
     """Typed receipt categories separating formal dual-kernel proof from non-theorem replay."""
@@ -195,14 +226,15 @@ _FORMAL_LEAN_THEOREM_CLAIM_RE = re.compile(
     r"(?<![a-z0-9])(?:"
     r"theorems?|lemmas?|proves?|proved|typechecks?|type-checks?|typechecked|"
     r"zero[- ]sorry|0[- ]sorry|zero[- ]axioms?|0[- ]axioms?|sorry[- ]free|axiom[- ]free|"
-    r"lean\s*4|lean4|formal\s+proofs?|formalizes?|formally\s+proves?|formally\s+verified|"
+    r"lean\s*4|lean4|lean\s+(?:modules?|builds?|proofs?|theorems?|lemmas?|files?|formalizations?)|"
+    r"\.lean(?![a-z0-9_])|formal\s+proofs?|formalizes?|formally\s+proves?|formally\s+verified|"
     r"dao\.[a-z][a-z0-9_.]*|dual[-_]wasm"
     r")(?![a-z0-9])|定理|引理|形式化证明|零公理|无\s*sorry",
     re.IGNORECASE,
 )
 _LEAN_BUILD_EVIDENCE_RE = re.compile(
     r"(?<![a-z0-9])(?:"
-    r"lean\s*4\s+build|lean4\s+build|lake\s+(?:env\s+)?(?:build|lean|leanchecker)|"
+    r"lean\s*4\s+(?:local\s+)?builds?|lean4\s+(?:local\s+)?builds?|lake\s+(?:env\s+)?(?:build|lean|leanchecker)|"
     r"leanchecker|lean4checker|\.olean|0[- ]sorry|0[- ]axioms?|mathlib\s+axioms?|"
     r"sorry_count|lean_check"
     r")(?![a-z0-9])",
@@ -299,6 +331,23 @@ def _is_strict_int(val: Any) -> bool:
 
 def _is_sha256_hex(val: Any) -> bool:
     return isinstance(val, str) and bool(_SHA256_HEX_RE.fullmatch(val))
+
+
+def validate_wall_bits(wall_bits: int) -> int:
+    """Validate 4-bit wall mask (0x00..0x0F) strictly fail-closed."""
+    if not _is_strict_int(wall_bits) or wall_bits < 0 or wall_bits > WALL_MASK:
+        raise ValueError(
+            f"wall_bits must be an int in 0x00..0x{WALL_MASK:02X}, got {wall_bits!r}"
+        )
+    return wall_bits
+
+
+def wall_names_from_bits(wall_bits: int) -> list[str]:
+    """Return ordered wall names (`['LI']` when 0, else active bits among YAN/YUAN/WEN/YUN)."""
+    bits = validate_wall_bits(wall_bits)
+    if bits == WALL_BIT_LI:
+        return ["LI"]
+    return [name for bit, name in _WALL_BIT_NAMES if bits & bit]
 
 
 def sha256_file(path: Path) -> str:
@@ -1498,7 +1547,12 @@ class StatementReviewReceipt:
 
 @dataclass(frozen=True)
 class TypedReceiptAuditResult:
-    """Two-axis audit result separating proof-object verification from statement-prose fidelity."""
+    """Two-axis audit result separating proof-object verification from statement-prose fidelity.
+
+    `StatementReviewReceipt` (`formal_statement_sha256`, prose-vs-Lean semantic fidelity) and
+    `GeneralBundle` (`wen_surface_bundle_sha256`, Wen surface/precedence determinism) remain
+    strictly orthogonal and never interchangeable.
+    """
 
     receipt_kind: str
     proof_object_status: str
@@ -1511,6 +1565,28 @@ class TypedReceiptAuditResult:
     statement_review_verdict: str | None = None
     statement_review_error_code: str | None = None
     formal_statement_sha256: str | None = None
+    wen_surface_bundle_sha256: str | None = None
+    verdict: str = ""
+    wall_bits: int = WALL_BIT_LI
+
+    def __post_init__(self) -> None:
+        validate_wall_bits(self.wall_bits)
+        if self.wen_surface_bundle_sha256 is not None:
+            if not _is_sha256_hex(self.wen_surface_bundle_sha256):
+                raise ValueError(
+                    "wen_surface_bundle_sha256 must be a 64-character lowercase hex SHA-256 or None"
+                )
+        expected_default = OVERALL_STATUS_TO_VERDICT.get(self.overall_status, "WEI")
+        if not self.verdict:
+            object.__setattr__(self, "verdict", expected_default)
+        if self.verdict not in VERDICT_STATES:
+            raise ValueError(f"verdict must be one of {VERDICT_STATES}, got {self.verdict!r}")
+        if self.overall_status == "GROUNDED" and self.verdict != "DING":
+            raise ValueError(f"GROUNDED requires verdict='DING', got {self.verdict!r}")
+        if self.overall_status == "OBSTRUCTED" and self.verdict != "BEI":
+            raise ValueError(f"OBSTRUCTED requires verdict='BEI', got {self.verdict!r}")
+        if self.overall_status == "OPEN_LOCUS" and self.verdict not in ("WEI", "QUE"):
+            raise ValueError(f"OPEN_LOCUS requires verdict in ('WEI', 'QUE'), got {self.verdict!r}")
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -1519,6 +1595,9 @@ class TypedReceiptAuditResult:
             "statement_fidelity_status": self.statement_fidelity_status,
             "statement_fidelity_checked": self.statement_fidelity_checked,
             "overall_status": self.overall_status,
+            "verdict": self.verdict,
+            "wall_bits": self.wall_bits,
+            "walls": wall_names_from_bits(self.wall_bits),
             "reasons": list(self.reasons),
             "base_audit": self.base_audit.to_dict(),
             "second_checker_verification": (
@@ -1529,6 +1608,7 @@ class TypedReceiptAuditResult:
             "statement_review_verdict": self.statement_review_verdict,
             "statement_review_error_code": self.statement_review_error_code,
             "formal_statement_sha256": self.formal_statement_sha256,
+            "wen_surface_bundle_sha256": self.wen_surface_bundle_sha256,
         }
 
 
@@ -2017,6 +2097,7 @@ def audit_claim_with_typed_receipt(
     second_checker_receipt: dict[str, Any] | None = None,
     statement_review_receipt: StatementReviewReceipt | dict[str, Any] | None = None,
     expected_statement_sha256: str | None = None,
+    wen_surface_bundle_sha256: str | None = None,
     expected_target: str | None = None,
     repo_root: Path | None = None,
     require_zero_axioms: bool = False,
@@ -2036,6 +2117,16 @@ def audit_claim_with_typed_receipt(
       and pass cleanly as `GROUNDED` when bounded and deterministic.
     """
     from .mirror_core import audit_ai_claim  # noqa: PLC0415
+
+    wen_bundle_sha: str | None = None
+    if wen_surface_bundle_sha256 is not None:
+        if not isinstance(wen_surface_bundle_sha256, str) or not _is_sha256_hex(
+            wen_surface_bundle_sha256.strip()
+        ):
+            raise ValueError(
+                "wen_surface_bundle_sha256 must be a 64-character lowercase hex SHA-256 or None"
+            )
+        wen_bundle_sha = wen_surface_bundle_sha256.strip()
 
     kind = classify_receipt_kind(
         claim=claim,
@@ -2261,6 +2352,29 @@ def audit_claim_with_typed_receipt(
                 severity="medium",
             )
 
+    verdict = OVERALL_STATUS_TO_VERDICT.get(overall_status, "WEI")
+    if kind == ReceiptKind.NON_THEOREM_DETERMINISTIC_REPLAY:
+        wall_bits = WALL_BIT_YAN
+        if proof_status == PROOF_OBJECT_UNVERIFIED:
+            wall_bits |= WALL_BIT_WEN
+    elif kind == ReceiptKind.UNVERIFIED_OR_SELF_REPORT:
+        wall_bits = WALL_BIT_WEN
+    else:
+        wall_bits = (
+            WALL_BIT_LI
+            if proof_status in (PROOF_OBJECT_DUAL_KERNEL_VERIFIED, PROOF_OBJECT_SINGLE_KERNEL_ONLY)
+            else WALL_BIT_WEN
+        )
+        if fidelity_status == STATEMENT_FIDELITY_UNREVIEWED:
+            wall_bits |= WALL_BIT_WEN
+    if base_res.formal_physical_gap.get("detected"):
+        wall_bits |= WALL_BIT_YAN
+    if (
+        base_res.normative_check.get("is_ought_smuggling_detected")
+        or base_res.normative_check.get("sovereign_gatekeeping_detected")
+    ):
+        wall_bits |= WALL_BIT_YUAN
+
     return TypedReceiptAuditResult(
         receipt_kind=kind.value,
         proof_object_status=proof_status,
@@ -2273,4 +2387,7 @@ def audit_claim_with_typed_receipt(
         statement_review_verdict=review_verdict,
         statement_review_error_code=review_err,
         formal_statement_sha256=stmt_sha,
+        wen_surface_bundle_sha256=wen_bundle_sha,
+        verdict=verdict,
+        wall_bits=wall_bits,
     )

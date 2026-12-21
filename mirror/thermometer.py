@@ -1,7 +1,7 @@
 """Minimal operational thermometer for Open Mirror (一体之器 · 决断温度计).
 
 Operationalizes:
-- Receipt replay separating verified vs. unverified claims and standing (理/非理/缺/未/愿)
+- Receipt replay separating verified vs. unverified claims across 4 verdicts (定/缺/悖/未) × 4 walls (验/愿/闻/运)
 - Observation-split probing (`FiniteLog.PrefixSplit` / `TimelyObservation.CommonOK`)
 - Statement fidelity and control-matrix probes
 - Exact integer deadline feasibility (`TimelyObservation.lateProbeRefutesCorrection`)
@@ -24,6 +24,7 @@ from .receipt_adapters import (
     CheckedReceipt,
     load_receipts_from_bundle,
     optional_binding,
+    wall_names_from_bits,
 )
 from .second_checker import (
     PROOF_OBJECT_DUAL_KERNEL_VERIFIED,
@@ -139,7 +140,9 @@ def replay_receipts(receipts: Sequence[CheckedReceipt]) -> dict[str, Any]:
     unverified_count = 0
     stale_count = 0
     mismatched_count = 0
-    standings: dict[str, int] = {"LI": 0, "FEILI": 0, "QUE": 0, "WEI": 0, "YUAN": 0}
+    standings: dict[str, int] = {"LI": 0, "FEILI": 0, "QUE": 0, "WEI": 0}
+    verdicts: dict[str, int] = {"DING": 0, "QUE": 0, "BEI": 0, "WEI": 0}
+    walls: dict[str, int] = {"LI": 0, "YAN": 0, "YUAN": 0, "WEN": 0, "YUN": 0}
     by_trust: dict[str, int] = {}
 
     for rec in receipts:
@@ -153,6 +156,11 @@ def replay_receipts(receipts: Sequence[CheckedReceipt]) -> dict[str, Any]:
             mismatched_count += 1
         if rec.standing in standings:
             standings[rec.standing] += 1
+        if rec.verdict in verdicts:
+            verdicts[rec.verdict] += 1
+        for wall_name in wall_names_from_bits(rec.wall_bits):
+            if wall_name in walls:
+                walls[wall_name] += 1
         by_trust[rec.trust_level] = by_trust.get(rec.trust_level, 0) + 1
 
     return {
@@ -162,6 +170,8 @@ def replay_receipts(receipts: Sequence[CheckedReceipt]) -> dict[str, Any]:
         "stale_count": stale_count,
         "mismatched_count": mismatched_count,
         "standings": standings,
+        "verdicts": verdicts,
+        "walls": walls,
         "by_trust_level": by_trust,
         "receipts": [r.to_dict() for r in receipts],
     }
