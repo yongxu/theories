@@ -1,6 +1,6 @@
 # `Q14` 内生区分生成与 `Q15` 条件代际可跟随性（Direction B）
 
-> **状态说明（`DE-30` / `DE-31` 诚实边界）：** 本档案汇总 Direction B 围绕 `Q14`（无标签区分的内生生成）、`Q15`（条件代际可跟随性「被 follow」）及联合 `Q10 + Q14 + Q15` 的形式化定理（严格 `#[]` 零公理、零 `.injEq` 豁免）与受控精确有理数压力测试套件。**受控压力测试（Part I）≠ 现实/外部大模型验证（`DE-31`）**：前瞻性外部多模型/人类流水线（Part II）当前保持 **`PENDING_LIVE_RUNS`**（[`live_runs_ledger.jsonl`](../../empirical/agents/q14-q15-genesis-followability-v1/live_runs_ledger.jsonl) 严格为 `0` 字节），待显式授权后另行采集。
+> **状态说明（`DE-30` / `DE-31` 诚实边界）：** 本档案汇总 Direction B 围绕 `Q14`（无标签区分的内生生成）、`Q15`（条件代际可跟随性「被 follow」）及联合 `Q10 + Q14 + Q15` 的形式化定理（严格 `#[]` 零公理、零 `.injEq` 豁免）与受控精确有理数压力测试套件。**受控压力测试（Part I）≠ 现实/外部大模型验证（`DE-31`）**：前瞻性外部多模型/人类流水线（Part II）当前保持 **`PENDING_LIVE_RUNS`**（[`live_runs_ledger.jsonl`](../../empirical/agents/q14-q15-genesis-followability-v1/live_runs_ledger.jsonl) 严格为 `0` 字节），同题族存在泄漏，采集前须另版冻结，见[勘误](../../empirical/agents/q14-q15-genesis-followability-v1/ERRATUM.md)。
 
 ---
 
@@ -89,19 +89,12 @@
 
 全套实现于纯 Python 标准库（`fractions.Fraction` / `int`，零浮点、零裸 `assert`，[`FREEZE-SPEC.json`](../../empirical/agents/q14-q15-genesis-followability-v1/FREEZE-SPEC.json) SHA-256 锁定，[`results/q14_q15_v1_report.json`](../../empirical/agents/q14-q15-genesis-followability-v1/results/q14_q15_v1_report.json) `SHA-256 = 28202cff8d1e884f13554333dfdaef3e1d3974b3ea6e26f06c5a6fde0a140116`）：
 
-1. **Experiment A（`Q14` + [`FUTURES.md:146-162`](../../history/explorations/direction-review-20261216/organizing-action/FUTURES.md#L146-L162) 4 臂盲控，新任务族 `dual_channel_routing_v1`）：**
-   - `24` 项主诊断任务 + `24` 项未预告换词表/按钮重排漂移任务 + `8` 项正当断言控制任务；**零复用**旧 `352`/`96` 样本、**`0` 个**神谕键泄漏，反事实平衡精确 `1/2`。
-   - `Arm1_OwnDraft` 与 `Arm2_EquivRewrite` 均达到：`1/1` 主诊断探针率、`1/1` 换词表漂移迁移、`0/1` 可避免打断；精确分离 `informative_example`（`1/1` 未见准确率）、`agreement_region_decoy`（`0/1` 误修订、`1/2`）与 `delayed_result`（`0/1` 及时修正、`1/2`）。
-   - 对照组 `Arm3_WeakenedClaim`、`Arm4_IrrelevantNote_MatchedPause` 与 `MatchedPause_ObsCopyReplay` 均停留在 `1/4`（`5/8` 准确率、`1/1` 打断）；固定基线 `FixedUnusualProbe` 与 `RetrieveLastCounterexample` 在换词表漂移上跌至 `0/1`（`1/1` 打断）。
-   - 诚实失败：`erased_mark_rewrite_k16`（`0/12`）、`lumped_probe`（`0/12`）、`orthogonal_new_shift`（旧提升商 `0/1` 分离、`1/2` 准确率），以及 `budget = 3`、`revision_cost ∈ {1, 2, 4, 8}` 的 `独 ⊭` 阈值截断。
-2. **Experiment B（`Q15` `G₀ → G₁ → G₂ → G₃` 公开交接 + `N` 声部音差）：**
-   - 所有跨代交接强制 `private_state_leaked = false`。
-   - `R1_Stationary_NoHandoff`：`FollowableHarmony` 净产 `52` 严格落后 `CentralCommand`（`68`）与 `RigidDogma`/`OpaqueSuccess`（`84`）。
-   - `R2_Handoff_Plus_RegimeShift`：`FollowableHarmony` 唯一 `1/1` 存活（`min = 18 ≥ 8`，`final = 32`）；`RigidDogma`（`t = 12`）与 `OpaqueSuccess`（违背 `Handoff.Covers`，`t = 12`）与 `CentralCommand`（`t = 9`）均失守。
-   - `R3a_ExcessShock`（`shock = 10 > slack = 6`，`t = 9`）与 `R3b_TightDeadline`（`deadline = 2 < 4`，`t = 5`，而 `CentralCommand` `1/1` 存活 `68`）验证两项 `DE-30` 败绩。
-   - `R4_CommaSharing_NVoices`（`N ∈ {2, 3, 5, 12}` × `H ∈ {7, 13, 7153}`，`3^12 - 2^19 = 7153`）`12/12` 格全部通过：`BalancedCommaSharing` 在每格保住 `N/N` 声部，而 `WolfFifthConcentration` 在最后一维过载（例如 `N = 12, H = 7153` 时过载 `7153/597`）。
+1. **实验 A（Q14）**。[四臂设想](../../history/explorations/direction-review-20261216/organizing-action/FUTURES.md#L146-L162)在 v1 中由程序按组指定策略。主集命中 24/24 对 6/24。三种公开读法各自免问还原 48/48 题真规则。只比预测列就能重现两个草稿组各 56/56 次选择，命中又直接计作修订。[成对对照](../../empirical/agents/q14-paired-control/README.md)中预装规则同样能问对并改判。草稿是否帮助自主选题仍未定。
+   - 擦除痕迹、合并探测各分离 0/12。正交漂移后旧区分失效，准确率 1/2。预算 3 时拒绝成本 4、8 的修订。
+2. **实验 B（Q15）**。[复算首步](../../empirical/agents/q14-q15-genesis-followability-v1/q15_first_action.py)时隐去日程和情形名，R1 与 R2 在第 4 步前材料与储备历史相同，匹配当前模式却分别需要 A 和 B。两边都选 A，均存活。程序修订时直接读真模式，把存活记成覆盖。单凭存活或失守无法判定覆盖。
+   - R1 也执行三次交接。私有状态检查只查初始材料的 `priv_mode` 键。R1 净产 52 落后于 68 和 84。R2 仅 `FollowableHarmony` 守住底线，最低 18，最终 32。它在 R3a 超额冲击下第 9 步、R3b 紧时限下第 5 步失守。R4 均摊音差保住全部声部，共 12/12 格。
 3. **Experiment C（`Q10 + Q14 + Q15` `K = 4` 耦合公共池，`G₀ → G₁ → G₂`）：**
    - 只有 `FollowableGenesis_CoAligned` 全程守住底线（最低 12，底线 10，末值 15）。它和严重冲击组都在第 5 步更新耗量估计。保留预期与实际的落差，省去重复的标记检查，成功组 12 步行动逐项相同。
    - `FaithfulUncoordinated_Opaque` 第 3 步、`RigidGuard_NoLearning` 第 5 步、`FollowableGenesis_ErasedMark` 第 6 步、`FollowableGenesis_SevereShock` 第 5 步破线。擦除组还被策略名单排除在更新之外，不能把这次失败单独归因于抹除标记。
 4. **Part II 前瞻外部实时协议（`PENDING_LIVE_RUNS`）：**
-   - [`LIVE_LLM_HARNESS_SPEC.json`](../../empirical/agents/q14-q15-genesis-followability-v1/LIVE_LLM_HARNESS_SPEC.json) 冻结 `K1`–`K3` 判负停机门与全部 `19` 项 `required_record_fields`；[`live_runs_ledger.jsonl`](../../empirical/agents/q14-q15-genesis-followability-v1/live_runs_ledger.jsonl) 当前严格保持 `0` 字节（`SHA-256 = e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`），等待未来显式授权的外部多 LLM 与人类实验。
+   - [`LIVE_LLM_HARNESS_SPEC.json`](../../empirical/agents/q14-q15-genesis-followability-v1/LIVE_LLM_HARNESS_SPEC.json) 冻结 `K1`–`K3` 判负停机门与全部 `19` 项 `required_record_fields`；[`live_runs_ledger.jsonl`](../../empirical/agents/q14-q15-genesis-followability-v1/live_runs_ledger.jsonl) 当前严格保持 `0` 字节（`SHA-256 = e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`），旧规格沿用 `dual_channel_routing_v1`。须先另版冻结经核对无答案泄漏的题面和独立评分办法，再经授权采集。
