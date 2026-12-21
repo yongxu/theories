@@ -74,6 +74,11 @@ All `12/12` grid cells verified (`3^12 - 2^19 = 7153` Pythagorean comma check = 
 | `FollowableGenesis_ErasedMark` | `9` | `9` | `t = 6` | `3/4` (`0.750000`) | `216` | `false` (`—`) | `false` | **DEFEATED (`Q14` erased mark)** |
 | `FollowableGenesis_SevereShock` | `18` | `0` | `t = 5` | `5/6` (`0.833333`) | `170` | `true` (`t = 5`) | `false` | **DEFEATED (`Q15` excess shock)** |
 
+<a id="commons-replay"></a>
+**Experiment C · Post-hoc check, 2026-12-21.** The frozen scores above stand. The comparison does not isolate the contribution of the residue mark. In the [update rule](run_q14_q15_suite.py#L1010), both eligible policies set the mark to 1 exactly when the independently tested shortfall occurs. The policy list also excludes the erased arm. The severe-shock arm updates at step 5 after the floor has already been breached.
+
+To reproduce the [five comparisons](../../../docs/design/CONCERN-AND-REVISION.zh.md#commons), use separate in-memory copies of `_simulate_exp_c_policy`. Record `(n_amp, n_mod, n_wd)` each step. In the successful arm, forcing the mark to zero with its check intact disables the update. Remove only the redundant mark check while retaining the shortfall test and the original 12 choices return. The erased arm still fails until it too is allowed into the same update. Its choices and pool trace then match the successful arm exactly. This shows that the shortfall suffices for this scripted update. The objective and floor stay fixed throughout. No frozen inputs, thresholds or outputs changed.
+
 ---
 
 ## 4. Part II Status (`PENDING_LIVE_RUNS`) & Verification Commands

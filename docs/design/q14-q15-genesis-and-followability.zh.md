@@ -8,7 +8,7 @@
 
 1. **`Q14`（读法与准则怎样在没有被手工喂给的前提下形成？）：** 对照 [`ORIGINAL-QUESTIONS-AUDIT.zh.md`](../ORIGINAL-QUESTIONS-AUDIT.zh.md) 中「停止位过家家」与 [`FUTURES.md`](../../history/explorations/direction-review-20261216/organizing-action/FUTURES.md#L146-L162) 的未预注册对照提案，[`DistinctionGenesis.lean`](../../formal/Dao/Alignment/Theory/DistinctionGenesis.lean) 在**不预喂** `realHazard`、先验截止点 `j` 或神谕标签的前提下，仅给学习者粗商 `q : S → Q`、无标签物理余迹 `m : S → M` 与可观测延续成败 `contOk : S → A → Bool`：一面划出三类不可能之墙（内部重写、粗化干预、外置停止位假装思考），一面证出仅当无标签余迹在轨迹失败上分离时才能把商从 `q` 提升至 `(q, m)` 并选出区分探针；且此区分只对当前分裂有效，遇到新正交漂移仍会再失灵（反 `DE-30` 过泛化）。
 2. **`Q15`（后来者凭什么接得下去？）** [代际交接](../../formal/Dao/Alignment/Theory/GenerationalHandoff.lean)把[共同实践的五个条件](operator-fiber-full-picture/03-harmony-music-and-living-practice.md#L138-L148)放在同一个过程中。公开材料能告诉后来者当前处于哪种模式。接着能否选出合法行动、储备能否撑到修订完成、下一次交接能否照原定次序发生，各有条件。见[同一份材料，两个不同的时刻](#handoff-order)。
-3. **联合 `Q10 + Q14 + Q15`：** 在 [`q14-q15-genesis-followability-v1`](../../empirical/agents/q14-q15-genesis-followability-v1/RESULTS.md) Exp C 中，把多主体共享生态底线（`Q10`）、无标签漂移余迹提升（`Q14`）与代际公开纤维/余量交接（`Q15`）放入同一 `K = 4`、`G₀ → G₁ → G₂` 公共池压力测试并给出对应失败对照。
+3. **联合 `Q10 + Q14 + Q15`**　在[公共池实验 C](../../empirical/agents/q14-q15-genesis-followability-v1/RESULTS.md#commons-replay)中，程序为四个参与者统一选行动，联合策略把耗量估计留给下一代。[事后复算](CONCERN-AND-REVISION.zh.md#commons)分开了能否更新和标记是否提供新消息。
 
 ---
 
@@ -101,7 +101,7 @@
    - `R3a_ExcessShock`（`shock = 10 > slack = 6`，`t = 9`）与 `R3b_TightDeadline`（`deadline = 2 < 4`，`t = 5`，而 `CentralCommand` `1/1` 存活 `68`）验证两项 `DE-30` 败绩。
    - `R4_CommaSharing_NVoices`（`N ∈ {2, 3, 5, 12}` × `H ∈ {7, 13, 7153}`，`3^12 - 2^19 = 7153`）`12/12` 格全部通过：`BalancedCommaSharing` 在每格保住 `N/N` 声部，而 `WolfFifthConcentration` 在最后一维过载（例如 `N = 12, H = 7153` 时过载 `7153/597`）。
 3. **Experiment C（`Q10 + Q14 + Q15` `K = 4` 耦合公共池，`G₀ → G₁ → G₂`）：**
-   - 仅 `FollowableGenesis_CoAligned` 于 `t = 5` 未预告泄流漂移处依靠无标签余迹 `m = 1` 提升区分并经公开纤维传给 `G₂`，全程 `1/1` 守住底线（`min = 12 ≥ 10`，`final = 15`，`open_future = true`）。
-   - 对照败绩：`FaithfulUncoordinated_Opaque`（`t = 3`）、`RigidGuard_NoLearning`（`t = 5`）、`FollowableGenesis_ErasedMark`（擦除 `m` 后 `t = 6` 破线）与 `FollowableGenesis_SevereShock`（`shock_drain = 10 > slack = 4` 于 `t = 5` 破线）。
+   - 只有 `FollowableGenesis_CoAligned` 全程守住底线（最低 12，底线 10，末值 15）。它和严重冲击组都在第 5 步更新耗量估计。保留预期与实际的落差，省去重复的标记检查，成功组 12 步行动逐项相同。
+   - `FaithfulUncoordinated_Opaque` 第 3 步、`RigidGuard_NoLearning` 第 5 步、`FollowableGenesis_ErasedMark` 第 6 步、`FollowableGenesis_SevereShock` 第 5 步破线。擦除组还被策略名单排除在更新之外，不能把这次失败单独归因于抹除标记。
 4. **Part II 前瞻外部实时协议（`PENDING_LIVE_RUNS`）：**
    - [`LIVE_LLM_HARNESS_SPEC.json`](../../empirical/agents/q14-q15-genesis-followability-v1/LIVE_LLM_HARNESS_SPEC.json) 冻结 `K1`–`K3` 判负停机门与全部 `19` 项 `required_record_fields`；[`live_runs_ledger.jsonl`](../../empirical/agents/q14-q15-genesis-followability-v1/live_runs_ledger.jsonl) 当前严格保持 `0` 字节（`SHA-256 = e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`），等待未来显式授权的外部多 LLM 与人类实验。
