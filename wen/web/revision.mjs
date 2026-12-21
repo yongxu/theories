@@ -1,0 +1,260 @@
+import {recordOf, sampleClaim, reviseClaim as suggest} from './claim_draft.mjs';
+import {repairs} from './claim_logic.mjs';
+import {parseClaim} from './claim_parse.mjs';
+import {serializeClaim} from './claim_record.mjs';
+import {explainClaim} from './claim_words.mjs';
+import {compareClaims, inspectClaim, reviseClaim} from './revision_claims.mjs';
+import {begin, change, decisions, handoff, receive, review} from './revision_session.mjs';
+import {maxBytes, serializeJson} from './reading.mjs';
+import {itemLabel} from './reading_edits.mjs';
+
+const $ = id => document.getElementById(id);
+function el(tag, value) {
+  const node = document.createElement(tag);
+  if (value !== undefined) node.textContent = value;
+  return node;
+}
+function button(label, run) {
+  const b = el('button', label);
+  b.onclick = guard(run);
+  return b;
+}
+function guard(run) {
+  return async event => {
+    $('error').hidden = true;
+    try { await run(event); }
+    catch (err) {
+      $('error').textContent = err.message;
+      $('error').hidden = false;
+      $('error').scrollIntoView({block: 'nearest'});
+    }
+  };
+}
+function download(text, name) {
+  const a = el('a');
+  a.href = URL.createObjectURL(new Blob([text], {type: 'application/json'}));
+  a.download = name + '.json';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 30000);
+}
+
+let history = [], round = null, source, example, loadNumber = 0;
+const examples = document.querySelectorAll('[data-example]');
+const kind = {holds: '表内成立', pending: '待核', refuted: '有反例', vacuous: '没有同真行'};
+const valueOf = v => v === null ? '未知' : v ? '是' : '否';
+const currentText = () => round ? serializeJson(round.versions.at(-1).claim) : source;
+const archive = () => handoff(round ? [...history, round] : history);
+
+function showTable({record, rule, report}) {
+  const table = record.bundle.current;
+  const outcome = parseClaim(record.sentence).outcome;
+  $('question').textContent = table.question;
+  $('scope').textContent = table.observer + ' · ' + table.scope;
+  $('row-count').textContent = table.rows.length + ' 种情形';
+  const headings = el('tr');
+  for (const title of ['情形', ...table.columns.map(c => itemLabel(table.columns, c.id)), outcome]) {
+    headings.append(el('th', title));
+  }
+  $('evidence').replaceChildren(headings);
+  for (const row of table.rows) {
+    const tr = el('tr');
+    const counter = round && report.counterexamples.includes(row.id);
+    if (counter) tr.className = 'counter';
+    tr.append(el('td', (counter ? '反例 · ' : '') + itemLabel(table.rows, row.id)));
+    for (const c of table.columns) tr.append(el('td', valueOf(row.values[c.id])));
+    tr.append(el('td', valueOf(rule.action === null ? row.answer : row.ok[rule.action])));
+    $('evidence').append(tr);
+  }
+  $('result').hidden = !round;
+  if (!round) return;
+  const words = explainClaim(table, rule, outcome, report);
+  $('result').className = report.kind === 'holds' ? '' : 'warning';
+  $('result').replaceChildren(el('strong', words.verdict), el('div', words.reading));
+  if (words.details.length) $('result').append(el('div', words.details[0].text));
+}
+
+function showHints({record, rule, report}) {
+  const hinted = round.versions.at(-1).hinted;
+  $('suggestions').hidden = !hinted;
+  $('hint').disabled = hinted;
+  if (!hinted) return;
+  const table = record.bundle.current;
+  const options = repairs(table, rule);
+  const text = options.length ? '试着补条件，核对它在表外是否也有根据。'
+    : '换个方向会怎样？改写后说的是另一个判断。';
+  $('suggestions').replaceChildren(el('p', text));
+  const choices = options.slice(0, 3).map(ids =>
+    suggest(record, rule.mode, ids.map(id => itemLabel(table.columns, id))).sentence);
+  if (!choices.length) choices.push(suggest(record, rule.mode === 'if' ? 'onlyIf' : 'if').sentence);
+  for (const sentence of choices) {
+    const b = button(sentence, () => { $('revision').value = sentence; $('revision').focus(); });
+    b.className = 'link';
+    $('suggestions').append(b);
+  }
+  if (report.kind === 'pending') $('suggestions').append(el('p', '也可以先回到原件核实未知处。'));
+}
+
+function showConsent({current, consent, ready, list}) {
+  const n = consent.active.length, missing = consent.quorum - n;
+  const enough = current.report.kind === 'holds';
+  $('status').textContent = list ? '已生成清单' : !enough ? '材料还不够' :
+    ready ? '可以生成清单' : '还需 ' + missing + ' 席同意';
+  $('reason').textContent = '门槛 ' + consent.quorum + ' 席，已有 ' + n + ' 席同意。' +
+    (!enough ? '须在现表内成立，且至少有一行条件与结果同真。' : '本表支持此稿，仍需独立复查。');
+  $('seats').replaceChildren();
+  for (const actor of ['甲', '乙', '丙']) {
+    const yes = consent.active.includes(actor);
+    const row = el('div');
+    row.className = 'line';
+    const state = el('span', yes ? '已同意' : consent.latest[actor] ? '已撤回' : '未表态');
+    if (yes) state.className = 'yes';
+    row.append(el('strong', actor), state);
+    if (!list) {
+      const label = yes ? '撤回' : consent.latest[actor] ? '重新同意' : '同意';
+      const b = button(label, () => update({type: yes ? 'withdraw' : 'endorse', actor}));
+      b.setAttribute('aria-label', actor + label);
+      row.append(b);
+    }
+    $('seats').append(row);
+  }
+  $('execute').disabled = !ready && !list;
+  $('execute').textContent = list ? '再次下载复核清单' : '生成并下载复核清单';
+}
+
+function showTrail() {
+  $('trail').replaceChildren();
+  $('count').textContent = '共 ' + (history.length + 1) + ' 轮';
+  [...history, round].forEach((r, i) => {
+    const {claims, list} = review(r);
+    const details = el('details');
+    details.open = i === history.length;
+    details.append(el('summary', '第 ' + (i + 1) + ' 轮 · ' + claims.length + ' 稿 · ' +
+      (list ? '已生成清单' : '未执行')));
+    details.append(el('p', '初判为「' + r.first.decision + '」。原定行动为「' + r.first.action + '」。'));
+    claims.forEach(({record, report}, j) => {
+      const text = serializeJson(r.versions[j].claim);
+      const line = el('p', '稿 ' + (j + 1) + ' · ' + kind[report.kind]
+        + (r.versions[j].hinted ? ' · 已请求提示' : '') + '　' + record.sentence);
+      const b = button('另存', () => download(text, 'claim-' + (i + 1) + '-' + (j + 1)));
+      b.className = 'link';
+      line.append(b);
+      details.append(line);
+      if (j) {
+        const diff = compareClaims(serializeJson(r.versions[j - 1].claim), text);
+        const changes = [diff.sentenceChanged && '原话', diff.contextChanged && '语境',
+          diff.factsChanged && '表中材料', diff.visibilityChanged && '可见条件'].filter(Boolean);
+        const old = diff.beforeOnCurrent ? '前句在新表中' + kind[diff.beforeOnCurrent.kind] + '。'
+          : '语境或用词改变，不能沿用前一句的解释。';
+        details.append(el('p', (changes.length ? changes.join('、') + '有变化。' : '未见实质变化。') + old));
+      }
+    });
+    const steps = r.events.slice(1).map(e => e.type === 'execute' ? '生成清单' : e.type === 'reconsider'
+      ? '改至稿 ' + e.version : e.actor + (e.type === 'withdraw' ? '撤回' : '同意') + ' #' + e.seq);
+    if (steps.length) details.append(el('p', steps.join(' → ')));
+    $('trail').prepend(details);
+  });
+}
+
+function render(resetEditor = false) {
+  const state = round && review(round);
+  const current = state ? state.current : inspectClaim(source);
+  $('desk').hidden = false;
+  $('save').disabled = !round && !history.length;
+  $('start').hidden = !!round;
+  $('editing').hidden = !round || !!state.list;
+  $('approval').hidden = $('past').hidden = !round;
+  $('version').textContent = '第 ' + (history.length + 1) + ' 轮　/　'
+    + (round ? '第 ' + round.versions.length + ' 稿' : history.length ? '接手的末稿' : '待核原话');
+  $('sentence').textContent = current.record.sentence;
+  $('note').textContent = example === 'vote' ? '表内的旧票不可撤回。页面上的三席只决定是否生成练习清单。' : '';
+  showTable(current);
+  if (!state) return;
+  if (resetEditor) $('revision').value = current.record.sentence;
+  showHints(current);
+  showConsent(state);
+  showTrail();
+}
+
+function update(command) {
+  const next = change(round, command);
+  // Keep the complete artifact exportable before committing any new step.
+  const text = handoff([...history, next]);
+  round = next;
+  render(command.type === 'reconsider');
+  return text;
+}
+function load(input, id) {
+  const next = receive(input);
+  history = next.history;
+  example = id;
+  source = next.text;
+  round = null;
+  $('start').reset();
+  for (const b of examples) b.setAttribute('aria-pressed', String(b.dataset.example === id));
+  render();
+  window.scrollTo(0, 0);
+}
+async function choose(id) {
+  const ticket = ++loadNumber;
+  const url = id === 'pickup' ? 'reading-pickup.json' : 'revision-' + id + '.json';
+  const response = await fetch(url);
+  if (!response.ok) throw new Error('例子未能载入。请从本地服务打开此页。');
+  const input = id === 'pickup' ? serializeClaim(recordOf(await response.json(), sampleClaim('pickup')))
+    : await response.text();
+  if (ticket === loadNumber) load(input, id);
+}
+function canLeave() {
+  return !(round || history.length || $('action').value)
+    || window.confirm('切换会清空本页进度。需要保留时，请先取消并导出记录。');
+}
+for (const b of examples) b.onclick = guard(() => {
+  if (canLeave()) return choose(b.dataset.example);
+});
+for (const decision of decisions) {
+  const label = el('label'), radio = el('input');
+  radio.type = 'radio';
+  radio.required = true;
+  radio.name = 'decision';
+  radio.value = decision;
+  label.append(radio, el('span', decision));
+  $('choices').append(label);
+}
+$('start').onsubmit = guard(event => {
+  event.preventDefault();
+  const next = begin(source, new FormData($('start')).get('decision'), $('action').value.trim(),
+    Number($('quorum').value));
+  handoff([...history, next]);
+  round = next;
+  render(true);
+});
+$('hint').onclick = guard(() => update({type: 'hint'}));
+$('revise').onclick = guard(() => {
+  const sentence = $('revision').value.trim();
+  if (sentence === review(round).current.record.sentence) throw new Error('原话尚未改变。');
+  update({type: 'reconsider', text: reviseClaim(currentText(), sentence)});
+});
+$('single').onclick = guard(() => download(currentText(), 'claim'));
+$('save').onclick = guard(() => download(archive(), 'review-history'));
+$('execute').onclick = guard(() => {
+  const text = review(round).list ? archive() : update({type: 'execute'});
+  download(text, 'review-list');
+});
+$('next').onclick = guard(() => load(archive(), example));
+$('open').onclick = () => $('file').click();
+$('replace').onclick = () => $('replacement').click();
+for (const id of ['file', 'replacement']) $(id).onchange = guard(async () => {
+  const file = $(id).files[0];
+  $(id).value = '';
+  if (!file) return;
+  if (file.size > maxBytes) throw new Error('交接文件不能超过 1 MiB。');
+  const ticket = ++loadNumber, previous = round;
+  const text = await file.text();
+  if (ticket !== loadNumber || previous !== round) throw new Error('页面已变动，请重新打开文件。');
+  if (id === 'file') {
+    if (canLeave()) load(text);
+  } else {
+    update({type: 'reconsider', text});
+  }
+});
+const initial = new URLSearchParams(location.search).get('example');
+guard(() => choose(['prw', 'vote'].includes(initial) ? initial : 'pickup'))();
