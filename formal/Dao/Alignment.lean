@@ -13,6 +13,10 @@ import Dao.Alignment.Theory.DecentralizedCellWitnesses
 import Dao.Alignment.Theory.MultiAgentCoSelection
 import Dao.Alignment.Theory.GenerationalHandoff
 import Dao.Alignment.Theory.DistinctionGenesis
+import Dao.Alignment.Theory.Discernment
+import Dao.Alignment.Theory.LastChance
+import Dao.Alignment.Theory.ReviewDepth
+import Dao.Alignment.Theory.Revision
 import Dao.Alignment.Theory.UnitFormation
 import Dao.Alignment.Theory.GuardedScalar
 import Dao.Alignment.Theory.StockUnitBridge
