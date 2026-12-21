@@ -1,5 +1,7 @@
 # The classical skin (文言皮): grammar of stages 0 and 1
 
+For complete authored definitions, local notation, proofs and counterexamples in the self-map fragment, see [一义数书](ART.zh.md). The signature grammar below is unchanged.
+
 > **Status (2026-12-11).** Stages 0 and 1 of lane C of [`ROUTE.zh.md`](../../../docs/design/wen-unification/ROUTE.zh.md):
 > the bracketless classical skin for **signatures** over the native store.
 > Implemented in [`src/classical/`](src/classical/mod.rs), gated by

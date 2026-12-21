@@ -203,7 +203,8 @@ const steps = [
       "wen/tests/test_across_bridge.mjs", "wen/tests/test_across_file.mjs",
       "wen/tests/test_across_fold.mjs", "wen/tests/test_across_machine.mjs",
       "wen/tests/test_across_reuse.mjs", "wen/tests/test_across_shape.mjs",
-      "wen/tests/test_across_slot.mjs", "wen/tests/test_across_world.mjs"],
+      "wen/tests/test_across_slot.mjs", "wen/tests/test_across_world.mjs",
+      "wen/tests/test_art_letters.mjs", "wen/tests/test_art_host.mjs"],
   },
   {
     name: "revision-handoff",

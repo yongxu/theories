@@ -1,0 +1,43 @@
+:root { --paper:#f7f5ec; --jade:#155f52; --ink:#192f2a; --rust:#a54225; }
+.wrap {width:min(93%,1190px)}
+header nav {min-height:4.3rem}
+header a {text-decoration:none}
+main {padding-top:clamp(1.4rem,4vw,3rem)}
+.heading {display:flex;align-items:center;gap:clamp(2rem,7vw,7rem);margin-bottom:1.7rem}
+.heading h1 {font-size:clamp(2.5rem,5.6vw,4.4rem);letter-spacing:.08em;margin:0}
+.heading .eyebrow {color:var(--rust);letter-spacing:.3em}
+.heading p {color:var(--ink);font:1.18rem/1.85 var(--serif);border-left:1px solid #beb9a9;padding-left:2.2rem}
+.sheet {display:grid;grid-template-columns:minmax(0,1.17fr) minmax(0,1fr);gap:0;
+  background:#fffdf6;border:1px solid #d8d5c8;box-shadow:0 12px 40px #51442708}
+.left,.right {min-width:0;padding:clamp(1.15rem,2.6vw,2rem)}
+.right {background:#eef1e7;border-inline-start:1px solid var(--edge)}
+.sr {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#tabs {gap:.3rem}
+#tabs button {border:0;background:transparent;font:1.08rem var(--serif);border-radius:0;padding:.45rem .7rem}
+#tabs button[aria-pressed=true] {background:var(--jade);color:white}
+textarea {margin:.9rem 0 1.15rem;resize:vertical;min-height:12rem;background:transparent;
+  font:1.115rem/1.91 var(--serif);letter-spacing:.018em;border:0;border-block:1px solid var(--edge);border-radius:0;
+  padding:.8rem .2rem;background-image:repeating-linear-gradient(transparent 0 calc(1.91em - 1px),#dedbce70 calc(1.91em - 1px) 1.91em);background-position:0 .8rem}
+#notice,#omitted {font-size:.89rem;white-space:pre-line;margin-top:.68rem}
+#notice:empty,#omitted:empty {display:none}
+#status {font-weight:550;color:var(--jade);padding:.3rem 0 .5rem}
+#status.error,#notice.error,.negative b {color:var(--rust)}
+.entry {border-top:1px solid #cad2c5;padding:.86rem 0}
+.entry .bar {gap:0}
+.entry b {font:600 1.19rem/1.55 var(--serif)}
+.entry button {font-size:.84rem}
+.entry p {color:var(--ink);white-space:pre-wrap;line-height:1.7;margin-top:.24rem;font-family:var(--serif);font-size:1.045rem}
+#out .compare {margin:.1rem 0 1rem;font-size:.92rem;color:var(--ink)}
+details {margin-top:.85rem}
+#out details .entry {margin-top:.6rem}
+#how p,#handoff p {font-size:.94rem}
+#how pre {font:1.02rem/1.8 var(--serif)}
+#handoff {margin:2rem 0 4rem}
+#handoff p {margin:.5rem 0}
+#ids,#native {max-height:28rem;overflow:auto;font-size:.89rem}
+@media(max-width:850px){
+  .heading{display:block}.heading p{border:0;padding:0;margin-top:.5rem;font-size:1.02rem}
+  .sheet{display:block}.right{border-inline-start:0;border-top:1px solid var(--edge)}
+  #tabs button{padding:.44rem .48rem}#source{font-size:1rem}
+  .wrap{width:94%}.left,.right{padding:1rem}.heading{margin:0 .5rem 1.2rem}
+}

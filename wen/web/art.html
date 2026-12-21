@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>一义数书 · 文</title>
+  <link rel="stylesheet" href="./writing.css">
+  <link rel="stylesheet" href="./art.css">
+  <script type="module" src="./art_page.mjs"></script>
+</head>
+<body>
+<header><nav class="wrap bar">
+  <a class="brand" href="./across.html"><span>文</span>同字异用</a>
+  <div class="tools"><a href="#how">写法小引</a><button id="open">接一篇</button><input id="file" type="file" accept=".txt,.wenz" hidden></div>
+</nav></header>
+<main class="wrap">
+  <noscript>需要 JavaScript 和 WebAssembly 在本机核对正文。</noscript>
+  <div class="heading">
+    <div><div class="eyebrow">一义数书</div><h1>先甲而后乙</h1></div>
+    <p>把甲的所得交给乙。若甲为 <i>f</i>，乙为 <i>g</i>，便是 <i>g</i>(<i>f</i>(<i>x</i>))。<br>换一种写法，先后还一样吗？</p>
+  </div>
+  <section class="sheet">
+    <div class="left">
+      <div class="bar choices"><div id="tabs" class="tools" aria-label="选择原稿"></div><button class="link" id="new">另起一篇</button></div>
+      <label for="source" class="sr">可修改的文言原稿</label>
+      <textarea id="source" spellcheck="false" rows="13" maxlength="16384" autocomplete="off"></textarea>
+      <div class="bar controls"><div class="tools"><button class="primary" id="check">核对全篇</button><button id="flip" hidden>倒转 ∘ 的约定</button></div><button class="link" id="save">存原文</button></div>
+      <p id="notice" role="status"></p><p id="omitted"></p>
+      <details id="how"><summary>写法小引　怎样自定一字？</summary>
+        <p>本篇谈的「法」，能把一物变为同类的一物。可以是数到数，也可以是灯态到灯态。「恒」原样返回。两法「同功」，指任取起点，最后所得都相同。</p>
+        <p>正文逐句以「。」或「？」收尾。先立法，再给它约定写法。用甲、乙标出可替换的位置。记号只在本篇后文有效。</p>
+        <pre>凡甲为法，先甲而后甲，谓之叠。
+「再行甲」者，甲之叠也。
+「甲²」者，再行甲也。
+问曰，凡 f 为法，f² 与 f 同功乎？</pre>
+        <button id="add">把这四句添在篇末</button>
+        <p>「甲、乙之继」也可写成「继(甲,乙)」。连用中缀时请加括号。后缀记号先读，起首的「先…而后…」最后合。英文中缀与字母名之间留空格。</p>
+        <p>要立律，用「律曰某。」起句，接「凡…，若…，则…。」。前提适用于每个起点。接着写「证曰，甲，得…，得乙。」或用等号连接各步。每步至多换一处。若展开就相同，可写「证曰，展之。」</p>
+        <p>本页只核自映射及其逐点等式。每句至多三种任意法，每式展开至多十六步。问句不带前提。可以接回本页的换手稿，也能从「用字写字」或「同字异用」带入只用空位的定义。</p>
+      </details>
+    </div>
+    <div class="right" aria-live="polite" aria-atomic="false">
+      <div id="status">正在载入本地核…</div>
+      <div id="out"></div>
+    </div>
+  </section>
+  <section id="handoff" hidden>
+    <div class="bar">
+      <h2>交给下一人</h2>
+      <div class="tools"><button id="send">下载换手稿 .wenz</button><button id="english">英文括号稿</button></div>
+    </div>
+    <p>换手稿可在本页重开。原文随稿保存，重开时按原文再造整篇，连证明一起比对。单独导出的英文稿供读核使用。</p>
+    <details><summary>查看中英文原生稿和两次入库结果</summary>
+      <pre id="ids"></pre>
+      <div class="tools"><button id="zh">中文</button><button id="en">英文</button></div>
+      <pre id="native"></pre>
+    </details>
+  </section>
+</main>
+</body>
+</html>
