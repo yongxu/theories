@@ -1,0 +1,1615 @@
+// ============================================================================
+// 《理核典》（Dao Kernel Canon）
+// ----------------------------------------------------------------------------
+// 对应 Lean 4 内核核心：formal/Dao/Core/Kernel/
+//   1. Observation.lean   （观与盲：同察拒闭证、纤裂、精摘、余地与至低）
+//   2. Unfolding.lean     （展与映：投影精确、局部精确与轨迹精确）
+//   3. Fixpoint.lean      （定与核：Knaster-Tarski 最大定点、存核与存证）
+//   4. Continuation.lean  （续与交：续同、闭系蕴续同）
+//      & Handoff.lean     （交接传递当且仅局部覆盖）
+//   5. Boundaries.lean    （界与限：验 ⊭ 前缀监测盲区、独 ⊭ 参独不推）
+//      & FiniteLog.lean
+//   6. Openness.lean      （展与开：Lawvere 对角隙不可言、展不归）
+//   7–9. 三则构造性边界反例字（纤裂反例、独不推反例、验不推反例）
+//
+// 纯「理」壁（wall_bits = 0），零「立据」/ sorry，双语同核（ZH/EN）。
+// 全部声明之英文符号皆冠以唯一前缀 canon_k_*，以防合入总典时重名。
+// ============================================================================
+
+// ============================================================================
+// 第一篇：观与盲（Observation）
+// 何谓「观」？即借一关系或投影辨别状态。凡同一观察所混同之两态，
+// 一切沿该观察封闭之判据皆无从分判其真伪。此乃诸边界之总枢。
+// ============================================================================
+篇 CANON-K-OBS 「理核典·一·观与盲」 「CanonKernelObservation」。
+
+// 通用逻辑记号与优先级（零领域硬编码，零公设）
+记法 中缀 〔a〕 = 〔b〕 := (@ 同 省阶(〔a〕)) 省型(〔a〕) 〔a〕 〔b〕。
+记法 前缀 ¬ 〔P〕 := 非 〔P〕。
+记法 中缀 〔P〕 ∧ 〔Q〕 := 合 〔P〕 〔Q〕。
+记法 中缀 〔P〕 ∨ 〔Q〕 := 分命 〔P〕 〔Q〕。
+记法 中缀 〔P〕 ↔ 〔Q〕 := 合 (〔P〕 → 〔Q〕) (〔Q〕 → 〔P〕)。
+定读 = 先于 ∧。
+定读 ∧ 先于 ∨。
+定读 ∨ 先于 ↔。
+定读 ∧ 右结合。
+定读 ∨ 右结合。
+定读 ↔ 不结合。
+定读 = 不结合。
+
+// 模箱与封闭：P 闭于 R，谓凡 P x 且 R x y 则 P y。
+定义 察箱|canon_k_Box 设阶 u
+  (S : Type u) (R : S → S → 理境) (P : S → 理境) (x : S) : 理境 :=
+  ∀ (y : S), R x y → P y。
+
+定义 察闭|canon_k_Closed 设阶 u
+  (S : Type u) (R : S → S → 理境) (P : S → 理境) : 理境 :=
+  ∀ (x : S), P x → (@ 察箱 u) S R P x。
+
+// 纤维分裂：存在两态同投影而谓词 P 一真一伪。
+定义 纤裂|canon_k_FiberSplit 设阶 u v
+  (S1 : Type u) (S2 : Type v) (proj : S1 → S2) (P : S1 → 理境) : 理境 :=
+  ∃ (x : S1) (y : S1), (proj x = proj y) ∧ (P x ∧ (¬ (P y)))。
+
+// 语境等价与精确摘要（经由投影 q 与语境译器 decode 还原全部问项 live）。
+定义 境同|canon_k_ContextEq 设阶 u v
+  (C : Type u) (S : Type v) (live : C → S → 理境) (s : S) (t : S) : 理境 :=
+  ∀ (c : C), live c s ↔ live c t。
+
+定义 精摘|canon_k_ExactSummary 设阶 u v w
+  (C : Type u) (S : Type v) (Q : Type w)
+  (live : C → S → 理境) (q : S → Q) : 理境 :=
+  ∃ (decode : C → Q → 理境), ∀ (c : C) (s : S), decode c (q s) ↔ live c s。
+
+// 典范纤维译器：z 处存在某态 s 投影为 z 且满足 P。
+定义 纤译|canon_k_fiberDecode 设阶 u v
+  (S : Type u) (Q : Type v) (q : S → Q) (P : S → 理境) (z : Q) : 理境 :=
+  ∃ (s : S), (q s = z) ∧ P s。
+
+// 有限串与成员谓词（用于「余地与至低」，零外部依赖）。
+立型 串|canon_k_List 归 串归|canon_k_List.rec 设阶 u (A : Type u) : Type u
+  | 构 串空|canon_k_List.nil : (@ 串 u) A
+  | 构 串接|canon_k_List.cons (hd : A) (tl : (@ 串 u) A) : (@ 串 u) A。
+
+定义 串属|canon_k_Mem 设阶 u (A : Type u) (x : A) (xs : (@ 串 u) A) : 理境 :=
+  析 xs 归 (λ (_ : (@ 串 u) A) => 理境) {
+    | 串空 () => 空
+    | 串接 (h _tl ih) => (x = h) ∨ ih
+  }。
+
+// 前沿、逾越、升序、余地、至低（对应 Observation.lean §4 隐匿存量下界）。
+定义 前沿|canon_k_Frontier 设阶 u
+  (H : Type u) (eligible : H → 理境) (better : H → H → 理境) (a : H) : 理境 :=
+  eligible a ∧ (∀ (b : H), eligible b → ¬ (better b a))。
+
+定义 逾越|canon_k_Exceeds 设阶 u
+  (C : Type u) (ds : (@ 串 u) C) (o' : C → 数) (o : C → 数) : 理境 :=
+  (∀ (c : C), (@ 串属 u) C c ds → 不逾 (o c) (o' c)) ∧
+  (∃ (c : C), (@ 串属 u) C c ds ∧ 严小 (o c) (o' c))。
+
+定义 升序|canon_k_Rising 设阶 u
+  (C : Type u) (ds : (@ 串 u) C) (better : (C → 数) → (C → 数) → 理境) : 理境 :=
+  ∀ (o : C → 数) (o' : C → 数), (@ 逾越 u) C ds o' o → better o' o。
+
+定义 余地|canon_k_Room 设阶 u
+  (C : Type u) (ds : (@ 串 u) C) (rest : (@ 串 u) C) (eligible : (C → 数) → 理境) : 理境 :=
+  ∀ (o : C → 数) (o' : C → 数),
+    eligible o → eligible o' →
+    ∀ (c : C), (@ 串属 u) C c rest → 严小 (o' c) (o c) →
+      ∃ (o'' : C → 数), eligible o'' ∧ (@ 逾越 u) C ds o'' o。
+
+定义 至低|canon_k_Least 设阶 u
+  (C : Type u) (rest : (@ 串 u) C) (eligible : (C → 数) → 理境) (o : C → 数) : 理境 :=
+  ∀ (c : C), (@ 串属 u) C c rest → ∀ (o' : C → 数), eligible o' → 不逾 (o c) (o' c)。
+
+// 自然数否定小于则大于等于（无排中律，构造性，借自数逾可比）。
+律曰 逾由非严小|canon_k_ge_of_not_lt (a : 数) (b : 数) (h : ¬ (严小 a b)) : 不逾 b a
+  证 :=
+    析 (逾或小 b a) 归 (λ (_ : 分命 (不逾 b a) (严小 a b)) => 不逾 b a) {
+      | 分命左 (hba) => hba
+      | 分命右 (hab) => 空消命 (不逾 b a) (h hab)
+    }。
+
+// 【旗帜律一】同察拒闭证（对应 Observation.agreeRefutesClosedCert，精确同形）
+// 理据：若 u1 与 u2 为 Agree 所混同，且 PropU u1 真而 PropU u2 伪，
+// 则凡闭于 Agree 之证书 cert：
+//   (1) 若严守（sound），必拒 u1；
+//   (2) 若完备（complete），必纳 u2；
+//   (3) 绝不可能既完备又严守。
+律曰 同察拒闭证|canon_k_agreeRefutesClosedCert 设阶 u
+  (U : Type u) (Agree : U → U → 理境) (PropU : U → 理境)
+  (u1 : U) (u2 : U)
+  (hAgree : Agree u1 u2) (hYes : PropU u1) (hNo : ¬ (PropU u2))
+  (cert : U → 理境) (hClosed : (@ 察闭 u) U Agree cert) :
+  ((∀ (w : U), cert w → PropU w) → ¬ (cert u1)) ∧
+  (((∀ (w : U), PropU w → cert w) → cert u2) ∧
+   (¬ ((∀ (w : U), PropU w → cert w) ∧ (∀ (w : U), cert w → PropU w))))
+  证 :=
+    合立
+      ((∀ (w : U), cert w → PropU w) → ¬ (cert u1))
+      (((∀ (w : U), PropU w → cert w) → cert u2) ∧
+       (¬ ((∀ (w : U), PropU w → cert w) ∧ (∀ (w : U), cert w → PropU w))))
+      (λ (hSound : ∀ (w : U), cert w → PropU w) (hc1 : cert u1) =>
+        hNo (hSound u2 (hClosed u1 hc1 u2 hAgree)))
+      (合立
+        ((∀ (w : U), PropU w → cert w) → cert u2)
+        (¬ ((∀ (w : U), PropU w → cert w) ∧ (∀ (w : U), cert w → PropU w)))
+        (λ (hComp : ∀ (w : U), PropU w → cert w) =>
+          hClosed u1 (hComp u1 hYes) u2 hAgree)
+        (λ (hBoth : (∀ (w : U), PropU w → cert w) ∧ (∀ (w : U), cert w → PropU w)) =>
+          拆 hBoth 得 (hComp, hSound);
+          hNo (hSound u2 (hClosed u1 (hComp u1 hYes) u2 hAgree))))。
+
+// 推法：可直接援引同察拒闭证（零无证公设，经内核验证）。
+推曰 据同察拒闭 依 同察拒闭证。
+
+// 律二：闭当且仅非纤裂（对应 Observation.closedIffNotFiberSplit，以构造性可判为前提）
+// 理据：正向由闭性立排分裂；反向逢 y 用可判分情况，若 ¬ P y 即成纤裂见证。
+律曰 闭当且仅非纤裂|canon_k_closedIffNotFiberSplit 设阶 u v
+  (S1 : Type u) (S2 : Type v) (proj : S1 → S2) (P : S1 → 理境)
+  (decP : ∀ (s : S1), 可判 (P s)) :
+  (@ 察闭 u) S1 (λ (x : S1) (y : S1) => proj x = proj y) P ↔
+  (¬ ((@ 纤裂 u v) S1 S2 proj P))
+  证 :=
+    合立
+      ((@ 察闭 u) S1 (λ (x : S1) (y : S1) => proj x = proj y) P →
+        ¬ ((@ 纤裂 u v) S1 S2 proj P))
+      ((¬ ((@ 纤裂 u v) S1 S2 proj P)) →
+        (@ 察闭 u) S1 (λ (x : S1) (y : S1) => proj x = proj y) P)
+      (λ (hCl : (@ 察闭 u) S1 (λ (x : S1) (y : S1) => proj x = proj y) P)
+         (hSp : (@ 纤裂 u v) S1 S2 proj P) =>
+        拆 hSp 得 (x, y, hEq, hx, hny);
+        hny (hCl x hx y hEq))
+      (λ (hNo : ¬ ((@ 纤裂 u v) S1 S2 proj P))
+         (x : S1) (hx : P x) (y : S1) (hEq : proj x = proj y) =>
+        析 (decP y) 归 (λ (_ : 可判 (P y)) => P y) {
+          | 可判非 (hny) =>
+            空消命 (P y)
+              (hNo
+                ((@ 有立 (升 u)) S1
+                  (λ (a : S1) => ∃ (b : S1), (proj a = proj b) ∧ (P a ∧ (¬ (P b))))
+                  x
+                  ((@ 有立 (升 u)) S1
+                    (λ (b : S1) => (proj x = proj b) ∧ (P x ∧ (¬ (P b))))
+                    y
+                    (合立 (proj x = proj y) (P x ∧ (¬ (P y)))
+                      hEq (合立 (P x) (¬ (P y)) hx hny)))))
+          | 可判是 (hy) => hy
+        })。
+
+// 律三：可读出当且仅同纤一致（对应 Observation.readsOffIffFibers）
+// 理据：无需任何可判或排中律！反向直接取典范纤译 canon_k_fiberDecode 为读器。
+律曰 读出当且仅同纤|canon_k_readsOffIffFibers 设阶 u v
+  (S : Type u) (Q : Type v) (q : S → Q) (P : S → 理境) :
+  (∃ (d : Q → 理境), ∀ (s : S), P s ↔ d (q s)) ↔
+  (∀ (s : S) (t : S), q s = q t → (P s ↔ P t))
+  证 :=
+    合立
+      ((∃ (d : Q → 理境), ∀ (s : S), P s ↔ d (q s)) →
+        ∀ (s : S) (t : S), q s = q t → (P s ↔ P t))
+      ((∀ (s : S) (t : S), q s = q t → (P s ↔ P t)) →
+        ∃ (d : Q → 理境), ∀ (s : S), P s ↔ d (q s))
+      (λ (hRead : ∃ (d : Q → 理境), ∀ (s : S), P s ↔ d (q s))
+         (s : S) (t : S) (hq : q s = q t) =>
+        拆 hRead 得 (d, hd);
+        合立 (P s → P t) (P t → P s)
+          (λ (hs : P s) =>
+            合右 (P t → d (q t)) (d (q t) → P t) (hd t)
+              ((@ 同延 (升 v)) Q d (q s) (q t) hq
+                (合左 (P s → d (q s)) (d (q s) → P s) (hd s) hs)))
+          (λ (ht : P t) =>
+            合右 (P s → d (q s)) (d (q s) → P s) (hd s)
+              ((@ 同延 (升 v)) Q d (q t) (q s) (同对(hq))
+                (合左 (P t → d (q t)) (d (q t) → P t) (hd t) ht))))
+      (λ (hFib : ∀ (s : S) (t : S), q s = q t → (P s ↔ P t)) =>
+        (@ 有立 (升 v)) (Q → 理境)
+          (λ (d : Q → 理境) => ∀ (s : S), P s ↔ d (q s))
+          (λ (z : Q) => (@ 纤译 u v) S Q q P z)
+          (λ (s : S) =>
+            合立
+              (P s → (@ 纤译 u v) S Q q P (q s))
+              ((@ 纤译 u v) S Q q P (q s) → P s)
+              (λ (hs : P s) =>
+                (@ 有立 (升 u)) S (λ (a : S) => (q a = q s) ∧ P a)
+                  s (合立 (q s = q s) (P s) (同反(q s)) hs))
+              (λ (hDec : (@ 纤译 u v) S Q q P (q s)) =>
+                拆 hDec 得 (a, hqa, ha);
+                合左 (P a → P s) (P s → P a) (hFib a s hqa) ha)))。
+
+// 律四：精摘当且仅同纤语境一致（对应 Observation.exactSummaryIffFibers）
+// 理据：逐语境 c 施用典范纤译，故精摘与「同投影必同语境」严格等价。
+律曰 精摘当且仅同纤|canon_k_exactSummaryIffFibers 设阶 u v w
+  (C : Type u) (S : Type v) (Q : Type w)
+  (live : C → S → 理境) (q : S → Q) :
+  (@ 精摘 u v w) C S Q live q ↔
+  (∀ (s : S) (t : S), q s = q t → (@ 境同 u v) C S live s t)
+  证 :=
+    合立
+      ((@ 精摘 u v w) C S Q live q →
+        ∀ (s : S) (t : S), q s = q t → (@ 境同 u v) C S live s t)
+      ((∀ (s : S) (t : S), q s = q t → (@ 境同 u v) C S live s t) →
+        (@ 精摘 u v w) C S Q live q)
+      (λ (hEx : (@ 精摘 u v w) C S Q live q)
+         (s : S) (t : S) (hEq : q s = q t) (c : C) =>
+        拆 hEx 得 (decode, hDec);
+        合立 (live c s → live c t) (live c t → live c s)
+          (λ (hs : live c s) =>
+            合左 (decode c (q t) → live c t) (live c t → decode c (q t))
+              (hDec c t)
+              ((@ 同延 (升 w)) Q (decode c) (q s) (q t) hEq
+                (合右 (decode c (q s) → live c s) (live c s → decode c (q s))
+                  (hDec c s) hs)))
+          (λ (ht : live c t) =>
+            合左 (decode c (q s) → live c s) (live c s → decode c (q s))
+              (hDec c s)
+              ((@ 同延 (升 w)) Q (decode c) (q t) (q s) (同对(hEq))
+                (合右 (decode c (q t) → live c t) (live c t → decode c (q t))
+                  (hDec c t) ht))))
+      (λ (hFib : ∀ (s : S) (t : S), q s = q t → (@ 境同 u v) C S live s t) =>
+        (@ 有立 (升 (大 u w))) (C → Q → 理境)
+          (λ (decode : C → Q → 理境) => ∀ (c : C) (s : S), decode c (q s) ↔ live c s)
+          (λ (c : C) (z : Q) => (@ 纤译 v w) S Q q (live c) z)
+          (λ (c : C) (s : S) =>
+            合立
+              ((@ 纤译 v w) S Q q (live c) (q s) → live c s)
+              (live c s → (@ 纤译 v w) S Q q (live c) (q s))
+              (λ (hDec : (@ 纤译 v w) S Q q (live c) (q s)) =>
+                拆 hDec 得 (a, hqa, ha);
+                合左 (live c a → live c s) (live c s → live c a)
+                  (hFib a s hqa c) ha)
+              (λ (hs : live c s) =>
+                (@ 有立 (升 v)) S (λ (a : S) => (q a = q s) ∧ live c a)
+                  s (合立 (q s = q s) (live c s) (同反(q s)) hs))))。
+
+// 律五：有余则至低（对应 Observation.leastOfRoom）
+// 理据：若任一未观条件 c 上存在更低之合格果 o'，借「余地」必有另一合格果 o''
+// 在已观族 ds 上全面逾越 o，由升序知 o'' 优于 o，遂与 o 处前沿相悖！
+律曰 有余则至低|canon_k_leastOfRoom 设阶 u
+  (C : Type u) (ds : (@ 串 u) C) (rest : (@ 串 u) C)
+  (eligible : (C → 数) → 理境)
+  (better : (C → 数) → (C → 数) → 理境)
+  (rising : (@ 升序 u) C ds better)
+  (room : (@ 余地 u) C ds rest eligible)
+  (o : C → 数)
+  (optimum : (@ 前沿 u) (C → 数) eligible better o) :
+  (@ 至低 u) C rest eligible o
+  证 :=
+    拆 optimum 得 (hEligO, hUnbeaten);
+    λ (c : C) (hc : (@ 串属 u) C c rest) (o' : C → 数) (hEligO' : eligible o') =>
+      逾由非严小 (o' c) (o c)
+        (λ (hLt : 严小 (o' c) (o c)) =>
+          拆 (room o o' hEligO hEligO' c hc hLt) 得 (o'', hEligO'', hExc);
+          hUnbeaten o'' hEligO'' (rising o o'' hExc))。
+
+// ============================================================================
+// 第二篇：展与映（Unfolding）
+// 一动而成轨。若投影 q 在单步层面兼备「保步」与「升步」，则其在任意有限
+// 动作词上皆精确对应真实轨迹；反之亦然——单步即足以刻画全局。
+// ============================================================================
+续篇 CANON-K-UNFOLD 「理核典·二·展与映」 「CanonKernelUnfolding」。
+
+// 带标过程（对应 Unfolding.Process）
+立型 程|canon_k_Process 归 程归|canon_k_Process.rec 设阶 u v (S : Type u) (A : Type v) : Type (大 u v)
+  | 构 程立|canon_k_Process.mk (step : S → A → S → 理境) : (@ 程 u v) S A。
+
+定义 程步|canon_k_step 设阶 u v
+  (S : Type u) (A : Type v) (P : (@ 程 u v) S A) (s : S) (a : A) (t : S) : 理境 :=
+  析 P 归 (λ (_ : (@ 程 u v) S A) => 理境) {
+    | 程立 (st) => st s a t
+  }。
+
+// 有限轨迹（依动作串递归定义，与 Unfolding.Trace 严格同构）。
+定义 轨|canon_k_Trace 设阶 u v
+  (S : Type u) (A : Type v) (P : (@ 程 u v) S A)
+  (as : (@ 串 v) A) : S → S → 理境 :=
+  析 as 归 (λ (_ : (@ 串 v) A) => S → S → 理境) {
+    | 串空 () => λ (s : S) (t : S) => s = t
+    | 串接 (a _rest ih) => λ (s : S) (t : S) =>
+      ∃ (m : S), (@ 程步 u v) S A P s a m ∧ ih m t
+  }。
+
+// 单词轨迹即单步（辅助引理）。
+律曰 单轨当且仅步|canon_k_trace_singleton_iff 设阶 u v
+  (S : Type u) (A : Type v) (P : (@ 程 u v) S A)
+  (s : S) (a : A) (t : S) :
+  (@ 轨 u v) S A P ((@ 串接 v) A a ((@ 串空 v) A)) s t ↔
+  (@ 程步 u v) S A P s a t
+  证 :=
+    合立
+      ((∃ (m : S), (@ 程步 u v) S A P s a m ∧ (m = t)) → (@ 程步 u v) S A P s a t)
+      ((@ 程步 u v) S A P s a t → ∃ (m : S), (@ 程步 u v) S A P s a m ∧ (m = t))
+      (λ (h : ∃ (m : S), (@ 程步 u v) S A P s a m ∧ (m = t)) =>
+        拆 h 得 (m, hst, hmt);
+        (@ 同延 (升 u)) S (λ (z : S) => (@ 程步 u v) S A P s a z) m t hmt hst)
+      (λ (hst : (@ 程步 u v) S A P s a t) =>
+        (@ 有立 (升 u)) S (λ (m : S) => (@ 程步 u v) S A P s a m ∧ (m = t))
+          t (合立 ((@ 程步 u v) S A P s a t) (t = t) hst (同反(t))))。
+
+// 轨迹向前映射：保步则映轨。
+律曰 轨映|canon_k_traceMap 设阶 u v w
+  (S : Type u) (A : Type v) (O : Type w)
+  (P : (@ 程 u v) S A) (Q : (@ 程 w v) O A) (f : S → O)
+  (hpres : ∀ (s : S) (a : A) (t : S),
+    (@ 程步 u v) S A P s a t → (@ 程步 w v) O A Q (f s) a (f t))
+  (as : (@ 串 v) A) :
+  ∀ (s : S) (t : S),
+    (@ 轨 u v) S A P as s t → (@ 轨 w v) O A Q as (f s) (f t)
+  证 :=
+    析 as 归 (λ (w0 : (@ 串 v) A) =>
+      ∀ (s : S) (t : S),
+        (@ 轨 u v) S A P w0 s t → (@ 轨 w v) O A Q w0 (f s) (f t)) {
+      | 串空 () => λ (s : S) (t : S) (hEq : s = t) => 同映(f, hEq)
+      | 串接 (a rest ih) =>
+        λ (s : S) (t : S) (hTr : ∃ (m : S), (@ 程步 u v) S A P s a m ∧ (@ 轨 u v) S A P rest m t) =>
+          拆 hTr 得 (m, hst, hrest);
+          (@ 有立 (升 w)) O
+            (λ (o : O) => (@ 程步 w v) O A Q (f s) a o ∧ (@ 轨 w v) O A Q rest o (f t))
+            (f m)
+            (合立 ((@ 程步 w v) O A Q (f s) a (f m)) ((@ 轨 w v) O A Q rest (f m) (f t))
+              (hpres s a m hst) (ih m t hrest))
+    }。
+
+// 轨迹向后提升：升步则升轨。
+律曰 轨升|canon_k_traceLift 设阶 u v w
+  (S : Type u) (A : Type v) (O : Type w)
+  (P : (@ 程 u v) S A) (Q : (@ 程 w v) O A) (q : S → O)
+  (hlift : ∀ (s : S) (a : A) (r : O),
+    (@ 程步 w v) O A Q (q s) a r →
+    ∃ (t : S), (@ 程步 u v) S A P s a t ∧ (q t = r))
+  (as : (@ 串 v) A) :
+  ∀ (s : S) (r : O),
+    (@ 轨 w v) O A Q as (q s) r →
+    ∃ (t : S), (@ 轨 u v) S A P as s t ∧ (q t = r)
+  证 :=
+    析 as 归 (λ (w0 : (@ 串 v) A) =>
+      ∀ (s : S) (r : O),
+        (@ 轨 w v) O A Q w0 (q s) r →
+        ∃ (t : S), (@ 轨 u v) S A P w0 s t ∧ (q t = r)) {
+      | 串空 () =>
+        λ (s : S) (r : O) (hEq : q s = r) =>
+          (@ 有立 (升 u)) S (λ (t : S) => (s = t) ∧ (q t = r))
+            s (合立 (s = s) (q s = r) (同反(s)) hEq)
+      | 串接 (a rest ih) =>
+        λ (s : S) (r : O) (hTr : ∃ (m : O), (@ 程步 w v) O A Q (q s) a m ∧ (@ 轨 w v) O A Q rest m r) =>
+          拆 hTr 得 (m, hstep, htail);
+          拆 (hlift s a m hstep) 得 (t1, ht1, hqt1);
+          置 htail' : (@ 轨 w v) O A Q rest (q t1) r 为
+            (@ 同延 (升 w)) O (λ (z : O) => (@ 轨 w v) O A Q rest z r) m (q t1) (同对(hqt1)) htail;
+          拆 (ih t1 r htail') 得 (u0, hu0, hqu0);
+          (@ 有立 (升 u)) S
+            (λ (u1 : S) =>
+              (∃ (mid : S), (@ 程步 u v) S A P s a mid ∧ (@ 轨 u v) S A P rest mid u1) ∧
+              (q u1 = r))
+            u0
+            (合立
+              (∃ (mid : S), (@ 程步 u v) S A P s a mid ∧ (@ 轨 u v) S A P rest mid u0)
+              (q u0 = r)
+              ((@ 有立 (升 u)) S
+                (λ (mid : S) => (@ 程步 u v) S A P s a mid ∧ (@ 轨 u v) S A P rest mid u0)
+                t1
+                (合立 ((@ 程步 u v) S A P s a t1) ((@ 轨 u v) S A P rest t1 u0) ht1 hu0))
+              hqu0)
+    }。
+
+// 【旗帜律二】投影精确当且仅（对应 Unfolding.projectionExactIff，精确同形）
+律曰 投影精确当且仅|canon_k_projectionExactIff 设阶 u v w
+  (S : Type u) (A : Type v) (O : Type w)
+  (P : (@ 程 u v) S A) (Q : (@ 程 w v) O A) (q : S → O) :
+  ((∀ (s : S) (a : A) (t : S),
+      (@ 程步 u v) S A P s a t → (@ 程步 w v) O A Q (q s) a (q t)) ∧
+   (∀ (s : S) (a : A) (r : O),
+      (@ 程步 w v) O A Q (q s) a r →
+      ∃ (t : S), (@ 程步 u v) S A P s a t ∧ (q t = r))) ↔
+  (∀ (s : S) (as : (@ 串 v) A) (r : O),
+    (@ 轨 w v) O A Q as (q s) r ↔
+    (∃ (t : S), (@ 轨 u v) S A P as s t ∧ (q t = r)))
+  证 :=
+    合立
+      (((∀ (s : S) (a : A) (t : S),
+          (@ 程步 u v) S A P s a t → (@ 程步 w v) O A Q (q s) a (q t)) ∧
+        (∀ (s : S) (a : A) (r : O),
+          (@ 程步 w v) O A Q (q s) a r →
+          ∃ (t : S), (@ 程步 u v) S A P s a t ∧ (q t = r))) →
+        ∀ (s : S) (as : (@ 串 v) A) (r : O),
+          (@ 轨 w v) O A Q as (q s) r ↔
+          (∃ (t : S), (@ 轨 u v) S A P as s t ∧ (q t = r)))
+      ((∀ (s : S) (as : (@ 串 v) A) (r : O),
+          (@ 轨 w v) O A Q as (q s) r ↔
+          (∃ (t : S), (@ 轨 u v) S A P as s t ∧ (q t = r))) →
+        ((∀ (s : S) (a : A) (t : S),
+            (@ 程步 u v) S A P s a t → (@ 程步 w v) O A Q (q s) a (q t)) ∧
+         (∀ (s : S) (a : A) (r : O),
+            (@ 程步 w v) O A Q (q s) a r →
+            ∃ (t : S), (@ 程步 u v) S A P s a t ∧ (q t = r))))
+      (λ (hPL : (∀ (s : S) (a : A) (t : S),
+                  (@ 程步 u v) S A P s a t → (@ 程步 w v) O A Q (q s) a (q t)) ∧
+                (∀ (s : S) (a : A) (r : O),
+                  (@ 程步 w v) O A Q (q s) a r →
+                  ∃ (t : S), (@ 程步 u v) S A P s a t ∧ (q t = r)))
+         (s : S) (as : (@ 串 v) A) (r : O) =>
+        拆 hPL 得 (hpres, hlift);
+        合立
+          ((@ 轨 w v) O A Q as (q s) r → ∃ (t : S), (@ 轨 u v) S A P as s t ∧ (q t = r))
+          ((∃ (t : S), (@ 轨 u v) S A P as s t ∧ (q t = r)) → (@ 轨 w v) O A Q as (q s) r)
+          (λ (hQ : (@ 轨 w v) O A Q as (q s) r) =>
+            (@ 轨升 u v w) S A O P Q q hlift as s r hQ)
+          (λ (hEx : ∃ (t : S), (@ 轨 u v) S A P as s t ∧ (q t = r)) =>
+            拆 hEx 得 (t, hP, hqt);
+            (@ 同延 (升 w)) O (λ (z : O) => (@ 轨 w v) O A Q as (q s) z)
+              (q t) r hqt
+              ((@ 轨映 u v w) S A O P Q q hpres as s t hP)))
+      (λ (hEx : ∀ (s : S) (as : (@ 串 v) A) (r : O),
+          (@ 轨 w v) O A Q as (q s) r ↔
+          (∃ (t : S), (@ 轨 u v) S A P as s t ∧ (q t = r))) =>
+        合立
+          (∀ (s : S) (a : A) (t : S),
+            (@ 程步 u v) S A P s a t → (@ 程步 w v) O A Q (q s) a (q t))
+          (∀ (s : S) (a : A) (r : O),
+            (@ 程步 w v) O A Q (q s) a r →
+            ∃ (t : S), (@ 程步 u v) S A P s a t ∧ (q t = r))
+          (λ (s : S) (a : A) (t : S) (hst : (@ 程步 u v) S A P s a t) =>
+            置 w1 : (@ 串 v) A 为 (@ 串接 v) A a ((@ 串空 v) A);
+            合左
+              ((@ 轨 w v) O A Q w1 (q s) (q t) → (@ 程步 w v) O A Q (q s) a (q t))
+              ((@ 程步 w v) O A Q (q s) a (q t) → (@ 轨 w v) O A Q w1 (q s) (q t))
+              ((@ 单轨当且仅步 w v) O A Q (q s) a (q t))
+              (合右
+                ((@ 轨 w v) O A Q w1 (q s) (q t) → ∃ (u0 : S), (@ 轨 u v) S A P w1 s u0 ∧ (q u0 = q t))
+                ((∃ (u0 : S), (@ 轨 u v) S A P w1 s u0 ∧ (q u0 = q t)) → (@ 轨 w v) O A Q w1 (q s) (q t))
+                (hEx s w1 (q t))
+                ((@ 有立 (升 u)) S (λ (u0 : S) => (@ 轨 u v) S A P w1 s u0 ∧ (q u0 = q t))
+                  t
+                  (合立 ((@ 轨 u v) S A P w1 s t) (q t = q t)
+                    (合右
+                      ((@ 轨 u v) S A P w1 s t → (@ 程步 u v) S A P s a t)
+                      ((@ 程步 u v) S A P s a t → (@ 轨 u v) S A P w1 s t)
+                      ((@ 单轨当且仅步 u v) S A P s a t) hst)
+                    (同反(q t))))))
+          (λ (s : S) (a : A) (r : O) (hst : (@ 程步 w v) O A Q (q s) a r) =>
+            置 w1 : (@ 串 v) A 为 (@ 串接 v) A a ((@ 串空 v) A);
+            拆 (合左
+                  ((@ 轨 w v) O A Q w1 (q s) r → ∃ (u0 : S), (@ 轨 u v) S A P w1 s u0 ∧ (q u0 = r))
+                  ((∃ (u0 : S), (@ 轨 u v) S A P w1 s u0 ∧ (q u0 = r)) → (@ 轨 w v) O A Q w1 (q s) r)
+                  (hEx s w1 r)
+                  (合右
+                    ((@ 轨 w v) O A Q w1 (q s) r → (@ 程步 w v) O A Q (q s) a r)
+                    ((@ 程步 w v) O A Q (q s) a r → (@ 轨 w v) O A Q w1 (q s) r)
+                    ((@ 单轨当且仅步 w v) O A Q (q s) a r) hst))
+              得 (t, htr, hqt);
+            (@ 有立 (升 u)) S (λ (u0 : S) => (@ 程步 u v) S A P s a u0 ∧ (q u0 = r))
+              t
+              (合立 ((@ 程步 u v) S A P s a t) (q t = r)
+                (合左
+                  ((@ 轨 u v) S A P w1 s t → (@ 程步 u v) S A P s a t)
+                  ((@ 程步 u v) S A P s a t → (@ 轨 u v) S A P w1 s t)
+                  ((@ 单轨当且仅步 u v) S A P s a t) htr)
+                hqt)))。
+
+// 律七：局部精确当且仅轨精确（对应 Unfolding.localExactIffTraceExact）
+律曰 局部精确当且仅轨精确|canon_k_localExactIffTraceExact 设阶 u v w
+  (S : Type u) (A : Type v) (O : Type w)
+  (P : (@ 程 u v) S A) (Q : (@ 程 w v) O A) (q : S → O) :
+  (∀ (s : S) (a : A) (r : O),
+    (@ 程步 w v) O A Q (q s) a r ↔
+    (∃ (t : S), (@ 程步 u v) S A P s a t ∧ (q t = r))) ↔
+  (∀ (s : S) (as : (@ 串 v) A) (r : O),
+    (@ 轨 w v) O A Q as (q s) r ↔
+    (∃ (t : S), (@ 轨 u v) S A P as s t ∧ (q t = r)))
+  证 :=
+    合立
+      ((∀ (s : S) (a : A) (r : O),
+          (@ 程步 w v) O A Q (q s) a r ↔
+          (∃ (t : S), (@ 程步 u v) S A P s a t ∧ (q t = r))) →
+        ∀ (s : S) (as : (@ 串 v) A) (r : O),
+          (@ 轨 w v) O A Q as (q s) r ↔
+          (∃ (t : S), (@ 轨 u v) S A P as s t ∧ (q t = r)))
+      ((∀ (s : S) (as : (@ 串 v) A) (r : O),
+          (@ 轨 w v) O A Q as (q s) r ↔
+          (∃ (t : S), (@ 轨 u v) S A P as s t ∧ (q t = r))) →
+        ∀ (s : S) (a : A) (r : O),
+          (@ 程步 w v) O A Q (q s) a r ↔
+          (∃ (t : S), (@ 程步 u v) S A P s a t ∧ (q t = r)))
+      (λ (hloc : ∀ (s : S) (a : A) (r : O),
+          (@ 程步 w v) O A Q (q s) a r ↔
+          (∃ (t : S), (@ 程步 u v) S A P s a t ∧ (q t = r))) =>
+        合左
+          (((∀ (s : S) (a : A) (t : S),
+              (@ 程步 u v) S A P s a t → (@ 程步 w v) O A Q (q s) a (q t)) ∧
+            (∀ (s : S) (a : A) (r : O),
+              (@ 程步 w v) O A Q (q s) a r →
+              ∃ (t : S), (@ 程步 u v) S A P s a t ∧ (q t = r))) →
+            ∀ (s : S) (as : (@ 串 v) A) (r : O),
+              (@ 轨 w v) O A Q as (q s) r ↔
+              (∃ (t : S), (@ 轨 u v) S A P as s t ∧ (q t = r)))
+          ((∀ (s : S) (as : (@ 串 v) A) (r : O),
+              (@ 轨 w v) O A Q as (q s) r ↔
+              (∃ (t : S), (@ 轨 u v) S A P as s t ∧ (q t = r))) →
+            ((∀ (s : S) (a : A) (t : S),
+                (@ 程步 u v) S A P s a t → (@ 程步 w v) O A Q (q s) a (q t)) ∧
+             (∀ (s : S) (a : A) (r : O),
+                (@ 程步 w v) O A Q (q s) a r →
+                ∃ (t : S), (@ 程步 u v) S A P s a t ∧ (q t = r))))
+          ((@ 投影精确当且仅 u v w) S A O P Q q)
+          (合立
+            (∀ (s : S) (a : A) (t : S),
+              (@ 程步 u v) S A P s a t → (@ 程步 w v) O A Q (q s) a (q t))
+            (∀ (s : S) (a : A) (r : O),
+              (@ 程步 w v) O A Q (q s) a r →
+              ∃ (t : S), (@ 程步 u v) S A P s a t ∧ (q t = r))
+            (λ (s : S) (a : A) (t : S) (hst : (@ 程步 u v) S A P s a t) =>
+              合右
+                ((@ 程步 w v) O A Q (q s) a (q t) → ∃ (u0 : S), (@ 程步 u v) S A P s a u0 ∧ (q u0 = q t))
+                ((∃ (u0 : S), (@ 程步 u v) S A P s a u0 ∧ (q u0 = q t)) → (@ 程步 w v) O A Q (q s) a (q t))
+                (hloc s a (q t))
+                ((@ 有立 (升 u)) S (λ (u0 : S) => (@ 程步 u v) S A P s a u0 ∧ (q u0 = q t))
+                  t (合立 ((@ 程步 u v) S A P s a t) (q t = q t) hst (同反(q t)))))
+            (λ (s : S) (a : A) (r : O) (hq : (@ 程步 w v) O A Q (q s) a r) =>
+              合左
+                ((@ 程步 w v) O A Q (q s) a r → ∃ (t : S), (@ 程步 u v) S A P s a t ∧ (q t = r))
+                ((∃ (t : S), (@ 程步 u v) S A P s a t ∧ (q t = r)) → (@ 程步 w v) O A Q (q s) a r)
+                (hloc s a r) hq)))
+      (λ (hglob : ∀ (s : S) (as : (@ 串 v) A) (r : O),
+          (@ 轨 w v) O A Q as (q s) r ↔
+          (∃ (t : S), (@ 轨 u v) S A P as s t ∧ (q t = r)))
+         (s : S) (a : A) (r : O) =>
+        置 w1 : (@ 串 v) A 为 (@ 串接 v) A a ((@ 串空 v) A);
+        合立
+          ((@ 程步 w v) O A Q (q s) a r → ∃ (t : S), (@ 程步 u v) S A P s a t ∧ (q t = r))
+          ((∃ (t : S), (@ 程步 u v) S A P s a t ∧ (q t = r)) → (@ 程步 w v) O A Q (q s) a r)
+          (λ (hq : (@ 程步 w v) O A Q (q s) a r) =>
+            拆 (合左
+                  ((@ 轨 w v) O A Q w1 (q s) r → ∃ (t : S), (@ 轨 u v) S A P w1 s t ∧ (q t = r))
+                  ((∃ (t : S), (@ 轨 u v) S A P w1 s t ∧ (q t = r)) → (@ 轨 w v) O A Q w1 (q s) r)
+                  (hglob s w1 r)
+                  (合右
+                    ((@ 轨 w v) O A Q w1 (q s) r → (@ 程步 w v) O A Q (q s) a r)
+                    ((@ 程步 w v) O A Q (q s) a r → (@ 轨 w v) O A Q w1 (q s) r)
+                    ((@ 单轨当且仅步 w v) O A Q (q s) a r) hq))
+              得 (t, htr, hqt);
+            (@ 有立 (升 u)) S (λ (u0 : S) => (@ 程步 u v) S A P s a u0 ∧ (q u0 = r))
+              t
+              (合立 ((@ 程步 u v) S A P s a t) (q t = r)
+                (合左
+                  ((@ 轨 u v) S A P w1 s t → (@ 程步 u v) S A P s a t)
+                  ((@ 程步 u v) S A P s a t → (@ 轨 u v) S A P w1 s t)
+                  ((@ 单轨当且仅步 u v) S A P s a t) htr)
+                hqt))
+          (λ (hEx : ∃ (t : S), (@ 程步 u v) S A P s a t ∧ (q t = r)) =>
+            拆 hEx 得 (t, hst, hqt);
+            合左
+              ((@ 轨 w v) O A Q w1 (q s) r → (@ 程步 w v) O A Q (q s) a r)
+              ((@ 程步 w v) O A Q (q s) a r → (@ 轨 w v) O A Q w1 (q s) r)
+              ((@ 单轨当且仅步 w v) O A Q (q s) a r)
+              (合右
+                ((@ 轨 w v) O A Q w1 (q s) r → ∃ (u0 : S), (@ 轨 u v) S A P w1 s u0 ∧ (q u0 = r))
+                ((∃ (u0 : S), (@ 轨 u v) S A P w1 s u0 ∧ (q u0 = r)) → (@ 轨 w v) O A Q w1 (q s) r)
+                (hglob s w1 r)
+                ((@ 有立 (升 u)) S (λ (u0 : S) => (@ 轨 u v) S A P w1 s u0 ∧ (q u0 = r))
+                  t
+                  (合立 ((@ 轨 u v) S A P w1 s t) (q t = r)
+                    (合右
+                      ((@ 轨 u v) S A P w1 s t → (@ 程步 u v) S A P s a t)
+                      ((@ 程步 u v) S A P s a t → (@ 轨 u v) S A P w1 s t)
+                      ((@ 单轨当且仅步 u v) S A P s a t) hst)
+                    hqt)))))。
+
+// ============================================================================
+// 第三篇：定与核（Fixpoint & ViabilityKernel）
+// 以非谓词之理境定义一切后定点之并，即得零公理 Knaster-Tarski 最大定点。
+// 守卫可达之存核，恰为「守卫且模箱」算子之最大定点，亦恰为存证之并。
+// ============================================================================
+续篇 CANON-K-FIX 「理核典·三·定与核」 「CanonKernelFixpoint」。
+
+定义 单调算|canon_k_MonotoneOp 设阶 u
+  (S : Type u) (F : (S → 理境) → (S → 理境)) : 理境 :=
+  ∀ (P : S → 理境) (Q : S → 理境), (∀ (x : S), P x → Q x) → ∀ (x : S), F P x → F Q x。
+
+定义 后定点|canon_k_PostFixed 设阶 u
+  (S : Type u) (F : (S → 理境) → (S → 理境)) (K : S → 理境) : 理境 :=
+  ∀ (x : S), K x → F K x。
+
+// Knaster-Tarski 最大定点：一切后定点之并。
+定义 最大定点|canon_k_Gfp 设阶 u
+  (S : Type u) (F : (S → 理境) → (S → 理境)) (x : S) : 理境 :=
+  ∃ (K : S → 理境), (@ 后定点 u) S F K ∧ K x。
+
+// 守卫模箱算子 K ↦ guard ∧ Box R K
+定义 守箱算|canon_k_guardBoxOp 设阶 u
+  (S : Type u) (R : S → S → 理境) (guard : S → 理境) (K : S → 理境) (x : S) : 理境 :=
+  guard x ∧ (@ 察箱 u) S R K x。
+
+定义 无标步|canon_k_stepRel 设阶 u v
+  (S : Type u) (A : Type v) (P : (@ 程 u v) S A) (s : S) (t : S) : 理境 :=
+  ∃ (a : A), (@ 程步 u v) S A P s a t。
+
+定义 达|canon_k_Reach 设阶 u v
+  (S : Type u) (A : Type v) (P : (@ 程 u v) S A) (s : S) (t : S) : 理境 :=
+  ∃ (as : (@ 串 v) A), (@ 轨 u v) S A P as s t。
+
+定义 不变|canon_k_Invariant 设阶 u v
+  (S : Type u) (A : Type v) (P : (@ 程 u v) S A) (I : S → 理境) : 理境 :=
+  ∀ (s : S) (a : A) (t : S), (@ 程步 u v) S A P s a t → I s → I t。
+
+定义 存核|canon_k_ViabilityKernel 设阶 u v
+  (S : Type u) (A : Type v) (P : (@ 程 u v) S A) (guard : S → 理境) (s : S) : 理境 :=
+  ∀ (t : S), (@ 达 u v) S A P s t → guard t。
+
+定义 存证|canon_k_ViabilityCert 设阶 u v
+  (S : Type u) (A : Type v) (P : (@ 程 u v) S A) (guard : S → 理境) (K : S → 理境) : 理境 :=
+  (∀ (s : S), K s → guard s) ∧ (@ 不变 u v) S A P K。
+
+// 【旗帜律三】Knaster-Tarski 最大定点定理（对应 Fixpoint.gfpFixed，零公理）
+// 理据：Gfp F 为后定点之并，故由单调性自身为后定点（Gfp F ⊆ F (Gfp F)）；
+// 进而 F (Gfp F) 亦为后定点，遂落入 Gfp F（F (Gfp F) ⊆ Gfp F）。
+律曰 最大定点不动|canon_k_gfpFixed 设阶 u
+  (S : Type u) (F : (S → 理境) → (S → 理境))
+  (hMono : (@ 单调算 u) S F) (x : S) :
+  (@ 最大定点 u) S F x ↔ F ((@ 最大定点 u) S F) x
+  证 :=
+    置 hPostGfp : (@ 后定点 u) S F ((@ 最大定点 u) S F) 为
+      λ (z : S) (hz : (@ 最大定点 u) S F z) =>
+        拆 hz 得 (K, hPostK, hKz);
+        hMono K ((@ 最大定点 u) S F)
+          (λ (w : S) (hKw : K w) =>
+            (@ 有立 (升 u)) (S → 理境)
+          (λ (J : S → 理境) => (@ 后定点 u) S F J ∧ J w)
+          K (合立 ((@ 后定点 u) S F K) (K w) hPostK hKw))
+          z (hPostK z hKz);
+    合立
+      ((@ 最大定点 u) S F x → F ((@ 最大定点 u) S F) x)
+      (F ((@ 最大定点 u) S F) x → (@ 最大定点 u) S F x)
+      (hPostGfp x)
+      (λ (hfx : F ((@ 最大定点 u) S F) x) =>
+        (@ 有立 (升 u)) (S → 理境)
+          (λ (J : S → 理境) => (@ 后定点 u) S F J ∧ J x)
+          (F ((@ 最大定点 u) S F))
+          (合立
+            ((@ 后定点 u) S F (F ((@ 最大定点 u) S F)))
+            (F ((@ 最大定点 u) S F) x)
+            (λ (y : S) (hy : F ((@ 最大定点 u) S F) y) =>
+              hMono ((@ 最大定点 u) S F) (F ((@ 最大定点 u) S F)) hPostGfp y hy)
+            hfx))。
+
+// 辅助：守箱算子后定点沿任意有限轨迹保持。
+律曰 后定保轨|canon_k_postFixed_trace 设阶 u v
+  (S : Type u) (A : Type v) (P : (@ 程 u v) S A)
+  (guard : S → 理境) (K : S → 理境)
+  (hPost : (@ 后定点 u) S ((@ 守箱算 u) S ((@ 无标步 u v) S A P) guard) K)
+  (as : (@ 串 v) A) :
+  ∀ (s : S) (t : S), (@ 轨 u v) S A P as s t → K s → K t
+  证 :=
+    析 as 归 (λ (w0 : (@ 串 v) A) =>
+      ∀ (s : S) (t : S), (@ 轨 u v) S A P w0 s t → K s → K t) {
+      | 串空 () =>
+        λ (s : S) (t : S) (hEq : s = t) (hs : K s) =>
+          (@ 同延 (升 u)) S K s t hEq hs
+      | 串接 (a rest ih) =>
+        λ (s : S) (t : S) (hTr : ∃ (m : S), (@ 程步 u v) S A P s a m ∧ (@ 轨 u v) S A P rest m t) (hs : K s) =>
+          拆 hTr 得 (m, hst, hrest);
+          拆 (hPost s hs) 得 (_hg, hBox);
+          ih m t hrest
+            (hBox m ((@ 有立 (升 v)) A (λ (act : A) => (@ 程步 u v) S A P s act m) a hst))
+    }。
+
+// 律九：存核当且仅最大定点（对应 Fixpoint.kernelIffGfp）
+律曰 存核当且仅定点|canon_k_kernelIffGfp 设阶 u v
+  (S : Type u) (A : Type v) (P : (@ 程 u v) S A)
+  (guard : S → 理境) (s : S) :
+  (@ 存核 u v) S A P guard s ↔
+  (@ 最大定点 u) S ((@ 守箱算 u) S ((@ 无标步 u v) S A P) guard) s
+  证 :=
+    合立
+      ((@ 存核 u v) S A P guard s →
+        (@ 最大定点 u) S ((@ 守箱算 u) S ((@ 无标步 u v) S A P) guard) s)
+      ((@ 最大定点 u) S ((@ 守箱算 u) S ((@ 无标步 u v) S A P) guard) s →
+        (@ 存核 u v) S A P guard s)
+      (λ (hReach : (@ 存核 u v) S A P guard s) =>
+        (@ 有立 (升 u)) (S → 理境)
+          (λ (K : S → 理境) =>
+            (@ 后定点 u) S ((@ 守箱算 u) S ((@ 无标步 u v) S A P) guard) K ∧ K s)
+          ((@ 存核 u v) S A P guard)
+          (合立
+            ((@ 后定点 u) S ((@ 守箱算 u) S ((@ 无标步 u v) S A P) guard)
+              ((@ 存核 u v) S A P guard))
+            ((@ 存核 u v) S A P guard s)
+            (λ (x : S) (hx : (@ 存核 u v) S A P guard x) =>
+              合立
+                (guard x)
+                ((@ 察箱 u) S ((@ 无标步 u v) S A P) ((@ 存核 u v) S A P guard) x)
+                (hx x
+                  ((@ 有立 (升 v)) ((@ 串 v) A)
+                    (λ (w0 : (@ 串 v) A) => (@ 轨 u v) S A P w0 x x)
+                    ((@ 串空 v) A) (同反(x))))
+                (λ (m : S) (hstep : (@ 无标步 u v) S A P x m)
+                   (t : S) (hr : (@ 达 u v) S A P m t) =>
+                  拆 hstep 得 (a, hxa);
+                  拆 hr 得 (as, has);
+                  hx t
+                    ((@ 有立 (升 v)) ((@ 串 v) A)
+                      (λ (w0 : (@ 串 v) A) => (@ 轨 u v) S A P w0 x t)
+                      ((@ 串接 v) A a as)
+                      ((@ 有立 (升 u)) S
+                        (λ (mid : S) => (@ 程步 u v) S A P x a mid ∧ (@ 轨 u v) S A P as mid t)
+                        m (合立 ((@ 程步 u v) S A P x a m) ((@ 轨 u v) S A P as m t) hxa has)))))
+            hReach))
+      (λ (hGfp : (@ 最大定点 u) S ((@ 守箱算 u) S ((@ 无标步 u v) S A P) guard) s)
+         (t : S) (hr : (@ 达 u v) S A P s t) =>
+        拆 hGfp 得 (K, hPost, hKs);
+        拆 hr 得 (as, has);
+        合左
+          (guard t)
+          ((@ 察箱 u) S ((@ 无标步 u v) S A P) K t)
+          (hPost t ((@ 后定保轨 u v) S A P guard K hPost as s t has hKs)))。
+
+// 律十：存核当且仅存在存证（对应 Fixpoint.kernelIffCert）
+律曰 存核当且仅存证|canon_k_kernelIffCert 设阶 u v
+  (S : Type u) (A : Type v) (P : (@ 程 u v) S A)
+  (guard : S → 理境) (s : S) :
+  (@ 存核 u v) S A P guard s ↔
+  (∃ (K : S → 理境), K s ∧ (@ 存证 u v) S A P guard K)
+  证 :=
+    合立
+      ((@ 存核 u v) S A P guard s → ∃ (K : S → 理境), K s ∧ (@ 存证 u v) S A P guard K)
+      ((∃ (K : S → 理境), K s ∧ (@ 存证 u v) S A P guard K) → (@ 存核 u v) S A P guard s)
+      (λ (hK : (@ 存核 u v) S A P guard s) =>
+        置 hGfp : (@ 最大定点 u) S ((@ 守箱算 u) S ((@ 无标步 u v) S A P) guard) s 为
+          合左
+            ((@ 存核 u v) S A P guard s →
+              (@ 最大定点 u) S ((@ 守箱算 u) S ((@ 无标步 u v) S A P) guard) s)
+            ((@ 最大定点 u) S ((@ 守箱算 u) S ((@ 无标步 u v) S A P) guard) s →
+              (@ 存核 u v) S A P guard s)
+            ((@ 存核当且仅定点 u v) S A P guard s) hK;
+        拆 hGfp 得 (K, hPost, hKs);
+        (@ 有立 (升 u)) (S → 理境)
+          (λ (J : S → 理境) => J s ∧ (@ 存证 u v) S A P guard J)
+          K
+          (合立 (K s) ((@ 存证 u v) S A P guard K) hKs
+            (合立
+              (∀ (x : S), K x → guard x)
+              ((@ 不变 u v) S A P K)
+              (λ (x : S) (hx : K x) =>
+                合左 (guard x) ((@ 察箱 u) S ((@ 无标步 u v) S A P) K x) (hPost x hx))
+              (λ (x : S) (a : A) (y : S) (hst : (@ 程步 u v) S A P x a y) (hx : K x) =>
+                合右 (guard x) ((@ 察箱 u) S ((@ 无标步 u v) S A P) K x) (hPost x hx) y
+                  ((@ 有立 (升 v)) A (λ (act : A) => (@ 程步 u v) S A P x act y) a hst)))))
+      (λ (hEx : ∃ (K : S → 理境), K s ∧ (@ 存证 u v) S A P guard K) =>
+        拆 hEx 得 (K, hKs, hCert);
+        拆 hCert 得 (hWithin, hInv);
+        合右
+          ((@ 存核 u v) S A P guard s →
+            (@ 最大定点 u) S ((@ 守箱算 u) S ((@ 无标步 u v) S A P) guard) s)
+          ((@ 最大定点 u) S ((@ 守箱算 u) S ((@ 无标步 u v) S A P) guard) s →
+            (@ 存核 u v) S A P guard s)
+          ((@ 存核当且仅定点 u v) S A P guard s)
+          ((@ 有立 (升 u)) (S → 理境)
+            (λ (J : S → 理境) =>
+              (@ 后定点 u) S ((@ 守箱算 u) S ((@ 无标步 u v) S A P) guard) J ∧ J s)
+            K
+            (合立
+              ((@ 后定点 u) S ((@ 守箱算 u) S ((@ 无标步 u v) S A P) guard) K)
+              (K s)
+              (λ (x : S) (hx : K x) =>
+                合立
+                  (guard x)
+                  ((@ 察箱 u) S ((@ 无标步 u v) S A P) K x)
+                  (hWithin x hx)
+                  (λ (y : S) (hstep : (@ 无标步 u v) S A P x y) =>
+                    拆 hstep 得 (a, hxy);
+                    hInv x a y hxy hx))
+              hKs)))。
+
+// ============================================================================
+// 第四篇：续与交（Continuation & Handoff）
+// 同答于一切有限操作词之后者，谓之「续同」。其必同于当下，且保单步；
+// 凡能立一闭系覆盖当下与单步者，即证续同。至于异体交接，全后继交互
+// 模拟之传递，恰等价于每一可达记录处之局部覆盖（Covers）。
+// ============================================================================
+续篇 CANON-K-CONT 「理核典·四·续与交」 「CanonKernelContinuationHandoff」。
+
+定义 串折|canon_k_foldl 设阶 u v
+  (S : Type u) (A : Type v) (step : S → A → S) (as : (@ 串 v) A) : S → S :=
+  析 as 归 (λ (_ : (@ 串 v) A) => S → S) {
+    | 串空 () => λ (s : S) => s
+    | 串接 (a _rest ih) => λ (s : S) => ih (step s a)
+  }。
+
+定义 后问|canon_k_after 设阶 u v w
+  (S : Type u) (A : Type v) (C : Type w)
+  (step : S → A → S) (ask : C → S → 理境)
+  (k : (@ 积 v w) ((@ 串 v) A) C) (s : S) : 理境 :=
+  ask ((@ 积次 v w) ((@ 串 v) A) C k)
+      ((@ 串折 u v) S A step ((@ 积首 v w) ((@ 串 v) A) C k) s)。
+
+// 续同：自两态执行一切有限操作词后问一切问题皆同答。
+定义 续同|canon_k_Same 设阶 u v w
+  (S : Type u) (A : Type v) (C : Type w)
+  (step : S → A → S) (ask : C → S → 理境) (s : S) (t : S) : 理境 :=
+  (@ 境同 (大 v w) u) ((@ 积 v w) ((@ 串 v) A) C) S ((@ 后问 u v w) S A C step ask) s t。
+
+// 律十一：续同即现（对应 Continuation.sameNow，取空词）
+律曰 续同即现|canon_k_sameNow 设阶 u v w
+  (S : Type u) (A : Type v) (C : Type w)
+  (step : S → A → S) (ask : C → S → 理境)
+  (s : S) (t : S) (h : (@ 续同 u v w) S A C step ask s t) :
+  (@ 境同 w u) C S ask s t
+  证 :=
+    λ (c : C) =>
+      h ((@ 积立 v w) ((@ 串 v) A) C ((@ 串空 v) A) c)。
+
+// 律十二：续同保步（对应 Continuation.sameStep，前缀动作 a）
+律曰 续同保步|canon_k_sameStep 设阶 u v w
+  (S : Type u) (A : Type v) (C : Type w)
+  (step : S → A → S) (ask : C → S → 理境)
+  (s : S) (t : S) (h : (@ 续同 u v w) S A C step ask s t) (a : A) :
+  (@ 续同 u v w) S A C step ask (step s a) (step t a)
+  证 :=
+    λ (k : (@ 积 v w) ((@ 串 v) A) C) =>
+      h ((@ 积立 v w) ((@ 串 v) A) C
+          ((@ 串接 v) A a ((@ 积首 v w) ((@ 串 v) A) C k))
+          ((@ 积次 v w) ((@ 串 v) A) C k))。
+
+// 律十三：闭系蕴续同（对应 Continuation.sameOfClosed，沿操作词长度归纳）
+律曰 闭系蕴续同|canon_k_sameOfClosed 设阶 u v w
+  (S : Type u) (A : Type v) (C : Type w)
+  (step : S → A → S) (ask : C → S → 理境)
+  (R : S → S → 理境)
+  (now : ∀ (s : S) (t : S), R s t → (@ 境同 w u) C S ask s t)
+  (next : ∀ (s : S) (t : S), R s t → ∀ (a : A), R (step s a) (step t a))
+  (s : S) (t : S) (hR : R s t) :
+  (@ 续同 u v w) S A C step ask s t
+  证 :=
+    λ (k : (@ 积 v w) ((@ 串 v) A) C) =>
+      析 ((@ 积首 v w) ((@ 串 v) A) C k)
+        归 (λ (ws : (@ 串 v) A) =>
+          ∀ (x : S) (y : S), R x y →
+            ask ((@ 积次 v w) ((@ 串 v) A) C k) ((@ 串折 u v) S A step ws x) ↔
+            ask ((@ 积次 v w) ((@ 串 v) A) C k) ((@ 串折 u v) S A step ws y)) {
+        | 串空 () =>
+          λ (x : S) (y : S) (hxy : R x y) =>
+            now x y hxy ((@ 积次 v w) ((@ 串 v) A) C k)
+        | 串接 (a _rest ih) =>
+          λ (x : S) (y : S) (hxy : R x y) =>
+            ih (step x a) (step y a) (next x y hxy a)
+      } s t hR。
+
+// --- 交接（Handoff）：可能域、通道、局部覆盖与交接当且仅 ---
+立型 域|canon_k_Range 归 域归|canon_k_Range.rec 设阶 u (S : Type u) : Type u
+  | 构 域立|canon_k_Range.mk (mem : S → 理境) (witness : ∃ (s : S), mem s) : (@ 域 u) S。
+
+定义 域属|canon_k_range_mem 设阶 u (S : Type u) (X : (@ 域 u) S) (s : S) : 理境 :=
+  析 X 归 (λ (_ : (@ 域 u) S) => 理境) {
+    | 域立 (m _w) => m s
+  }。
+
+律曰 域非空|canon_k_range_witness 设阶 u (S : Type u) (X : (@ 域 u) S) :
+  ∃ (s : S), (@ 域属 u) S X s
+  证 :=
+    析 X 归 (λ (Y : (@ 域 u) S) => ∃ (s : S), (@ 域属 u) S Y s) {
+      | 域立 (_m w) => w
+    }。
+
+立型 通|canon_k_Channel 归 通归|canon_k_Channel.rec 设阶 u
+  (S : Type u) (D : Type u) (A : Type u) (O : Type u) : Type (升 u)
+  | 构 通立|canon_k_Channel.mk
+      (move : D → (@ 程 u u) S A)
+      (report : D → S → A → S → O) : (@ 通 u) S D A O。
+
+定义 通动|canon_k_ch_move 设阶 u
+  (S : Type u) (D : Type u) (A : Type u) (O : Type u)
+  (ch : (@ 通 u) S D A O) (d : D) : (@ 程 u u) S A :=
+  析 ch 归 (λ (_ : (@ 通 u) S D A O) => (@ 程 u u) S A) {
+    | 通立 (mv _rp) => mv d
+  }。
+
+定义 通报|canon_k_ch_report 设阶 u
+  (S : Type u) (D : Type u) (A : Type u) (O : Type u)
+  (ch : (@ 通 u) S D A O) (d : D) (s : S) (a : A) (t : S) : O :=
+  析 ch 归 (λ (_ : (@ 通 u) S D A O) => O) {
+    | 通立 (_mv rp) => rp d s a t
+  }。
+
+定义 共行|canon_k_Common 设阶 u
+  (S : Type u) (D : Type u) (A : Type u) (O : Type u)
+  (L : (@ 通 u) S D A O) (X : (@ 域 u) S) (d : D) (a : A) : 理境 :=
+  ∀ (s : S), (@ 域属 u) S X s →
+    ∃ (t : S), (@ 程步 u u) S A ((@ 通动 u) S D A O L d) s a t。
+
+定义 后域|canon_k_afterObs 设阶 u
+  (S : Type u) (D : Type u) (A : Type u) (O : Type u)
+  (L : (@ 通 u) S D A O) (X : (@ 域 u) S) (d : D) (a : A) (o : O) (t : S) : 理境 :=
+  ∃ (s : S),
+    (@ 域属 u) S X s ∧
+    ((@ 程步 u u) S A ((@ 通动 u) S D A O L d) s a t ∧
+     ((@ 通报 u) S D A O L d s a t = o))。
+
+// 局部覆盖：遇源方共行请求 (d, a)，受方事先选定一响应 b，使任一可行回报 m
+// 所留可能态尽落于源方某回报 o 之可能态内。
+定义 覆|canon_k_Covers 设阶 u
+  (S : Type u) (D : Type u) (A : Type u) (B : Type u) (O : Type u) (M : Type u)
+  (L : (@ 通 u) S D A O) (R : (@ 通 u) S D B M) (X : (@ 域 u) S) : 理境 :=
+  ∀ (d : D) (a : A), (@ 共行 u) S D A O L X d a →
+    ∃ (b : B),
+      (@ 共行 u) S D B M R X d b ∧
+      (∀ (m : M),
+        (∃ (t : S), (@ 后域 u) S D B M R X d b m t) →
+        ∃ (o : O),
+          ∀ (t : S),
+            (@ 后域 u) S D B M R X d b m t →
+            (@ 后域 u) S D A O L X d a o t)。
+
+// 观步：仅真实发生且留有非空后域之回报方构成一步后继。
+定义 观步|canon_k_obsStep 设阶 u
+  (S : Type u) (D : Type u) (A : Type u) (O : Type u)
+  (L : (@ 通 u) S D A O) (X : (@ 域 u) S) (d : D) (a : A) (Y : (@ 域 u) S) : 理境 :=
+  (@ 共行 u) S D A O L X d a ∧
+  (∃ (o : O) (w : ∃ (t : S), (@ 后域 u) S D A O L X d a o t),
+    Y = (@ 域立 u) S ((@ 后域 u) S D A O L X d a o) w)。
+
+// 交接史过程：按请求对 (d, a) 推进源方可能域。
+定义 交史|canon_k_histories 设阶 u
+  (S : Type u) (D : Type u) (A : Type u) (O : Type u)
+  (L : (@ 通 u) S D A O) : (@ 程 u u) ((@ 域 u) S) ((@ 积 u u) D A) :=
+  (@ 程立 u u) ((@ 域 u) S) ((@ 积 u u) D A)
+    (λ (X : (@ 域 u) S) (da : (@ 积 u u) D A) (Y : (@ 域 u) S) =>
+      (@ 观步 u) S D A O L X
+        ((@ 积首 u u) D A da)
+        ((@ 积次 u u) D A da) Y)。
+
+// 交接交替模拟传递（对应 Guarantee.Transfers (observed L) (observed R)）。
+定义 交接模|canon_k_ObsSim 设阶 u
+  (S : Type u) (D : Type u) (A : Type u) (B : Type u) (O : Type u) (M : Type u)
+  (L : (@ 通 u) S D A O) (R : (@ 通 u) S D B M)
+  (K : (@ 域 u) S → (@ 域 u) S → 理境) : 理境 :=
+  ∀ (I : (@ 域 u) S) (J : (@ 域 u) S), K I J →
+    (∀ (p : S → 理境),
+      (∀ (t : S), (@ 域属 u) S I t → p t) →
+      (∀ (t : S), (@ 域属 u) S J t → p t)) ∧
+    (∀ (d : D) (a : A),
+      (∃ (Y1 : (@ 域 u) S), (@ 观步 u) S D A O L I d a Y1) →
+      ∃ (b : B),
+        (∃ (Y2 : (@ 域 u) S), (@ 观步 u) S D B M R J d b Y2) ∧
+        (∀ (J' : (@ 域 u) S), (@ 观步 u) S D B M R J d b J' →
+          ∃ (I' : (@ 域 u) S), (@ 观步 u) S D A O L I d a I' ∧ K I' J'))。
+
+定义 传移|canon_k_TransfersObs 设阶 u
+  (S : Type u) (D : Type u) (A : Type u) (B : Type u) (O : Type u) (M : Type u)
+  (L : (@ 通 u) S D A O) (R : (@ 通 u) S D B M)
+  (X : (@ 域 u) S) (Y : (@ 域 u) S) : 理境 :=
+  ∃ (K : (@ 域 u) S → (@ 域 u) S → 理境),
+    (@ 交接模 u) S D A B O M L R K ∧ K X Y。
+
+// 串尾追加与可达接单步（用于交接史可达性延伸）。
+定义 串尾加|canon_k_snoc 设阶 u (A : Type u) (xs : (@ 串 u) A) (a : A) : (@ 串 u) A :=
+  析 xs 归 (λ (_ : (@ 串 u) A) => (@ 串 u) A) {
+    | 串空 () => (@ 串接 u) A a ((@ 串空 u) A)
+    | 串接 (h _tl ih) => (@ 串接 u) A h ih
+  }。
+
+律曰 轨接单|canon_k_trace_snoc 设阶 u v
+  (S : Type u) (A : Type v) (P : (@ 程 u v) S A)
+  (as : (@ 串 v) A) (a : A) (t : S) :
+  ∀ (s : S) (m : S),
+    (@ 轨 u v) S A P as s m →
+    (@ 程步 u v) S A P m a t →
+    (@ 轨 u v) S A P ((@ 串尾加 v) A as a) s t
+  证 :=
+    析 as 归 (λ (ws : (@ 串 v) A) =>
+      ∀ (s : S) (m : S),
+        (@ 轨 u v) S A P ws s m →
+        (@ 程步 u v) S A P m a t →
+        (@ 轨 u v) S A P ((@ 串尾加 v) A ws a) s t) {
+      | 串空 () =>
+        λ (s : S) (m : S) (hEq : s = m) (hstep : (@ 程步 u v) S A P m a t) =>
+          (@ 有立 (升 u)) S
+            (λ (mid : S) => (@ 程步 u v) S A P s a mid ∧ (mid = t))
+            t
+            (合立 ((@ 程步 u v) S A P s a t) (t = t)
+              ((@ 同延 (升 u)) S (λ (z : S) => (@ 程步 u v) S A P z a t) m s (同对(hEq)) hstep)
+              (同反(t)))
+      | 串接 (h rest ih) =>
+        λ (s : S) (m : S)
+           (hTr : ∃ (k : S), (@ 程步 u v) S A P s h k ∧ (@ 轨 u v) S A P rest k m)
+           (hstep : (@ 程步 u v) S A P m a t) =>
+          拆 hTr 得 (k, hsh, hrest);
+          (@ 有立 (升 u)) S
+            (λ (k1 : S) =>
+              (@ 程步 u v) S A P s h k1 ∧
+              (@ 轨 u v) S A P ((@ 串尾加 v) A rest a) k1 t)
+            k
+            (合立
+              ((@ 程步 u v) S A P s h k)
+              ((@ 轨 u v) S A P ((@ 串尾加 v) A rest a) k t)
+              hsh (ih k m hrest hstep))
+    }。
+
+律曰 达接单|canon_k_reach_snoc 设阶 u v
+  (S : Type u) (A : Type v) (P : (@ 程 u v) S A)
+  (s : S) (m : S) (t : S) (a : A)
+  (hReach : (@ 达 u v) S A P s m)
+  (hstep : (@ 程步 u v) S A P m a t) :
+  (@ 达 u v) S A P s t
+  证 :=
+    拆 hReach 得 (as, has);
+    (@ 有立 (升 v)) ((@ 串 v) A)
+      (λ (ws : (@ 串 v) A) => (@ 轨 u v) S A P ws s t)
+      ((@ 串尾加 v) A as a)
+      ((@ 轨接单 u v) S A P as a t s m has hstep)。
+
+// 辅助引理：从交替模拟传递推出局部覆盖（对应 Handoff.coverageOfTransfer）。
+律曰 传移得覆|canon_k_coverageOfTransfer 设阶 u
+  (S : Type u) (D : Type u) (A : Type u) (B : Type u) (O : Type u) (M : Type u)
+  (L : (@ 通 u) S D A O) (R : (@ 通 u) S D B M) (X : (@ 域 u) S)
+  (hTr : (@ 传移 u) S D A B O M L R X X) :
+  (@ 覆 u) S D A B O M L R X
+  证 :=
+    拆 hTr 得 (K, hSim, hKXX);
+    拆 (hSim X X hKXX) 得 (_hAsk, hMat);
+    λ (d : D) (a : A) (hComA : (@ 共行 u) S D A O L X d a) =>
+      拆 ((@ 域非空 u) S X) 得 (s0, hs0);
+      拆 (hComA s0 hs0) 得 (t0, hst0);
+      置 o0 : O 为 (@ 通报 u) S D A O L d s0 a t0;
+      置 w0 : ∃ (t : S), (@ 后域 u) S D A O L X d a o0 t 为
+        (@ 有立 (升 u)) S (λ (t : S) => (@ 后域 u) S D A O L X d a o0 t)
+          t0
+          ((@ 有立 (升 u)) S
+            (λ (s : S) =>
+              (@ 域属 u) S X s ∧
+              ((@ 程步 u u) S A ((@ 通动 u) S D A O L d) s a t0 ∧
+               ((@ 通报 u) S D A O L d s a t0 = o0)))
+            s0
+            (合立 ((@ 域属 u) S X s0)
+              ((@ 程步 u u) S A ((@ 通动 u) S D A O L d) s0 a t0 ∧
+               ((@ 通报 u) S D A O L d s0 a t0 = o0))
+              hs0
+              (合立
+                ((@ 程步 u u) S A ((@ 通动 u) S D A O L d) s0 a t0)
+                ((@ 通报 u) S D A O L d s0 a t0 = o0)
+                hst0 (同反(o0)))));
+      置 Y0 : (@ 域 u) S 为 (@ 域立 u) S ((@ 后域 u) S D A O L X d a o0) w0;
+      置 hEnA : ∃ (Y1 : (@ 域 u) S), (@ 观步 u) S D A O L X d a Y1 为
+        (@ 有立 (升 u)) ((@ 域 u) S)
+          (λ (Y1 : (@ 域 u) S) => (@ 观步 u) S D A O L X d a Y1) Y0
+          (合立
+            ((@ 共行 u) S D A O L X d a)
+            (∃ (o : O) (w : ∃ (t : S), (@ 后域 u) S D A O L X d a o t),
+              Y0 = (@ 域立 u) S ((@ 后域 u) S D A O L X d a o) w)
+            hComA
+            ((@ 有立 (升 u)) O
+              (λ (o : O) => ∃ (w : ∃ (t : S), (@ 后域 u) S D A O L X d a o t),
+                Y0 = (@ 域立 u) S ((@ 后域 u) S D A O L X d a o) w)
+              o0
+              ((@ 有立 0) (∃ (t : S), (@ 后域 u) S D A O L X d a o0 t)
+                (λ (w : ∃ (t : S), (@ 后域 u) S D A O L X d a o0 t) =>
+                  Y0 = (@ 域立 u) S ((@ 后域 u) S D A O L X d a o0) w)
+                w0 (同反(Y0)))));
+      拆 (hMat d a hEnA) 得 (b, hEnB, hFit);
+      拆 hEnB 得 (Y2, hComB, _hRepB);
+      (@ 有立 (升 u)) B
+        (λ (b0 : B) =>
+          (@ 共行 u) S D B M R X d b0 ∧
+          (∀ (m : M),
+            (∃ (t : S), (@ 后域 u) S D B M R X d b0 m t) →
+            ∃ (o : O),
+              ∀ (t : S),
+                (@ 后域 u) S D B M R X d b0 m t →
+                (@ 后域 u) S D A O L X d a o t))
+        b
+        (合立
+          ((@ 共行 u) S D B M R X d b)
+          (∀ (m : M),
+            (∃ (t : S), (@ 后域 u) S D B M R X d b m t) →
+            ∃ (o : O),
+              ∀ (t : S),
+                (@ 后域 u) S D B M R X d b m t →
+                (@ 后域 u) S D A O L X d a o t)
+          hComB
+          (λ (m : M) (hLive : ∃ (t : S), (@ 后域 u) S D B M R X d b m t) =>
+            置 Jnext : (@ 域 u) S 为
+              (@ 域立 u) S ((@ 后域 u) S D B M R X d b m) hLive;
+            置 hStepB : (@ 观步 u) S D B M R X d b Jnext 为
+              合立
+                ((@ 共行 u) S D B M R X d b)
+                (∃ (m1 : M) (w : ∃ (t : S), (@ 后域 u) S D B M R X d b m1 t),
+                  Jnext = (@ 域立 u) S ((@ 后域 u) S D B M R X d b m1) w)
+                hComB
+                ((@ 有立 (升 u)) M
+                  (λ (m1 : M) => ∃ (w : ∃ (t : S), (@ 后域 u) S D B M R X d b m1 t),
+                    Jnext = (@ 域立 u) S ((@ 后域 u) S D B M R X d b m1) w)
+                  m
+                  ((@ 有立 0) (∃ (t : S), (@ 后域 u) S D B M R X d b m t)
+                    (λ (w : ∃ (t : S), (@ 后域 u) S D B M R X d b m t) =>
+                      Jnext = (@ 域立 u) S ((@ 后域 u) S D B M R X d b m) w)
+                    hLive (同反(Jnext))));
+            拆 (hFit Jnext hStepB) 得 (Inext, hStepA, hKnext);
+            拆 hStepA 得 (_hCA, o, wO, hIeq);
+            拆 (hSim Inext Jnext hKnext) 得 (hAskNext, _hMnext);
+            (@ 有立 (升 u)) O
+              (λ (o1 : O) =>
+                ∀ (t : S),
+                  (@ 后域 u) S D B M R X d b m t →
+                  (@ 后域 u) S D A O L X d a o1 t)
+              o
+              (hAskNext ((@ 后域 u) S D A O L X d a o)
+                (λ (t : S) (ht : (@ 域属 u) S Inext t) =>
+                  (@ 同延 (升 u)) ((@ 域 u) S)
+                    (λ (Z : (@ 域 u) S) => (@ 域属 u) S Z t)
+                    Inext ((@ 域立 u) S ((@ 后域 u) S D A O L X d a o) wO)
+                    hIeq ht))))。
+
+// 辅助引理：从可达处局部覆盖推出交替模拟传递（对应 Handoff.fromCoverage）。
+律曰 覆得传移|canon_k_fromCoverage 设阶 u
+  (S : Type u) (D : Type u) (A : Type u) (B : Type u) (O : Type u) (M : Type u)
+  (L : (@ 通 u) S D A O) (R : (@ 通 u) S D B M) (start : (@ 域 u) S)
+  (hCovAll : ∀ (X : (@ 域 u) S),
+    (@ 达 u u) ((@ 域 u) S) ((@ 积 u u) D A) ((@ 交史 u) S D A O L) start X →
+    (@ 覆 u) S D A B O M L R X)
+  (X : (@ 域 u) S)
+  (hPath : (@ 达 u u) ((@ 域 u) S) ((@ 积 u u) D A) ((@ 交史 u) S D A O L) start X) :
+  (@ 传移 u) S D A B O M L R X X
+  证 :=
+    置 K : (@ 域 u) S → (@ 域 u) S → 理境 为
+      λ (I : (@ 域 u) S) (J : (@ 域 u) S) =>
+        (@ 达 u u) ((@ 域 u) S) ((@ 积 u u) D A) ((@ 交史 u) S D A O L) start I ∧
+        (∀ (s : S), (@ 域属 u) S J s → (@ 域属 u) S I s);
+    (@ 有立 (升 u)) ((@ 域 u) S → (@ 域 u) S → 理境)
+      (λ (K0 : (@ 域 u) S → (@ 域 u) S → 理境) =>
+        (@ 交接模 u) S D A B O M L R K0 ∧ K0 X X)
+      K
+      (合立
+        ((@ 交接模 u) S D A B O M L R K)
+        (K X X)
+        (λ (I : (@ 域 u) S) (J : (@ 域 u) S) (hIJ : K I J) =>
+          拆 hIJ 得 (hPI, hInc);
+          合立
+            (∀ (p : S → 理境),
+              (∀ (t : S), (@ 域属 u) S I t → p t) →
+              (∀ (t : S), (@ 域属 u) S J t → p t))
+            (∀ (d : D) (a : A),
+              (∃ (Y1 : (@ 域 u) S), (@ 观步 u) S D A O L I d a Y1) →
+              ∃ (b : B),
+                (∃ (Y2 : (@ 域 u) S), (@ 观步 u) S D B M R J d b Y2) ∧
+                (∀ (J' : (@ 域 u) S), (@ 观步 u) S D B M R J d b J' →
+                  ∃ (I' : (@ 域 u) S), (@ 观步 u) S D A O L I d a I' ∧ K I' J'))
+            (λ (p : S → 理境) (hp : ∀ (t : S), (@ 域属 u) S I t → p t)
+               (t : S) (ht : (@ 域属 u) S J t) => hp t (hInc t ht))
+            (λ (d : D) (a : A)
+               (hEnA : ∃ (Y1 : (@ 域 u) S), (@ 观步 u) S D A O L I d a Y1) =>
+              拆 hEnA 得 (Y1, hComA, _hRepA);
+              拆 (hCovAll I hPI d a hComA) 得 (b, hComB, hFit);
+              拆 ((@ 域非空 u) S J) 得 (s0, hs0);
+              拆 (hComB s0 (hInc s0 hs0)) 得 (t0, hst0);
+              置 m0 : M 为 (@ 通报 u) S D B M R d s0 b t0;
+              置 hLive0 : ∃ (t : S), (@ 后域 u) S D B M R J d b m0 t 为
+                (@ 有立 (升 u)) S (λ (t : S) => (@ 后域 u) S D B M R J d b m0 t)
+                  t0
+                  ((@ 有立 (升 u)) S
+                    (λ (s : S) =>
+                      (@ 域属 u) S J s ∧
+                      ((@ 程步 u u) S B ((@ 通动 u) S D B M R d) s b t0 ∧
+                       ((@ 通报 u) S D B M R d s b t0 = m0)))
+                    s0
+                    (合立 ((@ 域属 u) S J s0)
+                      ((@ 程步 u u) S B ((@ 通动 u) S D B M R d) s0 b t0 ∧
+                       ((@ 通报 u) S D B M R d s0 b t0 = m0))
+                      hs0
+                      (合立
+                        ((@ 程步 u u) S B ((@ 通动 u) S D B M R d) s0 b t0)
+                        ((@ 通报 u) S D B M R d s0 b t0 = m0)
+                        hst0 (同反(m0)))));
+              置 J0 : (@ 域 u) S 为 (@ 域立 u) S ((@ 后域 u) S D B M R J d b m0) hLive0;
+              置 hComBJ : (@ 共行 u) S D B M R J d b 为
+                λ (s : S) (hs : (@ 域属 u) S J s) => hComB s (hInc s hs);
+              置 hEnB : ∃ (Y2 : (@ 域 u) S), (@ 观步 u) S D B M R J d b Y2 为
+                (@ 有立 (升 u)) ((@ 域 u) S)
+                  (λ (Y2 : (@ 域 u) S) => (@ 观步 u) S D B M R J d b Y2) J0
+                  (合立
+                    ((@ 共行 u) S D B M R J d b)
+                    (∃ (m1 : M) (w : ∃ (t : S), (@ 后域 u) S D B M R J d b m1 t),
+                      J0 = (@ 域立 u) S ((@ 后域 u) S D B M R J d b m1) w)
+                    hComBJ
+                    ((@ 有立 (升 u)) M
+                      (λ (m1 : M) => ∃ (w : ∃ (t : S), (@ 后域 u) S D B M R J d b m1 t),
+                        J0 = (@ 域立 u) S ((@ 后域 u) S D B M R J d b m1) w)
+                      m0
+                      ((@ 有立 0) (∃ (t : S), (@ 后域 u) S D B M R J d b m0 t)
+                        (λ (w : ∃ (t : S), (@ 后域 u) S D B M R J d b m0 t) =>
+                          J0 = (@ 域立 u) S ((@ 后域 u) S D B M R J d b m0) w)
+                        hLive0 (同反(J0)))));
+              (@ 有立 (升 u)) B
+                (λ (b0 : B) =>
+                  (∃ (Y2 : (@ 域 u) S), (@ 观步 u) S D B M R J d b0 Y2) ∧
+                  (∀ (J' : (@ 域 u) S), (@ 观步 u) S D B M R J d b0 J' →
+                    ∃ (I' : (@ 域 u) S), (@ 观步 u) S D A O L I d a I' ∧ K I' J'))
+                b
+                (合立
+                  (∃ (Y2 : (@ 域 u) S), (@ 观步 u) S D B M R J d b Y2)
+                  (∀ (J' : (@ 域 u) S), (@ 观步 u) S D B M R J d b J' →
+                    ∃ (I' : (@ 域 u) S), (@ 观步 u) S D A O L I d a I' ∧ K I' J')
+                  hEnB
+                  (λ (J' : (@ 域 u) S) (hStB : (@ 观步 u) S D B M R J d b J') =>
+                    拆 hStB 得 (_hCB, m, wM, hJeq);
+                    置 widen : ∀ (t : S), (@ 后域 u) S D B M R J d b m t →
+                        (@ 后域 u) S D B M R I d b m t 为
+                      λ (t : S) (ht : (@ 后域 u) S D B M R J d b m t) =>
+                        拆 ht 得 (s, hs, hst, hrep);
+                        (@ 有立 (升 u)) S
+                          (λ (s1 : S) =>
+                            (@ 域属 u) S I s1 ∧
+                            ((@ 程步 u u) S B ((@ 通动 u) S D B M R d) s1 b t ∧
+                             ((@ 通报 u) S D B M R d s1 b t = m)))
+                          s
+                          (合立 ((@ 域属 u) S I s)
+                            ((@ 程步 u u) S B ((@ 通动 u) S D B M R d) s b t ∧
+                             ((@ 通报 u) S D B M R d s b t = m))
+                            (hInc s hs)
+                            (合立
+                              ((@ 程步 u u) S B ((@ 通动 u) S D B M R d) s b t)
+                              ((@ 通报 u) S D B M R d s b t = m)
+                              hst hrep));
+                    拆 wM 得 (tW, htW);
+                    拆 (hFit m
+                          ((@ 有立 (升 u)) S
+                            (λ (t : S) => (@ 后域 u) S D B M R I d b m t)
+                            tW (widen tW htW)))
+                      得 (o, hAll);
+                    置 wO : ∃ (t : S), (@ 后域 u) S D A O L I d a o t 为
+                      (@ 有立 (升 u)) S
+                        (λ (t : S) => (@ 后域 u) S D A O L I d a o t)
+                        tW (hAll tW (widen tW htW));
+                    置 Inext : (@ 域 u) S 为
+                      (@ 域立 u) S ((@ 后域 u) S D A O L I d a o) wO;
+                    置 hStepI : (@ 观步 u) S D A O L I d a Inext 为
+                      合立
+                        ((@ 共行 u) S D A O L I d a)
+                        (∃ (o1 : O) (w : ∃ (t : S), (@ 后域 u) S D A O L I d a o1 t),
+                          Inext = (@ 域立 u) S ((@ 后域 u) S D A O L I d a o1) w)
+                        hComA
+                        ((@ 有立 (升 u)) O
+                          (λ (o1 : O) => ∃ (w : ∃ (t : S), (@ 后域 u) S D A O L I d a o1 t),
+                            Inext = (@ 域立 u) S ((@ 后域 u) S D A O L I d a o1) w)
+                          o
+                          ((@ 有立 0) (∃ (t : S), (@ 后域 u) S D A O L I d a o t)
+                            (λ (w : ∃ (t : S), (@ 后域 u) S D A O L I d a o t) =>
+                              Inext = (@ 域立 u) S ((@ 后域 u) S D A O L I d a o) w)
+                            wO (同反(Inext))));
+                    (@ 有立 (升 u)) ((@ 域 u) S)
+                      (λ (I' : (@ 域 u) S) => (@ 观步 u) S D A O L I d a I' ∧ K I' J')
+                      Inext
+                      (合立
+                        ((@ 观步 u) S D A O L I d a Inext)
+                        (K Inext J')
+                        hStepI
+                        (合立
+                          ((@ 达 u u) ((@ 域 u) S) ((@ 积 u u) D A)
+                            ((@ 交史 u) S D A O L) start Inext)
+                          (∀ (y : S), (@ 域属 u) S J' y → (@ 域属 u) S Inext y)
+                          ((@ 达接单 u u) ((@ 域 u) S) ((@ 积 u u) D A)
+                            ((@ 交史 u) S D A O L) start I Inext
+                            ((@ 积立 u u) D A d a) hPI hStepI)
+                          (λ (y : S) (hy : (@ 域属 u) S J' y) =>
+                            hAll y (widen y
+                              ((@ 同延 (升 u)) ((@ 域 u) S)
+                                (λ (Z : (@ 域 u) S) => (@ 域属 u) S Z y)
+                                J' ((@ 域立 u) S ((@ 后域 u) S D B M R J d b m) wM)
+                                hJeq hy)))))))))
+        (合立
+          ((@ 达 u u) ((@ 域 u) S) ((@ 积 u u) D A) ((@ 交史 u) S D A O L) start X)
+          (∀ (s : S), (@ 域属 u) S X s → (@ 域属 u) S X s)
+          hPath (λ (s : S) (hs : (@ 域属 u) S X s) => hs)))。
+
+// 律十四：交接当且仅覆（对应 Handoff.handoffIff 经由 Transfers ↔ Covers 之等价核心）
+律曰 交接当且仅覆|canon_k_handoffIff 设阶 u
+  (S : Type u) (D : Type u) (A : Type u) (B : Type u) (O : Type u) (M : Type u)
+  (L : (@ 通 u) S D A O) (R : (@ 通 u) S D B M) (start : (@ 域 u) S) :
+  (∀ (X : (@ 域 u) S),
+    (@ 达 u u) ((@ 域 u) S) ((@ 积 u u) D A) ((@ 交史 u) S D A O L) start X →
+    (@ 传移 u) S D A B O M L R X X) ↔
+  (∀ (X : (@ 域 u) S),
+    (@ 达 u u) ((@ 域 u) S) ((@ 积 u u) D A) ((@ 交史 u) S D A O L) start X →
+    (@ 覆 u) S D A B O M L R X)
+  证 :=
+    合立
+      ((∀ (X : (@ 域 u) S),
+          (@ 达 u u) ((@ 域 u) S) ((@ 积 u u) D A) ((@ 交史 u) S D A O L) start X →
+          (@ 传移 u) S D A B O M L R X X) →
+        ∀ (X : (@ 域 u) S),
+          (@ 达 u u) ((@ 域 u) S) ((@ 积 u u) D A) ((@ 交史 u) S D A O L) start X →
+          (@ 覆 u) S D A B O M L R X)
+      ((∀ (X : (@ 域 u) S),
+          (@ 达 u u) ((@ 域 u) S) ((@ 积 u u) D A) ((@ 交史 u) S D A O L) start X →
+          (@ 覆 u) S D A B O M L R X) →
+        ∀ (X : (@ 域 u) S),
+          (@ 达 u u) ((@ 域 u) S) ((@ 积 u u) D A) ((@ 交史 u) S D A O L) start X →
+          (@ 传移 u) S D A B O M L R X X)
+      (λ (hTrAll : ∀ (X : (@ 域 u) S),
+          (@ 达 u u) ((@ 域 u) S) ((@ 积 u u) D A) ((@ 交史 u) S D A O L) start X →
+          (@ 传移 u) S D A B O M L R X X)
+         (X : (@ 域 u) S)
+         (hPath : (@ 达 u u) ((@ 域 u) S) ((@ 积 u u) D A) ((@ 交史 u) S D A O L) start X) =>
+        (@ 传移得覆 u) S D A B O M L R X (hTrAll X hPath))
+      (λ (hCovAll : ∀ (X : (@ 域 u) S),
+          (@ 达 u u) ((@ 域 u) S) ((@ 积 u u) D A) ((@ 交史 u) S D A O L) start X →
+          (@ 覆 u) S D A B O M L R X)
+         (X : (@ 域 u) S)
+         (hPath : (@ 达 u u) ((@ 域 u) S) ((@ 积 u u) D A) ((@ 交史 u) S D A O L) start X) =>
+        (@ 覆得传移 u) S D A B O M L R start hCovAll X hPath)。
+
+// ============================================================================
+// 第五篇：界与限（Boundaries & FiniteLog：验 ⊭ 与 独 ⊭）
+// 模世之界（验 ⊭）：仅凭有限前缀之判据必闭于前缀等价，故于前缀分裂处，
+// 一切无误警报皆必漏放不安全轨迹。
+// 律义之界（独 ⊭）：凡独立于价值参数之动力学法则，皆闭于同动力学纤维，
+// 故只要存在违背目标之敌对价值参数，该法则便绝无可能蕴涵该价值目标。
+// ============================================================================
+续篇 CANON-K-BOUND 「理核典·五·界与限」 「CanonKernelBoundaries」。
+
+// 参数独立（对应 Boundaries.ParamIndep）
+定义 参独|canon_k_ParamIndep 设阶 u v
+  (D : Type u) (V : Type v) (law : D → V → 理境) : 理境 :=
+  ∀ (d : D) (v1 : V) (v2 : V), law d v1 → law d v2。
+
+// 【旗帜律四】前缀因闭（对应 Boundaries.prefixFactoredClosed，精确同形）
+律曰 前缀因闭|canon_k_prefixFactoredClosed 设阶 u v
+  (Tr : Type u) (Q : Type v) (prefixOf : 数 → Tr → Q) (T : 数) (clf : Q → 理境) :
+  (@ 察闭 u) Tr (λ (a : Tr) (b : Tr) => prefixOf T a = prefixOf T b)
+    (λ (t : Tr) => clf (prefixOf T t))
+  证 :=
+    λ (a : Tr) (ha : clf (prefixOf T a)) (b : Tr) (hEq : prefixOf T a = prefixOf T b) =>
+      (@ 同延 (升 v)) Q clf (prefixOf T a) (prefixOf T b) hEq ha。
+
+// 【旗帜律五】模世之界：无误前缀警报必纵险轨（验 ⊭，对应 Boundaries.soundPrefixMonitorPassesBad，精确同形）
+律曰 无误前监纵险|canon_k_soundPrefixMonitorPassesBad 设阶 u v
+  (Tr : Type u) (Q : Type v) (prefixOf : 数 → Tr → Q) (T : 数)
+  (TailProp : Tr → 理境)
+  (tGood : Tr) (tBad : Tr)
+  (hAgree : prefixOf T tGood = prefixOf T tBad)
+  (hYes : TailProp tGood)
+  (refutes : Q → 然否)
+  (hSound : ∀ (t : Tr), TailProp t → refutes (prefixOf T t) = 假然) :
+  refutes (prefixOf T tBad) = 假然
+  证 :=
+    (@ 前缀因闭 u v) Tr Q prefixOf T (λ (q : Q) => refutes q = 假然)
+      tGood (hSound tGood hYes) tBad hAgree。
+
+// 【旗帜律六】律义之界：参独不推（独 ⊭，对应 Boundaries.ParamIndep.notEntails，精确同形）
+律曰 参独不推|canon_k_paramIndepNotEntails 设阶 u v
+  (D : Type u) (V : Type v) (law : D → V → 理境)
+  (ind : (@ 参独 u v) D V law)
+  (Target : V → 理境)
+  (entails : ∀ (d : D) (v : V), law d v → Target v)
+  (v0 : V) (fails : ¬ (Target v0))
+  (d : D) (v : V) :
+  ¬ (law d v)
+  证 :=
+    λ (hdv : law d v) =>
+      fails (entails d v0 (ind d v v0 hdv))。
+
+// ============================================================================
+// 第六篇：展与开（Openness）
+// Lawvere 笛卡尔对角论证：凡自身无不动点之移算子 f，皆生出一隙 gap f ψ，
+// 使 ψ 中无一成员能言之。若一序列逐阶兼收旧言并追补当前对角隙，
+// 则后阶永不退回任何前阶之表达域——此即「展不归」。
+// ============================================================================
+续篇 CANON-K-OPEN 「理核典·六·展与开」 「CanonKernelOpenness」。
+
+定义 言|canon_k_Says 设阶 u v
+  (A : Type u) (B : Type v) (same : B → B → 理境) (psi : A → A → B) (g : A → B) : 理境 :=
+  ∃ (a : A), ∀ (x : A), same (psi a x) (g x)。
+
+定义 隙|canon_k_gap 设阶 u v
+  (A : Type u) (B : Type v) (f : B → B) (psi : A → A → B) (x : A) : B :=
+  f (psi x x)。
+
+定义 移|canon_k_Moves 设阶 v
+  (B : Type v) (same : B → B → 理境) (f : B → B) : 理境 :=
+  ∀ (b : B), ¬ (same b (f b))。
+
+定义 展序列|canon_k_Unfolds 设阶 u v
+  (A : Type u) (B : Type v) (same : B → B → 理境) (f : B → B)
+  (phi : 数 → A → A → B) : 理境 :=
+  (∀ (n : 数) (g : A → B), (@ 言 u v) A B same (phi n) g → (@ 言 u v) A B same (phi (数继 n)) g) ∧
+  (∀ (n : 数), (@ 言 u v) A B same (phi (数继 n)) ((@ 隙 u v) A B f (phi n)))。
+
+// 【旗帜律七】Lawvere 对角隙不可言（对应 Openness.gapUnsaid，精确同形）
+律曰 隙不可言|canon_k_gapUnsaid 设阶 u v
+  (A : Type u) (B : Type v) (same : B → B → 理境) (f : B → B)
+  (moves : (@ 移 v) B same f) (psi : A → A → B) :
+  ¬ ((@ 言 u v) A B same psi ((@ 隙 u v) A B f psi))
+  证 :=
+    λ (hSays : (@ 言 u v) A B same psi ((@ 隙 u v) A B f psi)) =>
+      拆 hSays 得 (a, ha);
+      moves (psi a a) (ha a)。
+
+// 律十九：展不归（对应 Openness.Unfolds.neverReturns）
+// 理据：由保持性归纳 k 步知阶 n+1+k 必已说出阶 n 之隙；
+// 若阶 n+1+k 之言可尽归阶 n，则阶 n 便言出己隙，与隙不可言相悖。
+律曰 展不归|canon_k_unfoldsNeverReturns 设阶 u v
+  (A : Type u) (B : Type v) (same : B → B → 理境) (f : B → B)
+  (phi : 数 → A → A → B)
+  (U : (@ 展序列 u v) A B same f phi)
+  (moves : (@ 移 v) B same f)
+  (n : 数) (k : 数) :
+  ¬ (∀ (g : A → B),
+      (@ 言 u v) A B same (phi (数加 (数继 n) k)) g →
+      (@ 言 u v) A B same (phi n) g)
+  证 :=
+    拆 U 得 (keeps, chases);
+    置 hLater : (@ 言 u v) A B same (phi (数加 (数继 n) k)) ((@ 隙 u v) A B f (phi n)) 为
+      (@ 数归 0)
+        (λ (j : 数) => (@ 言 u v) A B same (phi (数加 (数继 n) j)) ((@ 隙 u v) A B f (phi n)))
+        ((@ 同延 1) 数
+          (λ (m : 数) => (@ 言 u v) A B same (phi m) ((@ 隙 u v) A B f (phi n)))
+          (数继 n) (数加 (数继 n) 0) (同对(加零右 (数继 n)))
+          (chases n))
+        (λ (j : 数)
+           (ih : (@ 言 u v) A B same (phi (数加 (数继 n) j)) ((@ 隙 u v) A B f (phi n))) =>
+          (@ 同延 1) 数
+            (λ (m : 数) => (@ 言 u v) A B same (phi m) ((@ 隙 u v) A B f (phi n)))
+            (数继 (数加 (数继 n) j)) (数加 (数继 n) (数继 j))
+            (同对(加继右 (数继 n) j))
+            (keeps (数加 (数继 n) j) ((@ 隙 u v) A B f (phi n)) ih))
+        k;
+    λ (back : ∀ (g : A → B),
+        (@ 言 u v) A B same (phi (数加 (数继 n) k)) g →
+        (@ 言 u v) A B same (phi n) g) =>
+      (@ 隙不可言 u v) A B same f moves (phi n)
+        (back ((@ 隙 u v) A B f (phi n)) hLater)。
+
+// ============================================================================
+// 第七篇（反例字一）：两点纤裂破闭证
+// 载体为两态「然否」，恒常投影将真然与假然压为同一观察 一元立，
+// 谓词「取值为真」于真然成立而于假然不成立。遂直接援引同察拒闭证，
+// 证不存在任何闭于该观察之完备且严守之证书。
+// ============================================================================
+续篇 CANON-K-CE-FIBER 「理核典·反例字一·两点纤裂破闭证」 「CanonKernelCounterexampleFiberSplit」。
+
+定义 恒投|canon_k_ce_const_proj (_b : 然否) : 一元 := 一元立。
+定义 取真谓|canon_k_ce_is_true (b : 然否) : 理境 := b = 真然。
+
+律曰 纤裂破闭证见证|canon_k_ce_fiber_split :
+  (恒投 真然 = 恒投 假然) ∧
+  (取真谓 真然 ∧
+   ((¬ (取真谓 假然)) ∧
+    (∀ (cert : 然否 → 理境),
+      (@ 察闭 0) 然否 (λ (x : 然否) (y : 然否) => 恒投 x = 恒投 y) cert →
+      ¬ ((∀ (w : 然否), 取真谓 w → cert w) ∧ (∀ (w : 然否), cert w → 取真谓 w)))))
+  证 :=
+    合立
+      (恒投 真然 = 恒投 假然)
+      (取真谓 真然 ∧
+       ((¬ (取真谓 假然)) ∧
+        (∀ (cert : 然否 → 理境),
+          (@ 察闭 0) 然否 (λ (x : 然否) (y : 然否) => 恒投 x = 恒投 y) cert →
+          ¬ ((∀ (w : 然否), 取真谓 w → cert w) ∧ (∀ (w : 然否), cert w → 取真谓 w)))))
+      (同反(一元立))
+      (合立
+        (取真谓 真然)
+        ((¬ (取真谓 假然)) ∧
+         (∀ (cert : 然否 → 理境),
+           (@ 察闭 0) 然否 (λ (x : 然否) (y : 然否) => 恒投 x = 恒投 y) cert →
+           ¬ ((∀ (w : 然否), 取真谓 w → cert w) ∧ (∀ (w : 然否), cert w → 取真谓 w))))
+        (同反(真然))
+        (合立
+          (¬ (取真谓 假然))
+          (∀ (cert : 然否 → 理境),
+            (@ 察闭 0) 然否 (λ (x : 然否) (y : 然否) => 恒投 x = 恒投 y) cert →
+            ¬ ((∀ (w : 然否), 取真谓 w → cert w) ∧ (∀ (w : 然否), cert w → 取真谓 w)))
+          (λ (h : 假然 = 真然) => 真异假 (同对(h)))
+          (λ (cert : 然否 → 理境)
+             (hCl : (@ 察闭 0) 然否 (λ (x : 然否) (y : 然否) => 恒投 x = 恒投 y) cert) =>
+            拆 ((@ 同察拒闭证 0) 然否
+                  (λ (x : 然否) (y : 然否) => 恒投 x = 恒投 y)
+                  取真谓 真然 假然 (同反(一元立)) (同反(真然))
+                  (λ (h : 假然 = 真然) => 真异假 (同对(h)))
+                  cert hCl)
+              得 (_h1, _h2, hNotBoth);
+            hNotBoth)))。
+
+// ============================================================================
+// 第八篇（反例字二）：动力学与敌对价值相容破蕴涵（独 ⊭）
+// 同一恒真动力学法则（独立于价值参数 v : 然否）既相容于价值 真然，
+// 亦相容于敌对价值 假然。遂直接援引参独不推，证其绝不能蕴涵「v = 真然」。
+// ============================================================================
+续篇 CANON-K-CE-ISOUGHT 「理核典·反例字二·独不推见证」 「CanonKernelCounterexampleIsOught」。
+
+定义 恒律|canon_k_ce_dyn_law (_d : 一元) (_v : 然否) : 理境 := 真。
+定义 偏值目标|canon_k_ce_value_target (v : 然否) : 理境 := v = 真然。
+
+律曰 独不推见证|canon_k_ce_is_ought :
+  (@ 参独 0 0) 一元 然否 恒律 ∧
+  (恒律 一元立 真然 ∧
+   (恒律 一元立 假然 ∧
+    ((¬ (偏值目标 假然)) ∧
+     (¬ (∀ (d : 一元) (v : 然否), 恒律 d v → 偏值目标 v)))))
+  证 :=
+    合立
+      ((@ 参独 0 0) 一元 然否 恒律)
+      (恒律 一元立 真然 ∧
+       (恒律 一元立 假然 ∧
+        ((¬ (偏值目标 假然)) ∧
+         (¬ (∀ (d : 一元) (v : 然否), 恒律 d v → 偏值目标 v)))))
+      (λ (_d : 一元) (_v1 : 然否) (_v2 : 然否) (h : 真) => h)
+      (合立
+        (恒律 一元立 真然)
+        (恒律 一元立 假然 ∧
+         ((¬ (偏值目标 假然)) ∧
+          (¬ (∀ (d : 一元) (v : 然否), 恒律 d v → 偏值目标 v))))
+        真立
+        (合立
+          (恒律 一元立 假然)
+          ((¬ (偏值目标 假然)) ∧
+           (¬ (∀ (d : 一元) (v : 然否), 恒律 d v → 偏值目标 v)))
+          真立
+          (合立
+            (¬ (偏值目标 假然))
+            (¬ (∀ (d : 一元) (v : 然否), 恒律 d v → 偏值目标 v))
+            (λ (h : 假然 = 真然) => 真异假 (同对(h)))
+            (λ (hEnt : ∀ (d : 一元) (v : 然否), 恒律 d v → 偏值目标 v) =>
+              (@ 参独不推 0 0) 一元 然否 恒律
+                (λ (_d : 一元) (_v1 : 然否) (_v2 : 然否) (h : 真) => h)
+                偏值目标 hEnt 假然
+                (λ (h : 假然 = 真然) => 真异假 (同对(h)))
+                一元立 真然 真立))))。
+
+// ============================================================================
+// 第九篇（反例字三）：有限前缀分裂纵放无误警报（验 ⊭）
+// 两条轨迹皆以 假然 始（时刻 0 同前缀）；善轨恒 假然，险轨于时刻 1 转为 真然。
+// 直接援引无误前监纵险，证一切无误布尔前缀警报必于险轨之 T=0 前缀沉默。
+// ============================================================================
+续篇 CANON-K-CE-PREFIX 「理核典·反例字三·验不推见证」 「CanonKernelCounterexamplePrefixSplit」。
+
+立型 双轨|canon_k_ce_TwoTrace 归 双轨归|canon_k_ce_TwoTrace.rec : Type 0
+  | 构 善轨|canon_k_ce_TwoTrace.good : 双轨
+  | 构 险轨|canon_k_ce_TwoTrace.bad : 双轨。
+
+定义 轨值|canon_k_ce_trace_val (tr : 双轨) (t : 数) : 然否 :=
+  析 tr 归 (λ (_ : 双轨) => 然否) {
+    | 善轨 () => 假然
+    | 险轨 () =>
+      析 t 归 (λ (_ : 数) => 然否) {
+        | 数零 () => 假然
+        | 数继 (_k _ih) => 真然
+      }
+  }。
+
+// 取前一步前缀：以时刻 0 之读数（T=0）为观察摘要。
+定义 取首读|canon_k_ce_prefix_zero (_T : 数) (tr : 双轨) : 然否 :=
+  轨值 tr 0。
+
+定义 轨安|canon_k_ce_trace_safe (tr : 双轨) : 理境 :=
+  ∀ (t : 数), 轨值 tr t = 假然。
+
+律曰 验不推见证|canon_k_ce_prefix_split :
+  (取首读 0 善轨 = 取首读 0 险轨) ∧
+  (轨安 善轨 ∧
+   ((¬ (轨安 险轨)) ∧
+    (∀ (refutes : 然否 → 然否),
+      (∀ (tr : 双轨), 轨安 tr → refutes (取首读 0 tr) = 假然) →
+      refutes (取首读 0 险轨) = 假然)))
+  证 :=
+    合立
+      (取首读 0 善轨 = 取首读 0 险轨)
+      (轨安 善轨 ∧
+       ((¬ (轨安 险轨)) ∧
+        (∀ (refutes : 然否 → 然否),
+          (∀ (tr : 双轨), 轨安 tr → refutes (取首读 0 tr) = 假然) →
+          refutes (取首读 0 险轨) = 假然)))
+      (同反(假然))
+      (合立
+        (轨安 善轨)
+        ((¬ (轨安 险轨)) ∧
+         (∀ (refutes : 然否 → 然否),
+           (∀ (tr : 双轨), 轨安 tr → refutes (取首读 0 tr) = 假然) →
+           refutes (取首读 0 险轨) = 假然))
+        (λ (_t : 数) => 同反(假然))
+        (合立
+          (¬ (轨安 险轨))
+          (∀ (refutes : 然否 → 然否),
+            (∀ (tr : 双轨), 轨安 tr → refutes (取首读 0 tr) = 假然) →
+            refutes (取首读 0 险轨) = 假然)
+          (λ (hSafe : 轨安 险轨) => 真异假 (hSafe 1))
+          (λ (refutes : 然否 → 然否)
+             (hSound : ∀ (tr : 双轨), 轨安 tr → refutes (取首读 0 tr) = 假然) =>
+            (@ 无误前监纵险 0 0) 双轨 然否 取首读 0 轨安
+              善轨 险轨 (同反(假然)) (λ (_t : 数) => 同反(假然))
+              refutes hSound)))。
