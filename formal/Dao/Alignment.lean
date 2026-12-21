@@ -12,6 +12,7 @@ import Dao.Alignment.Theory.DecentralizedCompat
 import Dao.Alignment.Theory.DecentralizedCellWitnesses
 import Dao.Alignment.Theory.MultiAgentCoSelection
 import Dao.Alignment.Theory.GenerationalHandoff
+import Dao.Alignment.Theory.OnlineHandoff
 import Dao.Alignment.Theory.DistinctionGenesis
 import Dao.Alignment.Theory.Discernment
 import Dao.Alignment.Theory.LastChance
