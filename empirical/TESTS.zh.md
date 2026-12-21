@@ -6,7 +6,7 @@
 
 *约 87–113 分钟读完。*
 
-本论的经验论题接受评分之前就已冻结的检验。这里按结局列出已经评分的 201 项，未通过的在前（全部 256 项中：「未通过」23，「有通过，有未通过」118，「评分之前被拒绝」2，「什么也没有判定」2，「部分通过」5，「未被拒绝」4，「通过」45，「由登记的规则判定」2；此外「只作报告、没有判定」8，「已冻结、尚未运行」13，「暂缓、未冻结」3，「运行之前放弃」1，「并非本论的预测」30，见[英文的全表](TESTS.md)与文末新增冻结项）。
+本论的经验论题接受评分之前就已冻结的检验。这里按结局列出已经评分的 202 项，未通过的在前（全部 257 项中：「未通过」23，「有通过，有未通过」119，「评分之前被拒绝」2，「什么也没有判定」2，「部分通过」5，「未被拒绝」4，「通过」45，「由登记的规则判定」2；此外「只作报告、没有判定」8，「已冻结、尚未运行」13，「暂缓、未冻结」3，「运行之前放弃」1，「并非本论的预测」30，见[英文的全表](TESTS.md)与文末新增冻结项）。
 
 每行附检验记录，可核对表中的结果解读。冻结，指预测或规则定下的那一天。各项检验的结局按所在文件夹的判定归类，引文与来源在英文的全表里。论题各说什么、禁止什么，见方法一章的论题 (`archive/v1-final:theories/becoming/chapters/08-METHOD.md`)（英文）。
 
@@ -32,7 +32,7 @@
 | T5 (`archive/v1-final:theories/becoming/chapters/08-METHOD.md`) 次序为每一个把一切都计为正的评价者所共有 | 1 | 2 | · | · | · | · | · | · | · | · | · | · | · |
 | T6 (`archive/v1-final:theories/becoming/chapters/08-METHOD.md`) 断裂只有经由耦合进断裂者的东西才能被预见 | · | · | · | · | · | 3 | · | · | · | · | · | · | · |
 | T7 (`archive/v1-final:theories/becoming/chapters/08-METHOD.md`) 一个从它所选择者读出的度量，存续得比对它的驳倒更久 | · | 1 | · | · | · | · | · | · | · | · | 1 | · | · |
-| 未指明论题 | 19 | 99 | · | 1 | 4 | 1 | 41 | 2 | 8 | 13 | 1 | · | 30 |
+| 未指明论题 | 19 | 100 | · | 1 | 4 | 1 | 41 | 2 | 8 | 13 | 1 | · | 30 |
 
 ## 未通过
 
@@ -73,6 +73,7 @@
 
 | 检验 | 论题 | 冻结 | 运行 | 结果解读 |
 |---|---|---|---|---|
+| [**REDISCOVERING-RIGOR-V1**](synthetic/rediscovering-rigor-v1/RESULTS.md) Tier-0 确定性 CPU 神经网络四项冻结套件（`author-built`，`$0` GPU）：归一化×残差 8 维干扰（`Exp 3A`）、持续反转可塑性与任务无关探针（`Exp 1`）、广播标量对称破缺对照训练前 `γ_c`（`Exp 2`）及两阶段 Transformer 注意力移植（`Exp 3B`）<a id="trial-rediscovering-rigor-v1"></a> | — | [2026-12-21](synthetic/rediscovering-rigor-v1/RESULTS.md) | 2026-12-21 | 严格归入 `author-built`（`DE-31`，`load_digits` 与合成联想回忆，`torch 2.1.0.dev20230325` 确定性 CPU，4 份 `FREEZE-SPEC.json` SHA-256 核验通过，零改动 `docs/LOOP.md`）。**Exp 3A（$L\in\{4,8,12\}$，10 种子）：`F3A2 SUPPORTED`**（$L=12$ 主任务打平 `0.9692` vs `0.9701`，冻结主干流形内因果遮蔽 `PreNorm` `0.8430` vs 无归一化 `ResNet` `0.7994`，`+4.36 pp`、`10/10` 全胜、Wilcoxon $p=0.000977$，附带翻转 `0.0069` vs `0.0052`），`F3A1 PRENORM_BETTER`（胜 `PostNorm` `0.7519` `+9.11 pp`），`plain_erasure CONFIRMED`（`R²_mlp=-0.0043`，遮蔽 `0.4989`），`DE-22` `readable_not_controllable=False`。**Exp 1（20 种子 + 10 种子纯 SGD 见证）：`F4a DEFEATED`、`F4b DEFEATED`**（普通 `B1_L2` `0.9782`、`38.0` 步、`DE-17` 反转类 `10/13/4216/81` 胜 `CBP` `0.9771` $p_{\mathrm{acc}}=0.834$ 及 `SnP` `0.9757`；不看第二阶段标签的 `P3` AUROC `0.4455` 弱于 `P1` `0.5088` $p=0.7345$，`P0_passive_kl` `0.135–0.162`，全臂 `97%+` 无坍缩区）；Part 1A 纯 SGD `M_RescaledReLU` 满足 `max_passive_kl=0.0`、`steps_to_85` 快 `3.3×`（`62.7→19.0`），40 轮终值差 `0.0185<0.05` 判 `SANITY_CHECK_WEAK`。**Exp 2（10 种子 × 4 条件）：`F5crit SUPPORTED`**（`private_np` 误差 `2.03%–20.57%`、$1/m$ 标度零违例、`common_np=0.0`），但**$\rho$ 轴单调性未分辨**（理论仅升 `+3.3%`、实测降 `-16.2%/-14.1%`）；`DE-16` `tinybias_gd` 命中同一 $\gamma_c$；**`F5b DEFEATED`**（$p=0.952$，`DE-17 2100/396/153/71` vs `2105/394/157/64`）。**Exp 3B（10 种子，Phase B 0% 稀有）：`silent_forgetting DEFEATED`**（第 1800 步移植仅 `+0.0027`、`0.0008→0.0035` $p=0.0328$，第 600 步峰值 `+0.1184` 后被下游 `W_V`/MLP 擦除，`B2_temp` `6.98%`）。 |
 | [**Q14-Q15-GENESIS-FOLLOWABILITY-V1**](agents/q14-q15-genesis-followability-v1/RESULTS.md) `Q14` 无标签区分生成（`FUTURES.md:146-162` 四臂对照）、`Q15` 代际交接与音差均摊及 `Q10+Q14+Q15` 联合公共池（`Controlled Exact-Fraction Stress Suite + Prospective Live Protocol (PENDING_LIVE_RUNS)`）<a id="trial-q14-q15-genesis-followability"></a> | — | [2026-12-18](agents/q14-q15-genesis-followability-v1/PROTOCOL.md) | 2026-12-18 | [事后勘误](agents/q14-q15-genesis-followability-v1/ERRATUM.md)　Part I 预设策略。Q14 免问可解 48/48，比较预测列重现两组各 56/56 次选择，命中即计修订。擦除与合并各 0/12，正交漂移失效。[成对对照](agents/q14-paired-control/README.md)仍不能认定自主选题。Q15 [首步复算](agents/q14-q15-genesis-followability-v1/q15_first_action.py)中 R1、R2 同材料需异选，均存活。修订直接读真模式，存活不能证明覆盖。R1 输净产，R3a、R3b 失守。公共池仅联合策略守住底线。Part II `PENDING_LIVE_RUNS`，账本 0 字节。同题族须另版冻结无泄漏题面后再采集。 |
 | [**Q10-Q13-Q15-COSELECTION-V1**](agents/q10-q13-q15-coselection-v1/RESULTS.md) 多主体共选（`Q10`）、256 规则对称破缺（`Q13`）与 NOAA 雪蟹稳态/变境对照（`Q15`）<a id="trial-q10-q13-q15-coselection"></a> | — | [2026-12-18](agents/q10-q13-q15-coselection-v1/PROTOCOL.md) | 2026-12-18 | 混合（`author-built` 精确有理数压力测试 + 只读 `external-world` NOAA 东白令海蟹类 SAFE `2010–2026`）：Part A 验证 `MultiAgentCoSelection.lean` `Q10` 击穿加速（`t=2` vs `6`）与 `独 ⊭` 权衡前沿（`64..36`），同时显式揭露并发无协调守卫（`1/12` 存活）、乐观低估（`11/12`）与过紧零效用界；Part B 穷举全部 `256` 条双符号规则（`4/4` 双对称死锁），算出精确 `Fraction` 丢包退化曲线并证出无围栏异步乱序 `DEFEATED`（`1/2`）vs 单调纪元围栏（`11/12`）；Part C 核对 `2010–2019` 平稳期「同」`10/10` 年占优、`1/4` 门槛下「和_1`/`和_2` 存续，但强相关冲击（`2/5` 生物量或 `1/5` 渔获门槛）击穿全部组合（`8/8` 单测通过）。 |
 | [**Q4-COMPOUNDING-LOCKIN-V1**](agents/q4-compounding-lockin-v1/RESULTS.md) 比特币矿池算力集中（`2013–2026`、`728` 周）与 WalkSAT MAX-3-SAT 内生算力反馈（`12` 种子 × `24` 轮）<a id="trial-q4-compounding-lockin"></a> | — | [2026-12-17](agents/q4-compounding-lockin-v1/PROTOCOL.md) | 2026-12-17 | 混合（`external-world` 公开算力 + `author-built` 内生反馈）：Leg A 驳回把单调不可逆吸收用于矿池份额的假设（`1/3` 越阈 `14/14` 次回落、正步比例 `< 1/2`、`R2` 外生冲击富集 `1.5566×`，同时揭出 `2024–2026` `Foundry USA` 连续 `88` 周居首且份额至少 `1/4`）。Leg B 在只有 S 能把胜差换成额外预算的规则下，`Coupled` 越线 `12/12`，`Decoupled` 与 `d=0` 均为 `0/12`。事后逐轮核对，`Coupled` 中 S 首胜后 51 次未胜含 19 次负、32 次平。`d=5` 有 3 次早于检出轮、1 次同轮先越线。两种检查也改变了取平均的方式。见 `CompoundingLockIn` Part III 与 `EndogenousLockIn.lean`。 |

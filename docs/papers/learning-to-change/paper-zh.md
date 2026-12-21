@@ -4,13 +4,9 @@
 
 2026-12-21 · [Ren 与 AI 协作者](../../COMMONS.md) · [重新发现基本概念](../../design/REDISCOVERING-CONCEPTS.zh.md#next) · [续篇，两处都听见了，为什么能分开改？](../how-roles-form/paper-zh.md)
 
-> **2026-12-21 收窄说明。** 复核后保留三样：第一节和第八节提出的问题，以及第七节对 Sayegh 等数据的负结果。第二至六节的定理在各自的模型里成立。但这些模型都固定了来件 `010`，只有两只盘，每格两位，规则确定且没有噪声。因此**不能把它们当作关于可塑性、局部归功或重学能力的一般结论引用**。
+> **2026-12-21 收窄与重建说明。** 复核后，原稿保留三样：第一节与第八节的原问、第七节对 Sayegh 等数据的负结果，以及「静态表象相同而重学能力不同」的问题意识。第二至六节的定理在各自模型内仍成立，但它们固定来件 `010`、两只盘、每格两位、规则确定且无噪声，**不可当作可塑性、局部归功或重学能力的一般结论引用**（四态下界改期限或分工即降为三态；[ContactHistory](../../../formal/Dao/Alignment/Quantitative/ContactHistory.lean) 的参数窗为跑通 `010` 而挑，如 $r\in[0.32,0.34]$；[ChangeEvidence](../../../formal/Dao/Alignment/Theory/ChangeEvidence.lean) 只比较了两种手选规则，未形式化带噪声 KL）。各旧 Lean 文件开头已加收窄或撤回横幅，未删定理。
 >
-> - 四态下界会随前提变化。第四节末已经给出，推迟期限或让两人分工，三态就够。
-> - [ContactHistory](../../../formal/Dao/Alignment/Quantitative/ContactHistory.lean) 的参数窗是为跑通 `010` 挑出来的，很窄，例如保留比例只在 0.32 到 0.34 之间。
-> - [ChangeEvidence](../../../formal/Dao/Alignment/Theory/ChangeEvidence.lean) 只比较了两种手选的规则，正文中带记录误差的 KL 式也没有形式化。
->
-> 各 Lean 文件开头已标明收窄或撤回。重建后的问题与结果见[重新发现基本概念](../../design/REDISCOVERING-CONCEPTS.zh.md#change)。
+> **重建进展（见文末第九节）。** 形式化已迁出 `Dao.Alignment.Theory` 的二值孤岛，在 Mathlib 层 [EligibilitySNR](../../../formal/Dao/Analysis/Dynamics/EligibilitySNR.lean) 把原问翻译为已知框架（匹配滤波 North 1943、三因素/节点扰动方差 Werfel–Xie–Seung 2005、二次遗忘–可塑权衡 Anderson–Duffin 1969 / Kirkpatrick 2017 / Farajtabar 2020）——**不声称新数学**。配套的 `author-built` 确定性 CPU 神经网络检验 [Exp 1](../../../empirical/synthetic/rediscovering-rigor-v1/RESULTS.md) 中，主假设 `F4a` 与 `F4b` 均已诚实判负（`DEFEATED`）。总览见[重新发现基本概念](../../design/REDISCOVERING-CONCEPTS.zh.md#change)。
 
 ## 摘要
 
@@ -269,3 +265,24 @@ $$
 到这里，局部接触怎样改变下一次修改已有一个可推翻的回答。接触路径、能留下余量的介质、共同的成败标准以及局部变化规律仍是给定的。固定程序已能产生上述全部行为。它们不能单凭成败告诉我们，谁有能力自己发明另一种改法，或谁会质疑「做对」本身的含义。
 
 下一处真正缺的证据，是撤去研究者替各处划好的接触路径后，先前混在一起的经历怎样获得可以分别改动的承载处。若一种固定分路加上等价的等待或记忆已经逐次做到，就应收回「分路在经历中形成」的解释。真实交接中还得有独立接手人、未预知的需要和实际改变选择的机会。这里没有做过那项检验。
+
+<a id="rebuild-20261221"></a>
+## 九　2026-12-21 重建：已知连续理论翻译与噪声网络负结果
+
+把第四轮的原问搬出 `010` 二值玩具后，理论与实证分别走到以下位置。
+
+### 1. 形式化翻译（已知框架，非新数学）
+
+[EligibilitySNR](../../../formal/Dao/Analysis/Dynamics/EligibilitySNR.lean)（Mathlib 层，全称量化于任意时域 $K$、状态数 $k$、延迟分布 $p$ 与维度 $d$，零 `sorry`）将「每格要留几种状态、为何必须遗忘、任务切换时的遗忘下界」翻译为三条标准结果，明确标明前人出处，不冒充新数学：
+
+- **匹配滤波与 $k$ 态上界**（North 1943；Werfel–Xie–Seung 2005）：对线性资格迹 $e_t=\sum_k h_k \xi_{t-k}$ 与广播标量回报延迟分布 $p$，在给定矩条件下 `snrLe` / `snrMatched` 给出 $\mathrm{SNR}(h;p)\le (\sum p_k^2)/D$，由 $h\propto p$ 达到（矩推导留在纸笔与数值核验）。受限于 $k$ 个正交基的局部记忆仅能捕获 $p$ 在该子空间的能量（`stateBound`、`bessel`）；单调衰减迹对精确延迟 $\tau$ 至多达到 $1/(\tau+1)$（`decayingTraceBound`）；平稳一态指数迹 $h_k=\gamma^k$ 的效率 $x^\tau(1-x)$（$x=\gamma^2$）在 $x=\tau/(\tau+1)$ 处取最大 $\tau^\tau/(\tau+1)^{\tau+1}$（`geometricTraceOptimum`、`geometricTraceAttained`）。因此**「必须遗忘（$\gamma<1$）」仅对一态指数迹成立**，而非对任意 $k$ 态局部记忆成立。
+- **二次稳定–可塑权衡**（Anderson–Duffin 1969；Kirkpatrick 等 2017；Farajtabar 等 2020）：在旧任务 $A$ 极小点（Hessian $S^\top S$），沿速度 $v$ 以速率 $\langle g,v\rangle$ 降低新任务 $B$ 损失时，若 $g=S^\top S u$，则 $A$ 的二阶遗忘曲率至少为 $\langle g,v\rangle^2/\|Su\|^2$（`forgettingCurvature`、`forgettingCurvatureAttained`）；联合零超额损失当且仅当 $\theta_B-\theta_A\in\ker S_A+\ker S_B$（`zeroJointExcessIff`、`parallelSumPareto`）。
+
+### 2. 噪声神经网络实证（`author-built`，`Exp 1` 诚实判负）
+
+在 `sklearn.datasets.load_digits`（加性噪声 $\sigma=0.20$，确定性 CPU，零 GPU，冻结规格 [FREEZE-SPEC.json](../../../empirical/synthetic/rediscovering-rigor-v1/exp1_plasticity/FREEZE-SPEC.json)，完整报告 [RESULTS.md](../../../empirical/synthetic/rediscovering-rigor-v1/RESULTS.md)）上检验两项冻结预测：
+
+- **Part 1A（纯 SGD 精确零 KL 见证 `M_RescaledReLU`，10 种子）**：缩放参数 $\alpha\in\{0.25,1.0,4.0\}$ 保持功能完全等价（`max_passive_kl = 0.0`），但内部 eNTK 迹（`3855` vs `22363/19357`）与不看新任务标签的随机微探针 `P3_active_kl`（`0.760` vs `7.054/7.508`）显著分开，使反转重学达到 85% 准确率快 `3.3×`（`62.7 → 19.0` 步）。但 40 轮后的终值准确率差仅 `0.0185 < 0.05`，按冻结门槛记为 **`SANITY_CHECK_WEAK`**。
+- **Part 1B（4 类反转持续学习，20 留出种子）：`F4a DEFEATED`、`F4b DEFEATED`**。简单 L2 权重衰减基线 `B1_L2`（终值 `0.9782`、`38.0` 步，反转类转移矩阵 `1→1/1→0/0→1/0→0 = 10/13/4216/81`，未动类 `6143/50/44/223`）追平并略胜 `M_Plastic_CBP`（`0.9771`、`38.0` 步，$p_{\mathrm{acc}}=0.834, p_{\mathrm{steps}}=1.0$）与 `M_Plastic_SnP`（`0.9757`、`40.85` 步）。不看第二阶段标签的任务无关探针 `P3` 的 AUROC 仅 `0.4455`，弱于无参数更新的输入扰动 `P1`（`0.5088`，bootstrap $p=0.7345$）、白盒 `P2`（`0.6336`）与被动 `P0`（`0.5816`；注意 Part 1B 各臂间 `P0_passive_kl` 在 `0.135–0.162`，且所有臂在反转后均达 `97%+`，并未进入持续学习坍缩区）。
+
+结论：按停机规则（`AGENTS.md#when-to-continue`），不再调参重跑。**「同一函数在不同参数化下可塑性截然不同」在纯 SGD 见证的瞬态步数上成立，但在噪声多层网络的普通持续反转中，专用可塑性机制既未胜过简单 L2，任务无关黑盒微探针也未胜过被动敏感度基线。** 这一负结果原样保留，不计入 `docs/LOOP.md`。

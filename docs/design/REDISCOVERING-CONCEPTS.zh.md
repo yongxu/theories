@@ -122,38 +122,33 @@ $$
 理论上还可以追问一个更早的问题。工人一开始能辨两只盘，连「刚才用的是哪一格」也已经知道。若先只让他收到共同的成败，什么局部相互作用能留下刚用过的痕迹，让迟来的失败只改那一处？让不记对象、只轮流改和按成败史模拟三种办法一起接受相同信息与等待代价。若它们也能逐次重现，就停在这里。若预先替工人标了该改哪一格，仍旧没有回答这一问。
 
 <a id="change"></a>
-## 同一次失败，为什么只改了这一处？
+## 同一次失败，为什么只改了这一处？（2026-12-21 收窄与重建）
 
-> **2026-12-21 收窄。** 本节概括的第二轮结果只在一个特定模型里成立：来件固定为 `010`，每格两位，规则确定且没有噪声。四态下界换个期限或改为分工就降为三态。保留下来的问题有两个。一次不改输出的经历，怎样改变后来同一次失败能改动的地方？在静态任务上表现完全相同的两个系统，重学能力可以截然不同，只有在换线之后主动试探才分得开，这又该怎样刻画？重建完成后改写本节。
+> **旧版收窄。** 原第二轮论文（[paper-zh.md](../papers/learning-to-change/paper-zh.md) 第二至六节）及其 `Dao.Alignment.Theory` 二值文件（[SwitchCapacity](../../formal/Dao/Alignment/Theory/SwitchCapacity.lean)、[ChangeEvidence](../../formal/Dao/Alignment/Theory/ChangeEvidence.lean)、[AnonymousFeedback](../../formal/Dao/Alignment/Theory/AnonymousFeedback.lean)、[ContactHistory](../../formal/Dao/Alignment/Quantitative/ContactHistory.lean) 等）固定来件 `010`、两位状态、无噪声，各文件已标明收窄或撤回（不删定理）。保留下来的是原问与 Sayegh 等数据的负结果。
 
-[第二轮论文](../papers/learning-to-change/paper-zh.md)沿着工人那一问往下走。两人都听到同一声成败。没有人在回信中注明该改哪格。第一件成功，四格的答案都没变。第二件失败，只有乙改。第三件也失败，只有甲改。把第一件换成空等，后两件谁也没改。**一次经历能改变的，还有以后哪一次失败能使哪一处改变。**
+**形式化翻译（已知框架，非新数学）。** [EligibilitySNR](../../formal/Dao/Analysis/Dynamics/EligibilitySNR.lean)（Mathlib 层，全称量化于 $K,k,p,d$，零 `sorry`）将「每格要留几种状态、为何必须遗忘、任务切换的遗忘下界」翻译为已知理论（匹配滤波 North 1943；三因素/节点扰动方差 Werfel–Xie–Seung 2005；二次遗忘–可塑权衡 Anderson–Duffin 1969 / Kirkpatrick 2017 / Farajtabar 2020）：对线性资格迹 $h$ 与延迟分布 $p$，`snrLe`/`snrMatched` 给出 $\mathrm{SNR}\le(\sum p^2)/D$；$k$ 态局部记忆受子空间投影能量所限（`stateBound`、`bessel`）；**遗忘（$\gamma<1$）仅对一态指数迹是必需的**（`decayingTraceBound`、`geometricTraceOptimum` 在 $\gamma^2=\tau/(\tau+1)$ 达 $\tau^\tau/(\tau+1)^{\tau+1}$）；旧任务极小点处的二阶遗忘下界由 `forgettingCurvature` 与 `zeroJointExcessIff` 刻画。
 
-[从同一次接触算起](../../formal/Dao/Alignment/Quantitative/ContactHistory.lean)，用过的地方留下少许余量，空着会消退，改过又耗掉大半。哪怕各处各轮消退得不完全相同，一段来件也足以配好两种工作。换线以后还可以重学。但有另一串活，两种工作都无穷次到来，竟能次次做错。只要成功用过就作个记号的简单办法反而能保证在旧线上学会。它一旦写成 1 就不能撤回，立刻换线便永远学不回来。
-
-### 从能办到的事倒推，最少要留下什么？
-
-开始时四格都一样，按同一条固定规律更新，只受自己有没有接触与公共成败影响，只准用过且失败的格改输出。要求在来件 `010` 之后两种工作都能做对，接线随即对调，仍有至少一条重学的路。[这就迫使](../../formal/Dao/Alignment/Theory/SwitchCapacity.lean)当前输出 0 和当前输出 1 的状态中，各有两种在下次接触且失败时一改一留。每格能容纳的状态数，连输出在内恰好最少四种。[让甲乙分工或多给两件来活](../../empirical/synthetic/signal-formation/README.zh.md#contact)，三种就够。这里数的是规则里需要几种可能，没说每一格都会走遍。
-
-### 如果理解错了，眼前的一切是否仍可能完全一样？
-
-[把两种办法一直放在旧线上](../papers/learning-to-change/paper-zh.md#evidence)，从 `010` 起，所有工具、成绩与两张输出表可以逐次相同，等多久也看不出区别。立刻换线，接连两件 0 就能分开。若换线前多做成一次 0，换线后任意两件的成绩都分不开。若能安排来件、只听准确的成败，统一连做三件 0 可区分这两个办法，不必知道中间多做了什么。给旁观者加上固定的独立记录误差，前后两件中可取得的最大 KL 也随这一次成功从正数降到了零。
-
-另外两种机会容易混淆。[能从带误差的余量认出最近碰过哪里](../../formal/Dao/Analysis/Dynamics/RecentInput.lean)，也未必知道[排在一起的几次失败各自该算给谁](../../formal/Dao/Alignment/Theory/AnonymousFeedback.lean)。[已发表的 19 个个体记录](../../empirical/ecological/feedback-timing/README.zh.md)只让我们辨到时间。个别记录就能扭转两种时序模型的排名，究竟只有接触过的地方改变，还是整体都变了，仍分不清。
-
-原先问「改变自身生成方式」时，也许把两件事说成了一件。一套固定规律已足以让同一声失败后来能改动的地方发生变化。它解释不了这些地方为何本来就能分开写，更不能证明当事者自己发明了改法。与[从相反起点还能否重学](WHEN-I-CHANGE.zh.md#blind)合看，还要分清能重做与能核查旧依据。若下一步追问分路怎样形成，应从两种经历还混在一起时开始，让预先接好线路、只靠等待或记忆的办法有同样的机会。若它能逐次重现，不凭成绩认定分路长了出来。[独立接手人的前瞻检验](#next)仍未做。
+**噪声神经网络实证（`author-built`，`Exp 1` 诚实判负）。** 见 [rediscovering-rigor-v1/RESULTS.md](../../empirical/synthetic/rediscovering-rigor-v1/RESULTS.md)（确定性 CPU，零 GPU）：
+- **Part 1A（纯 SGD 精确零 KL 见证 `M_RescaledReLU`，10 种子）**：缩放 $\alpha\in\{0.25,1.0,4.0\}$ 时 `max_passive_kl = 0.0`，eNTK（`3855` vs `22363/19357`）与任务无关微探针 `P3`（`0.760` vs `7.054/7.508`）分开，`steps_to_85` 快 `3.3×`（`62.7→19.0`）；但 40 轮终值准确率差 `0.0185 < 0.05`，按冻结规则判 `SANITY_CHECK_WEAK`。
+- **Part 1B（`load_digits` 噪声 4 类反转，20 留出种子）：`F4a DEFEATED`、`F4b DEFEATED`**。普通 L2 基线 `B1_L2`（`0.9782`、`38.0` 步）打平或胜过 `M_Plastic_CBP`（`0.9771`、`38.0` 步，$p_{\mathrm{acc}}=0.834$）与 `M_Plastic_SnP`（`0.9757`、`40.85` 步）；不看第二阶段标签的 `P3` AUROC `0.4455` 弱于无参数更新的 `P1`（`0.5088`，$p=0.7345$；该组 `P0_passive_kl` 在 `0.135–0.162`，且所有臂均达 `97%+`，未出现持续坍缩区）。依停机规则结案，不调参重跑。
 
 <a id="roles"></a>
-## 两处都听见了，为什么能分开改？
+## 两处都听见了，为什么能分开改？（2026-12-21 撤回与重建）
 
-> **2026-12-21 撤回。** 本节的主要结论依赖没有余量的构造：每处恰好四态，每件工作都可改接线，未响应者固定记 0，每个脉冲恰好只到一处。多一个状态或加一点噪声，结论就不成立，所以撤回「由共同脉冲解释分工形成」的读法。保留下来的问题有三个。对称的单元在共同反馈下怎样分化？分化以后，它们能否各自单独改写？为什么只看普通成绩，分不出预先分好的格和后来形成的分工？重建完成后改写本节。
+> **旧版撤回。** 原第三轮论文（[paper-zh.md](../papers/how-roles-form/paper-zh.md) 第二至六节）及其 `Dao.Alignment.Theory` 零余量二值构造（[PairErasure](../../formal/Dao/Alignment/Theory/PairErasure.lean)、[PhasedCopy](../../formal/Dao/Alignment/Theory/PhasedCopy.lean)、[FormedSwitch](../../formal/Dao/Alignment/Theory/FormedSwitch.lean)、[SharedPulse](../../formal/Dao/Alignment/Theory/SharedPulse.lean)、[LocalOverwrite](../../formal/Dao/Alignment/Theory/LocalOverwrite.lean)、[LastReading](../../formal/Dao/Alignment/Theory/LastReading.lean) 等）均已标明撤回或收窄，撤回「由共同脉冲解释分工形成」的读法（仅保留 $k$ 角色冲突图着色的组合形状）。
 
-[第三轮论文](../papers/how-roles-form/paper-zh.md)撤去了「这次工作归哪一格」的提示。每一处只知道自己的局部经历，不知道会和谁搭档。若零次、一次、两次接触中的任意两种都可能相遇，各对内部明明都有差别，三对合在一起却无法统一分工。一旦让零次和一次分开，再让一次和两次分开，零次和两次就只好在同一边。
+**形式化翻译（已知框架，非新数学）。** [SymmetrySplitting](../../formal/Dao/Learning/Neural/SymmetrySplitting.lean)（Mathlib 层，任意实向量空间 $V$、$m\ge 2$，零 `sorry`）将问题翻译为已知的置换对称鞍点理论（Saad–Solla 1995；Fukumizu–Amari 2000；Saxe 等 2014；Werfel–Xie–Seung 2005）：全同对称点上的二阶变分精确分解为齐同项与零和横向项（`blockIdentity`、`transversePosIff`、`transverseBreakIff`）；平均集成平方损失沿零和方向精确抵消高斯–牛顿项，横向曲率纯为 $M=\frac{1}{m}\mathbb{E}[r\nabla^2\phi]$（`gaussNewtonCancels`、`noBreakWithoutCurvature`）；共同噪声与置换等变更新严格保持对角线不变（`equivariantKeepsDiagonal`、`commonNoiseKeepsDiagonal`），唯有私有噪声可在 $\gamma<\gamma_c$（$\gamma_c=-\lambda_{\min}(M(\gamma_c))$）时打破精确对称起点。
 
-**一个差别能否支撑共同的改变，还取决于同一段经历可能遇到哪些别的经历。** 把确实能相遇的两段经历连边。给定完整有限表，恰在没有奇数步闭路时，才有统一分法。[两条独立证明](../../formal/Dao/Alignment/Theory/SharedPulse.lean)从不同处走到这里。
+**广播标量节点扰动实证（`author-built`，`Exp 2`）。** 见 [RESULTS.md](../../empirical/synthetic/rediscovering-rigor-v1/RESULTS.md)（10 留出种子 × 4 条件）：
+- **`F5crit`：`SUPPORTED`（绝对阈值与 $1/m$ 标度成立，$\rho$ 轴单调性未分辨）**。无反传的 `private_np` 在全部 4 条件下命中训练前算出的 $\gamma_c$（误差 `2.03%–20.57%`，`m=2→3` 排序零违例），`common_np` 离散度严格为 `0.0`。但 **$\rho$ 轴单调性未分辨**：$\rho=0\to 0.5$ 时理论 $\gamma_c$ 仅升 `+3.3%`（低于 `25%` 预登记间距），实测 $\hat\gamma$ 反而降 `-16.2% / -14.1%`。
+- **`DE-16` 与 `F5b` 边界**：确定性 `51:49` 微偏 `tinybias_gd` 命中同一 $\gamma_c$（误差 `6.7%–21.8%`），说明相变由横向失稳决定。局部偏移重学收益 **`F5b DEFEATED`**（未动类保持率 `private_np` `0.8283` vs `common_np` `0.8316`，$p=0.952$）：权重分化并不自动等价于抗干扰模块化重学。
 
-- [允许任意混合记法](../papers/how-roles-form/paper-zh.md#erase)。乙的两处各有四种可变状态。若每份成绩和实收盘记录后都要能联合读回两道答案，那么即使不问准备位，也必须把它们保留下来，因为下一次失败会显出区别。十六个内部状态都到得了。一次成功只抹掉一位，迫使两处中恰有一处的局部变化保留全部区别。这里允许逐件重选接线。
-- [直接做原来的工作](../papers/how-roles-form/paper-zh.md#first)。各处比较当前与首次线索，按类别决定何时响应。只问 `010` 配好后换线还有没有办法重学。若有一对在同一边，甲乙都遇上这一对，就能证明换线后怎样都配不齐。反过来，有统一分法就能从首件开始接住原来的工作。
+<a id="beyond"></a>
+## 回到归一化×残差与注意力（第六轮边界检验，2026-12-21）
 
-若每次共同供给只到一处，未接到的那次本地看不见，且所有分配都容许，能保证分工恰在总量只可能是奇数。两次工作成绩可以一直相同，先交换甲每次脉冲的领取方，学完后只翻同一位置的输出位，[做错的工作却会互换](../papers/how-roles-form/paper-zh.md#pulse)。
+延续总问中的「抽象不必删减世界」与「被留存却不再被注意」两条线索，在 [AttentionAndICL](../../formal/Dao/Learning/Neural/AttentionAndICL.lean)（§6）与 [rediscovering-rigor-v1](../../empirical/synthetic/rediscovering-rigor-v1/RESULTS.md) 完成了两组 `author-built` 边界检验（均不改写 `docs/LOOP.md`）：
 
-这解释了一个不含题号的差别怎样进入分工。仍给了两个可单独受作用的实体、第一次作答前的准备机会和共同规律。只看普通工作，预先分好格的旧办法至今可以逐件重现。若要追问规律怎样学来，下一步应拿走设计者的完整配对表。新搭档来临以前，当事者能用的旧经历究竟排除了哪些分法？与[注意和自我的形成](MIND-GENESIS.zh.md#contact)一样，不能把研究者事后能查到的情形，当成当时已经接到的信号。
+- **归一化 × 残差（`Exp 3A`，8 维正交干扰子空间，$L\in\{4,8,12\}$，10 种子）**：接续并清理 `pt2-revisit` 的流形外探针问题。在 $L=12$、第一阶段主任务准确率打平（`0.9692` vs `0.9701`）时，冻结主干后的流形内因果遮蔽准确率上 `PreNorm_Residual` 胜过无归一化 `Unconstrained_ResNet`（`0.8430` vs `0.7994`，`+4.36 pp`，`10/10` 种子全胜，Wilcoxon $p=0.000977$，主任务附带翻转仅 `0.0069` vs `0.0052`，**`F3A2 SUPPORTED`**），亦胜过 `PostNorm_Residual`（`0.7519`，`+9.11 pp`，`F3A1 PRENORM_BETTER`）；无残差 `Plain_NormMLP` 将 8 维干扰彻底抹平（`R²_mlp = -0.0043`，遮蔽 `0.4989`，`plain_erasure CONFIRMED`）；全部架构 `DE-22` `readable_not_controllable = False`。
+- **注意力饱和与「静默遗忘」（`AttentionAndICL` §6 + `Exp 3B`）**：在已有 softmax 饱和理论（非新数学）上，[AttentionAndICL](../../formal/Dao/Learning/Neural/AttentionAndICL.lean) 的 `singleWinnerAttentionGradBound`、`singleWinnerWakeupStepBound` 与 `singleWinnerDiscreteGDWakeupWall` 在**单胜者主导**前提下给出离散梯度下降唤醒步数下界 $e^{\beta\Delta_T}\ge e^{\beta\Delta_0}-T\eta\beta^2 C_n$。但端到端 2 层因果 Transformer 实证（`Exp 3B`，两阶段，Phase B 含 0% 稀有规则，10 种子）对「纯路由静默遗忘」**诚实判负（`silent_forgetting DEFEATED`）**：第 1800 步时稀有规则准确率由 `0.9990` 跌至 `0.0008`（`DE-17: 4/5111/0/5`），因果移植 Phase A 注意力权重仅拉回至 `0.0035`（`+0.0027`，$p=0.0328$；中段第 600 步峰值仅 `+0.1184`，`B2_temp` 拉回 `6.98%`），说明端到端训练中下游 `W_V`/MLP 覆盖已将旧回路一并抹除，而非单纯「信息完好却未被注意」。
+
+> **总检视（不扩壳停机线）。** 上述重建表明：把原问放回连续、有噪声的真实数学与训练网络后，既有立得住的边界（`Exp 3A` 的 Pre-Norm×残差保留与 `Exp 2` 的横向失稳阈值 $\gamma_c$），也有必须当场收回的过强设想（`Exp 1` 持续反转不胜 L2、`Exp 2` 分化不自动抗干扰、`Exp 3B` 端到端遗忘并非纯路由饥饿）。下一步若继续，仅在 Ren 明确决断并审清与对齐主线的优先级后进行。

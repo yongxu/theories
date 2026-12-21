@@ -4,17 +4,9 @@
 
 2026-12-21 · [Ren 与 AI 协作者](../../COMMONS.md) · [重新发现基本概念](../../design/REDISCOVERING-CONCEPTS.zh.md#roles) · [上篇](../learning-to-change/paper-zh.md#return)
 
-> **2026-12-21 撤回说明。** 本篇的主要结论建立在三处没有余量的构造上。
+> **2026-12-21 撤回与重建说明。** 原稿第二至六节建立在三处无余量构造上：每处恰有四态并靠逐件改线撑满十六态双射（[PairErasure](../../../formal/Dao/Alignment/Theory/PairErasure.lean)、[PhasedCopy](../../../formal/Dao/Alignment/Theory/PhasedCopy.lean)）、未响应者固定输出 0 的投票门已将二着色写进定义（[FormedSwitch](../../../formal/Dao/Alignment/Theory/FormedSwitch.lean)）、严格独占且总数为奇数的无噪声脉冲（[SharedPulse](../../../formal/Dao/Alignment/Theory/SharedPulse.lean)）。多一个状态或加一点噪声即失效，因此**撤回「由共同脉冲解释分工如何形成」的读法**（各旧 Lean 文件开头已加撤回或收窄横幅，保留的仅有 $k$ 角色冲突图着色的组合形状）。
 >
-> - 乙的两处恰好各有四态。靠每件工作都可以改接线，十六种联合状态在第六、七轮全部可达，由此才逼出「恰有一处单射」。
-> - 投票规则让未响应的载体固定贡献 0。二着色的必要性已经写进了这条规则。
-> - 每个脉冲恰好只到一处，而且总数必须是奇数。
->
-> 给任一载体多一个状态、去掉逐件改线、加一点噪声或掉一次脉冲，这些「当且仅当」都不再成立。各定理在自己的模型里仍然成立，但我们**撤回「由共同脉冲解释分工如何形成」这一读法**。
->
-> 对称的起点怎样分化，有一个默认解释：初始的微小不对称加上各自独立的噪声，使对称鞍点失稳。本篇既没有处理它，也没有胜过它。
->
-> 值得保留的是一个形状：几种局部记法能否无损共存，取决于冲突图能否用现有的划分方式着色。分成 k 类就是图的 k 着色。各 Lean 文件开头已标明收窄或撤回。重建见[重新发现基本概念](../../design/REDISCOVERING-CONCEPTS.zh.md#roles)。
+> **重建进展（见文末第八节）。** 形式化已迁至 Mathlib 层 [SymmetrySplitting](../../../formal/Dao/Learning/Neural/SymmetrySplitting.lean)，把「共同反馈下对称单元何时分化」翻译为委员会机器对称鞍点失稳的已知框架（Saad–Solla 1995；Fukumizu–Amari 2000；Saxe 等 2014；Werfel–Xie–Seung 2005）——**不声称新数学**。配套的广播标量节点扰动实证 [Exp 2](../../../empirical/synthetic/rediscovering-rigor-v1/RESULTS.md)（`author-built`，确定性 CPU）中，权重衰减相变阈值 `F5crit` 与共同噪声不变性获得支持（**但 $\rho$ 轴单调性未分辨**），`DE-16` 微偏基线命中同一 $\gamma_c$，而「分化带来局部重学抗干扰收益」的 `F5b` 诚实判负（`DEFEATED`）。总览见[重新发现基本概念](../../design/REDISCOVERING-CONCEPTS.zh.md#roles)。
 
 有两个开关。有人用第一个记甲的答案，用第二个记乙的答案。也有人用第一个记甲的答案，用第二个记甲乙是否不同。两种记法都能答对两道题。让大家把甲的答案反过来，两种办法也都做得到。
 
@@ -185,3 +177,26 @@
 ```
 
 本篇的结论是对明确模型的推导。没有新增现实样本。上篇的[记录误差与 KL 计算](../learning-to-change/paper-zh.md#evidence)仍是纸笔推导，这里形式化的是它用到的无噪声记录和试探条件。
+
+<a id="rebuild-20261221"></a>
+## 八　2026-12-21 重建：共同标量反馈下的对称破缺（已知理论翻译与实证边界）
+
+撤回脉冲奇偶玩具后，原问重写为：**$m\ge 2$ 个完全相同的连续单元在共同标量反馈与噪声下，何时保持复制、何时自发分化？分化以后是否自动带来局部抗干扰重学？**
+
+### 1. 形式化翻译（已知框架，非新数学）
+
+[SymmetrySplitting](../../../formal/Dao/Learning/Neural/SymmetrySplitting.lean)（Mathlib 层，任意实向量空间 $V$、任意 $m\ge 2$，零 `sorry`）将问题翻译为已知的置换对称鞍点理论（Saad–Solla 1995；Fukumizu–Amari 2000；Saxe 等 2014；Werfel–Xie–Seung 2005），不冒充新数学：
+
+- **块二次型分解与分化判据**（`blockIdentity`、`transverseForm`、`collectiveForm`、`transversePosIff`、`transverseBreakIff`）：在全同对称点，置换对称损失的二阶变分精确分裂为齐同方向 $m(A+(m-1)B)$ 与零和分化方向 $\sum_i (A-B)(v_i,v_i)$，两者无交叉项。分化失稳方向存在当且仅当横向二次型 $A-B$ 取负值。
+- **高斯–牛顿项精确抵消**（`ensembleSecondVariation`、`gaussNewtonCancels`）：对平均集成 $f=\frac{1}{m}\sum_{i=1}^m\phi(w_i,x)$ 的平方损失，沿零和方向 $\sum_i v_i=0$ 时一阶导数项精确抵消，横向曲率纯由残差乘以二阶导数 $M=\frac{1}{m}\mathbb{E}[r\nabla^2\phi]$ 决定；线性单元或零残差时 $M=0$，对任何 $\gamma\ge 0$ 均无分化（`noBreakWithoutCurvature`、`breakingDownSet`）。
+- **共同噪声锁定与独立噪声破缺**（`equivariantKeepsDiagonal`、`commonNoiseKeepsDiagonal`）：任何置换等变更新——包括共享统计量加**共同**探索噪声——严格保持全同对角线不变；只有**各单元私有**的探索噪声才能在 $\gamma<\gamma_c$（$\gamma_c=-\lambda_{\min}(M(\gamma_c))$ 为单单元最优解处的隐式不动点）时打破精确对称起点。
+
+### 2. 广播标量节点扰动实证（`author-built`，`Exp 2`）
+
+在白化 `load_digits` PCA-10 上训练 $m\in\{2,3\}$ 个全同 $\tanh$ 单元，仅给共同标量回报与对偶节点扰动（无逐单元反传，确定性 CPU，冻结规格 [FREEZE-SPEC.json](../../../empirical/synthetic/rediscovering-rigor-v1/exp2_symmetry_breaking/FREEZE-SPEC.json)，完整数据 [RESULTS.md](../../../empirical/synthetic/rediscovering-rigor-v1/RESULTS.md)），扫描权重衰减 $\gamma$ 对照训练前算出的理论 $\gamma_c$：
+
+- **`F5crit`：`SUPPORTED`（绝对阈值与 $1/m$ 标度成立，但 $\rho$ 轴单调性未分辨）**：四个条件中 `private_np` 的实测分化起点 $\hat\gamma$ 全部落在 $\gamma_c$ 的 `25%` 内且 $m=2\to 3$ 的 $1/m$ 排序零违例（`m=2,ρ=0`: `0.2438` vs `0.2488` [2.03%]；`m=2,ρ=0.5`: `0.2042` vs `0.2571` [20.57%]；`m=3,ρ=0`: `0.1752` vs `0.1659` [5.64%]；`m=3,ρ=0.5`: `0.1506` vs `0.1714` [12.16%]）。但必须明确写清：**$\rho$ 轴单调性并未被分辨**——$\rho$ 从 `0` 增至 `0.5` 时理论 $\gamma_c$ 仅上升 `+3.3%`（低于预登记 `25%` 排序间距），而实测 $\hat\gamma$ 反而下降 `-16.2% / -14.1%`。
+- **共同噪声与 `DE-16` 诚实对照**：`common_np` 在全部条件下参数离散度严格为 `0.0`（`common_sanity = OK`）。确定性 `51:49` 微偏初始值加全批量梯度下降（`tinybias_gd`）命中同一个 $\gamma_c$ 边界（误差 `6.7%–21.8%`），说明相变边界由横向 Hessian 失稳 $\gamma<\gamma_c$ 决定，与不对称来源无关；私有噪声的特定作用仅在于使**精确对称**起点得以逃离鞍点。
+- **`F5b`（局部偏移重学收益）：`DEFEATED`**。在 $\gamma=0.5\gamma_c$（`m=2,ρ=0`）对 Regime A 施偏移后，未动 Regime B 保持率在 `private_np`（`0.9176→0.8283`，转移矩阵 `2100/396/153/71`）与 `common_np`（`0.9187→0.8316`，`2105/394/157/64`）间无差异（Wilcoxon $p=0.952$）。**共同标量损失下的权重分化，并不自动等价于互不干扰的模块化重学。**
+
+本重建属有界的基础探路（`author-built`），不改写 `docs/LOOP.md`。
