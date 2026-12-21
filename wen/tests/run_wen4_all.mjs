@@ -179,6 +179,13 @@ const steps = [
       "wen/tests/test_replay_claim.mjs"],
   },
   {
+    name: "writing-handoff",
+    cmd: nodeBin,
+    args: ["--no-maglev", "--test", "wen/tests/test_writing_phrase.mjs", "wen/tests/test_writing_changes.mjs",
+      "wen/tests/test_writing_question.mjs", "wen/tests/test_writing_conditions.mjs", "wen/tests/test_writing_story.mjs", "wen/tests/test_writing_focus.mjs",
+      "wen/tests/test_writing_roundtrip.mjs"],
+  },
+  {
     name: "revision-handoff",
     cmd: nodeBin,
     args: ["--no-maglev", "--test", "wen/tests/test_revision_claims.mjs",
