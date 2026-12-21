@@ -169,6 +169,13 @@ const steps = [
     args: ["--no-maglev", "--test", "wen/tests/test_reading.mjs", "wen/tests/test_reading_edits.mjs", "wen/tests/test_response.mjs"],
   },
   {
+    name: "claim-handoff",
+    cmd: nodeBin,
+    args: ["--no-maglev", "--test", "wen/tests/test_claim_parse.mjs", "wen/tests/test_claim_logic.mjs",
+      "wen/tests/test_claim_record.mjs", "wen/tests/test_claim_words.mjs", "wen/tests/test_claim_draft.mjs",
+      "wen/tests/test_replay_claim.mjs"],
+  },
+  {
     name: "reading-bridge-contract",
     cmd: py,
     args: ["-B", "-O", "-m", "unittest", "discover", "-s", "wen/tests", "-p", "test_reading_bridge.py"],
@@ -242,6 +249,13 @@ const steps = [
       "daoli-verdict-wasm",
     ],
     extraEnv: { RUSTFLAGS: "-D warnings", CARGO_BUILD_JOBS: "2" },
+  },
+  {
+    // Run after cargo has built this worktree's native wen_m0.
+    name: "claim-kernels",
+    cmd: nodeBin,
+    args: ["--no-maglev", "--test", "--test-concurrency=1",
+      "wen/tests/test_claim_lean.mjs", "wen/tests/test_claim_wenz.mjs"],
   },
   {
     // Who consumes each Wen artefact (KERNEL-0-PLAN step 0.3): fails if an artefact some consumer
