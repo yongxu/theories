@@ -8,8 +8,8 @@
 
 ## Summary
 
-- Total `.lean` files under `formal/Dao/`: `214`
-- Axiom tiers: `144` strict `#[]`, `0` legacy `.injEq` exempt, `61` Mathlib 3-ax, `1` quarantined strict `#[]`
+- Total `.lean` files under `formal/Dao/`: `221`
+- Axiom tiers: `144` strict `#[]`, `0` legacy `.injEq` exempt, `68` Mathlib 3-ax, `1` quarantined strict `#[]`
 - External pins: `10` `pilot-v2 frozen`, `19` `bridge-pinned`
 - Declaration-level contracts (`[[declaration_contracts]]`): `37`
 
@@ -126,16 +126,23 @@
 | [`Dao.Analysis.Dynamics.ReciprocalResponse`](Dao/Analysis/Dynamics/ReciprocalResponse.lean) | R1 Analysis | Dynamics | Mathlib 3-ax | — | spine | — |
 | [`Dao.Analysis.Dynamics.WalkFeedback`](Dao/Analysis/Dynamics/WalkFeedback.lean) | R1 Analysis | Dynamics | Mathlib 3-ax | — | spine | — |
 | [`Dao.Analysis.Geometry.BaseNorm`](Dao/Analysis/Geometry/BaseNorm.lean) | R1 Analysis | Geometry | Mathlib 3-ax | — | spine | — |
+| [`Dao.Analysis.Geometry.CarrierReadout`](Dao/Analysis/Geometry/CarrierReadout.lean) | R1 Analysis | Geometry | Mathlib 3-ax | — | spine | — |
+| [`Dao.Analysis.Geometry.ContactControl`](Dao/Analysis/Geometry/ContactControl.lean) | R1 Analysis | Geometry | Mathlib 3-ax | — | spine | — |
 | [`Dao.Analysis.Geometry.ContactEcho`](Dao/Analysis/Geometry/ContactEcho.lean) | R1 Analysis | Geometry | Mathlib 3-ax | — | spine | — |
 | [`Dao.Analysis.Geometry.EuclideanProjection`](Dao/Analysis/Geometry/EuclideanProjection.lean) | R1 Analysis | Geometry | Mathlib 3-ax | — | spine | — |
+| [`Dao.Analysis.Geometry.PathDuality`](Dao/Analysis/Geometry/PathDuality.lean) | R1 Analysis | Geometry | Mathlib 3-ax | — | spine | — |
 | [`Dao.Analysis.Geometry.QuantumEntropyBalance`](Dao/Analysis/Geometry/QuantumEntropyBalance.lean) | R1 Analysis | Geometry | Mathlib 3-ax | — | spine | — |
 | [`Dao.Analysis.Geometry.QuantumExactSlice`](Dao/Analysis/Geometry/QuantumExactSlice.lean) | R1 Analysis | Geometry | Mathlib 3-ax | — | spine | — |
 | [`Dao.Analysis.Geometry.QuantumRelativeEntropy`](Dao/Analysis/Geometry/QuantumRelativeEntropy.lean) | R1 Analysis | Geometry | Mathlib 3-ax | — | spine | — |
+| [`Dao.Analysis.Geometry.RecordedOutcome`](Dao/Analysis/Geometry/RecordedOutcome.lean) | R1 Analysis | Geometry | Mathlib 3-ax | — | spine | — |
+| [`Dao.Analysis.Geometry.ReturnDimension`](Dao/Analysis/Geometry/ReturnDimension.lean) | R1 Analysis | Geometry | Mathlib 3-ax | — | spine | — |
 | [`Dao.Analysis.Geometry.SignalDimension`](Dao/Analysis/Geometry/SignalDimension.lean) | R1 Analysis | Geometry | Mathlib 3-ax | — | spine | — |
 | [`Dao.Analysis.Geometry.WillemsDissipative`](Dao/Analysis/Geometry/WillemsDissipative.lean) | R1 Analysis | Geometry | Mathlib 3-ax | — | spine | — |
 | [`Dao.Analysis.Probability.Coding`](Dao/Analysis/Probability/Coding.lean) | R1 Analysis | Probability | Mathlib 3-ax | — | spine | — |
+| [`Dao.Analysis.Probability.CorrelatedPreparation`](Dao/Analysis/Probability/CorrelatedPreparation.lean) | R1 Analysis | Probability | Mathlib 3-ax | — | spine | — |
 | [`Dao.Analysis.Probability.CountEvidence`](Dao/Analysis/Probability/CountEvidence.lean) | R1 Analysis | Probability | Mathlib 3-ax | — | spine | — |
 | [`Dao.Analysis.Probability.Divergences`](Dao/Analysis/Probability/Divergences.lean) | R1 Analysis | Probability | Mathlib 3-ax | — | spine | — |
+| [`Dao.Analysis.Probability.PreparationOverlap`](Dao/Analysis/Probability/PreparationOverlap.lean) | R1 Analysis | Probability | Mathlib 3-ax | — | spine | — |
 | [`Dao.Analysis.Probability.RateDistortion`](Dao/Analysis/Probability/RateDistortion.lean) | R1 Analysis | Probability | Mathlib 3-ax | — | spine | — |
 | [`Dao.Analysis.Probability.RationalInterval`](Dao/Analysis/Probability/RationalInterval.lean) | R1 Analysis | Probability | Mathlib 3-ax | — | spine | — |
 | [`Dao.Analysis.Probability.RationalStochastic`](Dao/Analysis/Probability/RationalStochastic.lean) | R1 Analysis | Probability | Mathlib 3-ax | — | spine | — |

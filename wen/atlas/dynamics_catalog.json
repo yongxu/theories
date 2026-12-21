@@ -1,6 +1,6 @@
 {
   "schema_version": "wen-atlas-dynamics-v1",
-  "total_leaf_modules": 201,
+  "total_leaf_modules": 208,
   "modules": [
     "Dao.Alignment.Bridges.Mechanistic",
     "Dao.Alignment.Evidence.RealHarmSplitBridge",
@@ -102,16 +102,23 @@
     "Dao.Analysis.Dynamics.ReciprocalResponse",
     "Dao.Analysis.Dynamics.WalkFeedback",
     "Dao.Analysis.Geometry.BaseNorm",
+    "Dao.Analysis.Geometry.CarrierReadout",
+    "Dao.Analysis.Geometry.ContactControl",
     "Dao.Analysis.Geometry.ContactEcho",
     "Dao.Analysis.Geometry.EuclideanProjection",
+    "Dao.Analysis.Geometry.PathDuality",
     "Dao.Analysis.Geometry.QuantumEntropyBalance",
     "Dao.Analysis.Geometry.QuantumExactSlice",
     "Dao.Analysis.Geometry.QuantumRelativeEntropy",
+    "Dao.Analysis.Geometry.RecordedOutcome",
+    "Dao.Analysis.Geometry.ReturnDimension",
     "Dao.Analysis.Geometry.SignalDimension",
     "Dao.Analysis.Geometry.WillemsDissipative",
     "Dao.Analysis.Probability.Coding",
+    "Dao.Analysis.Probability.CorrelatedPreparation",
     "Dao.Analysis.Probability.CountEvidence",
     "Dao.Analysis.Probability.Divergences",
+    "Dao.Analysis.Probability.PreparationOverlap",
     "Dao.Analysis.Probability.RateDistortion",
     "Dao.Analysis.Probability.RationalInterval",
     "Dao.Analysis.Probability.RationalStochastic",
@@ -1550,10 +1557,12 @@
       "rank": "Analysis",
       "family": "05_quant_learning_dynamics",
       "title": "有限概率、推送与编码",
-      "summary": "Finite probability distributions (FinDist), Markov kernels, and functorial pushMap laws. Joint laws, Shannon entropy, mutual information, Fano and one-shot side-information converses.",
+      "summary": "Finite probability distributions (FinDist), Markov kernels, and functorial pushMap laws. Joint laws, Shannon entropy, mutual information, Fano and one-shot side-information converses. A shared readout of correlated preparations gives a sharp independence cost for a two-copy exclusion table.",
       "modules": [
         "Dao.Analysis.Probability.Coding",
-        "Dao.Analysis.Probability.Divergences"
+        "Dao.Analysis.Probability.CorrelatedPreparation",
+        "Dao.Analysis.Probability.Divergences",
+        "Dao.Analysis.Probability.PreparationOverlap"
       ],
       "lean_anchors": [
         "Dao.Analysis.Probability.Divergences.FinDist",
@@ -1562,7 +1571,11 @@
         "Dao.Analysis.Probability.Coding.klDivJointChain",
         "Dao.Analysis.Probability.Coding.mutualInfo",
         "Dao.Analysis.Probability.Coding.fanoInequality",
-        "Dao.Analysis.Probability.Coding.slepianWolfConverseFano"
+        "Dao.Analysis.Probability.Coding.slepianWolfConverseFano",
+        "Dao.Analysis.Probability.PreparationOverlap.nCopyBound",
+        "Dao.Analysis.Probability.PreparationOverlap.independentExclusion",
+        "Dao.Analysis.Probability.CorrelatedPreparation.sharp",
+        "Dao.Analysis.Probability.CorrelatedPreparation.binarySharp"
       ],
       "pillar": "P1",
       "wall": "none",
@@ -1629,13 +1642,14 @@
       "rank": "Analysis",
       "family": "05_quant_learning_dynamics",
       "title": "探针调度、收发与信号读出",
-      "summary": "Fixed observation schedules over channels with history memory; optimality and transfer criteria. Probe access also depends on deadlines, joint phase response and which sending or receiving events are accessible. Reciprocal responses can settle or alternate depending on update order and initial values. For two decaying records, the exact noise limit for recovering the last input depends on both retention and read delay.",
+      "summary": "Fixed observation schedules over channels with history memory; optimality and transfer criteria. Probe access also depends on deadlines, joint phase response and which sending or receiving events are accessible. Reciprocal responses can settle or alternate depending on update order and initial values. For two decaying records, the exact noise limit for recovering the last input depends on both retention and read delay. A return test selects three directions under steering, stability and a strict contrast bound.",
       "modules": [
         "Dao.Analysis.Decision.ProbeControl",
         "Dao.Analysis.Dynamics.FourierReadout",
         "Dao.Analysis.Dynamics.PhaseResponse",
         "Dao.Analysis.Dynamics.RecentInput",
         "Dao.Analysis.Dynamics.ReciprocalResponse",
+        "Dao.Analysis.Geometry.ReturnDimension",
         "Dao.Analysis.Geometry.SignalDimension"
       ],
       "lean_anchors": [
@@ -1653,7 +1667,9 @@
         "Dao.Analysis.Dynamics.ReciprocalResponse.unstableIff",
         "Dao.Analysis.Dynamics.RecentInput.decodableIff",
         "Dao.Analysis.Dynamics.RecentInput.recentIff",
-        "Dao.Analysis.Dynamics.RecentInput.sharedReading"
+        "Dao.Analysis.Dynamics.RecentInput.sharedReading",
+        "Dao.Analysis.Geometry.ReturnDimension.Test.dimension",
+        "Dao.Analysis.Geometry.ReturnDimension.Test.signalCapacity"
       ],
       "pillar": "P1",
       "wall": "none",
@@ -1873,12 +1889,16 @@
       "rank": "Analysis",
       "family": "05_quant_learning_dynamics",
       "title": "量子代数、相对熵与再接触",
-      "summary": "Exact algebraic ring Q(√2, i) embedding into complex numbers for discrete quantum gates. Finite supported quantum relative entropy contracts under a common Kraus channel. Unitary entropy balance accounts for initial correlations. Equal local readings can conceal different echoes.",
+      "summary": "Exact algebraic ring Q(√2, i) embedding into complex numbers for discrete quantum gates. Finite supported quantum relative entropy contracts under a common Kraus channel. Unitary entropy balance accounts for initial correlations. Equal local readings can conceal different echoes. Additive counts on the full three-dimensional ball cone give qubit effects. A path record and a recovered phase answer different questions. The rotation budget limits how well the path can identify its detector. A reset can erase a readable outcome.",
       "modules": [
+        "Dao.Analysis.Geometry.CarrierReadout",
+        "Dao.Analysis.Geometry.ContactControl",
         "Dao.Analysis.Geometry.ContactEcho",
+        "Dao.Analysis.Geometry.PathDuality",
         "Dao.Analysis.Geometry.QuantumEntropyBalance",
         "Dao.Analysis.Geometry.QuantumExactSlice",
-        "Dao.Analysis.Geometry.QuantumRelativeEntropy"
+        "Dao.Analysis.Geometry.QuantumRelativeEntropy",
+        "Dao.Analysis.Geometry.RecordedOutcome"
       ],
       "lean_anchors": [
         "Dao.Analysis.Geometry.QuantumExactSlice.QRoot2I",
@@ -1892,7 +1912,17 @@
         "Dao.Analysis.Geometry.QuantumEntropyBalance.correctedProductionEqKL",
         "Dao.Analysis.Geometry.QuantumEntropyBalance.thermalLandauer",
         "Dao.Analysis.Geometry.ContactEcho.accounting",
-        "Dao.Analysis.Geometry.ContactEcho.echoSplit"
+        "Dao.Analysis.Geometry.ContactEcho.echoSplit",
+        "Dao.Analysis.Geometry.CarrierReadout.bornOfReturn",
+        "Dao.Analysis.Geometry.CarrierReadout.excludesLocalCount",
+        "Dao.Analysis.Geometry.PathDuality.interference",
+        "Dao.Analysis.Geometry.PathDuality.duality",
+        "Dao.Analysis.Geometry.PathDuality.recordSplit",
+        "Dao.Analysis.Geometry.ContactControl.blind",
+        "Dao.Analysis.Geometry.ContactControl.best",
+        "Dao.Analysis.Geometry.ContactControl.phaseEcho",
+        "Dao.Analysis.Geometry.RecordedOutcome.ludersGap",
+        "Dao.Analysis.Geometry.RecordedOutcome.resetCounterexample"
       ],
       "pillar": "none",
       "wall": "none",

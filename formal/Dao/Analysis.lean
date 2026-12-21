@@ -6,6 +6,11 @@ import Dao.Analysis.Geometry.QuantumRelativeEntropy
 import Dao.Analysis.Geometry.QuantumEntropyBalance
 import Dao.Analysis.Geometry.ContactEcho
 import Dao.Analysis.Geometry.SignalDimension
+import Dao.Analysis.Geometry.ReturnDimension
+import Dao.Analysis.Geometry.CarrierReadout
+import Dao.Analysis.Geometry.PathDuality
+import Dao.Analysis.Geometry.ContactControl
+import Dao.Analysis.Geometry.RecordedOutcome
 import Dao.Analysis.Probability.Divergences
 import Dao.Analysis.Probability.Coding
 import Dao.Analysis.Probability.Recovery
@@ -14,6 +19,8 @@ import Dao.Analysis.Probability.RateDistortion
 import Dao.Analysis.Probability.CountEvidence
 import Dao.Analysis.Probability.RationalStochastic
 import Dao.Analysis.Probability.RationalInterval
+import Dao.Analysis.Probability.PreparationOverlap
+import Dao.Analysis.Probability.CorrelatedPreparation
 import Dao.Analysis.Dynamics.Envelopes
 import Dao.Analysis.Dynamics.DescentAndInvariance
 import Dao.Analysis.Dynamics.ContractionAndTracking

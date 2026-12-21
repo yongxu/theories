@@ -2,10 +2,10 @@
 
 ## Summary
 
-- Leaf Lean modules covered: **201/201**
+- Leaf Lean modules covered: **208/208**
 - Import-only modules outside the leaf count: `Dao.Core.Kernel`, `Dao.Core.Spine`
 - Dynamics catalog entries: **214** (mapped: **209**, `unmapped_yet`: **5**)
-- Lean anchors verified: **1495/1495**
+- Lean anchors verified: **1511/1511**
 - Glyphs: **514** | Senses: **2110** | Compounds: **165** | Specimens: **20**
 - L3 Laws: **36** (`law_formula` 31, `wall_law` 2, `instance_binding` 3) | L4 Lowering Contracts: **6** (`L4_machine_refinement` 5, `L4_meta_index` 1)
 - Edges: intra **2154**, inter **1095**, sense→dynamic **1055**, dynamic_relations **349** (isolated dynamics: **0**)
@@ -155,16 +155,23 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 | `Dao.Analysis.Dynamics.ReciprocalResponse` | Analysis | `mathlib` | `D-ANAL-011` | 3 |
 | `Dao.Analysis.Dynamics.WalkFeedback` | Analysis | `mathlib` | `D-ANAL-017` | 5 |
 | `Dao.Analysis.Geometry.BaseNorm` | Analysis | `mathlib` | `D-ANAL-015`, `D-ANAL-016`, `D-ANAL-031`, `D-ANAL-032`, `D-XMOD-005` | 16 |
+| `Dao.Analysis.Geometry.CarrierReadout` | Analysis | `mathlib` | `D-ANAL-022` | 3 |
+| `Dao.Analysis.Geometry.ContactControl` | Analysis | `mathlib` | `D-ANAL-022` | 3 |
 | `Dao.Analysis.Geometry.ContactEcho` | Analysis | `mathlib` | `D-ANAL-022` | 3 |
 | `Dao.Analysis.Geometry.EuclideanProjection` | Analysis | `mathlib` | `D-ANAL-031` | 3 |
+| `Dao.Analysis.Geometry.PathDuality` | Analysis | `mathlib` | `D-ANAL-022` | 3 |
 | `Dao.Analysis.Geometry.QuantumEntropyBalance` | Analysis | `mathlib` | `D-ANAL-022` | 3 |
 | `Dao.Analysis.Geometry.QuantumExactSlice` | Analysis | `mathlib` | `D-ANAL-013`, `D-ANAL-022` | 5 |
 | `Dao.Analysis.Geometry.QuantumRelativeEntropy` | Analysis | `mathlib` | `D-ANAL-022` | 3 |
+| `Dao.Analysis.Geometry.RecordedOutcome` | Analysis | `mathlib` | `D-ANAL-022` | 3 |
+| `Dao.Analysis.Geometry.ReturnDimension` | Analysis | `mathlib` | `D-ANAL-011` | 3 |
 | `Dao.Analysis.Geometry.SignalDimension` | Analysis | `mathlib` | `D-ANAL-011` | 3 |
 | `Dao.Analysis.Geometry.WillemsDissipative` | Analysis | `mathlib` | `D-ANAL-016`, `D-ANAL-032` | 8 |
 | `Dao.Analysis.Probability.Coding` | Analysis | `mathlib` | `D-ANAL-008` | 4 |
+| `Dao.Analysis.Probability.CorrelatedPreparation` | Analysis | `mathlib` | `D-ANAL-008` | 4 |
 | `Dao.Analysis.Probability.CountEvidence` | Analysis | `mathlib` | `D-ANAL-024` | 5 |
 | `Dao.Analysis.Probability.Divergences` | Analysis | `mathlib` | `D-ANAL-008`, `D-ANAL-023`, `D-ANAL-024`, `D-ANAL-025`, `D-ANAL-026`, `D-XMOD-005`, `D-XMOD-007` | 27 |
+| `Dao.Analysis.Probability.PreparationOverlap` | Analysis | `mathlib` | `D-ANAL-008` | 4 |
 | `Dao.Analysis.Probability.RateDistortion` | Analysis | `mathlib` | `D-ANAL-024` | 5 |
 | `Dao.Analysis.Probability.RationalInterval` | Analysis | `mathlib` | `D-ANAL-020` | 2 |
 | `Dao.Analysis.Probability.RationalStochastic` | Analysis | `mathlib` | `D-ANAL-021` | 2 |
