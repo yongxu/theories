@@ -8,8 +8,8 @@
 
 ## Summary
 
-- Total `.lean` files under `formal/Dao/`: `162`
-- Axiom tiers: `117` strict `#[]`, `0` legacy `.injEq` exempt, `36` Mathlib 3-ax, `1` quarantined strict `#[]`
+- Total `.lean` files under `formal/Dao/`: `163`
+- Axiom tiers: `118` strict `#[]`, `0` legacy `.injEq` exempt, `36` Mathlib 3-ax, `1` quarantined strict `#[]`
 - External pins: `10` `pilot-v2 frozen`, `19` `bridge-pinned`
 - Declaration-level contracts (`[[declaration_contracts]]`): `37`
 
@@ -174,6 +174,7 @@
 | [`Dao.Alignment.Theory.OnlineHandoff`](Dao/Alignment/Theory/OnlineHandoff.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | spine | — |
 | [`Dao.Alignment.Theory.ReviewDepth`](Dao/Alignment/Theory/ReviewDepth.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | spine | — |
 | [`Dao.Alignment.Theory.Revision`](Dao/Alignment/Theory/Revision.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | spine | — |
+| [`Dao.Alignment.Theory.SignalResponse`](Dao/Alignment/Theory/SignalResponse.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | spine | — |
 | [`Dao.Alignment.Theory.StockUnitBridge`](Dao/Alignment/Theory/StockUnitBridge.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.TimelyObservation`](Dao/Alignment/Theory/TimelyObservation.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | spine | — |
 | [`Dao.Alignment.Theory.UnitFormation`](Dao/Alignment/Theory/UnitFormation.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | spine | — |
