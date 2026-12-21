@@ -15,20 +15,45 @@ const cli = fileURLToPath(new URL('../target/debug/wen_m0', import.meta.url));
 const sample = name => JSON.parse(readFileSync(new URL(`../web/${name}.json`, import.meta.url))).current;
 const pickup = {mode: 'if', columns: ['valid', 'here'], action: null};
 
-test('反写释义时交接依据不同，表内证明仍相同', async () => {
+test('进店五稿分别核对浏览器生成的证明、Lean 布尔重算和《文》核验', async t => {
+  const dir = mkdtempSync(join(tmpdir(), 'claim-doors-'));
+  t.after(() => rmSync(dir, {recursive: true, force: true}));
+  const script = fileURLToPath(new URL('../bridges/replay_claim.mjs', import.meta.url));
   const bundle = JSON.parse(readFileSync(new URL('../web/reading-doors.json', import.meta.url)));
-  const proof = async meaning => {
-    const record = {schema:'wen-claim-v1', bundle, meaning, sentence:'只要「西门开」，就「' + meaning + '」。'};
+  const changed = structuredClone(bundle);
+  changed.current.question = '推着婴儿车，现在不能进店吗？';
+  for (const row of changed.current.rows) row.answer = !row.answer;
+  const negative = '只要「西门开」，就「不能进店」。';
+  const cases = [
+    [bundle, '只要「西门开」，就「能进店」。', '能进店', ['repair']],
+    [bundle, '只有「西门开」，才「能进店」。', '能进店', []],
+    [bundle, '只要「西门开」且「坡道可用」，就「能进店」。', '能进店', []],
+    [bundle, negative, '不能进店', ['repair']],
+    [changed, negative, '不能进店', ['both', 'west_only']],
+  ];
+  const reports = [];
+  for (const [i, [tables, sentence, meaning, counter]] of cases.entries()) {
+    const record = {schema: 'wen-claim-v1', bundle: tables, meaning, sentence};
     const {source} = await bindClaim(record, resolveClaim(record));
-    return check(source, '行1判定', false, true);
-  };
-  const a = await proof('能进店'), b = await proof('不能进店');
-  assert.equal(a.root_hex, b.root_hex);
-  assert.match(a.root_hex, /^[a-f0-9]{64}$/u);
-  assert.notEqual(a.source.sha256_hex, b.source.sha256_hex);
+    const input = i + '.json', file = i + '.wenz';
+    writeFileSync(join(dir, input), serializeClaim(record));
+    writeFileSync(join(dir, file), source);
+    const run = spawnSync(process.execPath, ['--no-maglev', script, '--input-json', input,
+      '--previous-json', '0.json', '--check-wenz', file, '--lean', '--wen'], {cwd: dir, encoding: 'utf8'});
+    assert.equal(run.status, 0, run.stderr);
+    const report = JSON.parse(run.stdout);
+    assert.ok(report.leanChecked);
+    assert.equal(report.matchedWenz, file);
+    assert.equal(report.wenUnit.sourceSha256, createHash('sha256').update(source).digest('hex'));
+    assert.deepEqual(report.result.counterexamples, counter);
+    reports.push(report);
+  }
+  assert.match(reports[3].warning, /5 行/);
+  assert.equal(reports[0].wenUnit.root, reports[3].wenUnit.root);
+  assert.equal(new Set(reports.map(r => r.trace.recordSha256)).size, 5);
 });
 
-function check(text, item = '行1判定', reject = false, receipt = false) {
+function check(text, item = '行1判定', reject = false) {
   const folder = mkdtempSync(join(tmpdir(), 'claim-wenz-'));
   try {
     const file = join(folder, 'check.wenz');
@@ -45,7 +70,7 @@ function check(text, item = '行1判定', reject = false, receipt = false) {
     const result = JSON.parse(run.stdout);
     assert.equal(result.wall_bits, 0);
     assert.equal(result.telescope_len, 0);
-    return receipt ? result : result.wenz_zh;
+    return result.wenz_zh;
   } finally {
     rmSync(folder, {recursive: true, force: true});
   }
