@@ -22,6 +22,17 @@ import Dao.Alignment.Theory.TrayLearning
 import Dao.Alignment.Theory.LearnedReading
 import Dao.Alignment.Theory.HiddenWiring
 import Dao.Alignment.Theory.SwitchCapacity
+import Dao.Alignment.Theory.ChangeEvidence
+import Dao.Alignment.Theory.LocalPairing
+import Dao.Alignment.Theory.PairReadout
+import Dao.Alignment.Theory.PairErasure
+import Dao.Alignment.Theory.FormedSwitch
+import Dao.Alignment.Theory.PhasedStream
+import Dao.Alignment.Theory.PhasedCopy
+import Dao.Alignment.Theory.ReceiverStream
+import Dao.Alignment.Theory.LocalOverwrite
+import Dao.Alignment.Theory.LastReading
+import Dao.Alignment.Theory.SharedPulse
 import Dao.Alignment.Theory.SharedSwitch
 import Dao.Alignment.Theory.AnonymousFeedback
 import Dao.Alignment.Theory.UnaskedResponse

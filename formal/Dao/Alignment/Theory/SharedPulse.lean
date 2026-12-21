@@ -1,4 +1,5 @@
 import Dao.Alignment.Theory.LocalOverwrite
+import Dao.Alignment.Theory.PhasedCopy
 import Dao.Alignment.Theory.FormedSwitch
 import Dao.Alignment.Theory.ChangeEvidence
 
@@ -288,5 +289,27 @@ theorem scoreSwitch (hx : parity xs.length = true) (hy : parity ys.length = true
   revert h
   cases (roles xs).1 <;> cases (roles xs).2 <;> intro ne <;>
     first | exact False.elim (ne rfl) | cases cue <;> rfl
+
+
+/-- Two independent requirements on the same family of encounters.
+The copy has arbitrary local coding but must answer after every run.
+The vote has a specified architecture but asks only to learn and
+retain one way back. Neither requirement is used to prove the other. -/
+theorem support {H : Type} (pair : H → H → Prop) :
+    (∃ m : PhasedCopy.Copy H, m.Copies pair) ↔
+    ∃ pick, Retrains phased pair pick := by
+  refine (PhasedCopy.copiesIff pair).trans ?_
+  constructor
+  · rintro ⟨f,h⟩
+    exact ⟨f,(retrainsIff _ _).mpr h⟩
+  · rintro ⟨f,h⟩
+    exact ⟨f,(retrainsIff _ _).mp h⟩
+
+theorem finiteSupport {H : Type} [DecidableEq H] (pair : H → H → Prop)
+    (edges : List (H × H)) (cover : ∀ a b, pair a b ↔ (a,b) ∈ edges) :
+    ((∃ m : PhasedCopy.Copy H, m.Copies pair) ↔ LocalPairing.NoOdd pair) ∧
+    ((∃ pick, Retrains phased pair pick) ↔ LocalPairing.NoOdd pair) := by
+  have c := (PhasedCopy.copiesIff pair).trans (LocalPairing.finiteIff edges cover)
+  exact ⟨c,(support pair).symm.trans c⟩
 
 end Dao.Alignment.Theory.SharedPulse
