@@ -21,6 +21,7 @@ import Dao.Alignment.Theory.SignalResponse
 import Dao.Alignment.Theory.TrayLearning
 import Dao.Alignment.Theory.LearnedReading
 import Dao.Alignment.Theory.HiddenWiring
+import Dao.Alignment.Theory.SwitchCapacity
 import Dao.Alignment.Theory.SharedSwitch
 import Dao.Alignment.Theory.AnonymousFeedback
 import Dao.Alignment.Theory.UnaskedResponse

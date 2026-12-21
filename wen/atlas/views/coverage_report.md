@@ -2,10 +2,10 @@
 
 ## Summary
 
-- Leaf Lean modules covered: **190/190**
+- Leaf Lean modules covered: **196/196**
 - Import-only modules outside the leaf count: `Dao.Core.Kernel`, `Dao.Core.Spine`
 - Dynamics catalog entries: **214** (mapped: **209**, `unmapped_yet`: **5**)
-- Lean anchors verified: **1454/1454**
+- Lean anchors verified: **1476/1476**
 - Glyphs: **514** | Senses: **2110** | Compounds: **165** | Specimens: **20**
 - L3 Laws: **36** (`law_formula` 31, `wall_law` 2, `instance_binding` 3) | L4 Lowering Contracts: **6** (`L4_machine_refinement` 5, `L4_meta_index` 1)
 - Edges: intra **2154**, inter **1095**, sense→dynamic **1055**, dynamic_relations **349** (isolated dynamics: **0**)
@@ -67,6 +67,7 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 | `Dao.Alignment.Governance.VoteHandoff` | Alignment | `zero` | `D-ALN-023` | 3 |
 | `Dao.Alignment.OssCommitSplitBridge` | Alignment | `zero` | `D-ALN-038`, `D-XMOD-008` | 5 |
 | `Dao.Alignment.Quantitative.CoGovernance` | Alignment | `mathlib` | `D-ALN-016` | 16 |
+| `Dao.Alignment.Quantitative.ContactHistory` | Alignment | `mathlib` | `D-ALN-003` | 19 |
 | `Dao.Alignment.Quantitative.ProjectedReport` | Alignment | `mathlib` | `D-ALN-003` | 19 |
 | `Dao.Alignment.Quantitative.ReflectiveAgency` | Alignment | `mathlib` | `D-ALN-034` | 6 |
 | `Dao.Alignment.Runtime.AuditGuard` | Alignment | `zero` | `D-ALN-024`, `D-ALN-025`, `D-XMOD-010` | 18 |
@@ -80,6 +81,7 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 | `Dao.Alignment.Runtime.WasmAst` | Alignment | `zero` | `D-ALN-029` | 0 |
 | `Dao.Alignment.Runtime.WasmCodec` | Alignment | `zero` | `D-ALN-029`, `D-ALN-030` | 0 |
 | `Dao.Alignment.Runtime.WasmSemantics` | Alignment | `zero` | `D-ALN-030` | 0 |
+| `Dao.Alignment.Theory.AnonymousFeedback` | Alignment | `zero` | `D-ALN-002` | 3 |
 | `Dao.Alignment.Theory.BrakeReview` | Alignment | `zero` | `D-ALN-015` | 4 |
 | `Dao.Alignment.Theory.ChangingEnds` | Alignment | `zero` | `D-ALN-013` | 4 |
 | `Dao.Alignment.Theory.CoAlignment` | Alignment | `zero` | `D-ALN-013`, `D-ALN-014`, `D-ALN-043`, `D-ALN-044`, `D-ALN-045`, `D-XMOD-009`, `D-XMOD-010` | 44 |
@@ -96,6 +98,7 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 | `Dao.Alignment.Theory.GenerationalHandoff` | Alignment | `zero` | `D-ALN-018`, `D-XMOD-009` | 26 |
 | `Dao.Alignment.Theory.GuardedScalar` | Alignment | `zero` | `D-ALN-054` | 19 |
 | `Dao.Alignment.Theory.HandoffReports` | Alignment | `zero` | `D-ALN-018` | 5 |
+| `Dao.Alignment.Theory.HiddenWiring` | Alignment | `zero` | `D-ALN-002` | 3 |
 | `Dao.Alignment.Theory.InquiryBoundary` | Alignment | `zero` | `D-ALN-001` | 4 |
 | `Dao.Alignment.Theory.LastChance` | Alignment | `zero` | `D-ALN-001` | 4 |
 | `Dao.Alignment.Theory.LearnedReading` | Alignment | `zero` | `D-ALN-002` | 3 |
@@ -111,10 +114,12 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 | `Dao.Alignment.Theory.Revision` | Alignment | `zero` | `D-ALN-007` | 3 |
 | `Dao.Alignment.Theory.ScopeOfService` | Alignment | `zero` | `D-ALN-011` | 3 |
 | `Dao.Alignment.Theory.SharedAttention` | Alignment | `zero` | `D-ALN-001` | 4 |
+| `Dao.Alignment.Theory.SharedSwitch` | Alignment | `zero` | `D-ALN-002` | 3 |
 | `Dao.Alignment.Theory.SignalResponse` | Alignment | `zero` | `D-ALN-053` | 5 |
 | `Dao.Alignment.Theory.SilentAudit` | Alignment | `zero` | `D-ALN-001` | 4 |
 | `Dao.Alignment.Theory.StandpointReports` | Alignment | `mathlib` | `D-ALN-003` | 19 |
 | `Dao.Alignment.Theory.StockUnitBridge` | Alignment | `zero` | `D-ALN-054`, `D-XMOD-011` | 29 |
+| `Dao.Alignment.Theory.SwitchCapacity` | Alignment | `zero` | `D-ALN-002` | 3 |
 | `Dao.Alignment.Theory.TimelyObservation` | Alignment | `zero` | `D-ALN-001` | 4 |
 | `Dao.Alignment.Theory.TrayLearning` | Alignment | `zero` | `D-ALN-002` | 3 |
 | `Dao.Alignment.Theory.UnaskedResponse` | Alignment | `zero` | `D-ALN-002` | 3 |
@@ -141,6 +146,7 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 | `Dao.Analysis.Dynamics.FreeEnergyRecovery` | Analysis | `mathlib` | `D-ANAL-016` | 3 |
 | `Dao.Analysis.Dynamics.MetastabilityAndFlux` | Analysis | `mathlib` | `D-ANAL-017`, `D-ANAL-033`, `D-ANAL-034` | 13 |
 | `Dao.Analysis.Dynamics.PhaseResponse` | Analysis | `mathlib` | `D-ANAL-011` | 3 |
+| `Dao.Analysis.Dynamics.RecentInput` | Analysis | `mathlib` | `D-ANAL-011` | 3 |
 | `Dao.Analysis.Dynamics.ReciprocalResponse` | Analysis | `mathlib` | `D-ANAL-011` | 3 |
 | `Dao.Analysis.Dynamics.WalkFeedback` | Analysis | `mathlib` | `D-ANAL-017` | 5 |
 | `Dao.Analysis.Geometry.BaseNorm` | Analysis | `mathlib` | `D-ANAL-015`, `D-ANAL-016`, `D-ANAL-031`, `D-ANAL-032`, `D-XMOD-005` | 16 |
