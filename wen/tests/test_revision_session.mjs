@@ -3,6 +3,7 @@ import {readFileSync} from 'node:fs';
 import test from 'node:test';
 import {sampleClaim} from '../web/claim_draft.mjs';
 import {parseClaimRecord, serializeClaim} from '../web/claim_record.mjs';
+import {maxBytes} from '../web/reading.mjs';
 import {reviseClaim} from '../web/revision_claims.mjs';
 import {begin, change, handoff, receive, review} from '../web/revision_session.mjs';
 
@@ -19,6 +20,39 @@ const note = {
   reopen: '若能凭证件取件，再查是否一定需要取件码。',
 };
 const reflect = (round, reflection = note) => change(round, {type: 'reflect', reflection});
+
+test('交接须为每席留足撤回空间，预留不写入模拟票', () => {
+  const withdraw = (r, actor) => change(r, {type: 'withdraw', actor});
+  const previous = withdraw(endorse(begin(usable, '接受', '通知取件', 2), '丙'), '丙');
+  const pair = endorse(endorse(previous, '甲'), '乙');
+  const once = withdraw(pair, '甲');
+  const twice = withdraw(once, '乙');
+  const reserve = r => handoff([r], {reserveWithdrawals: true});
+  // Fill the record with ignored deliveries. Use the actual withdrawal
+  // history to size the gap and ASCII text for the last few bytes.
+  function nearLimit(target) {
+    const spare = maxBytes - Buffer.byteLength(handoff([target]));
+    const old = change(pair, {type: 'redeliver', actor: '丙'}).events.at(-1);
+    const step = Buffer.byteLength(',' + JSON.stringify(old));
+    const large = structuredClone(pair);
+    large.events.push(...Array(Math.floor(spare / step)).fill(old));
+    large.first.action += 'x'.repeat(spare % step);
+    return large;
+  }
+  const tight = nearLimit(once);
+  assert.equal(Buffer.byteLength(handoff([withdraw(tight, '甲')])), maxBytes);
+  assert.deepEqual(review(receive(handoff([tight])).history[0]).consent.active, ['甲', '乙']);
+  assert.throws(() => reserve(tight), {name: 'TypeError', message: 'Invalid file size (1 MiB)'});
+
+  let current = nearLimit(twice);
+  for (const actor of ['甲', '乙']) {
+    const expected = handoff([current]);
+    assert.equal(reserve(current), expected);
+    current = withdraw(current, actor);
+  }
+  assert.equal(Buffer.byteLength(reserve(current)), maxBytes);
+  assert.deepEqual(review(current).consent.active, []);
+});
 
 test('同一改判可以留下两种后续行动，自述不产生证据、表态或执行授权', () => {
   const first = begin(initial, '接受', '立即出门', 1);

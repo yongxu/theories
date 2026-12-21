@@ -70,6 +70,10 @@ export function review(round) {
   return {claims, current, consent, list, ready: supported && consent.ready};
 }
 
+function ballot(consent, type, actor) {
+  return {type, actor, version: consent.version, seq: consent.latest[actor] + 1};
+}
+
 export function change(round, command) {
   const {consent} = review(round);
   if (consent.executed) throw new Error('清单已经生成。请另开一轮复查。');
@@ -92,7 +96,7 @@ export function change(round, command) {
     events.push({...old}); // Redelivery keeps both the original version and sequence.
   } else if (type === 'execute') events.push({type, version: v});
   else if (type === 'endorse' || type === 'withdraw') {
-    events.push({type, actor, version: v, seq: consent.latest[actor] + 1});
+    events.push(ballot(consent, type, actor));
   } else throw new TypeError('没有这项操作。');
   const next = {...round, versions, events};
   review(next);
@@ -101,9 +105,9 @@ export function change(round, command) {
 
 // This file remains editable. Consistency checks do not authenticate a reader.
 // Recompute the list independently, including on import of an executed round.
-export function handoff(rounds) {
+export function handoff(rounds, {reserveWithdrawals = false} = {}) {
   if (!Array.isArray(rounds) || !rounds.length) throw new TypeError('交接记录为空。');
-  let previous, list;
+  let previous, list, consent;
   let schema = 'wen-review-v1';
   for (const round of rounds) {
     const result = review(round);
@@ -112,6 +116,14 @@ export function handoff(rounds) {
     if (previous && first !== previous) throw new Error('接手的原话或材料与上一轮末稿不符。');
     previous = serializeJson(round.versions.at(-1).claim);
     list = result.list;
+    consent = result.consent;
+  }
+  // Check capacity before accepting an edit. The only live seats are in the
+  // last unfinished round. These possible withdrawals never enter the file.
+  if (reserveWithdrawals && !list && consent.active.length) {
+    const last = rounds.at(-1);
+    const events = last.events.concat(consent.active.map(actor => ballot(consent, 'withdraw', actor)));
+    serializeJson({schema, list, rounds: [...rounds.slice(0, -1), {...last, events}]});
   }
   return serializeJson({schema, list, rounds});
 }

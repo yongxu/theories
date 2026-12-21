@@ -327,7 +327,12 @@ function update(command) {
   }
   const next = change(round, command);
   // Keep the complete artifact exportable before committing any new step.
-  const text = handoff([...history, next]);
+  let text;
+  try { text = handoff([...history, next], {reserveWithdrawals: true}); }
+  catch (error) {
+    if (!error.message.includes('1 MiB')) throw error;
+    throw new Error('这一步连同给已同意席位预留的撤回空间会超过 1 MiB。原记录已保留，请精简自述或另存末稿接续。');
+  }
   round = next;
   // A new draft supersedes the read. A withdrawal stays in this draft's history.
   if (command.type === 'reconsider') loading = null;
@@ -349,6 +354,7 @@ function load(input, id, passing = false) {
   if (passing && full) {
     throw new Error('再加一轮会超过 1 MiB。本轮已保留。请用「导出记录」保存完整记录，再用「下载此稿」只把末稿单句交给下一人。');
   }
+  if (passing && priorRecord && !window.confirm('另起一轮前的记录没有并入本轮。换人后本页将无法再取回那份副本。要继续吗？取消后可先另存前轮记录。')) return;
   $('commit').disabled = full;
   $('capacity').hidden = !full;
   priorRecord = null;
@@ -374,6 +380,7 @@ async function choose(id) {
 }
 function canLeave() {
   if (reflectionDirty()) throw new Error('请先保存本稿自述或放弃这次修改。');
+  if (priorRecord) return window.confirm('切换会清空本轮和未并入的前轮记录。要继续吗？取消后可分别导出两份记录。');
   return !(round || history.length || $('action').value)
     || window.confirm('切换会清空本页进度。需要保留时，请先取消并导出记录。');
 }

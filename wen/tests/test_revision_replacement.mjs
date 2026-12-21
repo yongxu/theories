@@ -231,4 +231,18 @@ test('末稿本身能存、复制到下一轮却超限时，保留原轮并能�
   await $('prior').onclick();
   assert.equal(await downloads.at(-1).text(), archive);
   assert.equal((await saved()).first.action, '另开一轮');
+  // Now that the latest draft fits twice, leaving could silently drop the
+  // earlier separate record. Cancelling the switch must keep it retrievable.
+  $('replacement').files = [new File([replacement], 'small.json')];
+  await $('replacement').onchange();
+  let asked = '';
+  window.confirm = message => { asked = message; return false; };
+  await $('next').onclick();
+  assert.match(asked, /另存前轮记录/);
+  assert.equal($('prior').hidden, false);
+  await $('prior').onclick();
+  assert.equal(await downloads.at(-1).text(), archive);
+  window.confirm = () => true;
+  await $('next').onclick();
+  assert.equal($('start').hidden, false);
 });
