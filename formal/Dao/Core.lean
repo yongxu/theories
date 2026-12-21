@@ -16,6 +16,8 @@ import Dao.Core.Number.ZeroBoundary
 import Dao.Core.WenSemantics.CoreKernelMeta
 import Dao.Core.WenSemantics.DifferentialRing
 import Dao.Core.WenSemantics.FocusCombinators
+import Dao.Core.WenSemantics.GradableScaleDrift
+import Dao.Core.WenSemantics.GrammarDynamicsMap
 import Dao.Core.WenSemantics.RehearsalAndMing
 import Dao.Core.WenSemantics.SituationOperator
 import Dao.Core.WenSemantics.XingDependentMeta

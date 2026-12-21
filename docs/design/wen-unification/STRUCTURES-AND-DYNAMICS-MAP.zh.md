@@ -2,7 +2,7 @@
 
 > **定位**：`formal/Dao/` 与 `wen/` 中已形式化结构、动力学族、Wave 2–4 伴随模块与验证工具、Wave 5 五卷纯「理」正典与 `318` 锥导出（Phase 5A 已合入 `main` `5a9f51abcd`）及 `GeneralGuard` 跨核桥的总索引。  
 > **诚实契约**：严格区分「`#[]` 零公理（`Init`-only）」「Mathlib 标准三公理」「永久数学边界」与「开放欠账」；**不**虚标未合入模块，**不**把局部模型夸大为完备，**不**借用历史档案或未核验实现充数。  
-> **相关入口**：[`WEN-CANON-ATLAS.zh.md`](WEN-CANON-ATLAS.zh.md)（**《文》五谱系道理总谱**） · [`formal/layers.toml`](../../../formal/layers.toml) · [`docs/LOOP.md`](../../LOOP.md) · [`WEN-CORE-SPEC-V1.zh.md`](WEN-CORE-SPEC-V1.zh.md) · [`WEN-SOUL-AND-GENERAL-COMPILER.zh.md`](WEN-SOUL-AND-GENERAL-COMPILER.zh.md) · [`ONE-WEN.zh.md`](ONE-WEN.zh.md)
+> **相关入口**：[`WEN-CANON-ATLAS.zh.md`](WEN-CANON-ATLAS.zh.md)（**《文》五谱系道理总谱**） · [`IDEAL-WEN-GRAMMAR-AND-CANON-ATLAS.zh.md`](IDEAL-WEN-GRAMMAR-AND-CANON-ATLAS.zh.md)（**理想《文》语法—动力学原语谱**） · [`formal/layers.toml`](../../../formal/layers.toml) · [`docs/LOOP.md`](../../LOOP.md) · [`WEN-CORE-SPEC-V1.zh.md`](WEN-CORE-SPEC-V1.zh.md) · [`WEN-SOUL-AND-GENERAL-COMPILER.zh.md`](WEN-SOUL-AND-GENERAL-COMPILER.zh.md) · [`ONE-WEN.zh.md`](ONE-WEN.zh.md)
 
 ---
 

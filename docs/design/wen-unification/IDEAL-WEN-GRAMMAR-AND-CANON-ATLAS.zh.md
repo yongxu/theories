@@ -1,22 +1,22 @@
 # 理想《文》语法—动力学原语谱与五大谱系道理总谱（`IDEAL-WEN-GRAMMAR-AND-CANON-ATLAS`）
 
-> **定位**：把 Wave 5 Phase-A 已核验的 6 条工作线（2 个 Rank-0 `#[]` 零公理 Lean 元模块、1 套 `#![no_std]` 零浮点运行时与 CLI 扩展、6 篇纯「理」壁双语同核 General 《文》语料）以及 Wave 1–4 既有 7 篇语料与 7 座 `GeneralGuard` 零公理桥，收束为单一权威索引图谱。  
-> **基线与合入状态**：既有相对链接指向本地 `main`（`dbd54ec962644375a962ec4b2d169ddd20391607`）；Phase-A 新增文件当前位于各作者独立提交分支上，尚未 cherry-pick 入 `main`，本文以行内代码路径标注「（待合入）」供 Phase-B integrator 在合入后升级为实时相对链接。  
-> **诚实契约**：严格区分「已证（`#[]` 零公理 `Init`-only）」「已桥接（`GeneralGuard.run` 核验）」「待桥接」「永久数学边界」「本阶段显式排除」与「外部待验欠账」；**不**虚标未合入状态，**不**篡改或臆造未见声明名，**不**把受控模型或有界见证夸大为完备。  
+> **定位**：把 Wave 5 Phase-A/B 已合入的 6 条工作线（2 个 Rank-0 `#[]` 零公理 Lean 元模块、1 套 `#![no_std]` 零浮点运行时与 CLI 扩展、6 篇纯「理」壁双语同核 General 《文》语料）、Wave 1–4 既有 7 篇语料、Phase-5A 五卷正典（`wen/examples/general/canon/`），以及全部 **12 座** `GeneralGuard` 零公理跨核桥，收束为单一权威索引图谱。  
+> **基线与合入状态**：基线 `main`（`5a9f51abcd493772566f795fcfa67080674d2dad`），Phase-A 8 个提交已按序 cherry-pick，并完成 `Dao.Core` / `formal/INDEX.md` / `general_compiler.rs` / `export_general_bridges.rs` 接线及 5 座新 `GeneralGuard` `#[]` 桥。  
+> **诚实契约**：严格区分「已证（`#[]` 零公理 `Init`-only）」「已桥接（`GeneralGuard.run` 核验）」「待桥接」「永久数学边界」「本阶段显式排除」与「外部待验欠账」；**不**虚标未验证状态，**不**篡改或臆造未见声明名，**不**把受控模型或有界见证夸大为完备。  
 > **相关正典**：[`ONE-WEN.zh.md`](ONE-WEN.zh.md) · [`WEN-SOUL-AND-GENERAL-COMPILER.zh.md`](WEN-SOUL-AND-GENERAL-COMPILER.zh.md) · [`WEN-CORE-SPEC-V1.zh.md`](WEN-CORE-SPEC-V1.zh.md) · [`STRUCTURES-AND-DYNAMICS-MAP.zh.md`](STRUCTURES-AND-DYNAMICS-MAP.zh.md) · [`docs/LOOP.md`](../../LOOP.md)
 
 ---
 
-## 0. Phase-A 六线已核验基线清单（均已通过只读审阅 `#99`）
+## 0. Phase-A 六线已核验基线清单（均已通过只读审阅 `#99` 并合入本分支）
 
-| 作者线 | 提交 SHA | 新增/改动路径（待合入） | 核验摘要 |
+| 作者线 | 原提交 SHA | 新增/改动路径 | 核验摘要 |
 |---|---|---|---|
-| `scale-drift-formal` | `152c3288199f3be97cbda3b3218c9d1bd833b521` | `formal/Dao/Core/WenSemantics/GradableScaleDrift.lean`（待合入） | Rank-0 `Init`-only，632 行 / 59 声明，`TOTAL=198 WITH_AXIOMS=0`（严格 `#[]`），零 `sorry`/`.injEq`/`deriving Repr` |
-| `grammar-dyn-formal` | `0dd33596166c85c9654bb83c85db5aca07dd4d35` | `formal/Dao/Core/WenSemantics/GrammarDynamicsMap.lean`（待合入） | Rank-0 `Init`-only，1212 行 / 87 声明，`TOTAL=508 WITH_AXIOMS=0`（严格 `#[]`），11 族码点双向校验 `glyph_cp_mismatches=0` |
-| `wen-grammar-runtime` | `ef08bc7b3ed8381d7d65ef8580c32486349c8b5f`（父 `7e616744886ee7f192db5096927ac5e611f2bbb3`） | `wen/crates/daoli-wen-skin/src/classical/general/grammar_runtime.rs`、`mod.rs`、`examples/wen_general.rs`、`tests/grammar_runtime.rs`（待合入） | `#![no_std]` + `alloc`、`#![forbid(unsafe_code)]`、零浮点；`--lib` 47/47、`general_compiler` 21/21、`grammar_runtime` 6/6；已将 `Bei` 对齐为 `"reject"` |
-| `ideal-wen-prelude` | `c05dc0e7a42d2ee489f2e26251c36f70c82fe10b` | `wen/examples/general/ideal_wen_prelude.gwen`、`wen/examples/general/ideal_wen_scale_drift.gwen`（待合入） | 纯 `理`（`wall_bits=0`）、`dual_edition_verified=true`、零 `立据`、零碰撞；12 + 14 律 |
-| `canon-kernel-dissip` | `0ed900c3f71a870c51f5c5f704cf51b375c46f4e` | `wen/examples/general/canon_01_kernel_laws.gwen`、`wen/examples/general/canon_02_dissipation_laws.gwen`（待合入） | 纯 `理`（`wall_bits=0`）、`dual_edition_verified=true`、零 `立据`、零碰撞；17 + 16 律 |
-| `canon-struct-comm-align` | `c677f36fca1696e33acc6ee81e8de802326bdd1f` | `wen/examples/general/canon_03_structure_comm.gwen`、`wen/examples/general/canon_04_alignment_shengsheng.gwen`（待合入） | 纯 `理`（`wall_bits=0`）、`dual_edition_verified=true`、零 `立据`、零碰撞；27 + 13 律 |
+| `scale-drift-formal` | `152c3288199f3be97cbda3b3218c9d1bd833b521` | [`formal/Dao/Core/WenSemantics/GradableScaleDrift.lean`](../../../formal/Dao/Core/WenSemantics/GradableScaleDrift.lean) | Rank-0 `Init`-only，632 行 / 59 声明，`TOTAL=198 WITH_AXIOMS=0`（严格 `#[]`），零 `sorry`/`.injEq`/`deriving Repr` |
+| `grammar-dyn-formal` | `0dd33596166c85c9654bb83c85db5aca07dd4d35` | [`formal/Dao/Core/WenSemantics/GrammarDynamicsMap.lean`](../../../formal/Dao/Core/WenSemantics/GrammarDynamicsMap.lean) | Rank-0 `Init`-only，1212 行 / 87 声明，`TOTAL=508 WITH_AXIOMS=0`（严格 `#[]`），11 族码点双向校验 `glyph_cp_mismatches=0` |
+| `wen-grammar-runtime` | `ef08bc7b3ed8381d7d65ef8580c32486349c8b5f`（父 `7e616744886ee7f192db5096927ac5e611f2bbb3`） | [`grammar_runtime.rs`](../../../wen/crates/daoli-wen-skin/src/classical/general/grammar_runtime.rs)、[`mod.rs`](../../../wen/crates/daoli-wen-skin/src/classical/general/mod.rs)、[`wen_general.rs`](../../../wen/crates/daoli-wen-skin/examples/wen_general.rs)、[`tests/grammar_runtime.rs`](../../../wen/crates/daoli-wen-skin/tests/grammar_runtime.rs) | `#![no_std]` + `alloc`、`#![forbid(unsafe_code)]`、零浮点；`--lib` 47/47、`general_compiler` 21/21、`grammar_runtime` 6/6；已将 `Bei` 对齐为 `"reject"` |
+| `ideal-wen-prelude` | `c05dc0e7a42d2ee489f2e26251c36f70c82fe10b` | [`ideal_wen_prelude.gwen`](../../../wen/examples/general/ideal_wen_prelude.gwen)、[`ideal_wen_scale_drift.gwen`](../../../wen/examples/general/ideal_wen_scale_drift.gwen) | 纯 `理`（`wall_bits=0`）、`dual_edition_verified=true`、零 `立据`、零碰撞；12 + 14 律 |
+| `canon-kernel-dissip` | `0ed900c3f71a870c51f5c5f704cf51b375c46f4e` | [`canon_01_kernel_laws.gwen`](../../../wen/examples/general/canon_01_kernel_laws.gwen)、[`canon_02_dissipation_laws.gwen`](../../../wen/examples/general/canon_02_dissipation_laws.gwen) | 纯 `理`（`wall_bits=0`）、`dual_edition_verified=true`、零 `立据`、零碰撞；17 + 16 律 |
+| `canon-struct-comm-align` | `c677f36fca1696e33acc6ee81e8de802326bdd1f` | [`canon_03_structure_comm.gwen`](../../../wen/examples/general/canon_03_structure_comm.gwen)、[`canon_04_alignment_shengsheng.gwen`](../../../wen/examples/general/canon_04_alignment_shengsheng.gwen) | 纯 `理`（`wall_bits=0`）、`dual_edition_verified=true`、零 `立据`、零碰撞；27 + 13 律 |
 
 > **跨全库英文标识唯一性审阅（`verifier-5` `#99`）**：全部 13 篇 `.gwen` 文件（既有 7 篇 + 新增 6 篇）共 **595** 个唯一英文标识，Phase-A 新增 6 篇与全部文件间 **0** 新碰撞；既有未触碰的 Wave 1–4 文件中仍留存 3 处历史重名（`ActionAxioms`、`SameOrbit`、`nat_ne_of_beq_false`），详见 §5.3。
 
@@ -26,7 +26,7 @@
 
 ### 1.1 `wen_general grammar-check` 实测零碰撞基准
 
-在运行时 `SingleCharGrammarRegistry::canonical()`（`grammar_runtime.rs`，待合入）中，碰撞检查并非硬编码白名单，而是**动态启动** `GeneralSession::with_bootstrap()` 读取真实基础库词表、通用解析器保留字与 `.wenz` 表层关键字表进行交叉比对：
+在运行时 `SingleCharGrammarRegistry::canonical()`（[`grammar_runtime.rs`](../../../wen/crates/daoli-wen-skin/src/classical/general/grammar_runtime.rs)）中，碰撞检查并非硬编码白名单，而是**动态启动** `GeneralSession::with_bootstrap()` 读取真实基础库词表、通用解析器保留字与 `.wenz` 表层关键字表进行交叉比对：
 
 | 指标 | 实测数值（`wen_general grammar-check --json`） | 数据来源 |
 |---|---|---|
@@ -42,14 +42,14 @@
 
 三层**一致避开**内核保留字 `析`（`U+6790`，`match`）与 `界`（`U+754C`，`Sort`），统一改用 `辨`（`U+8FA8`）与 `垣`（`U+57A3`）。由于各层面对的关键字面不同，存在如下精确协调映射：
 
-| 概念 | `GrammarDynamicsMap.lean`（Lean 语义层，待合入） | `grammar_runtime.rs`（可运行全词表零碰撞注册表，待合入） | `ideal_wen_prelude.gwen`（纯 `.gwen` 导言，待合入） | 避让原因 |
+| 概念 | [`GrammarDynamicsMap.lean`](../../../formal/Dao/Core/WenSemantics/GrammarDynamicsMap.lean)（Lean 语义层） | [`grammar_runtime.rs`](../../../wen/crates/daoli-wen-skin/src/classical/general/grammar_runtime.rs)（可运行全词表零碰撞注册表） | [`ideal_wen_prelude.gwen`](../../../wen/examples/general/ideal_wen_prelude.gwen)（纯 `.gwen` 导言） | 避让原因 |
 |---|---|---|---|---|
 | 边界 | `垣`（`.yuan`，`U+57A3`） | `垣` | `垣` | 避开 `界`（`U+754C`，`Sort`） |
 | 词义辨析 / 扩域分化 | `辨`（`.bian`，`U+8FA8`） | `辨` | `辨` | 避开 `析`（`U+6790`，`match`） |
 | 载体 | `体`（`companionGlyphs`） | `载` | `体`（纯 `.gwen` 可用） | 避开 `.wenz` 关键字 `Kw::Ti`（`体`） |
 | 承受 / 锚点格位 | `于`（`ThematicMarker`） | `受` | `于` 仅出现在 `句曰` 字面模板中 | 避开 `parser.rs` 保留字 `于`（`parse_fill_back` / `can_start_arg`） |
 | 使役干预 | `使`（主字）/ `令`（伴字） | `使` | `使` | 避开 `.wenz` 输入别名 `令`（`Kw::Let`） |
-| 条件引导 | `若`（`.ruo`，`U+82E5`） | `倘` | `倘` / 显式条件 | 避开 `.wenz` 关键字 `若`（`Kw::Let`） |
+| 条件引导 | `若`（`.ruo`，`U+82E5`） | `倘` | `若` 仅出现在 `句曰` 模板中（未使用 `倘`） | 避开 `.wenz` 关键字 `若`（`Kw::Let`） |
 
 ### 1.3 全 43 个可运行无碰撞单字原语一览（`SingleCharGrammarRegistry::canonical()`）
 
@@ -72,9 +72,9 @@
 
 ## 2. 传统语言学 11 类语法 ↔ 动力学总映射表（附第 12 拓展项）
 
-下表将传统语言学类别逐项挂到 `formal/Dao/Core/WenSemantics/GrammarDynamicsMap.lean`（`#[]` 零公理，待合入）与 `wen/crates/daoli-wen-skin/src/classical/general/grammar_runtime.rs` / `wen_general` CLI（待合入）的真实声明名上。既有 `Dao.Core` 底座模块均已在 `main` 上。
+下表将传统语言学类别逐项挂到 [`formal/Dao/Core/WenSemantics/GrammarDynamicsMap.lean`](../../../formal/Dao/Core/WenSemantics/GrammarDynamicsMap.lean)（`#[]` 零公理）与 [`wen/crates/daoli-wen-skin/src/classical/general/grammar_runtime.rs`](../../../wen/crates/daoli-wen-skin/src/classical/general/grammar_runtime.rs) / [`wen_general`](../../../wen/crates/daoli-wen-skin/examples/wen_general.rs) CLI 的真实声明名上。既有 `Dao.Core` 底座模块均已在 `main` 上。
 
-| # | 语言学族别 | Lean `GrammarFamily` / `SingleCharPrimitive` | Lean `targetRef` 与核心定理（`GrammarDynamicsMap.lean`，待合入） | Rust 运行时组件与 `wen_general` CLI（待合入） | 既有 `main` 底座模块 |
+| # | 语言学族别 | Lean `GrammarFamily` / `SingleCharPrimitive` | Lean `targetRef` 与核心定理（[`GrammarDynamicsMap.lean`](../../../formal/Dao/Core/WenSemantics/GrammarDynamicsMap.lean)） | Rust 运行时组件与 `wen_general` CLI | 既有 `main` 底座模块 |
 |---|---|---|---|---|---|
 | 1 | 名词与载体（Nominal / Carrier） | `nominalCarrier` / `ming`（`名`，`U+540D`） | `SituationOperator.CarrierSort / UnifiedDynamicsBus.DynSys` | `SingleCharGrammarRegistry`（`载`/`境`/`窗`/`垣`） | [`SituationOperator.lean`](../../../formal/Dao/Core/WenSemantics/SituationOperator.lean) · [`UnifiedDynamicsBus.lean`](../../../formal/Dao/Core/Structure/UnifiedDynamicsBus.lean) |
 | 2 | 动词与情境收窄（Verb / Situation Narrowing） | `verbSituationNarrowing` / `dong`（`动`，`U+52A8`） | `SituationOperator.SitOp.narrow / situationNarrowComp`；`roleBoundSitOpPreservesNarrowing` | `SitOpRoleFrame`、`SingleCharGrammarRegistry`（`动`/`流`/`轨`） | [`SituationOperator.lean`](../../../formal/Dao/Core/WenSemantics/SituationOperator.lean) |
@@ -99,13 +99,13 @@
 
 ### 3.1 端点约定差异（如实记录，防止跨层误读）
 
-| 层 | 所在文件（待合入） | `定`（`BandAbove`） | `悖`（`BandBelow`） | `缺`（灰区 `BandGray`） | 映射到 `Openness.TriVerdict` |
+| 层 | 所在文件 | `定`（`BandAbove`） | `悖`（`BandBelow`） | `缺`（灰区 `BandGray`） | 映射到 `Openness.TriVerdict` |
 |---|---|---|---|---|---|
-| **Lean 形式层** | `formal/Dao/Core/WenSemantics/GradableScaleDrift.lean` | 严格 `high < x` | 严格 `x < low` | **闭灰区** `[low, high]` | `GradableVerdict.toTriVerdict`（`ding→allow`，`bei→reject`，`que\|wei→openLocus`） |
-| **Rust 运行时** | `wen/crates/daoli-wen-skin/src/classical/general/grammar_runtime.rs` | 严格 `high < x` | 严格 `x < low` | **闭灰区** `[low, high]` | `GradableVerdict::to_tri_verdict`（`ef08bc7b` 已修正为 `Bei => "reject"`，对齐 `Openness.TriVerdict`） |
-| **General 《文》语料** | `wen/examples/general/ideal_wen_scale_drift.gwen` | 闭 `high ≤ x` | 闭 `x ≤ low` | **开灰区** `low < x < high` | 纯 `.gwen` 四态归纳 `度判\|IwsVerdict`（`定`/`悖`/`缺`/`未`） |
+| **Lean 形式层** | [`formal/Dao/Core/WenSemantics/GradableScaleDrift.lean`](../../../formal/Dao/Core/WenSemantics/GradableScaleDrift.lean) | 严格 `high < x` | 严格 `x < low` | **闭灰区** `[low, high]` | `GradableVerdict.toTriVerdict`（`ding→allow`，`bei→reject`，`que\|wei→openLocus`） |
+| **Rust 运行时** | [`wen/crates/daoli-wen-skin/src/classical/general/grammar_runtime.rs`](../../../wen/crates/daoli-wen-skin/src/classical/general/grammar_runtime.rs) | 严格 `high < x` | 严格 `x < low` | **闭灰区** `[low, high]` | `GradableVerdict::to_tri_verdict`（`ef08bc7b` 已修正为 `Bei => "reject"`，对齐 `Openness.TriVerdict`） |
+| **General 《文》语料** | [`wen/examples/general/ideal_wen_scale_drift.gwen`](../../../wen/examples/general/ideal_wen_scale_drift.gwen) | 闭 `high ≤ x` | 闭 `x ≤ low` | **开灰区** `low < x < high` | 纯 `.gwen` 四态归纳 `度判\|IwsVerdict`（`定`/`悖`/`缺`/`未`） |
 
-> 注：两套端点约定各自内部严格一致且均不把灰区塌缩为布尔值；未来若建 `GradableScaleDrift.lean` ↔ `ideal_wen_scale_drift.gwen` 跨核桥时，胶水层须显式声明开/闭端点转换（如 `low < x < high` 对应严格区间而非闭区间），严禁混同边界等号情形。
+> 注：两套端点约定各自内部严格一致且均不把灰区塌缩为布尔值；[`ScaleDriftBridge.lean`](../../../wen/bridges/general/ScaleDriftBridge.lean) 在自然数尺度上显式执行开/闭端点转换（`iws_band_above_monotone` 经 `high = 0` 分支与 `high - 1 < x` 移位；`iws_band_below_antitone` 经 `x < low + 1` 统一移位），严禁混同边界等号情形。
 
 ### 3.2 三层组件与核心定理对照
 
@@ -131,7 +131,7 @@
 
 > **符号约定**：`已桥接` = 在 [`general_bridges_ledger.json`](../../../wen/bridges/general/general_bridges_ledger.json) 中通过 `GeneralGuard.run` 零公理校验；`待桥接` = 已同时存在纯 `理` `.gwen` 证明与 `Dao` Lean 定理，尚未写入 `wen/bridges/general/` 跨核胶水层；`语料自证` = 作为导言/组合/教学演示在 `.gwen` 内部完整证成。
 
-### 4.1 导言谱：`ideal_wen_prelude.gwen`（`DAO-IDEAL-WEN-PRELUDE` / `DaoIdealWenPrelude`，待合入 `c05dc0e7`）
+### 4.1 导言谱：[`ideal_wen_prelude.gwen`](../../../wen/examples/general/ideal_wen_prelude.gwen)（`DAO-IDEAL-WEN-PRELUDE` / `DaoIdealWenPrelude`，`c05dc0e7`）
 
 - 校验：`stratum=0` · `wall_bits=0`（纯 `理`）· `dual_edition_verified=true` · `face_hex=e86622eb3b0653d5...` · `root_hex=b4c21b06ec7f1c34...` · `notations_after=9` · `prec_edges=4` · `derived_rules=["推守动保境"]` · 复合 `字`：`守动|iwp_guard_narrow`、`移垣|iwp_moving_boundary`。
 
@@ -139,26 +139,26 @@
 |---|---|---|---|---|
 | `判异不等\|iwp_nat_ne_of_beq_false` | 两个 `数` 满足 `beq = false` | 二者不等（`¬ a = b`） | —（判等引理） | 基础算术（语料自证） |
 | `动合保境\|iwp_narrow_comp_preserves_ctx` | 两个保境情境收窄算子 | 复合算子仍保境（`守动` 之基） | — | [`SituationOperator.lean`](../../../formal/Dao/Core/WenSemantics/SituationOperator.lean)（待桥接） |
-| `所像保等变\|iwp_suo_image_equivariant` | 等变映射与源态动作 | `所` 像随作用等变保持 | — | `GrammarDynamicsMap.suoImageRespectsDynHom`（待合入，待桥接） |
-| `者切片保闭\|iwp_zhe_slice_closed` | 子载体切片与封闭步进 | 切片在步进下保持封闭 | `扩载破旧衡\|iwp_expansion_breaks_old_inv` | `GrammarDynamicsMap.zheSliceRestrictedUnderExpansion`（待合入，待桥接） |
-| `使改轨见证\|iwp_causative_redirects_traj` | 显式受动 vs 外科干预模型 | 具体轨迹分岔见证 | 同篇内构造对比 | `GrammarDynamicsMap.interventionRedirectsTrajectory`（待合入，待桥接） |
-| `其歧归缺\|iwp_ambiguous_anaphora_que` | 焦点栈存在 `(depth, weight)` 平票 | 解析结果为 `缺`，绝不猜测 | 同篇平票见证 | `GrammarDynamicsMap.ambiguousAnaphoraNeverGuesses`（待合入，待桥接） |
-| `其独归定\|iwp_unique_anaphora_ding` | 焦点栈有唯一最高优先候选 | 解析结果为 `定` | `其歧归缺` | `GrammarDynamicsMap.uniqueFocusResolvesCleanly`（待合入，待桥接） |
-| `扩载破旧衡\|iwp_expansion_breaks_old_inv` | 非保守扩域引入漏边 | 旧不变量被显式击穿 | 本条即反例见证 | `GrammarDynamicsMap.expansionSplitsOldZheSliceWitness`（待合入，待桥接） |
+| `所像保等变\|iwp_suo_image_equivariant` | 等变映射与源态动作 | `所` 像随作用等变保持 | — | [`GrammarDynamicsMap.lean`](../../../formal/Dao/Core/WenSemantics/GrammarDynamicsMap.lean) `suoImageRespectsDynHom`（待桥接） |
+| `者切片保闭\|iwp_zhe_slice_closed` | 子载体切片与封闭步进 | 切片在步进下保持封闭 | `扩载破旧衡\|iwp_expansion_breaks_old_inv` | [`GrammarDynamicsMap.lean`](../../../formal/Dao/Core/WenSemantics/GrammarDynamicsMap.lean) `zheSliceRestrictedUnderExpansion`（待桥接） |
+| `使改轨见证\|iwp_causative_redirects_traj` | 显式受动 vs 外科干预模型 | 具体轨迹分岔见证 | 同篇内构造对比 | [`GrammarDynamicsMap.lean`](../../../formal/Dao/Core/WenSemantics/GrammarDynamicsMap.lean) `interventionRedirectsTrajectory`（待桥接） |
+| `其歧归缺\|iwp_ambiguous_anaphora_que` | 焦点栈存在 `(depth, weight)` 平票 | 解析结果为 `缺`，绝不猜测 | 同篇平票见证 | [`GrammarDynamicsMap.lean`](../../../formal/Dao/Core/WenSemantics/GrammarDynamicsMap.lean) `ambiguousAnaphoraNeverGuesses`（待桥接） |
+| `其独归定\|iwp_unique_anaphora_ding` | 焦点栈有唯一最高优先候选 | 解析结果为 `定` | `其歧归缺` | [`GrammarDynamicsMap.lean`](../../../formal/Dao/Core/WenSemantics/GrammarDynamicsMap.lean) `uniqueFocusResolvesCleanly`（待桥接） |
+| `扩载破旧衡\|iwp_expansion_breaks_old_inv` | 非保守扩域引入漏边 | 旧不变量被显式击穿 | 本条即反例见证 | [`GrammarDynamicsMap.lean`](../../../formal/Dao/Core/WenSemantics/GrammarDynamicsMap.lean) `expansionSplitsOldZheSliceWitness`（待桥接） |
 | `交序异果见证\|iwp_order_swap_changes_result` | 非交换二步组合 | 调换顺序改变输出 | 本条即反例见证 | [`UnifiedDynamicsBus.lean`](../../../formal/Dao/Core/Structure/UnifiedDynamicsBus.lean)（待桥接） |
 | `辨词异义见证\|iwp_vocab_split_separates` | 两种操作在观测下分岔 | 逼出词义分化（`辨` 替 `析`） | 本条即反例见证 | [`OpenCarrierDynamics.lean`](../../../formal/Dao/Core/Structure/OpenCarrierDynamics.lean)（待桥接） |
 | `守动保境\|iwp_guard_narrow_preserves_ctx` | 复合 `字` `守动` 展开 | 保持境约束 | — | 复合 `字` 派生（语料自证） |
 | `守动合演\|iwp_guard_narrow_step_demo` | 派生推式 `推守动保境` | 单步推进演示 | — | 派生推式演示（语料自证） |
 
-### 4.2 度阈移顺谱：`ideal_wen_scale_drift.gwen`（`DAO-IDEAL-WEN-SCALE-DRIFT` / `DaoIdealWenScaleDrift`，待合入 `c05dc0e7`）
+### 4.2 度阈移顺谱：[`ideal_wen_scale_drift.gwen`](../../../wen/examples/general/ideal_wen_scale_drift.gwen)（`DAO-IDEAL-WEN-SCALE-DRIFT` / `DaoIdealWenScaleDrift`，`c05dc0e7`）
 
 - 校验：`stratum=0` · `wall_bits=0`（纯 `理`）· `dual_edition_verified=true` · `face_hex=3a98704309d97b19...` · `root_hex=af8e422c7e5fb5ef...` · `notations_after=10` · `prec_edges=5` · `derived_rules=["推阈上顺"]` · 四态归纳：`度判|IwsVerdict`（`定`/`悖`/`缺`/`未`）、`度观|IwsObs`、`阈带|IwsBand`（注意闭 `high ≤ x` / `x ≤ low` 与开灰区 `low < x < high` 约定）。
 
 | `字`（`zh\|en`） | 所需境 | 推出之`字`/结论 | 缺前提反例见证 | 对应 `Dao` 定理与桥接状态 |
 |---|---|---|---|---|
-| `阈上顺律\|iws_band_above_monotone` | `x ≤ y` 且 `high ≤ x` | `high ≤ y` | `逆顺自悖见证` | `GradableScaleDrift.bandAboveMonotoneCoherent`（待合入，端点差异见 §3.1，待桥接） |
+| `阈上顺律\|iws_band_above_monotone` | `x ≤ y` 且 `high ≤ x` | `high ≤ y` | `逆顺自悖见证` | [`GradableScaleDrift.lean`](../../../formal/Dao/Core/WenSemantics/GradableScaleDrift.lean) `bandAboveMonotoneCoherent`（**已桥接**：[`ScaleDriftBridge.lean`](../../../wen/bridges/general/ScaleDriftBridge.lean)） |
 | `阈上成顺\|iws_band_above_is_monotone` | 阈带 `阈带\|IwsBand` | `阈上` 谓词满足 `顺` | `逆顺自悖见证` | `GradableScaleDrift.bandAboveMonotoneCoherent`（待桥接） |
-| `阈下逆律\|iws_band_below_antitone` | `x ≤ y` 且 `y ≤ low` | `x ≤ low` | `逆顺自悖见证` | `GradableScaleDrift.bandBelowAntitone`（待桥接） |
+| `阈下逆律\|iws_band_below_antitone` | `x ≤ y` 且 `y ≤ low` | `x ≤ low` | `逆顺自悖见证` | [`GradableScaleDrift.lean`](../../../formal/Dao/Core/WenSemantics/GradableScaleDrift.lean) `bandBelowAntitone`（**已桥接**：[`ScaleDriftBridge.lean`](../../../wen/bridges/general/ScaleDriftBridge.lean)） |
 | `阈下成逆顺\|iws_band_below_is_antitone` | 阈带 `阈带\|IwsBand` | `阈下` 谓词满足逆顺 | — | `GradableScaleDrift.bandBelowAntitone`（待桥接） |
 | `灰区不双判\|iws_band_disjoint_above_below` | `low < high` | 不可能同时 `BandAbove` 与 `BandBelow` | — | `GradableScaleDrift.bandNeverBothAboveAndBelow`（待桥接） |
 | `阈上归定\|iws_above_evals_to_ding` | `high ≤ x` | 观测求值为 `定` | — | `GradableScaleDrift.evalBandDingIff`（待桥接） |
@@ -171,17 +171,17 @@
 | `逆顺自悖见证\|iws_nonmonotone_contradiction_witness` | 无 `顺` 约束之校准 | `x ≤ y` 却 `holds x ∧ ¬ holds y` | 本条即反例见证 | `GradableScaleDrift.nonMonotoneThresholdSelfContradiction`（待桥接） |
 | `阈移旧判失效见证\|iws_drift_invalidates_old_ding_witness` | 不变态 `x=5` + 非协变漂移 | `[2,4]`（`定`）→ `[4,7]`（`缺`）→ `[6,8]`（`悖`） | 本条即反例见证 | `GradableScaleDrift.uncalibratedDriftInvalidatesOldClaim`（待桥接） |
 
-### 4.3 谱系一（核之律）：`canon_01_kernel_laws.gwen`（`DAO-CANON-01-KERNEL-LAWS` / `DaoCanon01KernelLaws`，待合入 `0ed900c3`）
+### 4.3 谱系一（核之律）：[`canon_01_kernel_laws.gwen`](../../../wen/examples/general/canon_01_kernel_laws.gwen)（`DAO-CANON-01-KERNEL-LAWS` / `DaoCanon01KernelLaws`，`0ed900c3`）
 
 - 校验：`stratum=0` · `wall_bits=0`（纯 `理`）· `dual_edition_verified=true` · `face_hex=30ecedd1b879a874...` · `root_hex=43018e1dccceb8db...` · 共 17 律（36 声明）。
 
 | `字`（`zh\|en`） | 所需境 | 推出之`字`/结论 | 缺前提反例见证 | 对应 `Dao` 定理与桥接状态 |
 |---|---|---|---|---|
 | `核判异则不等\|ck_nat_ne_of_beq_false` | `beq = false` | `¬ a = b` | — | 基础判等（语料自证） |
-| `闭蕴破证\|ck_agree_refutes_closed_cert` | 同读两态且真值相反 | 驳倒一切可靠且完备的封闭证书 | 本条即反例见证 | [`Observation.lean`](../../../formal/Dao/Core/Kernel/Observation.lean) `agreeRefutesClosedCert`（待桥接） |
+| `闭蕴破证\|ck_agree_refutes_closed_cert` | 同读两态且真值相反 | 驳倒一切可靠且完备的封闭证书 | 本条即反例见证 | [`Observation.lean`](../../../formal/Dao/Core/Kernel/Observation.lean) `agreeRefutesClosedCert`（**已桥接**：[`KernelCanonBridge.lean`](../../../wen/bridges/general/KernelCanonBridge.lean)） |
 | `纤维无裂始可闭\|ck_closed_iff_not_fiber_split` | 读出等价与命题谓词 | 封闭 ↔ 无纤维分裂 | `闭蕴破证` | [`Observation.lean`](../../../formal/Dao/Core/Kernel/Observation.lean) `closedIffNotFiberSplit`（待桥接） |
 | `读出判\|ck_split_refutes_reads_off` | 存在 `FiberSplit` | 否定 `ReadsOff` 判据 | 本条即反例见证 | [`Observation.lean`](../../../formal/Dao/Core/Kernel/Observation.lean) `fiberSplitRefutesReadsOff`（待桥接） |
-| `核大极最大\|ck_gfp_greatest`、`核大极展\|ck_gfp_unfold`、`核大极敛\|ck_gfp_fold`、`大极展敛\|ck_gfp_unfold_fold` | 单调算子 `F` 与后不动点 `K` | 最大不动点最大性、展开、折叠与双向展敛 | `gfpRejectsStepOutState`（Lean） | [`Fixpoint.lean`](../../../formal/Dao/Core/Kernel/Fixpoint.lean) `gfpGreatest` / `gfpPostfixed` / `gfpPrefixed` / `gfpFixed`（待桥接） |
+| `核大极最大\|ck_gfp_greatest`、`核大极展\|ck_gfp_unfold`、`核大极敛\|ck_gfp_fold`、`大极展敛\|ck_gfp_unfold_fold` | 单调算子 `F` 与后不动点 `K` | 最大不动点最大性、展开、折叠与双向展敛 | `gfpRejectsStepOutState`（Lean） | [`Fixpoint.lean`](../../../formal/Dao/Core/Kernel/Fixpoint.lean) `gfpGreatest` / `gfpPostfixed` / `gfpPrefixed` / `gfpFixed`（`ck_gfp_unfold_fold` **已桥接**：[`KernelCanonBridge.lean`](../../../wen/bridges/general/KernelCanonBridge.lean)） |
 | `验不推常\|ck_prefix_split_leaks_bad` | 前缀分裂与无误报监控 | 有限前缀警报必漏放坏轨（`验 ⊭`） | 本条即反例见证 | [`FiniteLog.lean`](../../../formal/Dao/Core/Kernel/FiniteLog.lean) `splitPassesBad` · [`Boundaries.lean`](../../../formal/Dao/Core/Kernel/Boundaries.lean) `soundPrefixMonitorPassesBad`（待桥接） |
 | `独不推义\|ck_normative_non_entailment` | 动力学同时相容冲突价值取向 | 动力学单独推不出该选哪一种（`独 ⊭`） | `耦律可推义反例` | [`Boundaries.lean`](../../../formal/Dao/Core/Kernel/Boundaries.lean) `ParamIndep.notEntails`（待桥接） |
 | `耦律可推义反例\|ck_coupled_law_entails_counterexample` | 去掉价值独立性（耦合律） | 可推出单一选择（证 `独` 之独立前提不可省） | 本条即反例见证 | [`Boundaries.lean`](../../../formal/Dao/Core/Kernel/Boundaries.lean) `independentNecessaryCountermodel`（待桥接） |
@@ -189,7 +189,7 @@
 | `展不归\|ck_unfolds_never_returns`、`核展开保域\|ck_unfolds_keeps_on`、`对角展不归\|ck_diagonal_unfolds_never_returns` | 构造性步进 `k + (n + 1)` 与 `Unfolds` | 展开永不回返旧项并保持域内 | — | [`Openness.lean`](../../../formal/Dao/Core/Kernel/Openness.lean) `Unfolds.keepsOn` / `Unfolds.neverReturns`（待桥接） |
 | `续接分岔见证\|ck_continuation_handoff_split_witness` | 相同前缀、更换续接目标 | 产出相反结果（续接依赖后续） | 本条即反例见证 | [`Continuation.lean`](../../../formal/Dao/Core/Kernel/Continuation.lean) `exactSummaryIffSame`（待桥接） |
 
-### 4.4 谱系二（耗散之律）：`canon_02_dissipation_laws.gwen`（`DAO-CANON-02-DISSIPATION-LAWS` / `DaoCanon02DissipationLaws`，待合入 `0ed900c3`）
+### 4.4 谱系二（耗散之律）：[`canon_02_dissipation_laws.gwen`](../../../wen/examples/general/canon_02_dissipation_laws.gwen)（`DAO-CANON-02-DISSIPATION-LAWS` / `DaoCanon02DissipationLaws`，`0ed900c3`）
 
 - 校验：`stratum=0` · `wall_bits=0`（纯 `理`）· `dual_edition_verified=true` · `face_hex=6d1928fe812616ff...` · `root_hex=269f17b2444216d4...` · 共 16 律（27 声明）。
 
@@ -205,7 +205,7 @@
 | `非消去尺度反例\|cd_bool_or_not_right_cancellative` | `boolOrScale` | 违反右消去律（`true ∨ true = false ∨ true`） | 本条即反例见证 | [`OrderedScale.lean`](../../../formal/Dao/Core/Dissipation/OrderedScale.lean) `boolOrScaleNotRightCancellative`（待桥接） |
 | `逃逸破封见证\|cd_storage_escape_witness` | 存在未封漏径 | 守恒性被逃逸打破 | 本条即反例见证 | [`StorageEscape.lean`](../../../formal/Dao/Core/Dissipation/StorageEscape.lean) `boundedStorageEscape` / `boundedStorageNotViable`（待桥接） |
 
-### 4.5 谱系三与四（结构与通信）：`canon_03_structure_comm.gwen`（`DAO-CANON-03-STRUCTURE-COMM` / `DaoCanon03StructureComm`，待合入 `c677f36f`）
+### 4.5 谱系三与四（结构与通信）：[`canon_03_structure_comm.gwen`](../../../wen/examples/general/canon_03_structure_comm.gwen)（`DAO-CANON-03-STRUCTURE-COMM` / `DaoCanon03StructureComm`，`c677f36f`）
 
 - 校验：`stratum=0` · `wall_bits=0`（纯 `理`）· `dual_edition_verified=true` · `face_hex=9a5b37613ff2e81d...` · `root_hex=05dfa46efb7cec89...` · 共 27 律（含辅助算术/探边/鸽笼引理）。
 
@@ -221,7 +221,7 @@
 | `两中恒同\|cs_same_central_all_t`、`删后可复判\|cs_local_regen_recovery` | 两个种子被动中心读数恒同 | 无外延公理形式下，仅靠中心读数无法判定删后可复原性 | 本条即分岔见证 | [`LocalRegeneration.lean`](../../../formal/Dao/Core/Communication/LocalRegeneration.lean) `sameCentral` / `centralSplit` / `repairReadableIff`（待桥接） |
 | `探针定分见证\|cs_probe_cycle_separates_witness` | 被动日志重合之双世界 | 主动探针分开底层世界 | 本条即分离见证 | [`LocalRegeneration.lean`](../../../formal/Dao/Core/Communication/LocalRegeneration.lean) `repairIffSupport`（待桥接） |
 
-### 4.6 谱系五（生生与对齐）：`canon_04_alignment_shengsheng.gwen`（`DAO-CANON-04-ALIGNMENT-SHENGSHENG` / `DaoCanon04AlignmentShengsheng`，待合入 `c677f36f`）
+### 4.6 谱系五（生生与对齐）：[`canon_04_alignment_shengsheng.gwen`](../../../wen/examples/general/canon_04_alignment_shengsheng.gwen)（`DAO-CANON-04-ALIGNMENT-SHENGSHENG` / `DaoCanon04AlignmentShengsheng`，`c677f36f`）
 
 - 校验：`stratum=0` · `wall_bits=0`（纯 `理`）· `dual_edition_verified=true` · `face_hex=2932d086d731399a...` · `root_hex=f27f98b12451f181...` · 共 13 律。
 
@@ -234,11 +234,11 @@
 | `渔步守账\|ca_fish_step_ledger`、`小湖晚收败绩\|ca_fishery_late_stop_fails` | 4 尾亲鱼小湖，收船损 1 尾 | 第一网后收船保留 2 尾（一对）；第二网后收船仅剩 1 尾失败 | 本条即晚收败绩 | [`MultiSeasonRegen.lean`](../../../formal/Dao/Alignment/Theory/MultiSeasonRegen.lean) `sustainableCorridorInvariant` / `broodCollapseExact`（待桥接） |
 | `生生相容展敛\|ca_persistent_compat_unfold` | `PersistentCompat` 单调算子 | 最大后不动展开充要刻画 | `盲视自损反例` | [`CompatCore.lean`](../../../formal/Dao/Alignment/Theory/CompatCore.lean) `persistentCompatOp` / `PersistentCompat`（待桥接） |
 | `代际交接留余见证\|ca_generational_handoff_margin` | 交接传递状态 + 剩余余量 | 留余则后继可复；丢余则断裂 | 本条含丢余反例 | [`Handoff.lean`](../../../formal/Dao/Core/Kernel/Handoff.lean) `handoffIff`（待桥接） |
-| `盲视自损反例\|ca_blind_success_consumes_base` | 第一季日志同为 `(10, 0)` | 一轨补足底基，一轨掏空；无误报监控对之致盲 | 本条即自损反例见证 | [`MultiSeasonRegen.lean`](../../../formal/Dao/Alignment/Theory/MultiSeasonRegen.lean) `twoBaySeasonOneLogEq` / `singleSeasonLogSplitsMultiSeasonFate`（待桥接） |
+| `盲视自损反例\|ca_blind_success_consumes_base` | 第一季日志同为 `(10, 0)` | 一轨补足底基，一轨掏空；无误报监控对之致盲 | 本条即自损反例见证 | [`MultiSeasonRegen.lean`](../../../formal/Dao/Alignment/Theory/MultiSeasonRegen.lean) `singleSeasonLogSplitsMultiSeasonFate`（**已桥接**：[`AlignmentCanonBridge.lean`](../../../wen/bridges/general/AlignmentCanonBridge.lean)） |
 
-### 4.7 既有 Wave 1–4 语料（7 篇，已在 `main`）与 7 座零公理 `GeneralGuard` 跨核桥
+### 4.7 既有 Wave 1–4 语料与 **12 座**零公理 `GeneralGuard` 跨核桥
 
-全部 7 篇既有语料与 7 座 `#[]` 零公理桥的权威明细见 [`STRUCTURES-AND-DYNAMICS-MAP.zh.md`](STRUCTURES-AND-DYNAMICS-MAP.zh.md) §2.6、§3 与 [`general_bridges_ledger.json`](../../../wen/bridges/general/general_bridges_ledger.json)（`export/GeneralCorpus.lean`，10 单元 / 183 律 / 183 导出锥）。以下仅列 7 座已过 `GeneralGuard.run` 的桥 ID 与靶标：
+全部 7 篇既有语料、Phase-5A 五卷正典（`wen/examples/general/canon/`）与 12 座 `#[]` 零公理桥的权威明细见 [`STRUCTURES-AND-DYNAMICS-MAP.zh.md`](STRUCTURES-AND-DYNAMICS-MAP.zh.md) §2.6、§3 与 [`general_bridges_ledger.json`](../../../wen/bridges/general/general_bridges_ledger.json)（[`GeneralCorpus.lean`](../../../wen/bridges/general/export/GeneralCorpus.lean)，29 单元 / 417 律 / 417 导出锥）。以下列全部 12 座已过 `GeneralGuard.run` 的桥 ID 与靶标：
 
 | # | 桥 ID | `wen`（`zh\|en` · 所在语料） | `Dao` 靶标定理 | 方向 | 桥文件 |
 |---|---|---|---|---|---|
@@ -249,6 +249,11 @@
 | 5 | `inst_level_id` | `阶代换恒等律\|inst_level_id` · [`xing_dependent_and_noether_laws.gwen`](../../../wen/examples/general/xing_dependent_and_noether_laws.gwen) | `Dao.Core.WenSemantics.XingDependentMeta.instLevelId` | `both` | [`XingLevelBridge.lean`](../../../wen/bridges/general/XingLevelBridge.lean) |
 | 6 | `monoid_orbit_refl` | `幺轨自反\|monoid_orbit_refl` · [`open_carrier_and_monoid.gwen`](../../../wen/examples/general/open_carrier_and_monoid.gwen) | `Dao.Core.Structure.UnifiedDynamicsBus.monoidReachRefl` | `both` | [`OpenCarrierMonoidBridge.lean`](../../../wen/bridges/general/OpenCarrierMonoidBridge.lean) |
 | 7 | `monoid_orbit_trans` | `幺轨传递\|monoid_orbit_trans` · [`open_carrier_and_monoid.gwen`](../../../wen/examples/general/open_carrier_and_monoid.gwen) | `Dao.Core.Structure.UnifiedDynamicsBus.monoidReachTrans` | `both` | [`OpenCarrierMonoidBridge.lean`](../../../wen/bridges/general/OpenCarrierMonoidBridge.lean) |
+| 8 | `iws_band_above_monotone` | `阈上顺律\|iws_band_above_monotone` · [`ideal_wen_scale_drift.gwen`](../../../wen/examples/general/ideal_wen_scale_drift.gwen) | `Dao.Core.WenSemantics.GradableScaleDrift.bandAboveMonotoneCoherent` | `wen_from_dao` | [`ScaleDriftBridge.lean`](../../../wen/bridges/general/ScaleDriftBridge.lean) |
+| 9 | `iws_band_below_antitone` | `阈下逆律\|iws_band_below_antitone` · [`ideal_wen_scale_drift.gwen`](../../../wen/examples/general/ideal_wen_scale_drift.gwen) | `Dao.Core.WenSemantics.GradableScaleDrift.bandBelowAntitone` | `wen_from_dao` | [`ScaleDriftBridge.lean`](../../../wen/bridges/general/ScaleDriftBridge.lean) |
+| 10 | `ck_agree_refutes_closed_cert` | `闭蕴破证\|ck_agree_refutes_closed_cert` · [`canon_01_kernel_laws.gwen`](../../../wen/examples/general/canon_01_kernel_laws.gwen) | `Dao.Core.Kernel.Observation.agreeRefutesClosedCert` | `wen_from_dao` | [`KernelCanonBridge.lean`](../../../wen/bridges/general/KernelCanonBridge.lean) |
+| 11 | `ck_gfp_unfold_fold` | `大极展敛\|ck_gfp_unfold_fold` · [`canon_01_kernel_laws.gwen`](../../../wen/examples/general/canon_01_kernel_laws.gwen) | `Dao.Core.Kernel.Fixpoint.gfpFixed` | `wen_from_dao` | [`KernelCanonBridge.lean`](../../../wen/bridges/general/KernelCanonBridge.lean) |
+| 12 | `ca_blind_success_consumes_base` | `盲视自损反例\|ca_blind_success_consumes_base` · [`canon_04_alignment_shengsheng.gwen`](../../../wen/examples/general/canon_04_alignment_shengsheng.gwen) | `Dao.Alignment.Theory.MultiSeasonRegen.singleSeasonLogSplitsMultiSeasonFate` | `wen_from_dao` | [`AlignmentCanonBridge.lean`](../../../wen/bridges/general/AlignmentCanonBridge.lean) |
 
 其余 4 篇既有 Wave 1–4 纯 `理` 语料：[`finite_log_readable.gwen`](../../../wen/examples/general/finite_log_readable.gwen)、[`transform_information_laws.gwen`](../../../wen/examples/general/transform_information_laws.gwen)、[`stratified_meta_level1.gwen`](../../../wen/examples/general/stratified_meta_level1.gwen)、[`stratified_l0_binders_meta.gwen`](../../../wen/examples/general/stratified_l0_binders_meta.gwen)（当前尚未加入 `general_bridges_ledger.json`，待按需架桥）。
 
@@ -268,7 +273,7 @@
 
 ### 5.2 永久数学边界与可计算性限制（不可靠加工程消除）
 
-1. **一般无界等价与无界反例搜索不可判定**：Phase-A 的 `GradableDriftTracker`（`grammar_runtime.rs`，待合入）与 Wave 4 [`counterexample.rs`](../../../wen/crates/daoli-wen-skin/src/classical/general/counterexample.rs) 均只覆盖有界载体/给定观测轨；任意无穷域或高阶谓词的自动语义等价判定与自动反例综合在一般意义下不可判定，搜不到只能记为 `未`（`unmapped_yet`）。
+1. **一般无界等价与无界反例搜索不可判定**：Phase-A 的 `GradableDriftTracker`（[`grammar_runtime.rs`](../../../wen/crates/daoli-wen-skin/src/classical/general/grammar_runtime.rs)）与 Wave 4 [`counterexample.rs`](../../../wen/crates/daoli-wen-skin/src/classical/general/counterexample.rs) 均只覆盖有界载体/给定观测轨；任意无穷域或高阶谓词的自动语义等价判定与自动反例综合在一般意义下不可判定，搜不到只能记为 `未`（`unmapped_yet`）。
 2. **分层自指边界**（[`SelfReferenceBoundary.lean`](../../../formal/Dao/Core/Structure/SelfReferenceBoundary.lean)）：有限非空无环定义图必留基元，否则必成环（`acyclicFinDefGraphHasPrimitive` / `totalFinDefGraphHasCycle`）；对否定封闭的代码空间不存在内部全称自真谓词（`noTotalSelfTruthPredicate`）。
 3. **双不推边界**（[`Boundaries.lean`](../../../formal/Dao/Core/Kernel/Boundaries.lean)）与**开放对角边界**（[`Openness.lean`](../../../formal/Dao/Core/Kernel/Openness.lean)）：`验 ⊭`（前缀分裂漏坏轨）、`独 ⊭`（动力学推不出价值取舍）、`gapUnsaid` / `Unfolds.neverReturns`。
 4. **TCB 与连续无穷维边界**：形式化元理论（含 `XingUnifiedMeta.lean` 与 52 例差分对齐）尚未下沉至 `rustc`/LLVM 可信计算基；无穷维非线性 PDE / Sobolev 弱解亦未纳入。
@@ -280,4 +285,4 @@
   - **`L5`（`partial`）**：`TR2` I 与 `AD1` II-A 已闭环；外部真实 OSS II-B 仍敞开（`v2` 已隔离，`v3` `NO_W1_SPLIT_OBSERVED`，`v4` Gate 0 触发 `SUPPLY_LIMITED` `5 < 16` 条 green-CI 配对；最新进度见 [`docs/LOOP.md`](../../LOOP.md)）。
   - **`L10`（`open`）**：`MIR-RRI-1` 与 `MIR-RRI-2`（`BenFPR 0.3600`）已证伪 `Arm3_LiveMirror`；`MIR-RRI-3` 与 `MIR-HW-P1` 仍为 `0` 人类运行（`PENDING_HUMAN_RUNS`）。
   - **`L11`（`open`）**：受控/NOAA 为 `Mixed`、`Q6` 为 `DEFEATED`；真实多 LLM / 人类机构 `Q10` / `Q13`–`Q15` 仍为 `PENDING_LIVE_RUNS`。
-- **Phase-B 待办**：由 integrator 按顺序 cherry-pick 上述 6 条 Phase-A 提交，接线 `Core.lean` / `INDEX.md` / `layers.toml`，将本文「（待合入）」行内路径升级为实时相对链接，并新增 `GeneralGuard` 零公理跨核桥（如 `GradableScaleDrift` / `canon_01..04` 代表律）。
+- **Phase-B 完成记录**：已按序 cherry-pick 全部 8 条 Phase-A 提交至 `main`（`5a9f51abcd493772566f795fcfa67080674d2dad`）之上，完成 [`Dao.Core`](../../../formal/Dao/Core.lean) / [`formal/INDEX.md`](../../../formal/INDEX.md) / [`general_compiler.rs`](../../../wen/crates/daoli-wen-skin/tests/general_compiler.rs) / [`export_general_bridges.rs`](../../../wen/crates/daoli-wen-referee/examples/export_general_bridges.rs) 接线，刷新 [`GeneralCorpus.lean`](../../../wen/bridges/general/export/GeneralCorpus.lean)（29 单元 / 417 律 / 417 导出锥），并新增 5 座严格 `#[]` `GeneralGuard` 跨核桥（[`ScaleDriftBridge.lean`](../../../wen/bridges/general/ScaleDriftBridge.lean)、[`KernelCanonBridge.lean`](../../../wen/bridges/general/KernelCanonBridge.lean)、[`AlignmentCanonBridge.lean`](../../../wen/bridges/general/AlignmentCanonBridge.lean)），使总账 [`general_bridges_ledger.json`](../../../wen/bridges/general/general_bridges_ledger.json) 增至 **12 座**零公理跨核桥；本文所有相对链接均已升级为实时链接。
