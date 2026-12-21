@@ -75,3 +75,23 @@ if(wasm) test('增倍、合书、分段都用浏览器核。换法后，旧证�
   assert.throws(()=>check(prose('order').replace('易其次','以其所得，增')),/实得 9/);
   assert.equal(check(prose('classic')).root,check(prose('mixed')).root);
 });
+
+if(wasm) test('所得可以继续造法。换层、换空位和换掉所交的法都能辨认',async()=>{
+  const check=await reader(readFileSync(wasm));
+  const p=check(prose('make')), q=check(prose('iterate'));
+  assert.equal(p.zh,q.zh);
+  assert.equal(p.root,q.root);
+  const text=prose('make').trimEnd()+'\n\n'+prose('continue');
+  const next=check(text), packet=manuscript(next);
+  assert.deepEqual(reopen(packet,check),next);
+  assert.match(next.zh,/承法4 \(术复 数\)/u);
+  assert.match(next.readings.at(-1).detail,/3 ─进八→ 11/u);
+  assert.throws(()=>reopen(packet.replace('承法4 (术复 数)','承法4 (术重 数)'),check),/重写/u);
+  assert.throws(()=>check(text.replace('得十一','得十')),/第8句.*实得 11/u);
+  const levels=prose('levels');
+  assert.match(check(levels).readings.at(-1).detail,/左行 6 步，右行 9 步/u);
+  assert.match(check(levels.replace('二次','3次').replace('三次','2次')).readings.at(-1).detail,/右行 8 步/u);
+  const slots=prose('slot');
+  assert.match(check(slots).zh,/例2两止异/u);
+  assert.match(check(slots.replace('乙, □','□, 乙')).zh,/律问2/u);
+});

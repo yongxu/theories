@@ -3,7 +3,12 @@ import {fromLetters} from './art_letters.mjs';
 
 import {trial} from './art_order.mjs';
 
-const orderMode=new URLSearchParams(location.search).get('example')==='order';
+const example=new URLSearchParams(location.search).get('example');
+const orderMode=example==='order', makeMode=example==='make';
+const samples=makeMode?{make:'原文',iterate:'合书',levels:'两读',slot:'留空'}:
+  orderMode?{order:'增倍',altered:'分段',notation:'合书'}:{classic:'文言',mixed:'合书',new:'造字'};
+const files=Object.keys(samples);
+let continuation;
 const $=id=>document.getElementById(id);
 const editor=$('source');
 const drafts=[];
@@ -15,6 +20,7 @@ function message(id,text,error=false){
 function clear(text){
   page=null;
   $('compare-orders').hidden=true;
+  $('resume').hidden=true;
   $('trials').replaceChildren();
   $('out').replaceChildren();
   $('handoff').hidden=true;
@@ -68,9 +74,29 @@ function show(verified){
     $('out').append(vocabulary);
   }
   $('compare-orders').hidden=!orderMode||!drafts.slice(0,3).includes(active);
+  if(makeMode) suggest();
   $('handoff').hidden=false;
   $('ids').textContent='陈述与公开定义 · FaceId\n'+page.face+'\n整篇含证明 · RootId\n'+page.root;
   $('native').textContent=page.zh;
+}
+// A continuation and a change of assumptions both open fresh, editable
+// drafts. Only the kernel supplies the answer, including after an edit.
+function suggest(){
+  let source=editor.value;
+  const defs='凡法，施之二次，谓之复。\n凡法，施之三次，谓之参。';
+  const switched='凡法，施之三次，谓之复。\n凡法，施之二次，谓之参。';
+  if(source.startsWith(defs)||source.startsWith(switched)){
+    const first=source.startsWith(defs);
+    $('suggestion').textContent='只换「复」与「参」的定义，保留后面每个字。原来的反例还管用吗？';
+    $('extend').textContent='互换两字的定义';
+    source=source.replace(first?defs:switched,first?switched:defs);
+  }else if(source.trimEnd().endsWith('所得之法，可复用以造法乎？')){
+    $('suggestion').textContent='给所得之法取名「进四」，再用「复」造出「进八」。从三起，能得十一吗？';
+    $('extend').textContent='另起续稿，接写四句';
+    source=source.trimEnd()+'\n\n'+continuation;
+  }else return;
+  $('resume').hidden=false;
+  $('extend').onclick=()=>choose(add('续稿 '+(drafts.length-files.length+1),source));
 }
 function verify(){
   clear('正在核对…');
@@ -86,6 +112,7 @@ function verify(){
 function choose(d,accepted){
   active=d;
   editor.value=d.text;
+  if(makeMode) editor.rows=Math.max(6,Math.min(14,d.text.trim().split('\n').length+1));
   for(const item of drafts) item.btn.setAttribute('aria-pressed',String(d===item));
   $('omitted').textContent=d.notes;
   if(accepted) show(accepted);
@@ -131,7 +158,7 @@ function wire(){
     editor.focus();
   };
   $('new').onclick=()=>{
-    choose(add('草稿 '+(drafts.length-2),'篇曰新篇。\n'));
+    choose(add('草稿 '+(drafts.length-files.length+1),'篇曰新篇。\n'));
     editor.focus();
     editor.setSelectionRange(editor.value.length,editor.value.length);
   };
@@ -147,14 +174,14 @@ function wire(){
     try{
       if(file.size>1024*1024) throw new Error('请选不超过 1 MiB 的本地稿。');
       const text=new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer());
-      if(file.name.endsWith('.txt')) return choose(add('来稿 '+(drafts.length-2),text));
+      if(file.name.endsWith('.txt')) return choose(add('来稿 '+(drafts.length-files.length+1),text));
       if(text.startsWith('; 原文　')){
         const checked=reopen(text,check);
-        return choose(add('来稿 '+(drafts.length-2),checked.source),checked);
+        return choose(add('来稿 '+(drafts.length-files.length+1),checked.source),checked);
       }
       const imported=fromLetters(text);
       if(!imported.text.includes('\n')) throw new Error(imported.skipped.join('\n'));
-      choose(add('承前 '+(drafts.length-2),imported.text,imported.skipped.join('\n')));
+      choose(add('承前 '+(drafts.length-files.length+1),imported.text,imported.skipped.join('\n')));
     }catch(e){message('notice','未接入，仍保留当前稿。'+e.message,true);}
   };
 }
@@ -173,7 +200,7 @@ function compareTrials(){
     for(const [i,p] of pages.entries()){
       const entry=el('div');
       const btn=el('button',drafts[i].label+' ↗','link');
-      btn.onclick=()=>choose(add('试稿 '+(drafts.length-2),p.source),p);
+      btn.onclick=()=>choose(add('试稿 '+(drafts.length-files.length+1),p.source),p);
       entry.append(btn);
       for(const line of p.readings.slice(-2)) entry.append(el('p',line.detail.split('\n')[0]));
       out.append(entry);
@@ -182,7 +209,15 @@ function compareTrials(){
 }
 
 async function start(){
-  if(orderMode){
+  if(makeMode){
+    document.title='复之又复 · 文';
+    $('next').href='./art.html';
+    $('next').textContent='读相承';
+    document.querySelector('h1').textContent='复之又复';
+    document.querySelector('.heading p').textContent='一法行两遍，谓之复。倘若连「造法」这件事也做两遍，所得之法又能拿来做什么？';
+    editor.rows=6;
+    continuation=await (await asset('./art_continue.txt')).text();
+  }else if(orderMode){
     document.title='易其次 · 文';
     $('other').href='./art.html';
     $('other').textContent='读相承';
@@ -194,10 +229,9 @@ async function start(){
     $('n').onchange=()=>$('trials').replaceChildren();
     $('try').onclick=compareTrials;
   }
-  const files=orderMode?['order','altered','notation']:['classic','mixed','new'];
   const examples=await Promise.all(files.map(async name=>
     (await asset('./art_'+name+'.txt')).text()));
-  (orderMode?['增倍','分段','合书']:['文言','合书','造字']).forEach((label,i)=>add(label,examples[i]));
+  files.forEach((name,i)=>add(samples[name],examples[i]));
   wire();
   choose(drafts[0]);
   try {check=await reader(await (await asset('./wen_art.wasm')).arrayBuffer());}

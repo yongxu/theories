@@ -53,3 +53,8 @@ details {margin-top:.85rem}
   #trials:not(:empty) {grid-template-columns:1fr}
   header .tools {gap:.52rem;font-size:.86rem}
 }
+
+#resume {margin:1.3rem 0 1rem;padding-left:1rem;border-left:2px solid var(--rust)}
+#resume h2 {font:600 1.2rem var(--serif)}
+#resume p {margin:.4rem 0 .75rem;line-height:1.65;font-family:var(--serif)}
+#out .entry p {overflow-wrap:anywhere}

@@ -12,7 +12,7 @@
 <body>
 <header><nav class="wrap bar">
   <a class="brand" href="./across.html"><span>文</span>同字异用</a>
-  <div class="tools"><a id="other" href="./art.html?example=order" target="_blank" rel="noopener">读增与倍</a><a href="#how">写法小引</a><button id="open">接一篇</button><input id="file" type="file" accept=".txt,.wenz" hidden></div>
+  <div class="tools"><a id="next" href="./art.html?example=make" target="_blank" rel="noopener">读复与重</a><a id="other" href="./art.html?example=order" target="_blank" rel="noopener">读增与倍</a><a href="#how">写法小引</a><button id="open">接一篇</button><input id="file" type="file" accept=".txt,.wenz" hidden></div>
 </nav></header>
 <main class="wrap">
   <noscript>需要 JavaScript 和 WebAssembly 在本机核对正文。</noscript>
@@ -27,6 +27,11 @@
       <textarea id="source" spellcheck="false" rows="13" maxlength="16384" autocomplete="off"></textarea>
       <div class="bar controls"><div class="tools"><button class="primary" id="check">核对全篇</button><button id="flip" hidden>倒转 ∘ 的约定</button></div><button class="link" id="save">存原文</button></div>
       <p id="notice" role="status"></p><p id="omitted"></p>
+      <section id="resume" hidden>
+        <h2>下一笔</h2>
+        <p id="suggestion"></p>
+        <button id="extend"></button>
+      </section>
       <section id="compare-orders" hidden>
         <div class="bar"><h2>换个起数试两稿</h2>
           <div class="tools"><label for="n">从</label><select id="n" aria-label="试算起数"></select><button id="try">试算</button></div>
@@ -44,6 +49,9 @@
         <button id="add">把这四句添在篇末</button>
         <p>「甲、乙之继」也可写成「继(甲,乙)」。连用中缀时请加括号。后缀记号先读，起首的「先…而后…」最后合。英文中缀与字母名之间留空格。</p>
         <p>要立律，用「律曰某。」起句，接「凡…，若…，则…。」。前提适用于每个起点。接着写「证曰，甲，得…，得乙。」或用等号连接各步。每步至多换一处。若展开就相同，可写「证曰，展之。」</p>
+        <p>「凡法，施之二次，谓之复。」立一造法。若参指连施三次，「参之又复」先得参(f)，再取复(参(f))。「以复施于造法参」则把参本身用两次，写作复[法](参, f)，即参(参(f))。两句都接「，谓之某。」命名。</p>
+        <p>「继(□, g)」把当前法填在前面，g 留在后面。复[法](继(□, g), f) 从 f 出发。每轮都把上一轮所得填入 □。同一括号里的几个 □ 指同一个法。</p>
+        <p>「今有增法，重之，得何法？」约定增为加一。紧接「名之曰进四。」再写「今有进四法，复之，得何法？」。数法可以交给造法，也可施于数，如「今有三，进四，得七。」。「施之」指刚所得或命名的数法。</p>
         <p>「有二法焉」引入自然数上的两法。可写「益其一」「自加」或「不足二则益其二，余则自加」。加数可取零到八，分界可取一到八。</p>
         <p>「今有三，先增而后倍，得几何？」先问一路。「易其次，得几何？」换序重算。「以其所得，增，得几何？」承接一路的结果。若已有两路，请写「取前者所得」或「取后者所得」。</p>
         <p>这里的「同有所增」指两法分别作用于原数都使它增大。写「凡数，其序皆不可易乎？」可追问所有自然数。之后另写「今有…」再起。试算各步限零至三十二，归纳证明不限于这些数。</p>
