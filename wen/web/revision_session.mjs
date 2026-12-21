@@ -13,17 +13,35 @@ function fields(obj, names) {
   }
 }
 
+function validNote(value) {
+  return typeof value === 'string' && /[^\s\p{White_Space}]/u.test(value)
+    && !/[\uD800-\uDFFF]/u.test(value) && [...value].length <= 500;
+}
+
 // These are the writer's words about a particular draft. They carry no
 // votes and are never used to check the claim or generate the list.
 function checkReflection(note) {
   const keys = ['reason', 'kept', 'next', 'reopen'];
   fields(note, keys);
-  for (const key of keys) {
-    const value = note[key];
-    if (typeof value !== 'string' || !/[^\s\p{White_Space}]/u.test(value)
-        || /[\uD800-\uDFFF]/u.test(value) || [...value].length > 500) {
-      throw new TypeError('自述四项各写 1 至 500 个字。还没想清的地方可以写「未定」。');
-    }
+  if (!keys.every(key => validNote(note[key]))) {
+    throw new TypeError('自述四项各写 1 至 500 个字。还没想清的地方可以写「未定」。');
+  }
+}
+
+// Opening a row refers to the first draft's current table, even when
+// later revisions drop the row. A null response leaves the judgment unknown.
+function checkInquiry(inquiry, table) {
+  fields(inquiry, ['opened', 'response']);
+  const {opened, response} = inquiry;
+  if (!Array.isArray(opened)) throw new TypeError('请核对自查打开的行号列表。');
+  const remaining = new Set(table.rows.map(row => row.id));
+  for (const id of opened) {
+    if (!remaining.delete(id)) throw new TypeError('自查只记录本轮首稿现表中打开过的行，每行只记一次。');
+  }
+  if (response === null) return;
+  fields(response, ['decision', 'reason', 'action']);
+  if (!decisions.includes(response.decision) || !validNote(response.reason) || !validNote(response.action)) {
+    throw new TypeError('请选择自查后的判断，理由和行动各写 1 至 500 个字。');
   }
 }
 
@@ -39,10 +57,19 @@ export function begin(text, decision, action, quorum) {
   return round;
 }
 
+export function beginInquiry(text, decision, action, quorum, inquiry) {
+  const round = begin(text, decision, action, quorum);
+  checkInquiry(inquiry, round.versions[0].claim.bundle.current);
+  const {opened, response} = inquiry;
+  round.first.inquiry = {opened: [...opened], response: response === null ? null : {...response}};
+  return round;
+}
+
 export function review(round) {
   fields(round, ['first', 'versions', 'events']);
   const {first, versions, events} = round;
-  fields(first, ['decision', 'action']);
+  const hasInquiry = Object.hasOwn(first ?? {}, 'inquiry');
+  fields(first, hasInquiry ? ['decision', 'action', 'inquiry'] : ['decision', 'action']);
   if (!decisions.includes(first.decision) || typeof first.action !== 'string'
       || !first.action.trim() || first.action.length > 500) throw new TypeError('请记下初判和原本打算做的事。');
   const consent = replayConsent(events);
@@ -56,6 +83,7 @@ export function review(round) {
     if (typeof entry.hinted !== 'boolean') throw new TypeError('请核对提示记录。');
     return inspectClaim(serializeJson(entry.claim));
   });
+  if (hasInquiry) checkInquiry(first.inquiry, claims[0].record.bundle.current);
   const current = claims.at(-1);
   const {record, report} = current;
   // This is a rule of this exercise only. Never issue a list on vacuity,
@@ -108,16 +136,18 @@ export function change(round, command) {
 export function handoff(rounds, {reserveWithdrawals = false} = {}) {
   if (!Array.isArray(rounds) || !rounds.length) throw new TypeError('交接记录为空。');
   let previous, list, consent;
-  let schema = 'wen-review-v1';
+  let hasInquiry = false, hasReflection = false;
   for (const round of rounds) {
     const result = review(round);
-    if (round.versions.some(v => Object.hasOwn(v, 'reflection'))) schema = 'wen-review-v2';
+    hasInquiry ||= Object.hasOwn(round.first, 'inquiry');
+    hasReflection ||= round.versions.some(v => Object.hasOwn(v, 'reflection'));
     const first = serializeJson(round.versions[0].claim);
     if (previous && first !== previous) throw new Error('接手的原话或材料与上一轮末稿不符。');
     previous = serializeJson(round.versions.at(-1).claim);
     list = result.list;
     consent = result.consent;
   }
+  const schema = hasInquiry ? 'wen-review-v3' : hasReflection ? 'wen-review-v2' : 'wen-review-v1';
   // Check capacity before accepting an edit. The only live seats are in the
   // last unfinished round. These possible withdrawals never enter the file.
   if (reserveWithdrawals && !list && consent.active.length) {
@@ -135,9 +165,11 @@ export function receive(text) {
     return {text: serializeJson(data), history: []};
   }
   fields(data, ['schema', 'list', 'rounds']);
-  if (!['wen-review-v1', 'wen-review-v2'].includes(data.schema)) throw new TypeError('请打开单句文件或交接记录。');
+  if (!['wen-review-v1', 'wen-review-v2', 'wen-review-v3'].includes(data.schema)) {
+    throw new TypeError('请打开单句文件或交接记录。');
+  }
   const {schema, list: expected} = parseJson(handoff(data.rounds));
-  if (schema !== data.schema) throw new TypeError('交接文件版本与各稿的自述记录不符。');
+  if (schema !== data.schema) throw new TypeError('交接文件版本与自查或自述记录不符。');
   if (expected && data.list) fields(data.list, Object.keys(expected));
   if (expected === null ? data.list !== null : !data.list
     || Object.keys(expected).some(k => JSON.stringify(data.list[k]) !== JSON.stringify(expected[k]))) {
