@@ -82,3 +82,27 @@ test('第三人推翻第二人的修订，保留历次初判，拒收断开的�
   wire.list.checkRows.push('down');
   assert.throws(() => receive(JSON.stringify(wire)), /清单/);
 });
+
+test('重送旧同意保留原版和原序号，撤回与改稿后都不能复活', () => {
+  const start = endorse(begin(usable, '接受', '核实柜机状态', 1), '乙');
+  const retry = r => change(r, {type: 'redeliver', actor: '乙'});
+  const withdrawn = retry(change(start, {type: 'withdraw', actor: '乙'}));
+  const revised = retry(change(start, {type: 'reconsider', text: arrived}));
+  for (const r of [withdrawn, revised]) {
+    assert.deepEqual(r.events.at(-1), start.events[1]);
+    const saved = receive(handoff([r]));
+    assert.deepEqual(review(saved.history[0]).consent.active, []);
+    assert.throws(() => execute(r), /席位/);
+  }
+  assert.deepEqual(review(execute(endorse(withdrawn, '乙'))).list.actors, ['乙']);
+});
+
+test('移位后只更换摘要的反事实，仍然推翻改过一次的原话', () => {
+  const prw = readFileSync(new URL('../web/revision-prw.json', import.meta.url), 'utf8');
+  const start = begin(prw, '怀疑', '查看原文件', 1);
+  assert.deepEqual(review(start).current.report.counterexamples, ['old', 'digest_only']);
+  const text = reviseClaim(prw, '只要「规格与回执吻合」且「文件摘要仍吻合」，就「能定位到声明开头」。');
+  const next = change(start, {type: 'reconsider', text});
+  assert.deepEqual(review(next).current.report.counterexamples, ['digest_only']);
+  assert.throws(() => execute(endorse(next, '甲')), /不足以支持/);
+});

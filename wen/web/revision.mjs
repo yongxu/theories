@@ -38,7 +38,7 @@ function download(text, name) {
   setTimeout(() => URL.revokeObjectURL(a.href), 30000);
 }
 
-let history = [], round = null, source, example, loadNumber = 0;
+let history = [], round = null, source, example, loadNumber = 0, savedState;
 const examples = document.querySelectorAll('[data-example]');
 const kind = {holds: '表内成立', pending: '待核', refuted: '有反例', vacuous: '没有同真行'};
 const valueOf = v => v === null ? '未知' : v ? '是' : '否';
@@ -61,7 +61,7 @@ function showTable({record, rule, report}) {
     ? '当时看不见' + missing.map(id => '「' + itemLabel(table.columns, id) + '」').join('、')
       + '。要按这句话行动，还得找到及时取得这些消息的办法。'
     : '这句话用到的条件都列为当时可见。')
-    : (visible ? '当时只知道「' + visible + '」。' : '当时没有可见条件。') + '记下初判后，再看各行的实际结果。';
+    : (visible ? '当时可见的条件为「' + visible + '」。' : '当时没有可见条件。') + '记下初判后，再看各行的实际结果。';
   $('visibility').className = round && missing.length ? 'warning' : '';
   const headings = el('tr');
   for (const title of ['情形', ...columns.map(c => itemLabel(table.columns, c.id)), round ? outcome : '实际结果']) {
@@ -74,7 +74,7 @@ function showTable({record, rule, report}) {
     if (counter) tr.className = 'counter';
     tr.append(el('td', round ? (counter ? '反例 · ' : '') + itemLabel(table.rows, row.id) : '第 ' + (i + 1) + ' 行'));
     for (const c of columns) tr.append(el('td', valueOf(row.values[c.id])));
-    tr.append(el('td', round ? valueOf(rule.action === null ? row.answer : row.ok[rule.action]) : '待揭示'));
+    tr.append(el('td', round ? valueOf(rule.action === null ? row.answer : row.ok[rule.action]) : '待复核'));
     $('evidence').append(tr);
   }
   $('result').hidden = !round;
@@ -121,9 +121,11 @@ function showConsent({current, consent, ready, list}) {
   const n = consent.active.length, missing = consent.quorum - n;
   const enough = current.report.kind === 'holds';
   const unavailable = {refuted: '原话有反例', pending: '仍有未决情形', vacuous: '缺少同真行'};
+  const recent = round.events.at(-1);
+  const ignored = consent.ignored.has(round.events.length - 1);
   $('status').textContent = list ? '已生成清单' : !enough ? unavailable[current.report.kind] :
     ready ? '可以生成清单' : '还需 ' + missing + ' 席同意';
-  $('reason').textContent = '门槛 ' + consent.quorum + ' 席，已有 ' + n + ' 席同意。' +
+  $('reason').textContent = (ignored ? recent.actor + '的旧票未计入。' : '') + '门槛 ' + consent.quorum + ' 席，已有 ' + n + ' 席同意。' +
     (!enough ? '须在现表内成立，且至少有一行条件与结果同真。' : '本表支持此稿，仍需独立复查。');
   $('seats').replaceChildren();
   for (const actor of ['甲', '乙', '丙']) {
@@ -139,6 +141,12 @@ function showConsent({current, consent, ready, list}) {
       b.setAttribute('aria-label', actor + label);
       b.dataset.positive = String(!yes);
       row.append(b);
+      if (!yes && round.events.some(e => e.type === 'endorse' && e.actor === actor)) {
+        const retry = button('重送旧票', () => update({type: 'redeliver', actor}));
+        retry.setAttribute('aria-label', actor + '重送旧票');
+        retry.dataset.positive = 'true';
+        row.append(retry);
+      }
     }
     $('seats').append(row);
   }
@@ -171,8 +179,13 @@ function showTrail() {
         details.append(el('p', (changes.length ? changes.join('、') + '有变化。' : '未见实质变化。') + old));
       }
     });
-    const steps = r.events.slice(1).map(e => e.type === 'execute' ? '生成清单' : e.type === 'reconsider'
-      ? '改至稿 ' + e.version : '稿 ' + e.version + ' ' + e.actor + (e.type === 'withdraw' ? '撤回' : '同意') + ' #' + e.seq);
+    const steps = r.events.slice(1).map((e, index) => {
+      if (e.type === 'execute') return '生成清单';
+      if (e.type === 'reconsider') return '改至稿 ' + e.version;
+      const late = consent.ignored.has(index + 1);
+      return '稿 ' + e.version + ' ' + e.actor + (e.type === 'withdraw' ? '撤回' : '同意')
+        + ' #' + e.seq + (late ? '（旧消息未计）' : '');
+    });
     if (steps.length) details.append(el('p', steps.join(' → ')));
     details.append(el('p', '末稿计入的同意为' + (consent.active.join('、') || '零席') + '。'));
     $('trail').prepend(details);
@@ -180,7 +193,7 @@ function showTrail() {
 }
 
 function render(resetEditor = false) {
-  const state = round && review(round);
+  const state = savedState = round && review(round);
   const current = state ? state.current : inspectClaim(source);
   $('desk').hidden = false;
   $('save').disabled = !round && !history.length;
@@ -191,7 +204,7 @@ function render(resetEditor = false) {
   $('version').textContent = '第 ' + (history.length + 1) + ' 轮　/　'
     + (round ? '第 ' + round.versions.length + ' 稿' : history.length ? '接手的末稿' : '待核原话');
   $('sentence').textContent = current.record.sentence;
-  $('note').textContent = example === 'vote' ? '表内的旧票不可撤回。页面上的三席只决定是否生成练习清单。' : '';
+  $('note').textContent = example === 'vote' && current.record.bundle.current.question === '能解除刹车并重新授权吗？' ? '表内的旧票不可撤回。页面上的三席只决定是否生成练习清单。' : '';
   showTable(current);
   if (!state) return;
   if (resetEditor) $('revision').value = current.record.sentence;
@@ -203,7 +216,7 @@ function render(resetEditor = false) {
 
 function dirty() {
   return round && !$('editing').hidden &&
-    $('revision').value.trim() !== round.versions.at(-1).claim.sentence;
+    $('revision').value.trim() !== round.versions.at(-1).claim.sentence.trim();
 }
 function syncDraft() {
   const pending = dirty();
@@ -211,10 +224,9 @@ function syncDraft() {
   $('revise').disabled = !pending;
   for (const id of ['save', 'single', 'replace', 'next']) $(id).disabled = pending;
   for (const button of $('seats').querySelectorAll('[data-positive=true]')) button.disabled = pending;
-  const state = review(round);
-  $('execute').disabled = pending || !(state.ready || state.list);
+  $('execute').disabled = pending || !(savedState.ready || savedState.list);
   $('execute').textContent = pending ? '先保存新稿或放弃修改'
-    : state.list ? '再次下载复核清单' : '生成并下载复核清单';
+    : savedState.list ? '再次下载复核清单' : '生成并下载复核清单';
 }
 $('revision').oninput = syncDraft;
 $('undo').onclick = () => {
@@ -280,7 +292,7 @@ $('start').onsubmit = guard(event => {
 $('hint').onclick = guard(() => update({type: 'hint'}));
 $('revise').onclick = guard(() => {
   const sentence = $('revision').value.trim();
-  if (sentence === review(round).current.record.sentence) throw new Error('原话尚未改变。');
+  if (!dirty()) throw new Error('原话尚未改变。');
   update({type: 'reconsider', text: reviseClaim(currentText(), sentence)});
 });
 $('single').onclick = guard(() => download(currentText(), 'claim'));

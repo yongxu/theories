@@ -64,6 +64,12 @@ export function change(round, command) {
   else if (type === 'reconsider') {
     versions.push(version(text));
     events.push({type, version: v + 1});
+  } else if (type === 'redeliver') {
+    const old = events.findLast(e => e.type === 'endorse' && e.actor === actor);
+    if (!old || (old.version === v && old.seq === consent.latest[actor])) {
+      throw new Error('没有已失效的同意可以重送。');
+    }
+    events.push({...old}); // Redelivery keeps both the original version and sequence.
   } else if (type === 'execute') events.push({type, version: v});
   else if (type === 'endorse' || type === 'withdraw') {
     events.push({type, actor, version: v, seq: consent.latest[actor] + 1});

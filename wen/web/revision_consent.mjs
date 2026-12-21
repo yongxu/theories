@@ -23,7 +23,7 @@ export function replayConsent(events) {
 
   let version = 1, executed = null;
   const latest = {甲: 0, 乙: 0, 丙: 0};
-  const endorsements = new Set(), seen = new Map();
+  const endorsements = new Set(), seen = new Map(), ignored = new Set();
   const activeSeats = () => seats.filter(actor => endorsements.has(actor));
 
   for (let i = 1; i < events.length; i++) {
@@ -40,7 +40,10 @@ export function replayConsent(events) {
       const key = [event.version, actor, seq].join('/');
       if (seen.has(key) && seen.get(key) !== type) throw new Error('同席同版同序号的表态冲突。');
       seen.set(key, type);
-      if (event.version < version || seq <= latest[actor]) continue;
+      if (event.version < version || seq <= latest[actor]) {
+        ignored.add(i);
+        continue;
+      }
       latest[actor] = seq;
       if (type === 'endorse') endorsements.add(actor);
       else endorsements.delete(actor);
@@ -60,5 +63,5 @@ export function replayConsent(events) {
     }
   }
   const ready = executed === null && endorsements.size >= quorum;
-  return {version, quorum, active: activeSeats(), ready, executed, latest};
+  return {version, quorum, active: activeSeats(), ready, executed, latest, ignored};
 }

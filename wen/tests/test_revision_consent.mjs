@@ -12,7 +12,7 @@ test('沉默保留旧票，撤回使它失效，重投才会重新生效', () =>
   const voted = [proposal, endorse('乙'), endorse('甲')];
   assert.deepEqual(replay(voted), {
     version: 1, quorum: 2, active: ['甲', '乙'], ready: true,
-    latest: {甲: 1, 乙: 1, 丙: 0}, executed: null,
+    ignored: new Set(), latest: {甲: 1, 乙: 1, 丙: 0}, executed: null,
   });
   const withdrawn = [...voted, withdraw('乙')];
   assert.equal(replay(withdrawn).ready, false);
@@ -26,6 +26,7 @@ test('沉默保留旧票，撤回使它失效，重投才会重新生效', () =>
 test('首封旧票晚到也不能复活，旧撤回晚到也不取消新同意', () => {
   const late = [proposal, withdraw('乙'), endorse('甲'), endorse('乙')];
   assert.equal(replay(late).ready, false);
+  assert.deepEqual(replay(late).ignored, new Set([3]));
   const fresh = [proposal, endorse('乙', 3), endorse('甲'), withdraw('乙')];
   assert.equal(replay(fresh).ready, true);
 });
@@ -47,7 +48,7 @@ test('改判重置同意，上一版消息不得影响当前版', () => {
   const pending = [proposal, endorse('甲'), endorse('乙'), revise, endorse('丙', 9)];
   assert.deepEqual(replay(pending), {
     version: 2, quorum: 2, active: [], ready: false,
-    latest: {甲: 0, 乙: 0, 丙: 0}, executed: null,
+    ignored: new Set([4]), latest: {甲: 0, 乙: 0, 丙: 0}, executed: null,
   });
   const voted = [...pending, endorse('丙', 1, 2), endorse('甲', 1, 2), withdraw('甲')];
   assert.throws(() => replay([...voted, execute]), /当前版/);
