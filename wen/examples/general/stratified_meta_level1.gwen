@@ -1,0 +1,229 @@
+篇 DAO-STRATIFIED-META-L1 「分层一级元理论·零层项与记法边界」 「DaoStratifiedMetaLevel1」。
+
+// 严格分层（遵 SelfReferenceBoundary）：本篇位于第 1 层，
+// 显式形式化独立的第 0 层对象语言 `零层项`，零自指真谓词，零公设，纯「理」壁。
+记法 中缀 〔a〕 = 〔b〕 := (@ 同 省阶(〔a〕)) 省型(〔a〕) 〔a〕 〔b〕。
+记法 前缀 ¬ 〔P〕 := 非 〔P〕。
+记法 中缀 〔P〕 ∧ 〔Q〕 := 合 〔P〕 〔Q〕。
+定读 = 先于 ∧。
+定读 ∧ 右结合。
+定读 = 不结合。
+
+// 1. 显式归纳的零层核心项语言（变量、常量、一元包装、二元应用）
+立型 零层项|L0Term 归 零层项归|L0Term.rec : Type 0
+  | 构 零变|L0Term.var (idx : 数) : 零层项
+  | 构 零常|L0Term.const (cid : 数) : 零层项
+  | 构 零包|L0Term.wrap (tag : 数) (body : 零层项) : 零层项
+  | 构 零应|L0Term.app (fn_t : 零层项) (arg_t : 零层项) : 零层项。
+
+// 结构投影（用于零层项单射性证明）
+定义 取变号|l0_var_idx (t : 零层项) : 数 :=
+  析 t 归 (λ (_ : 零层项) => 数) {
+    | 零变 (idx) => idx
+    | 零常 (_cid) => 0
+    | 零包 (_tag _body _ih) => 0
+    | 零应 (_fn _arg _ih1 _ih2) => 0
+  }。
+
+定义 取包体|l0_wrap_body (t : 零层项) : 零层项 :=
+  析 t 归 (λ (_ : 零层项) => 零层项) {
+    | 零变 (idx) => 零变 idx
+    | 零常 (cid) => 零常 cid
+    | 零包 (_tag body _ih) => body
+    | 零应 (fn_t _arg _ih1 _ih2) => fn_t
+  }。
+
+定义 取应左|l0_app_fn (t : 零层项) : 零层项 :=
+  析 t 归 (λ (_ : 零层项) => 零层项) {
+    | 零变 (idx) => 零变 idx
+    | 零常 (cid) => 零常 cid
+    | 零包 (_tag body _ih) => body
+    | 零应 (fn_t _arg _ih1 _ih2) => fn_t
+  }。
+
+定义 取应右|l0_app_arg (t : 零层项) : 零层项 :=
+  析 t 归 (λ (_ : 零层项) => 零层项) {
+    | 零变 (idx) => 零变 idx
+    | 零常 (cid) => 零常 cid
+    | 零包 (_tag body _ih) => body
+    | 零应 (_fn arg_t _ih1 _ih2) => arg_t
+  }。
+
+律曰 零变单射|l0_var_inj (m : 数) (n : 数) (h : 零变 m = 零变 n) : m = n
+  证 := (@ 同映 1 1) 零层项 数 取变号 (零变 m) (零变 n) h。
+
+律曰 零包体单射|l0_wrap_body_inj (tag : 数) (a : 零层项) (b : 零层项)
+  (h : 零包 tag a = 零包 tag b) : a = b
+  证 := (@ 同映 1 1) 零层项 零层项 取包体 (零包 tag a) (零包 tag b) h。
+
+// 2. 零层代换与结构归纳恒等律、复合律、外延律
+定义 零代换|l0_subst (rho : 数 → 零层项) (t : 零层项) : 零层项 :=
+  析 t 归 (λ (_ : 零层项) => 零层项) {
+    | 零变 (idx) => rho idx
+    | 零常 (cid) => 零常 cid
+    | 零包 (tag _body ih) => 零包 tag ih
+    | 零应 (_fn _arg ih_f ih_a) => 零应 ih_f ih_a
+  }。
+
+定义 恒代换|l0_id_env (idx : 数) : 零层项 := 零变 idx。
+
+律曰 代换恒等律|l0_subst_id (t : 零层项) : 零代换 恒代换 t = t
+  证 :=
+    析 t 归 (λ (s : 零层项) => 零代换 恒代换 s = s) {
+      | 零变 (idx) => (@ 同反 1) 零层项 (零变 idx)
+      | 零常 (cid) => (@ 同反 1) 零层项 (零常 cid)
+      | 零包 (tag body ih) =>
+        (@ 同映 1 1) 零层项 零层项 (零包 tag) (零代换 恒代换 body) body ih
+      | 零应 (fn_t arg_t ih_f ih_a) =>
+        (@ 同双映 1 1 1) 零层项 零层项 零层项 零应
+          (零代换 恒代换 fn_t) fn_t
+          (零代换 恒代换 arg_t) arg_t
+          ih_f ih_a
+    }。
+
+律曰 代换复合律|l0_subst_comp
+  (sigma : 数 → 零层项) (rho : 数 → 零层项) (t : 零层项) :
+  零代换 sigma (零代换 rho t) = 零代换 (λ (i : 数) => 零代换 sigma (rho i)) t
+  证 :=
+    析 t 归 (λ (s : 零层项) =>
+      零代换 sigma (零代换 rho s) = 零代换 (λ (i : 数) => 零代换 sigma (rho i)) s) {
+      | 零变 (idx) => (@ 同反 1) 零层项 (零代换 sigma (rho idx))
+      | 零常 (cid) => (@ 同反 1) 零层项 (零常 cid)
+      | 零包 (tag body ih) =>
+        (@ 同映 1 1) 零层项 零层项 (零包 tag)
+          (零代换 sigma (零代换 rho body))
+          (零代换 (λ (i : 数) => 零代换 sigma (rho i)) body)
+          ih
+      | 零应 (fn_t arg_t ih_f ih_a) =>
+        (@ 同双映 1 1 1) 零层项 零层项 零层项 零应
+          (零代换 sigma (零代换 rho fn_t))
+          (零代换 (λ (i : 数) => 零代换 sigma (rho i)) fn_t)
+          (零代换 sigma (零代换 rho arg_t))
+          (零代换 (λ (i : 数) => 零代换 sigma (rho i)) arg_t)
+          ih_f ih_a
+    }。
+
+律曰 代换外延律|l0_subst_ext
+  (rho1 : 数 → 零层项) (rho2 : 数 → 零层项)
+  (hExt : ∀ (i : 数), rho1 i = rho2 i)
+  (t : 零层项) :
+  零代换 rho1 t = 零代换 rho2 t
+  证 :=
+    析 t 归 (λ (s : 零层项) => 零代换 rho1 s = 零代换 rho2 s) {
+      | 零变 (idx) => hExt idx
+      | 零常 (cid) => (@ 同反 1) 零层项 (零常 cid)
+      | 零包 (tag body ih) =>
+        (@ 同映 1 1) 零层项 零层项 (零包 tag)
+          (零代换 rho1 body) (零代换 rho2 body) ih
+      | 零应 (fn_t arg_t ih_f ih_a) =>
+        (@ 同双映 1 1 1) 零层项 零层项 零层项 零应
+          (零代换 rho1 fn_t) (零代换 rho2 fn_t)
+          (零代换 rho1 arg_t) (零代换 rho2 arg_t)
+          ih_f ih_a
+    }。
+
+// 3. 严格优先级序阶（非自反、非对称、传递）
+定义 序阶|prec_lt (rank : 数 → 数) (op1 : 数) (op2 : 数) : 理境 :=
+  严小 (rank op1) (rank op2)。
+
+律曰 定读非自反|prec_irrefl (rank : 数 → 数) (op : 数) :
+  ¬ (序阶 rank op op)
+  证 :=
+    继不自逾 (rank op)。
+
+律曰 定读非对称|prec_asymm (rank : 数 → 数) (op1 : 数) (op2 : 数)
+  (h : 序阶 rank op1 op2) :
+  ¬ (序阶 rank op2 op1)
+  证 :=
+    λ (hRev : 序阶 rank op2 op1) =>
+      小非逾 (rank op1) (rank op2) h
+        (逾传 (rank op2) (数继 (rank op2)) (rank op1) (逾继 (rank op2)) hRev)。
+
+律曰 定读传递|prec_trans (rank : 数 → 数) (op1 : 数) (op2 : 数) (op3 : 数)
+  (h12 : 序阶 rank op1 op2) (h23 : 序阶 rank op2 op3) :
+  序阶 rank op1 op3
+  证 :=
+    逾传 (数继 (rank op1)) (rank op2) (rank op3)
+      h12
+      (逾传 (rank op2) (数继 (rank op2)) (rank op3) (逾继 (rank op2)) h23)。
+
+// 4. 记法展开单射保异，与漏槽失单射反例
+定义 单射|Injective 设阶 u v (A : Type u) (B : Type v) (f : A → B) : 理境 :=
+  ∀ (x : A) (y : A), f x = f y → x = y。
+
+律曰 记法单射保异|notation_inj_preserves_ne 设阶 u v
+  (A : Type u) (B : Type v) (exp : A → B)
+  (hInj : (@ 单射 u v) A B exp)
+  (x : A) (y : A) (hNe : ¬ (x = y)) :
+  ¬ (exp x = exp y)
+  证 :=
+    λ (hEq : exp x = exp y) => hNe (hInj x y hEq)。
+
+定义 项偶|L0Pair : Type 0 := (@ 积 0 0) 零层项 零层项。
+
+// 完整双槽中缀记法展开：〔a〕 op 〔b〕 ↦ app (app (const op_tag) a) b
+定义 记法展开|expand_infix (op_tag : 数) (p : 项偶) : 零层项 :=
+  零应
+    (零应 (零常 op_tag) ((@ 积首 0 0) 零层项 零层项 p))
+    ((@ 积次 0 0) 零层项 零层项 p)。
+
+律曰 项偶同证|l0_pair_eq (p1 : 项偶) (p2 : 项偶)
+  (h1 : (@ 积首 0 0) 零层项 零层项 p1 = (@ 积首 0 0) 零层项 零层项 p2)
+  (h2 : (@ 积次 0 0) 零层项 零层项 p1 = (@ 积次 0 0) 零层项 零层项 p2) :
+  p1 = p2
+  证 :=
+    析 p1 归 (λ (a : 项偶) =>
+      ((@ 积首 0 0) 零层项 零层项 a = (@ 积首 0 0) 零层项 零层项 p2) →
+      ((@ 积次 0 0) 零层项 零层项 a = (@ 积次 0 0) 零层项 零层项 p2) →
+      a = p2) {
+      | 积立 (a1 a2) =>
+        析 p2 归 (λ (b : 项偶) =>
+          (a1 = (@ 积首 0 0) 零层项 零层项 b) →
+          (a2 = (@ 积次 0 0) 零层项 零层项 b) →
+          (@ 积立 0 0) 零层项 零层项 a1 a2 = b) {
+          | 积立 (b1 b2) =>
+            λ (hf : a1 = b1) (hs : a2 = b2) =>
+              (@ 同双映 1 1 1) 零层项 零层项 项偶
+                ((@ 积立 0 0) 零层项 零层项)
+                a1 b1 a2 b2 hf hs
+        }
+    } h1 h2。
+
+律曰 展开双单射|expand_infix_inj (op_tag : 数) :
+  (@ 单射 0 0) 项偶 零层项 (记法展开 op_tag)
+  证 :=
+    λ (p1 : 项偶) (p2 : 项偶) (hEq : 记法展开 op_tag p1 = 记法展开 op_tag p2) =>
+      项偶同证 p1 p2
+        ((@ 同映 1 1) 零层项 零层项 取应右
+          (零应 (零常 op_tag) ((@ 积首 0 0) 零层项 零层项 p1))
+          (零应 (零常 op_tag) ((@ 积首 0 0) 零层项 零层项 p2))
+          ((@ 同映 1 1) 零层项 零层项 取应左
+            (记法展开 op_tag p1) (记法展开 op_tag p2) hEq))
+        ((@ 同映 1 1) 零层项 零层项 取应右
+          (记法展开 op_tag p1) (记法展开 op_tag p2) hEq)。
+
+律曰 中缀保异|expand_infix_preserves_ne (op_tag : 数)
+  (p1 : 项偶) (p2 : 项偶) (hNe : ¬ (p1 = p2)) :
+  ¬ (记法展开 op_tag p1 = 记法展开 op_tag p2)
+  证 :=
+    (@ 记法单射保异 0 0) 项偶 零层项 (记法展开 op_tag)
+      (展开双单射 op_tag) p1 p2 hNe。
+
+// 反例：漏掉第二个槽位的记法展开（同 `记法 中缀 〔a〕 ⊘ 〔b〕 := 〔a〕`）必定丧失单射性
+定义 漏槽展开|drop_slot_expand (p : 项偶) : 零层项 :=
+  零包 0 ((@ 积首 0 0) 零层项 零层项 p)。
+
+律曰 漏槽失单射|drop_slot_not_injective :
+  ¬ ((@ 单射 0 0) 项偶 零层项 漏槽展开)
+  证 :=
+    λ (hInj : (@ 单射 0 0) 项偶 零层项 漏槽展开) =>
+      继非零 0
+        ((@ 同对 1) 数 0 1
+          (零变单射 0 1
+            ((@ 同映 1 1) 项偶 零层项 (λ (p : 项偶) => (@ 积次 0 0) 零层项 零层项 p)
+              ((@ 积立 0 0) 零层项 零层项 (零变 0) (零变 0))
+              ((@ 积立 0 0) 零层项 零层项 (零变 0) (零变 1))
+              (hInj
+                ((@ 积立 0 0) 零层项 零层项 (零变 0) (零变 0))
+                ((@ 积立 0 0) 零层项 零层项 (零变 0) (零变 1))
+                ((@ 同反 1) 零层项 (零包 0 (零变 0)))))))。

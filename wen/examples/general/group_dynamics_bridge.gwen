@@ -1,0 +1,263 @@
+篇 DAO-GROUP-DYNAMICS-BRIDGE 「群作用·等变与保活桥」 「DaoGroupDynamicsBridge」。
+
+// 通用逻辑记号与优先级（零领域硬编码，零公设，纯「理」壁）
+记法 中缀 〔a〕 = 〔b〕 := (@ 同 省阶(〔a〕)) 省型(〔a〕) 〔a〕 〔b〕。
+记法 前缀 ¬ 〔P〕 := 非 〔P〕。
+记法 中缀 〔P〕 ∧ 〔Q〕 := 合 〔P〕 〔Q〕。
+记法 中缀 〔P〕 ↔ 〔Q〕 := 合 (〔P〕 → 〔Q〕) (〔Q〕 → 〔P〕)。
+定读 = 先于 ∧。
+定读 ∧ 右结合。
+定读 ∧ 先于 ↔。
+定读 ↔ 不结合。
+定读 = 不结合。
+
+// 1. 抽象群公理、作用公理与群作用（全部显式参数化，不藏任何隐式假设）
+定义 群公理|GroupAxioms 设阶 u
+  (G : Type u) (mul : G → G → G) (e : G) (inv : G → G) : 理境 :=
+  (∀ (a : G) (b : G) (c : G), mul (mul a b) c = mul a (mul b c)) ∧
+  ((∀ (a : G), mul e a = a) ∧
+   ((∀ (a : G), mul a e = a) ∧
+    ((∀ (a : G), mul (inv a) a = e) ∧
+     (∀ (a : G), mul a (inv a) = e))))。
+
+定义 作用公理|ActionAxioms 设阶 u v
+  (G : Type u) (X : Type v) (mul : G → G → G) (e : G) (act : G → X → X) : 理境 :=
+  (∀ (x : X), act e x = x) ∧
+  (∀ (g : G) (h : G) (x : X), act (mul g h) x = act g (act h x))。
+
+定义 群作用|GroupAction 设阶 u v
+  (G : Type u) (X : Type v)
+  (mul : G → G → G) (e : G) (inv : G → G) (act : G → X → X) : 理境 :=
+  ((@ 群公理 u) G mul e inv) ∧ ((@ 作用公理 u v) G X mul e act)。
+
+// 2. 等变映射、同轨等价关系与 G-不变安全谓词
+定义 等变|Equivariant 设阶 u v w
+  (G : Type u) (X : Type v) (Y : Type w)
+  (actX : G → X → X) (actY : G → Y → Y) (f : X → Y) : 理境 :=
+  ∀ (g : G) (x : X), f (actX g x) = actY g (f x)。
+
+定义 同轨|SameOrbit 设阶 u v
+  (G : Type u) (X : Type v) (act : G → X → X) (x : X) (y : X) : 理境 :=
+  ∃ (g : G), act g x = y。
+
+定义 群不变|GInvariant 设阶 u v
+  (G : Type u) (X : Type v) (act : G → X → X) (Safe : X → 理境) : 理境 :=
+  ∀ (g : G) (x : X), Safe x → Safe (act g x)。
+
+定义 步链|iter_step 设阶 v
+  (X : Type v) (step : X → X) (n : 数) (x : X) : X :=
+  析 n 归 (λ (_ : 数) => X) {
+    | 数零 () => x
+    | 数继 (_k ih) => step ih
+  }。
+
+定义 步保安全|StepPreserves 设阶 v
+  (X : Type v) (step : X → X) (Safe : X → 理境) : 理境 :=
+  ∀ (x : X), Safe x → Safe (step x)。
+
+// 3. 恒等映射等变
+律曰 恒等变|equiv_id 设阶 u v
+  (G : Type u) (X : Type v) (act : G → X → X) :
+  (@ 等变 u v v) G X X act act (λ (x : X) => x)
+  证 :=
+    λ (g : G) (x : X) => (@ 同反 (升 v)) X (act g x)。
+
+// 4. 等变映射复合仍等变
+律曰 等变复合|equiv_comp 设阶 u v w z
+  (G : Type u) (X : Type v) (Y : Type w) (Z : Type z)
+  (actX : G → X → X) (actY : G → Y → Y) (actZ : G → Z → Z)
+  (f : X → Y) (h : Y → Z)
+  (hf : (@ 等变 u v w) G X Y actX actY f)
+  (hh : (@ 等变 u w z) G Y Z actY actZ h) :
+  (@ 等变 u v z) G X Z actX actZ (λ (x : X) => h (f x))
+  证 :=
+    λ (g : G) (x : X) =>
+      (@ 同传 (升 z)) Z (h (f (actX g x))) (h (actY g (f x))) (actZ g (h (f x)))
+        ((@ 同映 (升 w) (升 z)) Y Z h (f (actX g x)) (actY g (f x)) (hf g x))
+        (hh g (f x))。
+
+// 5. 同轨构成等价关系（自反、对称、传递——真正用到逆元与结合/乘法作用公理）
+律曰 同轨自反|orbit_refl 设阶 u v
+  (G : Type u) (X : Type v)
+  (mul : G → G → G) (e : G) (inv : G → G) (act : G → X → X)
+  (hGA : (@ 群作用 u v) G X mul e inv act)
+  (x : X) :
+  (@ 同轨 u v) G X act x x
+  证 :=
+    拆 hGA 得 (hGrp, hAct);
+    拆 hAct 得 (hActId, hActMul);
+    (@ 有立 (升 u)) G (λ (g : G) => act g x = x) e (hActId x)。
+
+律曰 同轨对称|orbit_symm 设阶 u v
+  (G : Type u) (X : Type v)
+  (mul : G → G → G) (e : G) (inv : G → G) (act : G → X → X)
+  (hGA : (@ 群作用 u v) G X mul e inv act)
+  (x : X) (y : X)
+  (hxy : (@ 同轨 u v) G X act x y) :
+  (@ 同轨 u v) G X act y x
+  证 :=
+    拆 hGA 得 (hGrp, hAct);
+    拆 hGrp 得 (hAssoc, hIdL, hIdR, hInvL, hInvR);
+    拆 hAct 得 (hActId, hActMul);
+    拆 hxy 得 (g, hg);
+    (@ 有立 (升 u)) G (λ (k : G) => act k y = x) (inv g)
+      ((@ 同传 (升 v)) X (act (inv g) y) (act (inv g) (act g x)) x
+        ((@ 同映 (升 v) (升 v)) X X (act (inv g)) y (act g x)
+          ((@ 同对 (升 v)) X (act g x) y hg))
+        ((@ 同传 (升 v)) X (act (inv g) (act g x)) (act (mul (inv g) g) x) x
+          ((@ 同对 (升 v)) X (act (mul (inv g) g) x) (act (inv g) (act g x))
+            (hActMul (inv g) g x))
+          ((@ 同传 (升 v)) X (act (mul (inv g) g) x) (act e x) x
+            ((@ 同映 (升 u) (升 v)) G X (λ (k : G) => act k x) (mul (inv g) g) e (hInvL g))
+            (hActId x))))。
+
+律曰 同轨传递|orbit_trans 设阶 u v
+  (G : Type u) (X : Type v)
+  (mul : G → G → G) (e : G) (inv : G → G) (act : G → X → X)
+  (hGA : (@ 群作用 u v) G X mul e inv act)
+  (x : X) (y : X) (z : X)
+  (hxy : (@ 同轨 u v) G X act x y)
+  (hyz : (@ 同轨 u v) G X act y z) :
+  (@ 同轨 u v) G X act x z
+  证 :=
+    拆 hGA 得 (hGrp, hAct);
+    拆 hAct 得 (hActId, hActMul);
+    拆 hxy 得 (g1, hg1);
+    拆 hyz 得 (g2, hg2);
+    (@ 有立 (升 u)) G (λ (k : G) => act k x = z) (mul g2 g1)
+      ((@ 同传 (升 v)) X (act (mul g2 g1) x) (act g2 (act g1 x)) z
+        (hActMul g2 g1 x)
+        ((@ 同传 (升 v)) X (act g2 (act g1 x)) (act g2 y) z
+          ((@ 同映 (升 v) (升 v)) X X (act g2) (act g1 x) y hg1)
+          hg2))。
+
+// 6. 等变映射保持同轨等价关系
+律曰 等变保轨|equiv_preserves_orbit 设阶 u v w
+  (G : Type u) (X : Type v) (Y : Type w)
+  (actX : G → X → X) (actY : G → Y → Y)
+  (f : X → Y)
+  (hf : (@ 等变 u v w) G X Y actX actY f)
+  (x : X) (y : X)
+  (hxy : (@ 同轨 u v) G X actX x y) :
+  (@ 同轨 u w) G Y actY (f x) (f y)
+  证 :=
+    拆 hxy 得 (g, hg);
+    (@ 有立 (升 u)) G (λ (k : G) => actY k (f x) = f y) g
+      ((@ 同传 (升 w)) Y (actY g (f x)) (f (actX g x)) (f y)
+        ((@ 同对 (升 w)) Y (f (actX g x)) (actY g (f x)) (hf g x))
+        ((@ 同映 (升 v) (升 w)) X Y f (actX g x) y hg))。
+
+// 7. 等变单步沿任意自然数步链保持等变（对 n 做真归约归纳）
+律曰 等变保步链|equiv_step_iter 设阶 u v
+  (G : Type u) (X : Type v)
+  (act : G → X → X) (step : X → X)
+  (hEqv : (@ 等变 u v v) G X X act act step)
+  (n : 数) (g : G) (x : X) :
+  (@ 步链 v) X step n (act g x) = act g ((@ 步链 v) X step n x)
+  证 :=
+    (@ 数归 0)
+      (λ (k : 数) => (@ 步链 v) X step k (act g x) = act g ((@ 步链 v) X step k x))
+      ((@ 同反 (升 v)) X (act g x))
+      (λ (k : 数) (ih : (@ 步链 v) X step k (act g x) = act g ((@ 步链 v) X step k x)) =>
+        (@ 同传 (升 v)) X
+          (step ((@ 步链 v) X step k (act g x)))
+          (step (act g ((@ 步链 v) X step k x)))
+          (act g (step ((@ 步链 v) X step k x)))
+          ((@ 同映 (升 v) (升 v)) X X step
+            ((@ 步链 v) X step k (act g x))
+            (act g ((@ 步链 v) X step k x))
+            ih)
+          (hEqv g ((@ 步链 v) X step k x)))
+      n。
+
+// 8. 步保安全沿任意步链保活
+律曰 步链保活|iter_preserves_safety 设阶 v
+  (X : Type v) (step : X → X) (Safe : X → 理境)
+  (hPres : (@ 步保安全 v) X step Safe)
+  (x : X) (hx : Safe x) (n : 数) :
+  Safe ((@ 步链 v) X step n x)
+  证 :=
+    (@ 数归 0)
+      (λ (k : 数) => Safe ((@ 步链 v) X step k x))
+      hx
+      (λ (k : 数) (ih : Safe ((@ 步链 v) X step k x)) =>
+        hPres ((@ 步链 v) X step k x) ih)
+      n。
+
+// 9. 等变保活主定理：G-不变安全守卫 + G-等变确定性步 => 任意 G-平移初态在任意步数后均安全
+律曰 等变保活|equiv_preserves_safety 设阶 u v
+  (G : Type u) (X : Type v)
+  (mul : G → G → G) (e : G) (inv : G → G) (act : G → X → X)
+  (hGA : (@ 群作用 u v) G X mul e inv act)
+  (step : X → X) (Safe : X → 理境)
+  (hEqv : (@ 等变 u v v) G X X act act step)
+  (hInv : (@ 群不变 u v) G X act Safe)
+  (hPres : (@ 步保安全 v) X step Safe)
+  (x : X) (hx : Safe x) (g : G) (n : 数) :
+  Safe ((@ 步链 v) X step n (act g x))
+  证 :=
+    (@ 同延 (升 v)) X Safe
+      (act g ((@ 步链 v) X step n x))
+      ((@ 步链 v) X step n (act g x))
+      ((@ 同对 (升 v)) X
+        ((@ 步链 v) X step n (act g x))
+        (act g ((@ 步链 v) X step n x))
+        ((@ 等变保步链 u v) G X act step hEqv n g x))
+      (hInv g ((@ 步链 v) X step n x)
+        ((@ 步链保活 v) X step Safe hPres x hx n))。
+
+// 10. 逆元反传推论：在群作用下，G-平移轨第 n 步安全当且仅当原轨第 n 步安全
+律曰 等变安全等价|equiv_step_safe_iff 设阶 u v
+  (G : Type u) (X : Type v)
+  (mul : G → G → G) (e : G) (inv : G → G) (act : G → X → X)
+  (hGA : (@ 群作用 u v) G X mul e inv act)
+  (step : X → X) (Safe : X → 理境)
+  (hEqv : (@ 等变 u v v) G X X act act step)
+  (hInv : (@ 群不变 u v) G X act Safe)
+  (x : X) (g : G) (n : 数) :
+  Safe ((@ 步链 v) X step n (act g x)) ↔ Safe ((@ 步链 v) X step n x)
+  证 :=
+    拆 hGA 得 (hGrp, hAct);
+    拆 hGrp 得 (hAssoc, hIdL, hIdR, hInvL, hInvR);
+    拆 hAct 得 (hActId, hActMul);
+    合立
+      (Safe ((@ 步链 v) X step n (act g x)) → Safe ((@ 步链 v) X step n x))
+      (Safe ((@ 步链 v) X step n x) → Safe ((@ 步链 v) X step n (act g x)))
+      (λ (hS : Safe ((@ 步链 v) X step n (act g x))) =>
+        (@ 同延 (升 v)) X Safe
+          (act (inv g) ((@ 步链 v) X step n (act g x)))
+          ((@ 步链 v) X step n x)
+          ((@ 同传 (升 v)) X
+            (act (inv g) ((@ 步链 v) X step n (act g x)))
+            (act (inv g) (act g ((@ 步链 v) X step n x)))
+            ((@ 步链 v) X step n x)
+            ((@ 同映 (升 v) (升 v)) X X (act (inv g))
+              ((@ 步链 v) X step n (act g x))
+              (act g ((@ 步链 v) X step n x))
+              ((@ 等变保步链 u v) G X act step hEqv n g x))
+            ((@ 同传 (升 v)) X
+              (act (inv g) (act g ((@ 步链 v) X step n x)))
+              (act (mul (inv g) g) ((@ 步链 v) X step n x))
+              ((@ 步链 v) X step n x)
+              ((@ 同对 (升 v)) X
+                (act (mul (inv g) g) ((@ 步链 v) X step n x))
+                (act (inv g) (act g ((@ 步链 v) X step n x)))
+                (hActMul (inv g) g ((@ 步链 v) X step n x)))
+              ((@ 同传 (升 v)) X
+                (act (mul (inv g) g) ((@ 步链 v) X step n x))
+                (act e ((@ 步链 v) X step n x))
+                ((@ 步链 v) X step n x)
+                ((@ 同映 (升 u) (升 v)) G X
+                  (λ (k : G) => act k ((@ 步链 v) X step n x))
+                  (mul (inv g) g) e (hInvL g))
+                (hActId ((@ 步链 v) X step n x)))))
+          (hInv (inv g) ((@ 步链 v) X step n (act g x)) hS))
+      (λ (hS : Safe ((@ 步链 v) X step n x)) =>
+        (@ 同延 (升 v)) X Safe
+          (act g ((@ 步链 v) X step n x))
+          ((@ 步链 v) X step n (act g x))
+          ((@ 同对 (升 v)) X
+            ((@ 步链 v) X step n (act g x))
+            (act g ((@ 步链 v) X step n x))
+            ((@ 等变保步链 u v) G X act step hEqv n g x))
+          (hInv g ((@ 步链 v) X step n x) hS))。
