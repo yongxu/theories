@@ -1,0 +1,41 @@
+#desk {grid-template-columns: minmax(0,1.95fr) minmax(325px,1fr)}
+header a {font-size: 14px; text-decoration: none}
+header a:hover {text-decoration: underline}
+h2#sentence {font-size: clamp(22px, 2vw, 28px)}
+.line {flex-wrap: wrap}
+details {font-size: 14px; color: var(--muted)}
+#files {display: flex; gap: 15px; flex-wrap: wrap; margin-bottom: 20px}
+#files div {min-width: 0; flex: 1 1 300px}
+input[type=file] {display: block; width: 100%; margin-top: 7px; font-size: 14px}
+input::file-selector-button {cursor: pointer; border: 1px solid var(--line); color: var(--leaf); background: var(--mist); padding: 8px 12px; margin-right: 9px; border-radius: 8px}
+.filter {font-size: 13px; font-weight: 500; display: flex; gap: 4px; align-items: center; color: var(--leaf); cursor: pointer}
+#filter {accent-color: var(--leaf)}
+#coverage, #direction {font-size: 13px; margin-top: 12px}
+#coverage.warning {padding: 9px 11px; border-radius: 7px}
+#rows td:first-child {max-width: 278px}
+#rows tr td {vertical-align: middle}
+td small {display: block; color: var(--muted); font-size: 12px; margin-top: 3px}
+td:last-child {font-weight: 500}
+td.bad, td.good {font-weight: 650}
+td.bad {color: var(--rust); background: var(--peach)}
+td.good {color: var(--leaf); background: #f1f8f4}
+#verdict {color: var(--leaf); margin: 10px 0}
+#verdict.blocked {color: var(--rust)}
+#why p {color: var(--ink); margin: 8px 0}
+#signal {background: var(--mist); color: var(--leaf); padding: 12px 15px; border-radius: 10px; margin-top: 13px; font-size: 14px}
+#reproduce {margin-top: 16px}
+#reproduce .tools {margin-top: 14px; flex-wrap: wrap}
+#reproduce .tools button {flex: 1; padding: 7px 3px}
+#candidate p {font-size: 15px; color: var(--ink)}
+#candidate {background: #f8faf8; border-radius: 0 0 18px 18px}
+@media (max-width: 850px) {
+  #desk {grid-template-columns: minmax(0,1fr)}
+  header a {font-size: 13px}
+  nav button {font-size: 13px}
+  #rows td:first-child {min-width: 95px}
+  td:not(:first-child), th:not(:first-child) {min-width: 50px; padding: 7px 4px}
+  .result {scroll-margin-top: 10px}
+}
+td details {padding: 0; margin: 3px 0 0; border: 0; font-size: 12px}
+td details p {font-size: 13px}
+td details summary {color: var(--leaf)}

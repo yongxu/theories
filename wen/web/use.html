@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>使用前复核 · 文</title>
+  <link rel="stylesheet" href="./revision.css">
+  <link rel="stylesheet" href="./use.css">
+  <script type="module" src="./use_page.mjs"></script>
+</head>
+<body>
+  <header><div class="wrap bar">
+    <div class="brand"><b>文</b><span>使用前复核</span></div>
+    <a href="./revision.html" target="_blank" rel="noopener">写一句，交给下一人 ↗</a>
+  </div></header>
+  <main class="wrap">
+    <div class="intro">
+      <div><h1>上次的判断，还能照用吗？</h1>
+      <p>把同一句话放回新材料，看看哪一行会让你改口。</p></div>
+      <nav aria-label="材料来源">
+        <button data-case="citations">引文搬家</button>
+        <button data-case="pickup">取件通知</button>
+        <button data-case="adapter">转接线</button>
+        <button data-case="mine">我的文件</button>
+      </nav>
+    </div>
+    <section class="paper pad" id="files" hidden>
+      <div><label for="issued">上轮已生成的复核清单</label><input id="issued" type="file" accept=".json,application/json"></div>
+      <div><label for="evidenceFile">另行取得的新材料（单句文件）</label><input id="evidenceFile" type="file" accept=".json,application/json"></div>
+      <p>按你指定的先后比较两份文件各自的现表。只在本机读取，不验证来源、签名或时间。每份文件不超过 1 MiB。</p>
+    </section>
+    <noscript>请启用 JavaScript 在本机复算。</noscript>
+    <div id="error" role="alert" hidden></div>
+    <p id="pending" role="status">正在读取材料…</p>
+    <div class="desk" id="desk" hidden>
+      <article class="paper">
+        <section class="original">
+          <div class="line"><span class="label" id="source"></span><span id="count"></span></div>
+          <h2 id="sentence"></h2>
+          <p id="question"></p>
+          <details><summary>谁在何时判断？</summary><p id="scope"></p></details>
+        </section>
+        <section id="evidence">
+          <div class="line"><h3>原话逐行复算</h3><label class="filter"><input type="checkbox" id="filter">只显示旧清单所列行</label></div>
+          <p id="coverage"></p>
+          <div class="scroll" tabindex="0" aria-label="按行比较原话在两版材料中的判定"><table>
+            <thead><tr><th>情形</th><th>旧表</th><th>新表</th><th>旧清单列出</th></tr></thead>
+            <tbody id="rows"></tbody>
+          </table></div>
+          <p id="direction"></p>
+        </section>
+        <section id="candidate" hidden><h3>新材料另写了一句</h3><p id="other"></p></section>
+      </article>
+      <aside>
+        <section class="paper pad result" aria-live="polite">
+          <span class="label">核对全部新材料</span>
+          <h2 id="verdict"></h2>
+          <div id="why"></div>
+          <div id="signal" hidden></div>
+          <button id="export" class="solid full">下载待核稿</button>
+          <p id="nextStep"></p>
+        </section>
+        <section class="paper pad" id="reproduce">
+          <h3>亲手复查</h3><p id="provenance"></p>
+          <div class="tools"><button id="old">下载原清单</button><button id="fresh">下载新材料</button></div>
+        </section>
+      </aside>
+    </div>
+    <footer>表内成立只覆盖给定的情形。演示清单由程序生成，导出的待核稿不沿用任何一席的同意。</footer>
+  </main>
+</body>
+</html>
