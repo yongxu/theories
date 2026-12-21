@@ -20,6 +20,7 @@
       <nav aria-label="材料来源">
         <button data-case="citations">引文搬家</button>
         <button data-case="pickup">取件通知</button>
+        <button data-case="deleted">删去反例</button>
         <button data-case="adapter">转接线</button>
         <button data-case="mine">我的文件</button>
       </nav>
@@ -48,6 +49,11 @@
             <tbody id="rows"></tbody>
           </table></div>
           <p id="direction"></p>
+        </section>
+        <section id="gaps" hidden>
+          <h3>前面几稿还留着这些情形</h3>
+          <p>这里用清单里的原话回看当时的材料。取回的原稿可供查证，不能代替今天的事实。</p>
+          <div id="gone"></div>
         </section>
         <section id="candidate" hidden><h3>新材料另写了一句</h3><p id="other"></p></section>
       </article>

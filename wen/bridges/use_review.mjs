@@ -39,9 +39,11 @@ function main() {
   if (!review || !evidence || out === '' || tokens.length !== Object.keys(values).length) {
     throw new Error(usage);
   }
-  const {disposition, blockers, oldList, original, candidate, replay, replayText, added, lost, hidden, omitted,
+  const {disposition, blockers, oldList, original, candidate, replay, replayText, added, lost, hidden, omitted, pastGaps,
     contextChanged, factsChanged, sentenceChanged, visibilityChanged} = prepareUse(read(review), read(evidence));
-  if (out && replay) publish(out, replayText);
+  // A two-table export would silently erase the only copy of earlier missing rows.
+  const writable = replay && !pastGaps.length;
+  if (out && writable) publish(out, replayText);
   console.log(JSON.stringify({
     scope: '只按两份文件的现表复核清单原话。时序由调用人指定，不验证材料新旧、身份或授权。',
     disposition, blockers, checkRows: oldList.checkRows,
@@ -49,7 +51,7 @@ function main() {
     candidate: describe(candidate, 'evidence.current'),
     replay: replay && describe(replay, 'evidence.current'),
     contextChanged, factsChanged, sentenceChanged, visibilityChanged,
-    added, lost, hidden, omitted, out: out && replay ? out : null,
+    added, lost, hidden, omitted, pastGaps, out: out && writable ? out : null,
   }, null, 2));
   return blockers.length ? 1 : 0;
 }

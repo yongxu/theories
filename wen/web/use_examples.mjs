@@ -8,6 +8,7 @@ import {parseJson} from './reading.mjs';
 export const examples = new Map([
   ['citations', 'use-citations.json'],
   ['pickup', 'reading-pickup.json'],
+  ['deleted', 'reading-pickup.json'],
   ['adapter', 'response-adapter.json'],
 ]);
 
@@ -16,6 +17,15 @@ export function examplePair(id, source) {
   if (id === 'citations') {
     record = parseClaimRecord(source);
     later = record;
+  } else if (id === 'deleted') {
+    const bundle = parseJson(source), {schema, before, current} = bundle;
+    const text = table => serializeClaim(recordOf({schema, before, current: table}, sampleClaim('pickup')));
+    const full = text(current), reduced = text(before);
+    const first = begin(full, '怀疑', '演示第一轮，保留完整五行。', 1);
+    let next = begin(full, '还不确定', '演示第二轮，删去两条记录再交接。', 1);
+    next = change(next, {type: 'reconsider', text: reduced});
+    next = change(next, {type: 'endorse', actor: '乙'});
+    return {reviewText: handoff([first, change(next, {type: 'execute'})]), evidenceText: reduced};
   } else if (id === 'pickup') {
     record = recordOf(parseJson(source), sampleClaim('pickup'));
     later = {...record, sentence: '只有「码有效」，才「现在能取件」。'};

@@ -39,3 +39,10 @@ td.good {color: var(--leaf); background: #f1f8f4}
 td details {padding: 0; margin: 3px 0 0; border: 0; font-size: 12px}
 td details p {font-size: 13px}
 td details summary {color: var(--leaf)}
+#rows td:first-child strong {font-size: 14px}
+#gone>div {margin-top: 16px; border-top: 1px solid var(--line); padding-top: 12px}
+#gone button {padding: 4px 8px}
+@media(max-width:550px) {
+  nav {flex-wrap: wrap}
+  nav button {flex: 1 0 auto; padding: 6px}
+}

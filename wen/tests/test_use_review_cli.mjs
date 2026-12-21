@@ -94,3 +94,19 @@ test('语境改变须重新确认，拒收伪改清单，绝不覆盖任何现�
   assert.match(run(evidence, 2, '--out', 'again').error, /清单/);
   assert.deepEqual(readdirSync(dir).sort(), ['review', 'today']);
 });
+
+test('缩表重发时，退回旧稿核对，不能再导出看不见历史缺行的两表文件', t => {
+  const {dir, run} = setup(t);
+  const old = begin(claim(current), '怀疑', '查现场', 1);
+  const latest = change(old, {type: 'reconsider', text: claim(before)});
+  const executed = change(change(latest, {type: 'endorse', actor: '丙'}), {type: 'execute'});
+  writeFileSync(join(dir, 'review'), handoff([executed]));
+  const result = run(claim(before), 1, '--out', 'again');
+  assert.equal(result.disposition, 'holds');
+  assert.deepEqual(result.lost, []);
+  assert.deepEqual(result.blockers, ['history']);
+  assert.deepEqual(result.pastGaps.map(g => [g.version, g.id, g.kind]),
+    [[1, 'early', 'refuted'], [1, 'down', 'refuted']]);
+  assert.equal(result.out, null);
+  assert.deepEqual(readdirSync(dir).sort(), ['review', 'today']);
+});

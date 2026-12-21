@@ -2,7 +2,8 @@ import {prepareUse} from './use_review.mjs';
 import {examples, examplePair} from './use_examples.mjs';
 import {choiceKind, orderViews} from './choice_order.mjs';
 import {itemLabel} from './reading_edits.mjs';
-import {maxBytes} from './reading.mjs';
+import {maxBytes, serializeJson} from './reading.mjs';
+import {receive} from './revision_session.mjs';
 
 const $ = id => document.getElementById(id);
 const tabs = document.querySelectorAll('[data-case]');
@@ -11,6 +12,8 @@ const sourceInfo = {
     '两处引用来自本仓库的固定版本。wellStratified 迁到了 Carrier.lean 第 55 行，原第 129 行不可再引。另一条仍在原位。实时检查须另读本地源码。'],
   pickup: ['取件演示 · 增加两种情形',
     '旧清单只列了到站可取的一行。试试上方的筛选框。新材料的作者把“只要”改成了“只有”，两句话要分别核对。'],
+  deleted: ['删行演示 · 两轮交接',
+    '第二人保留了原话和范围，却在交出前把五行缩成三行。最后两张表完全一致。取回早一稿，看看哪些情形没有传到这里。'],
   adapter: ['转接线演示 · 改变消息时机',
     '电脑、投影仪和线都没换，只把投影仪接口的消息挪到选线之后。即使一句话始终成立，当时也可能选不对。'],
 };
@@ -61,7 +64,11 @@ function showRows() {
   for (const id of ids) {
     const a = before.rows.find(r => r.id === id), b = after.rows.find(r => r.id === id);
     const name = itemLabel(b ? after.rows : before.rows, id);
-    const first = node('td', name);
+    const first = node('td');
+    if (current.example === 'citations') {
+      const [file, label] = name.split(' · ');
+      first.append(node('strong', label), node('small', file));
+    } else first.textContent = name;
     if (!a || !b) first.append(node('small', a ? '本次删去' : '本次新增'));
     if (a && b && a.label !== b.label) first.append(node('small', '原名为「' + a.label + '」'));
     const details = node('details');
@@ -101,6 +108,7 @@ function showResult(r) {
   if (report.unresolved.length) tell('有 ' + report.unresolved.length + ' 行尚无法判断，请补查原件。');
   if (r.disposition === 'vacuous') tell('没有一行确认条件与结果同时成立。请查原来支持这句话的情形去了哪里。');
   if (r.omitted.length) tell('只核对旧清单会漏掉 ' + r.omitted.length + ' 行反例或待核情形。');
+  if (r.pastGaps.length) tell('两版对照都没列出早先的 ' + r.pastGaps.length + ' 行。要先核实删行的理由，不能把它们当作已解决。');
   if (r.lost.length) tell('新表少了 ' + r.lost.length + ' 行。先核对是否仍需覆盖这些情形。');
   if (r.hidden.length) {
     tell('做决定时看不到' + r.hidden.map(id => '「' + itemLabel(table.columns, id) + '」').join('、') + '。');
@@ -115,6 +123,30 @@ function showResult(r) {
   if (report.support.length) tell('仍有 ' + report.support.length + ' 行条件与结果同真。');
   if (!r.blockers.length) tell('所列情形里未见反例或待核行。采用前请再确认材料来源和行动权限。');
 }
+function showGaps(r) {
+  $('gaps').hidden = !r.pastGaps.length;
+  $('gone').replaceChildren();
+  if (!r.pastGaps.length) return;
+  const {history} = receive(r.reviewText);
+  const kinds = {refuted: '当时构成反例', pending: '当时待核', support: '当时同真', other: '当时未反驳'};
+  const groups = new Map();
+  for (const {round, version, id, label, kind} of r.pastGaps) {
+    const key = round + '-' + version;
+    if (!groups.has(key)) {
+      const line = node('div', undefined, 'line');
+      const b = node('button', '取回这份原稿');
+      b.onclick = () => {
+        if (current === r) download(serializeJson(history[round - 1].versions[version - 1].claim), 'prior-' + key);
+      };
+      line.append(node('strong', '第 ' + round + ' 轮 · 第 ' + version + ' 稿'), b);
+      const block = node('div');
+      block.append(line);
+      groups.set(key, block);
+      $('gone').append(block);
+    }
+    groups.get(key).append(node('p', label + '（' + id + '） · ' + kinds[kind]));
+  }
+}
 function show(id, r) {
   $('source').textContent = sourceInfo[id]?.[0] ?? '本机文件 · 以所选顺序为准';
   $('sentence').textContent = r.original.record.sentence;
@@ -123,17 +155,20 @@ function show(id, r) {
   $('scope').textContent = old.observer + ' · ' + old.scope;
   $('count').textContent = '旧清单列出 ' + r.oldList.checkRows.length + ' 行';
   $('candidate').hidden = !r.sentenceChanged && !r.contextChanged;
-  $('other').textContent = r.candidate.record.sentence + '　这句话在新表中' + verdict[r.candidate.report.kind]
+  $('candidate').querySelector('h3').textContent = r.sentenceChanged ? '新材料另写了一句' : '新材料的用词或语境有变化';
+  $('other').textContent = r.candidate.record.sentence + '　单独核对新句，' + verdict[r.candidate.report.kind]
     + '。它的结果不能代替原话的判定。';
   $('filter').checked = false;
   $('evidence').hidden = !r.replay;
   $('direction').textContent = '“同真”指条件和结果都成立。旧清单记录这些行，原话则须逐行核对。';
-  $('export').disabled = !r.replay;
-  $('nextStep').textContent = r.replay ? '待核稿只含原话与两版材料。在“复核与交接”中打开后，可自行修订并重新表态。'
+  $('export').disabled = !r.replay || !!r.pastGaps.length;
+  $('nextStep').textContent = r.pastGaps.length ? '只导出两版材料会丢失缺行记录。请保留原清单，取回前稿核对。'
+    : r.replay ? '待核稿只含原话与两版材料。在“复核与交接”中打开后，可自行修订并重新表态。'
     : '请先在“复核与交接”中重新确认问题和用词。';
   $('reproduce').hidden = id === 'mine';
   $('provenance').textContent = sourceInfo[id]?.[1] ?? '';
   showResult(r);
+  showGaps(r);
   current = r;
   showRows();
   $('pending').hidden = true;
@@ -150,6 +185,7 @@ async function load(id) {
   const turn = ++generation;
   current = null;
   $('desk').hidden = $('error').hidden = true;
+  $('export').disabled = true;
   $('pending').textContent = '正在读取材料…';
   $('pending').hidden = false;
   $('files').hidden = id !== 'mine';
@@ -170,7 +206,7 @@ async function load(id) {
       pair = examplePair(id, await response.text());
     }
     if (turn !== generation) return;
-    show(id, {...pair, ...prepareUse(pair.reviewText, pair.evidenceText)});
+    show(id, {example: id, ...pair, ...prepareUse(pair.reviewText, pair.evidenceText)});
   } catch (e) {
     if (turn !== generation) return;
     current = null;
@@ -182,7 +218,7 @@ async function load(id) {
 for (const tab of tabs) tab.onclick = () => load(tab.dataset.case);
 for (const field of ['issued', 'evidenceFile']) $(field).onchange = () => load('mine');
 $('filter').onchange = showRows;
-$('export').onclick = () => current?.replayText && download(current.replayText, 'recheck');
+$('export').onclick = () => current?.replayText && !current.pastGaps.length && download(current.replayText, 'recheck');
 $('old').onclick = () => current && download(current.reviewText, 'review-list');
 $('fresh').onclick = () => current && download(current.evidenceText, 'evidence');
 const requested = new URLSearchParams(location.search).get('example');
