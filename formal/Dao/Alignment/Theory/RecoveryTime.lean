@@ -151,4 +151,33 @@ theorem fixedGapIff (ticks : Nat) (inh : Nonempty V)
     obtain ⟨x, hx⟩ := some h
     exact ⟨x, hx, all x y⟩
 
+namespace SingleHit
+
+/-- A structural lower bound for two different obligations. If the group
+withstands losing the complement of K, but in a separate, quiet setting
+any single type can recover a missing type, at least one *inside* K must
+produce two distinct alternatives in the original graph. -/
+theorem branchInside [DecidableEq V] (R : V → V → Prop) [∀ x y, Decidable (R x y)]
+    (vs : List V) (cover : ∀ x, x ∈ vs) (S K : V → Prop) [∀ x, Decidable (K x)]
+    (safe : withstands R S K) (lost : V) (missing : ¬ K lost)
+    (returns : ∀ x, ∃ n, before (fun u v => u = v ∨ R u v) n (fun y => y = lost) x) :
+    ∃ u v w, K u ∧ u ≠ v ∧ u ≠ w ∧ v ≠ w ∧ R u v ∧ R u w := by
+  obtain ⟨x, _, ⟨start, kx⟩, _, apart, ⟨D, post, dx⟩, _⟩ :=
+    (withstandsIff R vs cover S K).mp safe
+  clear start apart
+  obtain ⟨n, path⟩ := returns x
+  induction n generalizing x with
+  | zero => exact (missing ((show x = lost from path) ▸ kx)).elim
+  | succ n ih =>
+    obtain ⟨y, edge, rest⟩ := path
+    by_cases same : x = y
+    · subst y
+      exact ih x kx dx rest
+    obtain ⟨z, other, ⟨child, kz⟩, dz⟩ := post x dx
+    by_cases equal : y = z
+    · subst y
+      exact ih z kz dz rest
+    exact ⟨x, y, z, kx, same, other, equal, edge.resolve_left same, child⟩
+
+end SingleHit
 end Dao.Alignment.Lineage
