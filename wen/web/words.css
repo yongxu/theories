@@ -1,0 +1,58 @@
+main.wrap { max-width: 920px }
+h1 { font-size:clamp(1.8rem,4.6vw,2.54rem) }
+header .tools { gap:1.35rem }
+header .tools a { font-size:.91rem }
+p { margin-top:.4rem }
+h2 { font-size:1.5rem; margin-top:.36rem }
+#rules { margin:1.5rem 0 .43rem }
+#rules label { font-size:.9rem }
+#limit { padding:.28rem .55rem }
+#stages { gap:0 }
+#stages button { border-radius:0; border-width:1px 0 1px 1px; padding:.52rem 1.04rem }
+#stages button:last-child { border-right-width:1px }
+button[aria-pressed=true], #stages button[aria-pressed=true] { background:var(--jade); color:white; border-color:var(--jade) }
+#author { margin:1.6rem 0 0 }
+#draft { color:var(--ink); font:1.54rem/1.65 var(--serif); padding:.72rem 1.1rem; min-height:1em; max-height:12rem; resize:vertical; field-sizing:content; margin:.4rem 0 .7rem }
+#author>.bar { align-items:baseline }
+#author>.bar button { font-size:.88rem; padding:.35rem .8rem }
+#author>.bar button.link { padding-inline:0 }
+#baseline { margin-top:.6rem; overflow-wrap:anywhere }
+#baseline button { font-size:.87rem }
+#vocabulary { margin:0; padding:0; border:0; font-size:.91rem }
+#vocabulary[open] { width:100% }
+#vocab { margin:.4rem 0 }
+#status { color:var(--ink); margin:1.25rem 0 .76rem; font:1.24rem/1.76 var(--serif) }
+#status strong { color:var(--rust) }
+#branches .pair { margin:.45rem 0 1.15rem; gap:1rem; align-items:stretch }
+#branches h3 { margin:.34rem 0; font:600 1.3rem/1.62 var(--serif) }
+#branches button { margin-top:.95rem }
+#branches p { margin:.25rem 0 }
+#assessment details { margin-top:.86rem }
+#contrast { color:var(--jade) }
+#names,#queries,#carry { margin-top:2.1rem; border-top:1px solid var(--edge); padding:1.72rem 0 .4rem }
+#presets,#carry .tools { margin-top:1rem }
+.choose { display:grid; gap:.9rem; grid-template-columns:repeat(2,minmax(0,1fr)); margin:1rem 0 }
+.choose label { display:flex; align-items:center; gap:.58rem; min-width:0 }
+.choose select { min-width:0; flex:1 }
+#witness, #enough { background:var(--tint); border-left:3px solid var(--jade); padding:1rem 1.3rem }
+#witness strong { font:600 1.16rem/1.7 var(--serif) }
+#witness p:last-child { margin-bottom:.1rem }
+#features { margin:.96rem 0 }
+#features label { display:flex; align-items:baseline; gap:.5rem; padding:.68rem .6rem; border-top:1px solid var(--edge); cursor:pointer }
+#features small { display:block; margin-top:.26rem }
+#features strong { font:600 1.09rem/1.5 var(--serif) }
+#mapping td:nth-child(2),#path-grid td:first-child { min-width:12em }
+#code { font: .88rem/1.7 ui-monospace,monospace }
+@media(max-width:720px) {
+ header .tools {gap:.66rem}
+ header .tools a {font-size:.81rem}
+ #stages button,#presets button {font-size:.86rem; padding:.43rem .55rem}
+ #author {margin-top:1.25rem}
+ #author>.bar button {font-size:.82rem; padding:.35rem .55rem}
+ #draft {font-size:1.22rem; padding:.65rem .8rem; min-height:3.5rem}
+ #status {font-size:1.12rem}
+ .choose {grid-template-columns:minmax(0,1fr)}
+ #rules {margin-top:1rem}
+ #branches .pair {gap:.72rem}
+ #branches h3 {font-size:1.13rem}
+}

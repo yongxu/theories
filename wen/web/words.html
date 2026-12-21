@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>一个词，什么时候要分开 · 文</title>
+  <link rel="stylesheet" href="./writing.css">
+  <link rel="stylesheet" href="./method.css">
+  <link rel="stylesheet" href="./words.css">
+  <script type="module" src="./word_page.mjs"></script>
+</head>
+<body>
+<header><nav class="wrap bar">
+  <a class="brand" href="./write.html"><span>文</span>起笔</a>
+  <div class="tools"><a href="./trace.html">缺的那一问</a><a href="#names">看新词</a><a href="#carry">交给下一人</a></div>
+</nav></header>
+<main class="wrap">
+  <noscript>请允许这个本地页面运行 JavaScript。</noscript>
+  <div class="eyebrow">名与实</div>
+  <h1>两个“填”，哪一个要说清？</h1>
+  <p>接手一张预约表。“填东馆”可能是接着填，也可能是把前面的都换掉。先看看，这个区别会不会改变你要的答案。</p>
+  <div class="bar" id="rules">
+    <div class="tools" id="stages" role="group" aria-label="允许的用途">
+      <button>只读末项</button><button>也读首项</button><button>还可删末项</button>
+    </div>
+    <label>只留最近 <select id="limit"><option>2</option><option>3</option><option selected>4</option></select> 项</label>
+  </div>
+  <small>本例约定满后追加会挤掉最早一项。删末项不会找回挤掉的内容。空表单独回答“空表”。</small>
+  <section id="author">
+    <label for="draft" class="caption">从空表开始，改一句试试</label>
+    <textarea id="draft" rows="1" spellcheck="false" maxlength="160">填西馆，填东馆，读首项。</textarea>
+    <div class="bar">
+      <div class="tools"><button id="switch"></button><button id="undo">退回上句</button><button id="reset" class="link">恢复例句</button></div>
+      <details id="vocabulary"><summary>可用的写法</summary>
+        <p>用逗号分开动作，最多八步，末尾另写“读首项”或“读末项”。用“填东馆”“填西馆”保留两种意思，也可以写明以下动作。</p>
+        <div id="vocab"></div>
+        <button id="curve" class="link">试试三个“填”</button>
+        <button id="repeat" class="link">试试连填两次东馆</button>
+      </details>
+    </div>
+    <div id="baseline" hidden>
+      <small id="original"></small> <button class="link" id="adopt">以当前句为新原稿</button>
+    </div>
+    <p id="error" role="alert"></p>
+    <div id="assessment" aria-live="polite">
+      <p id="status"></p>
+      <div id="branches"></div>
+      <div id="contrast"></div>
+      <div id="continuation"></div>
+      <details id="paths"><summary id="paths-caption"></summary><div class="scroll" id="path-grid" tabindex="0" aria-label="各处逐一取两种意思的结果"></div></details>
+    </div>
+  </section>
+  <section id="names">
+    <div class="eyebrow">换个用处</div>
+    <h2>这次能省的区别，下一次呢？</h2>
+    <p id="totals"></p>
+    <div id="presets" class="tools"><button>两张旧表</button><button>“填”的两种意思</button><button>一个东与两个东</button></div>
+    <div class="choose">
+      <label>甲<select id="a"></select></label><label>乙<select id="b"></select></label>
+    </div>
+    <small id="pair-change" role="status"></small>
+    <div id="witness" aria-live="polite"></div>
+    <p id="naming"></p>
+    <details id="map">
+      <summary>哪些旧名可以沿用，哪些需要回查？</summary>
+      <p id="action-map"></p>
+      <p id="loss"></p>
+      <div class="scroll" id="mapping" tabindex="0" aria-label="旧名及其可能的新名"></div>
+    </details>
+  </section>
+  <section id="queries">
+    <div class="eyebrow">从旧词生出新问法</div>
+    <h2 id="need"></h2>
+    <p id="method"></p>
+    <div id="features"></div>
+    <div id="enough" role="status"></div>
+    <details><summary>为什么再接多少步也算在内？</summary>
+      <p>每张表都能从空表逐项填出。先按眼下能读出的结果分组，再看同做一个动作后会不会落到不同组。反复拆分，直到再做任何一步也拆不开。此后多走任意有限步，仍然同组。每次拆分都有一条能问出区别的路。</p>
+      <p>反过来，从每个问题往前加动作。两道题若在全部原表上都同答，再往前加相同动作也同答，因而只需留一道。直到再也找不出新答法，就在这批题里找能把新名分清的最小一组。每个动词还要换遍可能的前文，不能只看空表。</p>
+      <p>这里每道题都从原表的一份副本开始，先选好同一组题，最后各读一次。按答复再选下一问，或允许边做边读，次数可以不同。原表若已丢失，这些问法本身不会还原它。</p>
+    </details>
+  </section>
+  <section id="carry">
+    <div class="eyebrow">接续</div>
+    <h2>把词义、来路和反例一起交出去</h2>
+    <p>选择的用途和容量决定这版词义。正文记录原话、本次取舍、对照和全部补问。名字开头标明容量和用途。下一人可以从空表重走，也能在原生《文》里核对下面的稿件。</p>
+    <div class="tools">
+      <button class="primary" id="note">下载核对正文</button>
+      <button id="terms">词表 .wenz</button>
+      <button id="checks">逐行核对 .wenz</button>
+      <button id="use">逐句复读 .wenz</button>
+      <button id="example">对照见证 .wenz</button>
+    </div>
+    <details><summary>看原生《文》怎样接着用</summary>
+      <p>先加载同版词表，再选核对稿。逐行稿核每张原表的更新、读数和补问，逐句稿把你这句话的每种读法分别展开。对照见证从空表重建甲、乙，只有找到分歧时才提供。</p>
+      <pre id="code"></pre>
+    </details>
+  </section>
+  <footer>以上操作都在本机的副本上进行。表单规则来自本例的约定，不能据此推断其他系统如何保存记录。页面不会自动保存草稿。</footer>
+</main>
+</body>
+</html>
