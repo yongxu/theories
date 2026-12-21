@@ -302,3 +302,111 @@ fn cli_binary_source_hygiene_no_unsafe_no_floats() {
     assert!(!cli_src.contains("unsafe "));
     assert!(!cli_src.contains("f32") && !cli_src.contains("f64"));
 }
+
+#[test]
+fn read_bools_checks_the_whole_batch_and_returns_proven_values_in_request_order() {
+    use daoli_wen_m0::{hex32_lower, GroundedStore};
+    use daoli_wen_skin::Skin;
+    use daoli_wen_ti::{sha256::Sha256, Fuel};
+
+    let ops = r#"(子 OPS|"运算"|"Ops"
+(出 用 透 换然|flip_answer (理) ([x : 然否]) : 然否 :=
+  (析 x : (函 ([_ : 然否]) 然否) [真然 () => 假然] [假然 () => 真然]))
+)"#;
+    let input = r#"(子 INPUT|"输入"|"Input"
+(出 用 透 甲判|first_answer (理) () : 然否 := (换然 假然))
+)"#;
+    let query = r#"(子 QUERY|"问题"|"Query"
+(出 用 透 乙判|second_answer (理) () : 然否 := (换然 甲判))
+)"#;
+    let first = unique_temp_path("ops.wenz");
+    let second = unique_temp_path("input.wenz");
+    fs::write(&first, ops).unwrap();
+    fs::write(&second, input).unwrap();
+    let run = |src: &str| {
+        run_wen_m0_stdin(
+            &[
+                "read-bools", "--wenz", first.to_str().unwrap(),
+                "--wenz", second.to_str().unwrap(), "--wenz", "/dev/stdin",
+                "--item", "乙判", "--item", "甲判",
+            ],
+            src,
+        )
+    };
+    let out = run(query);
+    let changed = run(&query.replace("(换然 甲判)", "甲判"));
+    let malformed = run(&format!("{query}\n(子 BROKEN"));
+    let duplicate = run(&format!("{query}\n{}", input.replace("INPUT", "OTHER")));
+    fs::remove_file(first).unwrap();
+    fs::remove_file(second).unwrap();
+
+    assert!(out.status.success(), "{}", String::from_utf8_lossy(&out.stderr));
+    let mut gs = GroundedStore::new();
+    let mut fuel = Fuel::new(200_000_000);
+    let bootstrap = include_str!("../../../wen-native/00_c0_bootstrap.wenz");
+    for src in [bootstrap, ops, input, query] {
+        gs.admit_wenz(src, Skin::Zh, &mut fuel).unwrap();
+    }
+    let root = gs.store.get(gs.resolve("乙判").unwrap().face).unwrap().root();
+    let digest = |src: &str| hex32_lower(&Sha256::digest(src.as_bytes()));
+    assert_eq!(
+        String::from_utf8(out.stdout).unwrap().trim(),
+        format!(
+            r#"{{"schema":"m0-read-bools/v1","values":{{"乙判":false,"甲判":true}},"root_hex":"{}","source_sha256":["{}","{}","{}"]}}"#,
+            hex32_lower(&root.0), digest(ops), digest(input), digest(query)
+        )
+    );
+    assert!(changed.status.success());
+    assert!(String::from_utf8_lossy(&changed.stdout).contains(r#""乙判":true,"甲判":true"#));
+    for bad in [malformed, duplicate] {
+        assert!(!bad.status.success());
+        assert!(bad.stdout.is_empty());
+    }
+}
+
+#[test]
+fn read_bools_rejects_unreadable_and_duplicate_items_without_partial_output() {
+    let source = r#"(子 GATES|"读取界"|"Boundaries"
+(出 用 透 可读|readable (理) () : 然否 := 假然)
+(出 用 藏 藏判|hidden_answer (理) () : 然否 := 真然)
+(出 用 透 待判|stuck_answer (理) () : 然否 := 藏判)
+(出 用 透 验判|tested_answer (验) () : 然否 := 真然)
+(出 用 立 立判|postulated_answer (验) () : 然否)
+(内 用 透 内判|private_answer (理) () : 然否 := 真然)
+(出 用 透 层判|abstract_answer [u] (理) () : 然否 := 真然)
+(出 用 透 有参|with_argument (理) ([x : 然否]) : 然否 := x)
+(出 用 透 错型|wrong_type (理) () : 真 := 真立)
+(出 律 藏 证书|evidence (理) () : 真 := 真立)
+)"#;
+    for name in [
+        "藏判", "待判", "验判", "立判", "内判", "层判", "有参", "错型", "证书",
+        "不存在", "可读", "readable",
+    ] {
+        let out = run_wen_m0_stdin(
+            &["read-bools", "--wenz", "-", "--item", "可读", "--item", name],
+            source,
+        );
+        let error = String::from_utf8_lossy(&out.stderr);
+        assert!(!out.status.success(), "{name}");
+        assert!(out.stdout.is_empty(), "{name}");
+        assert!(error.contains(&format!("`{name}`")), "{name}: {error}");
+        if name == "待判" {
+            assert!(error.contains("cannot establish a Boolean value"), "{error}");
+        }
+    }
+}
+
+#[test]
+fn read_bools_requires_sources_and_items_and_rejects_unknown_flags() {
+    for args in [
+        &["read-bools", "--item", "真然"][..],
+        &["read-bools", "--wenz", "-"],
+        &["read-bools", "--wenz", "-", "--item"],
+        &["read-bools", "--wenz", "-", "--wenz", "/dev/stdin", "--item", "甲判"],
+        &["read-bools", "--wenz", "-", "--item", "甲判", "--receipt", "other"],
+    ] {
+        let out = run_wen_m0_stdin(args, "");
+        assert_eq!(out.status.code(), Some(2), "{args:?}");
+        assert!(out.stdout.is_empty());
+    }
+}

@@ -15,6 +15,8 @@ mod cmd_workspace;
 mod explain;
 #[path = "wen_m0/fixtures.rs"]
 mod fixtures;
+#[path = "wen_m0/read_bools.rs"]
+mod read_bools;
 
 fn print_usage() {
     eprintln!(
@@ -24,6 +26,7 @@ fn print_usage() {
            ingest-draft <path.json|->\n  \
            live-evolve <receipt.json>\n  \
            cut-gate --prior-match <true|false> --dims <n> --vocab <n> --turns <n> --sb <none|bijective>\n  \
+           read-bools --wenz <file|-> ... --item <name> ...\n  \
            ask [--wenz <file> ...] [--workspace <ws.json>] [--skin zh|en] [--no-bootstrap] --law <name> --split <n> [--posit <name> ...] [--receipt <item>=<path.json> ...] [--domain <bundle.json>] [--json]\n  \
            explain [--wenz <file> ...] [--workspace <ws.json>] [--skin zh|en] [--no-bootstrap] --item <name> [--split <n>] [--render zh|en|both] [--json]\n  \
            evolve [--wenz <file> ...] [--workspace <ws.json>] [--skin zh|en] [--no-bootstrap] --law <name> --split <n> [--posit <name> ...] [--receipt <item>=<path.json> ...] [--domain <bundle.json>] --proposal <proposal.json> [--json]\n  \
@@ -50,6 +53,7 @@ fn main() -> ExitCode {
         "ingest-draft" => cmd_core::cmd_ingest_draft(rest),
         "live-evolve" => cmd_core::cmd_live_evolve(rest),
         "cut-gate" => cmd_core::cmd_cut_gate(rest),
+        "read-bools" => read_bools::cmd_read_bools(rest),
         "ask" => cmd_core::cmd_ask(rest),
         "explain" => cmd_core::cmd_explain(rest),
         "evolve" => cmd_core::cmd_evolve(rest),
