@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>用字写字 · 文</title>
+  <link rel="stylesheet" href="./writing.css">
+  <link rel="stylesheet" href="./method.css">
+  <link rel="stylesheet" href="./letters.css">
+  <script type="module" src="./letter_page.mjs"></script>
+</head>
+<body>
+<header><nav class="wrap bar">
+  <a class="brand" href="./words.html"><span>文</span>名与实</a>
+  <div class="tools"><a href="#pen">造字</a><a href="#laws">问理</a><a href="#pass">交给下一人</a></div>
+</nav></header>
+<main class="wrap">
+  <noscript>请允许这个本地页面运行 JavaScript。</noscript>
+  <div class="eyebrow">用字写字</div>
+  <h1>两次东，两次西。能写成一个字吗？</h1>
+  <p class="lead">把不同的地方空出来，得到一个能再用的字。拿新字写下一句，再问哪两种写法可以互换。</p>
+  <div class="bar scope">
+    <div class="tools" id="stages" role="group" aria-label="允许的用途">
+      <button>只读末项</button><button>也读首项</button><button>还可删末项</button>
+    </div>
+    <label>只留最近 <select id="limit"><option>2</option><option>3</option><option selected>4</option></select> 项</label>
+  </div>
+  <small>两馆预约表满后追加会挤掉最早一项。删末项不会找回它。空表单独回答。换用途时，整篇重算。</small>
+  <div id="desk">
+    <section id="author">
+      <div class="bar"><label for="draft" class="caption">正文 · 每行一个定义或问题</label>
+        <button id="load" class="link">接一份 .wenz</button><input id="file" type="file" accept=".wenz" hidden>
+      </div>
+      <textarea id="draft" spellcheck="false" rows="6" maxlength="18000"></textarea>
+      <div class="bar"><div class="tools"><button id="undo">退回上稿</button><button class="link" id="reset">初稿</button><button class="link" id="worked">看完整例子</button></div>
+        <a href="#laws" id="count"></a></div>
+      <p id="error" role="alert"></p><button class="link" id="locate" hidden>选出要改的地方</button>
+      <p id="message" role="status"></p>
+      <details id="help"><summary>能用哪些字？</summary>
+        <p id="basics"></p>
+        <p>从左到右做。只填会换掉整张表。要什么也不做，写「歇＝不动。」。每个名字用一至八个汉字。先定义，再引用，所有问题放在最后。</p>
+        <p>写「叠（甲）＝甲，甲。」就留下一个空位。写「两东＝叠（追加东）。」就让两处一起换。要分开换，可写「连（甲，乙）＝甲，乙。」。</p>
+        <p>写「两东 和 追加东 同用吗？」或「两东 ≡ 追加东？」。用全角括号、逗号和问号。最多 24 定义、8 问，每个字最多留 3 个空位，写 16 步，展开到 64 步。</p>
+      </details>
+    </section>
+    <section id="pen">
+      <div class="caption">从两例抽出写法</div>
+      <div class="tools"><select id="left" aria-label="第一个例子"></select><span>和</span><select id="right" aria-label="第二个例子"></select></div>
+      <div class="tools"><label>新字 <input id="new" value="叠" maxlength="8"></label>
+      <label><input type="checkbox" id="split"> 各处分别换</label></div>
+      <div id="pen-plan" aria-live="polite"></div>
+      <button id="abstract" class="primary">写进正文，再用这个字</button>
+      <small>两例都能代回，仍不能替你决定以后要不要一起换。</small>
+    </section>
+  </div>
+  <div id="active">
+    <section id="apply" hidden>
+      <div class="eyebrow">再写一层</div>
+      <h2>把刚造的字填进另一个字</h2>
+      <div class="tools"><label>用 <select id="operator"></select></label><div id="holes" class="tools"></div>
+        <label>取名 <input id="called" maxlength="8" value="四东"></label></div>
+      <div id="applied"></div>
+      <button id="write" class="primary">写进正文</button>
+    </section>
+    <section id="laws">
+      <div class="eyebrow">用字问理</div>
+      <h2>换掉这个字，接着用还行吗？</h2>
+      <p>从任何能到达的表开始，换用以后再做任意有限步，问到的答案始终一样，才叫同用。即使同用，笔稿也可能不同。</p>
+      <div id="suggest"></div>
+      <div id="answers" aria-live="polite"></div>
+      <details id="expand"><summary>沿每个字找到它用过的字和每一笔</summary>
+        <div class="scroll" tabindex="0" id="expanded"></div>
+      </details>
+    </section>
+    <section id="compare">
+      <div class="bar"><h2>从接手时到现在，哪里要改口？</h2><button id="pin">以当前稿作对照</button></div>
+      <div id="changes"></div>
+      <details><summary>查看对照原稿</summary><pre id="old"></pre></details>
+    </section>
+    <section id="pass">
+      <div class="eyebrow">文接着写文</div>
+      <h2>交出一份能再打开的原生稿</h2>
+      <p>下载原生正文。下一人用本页的「接一份 .wenz」打开，可以直接引用你写的字，接着写，再交出去。也能从<a href="./words.html">名与实</a>下载一张词表，作为空白起点。</p>
+      <div class="tools"><button id="send" class="primary">原生正文 .wenz</button><button id="verify">另稿逐笔核对 .wenz</button><button id="note">来路与改判 .txt</button></div>
+      <small>规范稿保留定义、问题和本版依据。旧稿另存，连同改判交接。这里只读回这两页生成的规范正文或词表，不接收任意原生程序。网页重算，原生核须另行运行。</small>
+      <details><summary>看《文》怎样写出一份笔稿，再照稿执行</summary>
+        <p id="native-hint"></p><pre id="native"></pre>
+      </details>
+    </section>
+  </div>
+  <footer>内容只在当前页面处理。输入框是有限的中文写法。原生稿内可写、可传、可执行的是本例的动作串，尚不能由此生成任意《文》程序。</footer>
+</main>
+</body>
+</html>

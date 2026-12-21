@@ -1,0 +1,49 @@
+main.wrap { max-width:998px }
+header .tools { gap:1.25rem }
+header a { font-size:.92rem }
+main { padding-top:2.4rem }
+h1 { font-size:clamp(1.72rem,4.6vw,2.4rem) }
+.lead { margin:.6rem 0 1rem }
+.scope { margin:.9rem 0 .35rem }
+#stages { gap:0 }
+#stages button { border-radius:0; border-width:1px 0 1px 1px }
+#stages button:last-child { border-right-width:1px }
+button[aria-pressed="true"] { color:white; background:var(--jade) }
+#desk { display:grid; grid-template-columns:minmax(0,1.28fr) minmax(0,1fr); align-items:start; gap:1.65rem; margin:1.4rem 0 }
+#desk section { margin:0; padding:1.14rem 1.34rem; border-top:2px solid var(--jade); background:#fffefa }
+#desk #pen { background:var(--tint); border-top-color:var(--tint) }
+#pen .tools, #apply .tools { margin-top:.7rem }
+#apply #holes { margin:0 }
+#pen small, #pass small { display:block; margin-top:.6rem }
+input[type=text],input[maxlength] { padding:.35rem .64rem; font:1.1rem var(--serif); border:1px solid var(--edge); background:#fffefa; border-radius:.37rem; width:6em; color:var(--ink) }
+select { padding:.4rem .66rem }
+#draft { font:1.17rem/1.72 var(--serif); min-height:8rem; max-height:25rem; padding:.6rem; margin:0 0 .6rem; field-sizing:content }
+#pen-plan,#applied { margin:.8rem 0 }
+.line { color:var(--ink); font:1.07rem/1.75 var(--serif) }
+.line:first-child { font-size:1.28rem; font-weight:600; margin-bottom:.3rem }
+#message:not(:empty),#error:not(:empty) { margin-top:.75rem }
+#message { color:var(--jade) }
+#error,.bad { color:var(--rust) }
+section { scroll-margin-top:1rem }
+#active section { border-top:1px solid var(--edge); margin:1.55rem 0; padding-top:1.55rem }
+h2 { font-size:1.5rem; margin-bottom:.4rem }
+h3 { font:600 1.19rem/1.5 var(--serif); margin:.1rem 0 .44rem }
+.case { padding:.87rem 1.16rem; border-left:3px solid var(--jade); background:var(--tint); margin-top:.85rem }
+.case.no { border-left-color:var(--rust); background:#f7ede3 }
+#suggest .case { background:#fffefa }
+.case button { margin:.5rem .45rem 0 0 }
+#count { font-size:.91rem }
+details { margin:.8rem 0 .1rem; padding-top:.7rem }
+pre { white-space:pre-wrap; font:.9rem/1.65 ui-monospace,monospace; overflow-wrap:anywhere }
+#expanded td { min-width:7em }
+#changes p { margin-top:.26rem }
+#pass .tools { margin-top:.88rem }
+@media (max-width:760px) {
+  #desk {grid-template-columns:minmax(0,1fr);gap:.85rem}
+  main {padding-top:1.5rem}
+  #desk section {padding:1rem}
+  #stages button {font-size:.85rem; padding:.44rem .52rem}
+  header .tools {gap:.55rem}
+  header .tools a {font-size:.8rem}
+  #draft {font-size:1.07rem}
+}
