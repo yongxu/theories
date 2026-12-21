@@ -8,8 +8,8 @@
 
 ## Summary
 
-- Total `.lean` files under `formal/Dao/`: `191`
-- Axiom tiers: `128` strict `#[]`, `0` legacy `.injEq` exempt, `54` Mathlib 3-ax, `1` quarantined strict `#[]`
+- Total `.lean` files under `formal/Dao/`: `195`
+- Axiom tiers: `129` strict `#[]`, `0` legacy `.injEq` exempt, `57` Mathlib 3-ax, `1` quarantined strict `#[]`
 - External pins: `10` `pilot-v2 frozen`, `19` `bridge-pinned`
 - Declaration-level contracts (`[[declaration_contracts]]`): `37`
 
@@ -103,6 +103,7 @@
 | [`Dao.Analysis.Decision.ActionValue`](Dao/Analysis/Decision/ActionValue.lean) | R1 Analysis | Decision | Mathlib 3-ax | — | spine | — |
 | [`Dao.Analysis.Decision.BeliefSynthesis`](Dao/Analysis/Decision/BeliefSynthesis.lean) | R1 Analysis | Decision | Mathlib 3-ax | — | spine | — |
 | [`Dao.Analysis.Decision.Blackwell`](Dao/Analysis/Decision/Blackwell.lean) | R1 Analysis | Decision | Mathlib 3-ax | — | spine | `pilot-v2 frozen` |
+| [`Dao.Analysis.Decision.DelayedQuestion`](Dao/Analysis/Decision/DelayedQuestion.lean) | R1 Analysis | Decision | Mathlib 3-ax | — | spine | — |
 | [`Dao.Analysis.Decision.FutureEvidence`](Dao/Analysis/Decision/FutureEvidence.lean) | R1 Analysis | Decision | Mathlib 3-ax | — | spine | — |
 | [`Dao.Analysis.Decision.GameEquilibrium`](Dao/Analysis/Decision/GameEquilibrium.lean) | R1 Analysis | Decision | Mathlib 3-ax | — | spine | — |
 | [`Dao.Analysis.Decision.InformationGap`](Dao/Analysis/Decision/InformationGap.lean) | R1 Analysis | Decision | Mathlib 3-ax | — | spine | — |
@@ -136,6 +137,7 @@
 | [`Dao.Analysis.Probability.RationalInterval`](Dao/Analysis/Probability/RationalInterval.lean) | R1 Analysis | Probability | Mathlib 3-ax | — | spine | — |
 | [`Dao.Analysis.Probability.RationalStochastic`](Dao/Analysis/Probability/RationalStochastic.lean) | R1 Analysis | Probability | Mathlib 3-ax | — | spine | — |
 | [`Dao.Analysis.Probability.Recovery`](Dao/Analysis/Probability/Recovery.lean) | R1 Analysis | Probability | Mathlib 3-ax | — | spine | — |
+| [`Dao.Analysis.Probability.WriteTrace`](Dao/Analysis/Probability/WriteTrace.lean) | R1 Analysis | Probability | Mathlib 3-ax | — | spine | — |
 | [`Dao.Analysis.Quotients.AdaptiveQuotientRollout`](Dao/Analysis/Quotients/AdaptiveQuotientRollout.lean) | R1 Analysis | Quotients | Mathlib 3-ax | — | spine | — |
 | [`Dao.Analysis.Quotients.DeterministicQuotientBridge`](Dao/Analysis/Quotients/DeterministicQuotientBridge.lean) | R1 Analysis | Quotients | Mathlib 3-ax | — | spine | — |
 | [`Dao.Analysis.Quotients.ProbAdaptiveSync`](Dao/Analysis/Quotients/ProbAdaptiveSync.lean) | R1 Analysis | Quotients | Mathlib 3-ax | — | spine | — |
@@ -148,6 +150,7 @@
 | [`Dao.Learning.Neural.EoSConeProjection`](Dao/Learning/Neural/EoSConeProjection.lean) | R2 Domains | Neural | Mathlib 3-ax | — | spine | — |
 | [`Dao.Learning.Neural.EoSHypocoerciveTube`](Dao/Learning/Neural/EoSHypocoerciveTube.lean) | R2 Domains | Neural | Mathlib 3-ax | — | spine | — |
 | [`Dao.Learning.Neural.ResidualAndNorm`](Dao/Learning/Neural/ResidualAndNorm.lean) | R2 Domains | Neural | Mathlib 3-ax | — | spine | — |
+| [`Dao.Learning.Neural.ResidualReadout`](Dao/Learning/Neural/ResidualReadout.lean) | R2 Domains | Neural | Mathlib 3-ax | — | spine | — |
 | [`Dao.Learning.Neural.SuperpositionAndLoRA`](Dao/Learning/Neural/SuperpositionAndLoRA.lean) | R2 Domains | Neural | Mathlib 3-ax | — | spine | — |
 | [`Dao.Alignment`](Dao/Alignment.lean) | R3 Systemic | (barrel) | Mathlib 3-ax | — | spine | — |
 | [`Dao.Alignment.Bridges.Mechanistic`](Dao/Alignment/Bridges/Mechanistic.lean) | R3 Systemic | Bridges | Mathlib 3-ax | — | spine | — |
@@ -190,6 +193,7 @@
 | [`Dao.Alignment.Theory.GuardedScalar`](Dao/Alignment/Theory/GuardedScalar.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | spine | — |
 | [`Dao.Alignment.Theory.HandoffReports`](Dao/Alignment/Theory/HandoffReports.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | spine | — |
 | [`Dao.Alignment.Theory.LastChance`](Dao/Alignment/Theory/LastChance.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | spine | — |
+| [`Dao.Alignment.Theory.LearnedReading`](Dao/Alignment/Theory/LearnedReading.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | spine | — |
 | [`Dao.Alignment.Theory.MultiAgentCoSelection`](Dao/Alignment/Theory/MultiAgentCoSelection.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | spine | — |
 | [`Dao.Alignment.Theory.MultiSeasonRegen`](Dao/Alignment/Theory/MultiSeasonRegen.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | spine | — |
 | [`Dao.Alignment.Theory.OnlineHandoff`](Dao/Alignment/Theory/OnlineHandoff.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | spine | — |

@@ -18,6 +18,7 @@ import Dao.Alignment.Theory.DistinctionGenesis
 import Dao.Alignment.Theory.Discernment
 import Dao.Alignment.Theory.SignalResponse
 import Dao.Alignment.Theory.TrayLearning
+import Dao.Alignment.Theory.LearnedReading
 import Dao.Alignment.Theory.UnaskedResponse
 import Dao.Alignment.Theory.Perspective
 import Dao.Alignment.Theory.SilentAudit

@@ -2,10 +2,10 @@
 
 ## Summary
 
-- Leaf Lean modules covered: **177/177**
+- Leaf Lean modules covered: **182/182**
 - Import-only modules outside the leaf count: `Dao.Core.Kernel`, `Dao.Core.Spine`
 - Dynamics catalog entries: **214** (mapped: **209**, `unmapped_yet`: **5**)
-- Lean anchors verified: **1419/1419**
+- Lean anchors verified: **1437/1437**
 - Glyphs: **514** | Senses: **2110** | Compounds: **165** | Specimens: **20**
 - L3 Laws: **36** (`law_formula` 31, `wall_law` 2, `instance_binding` 3) | L4 Lowering Contracts: **6** (`L4_machine_refinement` 5, `L4_meta_index` 1)
 - Edges: intra **2154**, inter **1095**, sense→dynamic **1055**, dynamic_relations **349** (isolated dynamics: **0**)
@@ -95,10 +95,12 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 | `Dao.Alignment.Theory.GuardedScalar` | Alignment | `zero` | `D-ALN-054` | 19 |
 | `Dao.Alignment.Theory.HandoffReports` | Alignment | `zero` | `D-ALN-018` | 5 |
 | `Dao.Alignment.Theory.LastChance` | Alignment | `zero` | `D-ALN-001` | 4 |
+| `Dao.Alignment.Theory.LearnedReading` | Alignment | `zero` | `D-ALN-002` | 3 |
 | `Dao.Alignment.Theory.MultiAgentCoSelection` | Alignment | `zero` | `D-ALN-020` | 2 |
 | `Dao.Alignment.Theory.MultiSeasonRegen` | Alignment | `zero` | `D-ALN-006` | 12 |
 | `Dao.Alignment.Theory.OnlineHandoff` | Alignment | `zero` | `D-ALN-018` | 5 |
 | `Dao.Alignment.Theory.OpenDuties` | Alignment | `zero` | `D-ALN-007` | 3 |
+| `Dao.Alignment.Theory.Perspective` | Alignment | `zero` | `D-ALN-002` | 3 |
 | `Dao.Alignment.Theory.Retry` | Alignment | `zero` | `D-ALN-007` | 3 |
 | `Dao.Alignment.Theory.ReviewDepth` | Alignment | `zero` | `D-ALN-007` | 3 |
 | `Dao.Alignment.Theory.Revision` | Alignment | `zero` | `D-ALN-007` | 3 |
@@ -114,6 +116,7 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 | `Dao.Analysis.Decision.ActionValue` | Analysis | `mathlib` | `D-ANAL-010` | 2 |
 | `Dao.Analysis.Decision.BeliefSynthesis` | Analysis | `mathlib` | `D-ANAL-018`, `D-ANAL-030`, `D-XMOD-003` | 10 |
 | `Dao.Analysis.Decision.Blackwell` | Analysis | `mathlib` | `D-ANAL-009` | 2 |
+| `Dao.Analysis.Decision.DelayedQuestion` | Analysis | `mathlib` | `D-ANAL-012` | 4 |
 | `Dao.Analysis.Decision.FutureEvidence` | Analysis | `mathlib` | `D-ANAL-010` | 2 |
 | `Dao.Analysis.Decision.GameEquilibrium` | Analysis | `mathlib` | `D-ANAL-018`, `D-ANAL-029` | 7 |
 | `Dao.Analysis.Decision.InformationGap` | Analysis | `mathlib` | `D-ANAL-009` | 2 |
@@ -147,6 +150,7 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 | `Dao.Analysis.Probability.RationalInterval` | Analysis | `mathlib` | `D-ANAL-020` | 2 |
 | `Dao.Analysis.Probability.RationalStochastic` | Analysis | `mathlib` | `D-ANAL-021` | 2 |
 | `Dao.Analysis.Probability.Recovery` | Analysis | `mathlib` | `D-ANAL-023`, `D-ANAL-024` | 7 |
+| `Dao.Analysis.Probability.WriteTrace` | Analysis | `mathlib` | `D-ANAL-024` | 5 |
 | `Dao.Analysis.Quotients.AdaptiveQuotientRollout` | Analysis | `mathlib` | `D-ANAL-007` | 2 |
 | `Dao.Analysis.Quotients.DeterministicQuotientBridge` | Analysis | `mathlib` | `D-ANAL-005`, `D-ANAL-006` | 5 |
 | `Dao.Analysis.Quotients.ProbAdaptiveSync` | Analysis | `mathlib` | `D-ANAL-019` | 2 |
@@ -231,6 +235,7 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 | `Dao.Learning.Neural.EoSConeProjection` | Learning | `mathlib` | `D-LRN-005`, `D-LRN-015`, `D-LRN-017` | 12 |
 | `Dao.Learning.Neural.EoSHypocoerciveTube` | Learning | `mathlib` | `D-LRN-005`, `D-LRN-015`, `D-LRN-016`, `D-LRN-017` | 15 |
 | `Dao.Learning.Neural.ResidualAndNorm` | Learning | `mathlib` | `D-LRN-009` | 4 |
+| `Dao.Learning.Neural.ResidualReadout` | Learning | `mathlib` | `D-LRN-009` | 4 |
 | `Dao.Learning.Neural.SuperpositionAndLoRA` | Learning | `mathlib` | `D-LRN-010`, `D-LRN-018`, `D-LRN-019` | 10 |
 
 ## `unmapped_yet` Dynamics (5)

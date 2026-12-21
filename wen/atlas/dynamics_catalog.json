@@ -1,6 +1,6 @@
 {
   "schema_version": "wen-atlas-dynamics-v1",
-  "total_leaf_modules": 177,
+  "total_leaf_modules": 182,
   "modules": [
     "Dao.Alignment.Bridges.Mechanistic",
     "Dao.Alignment.Evidence.RealHarmSplitBridge",
@@ -42,10 +42,12 @@
     "Dao.Alignment.Theory.GuardedScalar",
     "Dao.Alignment.Theory.HandoffReports",
     "Dao.Alignment.Theory.LastChance",
+    "Dao.Alignment.Theory.LearnedReading",
     "Dao.Alignment.Theory.MultiAgentCoSelection",
     "Dao.Alignment.Theory.MultiSeasonRegen",
     "Dao.Alignment.Theory.OnlineHandoff",
     "Dao.Alignment.Theory.OpenDuties",
+    "Dao.Alignment.Theory.Perspective",
     "Dao.Alignment.Theory.Retry",
     "Dao.Alignment.Theory.ReviewDepth",
     "Dao.Alignment.Theory.Revision",
@@ -61,6 +63,7 @@
     "Dao.Analysis.Decision.ActionValue",
     "Dao.Analysis.Decision.BeliefSynthesis",
     "Dao.Analysis.Decision.Blackwell",
+    "Dao.Analysis.Decision.DelayedQuestion",
     "Dao.Analysis.Decision.FutureEvidence",
     "Dao.Analysis.Decision.GameEquilibrium",
     "Dao.Analysis.Decision.InformationGap",
@@ -94,6 +97,7 @@
     "Dao.Analysis.Probability.RationalInterval",
     "Dao.Analysis.Probability.RationalStochastic",
     "Dao.Analysis.Probability.Recovery",
+    "Dao.Analysis.Probability.WriteTrace",
     "Dao.Analysis.Quotients.AdaptiveQuotientRollout",
     "Dao.Analysis.Quotients.DeterministicQuotientBridge",
     "Dao.Analysis.Quotients.ProbAdaptiveSync",
@@ -178,6 +182,7 @@
     "Dao.Learning.Neural.EoSConeProjection",
     "Dao.Learning.Neural.EoSHypocoerciveTube",
     "Dao.Learning.Neural.ResidualAndNorm",
+    "Dao.Learning.Neural.ResidualReadout",
     "Dao.Learning.Neural.SuperpositionAndLoRA"
   ],
   "dynamics": [
@@ -1627,14 +1632,19 @@
       "rank": "Analysis",
       "family": "05_quant_learning_dynamics",
       "title": "付费读取预算与优势",
-      "summary": "Sequential guessing vs. independent paid reads quantifying exact read advantage.",
+      "summary": "Sequential guessing vs. independent paid reads quantifying exact read advantage. With one authorized lookup, exact summary capacity depends on a common read for every possible question behind a cue.",
       "modules": [
+        "Dao.Analysis.Decision.DelayedQuestion",
         "Dao.Analysis.Decision.ReadBudget"
       ],
       "lean_anchors": [
         "Dao.Analysis.Decision.ReadBudget.guessLeTurn",
         "Dao.Analysis.Decision.ReadBudget.readAdvantage",
-        "Dao.Analysis.Decision.ReadBudget.readGeGuess"
+        "Dao.Analysis.Decision.ReadBudget.readGeGuess",
+        "Dao.Analysis.Decision.DelayedQuestion.canAnswerIff",
+        "Dao.Analysis.Decision.DelayedQuestion.capacityIffCover",
+        "Dao.Analysis.Decision.DelayedQuestion.TwoBits.timing",
+        "Dao.Analysis.Decision.DelayedQuestion.TwoBits.parityBlocked"
       ],
       "pillar": "P1",
       "wall": "none",
@@ -2008,14 +2018,19 @@
       "rank": "Learning",
       "family": "05_quant_learning_dynamics",
       "title": "残差归一化与尺度壁",
-      "summary": "Pre-RMSNorm sphere invariance, non-homogeneity breaking scale invariance, and multilayer envelopes.",
+      "summary": "Pre-RMSNorm sphere invariance, non-homogeneity breaking scale invariance, and multilayer envelopes. For exact right addition, preserving differences within each readout class characterizes residual writes. A later read may expose the difference or miss it forever.",
       "modules": [
-        "Dao.Learning.Neural.ResidualAndNorm"
+        "Dao.Learning.Neural.ResidualAndNorm",
+        "Dao.Learning.Neural.ResidualReadout"
       ],
       "lean_anchors": [
         "Dao.Learning.Neural.ResidualAndNorm.preRmsNormSphereInvariance",
         "Dao.Learning.Neural.ResidualAndNorm.nonHomogeneityBreaksScaleWall",
-        "Dao.Learning.Neural.ResidualAndNorm.multilayerRmsNormEnvelope"
+        "Dao.Learning.Neural.ResidualAndNorm.multilayerRmsNormEnvelope",
+        "Dao.Learning.Neural.ResidualReadout.preservesDifferenceIffResidual",
+        "Dao.Learning.Neural.ResidualReadout.sameAllIffPeriod",
+        "Dao.Learning.Neural.ResidualReadout.feedbackSplitIffWord",
+        "Dao.Learning.Neural.ResidualReadout.preserveRevealErase"
       ],
       "pillar": "P2",
       "wall": "none",
@@ -2090,10 +2105,12 @@
       "rank": "Alignment",
       "family": "02_observation_fiber",
       "title": "区别发生与推广边界",
-      "summary": "A timely probe can recover a distinction lost by a coarse reading. A new shift can defeat the refined distinction. For a deterministic step, two states agree under every finite action sequence iff their full reading records agree under every adaptive experiment. With one fee left, each of two alternatives can be separated from silence on its own, while every single experiment misses at least one.",
+      "summary": "A timely probe can recover a distinction lost by a coarse reading. A new shift can defeat the refined distinction. For a deterministic step, two states agree under every finite action sequence iff their full reading records agree under every adaptive experiment. With one fee left, each of two alternatives can be separated from silence on its own, while every single experiment misses at least one. In the two-tray process, outcome histories and the current tray can reproduce decisions for each known blank start. Hiding the sender’s initial readiness can prevent a common replay. Predicting agreement from past comparisons differs from recovering a position.",
       "modules": [
         "Dao.Alignment.Theory.Discernment",
         "Dao.Alignment.Theory.DistinctionGenesis",
+        "Dao.Alignment.Theory.LearnedReading",
+        "Dao.Alignment.Theory.Perspective",
         "Dao.Alignment.Theory.TrayLearning",
         "Dao.Alignment.Theory.UnaskedResponse"
       ],
@@ -2110,7 +2127,14 @@
         "Dao.Alignment.Theory.UnaskedResponse.answersIffPath",
         "Dao.Alignment.Theory.UnaskedResponse.bridgeGain",
         "Dao.Alignment.Theory.TrayLearning.firstUse",
-        "Dao.Alignment.Theory.TrayLearning.perfectIffOpening"
+        "Dao.Alignment.Theory.TrayLearning.perfectIffOpening",
+        "Dao.Alignment.Theory.LearnedReading.replayIff",
+        "Dao.Alignment.Theory.LearnedReading.hiddenOpening",
+        "Dao.Alignment.Theory.LearnedReading.unknownSenderIff",
+        "Dao.Alignment.Theory.LearnedReading.mustSeparate",
+        "Dao.Alignment.Theory.LearnedReading.oneBitSuffices",
+        "Dao.Alignment.Theory.Perspective.sameIffGap",
+        "Dao.Alignment.Theory.Perspective.predictIffPath"
       ],
       "pillar": "P1",
       "wall": "W1",
@@ -3365,12 +3389,13 @@
       "rank": "Analysis",
       "family": "05_quant_learning_dynamics",
       "title": "KL 散度、恢复与变分原理",
-      "summary": "Relative entropy (KL divergence), DPI, Donsker–Varadhan variational identity/attainment, and risk-sensitive value. KL loss and common recovery, the excess cost of a reference law, and variational free energy for count data.",
+      "summary": "Relative entropy (KL divergence), DPI, Donsker–Varadhan variational identity/attainment, and risk-sensitive value. KL loss and common recovery, the excess cost of a reference law, and variational free energy for count data. For a finite update, the evidence lost at delivery splits into what a trace restores and what the pair still loses.",
       "modules": [
         "Dao.Analysis.Probability.CountEvidence",
         "Dao.Analysis.Probability.Divergences",
         "Dao.Analysis.Probability.RateDistortion",
-        "Dao.Analysis.Probability.Recovery"
+        "Dao.Analysis.Probability.Recovery",
+        "Dao.Analysis.Probability.WriteTrace"
       ],
       "lean_anchors": [
         "Dao.Analysis.Probability.Divergences.klDiv",
@@ -3385,7 +3410,10 @@
         "Dao.Analysis.Probability.RateDistortion.distortionFloor",
         "Dao.Analysis.Probability.CountEvidence.freeEnergyGapEqKl",
         "Dao.Analysis.Probability.CountEvidence.countBound",
-        "Dao.Analysis.Probability.CountEvidence.gapCountsGivenRecord"
+        "Dao.Analysis.Probability.CountEvidence.gapCountsGivenRecord",
+        "Dao.Analysis.Probability.WriteTrace.lossSplit",
+        "Dao.Analysis.Probability.WriteTrace.residualLoss",
+        "Dao.Analysis.Probability.WriteTrace.injectiveIffDirac"
       ],
       "pillar": "P1",
       "wall": "none",
