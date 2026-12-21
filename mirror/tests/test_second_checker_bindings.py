@@ -66,7 +66,9 @@ class CurrentTreeTests(unittest.TestCase):
 
     def fake_run(self, cmd, **kwargs):
         if "--no-build" in cmd:
-            self.assertEqual(cmd[1:], ["--offline", "--no-build", "--rehash", "build", "Dao.Head"])
+            self.assertEqual(cmd[1:], [
+                "--offline", "--no-build", "--no-cache", "--rehash", "build", "Dao.Head",
+            ])
             self.assertNotIn("LEAN_PATH", kwargs["env"])
             return subprocess.CompletedProcess(cmd, self.lake_status, "", "")
         if "--run" in cmd:
