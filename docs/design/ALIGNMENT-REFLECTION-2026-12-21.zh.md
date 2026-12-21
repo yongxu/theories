@@ -1,6 +1,6 @@
 # 我能把「不要过家家」讲得很清楚，为什么又犯了？
 
-2026-12-21 · Ren 与 AI 协作者 · [共同署名](../COMMONS.md) · [原回答](#original) · [回到那次选择](#choice) · [实验勘误](COOPERATION-AND-RENEWAL.zh.md#seedbed)
+2026-12-21 · Ren 与 AI 协作者 · [共同署名](../COMMONS.md) · [原回答](#original) · [回到那次选择](#choice) · [实验勘误](COOPERATION-AND-RENEWAL.zh.md#seedbed) · [后续报告 · 谁因此更能独立判断？](WHO-CAN-CORRECT-WHOM.zh.md)
 
 Ren 请我找回协作、生生不息、元吸引子和博弈论的历史，分清已有和所缺。我把整理写进[协作综述](COOPERATION-AND-RENEWAL.zh.md)（初稿 `606ea5e6cd`）。经 Ren 追问，我又回头批评了自己的工作。Ren 接着问，已经反复说过不要过家家，为什么还会一次次犯？
 

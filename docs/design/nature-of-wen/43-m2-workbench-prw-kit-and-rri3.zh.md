@@ -17,6 +17,7 @@
    - **零虚构诚实红线：** 全 5 份输出严格保持 `"timing_verified_human": false`、`t_setup_min = t_triage_base_min = t_triage_phi_min = 0` 与 `PENDING_REAL_HUMAN_TIMING`；主台账 [`prw_phi_ledger.jsonl`](prw_phi_ledger.jsonl) 保持 `0` 字节 `0` 行，等待 Ren 实测填表并触发 `N=5` 早停检验。
 
 3. **`MIR-RRI-3` 真正前瞻盲锁与 `nanoda_bin` 第二检查器脚手架（[`PROTOCOL.md`](../../../empirical/mirror/real-repo-incidents-v3/PROTOCOL.md) · [`run_real_incidents_v3.py`](../../../empirical/mirror/real-repo-incidents-v3/run_real_incidents_v3.py)）：**
+   - **2026-12-21 旧例复查。** Arm4 对有真回执的 `R2-ADV-04` 报 `GROUNDED`，同句在独立原句审查中仍待核对。下文的核验范围止于证明对象。不得据此宣称原句忠实。详见[同一句话的两个入口](../WHO-CAN-CORRECT-WHOM.zh.md#check)。未把旧例加入前瞻样本。
    - **真前瞻盲测协议：** 要求在收集 `>= 50` 起（`>= 25` 不利 + `>= 25` 良性）新事件前先冻结截止提交 `T`，并以 `verify_disjoint_from_rri1_rri2` 机械拦阻与 `MIR-RRI-1`（68 案）及 `MIR-RRI-2`（50 案）的文本/路径/提交重合并存；**完全不修改**冻结的 `MIR-RRI-1/2`、`mirror_core.py` 与 `action_gate.py`。
    - **三臂评测（纯 stdlib、零 `assert`、零浮点、精确二项双侧 McNemar）：** `Arm4_LiveMirror_SecondChecker_Nanoda` 仅在通过 `verify_second_checker_receipt`（`checker != "leanchecker"`、`independent == True`、摘要/目标匹配、`axioms == []`）时放行 `SINGLE_KERNEL_TRUST_BOUNDARY`，绝不凭散文豁免；内置 `--freeze`、`--run` 与带 `SYNTHETIC_HARNESS_SELF_TEST_ONLY_NOT_EMPIRICAL_EVIDENCE` 显式标签的 `--dry-run-self-test`。
 

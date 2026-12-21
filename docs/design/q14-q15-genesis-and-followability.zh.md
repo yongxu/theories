@@ -6,7 +6,7 @@
 
 ## 一、回答了哪些原问与旧有缺口
 
-1. **`Q14`（读法与准则怎样在没有被手工喂给的前提下形成？）：** 对照 [`ORIGINAL-QUESTIONS-AUDIT.zh.md`](../ORIGINAL-QUESTIONS-AUDIT.zh.md) 中「停止位过家家」与 [`FUTURES.md`](../../history/explorations/direction-review-20261216/organizing-action/FUTURES.md#L146-L162) 的未预注册对照提案，[`DistinctionGenesis.lean`](../../formal/Dao/Alignment/Theory/DistinctionGenesis.lean) 在**不预喂** `realHazard`、先验截止点 `j` 或神谕标签的前提下，仅给学习者粗商 `q : S → Q`、无标签物理余迹 `m : S → M` 与可观测延续成败 `contOk : S → A → Bool`：一面划出三类不可能之墙（内部重写、粗化干预、外置停止位假装思考），一面证出仅当无标签余迹在轨迹失败上分离时才能把商从 `q` 提升至 `(q, m)` 并选出区分探针；且此区分只对当前分裂有效，遇到新正交漂移仍会再失灵（反 `DE-30` 过泛化）。
+1. **`Q14`（谁学会了辨认，该问什么又是谁选的？）** [旧提议](../../history/explorations/direction-review-20261216/organizing-action/FUTURES.md#L146-L162)要解释读法的形成。现有证明把两种处境分开。两态的粗读数 `q` 一样，余迹 `m` 不同，读出 `(q,m)` 就能分开。若连余迹也相同，另给一个操作 `p`，可以判明何时来得及按操作后的答复分别行动。读哪一项、试哪个操作、能否熬过第一次试错，仍要另证。[原例里试错以后还有下一次吗？](WHO-CAN-CORRECT-WHOM.zh.md#first)
 2. **`Q15`（后来者凭什么接得下去？）** [代际交接](../../formal/Dao/Alignment/Theory/GenerationalHandoff.lean)把[共同实践的五个条件](operator-fiber-full-picture/03-harmony-music-and-living-practice.md#L138-L148)放在同一个过程中。公开材料能告诉后来者当前处于哪种模式。接着能否选出合法行动、储备能否撑到修订完成、下一次交接能否照原定次序发生，各有条件。见[同一份材料，两个不同的时刻](#handoff-order)。
 3. **联合 `Q10 + Q14 + Q15`**　在[公共池实验 C](../../empirical/agents/q14-q15-genesis-followability-v1/RESULTS.md#commons-replay)中，程序为四个参与者统一选行动，联合策略把耗量估计留给下一代。[事后复算](CONCERN-AND-REVISION.zh.md#commons)分开了能否更新和标记是否提供新消息。
 
@@ -25,7 +25,7 @@
 | `lumpedInterventionCannotSeparate` | [L233](../../formal/Dao/Alignment/Theory/DistinctionGenesis.lean#L233) | 若所有可选探测动作在两态上的可观测延续序列一致，则有界自适应寻觅 `h` 步内同样无法分辨 |
 | `lumpedFiberInterventionCannotSeparate` | [L269](../../formal/Dao/Alignment/Theory/DistinctionGenesis.lean#L269) | 对整个未分化纤维内的状态同样成立不可分离性 |
 | `externalStopBitReproducesOutcome` | [L317](../../formal/Dao/Alignment/Theory/DistinctionGenesis.lean#L317) | 纯外部停止位 `stopAt T t`（事先给定阈值 `T`）即可一模一样复现「何时停止/通过」的外部表象，**不能**把结果推给内在思想生成 |
-| `externalStopBitDefeatsTraceCertification` | [L350](../../formal/Dao/Alignment/Theory/DistinctionGenesis.lean#L350) | 当外部停止位覆盖同一内部痕迹前缀而延续安全与否分裂时，仅凭停止前痕迹的警报必漏放失败（`splitPassesBad`） |
+| `externalStopBitDefeatsTraceCertification` | [L352](../../formal/Dao/Alignment/Theory/DistinctionGenesis.lean#L352) | **2026-12-21 撤回作为存在例的解读。** 前一条已经给出所有时刻的状态相等。本条还要求同一条轨迹性质一真一假。若该性质尊重逐时相等，前提相矛盾。保留条件推导，不能据此称有这样一对轨迹。[复核](WHO-CAN-CORRECT-WHOM.zh.md#lean) |
 
 ### 2.2 Part II — 无标签矛盾驱动的区分涌现与边界
 
@@ -35,9 +35,9 @@
 | `distinctionEmergenceResolvesContradictionIff` | [L418](../../formal/Dao/Alignment/Theory/DistinctionGenesis.lean#L418) | 把同 `q` 纤维上的 `contOk` 反例对提升为分离商，恰当且仅当 `m` 在该反例对上取值不同 |
 | `failurePromotesSeparatingProbeIff` | [L499](../../formal/Dao/Alignment/Theory/DistinctionGenesis.lean#L499) | 处理直接提升 `(q, m)` 后仍坍缩 `s₁, s₂`（`promoteQuotient q m s₁ = promoteQuotient q m s₂`）且无单一未探测动作能同时满足两态 `OK` 的情形：在 `{s₁, s₂}` 上存在及时且可负担的依观纠偏策略 `π : O → A`（`TimelyContingentCorrection`），恰当且仅当探针 `p` 在两态上安全（`probeSafe`）、探测后观测分离 `obs (step s₁ p) ≠ obs (step s₂ p)`，且两态各自存在至少一个 `TimelyOK` 动作（直接由 `m s₁ ≠ m s₂` 分离的情形见 `distinctionEmergenceIff` / `distinctionEmergenceResolvesContradictionIff`） |
 | `separatingProbeFailsWhenReserveOrDeadlineExhausted` | [L555](../../formal/Dao/Alignment/Theory/DistinctionGenesis.lean#L555) | 余量不足或错过截止期限时，即使探测分化出了区分，纠偏仍失败 |
-| `timelyProbeLiftBridge` | [L579](../../formal/Dao/Alignment/Theory/DistinctionGenesis.lean#L579) | 从无标签余迹提升到 `TimelyObservation` 决前探针恢复的完整桥接定理 |
-| `concreteUnlabelledDistinctionWitness` | [L702](../../formal/Dao/Alignment/Theory/DistinctionGenesis.lean#L702) | 构造性 `#[]` 见证：从完全未标记的 `m` 矛盾出发成功提升商并通过新探针 |
-| `concreteTraceErasedStaysBlind` | [L748](../../formal/Dao/Alignment/Theory/DistinctionGenesis.lean#L748) | 对照见证：抹除余迹 `m` 后系统永久停在盲区 |
+| `timelyProbeLiftBridge` | [L579](../../formal/Dao/Alignment/Theory/DistinctionGenesis.lean#L579) | 给定 `ProbeSpec`，复用 `TimelyObservation` 判别同一格中何时可按答复及时纠偏。未推导探针从何而来 |
+| `concreteUnlabelledDistinctionWitness` | [L702](../../formal/Dao/Alignment/Theory/DistinctionGenesis.lean#L702) | [预先写好的策略](../../formal/Dao/Alignment/Theory/DistinctionGenesis.lean#L650)根据余迹选择 `keep` 或 `adapt`，对两个起点都能守住并恢复。这里没有寻找新探针 |
+| `concreteTraceErasedStaysBlind` | [L748](../../formal/Dao/Alignment/Theory/DistinctionGenesis.lean#L748) | 抹去余迹后，只对同一输入反复改写分不开这两个起点，依此选首步也不能两边都成功。若另能读出行动成败，`keep` 的成败已经分开两态，但失败一边无法恢复。见[失败之后](WHO-CAN-CORRECT-WHOM.zh.md#first) |
 | `concreteRefinedDistinctionStillFailsUnderNewShift` | [L776](../../formal/Dao/Alignment/Theory/DistinctionGenesis.lean#L776) | `DE-30` 非完备见证：一次提升后的新商 `q' = (q, m)` 遇到第三维正交新漂移时依然失灵 |
 
 ### 2.3 Part III — `独 ⊭` 边界
@@ -97,4 +97,5 @@
    - 只有 `FollowableGenesis_CoAligned` 全程守住底线（最低 12，底线 10，末值 15）。它和严重冲击组都在第 5 步更新耗量估计。保留预期与实际的落差，省去重复的标记检查，成功组 12 步行动逐项相同。
    - `FaithfulUncoordinated_Opaque` 第 3 步、`RigidGuard_NoLearning` 第 5 步、`FollowableGenesis_ErasedMark` 第 6 步、`FollowableGenesis_SevereShock` 第 5 步破线。擦除组还被策略名单排除在更新之外，不能把这次失败单独归因于抹除标记。
 4. **Part II 前瞻外部实时协议（`PENDING_LIVE_RUNS`）：**
+   - **2026-12-21 复查。** 旧[评分器](../../empirical/agents/q14-q15-genesis-followability-v1/score_live_runs.py#L797)即使没有交接存活观测也可能报 `PASS_ALL_LIVE_GATES`。这不能充当交接有效或真人参与的凭据。另版采集前，要能从评分输入以外认出原应观察的交接，保留缺测与退出。[少报一次失败就足以翻转判断](WHO-CAN-CORRECT-WHOM.zh.md#missing)。
    - [`LIVE_LLM_HARNESS_SPEC.json`](../../empirical/agents/q14-q15-genesis-followability-v1/LIVE_LLM_HARNESS_SPEC.json) 冻结 `K1`–`K3` 判负停机门与全部 `19` 项 `required_record_fields`；[`live_runs_ledger.jsonl`](../../empirical/agents/q14-q15-genesis-followability-v1/live_runs_ledger.jsonl) 当前严格保持 `0` 字节（`SHA-256 = e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`），旧规格沿用 `dual_channel_routing_v1`。须先另版冻结经核对无答案泄漏的题面和独立评分办法，再经授权采集。
