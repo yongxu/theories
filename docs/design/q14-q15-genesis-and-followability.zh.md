@@ -99,3 +99,16 @@
 4. **Part II 前瞻外部实时协议（`PENDING_LIVE_RUNS`）：**
    - **2026-12-21 事后修正。** 旧评分器在[只少报一次失败](WHO-CAN-CORRECT-WHOM.zh.md#missing)或交接全空时都可能报 `PASS_ALL_LIVE_GATES`。[现版](../../empirical/agents/q14-q15-genesis-followability-v1/ERRATUM.md#k3)另收应到名单，算出缺测可能改变的范围。没有名单不能判达标。即使名单与账面相符，也无法证明它在看见结果前已经确定。
    - [`LIVE_LLM_HARNESS_SPEC.json`](../../empirical/agents/q14-q15-genesis-followability-v1/LIVE_LLM_HARNESS_SPEC.json) 冻结 `K1`–`K3` 判负停机门与全部 `19` 项 `required_record_fields`；[`live_runs_ledger.jsonl`](../../empirical/agents/q14-q15-genesis-followability-v1/live_runs_ledger.jsonl) 当前严格保持 `0` 字节（`SHA-256 = e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`），旧规格沿用 `dual_channel_routing_v1`。须先另版冻结经核对无答案泄漏的题面和独立评分办法，再经授权采集。
+
+---
+
+## 五、`Q14` 在线边界补充与 `v2` 零泄漏孪生基准（Gate 0 冻结待采）
+
+`v1` 勘误保留原样不动。针对 `Q14` 的无神谕在线边界与零泄漏实验准备已独立落盘：
+
+1. **Lean `#[]` 零公理在线边界（[`OnlineDistinctionGenesis.lean`](../../formal/Dao/Alignment/Theory/OnlineDistinctionGenesis.lean)）**：补证单回合有限运行可被预装查找表复现（`singleEpisodeRuleReproducesFiniteRun`）、字节级全同孪生世界发问前精确 `1/2` 上界（`twinWorldPreProbeExactHalf` / `twinWorldListExactHalf`）、对称置换固定单槽上界 `1/(n+1)`（`symPermutedFixedSlotHitsAtMostOne`，2 端口接入 `SymmetryComposition.pairLocalBlindToRelativeSymmetry`）、可存活首错余量二分（`genesisZeroReserveAbsorbing` / `survivableFirstErrorDichotomy`）、仅从矛盾对 `(xOk, xFail)` 驱动 `AcquiredReading.receive` 的无神谕对比消去（`contrastiveEliminationFindsActivePort`，比较至多 `n + 1` 次自适应基探针与 `1` 次固定槽位）、开放世界漂移边界（`openWorldShiftRefutesContrastiveSynthesis`，复用 `MisspecifiedInquiry.disagreementFiberSplit` 与 `consensusNecessary`），以及 `decoyFeedbackPreservesTwinBlindness`、`missingCompletionBoundsExact` / `missingGapLowerUpperExact` 与总合定理 `q14OnlineGenesisSynthesis`（含 `DistinctionGenesis.revisionThresholdNotEntailed`）。仍为有限/代数模型内结构边界，**不宣称实证验证成立，不关闭 `L11` 或 `Q14`**。
+2. **`Q14 v2` 零泄漏双轨实验套件（[`empirical/agents/q14-genesis-v2/`](../../empirical/agents/q14-genesis-v2/README.md)）**：
+   - 76 对孪生世界 + 16 个无歧义控制（168 世界；Track A `menu_selection`、Track B `open_probe_synthesis` 5 端口结构可学歧义且无规则/无菜单、每对恰好 3 个有效开放探针、Track B-Online `survivable_online` `3/3/3/3` `(ep1, ep2)` 2×2 独立平衡与显式公开 `RESERVE_INIT=3, PROBE_COST=1, ERROR_COST=3, reserve_final > 0`）；
+   - Gate 0 信息论审计（[`gate0_audit_receipt.json`](../../empirical/agents/q14-genesis-v2/gate0_audit_receipt.json)）：Stage 1 孪生字节全同 `304/304 = 1/1`、Stage 2 `agreement_decoy`/`delayed_timeout` 真实分支路径全同 `608/608 = 1/1`、`0` 泄漏词、精确 `1/2` 预探针平衡、`C(4,2)` 端口对均衡 `2`×6；
+   - 统一零硬编码执行壳 [`harness_v2.py`](../../empirical/agents/q14-genesis-v2/harness_v2.py) 同时支持盲化子代理/真人回合队列（`--mode queue`，标 `blinded_subagent_queue` / `human_participant`）与零工作区外部 HTTP API（`--mode api --provider openai|anthropic|gemini`，标 `clean_external_api`，两类污染边界在 [`score_v2.py`](../../empirical/agents/q14-genesis-v2/score_v2.py) 中严格隔离不混池）；
+   - [`FREEZE-SPEC-V2.json`](../../empirical/agents/q14-genesis-v2/FREEZE-SPEC-V2.json) 已跨提交前瞻锁定，[`live_runs_ledger_v2.jsonl`](../../empirical/agents/q14-genesis-v2/live_runs_ledger_v2.jsonl) 严格保持 **`0` 字节（`PENDING_LIVE_RUNS`）**。

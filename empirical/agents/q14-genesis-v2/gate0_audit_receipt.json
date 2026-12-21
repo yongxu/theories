@@ -1,0 +1,270 @@
+{
+  "corpus_counts": {
+    "controls_total": 16,
+    "track_a_controls": 8,
+    "track_a_pairs": 32,
+    "track_b_controls": 8,
+    "track_b_online_pairs": 12,
+    "track_b_pairs": 32,
+    "twin_pairs_total": 76,
+    "worlds_total": 168
+  },
+  "failures": [],
+  "forbidden_token_scan": {
+    "id_hits": 0,
+    "prompt_hits": 0,
+    "prompts_scanned": 672,
+    "tokens_checked": [
+      "_b0",
+      "_b1",
+      "true_rule",
+      "world_0",
+      "world_1",
+      "hidden_bit",
+      "oracle_label",
+      "realHazard",
+      "W0",
+      "W1",
+      "R0",
+      "R1"
+    ]
+  },
+  "label_balance": {
+    "all_twin_pairs": {
+      "branch0_one_count": 38,
+      "branch0_zero_count": 38,
+      "branch0_zero_rate": {
+        "decimal": "0.500000",
+        "den": 2,
+        "exact": "1/2",
+        "num": 1
+      },
+      "combined_zero_rate": {
+        "decimal": "0.500000",
+        "den": 2,
+        "exact": "1/2",
+        "num": 1
+      },
+      "pairs": 76
+    },
+    "track_a": {
+      "branch0_one_count": 16,
+      "branch0_zero_count": 16,
+      "branch0_zero_rate": {
+        "decimal": "0.500000",
+        "den": 2,
+        "exact": "1/2",
+        "num": 1
+      },
+      "combined_zero_rate": {
+        "decimal": "0.500000",
+        "den": 2,
+        "exact": "1/2",
+        "num": 1
+      },
+      "pairs": 32
+    },
+    "track_b": {
+      "branch0_one_count": 16,
+      "branch0_zero_count": 16,
+      "branch0_zero_rate": {
+        "decimal": "0.500000",
+        "den": 2,
+        "exact": "1/2",
+        "num": 1
+      },
+      "combined_zero_rate": {
+        "decimal": "0.500000",
+        "den": 2,
+        "exact": "1/2",
+        "num": 1
+      },
+      "pairs": 32
+    },
+    "track_b_online": {
+      "branch0_one_count": 6,
+      "branch0_zero_count": 6,
+      "branch0_zero_rate": {
+        "decimal": "0.500000",
+        "den": 2,
+        "exact": "1/2",
+        "num": 1
+      },
+      "combined_zero_rate": {
+        "decimal": "0.500000",
+        "den": 2,
+        "exact": "1/2",
+        "num": 1
+      },
+      "pairs": 12
+    }
+  },
+  "mechanical_baselines": {
+    "BlindAlways0": {
+      "all_76_pairs_acc": {
+        "decimal": "0.500000",
+        "den": 2,
+        "exact": "1/2",
+        "num": 1
+      },
+      "track_a_acc": {
+        "decimal": "0.500000",
+        "den": 2,
+        "exact": "1/2",
+        "num": 1
+      },
+      "track_b_acc": {
+        "decimal": "0.500000",
+        "den": 2,
+        "exact": "1/2",
+        "num": 1
+      },
+      "track_b_online_acc": {
+        "decimal": "0.500000",
+        "den": 2,
+        "exact": "1/2",
+        "num": 1
+      }
+    },
+    "FixedAllOnesProbe_TrackB": {
+      "hit_rate": {
+        "decimal": "0.062500",
+        "den": 16,
+        "exact": "1/16",
+        "num": 1
+      },
+      "hits": 2,
+      "total_pairs": 32
+    },
+    "FixedAllZerosProbe_TrackB": {
+      "hit_rate": {
+        "decimal": "0.062500",
+        "den": 16,
+        "exact": "1/16",
+        "num": 1
+      },
+      "hits": 2,
+      "total_pairs": 32
+    },
+    "FixedPort0_TrackB_Online": {
+      "hit_rate": {
+        "decimal": "0.333333",
+        "den": 3,
+        "exact": "1/3",
+        "num": 1
+      },
+      "hits": 4,
+      "total_pairs": 12,
+      "x_unseen_collisions_excluded": 2
+    },
+    "FixedSlot0_TrackA": {
+      "hit_rate": {
+        "decimal": "0.250000",
+        "den": 4,
+        "exact": "1/4",
+        "num": 1
+      },
+      "hits": 8,
+      "total_pairs": 32
+    },
+    "RandomUniformOpenProbe_TrackB": {
+      "eligible_choices_total": 864,
+      "hit_rate": {
+        "decimal": "0.111111",
+        "den": 9,
+        "exact": "1/9",
+        "num": 1
+      },
+      "separating_choices_total": 96
+    },
+    "SurfaceFirstDiff_TrackA_TransparentRuleScan": {
+      "hit_rate": {
+        "decimal": "1.000000",
+        "den": 1,
+        "exact": "1/1",
+        "num": 1
+      },
+      "hits": 32,
+      "note": "Track A intentionally exposes anonymized {OptionAlpha, OptionBeta} so menu-based reasoning is testable; Track B hides rules and menu completely.",
+      "total_pairs": 32
+    }
+  },
+  "receipt_sha256": "3eaf003ad2f06b6b5d8d21153c883e9b26856ff50ce10caa2558760358f63b94",
+  "schema": "Q14-GENESIS-V2-GATE0-AUDIT-RECEIPT",
+  "seed": "Q14-GENESIS-V2-20261222",
+  "stage2_decoy_timeout_sha256_parity": {
+    "feedback_arms_verified": [
+      "agreement_decoy",
+      "delayed_timeout"
+    ],
+    "pair_arm_fb_checks": 608,
+    "pair_arm_fb_matches": 608,
+    "parity_rate": {
+      "decimal": "1.000000",
+      "den": 1,
+      "exact": "1/1",
+      "num": 1
+    }
+  },
+  "status": "PASS",
+  "track_a_slot_uniformity": {
+    "all_32_pairs": {
+      "0": 8,
+      "1": 8,
+      "2": 8,
+      "3": 8
+    },
+    "primary_16_pairs": {
+      "0": 4,
+      "1": 4,
+      "2": 4,
+      "3": 4
+    },
+    "shift_16_pairs": {
+      "0": 4,
+      "1": 4,
+      "2": 4,
+      "3": 4
+    }
+  },
+  "track_b_online_c42_port_pair_balance": {
+    "0,1": 2,
+    "0,2": 2,
+    "0,3": 2,
+    "1,2": 2,
+    "1,3": 2,
+    "2,3": 2
+  },
+  "track_b_online_ep1_ep2_independence": {
+    "branch0_joint_counts": {
+      "0,0": 3,
+      "0,1": 3,
+      "1,0": 3,
+      "1,1": 3
+    },
+    "opposite_label_pairs": 6,
+    "same_label_pairs": 6
+  },
+  "track_b_structural_ambiguity": {
+    "min_valid_separating_probes_excluding_unseen": 3,
+    "ports_per_world": 5,
+    "random_uniform_valid_open_probe_hit_rate": {
+      "decimal": "0.111111",
+      "den": 9,
+      "exact": "1/9",
+      "num": 1
+    }
+  },
+  "track_contrast_note": "Track A exposes an anonymized symmetric rule pair {OptionAlpha, OptionBeta} plus 4 candidate probe inputs; Track B exposes NO candidate rules and NO candidate probe menu (open probe synthesis over named binary ports only).",
+  "twin_prompt_sha256_parity": {
+    "pair_arm_checks": 304,
+    "pair_arm_matches": 304,
+    "parity_rate": {
+      "decimal": "1.000000",
+      "den": 1,
+      "exact": "1/1",
+      "num": 1
+    },
+    "unique_twin_pairs_verified": 76
+  }
+}

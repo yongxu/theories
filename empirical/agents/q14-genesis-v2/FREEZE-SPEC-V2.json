@@ -1,0 +1,15 @@
+{
+  "live_ledger_bytes": 0,
+  "schema": "Q14-GENESIS-V2-FREEZE-SPEC",
+  "seed": "Q14-GENESIS-V2-20261222",
+  "sha256": {
+    "audit_zero_leakage_v2.py": "b6886d6bab0b21aed13bfb87eec8ccc0ee994a00da13db536bcd21b686081e06",
+    "gate0_audit_receipt.json": "afb032fa3848ede894d88fec7edb3c7999fd91cdaac8965fd9b488d4a3bd62d6",
+    "generator_v2.py": "1f026467e9f65d0727ae2dc6efab21e9c7fa691554d2127575479caf88baaa52",
+    "harness_v2.py": "25c80bd8979fdcc5719aea5a7b169f8e4d872640501b2254372a4b7ec75f3101",
+    "live_runs_ledger_v2.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "run_plan_v2.json": "df3154da0286a14df79b512b546a0e674acdd6b31a303221db381834c94976f6",
+    "score_v2.py": "8e4270db6bddf34cbafe75fd8d993377ee5ef0ebc0d779ca396d91ef8205ac04"
+  },
+  "status": "PENDING_LIVE_RUNS"
+}
