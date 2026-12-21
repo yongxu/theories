@@ -6,7 +6,7 @@
 
 *约 87–113 分钟读完。*
 
-本论的经验论题接受评分之前就已冻结的检验。这里按结局列出已经评分的 202 项，未通过的在前（全部 257 项中：「未通过」23，「有通过，有未通过」119，「评分之前被拒绝」2，「什么也没有判定」2，「部分通过」5，「未被拒绝」4，「通过」45，「由登记的规则判定」2；此外「只作报告、没有判定」8，「已冻结、尚未运行」13，「暂缓、未冻结」3，「运行之前放弃」1，「并非本论的预测」30，见[英文的全表](TESTS.md)与文末新增冻结项）。
+本论的经验论题接受评分之前就已冻结的检验。这里按结局列出已经评分的 203 项，未通过的在前（全部 258 项中：「未通过」23，「有通过，有未通过」119，「评分之前被拒绝」3，「什么也没有判定」2，「部分通过」5，「未被拒绝」4，「通过」45，「由登记的规则判定」2；此外「只作报告、没有判定」8，「已冻结、尚未运行」13，「暂缓、未冻结」3，「运行之前放弃」1，「并非本论的预测」30，见[英文的全表](TESTS.md)与文末新增冻结项）。
 
 每行附检验记录，可核对表中的结果解读。冻结，指预测或规则定下的那一天。各项检验的结局按所在文件夹的判定归类，引文与来源在英文的全表里。论题各说什么、禁止什么，见方法一章的论题 (`archive/v1-final:theories/becoming/chapters/08-METHOD.md`)（英文）。
 
@@ -32,7 +32,7 @@
 | T5 (`archive/v1-final:theories/becoming/chapters/08-METHOD.md`) 次序为每一个把一切都计为正的评价者所共有 | 1 | 2 | · | · | · | · | · | · | · | · | · | · | · |
 | T6 (`archive/v1-final:theories/becoming/chapters/08-METHOD.md`) 断裂只有经由耦合进断裂者的东西才能被预见 | · | · | · | · | · | 3 | · | · | · | · | · | · | · |
 | T7 (`archive/v1-final:theories/becoming/chapters/08-METHOD.md`) 一个从它所选择者读出的度量，存续得比对它的驳倒更久 | · | 1 | · | · | · | · | · | · | · | · | 1 | · | · |
-| 未指明论题 | 19 | 100 | · | 1 | 4 | 1 | 41 | 2 | 8 | 13 | 1 | · | 30 |
+| 未指明论题 | 19 | 100 | 1 | 1 | 4 | 1 | 41 | 2 | 8 | 13 | 1 | · | 30 |
 
 ## 未通过
 
@@ -199,6 +199,7 @@
 
 | 检验 | 论题 | 冻结 | 运行 | 结果解读 |
 |---|---|---|---|---|
+| [**L5-OSS-COMMIT-SPLIT-V4**](agents/l5-oss-commit-split-v4/RESULTS.md) **`SUPPLY_LIMITED`** 跨 `519` 个不交 `2024–2026` 公开 `pip` GHSA 的 Gate 0 只读 GitHub 绿灯 CI `W0` 配对供给审计（`external-world`，`$0`，严格停在 AST/正则/`W1.5` 计分之前）<a id="trial-l5-oss-commit-split-v4"></a> | — | [2026-12-22](agents/l5-oss-commit-split-v4/RESULTS.md) | 2026-12-22 | `external-world` 只读 GitHub Advisory DB 与 API 供给审计（与 `v2`/`v3`/`MIR-RRI-1`/`MIR-RRI-2` 100% 不交，闭环排除 `152` 个 SHA、`39` 个仓库、`39` 条 GHSA）。触发预登记 Gate 0 硬停机（`< 16` 对干净 `SZZ-strict-v4` 绿灯 CI `W0` 配对 → `SUPPLY_LIMITED`），仅存 **`5 < 16`** 对（`stanfordnlp/stanza`、`john-broadway/pacioli`、`langchain-ai/langchain-nvidia`、`microsoft/winml-cli`、`huggingface/sentence-transformers`），零 AST 抽取、零 `B_diff_regex` 与零 `W1.5` 计分（`supply_audit.json` 仅含元数据、零浮点、零第三方源码）。揭露结构性的 GitHub Actions CI 过期 × `SZZ-strict` 断崖：`2024–2025` 年被归责的 `vuln_intro` 提交 `0/98`（`0%`）留有在世 CI 记录（`2026-H1` 亦缺 `48/53`），强制 `ci_status == "green"` 将样本压至 `< 9` 个月内，导致 `27/32`（`84.4%`）原始绿灯匹配在直接 diff 审计中未过 `SZZ-strict-v4`（`13` 例 `prior_hardening`、`5` 例重构、`5` 例无关/版本号改动、`3` 例既有漏洞、`1` 例公告 hunk 不符）。未放宽任何标准，`L5` 保持 `partial`。 |
 | [**Q10-Q13-Q15-COSELECTION-V1**](agents/q10-q13-q15-coselection-v1/RESULTS.md) 多主体共选（`Q10`）、256 规则对称破缺（`Q13`）与 NOAA 雪蟹稳态/变境对照（`Q15`）<a id="trial-q10-q13-q15-coselection"></a> | — | [2026-12-18](agents/q10-q13-q15-coselection-v1/PROTOCOL.md) | 2026-12-18 | 混合（`author-built` 精确有理数压力测试 + 只读 `external-world` NOAA 东白令海蟹类 SAFE `2010–2026`）：Part A 验证 `MultiAgentCoSelection.lean` `Q10` 击穿加速（`t=2` vs `6`）与 `独 ⊭` 权衡前沿（`64..36`），同时显式揭露并发无协调守卫（`1/12` 存活）、乐观低估（`11/12`）与过紧零效用界；Part B 穷举全部 `256` 条双符号规则（`4/4` 双对称死锁），算出精确 `Fraction` 丢包退化曲线并证出无围栏异步乱序 `DEFEATED`（`1/2`）vs 单调纪元围栏（`11/12`）；Part C 核对 `2010–2019` 平稳期「同」`10/10` 年占优、`1/4` 门槛下「和_1`/`和_2` 存续，但强相关冲击（`2/5` 生物量或 `1/5` 渔获门槛）击穿全部组合（`8/8` 单测通过）。 |
 | **T1N** (`archive/v1-final:experiments/need-measured-in-advance/README.md`) 预先测定“需要”的 T1 野外检验（大眼梭鲈湖泊） | T1 | 2026-11-05 | 2026-11-06 | 运行在评分前即被拒绝而停止：没有裁决，没有测出“需要”，对 T1 未作任何结论。 |
 | **T1R** (`archive/v1-final:experiments/stocked-above-the-need/README.md`) 放养回“需要”之上的湖泊，更新是否恢复 | T1 | 2026-11-05 | 2026-11-06 | 运行在评分前即被拒绝而停止：没有裁决，对 T1 未作任何结论。 |
