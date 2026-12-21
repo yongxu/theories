@@ -681,6 +681,38 @@ def format_reflection_text(reflection: MirrorReflection) -> str:
     return "\n".join(lines)
 
 
+def format_fallback_notes(fallback: dict[str, Any]) -> list[str]:
+    """Explain what is known about each unsuccessful choice, before and after a probe."""
+    notes = []
+    for cell in fallback.get("cells", []):
+        reading = "读数为" + "、".join(repr(value) for value in cell["observation"])
+        for issue in [cell, *cell.get("post_probe_issues", [])]:
+            label = reading
+            if "report" in issue:
+                label += f"，探问后得到 {issue['report']!r}"
+            missing = issue.get("missing_action_states")
+            if missing:
+                notes.append(f"{label}，{'、'.join(missing)}的可选动作待补。请核实后填写清单。")
+            empty = issue.get("empty_action_states")
+            if empty:
+                notes.append(f"{label}，{'、'.join(empty)}在当前菜单中没有可选动作。只分清处境仍无解。")
+            if issue.get("rejected_by"):
+                reasons = "，".join(f"「{a}」在「{s}」行不通" for a, s in issue["rejected_by"].items())
+                notes.append(f"{label}，已填的处境各有选择，合起来没有共同动作。{reasons}。")
+        if cell.get("mode") == "MISSING_PROBE_SAFETY":
+            notes.append(f"{reading}，是否能安全探问待核实，请补填 probe_safe。")
+        elif cell.get("mode") == "UNSAFE_PROBE_OBSTRUCTED":
+            notes.append(f"{reading}，已明确这次探问不安全。")
+        if cell.get("contingent_policy"):
+            reports = cell.get("reports_by_key", {})
+            policy = "，".join(
+                f"收到 {reports.get(key, key)!r} 选「{action}」"
+                for key, action in cell["contingent_policy"].items()
+            )
+            notes.append(f"{reading}，探问后可按报告选择。{policy}。")
+    return notes
+
+
 def format_thermometer_card(result: dict[str, Any]) -> str:
     """Render a compact operational decision card separating replay, split probe, deadline & K(z)."""
     rep = result["replay"]
@@ -696,6 +728,7 @@ def format_thermometer_card(result: dict[str, Any]) -> str:
         f"定·回放 : verified={rep['verified_count']}/{rep['total']} unverified={rep['unverified_count']} stale={rep['stale_count']} trust={rep['by_trust_level']}",
         f"境·控制 : controls={cm['status']} | fidelity={fid['status']} | scope={result['scope']}",
         f"缺·分岔 : split_verdict={sp['verdict']} ({legend.get(sp['standing'], sp['standing'])}) | k_z={cfb_overall}",
+        *format_fallback_notes(cfb),
         f"时·期限 : {dl['status']} (slack={dl['slack_s']}s, latest_probe_start={dl['latest_probe_start_s']}s) | 退路候选={result['fallback']}",
         f"愿·守界 : owner={result['owner']} | 验⊭ {result['overall_certification']} | 独⊭ {result['normative_stance']}",
     ]

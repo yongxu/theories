@@ -16,9 +16,9 @@ from __future__ import annotations
 
 from fractions import Fraction
 from pathlib import Path
-from typing import Any, Sequence
+from typing import Any, Mapping, Sequence
 
-from .cards import CERTIFICATION_FIREWALL, NORMATIVE_FIREWALL
+from .cards import CERTIFICATION_FIREWALL, NORMATIVE_FIREWALL, format_fallback_notes
 from .receipt_adapters import (
     STANDING_LABELS_ZH,
     CheckedReceipt,
@@ -659,11 +659,56 @@ def _resolve_post_probe_branches(
     return ("OK", subcells, [])
 
 
+def _action_intersection(
+    states: Sequence[str],
+    actions: Mapping[str, Sequence[str] | None],
+) -> tuple[list[str] | None, dict[str, Any]]:
+    """Check the supplied lists only. None means an unknown intersection, [] a proven empty one."""
+    known: dict[str, set[str]] = {}
+    missing: list[str] = []
+    first: list[str] = []
+    for state in states:
+        options = actions.get(state)
+        if options is None:
+            missing.append(state)
+            continue
+        if (
+            isinstance(options, (str, bytes))
+            or not isinstance(options, Sequence)
+            or any(not isinstance(action, str) for action in options)
+        ):
+            raise ValueError(f"ok_actions_by_state[{state}] must be a list of actions")
+        if not known:
+            first = list(options)
+        known[state] = set(options)
+
+    evidence: dict[str, Any] = {}
+    if missing:
+        evidence["missing_action_states"] = missing
+    empty = [st for st, options in known.items() if not options]
+    if empty:
+        evidence["empty_action_states"] = empty
+        return [], evidence
+    if not known:
+        return None, evidence
+    common = set.intersection(*known.values())
+    if common:
+        # Preserve the original tie break: first action in the first state's supplied order.
+        return (None if missing else [a for a in first if a in common]), evidence
+
+    # Even if more rows are pending, these known rows already rule out a common action.
+    evidence["rejected_by"] = {
+        a: next(st for st, options in known.items() if a not in options)
+        for a in sorted(set.union(*known.values()))
+    }
+    return [], evidence
+
+
 def select_common_fallback(
     rows: Sequence[dict[str, Any]],
     observe_keys: Sequence[str] | str,
     state_key: str,
-    ok_actions_by_state: dict[str, Sequence[str]],
+    ok_actions_by_state: Mapping[str, Sequence[str] | None],
     fallback_action: str | None = None,
     *,
     probe_spec: dict[str, Any] | None = None,
@@ -686,8 +731,11 @@ def select_common_fallback(
        returns explicit `INCONSISTENT` (`FEILI`/`悖` with conjunctive attribution across
        model/channel/adapter/prior) whenever an observed or emitted report has empty post-image
        `B'_{o_obs} == empty`, and preserves full `s' = s` behavior for pure read-only probes.
-    4. Leaves `selected_action = None` whenever `K(z)` / `K_post(z, r)` is empty; places
-       `fallback_action` in `fallback_candidate` only.
+    4. An absent or null action list leaves the choice pending unless known rows already
+       exclude all choices. An explicit [] rules out any action in that state alone.
+       An empty list takes priority within its cell. `any_conflict` reports a joint
+       conflict in a cell without an explicitly empty pre-probe list.
+       Only a verified direct choice populates `selected_action`.
     """
     obs_list = [observe_keys] if isinstance(observe_keys, str) else list(observe_keys)
     if not obs_list:
@@ -774,22 +822,23 @@ def select_common_fallback(
             return (True, _require_nonneg_int(spec_val[key], f"{label}[{key}]"))
         return (True, _require_nonneg_int(spec_val, label))
 
+    supplied = {st: options for st, options in ok_actions_by_state.items() if options is not None}
     per_cell: list[dict[str, Any]] = []
     any_conflict = False
     all_common_resolved = True
 
     for obs_tuple, entries in cells.items():
         unique_states = sorted({st for st, _ in entries})
-        common_set: list[str] | None = None
-        for st in unique_states:
-            allowed = list(ok_actions_by_state.get(st, ()))
-            if common_set is None:
-                common_set = allowed
-            else:
-                allowed_lookup = set(allowed)
-                common_set = [a for a in common_set if a in allowed_lookup]
-        k_z = common_set or []
-        if k_z:
+        k_z, evidence = _action_intersection(unique_states, supplied)
+        cell = {
+            "observation": list(obs_tuple),
+            "states": unique_states,
+            "common_ok": k_z,
+            "selected_action": None,
+            "fallback_candidate": fallback_action,
+            **evidence,
+        }
+        if k_z is None or k_z:
             # If an observed probe report was explicitly supplied, verify its post-image is non-empty.
             if effective_observed_report is not None:
                 obs_status, _, obs_empty = _resolve_post_probe_branches(
@@ -806,11 +855,8 @@ def select_common_fallback(
                     all_common_resolved = False
                     per_cell.append(
                         {
-                            "observation": list(obs_tuple),
-                            "states": unique_states,
-                            "common_ok": [],
-                            "selected_action": None,
-                            "fallback_candidate": fallback_action,
+                            **cell,
+                            "common_ok": None if k_z is None else [],
                             "mode": "INCONSISTENT_EMPTY_POST_IMAGE",
                             "inconsistent_reports": obs_empty,
                             "post_image_states": [],
@@ -824,6 +870,11 @@ def select_common_fallback(
                         }
                     )
                     continue
+
+            if k_z is None:
+                all_common_resolved = False
+                per_cell.append({**cell, "mode": "MISSING_OK_ACTIONS"})
+                continue
 
             # If timing/agency limits are supplied alongside K(z), verify feasibility without probe delay.
             k_z_missing_metric = False
@@ -866,16 +917,7 @@ def select_common_fallback(
 
             if k_z_missing_metric:
                 all_common_resolved = False
-                per_cell.append(
-                    {
-                        "observation": list(obs_tuple),
-                        "states": unique_states,
-                        "common_ok": k_z,
-                        "selected_action": None,
-                        "fallback_candidate": fallback_action,
-                        "mode": "MISSING_PROBE_METRIC",
-                    }
-                )
+                per_cell.append({**cell, "mode": "MISSING_PROBE_METRIC"})
                 continue
             if k_z_feasible:
                 chosen = (
@@ -883,76 +925,40 @@ def select_common_fallback(
                     if (fallback_action is not None and fallback_action in k_z_feasible)
                     else k_z_feasible[0]
                 )
-                per_cell.append(
-                    {
-                        "observation": list(obs_tuple),
-                        "states": unique_states,
-                        "common_ok": k_z_feasible,
-                        "selected_action": chosen,
-                        "fallback_candidate": fallback_action,
-                        "mode": "COMMON_FALLBACK_NO_PROBE",
-                    }
-                )
+                per_cell.append({
+                    **cell,
+                    "common_ok": k_z_feasible,
+                    "selected_action": chosen,
+                    "mode": "COMMON_FALLBACK_NO_PROBE",
+                })
                 continue
             all_common_resolved = False
-            per_cell.append(
-                {
-                    "observation": list(obs_tuple),
-                    "states": unique_states,
-                    "common_ok": [],
-                    "selected_action": None,
-                    "fallback_candidate": fallback_action,
-                    "mode": "LATE_PROBE_OBSTRUCTED" if k_z_had_late else (
-                        "AGENCY_SHORTFALL_OBSTRUCTED" if k_z_had_poor else "INDECISIVE_PROBE_OBSTRUCTED"
-                    ),
-                }
-            )
+            per_cell.append({
+                **cell,
+                "common_ok": [],
+                "mode": "LATE_PROBE_OBSTRUCTED" if k_z_had_late else (
+                    "AGENCY_SHORTFALL_OBSTRUCTED" if k_z_had_poor else "INDECISIVE_PROBE_OBSTRUCTED"
+                ),
+            })
             continue
 
-        any_conflict = True
+        any_conflict |= "rejected_by" in evidence
         all_common_resolved = False
         if probe_spec is None:
-            per_cell.append(
-                {
-                    "observation": list(obs_tuple),
-                    "states": unique_states,
-                    "common_ok": [],
-                    "selected_action": None,
-                    "fallback_candidate": fallback_action,
-                    "mode": (
-                        "PERTURBING_PROBE_TRANSITION_MISSING"
-                        if (perturbs_declared and effective_after is None)
-                        else "CONFLICT_OPEN_LOCUS_PROBE_NEEDED"
-                    ),
-                }
-            )
+            mode = "NO_ACTION_IN_STATE" if "empty_action_states" in evidence else "CONFLICT_OPEN_LOCUS_PROBE_NEEDED"
+            per_cell.append({**cell, "mode": mode})
             continue
 
-        probe_safe = _require_strict_bool(probe_spec.get("probe_safe", False), "probe_safe")
-        if not probe_safe:
-            per_cell.append(
-                {
-                    "observation": list(obs_tuple),
-                    "states": unique_states,
-                    "common_ok": [],
-                    "selected_action": None,
-                    "fallback_candidate": fallback_action,
-                    "mode": "UNSAFE_PROBE_OBSTRUCTED",
-                }
-            )
+        # Even an empty initial menu can be repaired by a state-changing intervention.
+        if "probe_safe" not in probe_spec:
+            per_cell.append({**cell, "mode": "MISSING_PROBE_SAFETY"})
+            continue
+        if not probe_spec["probe_safe"]:  # Strict bool checked before partitioning.
+            per_cell.append({**cell, "mode": "UNSAFE_PROBE_OBSTRUCTED"})
             continue
 
         if perturbs_declared and effective_after is None:
-            per_cell.append(
-                {
-                    "observation": list(obs_tuple),
-                    "states": unique_states,
-                    "common_ok": [],
-                    "selected_action": None,
-                    "fallback_candidate": fallback_action,
-                    "mode": "PERTURBING_PROBE_TRANSITION_MISSING",
-                }
-            )
+            per_cell.append({**cell, "mode": "PERTURBING_PROBE_TRANSITION_MISSING"})
             continue
 
         # Partition occupied post-probe states B'_r across Cell(z) using `Handoff.after` or `s' = s`.
@@ -969,11 +975,7 @@ def select_common_fallback(
         if branch_status == "INCONSISTENT":
             per_cell.append(
                 {
-                    "observation": list(obs_tuple),
-                    "states": unique_states,
-                    "common_ok": [],
-                    "selected_action": None,
-                    "fallback_candidate": fallback_action,
+                    **cell,
                     "mode": "INCONSISTENT_EMPTY_POST_IMAGE",
                     "inconsistent_reports": empty_reports,
                     "post_image_states": [],
@@ -988,43 +990,43 @@ def select_common_fallback(
             )
             continue
         if branch_status == "MISSING_TRANSITION":
-            per_cell.append(
-                {
-                    "observation": list(obs_tuple),
-                    "states": unique_states,
-                    "common_ok": [],
-                    "selected_action": None,
-                    "fallback_candidate": fallback_action,
-                    "mode": "PERTURBING_PROBE_TRANSITION_MISSING",
-                }
-            )
+            per_cell.append({**cell, "mode": "PERTURBING_PROBE_TRANSITION_MISSING"})
             continue
         if branch_status != "OK" or not subcells:
-            per_cell.append(
-                {
-                    "observation": list(obs_tuple),
-                    "states": unique_states,
-                    "common_ok": [],
-                    "selected_action": None,
-                    "fallback_candidate": fallback_action,
-                    "mode": "CONFLICT_OPEN_LOCUS_PROBE_OUT_MISSING",
-                }
-            )
+            per_cell.append({**cell, "mode": "CONFLICT_OPEN_LOCUS_PROBE_OUT_MISSING"})
             continue
+
+        # Check every occupied report before selecting a policy. Keep the actual report
+        # (including its type) and any independent witnesses alongside unfinished lists.
+        branches = []
+        issues = []
+        str_counts: dict[str, int] = {}
+        for report, post_states in subcells.values():
+            uniq_post = sorted(set(post_states))
+            raw_common, post_evidence = _action_intersection(uniq_post, supplied)
+            if post_evidence:
+                issues.append({"report": report, **post_evidence})
+            branches.append((report, uniq_post, raw_common))
+            key = str(report)
+            str_counts[key] = str_counts.get(key, 0) + 1
+
+        if issues:
+            cell["post_probe_issues"] = issues
+            if any("empty_action_states" in issue for issue in issues):
+                per_cell.append({**cell, "mode": "POST_PROBE_DEAD_END_OBSTRUCTED"})
+                continue
+            if any("missing_action_states" in issue for issue in issues):
+                mode = (
+                    "INDECISIVE_PROBE_OBSTRUCTED" if any("rejected_by" in issue for issue in issues)
+                    else "MISSING_POST_PROBE_OK_ACTIONS"
+                )
+                per_cell.append({**cell, "mode": mode})
+                continue
 
         raw_p_delay = probe_spec.get("probe_delay")
         raw_p_cost = probe_spec.get("probe_cost")
         if raw_p_delay is None or raw_p_cost is None:
-            per_cell.append(
-                {
-                    "observation": list(obs_tuple),
-                    "states": unique_states,
-                    "common_ok": [],
-                    "selected_action": None,
-                    "fallback_candidate": fallback_action,
-                    "mode": "MISSING_PROBE_METRIC",
-                }
-            )
+            per_cell.append({**cell, "mode": "MISSING_PROBE_METRIC"})
             continue
         p_delay = _require_nonneg_int(raw_p_delay, "probe_delay")
         p_cost = _require_nonneg_int(raw_p_cost, "probe_cost")
@@ -1033,35 +1035,22 @@ def select_common_fallback(
         action_time_cfg = probe_spec.get("action_time")
         action_cost_cfg = probe_spec.get("action_cost")
 
-        str_counts: dict[str, int] = {}
-        for r_val, _ in subcells.values():
-            s_key = str(r_val)
-            str_counts[s_key] = str_counts.get(s_key, 0) + 1
-
         # Verify nonempty TimelyOK_post(s') common action in EVERY occupied post-probe cell B'_r
-        subcell_policies: dict[str, str] = {}
-        post_states_by_report: dict[str, list[str]] = {}
+        choices: list[str] = []
         mode_failure: str | None = None
-        for r_val, sub_states in subcells.values():
-            uniq_post = sorted(set(sub_states))
+        for r_val, uniq_post, raw_sub_common in branches:
             timely_ok_sets: list[set[str]] = []
             had_late = False
             had_poor = False
-            had_dead_end = False
             missing_metric = False
             for post_st in uniq_post:
-                post_allowed = list(ok_actions_by_state.get(post_st, ()))
-                if not post_allowed:
-                    had_dead_end = True
-                    timely_ok_sets.append(set())
-                    continue
                 ok_d, st_deadline = _resolve_nonneg_metric(deadline_cfg, post_st, "deadline")
                 ok_ag, st_agency = _resolve_nonneg_metric(agency_cfg, post_st, "agency")
                 if not (ok_d and ok_ag):
                     missing_metric = True
                     break
                 ok_here: set[str] = set()
-                for act in post_allowed:
+                for act in supplied[post_st]:
                     ok_t, a_t = _resolve_nonneg_metric(action_time_cfg, act, "action_time")
                     ok_c, a_c = _resolve_nonneg_metric(action_cost_cfg, act, "action_cost")
                     if not (ok_t and ok_c):
@@ -1084,52 +1073,35 @@ def select_common_fallback(
 
             common_post = set.intersection(*timely_ok_sets) if timely_ok_sets else set()
             if not common_post:
-                raw_sub_common = (
-                    set.intersection(*(set(ok_actions_by_state.get(st, ())) for st in uniq_post))
-                    if uniq_post
-                    else set()
-                )
                 if (any(not s for s in timely_ok_sets) or raw_sub_common) and had_late:
                     mode_failure = "LATE_PROBE_OBSTRUCTED"
                 elif (any(not s for s in timely_ok_sets) or raw_sub_common) and had_poor:
                     mode_failure = "AGENCY_SHORTFALL_OBSTRUCTED"
-                elif had_dead_end:
-                    mode_failure = "POST_PROBE_DEAD_END_OBSTRUCTED"
                 else:
                     mode_failure = "INDECISIVE_PROBE_OBSTRUCTED"
                 break
-            policy_key = (
-                str(r_val)
-                if str_counts.get(str(r_val), 0) == 1
-                else f"{type(r_val).__name__}:{r_val}"
-            )
-            subcell_policies[policy_key] = sorted(common_post)[0]
-            post_states_by_report[policy_key] = uniq_post
+            choices.append(sorted(common_post)[0])
 
         if mode_failure is not None:
-            per_cell.append(
-                {
-                    "observation": list(obs_tuple),
-                    "states": unique_states,
-                    "common_ok": [],
-                    "selected_action": None,
-                    "fallback_candidate": fallback_action,
-                    "mode": mode_failure,
-                }
-            )
-        else:
-            per_cell.append(
-                {
-                    "observation": list(obs_tuple),
-                    "states": unique_states,
-                    "common_ok": [],
-                    "selected_action": None,
-                    "contingent_policy": subcell_policies,
-                    "post_probe_states": post_states_by_report,
-                    "fallback_candidate": fallback_action,
-                    "mode": "TIMELY_CONTINGENT_FEASIBLE",
-                }
-            )
+            per_cell.append({**cell, "mode": mode_failure})
+            continue
+
+        # Preserve existing keys when possible. A literal "int:1" can claim the same key
+        # as integer 1 after disambiguation from string "1". Then tag every report.
+        reports = [r for r, _, _ in branches]
+        keys = [str(r) if str_counts[str(r)] == 1 else f"{type(r).__name__}:{r}" for r in reports]
+        if len(set(keys)) != len(reports):
+            keys = [f"{type(r).__name__}:{r}" for r in reports]
+        if len(set(keys)) != len(reports):
+            raise ValueError("probe reports must have distinct typed policy keys")
+        if any(not isinstance(r, str) for r in reports):
+            cell["reports_by_key"] = dict(zip(keys, reports, strict=True))
+        per_cell.append({
+            **cell,
+            "contingent_policy": dict(zip(keys, choices, strict=True)),
+            "post_probe_states": dict(zip(keys, (states for _, states, _ in branches), strict=True)),
+            "mode": "TIMELY_CONTINGENT_FEASIBLE",
+        })
 
     extra_fields: dict[str, Any] = {}
     if all_common_resolved:
@@ -1158,6 +1130,15 @@ def select_common_fallback(
         elif modes & obstructed_modes:
             overall = "PROBE_OBSTRUCTED"
             standing = "FEILI"
+        elif "NO_ACTION_IN_STATE" in modes:
+            overall = "NO_ACTION_IN_STATE"
+            standing = "FEILI"
+        elif modes & {"MISSING_OK_ACTIONS", "MISSING_POST_PROBE_OK_ACTIONS"}:
+            overall = "MISSING_OK_ACTIONS"
+            standing = "WEI"
+        elif "MISSING_PROBE_SAFETY" in modes:
+            overall = "MISSING_PROBE_SAFETY"
+            standing = "WEI"
         elif "PERTURBING_PROBE_TRANSITION_MISSING" in modes:
             overall = "OPEN"
             standing = "WEI"
@@ -1351,6 +1332,7 @@ def render_thermometer_card(result: dict[str, Any]) -> str:
             f"latest_probe_start={dl['latest_probe_start_s']}s, horizon={dl['horizon_s']}s) | "
             f"fallback_candidate={result['fallback']}"
         ),
+        *format_fallback_notes(cfb),
         f"守界/Firewalls: 验⊭ {result['overall_certification']} | 独⊭ {result['normative_stance']}",
     ]
     return "\n".join(lines)
