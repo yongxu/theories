@@ -351,7 +351,9 @@ def probe_statement_fidelity(
     elif has_supplied_premises and dual_independent and reviews == {STATEMENT_FIDELITY_REVIEWED_MATCH}:
         status = "PREMISE_SCOPED"
         standing = "LI"
-    elif claims_universal and has_supplied_premises and not reviews:
+    elif claims_universal and has_supplied_premises:
+        # Fail closed: unreviewed, ambiguous, blocked, or mismatched review receipts
+        # must never downgrade a universal claim with supplied premises from FEILI to WEI.
         status = "PREMISE_NARROWING_REQUIRED"
         standing = "FEILI"
     elif has_supplied_premises and dual_independent:

@@ -486,6 +486,40 @@ class SecondCheckerTests(unittest.TestCase):
             self.assertEqual(result["fidelity_probe"]["status"], status)
             self.assertEqual(result["fidelity_probe"]["standing"] == "LI", review is not None)
 
+        # Fail-closed regression: attaching an unreviewed/ambiguous/mismatched/blocked review
+        # receipt (alone or alongside a valid MATCH) must NEVER downgrade a universal claim
+        # with supplied premises from PREMISE_NARROWING_REQUIRED (FEILI) to WEI.
+        claim_sha = hashlib.sha256(claim.encode()).hexdigest()
+        header_sha = entry["target_statement_info"]["formal_statement_sha256"]
+        ambiguous = second_checker.StatementReviewReceipt(
+            formal_statement_sha256=header_sha, medium="synthetic fixture", reviewer="test reader",
+            verdict="AMBIGUOUS", target_declaration=target, claim_sha256=claim_sha,
+        ).to_dict()
+        mismatched_hdr = second_checker.StatementReviewReceipt(
+            formal_statement_sha256="0" * 64, medium="synthetic fixture", reviewer="test reader",
+            verdict="MATCH", target_declaration=target, claim_sha256=claim_sha,
+        ).to_dict()
+        tampered = dict(match.to_dict(), review_digest_sha256="f" * 64)
+        for label, evidence_reviews in (
+            ("ambiguous_only", [ambiguous]),
+            ("mismatched_header", [mismatched_hdr]),
+            ("tampered_digest", [tampered]),
+            ("match_plus_ambiguous", [match.to_dict(), ambiguous]),
+            ("ambiguous_plus_match", [ambiguous, match.to_dict()]),
+        ):
+            with self.subTest(fail_closed_case=label):
+                result = thermometer.evaluate_thermometer_spec({
+                    "claim": claim, "theorem_target": target, "independent_checker": "nanoda_bin",
+                    "formal_hypotheses": ["Same step ask s t"],
+                    "evidence": [
+                        {"receipt": entry["receipt"], "statement_review_receipt": rev}
+                        for rev in evidence_reviews
+                    ],
+                }, repo_root=REPO_ROOT)
+                self.assertTrue(result["fidelity_probe"]["dual_independent_verified"])
+                self.assertEqual(result["fidelity_probe"]["status"], "PREMISE_NARROWING_REQUIRED")
+                self.assertEqual(result["fidelity_probe"]["standing"], "FEILI")
+
     def test_non_theorem_lean_anchors_routing_and_verified_claim_audit(self) -> None:
         # Non-theorem static link/anchor verification script mentioning "Lean anchors"
         doc_audit = second_checker.audit_claim_with_second_checker(
