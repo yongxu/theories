@@ -14,6 +14,7 @@ import Dao.Analysis.Geometry.RecordedOutcome
 import Dao.Analysis.Geometry.ComplexNecessity
 import Dao.Analysis.Geometry.RenouNetwork
 import Dao.Analysis.Geometry.ComplexGenesisBridge
+import Dao.Analysis.Geometry.MultiBodyChirality
 import Dao.Analysis.Probability.Divergences
 import Dao.Analysis.Probability.Coding
 import Dao.Analysis.Probability.Recovery
