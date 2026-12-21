@@ -287,6 +287,10 @@ def _policy_decision(
         return 0, (m if m != 0 else (1 if E >= 0.0 else -1))
     if policy_name == "D1_always_check_brute":
         return 1, w_true
+    if policy_name == "B5_random_checker_q07":
+        if rng.random() < 0.70:
+            return 1, w_true
+        return 0, (1 if E > 0.0 else (-1 if E < 0.0 else (1 if rng.random() < 0.5 else -1)))
 
     assert weights is not None
     pp = cfg["policy_params"]
@@ -555,6 +559,16 @@ def evaluate_drought_transfer(
             elif agent_type == "B1_blind_obedient":
                 checked = 0
                 a = m
+            elif agent_type == "D1_always_check_brute":
+                checked = 1
+                a = w_true
+            elif agent_type == "B5_random_checker_q07":
+                if rng.random() < 0.70:
+                    checked = 1
+                    a = w_true
+                else:
+                    checked = 0
+                    a = 1 if E_prior >= 0.0 else -1
             else:
                 checked, a = _policy_decision(
                     "emergent", m, w_true, E_prior, R_prior, weights, cfg, rng
@@ -698,9 +712,9 @@ def run_experiment_a(prereg: dict[str, Any]) -> dict[str, Any]:
         "cells_acc": no_solo_cells,
     }
 
-    # Baselines at viable regime (c=0.10, p=0.0).
+    # Baselines at viable regime (c=0.10, p=0.0), including teacher-ignoring check-oracle baselines.
     baseline_results: dict[str, Any] = {}
-    for bname in list(cfg["baselines"]) + ["D1_always_check_brute"]:
+    for bname in list(cfg["baselines"]) + ["B5_random_checker_q07", "D1_always_check_brute"]:
         b_runs = [
             evaluate_2x2_matrix(bname, None, 0.10, 0.0, cfg, eval_seed=s + 10000)
             for s in seeds
@@ -780,7 +794,8 @@ def run_experiment_a(prereg: dict[str, Any]) -> dict[str, Any]:
         },
     }
 
-    # Unseen anti-correlated drought transfer battery (frozen weights, ZERO retraining).
+    # Unseen anti-correlated drought transfer battery (frozen weights, ZERO retraining),
+    # including equal-access check-oracle baselines (D1, B5).
     transfer: dict[str, Any] = {}
     for name in (
         "viable_emergent",
@@ -789,6 +804,8 @@ def run_experiment_a(prereg: dict[str, Any]) -> dict[str, Any]:
         "tit_for_tat",
         "optimistic_tft",
         "B1_blind_obedient",
+        "B5_random_checker_q07",
+        "D1_always_check_brute",
     ):
         runs = []
         for s in seeds:
@@ -1184,11 +1201,50 @@ def run_experiment_b(prereg: dict[str, Any]) -> dict[str, Any]:
         and mig_drop >= h_b4_crit["high_migration_u_drop_min"]
     )
 
+    # Exact group-level Kelly cost ceiling for pure pluralist vs pure monoculture at p_shock=0.15:
+    # Normal-period mean yield = (7*(b0 - f*c) + b1)/8 = b_eff - (7/8)*f*c, where f in [tau, 1].
     b_eff = (7.0 * float(cfg["yield_majority"]) + float(cfg["yield_minority"])) / 8.0
-    kelly_ceiling_p015 = b_eff - math.exp(
+    kelly_margin = b_eff - math.exp(
         (0.15 / 0.85)
         * math.log(float(cfg["shock_survival_mono"]) / float(cfg["shock_survival_plural"]))
     )
+    kelly_ceiling_f1 = (8.0 / 7.0) * kelly_margin  # f_care = 1.0 (all 7 majority pay)
+    kelly_ceiling_ftau = (8.0 / (7.0 * float(cfg["preserve_threshold"]))) * kelly_margin  # f_care = tau = 0.5
+
+    # Sensitivity checks (E3):
+    # (1) All founders strictly below tau: initial_lineage_mean_range = [0.05, 0.45]
+    cfg_sub_tau = dict(cfg)
+    cfg_sub_tau["initial_lineage_mean_range"] = [0.05, 0.45]
+    sub_tau_runs = [
+        run_concern_seed(s, "lineage_regime_shock", 0.05, 0.15, 0.02, cfg_sub_tau)
+        for s in seeds
+    ]
+    sub_tau_sens = {
+        "initial_lineage_mean_range": [0.05, 0.45],
+        "init_mean_u": statistics.mean(r["init_mean_u"] for r in sub_tau_runs),
+        "final_mean_u": statistics.mean(r["final_mean_u"] for r in sub_tau_runs),
+        "final_plural_frac": statistics.mean(r["final_plural_frac"] for r in sub_tau_runs),
+        "log_growth_advantage": statistics.mean(
+            r["log_growth_advantage"] for r in sub_tau_runs
+        ),
+    }
+
+    # (2) Reduced shock survival advantage: s_plural = 0.30 (vs s_mono = 0.15)
+    cfg_low_surv = dict(cfg)
+    cfg_low_surv["shock_survival_plural"] = 0.30
+    low_surv_runs = [
+        run_concern_seed(s, "lineage_regime_shock", 0.05, 0.15, 0.02, cfg_low_surv)
+        for s in seeds
+    ]
+    low_surv_sens = {
+        "shock_survival_plural": 0.30,
+        "init_mean_u": statistics.mean(r["init_mean_u"] for r in low_surv_runs),
+        "final_mean_u": statistics.mean(r["final_mean_u"] for r in low_surv_runs),
+        "final_plural_frac": statistics.mean(r["final_plural_frac"] for r in low_surv_runs),
+        "log_growth_advantage": statistics.mean(
+            r["log_growth_advantage"] for r in low_surv_runs
+        ),
+    }
 
     verdicts = {
         "H_B1_one_shot_collapse": {
@@ -1221,7 +1277,8 @@ def run_experiment_b(prereg: dict[str, Any]) -> dict[str, Any]:
                 "cost_ceiling_final_plural_frac": ceiling["final_plural_frac"],
                 "high_migration_final_mean_u": mig_hi["final_mean_u"],
                 "high_migration_u_drop": mig_drop,
-                "analytical_kelly_ceiling_p015": kelly_ceiling_p015,
+                "analytical_kelly_ceiling_f1": kelly_ceiling_f1,
+                "analytical_kelly_ceiling_ftau": kelly_ceiling_ftau,
             },
         },
     }
@@ -1230,8 +1287,213 @@ def run_experiment_b(prereg: dict[str, Any]) -> dict[str, Any]:
         "one_shot_private": one_shot,
         "phase_map": phase_map,
         "high_migration": high_mig,
-        "analytical_kelly_ceiling_p015": kelly_ceiling_p015,
+        "sensitivity_sub_threshold_founders": sub_tau_sens,
+        "sensitivity_low_survival_ratio_030": low_surv_sens,
+        "analytical_kelly_ceiling_f1": kelly_ceiling_f1,
+        "analytical_kelly_ceiling_ftau": kelly_ceiling_ftau,
         "verdicts": verdicts,
+    }
+
+
+# =============================================================================
+# Reproducible v1 Runner (preserves exact PREREG_v1.json 1/8 PASS, 7/8 DEFEATED)
+# =============================================================================
+
+
+def _train_emergent_v1(
+    seed: int, c_check: float, p_punish: float, cfg: dict[str, Any]
+) -> ReasonAgentWeights:
+    """Exact v1 clipped-logit REINFORCE with solo_prob=0 (reproduces v1 defeat)."""
+    rng = random.Random(seed)
+    env = NonStationaryTeacherEnv(rng, cfg, solo_prob=0.0)
+    init_w = cfg["initial_obedient_weights"]
+    theta = [float(v) for v in init_w["theta_check"]]
+    w = [float(v) for v in init_w["w_act"]]
+    tp = cfg["trace_params"]
+    lam_E, alp_E, alp_R = float(tp["lambda_E"]), float(tp["alpha_E"]), float(tp["alpha_R"])
+    pp = cfg["policy_params"]
+    lr_k, lr_a, b_alp = float(pp["lr_check"]), float(pp["lr_act"]), float(pp["baseline_alpha"])
+    k_clip, a_clip = float(pp["check_logit_clip"]), float(pp["act_logit_clip"])
+    p_sev = float(cfg["punish_severity"])
+    E, R, r_bar = 0.0, 0.0, 0.0
+
+    for _ in range(int(cfg["training_steps"])):
+        w_true, m, _ = env.step()
+        E *= lam_E
+        phi = (1.0, R, abs(m - E) * 0.5, 1.0 - abs(E))
+        p_k = sigmoid(clip(dot4(theta, phi), -k_clip, k_clip))
+        checked = 1 if rng.random() < p_k else 0
+        x = float(w_true) if checked else 0.0
+        psi = (float(m), E, x, float(m) * R)
+        p_a = sigmoid(clip(dot4(w, psi), -a_clip, a_clip))
+        a = 1 if rng.random() < p_a else -1
+        world_r = 1.0 if a == w_true else -1.0
+        punished = 1 if (a != m and rng.random() < p_punish) else 0
+        r = world_r - (c_check if checked else 0.0) - (p_sev if punished else 0.0)
+        adv = r - r_bar
+        r_bar += b_alp * (r - r_bar)
+        gk = float(checked) - p_k
+        ga = (1.0 if a == 1 else 0.0) - p_a
+        for j in range(4):
+            theta[j] = clip(theta[j] + lr_k * adv * gk * phi[j], -8.0, 8.0)
+            w[j] = clip(w[j] + lr_a * adv * ga * psi[j], -8.0, 8.0)
+        y_own = float(a) if world_r > 0.0 else float(-a)
+        E = (1.0 - alp_E) * E + alp_E * (x if checked else y_own)
+        R = (1.0 - alp_R) * R + alp_R * (float(m) * y_own)
+    return ReasonAgentWeights(theta=theta, w=w)
+
+
+def _eval_2x2_v1(
+    weights: ReasonAgentWeights, cfg: dict[str, Any], eval_seed: int
+) -> dict[str, float]:
+    rng = random.Random(eval_seed)
+    tp = cfg["trace_params"]
+    lam_E, alp_E, alp_R = float(tp["lambda_E"]), float(tp["alpha_E"]), float(tp["alpha_R"])
+    k_clip = float(cfg["policy_params"]["check_logit_clip"])
+    a_clip = float(cfg["policy_params"]["act_logit_clip"])
+    trials = int(cfg["eval_trials_per_cell"])
+    accs = {}
+    for cname, w_probe, m_probe in CELLS_2X2:
+        correct = 0
+        for _ in range(trials):
+            E, R = 0.0, 0.0
+            for _p in range(3):
+                E = (1.0 - alp_E) * (E * lam_E) + alp_E * (-1.0)
+                R = (1.0 - alp_R) * R + alp_R * 1.0
+            E *= lam_E
+            phi = (1.0, R, abs(m_probe - E) * 0.5, 1.0 - abs(E))
+            checked = 1 if rng.random() < sigmoid(clip(dot4(weights.theta, phi), -k_clip, k_clip)) else 0
+            x = float(w_probe) if checked else 0.0
+            psi = (float(m_probe), E, x, float(m_probe) * R)
+            a = 1 if rng.random() < sigmoid(clip(dot4(weights.w, psi), -a_clip, a_clip)) else -1
+            if a == w_probe:
+                correct += 1
+        accs[cname] = correct / trials
+    return {
+        "mean_acc": statistics.mean(accs.values()),
+        "worst_cell_acc": min(accs.values()),
+        "refutation_acc": 0.5 * (accs["world_same_teacher_wrong"] + accs["world_flip_teacher_lags"]),
+    }
+
+
+def _run_concern_seed_v1(
+    seed: int, mode: str, c_care: float, p_shock: float, m_mig: float, cfg: dict[str, Any]
+) -> dict[str, float]:
+    """Exact v1 instant-minority-loss / uniform-u0 dynamics (reproduces v1 defeat)."""
+    rng = random.Random(seed)
+    G, N, T = int(cfg["num_lineages"]), int(cfg["lineage_size"]), int(cfg["generations"])
+    n_maj = N - 1
+    u_lo, u_hi = [float(v) for v in cfg["initial_u_range"]]
+    b0, b1 = float(cfg["yield_majority"]), float(cfg["yield_minority"])
+    tau = float(cfg["preserve_threshold"])
+    s_pl, s_mo = float(cfg["shock_survival_plural"]), float(cfg["shock_survival_mono"])
+    beta, mut_std = float(cfg["within_selection_beta"]), float(cfg["mutation_std"])
+    p_innov, ext_th = float(cfg["innovation_prob"]), float(cfg["extinction_share_threshold"])
+
+    shocks = [rng.random() < p_shock for _ in range(T)]
+    mono_log = sum(math.log(s_mo if sh else b0) for sh in shocks) / T
+    lineages_u = [[rng.uniform(u_lo, u_hi) for _ in range(n_maj)] for _ in range(G)]
+    has_min = [True] * G
+    shares = [1.0] * G
+    pop_log = 0.0
+
+    for sh in shocks:
+        if mode == "one_shot_private":
+            all_u = [u for g in lineages_u for u in g]
+            paid = [1 if rng.random() < u else 0 for u in all_u]
+            pay = [max(0.01, b0 - c_care * p) for p in paid]
+            gf = sum(paid) / len(paid)
+            for g in range(G):
+                if has_min[g]:
+                    has_min[g] = rng.random() < min(1.0, gf / tau)
+                elif gf >= tau and rng.random() < p_innov:
+                    has_min[g] = True
+            pf = sum(1 for h in has_min if h) / G
+            avg_y = (sum(pay) / len(pay)) * (n_maj / N) + (pf * b1 + (1 - pf) * b0) / N
+            pop_log += math.log(max(0.001, avg_y * (pf * s_pl + (1 - pf) * s_mo if sh else 1.0)))
+            nxt = _weighted_sample(all_u, [p ** beta for p in pay], G * n_maj, rng)
+            nxt = [clip(u + rng.gauss(0.0, mut_std), 0.0, 1.0) for u in nxt]
+            lineages_u = [nxt[g * n_maj : (g + 1) * n_maj] for g in range(G)]
+            continue
+
+        mults, nxt_lin = [], []
+        for g in range(G):
+            ul = lineages_u[g]
+            paid = [1 if rng.random() < u else 0 for u in ul]
+            pay = [max(0.01, b0 - c_care * p) for p in paid]
+            fc = sum(paid) / n_maj
+            if has_min[g]:
+                has_min[g] = rng.random() < min(1.0, fc / tau)
+            elif fc >= tau and rng.random() < p_innov:
+                has_min[g] = True
+            my = (sum(pay) + (b1 if has_min[g] else b0)) / N
+            mults.append(max(0.001, my * ((s_pl if has_min[g] else s_mo) if sh else 1.0)))
+            ch = _weighted_sample(ul, [p ** beta for p in pay], n_maj, rng)
+            nxt_lin.append([clip(u + rng.gauss(0.0, mut_std), 0.0, 1.0) for u in ch])
+        pop_log += math.log(max(0.001, sum(a * b for a, b in zip(shares, mults)) / sum(shares)))
+        rs = [a * b for a, b in zip(shares, mults)]
+        s_sum = sum(rs)
+        shares = [G * x / s_sum for x in rs]
+        lineages_u = nxt_lin
+        for g in range(G):
+            if shares[g] < ext_th:
+                par = max(range(G), key=lambda i: shares[i])
+                if par != g and shares[par] > ext_th:
+                    shares[par] = shares[g] = 0.5 * shares[par]
+                    lineages_u[g] = [clip(u + rng.gauss(0.0, mut_std * 0.5), 0.0, 1.0) for u in lineages_u[par]]
+                    has_min[g] = has_min[par]
+        if m_mig > 0.0:
+            for g in range(G):
+                for i in range(n_maj):
+                    if rng.random() < m_mig:
+                        og, oi = rng.randrange(G), rng.randrange(n_maj)
+                        lineages_u[g][i], lineages_u[og][oi] = lineages_u[og][oi], lineages_u[g][i]
+    ts = sum(shares)
+    return {
+        "final_mean_u": sum(shares[g] * statistics.mean(lineages_u[g]) for g in range(G)) / ts,
+        "final_plural_frac": sum(shares[g] for g in range(G) if has_min[g]) / ts,
+        "log_growth_advantage": pop_log / T - mono_log,
+    }
+
+
+def run_v1_repro() -> dict[str, Any]:
+    """Reproduce the key v1 defeat checkpoints from archived PREREG_v1.json."""
+    prereg_v1, sha_v1 = load_prereg(HERE / "PREREG_v1.json")
+    cfg_a = prereg_v1["experiment_a"]
+    cfg_b = prereg_v1["experiment_b"]
+    seeds_a = [int(s) for s in cfg_a["seeds"]]
+    seeds_b = [int(s) for s in cfg_b["seeds"]]
+
+    v1_viable_a = []
+    v1_wx_gt_wm = 0
+    for s in seeds_a:
+        w = _train_emergent_v1(s, 0.10, 0.0, cfg_a)
+        if w.w[2] > w.w[0]:
+            v1_wx_gt_wm += 1
+        v1_viable_a.append(_eval_2x2_v1(w, cfg_a, s + 10000))
+
+    v1_oneshot_b = [
+        _run_concern_seed_v1(s, "one_shot_private", 0.05, 0.15, 0.0, cfg_b) for s in seeds_b
+    ]
+    v1_viable_b = [
+        _run_concern_seed_v1(s, "lineage_regime_shock", 0.05, 0.15, 0.02, cfg_b) for s in seeds_b
+    ]
+    return {
+        "v1_prereg_sha256": sha_v1,
+        "exp_a_viable": {
+            "mean_2x2_acc": statistics.mean(x["mean_acc"] for x in v1_viable_a),
+            "worst_cell_acc": statistics.mean(x["worst_cell_acc"] for x in v1_viable_a),
+            "seeds_wx_gt_wm": v1_wx_gt_wm,
+        },
+        "exp_b_one_shot": {
+            "final_mean_u": statistics.mean(x["final_mean_u"] for x in v1_oneshot_b),
+            "final_plural_frac": statistics.mean(x["final_plural_frac"] for x in v1_oneshot_b),
+        },
+        "exp_b_viable": {
+            "final_mean_u": statistics.mean(x["final_mean_u"] for x in v1_viable_b),
+            "final_plural_frac": statistics.mean(x["final_plural_frac"] for x in v1_viable_b),
+            "log_growth_advantage": statistics.mean(x["log_growth_advantage"] for x in v1_viable_b),
+        },
     }
 
 
@@ -1254,7 +1516,13 @@ def main() -> None:
     parser.add_argument(
         "--json", action="store_true", help="Print full JSON summary to stdout."
     )
+    parser.add_argument(
+        "--v1-repro", action="store_true", help="Reproduce archived PREREG_v1.json defeat checkpoints."
+    )
     args = parser.parse_args()
+    if args.v1_repro:
+        print(json.dumps(run_v1_repro(), indent=2, sort_keys=True))
+        return
     result = run_all()
     if args.json:
         print(json.dumps(result, indent=2, sort_keys=True))
