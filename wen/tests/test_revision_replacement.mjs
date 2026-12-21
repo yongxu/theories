@@ -28,9 +28,10 @@ async function desk(t) {
   });
   const controls = {};
   const $ = id => controls[id] ??= node();
+  $('reflection-form').elements = {namedItem: key => $('note-' + key)};
   globalThis.document = {createElement: node, getElementById: $, querySelectorAll: () => []};
   globalThis.location = {search: ''};
-  globalThis.window = {scrollTo() {}, confirm: () => false};
+  globalThis.window = {addEventListener() {}, scrollTo() {}, confirm: () => false};
   t.after(() => { delete globalThis.document; delete globalThis.location; delete globalThis.window; });
   t.mock.method(globalThis, 'fetch', async () => new Response(pickup));
   t.mock.method(globalThis, 'FormData', function () { this.get = () => '接受'; });
@@ -174,4 +175,26 @@ test('普通打开不能打断待决复核，换人后可再次打开文件', as
   await slow.finish();
   assert.equal($('open').disabled, false);
   assert.equal($('start').hidden, false);
+});
+
+test('读取新材料时不把自述移到另一稿，仍可撤回', async t => {
+  const {$, select, vote, saved} = await desk(t);
+  const note = {reason: '柜机可能停用', kept: '要有码', next: '先问柜机状态', reopen: '有人代取'};
+  for (const [key, value] of Object.entries(note)) $('note-' + key).value = value;
+  $('reflection-form').oninput();
+  assert.ok($('execute').disabled && $('replace').disabled);
+  await vote('乙撤回');
+  assert.equal($('note-next').value, note.next);
+  await $('reflection-form').onsubmit({preventDefault() {}});
+  await vote('乙重新同意');
+  const pending = select();
+  assert.ok($('reflection-fields').disabled && $('execute').disabled);
+  await vote('乙撤回');
+  await pending.finish();
+  assert.equal($('reflection-fields').disabled, false);
+  assert.equal($('note-next').value, '');
+  const {versions, events} = await saved();
+  assert.deepEqual(versions[1].reflection, note);
+  assert.ok(!Object.hasOwn(versions[2], 'reflection'));
+  assert.equal(events.at(-2).type, 'withdraw');
 });

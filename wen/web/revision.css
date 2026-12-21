@@ -82,6 +82,21 @@ textarea {resize: vertical}
 details {border-top: 1px solid var(--line); margin-top: 12px; padding-top: 12px}
 summary {cursor: pointer; font-weight: 530}
 details p {font-size: 13px}
+#reflection summary {color: var(--leaf)}
+#reflection-state {display: inline-block; font-size: 13px; color: var(--muted)}
+#reflection-state.draft {color: var(--rust)}
+#reflection-fields {border: 0; padding: 0; margin: 14px 0 6px; min-width: 0;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 16px}
+#reflection-fields legend {font-size: 13px; color: var(--muted); padding: 0 0 5px}
+#reflection-fields label {display: flex; flex-direction: column; font-size: 14px}
+#reflection-fields textarea {margin-top: 5px; font-weight: 400; flex: 1}
+#reflection .line {flex-wrap: wrap; gap: 4px}
+textarea:disabled {background: #ebefed; color: var(--muted)}
+#trail .reflection {border: 0; margin-top: 6px; padding: 6px 10px; background: var(--mist);
+  border-radius: 8px; font-size: 13px}
+#trail .reflection dl {margin: 0}
+#trail .reflection dt {color: var(--leaf); font-weight: 600; margin-top: 6px}
+#trail .reflection dd {margin: 0; white-space: pre-wrap}
 footer {margin: 26px 0; font-size: 13px}
 footer a {display: inline-block; margin-left: 8px}
 @media(max-width: 850px) {
@@ -98,4 +113,7 @@ footer a {display: inline-block; margin-left: 8px}
   td, th {padding: 8px 5px; min-width: 52px; font-size: 13px}
   td:first-child, th:first-child {min-width: 92px; padding-left: 7px}
   aside {min-width: 0}
+}
+@media(max-width: 600px) {
+  #reflection-fields {grid-template-columns: 1fr}
 }

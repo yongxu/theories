@@ -13,6 +13,20 @@ function fields(obj, names) {
   }
 }
 
+// These are the writer's words about a particular draft. They carry no
+// votes and are never used to check the claim or generate the list.
+function checkReflection(note) {
+  const keys = ['reason', 'kept', 'next', 'reopen'];
+  fields(note, keys);
+  for (const key of keys) {
+    const value = note[key];
+    if (typeof value !== 'string' || !/[^\s\p{White_Space}]/u.test(value)
+        || /[\uD800-\uDFFF]/u.test(value) || [...value].length > 500) {
+      throw new TypeError('自述四项各写 1 至 500 个字。还没想清的地方可以写「未定」。');
+    }
+  }
+}
+
 function version(text) {
   inspectClaim(text);
   return {claim: parseJson(text), hinted: false};
@@ -36,7 +50,9 @@ export function review(round) {
     throw new TypeError('原话与表态的版本数不符。');
   }
   const claims = versions.map(entry => {
-    fields(entry, ['claim', 'hinted']);
+    const recorded = Object.hasOwn(entry ?? {}, 'reflection');
+    fields(entry, recorded ? ['claim', 'hinted', 'reflection'] : ['claim', 'hinted']);
+    if (recorded) checkReflection(entry.reflection);
     if (typeof entry.hinted !== 'boolean') throw new TypeError('请核对提示记录。');
     return inspectClaim(serializeJson(entry.claim));
   });
@@ -61,7 +77,11 @@ export function change(round, command) {
   const versions = round.versions.slice(), events = round.events.slice();
   const v = consent.version;
   if (type === 'hint') versions[v - 1] = {...versions[v - 1], hinted: true};
-  else if (type === 'reconsider') {
+  else if (type === 'reflect') {
+    fields(command, ['type', 'reflection']);
+    checkReflection(command.reflection);
+    versions[v - 1] = {...versions[v - 1], reflection: {...command.reflection}};
+  } else if (type === 'reconsider') {
     versions.push(version(text));
     events.push({type, version: v + 1});
   } else if (type === 'redeliver') {
@@ -84,14 +104,16 @@ export function change(round, command) {
 export function handoff(rounds) {
   if (!Array.isArray(rounds) || !rounds.length) throw new TypeError('交接记录为空。');
   let previous, list;
+  let schema = 'wen-review-v1';
   for (const round of rounds) {
     const result = review(round);
+    if (round.versions.some(v => Object.hasOwn(v, 'reflection'))) schema = 'wen-review-v2';
     const first = serializeJson(round.versions[0].claim);
     if (previous && first !== previous) throw new Error('接手的原话或材料与上一轮末稿不符。');
     previous = serializeJson(round.versions.at(-1).claim);
     list = result.list;
   }
-  return serializeJson({schema: 'wen-review-v1', list, rounds});
+  return serializeJson({schema, list, rounds});
 }
 
 export function receive(text) {
@@ -101,8 +123,9 @@ export function receive(text) {
     return {text: serializeJson(data), history: []};
   }
   fields(data, ['schema', 'list', 'rounds']);
-  if (data.schema !== 'wen-review-v1') throw new TypeError('请打开单句文件或交接记录。');
-  const expected = parseJson(handoff(data.rounds)).list;
+  if (!['wen-review-v1', 'wen-review-v2'].includes(data.schema)) throw new TypeError('请打开单句文件或交接记录。');
+  const {schema, list: expected} = parseJson(handoff(data.rounds));
+  if (schema !== data.schema) throw new TypeError('交接文件版本与各稿的自述记录不符。');
   if (expected && data.list) fields(data.list, Object.keys(expected));
   if (expected === null ? data.list !== null : !data.list
     || Object.keys(expected).some(k => JSON.stringify(data.list[k]) !== JSON.stringify(expected[k]))) {

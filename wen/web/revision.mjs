@@ -39,11 +39,21 @@ function download(text, name) {
 }
 
 let history = [], round = null, source, example, loading, savedState;
+let priorRecord;
 const examples = document.querySelectorAll('[data-example]');
 const kind = {holds: '表内成立', pending: '待核', refuted: '有反例', vacuous: '没有同真行'};
 const valueOf = v => v === null ? '未知' : v ? '是' : '否';
 const currentText = () => round ? serializeJson(round.versions.at(-1).claim) : source;
 const archive = () => handoff(round ? [...history, round] : history);
+
+function fits(rounds) {
+  try { handoff(rounds); }
+  catch (err) {
+    if (err instanceof TypeError && err.message.includes('1 MiB')) return false;
+    throw err;
+  }
+  return true;
+}
 
 function showTable({record, rule, report}) {
   const table = record.bundle.current;
@@ -149,6 +159,20 @@ function showConsent({current, consent, list}) {
   }
 }
 
+const topics = {reason: '判断的根据', kept: '要保住的事', next: '下一步', reopen: '什么会让判断改变'};
+const keys = Object.keys(topics);
+const field = key => $('reflection-form').elements.namedItem(key);
+
+function reflectionNote(note, version) {
+  const details = el('details');
+  details.className = 'reflection';
+  details.append(el('summary', '稿 ' + version + ' · 本轮读者的自述'));
+  const list = el('dl');
+  for (const key of keys) list.append(el('dt', topics[key]), el('dd', note[key]));
+  details.append(list);
+  return details;
+}
+
 function showTrail() {
   $('trail').replaceChildren();
   $('count').textContent = '共 ' + (history.length + 1) + ' 轮';
@@ -159,10 +183,13 @@ function showTrail() {
     details.append(el('summary', '第 ' + (i + 1) + ' 轮 · ' + claims.length + ' 稿 · ' +
       (list ? '已生成清单' : '未执行')));
     details.append(el('p', '初判为「' + r.first.decision + '」。原定行动为「' + r.first.action + '」。'));
+    const last = r.versions.at(-1).reflection;
+    details.append(el('p', last ? '末稿写下的下一步是「' + last.next + '」。' : '末稿未写下一步。'));
     claims.forEach(({record, report}, j) => {
-      const text = serializeJson(r.versions[j].claim);
+      const {claim, hinted, reflection} = r.versions[j];
+      const text = serializeJson(claim);
       const line = el('p', '稿 ' + (j + 1) + ' · ' + kind[report.kind]
-        + (r.versions[j].hinted ? ' · 已请求提示' : '') + '　' + record.sentence);
+        + (hinted ? ' · 已请求提示' : '') + (reflection ? '' : ' · 未留自述') + '　' + record.sentence);
       const b = button('另存', () => download(text, 'claim-' + (i + 1) + '-' + (j + 1)));
       b.className = 'link';
       line.append(b);
@@ -175,6 +202,7 @@ function showTrail() {
           : '语境或用词改变，不能沿用前一句的解释。';
         details.append(el('p', (changes.length ? changes.join('、') + '有变化。' : '未见实质变化。') + old));
       }
+      if (reflection) details.append(reflectionNote(reflection, j + 1));
     });
     const steps = r.events.slice(1).map((e, index) => {
       if (e.type === 'execute') return '生成清单';
@@ -193,18 +221,32 @@ function render(resetEditor = false) {
   const state = savedState = round && review(round);
   const current = state ? state.current : inspectClaim(source);
   $('desk').hidden = false;
-  $('save').disabled = !round && !history.length;
+  $('save').disabled = !round;
   $('single').hidden = !round;
   $('start').hidden = !!round;
   $('editing').hidden = !round || !!state.list;
   $('approval').hidden = $('past').hidden = !round;
+  $('prior').hidden = !round || !priorRecord;
   $('version').textContent = '第 ' + (history.length + 1) + ' 轮　/　'
     + (round ? '第 ' + round.versions.length + ' 稿' : history.length ? '接手的末稿' : '待核原话');
   $('sentence').textContent = current.record.sentence;
   $('note').textContent = example === 'vote' && current.record.bundle.current.question === '能解除刹车并重新授权吗？' ? '表内的旧票不可撤回。页面上的三席只决定是否生成练习清单。' : '';
   showTable(current);
-  if (!state) return;
-  if (resetEditor) $('revision').value = current.record.sentence;
+  if (!state) {
+    // On handover, remove the last reader's words even from collapsed panels.
+    for (const id of ['trail', 'count', 'status', 'reason', 'seats', 'result', 'suggestions', 'reflection-state']) {
+      $(id).replaceChildren();
+    }
+    $('revision').value = '';
+    $('reflection-form').reset();
+    $('reflection').open = false;
+    return;
+  }
+  if (resetEditor) {
+    $('revision').value = current.record.sentence;
+    $('reflection').open = false;
+    restoreReflection();
+  }
   showHints(current);
   showConsent(state);
   showTrail();
@@ -215,6 +257,15 @@ function dirty() {
   return round && !$('editing').hidden &&
     $('revision').value.trim() !== round.versions.at(-1).claim.sentence.trim();
 }
+function restoreReflection() {
+  const note = round.versions.at(-1).reflection;
+  for (const key of keys) field(key).value = note?.[key] ?? '';
+}
+function reflectionDirty() {
+  if (!round || savedState.list) return false;
+  const note = round.versions.at(-1).reflection;
+  return keys.some(key => field(key).value !== (note?.[key] ?? ''));
+}
 function syncDraft() {
   const pending = dirty(), reading = loading?.id === 'replacement';
   const {consent, current, ready, list} = savedState;
@@ -222,14 +273,42 @@ function syncDraft() {
   $('status').textContent = list ? '已生成清单' : reading ? '正在读取新材料，仍可撤回'
     : unavailable[current.report.kind] ?? (ready ? '可以生成清单' : '还需 ' + (consent.quorum - consent.active.length) + ' 席同意');
   $('open').disabled = reading;
+  const writing = reflectionDirty();
+  const unsaved = pending || writing;
+  // A reflection belongs to the saved sentence, never to its unsaved replacement.
+  const note = round.versions.at(-1).reflection;
+  const status = '· 稿 ' + round.versions.length + ' · ' +
+    (writing ? '尚未保存' : pending ? '请先保存新稿或放弃修改' : note ? '已保存' : '可选');
+  if ($('reflection-state').textContent !== status) $('reflection-state').textContent = status;
+  $('reflection-state').className = unsaved ? 'draft' : '';
+  $('reflection-fields').disabled = reading || pending || !!list;
+  $('reflection-save').disabled = $('reflection-undo').disabled = !writing;
+  $('revision').disabled = writing;
+  for (const b of $('suggestions').querySelectorAll('button')) b.disabled = writing;
   $('unsaved').hidden = !pending;
   $('revise').disabled = !pending;
-  for (const id of ['save', 'single', 'replace', 'next']) $(id).disabled = pending;
+  for (const id of ['save', 'single', 'replace', 'next']) $(id).disabled = unsaved;
   for (const button of $('seats').querySelectorAll('[data-positive=true]')) button.disabled = pending;
-  $('execute').disabled = reading || pending || !(ready || list);
-  $('execute').textContent = pending ? '先保存新稿或放弃修改'
+  $('execute').disabled = reading || unsaved || !(ready || list);
+  $('execute').textContent = writing ? '先保存自述或放弃修改' : pending ? '先保存新稿或放弃修改'
     : list ? '再次下载复核清单' : '生成并下载复核清单';
 }
+$('reflection-form').oninput = syncDraft;
+$('reflection-undo').onclick = () => {
+  restoreReflection();
+  syncDraft();
+};
+$('reflection-form').onsubmit = guard(event => {
+  event.preventDefault();
+  const reflection = Object.fromEntries(keys.map(key => [key, field(key).value.trim()]));
+  update({type: 'reflect', reflection});
+});
+window.addEventListener('beforeunload', event => {
+  if (dirty() || reflectionDirty()) {
+    event.preventDefault();
+    event.returnValue = true;
+  }
+});
 $('revision').oninput = syncDraft;
 $('undo').onclick = () => {
   $('revision').value = round.versions.at(-1).claim.sentence;
@@ -240,6 +319,9 @@ function update(command) {
   if (loading?.id === 'replacement' && command.type === 'execute') {
     throw new Error('正在读取新材料，暂不能生成清单。');
   }
+  if (reflectionDirty() && ['reconsider', 'execute'].includes(command.type)) {
+    throw new Error('请先保存本稿自述或放弃这次修改。');
+  }
   if (dirty() && !['withdraw', 'reconsider', 'hint'].includes(command.type)) {
     throw new Error('请先保存新稿或放弃修改。');
   }
@@ -249,6 +331,7 @@ function update(command) {
   round = next;
   // A new draft supersedes the read. A withdrawal stays in this draft's history.
   if (command.type === 'reconsider') loading = null;
+  if (command.type === 'reflect') restoreReflection();
   render(command.type === 'reconsider');
   return text;
 }
@@ -257,8 +340,18 @@ function startLoad(id) {
   if (round) syncDraft();
   return loading;
 }
-function load(input, id) {
+function load(input, id, passing = false) {
+  if (reflectionDirty()) throw new Error('请先保存本稿自述或放弃这次修改。');
   const next = receive(input);
+  // A new round copies the entire last claim. Probe the smallest legal entry
+  // before replacing the only page from which the previous reader can export.
+  const full = next.history.length > 0 && !fits([...next.history, begin(next.text, decisions[0], '-', 1)]);
+  if (passing && full) {
+    throw new Error('再加一轮会超过 1 MiB。本轮已保留。请用「导出记录」保存完整记录，再用「下载此稿」只把末稿单句交给下一人。');
+  }
+  $('commit').disabled = full;
+  $('capacity').hidden = !full;
+  priorRecord = null;
   loading = null;
   history = next.history;
   example = id;
@@ -280,6 +373,7 @@ async function choose(id) {
   if (ticket === loading && previous === round) load(input, id);
 }
 function canLeave() {
+  if (reflectionDirty()) throw new Error('请先保存本稿自述或放弃这次修改。');
   return !(round || history.length || $('action').value)
     || window.confirm('切换会清空本页进度。需要保留时，请先取消并导出记录。');
 }
@@ -299,7 +393,16 @@ $('start').onsubmit = guard(event => {
   event.preventDefault();
   const next = begin(source, new FormData($('start')).get('decision'), $('action').value.trim(),
     Number($('quorum').value));
-  handoff([...history, next]);
+  const fresh = event.submitter === $('fresh');
+  if (!fits(fresh ? [next] : [...history, next])) {
+    if (!history.length || fresh) throw new Error('单独保存本轮也超过 1 MiB。请缩短行动说明或先精简原材料。');
+    $('capacity').hidden = false;
+    throw new Error('本次初判加入记录后超过 1 MiB。请缩短行动说明，或只用末稿另起一轮。');
+  }
+  if (fresh) {
+    priorRecord = archive();
+    history = [];
+  }
   round = next;
   render(true);
 });
@@ -311,11 +414,12 @@ $('revise').onclick = guard(() => {
 });
 $('single').onclick = guard(() => download(currentText(), 'claim'));
 $('save').onclick = guard(() => download(archive(), 'review-history'));
+$('prior').onclick = guard(() => download(priorRecord, 'prior-history'));
 $('execute').onclick = guard(() => {
   const text = review(round).list ? archive() : update({type: 'execute'});
   download(text, 'review-list');
 });
-$('next').onclick = guard(() => load(archive(), example));
+$('next').onclick = guard(() => load(archive(), example, true));
 $('open').onclick = () => $('file').click();
 $('replace').onclick = () => $('replacement').click();
 for (const id of ['file', 'replacement']) $(id).onchange = guard(async () => {

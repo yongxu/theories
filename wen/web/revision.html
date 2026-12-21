@@ -54,6 +54,24 @@
             <button id="revise" class="solid">保存新稿</button>
           </div>
           <p>可改「只要」「只有」「当且仅当」。要换表或换问题，请导入一份单句文件。新稿需要重新同意。</p>
+          <details id="reflection">
+            <summary>留给下一人 <span id="reflection-state" role="status"></span></summary>
+            <p>这是你对本稿的自述，不影响复核结果和表态。每项最多 500 字，还说不准的可写「未定」。</p>
+            <form id="reflection-form" autocomplete="off">
+              <fieldset id="reflection-fields">
+                <legend>这次判断</legend>
+                <label>为何改口或维持原判？根据是什么？<textarea name="reason" rows="2" required></textarea></label>
+                <label>仍要保住什么？<textarea name="kept" rows="2" required></textarea></label>
+                <label>接下来打算怎么做？<textarea name="next" rows="2" required></textarea></label>
+                <label>再看到什么会改判？<textarea name="reopen" rows="2" required></textarea></label>
+              </fieldset>
+              <div class="line">
+                <button type="button" class="link" id="reflection-undo">放弃本次修改</button>
+                <button type="submit" class="solid" id="reflection-save">保存本稿自述</button>
+              </div>
+            </form>
+            <p>保存后随记录导出，单独下载一句时不附带。换稿后请重新写，旧稿自述留在「改判经过」。</p>
+          </details>
         </section>
       </div>
       <aside>
@@ -69,20 +87,26 @@
             <option value="2">至少两席</option>
             <option value="3">三席一致</option>
           </select>
-          <button class="solid full" type="submit">记下初判，查看复核结果</button>
-          <p>初判和提示会写入导出的记录。刷新前请先导出，重新打开时旧表态仅供回看。</p>
+          <button class="solid full" type="submit" id="commit">记下初判，查看复核结果</button>
+          <div id="capacity" hidden>
+            <p class="warning">加上本轮会超过 1 MiB。也可只用末稿和表中材料重新开始。新记录不含前轮，原文件不变，记下初判后可另存前轮记录。</p>
+            <button class="full" type="submit" id="fresh">记下初判，只用末稿另起一轮</button>
+          </div>
+          <p>记下初判后，才可回看前人的自述。初判和提示会写入记录。刷新前请先导出，重新打开时旧表态仅供回看。</p>
         </form>
         <section class="paper pad" id="approval" hidden>
           <span class="label">交给下一人</span>
           <h2 id="status"></h2>
           <p id="reason"></p>
           <div id="seats"></div>
+          <p>各席只对本稿原句表态，同意这句话不代表赞同自述中的行动。下载的清单是完整交接包，包含历轮自述和表态。</p>
           <button class="solid full" id="execute">生成并下载复核清单</button>
           <button id="next" class="full">换一人独立复核</button>
           <p>你可以扮演三席。仅在本页本轮生成清单前能撤回。导出是独立副本，打开后重新表态。</p>
         </section>
         <section class="paper pad" id="past" hidden>
           <div class="line"><h3>改判经过</h3><span id="count"></span></div>
+          <button class="full" id="prior" hidden>另存未并入本轮的前轮记录</button>
           <div id="trail"></div>
         </section>
       </aside>
