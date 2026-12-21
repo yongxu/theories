@@ -836,7 +836,8 @@ def _handoff_check(
                 limits.append((Fraction(successes, total), Fraction(successes + len(missing), total)))
 
     if len(rates) == 2:
-        result["survival_gap"] = frac_obj(rates[0] - rates[1])  # observed only
+        gap_key = "observed_only_survival_gap" if plan is None else "survival_gap"
+        result[gap_key] = frac_obj(rates[0] - rates[1])  # observed only
     if plan is not None and len(limits) < 2:
         result["status"] = "INCONCLUSIVE_NO_ELIGIBLE_COMPARISON"
     elif plan is not None:

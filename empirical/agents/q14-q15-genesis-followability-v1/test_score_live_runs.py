@@ -568,11 +568,16 @@ class TestScoreLiveRuns(unittest.TestCase):
         lost = by_id["pass-a1-P03"]
         for key in (*scorer.HANDOFF_TUPLE_FIELDS, "regime_shift_bounded"):
             lost.pop(key)
-        self.assertEqual(score(None)[1]["status"], "INCONCLUSIVE_NO_PLAN")
+        no_plan_verdict, no_plan_handoff = score(None)
+        self.assertEqual(no_plan_verdict, "INCONCLUSIVE_NO_PLAN")
+        self.assertEqual(no_plan_handoff["status"], "INCONCLUSIVE_NO_PLAN")
+        self.assertNotIn("survival_gap", no_plan_handoff)
+        self.assertEqual(no_plan_handoff["observed_only_survival_gap"]["exact"], "1/6")
         verdict, handoff = score()
         self.assertEqual(verdict, "INCONCLUSIVE_MISSING_OBSERVATIONS")
         self.assertEqual(handoff["FollowableHarmony_missing"], ["pass-a1-P03"])
         self.assertEqual(handoff["survival_gap"]["exact"], "1/6")
+        self.assertNotIn("observed_only_survival_gap", handoff)
         self.assertEqual(handoff["gap_bounds"]["lower"]["exact"], "0/1")
         self.assertEqual(handoff["gap_bounds"]["upper"]["exact"], "1/4")
         # A different roster can fit the same observations. Neither is authenticated.
