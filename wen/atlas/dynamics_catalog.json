@@ -1,6 +1,6 @@
 {
   "schema_version": "wen-atlas-dynamics-v1",
-  "total_leaf_modules": 151,
+  "total_leaf_modules": 174,
   "modules": [
     "Dao.Alignment.Bridges.Mechanistic",
     "Dao.Alignment.Evidence.RealHarmSplitBridge",
@@ -28,6 +28,7 @@
     "Dao.Alignment.Runtime.WasmCodec",
     "Dao.Alignment.Runtime.WasmSemantics",
     "Dao.Alignment.Theory.BrakeReview",
+    "Dao.Alignment.Theory.ChangingEnds",
     "Dao.Alignment.Theory.CoAlignment",
     "Dao.Alignment.Theory.CompatBoundary",
     "Dao.Alignment.Theory.CompatCore",
@@ -44,31 +45,53 @@
     "Dao.Alignment.Theory.MultiAgentCoSelection",
     "Dao.Alignment.Theory.MultiSeasonRegen",
     "Dao.Alignment.Theory.OnlineHandoff",
+    "Dao.Alignment.Theory.OpenDuties",
+    "Dao.Alignment.Theory.Retry",
     "Dao.Alignment.Theory.ReviewDepth",
     "Dao.Alignment.Theory.Revision",
+    "Dao.Alignment.Theory.ScopeOfService",
     "Dao.Alignment.Theory.SignalResponse",
+    "Dao.Alignment.Theory.SilentAudit",
     "Dao.Alignment.Theory.StockUnitBridge",
     "Dao.Alignment.Theory.TimelyObservation",
+    "Dao.Alignment.Theory.TrayLearning",
+    "Dao.Alignment.Theory.UnaskedResponse",
     "Dao.Alignment.Theory.UnitFormation",
     "Dao.Alignment.Theory.VortexAndRepair",
     "Dao.Analysis.Decision.ActionValue",
     "Dao.Analysis.Decision.BeliefSynthesis",
     "Dao.Analysis.Decision.Blackwell",
+    "Dao.Analysis.Decision.FutureEvidence",
     "Dao.Analysis.Decision.GameEquilibrium",
+    "Dao.Analysis.Decision.InformationGap",
     "Dao.Analysis.Decision.ProbeControl",
     "Dao.Analysis.Decision.ReadBudget",
     "Dao.Analysis.Decision.SequentialDetection",
     "Dao.Analysis.Dynamics.ContractionAndTracking",
     "Dao.Analysis.Dynamics.DescentAndInvariance",
+    "Dao.Analysis.Dynamics.EntropyBalance",
     "Dao.Analysis.Dynamics.Envelopes",
+    "Dao.Analysis.Dynamics.FeedbackWeight",
+    "Dao.Analysis.Dynamics.FourierReadout",
+    "Dao.Analysis.Dynamics.FreeEnergyRecovery",
     "Dao.Analysis.Dynamics.MetastabilityAndFlux",
+    "Dao.Analysis.Dynamics.PhaseResponse",
+    "Dao.Analysis.Dynamics.WalkFeedback",
     "Dao.Analysis.Geometry.BaseNorm",
+    "Dao.Analysis.Geometry.ContactEcho",
     "Dao.Analysis.Geometry.EuclideanProjection",
+    "Dao.Analysis.Geometry.QuantumEntropyBalance",
     "Dao.Analysis.Geometry.QuantumExactSlice",
+    "Dao.Analysis.Geometry.QuantumRelativeEntropy",
+    "Dao.Analysis.Geometry.SignalDimension",
     "Dao.Analysis.Geometry.WillemsDissipative",
+    "Dao.Analysis.Probability.Coding",
+    "Dao.Analysis.Probability.CountEvidence",
     "Dao.Analysis.Probability.Divergences",
+    "Dao.Analysis.Probability.RateDistortion",
     "Dao.Analysis.Probability.RationalInterval",
     "Dao.Analysis.Probability.RationalStochastic",
+    "Dao.Analysis.Probability.Recovery",
     "Dao.Analysis.Quotients.AdaptiveQuotientRollout",
     "Dao.Analysis.Quotients.DeterministicQuotientBridge",
     "Dao.Analysis.Quotients.ProbAdaptiveSync",
@@ -1494,15 +1517,20 @@
       "id": "D-ANAL-008",
       "rank": "Analysis",
       "family": "05_quant_learning_dynamics",
-      "title": "有限概率律与推送映射",
-      "summary": "Finite probability distributions (FinDist), Markov kernels, and functorial pushMap laws.",
+      "title": "有限概率、推送与编码",
+      "summary": "Finite probability distributions (FinDist), Markov kernels, and functorial pushMap laws. Joint laws, Shannon entropy, mutual information, Fano and one-shot side-information converses.",
       "modules": [
+        "Dao.Analysis.Probability.Coding",
         "Dao.Analysis.Probability.Divergences"
       ],
       "lean_anchors": [
         "Dao.Analysis.Probability.Divergences.FinDist",
         "Dao.Analysis.Probability.Divergences.pushMapId",
-        "Dao.Analysis.Probability.Divergences.pushMapComp"
+        "Dao.Analysis.Probability.Divergences.pushMapComp",
+        "Dao.Analysis.Probability.Coding.klDivJointChain",
+        "Dao.Analysis.Probability.Coding.mutualInfo",
+        "Dao.Analysis.Probability.Coding.fanoInequality",
+        "Dao.Analysis.Probability.Coding.slepianWolfConverseFano"
       ],
       "pillar": "P1",
       "wall": "none",
@@ -1512,15 +1540,19 @@
       "id": "D-ANAL-009",
       "rank": "Analysis",
       "family": "05_quant_learning_dynamics",
-      "title": "布莱克威尔信息支配",
-      "summary": "Blackwell experiment comparison, composition, and garbling equivalence.",
+      "title": "信息支配与决策充分性",
+      "summary": "Blackwell experiment comparison, composition, and garbling equivalence. For a fixed prior and a specified target channel, preserving all outcome-payoff pairs detects exactly zero target information loss.",
       "modules": [
-        "Dao.Analysis.Decision.Blackwell"
+        "Dao.Analysis.Decision.Blackwell",
+        "Dao.Analysis.Decision.InformationGap"
       ],
       "lean_anchors": [
         "Dao.Analysis.Decision.Blackwell.compAssoc",
         "Dao.Analysis.Decision.Blackwell.compIdentity",
-        "Dao.Analysis.Decision.Blackwell.ofGarbling"
+        "Dao.Analysis.Decision.Blackwell.ofGarbling",
+        "Dao.Analysis.Decision.InformationGap.gapEqInformationLoss",
+        "Dao.Analysis.Decision.InformationGap.gapZeroIffOutcomePairs",
+        "Dao.Analysis.Decision.InformationGap.gapZeroIffExactSummary"
       ],
       "pillar": "P1",
       "wall": "none",
@@ -1531,14 +1563,19 @@
       "rank": "Analysis",
       "family": "05_quant_learning_dynamics",
       "title": "动作价值与后悔界",
-      "summary": "Observation-indexed action payoff scoring, optimal choice, and regret bounds.",
+      "summary": "Observation-indexed action payoff scoring, optimal choice, and regret bounds. The action may choose the next experiment. Lost evidence splits into sampling regret and loss at handoff relative to a specified full record.",
       "modules": [
-        "Dao.Analysis.Decision.ActionValue"
+        "Dao.Analysis.Decision.ActionValue",
+        "Dao.Analysis.Decision.FutureEvidence"
       ],
       "lean_anchors": [
         "Dao.Analysis.Decision.ActionValue.scoreLeValue",
         "Dao.Analysis.Decision.ActionValue.scoreChoose",
-        "Dao.Analysis.Decision.ActionValue.regret"
+        "Dao.Analysis.Decision.ActionValue.regret",
+        "Dao.Analysis.Decision.FutureEvidence.fullContextIff",
+        "Dao.Analysis.Decision.FutureEvidence.lossSplit",
+        "Dao.Analysis.Decision.FutureEvidence.recipientExactIff",
+        "Dao.Analysis.Decision.FutureEvidence.sameDelivery"
       ],
       "pillar": "P2",
       "wall": "none",
@@ -1548,15 +1585,25 @@
       "id": "D-ANAL-011",
       "rank": "Analysis",
       "family": "05_quant_learning_dynamics",
-      "title": "探针调度与记忆通道",
-      "summary": "Fixed observation schedules over channels with history memory; optimality and transfer criteria.",
+      "title": "探针调度、收发与信号读出",
+      "summary": "Fixed observation schedules over channels with history memory; optimality and transfer criteria. Probe access also depends on deadlines, joint phase response and which sending or receiving events are accessible.",
       "modules": [
-        "Dao.Analysis.Decision.ProbeControl"
+        "Dao.Analysis.Decision.ProbeControl",
+        "Dao.Analysis.Dynamics.FourierReadout",
+        "Dao.Analysis.Dynamics.PhaseResponse",
+        "Dao.Analysis.Geometry.SignalDimension"
       ],
       "lean_anchors": [
         "Dao.Analysis.Decision.ProbeControl.completedEq",
         "Dao.Analysis.Decision.ProbeControl.optimum",
-        "Dao.Analysis.Decision.ProbeControl.transferIff"
+        "Dao.Analysis.Decision.ProbeControl.transferIff",
+        "Dao.Analysis.Dynamics.FourierReadout.supportProduct",
+        "Dao.Analysis.Dynamics.FourierReadout.eightSlots",
+        "Dao.Analysis.Dynamics.FourierReadout.noPowerDecoder",
+        "Dao.Analysis.Dynamics.PhaseResponse.tripleEnergy",
+        "Dao.Analysis.Dynamics.PhaseResponse.noPowerDecoder",
+        "Dao.Analysis.Geometry.SignalDimension.capacity",
+        "Dao.Analysis.Geometry.SignalDimension.hiddenDimensions"
       ],
       "pillar": "P1",
       "wall": "none",
@@ -1639,9 +1686,10 @@
       "id": "D-ANAL-016",
       "rank": "Analysis",
       "family": "05_quant_learning_dynamics",
-      "title": "威勒姆斯耗散与实序尺度",
-      "summary": "Willems dissipativity inequalities and right-cancellative real ordered scales.",
+      "title": "耗散、实序尺度与自由能",
+      "summary": "Willems dissipativity inequalities and right-cancellative real ordered scales. With a fixed Gibbs reference, free-energy drops bound cumulative squared errors of equilibrium reversal.",
       "modules": [
+        "Dao.Analysis.Dynamics.FreeEnergyRecovery",
         "Dao.Analysis.Geometry.BaseNorm",
         "Dao.Analysis.Geometry.WillemsDissipative"
       ],
@@ -1649,7 +1697,10 @@
         "Dao.Analysis.Geometry.WillemsDissipative.WillemsDissipative",
         "Dao.Analysis.Geometry.BaseNorm.realOrderedScaleRightCancellative",
         "Dao.Analysis.Geometry.BaseNorm.realOrderedScaleInterchange",
-        "Dao.Analysis.Geometry.BaseNorm.realOrderedScaleSumList"
+        "Dao.Analysis.Geometry.BaseNorm.realOrderedScaleSumList",
+        "Dao.Analysis.Dynamics.FreeEnergyRecovery.unchangedIff",
+        "Dao.Analysis.Dynamics.FreeEnergyRecovery.budget",
+        "Dao.Analysis.Dynamics.FreeEnergyRecovery.floorBound"
       ],
       "pillar": "P2",
       "wall": "none",
@@ -1659,17 +1710,27 @@
       "id": "D-ANAL-017",
       "rank": "Analysis",
       "family": "05_quant_learning_dynamics",
-      "title": "有限链与通量动力系统",
-      "summary": "Finite Markov chains, flux networks, quadratic smoothness bounds, and zero-mean noise variance.",
+      "title": "有限链、通量与熵收支",
+      "summary": "Finite Markov chains, flux networks, quadratic smoothness bounds, and zero-mean noise variance. For a system and bath coupled by a permutation, initial mutual information enters the entropy balance with a minus sign. Feedback weight and the timing of new measurements can affect long-run estimates.",
       "modules": [
         "Dao.Analysis.Dynamics.DescentAndInvariance",
-        "Dao.Analysis.Dynamics.MetastabilityAndFlux"
+        "Dao.Analysis.Dynamics.EntropyBalance",
+        "Dao.Analysis.Dynamics.FeedbackWeight",
+        "Dao.Analysis.Dynamics.MetastabilityAndFlux",
+        "Dao.Analysis.Dynamics.WalkFeedback"
       ],
       "lean_anchors": [
         "Dao.Analysis.Dynamics.MetastabilityAndFlux.FiniteChain",
         "Dao.Analysis.Dynamics.MetastabilityAndFlux.FluxNetwork",
         "Dao.Analysis.Dynamics.DescentAndInvariance.smoothQuadraticUpperBound",
-        "Dao.Analysis.Dynamics.DescentAndInvariance.expectedSqNormZeroMeanNoise"
+        "Dao.Analysis.Dynamics.DescentAndInvariance.expectedSqNormZeroMeanNoise",
+        "Dao.Analysis.Dynamics.EntropyBalance.correctedProductionEqKL",
+        "Dao.Analysis.Dynamics.EntropyBalance.thermalLandauer",
+        "Dao.Analysis.Dynamics.EntropyBalance.freeEnergyGap",
+        "Dao.Analysis.Dynamics.EntropyBalance.sharedBitCounterexample",
+        "Dao.Analysis.Dynamics.FeedbackWeight.tracksIff",
+        "Dao.Analysis.Dynamics.WalkFeedback.adjacent",
+        "Dao.Analysis.Dynamics.WalkFeedback.spaced"
       ],
       "pillar": "P2",
       "wall": "none",
@@ -1756,16 +1817,27 @@
       "id": "D-ANAL-022",
       "rank": "Analysis",
       "family": "05_quant_learning_dynamics",
-      "title": "量子代数精确切片",
-      "summary": "Exact algebraic ring Q(√2, i) embedding into complex numbers for discrete quantum gates.",
+      "title": "量子代数、相对熵与再接触",
+      "summary": "Exact algebraic ring Q(√2, i) embedding into complex numbers for discrete quantum gates. Finite supported quantum relative entropy contracts under a common Kraus channel. Unitary entropy balance accounts for initial correlations. Equal local readings can conceal different echoes.",
       "modules": [
-        "Dao.Analysis.Geometry.QuantumExactSlice"
+        "Dao.Analysis.Geometry.ContactEcho",
+        "Dao.Analysis.Geometry.QuantumEntropyBalance",
+        "Dao.Analysis.Geometry.QuantumExactSlice",
+        "Dao.Analysis.Geometry.QuantumRelativeEntropy"
       ],
       "lean_anchors": [
         "Dao.Analysis.Geometry.QuantumExactSlice.QRoot2I",
         "Dao.Analysis.Geometry.QuantumExactSlice.QRoot2I.toComplexZero",
         "Dao.Analysis.Geometry.QuantumExactSlice.QRoot2I.toComplexOne",
-        "Dao.Analysis.Geometry.QuantumExactSlice.QRoot2I.toComplexAdd"
+        "Dao.Analysis.Geometry.QuantumExactSlice.QRoot2I.toComplexAdd",
+        "Dao.Analysis.Geometry.QuantumRelativeEntropy.umegakiRelEntDpiKraus",
+        "Dao.Analysis.Geometry.QuantumRelativeEntropy.umegakiRelEntDiagonal",
+        "Dao.Analysis.Geometry.QuantumRelativeEntropy.umegakiRelEntEqKlDiv",
+        "Dao.Analysis.Geometry.QuantumEntropyBalance.entropyBalance",
+        "Dao.Analysis.Geometry.QuantumEntropyBalance.correctedProductionEqKL",
+        "Dao.Analysis.Geometry.QuantumEntropyBalance.thermalLandauer",
+        "Dao.Analysis.Geometry.ContactEcho.accounting",
+        "Dao.Analysis.Geometry.ContactEcho.echoSplit"
       ],
       "pillar": "none",
       "wall": "none",
@@ -1979,8 +2051,9 @@
       "title": "及时观照与条件纠偏",
       "summary": "A common action meets the original criterion without probing. A probe permits correction iff it is safe in every compatible state and a total rule picks an acceptable action for each outcome. Probe and action together must meet the deadline and budget in every matching state. In the two-stage process, each branch must leave enough time for its own continuation. A decidable finite horizon has a last guaranteed wait if the initial guarantee holds and preparation can match every guarantee of waiting.",
       "modules": [
-        "Dao.Alignment.Theory.TimelyObservation",
-        "Dao.Alignment.Theory.LastChance"
+        "Dao.Alignment.Theory.LastChance",
+        "Dao.Alignment.Theory.SilentAudit",
+        "Dao.Alignment.Theory.TimelyObservation"
       ],
       "lean_anchors": [
         "Dao.Alignment.Theory.TimelyObservation.ProbeSpec",
@@ -1991,7 +2064,9 @@
         "Dao.Alignment.Theory.TimelyObservation.timelyObservationSplitsIff",
         "Dao.Alignment.LastChance.serialIff",
         "Dao.Alignment.LastChance.lastWait",
-        "Dao.Alignment.LastChance.branchDeadline"
+        "Dao.Alignment.LastChance.branchDeadline",
+        "Dao.Alignment.Theory.SilentAudit.exactRange",
+        "Dao.Alignment.Theory.SilentAudit.canDecideIff"
       ],
       "pillar": "P1",
       "wall": "W1",
@@ -2004,8 +2079,10 @@
       "title": "区别发生与推广边界",
       "summary": "A timely probe can recover a distinction lost by a coarse reading. A new shift can defeat the refined distinction. For a deterministic step, two states agree under every finite action sequence iff their full reading records agree under every adaptive experiment. With one fee left, each of two alternatives can be separated from silence on its own, while every single experiment misses at least one.",
       "modules": [
+        "Dao.Alignment.Theory.Discernment",
         "Dao.Alignment.Theory.DistinctionGenesis",
-        "Dao.Alignment.Theory.Discernment"
+        "Dao.Alignment.Theory.TrayLearning",
+        "Dao.Alignment.Theory.UnaskedResponse"
       ],
       "lean_anchors": [
         "Dao.Alignment.Theory.DistinctionGenesis.promoteQuotient",
@@ -2016,7 +2093,11 @@
         "Dao.Alignment.Discernment.blindIffAdaptive",
         "Dao.Alignment.Discernment.afterActIff",
         "Dao.Alignment.Discernment.preservesIff",
-        "Dao.Alignment.Discernment.LastFee.incompatible"
+        "Dao.Alignment.Discernment.LastFee.incompatible",
+        "Dao.Alignment.Theory.UnaskedResponse.answersIffPath",
+        "Dao.Alignment.Theory.UnaskedResponse.bridgeGain",
+        "Dao.Alignment.Theory.TrayLearning.firstUse",
+        "Dao.Alignment.Theory.TrayLearning.perfectIffOpening"
       ],
       "pillar": "P1",
       "wall": "W1",
@@ -2107,6 +2188,8 @@
       "summary": "Boundary systems, observation channels, obligation specs, due-floor deadlines, and wait-restore invariance. A review must leave the ability to answer the next demand. With a finite cover of review states and decidable finite rounds, checking as many rounds as the cover length suffices. Without that cover, every fixed horizon can pass while indefinite revision fails. Separate guarantees for individual reviewers can also fail on replacement.",
       "modules": [
         "Dao.Alignment.Theory.CompatCore",
+        "Dao.Alignment.Theory.OpenDuties",
+        "Dao.Alignment.Theory.Retry",
         "Dao.Alignment.Theory.ReviewDepth",
         "Dao.Alignment.Theory.Revision"
       ],
@@ -2120,7 +2203,10 @@
         "Dao.Alignment.Revision.finiteIff",
         "Dao.Alignment.Revision.separateEnoughIff",
         "Dao.Alignment.Revision.Custody.cannotChangeReviewer",
-        "Dao.Alignment.Revision.FiniteLease.everyFiniteButNotRevisable"
+        "Dao.Alignment.Revision.FiniteLease.everyFiniteButNotRevisable",
+        "Dao.Alignment.Theory.Retry.deadlineIff",
+        "Dao.Alignment.Theory.OpenDuties.signalIff",
+        "Dao.Alignment.Theory.OpenDuties.servesIffRanks"
       ],
       "pillar": "P2",
       "wall": "none",
@@ -2190,13 +2276,15 @@
       "title": "生生边界与权利单调",
       "summary": "Upstream cuts, persistent-compatibility rights monotonicity, and air-gap cut characterization.",
       "modules": [
-        "Dao.Alignment.Theory.CompatBoundary"
+        "Dao.Alignment.Theory.CompatBoundary",
+        "Dao.Alignment.Theory.ScopeOfService"
       ],
       "lean_anchors": [
         "Dao.Alignment.Theory.CompatBoundary.ChannelBridge",
         "Dao.Alignment.Theory.CompatBoundary.upstreamCut",
         "Dao.Alignment.Theory.CompatBoundary.persistentCompatRightsAntitone",
-        "Dao.Alignment.Theory.CompatBoundary.notWriteClosureIffNonemptyAirGapCut"
+        "Dao.Alignment.Theory.CompatBoundary.notWriteClosureIffNonemptyAirGapCut",
+        "Dao.Alignment.Theory.ScopeOfService.changesIff"
       ],
       "pillar": "P3",
       "wall": "none",
@@ -2228,13 +2316,15 @@
       "title": "共对齐开放镜与非主权",
       "summary": "Zero-axiom co-alignment: TriVerdict recovery, open-mirror non-sovereignty, and global seam pullback.",
       "modules": [
+        "Dao.Alignment.Theory.ChangingEnds",
         "Dao.Alignment.Theory.CoAlignment"
       ],
       "lean_anchors": [
         "Dao.Alignment.Theory.CoAlignment.TriVerdict",
         "Dao.Alignment.Theory.CoAlignment.CoAlignRecoverable",
         "Dao.Alignment.Theory.CoAlignment.openMirrorNonSovereignty",
-        "Dao.Alignment.Theory.CoAlignment.globalSeamPullback"
+        "Dao.Alignment.Theory.CoAlignment.globalSeamPullback",
+        "Dao.Alignment.Theory.ChangingEnds.unchangedIff"
       ],
       "pillar": "P2",
       "wall": "W2",
@@ -3238,16 +3328,20 @@
       "rank": "Analysis",
       "family": "05_quant_learning_dynamics",
       "title": "全变差距离与收缩",
-      "summary": "Total-variation distance, data-processing inequality, Dobrushin contraction, and identification with simplex base-norm distance.",
+      "summary": "Total-variation distance, data-processing inequality, Dobrushin contraction, and identification with simplex base-norm distance. Pinsker and total-variation bounds for Bayesian recovery after a channel.",
       "modules": [
-        "Dao.Analysis.Probability.Divergences"
+        "Dao.Analysis.Probability.Divergences",
+        "Dao.Analysis.Probability.Recovery"
       ],
       "lean_anchors": [
         "Dao.Analysis.Probability.Divergences.tvDist",
         "Dao.Analysis.Probability.Divergences.tvDistDpi",
         "Dao.Analysis.Probability.Divergences.tvDistPushKernelDobrushin",
         "Dao.Analysis.Probability.Divergences.tvDistIterKernelBound",
-        "Dao.Analysis.Probability.Divergences.tvDistEqSimplexBaseDist"
+        "Dao.Analysis.Probability.Divergences.tvDistEqSimplexBaseDist",
+        "Dao.Analysis.Probability.Recovery.pinsker",
+        "Dao.Analysis.Probability.Recovery.tvRecoveryLeSqrt",
+        "Dao.Analysis.Probability.Recovery.tvLossLeSqrtSum"
       ],
       "pillar": "P1",
       "wall": "none",
@@ -3257,17 +3351,28 @@
       "id": "D-ANAL-024",
       "rank": "Analysis",
       "family": "05_quant_learning_dynamics",
-      "title": "KL散度与Donsker–Varadhan",
-      "summary": "Relative entropy (KL divergence), DPI, Donsker–Varadhan variational identity/attainment, and risk-sensitive value.",
+      "title": "KL 散度、恢复与变分原理",
+      "summary": "Relative entropy (KL divergence), DPI, Donsker–Varadhan variational identity/attainment, and risk-sensitive value. KL loss and common recovery, the excess cost of a reference law, and variational free energy for count data.",
       "modules": [
-        "Dao.Analysis.Probability.Divergences"
+        "Dao.Analysis.Probability.CountEvidence",
+        "Dao.Analysis.Probability.Divergences",
+        "Dao.Analysis.Probability.RateDistortion",
+        "Dao.Analysis.Probability.Recovery"
       ],
       "lean_anchors": [
         "Dao.Analysis.Probability.Divergences.klDiv",
         "Dao.Analysis.Probability.Divergences.klDivDpi",
         "Dao.Analysis.Probability.Divergences.donskerVaradhanBound",
         "Dao.Analysis.Probability.Divergences.donskerVaradhanAttained",
-        "Dao.Analysis.Probability.Divergences.riskSensitiveValue"
+        "Dao.Analysis.Probability.Divergences.riskSensitiveValue",
+        "Dao.Analysis.Probability.Recovery.klLossEqPosterior",
+        "Dao.Analysis.Probability.Recovery.klLossZeroIffCommonRecovery",
+        "Dao.Analysis.Probability.RateDistortion.rateSplit",
+        "Dao.Analysis.Probability.RateDistortion.gibbsGap",
+        "Dao.Analysis.Probability.RateDistortion.distortionFloor",
+        "Dao.Analysis.Probability.CountEvidence.freeEnergyGapEqKl",
+        "Dao.Analysis.Probability.CountEvidence.countBound",
+        "Dao.Analysis.Probability.CountEvidence.gapCountsGivenRecord"
       ],
       "pillar": "P1",
       "wall": "none",

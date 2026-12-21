@@ -2,10 +2,10 @@
 
 ## Summary
 
-- Leaf Lean modules covered: **151/151**
+- Leaf Lean modules covered: **174/174**
 - Import-only modules outside the leaf count: `Dao.Core.Kernel`, `Dao.Core.Spine`
 - Dynamics catalog entries: **214** (mapped: **209**, `unmapped_yet`: **5**)
-- Lean anchors verified: **1354/1354**
+- Lean anchors verified: **1412/1412**
 - Glyphs: **514** | Senses: **2110** | Compounds: **165** | Specimens: **20**
 - L3 Laws: **36** (`law_formula` 31, `wall_law` 2, `instance_binding` 3) | L4 Lowering Contracts: **6** (`L4_machine_refinement` 5, `L4_meta_index` 1)
 - Edges: intra **2154**, inter **1095**, sense→dynamic **1055**, dynamic_relations **349** (isolated dynamics: **0**)
@@ -81,6 +81,7 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 | `Dao.Alignment.Runtime.WasmCodec` | Alignment | `zero` | `D-ALN-029`, `D-ALN-030` | 0 |
 | `Dao.Alignment.Runtime.WasmSemantics` | Alignment | `zero` | `D-ALN-030` | 0 |
 | `Dao.Alignment.Theory.BrakeReview` | Alignment | `zero` | `D-ALN-015` | 4 |
+| `Dao.Alignment.Theory.ChangingEnds` | Alignment | `zero` | `D-ALN-013` | 4 |
 | `Dao.Alignment.Theory.CoAlignment` | Alignment | `zero` | `D-ALN-013`, `D-ALN-014`, `D-ALN-043`, `D-ALN-044`, `D-ALN-045`, `D-XMOD-009`, `D-XMOD-010` | 44 |
 | `Dao.Alignment.Theory.CompatBoundary` | Alignment | `zero` | `D-ALN-011`, `D-ALN-012` | 5 |
 | `Dao.Alignment.Theory.CompatCore` | Alignment | `zero` | `D-ALN-007`, `D-ALN-008`, `D-ALN-050`, `D-ALN-051` | 13 |
@@ -97,31 +98,53 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 | `Dao.Alignment.Theory.MultiAgentCoSelection` | Alignment | `zero` | `D-ALN-020` | 2 |
 | `Dao.Alignment.Theory.MultiSeasonRegen` | Alignment | `zero` | `D-ALN-006` | 12 |
 | `Dao.Alignment.Theory.OnlineHandoff` | Alignment | `zero` | `D-ALN-018` | 5 |
+| `Dao.Alignment.Theory.OpenDuties` | Alignment | `zero` | `D-ALN-007` | 3 |
+| `Dao.Alignment.Theory.Retry` | Alignment | `zero` | `D-ALN-007` | 3 |
 | `Dao.Alignment.Theory.ReviewDepth` | Alignment | `zero` | `D-ALN-007` | 3 |
 | `Dao.Alignment.Theory.Revision` | Alignment | `zero` | `D-ALN-007` | 3 |
+| `Dao.Alignment.Theory.ScopeOfService` | Alignment | `zero` | `D-ALN-011` | 3 |
 | `Dao.Alignment.Theory.SignalResponse` | Alignment | `zero` | `D-ALN-053` | 5 |
+| `Dao.Alignment.Theory.SilentAudit` | Alignment | `zero` | `D-ALN-001` | 4 |
 | `Dao.Alignment.Theory.StockUnitBridge` | Alignment | `zero` | `D-ALN-054`, `D-XMOD-011` | 29 |
 | `Dao.Alignment.Theory.TimelyObservation` | Alignment | `zero` | `D-ALN-001` | 4 |
+| `Dao.Alignment.Theory.TrayLearning` | Alignment | `zero` | `D-ALN-002` | 3 |
+| `Dao.Alignment.Theory.UnaskedResponse` | Alignment | `zero` | `D-ALN-002` | 3 |
 | `Dao.Alignment.Theory.UnitFormation` | Alignment | `zero` | `D-ALN-054`, `D-XMOD-011` | 29 |
 | `Dao.Alignment.Theory.VortexAndRepair` | Alignment | `zero` | `D-ALN-009`, `D-ALN-010`, `D-ALN-052`, `D-ALN-053` | 13 |
 | `Dao.Analysis.Decision.ActionValue` | Analysis | `mathlib` | `D-ANAL-010` | 2 |
 | `Dao.Analysis.Decision.BeliefSynthesis` | Analysis | `mathlib` | `D-ANAL-018`, `D-ANAL-030`, `D-XMOD-003` | 10 |
 | `Dao.Analysis.Decision.Blackwell` | Analysis | `mathlib` | `D-ANAL-009` | 2 |
+| `Dao.Analysis.Decision.FutureEvidence` | Analysis | `mathlib` | `D-ANAL-010` | 2 |
 | `Dao.Analysis.Decision.GameEquilibrium` | Analysis | `mathlib` | `D-ANAL-018`, `D-ANAL-029` | 7 |
+| `Dao.Analysis.Decision.InformationGap` | Analysis | `mathlib` | `D-ANAL-009` | 2 |
 | `Dao.Analysis.Decision.ProbeControl` | Analysis | `mathlib` | `D-ANAL-011` | 3 |
 | `Dao.Analysis.Decision.ReadBudget` | Analysis | `mathlib` | `D-ANAL-012` | 4 |
 | `Dao.Analysis.Decision.SequentialDetection` | Analysis | `mathlib` | `D-ANAL-018`, `D-ANAL-027`, `D-ANAL-028`, `D-ANAL-029`, `D-ANAL-030`, `D-XMOD-003`, `D-XMOD-007` | 24 |
 | `Dao.Analysis.Dynamics.ContractionAndTracking` | Analysis | `mathlib` | `D-ANAL-033`, `D-ANAL-034`, `D-XMOD-004` | 12 |
 | `Dao.Analysis.Dynamics.DescentAndInvariance` | Analysis | `mathlib` | `D-ANAL-003`, `D-ANAL-017`, `D-ANAL-033`, `D-ANAL-034`, `D-XMOD-004` | 23 |
+| `Dao.Analysis.Dynamics.EntropyBalance` | Analysis | `mathlib` | `D-ANAL-017` | 5 |
 | `Dao.Analysis.Dynamics.Envelopes` | Analysis | `mathlib` | `D-ANAL-001`, `D-ANAL-002`, `D-XMOD-004` | 10 |
+| `Dao.Analysis.Dynamics.FeedbackWeight` | Analysis | `mathlib` | `D-ANAL-017` | 5 |
+| `Dao.Analysis.Dynamics.FourierReadout` | Analysis | `mathlib` | `D-ANAL-011` | 3 |
+| `Dao.Analysis.Dynamics.FreeEnergyRecovery` | Analysis | `mathlib` | `D-ANAL-016` | 3 |
 | `Dao.Analysis.Dynamics.MetastabilityAndFlux` | Analysis | `mathlib` | `D-ANAL-017`, `D-ANAL-033`, `D-ANAL-034` | 13 |
+| `Dao.Analysis.Dynamics.PhaseResponse` | Analysis | `mathlib` | `D-ANAL-011` | 3 |
+| `Dao.Analysis.Dynamics.WalkFeedback` | Analysis | `mathlib` | `D-ANAL-017` | 5 |
 | `Dao.Analysis.Geometry.BaseNorm` | Analysis | `mathlib` | `D-ANAL-015`, `D-ANAL-016`, `D-ANAL-031`, `D-ANAL-032`, `D-XMOD-005` | 16 |
+| `Dao.Analysis.Geometry.ContactEcho` | Analysis | `mathlib` | `D-ANAL-022` | 3 |
 | `Dao.Analysis.Geometry.EuclideanProjection` | Analysis | `mathlib` | `D-ANAL-031` | 3 |
+| `Dao.Analysis.Geometry.QuantumEntropyBalance` | Analysis | `mathlib` | `D-ANAL-022` | 3 |
 | `Dao.Analysis.Geometry.QuantumExactSlice` | Analysis | `mathlib` | `D-ANAL-013`, `D-ANAL-022` | 5 |
+| `Dao.Analysis.Geometry.QuantumRelativeEntropy` | Analysis | `mathlib` | `D-ANAL-022` | 3 |
+| `Dao.Analysis.Geometry.SignalDimension` | Analysis | `mathlib` | `D-ANAL-011` | 3 |
 | `Dao.Analysis.Geometry.WillemsDissipative` | Analysis | `mathlib` | `D-ANAL-016`, `D-ANAL-032` | 8 |
+| `Dao.Analysis.Probability.Coding` | Analysis | `mathlib` | `D-ANAL-008` | 4 |
+| `Dao.Analysis.Probability.CountEvidence` | Analysis | `mathlib` | `D-ANAL-024` | 5 |
 | `Dao.Analysis.Probability.Divergences` | Analysis | `mathlib` | `D-ANAL-008`, `D-ANAL-023`, `D-ANAL-024`, `D-ANAL-025`, `D-ANAL-026`, `D-XMOD-005`, `D-XMOD-007` | 27 |
+| `Dao.Analysis.Probability.RateDistortion` | Analysis | `mathlib` | `D-ANAL-024` | 5 |
 | `Dao.Analysis.Probability.RationalInterval` | Analysis | `mathlib` | `D-ANAL-020` | 2 |
 | `Dao.Analysis.Probability.RationalStochastic` | Analysis | `mathlib` | `D-ANAL-021` | 2 |
+| `Dao.Analysis.Probability.Recovery` | Analysis | `mathlib` | `D-ANAL-023`, `D-ANAL-024` | 7 |
 | `Dao.Analysis.Quotients.AdaptiveQuotientRollout` | Analysis | `mathlib` | `D-ANAL-007` | 2 |
 | `Dao.Analysis.Quotients.DeterministicQuotientBridge` | Analysis | `mathlib` | `D-ANAL-005`, `D-ANAL-006` | 5 |
 | `Dao.Analysis.Quotients.ProbAdaptiveSync` | Analysis | `mathlib` | `D-ANAL-019` | 2 |
