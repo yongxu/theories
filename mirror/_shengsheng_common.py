@@ -19,6 +19,11 @@ from .receipt_adapters import (
     load_receipts_from_bundle,
     optional_binding as _normalize_optional_binding_str,
 )
+from .second_checker import (
+    PROOF_OBJECT_DUAL_KERNEL_VERIFIED,
+    STATEMENT_FIDELITY_REVIEWED_MATCH,
+    is_independent_lean_checker,
+)
 
 DEFAULT_REPO_ROOT = Path(__file__).resolve().parent.parent
 
@@ -873,9 +878,6 @@ def _evaluate_evidence_bundle(
             mismatched_ids.append(rec.receipt_id)
         if not is_verified:
             unverified_ids.append(rec.receipt_id)
-        if blocks_irrev:
-            blocked_ids.append(rec.receipt_id)
-
         item_bound = True
         item_binding_errors: list[str] = []
         if isinstance(raw_item, dict):
@@ -915,6 +917,31 @@ def _evaluate_evidence_bundle(
                 expected_claim_id=spec_claim_id,
             )
 
+        # A digest of a checked proof, a sentence review, or a proposal on its
+        # own cannot warrant a different sentence about a named declaration.
+        subject_mismatch = False
+        if rec.standing == "LI" and not blocks_irrev:
+            if (
+                is_independent_lean_checker(rec.checker)
+                or "statement_fidelity_status" in rec.details
+            ):
+                subject_mismatch = not (
+                    rec.trust_level == "INDEPENDENT_DUAL_KERNEL"
+                    and rec.details.get("proof_object_status") == PROOF_OBJECT_DUAL_KERNEL_VERIFIED
+                    and rec.details.get("statement_fidelity_status")
+                    == STATEMENT_FIDELITY_REVIEWED_MATCH
+                    and rec.matches_reviewed_sentence(spec_target, spec.get("claim"))
+                )
+            elif "dual_lock_consensus" in rec.details:
+                # WASM checks the proposed action or draft. The outer target and
+                # assertion are caller labels, even when the claim ID agrees.
+                subject_mismatch = spec_target is not None or bool(spec.get("claim"))
+        if subject_mismatch:
+            spec_bound = False
+            blocks_irrev = True
+        if blocks_irrev:
+            blocked_ids.append(rec.receipt_id)
+
         is_bound = item_bound and spec_bound
         (bound_ids if is_bound else unbound_ids).append(rec.receipt_id)
 
@@ -930,6 +957,9 @@ def _evaluate_evidence_bundle(
             if not is_verified:
                 reasons.append("NOT_VERIFIED")
             reason = "+".join(reasons)
+        elif subject_mismatch:
+            eff_standing = "WEI"
+            reason = "RECEIPT_DOES_NOT_COVER_DECLARED_CLAIM"
         elif not item_bound:
             eff_standing = "WEI"
             reason = "ITEM_BINDING_MISMATCH"

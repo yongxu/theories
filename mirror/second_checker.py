@@ -2083,7 +2083,9 @@ def audit_claim_with_typed_receipt(
         )
         if sc_ver is not None and sc_ver.valid:
             proof_status = PROOF_OBJECT_DUAL_KERNEL_VERIFIED
-            if review_valid and review_norm and receipt_obj and "current_tree_inputs" in receipt_obj:
+            # Optional import-closure metadata does not change which declaration
+            # and sentence the review must cover. Legacy proofs need this check too.
+            if review_valid and review_norm:
                 issue = current_review_issue(
                     repo_root, sc_ver.source_path, sc_ver.declarations,
                     review_norm.target_declaration, review_norm.formal_statement_sha256,

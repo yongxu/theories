@@ -199,7 +199,8 @@ class CurrentTreeTests(unittest.TestCase):
                 checked = thermometer.evaluate_thermometer_spec(example, repo_root=self.root)
                 valid = target == "Dao.Head.ok"
                 self.assertEqual(checked["fidelity_probe"]["dual_independent_verified"], valid)
-                self.assertEqual(checked["split_probe"]["standing"] == "LI", valid)
+                self.assertEqual(checked["fidelity_probe"]["standing"], "WEI")
+                self.assertEqual(checked["split_probe"]["standing"], "WEI")
                 boundary = shengsheng_thermometer.evaluate_shengsheng_boundary(example, repo_root=self.root)
                 self.assertEqual(boundary["evidence_diagnostics"]["missing_bound_evidence"], not valid)
         with self.assertRaisesRegex(ValueError, "conflicting"):
@@ -220,6 +221,7 @@ class CurrentTreeTests(unittest.TestCase):
             review = sc.StatementReviewReceipt(
                 formal_statement_sha256=statement, medium="independent review",
                 reviewer="test reader", verdict="MATCH", target_declaration=target,
+                claim_sha256=hashlib.sha256(b"Scoped claim").hexdigest(),
             )
             return adapt_typed_second_checker_receipt(
                 receipt, repo_root=self.root, require_current_tree=True, statement_review_receipt=review,
@@ -237,6 +239,88 @@ class CurrentTreeTests(unittest.TestCase):
             self.assertFalse(outside.verified)
             self.assertTrue(outside.details["blocks_irreversible_action"])
             self.assertEqual(outside.details["statement_review_error_code"], "REVIEW_TARGET_MISMATCH")
+
+    def test_thermometer_requires_an_uncontested_review_of_this_sentence_and_header(self):
+        current = self.run_check()
+        legacy = current.copy()
+        del legacy["current_tree_inputs"]
+        legacy["receipt_digest_sha256"] = sc.compute_receipt_digest(legacy)
+        claim = "The answer in the fixture equals one."
+        target = "Dao.Head.ok"
+        header = sc.extract_lean_declaration_statement_sha256(
+            self.formal / "Dao/Head.lean", target,
+        )["formal_statement_sha256"]
+        spec = {
+            "claim": claim, "formal_hypotheses": ["answer = base"],
+            "theorem_target": target, "independent_checker": "nanoda_bin",
+            "exhaustive": True, "observation": ["x"], "rows": [{"x": 0, "outcome": True}],
+        }
+
+        def review(verdict="MATCH", text=claim, name=target, statement=header):
+            return sc.StatementReviewReceipt(
+                formal_statement_sha256=statement, medium="synthetic fixture", reviewer="test reader",
+                verdict=verdict, target_declaration=name,
+                claim_sha256=hashlib.sha256(text.encode()).hexdigest() if text else "",
+            ).to_dict()
+
+        for proof in (legacy, current):
+            def probe(*reviews):
+                evidence = [{"receipt": proof, "statement_review_receipt": r} for r in reviews]
+                result = thermometer.evaluate_thermometer_spec(dict(spec, evidence=evidence), repo_root=self.root)
+                self.assertEqual(result["split_probe"]["standing"], "WEI")
+                fidelity = result["fidelity_probe"]
+                self.assertTrue(fidelity["dual_independent_verified"])
+                return fidelity["standing"]
+
+            with self.subTest(current=proof is current):
+                match = review()
+                self.assertEqual(probe(match), "LI")
+                for bad, code in ((review(text=""), "MISSING_CLAIM_SHA256"),
+                                  (review(statement="0" * 64), "STATEMENT_SHA256_MISMATCH")):
+                    audit = sc.audit_claim_with_typed_receipt(
+                        claim, repo_root=self.root, expected_target=target,
+                        second_checker_receipt=proof, statement_review_receipt=bad,
+                    )
+                    self.assertEqual(audit.proof_object_status, sc.PROOF_OBJECT_DUAL_KERNEL_VERIFIED)
+                    self.assertFalse(audit.statement_fidelity_checked)
+                    self.assertEqual(audit.statement_review_error_code, code)
+                    self.assertEqual(audit.overall_status, "OBSTRUCTED")
+                for wrong in (None, review(text=""), review(text="Other claim."),
+                              review(name="Dao.Head.answer"), review(statement="0" * 64),
+                              dict(match, review_digest_sha256="f" * 64)):
+                    self.assertEqual(probe(wrong), "WEI")
+                for other, result in ((review("OVERCLAIM"), "FEILI"),
+                                      (review("AMBIGUOUS"), "WEI"),
+                                      (review("OVERCLAIM", text="Other claim."), "LI")):
+                    self.assertEqual(probe(other, match), result)
+                    self.assertEqual(probe(match, other), result)
+                # A receipt already bound by the adapter cannot be reused for a paraphrase.
+                rec = adapt_typed_second_checker_receipt(
+                    proof, repo_root=self.root, claim_text=claim, statement_review_receipt=match,
+                )
+                self.assertEqual(rec.target, target)
+                self.assertFalse(rec.matches_target(target + ".child"))
+                other = thermometer.probe_statement_fidelity(
+                    "Other claim.", ["answer = base"], target, "nanoda_bin", receipts=[rec],
+                )
+                self.assertTrue(other["dual_independent_verified"])
+                self.assertEqual(other["standing"], "WEI")
+
+                # The same restriction must survive both ways into the Shengsheng boundary.
+                wrapped = {"receipt": proof, "statement_review_receipt": match}
+                for evidence in ([rec], [wrapped]):
+                    for sentence in (claim, "Other claim.", ""):
+                        result = shengsheng_thermometer.evaluate_shengsheng_boundary(
+                            dict(spec, evidence=evidence, claim=sentence), repo_root=self.root,
+                        )
+                        self.assertEqual(result["standing"], "LI" if sentence == claim else "WEI")
+                        self.assertEqual(result["irreversible_action_blocked"], sentence != claim)
+                direct = adapt_second_checker_receipt(proof, repo_root=self.root, expected_target=target)
+                only_proof = shengsheng_thermometer.evaluate_shengsheng_boundary(
+                    dict(spec, evidence=[direct]), repo_root=self.root,
+                )
+                self.assertEqual(only_proof["standing"], "WEI")
+                self.assertTrue(only_proof["irreversible_action_blocked"])
 
     def test_review_requires_both_the_checked_header_and_the_exact_claim(self):
         receipt = self.run_check()

@@ -48,7 +48,6 @@ from mirror.second_checker import (  # noqa: E402
     STATEMENT_FIDELITY_UNREVIEWED,
     StatementReviewReceipt,
     audit_claim_with_typed_receipt,
-    current_review_issue,
     is_non_independent_checker,
     verify_second_checker_receipt,
 )
@@ -862,15 +861,6 @@ def evaluate_arm4_nanoda_second_checker(
             binding_error = "CONFLICTING_STATEMENT_REVIEWS"
         elif checked and not expected_target:
             binding_error = "REVIEW_TARGET_MISMATCH"
-        elif checked and "current_tree_inputs" not in receipt_obj:
-            # The typed API already checks these bindings for current-tree receipts.
-            issue = current_review_issue(
-                repo_root, ver.source_path, ver.declarations,
-                expected_target or "", audit.formal_statement_sha256 or "",
-                claim_text=claim_text, claim_sha=(review.get("claim_sha256") or "").strip(),
-            )
-            if issue:
-                binding_error = issue[0]
         if binding_error:
             status = "OBSTRUCTED"
             fidelity = STATEMENT_FIDELITY_UNREVIEWED

@@ -856,8 +856,8 @@ class TestOperationalThermometer(unittest.TestCase):
         self.assertEqual(open_live.details["derived_status"], "OPEN_LOCUS")
         self.assertTrue(open_live.details["blocks_irreversible_action"])
 
-        # 5. Live Dual-WASM GROUNDED proposal -> verified=True, standing="LI", blocks=False;
-        # bound to exact theorem_target -> PREMISE_SCOPED / LI, while wrong target -> WEI!
+        # 5. The proposal is grounded. Caller-supplied labels cannot turn it into
+        # an independent proof of a Lean theorem or a review of its statement.
         grounded_live = receipt_adapters.adapt_dual_wasm_result(
             {
                 "adapter": "dual_wasm_live",
@@ -874,16 +874,17 @@ class TestOperationalThermometer(unittest.TestCase):
         self.assertEqual(grounded_live.details["derived_status"], "GROUNDED")
         self.assertFalse(grounded_live.details["blocks_irreversible_action"])
 
-        fid_matched = thermometer.probe_statement_fidelity(
-            "Scoped unit property",
-            ["h1"],
-            "Dao.Core.Kernel.Unit.bodyLargest",
-            independent_checker="dual_wasm",
-            receipts=[grounded_live],
-        )
-        self.assertTrue(fid_matched["dual_independent_verified"])
-        self.assertEqual(fid_matched["status"], "PREMISE_SCOPED")
-        self.assertEqual(fid_matched["standing"], "LI")
+        for checker in ("dual_wasm", "nanoda_bin"):
+            fid_matched = thermometer.probe_statement_fidelity(
+                "Scoped unit property",
+                ["h1"],
+                "Dao.Core.Kernel.Unit.bodyLargest",
+                independent_checker=checker,
+                receipts=[grounded_live],
+            )
+            self.assertFalse(fid_matched["dual_independent_verified"])
+            self.assertEqual(fid_matched["status"], "SINGLE_KERNEL_SCOPE_OPEN")
+            self.assertEqual(fid_matched["standing"], "WEI")
 
         fid_mismatched = thermometer.probe_statement_fidelity(
             "Scoped unit property",
@@ -908,7 +909,8 @@ class TestOperationalThermometer(unittest.TestCase):
         self.assertEqual(tampered_res.standing, "FEILI")
         self.assertTrue(tampered_res.details["blocks_irreversible_action"])
 
-        # 7. End-to-end evaluate_thermometer_spec binding: wrong theorem_target blocks LI!
+        # 7. Changing the outer theorem target changes neither what the WASM
+        # receipt verified nor the evidence for the observation rows.
         spec_wrong_target = {
             "claim": "Scoped unit property",
             "formal_hypotheses": ["h1"],
@@ -938,11 +940,12 @@ class TestOperationalThermometer(unittest.TestCase):
         spec_matched = copy.deepcopy(spec_wrong_target)
         spec_matched["theorem_target"] = "Dao.Core.Kernel.Unit.bodyLargest"
         eval_ok = thermometer.evaluate_thermometer_spec(spec_matched, repo_root=REPO_ROOT)
-        self.assertEqual(eval_ok["split_probe"]["verdict"], "EXACT_ON_DECLARED_CLASS")
-        self.assertEqual(eval_ok["split_probe"]["standing"], "LI")
-        self.assertTrue(eval_ok["fidelity_probe"]["dual_independent_verified"])
-        self.assertEqual(eval_ok["fidelity_probe"]["status"], "PREMISE_SCOPED")
-        self.assertEqual(eval_ok["fidelity_probe"]["standing"], "LI")
+        self.assertEqual(eval_ok["replay"]["receipts"][0]["standing"], "LI")
+        self.assertEqual(eval_ok["split_probe"]["verdict"], "UNMAPPED_YET")
+        self.assertEqual(eval_ok["split_probe"]["standing"], "WEI")
+        self.assertFalse(eval_ok["fidelity_probe"]["dual_independent_verified"])
+        self.assertEqual(eval_ok["fidelity_probe"]["status"], "SINGLE_KERNEL_SCOPE_OPEN")
+        self.assertEqual(eval_ok["fidelity_probe"]["standing"], "WEI")
 
     def test_v01b_handoff_after_post_probe_transitions_and_inconsistent(self) -> None:
         # 1a. Stock 5 -> 4 depletion (post-state has no admissible action) MUST fail pre-probe

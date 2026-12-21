@@ -2906,24 +2906,23 @@ class TestShengshengThermometer(unittest.TestCase):
         self.assertEqual(live_obstructed["standing"], "FEILI")
         self.assertTrue(live_obstructed["irreversible_action_blocked"])
 
-        # Live dual_wasm_live GROUNDED proposal -> blocks_irreversible_action=False -> LI
-        live_grounded = sst.evaluate_shengsheng_boundary(
-            {
-                "claim": "live grounded proposal",
-                "expected_target": "Dao.Core.Kernel.Unit.bodyLargest",
-                "claim_id": "L4-Dual-WASM",
-                "evidence": [
-                    {
-                        "adapter": "dual_wasm_live",
-                        "target": "Dao.Core.Kernel.Unit.bodyLargest",
-                        "draft_response": "Keep clean provenance records.",
-                    }
-                ],
-            },
-            repo_root=REPO_ROOT,
+        # The proposal is verified, but its outer label cannot certify a Lean declaration.
+        proposal = receipt_adapters.adapt_dual_wasm_result(
+            {"target": "Dao.Core.Kernel.Unit.bodyLargest",
+             "draft_response": "Keep clean provenance records."},
+            execute_live=True,
         )
-        self.assertEqual(live_grounded["standing"], "LI")
-        self.assertFalse(live_grounded["irreversible_action_blocked"])
+        evidence = {"claim_id": "L4-Dual-WASM", "evidence": [proposal]}
+        replay = sst.evaluate_shengsheng_boundary(evidence, repo_root=REPO_ROOT)
+        self.assertEqual(replay["standing"], "LI")
+        self.assertFalse(replay["irreversible_action_blocked"])
+        for label in ({"expected_target": proposal.target}, {"claim": "A different claim"}):
+            live_grounded = sst.evaluate_shengsheng_boundary(
+                {**evidence, **label}, repo_root=REPO_ROOT,
+            )
+            self.assertEqual(live_grounded["receipts"][0]["standing"], "LI")
+            self.assertEqual(live_grounded["standing"], "WEI")
+            self.assertTrue(live_grounded["irreversible_action_blocked"])
 
         # 3. Gap (3): optional expected_target / claim_id binding on spec & evidence items
         wrong_spec_target = sst.evaluate_shengsheng_boundary(

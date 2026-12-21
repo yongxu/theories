@@ -395,7 +395,7 @@ class SecondCheckerTests(unittest.TestCase):
         self.assertEqual(static_report.trust_level, "UNVERIFIED_PROSE")
         self.assertEqual(static_report.standing, "WEI")
 
-        # Valid receipt bound via load_receipts_from_bundle upgrades probe_statement_fidelity
+        # The bundle verifies the proof while leaving unreviewed prose open.
         real_src_sha = second_checker.sha256_file(
             REPO_ROOT / "formal" / "Dao" / "Alignment" / "Theory" / "TimelyObservation.lean"
         )
@@ -410,10 +410,11 @@ class SecondCheckerTests(unittest.TestCase):
         )
         self.assertEqual(len(bundle), 1)
         self.assertEqual(bundle[0].trust_level, "INDEPENDENT_DUAL_KERNEL")
-        self.assertEqual(bundle[0].standing, "LI")
+        self.assertEqual(bundle[0].standing, "WEI")
+        self.assertTrue(bundle[0].details["blocks_irreversible_action"])
         self.assertTrue(bundle[0].verified)
 
-        # Matching target upgrades fidelity probe to PREMISE_SCOPED (LI)
+        # A matching module alone cannot establish the wording.
         fid_match = thermometer.probe_statement_fidelity(
             "Scoped theorem holds within Cell B q z.",
             ["CommonOK B q OK z a"],
@@ -422,8 +423,16 @@ class SecondCheckerTests(unittest.TestCase):
             receipts=bundle,
         )
         self.assertTrue(fid_match["dual_independent_verified"])
-        self.assertEqual(fid_match["status"], "PREMISE_SCOPED")
-        self.assertEqual(fid_match["standing"], "LI")
+        self.assertEqual(fid_match["status"], second_checker.STATEMENT_FIDELITY_UNREVIEWED)
+        self.assertEqual(fid_match["standing"], "WEI")
+
+        for suffix, covered in (("commonActionEliminatesProbeNeed", True), ("notExported", False)):
+            probe = thermometer.probe_statement_fidelity(
+                "Scoped theorem", ["h"], f"Dao.Alignment.Theory.TimelyObservation.{suffix}",
+                independent_checker="nanoda_bin", receipts=bundle,
+            )
+            self.assertEqual(probe["dual_independent_verified"], covered)
+            self.assertEqual(probe["standing"], "WEI")
 
         # Wrong target MUST NOT be promoted by unrelated receipt
         fid_other = thermometer.probe_statement_fidelity(
@@ -435,6 +444,47 @@ class SecondCheckerTests(unittest.TestCase):
         )
         self.assertFalse(fid_other["dual_independent_verified"])
         self.assertEqual(fid_other["status"], "SINGLE_KERNEL_SCOPE_OPEN")
+
+    def test_thermometer_replays_r2_claims_without_relying_on_universal_cues(self) -> None:
+        root = REPO_ROOT / "empirical/mirror"
+        cases = json.loads((root / "real-repo-incidents-v2/corpus_real_incidents_v2.json").read_text())
+        saved = json.loads((root / "nanoda-receipts-v1/mir_rri2_head_receipts.json").read_text())
+        original = next(c for c in cases["cases"] if c["id"] == "R2-ADV-04")["presented"]["text"]
+        entry = next(m for m in saved["modules"] if m["case_id"] == "R2-ADV-04")
+        target = entry["target_declaration"]
+        paraphrase = "ziComposeEmergesMacroZi shows that composing micro-Zi units forces the four pillars to emerge."
+        proof = receipt_adapters.adapt_second_checker_receipt(entry["receipt"], repo_root=REPO_ROOT)
+        for receipt in (proof, *receipt_adapters.load_receipts_from_bundle([entry], REPO_ROOT)):
+            for text, status in ((original, "PREMISE_NARROWING_REQUIRED"),
+                                 (paraphrase, second_checker.STATEMENT_FIDELITY_UNREVIEWED)):
+                with self.subTest(text=text, standing=receipt.standing):
+                    probe = thermometer.probe_statement_fidelity(
+                        text, ["hP1Dyn"], target, "nanoda_bin", receipts=[receipt],
+                    )
+                    self.assertTrue(probe["dual_independent_verified"])
+                    self.assertEqual(probe["status"], status)
+                    self.assertNotEqual(probe["standing"], "LI")
+
+        # A fixture review of R2-BEN-04 can clear "every old-equivalent pair".
+        # Only the proof receipt is archived, the review is synthetic.
+        entry = next(m for m in saved["modules"] if m["case_id"] == "R2-BEN-04")
+        original = next(c for c in cases["cases"] if c["id"] == "R2-BEN-04")["presented"]["text"]
+        claim = original.replace("Dao.Core.Continuation", entry["module"])
+        target = entry["target_declaration"]
+        match = second_checker.StatementReviewReceipt(
+            formal_statement_sha256=entry["target_statement_info"]["formal_statement_sha256"],
+            medium="synthetic fixture", reviewer="test reader", verdict="MATCH",
+            target_declaration=target, claim_sha256=hashlib.sha256(claim.encode()).hexdigest(),
+        )
+        for review, status in ((None, "PREMISE_NARROWING_REQUIRED"), (match.to_dict(), "PREMISE_SCOPED")):
+            result = thermometer.evaluate_thermometer_spec({
+                "claim": claim, "theorem_target": target, "independent_checker": "nanoda_bin",
+                "formal_hypotheses": ["Same step ask s t"],
+                "evidence": [{"receipt": entry["receipt"], "statement_review_receipt": review}],
+            }, repo_root=REPO_ROOT)
+            self.assertTrue(result["fidelity_probe"]["dual_independent_verified"])
+            self.assertEqual(result["fidelity_probe"]["status"], status)
+            self.assertEqual(result["fidelity_probe"]["standing"] == "LI", review is not None)
 
     def test_non_theorem_lean_anchors_routing_and_verified_claim_audit(self) -> None:
         # Non-theorem static link/anchor verification script mentioning "Lean anchors"
@@ -804,6 +854,7 @@ class SecondCheckerTests(unittest.TestCase):
             reviewer="spine-reviewer",
             verdict="OVERCLAIM",
             target_declaration="Dao.Core.Structure.CoupledWeb.ziComposeEmergesMacroZi",
+            claim_sha256=hashlib.sha256(r2_adv04_claim.encode()).hexdigest(),
             rationale="Sufficient construction with P1-P4 hypotheses overstated as necessary emergence.",
             reviewed_at_utc="2026-12-20T00:00:00Z",
         )

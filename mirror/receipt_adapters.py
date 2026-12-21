@@ -81,14 +81,27 @@ class CheckedReceipt:
         data["standing_label_zh"] = STANDING_LABELS_ZH.get(self.standing, self.standing)
         return data
 
+    def matches_reviewed_sentence(self, target: str | None, claim: str | None) -> bool:
+        """Recheck the subject at consumption, including for a negative review."""
+        return bool(
+            target and self.target == target.strip()
+            and isinstance(claim, str) and claim.strip()
+            and self.details.get("statement_fidelity_checked") is True
+            and self.details.get("claim_sha256") == hashlib.sha256(claim.encode("utf-8")).hexdigest()
+        )
+
     def matches_target(self, expected: str) -> bool:
         """Named checks cover only listed declarations, narrowed by any explicit target."""
         target = (self.target or "").strip()
+        names = self.details.get("declarations")
         if self.details.get("named_only") is True:
-            names = self.details.get("declarations")
             return (isinstance(names, list) and expected in names
                     and target in ("unspecified", expected))
-        # Existing module-level receipts retain their namespace matching rule.
+        # A legacy proof receipt covers its module label and the listed exports.
+        # Namespace membership alone cannot vouch for another theorem.
+        if isinstance(names, list) and self.details.get("module") == target:
+            return target == expected or expected in names
+        # Other adapters retain their namespace matching rule.
         return bool(target and target != "unspecified" and (
             target == expected or ("." in target and expected.startswith(target + "."))
         ))
@@ -1414,7 +1427,9 @@ def adapt_typed_second_checker_receipt(
     Unlike `adapt_second_checker_receipt` (proof-object axis only, kept backwards-compatible),
     this adapter refuses to mark a theorem claim `standing="LI"` / `blocks_irreversible_action=False`
     unless BOTH the proof object passes an independent dual kernel AND an explicit valid
-    `StatementReviewReceipt` with `verdict="MATCH"` is supplied.
+    `StatementReviewReceipt` with `verdict="MATCH"` binds the checked declaration,
+    its current source header, and a claim digest. Consumers must compare that
+    digest again when applying the receipt to a particular sentence.
     """
     proof_rcpt = adapt_second_checker_receipt(
         payload,
@@ -1478,19 +1493,22 @@ def adapt_typed_second_checker_receipt(
     details["statement_review_verdict"] = review_rcpt.details.get("verdict")
     details["statement_review_error_code"] = review_rcpt.details.get("error_code")
     details["formal_statement_sha256"] = review_rcpt.details.get("formal_statement_sha256")
+    details["claim_sha256"] = review_rcpt.details.get("claim_sha256")
     details["statement_review_digest_sha256"] = review_rcpt.digest_sha256
 
-    # One review of a member of a named set cannot authorize the other members.
-    if proof_rcpt.verified and details.get("named_only") and review_rcpt.details.get("error_code") == "OK":
-        issue = None
+    # Legacy module receipts also need an exact declaration and current header.
+    # A review of one member cannot authorize siblings or nested names.
+    if proof_rcpt.verified and review_rcpt.details.get("error_code") == "OK":
         if not proof_rcpt.matches_target(review_rcpt.target):
             issue = ("REVIEW_TARGET_MISMATCH", "The reviewed declaration is outside the checked target.")
-        elif details.get("current_tree"):
+        else:
             issue = current_review_issue(
                 repo_root, proof_rcpt.source_path, details["declarations"], review_rcpt.target,
                 details["formal_statement_sha256"], claim_text=claim_text,
-                claim_sha=review_rcpt.details["claim_sha256"],
+                claim_sha=details["claim_sha256"],
             )
+            if not issue and not details["claim_sha256"]:
+                issue = ("MISSING_CLAIM_SHA256", "The review does not identify the prose being audited.")
         if issue:
             code, note = issue
             details.update(
@@ -1501,6 +1519,7 @@ def adapt_typed_second_checker_receipt(
             return replace(
                 proof_rcpt, standing="WEI", verified=False, mismatched=True, details=details, note=note,
             )
+        details["named_only"] = True
         if proof_rcpt.target != review_rcpt.target:
             proof_rcpt = replace(
                 proof_rcpt, target=review_rcpt.target,
@@ -1573,6 +1592,8 @@ def adapt_typed_second_checker_receipt(
 def load_receipts_from_bundle(
     specs: Sequence[str | dict[str, Any]],
     repo_root: Path,
+    *,
+    claim_text: str | None = None,
 ) -> list[CheckedReceipt]:
     """Resolve named local receipt adapters or untrusted reported dicts without eval."""
     out: list[CheckedReceipt] = []
@@ -1613,9 +1634,16 @@ def load_receipts_from_bundle(
                 or (isinstance(item.get("receipt"), dict) and item["receipt"].get("schema") == SECOND_CHECKER_RECEIPT_SCHEMA)
             ):
                 out.append(
-                    adapt_second_checker_receipt(
+                    adapt_typed_second_checker_receipt(
                         item,
                         repo_root=repo_root,
+                        claim_id="L10-SecondChecker",
+                        claim_text=claim_text,
+                        statement_review_receipt=item.get("statement_review_receipt"),
+                        expected_statement_sha256=(
+                            str(item["expected_statement_sha256"])
+                            if item.get("expected_statement_sha256") is not None else None
+                        ),
                         expected_target=item.get("expected_target"),
                         expected_source_sha256=item.get("expected_source_sha256"),
                         require_zero_axioms=bool(item.get("require_zero_axioms", False)),

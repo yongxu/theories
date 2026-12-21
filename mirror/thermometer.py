@@ -25,9 +25,15 @@ from .receipt_adapters import (
     load_receipts_from_bundle,
     optional_binding,
 )
+from .second_checker import (
+    PROOF_OBJECT_DUAL_KERNEL_VERIFIED,
+    STATEMENT_FIDELITY_REVIEWED_MATCH,
+    STATEMENT_FIDELITY_REVIEWED_OVERCLAIM,
+    STATEMENT_FIDELITY_UNREVIEWED,
+    is_independent_lean_checker,
+)
 
 DEFAULT_REPO_ROOT = Path(__file__).resolve().parent.parent
-INDEPENDENT_CHECKER_ALLOWLIST = frozenset({"nanoda", "nanoda_bin", "comparator", "dual_wasm"})
 
 
 def _require_nonneg_int(val: Any, label: str) -> int:
@@ -215,6 +221,9 @@ def probe_observation_split(
         if r.verified
         and not r.stale
         and not r.mismatched
+        # Lean proofs, prose reviews and dual-WASM proposals do not verify these rows.
+        and r.trust_level != "INDEPENDENT_DUAL_KERNEL"
+        and "statement_fidelity_status" not in r.details
         and _receipt_matches_context(
             r,
             expected_target=expected_target,
@@ -239,11 +248,7 @@ def probe_observation_split(
 
     has_verified_receipt = any(
         r.standing == "LI"
-        and r.trust_level in ("INDEPENDENT_DUAL_KERNEL", "EMPIRICAL_EXTERNAL", "SINGLE_KERNEL_CHECKED")
-        and (
-            r.trust_level != "INDEPENDENT_DUAL_KERNEL"
-            or not bool(r.details.get("blocks_irreversible_action", False))
-        )
+        and r.trust_level in ("EMPIRICAL_EXTERNAL", "SINGLE_KERNEL_CHECKED")
         for r in matching_receipts
     )
 
@@ -287,63 +292,74 @@ def probe_statement_fidelity(
 
     Strictly follows `CHECKER-FEASIBILITY.md`: `leanchecker`, `lean`, `self`, unverified
     names, raw boolean flags without a bound `CheckedReceipt`, or receipts for other targets
-    never qualify as dual-independent verification.
+    never qualify as dual-independent verification. A Lean proof is reported
+    independently of any review of the sentence against the declaration header.
+    The review binds the entire header. The supplied hypothesis labels are
+    caller annotations, not a parsed or checked list of its premises.
     """
     _require_strict_bool(independent_receipt_verified, "independent_receipt_verified")
     universal_cues = ("all ", "every ", "universal", "always ", "necessarily", "一切", "必然", "所有")
     lowered = declared_claim.lower()
     claims_universal = any(cue in lowered or cue in declared_claim for cue in universal_cues)
     has_supplied_premises = len(formal_hypotheses) > 0
-    checker_norm = (independent_checker or "none").strip().lower()
-
-    matching_dual: list[CheckedReceipt] = []
+    lean_proof = False
+    reviews: set[str] = set()
     refuted_by_receipt = False
-    if receipts is not None:
-        for r in receipts:
-            if not (r.verified and not r.stale and not r.mismatched):
-                continue
-            if not _receipt_matches_context(
-                r,
-                expected_target=theorem_target,
-                expected_claim_id=expected_claim_id,
-                expected_scope=expected_scope,
-                expected_unit=expected_unit,
-                expected_window=expected_window,
-                expected_claim=declared_claim,
-                expected_hypotheses=formal_hypotheses,
-                expected_input_digest=expected_input_digest,
-            ):
-                continue
-            if r.standing == "FEILI":
+    for r in receipts or ():
+        if r.stale or not _receipt_matches_context(
+            r,
+            expected_target=theorem_target,
+            expected_claim_id=expected_claim_id,
+            expected_scope=expected_scope,
+            expected_unit=expected_unit,
+            expected_window=expected_window,
+            expected_claim=declared_claim,
+            expected_hypotheses=formal_hypotheses,
+            expected_input_digest=expected_input_digest,
+        ):
+            continue
+        if r.trust_level != "INDEPENDENT_DUAL_KERNEL":
+            if r.verified and not r.mismatched and r.standing == "FEILI":
                 refuted_by_receipt = True
-            if r.trust_level == "INDEPENDENT_DUAL_KERNEL" and bool(r.digest_sha256):
-                matching_dual.append(r)
+            continue
+        # A dual-WASM proposal receipt cannot stand in for a Lean proof.
+        if not is_independent_lean_checker(r.checker) or not r.digest_sha256:
+            continue
+        # A rejected review can mark the combined receipt mismatched while
+        # leaving its independently checked proof intact.
+        if r.details.get("proof_object_status") != PROOF_OBJECT_DUAL_KERNEL_VERIFIED:
+            if r.verified and not r.mismatched:  # proof-only legacy API
+                lean_proof = True
+            continue
+        lean_proof = True
+        if not r.matches_reviewed_sentence(theorem_target, declared_claim):
+            continue
+        fidelity = r.details.get("statement_fidelity_status")
+        if fidelity == STATEMENT_FIDELITY_REVIEWED_OVERCLAIM:
+            refuted_by_receipt = True
+        elif (r.verified and not r.mismatched and r.standing == "LI"
+              and r.details.get("blocks_irreversible_action") is False
+              and fidelity == STATEMENT_FIDELITY_REVIEWED_MATCH):
+            reviews.add(fidelity)
+        else:
+            reviews.add(STATEMENT_FIDELITY_UNREVIEWED)
 
-    dual_receipt_li = any(
-        r.standing == "LI" and not bool(r.details.get("blocks_irreversible_action", False))
-        for r in matching_dual
-    )
-    dual_receipt_blocked = any(
-        bool(r.details.get("blocks_irreversible_action", False))
-        for r in matching_dual
-    )
-    dual_independent = (checker_norm in INDEPENDENT_CHECKER_ALLOWLIST) and dual_receipt_li
-
-    if claims_universal and has_supplied_premises:
-        status = "PREMISE_NARROWING_REQUIRED"
-        standing = "FEILI"
-    elif refuted_by_receipt:
+    dual_independent = is_independent_lean_checker(independent_checker) and lean_proof
+    if refuted_by_receipt:
         status = "REFUTED_BY_RECEIPT"
         standing = "FEILI"
-    elif has_supplied_premises and dual_receipt_blocked and not dual_independent:
-        status = "IRREVERSIBLE_ACTION_BLOCKED"
-        standing = "QUE"
-    elif has_supplied_premises and not dual_independent:
-        status = "SINGLE_KERNEL_SCOPE_OPEN"
-        standing = "WEI"
-    elif has_supplied_premises:
+    elif has_supplied_premises and dual_independent and reviews == {STATEMENT_FIDELITY_REVIEWED_MATCH}:
         status = "PREMISE_SCOPED"
         standing = "LI"
+    elif claims_universal and has_supplied_premises and not reviews:
+        status = "PREMISE_NARROWING_REQUIRED"
+        standing = "FEILI"
+    elif has_supplied_premises and dual_independent:
+        status = STATEMENT_FIDELITY_UNREVIEWED
+        standing = "WEI"
+    elif has_supplied_premises:
+        status = "SINGLE_KERNEL_SCOPE_OPEN"
+        standing = "WEI"
     else:
         status = "UNMAPPED_YET"
         standing = "WEI"
@@ -1198,7 +1214,9 @@ def builtin_demo_spec() -> dict[str, Any]:
 def evaluate_thermometer_spec(spec: dict[str, Any], *, repo_root: Path | None = None) -> dict[str, Any]:
     """Run replay, observation-split probe, statement probe, control check, deadline, and K(z)."""
     root = (repo_root or DEFAULT_REPO_ROOT).resolve()
-    receipts = load_receipts_from_bundle(spec.get("evidence") or (), root)
+    receipts = load_receipts_from_bundle(
+        spec.get("evidence") or (), root, claim_text=str(spec.get("claim") or ""),
+    )
     replay = replay_receipts(receipts)
 
     rows = spec.get("rows") or ()
