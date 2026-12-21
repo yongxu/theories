@@ -10,6 +10,7 @@
 | 目录 / 文档 | 入口文档 | 职责与现役锚点 |
 | :--- | :--- | :--- |
 | **从独不推义再问一步** | [愿何以生，又何以自更？](CONCERN-AND-REVISION.zh.md) | 五个研究问题与[一张旧票](CONCERN-AND-REVISION.zh.md#ballot)。[动手撤回，重送旧票，再交给下一人](CONCERN-AND-REVISION.zh.md#review)。[使用前重查原件，找回历稿删去的反例](CONCERN-AND-REVISION.zh.md#at-use)。[Q10 勘误与 Q11 旧命题复算](CONCERN-AND-REVISION.zh.md#named-citations)。 |
+| **信息、系统与通信** | [消息没有透露答案，为什么能改变结局？](INFORMATION-AND-TIME.zh.md) | [逐拍等价与按时交付](INFORMATION-AND-TIME.zh.md#timing) · [三灯的方向与熵](INFORMATION-AND-TIME.zh.md#arrow) · [从早期草稿到现役证明](INFORMATION-AND-TIME.zh.md#history) · [回到交接](INFORMATION-AND-TIME.zh.md#next) |
 | **信号与理性** | [理性怎样在彼此之间生出来？](REASON-AND-SIGNALS.zh.md) | [Ren 的改判](REASON-AND-SIGNALS.zh.md#ren) · [相遇怎样留下再查的条件](REASON-AND-SIGNALS.zh.md#walk) · [顾客看不到的事由谁补](REASON-AND-SIGNALS.zh.md#receive) · [修好与失声](REASON-AND-SIGNALS.zh.md#silent) |
 | **理性五问的证明** | [我们办到了，后来的人还等得到吗？](FIVE-QUESTIONS.zh.md) | [任意起点的最短期限](FIVE-QUESTIONS.zh.md#retry) · [五问的 Lean 证明、前提与反例](FIVE-QUESTIONS.zh.md#five) · [谁想到还会有第二个人](FIVE-QUESTIONS.zh.md#left) · [改了航表，改过所求吗](FIVE-QUESTIONS.zh.md#scope) |
 | **改判的机会** | [还来得及改，为什么已经查不清了？](REVISION-WINDOW.zh.md) | 从[行动抹去辨认机会](REVISION-WINDOW.zh.md#loss)，到[最后还能等多久](REVISION-WINDOW.zh.md#deadline)和[纠错怎样交给下一人](REVISION-WINDOW.zh.md#again)。含 Lean 证明、失效反例与程序重放 |
