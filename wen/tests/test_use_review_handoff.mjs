@@ -81,3 +81,39 @@ test('同一份转接线清单，改到选线后才收到消息，原句仍成�
   assert.equal(early.kind, 'rule');
   assert.deepEqual(early.cells.find(c => c.rows.includes('a')).lower, [delayed.replay.rule.action]);
 });
+
+test('乙已删去反例，丙收到同一缩表，仍须追到每行最后出现的稿次', () => {
+  const {schema, before: short, current: full} = sample('reading-pickup.json');
+  const enough = '只要「码有效」，就「现在能取件」。';
+  const needed = '只有「码有效」，才「现在能取件」。';
+  const claim = (current, sentence = enough) => serializeClaim({schema: 'wen-claim-v1', sentence,
+    meaning: '现在能取件', bundle: {schema, before: short, current}});
+  const first = begin(claim(full), '怀疑', '交出全部情形', 1);
+  const {text, history} = receive(handoff([first]));
+  const second = begin(text, '怀疑', '逐条核对', 1);
+  const partial = amend(second, claim({...full, rows: full.rows.filter(r => r.id !== 'early')}));
+  const send = last => handoff([...history, issue(amend(partial, last), '乙')]);
+
+  const file = send(claim(short));
+  const third = prepareUse(file, claim(short));
+  assert.deepEqual(third.lost, []);
+  assert.equal(third.disposition, 'holds');
+  assert.deepEqual(third.replay.report.counterexamples, []);
+  assert.deepEqual(third.blockers, ['history']);
+  assert.deepEqual([...third.pastGaps].sort((a, b) => a.version - b.version), [
+    {round: 2, version: 1, id: 'early', label: '先发码，件未到', kind: 'refuted'},
+    {round: 2, version: 2, id: 'down', label: '柜机停用', kind: 'refuted'},
+  ]);
+
+  const restored = prepareUse(file, claim(full));
+  assert.deepEqual(restored.pastGaps, []);
+  assert.deepEqual(restored.replay.report.counterexamples, ['early', 'down']);
+  const narrowed = claim({...short, scope: '只核对最初三种情形。'});
+  assert.deepEqual(prepareUse(send(narrowed), narrowed).blockers, []);
+
+  // Re-evaluate historical rows using the issued sentence, not the new
+  // evidence writer's sentence, and not the words on the historical row.
+  const reversed = prepareUse(send(claim(short, needed)), claim(short));
+  assert.deepEqual(reversed.pastGaps.map(g => g.kind), ['other', 'other']);
+  assert.deepEqual(prepareUse(file, claim(short, needed)).pastGaps, third.pastGaps);
+});
