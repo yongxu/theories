@@ -289,6 +289,7 @@ def build_parser() -> argparse.ArgumentParser:
         ("replies", "Recover shared choices from a source table and yes/no replies to complete plans."),
         ("inquiry", "Can one inquiry determine an initial fact when questions change the state?"),
         ("renewal", "How many successive questions can the same process reliably settle?"),
+        ("lineage", "Which starting versions leave descendants under repeated common shocks?"),
     ):
         handoff = sub.add_parser(name, help=description)
         handoff.add_argument("--input-json", required=True, help=f"UTF-8 dao-{name}-v1 handoff file.")
@@ -986,6 +987,8 @@ def _cmd_handoff(args: argparse.Namespace) -> int:
         from . import inquiry as module
     elif args.command == "renewal":
         from . import renewal as module
+    elif args.command == "lineage":
+        from . import lineage as module
     else:
         module = reading if args.command == "reading" else response
     bundle = module.load_bundle(args.input_json)
@@ -1554,7 +1557,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             return _cmd_audit_claim(args)
         if args.command == "thermometer":
             return _cmd_thermometer(args)
-        if args.command in ("reading", "response", "replies", "inquiry", "renewal"):
+        if args.command in ("reading", "response", "replies", "inquiry", "renewal", "lineage"):
             return _cmd_handoff(args)
         if args.command == "prw-phi":
             return _cmd_prw_phi(args)
