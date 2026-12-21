@@ -5,7 +5,9 @@ import {join} from 'node:path';
 import test from 'node:test';
 import {orderViews} from '../web/choice_order.mjs';
 import {parseClaimRecord, serializeClaim} from '../web/claim_record.mjs';
+import {reviseClaim} from '../web/revision_claims.mjs';
 import {begin, change, handoff, receive, review} from '../web/revision_session.mjs';
+import {examplePair} from '../web/use_examples.mjs';
 import {prepareUse} from '../web/use_review.mjs';
 
 const sample = file => JSON.parse(readFileSync(new URL('../web/' + file, import.meta.url), 'utf8'));
@@ -100,6 +102,7 @@ test('乙已删去反例，丙收到同一缩表，仍须追到每行最后出�
   assert.equal(third.disposition, 'holds');
   assert.deepEqual(third.replay.report.counterexamples, []);
   assert.deepEqual(third.blockers, ['history']);
+  assert.equal(third.replayText, null);
   assert.deepEqual([...third.pastGaps].sort((a, b) => a.version - b.version), [
     {round: 2, version: 1, id: 'early', label: '先发码，件未到', kind: 'refuted'},
     {round: 2, version: 2, id: 'down', label: '柜机停用', kind: 'refuted'},
@@ -116,6 +119,50 @@ test('乙已删去反例，丙收到同一缩表，仍须追到每行最后出�
   const reversed = prepareUse(send(claim(short, needed)), claim(short));
   assert.deepEqual(reversed.pastGaps.map(g => g.kind), ['other', 'other']);
   assert.deepEqual(prepareUse(file, claim(short, needed)).pastGaps, third.pastGaps);
+});
+
+test('五行改三行再改「只要」：同一末稿，整包有前稿可查，旧单句只有线索', () => {
+  const source = readFileSync(new URL('../web/reading-pickup.json', import.meta.url), 'utf8');
+  const full = examplePair('pickup', source).evidenceText;
+  const short = examplePair('deleted', source).evidenceText;
+  const start = text => begin(text, '怀疑', '查', 2);
+  const pair = r => issue(change(r, {type: 'endorse', actor: '甲'}), '丙');
+  const file = handoff([pair(start(full))]);
+  const first = prepareUse(file, short);
+  assert.deepEqual(first.lost, ['early', 'down']);
+  assert.deepEqual(first.blockers, ['lost']);
+  assert.equal(first.replay.report.kind, 'holds');
+  assert.equal(first.replayText, null);
+
+  // Recreate a file already in circulation, before the export was disabled.
+  const detached = serializeClaim(first.replay.record);
+  const stronger = reviseClaim(detached, parseClaimRecord(short).sentence);
+  const previous = receive(file);
+  const tracked = handoff([...previous.history, pair(amend(amend(start(previous.text), detached), stronger))]);
+  const loose = handoff([pair(amend(start(detached), stronger))]);
+  assert.equal(receive(tracked).text, receive(loose).text);
+  const complete = prepareUse(tracked, short), alone = prepareUse(loose, short);
+  assert.deepEqual(complete.replay, alone.replay);
+  assert.equal(alone.disposition, 'holds');
+  assert.deepEqual(alone.replay.report.counterexamples, []);
+  assert.deepEqual(complete.blockers, ['history']);
+  assert.deepEqual(complete.pastGaps.map(g => [g.id, g.kind]), [['early', 'refuted'], ['down', 'refuted']]);
+  assert.deepEqual(complete.leads, []);
+  assert.deepEqual(alone.blockers, ['leads']);
+  assert.deepEqual(alone.pastGaps, []);
+  assert.deepEqual(alone.leads, [
+    {source: 'review.before', round: 1, version: 2, id: 'early', label: '先发码，件未到'},
+    {source: 'review.before', round: 1, version: 2, id: 'down', label: '柜机停用'},
+  ]);
+  assert.equal(alone.replayText, null);
+
+  // Follow the revised advice directly: keep the packet, import the new material.
+  const revised = handoff([...previous.history, pair(amend(start(previous.text), short))]);
+  assert.deepEqual(prepareUse(revised, short).pastGaps, complete.pastGaps);
+  const recovered = prepareUse(loose, full);
+  assert.deepEqual(recovered.blockers, ['refuted']);
+  assert.deepEqual(recovered.replay.report.counterexamples, first.lost);
+  assert.ok(recovered.replayText);
 });
 
 test('只展示出清单那一稿的自述，不能用自述抵消反例或带到待核稿', () => {
@@ -138,12 +185,12 @@ test('只展示出清单那一稿的自述，不能用自述抵消反例或带�
 
 test('前稿选早上也记录了中午能否参加，换行动后仍要追到缺席的丙', () => {
   const {schema, before, current} = sample('response-rehearsal.json');
-  const claim = (table, meaning, label) => serializeClaim({schema: 'wen-claim-v1', meaning,
+  const claim = (table, meaning, label, prior = before) => serializeClaim({schema: 'wen-claim-v1', meaning,
     sentence: '只要「早上能排练」，就能选「' + label + '」。',
-    bundle: {schema, before, current: {...table, visible: ['early']}}});
+    bundle: {schema, before: prior, current: {...table, visible: ['early']}}});
   const noon = claim(before, 'noon', '中午');
-  const run = table => {
-    const original = begin(claim(table, 'morning', '早上'), '接受', '订早场', 1);
+  const run = (table, prior) => {
+    const original = begin(claim(table, 'morning', '早上', prior), '接受', '订早场', 1);
     const stated = change(original, {type: 'reflect',
       reflection: {reason: '早场可行', kept: '名单甲乙', next: '问中午', reopen: '再有人来'}});
     return prepareUse(handoff([issue(amend(stated, noon), '乙')]), noon);
@@ -157,6 +204,12 @@ test('前稿选早上也记录了中午能否参加，换行动后仍要追到�
   const changed = structuredClone(current);
   changed.actions.find(a => a.id === 'noon').label = '午后';
   assert.deepEqual(run(changed).pastGaps, []);
+  const loose = run(before, current);
+  assert.deepEqual(loose.blockers, ['leads']);
+  assert.deepEqual(loose.pastGaps, []);
+  assert.deepEqual(loose.leads, [{source: 'review.before', round: 1, version: 1, id: 'c', label: '名单丙'}]);
+  assert.equal(loose.replayText, null);
+  assert.deepEqual(run(before, changed).blockers, []);
 });
 
 test('声明头和原位置都失效，整句可成立，但本条引文没有获得支持', () => {

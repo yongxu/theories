@@ -95,6 +95,35 @@ test('语境改变须重新确认，拒收伪改清单，绝不覆盖任何现�
   assert.deepEqual(readdirSync(dir).sort(), ['review', 'today']);
 });
 
+test('首次缩表就保留原清单，旧单句自述的五行只供追查，两者均不另写待核稿', t => {
+  const {dir, run} = setup(t);
+  const needed = '只有「码有效」，才「现在能取件」。';
+  const issue = text => {
+    const draft = begin(text, '接受', '查', 1);
+    const done = change(change(draft, {type: 'endorse', actor: '甲'}), {type: 'execute'});
+    writeFileSync(join(dir, 'review'), handoff([done]));
+  };
+  issue(claim(current, needed));
+  const result = run(claim(before), 1, '--out', 'again');
+  assert.deepEqual(result.blockers, ['lost']);
+  assert.deepEqual(result.lost, ['early', 'down']);
+  assert.equal(result.replay.kind, 'holds');
+  assert.equal(result.out, null);
+  assert.match(result.nextStep, /打开原清单.*用新材料复核/);
+
+  const old = parseClaimRecord(claim(before));
+  old.bundle.before = current;
+  issue(serializeClaim(old));
+  const loose = run(claim(before), 1, '--out', 'loose');
+  assert.deepEqual(loose.blockers, ['leads']);
+  assert.deepEqual(loose.pastGaps, []);
+  assert.deepEqual(loose.leads.map(g => g.id), result.lost);
+  assert.deepEqual(loose.replay.counterexamples, []);
+  assert.equal(loose.out, null);
+  assert.match(loose.nextStep, /索取原件/);
+  assert.deepEqual(readdirSync(dir).sort(), ['review', 'today']);
+});
+
 test('缩表重发时，退回旧稿核对，不能再导出看不见历史缺行的两表文件', t => {
   const {dir, run} = setup(t);
   const old = begin(claim(current), '怀疑', '查现场', 1);

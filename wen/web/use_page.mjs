@@ -1,4 +1,4 @@
-import {prepareUse} from './use_review.mjs';
+import {nextStep, prepareUse} from './use_review.mjs';
 import {examples, examplePair} from './use_examples.mjs';
 import {choiceKind, orderViews} from './choice_order.mjs';
 import {itemLabel} from './reading_edits.mjs';
@@ -111,6 +111,7 @@ function showResult(r) {
   if (r.disposition === 'vacuous') tell('没有一行确认条件与结果同时成立。请查原来支持这句话的情形去了哪里。');
   if (r.omitted.length) tell('只核对旧清单会漏掉 ' + r.omitted.length + ' 行反例或待核情形。');
   if (r.pastGaps.length) tell('两版对照都没列出早先的 ' + r.pastGaps.length + ' 行。要先核实删行的理由，不能把它们当作已解决。');
+  if (r.leads.length) tell('另有 ' + r.leads.length + ' 行仅见于旧表自述，需取回原件核对。');
   if (r.lost.length) tell('新表少了 ' + r.lost.length + ' 行。先核对是否仍需覆盖这些情形。');
   if (r.hidden.length) {
     tell('做决定时看不到' + r.hidden.map(id => '「' + itemLabel(table.columns, id) + '」').join('、') + '。');
@@ -129,6 +130,12 @@ function showResult(r) {
   }
 }
 function showGaps(r) {
+  $('leads').hidden = !r.leads.length;
+  $('clues').replaceChildren();
+  for (const {round, version, id, label} of r.leads) {
+    const origin = round ? '清单第 ' + round + ' 轮第 ' + version + ' 稿' : '新材料';
+    $('clues').append(node('p', label + '（' + id + '） · ' + origin + '的旧表'));
+  }
   $('gaps').hidden = !r.pastGaps.length;
   $('gone').replaceChildren();
   if (!r.pastGaps.length) return;
@@ -176,10 +183,8 @@ function show(id, r) {
   $('filter').checked = false;
   $('evidence').hidden = !r.replay;
   $('direction').textContent = '“同真”指条件和结果都成立。旧清单记录这些行，原话则须逐行核对。';
-  $('export').disabled = !r.replay || !!r.pastGaps.length;
-  $('nextStep').textContent = r.pastGaps.length ? '只导出两版材料会丢失缺行记录。请保留原清单，取回前稿核对。'
-    : r.replay ? '待核稿只含原话与两版材料。在“复核与交接”中打开后，可自行修订并重新表态。'
-    : '请先在“复核与交接”中重新确认问题和用词。';
+  $('export').disabled = !r.replayText;
+  $('nextStep').textContent = nextStep(r);
   $('readBrake').hidden = id !== 'brake';
   $('readAudit').hidden = id !== 'citations';
   $('reproduce').hidden = id === 'mine';
@@ -235,7 +240,7 @@ async function load(id) {
 for (const tab of tabs) tab.onclick = () => load(tab.dataset.case);
 for (const field of ['issued', 'evidenceFile']) $(field).onchange = () => load('mine');
 $('filter').onchange = showRows;
-$('export').onclick = () => current?.replayText && !current.pastGaps.length && download(current.replayText, 'recheck');
+$('export').onclick = () => current?.replayText && download(current.replayText, 'recheck');
 $('old').onclick = () => current && download(current.reviewText, 'review-list');
 $('fresh').onclick = () => current && download(current.evidenceText, 'evidence');
 const requested = new URLSearchParams(location.search).get('example');

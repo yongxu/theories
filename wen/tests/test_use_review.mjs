@@ -75,10 +75,55 @@ test('缩小覆盖面和只改可见性都要指出，删掉最后一处支持�
   const less = prepareUse(issued, serializeClaim(later));
   assert.equal(less.disposition, 'holds');
   assert.deepEqual(less.lost, ['expired']);
+  assert.equal(less.replayText, null);
   current.rows.pop();
   const empty = prepareUse(issued, serializeClaim(later));
   assert.deepEqual(empty.lost, ['pickup', 'expired']);
   assert.equal(empty.disposition, 'vacuous');
+});
+
+test('新文件可自述另一张旧表，只留同语境同绑定的线索，不据此改判或补行', () => {
+  const evidence = parseClaimRecord(initial());
+  const table = sample().bundle.current;
+  const check = before => prepareUse(issued, serializeClaim({...evidence,
+    bundle: {...evidence.bundle, before}}));
+  const noted = check(table);
+  assert.deepEqual(noted.leads, [
+    {source: 'evidence.before', id: 'early', label: '先发码，件未到'},
+    {source: 'evidence.before', id: 'down', label: '柜机停用'},
+  ]);
+  assert.deepEqual(noted.blockers, ['leads']);
+  assert.deepEqual(noted.lost, []);
+  assert.deepEqual(noted.pastGaps, []);
+  assert.deepEqual(noted.replay, prepareUse(issued, initial()).replay);
+  assert.equal(noted.replayText, null);
+
+  const swapped = structuredClone(table);
+  const [a, b] = swapped.columns;
+  [a.label, b.label] = [b.label, a.label];
+  for (const other of [swapped, {...table, scope: '另一个时刻'}, {...table, observer: '另一人'},
+    {...table, question: '另一问'}]) {
+    const result = check(other);
+    assert.deepEqual(result.leads, []);
+    assert.deepEqual(result.blockers, []);
+    assert.equal(result.replayText, initial());
+  }
+});
+
+test('前稿的旧表须与前稿现表和末稿原意都相符，不能只凭缺行编号追认', () => {
+  const prior = parseClaimRecord(initial());
+  prior.bundle.before = sample().bundle.current;
+  const run = claim => {
+    const first = begin(serializeClaim(claim), '还不确定', '查', 1);
+    const last = change(first, {type: 'reconsider', text: initial()});
+    const done = change(change(last, {type: 'endorse', actor: '甲'}), {type: 'execute'});
+    return prepareUse(handoff([done]), initial());
+  };
+  assert.deepEqual(run(prior).leads.map(g => [g.version, g.id]), [[1, 'early'], [1, 'down']]);
+  const changed = {...prior, meaning: '已收到通知', sentence: '只要「码有效」，就「已收到通知」。'};
+  assert.deepEqual(run(changed).blockers, []);
+  prior.bundle.current.scope = '另一个时刻';
+  assert.deepEqual(run(prior).blockers, []);
 });
 
 test('同名换列、换范围或换行动都要重新确认，不能按新句或行号套用', () => {
@@ -106,6 +151,14 @@ test('行动表的名单丙推翻原话，能否看见早上空档仍须单列',
   assert.deepEqual(r.omitted, ['c']);
   assert.deepEqual(r.hidden, ['early']);
   assert.equal(r.disposition, 'refuted');
+
+  const draft = parseClaimRecord(initial('rehearsal'));
+  draft.bundle.before = sample('rehearsal').bundle.current;
+  const check = () => prepareUse(old, serializeClaim(draft));
+  assert.deepEqual(check().leads.map(g => g.id), ['c']);
+  draft.bundle.before.actions.find(a => a.id === 'noon').label = '午后';
+  assert.deepEqual(check().blockers, ['hidden']);
+  assert.ok(check().replayText);
 });
 
 test('只接收实际生成且可复核的末轮清单和独立的单句材料', () => {
