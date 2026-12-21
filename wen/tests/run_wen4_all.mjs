@@ -187,7 +187,10 @@ const steps = [
       "wen/tests/test_inquiry_fixed.mjs", "wen/tests/test_inquiry_oracle.mjs", "wen/tests/test_inquiry_replay.mjs",
       "wen/tests/test_inquiry_note.mjs", "wen/tests/test_method_record.mjs", "wen/tests/test_method_apply.mjs",
       "wen/tests/test_method_contrast.mjs", "wen/tests/test_method_candidates.mjs", "wen/tests/test_method_words.mjs",
-      "wen/tests/test_method_trial.mjs", "wen/tests/test_method_oracle.mjs"],
+      "wen/tests/test_method_trial.mjs", "wen/tests/test_method_oracle.mjs",
+      "wen/tests/test_reason_evidence.mjs", "wen/tests/test_reason_forms.mjs", "wen/tests/test_reason_words.mjs",
+      "wen/tests/test_reason_transfer.mjs", "wen/tests/test_reason_discovery.mjs", "wen/tests/test_reason_factor.mjs",
+      "wen/tests/test_reason_note.mjs"],
   },
   {
     name: "revision-handoff",
