@@ -82,32 +82,19 @@
 <details>
 <summary>一次答复如何归到已有的有限选择定理</summary>
 
-对候选的接手规则 `act`，把每条消息当成发送者的一个选择。用 [FiniteResponse](../../formal/Dao/Core/Kernel/FiniteResponse.lean#L329) 判定发送者能否按记录选出消息。`SplitsAll` 要求每一组足以排除全部消息的反例都被发送者的读数拆开。这里消息菜单非空且列全，`ok` 可判定。若选的是整段办法，必须另查它在执行时只用当时能取得的消息，且代价和时限已经算入成败。
+给定接手规则 `act`，就知道每条消息在每种处境会引出哪一步。把消息当成发送者的动作，把「这一步能成」当成它的合格条件。交接的问题就回到了[同一读数下有没有共同动作](../../formal/Dao/Core/Kernel/FiniteResponse.lean)。
+
+[`oneReplyIff`](../../formal/Dao/Core/Kernel/ResponseDiagnosis.lean) 已把这个推导收入 Lean。发送者只能按自己的 `source` 选消息，接手者只能按消息与自己的 `receive` 行动。可发送的消息由清单限定，没见过的发送记录要拒答。每条消息可以有不同代价。两边固定同一套接手规则 `act`。只要能判定这套规则引出的行动是否合格和发送记录是否相同，就能对它直接调用 `solve`。这里仍须另外找出可用的接手规则。
 
 ```lean
-import Dao.Core.Kernel.FiniteResponse
+import Dao.Core.Kernel.ResponseDiagnosis
 open Dao.Core.Kernel.FiniteResponse
 
-theorem oneReplyIff {S P Q M A : Type} [DecidableEq P]
-    (rows : List S) (send : S → P) (receive : S → Q)
-    (ok : S → A → Prop) [∀ s a, Decidable (ok s a)]
-    (menu : List M) (full : ∀ m, m ∈ menu) (defaultMsg : M) :
-    (∃ encode : P → M, ∃ act : M → Q → A,
-      ∀ s ∈ rows, ok s (act (encode (send s)) (receive s))) ↔
-    ∃ act : M → Q → A,
-      SplitsAll rows menu (fun s m => ok s (act m (receive s))) send := by
-  constructor
-  · rintro ⟨encode, act, good⟩
-    refine ⟨act, ?_⟩
-    exact splitsOfShared (B := (· ∈ rows)) (fun _ h => h)
-      (fromFullMenu (fun _ m _ _ => full m)) ⟨encode, good⟩
-  · rintro ⟨act, split⟩
-    obtain ⟨encode, good⟩ := sharedOfSplits (B := (· ∈ rows))
-      (fun _ h => h) (fun _ => defaultMsg) split
-    exact ⟨encode, act, good⟩
-
+#check oneReplyIff
 #print axioms oneReplyIff
 ```
+
+[原来的写法](../../formal/Dao/Test/ResponseClient.lean)保留为 `oneReplyContract`。列全所有消息、给未见记录一个填充值，且成败只看最后行动，就得到原先用全函数表达的结论。若一条消息也发不了，原写法的填充值无从取得。给定接手规则，新写法在空表上可以全拒答。只要有一行要办而可发消息的清单为空，就无解。另见[两种回答为何需要三种消息](REASON-IN-USE.zh.md#finite-actions)。
 
 这个推导只说明给定有限表上的一次通信。它没有证明程序正确生成了四条赛程，没有证明回信一定会到。若询问本身改变处境，要把途中损失、无回复和迟到也纳入结果。可对读[决前探测](../../formal/Dao/Core/Communication/NondetSerialSync.lean#L878)。
 

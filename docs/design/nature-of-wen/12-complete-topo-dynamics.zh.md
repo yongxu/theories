@@ -103,7 +103,7 @@ $$\mathcal{T}\big(\mathcal{C}_{\text{cover}},\; w_t,\; \text{Prior}_0,\; \text{A
 
 1. **`push mkFrame enter`（局部拉回 / 隔离进入）：** 把当前外层态存入栈帧 `mkFrame st.cur :: st.stack`，以 `enter st.cur` 进入内层图卡。定理 `outerFramesPreserved`（`[已证]`）保证内层任意有限串行步 `runInner` **完全不触碰外栈 `stack`**。
 2. **`pop rollbackSeal`（精确逆回退）：** 由 `pushPopRollbackExact` / `pushPopRestoreExact`（`[已证]`）保证完美恢复压栈前的认识态，实现真正的「假设推演无副作用撤销」。
-3. **`pop (lossyFaceSeal face embed)`（有损商前推，Pushforward onto Surface Face）：** 将内层演化结果通过边界投影 `face : S → Q` 压缩后嵌回外层 `embed (face inner)`。**在拓扑上，这就是把内层空间强制压进粗拓扑 $\tau_{\text{face}}$！** 定理 `lossySealCreatesFiberSplit` 与 `exactSealIffNoFiberSplit`（`[已证]`）以 0 公理证明：只要 `face` 把内层在下游谓词 $P$ 上相反的两个结果压成同一表面值，封口动作本身就制造出 `FiberSplit face P`（对应 [`MacroUnit.lean`](../../../formal/Dao/Core/Structure/MacroUnit.lean#L270) `ExactHorizon.fiberLift` 失灵及 [`SituationOperator.lean`](../../../formal/Dao/Core/WenSemantics/SituationOperator.lean#L499) 跨视域触发 `lueGuardShiftReopensQue` 重开 `缺`）。
+3. **`pop (lossyFaceSeal face embed)`（有损商前推，Pushforward onto Surface Face）：** 将内层演化结果通过边界投影 `face : S → Q` 压缩后嵌回外层 `embed (face inner)`。**在拓扑上，这就是把内层空间强制压进粗拓扑 $\tau_{\text{face}}$！** 定理 `lossySealCreatesFiberSplit` 与 `exactSealIffNoFiberSplit`（`[已证]`）以 0 公理证明：只要 `face` 把内层在下游谓词 $P$ 上相反的两个结果压成同一表面值，封口动作本身就制造出 `FiberSplit face P`（对应 [`MacroUnit.lean`](../../../formal/Dao/Core/Structure/MacroUnit.lean#L270) `ExactHorizon.fiberLift` 失灵及 [`SituationOperator.lean`](../../../formal/Dao/Core/WenSemantics/SituationOperator.lean#L451) 跨视域触发 `lueGuardShiftReopensQue` 重开 `缺`）。
 
 **两者衔接界面（`WIR-1` 边界纪律 `[精确数学模型]`）：** `CoverSite` 只能粘合**已经封口或位于同一闭合顶层片区的截面**，严禁跨过未弹出的 `scope push` 边界去粘合内栈临时变量（否则会击穿 `outerFramesPreserved` 的隔离保证）。
 
@@ -197,8 +197,8 @@ $$\mathcal{T}\big(\mathcal{C}_{\text{cover}},\; w_t,\; \text{Prior}_0,\; \text{A
      - **三票站点重验（`CoverStageExpansion`）：** 因为加入新开集可能撕裂相邻片区的交叠兼容性，[`CoproductAndCovering.lean`](../../../formal/Dao/Core/Structure/CoveringAndGluing.lean) 强制在 $O_2.\text{State}$ 上重新检验 `CoverSite`：只有 `GluingOutcome.preserved cocone` 才通过 `coverStagePreservedCertifiesGlue` 准许升格，若新维引出 `CoverTwistHolonomy` 则由 `coverStageObstructedRefutesPromotion` 阻断静默升格；同时已有 `PrecondFiber` 经 `PrecondFiber.pullback` 保序拉回新阶段。
 
 3. **`凝结` — 在因果等价商上把重复开集交集压缩为稳定新算子（Leverage-Gated Quotient Coalescence）`[已证]` + `[精确数学模型]`**  
-   - **拓扑机制：** 当一条跨多片区/多开集交集的干预组合在多个**真正独立**的情境中反复出现时，将其收敛为一个新算子（`CompressionPoint`，[`CausalCompression.lean`](../../../formal/Dao/Core/Structure/CausalCompression.lean#L196) `[已证]`），使原状态空间经由 `encode` 投向极小因果等价商（`minimalCausalQuotientUniversal` `[已证]`），同时保留零黑盒展开 `unfold` 与 `ModularWriteIsolated` 写入隔离。
-   - **经济与拓扑门槛：** 不能制造零杠杆别名（`zeroLeverageAliasNotOptimal` `[已证]`），必须严格满足带 DAG 子项去重与显式非零漂移税 `c_drift` 的 `EarnsCoalescence`（[`CausalCompression.lean`](../../../formal/Dao/Core/Structure/CausalCompression.lean#L222)（`[已证]`，阈值充要见 [`coalescenceLeverageThresholdIff`](../../../formal/Dao/Core/Structure/CausalCompression.lean#L362)）+ [`NATIVE-WEN-BLUEPRINT`](NATIVE-WEN-BLUEPRINT.zh.md#L225) `[精确数学模型]`）：
+   - **拓扑机制：** 当一条跨多片区/多开集交集的干预组合在多个**真正独立**的情境中反复出现时，将其收敛为一个新算子（`CompressionPoint`，[`CausalCompression.lean`](../../../formal/Dao/Core/Structure/CausalCompression.lean#L194) `[已证]`），使原状态空间经由 `encode` 投向极小因果等价商（`minimalCausalQuotientUniversal` `[已证]`），同时保留零黑盒展开 `unfold` 与 `ModularWriteIsolated` 写入隔离。
+   - **经济与拓扑门槛：** 不能制造零杠杆别名（`zeroLeverageAliasNotOptimal` `[已证]`），必须严格满足带 DAG 子项去重与显式非零漂移税 `c_drift` 的 `EarnsCoalescence`（[`CausalCompression.lean`](../../../formal/Dao/Core/Structure/CausalCompression.lean#L220-L221)（`[已证]`，阈值充要见 [`coalescenceLeverageThresholdIff`](../../../formal/Dao/Core/Structure/CausalCompression.lean#L360-L365)）+ [`NATIVE-WEN-BLUEPRINT`](NATIVE-WEN-BLUEPRINT.zh.md#L225) `[精确数学模型]`）：
      $$c_{\text{def}} + k \cdot c_{\text{ref}} + c_{\text{drift}} < k \cdot c_{\text{inline}}$$
 
 4. **`退` — 从活动应用站点中退场失效覆盖与桥设定（Monotonic Chronicle Retirement）`[精确数学模型]` + `[实证锚点]`**  

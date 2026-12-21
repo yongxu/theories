@@ -13,7 +13,7 @@
       "file": "formal/Dao/Core/Extensions/CompoundDynamics.lean",
       "symbol": "Dao.Core.Extensions.CompoundDynamics.monadicShiftCollision",
       "kind": "theorem",
-      "line": 69,
+      "line": 71,
       "axioms": "Init-only (0 axioms)"
     },
     {
@@ -21,7 +21,7 @@
       "file": "formal/Dao/Core/Extensions/CompoundDynamics.lean",
       "symbol": "Dao.Core.Extensions.CompoundDynamics.binaryKernelIntersectionSeparates",
       "kind": "theorem",
-      "line": 89,
+      "line": 91,
       "axioms": "Init-only (0 axioms)"
     },
     {
@@ -29,7 +29,7 @@
       "file": "formal/Dao/Core/Extensions/CompoundDynamics.lean",
       "symbol": "Dao.Core.Extensions.CompoundDynamics.binaryMinimalityWitness",
       "kind": "theorem",
-      "line": 133,
+      "line": 135,
       "axioms": "Init-only (0 axioms)"
     },
     {
@@ -37,7 +37,7 @@
       "file": "formal/Dao/Core/Extensions/CompoundDynamics.lean",
       "symbol": "Dao.Core.Extensions.CompoundDynamics.symmetricProductBlindToOrder",
       "kind": "theorem",
-      "line": 177,
+      "line": 179,
       "axioms": "Init-only (0 axioms)"
     },
     {
@@ -45,7 +45,7 @@
       "file": "formal/Dao/Core/Extensions/CompoundDynamics.lean",
       "symbol": "Dao.Core.Extensions.CompoundDynamics.headedCompositionSeparatesSwap",
       "kind": "theorem",
-      "line": 201,
+      "line": 203,
       "axioms": "Init-only (0 axioms)"
     },
     {
@@ -53,7 +53,7 @@
       "file": "formal/Dao/Core/Extensions/CompoundDynamics.lean",
       "symbol": "Dao.Core.Extensions.CompoundDynamics.narrowingAndSpanningDuality",
       "kind": "theorem",
-      "line": 220,
+      "line": 222,
       "axioms": "Init-only (0 axioms)"
     },
     {
@@ -61,7 +61,7 @@
       "file": "formal/Dao/Core/Extensions/CompoundDynamics.lean",
       "symbol": "Dao.Core.Extensions.CompoundDynamics.monopolarFlowExhaustsWhileConjugateCycles",
       "kind": "theorem",
-      "line": 280,
+      "line": 282,
       "axioms": "Init-only (0 axioms)"
     },
     {
@@ -69,7 +69,7 @@
       "file": "formal/Dao/Core/Extensions/CompoundDynamics.lean",
       "symbol": "Dao.Core.Extensions.CompoundDynamics.negationDoesNotSpawnConjugate",
       "kind": "theorem",
-      "line": 349,
+      "line": 347,
       "axioms": "Init-only (0 axioms)"
     },
     {
@@ -77,7 +77,7 @@
       "file": "formal/Dao/Core/Extensions/CompoundDynamics.lean",
       "symbol": "Dao.Core.Extensions.CompoundDynamics.conflictReprojectionSpawnsAxis",
       "kind": "def",
-      "line": 382,
+      "line": 380,
       "axioms": "Init-only (0 axioms)"
     },
     {
@@ -85,7 +85,7 @@
       "file": "formal/Dao/Core/Extensions/CompoundDynamics.lean",
       "symbol": "Dao.Core.Extensions.CompoundDynamics.conflictAxisWitness",
       "kind": "def",
-      "line": 426,
+      "line": 419,
       "axioms": "Init-only (0 axioms)"
     },
     {
@@ -93,7 +93,7 @@
       "file": "formal/Dao/Core/Extensions/CompoundDynamics.lean",
       "symbol": "Dao.Core.Extensions.CompoundDynamics.blackBoxSealBlindsInternalDrift",
       "kind": "theorem",
-      "line": 447,
+      "line": 440,
       "axioms": "Init-only (0 axioms)"
     },
     {
@@ -101,7 +101,7 @@
       "file": "formal/Dao/Core/Extensions/CompoundDynamics.lean",
       "symbol": "Dao.Core.Extensions.CompoundDynamics.asymmetricCompanionPreservesRecovery",
       "kind": "theorem",
-      "line": 512,
+      "line": 505,
       "axioms": "Init-only (0 axioms)"
     },
     {
@@ -109,7 +109,7 @@
       "file": "formal/Dao/Core/Kernel/Observation.lean",
       "symbol": "Dao.Core.Kernel.Observation.agreeRefutesClosedCert",
       "kind": "theorem",
-      "line": 258,
+      "line": 260,
       "axioms": "Init-only (0 axioms)"
     },
     {
@@ -117,7 +117,7 @@
       "file": "formal/Dao/Core/Kernel/Observation.lean",
       "symbol": "Dao.Core.Kernel.Observation.wideningRefinesSeparates",
       "kind": "theorem",
-      "line": 287,
+      "line": 289,
       "axioms": "Init-only (0 axioms)"
     },
     {
@@ -125,7 +125,7 @@
       "file": "formal/Dao/Core/Dissipation/OrderedScale.lean",
       "symbol": "Dao.Core.Dissipation.OrderedScale.neutralPairGfpViability",
       "kind": "theorem",
-      "line": 615,
+      "line": 317,
       "axioms": "Init-only (0 axioms)"
     },
     {
@@ -133,7 +133,7 @@
       "file": "formal/Dao/Core/Kernel/Openness.lean",
       "symbol": "Dao.Core.Kernel.Openness.endogenousSigmaGenesis",
       "kind": "def",
-      "line": 660,
+      "line": 669,
       "axioms": "Init-only (0 axioms)"
     },
     {
@@ -141,7 +141,7 @@
       "file": "formal/Dao/Core/Structure/ZiOperator.lean",
       "symbol": "Dao.Core.Structure.ZiOperator.ziCoherenceIffYunNoSplit",
       "kind": "theorem",
-      "line": 521,
+      "line": 467,
       "axioms": "Init-only (0 axioms)"
     },
     {
@@ -149,7 +149,7 @@
       "file": "formal/Dao/Core/WenSemantics/SituationOperator.lean",
       "symbol": "Dao.Core.WenSemantics.SituationOperator.situationNarrowComp",
       "kind": "theorem",
-      "line": 583,
+      "line": 535,
       "axioms": "Init-only (0 axioms)"
     }
   ],
