@@ -175,3 +175,32 @@
 - 若出现任何“遇到歧义悄悄选一条能编过的”或“未入 `elaborate_unit` 却宣称已证”的捷径；
 - 若只凭 `FaceId`/`RootId` 相等而漏报 `G2` 同核异表漂移，或回填核对漏过 `G5` 的多余步骤。
 一旦出现上述任一情形，立即停手纠偏，不以测试刷绿掩盖问题。
+
+---
+
+## 7. 2026-12-22 接手审计与纠偏记录（Takeover of `01a29717`）
+
+在 `main` 合入通用编译器首版（`48bdb41225`–`770d97d919`）与 `GeneralBundle` JSON（`3d0f491b5b`）之后，我们对 Codex 会话 `01a29717` 的收尾答复及 `src/classical/general/` 实码做了逐行审计，发现首版虽已具备真正的依赖类型内核桥接，但仍存在 **5 处真实保真/状态/降级漏洞** 与多处能力缺口。本轮接手（`feat/wen-general-takeover`）逐一闭环如下：
+
+### 7.1 已修复的 5 处实错
+
+1. **三处静默吞参数漏洞（`记法` / `句曰` / `推曰`）**：`add_op`、`add_mixfix` 与 `register_derived_rule` 此前只检查“展开体用到的槽位是否声明”，从不检查“声明的槽位是否真的用到”（包括 `推曰` 给出参数表却无 `:=` 展开体）。现全部强制拒收未用槽位（`E-GEN-NOTE` / `E-GEN-RULE`）。
+2. **单步 `步证`（`EqChain`）忽略右式**：`EqChain` 第一步此前直接取 `acc_ast = Some(pf_ast)`，导致单步 `起 1 = 999 由 (@ 同反 1) 数 1 止` 也能通过目标 `1 = 1`。现显式以 `Term::Let` 标注第一步等式类型 `(@ 同 lvl) T e0 rhs_0`，强制内核核验每一步左右式。
+3. **编译失败污染会话（非事务性）**：`GeneralSession::compile` 中途报错（或跨篇时前篇已封存、后篇失败）此前不回滚 `notations`/`prec`/`derived_rules`/`known_words`/`store`/`table`。现已实现原子回滚（含跨篇失败时从已保留章节重建 `Store`/`SkinSideTable`）。
+4. **`析`（`Match`）在 `Lowerer`/`Sem` 路径使用假占位符**：此前 `GenTerm::Match` 返回 `Tm::Fix(res_tm, Var(0))`，`ast_to_tm` 返回 `Tm::Sort(Level::Zero)`。现已统一接入真实 `Tm::Rec` 降级逻辑，`Shown` 含 `析` 的定义亦可在 `Sem` 中正常加载与嵌套推断（若 `ast_to_tm` 报错仍回落 `Opaque`）。
+5. **`G7` 与 `G5` 的边界盲区**：
+   - `compare_definitions` 此前不支持跨独立文稿同名比较、不支持宇宙多态、不支持命题等价定理、且 `0` 样本误报 `AgreedOnSamplesOnly { tested_count: 0 }`。现已补齐 `compare_independent_authors`（通过无捕获重命名 `甲__`/`乙__` 并入联合会话，允许两稿都定义 `倍`）、宇宙多态、`PropositionallyEquivalent`（拒绝直接无证公设 `Posited`；传递性公设依赖核查留待后续）、并将 `0` 样本改为如实报告 `Unresolved`（`未`）；`ctors_definitely_distinct` 亦已排除 `Prop`（理境）证明项，尊重证明无关性。
+   - `回填核对`（`G5`）补齐宇宙多态支持；同时补齐 Turn 13 词义分化检查 API `analyze_concept_split`（在通用 `列` 上核验 `追加` vs `只填`：观测 `读首项` 定义等价，而观测 `读末项` 给出反例见证强制分化）。
+
+### 7.2 已补齐的可用性与可读性增量
+
+- **通用解构糖 `拆 … 得 (a, b, …); body`**：适用于任意单构造子、双字段、非递归归纳类型（`合`/`有`/`积`/自定义类型，零名称硬编码），并附 [`wen/examples/general/finite_log_readable.gwen`](../../../wen/examples/general/finite_log_readable.gwen) 作为可直接运行的 `Dao.FiniteLog` 可读证明示例（告别 6 层嵌套 `析 … 归`）。
+- **可读表层回印 `printer.rs`**：将已入库单元回印为通用《文》表层（`篇`/`立型`/`定义`/`律曰`、`∀`/`∃`/`→`/`↦`/`=`/`∧`/`↔`/`¬`、皮亚诺数），而非只吐底层 S-表达式 `.wenz`。
+- **真实 CLI 入口 `examples/wen_general.rs`**：提供 `check`、`compare`、`diff-bundles`、`ask` 四个子命令，告别“0 外部调用孤岛库”。
+
+### 7.3 仍须诚实保留的开放边界（绝不夸大）
+
+- **暂不启动“用《文》自举研究《文》元理论”**：在地基、交互与真人证据未稳之前，避免滑向高阶自循环玩具。
+- **表层回印仍是部分还原**：当前覆盖核心逻辑/算术/量词/等式/皮亚诺数，尚未完整反匹配作者自定义 `句曰` 混缀句式。
+- **样例仍须由调用方给出**：尚无自动反例合成器或自主探针选择器（`G7` 中仍是人工/调用方喂入 `1`）。
+- **Lean ↔ 《文》自动陈述等价证明、以及陌生真人盲测仍为空白（`0` 人次）**：与主干 `L5`/`L10`/`L11` 的真人与外部验证欠账保持清晰区分，不借声望充数。
