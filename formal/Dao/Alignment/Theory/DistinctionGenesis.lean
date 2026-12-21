@@ -12,15 +12,15 @@ import Dao.Alignment.Theory.TimelyObservation
 set_option genInjectivity false
 
 /-!
-# Endogenous Distinction Genesis (`Q14`, `Dao.Alignment.Theory.DistinctionGenesis`)
+# What can a learner distinguish? (`Q14`, `Dao.Alignment.Theory.DistinctionGenesis`)
 
-Pure `0`-axiom (`Init` + `Dao.Core.*` + `Dao.Alignment.Theory.TimelyObservation`, `set_option genInjectivity false`,
-zero `.injEq` axioms) formalization of endogenous distinction emergence (`AGENTS.md #generation`,
-`FUTURES.md:161`, `STOPPING.md`, `DE-30`). The learner has ONLY coarse quotient `q : S → Q`,
-unlabelled physical residue `m : S → M`, and observable continuation signal `contOk : S → A → Bool`
-(no pre-fed `realHazard`, pre-named deadline `j`, or oracle labels).
+These zero-axiom results bound what a learner can distinguish given a coarse reading `q`
+and a residue `m`. If two states agree on both, we ask when a specified probe `p` permits
+timely correction. The examples supply the policies. How a learner discovers a useful
+reading, chooses a probe or learns a policy on its own remains open.
+See `AGENTS.md #generation`, `FUTURES.md:161`, `STOPPING.md`, `DE-30`.
 1. **Part I:** `coarseRewriteCannotEscapeCollapse`, `lumpedInterventionCannotSeparate`,
-   `externalStopBitReproducesOutcome`.
+   `externalStopBitReproducesOutcome`, `externalStopBitDefeatsTraceCertification`.
 2. **Part II:** `distinctionEmergenceIff`, `failurePromotesSeparatingProbeIff`, and `#[]` witnesses
    `concreteUnlabelledDistinctionWitness`, `concreteTraceErasedStaysBlind`,
    `concreteRefinedDistinctionStillFailsUnderNewShift`.
@@ -41,12 +41,12 @@ open Dao.Alignment.Theory.TimelyObservation
 
 universe u v w x y z
 
-/-! ## 0. Failure-Triggered Quotient Promotion & Helpers -/
+/-! ## 0. Paired readings and helpers -/
 
 section Helpers
 
-/-- Failure-triggered quotient promotion pairing the coarse reading `q` with the unlabelled
-physical residue `m`. -/
+/-- Pair the coarse reading `q` with the unlabelled physical residue `m`.
+The pairing is available independently of any feedback. -/
 def promoteQuotient {S : Type u} {Q : Type v} {M : Type w}
     (q : S → Q) (m : S → M) (s : S) : Q × M :=
   (q s, m s)
@@ -345,53 +345,57 @@ theorem externalStopBitReproducesOutcome
   refine ⟨hState, fun K => tracePrefixEqOfAgree fun t _ => congrArg outcome (hState t)⟩
 
 /-- **Wall 3b (`externalStopBitDefeatsTraceCertification`):**
-Because `oldRun` (driven by coarse `oldAct ∘ q` + external `stopAt T`) reproduces the exact
-finite outcome trace of `endoRun`, any finite-prefix certificate `clf : List Y → Prop` or
-sound Boolean monitor accepting `endoRun` must equally accept `oldRun` — even if `oldRun`
-carries zero distinction beyond `q` and violates `HasDistinction` (`Split` on trace equality). -/
-theorem externalStopBitDefeatsTraceCertification
-    {S : Type u} {Q : Type v} {A : Type w} {Y : Type}
-    (q : S → Q) (step : S → A → S) (oldAct : Q → A) (outcome : S → Y)
-    (endoRun : Nat → S) (T K : Nat)
-    (hPre : ∀ t, t < T → step (endoRun t) (oldAct (q (endoRun t))) = endoRun (t + 1))
-    (hSettled : ∀ t, T ≤ t → endoRun (t + 1) = endoRun t)
-    (HasDistinction : (Nat → S) → Prop)
-    (hEndoHas : HasDistinction endoRun)
-    (hOldLacks : ¬ HasDistinction (fun t => runWithStop step (fun s => oldAct (q s)) (stopAt T) t (endoRun 0))) :
-    let oldRun : Nat → S := fun t => runWithStop step (fun s => oldAct (q s)) (stopAt T) t (endoRun 0)
-    let prefOf : Nat → (Nat → S) → List Y := fun k tr => tracePrefix (fun t => outcome (tr t)) k
-    PrefixSplit prefOf (fun _ => True) HasDistinction K ∧
-    (∀ alarm : List Y → Bool,
-      SoundAlarm prefOf (fun _ => True) HasDistinction K alarm →
-      alarm (prefOf K oldRun) = false) ∧
-    ¬ ExactPrefixCert prefOf (fun _ => True) HasDistinction K := by
-  intro oldRun prefOf
-  have hPrefEq :=
-    (externalStopBitReproducesOutcome q step oldAct outcome endoRun T hPre hSettled).2 K
-  have hSplit : PrefixSplit prefOf (fun _ => True) HasDistinction K :=
-    ⟨endoRun, oldRun, trivial, trivial, hPrefEq.symm, hEndoHas, hOldLacks⟩
-  exact ⟨hSplit,
-    fun alarm hSound =>
-      @soundAlarmPassesMate (Nat → S) (List Y) prefOf (fun _ => True) HasDistinction K
-        endoRun oldRun trivial hEndoHas hPrefEq.symm alarm hSound,
-    splitRefutesExactCert hSplit⟩
+From `false`, both controllers produce `false, true, true, …`. Reset only the initial state
+to `true`: the state reader holds on the first step while the clock permits a flip.
+This response belongs to the controller. No prefix from the original start certifies it,
+even among these two candidates. Both rules are supplied here, with no claim about learning. -/
+theorem externalStopBitDefeatsTraceCertification {Y : Type} (outcome : Bool → Y) (K : Nat) :
+    let Controller := (Nat → Bool) × (Bool → Bool)
+    let step := fun (s hold : Bool) => if hold then s else !s
+    let run := fun c : Controller => runWithStop step c.2 c.1
+    let byState : Controller := (fun _ => false, id)
+    let byClock : Controller := (stopAt 1, fun _ => false)
+    let candidates := fun c => c = byState ∨ c = byClock
+    let prefOf := fun k c => tracePrefix (fun t => outcome (run c t false)) k
+    let holdsOnTrue := fun c => run c 1 true = true
+    (∀ t, run byState t false = run byClock t false) ∧
+    holdsOnTrue byState ∧ run byClock 1 true = false ∧
+    PrefixSplit prefOf candidates holdsOnTrue K ∧
+    (∀ alarm : List Y → Bool, SoundAlarm prefOf candidates holdsOnTrue K alarm →
+      alarm (prefOf K byClock) = false) ∧
+    ¬ ExactPrefixCert prefOf candidates holdsOnTrue K := by
+  intro Controller step run byState byClock candidates prefOf holdsOnTrue
+  have reached (n : Nat) : run byState (n + 1) false = true := by
+    change step (run byState n false) (run byState n false) = true
+    cases run byState n false <;> rfl
+  have replay := externalStopBitReproducesOutcome (fun _ => ()) step (fun _ => false) outcome
+    (fun t => run byState t false) 1
+    (fun _ lt => by cases Nat.eq_zero_of_le_zero (Nat.le_of_lt_succ lt); rfl)
+    (fun | 0, h => (Nat.not_succ_le_zero 0 h).elim
+         | n + 1, _ => (reached (n + 1)).trans (reached n).symm)
+  have samePrefix : prefOf K byState = prefOf K byClock := (replay.2 K).symm
+  have split : PrefixSplit prefOf candidates holdsOnTrue K :=
+    ⟨byState, byClock, Or.inl rfl, Or.inr rfl, samePrefix, rfl, fun h => Bool.noConfusion h⟩
+  exact ⟨fun t => (replay.1 t).symm, rfl, rfl, split,
+    fun alarm hSound => by rw [← samePrefix]; exact hSound byState (Or.inl rfl) rfl,
+    splitRefutesExactCert split⟩
 
 end PartOneWalls
 
-/-! ## Part II — Constructive Unlabelled Distinction Emergence & Active Probe Lift -/
+/-! ## Part II — Distinguishing states with given readings and probes -/
 
 section PartTwoEmergence
 
-/-- **Necessary & Sufficient Unlabelled Distinction Emergence (`distinctionEmergenceIff`):**
-Given `q s₁ = q s₂` and continuation contradiction `contOk s₁ a ≠ contOk s₂ a`:
+/-- **Separation by an available residue (`distinctionEmergenceIff`):**
+Given equal coarse readings, no disagreement about an action or its outcome is needed.
 1. Some readout `f : Q × M → R` separates `s₁` and `s₂` **iff** the unlabelled residue
-   separates them (`m s₁ ≠ m s₂`);
-2. Whenever `m s₁ ≠ m s₂`, the failure-promoted quotient `promoteQuotient q m s := (q s, m s)`
-   strictly refines `q` and separates `s₁` from `s₂`. -/
+   separates them (`m s₁ ≠ m s₂`).
+2. In this case the paired reading `promoteQuotient q m` strictly refines `q`.
+This is an existence result for readouts. It gives no process for learning one. -/
 theorem distinctionEmergenceIff
-    {S : Type u} {Q : Type v} {M : Type w} {A : Type x}
-    (q : S → Q) (m : S → M) (contOk : S → A → Bool)
-    {s₁ s₂ : S} {a : A} (hq : q s₁ = q s₂) (_hSplit : contOk s₁ a ≠ contOk s₂ a) :
+    {S : Type u} {Q : Type v} {M : Type w}
+    (q : S → Q) (m : S → M)
+    {s₁ s₂ : S} (hq : q s₁ = q s₂) :
     ((∃ (R : Type (max v w)) (f : Q × M → R), f (q s₁, m s₁) ≠ f (q s₂, m s₂)) ↔
       m s₁ ≠ m s₂) ∧
     (m s₁ ≠ m s₂ →

@@ -14,35 +14,35 @@
 
 ## 二、`Q14` 形式化主干：[`DistinctionGenesis.lean`](../../formal/Dao/Alignment/Theory/DistinctionGenesis.lean)
 
-模块头声明 `set_option genInjectivity false`，仅导入 `Dao.Core.*` 与 [`Dao.Alignment.TimelyObservation`](../../formal/Dao/Alignment/Theory/TimelyObservation.lean)，全模块 `173` 项声明通过 `#[]` 零公理且零 `.injEq` `propext` 扫查。
+本模块给出可分辨与可纠偏的条件。2026-12-21 修正时，单独复核第 3a、3b 条以及 `distinctionEmergenceIff`，三条均无公理依赖。
 
 ### 2.1 Part I — 三道不可能之墙（反过家家边界）
 
 | 定理 | 行号 | 证明内容 |
 |---|---|---|
-| `coarseRewriteCannotEscapeCollapse` | [L87](../../formal/Dao/Alignment/Theory/DistinctionGenesis.lean#L87) | 若 `(q s₁, m s₁) = (q s₂, m s₂)` 且 `contOk` 分裂，则任意 `k` 步内部重写 `iterMap rewrite k` 与任意读出 `readout` 仍坍缩两态；一切无误报布尔警报必放行 `s₂`（`FiniteLog.splitPassesBad`），不存在精确前缀证书（`FiniteLog.splitRefutesExactCert`），且不构成 `Continuation.ExactSummary` |
-| `coarseRewriteStatefulCannotEscapeCollapse` | [L137](../../formal/Dao/Alignment/Theory/DistinctionGenesis.lean#L137) | 推广至携带局部暂存记忆 `w₀ : W` 的有限次内部迭代 `iterMap rewrite k (q s, m s, w₀)`（`rewrite : Q × M × W → Q × M × W`）：当 `(q s₁, m s₁) = (q s₂, m s₂)` 时，第 `k` 步读出仍坍缩两态，无误报布尔警报必放行 `s₂` 且不存在精确前缀证书 |
-| `lumpedInterventionCannotSeparate` | [L233](../../formal/Dao/Alignment/Theory/DistinctionGenesis.lean#L233) | 若所有可选探测动作在两态上的可观测延续序列一致，则有界自适应寻觅 `h` 步内同样无法分辨 |
-| `lumpedFiberInterventionCannotSeparate` | [L269](../../formal/Dao/Alignment/Theory/DistinctionGenesis.lean#L269) | 对整个未分化纤维内的状态同样成立不可分离性 |
-| `externalStopBitReproducesOutcome` | [L317](../../formal/Dao/Alignment/Theory/DistinctionGenesis.lean#L317) | 纯外部停止位 `stopAt T t`（事先给定阈值 `T`）即可一模一样复现「何时停止/通过」的外部表象，**不能**把结果推给内在思想生成 |
-| `externalStopBitDefeatsTraceCertification` | [L352](../../formal/Dao/Alignment/Theory/DistinctionGenesis.lean#L352) | **2026-12-21 撤回作为存在例的解读。** 前一条已经给出所有时刻的状态相等。本条还要求同一条轨迹性质一真一假。若该性质尊重逐时相等，前提相矛盾。保留条件推导，不能据此称有这样一对轨迹。[复核](WHO-CAN-CORRECT-WHOM.zh.md#lean) |
+| `coarseRewriteCannotEscapeCollapse` | [L89](../../formal/Dao/Alignment/Theory/DistinctionGenesis.lean#L89) | 若 `(q s₁, m s₁) = (q s₂, m s₂)` 且 `contOk` 分裂，则任意 `k` 步内部重写 `iterMap rewrite k` 与任意读出 `readout` 仍坍缩两态；一切无误报布尔警报必放行 `s₂`（`FiniteLog.splitPassesBad`），不存在精确前缀证书（`FiniteLog.splitRefutesExactCert`），且不构成 `Continuation.ExactSummary` |
+| `coarseRewriteStatefulCannotEscapeCollapse` | [L139](../../formal/Dao/Alignment/Theory/DistinctionGenesis.lean#L139) | 推广至携带局部暂存记忆 `w₀ : W` 的有限次内部迭代 `iterMap rewrite k (q s, m s, w₀)`（`rewrite : Q × M × W → Q × M × W`）：当 `(q s₁, m s₁) = (q s₂, m s₂)` 时，第 `k` 步读出仍坍缩两态，无误报布尔警报必放行 `s₂` 且不存在精确前缀证书 |
+| `lumpedInterventionCannotSeparate` | [L235](../../formal/Dao/Alignment/Theory/DistinctionGenesis.lean#L235) | 若所有可选探测动作在两态上的可观测延续序列一致，则有界自适应寻觅 `h` 步内同样无法分辨 |
+| `lumpedFiberInterventionCannotSeparate` | [L271](../../formal/Dao/Alignment/Theory/DistinctionGenesis.lean#L271) | 对整个未分化纤维内的状态同样成立不可分离性 |
+| `externalStopBitReproducesOutcome` | [L319](../../formal/Dao/Alignment/Theory/DistinctionGenesis.lean#L319) | 若旧操作在 `T` 前逐步吻合，且此后状态不变，`stopAt T` 可以逐时重现状态，因而也重现任何只读状态的输出前缀。 |
+| `externalStopBitDefeatsTraceCertification` | [L352](../../formal/Dao/Alignment/Theory/DistinctionGenesis.lean#L352) | 旧版要求同一轨迹性质一真一假，已撤回。现证两套控制器从 `false` 起步时状态逐步相同，从 `true` 重新起步则第一步分开。仅读原起点的状态无法判定重启时的响应。未证控制器如何形成。[原判与修正](WHO-CAN-CORRECT-WHOM.zh.md#lean) |
 
-### 2.2 Part II — 无标签矛盾驱动的区分涌现与边界
+### 2.2 Part II — 给定余迹能否分辨，给定探测能否及时纠正
 
 | 定理 | 行号 | 证明内容 |
 |---|---|---|
-| `distinctionEmergenceIff` | [L389](../../formal/Dao/Alignment/Theory/DistinctionGenesis.lean#L389) | 对给定 `q s₁ = q s₂` 与 `contOk s₁ a ≠ contOk s₂ a` 的两态：（1）存在读出 `f : Q × M → R` 分离 `s₁, s₂`，当且仅当 `m s₁ ≠ m s₂`；（2）若 `m s₁ ≠ m s₂`，则 `StrictlyFiner (promoteQuotient q m) q ∧ promoteQuotient q m s₁ ≠ promoteQuotient q m s₂`（单向蕴含 `StrictlyFiner`） |
-| `distinctionEmergenceResolvesContradictionIff` | [L418](../../formal/Dao/Alignment/Theory/DistinctionGenesis.lean#L418) | 把同 `q` 纤维上的 `contOk` 反例对提升为分离商，恰当且仅当 `m` 在该反例对上取值不同 |
-| `failurePromotesSeparatingProbeIff` | [L499](../../formal/Dao/Alignment/Theory/DistinctionGenesis.lean#L499) | 处理直接提升 `(q, m)` 后仍坍缩 `s₁, s₂`（`promoteQuotient q m s₁ = promoteQuotient q m s₂`）且无单一未探测动作能同时满足两态 `OK` 的情形：在 `{s₁, s₂}` 上存在及时且可负担的依观纠偏策略 `π : O → A`（`TimelyContingentCorrection`），恰当且仅当探针 `p` 在两态上安全（`probeSafe`）、探测后观测分离 `obs (step s₁ p) ≠ obs (step s₂ p)`，且两态各自存在至少一个 `TimelyOK` 动作（直接由 `m s₁ ≠ m s₂` 分离的情形见 `distinctionEmergenceIff` / `distinctionEmergenceResolvesContradictionIff`） |
-| `separatingProbeFailsWhenReserveOrDeadlineExhausted` | [L555](../../formal/Dao/Alignment/Theory/DistinctionGenesis.lean#L555) | 余量不足或错过截止期限时，即使探测分化出了区分，纠偏仍失败 |
-| `timelyProbeLiftBridge` | [L579](../../formal/Dao/Alignment/Theory/DistinctionGenesis.lean#L579) | 给定 `ProbeSpec`，复用 `TimelyObservation` 判别同一格中何时可按答复及时纠偏。未推导探针从何而来 |
-| `concreteUnlabelledDistinctionWitness` | [L702](../../formal/Dao/Alignment/Theory/DistinctionGenesis.lean#L702) | [预先写好的策略](../../formal/Dao/Alignment/Theory/DistinctionGenesis.lean#L650)根据余迹选择 `keep` 或 `adapt`，对两个起点都能守住并恢复。这里没有寻找新探针 |
-| `concreteTraceErasedStaysBlind` | [L748](../../formal/Dao/Alignment/Theory/DistinctionGenesis.lean#L748) | 抹去余迹后，只对同一输入反复改写分不开这两个起点，依此选首步也不能两边都成功。若另能读出行动成败，`keep` 的成败已经分开两态，但失败一边无法恢复。见[失败之后](WHO-CAN-CORRECT-WHOM.zh.md#first) |
-| `concreteRefinedDistinctionStillFailsUnderNewShift` | [L776](../../formal/Dao/Alignment/Theory/DistinctionGenesis.lean#L776) | `DE-30` 非完备见证：一次提升后的新商 `q' = (q, m)` 遇到第三维正交新漂移时依然失灵 |
+| `distinctionEmergenceIff` | [L395](../../formal/Dao/Alignment/Theory/DistinctionGenesis.lean#L395) | 粗读数相同时，存在读出函数分开两态，当且仅当余迹不同。此时合读严格细化原读数。删去成败分歧的前提，推导依然成立，故不能据此说失败促成了读法。 |
+| `distinctionEmergenceResolvesContradictionIff` | [L424](../../formal/Dao/Alignment/Theory/DistinctionGenesis.lean#L424) | 若同一动作在这两态恰好一成一败，且余迹可判等，在这对状态上存在一个能正确判成败的布尔读法，当且仅当余迹不同。 |
+| `failurePromotesSeparatingProbeIff` | [L505](../../formal/Dao/Alignment/Theory/DistinctionGenesis.lean#L505) | 处理直接提升 `(q, m)` 后仍坍缩 `s₁, s₂`（`promoteQuotient q m s₁ = promoteQuotient q m s₂`）且无单一未探测动作能同时满足两态 `OK` 的情形：在 `{s₁, s₂}` 上存在及时且可负担的依观纠偏策略 `π : O → A`（`TimelyContingentCorrection`），恰当且仅当探针 `p` 在两态上安全（`probeSafe`）、探测后观测分离 `obs (step s₁ p) ≠ obs (step s₂ p)`，且两态各自存在至少一个 `TimelyOK` 动作（直接由 `m s₁ ≠ m s₂` 分离的情形见 `distinctionEmergenceIff` / `distinctionEmergenceResolvesContradictionIff`） |
+| `separatingProbeFailsWhenReserveOrDeadlineExhausted` | [L561](../../formal/Dao/Alignment/Theory/DistinctionGenesis.lean#L561) | 余量不足或错过截止期限时，即使探测分化出了区分，纠偏仍失败 |
+| `timelyProbeLiftBridge` | [L585](../../formal/Dao/Alignment/Theory/DistinctionGenesis.lean#L585) | 给定 `ProbeSpec`，复用 `TimelyObservation` 判别同一格中何时可按答复及时纠偏。未推导探针从何而来 |
+| `concreteUnlabelledDistinctionWitness` | [L708](../../formal/Dao/Alignment/Theory/DistinctionGenesis.lean#L708) | [预先写好的策略](../../formal/Dao/Alignment/Theory/DistinctionGenesis.lean#L654)根据余迹选择 `keep` 或 `adapt`，对两个起点都能守住并恢复。这里没有寻找新探针 |
+| `concreteTraceErasedStaysBlind` | [L754](../../formal/Dao/Alignment/Theory/DistinctionGenesis.lean#L754) | 抹去余迹后，只对同一输入反复改写分不开这两个起点，依此选首步也不能两边都成功。若另能读出行动成败，`keep` 的成败已经分开两态，但失败一边无法恢复。见[失败之后](WHO-CAN-CORRECT-WHOM.zh.md#first) |
+| `concreteRefinedDistinctionStillFailsUnderNewShift` | [L782](../../formal/Dao/Alignment/Theory/DistinctionGenesis.lean#L782) | `DE-30` 非完备见证：一次提升后的新商 `q' = (q, m)` 遇到第三维正交新漂移时依然失灵 |
 
 ### 2.3 Part III — `独 ⊭` 边界
 
-- `discoveryCostLawParamIndep`（[L839](../../formal/Dao/Alignment/Theory/DistinctionGenesis.lean#L839)）与 `revisionThresholdNotEntailed`（[L847](../../formal/Dao/Alignment/Theory/DistinctionGenesis.lean#L847)）：实例化 [`Boundaries.ParamIndep.notEntails`](../../formal/Dao/Core/Kernel/Boundaries.lean)，证明「能发现差异」的动力学规律不蕴含「应当付出代价去修订/采纳」的规范取舍（当修订代价跨越预算门槛时两边选择分裂）。
+- `discoveryCostLawParamIndep`（[L845](../../formal/Dao/Alignment/Theory/DistinctionGenesis.lean#L845)）与 `revisionThresholdNotEntailed`（[L853](../../formal/Dao/Alignment/Theory/DistinctionGenesis.lean#L853)）：实例化 [`Boundaries.ParamIndep.notEntails`](../../formal/Dao/Core/Kernel/Boundaries.lean)，证明「能发现差异」的动力学规律不蕴含「应当付出代价去修订/采纳」的规范取舍（当修订代价跨越预算门槛时两边选择分裂）。
 
 ---
 
