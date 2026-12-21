@@ -1,6 +1,6 @@
 {
   "schema_version": "wen-atlas-dynamics-v1",
-  "total_leaf_modules": 149,
+  "total_leaf_modules": 151,
   "modules": [
     "Dao.Alignment.Bridges.Mechanistic",
     "Dao.Alignment.Evidence.RealHarmSplitBridge",
@@ -46,6 +46,7 @@
     "Dao.Alignment.Theory.OnlineHandoff",
     "Dao.Alignment.Theory.ReviewDepth",
     "Dao.Alignment.Theory.Revision",
+    "Dao.Alignment.Theory.SignalResponse",
     "Dao.Alignment.Theory.StockUnitBridge",
     "Dao.Alignment.Theory.TimelyObservation",
     "Dao.Alignment.Theory.UnitFormation",
@@ -134,6 +135,7 @@
     "Dao.Core.Structure.GroupFactorization",
     "Dao.Core.Structure.HeytingCoproduct",
     "Dao.Core.Structure.HorizonAtlas",
+    "Dao.Core.Structure.JointChoice",
     "Dao.Core.Structure.MacroUnit",
     "Dao.Core.Structure.OrderAndCycles",
     "Dao.Core.Structure.SelfReferenceBoundary",
@@ -1048,16 +1050,22 @@
       "rank": "Core",
       "family": "04_boundary_gluing_feedback",
       "title": "宏观单元与扭环反例",
-      "summary": "Framed webs gluing local steps into exact macro horizons; twisted-ring counterexample when gluing fails.",
+      "summary": "Framed webs gluing local steps into exact macro horizons; twisted-ring counterexample when gluing fails. For a fixed local decision per reading, two tasks compose by retaining joint assignments on their overlap. Affordable replacement for every partner tests the budget at each exposed assignment. With a reset each round and uncapped carry, all possible ordered bills must clear once and restore the initial balance.",
       "modules": [
-        "Dao.Core.Structure.MacroUnit"
+        "Dao.Core.Structure.MacroUnit",
+        "Dao.Core.Structure.JointChoice"
       ],
       "lean_anchors": [
         "Dao.Core.Structure.MacroUnit.FramedWeb",
         "Dao.Core.Structure.MacroUnit.ExactHorizon",
         "Dao.Core.Structure.MacroUnit.LocalStepsGlue",
         "Dao.Core.Structure.MacroUnit.fiberLiftIffObservedExact",
-        "Dao.Core.Structure.MacroUnit.twistedRingRefutesWithoutGlue"
+        "Dao.Core.Structure.MacroUnit.twistedRingRefutesWithoutGlue",
+        "Dao.Core.Structure.JointChoice.joinIff",
+        "Dao.Core.Structure.JointChoice.allPartnersIff",
+        "Dao.Core.Structure.JointChoice.Renewal.foreverIff",
+        "Dao.Core.Structure.JointChoice.Renewal.sustainsIff",
+        "Dao.Core.Structure.JointChoice.Renewal.repeatJointIff"
       ],
       "pillar": "P3",
       "wall": "none",
@@ -4003,16 +4011,19 @@
       "rank": "Alignment",
       "family": "04_boundary_gluing_feedback",
       "title": "反馈切漩涡与零异议不可证",
-      "summary": "Matched feedback cutting guard vortices, zero-dissent non-certification, fourth-edge necessity, and hysteresis refutation.",
+      "summary": "Matched feedback cutting guard vortices, zero-dissent non-certification, fourth-edge necessity, and hysteresis refutation. With decidable signal equality and all deterministic receivers, agreement on every finite reply script is equivalent to agreement on whether intervention ever occurs. Silence after closure can hide either repair or lost reporting.",
       "modules": [
-        "Dao.Alignment.Theory.VortexAndRepair"
+        "Dao.Alignment.Theory.VortexAndRepair",
+        "Dao.Alignment.Theory.SignalResponse"
       ],
       "lean_anchors": [
         "Dao.Alignment.Theory.VortexAndRepair.matchedFeedbackCutVortexIff",
         "Dao.Alignment.Theory.VortexAndRepair.guardZeroDissentCannotCertify",
         "Dao.Alignment.Theory.VortexAndRepair.guardFourthEdgeNecessary",
         "Dao.Alignment.Theory.VortexAndRepair.mandatoryHysteresisAdmits",
-        "Dao.Alignment.Theory.VortexAndRepair.reservesRefutesMandatoryHysteresis"
+        "Dao.Alignment.Theory.VortexAndRepair.reservesRefutesMandatoryHysteresis",
+        "Dao.Alignment.Theory.SignalResponse.sameIffEveryReceiver",
+        "Dao.Alignment.Theory.SignalResponse.Incident.silenceAfterClosure"
       ],
       "pillar": "P2",
       "wall": "W1",

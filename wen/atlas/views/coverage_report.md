@@ -2,10 +2,10 @@
 
 ## Summary
 
-- Leaf Lean modules covered: **149/149**
+- Leaf Lean modules covered: **151/151**
 - Import-only modules outside the leaf count: `Dao.Core.Kernel`, `Dao.Core.Spine`
 - Dynamics catalog entries: **214** (mapped: **209**, `unmapped_yet`: **5**)
-- Lean anchors verified: **1347/1347**
+- Lean anchors verified: **1354/1354**
 - Glyphs: **514** | Senses: **2110** | Compounds: **165** | Specimens: **20**
 - L3 Laws: **36** (`law_formula` 31, `wall_law` 2, `instance_binding` 3) | L4 Lowering Contracts: **6** (`L4_machine_refinement` 5, `L4_meta_index` 1)
 - Edges: intra **2154**, inter **1095**, sense→dynamic **1055**, dynamic_relations **349** (isolated dynamics: **0**)
@@ -99,6 +99,7 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 | `Dao.Alignment.Theory.OnlineHandoff` | Alignment | `zero` | `D-ALN-018` | 5 |
 | `Dao.Alignment.Theory.ReviewDepth` | Alignment | `zero` | `D-ALN-007` | 3 |
 | `Dao.Alignment.Theory.Revision` | Alignment | `zero` | `D-ALN-007` | 3 |
+| `Dao.Alignment.Theory.SignalResponse` | Alignment | `zero` | `D-ALN-053` | 5 |
 | `Dao.Alignment.Theory.StockUnitBridge` | Alignment | `zero` | `D-ALN-054`, `D-XMOD-011` | 29 |
 | `Dao.Alignment.Theory.TimelyObservation` | Alignment | `zero` | `D-ALN-001` | 4 |
 | `Dao.Alignment.Theory.UnitFormation` | Alignment | `zero` | `D-ALN-054`, `D-XMOD-011` | 29 |
@@ -187,6 +188,7 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 | `Dao.Core.Structure.GroupFactorization` | Core | `zero` | `D-CORE-039` | 2 |
 | `Dao.Core.Structure.HeytingCoproduct` | Core | `zero` | `D-CORE-037`, `D-CORE-077` | 10 |
 | `Dao.Core.Structure.HorizonAtlas` | Core | `zero` | `D-CORE-045`, `D-CORE-046`, `D-XMOD-002` | 14 |
+| `Dao.Core.Structure.JointChoice` | Core | `zero` | `D-CORE-044` | 8 |
 | `Dao.Core.Structure.MacroUnit` | Core | `zero` | `D-CORE-044` | 8 |
 | `Dao.Core.Structure.OrderAndCycles` | Core | `zero` | `D-CORE-035`, `D-CORE-036`, `D-CORE-071`, `D-CORE-072`, `D-XMOD-004` | 20 |
 | `Dao.Core.Structure.SelfReferenceBoundary` | Core | `zero` | `D-CORE-055` | 3 |

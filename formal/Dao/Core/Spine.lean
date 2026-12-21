@@ -16,6 +16,7 @@ import Dao.Core.Structure.DynamicWriteGraph
 import Dao.Core.Structure.GroupFactorization
 import Dao.Core.Structure.HeytingCoproduct
 import Dao.Core.Structure.HorizonAtlas
+import Dao.Core.Structure.JointChoice
 import Dao.Core.Structure.MacroUnit
 import Dao.Core.Structure.OrderAndCycles
 import Dao.Core.Structure.SelfReferenceBoundary
