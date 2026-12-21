@@ -1,33 +1,74 @@
-//! Check both readings of the new unit, including its hidden proof.
+//! Check both readings of each new unit, including its hidden proofs.
 
-use alloc::{format, string::String};
-use daoli_wen_li::{WenLiLaw, Xing};
-use daoli_wen_ti::{Fuel, Store, Zi};
+use alloc::{format, string::String, vec::Vec};
+use daoli_wen_li::WenLiLaw;
+use daoli_wen_ti::{FaceId, Fuel, RootId, Store};
 
-use crate::{admit_source, zi_to_wenz, Skin, SkinSideTable, STEP_BUDGET};
+use crate::{
+    admit_source, admit_unit, parse_wenz, zi_to_wenz, Skin, SkinError, SkinSideTable, STEP_BUDGET,
+};
 
 const BOOTSTRAP: &str = include_str!("../../../../../wen-native/00_c0_bootstrap.wenz");
+pub(super) const MAX_UNITS: usize = 4;
 
-fn read(source: &str, skin: Skin) -> Result<(Zi<Xing>, SkinSideTable), String> {
+struct UnitSeal {
+    id: String,
+    face: FaceId,
+    root: RootId,
+}
+
+fn read(source: &str, skin: Skin) -> Result<(String, Vec<UnitSeal>), String> {
+    let edition = match skin {
+        Skin::Zh => "中文原稿",
+        Skin::En => "英文回读稿",
+    };
+    let units = parse_wenz(source, skin).map_err(|e| format!("{edition}未通过核验，{e}"))?;
+    if !(1..=MAX_UNITS).contains(&units.len()) {
+        return Err(format!(
+            "{edition}须有 1 至 {MAX_UNITS} 篇，实际读到 {} 篇。",
+            units.len()
+        ));
+    }
+
     let mut store = Store::new(WenLiLaw);
     let mut names = SkinSideTable::new();
     let mut fuel = Fuel::new(STEP_BUDGET);
     admit_source(&mut store, &mut names, BOOTSTRAP, Skin::Zh, &mut fuel)
         .map_err(|e| format!("《文》基础篇未通过核验，{e}"))?;
 
-    let edition = match skin {
-        Skin::Zh => "中文原稿",
-        Skin::En => "英文回读稿",
-    };
-    let receipts = admit_source(&mut store, &mut names, source, skin, &mut fuel)
-        .map_err(|e| format!("{edition}未通过核验，{e}"))?;
-    let [receipt] = receipts.as_slice() else {
-        return Err(format!("{edition}须恰有一篇，实际读到 {} 篇。", receipts.len()));
-    };
-    let unit = store
-        .get(receipt.face)
-        .ok_or_else(|| format!("{edition}入库后找不到对应的子篇。"))?;
-    Ok((unit.clone(), names))
+    // Only previously admitted units are in scope. The shared name table
+    // rejects duplicate unit ids, public faces and declaration names.
+    let mut english = String::new();
+    let mut seals = Vec::with_capacity(units.len());
+    for unit in units {
+        let receipt = admit_unit(&mut store, &mut names, &unit, &mut fuel).map_err(|e| {
+            if let SkinError::Table { .. } = e {
+                format!(
+                    "{edition}「{}」未通过核验，请检查篇名、声明名或公开内容是否重复。\
+                     仅改名或改写隐藏的证明，公开内容仍然相同。{e}",
+                    unit.id
+                )
+            } else {
+                format!("{edition}未通过核验，{e}")
+            }
+        })?;
+        let zi = names
+            .unit_by_id(&unit.id)
+            .filter(|n| n.face == receipt.face)
+            .and_then(|n| store.get(n.face))
+            .ok_or_else(|| format!("{edition}「{}」与入库收据不符。", unit.id))?;
+        if skin == Skin::Zh {
+            let printed =
+                zi_to_wenz(&names, zi, Skin::En).map_err(|e| format!("无法印成英文括号稿，{e}"))?;
+            english.push_str(&printed);
+        }
+        seals.push(UnitSeal {
+            id: unit.id,
+            face: zi.face_hash(),
+            root: zi.root(),
+        });
+    }
+    Ok((english, seals))
 }
 
 fn hex(bytes: &[u8; 32]) -> String {
@@ -41,23 +82,30 @@ fn hex(bytes: &[u8; 32]) -> String {
 }
 
 pub(super) fn seal(native: &str) -> Result<(String, String, String), String> {
-    // Release the first reading and its names before rebuilding from scratch.
-    let (english, face, root) = {
-        let (unit, names) = read(native, Skin::Zh)?;
-        let english =
-            zi_to_wenz(&names, &unit, Skin::En).map_err(|e| format!("无法印成英文括号稿，{e}"))?;
-        (english, unit.face_hash(), unit.root())
-    };
-    let (unit, _) = read(&english, Skin::En)?;
-    if unit.face_hash() != face {
-        return Err(String::from("英文回读后，子篇的公开内容与中文原稿不符。"));
+    let (english, original) = read(native, Skin::Zh)?;
+    let (_, replay) = read(&english, Skin::En)?;
+    if original.len() != replay.len() {
+        return Err(String::from("英文回读后，篇数与中文原稿不符。"));
     }
-    if unit.root() != root {
-        return Err(String::from(
-            "英文回读后，公开内容相同，含证明的全篇却与中文原稿不符。",
-        ));
+    let mut faces = Vec::new();
+    let mut roots = Vec::new();
+    for (a, b) in original.iter().zip(&replay) {
+        if a.id != b.id {
+            return Err(format!("英文回读后，「{}」的篇名或次序与中文原稿不符。", a.id));
+        }
+        if a.face != b.face {
+            return Err(format!("英文回读后，「{}」的公开内容与中文原稿不符。", a.id));
+        }
+        if a.root != b.root {
+            return Err(format!(
+                "英文回读后，「{}」公开内容相同，含证明的全篇却与中文原稿不符。",
+                a.id
+            ));
+        }
+        faces.push(hex(&a.face.0));
+        roots.push(hex(&a.root.0));
     }
-    Ok((english, hex(&face.0), hex(&root.0)))
+    Ok((english, faces.join("\n"), roots.join("\n")))
 }
 
 #[cfg(test)]
@@ -75,6 +123,37 @@ mod tests {
 
     const UNIT: &str = r#"(子 ART|"自同"|"Self"
         (出 律 藏 自同律|self_eq (理) ([x : 数]) : ((@ 同 1) 数 x x) := ((@ 同反 1) 数 x)))"#;
+
+    const NEXT: &str = r#"(子 NEXT|"继同"|"Next"
+        (出 律 藏 继同律|next_eq (理) ([x : 数]) : ((@ 同 1) 数 (数继 x) (数继 x)) := (自同律 (数继 x))))"#;
+
+    #[test]
+    fn the_second_hidden_proof_imports_the_first_law() {
+        let (english, faces, roots) = seal(&alloc::format!("{UNIT}\n{NEXT}")).unwrap();
+        let (first, face, root) = seal(UNIT).unwrap();
+        let second = english.strip_prefix(&first).unwrap();
+        assert!(second.starts_with("(zi NEXT|"));
+        assert!(second.contains("(self_eq (Nat.succ x))"));
+        assert!(seal(NEXT).unwrap_err().contains("自同律"));
+
+        // This proof needs no earlier unit. Only the second root changes.
+        let direct = NEXT.replace("(自同律 (数继 x))", "((@ 同反 1) 数 (数继 x))");
+        let (_, next_face, direct_root) = seal(&direct).unwrap();
+        assert_eq!(faces, alloc::format!("{face}\n{next_face}"));
+        let (first_root, imported_root) = roots.split_once('\n').unwrap();
+        assert_eq!(first_root, root);
+        assert_eq!(imported_root.len(), 64);
+        assert_ne!(imported_root, direct_root);
+        assert_ne!(imported_root, first_root);
+    }
+
+    #[test]
+    fn duplicate_ids_and_faces_do_not_reuse_an_earlier_receipt() {
+        for duplicate in [NEXT.replace("NEXT", "ART"), NEXT.replace("(数继 x)", "x")] {
+            let err = seal(&alloc::format!("{UNIT}\n{duplicate}")).unwrap_err();
+            assert!(err.contains("重复"), "{err}");
+        }
+    }
 
     #[test]
     fn prints_only_the_new_unit_and_preserves_the_hidden_derivation() {

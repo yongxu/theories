@@ -1,10 +1,13 @@
 //! A bounded authoring fragment for endomorphisms. See ART.zh.md.
+mod derive;
 mod expr;
 mod gap;
+mod grammar;
 mod ground;
 mod make;
 mod number;
 mod order;
+mod pattern;
 mod proof;
 mod reuse;
 mod seal;
@@ -17,7 +20,9 @@ use expr::{Definition, Expr, Form, Scope};
 pub struct Page {
     pub chinese: String,
     pub english: String,
+    /// One public identity per chapter, in order, separated by newlines.
     pub face: String,
+    /// Corresponding identities including the proofs.
     pub root: String,
     pub readings: Vec<Reading>,
 }
@@ -171,7 +176,7 @@ impl Scope {
         } else {
             return Err("请用甲标出空位。两处空位分别用甲、乙标出。".into());
         };
-        let symbols = "∘▷◁⨟⋆⋄⊙⊗⊕⋅·★◇⊚∗⊳≫≪→←↦↝⨾⟶⁰¹²³⁴⁵⁶⁷⁸⁹′″";
+        let symbols = pattern::SIGNS;
         let word =
             !unary && (1..=16).contains(&sign.len()) && sign.bytes().all(|c| c.is_ascii_alphabetic());
         let han = sign.chars().all(|c| matches!(c, '一'..='鿿'))
@@ -230,7 +235,10 @@ fn used(path: &[usize], names: &[&str]) -> Read<()> {
     Ok(())
 }
 
+#[derive(Clone)]
 struct Pair {
+    // A named predicate stays a real call in the native proposition.
+    call: Option<(usize, Vec<Expr>)>,
     a: Expr,
     b: Expr,
     left: Vec<usize>,
@@ -240,26 +248,50 @@ struct Pair {
 impl Pair {
     fn parse(scope: &Scope, slots: &[&str], text: &str) -> Read<Self> {
         let text = text.trim();
-        let (l, r) = text
-            .split_once(['=', '＝'])
-            .or_else(|| text.strip_suffix("同功")?.split_once('与'))
-            .ok_or("请用「甲与乙同功」或「甲 = 乙」比较两法。")?;
-        let a = scope.read(l, slots)?;
-        let b = scope.read(r, slots)?;
+        if let Some((l, r)) = text.split_once(['=', '＝']) {
+            return Self::new(scope, scope.read(l, slots)?, scope.read(r, slots)?, None);
+        }
+        if let Some((l, r)) = text.strip_suffix("同功").and_then(|t| t.split_once('与')) {
+            match (scope.read(l, slots), scope.read(r, slots)) {
+                (Ok(a), Ok(b)) => {
+                    scope.check_builtin(slots, text)?;
+                    return Self::new(scope, a, b, None);
+                }
+                (Err(e), _) | (_, Err(e)) if !scope.grammar.has_sentences() => return Err(e),
+                _ => {}
+            }
+        }
+        scope.read_sentence(slots, text)
+    }
+
+    fn new(scope: &Scope, a: Expr, b: Expr, call: Option<(usize, Vec<Expr>)>) -> Read<Self> {
         Ok(Self {
             left: a.word(scope)?,
             right: b.word(scope)?,
             a,
             b,
+            call,
         })
     }
 
-    fn native(&self, scope: &Scope, point: &str) -> String {
+    fn at(&self, scope: &Scope, ty: &str, prefix: &str, point: &str) -> String {
+        if let Some((i, args)) = &self.call {
+            let mut call = format!("(句{i} {ty}");
+            for x in args {
+                call.push(' ');
+                call.push_str(&x.as_map(scope, ty, prefix));
+            }
+            return format!("{call} {point})");
+        }
         format!(
-            "((@ 同 1) 境 {} {})",
-            self.a.native(scope, "境", "法", point),
-            self.b.native(scope, "境", "法", point)
+            "((@ 同 1) {ty} {} {})",
+            self.a.native(scope, ty, prefix, point),
+            self.b.native(scope, ty, prefix, point)
         )
+    }
+
+    fn native(&self, scope: &Scope, point: &str) -> String {
+        self.at(scope, "境", "法", point)
     }
 
     fn formula(&self, names: &[&str]) -> String {
@@ -267,7 +299,12 @@ impl Pair {
     }
 }
 
-fn law(scope: &Scope, name: &str, statement: &str, evidence: &str) -> Read<(String, String)> {
+fn law(
+    scope: &Scope,
+    name: &str,
+    statement: &str,
+    evidence: &str,
+) -> Read<(String, String, derive::Rule)> {
     let (slots, body) = bind(scope, statement)?;
     let (given, goal) = match body.strip_prefix('若') {
         Some(rest) => {
@@ -279,6 +316,34 @@ fn law(scope: &Scope, name: &str, statement: &str, evidence: &str) -> Read<(Stri
         None => (None, body),
     };
     let goal = Pair::parse(scope, &slots, goal)?;
+    let evidence = evidence.trim();
+    let (proof, detail, ignores) = if evidence.starts_with("依「")
+        || (evidence.starts_with('据')
+            && !evidence.contains(['=', '＝'])
+            && expr::split(evidence, "，得")?.len() == 1)
+    {
+        let steps = scope.proof_steps(&slots, evidence)?;
+        let (term, why) = derive::derive(scope, &slots, given.as_ref(), &goal, &steps)?;
+        (term, why, false)
+    } else {
+        equality_chain(scope, &slots, given.as_ref(), &goal, evidence)?
+    };
+    let (native, mut explanation, mut rule) =
+        proved(scope, name, &slots, given.as_ref(), &goal, proof, detail);
+    if ignores {
+        rule.ignores_premise = true;
+        explanation.push_str("\n原证明未用前提。若要据此再推，请先删去多余条件。");
+    }
+    Ok((native, explanation, rule))
+}
+
+fn equality_chain(
+    scope: &Scope,
+    slots: &[&str],
+    given: Option<&Pair>,
+    goal: &Pair,
+    evidence: &str,
+) -> Read<(String, String, bool)> {
     let chain = if evidence.trim() == "展之" {
         if goal.left != goal.right {
             return Err(if given.is_some() {
@@ -293,46 +358,63 @@ fn law(scope: &Scope, name: &str, statement: &str, evidence: &str) -> Read<(Stri
         let chain = expr::split(evidence, "，得")?
             .into_iter()
             .flat_map(|part| part.split(['=', '＝']))
-            .map(|x| scope.read(x, &slots)?.word(scope))
+            .map(|x| scope.read(x, slots)?.word(scope))
             .collect::<Read<Vec<_>>>()?;
         if chain.first() != Some(&goal.left) || chain.last() != Some(&goal.right) {
             return Err("推导首尾与所立之律不同，请从原左式推到原右式。".into());
         }
         chain
     };
-    let mut params = parameters(&slots);
-    let mut out = String::new();
-    if let Some(h) = &given {
-        params.push_str(&format!(" [前提 : (全 ([点 : 境]) {})]", h.native(scope, "点")));
-        out.push_str(&format!(
-            "须先有　任取 {}，{}。\n",
-            point(&slots),
-            h.formula(&slots)
-        ));
-    }
     let (proof, reasons) = proof::prove(
         &chain,
-        given.as_ref().map(|h| (h.left.as_slice(), h.right.as_slice())),
-        &slots,
+        given.map(|h| (h.left.as_slice(), h.right.as_slice())),
+        slots,
     )?;
-    out.push_str(&format!("任取 {}，{}。\n", point(&slots), goal.formula(&slots)));
+    let mut out = String::new();
     out.push_str(
         &chain
             .iter()
-            .map(|w| rows(w, &slots))
+            .map(|w| rows(w, slots))
             .collect::<Vec<_>>()
             .join("\n＝ "),
     );
     if given.is_some() {
         out.push_str(&format!("\n{reasons}"));
     }
-    Ok((
+    // In the equality-chain reader only a non-reflexive step invokes 前提.
+    let ignores = given.is_some() && chain.windows(2).all(|w| w[0] == w[1]);
+    Ok((proof, out, ignores))
+}
+
+fn proved(
+    scope: &Scope,
+    name: &str,
+    slots: &[&str],
+    given: Option<&Pair>,
+    goal: &Pair,
+    proof: String,
+    detail: String,
+) -> (String, String, derive::Rule) {
+    let mut params = parameters(slots);
+    let mut out = String::new();
+    if let Some(h) = given {
+        params.push_str(&format!(" [前提 : (全 ([点 : 境]) {})]", h.native(scope, "点")));
+        out.push_str(&format!(
+            "须先有　任取 {}，{}。\n",
+            point(slots),
+            h.formula(slots)
+        ));
+    }
+    out.push_str(&format!("任取 {}，{}。\n", point(slots), goal.formula(slots)));
+    out.push_str(&detail);
+    (
         format!(
             "(出 律 藏 律{name} (理) ({params} [原 : 境]) : {} :=\n  {proof})",
             goal.native(scope, "原")
         ),
         out,
-    ))
+        derive::Rule::new(name, slots.len(), given, goal),
+    )
 }
 
 fn ask(scope: &Scope, s: &str, i: usize) -> Read<(String, String, String)> {
@@ -343,7 +425,7 @@ fn ask(scope: &Scope, s: &str, i: usize) -> Read<(String, String, String)> {
     }
     let goal = Pair::parse(scope, &slots, body)?;
     let Some(table) = witness::separate(slots.len(), &goal.left, &goal.right) else {
-        let (native, detail) = law(scope, &format!("问{i}"), statement, "展之")?;
+        let (native, detail, _) = law(scope, &format!("问{i}"), statement, "展之")?;
         return Ok((native, "同功".into(), detail));
     };
     let at = |e: &Expr| {
@@ -354,7 +436,19 @@ fn ask(scope: &Scope, s: &str, i: usize) -> Read<(String, String, String)> {
             &format!("例{i}态0"),
         )
     };
-    let native = witness::exhibit_terms(&table, &goal.left, &goal.right, i, &at(&goal.a), &at(&goal.b));
+    let mut native =
+        witness::exhibit_terms(&table, &goal.left, &goal.right, i, &at(&goal.a), &at(&goal.b));
+    if goal.call.is_some() {
+        let claim = goal.at(
+            scope,
+            &format!("例{i}境"),
+            &format!("例{i}术"),
+            &format!("例{i}态0"),
+        );
+        native.push_str(&format!(
+            "(出 律 藏 例{i}驳句 (理) () : (非 {claim}) := 例{i}两止异)\n"
+        ));
+    }
     let path = |word: &[usize]| {
         let mut state = 0;
         let mut trace = String::from("0");
@@ -382,8 +476,8 @@ fn ask(scope: &Scope, s: &str, i: usize) -> Read<(String, String, String)> {
     Ok((native, format!("有反例　{x} ≠ {y}"), detail))
 }
 
-/// Read a whole page without an existing proof to graft onto. The small
-/// grammar is closed: every sentence must contribute or be refused.
+/// Build each chapter from the preceding text. New patterns elaborate to
+/// propositions and proved laws. No extension adds a trusted instruction.
 pub fn check(source: &str) -> Read<Page> {
     if source.len() > 16384
         || source
@@ -414,10 +508,11 @@ pub fn check(source: &str) -> Read<Page> {
         return Err("一篇至多四十八句，请另起一篇。".into());
     }
     let mut order: Option<order::Order> = None;
+    let mut closed_pair = false;
     let mut scope = Scope::default();
     let mut chinese = format!("(子 篇{title}\n");
     let mut readings = Vec::new();
-    let mut laws = Vec::new();
+    let mut titles = vec![title];
 
     let mut declarations = 0;
     let mut questions = 0;
@@ -426,6 +521,31 @@ pub fn check(source: &str) -> Read<Page> {
         let sentence = cursor + 1;
         cursor += 1;
         let read = (|| -> Read<(String, String, String)> {
+            if let Some(n) = s.strip_prefix("续篇曰").and_then(|t| t.strip_suffix('。')) {
+                if let Some(ctx) = order.take() {
+                    ctx.finish()?;
+                    closed_pair = true;
+                }
+                scope.reuse.leave_chapter();
+                let n = n.trim();
+                if declarations == 0 {
+                    return Err("上篇尚无声明，不能续篇。".into());
+                }
+                if titles.len() >= seal::MAX_UNITS {
+                    return Err("一次至多连写四篇。".into());
+                }
+                if !expr::name(n) || titles.contains(&n) {
+                    return Err("续篇请另取一个篇名。".into());
+                }
+                titles.push(n);
+                declarations = 0;
+                chinese.push_str(&format!(")\n(子 篇{n}\n"));
+                return Ok((
+                    String::new(),
+                    format!("续篇　{n}"),
+                    "沿用上文的句法、推式和已证的律。数例里的「其」「之」到此为止。".into(),
+                ));
+            }
             if let Some(ctx) = order.as_mut() {
                 return ctx.read(&scope, s, sentence);
             }
@@ -434,8 +554,8 @@ pub fn check(source: &str) -> Read<Page> {
                 return scope.read_reuse(s, sentence);
             }
             if s.starts_with("有二法焉") {
-                if scope.reuse.started() {
-                    return Err("「有二法焉」另立一对数法，请另起一篇。".into());
+                if closed_pair || scope.reuse.started() {
+                    return Err("「有二法焉」另立一对数法，请另起一篇独立的文稿。".into());
                 }
                 let (ctx, intro) = order::Order::begin(s, &scope)?;
                 order = Some(ctx);
@@ -448,15 +568,20 @@ pub fn check(source: &str) -> Read<Page> {
             let s = s
                 .strip_suffix('。')
                 .ok_or("陈述以句号结尾。提问写「问曰，凡…乎？」。")?;
+            if let Some(s) = s.strip_prefix("句曰「") {
+                return scope.declare_sentence(s);
+            }
+            if let Some(s) = s.strip_prefix("推曰「") {
+                return scope.declare_inference(s);
+            }
             if s.starts_with('「') {
                 return Ok((String::new(), "本篇记法".into(), scope.notation(s)?));
             }
             if let Some(n) = s.strip_prefix("律曰") {
                 let n = n.trim();
-                if !expr::name(n) || laws.contains(&n) || n.starts_with('问') {
+                if !expr::name(n) || scope.grammar.has_rule(n) || n.starts_with('问') {
                     return Err("请给这条律另取一个名字。「问」字开头的名字留给问句。".into());
                 }
-                laws.push(n);
                 let statement = sentences
                     .get(cursor)
                     .and_then(|s| s.strip_suffix('。'))
@@ -467,14 +592,15 @@ pub fn check(source: &str) -> Read<Page> {
                     .and_then(|s| s.strip_prefix("证曰，"))
                     .ok_or("立律还需推导。请写「证曰，展之。」或写出每一步等式。")?;
                 cursor += 2;
-                let (native, detail) = law(&scope, n, statement, proof)?;
+                let (native, detail, rule) = law(&scope, n, statement, proof)?;
+                scope.grammar.rules.push(rule);
                 return Ok((native, format!("律成　{n}"), detail));
             }
             if s.starts_with('凡') || s.contains("，谓之") {
                 let (native, detail) = scope.make(s)?;
                 return Ok((native, "立法".into(), detail));
             }
-            Err("未识此句。请用「凡」「律曰」「问曰」起句，或用「」约定记法。".into())
+            Err("未识此句。请用「凡」「句曰」「律曰」「推曰」「问曰」起句，或用「」约定记法。".into())
         })()
         .map_err(|msg| format!("第{sentence}句　{msg}"))?;
         let (native, title, mut detail) = read;
@@ -500,6 +626,9 @@ pub fn check(source: &str) -> Read<Page> {
     }
     chinese.push_str(")\n");
     let (english, face, root) = seal::seal(&chinese)?;
+    if face.lines().count() != titles.len() {
+        return Err("核验所得篇数与所写不合。".into());
+    }
     Ok(Page {
         chinese,
         english,

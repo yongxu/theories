@@ -49,6 +49,10 @@ impl Reuse {
         self.used_seed
     }
 
+    pub(super) fn leave_chapter(&mut self) {
+        self.focus = None;
+    }
+
     fn nearby(&self, i: usize) -> Read<()> {
         let at = self.focus.ok_or(NEED_MAP)?;
         if at + 1 != i {
@@ -61,6 +65,7 @@ impl Reuse {
 impl Scope {
     pub(super) fn read_reuse(&mut self, s: &str, i: usize) -> Read<Entry> {
         if s == "所得之法，可复用以造法乎？" {
+            self.reuse.focus.ok_or(NEED_MAP)?;
             let m = self.reuse.maps.last_mut().ok_or(NEED_MAP)?;
             m.handoff = Some(i);
             self.reuse.focus = Some(i);

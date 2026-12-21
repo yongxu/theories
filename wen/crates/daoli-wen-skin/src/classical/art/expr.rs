@@ -34,12 +34,13 @@ pub(super) struct Form {
 pub(super) struct Scope {
     pub defs: Vec<Definition>,
     pub forms: Vec<Form>,
+    pub grammar: super::grammar::Grammar,
     pub reuse: super::reuse::Reuse,
 }
 
 impl Expr {
     // Copying a hole twice must not turn a small input into an unbounded tree.
-    fn fill(&self, args: &[Expr], budget: &mut usize) -> Read<Expr> {
+    pub(super) fn fill(&self, args: &[Expr], budget: &mut usize) -> Read<Expr> {
         if let Self::Slot(i) = self {
             if !args.is_empty() {
                 return args[*i].fill(&[], budget);
@@ -73,7 +74,7 @@ impl Expr {
         Ok(word)
     }
 
-    fn steps(&self, scope: &Scope) -> Read<Vec<usize>> {
+    pub(super) fn steps(&self, scope: &Scope) -> Read<Vec<usize>> {
         let mut out = Vec::new();
         match self {
             Self::Slot(i) => out.push(*i),
@@ -151,7 +152,7 @@ impl Expr {
         }
     }
 
-    fn as_map(&self, scope: &Scope, ty: &str, prefix: &str) -> String {
+    pub(super) fn as_map(&self, scope: &Scope, ty: &str, prefix: &str) -> String {
         if let Self::Slot(k) = self {
             return format!("{prefix}{k}");
         }
