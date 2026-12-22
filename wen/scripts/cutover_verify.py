@@ -15,6 +15,9 @@ formal architecture, SitOp wire parity, Lean anchor registry, Markdown relative 
 zero-codename, secrets, history integrity, LOOP.md 4-leg consistency, Wen→Dao bridges ledger,
 verified verdict wasm, and nanoda receipt integrity gates (uncovered modules are counted, not failed)
 without invoking Node/Cargo/Lean/unittest suites.
+
+Every mode also lists, under ``warnings`` and on stderr, the Lean modules that have no entry in
+``wen/atlas``. A warning never changes ``overall_ok`` or the exit code.
 """
 from __future__ import annotations
 
@@ -2526,6 +2529,24 @@ def check_verified_verdict_wasm(root: Path) -> dict[str, Any]:
     }
 
 
+def atlas_warnings(root: Path) -> list[str]:
+    """List Lean modules with no entry in ``wen/atlas``, and any other atlas fault. Never a red gate."""
+    tool = root / "wen" / "atlas" / "scripts" / "atlas_tool.py"
+    rerun = "python3 -B wen/atlas/scripts/atlas_tool.py validate"
+    if not tool.is_file():
+        return [f"atlas not checked: missing {tool.relative_to(root)}"]
+    _, data, err, _ = run_cmd_json([sys.executable, "-B", "-O", str(tool), "validate", "--json"], cwd=root)
+    stats = data.get("stats") if isinstance(data, dict) else None
+    uncovered = stats.get("uncovered_modules") if isinstance(stats, dict) else None
+    if not isinstance(uncovered, list):
+        return [f"atlas not checked: {err or 'the validator gave no list of modules'}; run `{rerun}`"]
+    if uncovered:
+        return [f"{len(uncovered)} Lean module(s) with no atlas entry: {', '.join(uncovered)}"]
+    if data.get("ok") is not True:
+        return [f"every Lean module has an atlas entry, but the atlas has other errors; run `{rerun}`"]
+    return []
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         description="Standalone clean-root verification gate for Seeing the Way v1.0."
@@ -2859,6 +2880,7 @@ def main(argv: list[str] | None = None) -> int:
                 gates["xing_lean_rust_parity"] = parity_res
 
     failed = [name for name, res in gates.items() if not res.get("ok")]
+    warnings = atlas_warnings(root)
     report = {
         "overall_ok": len(failed) == 0,
         "root": str(root),
@@ -2874,6 +2896,7 @@ def main(argv: list[str] | None = None) -> int:
         "gates_passed": len(gates) - len(failed),
         "gates_total": len(gates),
         "failed_gates": failed,
+        "warnings": warnings,
         "firewalls": {
             "fw1": "NEVER_CERTIFIED_BY_FINITE_LOGS",
             "fw2": "NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS",
@@ -2881,6 +2904,8 @@ def main(argv: list[str] | None = None) -> int:
         "gates": gates,
     }
     print(json.dumps(report, ensure_ascii=False, indent=2))
+    for text in warnings:
+        print(f"WARNING: {text}", file=sys.stderr)
     return 0 if len(failed) == 0 else 1
 
 

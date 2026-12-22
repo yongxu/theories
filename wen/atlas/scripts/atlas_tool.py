@@ -1398,6 +1398,7 @@ def validate_atlas(
         "compound_fits": {k: compound_fit_counts.get(k, 0) for k in (*COMPOUND_FITS, "unspecified")},
         "live_leaf_modules": len(live_mods),
         "covered_leaf_modules": len(cat_covered_mods),
+        "uncovered_modules": sorted(set(live_mods) - cat_covered_mods),
         "reexport_modules": sorted(reexports),
         "anchors_checked": anchors_checked,
         "anchors_verified": anchors_verified,

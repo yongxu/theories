@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -386,6 +387,37 @@ class AtlasValidationGatesTest(unittest.TestCase):
             entry.write_text("import Dao.Core.Missing", encoding="utf-8")
             res = atlas_tool.validate_atlas(atlas, formal)
             self.assertTrue(any("missing re-export targets" in e for e in res["errors"]))
+
+    def test_static_gate_warns_about_modules_without_an_entry(self) -> None:
+        sys.path.insert(0, str(REPO_ROOT / "wen" / "scripts"))
+        try:
+            import cutover_verify
+        finally:
+            sys.path.pop(0)
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td).resolve()
+            self.assertIn("atlas not checked", cutover_verify.atlas_warnings(root)[0])
+            atlas, formal = _make_mini_fixture(root)
+            (root / "wen").mkdir()
+            atlas = atlas.rename(root / "wen" / "atlas")
+            shutil.copytree(ATLAS_ROOT / "scripts", atlas / "scripts", ignore=shutil.ignore_patterns("__pycache__"))
+            (root / "formal" / "scripts").mkdir()
+            shutil.copy(REPO_ROOT / "formal" / "scripts" / "lean_source.py", root / "formal" / "scripts")
+            self.assertEqual(cutover_verify.atlas_warnings(root), [])
+
+            extra = formal / "Core" / "Extra.lean"
+            extra.write_text("namespace Dao.Core.Extra\ndef extra := 1\nend Dao.Core.Extra\n", encoding="utf-8")
+            self.assertEqual(
+                cutover_verify.atlas_warnings(root), ["1 Lean module(s) with no atlas entry: Dao.Core.Extra"]
+            )
+            extra.unlink()
+
+            path = atlas / "dynamics_catalog.json"
+            text = path.read_text(encoding="utf-8")
+            path.write_text(text.replace("Dao.Core.Mini.step", "Dao.Core.Mini.gone"), encoding="utf-8")
+            self.assertIn("other errors", cutover_verify.atlas_warnings(root)[0])
+            (atlas / "scripts" / "atlas_tool.py").write_text("raise SystemExit(1)\n", encoding="utf-8")
+            self.assertIn("atlas not checked", cutover_verify.atlas_warnings(root)[0])
 
     def test_each_leaf_contributes_an_anchor_even_when_namespaces_are_shared(self) -> None:
         with tempfile.TemporaryDirectory() as td:
