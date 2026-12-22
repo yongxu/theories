@@ -1079,7 +1079,7 @@
       "formal/Dao/Alignment/Theory/TrayLearning.lean": "4ad93f2edc885f9b8d4d4ae16c0e18bd477b1f4e342774bf0e4ab4830fae8758",
       "formal/Dao/Alignment/Theory/UnaskedResponse.lean": "9a92901783bf25daa7d4c9ea96d8bafe9f17577e8115cbfa0886230479b73514",
       "formal/Dao/Alignment/Theory/UnitFormation.lean": "3e42deee2a475d0866c3998035c55d7e894b96f750136f25d10b64920e212b6e",
-      "formal/Dao/Alignment/Theory/VoluntaryRelease.lean": "f5f33f44fe05efad0adce1dc7e1f5b55b328df7e0f872b1f87a8c9ef30afeebd",
+      "formal/Dao/Alignment/Theory/VoluntaryRelease.lean": "7ecf58262b214ca75fdb03add4929d665bb621643b2bbdf6ea1cabca9758d56f",
       "formal/Dao/Alignment/Theory/VortexAndRepair.lean": "e9048e427d7f2d15f9ab4bc1f6f51db20dfbe7bb99885348cc4b8ee2453add4b",
       "formal/Dao/Alignment.lean": "bdb5858f24a619e11f6c7952d27d56b4f490c471b20c53d800bf866de01e2f8c",
       "formal/Dao/Analysis/Decision/ActionValue.lean": "fd9995e1865e030d136a4ad2ef81dad4bad42fb59c6797ea5d23c8c8dabc2329",
