@@ -571,6 +571,17 @@ def capture_workspace_snapshot(
         for rel in sorted(rel_paths):
             if skip_allowed_ignored and _is_ignored_allowed(rel, promise.allowed_ignored_prefixes):
                 continue
+            parts = Path(rel).parts
+            symlink_parent: str | None = None
+            cur = workspace
+            for part in parts[:-1]:
+                cur = cur / part
+                if cur.is_symlink():
+                    symlink_parent = cur.relative_to(workspace).as_posix()
+                    break
+            if symlink_parent is not None:
+                manifest[rel] = {"kind": "parent_symlinked", "parent": symlink_parent}
+                continue
             fp = workspace / rel
             if not (fp.exists() or fp.is_symlink()):
                 manifest[rel] = {"kind": "missing"}
@@ -817,11 +828,53 @@ def _list_leftover_files(root: Path) -> list[str]:
         return found
     for dirpath, dirnames, filenames in os.walk(root, followlinks=False):
         rel_dir = Path(dirpath).relative_to(root)
-        dirnames.sort()
+        kept_dirs: list[str] = []
+        for dname in sorted(dirnames):
+            dp = Path(dirpath) / dname
+            if dp.is_symlink():
+                rel = (rel_dir / dname).as_posix() if rel_dir != Path(".") else dname
+                found.append(rel)
+            else:
+                kept_dirs.append(dname)
+        dirnames[:] = kept_dirs
         for name in sorted(filenames):
             rel = (rel_dir / name).as_posix() if rel_dir != Path(".") else name
             found.append(rel)
+        if rel_dir != Path(".") and not kept_dirs and not filenames:
+            found.append(rel_dir.as_posix() + "/")
     return found
+
+
+def _check_git_isolation(target_path: Path) -> str | None:
+    """Fail closed if target_path's .git points outside the copied sandbox."""
+    git_entry = target_path / ".git"
+    if git_entry.is_symlink():
+        return "LINKED_GIT_WORKTREE_NOT_ISOLATED"
+    if git_entry.is_file():
+        return "LINKED_GIT_WORKTREE_NOT_ISOLATED"
+    if git_entry.is_dir():
+        if (git_entry / "commondir").exists() or (git_entry / "commondir").is_symlink():
+            return "LINKED_GIT_WORKTREE_NOT_ISOLATED"
+        alternates = git_entry / "objects" / "info" / "alternates"
+        if alternates.is_symlink():
+            return "GIT_ALTERNATES_NOT_ISOLATED"
+        if alternates.is_file():
+            try:
+                lines = [
+                    ln.strip()
+                    for ln in alternates.read_text(encoding="utf-8", errors="replace").splitlines()
+                ]
+                if any(ln and not ln.startswith("#") for ln in lines):
+                    return "GIT_ALTERNATES_NOT_ISOLATED"
+            except OSError:
+                return "GIT_ALTERNATES_NOT_ISOLATED"
+        root_resolved = target_path.resolve()
+        for child in git_entry.iterdir():
+            if child.is_symlink():
+                raw_target = os.readlink(child)
+                if _path_escapes_root(root_resolved, child, raw_target):
+                    return "GIT_SYMLINK_NOT_ISOLATED"
+    return None
 
 
 def _copy_workspace_to_sandbox(src: Path, dst: Path) -> None:
@@ -903,6 +956,30 @@ def verify_reversible_undo(
             "execution_skipped": True,
             "execution_skipped_reason": reason,
             "failure_reasons": [reason],
+            "action_result": None,
+            "undo_result": None,
+            "behavioral_check_pre": None,
+            "behavioral_check_post": None,
+            "diff_witnesses": _empty_diff(),
+            "outside_sandbox_writes": [],
+            "sandbox_cleaned": True,
+            "timing_ms": int(_now_ms() - t_start_ms),
+            "promise_scope_limit": promise_scope_limit,
+        }
+        body["receipt_sha256"] = _compute_receipt_sha256(body)
+        return body
+
+    iso_reason = _check_git_isolation(target_path)
+    if iso_reason is not None:
+        body = {
+            "schema": UNDO_VERIFIER_SCHEMA,
+            "verdict": VERDICT_UNKNOWN_EXTERNAL_EFFECT,
+            "target_workspace": str(target_path),
+            "promise": active_promise.to_dict(),
+            "external_side_effects_declared": list(ext_effects),
+            "execution_skipped": True,
+            "execution_skipped_reason": iso_reason,
+            "failure_reasons": [iso_reason],
             "action_result": None,
             "undo_result": None,
             "behavioral_check_pre": None,
@@ -1082,8 +1159,36 @@ def validate_undo_verification_receipt(receipt: Any) -> dict[str, Any]:
             errors.append("VERIFIED_REVERSIBLE requires execution_skipped is False")
         if receipt.get("external_side_effects_declared") != []:
             errors.append("VERIFIED_REVERSIBLE requires external_side_effects_declared == []")
-        if isinstance(diff_w, dict) and diff_w.get("has_drift") is not False:
-            errors.append("VERIFIED_REVERSIBLE requires diff_witnesses.has_drift is False")
+        if isinstance(diff_w, dict):
+            if diff_w.get("has_drift") is not False:
+                errors.append("VERIFIED_REVERSIBLE requires diff_witnesses.has_drift is False")
+            for list_key in (
+                "tracked_missing",
+                "tracked_added",
+                "tracked_modified",
+                "untracked_missing",
+                "untracked_added",
+                "untracked_modified",
+                "ignored_missing",
+                "ignored_added",
+                "ignored_modified",
+                "mode_changed",
+                "symlink_changed",
+                "escaping_symlinks_added",
+            ):
+                if list_key in diff_w and diff_w[list_key] != []:
+                    errors.append(f"VERIFIED_REVERSIBLE requires diff_witnesses.{list_key} == []")
+            for bool_key in (
+                "git_refs_changed",
+                "git_stash_changed",
+                "git_config_changed",
+                "git_hooks_changed",
+                "git_index_changed",
+            ):
+                if bool_key in diff_w and diff_w[bool_key] is not False:
+                    errors.append(f"VERIFIED_REVERSIBLE requires diff_witnesses.{bool_key} is False")
+            if "git_head_changed" in diff_w and diff_w["git_head_changed"] is not None:
+                errors.append("VERIFIED_REVERSIBLE requires diff_witnesses.git_head_changed is None")
         if receipt.get("outside_sandbox_writes") not in ([], None):
             errors.append("VERIFIED_REVERSIBLE requires empty outside_sandbox_writes")
         action_res = receipt.get("action_result")

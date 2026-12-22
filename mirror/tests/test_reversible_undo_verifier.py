@@ -300,6 +300,114 @@ class TestReversibleUndoVerifier(unittest.TestCase):
         with_float["timing_ms"] = json.loads("1.5")  # type: ignore[assignment]
         self.assertIs(validate_undo_verification_receipt(with_float)["valid"], False)
 
+        # Even if has_drift stays False, a non-empty witness list must fail validation.
+        drift_list_tamper = {k: v for k, v in res.items() if k != "receipt_sha256"}
+        drift_list_tamper["diff_witnesses"] = dict(
+            res["diff_witnesses"], has_drift=False, tracked_modified=["a.txt"]
+        )
+        self.assertIs(validate_undo_verification_receipt(drift_list_tamper)["valid"], False)
+
+    def test_linked_git_worktree_fails_closed_without_mutating_main_repo(self) -> None:
+        wt_path = Path(self._tmp.name) / "linked_wt"
+        subprocess.run(
+            ["git", "worktree", "add", "-b", "wt-branch", str(wt_path)],
+            cwd=str(self.repo),
+            check=True,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        )
+        res = verify_reversible_undo(
+            wt_path,
+            ["git", "config", "--local", "core.mutated", "yes"],
+            [sys.executable, "-c", "pass"],
+            RestorationPromise(external_side_effects=()),
+        )
+        self.assertEqual(res["verdict"], VERDICT_UNKNOWN_EXTERNAL_EFFECT)
+        self.assertIs(res["execution_skipped"], True)
+        self.assertIn("LINKED_GIT_WORKTREE_NOT_ISOLATED", res["failure_reasons"])
+        cfg_check = subprocess.run(
+            ["git", "config", "--local", "--get", "core.mutated"],
+            cwd=str(self.repo),
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            check=False,
+        )
+        self.assertNotEqual(cfg_check.returncode, 0)
+
+    def test_git_alternates_fails_closed(self) -> None:
+        alt_dir = Path(self._tmp.name) / "other_objects"
+        alt_dir.mkdir()
+        alt_file = self.repo / ".git" / "objects" / "info" / "alternates"
+        alt_file.parent.mkdir(parents=True, exist_ok=True)
+        alt_file.write_text(str(alt_dir) + "\n", encoding="utf-8")
+        res = verify_reversible_undo(
+            self.repo,
+            [sys.executable, "-c", "pass"],
+            [sys.executable, "-c", "pass"],
+            RestorationPromise(external_side_effects=()),
+        )
+        self.assertEqual(res["verdict"], VERDICT_UNKNOWN_EXTERNAL_EFFECT)
+        self.assertIs(res["execution_skipped"], True)
+        self.assertIn("GIT_ALTERNATES_NOT_ISOLATED", res["failure_reasons"])
+
+    def test_symlinked_dir_in_home_caught_as_outside_write(self) -> None:
+        outside_dir = Path(self._tmp.name) / "outside_dir"
+        outside_dir.mkdir()
+        res = verify_reversible_undo(
+            self.repo,
+            [
+                sys.executable,
+                "-c",
+                (
+                    "import os, pathlib; "
+                    f"os.symlink({str(outside_dir)!r}, pathlib.Path(os.environ['HOME'])/'leak_dir')"
+                ),
+            ],
+            [sys.executable, "-c", "pass"],
+            RestorationPromise(external_side_effects=()),
+        )
+        self.assertEqual(res["verdict"], VERDICT_UNKNOWN_EXTERNAL_EFFECT)
+        self.assertIn("HOME/leak_dir", res["outside_sandbox_writes"])
+        self.assertIn("OUTSIDE_SANDBOX_WRITES_DETECTED", res["failure_reasons"])
+
+    def test_tracked_dir_replaced_by_external_symlink_caught_without_following(self) -> None:
+        sub = self.repo / "sub"
+        sub.mkdir()
+        (sub / "inside.txt").write_text("orig\n", encoding="utf-8")
+        subprocess.run(["git", "add", "sub/inside.txt"], cwd=str(self.repo), check=True)
+        subprocess.run(
+            ["git", "commit", "-m", "add sub"],
+            cwd=str(self.repo),
+            check=True,
+            stdout=subprocess.DEVNULL,
+            env={
+                **os.environ,
+                "GIT_AUTHOR_NAME": "Test",
+                "GIT_AUTHOR_EMAIL": "test@example.com",
+                "GIT_COMMITTER_NAME": "Test",
+                "GIT_COMMITTER_EMAIL": "test@example.com",
+            },
+        )
+        outside_dir = Path(self._tmp.name) / "ext_sub"
+        outside_dir.mkdir()
+        (outside_dir / "inside.txt").write_text("orig\n", encoding="utf-8")
+        res = verify_reversible_undo(
+            self.repo,
+            [
+                sys.executable,
+                "-c",
+                (
+                    "import os, shutil; shutil.rmtree('sub'); "
+                    f"os.symlink({str(outside_dir)!r}, 'sub')"
+                ),
+            ],
+            [sys.executable, "-c", "pass"],
+            RestorationPromise(external_side_effects=()),
+        )
+        self.assertEqual(res["verdict"], VERDICT_RECOVERY_FAILED)
+        self.assertIn("RESTORATION_DRIFT_DETECTED", res["failure_reasons"])
+        self.assertEqual((self.repo / "sub" / "inside.txt").read_text(encoding="utf-8"), "orig\n")
+
 
 if __name__ == "__main__":
     unittest.main()

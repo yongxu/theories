@@ -43,7 +43,8 @@
 - 可选行为校验命令（`behavioral_check_cmd`）与整数毫秒超时（动作前、撤回后各跑一次）。
 - 显式外部副作用声明 `external_side_effects`：
   - `None`（未声明）或非空列表 → **立即 fail-closed 返回 `UNKNOWN_EXTERNAL_EFFECT`，不执行动作**。
-  - 只有显式声明为 `()`（空）才在一次性 `TemporaryDirectory` 副本（`shutil.copytree(..., symlinks=True)` + 隔离 `HOME`/`TMPDIR` + `GIT_CONFIG_NOSYSTEM=1`）中执行。
+  - 若目标目录是 linked git worktree（`.git` 为文件/符号链接或存在 `.git/commondir`）、存在 `.git/objects/info/alternates` 或 `.git/` 顶层符号链接指向仓库外 → **立即 fail-closed 跳过执行，返回 `UNKNOWN_EXTERNAL_EFFECT`（`LINKED_GIT_WORKTREE_NOT_ISOLATED` / `GIT_ALTERNATES_NOT_ISOLATED` / `GIT_SYMLINK_NOT_ISOLATED`）**，避免副本 `.git` 反向污染宿主机真实仓库。
+  - 只有显式声明为 `()`（空）且仓库自包含时，才在一次性 `TemporaryDirectory` 副本（`shutil.copytree(..., symlinks=True)` + 隔离 `HOME`/`TMPDIR` + `GIT_CONFIG_NOSYSTEM=1`）中执行；隔离 `HOME`/`TMPDIR` 的检查涵盖普通文件、**符号链接目录**及空目录。
 
 ### 3.2 三值裁决
 
