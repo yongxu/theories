@@ -1,0 +1,81 @@
+{
+  "schema": "daoli-verified-gov-exec-wasm-manifest/v1",
+  "module_name": "daoli_verified_gov_exec",
+  "lean_module": "Dao.Alignment.Runtime.GovExecWasmModule",
+  "lean_export": "verifiedGovExecWasmBytes",
+  "dist_relpath": "wen/web/dist/daoli_verified_gov_exec.wasm",
+  "bytes": 5965,
+  "sha256": "dd4411ea6e7faee33e1943b2bdca305a1e578c9c84092b4c764ef9c2c4f4a3e2",
+  "memory_pages": 1,
+  "memory_bytes": 65536,
+  "zero_imports": true,
+  "zero_floats": true,
+  "webassembly_validate": true,
+  "exports": [
+    {
+      "name": "confirm_eligible",
+      "kind": "function"
+    },
+    {
+      "name": "dep_valid",
+      "kind": "function"
+    },
+    {
+      "name": "gov_step_exec_bin",
+      "kind": "function"
+    },
+    {
+      "name": "is_clean_state",
+      "kind": "function"
+    },
+    {
+      "name": "memory",
+      "kind": "memory"
+    },
+    {
+      "name": "register_eligible",
+      "kind": "function"
+    },
+    {
+      "name": "v5_fence_enabled",
+      "kind": "function"
+    },
+    {
+      "name": "validate_inputs",
+      "kind": "function"
+    }
+  ],
+  "abi": {
+    "version": "1",
+    "page_bytes": 65536,
+    "gov_state_size": 8192,
+    "gov_action_size": 256,
+    "default_state_ptr": 0,
+    "default_action_ptr": 8192,
+    "default_out_ptr": 16384,
+    "max_active_deps": 16,
+    "max_lineage": 64,
+    "max_taints": 16,
+    "max_cleared": 32,
+    "max_audits": 32,
+    "max_used_aids": 32,
+    "max_contest": 16,
+    "max_obls": 16,
+    "max_deps": 16,
+    "max_receipts": 16,
+    "max_pending": 16,
+    "max_inner_deps": 8,
+    "num_action_constructors": 21
+  },
+  "theorem_anchors": [
+    "Dao.Alignment.Runtime.GovExecWasmModule.verifiedGovExecWasmModule",
+    "Dao.Alignment.Runtime.GovExecWasmModule.verifiedGovExecWasmBytes",
+    "Dao.Alignment.Runtime.GovExecWasmModule.verifiedGovExecWasm_zero_imports",
+    "Dao.Alignment.Runtime.GovExecWasmModule.verifiedGovExecWasm_zero_floats",
+    "Dao.Alignment.Runtime.GovExecWasmModule.verifiedGovExecWasm_roundtrip",
+    "Dao.Alignment.Runtime.GovExecWasmModule.verifiedGovExecWasm_overflow_fails_closed",
+    "Dao.Alignment.Runtime.GovExecWasmModule.verifiedGovExecWasm_refines_govStepExec",
+    "Dao.Alignment.Runtime.GovExecWasmModule.verifiedGovExecWasm_clockPumpingImmunity",
+    "Dao.Alignment.Runtime.GovExecWasmModule.verifiedGovExecWasm_humanSovereigntyBoundary"
+  ]
+}
