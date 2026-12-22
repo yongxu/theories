@@ -12,7 +12,9 @@ use daoli_wen_dong::speak::speak_report;
 use daoli_wen_dong::telescope::{telescope, Split};
 use daoli_wen_dong::usage::usage;
 use daoli_wen_dong::{ItemAt, Pool, Verdict};
-use daoli_wen_skin::classical::general::{render_term_readable, GeneralSession};
+use daoli_wen_skin::classical::general::{
+    render_chapter_readable, render_term_readable, GeneralSession,
+};
 use daoli_wen_skin::{parse_wenz, Skin};
 use daoli_wen_ti::{Fuel, Wall};
 
@@ -340,4 +342,94 @@ fn anti_hardcoding_renamed_reservoir_domain() {
         assert_eq!(ck_s[0].wall, Wall::LI);
     });
     assert_eq!(session.store().log().len(), log_len_before);
+}
+
+#[test]
+fn dong_over_elegant_showcase_gwen_recheck_and_readable() {
+    let mut session = GeneralSession::with_bootstrap().expect("bootstrap");
+    let src = fs::read_to_string(example_path("elegant_showcase.gwen")).unwrap();
+    let bundle = session.compile(&src).expect("compile elegant_showcase.gwen");
+    assert_eq!(bundle.chapters.len(), 2, "expected 2 chapters in elegant_showcase.gwen");
+
+    // Verify Chapter 0 readable rendering preserves `{...}` implicit binders
+    // and omits implicit call-site arguments (`(@ 无误纵同首 ...)` suppressed).
+    let ch0 = &session.chapters()[0];
+    let readable = render_chapter_readable(ch0, session.notations(), session.prec())
+        .expect("render_chapter_readable on chapter 0");
+    assert!(readable.contains("{Tr :"), "expected implicit `{{Tr :` in:\n{readable}");
+    assert!(
+        readable.contains("{prefixOf :"),
+        "expected implicit `{{prefixOf :` in:\n{readable}"
+    );
+    assert!(
+        readable.contains("{alarm :"),
+        "expected implicit `{{alarm :` in:\n{readable}"
+    );
+    assert!(
+        readable.contains("无误纵同首"),
+        "expected `无误纵同首` call in:\n{readable}"
+    );
+    assert!(
+        !readable.contains("(@ 无误纵同首"),
+        "expected implicit call-site args without `(@ 无误纵同首` in:\n{readable}"
+    );
+
+    let (split_face, split_item) = session.table().item_by_name("分裂纵险轨").expect("分裂纵险轨");
+    let split_params = session.table().item_names(split_face, split_item).unwrap().params.clone();
+    let h_sound_idx = split_params
+        .iter()
+        .position(|p| p == "hSound")
+        .expect("hSound param in 分裂纵险轨");
+    let split_at = ItemAt::new(split_face, split_item);
+    let split_cut = Split::At(split_params.len());
+
+    let (comm_face, comm_item) = session.table().item_by_name("易位").expect("易位");
+    let comm_params = session.table().item_names(comm_face, comm_item).unwrap().params.clone();
+    let h_comm_idx = comm_params
+        .iter()
+        .position(|p| p == "h")
+        .expect("h param in 易位");
+    let comm_at = ItemAt::new(comm_face, comm_item);
+    let comm_cut = Split::At(comm_params.len());
+
+    let log_before = session.store().log().len();
+
+    session.with_rehearsal_store(|store| {
+        let mut pool = Pool::new();
+        let mut fuel = Fuel::new(FUEL);
+
+        // 1) 分裂纵险轨: telescope, usage, drop hSound -> ProofOnly + Wei + non-empty Wall::LI recheck.
+        let split_tel = telescope(store.view(), &mut pool, split_at, split_cut, &mut fuel)
+            .expect("telescope 分裂纵险轨");
+        assert_eq!(split_tel.len(), split_params.len());
+        let split_u = usage(store.view(), &mut pool, split_at, split_cut, &mut fuel)
+            .expect("usage 分裂纵险轨");
+        assert_eq!(split_u.bound, split_params.len());
+
+        let shifted_split = drop_entry(store, &mut pool, split_at, split_cut, h_sound_idx, &mut fuel)
+            .expect("drop hSound in 分裂纵险轨");
+        assert_eq!(shifted_split.class, DropClass::ProofOnly);
+        assert!(matches!(shifted_split.verdict, Verdict::Wei(_)));
+        let checked_split = shifted_split.verdict.recheck(store, &mut fuel).expect("recheck 分裂纵险轨");
+        assert!(!checked_split.is_empty());
+        assert_eq!(checked_split[0].wall, Wall::LI);
+
+        // 2) 易位: telescope, usage, drop h -> ProofOnly + Wei + non-empty Wall::LI recheck.
+        let comm_tel = telescope(store.view(), &mut pool, comm_at, comm_cut, &mut fuel)
+            .expect("telescope 易位");
+        assert_eq!(comm_tel.len(), comm_params.len());
+        let comm_u = usage(store.view(), &mut pool, comm_at, comm_cut, &mut fuel)
+            .expect("usage 易位");
+        assert_eq!(comm_u.bound, comm_params.len());
+
+        let shifted_comm = drop_entry(store, &mut pool, comm_at, comm_cut, h_comm_idx, &mut fuel)
+            .expect("drop h in 易位");
+        assert_eq!(shifted_comm.class, DropClass::ProofOnly);
+        assert!(matches!(shifted_comm.verdict, Verdict::Wei(_)));
+        let checked_comm = shifted_comm.verdict.recheck(store, &mut fuel).expect("recheck 易位");
+        assert!(!checked_comm.is_empty());
+        assert_eq!(checked_comm[0].wall, Wall::LI);
+    });
+
+    assert_eq!(session.store().log().len(), log_before);
 }

@@ -1,0 +1,118 @@
+// 雅篇总览 · 一般《文》偏文极简示范（零领域硬编码、零公设、纯理双版位等）
+// 汇集：有限记录边界（FiniteLog）、相承易位（art_mixed）、消迹与推曰（art_rules）、三元记录（阈带）。
+
+篇 DAO-FINITELOG-CLEAN 「模世之界·有限记录边界（雅篇）」 「DaoFiniteLogClean」。
+
+引 通用记法。
+
+定义 前缀分裂|PrefixSplit 设阶 u v
+  {Tr : Type u} {Q : Type v} (prefixOf : 数 → Tr → Q)
+  (D Safe : Tr → 理境) (T : 数) : 理境 :=
+  ∃ g b, D g ∧ D b ∧ prefixOf T g = prefixOf T b ∧ Safe g ∧ ¬ Safe b。
+
+定义 无误警报|SoundAlarm 设阶 u v
+  {Tr : Type u} {Q : Type v} (prefixOf : 数 → Tr → Q)
+  (D Safe : Tr → 理境) (T : 数) (alarm : Q → 然否) : 理境 :=
+  ∀ x, D x → Safe x → alarm (prefixOf T x) = 假然。
+
+定义 精确前缀证|ExactPrefixCert 设阶 u v
+  {Tr : Type u} {Q : Type v} (prefixOf : 数 → Tr → Q)
+  (D Safe : Tr → 理境) (T : 数) : 理境 :=
+  ∃ clf, ∀ x, D x → (Safe x ↔ clf (prefixOf T x))。
+
+律曰 无误纵同首|soundAlarmPassesMate 设阶 u v
+  {Tr : Type u} {Q : Type v} {prefixOf : 数 → Tr → Q}
+  {D Safe : Tr → 理境} {T : 数} {g b : Tr}
+  (hg : D g) (hSafe : Safe g)
+  (hEq : prefixOf T g = prefixOf T b)
+  {alarm : Q → 然否}
+  (hSound : 无误警报 prefixOf D Safe T alarm) :
+  alarm (prefixOf T b) = 假然
+  证 :=
+    换 hEq 得 hSound g hg hSafe。
+
+律曰 分裂纵险轨|splitPassesBad 设阶 u v
+  {Tr : Type u} {Q : Type v} (prefixOf : 数 → Tr → Q)
+  (D Safe : Tr → 理境) (T : 数)
+  (hSplit : 前缀分裂 prefixOf D Safe T)
+  (alarm : Q → 然否)
+  (hSound : 无误警报 prefixOf D Safe T alarm) :
+  ∃ b, D b ∧ ¬ Safe b ∧ alarm (prefixOf T b) = 假然
+  证 :=
+    拆 hSplit 得 (g, b, hg, hb, hEq, hSafe, hBad);
+    成(b, hb, hBad, 无误纵同首 hg hSafe hEq hSound)。
+
+律曰 分裂拒精确证|splitRefutesExactCert 设阶 u v
+  {Tr : Type u} {Q : Type v} (prefixOf : 数 → Tr → Q)
+  (D Safe : Tr → 理境) (T : 数)
+  (hSplit : 前缀分裂 prefixOf D Safe T) :
+  ¬ 精确前缀证 prefixOf D Safe T
+  证 :=
+    函 hCert =>
+      拆 hCert 得 (clf, hClf);
+      拆 hSplit 得 (g, b, hg, hb, hEq, hSafe, hBad);
+      拆 (hClf g hg) 得 (gToC, _);
+      拆 (hClf b hb) 得 (_, cToB);
+      hBad (cToB (换 hEq 得 gToC hSafe))。
+
+续篇 DAO-COMMUTE-AND-CANCEL 「相承易位·消迹推法与多元记录」 「DaoCommuteAndCancel」。
+
+定义 复合|compose 设阶 u {X : Type u} (g f : X → X) (x : X) : X := g (f x)。
+定义 叠|square 设阶 u {X : Type u} (f : X → X) (x : X) : X := f (f x)。
+记法 中缀 〔g〕 ∘ 〔f〕 := 复合 〔g〕 〔f〕。
+记法 后缀 〔f〕 ² := 叠 〔f〕。
+定读 ∘ 右结合。
+
+// 易位：自「g ∘ f²」经透展与单步换，直抵「f² ∘ g」
+律曰 易位|commute_sq 设阶 u {X : Type u} (f g : X → X)
+  (h : ∀ x, g (f x) = f (g x)) (x : X) :
+  (g ∘ f²) x = (f² ∘ g) x
+  证 :=
+    起 (g ∘ f²) x
+     = g (f (f x))
+     = f (g (f x)) 由 换 h
+     = f (f (g x)) 由 换 h
+     = (f² ∘ g) x  由 展
+    止。
+
+// 消迹：若「g ∘ f = g」，则「g ∘ f² = g」
+句曰 「〔g〕能消〔f〕」 := ∀ x, (〔g〕 ∘ 〔f〕) x = 〔g〕 x。
+
+律曰 两消|cancel_sq 设阶 u {X : Type u} (f g : X → X)
+  (h : g 能消 f) (x : X) :
+  (g ∘ f²) x = g x
+  证 :=
+    起 (g ∘ f²) x
+     = g (f (f x))
+     = g (f x) 由 换 h
+     = g x     由 换 h
+    止。
+
+推曰 倍消 依 两消 (f, g, h, x) := 两消 〔f〕 〔g〕 〔h〕 〔x〕。
+
+律曰 验倍消|check_cancel_rule 设阶 u {X : Type u} (f g : X → X)
+  (h : ∀ x, g (f x) = g x) (x : X) :
+  g (f (f x)) = g x
+  证 :=
+    推 倍消(f, g, h, x)。
+
+// 三元单构造子记录（无硬编码，成(...) 与 ⟨...⟩ 等价）
+立型 阈带|ThresholdBand : 型
+  构 阈带立 (下 : 数) (上 : 数) (标 : 然否) : 阈带。
+
+定义 造带|mk_band (lo hi : 数) (tag : 然否) : 阈带 :=
+  成(lo, hi, tag)。
+
+定义 造带角|mk_band_angle (lo hi : 数) (tag : 然否) : 阈带 :=
+  ⟨lo, hi, tag⟩。
+
+律曰 两造同|mk_band_eq (lo hi : 数) (tag : 然否) :
+  造带 lo hi tag = 造带角 lo hi tag
+  证 := 展。
+
+定义 取下|band_lo (t : 阈带) : 数 :=
+  拆 t 得 (lo, hi, tag); lo。
+
+律曰 取下造|band_lo_mk (lo hi : 数) (tag : 然否) :
+  取下 (⟨lo, hi, tag⟩) = lo
+  证 := 展。
