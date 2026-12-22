@@ -15,6 +15,7 @@ import Dao.Core.Kernel.CommonReading
 import Dao.Core.Kernel.Boundaries
 import Dao.Core.Kernel.FiniteLog
 import Dao.Core.Kernel.Openness
+import Dao.Core.Kernel.BeliefFilter
 
 /-!
 # Mathematical kernel

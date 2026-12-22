@@ -103,6 +103,8 @@ fn scenario_all_cli_json_and_readable() {
     assert!(json.contains("\"wall_bits\":0"));
     assert!(json.contains("\"last_safe_step\":1"));
     assert!(json.contains("\"missed_at_step\":2"));
+    assert!(json.contains("\"alert_at_last_safe\":\"MustAskBefore(1)\""));
+    assert!(json.contains("\"alert_at_missed\":\"Missed(1)\""));
     assert!(json.contains("最晚第 1 网后必须问/停，第 2 网后已晚"));
     assert!(json.contains("\"matched_ledger_ding\":true"));
 
@@ -111,6 +113,8 @@ fn scenario_all_cli_json_and_readable() {
     assert!(json.contains("\"finite_oracle\":{\"status\":\"BEI\""));
     assert!(json.contains("\"history_aware_verdict\":\"定\""));
     assert!(json.contains("\"history_next_safe\":true"));
+    assert!(json.contains("\"trace_history_safe\":true"));
+    assert!(json.contains("\"trace_belief_empty\":false"));
     assert!(json.contains("\"memoryless_verdict\":\"缺\""));
     assert!(json.contains("\"memoryless_act0_hits_bad\":true"));
     assert!(json.contains("\"memoryless_act1_hits_bad\":true"));
@@ -123,6 +127,7 @@ fn scenario_all_cli_json_and_readable() {
     assert!(json.contains("\"smt_oracle\":{\"status\":\"BEI\""));
     assert!(json.contains("\"zero_li_ju\":true"));
     assert!(json.contains("\"boundary\":\"独 ⊭\""));
+    assert!(json.contains("\"frontier_indices\":[0,1]"));
     assert!(json.contains("\"no_default_winner\":true"));
     assert!(json.contains("\"requires_yuan_stance\":true"));
     assert!(json.contains("\"required_wall\":\"愿\""));
@@ -147,6 +152,7 @@ fn scenario_all_cli_json_and_readable() {
     ]);
     assert!(dong_json.contains("\"mode\":\"dong\""));
     assert!(dong_json.contains("\"class\":\"ProofOnly\""));
+    assert!(dong_json.contains("\"ablation_summary\":["));
     assert!(dong_json.contains("\"recheck_ok\":true"));
     assert!(dong_json.contains("\"wall_bits\":0"));
 }

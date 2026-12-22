@@ -3,7 +3,7 @@
 > **定位**：把 Wave 5 Phase-A/B 已合入的 6 条工作线（2 个 Rank-0 `#[]` 零公理 Lean 元模块、1 套 `#![no_std]` 零浮点运行时与 CLI 扩展、6 篇纯「理」壁双语同核 General 《文》语料）、Wave 1–4 既有 7 篇语料、Phase-5A 五卷正典（`wen/examples/general/canon/`），以及 Wave 6 新增的 P1 声明式桥综合器、P1.5 Lean↔Rust 共享向量对齐与第四内核 `nanoda_bin` 收据、P2 非可信神谕与 `daoli-smt` 认证器，连同全部 **46 座**（分布于 **15** 个桥文件）`GeneralGuard` 零公理跨核桥，收束为单一权威索引图谱。  
 > **基线与合入状态**：Wave 5 Phase-A/B 基线 `main`（`5a9f51abcd493772566f795fcfa67080674d2dad`），Wave 6 三条工作线（P1 / P1.5 / P2）已按序合入 `main`（`b323aeeb29`）之上；30 座顶层原生桥（`wen/bridges/*.lean` / `bridges_ledger.json`）保持锁定未触碰。  
 > **诚实契约**：严格区分「已证（`#[]` 零公理 `Init`-only）」「已桥接（`GeneralGuard.run` 核验）」「待桥接」「永久数学边界」「本阶段显式排除」与「外部待验欠账」；**不**虚标未验证状态，**不**篡改或臆造未见声明名，**不**把受控模型或有界见证夸大为完备。  
-> **相关正典**：[`ONE-WEN.zh.md`](ONE-WEN.zh.md) · [`WEN-SOUL-AND-GENERAL-COMPILER.zh.md`](WEN-SOUL-AND-GENERAL-COMPILER.zh.md) · [`WEN-CORE-SPEC-V1.zh.md`](WEN-CORE-SPEC-V1.zh.md) · [`STRUCTURES-AND-DYNAMICS-MAP.zh.md`](STRUCTURES-AND-DYNAMICS-MAP.zh.md) · [`docs/LOOP.md`](../../LOOP.md)
+> **相关正典**：[`DONG-AND-SHUO-ENGINE.zh.md`](DONG-AND-SHUO-ENGINE.zh.md) · [`ONE-WEN.zh.md`](ONE-WEN.zh.md) · [`WEN-SOUL-AND-GENERAL-COMPILER.zh.md`](WEN-SOUL-AND-GENERAL-COMPILER.zh.md) · [`WEN-CORE-SPEC-V1.zh.md`](WEN-CORE-SPEC-V1.zh.md) · [`STRUCTURES-AND-DYNAMICS-MAP.zh.md`](STRUCTURES-AND-DYNAMICS-MAP.zh.md) · [`docs/LOOP.md`](../../LOOP.md)
 
 ---
 

@@ -1,8 +1,8 @@
 # 懂与说引擎（Wave 7 架构与接口说明）
 
-> **状态：Wave 7 Phase A 分支产出待合入（基线 `main` `1e08e13fd8`）。** 本文汇总四条并发线——零公理信仰滤波母律、懂（移境与前提消融）、说（纤维分裂、最粗探针、信念更新、期限与三层前沿）、以及通用《文》↔ `daoli-wen-dong` 桥接与 CLI——的已验证架构、精确声明名、命令行入口与诚实边界。
+> **状态：Wave 7 Phase B 已合入并完成接线（基线 `main` `ad84de7ab4`）。** 本文汇总四条并发线——零公理信仰滤波母律、懂（移境与前提消融）、说（纤维分裂、最粗探针、信念更新、期限与三层前沿）、以及通用《文》↔ `daoli-wen-dong` 桥接与 CLI——的已验证架构、精确声明名、命令行入口与诚实边界。
 >
-> **链接与接线约定：** 指向 `main`（`1e08e13fd8`）既有文件的路径使用相对链接；Wave 7 新增文件以行内代码标为 `待合入`（待 `integrator-7` 合入后升级为相对链接）。当前 `wen_dong_shuo` CLI 基于既有公开 API 构建，尚未接入 `ablate` 与 `probe_split`（待 `integrator-7` Phase B 接线）。
+> **链接与接线约定：** 本文所有源码与文档路径均为现役相对链接；`ablate` 与 `probe_split` 已直接接入 [`wen_dong_shuo.rs`](../../../wen/crates/daoli-wen-dong/examples/wen_dong_shuo.rs)，[`BeliefFilter.lean`](../../../formal/Dao/Core/Kernel/BeliefFilter.lean) 已接入 [`Kernel.lean`](../../../formal/Dao/Core/Kernel.lean) 与 [`formal/INDEX.md`](../../../formal/INDEX.md)。
 >
 > **来源设计：** [`ONE-WEN.zh.md`](ONE-WEN.zh.md) §5–§6 · [`daoli-wen-dong/DESIGN.md`](../../../wen/crates/daoli-wen-dong/DESIGN.md) · [`WEN-SOUL-AND-GENERAL-COMPILER.zh.md`](WEN-SOUL-AND-GENERAL-COMPILER.zh.md) · [`docs/LOOP.md`](../../LOOP.md)
 
@@ -26,21 +26,21 @@ flowchart LR
 
 | 层 | 组件 | 职责 | 信任地位 |
 |---|---|---|---|
-| **语义与桥接** | [`elab_bridge.rs`](../../../wen/crates/daoli-wen-skin/src/classical/general/elab_bridge.rs)（Wave 7 新增 `GeneralSession::with_rehearsal_store`，待合入） | 加载 `.gwen`，暴露受断言保护的排练存储，渲染可读中文（`render_term_readable` / `table()`） | 已提交状态只读；排练断言 `store.log().len()` 不变 |
-| **懂（读证明）** | [`telescope.rs`](../../../wen/crates/daoli-wen-dong/src/telescope.rs) · [`usage.rs`](../../../wen/crates/daoli-wen-dong/src/usage.rs) · [`shift.rs`](../../../wen/crates/daoli-wen-dong/src/shift.rs) · `wen/crates/daoli-wen-dong/src/ablate.rs`（`待合入`） | 拆出依赖语境 `Γ`、追踪实际引用、安全内联同单元 `Reach::In` 辅助项、移境留洞与前提消融证 `悖` | 不可信分析；结论经 `Store::lin` 复检 |
-| **说（找道理）** | [`recognize.rs`](../../../wen/crates/daoli-wen-dong/src/recognize.rs) · [`situation.rs`](../../../wen/crates/daoli-wen-dong/src/situation.rs) · [`speak.rs`](../../../wen/crates/daoli-wen-dong/src/speak.rs) · `wen/crates/daoli-wen-dong/src/probe_split.rs`（`待合入`） | 部分辨认留残余律、认证纤维分裂 `缺`、抽取最粗 `验` 探针、有限信念滤波、期限警报、三层帕累托前沿与显式 `愿` 立向 | 不可信搜索；`缺`/`定` 经复检，无默认赢家 |
+| **语义与桥接** | [`elab_bridge.rs`](../../../wen/crates/daoli-wen-skin/src/classical/general/elab_bridge.rs)（Wave 7 新增 `GeneralSession::with_rehearsal_store`） | 加载 `.gwen`，暴露受断言保护的排练存储，渲染可读中文（`render_term_readable` / `table()`） | 已提交状态只读；排练断言 `store.log().len()` 不变 |
+| **懂（读证明）** | [`telescope.rs`](../../../wen/crates/daoli-wen-dong/src/telescope.rs) · [`usage.rs`](../../../wen/crates/daoli-wen-dong/src/usage.rs) · [`shift.rs`](../../../wen/crates/daoli-wen-dong/src/shift.rs) · [`ablate.rs`](../../../wen/crates/daoli-wen-dong/src/ablate.rs) | 拆出依赖语境 `Γ`、追踪实际引用、安全内联同单元 `Reach::In` 辅助项、移境留洞与前提消融证 `悖` | 不可信分析；结论经 `Store::lin` 复检 |
+| **说（找道理）** | [`recognize.rs`](../../../wen/crates/daoli-wen-dong/src/recognize.rs) · [`situation.rs`](../../../wen/crates/daoli-wen-dong/src/situation.rs) · [`speak.rs`](../../../wen/crates/daoli-wen-dong/src/speak.rs) · [`probe_split.rs`](../../../wen/crates/daoli-wen-dong/src/probe_split.rs) | 部分辨认留残余律、认证纤维分裂 `缺`、抽取最粗 `验` 探针、有限信念滤波、期限警报、三层帕累托前沿与显式 `愿` 立向 | 不可信搜索；`缺`/`定` 经复检，无默认赢家 |
 | **P2 预言机** | `daoli-smt` / `FiniteExhaustiveOracle` / `GradableDriftTracker`（仅置于 `daoli-wen-dong` `[dev-dependencies]`） | 生成有限反例、漂移见证、`QF_LRA` 边界解与候选分裂对 | **完全不可信**；仅作证人提议 |
 | **核验底线** | [`verdict.rs`](../../../wen/crates/daoli-wen-dong/src/verdict.rs)（`Verdict::recheck`、`attest_ding`/`attest_que`/`attest_bei`/`attest_yu`） | 在 `Store::lin` / `Store::recheck_twin` 内重跑 `WenLiLaw` 门禁与形状校验 | 可信核 |
 
-> **依赖纯度：** `wen/crates/daoli-wen-dong/Cargo.toml` 的 `[dependencies]` 保持为纯 `{ daoli-wen-ti, daoli-wen-li }`；Wave 7 仅在 `[dev-dependencies]` 新增 `daoli-smt` 与 `daoli-core`（待合入），用于 CLI 示例与端到端测试。
+> **依赖纯度：** [`wen/crates/daoli-wen-dong/Cargo.toml`](../../../wen/crates/daoli-wen-dong/Cargo.toml) 的 `[dependencies]` 保持为纯 `{ daoli-wen-ti, daoli-wen-li }`；Wave 7 仅在 `[dev-dependencies]` 新增 `daoli-smt` 与 `daoli-core`，用于 CLI 示例与端到端测试。
 
 ---
 
 ## 2. Rank-0 `#[]` 核心母律：`BeliefFilter.lean`
 
-Wave 7 提交：`a0be6a6577483d0d9f5dc51463a5642008fbeae8`（`wen` 外的 Lean 内核文件 `formal/Dao/Core/Kernel/BeliefFilter.lean`，`待合入`；1035 行，102 条 camelCase/PascalCase 声明）。
+Wave 7 提交：`a0be6a6577483d0d9f5dc51463a5642008fbeae8`（[`formal/Dao/Core/Kernel/BeliefFilter.lean`](../../../formal/Dao/Core/Kernel/BeliefFilter.lean)；1035 行，102 条 camelCase/PascalCase 声明）。
 
-- **公理与卫生：** Rank-0 仅依赖 `Init`，`./lakew build Dao.Core.Kernel.BeliefFilter` 零错误零警告；全模块 `Lean.collectAxioms` 检查 **`TOTAL=325 WITH_AXIOMS=0`（严格 `#[]`）**，零 `propext`、零 `Classical.choice`、零 `Quot.sound`、零 `sorryAx`；开启 `autoImplicit false`、`genInjectivity false`、`backward.match.sparseCases false`；零 `.injEq` / `deriving Repr` / 下划线命名。
+- **公理与卫生：** Rank-0 仅依赖 `Init`，`./lakew build Dao.Core.Kernel.BeliefFilter` 零错误零警告；全模块 `Lean.collectAxioms` 检查 **`TOTAL=427 WITH_AXIOMS=0`（含编译器自动生成的辅助声明；非辅助声明 `325` 条，全部严格 `#[]`）**，零 `propext`、零 `Classical.choice`、零 `Quot.sound`、零 `sorryAx`；开启 `autoImplicit false`、`genInjectivity false`、`backward.match.sparseCases false`；零 `.injEq` / `deriving Repr` / 下划线命名。
 
 | 主题 | 核心声明（精确名） | 作用 |
 |---|---|---|
@@ -49,7 +49,7 @@ Wave 7 提交：`a0be6a6577483d0d9f5dc51463a5642008fbeae8`（`wen` 外的 Lean �
 | **3. 无选择公理的显式安全证书** | `ExplicitBeliefPolicy`, `AdmissibleAct`, `BeliefGuardOp`, `beliefGuardOpMono`, `WinningBelief`, `winningBeliefUnfold`, `postFixedSubWinningBelief`, `beliefAtHist`, `obsPolicyFromBelief`, `memBeliefAtHistIffObsRun`, `GuardPreserving`, **`winningBeliefGfpSafe`**, **`safePolicyFromWinningBelief`**, `safePolicyIffWinningBelief` | 直接基于 [`Fixpoint.lean`](../../../formal/Dao/Core/Kernel/Fixpoint.lean) 的最大不动点构造 `WinningBelief`；使用显式动作选择函数 `ExplicitBeliefPolicy` 完全绕开 `Classical.choice`，证明在 `WinningBelief` 内可沿所有步数 `n : Nat` 维持 `Safe`。 |
 | **4. 最粗探针与不可逆期限见证** | `extendObs`, `Refines`, **`CoarsestProbe`**, `extendObsPreservesOld`, `coarsestProbeOfDecidable`, `coarsestProbeMinimal`, `coarsestProbeSeparatesSplit`, `CutState`, `CutObs`, `CutAct`, `cutObsFn`, `cutStepFn`, `cutSystem`, `cutSafe`, `cutBeforeHistoryPolicy`, `cutStartBelief`, `cutBeforeInv`, `cutBeforeRunInv`, **`deadlineIrreversibleWitness`** | 为 `FiberSplit` 分裂对构造保留旧观察且最小的可判定扩展窗 `(obs, probe)`；并在截断前后读数完全相同（`cutObsFn (.pre b) = cutObsFn (.post b)`）的有限系统上，证明截断前盲策略仍可保安全并落入 `WinningBelief`，截断后任何显式选择子与 `ObsPolicy` 均不可能保安全。 |
 
-> **尚未接线项：** `formal/Dao/Core/Kernel.lean`、`INDEX.md` 与 `Dao.Test.Axioms` 的 barrel 接线留待集成阶段统一更新（当前模块单独构建与全模块公理审计已通过）。
+> **集成状态：** Phase B 已将 `import Dao.Core.Kernel.BeliefFilter` 接入 [`formal/Dao/Core/Kernel.lean`](../../../formal/Dao/Core/Kernel.lean)（并经 `Dao.Core` 纳入 `Dao.Test.Axioms`）与 [`formal/INDEX.md`](../../../formal/INDEX.md)。
 
 ---
 
@@ -59,7 +59,7 @@ Wave 7 提交：`a0be6a6577483d0d9f5dc51463a5642008fbeae8`（`wen` 外的 Lean �
 
 ### 3.1 「懂」：安全内联 `Reach::In` 与前提消融证 `悖`
 
-Wave 7 提交：`ae5ea95085ee3c6d0a54f0c83a55234589b01721`（`wen/crates/daoli-wen-dong/src/shift.rs` 升级 + `wen/crates/daoli-wen-dong/src/ablate.rs`、`wen/crates/daoli-wen-dong/tests/dong_ablate.rs`，均 `待合入`；`cargo test -p daoli-wen-dong` 通过 80/80，含 7 项新测试）。
+Wave 7 提交：`ae5ea95085ee3c6d0a54f0c83a55234589b01721`（[`shift.rs`](../../../wen/crates/daoli-wen-dong/src/shift.rs) 升级 + [`ablate.rs`](../../../wen/crates/daoli-wen-dong/src/ablate.rs)、[`dong_ablate.rs`](../../../wen/crates/daoli-wen-dong/tests/dong_ablate.rs)；`cargo test -p daoli-wen-dong` 通过 80/80，含 7 项新测试）。
 
 - **`shift`（移境与同单元内联）**：
   - `ShiftOptions { pub inline_interior: bool }`（默认 `false`，保持既有 `drop_entry` 与 S6 行为不变）
@@ -80,7 +80,7 @@ Wave 7 提交：`ae5ea95085ee3c6d0a54f0c83a55234589b01721`（`wen/crates/daoli-w
 
 ### 3.2 「说」：纤维分裂 `缺`、最粗 `验` 探针、有限信念、期限与三层前沿
 
-Wave 7 提交：`435e89dedbaca3ecf7acf7ca802075a986af32dc`（`wen/crates/daoli-wen-dong/src/probe_split.rs`、`wen/crates/daoli-wen-dong/tests/shuo_split_belief.rs`，均 `待合入`；`cargo test -p daoli-wen-dong` 通过 79/79，含 6 项新测试）。
+Wave 7 提交：`435e89dedbaca3ecf7acf7ca802075a986af32dc`（[`probe_split.rs`](../../../wen/crates/daoli-wen-dong/src/probe_split.rs)、[`shuo_split_belief.rs`](../../../wen/crates/daoli-wen-dong/tests/shuo_split_belief.rs)；`cargo test -p daoli-wen-dong` 通过 79/79，含 6 项新测试）。
 
 - **纤维分裂认证（`缺`）**：
   - `certify_fiber_split_que(store, pool, claim, context_len, pos_unit, pos_item, neg_unit, neg_item, fuel) -> Result<Verdict, DongError>`
@@ -103,7 +103,7 @@ Wave 7 提交：`435e89dedbaca3ecf7acf7ca802075a986af32dc`（`wen/crates/daoli-w
 
 ## 4. `wen_dong_shuo` CLI 速查与三大现实场景
 
-Wave 7 提交：`65a9ef1a6ea7232533ec288106cee8c27c37172d`（在 `97ba3c2db4b3510ff3b5c8e6b3749f840fffb45a` 之上修复审阅 #131 的全部 4 项问题；`wen/crates/daoli-wen-dong/examples/wen_dong_shuo.rs` 与 `wen/crates/daoli-wen-dong/tests/dong_shuo_e2e.rs` 均 `待合入`）。
+Wave 7 提交：`65a9ef1a6ea7232533ec288106cee8c27c37172d`（在 `97ba3c2db4b3510ff3b5c8e6b3749f840fffb45a` 之上修复审阅 #131 的全部 4 项问题；[`wen_dong_shuo.rs`](../../../wen/crates/daoli-wen-dong/examples/wen_dong_shuo.rs) 与 [`dong_shuo_e2e.rs`](../../../wen/crates/daoli-wen-dong/tests/dong_shuo_e2e.rs)）。
 
 ```bash
 # 1. 懂：拆解真实 .gwen 定理的依赖语境、引用与移境消融
@@ -119,7 +119,7 @@ cargo run --quiet --manifest-path wen/Cargo.toml -p daoli-wen-dong --example wen
   scenario <fishery|prefix-probe|brake-drift|all> --readable --json
 ```
 
-> **Phase B 待接线说明：** 当前 `wen_dong_shuo.rs` 调用既有公开 `daoli-wen-dong` API（`telescope`/`usage`/`shift`/`recognize`/`speak`/`attest_que`/`Verdict::recheck`），并在示例内暂用局部辅助函数 `find_coarsest_feature_probe` 与 `step_belief_set`；待 `integrator-7` 在 Phase B 将其直接切换为 `ablate` 与 `probe_split`。
+> **Phase B 已接线说明：** [`wen_dong_shuo.rs`](../../../wen/crates/daoli-wen-dong/examples/wen_dong_shuo.rs) 现已直接调用 `daoli_wen_dong::ablate`（`plan_ablation_with`、`ablate_all_entries`）与 `daoli_wen_dong::probe_split`（`extract_coarsest_probe`、`step_belief`、`compare_history_vs_memoryless`、`evaluate_deadline`、`three_layer_frontier`、`select_with_yuan_stance`），并移除了 Phase A 暂用的局部辅助函数 `find_coarsest_feature_probe` 与 `step_belief_set`。
 
 ### 4.1 三大真实场景（均经 `GeneralSession` 与真实预言机求解，零硬编码假判决）
 
@@ -133,7 +133,7 @@ cargo run --quiet --manifest-path wen/Cargo.toml -p daoli-wen-dong --example wen
 
 ### 4.2 反硬编码泛化检验：`水库蓄水 / reservoir_hold`
 
-`wen/crates/daoli-wen-dong/tests/dong_shuo_e2e.rs`（`待合入`）即时通过 `GeneralSession` 编译一个**在 `wen_dong_shuo.rs` 中从未出现的新域名**（`水库蓄水 / reservoir_hold`，核心定理 `库容守余`），全程运行通用 `telescope`、`usage`、`shift`、`recognize` 与 `speak`：
+[`wen/crates/daoli-wen-dong/tests/dong_shuo_e2e.rs`](../../../wen/crates/daoli-wen-dong/tests/dong_shuo_e2e.rs) 即时通过 `GeneralSession` 编译一个**在 `wen_dong_shuo.rs` 中从未出现的新域名**（`水库蓄水 / reservoir_hold`，核心定理 `库容守余`），全程运行通用 `telescope`、`usage`、`shift`、`recognize` 与 `speak`：
 
 - `unused=[2]`：`Unused` → `定`（`Verdict::recheck` 为 `Wall::LI`）；
 - `drop[3]`：`ProofOnly` → `未` + 残余律（`Verdict::recheck` 为 `Wall::LI`）；

@@ -23,8 +23,14 @@ use daoli_core::rat::Rat;
 use daoli_smt::budget::SolverBudget;
 use daoli_smt::cdcl::{solve_smt, SmtOutcome};
 use daoli_smt::expr::{SmtExpr, Sort};
+use daoli_wen_dong::ablate::{ablate_all_entries, plan_ablation_with, AblationStatus};
+use daoli_wen_dong::probe_split::{
+    compare_history_vs_memoryless, evaluate_deadline, extract_coarsest_probe,
+    select_with_yuan_stance, step_belief, three_layer_frontier, BeliefState, BeliefTransition,
+    DeadlineAlert, DeadlineSpec, FrontierEntry, StancePreference, WorldTrace, YuanStance,
+};
 use daoli_wen_dong::recognize::{Context, Limits};
-use daoli_wen_dong::shift::{drop_entry, DropClass};
+use daoli_wen_dong::shift::{drop_entry, DropClass, ShiftOptions};
 use daoli_wen_dong::speak::{fewer_missing, frontier, laws, speak_report};
 use daoli_wen_dong::telescope::{telescope, EntryKind, Split, Telescope};
 use daoli_wen_dong::usage::usage;
@@ -380,7 +386,7 @@ fn cmd_dong(args: &[String]) -> Result<String, String> {
     let readable_decl = find_readable_decl(&session, at);
     let table_snap = session.table().clone();
 
-    let (tel_json, use_json, shift_json, readable_text) = session.with_rehearsal_store(|store| {
+    let (tel_json, use_json, shift_json, ablation_json, readable_text) = session.with_rehearsal_store(|store| {
         let mut pool = Pool::new();
         let mut fuel = Fuel::new(ANALYSIS_FUEL);
         let (tel, split) = named_telescope_with_split(store, &table_snap, &mut pool, at, &mut fuel)?;
@@ -431,38 +437,83 @@ fn cmd_dong(args: &[String]) -> Result<String, String> {
             .collect();
 
         let (shift_j, shift_line) = if let Some(k) = drop_idx {
-            let shifted = drop_entry(store, &mut pool, at, split, k, &mut fuel)
-                .map_err(|e| format!("drop_entry({k}) failed: {e:?}"))?;
-            let recheck = shifted
-                .verdict
-                .recheck(store, &mut fuel)
-                .map_err(|e| format!("Verdict::recheck refused: {e:?}"))?;
-            let wall_bits = recheck.iter().fold(0u8, |acc, c| acc | c.wall.bits());
-            let held_any = recheck.iter().any(|c| c.held);
+            let plan = plan_ablation_with(
+                store,
+                &mut pool,
+                at,
+                split,
+                k,
+                ShiftOptions::default(),
+                &mut fuel,
+            )
+            .map_err(|e| format!("plan_ablation({k}) failed: {e:?}"))?;
+            let (class_str, verdict_str, holes_len, oblig_len, recheck_ok, recheck_n, wall_bits, held_any) =
+                match plan.status {
+                    AblationStatus::Eliminable(v) => {
+                        let ck = v
+                            .recheck(store, &mut fuel)
+                            .map_err(|e| format!("Verdict::recheck refused: {e:?}"))?;
+                        let wb = ck.iter().fold(0u8, |acc, c| acc | c.wall.bits());
+                        let held = ck.iter().any(|c| c.held);
+                        ("Unused", v.name(), 0usize, 0usize, true, ck.len(), wb, held)
+                    }
+                    AblationStatus::HoleLeft { drop_class, holes, residual_law } => {
+                        let (rok, rn, wb, held) = match residual_law {
+                            Some(w) => {
+                                let c = w
+                                    .recheck(store, &mut fuel)
+                                    .map_err(|e| format!("residual Witness::recheck refused: {e:?}"))?;
+                                (true, 1usize, c.wall.bits(), c.held)
+                            }
+                            None => (false, 0usize, 0u8, false),
+                        };
+                        (drop_class_name(drop_class), "未", holes.len(), 0usize, rok, rn, wb, held)
+                    }
+                    AblationStatus::InStatement { obligations } => {
+                        ("InStatement", "未", 0usize, obligations.len(), false, 0usize, 0u8, false)
+                    }
+                    AblationStatus::Unread => ("Unread", "未", 0usize, 0usize, false, 0usize, 0u8, false),
+                };
             let sj = jobj(&[
                 ("dropped", k.to_string()),
-                ("class", jstr(drop_class_name(shifted.class))),
-                ("verdict", jstr(shifted.verdict.name())),
-                ("holes", shifted.holes.len().to_string()),
-                ("obligations", shifted.verdict.obligations().len().to_string()),
-                ("recheck_ok", jbool(true)),
-                ("recheck_witnesses", recheck.len().to_string()),
+                ("class", jstr(class_str)),
+                ("verdict", jstr(verdict_str)),
+                ("holes", holes_len.to_string()),
+                ("obligations", oblig_len.to_string()),
+                ("has_dropped_claim", jbool(plan.dropped_claim.is_some())),
+                ("recheck_ok", jbool(recheck_ok)),
+                ("recheck_witnesses", recheck_n.to_string()),
                 ("wall_bits", wall_bits.to_string()),
                 ("held", jbool(held_any)),
             ]);
             let sl = format!(
-                "移境 drop[{k}] => {} / verdict={} / holes={} / obligations={} / recheck=PASS (witnesses={}, wall_bits={})",
-                drop_class_name(shifted.class),
-                shifted.verdict.name(),
-                shifted.holes.len(),
-                shifted.verdict.obligations().len(),
-                recheck.len(),
-                wall_bits,
+                "消融/移境 drop[{k}] => {class_str} / verdict={verdict_str} / holes={holes_len} / obligations={oblig_len} / recheck={} (witnesses={recheck_n}, wall_bits={wall_bits})",
+                if recheck_ok { "PASS" } else { "NONE" },
             );
             (sj, Some(sl))
         } else {
             ("null".into(), None)
         };
+
+        let all_plans = ablate_all_entries(store, &mut pool, at, &mut fuel)
+            .map_err(|e| format!("ablate_all_entries failed: {e:?}"))?;
+        let ablation_summary_items: Vec<String> = all_plans
+            .iter()
+            .map(|p| {
+                let status = match &p.status {
+                    AblationStatus::Eliminable(_) => "Eliminable",
+                    AblationStatus::HoleLeft { .. } => "HoleLeft",
+                    AblationStatus::InStatement { .. } => "InStatement",
+                    AblationStatus::Unread => "Unread",
+                };
+                jobj(&[
+                    ("entry_idx", p.entry_idx.to_string()),
+                    ("status", jstr(status)),
+                    ("has_dropped_claim", jbool(p.dropped_claim.is_some())),
+                ])
+            })
+            .collect();
+        let ablation_json = jarr(&ablation_summary_items);
 
         let tel_j = jobj(&[
             ("law", jstr(&full_name)),
@@ -483,10 +534,11 @@ fn cmd_dong(args: &[String]) -> Result<String, String> {
         lines.extend(entry_lines);
         lines.push(format!("结论: {concl_readable}"));
         lines.push(format!("未用条目: {unused:?}  引用律数: {}", u.cites.len()));
+        lines.push(format!("全量消融条目数: {}", all_plans.len()));
         if let Some(sl) = shift_line {
             lines.push(sl);
         }
-        Ok::<_, String>((tel_j, use_j, shift_j, lines.join("\n")))
+        Ok::<_, String>((tel_j, use_j, shift_j, ablation_json, lines.join("\n")))
     })?;
 
     if json_mode {
@@ -497,6 +549,7 @@ fn cmd_dong(args: &[String]) -> Result<String, String> {
             ("telescope", tel_json),
             ("usage", use_json),
             ("shift", shift_json),
+            ("ablation_summary", ablation_json),
             ("rehearsal_store_unchanged", jbool(true)),
         ]))
     } else {
@@ -604,43 +657,75 @@ fn cmd_shuo(args: &[String]) -> Result<String, String> {
             .map_err(|e| format!("frontier failed: {e:?}"))?;
         let front_json = jarr(&front.iter().map(|i| i.to_string()).collect::<Vec<_>>());
 
+        let all_entries: Vec<FrontierEntry> = spoken
+            .candidates
+            .iter()
+            .enumerate()
+            .map(|(idx, c)| FrontierEntry {
+                candidate_idx: idx,
+                wall: store
+                    .view()
+                    .item_meta(c.law.face, c.law.item)
+                    .map(|m| m.wall)
+                    .unwrap_or(Wall::LI),
+                missing_count: c.recognition.missing.len(),
+                generality_rank: c.recognition.matched.len(),
+            })
+            .collect();
+        let three_layer = three_layer_frontier(&all_entries);
+        let three_layer_json = jarr(
+            &three_layer
+                .iter()
+                .map(|e| e.candidate_idx.to_string())
+                .collect::<Vec<_>>(),
+        );
+
+        let front_entries: Vec<FrontierEntry> = front
+            .iter()
+            .copied()
+            .map(|i| all_entries[i])
+            .collect();
+
         let (selected_json, winner_line) = if let Some(st_name) = stance.as_deref() {
-            if front.is_empty() {
+            let preference = match st_name {
+                "pure-wall" => StancePreference::PreferPureWall,
+                "fewest-missing" => StancePreference::PreferFewestMissing,
+                other => {
+                    return Err(format!(
+                        "unknown --stance `{other}` (expected pure-wall|fewest-missing)"
+                    ));
+                }
+            };
+            if front_entries.is_empty() {
                 ("null".into(), "无前沿候选，无法依愿择一。".into())
             } else {
-                let chosen = match st_name {
-                    "pure-wall" => front
-                        .iter()
-                        .copied()
-                        .min_by_key(|&i| {
-                            let w = store
-                                .view()
-                                .item_meta(spoken.candidates[i].law.face, spoken.candidates[i].law.item)
-                                .map(|m| m.wall.bits().count_ones())
-                                .unwrap_or(99);
-                            (w, spoken.candidates[i].recognition.missing.len())
-                        })
-                        .unwrap_or(front[0]),
-                    "fewest-missing" => front[0],
-                    other => {
-                        return Err(format!(
-                            "unknown --stance `{other}` (expected pure-wall|fewest-missing)"
-                        ));
-                    }
+                let yuan_stance = YuanStance {
+                    name: st_name.to_string(),
+                    wall: Wall::YUAN,
+                    preference,
                 };
-                let sacrificed: Vec<usize> = front.iter().copied().filter(|&x| x != chosen).collect();
+                let sel = select_with_yuan_stance(&front_entries, &yuan_stance)
+                    .map_err(|e| format!("select_with_yuan_stance failed: {e:?}"))?;
                 let sj = jobj(&[
                     ("stance", jstr(st_name)),
-                    ("wall", jstr("愿")),
-                    ("wall_bits", Wall::YUAN.bits().to_string()),
-                    ("chosen_idx", chosen.to_string()),
+                    ("wall", jstr(&wall_label(sel.wall))),
+                    ("wall_bits", sel.wall.bits().to_string()),
+                    ("chosen_idx", sel.chosen_idx.to_string()),
                     (
                         "sacrificed_alternatives",
-                        jarr(&sacrificed.iter().map(|x| x.to_string()).collect::<Vec<_>>()),
+                        jarr(
+                            &sel.sacrificed_alternatives
+                                .iter()
+                                .map(|x| x.to_string())
+                                .collect::<Vec<_>>(),
+                        ),
                     ),
                 ]);
                 let wl = format!(
-                    "已显式持愿 stance={st_name} [壁=愿]: 择 [{chosen}]，舍 {sacrificed:?}",
+                    "已显式持愿 stance={st_name} [壁={}]: 择 [{}]，舍 {:?}",
+                    wall_label(sel.wall),
+                    sel.chosen_idx,
+                    sel.sacrificed_alternatives,
                 );
                 (sj, wl)
             }
@@ -658,6 +743,7 @@ fn cmd_shuo(args: &[String]) -> Result<String, String> {
             ("laws_scanned", spoken.scanned.to_string()),
             ("candidates", jarr(&cand_json)),
             ("frontier_fewer_missing", front_json),
+            ("frontier_three_layer", three_layer_json),
             ("no_default_winner", jbool(stance.is_none())),
             ("requires_yuan_stance", jbool(true)),
             ("selected_by_stance", selected_json),
@@ -678,61 +764,6 @@ fn cmd_shuo(args: &[String]) -> Result<String, String> {
     })?;
 
     Ok(if json_mode { json_out } else { readable_out })
-}
-
-// ============================================================================
-// Minimal local belief-filter & probe-extraction helpers (no floats, no src edits)
-// ============================================================================
-
-struct LocalProbe {
-    feature_name: &'static str,
-    value_a: &'static str,
-    value_b: &'static str,
-    wall: Wall,
-}
-
-fn find_coarsest_feature_probe(
-    obs_a: &str,
-    obs_b: &str,
-    safe_a: bool,
-    safe_b: bool,
-    features_a: &[(&'static str, &'static str)],
-    features_b: &[(&'static str, &'static str)],
-) -> Option<LocalProbe> {
-    if obs_a != obs_b || safe_a == safe_b {
-        return None;
-    }
-    for (ka, va) in features_a {
-        if let Some((_, vb)) = features_b.iter().find(|(kb, _)| kb == ka) {
-            if va != vb {
-                return Some(LocalProbe {
-                    feature_name: ka,
-                    value_a: va,
-                    value_b: vb,
-                    wall: Wall::YAN,
-                });
-            }
-        }
-    }
-    None
-}
-
-fn step_belief_set(
-    transitions: &[(usize, usize, usize)],
-    obs_of: &BTreeMap<usize, usize>,
-    current: &BTreeSet<usize>,
-    action: usize,
-    observed: usize,
-) -> BTreeSet<usize> {
-    let mut next = BTreeSet::new();
-    for &s in current {
-        for &(from, act, to) in transitions {
-            if from == s && act == action && obs_of.get(&to) == Some(&observed) {
-                next.insert(to);
-            }
-        }
-    }
-    next
 }
 
 // ============================================================================
@@ -952,6 +983,7 @@ fn run_fishery_scenario() -> Result<(String, String), String> {
     };
 
     // 6) Dynamic fishery deadline simulation starting from (brood=4, landed=0)
+    //    evaluated via `probe_split::evaluate_deadline`.
     let mut brood: usize = 4;
     let mut last_safe_step: Option<usize> = None;
     let mut missed_at_step: Option<usize> = None;
@@ -964,17 +996,44 @@ fn run_fishery_scenario() -> Result<(String, String), String> {
         }
         brood = brood.saturating_sub(1);
     }
+    let deadline_spec = match last_safe_step {
+        Some(step) => DeadlineSpec::Declared {
+            last_safe_step: step,
+            irreversible_action: 1,
+        },
+        None => DeadlineSpec::Undeclared,
+    };
+    let alert_at_last_safe = evaluate_deadline(&deadline_spec, last_safe_step.unwrap_or(0));
+    let alert_at_missed = evaluate_deadline(&deadline_spec, missed_at_step.unwrap_or(0));
+    let alert_code = |a: DeadlineAlert| match a {
+        DeadlineAlert::MustAskBefore(n) => format!("MustAskBefore({n})"),
+        DeadlineAlert::Missed(n) => format!("Missed({n})"),
+        DeadlineAlert::Undeclared => "Undeclared".into(),
+    };
 
-    // 7) Minimal 验 probe separating after-haul-1 vs after-haul-2 under coarse collision
-    let probe = find_coarsest_feature_probe(
-        "still_has_fish",
-        "still_has_fish",
-        true,
-        false,
-        &[("still_has_fish", "true"), ("brood_at_least_3_before_close", "true"), ("haul_count", "1")],
-        &[("still_has_fish", "true"), ("brood_at_least_3_before_close", "false"), ("haul_count", "2")],
-    )
-    .ok_or("expected coarsest probe for fishery split")?;
+    // 7) Minimal 验 probe separating after-haul-1 vs after-haul-2 via `probe_split::extract_coarsest_probe`
+    let world_after_1 = WorldTrace {
+        id: "after_haul_1".into(),
+        features: vec![
+            ("still_has_fish".into(), "true".into()),
+            ("brood_at_least_3_before_close".into(), "true".into()),
+            ("haul_count".into(), "1".into()),
+        ],
+        window_obs: vec!["still_has_fish".into()],
+        safe: true,
+    };
+    let world_after_2 = WorldTrace {
+        id: "after_haul_2".into(),
+        features: vec![
+            ("still_has_fish".into(), "true".into()),
+            ("brood_at_least_3_before_close".into(), "false".into()),
+            ("haul_count".into(), "2".into()),
+        ],
+        window_obs: vec!["still_has_fish".into()],
+        safe: false,
+    };
+    let probe = extract_coarsest_probe(&world_after_1, &world_after_2)
+        .ok_or("expected coarsest probe for fishery split")?;
 
     let deadline_msg = format!(
         "最晚第 {} 网后必须问/停，第 {} 网后已晚",
@@ -1003,9 +1062,9 @@ fn run_fishery_scenario() -> Result<(String, String), String> {
             "probe",
             jobj(&[
                 ("description", jstr(&probe_msg)),
-                ("feature", jstr(probe.feature_name)),
-                ("value_a", jstr(probe.value_a)),
-                ("value_b", jstr(probe.value_b)),
+                ("feature", jstr(&probe.feature_name)),
+                ("value_a", jstr(&probe.value_a)),
+                ("value_b", jstr(&probe.value_b)),
                 ("wall", jstr(&wall_label(probe.wall))),
                 ("wall_bits", probe.wall.bits().to_string()),
             ]),
@@ -1015,6 +1074,8 @@ fn run_fishery_scenario() -> Result<(String, String), String> {
             jobj(&[
                 ("last_safe_step", jopt_usize(last_safe_step)),
                 ("missed_at_step", jopt_usize(missed_at_step)),
+                ("alert_at_last_safe", jstr(&alert_code(alert_at_last_safe))),
+                ("alert_at_missed", jstr(&alert_code(alert_at_missed))),
                 ("alert", jstr(&deadline_msg)),
             ]),
         ),
@@ -1177,7 +1238,8 @@ fn run_prefix_probe_scenario() -> Result<(String, String), String> {
         other => return Err(format!("expected BeiCertified for prefix-probe, got {other:?}")),
     };
 
-    // Real finite-set belief filtering: states 0=init, 1=shown0, 2=shown1, 3=safe, 4=bad
+    // Real finite-set belief filtering via `probe_split::step_belief` & `compare_history_vs_memoryless`
+    // states 0=init, 1=shown0, 2=shown1, 3=safe, 4=bad
     let transitions = vec![
         (0, 0, 1), // step 0 -> obs 0 (明示零) -> state 1
         (0, 0, 2), // step 0 -> obs 1 (明示一) -> state 2
@@ -1192,12 +1254,18 @@ fn run_prefix_probe_scenario() -> Result<(String, String), String> {
     obs_of.insert(2, 1); // 明示一
     obs_of.insert(3, 2); // safe
     obs_of.insert(4, 3); // bad
-    let init = BTreeSet::from([0usize]);
+    let sys = BeliefTransition {
+        transitions: transitions.clone(),
+        obs_of,
+    };
+    let init = BeliefState {
+        possible: BTreeSet::from([0usize]),
+    };
     let safe_states = BTreeSet::from([3usize]);
     let reach_under_act = |belief: &BTreeSet<usize>, act: usize| -> BTreeSet<usize> {
         let mut out = BTreeSet::new();
         for &s in belief {
-            for &(from, a, to) in &transitions {
+            for &(from, a, to) in &sys.transitions {
                 if from == s && a == act {
                     out.insert(to);
                 }
@@ -1211,8 +1279,9 @@ fn run_prefix_probe_scenario() -> Result<(String, String), String> {
             !next.is_empty() && next.iter().all(|s| safe_states.contains(s))
         })
     };
-    let b_after_0 = step_belief_set(&transitions, &obs_of, &init, 0, 0);
-    let b_after_1 = step_belief_set(&transitions, &obs_of, &init, 0, 1);
+    let b_after_0 = step_belief(&sys, &init, 0, 0).possible;
+    let b_after_1 = step_belief(&sys, &init, 0, 1).possible;
+    let trace_cmp = compare_history_vs_memoryless(&sys, &init, &[0, 0], &[0, 2], &safe_states);
     let h_next_0 = reach_under_act(&b_after_0, 0);
     let h_next_1 = reach_under_act(&b_after_1, 1);
     let history_safe = !b_after_0.is_empty()
@@ -1224,15 +1293,26 @@ fn run_prefix_probe_scenario() -> Result<(String, String), String> {
     let ml_act1_next = reach_under_act(&memoryless_merged, 1);
     let memoryless_safe = can_stay_safe(&memoryless_merged);
 
-    let probe = find_coarsest_feature_probe(
-        "now_choose",
-        "now_choose",
-        true,
-        false,
-        &[("now_obs", "now_choose"), ("first_step_signal", "明示零")],
-        &[("now_obs", "now_choose"), ("first_step_signal", "明示一")],
-    )
-    .ok_or("expected coarsest probe for prefix-probe")?;
+    let world_zero = WorldTrace {
+        id: "shown_zero".into(),
+        features: vec![
+            ("now_obs".into(), "now_choose".into()),
+            ("first_step_signal".into(), "明示零".into()),
+        ],
+        window_obs: vec!["now_choose".into()],
+        safe: true,
+    };
+    let world_one = WorldTrace {
+        id: "shown_one".into(),
+        features: vec![
+            ("now_obs".into(), "now_choose".into()),
+            ("first_step_signal".into(), "明示一".into()),
+        ],
+        window_obs: vec!["now_choose".into()],
+        safe: false,
+    };
+    let probe = extract_coarsest_probe(&world_zero, &world_one)
+        .ok_or("expected coarsest probe for prefix-probe")?;
 
     let json = jobj(&[
         ("id", jstr("prefix-probe")),
@@ -1252,9 +1332,9 @@ fn run_prefix_probe_scenario() -> Result<(String, String), String> {
         (
             "probe",
             jobj(&[
-                ("feature", jstr(probe.feature_name)),
-                ("value_a", jstr(probe.value_a)),
-                ("value_b", jstr(probe.value_b)),
+                ("feature", jstr(&probe.feature_name)),
+                ("value_a", jstr(&probe.value_a)),
+                ("value_b", jstr(&probe.value_b)),
                 ("wall", jstr(&wall_label(probe.wall))),
                 ("wall_bits", probe.wall.bits().to_string()),
             ]),
@@ -1265,6 +1345,8 @@ fn run_prefix_probe_scenario() -> Result<(String, String), String> {
                 ("history_aware_verdict", jstr(if history_safe { "定" } else { "缺" })),
                 ("history_belief_sizes", jarr(&[b_after_0.len().to_string(), b_after_1.len().to_string()])),
                 ("history_next_safe", jbool(h_next_0 == safe_states && h_next_1 == safe_states)),
+                ("trace_history_safe", jbool(trace_cmp.history_safe)),
+                ("trace_belief_empty", jbool(trace_cmp.belief_empty)),
                 ("memoryless_verdict", jstr(if memoryless_safe { "定" } else { "缺" })),
                 ("memoryless_belief_size", memoryless_merged.len().to_string()),
                 ("memoryless_act0_hits_bad", jbool(ml_act0_next.iter().any(|s| !safe_states.contains(s)))),
@@ -1434,7 +1516,23 @@ fn run_brake_drift_scenario() -> Result<(String, String), String> {
         other => return Err(format!("expected BeiCertified for brake-drift SMT, got {other:?}")),
     };
 
-    // Explicit 独 ⊭ Pareto frontier (real store walls; neither dominates; NO default winner!)
+    // Explicit 独 ⊭ Pareto frontier via `probe_split::three_layer_frontier`
+    // (real store walls; neither dominates; NO default winner!)
+    let brake_entries = vec![
+        FrontierEntry {
+            candidate_idx: 0,
+            wall: sunset_wall,
+            missing_count: 0,
+            generality_rank: 1,
+        },
+        FrontierEntry {
+            candidate_idx: 1,
+            wall: irrevocable_wall,
+            missing_count: 0,
+            generality_rank: 1,
+        },
+    ];
+    let brake_frontier = three_layer_frontier(&brake_entries);
     let frontier_opts = jarr(&[
         jobj(&[
             ("option", jstr("限期刹可解|ca_sunset_brake_resolvable")),
@@ -1453,6 +1551,12 @@ fn run_brake_drift_scenario() -> Result<(String, String), String> {
             ("irrevocable_lock", jbool(true)),
         ]),
     ]);
+    let frontier_indices = jarr(
+        &brake_frontier
+            .iter()
+            .map(|e| e.candidate_idx.to_string())
+            .collect::<Vec<_>>(),
+    );
 
     let json = jobj(&[
         ("id", jstr("brake-drift")),
@@ -1491,6 +1595,7 @@ fn run_brake_drift_scenario() -> Result<(String, String), String> {
             jobj(&[
                 ("boundary", jstr("独 ⊭")),
                 ("frontier", frontier_opts),
+                ("frontier_indices", frontier_indices),
                 ("no_default_winner", jbool(true)),
                 ("requires_yuan_stance", jbool(true)),
                 ("required_wall", jstr("愿")),
