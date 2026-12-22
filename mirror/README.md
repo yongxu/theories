@@ -70,6 +70,16 @@ PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m mirror action-boundary \
 # 14. Git-history Shengsheng collaboration lighthouse (open-mirror-collab-lighthouse/v1)
 PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m mirror collab-lighthouse \
   --range HEAD~1..HEAD --json
+
+# 15. Standalone executed-undo verifier (optional macOS Seatbelt OS isolation; exit 0/1/2)
+#     Note: mirror/cli.py & mirror/mcp_server.py aliases are deferred while MIR-RRI-6 FREEZE-SPEC.json locks them.
+PYTHONDONTWRITEBYTECODE=1 python3 -B -m mirror.reversible_undo_verifier verify \
+  --workspace . --action-sh 'echo x > tmp_demo' --undo-sh 'rm -f tmp_demo' \
+  --no-external-side-effects --os-sandbox auto --json
+PYTHONDONTWRITEBYTECODE=1 python3 -B -m mirror.reversible_undo_verifier verify-and-gate \
+  --workspace . --action-type edit_file --target tmp_demo \
+  --action-sh 'echo x > tmp_demo' --undo-sh 'rm -f tmp_demo' \
+  --no-external-side-effects --os-sandbox auto --json
 ```
 
 ---

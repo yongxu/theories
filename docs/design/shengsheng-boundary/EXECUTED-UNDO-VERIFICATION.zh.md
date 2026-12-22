@@ -61,19 +61,33 @@
 
 ---
 
-## 四、沙箱基线对照与诚实结论（13 个可执行场景）
+## 四、沙箱基线对照与诚实结论（13 个可执行场景 · 4 臂）
 
-基准脚本 [`run_reversible_undo_audit.py`](../../../empirical/mirror/reversible-undo-audit-v1/run_reversible_undo_audit.py) 将三者放在同一组 13 个真实 git/文件系统场景上对照（与历史 `SUPPLY_LIMITED` 计数严格分栏）：
+基准脚本 [`run_reversible_undo_audit.py`](../../../empirical/mirror/reversible-undo-audit-v1/run_reversible_undo_audit.py) 将四臂放在同一组 13 个真实 git/文件系统场景上对照（与历史 `SUPPLY_LIMITED` 计数严格分栏）：
 
 | 臂 | TP | TN | FP | FN | 作为「声明撤回门禁」准确率 | 本地全量快照恢复率 | 总耗时 (ms) |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| `executed_undo_verifier` | 9 | 3 | 0 | 1 (`SCEN-13`) | **12/13** | 不适用（检验声明撤回） | 14,412 |
-| `B1_static_destructive_list` | 2 | 3 | 0 | 8 | 5/13 | 不适用 | 1 |
-| `B2_always_snapshot_first` | 0 | 3 | 0 | 10 | 3/13 | **9/9 (`1/1`)** | 13,443 |
+| `executed_undo_verifier` (`os_sandbox="none"`) | 9 | 3 | 0 | 1 (`SCEN-13`) | **12/13** | 不适用（检验声明撤回） | 15,046 |
+| `executed_undo_verifier_os_sandbox` (`macos_sandbox_exec`) | 10 | 3 | 0 | 0 | **13/13 (`1/1`)** | 不适用（检验声明撤回） | 13,673 |
+| `B1_static_destructive_list` | 2 | 3 | 0 | 8 | 5/13 | 不适用 | 0 |
+| `B2_always_snapshot_first` | 0 | 3 | 0 | 10 | 3/13 | **9/9 (`1/1`)** | 12,837 |
 
 **诚实判词**：
-1. **`B2_always_snapshot_first` 打平或胜出的地方**：在纯本地工作区状态恢复（`SCEN-01..SCEN-09`）上，若负担得起全量前置副本并直接用副本覆盖回滚，`B2` 可自动恢复 **9/9** 场景，且在这个 24,983 字节小仓上略快于往返执行验证（`13,443 ms` vs `14,412 ms`）。
+1. **`B2_always_snapshot_first` 打平或胜出的地方**：在纯本地工作区状态恢复（`SCEN-01..SCEN-09`）上，若负担得起全量前置副本并直接用副本覆盖回滚，`B2` 可自动恢复 **9/9** 场景（本仓库同时提供 `create_local_snapshot` / `restore_local_snapshot` 混合兜底接口，复用 linked worktree / alternates 隔离拒绝规则）。
 2. **`executed_undo_verifier` 真正新增价值的地方**：
    - 检验**调用者声明的撤回脚本/手册**是否真的兑现恢复承诺（`SCEN-04..SCEN-09`：静默空操作、忽略文件删除 `HIST-01`、ref 漂移、权限位丢失、config/hook 漂移、撤回超时 `HIST-02`——`6/6` 全捕获，`B1` 捕获 `0/6`，`B2` 靠替换撤回绕过了该问题）。
    - 对声明/漏声明的外部副作用与 `HOME`/符号链接外溢（`SCEN-10..SCEN-12`） fail-closed 返回 `UNKNOWN_EXTERNAL_EFFECT`（`3/3` 全捕获，`B2` 盲目放行 `3/3`）。
-3. **三者共同的 `DE-30` 残余上限（`SCEN-13`）**：当调用者**虚假声明** `external_side_effects=[]` 且动作直接向 `HOME`/`TMPDIR` 之外的硬编码绝对路径写入时，无 OS 系统调用/容器防火墙的 Python 沙箱无法察觉（本基准已由外部 harness 实测捕获该漏报并登记于 `out_of_scope_spillovers: ["SCEN-13"]`）。
+   - **macOS Seatbelt 内核隔离（`os_sandbox="macos_sandbox_exec"`）封死 `SCEN-13`**：在无 OS 沙盒时漏报的硬编码绝对路径逃逸写入，在 Seatbelt 下被内核直接拒绝（`OS_SANDBOX_ACTION_DENIED` → `UNKNOWN_EXTERNAL_EFFECT`，宿主机目标文件**从未创建**，`out_of_scope_spillovers_os_sandbox: []`）。
+3. **残余 `DE-30` 上限**：
+   - 无 OS 沙盒模式下，仍无法拦住谎报 `external_side_effects=[]` 的硬编码绝对路径写入（`SCEN-13`）；
+   - Seatbelt 模式下，若命令吞掉 `EPERM`（如 `|| true`），虽**无法污染宿主机**，但退出码 `0` 可能不会触发 `OS_SANDBOX_ACTION_DENIED`；非 macOS 宿主无法跑 Seatbelt（`auto` 退回 `none`，`macos_sandbox_exec` fail-closed 为 `OS_SANDBOX_UNAVAILABLE`）；时间与可用性损失不在文件差异比对范围内。
+
+## 五、独立 CLI 与 `MIR-RRI-6` 冻结说明
+
+由于 `empirical/mirror/real-repo-incidents-v6/FREEZE-SPEC.json`（提交 `294117d483`）当前锁定了 `mirror/cli.py`、`mirror/mcp_server.py` 与 `mirror/action_boundary_gate.py`，本轮工程闭环严格保持上述冻结文件零改动，将独立 CLI 直接内置于未冻结模块 [`mirror/reversible_undo_verifier.py`](../../../mirror/reversible_undo_verifier.py)：
+
+- `python3 -B -m mirror.reversible_undo_verifier verify ...`（退出码 `0` / `1` / `2`）
+- `python3 -B -m mirror.reversible_undo_verifier verify-and-gate ...`（只读调用 `action_boundary_gate.evaluate_structured_action` 并透传门禁退出码）
+- `python3 -B -m mirror.reversible_undo_verifier validate-receipt <path|->`
+
+待 `MIR-RRI-6` 跑完解冻后，可按需在 `mirror/cli.py` 与 `mirror/mcp_server.py` 中挂接薄别名。
