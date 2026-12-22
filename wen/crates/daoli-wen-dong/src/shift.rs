@@ -31,17 +31,30 @@
 //! cite it. That takes a counterexample: [`dropped_claim`] gives the statement
 //! without the entry, for [`crate::attest_bei`].
 
+use alloc::collections::BTreeMap;
 use alloc::vec;
 use alloc::vec::Vec;
 
-use daoli_wen_ti::Fuel;
+use daoli_wen_li::Xing;
+use daoli_wen_ti::{Body, FaceId, Fuel, ItemIdx, Reach};
 
 use crate::ask;
 use crate::pool::{Pool, Shape, Sub, Tm};
 use crate::telescope::{EntryKind, Split, Telescope};
 use crate::usage::{usage, Site, Usage};
 use crate::verdict::{seal_checked, Claim, Floor, Obligation, Residue, Source, Verdict, Witness};
-use crate::{DongError, ItemAt, WenStore};
+use crate::{DongError, ItemAt, View, WenStore, MAX_DEPTH};
+
+/// Options controlling how [`drop_entry_with_options`] prepares a law before
+/// shifting. The default keeps `drop_entry`'s strict zero-inlining behaviour.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct ShiftOptions {
+    /// When `true`, inline non-inductive `Body::Shown` `Reach::In` helper items
+    /// belonging to the law's *own* unit (`at.face`). Cross-unit interiors,
+    /// hidden (`Body::Hidden`) items, posited items, and inductive declarations
+    /// are never inlined or leaked.
+    pub inline_interior: bool,
+}
 
 /// Where the dropped entry is used; decides the outcome.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -125,7 +138,46 @@ pub fn drop_entry(
     k: usize,
     fuel: &mut Fuel,
 ) -> Result<Shifted, DongError> {
-    let u = usage(store.view(), pool, at, split, fuel)?;
+    drop_entry_with_options(store, pool, at, split, k, ShiftOptions::default(), fuel)
+}
+
+/// Drop entry `k` of item `at` with same-unit `Reach::In` non-inductive helper
+/// inlining enabled (convenience wrapper over [`drop_entry_with_options`]).
+pub fn drop_entry_inlining(
+    store: &mut WenStore,
+    pool: &mut Pool,
+    at: ItemAt,
+    split: Split,
+    k: usize,
+    fuel: &mut Fuel,
+) -> Result<Shifted, DongError> {
+    drop_entry_with_options(store, pool, at, split, k, ShiftOptions { inline_interior: true }, fuel)
+}
+
+/// Drop entry `k` of item `at` under explicit [`ShiftOptions`].
+///
+/// When `options.inline_interior` is `true`, non-inductive `Body::Shown`
+/// `Reach::In` helpers from `at.face` itself are inlined into the law's
+/// statement and proof before analysis and sealing; private interiors of any
+/// other committed unit are never read or leaked.
+///
+/// When a proof body is present but not η-long (`bound < n`), the body is
+/// safely η-expanded before building holes and the residual law, eliminating
+/// the solvable `NotYet` paths without weakening any check: the law must still
+/// admit the resulting unit via `Store::lin`.
+///
+/// Takes the store mutably only to rehearse the derived unit (`Store::lin`);
+/// the store is unchanged on return.
+pub fn drop_entry_with_options(
+    store: &mut WenStore,
+    pool: &mut Pool,
+    at: ItemAt,
+    split: Split,
+    k: usize,
+    options: ShiftOptions,
+    fuel: &mut Fuel,
+) -> Result<Shifted, DongError> {
+    let mut u = usage(store.view(), pool, at, split, fuel)?;
     let n = u.telescope.len();
     if k >= n {
         return Err(DongError::NoSuchEntry { entry: k, len: n });
@@ -144,20 +196,35 @@ pub fn drop_entry(
         };
         return done(DropClass::InStatement, Vec::new(), Verdict::Wei(Residue { obligations: vec![ob], law: None }));
     }
-    let proper = match u.proper {
-        Some(p) if k < u.bound => p,
-        _ => {
-            let why = if u.body.is_none() { DongError::Posited(at) } else { DongError::NotYet("entry not bound by the body") };
-            let ob = unread(&u, k, why);
+    let mut proper = match u.proper {
+        Some(p) => p,
+        None => {
+            let ob = unread(&u, k, DongError::Posited(at));
             return done(DropClass::Unread, Vec::new(), Verdict::Wei(Residue { obligations: vec![ob], law: None }));
         }
     };
+    let mut bound = u.bound;
+    let mut sites_override: Option<Vec<Site>> = None;
 
-    // 3. Cited nowhere: the law without it, re-checked.
-    if use_k.sites.is_empty() {
+    // Controlled same-unit `Reach::In` inlining (never leaks other units).
+    if options.inline_interior {
+        let inlined_proper = inline_same_unit_in(store.view(), pool, at.face, proper, fuel)?;
+        if inlined_proper != proper {
+            proper = inlined_proper;
+            sites_override = Some(sites_in_proper(pool, proper, bound, k, fuel)?);
+        }
+        inline_telescope(store.view(), pool, at.face, &mut u.telescope, fuel)?;
+    }
+
+    // 3. Cited nowhere (and bound by the body): the law without it, re-checked.
+    let is_unused = match &sites_override {
+        Some(s) => s.is_empty(),
+        None => u.uses[k].sites.is_empty(),
+    };
+    if k < bound && is_unused {
         let (types, concl) = without(pool, &u.telescope, k, fuel)?;
-        let proper2 = past(pool, proper, u.bound, k, fuel)?;
-        let body = pool.lams(&types[..u.bound - 1], proper2);
+        let proper2 = past(pool, proper, bound, k, fuel)?;
+        let body = pool.lams(&types[..bound - 1], proper2);
         let sig = pool.pis(&types, concl);
         let verdict = match seal_law(store, pool, &u.telescope, sig, body, fuel) {
             Ok(w) => Verdict::Ding(w),
@@ -167,9 +234,202 @@ pub fn drop_entry(
         return done(DropClass::Unused, Vec::new(), verdict);
     }
 
+    // Safe η-expansion when the proof body binds fewer than `n` leading λs:
+    // resolves both `k >= bound` and `bound != n` residual-law cases while
+    // leaving `bound == n` laws untouched.
+    if bound < n {
+        proper = eta_expand(pool, proper, bound, n, fuel)?;
+        bound = n;
+        sites_override = Some(sites_in_proper(pool, proper, bound, k, fuel)?);
+    }
+
     // 4. Cited in the proof only: typed holes and the residual law.
-    let (holes, verdict) = proof_only(store, pool, &u, proper, k, fuel)?;
+    let sites = sites_override.as_deref().unwrap_or(&u.uses[k].sites);
+    let (holes, verdict) = proof_only(store, pool, &u, proper, bound, sites, k, fuel)?;
     done(DropClass::ProofOnly, holes, verdict)
+}
+
+/// Inline non-inductive `Body::Shown` `Reach::In` helper items belonging to
+/// `home` inside `term`.
+///
+/// Visibility rules (strict):
+/// - References to any unit other than `home` (`at.face != home`) are left
+///   untouched so another committed unit's private interior is never leaked
+///   (`Pool::standing` / `WenLiLaw` will refuse it if it is `Reach::In`).
+/// - Only `Reach::In` items with `Body::Shown` whose node is not `Xing::Ind`
+///   or `Xing::SelfInd` are inlined; `Body::Hidden` and `Body::Posited` items
+///   are never unfolded.
+/// - Cycles are rejected with [`DongError::InteriorItem`], depth is bounded by
+///   [`MAX_DEPTH`], and every step charges `fuel`.
+pub fn inline_same_unit_in(
+    view: View<'_>,
+    pool: &mut Pool,
+    home: FaceId,
+    term: Tm,
+    fuel: &mut Fuel,
+) -> Result<Tm, DongError> {
+    let mut memo = BTreeMap::new();
+    let mut visiting = Vec::new();
+    inline_at(view, pool, home, term, &mut memo, &mut visiting, fuel, 0)
+}
+
+/// Inline same-unit `Reach::In` helpers across a telescope's entry types and
+/// conclusion (preserving entry metadata and indices).
+fn inline_telescope(
+    view: View<'_>,
+    pool: &mut Pool,
+    home: FaceId,
+    tel: &mut Telescope,
+    fuel: &mut Fuel,
+) -> Result<(), DongError> {
+    for entry in &mut tel.entries {
+        entry.ty = inline_same_unit_in(view, pool, home, entry.ty, fuel)?;
+    }
+    tel.conclusion = inline_same_unit_in(view, pool, home, tel.conclusion, fuel)?;
+    Ok(())
+}
+
+#[allow(clippy::too_many_arguments)]
+fn inline_at(
+    view: View<'_>,
+    pool: &mut Pool,
+    home: FaceId,
+    t: Tm,
+    memo: &mut BTreeMap<u32, Tm>,
+    visiting: &mut Vec<ItemIdx>,
+    fuel: &mut Fuel,
+    depth: u32,
+) -> Result<Tm, DongError> {
+    if depth >= MAX_DEPTH {
+        return Err(DongError::TooDeep);
+    }
+    if let Some(&r) = memo.get(&t.index()) {
+        return Ok(r);
+    }
+    fuel.charge(1)?;
+    let r = match pool.shape(t) {
+        Shape::Const { at, levels } if at.face == home => {
+            let levels_owned = levels.to_vec();
+            let Some(zi) = view.get(home) else {
+                return Ok(t);
+            };
+            let Some(meta) = zi.items().get(at.item.0 as usize).copied() else {
+                return Ok(t);
+            };
+            if meta.reach != Reach::In {
+                t
+            } else if let Body::Shown(b) = meta.body {
+                match zi.nodes().get(b.0 as usize) {
+                    Some(Xing::Ind { .. } | Xing::SelfInd) | None => t,
+                    Some(_) => {
+                        if visiting.contains(&at.item) {
+                            return Err(DongError::InteriorItem(at));
+                        }
+                        visiting.push(at.item);
+                        let res = (|| -> Result<Tm, DongError> {
+                            let grafted = pool.graft_zi(zi, b)?;
+                            let free_bound = pool.free_bound(grafted);
+                            if free_bound != 0 {
+                                return Err(DongError::Open { free_bound });
+                            }
+                            let inst = if levels_owned.is_empty() {
+                                grafted
+                            } else {
+                                pool.inst_levels(grafted, &levels_owned, fuel)?
+                            };
+                            inline_at(view, pool, home, inst, memo, visiting, fuel, depth + 1)
+                        })();
+                        visiting.pop();
+                        res?
+                    }
+                }
+            } else {
+                // Never unfold `Body::Hidden` or `Body::Posited` interior items.
+                t
+            }
+        }
+        Shape::Pi { dom, cod } => {
+            let a = inline_at(view, pool, home, dom, memo, visiting, fuel, depth + 1)?;
+            let b = inline_at(view, pool, home, cod, memo, visiting, fuel, depth + 1)?;
+            if a == dom && b == cod { t } else { pool.pi(a, b) }
+        }
+        Shape::Lam { dom, body } => {
+            let a = inline_at(view, pool, home, dom, memo, visiting, fuel, depth + 1)?;
+            let b = inline_at(view, pool, home, body, memo, visiting, fuel, depth + 1)?;
+            if a == dom && b == body { t } else { pool.lam(a, b) }
+        }
+        Shape::Fix { ty, body } => {
+            let a = inline_at(view, pool, home, ty, memo, visiting, fuel, depth + 1)?;
+            let b = inline_at(view, pool, home, body, memo, visiting, fuel, depth + 1)?;
+            if a == ty && b == body { t } else { pool.fix(a, b) }
+        }
+        Shape::App { fun, arg } => {
+            let a = inline_at(view, pool, home, fun, memo, visiting, fuel, depth + 1)?;
+            let b = inline_at(view, pool, home, arg, memo, visiting, fuel, depth + 1)?;
+            if a == fun && b == arg { t } else { pool.app(a, b) }
+        }
+        Shape::Let { ty, val, body } => {
+            let a = inline_at(view, pool, home, ty, memo, visiting, fuel, depth + 1)?;
+            let v = inline_at(view, pool, home, val, memo, visiting, fuel, depth + 1)?;
+            let b = inline_at(view, pool, home, body, memo, visiting, fuel, depth + 1)?;
+            if a == ty && v == val && b == body { t } else { pool.let_(a, v, b) }
+        }
+        // Cross-unit constants, constructors, recursors, sorts and variables stay untouched.
+        Shape::Sort(_) | Shape::Var(_) | Shape::Const { .. } | Shape::Ctor { .. } | Shape::Rec { .. } => t,
+    };
+    memo.insert(t.index(), r);
+    Ok(r)
+}
+
+/// η-expand a proof body with `bound < n` leading λs to bind all `n`
+/// telescope entries: `p` becomes `lift(p, n - bound) #(n-bound-1) … #0`.
+fn eta_expand(pool: &mut Pool, proper: Tm, bound: usize, n: usize, fuel: &mut Fuel) -> Result<Tm, DongError> {
+    let extra = n - bound;
+    let extra_u16 = u16::try_from(extra).map_err(|_| DongError::Capacity)?;
+    let lifted = pool.lift(proper, extra_u16, fuel)?;
+    let args: Vec<Tm> = (0..extra).map(|i| pool.var((extra - 1 - i) as u16)).collect();
+    Ok(pool.apps(lifted, &args))
+}
+
+/// Recompute the occurrence sites of entry `k` in `proper` (under `bound`
+/// leading λs), in preorder lexicographic path order.
+fn sites_in_proper(pool: &Pool, proper: Tm, bound: usize, k: usize, fuel: &mut Fuel) -> Result<Vec<Site>, DongError> {
+    let mut sites = Vec::new();
+    let mut path = vec![1u8; bound];
+    collect_sites(pool, proper, bound, k, &mut path, 0, &mut sites, fuel, 0)?;
+    Ok(sites)
+}
+
+#[allow(clippy::too_many_arguments)]
+fn collect_sites(
+    pool: &Pool,
+    t: Tm,
+    bound: usize,
+    k: usize,
+    path: &mut Vec<u8>,
+    d: u16,
+    sites: &mut Vec<Site>,
+    fuel: &mut Fuel,
+    depth: u32,
+) -> Result<(), DongError> {
+    if depth >= MAX_DEPTH {
+        return Err(DongError::TooDeep);
+    }
+    fuel.charge(1)?;
+    if let Shape::Var(j) = pool.shape(t) {
+        if j >= d && usize::from(j - d) < bound && bound - 1 - usize::from(j - d) == k {
+            sites.push(Site { path: path.clone(), depth: d });
+        }
+        return Ok(());
+    }
+    for (i, (c, binds)) in pool.children(t).into_iter().enumerate() {
+        let cd = if binds { d.checked_add(1).ok_or(DongError::Capacity)? } else { d };
+        path.push(i as u8);
+        let r = collect_sites(pool, c, bound, k, path, cd, sites, fuel, depth + 1);
+        path.pop();
+        r?;
+    }
+    Ok(())
 }
 
 /// The statement of `tel` without entry `k`: `Π (entries ≠ k). conclusion`,
@@ -280,20 +540,23 @@ fn citing_step(pool: &Pool, proper: Tm, p: &[u8]) -> Vec<u8> {
 }
 
 /// §6 step 4: holes, their hypotheses, the residual law (or the floor).
+#[allow(clippy::too_many_arguments)]
 fn proof_only(
     store: &mut WenStore,
     pool: &mut Pool,
     u: &Usage,
     proper: Tm,
+    bound: usize,
+    sites: &[Site],
     k: usize,
     fuel: &mut Fuel,
 ) -> Result<(Vec<Hole>, Verdict), DongError> {
     let tel = &u.telescope;
-    let (n, bound) = (tel.len(), u.bound);
+    let n = tel.len();
     let gamma: Vec<Tm> = tel.types()[..bound].to_vec();
 
     // a. The citing steps, deduplicated, outermost only, in path order.
-    let mut tops: Vec<Vec<u8>> = u.uses[k].sites.iter().map(|s| citing_step(pool, proper, &s.path[bound..])).collect();
+    let mut tops: Vec<Vec<u8>> = sites.iter().map(|s| citing_step(pool, proper, &s.path[bound..])).collect();
     tops.sort();
     tops.dedup();
     let tops: Vec<Vec<u8>> =
@@ -440,9 +703,6 @@ fn proof_only(
             Err(e) => return Err(e),
         };
         obligations.push(Obligation { ty, kind, source: Source::Hole { path: first_path[i].clone() }, name: None });
-    }
-    if bound != n {
-        failure.get_or_insert(DongError::NotYet("residual law of a body that is not η-long"));
     }
     if let Some(e) = failure {
         obligations.push(unread(u, k, e));

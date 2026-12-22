@@ -45,6 +45,7 @@
 
 extern crate alloc;
 
+pub mod ablate;
 pub mod ask;
 pub mod pool;
 pub mod proofs;
@@ -59,10 +60,17 @@ pub mod verdict;
 use daoli_wen_li::{LiError, WenLiLaw, Xing};
 use daoli_wen_ti::{BudgetExhausted, FaceId, ItemIdx, Store, StoreView, TiError};
 
+pub use ablate::{
+    ablate_all_entries, certify_ablation_bei, plan_ablation, plan_ablation_with, AblationPlan,
+    AblationStatus,
+};
 pub use pool::{Draft, DraftBody, Home, Pool, Shape, Sub, Tm};
 pub use recognize::{Context, ContextEntry, Limits, MatchRule, Recognition, Report, Sigma};
 pub use proofs::{AnswerEvidence, Conjunct, Evidence, EvidenceError, Parts, Proofs, Shared};
-pub use shift::{DropClass, Hole, Shifted};
+pub use shift::{
+    drop_entry, drop_entry_inlining, drop_entry_with_options, dropped_claim, inline_same_unit_in,
+    DropClass, Hole, ShiftOptions, Shifted,
+};
 pub use situation::{Answer, Posit, Situation, Support};
 pub use speak::{Candidate, Spoken};
 pub use telescope::{telescope, Entry, EntryKind, Split, Telescope};
