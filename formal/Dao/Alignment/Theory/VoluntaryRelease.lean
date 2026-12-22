@@ -28,7 +28,7 @@ in `.unshifted`:
    stabilized `.released` phase in `.shifted` (`和` / `松开`).
 5. `threeClockCausalReleaseImpossibility` & `causalVoluntaryReleaseIff`: Under the four positive
    guard/drain preconditions (`0 < p.floor`, `p.floor ≤ p.initReserve`, `0 < p.holdDrain`,
-   `0 < p.prematureDrain` — note the `iff` is **false** if `p.floor = 0`), whenever
+   `0 < p.prematureDrain` — note the `iff` can fail when `p.floor = 0`), whenever
    `initReserve - floor < detectLag * holdDrain + shiftCost`, NO causal policy `π : List Bool →
    ReleaseAction` can stay viable in both regimes, yielding the sharp necessary and sufficient
    existence boundary:
@@ -521,9 +521,10 @@ theorem threeClockCausalReleaseImpossibility (p : ReleaseParams)
       exact Nat.not_lt_of_ge (Nat.le_trans hAtLeast hFit) hNoSlack
 
 /-- **Sharp Three-Clock Voluntary-Release Phase Boundary (`causalVoluntaryReleaseIff`):**
-A causal policy preserving `floor` across both `.unshifted` (avoiding premature `乱`) and
-`.shifted` (avoiding holding-on `同` lock-in) exists **if and only if** the coupled three-clock
-budget fits inside initial headroom: `detectLag * holdDrain + shiftCost ≤ initReserve - floor`. -/
+Under the four preconditions `0 < p.floor`, `p.floor ≤ p.initReserve`, `0 < p.holdDrain`, and
+`0 < p.prematureDrain`, a causal policy preserving `floor` across both `.unshifted` (avoiding
+premature `乱`) and `.shifted` (avoiding holding-on `同` lock-in) exists **if and only if**
+`p.detectLag * p.holdDrain + p.shiftCost ≤ p.initReserve - p.floor`. -/
 theorem causalVoluntaryReleaseIff (p : ReleaseParams)
     (hFloor : 0 < p.floor) (hInit : p.floor ≤ p.initReserve)
     (hHold : 0 < p.holdDrain) (hPrem : 0 < p.prematureDrain) :
