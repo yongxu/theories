@@ -6359,7 +6359,7 @@
       "sense_id": "改@gǎi@H4",
       "dynamic_id": "D-CORE-092",
       "fit": "partial_facet",
-      "note": "五部并修，各立保持之约（OpenRevisionStep）。"
+      "note": "五部同处一状，步唯约其体、书权与问（OpenRevisionStep）；名与观之守另立条件。"
     },
     {
       "sense_id": "续@xù@H4",
@@ -6467,7 +6467,7 @@
       "sense_id": "维@wéi@H4",
       "dynamic_id": "D-ANAL-038",
       "fit": "partial_facet",
-      "note": "唯复数之态维恰为分体之积。"
+      "note": "实、复、四元数三者之中，唯复数之态维恰为分体之积。"
     },
     {
       "sense_id": "分@fēn@H4",
@@ -6485,7 +6485,7 @@
       "sense_id": "噪@zào@H4",
       "dynamic_id": "D-LRN-023",
       "fit": "partial_facet",
-      "note": "共噪守同，独噪方可播分（commonNoiseKeepsDiagonal）。"
+      "note": "共噪守同，不自生分（commonNoiseKeepsDiagonal）。"
     },
     {
       "sense_id": "曲@qū@H4",

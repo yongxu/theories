@@ -2470,7 +2470,7 @@
       "to": "D-CORE-091",
       "type": "composes_with",
       "evidence": "lean_import",
-      "note": "SpineBus imports OpenCarrierDynamics and OpenRevision imports SpineBus: a carrier expansion without escape gives a DynHom."
+      "note": "SpineBus imports OpenCarrierDynamics and OpenRevision imports SpineBus: a carrier expansion whose readings commute and whose guard pulls back gives a DynHom (carrierExpansionToDynHom)."
     },
     {
       "from": "D-CORE-055",
@@ -2498,7 +2498,7 @@
       "to": "D-CORE-055",
       "type": "analogous_to",
       "evidence": "math_dual",
-      "note": "declOrderNeeded shows that acyclic transparent definitions do not suffice without a declaration order; SelfReferenceBoundary likewise separates well-founded from acyclic definition graphs."
+      "note": "declOrderNeeded shows that acyclic transparent definitions do not suffice without a declaration order. In SelfReferenceBoundary, by contrast, acyclic finite graphs are already well-founded (acyclicFinDefGraphWellFounded)."
     },
     {
       "from": "D-CORE-039",
@@ -2526,7 +2526,7 @@
       "to": "D-ALN-056",
       "type": "lifts_to",
       "evidence": "lean_import",
-      "note": "RelativeAlignmentArchitecture imports SymmetryComposition: relInterface and the pairing net specialize its relative offsets and holonomy."
+      "note": "RelativeAlignmentArchitecture imports SymmetryComposition: the pairing net instantiates its holonomy net. relInterface is the two-part form of its relative offset, defined separately."
     },
     {
       "from": "D-ALN-054",
