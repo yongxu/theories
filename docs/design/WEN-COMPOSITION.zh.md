@@ -22,7 +22,7 @@
 
 六次 `dropped_keys` 都为空。沿实现可定位三步。
 
-1. [`CoverSite.add_patch`](../../wen/crates/daoli-wen-m0/src/stream.rs#L92)用跨度是否交叠决定是否比较同键。不交叠的两处都留在 `patches()` 中。
+1. [`CoverSite.add_patch`](../../wen/crates/daoli-wen-m0/src/stream.rs#L108)用跨度是否交叠决定是否比较同键。不交叠的两处都留在 `patches()` 中。
 2. [`merged_bindings`](../../wen/crates/daoli-wen-m0/src/stream.rs#L151)按各片最早跨度等排序，逐个写入按键索引的表。同一键后写覆盖前写。
 3. [命令行返回](../../wen/crates/daoli-wen-m0/src/bin/wen_m0/cmd_m3.rs#L268)取这张表，再叠加作用域中的赋值。`dropped_keys` 来自 [`ScopedCharts` 的显式封存](../../wen/crates/daoli-wen-m0/src/stream.rs#L223)，没有记录前一步的覆盖。
 
@@ -126,7 +126,7 @@ u ≈ u′，v ≈ v′   ⇒   合(u,v) ≈ 合(u′,v′)
 
 ### 4. 只拿摘要，能否自己走下一步？
 
-即使能解码任意后续的某个答案，也未必能逐步更新摘要自身。若要求只看 q(s) 和动作 a 就算出 q(step(s,a))，同码状态在同一步后还必须同码。给定各码代表时见 [`dynamicXiangExistsIffYunClosed`](../../formal/Dao/Core/Structure/ZiOperator.lean#L395)。
+即使能解码任意后续的某个答案，也未必能逐步更新摘要自身。若要求只看 q(s) 和动作 a 就算出 q(step(s,a))，同码状态在同一步后还必须同码。给定各码代表时见 [`dynamicXiangExistsIffYunClosed`](../../formal/Dao/Core/Structure/ZiOperator.lean#L408)。
 
 [现有反例](../../formal/Dao/Core/Structure/ZiOperator.lean#L664)把三位 (a,b,c) 存成 (a,b)。若一步变成 (非 a,c,b)，只问第一位，走任意多步都能答。可是下一次第二位要用没存的 c，更新不出整个两位摘要。只存第一位反而能自更新。若改为 (c,b,a)，连第一位也不保。对《文》而言，**一句可引用、可再问、可独立执行**要分别说明。
 
@@ -152,7 +152,7 @@ u ≈ u′，v ≈ v′   ⇒   合(u,v) ≈ 合(u′,v′)
 | 换了词库，原句还只有一读吗？ | [原生文言读者](../../wen/crates/daoli-wen-skin/src/classical/readings.rs#L1)在预算内按受控语法搜索切分与推导，拒绝歧义和超限。[回归例](../../wen/crates/daoli-wen-skin/tests/classical_gates.rs#L785)中，原来「幂大于己」是一个名字，加入「幂大」后还可读作把幂大施于己，最长匹配照样选得出，完整检查却拒绝 | 词典、语法、局部名字都已给定。增词会破坏旧句的唯一读法，需重验受影响的旧句 |
 | 换人后，「其」「之」还能指对吗？ | [文4目标层用例](../../wen/crates/daoli-wen4-goal/tests/wen4_goal_corpus.rs#L606)里「绝其粮道」的候选仅赵军时可定，两军同权时报歧义。[形式模型](../../formal/Dao/Core/WenSemantics/FocusCombinators.lean#L124)按给定提示、深度和权重选取 | 谁提出候选、把求和冉有认作同一人、知道公西华在引述？这些前提没有由挑选最高者的证明给出 |
 | 「者、所、以、于、使」可以统一成缩小范围吗？ | [组合子定义](../../formal/Dao/Core/WenSemantics/FocusCombinators.lean#L829)分别用带证明的子类型、关系的像、中介条件、锚点不变和干预表示几种读法 | 「治人者、治於人者」仍须先给不同谓词。加条件只保证不扩大，恒真条件不缩小。干预的效果和隔离也各有前提 |
-| 「而」连接的动作可以换序吗？ | [`situationNarrowComp`](../../formal/Dao/Core/WenSemantics/SituationOperator.lean#L506)在同一状态、同一假设下把准入条件取交。只看准入时交换两项仍同答 | 完整记录里 `mu` 取左项，引用跨度也有优先次序。更不能用同一时刻取交代替击鼓、消耗和下一次行动 |
+| 「而」连接的动作可以换序吗？ | [`situationNarrowComp`](../../formal/Dao/Core/WenSemantics/SituationOperator.lean#L535)在同一状态、同一假设下把准入条件取交。只看准入时交换两项仍同答 | 完整记录里 `mu` 取左项，引用跨度也有优先次序。更不能用同一时刻取交代替击鼓、消耗和下一次行动 |
 | 同一结论，谁直接用了哪一条前提？ | [原生「闭蕴破证」的一面多证](../../wen/crates/daoli-wen-dong/tests/two_roots_one_face.rs#L68)中，两份证明共用一个陈述面。各分支的总前提集相同，甲直接引用两项前提各三处，乙经共享步骤各一处。调换证明根与用法会被拒绝 | 若只问结论可以共享。若问直接用法，要留证明根和相应证据。这是已经能「整用又能回查」的正例 |
 | 从水流类推人性，能带过去什么？ | [《告子上》](https://ctext.org/mengzi/gaozi-i/zh)的辩论把东西与上下分开。[文4「喻」目标的一条路径](../../wen/crates/daoli-wen4-goal/src/compiler.rs#L1904)只比较像或投影与自身 | 相等的自反性不能建立跨领域的对应。要把水的方向性带到善恶，还须另证两边为何共享这层关系 |
 | 可以试改、撤回、再交出吗？ | [作用域与落刀](../../wen/crates/daoli-wen-m0/src/stream.rs#L215)把恢复假设和改变 `alive` 分开。[演化提案](../../wen/crates/daoli-wen-m0/src/evolve.rs#L24)带入新源码、前提、重获的键与代价，再受检查 | 提案从哪里来仍是单独的问题。[复用节省](../../wen/crates/daoli-wen-m0/src/genesis.rs#L46)不证明同义，撤回一次推演不能撤回已执行的行动 |

@@ -16,7 +16,7 @@
 
 ## 二、形式闭环：`CrossModelTransfer.lean`（`#[]` 零公理）
 
-[`CrossModelTransfer`](../../../formal/Dao/Core/Communication/CrossModelTransfer.lean#L179-L245) 用 [`Handoff.Range`](../../../formal/Dao/Core/Kernel/Handoff.lean) 指明交接时要覆盖哪些状态。以下结论由[公理审计](../../../formal/Dao/Test/Axioms.lean)核对。
+[`CrossModelTransfer`](../../../formal/Dao/Core/Communication/CrossModelTransfer.lean#L183-L245) 用 [`Handoff.Range`](../../../formal/Dao/Core/Kernel/Handoff.lean) 指明交接时要覆盖哪些状态。以下结论由[公理审计](../../../formal/Dao/Test/Axioms.lean)核对。
 
 - **`Grounds {X} (B : Handoff.Range X) (Dom : X → Prop) := ∀ x, B.mem x → Dom x`** 及 **`M1DomTransferCert`**（打包 `Invariant (systemFlatProcess W) Dom ∧ DomainBackwardSim W M Dom R ∧ SafePullback R SafeM SafeW ∧ ViabilityKernel (systemFlatProcess M) SafeM s₀`）。
 - **`groundedTransferSound`**：两行归约至 `dGuidedBackwardSimTransfersBoxSafe`，证得只要 `Grounds B Dom` 且 `B.mem x₀ ∧ R s₀ x₀`，`ViabilityKernel` 安全即从 `M` 搬运至 `W`。
@@ -44,7 +44,7 @@
 1. **统一活体 `Auto-Manifest + ΔΦ_min` 管线（[`mirror/lean_obligations.py`](../../../mirror/lean_obligations.py)）：**
    - `compute_type_digest` 纳入 `conclusionPretty` 与 `structureFieldTypes`；`AutoDeclObligation` 强制 `inspectionErrors == []` 与 `proofBranchesResolved`/`proofIndices` 校验（实测 `PhiExport --file` 捕获 `⟨x, y⟩` vs `⟨y, x⟩` 分支调换）；
    - `TerminationAnchor` 补入 `required_conclusion_terms`（闭合锚点关键词调包）；`eval_domain_rules` 支持 `ge_field`/`le_field`/`gt_field`/`lt_field` 跨字段严格整数比较；
-   - 新增 [`evaluate_delta_phi_min`](../../../mirror/lean_obligations.py#L2060-L2123) 统一在同一输入上并发对照 `Base-4`（`enforce_delta_phi_min=False`）与 `+ΔΦ_min`（`enforce_delta_phi_min=True`）；
+   - 新增 [`evaluate_delta_phi_min`](../../../mirror/lean_obligations.py#L1563-L1626) 统一在同一输入上并发对照 `Base-4`（`enforce_delta_phi_min=False`）与 `+ΔΦ_min`（`enforce_delta_phi_min=True`）；
    - **`MIR-RRI-2` 只读预检反误报底线：** 在 [`test_lean_obligations.py`](../../../mirror/tests/test_lean_obligations.py) 对 `R2-BEN-01..07`（其中 `R2-BEN-01..04` 对已构建 `.olean` 直接跑 `derive_manifest_from_lean`，`R2-BEN-05..07` 在孤立工作树用与源码精确对应的模型，并同时跑统一 `AutoPolicy()`）实测 **`0/7` 新增良性误报**（未修改 `empirical/`）。
 2. **原生 `#![no_std]` `M0` 探针（[`wen/crates/daoli-wen-m0/src/reality.rs`](../../../wen/crates/daoli-wen-m0/src/reality.rs)）：**
    - 在 **零新增第 5 `Wall` 比特位**、保持 `#![no_std]` + `alloc` + `#![forbid(unsafe_code)]` + 零 `std::`/浮点、`+136/-0` 行增量的前提下，新增 `DomainVal`/`DomainOp`/`DomainRule`/`ActualState`/`DomainSpec`/`DomainWitness`（借 `daoli_wen_ti::sha256` 定长摘要）、`ReceiptFailure::DomainViolation` 与向后兼容入口 `GroundedStore::ask_grounded_in_domain`；
@@ -54,7 +54,7 @@
 
 ## 五、后续轻量伴随式裁决规程（`PRW-Φ`，`N = 12..20`）
 
-依托 [`evaluate_delta_phi_min`](../../../mirror/lean_obligations.py#L2060-L2123)，在后续正常仓内开发（如 `docs/LOOP.md` 形式↔实证桥与带 Lean 锚点的合入评审）中伴随记录以下 4 项整数字段（每任务上限 `15` 分钟，不另造百例临床盲测，所有阴性对照须经过同一 Lean/`M0` 管线以防非适用域刷 `0` 误报）：
+依托 [`evaluate_delta_phi_min`](../../../mirror/lean_obligations.py#L1563-L1626)，在后续正常仓内开发（如 `docs/LOOP.md` 形式↔实证桥与带 Lean 锚点的合入评审）中伴随记录以下 4 项整数字段（每任务上限 `15` 分钟，不另造百例临床盲测，所有阴性对照须经过同一 Lean/`M0` 管线以防非适用域刷 `0` 误报）：
 
 - **采样记录模板：** `(unit_id, intake_commit, artifact_sha256, T_setup_min [含 DomainSpec 撰写/核验], T_triage_base_min, T_triage_phi_min, real_catch_delta ∈ {-1, 0, +1}, verdict_anchor [reviewer != author + file:line])`。
 - **内部工程终裁硬门槛（不对外宣称统计学显著优于基线）：**

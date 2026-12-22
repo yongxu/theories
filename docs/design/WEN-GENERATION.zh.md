@@ -231,7 +231,7 @@ F([x]) = F(L_x([空串])) = L_x(F([空串])) = [xw]。
 
 「结构化表达」和「行为的名」至此有了精确的分工。要从名取回原证、出处和谁曾经改过它，就保留指向那次构造的引用。只为继续应答，几个构造可以共用一个行为。把后一种合并当成前一种可逆展开，丢失的恰好是后来者重审那条理所需的材料。
 
-仓库的 [`Continuation.Same`](../../formal/Dao/Core/Kernel/Continuation.lean#L26)处理固定确定系统里同一串后续动作和问题。[`extensionIff`](../../formal/Dao/Core/Kernel/Continuation.lean#L101)给出扩展后仍保住旧区分的充要条件，新问对旧同答者仍同答，每个新动作也把旧同答者送到旧同答者。上面推广到有左右文和绑定的说法是纸面推论，需另守合法代入的条件。
+仓库的 [`Continuation.Same`](../../formal/Dao/Core/Kernel/Continuation.lean#L31)处理固定确定系统里同一串后续动作和问题。[`extensionIff`](../../formal/Dao/Core/Kernel/Continuation.lean#L101)给出扩展后仍保住旧区分的充要条件，新问对旧同答者仍同答，每个新动作也把旧同答者送到旧同答者。上面推广到有左右文和绑定的说法是纸面推论，需另守合法代入的条件。
 
 <a id="new"></a>
 ## 六、旧表达不够时，怎样生出一种法，供许多字共用？

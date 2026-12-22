@@ -62,7 +62,7 @@ L_{\mathrm{all}} &= \mu X.\ \neg H \lor \bigl(\operatorname{CanStep} \land \Box 
 ### 2.3 保菜单信息态自由深度塔（P0-3 最终封口）
 
 **P0-3 回归修复（不能靠删除菜单制造自由）**：  
-设信息单元 $X$ 含两态 $s, t$：`Rest` 在两态都安全；`Explore` 在 $s$ 使能但越界、在 $t$ 被禁用。若先经 [`Handoff.observed`](../../../formal/Dao/Core/Kernel/Handoff.lean#L30) 取公共可用动作再建自由塔，`Explore` 会被悄悄删掉，仅量化 `Rest` 的塔就会把 $F_\infty^{\mathrm{obs}}(X)$ 认证为永久自由——哪怕实处状态 $s$ 连 $F_1^{\mathrm{phys}}(s)$ 都过不了！
+设信息单元 $X$ 含两态 $s, t$：`Rest` 在两态都安全；`Explore` 在 $s$ 使能但越界、在 $t$ 被禁用。若先经 [`Handoff.observed`](../../../formal/Dao/Core/Kernel/Handoff.lean#L39) 取公共可用动作再建自由塔，`Explore` 会被悄悄删掉，仅量化 `Rest` 的塔就会把 $F_\infty^{\mathrm{obs}}(X)$ 认证为永久自由——哪怕实处状态 $s$ 连 $F_1^{\mathrm{phys}}(s)$ 都过不了！
 
 **唯一干净的修正**：在施加信息限制**之前**，先冻结该信息单元内任一相容态上使能的常规动作集 $O_X(a) := \exists s \in X,\ \operatorname{OrdinaryEnabled}(s, a)$；再令运营可控可保前驱为：
 $$K_Z(X, a) := \operatorname{CommonEnabled}(X, a) \land \forall Y,\ \operatorname{Next}(X, a, Y) \to Z(Y)$$
@@ -121,7 +121,7 @@ $$\boxed{(\exists t,\ L_t(j)) \;\Longleftrightarrow\; \operatorname{WriteClosure
 **从完全未锁（$L_0 = \varnothing$）出发的匹配反事实分离（绝不犯 `DE-05`）**：  
 对比保持完全相同直接压力 $D$、初容 $C_j$ 与外部输入，仅切断反馈边 $E = \varnothing$ 的对照组，直接得出「**何为真正的反馈漩涡**」：
 $$\boxed{\text{由反馈引起的额外捕获（真漩涡）} \;\Longleftrightarrow\; \exists j,\ \operatorname{WriteClosure}(E, D, j) \land \neg D(j)}$$
-（注意界定诚实范围：[`CompoundingLockIn.compoundingClosedForm`](../../../formal/Dao/Alignment/Theory/CompoundingLockIn.lean#L175) 为加法增长形成定理，不超称「加速倍增」；实际速率加速或实践选择回流需各自单独的速率/回流见证。）
+（注意界定诚实范围：[`CompoundingLockIn.compoundingClosedForm`](../../../formal/Dao/Alignment/Theory/CompoundingLockIn.lean#L193) 为加法增长形成定理，不超称「加速倍增」；实际速率加速或实践选择回流需各自单独的速率/回流见证。）
 
 **守界者 / 校准型漩涡同构**：  
 同一套图形式化可直接照见守界者自身何时会卷成元吸引子——须在系统内实际建立完整四环因果链：**可错不利分类 → 干预消耗独立复议能力 → 反证更难建立 → 缺少纠偏反过来加重未来干预**，并与「禁止把无异议当作正确性正证据」的匹配对照组对照验证。
@@ -201,7 +201,7 @@ $$\boxed{k^*_{\mathrm{fine}} - k^*_{\mathrm{coarse}} = s^*_{\mathrm{coarse}} - s
 
 避免「只剩静态 post-mortem」与「五层各建森林」两条错路，下一步聚焦于**一个紧凑、零 Mathlib、声明级 `#[]` 零公理**的 Lean 4 模块：
 
-- **目标模块**：`formal/Dao/Alignment/ShengshengBoundary.lean`（注册入 [`formal/layers.toml`](../../../formal/layers.toml#L5)、对齐桶文件与 [`Axioms.lean`](../../../formal/Dao/Test/Axioms.lean#L2539)，直接复用 `Persistence`、`Guarantee`、`Handoff`、`Observation`、`LandedCatch`、`Composition`，全部命题走点态 `↔` 构造路由）。
+- **目标模块**：`formal/Dao/Alignment/ShengshengBoundary.lean`（注册入 [`formal/layers.toml`](../../../formal/layers.toml#L5)、对齐桶文件与 [`Axioms.lean`](../../../formal/Dao/Test/Axioms.lean)，直接复用 `Persistence`、`Guarantee`、`Handoff`、`Observation`、`LandedCatch`、`Composition`，全部命题走点态 `↔` 构造路由）。
 - **六组核心定理族**（涵盖上下两半部，靠共享定义与证明依赖真正打通，绝不拼凑 `DE-02`）：
 
 | 定理族 | 核心内容 | 衔接部位 |

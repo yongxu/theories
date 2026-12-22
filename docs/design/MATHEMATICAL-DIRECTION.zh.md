@@ -317,4 +317,4 @@ Lean 已证优先权条件    /    费用由旧合成题重读    /    观察成
 
 > 本轮核验覆盖新增 Lean 模块、零公理扫描、分票与渔场穷举、相邻交接和邮件重放。项目全量留到阶段末。没有把可行构造当作已经发生的学习，也未评断外部学术首创性。
 
-**原件**　[准备与行动的共同期限](../../docs/design/REVISION-WINDOW.zh.md#deadline) · [手抄一句](../../empirical/agents/concern-contrast/REWRITE.zh.md) · [七问](../../wen/examples/induction/test_allocation_scope.py) · [自然交接的原设计](../../empirical/human/revision-handoff/README.md) · [未收到反馈](../../empirical/agents/concern-contrast/FEEDBACK.zh.md) · [试验登记](../../empirical/TESTS.zh.md) · [何时停](../../AGENTS.md#when-to-continue)
+**原件**　[准备与行动的共同期限](../../docs/design/REVISION-WINDOW.zh.md#deadline) · [手抄一句](../../empirical/agents/concern-contrast/REWRITE.zh.md) · [七问](../../wen/examples/induction/test_allocation_scope.py) · [自然交接的原设计（已归档，人类支线不做）](../../empirical/human/revision-handoff/README.md) · [未收到反馈](../../empirical/agents/concern-contrast/FEEDBACK.zh.md) · [试验登记](../../empirical/TESTS.zh.md) · [何时停](../../AGENTS.md#when-to-continue)

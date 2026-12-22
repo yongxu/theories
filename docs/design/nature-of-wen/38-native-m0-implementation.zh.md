@@ -1,6 +1,6 @@
 # 38 · 原生 `M0` 最小动态心核实现：`daoli-wen-m0`
 
-> **定位：** 在 [37 · 原问深水区阶段收口](37-deep-theory-genesis-and-focusing.zh.md) 与 [10 · 原生完整版《文》蓝图](10-conclusions-and-native-wen.zh.md) 的基础上，采用 **Route A（不重造第 5 套判型核、严格遵守 [`26` §五 `STOP-5`](26-blueprint-v5-final.zh.md#L250)）**：复用仓库内现役纯净 `#![no_std]` 原生栈 [`daoli-wen-ti`](../../../wen/crates/daoli-wen-ti/src/lib.rs)（体）、[`daoli-wen-li`](../../../wen/crates/daoli-wen-li/src/lib.rs)（理）、[`daoli-wen-dong`](../../../wen/crates/daoli-wen-dong/src/lib.rs)（懂/说）、[`daoli-wen-skin`](../../../wen/crates/daoli-wen-skin/src/lib.rs)（皮），补全原生栈此前缺失的**串行上下文动力学、无神谕算子生成、1D 多主体聚焦门禁与现实回执重开机制**。
+> **定位：** 在 [37 · 原问深水区阶段收口](37-deep-theory-genesis-and-focusing.zh.md) 与 [10 · 原生完整版《文》蓝图](10-conclusions-and-native-wen.zh.md) 的基础上，采用 **Route A（不重造第 5 套判型核、严格遵守 [`26` §五 `STOP-5`](26-blueprint-v5-final.zh.md#L242)）**：复用仓库内现役纯净 `#![no_std]` 原生栈 [`daoli-wen-ti`](../../../wen/crates/daoli-wen-ti/src/lib.rs)（体）、[`daoli-wen-li`](../../../wen/crates/daoli-wen-li/src/lib.rs)（理）、[`daoli-wen-dong`](../../../wen/crates/daoli-wen-dong/src/lib.rs)（懂/说）、[`daoli-wen-skin`](../../../wen/crates/daoli-wen-skin/src/lib.rs)（皮），补全原生栈此前缺失的**串行上下文动力学、无神谕算子生成、1D 多主体聚焦门禁与现实回执重开机制**。
 
 ---
 

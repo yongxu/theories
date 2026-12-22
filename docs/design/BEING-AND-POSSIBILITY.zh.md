@@ -336,4 +336,4 @@ n 户每次付 n、每轮各补 1 时，D 恰好为零。对一户把前 n 次�
 
 > 本轮核验覆盖 Lean 模块和零公理、有限枚举、程序重放、图谱与依赖核对。项目全量留到阶段末。没有新增真人实验，未作学术首创判断。
 
-**原件**　[取向](../../THEWAY.md#zh-original) · [动力学与价值](../../formal/Dao/Core/Kernel/Boundaries.lean) · [永远还可恢复也可能永远拖延](../../formal/Dao/Alignment/Theory/CompatCore.lean#L263) · [原问](../../docs/design/shengsheng-boundary/README.zh.md#L10) · [自然交接](../../empirical/human/revision-handoff/README.md) · [未测到改口](../../empirical/agents/concern-contrast/FEEDBACK.zh.md)
+**原件**　[取向](../../THEWAY.md#zh-original) · [动力学与价值](../../formal/Dao/Core/Kernel/Boundaries.lean) · [永远还可恢复也可能永远拖延](../../formal/Dao/Alignment/Theory/CompatCore.lean#L263) · [原问](../../docs/design/shengsheng-boundary/README.zh.md#L10) · [自然交接（已归档，人类支线不做）](../../empirical/human/revision-handoff/README.md) · [未测到改口](../../empirical/agents/concern-contrast/FEEDBACK.zh.md)

@@ -104,8 +104,8 @@
 - 在旧工作树接手，先用 `git show main:AGENTS.md` 读当前约定，核对路径和基线。新分支、新工作树一律从最新本地 `main` 派生，不从切仓前的工作树或旧分支另开。
 - 各线分开写入路径；多会话并发改动优先从最新本地 `main` 派生独立工作树，不在共享的脏 `main` 上混写。共同依赖的规格、命名和次序由一位负责人先定，跨线经协调者衔接。
 - 分工时，让各线都知道原问和本轮结束的条件。汇合时，协调者先说合起来改变了什么，哪些工作可以取消。若各线都预设了本想解释的能力，撤回那项解释，停止沿用它派工。任何人发现走偏都可以当场指出，负责人先核对再扩展，不等 Ren 叫停。
-- 实质结论经独立只读审阅（使用全新只读上下文或原生子代理；**暂停调用 Codex / Astra（`cx -m astra` / `codex exec`）审阅，因 Astra token 额度紧张，待 Ren 恢复授权后再启用**）。让另一位读者从原问与证据出发，找出最可能推翻我们的一处，也质疑继续做的理由。若声称已纠正，回到[起初出错的那一次](history/explorations/direction-review-20261216/participation/CORRECTION.zh.md#second)，查新办法在当时是否真的会起作用。保留改判的理由，同步修正依赖旧说的结论与安排。
-- 委派子代理或并行协同按当前宿主环境使用受支持的方式（原生子代理 / `/swarm`，或命令行调用 `agy` 等时先用 `agy models` 核对可用型号并显式指定 `--model`），不用未授权的替代渠道，模型报错时不擅自换模型。独立只读审阅须使用全新只读上下文（暂停使用外部 Codex / Astra），审阅者只读，不跑测试、不改文件。
+- 实质结论经独立只读审阅（使用全新只读上下文、原生子代理，或外部只读 Codex / Astra `cx -m astra` / `codex exec`）。让另一位读者从原问与证据出发，找出最可能推翻我们的一处，也质疑继续做的理由。若声称已纠正，回到[起初出错的那一次](history/explorations/direction-review-20261216/participation/CORRECTION.zh.md#second)，查新办法在当时是否真的会起作用。保留改判的理由，同步修正依赖旧说的结论与安排。
+- 委派子代理或并行协同按当前宿主环境使用受支持的方式（原生子代理 / `/swarm`，外部 Codex / Astra，或命令行调用 `agy` 等时先用 `agy models` 核对可用型号并显式指定 `--model`），不用未授权的替代渠道，模型报错时不擅自换模型。独立只读审阅须使用全新只读上下文，审阅者只读，不跑测试、不改文件。
 - 合入 `main` 前用 `git merge-tree` 或 `git rebase main` 检查，按职责拆成干净的本地原子提交，并完成相应单测和静态检验。公共文件按顺序写入，尤其是 `empirical/TESTS.md`、`empirical/TESTS.zh.md`、`formal/Dao/Core.lean`、`formal/Dao/Alignment.lean`、`formal/Dao/Analysis.lean`、`formal/Dao/Test/Axioms.lean`、`formal/layers.toml`、`docs/LOOP.md`、`docs/README.md` 和 `docs/design/README.md`。
 - **保留别人的工作现场。** 分支已合并、基线较旧、眼下没有构建进程，都无法说明工作树里没有独有的改动。默认只做抢救、合入与汇报。确需移除其他会话的工作树，先列清单，经 Ren 逐项确认后再操作。
 - **探路分支与主干留判（Probe-Branch + `main` Verdict）。** 以求真与真实处境里的智慧为准绳（[`docs/LOOP.md`](docs/LOOP.md) 仅作核对当下对齐论断不漂移的朴素账本，而非要刷的循环），同时保留依现场新证据随时转向的情境覆盖弹性；开放式探路留在独立探路分支或有停机条件的有限工作区间内，不向 `docs/` 或冻结目录倾倒新的影子 `.lean` 森林——无论探路成功还是被证伪，最终把精炼结论与反例锚点写回 `main`（必要时同步更新 `docs/LOOP.md`），让后来者不必重踩。
@@ -120,7 +120,7 @@
 | 日常改动 | 只跑所改模块的编译或类型检查、受影响的测试及相应的文档或格式检查。Lean 在 `formal/` 下用 [`./lakew build Dao.<Module>`](formal/README.md#worktree-dependencies)（触及零公理或层序时加验 `Dao.Test.Axioms` 与 [`check_architecture.py`](formal/scripts/check_architecture.py)），新工作树按需复用依赖。改动 Rust 时聚焦对应 crate 或测试文件。改动 Python 时用 `python3 -B -m unittest discover -s <目录> -p "test_*.py"` 聚焦 `mirror/tests`、`wen/tests` 或对应实证离线校验。《文》单项从仓库根运行 `node --no-maglev wen/tests/run_wen4_all.mjs --only <gate>`。 |
 | 多线汇合 | 编译或类型检查一次，跑各线聚焦检验的并集。 |
 | 每次合入 `main` 前 | 从仓库根运行 `python3 -B -O wen/scripts/cutover_verify.py --static-only`，检查根目录、链接、隐私和架构等。 |
-| 大阶段最后一次合入之后，以及推送或发布之前 | 各跑一次全量。包括 `formal/` 下的 `./lakew build && ./lakew test`、完整的 [`run_wen4_all.mjs`](wen/tests/run_wen4_all.mjs) 和 [`cutover_verify.py`](wen/scripts/cutover_verify.py) 的 `--with-lean`、`--with-cargo` 检验。此后只重跑失败项和聚焦检验。 |
+| 大阶段最后一次合入之后，以及推送或发布之前 | 各跑一次全量。包括 `formal/` 下的 `./lakew build && ./lakew test`、完整的 [`run_wen4_all.mjs`](wen/tests/run_wen4_all.mjs) 和 [`cutover_verify.py`](wen/scripts/cutover_verify.py) 的 `--with-lean --with-cargo` 检验（现已涵盖 30 条古典 + 46 条一般 Wen→Dao 桥核验与 36 例 Lean↔Rust Xing 共享向量对齐）。此后只重跑失败项和聚焦检验。 |
 
 汇报写明实际跑过的检查、结果和未覆盖范围，方便下一位接手者判断哪些证据可以复用。聚焦检验通过只说明覆盖的部分，日常改动注明全量留到阶段末。
 
