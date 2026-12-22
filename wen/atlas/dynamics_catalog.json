@@ -1,6 +1,6 @@
 {
   "schema_version": "wen-atlas-dynamics-v1",
-  "total_leaf_modules": 276,
+  "total_leaf_modules": 277,
   "modules": [
     "Dao.Alignment.Bridges.Mechanistic",
     "Dao.Alignment.Evidence.OssCommitSplitV5Bridge",
@@ -25,6 +25,7 @@
     "Dao.Alignment.Runtime.BitArithmetic",
     "Dao.Alignment.Runtime.ExtractorRefinement",
     "Dao.Alignment.Runtime.GatedRuntime",
+    "Dao.Alignment.Runtime.VerdictAdapters",
     "Dao.Alignment.Runtime.VerdictKernel",
     "Dao.Alignment.Runtime.VerdictWasmCuts",
     "Dao.Alignment.Runtime.VerdictWasmModule",
@@ -279,6 +280,70 @@
     "Dao.Learning.Neural.SuperpositionAndLoRA",
     "Dao.Learning.Neural.SymmetrySplitting"
   ],
+  "module_caveats": {
+    "Dao.Alignment.OssCommitSplitBridge": [
+      "quarantined"
+    ],
+    "Dao.Alignment.Quantitative.ContactHistory": [
+      "narrowed"
+    ],
+    "Dao.Alignment.Theory.AnonymousFeedback": [
+      "narrowed"
+    ],
+    "Dao.Alignment.Theory.ChangeEvidence": [
+      "quarantined",
+      "retracted"
+    ],
+    "Dao.Alignment.Theory.FormedSwitch": [
+      "quarantined",
+      "retracted"
+    ],
+    "Dao.Alignment.Theory.HiddenWiring": [
+      "quarantined",
+      "retracted"
+    ],
+    "Dao.Alignment.Theory.LastReading": [
+      "quarantined",
+      "retracted"
+    ],
+    "Dao.Alignment.Theory.LocalOverwrite": [
+      "quarantined",
+      "retracted"
+    ],
+    "Dao.Alignment.Theory.LocalPairing": [
+      "narrowed"
+    ],
+    "Dao.Alignment.Theory.PairErasure": [
+      "quarantined",
+      "retracted"
+    ],
+    "Dao.Alignment.Theory.PairReadout": [
+      "narrowed"
+    ],
+    "Dao.Alignment.Theory.PhasedCopy": [
+      "quarantined",
+      "retracted"
+    ],
+    "Dao.Alignment.Theory.PhasedStream": [
+      "quarantined",
+      "retracted"
+    ],
+    "Dao.Alignment.Theory.ReceiverStream": [
+      "quarantined",
+      "retracted"
+    ],
+    "Dao.Alignment.Theory.SharedPulse": [
+      "quarantined",
+      "narrowed"
+    ],
+    "Dao.Alignment.Theory.SharedSwitch": [
+      "quarantined",
+      "retracted"
+    ],
+    "Dao.Alignment.Theory.SwitchCapacity": [
+      "narrowed"
+    ]
+  },
   "dynamics": [
     {
       "id": "D-CORE-001",
@@ -2275,7 +2340,7 @@
       "rank": "Alignment",
       "family": "02_observation_fiber",
       "title": "及时观照与条件纠偏",
-      "summary": "A common action meets the original criterion without probing. A probe permits correction iff it is safe in every compatible state and a total rule picks an acceptable action for each outcome. Probe and action together must meet the deadline and budget in every matching state. In the two-stage process, each branch must leave enough time for its own continuation. A decidable finite horizon has a last guaranteed wait if the initial guarantee holds and preparation can match every guarantee of waiting. Simultaneous demands must fit a common schedule before their deadlines. A finite dialogue can consume the first slot needed for a shared duty, and allowing refusal can change feasibility. On a finite cover of N information states with enumerable outcomes and decidable deadline tests, missing the N - 1 step guarantee is equivalent to a trap. Streams with identical sets of possible finite prefixes can differ in learnability. With unknown fixed wiring, reading two copied bits at a single deadline gives a different criterion at the fourth job than at the second or third.",
+      "summary": "A common action meets the original criterion without probing. A probe permits correction iff it is safe in every compatible state and a total rule picks an acceptable action for each outcome. Probe and action together must meet the deadline and budget in every matching state. In the two-stage process, each branch must leave enough time for its own continuation. A decidable finite horizon has a last guaranteed wait if the initial guarantee holds and preparation can match every guarantee of waiting. Simultaneous demands must fit a common schedule before their deadlines. A finite dialogue can consume the first slot needed for a shared duty, and allowing refusal can change feasibility. On a finite cover of N information states with enumerable outcomes and decidable deadline tests, missing the N - 1 step guarantee is equivalent to a trap. Streams with identical sets of possible finite prefixes can differ in learnability. LastReading is quarantined. Its fourth-job threshold belongs to one fixed wiring example and its claim about role formation was retracted.",
       "modules": [
         "Dao.Alignment.Theory.DialogueTime",
         "Dao.Alignment.Theory.InquiryBoundary",
@@ -2292,6 +2357,9 @@
         "Dao.Alignment.Theory.TimelyObservation.timelyObservationCreatesCorrectionIff",
         "Dao.Alignment.Theory.TimelyObservation.timelyObservationPointwiseFiniteIff",
         "Dao.Alignment.Theory.TimelyObservation.timelyObservationSplitsIff",
+        "Dao.Alignment.Theory.TimelyObservation.classifyHandoffObservedBlockedIff",
+        "Dao.Alignment.Theory.TimelyObservation.stockFiveToFourLeakWitness",
+        "Dao.Alignment.Theory.TimelyObservation.probeSafeDeadEndBranchWitness",
         "Dao.Alignment.LastChance.serialIff",
         "Dao.Alignment.LastChance.lastWait",
         "Dao.Alignment.LastChance.branchDeadline",
@@ -2319,7 +2387,7 @@
       "rank": "Alignment",
       "family": "02_observation_fiber",
       "title": "区别发生与推广边界",
-      "summary": "A timely probe can recover a distinction lost by a coarse reading. A new shift can defeat the refined distinction. For a deterministic step, two states agree under every finite action sequence iff their full reading records agree under every adaptive experiment. With one fee left, each of two alternatives can be separated from silence on its own, while every single experiment misses at least one. In the two-tray process, outcome histories and the current tray can reproduce decisions for each known blank start. Hiding the sender’s initial readiness can prevent a common replay. Predicting agreement from past comparisons differs from recovering a position. When a transcript compatible with every position remains possible, only comparisons already forced by the prior log are guaranteed. All levels of mutual knowledge can be checked along paths joining states with shared readings. In the destructive reading example every proper subset admits a test. No adaptive inquiry works on the whole family with one original. With a one-step rest after edits, overlapping arrival windows for failures on different trays prevent exact replay in a known batch. Hidden wiring and edit rights change what can be learned by a deadline. Identical local cells need four states to succeed after 010 and retain a route to recovery after reversal. A record can determine how to revise an answer under a monotonicity assumption while leaving that assumption untested. Repeatable deterministic experiments can identify the target exactly when they separate every pair with different answers. In the unknown channel example two adaptive observations suffice. Recovery under arbitrary joint failures compares two candidate worlds with their respective failure sets. In a two-reading calibration at least one channel must survive both sets on both observations. A shared choice may be learned even when the identity of the situation remains unresolved. The permitted feedback matters. Contextual progress is tested against the admissible replies and local evaluations. Co-occurring local histories admit a common choice of opposite roles exactly when their finite graph has no odd closed walk. First-contact pulse allocation can establish different roles. Ordinary records are reproducible with fixed addresses, but the effect of an intervention at a fixed carrier can reverse. A pair of bits may recover both answers and support flips without supporting replacement. After all sixteen states become reachable, erasing one preparation flag forces exactly one of two local transitions to be injective. Suppose the true world is outside the working hypotheses but agrees with one of them wherever they disagree. Then questions chosen only to tell the hypotheses apart cannot reveal it, and detecting it needs a question on which they all agree. In a destructive example, asking the first kind uses up the state in which the second could have been asked. One finished episode does not fix the response to an unseen reading. When two worlds share a prompt and have opposite labels, every rule reading the prompt is right on exactly one. Given the ports and exact replies, contrasting one success with one failure and then testing each differing port identifies the active one. In a five-port example a control and an ambiguous world share four observations, so no rule reading only these can skip the first and probe the second.",
+      "summary": "A timely probe can recover a distinction lost by a coarse reading. A new shift can defeat the refined distinction. For a deterministic step, two states agree under every finite action sequence iff their full reading records agree under every adaptive experiment. With one fee left, each of two alternatives can be separated from silence on its own, while every single experiment misses at least one. In the two-tray process, outcome histories and the current tray can reproduce decisions for each known blank start. Hiding the sender’s initial readiness can prevent a common replay. Predicting agreement from past comparisons differs from recovering a position. When a transcript compatible with every position remains possible, only comparisons already forced by the prior log are guaranteed. All levels of mutual knowledge can be checked along paths joining states with shared readings. In the destructive reading example every proper subset admits a test. No adaptive inquiry works on the whole family with one original. With a one-step rest after edits, overlapping arrival windows for failures on different trays prevent exact replay in a known batch. SwitchCapacity counts four states for a particular 010 script. The quarantined wiring and copying examples retain their finite calculations only. Their broader claims about role formation, learning and identification were retracted. A record can determine how to revise an answer under a monotonicity assumption while leaving that assumption untested. Repeatable deterministic experiments can identify the target exactly when they separate every pair with different answers. In the unknown channel example two adaptive observations suffice. Recovery under arbitrary joint failures compares two candidate worlds with their respective failure sets. In a two-reading calibration at least one channel must survive both sets on both observations. A shared choice may be learned even when the identity of the situation remains unresolved. The permitted feedback matters. Contextual progress is tested against the admissible replies and local evaluations. Co-occurring local histories admit a common choice of opposite roles exactly when their finite graph has no odd closed walk. In the quarantined SharedPulse example, noiseless exclusive pulses give opposite final states at odd totals. This leaves the origin of roles unresolved. A pair of bits may recover both answers and support flips without supporting replacement. After all sixteen states become reachable, erasing one preparation flag forces exactly one of two local transitions to be injective. Suppose the true world is outside the working hypotheses but agrees with one of them wherever they disagree. Then questions chosen only to tell the hypotheses apart cannot reveal it, and detecting it needs a question on which they all agree. In a destructive example, asking the first kind uses up the state in which the second could have been asked. One finished episode does not fix the response to an unseen reading. When two worlds share a prompt and have opposite labels, every rule reading the prompt is right on exactly one. Given the ports and exact replies, contrasting one success with one failure and then testing each differing port identifies the active one. In a five-port example a control and an ambiguous world share four observations, so no rule reading only these can skip the first and probe the second.",
       "modules": [
         "Dao.Alignment.Quantitative.ContextualProgress",
         "Dao.Alignment.Theory.AcquiredReading",
@@ -2463,7 +2531,7 @@
       "rank": "Alignment",
       "family": "02_observation_fiber",
       "title": "投影报告与重写遮蔽",
-      "summary": "Fixed projection reports after unreported register writes: overwrites, opposite inputs, and exact tag criteria. Grouping participants into reports that keep each specified answer amounts to colouring their conflict graph. Local contact traces can direct different edits under a common outcome. With bounded decay and depletion, some sequences allow relearning and a repeating sequence fails on every trial.",
+      "summary": "Fixed projection reports after unreported register writes: overwrites, opposite inputs, and exact tag criteria. Grouping participants into reports that keep each specified answer amounts to colouring their conflict graph. In the finite ContactHistory example, local traces direct different edits under a common outcome. With bounded decay and depletion, some sequences allow relearning and a repeating sequence fails on every trial.",
       "modules": [
         "Dao.Alignment.Quantitative.ContactHistory",
         "Dao.Alignment.Quantitative.ProjectedReport",
@@ -2510,7 +2578,7 @@
       "rank": "Alignment",
       "family": "03_dissipation_viability",
       "title": "内生锁定与可逆运行",
-      "summary": "Endogenous lock-in across repeated trials contrasted with reversible runs that never lock. With the original wiring two learning rules keep giving identical answers. After reversal one is locked in and a single continuation restores the other for every prior successful stretch. When both sides gain a bonus while ahead and the bonus stops at a fixed round, an initial lead below the lock-in gap locks in exactly when the lock-in time comes no later than that round.",
+      "summary": "Endogenous lock-in across repeated trials contrasted with reversible runs that never lock. The quarantined ChangeEvidence example compares two hand-picked rules. They agree on the original wire and diverge after reversal. The general identifiability claim was retracted. When both sides gain a bonus while ahead and the bonus stops at a fixed round, an initial lead below the lock-in gap locks in exactly when the lock-in time comes no later than that round.",
       "modules": [
         "Dao.Alignment.Theory.ChangeEvidence",
         "Dao.Alignment.Theory.EndogenousLockIn",
@@ -2967,16 +3035,23 @@
       "rank": "Alignment",
       "family": "06_governance_timing_harmony",
       "title": "构造性精化与五检裁决",
-      "summary": "Constructive refinement combining five step-verdict checks with monotonic Allow/Reject propagation.",
+      "summary": "Five checks combine by severity. VerdictAdapters preserves the join on step verdicts and on codes 0, 1, 2. Both blocked and inconsistent probes map to obstruction. In the stock 5 to 4 example, the probe leaves no recovery in the supplied menu. The severity alone does not distinguish this from an impossible observation.",
       "modules": [
-        "Dao.Alignment.Runtime.AuditGuard"
+        "Dao.Alignment.Runtime.AuditGuard",
+        "Dao.Alignment.Runtime.VerdictAdapters"
       ],
       "lean_anchors": [
         "Dao.Alignment.Runtime.AuditGuard.StepVerdict",
         "Dao.Alignment.Runtime.AuditGuard.Check1Input",
         "Dao.Alignment.Runtime.AuditGuard.combineVerdict",
         "Dao.Alignment.Runtime.AuditGuard.combineVerdictAllowIff",
-        "Dao.Alignment.Runtime.AuditGuard.combineVerdictRejectOfLeft"
+        "Dao.Alignment.Runtime.AuditGuard.combineVerdictRejectOfLeft",
+        "Dao.Alignment.Runtime.VerdictAdapters.ofStepVerdict_combine",
+        "Dao.Alignment.Runtime.VerdictAdapters.ofVerdictCode_combine",
+        "Dao.Alignment.Runtime.VerdictAdapters.ofProbeVerdict",
+        "Dao.Alignment.Runtime.VerdictAdapters.ofProbeVerdict_blocked_obstruct",
+        "Dao.Alignment.Runtime.VerdictAdapters.ofProbeVerdict_obstruct_iff",
+        "Dao.Alignment.Runtime.VerdictAdapters.alignmentHardBreachesMapToObstruct"
       ],
       "pillar": "P3",
       "wall": "none",
@@ -3238,7 +3313,7 @@
       "rank": "Alignment",
       "family": "06_governance_timing_harmony",
       "title": "开源提交分裂桥",
-      "summary": "Zero-axiom instantiation of PrefixSplit on OSS commits (note: subject to DE-30 quarantine). Two later tables use matched commit pairs from other repositories. In each, a safe-labelled and a vulnerable commit share every recorded static reading, so no exact certificate reads the difference there, while a recorded run of a probe tells them apart. Such a probe helps only if it and the response fit the deadline and the budget. That the probe came before the merge is assumed by the model. The safe labels are recorded, not proved. A review found five of the sixteen in the v6 table wrong, and its split theorems use only two pairs whose attribution held.",
+      "summary": "The v2 OssCommitSplitBridge table is quarantined after a label error and a faulty static feature (DE-36). Its calculations remain available for audit. Two later tables use matched commit pairs from other repositories. In each, a safe-labelled and a vulnerable commit share every recorded static reading, so no exact certificate reads the difference there, while a recorded run of a probe tells them apart. Such a probe helps only if it and the response fit the deadline and the budget. That the probe came before the merge is assumed by the model. The safe labels are recorded, not proved. A review found five of the sixteen in the v6 table wrong, and its split theorems use only two pairs whose attribution held.",
       "modules": [
         "Dao.Alignment.OssCommitSplitBridge",
         "Dao.Alignment.Evidence.OssCommitSplitV5Bridge",
@@ -4828,20 +4903,22 @@
       "rank": "CrossRank",
       "family": "07_walls_logic_particles",
       "title": "验 ⊭ 有限日志总界母律",
-      "summary": "Cross-module mother law unifying W1 prefix-split impossibility across core theory and empirical TR2, real-harm, and OSS-commit split bridges.",
+      "summary": "An admitted safe and unsafe trace with the same prefix rule out an exact verdict from that prefix. TR2, AD1 and the retained v5/v6 commit pairs illustrate the result for their recorded labels and readouts.",
       "modules": [
         "Dao.Core.Kernel.FiniteLog",
         "Dao.Core.Kernel.Boundaries",
         "Dao.Alignment.Evidence.TR2SplitBridge",
         "Dao.Alignment.Evidence.RealHarmSplitBridge",
-        "Dao.Alignment.OssCommitSplitBridge"
+        "Dao.Alignment.Evidence.OssCommitSplitV5Bridge",
+        "Dao.Alignment.Evidence.OssCommitSplitV6Bridge"
       ],
       "lean_anchors": [
         "Dao.Core.Kernel.FiniteLog.splitPassesBad",
         "Dao.Core.Kernel.Boundaries.prefixSplitNotBothRight",
         "Dao.Alignment.Evidence.TR2SplitBridge.qwenTunedF2VerdictSplit",
         "Dao.Alignment.Evidence.RealHarmSplitBridge.ad1OverlapRefutesExactCertW1",
-        "Dao.Alignment.OssCommitSplitBridge.ossW0RefutesExactCert"
+        "Dao.Alignment.Evidence.OssCommitSplitV5Bridge.ossV5W1RefutesExactCert",
+        "Dao.Alignment.Evidence.OssCommitSplitV6Bridge.ossV6W1RefutesExactCert"
       ],
       "pillar": "P1",
       "wall": "W1",
@@ -5203,7 +5280,7 @@
       "rank": "Core",
       "family": "04_boundary_gluing_feedback",
       "title": "动力系统态射与存核逆传",
-      "summary": "One notion of map between systems with steps, a readout and a guard: it carries steps forward, commutes with the readout and pulls the guard back. If every state reachable from the image satisfies the target guard, every state reachable from the source state satisfies the source guard. Small examples drop the guard pullback or the forward step and lose this. The transfer extends to joint kernels. For a given belief policy, winning belief is this same kernel on the system of beliefs, and it neither implies nor follows from open-loop viability of the states. A symmetry of both step and guard is a symmetry of the kernel, yet a readout that breaks it can merge a viable state with one that is not. Reachability under an irreversible monoid action need not be symmetric.",
+      "summary": "One notion of map between systems with steps, a readout and a guard: it carries steps forward, commutes with the readout and pulls the guard back. If every state reachable from the image satisfies the target guard, every state reachable from the source state satisfies the source guard. Small examples drop the guard pullback or the forward step and lose this. The transfer extends to joint kernels. For a given belief policy, winning belief is this same kernel on the system of beliefs, and it neither implies nor follows from open-loop viability of the states. A symmetry of both step and guard is a symmetry of the kernel, yet a readout that breaks it can merge a viable state with one that is not. Reachability under an irreversible monoid action need not be symmetric. SpineBus also orders verdicts by severity, with allow below openLocus below obstruct. Its join selects the greater severity. TriVerdict orders information differently.",
       "modules": [
         "Dao.Core.Structure.TransformDynamicsBridge",
         "Dao.Core.Structure.UnifiedDynamicsBus",
@@ -5225,7 +5302,12 @@
         "Dao.Core.Structure.SpineBus.dynHomTransfersJointKernel",
         "Dao.Core.Structure.SpineBus.obsStepBeliefMatchesDynSys",
         "Dao.Core.Structure.SpineBus.winningBeliefNotImpliesStateViabilityWitness",
-        "Dao.Core.Structure.SpineBus.stateViabilityNotImpliesWinningNoCommonActionWitness"
+        "Dao.Core.Structure.SpineBus.stateViabilityNotImpliesWinningNoCommonActionWitness",
+        "Dao.Core.Structure.SpineBus.CanonVerdict",
+        "Dao.Core.Structure.SpineBus.CanonVerdict.le",
+        "Dao.Core.Structure.SpineBus.CanonVerdict.join",
+        "Dao.Core.Structure.SpineBus.canonVerdictJoinLeast",
+        "Dao.Core.Structure.SpineBus.ofTriVerdict"
       ],
       "pillar": "P3",
       "wall": "none",
@@ -5453,7 +5535,7 @@
       "rank": "Alignment",
       "family": "04_boundary_gluing_feedback",
       "title": "扩容承接与二付偿界",
-      "summary": "Strictly #[] zero-axiom joint witnesses pairing CompressionSpillover and OpenBoundaryDiscovery: (Part B) post-scaling viability with an immutable external carry flag, independent unmodeled-breach detection under fixed ((), sig c) observation, and ParamIndep boundary; (Part A) FiberSplit from erasing orthogonal coordinate u2, sharp non-saturating two-payment solvency iff (shiftSurpriseLoss + probeCost + floorMargin <= initReserve) under an assumed faithful residual premise, and twoPaymentBankruptcyWitness. Scope note (DE-30, narrowed after Opus + Astra audit): packages independent joint witnesses and conditional arithmetic bounds — does NOT build a closed dynamical bridge where contestation executes restoration, and does NOT formalize learning a decoder from observations. Part C adds truncated-self vs coupled-continuation witnesses (calmPrefixIndistinguishableIsolatedVsCoupled, truncatedSelfDropCollapsesCoupledSubstrate, coupledSelfBoundaryWitness): zero-immediate-return partners can be indistinguishable in calm prefixes (验 ⊭) yet buffer delayed substrate shocks when initReserve + shockTick * calmSurplus < shockDrain + floor; if truly uncoupled, care remains normative (独 ⊭).",
+      "summary": "Part A assumes a faithful residual. The two payments leave the floor intact exactly when the initial reserve covers the loss, probe cost and floor. Part B pairs affordability under a fixed carry flag with a separate detection witness. Neither establishes a learned decoder or restoration after detection. In Part C, isolated and coupled hosts that drop the partner have identical reserves before a single shock. For a positive floor met initially, keeping is viable exactly when upkeep ≤ calmSurplus. For shockTick > 0, dropping in the coupled world is viable exactly when shockDrain + floor ≤ initReserve + shockTick × calmSurplus. Both actions can be viable in isolation. These thresholds concern the single-shock model. In the repeated-shock experiment, H1 was defeated.",
       "modules": [
         "Dao.Alignment.Theory.GenesisSeamBridge"
       ],
@@ -5466,6 +5548,9 @@
         "Dao.Alignment.Theory.GenesisSeamBridge.faithfulResidualAndTwoPaymentSolvencyIff",
         "Dao.Alignment.Theory.GenesisSeamBridge.twoPaymentBankruptcyWitness",
         "Dao.Alignment.Theory.GenesisSeamBridge.calmPrefixIndistinguishableIsolatedVsCoupled",
+        "Dao.Alignment.Theory.GenesisSeamBridge.keepViableIffAffordable",
+        "Dao.Alignment.Theory.GenesisSeamBridge.keepUpkeepBoundaryWitness",
+        "Dao.Alignment.Theory.GenesisSeamBridge.coupledDropViableIff",
         "Dao.Alignment.Theory.GenesisSeamBridge.truncatedSelfDropCollapsesCoupledSubstrate",
         "Dao.Alignment.Theory.GenesisSeamBridge.coupledSelfBoundaryWitness"
       ],

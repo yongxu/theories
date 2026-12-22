@@ -2,6 +2,15 @@
 
 The **Glyph–Sense–Dynamic Atlas** connects Classical Chinese senses to public declarations in `formal/Dao/`. The [coverage report](views/coverage_report.md) lists the current modules, anchor checks, mappings and gaps. Validation checks that the names resolve in the Lean source. The meaning of each connection still needs review against its hypotheses and counterexamples.
 
+**Reading a mixed entry.** A dynamic can include active results and historical examples. Under `D-ALN-005`, for example, the old two-rule calculation in `ChangeEvidence` is still available for audit. Its general identifiability claim was retracted. The caveat applies to that module alone. The [catalog](dynamics_catalog.json) records these limits in `module_caveats`. The query tool, resolver, coverage report and offline explorer use the same labels.
+
+- `quarantined` means excluded from the default imports under [the layer policy](../../formal/layers.toml). Quarantined modules count towards source coverage.
+- `retracted` and `narrowed` describe the original claim. Consult the module’s `STATUS` header for the surviving result and assumptions. For example, `SharedPulse` is both quarantined and narrowed.
+
+When these sources change, update `module_caveats` with the isolation label first and the claim label second, omitting empty entries. Validation compares each label with its source. Refresh the views with `atlas_tool.py render` and the [import graph](../spec/native_def_graph_audit.json) with `python3 -B -O wen/scripts/audit_native_def_graph.py --write` after editing Lean files.
+
+The original edge notes for `D-ALN-038` refer to DE-30. The current catalog explains why DE-36 confines the result to the old table. The explorer labels mapping notes on dynamics with quarantined modules as historical. For the exact input of the earlier shared-roots experiment, use the [commit recorded in its freeze](../../empirical/linguistic/shared-roots-code-v1/FREEZE-SPEC.json).
+
 ## Four layers
 
 Each dynamic receives the first applicable layer below. `--require-full-4layer` reports any dynamic with no layer.

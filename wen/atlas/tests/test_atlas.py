@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from argparse import Namespace
 from pathlib import Path
 import re
 import shutil
@@ -181,8 +182,7 @@ class AtlasRepoTest(unittest.TestCase):
         self.assertEqual(st["dynamics_by_rank"]["CrossRank"], 12)
         self.assertEqual(st["anchors_verified"], st["anchors_checked"])
         self.assertGreaterEqual(st["anchors_checked"], 1269)
-        self.assertGreaterEqual(st["dynamic_relations"], 280)
-        self.assertLessEqual(st["dynamic_relations"], 380)
+        self.assertEqual(st["dynamic_relations"], 382)
         self.assertEqual(st["isolated_dynamics"], 0)
         self.assertEqual(st["non_wasm_dynamics"], 224)
         self.assertGreaterEqual(st["combined_exact_dynamics"], st["exact_primitive_dynamics"])
@@ -240,6 +240,9 @@ class AtlasRepoTest(unittest.TestCase):
         html1 = atlas_tool.render_html_explorer(res)
         html2 = atlas_tool.render_html_explorer(res)
         self.assertEqual(html1, html2)
+        for name, rendered in (("coverage_report.md", cov1), ("atlas_explorer.html", html1)):
+            self.assertTrue((ATLAS_ROOT / "views" / name).read_text(encoding="utf-8") == rendered,
+                            msg=f"stale {name}, run atlas_tool.py render")
 
         # Zero external CDN URLs
         self.assertIsNone(re.search(r"https?://", html1), "HTML must have zero external URLs")
@@ -270,6 +273,19 @@ class AtlasRepoTest(unittest.TestCase):
         self.assertEqual(set(embedded["stats"]["reexport_modules"]), self.LIVE_MODULES - leaves)
         # Keep the constructive result and the limits on its scope visible together.
         dynamics = {d["id"]: d for d in embedded["dynamics"]}
+        caveats = embedded["stats"]["module_caveats"]
+        self.assertEqual(caveats["Dao.Alignment.Theory.ChangeEvidence"], ["quarantined", "retracted"])
+        self.assertEqual(caveats["Dao.Alignment.Theory.SharedPulse"], ["quarantined", "narrowed"])
+        self.assertEqual(caveats["Dao.Alignment.Theory.SwitchCapacity"], ["narrowed"])
+        self.assertIn("quarantined", caveats["Dao.Alignment.OssCommitSplitBridge"])
+        self.assertIn("DE-36", dynamics["D-ALN-038"]["summary"])
+        self.assertIn("历史注，适用范围见上方说明", html1)
+        laws = {law["id"]: law for law in embedded["laws"]}
+        self.assertNotIn("Dao.Alignment.OssCommitSplitBridge", dynamics["D-XMOD-008"]["modules"])
+        self.assertFalse(any(a.startswith("Dao.Alignment.OssCommitSplitBridge.") for a in laws["LAW-001"]["lean_anchors"]))
+        self.assertIn("Dao.Alignment.OssCommitSplitBridge.ossW0RefutesExactCert", laws["LAW-005"]["lean_anchors"])
+        links = {(r["from"], r["to"]) for r in embedded["dynamic_relations"] if r["evidence"] == "lean_import"}
+        self.assertLessEqual({("D-ALN-001", "D-ALN-024"), ("D-CORE-091", "D-ALN-024")}, links)
         for did, module, anchors in (
             ("D-CORE-011", "Dao.Core.Communication.Completion",
              ("liveIffHandoffInterior", "upperLiveIffReturns", "Countermodel.neverReturns", "PoolCycle.upperLiveAtHigh")),
@@ -285,6 +301,10 @@ class AtlasRepoTest(unittest.TestCase):
             ("D-ALN-023", "Dao.Alignment.Governance.VoteHandoff",
              ("sameAfterMail", "reauthorizeIff", "TwoSeats.tallyFails",
               "TwoSeats.bitAtOne", "TwoSeats.bitAloneFails")),
+            ("D-ALN-024", "Dao.Alignment.Runtime.VerdictAdapters",
+             ("ofProbeVerdict_obstruct_iff", "ofProbeVerdict_blocked_obstruct", "alignmentHardBreachesMapToObstruct")),
+            ("D-ALN-060", "Dao.Alignment.Theory.GenesisSeamBridge",
+             ("keepViableIffAffordable", "keepUpkeepBoundaryWitness", "coupledDropViableIff")),
         ):
             self.assertIn(module, dynamics[did]["modules"])
             for anchor in anchors:
@@ -365,6 +385,37 @@ class AtlasValidationGatesTest(unittest.TestCase):
             self.assertTrue(res["ok"], msg=res["errors"])
             self.assertEqual(res["stats"]["pairs_green"], 1)
 
+    def test_caveats_follow_layer_policy_and_claim_scope_independently(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            atlas, formal = _make_mini_fixture(Path(td))
+            layers = formal.parent / "layers.toml"
+            layers.write_text('[policy]\nquarantined_modules = ["Dao.Core.Mini"]\n', encoding="utf-8")
+            source = formal / "Core" / "Mini.lean"
+            src = source.read_text(encoding="utf-8")
+            source.write_text("-- STATUS 2026-12-21: RETRACTED\n" + src, encoding="utf-8")
+            result = atlas_tool.validate_atlas(atlas, formal)
+            self.assertTrue(any("module_caveats drift" in e for e in result["errors"]))
+
+            path = atlas / "dynamics_catalog.json"
+            catalog = json.loads(path.read_text(encoding="utf-8"))
+            tags = {"Dao.Core.Mini": ["quarantined", "retracted"]}
+            catalog["module_caveats"] = tags
+            _write_json(path, catalog)
+            result = atlas_tool.validate_atlas(atlas, formal)
+            self.assertTrue(result["ok"], result["errors"])
+            self.assertIn("`Dao.Core.Mini` **quarantined** **retracted**", atlas_tool.render_coverage_report(result))
+            args = Namespace(module="Dao.Core.Mini", dynamic=None, hazards=False,
+                             char=None, pinyin=None, era=None, stratum=None)
+            self.assertEqual(atlas_tool.query_atlas(result, args)["dynamics"][0]["module_caveats"], tags)
+            reading = resolve_wen.resolve_text("分", resolve_wen.load_resolver_data(atlas), {"分@fēn@H1"})
+            self.assertEqual(reading["module_caveats"], tags)
+
+            source.write_text("-- STATUS 2026-12-21: NARROWED\n" + src, encoding="utf-8")
+            self.assertFalse(atlas_tool.validate_atlas(atlas, formal)["ok"])
+            source.write_text("-- STATUS 2026-12-21: RETRACTED\n" + src, encoding="utf-8")
+            layers.write_text("[policy]\nquarantined_modules = []\n", encoding="utf-8")
+            self.assertFalse(atlas_tool.validate_atlas(atlas, formal)["ok"])
+
     def test_only_pure_imports_are_exempt_from_leaf_coverage(self) -> None:
         with tempfile.TemporaryDirectory() as td:
             atlas, formal = _make_mini_fixture(Path(td))
@@ -402,7 +453,8 @@ class AtlasValidationGatesTest(unittest.TestCase):
             atlas = atlas.rename(root / "wen" / "atlas")
             shutil.copytree(ATLAS_ROOT / "scripts", atlas / "scripts", ignore=shutil.ignore_patterns("__pycache__"))
             (root / "formal" / "scripts").mkdir()
-            shutil.copy(REPO_ROOT / "formal" / "scripts" / "lean_source.py", root / "formal" / "scripts")
+            for script in ("lean_source.py", "check_architecture.py"):
+                shutil.copy(REPO_ROOT / "formal" / "scripts" / script, root / "formal" / "scripts")
             self.assertEqual(cutover_verify.atlas_warnings(root), [])
 
             extra = formal / "Core" / "Extra.lean"

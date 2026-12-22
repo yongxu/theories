@@ -6,7 +6,7 @@
 > - **第一轮（五路并行探索）**：Lane 1（GPT-6.3-Astra `high` · 硬底线动力学与 `独 ⊭` 接口）、Lane 2（GPT-6.3-Astra `high` · 四区自由塔与防膨胀不变量）、Lane 3（Gemini 4 Neon XHigh · 非最大化生生之灯与善恶迭代）、Lane 4（GPT-6.3-Astra `high` · 多主体联合边界与非主权守界者）、Lane 5（Gemini 4 Neon XHigh · 有限观测「行时知在界内」与 Mirror/Wen 桥接）。  
 > - **第一轮对抗审阅**：独立 **GPT-6.3-Astra（`xhigh`，779s，36 次现场核验）** 对初稿 v0.1 给出 `DO NOT FREEZE` 裁决并查出 **8 项 P0 阻塞缺陷**；但 v1.0 修订时出现**过度防御性剔除**，误把动态核心（「善恶迭代漩涡」「生生拓界」「与强制最大化的分离」）一起摘出核心。  
 > - **第二轮共思与严格压测**：依 Ren 校准指示，与独立 **GPT-6.3-Astra（`xhigh`，797s，22 次现场核验）** 联合重思并逐一用反例压测：在**完整保留并深化全部 8 项 P0 修复**的前提下，把三大动态引擎用更硬、无循环、无父爱主义的新定理重新铸回核心正中央。  
-> **核心锚点**：[`README.zh.md`](README.zh.md) · [`THEWAY.md`](../../../THEWAY.md) · [`LOOP.md`](../../LOOP.md) · [`ORIGINAL-QUESTIONS-AUDIT.zh.md`](../../ORIGINAL-QUESTIONS-AUDIT.zh.md) · [`DE-01..DE-33`](../../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md)
+> **核心锚点**：[`README.zh.md`](README.zh.md) · [`THEWAY.md`](../../../THEWAY.md) · [`LOOP.md`](../../LOOP.md) · [`ORIGINAL-QUESTIONS-AUDIT.zh.md`](../../ORIGINAL-QUESTIONS-AUDIT.zh.md) · [`DE-01..DE-40`](../../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md)
 
 ---
 

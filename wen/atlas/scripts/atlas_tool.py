@@ -2,7 +2,7 @@
 """Git-native validator, query engine, and offline renderer for wen/atlas/.
 
 Pure Python 3.11+ standard library only; safe under ``python3 -B -O``
-(zero bare ``assert`` statements). Reads ``wen/atlas/``, ``formal/Dao/``, and
+(zero bare ``assert`` statements). Reads ``wen/atlas/``, ``formal/Dao/``, ``formal/layers.toml``, and
 (optionally, read-only) ``wen/crates/daoli-wen-skin/`` static tables.
 """
 from __future__ import annotations
@@ -14,6 +14,7 @@ import json
 from pathlib import Path
 import re
 import sys
+import tomllib
 from typing import Any
 
 FORMAL_SCRIPTS = Path(__file__).resolve().parents[3] / "formal" / "scripts"
@@ -26,6 +27,7 @@ from lean_source import (  # noqa: E402
     reexports as _reexports,
     scrub_lean_comments_and_strings,
 )
+from check_architecture import scan_status_header  # noqa: E402
 
 # ---------------------------------------------------------------------------
 # Schema constants
@@ -202,7 +204,9 @@ def parse_lean_declarations(src: str) -> tuple[set[str], set[str]]:
     return public_decls, private_decls
 
 
-def scan_formal_modules(formal_dao_dir: Path) -> tuple[dict[str, Path], dict[str, set[str]], dict[str, set[str]]]:
+def scan_formal_modules(
+    formal_dao_dir: Path, *, statuses: dict[str, str] | None = None,
+) -> tuple[dict[str, Path], dict[str, set[str]], dict[str, set[str]]]:
     """Index all source modules under the four rank directories."""
     mod_paths: dict[str, Path] = {}
     mod_pub: dict[str, set[str]] = {}
@@ -215,11 +219,33 @@ def scan_formal_modules(formal_dao_dir: Path) -> tuple[dict[str, Path], dict[str
         for p in sorted(rank_dir.rglob("*.lean")):
             rel = p.relative_to(formal_parent).with_suffix("")
             mod = ".".join(rel.parts)
-            pub, priv = parse_lean_declarations(p.read_text(encoding="utf-8"))
+            src = p.read_text(encoding="utf-8")
+            if statuses is not None and (status := scan_status_header(src)):
+                statuses[mod] = status
+            pub, priv = parse_lean_declarations(src)
             mod_paths[mod] = p
             mod_pub[mod] = pub
             mod_priv[mod] = priv
     return mod_paths, mod_pub, mod_priv
+
+
+def module_caveats(formal_dao_dir: Path, statuses: dict[str, str], errors: list[str]) -> dict[str, list[str]]:
+    """Keep import isolation separate from the scope of the original claim."""
+    path = formal_dao_dir.parent / "layers.toml"
+    quarantined: set[str] = set()
+    if path.is_file():  # Standalone miniature fixtures may have no layer policy.
+        try:
+            with path.open("rb") as f:
+                names = tomllib.load(f)["policy"]["quarantined_modules"]
+            if not isinstance(names, list) or not all(isinstance(m, str) for m in names):
+                raise ValueError("expected a list of module names")
+            quarantined = set(names)
+        except (KeyError, TypeError, ValueError) as exc:
+            errors.append(f"formal/layers.toml: invalid policy.quarantined_modules ({exc})")
+    return {
+        m: (["quarantined"] if m in quarantined else []) + ([statuses[m]] if m in statuses else [])
+        for m in sorted(quarantined | statuses.keys())
+    }
 
 
 # ---------------------------------------------------------------------------
@@ -518,7 +544,9 @@ def validate_atlas(
     warnings: list[str] = []
 
     # 1. Validate dynamics_catalog.json & live formal/Dao/
-    mod_paths, mod_pub, mod_priv = scan_formal_modules(formal_dao_dir)
+    statuses: dict[str, str] = {}
+    mod_paths, mod_pub, mod_priv = scan_formal_modules(formal_dao_dir, statuses=statuses)
+    caveats = module_caveats(formal_dao_dir, statuses, errors)
     # An unrecognized declaration may be invisible to DECL_RE. Only
     # exempt a file after positively identifying its entire contents.
     reexports = set()
@@ -531,6 +559,8 @@ def validate_atlas(
             if missing := sorted(targets - mod_paths.keys()):
                 errors.append(f"{mod}: missing re-export targets: {missing}")
     live_mods = sorted(mod_paths.keys() - reexports)
+    if missing := sorted(caveats.keys() - set(live_mods)):
+        errors.append(f"module caveats refer to missing or import-only modules: {missing}")
     all_pub_decls: set[str] = set()
     all_priv_decls: set[str] = set()
     for m in live_mods:
@@ -547,7 +577,7 @@ def validate_atlas(
         _check_keys(
             dyn_cat,
             {"schema_version", "total_leaf_modules", "modules", "dynamics"},
-            {"schema_version", "total_leaf_modules", "modules", "dynamics"},
+            {"schema_version", "total_leaf_modules", "modules", "dynamics", "module_caveats"},
             "dynamics_catalog.json",
             errors,
         )
@@ -571,6 +601,14 @@ def validate_atlas(
             errors.append(f"dynamics_catalog.json: missing live modules: {missing_from_cat}")
         if extra_in_cat:
             errors.append(f"dynamics_catalog.json: unknown/stale modules: {extra_in_cat}")
+        recorded = dyn_cat.get("module_caveats", {})
+        if not isinstance(recorded, dict):
+            errors.append("dynamics_catalog.json: 'module_caveats' must be an object")
+        else:
+            for m in sorted(caveats.keys() | recorded.keys()):
+                if m not in recorded or m not in caveats or recorded[m] != caveats[m]:
+                    errors.append(f"dynamics_catalog.json: module_caveats drift for {m}, "
+                                  f"expected {caveats.get(m, 'no entry')} from layers.toml and STATUS")
 
         dyns = dyn_cat.get("dynamics", [])
         if not isinstance(dyns, list):
@@ -1397,6 +1435,8 @@ def validate_atlas(
         "isolated_dynamics_ids": isolated_dynamics,
         "compound_fits": {k: compound_fit_counts.get(k, 0) for k in (*COMPOUND_FITS, "unspecified")},
         "live_leaf_modules": len(live_mods),
+        "module_caveats": caveats,
+        "quarantined_leaf_modules": sum("quarantined" in tags for tags in caveats.values()),
         "covered_leaf_modules": len(cat_covered_mods),
         "uncovered_modules": sorted(set(live_mods) - cat_covered_mods),
         "reexport_modules": sorted(reexports),
@@ -1487,6 +1527,9 @@ def render_coverage_report(res: dict[str, Any]) -> str:
         "## Summary",
         "",
         f"- Leaf Lean modules covered: **{st['covered_leaf_modules']}/{st['live_leaf_modules']}**",
+        f"- Includes **{st['quarantined_leaf_modules']}** quarantined modules retained for audit. "
+        "Coverage checks public names. A retracted claim cannot support a general conclusion, "
+        "and a narrowed claim applies only within its source header’s stated scope.",
         "- Import-only modules outside the leaf count: " + (", ".join(f"`{m}`" for m in st["reexport_modules"]) or "none"),
         f"- Dynamics catalog entries: **{st['dynamics']}** (mapped: **{st['mapped_dynamics']}**, `unmapped_yet`: **{st['unmapped_dynamics']}**)",
         f"- Lean anchors verified: **{st['anchors_verified']}/{st['anchors_checked']}**",
@@ -1563,7 +1606,8 @@ def render_coverage_report(res: dict[str, Any]) -> str:
         tier = dyns[dids[0]]["axiom_tier"] if dids else "?"
         mapped_cnt = sum(len(s2d_by_dyn.get(d, [])) for d in dids)
         dids_str = ", ".join(f"`{d}`" for d in dids) if dids else "MISSING"
-        lines.append(f"| `{m}` | {rank} | `{tier}` | {dids_str} | {mapped_cnt} |")
+        labels = "".join(f" **{tag}**" for tag in st["module_caveats"].get(m, []))
+        lines.append(f"| `{m}`{labels} | {rank} | `{tier}` | {dids_str} | {mapped_cnt} |")
 
     # Unmapped dynamics
     unmapped = [did for did in sorted(dyns.keys()) if not s2d_by_dyn.get(did)]
@@ -2394,8 +2438,14 @@ table.data-table tr:last-child td {{ border-bottom: none; }}
   }}
 
   const st = DATA.stats;
+  const caveatText = {{quarantined: "已隔离", retracted: "原主张已撤回", narrowed: "适用范围已收窄"}};
+  function moduleCaveats(m) {{
+    return (st.module_caveats[m] || []).map(tag =>
+      `<span class="badge ${{tag === "narrowed" ? "yellow" : "red"}}">${{esc(caveatText[tag])}}</span>`
+    ).join("");
+  }}
   document.getElementById("header-summary").textContent =
-    `${{st.covered_leaf_modules}}/${{st.live_leaf_modules}} Lean leaf modules · ${{st.reexport_modules.length}} import-only modules · ${{st.dynamics}} dynamics (${{st.dynamics_by_rank.CrossRank || 0}} CrossRank) · ${{st.anchors_verified}} anchors verified`;
+    `${{st.covered_leaf_modules}}/${{st.live_leaf_modules}} Lean leaf modules (含 ${{st.quarantined_leaf_modules}} 个隔离模块) · ${{st.reexport_modules.length}} import-only modules · ${{st.dynamics}} dynamics (${{st.dynamics_by_rank.CrossRank || 0}} CrossRank) · ${{st.anchors_verified}} names resolved`;
 
   const pills = [
     ["字头", st.glyphs],
@@ -2705,7 +2755,8 @@ table.data-table tr:last-child td {{ border-bottom: none; }}
       const mapped = (S2D_BY_DYN.get(d.id) || []).length;
       if (unmappedOnly && mapped > 0) return false;
       if (q) {{
-        const hay = `${{d.id}} ${{d.title}} ${{d.summary}} ${{d.modules.join(" ")}} ${{d.lean_anchors.join(" ")}}`.toLowerCase();
+        const tags = d.modules.flatMap(m => st.module_caveats[m] || []);
+        const hay = `${{d.id}} ${{d.title}} ${{d.summary}} ${{d.modules.join(" ")}} ${{d.lean_anchors.join(" ")}} ${{tags.join(" ")}} ${{tags.map(t => caveatText[t]).join(" ")}}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }}
       return true;
@@ -2720,7 +2771,7 @@ table.data-table tr:last-child td {{ border-bottom: none; }}
       const cnt = (S2D_BY_DYN.get(d.id) || []).length;
       const rkCls = d.rank === "CrossRank" ? "crossrank" : "";
       return `<div class="list-item ${{d.id === selectedDyn ? "active" : ""}}" data-dyn="${{esc(d.id)}}">
-        <div><div><b>${{esc(d.title)}}</b></div><div class="meta-line" style="margin:0">${{esc(d.id)}} · <span class="badge ${{rkCls}}">${{esc(d.rank)}}</span>${{layerBadgeHtml(d.id)}}</div></div>
+        <div><div><b>${{esc(d.title)}}</b> ${{d.modules.some(m => st.module_caveats[m]?.includes("quarantined")) ? '<span class="badge red">含隔离模块</span>' : ""}}</div><div class="meta-line" style="margin:0">${{esc(d.id)}} · <span class="badge ${{rkCls}}">${{esc(d.rank)}}</span>${{layerBadgeHtml(d.id)}}</div></div>
         <div><span class="badge ${{esc(d.axiom_tier)}}">${{esc(d.axiom_tier)}}</span><span class="badge">${{cnt}}</span></div>
       </div>`;
     }}).join("");
@@ -2741,6 +2792,7 @@ table.data-table tr:last-child td {{ border-bottom: none; }}
       return;
     }}
     const mappings = S2D_BY_DYN.get(d.id) || [];
+    const historical = d.modules.some(m => st.module_caveats[m]?.includes("quarantined"));
     const mappedHtml = mappings.length ? mappings.map(m => {{
       const s = SENSE_MAP.get(m.sense_id);
       const ch = SENSE_TO_CHAR.get(m.sense_id) || "";
@@ -2748,7 +2800,7 @@ table.data-table tr:last-child td {{ border-bottom: none; }}
         <a href="#" class="char-jump" data-char="${{esc(ch)}}"><b>${{esc(m.sense_id)}}</b></a>
         <span class="badge">${{esc(m.fit)}}</span>
         ${{s ? `<span class="badge ${{esc(s.stratum.toLowerCase())}}">${{esc(s.stratum)}}</span>` : ""}}
-        <div>${{s ? esc(s.gloss) : ""}} — ${{esc(m.note)}}</div>
+        <div>${{s ? esc(s.gloss) : ""}} — ${{historical ? '<span class="badge red">历史注，适用范围见上方说明</span> ' : ""}}${{esc(m.note)}}</div>
       </div>`;
     }}).join("") : `<div class="meta-line">unmapped_yet — 尚无已映射义项。</div>`;
 
@@ -2822,8 +2874,8 @@ table.data-table tr:last-child td {{ border-bottom: none; }}
       ${{l3l4Html}}
       ${{relSection}}
       <div class="section-title">Lean 模块 (${{d.modules.length}}) — 点击按模块筛选</div>
-      <div class="anchor-list">${{d.modules.map(m => `<a href="#" class="badge mod-jump" data-mod="${{esc(m)}}"><code>${{esc(m)}}</code></a>`).join(" ")}}</div>
-      <div class="section-title">已验证 Lean 锚点 (${{d.lean_anchors.length}})</div>
+      <div class="anchor-list">${{d.modules.map(m => `<a href="#" class="badge mod-jump" data-mod="${{esc(m)}}"><code>${{esc(m)}}</code>${{moduleCaveats(m)}}</a>`).join(" ")}}</div>
+      <div class="section-title">可定位的 Lean 声明 (${{d.lean_anchors.length}})</div>
       <div class="anchor-list">${{d.lean_anchors.map(a => `<div class="edge-item"><code>${{esc(a)}}</code></div>`).join("")}}</div>
       <div class="section-title">映射义项 (${{mappings.length}})</div>
       ${{mappedHtml}}
@@ -4136,6 +4188,8 @@ def query_atlas(res: dict[str, Any], args: argparse.Namespace) -> dict[str, Any]
                 continue
             dyns_out.append({
                 "dynamic": d,
+                "module_caveats": {m: res["stats"]["module_caveats"][m] for m in d["modules"]
+                                   if m in res["stats"]["module_caveats"]},
                 "mapped_senses": res["s2d_by_dynamic"].get(did, []),
             })
 
@@ -4264,6 +4318,7 @@ def main(argv: list[str] | None = None) -> int:
         else:
             st = res["stats"]
             print(f"Leaf modules covered: {st['covered_leaf_modules']}/{st['live_leaf_modules']}")
+            print(f"Quarantined leaf modules included: {st['quarantined_leaf_modules']}")
             print("Import-only modules: " + (", ".join(st["reexport_modules"]) or "none"))
             print(f"Dynamics: {st['dynamics']} (by rank: {st['dynamics_by_rank']})")
             print(f"Mapped dynamics: {st['mapped_dynamics']} | unmapped_yet: {st['unmapped_dynamics']}")
@@ -4316,6 +4371,8 @@ def main(argv: list[str] | None = None) -> int:
                 d = item["dynamic"]
                 print(f"[{d['id']}] {d['title']} ({d['rank']}, {d['family']}, {d['axiom_tier']})")
                 print(f"  modules: {', '.join(d['modules'])}")
+                for m, tags in item["module_caveats"].items():
+                    print(f"  {m} [{', '.join(tags)}]")
                 print(f"  anchors: {', '.join(d['lean_anchors'])}")
                 for m in item["mapped_senses"]:
                     print(f"  <- {m['sense_id']} ({m['fit']}): {m['note']}")

@@ -87,6 +87,7 @@ def load_resolver_data(atlas_root: Path, include_shards: bool = False) -> dict[s
         "hazards_by_char": dict(hazards_by_char),
         "s2d_by_sense": dict(s2d_by_sense),
         "dynamics_by_id": dynamics_by_id,
+        "module_caveats": dyn_cat.get("module_caveats", {}),
         "compounds_by_form": compounds_by_form,
         "max_comp_len": max_comp_len,
         "specimens": compounds_data.get("specimens", []),
@@ -558,6 +559,7 @@ def resolve_text(
             })
         i += 1
 
+    modules = {m for did in triggered_dynamics for m in dynamics_by_id.get(did, {}).get("modules", [])}
     return {
         "text": text,
         "tokens": tokens,
@@ -565,6 +567,7 @@ def resolve_text(
         "ambiguous_count": sum(1 for t in tokens if t["kind"] == "AMBIGUOUS_OPEN_LOCUS"),
         "triggered_dynamics": sorted(triggered_dynamics),
         "triggered_lean_anchors": sorted(triggered_anchors),
+        "module_caveats": {m: tags for m, tags in data.get("module_caveats", {}).items() if m in modules},
     }
 
 
@@ -710,6 +713,8 @@ def _format_resolution(res: dict[str, Any]) -> str:
             lines.append(f"  - [{w['code']}] {w['char']}: {w.get('note') or '; '.join(w.get('reasons', []))}")
     lines.append(f"Triggered dynamics ({len(res['triggered_dynamics'])}): {res['triggered_dynamics']}")
     lines.append(f"Triggered Lean anchors ({len(res['triggered_lean_anchors'])})")
+    for mod, tags in res["module_caveats"].items():
+        lines.append(f"  {mod} [{', '.join(tags)}]")
     return "\n".join(lines)
 
 

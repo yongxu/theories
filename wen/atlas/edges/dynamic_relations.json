@@ -307,7 +307,7 @@
       "to": "D-XMOD-008",
       "type": "instantiates",
       "evidence": "xmod_spine",
-      "note": "D-ALN-038 shares flagship anchor Dao.Alignment.OssCommitSplitBridge.ossW0RefutesExactCert with CrossRank mother law D-XMOD-008."
+      "note": "The v5 and v6 commit witnesses instantiate D-XMOD-008 on the recorded W1 readout. The v2 table remains quarantined."
     },
     {
       "from": "D-ALN-039",
@@ -1189,7 +1189,7 @@
       "to": "D-ALN-038",
       "type": "lifts_to",
       "evidence": "lean_import",
-      "note": "Dao.Alignment.OssCommitSplitBridge imports Dao.Core.Kernel.FiniteLog, lifting D-CORE-016 to D-ALN-038."
+      "note": "Dao.Alignment.Evidence.OssCommitSplitV5Bridge imports Dao.Core.Kernel.FiniteLog."
     },
     {
       "from": "D-CORE-016",
@@ -2660,6 +2660,20 @@
       "type": "composes_with",
       "evidence": "lean_import",
       "note": "GenesisSeamBridge imports OpenBoundaryDiscovery (independent detection witness under fixed observation)."
+    },
+    {
+      "from": "D-CORE-091",
+      "to": "D-ALN-024",
+      "type": "lifts_to",
+      "evidence": "lean_import",
+      "note": "VerdictAdapters maps step verdicts into SpineBus.CanonVerdict and preserves the severity join."
+    },
+    {
+      "from": "D-ALN-001",
+      "to": "D-ALN-024",
+      "type": "composes_with",
+      "evidence": "lean_import",
+      "note": "VerdictAdapters imports TimelyObservation. A blocked probe, including the stock 5 to 4 witness, maps to obstruction."
     }
   ]
 }

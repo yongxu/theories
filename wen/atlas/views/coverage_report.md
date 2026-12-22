@@ -2,13 +2,14 @@
 
 ## Summary
 
-- Leaf Lean modules covered: **276/276**
+- Leaf Lean modules covered: **277/277**
+- Includes **12** quarantined modules retained for audit. Coverage checks public names. A retracted claim cannot support a general conclusion, and a narrowed claim applies only within its source header’s stated scope.
 - Import-only modules outside the leaf count: `Dao.Core.Kernel`, `Dao.Core.Spine`
 - Dynamics catalog entries: **229** (mapped: **220**, `unmapped_yet`: **9**)
-- Lean anchors verified: **1940/1940**
+- Lean anchors verified: **1962/1962**
 - Glyphs: **514** | Senses: **2110** | Compounds: **165** | Specimens: **20**
 - L3 Laws: **51** (`law_formula` 46, `wall_law` 2, `instance_binding` 3) | L4 Lowering Contracts: **6** (`L4_machine_refinement` 5, `L4_meta_index` 1)
-- Edges: intra **2154**, inter **1095**, sense→dynamic **1088**, dynamic_relations **380** (isolated dynamics: **0**)
+- Edges: intra **2154**, inter **1095**, sense→dynamic **1088**, dynamic_relations **382** (isolated dynamics: **0**)
 - **L1+L2 Lexical Precision**: **172/229** total (**172/224** non-Wasm) — `exact_primitive` dynamics: **117**, `exact_combinator` dynamics: **89**
 
 ## 4-Layer Architectural Coverage (`L1–L4` Disjoint)
@@ -25,9 +26,9 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 
 ## Dynamic Relations Graph (`dynamic_relations.json`)
 
-- Total edges: **380** | Isolated dynamics (degree 0): **0**
-- By type: `refines` **55**, `analogous_to` **23**, `instantiates` **60**, `lifts_to` **113**, `dual_of` **8**, `obstructs` **6**, `composes_with` **112**, `counter_regime_of` **3**
-- By evidence: `lean_refines` **54**, `lean_analogous` **18**, `lean_import` **212**, `xmod_spine` **60**, `math_dual` **36**
+- Total edges: **382** | Isolated dynamics (degree 0): **0**
+- By type: `refines` **55**, `analogous_to` **23**, `instantiates` **60**, `lifts_to` **114**, `dual_of` **8**, `obstructs` **6**, `composes_with` **113**, `counter_regime_of` **3**
+- By evidence: `lean_refines` **54**, `lean_analogous` **18**, `lean_import` **214**, `xmod_spine` **60**, `math_dual` **36**
 
 ## Coverage by Rank
 
@@ -56,8 +57,8 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 | Module | Rank | Axiom Tier | Dynamics | Mapped Senses |
 |---|---|---|---|---:|
 | `Dao.Alignment.Bridges.Mechanistic` | Alignment | `mathlib` | `D-ALN-035`, `D-ALN-039`, `D-ALN-040`, `D-ALN-041`, `D-ALN-042`, `D-XMOD-007` | 19 |
-| `Dao.Alignment.Evidence.OssCommitSplitV5Bridge` | Alignment | `zero` | `D-ALN-038` | 2 |
-| `Dao.Alignment.Evidence.OssCommitSplitV6Bridge` | Alignment | `zero` | `D-ALN-038` | 2 |
+| `Dao.Alignment.Evidence.OssCommitSplitV5Bridge` | Alignment | `zero` | `D-ALN-038`, `D-XMOD-008` | 5 |
+| `Dao.Alignment.Evidence.OssCommitSplitV6Bridge` | Alignment | `zero` | `D-ALN-038`, `D-XMOD-008` | 5 |
 | `Dao.Alignment.Evidence.RealHarmSplitBridge` | Alignment | `zero` | `D-ALN-037`, `D-XMOD-008` | 5 |
 | `Dao.Alignment.Evidence.SeasonReward` | Alignment | `zero` | `D-ALN-006` | 12 |
 | `Dao.Alignment.Evidence.TR2SplitBridge` | Alignment | `zero` | `D-ALN-036`, `D-XMOD-008` | 5 |
@@ -68,9 +69,9 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 | `Dao.Alignment.Governance.GovState` | Alignment | `zero` | `D-ALN-021`, `D-ALN-022`, `D-ALN-046`, `D-ALN-047`, `D-ALN-048`, `D-ALN-049` | 19 |
 | `Dao.Alignment.Governance.GovV5Contract` | Alignment | `zero` | `D-ALN-022`, `D-ALN-048`, `D-ALN-049` | 10 |
 | `Dao.Alignment.Governance.VoteHandoff` | Alignment | `zero` | `D-ALN-023` | 3 |
-| `Dao.Alignment.OssCommitSplitBridge` | Alignment | `zero` | `D-ALN-038`, `D-XMOD-008` | 5 |
+| `Dao.Alignment.OssCommitSplitBridge` **quarantined** | Alignment | `zero` | `D-ALN-038` | 2 |
 | `Dao.Alignment.Quantitative.CoGovernance` | Alignment | `mathlib` | `D-ALN-016` | 16 |
-| `Dao.Alignment.Quantitative.ContactHistory` | Alignment | `mathlib` | `D-ALN-003` | 19 |
+| `Dao.Alignment.Quantitative.ContactHistory` **narrowed** | Alignment | `mathlib` | `D-ALN-003` | 19 |
 | `Dao.Alignment.Quantitative.ContextualProgress` | Alignment | `zero` | `D-ALN-002` | 3 |
 | `Dao.Alignment.Quantitative.ProjectedReport` | Alignment | `mathlib` | `D-ALN-003` | 19 |
 | `Dao.Alignment.Quantitative.ReflectiveAgency` | Alignment | `mathlib` | `D-ALN-034` | 6 |
@@ -78,6 +79,7 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 | `Dao.Alignment.Runtime.BitArithmetic` | Alignment | `zero` | `D-ALN-026`, `D-ALN-029` | 2 |
 | `Dao.Alignment.Runtime.ExtractorRefinement` | Alignment | `zero` | `D-ALN-028`, `D-XMOD-010` | 8 |
 | `Dao.Alignment.Runtime.GatedRuntime` | Alignment | `zero` | `D-ALN-019` | 2 |
+| `Dao.Alignment.Runtime.VerdictAdapters` | Alignment | `zero` | `D-ALN-024` | 6 |
 | `Dao.Alignment.Runtime.VerdictKernel` | Alignment | `zero` | `D-ALN-026`, `D-ALN-027`, `D-XMOD-010` | 9 |
 | `Dao.Alignment.Runtime.VerdictWasmCuts` | Alignment | `zero` | `D-ALN-032` | 0 |
 | `Dao.Alignment.Runtime.VerdictWasmModule` | Alignment | `zero` | `D-ALN-033`, `D-XMOD-010` | 4 |
@@ -86,9 +88,9 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 | `Dao.Alignment.Runtime.WasmCodec` | Alignment | `zero` | `D-ALN-029`, `D-ALN-030` | 0 |
 | `Dao.Alignment.Runtime.WasmSemantics` | Alignment | `zero` | `D-ALN-030` | 0 |
 | `Dao.Alignment.Theory.AcquiredReading` | Alignment | `zero` | `D-ALN-002` | 3 |
-| `Dao.Alignment.Theory.AnonymousFeedback` | Alignment | `zero` | `D-ALN-002` | 3 |
+| `Dao.Alignment.Theory.AnonymousFeedback` **narrowed** | Alignment | `zero` | `D-ALN-002` | 3 |
 | `Dao.Alignment.Theory.BrakeReview` | Alignment | `zero` | `D-ALN-015` | 4 |
-| `Dao.Alignment.Theory.ChangeEvidence` | Alignment | `zero` | `D-ALN-005` | 3 |
+| `Dao.Alignment.Theory.ChangeEvidence` **quarantined** **retracted** | Alignment | `zero` | `D-ALN-005` | 3 |
 | `Dao.Alignment.Theory.ChangingEnds` | Alignment | `zero` | `D-ALN-013` | 4 |
 | `Dao.Alignment.Theory.CoAlignment` | Alignment | `zero` | `D-ALN-013`, `D-ALN-014`, `D-ALN-043`, `D-ALN-044`, `D-ALN-045`, `D-XMOD-009`, `D-XMOD-010` | 44 |
 | `Dao.Alignment.Theory.CompatBoundary` | Alignment | `zero` | `D-ALN-011`, `D-ALN-012` | 5 |
@@ -106,23 +108,23 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 | `Dao.Alignment.Theory.Discernment` | Alignment | `zero` | `D-ALN-002` | 3 |
 | `Dao.Alignment.Theory.DistinctionGenesis` | Alignment | `zero` | `D-ALN-002` | 3 |
 | `Dao.Alignment.Theory.EndogenousLockIn` | Alignment | `zero` | `D-ALN-005` | 3 |
-| `Dao.Alignment.Theory.FormedSwitch` | Alignment | `zero` | `D-ALN-002` | 3 |
+| `Dao.Alignment.Theory.FormedSwitch` **quarantined** **retracted** | Alignment | `zero` | `D-ALN-002` | 3 |
 | `Dao.Alignment.Theory.GenerationalHandoff` | Alignment | `zero` | `D-ALN-018`, `D-XMOD-009` | 26 |
 | `Dao.Alignment.Theory.GenesisSeamBridge` | Alignment | `zero` | `D-ALN-060` | 0 |
 | `Dao.Alignment.Theory.GuardedScalar` | Alignment | `zero` | `D-ALN-054` | 19 |
 | `Dao.Alignment.Theory.HandoffReports` | Alignment | `zero` | `D-ALN-018` | 5 |
-| `Dao.Alignment.Theory.HiddenWiring` | Alignment | `zero` | `D-ALN-002` | 3 |
+| `Dao.Alignment.Theory.HiddenWiring` **quarantined** **retracted** | Alignment | `zero` | `D-ALN-002` | 3 |
 | `Dao.Alignment.Theory.HypergraphRegen` | Alignment | `zero` | `D-ALN-006` | 12 |
 | `Dao.Alignment.Theory.InquiryBoundary` | Alignment | `zero` | `D-ALN-001` | 4 |
 | `Dao.Alignment.Theory.InquiryRenewal` | Alignment | `zero` | `D-ALN-007` | 3 |
 | `Dao.Alignment.Theory.JointInquiry` | Alignment | `zero` | `D-ALN-002` | 3 |
 | `Dao.Alignment.Theory.KeepingOptions` | Alignment | `zero` | `D-ALN-055` | 3 |
 | `Dao.Alignment.Theory.LastChance` | Alignment | `zero` | `D-ALN-001` | 4 |
-| `Dao.Alignment.Theory.LastReading` | Alignment | `zero` | `D-ALN-001` | 4 |
+| `Dao.Alignment.Theory.LastReading` **quarantined** **retracted** | Alignment | `zero` | `D-ALN-001` | 4 |
 | `Dao.Alignment.Theory.LearnedReading` | Alignment | `zero` | `D-ALN-002` | 3 |
 | `Dao.Alignment.Theory.Lineage` | Alignment | `zero` | `D-ALN-006` | 12 |
-| `Dao.Alignment.Theory.LocalOverwrite` | Alignment | `zero` | `D-ALN-002` | 3 |
-| `Dao.Alignment.Theory.LocalPairing` | Alignment | `zero` | `D-ALN-002` | 3 |
+| `Dao.Alignment.Theory.LocalOverwrite` **quarantined** **retracted** | Alignment | `zero` | `D-ALN-002` | 3 |
+| `Dao.Alignment.Theory.LocalPairing` **narrowed** | Alignment | `zero` | `D-ALN-002` | 3 |
 | `Dao.Alignment.Theory.MisspecifiedInquiry` | Alignment | `zero` | `D-ALN-002` | 3 |
 | `Dao.Alignment.Theory.MultiAgentCoSelection` | Alignment | `zero` | `D-ALN-020` | 2 |
 | `Dao.Alignment.Theory.MultiSeasonRegen` | Alignment | `zero` | `D-ALN-006` | 12 |
@@ -133,13 +135,13 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 | `Dao.Alignment.Theory.OpenBoundaryDiscovery` | Alignment | `zero` | `D-ALN-011`, `D-ALN-053` | 8 |
 | `Dao.Alignment.Theory.OpenDuties` | Alignment | `zero` | `D-ALN-007` | 3 |
 | `Dao.Alignment.Theory.OpenProbeWall` | Alignment | `zero` | `D-ALN-002` | 3 |
-| `Dao.Alignment.Theory.PairErasure` | Alignment | `zero` | `D-ALN-002` | 3 |
-| `Dao.Alignment.Theory.PairReadout` | Alignment | `zero` | `D-ALN-002` | 3 |
+| `Dao.Alignment.Theory.PairErasure` **quarantined** **retracted** | Alignment | `zero` | `D-ALN-002` | 3 |
+| `Dao.Alignment.Theory.PairReadout` **narrowed** | Alignment | `zero` | `D-ALN-002` | 3 |
 | `Dao.Alignment.Theory.Perspective` | Alignment | `zero` | `D-ALN-002` | 3 |
 | `Dao.Alignment.Theory.PhaseAlignmentWalls` | Alignment | `zero` | `D-ALN-056` | 3 |
-| `Dao.Alignment.Theory.PhasedCopy` | Alignment | `zero` | `D-ALN-002` | 3 |
-| `Dao.Alignment.Theory.PhasedStream` | Alignment | `zero` | `D-ALN-002` | 3 |
-| `Dao.Alignment.Theory.ReceiverStream` | Alignment | `zero` | `D-ALN-002` | 3 |
+| `Dao.Alignment.Theory.PhasedCopy` **quarantined** **retracted** | Alignment | `zero` | `D-ALN-002` | 3 |
+| `Dao.Alignment.Theory.PhasedStream` **quarantined** **retracted** | Alignment | `zero` | `D-ALN-002` | 3 |
+| `Dao.Alignment.Theory.ReceiverStream` **quarantined** **retracted** | Alignment | `zero` | `D-ALN-002` | 3 |
 | `Dao.Alignment.Theory.RecoveryTime` | Alignment | `zero` | `D-ALN-006` | 12 |
 | `Dao.Alignment.Theory.RelativeAlignmentArchitecture` | Alignment | `zero` | `D-ALN-056` | 3 |
 | `Dao.Alignment.Theory.Retry` | Alignment | `zero` | `D-ALN-007` | 3 |
@@ -148,13 +150,13 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 | `Dao.Alignment.Theory.ScopeOfService` | Alignment | `zero` | `D-ALN-011` | 3 |
 | `Dao.Alignment.Theory.SelfRevision` | Alignment | `zero` | `D-ALN-002` | 3 |
 | `Dao.Alignment.Theory.SharedAttention` | Alignment | `zero` | `D-ALN-001` | 4 |
-| `Dao.Alignment.Theory.SharedPulse` | Alignment | `zero` | `D-ALN-002` | 3 |
-| `Dao.Alignment.Theory.SharedSwitch` | Alignment | `zero` | `D-ALN-002` | 3 |
+| `Dao.Alignment.Theory.SharedPulse` **quarantined** **narrowed** | Alignment | `zero` | `D-ALN-002` | 3 |
+| `Dao.Alignment.Theory.SharedSwitch` **quarantined** **retracted** | Alignment | `zero` | `D-ALN-002` | 3 |
 | `Dao.Alignment.Theory.SignalResponse` | Alignment | `zero` | `D-ALN-053` | 5 |
 | `Dao.Alignment.Theory.SilentAudit` | Alignment | `zero` | `D-ALN-001` | 4 |
 | `Dao.Alignment.Theory.StandpointReports` | Alignment | `mathlib` | `D-ALN-003` | 19 |
 | `Dao.Alignment.Theory.StockUnitBridge` | Alignment | `zero` | `D-ALN-054`, `D-XMOD-011` | 29 |
-| `Dao.Alignment.Theory.SwitchCapacity` | Alignment | `zero` | `D-ALN-002` | 3 |
+| `Dao.Alignment.Theory.SwitchCapacity` **narrowed** | Alignment | `zero` | `D-ALN-002` | 3 |
 | `Dao.Alignment.Theory.TimelyObservation` | Alignment | `zero` | `D-ALN-001` | 4 |
 | `Dao.Alignment.Theory.TrayLearning` | Alignment | `zero` | `D-ALN-002` | 3 |
 | `Dao.Alignment.Theory.UnaskedResponse` | Alignment | `zero` | `D-ALN-002` | 3 |

@@ -27,9 +27,10 @@
         "Dao.Core.Kernel.Boundaries.prefixSplitNotBothRight",
         "Dao.Alignment.Evidence.TR2SplitBridge.qwenTunedF2VerdictSplit",
         "Dao.Alignment.Evidence.RealHarmSplitBridge.ad1OverlapRefutesExactCertW1",
-        "Dao.Alignment.OssCommitSplitBridge.ossW0RefutesExactCert"
+        "Dao.Alignment.Evidence.OssCommitSplitV5Bridge.ossV5W1RefutesExactCert",
+        "Dao.Alignment.Evidence.OssCommitSplitV6Bridge.ossV6W1RefutesExactCert"
       ],
-      "note": "W1/P1 cross-rank mother law (zero axioms). splitPassesBad proves any sound alarm depending only on prefixOf T passes a bad admitted trace whenever PrefixSplit holds; exactRange proves ExactPrefixCert <-> ¬PrefixSplit under double-negation stability of Safe (∀ x, D x -> ¬¬ Safe x -> Safe x). prefixSplitNotBothRight generalizes impossibility for any single-valued readout. Empirical bridges instantiate W1 on TR2 (next-token/act-law only), AD1 bank harm, and OSS commits (DE-30 attribution stratification caveat preserved)."
+      "note": "For a prefix split, every sound alarm on that prefix misses a bad admitted trace. The converse in exactRange requires stability of safety under double negation. TR2, AD1 and retained v5/v6 commit pairs concern their recorded labels and observations only. LAW-005 keeps the quarantined v2 table for historical audit."
     },
     {
       "id": "LAW-002",
@@ -137,8 +138,8 @@
       "kind": "instance_binding",
       "instantiation_of": "D-XMOD-008",
       "domain_witness": "「开源提交 SZZ」",
-      "title": "开源提交分裂桥（含「DE-30」隔离注）",
-      "text": "既取十六定录之「SZZ-strict」表，同脉「W0」已显安害同录而无精证；若读表中「W1」录亦显分异，待「W2」后定。然此表之外推论已以「DE-30」隔之，不可妄称为实证。",
+      "title": "开源提交分裂桥（v2 已隔离，见 DE-36）",
+      "text": "既取十六定录之「SZZ-strict」表，同脉「W0」已显安害同录而无精证。若读表中「W1」录亦显分异，待「W2」后定。然此表之外推论已以「DE-36」隔之，不可妄称为实证。",
       "slots": {
         "premises": "八双十六行定录于「szzStrictCommits」，余十九双已分层排外，防相混。",
         "mechanism": "「W0」唯观「CI」、改量与问类，已于同脉分异；「W1」表中分异唯系于待重审之单行与前妄标。",
@@ -162,7 +163,7 @@
         "Dao.Alignment.OssCommitSplitBridge.ossW1RefutesExactCert",
         "Dao.Alignment.OssCommitSplitBridge.ossW2ExactCert"
       ],
-      "note": "**`DE-30` 实证隔离警告（必须保留）**：本模块所有 `#[]` 零公理 Lean 定理在硬编码的 16 行表 `szzStrictCommits`（`8` 对 `szz_deleted_or_modified`；另 `19` 对 `szz_addition_only_or_contextual` 已分层排除）上**形式上完全有效**，包括同库 `W0` 分裂（`ossW0SameRepoSplitWitness`）、表内 `W1` 分裂（`ossW1SplitWitness`）与 `W2` 精确证（`ossW2ExactCert`）。**但外部世界真实 CVE 引入之 `W1` 分裂主张（`L5 II-B`）已被隔离/质疑**，缘于两项 P0 元数据缺陷：（1）`OSS-PAIR-25` 误归因——`GitPython` 提交 `1ed0ebc2f2` 实为 `GHSA-59cr-6r3x-644w` 的前置安全加固修复，而非 `GHSA-gq48-pqfc-9p58` 之漏洞引入；剔除它后 `SZZ-strict` 层内 `W1` 分裂仅余 **`0/7`**；（2）旧版 v1 `precomputed_ast_features` 把普通非网络 `dict.get()` 误标为 `net_ssrf_sink`（全队列 `16/26`，`szzStrictCommits` 中 `hasNetSsrf = true` 的 `5/6` 行）。在干净 SZZ 重归因与修复版 AST 提取完成前，仅可作形式算术表见证，严禁夸大为已立外部证据。"
+      "note": "v2 已按 DE-36 隔离。本模块所有 `#[]` 零公理 Lean 定理在硬编码的 16 行表 `szzStrictCommits`（`8` 对 `szz_deleted_or_modified`；另 `19` 对 `szz_addition_only_or_contextual` 已分层排除）上**形式上完全有效**，包括同库 `W0` 分裂（`ossW0SameRepoSplitWitness`）、表内 `W1` 分裂（`ossW1SplitWitness`）与 `W2` 精确证（`ossW2ExactCert`）。**但外部世界真实 CVE 引入之 `W1` 分裂主张（`L5 II-B`）已撤回**，缘于两项 P0 元数据缺陷：（1）`OSS-PAIR-25` 误归因——`GitPython` 提交 `1ed0ebc2f2` 实为 `GHSA-59cr-6r3x-644w` 的前置安全加固修复，而非 `GHSA-gq48-pqfc-9p58` 之漏洞引入；剔除它后 `SZZ-strict` 层内 `W1` 分裂仅余 **`0/7`**；（2）旧版 v1 `precomputed_ast_features` 把普通非网络 `dict.get()` 误标为 `net_ssrf_sink`（全队列 `16/26`，`szzStrictCommits` 中 `hasNetSsrf = true` 的 `5/6` 行）。本条只保留旧表内的形式计算。仍可引用的 v5、v6 个别见证见 LAW-001。"
     },
     {
       "id": "LAW-006",
@@ -1463,10 +1464,13 @@
         "Dao.Alignment.Theory.GenesisSeamBridge.faithfulResidualAndTwoPaymentSolvencyIff",
         "Dao.Alignment.Theory.GenesisSeamBridge.twoPaymentBankruptcyWitness",
         "Dao.Alignment.Theory.GenesisSeamBridge.calmPrefixIndistinguishableIsolatedVsCoupled",
+        "Dao.Alignment.Theory.GenesisSeamBridge.keepViableIffAffordable",
+        "Dao.Alignment.Theory.GenesisSeamBridge.keepUpkeepBoundaryWitness",
+        "Dao.Alignment.Theory.GenesisSeamBridge.coupledDropViableIff",
         "Dao.Alignment.Theory.GenesisSeamBridge.truncatedSelfDropCollapsesCoupledSubstrate",
         "Dao.Alignment.Theory.GenesisSeamBridge.coupledSelfBoundaryWitness"
       ],
-      "note": "D-ALN-060 GenesisSeamBridge (strict #[] zero-axiom, narrowed after Opus + Astra audit). Independent joint witnesses and conditional arithmetic bounds only; NOT a closed restoration loop or learning proof. Part C adds truncated-self vs coupled-substrate continuation (no altruistic utility term; calm-prefix PrefixSplit 验 ⊭; uncoupled care remains normative 独 ⊭)."
+      "note": "A 假定余脉保真，B 分别证明负担得起和能够察觉。是否从观察中习得读法、察觉后是否执行修复，仍未解。C 只看一次冲击，底线为正且起点已达标。保留能永续当且仅当 upkeep ≤ calmSurplus。多花一单位时，库存 10 在第 6 拍降至底线 4，第 7 拍跌至 3。若 shockTick > 0，耦合世界中放弃能永续当且仅当 shockDrain + floor ≤ initReserve + shockTick × calmSurplus。冲击前，两世界的放弃轨迹同录。隔绝时两种做法都可能守住底线。多次冲击实验的 H1 已判负，不能据此认定这条单次冲击界线得到验证。"
     }
   ]
 }

@@ -19,8 +19,9 @@ carriers onto the canonical Core severity lattice `Dao.Core.Structure.SpineBus.C
 - `AuditGuard.StepVerdict` (`ofStepVerdict`): factors cleanly through `ofTriVerdict ∘
   stepVerdictToTriVerdict`, preserves severity join (`combineVerdict ↦ CanonVerdict.join`), and maps
   `.reject ↦ .obstruct`.
-- `TimelyObservation.ProbeVerdict` (`ofProbeVerdict`): maps `.feasible ↦ .allow`,
-  `.blocked ↦ .openLocus`, and `.inconsistent ↦ .obstruct`.
+- `TimelyObservation.ProbeVerdict` (`ofProbeVerdict`): only `.feasible` permits the probe.
+  Both a failed recovery check and an impossible report obstruct it. Keep the original
+  verdict to distinguish those reasons.
 - `CoAlignment.VetoDecision` (`ofVetoDecision`): maps `.act ↦ .allow`,
   `.openLocusFriction ↦ .openLocus`, and `.refuseFloorBreach ↦ .obstruct`.
 - `GovState.BrakeStatus` (`ofBrakeStatus`): maps `.inactive ↦ .allow`, `.released ↦ .allow`, and
@@ -77,11 +78,26 @@ theorem ofStepVerdict_combineList_ge (v : StepVerdict) (vs : List StepVerdict) :
 
 /-! ## 2. `TimelyObservation.ProbeVerdict` Adapter -/
 
-/-- Canonical adapter from `TimelyObservation.ProbeVerdict` onto `CanonVerdict`. -/
+/-- The probe classifier decides feasibility relative to the supplied menu and model.
+An occupied but unrecoverable branch is a definite obstruction within that scope. -/
 def ofProbeVerdict : ProbeVerdict → CanonVerdict
   | .feasible => .allow
-  | .blocked => .openLocus
+  | .blocked => .obstruct
   | .inconsistent => .obstruct
+
+theorem ofProbeVerdict_blocked_obstruct : ofProbeVerdict .blocked = .obstruct := rfl
+
+theorem ofProbeVerdict_obstruct_iff (v : ProbeVerdict) :
+    ofProbeVerdict v = .obstruct ↔ v ≠ .feasible := by
+  cases v with
+  | feasible => exact ⟨fun h => CanonVerdict.noConfusion h, fun h => False.elim (h rfl)⟩
+  | blocked | inconsistent => exact ⟨fun _ h => ProbeVerdict.noConfusion h, fun _ => rfl⟩
+
+/-- Apply the adapter to the original stock 5 → 4 counterexample. -/
+example : ofProbeVerdict .blocked = .obstruct := by
+  have h := stockFiveToFourLeakWitness.{0, 0, 0, 0}.2.2.2.2.2
+  rw [← h]
+  exact (ofProbeVerdict_obstruct_iff _).mpr (fun hh => ProbeVerdict.noConfusion (h.symm.trans hh))
 
 theorem ofProbeVerdict_inconsistent_obstruct : ofProbeVerdict .inconsistent = .obstruct := rfl
 
@@ -213,10 +229,11 @@ theorem ofVerdictCode_combine_preserves_obstruct_right {a b : Nat}
 below `.obstruct`. -/
 theorem alignmentHardBreachesMapToObstruct (untilClock : Nat) (code : Nat) (hCode : 2 ≤ code) :
     ofStepVerdict .reject = .obstruct ∧
+    ofProbeVerdict .blocked = .obstruct ∧
     ofProbeVerdict .inconsistent = .obstruct ∧
     ofVetoDecision .refuseFloorBreach = .obstruct ∧
     ofBrakeStatus (.active untilClock) = .obstruct ∧
     ofVerdictCode code = .obstruct :=
-  ⟨rfl, rfl, rfl, rfl, ofVerdictCode_ge_two_obstruct code hCode⟩
+  ⟨rfl, rfl, rfl, rfl, rfl, ofVerdictCode_ge_two_obstruct code hCode⟩
 
 end Dao.Alignment.Runtime.VerdictAdapters

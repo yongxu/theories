@@ -53,6 +53,40 @@ class CommittedReceipts(unittest.TestCase):
     def test_nothing_speaks_against_the_receipts(self) -> None:
         self.assertEqual(gen.check_receipts(REPO_ROOT, gen.DEFAULT_OUTPUT)[0], [])
 
+    def test_index_marks_changed_import_or_build_inputs_stale(self) -> None:
+        from formal.scripts.sync_formal_docs import NANODA_RECEIPTS, _load_pin_tags
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            formal = root / "formal"
+            core = formal / "Dao/Core"
+            core.mkdir(parents=True)
+            (formal / "lean-toolchain").write_text(TOOLS["lean_toolchain"])
+            (formal / "lakefile.toml").write_text('name = "fixture"')
+            (formal / "lake-manifest.json").write_text("{}")
+            (formal / "layers.toml").write_text('[policy]\nzero_axiom_prefixes = ["Dao.Core"]')
+            imported = core / "Imported.lean"
+            imported.write_text("def a := 1\n")
+            (core / "Leaf.lean").write_text("import Dao.Core.Imported\ndef b := a\n")
+            name = "Dao.Core.Leaf"
+            entry = dict(module=name, status=gen.VERIFIED, **gen.Tree(root).binding(name),
+                         axioms=[], checked_declarations=2, named_declarations=1,
+                         checker_output="Checked 2 declarations with no errors")
+            bundle = gen.make_bundle(root, TOOLS, {name: entry})
+            gen.write_bundle(root / NANODA_RECEIPTS["nanoda-v3"], bundle)
+
+            def pins():
+                return _load_pin_tags(root)[1]["formal/Dao/Core/Leaf.lean"]
+
+            self.assertEqual(pins(), ["nanoda-v3"])
+            for path in (imported, formal / "lakefile.toml", core / "Leaf.lean"):
+                with self.subTest(path=path.name):
+                    original = path.read_text()
+                    path.write_text(original + "\n")
+                    self.assertEqual(pins(), ["nanoda-v3-stale"])
+                    path.write_text(original)
+                    self.assertEqual(pins(), ["nanoda-v3"])
+
 
 class CheckItself(unittest.TestCase):
     """The offline check must notice each way a receipt can stop vouching for the tree."""

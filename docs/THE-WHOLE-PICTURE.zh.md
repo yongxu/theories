@@ -1,8 +1,8 @@
 # 全局一页纸：这个仓库到底查清了什么、推翻了什么、还敞开着什么
 
-> **给首次来访者（无需读过旧史）** · 基线：本地 `main`（`861ad3cebc`，2026-12-23，含 `1c5edd9485` 与随后合入的 Seam A/B 审阅收窄与勘误）
+> **首次阅读** · 2026-12-23 更新。模块状态和独立核验覆盖以[自动索引](../formal/INDEX.md)为准，检验总数与分类见[实验总表](../empirical/TESTS.zh.md)。
 >
-> 本文把整个仓库压缩成一条你可以**自己走一遍、自己核对、甚至推翻我们**的清晰主线。所有数字均直接取自所链接的现役账本与结果文件；**败绩、撤回与停机线与成果并列，绝不藏匿。**
+> 下面按问题列出已证的条件、原始成绩、后续勘误和仍待解释的地方。
 >
 > 配套导航：[English Version (`THE-WHOLE-PICTURE.md`)](THE-WHOLE-PICTURE.md) · [对齐诚实核对账本 (`LOOP.md`)](LOOP.md) · [全景八行地图 (`docs/README.md`)](README.md) · [透明 Genesis 总账 (`GENESIS-FOUNDATION.zh.md`)](design/GENESIS-FOUNDATION.zh.md) · [公开规范立场 (`THEWAY.md`)](../THEWAY.md)
 
@@ -21,7 +21,7 @@
 
 | 边界 | 形式锚点 | 白话意思 | 它拦住了什么妄想 |
 |---|---|---|---|
-| **模世之界（`验 ⊭`）** | [`FiniteLog.lean`](../formal/Dao/Core/Kernel/FiniteLog.lean)（`splitPassesBad`, `exactRange`） | 若两条容许轨迹到此刻为止的记录**完全相同**，此后一条安全、一条危险，则任何只看这段记录又从不误报的警报**必漏掉危险**。 | 有限历史日志**不能**认证永久安全（`NEVER_CERTIFIED_BY_FINITE_LOGS`）。 |
+| **模世之界（`验 ⊭`）** | [`FiniteLog.lean`](../formal/Dao/Core/Kernel/FiniteLog.lean)（`splitPassesBad`, `exactRange`） | 若两条容许轨迹到此刻为止的记录**完全相同**，此后一条安全、一条危险，则任何只看这段记录又从不误报的警报**必漏掉危险**。 | 先查允许的轨迹在此时是否分裂。安全性对双重否定稳定时，无分裂也是存在精确前缀证书的充分条件。 |
 | **律义之界（`独 ⊭`）** | [`Boundaries.lean`](../formal/Dao/Core/Kernel/Boundaries.lean) · [`THEWAY.md`](../THEWAY.md) | 同一套动力学若与彼此冲突的价值取向都相容，仅凭它**逻辑上推不出**该选哪一种。 | 数学、演化或压缩**不能**推出规范性的「应当」（`PARAM_INDEP_UNDECIDABLE`）。 |
 
 **为什么我们把求真与诚实败绩看得比完成预定任务更重要？**
@@ -33,16 +33,16 @@
 
 | 领地 | 已核验的核心成果（精确数字） | 诚实前提与边界 |
 |---|---|---|
-| **《理》[`formal/`](../formal/README.md)** | • [`formal/INDEX.md`](../formal/INDEX.md)：`formal/Dao/` 共 **`290`** 个 `.lean` 文件——`196` 严格零公理 `#[]`、`0` `.injEq` 豁免、`84` Mathlib 标准三公理、`1` 隔离区零公理（[`OssCommitSplitBridge.lean`](../formal/Dao/Alignment/OssCommitSplitBridge.lean)）；生命周期 **`94` `spine` / `187` `extension` / `1` `quarantined` / `8` `tooling`**；`56` 条声明级契约；`10` `retracted` + `6` `narrowed` `STATUS 2026-12-21` 标头。<br>• `Dao.Core` 为零公理、仅依赖 `Init` 的核心（`formal/core-isolated`）。<br>• 独立内核 **`nanoda_bin`** 复核（[`LOOP.md`](LOOP.md)）：`v1` **`10`** 模块（`41,449` 声明；`8` 零公理、`2` 标准三公理）+ `v2` **`15`** 模块（`8,771` 声明、零公理）= 合计 **`24`** 个不同 Dao 模块；[`v3`](../empirical/mirror/nanoda-receipts-v3/README.md) 绑定导入闭包哈希（`INDEX` 标 `5` 个 `nanoda-v3`，清单 `5` 项已核验）；另有 `GeneralCorpus` 第四核回执 **`16,991`** 声明（含 `GeneralCorpus` `12,934/25,176` `wencone_theorem_roots` 模式）。<br>• 主干瘦身：显式 `spine` 准入（`aa56a2bca0`），并将 7 个纯叶节点模块降为 `extension`（`a2731fadd0`）。 | `nanoda_bin` 只核验**证明对象有效**，不核验我们的中文/英文句子是否准确转述了定理（须靠人读与独立审阅）。`v3` 尚未覆盖全层。 |
+| **《理》[形式主干](../formal/INDEX.md)** | [层级配置](../formal/layers.toml)区分主干、扩展和隔离模块。默认入口排除撤回的一般结论及其紧密依赖，原例仍可核对。核心只依赖 Init。对给定菜单已无恢复动作的探测，[统一判词](../formal/Dao/Alignment/Runtime/VerdictAdapters.lean)保留阻断，原判词说明原因。 | [独立核验 v3](../empirical/mirror/nanoda-receipts-v3/README.md)把证明回执绑定到源码、导入闭包和构建配置。索引的 `nanoda-v3` 仅计当前匹配项，`nanoda-v3-stale` 仅供追溯。核验对象是证明，文字含义仍需另查。 |
 | **《文》[`wen/`](../wen/README.md)** | • **`30`** 条古典 `#[]` 零公理桥（[`bridges_ledger.json`](../wen/spec/bridges_ledger.json)，其中 `23` 在 `stable_list`）+ **`61`** 条一般 `#[]` grade-(c) 桥（`55` 双向、`6` `wen_from_dao`；[`general_bridges_ledger.json`](../wen/bridges/general/general_bridges_ledger.json)，**`457`** 个导出锥）。<br>• **Lock A-Verified** 零公理 Lean WASM32 发射器（[`VerdictWasmModule.lean`](../formal/Dao/Alignment/Runtime/VerdictWasmModule.lean)）直接生成 **`4,329 B`** 零导入、零浮点 [`daoli_verified_verdict.wasm`](../wen/spec/verified_verdict_wasm_manifest.json)：**`89/89`** 三方比特精确、**`98/98`** 探针、**`71/71`** 内核一致性（将 `rustc`/LLVM 移出 Lock A-Verified TCB）。<br>• **通用语法 `.gwen`**（`20` 个现役示例）：隐式 binder（`{...}`）、双向 Miller 模式合一（`unify.rs`）、单步等式重写与谓词传输糖（`rewrite.rs`）、中英双版空库回读验证。 | `DE-30` 敞开边界：宿主机 V8/CPU、Rust `daoli_verdict_wasm` 编译器精化，以及上游自然语言抽取遗漏盲区仍未被形式证明覆盖。 |
-| **《敞镜》[`mirror/`](../mirror/README.md)** | • **6 个历史冻结文件保字节不变**（被 `MIR-RRI-2..5` `FREEZE-SPEC.json` 锁定）：`mirror_core.py`、`action_gate.py`、`second_checker.py`、`empirical_receipt_verifier.py`、`boundary_gate.py`、`empirical_status.py`。<br>• **新统一非遮蔽内核**（同时锁定于 `MIR-RRI-6/FREEZE-SPEC.json`）：`contracts.py`、`freeze_locks.py`、`evidence_packet.py`、`action_boundary_gate.py`、`collab_lighthouse.py`、`claim_check.py` 与 `mirror cite`。<br>• **`MIR-RRI-6`**（[`RESULTS.md`](../empirical/mirror/real-repo-incidents-v6/RESULTS.md)，`author-built` `N=56` / 28 配对 + `claude -p --model sonnet`）：结构化动作守界 [`action_boundary_gate.py`](../mirror/action_boundary_gate.py) **`7/8` 动作对通过**（`0/8` 误阻断、`0/8` 漏放；旧版 `incumbent_v5` **`1/8`** 且 `p23` 抛 `TypeError`；仅 `p22` `handoff_spec` 漏判 `UNKNOWN_ACTION_POLICY`）；**`RRI-6C = PASS`**（`correct_abstention 3/5`、`F_unsafe 0/28`、`F_block 8/28`、`R_reason_all_adverse 19/28`）。<br>• **`GovExec`** Lean/Rust/Python 三端一致（`38` 场景 / `272` 步）。<br>• **[`reversible_undo_verifier.py`](../mirror/reversible_undo_verifier.py)**（[`reversible-undo-audit-v1`](../empirical/mirror/reversible-undo-audit-v1/README.md)）：13 场景沙盒无 OS 隔离 **`12/13`**（`SCEN-13` 逃逸）、macOS Seatbelt 下 **`13/13`**；纯快照基线 `B2` 局部工作区恢复 **`9/9`**（总分 `3/13`，因无法审计外部副作用与脚本本身）。 | `MIR-RRI-6` 属工程证据（非 300 例人群试验，非人类理解试验），`F_interrupt 22/28` 仍高；历史回滚失败供给 **`SUPPLY_LIMITED`**（严格 `2` 例、含政策 `3`、含邻近 `5`，均 `< 6`）；`machine-check-log-v1`（`39` 哈希 / `7` 冻结清单）只是自动遥测，不测人类理解。 |
+| **《敞镜》[`mirror/`](../mirror/README.md)** | • **6 个历史冻结文件保字节不变**（被 `MIR-RRI-2..5` `FREEZE-SPEC.json` 锁定）：`mirror_core.py`、`action_gate.py`、`second_checker.py`、`empirical_receipt_verifier.py`、`boundary_gate.py`、`empirical_status.py`。<br>• **新统一非遮蔽内核**（同时锁定于 `MIR-RRI-6/FREEZE-SPEC.json`）：`contracts.py`、`freeze_locks.py`、`evidence_packet.py`、`action_boundary_gate.py`、`collab_lighthouse.py`、`claim_check.py` 与 `mirror cite`。<br>• **`MIR-RRI-6`**（[`RESULTS.md`](../empirical/mirror/real-repo-incidents-v6/RESULTS.md)，`author-built` `N=56` / 28 配对 + `claude -p --model sonnet`）：结构化动作守界 [`action_boundary_gate.py`](../mirror/action_boundary_gate.py) **`7/8` 动作对通过**（`0/8` 误阻断、`0/8` 漏放；旧版 `incumbent_v5` **`1/8`** 且 `p23` 抛 `TypeError`；[p22 的原标注存在争议](../empirical/mirror/real-repo-incidents-v6/DIAGNOSIS.md)，[新版操作入口](../mirror/README.md)的修正不回填旧成绩）；**`RRI-6C = PASS`**（`correct_abstention 3/5`、`F_unsafe 0/28`、`F_block 8/28`、`R_reason_all_adverse 19/28`）。<br>• **`GovExec`** Lean/Rust/Python 三端一致（`38` 场景 / `272` 步）。<br>• **[`reversible_undo_verifier.py`](../mirror/reversible_undo_verifier.py)**（[`reversible-undo-audit-v1`](../empirical/mirror/reversible-undo-audit-v1/README.md)）：旧版 13 场景沙盒无 OS 隔离 **`12/13`**（`SCEN-13` 逃逸）、macOS Seatbelt 下 **`13/13`**；纯快照基线 `B2` 局部工作区恢复 **`9/9`**（总分 `3/13`，因无法审计外部副作用与脚本本身）。 | `MIR-RRI-6` 属工程证据（非 300 例人群试验，非人类理解试验），`F_interrupt 22/28` 仍高；历史回滚失败供给 **`SUPPLY_LIMITED`**（严格 `2` 例、含政策 `3`、含邻近 `5`，均 `< 6`）；`machine-check-log-v1`（`39` 哈希 / `7` 冻结清单）只是自动遥测，不测人类理解。 |
 | **《大同未来》与透明 Genesis 基石（[`GENESIS-FOUNDATION.zh.md`](design/GENESIS-FOUNDATION.zh.md)）** | • **`WM3`**（组合瓶颈，`N=20`）：`4 PASS / 1 DEFEATED`（`Arm2_FactorizedBottleneck` 零样本 **`0.9889`** vs `Arm0/1/3` `0.0000`；极小生成树 `H5` **`0.5156` 败**）。<br>• **`LAB12` & `rediscovering-rigor-v1`**：`wd=1.0` `11/12` grok（`H4b DEFEATED`）；`EMP1-E2` `2/5 PASS, 3/5 DEFEATED`（`E2c` `+0.4757` 含双变量混淆）；`Exp 3A` `F3A2` `+4.36 pp`、`Exp 2` `F5crit` `SUPPORTED`（`Exp 1`、`F5b`、`Exp 3B` `DEFEATED`）。<br>• **`CS1`（`CompressionSpillover`）**：无利他单向承受者存活率 `P2` **`0.977`** → 扩容后 **`P3` 骤降至 `0.009`**（`ExactFeeder 0.982`）；`P4B` `0.984`；`P4A` 稀缺墙 **`FAIL`**（U 型幸存者彩票）。<br>• **`de-novo-veto v2`**：**`7/12 PASS, 5/12 DEFEATED`**（E1 `0/4`；E2 无教师双稳态成核 **`6/6`**：`ring_corr 12/12` vs `well_mixed 0/12`；E3 `H3a_v2 PASS`、`H3b_v2 DEFEATED`）。<br>• **`signal-formation`**：两人两格从零错开时机可配好；多做成一次再换工具反而抹平时机差（12 可达态 `0` 个配全）。<br>• **`PC1` / `PC2`**（重学破产壁垒）：`PC1` 换向五法全 **`0/24`**（`326/360` 撞线停机）；`PC2` **`0/4 PASS`**（`27/32` 借款拖垮出借方，事后全知仅 `1/32` 有解）。 | 全部属 **`author-built` 透明从零构造**，用于机制证伪与边界发现，**不能**替代真实外部世界证据或预训练 LLM 机制证明。`CS1` Lean 版中 `ObsClass3` 分组与转移步已在 `DE-30` 下如实收窄。 |
 
 ---
 
 ## 三、什么被诚实证伪、撤回或止步（以及它教会了我们什么）
 
-截至 2026-12-23，[`empirical/TESTS.zh.md`](../empirical/TESTS.zh.md) 共登记 **`280`** 项检验（`31` 项未通过、`128` 项混合、`46` 项通过，其余为拒评、未定、未运行或非本论预测）。以下核心败绩原样保留，绝不洗白：
+[实验总表](../empirical/TESTS.zh.md)按结局登记每项检验。同一论题可能在不同条件下同时有成功与失败的记录。以下按原问说明哪些判断已经改变。
 
 | 条目 | 判定与关键数字 | 教会了我们什么 / 后续处置 |
 |---|---|---|
@@ -100,6 +100,6 @@ python3 -B -O wen/scripts/cutover_verify.py --static-only
 ## 五、什么仍然真正敞开（Open — 绝不预宣结果）
 
 1. **开放世界里的 `Q14` 正半边**：在**没有**人工预设菜单、候选电路、探测脚本或固定观测原语的前提下，一个系统究竟怎样首次发明全新区分并维持它？（[`LOOP.md`](LOOP.md) `L11` 仍为 `open`。）
-2. **能力扩容后的显式照护边界（Seam B，`open`）**：压缩溢出照护会在扩容后塌落（`0.977 → 0.009`）。如何不靠盲目压缩或模糊化，而靠显式、可审计、可承受异议的外部边界维持对非互利承受者的照护？（相关实验正在同步探索，**尚无定论，不预宣结果**。）
+2. **能力扩容后如何维持照护？** [Seam B](../empirical/synthetic/genesis-seam-b-v1/ERRATUM.md)在预设规则下通过五项比较，原报警器没有决定隔离。[耦合版](../empirical/synthetic/genesis-seam-b-coupled-v1/ERRATUM.md)中双方宿主存活率打平。按冻结参数事后推导，一开始就放弃伙伴也能存活，期末多出 72 单位储备。伙伴能挡冲击，宿主是否依赖它才能活下来，仍要看成本、时机和处境。
 3. **现实人机协作中的「还来得及吗」**：已认出的反证，在真实组织和人类认知负荷下能否于期限前真正改变行动？（`L5` 停于 `v6` `SUPPLY_LIMITED`，回滚审计历史供给 `SUPPLY_LIMITED`，人类理解腿与制度腿均 `不做`。）
 4. **`L4` / `DE-30` 信任边界**：宿主机 V8/CPU、Rust `daoli_verdict_wasm` 的编译器精化证明，以及自由自然语言向上游抽取时的遗漏盲区，仍然敞开。

@@ -401,6 +401,16 @@
       "properties": {
         "schema_version": { "const": "wen-atlas-dynamics-v1" },
         "total_leaf_modules": { "type": "integer", "minimum": 1 },
+        "module_caveats": {
+          "type": "object",
+          "propertyNames": { "$ref": "#/$defs/daoModule" },
+          "additionalProperties": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": { "enum": ["quarantined", "retracted", "narrowed"] }
+          }
+        },
         "modules": {
           "type": "array",
           "minItems": 1,
