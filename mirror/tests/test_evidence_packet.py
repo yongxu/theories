@@ -7,6 +7,7 @@ import hashlib
 import json
 from pathlib import Path
 import sys
+import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -151,6 +152,103 @@ class TestEmpiricalEvidencePacket(unittest.TestCase):
         p1 = acquire_empirical_packet(["empirical/mirror/boundary-gate-v5/RESULTS.md"], repo_root=ROOT)
         p2 = acquire_empirical_packet(["empirical/mirror/boundary-gate-v5/RESULTS.md"], repo_root=ROOT)
         self.assertEqual(p1.packet_sha256, p2.packet_sha256)
+
+    def test_intact_status_with_failing_freeze_spec_not_verified(self) -> None:
+        def _write_status(exp_dir: Path, res_path: Path, freeze_path: Path) -> None:
+            body: dict[str, object] = {
+                "schema": "empirical-verdict-manifest/v1",
+                "experiment_id": "DEMO-FAIL-FREEZE",
+                "standing": "author-built",
+                "overall_verdict": "PASS",
+                "quarantined": False,
+                "declared_caveats": [],
+                "external_private_files": [],
+                "erratum_path": None,
+                "freeze_spec_path": f"empirical/demo/{freeze_path.name}",
+                "freeze_spec_sha256": hashlib.sha256(freeze_path.read_bytes()).hexdigest(),
+                "results_path": f"empirical/demo/{res_path.name}",
+                "results_sha256": hashlib.sha256(res_path.read_bytes()).hexdigest(),
+            }
+            digest = hashlib.sha256(
+                json.dumps(body, sort_keys=True, separators=(",", ":"), ensure_ascii=True).encode("utf-8")
+            ).hexdigest()
+            body["manifest_sha256"] = digest
+            (exp_dir / "status.json").write_text(json.dumps(body, indent=2), encoding="utf-8")
+
+        # Case 1: tampered file behind FREEZE-SPEC.json
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            exp = root / "empirical/demo"
+            exp.mkdir(parents=True)
+            res = exp / "RESULTS.md"
+            res.write_text("# Demo\n\n> **Overall Status:** **`PASS`**\n", encoding="utf-8")
+            (exp / "data.txt").write_bytes(b"tampered")
+            freeze = exp / "FREEZE-SPEC.json"
+            freeze.write_text(json.dumps({
+                "sha256": {"data.txt": hashlib.sha256(b"original").hexdigest()},
+            }), encoding="utf-8")
+            _write_status(exp, res, freeze)
+
+            pkt = acquire_empirical_packet(["empirical/demo/RESULTS.md"], repo_root=root)
+            self.assertEqual(pkt.empirical[0].status_manifest_integrity_ok, True)
+            self.assertFalse(pkt.empirical[0].freeze_reports[0].ok)
+            self.assertNotEqual(pkt.evidence, "verified")
+            self.assertEqual(pkt.evidence, "unverified")
+
+        # Case 2: zero-hash FREEZE-SPEC.json
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            exp = root / "empirical/demo"
+            exp.mkdir(parents=True)
+            res = exp / "RESULTS.md"
+            res.write_text("# Demo\n\n> **Overall Status:** **`PASS`**\n", encoding="utf-8")
+            freeze = exp / "FREEZE-SPEC.json"
+            freeze.write_text(json.dumps({"firewalls": {"x": "y"}}), encoding="utf-8")
+            _write_status(exp, res, freeze)
+
+            pkt = acquire_empirical_packet(["empirical/demo/RESULTS.md"], repo_root=root)
+            self.assertEqual(pkt.empirical[0].status_manifest_integrity_ok, True)
+            self.assertFalse(pkt.empirical[0].freeze_reports[0].ok)
+            self.assertNotEqual(pkt.evidence, "verified")
+            self.assertEqual(pkt.evidence, "unverified")
+
+        # Case 3: intact status + intact FREEZE-SPEC.json with declared withheld private file -> verified
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            exp = root / "empirical/demo"
+            exp.mkdir(parents=True)
+            res = exp / "RESULTS.md"
+            res.write_text("# Demo\n\n> **Overall Status:** **`PASS`**\n", encoding="utf-8")
+            (exp / "pub.txt").write_bytes(b"public")
+            freeze = exp / "FREEZE-SPEC.json"
+            freeze.write_text(json.dumps({
+                "sha256": {
+                    "pub.txt": hashlib.sha256(b"public").hexdigest(),
+                    "priv.json": hashlib.sha256(b"secret").hexdigest(),
+                },
+            }), encoding="utf-8")
+            body: dict[str, object] = {
+                "schema": "empirical-verdict-manifest/v1",
+                "experiment_id": "DEMO-PRIV",
+                "standing": "author-built",
+                "overall_verdict": "PASS",
+                "quarantined": False,
+                "declared_caveats": [],
+                "external_private_files": ["priv.json"],
+                "erratum_path": None,
+                "freeze_spec_path": "empirical/demo/FREEZE-SPEC.json",
+                "freeze_spec_sha256": hashlib.sha256(freeze.read_bytes()).hexdigest(),
+                "results_path": "empirical/demo/RESULTS.md",
+                "results_sha256": hashlib.sha256(res.read_bytes()).hexdigest(),
+            }
+            body["manifest_sha256"] = hashlib.sha256(
+                json.dumps(body, sort_keys=True, separators=(",", ":"), ensure_ascii=True).encode("utf-8")
+            ).hexdigest()
+            (exp / "status.json").write_text(json.dumps(body, indent=2), encoding="utf-8")
+
+            pkt = acquire_empirical_packet(["empirical/demo/RESULTS.md"], repo_root=root)
+            self.assertTrue(pkt.empirical[0].freeze_reports[0].ok)
+            self.assertEqual(pkt.evidence, "verified")
 
 
 class TestFormalEvidencePacketAndPhiValidation(unittest.TestCase):

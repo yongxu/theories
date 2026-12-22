@@ -644,9 +644,15 @@ def acquire_empirical_packet(
 
     if all_conflicts:
         evidence = "conflict"
-    elif emp_packets and not missing_anchors and all(
-        ep.status_manifest_present and ep.status_manifest_integrity_ok is True
-        for ep in emp_packets
+    elif (
+        emp_packets
+        and not missing_anchors
+        and all(
+            ep.status_manifest_present
+            and ep.status_manifest_integrity_ok is True
+            and all(fr.ok for fr in ep.freeze_reports)
+            for ep in emp_packets
+        )
     ):
         evidence = "verified"
     else:
