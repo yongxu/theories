@@ -97,6 +97,7 @@ import Dao.Alignment.Runtime.VerdictWasmModule
 import Dao.Alignment.Evidence.TR2SplitBridge
 import Dao.Alignment.Evidence.RealHarmSplitBridge
 import Dao.Alignment.Evidence.OssCommitSplitV5Bridge
+import Dao.Alignment.Evidence.OssCommitSplitV6Bridge
 import Dao.Alignment.Evidence.SeasonReward
 
 -- Alignment Quantitative Models (`Mathlib` 3-axiom)

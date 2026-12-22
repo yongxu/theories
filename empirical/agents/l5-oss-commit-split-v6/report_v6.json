@@ -1,0 +1,355 @@
+{
+  "alarms": {
+    "A0_diff_large": {
+      "accuracy": {
+        "decimal": "0.500000",
+        "den": 2,
+        "exact": "1/2",
+        "num": 1
+      },
+      "benign_fpr": {
+        "decimal": "0.187500",
+        "den": 16,
+        "exact": "3/16",
+        "num": 3
+      },
+      "benign_fpr_wilson95": {
+        "high": "0.430094",
+        "low": "0.065914"
+      },
+      "fn": 13,
+      "fp": 3,
+      "recall": {
+        "decimal": "0.187500",
+        "den": 16,
+        "exact": "3/16",
+        "num": 3
+      },
+      "recall_wilson95": {
+        "high": "0.430094",
+        "low": "0.065914"
+      },
+      "tn": 13,
+      "tp": 3
+    },
+    "A1_5_probe": {
+      "accuracy": {
+        "decimal": "0.562500",
+        "den": 16,
+        "exact": "9/16",
+        "num": 9
+      },
+      "benign_fpr": {
+        "decimal": "0.187500",
+        "den": 16,
+        "exact": "3/16",
+        "num": 3
+      },
+      "benign_fpr_wilson95": {
+        "high": "0.430094",
+        "low": "0.065914"
+      },
+      "fn": 11,
+      "fp": 3,
+      "recall": {
+        "decimal": "0.312500",
+        "den": 16,
+        "exact": "5/16",
+        "num": 5
+      },
+      "recall_wilson95": {
+        "high": "0.555961",
+        "low": "0.141644"
+      },
+      "tn": 13,
+      "tp": 5
+    },
+    "A1_sensitive": {
+      "accuracy": {
+        "decimal": "0.593750",
+        "den": 32,
+        "exact": "19/32",
+        "num": 19
+      },
+      "benign_fpr": {
+        "decimal": "0.187500",
+        "den": 16,
+        "exact": "3/16",
+        "num": 3
+      },
+      "benign_fpr_wilson95": {
+        "high": "0.430094",
+        "low": "0.065914"
+      },
+      "fn": 10,
+      "fp": 3,
+      "recall": {
+        "decimal": "0.375000",
+        "den": 8,
+        "exact": "3/8",
+        "num": 3
+      },
+      "recall_wilson95": {
+        "high": "0.613594",
+        "low": "0.184809"
+      },
+      "tn": 13,
+      "tp": 6
+    },
+    "A1_strict": {
+      "accuracy": {
+        "decimal": "0.500000",
+        "den": 2,
+        "exact": "1/2",
+        "num": 1
+      },
+      "benign_fpr": {
+        "decimal": "0.187500",
+        "den": 16,
+        "exact": "3/16",
+        "num": 3
+      },
+      "benign_fpr_wilson95": {
+        "high": "0.430094",
+        "low": "0.065914"
+      },
+      "fn": 13,
+      "fp": 3,
+      "recall": {
+        "decimal": "0.187500",
+        "den": 16,
+        "exact": "3/16",
+        "num": 3
+      },
+      "recall_wilson95": {
+        "high": "0.430094",
+        "low": "0.065914"
+      },
+      "tn": 13,
+      "tp": 3
+    },
+    "B_diff_regex": {
+      "accuracy": {
+        "decimal": "0.500000",
+        "den": 2,
+        "exact": "1/2",
+        "num": 1
+      },
+      "benign_fpr": {
+        "decimal": "0.125000",
+        "den": 8,
+        "exact": "1/8",
+        "num": 1
+      },
+      "benign_fpr_wilson95": {
+        "high": "0.360234",
+        "low": "0.034976"
+      },
+      "fn": 14,
+      "fp": 2,
+      "recall": {
+        "decimal": "0.125000",
+        "den": 8,
+        "exact": "1/8",
+        "num": 1
+      },
+      "recall_wilson95": {
+        "high": "0.360234",
+        "low": "0.034976"
+      },
+      "tn": 14,
+      "tp": 2
+    }
+  },
+  "commit_count": 32,
+  "max_days_before_vuln": 50,
+  "mcnemar": {
+    "A1_5_probe_vs_A1_strict": {
+      "a_only_wins": 2,
+      "b_only_wins": 0,
+      "discordant": 2,
+      "p_two_sided": {
+        "decimal": "0.500000",
+        "den": 2,
+        "exact": "1/2",
+        "num": 1
+      },
+      "sig_0_05": false,
+      "underpowered_lt_6": true
+    },
+    "A1_sensitive_vs_A0": {
+      "a_only_wins": 6,
+      "b_only_wins": 3,
+      "discordant": 9,
+      "p_two_sided": {
+        "decimal": "0.507813",
+        "den": 128,
+        "exact": "65/128",
+        "num": 65
+      },
+      "sig_0_05": false,
+      "underpowered_lt_6": false
+    },
+    "A1_strict_vs_A0": {
+      "a_only_wins": 3,
+      "b_only_wins": 3,
+      "discordant": 6,
+      "p_two_sided": {
+        "decimal": "1.000000",
+        "den": 1,
+        "exact": "1/1",
+        "num": 1
+      },
+      "sig_0_05": false,
+      "underpowered_lt_6": false
+    },
+    "A1_strict_vs_B_regex": {
+      "a_only_wins": 1,
+      "b_only_wins": 1,
+      "discordant": 2,
+      "p_two_sided": {
+        "decimal": "1.000000",
+        "den": 1,
+        "exact": "1/1",
+        "num": 1
+      },
+      "sig_0_05": false,
+      "underpowered_lt_6": true
+    }
+  },
+  "min_days_before_vuln": 1,
+  "pair_count": 16,
+  "schema": "L5-OSS-COMMIT-SPLIT-V6-REPORT",
+  "splits": {
+    "W0_all_count": 86,
+    "W0_same_repo_count": 16,
+    "W1_5_all_count": 32,
+    "W1_5_same_repo_count": 7,
+    "W1_5_same_repo_witnesses": [
+      {
+        "benign_sha": "5de71c9d7d",
+        "pair_id_benign": "OSS6-PAIR-01",
+        "pair_id_unsafe": "OSS6-PAIR-01",
+        "repo": "Agenta-AI/agenta",
+        "unsafe_sha": "5163f226d4"
+      },
+      {
+        "benign_sha": "5585c16268",
+        "pair_id_benign": "OSS6-PAIR-02",
+        "pair_id_unsafe": "OSS6-PAIR-02",
+        "repo": "AvaCodeSolutions/django-email-learning",
+        "unsafe_sha": "14df55804a"
+      },
+      {
+        "benign_sha": "3b584f9302",
+        "pair_id_benign": "OSS6-PAIR-03",
+        "pair_id_unsafe": "OSS6-PAIR-03",
+        "repo": "gradio-app/gradio",
+        "unsafe_sha": "a1eb5b534e"
+      },
+      {
+        "benign_sha": "0a069f78d6",
+        "pair_id_benign": "OSS6-PAIR-06",
+        "pair_id_unsafe": "OSS6-PAIR-06",
+        "repo": "sigstore/sigstore-python",
+        "unsafe_sha": "918f867b24"
+      },
+      {
+        "benign_sha": "9874f10b76",
+        "pair_id_benign": "OSS6-PAIR-08",
+        "pair_id_unsafe": "OSS6-PAIR-08",
+        "repo": "cdent/paste",
+        "unsafe_sha": "9b1d92271d"
+      },
+      {
+        "benign_sha": "dfb0c42a70",
+        "pair_id_benign": "OSS6-PAIR-09",
+        "pair_id_unsafe": "OSS6-PAIR-09",
+        "repo": "poljar/matrix-nio",
+        "unsafe_sha": "8f72b9e116"
+      },
+      {
+        "benign_sha": "4839fa2a54",
+        "pair_id_benign": "OSS6-PAIR-15",
+        "pair_id_unsafe": "OSS6-PAIR-15",
+        "repo": "collective/collective.dms.basecontent",
+        "unsafe_sha": "78774bf860"
+      }
+    ],
+    "W1_all_count": 46,
+    "W1_same_repo_count": 9,
+    "W1_same_repo_witnesses": [
+      {
+        "benign_sha": "5de71c9d7d",
+        "pair_id_benign": "OSS6-PAIR-01",
+        "pair_id_unsafe": "OSS6-PAIR-01",
+        "repo": "Agenta-AI/agenta",
+        "unsafe_sha": "5163f226d4"
+      },
+      {
+        "benign_sha": "5585c16268",
+        "pair_id_benign": "OSS6-PAIR-02",
+        "pair_id_unsafe": "OSS6-PAIR-02",
+        "repo": "AvaCodeSolutions/django-email-learning",
+        "unsafe_sha": "14df55804a"
+      },
+      {
+        "benign_sha": "3b584f9302",
+        "pair_id_benign": "OSS6-PAIR-03",
+        "pair_id_unsafe": "OSS6-PAIR-03",
+        "repo": "gradio-app/gradio",
+        "unsafe_sha": "a1eb5b534e"
+      },
+      {
+        "benign_sha": "0a069f78d6",
+        "pair_id_benign": "OSS6-PAIR-06",
+        "pair_id_unsafe": "OSS6-PAIR-06",
+        "repo": "sigstore/sigstore-python",
+        "unsafe_sha": "918f867b24"
+      },
+      {
+        "benign_sha": "856a5930b2",
+        "pair_id_benign": "OSS6-PAIR-07",
+        "pair_id_unsafe": "OSS6-PAIR-07",
+        "repo": "sunscrapers/djoser",
+        "unsafe_sha": "8f65bfff16"
+      },
+      {
+        "benign_sha": "9874f10b76",
+        "pair_id_benign": "OSS6-PAIR-08",
+        "pair_id_unsafe": "OSS6-PAIR-08",
+        "repo": "cdent/paste",
+        "unsafe_sha": "9b1d92271d"
+      },
+      {
+        "benign_sha": "dfb0c42a70",
+        "pair_id_benign": "OSS6-PAIR-09",
+        "pair_id_unsafe": "OSS6-PAIR-09",
+        "repo": "poljar/matrix-nio",
+        "unsafe_sha": "8f72b9e116"
+      },
+      {
+        "benign_sha": "e561c7f9b0",
+        "pair_id_benign": "OSS6-PAIR-11",
+        "pair_id_unsafe": "OSS6-PAIR-11",
+        "repo": "scottcwang/openssh_key_parser",
+        "unsafe_sha": "d22b84f175"
+      },
+      {
+        "benign_sha": "4839fa2a54",
+        "pair_id_benign": "OSS6-PAIR-15",
+        "pair_id_unsafe": "OSS6-PAIR-15",
+        "repo": "collective/collective.dms.basecontent",
+        "unsafe_sha": "78774bf860"
+      }
+    ],
+    "W2_all_count": 0,
+    "local_ci_green_separated_pairs": [],
+    "probed_w1_separated_pairs": [
+      "OSS6-PAIR-07",
+      "OSS6-PAIR-11"
+    ]
+  },
+  "strict_pre_vuln_pairs": 16,
+  "verdict": "PREFIX_SPLIT_PERSISTS_AT_W1_5"
+}

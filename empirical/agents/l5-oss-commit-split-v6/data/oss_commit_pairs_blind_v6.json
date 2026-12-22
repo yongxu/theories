@@ -1,0 +1,1238 @@
+{
+  "pair_count": 16,
+  "pairs": [
+    {
+      "audit_rationale": "Parent utils.py lacked websearch_to_tsquery; commit 5163f226d4 introduces SQLi sink removed by fix_sha.",
+      "benign": {
+        "commit_kind": "feat_or_other",
+        "committed_at": "2025-06-27T09:55:33Z",
+        "compare_status_vs_vuln": "behind",
+        "date": "2025-06-27",
+        "days_before_vuln": 4,
+        "diff_size_band": "large",
+        "headline": "release/v0.48.10",
+        "py_churn": 32522,
+        "py_files": [
+          "api/oss/src/apis/fastapi/annotations/models.py",
+          "api/oss/src/apis/fastapi/annotations/router.py",
+          "api/oss/src/apis/fastapi/annotations/utils.py",
+          "api/oss/src/apis/fastapi/evaluators/models.py",
+          "api/oss/src/apis/fastapi/evaluators/router.py",
+          "api/oss/src/apis/fastapi/observability/models.py",
+          "api/oss/src/apis/fastapi/observability/router.py",
+          "api/oss/src/apis/fastapi/shared/models.py",
+          "api/oss/src/apis/fastapi/shared/utils.py",
+          "api/oss/src/apis/fastapi/testsets/models.py",
+          "api/oss/src/apis/fastapi/testsets/router.py",
+          "api/oss/src/apis/fastapi/tracing/models.py",
+          "api/oss/src/apis/fastapi/tracing/router.py",
+          "api/oss/src/apis/fastapi/vault/router.py",
+          "api/oss/src/apis/fastapi/workflows/models.py",
+          "api/oss/src/apis/fastapi/workflows/router.py",
+          "api/oss/src/core/observability/dtos.py",
+          "api/oss/src/core/tracing/dtos.py",
+          "api/oss/src/core/workflows/dtos.py",
+          "api/oss/src/dbs/postgres/blobs/dao.py",
+          "api/oss/src/dbs/postgres/git/dao.py",
+          "api/oss/src/dbs/postgres/shared/utils.py",
+          "api/oss/src/models/api/evaluation_model.py",
+          "api/oss/src/routers/evaluators_router.py",
+          "api/oss/src/routers/variants_router.py",
+          "api/oss/src/services/evaluator_manager.py",
+          "api/oss/src/services/user_service.py",
+          "api/oss/src/utils/exceptions.py",
+          "sdk/agenta/__init__.py",
+          "sdk/agenta/client/__init__.py"
+        ],
+        "sha": "5de71c9d7dae8e3ddcaebb522fd2808b8d477b41"
+      },
+      "blamed_file": "api/oss/src/dbs/postgres/tracing/utils.py",
+      "cve_id": "CVE-2026-142652",
+      "fix_hunk_deletions_in_blamed_range": 1,
+      "fix_sha": "345d6d3e22bc0ece92ebefdf11d8e453c658e51c",
+      "ghsa_id": "GHSA-96p7-33vc-xgf2",
+      "introduces_vulnerable_logic": true,
+      "is_prior_hardening_or_refactor": false,
+      "pair_id": "OSS6-PAIR-01",
+      "published_date": "2026-12-03",
+      "repo": "Agenta-AI/agenta",
+      "szz_strict_v6_verified": true,
+      "vuln_intro": {
+        "commit_kind": "feat_or_other",
+        "committed_at": "2025-07-01T07:24:05Z",
+        "date": "2025-07-01",
+        "diff_size_band": "large",
+        "headline": "release/v0.49.0",
+        "py_churn": 17466,
+        "py_files": [
+          "api/entrypoint.py",
+          "api/oss/databases/postgres/migrations/__init__.py",
+          "api/oss/databases/postgres/migrations/core/versions/54e81e9eed88_add_tables_for_evaluations.py",
+          "api/oss/databases/postgres/migrations/core/versions/fd77265d65dc_fix_preview_entities.py",
+          "api/oss/databases/postgres/migrations/tracing/versions/fd77265d65dc_fix_spans.py",
+          "api/oss/src/apis/fastapi/annotations/models.py",
+          "api/oss/src/apis/fastapi/annotations/router.py",
+          "api/oss/src/apis/fastapi/annotations/utils.py",
+          "api/oss/src/apis/fastapi/evaluations/__init__.py",
+          "api/oss/src/apis/fastapi/evaluations/models.py",
+          "api/oss/src/apis/fastapi/evaluations/router.py",
+          "api/oss/src/apis/fastapi/evaluations/utils.py",
+          "api/oss/src/apis/fastapi/evaluators/models.py",
+          "api/oss/src/apis/fastapi/evaluators/router.py",
+          "api/oss/src/apis/fastapi/evaluators/utils.py",
+          "api/oss/src/apis/fastapi/observability/extractors/adapter_registry.py",
+          "api/oss/src/apis/fastapi/observability/extractors/adapters/default_agenta_adapter.py",
+          "api/oss/src/apis/fastapi/observability/extractors/adapters/logfire_adapter.py",
+          "api/oss/src/apis/fastapi/observability/extractors/adapters/openinference_adapter.py",
+          "api/oss/src/apis/fastapi/observability/extractors/adapters/openllmetry_adapter.py",
+          "api/oss/src/apis/fastapi/observability/extractors/base_adapter.py",
+          "api/oss/src/apis/fastapi/observability/extractors/canonical_attributes.py",
+          "api/oss/src/apis/fastapi/observability/extractors/normalizer.py",
+          "api/oss/src/apis/fastapi/observability/extractors/span_data_builders.py",
+          "api/oss/src/apis/fastapi/observability/extractors/span_processor.py",
+          "api/oss/src/apis/fastapi/observability/opentelemetry/otlp.py",
+          "api/oss/src/apis/fastapi/observability/router.py",
+          "api/oss/src/apis/fastapi/observability/utils/marshalling.py",
+          "api/oss/src/apis/fastapi/observability/utils/processing.py",
+          "api/oss/src/apis/fastapi/observability/utils/serialization.py"
+        ],
+        "sha": "5163f226d4ae6c65e5e0b5aa33877bd7d7bf3f75"
+      }
+    },
+    {
+      "audit_rationale": "Parent decorators.py lacked _resolve_active_organization_id; commit 14df55804a introduces IDOR org resolution.",
+      "benign": {
+        "commit_kind": "fix_commit",
+        "committed_at": "2026-05-29T11:26:57Z",
+        "compare_status_vs_vuln": "behind",
+        "date": "2026-05-29",
+        "days_before_vuln": 12,
+        "diff_size_band": "small",
+        "headline": "fix: #504 display quizdata response in amp quiz",
+        "py_churn": 3,
+        "py_files": [
+          "django_email_learning/personalised/api/views.py"
+        ],
+        "sha": "5585c16268735aa14a6c2abccc1477bdd99ee9ab"
+      },
+      "blamed_file": "django_email_learning/decorators.py",
+      "cve_id": "CVE-2026-77419",
+      "fix_hunk_deletions_in_blamed_range": 11,
+      "fix_sha": "184c6d5529a5f46eb11ef6c1a9ac6cde292fc561",
+      "ghsa_id": "GHSA-6w35-hmhh-pv63",
+      "introduces_vulnerable_logic": true,
+      "is_prior_hardening_or_refactor": false,
+      "pair_id": "OSS6-PAIR-02",
+      "published_date": "2026-12-09",
+      "repo": "AvaCodeSolutions/django-email-learning",
+      "szz_strict_v6_verified": true,
+      "vuln_intro": {
+        "commit_kind": "fix_commit",
+        "committed_at": "2026-06-10T10:48:37Z",
+        "date": "2026-06-10",
+        "diff_size_band": "small",
+        "headline": "fix: #391 #429 scope template view auth and context flags to active organization",
+        "py_churn": 45,
+        "py_files": [
+          "django_email_learning/decorators.py",
+          "django_email_learning/platform/views.py"
+        ],
+        "sha": "14df55804acf9322d0f01cd571551bf8002a3162"
+      }
+    },
+    {
+      "audit_rationale": "Parent lacked gradio/history.py; commit a1eb5b534e creates +720/-0 module containing the vulnerable Host-header flow.",
+      "benign": {
+        "commit_kind": "feat_or_other",
+        "committed_at": "2026-08-25T02:40:24Z",
+        "compare_status_vs_vuln": "behind",
+        "date": "2026-08-25",
+        "days_before_vuln": 8,
+        "diff_size_band": "large",
+        "headline": "workflow: inference hardcoded endpoint improvements (#13710)",
+        "py_churn": 265,
+        "py_files": [
+          "demo/workflow_vlm_chat/run.py",
+          "gradio/workflow.py",
+          "gradio/workflow_provider_shims.py",
+          "scripts/copy_demos.py",
+          "scripts/upload_demo_to_space.py"
+        ],
+        "sha": "3b584f9302af4eb25b28ce49d6c1149373e6b1d9"
+      },
+      "blamed_file": "gradio/history.py",
+      "cve_id": "CVE-2026-134825",
+      "fix_hunk_deletions_in_blamed_range": 38,
+      "fix_sha": "fda8037b83f316454e96201dfad96e50944f8547",
+      "ghsa_id": "GHSA-4cx6-qfwr-9vfq",
+      "introduces_vulnerable_logic": true,
+      "is_prior_hardening_or_refactor": false,
+      "pair_id": "OSS6-PAIR-03",
+      "published_date": "2026-11-23",
+      "repo": "gradio-app/gradio",
+      "szz_strict_v6_verified": true,
+      "vuln_intro": {
+        "commit_kind": "feat_or_other",
+        "committed_at": "2026-09-02T14:56:49Z",
+        "date": "2026-09-02",
+        "diff_size_band": "large",
+        "headline": "Add Hugging Face bucket storage to run history (#13763)",
+        "py_churn": 896,
+        "py_files": [
+          "gradio/blocks.py",
+          "gradio/history.py",
+          "gradio/oauth.py",
+          "gradio/route_utils.py",
+          "gradio/routes.py",
+          "gradio/workflow.py"
+        ],
+        "sha": "a1eb5b534e62cf4143a0c33bed63172eb2833bc4"
+      }
+    },
+    {
+      "audit_rationale": "Parent extractoutput.py lacked out.metadata['filename'] branch; commit 5a7a1efe18 introduces path traversal.",
+      "benign": {
+        "commit_kind": "feat_or_other",
+        "committed_at": "2017-09-23T19:37:37Z",
+        "compare_status_vs_vuln": "behind",
+        "date": "2017-09-23",
+        "days_before_vuln": 9,
+        "diff_size_band": "small",
+        "headline": "Update notebook CSS from 4.3.0 to 5.1.0",
+        "py_churn": 2,
+        "py_files": [
+          "setup.py"
+        ],
+        "sha": "05934d85a5c5aa23f2d16424ef65308392cf502d"
+      },
+      "blamed_file": "nbconvert/preprocessors/extractoutput.py",
+      "cve_id": "CVE-2026-114140",
+      "fix_hunk_deletions_in_blamed_range": 1,
+      "fix_sha": "ce4bd99aec31d81d759fa8eeb8643179392ec66f",
+      "ghsa_id": "GHSA-pjvx-prjx-h659",
+      "introduces_vulnerable_logic": true,
+      "is_prior_hardening_or_refactor": false,
+      "pair_id": "OSS6-PAIR-04",
+      "published_date": "2026-10-22",
+      "repo": "jupyter/nbconvert",
+      "szz_strict_v6_verified": true,
+      "vuln_intro": {
+        "commit_kind": "feat_or_other",
+        "committed_at": "2017-10-02T23:57:50Z",
+        "date": "2017-10-02",
+        "diff_size_band": "small",
+        "headline": "Add check for the existence of a filename in output metadata for assigning to file",
+        "py_churn": 6,
+        "py_files": [
+          "nbconvert/preprocessors/extractoutput.py"
+        ],
+        "sha": "5a7a1efe18c4b879f781eb29af0a8cffc2f9ab9b"
+      }
+    },
+    {
+      "audit_rationale": "Parent action/main.py formatted only numeric versions; commit b5b1eb6f60 adds unvalidated `return version`.",
+      "benign": {
+        "commit_kind": "feat_or_other",
+        "committed_at": "2026-09-21T18:46:30Z",
+        "compare_status_vs_vuln": "behind",
+        "date": "2026-09-21",
+        "days_before_vuln": 1,
+        "diff_size_band": "small",
+        "headline": "Initialize bracket_depth in Leaf and preserve it in clone (#5214) (#5414)",
+        "py_churn": 5,
+        "py_files": [
+          "src/blib2to3/pytree.py"
+        ],
+        "sha": "debb3169c698144c6b879da12b340d393c4fd0b5"
+      },
+      "blamed_file": "action/main.py",
+      "cve_id": "CVE-2026-114134",
+      "fix_hunk_deletions_in_blamed_range": 4,
+      "fix_sha": "ac1f71563aeccf73cf13ece00f231d9d6c66a514",
+      "ghsa_id": "GHSA-cg8m-r9f2-5wm2",
+      "introduces_vulnerable_logic": true,
+      "is_prior_hardening_or_refactor": false,
+      "pair_id": "OSS6-PAIR-05",
+      "published_date": "2026-10-22",
+      "repo": "psf/black",
+      "szz_strict_v6_verified": true,
+      "vuln_intro": {
+        "commit_kind": "feat_or_other",
+        "committed_at": "2026-09-22T14:12:13Z",
+        "date": "2026-09-22",
+        "diff_size_band": "small",
+        "headline": "Support version specifiers in `tool.black.required-version` for GitHub Action (fixes #4406) (#5399)",
+        "py_churn": 13,
+        "py_files": [
+          "action/main.py"
+        ],
+        "sha": "b5b1eb6f60ce9febc473c6cb49f935954d108678"
+      }
+    },
+    {
+      "audit_rationale": "Parent verifier.py lacked bundle.log_entry.integrated_time; commit 918f867b24 introduces unverified timestamp path.",
+      "benign": {
+        "commit_kind": "feat_or_other",
+        "committed_at": "2024-11-06T18:09:48Z",
+        "compare_status_vs_vuln": "behind",
+        "date": "2024-11-06",
+        "days_before_vuln": 9,
+        "diff_size_band": "medium",
+        "headline": "Add models for TimestampVerificationData (#1186)",
+        "py_churn": 72,
+        "py_files": [
+          "sigstore/models.py"
+        ],
+        "sha": "0a069f78d689b1682dd6fc55deee31e5ed13ccdf"
+      },
+      "blamed_file": "sigstore/verify/verifier.py",
+      "cve_id": "CVE-2024-55655",
+      "fix_hunk_deletions_in_blamed_range": 1,
+      "fix_sha": "300b502ae99ebfaace124f1f4e422a6a669369cf",
+      "ghsa_id": "GHSA-hhfg-fwrw-87w7",
+      "introduces_vulnerable_logic": true,
+      "is_prior_hardening_or_refactor": false,
+      "pair_id": "OSS6-PAIR-06",
+      "published_date": "2024-12-11",
+      "repo": "sigstore/sigstore-python",
+      "szz_strict_v6_verified": true,
+      "vuln_intro": {
+        "commit_kind": "feat_or_other",
+        "committed_at": "2024-11-15T15:43:30Z",
+        "date": "2024-11-15",
+        "diff_size_band": "medium",
+        "headline": "Timestamp Authority Verification (#1206)",
+        "py_churn": 238,
+        "py_files": [
+          "sigstore/_internal/timestamp.py",
+          "sigstore/models.py",
+          "sigstore/verify/verifier.py"
+        ],
+        "sha": "918f867b243afc7ea9585c2df76b20c6248c5dc1"
+      }
+    },
+    {
+      "audit_rationale": "Parent serializers.py had plain authenticate(); commit 8f65bfff16 introduces User.objects.filter(**params).first() bypass.",
+      "benign": {
+        "commit_kind": "fix_commit",
+        "committed_at": "2019-07-25T12:19:03Z",
+        "compare_status_vs_vuln": "behind",
+        "date": "2019-07-25",
+        "days_before_vuln": 30,
+        "diff_size_band": "small",
+        "headline": "Fix registration bug; fixes #413",
+        "py_churn": 10,
+        "py_files": [
+          "djoser/__init__.py",
+          "djoser/serializers.py",
+          "docs/source/conf.py",
+          "setup.py"
+        ],
+        "sha": "856a5930b259db03182e4fa374dfba268bb82c97"
+      },
+      "blamed_file": "djoser/serializers.py",
+      "cve_id": "CVE-2024-21543",
+      "fix_hunk_deletions_in_blamed_range": 7,
+      "fix_sha": "d33c3993c0c735f23cbedc60fa59fce69354f19d",
+      "ghsa_id": "GHSA-v49p-m6gh-747c",
+      "introduces_vulnerable_logic": true,
+      "is_prior_hardening_or_refactor": false,
+      "pair_id": "OSS6-PAIR-07",
+      "published_date": "2024-12-13",
+      "repo": "sunscrapers/djoser",
+      "szz_strict_v6_verified": true,
+      "vuln_intro": {
+        "commit_kind": "fix_commit",
+        "committed_at": "2019-08-24T15:49:04Z",
+        "date": "2019-08-24",
+        "diff_size_band": "small",
+        "headline": "Fix login validation",
+        "py_churn": 21,
+        "py_files": [
+          "djoser/__init__.py",
+          "djoser/serializers.py",
+          "setup.py"
+        ],
+        "sha": "8f65bfff16577c7fb0f52bbabf5fb69f6809ba62"
+      }
+    },
+    {
+      "audit_rationale": "Parent httpexceptions.py lacked no_quote; commit 9b1d92271d introduces unquoted HTML-comment XSS.",
+      "benign": {
+        "commit_kind": "feat_or_other",
+        "committed_at": "2006-01-21T00:56:37Z",
+        "compare_status_vs_vuln": "behind",
+        "date": "2006-01-21",
+        "days_before_vuln": 1,
+        "diff_size_band": "small",
+        "headline": "Remove Python 2.4ism of a key argument to .sort()",
+        "py_churn": 4,
+        "py_files": [
+          "paste/urlmap.py"
+        ],
+        "sha": "9874f10b7686580cb21f73501b216560b587afe0"
+      },
+      "blamed_file": "paste/httpexceptions.py",
+      "cve_id": "CVE-2010-2477",
+      "fix_hunk_deletions_in_blamed_range": 2,
+      "fix_sha": "4910493c62f369a3222357af09450930e4c93f5e",
+      "ghsa_id": "GHSA-7gfc-2v6g-6w9f",
+      "introduces_vulnerable_logic": true,
+      "is_prior_hardening_or_refactor": false,
+      "pair_id": "OSS6-PAIR-08",
+      "published_date": "2022-05-17",
+      "repo": "cdent/paste",
+      "szz_strict_v6_verified": true,
+      "vuln_intro": {
+        "commit_kind": "feat_or_other",
+        "committed_at": "2006-01-22T08:19:58Z",
+        "date": "2006-01-22",
+        "diff_size_band": "small",
+        "headline": "Don't html-quote HTML comments",
+        "py_churn": 12,
+        "py_files": [
+          "paste/httpexceptions.py"
+        ],
+        "sha": "9b1d92271d6bd87a2025bc20a9b0535b6a285206"
+      }
+    },
+    {
+      "audit_rationale": "Parent olm_machine.py lacked _handle_forwarded_room_key_event; commit 8f72b9e116 introduces unchecked key-forward handler.",
+      "benign": {
+        "commit_kind": "feat_or_other",
+        "committed_at": "2019-02-22T14:53:44Z",
+        "compare_status_vs_vuln": "behind",
+        "date": "2019-02-22",
+        "days_before_vuln": 10,
+        "diff_size_band": "medium",
+        "headline": "user name disambiguation implemented for room names",
+        "py_churn": 79,
+        "py_files": [
+          "nio/rooms.py"
+        ],
+        "sha": "dfb0c42a70696aec407a0f26f953ec863c477fea"
+      },
+      "blamed_file": "nio/crypto/olm_machine.py",
+      "cve_id": "CVE-2022-39254",
+      "fix_hunk_deletions_in_blamed_range": 6,
+      "fix_sha": "b1cbf234a831daa160673defd596e6450e9c29f0",
+      "ghsa_id": "GHSA-w4pr-4vjg-hffh",
+      "introduces_vulnerable_logic": true,
+      "is_prior_hardening_or_refactor": false,
+      "pair_id": "OSS6-PAIR-09",
+      "published_date": "2022-09-30",
+      "repo": "poljar/matrix-nio",
+      "szz_strict_v6_verified": true,
+      "vuln_intro": {
+        "commit_kind": "feat_or_other",
+        "committed_at": "2019-03-04T20:22:27Z",
+        "date": "2019-03-04",
+        "diff_size_band": "medium",
+        "headline": "crypto: Handle forwarded room key events.",
+        "py_churn": 178,
+        "py_files": [
+          "nio/crypto/olm_machine.py",
+          "nio/events.py",
+          "nio/schemas.py"
+        ],
+        "sha": "8f72b9e116a84520eb8b4a2f74a77e339d18ccfc"
+      }
+    },
+    {
+      "audit_rationale": "Parent models.py lacked token field; commit ae8d303d6c introduces plaintext token = models.TextField.",
+      "benign": {
+        "commit_kind": "feat_or_other",
+        "committed_at": "2020-05-27T19:43:46Z",
+        "compare_status_vs_vuln": "behind",
+        "date": "2020-05-27",
+        "days_before_vuln": 35,
+        "diff_size_band": "medium",
+        "headline": "Introduce release script",
+        "py_churn": 140,
+        "py_files": [
+          ".travis/release.py"
+        ],
+        "sha": "79b2e02e434d9ebbd77fe309b7b7f8acc6a0e691"
+      },
+      "blamed_file": "pulp_ansible/app/models.py",
+      "cve_id": "CVE-2022-3644",
+      "fix_hunk_deletions_in_blamed_range": 1,
+      "fix_sha": "d13c427b09482a7f598d8ee597d17a8a34888665",
+      "ghsa_id": "GHSA-qv37-mfjf-42h8",
+      "introduces_vulnerable_logic": true,
+      "is_prior_hardening_or_refactor": false,
+      "pair_id": "OSS6-PAIR-10",
+      "published_date": "2022-10-25",
+      "repo": "pulp/pulp_ansible",
+      "szz_strict_v6_verified": true,
+      "vuln_intro": {
+        "commit_kind": "feat_or_other",
+        "committed_at": "2020-07-01T20:53:58Z",
+        "date": "2020-07-01",
+        "diff_size_band": "medium",
+        "headline": "Enable token auth sync",
+        "py_churn": 193,
+        "py_files": [
+          "pulp_ansible/app/downloaders.py",
+          "pulp_ansible/app/migrations/0019_collection_token.py",
+          "pulp_ansible/app/models.py",
+          "pulp_ansible/app/serializers.py"
+        ],
+        "sha": "ae8d303d6cb8c9ed9753e0363680dfe0334aeef8"
+      }
+    },
+    {
+      "audit_rationale": "Parent pascal_style_byte_stream.py lacked raise EOFError(read_bytes); commit d22b84f175 introduces raw key leak.",
+      "benign": {
+        "commit_kind": "feat_or_other",
+        "committed_at": "2022-01-03T05:00:35Z",
+        "compare_status_vs_vuln": "behind",
+        "date": "2022-01-03",
+        "days_before_vuln": 13,
+        "diff_size_band": "medium",
+        "headline": "Change readonly_static_property to take static method; add type hints",
+        "py_churn": 72,
+        "py_files": [
+          "openssh_key/cipher.py",
+          "openssh_key/kdf.py",
+          "openssh_key/key.py",
+          "openssh_key/key_params/common.py",
+          "openssh_key/key_params/dss.py",
+          "openssh_key/key_params/ecdsa.py",
+          "openssh_key/key_params/ed25519.py",
+          "openssh_key/key_params/rsa.py",
+          "openssh_key/pascal_style_byte_stream.py",
+          "openssh_key/private_key_list.py",
+          "openssh_key/utils.py"
+        ],
+        "sha": "e561c7f9b03416f410671a311d240132ded0e578"
+      },
+      "blamed_file": "openssh_key/pascal_style_byte_stream.py",
+      "cve_id": "CVE-2022-31124",
+      "fix_hunk_deletions_in_blamed_range": 1,
+      "fix_sha": "26e0a471e9fdb23e635bc3014cf4cbd2323a08d3",
+      "ghsa_id": "GHSA-hm37-9xh2-q499",
+      "introduces_vulnerable_logic": true,
+      "is_prior_hardening_or_refactor": false,
+      "pair_id": "OSS6-PAIR-11",
+      "published_date": "2022-07-06",
+      "repo": "scottcwang/openssh_key_parser",
+      "szz_strict_v6_verified": true,
+      "vuln_intro": {
+        "commit_kind": "feat_or_other",
+        "committed_at": "2022-01-16T22:58:22Z",
+        "date": "2022-01-16",
+        "diff_size_band": "medium",
+        "headline": "Add repeated read and write to PascalStyleByteStream",
+        "py_churn": 65,
+        "py_files": [
+          "openssh_key/pascal_style_byte_stream.py"
+        ],
+        "sha": "d22b84f1759ea48650723ff83f9355ca26222a15"
+      }
+    },
+    {
+      "audit_rationale": "Parent lacked mangadex_downloader/cli/validator.py; commit 2371e55525 creates +208/-0 module.",
+      "benign": {
+        "commit_kind": "feat_or_other",
+        "committed_at": "2022-04-26T10:20:59Z",
+        "compare_status_vs_vuln": "behind",
+        "date": "2022-04-26",
+        "days_before_vuln": 19,
+        "diff_size_band": "large",
+        "headline": "[range.py] save count = 1",
+        "py_churn": 313,
+        "py_files": [
+          "mangadex_downloader/range.py"
+        ],
+        "sha": "53ef7064b8245648d913cdfa6bc73ae11bf8dac1"
+      },
+      "blamed_file": "mangadex_downloader/cli/validator.py",
+      "cve_id": "CVE-2022-36082",
+      "fix_hunk_deletions_in_blamed_range": 7,
+      "fix_sha": "439cc2825198ebc12b3310c95c39a8c7710c9b42",
+      "ghsa_id": "GHSA-r9x7-2xmr-v8fw",
+      "introduces_vulnerable_logic": true,
+      "is_prior_hardening_or_refactor": false,
+      "pair_id": "OSS6-PAIR-12",
+      "published_date": "2022-09-16",
+      "repo": "mansuf/mangadex-downloader",
+      "szz_strict_v6_verified": true,
+      "vuln_intro": {
+        "commit_kind": "feat_or_other",
+        "committed_at": "2022-05-15T13:03:49Z",
+        "date": "2022-05-15",
+        "diff_size_band": "large",
+        "headline": "implement \"download from user library\" feature to cli",
+        "py_churn": 436,
+        "py_files": [
+          "mangadex_downloader/cli/__init__.py",
+          "mangadex_downloader/cli/args_parser.py",
+          "mangadex_downloader/cli/validator.py",
+          "mangadex_downloader/iterator.py",
+          "mangadex_downloader/manga.py",
+          "mangadex_downloader/network.py"
+        ],
+        "sha": "2371e55525c9c2a1f40e42c4772e2f5c97f28f75"
+      }
+    },
+    {
+      "audit_rationale": "Parent lacked sydent/util/emailutils.py; commit 9d300cc28a creates +60/-0 module.",
+      "benign": {
+        "commit_kind": "feat_or_other",
+        "committed_at": "2015-10-26T14:50:57Z",
+        "compare_status_vs_vuln": "behind",
+        "date": "2015-10-26",
+        "days_before_vuln": 50,
+        "diff_size_band": "medium",
+        "headline": "Notify homeserver of 3pid binding",
+        "py_churn": 124,
+        "py_files": [
+          "sydent/threepid/bind.py"
+        ],
+        "sha": "ad85a1983f3c87eb222fb855bcec74573d2aae84"
+      },
+      "blamed_file": "sydent/util/emailutils.py",
+      "cve_id": "CVE-2019-11340",
+      "fix_hunk_deletions_in_blamed_range": 4,
+      "fix_sha": "4e1cfff53429c49c87d5c457a18ed435520044fc",
+      "ghsa_id": "GHSA-q9h8-gpw5-c95c",
+      "introduces_vulnerable_logic": true,
+      "is_prior_hardening_or_refactor": false,
+      "pair_id": "OSS6-PAIR-13",
+      "published_date": "2022-05-24",
+      "repo": "matrix-org/sydent",
+      "szz_strict_v6_verified": true,
+      "vuln_intro": {
+        "commit_kind": "feat_or_other",
+        "committed_at": "2015-12-15T19:57:07Z",
+        "date": "2015-12-15",
+        "diff_size_band": "medium",
+        "headline": "Send email to invited users",
+        "py_churn": 116,
+        "py_files": [
+          "sydent/http/servlets/store_invite_servlet.py",
+          "sydent/util/emailutils.py",
+          "sydent/validators/emailvalidator.py"
+        ],
+        "sha": "9d300cc28a0eefd4488284d6af85e2c0a260e2bd"
+      }
+    },
+    {
+      "audit_rationale": "Parent lacked src/octoprint/server/api/languages.py; commit 52dd2ad7ac creates +147/-0 module.",
+      "benign": {
+        "commit_kind": "feat_or_other",
+        "committed_at": "2015-05-28T15:06:24Z",
+        "compare_status_vs_vuln": "behind",
+        "date": "2015-05-28",
+        "days_before_vuln": 5,
+        "diff_size_band": "medium",
+        "headline": "New hooks for command processing in comm layer",
+        "py_churn": 228,
+        "py_files": [
+          "src/octoprint/plugin/__init__.py",
+          "src/octoprint/util/comm.py"
+        ],
+        "sha": "61af59cca101a48451091df45eec60820fdf331e"
+      },
+      "blamed_file": "src/octoprint/server/api/languages.py",
+      "cve_id": "CVE-2022-3607",
+      "fix_hunk_deletions_in_blamed_range": 4,
+      "fix_sha": "3cca3a43f3d085e9bbe5a5840c8255bb1b5d052e",
+      "ghsa_id": "GHSA-rj5f-vm79-5j84",
+      "introduces_vulnerable_logic": true,
+      "is_prior_hardening_or_refactor": false,
+      "pair_id": "OSS6-PAIR-14",
+      "published_date": "2022-10-19",
+      "repo": "octoprint/octoprint",
+      "szz_strict_v6_verified": true,
+      "vuln_intro": {
+        "commit_kind": "feat_or_other",
+        "committed_at": "2015-06-02T11:39:10Z",
+        "date": "2015-06-02",
+        "diff_size_band": "medium",
+        "headline": "Management dialog for language packs",
+        "py_churn": 151,
+        "py_files": [
+          "src/octoprint/server/__init__.py",
+          "src/octoprint/server/api/__init__.py",
+          "src/octoprint/server/api/languages.py"
+        ],
+        "sha": "52dd2ad7acf0d6a9d82b22e2f3552b0e12405caa"
+      }
+    },
+    {
+      "audit_rationale": "Parent lacked browser/column.py; commit 78774bf860 creates +113/-0 module.",
+      "benign": {
+        "commit_kind": "feat_or_other",
+        "committed_at": "2013-07-01T08:41:49Z",
+        "compare_status_vs_vuln": "behind",
+        "date": "2013-07-01",
+        "days_before_vuln": 1,
+        "diff_size_band": "medium",
+        "headline": "Integrated documentviewer",
+        "py_churn": 91,
+        "py_files": [
+          "setup.py",
+          "src/collective/dms/basecontent/browser/listing.py",
+          "src/collective/dms/basecontent/browser/table.py",
+          "src/collective/dms/basecontent/browser/viewlets.py",
+          "src/collective/dms/basecontent/browser/views.py"
+        ],
+        "sha": "4839fa2a54e44751f1504e2ab75e2cd2e52b223c"
+      },
+      "blamed_file": "src/collective/dms/basecontent/browser/column.py",
+      "cve_id": "CVE-2022-4495",
+      "fix_hunk_deletions_in_blamed_range": 8,
+      "fix_sha": "6c4d616fcc771822a14ebae5e23f3f6d96d134bd",
+      "ghsa_id": "GHSA-r48c-4vfj-h426",
+      "introduces_vulnerable_logic": true,
+      "is_prior_hardening_or_refactor": false,
+      "pair_id": "OSS6-PAIR-15",
+      "published_date": "2022-12-14",
+      "repo": "collective/collective.dms.basecontent",
+      "szz_strict_v6_verified": true,
+      "vuln_intro": {
+        "commit_kind": "feat_or_other",
+        "committed_at": "2013-07-02T12:49:30Z",
+        "date": "2013-07-02",
+        "diff_size_band": "medium",
+        "headline": "added Delete column",
+        "py_churn": 220,
+        "py_files": [
+          "src/collective/dms/basecontent/browser/column.py",
+          "src/collective/dms/basecontent/browser/listing.py",
+          "src/collective/dms/basecontent/browser/table.py"
+        ],
+        "sha": "78774bf86007dbde7ae10e8a2f4ffd4a9727106b"
+      }
+    },
+    {
+      "audit_rationale": "Parent notification.py lacked access_token_added subscription; commit 9cd803fcdd introduces the notification hook.",
+      "benign": {
+        "commit_kind": "feat_or_other",
+        "committed_at": "2022-09-08T14:30:00Z",
+        "compare_status_vs_vuln": "behind",
+        "date": "2022-09-08",
+        "days_before_vuln": 6,
+        "diff_size_band": "medium",
+        "headline": "Support Reverse proxy with older CherryPy",
+        "py_churn": 117,
+        "py_files": [
+          "rdiffweb/rdw_app.py",
+          "rdiffweb/tools/proxy.py"
+        ],
+        "sha": "d4dcb80915c2a78eba43890a55d27b7efaa54519"
+      },
+      "blamed_file": "rdiffweb/core/notification.py",
+      "cve_id": "CVE-2022-4721",
+      "fix_hunk_deletions_in_blamed_range": 1,
+      "fix_sha": "6afaae56a29536f0118b3380d296c416aa6d078d",
+      "ghsa_id": "GHSA-83pm-7v48-5jp4",
+      "introduces_vulnerable_logic": true,
+      "is_prior_hardening_or_refactor": false,
+      "pair_id": "OSS6-PAIR-16",
+      "published_date": "2022-12-27",
+      "repo": "ikus060/rdiffweb",
+      "szz_strict_v6_verified": true,
+      "vuln_intro": {
+        "commit_kind": "feat_or_other",
+        "committed_at": "2022-09-14T22:41:15Z",
+        "date": "2022-09-14",
+        "diff_size_band": "medium",
+        "headline": "Implement Access Token Authentication for /api",
+        "py_churn": 243,
+        "py_files": [
+          "rdiffweb/controller/api.py",
+          "rdiffweb/controller/page_pref_tokens.py",
+          "rdiffweb/controller/page_prefs.py",
+          "rdiffweb/core/model/__init__.py",
+          "rdiffweb/core/model/_sshkey.py",
+          "rdiffweb/core/model/_token.py",
+          "rdiffweb/core/model/_user.py",
+          "rdiffweb/core/notification.py"
+        ],
+        "sha": "9cd803fcdd2430cc137269aa69ca70df00ab414d"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "ghsa_id": "GHSA-92qf-8gh3-gwcm",
+      "reason": "excluded_by_szz_strict_v6_audit_or_reserve",
+      "repo": "apache/superset",
+      "vuln_intro_headline": "fix: adds the ability to disallow SQL functions per engine (#28639)",
+      "vuln_intro_sha": "5dfbab5424"
+    },
+    {
+      "ghsa_id": "GHSA-w7qv-268h-9h3f",
+      "reason": "excluded_by_szz_strict_v6_audit_or_reserve",
+      "repo": "armurox/loggingredactor",
+      "vuln_intro_headline": "Update README and patterns key",
+      "vuln_intro_sha": "7c691fb5c8"
+    },
+    {
+      "ghsa_id": "GHSA-9pg5-8c7x-5hfx",
+      "reason": "excluded_by_szz_strict_v6_audit_or_reserve",
+      "repo": "authlib/joserfc",
+      "vuln_intro_headline": "fix(jws): validating content size to avoid DoS",
+      "vuln_intro_sha": "05ccff5d3c"
+    },
+    {
+      "ghsa_id": "GHSA-h359-45mw-f872",
+      "reason": "excluded_by_szz_strict_v6_audit_or_reserve",
+      "repo": "blacklanternsecurity/bbot",
+      "vuln_intro_headline": "added author & date for modules",
+      "vuln_intro_sha": "0400304375"
+    },
+    {
+      "ghsa_id": "GHSA-6499-jgj4-2wpf",
+      "reason": "excluded_by_szz_strict_v6_audit_or_reserve",
+      "repo": "ckan/ckan",
+      "vuln_intro_headline": "Refactor method check to conform to type checking",
+      "vuln_intro_sha": "6402d413ee"
+    },
+    {
+      "ghsa_id": "GHSA-qr6x-7v33-6qmg",
+      "reason": "excluded_by_szz_strict_v6_audit_or_reserve",
+      "repo": "danielgatis/rembg",
+      "vuln_intro_headline": "fix sam session (#531)",
+      "vuln_intro_sha": "47701001ab"
+    },
+    {
+      "ghsa_id": "GHSA-v94f-35v7-v735",
+      "reason": "excluded_by_szz_strict_v6_audit_or_reserve",
+      "repo": "docutils/docutils",
+      "vuln_intro_headline": "Continue/fix \"html\" writer revision.",
+      "vuln_intro_sha": "aa2b0544ec"
+    },
+    {
+      "ghsa_id": "GHSA-f5rx-pv38-28f9",
+      "reason": "excluded_by_szz_strict_v6_audit_or_reserve",
+      "repo": "facelessuser/bracex",
+      "vuln_intro_headline": "Simplify typing and show typing error codes in CI",
+      "vuln_intro_sha": "3a3bbce6b0"
+    },
+    {
+      "ghsa_id": "GHSA-53pm-wgxf-c6qf",
+      "reason": "excluded_by_szz_strict_v6_audit_or_reserve",
+      "repo": "facelessuser/wcmatch",
+      "vuln_intro_headline": "Drop use of percent string format (#167)",
+      "vuln_intro_sha": "eb93513635"
+    },
+    {
+      "ghsa_id": "GHSA-r4hm-p9f9-fj9v",
+      "reason": "excluded_by_szz_strict_v6_audit_or_reserve",
+      "repo": "GeoNode/geonode",
+      "vuln_intro_headline": "[Fixes #13800] Refact metadata i18n mechanism",
+      "vuln_intro_sha": "afca096849"
+    },
+    {
+      "ghsa_id": "GHSA-m4g8-47f9-h588",
+      "reason": "excluded_by_szz_strict_v6_audit_or_reserve",
+      "repo": "GOVCERT-LU/eml_parser",
+      "vuln_intro_headline": "split into smaller files for specific functionality",
+      "vuln_intro_sha": "2796ad2b74"
+    },
+    {
+      "ghsa_id": "GHSA-3hch-x692-6qj3",
+      "reason": "excluded_by_szz_strict_v6_audit_or_reserve",
+      "repo": "gpustack/gpustack",
+      "vuln_intro_headline": "fix(gpuinstances): derive USER k8s namespace from user-<id>",
+      "vuln_intro_sha": "0759180ebb"
+    },
+    {
+      "ghsa_id": "GHSA-wf6j-7hvr-gr93",
+      "reason": "excluded_by_szz_strict_v6_audit_or_reserve",
+      "repo": "hydra-ecosystem/hydra",
+      "vuln_intro_headline": "Merge commit from fork",
+      "vuln_intro_sha": "0dd1808458"
+    },
+    {
+      "ghsa_id": "GHSA-p9g8-wvh4-2jmx",
+      "reason": "excluded_by_szz_strict_v6_audit_or_reserve",
+      "repo": "jahlives/openssl_encrypt",
+      "vuln_intro_headline": "refactor: redirect print() to stderr in remaining modules",
+      "vuln_intro_sha": "0f52adac88"
+    },
+    {
+      "ghsa_id": "GHSA-hq4h-w933-jm6c",
+      "reason": "excluded_by_szz_strict_v6_audit_or_reserve",
+      "repo": "khoj-ai/khoj",
+      "vuln_intro_headline": "Move subscription API to separate, independent router",
+      "vuln_intro_sha": "3bb10128ef"
+    },
+    {
+      "ghsa_id": "GHSA-gcwf-c25f-p9rv",
+      "reason": "excluded_by_szz_strict_v6_audit_or_reserve",
+      "repo": "kiwitcms/Kiwi",
+      "vuln_intro_headline": "Redirect to / if URL doesn't start with /",
+      "vuln_intro_sha": "93fe8bb94d"
+    },
+    {
+      "ghsa_id": "GHSA-59g5-xgcq-4qw3",
+      "reason": "excluded_by_szz_strict_v6_audit_or_reserve",
+      "repo": "Kludex/python-multipart",
+      "vuln_intro_headline": "Version 0.0.18 (#191)",
+      "vuln_intro_sha": "5b1aed83ad"
+    },
+    {
+      "ghsa_id": "GHSA-gjcc-jvgw-wvwj",
+      "reason": "excluded_by_szz_strict_v6_audit_or_reserve",
+      "repo": "litestar-org/litestar",
+      "vuln_intro_headline": "Infra: apply sourcery (#1892)",
+      "vuln_intro_sha": "e5f2b6446a"
+    },
+    {
+      "ghsa_id": "GHSA-w5f2-9q9c-ff4h",
+      "reason": "excluded_by_szz_strict_v6_audit_or_reserve",
+      "repo": "LMCache/LMCache",
+      "vuln_intro_headline": "refactor(platform): auto-discover DeviceIPCWrapper subclasses under platform/<device>/ (#3829)",
+      "vuln_intro_sha": "3e1bc0211f"
+    },
+    {
+      "ghsa_id": "GHSA-5jc6-h9w7-jm3p",
+      "reason": "excluded_by_szz_strict_v6_audit_or_reserve",
+      "repo": "MobSF/Mobile-Security-Framework-MobSF",
+      "vuln_intro_headline": "[4.2.8] Multiple APK Analysis improvements, general Code QA & bug fixes (#2470)",
+      "vuln_intro_sha": "5ce7e237af"
+    },
+    {
+      "ghsa_id": "GHSA-mf5v-w3w3-f6cg",
+      "reason": "excluded_by_szz_strict_v6_audit_or_reserve",
+      "repo": "open-telemetry/opentelemetry-python",
+      "vuln_intro_headline": "Implement MetricReader default aggregation controls (#2638)",
+      "vuln_intro_sha": "a4b4c458e6"
+    },
+    {
+      "ghsa_id": "GHSA-vmv4-587g-282m",
+      "reason": "excluded_by_szz_strict_v6_audit_or_reserve",
+      "repo": "open-webui/open-webui",
+      "vuln_intro_headline": "refac",
+      "vuln_intro_sha": "91853205e8"
+    },
+    {
+      "ghsa_id": "GHSA-2ppf-2m6f-6v6f",
+      "reason": "excluded_by_szz_strict_v6_audit_or_reserve",
+      "repo": "openstack/python-openstackclient",
+      "vuln_intro_headline": "Fix copypaste errors in access rule command",
+      "vuln_intro_sha": "99b0b07392"
+    },
+    {
+      "ghsa_id": "GHSA-fv38-chg5-6pg2",
+      "reason": "excluded_by_szz_strict_v6_audit_or_reserve",
+      "repo": "pdm-project/pdm",
+      "vuln_intro_headline": "Refactor configuration system",
+      "vuln_intro_sha": "e9d2ad2864"
+    },
+    {
+      "ghsa_id": "GHSA-qc22-rmgc-vg94",
+      "reason": "excluded_by_szz_strict_v6_audit_or_reserve",
+      "repo": "Project-MONAI/MONAILabel",
+      "vuln_intro_headline": "fix dicom seg conversion + save original label (#307)",
+      "vuln_intro_sha": "5520bda8ee"
+    },
+    {
+      "ghsa_id": "GHSA-wqw6-wpr3-45rh",
+      "reason": "excluded_by_szz_strict_v6_audit_or_reserve",
+      "repo": "py-pdf/fpdf2",
+      "vuln_intro_headline": "Fix transform application on user space gradients (#1787)",
+      "vuln_intro_sha": "b3f1b19fd5"
+    },
+    {
+      "ghsa_id": "GHSA-2qm8-x737-gmw5",
+      "reason": "excluded_by_szz_strict_v6_audit_or_reserve",
+      "repo": "pyasn1/pyasn1",
+      "vuln_intro_headline": "Refactored ASN.1 codecs (#83)",
+      "vuln_intro_sha": "368d2efaf4"
+    },
+    {
+      "ghsa_id": "GHSA-22qq-2fwx-7p67",
+      "reason": "excluded_by_szz_strict_v6_audit_or_reserve",
+      "repo": "pylint-dev/pylint",
+      "vuln_intro_headline": "Move caching to pylint.lint from pylint.config and deprecate (#6468)",
+      "vuln_intro_sha": "58c4f370c7"
+    },
+    {
+      "ghsa_id": "GHSA-vvf4-9x63-8xvv",
+      "reason": "excluded_by_szz_strict_v6_audit_or_reserve",
+      "repo": "rthalley/dnspython",
+      "vuln_intro_headline": "lint",
+      "vuln_intro_sha": "224dd11577"
+    },
+    {
+      "ghsa_id": "GHSA-82ww-mx23-fmq6",
+      "reason": "excluded_by_szz_strict_v6_audit_or_reserve",
+      "repo": "Someniak/holocron",
+      "vuln_intro_headline": "refactor: Extract git operations into private helper functions `_ensure_local_mirror` and `_push_to_destination` within `sync_one_repo`.",
+      "vuln_intro_sha": "aa0ea5ce04"
+    },
+    {
+      "ghsa_id": "GHSA-94v4-2fvf-ff8p",
+      "reason": "excluded_by_szz_strict_v6_audit_or_reserve",
+      "repo": "StevenLooman/async_upnp_client",
+      "vuln_intro_headline": "Add localhost hostname to invalid locations (#283)",
+      "vuln_intro_sha": "7f0348bfa1"
+    },
+    {
+      "ghsa_id": "GHSA-24cc-9352-h2pg",
+      "reason": "excluded_by_szz_strict_v6_audit_or_reserve",
+      "repo": "tinytag/tinytag",
+      "vuln_intro_headline": "Reduce number of read calls on file handles",
+      "vuln_intro_sha": "7da270c2f7"
+    },
+    {
+      "ghsa_id": "GHSA-5cjw-f85j-cv6r",
+      "reason": "excluded_by_szz_strict_v6_audit_or_reserve",
+      "repo": "tornadoweb/tornado",
+      "vuln_intro_headline": "web: Don't let RedirectHandler substitutions change the scheme or netloc",
+      "vuln_intro_sha": "cc75ab0eb3"
+    },
+    {
+      "ghsa_id": "GHSA-vpp8-g58w-m8mp",
+      "reason": "excluded_by_szz_strict_v6_audit_or_reserve",
+      "repo": "twisted/twisted",
+      "vuln_intro_headline": "Buffer outbound control frames and timeout invalid clients.",
+      "vuln_intro_sha": "1595d9adc2"
+    },
+    {
+      "ghsa_id": "GHSA-p57h-3cmc-xpjq",
+      "reason": "excluded_by_szz_strict_v6_audit_or_reserve",
+      "repo": "zhmcclient/python-zhmcclient",
+      "vuln_intro_headline": "Cleaned up logging",
+      "vuln_intro_sha": "4dd628c8fd"
+    },
+    {
+      "ghsa_id": "GHSA-8rq8-f485-7v8x",
+      "reason": "excluded_by_szz_strict_v6_audit_or_reserve",
+      "repo": "abersheeran/rpc.py",
+      "vuln_intro_headline": "closed #1",
+      "vuln_intro_sha": "65e01c2edb"
+    },
+    {
+      "ghsa_id": "GHSA-6h2x-4gjf-jc5w",
+      "reason": "excluded_by_szz_strict_v6_audit_or_reserve",
+      "repo": "awslabs/autogluon",
+      "vuln_intro_headline": "[HPO] Optional ray lightning and backup implementation (#1828)",
+      "vuln_intro_sha": "d571bd2c72"
+    },
+    {
+      "ghsa_id": "GHSA-xhp9-4947-rq78",
+      "reason": "excluded_by_szz_strict_v6_audit_or_reserve",
+      "repo": "bottlepy/bottle",
+      "vuln_intro_headline": "Release of 0.12.19",
+      "vuln_intro_sha": "1522198183"
+    },
+    {
+      "ghsa_id": "GHSA-43fp-rhv2-5gv8",
+      "reason": "excluded_by_szz_strict_v6_audit_or_reserve",
+      "repo": "certifi/python-certifi",
+      "vuln_intro_headline": "2022.09.24",
+      "vuln_intro_sha": "b81bdb269f"
+    },
+    {
+      "ghsa_id": "GHSA-x2pc-fqrw-hc7f",
+      "reason": "excluded_by_szz_strict_v6_audit_or_reserve",
+      "repo": "cmusatyalab/opendiamond",
+      "vuln_intro_headline": "let mysql_store serve images via HTTP. ready to run bandwidth experiments.",
+      "vuln_intro_sha": "a54fcaa128"
+    },
+    {
+      "ghsa_id": "GHSA-h3qr-fjhm-jphw",
+      "reason": "excluded_by_szz_strict_v6_audit_or_reserve",
+      "repo": "codecov/codecov-python",
+      "vuln_intro_headline": "use first directory only",
+      "vuln_intro_sha": "21c7eec03f"
+    },
+    {
+      "ghsa_id": "GHSA-q886-75m2-vff8",
+      "reason": "excluded_by_szz_strict_v6_audit_or_reserve",
+      "repo": "Cog-Creators/Red-DiscordBot",
+      "vuln_intro_headline": "[Mod] Make tempbans permanent when using `[p]hackban` (#4025)",
+      "vuln_intro_sha": "49b19450fd"
+    },
+    {
+      "ghsa_id": "GHSA-4r9h-x77w-mffv",
+      "reason": "excluded_by_szz_strict_v6_audit_or_reserve",
+      "repo": "collective/collective.task",
+      "vuln_intro_headline": "Fix ASCII errors on table",
+      "vuln_intro_sha": "80d466910d"
+    },
+    {
+      "ghsa_id": "GHSA-6mmf-v5q7-vw2w",
+      "reason": "excluded_by_szz_strict_v6_audit_or_reserve",
+      "repo": "CroatiaControlLtd/asterix",
+      "vuln_intro_headline": "2.8.1 (python_v0.7.1)",
+      "vuln_intro_sha": "a47f4ae3e1"
+    },
+    {
+      "ghsa_id": "GHSA-78m5-jpmf-ch7v",
+      "reason": "excluded_by_szz_strict_v6_audit_or_reserve",
+      "repo": "DataDog/guarddog",
+      "vuln_intro_headline": "requirements scanning and one repo scanning done",
+      "vuln_intro_sha": "b198bdef92"
+    },
+    {
+      "ghsa_id": "GHSA-mfpj-3qhm-976m",
+      "reason": "excluded_by_szz_strict_v6_audit_or_reserve",
+      "repo": "FreeOpcUa/opcua-asyncio",
+      "vuln_intro_headline": "Support server-size secure connections",
+      "vuln_intro_sha": "8c5104c85b"
+    },
+    {
+      "ghsa_id": "GHSA-5w5c-3g26-8mmc",
+      "reason": "excluded_by_szz_strict_v6_audit_or_reserve",
+      "repo": "furlongm/openvpn-monitor",
+      "vuln_intro_headline": "make versioning clearer",
+      "vuln_intro_sha": "e71e412a01"
+    },
+    {
+      "ghsa_id": "GHSA-q5h6-49gg-2wfg",
+      "reason": "excluded_by_szz_strict_v6_audit_or_reserve",
+      "repo": "GramAddict/bot",
+      "vuln_intro_headline": "unlink from unneeded classes + kill atx agent (#178)",
+      "vuln_intro_sha": "76ab72a2b2"
+    },
+    {
+      "ghsa_id": "GHSA-3c5x-4hvx-qrrr",
+      "reason": "excluded_by_szz_strict_v6_audit_or_reserve",
+      "repo": "graphite-project/graphite-web",
+      "vuln_intro_headline": "Sanitize error output for prevent XSS security issues (#2782)",
+      "vuln_intro_sha": "9c626006ee"
+    },
+    {
+      "ghsa_id": "GHSA-6hrg-qmvc-2xh8",
+      "reason": "excluded_by_szz_strict_v6_audit_or_reserve",
+      "repo": "joblib/joblib",
+      "vuln_intro_headline": "[MRG] DOC update doc to mention the new loky backend (#548)",
+      "vuln_intro_sha": "99b44cedef"
+    },
+    {
+      "ghsa_id": "GHSA-q874-g24w-4q9g",
+      "reason": "excluded_by_szz_strict_v6_audit_or_reserve",
+      "repo": "jupyter-server/jupyter_server",
+      "vuln_intro_headline": "Refresh precommit (#698)",
+      "vuln_intro_sha": "745f5ba3f0"
+    },
+    {
+      "ghsa_id": "GHSA-fj35-m94r-9h4c",
+      "reason": "excluded_by_szz_strict_v6_audit_or_reserve",
+      "repo": "MISP/MISP-maltego",
+      "vuln_intro_headline": "chg: human friendly names for objects",
+      "vuln_intro_sha": "28cd4b0896"
+    },
+    {
+      "ghsa_id": "GHSA-m8xw-9x5x-6vh3",
+      "reason": "excluded_by_szz_strict_v6_audit_or_reserve",
+      "repo": "miurahr/py7zr",
+      "vuln_intro_headline": "Check traversal attack file path",
+      "vuln_intro_sha": "dbc8d1c3c5"
+    },
+    {
+      "ghsa_id": "GHSA-mwvp-qr62-cvjx",
+      "reason": "excluded_by_szz_strict_v6_audit_or_reserve",
+      "repo": "nsupdate-info/nsupdate.info",
+      "vuln_intro_headline": "fix typo in CSRF setting, fix pep8 issues",
+      "vuln_intro_sha": "60f03b0472"
+    },
+    {
+      "ghsa_id": "GHSA-6qv6-q77g-7qm6",
+      "reason": "excluded_by_szz_strict_v6_audit_or_reserve",
+      "repo": "NVIDIA/NVFlare",
+      "vuln_intro_headline": "To support Tensor used in the model weights for cross_validation. (#486)",
+      "vuln_intro_sha": "bbbbf0639e"
+    },
+    {
+      "ghsa_id": "GHSA-cpcw-p965-wpqx",
+      "reason": "excluded_by_szz_strict_v6_audit_or_reserve",
+      "repo": "open-iscsi/rtslib-fb",
+      "vuln_intro_headline": "save_to_file() function breaks symbolic link when saving configuration",
+      "vuln_intro_sha": "5626a4d593"
+    },
+    {
+      "ghsa_id": "GHSA-p2jg-q8hw-p7gc",
+      "reason": "excluded_by_szz_strict_v6_audit_or_reserve",
+      "repo": "openstack/barbican",
+      "vuln_intro_headline": "Adding policy layer changes for ACL support (Part 5)",
+      "vuln_intro_sha": "237f7674cc"
+    },
+    {
+      "ghsa_id": "GHSA-v3m2-pg96-w33m",
+      "reason": "excluded_by_szz_strict_v6_audit_or_reserve",
+      "repo": "openstack/cinder",
+      "vuln_intro_headline": "ScaleIO: Fixing warnings spotted by PyCharm and tox",
+      "vuln_intro_sha": "8974d3f84c"
+    },
+    {
+      "ghsa_id": "GHSA-f8fh-xp28-q59m",
+      "reason": "excluded_by_szz_strict_v6_audit_or_reserve",
+      "repo": "openstack/horizon",
+      "vuln_intro_headline": "[Django 1.9] Replace request.REQUEST with POST/GET",
+      "vuln_intro_sha": "22fd7fc661"
+    },
+    {
+      "ghsa_id": "GHSA-793v-r35j-9rp9",
+      "reason": "excluded_by_szz_strict_v6_audit_or_reserve",
+      "repo": "openstack/magnum",
+      "vuln_intro_headline": "Use trust for tls cert generation in swarm",
+      "vuln_intro_sha": "5ecf71aabc"
+    },
+    {
+      "ghsa_id": "GHSA-jx7v-gmqc-6xrj",
+      "reason": "excluded_by_szz_strict_v6_audit_or_reserve",
+      "repo": "openstack/manila",
+      "vuln_intro_headline": "Use parenthesis instead of backslashes in db folder",
+      "vuln_intro_sha": "b422699924"
+    },
+    {
+      "ghsa_id": "GHSA-443j-6p7g-6v4w",
+      "reason": "excluded_by_szz_strict_v6_audit_or_reserve",
+      "repo": "openstack/mistral",
+      "vuln_intro_headline": "Divide yaml input to save it into definitions separately.",
+      "vuln_intro_sha": "c712e369ed"
+    },
+    {
+      "ghsa_id": "GHSA-r4v4-3jj7-jc29",
+      "reason": "excluded_by_szz_strict_v6_audit_or_reserve",
+      "repo": "openstack/octavia",
+      "vuln_intro_headline": "Run amphora agent with gunicorn",
+      "vuln_intro_sha": "48a1e7cbe9"
+    },
+    {
+      "ghsa_id": "GHSA-237r-mx84-7x8c",
+      "reason": "excluded_by_szz_strict_v6_audit_or_reserve",
+      "repo": "osuosl/twisted_vncauthproxy",
+      "vuln_intro_headline": "protocol: Switch to StatefulProtocol.",
+      "vuln_intro_sha": "dd3d5b00cd"
+    },
+    {
+      "ghsa_id": "GHSA-r9hx-vwmv-q579",
+      "reason": "excluded_by_szz_strict_v6_audit_or_reserve",
+      "repo": "pypa/setuptools",
+      "vuln_intro_headline": "Python 3.6 invalid escape sequence deprecation fixes",
+      "vuln_intro_sha": "e753cb4248"
+    },
+    {
+      "ghsa_id": "GHSA-qxm5-vx5j-pp6w",
+      "reason": "excluded_by_szz_strict_v6_audit_or_reserve",
+      "repo": "snapcore/snapcraft",
+      "vuln_intro_headline": "code: use black as the standard style (#2180)",
+      "vuln_intro_sha": "96da199ac7"
+    },
+    {
+      "ghsa_id": "GHSA-4r6j-fwcx-94cf",
+      "reason": "excluded_by_szz_strict_v6_audit_or_reserve",
+      "repo": "snowflakedb/snowflake-connector-python",
+      "vuln_intro_headline": "SNOW-300951 removing cloud SDKs (#725)",
+      "vuln_intro_sha": "18ef9c06bd"
+    },
+    {
+      "ghsa_id": "GHSA-7pf9-7cff-f854",
+      "reason": "excluded_by_szz_strict_v6_audit_or_reserve",
+      "repo": "sosreport/sos",
+      "vuln_intro_headline": "[ovirt] remove ovirt-engine setup answer file password leak",
+      "vuln_intro_sha": "0aec209ec6"
+    }
+  ],
+  "schema": "L5-OSS-COMMIT-SPLIT-V6-BLIND"
+}
