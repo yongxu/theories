@@ -16,3 +16,5 @@ daoli-wen-li = { path = "../daoli-wen-li" }
 # Test-only: the .wenc parser for the trunk -> native port (tests/native_port). The
 # library itself never depends on daoli-wen-core or the kernel-v2 it pulls in.
 daoli-wen-core = { path = "../daoli-wen-core" }
+daoli-smt = { path = "../daoli-smt" }
+daoli-core = { path = "../daoli-core" }

@@ -30,6 +30,7 @@ pub mod grammar_runtime;
 pub mod json;
 pub mod lexer;
 pub mod notation;
+pub mod oracle;
 pub mod parser;
 pub mod precedence;
 pub mod printer;
@@ -60,6 +61,10 @@ pub use lexer::{lex_general, GenTok, GenToken, LexError};
 pub use notation::{
     EqStep, Fixity, GenArm, GenBinder, GenLevel, GenTerm, MixfixPart, MixfixTemplate,
     NotationError, NotationSnapshot, NotationTable, OpNotation,
+};
+pub use oracle::{
+    certify_oracle_candidate, run_oracle_and_certify, CertifiedVerdict, CounterexampleOracle,
+    FiniteExhaustiveOracle, JsonCandidateOracle, OracleCandidate, OracleOutcome, OracleQuery,
 };
 pub use parser::{parse_statement, split_statements, GenCtorDecl, ParseError, Stmt};
 pub use precedence::{
