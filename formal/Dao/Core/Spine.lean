@@ -13,6 +13,7 @@ import Dao.Core.Structure.ChoiceScope
 import Dao.Core.Structure.CoupledWeb
 import Dao.Core.Structure.CoveringAndGluing
 import Dao.Core.Structure.DynamicWriteGraph
+import Dao.Core.Structure.GluingObstruction
 import Dao.Core.Structure.GroupFactorization
 import Dao.Core.Structure.HeytingCoproduct
 import Dao.Core.Structure.HorizonAtlas
@@ -20,6 +21,7 @@ import Dao.Core.Structure.JointChoice
 import Dao.Core.Structure.MacroUnit
 import Dao.Core.Structure.OpenCarrierDynamics
 import Dao.Core.Structure.OrderAndCycles
+import Dao.Core.Structure.RecursiveUnit
 import Dao.Core.Structure.SelfReferenceBoundary
 import Dao.Core.Structure.SpineBus
 import Dao.Core.Structure.SurgicalIntervention

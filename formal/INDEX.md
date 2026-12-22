@@ -8,9 +8,9 @@
 
 ## Summary
 
-- Total `.lean` files under `formal/Dao/`: `274`
-- Axiom tiers: `185` strict `#[]`, `0` legacy `.injEq` exempt, `80` Mathlib 3-ax, `1` quarantined strict `#[]`
-- Lifecycle tiers: `95` `spine`, `171` `extension`, `1` `quarantined`, `7` `tooling`
+- Total `.lean` files under `formal/Dao/`: `276`
+- Axiom tiers: `187` strict `#[]`, `0` legacy `.injEq` exempt, `80` Mathlib 3-ax, `1` quarantined strict `#[]`
+- Lifecycle tiers: `97` `spine`, `171` `extension`, `1` `quarantined`, `7` `tooling`
 - Status headers (`STATUS YYYY-MM-DD`): `10` `retracted`, `6` `narrowed`
 - External pins: `10` `pilot-v2 frozen`, `19` `bridge-pinned`
 - Declaration-level contracts (`[[declaration_contracts]]`): `43`
@@ -91,6 +91,7 @@
 | [`Dao.Core.Structure.CoupledWeb`](Dao/Core/Structure/CoupledWeb.lean) | R0 Core | Structure | 0-ax strict `#[]` | 1× `spine_api` | spine | `pilot-v2 frozen` |
 | [`Dao.Core.Structure.CoveringAndGluing`](Dao/Core/Structure/CoveringAndGluing.lean) | R0 Core | Structure | 0-ax strict `#[]` | — | spine | — |
 | [`Dao.Core.Structure.DynamicWriteGraph`](Dao/Core/Structure/DynamicWriteGraph.lean) | R0 Core | Structure | 0-ax strict `#[]` | — | spine | — |
+| [`Dao.Core.Structure.GluingObstruction`](Dao/Core/Structure/GluingObstruction.lean) | R0 Core | Structure | 0-ax strict `#[]` | — | spine | — |
 | [`Dao.Core.Structure.GroupFactorization`](Dao/Core/Structure/GroupFactorization.lean) | R0 Core | Structure | 0-ax strict `#[]` | — | spine | — |
 | [`Dao.Core.Structure.HeytingCoproduct`](Dao/Core/Structure/HeytingCoproduct.lean) | R0 Core | Structure | 0-ax strict `#[]` | — | spine | — |
 | [`Dao.Core.Structure.HorizonAtlas`](Dao/Core/Structure/HorizonAtlas.lean) | R0 Core | Structure | 0-ax strict `#[]` | 1× `spine_api` | spine | `bridge-pinned` |
@@ -98,6 +99,7 @@
 | [`Dao.Core.Structure.MacroUnit`](Dao/Core/Structure/MacroUnit.lean) | R0 Core | Structure | 0-ax strict `#[]` | — | spine | — |
 | [`Dao.Core.Structure.OpenCarrierDynamics`](Dao/Core/Structure/OpenCarrierDynamics.lean) | R0 Core | Structure | 0-ax strict `#[]` | — | spine | — |
 | [`Dao.Core.Structure.OrderAndCycles`](Dao/Core/Structure/OrderAndCycles.lean) | R0 Core | Structure | 0-ax strict `#[]` | — | spine | `bridge-pinned` |
+| [`Dao.Core.Structure.RecursiveUnit`](Dao/Core/Structure/RecursiveUnit.lean) | R0 Core | Structure | 0-ax strict `#[]` | — | spine | — |
 | [`Dao.Core.Structure.SelfReferenceBoundary`](Dao/Core/Structure/SelfReferenceBoundary.lean) | R0 Core | Structure | 0-ax strict `#[]` | — | spine | — |
 | [`Dao.Core.Structure.SpineBus`](Dao/Core/Structure/SpineBus.lean) | R0 Core | Structure | 0-ax strict `#[]` | — | spine | — |
 | [`Dao.Core.Structure.SurgicalIntervention`](Dao/Core/Structure/SurgicalIntervention.lean) | R0 Core | Structure | 0-ax strict `#[]` | 1× `spine_api` | spine | `bridge-pinned` |
