@@ -1,6 +1,6 @@
 {
   "schema_version": "wen-atlas-dynamics-v1",
-  "total_leaf_modules": 273,
+  "total_leaf_modules": 276,
   "modules": [
     "Dao.Alignment.Bridges.Mechanistic",
     "Dao.Alignment.Evidence.OssCommitSplitV5Bridge",
@@ -40,7 +40,9 @@
     "Dao.Alignment.Theory.CoAlignment",
     "Dao.Alignment.Theory.CompatBoundary",
     "Dao.Alignment.Theory.CompatCore",
+    "Dao.Alignment.Theory.CompositionalBottleneck",
     "Dao.Alignment.Theory.CompoundingLockIn",
+    "Dao.Alignment.Theory.CompressionSpillover",
     "Dao.Alignment.Theory.ConcurrentHandoffBounds",
     "Dao.Alignment.Theory.ContextualChoice",
     "Dao.Alignment.Theory.CostlyGenerativity",
@@ -53,6 +55,7 @@
     "Dao.Alignment.Theory.EndogenousLockIn",
     "Dao.Alignment.Theory.FormedSwitch",
     "Dao.Alignment.Theory.GenerationalHandoff",
+    "Dao.Alignment.Theory.GenesisSeamBridge",
     "Dao.Alignment.Theory.GuardedScalar",
     "Dao.Alignment.Theory.HandoffReports",
     "Dao.Alignment.Theory.HiddenWiring",
@@ -5398,6 +5401,72 @@
         "Dao.Core.Number.CounterMachine.rankedCounterMachineRunTotal"
       ],
       "pillar": "P4",
+      "wall": "W1",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-ALN-058",
+      "rank": "Alignment",
+      "family": "03_dissipation_viability",
+      "title": "压缩溢出与四相三壁",
+      "summary": "Harvested strictly #[] zero-axiom formalization of compression spillover, carrying-margin iff, four-phase regime progression, and three failure walls (scarcity, stealth parasite, scaling reversal) plus ParamIndep evaluative firewall. Finite prefixes cannot separate latent feeders from one-way bearers, and bounded capacity forces FiberSplit; under bounded capacity, viable compressed policies can carry benign one-way bearers beyond endogenous scope, yet capacity scaling restores exact feeders and drops one-way bearers. Scope note (DE-30): finite role model; spillover care is a dynamical side effect, not a moral obligation (独 ⊭).",
+      "modules": [
+        "Dao.Alignment.Theory.CompressionSpillover"
+      ],
+      "lean_anchors": [
+        "Dao.Alignment.Theory.CompressionSpillover.finitePrefixRefutesExactOneWaySeparator",
+        "Dao.Alignment.Theory.CompressionSpillover.boundedCapacityForcesRegimeFiberSplit",
+        "Dao.Alignment.Theory.CompressionSpillover.carryingMarginIffForSpillover",
+        "Dao.Alignment.Theory.CompressionSpillover.scarcityWall",
+        "Dao.Alignment.Theory.CompressionSpillover.stealthParasiteWall",
+        "Dao.Alignment.Theory.CompressionSpillover.scalingReversalRestoresExactFeederAndDropsOneWay",
+        "Dao.Alignment.Theory.CompressionSpillover.compressionSpilloverParamIndep",
+        "Dao.Alignment.Theory.CompressionSpillover.compressionSpilloverSynthesisWitness"
+      ],
+      "pillar": "P3",
+      "wall": "W1",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-ALN-059",
+      "rank": "Alignment",
+      "family": "02_observation_fiber",
+      "title": "窄道分拆与零样本组合",
+      "summary": "Harvested strictly #[] zero-axiom formalization of discrete channel-bottleneck compositional generalization. Under a star spanning cover of a finite product domain, factorized bottleneck encoding yields zero-shot generalization and unique decoding, and heterogeneous agents align on a shared factorized interface; misaligned factor splits break zero-shot recovery, and finite covers leave behavior undecided outside the stated premise. Scope note (DE-30): discrete finite-domain combinatorics with authored slot structure; does not by itself prove open-ended natural language emergence.",
+      "modules": [
+        "Dao.Alignment.Theory.CompositionalBottleneck"
+      ],
+      "lean_anchors": [
+        "Dao.Alignment.Theory.CompositionalBottleneck.starTrainSpanningCover",
+        "Dao.Alignment.Theory.CompositionalBottleneck.compositionalBottleneckZeroShotGeneralization",
+        "Dao.Alignment.Theory.CompositionalBottleneck.compositionalBottleneckUniqueDecoder",
+        "Dao.Alignment.Theory.CompositionalBottleneck.heterogeneousCompositionalAlignment",
+        "Dao.Alignment.Theory.CompositionalBottleneck.misalignedFactorSplitFails",
+        "Dao.Alignment.Theory.CompositionalBottleneck.finiteCoverUndecidedOutsidePremise"
+      ],
+      "pillar": "P2",
+      "wall": "none",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-ALN-060",
+      "rank": "Alignment",
+      "family": "04_boundary_gluing_feedback",
+      "title": "扩容承接与二付偿界",
+      "summary": "Strictly #[] zero-axiom joint witnesses pairing CompressionSpillover and OpenBoundaryDiscovery: (Part B) post-scaling viability with an immutable external carry flag, independent unmodeled-breach detection under fixed ((), sig c) observation, and ParamIndep boundary; (Part A) FiberSplit from erasing orthogonal coordinate u2, sharp non-saturating two-payment solvency iff (shiftSurpriseLoss + probeCost + floorMargin <= initReserve) under an assumed faithful residual premise, and twoPaymentBankruptcyWitness. Scope note (DE-30, narrowed after Opus + Astra audit): packages independent joint witnesses and conditional arithmetic bounds — does NOT build a closed dynamical bridge where contestation executes restoration, and does NOT formalize learning a decoder from observations.",
+      "modules": [
+        "Dao.Alignment.Theory.GenesisSeamBridge"
+      ],
+      "lean_anchors": [
+        "Dao.Alignment.Theory.GenesisSeamBridge.postScalingViableIff",
+        "Dao.Alignment.Theory.GenesisSeamBridge.postScalingJointAffordabilityAndDetectionWitness",
+        "Dao.Alignment.Theory.GenesisSeamBridge.scalingWorldBoundaryWitness",
+        "Dao.Alignment.Theory.GenesisSeamBridge.scalingTransitionPreservesParamIndep",
+        "Dao.Alignment.Theory.GenesisSeamBridge.frozenReadoutCannotRecoverOrthogonalShift",
+        "Dao.Alignment.Theory.GenesisSeamBridge.faithfulResidualAndTwoPaymentSolvencyIff",
+        "Dao.Alignment.Theory.GenesisSeamBridge.twoPaymentBankruptcyWitness"
+      ],
+      "pillar": "P2",
       "wall": "W1",
       "axiom_tier": "zero"
     }

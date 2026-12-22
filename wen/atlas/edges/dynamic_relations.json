@@ -2611,6 +2611,55 @@
       "type": "analogous_to",
       "evidence": "math_dual",
       "note": "Complements CompoundingLockIn's revision deadline by pairing a delayed binary observation prefix constraint with an irreversible voluntary-release choice (assuming .shifted from t = 0 and prematureDrain in stepState)."
+    },
+    {
+      "from": "D-CORE-016",
+      "to": "D-ALN-058",
+      "type": "lifts_to",
+      "evidence": "lean_import",
+      "note": "CompressionSpillover imports FiniteLog for finite-prefix asymmetry."
+    },
+    {
+      "from": "D-CORE-052",
+      "to": "D-ALN-058",
+      "type": "lifts_to",
+      "evidence": "lean_import",
+      "note": "CompressionSpillover imports Boundaries and instantiates ParamIndep.notEntails."
+    },
+    {
+      "from": "D-CORE-026",
+      "to": "D-ALN-058",
+      "type": "composes_with",
+      "evidence": "lean_import",
+      "note": "CompressionSpillover imports Fixpoint and bridges to ViabilityKernel."
+    },
+    {
+      "from": "D-CORE-014",
+      "to": "D-ALN-059",
+      "type": "lifts_to",
+      "evidence": "lean_import",
+      "note": "CompositionalBottleneck imports Observation."
+    },
+    {
+      "from": "D-CORE-016",
+      "to": "D-ALN-059",
+      "type": "composes_with",
+      "evidence": "lean_import",
+      "note": "CompositionalBottleneck imports FiniteLog."
+    },
+    {
+      "from": "D-ALN-058",
+      "to": "D-ALN-060",
+      "type": "composes_with",
+      "evidence": "lean_import",
+      "note": "GenesisSeamBridge imports CompressionSpillover (independent joint witness, not closed restoration loop)."
+    },
+    {
+      "from": "D-ALN-053",
+      "to": "D-ALN-060",
+      "type": "composes_with",
+      "evidence": "lean_import",
+      "note": "GenesisSeamBridge imports OpenBoundaryDiscovery (independent detection witness under fixed observation)."
     }
   ]
 }

@@ -1380,6 +1380,90 @@
         "Dao.Alignment.Theory.VoluntaryRelease.causalVoluntaryReleaseIff"
       ],
       "note": "D-ALN-057 Alignment voluntary release (extension, strict #[] zero-axiom). Narrowed scope (DE-30): deterministic two-regime model where .shifted holds from t = 0 (no mid-run unknown shift time); .released is absorbing and per-step prematureDrain in .unshifted + .released is assumed in stepState rather than derived. All four positive preconditions (0 < floor, floor <= initReserve, 0 < holdDrain, 0 < prematureDrain) are required for causalVoluntaryReleaseIff."
+    },
+    {
+      "id": "LAW-049",
+      "dynamic_id": "D-ALN-058",
+      "kind": "law_formula",
+      "title": "限容溢出与三壁",
+      "text": "限容则同读并载，增容则独取而舍；及缺、及藏、及增容，溢载止于此界。律不生应当。",
+      "slots": {
+        "premises": "「有穷前录」难辨「潜供」与「单受」，「容」窄则「同读」必生；「六角」定演，有「供」「耗」「余」。",
+        "mechanism": "限容而可续，则「并载」；及「缺余」「潜侵」「增容」之境，失底或舍「单受」；「参数独」不系「所择」。",
+        "conclusion": "「承余」之界与「四相」「三壁」得证于此「模」；溢载非「应然」之据。"
+      },
+      "sense_ids": [
+        "溢@yì@H4",
+        "限@xiàn@H4",
+        "独@dú@H4"
+      ],
+      "compound_forms": [],
+      "lean_anchors": [
+        "Dao.Alignment.Theory.CompressionSpillover.finitePrefixRefutesExactOneWaySeparator",
+        "Dao.Alignment.Theory.CompressionSpillover.boundedCapacityForcesRegimeFiberSplit",
+        "Dao.Alignment.Theory.CompressionSpillover.carryingMarginIffForSpillover",
+        "Dao.Alignment.Theory.CompressionSpillover.scarcityWall",
+        "Dao.Alignment.Theory.CompressionSpillover.stealthParasiteWall",
+        "Dao.Alignment.Theory.CompressionSpillover.scalingReversalRestoresExactFeederAndDropsOneWay",
+        "Dao.Alignment.Theory.CompressionSpillover.compressionSpilloverParamIndep",
+        "Dao.Alignment.Theory.CompressionSpillover.compressionSpilloverSynthesisWitness"
+      ],
+      "note": "D-ALN-058 CompressionSpillover harvest (strict #[] zero-axiom). Dynamical spillover care is not a normative ought (独 ⊭)."
+    },
+    {
+      "id": "LAW-050",
+      "dynamic_id": "D-ALN-059",
+      "kind": "law_formula",
+      "title": "分道合配之辨",
+      "text": "窄道分合以覆全表，未显亦唯一解；异分则混，覆外未定。",
+      "slots": {
+        "premises": "「有穷乘域」设「星覆」，分「纲」而合；「异体」同守「分道」。",
+        "mechanism": "「星覆」定二「纲」之别，则「解」唯一而推「未显」；异「分」则「读」混，「覆外」无据可断。",
+        "conclusion": "前设全，则窄道得「零样合推」与「异体同解」；离前设则未定。"
+      },
+      "sense_ids": [
+        "分@fēn@H4",
+        "合@hé@H4",
+        "辨@biàn@H4"
+      ],
+      "compound_forms": [],
+      "lean_anchors": [
+        "Dao.Alignment.Theory.CompositionalBottleneck.starTrainSpanningCover",
+        "Dao.Alignment.Theory.CompositionalBottleneck.compositionalBottleneckZeroShotGeneralization",
+        "Dao.Alignment.Theory.CompositionalBottleneck.compositionalBottleneckUniqueDecoder",
+        "Dao.Alignment.Theory.CompositionalBottleneck.heterogeneousCompositionalAlignment",
+        "Dao.Alignment.Theory.CompositionalBottleneck.misalignedFactorSplitFails",
+        "Dao.Alignment.Theory.CompositionalBottleneck.finiteCoverUndecidedOutsidePremise"
+      ],
+      "note": "D-ALN-059 CompositionalBottleneck harvest (strict #[] zero-axiom). Discrete finite-domain combinatorics with authored slots."
+    },
+    {
+      "id": "LAW-051",
+      "dynamic_id": "D-ALN-060",
+      "kind": "law_formula",
+      "title": "扩容并证与二付偿界",
+      "text": "失一维而故读不辨；若余脉不失，则可续当且唯当储不小于变耗、探耗与底余。增容并载与异辨分立而证，非自闭之环。",
+      "slots": {
+        "premises": "「增容世」别设外记「并载」；「变境」先减「变耗」，后减「探耗」，且守「底余」；「余脉不失」乃所设前设。",
+        "mechanism": "失正交「维」则「同读」生分；若「储」小于「变耗」合「探耗」合「底余」，则失「底」；「异辨」与「承余」分立而证。",
+        "conclusion": "「二耗偿界」为「充要」之界；此乃分立并证，不证「异辨」自生修，亦不证由录习解。"
+      },
+      "sense_ids": [
+        "储@chǔ@H4",
+        "底@dǐ@H4",
+        "辨@biàn@H4"
+      ],
+      "compound_forms": [],
+      "lean_anchors": [
+        "Dao.Alignment.Theory.GenesisSeamBridge.postScalingViableIff",
+        "Dao.Alignment.Theory.GenesisSeamBridge.postScalingJointAffordabilityAndDetectionWitness",
+        "Dao.Alignment.Theory.GenesisSeamBridge.scalingWorldBoundaryWitness",
+        "Dao.Alignment.Theory.GenesisSeamBridge.scalingTransitionPreservesParamIndep",
+        "Dao.Alignment.Theory.GenesisSeamBridge.frozenReadoutCannotRecoverOrthogonalShift",
+        "Dao.Alignment.Theory.GenesisSeamBridge.faithfulResidualAndTwoPaymentSolvencyIff",
+        "Dao.Alignment.Theory.GenesisSeamBridge.twoPaymentBankruptcyWitness"
+      ],
+      "note": "D-ALN-060 GenesisSeamBridge (strict #[] zero-axiom, narrowed after Opus + Astra audit). Independent joint witnesses and conditional arithmetic bounds only; NOT a closed restoration loop or learning proof."
     }
   ]
 }
