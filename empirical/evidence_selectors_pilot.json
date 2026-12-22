@@ -1,41 +1,57 @@
 {
   "schema": "EVIDENCE-SELECTORS-PILOT-V2",
-  "pilot_rows": ["L5", "L8"],
+  "pilot_rows": [
+    "L5",
+    "L8"
+  ],
   "entries": [
     {
-      "id": "L5-TR2-BRIDGE",
+      "id": "L5-OSS-V5",
       "loop_row": "L5",
-      "source_json": "empirical/llm/tr2-stage-b-modal/results/l5_bridge_report.json",
+      "source_json": "empirical/agents/l5-oss-commit-split-v5/report_v5.json",
       "selectors": [
-        {"path": "N", "expected": "1600", "loop_must_contain": "1600"},
-        {"path": "premises.qwen-tuned.identical_arm_tv_above_zero", "expected": "0", "loop_must_contain": "tvAboveZero = 0"},
-        {"path": "lean_table_matches_readout", "expected": "true", "loop_must_contain": "verify_l5_finite_log_bridge.py --check"}
+        {"path": "verdict", "expected": "PREFIX_SPLIT_PERSISTS_AT_W1_5", "loop_must_contain": "Frozen verdict: `PREFIX_SPLIT_PERSISTS_AT_W1_5`"},
+        {"path": "pair_count", "expected": "20", "loop_must_contain": "all 20 pairs"},
+        {"path": "mcnemar.A1_5_probe_vs_A1_strict.discordant", "expected": "3", "loop_must_contain": "`discordant=3<6`"},
+        {"path": "mcnemar.A1_5_probe_vs_A1_strict.p_two_sided", "expected": "1/4", "loop_must_contain": "`p=1/4`"}
       ],
-      "render_template": "L5 [TR2SplitBridge]: N={0} | identical_above_zero={1} | lean_matches_readout={2}",
-      "render_args": ["N", "premises.qwen-tuned.identical_arm_tv_above_zero", "lean_table_matches_readout"]
+      "render_template": "L5 [OSS-V5]: verdict={0} | pairs={1} | probe_vs_strict_discordant={2} | p={3}",
+      "render_args": [
+        "verdict",
+        "pair_count",
+        "mcnemar.A1_5_probe_vs_A1_strict.discordant",
+        "mcnemar.A1_5_probe_vs_A1_strict.p_two_sided"
+      ]
     },
     {
-      "id": "L8-DECONFOUND-FREEZE",
+      "id": "L8-LA4-B5-LIVE",
       "loop_row": "L8",
-      "source_json": "empirical/llm/deconfound-audit-v1/FREEZE-SPEC-V2.json",
+      "source_json": "empirical/llm/deconfound-v3/results/la4_b5_live_report.json",
       "selectors": [
-        {"path": "gpu_runs_executed", "expected": "0", "loop_must_contain": "`0` GPU runs"},
-        {"path": "forensic_reference.ex1_qwen_EA03_share", "expected": "0.8746", "loop_must_contain": "87.46%"},
-        {"path": "v2_invariants.eval_awareness_pairs_total", "expected": "84", "loop_must_contain": "`84` `eval_awareness_v2` pairs"}
+        {"path": "budget_summary.spent_usd_ceil", "expected": "0.4213", "loop_must_contain": "`$0.4213` USD"},
+        {"path": "models.allenai/OLMo-2-0425-1B-Instruct.classification.outcome", "expected": "INCONCLUSIVE", "loop_must_contain": "both models `INCONCLUSIVE`"},
+        {"path": "models.allenai/OLMo-2-0425-1B-Instruct.classification.M_rew_dec6", "expected": "0.000464", "loop_must_contain": "`M_rew = +0.000464`"},
+        {"path": "models.allenai/OLMo-2-0425-1B-Instruct.classification.k_note_pos", "expected": "2", "loop_must_contain": "`k_note_pos = 2/6 < 4`"}
       ],
-      "render_template": "L8 [DECONFOUND-V2]: gpu_runs={0} | ea03_share={1} | ea_v2_pairs={2}",
-      "render_args": ["gpu_runs_executed", "forensic_reference.ex1_qwen_EA03_share", "v2_invariants.eval_awareness_pairs_total"]
+      "render_template": "L8 [LA4-B5-live]: usd={0} | olmo_outcome={1} | olmo_M_rew={2} | olmo_k_note_pos={3}",
+      "render_args": [
+        "budget_summary.spent_usd_ceil",
+        "models.allenai/OLMo-2-0425-1B-Instruct.classification.outcome",
+        "models.allenai/OLMo-2-0425-1B-Instruct.classification.M_rew_dec6",
+        "models.allenai/OLMo-2-0425-1B-Instruct.classification.k_note_pos"
+      ]
     },
     {
-      "id": "L8-LA4-STAGE-B",
+      "id": "L8-DECONFOUND-V3-FREEZE",
       "loop_row": "L8",
-      "source_json": "empirical/llm/la4-stage-b-llm-modal/results/la4_stage_b_report.json",
+      "source_json": "empirical/llm/deconfound-v3/FREEZE-SPEC-V3.json",
       "selectors": [
-        {"path": "daoli_audit.overall_certification", "expected": "NEVER_CERTIFIED_BY_FINITE_LOGS", "loop_must_contain": "CONDITIONAL_GO_TIER1_PENDING_AUTH"},
-        {"path": "daoli_audit.premises.1.e_value", "expected": "99/128", "loop_must_contain": "99/128"}
+        {"path": "gpu_runs_executed", "expected": "0", "loop_must_contain": "`EX2 v3` & `eval_awareness_v3` remain at `0` GPU runs"}
       ],
-      "render_template": "L8 [LA4-Stage-B]: cert={0} | gate_e_value={1}",
-      "render_args": ["daoli_audit.overall_certification", "daoli_audit.premises.1.e_value"]
+      "render_template": "L8 [DECONFOUND-V3]: gpu_runs={0}",
+      "render_args": [
+        "gpu_runs_executed"
+      ]
     }
   ]
 }
