@@ -1,6 +1,6 @@
 {
   "schema_version": "wen-atlas-dynamics-v1",
-  "total_leaf_modules": 224,
+  "total_leaf_modules": 230,
   "modules": [
     "Dao.Alignment.Bridges.Mechanistic",
     "Dao.Alignment.Evidence.RealHarmSplitBridge",
@@ -94,11 +94,14 @@
     "Dao.Alignment.Theory.VortexAndRepair",
     "Dao.Analysis.Decision.ActionValue",
     "Dao.Analysis.Decision.BeliefSynthesis",
+    "Dao.Analysis.Decision.BelievableWords",
     "Dao.Analysis.Decision.Blackwell",
     "Dao.Analysis.Decision.DelayedQuestion",
     "Dao.Analysis.Decision.FutureEvidence",
     "Dao.Analysis.Decision.GameEquilibrium",
     "Dao.Analysis.Decision.InformationGap",
+    "Dao.Analysis.Decision.LearningCost",
+    "Dao.Analysis.Decision.ListenerLoss",
     "Dao.Analysis.Decision.PrivateRisk",
     "Dao.Analysis.Decision.ProbeControl",
     "Dao.Analysis.Decision.ReadBudget",
@@ -156,6 +159,7 @@
     "Dao.Core.Communication.RepairEvidence",
     "Dao.Core.Communication.Segments",
     "Dao.Core.Communication.SerialStream",
+    "Dao.Core.Communication.SharedSigns",
     "Dao.Core.Dissipation.Deadlines",
     "Dao.Core.Dissipation.MarginTransfer",
     "Dao.Core.Dissipation.OrderedScale",
@@ -173,6 +177,7 @@
     "Dao.Core.Kernel.ChoiceExamples",
     "Dao.Core.Kernel.CommonReading",
     "Dao.Core.Kernel.Continuation",
+    "Dao.Core.Kernel.Expression",
     "Dao.Core.Kernel.FiniteLog",
     "Dao.Core.Kernel.FiniteReading",
     "Dao.Core.Kernel.FiniteResponse",
@@ -212,6 +217,7 @@
     "Dao.Core.Structure.OrderAndCycles",
     "Dao.Core.Structure.SelfReferenceBoundary",
     "Dao.Core.Structure.SurgicalIntervention",
+    "Dao.Core.Structure.Vocabulary",
     "Dao.Core.Structure.ZiOperator",
     "Dao.Core.WenSemantics.DifferentialRing",
     "Dao.Core.WenSemantics.FocusCombinators",
@@ -253,10 +259,11 @@
       "rank": "Core",
       "family": "01_unfolding_time",
       "title": "后续同答与最小摘要",
-      "summary": "Continuation equivalence: agreement across all finite action-sequence tests equals the largest step-preserving bisimulation. For fixed families of candidate rules, two histories leave the same families viable after every continuation iff the same candidates fit both histories. Testing every single additional question and reply suffices. Changing the available actions or their priority has its own conditions.",
+      "summary": "Continuation equivalence: agreement across all finite action-sequence tests equals the largest step-preserving bisimulation. For fixed families of candidate rules, two histories leave the same families viable after every continuation iff the same candidates fit both histories. Testing every single additional question and reply suffices. Changing the available actions or their priority has its own conditions. Read for texts: two texts give the same answers from every situation and after every later text iff each can replace the other in every longer text, and readers who take texts one sign after another agree on every text iff they agree on every sign in every situation.",
       "modules": [
         "Dao.Core.Kernel.Continuation",
-        "Dao.Core.Structure.ChoiceScope"
+        "Dao.Core.Structure.ChoiceScope",
+        "Dao.Core.Kernel.Expression"
       ],
       "lean_anchors": [
         "Dao.Core.Kernel.Continuation.after",
@@ -267,7 +274,12 @@
         "Dao.Core.Structure.ChoiceScope.withdrawalsIff",
         "Dao.Core.Structure.ChoiceScope.prioritiesIff",
         "Dao.Core.Structure.ChoiceScope.Reopen.sameIffOne",
-        "Dao.Core.Structure.ChoiceScope.Reopen.exactSummaryIffFits"
+        "Dao.Core.Structure.ChoiceScope.Reopen.exactSummaryIffFits",
+        "Dao.Core.Kernel.Expression.alikeIffReplaceable",
+        "Dao.Core.Kernel.Expression.alikeAppend",
+        "Dao.Core.Kernel.Expression.agreeIff",
+        "Dao.Core.Kernel.Expression.settledByMergingIff",
+        "Dao.Core.Kernel.Expression.settledByParts"
       ],
       "pillar": "P1",
       "wall": "none",
@@ -729,15 +741,21 @@
       "rank": "Core",
       "family": "02_observation_fiber",
       "title": "算子发生与字词探针",
-      "summary": "Word-observation probing equivalence, omitted-axis orthogonal splits, and external clash breaking permutation symmetry.",
+      "summary": "Word-observation probing equivalence, omitted-axis orthogonal splits, and external clash breaking permutation symmetry. Talk spreads only signs in use, and can part two meanings iff someone's sign for the one differs from someone's sign for the other. It can bring a finite group to where each follows every text of every other, for hearers who can take their own signs for what they mean by them. An even split stays under a one-outcome rule that favours no one when the renaming changes every sign, for example when there are only two.",
       "modules": [
-        "Dao.Core.Communication.OperatorGenesis"
+        "Dao.Core.Communication.OperatorGenesis",
+        "Dao.Core.Communication.SharedSigns"
       ],
       "lean_anchors": [
         "Dao.Core.Communication.OperatorGenesis.wordObs",
         "Dao.Core.Communication.OperatorGenesis.sameIffAllWordObsEq",
         "Dao.Core.Communication.OperatorGenesis.probeOfDistinguishingWord",
-        "Dao.Core.Communication.OperatorGenesis.ungroundedPermutationSymmetryWall"
+        "Dao.Core.Communication.OperatorGenesis.ungroundedPermutationSymmetryWall",
+        "Dao.Core.Communication.SharedSigns.shareableIffInUse",
+        "Dao.Core.Communication.SharedSigns.separableIff",
+        "Dao.Core.Communication.SharedSigns.talkCarriesTexts",
+        "Dao.Core.Communication.SharedSigns.evenSplitStays",
+        "Dao.Core.Communication.SharedSigns.talkIsEvenHanded"
       ],
       "pillar": "P1",
       "wall": "W1",
@@ -1349,16 +1367,21 @@
       "rank": "Core",
       "family": "07_walls_logic_particles",
       "title": "自指边界与分层良基",
-      "summary": "Definition dependency graphs, ranked stratification, well-foundedness, and acyclicity of self-reference boundaries.",
+      "summary": "Definition dependency graphs, ranked stratification, well-foundedness, and acyclicity of self-reference boundaries. Read for a vocabulary: a word has a spelling in roots alone when following its definitions always comes to an end, and two words defined by each other can be kept and still read differently.",
       "modules": [
-        "Dao.Core.Structure.SelfReferenceBoundary"
+        "Dao.Core.Structure.SelfReferenceBoundary",
+        "Dao.Core.Structure.Vocabulary"
       ],
       "lean_anchors": [
         "Dao.Core.Structure.SelfReferenceBoundary.DefGraph",
         "Dao.Core.Structure.SelfReferenceBoundary.FinDefGraph",
         "Dao.Core.Structure.SelfReferenceBoundary.DepReach",
         "Dao.Core.Structure.SelfReferenceBoundary.rankedImpliesWellFounded",
-        "Dao.Core.Structure.SelfReferenceBoundary.wenNativeStratumAcyclic"
+        "Dao.Core.Structure.SelfReferenceBoundary.wenNativeStratumAcyclic",
+        "Dao.Core.Structure.Vocabulary.tracesToRoots",
+        "Dao.Core.Structure.Vocabulary.sharedVocabulary",
+        "Dao.Core.Structure.Vocabulary.repairStaysLocal",
+        "Dao.Core.Structure.Vocabulary.circleLeavesOpen"
       ],
       "pillar": "P4",
       "wall": "W4",
@@ -1602,10 +1625,13 @@
       "rank": "Analysis",
       "family": "05_quant_learning_dynamics",
       "title": "信息支配与决策充分性",
-      "summary": "Blackwell experiment comparison, composition, and garbling equivalence. For a fixed prior and a specified target channel, preserving all outcome-payoff pairs detects exactly zero target information loss.",
+      "summary": "Blackwell experiment comparison, composition, and garbling equivalence. For a fixed prior and a specified target channel, preserving all outcome-payoff pairs detects exactly zero target information loss. A listener's average surprise is what was undecided, plus this gap, plus what was misread. The average misreading of a fixed rule in the listener's family has a bound set by its starting weight, and a private gain limits how many words can be believed.",
       "modules": [
         "Dao.Analysis.Decision.Blackwell",
-        "Dao.Analysis.Decision.InformationGap"
+        "Dao.Analysis.Decision.InformationGap",
+        "Dao.Analysis.Decision.ListenerLoss",
+        "Dao.Analysis.Decision.LearningCost",
+        "Dao.Analysis.Decision.BelievableWords"
       ],
       "lean_anchors": [
         "Dao.Analysis.Decision.Blackwell.compAssoc",
@@ -1613,7 +1639,13 @@
         "Dao.Analysis.Decision.Blackwell.ofGarbling",
         "Dao.Analysis.Decision.InformationGap.gapEqInformationLoss",
         "Dao.Analysis.Decision.InformationGap.gapZeroIffOutcomePairs",
-        "Dao.Analysis.Decision.InformationGap.gapZeroIffExactSummary"
+        "Dao.Analysis.Decision.InformationGap.gapZeroIffExactSummary",
+        "Dao.Analysis.Decision.ListenerLoss.threeParts",
+        "Dao.Analysis.Decision.ListenerLoss.cannotTellApart",
+        "Dao.Analysis.Decision.LearningCost.misreadingBecomesBelief",
+        "Dao.Analysis.Decision.LearningCost.shortRulesCostLittle",
+        "Dao.Analysis.Decision.BelievableWords.believableIff",
+        "Dao.Analysis.Decision.BelievableWords.fewWordsLeaveAGap"
       ],
       "pillar": "P1",
       "wall": "none",

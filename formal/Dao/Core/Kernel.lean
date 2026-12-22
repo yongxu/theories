@@ -9,6 +9,7 @@ import Dao.Core.Kernel.Fixpoint
 import Dao.Core.Kernel.JointKernel
 import Dao.Core.Kernel.Unit
 import Dao.Core.Kernel.Continuation
+import Dao.Core.Kernel.Expression
 import Dao.Core.Kernel.Guarantee
 import Dao.Core.Kernel.Handoff
 import Dao.Core.Kernel.CommonReading

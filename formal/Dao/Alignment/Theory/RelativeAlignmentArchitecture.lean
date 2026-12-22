@@ -744,7 +744,11 @@ private theorem groupAntiGaugeImpliesNe {G : Type u} (grp : GroupStruct G) {g₀
 For ANY group `grp : GroupStruct G` with an involutive nontrivial element `g₀ ≠ grp.one`
 (`grp.mul g₀ g₀ = grp.one`), every deterministic rule satisfying
 `GroupAgentSym rule ∧ GroupLeftGaugeSym grp rule` traps `(grp.one, g₀)` inside
-`ViabilityKernel (groupAdoptProcess rule) (fun p => p.1 ≠ p.2)` forever. -/
+`ViabilityKernel (groupAdoptProcess rule) (fun p => p.1 ≠ p.2)` forever.
+This is `Dao.Core.Communication.SharedSigns.fixedStays` for one relation: `q` is `p` moved by `g₀` with
+both agents swapped. The start is related to itself and the rule respects the relation, so every later
+pair is still related to itself. It needs a rule with one outcome; leaving open who hears first can end
+the split (`SharedSigns.eitherOrderSettles`). -/
 theorem groupDoublySymmetricRuleTrapsMismatch {G : Type u} (grp : GroupStruct G)
     (g₀ : G) (hNe : g₀ ≠ grp.one) (hInvol : grp.mul g₀ g₀ = grp.one)
     (rule : G × G → G × G) (hAgent : GroupAgentSym rule) (hGauge : GroupLeftGaugeSym grp rule) :
@@ -752,20 +756,16 @@ theorem groupDoublySymmetricRuleTrapsMismatch {G : Type u} (grp : GroupStruct G)
     (∀ t, Reach (groupAdoptProcess rule) (grp.one, g₀) t → t.1 ≠ t.2) ∧
     (∀ r : Run (groupAdoptProcess rule), r.state 0 = (grp.one, g₀) →
       ∀ n, (r.state n).1 ≠ (r.state n).2) :=
-  have hInv : Invariant (groupAdoptProcess rule) (groupAntiGaugeInv grp g₀) :=
-    fun p _ _q hStep hAnti =>
-      Eq.subst (motive := groupAntiGaugeInv grp g₀) hStep.symm <|
-        calc groupSwapAgents (groupLeftGauge grp g₀ (rule p))
-            = groupSwapAgents (rule (groupLeftGauge grp g₀ p)) :=
-                congrArg groupSwapAgents (hGauge g₀ p).symm
-          _ = rule (groupSwapAgents (groupLeftGauge grp g₀ p)) :=
-                (hAgent (groupLeftGauge grp g₀ p)).symm
-          _ = rule p := congrArg rule hAnti
+  have hRespects : ∀ p q, groupSwapAgents (groupLeftGauge grp g₀ p) = q →
+      groupSwapAgents (groupLeftGauge grp g₀ (rule p)) = rule q := by
+    rintro p _ rfl
+    exact (congrArg groupSwapAgents (hGauge g₀ p).symm).trans (hAgent (groupLeftGauge grp g₀ p)).symm
   have hInit : groupAntiGaugeInv grp g₀ (grp.one, g₀) :=
     (congrArg (fun k => (k, grp.mul g₀ grp.one)) hInvol).trans
       (congrArg (Prod.mk grp.one) (grp.mulOne g₀))
   have hViabAnti : ViabilityKernel (groupAdoptProcess rule) (groupAntiGaugeInv grp g₀) (grp.one, g₀) :=
-    fun _ hr => hInv.reach hr hInit
+    fun _ hr => Dao.Core.Communication.SharedSigns.fixedStays
+      (R := fun p q => groupSwapAgents (groupLeftGauge grp g₀ p) = q) hRespects hInit hr
   have hViabNe : ViabilityKernel (groupAdoptProcess rule) (fun p => p.1 ≠ p.2) (grp.one, g₀) :=
     ViabilityKernel.mono (fun _ h => groupAntiGaugeImpliesNe grp hNe h) hViabAnti
   ⟨hViabNe,

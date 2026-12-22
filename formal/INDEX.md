@@ -9,9 +9,9 @@
 
 ## Summary
 
-- Total `.lean` files under `formal/Dao/`: `279`
-- Axiom tiers: `188` strict `#[]`, `0` legacy `.injEq` exempt, `81` Mathlib 3-ax, `1` quarantined strict `#[]`
-- Lifecycle tiers: `99` `spine`, `171` `extension`, `1` `quarantined`, `8` `tooling`
+- Total `.lean` files under `formal/Dao/`: `285`
+- Axiom tiers: `191` strict `#[]`, `0` legacy `.injEq` exempt, `84` Mathlib 3-ax, `1` quarantined strict `#[]`
+- Lifecycle tiers: `102` `spine`, `174` `extension`, `1` `quarantined`, `8` `tooling`
 - Status headers (`STATUS YYYY-MM-DD`): `10` `retracted`, `6` `narrowed`
 - External pins: `10` `nanoda-v1`, `15` `nanoda-v2`, `5` `nanoda-v3`, `19` `bridge-pinned`
 - Declaration-level contracts (`[[declaration_contracts]]`): `43`
@@ -41,6 +41,7 @@
 | [`Dao.Core.Communication.RepairEvidence`](Dao/Core/Communication/RepairEvidence.lean) | R0 Core | Communication | 0-ax strict `#[]` | — | spine | — |
 | [`Dao.Core.Communication.Segments`](Dao/Core/Communication/Segments.lean) | R0 Core | Communication | 0-ax strict `#[]` | — | spine | — |
 | [`Dao.Core.Communication.SerialStream`](Dao/Core/Communication/SerialStream.lean) | R0 Core | Communication | 0-ax strict `#[]` | — | spine | — |
+| [`Dao.Core.Communication.SharedSigns`](Dao/Core/Communication/SharedSigns.lean) | R0 Core | Communication | 0-ax strict `#[]` | — | spine | — |
 | [`Dao.Core.Dissipation.Deadlines`](Dao/Core/Dissipation/Deadlines.lean) | R0 Core | Dissipation | 0-ax strict `#[]` | — | spine | `bridge-pinned` |
 | [`Dao.Core.Dissipation.MarginTransfer`](Dao/Core/Dissipation/MarginTransfer.lean) | R0 Core | Dissipation | 0-ax strict `#[]` | — | spine | — |
 | [`Dao.Core.Dissipation.OrderedScale`](Dao/Core/Dissipation/OrderedScale.lean) | R0 Core | Dissipation | 0-ax strict `#[]` | — | spine | `bridge-pinned` |
@@ -59,6 +60,7 @@
 | [`Dao.Core.Kernel.ChoiceExamples`](Dao/Core/Kernel/ChoiceExamples.lean) | R0 Core | Kernel | 0-ax strict `#[]` | — | spine | — |
 | [`Dao.Core.Kernel.CommonReading`](Dao/Core/Kernel/CommonReading.lean) | R0 Core | Kernel | 0-ax strict `#[]` | — | spine | — |
 | [`Dao.Core.Kernel.Continuation`](Dao/Core/Kernel/Continuation.lean) | R0 Core | Kernel | 0-ax strict `#[]` | 1× `spine_api` | spine | `nanoda-v1`, `bridge-pinned` |
+| [`Dao.Core.Kernel.Expression`](Dao/Core/Kernel/Expression.lean) | R0 Core | Kernel | 0-ax strict `#[]` | — | spine | — |
 | [`Dao.Core.Kernel.FiniteLog`](Dao/Core/Kernel/FiniteLog.lean) | R0 Core | Kernel | 0-ax strict `#[]` | 2× `spine_api` | spine | `nanoda-v2`, `bridge-pinned` |
 | [`Dao.Core.Kernel.FiniteReading`](Dao/Core/Kernel/FiniteReading.lean) | R0 Core | Kernel | 0-ax strict `#[]` | — | spine | — |
 | [`Dao.Core.Kernel.FiniteResponse`](Dao/Core/Kernel/FiniteResponse.lean) | R0 Core | Kernel | 0-ax strict `#[]` | 2× `spine_api` | spine | — |
@@ -108,6 +110,7 @@
 | [`Dao.Core.Structure.SymmetryComposition`](Dao/Core/Structure/SymmetryComposition.lean) | R0 Core | Structure | 0-ax strict `#[]` | — | spine | — |
 | [`Dao.Core.Structure.TransformDynamicsBridge`](Dao/Core/Structure/TransformDynamicsBridge.lean) | R0 Core | Structure | 0-ax strict `#[]` | — | spine | — |
 | [`Dao.Core.Structure.UnifiedDynamicsBus`](Dao/Core/Structure/UnifiedDynamicsBus.lean) | R0 Core | Structure | 0-ax strict `#[]` | — | spine | `nanoda-v3` |
+| [`Dao.Core.Structure.Vocabulary`](Dao/Core/Structure/Vocabulary.lean) | R0 Core | Structure | 0-ax strict `#[]` | — | spine | — |
 | [`Dao.Core.Structure.ZiOperator`](Dao/Core/Structure/ZiOperator.lean) | R0 Core | Structure | 0-ax strict `#[]` | — | spine | `bridge-pinned` |
 | [`Dao.Core.WenSemantics.CoreKernelMeta`](Dao/Core/WenSemantics/CoreKernelMeta.lean) | R0 Core | WenSemantics | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Core.WenSemantics.DifferentialRing`](Dao/Core/WenSemantics/DifferentialRing.lean) | R0 Core | WenSemantics | 0-ax strict `#[]` | — | extension | — |
@@ -123,11 +126,14 @@
 | [`Dao.Analysis`](Dao/Analysis.lean) | R1 Analysis | (barrel) | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Decision.ActionValue`](Dao/Analysis/Decision/ActionValue.lean) | R1 Analysis | Decision | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Decision.BeliefSynthesis`](Dao/Analysis/Decision/BeliefSynthesis.lean) | R1 Analysis | Decision | Mathlib 3-ax | — | spine | — |
+| [`Dao.Analysis.Decision.BelievableWords`](Dao/Analysis/Decision/BelievableWords.lean) | R1 Analysis | Decision | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Decision.Blackwell`](Dao/Analysis/Decision/Blackwell.lean) | R1 Analysis | Decision | Mathlib 3-ax | — | spine | `nanoda-v1` |
 | [`Dao.Analysis.Decision.DelayedQuestion`](Dao/Analysis/Decision/DelayedQuestion.lean) | R1 Analysis | Decision | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Decision.FutureEvidence`](Dao/Analysis/Decision/FutureEvidence.lean) | R1 Analysis | Decision | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Decision.GameEquilibrium`](Dao/Analysis/Decision/GameEquilibrium.lean) | R1 Analysis | Decision | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Decision.InformationGap`](Dao/Analysis/Decision/InformationGap.lean) | R1 Analysis | Decision | Mathlib 3-ax | — | extension | — |
+| [`Dao.Analysis.Decision.LearningCost`](Dao/Analysis/Decision/LearningCost.lean) | R1 Analysis | Decision | Mathlib 3-ax | — | extension | — |
+| [`Dao.Analysis.Decision.ListenerLoss`](Dao/Analysis/Decision/ListenerLoss.lean) | R1 Analysis | Decision | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Decision.PrivateRisk`](Dao/Analysis/Decision/PrivateRisk.lean) | R1 Analysis | Decision | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Decision.ProbeControl`](Dao/Analysis/Decision/ProbeControl.lean) | R1 Analysis | Decision | Mathlib 3-ax | — | extension | `nanoda-v1` |
 | [`Dao.Analysis.Decision.ReadBudget`](Dao/Analysis/Decision/ReadBudget.lean) | R1 Analysis | Decision | Mathlib 3-ax | — | extension | — |

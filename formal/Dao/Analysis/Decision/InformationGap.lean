@@ -54,7 +54,7 @@ theorem posteriorJointIdentity (y : Y) (z : Z) :
   refine Finset.sum_congr rfl fun x _ => ?_
   rw [← mul_assoc, bayesRecoverJointIdentity]
 
-private theorem sumJoint (r : X → ℝ) :
+theorem sumJoint (r : X → ℝ) :
     ∑ y, ∑ x, μ.w x * (K x).w y * r x = ∑ x, μ.w x * r x := by
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl fun x _ => ?_
@@ -130,7 +130,7 @@ theorem gapZeroIff : gap μ P K = 0 ↔ Preserved μ P K := by
 
 def reward (u : Z → ℝ) (p : FinDist Z) : ℝ := ∑ z, p.w z * u z
 
-private theorem rewardJoint (u : Z → ℝ) (y : Y) :
+theorem rewardJoint (u : Z → ℝ) (y : Y) :
     (pushKernel K μ).w y * reward u (posterior μ P K y) =
       ∑ x, μ.w x * (K x).w y * reward u (P x) := by
   unfold reward

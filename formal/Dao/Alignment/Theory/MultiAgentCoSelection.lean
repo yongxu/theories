@@ -5,6 +5,7 @@ import Dao.Core.Kernel.Observation
 import Dao.Core.Kernel.Boundaries
 import Dao.Core.Dissipation.QuasiMetric
 import Dao.Core.Structure.OrderAndCycles
+import Dao.Core.Communication.SharedSigns
 import Dao.Alignment.Theory.CoAlignment
 import Dao.Alignment.Theory.DecentralizedCompat
 import Dao.Alignment.Theory.DecentralizedCellWitnesses
@@ -32,7 +33,8 @@ zero `Classical`, zero `sorry`) formalization closing `Q10`, `Q13`, and `Q15`:
      and symbol-swap (`SymbolSym`) symmetry:
    - `symmetricRuleNeverBreaksDisagreement`: every doubly symmetric deterministic adoption rule
      (`AgentSym ∧ SymbolSym`) traps symmetric disagreement inside `ViabilityKernel` forever
-     (never reaches consensus);
+     (never reaches consensus). It is a case of `Dao.Core.Communication.SharedSigns.fixedStays`;
+     `evenSplitStays` there is the same for any parties and any renaming that moves every sign;
    - `rotatingOrderConvergesWithoutDominance`: initial-speaker tie-break (`#[]`, both starting
      phases): step 1 copies `s₀.speaker`'s symbol to the other agent and locks `pair` forever
      (later turns only toggle `speaker`; preserves `SymbolSym`, not iterative negotiation).
@@ -57,6 +59,7 @@ open Dao.Core.Kernel.Observation
 open Dao.Core.Kernel.Boundaries
 open Dao.Core.Dissipation.QuasiMetric
 open Dao.Core.Structure.OrderAndCycles
+open Dao.Core.Communication.SharedSigns (fixedStays)
 open Dao.Alignment.Theory.CoAlignment
 open Dao.Alignment.Theory.DecentralizedCompat
 open Dao.Alignment.Theory.DecentralizedCellWitnesses
@@ -436,26 +439,23 @@ private theorem antiSwapImpliesDisagree {s : CodePair} (h : antiSwapInvariant s)
 For ANY deterministic symbol adoption rule `rule : CodePair → CodePair` satisfying simultaneous
 agent-swap symmetry (`AgentSym rule`) and symbol-swap symmetry (`SymbolSym rule`), the symmetric
 disagreement state `⟨.form0, .form1⟩` remains in `ViabilityKernel (adoptProcess rule) CodeDisagree`
-forever and never reaches consensus along any finite path or infinite run. -/
+forever and never reaches consensus along any finite path or infinite run.
+This is `fixedStays` for one relation: `t` is `s` with both agents and both symbols swapped. A doubly
+symmetric rule respects it, so every later pair is still related to itself. This needs a rule with one
+outcome (`SharedSigns.eitherOrderSettles`) and no symbol that the swap leaves alone
+(`SharedSigns.thirdSignSettles`). With two agents every disagreement is exactly even. -/
 theorem symmetricRuleNeverBreaksDisagreement (rule : CodePair → CodePair)
     (hAgent : AgentSym rule) (hSymbol : SymbolSym rule) :
     ViabilityKernel (adoptProcess rule) CodeDisagree symmetricDisagreeInit ∧
     (∀ t, Reach (adoptProcess rule) symmetricDisagreeInit t → ¬ CodeConsensus t) ∧
     (∀ r : Run (adoptProcess rule), r.state 0 = symmetricDisagreeInit →
       ∀ n, CodeDisagree (r.state n)) := by
-  have hInv : Invariant (adoptProcess rule) antiSwapInvariant := by
-    intro s _ t hStep hAnti
-    change t = rule s at hStep
-    subst hStep
-    unfold antiSwapInvariant at hAnti ⊢
-    calc
-      swapAgents (swapSymbols (rule s))
-          = swapAgents (rule (swapSymbols s)) := congrArg swapAgents (hSymbol s).symm
-      _ = rule (swapAgents (swapSymbols s)) := (hAgent (swapSymbols s)).symm
-      _ = rule s := congrArg rule hAnti
-  have hInitAnti : antiSwapInvariant symmetricDisagreeInit := rfl
+  have hRespects : ∀ s t, swapAgents (swapSymbols s) = t →
+      swapAgents (swapSymbols (rule s)) = rule t := by
+    rintro s _ rfl
+    exact (congrArg swapAgents (hSymbol s).symm).trans (hAgent (swapSymbols s)).symm
   have hViabAnti : ViabilityKernel (adoptProcess rule) antiSwapInvariant symmetricDisagreeInit :=
-    fun t hr => hInv.reach hr hInitAnti
+    fun _ hr => fixedStays (R := fun s t => swapAgents (swapSymbols s) = t) hRespects rfl hr
   have hViabDis : ViabilityKernel (adoptProcess rule) CodeDisagree symmetricDisagreeInit :=
     ViabilityKernel.mono (fun _ h => antiSwapImpliesDisagree h) hViabAnti
   refine ⟨hViabDis, fun t hr hCons => hViabDis t hr hCons, fun r hStart n => ?_⟩

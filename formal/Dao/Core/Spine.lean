@@ -29,6 +29,7 @@ import Dao.Core.Structure.SurgicalIntervention
 import Dao.Core.Structure.SymmetryComposition
 import Dao.Core.Structure.TransformDynamicsBridge
 import Dao.Core.Structure.UnifiedDynamicsBus
+import Dao.Core.Structure.Vocabulary
 import Dao.Core.Structure.ZiOperator
 import Dao.Core.Communication.AdaptiveSerialSync
 import Dao.Core.Communication.Segments
@@ -41,6 +42,7 @@ import Dao.Core.Communication.OperatorGenesis
 import Dao.Core.Communication.ProbeCycle
 import Dao.Core.Communication.RepairEvidence
 import Dao.Core.Communication.SerialStream
+import Dao.Core.Communication.SharedSigns
 
 /-!
 # Core theory
