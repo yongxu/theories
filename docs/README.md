@@ -40,7 +40,7 @@
 
 1. **先走 10 分钟活入口或查账本边界**：打开 [`还来得及吗？`](LIVING-SEED.zh.md#is-it-still-timely) 跑通 10 分钟实据温度计，或打开 [`docs/LOOP.md`](LOOP.md)，3 分钟看清哪些核验已落地、哪些真实难题仍敞开。
 2. **理解两道不可逾越的认识论边界**：读 [`formal/Dao/Core/Kernel/FiniteLog.lean`](../formal/Dao/Core/Kernel/FiniteLog.lean)（模世之界 `验 ⊭`）与 [`THEWAY.md`](../THEWAY.md) / [`formal/Dao/Core/Kernel/Boundaries.lean`](../formal/Dao/Core/Kernel/Boundaries.lean)（律义之界 `独 ⊭`）。
-3. **带记忆进入全景，避开已知红牌**：用 `python3 -B -O history/query.py --red-cards --limit 10` 或 [`dead-ends-and-retractions.zh.md`](../history/archaeology/ledgers/dead-ends-and-retractions.zh.md) 扫过 `DE-01..DE-33` 永久禁区，再用 `python3 -B -O history/query.py <关键词>` 检索历史组件与退休声明（`RET-*`）。
+3. **带记忆进入全景，避开已知红牌**：用 `python3 -B -O history/query.py --red-cards --limit 10` 或 [`dead-ends-and-retractions.zh.md`](../history/archaeology/ledgers/dead-ends-and-retractions.zh.md) 扫过 `DE-01..DE-40` 永久禁区，再用 `python3 -B -O history/query.py <关键词>` 检索历史组件与退休声明（`RET-*`）。
 
 ---
 

@@ -5,7 +5,7 @@ Pure Python 3.11+ standard library only; safe under ``python3 -B -O``
 (ZERO bare ``assert`` statements, ZERO floating-point literals).
 
 Five views, one command (``--all`` searches all of them):
-  1. Atlas       ``history/archaeology/data/atlas.json`` (curated cards, ``DE-01..DE-33`` red cards,
+  1. Atlas       ``history/archaeology/data/atlas.json`` (curated cards, ``DE-01..DE-40`` red cards,
                  per-card ``status`` / ``resolved_by`` verdict freshness)
   2. Pieces      ``history/pieces/MANIFEST.json`` (unpacked, sanitized source files)
   3. Branches    ``history/branches/MANIFEST.json`` (diff overlays of unmerged branches)
@@ -35,6 +35,7 @@ import os
 from pathlib import Path
 import re
 import shlex
+import subprocess
 import sys
 
 sys.dont_write_bytecode = True
@@ -60,6 +61,7 @@ INVENTORY_PATH: Path = HISTORY_DIR / "explorations" / "INVENTORY.json"
 BRANCHES_MANIFEST_PATH: Path = HISTORY_DIR / "branches" / "MANIFEST.json"
 SALVAGE_INDEX_PATH: Path = HISTORY_DIR / "SALVAGE-INDEX.json"
 KEYS_PATH: Path = REPO_ROOT / "docs" / "KEYS.toml"
+DYNAMICS_GIT_SPEC: str = "archive/v1-final:theories/becoming/results/atlas/entries/dynamics.json"
 
 RED_CARD_ID_RE: re.Pattern[str] = re.compile(r"^DE-\d{2}$")
 
@@ -491,6 +493,86 @@ def _query_salvage_refs(
         scored.append(((rank, unique_bucket, rev_date, short_ref), raw))
     scored.sort(key=lambda pair: pair[0])
     return [entry for _key, entry in scored]
+
+
+def _extract_localized_text(val: Any) -> str:
+    if isinstance(val, str):
+        return val
+    if isinstance(val, dict):
+        parts = [str(v) for v in val.values() if isinstance(v, str) and v.strip()]
+        return " ".join(parts)
+    return ""
+
+
+def _load_dynamics_entries(ref_spec: str = DYNAMICS_GIT_SPEC) -> list[dict[str, Any]]:
+    """Read dynamics.json on demand via read-only `git show`; returns [] if ref is unavailable."""
+    try:
+        proc = subprocess.run(
+            ["git", "-C", str(REPO_ROOT), "-c", "core.fsmonitor=false", "show", ref_spec],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+    except OSError:
+        return []
+    if proc.returncode != 0 or not proc.stdout.strip():
+        return []
+    try:
+        parsed = json.loads(proc.stdout)
+    except json.JSONDecodeError:
+        return []
+    if not isinstance(parsed, list):
+        return []
+    return [entry for entry in parsed if isinstance(entry, dict)]
+
+
+def _project_dynamics_card(entry: dict[str, Any]) -> dict[str, Any]:
+    decls = entry.get("declarations")
+    return {
+        "id": str(entry.get("id") or ""),
+        "name": entry.get("name") if isinstance(entry.get("name"), (dict, str)) else {},
+        "family": str(entry.get("family") or ""),
+        "mechanism": entry.get("mechanism") if isinstance(entry.get("mechanism"), (dict, str)) else {},
+        "declarations": [str(d) for d in decls] if isinstance(decls, list) else [],
+        "base": entry.get("base"),
+    }
+
+
+def _dynamics_match_rank(entry: dict[str, Any], terms: tuple[str, ...]) -> int | None:
+    if not terms:
+        return 0
+    entry_id = str(entry.get("id") or "").lower()
+    family = str(entry.get("family") or "").lower()
+    if entry_id in terms or family in terms:
+        return 0
+    name_text = _extract_localized_text(entry.get("name")).lower()
+    if _has(entry_id, terms) or _has(name_text, terms):
+        return 1
+    decls = [str(d).lower() for d in (entry.get("declarations") or [])]
+    if any(_has(d, terms) for d in decls):
+        return 2
+    mech_text = _extract_localized_text(entry.get("mechanism")).lower()
+    base_text = str(entry.get("base") or "").lower()
+    if _has(mech_text, terms) or _has(base_text, terms):
+        return 3
+    return None
+
+
+def _query_dynamics_cards(
+    entries: list[dict[str, Any]],
+    *,
+    query: str,
+) -> list[dict[str, Any]]:
+    terms = _expand_terms(query)
+    scored: list[tuple[tuple[int, str, str], dict[str, Any]]] = []
+    for entry in entries:
+        rank = _dynamics_match_rank(entry, terms)
+        if rank is None:
+            continue
+        card = _project_dynamics_card(entry)
+        scored.append(((rank, card["family"], card["id"]), card))
+    scored.sort(key=lambda pair: pair[0])
+    return [card for _key, card in scored]
 
 
 # ---------------------------------------------------------------------------
@@ -1046,6 +1128,9 @@ def _format_human_output(
     include_salvage: bool,
     salvage_total: int,
     salvage_refs: list[dict[str, Any]],
+    include_dynamics: bool,
+    dynamics_total: int,
+    dynamics_cards: list[dict[str, Any]],
     other_views: dict[str, int],
     key_hits: list[dict[str, str]],
 ) -> str:
@@ -1163,6 +1248,26 @@ def _format_human_output(
                 lines.append(f"    Inspect: {scmd}")
         lines.append("")
 
+    if include_dynamics:
+        lines.append(
+            f"Dynamics atlas ({DYNAMICS_GIT_SPEC}): {dynamics_total} matched (showing {len(dynamics_cards)}, limit {limit})"
+        )
+        for dc in dynamics_cards:
+            did = str(dc.get("id") or "")
+            dfam = str(dc.get("family") or "-")
+            dbase = str(dc.get("base") or "-")
+            dname = _extract_localized_text(dc.get("name"))
+            dmech = _extract_localized_text(dc.get("mechanism"))
+            decls = [str(d) for d in (dc.get("declarations") or [])]
+            lines.append(f"  [{did} | Family {dfam} | base={dbase}] {dname}")
+            if dmech:
+                lines.append(f"    Mechanism:    {dmech}")
+            if decls:
+                shown_decls = ", ".join(decls[:6])
+                extra_decls = f" (+{len(decls) - 6} more)" if len(decls) > 6 else ""
+                lines.append(f"    Declarations: {shown_decls}{extra_decls}")
+        lines.append("")
+
     if other_views:
         parts = ", ".join(f"{flag} ({count})" for flag, count in other_views.items())
         lines.append(
@@ -1175,6 +1280,7 @@ def _format_human_output(
         and (not include_explorations or exploration_total == 0)
         and (not include_branches or branch_total == 0)
         and (not include_salvage or salvage_total == 0)
+        and (not include_dynamics or dynamics_total == 0)
         and not other_views
     )
     if no_hits:
@@ -1273,7 +1379,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--numbered",
         action="store_true",
-        help="With --red-cards, keep only the numbered DE-01..DE-33 registry (default lists every grade-D entry).",
+        help="With --red-cards, keep only the numbered DE-01..DE-40 registry (default lists every grade-D entry).",
     )
     parser.add_argument(
         "--pieces",
@@ -1305,6 +1411,11 @@ def build_parser() -> argparse.ArgumentParser:
         "--unique-only",
         action="store_true",
         help="With --salvage/--all, restrict salvage results to unique refs (not reachable from main or archive/v1-final).",
+    )
+    parser.add_argument(
+        "--dynamics",
+        action="store_true",
+        help="Also query archive/v1-final dynamics.json card fields (id, name, family, mechanism, declarations, base) on demand via read-only git show.",
     )
     parser.add_argument(
         "--limit",
@@ -1351,6 +1462,7 @@ def main(argv: list[str] | None = None) -> int:
     include_explorations = bool(args.include_explorations or args.search_all)
     include_branches = bool(args.branches or args.search_all)
     include_salvage = bool(args.salvage or args.search_all)
+    include_dynamics = bool(args.dynamics)
 
     try:
         atlas = _load_json(ATLAS_PATH)
@@ -1442,6 +1554,12 @@ def main(argv: list[str] | None = None) -> int:
         if salvage_index
         else []
     )
+    dynamics_entries = _load_dynamics_entries() if include_dynamics else []
+    matched_dynamics = (
+        _query_dynamics_cards(dynamics_entries, query=args.query)
+        if include_dynamics
+        else []
+    )
 
     other_views: dict[str, int] = {}
     if want_hint:
@@ -1463,6 +1581,7 @@ def main(argv: list[str] | None = None) -> int:
     shown_explorations = matched_explorations[:limit]
     shown_branches = matched_branches[:limit]
     shown_salvage = matched_salvage[:limit]
+    shown_dynamics = matched_dynamics[:limit]
 
     filters_summary: dict[str, Any] = {
         "grade": list(grades),
@@ -1480,6 +1599,7 @@ def main(argv: list[str] | None = None) -> int:
         "branches": include_branches,
         "salvage": include_salvage,
         "unique_only": bool(args.unique_only),
+        "dynamics": include_dynamics,
     }
 
     if args.as_json:
@@ -1507,6 +1627,9 @@ def main(argv: list[str] | None = None) -> int:
             "salvage_total_matched": len(matched_salvage),
             "salvage_returned": len(shown_salvage),
             "salvage_refs": shown_salvage,
+            "dynamics_total_matched": len(matched_dynamics),
+            "dynamics_returned": len(shown_dynamics),
+            "dynamics_cards": shown_dynamics,
             "other_views_with_matches": other_views,
         }
         sys.stdout.write(json.dumps(payload, ensure_ascii=False, indent=2) + "\n")
@@ -1538,6 +1661,9 @@ def main(argv: list[str] | None = None) -> int:
         include_salvage=include_salvage,
         salvage_total=len(matched_salvage),
         salvage_refs=shown_salvage,
+        include_dynamics=include_dynamics,
+        dynamics_total=len(matched_dynamics),
+        dynamics_cards=shown_dynamics,
         other_views=other_views,
         key_hits=key_hits,
     )

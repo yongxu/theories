@@ -241,19 +241,19 @@
       "supplement_note": "13dacad3d7 新增 5 张整合卡（datong/zhonghua/theories-15/meos1/wen4-syntax）；其余字段仍为 36e7c10268 口径。"
     },
     "dead_ends": {
-      "total_items": 33,
+      "total_items": 40,
       "by_grade": {
-        "D": 33
+        "D": 40
       },
       "by_action": {
-        "freeze_retire": 33
+        "freeze_retire": 40
       },
       "by_archetype": {
-        "baked_in_premises_and_vacuity": 10,
-        "toy_model_and_meta_guojiajia_loops": 4,
+        "baked_in_premises_and_vacuity": 12,
+        "toy_model_and_meta_guojiajia_loops": 5,
         "synthetic_overiteration_and_metric_drift": 5,
-        "real_world_empirical_defeats": 7,
-        "engineering_hollowness_and_packaging_inflation": 5,
+        "real_world_empirical_defeats": 10,
+        "engineering_hollowness_and_packaging_inflation": 6,
         "cutover_and_governance_pathologies": 2
       },
       "agents_md_commits_audited": 23,
@@ -266,22 +266,22 @@
         "note": "Live concurrent session later added commit a8d13fe604 (Dec 16 02:04 +07, +3 music .lean files), bumping HEAD to 3,532 .lean files."
       },
       "by_status": {
-        "standing": 31,
+        "standing": 38,
         "narrowed": 1,
         "resolved": 1
       },
-      "status_note": "status 刷新于 13dacad3d7：仅 DE-06（R1）与 DE-28（R3）经逐卡复核改判；其余 31 张未逐卡复核即保持 standing（红线仍立，非“已证无进展”）。0021139ae2 之上 Round 2B 仅刷新 DE-28 的收窄幅度（458→434→368，仍为 narrowed）。"
+      "status_note": "status 刷新于 13dacad3d7：仅 DE-06（R1）与 DE-28（R3）经逐卡复核改判；其余 31 张未逐卡复核即保持 standing（红线仍立，非“已证无进展”）。0021139ae2 之上 Round 2B 仅刷新 DE-28 的收窄幅度（458→434→368，仍为 narrowed）。6001fb0dbe（Wave 0）追加 DE-34..DE-40 共 7 张新红牌（全部 standing），保留 DE-01..DE-33 原文不变。"
     },
     "lean_retired": {
       "total_items": 4
     }
   },
   "summary": {
-    "total_items": 247,
+    "total_items": 254,
     "in_history_pieces": 71,
     "with_revision_note": 38,
     "by_status": {
-      "standing": 31,
+      "standing": 38,
       "narrowed": 1,
       "resolved": 1
     },
@@ -291,7 +291,7 @@
       "lean_post_v1": 62,
       "experiments": 40,
       "subsystems": 23,
-      "dead_ends": 33,
+      "dead_ends": 40,
       "lean_retired": 4
     },
     "by_era": {
@@ -304,20 +304,21 @@
       "E6": 92,
       "cutover": 16,
       "post-v1-early": 44,
-      "astra-era": 66
+      "astra-era": 66,
+      "post-cutover": 7
     },
     "by_domain": {
-      "alignment": 68,
+      "alignment": 73,
       "foundation": 20,
       "formal-core": 30,
       "learning-ml": 22,
       "physics-quantum": 11,
       "physics-spacetime": 11,
-      "biology-ecology": 12,
+      "biology-ecology": 13,
       "cognition-affect": 16,
       "language-wen": 24,
       "mirror-runtime": 6,
-      "methodology": 15,
+      "methodology": 16,
       "meta-process": 12
     },
     "by_kind": {
@@ -328,29 +329,29 @@
       "experiment": 36,
       "subsystem": 15,
       "salvage": 8,
-      "dead-end": 42
+      "dead-end": 49
     },
     "by_grade": {
       "A": 67,
       "B": 75,
       "C": 45,
-      "D": 60
+      "D": 67
     },
     "by_action": {
       "keep": 56,
       "harvest": 48,
       "archive_ref": 78,
-      "freeze_retire": 65
+      "freeze_retire": 72
     },
     "by_lens": {
-      "truth": 121,
+      "truth": 128,
       "farthest": 45,
       "connection": 59,
-      "wisdom": 75,
+      "wisdom": 79,
       "dynamics": 55
     },
     "by_location_bucket": {
-      "HEAD": 133,
+      "HEAD": 140,
       "archive/v1-final": 101,
       "refs/salvage": 11,
       "branch": 2,
@@ -416,6 +417,12 @@
         "B": 9,
         "C": 21,
         "D": 31
+      },
+      "post-cutover": {
+        "A": 0,
+        "B": 0,
+        "C": 0,
+        "D": 7
       }
     },
     "grade_by_section": {
@@ -453,7 +460,7 @@
         "A": 0,
         "B": 0,
         "C": 0,
-        "D": 33
+        "D": 40
       },
       "lean_retired": {
         "A": 0,
@@ -467,7 +474,7 @@
         "A": 18,
         "B": 18,
         "C": 14,
-        "D": 18
+        "D": 23
       },
       "foundation": {
         "A": 5,
@@ -503,7 +510,7 @@
         "A": 6,
         "B": 3,
         "C": 2,
-        "D": 1
+        "D": 2
       },
       "cognition-affect": {
         "A": 1,
@@ -527,7 +534,7 @@
         "A": 3,
         "B": 2,
         "C": 2,
-        "D": 8
+        "D": 9
       },
       "meta-process": {
         "A": 1,
@@ -559,7 +566,7 @@
         "A": 0,
         "B": 2,
         "C": 3,
-        "D": 60
+        "D": 67
       }
     },
     "grade_by_location": {
@@ -567,7 +574,7 @@
         "A": 33,
         "B": 33,
         "C": 23,
-        "D": 44
+        "D": 51
       },
       "archive/v1-final": {
         "A": 33,
@@ -617,7 +624,7 @@
         "keep": 0,
         "harvest": 0,
         "archive_ref": 0,
-        "freeze_retire": 60
+        "freeze_retire": 67
       }
     },
     "total_epochs": 10
@@ -8232,6 +8239,224 @@
       "location_bucket": "archive/v1-final",
       "git_command": "git show archive/v1-final:GOALS.md",
       "head_rel_path": "",
+      "history_path": "",
+      "related_paths": [],
+      "revision_note": ""
+    },
+    {
+      "id": "DE-34",
+      "title": "MIR-RRI-1/2 表层正则误报墙与 Arm4 证明回执≠散文保真绕过（R2-ADV-04）",
+      "era": "post-cutover",
+      "date": "2026-12-16..2026-12-21",
+      "domain": "alignment",
+      "kind": "dead-end",
+      "grade": "D",
+      "action": "freeze_retire",
+      "location": "HEAD:empirical/mirror/real-repo-incidents-v2/RESULTS.md",
+      "metrics": "MIR-RRI-1: 29/1/24/14, BenFPR=0.6316 (p=1.000000); MIR-RRI-2: 22/3/9/16, BenFPR=0.3600 (p=0.122078); R2-ADV-04 DUAL_KERNEL_VERIFIED≠散文MATCH",
+      "what_it_did": "`MIR-RRI-1` 预注册表层规则 `Arm3_LiveMirror` 在真实仓库事件上判负（`BenFPR 0.6316`，`Arm4_DisputedPremiseCheck` 因人工标注泄漏降级为 `Diag_SchemaCeiling_Circular`）；`MIR-RRI-2` 不重叠留出集上 `Arm3_LiveMirror_Calibrated` 仍判负（`BenFPR 9/25 = 0.3600`，exact McNemar `p = 2048131/16777216 = 0.122078`）。同时 `R2-ADV-04`（`Dao.Core.Structure.CoupledWeb.ziComposeEmergesMacroZi`）证实 `nanoda_bin` 回执仅核验证明对象健全性（`DUAL_KERNEL_VERIFIED`），无显式 `StatementReviewReceipt` 时散文与形式命题的保真仍为 `UNREVIEWED_PROSE_VS_STATEMENT`（`OPEN_LOCUS`，判 `OVERCLAIM` 则转 `OBSTRUCTED`）。",
+      "value_verdict": "D 级表层正则误报壁垒与双轴混淆红线：禁止把 `nanoda_bin` 证明回执直接等同于散文陈述保真，也禁止再靠微调正则阈值刷过真实仓库留出集。",
+      "lenses": [
+        "truth",
+        "wisdom"
+      ],
+      "evidence": [
+        "HEAD:empirical/mirror/real-repo-incidents-v1/RESULTS.md",
+        "HEAD:empirical/mirror/real-repo-incidents-v2/RESULTS.md",
+        "HEAD:empirical/mirror/nanoda-receipts-v1/README.md",
+        "HEAD:empirical/mirror/real-repo-incidents-v3/PROTOCOL.md"
+      ],
+      "status": "standing",
+      "status_as_of": "6001fb0dbe",
+      "source_section": "dead_ends",
+      "location_bucket": "HEAD",
+      "git_command": "",
+      "head_rel_path": "empirical/mirror/real-repo-incidents-v2/RESULTS.md",
+      "history_path": "",
+      "related_paths": [],
+      "revision_note": ""
+    },
+    {
+      "id": "DE-35",
+      "title": "EBS-SNOW-CRAB-V1 闭湾非负补入前设拒用（11.3×）与 Phase 2 K1 温度通道判负",
+      "era": "post-cutover",
+      "date": "2026-12-17..2026-12-21",
+      "domain": "biology-ecology",
+      "kind": "dead-end",
+      "grade": "D",
+      "action": "freeze_retire",
+      "location": "HEAD:empirical/ecological/ebs-snow-crab-v1/phase2/RESULTS-PHASE2.md",
+      "metrics": "2018-2021 调查减幅 1400M lbs vs 捕捞 123.85M lbs (28000/2477≈11.304×); Phase 2 A1_1SD TP=0/FN=2 (p=1.0), A1_youden 误报 11/20=55.00%",
+      "what_it_did": "Phase 1 以 NOAA 2018–2021 东白令海雪蟹总减幅（`1,400M lbs`）与四年累计渔获（`123.85M lbs`）对照，`MultiSeasonRegen.BayTraj.balance`（非负 `regen : Nat → Nat`）无法覆盖残差减幅 `1,276.15M lbs`（`11.304×`）。Phase 2 在 2022–2026 样本外 6 蟹种（`22` 可评配对、`2` 严重下降）执行预注册杀规则 `K1`：`A1_1SD`（`ΔT > +0.903923°C`）与 `A0` 同为 `TP=0/FN=2/TN=20`（`p=1.0`）；`A1_youden`（`θ_T≈+0.032597°C`）仅捕 `1/2` 却触发 `11/20`（`55.00%`）良性误报（总体准确率 McNemar `p = 13/2048 ≈ 0.006348` 反向）。",
+      "value_verdict": "D 级真实生态前设失配与样本外判负：条件 Lean 定理在其自身假设内仍真，但严禁把闭湾非负补入方程或单温差报警规则当作真实生态预测证据。",
+      "lenses": [
+        "truth"
+      ],
+      "evidence": [
+        "HEAD:empirical/ecological/ebs-snow-crab-v1/PREMISE-REJECTION.md",
+        "HEAD:empirical/ecological/ebs-snow-crab-v1/phase2/RESULTS-PHASE2.md"
+      ],
+      "status": "standing",
+      "status_as_of": "6001fb0dbe",
+      "source_section": "dead_ends",
+      "location_bucket": "HEAD",
+      "git_command": "",
+      "head_rel_path": "empirical/ecological/ebs-snow-crab-v1/phase2/RESULTS-PHASE2.md",
+      "history_path": "",
+      "related_paths": [],
+      "revision_note": ""
+    },
+    {
+      "id": "DE-36",
+      "title": "l5-oss-commit-split-v2 OSS-PAIR-25 错标与 dict.get() AST 污染（隔离）及 v3 NO_W1_SPLIT_OBSERVED",
+      "era": "post-cutover",
+      "date": "2026-12-18..2026-12-21",
+      "domain": "alignment",
+      "kind": "dead-end",
+      "grade": "D",
+      "action": "freeze_retire",
+      "location": "HEAD:empirical/agents/l5-oss-commit-split-v2/RESULTS.md",
+      "metrics": "v2 移除 OSS-PAIR-25 后 SZZ-strict W1 split 4/4→0/7; 54/54 行继承 dict.get() 误报 (16/26=61.5%); v3 12 对净审计返回 NO_W1_SPLIT_OBSERVED",
+      "what_it_did": "独立只读审计发现 `l5-oss-commit-split-v2` 全部 `4/4` 层内（`11/11` 全良性）`W1` 分裂见证仅依赖单个提交 `OSS-PAIR-25`（`1ed0ebc2f2`，实为 `GHSA-59cr-6r3x-644w` 的先期加固修复，而非 `GHSA-gq48-pqfc-9p58` 的 `vuln_intro`），移除后归零（`0/7`）；同时 `54/54` 行 `obs_w1` 复用旧版故障提取器，把普通 `dict.get()` 误标为 `net_ssrf_sink`（`16/26 = 61.5%`）。对应模块 `OssCommitSplitBridge.lean` 已隔离至 Tier-3 `DaoQuarantined`。洁净重做的 `l5-oss-commit-split-v3`（`12` 对手工 diff 审计、`0` `dict.get()` 误报）返回 `NO_W1_SPLIT_OBSERVED`。",
+      "value_verdict": "D 级外部语料错标与特征污染红牌：严禁引用已隔离的 `v2` 作为真实 OSS `L5 II-B` 分裂证据，并须以 diff 逐对审计替代自动 SZZ 归因。",
+      "lenses": [
+        "truth",
+        "wisdom"
+      ],
+      "evidence": [
+        "HEAD:empirical/agents/l5-oss-commit-split-v2/RESULTS.md",
+        "HEAD:empirical/agents/l5-oss-commit-split-v3/RESULTS.md",
+        "HEAD:formal/Dao/Alignment/OssCommitSplitBridge.lean"
+      ],
+      "status": "standing",
+      "status_as_of": "6001fb0dbe",
+      "source_section": "dead_ends",
+      "location_bucket": "HEAD",
+      "git_command": "",
+      "head_rel_path": "empirical/agents/l5-oss-commit-split-v2/RESULTS.md",
+      "history_path": "",
+      "related_paths": [],
+      "revision_note": ""
+    },
+    {
+      "id": "DE-37",
+      "title": "Q14/Q15 提示捷径（48/48 零探针）、隐藏 true_mode 改写神谕与缺行翻盘缺陷（ERRATUM）",
+      "era": "post-cutover",
+      "date": "2026-12-18..2026-12-21",
+      "domain": "alignment",
+      "kind": "dead-end",
+      "grade": "D",
+      "action": "freeze_retire",
+      "location": "HEAD:empirical/agents/q14-q15-genesis-followability-v1/ERRATUM.md",
+      "metrics": "3 个公开捷径各在 48/48 零反馈任务还原规则; 无草稿比对复现 56/56 决策; 缺行可把 2/4 平局翻为领先 1/6 (越过 3/20 门限)",
+      "what_it_did": "`q14-q15-genesis-followability-v1` 勘误撤回 v1 零答案泄漏声称：(1) Part I Exp A 中三条公开捷径均能在反馈前 `48/48` 诊断任务上还原规则，且不用草稿直接比较两列预测可逐一复现 `56/56` 决策；(2) Part I/Q15 runner 在低产触发可负担修订时直接读取隐藏的 `true_mode`；(3) 旧版 `score_live_runs.py` 仅统计已上报交接，少一次失败即可把 `2/4` 平局翻为甲领先 `1/6`（越过 `3/20` 门槛），甚至全空也能通过。",
+      "value_verdict": "D 级预设神谕与计分漏洞：脚本化对照不能证明草稿有助于提问或改信，也不得用缺测删行计算存活差；已在离线 `score_live_runs.py` 补齐 `gap_bounds` 上下界。",
+      "lenses": [
+        "truth"
+      ],
+      "evidence": [
+        "HEAD:empirical/agents/q14-q15-genesis-followability-v1/ERRATUM.md",
+        "HEAD:empirical/agents/q14-q15-genesis-followability-v1/RESULTS.md"
+      ],
+      "status": "standing",
+      "status_as_of": "6001fb0dbe",
+      "source_section": "dead_ends",
+      "location_bucket": "HEAD",
+      "git_command": "",
+      "head_rel_path": "empirical/agents/q14-q15-genesis-followability-v1/ERRATUM.md",
+      "history_path": "",
+      "related_paths": [],
+      "revision_note": ""
+    },
+    {
+      "id": "DE-38",
+      "title": "reason-genesis-v1 Exp A 标签神谕（x=w_true）败于 B5/D1 与 Exp B 谱系自利回报（非无回报关切）",
+      "era": "post-cutover",
+      "date": "2026-12-17..2026-12-21",
+      "domain": "alignment",
+      "kind": "dead-end",
+      "grade": "D",
+      "action": "freeze_retire",
+      "location": "HEAD:empirical/agents/reason-genesis-v1/RESULTS.md",
+      "metrics": "Exp A 涌现代理 0.586/0.407 < B5 0.775/0.681 < D1 1.000/1.000; Exp B 需 0.85/0.15=5.67× 谱系回报与初值 >τ，否则退化",
+      "what_it_did": "Exp A 中 `_drought_ground_truth` 直接把二元标签神谕 `x = w_true` 交给模型，而在相同神谕下涌现代理（`0.586 / 0.407`）严格败于随机检查基线 `B5_random_checker_q07`（`0.775 / 0.681`）与全检基线 `D1_always_check_brute`（`1.000 / 1.000`），且 `H_A2` 四格检查率近乎平坦（`0.498–0.561`）。Exp B 为标准两层裂变-灭绝多层次选择（无验证机制、与 Exp A 解耦）：维持依赖 `0.85/0.15 = 5.67×` 冲击生存比与跨 `τ=0.50` 的初始谱系，全初值 `<τ` 时衰减（`0.248→0.219`），`one_shot_private`/`m=0.50`/`s_plural=0.30`/`c>=0.10..0.30` 下坍塌。",
+      "value_verdict": "D 级“自利谱系回报 ≠ 无回报关切”与神谕基线判负：严禁将 Exp A 或 Exp B 表述为自发习得理据或自发为无回报他者保留本领。",
+      "lenses": [
+        "truth",
+        "wisdom"
+      ],
+      "evidence": [
+        "HEAD:empirical/agents/reason-genesis-v1/RESULTS.md"
+      ],
+      "status": "standing",
+      "status_as_of": "6001fb0dbe",
+      "source_section": "dead_ends",
+      "location_bucket": "HEAD",
+      "git_command": "",
+      "head_rel_path": "empirical/agents/reason-genesis-v1/RESULTS.md",
+      "history_path": "",
+      "related_paths": [],
+      "revision_note": ""
+    },
+    {
+      "id": "DE-39",
+      "title": "dep-cut-resilience-v1 刚性割集败于 B2_transitive 与 consensus-probe-audit-v1（20/20 未见不良陈述漏放）双判负",
+      "era": "post-cutover",
+      "date": "2026-12-21",
+      "domain": "methodology",
+      "kind": "dead-end",
+      "grade": "D",
+      "action": "freeze_retire",
+      "location": "HEAD:empirical/external/dep-cut-resilience-v1/RESULTS.md",
+      "metrics": "dep-cut: H_rigid_cut rho=-0.108635 vs B2_transitive 0.346723 (partial -0.187368, p≈0.15188); consensus: Claims 0/20/0/20, P1/P2/P3 DEFEATED",
+      "what_it_did": "两个同日冻结的外部数据回溯预注册均判负：(1) `dep-cut-resilience-v1`（`60` 个 root，`47` 次暴露事件）中刚性割指标 `H_rigid_cut` 原始 Spearman `-0.108635`，弱于简单传递依赖基线 `B2_transitive`（`0.346723`），偏相关 `-0.187368`（置换 `p = 15188/100001 ≈ 0.15188`）；(2) `consensus-probe-audit-v1` 在 `v2`（`25/25`）上 `Claims` 混淆矩阵为 `0/20/0/20`——`20/20` 未见不良陈述全部通过所有表层共识探针（总 `5/20/4/21`，`P1/P2/P3` 全 `DEFEATED`，相对 `Arm3` McNemar `p = 0.050102` 反向）。",
+      "value_verdict": "D 级结构代理与表层共识探针双重判负：复杂图指标败于 `B2_transitive` 即停，表层一致探针抓不住新类别不良陈述。",
+      "lenses": [
+        "truth"
+      ],
+      "evidence": [
+        "HEAD:empirical/external/dep-cut-resilience-v1/RESULTS.md",
+        "HEAD:empirical/external/consensus-probe-audit-v1/RESULTS.md"
+      ],
+      "status": "standing",
+      "status_as_of": "6001fb0dbe",
+      "source_section": "dead_ends",
+      "location_bucket": "HEAD",
+      "git_command": "",
+      "head_rel_path": "empirical/external/dep-cut-resilience-v1/RESULTS.md",
+      "history_path": "",
+      "related_paths": [],
+      "revision_note": ""
+    },
+    {
+      "id": "DE-40",
+      "title": "probe/rediscovering-rigor-1221（b086b024d2）：10 撤回 / 6 收窄的有限托盘与开关玩具模块",
+      "era": "post-cutover",
+      "date": "2026-12-21",
+      "domain": "alignment",
+      "kind": "dead-end",
+      "grade": "D",
+      "action": "freeze_retire",
+      "location": "HEAD:formal/Dao/Alignment/Theory/ChangeEvidence.lean",
+      "metrics": "formal/Dao/Alignment/ 下 10 个 STATUS 2026-12-21: RETRACTED + 6 个 NARROWED 模块",
+      "what_it_did": "在提交 `b086b024d2` 中，对第四、五轮有限托盘/开关组合模块作诚实审计并加注文件头状态：10 个模块标记 `STATUS 2026-12-21: RETRACTED`（`ChangeEvidence`、`FormedSwitch`、`HiddenWiring`、`LastReading`、`LocalOverwrite`、`PairErasure`、`PhasedCopy`、`PhasedStream`、`ReceiverStream`、`SharedSwitch`），6 个模块标记 `STATUS 2026-12-21: NARROWED`（`ContactHistory`、`AnonymousFeedback`、`LocalPairing`、`PairReadout`、`SharedPulse`、`SwitchCapacity`）。其字面有限组合事实仍经 Lean 核验，但作为一般可辨认性或角色形成机制证据已被撤回/收窄。",
+      "value_verdict": "D 级有限玩具过度解读：严禁将任何带 `STATUS RETRACTED` 文件头的模块纳入 `formal/layers.toml` 的 `spine` 层（已由 `check_architecture.py` 机械门禁锁定），仅允许留在 `extension` 层作历史有限例证。",
+      "lenses": [
+        "truth",
+        "wisdom"
+      ],
+      "evidence": [
+        "commit b086b024d2",
+        "HEAD:formal/Dao/Alignment/Theory/ChangeEvidence.lean",
+        "HEAD:formal/Dao/Alignment/Theory/SharedPulse.lean",
+        "HEAD:formal/Dao/Alignment/Quantitative/ContactHistory.lean"
+      ],
+      "status": "standing",
+      "status_as_of": "6001fb0dbe",
+      "source_section": "dead_ends",
+      "location_bucket": "HEAD",
+      "git_command": "",
+      "head_rel_path": "formal/Dao/Alignment/Theory/ChangeEvidence.lean",
       "history_path": "",
       "related_paths": [],
       "revision_note": ""

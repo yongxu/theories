@@ -10,12 +10,12 @@
 | **B** | Drains beyond what couples in | 38 (8) | 耦合闭包之外的隐性耗损、外溢与重优化失血 | [`FiniteLog.lean`](../../formal/Dao/Core/Kernel/FiniteLog.lean) · [`CostlyGenerativity.lean`](../../formal/Dao/Alignment/Theory/CostlyGenerativity.lean) | `becoming` · `archive/v1-final:theories/becoming/results/atlas/families/b.md` |
 | **C** | Capture of the selection | 24 (7) | 选择俘获、规则反噬与元吸引子锁死 | [`EndogenousLockIn.lean`](../../formal/Dao/Alignment/Theory/EndogenousLockIn.lean) · [`CompoundingLockIn.lean`](../../formal/Dao/Alignment/Theory/CompoundingLockIn.lean) | `capture` · `archive/v1-final:theories/becoming/results/atlas/families/c.md` |
 | **D** | Locks of knowing | 47 (6) | 认知锁闭、训练可读面盲区与模型内不测 | [`Boundaries.lean`](../../formal/Dao/Core/Kernel/Boundaries.lean) · [`InquiryBoundary.lean`](../../formal/Dao/Alignment/Theory/InquiryBoundary.lean) | `lock` · `archive/v1-final:theories/becoming/results/atlas/families/d.md` |
-| **E** | Waiting and reciprocity | 11 (4) | 等待、暂停、互惠与先动/后动承受代价 | [`COOPERATION-AND-RENEWAL.zh.md`](COOPERATION-AND-RENEWAL.zh.md) · [`MutualReading.lean`](../../formal/Dao/Alignment/Theory/MutualReading.lean) | `reciprocity` · `archive/v1-final:theories/becoming/results/atlas/families/e.md` |
+| **E** | Waiting and reciprocity | 11 (4) | 等待、暂停、互惠与先动/后动承受代价 | [`COOPERATION-AND-RENEWAL.zh.md`](COOPERATION-AND-RENEWAL.zh.md) · [`MutualReading.lean`](../../formal/Dao/Alignment/Theory/MutualReading.lean) | `mutual` · `archive/v1-final:theories/becoming/results/atlas/families/e.md` |
 | **F** | Cycles and alternation | 26 (17) | 周期、交替、环流、超调与相位锁定 | [`MetastabilityAndFlux.lean`](../../formal/Dao/Analysis/Dynamics/MetastabilityAndFlux.lean) · [`VortexAndRepair.lean`](../../formal/Dao/Alignment/Theory/VortexAndRepair.lean) | `cycle` / `blanket` · `archive/v1-final:theories/becoming/results/atlas/families/f.md` |
 | **G** | Closure and stagnation | 20 (1) | 封闭停滞、刹车锁定与停机僵化 | [`OpenBoundaryDiscovery.lean`](../../formal/Dao/Alignment/Theory/OpenBoundaryDiscovery.lean) · [`BrakeReview.lean`](../../formal/Dao/Alignment/Theory/BrakeReview.lean) | `closure` · `archive/v1-final:theories/becoming/results/atlas/families/g.md` |
 | **H** | Kept regions, renewal, generation | 72 (14) | 保域、跨季更新、接续与生生条件 | [`MultiSeasonRegen.lean`](../../formal/Dao/Alignment/Theory/MultiSeasonRegen.lean) · [`InquiryRenewal.lean`](../../formal/Dao/Alignment/Theory/InquiryRenewal.lean) | `renewal` · `archive/v1-final:theories/becoming/results/atlas/families/h.md` |
 
-> 检索用法：在仓库根运行 `python3 -B -O history/query.py <检索词>`（加 `--all` 同步查分支与 `refs/salvage/`）；查阅完整条目用 `git show archive/v1-final:theories/becoming/results/atlas/families/<a..h>.md`。
+> 检索用法：在仓库根运行 `python3 -B -O history/query.py <检索词>`（加 `--all` 同步查分支与 `refs/salvage/`；加 `--dynamics` 只读按需检索 `archive/v1-final:theories/becoming/results/atlas/entries/dynamics.json` 卡片字段，不解包到 `HEAD`）；查阅完整条目用 `git show archive/v1-final:theories/becoming/results/atlas/families/<a..h>.md`。
 
 ## 2. 四级出口逻辑强度、`drops` 释放与不完备披露
 

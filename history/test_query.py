@@ -91,6 +91,8 @@ class HistoryQueryRegressionTests(unittest.TestCase):
             "DE-01",
             "DE-06",
             "DE-33",
+            "DE-34",
+            "DE-40",
             "EX1",
             "EX9",
             "TR2",
@@ -219,15 +221,29 @@ class HistoryQueryRegressionTests(unittest.TestCase):
         self.assertIn("diff overlays relative to each branch's merge-base", human_k)
         self.assertIn("Local recovery only", human_k)
 
-    def test_red_cards_numbered_33_and_status_freshness(self) -> None:
+    def test_red_cards_numbered_40_and_status_freshness(self) -> None:
         numbered = _run_json(["--red-cards", "--numbered", "--limit", "100"])
-        self.assertEqual(numbered["atlas_total_matched"], 33)
+        self.assertEqual(numbered["atlas_total_matched"], 40)
         ids = [it["id"] for it in numbered["items"]]
         self.assertEqual(ids[0], "DE-01")
-        self.assertEqual(ids[-1], "DE-33")
+        self.assertEqual(ids[-1], "DE-40")
 
         all_red = _run_json(["--red-cards", "--limit", "100"])
-        self.assertEqual(all_red["atlas_total_matched"], 60)
+        self.assertEqual(all_red["atlas_total_matched"], 67)
+
+        for num in range(34, 41):
+            de_id = f"DE-{num:02d}"
+            with self.subTest(de_id=de_id):
+                rc_de, out_de, err_de = _run_cli([de_id, "--limit", "1"])
+                self.assertEqual(rc_de, 0, err_de)
+                self.assertIn(de_id, out_de)
+                self.assertNotIn("No matches found.", out_de)
+                de_json = _run_json([de_id, "--limit", "1"])
+                self.assertGreaterEqual(de_json["atlas_total_matched"], 1)
+                self.assertEqual(de_json["items"][0]["id"], de_id)
+                refs_de = _run_json(["--refs", de_id, "--limit", "5"])
+                self.assertEqual(refs_de["atlas_cards"][0]["id"], de_id)
+                self.assertGreaterEqual(len(refs_de["registry"]), 1)
 
         rc06, out06, _ = _run_cli(["DE-06", "--limit", "1"])
         self.assertEqual(rc06, 0)
@@ -297,7 +313,7 @@ class HistoryQueryRegressionTests(unittest.TestCase):
 
     def test_bare_all_json_populates_piece_files(self) -> None:
         res = _run_json(["--all", "--limit", "10"])
-        self.assertEqual(res["atlas_total_matched"], 247)
+        self.assertEqual(res["atlas_total_matched"], 254)
         self.assertEqual(res["piece_files_total_matched"], 642)
         self.assertEqual(len(res["piece_files"]), 10)
         self.assertGreater(res["exploration_files_total_matched"], 0)
@@ -407,6 +423,66 @@ class HistoryQueryRegressionTests(unittest.TestCase):
         rc_ref, out_ref, _ = _run_cli(["--refs", sentinel])
         self.assertEqual(rc_ref, 0)
         self.assertIn("No references found", out_ref)
+
+    def test_salvage_index_1577_and_object_deduplication(self) -> None:
+        raw = json.loads((HISTORY_DIR / "SALVAGE-INDEX.json").read_text(encoding="utf-8"))
+        summary = raw["summary"]
+        refs = raw["refs"]
+        self.assertEqual(len(refs), 1577)
+        self.assertEqual(summary["total_refs"], 1577)
+        all_objs = {str(r["object"]) for r in refs}
+        unique_refs = [r for r in refs if r["reachability"] == "unique"]
+        unique_objs = {str(r["object"]) for r in unique_refs}
+        self.assertEqual(summary["distinct_objects"], len(all_objs))
+        self.assertEqual(summary["unique_only_refs"], len(unique_refs))
+        self.assertEqual(summary["unique_only_objects"], len(unique_objs))
+        self.assertEqual(summary["in_main_or_v1_refs"] + summary["unique_only_refs"], 1577)
+        self.assertEqual(summary["duplicate_object_refs"] + summary["distinct_objects"], 1577)
+
+        bc = _run_json(["--salvage", "branch-cleanup-20261222", "--limit", "5"])
+        self.assertEqual(bc["salvage_total_matched"], 191)
+        fq = _run_json(["--salvage", "formal-pre-retracted-quarantine-20261223", "--limit", "5"])
+        self.assertEqual(fq["salvage_total_matched"], 1)
+
+    def test_dynamics_quickref_keywords_and_readonly_dynamics_flag(self) -> None:
+        quickref_terms = (
+            "dissipation",
+            "becoming",
+            "capture",
+            "lock",
+            "mutual",
+            "cycle",
+            "blanket",
+            "closure",
+            "renewal",
+        )
+        for term in quickref_terms:
+            with self.subTest(term=term):
+                res = _run_json([term, "--limit", "3"])
+                self.assertGreater(
+                    res["atlas_total_matched"],
+                    0,
+                    f"Quickref keyword {term!r} must match at least one atlas card",
+                )
+
+        dyn_json = _run_json(["--dynamics", "mutual", "--limit", "30"])
+        self.assertGreater(dyn_json["dynamics_total_matched"], 0)
+        cards = dyn_json["dynamics_cards"]
+        self.assertGreater(len(cards), 0)
+        required_keys = {"id", "name", "family", "mechanism", "declarations", "base"}
+        self.assertTrue(required_keys.issubset(set(cards[0].keys())))
+        self.assertIn("E", {c["family"] for c in cards})
+
+        rc_h, out_h, err_h = _run_cli(["--dynamics", "mutual", "--limit", "3"])
+        self.assertEqual(rc_h, 0, err_h)
+        self.assertIn("Dynamics atlas (", out_h)
+        self.assertNotIn("No matches found.", out_h)
+
+        # Graceful fallback when ref is missing
+        self.assertEqual(
+            QUERY_MOD._load_dynamics_entries("refs/nonexistent-ref-99999:missing.json"),
+            [],
+        )
 
 
 if __name__ == "__main__":

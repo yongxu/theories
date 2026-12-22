@@ -14,7 +14,7 @@ For the [cognition, pain and learning collection](../docs/design/COGNITION-AND-P
 
 [`history/.ignore`](.ignore) contains `*`, so routine `rg` / `fd` searches skip `history/` automatically and do not flood active Alignment/Lean/Rust context with archived proofs or working notes.
 
-To query the full-history atlas, red cards (`DE-01..DE-33`), and unpacked pieces in `<0.15s` (zero dependencies, read-only, human & `--json` output via [`history/query.py`](query.py)):
+To query the full-history atlas, red cards (`DE-01..DE-40`), and unpacked pieces in `<0.15s` (zero dependencies, read-only, human & `--json` output via [`history/query.py`](query.py)):
 
 ```bash
 python3 -B -O history/query.py UmegakiDPI
@@ -52,12 +52,12 @@ Choose the view that matches your question (or search all five at once with `pyt
 
 ### View A · Era Timeline & Red-Card Archaeology (`history/archaeology/`)
 
-Start here to understand **when** an idea arose, **what** falsified or narrowed it, and **which dead ends (`DE-01..DE-33`) must not be repeated**:
+Start here to understand **when** an idea arose, **what** falsified or narrowed it, and **which dead ends (`DE-01..DE-40`) must not be repeated**:
 
 - [**One-Page Synthesis (`archaeology/README.zh.md`)**](archaeology/README.zh.md) — Ten-epoch timeline (`2021-05 → 2026-12-16`), 243-item scorecard, dual-axis rubric, and Ren's Full-Picture Ruling.
 - [**Offline Interactive Atlas (`archaeology/index.html`)**](archaeology/index.html) — Zero-dependency single-file browser (`file://`-safe) with filterable cards, direct links into unpacked `history/pieces/`, and copyable `git show` anchors.
 - [**Five Historical Lenses (`archaeology/FIVE-LENSES.zh.md`)**](archaeology/FIVE-LENSES.zh.md) — Truth, Farthest Reach, Load-Bearing Connections, System Wisdom, and Clarified Dynamics.
-- [**Red-Card Dead Ends & Retractions (`archaeology/ledgers/dead-ends-and-retractions.zh.md`)**](archaeology/ledgers/dead-ends-and-retractions.zh.md) — `DE-01..DE-33` permanent red lines.
+- [**Red-Card Dead Ends & Retractions (`archaeology/ledgers/dead-ends-and-retractions.zh.md`)**](archaeology/ledgers/dead-ends-and-retractions.zh.md) — `DE-01..DE-40` permanent red lines.
 - [**Cross-Model Independent Review (`archaeology/ledgers/cross-model-review.zh.md`)**](archaeology/ledgers/cross-model-review.zh.md) — Warm/cold GPT Astra 6.3, independent Claude Opus 5.5, and Gemini Neon audit matrix.
 
 ### View B · Missing-Piece Domain Pull (`history/pieces/`)
@@ -88,7 +88,7 @@ Retired `formal/Dao/` wrappers and stitched conjunction bundles (`RET-01` `Dao.C
 
 ### View E · Raw Archive & Salvage Index (`RAW-ARCHIVE.md` & `SALVAGE-INDEX.json`)
 
-For the ~3.5 GB raw process/transcript/log/PDF/binary archive that remains untouched in Git tags (`archive/v1-final` and `1,355` `refs/salvage/*` snapshots, **651** unique, indexed in [`SALVAGE-INDEX.json`](SALVAGE-INDEX.json) and queryable via `history/query.py --salvage`), see [`RAW-ARCHIVE.md`](RAW-ARCHIVE.md).
+For the ~3.5 GB raw process/transcript/log/PDF/binary archive that remains untouched in Git tags (`archive/v1-final` and `1,577` `refs/salvage/*` snapshots, **863** unique refs / **813** unique objects, `714` reachable, indexed in [`SALVAGE-INDEX.json`](SALVAGE-INDEX.json) and queryable via `history/query.py --salvage`), see [`RAW-ARCHIVE.md`](RAW-ARCHIVE.md).
 
 ### Wave 0 Archived Design Dossiers & Retired Protocols (`2026-12-22`)
 

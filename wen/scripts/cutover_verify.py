@@ -2048,7 +2048,7 @@ def check_history_integrity(root: Path) -> dict[str, Any]:
                     "value_verdict",
                 )
                 atlas_valid_eras = frozenset(
-                    {"pre-repo", "E1", "E2", "E3", "E4", "E5", "E6", "cutover", "post-v1-early", "astra-era"}
+                    {"pre-repo", "E1", "E2", "E3", "E4", "E5", "E6", "cutover", "post-v1-early", "astra-era", "post-cutover"}
                 )
                 atlas_valid_domains = frozenset(
                     {

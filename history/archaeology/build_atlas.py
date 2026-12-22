@@ -34,6 +34,7 @@ ERAS: tuple[str, ...] = (
     "cutover",
     "post-v1-early",
     "astra-era",
+    "post-cutover",
 )
 ERA_SET: frozenset[str] = frozenset(ERAS)
 
@@ -2231,7 +2232,7 @@ footer.page-foot {
     lean_retired: "退场归档 Lean"
   };
 
-  const ERA_ORDER = ["pre-repo", "E1", "E2", "E3", "E4", "E5", "E6", "cutover", "post-v1-early", "astra-era"];
+  const ERA_ORDER = ["pre-repo", "E1", "E2", "E3", "E4", "E5", "E6", "cutover", "post-v1-early", "astra-era", "post-cutover"];
   const ERA_LABELS = {
     "pre-repo": "前仓库 (2021–2026-08)",
     "E1": "E1 · 初期探索",
@@ -2242,7 +2243,8 @@ footer.page-foot {
     "E6": "E6 · 高速冲刺",
     "cutover": "v1.0 切仓",
     "post-v1-early": "切仓后冲刺",
-    "astra-era": "Astra 时代"
+    "astra-era": "Astra 时代",
+    "post-cutover": "切仓后近况"
   };
 
   const DOMAIN_LABELS = {
