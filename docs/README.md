@@ -40,7 +40,7 @@
 
 1. **先走 10 分钟活入口或查账本边界**：打开 [`还来得及吗？`](LIVING-SEED.zh.md#is-it-still-timely) 跑通 10 分钟实据温度计，或打开 [`docs/LOOP.md`](LOOP.md)，3 分钟看清哪些核验已落地、哪些真实难题仍敞开。
 2. **理解两道不可逾越的认识论边界**：读 [`formal/Dao/Core/Kernel/FiniteLog.lean`](../formal/Dao/Core/Kernel/FiniteLog.lean)（模世之界 `验 ⊭`）与 [`THEWAY.md`](../THEWAY.md) / [`formal/Dao/Core/Kernel/Boundaries.lean`](../formal/Dao/Core/Kernel/Boundaries.lean)（律义之界 `独 ⊭`）。
-3. **带记忆进入全景，避开已知红牌**：用 `python3 -B -O history/query.py --red-cards --limit 10` 或 [`dead-ends-and-retractions.zh.md`](../history/archaeology/ledgers/dead-ends-and-retractions.zh.md) 扫过 `DE-01..DE-40` 永久禁区，再用 `python3 -B -O history/query.py <关键词>` 检索历史组件与退休声明（`RET-*`）。
+3. **带记忆进入全景，避开已知红牌**：用 `python3 -B -O history/query.py --red-cards --limit 10` 或 [`dead-ends-and-retractions.zh.md`](../history/archaeology/ledgers/dead-ends-and-retractions.zh.md) 扫过 <!-- auto:de_range -->DE-01..DE-40<!-- /auto:de_range --> 永久禁区，再用 `python3 -B -O history/query.py <关键词>` 检索历史组件与退休声明（`RET-*`）。
 
 ---
 
@@ -132,7 +132,7 @@
 
 ---
 
-## 主论文 · Primary Papers (17 Manuscripts)
+## 主论文 · Primary Papers (<!-- auto:primary_papers -->17<!-- /auto:primary_papers --> Manuscripts)
 
 - **[KL 散度在这个世界的本质](papers/the-nature-of-kl-divergence/paper-zh.md)**（中文） · 一次观察替什么解释添了多少根据，今天的选择怎样改变后来人还能拿到的证据？[历史原件、现役证明与反例](design/INFORMATION-AND-TIME.zh.md#integration)
 - **[残差连接在这个世界的本质](papers/the-nature-of-residual-connections/paper-zh.md)**（中文） · 今天看不出的两格之差，明天谁还用得上？[六个起点的复算](papers/the-nature-of-residual-connections/verify_examples.py) · [PT2 为什么撤回必要性判断](../empirical/synthetic/pt2-revisit/README.zh.md)

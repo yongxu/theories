@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Auto-generate and verify `formal/INDEX.md` from `formal/layers.toml` + disk + ledgers.
+"""Auto-generate and verify `formal/INDEX.md` and cross-doc SSOT counters.
 
 Pure Python 3 standard library only, safe under `python3 -B -O` (zero bare `assert` statements).
 Usage:
@@ -20,21 +20,43 @@ from pathlib import Path
 
 if __package__:
     from .check_anchor_registry import LeanIndex
+    from .lean_source import reexports, scrub_lean_comments_and_strings
 else:
     from check_anchor_registry import LeanIndex
+    from lean_source import reexports, scrub_lean_comments_and_strings
 
 INDEX_REL = "formal/INDEX.md"
 LAYERS_REL = "formal/layers.toml"
 BRIDGES_LEDGER_REL = "wen/spec/bridges_ledger.json"
+DEAD_ENDS_REL = "history/archaeology/data/dead_ends.json"
+TESTS_MD_REL = "empirical/TESTS.md"
 # Receipt sets of the independent checker, each shown under its own tag.
 NANODA_RECEIPTS = {
     "nanoda-v1": "empirical/mirror/nanoda-receipts-v1/mir_rri2_head_receipts.json",
     "nanoda-v2": "empirical/mirror/nanoda-receipts-v2/alignment_boundary_receipts.json",
     "nanoda-v3": "empirical/mirror/nanoda-receipts-v3/strict_module_receipts.json",
 }
-COUNT_MARKER_FILES = ("README.md", "docs/README.md", "docs/LOOP.md")
+COUNT_MARKER_FILES = (
+    "README.md",
+    "AGENTS.md",
+    "docs/README.md",
+    "docs/LOOP.md",
+    "docs/THE-WHOLE-PICTURE.zh.md",
+    "docs/THE-WHOLE-PICTURE.md",
+    "docs/KERNEL.zh.md",
+    "docs/KERNEL.md",
+    "formal/README.md",
+    "docs/design/shengsheng-boundary/CORE-ARCHITECTURE.zh.md",
+    "docs/design/shengsheng-boundary/UNIFICATION-ARCHITECTURE.zh.md",
+)
 STATUS_HEADER_RE = re.compile(r"STATUS\s+\d{4}-\d{2}-\d{2}:\s*(RETRACTED|NARROWED)\b")
-COUNT_MARKER_RE = re.compile(r"(<!-- auto:([a-z_]+) -->)([^<]*)(<!-- /auto:\2 -->)")
+COUNT_MARKER_RE = re.compile(r"(<!-- auto:([a-z0-9_]+) -->)([^<]*)(<!-- /auto:\2 -->)")
+DECL_HINT_RE = re.compile(
+    r"(?m)^(?:private\s+|protected\s+|noncomputable\s+|partial\s+|unsafe\s+)*"
+    r"(?:def|theorem|lemma|abbrev|structure|inductive|class|opaque|axiom|constant|instance)\b"
+)
+TESTS_SUMMARY_RE = re.compile(r"There are (\d+) entries \(([^)]+)\)")
+DE_NUM_RE = re.compile(r"^DE-(\d+)$")
 
 
 def scan_status_header(raw_text: str) -> str | None:
@@ -44,27 +66,200 @@ def scan_status_header(raw_text: str) -> str | None:
     return match.group(1).lower() if match else None
 
 
-def compute_doc_counts(repo_root: Path) -> dict[str, int]:
-    """Compute deterministic repository counts used by front-door auto-sync markers."""
+def _match_prefix(mod_name: str, prefixes: list[str]) -> str | None:
+    best: str | None = None
+    for p in prefixes:
+        if mod_name == p or mod_name.startswith(p + "."):
+            if best is None or len(p) > len(best):
+                best = p
+    return best
+
+
+def _walk_dao_lean_files(dao_dir: Path) -> list[Path]:
+    lean_files: list[Path] = []
+    if dao_dir.exists():
+        for dirpath, dirnames, filenames in os.walk(dao_dir):
+            dirnames[:] = sorted(d for d in dirnames if d != ".lake")
+            for fname in sorted(filenames):
+                if fname.endswith(".lean"):
+                    lean_files.append(Path(dirpath) / fname)
+    return sorted(lean_files)
+
+
+def _compute_formal_stats(repo_root: Path) -> dict[str, int]:
+    """Compute authoritative formal counts directly from `formal/layers.toml` + `formal/Dao/**/*.lean`."""
+    formal_dir = repo_root / "formal"
+    dao_dir = formal_dir / "Dao"
+    layers_path = formal_dir / "layers.toml"
+    lean_files = _walk_dao_lean_files(dao_dir)
+
+    subns: set[tuple[str, str]] = set()
+    analysis_total = 0
+    for path in lean_files:
+        rel = path.relative_to(dao_dir).with_suffix("")
+        parts = rel.parts
+        if parts[0] in ("Test", "Tools"):
+            continue
+        if len(parts) >= 3:
+            subns.add((parts[0], parts[1]))
+        if parts[0] == "Analysis" and len(parts) >= 2:
+            analysis_total += 1
+
+    stats: dict[str, int] = {
+        "lean_total": len(lean_files),
+        "sub_namespaces": len(subns),
+        "analysis_total": analysis_total,
+    }
+    if not layers_path.is_file():
+        return stats
+
+    with layers_path.open("rb") as f:
+        layers = tomllib.load(f)
+
+    policy = layers.get("policy", {})
+    zero_prefixes = list(policy.get("zero_axiom_prefixes", []))
+    exclude_zero = set(policy.get("exclude_zero_axiom", []))
+    quarantined = set(policy.get("quarantined_modules", []))
+    zero_modules = set(policy.get("zero_axiom_modules", []))
+    legacy_exempt = set(policy.get("legacy_inj_eq_exempt", []))
+    prefix_tiers: dict[str, str] = dict(policy.get("prefix_tiers", {}))
+    tier_keys = list(prefix_tiers.keys())
+    standalone_analysis = list(policy.get("standalone_analysis_modules", []))
+    contracts = list(layers.get("declaration_contracts", []))
+
+    all_rank_prefixes: list[str] = []
+    for entry in layers.get("ranks", []):
+        all_rank_prefixes.extend(entry.get("prefixes", []))
+    test_prefixes = list(layers.get("test", {}).get("prefixes", ["Dao.Test"]))
+    tools_prefixes = list(layers.get("tools", {}).get("prefixes", ["Dao.Tools"]))
+
+    n_strict = 0
+    n_legacy = 0
+    n_mathlib = 0
+    n_quar = 0
+    n_spine = 0
+    n_ext = 0
+    n_tooling = 0
+    n_retracted = 0
+    n_narrowed = 0
+
+    for path in lean_files:
+        rel_formal = path.relative_to(formal_dir)
+        mod_name = ".".join(rel_formal.with_suffix("").parts)
+        is_test = _match_prefix(mod_name, test_prefixes) is not None
+        is_tool = _match_prefix(mod_name, tools_prefixes) is not None
+        rp = _match_prefix(mod_name, all_rank_prefixes)
+
+        if is_test or is_tool:
+            n_tooling += 1
+        elif rp is not None:
+            if mod_name in quarantined:
+                n_quar += 1
+            elif mod_name in exclude_zero:
+                tier = prefix_tiers.get(_match_prefix(mod_name, tier_keys) or "", "extension")
+                if tier == "spine":
+                    n_spine += 1
+                elif tier == "extension":
+                    n_ext += 1
+            else:
+                if _match_prefix(mod_name, zero_prefixes) is not None or mod_name in zero_modules:
+                    if mod_name in legacy_exempt:
+                        n_legacy += 1
+                    else:
+                        n_strict += 1
+                else:
+                    n_mathlib += 1
+                tier = prefix_tiers.get(_match_prefix(mod_name, tier_keys) or "", "extension")
+                if tier == "spine":
+                    n_spine += 1
+                elif tier == "extension":
+                    n_ext += 1
+
+        # Read only the first 30 lines to scan STATUS header quickly.
+        with path.open("r", encoding="utf-8", errors="replace") as fh:
+            head_lines = []
+            for _ in range(30):
+                ln = fh.readline()
+                if not ln:
+                    break
+                head_lines.append(ln)
+        status_tag = scan_status_header("".join(head_lines))
+        if status_tag == "retracted":
+            n_retracted += 1
+        elif status_tag == "narrowed":
+            n_narrowed += 1
+
+    analysis_standalone = len(standalone_analysis)
+    stats.update({
+        "strict_zero_ax": n_strict,
+        "legacy_inj_eq_ax": n_legacy,
+        "mathlib_three_ax": n_mathlib,
+        "quarantined_count": n_quar,
+        "spine_count": n_spine,
+        "extension_count": n_ext,
+        "tooling_count": n_tooling,
+        "contracts_count": len(contracts),
+        "retracted_count": n_retracted,
+        "narrowed_count": n_narrowed,
+        "analysis_standalone": analysis_standalone,
+        "analysis_connected": max(0, analysis_total - analysis_standalone),
+    })
+    return stats
+
+
+def _compute_red_card_stats(repo_root: Path) -> dict[str, int | str]:
+    """Compute red-card range & count from `history/archaeology/data/dead_ends.json`."""
+    de_file = repo_root / DEAD_ENDS_REL
+    if not de_file.is_file():
+        return {}
+    data = json.loads(de_file.read_text(encoding="utf-8"))
+    items = data.get("items", []) if isinstance(data, dict) else data
+    if not isinstance(items, list) or not items:
+        return {}
+    numbered: list[tuple[int, str]] = []
+    for item in items:
+        if isinstance(item, dict) and isinstance(item.get("id"), str):
+            m = DE_NUM_RE.match(item["id"].strip())
+            if m:
+                numbered.append((int(m.group(1)), item["id"].strip()))
+    if not numbered:
+        return {}
+    numbered.sort(key=lambda pair: pair[0])
+    return {
+        "de_range": f"{numbered[0][1]}..{numbered[-1][1]}",
+        "de_count": len(numbered),
+    }
+
+
+def _compute_empirical_stats(repo_root: Path) -> dict[str, int]:
+    """Parse empirical trial totals dynamically from `empirical/TESTS.md` lead summary line."""
+    tests_file = repo_root / TESTS_MD_REL
+    if not tests_file.is_file():
+        return {}
+    with tests_file.open("r", encoding="utf-8", errors="replace") as fh:
+        lead = "".join(fh.readline() for _ in range(25))
+    m = TESTS_SUMMARY_RE.search(lead)
+    if not m:
+        return {}
+    out: dict[str, int] = {"empirical_total": int(m.group(1))}
+    breakdown = m.group(2)
+    for key, label in (
+        ("empirical_failed", "failed"),
+        ("empirical_mixed", "mixed"),
+        ("empirical_passed", "passed"),
+    ):
+        bm = re.search(rf"\b(\d+)\s+{re.escape(label)}\b", breakdown)
+        if bm:
+            out[key] = int(bm.group(1))
+    return out
+
+
+def compute_doc_counts(repo_root: Path) -> dict[str, int | str]:
+    """Compute deterministic repository SSOT counts/ranges used by auto-sync markers."""
     papers_dir = repo_root / "docs" / "papers"
     primary_papers = (
         sum(1 for p in papers_dir.iterdir() if p.is_dir()) if papers_dir.is_dir() else 0
     )
-
-    dao_dir = repo_root / "formal" / "Dao"
-    subns: set[tuple[str, str]] = set()
-    if dao_dir.is_dir():
-        for dirpath, dirnames, filenames in os.walk(dao_dir):
-            dirnames[:] = sorted(d for d in dirnames if d != ".lake")
-            for fname in sorted(filenames):
-                if not fname.endswith(".lean"):
-                    continue
-                rel = (Path(dirpath) / fname).relative_to(dao_dir).with_suffix("")
-                parts = rel.parts
-                if parts[0] in ("Test", "Tools"):
-                    continue
-                if len(parts) >= 3:
-                    subns.add((parts[0], parts[1]))
 
     bridges_file = repo_root / BRIDGES_LEDGER_REL
     zero_axiom_bridges = 0
@@ -85,15 +280,18 @@ def compute_doc_counts(repo_root: Path) -> dict[str, int]:
         if isinstance(stable_list, list):
             stable_bridges = len(stable_list)
 
-    return {
+    counts: dict[str, int | str] = {
         "primary_papers": primary_papers,
-        "sub_namespaces": len(subns),
         "zero_axiom_bridges": zero_axiom_bridges,
         "stable_bridges": stable_bridges,
     }
+    counts.update(_compute_formal_stats(repo_root))
+    counts.update(_compute_red_card_stats(repo_root))
+    counts.update(_compute_empirical_stats(repo_root))
+    return counts
 
 
-def _apply_count_markers(text: str, counts: dict[str, int]) -> tuple[str, list[str]]:
+def _apply_count_markers(text: str, counts: dict[str, int | str]) -> tuple[str, list[str]]:
     unknown: list[str] = []
 
     def repl(match: re.Match[str]) -> str:
@@ -131,26 +329,19 @@ def check_count_markers(repo_root: Path) -> list[str]:
         if not path.is_file():
             continue
         old_text = path.read_text(encoding="utf-8")
-        new_text, unknown = _apply_count_markers(old_text, counts)
-        if unknown:
-            errors.append(
-                f"{rel}:1: unknown auto-count marker(s): {sorted(set(unknown))}"
-            )
-            continue
-        if new_text != old_text:
-            errors.append(
-                f"{rel}:1: stale auto-count marker(s) (run sync_formal_docs.py --write)"
-            )
+        for lineno, line in enumerate(old_text.splitlines(), start=1):
+            for match in COUNT_MARKER_RE.finditer(line):
+                _, key, got_val, _ = match.groups()
+                if key not in counts:
+                    errors.append(f"{rel}:{lineno}: unknown auto marker 'auto:{key}'")
+                    continue
+                expected_val = str(counts[key])
+                if got_val != expected_val:
+                    errors.append(
+                        f"{rel}:{lineno}: auto:{key} drift "
+                        f"(expected={expected_val!r}, got={got_val!r}; run sync_formal_docs.py --write)"
+                    )
     return errors
-
-
-def _match_prefix(mod_name: str, prefixes: list[str]) -> str | None:
-    best: str | None = None
-    for p in prefixes:
-        if mod_name == p or mod_name.startswith(p + "."):
-            if best is None or len(p) > len(best):
-                best = p
-    return best
 
 
 def _load_pin_tags(repo_root: Path) -> tuple[set[str], dict[str, list[str]]]:
@@ -207,6 +398,7 @@ def generate_index(repo_root: Path) -> str:
     zero_modules = set(policy.get("zero_axiom_modules", []))
     legacy_exempt = set(policy.get("legacy_inj_eq_exempt", []))
     prefix_tiers: dict[str, str] = dict(policy.get("prefix_tiers", {}))
+    tier_keys = list(prefix_tiers.keys())
     contracts = list(layers.get("declaration_contracts", []))
 
     rank_by_prefix: dict[str, tuple[int, str]] = {}
@@ -220,28 +412,36 @@ def generate_index(repo_root: Path) -> str:
     tools_prefixes = list(layers.get("tools", {}).get("prefixes", ["Dao.Tools"]))
 
     bridge_paths, nanoda_tags = _load_pin_tags(repo_root)
+    lean_files = _walk_dao_lean_files(dao_dir)
 
-    lean_files: list[Path] = []
-    if dao_dir.exists():
-        for dirpath, dirnames, filenames in os.walk(dao_dir):
-            dirnames[:] = sorted(d for d in dirnames if d != ".lake")
-            for fname in sorted(filenames):
-                if fname.endswith(".lean"):
-                    lean_files.append(Path(dirpath) / fname)
-
-    records: list[dict[str, object]] = []
-    # A declaration may keep its namespace when its implementation moves.
-    # Link a contract to the defining file, not the longest module-like prefix.
+    # Read each .lean file once; only invoke LeanIndex.parse_file on files that can define
+    # a declared contract (keeps --check well under 1s while staying exact even across moves).
+    contract_leaf_names = {c["name"].rsplit(".", 1)[-1] for c in contracts}
+    raw_by_path: dict[Path, str] = {}
+    barrels: set[str] = set()
     index = LeanIndex()
-    for path in sorted(lean_files):
-        index.parse_file(repo_root, path)
+    for path in lean_files:
+        raw = path.read_text(encoding="utf-8", errors="replace")
+        raw_by_path[path] = raw
+        rel_formal = path.relative_to(formal_dir)
+        mod_name = ".".join(rel_formal.with_suffix("").parts)
+        parts = mod_name.split(".")
+        if len(parts) == 2:
+            barrels.add(mod_name)
+        elif not DECL_HINT_RE.search(raw):
+            if reexports(scrub_lean_comments_and_strings(raw)):
+                barrels.add(mod_name)
+        if contract_leaf_names and any(leaf in raw for leaf in contract_leaf_names):
+            index.parse_file(repo_root, path)
+
     contracts_by_file: dict[str, list[dict[str, object]]] = defaultdict(list)
     for contract in contracts:
         source = index.decls.get(contract["name"])
         if source:
             contracts_by_file[source[1]].append(contract)
 
-    for path in sorted(lean_files):
+    records: list[dict[str, object]] = []
+    for path in lean_files:
         rel_repo = path.relative_to(repo_root).as_posix()
         rel_formal = path.relative_to(formal_dir)
         mod_name = ".".join(rel_formal.with_suffix("").parts)
@@ -266,24 +466,24 @@ def generate_index(repo_root: Path) -> str:
             rnum, rname = rank_by_prefix[rp]
             rank_label = f"R{rnum} {rname}"
             sort_rank = rnum
-            barrel = len(parts) == 2 or mod_name in index.barrels
+            barrel = len(parts) == 2 or mod_name in barrels
             sub_ns = "(barrel)" if barrel else ("(flat)" if len(parts) == 3 else parts[2])
             if mod_name in quarantined:
                 ax_tier = "0-ax strict (quarantined)"
                 life_tier = "quarantined"
             elif mod_name in exclude_zero:
                 ax_tier = "Meta (std 3-ax)"
-                life_tier = prefix_tiers.get(_match_prefix(mod_name, list(prefix_tiers.keys())) or "", "extension")
+                life_tier = prefix_tiers.get(_match_prefix(mod_name, tier_keys) or "", "extension")
             elif (
                 _match_prefix(mod_name, zero_prefixes) is not None
                 or mod_name in zero_modules
             ):
                 ax_tier = "0-ax legacy `.injEq`" if mod_name in legacy_exempt else "0-ax strict `#[]`"
-                tier_key = _match_prefix(mod_name, list(prefix_tiers.keys())) or ""
+                tier_key = _match_prefix(mod_name, tier_keys) or ""
                 life_tier = prefix_tiers.get(tier_key, "extension")
             else:
                 ax_tier = "Mathlib 3-ax"
-                tier_key = _match_prefix(mod_name, list(prefix_tiers.keys())) or ""
+                tier_key = _match_prefix(mod_name, tier_keys) or ""
                 life_tier = prefix_tiers.get(tier_key, "extension")
         else:
             rank_label = "Unclassified"
@@ -301,7 +501,7 @@ def generate_index(repo_root: Path) -> str:
         else:
             contract_str = "—"
 
-        status_tag = scan_status_header(path.read_text(encoding="utf-8", errors="replace"))
+        status_tag = scan_status_header(raw_by_path[path])
         tags: list[str] = []
         if mod_name in quarantined:
             tags.append("`quarantined`")
@@ -411,8 +611,8 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[2])
     mode = parser.add_mutually_exclusive_group(required=True)
-    mode.add_argument("--write", action="store_true", help=f"Write {INDEX_REL}")
-    mode.add_argument("--check", action="store_true", help=f"Verify {INDEX_REL} is up to date")
+    mode.add_argument("--write", action="store_true", help=f"Write {INDEX_REL} and sync auto markers")
+    mode.add_argument("--check", action="store_true", help=f"Verify {INDEX_REL} and all SSOT auto markers")
     args = parser.parse_args(argv)
 
     repo_root = args.root.resolve()
@@ -427,16 +627,16 @@ def main(argv: list[str] | None = None) -> int:
             print(f"synced count markers in {', '.join(updated_docs)}")
         return 0
 
+    errors: list[str] = []
     if not out_path.is_file():
-        print(f"{INDEX_REL}:1: missing auto-generated index (run sync_formal_docs.py --write)", file=sys.stderr)
-        return 1
-    actual = out_path.read_text(encoding="utf-8")
-    if actual != expected:
-        print(f"{INDEX_REL}:1: stale auto-generated index (run sync_formal_docs.py --write)", file=sys.stderr)
-        return 1
-    marker_errors = check_count_markers(repo_root)
-    if marker_errors:
-        for err in marker_errors:
+        errors.append(f"{INDEX_REL}:1: missing auto-generated index (run sync_formal_docs.py --write)")
+    else:
+        actual = out_path.read_text(encoding="utf-8")
+        if actual != expected:
+            errors.append(f"{INDEX_REL}:1: stale auto-generated index (run sync_formal_docs.py --write)")
+    errors.extend(check_count_markers(repo_root))
+    if errors:
+        for err in errors:
             print(err, file=sys.stderr)
         return 1
     return 0

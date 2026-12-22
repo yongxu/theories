@@ -135,7 +135,7 @@
 
 **开工前快速认路（防失忆、避过家家，把心力留给真问题与真实智慧）：**
 1. 快速对照 [对齐诚实核对账本](docs/LOOP.md)（作为防漂移的自检工具，看清哪些对齐论断已有实据、哪些真实欠账仍敞开——不把账本本身当成要反复刷的目标）；
-2. 扫过 [红牌禁区登记簿](history/archaeology/ledgers/dead-ends-and-retractions.zh.md)（`DE-01..DE-33`，避免重演过家家或复活已证伪假设）；
+2. 扫过 [红牌禁区登记簿](history/archaeology/ledgers/dead-ends-and-retractions.zh.md)（<!-- auto:de_range -->DE-01..DE-40<!-- /auto:de_range -->，避免重演过家家或复活已证伪假设）；
 3. 查阅历史证明、论文、图谱与 `refs/salvage/*` 时，直接运行 `python3 -B -O history/query.py <关键词>`（如 `--red-cards --limit 10`、`--pieces --grade A`、`--branches kernel0` 或 `--salvage --unique-only`）并翻阅 [history/pieces/](history/pieces/MANIFEST.json) 与 [history/branches/](history/branches/README.md)（因 `history/.ignore` 默认静音，全文检索请用 `rg --no-ignore "<pattern>" history/`；严禁现役代码直接导入或依赖 `history/`）。
 
 - [全景八行地图](docs/README.md) · [对齐诚实核对账本](docs/LOOP.md) · [原问回看与偏题审计](docs/ORIGINAL-QUESTIONS-AUDIT.zh.md) · [历史组件与考古图谱](history/README.md) · [冻结探索档案（2026-12-12–16）](history/explorations/direction-review-20261216/README.md)

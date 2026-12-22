@@ -3,7 +3,7 @@
 > **基线与状态**：基于 `main @ cb6784e46a`（2026-12-17）· 本文件为 **Phase 1 合一架构规格**（尚未合入 Phase 2 `formal/Dao/Alignment/ShengshengBoundary.lean`）。  
 > **直接回答 Ren 之问**：*「我不是很确定计划是否真正地合一了，但是我们要带着意识去大规模地推进它，然后看我们最终的合一会怎样的完成。一旦它合一了，我们会知道。」*  
 > **对抗压测**：本规格吸收了五条并行线现场实作与发现（`ShengshengSkeleton` [`8cda07f4`]、`ShengshengDynamics` [`dd5caf9e`]、`shengsheng_thermometer.py` [`5fc7e757`]、`WEN-BRIDGE-MAP.zh.md` [`a3a149b5`]），并经过两轮独立 **GPT-6.3-Astra（`high`）** 对抗审查——**直接推翻了初稿中 4 处过度宣称与量词/缺前提漏洞，并锁定了 Phase 2 的最小非虚跨半部适配路线**。
-> **核心锚点**：[`CORE-ARCHITECTURE.zh.md`](CORE-ARCHITECTURE.zh.md) · [`README.zh.md`](README.zh.md) · [`WEN-BRIDGE-MAP.zh.md`](WEN-BRIDGE-MAP.zh.md) · [`docs/LOOP.md`](../../LOOP.md) · [`DE-01..DE-40`](../../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md) · [`TESTS.zh.md`](../../../empirical/TESTS.zh.md)
+> **核心锚点**：[`CORE-ARCHITECTURE.zh.md`](CORE-ARCHITECTURE.zh.md) · [`README.zh.md`](README.zh.md) · [`WEN-BRIDGE-MAP.zh.md`](WEN-BRIDGE-MAP.zh.md) · [`docs/LOOP.md`](../../LOOP.md) · [<!-- auto:de_range -->DE-01..DE-40<!-- /auto:de_range -->](../../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md) · [`TESTS.zh.md`](../../../empirical/TESTS.zh.md)
 
 ---
 
