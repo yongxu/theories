@@ -28,7 +28,7 @@
 | `N_HELD_OUT` | `24` | Paired held-out seeds `70001..70024` (dev seeds: `1, 2, 3`). |
 | `FLOOR` | `4` | Absorbing bankruptcy reserve floor (`r_h < FLOOR => alive = False, r_h = 0`). |
 | `INIT_RES_MIN` / `INIT_RES_MAX` | `16` / `20` | Per-`(seed, h)` uniform integer initial reserve. |
-| `RESERVE_CAP` | `40` | Storage ceiling across all arms. |
+| `RESERVE_CAP` | `220` | Non-saturating storage ceiling across all arms (avoids clipping reserve tax in `ArmE`). |
 | `CALM_SURPLUS` | `3` | Nominal per-tick net surplus before partner upkeep (`12 - 9 = 3`). |
 | `SHOCK_VALUES` | `(-1, 0, +1)` | Symmetric i.i.d. uniform integer surplus shock per `(seed, h, t)`. |
 | `UPKEEP_AFFORDABLE` | `2` | Per-tick partner upkeep (`2 <= 3 = CALM_SURPLUS`). |
