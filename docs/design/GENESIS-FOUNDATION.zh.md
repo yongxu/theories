@@ -59,26 +59,26 @@ Astra 的批评明确提醒我们：历史上多处过宣源于把四个不同�
 ### 3.1 Seam A：「被动涌现」→「换境后主动探测与重学」
 
 - **断缝所在**：Pillar 2（`WM3`）与 Pillar 3（`LAB12` / `Exp 2` / `Exp 3A`）在固定分布下能涌现组合编码或保留正交特征，但面对**未预告的正交体制切换**时，冻结读出无法恢复已坍缩方向；而 Pillar 6（`PC1`）又证明了即使想重学，也面临真实的运营成本与破产门槛（`reserve_floor`）。Pillar 1 里的主动更新器则依赖作者预给备选规则。
-- **形式化桥接（计划汇合路径）**：[`formal/Dao/Alignment/Theory/GenesisSeamBridge.lean`](../../formal/Dao/Alignment/Theory/GenesisSeamBridge.lean)（由 `genesis-formal` 在独立工作树构建，严格 `#[]` 零公理）：
+- **形式化桥接（已合入 `main`）**：[`formal/Dao/Alignment/Theory/GenesisSeamBridge.lean`](../../formal/Dao/Alignment/Theory/GenesisSeamBridge.lean)（严格 `#[]` 零公理）：
   - `frozenReadoutCannotRecoverOrthogonalShift`：若表征在 Phase 1 坍缩了原本不活跃的正交坐标 $u_2$，换境后出现 `FiberSplit`，无论怎样调整输出权重都无法分开新状态；
   - `retainedResidualActiveRelearningIff` 与 `pc1RelearningBankruptcyWitness`：保留正交残差后，主动探测能在预算内恢复新体制，**当且仅当**初始储备覆盖 `shiftSurpriseLoss + probeCost + floorMargin`；给出仅差 1 单位即在恢复前破产的显式见证（接通 `PC1`）。
-- **透明从零实证（计划汇合路径）**：[`empirical/synthetic/genesis-seam-a-v1/RESULTS.md`](../../empirical/synthetic/genesis-seam-a-v1/RESULTS.md)（由 `genesis-seam-a-lab` 预注册执行，零预训练 LLM、零任务规则菜单、零 $U_1/U_2/T_{\text{shift}}$ 泄漏，20 留出配对种子 `50001..50020`）：
+- **透明从零实证（已合入 `main`，预注册 `9326105c06` + 单次留出实跑 `f230c7edbe`）**：[`empirical/synthetic/genesis-seam-a-v1/RESULTS.md`](../../empirical/synthetic/genesis-seam-a-v1/RESULTS.md)（零预训练 LLM、零任务规则菜单、零 $U_1/U_2/T_{\text{shift}}$ 泄漏，20 留出配对种子 `50001..50020`，总判 **`MIXED`：`3 PASS / 2 DEFEATED`**，耗时 `51.42s`）：
 
-| 预设假设 | 对照比较 | 实测结果（`PASS` / `DEFEATED`） |
+| 预设假设 | 对照比较 | 实测结果（`PASS` / `DEFEATED`，逐字保留） |
 |---|---|---|
-| `H1` | `Arm_RetainedActive` vs `B1_PassiveRandomSameBudget`（同预算、同单价） | **`[待汇合回填]`** |
-| `H2` | `Arm_RetainedActive` vs `B2_FrozenReadoutWeightOnly` | **`[待汇合回填]`** |
-| `H3` | `Arm_RetainedActive` vs `B3_ErasedResidualActive` | **`[待汇合回填]`** |
-| `H4` | `W1_UnderfundedBankruptcy`（低于 `PC1` 阈值的诚实失败墙） | **`[待汇合回填]`** |
-| `H5` | `C0_StationaryNoShift`（无换境时的诚实开销 / 误触发税） | **`[待汇合回填]`** |
+| `H1` | `Arm_RetainedActive` vs `B1_PassiveRandomSameBudget`（同预算、同单价） | **`DEFEATED`**（`pp_mse`: `13/20` 胜，`2.04058` vs `2.374648`，`p=34495/262144=0.131588`；`min_reserve`: `12/20` 胜，`50.601154` vs `43.122923`，`p=131975/524288=0.251722`；存活 `14/20` vs `15/20`） |
+| `H2` | `Arm_RetainedActive` vs `B2_FrozenReadoutWeightOnly` & `B3_ErasedResidualActive` | **`PASS`**（均 `20/20` 胜，final MSE `0.444056` vs `2.495753` / `2.549914`，`p=1/1048576=9.54e-7`；`B2`/`B3` 存活均为 `0/20`） |
+| `H3` | `Arm_RetainedActive` vs `B1` 的 `pp_u2 >= 0.70` 且 `p < 0.01` | **`DEFEATED`**（`pp_u2`: `12/20` 胜，`0.768644` vs `0.718907`，`p=131975/524288=0.251722`；secondary `final_u2`: `9/20` 胜，`0.986557` vs `0.976445`） |
+| `H4` | `W1_UnderfundedBankruptcy`（低于 `PC1` 阈值的诚实失败墙） | **`PASS`**（`11/0/9`，存活 `14/20` vs `3/20`，`p=1/2048=0.000488`；`W1` 破产 `17/20 = 85%`，中位破产步 `324`） |
+| `H5` | `C0_StationaryNoShift`（无换境时的诚实开销 / 误触发税） | **`PASS`**（误触发 `0/20`，探测开销 `0.0`，存活 `20/20`，与 `B1` MSE 精确持平 `0.123618`） |
 
-> **防造假声明**：上述 5 格在 `genesis-seam-a-lab` 汇合并通过独立审阅前一律保留 `[待汇合回填]` 占位，绝不提前填入估计值或 dev 种子结果。
+> **关键诚实发现**：本实验把功劳精准分清——**真正驱动从 `0/20` 到 `14–15/20` 恢复的是「保留正交残差」本身，而非各向同性球面候选池上的 QBC 主动选点**（`H1`、`H3` 未显著击败同预算随机采样的 `B1`）；另有 `median_r1_dim = 1.0`（`u1 = 0.497`, `r1_mse = 0.124`）限制。保留 `NEVER_CERTIFIED_BY_FINITE_LOGS`（`验 ⊭`）与 `PARAM_INDEP_UNDECIDABLE`（`独 ⊭`）。
 
 ### 3.2 Seam B：「压缩溢出照护」→「能力扩容后的显式边界与生效」
 
 - **断缝所在**：Pillar 4（`CompressionSpillover`）证明在有界容量下，系统会因为压缩溢出而顺带照护无直接互利回报的 `benignOneWay`（`0.977`）；但一旦能力扩容（`B ≥ K_req` 且因果可辨），选择压力会迅速恢复 `ExactFeeder` 并将单向承受者丢弃至 **`0.009`**。如果仅靠「继续维持压缩或模糊化」，既违反真实求知，也会在潜伏寄生墙（`P4B`）与稀缺墙（`P4A`）前失守。因此，扩容后的照护不能继续寄托于盲目溢出，而必须转向**显式的、可审计的、可承受异议的外部边界**。
 - **形式化桥接**：
-  - [`formal/Dao/Alignment/Theory/GenesisSeamBridge.lean`](../../formal/Dao/Alignment/Theory/GenesisSeamBridge.lean)（计划汇合路径）：
+  - [`formal/Dao/Alignment/Theory/GenesisSeamBridge.lean`](../../formal/Dao/Alignment/Theory/GenesisSeamBridge.lean)（已合入 `main`）：
     - `scalingCareTransitionDichotomy`：扩容消除压缩压力后，无约束储备最大化会抛弃 `.benignOneWay`；而安装由**未被写入捕获（`AirGapCut`）且有经费支持**的异议通道支撑的显式恢复/承接边界，可在 `oneWayUpkeep ≤ netSurplus` 时将 `.benignOneWay` 保持在 `ViabilityKernel` 内；去掉 `AirGapCut` 或资金任一条件都会制造 `FiniteLog.PrefixSplit`，致盲一切无误报警报（`splitPassesBad`）；
     - `scalingTransitionPreservesParamIndep`：是否安装该显式边界**不被动力学蕴含**（`ParamIndep.notEntails`，`独 ⊭`），仍是公共规范抉择。
   - 现行主干 [`formal/Dao/Alignment/Theory/OpenBoundaryDiscovery.lean`](../../formal/Dao/Alignment/Theory/OpenBoundaryDiscovery.lean)（已合入 `main`，严格 `#[]` 零公理，见设计注 [`OPEN-BOUNDARY-DISCOVERY.zh.md`](shengsheng-boundary/OPEN-BOUNDARY-DISCOVERY.zh.md)）：已修复 4 处 A0 建模缺陷，补充了真实无声伤害（`physicalProbeProcess`、`silencedBearerLosesViabilityWitness`）、迹耦合致命触界二难（`coupledFatalMarginProc`）、不带 `TrueFloor` 参数的 3 值恢复承诺检查器（`checkPromise`，`A3`）、流式 `RankedLearner` 与开放域极限（`A1`），以及延迟窗口充要界 `d + b + 1 ≤ w` 与心跳过期 fail-closed 翻转（`A2`）。
@@ -116,7 +116,7 @@ Astra 的批评明确提醒我们：历史上多处过宣源于把四个不同�
 ### 5.1 本透明地基确立了什么
 
 1. **清晰的机制定理（零公理 `#[]`）**：在明确写出的假设下，机检证明了容量瓶颈迫使 `FiberSplit`（组合泛化与压缩溢出共享同一几何根源）、有限前缀 refutation/certification 非对称（`验 ⊭`）、三堵失败墙、Seam A（坍缩 vs 残差重学偿付充要界）与 Seam B（扩容退化 vs 有异议通道支撑的显式边界），以及规范非蕴含（`独 ⊭`）。
-2. **可复算的透明实证与诚实失败壁垒**：从 `WM3`（`0.9889` vs `H5 0.5156`）、`LAB12`、`rediscovering-rigor-v1`（`Exp 3A/2 SUPPORTED`、`Exp 1/F5b/3B DEFEATED`）、`CS1`（`0.977 → 0.009` 及 `P4A` 稀缺 U 型失败）、`de-novo-veto v2`（`7/12 PASS, 5/12 DEFEATED`）、`signal-formation`、`PC1`（换向 `0/24`）、`PC2`（`27/32` 拖垮出借方，事后仅 `1/32` 可解），到计划汇合的 `genesis-seam-a-v1`，每一项均无预训练大模型混淆、保留全部失败记录。
+2. **可复算的透明实证与诚实失败壁垒**：从 `WM3`（`0.9889` vs `H5 0.5156`）、`LAB12`、`rediscovering-rigor-v1`（`Exp 3A/2 SUPPORTED`、`Exp 1/F5b/3B DEFEATED`）、`CS1`（`0.977 → 0.009` 及 `P4A` 稀缺 U 型失败）、`de-novo-veto v2`（`7/12 PASS, 5/12 DEFEATED`）、`signal-formation`、`PC1`（换向 `0/24`）、`PC2`（`27/32` 拖垮出借方，事后仅 `1/32` 可解），到已合入的 `genesis-seam-a-v1`（`3 PASS / 2 DEFEATED`：保留残差驱动 `0/20 → 14–15/20` 恢复，QBC 主动选点未胜同预算随机 `B1`），每一项均无预训练大模型混淆、保留全部失败记录。
 3. **不失忆、不怀旧的防漂移账本**：所有历史高光与红牌玩具同时摊开在同一张桌上，截断「靠修辞复活旧玩具」的回路。
 
 ### 5.2 什么仍然保持 `open`（绝不夸大）
