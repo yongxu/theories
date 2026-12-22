@@ -8,7 +8,7 @@ board. It relies on adversarial rewiring at every job and makes no claim of its 
 See docs/design/REDISCOVERING-CONCEPTS.zh.md#roles.
 -/
 import Dao.Alignment.Theory.SwitchCapacity
-import Dao.Alignment.Theory.FormedSwitch
+import Dao.Alignment.Quarantined.FormedSwitch
 
 set_option genInjectivity false
 set_option autoImplicit false

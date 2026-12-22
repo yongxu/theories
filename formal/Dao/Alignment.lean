@@ -109,6 +109,6 @@ import Dao.Alignment.Bridges.Mechanistic
 # Alignment, Governance, Runtime & Mechanistic Bridges (`Dao.Alignment`, Rank 3)
 
 Barrel re-exporting all active `Dao.Alignment.{Theory,Governance,Runtime,Evidence,Quantitative,Bridges}`
-modules. Tier-3 quarantined modules (`OssCommitSplitBridge`, the 10 `RETRACTED` `Theory` modules,
-and tightly coupled `SharedPulse`) are isolated in `DaoQuarantined`.
+modules. Tier-3 quarantined modules (`Dao.Alignment.Quarantined.*`: `OssCommitSplitBridge`, the 10
+`RETRACTED` `Theory` modules, and tightly coupled `SharedPulse`) are isolated in `DaoQuarantined`.
 -/

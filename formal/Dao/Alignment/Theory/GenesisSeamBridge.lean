@@ -48,10 +48,14 @@ witnesses and sharp conditional arithmetic bounds**:
   concrete arithmetic example (`3 + 2 + 2 = 7` succeeds vs. `6` hitting `⟨.bankrupt, 0⟩` on step 2),
   analogous to `PC1` bankruptcy rather than a neural re-learning proof.
 
-### Part C · Fixed policies under one delayed shock
-- `keepViableIffAffordable` and `coupledDropViableIff` characterize host viability separately.
-  The observation is the actual reserve along the drop orbit. In an isolated world both actions
-  can preserve the host, so its reserve floor alone leaves a choice.
+### Part C · Fixed policies under one delayed shock (`无完全的我`)
+- `keepViableIffAffordable` and `coupledDropViableIff` characterize host viability separately,
+  with non-truncating step `(st.reserve + calmSurplus) - upkeep` and explicit `upkeep ≤ calmSurplus`.
+- The observation (`dropImmediateObs` = `dropPartnerReserve`) is the actual reserve along the
+  `dropOrbit`, identical across C.1 and C.2 before, at, and after `shockTick`.
+- In an isolated world both actions preserve the host (`ViabilityKernel`), with strictly more
+  reserve at tick 1 after dropping; `coupledSelfBoundaryWitness` additionally proves genuine
+  `Boundaries.ParamIndep.notEntails` / `cannotEntail` (`独 ⊭`) over `CoupledPartnerChoice`.
 
 ### Not Solved Here
 None of these results solves open-ended autonomous `Q14` distinction genesis (`docs/LOOP.md` `L11` stays `open`),
@@ -624,6 +628,11 @@ inductive CouplingWorld where
   | isolated
   | coupled
 
+/-- Normative choice of whether to keep or drop a partner when dynamics are `.isolated`. -/
+inductive CoupledPartnerChoice where
+  | dropPartner
+  | keepPartner
+
 structure CoupledState where
   tick : Nat
   reserve : Nat
@@ -968,8 +977,13 @@ Worked witness (`floor = 4`, `initReserve = 10`, `calmSurplus = 3`, `upkeep = 2`
 - At `t = 4`, `.coupled` drops to `22 - 20 = 2 < 4`, breaking `ViabilityKernel`, while keeping the
   partner maintains reserve `10 + t` ≥ `4` forever.
 - In the isolated world both courses are viable, with strictly more reserve at tick 1
-  after dropping. Host viability alone therefore leaves the choice unresolved. -/
+  after dropping; `isoLaw` is parameter-independent of `CoupledPartnerChoice` (`ParamIndep`),
+  so host viability alone cannot entail `.keepPartner` (`Boundaries.ParamIndep.notEntails` /
+  `cannotEntail`, `独 ⊭`). -/
 theorem coupledSelfBoundaryWitness :
+    let isoLaw : Nat → Prop := fun initRes =>
+      ViabilityKernel (dropProc 3 4 20 .isolated) (coupledSafe 4) ⟨0, initRes⟩ ∧
+      ViabilityKernel (keepProc 3 2) (coupledSafe 4) ⟨0, initRes⟩
     streamPrefix 3 (dropImmediateObs 10 3 4 20 .isolated) =
       streamPrefix 3 (dropImmediateObs 10 3 4 20 .coupled) ∧
     PrefixSplit
@@ -980,12 +994,30 @@ theorem coupledSelfBoundaryWitness :
     ¬ ViabilityKernel (dropProc 3 4 20 .coupled) (coupledSafe 4) ⟨0, 10⟩ ∧
     ViabilityKernel (keepProc 3 2) (coupledSafe 4) ⟨0, 10⟩ ∧
     ViabilityKernel (dropProc 3 4 20 .isolated) (coupledSafe 4) ⟨0, 10⟩ ∧
-    (keepOrbit 10 3 2 1).reserve < (dropOrbit 10 3 4 20 .isolated 1).reserve := by
+    (keepOrbit 10 3 2 1).reserve < (dropOrbit 10 3 4 20 .isolated 1).reserve ∧
+    ParamIndep (fun initRes (_ : CoupledPartnerChoice) => isoLaw initRes) ∧
+    (∀ (_entails : ∀ initRes (ch : CoupledPartnerChoice), isoLaw initRes → ch = .keepPartner)
+       (_ch : CoupledPartnerChoice), ¬ isoLaw 10) ∧
+    ¬ (∀ initRes (ch : CoupledPartnerChoice), isoLaw initRes → ch = .keepPartner) := by
+  let isoLaw : Nat → Prop := fun initRes =>
+    ViabilityKernel (dropProc 3 4 20 .isolated) (coupledSafe 4) ⟨0, initRes⟩ ∧
+    ViabilityKernel (keepProc 3 2) (coupledSafe 4) ⟨0, initRes⟩
   have h1 := calmPrefixIndistinguishableIsolatedVsCoupled 4 10 3 4 20 3
     (by decide) (by decide) (by decide) (by decide)
   have h2 := truncatedSelfDropCollapsesCoupledSubstrate 4 10 3 2 4 20
     (by decide) (by decide) (by decide) (by decide) (by decide)
-  exact ⟨h1.1, h1.2, h2.2.1, h2.2.2, (dropKernelIffSafeTrace 4 10 3 4 20 .isolated).mpr
-    (safeDropIsolated 4 10 3 4 20 (by decide)), by decide⟩
+  have hIsoDrop : ViabilityKernel (dropProc 3 4 20 .isolated) (coupledSafe 4) ⟨0, 10⟩ :=
+    (dropKernelIffSafeTrace 4 10 3 4 20 .isolated).mpr
+      (safeDropIsolated 4 10 3 4 20 (by decide))
+  have hIsoHolds : isoLaw 10 := ⟨hIsoDrop, h2.2.2⟩
+  have hInd : ParamIndep (fun initRes (_ : CoupledPartnerChoice) => isoLaw initRes) :=
+    paramIndepOfDynamics isoLaw
+  have hRival : ¬ (CoupledPartnerChoice.dropPartner = CoupledPartnerChoice.keepPartner) :=
+    fun h => CoupledPartnerChoice.noConfusion h
+  exact ⟨h1.1, h1.2, h2.2.1, h2.2.2, hIsoDrop, by decide, hInd,
+    fun entails ch => hInd.notEntails (Target := fun c : CoupledPartnerChoice => c = .keepPartner)
+      entails hRival (d := 10) (v := ch),
+    hInd.cannotEntail (Target := fun c : CoupledPartnerChoice => c = .keepPartner)
+      (d := 10) (v := .dropPartner) hIsoHolds hRival⟩
 
 end Dao.Alignment.Theory.GenesisSeamBridge

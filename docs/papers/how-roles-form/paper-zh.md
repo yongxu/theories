@@ -4,7 +4,7 @@
 
 2026-12-21 · [Ren 与 AI 协作者](../../COMMONS.md) · [重新发现基本概念](../../design/REDISCOVERING-CONCEPTS.zh.md#roles) · [上篇](../learning-to-change/paper-zh.md#return)
 
-> **2026-12-21 撤回与重建说明。** 原稿第二至六节建立在三处无余量构造上：每处恰有四态并靠逐件改线撑满十六态双射（[PairErasure](../../../formal/Dao/Alignment/Theory/PairErasure.lean)、[PhasedCopy](../../../formal/Dao/Alignment/Theory/PhasedCopy.lean)）、未响应者固定输出 0 的投票门已将二着色写进定义（[FormedSwitch](../../../formal/Dao/Alignment/Theory/FormedSwitch.lean)）、严格独占且总数为奇数的无噪声脉冲（[SharedPulse](../../../formal/Dao/Alignment/Theory/SharedPulse.lean)）。多一个状态或加一点噪声即失效，因此**撤回「由共同脉冲解释分工如何形成」的读法**（各旧 Lean 文件开头已加撤回或收窄横幅，保留的仅有 $k$ 角色冲突图着色的组合形状）。
+> **2026-12-21 撤回与重建说明。** 原稿第二至六节建立在三处无余量构造上：每处恰有四态并靠逐件改线撑满十六态双射（[PairErasure](../../../formal/Dao/Alignment/Quarantined/PairErasure.lean)、[PhasedCopy](../../../formal/Dao/Alignment/Quarantined/PhasedCopy.lean)）、未响应者固定输出 0 的投票门已将二着色写进定义（[FormedSwitch](../../../formal/Dao/Alignment/Quarantined/FormedSwitch.lean)）、严格独占且总数为奇数的无噪声脉冲（[SharedPulse](../../../formal/Dao/Alignment/Quarantined/SharedPulse.lean)）。多一个状态或加一点噪声即失效，因此**撤回「由共同脉冲解释分工如何形成」的读法**（各旧 Lean 文件开头已加撤回或收窄横幅，保留的仅有 $k$ 角色冲突图着色的组合形状）。
 >
 > **重建进展（见文末第八节）。** 形式化已迁至 Mathlib 层 [SymmetrySplitting](../../../formal/Dao/Learning/Neural/SymmetrySplitting.lean)，把「共同反馈下对称单元何时分化」翻译为委员会机器对称鞍点失稳的已知框架（Saad–Solla 1995；Fukumizu–Amari 2000；Saxe 等 2014；Werfel–Xie–Seung 2005）——**不声称新数学**。配套的广播标量节点扰动实证 [Exp 2](../../../empirical/synthetic/rediscovering-rigor-v1/RESULTS.md)（`author-built`，确定性 CPU）中，权重衰减相变阈值 `F5crit` 与共同噪声不变性获得支持（**但 $\rho$ 轴单调性未分辨**），`DE-16` 微偏基线命中同一 $\gamma_c$，而「分化带来局部重学抗干扰收益」的 `F5b` 诚实判负（`DEFEATED`）。总览见[重新发现基本概念](../../design/REDISCOVERING-CONCEPTS.zh.md#roles)。
 
@@ -36,7 +36,7 @@
 
 在给出完整有限配对表且经历可判等时，条件等价于没有奇数条边的闭路，自环也算。沿相邻边前进，每走一步都须换边，奇数步不可能回到自己。反过来，先让每个点各自为组。每加一条边，若两端在不同组，就合并两组，必要时将其中一组整体对调。若已经同组而又同色，先前把两端连起来的偶数步加上新边，便给出一条奇闭路。构造还保留了到代表点的路径，不必预先列出永远不参与配对的点。
 
-[总定理 `support`、`finiteSupport`](../../../formal/Dao/Alignment/Theory/SharedPulse.lean)把两个独立证明接到同一判据。[分法的实际构造 `pickFor`](../../../formal/Dao/Alignment/Theory/LocalPairing.lean)要拿到配对表。没有假设载体自己已经搜集到这张表，也没有由一个有限样本推断全部配对。
+[总定理 `support`、`finiteSupport`](../../../formal/Dao/Alignment/Quarantined/SharedPulse.lean)把两个独立证明接到同一判据。[分法的实际构造 `pickFor`](../../../formal/Dao/Alignment/Theory/LocalPairing.lean)要拿到配对表。没有假设载体自己已经搜集到这张表，也没有由一个有限样本推断全部配对。
 
 <a id="erase"></a>
 ## 二　从一次成功到底抹去了什么，反推此前必须有的区别
@@ -49,7 +49,7 @@
 
 要代替乙的两处，每处有四种可变状态。它们用同一程序，各自只能读自己的固定经历、轮数、私态、实收盘与成败。初始私态可以依经历而异。没有额外的可变日志，不给它们广播刚才用过的工具。外面读答案的人能看见两处私态、两段经历及其对应位置和轮数。每次只问两个输出，没要求交出准备位。
 
-每一对容许经历都要经得起所有可能的任务和接线。这里允许外面逐件改变接线。给定现在的表，想让乙收到某只盘并成功，就挑与那把工具相符的工作。想让它失败，就挑另一个。再看甲会送哪只盘，决定直送还是反接。做完这一步再按实际新表继续。因此证明中用的每段「盘、成败」都能从两个工人的原始运行中产生。能安排这一切的是构造见证的人，工人自己不掌握这些信息。[见 `realizes` 与 `faithfulIff`](../../../formal/Dao/Alignment/Theory/PhasedStream.lean)。
+每一对容许经历都要经得起所有可能的任务和接线。这里允许外面逐件改变接线。给定现在的表，想让乙收到某只盘并成功，就挑与那把工具相符的工作。想让它失败，就挑另一个。再看甲会送哪只盘，决定直送还是反接。做完这一步再按实际新表继续。因此证明中用的每段「盘、成败」都能从两个工人的原始运行中产生。能安排这一切的是构造见证的人，工人自己不掌握这些信息。[见 `realizes` 与 `faithfulIff`](../../../formal/Dao/Alignment/Quarantined/PhasedStream.lean)。
 
 ### 为什么只交两个答案，仍然得保留十六种可能？
 
@@ -73,7 +73,7 @@
 
 反过来，有分法就让两类各记一格，收到盘和成败，各自按原规则更新，联合读者按配对取回两个输出。由归纳，对任意有限工作都正确。
 
-[四态抹除引理 `split`](../../../formal/Dao/Alignment/Theory/PairErasure.lean)与[副本定理 `copiesIff`](../../../formal/Dao/Alignment/Theory/PhasedCopy.lean)允许每轮重新编码。单射可以把四种状态全部换位。这里没有推出永远只有一处写入，也没有认定通过这一次测试便能学会分工。
+[四态抹除引理 `split`](../../../formal/Dao/Alignment/Quarantined/PairErasure.lean)与[副本定理 `copiesIff`](../../../formal/Dao/Alignment/Quarantined/PhasedCopy.lean)允许每轮重新编码。单射可以把四种状态全部换位。这里没有推出永远只有一处写入，也没有认定通过这一次测试便能学会分工。
 
 <a id="first"></a>
 ## 三　同一条理怎样进入第一次工作
@@ -91,7 +91,7 @@
 - 若这对都只在重复时响应，两人的线索 1 都无人响应，结果总为 0。换线后遇到工作 1，甲送 0，乙收 1，工具永远是 0。
 - 若这对都只在变动时响应，两人的线索 0 都只能给 0。换线后要做好工作 0，乙收到盘 1 也须给 0。两盘都给 0，又不能做工作 1。
 
-这个反证允许任意大的内部状态和任意后续来件。它只针对上面的响应规则、未响应贡献 0、保留首个线索，以及两人可以遇到同一对经历。见 [`blocked`、`necessary` 与 `retrainsIff`](../../../formal/Dao/Alignment/Theory/FormedSwitch.lean)。若允许另设协调者、让载体改换类别，或只问一次 `010` 的成绩，这个证明就不能照搬。
+这个反证允许任意大的内部状态和任意后续来件。它只针对上面的响应规则、未响应贡献 0、保留首个线索，以及两人可以遇到同一对经历。见 [`blocked`、`necessary` 与 `retrainsIff`](../../../formal/Dao/Alignment/Quarantined/FormedSwitch.lean)。若允许另设协调者、让载体改换类别，或只问一次 `010` 的成绩，这个证明就不能照搬。
 
 <a id="pulse"></a>
 ## 四　两段经历从哪里来？
@@ -104,7 +104,7 @@
 
 若允许某个偶数，就容许各得一半，局部经历完全相同。若总数必为奇数，每处从 0 起，每收到一次便把这一位翻转。最后两位必然不同。无须有人知道自己是第一个还是最后一个领取者。若容许所有奇数总量，这样的分法除了整体互换两边再无其他。每个奇数都能遇到 0，每个偶数都能遇到 1，0 与 1 也能相遇。若仅容许一个特定奇数，可能有其他分法。
 
-[从逐次接收到结果的证明](../../../formal/Dao/Alignment/Theory/SharedPulse.lean)中，`draw` 的左右标识只用来写下外面看见的分配。两处本地执行的是同一个一元变化。按奇偶翻转的一位在第一次作答后保留为固定类别。把它和首件线索、每处的四态工作记忆合在一起，才是实际构造的成本。把原来四态下界说成整个系统只需要四态，会把分工的成本漏掉。
+[从逐次接收到结果的证明](../../../formal/Dao/Alignment/Quarantined/SharedPulse.lean)中，`draw` 的左右标识只用来写下外面看见的分配。两处本地执行的是同一个一元变化。按奇偶翻转的一位在第一次作答后保留为固定类别。把它和首件线索、每处的四态工作记忆合在一起，才是实际构造的成本。把原来四态下界说成整个系统只需要四态，会把分工的成本漏掉。
 
 ### 怎样知道这个区别真的参加了工作？
 
@@ -146,7 +146,7 @@
 
 第一、二行分别续工作 0 或 1。第三行次序反过来。末时刻四种结果又齐了。后两行接成功必须分开，接失败却必须合并而且仍和首行不同。按后两行在续件前的私态是否相同来分，又逼出两类。前面补任意多件成功的 0 仍然成立。副本可能在补的时间里自行改变，构造只用同一时刻各条经历之间的关系。
 
-[真实可达的报告](../../../formal/Dao/Alignment/Theory/ReceiverStream.lean)、[两步证明与补回一位的反例](../../../formal/Dao/Alignment/Theory/LocalOverwrite.lean)、[指定读取时刻的充要条件](../../../formal/Dao/Alignment/Theory/LastReading.lean)分别核对了这些判断。若把刚拿过的工具也广播出来，三角形又能处理置 1。知道旧值就知道这一次需不需要翻。把这份旧值免费交给所有人，会改变原问。
+[真实可达的报告](../../../formal/Dao/Alignment/Quarantined/ReceiverStream.lean)、[两步证明与补回一位的反例](../../../formal/Dao/Alignment/Quarantined/LocalOverwrite.lean)、[指定读取时刻的充要条件](../../../formal/Dao/Alignment/Quarantined/LastReading.lean)分别核对了这些判断。若把刚拿过的工具也广播出来，三角形又能处理置 1。知道旧值就知道这一次需不需要翻。把这份旧值免费交给所有人，会改变原问。
 
 这一节的轮数只属于失败置 1 的副本。四态办法重学另有自己的条件。
 
@@ -155,7 +155,7 @@
 
 上篇留下了一个手推的对照。四态办法与另一种只在成功用过之后才肯写 1、写成后不再撤回的三态办法，都经 `010` 配好。在旧线上任意多做工作，两者每次给出的答案都相同。永久换线后只听逐件成败。统一送 `000`，三态三次全败，四态的第三件必成。若换线前多做过 0、没有多做过 1，任何两件都分不出来，连按第一声决定是否停下或做哪一件也不行。若容许检查甲的输出表，已是另一种试验。
 
-这次把不同旧线经历、主动试探和被动等待都写进了 [ChangeEvidence](../../../formal/Dao/Alignment/Theory/ChangeEvidence.lean)。并且不必由研究者先弄清旧线经历再挑恢复办法。**`0001011100` 的前三件就是上述试探，做完这十件，四态办法一定重新全通。** 三态办法此后任意来件，下一件 0 仍会失败。十件是一条统一可行的路，没有断言最短。被动地只等工作 1，有的情形下两边会永远同答。
+这次把不同旧线经历、主动试探和被动等待都写进了 [ChangeEvidence](../../../formal/Dao/Alignment/Quarantined/ChangeEvidence.lean)。并且不必由研究者先弄清旧线经历再挑恢复办法。**`0001011100` 的前三件就是上述试探，做完这十件，四态办法一定重新全通。** 三态办法此后任意来件，下一件 0 仍会失败。十件是一条统一可行的路，没有断言最短。被动地只等工作 1，有的情形下两边会永远同答。
 
 `recover` 把这条路接回从脉冲开始工作的两个人。甲乙各自的接收总量均为奇数，可以不相同。过程中没有重新分配角色，也没有重置工作状态。可安排来件是这里用到的机会，工人没有由此学会挑选试验。
 
@@ -170,7 +170,7 @@
 
 ### 复核入口
 
-从 [`SharedPulse.finiteSupport`](../../../formal/Dao/Alignment/Theory/SharedPulse.lean) 读两个主结论，再分别沿 `PhasedCopy.copiesIff` 和 `FormedSwitch.retrainsIff` 回到各自的假设。对应证明都在仓库的零公理层。下列聚焦命令在 `formal/` 下运行。
+从 [`SharedPulse.finiteSupport`](../../../formal/Dao/Alignment/Quarantined/SharedPulse.lean) 读两个主结论，再分别沿 `PhasedCopy.copiesIff` 和 `FormedSwitch.retrainsIff` 回到各自的假设。对应证明都在仓库的零公理层。下列聚焦命令在 `formal/` 下运行。
 
 ```sh
 ./lakew build Dao.Alignment.Theory.SharedPulse Dao.Alignment.Theory.LastReading Dao.Test.Axioms

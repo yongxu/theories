@@ -9,8 +9,8 @@ states per carrier, or without per-job adversarial rewiring, that bijection fail
 does the conclusion that exactly one carrier is injective.
 See docs/design/REDISCOVERING-CONCEPTS.zh.md#roles.
 -/
-import Dao.Alignment.Theory.PairErasure
-import Dao.Alignment.Theory.PhasedStream
+import Dao.Alignment.Quarantined.PairErasure
+import Dao.Alignment.Quarantined.PhasedStream
 import Dao.Alignment.Theory.LocalPairing
 
 set_option genInjectivity false

@@ -16,8 +16,9 @@ import Dao.Analysis.Quotients.MorphismTower
 /-!
 # Spine Sharpness Matrix (`Dao.Test.SpineSharpness`)
 
-For 51 rows across the 14 spine modules, this file puts a flagship theorem next to the evidence we
-have about its premises. The relation differs from row to row, so the table names it:
+For 51 rows across 14 flagship modules (10 `spine` and 4 `extension` in `formal/layers.toml`),
+this file puts a flagship theorem next to the evidence we have about its premises. The relation
+differs from row to row, so the table names it:
 
 - **drop**: the witness lacks the named premise, keeps the others (in its statement or visibly in its
   construction), and refutes the flagship's conclusion, one conjunct of it, or that conclusion as it

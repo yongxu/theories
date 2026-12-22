@@ -15,7 +15,7 @@
     "Dao.Alignment.Governance.GovState",
     "Dao.Alignment.Governance.GovV5Contract",
     "Dao.Alignment.Governance.VoteHandoff",
-    "Dao.Alignment.OssCommitSplitBridge",
+    "Dao.Alignment.Quarantined.OssCommitSplitBridge",
     "Dao.Alignment.Quantitative.CoGovernance",
     "Dao.Alignment.Quantitative.ContactHistory",
     "Dao.Alignment.Quantitative.ContextualProgress",
@@ -36,7 +36,7 @@
     "Dao.Alignment.Theory.AcquiredReading",
     "Dao.Alignment.Theory.AnonymousFeedback",
     "Dao.Alignment.Theory.BrakeReview",
-    "Dao.Alignment.Theory.ChangeEvidence",
+    "Dao.Alignment.Quarantined.ChangeEvidence",
     "Dao.Alignment.Theory.ChangingEnds",
     "Dao.Alignment.Theory.CoAlignment",
     "Dao.Alignment.Theory.CompatBoundary",
@@ -54,22 +54,22 @@
     "Dao.Alignment.Theory.Discernment",
     "Dao.Alignment.Theory.DistinctionGenesis",
     "Dao.Alignment.Theory.EndogenousLockIn",
-    "Dao.Alignment.Theory.FormedSwitch",
+    "Dao.Alignment.Quarantined.FormedSwitch",
     "Dao.Alignment.Theory.GenerationalHandoff",
     "Dao.Alignment.Theory.GenesisSeamBridge",
     "Dao.Alignment.Theory.GuardedScalar",
     "Dao.Alignment.Theory.HandoffReports",
-    "Dao.Alignment.Theory.HiddenWiring",
+    "Dao.Alignment.Quarantined.HiddenWiring",
     "Dao.Alignment.Theory.HypergraphRegen",
     "Dao.Alignment.Theory.InquiryBoundary",
     "Dao.Alignment.Theory.InquiryRenewal",
     "Dao.Alignment.Theory.JointInquiry",
     "Dao.Alignment.Theory.KeepingOptions",
     "Dao.Alignment.Theory.LastChance",
-    "Dao.Alignment.Theory.LastReading",
+    "Dao.Alignment.Quarantined.LastReading",
     "Dao.Alignment.Theory.LearnedReading",
     "Dao.Alignment.Theory.Lineage",
-    "Dao.Alignment.Theory.LocalOverwrite",
+    "Dao.Alignment.Quarantined.LocalOverwrite",
     "Dao.Alignment.Theory.LocalPairing",
     "Dao.Alignment.Theory.MisspecifiedInquiry",
     "Dao.Alignment.Theory.MultiAgentCoSelection",
@@ -81,13 +81,13 @@
     "Dao.Alignment.Theory.OpenBoundaryDiscovery",
     "Dao.Alignment.Theory.OpenDuties",
     "Dao.Alignment.Theory.OpenProbeWall",
-    "Dao.Alignment.Theory.PairErasure",
+    "Dao.Alignment.Quarantined.PairErasure",
     "Dao.Alignment.Theory.PairReadout",
     "Dao.Alignment.Theory.Perspective",
     "Dao.Alignment.Theory.PhaseAlignmentWalls",
-    "Dao.Alignment.Theory.PhasedCopy",
-    "Dao.Alignment.Theory.PhasedStream",
-    "Dao.Alignment.Theory.ReceiverStream",
+    "Dao.Alignment.Quarantined.PhasedCopy",
+    "Dao.Alignment.Quarantined.PhasedStream",
+    "Dao.Alignment.Quarantined.ReceiverStream",
     "Dao.Alignment.Theory.RecoveryTime",
     "Dao.Alignment.Theory.RelativeAlignmentArchitecture",
     "Dao.Alignment.Theory.Retry",
@@ -96,8 +96,8 @@
     "Dao.Alignment.Theory.ScopeOfService",
     "Dao.Alignment.Theory.SelfRevision",
     "Dao.Alignment.Theory.SharedAttention",
-    "Dao.Alignment.Theory.SharedPulse",
-    "Dao.Alignment.Theory.SharedSwitch",
+    "Dao.Alignment.Quarantined.SharedPulse",
+    "Dao.Alignment.Quarantined.SharedSwitch",
     "Dao.Alignment.Theory.SignalResponse",
     "Dao.Alignment.Theory.SilentAudit",
     "Dao.Alignment.Theory.StandpointReports",
@@ -281,7 +281,7 @@
     "Dao.Learning.Neural.SymmetrySplitting"
   ],
   "module_caveats": {
-    "Dao.Alignment.OssCommitSplitBridge": [
+    "Dao.Alignment.Quarantined.OssCommitSplitBridge": [
       "quarantined"
     ],
     "Dao.Alignment.Quantitative.ContactHistory": [
@@ -290,53 +290,53 @@
     "Dao.Alignment.Theory.AnonymousFeedback": [
       "narrowed"
     ],
-    "Dao.Alignment.Theory.ChangeEvidence": [
+    "Dao.Alignment.Quarantined.ChangeEvidence": [
       "quarantined",
       "retracted"
     ],
-    "Dao.Alignment.Theory.FormedSwitch": [
+    "Dao.Alignment.Quarantined.FormedSwitch": [
       "quarantined",
       "retracted"
     ],
-    "Dao.Alignment.Theory.HiddenWiring": [
+    "Dao.Alignment.Quarantined.HiddenWiring": [
       "quarantined",
       "retracted"
     ],
-    "Dao.Alignment.Theory.LastReading": [
+    "Dao.Alignment.Quarantined.LastReading": [
       "quarantined",
       "retracted"
     ],
-    "Dao.Alignment.Theory.LocalOverwrite": [
+    "Dao.Alignment.Quarantined.LocalOverwrite": [
       "quarantined",
       "retracted"
     ],
     "Dao.Alignment.Theory.LocalPairing": [
       "narrowed"
     ],
-    "Dao.Alignment.Theory.PairErasure": [
+    "Dao.Alignment.Quarantined.PairErasure": [
       "quarantined",
       "retracted"
     ],
     "Dao.Alignment.Theory.PairReadout": [
       "narrowed"
     ],
-    "Dao.Alignment.Theory.PhasedCopy": [
+    "Dao.Alignment.Quarantined.PhasedCopy": [
       "quarantined",
       "retracted"
     ],
-    "Dao.Alignment.Theory.PhasedStream": [
+    "Dao.Alignment.Quarantined.PhasedStream": [
       "quarantined",
       "retracted"
     ],
-    "Dao.Alignment.Theory.ReceiverStream": [
+    "Dao.Alignment.Quarantined.ReceiverStream": [
       "quarantined",
       "retracted"
     ],
-    "Dao.Alignment.Theory.SharedPulse": [
+    "Dao.Alignment.Quarantined.SharedPulse": [
       "quarantined",
       "narrowed"
     ],
-    "Dao.Alignment.Theory.SharedSwitch": [
+    "Dao.Alignment.Quarantined.SharedSwitch": [
       "quarantined",
       "retracted"
     ],
@@ -2345,7 +2345,7 @@
         "Dao.Alignment.Theory.DialogueTime",
         "Dao.Alignment.Theory.InquiryBoundary",
         "Dao.Alignment.Theory.LastChance",
-        "Dao.Alignment.Theory.LastReading",
+        "Dao.Alignment.Quarantined.LastReading",
         "Dao.Alignment.Theory.SharedAttention",
         "Dao.Alignment.Theory.SilentAudit",
         "Dao.Alignment.Theory.TimelyObservation"
@@ -2396,23 +2396,23 @@
         "Dao.Alignment.Theory.Dialogue",
         "Dao.Alignment.Theory.Discernment",
         "Dao.Alignment.Theory.DistinctionGenesis",
-        "Dao.Alignment.Theory.FormedSwitch",
-        "Dao.Alignment.Theory.HiddenWiring",
+        "Dao.Alignment.Quarantined.FormedSwitch",
+        "Dao.Alignment.Quarantined.HiddenWiring",
         "Dao.Alignment.Theory.JointInquiry",
         "Dao.Alignment.Theory.LearnedReading",
-        "Dao.Alignment.Theory.LocalOverwrite",
+        "Dao.Alignment.Quarantined.LocalOverwrite",
         "Dao.Alignment.Theory.LocalPairing",
         "Dao.Alignment.Theory.MutualReading",
         "Dao.Alignment.Theory.OneShotInquiry",
-        "Dao.Alignment.Theory.PairErasure",
+        "Dao.Alignment.Quarantined.PairErasure",
         "Dao.Alignment.Theory.PairReadout",
         "Dao.Alignment.Theory.Perspective",
-        "Dao.Alignment.Theory.PhasedCopy",
-        "Dao.Alignment.Theory.PhasedStream",
-        "Dao.Alignment.Theory.ReceiverStream",
+        "Dao.Alignment.Quarantined.PhasedCopy",
+        "Dao.Alignment.Quarantined.PhasedStream",
+        "Dao.Alignment.Quarantined.ReceiverStream",
         "Dao.Alignment.Theory.SelfRevision",
-        "Dao.Alignment.Theory.SharedPulse",
-        "Dao.Alignment.Theory.SharedSwitch",
+        "Dao.Alignment.Quarantined.SharedPulse",
+        "Dao.Alignment.Quarantined.SharedSwitch",
         "Dao.Alignment.Theory.SwitchCapacity",
         "Dao.Alignment.Theory.TrayLearning",
         "Dao.Alignment.Theory.UnaskedResponse",
@@ -2580,7 +2580,7 @@
       "title": "内生锁定与可逆运行",
       "summary": "Endogenous lock-in across repeated trials contrasted with reversible runs that never lock. The quarantined ChangeEvidence example compares two hand-picked rules. They agree on the original wire and diverge after reversal. The general identifiability claim was retracted. When both sides gain a bonus while ahead and the bonus stops at a fixed round, an initial lead below the lock-in gap locks in exactly when the lock-in time comes no later than that round.",
       "modules": [
-        "Dao.Alignment.Theory.ChangeEvidence",
+        "Dao.Alignment.Quarantined.ChangeEvidence",
         "Dao.Alignment.Theory.EndogenousLockIn",
         "Dao.Alignment.Theory.ConcurrentHandoffBounds"
       ],
@@ -3315,7 +3315,7 @@
       "title": "开源提交分裂桥",
       "summary": "The v2 OssCommitSplitBridge table is quarantined after a label error and a faulty static feature (DE-36). Its calculations remain available for audit. Two later tables use matched commit pairs from other repositories. In each, a safe-labelled and a vulnerable commit share every recorded static reading, so no exact certificate reads the difference there, while a recorded run of a probe tells them apart. Such a probe helps only if it and the response fit the deadline and the budget. That the probe came before the merge is assumed by the model. The safe labels are recorded, not proved. A review found five of the sixteen in the v6 table wrong, and its split theorems use only two pairs whose attribution held.",
       "modules": [
-        "Dao.Alignment.OssCommitSplitBridge",
+        "Dao.Alignment.Quarantined.OssCommitSplitBridge",
         "Dao.Alignment.Evidence.OssCommitSplitV5Bridge",
         "Dao.Alignment.Evidence.OssCommitSplitV6Bridge"
       ],

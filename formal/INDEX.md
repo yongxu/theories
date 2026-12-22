@@ -21,18 +21,18 @@
 
 | Module | Axiom Tier | Lifecycle | Tags |
 |---|---|---|---|
-| [`Dao.Alignment.OssCommitSplitBridge`](Dao/Alignment/OssCommitSplitBridge.lean) | 0-ax strict (quarantined) | quarantined | `quarantined` |
-| [`Dao.Alignment.Theory.ChangeEvidence`](Dao/Alignment/Theory/ChangeEvidence.lean) | 0-ax strict (quarantined) | quarantined | `quarantined`, `retracted` |
-| [`Dao.Alignment.Theory.FormedSwitch`](Dao/Alignment/Theory/FormedSwitch.lean) | 0-ax strict (quarantined) | quarantined | `quarantined`, `retracted` |
-| [`Dao.Alignment.Theory.HiddenWiring`](Dao/Alignment/Theory/HiddenWiring.lean) | 0-ax strict (quarantined) | quarantined | `quarantined`, `retracted` |
-| [`Dao.Alignment.Theory.LastReading`](Dao/Alignment/Theory/LastReading.lean) | 0-ax strict (quarantined) | quarantined | `quarantined`, `retracted` |
-| [`Dao.Alignment.Theory.LocalOverwrite`](Dao/Alignment/Theory/LocalOverwrite.lean) | 0-ax strict (quarantined) | quarantined | `quarantined`, `retracted` |
-| [`Dao.Alignment.Theory.PairErasure`](Dao/Alignment/Theory/PairErasure.lean) | 0-ax strict (quarantined) | quarantined | `quarantined`, `retracted` |
-| [`Dao.Alignment.Theory.PhasedCopy`](Dao/Alignment/Theory/PhasedCopy.lean) | 0-ax strict (quarantined) | quarantined | `quarantined`, `retracted` |
-| [`Dao.Alignment.Theory.PhasedStream`](Dao/Alignment/Theory/PhasedStream.lean) | 0-ax strict (quarantined) | quarantined | `quarantined`, `retracted` |
-| [`Dao.Alignment.Theory.ReceiverStream`](Dao/Alignment/Theory/ReceiverStream.lean) | 0-ax strict (quarantined) | quarantined | `quarantined`, `retracted` |
-| [`Dao.Alignment.Theory.SharedPulse`](Dao/Alignment/Theory/SharedPulse.lean) | 0-ax strict (quarantined) | quarantined | `quarantined`, `narrowed` |
-| [`Dao.Alignment.Theory.SharedSwitch`](Dao/Alignment/Theory/SharedSwitch.lean) | 0-ax strict (quarantined) | quarantined | `quarantined`, `retracted` |
+| [`Dao.Alignment.Quarantined.ChangeEvidence`](Dao/Alignment/Quarantined/ChangeEvidence.lean) | 0-ax strict (quarantined) | quarantined | `quarantined`, `retracted` |
+| [`Dao.Alignment.Quarantined.FormedSwitch`](Dao/Alignment/Quarantined/FormedSwitch.lean) | 0-ax strict (quarantined) | quarantined | `quarantined`, `retracted` |
+| [`Dao.Alignment.Quarantined.HiddenWiring`](Dao/Alignment/Quarantined/HiddenWiring.lean) | 0-ax strict (quarantined) | quarantined | `quarantined`, `retracted` |
+| [`Dao.Alignment.Quarantined.LastReading`](Dao/Alignment/Quarantined/LastReading.lean) | 0-ax strict (quarantined) | quarantined | `quarantined`, `retracted` |
+| [`Dao.Alignment.Quarantined.LocalOverwrite`](Dao/Alignment/Quarantined/LocalOverwrite.lean) | 0-ax strict (quarantined) | quarantined | `quarantined`, `retracted` |
+| [`Dao.Alignment.Quarantined.OssCommitSplitBridge`](Dao/Alignment/Quarantined/OssCommitSplitBridge.lean) | 0-ax strict (quarantined) | quarantined | `quarantined` |
+| [`Dao.Alignment.Quarantined.PairErasure`](Dao/Alignment/Quarantined/PairErasure.lean) | 0-ax strict (quarantined) | quarantined | `quarantined`, `retracted` |
+| [`Dao.Alignment.Quarantined.PhasedCopy`](Dao/Alignment/Quarantined/PhasedCopy.lean) | 0-ax strict (quarantined) | quarantined | `quarantined`, `retracted` |
+| [`Dao.Alignment.Quarantined.PhasedStream`](Dao/Alignment/Quarantined/PhasedStream.lean) | 0-ax strict (quarantined) | quarantined | `quarantined`, `retracted` |
+| [`Dao.Alignment.Quarantined.ReceiverStream`](Dao/Alignment/Quarantined/ReceiverStream.lean) | 0-ax strict (quarantined) | quarantined | `quarantined`, `retracted` |
+| [`Dao.Alignment.Quarantined.SharedPulse`](Dao/Alignment/Quarantined/SharedPulse.lean) | 0-ax strict (quarantined) | quarantined | `quarantined`, `narrowed` |
+| [`Dao.Alignment.Quarantined.SharedSwitch`](Dao/Alignment/Quarantined/SharedSwitch.lean) | 0-ax strict (quarantined) | quarantined | `quarantined`, `retracted` |
 
 ## All Modules
 
@@ -227,12 +227,23 @@
 | [`Dao.Alignment.Governance.GovState`](Dao/Alignment/Governance/GovState.lean) | R3 Systemic | Governance | 0-ax strict `#[]` | — | spine | `nanoda-v2` |
 | [`Dao.Alignment.Governance.GovV5Contract`](Dao/Alignment/Governance/GovV5Contract.lean) | R3 Systemic | Governance | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Governance.VoteHandoff`](Dao/Alignment/Governance/VoteHandoff.lean) | R3 Systemic | Governance | 0-ax strict `#[]` | 2× `spine_api` | spine | — |
-| [`Dao.Alignment.OssCommitSplitBridge`](Dao/Alignment/OssCommitSplitBridge.lean) | R3 Systemic | (flat) | 0-ax strict (quarantined) | — | quarantined | `quarantined` |
 | [`Dao.Alignment.Quantitative.CoGovernance`](Dao/Alignment/Quantitative/CoGovernance.lean) | R3 Systemic | Quantitative | Mathlib 3-ax | 1× `mathlib_classical_only` | spine | — |
 | [`Dao.Alignment.Quantitative.ContactHistory`](Dao/Alignment/Quantitative/ContactHistory.lean) | R3 Systemic | Quantitative | Mathlib 3-ax | — | extension | `narrowed` |
 | [`Dao.Alignment.Quantitative.ContextualProgress`](Dao/Alignment/Quantitative/ContextualProgress.lean) | R3 Systemic | Quantitative | Mathlib 3-ax | — | extension | — |
 | [`Dao.Alignment.Quantitative.ProjectedReport`](Dao/Alignment/Quantitative/ProjectedReport.lean) | R3 Systemic | Quantitative | Mathlib 3-ax | — | spine | — |
 | [`Dao.Alignment.Quantitative.ReflectiveAgency`](Dao/Alignment/Quantitative/ReflectiveAgency.lean) | R3 Systemic | Quantitative | Mathlib 3-ax | 4× `mathlib_zero_axiom` | spine | — |
+| [`Dao.Alignment.Quarantined.ChangeEvidence`](Dao/Alignment/Quarantined/ChangeEvidence.lean) | R3 Systemic | Quarantined | 0-ax strict (quarantined) | — | quarantined | `quarantined`, `retracted` |
+| [`Dao.Alignment.Quarantined.FormedSwitch`](Dao/Alignment/Quarantined/FormedSwitch.lean) | R3 Systemic | Quarantined | 0-ax strict (quarantined) | — | quarantined | `quarantined`, `retracted` |
+| [`Dao.Alignment.Quarantined.HiddenWiring`](Dao/Alignment/Quarantined/HiddenWiring.lean) | R3 Systemic | Quarantined | 0-ax strict (quarantined) | — | quarantined | `quarantined`, `retracted` |
+| [`Dao.Alignment.Quarantined.LastReading`](Dao/Alignment/Quarantined/LastReading.lean) | R3 Systemic | Quarantined | 0-ax strict (quarantined) | — | quarantined | `quarantined`, `retracted` |
+| [`Dao.Alignment.Quarantined.LocalOverwrite`](Dao/Alignment/Quarantined/LocalOverwrite.lean) | R3 Systemic | Quarantined | 0-ax strict (quarantined) | — | quarantined | `quarantined`, `retracted` |
+| [`Dao.Alignment.Quarantined.OssCommitSplitBridge`](Dao/Alignment/Quarantined/OssCommitSplitBridge.lean) | R3 Systemic | Quarantined | 0-ax strict (quarantined) | — | quarantined | `quarantined` |
+| [`Dao.Alignment.Quarantined.PairErasure`](Dao/Alignment/Quarantined/PairErasure.lean) | R3 Systemic | Quarantined | 0-ax strict (quarantined) | — | quarantined | `quarantined`, `retracted` |
+| [`Dao.Alignment.Quarantined.PhasedCopy`](Dao/Alignment/Quarantined/PhasedCopy.lean) | R3 Systemic | Quarantined | 0-ax strict (quarantined) | — | quarantined | `quarantined`, `retracted` |
+| [`Dao.Alignment.Quarantined.PhasedStream`](Dao/Alignment/Quarantined/PhasedStream.lean) | R3 Systemic | Quarantined | 0-ax strict (quarantined) | — | quarantined | `quarantined`, `retracted` |
+| [`Dao.Alignment.Quarantined.ReceiverStream`](Dao/Alignment/Quarantined/ReceiverStream.lean) | R3 Systemic | Quarantined | 0-ax strict (quarantined) | — | quarantined | `quarantined`, `retracted` |
+| [`Dao.Alignment.Quarantined.SharedPulse`](Dao/Alignment/Quarantined/SharedPulse.lean) | R3 Systemic | Quarantined | 0-ax strict (quarantined) | — | quarantined | `quarantined`, `narrowed` |
+| [`Dao.Alignment.Quarantined.SharedSwitch`](Dao/Alignment/Quarantined/SharedSwitch.lean) | R3 Systemic | Quarantined | 0-ax strict (quarantined) | — | quarantined | `quarantined`, `retracted` |
 | [`Dao.Alignment.Runtime.AuditGuard`](Dao/Alignment/Runtime/AuditGuard.lean) | R3 Systemic | Runtime | 0-ax strict `#[]` | — | spine | — |
 | [`Dao.Alignment.Runtime.BitArithmetic`](Dao/Alignment/Runtime/BitArithmetic.lean) | R3 Systemic | Runtime | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Runtime.ExtractorRefinement`](Dao/Alignment/Runtime/ExtractorRefinement.lean) | R3 Systemic | Runtime | 0-ax strict `#[]` | — | extension | — |
@@ -248,7 +259,6 @@
 | [`Dao.Alignment.Theory.AcquiredReading`](Dao/Alignment/Theory/AcquiredReading.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.AnonymousFeedback`](Dao/Alignment/Theory/AnonymousFeedback.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | `narrowed` |
 | [`Dao.Alignment.Theory.BrakeReview`](Dao/Alignment/Theory/BrakeReview.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | spine | `nanoda-v2` |
-| [`Dao.Alignment.Theory.ChangeEvidence`](Dao/Alignment/Theory/ChangeEvidence.lean) | R3 Systemic | Theory | 0-ax strict (quarantined) | — | quarantined | `quarantined`, `retracted` |
 | [`Dao.Alignment.Theory.ChangingEnds`](Dao/Alignment/Theory/ChangingEnds.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.CoAlignment`](Dao/Alignment/Theory/CoAlignment.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | spine | `nanoda-v1` |
 | [`Dao.Alignment.Theory.CompatBoundary`](Dao/Alignment/Theory/CompatBoundary.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | `nanoda-v2` |
@@ -266,22 +276,18 @@
 | [`Dao.Alignment.Theory.Discernment`](Dao/Alignment/Theory/Discernment.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.DistinctionGenesis`](Dao/Alignment/Theory/DistinctionGenesis.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.EndogenousLockIn`](Dao/Alignment/Theory/EndogenousLockIn.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | `nanoda-v2` |
-| [`Dao.Alignment.Theory.FormedSwitch`](Dao/Alignment/Theory/FormedSwitch.lean) | R3 Systemic | Theory | 0-ax strict (quarantined) | — | quarantined | `quarantined`, `retracted` |
 | [`Dao.Alignment.Theory.GenerationalHandoff`](Dao/Alignment/Theory/GenerationalHandoff.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.GenesisSeamBridge`](Dao/Alignment/Theory/GenesisSeamBridge.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Alignment.Theory.GuardedScalar`](Dao/Alignment/Theory/GuardedScalar.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.HandoffReports`](Dao/Alignment/Theory/HandoffReports.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
-| [`Dao.Alignment.Theory.HiddenWiring`](Dao/Alignment/Theory/HiddenWiring.lean) | R3 Systemic | Theory | 0-ax strict (quarantined) | — | quarantined | `quarantined`, `retracted` |
 | [`Dao.Alignment.Theory.HypergraphRegen`](Dao/Alignment/Theory/HypergraphRegen.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.InquiryBoundary`](Dao/Alignment/Theory/InquiryBoundary.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.InquiryRenewal`](Dao/Alignment/Theory/InquiryRenewal.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.JointInquiry`](Dao/Alignment/Theory/JointInquiry.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.KeepingOptions`](Dao/Alignment/Theory/KeepingOptions.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.LastChance`](Dao/Alignment/Theory/LastChance.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
-| [`Dao.Alignment.Theory.LastReading`](Dao/Alignment/Theory/LastReading.lean) | R3 Systemic | Theory | 0-ax strict (quarantined) | — | quarantined | `quarantined`, `retracted` |
 | [`Dao.Alignment.Theory.LearnedReading`](Dao/Alignment/Theory/LearnedReading.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.Lineage`](Dao/Alignment/Theory/Lineage.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
-| [`Dao.Alignment.Theory.LocalOverwrite`](Dao/Alignment/Theory/LocalOverwrite.lean) | R3 Systemic | Theory | 0-ax strict (quarantined) | — | quarantined | `quarantined`, `retracted` |
 | [`Dao.Alignment.Theory.LocalPairing`](Dao/Alignment/Theory/LocalPairing.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | `narrowed` |
 | [`Dao.Alignment.Theory.MisspecifiedInquiry`](Dao/Alignment/Theory/MisspecifiedInquiry.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.MultiAgentCoSelection`](Dao/Alignment/Theory/MultiAgentCoSelection.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
@@ -293,13 +299,9 @@
 | [`Dao.Alignment.Theory.OpenBoundaryDiscovery`](Dao/Alignment/Theory/OpenBoundaryDiscovery.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | 7× `extension_zero_axiom` | extension | — |
 | [`Dao.Alignment.Theory.OpenDuties`](Dao/Alignment/Theory/OpenDuties.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.OpenProbeWall`](Dao/Alignment/Theory/OpenProbeWall.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | `nanoda-v2` |
-| [`Dao.Alignment.Theory.PairErasure`](Dao/Alignment/Theory/PairErasure.lean) | R3 Systemic | Theory | 0-ax strict (quarantined) | — | quarantined | `quarantined`, `retracted` |
 | [`Dao.Alignment.Theory.PairReadout`](Dao/Alignment/Theory/PairReadout.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | `narrowed` |
 | [`Dao.Alignment.Theory.Perspective`](Dao/Alignment/Theory/Perspective.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.PhaseAlignmentWalls`](Dao/Alignment/Theory/PhaseAlignmentWalls.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
-| [`Dao.Alignment.Theory.PhasedCopy`](Dao/Alignment/Theory/PhasedCopy.lean) | R3 Systemic | Theory | 0-ax strict (quarantined) | — | quarantined | `quarantined`, `retracted` |
-| [`Dao.Alignment.Theory.PhasedStream`](Dao/Alignment/Theory/PhasedStream.lean) | R3 Systemic | Theory | 0-ax strict (quarantined) | — | quarantined | `quarantined`, `retracted` |
-| [`Dao.Alignment.Theory.ReceiverStream`](Dao/Alignment/Theory/ReceiverStream.lean) | R3 Systemic | Theory | 0-ax strict (quarantined) | — | quarantined | `quarantined`, `retracted` |
 | [`Dao.Alignment.Theory.RecoveryTime`](Dao/Alignment/Theory/RecoveryTime.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.RelativeAlignmentArchitecture`](Dao/Alignment/Theory/RelativeAlignmentArchitecture.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.Retry`](Dao/Alignment/Theory/Retry.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
@@ -308,8 +310,6 @@
 | [`Dao.Alignment.Theory.ScopeOfService`](Dao/Alignment/Theory/ScopeOfService.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.SelfRevision`](Dao/Alignment/Theory/SelfRevision.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.SharedAttention`](Dao/Alignment/Theory/SharedAttention.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
-| [`Dao.Alignment.Theory.SharedPulse`](Dao/Alignment/Theory/SharedPulse.lean) | R3 Systemic | Theory | 0-ax strict (quarantined) | — | quarantined | `quarantined`, `narrowed` |
-| [`Dao.Alignment.Theory.SharedSwitch`](Dao/Alignment/Theory/SharedSwitch.lean) | R3 Systemic | Theory | 0-ax strict (quarantined) | — | quarantined | `quarantined`, `retracted` |
 | [`Dao.Alignment.Theory.SignalResponse`](Dao/Alignment/Theory/SignalResponse.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.SilentAudit`](Dao/Alignment/Theory/SilentAudit.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.StandpointReports`](Dao/Alignment/Theory/StandpointReports.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |

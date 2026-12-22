@@ -3,25 +3,25 @@ import Dao.Core
 import Dao.Analysis
 import Dao.Learning
 import Dao.Alignment
-import Dao.Alignment.OssCommitSplitBridge
-import Dao.Alignment.Theory.ChangeEvidence
-import Dao.Alignment.Theory.FormedSwitch
-import Dao.Alignment.Theory.HiddenWiring
-import Dao.Alignment.Theory.LastReading
-import Dao.Alignment.Theory.LocalOverwrite
-import Dao.Alignment.Theory.PairErasure
-import Dao.Alignment.Theory.PhasedCopy
-import Dao.Alignment.Theory.PhasedStream
-import Dao.Alignment.Theory.ReceiverStream
-import Dao.Alignment.Theory.SharedPulse
-import Dao.Alignment.Theory.SharedSwitch
+import Dao.Alignment.Quarantined.ChangeEvidence
+import Dao.Alignment.Quarantined.FormedSwitch
+import Dao.Alignment.Quarantined.HiddenWiring
+import Dao.Alignment.Quarantined.LastReading
+import Dao.Alignment.Quarantined.LocalOverwrite
+import Dao.Alignment.Quarantined.OssCommitSplitBridge
+import Dao.Alignment.Quarantined.PairErasure
+import Dao.Alignment.Quarantined.PhasedCopy
+import Dao.Alignment.Quarantined.PhasedStream
+import Dao.Alignment.Quarantined.ReceiverStream
+import Dao.Alignment.Quarantined.SharedPulse
+import Dao.Alignment.Quarantined.SharedSwitch
 
 /-!
 # Black-Box Axiom, Purity & Pillar Audit (`Dao.Test.Axioms`)
 
 Enforces the zero-exemption strict-`#[]` `Init`-only contract across every module under
 `zeroAxiomPrefixes` (excl. `Dao.Core.Meta`) and Tier-3 quarantined
-`Dao.Alignment.OssCommitSplitBridge`, standard-axiom Mathlib bounds on `Dao.Analysis`,
+`Dao.Alignment.Quarantined.*`, standard-axiom Mathlib bounds on `Dao.Analysis`,
 Mathlib-backed `Dao.Learning`/`Dao.Alignment`, and `Dao.Core.Meta`, plus
 `[[declaration_contracts]]` from `formal/layers.toml`:
 1. Single-pass `Lean.collectAxioms` sweep over `env.constants`, attributing every declaration
@@ -57,18 +57,18 @@ private def policy : PolicySpec := {
     "Dao.Core.Meta"
   ]
   quarantinedModules := #[
-    "Dao.Alignment.OssCommitSplitBridge",
-    "Dao.Alignment.Theory.ChangeEvidence",
-    "Dao.Alignment.Theory.FormedSwitch",
-    "Dao.Alignment.Theory.HiddenWiring",
-    "Dao.Alignment.Theory.LastReading",
-    "Dao.Alignment.Theory.LocalOverwrite",
-    "Dao.Alignment.Theory.PairErasure",
-    "Dao.Alignment.Theory.PhasedCopy",
-    "Dao.Alignment.Theory.PhasedStream",
-    "Dao.Alignment.Theory.ReceiverStream",
-    "Dao.Alignment.Theory.SharedPulse",
-    "Dao.Alignment.Theory.SharedSwitch"
+    "Dao.Alignment.Quarantined.ChangeEvidence",
+    "Dao.Alignment.Quarantined.FormedSwitch",
+    "Dao.Alignment.Quarantined.HiddenWiring",
+    "Dao.Alignment.Quarantined.LastReading",
+    "Dao.Alignment.Quarantined.LocalOverwrite",
+    "Dao.Alignment.Quarantined.OssCommitSplitBridge",
+    "Dao.Alignment.Quarantined.PairErasure",
+    "Dao.Alignment.Quarantined.PhasedCopy",
+    "Dao.Alignment.Quarantined.PhasedStream",
+    "Dao.Alignment.Quarantined.ReceiverStream",
+    "Dao.Alignment.Quarantined.SharedPulse",
+    "Dao.Alignment.Quarantined.SharedSwitch"
   ]
   declarationContracts := #[
     { name := `Dao.Analysis.Quotients.QuantitativeLift.boolScale, maxAxioms := #[] },

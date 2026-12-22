@@ -7,7 +7,7 @@ per-job adversarial rewiring. Those two modules are retracted as evidence of rol
 formation, and this helper carries no claim of its own.
 See docs/design/REDISCOVERING-CONCEPTS.zh.md#roles.
 -/
-import Dao.Alignment.Theory.PhasedStream
+import Dao.Alignment.Quarantined.PhasedStream
 
 set_option genInjectivity false
 set_option autoImplicit false

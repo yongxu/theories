@@ -11,7 +11,7 @@ Do not extend this chain. See docs/design/REDISCOVERING-CONCEPTS.zh.md#roles.
 -/
 import Dao.Alignment.Theory.LocalPairing
 import Dao.Alignment.Theory.PairReadout
-import Dao.Alignment.Theory.ReceiverStream
+import Dao.Alignment.Quarantined.ReceiverStream
 
 set_option genInjectivity false
 set_option autoImplicit false

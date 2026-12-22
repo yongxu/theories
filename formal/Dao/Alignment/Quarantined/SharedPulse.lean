@@ -11,9 +11,9 @@ shared pulse, or any noise breaks the iff. The default explanation of symmetry b
 Do not cite this as an account of how roles form. The rebuilt question is tracked in
 docs/design/REDISCOVERING-CONCEPTS.zh.md#roles.
 -/
-import Dao.Alignment.Theory.PhasedCopy
-import Dao.Alignment.Theory.FormedSwitch
-import Dao.Alignment.Theory.ChangeEvidence
+import Dao.Alignment.Quarantined.PhasedCopy
+import Dao.Alignment.Quarantined.FormedSwitch
+import Dao.Alignment.Quarantined.ChangeEvidence
 
 set_option genInjectivity false
 set_option autoImplicit false

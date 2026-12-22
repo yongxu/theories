@@ -9,7 +9,7 @@ receiver rule. It says nothing general about timing and roles. This is the last 
 the DE-11 micro-variant chain. Do not extend it.
 See docs/design/REDISCOVERING-CONCEPTS.zh.md#roles.
 -/
-import Dao.Alignment.Theory.LocalOverwrite
+import Dao.Alignment.Quarantined.LocalOverwrite
 
 set_option genInjectivity false
 set_option autoImplicit false

@@ -336,7 +336,7 @@ class RepoTests(unittest.TestCase):
         self.assertTrue(has_sweep)
         for barrel in ("Dao.Core", "Dao.Analysis", "Dao.Learning", "Dao.Alignment"):
             self.assertIn(barrel, imports)
-        self.assertIn("Dao.Alignment.OssCommitSplitBridge", imports)
+        self.assertIn("Dao.Alignment.Quarantined.OssCommitSplitBridge", imports)
 
     def test_known_anchors_resolve(self) -> None:
         cases = {

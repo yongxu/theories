@@ -17,23 +17,24 @@ zero_axiom_prefixes = [
 ]
 # Exact module names only. No descendant inherits this exception.
 exclude_zero_axiom = ["Dao.Core.Meta"]
-# Tier-3 path-stable quarantine: strict #[] zero-axiom, excluded from default rank barrels
-# and DaoAlignment/DaoZeroAxiomDomains globs, imported only by DaoQuarantined / Dao.Test.Axioms.
+# Tier-3 quarantined sub-namespace (`Dao.Alignment.Quarantined.*`): strict #[] zero-axiom,
+# excluded from default rank barrels and DaoAlignment/DaoZeroAxiomDomains globs, imported only
+# by DaoQuarantined (`Dao.Alignment.Quarantined.+`) / Dao.Test.Axioms.
 # Includes OssCommitSplitBridge, the 10 STATUS RETRACTED Theory modules, and tightly coupled
 # SharedPulse (STATUS NARROWED, built directly on PhasedCopy/FormedSwitch/ChangeEvidence).
 quarantined_modules = [
-  "Dao.Alignment.OssCommitSplitBridge",
-  "Dao.Alignment.Theory.ChangeEvidence",
-  "Dao.Alignment.Theory.FormedSwitch",
-  "Dao.Alignment.Theory.HiddenWiring",
-  "Dao.Alignment.Theory.LastReading",
-  "Dao.Alignment.Theory.LocalOverwrite",
-  "Dao.Alignment.Theory.PairErasure",
-  "Dao.Alignment.Theory.PhasedCopy",
-  "Dao.Alignment.Theory.PhasedStream",
-  "Dao.Alignment.Theory.ReceiverStream",
-  "Dao.Alignment.Theory.SharedPulse",
-  "Dao.Alignment.Theory.SharedSwitch",
+  "Dao.Alignment.Quarantined.ChangeEvidence",
+  "Dao.Alignment.Quarantined.FormedSwitch",
+  "Dao.Alignment.Quarantined.HiddenWiring",
+  "Dao.Alignment.Quarantined.LastReading",
+  "Dao.Alignment.Quarantined.LocalOverwrite",
+  "Dao.Alignment.Quarantined.OssCommitSplitBridge",
+  "Dao.Alignment.Quarantined.PairErasure",
+  "Dao.Alignment.Quarantined.PhasedCopy",
+  "Dao.Alignment.Quarantined.PhasedStream",
+  "Dao.Alignment.Quarantined.ReceiverStream",
+  "Dao.Alignment.Quarantined.SharedPulse",
+  "Dao.Alignment.Quarantined.SharedSwitch",
 ]
 # Pure-Mathlib standalone Dao.Analysis substrate modules that intentionally do not import
 # Dao.Core.* (every Dao.Analysis.* module must either transitively import Dao.Core.* or be
@@ -215,18 +216,7 @@ require_explicit_spine = true
 "Dao.Alignment.Bridges" = "extension"
 "Dao.Alignment.Bridges.Mechanistic" = "spine"
 "Dao.Alignment" = "spine"
-"Dao.Alignment.OssCommitSplitBridge" = "quarantined"
-"Dao.Alignment.Theory.ChangeEvidence" = "quarantined"
-"Dao.Alignment.Theory.FormedSwitch" = "quarantined"
-"Dao.Alignment.Theory.HiddenWiring" = "quarantined"
-"Dao.Alignment.Theory.LastReading" = "quarantined"
-"Dao.Alignment.Theory.LocalOverwrite" = "quarantined"
-"Dao.Alignment.Theory.PairErasure" = "quarantined"
-"Dao.Alignment.Theory.PhasedCopy" = "quarantined"
-"Dao.Alignment.Theory.PhasedStream" = "quarantined"
-"Dao.Alignment.Theory.ReceiverStream" = "quarantined"
-"Dao.Alignment.Theory.SharedPulse" = "quarantined"
-"Dao.Alignment.Theory.SharedSwitch" = "quarantined"
+"Dao.Alignment.Quarantined" = "quarantined"
 
 # Stronger declaration-level contracts (upper-bound semantics: axioms ⊆ max_axioms ∧ ¬ sorryAx).
 # Locks the 9 #[] declarations + 1 [Classical.choice] declaration inside Mathlib modules

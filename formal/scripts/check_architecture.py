@@ -423,6 +423,23 @@ def check_parity_and_barrels(
     zero_modules = set(policy.get("zero_axiom_modules", []))
     optional_targets = set(policy.get("optional_targets", []))
 
+    # Quarantine namespace isolation guards (anti-regression):
+    # 1) Every module in quarantined_modules must live under Dao.Alignment.Quarantined.*
+    # 2) Every .lean file under formal/Dao/Alignment/Quarantined/ must be in quarantined_modules
+    quar_prefix = "Dao.Alignment.Quarantined."
+    for q in sorted(quarantined):
+        if not q.startswith(quar_prefix):
+            errors.append(
+                f"formal/layers.toml:1: quarantined_modules entry '{q}' must start with "
+                f"'{quar_prefix}' (flat quarantine outside Quarantined/ is forbidden)"
+            )
+    for m, rel_path in sorted(disk_rank_mods.items()):
+        if m.startswith(quar_prefix) and m not in quarantined:
+            errors.append(
+                f"{rel_path}:1: module '{m}' under formal/Dao/Alignment/Quarantined/ "
+                "must be listed in formal/layers.toml [policy].quarantined_modules"
+            )
+
     # Parity check 2: formal/layers.toml <-> formal/core-isolated/lakefile.toml
     core_iso_path = formal_dir / "core-isolated" / "lakefile.toml"
     if not core_iso_path.is_file():
@@ -439,6 +456,20 @@ def check_parity_and_barrels(
         else:
             iso_roots = set(zero_lib.get("roots", []))
             iso_globs = list(zero_lib.get("globs", []))
+            iso_theory_manual = [
+                x for x in (*iso_globs, *iso_roots)
+                if x.startswith("Dao.Alignment.Theory.") and x != "Dao.Alignment.Theory.+"
+            ]
+            if len(iso_theory_manual) > 5:
+                errors.append(
+                    f"formal/core-isolated/lakefile.toml:1: manual enumeration of {len(iso_theory_manual)} "
+                    "Dao.Alignment.Theory.<Module> entries is forbidden (use 'Dao.Alignment.Theory.+' glob)"
+                )
+            if "Dao.Alignment.Theory" in zero_prefixes and "Dao.Alignment.Theory.+" not in iso_globs:
+                errors.append(
+                    "formal/core-isolated/lakefile.toml:1: DaoZeroAxiomDomains.globs must include "
+                    "'Dao.Alignment.Theory.+' glob"
+                )
             expected_zero_domain_mods = {
                 m for m in disk_rank_mods
                 if not (m == "Dao.Core" or m.startswith("Dao.Core."))
@@ -474,7 +505,7 @@ def check_parity_and_barrels(
                     f"layers.toml (only_in_core_isolated={only_iso}, only_in_layers={only_toml})"
                 )
 
-    # Parity check 3: formal/layers.toml <-> formal/lakefile.toml quarantine isolation
+    # Parity check 3: formal/layers.toml <-> formal/lakefile.toml quarantine isolation & glob guards
     lakefile_path = formal_dir / "lakefile.toml"
     if not lakefile_path.is_file():
         errors.append("formal/lakefile.toml:1: missing lakefile.toml")
@@ -484,16 +515,46 @@ def check_parity_and_barrels(
         libs = {lib["name"]: lib for lib in lake.get("lean_lib", [])}
         quar_lib = libs.get("DaoQuarantined")
         quar_roots = set(quar_lib.get("roots", [])) if quar_lib else set()
-        if quar_roots != quarantined:
-            errors.append(
-                f"formal/lakefile.toml:1: DaoQuarantined.roots={sorted(quar_roots)} "
-                f"!= layers.toml quarantined_modules={sorted(quarantined)}"
-            )
+        quar_globs = list(quar_lib.get("globs", [])) if quar_lib else []
+        if quarantined:
+            if quar_lib is None:
+                errors.append("formal/lakefile.toml:1: missing lean_lib 'DaoQuarantined'")
+            else:
+                if "Dao.Alignment.Quarantined.+" not in quar_globs:
+                    errors.append(
+                        "formal/lakefile.toml:1: DaoQuarantined.globs must include "
+                        "'Dao.Alignment.Quarantined.+' glob"
+                    )
+                quar_matched = {
+                    m for m in disk_rank_mods
+                    if m in quar_roots or any(_glob_matches_mod(g, m) for g in quar_globs)
+                }
+                if quar_matched != quarantined:
+                    errors.append(
+                        f"formal/lakefile.toml:1: DaoQuarantined matches {sorted(quar_matched)} "
+                        f"!= layers.toml quarantined_modules={sorted(quarantined)}"
+                    )
         if "DaoQuarantined" in lake.get("defaultTargets", []):
             errors.append("formal/lakefile.toml:1: DaoQuarantined must be excluded from defaultTargets")
         align_lib = libs.get("DaoAlignment")
         if align_lib is not None:
             align_globs = list(align_lib.get("globs", []))
+            align_roots = list(align_lib.get("roots", []))
+            align_theory_manual = [
+                x for x in (*align_globs, *align_roots)
+                if x.startswith("Dao.Alignment.Theory.") and x != "Dao.Alignment.Theory.+"
+            ]
+            if len(align_theory_manual) > 5:
+                errors.append(
+                    f"formal/lakefile.toml:1: manual enumeration of {len(align_theory_manual)} "
+                    "Dao.Alignment.Theory.<Module> entries is forbidden (use 'Dao.Alignment.Theory.+' glob)"
+                )
+            has_theory_mods = any(m.startswith("Dao.Alignment.Theory.") for m in disk_rank_mods)
+            if has_theory_mods and "Dao.Alignment.Theory.+" not in align_globs:
+                errors.append(
+                    "formal/lakefile.toml:1: DaoAlignment.globs must include "
+                    "'Dao.Alignment.Theory.+' glob"
+                )
             for q in sorted(quarantined):
                 if any(_glob_matches_mod(g, q) for g in align_globs):
                     errors.append(

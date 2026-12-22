@@ -124,7 +124,7 @@ $$
 <a id="change"></a>
 ## 同一次失败，为什么只改了这一处？（2026-12-21 收窄与重建）
 
-> **旧版收窄。** 原第二轮论文（[paper-zh.md](../papers/learning-to-change/paper-zh.md) 第二至六节）及其 `Dao.Alignment.Theory` 二值文件（[SwitchCapacity](../../formal/Dao/Alignment/Theory/SwitchCapacity.lean)、[ChangeEvidence](../../formal/Dao/Alignment/Theory/ChangeEvidence.lean)、[AnonymousFeedback](../../formal/Dao/Alignment/Theory/AnonymousFeedback.lean)、[ContactHistory](../../formal/Dao/Alignment/Quantitative/ContactHistory.lean) 等）固定来件 `010`、两位状态、无噪声，各文件已标明收窄或撤回（不删定理）。保留下来的是原问与 Sayegh 等数据的负结果。
+> **旧版收窄。** 原第二轮论文（[paper-zh.md](../papers/learning-to-change/paper-zh.md) 第二至六节）及其 `Dao.Alignment.Theory` 二值文件（[SwitchCapacity](../../formal/Dao/Alignment/Theory/SwitchCapacity.lean)、[ChangeEvidence](../../formal/Dao/Alignment/Quarantined/ChangeEvidence.lean)、[AnonymousFeedback](../../formal/Dao/Alignment/Theory/AnonymousFeedback.lean)、[ContactHistory](../../formal/Dao/Alignment/Quantitative/ContactHistory.lean) 等）固定来件 `010`、两位状态、无噪声，各文件已标明收窄或撤回（不删定理）。保留下来的是原问与 Sayegh 等数据的负结果。
 
 **形式化翻译（已知框架，非新数学）。** [EligibilitySNR](../../formal/Dao/Analysis/Dynamics/EligibilitySNR.lean)（Mathlib 层，全称量化于 $K,k,p,d$，零 `sorry`）将「每格要留几种状态、为何必须遗忘、任务切换的遗忘下界」翻译为已知理论（匹配滤波 North 1943；三因素/节点扰动方差 Werfel–Xie–Seung 2005；二次遗忘–可塑权衡 Anderson–Duffin 1969 / Kirkpatrick 2017 / Farajtabar 2020）：对线性资格迹 $h$ 与延迟分布 $p$，`snrLe`/`snrMatched` 给出 $\mathrm{SNR}\le(\sum p^2)/D$；$k$ 态局部记忆受子空间投影能量所限（`stateBound`、`bessel`）；**遗忘（$\gamma<1$）仅对一态指数迹是必需的**（`decayingTraceBound`、`geometricTraceOptimum` 在 $\gamma^2=\tau/(\tau+1)$ 达 $\tau^\tau/(\tau+1)^{\tau+1}$）；旧任务极小点处的二阶遗忘下界由 `forgettingCurvature` 与 `zeroJointExcessIff` 刻画。
 
@@ -135,7 +135,7 @@ $$
 <a id="roles"></a>
 ## 两处都听见了，为什么能分开改？（2026-12-21 撤回与重建）
 
-> **旧版撤回。** 原第三轮论文（[paper-zh.md](../papers/how-roles-form/paper-zh.md) 第二至六节）及其 `Dao.Alignment.Theory` 零余量二值构造（[PairErasure](../../formal/Dao/Alignment/Theory/PairErasure.lean)、[PhasedCopy](../../formal/Dao/Alignment/Theory/PhasedCopy.lean)、[FormedSwitch](../../formal/Dao/Alignment/Theory/FormedSwitch.lean)、[SharedPulse](../../formal/Dao/Alignment/Theory/SharedPulse.lean)、[LocalOverwrite](../../formal/Dao/Alignment/Theory/LocalOverwrite.lean)、[LastReading](../../formal/Dao/Alignment/Theory/LastReading.lean) 等）均已标明撤回或收窄，撤回「由共同脉冲解释分工形成」的读法（仅保留 $k$ 角色冲突图着色的组合形状）。
+> **旧版撤回。** 原第三轮论文（[paper-zh.md](../papers/how-roles-form/paper-zh.md) 第二至六节）及其 `Dao.Alignment.Theory` 零余量二值构造（[PairErasure](../../formal/Dao/Alignment/Quarantined/PairErasure.lean)、[PhasedCopy](../../formal/Dao/Alignment/Quarantined/PhasedCopy.lean)、[FormedSwitch](../../formal/Dao/Alignment/Quarantined/FormedSwitch.lean)、[SharedPulse](../../formal/Dao/Alignment/Quarantined/SharedPulse.lean)、[LocalOverwrite](../../formal/Dao/Alignment/Quarantined/LocalOverwrite.lean)、[LastReading](../../formal/Dao/Alignment/Quarantined/LastReading.lean) 等）均已标明撤回或收窄，撤回「由共同脉冲解释分工形成」的读法（仅保留 $k$ 角色冲突图着色的组合形状）。
 
 **形式化翻译（已知框架，非新数学）。** [SymmetrySplitting](../../formal/Dao/Learning/Neural/SymmetrySplitting.lean)（Mathlib 层，任意实向量空间 $V$、$m\ge 2$，零 `sorry`）将问题翻译为已知的置换对称鞍点理论（Saad–Solla 1995；Fukumizu–Amari 2000；Saxe 等 2014；Werfel–Xie–Seung 2005）：全同对称点上的二阶变分精确分解为齐同项与零和横向项（`blockIdentity`、`transversePosIff`、`transverseBreakIff`）；平均集成平方损失沿零和方向精确抵消高斯–牛顿项，横向曲率纯为 $M=\frac{1}{m}\mathbb{E}[r\nabla^2\phi]$（`gaussNewtonCancels`、`noBreakWithoutCurvature`）；共同噪声与置换等变更新严格保持对角线不变（`equivariantKeepsDiagonal`、`commonNoiseKeepsDiagonal`），唯有私有噪声可在 $\gamma<\gamma_c$（$\gamma_c=-\lambda_{\min}(M(\gamma_c))$）时打破精确对称起点。
 

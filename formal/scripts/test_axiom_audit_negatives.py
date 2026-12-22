@@ -40,7 +40,7 @@ one_way_bridge_suffixes = ["Mechanistic", "Substrate"]
 [policy]
 zero_axiom_prefixes = ["Dao.Core", "Dao.Alignment.Theory"]
 exclude_zero_axiom = ["Dao.Core.Meta"]
-quarantined_modules = ["Dao.Alignment.QuarMod"]
+quarantined_modules = ["Dao.Alignment.Quarantined.QuarMod"]
 optional_targets = []
 
 [policy.prefix_tiers]
@@ -49,7 +49,7 @@ optional_targets = []
 "Dao.Core.Models" = "extension"
 "Dao.Core.Models.Light" = "spine"
 "Dao.Alignment.Theory" = "spine"
-"Dao.Alignment.QuarMod" = "quarantined"
+"Dao.Alignment.Quarantined" = "quarantined"
 
 [[declaration_contracts]]
 name = "Dao.Core.Leaf.okThm"
@@ -121,7 +121,7 @@ globs = ["Dao.Alignment", "Dao.Alignment.Theory.+"]
 
 [[lean_lib]]
 name = "DaoQuarantined"
-roots = ["Dao.Alignment.QuarMod"]
+globs = ["Dao.Alignment.Quarantined.+"]
 
 [[lean_lib]]
 name = "DaoTools"
@@ -140,7 +140,7 @@ globs = ["Dao.Core", "Dao.Core.+"]
 
 [[lean_lib]]
 name = "DaoZeroAxiomDomains"
-roots = ["Dao.Alignment.Theory.Sub"]
+globs = ["Dao.Alignment.Theory.+"]
 """,
         "formal/Dao/Core.lean": "import Dao.Core.Spine\nimport Dao.Core.Models.Extra\n",
         "formal/Dao/Core/Spine.lean": "import Dao.Core.Kernel\nimport Dao.Core.Leaf\nimport Dao.Core.Models.Light\n",
@@ -154,14 +154,14 @@ roots = ["Dao.Alignment.Theory.Sub"]
         "formal/Dao/Learning.lean": "-- empty barrel\n",
         "formal/Dao/Alignment.lean": "import Dao.Alignment.Theory.Sub\n",
         "formal/Dao/Alignment/Theory/Sub.lean": "namespace Dao.Alignment.Theory.Sub\ndef x : Nat := 0\nend Dao.Alignment.Theory.Sub\n",
-        "formal/Dao/Alignment/QuarMod.lean": "namespace Dao.Alignment.QuarMod\ndef q : Nat := 1\nend Dao.Alignment.QuarMod\n",
+        "formal/Dao/Alignment/Quarantined/QuarMod.lean": "namespace Dao.Alignment.Quarantined.QuarMod\ndef q : Nat := 1\nend Dao.Alignment.Quarantined.QuarMod\n",
         "formal/Dao/Tools/PhiExport.lean": "namespace Dao.Tools.PhiExport\ndef main : IO Unit := pure ()\nend Dao.Tools.PhiExport\n",
         "formal/Dao/Test/Axioms.lean": """\
 import Dao.Core
 import Dao.Analysis
 import Dao.Learning
 import Dao.Alignment
-import Dao.Alignment.QuarMod
+import Dao.Alignment.Quarantined.QuarMod
 -- BEGIN POLICY_SPEC
 private def policy : PolicySpec := {
   zeroAxiomPrefixes := #[
@@ -172,7 +172,7 @@ private def policy : PolicySpec := {
     "Dao.Core.Meta"
   ]
   quarantinedModules := #[
-    "Dao.Alignment.QuarMod"
+    "Dao.Alignment.Quarantined.QuarMod"
   ]
   declarationContracts := #[
     { name := `Dao.Core.Leaf.okThm, maxAxioms := #[] }
@@ -369,13 +369,13 @@ class AxiomAuditNegativeTests(unittest.TestCase):
         sub = self.root / "formal/Dao/Alignment/Theory/Sub.lean"
         sub.write_text(
             "import Mathlib.Data.Nat.Basic\n"
-            "import Dao.Alignment.QuarMod\n"
+            "import Dao.Alignment.Quarantined.QuarMod\n"
             "namespace Dao.Alignment.Theory.Sub\ndef x : Nat := 0\nend Dao.Alignment.Theory.Sub\n",
             encoding="utf-8",
         )
         errs = arch.check_repo(self.root, check_index=False)
         self.assertTrue(any("forbidden Mathlib import" in e for e in errs), errs)
-        self.assertTrue(any("quarantined module 'Dao.Alignment.QuarMod'" in e for e in errs), errs)
+        self.assertTrue(any("quarantined module 'Dao.Alignment.Quarantined.QuarMod'" in e for e in errs), errs)
 
     # 7. layers.toml / core-isolated / PolicySpec drift fails.
     def test_07_three_way_config_drift_fails(self) -> None:
@@ -389,14 +389,33 @@ class AxiomAuditNegativeTests(unittest.TestCase):
         iso = self.root / "formal/core-isolated/lakefile.toml"
         iso.write_text(
             iso.read_text(encoding="utf-8").replace(
-                "Dao.Alignment.Theory.Sub", "Dao.Alignment.QuarMod"
+                'globs = ["Dao.Alignment.Theory.+"]',
+                'globs = ["Dao.Alignment.Quarantined.+"]',
             ),
             encoding="utf-8",
         )
         errs = arch.check_repo(self.root, check_index=False)
         self.assertTrue(any("PolicySpec.zeroAxiomPrefixes drifts" in e for e in errs), errs)
-        self.assertTrue(any("DaoZeroAxiomDomains.roots drifts" in e for e in errs), errs)
+        self.assertTrue(any("DaoZeroAxiomDomains globs miss" in e for e in errs), errs)
         self.assertTrue(any("publishes quarantined modules" in e for e in errs), errs)
+
+    def test_quarantine_namespace_and_glob_guards(self) -> None:
+        # Unregistered file inside Quarantined/ is rejected.
+        extra = self.root / "formal/Dao/Alignment/Quarantined/Extra.lean"
+        extra.write_text("namespace Dao.Alignment.Quarantined.Extra\ndef y : Nat := 0\nend Dao.Alignment.Quarantined.Extra\n", encoding="utf-8")
+        errs = arch.check_repo(self.root, check_index=False)
+        self.assertTrue(any("must be listed in formal/layers.toml [policy].quarantined_modules" in e for e in errs), errs)
+        extra.unlink()
+
+        # Manual enumeration of >5 Dao.Alignment.Theory.<Mod> entries in lakefile.toml is rejected.
+        lake = self.root / "formal/lakefile.toml"
+        orig = lake.read_text(encoding="utf-8")
+        manual = ", ".join(f'"Dao.Alignment.Theory.M{i}"' for i in range(6))
+        lake.write_text(orig.replace('"Dao.Alignment.Theory.+"', manual), encoding="utf-8")
+        errs = arch.check_repo(self.root, check_index=False)
+        self.assertTrue(any("manual enumeration of 6 Dao.Alignment.Theory.<Module>" in e for e in errs), errs)
+        self.assertTrue(any("DaoAlignment.globs must include 'Dao.Alignment.Theory.+'" in e for e in errs), errs)
+        lake.write_text(orig, encoding="utf-8")
 
     def test_policy_commented_or_duplicated_entries_fail(self) -> None:
         path = self.root / "formal/Dao/Test/Axioms.lean"
@@ -410,7 +429,7 @@ class AxiomAuditNegativeTests(unittest.TestCase):
             (prefix, "-- " + prefix, "zeroAxiomPrefixes"),
             (prefix, prefix + "\n    " + prefix, "zeroAxiomPrefixes"),
             ('"Dao.Core.Meta"', '-- "Dao.Core.Meta"', "excludeZeroAxiom"),
-            ('"Dao.Alignment.QuarMod"', '-- "Dao.Alignment.QuarMod"', "quarantinedModules"),
+            ('"Dao.Alignment.Quarantined.QuarMod"', '-- "Dao.Alignment.Quarantined.QuarMod"', "quarantinedModules"),
         ):
             with self.subTest(replacement=replacement):
                 path.write_text(source.replace(entry, replacement), encoding="utf-8")
