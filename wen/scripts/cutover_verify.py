@@ -5,11 +5,15 @@ Pure Python 3.11+ standard library only; safe under ``python3 -B -O``
 (ZERO bare ``assert`` statements, ZERO floating-point literals).
 
 Default mode runs with ``EXACT_LEAN=0`` (no ``lake``/``lean`` subprocesses).
-Pass ``--with-lean`` to additionally run ``lake build`` inside ``formal/``.
+Pass ``--with-lean`` to additionally run ``lake build`` inside ``formal/`` plus
+full Wen→Dao bridge verification (30 classic bridges + 46 general ``.gwen`` bridges).
+Pass ``--with-lean --with-cargo`` to additionally enforce fresh Cargo exports for
+both bridge suites and run the 36-case Lean↔Rust Xing parity check
+(``wen/scripts/check_xing_lean_rust_parity.py``).
 Pass ``--static-only`` to run root layout, .gitignore, frozen kernel SHA-256,
 formal architecture, SitOp wire parity, Lean anchor registry, Markdown relative links,
 zero-codename, secrets, history integrity, and LOOP.md 4-leg consistency gates
-without invoking Node/Cargo/unittest suites.
+without invoking Node/Cargo/Lean/unittest suites.
 """
 from __future__ import annotations
 
@@ -335,6 +339,23 @@ def find_cargo() -> str | None:
     return None
 
 
+def find_lake() -> str | None:
+    found = shutil.which("lake")
+    if found:
+        return found
+    home_lake = Path.home() / ".elan" / "bin" / "lake"
+    if home_lake.is_file() and os.access(str(home_lake), os.X_OK):
+        return str(home_lake)
+    return None
+
+
+def _prepend_path(env: dict[str, str], directory: str) -> None:
+    old_path = env.get("PATH", "")
+    parts = old_path.split(os.pathsep) if old_path else []
+    if directory not in parts:
+        env["PATH"] = f"{directory}{os.pathsep}{old_path}" if old_path else directory
+
+
 def _exec_cmd(
     cmd: list[str],
     *,
@@ -555,6 +576,94 @@ def validate_mirror_golden_payload(rc: int, data: Any, parse_err: str | None) ->
         "wasm_engine": wv_engine,
         "wasm_parity_passed": parity_passed,
         "wasm_parity_checked": parity_checked,
+        "errors": errors,
+    }
+
+
+def validate_bridge_verify_output(
+    ok: bool,
+    rc: int,
+    tail: str,
+    *,
+    kind: str,
+    min_bridges: int,
+) -> dict[str, Any]:
+    """Validate output from verify_bridges.py or verify_general_bridges.py."""
+    errors: list[str] = []
+    if not ok or rc != 0:
+        errors.append(f"nonzero_rc:{rc}")
+    ledger_ok = "ledger: up to date" in tail
+    if not ledger_ok:
+        errors.append("missing_ledger_up_to_date_marker")
+    if kind == "general":
+        m = re.search(r"^OK:\s+(\d+)\s+general bridge\(s\)\s+verified", tail, re.M)
+    else:
+        m = re.search(r"^OK:\s+(\d+)\s+bridge\(s\)\s+verified", tail, re.M)
+    verified_count = int(m.group(1)) if m else 0
+    if m is None:
+        errors.append("missing_ok_verified_marker")
+    elif verified_count < min_bridges:
+        errors.append(f"expected_verified_ge_{min_bridges}_got:{verified_count}")
+    return {
+        "ok": len(errors) == 0,
+        "rc": rc,
+        "verified_count": verified_count,
+        "min_bridges": min_bridges,
+        "ledger_up_to_date": ledger_ok,
+        "errors": errors,
+        "tail": tail,
+    }
+
+
+def validate_xing_parity_payload(
+    rc: int,
+    data: Any,
+    parse_err: str | None,
+    *,
+    min_total: int = 36,
+) -> dict[str, Any]:
+    """Validate JSON output from wen/scripts/check_xing_lean_rust_parity.py."""
+    errors: list[str] = []
+    if rc != 0:
+        errors.append(f"nonzero_rc:{rc}")
+    if parse_err:
+        errors.append(parse_err)
+    if not isinstance(data, dict):
+        errors.append("payload_not_object")
+        return {"ok": False, "rc": rc, "errors": errors}
+
+    schema = data.get("schema")
+    total = data.get("total")
+    mismatches = data.get("mismatches")
+    mismatch_details = data.get("mismatch_details")
+    pure_li = data.get("pure_li_referee_agreed")
+    non_li = data.get("non_li_referee_refused")
+    rejected = data.get("rejected_in_both")
+
+    if schema != "xing-lean-rust-parity-report/v1":
+        errors.append(f"unexpected_schema:{schema}")
+    if not isinstance(total, int) or isinstance(total, bool) or total < min_total:
+        errors.append(f"expected_total_ge_{min_total}_got:{total}")
+    if mismatches != 0:
+        errors.append(f"expected_mismatches_0_got:{mismatches}")
+    if not isinstance(mismatch_details, list) or len(mismatch_details) != 0:
+        errors.append("mismatch_details_not_empty")
+    counts = (pure_li, non_li, rejected)
+    if all(isinstance(v, int) and not isinstance(v, bool) for v in counts):
+        if isinstance(total, int) and not isinstance(total, bool) and sum(counts) != total:
+            errors.append(f"bucket_sum_mismatch:{sum(counts)}!={total}")
+    else:
+        errors.append("parity_bucket_counts_invalid")
+
+    return {
+        "ok": len(errors) == 0,
+        "rc": rc,
+        "schema": schema,
+        "total": total,
+        "mismatches": mismatches,
+        "pure_li_referee_agreed": pure_li,
+        "non_li_referee_refused": non_li,
+        "rejected_in_both": rejected,
         "errors": errors,
     }
 
@@ -2411,12 +2520,12 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--with-lean",
         action="store_true",
-        help="Additionally run `lake build` inside formal/ (default skips Lean: EXACT_LEAN=0).",
+        help="Additionally run `lake build` inside formal/ plus full Wen->Dao bridge verification (30 classic + 46 general .gwen bridges; uses --no-regen unless --with-cargo is also set).",
     )
     parser.add_argument(
         "--with-cargo",
         action="store_true",
-        help="Additionally run `cargo test` in wen/Cargo.toml.",
+        help="Additionally run `cargo test` in wen/Cargo.toml (-p daoli-cgg). When combined with --with-lean, also enforce fresh Cargo exports for both bridge suites and run the 36-case Lean<->Rust Xing parity check.",
     )
     parser.add_argument(
         "--rebuilt-kernel-ok",
@@ -2563,8 +2672,8 @@ def main(argv: list[str] | None = None) -> int:
         )
         gates["mirror_stdlib_empty_path_fallback"] = {"ok": ok, "rc": rc, "tail": tail}
 
+    cargo_bin = find_cargo() if args.with_cargo else None
     if args.with_cargo:
-        cargo_bin = find_cargo()
         if not cargo_bin:
             gates["cargo_test_daoli_cgg_default"] = {
                 "ok": False,
@@ -2573,9 +2682,7 @@ def main(argv: list[str] | None = None) -> int:
             }
         else:
             cargo_env = os.environ.copy()
-            cargo_dir = os.path.dirname(cargo_bin)
-            old_path = cargo_env.get("PATH", "")
-            cargo_env["PATH"] = f"{cargo_dir}{os.pathsep}{old_path}" if old_path else cargo_dir
+            _prepend_path(cargo_env, os.path.dirname(cargo_bin))
             ok, rc, tail = run_cmd(
                 [cargo_bin, "test", "--manifest-path", str(root / "wen" / "Cargo.toml"), "-p", "daoli-cgg"],
                 cwd=root,
@@ -2585,21 +2692,150 @@ def main(argv: list[str] | None = None) -> int:
             gates["cargo_test_daoli_cgg_default"] = {"ok": ok, "rc": rc, "tail": tail}
 
     if args.with_lean:
+        lake_bin = find_lake()
         lean_env = os.environ.copy()
         lean_env["EXACT_LEAN"] = "1"
-        ok, rc, tail = run_cmd(
-            ["lake", "build"],
-            cwd=root / "formal",
-            env=lean_env,
-            timeout_s=900,
-        )
-        gates["formal_lake_build"] = {"ok": ok, "rc": rc, "tail": tail}
+        lean_env.setdefault("LEAN_NUM_THREADS", "1")
+        if lake_bin:
+            _prepend_path(lean_env, os.path.dirname(lake_bin))
+        if cargo_bin:
+            _prepend_path(lean_env, os.path.dirname(cargo_bin))
+
+        if not lake_bin:
+            gates["formal_lake_build"] = {
+                "ok": False,
+                "rc": -1,
+                "tail": "lake executable not found in PATH or ~/.elan/bin",
+            }
+        else:
+            ok, rc, tail = run_cmd(
+                [lake_bin, "build"],
+                cwd=root / "formal",
+                env=lean_env,
+                timeout_s=900,
+            )
+            gates["formal_lake_build"] = {"ok": ok, "rc": rc, "tail": tail}
+
+        formal_ok = bool(gates["formal_lake_build"].get("ok"))
+        bridge_flags = ["--check", "--require-fresh"] if args.with_cargo else ["--check", "--no-regen"]
+        bridge_flags.extend(["--formal-dir", str(root / "formal")])
+
+        # Full classic Wen->Dao bridges verification (30 bridges + 3 downstream proofs)
+        classic_bridges_script = root / "wen" / "bridges" / "verify_bridges.py"
+        if not formal_ok:
+            gates["wen_bridges_verify"] = {
+                "ok": False,
+                "rc": -1,
+                "error": "skipped because formal_lake_build failed",
+            }
+        elif args.with_cargo and not cargo_bin:
+            gates["wen_bridges_verify"] = {
+                "ok": False,
+                "rc": -1,
+                "error": "cargo executable not found in PATH or ~/.cargo/bin (required for --require-fresh)",
+            }
+        elif not classic_bridges_script.is_file():
+            gates["wen_bridges_verify"] = {
+                "ok": False,
+                "rc": -1,
+                "error": f"missing {classic_bridges_script}",
+            }
+        else:
+            b_env = lean_env.copy()
+            b_env.setdefault("CARGO_BUILD_JOBS", "2")
+            if args.with_cargo:
+                b_env.setdefault("RUSTFLAGS", "-D warnings")
+            ok, rc, tail = run_cmd(
+                [sys.executable, "-B", "-O", str(classic_bridges_script), *bridge_flags],
+                cwd=root,
+                env=b_env,
+                timeout_s=900,
+            )
+            gates["wen_bridges_verify"] = validate_bridge_verify_output(
+                ok, rc, tail, kind="classic", min_bridges=30
+            )
+
+        # Full general .gwen->Dao bridges verification (46 bridges across 15 files)
+        general_bridges_script = root / "wen" / "bridges" / "general" / "verify_general_bridges.py"
+        if not formal_ok:
+            gates["wen_general_bridges_verify"] = {
+                "ok": False,
+                "rc": -1,
+                "error": "skipped because formal_lake_build failed",
+            }
+        elif args.with_cargo and not cargo_bin:
+            gates["wen_general_bridges_verify"] = {
+                "ok": False,
+                "rc": -1,
+                "error": "cargo executable not found in PATH or ~/.cargo/bin (required for --require-fresh)",
+            }
+        elif not general_bridges_script.is_file():
+            gates["wen_general_bridges_verify"] = {
+                "ok": False,
+                "rc": -1,
+                "error": f"missing {general_bridges_script}",
+            }
+        else:
+            gb_env = lean_env.copy()
+            gb_env.setdefault("CARGO_BUILD_JOBS", "2")
+            ok, rc, tail = run_cmd(
+                [sys.executable, "-B", "-O", str(general_bridges_script), *bridge_flags],
+                cwd=root,
+                env=gb_env,
+                timeout_s=900,
+            )
+            gates["wen_general_bridges_verify"] = validate_bridge_verify_output(
+                ok, rc, tail, kind="general", min_bridges=46
+            )
+
+        # 36-case Lean<->Rust Xing shared-vector parity check (requires both Lean and Cargo)
+        if args.with_cargo:
+            xing_parity_script = root / "wen" / "scripts" / "check_xing_lean_rust_parity.py"
+            if not formal_ok:
+                gates["xing_lean_rust_parity"] = {
+                    "ok": False,
+                    "rc": -1,
+                    "error": "skipped because formal_lake_build failed",
+                }
+            elif not cargo_bin:
+                gates["xing_lean_rust_parity"] = {
+                    "ok": False,
+                    "rc": -1,
+                    "error": "cargo executable not found in PATH or ~/.cargo/bin",
+                }
+            elif not xing_parity_script.is_file():
+                gates["xing_lean_rust_parity"] = {
+                    "ok": False,
+                    "rc": -1,
+                    "error": f"missing {xing_parity_script}",
+                }
+            else:
+                parity_env = lean_env.copy()
+                parity_env.setdefault("CARGO_BUILD_JOBS", "2")
+                rc, data, perr, tail = run_cmd_json(
+                    [sys.executable, "-B", "-O", str(xing_parity_script)],
+                    cwd=root,
+                    env=parity_env,
+                    timeout_s=600,
+                )
+                parity_res = validate_xing_parity_payload(rc, data, perr, min_total=36)
+                if not parity_res["ok"]:
+                    parity_res["tail"] = tail
+                gates["xing_lean_rust_parity"] = parity_res
 
     failed = [name for name, res in gates.items() if not res.get("ok")]
     report = {
         "overall_ok": len(failed) == 0,
         "root": str(root),
-        "mode": "static_only" if args.static_only else ("full_with_lean" if args.with_lean else "full_exact_lean_0"),
+        "mode": (
+            "static_only"
+            if args.static_only
+            else (
+                "full_with_lean_and_cargo"
+                if (args.with_lean and args.with_cargo)
+                else ("full_with_lean" if args.with_lean else "full_exact_lean_0")
+            )
+        ),
         "gates_passed": len(gates) - len(failed),
         "gates_total": len(gates),
         "failed_gates": failed,
