@@ -43,17 +43,18 @@ theorem natRightInv : ∀ n, natToDao (natFromDao n) = n
   | Nat.zero => Eq.refl Nat.zero
   | Nat.succ n => eqCongrArg Nat.succ (natRightInv n)
 
+private theorem natZeroAdd : ∀ k : Nat, Nat.add 0 k = k
+  | 0 => Eq.refl 0
+  | k + 1 => eqCongrArg Nat.succ (natZeroAdd k)
+
+private theorem natSuccAdd : ∀ m k : Nat, Nat.add (Nat.succ m) k = Nat.succ (Nat.add m k)
+  | m, 0 => Eq.refl (Nat.succ m)
+  | m, k + 1 => eqCongrArg Nat.succ (natSuccAdd m k)
+
 theorem addToDao : ∀ a b, natToDao (DaoliKernelV2Export.add a b) = Nat.add (natToDao a) (natToDao b)
   | .zero, b => eqSymm (natZeroAdd (natToDao b))
   | .succ a, b => eqTrans (eqCongrArg Nat.succ (addToDao a b))
       (eqSymm (natSuccAdd (natToDao a) (natToDao b)))
-where
-  natZeroAdd : ∀ k : Nat, Nat.add 0 k = k
-    | 0 => Eq.refl 0
-    | k + 1 => eqCongrArg Nat.succ (natZeroAdd k)
-  natSuccAdd : ∀ m k : Nat, Nat.add (Nat.succ m) k = Nat.succ (Nat.add m k)
-    | m, 0 => Eq.refl (Nat.succ m)
-    | m, k + 1 => eqCongrArg Nat.succ (natSuccAdd m k)
 
 theorem addFromDao : ∀ a b, natFromDao (Nat.add a b) = DaoliKernelV2Export.add (natFromDao a) (natFromDao b)
   | a, b =>

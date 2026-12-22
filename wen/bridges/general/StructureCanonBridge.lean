@@ -172,7 +172,7 @@ def sigmaLive (C : Type u0) (S : Type u1) (live : C → S → Prop) (le : S → 
 
 def sigmaLe (C : Type u0) (S : Type u1) (live : C → S → Prop) (le : S → S → Prop) (hTotal : WenEntry.hTotal S le) (c : C) (d : C) (a : S) (b : S) (hCA : WenEntry.hCA C S live c a) (hCnB : WenEntry.hCnB C S live c b) (hDB : WenEntry.hDB C S live d b) (hDnA : WenEntry.hDnA C S live d a) : S → S → Prop := le
 
-def sigma_c (C : Type u0) (S : Type u1) (live : C → S → Prop) (le : S → S → Prop) (hTotal : WenEntry.hTotal S le) (c : C) (d : C) (a : S) (b : S) (hCA : WenEntry.hCA C S live c a) (hCnB : WenEntry.hCnB C S live c b) (hDB : WenEntry.hDB C S live d b) (hDnA : WenEntry.hDnA C S live d a) : C := c
+def sigmaLowerC (C : Type u0) (S : Type u1) (live : C → S → Prop) (le : S → S → Prop) (hTotal : WenEntry.hTotal S le) (c : C) (d : C) (a : S) (b : S) (hCA : WenEntry.hCA C S live c a) (hCnB : WenEntry.hCnB C S live c b) (hDB : WenEntry.hDB C S live d b) (hDnA : WenEntry.hDnA C S live d a) : C := c
 
 def sigmaD (C : Type u0) (S : Type u1) (live : C → S → Prop) (le : S → S → Prop) (hTotal : WenEntry.hTotal S le) (c : C) (d : C) (a : S) (b : S) (hCA : WenEntry.hCA C S live c a) (hCnB : WenEntry.hCnB C S live c b) (hDB : WenEntry.hDB C S live d b) (hDnA : WenEntry.hDnA C S live d a) : C := d
 
@@ -185,11 +185,11 @@ theorem hTotalGlue (C : Type u0) (S : Type u1) (live : C → S → Prop) (le : S
   (hTotalIff S le).mp hTotal
 
 theorem hCAGlue (C : Type u0) (S : Type u1) (live : C → S → Prop) (le : S → S → Prop) (hTotal : WenEntry.hTotal S le) (c : C) (d : C) (a : S) (b : S) (hCA : WenEntry.hCA C S live c a) (hCnB : WenEntry.hCnB C S live c b) (hDB : WenEntry.hDB C S live d b) (hDnA : WenEntry.hDnA C S live d a) :
-    DaoEntry.hCA (sigmaC C S live le hTotal c d a b hCA hCnB hDB hDnA) (sigmaS C S live le hTotal c d a b hCA hCnB hDB hDnA) (sigmaLive C S live le hTotal c d a b hCA hCnB hDB hDnA) (sigma_c C S live le hTotal c d a b hCA hCnB hDB hDnA) (sigmaA C S live le hTotal c d a b hCA hCnB hDB hDnA) :=
+    DaoEntry.hCA (sigmaC C S live le hTotal c d a b hCA hCnB hDB hDnA) (sigmaS C S live le hTotal c d a b hCA hCnB hDB hDnA) (sigmaLive C S live le hTotal c d a b hCA hCnB hDB hDnA) (sigmaLowerC C S live le hTotal c d a b hCA hCnB hDB hDnA) (sigmaA C S live le hTotal c d a b hCA hCnB hDB hDnA) :=
   (hCAIff C S live c a).mp hCA
 
 theorem hCnBGlue (C : Type u0) (S : Type u1) (live : C → S → Prop) (le : S → S → Prop) (hTotal : WenEntry.hTotal S le) (c : C) (d : C) (a : S) (b : S) (hCA : WenEntry.hCA C S live c a) (hCnB : WenEntry.hCnB C S live c b) (hDB : WenEntry.hDB C S live d b) (hDnA : WenEntry.hDnA C S live d a) :
-    DaoEntry.hCnB (sigmaC C S live le hTotal c d a b hCA hCnB hDB hDnA) (sigmaS C S live le hTotal c d a b hCA hCnB hDB hDnA) (sigmaLive C S live le hTotal c d a b hCA hCnB hDB hDnA) (sigma_c C S live le hTotal c d a b hCA hCnB hDB hDnA) (sigmaB C S live le hTotal c d a b hCA hCnB hDB hDnA) :=
+    DaoEntry.hCnB (sigmaC C S live le hTotal c d a b hCA hCnB hDB hDnA) (sigmaS C S live le hTotal c d a b hCA hCnB hDB hDnA) (sigmaLive C S live le hTotal c d a b hCA hCnB hDB hDnA) (sigmaLowerC C S live le hTotal c d a b hCA hCnB hDB hDnA) (sigmaB C S live le hTotal c d a b hCA hCnB hDB hDnA) :=
   (hCnBIff C S live c b).mp hCnB
 
 theorem hDBGlue (C : Type u0) (S : Type u1) (live : C → S → Prop) (le : S → S → Prop) (hTotal : WenEntry.hTotal S le) (c : C) (d : C) (a : S) (b : S) (hCA : WenEntry.hCA C S live c a) (hCnB : WenEntry.hCnB C S live c b) (hDB : WenEntry.hDB C S live d b) (hDnA : WenEntry.hDnA C S live d a) :
@@ -216,7 +216,7 @@ theorem wenFromDao : WenStatement.{u0, u1} :=
         (sigmaLive C S live le hTotal c d a b hCA hCnB hDB hDnA)
         (sigmaLe C S live le hTotal c d a b hCA hCnB hDB hDnA)
         (hTotalGlue C S live le hTotal c d a b hCA hCnB hDB hDnA)
-        (sigma_c C S live le hTotal c d a b hCA hCnB hDB hDnA)
+        (sigmaLowerC C S live le hTotal c d a b hCA hCnB hDB hDnA)
         (sigmaD C S live le hTotal c d a b hCA hCnB hDB hDnA)
         (sigmaA C S live le hTotal c d a b hCA hCnB hDB hDnA)
         (sigmaB C S live le hTotal c d a b hCA hCnB hDB hDnA)
@@ -287,7 +287,7 @@ def spec : Guard.Spec where
     { sort := "carrier", index := 2, name := "live", glue := ``sigmaLive },
     { sort := "carrier", index := 3, name := "le", glue := ``sigmaLe },
     { sort := "premise", index := 4, name := "hTotal", entry := ``DaoEntry.hTotal, glue := ``hTotalGlue },
-    { sort := "carrier", index := 5, name := "c", glue := ``sigma_c },
+    { sort := "carrier", index := 5, name := "c", glue := ``sigmaLowerC },
     { sort := "carrier", index := 6, name := "d", glue := ``sigmaD },
     { sort := "carrier", index := 7, name := "a", glue := ``sigmaA },
     { sort := "carrier", index := 8, name := "b", glue := ``sigmaB },

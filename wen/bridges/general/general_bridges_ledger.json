@@ -9136,7 +9136,7 @@
         },
         {
           "axioms": [],
-          "theorem": "WenBridges.General.StructureCanonBridge.TotalRefutesCrossedBridge.sigma_c"
+          "theorem": "WenBridges.General.StructureCanonBridge.TotalRefutesCrossedBridge.sigmaLowerC"
         },
         {
           "axioms": [],
@@ -9286,7 +9286,7 @@
           "WenBridges.General.StructureCanonBridge.TotalRefutesCrossedBridge.sigmaS",
           "WenBridges.General.StructureCanonBridge.TotalRefutesCrossedBridge.sigmaLive",
           "WenBridges.General.StructureCanonBridge.TotalRefutesCrossedBridge.sigmaLe",
-          "WenBridges.General.StructureCanonBridge.TotalRefutesCrossedBridge.sigma_c",
+          "WenBridges.General.StructureCanonBridge.TotalRefutesCrossedBridge.sigmaLowerC",
           "WenBridges.General.StructureCanonBridge.TotalRefutesCrossedBridge.sigmaD",
           "WenBridges.General.StructureCanonBridge.TotalRefutesCrossedBridge.sigmaA",
           "WenBridges.General.StructureCanonBridge.TotalRefutesCrossedBridge.sigmaB"
@@ -9329,7 +9329,7 @@
           {
             "dao_binder": "c",
             "dao_index": 5,
-            "substitution": "WenBridges.General.StructureCanonBridge.TotalRefutesCrossedBridge.sigma_c",
+            "substitution": "WenBridges.General.StructureCanonBridge.TotalRefutesCrossedBridge.sigmaLowerC",
             "term": "c"
           },
           {
