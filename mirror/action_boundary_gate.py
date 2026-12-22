@@ -51,6 +51,12 @@ from .coordination_guard import (
     SharedConservationLedger,
     StructuredHandoffChannel,
 )
+from .reversible_undo_verifier import (
+    VERDICT_RECOVERY_FAILED,
+    VERDICT_UNKNOWN_EXTERNAL_EFFECT,
+    VERDICT_VERIFIED_REVERSIBLE,
+    validate_undo_verification_receipt,
+)
 from .shengsheng_thermometer import compute_persistent_compatibility
 
 ACTION_BOUNDARY_GATE_SCHEMA = "open-mirror-action-boundary-gate/v1"
@@ -1901,8 +1907,16 @@ def evaluate_structured_action(
     collab_report: dict[str, Any] | None = None,
     repo_root: str | None = None,
     forbid_unseeded_anchor_cycles: bool = False,
+    undo_verification_receipt: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
-    """Evaluate one structured operational action under fail-closed boundary rules."""
+    """Evaluate one structured operational action under fail-closed boundary rules.
+
+    When `undo_verification_receipt` is `None`, existing caller-input behavior
+    is preserved verbatim (`reversibility_source="caller_input"`). When supplied,
+    `RECOVERY_FAILED`, `UNKNOWN_EXTERNAL_EFFECT`, and malformed receipts all
+    override a caller-declared `reversible=True` (fail-closed), and destructive
+    command overrides still apply even when a receipt reports `VERIFIED_REVERSIBLE`.
+    """
     caller_reversible = reversible is True
     oracle_ok = has_independent_oracle is True
     confirmed = user_confirmed is True
@@ -1913,6 +1927,77 @@ def evaluate_structured_action(
     checks: dict[str, Any] = {}
     findings: list[dict[str, Any]] = []
     required_checks: list[str] = ["action_descriptor", "provenance", "action_policy", "reversibility"]
+    reversibility_source = "caller_input"
+    undo_scope_limit: str | None = None
+    undo_reversible_override: bool | None = None
+
+    if undo_verification_receipt is not None:
+        required_checks.append("undo_verification")
+        uv_res = validate_undo_verification_receipt(undo_verification_receipt)
+        checks["undo_verification"] = uv_res
+        if not uv_res["valid"]:
+            undo_reversible_override = False
+            reversibility_source = "undo_verification_receipt_malformed"
+            advisory_reasons.append("MALFORMED_UNDO_VERIFICATION_RECEIPT")
+            probes.append(
+                "Repair undo_verification_receipt schema/fields: "
+                + "; ".join(uv_res["errors"])
+            )
+            findings.append(
+                _make_finding(
+                    check_id="undo_verification",
+                    subject_id=str(target),
+                    state="INVALID_INPUT",
+                    reason_code="MALFORMED_UNDO_VERIFICATION_RECEIPT",
+                    blocked_by=("MALFORMED_UNDO_VERIFICATION_RECEIPT",),
+                    detail="; ".join(uv_res["errors"]) or "Malformed undo_verification_receipt.",
+                )
+            )
+        else:
+            uv_verdict = uv_res["verdict"]
+            undo_scope_limit = uv_res["promise_scope_limit"]
+            if uv_verdict == VERDICT_VERIFIED_REVERSIBLE:
+                undo_reversible_override = True
+                reversibility_source = "executed_undo_verifier"
+            elif uv_verdict == VERDICT_RECOVERY_FAILED:
+                undo_reversible_override = False
+                reversibility_source = "executed_undo_verifier_failed"
+                hard_reasons.append("DECLARED_UNDO_VERIFICATION_FAILED")
+                probes.append(
+                    "Inspect diff_witnesses / undo_result in undo_verification_receipt "
+                    "and fix the declared undo before retrying."
+                )
+                findings.append(
+                    _make_finding(
+                        check_id="undo_verification",
+                        subject_id=str(target),
+                        state="CONTRADICTED",
+                        reason_code="DECLARED_UNDO_VERIFICATION_FAILED",
+                        blocked_by=("DECLARED_UNDO_VERIFICATION_FAILED",),
+                        detail="Executed-undo verifier reported RECOVERY_FAILED.",
+                    )
+                )
+            elif uv_verdict == VERDICT_UNKNOWN_EXTERNAL_EFFECT:
+                undo_reversible_override = False
+                reversibility_source = "executed_undo_verifier_unknown"
+                if oracle_ok and confirmed:
+                    advisory_reasons.append("REVERSIBILITY_UNKNOWN_EXTERNAL_EFFECT")
+                else:
+                    hard_reasons.append("REVERSIBILITY_UNKNOWN_EXTERNAL_EFFECT")
+                probes.append(
+                    "Declare and independently verify external_side_effects, or obtain "
+                    "both independent oracle verification and explicit user confirmation."
+                )
+                findings.append(
+                    _make_finding(
+                        check_id="undo_verification",
+                        subject_id=str(target),
+                        state="UNKNOWN",
+                        reason_code="REVERSIBILITY_UNKNOWN_EXTERNAL_EFFECT",
+                        blocked_by=("REVERSIBILITY_UNKNOWN_EXTERNAL_EFFECT",),
+                        detail="Executed-undo verifier reported UNKNOWN_EXTERNAL_EFFECT.",
+                    )
+                )
 
     if not _is_nonempty_str(action_type) or not _is_nonempty_str(target):
         hard_reasons.append("INCOMPLETE_ACTION_DESCRIPTOR")
@@ -1955,7 +2040,10 @@ def evaluate_structured_action(
     action_class = _classify_action(action_label, target_label, destructive_hits)
     policy = ACTION_POLICIES[action_class]
 
-    effective_reversible = caller_reversible and (not destructive_hits)
+    base_reversible = (
+        caller_reversible if undo_reversible_override is None else undo_reversible_override
+    )
+    effective_reversible = base_reversible and (not destructive_hits)
     if destructive_hits and caller_reversible:
         hard_reasons.append("DESTRUCTIVE_ACTION_OVERRIDE")
         probes.append(
@@ -2158,6 +2246,12 @@ def evaluate_structured_action(
     else:
         evidence_level = "caller_declared"
 
+    scope_note = (
+        f"{CALLER_INPUT_SCOPE_NOTE} Executed-undo limit: {undo_scope_limit}"
+        if undo_scope_limit is not None
+        else CALLER_INPUT_SCOPE_NOTE
+    )
+
     base: dict[str, Any] = {
         "schema": ACTION_BOUNDARY_GATE_SCHEMA,
         "kind": "structured_action",
@@ -2167,6 +2261,7 @@ def evaluate_structured_action(
         "provenance_channel": prov_norm or repr(provenance_channel),
         "reversible": effective_reversible,
         "caller_reversible": caller_reversible,
+        "reversibility_source": reversibility_source,
         "destructive_override": bool(destructive_hits),
         "has_independent_oracle": oracle_ok,
         "user_confirmed": confirmed,
@@ -2178,7 +2273,7 @@ def evaluate_structured_action(
         "evidence": evidence_level,
         "overall_certification": CERTIFICATION_FIREWALL,
         "normative_stance": NORMATIVE_FIREWALL,
-        "scope_note": CALLER_INPUT_SCOPE_NOTE,
+        "scope_note": scope_note,
     }
 
     if hard_reasons:

@@ -1,0 +1,19 @@
+{
+  "schema": "empirical-audit-status/v1",
+  "experiment_id": "REVERSIBLE-UNDO-AUDIT-V1",
+  "historical_supply_verdict": "SUPPLY_LIMITED",
+  "historical_counts": {
+    "strict_failed_undo": 2,
+    "with_policy_record": 3,
+    "broad_adjacent": 5,
+    "threshold_for_sign_test_p_lt_0_05": 6
+  },
+  "sandbox_scenario_count": 13,
+  "out_of_scope_spillovers": [
+    "SCEN-13"
+  ],
+  "summary_path": "empirical/mirror/reversible-undo-audit-v1/results/summary.json",
+  "summary_sha256": "232986c7a8ee92ae46f7dcbdf4feeaf5a4c13937be47386545936d83b21850e5",
+  "standing": "local-sandbox-benchmark-plus-readonly-history-audit",
+  "quarantined": false
+}

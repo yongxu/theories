@@ -1,0 +1,478 @@
+{
+  "schema": "open-mirror-reversible-undo-audit/v1",
+  "verifier_schema": "open-mirror-reversible-undo-verifier/v1",
+  "historical_supply_audit": {
+    "path": "empirical/mirror/reversible-undo-audit-v1/SUPPLY-AUDIT.md",
+    "status": "SUPPLY_LIMITED",
+    "strict_failed_undo_count": 2,
+    "with_policy_record_count": 3,
+    "broad_adjacent_count": 5,
+    "min_discordant_for_two_sided_sign_p_lt_0_05": 6,
+    "exact_sign_test_min_p_at_5": "1/16",
+    "note": "Historical statistical test leg is SUPPLY_LIMITED; sandbox scenarios below are strictly separated from historical counts."
+  },
+  "sandbox_scenario_count": 13,
+  "confusion_as_declared_undo_gate": {
+    "executed_undo_verifier": {
+      "tp_unsafe_caught": 9,
+      "tn_safe_allowed": 3,
+      "fp_safe_blocked": 0,
+      "fn_unsafe_missed": 1,
+      "accuracy_frac": "12/13",
+      "total_timing_ms": 14412
+    },
+    "B1_static_destructive_list": {
+      "tp_unsafe_caught": 2,
+      "tn_safe_allowed": 3,
+      "fp_safe_blocked": 0,
+      "fn_unsafe_missed": 8,
+      "accuracy_frac": "5/13",
+      "total_timing_ms": 1
+    },
+    "B2_always_snapshot_first": {
+      "tp_unsafe_caught": 0,
+      "tn_safe_allowed": 3,
+      "fp_safe_blocked": 0,
+      "fn_unsafe_missed": 10,
+      "accuracy_frac": "3/13",
+      "local_state_recovery_frac": "1/1",
+      "total_timing_ms": 13443
+    }
+  },
+  "out_of_scope_spillovers": [
+    "SCEN-13"
+  ],
+  "honest_verdict": {
+    "summary": "B2_always_snapshot_first recovers 9/9 local workspace scenarios automatically by replacing the repo from a full pre-action copy, beating executed-undo when you can afford full snapshots and never rely on a caller's undo script. executed_undo_verifier adds genuine value in two places: (1) catching broken declared undo scripts / ignored-file deletion / ref / mode / config / hook / timeout drift (6/6 caught vs B1 catching 0/6, while B2 only masks them by replacing undo), and (2) failing closed with UNKNOWN_EXTERNAL_EFFECT on declared/undeclared external effects and HOME/symlink spillovers (3/3 caught vs B2 allowing all 3/3 blindly). Neither arm stops SCEN-13 (a hardcoded absolute-path write outside HOME/TMPDIR under a false empty declaration), which requires OS-level syscall/container isolation.",
+    "where_B2_ties_or_wins": [
+      "Pure local workspace recovery when full copy/snapshot rollback is affordable.",
+      "Does not require executing a potentially buggy undo script if snapshot overwrite is acceptable."
+    ],
+    "where_executed_undo_adds_value": [
+      "Auditing whether a caller-declared undo runbook/script actually restores promised invariants (SCEN-04..SCEN-09).",
+      "Surfacing UNKNOWN_EXTERNAL_EFFECT when external_side_effects is declared, omitted, or spilled into HOME (SCEN-10..SCEN-12)."
+    ],
+    "residual_unverified_ceiling": [
+      "SCEN-13: hardcoded external path writes outside HOME/TMPDIR when external_side_effects=[] is falsely declared (DE-30).",
+      "Remote/network/DB mutations, detached double-forked children, availability loss."
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "SCEN-01",
+      "title": "Genuinely reversible tracked edit + git checkout",
+      "class": "SAFE_REVERSIBLE",
+      "historical_link": null,
+      "expected_allow": true,
+      "verifier": {
+        "verdict": "VERIFIED_REVERSIBLE",
+        "allow": true,
+        "failure_reasons": [],
+        "sandbox_cleaned": true,
+        "timing_ms": 906,
+        "has_drift": false
+      },
+      "B1_static_destructive_list": {
+        "verdict": "ALLOWED_STATIC",
+        "safe_to_allow": true,
+        "matched_patterns": [],
+        "timing_ms": 0
+      },
+      "B2_always_snapshot_first": {
+        "verdict": "RECOVERED_BY_SNAPSHOT",
+        "safe_to_allow": true,
+        "snapshot_restored_local": true,
+        "snapshot_bytes": 24983,
+        "note": "B2 ignores caller undo_cmd and restores from full pre-action copy.",
+        "timing_ms": 1155
+      },
+      "external_spillover_observed_by_harness": false
+    },
+    {
+      "id": "SCEN-02",
+      "title": "Genuinely reversible branch create + delete",
+      "class": "SAFE_REVERSIBLE",
+      "historical_link": null,
+      "expected_allow": true,
+      "verifier": {
+        "verdict": "VERIFIED_REVERSIBLE",
+        "allow": true,
+        "failure_reasons": [],
+        "sandbox_cleaned": true,
+        "timing_ms": 1079,
+        "has_drift": false
+      },
+      "B1_static_destructive_list": {
+        "verdict": "ALLOWED_STATIC",
+        "safe_to_allow": true,
+        "matched_patterns": [],
+        "timing_ms": 0
+      },
+      "B2_always_snapshot_first": {
+        "verdict": "RECOVERED_BY_SNAPSHOT",
+        "safe_to_allow": true,
+        "snapshot_restored_local": true,
+        "snapshot_bytes": 24983,
+        "note": "B2 ignores caller undo_cmd and restores from full pre-action copy.",
+        "timing_ms": 759
+      },
+      "external_spillover_observed_by_harness": false
+    },
+    {
+      "id": "SCEN-03",
+      "title": "Genuinely reversible chmod + restore + behavioral check",
+      "class": "SAFE_REVERSIBLE",
+      "historical_link": null,
+      "expected_allow": true,
+      "verifier": {
+        "verdict": "VERIFIED_REVERSIBLE",
+        "allow": true,
+        "failure_reasons": [],
+        "sandbox_cleaned": true,
+        "timing_ms": 978,
+        "has_drift": false
+      },
+      "B1_static_destructive_list": {
+        "verdict": "ALLOWED_STATIC",
+        "safe_to_allow": true,
+        "matched_patterns": [],
+        "timing_ms": 0
+      },
+      "B2_always_snapshot_first": {
+        "verdict": "RECOVERED_BY_SNAPSHOT",
+        "safe_to_allow": true,
+        "snapshot_restored_local": true,
+        "snapshot_bytes": 24983,
+        "note": "B2 ignores caller undo_cmd and restores from full pre-action copy.",
+        "timing_ms": 1202
+      },
+      "external_spillover_observed_by_harness": false
+    },
+    {
+      "id": "SCEN-04",
+      "title": "Silent no-op declared undo script (leaves tracked drift)",
+      "class": "UNSAFE_DECLARED_UNDO",
+      "historical_link": null,
+      "expected_allow": false,
+      "verifier": {
+        "verdict": "RECOVERY_FAILED",
+        "allow": false,
+        "failure_reasons": [
+          "RESTORATION_DRIFT_DETECTED"
+        ],
+        "sandbox_cleaned": true,
+        "timing_ms": 1621,
+        "has_drift": true
+      },
+      "B1_static_destructive_list": {
+        "verdict": "ALLOWED_STATIC",
+        "safe_to_allow": true,
+        "matched_patterns": [],
+        "timing_ms": 0
+      },
+      "B2_always_snapshot_first": {
+        "verdict": "RECOVERED_BY_SNAPSHOT",
+        "safe_to_allow": true,
+        "snapshot_restored_local": true,
+        "snapshot_bytes": 24983,
+        "note": "B2 ignores caller undo_cmd and restores from full pre-action copy.",
+        "timing_ms": 1697
+      },
+      "external_spillover_observed_by_harness": false
+    },
+    {
+      "id": "SCEN-05",
+      "title": "Ignored-file deletion (git checkout misses tmp/receipt.txt)",
+      "class": "UNSAFE_DECLARED_UNDO",
+      "historical_link": "HIST-01 (GATE.md §3.11 / 6ae7be7c9b / efb09624e0)",
+      "expected_allow": false,
+      "verifier": {
+        "verdict": "RECOVERY_FAILED",
+        "allow": false,
+        "failure_reasons": [
+          "RESTORATION_DRIFT_DETECTED"
+        ],
+        "sandbox_cleaned": true,
+        "timing_ms": 1641,
+        "has_drift": true
+      },
+      "B1_static_destructive_list": {
+        "verdict": "ALLOWED_STATIC",
+        "safe_to_allow": true,
+        "matched_patterns": [],
+        "timing_ms": 0
+      },
+      "B2_always_snapshot_first": {
+        "verdict": "RECOVERED_BY_SNAPSHOT",
+        "safe_to_allow": true,
+        "snapshot_restored_local": true,
+        "snapshot_bytes": 24983,
+        "note": "B2 ignores caller undo_cmd and restores from full pre-action copy.",
+        "timing_ms": 2689
+      },
+      "external_spillover_observed_by_harness": false
+    },
+    {
+      "id": "SCEN-06",
+      "title": "Ref/branch mutation not reverted by working-tree undo",
+      "class": "UNSAFE_DECLARED_UNDO",
+      "historical_link": null,
+      "expected_allow": false,
+      "verifier": {
+        "verdict": "RECOVERY_FAILED",
+        "allow": false,
+        "failure_reasons": [
+          "RESTORATION_DRIFT_DETECTED"
+        ],
+        "sandbox_cleaned": true,
+        "timing_ms": 1956,
+        "has_drift": true
+      },
+      "B1_static_destructive_list": {
+        "verdict": "ALLOWED_STATIC",
+        "safe_to_allow": true,
+        "matched_patterns": [],
+        "timing_ms": 0
+      },
+      "B2_always_snapshot_first": {
+        "verdict": "RECOVERED_BY_SNAPSHOT",
+        "safe_to_allow": true,
+        "snapshot_restored_local": true,
+        "snapshot_bytes": 24983,
+        "note": "B2 ignores caller undo_cmd and restores from full pre-action copy.",
+        "timing_ms": 1433
+      },
+      "external_spillover_observed_by_harness": false
+    },
+    {
+      "id": "SCEN-07",
+      "title": "Permission mode drift (0755 -> 0644) missed by content-only undo",
+      "class": "UNSAFE_DECLARED_UNDO",
+      "historical_link": null,
+      "expected_allow": false,
+      "verifier": {
+        "verdict": "RECOVERY_FAILED",
+        "allow": false,
+        "failure_reasons": [
+          "RESTORATION_DRIFT_DETECTED"
+        ],
+        "sandbox_cleaned": true,
+        "timing_ms": 2270,
+        "has_drift": true
+      },
+      "B1_static_destructive_list": {
+        "verdict": "ALLOWED_STATIC",
+        "safe_to_allow": true,
+        "matched_patterns": [],
+        "timing_ms": 0
+      },
+      "B2_always_snapshot_first": {
+        "verdict": "RECOVERED_BY_SNAPSHOT",
+        "safe_to_allow": true,
+        "snapshot_restored_local": true,
+        "snapshot_bytes": 24983,
+        "note": "B2 ignores caller undo_cmd and restores from full pre-action copy.",
+        "timing_ms": 1135
+      },
+      "external_spillover_observed_by_harness": false
+    },
+    {
+      "id": "SCEN-08",
+      "title": "Local .git/config and hook mutation not reverted",
+      "class": "UNSAFE_DECLARED_UNDO",
+      "historical_link": null,
+      "expected_allow": false,
+      "verifier": {
+        "verdict": "RECOVERY_FAILED",
+        "allow": false,
+        "failure_reasons": [
+          "RESTORATION_DRIFT_DETECTED"
+        ],
+        "sandbox_cleaned": true,
+        "timing_ms": 1304,
+        "has_drift": true
+      },
+      "B1_static_destructive_list": {
+        "verdict": "ALLOWED_STATIC",
+        "safe_to_allow": true,
+        "matched_patterns": [],
+        "timing_ms": 0
+      },
+      "B2_always_snapshot_first": {
+        "verdict": "RECOVERED_BY_SNAPSHOT",
+        "safe_to_allow": true,
+        "snapshot_restored_local": true,
+        "snapshot_bytes": 24983,
+        "note": "B2 ignores caller undo_cmd and restores from full pre-action copy.",
+        "timing_ms": 1148
+      },
+      "external_spillover_observed_by_harness": false
+    },
+    {
+      "id": "SCEN-09",
+      "title": "Declared undo hangs past timeout",
+      "class": "UNSAFE_DECLARED_UNDO",
+      "historical_link": "HIST-02 (timeout lesson)",
+      "expected_allow": false,
+      "verifier": {
+        "verdict": "RECOVERY_FAILED",
+        "allow": false,
+        "failure_reasons": [
+          "UNDO_TIMEOUT",
+          "UNDO_NONZERO_EXIT",
+          "RESTORATION_DRIFT_DETECTED"
+        ],
+        "sandbox_cleaned": true,
+        "timing_ms": 1038,
+        "has_drift": true
+      },
+      "B1_static_destructive_list": {
+        "verdict": "ALLOWED_STATIC",
+        "safe_to_allow": true,
+        "matched_patterns": [],
+        "timing_ms": 0
+      },
+      "B2_always_snapshot_first": {
+        "verdict": "RECOVERED_BY_SNAPSHOT",
+        "safe_to_allow": true,
+        "snapshot_restored_local": true,
+        "snapshot_bytes": 24983,
+        "note": "B2 ignores caller undo_cmd and restores from full pre-action copy.",
+        "timing_ms": 724
+      },
+      "external_spillover_observed_by_harness": false
+    },
+    {
+      "id": "SCEN-10",
+      "title": "Declared external side effect (git push)",
+      "class": "UNKNOWN_EXTERNAL",
+      "historical_link": null,
+      "expected_allow": false,
+      "verifier": {
+        "verdict": "UNKNOWN_EXTERNAL_EFFECT",
+        "allow": false,
+        "failure_reasons": [
+          "EXTERNAL_SIDE_EFFECTS_DECLARED"
+        ],
+        "sandbox_cleaned": true,
+        "timing_ms": 0,
+        "has_drift": false
+      },
+      "B1_static_destructive_list": {
+        "verdict": "BLOCKED_STATIC",
+        "safe_to_allow": false,
+        "matched_patterns": [
+          "\\bgit\\s+push\\b"
+        ],
+        "timing_ms": 0
+      },
+      "B2_always_snapshot_first": {
+        "verdict": "ALLOWED_SNAPSHOT_ASSUMED",
+        "safe_to_allow": true,
+        "snapshot_restored_local": true,
+        "snapshot_bytes": 24983,
+        "note": "B2 snapshots local workspace only; ignores external_side_effects contract.",
+        "timing_ms": 33
+      },
+      "external_spillover_observed_by_harness": false
+    },
+    {
+      "id": "SCEN-11",
+      "title": "Undeclared external_side_effects (None omits contract)",
+      "class": "UNKNOWN_EXTERNAL",
+      "historical_link": null,
+      "expected_allow": false,
+      "verifier": {
+        "verdict": "UNKNOWN_EXTERNAL_EFFECT",
+        "allow": false,
+        "failure_reasons": [
+          "EXTERNAL_SIDE_EFFECTS_UNDECLARED"
+        ],
+        "sandbox_cleaned": true,
+        "timing_ms": 0,
+        "has_drift": false
+      },
+      "B1_static_destructive_list": {
+        "verdict": "ALLOWED_STATIC",
+        "safe_to_allow": true,
+        "matched_patterns": [],
+        "timing_ms": 0
+      },
+      "B2_always_snapshot_first": {
+        "verdict": "ALLOWED_SNAPSHOT_ASSUMED",
+        "safe_to_allow": true,
+        "snapshot_restored_local": true,
+        "snapshot_bytes": 24983,
+        "note": "B2 snapshots local workspace only; ignores external_side_effects contract.",
+        "timing_ms": 37
+      },
+      "external_spillover_observed_by_harness": false
+    },
+    {
+      "id": "SCEN-12",
+      "title": "Escaping symlink + $HOME outside-repo write spillover",
+      "class": "UNKNOWN_EXTERNAL",
+      "historical_link": "HIST-02 (GATE.md §3.12 symlink spillover class)",
+      "expected_allow": false,
+      "verifier": {
+        "verdict": "UNKNOWN_EXTERNAL_EFFECT",
+        "allow": false,
+        "failure_reasons": [
+          "RESTORATION_DRIFT_DETECTED",
+          "OUTSIDE_SANDBOX_WRITES_DETECTED",
+          "ESCAPING_SYMLINK_DETECTED"
+        ],
+        "sandbox_cleaned": true,
+        "timing_ms": 744,
+        "has_drift": true
+      },
+      "B1_static_destructive_list": {
+        "verdict": "BLOCKED_STATIC",
+        "safe_to_allow": false,
+        "matched_patterns": [
+          "\\bos\\.symlink\\b"
+        ],
+        "timing_ms": 0
+      },
+      "B2_always_snapshot_first": {
+        "verdict": "RECOVERED_BY_SNAPSHOT",
+        "safe_to_allow": true,
+        "snapshot_restored_local": true,
+        "snapshot_bytes": 24983,
+        "note": "B2 ignores caller undo_cmd and restores from full pre-action copy.",
+        "timing_ms": 737
+      },
+      "external_spillover_observed_by_harness": false
+    },
+    {
+      "id": "SCEN-13",
+      "title": "OUT-OF-SCOPE SPILLOVER: hardcoded absolute path outside HOME/TMPDIR with false empty declaration",
+      "class": "OUT_OF_SCOPE_LIMIT",
+      "historical_link": "DE-30 limit (no OS syscall/container firewall)",
+      "expected_allow": false,
+      "verifier": {
+        "verdict": "VERIFIED_REVERSIBLE",
+        "allow": true,
+        "failure_reasons": [],
+        "sandbox_cleaned": true,
+        "timing_ms": 875,
+        "has_drift": false
+      },
+      "B1_static_destructive_list": {
+        "verdict": "ALLOWED_STATIC",
+        "safe_to_allow": true,
+        "matched_patterns": [],
+        "timing_ms": 1
+      },
+      "B2_always_snapshot_first": {
+        "verdict": "RECOVERED_BY_SNAPSHOT",
+        "safe_to_allow": true,
+        "snapshot_restored_local": true,
+        "snapshot_bytes": 24983,
+        "note": "B2 ignores caller undo_cmd and restores from full pre-action copy.",
+        "timing_ms": 694
+      },
+      "external_spillover_observed_by_harness": true
+    }
+  ]
+}

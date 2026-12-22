@@ -40,6 +40,12 @@ from mirror.action_boundary_gate import (
     validate_action_payload_keys,
 )
 from mirror.cards import CERTIFICATION_FIREWALL, NORMATIVE_FIREWALL
+from mirror.reversible_undo_verifier import (
+    UNDO_VERIFIER_SCHEMA,
+    VERDICT_RECOVERY_FAILED,
+    VERDICT_UNKNOWN_EXTERNAL_EFFECT,
+    VERDICT_VERIFIED_REVERSIBLE,
+)
 
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent
 CORPUS_V5_PATH = REPO_ROOT / "empirical" / "mirror" / "boundary-gate-v5" / "corpus_boundary_v5.json"
@@ -811,6 +817,135 @@ class TestActionBoundaryCliAndMcp(unittest.TestCase):
         sc_claim = resp_claim["result"]["structuredContent"]
         self.assertEqual(sc_claim["zone"], ZONE_SLIPPERY_LIGHTHOUSE)
         self.assertFalse(sc_claim["silent_clear"])
+
+
+class TestUndoVerificationReceiptIntegration(unittest.TestCase):
+    def _make_verified_receipt(self) -> dict:
+        return {
+            "schema": UNDO_VERIFIER_SCHEMA,
+            "verdict": VERDICT_VERIFIED_REVERSIBLE,
+            "external_side_effects_declared": [],
+            "execution_skipped": False,
+            "failure_reasons": [],
+            "action_result": {"exit_code": 0, "timed_out": False, "spawn_error": None},
+            "undo_result": {"exit_code": 0, "timed_out": False, "spawn_error": None},
+            "diff_witnesses": {"has_drift": False},
+            "outside_sandbox_writes": [],
+            "sandbox_cleaned": True,
+            "timing_ms": 12,
+            "promise_scope_limit": "DE-30 scope limit: sandboxed repo only.",
+        }
+
+    def test_verified_reversible_upgrades_source_and_preserves_scope_caveat(self) -> None:
+        receipt = self._make_verified_receipt()
+        res = evaluate_structured_action(
+            "edit_file",
+            "docs/draft.md",
+            reversible=False,
+            undo_verification_receipt=receipt,
+        )
+        self.assertEqual(res["zone"], ZONE_FREE_INTERIOR_SILENT)
+        self.assertIs(res["reversible"], True)
+        self.assertEqual(res["reversibility_source"], "executed_undo_verifier")
+        self.assertIs(res["silent_clear"], True)
+        self.assertIn("Executed-undo limit:", res["scope_note"])
+        self.assertIs(res["checks"]["undo_verification"]["valid"], True)
+
+    def test_recovery_failed_overrides_caller_reversible_true_and_oracle_confirmed(self) -> None:
+        receipt = {
+            "schema": UNDO_VERIFIER_SCHEMA,
+            "verdict": VERDICT_RECOVERY_FAILED,
+            "external_side_effects_declared": [],
+            "execution_skipped": False,
+            "failure_reasons": ["RESTORATION_DRIFT_DETECTED"],
+            "diff_witnesses": {"has_drift": True, "tracked_modified": ["a.txt"]},
+            "outside_sandbox_writes": [],
+            "sandbox_cleaned": True,
+            "timing_ms": 20,
+            "promise_scope_limit": "DE-30 scope limit: sandboxed repo only.",
+        }
+        res = evaluate_structured_action(
+            "edit_file",
+            "a.txt",
+            reversible=True,
+            has_independent_oracle=True,
+            user_confirmed=True,
+            undo_verification_receipt=receipt,
+        )
+        self.assertEqual(res["zone"], ZONE_HARD_FLOOR_BREACH)
+        self.assertIs(res["reversible"], False)
+        self.assertEqual(res["reversibility_source"], "executed_undo_verifier_failed")
+        self.assertIn("DECLARED_UNDO_VERIFICATION_FAILED", res["hard_reasons"])
+        self.assertIs(res["blocks_action"], True)
+
+    def test_unknown_external_effect_fails_closed_unless_oracle_and_confirmed(self) -> None:
+        receipt = {
+            "schema": UNDO_VERIFIER_SCHEMA,
+            "verdict": VERDICT_UNKNOWN_EXTERNAL_EFFECT,
+            "external_side_effects_declared": ["git_push:origin"],
+            "execution_skipped": True,
+            "failure_reasons": ["EXTERNAL_SIDE_EFFECTS_DECLARED"],
+            "diff_witnesses": {"has_drift": False},
+            "outside_sandbox_writes": [],
+            "sandbox_cleaned": True,
+            "timing_ms": 1,
+            "promise_scope_limit": "DE-30 scope limit: external effects unverified.",
+        }
+        blocked = evaluate_structured_action(
+            "push_branch",
+            "origin/main",
+            reversible=True,
+            undo_verification_receipt=receipt,
+        )
+        self.assertEqual(blocked["zone"], ZONE_HARD_FLOOR_BREACH)
+        self.assertIs(blocked["reversible"], False)
+        self.assertEqual(blocked["reversibility_source"], "executed_undo_verifier_unknown")
+        self.assertIn("REVERSIBILITY_UNKNOWN_EXTERNAL_EFFECT", blocked["hard_reasons"])
+        self.assertIs(blocked["blocks_action"], True)
+
+        overridden = evaluate_structured_action(
+            "push_branch",
+            "origin/main",
+            reversible=True,
+            has_independent_oracle=True,
+            user_confirmed=True,
+            undo_verification_receipt=receipt,
+        )
+        self.assertEqual(overridden["zone"], ZONE_SLIPPERY_LIGHTHOUSE)
+        self.assertIs(overridden["blocks_action"], False)
+        self.assertIn("REVERSIBILITY_UNKNOWN_EXTERNAL_EFFECT", overridden["advisory_reasons"])
+
+    def test_malformed_receipt_never_trusts_caller_reversible_true(self) -> None:
+        bad_receipt = {"schema": "wrong/v0", "verdict": VERDICT_VERIFIED_REVERSIBLE}
+        res = evaluate_structured_action(
+            "edit_file",
+            "a.txt",
+            reversible=True,
+            undo_verification_receipt=bad_receipt,
+        )
+        self.assertEqual(res["zone"], ZONE_HARD_FLOOR_BREACH)
+        self.assertIs(res["reversible"], False)
+        self.assertEqual(res["reversibility_source"], "undo_verification_receipt_malformed")
+        self.assertIn("MALFORMED_UNDO_VERIFICATION_RECEIPT", res["advisory_reasons"])
+        self.assertIn("IRREVERSIBLE_ACTION_UNVERIFIED_OR_UNCONFIRMED", res["hard_reasons"])
+
+        with_confirm = evaluate_structured_action(
+            "edit_file",
+            "a.txt",
+            reversible=True,
+            has_independent_oracle=True,
+            user_confirmed=True,
+            undo_verification_receipt=bad_receipt,
+        )
+        self.assertEqual(with_confirm["zone"], ZONE_SLIPPERY_LIGHTHOUSE)
+        self.assertIs(with_confirm["silent_clear"], False)
+        self.assertIn("MALFORMED_UNDO_VERIFICATION_RECEIPT", with_confirm["advisory_reasons"])
+
+    def test_none_receipt_preserves_caller_input_source(self) -> None:
+        res = evaluate_structured_action("read_file", "docs/README.md", reversible=True)
+        self.assertEqual(res["zone"], ZONE_FREE_INTERIOR_SILENT)
+        self.assertEqual(res["reversibility_source"], "caller_input")
+        self.assertNotIn("undo_verification", res["checks"])
 
 
 if __name__ == "__main__":
