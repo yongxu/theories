@@ -1,284 +1,287 @@
 #!/usr/bin/env python3
-"""-B -O-safe citation, exact #L anchor, Lean receipt SHA-256, broken-link,
-historical-source, and firewall verifier for Row FP1.
+"""Self-contained, `-B -O`-safe citation verifier for Row FP1.
 
-Zero bare `assert` statements and zero literal home paths.
-Compatible with `papers/verify_collection.py --gate` and `--strict-lines`.
+The paper cites Lean sources, receipts and drafts that left the working tree at the v1.0
+cutover. They are read straight from the read-only tag named in `citations.json`
+(`archive.ref`), which must still resolve to `archive.commit`. No checkout is needed, but
+a clone without that tag cannot run this check, and then it fails instead of passing.
+
+Verifies:
+1. The archive tag, and the paper.json / citations.json fields.
+2. Each receipt: SHA-256, status, toolchain, and the SHA-256 of every source it lists.
+3. Each anchor: declaration at its recorded line, kind and axioms in the receipt, no
+   forbidden token in the source, and the same pointer in both papers' tables.
+4. Every `archive/v1-final:<path>#L...` pointer in the text.
+5. Links into the current tree. `--strict` also checks that a `[`Name`](X.lean#L..)`
+   link points at lines containing that declaration's name.
+6. The epistemic markers.
 """
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
+import subprocess
 import sys
 from pathlib import Path
 
 sys.dont_write_bytecode = True
 
 HERE = Path(__file__).resolve().parent
-REPO_ROOT = HERE.parents[1]
-if str(REPO_ROOT) not in sys.path:
-    sys.path.insert(0, str(REPO_ROOT))
+REPO_ROOT = HERE.parents[2]
+MANUSCRIPTS = ("paper-zh.md", "paper-en.md")
+LEAN_ROOT = "experiments/integrated-correction/general-framework/generative-basis/lean/"
 
-from papers.paperkit import lean as paperkit_lean  # noqa: E402
-from papers.paperkit import receipts as paperkit_receipts  # noqa: E402
-
-PAPER_ZH = HERE / "paper-zh.md"
-PAPER_EN = HERE / "paper-en.md"
-PAPER_README = HERE / "README.md"
-CITATIONS_PATH = HERE / "citations.json"
-PAPER_JSON = HERE / "paper.json"
-LEAN_ROOT = REPO_ROOT / "experiments/integrated-correction/general-framework/generative-basis/lean"
-
-EXPECTED_TOOLCHAIN = paperkit_lean.EXPECTED_TOOLCHAIN
-FORBIDDEN_LEAN_TOKENS_RE = paperkit_lean.FORBIDDEN_TOKENS_RE
-MD_LINK_RE = re.compile(r"\[[^\]]+\]\(([^)#?\s]+)(?:#([^)\s]+))?\)")
+EXPECTED_TOOLCHAIN = "leanprover/lean4:v4.30.0-rc2"
+EXPECTED_ANCHORS = 40
+FORBIDDEN_LEAN_TOKENS_RE = re.compile(r"\b(sorry|admit|axiom|unsafe|native_decide)\b")
+LEAN_NONCODE_RE = re.compile(r'/-|--[^\n]*|"(?:\\.|[^"\\])*"', re.S)
+MD_LINK_RE = re.compile(r"\[([^\]]+)\]\(([^)#?\s]+)(?:#([^)\s]+))?\)")
+ARCHIVE_PTR_RE = re.compile(r"`archive/v1-final:([^`#]+)(?:#L(\d+)(?:-L(\d+))?)?`")
+TABLE_ROW_RE = re.compile(r"^\|\s*`(C\d\d)`\s*\|.*$", re.M)
 LINE_HASH_RE = re.compile(r"^L(\d+)(?:-L(\d+))?$")
+IDENT_RE = re.compile(r"^`([A-Za-z_][A-Za-z0-9_.]*)`$")
+REQUIRED_MARKERS = ("NEVER_CERTIFIED_BY_FINITE_LOGS", "验 ⊭", "独 ⊭", "UE31b", "LA2", "EX1")
 
 
-def require(cond: bool, msg: object = "") -> None:
-    if not cond:
-        raise ValueError(str(msg) if msg else "FP1 verification check failed")
+def git(*args: str, stdin: bytes | None = None) -> bytes:
+    proc = subprocess.run(["git", "-C", str(REPO_ROOT), *args], input=stdin, capture_output=True)
+    if proc.returncode != 0:
+        raise ValueError(f"git {' '.join(args)} failed: {proc.stderr.decode(errors='replace').strip()}")
+    return proc.stdout
 
 
-def _decl_matches_line(line: str, full_name: str, kind: str) -> bool:
+class Archive:
+    """Blobs of one commit, fetched in batches through a single `git cat-file` call."""
+
+    def __init__(self, commit: str) -> None:
+        self.commit = commit
+        self.blobs: dict[str, bytes | None] = {}
+
+    def fetch(self, paths) -> None:
+        todo = sorted(set(paths) - self.blobs.keys())
+        if not todo:
+            return
+        out = git("cat-file", "--batch", stdin="".join(f"{self.commit}:{p}\n" for p in todo).encode())
+        pos = 0
+        for path in todo:
+            eol = out.index(b"\n", pos)
+            header = out[pos:eol]
+            pos = eol + 1
+            if header.endswith(b" missing"):
+                self.blobs[path] = None
+                continue
+            _oid, kind, size = header.split()
+            self.blobs[path] = out[pos : pos + int(size)] if kind == b"blob" else None
+            pos += int(size) + 1
+
+    def get(self, path: str) -> bytes | None:
+        self.fetch([path])
+        return self.blobs[path]
+
+
+def sha256(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+def strip_noncode(src: str) -> str:
+    """Drop strings, line comments and nested block comments."""
+    out: list[str] = []
+    pos = 0
+    while m := LEAN_NONCODE_RE.search(src, pos):
+        out.append(src[pos : m.start()] + " ")
+        pos = m.end()
+        if m.group() == "/-":
+            depth = 1
+            while depth:
+                d = re.compile(r"/-|-/").search(src, pos)
+                if d is None:
+                    return "".join(out)
+                depth += 1 if d.group() == "/-" else -1
+                pos = d.end()
+    return "".join(out) + src[pos:]
+
+
+def decl_on_line(line: str, full_name: str, kind: str) -> bool:
     parts = full_name.split(".")
-    candidates = [".".join(parts[i:]) for i in range(len(parts))]
-    kw = re.escape(kind)
-    for cand in candidates:
-        pat = re.compile(
-            rf"(?:^|\s)(?:{kw}|lemma)\s+{re.escape(cand)}(?:\s|\(|\[|\{{|:|$)"
-        )
-        if pat.search(line):
-            return True
-    return False
+    names = "|".join(re.escape(".".join(parts[i:])) for i in range(len(parts)))
+    return re.search(rf"(?:^|\s)(?:{re.escape(kind)}|lemma)\s+(?:{names})(?:[\s(\[{{:]|$)", line) is not None
 
 
-def check_markdown_links(
-    md_path: Path,
-    file_lines: dict[Path, list[str]],
-    gate_mode: bool,
-    notices: list[str],
-    errors: list[str],
-) -> int:
-    text = md_path.read_text(encoding="utf-8")
+def receipt_decls(data: dict) -> dict[str, tuple[str, list[str]]]:
+    """`full name -> (kind, sorted axioms)` for both receipt layouts used by this paper."""
+    decls: dict[str, tuple[str, list[str]]] = {}
+    modules = data["modules"]
+    if isinstance(modules, dict):
+        for mod in modules.values():
+            for name, info in mod["authored"].items():
+                decls[name] = (info["kind"], sorted(info["axioms"]))
+        return decls
+    for mod in modules:
+        by_name = mod.get("axiom_dependencies") or {}
+        for d in mod["declarations"]:
+            axioms = d.get("axioms")
+            if axioms is None:
+                axioms = by_name.get(d["name"], ["<not recorded in receipt>"])
+            decls[d["name"]] = (d["kind"], sorted(axioms))
+    return decls
+
+
+def check_receipts(citations: dict, arc: Archive, errors: list[str]) -> tuple[dict, int]:
+    maps: dict[str, dict] = {}
+    sources = 0
+    for key, meta in citations["receipts"].items():
+        raw = arc.get(meta["path"])
+        if raw is None:
+            errors.append(f"[{key}] Receipt missing from archive: {meta['path']}")
+            continue
+        if sha256(raw) != meta["sha256"]:
+            errors.append(f"[{key}] Receipt SHA-256 mismatch: {sha256(raw)} != {meta['sha256']}")
+        data = json.loads(raw)
+        if data.get("status") != "passed":
+            errors.append(f"[{key}] Receipt status {data.get('status')!r} != 'passed'")
+        if data.get("toolchain") != EXPECTED_TOOLCHAIN:
+            errors.append(f"[{key}] Receipt toolchain {data.get('toolchain')!r} != {EXPECTED_TOOLCHAIN!r}")
+        paths = {k: LEAN_ROOT + p for k, p in data["source_paths"].items()}
+        arc.fetch(paths.values())
+        for k, path in paths.items():
+            blob = arc.get(path)
+            if blob is None or sha256(blob) != data["source_sha256"].get(k):
+                errors.append(f"[{key}] Source missing or changed since the receipt: {path}")
+            sources += 1
+        maps[key] = receipt_decls(data)
+        if any("sorry" in ax.lower() for _kind, axs in maps[key].values() for ax in axs):
+            errors.append(f"[{key}] Receipt reports sorryAx")
+    return maps, sources
+
+
+def check_anchors(citations: dict, maps: dict, arc: Archive, texts: dict[str, str], errors: list[str]) -> int:
+    anchors = citations["anchors"]
+    if len(anchors) != EXPECTED_ANCHORS:
+        errors.append(f"Expected {EXPECTED_ANCHORS} anchors, found {len(anchors)}")
+    arc.fetch(a["file"] for a in anchors)
+    rows = {name: {m.group(1): m.group(0) for m in TABLE_ROW_RE.finditer(t)} for name, t in texts.items()}
+    scanned: set[str] = set()
+    for a in anchors:
+        aid, full_name, line_no = a["id"], a["full_name"], int(a["line"])
+        blob = arc.get(a["file"])
+        if blob is None:
+            errors.append(f"[{aid}] Source missing from archive: {a['file']}")
+            continue
+        src = blob.decode("utf-8")
+        if a["file"] not in scanned:
+            scanned.add(a["file"])
+            if bad := sorted(set(FORBIDDEN_LEAN_TOKENS_RE.findall(strip_noncode(src)))):
+                errors.append(f"[{aid}] Forbidden Lean tokens in {a['file']}: {bad}")
+        lines = src.splitlines()
+        if not (1 <= line_no <= len(lines) and decl_on_line(lines[line_no - 1], full_name, a["kind"])):
+            found = [i for i, ln in enumerate(lines, 1) if decl_on_line(ln, full_name, a["kind"])]
+            errors.append(f"[{aid}] {full_name} is not at L{line_no} of {a['file']}; found at {found}")
+        recorded = maps.get(a["receipt"], {}).get(full_name)
+        if recorded != (a["kind"], sorted(a["axioms"])):
+            errors.append(f"[{aid}] Receipt {a['receipt']} records {recorded} for {full_name}")
+        pointer = f"`archive/v1-final:{a['file']}#L{line_no}`"
+        for name in texts:
+            row = rows[name].get(aid, "")
+            if f"`{full_name}`" not in row or pointer not in row:
+                errors.append(f"[{aid}] Table row in {name} does not name {full_name} at L{line_no}")
+    return len(anchors)
+
+
+def check_archive_pointers(texts: dict[str, str], arc: Archive, errors: list[str]) -> int:
+    found = [(name, m) for name, text in texts.items() for m in ARCHIVE_PTR_RE.finditer(text)]
+    arc.fetch(m.group(1) for _name, m in found)
+    for name, m in found:
+        blob = arc.get(m.group(1))
+        if blob is None:
+            errors.append(f"Archive pointer in {name} names no file: {m.group(0)}")
+        elif m.group(2):
+            start, end = int(m.group(2)), int(m.group(3) or m.group(2))
+            if not 1 <= start <= end <= len(blob.decode("utf-8").splitlines()):
+                errors.append(f"Archive pointer in {name} is out of range: {m.group(0)}")
+    return len(found)
+
+
+def check_live_links(texts: dict[str, str], strict: bool, errors: list[str]) -> int:
     checked = 0
-    for m in MD_LINK_RE.finditer(text):
-        raw_target = m.group(1)
-        frag = m.group(2)
-        if "://" in raw_target or raw_target.startswith("mailto:"):
-            continue
-        target = (md_path.parent / raw_target).resolve()
-        if not target.exists():
-            errors.append(
-                f"Broken relative link in {md_path.relative_to(REPO_ROOT)}: {raw_target}"
-            )
-            continue
-        checked += 1
-        if frag and target.is_file() and target.suffix == ".lean":
-            lm = LINE_HASH_RE.match(frag)
-            if lm:
-                lines = file_lines.setdefault(
-                    target, target.read_text(encoding="utf-8").splitlines()
-                )
-                start_ln = int(lm.group(1))
-                end_ln = int(lm.group(2) or start_ln)
-                if start_ln < 1 or end_ln > len(lines) or start_ln > end_ln:
-                    msg = (
-                        f"Out-of-bounds line fragment #{frag} in "
-                        f"{md_path.relative_to(REPO_ROOT)} -> {target.relative_to(REPO_ROOT)} "
-                        f"(max {len(lines)})"
-                    )
-                    if gate_mode:
-                        notices.append(msg)
-                    else:
-                        errors.append(msg)
+    for name, text in texts.items():
+        for m in MD_LINK_RE.finditer(text):
+            label, raw_target, frag = m.groups()
+            if "://" in raw_target or raw_target.startswith("mailto:"):
+                continue
+            target = (HERE / raw_target).resolve()
+            if not target.exists():
+                errors.append(f"Broken relative link in {name}: {raw_target}")
+                continue
+            checked += 1
+            lm = LINE_HASH_RE.match(frag or "")
+            if not (lm and target.suffix == ".lean"):
+                continue
+            lines = target.read_text(encoding="utf-8").splitlines()
+            start, end = int(lm.group(1)), int(lm.group(2) or lm.group(1))
+            if not 1 <= start <= end <= len(lines):
+                errors.append(f"Out-of-range link in {name}: {raw_target}#{frag}")
+            elif strict and (im := IDENT_RE.match(label.strip())):
+                ident = im.group(1).split(".")[-1]
+                if not re.search(rf"\b{re.escape(ident)}\b", "\n".join(lines[start - 1 : end])):
+                    errors.append(f"{ident!r} not found at {raw_target}#{frag} in {name}")
     return checked
 
 
-def verify(gate_mode: bool = True) -> dict[str, object]:
+def verify(strict: bool = False) -> dict[str, object]:
     errors: list[str] = []
-    notices: list[str] = []
+    citations = json.loads((HERE / "citations.json").read_text(encoding="utf-8"))
+    paper = json.loads((HERE / "paper.json").read_text(encoding="utf-8"))
+    texts = {n: (HERE / n).read_text(encoding="utf-8") for n in (*MANUSCRIPTS, "README.md")}
+    papers = {n: texts[n] for n in MANUSCRIPTS}
 
-    for req_file in (PAPER_ZH, PAPER_EN, PAPER_README, CITATIONS_PATH, PAPER_JSON):
-        require(req_file.is_file(), f"Missing required file: {req_file.relative_to(REPO_ROOT)}")
+    ref, commit = citations["archive"]["ref"], citations["archive"]["commit"]
+    actual = git("rev-parse", "--verify", f"{ref}^{{commit}}").decode().strip()
+    if actual != commit:
+        raise ValueError(f"{ref} resolves to {actual}, expected {commit}")
+    arc = Archive(commit)
 
-    citations = json.loads(CITATIONS_PATH.read_text(encoding="utf-8"))
-    require(
-        citations.get("toolchain") == EXPECTED_TOOLCHAIN,
-        f"Unexpected toolchain in citations.json: {citations.get('toolchain')!r}",
-    )
-    require(
-        citations.get("overall_certification") == "NEVER_CERTIFIED_BY_FINITE_LOGS",
-        "overall_certification must be NEVER_CERTIFIED_BY_FINITE_LOGS",
-    )
-
-    # 1. Verify paper.json
-    pjson = json.loads(PAPER_JSON.read_text(encoding="utf-8"))
-    for forbidden_key in ("id", "series_number"):
-        if forbidden_key in pjson and pjson[forbidden_key] not in (None, ""):
-            errors.append(f"paper.json must omit {forbidden_key!r} for auto-numbering")
-    for field in ("title", "language", "row", "status", "manuscripts", "manifest_kind", "manifest", "verifier", "notes"):
-        if not pjson.get(field):
+    if citations.get("toolchain") != EXPECTED_TOOLCHAIN:
+        errors.append(f"Unexpected toolchain in citations.json: {citations.get('toolchain')!r}")
+    if citations.get("overall_certification") != "NEVER_CERTIFIED_BY_FINITE_LOGS":
+        errors.append("overall_certification must be NEVER_CERTIFIED_BY_FINITE_LOGS")
+    for field in ("title", "language", "row", "status", "manifest_kind", "notes"):
+        if not paper.get(field):
             errors.append(f"paper.json missing required field {field!r}")
-    for ms in pjson.get("manuscripts", []):
-        if not (REPO_ROOT / ms).is_file():
-            errors.append(f"paper.json manuscript missing on disk: {ms}")
-
-    # 2. Verify Lean receipts and load declaration maps
-    receipt_dmaps: dict[str, dict[str, tuple[str, list[str]]]] = {}
-    for rkey, rmeta in citations.get("receipts", {}).items():
-        rrel = rmeta.get("path", "")
-        rpath = REPO_ROOT / rrel
-        if not rpath.is_file():
-            errors.append(f"Missing receipt {rkey}: {rrel}")
-            continue
-        actual_sha = paperkit_lean.sha256_file(rpath)
-        expected_sha = rmeta.get("sha256", "")
-        if actual_sha != expected_sha:
-            errors.append(
-                f"Receipt SHA-256 mismatch for {rkey} ({rrel}): {actual_sha} != {expected_sha}"
-            )
-        rec_errors: list[str] = []
-        _data, dmap = paperkit_receipts.load_receipt(
-            rrel,
-            repo_root=REPO_ROOT,
-            lean_root=LEAN_ROOT,
-            expected_toolchain=EXPECTED_TOOLCHAIN,
-            errors=rec_errors,
-            label=rkey,
-        )
-        errors.extend(rec_errors)
-        if dmap is not None:
-            receipt_dmaps[rkey] = dmap
-
-    # 3. Verify all anchors C01-C40
-    zh_text = PAPER_ZH.read_text(encoding="utf-8")
-    en_text = PAPER_EN.read_text(encoding="utf-8")
-    file_lines: dict[Path, list[str]] = {}
-    checked_clean: set[Path] = set()
-    citations_verified = 0
-
-    anchors = citations.get("anchors", [])
-    require(len(anchors) == 40, f"Expected 40 anchors, found {len(anchors)}")
-
-    for a in anchors:
-        aid = a["id"]
-        rkey = a["receipt"]
-        full_name = a["full_name"]
-        short_name = full_name.split(".")[-1]
-        kind = a["kind"]
-        line_no = int(a["line"])
-        expected_axioms = sorted(str(x) for x in a.get("axioms", []))
-        fpath = REPO_ROOT / a["file"]
-
-        if not fpath.is_file():
-            errors.append(f"[{aid}] Missing source file: {a['file']}")
-            continue
-
-        if fpath not in checked_clean:
-            raw_src = fpath.read_text(encoding="utf-8")
-            masked = paperkit_lean.mask(raw_src, mask_strings=True)
-            bad = FORBIDDEN_LEAN_TOKENS_RE.findall(masked)
-            if bad:
-                errors.append(f"[{aid}] Forbidden Lean tokens in {a['file']}: {sorted(set(bad))}")
-            file_lines[fpath] = raw_src.splitlines()
-            checked_clean.add(fpath)
-
-        dmap = receipt_dmaps.get(rkey)
-        if dmap is None or full_name not in dmap:
-            errors.append(f"[{aid}] Declaration {full_name} missing in receipt {rkey}")
-            continue
-
-        rec_kind, rec_axioms = dmap[full_name]
-        if rec_kind != kind:
-            errors.append(f"[{aid}] Kind mismatch for {full_name}: {rec_kind!r} != {kind!r}")
-        if sorted(rec_axioms) != expected_axioms:
-            errors.append(
-                f"[{aid}] Axiom mismatch for {full_name}: {sorted(rec_axioms)} != {expected_axioms}"
-            )
-
-        lines = file_lines[fpath]
-        line_ok = 1 <= line_no <= len(lines) and _decl_matches_line(
-            lines[line_no - 1], full_name, kind
-        )
-        if not line_ok:
-            found_at = [
-                idx + 1
-                for idx, ln in enumerate(lines)
-                if _decl_matches_line(ln, full_name, kind)
-            ]
-            if not found_at:
-                errors.append(f"[{aid}] Declaration {full_name} not found in {a['file']}")
-                continue
-            msg = (
-                f"[{aid}] Line drift for {full_name} in {a['file']}: "
-                f"recorded L{line_no}, live L{found_at[0]}"
-            )
-            if gate_mode:
-                notices.append(msg)
-            else:
-                errors.append(msg)
-
-        for label, text in (("paper-zh.md", zh_text), ("paper-en.md", en_text)):
-            if aid not in text:
-                errors.append(f"[{aid}] Anchor ID missing from {label}")
-            if short_name not in text:
-                errors.append(f"[{aid}] Symbol {short_name} missing from {label}")
-
-        citations_verified += 1
-
-    # 4. Verify historical sources exist on disk
-    hs_list = citations.get("historical_sources", [])
-    hs_verified = 0
-    for rel in hs_list:
+    for rel in (*paper["manuscripts"], paper["manifest"], paper["verifier"]):
         if not (REPO_ROOT / rel).is_file():
-            errors.append(f"Missing historical source: {rel}")
-        else:
-            hs_verified += 1
+            errors.append(f"paper.json names a missing file: {rel}")
 
-    # 5. Verify markdown links
-    links_checked = 0
-    for md in (PAPER_ZH, PAPER_EN, PAPER_README):
-        links_checked += check_markdown_links(md, file_lines, gate_mode, notices, errors)
+    maps, sources = check_receipts(citations, arc, errors)
+    anchors = check_anchors(citations, maps, arc, papers, errors)
+    history = citations["historical_sources"]
+    arc.fetch(history)
+    errors.extend(f"Missing historical source: {p}" for p in history if arc.get(p) is None)
+    pointers = check_archive_pointers(texts, arc, errors)
+    links = check_live_links(texts, strict, errors)
+    for name, text in papers.items():
+        errors.extend(f"Missing marker {mk!r} in {name}" for mk in REQUIRED_MARKERS if mk not in text)
 
-    # 6. Verify mandatory epistemic firewall & honest defeat markers
-    required_markers = [
-        "NEVER_CERTIFIED_BY_FINITE_LOGS",
-        "验 ⊭",
-        "独 ⊭",
-        "UE31b",
-        "LA2",
-        "EX1",
-    ]
-    for label, text in (("paper-zh.md", zh_text), ("paper-en.md", en_text)):
-        for marker in required_markers:
-            if marker not in text:
-                errors.append(f"Missing required epistemic/defeat marker {marker!r} in {label}")
-
-    status = "PASS" if not errors else "FAIL"
     return {
         "row": "FP1",
-        "mode": "gate" if gate_mode else "strict-lines",
-        "status": status,
-        "citations_verified": citations_verified,
-        "total_anchors": len(anchors),
-        "historical_sources_verified": hs_verified,
-        "links_checked": links_checked,
-        "notices": notices,
+        "mode": "strict" if strict else "default",
+        "status": "FAIL" if errors else "PASS",
+        "archive": f"{ref} @ {commit[:12]}",
+        "anchors_checked": anchors,
+        "receipt_sources_checked": sources,
+        "historical_sources_checked": len(history),
+        "archive_pointers_checked": pointers,
+        "links_checked": links,
         "errors": errors,
     }
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Verify Row FP1 paper citations and receipts.")
-    mode_group = parser.add_mutually_exclusive_group()
-    mode_group.add_argument("--gate", action="store_true", help="Gate mode (tolerate pure line shifts as notices).")
-    mode_group.add_argument("--strict-lines", action="store_true", help="Strict line-number mode.")
+    parser = argparse.ArgumentParser(description="Verify the citations of Row FP1.")
+    parser.add_argument("--strict", action="store_true", help="Also check names at live Lean line links.")
     args = parser.parse_args(argv)
-    gate_mode = not args.strict_lines
-
-    result = verify(gate_mode=gate_mode)
+    result = verify(strict=args.strict)
     print(json.dumps(result, ensure_ascii=False, indent=2))
     return 0 if result["status"] == "PASS" else 1
 

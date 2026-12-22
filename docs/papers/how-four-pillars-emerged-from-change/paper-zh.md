@@ -203,7 +203,7 @@ flowchart TD
 
 ## 七、机检锚点（`C01`–`C40`）与历史溯源总表
 
-本文所引的全部 40 条核心 Lean 4 声明均绑定于 `leanprover/lean4:v4.30.0-rc2` 的不可篡改 SHA-256 验证收据（零 `sorryAx`），可通过 `python3 -B -O papers/how-four-pillars-emerged-from-change/verify_citations.py --strict-lines` 独立核验。
+本文所引的全部 40 条核心 Lean 4 声明均绑定于 `leanprover/lean4:v4.30.0-rc2` 的不可篡改 SHA-256 验证收据（零 `sorryAx`），可通过 `python3 -B -O docs/papers/how-four-pillars-emerged-from-change/verify_citations.py --strict` 独立核验。
 
 | 编号 | 阶段 / 支柱 | Lean 声明全名 | 源码位置与行号 | 公理谱 |
 |---|---|---|---|---|
@@ -248,4 +248,4 @@ flowchart TD
 | `C39` | G · `UF2` `独 ⊭` 土壤界 | `UnificationFrontiers.DynamicCutCore.dc_soil_not_entails_orientation` | DynamicCutCore.lean (`archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/unification-frontiers/UnificationFrontiers/DynamicCutCore.lean#L639`) | `[]` (`0` ax) |
 | `C40` | G · `UF2` `验 ⊭` 前缀界 | `UnificationFrontiers.DynamicCutCore.dc_finite_cut_log_not_certifies_viability` | DynamicCutCore.lean (`archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/unification-frontiers/UnificationFrontiers/DynamicCutCore.lean#L700`) | `[]` (`0` ax) |
 
-> **修订说明（`C11`–`C12`）：** `ConstructiveSynthesis.ReflectiveCapture.readsShare_memoryless_equiv`（`archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureTheory.lean#L99`）已证明旧版 `Becoming.RuleCapture.ReadsShare` 会由 `P.refl x` 强迫 `M.Equiv (h x g) (h x g')`，从而退化为无记忆读出；因此 `C11`、`C12` 现已迁至收据 `R_CS` 下真正保留规则状态依赖的 `StatefulReadsShare`（`#L107`，显式要求 `M.le g g' →`）零公理定理 `stateful_turn_locked` 与 `stateful_locked_stays`。同时在当前 `main` 精简主干中，[`Dao.Core.Observation.ReadsShare`](../../../formal/Dao/Core/Kernel/Observation.lean#L644-L678) 已同步修正为规则状态单调定义。
+> **修订说明（`C11`–`C12`）：** `ConstructiveSynthesis.ReflectiveCapture.readsShare_memoryless_equiv`（`archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureTheory.lean#L99`）已证明旧版 `Becoming.RuleCapture.ReadsShare` 会由 `P.refl x` 强迫 `M.Equiv (h x g) (h x g')`，从而退化为无记忆读出；因此 `C11`、`C12` 现已迁至收据 `R_CS` 下真正保留规则状态依赖的 `StatefulReadsShare`（`#L107`，显式要求 `M.le g g' →`）零公理定理 `stateful_turn_locked` 与 `stateful_locked_stays`。同时在当前 `main` 精简主干中，[`Dao.Core.Kernel.Observation.ReadsShare`](../../../formal/Dao/Core/Kernel/Observation.lean#L646-L678) 已同步修正为规则状态单调定义。

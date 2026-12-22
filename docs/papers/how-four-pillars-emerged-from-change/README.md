@@ -4,7 +4,7 @@
 
 - **中文主稿：** [paper-zh.md](paper-zh.md)
 - **English Companion:** [paper-en.md](paper-en.md)
-- **机检声明清单：** [citations.json](citations.json)（`40` 条 Lean 4 锚点 `C01`–`C40`，绑定 `Becoming`、`OperationalSpace`、`UnificationFrontiers` 与 `ConstructiveSynthesis` 四份 SHA-256 验证收据，外加 `20` 份历史一手文献溯源；`C11–C12` 已迁移至规则状态单调的 `StatefulReadsShare`，当前 `main` 上的 [`Dao.Core.Observation.ReadsShare`](../../../formal/Dao/Core/Kernel/Observation.lean#L644-L678) 亦已同步升级）
+- **机检声明清单：** [citations.json](citations.json)（`40` 条 Lean 4 锚点 `C01`–`C40`，绑定 `Becoming`、`OperationalSpace`、`UnificationFrontiers` 与 `ConstructiveSynthesis` 四份 SHA-256 验证收据，外加 `20` 份历史一手文献溯源；`C11–C12` 已迁移至规则状态单调的 `StatefulReadsShare`，当前 `main` 上的 [`Dao.Core.Kernel.Observation.ReadsShare`](../../../formal/Dao/Core/Kernel/Observation.lean#L646-L678) 亦已同步升级）
 - **独立核查脚本：** [verify_citations.py](verify_citations.py)
 
 ## 核心问题
@@ -25,9 +25,8 @@
 
 ## 核查命令
 
-> 说明：`verify_citations.py` 依赖 cutover 前的 `papers.paperkit` 与 `experiments/integrated-correction/...` 路径，需在 `archive/v1-final` 或 `refs/salvage/20261210-pre-v1-0415` 检出环境下运行（文内历史路径已同步标注为对应快照锚点）。
+> 说明：文中引用的 Lean 源码、收据与历史文献在 v1.0 切仓时移出了工作树。脚本直接从只读标签 `archive/v1-final` 读取它们，并核对标签仍指向 [citations.json](citations.json) 记录的提交，无须另行检出。克隆里没有这个标签时，脚本会报错，不会放行。
 
 ```bash
-python3 -B -O papers/how-four-pillars-emerged-from-change/verify_citations.py --strict-lines
-python3 -B -O papers/how-four-pillars-emerged-from-change/verify_citations.py --gate
+python3 -B -O docs/papers/how-four-pillars-emerged-from-change/verify_citations.py --strict
 ```

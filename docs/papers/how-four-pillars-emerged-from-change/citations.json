@@ -3,16 +3,20 @@
   "row": "FP1",
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
   "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+  "archive": {
+    "ref": "archive/v1-final",
+    "commit": "51a1415c6735e7d335ae750331a5ea5ef3d6c4eb"
+  },
   "receipts": {
     "R_BECOMING": {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
-      "sha256": "c9fa1eadb027f637db1661f9f6cd0376358294b00b8d95025da71ba80dee18da",
+      "sha256": "bb597e81eed298e5c7ddc6577c882b7916cbeef37ac132971f80e3cbb07a747e",
       "package": "Becoming",
       "axiom_tier": "0-axiom Init-only pure core (generated injEq lemmas unused by source declarations)"
     },
     "R_OP": {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json",
-      "sha256": "6ac4be9ae4feffebedcb1284007013c9974dba9217d4abfd929d41eca26dd9ee",
+      "sha256": "ceea1a979ae1072657ee260ae7d03760cd0cf3bfe327cec562e7059becd54941",
       "package": "OperationalSpace",
       "axiom_tier": "Mathlib standard 3 axioms (Classical.choice, Quot.sound, propext)"
     },
@@ -24,7 +28,7 @@
     },
     "R_CS": {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/constructive-synthesis-verification.json",
-      "sha256": "e04ecc6523c3c1c7385d9dd3bf27bae82f40bd0d56f807477dfc8bc50b74bf05",
+      "sha256": "c384a9bdfe1e3084e7a4c96f596cd6a58431e6b1265c7f319562a8eab5ea7a95",
       "package": "ConstructiveSynthesis",
       "axiom_tier": "0-axiom Init-only L1-L3-constructive reflective capture"
     }
@@ -225,7 +229,7 @@
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/FiniteCounting.lean",
       "kind": "theorem",
       "full_name": "Becoming.Kernel.FiniteCounting.NoReturnAt.recoverable_iff",
-      "line": 307,
+      "line": 296,
       "axioms": []
     },
     {
@@ -273,7 +277,7 @@
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/FiniteCounting.lean",
       "kind": "theorem",
       "full_name": "Becoming.Kernel.FiniteCounting.coprime_phase_hit",
-      "line": 823,
+      "line": 804,
       "axioms": []
     },
     {

@@ -22,6 +22,9 @@ REPO_ROOT = HERE.parents[2]
 MD_LINK_RE = re.compile(r"\[([^\]]+)\]\(([^)#?\s]+)(?:#([^)\s]+))?\)")
 LINE_HASH_RE = re.compile(r"^L(\d+)(?:-L(\d+))?$")
 IDENT_RE = re.compile(r"^`([A-Za-z_][A-Za-z0-9_.]*)`$")
+DECL_LINE_RE = re.compile(
+    r"^(?:(?:noncomputable|protected)\s+)*(?:theorem|lemma|def|abbrev|structure|inductive|class|instance)\s"
+)
 FORBIDDEN_PATHS = (
     "/" + "Users" + "/",
     "/" + "home" + "/",
@@ -77,6 +80,11 @@ def check_markdown_links(md_path: Path, strict: bool, errors: list[str]) -> int:
                             errors.append(
                                 f"Identifier {ident!r} not found at {raw_target}#L{ln} in {md_path.name}: {lines[ln - 1]!r}"
                             )
+                    elif not DECL_LINE_RE.match(lines[ln - 1]):
+                        errors.append(
+                            f"Link {label!r} in {md_path.name} points at {raw_target}#L{ln}, "
+                            f"which starts no declaration: {lines[ln - 1]!r}"
+                        )
     return checked
 
 

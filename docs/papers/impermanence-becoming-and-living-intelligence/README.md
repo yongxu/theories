@@ -2,7 +2,7 @@
 # Impermanence, Becoming, and Living Intelligence: Complementary Cuts, Co-Becoming, and the Decoupled Substrate-Drain Pathology
 
 > **四卷总汇终篇 · Capstone Paper 4 of the 4-Part Relational Arc (`CompoundDynamics` → `AttentionAndCompression` → `IntersubjectiveField` → `ImpermanentBecoming`)**  
-> **形式主干：** [`../../../formal/Dao/Core/ImpermanentBecoming.lean`](../../../formal/Dao/Core/Extensions/ImpermanentBecoming.lean)（`Init`-only，`107` 公开 / `136` 全部常量，经 `Lean.collectAxioms` 全量无豁免机检 **`0` 公理 `#[]`**）  
+> **形式主干：** [`../../../formal/Dao/Core/Extensions/ImpermanentBecoming.lean`](../../../formal/Dao/Core/Extensions/ImpermanentBecoming.lean)（`Init`-only，`107` 公开 / `136` 全部常量，经 `Lean.collectAxioms` 全量无豁免机检 **`0` 公理 `#[]`**）  
 > **量子实数对照桥：** [`../../../formal/Dao/Analysis/QuantumExactSlice.lean`](../../../formal/Dao/Analysis/Geometry/QuantumExactSlice.lean) · [`../../design/deep-comb-probe/DEEP-COMB-SYNTHESIS.zh.md`](../../design/deep-comb-probe/DEEP-COMB-SYNTHESIS.zh.md)  
 > **公开规范立场（`独 ⊭`）：** [`../../../THEWAY.md`](../../../THEWAY.md)
 

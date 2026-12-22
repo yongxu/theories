@@ -2,13 +2,13 @@
 
 > **中文主稿：** [`paper-zh.md`](paper-zh.md) · **English Companion:** [`paper-en.md`](paper-en.md)  
 > **机检引用清单：** [`citations.json`](citations.json) · **独立核查脚本：** [`verify_citations.py`](verify_citations.py)  
-> **Rank-0 零公理核心：** [`formal/Dao/Core/IntersubjectiveField.lean`](../../../formal/Dao/Core/Extensions/IntersubjectiveField.lean)（`Init`-only · `set_option genInjectivity false` · `67` 公开 / `82` 含私有全常量 `collectAxioms == []`，零例外 · `0` 警告）
+> **Rank-0 零公理核心：** [`formal/Dao/Core/Extensions/IntersubjectiveField.lean`](../../../formal/Dao/Core/Extensions/IntersubjectiveField.lean)（`Init`-only · `set_option genInjectivity false` · `67` 公开 / `82` 含私有全常量 `collectAxioms == []`，零例外 · `0` 警告）
 
 ---
 
 ## 核心问题与三部曲合龙
 
-继第一部（[中文复合词多尺度动力学](../multiscale-dynamics-of-wen-and-chinese-compounds/README.md) · `Dao.Core.CompoundDynamics`）与第二部（[注意与压缩的本质](../nature-of-attention-and-compression/README.md) · `Dao.Core.AttentionAndCompression`）之后，本收官论文回答四个底层结构问题：
+继第一部（[中文复合词多尺度动力学](../multiscale-dynamics-of-wen-and-chinese-compounds/README.md) · `Dao.Core.Extensions.CompoundDynamics`）与第二部（[注意与压缩的本质](../nature-of-attention-and-compression/README.md) · `Dao.Core.Extensions.AttentionAndCompression`）之后，本收官论文回答四个底层结构问题：
 
 1. **「文」如何织出「场的象」？** 在彻底非二元的关系视域里，点（焦点/节点）不是先于关系存在的静态孤岛，而是**由多条不同维度的线（切面与动态耦合）在上下文中相交凝结而成**；当动力学沿纤维传输且节点封闭安全时，点与线织出与自身诱导图一致的「象」，令有限存在者借「象」见「场」，在变化之场中维续行动而不混淆“地图”与“大地”。
 2. **主体间性的共同认知基础何以既不沦为强迫「齐同」，也不碎裂为「乱」？** 强迫所有主体使用同一套窄切面会致盲共享底座；各自孤立在私域切片里同样盲于共同危机；唯有让异质视角在不互相抹平的前提下拼接互镜，方能照亮共同依赖的真实底座。
@@ -17,7 +17,7 @@
 
 ---
 
-## Rank-0 六簇零公理定理总览（`Dao.Core.IntersubjectiveField`）
+## Rank-0 六簇零公理定理总览（`Dao.Core.Extensions.IntersubjectiveField`）
 
 | 簇 | 核心定理 | 支柱角色 | 精炼目标 |
 | :-: | :--- | :--- | :--- |
@@ -37,7 +37,7 @@
 python3 -B -O formal/scripts/check_architecture.py
 
 # 2. 零 Mathlib 独立内核编译（需无并发 lean/lake 进程）
-cd formal/core-isolated && lake build Dao.Core.IntersubjectiveField && lake build Dao.Core
+cd formal/core-isolated && lake build Dao.Core.Extensions.IntersubjectiveField && lake build Dao.Core
 
 # 3. 论文全量声明与行号锚点严格核查
 python3 -B -O docs/papers/intersubjective-field-and-open-fixed-point/verify_citations.py --strict
