@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import hashlib
 import pathlib
+import subprocess
 import unittest
 
 from mirror.contracts import loads_strict_json
@@ -41,6 +42,14 @@ FREEZE_SPECS = (
 
 def _sha256_file(path: pathlib.Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def _sha256_git_blob(rev: str, rel_path: str) -> str:
+    blob = subprocess.check_output(
+        ["git", "-c", "core.fsmonitor=false", "show", f"{rev}:{rel_path}"],
+        cwd=REPO_ROOT,
+    )
+    return hashlib.sha256(blob).hexdigest()
 
 
 def _resolve_spec_entry(spec_dir: pathlib.Path, spec: dict[str, object], key: str) -> pathlib.Path:
@@ -126,10 +135,16 @@ class TestFrozenReplayContract(unittest.TestCase):
                 self.assertTrue(entry["git_commits"])
                 for rel_file in entry["locked_runtime_source_files"]:
                     self.assertTrue((REPO_ROOT / rel_file).is_file(), rel_file)
+                baseline_head = index["baseline_head"]
                 for dep in entry["unlocked_runtime_dependencies"]:
                     dep_path = REPO_ROOT / dep["path"]
                     self.assertTrue(dep_path.is_file(), dep["path"])
-                    self.assertEqual(_sha256_file(dep_path), dep["sha256"])
+                    self.assertIn("baseline_sha256", dep, dep["path"])
+                    self.assertNotIn("sha256", dep, dep["path"])
+                    self.assertEqual(
+                        _sha256_git_blob(baseline_head, dep["path"]),
+                        dep["baseline_sha256"],
+                    )
                 for snap in entry["evidence_snapshots"]:
                     snap_path = REPO_ROOT / snap["path"]
                     self.assertTrue(snap_path.is_file(), snap["path"])

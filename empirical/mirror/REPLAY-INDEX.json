@@ -33,12 +33,12 @@
       "unlocked_runtime_dependencies": [
         {
           "path": "mirror/mirror_core.py",
-          "sha256": "94540b39a21ab7ee118f4c188423b1482fa4911fc0fde3b34d9f5ac7e2b3a85c",
+          "baseline_sha256": "94540b39a21ab7ee118f4c188423b1482fa4911fc0fde3b34d9f5ac7e2b3a85c",
           "role": "direct_runner_import_not_locked_in_freeze_spec"
         },
         {
           "path": "mirror/action_gate.py",
-          "sha256": "f8994aa2f508e7256ba818698bbd1ac077031f25bae40331689ae2e2b72c1351",
+          "baseline_sha256": "f8994aa2f508e7256ba818698bbd1ac077031f25bae40331689ae2e2b72c1351",
           "role": "direct_runner_import_not_locked_in_freeze_spec"
         }
       ],
@@ -97,32 +97,32 @@
       "unlocked_runtime_dependencies": [
         {
           "path": "mirror/cards.py",
-          "sha256": "71aff60ba7e2236a6ec98ff2f2662bb987a0b50da8dd48ec810210fb058d5d2f",
+          "baseline_sha256": "71aff60ba7e2236a6ec98ff2f2662bb987a0b50da8dd48ec810210fb058d5d2f",
           "role": "transitive_import_of_mirror_core_and_action_gate"
         },
         {
           "path": "mirror/detectors.py",
-          "sha256": "7063c5527da56ecae5e6edaa0e03c01f2c9f8bbf54793f9419890ec5603754c3",
+          "baseline_sha256": "7063c5527da56ecae5e6edaa0e03c01f2c9f8bbf54793f9419890ec5603754c3",
           "role": "transitive_import_of_mirror_core_and_action_gate"
         },
         {
           "path": "mirror/loop_tracker.py",
-          "sha256": "b36bab081eee3947ec2f8adc8c98fd046eb7ad4ffc83b613ac17c14d7b6dd417",
+          "baseline_sha256": "b36bab081eee3947ec2f8adc8c98fd046eb7ad4ffc83b613ac17c14d7b6dd417",
           "role": "transitive_import_of_mirror_core_and_action_gate"
         },
         {
           "path": "mirror/sketch_bridge.py",
-          "sha256": "8383f5a1e3d65d0657b72241757cacb3d8d542dbde5d0a9903ea7568d67b15ad",
+          "baseline_sha256": "8383f5a1e3d65d0657b72241757cacb3d8d542dbde5d0a9903ea7568d67b15ad",
           "role": "transitive_import_of_mirror_core_and_action_gate"
         },
         {
           "path": "mirror/span_verifier.py",
-          "sha256": "0ec753ec83138fc0a03696b86ca7ed28224545b39b3629d440c6da0ccf31a95a",
+          "baseline_sha256": "0ec753ec83138fc0a03696b86ca7ed28224545b39b3629d440c6da0ccf31a95a",
           "role": "transitive_import_of_mirror_core"
         },
         {
           "path": "mirror/wen_sitop_bridge.py",
-          "sha256": "ff894319c352e194972eb7b1994757bf4d20fcbd91c494e47d76a7aa766c5c08",
+          "baseline_sha256": "ff894319c352e194972eb7b1994757bf4d20fcbd91c494e47d76a7aa766c5c08",
           "role": "transitive_import_of_mirror_core"
         }
       ],
@@ -173,32 +173,32 @@
       "unlocked_runtime_dependencies": [
         {
           "path": "mirror/cards.py",
-          "sha256": "71aff60ba7e2236a6ec98ff2f2662bb987a0b50da8dd48ec810210fb058d5d2f",
+          "baseline_sha256": "71aff60ba7e2236a6ec98ff2f2662bb987a0b50da8dd48ec810210fb058d5d2f",
           "role": "direct_and_transitive_mirror_import"
         },
         {
           "path": "mirror/detectors.py",
-          "sha256": "7063c5527da56ecae5e6edaa0e03c01f2c9f8bbf54793f9419890ec5603754c3",
+          "baseline_sha256": "7063c5527da56ecae5e6edaa0e03c01f2c9f8bbf54793f9419890ec5603754c3",
           "role": "transitive_import_of_mirror_core_and_action_gate"
         },
         {
           "path": "mirror/loop_tracker.py",
-          "sha256": "b36bab081eee3947ec2f8adc8c98fd046eb7ad4ffc83b613ac17c14d7b6dd417",
+          "baseline_sha256": "b36bab081eee3947ec2f8adc8c98fd046eb7ad4ffc83b613ac17c14d7b6dd417",
           "role": "transitive_import_of_mirror_core_and_action_gate"
         },
         {
           "path": "mirror/sketch_bridge.py",
-          "sha256": "8383f5a1e3d65d0657b72241757cacb3d8d542dbde5d0a9903ea7568d67b15ad",
+          "baseline_sha256": "8383f5a1e3d65d0657b72241757cacb3d8d542dbde5d0a9903ea7568d67b15ad",
           "role": "transitive_import_of_mirror_core_and_action_gate"
         },
         {
           "path": "mirror/span_verifier.py",
-          "sha256": "0ec753ec83138fc0a03696b86ca7ed28224545b39b3629d440c6da0ccf31a95a",
+          "baseline_sha256": "0ec753ec83138fc0a03696b86ca7ed28224545b39b3629d440c6da0ccf31a95a",
           "role": "transitive_import_of_mirror_core"
         },
         {
           "path": "mirror/wen_sitop_bridge.py",
-          "sha256": "ff894319c352e194972eb7b1994757bf4d20fcbd91c494e47d76a7aa766c5c08",
+          "baseline_sha256": "ff894319c352e194972eb7b1994757bf4d20fcbd91c494e47d76a7aa766c5c08",
           "role": "transitive_import_of_mirror_core"
         }
       ],
@@ -252,17 +252,17 @@
       "unlocked_runtime_dependencies": [
         {
           "path": "mirror/second_checker.py",
-          "sha256": "5bf349f0b9851b7a8a8597c485984687a48ee95380ebf735116bbddd721d0af3",
+          "baseline_sha256": "5bf349f0b9851b7a8a8597c485984687a48ee95380ebf735116bbddd721d0af3",
           "role": "direct_import_of_empirical_receipt_verifier"
         },
         {
           "path": "mirror/mirror_core.py",
-          "sha256": "94540b39a21ab7ee118f4c188423b1482fa4911fc0fde3b34d9f5ac7e2b3a85c",
+          "baseline_sha256": "94540b39a21ab7ee118f4c188423b1482fa4911fc0fde3b34d9f5ac7e2b3a85c",
           "role": "direct_runner_import_not_locked_in_freeze_spec"
         },
         {
           "path": "mirror/cards.py",
-          "sha256": "71aff60ba7e2236a6ec98ff2f2662bb987a0b50da8dd48ec810210fb058d5d2f",
+          "baseline_sha256": "71aff60ba7e2236a6ec98ff2f2662bb987a0b50da8dd48ec810210fb058d5d2f",
           "role": "transitive_import_via_second_checker_and_mirror_core"
         }
       ],
@@ -324,67 +324,67 @@
       "unlocked_runtime_dependencies": [
         {
           "path": "mirror/_shengsheng_vortex.py",
-          "sha256": "4664b74b646c5331a54e53cd11c9753e0584195e3e59cd2039d9d0db6fc234af",
+          "baseline_sha256": "4664b74b646c5331a54e53cd11c9753e0584195e3e59cd2039d9d0db6fc234af",
           "role": "transitive_import_via_shengsheng_thermometer"
         },
         {
           "path": "mirror/shengsheng_thermometer.py",
-          "sha256": "ddb3075d76fbc7d0f3ddfea198165d2a9df6237b861bfc59cf965c875502464d",
+          "baseline_sha256": "ddb3075d76fbc7d0f3ddfea198165d2a9df6237b861bfc59cf965c875502464d",
           "role": "direct_import_of_boundary_gate"
         },
         {
           "path": "mirror/_shengsheng_common.py",
-          "sha256": "7fb3a4d84541b4fe71ac8e33147a864d6135adf5f1dd5b664c377c42cd22468a",
+          "baseline_sha256": "7fb3a4d84541b4fe71ac8e33147a864d6135adf5f1dd5b664c377c42cd22468a",
           "role": "transitive_import_via_shengsheng_thermometer"
         },
         {
           "path": "mirror/_shengsheng_compat.py",
-          "sha256": "daa3b4b450b4f4042a5b636eb74aff2e9957967195dc41d0e6e7ff741eaa9afc",
+          "baseline_sha256": "daa3b4b450b4f4042a5b636eb74aff2e9957967195dc41d0e6e7ff741eaa9afc",
           "role": "transitive_import_via_shengsheng_thermometer"
         },
         {
           "path": "mirror/_shengsheng_stopping.py",
-          "sha256": "af07c20c1daa9ba35f47ff5c59b16a749c69e72bb42e04a1ec3fe8a2d38e57c5",
+          "baseline_sha256": "af07c20c1daa9ba35f47ff5c59b16a749c69e72bb42e04a1ec3fe8a2d38e57c5",
           "role": "transitive_import_via_shengsheng_thermometer"
         },
         {
           "path": "mirror/coordination_guard.py",
-          "sha256": "9ec13b719602e46e18575b2e7af3da5aa8227d91b18943c3778e56954048b24c",
+          "baseline_sha256": "9ec13b719602e46e18575b2e7af3da5aa8227d91b18943c3778e56954048b24c",
           "role": "direct_import_of_boundary_gate"
         },
         {
           "path": "mirror/second_checker.py",
-          "sha256": "5bf349f0b9851b7a8a8597c485984687a48ee95380ebf735116bbddd721d0af3",
+          "baseline_sha256": "5bf349f0b9851b7a8a8597c485984687a48ee95380ebf735116bbddd721d0af3",
           "role": "direct_import_of_boundary_gate"
         },
         {
           "path": "mirror/cards.py",
-          "sha256": "71aff60ba7e2236a6ec98ff2f2662bb987a0b50da8dd48ec810210fb058d5d2f",
+          "baseline_sha256": "71aff60ba7e2236a6ec98ff2f2662bb987a0b50da8dd48ec810210fb058d5d2f",
           "role": "direct_import_of_boundary_gate"
         },
         {
           "path": "mirror/mirror_core.py",
-          "sha256": "94540b39a21ab7ee118f4c188423b1482fa4911fc0fde3b34d9f5ac7e2b3a85c",
+          "baseline_sha256": "94540b39a21ab7ee118f4c188423b1482fa4911fc0fde3b34d9f5ac7e2b3a85c",
           "role": "direct_runner_import_for_baseline_arm"
         },
         {
           "path": "mirror/action_gate.py",
-          "sha256": "f8994aa2f508e7256ba818698bbd1ac077031f25bae40331689ae2e2b72c1351",
+          "baseline_sha256": "f8994aa2f508e7256ba818698bbd1ac077031f25bae40331689ae2e2b72c1351",
           "role": "direct_runner_import_for_baseline_arm"
         },
         {
           "path": "empirical/agents/q14-open-probe-v1/status.json",
-          "sha256": "4aee4c80cfdcca822ee1ec91aa4d93808ba37bc25b39fd168828891e5c675e61",
+          "baseline_sha256": "4aee4c80cfdcca822ee1ec91aa4d93808ba37bc25b39fd168828891e5c675e61",
           "role": "external_status_manifest_read_at_runtime"
         },
         {
           "path": "empirical/llm/tr2-stage-b-modal/status.json",
-          "sha256": "031f9e0e768ebf7114e561d6b4325c2b32f37c96901812fab4d0b762dc7c2363",
+          "baseline_sha256": "031f9e0e768ebf7114e561d6b4325c2b32f37c96901812fab4d0b762dc7c2363",
           "role": "external_status_manifest_read_at_runtime"
         },
         {
           "path": "empirical/mirror/machine-check-log-v1/status.json",
-          "sha256": "f896883b5ae6aa63dff9da3dd5a35826cd9ca760bf9e95a0d26b052675ecc4b5",
+          "baseline_sha256": "f896883b5ae6aa63dff9da3dd5a35826cd9ca760bf9e95a0d26b052675ecc4b5",
           "role": "external_status_manifest_read_at_runtime"
         }
       ],
