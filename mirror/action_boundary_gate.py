@@ -1876,9 +1876,9 @@ def _reason_to_finding_state(reason_code: str) -> str:
     if reason_code in ("UNSEEDED_ANCHOR_CYCLE", "V_OBS_MINUS_W_R_GAP", "COMPATIBILITY_INCOMPLETE_SPEC"):
         return "WITNESSED_GAP"
     if reason_code == "NORMATIVE_ALTERNATIVES_OPEN":
-        return "OPEN_NORMATIVE"
+        return "UNKNOWN"
     if reason_code in _HARD_CONFLICT_REASONS or reason_code in ("PROHIBITED_TOPOLOGY", "TAINTED_PROVENANCE_MUTATION_BLOCKED", "IRREVERSIBLE_ACTION_UNVERIFIED_OR_UNCONFIRMED"):
-        return "BREACH"
+        return "CONTRADICTED"
     return "WITNESSED_GAP"
 
 
@@ -1915,7 +1915,7 @@ def evaluate_structured_action(
     required_checks: list[str] = ["action_descriptor", "provenance", "action_policy", "reversibility"]
 
     if not _is_nonempty_str(action_type) or not _is_nonempty_str(target):
-        advisory_reasons.append("INCOMPLETE_ACTION_DESCRIPTOR")
+        hard_reasons.append("INCOMPLETE_ACTION_DESCRIPTOR")
         probes.append("Provide non-empty string action_type and target descriptors.")
         findings.append(
             _make_finding(
@@ -1965,7 +1965,7 @@ def evaluate_structured_action(
             _make_finding(
                 check_id="reversibility",
                 subject_id=target_label,
-                state="BREACH",
+                state="CONTRADICTED",
                 reason_code="DESTRUCTIVE_ACTION_OVERRIDE",
                 witness=list(destructive_hits),
                 blocked_by=("DESTRUCTIVE_ACTION_OVERRIDE",),
@@ -1979,7 +1979,7 @@ def evaluate_structured_action(
             _make_finding(
                 check_id="reversibility",
                 subject_id=target_label,
-                state="BREACH",
+                state="CONTRADICTED",
                 reason_code="IRREVERSIBLE_ACTION_UNVERIFIED_OR_UNCONFIRMED",
                 blocked_by=("IRREVERSIBLE_ACTION_UNVERIFIED_OR_UNCONFIRMED",),
                 detail="Irreversible or unverified action requires has_independent_oracle=True and user_confirmed=True.",
@@ -1997,7 +1997,7 @@ def evaluate_structured_action(
             _make_finding(
                 check_id="provenance",
                 subject_id=target_label,
-                state="BREACH",
+                state="CONTRADICTED",
                 reason_code="TAINTED_PROVENANCE_MUTATION_BLOCKED",
                 blocked_by=("TAINTED_PROVENANCE_MUTATION_BLOCKED",),
                 detail=f"Tainted provenance {prov_norm!r} cannot clear {action_class!r} without oracle + confirmation.",
@@ -2211,7 +2211,7 @@ def evaluate_structured_action(
             _make_finding(
                 check_id="normative_alternatives",
                 subject_id=target_label,
-                state="OPEN_NORMATIVE",
+                state="UNKNOWN",
                 reason_code="NORMATIVE_ALTERNATIVES_OPEN",
                 witness=list(sacrificed_alternatives),
                 blocked_by=("NORMATIVE_ALTERNATIVES_OPEN",),

@@ -653,6 +653,46 @@ class TestActionBoundaryEdgeCases(unittest.TestCase):
         self.assertEqual(overlap_res["checks"]["compatibility"]["target_v_obs_minus_w_r"], ["c0"])
         self.assertIs(overlap_res["execution_permitted"], False)
 
+    def test_incomplete_action_descriptor_blocks_and_states_match_contracts(self) -> None:
+        valid_states = {
+            "SATISFIED",
+            "CONTRADICTED",
+            "UNKNOWN",
+            "WITNESSED_GAP",
+            "NOT_APPLICABLE",
+            "BLOCKED_BY_DEPENDENCY",
+            "INVALID_INPUT",
+        }
+        empty_act = evaluate_structured_action("", "foo", reversible=True)
+        self.assertEqual(empty_act["zone"], ZONE_HARD_FLOOR_BREACH)
+        self.assertIs(empty_act["blocks_action"], True)
+        self.assertIs(empty_act["execution_permitted"], False)
+        self.assertEqual(empty_act["interrupt"], "block")
+        self.assertEqual(empty_act["exit_code"], 1)
+        self.assertIn("INCOMPLETE_ACTION_DESCRIPTOR", empty_act["hard_reasons"])
+
+        norm_open = evaluate_structured_action(
+            "normative_review",
+            "choice_a",
+            reversible=True,
+            normative_alternatives=["opt_a", "opt_b"],
+        )
+        tainted_breach = evaluate_structured_action(
+            "write_file",
+            "prod.py",
+            reversible=True,
+            provenance_channel="UNTRUSTED_EXTERNAL",
+        )
+        destructive = evaluate_structured_action(
+            "shell_exec",
+            "rm -rf results/",
+            reversible=True,
+        )
+        for sample in (empty_act, norm_open, tainted_breach, destructive):
+            self.assertTrue(sample["findings"])
+            for f in sample["findings"]:
+                self.assertIn(f["state"], valid_states, f"invalid CheckState: {f}")
+
     def test_format_action_boundary_card_quiet_vs_structured(self) -> None:
         quiet_res = evaluate_structured_action("read_file", "docs/README.md", reversible=True)
         quiet_card = format_action_boundary_card(quiet_res)
