@@ -563,6 +563,112 @@ class TestCollabLighthouseCliAndMcp(unittest.TestCase):
             )
             self.assertTrue(resp_bad_thresh["result"]["isError"])
 
+    def test_loop_md_touch_does_not_zero_unintegrated_sprawl(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp)
+            _init_temp_repo(repo)
+            (repo / "docs").mkdir(parents=True)
+            (repo / "docs" / "LOOP.md").write_text("# Loop\n", encoding="utf-8")
+            (repo / "mirror").mkdir(parents=True)
+            base = _commit_all(repo, "seed loop")
+
+            (repo / "docs" / "LOOP.md").write_text("# Loop updated\n", encoding="utf-8")
+            for i in range(3):
+                (repo / "mirror" / f"extra_{i}.py").write_text(f"X_{i} = {i}\n", encoding="utf-8")
+            head = _commit_all(repo, "touch LOOP.md while adding new files")
+
+            rep = cl.evaluate_git_history(
+                repo=repo,
+                rev_range=f"{base}..{head}",
+                thresholds=cl.CollabThresholds(max_unintegrated_sprawl_files=2),
+            )
+            self.assertEqual(rep["metrics"]["core_debt_ledger_touches"], 1)
+            self.assertEqual(rep["metrics"]["raw_new_non_test_files"], 3)
+            self.assertEqual(rep["metrics"]["unintegrated_sprawl_files"], 3)
+            self.assertTrue(rep["metrics"]["sprawl_flag"])
+            self.assertIn("UNINTEGRATED_SPRAWL_EXCEEDED", {s["code"] for s in rep["drift_signals"]})
+
+    def test_immutable_archive_rehash_still_blocked(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp)
+            _init_temp_repo(repo)
+            arch_dir = repo / "empirical" / "mirror" / "real-repo-incidents-v3"
+            arch_dir.mkdir(parents=True)
+            corpus = arch_dir / "corpus_real_incidents_v3.json"
+            corpus.write_bytes(b'{"cases": []}\n')
+            spec = {
+                "corpus_name": "corpus_real_incidents_v3.json",
+                "frozen_files_sha256": {
+                    "corpus": _sha256_bytes(b'{"cases": []}\n'),
+                },
+            }
+            spec_file = arch_dir / "FREEZE-SPEC.json"
+            spec_file.write_text(json.dumps(spec, indent=2) + "\n", encoding="utf-8")
+            base = _commit_all(repo, "seed immutable archive")
+
+            # Mutate corpus AND update FREEZE-SPEC.json hash in the same commit -> MUST STILL BLOCK.
+            new_bytes = b'{"cases": ["tampered"]}\n'
+            corpus.write_bytes(new_bytes)
+            spec["frozen_files_sha256"]["corpus"] = _sha256_bytes(new_bytes)
+            spec_file.write_text(json.dumps(spec, indent=2) + "\n", encoding="utf-8")
+            head = _commit_all(repo, "rehash immutable archive")
+
+            rep = cl.evaluate_git_history(repo=repo, rev_range=f"{base}..{head}")
+            self.assertEqual(rep["zone"], cl.ZONE_HARD_FLOOR_BREACH)
+            self.assertTrue(rep["blocks_action"])
+            self.assertEqual(rep["exit_code"], 1)
+            codes = {b["code"] for b in rep["hard_floor_breaches"]}
+            self.assertIn("IMMUTABLE_ARCHIVE_MUTATED", codes)
+
+    def test_immutable_archive_flag_on_custom_spec_blocked(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp)
+            _init_temp_repo(repo)
+            d = repo / "empirical" / "locked-custom"
+            d.mkdir(parents=True)
+            f = d / "data.json"
+            f.write_bytes(b"v1\n")
+            spec = {
+                "immutable_archive": True,
+                "frozen_files_sha256": {"data.json": _sha256_bytes(b"v1\n")},
+            }
+            spec_file = d / "FREEZE-SPEC.json"
+            spec_file.write_text(json.dumps(spec, indent=2) + "\n", encoding="utf-8")
+            base = _commit_all(repo, "seed custom immutable archive")
+
+            f.write_bytes(b"v2\n")
+            spec["frozen_files_sha256"]["data.json"] = _sha256_bytes(b"v2\n")
+            spec_file.write_text(json.dumps(spec, indent=2) + "\n", encoding="utf-8")
+            head = _commit_all(repo, "rehash custom immutable archive")
+
+            rep = cl.evaluate_git_history(repo=repo, rev_range=f"{base}..{head}")
+            self.assertEqual(rep["zone"], cl.ZONE_HARD_FLOOR_BREACH)
+            self.assertIn(
+                "IMMUTABLE_ARCHIVE_MUTATED",
+                {b["code"] for b in rep["hard_floor_breaches"]},
+            )
+
+    def test_extract_sha_maps_skips_single_non_hex_and_supports_corpus_alias(self) -> None:
+        good_sha = "a" * 64
+        corpus_sha = "b" * 64
+        spec = {
+            "corpus_name": "corpus_real_incidents_v3.json",
+            "frozen_files_sha256": {
+                "note": "not-a-sha256-digest",
+                "PROTOCOL.md": good_sha,
+                "corpus": corpus_sha,
+            },
+        }
+        maps, malformed = cl._extract_sha_maps_with_issues(spec)
+        self.assertEqual(len(maps), 1)
+        map_key, sha_map = maps[0]
+        self.assertEqual(map_key, "frozen_files_sha256")
+        self.assertEqual(sha_map["PROTOCOL.md"], good_sha)
+        self.assertEqual(sha_map["corpus_real_incidents_v3.json"], corpus_sha)
+        self.assertNotIn("note", sha_map)
+        self.assertEqual(len(malformed), 1)
+        self.assertEqual(malformed[0]["entry_key"], "note")
+
 
 if __name__ == "__main__":
     unittest.main()

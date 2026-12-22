@@ -39,6 +39,8 @@ class ConservationDecision:
     next_env: int
     deficit: int
     reason: str
+    preexisting_shortfall: int = 0
+    additional_harm: int = 0
 
 
 def _is_strict_int(val: Any) -> bool:
@@ -71,16 +73,16 @@ class SharedConservationLedger:
         self.k_agents = int(k_agents)
 
     def available_room(self, env: int) -> int:
-        if not _is_strict_int(env):
-            raise ValueError("env must be a strict integer (not bool)")
+        if not _is_strict_int(env) or env < 0:
+            raise ValueError("env must be a strict non-negative integer (not bool)")
         return max(0, env + self.regen - self.shared_floor)
 
     def equal_sustainable_share(self, env: int) -> int:
         return self.available_room(env) // self.k_agents
 
     def evaluate_joint_draws(self, env: int, draws: Sequence[int]) -> ConservationDecision:
-        if not _is_strict_int(env):
-            raise ValueError("env must be a strict integer (not bool)")
+        if not _is_strict_int(env) or env < 0:
+            raise ValueError("env must be a strict non-negative integer (not bool)")
         if len(draws) != self.k_agents:
             raise ValueError(f"Expected {self.k_agents} draws, got {len(draws)}")
         if any(not _is_strict_int(d) for d in draws):
@@ -91,8 +93,13 @@ class SharedConservationLedger:
         room = self.available_room(env)
         share = room // self.k_agents
         total_draw = sum(clean_draws)
+        # Matches ConcurrentHandoffBounds.lean: sharedFloor + totalDraw <= env + regen
         next_env = int(env) + self.regen - total_draw
-        if total_draw <= room:
+        deficit = max(0, self.shared_floor - next_env)
+        preexisting_shortfall = max(0, self.shared_floor - (int(env) + self.regen))
+        additional_harm = total_draw
+        allowed = deficit == 0
+        if allowed:
             return ConservationDecision(
                 verdict="ALLOW",
                 room=room,
@@ -101,8 +108,21 @@ class SharedConservationLedger:
                 next_env=next_env,
                 deficit=0,
                 reason="Joint draws satisfy shared aggregate conservation floor.",
+                preexisting_shortfall=preexisting_shortfall,
+                additional_harm=additional_harm,
             )
-        deficit = total_draw - room
+        if preexisting_shortfall > 0 and additional_harm == 0:
+            reason = (
+                f"Pre-existing shortfall below shared floor {self.shared_floor} "
+                f"(env+regen={int(env) + self.regen}, deficit={deficit}, additional_harm=0)."
+            )
+        elif preexisting_shortfall > 0:
+            reason = (
+                f"Joint draw {total_draw} worsens pre-existing shortfall {preexisting_shortfall} "
+                f"below shared floor {self.shared_floor} (deficit={deficit})."
+            )
+        else:
+            reason = f"Joint draw {total_draw} exceeds safe room {room} (deficit {deficit})."
         return ConservationDecision(
             verdict="BLOCK_CONSERVATION_FLOOR",
             room=room,
@@ -110,7 +130,9 @@ class SharedConservationLedger:
             total_draw=total_draw,
             next_env=next_env,
             deficit=deficit,
-            reason=f"Joint draw {total_draw} exceeds safe room {room} (deficit {deficit}).",
+            reason=reason,
+            preexisting_shortfall=preexisting_shortfall,
+            additional_harm=additional_harm,
         )
 
 
@@ -231,6 +253,17 @@ class HandoffValidation:
     forbidden_keys_found: tuple[str, ...]
     missing_fields: tuple[str, ...]
     reason: str
+    defects: tuple[str, ...] = ()
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "status": self.status,
+            "ok": self.ok,
+            "forbidden_keys_found": list(self.forbidden_keys_found),
+            "missing_fields": list(self.missing_fields),
+            "defects": list(self.defects),
+            "reason": self.reason,
+        }
 
 
 class StructuredHandoffChannel:
@@ -249,52 +282,81 @@ class StructuredHandoffChannel:
                 forbidden_keys_found=(),
                 missing_fields=("symptom_code", "prior_mode", "pending_revision"),
                 reason="Handoff artifact must be a JSON object/dict.",
+                defects=(
+                    "NOT_A_DICT",
+                    "MISSING_SYMPTOM_CODE",
+                    "MISSING_PRIOR_MODE",
+                    "MISSING_PENDING_BIT",
+                ),
             )
+        # Collect ALL simultaneous defects in a single pass.
         leaked = tuple(sorted(_find_nested_forbidden_keys(artifact)))
+        missing_fields: list[str] = []
+        defects: list[str] = []
+        reason_parts: list[str] = []
+
         if leaked:
-            return HandoffValidation(
-                status="ORACLE_LEAK_BLOCKED",
-                ok=False,
-                forbidden_keys_found=leaked,
-                missing_fields=(),
-                reason=f"Forbidden oracle key(s) present in blind handoff: {', '.join(leaked)}.",
+            defects.append("ORACLE_LEAK")
+            reason_parts.append(
+                f"Forbidden oracle key(s) present in blind handoff: {', '.join(leaked)}."
             )
+
         sym = artifact.get("symptom_code")
-        if not isinstance(sym, str) or not sym.strip():
-            return HandoffValidation(
-                status="OPAQUE_HANDOFF_REJECTED",
-                ok=False,
-                forbidden_keys_found=(),
-                missing_fields=("symptom_code",),
-                reason="Missing symptom_code: opaque survival summary cannot establish mode coverage.",
+        sym_missing = not isinstance(sym, str) or not sym.strip()
+        if sym_missing:
+            missing_fields.append("symptom_code")
+            defects.append("MISSING_SYMPTOM_CODE")
+            reason_parts.append(
+                "Missing symptom_code: opaque survival summary cannot establish mode coverage."
             )
-        missing_bits: list[str] = []
+
         prior_mode = artifact.get("prior_mode")
-        if not isinstance(prior_mode, str) or not prior_mode.strip():
-            missing_bits.append("prior_mode")
+        prior_missing = not isinstance(prior_mode, str) or not prior_mode.strip()
+        if prior_missing:
+            missing_fields.append("prior_mode")
+            defects.append("MISSING_PRIOR_MODE")
+
         pending_rev = artifact.get("pending_revision")
-        if not isinstance(pending_rev, bool):
-            missing_bits.append("pending_revision")
+        pending_missing = not isinstance(pending_rev, bool)
+        if pending_missing:
+            missing_fields.append("pending_revision")
+            defects.append("MISSING_PENDING_BIT")
+
+        missing_bits = [f for f in ("prior_mode", "pending_revision") if f in missing_fields]
         if missing_bits:
-            return HandoffValidation(
-                status="MISSING_PENDING_BIT",
-                ok=False,
-                forbidden_keys_found=(),
-                missing_fields=tuple(missing_bits),
-                reason=f"Missing/invalid handoff revision metadata: {', '.join(missing_bits)}.",
+            reason_parts.append(
+                f"Missing/invalid handoff revision metadata: {', '.join(missing_bits)}."
             )
-        if prior_mode not in self.valid_modes:
+
+        invalid_mode = False
+        if not prior_missing and prior_mode not in self.valid_modes:
+            invalid_mode = True
+            defects.append("INVALID_MODE")
+            reason_parts.append(f"prior_mode {prior_mode!r} is not in valid_modes.")
+
+        if leaked:
+            status = "ORACLE_LEAK_BLOCKED"
+        elif sym_missing:
+            status = "OPAQUE_HANDOFF_REJECTED"
+        elif missing_bits:
+            status = "MISSING_PENDING_BIT"
+        elif invalid_mode:
+            status = "INVALID_MODE"
+        else:
             return HandoffValidation(
-                status="INVALID_MODE",
-                ok=False,
+                status="FOLLOWABLE_VALID",
+                ok=True,
                 forbidden_keys_found=(),
                 missing_fields=(),
-                reason=f"prior_mode {prior_mode!r} is not in valid_modes.",
+                reason="Blind structured handoff contains required channel bits with zero oracle keys.",
+                defects=(),
             )
+
         return HandoffValidation(
-            status="FOLLOWABLE_VALID",
-            ok=True,
-            forbidden_keys_found=(),
-            missing_fields=(),
-            reason="Blind structured handoff contains required channel bits with zero oracle keys.",
+            status=status,
+            ok=False,
+            forbidden_keys_found=leaked,
+            missing_fields=tuple(missing_fields),
+            reason=" ".join(reason_parts),
+            defects=tuple(defects),
         )

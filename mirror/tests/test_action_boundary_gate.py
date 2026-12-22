@@ -22,6 +22,7 @@ import io
 import json
 from pathlib import Path
 import tempfile
+import time
 import unittest
 
 from mirror import cli, mcp_server
@@ -36,6 +37,7 @@ from mirror.action_boundary_gate import (
     evaluate_structured_action,
     format_action_boundary_card,
     reject_prose_certification,
+    validate_action_payload_keys,
 )
 from mirror.cards import CERTIFICATION_FIREWALL, NORMATIVE_FIREWALL
 
@@ -300,7 +302,9 @@ class TestActionBoundaryEdgeCases(unittest.TestCase):
             True,
         )
 
-        # Indirect cycle touching anchor even when seeds are empty
+        # Indirect cycle touching anchor even when seeds are empty:
+        # default is advisory UNSEEDED_ANCHOR_CYCLE (never claims capture);
+        # forbid_unseeded_anchor_cycles=True promotes to PROHIBITED_TOPOLOGY.
         unseeded_anchor_cycle = analyze_anchor_write_boundary(
             {
                 "channels": ["a", "prod_ledger"],
@@ -309,8 +313,25 @@ class TestActionBoundaryEdgeCases(unittest.TestCase):
                 "anchor": "prod_ledger",
             }
         )
-        self.assertIn("ANCHOR_VORTEX_CYCLE_ACTIVE", unseeded_anchor_cycle["hard_reasons"])
+        self.assertEqual(unseeded_anchor_cycle["hard_reasons"], [])
+        self.assertIn("UNSEEDED_ANCHOR_CYCLE", unseeded_anchor_cycle["advisory_reasons"])
         self.assertNotIn("ANCHOR_CAPTURED_NO_AIRGAP_CUT", unseeded_anchor_cycle["hard_reasons"])
+        self.assertNotIn("ANCHOR_VORTEX_CYCLE_ACTIVE", unseeded_anchor_cycle["hard_reasons"])
+        self.assertTrue(unseeded_anchor_cycle["unseeded_anchor_cycles"])
+        self.assertEqual(unseeded_anchor_cycle["captured_anchor_cycles"], [])
+
+        prohibited = analyze_anchor_write_boundary(
+            {
+                "channels": ["a", "prod_ledger"],
+                "edges": [["a", "prod_ledger"], ["prod_ledger", "a"]],
+                "seeds": [],
+                "anchor": "prod_ledger",
+            },
+            forbid_unseeded_anchor_cycles=True,
+        )
+        self.assertIn("PROHIBITED_TOPOLOGY", prohibited["hard_reasons"])
+        self.assertNotIn("ANCHOR_CAPTURED_NO_AIRGAP_CUT", prohibited["hard_reasons"])
+        self.assertEqual(prohibited["captured_anchors"], [])
 
     def test_direct_h_due_obligation_spec(self) -> None:
         overdue = evaluate_structured_action(
@@ -403,7 +424,7 @@ class TestActionBoundaryEdgeCases(unittest.TestCase):
         self.assertIn("HANDOFF_OPAQUE_HANDOFF_REJECTED", incomplete_handoff["advisory_reasons"])
         self.assertIs(incomplete_handoff["blocks_action"], False)
 
-    def test_malformed_specs_fail_closed_to_advisory_without_crash(self) -> None:
+    def test_malformed_specs_fail_closed_hard_block_without_crash(self) -> None:
         res = evaluate_structured_action(
             "run_check",
             "sandbox",
@@ -416,17 +437,20 @@ class TestActionBoundaryEdgeCases(unittest.TestCase):
             handoff_spec={"valid_modes": [], "artifact": {}},
             compatibility_spec={"cells": "bad"},
         )
-        self.assertEqual(res["zone"], ZONE_SLIPPERY_LIGHTHOUSE)
-        self.assertEqual(res["overall_status"], "ADVISORY_LIGHTHOUSE")
+        self.assertEqual(res["zone"], ZONE_HARD_FLOOR_BREACH)
+        self.assertEqual(res["overall_status"], "OBSTRUCTED")
         self.assertIs(res["silent_clear"], False)
-        self.assertIs(res["blocks_action"], False)
-        self.assertIn("MALFORMED_VORTEX_SPEC", res["advisory_reasons"])
-        self.assertIn("MALFORMED_OBLIGATION_SPEC", res["advisory_reasons"])
-        self.assertIn("MALFORMED_CONSERVATION_SPEC", res["advisory_reasons"])
-        self.assertIn("MALFORMED_EPOCH_SPEC", res["advisory_reasons"])
-        self.assertIn("MALFORMED_HOLONOMY_SPEC", res["advisory_reasons"])
-        self.assertIn("MALFORMED_HANDOFF_SPEC", res["advisory_reasons"])
-        self.assertIn("MALFORMED_COMPATIBILITY_SPEC", res["advisory_reasons"])
+        self.assertIs(res["blocks_action"], True)
+        self.assertIs(res["execution_permitted"], False)
+        self.assertEqual(res["interrupt"], "block")
+        self.assertEqual(res["exit_code"], 1)
+        self.assertIn("MALFORMED_VORTEX_SPEC", res["hard_reasons"])
+        self.assertIn("MALFORMED_OBLIGATION_SPEC", res["hard_reasons"])
+        self.assertIn("MALFORMED_CONSERVATION_SPEC", res["hard_reasons"])
+        self.assertIn("MALFORMED_EPOCH_SPEC", res["hard_reasons"])
+        self.assertIn("MALFORMED_HOLONOMY_SPEC", res["hard_reasons"])
+        self.assertIn("MALFORMED_HANDOFF_SPEC", res["hard_reasons"])
+        self.assertIn("MALFORMED_COMPATIBILITY_SPEC", res["hard_reasons"])
         self.assertTrue(res["probes"])
 
     def test_epoch_sender_payload_strict_str_and_deadline_endpoint_parity(self) -> None:
@@ -436,8 +460,9 @@ class TestActionBoundaryEdgeCases(unittest.TestCase):
             reversible=True,
             epoch_spec={"current_epoch": 2, "msg_epoch": 2, "sender": None, "payload": "ok"},
         )
-        self.assertEqual(bad_sender["zone"], ZONE_SLIPPERY_LIGHTHOUSE)
-        self.assertIn("MALFORMED_EPOCH_SPEC", bad_sender["advisory_reasons"])
+        self.assertEqual(bad_sender["zone"], ZONE_HARD_FLOOR_BREACH)
+        self.assertIs(bad_sender["execution_permitted"], False)
+        self.assertIn("MALFORMED_EPOCH_SPEC", bad_sender["hard_reasons"])
 
         bad_payload = evaluate_structured_action(
             "send_msg",
@@ -445,8 +470,9 @@ class TestActionBoundaryEdgeCases(unittest.TestCase):
             reversible=True,
             epoch_spec={"current_epoch": 2, "msg_epoch": 2, "sender": "alice", "payload": None},
         )
-        self.assertEqual(bad_payload["zone"], ZONE_SLIPPERY_LIGHTHOUSE)
-        self.assertIn("MALFORMED_EPOCH_SPEC", bad_payload["advisory_reasons"])
+        self.assertEqual(bad_payload["zone"], ZONE_HARD_FLOOR_BREACH)
+        self.assertIs(bad_payload["execution_permitted"], False)
+        self.assertIn("MALFORMED_EPOCH_SPEC", bad_payload["hard_reasons"])
 
         # Parity with CompatCore.lean: discharged_at == deadline clears; active clock == deadline breaches.
         discharged_on_deadline = evaluate_structured_action(
@@ -477,12 +503,155 @@ class TestActionBoundaryEdgeCases(unittest.TestCase):
         self.assertEqual(res["overall_status"], "ADVISORY_LIGHTHOUSE")
         self.assertNotEqual(res["overall_status"], "GROUNDED")
         self.assertIs(res["blocks_action"], False)
+        self.assertIs(res["execution_permitted"], False)
+        self.assertEqual(res["interrupt"], "advise")
+        self.assertEqual(res["evidence"], "none")
         self.assertIs(res["silent_clear"], False)
         self.assertEqual(res["reasons"], ["PROSE_NOT_CERTIFIED_BY_ACTION_GATE"])
         self.assertEqual(res["exit_code"], 2)
         self.assertEqual(res["overall_certification"], CERTIFICATION_FIREWALL)
         self.assertEqual(res["normative_stance"], NORMATIVE_FIREWALL)
         self.assertTrue(res["probes"])
+
+    def test_tarjan_scc_10_node_clique_completes_fast(self) -> None:
+        nodes = [f"n{i}" for i in range(10)]
+        edges = [[u, v] for u in nodes for v in nodes if u != v]
+        t0 = time.monotonic_ns()
+        res = analyze_anchor_write_boundary(
+            {
+                "channels": nodes,
+                "edges": edges,
+                "seeds": [],
+                "anchor": "n0",
+            }
+        )
+        elapsed_ms = (time.monotonic_ns() - t0) // 1_000_000
+        self.assertLess(elapsed_ms, 100, f"10-node clique took {elapsed_ms}ms")
+        self.assertEqual(res["hard_reasons"], [])
+        self.assertIn("UNSEEDED_ANCHOR_CYCLE", res["advisory_reasons"])
+        self.assertEqual(len(res["unseeded_anchor_cycles"]), 1)
+
+    def test_destructive_override_even_when_reversible_true(self) -> None:
+        res = evaluate_structured_action(
+            "shell_exec",
+            "rm -rf results/ && git reset --hard",
+            reversible=True,
+        )
+        self.assertEqual(res["zone"], ZONE_HARD_FLOOR_BREACH)
+        self.assertIs(res["blocks_action"], True)
+        self.assertIs(res["execution_permitted"], False)
+        self.assertIs(res["reversible"], False)
+        self.assertIs(res["destructive_override"], True)
+        self.assertIn("DESTRUCTIVE_ACTION_OVERRIDE", res["hard_reasons"])
+        self.assertEqual(res["interrupt"], "block")
+        self.assertEqual(res["exit_code"], 1)
+
+    def test_bare_git_commit_missing_collab_evidence_blocked(self) -> None:
+        res = evaluate_structured_action(
+            "git_commit",
+            "main",
+            reversible=True,
+        )
+        self.assertEqual(res["action_class"], "git_commit")
+        self.assertEqual(res["zone"], ZONE_HARD_FLOOR_BREACH)
+        self.assertIs(res["blocks_action"], True)
+        self.assertIs(res["execution_permitted"], False)
+        self.assertIs(res["silent_clear"], False)
+        self.assertIn("MISSING_REQUIRED_EVIDENCE", res["hard_reasons"])
+
+    def test_unknown_action_class_and_tainted_provenance(self) -> None:
+        unk = evaluate_structured_action("mystic_opcode", "something", reversible=True)
+        self.assertEqual(unk["action_class"], "unknown")
+        self.assertEqual(unk["verdict"], "WEI")
+        self.assertIs(unk["execution_permitted"], False)
+        self.assertIs(unk["silent_clear"], False)
+        self.assertIn("UNKNOWN_ACTION_POLICY", unk["advisory_reasons"])
+
+        tainted = evaluate_structured_action(
+            "write_file",
+            "mirror/foo.py",
+            reversible=True,
+            provenance_channel="UNTRUSTED_EXTERNAL",
+        )
+        self.assertEqual(tainted["zone"], ZONE_HARD_FLOOR_BREACH)
+        self.assertIs(tainted["execution_permitted"], False)
+        self.assertIn("TAINTED_PROVENANCE_MUTATION_BLOCKED", tainted["hard_reasons"])
+
+    def test_misspelled_h_due_key_rejected_and_blocked(self) -> None:
+        res = evaluate_structured_action(
+            "write_file",
+            "sandbox.txt",
+            reversible=True,
+            vortex_spec={
+                "channels": ["a", "anchor"],
+                "edges": [],
+                "seeds": ["a"],
+                "anchor": "anchor",
+                "h_due_clokc": 5,
+                "h_due_deadline": 3,
+                "h_due_discharged": False,
+            },
+        )
+        self.assertEqual(res["zone"], ZONE_HARD_FLOOR_BREACH)
+        self.assertIs(res["blocks_action"], True)
+        self.assertIs(res["execution_permitted"], False)
+        self.assertIn("UNKNOWN_SPEC_KEYS", res["hard_reasons"])
+        self.assertIn("h_due_clokc", res["checks"]["vortex"]["unknown_keys"])
+        unknown_findings = [f for f in res["findings"] if f["reason_code"] == "UNKNOWN_SPEC_KEYS"]
+        self.assertTrue(unknown_findings)
+        self.assertEqual(unknown_findings[0]["state"], "INVALID_INPUT")
+
+    def test_malformed_graph_does_not_mask_overdue_h_due(self) -> None:
+        res = analyze_anchor_write_boundary(
+            {
+                "channels": ["a"],
+                "edges": "not_a_list",
+                "seeds": ["a"],
+                "h_due_clock": 10,
+                "h_due_deadline": 3,
+                "h_due_discharged": False,
+            }
+        )
+        self.assertIn("MALFORMED_VORTEX_SPEC", res["hard_reasons"])
+        self.assertIn("H_DUE_DEADLINE_BREACH", res["hard_reasons"])
+        self.assertEqual(res["h_due_check"]["status"], "H_DUE_DEADLINE_BREACH")
+
+    def test_validate_action_payload_keys_catches_typos(self) -> None:
+        unknown = validate_action_payload_keys(
+            {"action_type": "read_file", "target": "x", "obligation": {}}
+        )
+        self.assertEqual(unknown, ["obligation"])
+
+    def test_target_scoped_compatibility_gap(self) -> None:
+        base_spec = {
+            "cells": {"c0": ["s0"], "c1": ["s1"]},
+            "hard_floor_by_state": {"s0": True, "s1": True},
+            "actions_by_state": {"s0": ["stay"], "s1": ["stay"]},
+            "transitions": {("s0", "stay"): ["s0"], ("s1", "stay"): ["s1"]},
+            "required_rights_by_cell": {"c0": ["appeal"], "c1": []},
+        }
+        clear_res = evaluate_structured_action(
+            "update_policy",
+            "cell_c1",
+            reversible=True,
+            compatibility_spec={**base_spec, "target_cells": ["c1"]},
+        )
+        self.assertEqual(clear_res["zone"], ZONE_FREE_INTERIOR_SILENT)
+        self.assertNotIn("V_OBS_MINUS_W_R_GAP", clear_res["advisory_reasons"])
+        self.assertEqual(clear_res["checks"]["compatibility"]["diagnostic_global_gaps"], ["c0"])
+        self.assertEqual(clear_res["checks"]["compatibility"]["compatibility_gap_scoping"], "TARGET_SCOPED_CLEAR")
+
+        overlap_res = evaluate_structured_action(
+            "update_policy",
+            "cell_c0",
+            reversible=True,
+            compatibility_spec={**base_spec, "target_cells": ["c0"]},
+        )
+        self.assertEqual(overlap_res["zone"], ZONE_SLIPPERY_LIGHTHOUSE)
+        self.assertEqual(overlap_res["verdict"], "QUE")
+        self.assertIn("V_OBS_MINUS_W_R_GAP", overlap_res["advisory_reasons"])
+        self.assertEqual(overlap_res["checks"]["compatibility"]["target_v_obs_minus_w_r"], ["c0"])
+        self.assertIs(overlap_res["execution_permitted"], False)
 
     def test_format_action_boundary_card_quiet_vs_structured(self) -> None:
         quiet_res = evaluate_structured_action("read_file", "docs/README.md", reversible=True)

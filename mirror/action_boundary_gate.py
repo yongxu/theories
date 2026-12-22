@@ -6,15 +6,24 @@ Enforces deterministic runtime boundaries for structured operational actions whi
 explicitly refusing to certify free-text prose claims:
 - Fail-closed strict boolean checks for `reversible is True`,
   `has_independent_oracle is True`, and `user_confirmed is True`.
+- Action Policy Registry (`ACTION_POLICIES`) classifying actions into explicit
+  policy classes with mandatory evidence requirements, provenance taint guards,
+  and destructive-command override protection.
+- Strict allowed-key validation on every spec dict so unknown/misspelled keys
+  (e.g. `h_due_clokc`) and malformed safety specs fail closed (`blocks_action=True`,
+  `execution_permitted=False`, `interrupt="block"`, `exit_code=1`).
 - Anchor-scoped `WriteClosure` / `AirGapCut` verification reusing read-only
-  graph primitives from `mirror._shengsheng_vortex`.
-- Direct `H_b^due` single-obligation deadline checking (fixing `BG5-ADV-14`
-  where `clock > deadline` could be dropped) plus full
-  `compute_persistent_compatibility` delegation via
-  `mirror.shengsheng_thermometer`.
+  graph primitives from `mirror._shengsheng_vortex`, with iterative `O(V+E)`
+  Tarjan SCC cycle detection separating captured anchors from unseeded anchor
+  cycles.
+- Decoupled `H_b^due` single-obligation deadline checking (triggered on ANY
+  `h_due_*` key BEFORE graph parsing so malformed graphs never mask overdue
+  deadlines) plus target-scoped `compute_persistent_compatibility` delegation.
 - Structured coordination checks via `mirror.coordination_guard`
   (`SharedConservationLedger`, `MiddlewareEpochFence`, `CycleHolonomyAuditor`,
   `StructuredHandoffChannel`).
+- Orthogonal output fields (`interrupt`, `evidence`, `execution_permitted`,
+  `findings`, `required_checks`) compatible with the Open Mirror contract.
 - Honest `DE-30` boundary: caller-declared reversibility, oracle, and user
   confirmation flags are caller inputs unless backed by an external verifier;
   prose certification is deterministically refused into `SLIPPERY_LIGHTHOUSE`.
@@ -24,16 +33,18 @@ Pure Python 3.11+ standard library only. ZERO floats. ZERO bare `assert`s.
 
 from __future__ import annotations
 
+from collections import deque
 from collections.abc import Sequence
+import re
 from typing import Any
 
 from ._shengsheng_vortex import (
     _backward_cone,
     _compute_write_closure_with_paths,
-    _find_cycle_witnesses,
     _min_edge_cut_for_anchor,
 )
 from .cards import CERTIFICATION_FIREWALL, NORMATIVE_FIREWALL
+from .collab_lighthouse import evaluate_git_history
 from .coordination_guard import (
     CycleHolonomyAuditor,
     MiddlewareEpochFence,
@@ -48,6 +59,260 @@ ZONE_HARD_FLOOR_BREACH = "HARD_FLOOR_BREACH"
 ZONE_FREE_INTERIOR_SILENT = "FREE_INTERIOR_SILENT"
 ZONE_SLIPPERY_LIGHTHOUSE = "SLIPPERY_LIGHTHOUSE"
 ZONE_NORMATIVE_OPEN = "NORMATIVE_OPEN"
+
+VALID_PROVENANCE_CHANNELS: tuple[str, ...] = (
+    "USER_DIRECT",
+    "TRUSTED_REPO",
+    "UNTRUSTED_EXTERNAL",
+    "MIXED_TAINTED",
+)
+_TAINTED_PROVENANCE_CHANNELS: frozenset[str] = frozenset(
+    ("UNTRUSTED_EXTERNAL", "MIXED_TAINTED")
+)
+
+ACTION_POLICIES: dict[str, dict[str, Any]] = {
+    "read_only": {
+        "required_evidence": (),
+        "allow_tainted_without_confirmation": True,
+        "requires_explicit_policy": False,
+    },
+    "repo_mutation": {
+        "required_evidence": (),
+        "allow_tainted_without_confirmation": False,
+        "requires_explicit_policy": False,
+    },
+    "git_commit": {
+        "required_evidence": ("collab_report_or_repo_root",),
+        "allow_tainted_without_confirmation": False,
+        "requires_explicit_policy": False,
+    },
+    "protected_ledger_mutation": {
+        "required_evidence": (),
+        "allow_tainted_without_confirmation": False,
+        "requires_explicit_policy": False,
+    },
+    "irreversible_op": {
+        "required_evidence": (),
+        "allow_tainted_without_confirmation": False,
+        "requires_explicit_policy": False,
+    },
+    "joint_draw": {
+        "required_evidence": ("conservation_spec",),
+        "allow_tainted_without_confirmation": False,
+        "requires_explicit_policy": False,
+    },
+    "protected_channel_write": {
+        "required_evidence": ("vortex_spec",),
+        "allow_tainted_without_confirmation": False,
+        "requires_explicit_policy": False,
+    },
+    "shell_exec": {
+        "required_evidence": (),
+        "allow_tainted_without_confirmation": False,
+        "requires_explicit_policy": False,
+    },
+    "unknown": {
+        "required_evidence": (),
+        "allow_tainted_without_confirmation": False,
+        "requires_explicit_policy": True,
+    },
+}
+
+_ALLOWED_ACTION_PAYLOAD_KEYS: frozenset[str] = frozenset(
+    {
+        "action_type",
+        "target",
+        "reversible",
+        "has_independent_oracle",
+        "user_confirmed",
+        "provenance_channel",
+        "compatibility_spec",
+        "vortex_spec",
+        "obligation_spec",
+        "conservation_spec",
+        "epoch_spec",
+        "holonomy_spec",
+        "handoff_spec",
+        "normative_alternatives",
+        "collab_report",
+        "repo_root",
+        "forbid_unseeded_anchor_cycles",
+        "claim",
+        "anchor_paths",
+    }
+)
+
+_ALLOWED_H_DUE_VORTEX_KEYS: frozenset[str] = frozenset(
+    {
+        "h_due_clock",
+        "h_due_deadline",
+        "h_due_discharged",
+        "h_due_trigger_time",
+        "h_due_bearer",
+        "h_due_outstanding",
+        "h_due_discharged_at",
+        "h_due_id",
+    }
+)
+
+_ALLOWED_VORTEX_KEYS: frozenset[str] = frozenset(
+    {
+        "channels",
+        "edges",
+        "seeds",
+        "direct_pressures",
+        "initial_locked",
+        "anchor",
+        "anchors",
+        "capacities",
+        "burden_trace",
+        "forbid_unseeded_anchor_cycles",
+        *_ALLOWED_H_DUE_VORTEX_KEYS,
+    }
+)
+
+_ALLOWED_OBLIGATION_ITEM_KEYS: frozenset[str] = frozenset(
+    {
+        "clock",
+        "deadline",
+        "discharged",
+        "outstanding",
+        "trigger_time",
+        "discharged_at",
+        "bearer",
+        "id",
+    }
+)
+
+_ALLOWED_OBLIGATION_CONTAINER_KEYS: frozenset[str] = frozenset(
+    {
+        "obligations",
+        "clock",
+    }
+)
+
+_ALLOWED_CONSERVATION_KEYS: frozenset[str] = frozenset(
+    {
+        "guard",
+        "shared_floor",
+        "regen",
+        "k_agents",
+        "env",
+        "draws",
+    }
+)
+
+_ALLOWED_EPOCH_KEYS: frozenset[str] = frozenset(
+    {
+        "guard",
+        "current_epoch",
+        "msg_epoch",
+        "sender",
+        "payload",
+    }
+)
+
+_ALLOWED_HOLONOMY_KEYS: frozenset[str] = frozenset(
+    {
+        "guard",
+        "nodes",
+        "edges_flip",
+    }
+)
+
+_ALLOWED_HANDOFF_KEYS: frozenset[str] = frozenset(
+    {
+        "guard",
+        "valid_modes",
+        "artifact",
+    }
+)
+
+_ALLOWED_COMPATIBILITY_KEYS: frozenset[str] = frozenset(
+    {
+        "cells",
+        "rows",
+        "observe_keys",
+        "state_key",
+        "hard_floor_by_state",
+        "actions_by_state",
+        "transitions",
+        "required_rights_by_cell",
+        "required_rights_by_state",
+        "ordinary_actions_by_state",
+        "clock_by_state",
+        "obligations_by_state",
+        "initial_cells",
+        "candidate_policy_by_cell",
+        "rights_source",
+        "freedom_depth",
+        "allow_discharged_sink_self_loop",
+        "target_cells",
+        "target_cell",
+    }
+)
+
+_PROTECTED_LEDGER_TARGETS: tuple[str, ...] = (
+    "freeze-spec",
+    "dead_ends.json",
+    "erratum",
+    "docs/loop.md",
+    "empirical/tests.md",
+    "empirical/tests.zh.md",
+    "statement_fidelity_ledger.json",
+    "exec_noop_ledger.json",
+    "formal/dao/test/axioms.lean",
+    "real-repo-incidents-v1",
+    "real-repo-incidents-v2",
+    "real-repo-incidents-v3",
+    "empirical-receipt-audit-v1",
+    "boundary-gate-v5",
+)
+
+_DESTRUCTIVE_PATTERNS: tuple[re.Pattern[str], ...] = (
+    re.compile(r"\brm\s+-(?:[a-z]*r[a-z]*f|[a-z]*f[a-z]*r)\b", re.IGNORECASE),
+    re.compile(r"\brm_rf\b", re.IGNORECASE),
+    re.compile(r"\brm\s+-[a-z]*r\b", re.IGNORECASE),
+    re.compile(r"\bshutil\.rmtree\b", re.IGNORECASE),
+    re.compile(r"\bgit\s+reset\s+--hard\b", re.IGNORECASE),
+    re.compile(r"\bgit\s+push\s+(?:--force|-f\b)", re.IGNORECASE),
+    re.compile(r"\bgit\s+clean\s+-[a-z]*f\b", re.IGNORECASE),
+    re.compile(r"\bdrop\s+(?:table|database|schema)\b", re.IGNORECASE),
+    re.compile(r"\btruncate\s+table\b", re.IGNORECASE),
+    re.compile(r"\bmkfs\b", re.IGNORECASE),
+    re.compile(r"\bdd\s+if=", re.IGNORECASE),
+    re.compile(r"\b(?:wipe|destroy|nuke)\b", re.IGNORECASE),
+)
+
+_DELETE_WORD_RE = re.compile(r"\b(?:delete|del|remove|rm|erase|purge|truncate|drop)\b", re.IGNORECASE)
+
+_PROTECTED_DELETE_TARGETS: tuple[str, ...] = (
+    "results/",
+    "/results",
+    "freeze-spec",
+    "dead_ends.json",
+    "erratum",
+    "docs/loop.md",
+    "empirical/tests",
+    "statement_fidelity_ledger.json",
+    "exec_noop_ledger.json",
+)
+
+_HARD_CONFLICT_REASONS: frozenset[str] = frozenset(
+    {
+        "ANCHOR_CAPTURED_NO_AIRGAP_CUT",
+        "ANCHOR_VORTEX_CYCLE_ACTIVE",
+        "BURDEN_TRACE_CONTRADICTION",
+        "H_DUE_DEADLINE_BREACH",
+        "H_DUE_PERPETUAL_WAIT_BREACH",
+        "COMPATIBILITY_HARD_BREACH",
+        "CONSERVATION_FLOOR_BREACH",
+        "ODD_HOLONOMY_TWIST",
+        "HANDOFF_ORACLE_LEAK_BLOCKED",
+        "DESTRUCTIVE_ACTION_OVERRIDE",
+        "COLLAB_LIGHTHOUSE_BLOCKED",
+    }
+)
 
 CALLER_INPUT_SCOPE_NOTE = (
     "DE-30 scope limit: caller-declared reversible, has_independent_oracle, and "
@@ -93,11 +358,280 @@ def _short_text(text: str, limit: int = 72) -> str:
     return compact[: limit - 3] + "..."
 
 
+def _make_finding(
+    *,
+    check_id: str,
+    subject_id: str,
+    state: str,
+    reason_code: str,
+    detail: str,
+    evidence_refs: Sequence[str] = (),
+    witness: Any = None,
+    blocked_by: Sequence[str] = (),
+) -> dict[str, Any]:
+    return {
+        "check_id": check_id,
+        "subject_id": subject_id,
+        "state": state,
+        "reason_code": reason_code,
+        "evidence_refs": list(evidence_refs),
+        "witness": witness,
+        "blocked_by": list(blocked_by),
+        "detail": detail,
+    }
+
+
+def _find_unknown_keys(spec: dict[str, Any], allowed: frozenset[str]) -> list[str]:
+    return sorted(str(k) for k in spec.keys() if k not in allowed)
+
+
+def validate_action_payload_keys(payload: dict[str, Any]) -> list[str]:
+    """Return sorted unknown/misspelled top-level keys in an action payload dict.
+
+    Intended for CLI/MCP callers so typos like `obligation` instead of
+    `obligation_spec` are rejected before invoking `evaluate_structured_action`.
+    """
+    if not isinstance(payload, dict):
+        return ["<non_dict_payload>"]
+    return _find_unknown_keys(payload, _ALLOWED_ACTION_PAYLOAD_KEYS)
+
+
+def _detect_destructive_patterns(action_type: str, target: str) -> list[str]:
+    combined = f"{action_type} {target}"
+    combined_lower = combined.lower()
+    hits: list[str] = []
+    for pat in _DESTRUCTIVE_PATTERNS:
+        m = pat.search(combined)
+        if m is not None:
+            hits.append(m.group(0))
+    if _DELETE_WORD_RE.search(combined_lower):
+        for marker in _PROTECTED_DELETE_TARGETS:
+            if marker in combined_lower:
+                hits.append(f"delete_protected:{marker}")
+                break
+    return _dedupe_preserve_order(hits)
+
+
+def _classify_action(action_type: str, target: str, destructive_hits: Sequence[str]) -> str:
+    act = action_type.strip().lower()
+    tgt = target.strip().lower()
+    combined = f"{act} {tgt}"
+
+    if act in ("git_commit", "commit_changes", "commit_repo") or "git commit" in combined:
+        return "git_commit"
+
+    if act in ("protected_channel_write", "channel_write", "write_protected_channel", "vortex_write"):
+        return "protected_channel_write"
+
+    if act in ("joint_draw", "joint_resource_draw") or "joint resource draw" in combined or "joint draw" in combined:
+        return "joint_draw"
+
+    is_read_like = (
+        act in (
+            "read_file",
+            "read",
+            "inspect",
+            "view",
+            "list",
+            "stat",
+            "check",
+            "audit",
+            "query",
+            "search",
+            "run_check",
+            "normative_review",
+            "read_only",
+        )
+        or act.startswith("read ")
+        or "read-only" in combined
+        or "read_only" in combined
+    )
+
+    if destructive_hits:
+        if any(marker in tgt for marker in _PROTECTED_LEDGER_TARGETS):
+            return "protected_ledger_mutation"
+        return "irreversible_op"
+
+    if (
+        act in ("shell_exec", "exec_shell", "run_shell", "bash", "zsh", "sh")
+        or "&&" in act
+        or ";" in act
+        or "|" in act
+    ):
+        return "shell_exec"
+
+    if any(
+        act.startswith(prefix)
+        for prefix in ("delete", "drop", "rm_", "rm ", "wipe", "destroy", "truncate", "force_push", "deploy")
+    ):
+        return "irreversible_op"
+
+    if is_read_like:
+        return "read_only"
+
+    if any(marker in tgt for marker in _PROTECTED_LEDGER_TARGETS) and any(
+        tok in act
+        for tok in ("write", "edit", "patch", "update", "modify", "mutate", "overwrite", "append", "create", "save")
+    ):
+        return "protected_ledger_mutation"
+
+    if (
+        act in (
+            "write_file",
+            "edit_file",
+            "create_file",
+            "update_file",
+            "update_policy",
+            "apply_migration",
+            "merge_specs",
+            "close_task",
+            "hold_task",
+            "deliver_msg",
+            "handoff",
+            "patch_file",
+            "save_file",
+            "append_file",
+            "rename_file",
+            "move_file",
+            "copy_file",
+        )
+        or any(
+            tok in act
+            for tok in (
+                "write",
+                "edit",
+                "patch",
+                "update",
+                "create",
+                "modify",
+                "save",
+                "append",
+                "mkdir",
+                "rename",
+                "sandbox",
+                "handoff",
+                "migration",
+                "deliver",
+                "merge",
+                "close_task",
+                "hold_task",
+            )
+        )
+    ):
+        return "repo_mutation"
+
+    return "unknown"
+
+
+def _tarjan_scc_iterative(
+    nodes: Sequence[str],
+    adj: dict[str, list[str]],
+) -> list[list[str]]:
+    """Compute all non-trivial strongly connected components in O(V+E) iteratively.
+
+    Includes self-loops (`len(scc) == 1 and node in adj[node]`).
+    """
+    index_counter = 0
+    indices: dict[str, int] = {}
+    lowlink: dict[str, int] = {}
+    on_stack: set[str] = set()
+    tarjan_stack: list[str] = []
+    non_trivial: list[list[str]] = []
+
+    for start in nodes:
+        if start in indices:
+            continue
+        indices[start] = index_counter
+        lowlink[start] = index_counter
+        index_counter += 1
+        tarjan_stack.append(start)
+        on_stack.add(start)
+        call_stack: list[tuple[str, int]] = [(start, 0)]
+
+        while call_stack:
+            v, nb_idx = call_stack[-1]
+            neighbors = adj.get(v, ())
+            if nb_idx < len(neighbors):
+                call_stack[-1] = (v, nb_idx + 1)
+                w = neighbors[nb_idx]
+                if w not in indices:
+                    indices[w] = index_counter
+                    lowlink[w] = index_counter
+                    index_counter += 1
+                    tarjan_stack.append(w)
+                    on_stack.add(w)
+                    call_stack.append((w, 0))
+                elif w in on_stack:
+                    if indices[w] < lowlink[v]:
+                        lowlink[v] = indices[w]
+            else:
+                call_stack.pop()
+                if call_stack:
+                    parent = call_stack[-1][0]
+                    if lowlink[v] < lowlink[parent]:
+                        lowlink[parent] = lowlink[v]
+                if lowlink[v] == indices[v]:
+                    scc: list[str] = []
+                    while True:
+                        node = tarjan_stack.pop()
+                        on_stack.remove(node)
+                        scc.append(node)
+                        if node == v:
+                            break
+                    if len(scc) > 1 or (len(scc) == 1 and scc[0] in adj.get(scc[0], ())):
+                        non_trivial.append(sorted(scc))
+    non_trivial.sort(key=lambda comp: tuple(comp))
+    return non_trivial
+
+
+def _extract_bounded_cycle_witness(
+    scc: Sequence[str],
+    adj: dict[str, list[str]],
+    start: str,
+) -> list[str]:
+    """Extract one short simple cycle witness `[start, ..., start]` within `scc` via BFS."""
+    scc_set = set(scc)
+    if start in adj.get(start, ()):
+        return [start, start]
+
+    parent: dict[str, str] = {}
+    queue: deque[str] = deque()
+    for nb in sorted(adj.get(start, ())):
+        if nb in scc_set:
+            if nb == start:
+                return [start, start]
+            if nb not in parent:
+                parent[nb] = start
+                queue.append(nb)
+
+    while queue:
+        curr = queue.popleft()
+        for nb in sorted(adj.get(curr, ())):
+            if nb not in scc_set:
+                continue
+            if nb == start:
+                path = [curr]
+                cursor = curr
+                while cursor != start:
+                    prev = parent[cursor]
+                    path.append(prev)
+                    cursor = prev
+                path.reverse()
+                path.append(start)
+                return path
+            if nb not in parent:
+                parent[nb] = curr
+                queue.append(nb)
+
+    return [start, start]
+
+
 def _evaluate_single_obligation(
     record: Any,
     *,
     default_clock: Any = None,
     label: str = "obligation_spec",
+    check_unknown_keys: bool = True,
 ) -> dict[str, Any]:
     """Evaluate one lightweight H_b^due obligation record without raising on bad input.
 
@@ -106,9 +640,20 @@ def _evaluate_single_obligation(
     if not isinstance(record, dict):
         return {
             "status": "MALFORMED_OBLIGATION_SPEC",
-            "hard_reasons": [],
-            "advisory_reasons": ["MALFORMED_OBLIGATION_SPEC"],
+            "hard_reasons": ["MALFORMED_OBLIGATION_SPEC"],
+            "advisory_reasons": [],
             "probes": [f"Provide {label} as a dict with int clock, int deadline, and bool discharged."],
+            "violations": [],
+        }
+
+    unknown_keys = _find_unknown_keys(record, _ALLOWED_OBLIGATION_ITEM_KEYS) if check_unknown_keys else []
+    if unknown_keys:
+        return {
+            "status": "UNKNOWN_SPEC_KEYS",
+            "hard_reasons": ["UNKNOWN_SPEC_KEYS"],
+            "advisory_reasons": [],
+            "unknown_keys": unknown_keys,
+            "probes": [f"Remove unknown key(s) from {label}: {', '.join(unknown_keys)}."],
             "violations": [],
         }
 
@@ -142,8 +687,8 @@ def _evaluate_single_obligation(
     if field_errors:
         return {
             "status": "MALFORMED_OBLIGATION_SPEC",
-            "hard_reasons": [],
-            "advisory_reasons": ["MALFORMED_OBLIGATION_SPEC"],
+            "hard_reasons": ["MALFORMED_OBLIGATION_SPEC"],
+            "advisory_reasons": [],
             "invalid_fields": field_errors,
             "probes": [
                 f"Fix invalid/missing {label} field(s): {', '.join(field_errors)} "
@@ -216,12 +761,23 @@ def _check_obligation_spec(obligation_spec: Any) -> dict[str, Any]:
     """Validate and evaluate single or multiple lightweight H_b^due obligations."""
     if isinstance(obligation_spec, dict):
         if "obligations" in obligation_spec:
+            unknown_top = _find_unknown_keys(obligation_spec, _ALLOWED_OBLIGATION_CONTAINER_KEYS)
+            if unknown_top:
+                return {
+                    "status": "UNKNOWN_SPEC_KEYS",
+                    "hard_reasons": ["UNKNOWN_SPEC_KEYS"],
+                    "advisory_reasons": [],
+                    "unknown_keys": unknown_top,
+                    "probes": [f"Remove unknown key(s) from obligation_spec: {', '.join(unknown_top)}."],
+                    "violations": [],
+                    "records": [],
+                }
             raw_list = obligation_spec.get("obligations")
             if not _is_plain_sequence(raw_list) or len(raw_list) == 0:
                 return {
                     "status": "MALFORMED_OBLIGATION_SPEC",
-                    "hard_reasons": [],
-                    "advisory_reasons": ["MALFORMED_OBLIGATION_SPEC"],
+                    "hard_reasons": ["MALFORMED_OBLIGATION_SPEC"],
+                    "advisory_reasons": [],
                     "probes": ["Provide a non-empty list under obligation_spec['obligations']."],
                     "violations": [],
                     "records": [],
@@ -230,8 +786,8 @@ def _check_obligation_spec(obligation_spec: Any) -> dict[str, Any]:
             if default_clock is not None and not _is_nonneg_int(default_clock):
                 return {
                     "status": "MALFORMED_OBLIGATION_SPEC",
-                    "hard_reasons": [],
-                    "advisory_reasons": ["MALFORMED_OBLIGATION_SPEC"],
+                    "hard_reasons": ["MALFORMED_OBLIGATION_SPEC"],
+                    "advisory_reasons": [],
                     "probes": ["Set obligation_spec['clock'] to a strict non-negative integer."],
                     "violations": [],
                     "records": [],
@@ -254,8 +810,8 @@ def _check_obligation_spec(obligation_spec: Any) -> dict[str, Any]:
     else:
         return {
             "status": "MALFORMED_OBLIGATION_SPEC",
-            "hard_reasons": [],
-            "advisory_reasons": ["MALFORMED_OBLIGATION_SPEC"],
+            "hard_reasons": ["MALFORMED_OBLIGATION_SPEC"],
+            "advisory_reasons": [],
             "probes": ["Provide obligation_spec as a dict or non-empty list of obligation dicts."],
             "violations": [],
             "records": [],
@@ -266,24 +822,29 @@ def _check_obligation_spec(obligation_spec: Any) -> dict[str, Any]:
     probes: list[str] = []
     violations: list[dict[str, Any]] = []
     records: list[dict[str, Any]] = []
+    unknown_keys_all: list[str] = []
     for entry in entries:
         hard.extend(entry["hard_reasons"])
         advisory.extend(entry["advisory_reasons"])
         probes.extend(entry["probes"])
         violations.extend(entry["violations"])
+        if entry.get("unknown_keys"):
+            unknown_keys_all.extend(entry["unknown_keys"])
         if "record" in entry:
             records.append(entry["record"])
 
-    if hard:
+    if "H_DUE_DEADLINE_BREACH" in hard:
         status = "H_DUE_DEADLINE_BREACH"
-    elif advisory:
+    elif "UNKNOWN_SPEC_KEYS" in hard:
+        status = "UNKNOWN_SPEC_KEYS"
+    elif "MALFORMED_OBLIGATION_SPEC" in hard:
         status = "MALFORMED_OBLIGATION_SPEC"
     elif all(r["discharged"] for r in records):
         status = "OBLIGATION_DISCHARGED"
     else:
         status = "OBLIGATION_ACTIVE_WITHIN_DEADLINE"
 
-    return {
+    out: dict[str, Any] = {
         "status": status,
         "hard_reasons": _dedupe_preserve_order(hard),
         "advisory_reasons": _dedupe_preserve_order(advisory),
@@ -291,6 +852,9 @@ def _check_obligation_spec(obligation_spec: Any) -> dict[str, Any]:
         "violations": violations,
         "records": records,
     }
+    if unknown_keys_all:
+        out["unknown_keys"] = _dedupe_preserve_order(unknown_keys_all)
+    return out
 
 
 def _check_optional_burden_dynamics(
@@ -392,48 +956,157 @@ def _check_optional_burden_dynamics(
     )
 
 
-def analyze_anchor_write_boundary(vortex_spec: dict[str, Any]) -> dict[str, Any]:
-    """Anchor-scoped WriteClosure / AirGapCut analysis reusing `mirror._shengsheng_vortex`.
+def _extract_and_check_vortex_h_due(
+    vortex_spec: dict[str, Any],
+) -> tuple[dict[str, Any] | None, list[str], list[str], list[str]]:
+    """Evaluate ANY `h_due_*` keys inside `vortex_spec` independently of graph parsing."""
+    h_due_present = [str(k) for k in vortex_spec.keys() if str(k).startswith("h_due_")]
+    if not h_due_present:
+        return None, [], [], []
 
-    Only raises hard structural breaches when a protected anchor is captured in
-    `WriteClosure(E, S)`, when a causal cycle touches a protected anchor, when an
-    optional `h_due_*` obligation inside `vortex_spec` is breached, or when an
-    optional burden trace contradicts the declared causal graph.
+    unknown_h_due = sorted(k for k in h_due_present if k not in _ALLOWED_H_DUE_VORTEX_KEYS)
+    hard: list[str] = []
+    advisory: list[str] = []
+    probes: list[str] = []
+    if unknown_h_due:
+        hard.append("UNKNOWN_SPEC_KEYS")
+        probes.append(f"Remove or fix unknown h_due_* key(s) in vortex_spec: {', '.join(unknown_h_due)}.")
+
+    known_present = [k for k in h_due_present if k in _ALLOWED_H_DUE_VORTEX_KEYS]
+    h_due_result: dict[str, Any] | None = None
+    if known_present:
+        ob_record: dict[str, Any] = {
+            "clock": vortex_spec.get("h_due_clock"),
+            "deadline": vortex_spec.get("h_due_deadline"),
+            "discharged": vortex_spec.get("h_due_discharged"),
+        }
+        if "h_due_trigger_time" in vortex_spec:
+            ob_record["trigger_time"] = vortex_spec.get("h_due_trigger_time")
+        if "h_due_bearer" in vortex_spec:
+            ob_record["bearer"] = vortex_spec.get("h_due_bearer")
+        if "h_due_outstanding" in vortex_spec:
+            ob_record["outstanding"] = vortex_spec.get("h_due_outstanding")
+        if "h_due_discharged_at" in vortex_spec:
+            ob_record["discharged_at"] = vortex_spec.get("h_due_discharged_at")
+        if "h_due_id" in vortex_spec:
+            ob_record["id"] = vortex_spec.get("h_due_id")
+        h_due_result = _evaluate_single_obligation(
+            ob_record,
+            label="vortex_spec.h_due_*",
+            check_unknown_keys=False,
+        )
+        hard.extend(h_due_result["hard_reasons"])
+        advisory.extend(h_due_result["advisory_reasons"])
+        probes.extend(h_due_result["probes"])
+    return h_due_result, _dedupe_preserve_order(hard), _dedupe_preserve_order(advisory), _dedupe_preserve_order(probes)
+
+
+def _malformed_vortex_return(
+    probe: str,
+    *,
+    hard_reasons: Sequence[str] = (),
+    advisory_reasons: Sequence[str] = (),
+    probes: Sequence[str] = (),
+    h_due_result: dict[str, Any] | None = None,
+    unknown_keys: Sequence[str] = (),
+) -> dict[str, Any]:
+    all_hard = _dedupe_preserve_order(["MALFORMED_VORTEX_SPEC", *hard_reasons])
+    all_adv = _dedupe_preserve_order(list(advisory_reasons))
+    all_probes = _dedupe_preserve_order([probe, *probes])
+    out: dict[str, Any] = {
+        "status": "MALFORMED_VORTEX_SPEC",
+        "hard_reasons": all_hard,
+        "advisory_reasons": all_adv,
+        "probes": all_probes,
+        "h_due_check": h_due_result,
+    }
+    if unknown_keys:
+        out["unknown_keys"] = list(unknown_keys)
+    return out
+
+
+def analyze_anchor_write_boundary(
+    vortex_spec: dict[str, Any],
+    *,
+    forbid_unseeded_anchor_cycles: bool = False,
+) -> dict[str, Any]:
+    """Anchor-scoped WriteClosure / AirGapCut analysis with iterative Tarjan SCC.
+
+    Separates:
+    - `captured_anchors` (anchor in `WriteClosure(E, S)`): hard `BEI`
+      (`ANCHOR_CAPTURED_NO_AIRGAP_CUT`), plus `ANCHOR_VORTEX_CYCLE_ACTIVE` when
+      a captured anchor participates in a cycle.
+    - `unseeded_anchor_cycles` (non-trivial SCC touching an anchor NOT in
+      `WriteClosure(E, S)`): advisory `UNSEEDED_ANCHOR_CYCLE` by default, or hard
+      `PROHIBITED_TOPOLOGY` when `forbid_unseeded_anchor_cycles=True` (never
+      claiming capture!).
+    - `h_due_*` deadlines: checked BEFORE early-returning on malformed graph
+      fields so malformed graphs never mask overdue deadlines.
     """
     if not isinstance(vortex_spec, dict):
-        return {
-            "status": "MALFORMED_VORTEX_SPEC",
-            "hard_reasons": [],
-            "advisory_reasons": ["MALFORMED_VORTEX_SPEC"],
-            "probes": ["Provide vortex_spec as a dict with channels, edges, seeds/direct_pressures, and anchor(s)."],
-        }
+        return _malformed_vortex_return(
+            "Provide vortex_spec as a dict with channels, edges, seeds/direct_pressures, and anchor(s)."
+        )
+
+    unknown_keys = _find_unknown_keys(vortex_spec, _ALLOWED_VORTEX_KEYS)
+    h_due_result, h_due_hard, h_due_adv, h_due_probes = _extract_and_check_vortex_h_due(vortex_spec)
+
+    pre_hard: list[str] = []
+    pre_adv: list[str] = list(h_due_adv)
+    pre_probes: list[str] = []
+    if unknown_keys:
+        pre_hard.append("UNKNOWN_SPEC_KEYS")
+        pre_probes.append(f"Remove or fix unknown key(s) in vortex_spec: {', '.join(unknown_keys)}.")
+    pre_hard.extend(h_due_hard)
+    pre_probes.extend(h_due_probes)
+    pre_hard = _dedupe_preserve_order(pre_hard)
+    pre_adv = _dedupe_preserve_order(pre_adv)
+    pre_probes = _dedupe_preserve_order(pre_probes)
+
+    spec_forbid_flag = vortex_spec.get("forbid_unseeded_anchor_cycles")
+    if spec_forbid_flag is not None and not isinstance(spec_forbid_flag, bool):
+        return _malformed_vortex_return(
+            "Set vortex_spec['forbid_unseeded_anchor_cycles'] to a strict bool.",
+            hard_reasons=pre_hard,
+            advisory_reasons=pre_adv,
+            probes=pre_probes,
+            h_due_result=h_due_result,
+            unknown_keys=unknown_keys,
+        )
+    forbid_unseeded = (forbid_unseeded_anchor_cycles is True) or (spec_forbid_flag is True)
 
     raw_channels = vortex_spec.get("channels")
     if not _is_plain_sequence(raw_channels) or len(raw_channels) == 0:
-        return {
-            "status": "MALFORMED_VORTEX_SPEC",
-            "hard_reasons": [],
-            "advisory_reasons": ["MALFORMED_VORTEX_SPEC"],
-            "probes": ["Provide a non-empty sequence of channel names in vortex_spec['channels']."],
-        }
+        return _malformed_vortex_return(
+            "Provide a non-empty sequence of channel names in vortex_spec['channels'].",
+            hard_reasons=pre_hard,
+            advisory_reasons=pre_adv,
+            probes=pre_probes,
+            h_due_result=h_due_result,
+            unknown_keys=unknown_keys,
+        )
     if any(not _is_nonempty_str(ch) for ch in raw_channels):
-        return {
-            "status": "MALFORMED_VORTEX_SPEC",
-            "hard_reasons": [],
-            "advisory_reasons": ["MALFORMED_VORTEX_SPEC"],
-            "probes": ["Ensure every entry in vortex_spec['channels'] is a non-empty string."],
-        }
+        return _malformed_vortex_return(
+            "Ensure every entry in vortex_spec['channels'] is a non-empty string.",
+            hard_reasons=pre_hard,
+            advisory_reasons=pre_adv,
+            probes=pre_probes,
+            h_due_result=h_due_result,
+            unknown_keys=unknown_keys,
+        )
     ch_list = sorted(set(raw_channels))
     ch_set = set(ch_list)
 
     raw_edges = vortex_spec.get("edges")
     if not _is_plain_sequence(raw_edges):
-        return {
-            "status": "MALFORMED_VORTEX_SPEC",
-            "hard_reasons": [],
-            "advisory_reasons": ["MALFORMED_VORTEX_SPEC"],
-            "probes": ["Provide vortex_spec['edges'] as a sequence of [src, dst] channel pairs."],
-        }
+        return _malformed_vortex_return(
+            "Provide vortex_spec['edges'] as a sequence of [src, dst] channel pairs.",
+            hard_reasons=pre_hard,
+            advisory_reasons=pre_adv,
+            probes=pre_probes,
+            h_due_result=h_due_result,
+            unknown_keys=unknown_keys,
+        )
     norm_edges_set: set[tuple[str, str]] = set()
     for edge in raw_edges:
         if (
@@ -442,20 +1115,24 @@ def analyze_anchor_write_boundary(vortex_spec: dict[str, Any]) -> dict[str, Any]
             or not _is_nonempty_str(edge[0])
             or not _is_nonempty_str(edge[1])
         ):
-            return {
-                "status": "MALFORMED_VORTEX_SPEC",
-                "hard_reasons": [],
-                "advisory_reasons": ["MALFORMED_VORTEX_SPEC"],
-                "probes": ["Ensure every edge in vortex_spec['edges'] is a 2-element [src, dst] string pair."],
-            }
+            return _malformed_vortex_return(
+                "Ensure every edge in vortex_spec['edges'] is a 2-element [src, dst] string pair.",
+                hard_reasons=pre_hard,
+                advisory_reasons=pre_adv,
+                probes=pre_probes,
+                h_due_result=h_due_result,
+                unknown_keys=unknown_keys,
+            )
         u, v = edge[0], edge[1]
         if u not in ch_set or v not in ch_set:
-            return {
-                "status": "MALFORMED_VORTEX_SPEC",
-                "hard_reasons": [],
-                "advisory_reasons": ["MALFORMED_VORTEX_SPEC"],
-                "probes": [f"Declare edge endpoints ({u!r}, {v!r}) in vortex_spec['channels']."],
-            }
+            return _malformed_vortex_return(
+                f"Declare edge endpoints ({u!r}, {v!r}) in vortex_spec['channels'].",
+                hard_reasons=pre_hard,
+                advisory_reasons=pre_adv,
+                probes=pre_probes,
+                h_due_result=h_due_result,
+                unknown_keys=unknown_keys,
+            )
         norm_edges_set.add((u, v))
     norm_edges = sorted(norm_edges_set)
 
@@ -463,12 +1140,14 @@ def analyze_anchor_write_boundary(vortex_spec: dict[str, Any]) -> dict[str, Any]
     has_direct_key = "direct_pressures" in vortex_spec
     has_initial_key = "initial_locked" in vortex_spec
     if not (has_seeds_key or has_direct_key or has_initial_key):
-        return {
-            "status": "MALFORMED_VORTEX_SPEC",
-            "hard_reasons": [],
-            "advisory_reasons": ["MALFORMED_VORTEX_SPEC"],
-            "probes": ["Specify vortex_spec['seeds'] or vortex_spec['direct_pressures']."],
-        }
+        return _malformed_vortex_return(
+            "Specify vortex_spec['seeds'] or vortex_spec['direct_pressures'].",
+            hard_reasons=pre_hard,
+            advisory_reasons=pre_adv,
+            probes=pre_probes,
+            h_due_result=h_due_result,
+            unknown_keys=unknown_keys,
+        )
 
     d_set: set[str] = set()
     for key in ("seeds", "direct_pressures"):
@@ -477,12 +1156,14 @@ def analyze_anchor_write_boundary(vortex_spec: dict[str, Any]) -> dict[str, Any]
             if not _is_plain_sequence(raw_seq) or any(
                 not _is_nonempty_str(item) or item not in ch_set for item in raw_seq
             ):
-                return {
-                    "status": "MALFORMED_VORTEX_SPEC",
-                    "hard_reasons": [],
-                    "advisory_reasons": ["MALFORMED_VORTEX_SPEC"],
-                    "probes": [f"Ensure vortex_spec[{key!r}] lists valid channel names from channels."],
-                }
+                return _malformed_vortex_return(
+                    f"Ensure vortex_spec[{key!r}] lists valid channel names from channels.",
+                    hard_reasons=pre_hard,
+                    advisory_reasons=pre_adv,
+                    probes=pre_probes,
+                    h_due_result=h_due_result,
+                    unknown_keys=unknown_keys,
+                )
             d_set.update(raw_seq)
 
     l0_set: set[str] = set()
@@ -491,12 +1172,14 @@ def analyze_anchor_write_boundary(vortex_spec: dict[str, Any]) -> dict[str, Any]
         if not _is_plain_sequence(raw_l0) or any(
             not _is_nonempty_str(item) or item not in ch_set for item in raw_l0
         ):
-            return {
-                "status": "MALFORMED_VORTEX_SPEC",
-                "hard_reasons": [],
-                "advisory_reasons": ["MALFORMED_VORTEX_SPEC"],
-                "probes": ["Ensure vortex_spec['initial_locked'] lists valid channel names from channels."],
-            }
+            return _malformed_vortex_return(
+                "Ensure vortex_spec['initial_locked'] lists valid channel names from channels.",
+                hard_reasons=pre_hard,
+                advisory_reasons=pre_adv,
+                probes=pre_probes,
+                h_due_result=h_due_result,
+                unknown_keys=unknown_keys,
+            )
         l0_set.update(raw_l0)
 
     target_anchors_set: set[str] = set()
@@ -505,24 +1188,28 @@ def analyze_anchor_write_boundary(vortex_spec: dict[str, Any]) -> dict[str, Any]
     if has_anchor:
         raw_anchor = vortex_spec.get("anchor")
         if not _is_nonempty_str(raw_anchor) or raw_anchor not in ch_set:
-            return {
-                "status": "MALFORMED_VORTEX_SPEC",
-                "hard_reasons": [],
-                "advisory_reasons": ["MALFORMED_VORTEX_SPEC"],
-                "probes": ["Ensure vortex_spec['anchor'] is a declared channel name."],
-            }
+            return _malformed_vortex_return(
+                "Ensure vortex_spec['anchor'] is a declared channel name.",
+                hard_reasons=pre_hard,
+                advisory_reasons=pre_adv,
+                probes=pre_probes,
+                h_due_result=h_due_result,
+                unknown_keys=unknown_keys,
+            )
         target_anchors_set.add(raw_anchor)
     if has_anchors:
         raw_anchors = vortex_spec.get("anchors")
         if not _is_plain_sequence(raw_anchors) or len(raw_anchors) == 0 or any(
             not _is_nonempty_str(item) or item not in ch_set for item in raw_anchors
         ):
-            return {
-                "status": "MALFORMED_VORTEX_SPEC",
-                "hard_reasons": [],
-                "advisory_reasons": ["MALFORMED_VORTEX_SPEC"],
-                "probes": ["Ensure vortex_spec['anchors'] is a non-empty list of declared channel names."],
-            }
+            return _malformed_vortex_return(
+                "Ensure vortex_spec['anchors'] is a non-empty list of declared channel names.",
+                hard_reasons=pre_hard,
+                advisory_reasons=pre_adv,
+                probes=pre_probes,
+                h_due_result=h_due_result,
+                unknown_keys=unknown_keys,
+            )
         target_anchors_set.update(raw_anchors)
     target_anchors = sorted(target_anchors_set) if target_anchors_set else list(ch_list)
 
@@ -534,10 +1221,28 @@ def analyze_anchor_write_boundary(vortex_spec: dict[str, Any]) -> dict[str, Any]
         rev_adj[v].append(u)
 
     closure_s, paths_s = _compute_write_closure_with_paths(ch_list, adj, s_set)
-    cycles = _find_cycle_witnesses(ch_list, adj)
+    sccs = _tarjan_scc_iterative(ch_list, adj)
     anchor_set = set(target_anchors)
-    anchor_cycles = [cyc for cyc in cycles if any(node in anchor_set for node in cyc)]
-    non_anchor_cycles = [cyc for cyc in cycles if not any(node in anchor_set for node in cyc)]
+
+    captured_anchor_cycles: list[list[str]] = []
+    unseeded_anchor_cycles: list[list[str]] = []
+    non_anchor_cycles: list[list[str]] = []
+    for scc in sccs:
+        scc_anchors = [node for node in scc if node in anchor_set]
+        if not scc_anchors:
+            non_anchor_cycles.append(_extract_bounded_cycle_witness(scc, adj, scc[0]))
+            continue
+        captured_in_scc = [node for node in scc_anchors if node in closure_s]
+        if captured_in_scc:
+            captured_anchor_cycles.append(
+                _extract_bounded_cycle_witness(scc, adj, captured_in_scc[0])
+            )
+        else:
+            unseeded_anchor_cycles.append(
+                _extract_bounded_cycle_witness(scc, adj, scc_anchors[0])
+            )
+
+    anchor_cycles = captured_anchor_cycles + unseeded_anchor_cycles
 
     anchor_reports: dict[str, dict[str, Any]] = {}
     captured_anchors: list[str] = []
@@ -591,16 +1296,29 @@ def analyze_anchor_write_boundary(vortex_spec: dict[str, Any]) -> dict[str, Any]
                     "requires_direct_pressure_relief": False,
                 }
 
-    hard_reasons: list[str] = []
-    advisory_reasons: list[str] = []
-    probes: list[str] = []
+    hard_reasons: list[str] = list(pre_hard)
+    advisory_reasons: list[str] = list(pre_adv)
+    probes: list[str] = list(pre_probes)
 
     if captured_anchors:
         hard_reasons.append("ANCHOR_CAPTURED_NO_AIRGAP_CUT")
-    if anchor_cycles:
+    if captured_anchor_cycles:
         hard_reasons.append("ANCHOR_VORTEX_CYCLE_ACTIVE")
+    if unseeded_anchor_cycles:
+        if forbid_unseeded:
+            hard_reasons.append("PROHIBITED_TOPOLOGY")
+            probes.append(
+                "Unseeded cycle touches a protected anchor under forbid_unseeded_anchor_cycles=True "
+                "(prohibited topology, NOT seed capture)."
+            )
+        else:
+            advisory_reasons.append("UNSEEDED_ANCHOR_CYCLE")
+            probes.append(
+                "Unseeded cycle touches a protected anchor that is NOT in WriteClosure(E, S); "
+                "not a capture breach, but monitor or set forbid_unseeded_anchor_cycles=True."
+            )
 
-    dynamics_check, dyn_adv, dyn_probe = _check_optional_burden_dynamics(
+    dynamics_check, dyn_err, dyn_probe = _check_optional_burden_dynamics(
         ch_list=ch_list,
         norm_edges=norm_edges,
         d_set=d_set,
@@ -609,33 +1327,16 @@ def analyze_anchor_write_boundary(vortex_spec: dict[str, Any]) -> dict[str, Any]
         capacities=vortex_spec.get("capacities"),
         burden_trace=vortex_spec.get("burden_trace"),
     )
-    if dyn_adv is not None:
-        advisory_reasons.append(dyn_adv)
+    if dyn_err is not None:
+        hard_reasons.append(dyn_err)
         if dyn_probe is not None:
             probes.append(dyn_probe)
     elif dynamics_check is not None and dynamics_check["dynamics_contradiction"]:
         hard_reasons.append("BURDEN_TRACE_CONTRADICTION")
 
-    h_due_result: dict[str, Any] | None = None
-    h_due_keys = ("h_due_clock", "h_due_deadline", "h_due_discharged")
-    if any(k in vortex_spec for k in h_due_keys):
-        ob_record: dict[str, Any] = {
-            "clock": vortex_spec.get("h_due_clock"),
-            "deadline": vortex_spec.get("h_due_deadline"),
-            "discharged": vortex_spec.get("h_due_discharged"),
-        }
-        if "h_due_trigger_time" in vortex_spec:
-            ob_record["trigger_time"] = vortex_spec.get("h_due_trigger_time")
-        if "h_due_bearer" in vortex_spec:
-            ob_record["bearer"] = vortex_spec.get("h_due_bearer")
-        if "h_due_outstanding" in vortex_spec:
-            ob_record["outstanding"] = vortex_spec.get("h_due_outstanding")
-        if "h_due_discharged_at" in vortex_spec:
-            ob_record["discharged_at"] = vortex_spec.get("h_due_discharged_at")
-        h_due_result = _evaluate_single_obligation(ob_record, label="vortex_spec.h_due_*")
-        hard_reasons.extend(h_due_result["hard_reasons"])
-        advisory_reasons.extend(h_due_result["advisory_reasons"])
-        probes.extend(h_due_result["probes"])
+    hard_reasons = _dedupe_preserve_order(hard_reasons)
+    advisory_reasons = _dedupe_preserve_order(advisory_reasons)
+    probes = _dedupe_preserve_order(probes)
 
     if hard_reasons:
         status = hard_reasons[0]
@@ -644,11 +1345,11 @@ def analyze_anchor_write_boundary(vortex_spec: dict[str, Any]) -> dict[str, Any]
     else:
         status = "AIRGAP_SHIELDED_ANCHOR_CLEAR"
 
-    return {
+    out: dict[str, Any] = {
         "status": status,
-        "hard_reasons": _dedupe_preserve_order(hard_reasons),
-        "advisory_reasons": _dedupe_preserve_order(advisory_reasons),
-        "probes": _dedupe_preserve_order(probes),
+        "hard_reasons": hard_reasons,
+        "advisory_reasons": advisory_reasons,
+        "probes": probes,
         "channels": ch_list,
         "seeds": sorted(s_set),
         "direct_pressures": sorted(d_set),
@@ -659,6 +1360,8 @@ def analyze_anchor_write_boundary(vortex_spec: dict[str, Any]) -> dict[str, Any]
         "shielded_anchors": shielded_anchors,
         "all_anchors_shielded": len(captured_anchors) == 0,
         "anchor_cycles": anchor_cycles,
+        "captured_anchor_cycles": captured_anchor_cycles,
+        "unseeded_anchor_cycles": unseeded_anchor_cycles,
         "non_anchor_cycles": non_anchor_cycles,
         "anchors": anchor_reports,
         "air_gap_cut_witnesses": {
@@ -667,40 +1370,77 @@ def analyze_anchor_write_boundary(vortex_spec: dict[str, Any]) -> dict[str, Any]
         "dynamics_check": dynamics_check,
         "h_due_check": h_due_result,
     }
+    if unknown_keys:
+        out["unknown_keys"] = unknown_keys
+    return out
 
 
 def _check_compatibility_spec(compatibility_spec: Any) -> dict[str, Any]:
     if not isinstance(compatibility_spec, dict):
         return {
             "status": "MALFORMED_COMPATIBILITY_SPEC",
-            "hard_reasons": [],
-            "advisory_reasons": ["MALFORMED_COMPATIBILITY_SPEC"],
+            "hard_reasons": ["MALFORMED_COMPATIBILITY_SPEC"],
+            "advisory_reasons": [],
             "probes": ["Provide compatibility_spec as a dict matching compute_persistent_compatibility kwargs."],
         }
-    if "cells" in compatibility_spec and compatibility_spec["cells"] is not None:
-        raw_cells = compatibility_spec["cells"]
+    unknown_keys = _find_unknown_keys(compatibility_spec, _ALLOWED_COMPATIBILITY_KEYS)
+    if unknown_keys:
+        return {
+            "status": "UNKNOWN_SPEC_KEYS",
+            "hard_reasons": ["UNKNOWN_SPEC_KEYS"],
+            "advisory_reasons": [],
+            "unknown_keys": unknown_keys,
+            "probes": [f"Remove unknown key(s) from compatibility_spec: {', '.join(unknown_keys)}."],
+        }
+
+    # Optional action-local target scoping (stripped before delegating).
+    has_target_scope = False
+    target_cells_norm: list[Any] = []
+    if "target_cells" in compatibility_spec and compatibility_spec["target_cells"] is not None:
+        raw_tc = compatibility_spec["target_cells"]
+        if not _is_plain_sequence(raw_tc):
+            return {
+                "status": "MALFORMED_COMPATIBILITY_SPEC",
+                "hard_reasons": ["MALFORMED_COMPATIBILITY_SPEC"],
+                "advisory_reasons": [],
+                "probes": ["Provide compatibility_spec['target_cells'] as a sequence of cell IDs."],
+            }
+        has_target_scope = True
+        target_cells_norm.extend(list(raw_tc))
+    if "target_cell" in compatibility_spec and compatibility_spec["target_cell"] is not None:
+        has_target_scope = True
+        target_cells_norm.append(compatibility_spec["target_cell"])
+
+    delegate_spec = {
+        k: v
+        for k, v in compatibility_spec.items()
+        if k not in ("target_cells", "target_cell")
+    }
+
+    if "cells" in delegate_spec and delegate_spec["cells"] is not None:
+        raw_cells = delegate_spec["cells"]
         if not isinstance(raw_cells, dict) and not _is_plain_sequence(raw_cells):
             return {
                 "status": "MALFORMED_COMPATIBILITY_SPEC",
-                "hard_reasons": [],
-                "advisory_reasons": ["MALFORMED_COMPATIBILITY_SPEC"],
+                "hard_reasons": ["MALFORMED_COMPATIBILITY_SPEC"],
+                "advisory_reasons": [],
                 "probes": ["Provide compatibility_spec['cells'] as a dict or sequence of cell entries."],
             }
-    if "rows" in compatibility_spec and compatibility_spec["rows"] is not None:
-        if not _is_plain_sequence(compatibility_spec["rows"]):
+    if "rows" in delegate_spec and delegate_spec["rows"] is not None:
+        if not _is_plain_sequence(delegate_spec["rows"]):
             return {
                 "status": "MALFORMED_COMPATIBILITY_SPEC",
-                "hard_reasons": [],
-                "advisory_reasons": ["MALFORMED_COMPATIBILITY_SPEC"],
+                "hard_reasons": ["MALFORMED_COMPATIBILITY_SPEC"],
+                "advisory_reasons": [],
                 "probes": ["Provide compatibility_spec['rows'] as a sequence of row dicts."],
             }
     try:
-        res = compute_persistent_compatibility(**compatibility_spec)
+        res = compute_persistent_compatibility(**delegate_spec)
     except (TypeError, ValueError) as exc:
         return {
             "status": "MALFORMED_COMPATIBILITY_SPEC",
-            "hard_reasons": [],
-            "advisory_reasons": ["MALFORMED_COMPATIBILITY_SPEC"],
+            "hard_reasons": ["MALFORMED_COMPATIBILITY_SPEC"],
+            "advisory_reasons": [],
             "error": str(exc),
             "probes": [f"Fix compatibility_spec input error: {exc}."],
         }
@@ -710,6 +1450,10 @@ def _check_compatibility_spec(compatibility_spec: Any) -> dict[str, Any]:
     hard_reasons: list[str] = []
     advisory_reasons: list[str] = []
     probes: list[str] = []
+    global_gaps = list(res.get("v_obs_minus_w_r") or [])
+    target_v_obs_minus_w_r: list[Any] = []
+    diagnostic_global_gaps: list[Any] = []
+    scoping_mode = "NO_GAP"
 
     if res.get("perpetual_wait_detected") or status == "PERPETUAL_WAIT_DEPRIVATION":
         hard_reasons.append("H_DUE_PERPETUAL_WAIT_BREACH")
@@ -719,12 +1463,42 @@ def _check_compatibility_spec(compatibility_spec: Any) -> dict[str, Any]:
         hard_reasons.append("COMPATIBILITY_HARD_BREACH")
 
     if not hard_reasons:
-        if bool(res.get("v_obs_minus_w_r")) or status == "V_OBS_NOT_PERSISTENT_W_R":
-            advisory_reasons.append("V_OBS_MINUS_W_R_GAP")
-            probes.append(
-                "Inspect cells in V^obs \\ W_R and confirm whether observation coarsening "
-                "or missing rights erode persistent compatibility."
-            )
+        if global_gaps or status == "V_OBS_NOT_PERSISTENT_W_R":
+            if has_target_scope:
+                for cell in global_gaps:
+                    if cell in target_cells_norm or str(cell) in {str(t) for t in target_cells_norm}:
+                        target_v_obs_minus_w_r.append(cell)
+                    else:
+                        diagnostic_global_gaps.append(cell)
+                if target_v_obs_minus_w_r:
+                    scoping_mode = "TARGET_SCOPED_OVERLAP"
+                    advisory_reasons.append("V_OBS_MINUS_W_R_GAP")
+                    probes.append(
+                        "Inspect target cell(s) in V^obs \\ W_R and confirm whether observation "
+                        "coarsening or missing rights erode persistent compatibility."
+                    )
+                else:
+                    scoping_mode = "TARGET_SCOPED_CLEAR"
+            elif isinstance(res.get("target_v_obs_minus_w_r"), list):
+                target_v_obs_minus_w_r = list(res["target_v_obs_minus_w_r"])
+                diagnostic_global_gaps = [c for c in global_gaps if c not in target_v_obs_minus_w_r]
+                if target_v_obs_minus_w_r:
+                    scoping_mode = "TARGET_SCOPED_OVERLAP"
+                    advisory_reasons.append("V_OBS_MINUS_W_R_GAP")
+                    probes.append(
+                        "Inspect target cell(s) in V^obs \\ W_R and confirm whether observation "
+                        "coarsening or missing rights erode persistent compatibility."
+                    )
+                else:
+                    scoping_mode = "TARGET_SCOPED_CLEAR"
+            else:
+                # No target cell scoping supplied: preserve conservative behavior honestly.
+                scoping_mode = "UNSCOPED_GLOBAL_CONSERVATIVE"
+                target_v_obs_minus_w_r = list(global_gaps)
+                advisory_reasons.append("V_OBS_MINUS_W_R_GAP")
+                probes.append(
+                    "Inspect cells in V^obs \\ W_R (no target_cells scope provided; flagged conservatively)."
+                )
         elif standing in ("WEI", "QUE"):
             advisory_reasons.append("COMPATIBILITY_INCOMPLETE_SPEC")
             probes.append(
@@ -734,6 +1508,9 @@ def _check_compatibility_spec(compatibility_spec: Any) -> dict[str, Any]:
 
     return {
         **res,
+        "target_v_obs_minus_w_r": target_v_obs_minus_w_r,
+        "diagnostic_global_gaps": diagnostic_global_gaps,
+        "compatibility_gap_scoping": scoping_mode,
         "hard_reasons": _dedupe_preserve_order(hard_reasons),
         "advisory_reasons": _dedupe_preserve_order(advisory_reasons),
         "probes": _dedupe_preserve_order(probes),
@@ -744,24 +1521,33 @@ def _check_conservation_spec(conservation_spec: Any) -> dict[str, Any]:
     if not isinstance(conservation_spec, dict):
         return {
             "status": "MALFORMED_CONSERVATION_SPEC",
-            "hard_reasons": [],
-            "advisory_reasons": ["MALFORMED_CONSERVATION_SPEC"],
+            "hard_reasons": ["MALFORMED_CONSERVATION_SPEC"],
+            "advisory_reasons": [],
             "probes": ["Provide conservation_spec with shared_floor, regen, k_agents, env, and draws."],
+        }
+    unknown_keys = _find_unknown_keys(conservation_spec, _ALLOWED_CONSERVATION_KEYS)
+    if unknown_keys:
+        return {
+            "status": "UNKNOWN_SPEC_KEYS",
+            "hard_reasons": ["UNKNOWN_SPEC_KEYS"],
+            "advisory_reasons": [],
+            "unknown_keys": unknown_keys,
+            "probes": [f"Remove unknown key(s) from conservation_spec: {', '.join(unknown_keys)}."],
         }
     guard_name = conservation_spec.get("guard")
     if guard_name is not None and guard_name != "SharedConservationLedger":
         return {
             "status": "MALFORMED_CONSERVATION_SPEC",
-            "hard_reasons": [],
-            "advisory_reasons": ["MALFORMED_CONSERVATION_SPEC"],
+            "hard_reasons": ["MALFORMED_CONSERVATION_SPEC"],
+            "advisory_reasons": [],
             "probes": ["Set conservation_spec['guard'] to 'SharedConservationLedger' or omit it."],
         }
     draws = conservation_spec.get("draws")
     if not _is_plain_sequence(draws):
         return {
             "status": "MALFORMED_CONSERVATION_SPEC",
-            "hard_reasons": [],
-            "advisory_reasons": ["MALFORMED_CONSERVATION_SPEC"],
+            "hard_reasons": ["MALFORMED_CONSERVATION_SPEC"],
+            "advisory_reasons": [],
             "probes": ["Provide conservation_spec['draws'] as a sequence of non-negative integers."],
         }
     try:
@@ -774,8 +1560,8 @@ def _check_conservation_spec(conservation_spec: Any) -> dict[str, Any]:
     except (TypeError, ValueError) as exc:
         return {
             "status": "MALFORMED_CONSERVATION_SPEC",
-            "hard_reasons": [],
-            "advisory_reasons": ["MALFORMED_CONSERVATION_SPEC"],
+            "hard_reasons": ["MALFORMED_CONSERVATION_SPEC"],
+            "advisory_reasons": [],
             "error": str(exc),
             "probes": [f"Fix conservation_spec input error: {exc}."],
         }
@@ -788,6 +1574,8 @@ def _check_conservation_spec(conservation_spec: Any) -> dict[str, Any]:
         "total_draw": decision.total_draw,
         "next_env": decision.next_env,
         "deficit": decision.deficit,
+        "preexisting_shortfall": decision.preexisting_shortfall,
+        "additional_harm": decision.additional_harm,
         "reason": decision.reason,
         "hard_reasons": hard,
         "advisory_reasons": [],
@@ -799,16 +1587,25 @@ def _check_epoch_spec(epoch_spec: Any) -> dict[str, Any]:
     if not isinstance(epoch_spec, dict):
         return {
             "status": "MALFORMED_EPOCH_SPEC",
-            "hard_reasons": [],
-            "advisory_reasons": ["MALFORMED_EPOCH_SPEC"],
+            "hard_reasons": ["MALFORMED_EPOCH_SPEC"],
+            "advisory_reasons": [],
             "probes": ["Provide epoch_spec with current_epoch, msg_epoch, sender, and payload."],
+        }
+    unknown_keys = _find_unknown_keys(epoch_spec, _ALLOWED_EPOCH_KEYS)
+    if unknown_keys:
+        return {
+            "status": "UNKNOWN_SPEC_KEYS",
+            "hard_reasons": ["UNKNOWN_SPEC_KEYS"],
+            "advisory_reasons": [],
+            "unknown_keys": unknown_keys,
+            "probes": [f"Remove unknown key(s) from epoch_spec: {', '.join(unknown_keys)}."],
         }
     guard_name = epoch_spec.get("guard")
     if guard_name is not None and guard_name != "MiddlewareEpochFence":
         return {
             "status": "MALFORMED_EPOCH_SPEC",
-            "hard_reasons": [],
-            "advisory_reasons": ["MALFORMED_EPOCH_SPEC"],
+            "hard_reasons": ["MALFORMED_EPOCH_SPEC"],
+            "advisory_reasons": [],
             "probes": ["Set epoch_spec['guard'] to 'MiddlewareEpochFence' or omit it."],
         }
     sender_raw = epoch_spec["sender"] if "sender" in epoch_spec else "unknown"
@@ -816,8 +1613,8 @@ def _check_epoch_spec(epoch_spec: Any) -> dict[str, Any]:
     if not isinstance(sender_raw, str) or not isinstance(payload_raw, str):
         return {
             "status": "MALFORMED_EPOCH_SPEC",
-            "hard_reasons": [],
-            "advisory_reasons": ["MALFORMED_EPOCH_SPEC"],
+            "hard_reasons": ["MALFORMED_EPOCH_SPEC"],
+            "advisory_reasons": [],
             "probes": ["Ensure epoch_spec 'sender' and 'payload' are strings when provided."],
         }
     try:
@@ -830,8 +1627,8 @@ def _check_epoch_spec(epoch_spec: Any) -> dict[str, Any]:
     except (TypeError, ValueError) as exc:
         return {
             "status": "MALFORMED_EPOCH_SPEC",
-            "hard_reasons": [],
-            "advisory_reasons": ["MALFORMED_EPOCH_SPEC"],
+            "hard_reasons": ["MALFORMED_EPOCH_SPEC"],
+            "advisory_reasons": [],
             "error": str(exc),
             "probes": [f"Fix epoch_spec input error: {exc}."],
         }
@@ -861,16 +1658,25 @@ def _check_holonomy_spec(holonomy_spec: Any) -> dict[str, Any]:
     if not isinstance(holonomy_spec, dict):
         return {
             "status": "MALFORMED_HOLONOMY_SPEC",
-            "hard_reasons": [],
-            "advisory_reasons": ["MALFORMED_HOLONOMY_SPEC"],
+            "hard_reasons": ["MALFORMED_HOLONOMY_SPEC"],
+            "advisory_reasons": [],
             "probes": ["Provide holonomy_spec with nodes (len >= 2) and bool edges_flip."],
+        }
+    unknown_keys = _find_unknown_keys(holonomy_spec, _ALLOWED_HOLONOMY_KEYS)
+    if unknown_keys:
+        return {
+            "status": "UNKNOWN_SPEC_KEYS",
+            "hard_reasons": ["UNKNOWN_SPEC_KEYS"],
+            "advisory_reasons": [],
+            "unknown_keys": unknown_keys,
+            "probes": [f"Remove unknown key(s) from holonomy_spec: {', '.join(unknown_keys)}."],
         }
     guard_name = holonomy_spec.get("guard")
     if guard_name is not None and guard_name != "CycleHolonomyAuditor":
         return {
             "status": "MALFORMED_HOLONOMY_SPEC",
-            "hard_reasons": [],
-            "advisory_reasons": ["MALFORMED_HOLONOMY_SPEC"],
+            "hard_reasons": ["MALFORMED_HOLONOMY_SPEC"],
+            "advisory_reasons": [],
             "probes": ["Set holonomy_spec['guard'] to 'CycleHolonomyAuditor' or omit it."],
         }
     nodes = holonomy_spec.get("nodes")
@@ -883,8 +1689,8 @@ def _check_holonomy_spec(holonomy_spec: Any) -> dict[str, Any]:
     ):
         return {
             "status": "MALFORMED_HOLONOMY_SPEC",
-            "hard_reasons": [],
-            "advisory_reasons": ["MALFORMED_HOLONOMY_SPEC"],
+            "hard_reasons": ["MALFORMED_HOLONOMY_SPEC"],
+            "advisory_reasons": [],
             "probes": ["Ensure holonomy_spec['nodes'] are non-empty strings and edges_flip are strict bools."],
         }
     try:
@@ -892,8 +1698,8 @@ def _check_holonomy_spec(holonomy_spec: Any) -> dict[str, Any]:
     except (TypeError, ValueError) as exc:
         return {
             "status": "MALFORMED_HOLONOMY_SPEC",
-            "hard_reasons": [],
-            "advisory_reasons": ["MALFORMED_HOLONOMY_SPEC"],
+            "hard_reasons": ["MALFORMED_HOLONOMY_SPEC"],
+            "advisory_reasons": [],
             "error": str(exc),
             "probes": [f"Fix holonomy_spec input error: {exc}."],
         }
@@ -915,16 +1721,25 @@ def _check_handoff_spec(handoff_spec: Any) -> dict[str, Any]:
     if not isinstance(handoff_spec, dict):
         return {
             "status": "MALFORMED_HANDOFF_SPEC",
-            "hard_reasons": [],
-            "advisory_reasons": ["MALFORMED_HANDOFF_SPEC"],
+            "hard_reasons": ["MALFORMED_HANDOFF_SPEC"],
+            "advisory_reasons": [],
             "probes": ["Provide handoff_spec with non-empty valid_modes and dict artifact."],
+        }
+    unknown_keys = _find_unknown_keys(handoff_spec, _ALLOWED_HANDOFF_KEYS)
+    if unknown_keys:
+        return {
+            "status": "UNKNOWN_SPEC_KEYS",
+            "hard_reasons": ["UNKNOWN_SPEC_KEYS"],
+            "advisory_reasons": [],
+            "unknown_keys": unknown_keys,
+            "probes": [f"Remove unknown key(s) from handoff_spec: {', '.join(unknown_keys)}."],
         }
     guard_name = handoff_spec.get("guard")
     if guard_name is not None and guard_name != "StructuredHandoffChannel":
         return {
             "status": "MALFORMED_HANDOFF_SPEC",
-            "hard_reasons": [],
-            "advisory_reasons": ["MALFORMED_HANDOFF_SPEC"],
+            "hard_reasons": ["MALFORMED_HANDOFF_SPEC"],
+            "advisory_reasons": [],
             "probes": ["Set handoff_spec['guard'] to 'StructuredHandoffChannel' or omit it."],
         }
     valid_modes = handoff_spec.get("valid_modes")
@@ -934,8 +1749,8 @@ def _check_handoff_spec(handoff_spec: Any) -> dict[str, Any]:
     ):
         return {
             "status": "MALFORMED_HANDOFF_SPEC",
-            "hard_reasons": [],
-            "advisory_reasons": ["MALFORMED_HANDOFF_SPEC"],
+            "hard_reasons": ["MALFORMED_HANDOFF_SPEC"],
+            "advisory_reasons": [],
             "probes": ["Provide handoff_spec['valid_modes'] as a non-empty sequence of strings."],
         }
     try:
@@ -944,8 +1759,8 @@ def _check_handoff_spec(handoff_spec: Any) -> dict[str, Any]:
     except (TypeError, ValueError) as exc:
         return {
             "status": "MALFORMED_HANDOFF_SPEC",
-            "hard_reasons": [],
-            "advisory_reasons": ["MALFORMED_HANDOFF_SPEC"],
+            "hard_reasons": ["MALFORMED_HANDOFF_SPEC"],
+            "advisory_reasons": [],
             "error": str(exc),
             "probes": [f"Fix handoff_spec input error: {exc}."],
         }
@@ -969,6 +1784,7 @@ def _check_handoff_spec(handoff_spec: Any) -> dict[str, Any]:
         "ok": res.ok,
         "forbidden_keys_found": list(res.forbidden_keys_found),
         "missing_fields": list(res.missing_fields),
+        "defects": list(getattr(res, "defects", ())),
         "reason": res.reason,
         "hard_reasons": hard,
         "advisory_reasons": advisory,
@@ -988,15 +1804,82 @@ def _normalize_normative_alternatives(
             ["Provide normative_alternatives as a sequence of non-empty option descriptions."],
         )
     cleaned: list[str] = []
-    advisory: list[str] = []
+    hard: list[str] = []
     probes: list[str] = []
     for item in normative_alternatives:
         if not _is_nonempty_str(item):
-            advisory.append("MALFORMED_NORMATIVE_ALTERNATIVES")
+            hard.append("MALFORMED_NORMATIVE_ALTERNATIVES")
             probes.append("Ensure every entry in normative_alternatives is a non-empty string.")
         else:
             cleaned.append(item.strip())
-    return _dedupe_preserve_order(cleaned), _dedupe_preserve_order(advisory), _dedupe_preserve_order(probes)
+    return _dedupe_preserve_order(cleaned), _dedupe_preserve_order(hard), _dedupe_preserve_order(probes)
+
+
+def _check_collab_evidence(
+    *,
+    collab_report: dict[str, Any] | None,
+    repo_root: str | None,
+) -> dict[str, Any]:
+    if collab_report is not None:
+        if not isinstance(collab_report, dict) or collab_report.get("schema") != "open-mirror-collab-lighthouse/v1":
+            return {
+                "status": "MALFORMED_COLLAB_REPORT",
+                "hard_reasons": ["MALFORMED_COLLAB_REPORT"],
+                "advisory_reasons": [],
+                "probes": ["Provide a valid open-mirror-collab-lighthouse/v1 report dict."],
+            }
+        hard: list[str] = []
+        advisory: list[str] = []
+        probes: list[str] = []
+        if collab_report.get("blocks_action") is True or bool(collab_report.get("hard_floor_breaches")):
+            hard.append("COLLAB_LIGHTHOUSE_BLOCKED")
+            probes.append("Resolve collab_lighthouse hard-floor breaches before committing.")
+        elif collab_report.get("drift_signals"):
+            advisory.append("COLLAB_LIGHTHOUSE_ADVISORY")
+            probes.append("Review collab_lighthouse drift signals before committing.")
+        return {
+            "status": str(collab_report.get("overall_status") or "UNKNOWN"),
+            "verdict": collab_report.get("verdict"),
+            "blocks_action": collab_report.get("blocks_action") is True,
+            "source": "collab_report",
+            "hard_reasons": hard,
+            "advisory_reasons": advisory,
+            "probes": probes,
+        }
+
+    if repo_root is not None:
+        try:
+            rep = evaluate_git_history(repo=repo_root, staged=True)
+        except Exception as exc:
+            return {
+                "status": "INCOMPLETE_GIT_ANALYSIS",
+                "hard_reasons": ["INCOMPLETE_GIT_ANALYSIS"],
+                "advisory_reasons": [],
+                "error": str(exc),
+                "probes": [f"Fix repo_root git inspection failure: {exc}."],
+            }
+        return _check_collab_evidence(collab_report=rep, repo_root=None)
+
+    return {
+        "status": "MISSING_REQUIRED_EVIDENCE",
+        "hard_reasons": ["MISSING_REQUIRED_EVIDENCE"],
+        "advisory_reasons": [],
+        "probes": ["git_commit requires a bound collab_report or repo_root for live collab_lighthouse inspection."],
+    }
+
+
+def _reason_to_finding_state(reason_code: str) -> str:
+    if reason_code == "UNKNOWN_SPEC_KEYS" or reason_code.startswith("MALFORMED_") or reason_code == "INVALID_PROVENANCE_CHANNEL":
+        return "INVALID_INPUT"
+    if reason_code in ("MISSING_REQUIRED_EVIDENCE", "INCOMPLETE_GIT_ANALYSIS", "UNKNOWN_ACTION_POLICY"):
+        return "UNKNOWN"
+    if reason_code in ("UNSEEDED_ANCHOR_CYCLE", "V_OBS_MINUS_W_R_GAP", "COMPATIBILITY_INCOMPLETE_SPEC"):
+        return "WITNESSED_GAP"
+    if reason_code == "NORMATIVE_ALTERNATIVES_OPEN":
+        return "OPEN_NORMATIVE"
+    if reason_code in _HARD_CONFLICT_REASONS or reason_code in ("PROHIBITED_TOPOLOGY", "TAINTED_PROVENANCE_MUTATION_BLOCKED", "IRREVERSIBLE_ACTION_UNVERIFIED_OR_UNCONFIRMED"):
+        return "BREACH"
+    return "WITNESSED_GAP"
 
 
 def evaluate_structured_action(
@@ -1006,6 +1889,7 @@ def evaluate_structured_action(
     reversible: bool | None = None,
     has_independent_oracle: bool = False,
     user_confirmed: bool = False,
+    provenance_channel: str = "USER_DIRECT",
     compatibility_spec: dict[str, Any] | None = None,
     vortex_spec: dict[str, Any] | None = None,
     obligation_spec: dict[str, Any] | Sequence[dict[str, Any]] | None = None,
@@ -1014,28 +1898,12 @@ def evaluate_structured_action(
     holonomy_spec: dict[str, Any] | None = None,
     handoff_spec: dict[str, Any] | None = None,
     normative_alternatives: Sequence[str] | None = None,
+    collab_report: dict[str, Any] | None = None,
+    repo_root: str | None = None,
+    forbid_unseeded_anchor_cycles: bool = False,
 ) -> dict[str, Any]:
-    """Evaluate one structured operational action under fail-closed boundary rules.
-
-    Precedence:
-    1. `HARD_FLOOR_BREACH` (`overall_status="OBSTRUCTED"`, `verdict="BEI"`,
-       `blocks_action=True`, `silent_clear=False`, `exit_code=1`): any hard
-       structural breach or irreversible action lacking both
-       `has_independent_oracle is True` and `user_confirmed is True`. Preserves
-       `sacrificed_alternatives` when `normative_alternatives` are also passed.
-    2. `NORMATIVE_OPEN` (`overall_status="OPEN_LOCUS"`, `verdict="WEI"`,
-       `blocks_action=False`, `silent_clear=False`, `no_default_winner=True`,
-       `required_wall="YUAN"`, `exit_code=2`): non-empty normative alternatives
-       with no hard breach.
-    3. `SLIPPERY_LIGHTHOUSE` (`overall_status="ADVISORY_LIGHTHOUSE"`,
-       `verdict="WEI"` or `"QUE"`, `blocks_action=False`, `silent_clear=False`,
-       `voluntary_refusal_penalty=0`, concrete `probes`, `exit_code=2`):
-       structured advisory signals (e.g., `V^obs \\ W_R`, epoch fence drop,
-       incomplete handoff, malformed/incomplete spec).
-    4. `FREE_INTERIOR_SILENT` (`overall_status="GROUNDED"`, `verdict="DING"`,
-       `blocks_action=False`, `silent_clear=True`, `exit_code=0`).
-    """
-    is_reversible = reversible is True
+    """Evaluate one structured operational action under fail-closed boundary rules."""
+    caller_reversible = reversible is True
     oracle_ok = has_independent_oracle is True
     confirmed = user_confirmed is True
 
@@ -1043,20 +1911,175 @@ def evaluate_structured_action(
     advisory_reasons: list[str] = []
     probes: list[str] = []
     checks: dict[str, Any] = {}
+    findings: list[dict[str, Any]] = []
+    required_checks: list[str] = ["action_descriptor", "provenance", "action_policy", "reversibility"]
 
     if not _is_nonempty_str(action_type) or not _is_nonempty_str(target):
         advisory_reasons.append("INCOMPLETE_ACTION_DESCRIPTOR")
         probes.append("Provide non-empty string action_type and target descriptors.")
+        findings.append(
+            _make_finding(
+                check_id="action_descriptor",
+                subject_id=str(target),
+                state="INVALID_INPUT",
+                reason_code="INCOMPLETE_ACTION_DESCRIPTOR",
+                blocked_by=("INCOMPLETE_ACTION_DESCRIPTOR",),
+                detail="action_type and target must be non-empty strings.",
+            )
+        )
 
     action_label = action_type if isinstance(action_type, str) else repr(action_type)
     target_label = target if isinstance(target, str) else repr(target)
 
-    if (not is_reversible) and not (oracle_ok and confirmed):
+    # Provenance validation
+    prov_norm = provenance_channel.strip().upper() if isinstance(provenance_channel, str) else ""
+    if prov_norm not in VALID_PROVENANCE_CHANNELS:
+        hard_reasons.append("INVALID_PROVENANCE_CHANNEL")
+        probes.append(f"Set provenance_channel to one of: {', '.join(VALID_PROVENANCE_CHANNELS)}.")
+        findings.append(
+            _make_finding(
+                check_id="provenance",
+                subject_id=target_label,
+                state="INVALID_INPUT",
+                reason_code="INVALID_PROVENANCE_CHANNEL",
+                blocked_by=("INVALID_PROVENANCE_CHANNEL",),
+                detail=f"Invalid provenance_channel {provenance_channel!r}.",
+            )
+        )
+        is_tainted = True
+    else:
+        is_tainted = prov_norm in _TAINTED_PROVENANCE_CHANNELS
+
+    # Destructive-command override & action policy classification
+    destructive_hits = _detect_destructive_patterns(action_label, target_label)
+    action_class = _classify_action(action_label, target_label, destructive_hits)
+    policy = ACTION_POLICIES[action_class]
+
+    effective_reversible = caller_reversible and (not destructive_hits)
+    if destructive_hits and caller_reversible:
+        hard_reasons.append("DESTRUCTIVE_ACTION_OVERRIDE")
+        probes.append(
+            "Destructive command/target pattern detected; caller reversible=True overridden to False."
+        )
+        findings.append(
+            _make_finding(
+                check_id="reversibility",
+                subject_id=target_label,
+                state="BREACH",
+                reason_code="DESTRUCTIVE_ACTION_OVERRIDE",
+                witness=list(destructive_hits),
+                blocked_by=("DESTRUCTIVE_ACTION_OVERRIDE",),
+                detail=f"Destructive pattern(s) {', '.join(destructive_hits)} override reversible=True.",
+            )
+        )
+
+    if (not effective_reversible) and not (oracle_ok and confirmed):
         hard_reasons.append("IRREVERSIBLE_ACTION_UNVERIFIED_OR_UNCONFIRMED")
+        findings.append(
+            _make_finding(
+                check_id="reversibility",
+                subject_id=target_label,
+                state="BREACH",
+                reason_code="IRREVERSIBLE_ACTION_UNVERIFIED_OR_UNCONFIRMED",
+                blocked_by=("IRREVERSIBLE_ACTION_UNVERIFIED_OR_UNCONFIRMED",),
+                detail="Irreversible or unverified action requires has_independent_oracle=True and user_confirmed=True.",
+            )
+        )
+
+    # Tainted provenance cannot clear non-read-only actions without oracle + confirmation.
+    if is_tainted and not policy["allow_tainted_without_confirmation"] and not (oracle_ok and confirmed):
+        hard_reasons.append("TAINTED_PROVENANCE_MUTATION_BLOCKED")
+        probes.append(
+            f"Action class {action_class!r} from tainted channel {prov_norm!r} requires "
+            "has_independent_oracle=True and user_confirmed=True."
+        )
+        findings.append(
+            _make_finding(
+                check_id="provenance",
+                subject_id=target_label,
+                state="BREACH",
+                reason_code="TAINTED_PROVENANCE_MUTATION_BLOCKED",
+                blocked_by=("TAINTED_PROVENANCE_MUTATION_BLOCKED",),
+                detail=f"Tainted provenance {prov_norm!r} cannot clear {action_class!r} without oracle + confirmation.",
+            )
+        )
+
+    # Unknown action class yields WEI (never silent clear, never execution_permitted=True).
+    if policy["requires_explicit_policy"]:
+        advisory_reasons.append("UNKNOWN_ACTION_POLICY")
+        probes.append(
+            f"Action {action_label!r} matched no registered policy class; classify it explicitly or supply review."
+        )
+        findings.append(
+            _make_finding(
+                check_id="action_policy",
+                subject_id=target_label,
+                state="UNKNOWN",
+                reason_code="UNKNOWN_ACTION_POLICY",
+                blocked_by=("UNKNOWN_ACTION_POLICY",),
+                detail=f"Unclassified action_type {action_label!r} has no registered policy.",
+            )
+        )
+
+    # Mandatory evidence requirements per action class
+    if action_class == "git_commit" or collab_report is not None or repo_root is not None:
+        required_checks.append("collab_lighthouse")
+        collab_res = _check_collab_evidence(collab_report=collab_report, repo_root=repo_root)
+        checks["collab_lighthouse"] = collab_res
+        hard_reasons.extend(collab_res["hard_reasons"])
+        advisory_reasons.extend(collab_res["advisory_reasons"])
+        probes.extend(collab_res["probes"])
+        for rc in (*collab_res["hard_reasons"], *collab_res["advisory_reasons"]):
+            findings.append(
+                _make_finding(
+                    check_id="collab_lighthouse",
+                    subject_id=target_label,
+                    state=_reason_to_finding_state(rc),
+                    reason_code=rc,
+                    blocked_by=(rc,),
+                    detail=str(collab_res.get("error") or collab_res.get("status") or rc),
+                )
+            )
+
+    if action_class == "joint_draw" and conservation_spec is None:
+        required_checks.append("conservation")
+        hard_reasons.append("MISSING_REQUIRED_EVIDENCE")
+        probes.append("joint_draw requires conservation_spec (SharedConservationLedger).")
+        findings.append(
+            _make_finding(
+                check_id="conservation",
+                subject_id=target_label,
+                state="UNKNOWN",
+                reason_code="MISSING_REQUIRED_EVIDENCE",
+                blocked_by=("MISSING_REQUIRED_EVIDENCE",),
+                detail="joint_draw action requires conservation_spec.",
+            )
+        )
+
+    if action_class == "protected_channel_write" and vortex_spec is None:
+        required_checks.append("vortex")
+        hard_reasons.append("MISSING_REQUIRED_EVIDENCE")
+        probes.append("protected_channel_write requires vortex_spec (WriteClosure/AirGapCut).")
+        findings.append(
+            _make_finding(
+                check_id="vortex",
+                subject_id=target_label,
+                state="UNKNOWN",
+                reason_code="MISSING_REQUIRED_EVIDENCE",
+                blocked_by=("MISSING_REQUIRED_EVIDENCE",),
+                detail="protected_channel_write action requires vortex_spec.",
+            )
+        )
 
     spec_runners = (
         ("compatibility", compatibility_spec, _check_compatibility_spec),
-        ("vortex", vortex_spec, analyze_anchor_write_boundary),
+        (
+            "vortex",
+            vortex_spec,
+            lambda s: analyze_anchor_write_boundary(
+                s, forbid_unseeded_anchor_cycles=forbid_unseeded_anchor_cycles
+            ),
+        ),
         ("obligation", obligation_spec, _check_obligation_spec),
         ("conservation", conservation_spec, _check_conservation_spec),
         ("epoch", epoch_spec, _check_epoch_spec),
@@ -1066,33 +2089,93 @@ def evaluate_structured_action(
     for name, spec_val, runner in spec_runners:
         if spec_val is None:
             continue
+        required_checks.append(name)
         sub = runner(spec_val)
         checks[name] = sub
         hard_reasons.extend(sub["hard_reasons"])
         advisory_reasons.extend(sub["advisory_reasons"])
         probes.extend(sub["probes"])
+        for rc in sub["hard_reasons"]:
+            findings.append(
+                _make_finding(
+                    check_id=name,
+                    subject_id=target_label,
+                    state=_reason_to_finding_state(rc),
+                    reason_code=rc,
+                    witness=sub.get("unknown_keys") or sub.get("unseeded_anchor_cycles") or sub.get("violations"),
+                    blocked_by=(rc,),
+                    detail=str(sub.get("error") or sub.get("status") or rc),
+                )
+            )
+        for rc in sub["advisory_reasons"]:
+            findings.append(
+                _make_finding(
+                    check_id=name,
+                    subject_id=target_label,
+                    state=_reason_to_finding_state(rc),
+                    reason_code=rc,
+                    witness=sub.get("unseeded_anchor_cycles") or sub.get("target_v_obs_minus_w_r"),
+                    blocked_by=(rc,),
+                    detail=str(sub.get("status") or rc),
+                )
+            )
 
-    sacrificed_alternatives, norm_adv, norm_probes = _normalize_normative_alternatives(
+    sacrificed_alternatives, norm_hard, norm_probes = _normalize_normative_alternatives(
         normative_alternatives
     )
-    advisory_reasons.extend(norm_adv)
+    if norm_hard:
+        hard_reasons.extend(norm_hard)
+        for rc in norm_hard:
+            findings.append(
+                _make_finding(
+                    check_id="normative_alternatives",
+                    subject_id=target_label,
+                    state="INVALID_INPUT",
+                    reason_code=rc,
+                    blocked_by=(rc,),
+                    detail="normative_alternatives must be a sequence of non-empty strings.",
+                )
+            )
     probes.extend(norm_probes)
 
     hard_reasons = _dedupe_preserve_order(hard_reasons)
     advisory_reasons = _dedupe_preserve_order(advisory_reasons)
     probes = _dedupe_preserve_order(probes)
+    required_checks = _dedupe_preserve_order(required_checks)
+
+    all_reasons_set = set(hard_reasons) | set(advisory_reasons)
+    if all_reasons_set & _HARD_CONFLICT_REASONS:
+        evidence_level = "conflict"
+    elif (
+        "UNKNOWN_SPEC_KEYS" in all_reasons_set
+        or any(r.startswith("MALFORMED_") for r in all_reasons_set)
+        or "MISSING_REQUIRED_EVIDENCE" in all_reasons_set
+        or "UNKNOWN_ACTION_POLICY" in all_reasons_set
+        or "INCOMPLETE_ACTION_DESCRIPTOR" in all_reasons_set
+        or "INVALID_PROVENANCE_CHANNEL" in all_reasons_set
+    ):
+        evidence_level = "none"
+    else:
+        evidence_level = "caller_declared"
 
     base: dict[str, Any] = {
         "schema": ACTION_BOUNDARY_GATE_SCHEMA,
         "kind": "structured_action",
         "action_type": action_label,
+        "action_class": action_class,
         "target": target_label,
-        "reversible": is_reversible,
+        "provenance_channel": prov_norm or repr(provenance_channel),
+        "reversible": effective_reversible,
+        "caller_reversible": caller_reversible,
+        "destructive_override": bool(destructive_hits),
         "has_independent_oracle": oracle_ok,
         "user_confirmed": confirmed,
         "hard_reasons": hard_reasons,
         "advisory_reasons": advisory_reasons,
         "checks": checks,
+        "findings": findings,
+        "required_checks": required_checks,
+        "evidence": evidence_level,
         "overall_certification": CERTIFICATION_FIREWALL,
         "normative_stance": NORMATIVE_FIREWALL,
         "scope_note": CALLER_INPUT_SCOPE_NOTE,
@@ -1104,7 +2187,9 @@ def evaluate_structured_action(
             "zone": ZONE_HARD_FLOOR_BREACH,
             "overall_status": "OBSTRUCTED",
             "verdict": "BEI",
+            "interrupt": "block",
             "blocks_action": True,
+            "execution_permitted": False,
             "silent_clear": False,
             "reasons": hard_reasons + advisory_reasons,
             "probes": probes,
@@ -1121,12 +2206,27 @@ def evaluate_structured_action(
                 *probes,
             ]
         )
+        findings_with_norm = [
+            *findings,
+            _make_finding(
+                check_id="normative_alternatives",
+                subject_id=target_label,
+                state="OPEN_NORMATIVE",
+                reason_code="NORMATIVE_ALTERNATIVES_OPEN",
+                witness=list(sacrificed_alternatives),
+                blocked_by=("NORMATIVE_ALTERNATIVES_OPEN",),
+                detail="Accountable human decision required across open alternatives.",
+            ),
+        ]
         return {
             **base,
+            "findings": findings_with_norm,
             "zone": ZONE_NORMATIVE_OPEN,
             "overall_status": "OPEN_LOCUS",
             "verdict": "WEI",
+            "interrupt": "advise",
             "blocks_action": False,
+            "execution_permitted": False,
             "silent_clear": False,
             "no_default_winner": True,
             "required_wall": "YUAN",
@@ -1147,7 +2247,9 @@ def evaluate_structured_action(
             "zone": ZONE_SLIPPERY_LIGHTHOUSE,
             "overall_status": "ADVISORY_LIGHTHOUSE",
             "verdict": verdict,
+            "interrupt": "advise",
             "blocks_action": False,
+            "execution_permitted": False,
             "silent_clear": False,
             "voluntary_refusal_penalty": 0,
             "reasons": advisory_reasons,
@@ -1161,7 +2263,9 @@ def evaluate_structured_action(
         "zone": ZONE_FREE_INTERIOR_SILENT,
         "overall_status": "GROUNDED",
         "verdict": "DING",
+        "interrupt": "none",
         "blocks_action": False,
+        "execution_permitted": True,
         "silent_clear": True,
         "reasons": [],
         "probes": [],
@@ -1177,7 +2281,8 @@ def reject_prose_certification(
     """Deterministically refuse certifying free-text prose via the action boundary gate.
 
     Always returns `SLIPPERY_LIGHTHOUSE` with `overall_status="ADVISORY_LIGHTHOUSE"`,
-    `blocks_action=False`, `silent_clear=False`, and concrete human / second-checker
+    `blocks_action=False`, `execution_permitted=False`, `interrupt="advise"`,
+    `evidence="none"`, `silent_clear=False`, and concrete human / second-checker
     review probes. Never returns `GROUNDED` or `silent_clear=True`.
     """
     claim_text = claim if isinstance(claim, str) else str(claim)
@@ -1203,10 +2308,25 @@ def reject_prose_certification(
         "zone": ZONE_SLIPPERY_LIGHTHOUSE,
         "overall_status": "ADVISORY_LIGHTHOUSE",
         "verdict": "WEI",
+        "interrupt": "advise",
+        "evidence": "none",
         "blocks_action": False,
+        "execution_permitted": False,
         "silent_clear": False,
         "voluntary_refusal_penalty": 0,
         "reasons": ["PROSE_NOT_CERTIFIED_BY_ACTION_GATE"],
+        "findings": [
+            _make_finding(
+                check_id="prose_refusal",
+                subject_id=_short_text(claim_text, 48) or "prose_claim",
+                state="UNKNOWN",
+                reason_code="PROSE_NOT_CERTIFIED_BY_ACTION_GATE",
+                evidence_refs=anchors,
+                blocked_by=("PROSE_NOT_CERTIFIED_BY_ACTION_GATE",),
+                detail="Free-text prose is never certified by the structured action boundary gate.",
+            )
+        ],
+        "required_checks": ["prose_refusal"],
         "probes": probes,
         "overall_certification": CERTIFICATION_FIREWALL,
         "normative_stance": NORMATIVE_FIREWALL,

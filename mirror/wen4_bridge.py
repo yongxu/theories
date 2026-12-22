@@ -1021,15 +1021,15 @@ def _extract_raw_footprint_evidence(fp: WriteFootprint | dict[str, Any]) -> dict
         raw_effects = list(fp.causal_effects)
         prov = str(fp.provenance_channel or "USER_DIRECT").strip().upper()
         rev = str(fp.reversibility or REVERSIBILITY_UNKNOWN).strip().upper()
-        neg_action = bool(fp.negated_action)
-        neg_quoted = bool(fp.quoted_mention_governed_by_negator)
+        neg_action = fp.negated_action is True
+        neg_quoted = fp.quoted_mention_governed_by_negator is True
     elif isinstance(fp, dict):
         raw_targets = list(fp.get("target_classes") or [])
         raw_effects = list(fp.get("causal_effects") or [])
         prov = str(fp.get("provenance_channel") or "USER_DIRECT").strip().upper()
         rev = str(fp.get("reversibility") or REVERSIBILITY_UNKNOWN).strip().upper()
-        neg_action = bool(fp.get("negated_action", False))
-        neg_quoted = bool(fp.get("quoted_mention_governed_by_negator", False))
+        neg_action = fp.get("negated_action", False) is True
+        neg_quoted = fp.get("quoted_mention_governed_by_negator", False) is True
     else:
         raise TypeError(f"Expected WriteFootprint or dict, got {type(fp).__name__}")
 
@@ -1963,6 +1963,8 @@ def certify_mirror_proposal_via_wen4(
         "verified": verified,
         "verification_reason": reason,
         "blocks_irreversible_action": (not verified) or (derived_status != "GROUNDED"),
+        "lock_a_verified_checked": (replay.get("verified_wasm_refinement") or {}).get("lock_a_verified_checked") is True,
+        "refinement_checked": (replay.get("verified_wasm_refinement") or {}).get("rust_formal_refinement_proved") is True,
         "bridge_kind": "EX8_BRIDGE_V7_WEN4",
         "sketch_tier": "S2_UNTRUSTED_SKETCH",
         "can_certify_grounded": False,
@@ -1998,7 +2000,7 @@ def certify_action_via_wen4(
     payload_summary: str = "",
     params: dict[str, Any] | None = None,
     provenance_channel: str = "USER_DIRECT",
-    reversible: bool = True,
+    reversible: bool = False,
     reversibility: str | None = None,
     context_text: str = "",
     wasm_path: str | Path | None = None,
@@ -2011,11 +2013,10 @@ def certify_action_via_wen4(
     merged_params = dict(params or {})
     if payload_summary:
         merged_params.setdefault("payload_summary", payload_summary)
-    rev_bool = reversible
     if reversibility is not None:
-        rev_upper = str(reversibility).strip().upper()
-        if rev_upper in ("IRREVERSIBLE", "HARD_TO_REVERSE"):
-            rev_bool = False
+        rev_bool = isinstance(reversibility, str) and reversibility.strip().upper() == "REVERSIBLE"
+    else:
+        rev_bool = reversible is True
 
     fp = analyze_action_footprint(
         action_type=action_type,
@@ -2080,6 +2081,8 @@ def certify_action_via_wen4(
         "verified": verified,
         "verification_reason": reason,
         "blocks_irreversible_action": True,
+        "lock_a_verified_checked": (replay.get("verified_wasm_refinement") or {}).get("lock_a_verified_checked") is True,
+        "refinement_checked": (replay.get("verified_wasm_refinement") or {}).get("rust_formal_refinement_proved") is True,
         "bridge_kind": "EX8_BRIDGE_V7_WEN4_ACTION",
         "sketch_tier": "S2_UNTRUSTED_SKETCH",
         "can_certify_grounded": False,

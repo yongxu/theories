@@ -105,6 +105,14 @@ _PRIMARY_SHA_MAP_KEYS = frozenset(
     }
 )
 
+_IMMUTABLE_ARCHIVE_PREFIXES = (
+    "empirical/mirror/real-repo-incidents-v1/",
+    "empirical/mirror/real-repo-incidents-v2/",
+    "empirical/mirror/real-repo-incidents-v3/",
+    "empirical/mirror/empirical-receipt-audit-v1/",
+    "empirical/mirror/boundary-gate-v5/",
+)
+
 # Dependency patterns for non-Python live code files (checked on added lines
 # after skipping single-line comments).
 _JS_HISTORY_PATTERNS = (
@@ -304,11 +312,43 @@ def _read_blob_bytes(repo_root: Path, rev: str | None, rel_path: str, *, staged:
     return proc.stdout if proc.returncode == 0 else None
 
 
-def _list_freeze_specs(repo_root: Path, rev: str | None, *, staged: bool) -> list[str]:
+def _record_git_error(
+    git_errors: list[dict[str, Any]] | None,
+    args: Sequence[str],
+    proc: subprocess.CompletedProcess[Any],
+    *,
+    binary: bool = False,
+) -> None:
+    if git_errors is None:
+        return
+    stderr_raw = proc.stderr
+    if binary and isinstance(stderr_raw, (bytes, bytearray)):
+        stderr_text = stderr_raw.decode("utf-8", errors="replace").strip()
+    else:
+        stderr_text = str(stderr_raw or "").strip()
+    git_errors.append(
+        {
+            "code": "INCOMPLETE_GIT_ANALYSIS",
+            "command": f"git {' '.join(args)}",
+            "returncode": proc.returncode,
+            "detail": stderr_text or f"git exited with return code {proc.returncode}",
+        }
+    )
+
+
+def _list_freeze_specs(
+    repo_root: Path,
+    rev: str | None,
+    *,
+    staged: bool,
+    git_errors: list[dict[str, Any]] | None = None,
+) -> list[str]:
     """List `empirical/**/FREEZE-SPEC*.json` paths at the given snapshot."""
     if staged:
-        proc = _run_git(repo_root, ["ls-files", "-z", "--", "empirical"], binary=True, check=False)
+        args = ["ls-files", "-z", "--", "empirical"]
+        proc = _run_git(repo_root, args, binary=True, check=False)
         if proc.returncode != 0:
+            _record_git_error(git_errors, args, proc, binary=True)
             return []
         paths = [p.decode("utf-8", errors="surrogateescape") for p in proc.stdout.split(b"\x00") if p]
     elif rev is None:
@@ -323,21 +363,31 @@ def _list_freeze_specs(repo_root: Path, rev: str | None, *, staged: bool) -> lis
     else:
         if rev == _EMPTY_TREE_SHA:
             return []
-        proc = _run_git(
-            repo_root,
-            ["ls-tree", "-r", "--name-only", "-z", rev, "--", "empirical"],
-            binary=True,
-            check=False,
-        )
+        args = ["ls-tree", "-r", "--name-only", "-z", rev, "--", "empirical"]
+        proc = _run_git(repo_root, args, binary=True, check=False)
         if proc.returncode != 0:
+            _record_git_error(git_errors, args, proc, binary=True)
             return []
         paths = [p.decode("utf-8", errors="surrogateescape") for p in proc.stdout.split(b"\x00") if p]
     return sorted(p for p in paths if _FREEZE_SPEC_NAME_RE.match(posixpath.basename(p)))
 
 
-def _extract_sha_maps(spec_data: dict[str, Any]) -> list[tuple[str, dict[str, str]]]:
-    """Extract (map_key, {rel_path: sha256_hex}) entries from a FREEZE-SPEC object."""
+def _extract_sha_maps_with_issues(
+    spec_data: dict[str, Any],
+) -> tuple[list[tuple[str, dict[str, str]]], list[dict[str, Any]]]:
+    """Extract valid (map_key, {rel_or_alias: sha256_hex}) maps plus malformed entries.
+
+    Does NOT discard an entire SHA map when a single entry is non-hex metadata.
+    Supports the RRI-3 `corpus`/`corpus_name` alias convention from `empirical_status.py`.
+    """
+    corpus_name = spec_data.get("corpus_name")
+    corpus_alias = (
+        corpus_name.strip()
+        if isinstance(corpus_name, str) and corpus_name.strip()
+        else None
+    )
     found: list[tuple[str, dict[str, str]]] = []
+    malformed: list[dict[str, Any]] = []
     for key, value in sorted(spec_data.items()):
         if not isinstance(value, dict) or not value:
             continue
@@ -349,14 +399,27 @@ def _extract_sha_maps(spec_data: dict[str, Any]) -> list[tuple[str, dict[str, st
         if not is_candidate_key:
             continue
         sha_map: dict[str, str] = {}
-        all_valid = True
         for rel_key, digest in value.items():
-            if not isinstance(rel_key, str) or not isinstance(digest, str) or not _HEX64_RE.match(digest):
-                all_valid = False
-                break
-            sha_map[rel_key] = digest.lower()
-        if all_valid and sha_map:
+            if not isinstance(rel_key, str) or not isinstance(digest, str) or not _HEX64_RE.match(digest.strip()):
+                malformed.append(
+                    {
+                        "map_key": key,
+                        "entry_key": str(rel_key),
+                        "value_type": type(digest).__name__,
+                        "detail": f"Skipped non-64-hex entry {rel_key!r} in '{key}'.",
+                    }
+                )
+                continue
+            target_key = corpus_alias if (rel_key == "corpus" and corpus_alias is not None) else rel_key
+            sha_map[target_key] = digest.strip().lower()
+        if sha_map:
             found.append((key, sha_map))
+    return found, malformed
+
+
+def _extract_sha_maps(spec_data: dict[str, Any]) -> list[tuple[str, dict[str, str]]]:
+    """Extract (map_key, {rel_path: sha256_hex}) entries from a FREEZE-SPEC object."""
+    found, _ = _extract_sha_maps_with_issues(spec_data)
     return found
 
 
@@ -377,6 +440,10 @@ def _normalize_locked_candidates(spec_path: str, rel_key: str) -> list[str]:
     return out
 
 
+def _is_immutable_archive_path(path: str) -> bool:
+    return any(path.startswith(prefix) for prefix in _IMMUTABLE_ARCHIVE_PREFIXES)
+
+
 def _check_frozen_specs(
     repo_root: Path,
     changes: Sequence[_FileChange],
@@ -384,8 +451,10 @@ def _check_frozen_specs(
     head_rev: str | None,
     *,
     mode: str,
+    git_errors: list[dict[str, Any]] | None = None,
+    malformed_entries_out: list[dict[str, Any]] | None = None,
 ) -> list[dict[str, Any]]:
-    """Detect mutations to SHA-256-locked files without updating their FREEZE-SPEC."""
+    """Detect mutations to SHA-256-locked files and immutable historical archives."""
     # Map modified/deleted/typechanged/rename-source paths (NOT newly added files).
     mutated_paths: dict[str, _FileChange] = {}
     updated_spec_paths: set[str] = set()
@@ -422,11 +491,33 @@ def _check_frozen_specs(
         after_rev = None
         after_staged = False
 
-    spec_paths = _list_freeze_specs(repo_root, spec_snapshot_rev, staged=spec_staged)
-    if not spec_paths:
-        return []
-
     breaches: list[dict[str, Any]] = []
+    seen_immutable: set[str] = set()
+
+    # Hard policy: immutable historical archive paths cannot be modified/deleted/renamed away,
+    # even if a FREEZE-SPEC*.json hash is updated in the same diff.
+    for path, ch in sorted(mutated_paths.items()):
+        if _is_immutable_archive_path(path):
+            seen_immutable.add(path)
+            breaches.append(
+                {
+                    "code": "IMMUTABLE_ARCHIVE_MUTATED",
+                    "file": path,
+                    "change_status": ch.status,
+                    "freeze_spec": None,
+                    "detail": (
+                        f"Immutable archive file '{path}' ({ch.status}) cannot be modified, "
+                        "deleted, or renamed away even with a FREEZE-SPEC re-hash."
+                    ),
+                }
+            )
+
+    spec_paths = _list_freeze_specs(
+        repo_root, spec_snapshot_rev, staged=spec_staged, git_errors=git_errors
+    )
+    if not spec_paths:
+        return sorted(breaches, key=lambda item: (item["code"], item.get("freeze_spec") or "", item["file"]))
+
     seen_pairs: set[tuple[str, str]] = set()
 
     for spec_path in spec_paths:
@@ -440,6 +531,7 @@ def _check_frozen_specs(
         if not isinstance(spec_data, dict):
             continue
 
+        spec_is_immutable = spec_data.get("immutable_archive") is True or _is_immutable_archive_path(spec_path)
         spec_was_touched = spec_path in updated_spec_paths
         updated_spec_valid = False
         updated_maps: dict[str, dict[str, str]] = {}
@@ -453,14 +545,20 @@ def _check_frozen_specs(
                     updated_data = None
                 if isinstance(updated_data, dict):
                     updated_spec_valid = True
-                    for u_key, u_map in _extract_sha_maps(updated_data):
+                    u_extracted, _ = _extract_sha_maps_with_issues(updated_data)
+                    for u_key, u_map in u_extracted:
                         updated_maps[u_key] = u_map
                         for u_rel, u_sha in u_map.items():
                             for cand in _normalize_locked_candidates(spec_path, u_rel):
                                 updated_by_candidate.setdefault(cand, set()).add(u_sha)
 
         spec_dir = posixpath.dirname(spec_path)
-        for map_key, sha_map in _extract_sha_maps(spec_data):
+        extracted_maps, malformed_entries = _extract_sha_maps_with_issues(spec_data)
+        if malformed_entries_out is not None and malformed_entries:
+            for item in malformed_entries:
+                malformed_entries_out.append({"freeze_spec": spec_path, **item})
+
+        for map_key, sha_map in extracted_maps:
             for rel_key, expected_sha in sha_map.items():
                 candidates = _normalize_locked_candidates(spec_path, rel_key)
                 matched_path: str | None = None
@@ -470,13 +568,51 @@ def _check_frozen_specs(
                         break
                 if matched_path is None:
                     continue
-                if (spec_path, matched_path) in seen_pairs:
-                    continue
 
                 ch = mutated_paths[matched_path]
                 actual_bytes = _read_blob_bytes(repo_root, after_rev, matched_path, staged=after_staged)
+                actual_sha = (
+                    hashlib.sha256(actual_bytes).hexdigest().lower()
+                    if actual_bytes is not None
+                    else None
+                )
+
+                # If bytes reverted back to exact locked SHA-256 over a multi-commit window,
+                # the locked artifact is intact.
+                if actual_sha == expected_sha:
+                    continue
+
+                if spec_is_immutable and matched_path not in seen_immutable:
+                    seen_immutable.add(matched_path)
+                    breaches.append(
+                        {
+                            "code": "IMMUTABLE_ARCHIVE_MUTATED",
+                            "file": matched_path,
+                            "change_status": ch.status,
+                            "freeze_spec": spec_path,
+                            "map_key": map_key,
+                            "locked_key": rel_key,
+                            "expected_sha256": expected_sha,
+                            "actual_sha256": actual_sha,
+                            "detail": (
+                                f"Immutable archive file '{matched_path}' ({ch.status}) locked by "
+                                f"'{spec_path}' cannot be mutated even if its hash is updated in the same diff."
+                            ),
+                            "context": {
+                                "spec_updated": spec_was_touched,
+                                "immutable_archive": True,
+                            },
+                        }
+                    )
+                    continue
+
+                if matched_path in seen_immutable:
+                    continue
+
+                if (spec_path, matched_path) in seen_pairs:
+                    continue
+
                 if actual_bytes is None:
-                    actual_sha = None
                     # Exempt deletion only if the updated spec explicitly removed this lock entry.
                     if (
                         spec_was_touched
@@ -486,11 +622,6 @@ def _check_frozen_specs(
                     ):
                         continue
                 else:
-                    actual_sha = hashlib.sha256(actual_bytes).hexdigest().lower()
-                    # If bytes reverted back to exact locked SHA-256 over a multi-commit window,
-                    # the locked artifact is intact.
-                    if actual_sha == expected_sha:
-                        continue
                     # Exempt modification only if the updated spec records the new SHA-256.
                     if spec_was_touched and updated_spec_valid:
                         if updated_maps.get(map_key, {}).get(rel_key) == actual_sha:
@@ -527,7 +658,7 @@ def _check_frozen_specs(
                         },
                     }
                 )
-    return sorted(breaches, key=lambda item: (item["freeze_spec"], item["file"]))
+    return sorted(breaches, key=lambda item: (item["code"], item.get("freeze_spec") or "", item["file"]))
 
 
 def _is_live_code_file(path: str) -> bool:
@@ -902,6 +1033,7 @@ def _check_live_depends_on_history(
     head_rev: str | None,
     *,
     mode: str,
+    git_errors: list[dict[str, Any]] | None = None,
 ) -> list[dict[str, Any]]:
     breaches: list[dict[str, Any]] = []
     after_rev = head_rev if mode == "range" else None
@@ -930,7 +1062,10 @@ def _check_live_depends_on_history(
             diff_args = ["diff", "-U0", "-i", "-G", "history", "--", *diff_roots]
 
     live_path_set = set(live_paths)
-    batched_diff = _run_git(repo_root, diff_args, check=False).stdout
+    batched_proc = _run_git(repo_root, diff_args, check=False)
+    if batched_proc.returncode != 0:
+        _record_git_error(git_errors, diff_args, batched_proc)
+    batched_diff = batched_proc.stdout if batched_proc.returncode == 0 else ""
     if batched_diff:
         for rel_path, lines in _parse_multi_file_added_lines(batched_diff).items():
             if rel_path in live_path_set and lines:
@@ -1022,6 +1157,7 @@ def _check_retractions_and_red_cards(
     head_rev: str | None,
     *,
     mode: str,
+    git_errors: list[dict[str, Any]] | None = None,
 ) -> list[dict[str, Any]]:
     breaches: list[dict[str, Any]] = []
     after_rev = head_rev if mode == "range" else None
@@ -1072,7 +1208,10 @@ def _check_retractions_and_red_cards(
         else:
             retracted_diff_args = ["diff", "-U0", "-i", "-G", "RETRACTED", "--", "*.lean", "*.md"]
 
-    retracted_diff = _run_git(repo_root, retracted_diff_args, check=False).stdout
+    retracted_proc = _run_git(repo_root, retracted_diff_args, check=False)
+    if retracted_proc.returncode != 0:
+        _record_git_error(git_errors, retracted_diff_args, retracted_proc)
+    retracted_diff = retracted_proc.stdout if retracted_proc.returncode == 0 else ""
     if retracted_diff:
         curr_file: str | None = None
         in_hunk = False
@@ -1220,7 +1359,7 @@ def _compute_metrics(
 
     net_insertions = insertions - deletions
     net_new_files = files_added - files_deleted
-    unintegrated_sprawl_files = raw_new_non_test_files if core_debt_ledger_touches == 0 else 0
+    unintegrated_sprawl_files = raw_new_non_test_files
     review_load_ratio = Fraction(insertions, thresholds.max_net_insertions)
     sprawl_flag = (
         unintegrated_sprawl_files > thresholds.max_unintegrated_sprawl_files
@@ -1307,8 +1446,8 @@ def _evaluate_drift(
                 "threshold": thresholds.max_unintegrated_sprawl_files,
                 "normative_boundary": thresholds.normative_boundary,
                 "detail": (
-                    f"unintegrated_sprawl_files={metrics['unintegrated_sprawl_files']} (with 0 "
-                    f"core ledger/debt touches) exceeds threshold "
+                    f"unintegrated_sprawl_files={metrics['unintegrated_sprawl_files']} "
+                    f"(core_debt_ledger_touches={metrics['core_debt_ledger_touches']}) exceeds threshold "
                     f"{thresholds.max_unintegrated_sprawl_files}."
                 ),
             }
@@ -1424,17 +1563,41 @@ def evaluate_git_history(
         commit_count = 0
 
     hard_breaches: list[dict[str, Any]] = []
+    git_errors: list[dict[str, Any]] = []
+    malformed_freeze_entries: list[dict[str, Any]] = []
     hard_breaches.extend(
-        _check_frozen_specs(repo_root, changes, base_rev, head_rev, mode=mode)
-    )
-    hard_breaches.extend(
-        _check_live_depends_on_history(
-            repo_root, changes, untracked_set, base_rev, head_rev, mode=mode
+        _check_frozen_specs(
+            repo_root,
+            changes,
+            base_rev,
+            head_rev,
+            mode=mode,
+            git_errors=git_errors,
+            malformed_entries_out=malformed_freeze_entries,
         )
     )
     hard_breaches.extend(
-        _check_retractions_and_red_cards(repo_root, changes, base_rev, head_rev, mode=mode)
+        _check_live_depends_on_history(
+            repo_root,
+            changes,
+            untracked_set,
+            base_rev,
+            head_rev,
+            mode=mode,
+            git_errors=git_errors,
+        )
     )
+    hard_breaches.extend(
+        _check_retractions_and_red_cards(
+            repo_root,
+            changes,
+            base_rev,
+            head_rev,
+            mode=mode,
+            git_errors=git_errors,
+        )
+    )
+    hard_breaches.extend(git_errors)
 
     metrics = _compute_metrics(
         repo_root, changes, untracked_set, insertions, deletions, commit_count, cfg
@@ -1497,6 +1660,8 @@ def evaluate_git_history(
         "thresholds": cfg.to_dict(),
         "metrics": metrics,
         "hard_floor_breaches": hard_breaches,
+        "git_errors": git_errors,
+        "malformed_freeze_entries": malformed_freeze_entries,
         "drift_signals": drift_signals,
         "probes": probes,
         "summary": summary,
