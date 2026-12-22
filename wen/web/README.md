@@ -90,9 +90,9 @@ All 12 standalone specimen pages are preserved read-only and linked from the `�
 | [`across.html`](across.html) | 同字异用（跨载体迁移检验） | [`../examples/in-use/README.md#across`](../examples/in-use/README.md#across) |
 | [`art.html`](art.html) | 一义数书（`carry` / `reading` / `rules` / `make` / `order`） | [`../crates/daoli-wen-skin/ART.zh.md`](../crates/daoli-wen-skin/ART.zh.md) |
 
-### Honest Ledgers & Phase C-1/C-2/C-3 Archival Notes
+### Honest Ledgers & Phase C-1..C-4 Archival Notes
 
-- **Native M2/M3 engine & Lock A decoupling:** [`daoli-wen-m0`](../crates/daoli-wen-m0/src/lib.rs) is promoted in CI and `run_wen4_all.mjs`, while [`daoli-verdict-wasm`](../crates/daoli-verdict-wasm/src/lib.rs) decouples `mirror/wen4_bridge.py` Lock A from archived `(C)` `daoli-wen4-exec`. Archived crates and sources (`daoli-wen4-exec`, `wen4-kernel/`, `wen4-compiler/`, `daoli-wen4-elab`, `daoli-wen-port`) live under [`../history/wen4-archive/`](../history/wen4-archive/README.md).
+- **Native M2/M3 engine & Lock A decoupling:** [`daoli-wen-m0`](../crates/daoli-wen-m0/src/lib.rs) is promoted in CI and `run_wen4_all.mjs`, while [`daoli-verdict-wasm`](../crates/daoli-verdict-wasm/src/lib.rs) decouples `mirror/wen4_bridge.py` Lock A from archived `(C)` `daoli-wen4-exec`. Archived crates and sources (`daoli-wen4-exec`, `wen4-kernel/`, `wen4-compiler/`, `daoli-wen4-elab`, `daoli-wen-port`, `wen4-li/`, `wen4-meta/`, `wen4-seed-spec/`) live under [`../history/wen4-archive/`](../history/wen4-archive/README.md).
 - **Statement fidelity ([`../spec/statement_fidelity_ledger.json`](../spec/statement_fidelity_ledger.json)):** Across the checked Wen 4.0 corpus, **`84` theorems** are honestly typed (`checks_the_written_sentence`), while **`172` statements remain unformalised** (`148` skeletons + `24` templates).
 - **Execution drops ([`../spec/exec_noop_ledger.json`](../spec/exec_noop_ledger.json)):** Historical `(C)` `daoli-wen4-exec` silent `立运曰` drops (`368 / 4,038` = `9.11%`, `482` zero-fallback reads) remain openly recorded in the frozen ledger.
 
