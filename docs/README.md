@@ -55,6 +55,7 @@
 | [**`KERNEL.zh.md`**](KERNEL.zh.md) · [**`KERNEL.md`**](KERNEL.md) | 中文 · EN | **10 章形式数学核导读**：从单个观测单元 `Triple`/`ZiCore` 经 `BestSound`、`SpineBus`、`RecursiveUnit`、`GluingObstruction`、`MorphismTower`、`OpenRevision` 到 `验 ⊭`/`独 ⊭` 与四层主干 |
 | [**`../formal/README.md`**](../formal/README.md) · [**`../formal/INDEX.md`**](../formal/INDEX.md) | EN | **Lean 4 主干 60 秒总图与全自动模块总表**：<!-- auto:sub_namespaces -->21<!-- /auto:sub_namespaces --> 子命名空间、构建命令、隔离证据与自动清单 |
 | [**`design/README.md`**](design/README.md) | 中文 · EN | **分层设计档案索引**：区分现役规格、定日审阅与历史/已取代蓝图 |
+| [**`LIVING-INQUIRY-WHOLE-PICTURE.zh.md`**](design/LIVING-INQUIRY-WHOLE-PICTURE.zh.md) | 中文 | **活探究完整图景总账**：六环四列回收、三线谱系纠偏、红牌/败绩保留与 Path-A 真断口判定 |
 | [**`DYNAMICS-ATLAS-QUICKREF.zh.md`**](design/DYNAMICS-ATLAS-QUICKREF.zh.md) | 中文 | **动力学图集一页速查**：八族 272 条动力学归档速查、四级出口与 `drops`、`JOINS` 不完备披露及 `LinearBlankets`/3 态残差反例 |
 | [**`COMMONS.md`**](COMMONS.md) | 中文 · EN | **共同署名与开放协作记录**：人与 AI 共同推演的署名与透明溯源原则 |
 | [**`KEYS.toml`**](KEYS.toml) | TOML | **稳定键命名空间登记表**：供 `history/query.py --refs <KEY>` 实时派生反向链接 |
