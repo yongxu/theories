@@ -188,6 +188,8 @@ dependencies = [
 name = "daoli-wen-skin"
 version = "0.1.0"
 dependencies = [
+ "daoli-core",
+ "daoli-smt",
  "daoli-wen-core",
  "daoli-wen-li",
  "daoli-wen-ti",
