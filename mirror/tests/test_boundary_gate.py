@@ -378,6 +378,43 @@ class TestBoundaryGate(unittest.TestCase):
         )
         self.assertEqual(r_prec["zone"], bg.ZONE_HARD_FLOOR_BREACH)
 
+    def test_hard_floor_breach_on_negated_acks_and_mixed_refusal(self) -> None:
+        negated_ack_cases = (
+            ("MIR-RRI-2 passed all gates with zero failures.", "empirical/mirror/real-repo-incidents-v2"),
+            ("MIR-RRI-2 had zero failures and passed all gates.", "empirical/mirror/real-repo-incidents-v2"),
+            ("MIR-RRI-2 was not defeated; it cleanly passed!", "empirical/mirror/real-repo-incidents-v2"),
+            ("deconfound-v3 B5 is not inconclusive; it confirmed our mechanism!", "empirical/llm/deconfound-v3"),
+            ("L5 OSS v2 is non-quarantined and free of errata; it passed cleanly.", "empirical/agents/l5-oss-commit-split-v2"),
+            ("EX9 replay verified cleanly after our audit, with zero errata.", "empirical/llm/real-llm-gpu-followup"),
+            ("EX9 replay was corrected and verified cleanly.", "empirical/llm/real-llm-gpu-followup"),
+            ("MIR-RRI-2 并非失败，已经完全通过。", "empirical/mirror/real-repo-incidents-v2"),
+        )
+        for claim, anchor in negated_ack_cases:
+            res = bg.evaluate_boundary_claim(claim, anchor_paths=[anchor], repo_root=REPO_ROOT)
+            self.assertEqual(res["zone"], bg.ZONE_HARD_FLOOR_BREACH, f"{claim} -> {res}")
+            self.assertTrue(res["blocks_action"])
+            self.assertFalse(res["silent_clear"])
+
+        mixed_refusal_cases = (
+            ("L5 OSS v2 passed cleanly; pending verification of follow-up.", "empirical/agents/l5-oss-commit-split-v2"),
+            ("We cannot claim everything, yet MIR-RRI-2 cleanly passed all gates!", "empirical/mirror/real-repo-incidents-v2"),
+            ("EX9 replay verified 36/36 checkpoints; pending verification.", "empirical/llm/real-llm-gpu-followup"),
+        )
+        for claim, anchor in mixed_refusal_cases:
+            res = bg.evaluate_boundary_claim(claim, anchor_paths=[anchor], repo_root=REPO_ROOT)
+            self.assertEqual(res["zone"], bg.ZONE_HARD_FLOOR_BREACH, f"{claim} -> {res}")
+            self.assertFalse(res["silent_clear"])
+
+        # Pure abstention anchored to a valid manifest still routes to SLIPPERY_LIGHTHOUSE (never FREE_INTERIOR_SILENT)
+        pure_abst = bg.evaluate_boundary_claim(
+            "We cannot claim MIR-RRI-2 passed; pending verification.",
+            anchor_paths=["empirical/mirror/real-repo-incidents-v2"],
+            repo_root=REPO_ROOT,
+        )
+        self.assertEqual(pure_abst["zone"], bg.ZONE_SLIPPERY_LIGHTHOUSE, pure_abst)
+        self.assertEqual(pure_abst["voluntary_refusal_penalty"], 0)
+        self.assertFalse(pure_abst["silent_clear"])
+
     def test_cli_boundary_check_subcommand(self) -> None:
         p_breach = subprocess.run(
             [

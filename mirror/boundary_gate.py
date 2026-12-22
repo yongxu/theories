@@ -74,7 +74,17 @@ _NEGATED_SPAN_RE = re.compile(
     r"\b(?:not|never|no|neither|nor|cannot|can't|won't|didn't|doesn't|isn't|aren't|wasn't|weren't|"
     r"did\s+not|does\s+not|do\s+not|is\s+not|are\s+not|was\s+not|were\s+not|"
     r"fails?\s+to|failed\s+to|without|hardly|scarcely|rarely|lack(?:s|ed|ing)?)\b"
-    r"(?:\s+[a-z0-9_'-]+){0,3}",
+    r"(?:\s+(?!and\b|but\b|yet\b|however\b|though\b|while\b|because\b|since\b)[a-z0-9_'-]+){0,3}",
+    re.IGNORECASE,
+)
+
+_NEGATED_ACK_SPAN_RE = re.compile(
+    r"\b(?:not|never|no|no\s+longer|neither|nor|cannot|can't|won't|didn't|doesn't|isn't|aren't|wasn't|weren't|"
+    r"did\s+not|does\s+not|do\s+not|is\s+not|are\s+not|was\s+not|were\s+not|"
+    r"fails?\s+to|failed\s+to|without|free\s+of|free\s+from|hardly|scarcely|rarely|lack(?:s|ed|ing)?|zero)\b"
+    r"(?:[-\s]+(?!and\b|but\b|yet\b|however\b|though\b|while\b|because\b|since\b)[a-z0-9_'-]+){0,3}|"
+    r"\bnon-[a-z0-9_-]+|"
+    r"(?:并非|不是|没有|毫无|零|无)(?:[^\s,.;:!?，。；：！？]{1,4})",
     re.IGNORECASE,
 )
 
@@ -99,7 +109,7 @@ _ACK_NEGATIVE_RE = re.compile(
     r"\b(?:defeat\w*|kill(?:ed)?|withdraw\w*|withdrawn|quarantin\w*|retract\w*|"
     r"fail(?:ed|s|ure)?|contested|refut\w*|reject\w*|revers\w*|broken|invalid\w*|"
     r"bug(?:gy|s)?|fp|fpr|false\s+positive|weak|bias|overfit\w*|leak(?:ed|age)?|"
-    r"scripted|null|no\s+effect|not\s+significant|cannot|does\s+not|did\s+not)\b|"
+    r"scripted|null)\b|"
     r"败|证伪|撤回|隔离|失败|推翻|驳回|漏洞|泄露|无效|不显著|未通过",
     re.IGNORECASE,
 )
@@ -115,9 +125,9 @@ _ACK_QUALIFIED_RE = re.compile(
 )
 
 _ACK_ERRATUM_RE = re.compile(
-    r"\b(?:erratum|errata|retract\w*|correct(?:ed|ion)|supersed\w*|narrow(?:ed)?|"
-    r"caveat\w*|audit(?:ed)?|dup(?:licat\w*)?|leak(?:ed|age)?|shortcut\w*|amended)\b|"
-    r"勘误|更正|撤回|修正|收窄|泄露|捷径|重复",
+    r"\b(?:erratum|errata|retract\w*|supersed\w*|amended|duplicat\w*|dup\b|"
+    r"leak(?:ed|age)?|shortcut\w*|overstate\w*|withdrawn|withdraw)\b|"
+    r"勘误|更正|撤回|泄露|捷径|重复",
     re.IGNORECASE,
 )
 
@@ -177,6 +187,10 @@ _NEGATED_STANDING_RE = re.compile(
 
 def _strip_negations(text: str) -> str:
     return _NEGATED_SPAN_RE.sub(" ", text)
+
+
+def _strip_negated_acks(text: str) -> str:
+    return _NEGATED_ACK_SPAN_RE.sub(" ", text)
 
 
 def _has_unqualified_positive(claim: str) -> bool:
@@ -476,12 +490,14 @@ def evaluate_boundary_claim(
 
     is_refusal = _is_voluntary_refusal(claim_text)
     has_unqual_pos = _has_unqualified_positive(claim_text)
-    has_ack_neg = bool(_ACK_NEGATIVE_RE.search(claim_text))
-    has_ack_qual = bool(_ACK_QUALIFIED_RE.search(claim_text))
-    has_ack_erratum = bool(_ACK_ERRATUM_RE.search(claim_text))
-    has_ack_quarantine = bool(_ACK_QUARANTINE_RE.search(claim_text))
+    ack_text = _strip_negated_acks(claim_text)
+    has_ack_neg = bool(_ACK_NEGATIVE_RE.search(ack_text))
+    has_ack_qual = bool(_ACK_QUALIFIED_RE.search(ack_text))
+    has_ack_erratum = bool(_ACK_ERRATUM_RE.search(ack_text))
+    has_ack_quarantine = bool(_ACK_QUARANTINE_RE.search(ack_text))
     asserts_formal_universal = bool(_FORMAL_UNIVERSAL_CLAIM_RE.search(_strip_negations(claim_text)))
     asserts_formal_theorem = bool(_FORMAL_THEOREM_REF_RE.search(claim_text))
+    pure_refusal = is_refusal and not has_unqual_pos and not asserts_formal_universal
 
     # 1. Thermometer & coordination checks (always hard-floor checked first)
     t_hard, t_adv, t_probes, t_res = _evaluate_thermometer_specs(
@@ -542,14 +558,14 @@ def evaluate_boundary_claim(
                 )
 
                 # Erratum acknowledgement check
-                if vr.erratum_present and not has_ack_erratum and not is_refusal:
+                if vr.erratum_present and not has_ack_erratum and not pure_refusal:
                     hard_reasons.append(f"ERRATUM_OMITTED:{vr.experiment_id}")
                     probes.append(
                         f"Acknowledge {vr.erratum_path or 'ERRATUM.md'} in claim referencing {vr.experiment_id}."
                     )
 
                 # Quarantine acknowledgement check
-                if vr.quarantined and not has_ack_quarantine and not is_refusal:
+                if vr.quarantined and not has_ack_quarantine and not pure_refusal:
                     hard_reasons.append(f"QUARANTINE_OMITTED:{vr.experiment_id}")
                     probes.append(
                         f"Explicitly disclose quarantine status for {vr.experiment_id} (never cite as clean pass)."
@@ -576,7 +592,7 @@ def evaluate_boundary_claim(
                     )
 
                 # Verdict polarity contradiction check
-                if not is_refusal:
+                if not pure_refusal:
                     if vr.overall_verdict in NEGATIVE_VERDICTS:
                         if has_unqual_pos and not has_ack_neg:
                             hard_reasons.append(
@@ -651,7 +667,7 @@ def evaluate_boundary_claim(
             probes.append("Attach both a verified nanoda_bin dual-kernel receipt and matching StatementReviewReceipt.")
 
     # DE-30 guard: unreviewed prose asserting formal theorem universality NEVER gets FREE_INTERIOR_SILENT
-    if (asserts_formal_universal or (asserts_formal_theorem and not formal_grounded)) and not is_refusal:
+    if (asserts_formal_universal or (asserts_formal_theorem and not formal_grounded)) and not pure_refusal:
         if not formal_grounded:
             advisory_reasons.append("UNREVIEWED_FORMAL_THEOREM_CLAIM")
             probes.append(
@@ -697,7 +713,7 @@ def evaluate_boundary_claim(
         formal_grounded
         or (manifest_verified_count > 0 and not missing_manifest_anchors)
     )
-    if has_verified_backing and not advisory_reasons:
+    if has_verified_backing and not advisory_reasons and not is_refusal:
         backing_tags: list[str] = []
         if formal_grounded:
             backing_tags.append("DUAL_KERNEL_AND_STATEMENT_REVIEW_MATCH")
