@@ -68,10 +68,11 @@ Ren 说，持续注意时，自己常常有一种进入心流的感觉。身体�
 
 ### 回到我们自己写过的东西
 
-我沿[旧心智全图](../../history/pieces/cognition-and-aesthetics/papers/living-mind-full-map/paper-zh.md)查到两处必须收窄的说法。以下按只读标签的源码核对，历史论文的修订稿另有出处。
+我沿[旧心智全图](../../history/pieces/cognition-and-aesthetics/papers/living-mind-full-map/paper-zh.md)查到三处必须收窄的说法。以下按只读标签的源码核对，历史论文的修订稿另有出处。
 
 * `EndogenousAttentionDynamics.lean` 第 167–175 行，`gatedDualStep` 读取真实危险 `realHazard`，不必从干扰中辨别它。两个分支都直接保留储备。即使把上次的 `onTask` 和这次的 `distractor` 改掉，给定相同危险真值和其余状态，下一步照旧。
 * 同文件第 472–479 行，`cadencedMetaStep` 在指定相位直接写入 `locked := false`。到了这个时刻就脱困，是做法的前提。一个人为什么有时明明察觉自己卡住却仍出不来，模型在这一支排除了这种经历。
+* 模块一 `PedagogyAndTransformation.lean` 第一、三节亦有两处越界：（1）第 286–287 行，`xueXiStep .shiftEnv` 直接硬编码 `matched := true` 与 `reserve := 2`，故[`paper-zh.md` 第 18 行](../../history/pieces/cognition-and-aesthetics/papers/living-mind-full-map/paper-zh.md#L18)所谓「唯有 `学 × 习` 联合重校准方可在漂移后继续存续」**并未证成**（未证明必要性）；（2）第 753–768 行，`wuStep .wuRefineAndResolve` 直接清零 `hiddenHazard := false`、`frameCoarse := false` 与 `concealed := false`（第 762–764 行），把加细、除害、去遮蔽捆在一起，故[`paper-zh.md` 第 26 行](../../history/pieces/cognition-and-aesthetics/papers/living-mind-full-map/paper-zh.md#L26)所谓「唯有观测划分加细（`悟`）能破锁并恢复 `Viability.Kernel`」**并未证成**：模块动作集中没有「只除害、不加细」的一步，「唯有」来自动作设定。`coarseSafeViable`（第 699–700 行）只说明本无隐患的粗划分状态可以存续；若另设只除害的一步，便可不经加细而恢复，但这一步不在模块内。补充说明：该模块各 Lean 定理在其明示前提下依然成立；[`DistinctionGenesis.lean` 第 89 行](../../formal/Dao/Alignment/Theory/DistinctionGenesis.lean#L89)仅覆盖粗读出不可区分壁垒（不涉及储备耗竭结果）；[`atlas.json` 第 1712–1723 行](../../history/archaeology/data/atlas.json#L1712-L1723)中 `P30` 维持 `D / freeze_retire` 不变，`paper-zh.md` 原文保持不动以保留 `MANIFEST.json` SHA-256。
 
 要是原问是「已有可靠警报和可靠解锁，如何安排时间」，这样的假设有用。若问这些能力怎样取得，应该回到它们还不可靠之处。当前的[共享排程](../../formal/Dao/Alignment/Theory/SharedAttention.lean#L7)也明确把任务、可用时段和读数当作已给条件。
 
