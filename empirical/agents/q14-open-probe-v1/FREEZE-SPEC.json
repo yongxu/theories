@@ -1,0 +1,10 @@
+{
+  "locked_sha256": {
+    "PROTOCOL.md": "825891f29f7bc02609e6e01b491a979d88821c21c1ca125146041365da565699",
+    "run_open_probe_v1.py": "d202abf63b170e659ef421387284ea133158cdbf0e39ab66ffaf6696edd13b96",
+    "test_open_probe_v1.py": "ca5c2ce0f3e4bba3fcd9cb91952c9a0e8038bb334713f056748307ef56b89108",
+    "version_space_solver.py": "33002d79dd70ea2df0a98762db7e1ea9ebf1629f198bf513cc69dc1bd4ba119c"
+  },
+  "schema": "Q14-OPEN-PROBE-V1-FREEZE-SPEC",
+  "status": "FROZEN_PRE_LIVE_RUNS"
+}

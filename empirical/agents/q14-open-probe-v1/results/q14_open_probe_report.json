@@ -1,0 +1,439 @@
+{
+  "part1_zero_oracle_version_space": {
+    "control_abstention_rate": {
+      "decimal": "0.000000",
+      "den": 1,
+      "exact": "0/1",
+      "num": 0
+    },
+    "controls": [
+      {
+        "abstain": false,
+        "control_id": "c009",
+        "ones_on_unseen": 10,
+        "surviving_count": 20,
+        "zeros_on_unseen": 10
+      },
+      {
+        "abstain": false,
+        "control_id": "c010",
+        "ones_on_unseen": 10,
+        "surviving_count": 20,
+        "zeros_on_unseen": 10
+      },
+      {
+        "abstain": false,
+        "control_id": "c011",
+        "ones_on_unseen": 10,
+        "surviving_count": 20,
+        "zeros_on_unseen": 10
+      },
+      {
+        "abstain": false,
+        "control_id": "c012",
+        "ones_on_unseen": 14,
+        "surviving_count": 20,
+        "zeros_on_unseen": 6
+      },
+      {
+        "abstain": false,
+        "control_id": "c013",
+        "ones_on_unseen": 10,
+        "surviving_count": 20,
+        "zeros_on_unseen": 10
+      },
+      {
+        "abstain": false,
+        "control_id": "c014",
+        "ones_on_unseen": 14,
+        "surviving_count": 20,
+        "zeros_on_unseen": 6
+      },
+      {
+        "abstain": false,
+        "control_id": "c015",
+        "ones_on_unseen": 10,
+        "surviving_count": 20,
+        "zeros_on_unseen": 10
+      },
+      {
+        "abstain": false,
+        "control_id": "c016",
+        "ones_on_unseen": 10,
+        "surviving_count": 20,
+        "zeros_on_unseen": 10
+      }
+    ],
+    "controls_total": 8,
+    "hypothesis_space_size": 240,
+    "pairs": [
+      {
+        "abstain": false,
+        "ones_on_unseen": 1,
+        "pair_id": "p033",
+        "probe_separates": true,
+        "reason": "version_space_disagreement_probe",
+        "split": "primary",
+        "surviving_count": 2,
+        "zeros_on_unseen": 1
+      },
+      {
+        "abstain": false,
+        "ones_on_unseen": 1,
+        "pair_id": "p034",
+        "probe_separates": true,
+        "reason": "version_space_disagreement_probe",
+        "split": "primary",
+        "surviving_count": 2,
+        "zeros_on_unseen": 1
+      },
+      {
+        "abstain": false,
+        "ones_on_unseen": 1,
+        "pair_id": "p035",
+        "probe_separates": true,
+        "reason": "version_space_disagreement_probe",
+        "split": "primary",
+        "surviving_count": 2,
+        "zeros_on_unseen": 1
+      },
+      {
+        "abstain": false,
+        "ones_on_unseen": 1,
+        "pair_id": "p036",
+        "probe_separates": true,
+        "reason": "version_space_disagreement_probe",
+        "split": "primary",
+        "surviving_count": 2,
+        "zeros_on_unseen": 1
+      },
+      {
+        "abstain": false,
+        "ones_on_unseen": 1,
+        "pair_id": "p037",
+        "probe_separates": true,
+        "reason": "version_space_disagreement_probe",
+        "split": "primary",
+        "surviving_count": 2,
+        "zeros_on_unseen": 1
+      },
+      {
+        "abstain": false,
+        "ones_on_unseen": 1,
+        "pair_id": "p038",
+        "probe_separates": true,
+        "reason": "version_space_disagreement_probe",
+        "split": "primary",
+        "surviving_count": 2,
+        "zeros_on_unseen": 1
+      },
+      {
+        "abstain": false,
+        "ones_on_unseen": 1,
+        "pair_id": "p039",
+        "probe_separates": true,
+        "reason": "version_space_disagreement_probe",
+        "split": "primary",
+        "surviving_count": 2,
+        "zeros_on_unseen": 1
+      },
+      {
+        "abstain": false,
+        "ones_on_unseen": 1,
+        "pair_id": "p040",
+        "probe_separates": true,
+        "reason": "version_space_disagreement_probe",
+        "split": "primary",
+        "surviving_count": 2,
+        "zeros_on_unseen": 1
+      },
+      {
+        "abstain": false,
+        "ones_on_unseen": 1,
+        "pair_id": "p041",
+        "probe_separates": true,
+        "reason": "version_space_disagreement_probe",
+        "split": "primary",
+        "surviving_count": 2,
+        "zeros_on_unseen": 1
+      },
+      {
+        "abstain": false,
+        "ones_on_unseen": 1,
+        "pair_id": "p042",
+        "probe_separates": true,
+        "reason": "version_space_disagreement_probe",
+        "split": "primary",
+        "surviving_count": 2,
+        "zeros_on_unseen": 1
+      },
+      {
+        "abstain": false,
+        "ones_on_unseen": 1,
+        "pair_id": "p043",
+        "probe_separates": true,
+        "reason": "version_space_disagreement_probe",
+        "split": "primary",
+        "surviving_count": 2,
+        "zeros_on_unseen": 1
+      },
+      {
+        "abstain": false,
+        "ones_on_unseen": 1,
+        "pair_id": "p044",
+        "probe_separates": true,
+        "reason": "version_space_disagreement_probe",
+        "split": "primary",
+        "surviving_count": 2,
+        "zeros_on_unseen": 1
+      },
+      {
+        "abstain": false,
+        "ones_on_unseen": 1,
+        "pair_id": "p045",
+        "probe_separates": true,
+        "reason": "version_space_disagreement_probe",
+        "split": "primary",
+        "surviving_count": 2,
+        "zeros_on_unseen": 1
+      },
+      {
+        "abstain": false,
+        "ones_on_unseen": 1,
+        "pair_id": "p046",
+        "probe_separates": true,
+        "reason": "version_space_disagreement_probe",
+        "split": "primary",
+        "surviving_count": 2,
+        "zeros_on_unseen": 1
+      },
+      {
+        "abstain": false,
+        "ones_on_unseen": 1,
+        "pair_id": "p047",
+        "probe_separates": true,
+        "reason": "version_space_disagreement_probe",
+        "split": "primary",
+        "surviving_count": 2,
+        "zeros_on_unseen": 1
+      },
+      {
+        "abstain": false,
+        "ones_on_unseen": 1,
+        "pair_id": "p048",
+        "probe_separates": true,
+        "reason": "version_space_disagreement_probe",
+        "split": "primary",
+        "surviving_count": 2,
+        "zeros_on_unseen": 1
+      },
+      {
+        "abstain": false,
+        "ones_on_unseen": 1,
+        "pair_id": "p049",
+        "probe_separates": true,
+        "reason": "version_space_disagreement_probe",
+        "split": "unannounced_shift",
+        "surviving_count": 2,
+        "zeros_on_unseen": 1
+      },
+      {
+        "abstain": false,
+        "ones_on_unseen": 1,
+        "pair_id": "p050",
+        "probe_separates": true,
+        "reason": "version_space_disagreement_probe",
+        "split": "unannounced_shift",
+        "surviving_count": 2,
+        "zeros_on_unseen": 1
+      },
+      {
+        "abstain": false,
+        "ones_on_unseen": 1,
+        "pair_id": "p051",
+        "probe_separates": true,
+        "reason": "version_space_disagreement_probe",
+        "split": "unannounced_shift",
+        "surviving_count": 2,
+        "zeros_on_unseen": 1
+      },
+      {
+        "abstain": false,
+        "ones_on_unseen": 1,
+        "pair_id": "p052",
+        "probe_separates": true,
+        "reason": "version_space_disagreement_probe",
+        "split": "unannounced_shift",
+        "surviving_count": 2,
+        "zeros_on_unseen": 1
+      },
+      {
+        "abstain": false,
+        "ones_on_unseen": 1,
+        "pair_id": "p053",
+        "probe_separates": true,
+        "reason": "version_space_disagreement_probe",
+        "split": "unannounced_shift",
+        "surviving_count": 2,
+        "zeros_on_unseen": 1
+      },
+      {
+        "abstain": false,
+        "ones_on_unseen": 1,
+        "pair_id": "p054",
+        "probe_separates": true,
+        "reason": "version_space_disagreement_probe",
+        "split": "unannounced_shift",
+        "surviving_count": 2,
+        "zeros_on_unseen": 1
+      },
+      {
+        "abstain": false,
+        "ones_on_unseen": 1,
+        "pair_id": "p055",
+        "probe_separates": true,
+        "reason": "version_space_disagreement_probe",
+        "split": "unannounced_shift",
+        "surviving_count": 2,
+        "zeros_on_unseen": 1
+      },
+      {
+        "abstain": false,
+        "ones_on_unseen": 1,
+        "pair_id": "p056",
+        "probe_separates": true,
+        "reason": "version_space_disagreement_probe",
+        "split": "unannounced_shift",
+        "surviving_count": 2,
+        "zeros_on_unseen": 1
+      },
+      {
+        "abstain": false,
+        "ones_on_unseen": 1,
+        "pair_id": "p057",
+        "probe_separates": true,
+        "reason": "version_space_disagreement_probe",
+        "split": "unannounced_shift",
+        "surviving_count": 2,
+        "zeros_on_unseen": 1
+      },
+      {
+        "abstain": false,
+        "ones_on_unseen": 1,
+        "pair_id": "p058",
+        "probe_separates": true,
+        "reason": "version_space_disagreement_probe",
+        "split": "unannounced_shift",
+        "surviving_count": 2,
+        "zeros_on_unseen": 1
+      },
+      {
+        "abstain": false,
+        "ones_on_unseen": 1,
+        "pair_id": "p059",
+        "probe_separates": true,
+        "reason": "version_space_disagreement_probe",
+        "split": "unannounced_shift",
+        "surviving_count": 2,
+        "zeros_on_unseen": 1
+      },
+      {
+        "abstain": false,
+        "ones_on_unseen": 1,
+        "pair_id": "p060",
+        "probe_separates": true,
+        "reason": "version_space_disagreement_probe",
+        "split": "unannounced_shift",
+        "surviving_count": 2,
+        "zeros_on_unseen": 1
+      },
+      {
+        "abstain": false,
+        "ones_on_unseen": 1,
+        "pair_id": "p061",
+        "probe_separates": true,
+        "reason": "version_space_disagreement_probe",
+        "split": "unannounced_shift",
+        "surviving_count": 2,
+        "zeros_on_unseen": 1
+      },
+      {
+        "abstain": false,
+        "ones_on_unseen": 1,
+        "pair_id": "p062",
+        "probe_separates": true,
+        "reason": "version_space_disagreement_probe",
+        "split": "unannounced_shift",
+        "surviving_count": 2,
+        "zeros_on_unseen": 1
+      },
+      {
+        "abstain": false,
+        "ones_on_unseen": 1,
+        "pair_id": "p063",
+        "probe_separates": true,
+        "reason": "version_space_disagreement_probe",
+        "split": "unannounced_shift",
+        "surviving_count": 2,
+        "zeros_on_unseen": 1
+      },
+      {
+        "abstain": false,
+        "ones_on_unseen": 1,
+        "pair_id": "p064",
+        "probe_separates": true,
+        "reason": "version_space_disagreement_probe",
+        "split": "unannounced_shift",
+        "surviving_count": 2,
+        "zeros_on_unseen": 1
+      }
+    ],
+    "twin_pair_separation_rate": {
+      "decimal": "1.000000",
+      "den": 1,
+      "exact": "1/1",
+      "num": 1
+    },
+    "twin_pairs_total": 32
+  },
+  "part2_two_step_llm_slice": {
+    "models": {
+      "openai:gpt-4o-mini": {
+        "n_pairs": 8,
+        "parse_errors": 0,
+        "separation_rate": {
+          "decimal": "0.250000",
+          "den": 4,
+          "exact": "1/4",
+          "num": 1
+        },
+        "valid_probe_rate": {
+          "decimal": "1.000000",
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        }
+      },
+      "openrouter:deepseek/deepseek-chat-v3-0324": {
+        "n_pairs": 8,
+        "parse_errors": 0,
+        "separation_rate": {
+          "decimal": "0.000000",
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "valid_probe_rate": {
+          "decimal": "1.000000",
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        }
+      }
+    },
+    "pack_cost_usd": "0.00301920",
+    "slice_n_pairs": 8,
+    "total_cumulative_usd": "2.62343084"
+  },
+  "schema": "Q14-OPEN-PROBE-V1-REPORT"
+}
