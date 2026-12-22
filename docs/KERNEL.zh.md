@@ -292,6 +292,19 @@ DetDynSys / DynHom  ──►  ApproxDynHom(ε)  ──►  StochDynHom(ε)
   - **学习层：** 从[离散关系形成](../formal/Dao/Learning/Discrete/RelationalGenesis.lean)到[神经表征限制](../formal/Dao/Learning/Neural/CompressionAndGrokking.lean)都依赖具体更新规则；[`EoSHypocoerciveTube`](../formal/Dao/Learning/Neural/EoSHypocoerciveTube.lean) 研究替代映射，跨层调用可从 [`Mechanistic`](../formal/Dao/Alignment/Bridges/Mechanistic.lean) 追起。
   - **交班尺度上的四个交汇点：** [同读数保差](../formal/Dao/Learning/Neural/ResidualReadout.lean)、[WriteTrace](../formal/Dao/Analysis/Probability/WriteTrace.lean)、[DelayedQuestion](../formal/Dao/Analysis/Decision/DelayedQuestion.lean) 与 [LearnedReading](../formal/Dao/Alignment/Theory/LearnedReading.lean) 在[概念重发现笔记](design/REDISCOVERING-CONCEPTS.zh.md#findings)里相遇；代际交接见[生成与可跟随性](design/q14-q15-genesis-and-followability.zh.md#handoff-order)。
 
+### 归档边界与历史区分速记（只读指向）
+
+下列归档锚点不迁入现役主干，仅作边界补正与只读索引，均受其各自模型假设约束：
+
+- **补正仅按未来端口同答的 `Continuation` 读法（`organizing-action`）：**
+  - **事后追问截止期：** 见 [`FUTURES.md`](../history/explorations/direction-review-20261216/organizing-action/FUTURES.md#L102)——固定对立策略、终端口可观、且在写后才选定截止期时，恰需 `n+1` 个可区分记号（事前选定截止期只需 1 位）；
+  - **进行中活动相位隐匿：** 见 [`TAKING-OVER.md`](../history/branches/organizing-action-20261216/docs/design/direction-review/organizing-action/feedback/TAKING-OVER.md#L19)——完全相同的接收器状态仍可掩盖正在进行的输入生成过程之不同相位。
+- **三条只读归档学习边界（严守原证范围）：**
+  - `FiniteSampleNonlinearDiscovery`（`archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/finite-sample-nonlinear-discovery/FiniteSampleNonlinearDiscovery/ExponentialDegreeAndDriftWall.lean`）：构造的带噪超立方体两点族在固定余量与非平凡误差下给出指数样本下界（一般阶梯解释尚未证）；
+  - `CoTUnfoldingAndMemoryDuality`（`archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/CoTUnfoldingAndMemoryDuality.lean`）与 [`AttentionTrainingAndICL`](../history/pieces/learning-and-ml/lean/statistical-learning-bounds/StatisticalLearningBounds/AttentionTrainingAndICL.lean)：分别给出模型特定的不可分辨性与定权前缀敏感性，均不证明已部署模型中不忠实推理的普遍发生率；
+  - [`VCRademacher`](../history/pieces/learning-and-ml/lean/statistical-learning-bounds/StatisticalLearningBounds/VCRademacher.lean) → `Becoming.FreeMass`：归档假设下的**单向**打散桥（非 `↔` 双向等价，逆向需另证）。
+- **`Q14` 保持开放：** 无预设菜单、电路或探针下的自主区分生成仍无正面解答；上述只读锚点仅标定已知边界，不替代正面解答。
+
 回到池边：如果你看见这张图里漏掉的一步，把它补上——哪条定理还适用，哪个旧判断已经失效，谁还来得及改？也可以换到[两块门牌，补一条别人能重放的记录](design/REASON-IN-USE.zh.md#try)。
 
 ---

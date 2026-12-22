@@ -292,6 +292,19 @@ The contribution here is constructive zero-axiom organization (`#[]` in the core
   - **Learning:** from [discrete relation formation](../formal/Dao/Learning/Discrete/RelationalGenesis.lean) to [limits on neural representations](../formal/Dao/Learning/Neural/CompressionAndGrokking.lean), conclusions depend on concrete update laws; [`EoSHypocoerciveTube`](../formal/Dao/Learning/Neural/EoSHypocoerciveTube.lean) analyzes a surrogate map, with cross-layer links traced via [`Mechanistic`](../formal/Dao/Alignment/Bridges/Mechanistic.lean).
   - **Shared handoff scale:** [residual readout](../formal/Dao/Learning/Neural/ResidualReadout.lean), [WriteTrace](../formal/Dao/Analysis/Probability/WriteTrace.lean), [DelayedQuestion](../formal/Dao/Analysis/Decision/DelayedQuestion.lean), and [LearnedReading](../formal/Dao/Alignment/Theory/LearnedReading.lean) meet in [the rediscovery notes](design/REDISCOVERING-CONCEPTS.zh.md#findings); see also [generational handoff](design/q14-q15-genesis-and-followability.zh.md#handoff-order).
 
+### Archived Boundaries & Historical Distinctions (Read-Only Pointers)
+
+The archived pointers below remain read-only outside the active spine and hold only under their respective model assumptions:
+
+- **Qualifying a future-port-only reading of `Continuation` (`organizing-action`):**
+  - **Post-hoc deadline query:** see [`FUTURES.md`](../history/explorations/direction-review-20261216/organizing-action/FUTURES.md#L102)—under fixed opposition, with the final port observable and the deadline chosen after writing, exactly `n+1` distinguishable marks are required (whereas a pre-named deadline needs only 1 bit);
+  - **Hidden phase of ongoing activity:** see [`TAKING-OVER.md`](../history/branches/organizing-action-20261216/docs/design/direction-review/organizing-action/feedback/TAKING-OVER.md#L19)—an identical receiver state can still conceal different phases of an ongoing input-generating process.
+- **Three compact read-only learning boundaries (strictly scoped):**
+  - `FiniteSampleNonlinearDiscovery` (`archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/finite-sample-nonlinear-discovery/FiniteSampleNonlinearDiscovery/ExponentialDegreeAndDriftWall.lean`): gives an exponential sample lower bound at fixed margin and nontrivial error for a constructed noisy hypercube two-point family (no general staircase account is proved);
+  - `CoTUnfoldingAndMemoryDuality` (`archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/CoTUnfoldingAndMemoryDuality.lean`) and [`AttentionTrainingAndICL`](../history/pieces/learning-and-ml/lean/statistical-learning-bounds/StatisticalLearningBounds/AttentionTrainingAndICL.lean): establish model-specific indistinguishability and fixed-weight prefix sensitivity respectively; neither proves the prevalence of unfaithful reasoning in deployed models;
+  - [`VCRademacher`](../history/pieces/learning-and-ml/lean/statistical-learning-bounds/StatisticalLearningBounds/VCRademacher.lean) → `Becoming.FreeMass`: a **one-way** shattering bridge under its archived assumptions (not a bidirectional `↔` equivalence; any converse requires a separate proof).
+- **`Q14` remains open:** autonomous genesis of new distinctions without a preset menu, circuit, or probe has no positive answer here; these read-only pointers mark known boundaries rather than substituting for one.
+
 Back at the pool: if you see a step missing from this map, add it—which proof still applies, which verdict broke, and who can still intervene? Or [try the two door signs and add a replayable case](design/REASON-IN-USE.zh.md#try).
 
 ---
