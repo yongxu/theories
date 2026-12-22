@@ -1,0 +1,21 @@
+{
+  "declared_caveats": [
+    "H1 DEFEATED: calibration-window CCI_quad (1992-2006) fails to predict held-out 2008-2023 he-tong shortfall advantage (raw Spearman rho=-0.099238, nominal p=0.532705; partial rho=-0.099419, p=0.527975).",
+    "H2a FAIL: cross-ensemble test_mean_corr does not significantly predict he_shortfall (rho=+0.182164, nominal p=0.247518) or joint_collapse (rho=-0.040389, nominal p=0.797772).",
+    "Overall MIXED solely via descriptive/endogenous H2b (top-quartile contraction years [2009, 2020, 2022, 2023] defined from the same 168 World Bank WDI regional economies; in 2020 he contracted in 36/42 ensembles vs tong 27/42). Ordinary diversification B_invvar/B_eq descriptively matches or exceeds he shortfall reduction over mean-selected tong (B_eq captures 90.5% of the gain).",
+    "Aborted first --score run hit Python int_max_str_digits ValueError inside frac_record with zero outputs written or displayed before re-freeze (935b3cad8b).",
+    "FREEZE-SPEC.json uses nested locked_files dict schema rather than flat empirical_status.py FREEZE_HASH_DICT_KEYS, so empirical_status.py verifies freeze_spec_sha256 only (freeze_files_verified=0); verify all 4 locked_files hashes with analyze.py --check."
+  ],
+  "erratum_path": null,
+  "experiment_id": "CCH-V1",
+  "external_private_files": [],
+  "freeze_spec_path": "empirical/external/crossed-context-harmony-v1/FREEZE-SPEC.json",
+  "freeze_spec_sha256": "83095db04cd49432afd896e1ad074f3349953052a67a533641b675e98b5bfbee",
+  "manifest_sha256": "da270d5df3bb903e79f367692462f069454cf364089b776c1c436db470c99743",
+  "overall_verdict": "MIXED",
+  "quarantined": false,
+  "results_path": "empirical/external/crossed-context-harmony-v1/RESULTS.md",
+  "results_sha256": "48c172d62da197aabe5f4bd7de2768c9707b669b31e56250fd63388265429e38",
+  "schema": "empirical-verdict-manifest/v1",
+  "standing": "external-world"
+}

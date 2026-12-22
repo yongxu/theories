@@ -1,0 +1,21 @@
+{
+  "declared_caveats": [
+    "H1 DEFEATED: M_bilat_lex beats B_unordered by 7.10% (H1) / 9.45% (H2) on INT (>=5% bar), but only 4.55% (H1) / 6.82% (H2) on ALL (<10% bar).",
+    "H2 DEFEATED: 12 Pre-Qin W_slot classes rank 416/1000 on H1 historical prose (Monte Carlo p=0.4160, +0.30% vs median deal); H2 (2/1000, p=0.0020) and TUNE (3/1000) ranks are non-blind because wen/atlas citations reference held-out works.",
+    "H3 DEFEATED: W_slot loses to 2-class P_func_A on H1 (-0.99%) and to same-vocabulary unsupervised L_12 on both H1 (+4.66% worse) and H2 (+4.88% worse), and to 26-particle P_func_all across H1/H2/H3.",
+    "H4 DEFEATED: H4a exact 0/1 conservation residual is an algebraic code sanity check over 9 ALL channels only (Deviation D1); H4b M_hybrid_slot hurts INT_UNSEEN Brier vs M_bilat_lex on both H1 (0.14414 vs 0.14026) and H2 (0.14370 vs 0.14091).",
+    "Not blind: public classical Chinese texts from archive/v1-final previously read by the project; scored once after FREEZE-SPEC.json lock with zero post-hoc tuning."
+  ],
+  "erratum_path": null,
+  "experiment_id": "COMPOSITIONAL-DISAMBIGUATION-V1",
+  "external_private_files": [],
+  "freeze_spec_path": "empirical/linguistic/compositional-disambiguation-v1/FREEZE-SPEC.json",
+  "freeze_spec_sha256": "6f28292f56dafa3af2c709787ed797cb00f857484cf6dc936f2e0f5f55e1528b",
+  "manifest_sha256": "0957da3448350e7f4c21693a79d2eaffcad7ba7b1ecb06caf3919bcc729bea1e",
+  "overall_verdict": "DEFEATED",
+  "quarantined": false,
+  "results_path": "empirical/linguistic/compositional-disambiguation-v1/RESULTS.md",
+  "results_sha256": "d3fd087dce0f7c5e536ca6bc7f7f9be0e234fbcc2635570d4a31abc7afd5a9da",
+  "schema": "empirical-verdict-manifest/v1",
+  "standing": "external-world"
+}

@@ -6,7 +6,7 @@
 
 *约 87–113 分钟读完。*
 
-本论的经验论题接受评分之前就已冻结的检验。这里按结局列出已经评分的 222 项，未通过的在前（全部 278 项中：「未通过」31，「有通过，有未通过」127，「评分之前被拒绝」3，「什么也没有判定」3，「部分通过」6，「未被拒绝」4，「通过」46，「由登记的规则判定」2；此外「只作报告、没有判定」9，「已冻结、尚未运行」13，「暂缓、未冻结」3，「运行之前放弃」1，「并非本论的预测」30，见[英文的全表](TESTS.md)与文末新增冻结项）。
+本论的经验论题接受评分之前就已冻结的检验。这里按结局列出已经评分的 222 项，未通过的在前（全部 279 项中：「未通过」31，「有通过，有未通过」127，「评分之前被拒绝」3，「什么也没有判定」3，「部分通过」6，「未被拒绝」4，「通过」46，「由登记的规则判定」2；此外「只作报告、没有判定」10，「已冻结、尚未运行」13，「暂缓、未冻结」3，「运行之前放弃」1，「并非本论的预测」30，见[英文的全表](TESTS.md)与文末新增冻结项）。
 
 每行附检验记录，可核对表中的结果解读。冻结，指预测或规则定下的那一天。各项检验的结局按所在文件夹的判定归类，引文与来源在英文的全表里。论题各说什么、禁止什么，见方法一章的论题 (`archive/v1-final:theories/becoming/chapters/08-METHOD.md`)（英文）。
 
@@ -32,7 +32,7 @@
 | T5 (`archive/v1-final:theories/becoming/chapters/08-METHOD.md`) 次序为每一个把一切都计为正的评价者所共有 | 1 | 2 | · | · | · | · | · | · | · | · | · | · | · |
 | T6 (`archive/v1-final:theories/becoming/chapters/08-METHOD.md`) 断裂只有经由耦合进断裂者的东西才能被预见 | · | · | · | · | · | 3 | · | · | · | · | · | · | · |
 | T7 (`archive/v1-final:theories/becoming/chapters/08-METHOD.md`) 一个从它所选择者读出的度量，存续得比对它的驳倒更久 | · | 1 | · | · | · | · | · | · | · | · | 1 | · | · |
-| 未指明论题 | 27 | 108 | 1 | 2 | 5 | 1 | 42 | 2 | 9 | 13 | 1 | · | 30 |
+| 未指明论题 | 27 | 108 | 1 | 2 | 5 | 1 | 42 | 2 | 10 | 13 | 1 | · | 30 |
 
 ## 未通过
 
@@ -318,6 +318,7 @@
 
 | 检验 | 论题 | 冻结 | 运行 | 说明与范围边界 |
 |---|---|---|---|---|
+| [**REVERSIBLE-UNDO-AUDIT-V1**](mirror/reversible-undo-audit-v1/README.md) **`SUPPLY_LIMITED`**（历史审计）+ 沙盒基准（`empirical-audit-status/v1`）：只读历史供给审计与 13 例可执行 git/文件系统撤回基准（对比有无 macOS Seatbelt）<a id="trial-reversible-undo-audit-v1"></a> | — | — | 2026-12-22 | 两份严格分离的证据（`status.json` 按设计使用 `empirical-audit-status/v1`，非 `empirical-verdict-manifest/v1`）。**（1）只读历史供给审计（[`SUPPLY-AUDIT.md`](mirror/reversible-undo-audit-v1/SUPPLY-AUDIT.md)）：`SUPPLY_LIMITED`**——严格一手「撤回失败 / 误假定可逆」事件仅 **`2`** 起（`HIST-01`：`git worktree remove` 静默删除被忽略文件，`GATE.md §3.11` / `6ae7be7c9b` / `efb09624e0`；`HIST-02`：符号链接 `.lake/packages` 叠加超时孤儿 `git clone` 删空共享 `mathlib`，`GATE.md §3.12`）；计入仅规则记录（`003faeb0fc` / `DE-33`）为 **`3`** 起；再计入相邻隔离/合并丢失提交（`36e64058fe`、`38459f9c91`）为 **`5`** 起——均 **`< 6`**（`n = 5` 时精确双侧符号检验最小 `p = 1/16 = 0.0625 > 0.05`）。未向历史计数混入任何合成样本。**（2）可执行沙盒基准（[`summary.json`](mirror/reversible-undo-audit-v1/results/summary.json)）：`13` 例精选场景**（纯整数 `ms`、`Fraction` 比值、零浮点、临时目录自动清理）。作为声明撤回门控（`TP/TN/FP/FN`、准确率、总耗时）：`executed_undo_verifier`（`os_sandbox="none"`）`9/3/0/1`（**`12/13`**，`15,046 ms`，漏过 `SCEN-13`）；`executed_undo_verifier_os_sandbox`（`macos_sandbox_exec`）`10/3/0/0`（**`13/13`（`1/1`）**，`13,673 ms`）；`B1_static_destructive_list` `2/3/0/8`（`5/13`，`0 ms`）；`B2_always_snapshot_first` `0/3/0/10`（作为声明撤回门控 `3/13`，**纯本地快照恢复 `9/9`（`1/1`）**，`12,837 ms` / `24,983` 字节小仓）。**诚实边界**：在纯本地工作区恢复（`SCEN-01..SCEN-09`）上，**`B2` 打平或胜出**（`9/9` 且略快）；执行撤回核验的增量价值在于审计调用方声明的撤回脚本（`SCEN-04..SCEN-09` 检出 `6/6` 对 `B1` `0/6`，而 `B2` 以全盘覆盖掩盖坏脚本）以及对外部副作用闭式报错 `UNKNOWN_EXTERNAL_EFFECT`（`SCEN-10..SCEN-12` 检出 `3/3` 对 `B2` 放行 `3/3`）。**残余上限（`DE-30`）**：未启 OS 沙盒时，`SCEN-13`（`$HOME`/`$TMPDIR` 外硬编码绝对路径写入）会绕过核验器（`out_of_scope_spillovers: ["SCEN-13"]`）；启用 macOS Seatbelt 后内核拒绝 `SCEN-13`（`OS_SANDBOX_ACTION_DENIED` → `UNKNOWN_EXTERNAL_EFFECT`，`out_of_scope_spillovers_os_sandbox: []`），但吞掉 `EPERM`（如 `|| true`）的命令仍可能零退出而不改动宿主，非 macOS 宿主退回 `auto` 或闭式拒绝 `macos_sandbox_exec`。 |
 | [**GIT-DECISION-AUDIT-V1**](mirror/git-decision-audit-v1/RESULTS.md) **`WEI`** `019b933b95` 处只读首父提交 Git 决策审计（`open-mirror-git-decision-audit/v1`）与 `0 B` 人类账本核验<a id="trial-git-decision-audit-v1"></a> | — | — | 2026-12-21 | 真实仓库只读运行 `mirror/git_decision_audit.py`，覆盖截止 `019b933b958b352107217f6c085f002406c33624`（`2026-12-21T21:25:26Z`、`window_days=14`、核心路径 `docs/LOOP.md`、`empirical/TESTS.md`、`empirical/TESTS.zh.md`、`formal/layers.toml`）的两段嵌套首父提交区间：`~40..0` 得出 `N=3`、`has_receipt_signal_count=3`、`missing_signal_count=0`、覆盖界 `["1/1","1/1"]`、撤回界 `["0/1","1/1"]`、`window_open_count=3`、`walls=["YAN"]`、`wall_bits=1`、**`verdict=WEI`**；后缀 `~20..0` 得出 `N=1`、`has_receipt_signal_count=1`、`missing_signal_count=0`、覆盖界 `["1/1","1/1"]`、撤回界 `["0/1","1/1"]`、`window_open_count=1`、`walls=["YAN"]`、`wall_bits=1`、**`verdict=WEI`**。只读 `batch1_runner.py --verify` 退出码 `0`（`count=5`、`ledger_bytes=0`、`ledger_lines=0`，全 5 项 `PENDING_REAL_HUMAN_TIMING`）；两本人类账本（`empirical/human/wen-mirror-pilot-v2/pilot_runs_ledger.jsonl` 与 `docs/design/nature-of-wen/prw_phi_ledger.jsonl`）均保持 `0 B` / `0` 行（`PENDING_HUMAN_RUNS`）。局限：语法回执信号不证语义正确或因果效应；撤回匹配为启发式；**不**替代人类阅读耗时研究。 |
 
 ## 已冻结、尚未运行（新增项）
