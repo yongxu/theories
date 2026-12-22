@@ -440,18 +440,20 @@ def check_parity_and_barrels(
             expected_zero_domain_mods = {
                 m for m in disk_rank_mods
                 if not (m == "Dao.Core" or m.startswith("Dao.Core."))
-                and (
-                    m in quarantined
-                    or (
-                        m not in exclude_zero
-                        and (
-                            match_prefix(m, list(zero_prefixes)) is not None
-                            or m in zero_modules
-                        )
-                    )
-                )
+                and m not in exclude_zero
+                and m not in quarantined
+                and match_prefix(m, list(zero_prefixes)) is not None
             }
-            expected_zero_domain_mods |= zero_modules | quarantined
+            expected_zero_domain_mods |= zero_modules
+            published = sorted(
+                q for q in quarantined
+                if q in iso_roots or any(_glob_matches_mod(g, q) for g in iso_globs)
+            )
+            if published:
+                errors.append(
+                    f"formal/core-isolated/lakefile.toml:1: DaoZeroAxiomDomains publishes "
+                    f"quarantined modules: {published}"
+                )
             if iso_globs:
                 uncovered = sorted(
                     m for m in expected_zero_domain_mods

@@ -34,6 +34,22 @@ jobs:
           PYTHONDONTWRITEBYTECODE: "1"
         run: python3 -B -O formal/scripts/verify_sitop_wire_parity.py
 
+  formal-core-isolated:
+    name: Lean core & zero-axiom domains (no Mathlib)
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan (the toolchain comes from formal/lean-toolchain)
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/v4.1.2/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build and test the isolated package
+        working-directory: formal/core-isolated
+        run: |
+          lake build
+          lake test
+
   wen-wasm-and-cli:
     name: Living Wen Self-Hosting, CLI & 3-Screen Web E2E
     runs-on: ubuntu-latest

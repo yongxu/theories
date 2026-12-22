@@ -65,6 +65,7 @@ from mirror.lean_obligations import (
     verify_auto_obligation,
     verify_theorem_anchor,
 )
+from mirror.tests.needs_lean import needs_lean
 
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent
 
@@ -217,6 +218,7 @@ def _clean_gov_state(*, valid_until: int = 20, suspended: bool = False) -> GovRu
 
 
 class AutoManifestAndLivePhiExportTests(unittest.TestCase):
+    @needs_lean
     def test_live_phi_export_module_and_file_auto_manifest(self) -> None:
         # 1. Real built module check (`Dao.Core.Kernel.Arithmetic.addLeftCancel`)
         mod_manifest = derive_manifest_from_lean(
@@ -877,7 +879,7 @@ class HardenedPhiExportAndDeltaPhiMinTests(unittest.TestCase):
         struct_b["structureFieldTypes"] = [{"name": "floor", "typePretty": "Int"}]
         self.assertNotEqual(compute_type_digest(struct_a), compute_type_digest(struct_b))
 
-    def test_inspection_errors_fail_closed_and_proof_indices_branch_swap(self) -> None:
+    def test_inspection_errors_fail_closed(self) -> None:
         bad_insp = _decl(decl_name="BadInsp")
         bad_insp["inspectionErrors"] = ["meta inspection failed"]
         ob_bad = derive_decl_obligation(bad_insp)
@@ -915,6 +917,8 @@ class HardenedPhiExportAndDeltaPhiMinTests(unittest.TestCase):
         self.assertIn("proof_branches_unresolved:UnresolvedBranches", errs_unres)
         self.assertIn("branch_proof_unresolved:UnresolvedBranches:b0", errs_unres)
 
+    @needs_lean
+    def test_proof_indices_branch_swap(self) -> None:
         # Live PhiExport.lean `--file` branch-swap test: ⟨x, y⟩ vs ⟨y, x⟩
         with tempfile.TemporaryDirectory() as tmp:
             fp_xy = Path(tmp) / "BranchXY.lean"

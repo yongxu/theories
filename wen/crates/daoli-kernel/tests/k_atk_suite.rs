@@ -1435,9 +1435,23 @@ fn lean_replays_early_definitions_named_like_family_members() {
     for (i, suffix) in occupied.iter().enumerate() {
         assert!(source.contains(&format!("def Tree.{suffix}_c{} :", 100 + i)));
     }
-    let lean = std::env::var_os("DAOLI_LEAN").map(std::path::PathBuf::from).unwrap_or_else(||
-        std::path::PathBuf::from(std::env::var_os("HOME").unwrap())
-            .join(".elan/toolchains/leanprover--lean4---v4.30.0-rc2/bin/lean"));
+    let lean = match std::env::var_os("DAOLI_LEAN") {
+        // An explicit path must work: a wrong one fails below.
+        Some(path) => std::path::PathBuf::from(path),
+        None => {
+            let path = std::path::PathBuf::from(std::env::var_os("HOME").unwrap())
+                .join(".elan/toolchains/leanprover--lean4---v4.30.0-rc2/bin/lean");
+            if !path.exists() {
+                // Written to stderr directly, because libtest hides `eprintln!` from a passing test.
+                writeln!(std::io::stderr(),
+                    "SKIPPED Lean replay in lean_replays_early_definitions_named_like_family_members: \
+                     no Lean at {} and DAOLI_LEAN is unset (only the export text was checked)",
+                    path.display()).unwrap();
+                return;
+            }
+            path
+        }
+    };
     let version = Command::new(&lean).arg("--version").output().unwrap();
     assert!(String::from_utf8_lossy(&version.stdout).starts_with("Lean (version 4.30.0-rc2,"));
     let mut child = Command::new(lean).args(["-DwarningAsError=true", "--stdin"])

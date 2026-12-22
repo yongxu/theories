@@ -17,6 +17,7 @@ from unittest.mock import patch
 from mirror import lean_obligations as lo
 from mirror import sovereign_governance as sg
 from wen.scripts import verify_governance_parity as vgp
+from mirror.tests.needs_lean import needs_lean
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 
@@ -189,6 +190,7 @@ class GovernanceParityAndCompatTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "CoAlignment"):
                     vgp._find_lean_cmd_and_env()
 
+    @needs_lean
     def test_three_way_lean_rust_python_differential_parity(self) -> None:
         ok, summary = vgp.run_parity_check()
         self.assertTrue(ok, summary.get("mismatches"))

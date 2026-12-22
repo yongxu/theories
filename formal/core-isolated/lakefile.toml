@@ -17,7 +17,6 @@ globs = [
   "Dao.Alignment.Governance.+",
   "Dao.Alignment.Runtime.+",
   "Dao.Alignment.Evidence.+",
-  "Dao.Alignment.OssCommitSplitBridge",
 ]
 
 [[lean_lib]]

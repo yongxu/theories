@@ -138,7 +138,7 @@ globs = ["Dao.Core", "Dao.Core.+"]
 
 [[lean_lib]]
 name = "DaoZeroAxiomDomains"
-roots = ["Dao.Alignment.QuarMod", "Dao.Alignment.Theory.Sub"]
+roots = ["Dao.Alignment.Theory.Sub"]
 """,
         "formal/Dao/Core.lean": "import Dao.Core.Spine\nimport Dao.Core.Models.Extra\n",
         "formal/Dao/Core/Spine.lean": "import Dao.Core.Kernel\nimport Dao.Core.Leaf\nimport Dao.Core.Models.Light\n",
@@ -319,12 +319,15 @@ class AxiomAuditNegativeTests(unittest.TestCase):
         )
         iso = self.root / "formal/core-isolated/lakefile.toml"
         iso.write_text(
-            iso.read_text(encoding="utf-8").replace(', "Dao.Alignment.Theory.Sub"', ""),
+            iso.read_text(encoding="utf-8").replace(
+                "Dao.Alignment.Theory.Sub", "Dao.Alignment.QuarMod"
+            ),
             encoding="utf-8",
         )
         errs = arch.check_repo(self.root, check_index=False)
         self.assertTrue(any("PolicySpec.zeroAxiomPrefixes drifts" in e for e in errs), errs)
         self.assertTrue(any("DaoZeroAxiomDomains.roots drifts" in e for e in errs), errs)
+        self.assertTrue(any("publishes quarantined modules" in e for e in errs), errs)
 
     def test_policy_commented_or_duplicated_entries_fail(self) -> None:
         path = self.root / "formal/Dao/Test/Axioms.lean"
