@@ -1,0 +1,68 @@
+{
+  "experiment_id": "compositional-disambiguation-v1",
+  "registration_kind": "PRE-ANALYSIS REGISTRATION ON PUBLIC TEXTS the project had already read. Not blind. Only corpus run counts, atlas H1 slot multiplicity, particle overlap, and TRAIN reversible-pair counts were inspected before freezing; no arm was scored on real text (TRAIN, TUNE, H1, H2, or H3) prior to freezing.",
+  "frozen_at_utc": "2026-12-22T15:38:43Z",
+  "base_commit": "751c4e2d251b8dae037e484a322c7f10065408ba",
+  "python": "3.11.2",
+  "params": {
+    "min_pair_count": 20,
+    "q_denom": 10000,
+    "single_key_alphas": [
+      "prior",
+      1,
+      2,
+      5,
+      10,
+      20,
+      50,
+      100
+    ],
+    "bilat_alpha1": [
+      "prior",
+      2,
+      5,
+      10,
+      20,
+      50
+    ],
+    "bilat_alpha2": [
+      "none",
+      2,
+      10,
+      50
+    ],
+    "deals_count": 999,
+    "deals_seed_base": 20261222,
+    "strata_bins": 10,
+    "raw_particles": "不与为之乎也于於以凡则及哉可必所故无未焉矣者而若莫非其",
+    "gates": {
+      "H1_all_vs_B0_rel": "1/5",
+      "H1_all_vs_Bunordered_rel": "1/10",
+      "H1_all_vs_Bleft_abs": "1/100",
+      "H1_all_vs_Bright_abs": "1/100",
+      "H1_int_vs_Bunordered_rel": "1/20",
+      "H2_perm_p_max": "5/1000",
+      "H2_vs_Rmed_rel": "1/50",
+      "H3a_vs_PfuncA_rel": "1/100",
+      "H3b_vs_L12_ratio_max": "1005/1000"
+    }
+  },
+  "files_sha256": {
+    "empirical/linguistic/compositional-disambiguation-v1/PROTOCOL.md": "70f82dc1002e8710931692e6d77faa75081df098a8d3ccfd236b4711f471d533",
+    "empirical/linguistic/compositional-disambiguation-v1/INPUTS.json": "6f1d5cc08def395aaac2a798d92fcd5c88a2fa30afc3f051535ad66552af79b7",
+    "empirical/linguistic/compositional-disambiguation-v1/build_dataset.py": "a5ad06c3fef1873c068fcdbf745b604480eef2499744f6fdc82301cfc4cf8942",
+    "empirical/linguistic/compositional-disambiguation-v1/model.py": "9c75b349c01040074d6608277a19f7db887b0dd510b02258c4ed0f681d5ebad8",
+    "empirical/linguistic/compositional-disambiguation-v1/freeze.py": "b40f97d374c93496e99f2f42bb622cde161d4416bb859e71455948fd4d1da987",
+    "empirical/linguistic/compositional-disambiguation-v1/run.py": "5540f4031bfb0fd0cd0f737aaaee8543a126f4d65a91b010363209cb011c5f1e",
+    "empirical/linguistic/shared-roots-code-v1/build_inputs.py": "7525bb47e09f6cb2f905321a45a335e917e2910fa2a18f6a0f1ab89dc7a5aabd",
+    "empirical/linguistic/shared-roots-code-v1/fold.tsv": "eafd6627b241e64619ea4e4a1b6c7d3125be349bb320a932e3ff06cd2e5806a1",
+    "empirical/linguistic/shared-roots-code-v1/INPUTS.json": "ab7c63c22ef9aca188ef0de89bdd7f1d7451c93ed33f06e982c6955291c96ca1",
+    "wen/atlas/glyphs/01_unfolding_time.json": "f174716804d1ffa1791870d849e9ad1810971290849563004831bf26ac512fc5",
+    "wen/atlas/glyphs/02_observation_fiber.json": "76c542bc7e5fda4311c8c88d38bb086d4528880a438f40935b2204bebf30ed20",
+    "wen/atlas/glyphs/03_dissipation_viability.json": "5458ab165bd0cfd98ccd7ea423f95b0348b79f3a55770e3b724b86bc6eda1f37",
+    "wen/atlas/glyphs/04_boundary_gluing_feedback.json": "9f016699de2f51234a1ad3419ffd9009c1e0d8cba26249a6392a18b870538977",
+    "wen/atlas/glyphs/05_quant_learning_dynamics.json": "addac85b40b01d962274a61ea4d64545729a02bafe6be1ee7606db9f0a58512a",
+    "wen/atlas/glyphs/06_governance_timing_harmony.json": "05710a1617e94baaf9f1089981ba022b81da1a15dde44e2b14f4523ba9fe6fde",
+    "wen/atlas/glyphs/07_walls_logic_particles.json": "b4a43ddd1aaf20d280e3b2ace08caa20acdbee91508644e33f988326b5829fe3"
+  }
+}
