@@ -20,6 +20,7 @@ import Dao.Core.Structure.HorizonAtlas
 import Dao.Core.Structure.JointChoice
 import Dao.Core.Structure.MacroUnit
 import Dao.Core.Structure.OpenCarrierDynamics
+import Dao.Core.Structure.OpenRevision
 import Dao.Core.Structure.OrderAndCycles
 import Dao.Core.Structure.RecursiveUnit
 import Dao.Core.Structure.SelfReferenceBoundary

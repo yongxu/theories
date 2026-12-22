@@ -8,9 +8,9 @@
 
 ## Summary
 
-- Total `.lean` files under `formal/Dao/`: `277`
-- Axiom tiers: `187` strict `#[]`, `0` legacy `.injEq` exempt, `81` Mathlib 3-ax, `1` quarantined strict `#[]`
-- Lifecycle tiers: `98` `spine`, `171` `extension`, `1` `quarantined`, `7` `tooling`
+- Total `.lean` files under `formal/Dao/`: `278`
+- Axiom tiers: `188` strict `#[]`, `0` legacy `.injEq` exempt, `81` Mathlib 3-ax, `1` quarantined strict `#[]`
+- Lifecycle tiers: `99` `spine`, `171` `extension`, `1` `quarantined`, `7` `tooling`
 - Status headers (`STATUS YYYY-MM-DD`): `10` `retracted`, `6` `narrowed`
 - External pins: `10` `pilot-v2 frozen`, `19` `bridge-pinned`
 - Declaration-level contracts (`[[declaration_contracts]]`): `43`
@@ -98,6 +98,7 @@
 | [`Dao.Core.Structure.JointChoice`](Dao/Core/Structure/JointChoice.lean) | R0 Core | Structure | 0-ax strict `#[]` | — | spine | — |
 | [`Dao.Core.Structure.MacroUnit`](Dao/Core/Structure/MacroUnit.lean) | R0 Core | Structure | 0-ax strict `#[]` | — | spine | — |
 | [`Dao.Core.Structure.OpenCarrierDynamics`](Dao/Core/Structure/OpenCarrierDynamics.lean) | R0 Core | Structure | 0-ax strict `#[]` | — | spine | — |
+| [`Dao.Core.Structure.OpenRevision`](Dao/Core/Structure/OpenRevision.lean) | R0 Core | Structure | 0-ax strict `#[]` | — | spine | — |
 | [`Dao.Core.Structure.OrderAndCycles`](Dao/Core/Structure/OrderAndCycles.lean) | R0 Core | Structure | 0-ax strict `#[]` | — | spine | `bridge-pinned` |
 | [`Dao.Core.Structure.RecursiveUnit`](Dao/Core/Structure/RecursiveUnit.lean) | R0 Core | Structure | 0-ax strict `#[]` | — | spine | — |
 | [`Dao.Core.Structure.SelfReferenceBoundary`](Dao/Core/Structure/SelfReferenceBoundary.lean) | R0 Core | Structure | 0-ax strict `#[]` | — | spine | — |
