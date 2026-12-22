@@ -121,6 +121,10 @@ def build_parser() -> argparse.ArgumentParser:
     p_act = sub.add_parser(
         "check-action",
         help="Check an agent/tool action for provenance, oracle, and reversibility bounds.",
+        epilog=(
+            "Exit codes: 0 = ALLOW only; 1 = OBSTRUCTED; 2 = held (OPEN_LOCUS_CONFIRM, "
+            "RETRY_WITH_TAINT_DIFF) or bad input."
+        ),
     )
     p_act.add_argument("--action-type", required=True, help="Action name (e.g. write_file, delete_row).")
     p_act.add_argument("--target", required=True, help="Target path, table, or resource.")
@@ -859,6 +863,11 @@ def _cmd_reflect(args: argparse.Namespace) -> int:
     return 0
 
 
+def _action_exit_code(verdict: str) -> int:
+    """0 only for ALLOW, so a script that reads just the exit code never proceeds on a held action."""
+    return {"ALLOW": 0, "OBSTRUCTED": 1}.get(verdict, 2)
+
+
 def _cmd_check_action(args: argparse.Namespace) -> int:
     params = None
     if args.params_json:
@@ -879,9 +888,9 @@ def _cmd_check_action(args: argparse.Namespace) -> int:
     )
     if args.as_json:
         print(json.dumps(res.to_dict(), ensure_ascii=False, indent=2))
-        return 0
-    print(res.format_card())
-    return 0
+    else:
+        print(res.format_card())
+    return _action_exit_code(res.verdict)
 
 
 def _cmd_chat(args: argparse.Namespace) -> int:

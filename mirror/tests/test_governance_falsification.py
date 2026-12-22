@@ -191,8 +191,8 @@ class LiveWiredCliMcpWebUiTests(unittest.TestCase):
             text=True,
             env=env,
             timeout=10,
-            check=True,
         )
+        self.assertEqual(cli_act_proc.returncode, 2, cli_act_proc.stderr)
         cli_act = json.loads(cli_act_proc.stdout)
         self.assertEqual(cli_act["verdict"], "OPEN_LOCUS_CONFIRM")
         self.assertIn("CHILLING_PERMANENCE", cli_act["taint_diff"]["governance_flags"])

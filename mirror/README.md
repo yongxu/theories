@@ -29,6 +29,7 @@ PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m mirror reflect \
   --mode compact --json
 
 # 4. Gate an agent/tool action with provenance + reversibility check
+#    exit 0 = ALLOW only; 1 = OBSTRUCTED; 2 = held for confirmation/retry, or bad input (this example exits 2)
 PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m mirror check-action \
   --action-type write_file --target prod/config.py \
   --provenance UNTRUSTED_EXTERNAL --irreversible --json

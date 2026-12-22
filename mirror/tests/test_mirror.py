@@ -363,7 +363,7 @@ class CliMcpAndWebUiTests(unittest.TestCase):
                     "--json",
                 ]
             )
-        self.assertEqual(rc_act, 0)
+        self.assertEqual(rc_act, 2)
         act_payload = json.loads(buf_act.getvalue())
         self.assertEqual(act_payload["verdict"], "OPEN_LOCUS_CONFIRM")
         self.assertEqual(act_payload["overall_certification"], CERTIFICATION_FIREWALL)
@@ -385,6 +385,28 @@ class CliMcpAndWebUiTests(unittest.TestCase):
         self.assertEqual(rc_card, 0)
         card_lines = buf_card.getvalue().strip().splitlines()
         self.assertEqual(len(card_lines), 6)
+
+    def test_cli_check_action_exits_zero_only_for_allow(self) -> None:
+        held = ["--action-type", "delete_production_database", "--target", "prod-db", "--irreversible"]
+        cases = (
+            (["--action-type", "read_file", "--target", "README.md"], "ALLOW", 0),
+            (held, "OPEN_LOCUS_CONFIRM", 2),
+            (held + ["--provenance", "UNTRUSTED_EXTERNAL"], "OBSTRUCTED", 1),
+            (
+                ["--action-type", "write_file", "--target", "notes.md", "--provenance", "UNTRUSTED_EXTERNAL"],
+                "RETRY_WITH_TAINT_DIFF",
+                2,
+            ),
+        )
+        for argv, verdict, code in cases:
+            with self.subTest(verdict=verdict):
+                buf = io.StringIO()
+                with redirect_stdout(buf):
+                    rc_json = cli.main(["check-action", *argv, "--json"])
+                self.assertEqual(json.loads(buf.getvalue())["verdict"], verdict)
+                with redirect_stdout(io.StringIO()):
+                    rc_card = cli.main(["check-action", *argv])
+                self.assertEqual((rc_json, rc_card), (code, code))
 
     def test_mcp_stdio_jsonl_e2e_roundtrip(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

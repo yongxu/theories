@@ -97,8 +97,14 @@ def _legacy_tools_open_mirror_compat():
         (_tdir / "open_mirror" / "__init__.py").write_text(
             "from mirror import *  # noqa: F401,F403\n", encoding="utf-8"
         )
+        # The frozen harness runs check-action with check=True: it dates from when every verdict
+        # exited 0. Restore that here only. Bad input still fails, on the harness's stderr check.
         (_tdir / "open_mirror" / "__main__.py").write_text(
-            "from mirror.cli import main\nraise SystemExit(main())\n", encoding="utf-8"
+            "import sys\n"
+            "from mirror.cli import main\n"
+            "rc = main()\n"
+            "raise SystemExit(0 if sys.argv[1:2] == ['check-action'] and rc in (1, 2) else rc)\n",
+            encoding="utf-8",
         )
         (_tdir / "non_sovereign_mirror" / "__init__.py").write_text(
             "from mirror import *  # noqa: F401,F403\n", encoding="utf-8"
