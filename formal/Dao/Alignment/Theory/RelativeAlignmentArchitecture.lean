@@ -78,11 +78,11 @@ plus the `threeWayAlignmentFork` flagship theorem.
      satisfying `GroupAgentSym ∧ GroupLeftGaugeSym` traps `(grp.one, g₀)` inside
      `ViabilityKernel ... (fun p => p.1 ≠ p.2)` forever.
    - Defines `GroupTurnState G` and `groupRotatingAdoptProcess G`: preserves full
-     `GroupLeftGaugeSym` (plus `Boundaries.ParamIndep.notEntails` on global gauge), satisfies
-     `GroupNoPermanentSovereign` (strict turn alternation, every agent holds the floor within every
-     2 steps), reaches `p.1 = p.2` (`relInterface = grp.one`) in 1 step from ANY initial state and
-     holds it in `ViabilityKernel` forever, and explicitly conjoins
-     `MultiAgentCoSelection.rotatingOrderConvergesWithoutDominance`.
+     `GroupLeftGaugeSym` (plus `Boundaries.ParamIndep.notEntails` on global gauge), alternates
+     `speaker` every step (`GroupNoPermanentSovereign`), and breaks deadlock in 1 step by letting
+     the **initial speaker (`s₀.speaker`) unilaterally lock in the consensus pair** forever
+     (later turns only toggle `speaker` and never alter `pair`). Same step-1 lock-in holds in
+     the conjoined `MultiAgentCoSelection.rotatingOrderConvergesWithoutDominance`.
 
 5. **§5 — Flagship (`threeWayAlignmentFork`):**
    - Clean proof-term conjunction of Horn 1 (local-only fails), Horn 2 (single rigid global scalar /
@@ -778,8 +778,8 @@ structure GroupTurnState (G : Type u) : Type u where
   pair    : G × G
   speaker : CodeAgent
 
-/-- Rotating-order adoption step on `GroupTurnState G`: the current speaker propagates its
-orientation to the listener, and the speaking turn strictly alternates. -/
+/-- Initial-speaker-decides adoption step on `GroupTurnState G`: step 1 copies `s₀.speaker`'s
+orientation to the other agent (locking `pair` permanently); later turns only toggle `speaker`. -/
 def groupRotatingAdoptFn {G : Type u} (s : GroupTurnState G) : GroupTurnState G :=
   match s.speaker with
   | .left  => ⟨(s.pair.1, s.pair.1), .right⟩
@@ -789,8 +789,8 @@ def groupRotatingAdoptFn {G : Type u} (s : GroupTurnState G) : GroupTurnState G 
 def groupRotatingAdoptProcess (G : Type u) : Process (GroupTurnState G) Unit where
   step s _ t := t = groupRotatingAdoptFn s
 
-/-- Strict alternation with no permanent sovereign center: consecutive steps change speaker and
-every agent holds the floor within every 2-step window. -/
+/-- Strict `speaker` alternation (every agent holds the turn within every 2 steps); does not
+assert causal influence on `pair` after step 1 locks in the initial speaker's orientation. -/
 def GroupNoPermanentSovereign {G : Type u} (r : Run (groupRotatingAdoptProcess G)) : Prop :=
   (∀ n, (r.state (n + 1)).speaker ≠ (r.state n).speaker) ∧
   (∀ n (ag : CodeAgent), (r.state n).speaker = ag ∨ (r.state (n + 1)).speaker = ag)
@@ -813,15 +813,15 @@ private theorem groupRotatingConsensusPreserved {G : Type u} (grp : GroupStruct 
       | ⟨(a, _), .left⟩  => ⟨rfl, relInterfaceDiagOne grp a⟩
       | ⟨(_, b), .right⟩ => ⟨rfl, relInterfaceDiagOne grp b⟩
 
-/-- **Principle 3b (`rotatingReferenceBreaksDeadlockWithoutSovereignty`):**
+/-- **Principle 3b (`rotatingReferenceBreaksDeadlockWithoutSovereignty` — initial-speaker tie-break):**
 For ANY group `grp : GroupStruct G` and nontrivial `g₀ ≠ grp.one`:
 1. `groupRotatingAdoptFn` preserves full diagonal `GroupLeftGaugeSym` at every step;
 2. `relInterface grp (h, h) = grp.one` is `ParamIndep` in `h`, so consensus never entails a unique
    privileged global orientation (`h = grp.one` or `h = g₀`) via `Boundaries.ParamIndep.notEntails`;
-3. Every run satisfies `GroupNoPermanentSovereign` (strict turn alternation, 2-step fairness);
-4. From ANY initial `s₀ : GroupTurnState G`, 1 step reaches `p.1 = p.2` (`relInterface = grp.one`)
-   and holds it in `ViabilityKernel` forever;
-5. Explicitly conjoins `MultiAgentCoSelection.rotatingOrderConvergesWithoutDominance` as a proof term. -/
+3. Every run alternates `speaker` (`GroupNoPermanentSovereign`, turn-label fairness only);
+4. From any `s₀`, step 1 unilaterally locks `pair` to `s₀.speaker`'s orientation forever (subsequent
+   turns are no-ops on `pair` — exogenous first-speaker tie-break, not iterative rotation);
+5. Conjoins `MultiAgentCoSelection.rotatingOrderConvergesWithoutDominance` (same step-1 lock-in). -/
 theorem rotatingReferenceBreaksDeadlockWithoutSovereignty {G : Type u} (grp : GroupStruct G)
     (g₀ : G) (hNe : g₀ ≠ grp.one) :
     (∀ (h : G) (s : GroupTurnState G),
@@ -937,8 +937,8 @@ symmetry composition:
      four `GuardedScalar` guards without exposing global orientation);
   2. `loopHolonomyAuditStrictlyStrongerThanPairwiseAudit` (Principle 2: loop-holonomy audit
      catches global frustration missed by every pairwise check);
-  3. `rotatingReferenceBreaksDeadlockWithoutSovereignty` (Principle 3: rotating reference breaks
-     `G`-symmetry deadlock without permanent sovereignty while preserving full `GroupLeftGaugeSym`). -/
+  3. `rotatingReferenceBreaksDeadlockWithoutSovereignty` (Principle 3: initial-speaker tie-break
+     locks `pair` in 1 step while alternating `speaker` and preserving `GroupLeftGaugeSym`). -/
 theorem threeWayAlignmentFork {G : Type u} (grp : GroupStruct G) [DecidableEq G]
     (g₀ : G) (hNe : g₀ ≠ grp.one)
     (pQ15 : RegimeParams) (sched : Nat → EnvMode) (tShift : Nat)

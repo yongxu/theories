@@ -65,9 +65,9 @@ Proof-term-linked Rank-1 extension connecting `Dao.Core.Structure.SymmetryCompos
      `SymmetryComposition.pairLocalBlindToRelativeSymmetry` on `realBlindStatePlus` vs
      `realBlindStateMinus`.
    - `contactEchoInstantiatesMotherLaw`: packages `ℤ₂` flip on `Bool` and `FinDist Bool`
-     (preserving `ContactEcho.bath`), linking `ContactEcho.first true` vs `ContactEcho.first false`
-     (asynchronous flip `(true, false)`), `ContactEcho.accounting`, `ContactEcho.recovered`,
-     `ContactEcho.erased`, and `ContactEcho.echoSplit` directly to `SymmetryComposition`.
+     (preserving `ContactEcho.bath`), relates `ContactEcho.first true` / `first false` via the
+     async flip `(true, false)`, and re-exports `accounting`/`recovered`/`erased`/`echoSplit`;
+     note `symmetrizedBoolDist` is identically `fun _ => 1 / 2` (vacuous readout equality).
 
 ## Honest Scope, Assumptions & Boundaries (`DE-30`)
 
@@ -1287,7 +1287,7 @@ def finDistFlipSys : CarrierGroupSys Bool (FinDist Bool) where
       simp [pushMap, Dao.Core.Structure.SymmetryComposition.boolXorGroup,
         Dao.Core.Structure.GroupFactorization.boolXorGroup, boolXor]
 
-/-- `ℤ₂`-symmetrized distribution on `Bool`, invariant under `finDistFlipSys`. -/
+/-- Constant-`1/2` `ℤ₂`-symmetrized readout on `Bool` (since `d.w b + d.w (!b) = 1` by `d.sumEqOne`). -/
 def symmetrizedBoolDist (d : FinDist Bool) (b : Bool) : ℝ :=
   (d.w b + d.w (!b)) / 2
 
@@ -1297,12 +1297,12 @@ theorem finDistFlipLocalObsInv : LocalObsInv finDistFlipSys symmetrizedBoolDist 
   cases g <;> cases b <;>
     simp [finDistFlipSys, symmetrizedBoolDist, pushMap, boolXor] <;> ring
 
-/-- **§5b (Track 2 → `SymmetryComposition`):** `ContactEcho.first true` vs `ContactEcho.first false`
-arises from the asynchronous `ℤ₂` flip `(true, false)` acting on the initial product state
-`(diracDist false, bath)` (and commuting with `controlledFlip`), while `finDistFlipSys` preserves
-`ContactEcho.bath` identically and satisfies `LocalObsInv` for `symmetrizedBoolDist`, linking
-`ContactEcho.accounting`, `ContactEcho.recovered`, `ContactEcho.erased`, and `ContactEcho.echoSplit`
-directly to `SymmetryComposition.pairLocalBlindToRelativeSymmetry`. -/
+/-- **§5b (Track 2 → `SymmetryComposition`):** Relates `ContactEcho.first true` and `first false`
+via the asynchronous `ℤ₂` flip `(true, false)` on `(diracDist false, bath)`, shows `bath` is a
+`finDistFlipSys` fixed point, and re-exports `ContactEcho.accounting`, `recovered`, `erased`,
+and `echoSplit`. **Vacuity caveat:** `symmetrizedBoolDist d b = (d.w b + d.w (!b)) / 2 = 1 / 2`
+identically (by `d.sumEqOne`), so the `LocalObsInv` and final `pairLocalBlindToRelativeSymmetry`
+equality conjuncts hold vacuously for a constant readout rather than from `ContactEcho.report`. -/
 theorem contactEchoInstantiatesMotherLaw :
     LocalObsInv finDistFlipSys symmetrizedBoolDist ∧
     (∀ g : Bool, finDistFlipSys.act g bath = bath) ∧

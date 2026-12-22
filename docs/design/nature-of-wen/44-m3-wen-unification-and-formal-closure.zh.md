@@ -21,7 +21,7 @@
 5. **形式化深水区三大零公理新模块（全严格 `#[]`，`set_option genInjectivity false`，`core-isolated` + `Axioms.lean` 全通过）：**
    - [`Dao.Core.AdaptiveSerialSync`](../../../formal/Dao/Core/Communication/AdaptiveSerialSync.lean)（`180` 声明）：将 `NondetSerialSync` 升至有界自适应多轮 `DialogueTree`、构造 `adaptiveStrictlyBeatsBroadcastWitness`、证出分支时限充要边界与重叠噪声封堵，并通过 `Handoff.Covers` 保持自适应可恢复性；
    - [`Dao.Alignment.EndogenousLockIn`](../../../formal/Dao/Alignment/Theory/EndogenousLockIn.lean)（`132` 声明）：闭合 `Q4` 对称初态双人试验预算反馈锁定（`endogenousShockTriggersLockIn`）vs 高噪声/试验上限饱和消解（`highNoiseDissolvesLeadWitness` / `saturatedSearchPreventsLockIn`），嵌入 `CompoundingLockIn` 并以 `FiniteLog.splitPassesBad` 证出胜负计数盲区；
-   - [`Dao.Alignment.MultiAgentCoSelection`](../../../formal/Dao/Alignment/Theory/MultiAgentCoSelection.lean)（`302` 声明）：同文件证成 `Q10` 忠实局部放大违约生态底线 vs 有界 co-alignment 与 `独 ⊭`、`Q13` 双重对称不灭 vs 无主权轮转序共识收敛，以及 `Q15` 稳态「同」胜 vs 变境「和」存双向诚实分离。
+   - [`Dao.Alignment.MultiAgentCoSelection`](../../../formal/Dao/Alignment/Theory/MultiAgentCoSelection.lean)（`302` 声明）：同文件证成 `Q10` 忠实局部放大违约生态底线 vs 有界 co-alignment 与 `独 ⊭`、`Q13` 双重对称不灭 vs 首轮发言人破僵局（`rotatingAdoptFn` 在第 1 步将首轮发言人的符号锁死为双方共识，此后轮换仅切换 `speaker` 标签而不改变 `pair`，并非迭代式无主权协商收敛），以及 `Q15` 稳态「同」胜 vs 变境「和」存双向诚实分离。
 
 ---
 

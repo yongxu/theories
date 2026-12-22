@@ -118,7 +118,7 @@
 - *已收窄（并修正）的回答。* 归档的 `SharedCodes` 证明：既不特许任何形式、也不特许任何形成者的律，**永不**使对称的分歧相合（`never_agrees_of_both`）；约定之成要打破一个对称，中心、偏好之形与听取次序各是一途（[逐句对应 L215](../history/pieces/foundations-and-logic/theories/becoming/history/CHINESE-SOURCES-AND-BECOMING.md#L215)；Lean 在 `archive/v1-final`）。纯粹无特权的「和」，不足以自动收敛到同一根。这一结果 `Revises` 原猜想，而且它恰好是 Q14 的形式前身。
 - *对手解释。* 「和」的环境也许正是以某种不构成支配的方式打破对称（例如听取次序），猜想仍可在加上这一条后成立。
 - *什么会迫使改口。* 一个没有中心、没有偏好之形、听取次序也对称的交流模型，出现了收敛。
-- *现状补充（Round 3，基线之后；不改上表的基线判别）。* 现已重落主干 [`MultiAgentCoSelection.lean`](../formal/Dao/Alignment/Theory/MultiAgentCoSelection.lean) 第二部分（`#[]` 零公理，不依赖 `archive/v1-final`）：`symmetricRuleNeverBreaksDisagreement` 证出同时对主体交换与符号交换对称的规则把对称分歧永久留在 `ViabilityKernel` 内，而 `rotatingOrderConvergesWithoutDominance` 证明仅打破轮流发言次序（无常设中心与永久支配者）即可在有限步收敛。
+- *现状补充（Round 3，基线之后；不改上表的基线判别）。* 现已重落主干 [`MultiAgentCoSelection.lean`](../formal/Dao/Alignment/Theory/MultiAgentCoSelection.lean) 第二部分（`#[]` 零公理，不依赖 `archive/v1-final`）：`symmetricRuleNeverBreaksDisagreement` 证出同时对主体交换与符号交换对称的规则把对称分歧永久留在 `ViabilityKernel` 内，而 `rotatingOrderConvergesWithoutDominance` 证明给定首轮发言人即可在 1 步内由其符号锁死共识（此后 `speaker` 标签交替但不再改变 `pair`，本质为首轮发言人决胜，并非迭代式无主权协商收敛）。
 - *现状补充（Round 4B，穷举规则与丢包/乱序边界）。* [`q10-q13-q15-coselection-v1`](../empirical/agents/q10-q13-q15-coselection-v1/RESULTS.md) Part B 穷举全部 `256` 条确定性双符号规则（`4/4` 双对称死锁），并给出精确 `Fraction` 丢包退化曲线与异步乱序边界（无纪元围栏异步乱序 `DEFEATED`，单调纪元围栏 `11/12` 恢复）。
 
 **Q14 · 准则怎样形成。** 总纲：「要是问一个原来辨不清方向的生命怎样学会了辨路，读懂痕迹的也许还只有我们」（[#generation](../AGENTS.md#generation)）。关系之我母题也指出它的两个机制（环境选择行为模式、和的环境选择语言）从未接上，大同机制与关系本体之间「靠断言，不靠推导」（[L468–L470](../history/pieces/foundations-and-logic/theories/relational-self-and-datong/README.md#L468-L470)）。
