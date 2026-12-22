@@ -1461,9 +1461,12 @@
         "Dao.Alignment.Theory.GenesisSeamBridge.scalingTransitionPreservesParamIndep",
         "Dao.Alignment.Theory.GenesisSeamBridge.frozenReadoutCannotRecoverOrthogonalShift",
         "Dao.Alignment.Theory.GenesisSeamBridge.faithfulResidualAndTwoPaymentSolvencyIff",
-        "Dao.Alignment.Theory.GenesisSeamBridge.twoPaymentBankruptcyWitness"
+        "Dao.Alignment.Theory.GenesisSeamBridge.twoPaymentBankruptcyWitness",
+        "Dao.Alignment.Theory.GenesisSeamBridge.calmPrefixIndistinguishableIsolatedVsCoupled",
+        "Dao.Alignment.Theory.GenesisSeamBridge.truncatedSelfDropCollapsesCoupledSubstrate",
+        "Dao.Alignment.Theory.GenesisSeamBridge.coupledSelfBoundaryWitness"
       ],
-      "note": "D-ALN-060 GenesisSeamBridge (strict #[] zero-axiom, narrowed after Opus + Astra audit). Independent joint witnesses and conditional arithmetic bounds only; NOT a closed restoration loop or learning proof."
+      "note": "D-ALN-060 GenesisSeamBridge (strict #[] zero-axiom, narrowed after Opus + Astra audit). Independent joint witnesses and conditional arithmetic bounds only; NOT a closed restoration loop or learning proof. Part C adds truncated-self vs coupled-substrate continuation (no altruistic utility term; calm-prefix PrefixSplit 验 ⊭; uncoupled care remains normative 独 ⊭)."
     }
   ]
 }

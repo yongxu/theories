@@ -5,7 +5,7 @@
 - Leaf Lean modules covered: **276/276**
 - Import-only modules outside the leaf count: `Dao.Core.Kernel`, `Dao.Core.Spine`
 - Dynamics catalog entries: **229** (mapped: **220**, `unmapped_yet`: **9**)
-- Lean anchors verified: **1934/1934**
+- Lean anchors verified: **1940/1940**
 - Glyphs: **514** | Senses: **2110** | Compounds: **165** | Specimens: **20**
 - L3 Laws: **51** (`law_formula` 46, `wall_law` 2, `instance_binding` 3) | L4 Lowering Contracts: **6** (`L4_machine_refinement` 5, `L4_meta_index` 1)
 - Edges: intra **2154**, inter **1095**, sense→dynamic **1088**, dynamic_relations **380** (isolated dynamics: **0**)

@@ -1031,7 +1031,7 @@
       "formal/Dao/Alignment/Theory/EndogenousLockIn.lean": "8aacdfdd3870a7461a604bac2cd865878dd8129d52845c8b3eeae96b1b4d4a8f",
       "formal/Dao/Alignment/Theory/FormedSwitch.lean": "ccead1ac872ac0470d0d4c62b3d3005f10ee6b65340d42f4ae7e026d07f4a33a",
       "formal/Dao/Alignment/Theory/GenerationalHandoff.lean": "1f9e2560a75f69a4927f1105922f419276b1a9f89797d131d9e06521ab34553b",
-      "formal/Dao/Alignment/Theory/GenesisSeamBridge.lean": "405c150bdb3a3d5385809bddd14008acff5d49245e3c3f53d1708ca545c2bf68",
+      "formal/Dao/Alignment/Theory/GenesisSeamBridge.lean": "b3817f8bceb87cac677e269bd5731cbede7f7a55eb624801a5d8ff4004c7480e",
       "formal/Dao/Alignment/Theory/GuardedScalar.lean": "77369e631b48bfebb7647d629b885c50d4c75b098eea9661c221fe31ca7113cc",
       "formal/Dao/Alignment/Theory/HandoffReports.lean": "7aeb2457afd5c5e756efe83a05bf01ec94c39995ef6f16fd480b3d76671d94bb",
       "formal/Dao/Alignment/Theory/HiddenWiring.lean": "18651bb8d8183ef0dab1e4b868c9f150afbc7366c3a51cf24f6165fe7c927664",

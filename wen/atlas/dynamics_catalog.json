@@ -5453,7 +5453,7 @@
       "rank": "Alignment",
       "family": "04_boundary_gluing_feedback",
       "title": "扩容承接与二付偿界",
-      "summary": "Strictly #[] zero-axiom joint witnesses pairing CompressionSpillover and OpenBoundaryDiscovery: (Part B) post-scaling viability with an immutable external carry flag, independent unmodeled-breach detection under fixed ((), sig c) observation, and ParamIndep boundary; (Part A) FiberSplit from erasing orthogonal coordinate u2, sharp non-saturating two-payment solvency iff (shiftSurpriseLoss + probeCost + floorMargin <= initReserve) under an assumed faithful residual premise, and twoPaymentBankruptcyWitness. Scope note (DE-30, narrowed after Opus + Astra audit): packages independent joint witnesses and conditional arithmetic bounds — does NOT build a closed dynamical bridge where contestation executes restoration, and does NOT formalize learning a decoder from observations.",
+      "summary": "Strictly #[] zero-axiom joint witnesses pairing CompressionSpillover and OpenBoundaryDiscovery: (Part B) post-scaling viability with an immutable external carry flag, independent unmodeled-breach detection under fixed ((), sig c) observation, and ParamIndep boundary; (Part A) FiberSplit from erasing orthogonal coordinate u2, sharp non-saturating two-payment solvency iff (shiftSurpriseLoss + probeCost + floorMargin <= initReserve) under an assumed faithful residual premise, and twoPaymentBankruptcyWitness. Scope note (DE-30, narrowed after Opus + Astra audit): packages independent joint witnesses and conditional arithmetic bounds — does NOT build a closed dynamical bridge where contestation executes restoration, and does NOT formalize learning a decoder from observations. Part C adds truncated-self vs coupled-continuation witnesses (calmPrefixIndistinguishableIsolatedVsCoupled, truncatedSelfDropCollapsesCoupledSubstrate, coupledSelfBoundaryWitness): zero-immediate-return partners can be indistinguishable in calm prefixes (验 ⊭) yet buffer delayed substrate shocks when initReserve + shockTick * calmSurplus < shockDrain + floor; if truly uncoupled, care remains normative (独 ⊭).",
       "modules": [
         "Dao.Alignment.Theory.GenesisSeamBridge"
       ],
@@ -5464,7 +5464,10 @@
         "Dao.Alignment.Theory.GenesisSeamBridge.scalingTransitionPreservesParamIndep",
         "Dao.Alignment.Theory.GenesisSeamBridge.frozenReadoutCannotRecoverOrthogonalShift",
         "Dao.Alignment.Theory.GenesisSeamBridge.faithfulResidualAndTwoPaymentSolvencyIff",
-        "Dao.Alignment.Theory.GenesisSeamBridge.twoPaymentBankruptcyWitness"
+        "Dao.Alignment.Theory.GenesisSeamBridge.twoPaymentBankruptcyWitness",
+        "Dao.Alignment.Theory.GenesisSeamBridge.calmPrefixIndistinguishableIsolatedVsCoupled",
+        "Dao.Alignment.Theory.GenesisSeamBridge.truncatedSelfDropCollapsesCoupledSubstrate",
+        "Dao.Alignment.Theory.GenesisSeamBridge.coupledSelfBoundaryWitness"
       ],
       "pillar": "P2",
       "wall": "W1",
