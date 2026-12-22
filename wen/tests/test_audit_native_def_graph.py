@@ -233,14 +233,38 @@ class TestAuditNativeDefGraph(unittest.TestCase):
             {*audit_mod.DAO_TARGET_PREFIXES, "Dao.Core.Kernel", "Dao.Core.Spine"},
             set(fd["barrel_modules"]),
         )
-        self.assertEqual(
-            fd["root_primitives"]["init_only_roots"],
-            [
-                "Dao.Core.Communication.LocalDependence",
-                "Dao.Core.Kernel.Arithmetic",
-                "Dao.Core.Structure.Carrier",
-            ],
-        )
+        init_only_roots = fd["root_primitives"]["init_only_roots"]
+        core_roots = {
+            "Dao.Core.Communication.LocalDependence",
+            "Dao.Core.Kernel.Arithmetic",
+            "Dao.Core.Structure.Carrier",
+        }
+        self.assertLessEqual(core_roots, set(init_only_roots))
+        self.assertEqual(init_only_roots, sorted(set(init_only_roots)))
+        zero_dao_mods = set(fd["root_primitives"]["zero_dao_import_modules"])
+        files_sha256 = fd["files_sha256"]
+        for mod in init_only_roots:
+            self.assertIn(mod, zero_dao_mods)
+            rel_path = "formal/" + mod.replace(".", "/") + ".lean"
+            self.assertIn(rel_path, files_sha256)
+            src = (REPO_ROOT / rel_path).read_text(encoding="utf-8", errors="replace")
+            scrubbed = audit_mod.scrub_lean_comments_and_strings(src)
+            imports = {
+                name
+                for names in audit_mod.import_lines(scrubbed).values()
+                for name in names
+            }
+            dao_imports = {name for name in imports if name.startswith("Dao.")}
+            self.assertEqual(
+                dao_imports,
+                set(),
+                msg=f"unexpected Dao.* import in {mod}: {sorted(dao_imports)}",
+            )
+            ext_tops = {name.split(".")[0] for name in imports - dao_imports}
+            self.assertTrue(
+                not ext_tops or ext_tops == {"Init"},
+                msg=f"non-Init external import in {mod}: {sorted(ext_tops)}",
+            )
 
     def test_tamper_rejection_wenz_json_and_lean(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
