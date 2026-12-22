@@ -4,6 +4,677 @@
       "axioms": [
         {
           "axioms": [],
+          "theorem": "WenBridges.General.BeliefFilter.CoarsestProbeSeparatesSplitBridge.hProbeGlue"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.BeliefFilter.CoarsestProbeSeparatesSplitBridge.hSplitGlue"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.BeliefFilter.CoarsestProbeSeparatesSplitBridge.conclusionGlue"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.BeliefFilter.CoarsestProbeSeparatesSplitBridge.sigmaS"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.BeliefFilter.CoarsestProbeSeparatesSplitBridge.sigmaO"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.BeliefFilter.CoarsestProbeSeparatesSplitBridge.sigmaObs"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.BeliefFilter.CoarsestProbeSeparatesSplitBridge.sigmaP"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.BeliefFilter.CoarsestProbeSeparatesSplitBridge.sigmaProbe"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.BeliefFilter.CoarsestProbeSeparatesSplitBridge.falseIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.BeliefFilter.CoarsestProbeSeparatesSplitBridge.notIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.BeliefFilter.CoarsestProbeSeparatesSplitBridge.eqIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.BeliefFilter.CoarsestProbeSeparatesSplitBridge.andIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.BeliefFilter.CoarsestProbeSeparatesSplitBridge.existsIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.BeliefFilter.CoarsestProbeSeparatesSplitBridge.boolLeftInv"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.BeliefFilter.CoarsestProbeSeparatesSplitBridge.pairLeftInv"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.eqSymm"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.eqTrans"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.eqCongrArg"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.BeliefFilter.CoarsestProbeSeparatesSplitBridge.boolToDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.BeliefFilter.CoarsestProbeSeparatesSplitBridge.boolFromDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.BeliefFilter.CoarsestProbeSeparatesSplitBridge.boolRightInv"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.BeliefFilter.CoarsestProbeSeparatesSplitBridge.pairToDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.BeliefFilter.CoarsestProbeSeparatesSplitBridge.pairFromDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.BeliefFilter.CoarsestProbeSeparatesSplitBridge.pairRightInv"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.BeliefFilter.CoarsestProbeSeparatesSplitBridge.pairBoolToDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.BeliefFilter.CoarsestProbeSeparatesSplitBridge.pairBoolFromDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.BeliefFilter.CoarsestProbeSeparatesSplitBridge.extendEqIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.BeliefFilter.CoarsestProbeSeparatesSplitBridge.wenFromDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.BeliefFilter.CoarsestProbeSeparatesSplitBridge.wenStatementIsExport"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.BeliefFilter.CoarsestProbeSeparatesSplitBridge.daoStatementIsDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.BeliefFilter.CoarsestProbeSeparatesSplitBridge.daoFromWen"
+        }
+      ],
+      "bridge_theorems": {
+        "1_data_bridges": [
+          {
+            "lean_or_dao": "False",
+            "theorem": "WenBridges.General.BeliefFilter.CoarsestProbeSeparatesSplitBridge.falseIff",
+            "wen": "WenCone.bf_coarsest_probe_separates_split.DaoliKernelV2Export.False"
+          },
+          {
+            "lean_or_dao": "Not",
+            "theorem": "WenBridges.General.BeliefFilter.CoarsestProbeSeparatesSplitBridge.notIff",
+            "wen": "WenCone.bf_coarsest_probe_separates_split.DaoliKernelV2Export.Not"
+          },
+          {
+            "lean_or_dao": "Eq",
+            "theorem": "WenBridges.General.BeliefFilter.CoarsestProbeSeparatesSplitBridge.eqIff",
+            "wen": "WenCone.bf_coarsest_probe_separates_split.DaoliKernelV2Export.Eq"
+          },
+          {
+            "lean_or_dao": "And",
+            "theorem": "WenBridges.General.BeliefFilter.CoarsestProbeSeparatesSplitBridge.andIff",
+            "wen": "WenCone.bf_coarsest_probe_separates_split.DaoliKernelV2Export.And"
+          },
+          {
+            "lean_or_dao": "Exists",
+            "theorem": "WenBridges.General.BeliefFilter.CoarsestProbeSeparatesSplitBridge.existsIff",
+            "wen": "WenCone.bf_coarsest_probe_separates_split.DaoliKernelV2Export.Exists"
+          },
+          {
+            "lean_or_dao": "Bool",
+            "theorem": "WenBridges.General.BeliefFilter.CoarsestProbeSeparatesSplitBridge.boolLeftInv",
+            "wen": "WenCone.bf_coarsest_probe_separates_split.DaoliKernelV2Export.Bool"
+          },
+          {
+            "lean_or_dao": "Prod",
+            "theorem": "WenBridges.General.BeliefFilter.CoarsestProbeSeparatesSplitBridge.pairLeftInv",
+            "wen": "WenCone.bf_coarsest_probe_separates_split.DaoliKernelV2Export.sb_Pair"
+          }
+        ],
+        "1_helpers": [
+          "WenBridges.General.eqSymm",
+          "WenBridges.General.eqTrans",
+          "WenBridges.General.eqCongrArg",
+          "WenBridges.General.BeliefFilter.CoarsestProbeSeparatesSplitBridge.boolToDao",
+          "WenBridges.General.BeliefFilter.CoarsestProbeSeparatesSplitBridge.boolFromDao",
+          "WenBridges.General.BeliefFilter.CoarsestProbeSeparatesSplitBridge.boolRightInv",
+          "WenBridges.General.BeliefFilter.CoarsestProbeSeparatesSplitBridge.pairToDao",
+          "WenBridges.General.BeliefFilter.CoarsestProbeSeparatesSplitBridge.pairFromDao",
+          "WenBridges.General.BeliefFilter.CoarsestProbeSeparatesSplitBridge.pairRightInv",
+          "WenBridges.General.BeliefFilter.CoarsestProbeSeparatesSplitBridge.pairBoolToDao",
+          "WenBridges.General.BeliefFilter.CoarsestProbeSeparatesSplitBridge.pairBoolFromDao",
+          "WenBridges.General.BeliefFilter.CoarsestProbeSeparatesSplitBridge.extendEqIff"
+        ],
+        "2_wen_statement": "WenBridges.General.BeliefFilter.CoarsestProbeSeparatesSplitBridge.WenStatement",
+        "2_wen_statement_is_the_export": "WenBridges.General.BeliefFilter.CoarsestProbeSeparatesSplitBridge.wenStatementIsExport",
+        "3_dao_statement": "WenBridges.General.BeliefFilter.CoarsestProbeSeparatesSplitBridge.DaoStatement",
+        "3_dao_statement_is_dao": "WenBridges.General.BeliefFilter.CoarsestProbeSeparatesSplitBridge.daoStatementIsDao",
+        "4_conclusion_glue": "WenBridges.General.BeliefFilter.CoarsestProbeSeparatesSplitBridge.conclusionGlue",
+        "4_premise_glue": [
+          "WenBridges.General.BeliefFilter.CoarsestProbeSeparatesSplitBridge.hProbeGlue",
+          "WenBridges.General.BeliefFilter.CoarsestProbeSeparatesSplitBridge.hSplitGlue"
+        ],
+        "4_substitution": [
+          "WenBridges.General.BeliefFilter.CoarsestProbeSeparatesSplitBridge.sigmaS",
+          "WenBridges.General.BeliefFilter.CoarsestProbeSeparatesSplitBridge.sigmaO",
+          "WenBridges.General.BeliefFilter.CoarsestProbeSeparatesSplitBridge.sigmaObs",
+          "WenBridges.General.BeliefFilter.CoarsestProbeSeparatesSplitBridge.sigmaP",
+          "WenBridges.General.BeliefFilter.CoarsestProbeSeparatesSplitBridge.sigmaProbe"
+        ],
+        "5_transports": {
+          "dao_from_wen": "WenBridges.General.BeliefFilter.CoarsestProbeSeparatesSplitBridge.daoFromWen",
+          "wen_from_dao": "WenBridges.General.BeliefFilter.CoarsestProbeSeparatesSplitBridge.wenFromDao"
+        }
+      },
+      "correspondence": {
+        "direction": "both",
+        "grade": "c",
+        "relation": "instance",
+        "specialised": "exact bidirectional equivalence over False/Not/Eq/And/Exists/Bool/Prod bijections",
+        "substitution": [
+          {
+            "dao_binder": "S",
+            "dao_index": 0,
+            "substitution": "WenBridges.General.BeliefFilter.CoarsestProbeSeparatesSplitBridge.sigmaS",
+            "term": "S"
+          },
+          {
+            "dao_binder": "O",
+            "dao_index": 1,
+            "substitution": "WenBridges.General.BeliefFilter.CoarsestProbeSeparatesSplitBridge.sigmaO",
+            "term": "O"
+          },
+          {
+            "dao_binder": "obs",
+            "dao_index": 2,
+            "substitution": "WenBridges.General.BeliefFilter.CoarsestProbeSeparatesSplitBridge.sigmaObs",
+            "term": "obs"
+          },
+          {
+            "dao_binder": "P",
+            "dao_index": 3,
+            "substitution": "WenBridges.General.BeliefFilter.CoarsestProbeSeparatesSplitBridge.sigmaP",
+            "term": "P"
+          },
+          {
+            "dao_binder": "probe",
+            "dao_index": 4,
+            "substitution": "WenBridges.General.BeliefFilter.CoarsestProbeSeparatesSplitBridge.sigmaProbe",
+            "term": "fun s => boolToDao (probe s)"
+          }
+        ]
+      },
+      "dao": {
+        "file": "formal/Dao/Core/Kernel/BeliefFilter.lean",
+        "name": "Dao.Core.Kernel.BeliefFilter.coarsestProbeSeparatesSplit",
+        "source_sha256": "caee8b75e52fb985934c548a197ec3f50d9f1033d85c491f7f58cd32ec6367f0"
+      },
+      "export_sha256": "df69e1125ffee9a1ea25f59a9567d45e0d29e5719de449d72afeee91a6a5a336",
+      "guard": {
+        "bidirectional_dao_from_wen_checked": true,
+        "conclusion_glue_uses_dao_conclusion": true,
+        "conclusion_glue_wen_premises_used": [
+          "#5",
+          "#6"
+        ],
+        "entries_match_both_telescopes": true,
+        "glue_reaches_no_outside_theorem": true,
+        "glue_types_match_substitution_and_entries": true,
+        "outside_theorems_reached_only_through_the_statements_vocabulary": [],
+        "statements_match_theorem_types": true,
+        "transport_states_wen_statement_and_uses_dao_theorem": true
+      },
+      "id": "bf_coarsest_probe_separates_split",
+      "print_axioms_clean": 17,
+      "source": "wen/bridges/general/BeliefFilterBridge.lean",
+      "status": "verified (grade c, instance; direction both)",
+      "wen": {
+        "exported_as": "WenCone.bf_coarsest_probe_separates_split.DaoliKernelV2Export.bf_coarsest_probe_separates_split",
+        "file": "wen/examples/general/canon_05_shengsheng_boundary.gwen",
+        "name_en": "bf_coarsest_probe_separates_split",
+        "name_zh": "最粗探针分分裂",
+        "unit": "DAO-CANON-05-SHENGSHENG-BOUNDARY"
+      }
+    },
+    {
+      "axioms": [
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.BeliefFilter.HistoryLosslessIffBridge.conclusionGlue"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.BeliefFilter.HistoryLosslessIffBridge.sigmaS"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.BeliefFilter.HistoryLosslessIffBridge.sigmaA"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.BeliefFilter.HistoryLosslessIffBridge.sigmaO"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.BeliefFilter.HistoryLosslessIffBridge.sigmaG"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.BeliefFilter.HistoryLosslessIffBridge.sigmaLowerA"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.BeliefFilter.HistoryLosslessIffBridge.eqIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.BeliefFilter.HistoryLosslessIffBridge.andIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.BeliefFilter.HistoryLosslessIffBridge.existsIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.BeliefFilter.HistoryLosslessIffBridge.obsStepToDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.BeliefFilter.HistoryLosslessIffBridge.obsStepFromDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.BeliefFilter.HistoryLosslessIffBridge.fiberNextIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.BeliefFilter.HistoryLosslessIffBridge.revFiberIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.BeliefFilter.HistoryLosslessIffBridge.wenFromDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.BeliefFilter.HistoryLosslessIffBridge.wenStatementIsExport"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.BeliefFilter.HistoryLosslessIffBridge.daoStatementIsDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.BeliefFilter.HistoryLosslessIffBridge.daoFromWen"
+        }
+      ],
+      "bridge_theorems": {
+        "1_data_bridges": [
+          {
+            "lean_or_dao": "Eq",
+            "theorem": "WenBridges.General.BeliefFilter.HistoryLosslessIffBridge.eqIff",
+            "wen": "WenCone.bf_history_lossless_iff.DaoliKernelV2Export.Eq"
+          },
+          {
+            "lean_or_dao": "And",
+            "theorem": "WenBridges.General.BeliefFilter.HistoryLosslessIffBridge.andIff",
+            "wen": "WenCone.bf_history_lossless_iff.DaoliKernelV2Export.And"
+          },
+          {
+            "lean_or_dao": "Exists",
+            "theorem": "WenBridges.General.BeliefFilter.HistoryLosslessIffBridge.existsIff",
+            "wen": "WenCone.bf_history_lossless_iff.DaoliKernelV2Export.Exists"
+          },
+          {
+            "lean_or_dao": "Dao.Core.Kernel.BeliefFilter.ObsStep",
+            "theorem": "WenBridges.General.BeliefFilter.HistoryLosslessIffBridge.obsStepToDao",
+            "wen": "WenCone.bf_history_lossless_iff.DaoliKernelV2Export.sb_ObsStep"
+          }
+        ],
+        "1_helpers": [
+          "WenBridges.General.BeliefFilter.HistoryLosslessIffBridge.obsStepFromDao",
+          "WenBridges.General.BeliefFilter.HistoryLosslessIffBridge.fiberNextIff",
+          "WenBridges.General.BeliefFilter.HistoryLosslessIffBridge.revFiberIff"
+        ],
+        "2_wen_statement": "WenBridges.General.BeliefFilter.HistoryLosslessIffBridge.WenStatement",
+        "2_wen_statement_is_the_export": "WenBridges.General.BeliefFilter.HistoryLosslessIffBridge.wenStatementIsExport",
+        "3_dao_statement": "WenBridges.General.BeliefFilter.HistoryLosslessIffBridge.DaoStatement",
+        "3_dao_statement_is_dao": "WenBridges.General.BeliefFilter.HistoryLosslessIffBridge.daoStatementIsDao",
+        "4_conclusion_glue": "WenBridges.General.BeliefFilter.HistoryLosslessIffBridge.conclusionGlue",
+        "4_premise_glue": [],
+        "4_substitution": [
+          "WenBridges.General.BeliefFilter.HistoryLosslessIffBridge.sigmaS",
+          "WenBridges.General.BeliefFilter.HistoryLosslessIffBridge.sigmaA",
+          "WenBridges.General.BeliefFilter.HistoryLosslessIffBridge.sigmaO",
+          "WenBridges.General.BeliefFilter.HistoryLosslessIffBridge.sigmaG",
+          "WenBridges.General.BeliefFilter.HistoryLosslessIffBridge.sigmaLowerA"
+        ],
+        "5_transports": {
+          "dao_from_wen": "WenBridges.General.BeliefFilter.HistoryLosslessIffBridge.daoFromWen",
+          "wen_from_dao": "WenBridges.General.BeliefFilter.HistoryLosslessIffBridge.wenFromDao"
+        }
+      },
+      "correspondence": {
+        "direction": "both",
+        "grade": "c",
+        "relation": "instance",
+        "specialised": "exact bidirectional history-lossless criterion equivalence over Eq/And/Exists/ObsStep bijections",
+        "substitution": [
+          {
+            "dao_binder": "S",
+            "dao_index": 0,
+            "substitution": "WenBridges.General.BeliefFilter.HistoryLosslessIffBridge.sigmaS",
+            "term": "S"
+          },
+          {
+            "dao_binder": "A",
+            "dao_index": 1,
+            "substitution": "WenBridges.General.BeliefFilter.HistoryLosslessIffBridge.sigmaA",
+            "term": "A"
+          },
+          {
+            "dao_binder": "O",
+            "dao_index": 2,
+            "substitution": "WenBridges.General.BeliefFilter.HistoryLosslessIffBridge.sigmaO",
+            "term": "O"
+          },
+          {
+            "dao_binder": "G",
+            "dao_index": 3,
+            "substitution": "WenBridges.General.BeliefFilter.HistoryLosslessIffBridge.sigmaG",
+            "term": "obsStepToDao G"
+          },
+          {
+            "dao_binder": "a",
+            "dao_index": 4,
+            "substitution": "WenBridges.General.BeliefFilter.HistoryLosslessIffBridge.sigmaLowerA",
+            "term": "a"
+          }
+        ]
+      },
+      "dao": {
+        "file": "formal/Dao/Core/Kernel/BeliefFilter.lean",
+        "name": "Dao.Core.Kernel.BeliefFilter.historyLosslessIff",
+        "source_sha256": "caee8b75e52fb985934c548a197ec3f50d9f1033d85c491f7f58cd32ec6367f0"
+      },
+      "export_sha256": "df69e1125ffee9a1ea25f59a9567d45e0d29e5719de449d72afeee91a6a5a336",
+      "guard": {
+        "bidirectional_dao_from_wen_checked": true,
+        "conclusion_glue_uses_dao_conclusion": true,
+        "conclusion_glue_wen_premises_used": [],
+        "entries_match_both_telescopes": true,
+        "glue_reaches_no_outside_theorem": true,
+        "glue_types_match_substitution_and_entries": true,
+        "outside_theorems_reached_only_through_the_statements_vocabulary": [],
+        "statements_match_theorem_types": true,
+        "transport_states_wen_statement_and_uses_dao_theorem": true
+      },
+      "id": "bf_history_lossless_iff",
+      "print_axioms_clean": 17,
+      "source": "wen/bridges/general/BeliefFilterBridge.lean",
+      "status": "verified (grade c, instance; direction both)",
+      "wen": {
+        "exported_as": "WenCone.bf_history_lossless_iff.DaoliKernelV2Export.bf_history_lossless_iff",
+        "file": "wen/examples/general/canon_05_shengsheng_boundary.gwen",
+        "name_en": "bf_history_lossless_iff",
+        "name_zh": "无损史充要",
+        "unit": "DAO-CANON-05-SHENGSHENG-BOUNDARY"
+      }
+    },
+    {
+      "axioms": [
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.BeliefFilter.PostSubIffPreBridge.conclusionGlue"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.BeliefFilter.PostSubIffPreBridge.sigmaS"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.BeliefFilter.PostSubIffPreBridge.sigmaA"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.BeliefFilter.PostSubIffPreBridge.sigmaO"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.BeliefFilter.PostSubIffPreBridge.sigmaG"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.BeliefFilter.PostSubIffPreBridge.sigmaLowerA"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.BeliefFilter.PostSubIffPreBridge.sigmaLowerO"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.BeliefFilter.PostSubIffPreBridge.sigmaB"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.BeliefFilter.PostSubIffPreBridge.sigmaX"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.BeliefFilter.PostSubIffPreBridge.eqIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.BeliefFilter.PostSubIffPreBridge.andIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.BeliefFilter.PostSubIffPreBridge.existsIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.BeliefFilter.PostSubIffPreBridge.obsStepToDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.BeliefFilter.PostSubIffPreBridge.obsStepFromDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.BeliefFilter.PostSubIffPreBridge.beliefNextIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.BeliefFilter.PostSubIffPreBridge.preObsIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.BeliefFilter.PostSubIffPreBridge.wenFromDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.BeliefFilter.PostSubIffPreBridge.wenStatementIsExport"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.BeliefFilter.PostSubIffPreBridge.daoStatementIsDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.BeliefFilter.PostSubIffPreBridge.daoFromWen"
+        }
+      ],
+      "bridge_theorems": {
+        "1_data_bridges": [
+          {
+            "lean_or_dao": "Eq",
+            "theorem": "WenBridges.General.BeliefFilter.PostSubIffPreBridge.eqIff",
+            "wen": "WenCone.bf_post_sub_iff_pre.DaoliKernelV2Export.Eq"
+          },
+          {
+            "lean_or_dao": "And",
+            "theorem": "WenBridges.General.BeliefFilter.PostSubIffPreBridge.andIff",
+            "wen": "WenCone.bf_post_sub_iff_pre.DaoliKernelV2Export.And"
+          },
+          {
+            "lean_or_dao": "Exists",
+            "theorem": "WenBridges.General.BeliefFilter.PostSubIffPreBridge.existsIff",
+            "wen": "WenCone.bf_post_sub_iff_pre.DaoliKernelV2Export.Exists"
+          },
+          {
+            "lean_or_dao": "Dao.Core.Kernel.BeliefFilter.ObsStep",
+            "theorem": "WenBridges.General.BeliefFilter.PostSubIffPreBridge.obsStepToDao",
+            "wen": "WenCone.bf_post_sub_iff_pre.DaoliKernelV2Export.sb_ObsStep"
+          }
+        ],
+        "1_helpers": [
+          "WenBridges.General.BeliefFilter.PostSubIffPreBridge.obsStepFromDao",
+          "WenBridges.General.BeliefFilter.PostSubIffPreBridge.beliefNextIff",
+          "WenBridges.General.BeliefFilter.PostSubIffPreBridge.preObsIff"
+        ],
+        "2_wen_statement": "WenBridges.General.BeliefFilter.PostSubIffPreBridge.WenStatement",
+        "2_wen_statement_is_the_export": "WenBridges.General.BeliefFilter.PostSubIffPreBridge.wenStatementIsExport",
+        "3_dao_statement": "WenBridges.General.BeliefFilter.PostSubIffPreBridge.DaoStatement",
+        "3_dao_statement_is_dao": "WenBridges.General.BeliefFilter.PostSubIffPreBridge.daoStatementIsDao",
+        "4_conclusion_glue": "WenBridges.General.BeliefFilter.PostSubIffPreBridge.conclusionGlue",
+        "4_premise_glue": [],
+        "4_substitution": [
+          "WenBridges.General.BeliefFilter.PostSubIffPreBridge.sigmaS",
+          "WenBridges.General.BeliefFilter.PostSubIffPreBridge.sigmaA",
+          "WenBridges.General.BeliefFilter.PostSubIffPreBridge.sigmaO",
+          "WenBridges.General.BeliefFilter.PostSubIffPreBridge.sigmaG",
+          "WenBridges.General.BeliefFilter.PostSubIffPreBridge.sigmaLowerA",
+          "WenBridges.General.BeliefFilter.PostSubIffPreBridge.sigmaLowerO",
+          "WenBridges.General.BeliefFilter.PostSubIffPreBridge.sigmaB",
+          "WenBridges.General.BeliefFilter.PostSubIffPreBridge.sigmaX"
+        ],
+        "5_transports": {
+          "dao_from_wen": "WenBridges.General.BeliefFilter.PostSubIffPreBridge.daoFromWen",
+          "wen_from_dao": "WenBridges.General.BeliefFilter.PostSubIffPreBridge.wenFromDao"
+        }
+      },
+      "correspondence": {
+        "direction": "both",
+        "grade": "c",
+        "relation": "instance",
+        "specialised": "exact bidirectional Galois adjunction equivalence over Eq/And/Exists/ObsStep bijections",
+        "substitution": [
+          {
+            "dao_binder": "S",
+            "dao_index": 0,
+            "substitution": "WenBridges.General.BeliefFilter.PostSubIffPreBridge.sigmaS",
+            "term": "S"
+          },
+          {
+            "dao_binder": "A",
+            "dao_index": 1,
+            "substitution": "WenBridges.General.BeliefFilter.PostSubIffPreBridge.sigmaA",
+            "term": "A"
+          },
+          {
+            "dao_binder": "O",
+            "dao_index": 2,
+            "substitution": "WenBridges.General.BeliefFilter.PostSubIffPreBridge.sigmaO",
+            "term": "O"
+          },
+          {
+            "dao_binder": "G",
+            "dao_index": 3,
+            "substitution": "WenBridges.General.BeliefFilter.PostSubIffPreBridge.sigmaG",
+            "term": "obsStepToDao G"
+          },
+          {
+            "dao_binder": "a",
+            "dao_index": 4,
+            "substitution": "WenBridges.General.BeliefFilter.PostSubIffPreBridge.sigmaLowerA",
+            "term": "a"
+          },
+          {
+            "dao_binder": "o",
+            "dao_index": 5,
+            "substitution": "WenBridges.General.BeliefFilter.PostSubIffPreBridge.sigmaLowerO",
+            "term": "o"
+          },
+          {
+            "dao_binder": "B",
+            "dao_index": 6,
+            "substitution": "WenBridges.General.BeliefFilter.PostSubIffPreBridge.sigmaB",
+            "term": "B"
+          },
+          {
+            "dao_binder": "X",
+            "dao_index": 7,
+            "substitution": "WenBridges.General.BeliefFilter.PostSubIffPreBridge.sigmaX",
+            "term": "X"
+          }
+        ]
+      },
+      "dao": {
+        "file": "formal/Dao/Core/Kernel/BeliefFilter.lean",
+        "name": "Dao.Core.Kernel.BeliefFilter.beliefForwardPostSubIffPre",
+        "source_sha256": "caee8b75e52fb985934c548a197ec3f50d9f1033d85c491f7f58cd32ec6367f0"
+      },
+      "export_sha256": "df69e1125ffee9a1ea25f59a9567d45e0d29e5719de449d72afeee91a6a5a336",
+      "guard": {
+        "bidirectional_dao_from_wen_checked": true,
+        "conclusion_glue_uses_dao_conclusion": true,
+        "conclusion_glue_wen_premises_used": [],
+        "entries_match_both_telescopes": true,
+        "glue_reaches_no_outside_theorem": true,
+        "glue_types_match_substitution_and_entries": true,
+        "outside_theorems_reached_only_through_the_statements_vocabulary": [],
+        "statements_match_theorem_types": true,
+        "transport_states_wen_statement_and_uses_dao_theorem": true
+      },
+      "id": "bf_post_sub_iff_pre",
+      "print_axioms_clean": 17,
+      "source": "wen/bridges/general/BeliefFilterBridge.lean",
+      "status": "verified (grade c, instance; direction both)",
+      "wen": {
+        "exported_as": "WenCone.bf_post_sub_iff_pre.DaoliKernelV2Export.bf_post_sub_iff_pre",
+        "file": "wen/examples/general/canon_05_shengsheng_boundary.gwen",
+        "name_en": "bf_post_sub_iff_pre",
+        "name_zh": "信前推含即前件",
+        "unit": "DAO-CANON-05-SHENGSHENG-BOUNDARY"
+      }
+    },
+    {
+      "axioms": [
+        {
+          "axioms": [],
           "theorem": "WenBridges.General.AlignmentCanonBridge.BlindSuccessConsumesBaseBridge.hFloorPosGlue"
         },
         {
@@ -262,7 +933,7 @@
         "name": "Dao.Alignment.Theory.MultiSeasonRegen.singleSeasonLogSplitsMultiSeasonFate",
         "source_sha256": "4430f96edb0b9024d78111a1c8ec2169a08499b5770dd0e58f4548dc083761df"
       },
-      "export_sha256": "65ba2a41ba22bbc316f829e0e266a6ff5c98e919fb618a9ca2a877f905bb7e93",
+      "export_sha256": "df69e1125ffee9a1ea25f59a9567d45e0d29e5719de449d72afeee91a6a5a336",
       "guard": {
         "bidirectional_dao_from_wen_checked": false,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -597,7 +1268,7 @@
         "name": "Dao.Alignment.Theory.BrakeReview.belowQuorumStays",
         "source_sha256": "0a87edee99971d7c63f3db071b29142e63ed049805d20a587ec1002a381e25c4"
       },
-      "export_sha256": "65ba2a41ba22bbc316f829e0e266a6ff5c98e919fb618a9ca2a877f905bb7e93",
+      "export_sha256": "df69e1125ffee9a1ea25f59a9567d45e0d29e5719de449d72afeee91a6a5a336",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -979,7 +1650,7 @@
         "name": "Dao.Alignment.Theory.CompatCore.dueFloorForcesDischargeByDeadline",
         "source_sha256": "14c38566fd7f6ab0199d49276c385ec55713874c06b1a90d7332a30ba4f37b41"
       },
-      "export_sha256": "65ba2a41ba22bbc316f829e0e266a6ff5c98e919fb618a9ca2a877f905bb7e93",
+      "export_sha256": "df69e1125ffee9a1ea25f59a9567d45e0d29e5719de449d72afeee91a6a5a336",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -1355,7 +2026,7 @@
         "name": "Dao.Alignment.Theory.TimelyObservation.lateProbeRefutesCorrection",
         "source_sha256": "592330acb2815e4e669ba3b035e56805d3328cd8cdaeb258543a22343083cb0b"
       },
-      "export_sha256": "65ba2a41ba22bbc316f829e0e266a6ff5c98e919fb618a9ca2a877f905bb7e93",
+      "export_sha256": "df69e1125ffee9a1ea25f59a9567d45e0d29e5719de449d72afeee91a6a5a336",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -1645,7 +2316,7 @@
         "name": "Dao.Alignment.Theory.CompatCore.rectangularConflictRefutesCompat",
         "source_sha256": "14c38566fd7f6ab0199d49276c385ec55713874c06b1a90d7332a30ba4f37b41"
       },
-      "export_sha256": "65ba2a41ba22bbc316f829e0e266a6ff5c98e919fb618a9ca2a877f905bb7e93",
+      "export_sha256": "df69e1125ffee9a1ea25f59a9567d45e0d29e5719de449d72afeee91a6a5a336",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -2054,7 +2725,7 @@
         "name": "Dao.Core.Communication.AdaptiveSerialSync.adaptiveSyncIffJointNonVacReset",
         "source_sha256": "6901cab29f2bc41418921094b31b3a90226a34ed1eeeac4c5698cab6cde34404"
       },
-      "export_sha256": "65ba2a41ba22bbc316f829e0e266a6ff5c98e919fb618a9ca2a877f905bb7e93",
+      "export_sha256": "df69e1125ffee9a1ea25f59a9567d45e0d29e5719de449d72afeee91a6a5a336",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -2272,7 +2943,7 @@
         "name": "Dao.Core.Communication.SerialStream.bareStreamExactIffKeyIndep",
         "source_sha256": "2a5e8d613dcdf85533dd94ca97f94489a2f8be982824e8483ef4c91bf91175ad"
       },
-      "export_sha256": "65ba2a41ba22bbc316f829e0e266a6ff5c98e919fb618a9ca2a877f905bb7e93",
+      "export_sha256": "df69e1125ffee9a1ea25f59a9567d45e0d29e5719de449d72afeee91a6a5a336",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -2614,7 +3285,7 @@
         "name": "Dao.Core.Communication.LocalDependence.oneChangeIff",
         "source_sha256": "ba984cd4e5116f7d217cbcaadc5188f4a360ee6bb1cd5cb6f246053a0693de78"
       },
-      "export_sha256": "65ba2a41ba22bbc316f829e0e266a6ff5c98e919fb618a9ca2a877f905bb7e93",
+      "export_sha256": "df69e1125ffee9a1ea25f59a9567d45e0d29e5719de449d72afeee91a6a5a336",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -2913,7 +3584,7 @@
         "name": "Dao.Core.Communication.OperatorGenesis.probeOfDistinguishingWord",
         "source_sha256": "46b296cab6c0ebe4ab9ae20ea156ecfedc0484ca1a2c8d7597a9f9d7de4f757f"
       },
-      "export_sha256": "65ba2a41ba22bbc316f829e0e266a6ff5c98e919fb618a9ca2a877f905bb7e93",
+      "export_sha256": "df69e1125ffee9a1ea25f59a9567d45e0d29e5719de449d72afeee91a6a5a336",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -3170,7 +3841,7 @@
         "name": "Dao.Core.Communication.OperatorGenesis.sameIffAllWordObsEq",
         "source_sha256": "46b296cab6c0ebe4ab9ae20ea156ecfedc0484ca1a2c8d7597a9f9d7de4f757f"
       },
-      "export_sha256": "65ba2a41ba22bbc316f829e0e266a6ff5c98e919fb618a9ca2a877f905bb7e93",
+      "export_sha256": "df69e1125ffee9a1ea25f59a9567d45e0d29e5719de449d72afeee91a6a5a336",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -3568,7 +4239,7 @@
         "name": "Dao.Core.Communication.LocalDependence.sufficientIff",
         "source_sha256": "ba984cd4e5116f7d217cbcaadc5188f4a360ee6bb1cd5cb6f246053a0693de78"
       },
-      "export_sha256": "65ba2a41ba22bbc316f829e0e266a6ff5c98e919fb618a9ca2a877f905bb7e93",
+      "export_sha256": "df69e1125ffee9a1ea25f59a9567d45e0d29e5719de449d72afeee91a6a5a336",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -3877,7 +4548,7 @@
         "name": "Dao.Core.Communication.SerialStream.syncedIffJointReset",
         "source_sha256": "2a5e8d613dcdf85533dd94ca97f94489a2f8be982824e8483ef4c91bf91175ad"
       },
-      "export_sha256": "65ba2a41ba22bbc316f829e0e266a6ff5c98e919fb618a9ca2a877f905bb7e93",
+      "export_sha256": "df69e1125ffee9a1ea25f59a9567d45e0d29e5719de449d72afeee91a6a5a336",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -4196,7 +4867,7 @@
         "name": "Dao.Core.Dissipation.ReservePool.concurrentDrainBreachesFloor",
         "source_sha256": "5ac3304a5be853ba3ec1d5747f4b0cb93b89e42bac57adf9898bdc35f9e27896"
       },
-      "export_sha256": "65ba2a41ba22bbc316f829e0e266a6ff5c98e919fb618a9ca2a877f905bb7e93",
+      "export_sha256": "df69e1125ffee9a1ea25f59a9567d45e0d29e5719de449d72afeee91a6a5a336",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -4433,7 +5104,7 @@
         "name": "Dao.Core.Dissipation.Deadlines.CutAt.iffLt",
         "source_sha256": "bef5d907b4311fd2ef09ce9f86fa88bf8e7651b646713ad483b732ed29d48054"
       },
-      "export_sha256": "65ba2a41ba22bbc316f829e0e266a6ff5c98e919fb618a9ca2a877f905bb7e93",
+      "export_sha256": "df69e1125ffee9a1ea25f59a9567d45e0d29e5719de449d72afeee91a6a5a336",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -4677,7 +5348,7 @@
         "name": "Dao.Core.Dissipation.Deadlines.CutAt.unique",
         "source_sha256": "bef5d907b4311fd2ef09ce9f86fa88bf8e7651b646713ad483b732ed29d48054"
       },
-      "export_sha256": "65ba2a41ba22bbc316f829e0e266a6ff5c98e919fb618a9ca2a877f905bb7e93",
+      "export_sha256": "df69e1125ffee9a1ea25f59a9567d45e0d29e5719de449d72afeee91a6a5a336",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -5026,7 +5697,7 @@
         "name": "Dao.Core.Dissipation.StorageEscape.detUniformIncrementNotViable",
         "source_sha256": "c94515bbeeb4681a87b852cfcc434173996bc674f30accd0b3f733f14426b411"
       },
-      "export_sha256": "65ba2a41ba22bbc316f829e0e266a6ff5c98e919fb618a9ca2a877f905bb7e93",
+      "export_sha256": "df69e1125ffee9a1ea25f59a9567d45e0d29e5719de449d72afeee91a6a5a336",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -5278,7 +5949,7 @@
         "name": "Dao.Core.Dissipation.Deadlines.lateMarginBreach",
         "source_sha256": "bef5d907b4311fd2ef09ce9f86fa88bf8e7651b646713ad483b732ed29d48054"
       },
-      "export_sha256": "65ba2a41ba22bbc316f829e0e266a6ff5c98e919fb618a9ca2a877f905bb7e93",
+      "export_sha256": "df69e1125ffee9a1ea25f59a9567d45e0d29e5719de449d72afeee91a6a5a336",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -5577,7 +6248,7 @@
         "name": "Dao.Core.Dissipation.Deadlines.NoReturnAt.recoverableIff",
         "source_sha256": "bef5d907b4311fd2ef09ce9f86fa88bf8e7651b646713ad483b732ed29d48054"
       },
-      "export_sha256": "65ba2a41ba22bbc316f829e0e266a6ff5c98e919fb618a9ca2a877f905bb7e93",
+      "export_sha256": "df69e1125ffee9a1ea25f59a9567d45e0d29e5719de449d72afeee91a6a5a336",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -5779,7 +6450,7 @@
         "name": "Dao.Core.Kernel.Observation.agreeRefutesClosedCert",
         "source_sha256": "7ea2487a894e92a06af3ac35daca848e2e09aa940affc960e3609df8b82cc20a"
       },
-      "export_sha256": "65ba2a41ba22bbc316f829e0e266a6ff5c98e919fb618a9ca2a877f905bb7e93",
+      "export_sha256": "df69e1125ffee9a1ea25f59a9567d45e0d29e5719de449d72afeee91a6a5a336",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -5967,7 +6638,7 @@
         "name": "Dao.Core.Kernel.Openness.gapUnsaid",
         "source_sha256": "338bae2289aaec8e7c75644eb0244cb18f4fb4f3e0eeca2bad0817f7a13e90a8"
       },
-      "export_sha256": "65ba2a41ba22bbc316f829e0e266a6ff5c98e919fb618a9ca2a877f905bb7e93",
+      "export_sha256": "df69e1125ffee9a1ea25f59a9567d45e0d29e5719de449d72afeee91a6a5a336",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -6119,7 +6790,7 @@
         "name": "Dao.Core.Kernel.Fixpoint.gfpFixed",
         "source_sha256": "a4c617141ced874b1dd8b8c85c466f01eb6cab0dee5704c638a2f8a6bb7cbfe1"
       },
-      "export_sha256": "65ba2a41ba22bbc316f829e0e266a6ff5c98e919fb618a9ca2a877f905bb7e93",
+      "export_sha256": "df69e1125ffee9a1ea25f59a9567d45e0d29e5719de449d72afeee91a6a5a336",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -6318,7 +6989,7 @@
         "name": "Dao.Core.Kernel.Boundaries.ParamIndep.notEntails",
         "source_sha256": "3ebcbe85e0ff9b87508f88ab2d66746bb1f7a5712623a1802d90f4bb23033520"
       },
-      "export_sha256": "65ba2a41ba22bbc316f829e0e266a6ff5c98e919fb618a9ca2a877f905bb7e93",
+      "export_sha256": "df69e1125ffee9a1ea25f59a9567d45e0d29e5719de449d72afeee91a6a5a336",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -6503,7 +7174,7 @@
         "name": "Dao.Core.Kernel.Boundaries.prefixFactoredClosed",
         "source_sha256": "3ebcbe85e0ff9b87508f88ab2d66746bb1f7a5712623a1802d90f4bb23033520"
       },
-      "export_sha256": "65ba2a41ba22bbc316f829e0e266a6ff5c98e919fb618a9ca2a877f905bb7e93",
+      "export_sha256": "df69e1125ffee9a1ea25f59a9567d45e0d29e5719de449d72afeee91a6a5a336",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -6766,7 +7437,7 @@
         "name": "Dao.Core.Kernel.Unfolding.projectionExactIff",
         "source_sha256": "7975b10ab72663ea576ab112931d0528ae2b07ca1255c013ae23d9f70a065536"
       },
-      "export_sha256": "65ba2a41ba22bbc316f829e0e266a6ff5c98e919fb618a9ca2a877f905bb7e93",
+      "export_sha256": "df69e1125ffee9a1ea25f59a9567d45e0d29e5719de449d72afeee91a6a5a336",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -7025,7 +7696,7 @@
         "name": "Dao.Core.Kernel.Boundaries.soundPrefixMonitorPassesBad",
         "source_sha256": "3ebcbe85e0ff9b87508f88ab2d66746bb1f7a5712623a1802d90f4bb23033520"
       },
-      "export_sha256": "65ba2a41ba22bbc316f829e0e266a6ff5c98e919fb618a9ca2a877f905bb7e93",
+      "export_sha256": "df69e1125ffee9a1ea25f59a9567d45e0d29e5719de449d72afeee91a6a5a336",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -7222,7 +7893,7 @@
         "name": "Dao.Core.Structure.SurgicalIntervention.globalActionQuotientIffFiberConsistent",
         "source_sha256": "870c057ed876dc6347936667f1931246040389a936fb08338bad1d57a8581463"
       },
-      "export_sha256": "65ba2a41ba22bbc316f829e0e266a6ff5c98e919fb618a9ca2a877f905bb7e93",
+      "export_sha256": "df69e1125ffee9a1ea25f59a9567d45e0d29e5719de449d72afeee91a6a5a336",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -7420,7 +8091,7 @@
         "name": "Dao.Core.Structure.HorizonAtlas.HorizonAtlas.globalIffPairwiseAgree",
         "source_sha256": "2ae08532df977c4b6552505c812c7909984eccbc928b9904390ccf91c48dc6c6"
       },
-      "export_sha256": "65ba2a41ba22bbc316f829e0e266a6ff5c98e919fb618a9ca2a877f905bb7e93",
+      "export_sha256": "df69e1125ffee9a1ea25f59a9567d45e0d29e5719de449d72afeee91a6a5a336",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -7613,7 +8284,7 @@
         "name": "Dao.Core.Structure.SelfReferenceBoundary.noTotalSelfTruthPredicate",
         "source_sha256": "0ceb039f22aff42e50e19530240ad7c99b17e6f6689b3e682bdcf8f299b40403"
       },
-      "export_sha256": "65ba2a41ba22bbc316f829e0e266a6ff5c98e919fb618a9ca2a877f905bb7e93",
+      "export_sha256": "df69e1125ffee9a1ea25f59a9567d45e0d29e5719de449d72afeee91a6a5a336",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -7792,7 +8463,7 @@
         "name": "Dao.Core.Structure.SurgicalIntervention.passiveClosedIffFiberFunctional",
         "source_sha256": "870c057ed876dc6347936667f1931246040389a936fb08338bad1d57a8581463"
       },
-      "export_sha256": "65ba2a41ba22bbc316f829e0e266a6ff5c98e919fb618a9ca2a877f905bb7e93",
+      "export_sha256": "df69e1125ffee9a1ea25f59a9567d45e0d29e5719de449d72afeee91a6a5a336",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -8010,7 +8681,7 @@
         "name": "Dao.Core.Structure.OrderAndCycles.totalRefutesCrossedRelations",
         "source_sha256": "543bc1b0164bcf4bc19a810f41b0333049107c36581d1665e0053d22aa66ceb0"
       },
-      "export_sha256": "65ba2a41ba22bbc316f829e0e266a6ff5c98e919fb618a9ca2a877f905bb7e93",
+      "export_sha256": "df69e1125ffee9a1ea25f59a9567d45e0d29e5719de449d72afeee91a6a5a336",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -8168,7 +8839,7 @@
         "name": "Dao.Core.Structure.OrderAndCycles.totalSafeIffNested",
         "source_sha256": "543bc1b0164bcf4bc19a810f41b0333049107c36581d1665e0053d22aa66ceb0"
       },
-      "export_sha256": "65ba2a41ba22bbc316f829e0e266a6ff5c98e919fb618a9ca2a877f905bb7e93",
+      "export_sha256": "df69e1125ffee9a1ea25f59a9567d45e0d29e5719de449d72afeee91a6a5a336",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -8311,7 +8982,7 @@
         "name": "Dao.Core.Dissipation.OrderedScale.natOrderedScaleInterchange",
         "source_sha256": "d2bca7cfacca2c14a0897bc640b5d4ac43e68c61b0b81bde29f4e74a86db4f6b"
       },
-      "export_sha256": "65ba2a41ba22bbc316f829e0e266a6ff5c98e919fb618a9ca2a877f905bb7e93",
+      "export_sha256": "df69e1125ffee9a1ea25f59a9567d45e0d29e5719de449d72afeee91a6a5a336",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -8507,7 +9178,7 @@
         "name": "Dao.Core.Dissipation.OrderedScale.natOrderedScaleRightCancellative",
         "source_sha256": "d2bca7cfacca2c14a0897bc640b5d4ac43e68c61b0b81bde29f4e74a86db4f6b"
       },
-      "export_sha256": "65ba2a41ba22bbc316f829e0e266a6ff5c98e919fb618a9ca2a877f905bb7e93",
+      "export_sha256": "df69e1125ffee9a1ea25f59a9567d45e0d29e5719de449d72afeee91a6a5a336",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -8724,7 +9395,7 @@
         "name": "Dao.Core.Kernel.Observation.agreeRefutesClosedCert",
         "source_sha256": "7ea2487a894e92a06af3ac35daca848e2e09aa940affc960e3609df8b82cc20a"
       },
-      "export_sha256": "65ba2a41ba22bbc316f829e0e266a6ff5c98e919fb618a9ca2a877f905bb7e93",
+      "export_sha256": "df69e1125ffee9a1ea25f59a9567d45e0d29e5719de449d72afeee91a6a5a336",
       "guard": {
         "bidirectional_dao_from_wen_checked": false,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -8850,7 +9521,7 @@
         "name": "Dao.Core.Kernel.Fixpoint.gfpFixed",
         "source_sha256": "a4c617141ced874b1dd8b8c85c466f01eb6cab0dee5704c638a2f8a6bb7cbfe1"
       },
-      "export_sha256": "65ba2a41ba22bbc316f829e0e266a6ff5c98e919fb618a9ca2a877f905bb7e93",
+      "export_sha256": "df69e1125ffee9a1ea25f59a9567d45e0d29e5719de449d72afeee91a6a5a336",
       "guard": {
         "bidirectional_dao_from_wen_checked": false,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -9068,7 +9739,7 @@
         "name": "Dao.Core.Kernel.Openness.gapUnsaid",
         "source_sha256": "338bae2289aaec8e7c75644eb0244cb18f4fb4f3e0eeca2bad0817f7a13e90a8"
       },
-      "export_sha256": "65ba2a41ba22bbc316f829e0e266a6ff5c98e919fb618a9ca2a877f905bb7e93",
+      "export_sha256": "df69e1125ffee9a1ea25f59a9567d45e0d29e5719de449d72afeee91a6a5a336",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -9357,7 +10028,7 @@
         "name": "Dao.Core.Structure.OrderAndCycles.totalRefutesCrossedRelations",
         "source_sha256": "543bc1b0164bcf4bc19a810f41b0333049107c36581d1665e0053d22aa66ceb0"
       },
-      "export_sha256": "65ba2a41ba22bbc316f829e0e266a6ff5c98e919fb618a9ca2a877f905bb7e93",
+      "export_sha256": "df69e1125ffee9a1ea25f59a9567d45e0d29e5719de449d72afeee91a6a5a336",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -9582,7 +10253,7 @@
         "name": "Dao.Core.Structure.TransformDynamicsBridge.viabilityKernelInvariant",
         "source_sha256": "093072453f4d8dfcb15bb042d9efe63ed042ff460d2792c65d29fb58a408f36c"
       },
-      "export_sha256": "65ba2a41ba22bbc316f829e0e266a6ff5c98e919fb618a9ca2a877f905bb7e93",
+      "export_sha256": "df69e1125ffee9a1ea25f59a9567d45e0d29e5719de449d72afeee91a6a5a336",
       "guard": {
         "bidirectional_dao_from_wen_checked": false,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -9878,7 +10549,7 @@
         "name": "Dao.Core.Kernel.FiniteLog.soundAlarmPassesMate",
         "source_sha256": "4b46d169785ffa381bfbb0a84559b1ab5ba15477e945332c95bbf9d45319f40f"
       },
-      "export_sha256": "65ba2a41ba22bbc316f829e0e266a6ff5c98e919fb618a9ca2a877f905bb7e93",
+      "export_sha256": "df69e1125ffee9a1ea25f59a9567d45e0d29e5719de449d72afeee91a6a5a336",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -10172,7 +10843,7 @@
         "name": "Dao.Core.Kernel.FiniteLog.splitPassesBad",
         "source_sha256": "4b46d169785ffa381bfbb0a84559b1ab5ba15477e945332c95bbf9d45319f40f"
       },
-      "export_sha256": "65ba2a41ba22bbc316f829e0e266a6ff5c98e919fb618a9ca2a877f905bb7e93",
+      "export_sha256": "df69e1125ffee9a1ea25f59a9567d45e0d29e5719de449d72afeee91a6a5a336",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -10414,7 +11085,7 @@
         "name": "Dao.Core.Kernel.FiniteLog.splitRefutesExactCert",
         "source_sha256": "4b46d169785ffa381bfbb0a84559b1ab5ba15477e945332c95bbf9d45319f40f"
       },
-      "export_sha256": "65ba2a41ba22bbc316f829e0e266a6ff5c98e919fb618a9ca2a877f905bb7e93",
+      "export_sha256": "df69e1125ffee9a1ea25f59a9567d45e0d29e5719de449d72afeee91a6a5a336",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -10642,7 +11313,7 @@
         "name": "Dao.Core.WenSemantics.XingDependentMeta.imaxSuccRight",
         "source_sha256": "99ae6c76cdc08e48025ebe80551240178102eeed6fff27202b660554573ddda1"
       },
-      "export_sha256": "65ba2a41ba22bbc316f829e0e266a6ff5c98e919fb618a9ca2a877f905bb7e93",
+      "export_sha256": "df69e1125ffee9a1ea25f59a9567d45e0d29e5719de449d72afeee91a6a5a336",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -10857,7 +11528,7 @@
         "name": "Dao.Core.WenSemantics.XingDependentMeta.imaxZeroRight",
         "source_sha256": "99ae6c76cdc08e48025ebe80551240178102eeed6fff27202b660554573ddda1"
       },
-      "export_sha256": "65ba2a41ba22bbc316f829e0e266a6ff5c98e919fb618a9ca2a877f905bb7e93",
+      "export_sha256": "df69e1125ffee9a1ea25f59a9567d45e0d29e5719de449d72afeee91a6a5a336",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -11123,7 +11794,7 @@
         "name": "Dao.Core.WenSemantics.XingDependentMeta.instLevelEval",
         "source_sha256": "99ae6c76cdc08e48025ebe80551240178102eeed6fff27202b660554573ddda1"
       },
-      "export_sha256": "65ba2a41ba22bbc316f829e0e266a6ff5c98e919fb618a9ca2a877f905bb7e93",
+      "export_sha256": "df69e1125ffee9a1ea25f59a9567d45e0d29e5719de449d72afeee91a6a5a336",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -11318,7 +11989,7 @@
         "name": "Dao.Core.WenSemantics.XingDependentMeta.instLevelId",
         "source_sha256": "99ae6c76cdc08e48025ebe80551240178102eeed6fff27202b660554573ddda1"
       },
-      "export_sha256": "65ba2a41ba22bbc316f829e0e266a6ff5c98e919fb618a9ca2a877f905bb7e93",
+      "export_sha256": "df69e1125ffee9a1ea25f59a9567d45e0d29e5719de449d72afeee91a6a5a336",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -11563,7 +12234,7 @@
         "name": "Dao.Core.WenSemantics.GradableScaleDrift.bandAboveMonotoneCoherent",
         "source_sha256": "890c54e63286dd31f159a798ce6de1b988354847eead4c450308956ad35b5b50"
       },
-      "export_sha256": "65ba2a41ba22bbc316f829e0e266a6ff5c98e919fb618a9ca2a877f905bb7e93",
+      "export_sha256": "df69e1125ffee9a1ea25f59a9567d45e0d29e5719de449d72afeee91a6a5a336",
       "guard": {
         "bidirectional_dao_from_wen_checked": false,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -11796,7 +12467,7 @@
         "name": "Dao.Core.WenSemantics.GradableScaleDrift.bandBelowAntitone",
         "source_sha256": "890c54e63286dd31f159a798ce6de1b988354847eead4c450308956ad35b5b50"
       },
-      "export_sha256": "65ba2a41ba22bbc316f829e0e266a6ff5c98e919fb618a9ca2a877f905bb7e93",
+      "export_sha256": "df69e1125ffee9a1ea25f59a9567d45e0d29e5719de449d72afeee91a6a5a336",
       "guard": {
         "bidirectional_dao_from_wen_checked": false,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -11958,7 +12629,7 @@
         "name": "Dao.Core.Structure.UnifiedDynamicsBus.monoidReachRefl",
         "source_sha256": "7cdcaf7b5f95b0d61bfbf2261a45f6ee7b302dc6d22b07a3abc74e2b36aa8abb"
       },
-      "export_sha256": "65ba2a41ba22bbc316f829e0e266a6ff5c98e919fb618a9ca2a877f905bb7e93",
+      "export_sha256": "df69e1125ffee9a1ea25f59a9567d45e0d29e5719de449d72afeee91a6a5a336",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -12150,7 +12821,7 @@
         "name": "Dao.Core.Structure.UnifiedDynamicsBus.monoidReachTrans",
         "source_sha256": "7cdcaf7b5f95b0d61bfbf2261a45f6ee7b302dc6d22b07a3abc74e2b36aa8abb"
       },
-      "export_sha256": "65ba2a41ba22bbc316f829e0e266a6ff5c98e919fb618a9ca2a877f905bb7e93",
+      "export_sha256": "df69e1125ffee9a1ea25f59a9567d45e0d29e5719de449d72afeee91a6a5a336",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -12173,14 +12844,2131 @@
         "name_zh": "幺轨传递",
         "unit": "DAO-OPEN-CARRIER-AND-MONOID"
       }
+    },
+    {
+      "axioms": [
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.DurableSurvivalIffAirGapCutBridge.conclusionGlue"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.DurableSurvivalIffAirGapCutBridge.sigmaJ"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.DurableSurvivalIffAirGapCutBridge.sigmaSys"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.DurableSurvivalIffAirGapCutBridge.sigmaLowerJ"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.DurableSurvivalIffAirGapCutBridge.falseIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.DurableSurvivalIffAirGapCutBridge.eqIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.DurableSurvivalIffAirGapCutBridge.andIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.DurableSurvivalIffAirGapCutBridge.orIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.DurableSurvivalIffAirGapCutBridge.existsIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.DurableSurvivalIffAirGapCutBridge.natLeftInv"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.DurableSurvivalIffAirGapCutBridge.dleToDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.DurableSurvivalIffAirGapCutBridge.bdToDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.DurableSurvivalIffAirGapCutBridge.airGapNeIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.eqSymm"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.eqTrans"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.eqCongrArg"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.eqSubst"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.DurableSurvivalIffAirGapCutBridge.andIn"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.DurableSurvivalIffAirGapCutBridge.andL"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.DurableSurvivalIffAirGapCutBridge.andR"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.DurableSurvivalIffAirGapCutBridge.exOut"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.DurableSurvivalIffAirGapCutBridge.exIn"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.natAddZero"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.natZeroAdd"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.natSuccAdd"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.natLeOfAddEq"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.natAddEqOfLe"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.DurableSurvivalIffAirGapCutBridge.natToDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.DurableSurvivalIffAirGapCutBridge.natFromDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.DurableSurvivalIffAirGapCutBridge.natRightInv"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.DurableSurvivalIffAirGapCutBridge.addToDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.DurableSurvivalIffAirGapCutBridge.addFromDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.DurableSurvivalIffAirGapCutBridge.dleFromDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.DurableSurvivalIffAirGapCutBridge.bdFromDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.DurableSurvivalIffAirGapCutBridge.seedToDaoIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.DurableSurvivalIffAirGapCutBridge.seedFromDaoIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.DurableSurvivalIffAirGapCutBridge.wenFromDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.DurableSurvivalIffAirGapCutBridge.wenStatementIsExport"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.DurableSurvivalIffAirGapCutBridge.daoStatementIsDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.DurableSurvivalIffAirGapCutBridge.daoFromWen"
+        }
+      ],
+      "bridge_theorems": {
+        "1_data_bridges": [
+          {
+            "lean_or_dao": "False",
+            "theorem": "WenBridges.General.ShengshengBoundary.DurableSurvivalIffAirGapCutBridge.falseIff",
+            "wen": "WenCone.sb_durable_survival_iff_airgap_cut.DaoliKernelV2Export.False"
+          },
+          {
+            "lean_or_dao": "Eq",
+            "theorem": "WenBridges.General.ShengshengBoundary.DurableSurvivalIffAirGapCutBridge.eqIff",
+            "wen": "WenCone.sb_durable_survival_iff_airgap_cut.DaoliKernelV2Export.Eq"
+          },
+          {
+            "lean_or_dao": "And",
+            "theorem": "WenBridges.General.ShengshengBoundary.DurableSurvivalIffAirGapCutBridge.andIff",
+            "wen": "WenCone.sb_durable_survival_iff_airgap_cut.DaoliKernelV2Export.And"
+          },
+          {
+            "lean_or_dao": "Or",
+            "theorem": "WenBridges.General.ShengshengBoundary.DurableSurvivalIffAirGapCutBridge.orIff",
+            "wen": "WenCone.sb_durable_survival_iff_airgap_cut.DaoliKernelV2Export.Or"
+          },
+          {
+            "lean_or_dao": "Exists",
+            "theorem": "WenBridges.General.ShengshengBoundary.DurableSurvivalIffAirGapCutBridge.existsIff",
+            "wen": "WenCone.sb_durable_survival_iff_airgap_cut.DaoliKernelV2Export.Exists"
+          },
+          {
+            "lean_or_dao": "Nat",
+            "theorem": "WenBridges.General.ShengshengBoundary.DurableSurvivalIffAirGapCutBridge.natLeftInv",
+            "wen": "WenCone.sb_durable_survival_iff_airgap_cut.DaoliKernelV2Export.Nat"
+          },
+          {
+            "lean_or_dao": "Nat.le",
+            "theorem": "WenBridges.General.ShengshengBoundary.DurableSurvivalIffAirGapCutBridge.dleToDao",
+            "wen": "WenCone.sb_durable_survival_iff_airgap_cut.DaoliKernelV2Export.DLe"
+          },
+          {
+            "lean_or_dao": "Dao.Alignment.Theory.VortexAndRepair.BurdenDynamics",
+            "theorem": "WenBridges.General.ShengshengBoundary.DurableSurvivalIffAirGapCutBridge.bdToDao",
+            "wen": "WenCone.sb_durable_survival_iff_airgap_cut.DaoliKernelV2Export.sb_BurdenDynamics"
+          },
+          {
+            "lean_or_dao": "Nonempty",
+            "theorem": "WenBridges.General.ShengshengBoundary.DurableSurvivalIffAirGapCutBridge.airGapNeIff",
+            "wen": "WenCone.sb_durable_survival_iff_airgap_cut.DaoliKernelV2Export.sb_Nonempty"
+          }
+        ],
+        "1_helpers": [
+          "WenBridges.General.eqSymm",
+          "WenBridges.General.eqTrans",
+          "WenBridges.General.eqCongrArg",
+          "WenBridges.General.eqSubst",
+          "WenBridges.General.ShengshengBoundary.DurableSurvivalIffAirGapCutBridge.andIn",
+          "WenBridges.General.ShengshengBoundary.DurableSurvivalIffAirGapCutBridge.andL",
+          "WenBridges.General.ShengshengBoundary.DurableSurvivalIffAirGapCutBridge.andR",
+          "WenBridges.General.ShengshengBoundary.DurableSurvivalIffAirGapCutBridge.exOut",
+          "WenBridges.General.ShengshengBoundary.DurableSurvivalIffAirGapCutBridge.exIn",
+          "WenBridges.General.ShengshengBoundary.natAddZero",
+          "WenBridges.General.ShengshengBoundary.natZeroAdd",
+          "WenBridges.General.ShengshengBoundary.natSuccAdd",
+          "WenBridges.General.ShengshengBoundary.natLeOfAddEq",
+          "WenBridges.General.ShengshengBoundary.natAddEqOfLe",
+          "WenBridges.General.ShengshengBoundary.DurableSurvivalIffAirGapCutBridge.natToDao",
+          "WenBridges.General.ShengshengBoundary.DurableSurvivalIffAirGapCutBridge.natFromDao",
+          "WenBridges.General.ShengshengBoundary.DurableSurvivalIffAirGapCutBridge.natRightInv",
+          "WenBridges.General.ShengshengBoundary.DurableSurvivalIffAirGapCutBridge.addToDao",
+          "WenBridges.General.ShengshengBoundary.DurableSurvivalIffAirGapCutBridge.addFromDao",
+          "WenBridges.General.ShengshengBoundary.DurableSurvivalIffAirGapCutBridge.dleFromDao",
+          "WenBridges.General.ShengshengBoundary.DurableSurvivalIffAirGapCutBridge.bdFromDao",
+          "WenBridges.General.ShengshengBoundary.DurableSurvivalIffAirGapCutBridge.seedToDaoIff",
+          "WenBridges.General.ShengshengBoundary.DurableSurvivalIffAirGapCutBridge.seedFromDaoIff"
+        ],
+        "2_wen_statement": "WenBridges.General.ShengshengBoundary.DurableSurvivalIffAirGapCutBridge.WenStatement",
+        "2_wen_statement_is_the_export": "WenBridges.General.ShengshengBoundary.DurableSurvivalIffAirGapCutBridge.wenStatementIsExport",
+        "3_dao_statement": "WenBridges.General.ShengshengBoundary.DurableSurvivalIffAirGapCutBridge.DaoStatement",
+        "3_dao_statement_is_dao": "WenBridges.General.ShengshengBoundary.DurableSurvivalIffAirGapCutBridge.daoStatementIsDao",
+        "4_conclusion_glue": "WenBridges.General.ShengshengBoundary.DurableSurvivalIffAirGapCutBridge.conclusionGlue",
+        "4_premise_glue": [],
+        "4_substitution": [
+          "WenBridges.General.ShengshengBoundary.DurableSurvivalIffAirGapCutBridge.sigmaJ",
+          "WenBridges.General.ShengshengBoundary.DurableSurvivalIffAirGapCutBridge.sigmaSys",
+          "WenBridges.General.ShengshengBoundary.DurableSurvivalIffAirGapCutBridge.sigmaLowerJ"
+        ],
+        "5_transports": {
+          "dao_from_wen": "WenBridges.General.ShengshengBoundary.DurableSurvivalIffAirGapCutBridge.daoFromWen",
+          "wen_from_dao": "WenBridges.General.ShengshengBoundary.DurableSurvivalIffAirGapCutBridge.wenFromDao"
+        }
+      },
+      "correspondence": {
+        "direction": "both",
+        "grade": "c",
+        "relation": "instance",
+        "specialised": "exact bidirectional durable-survival AirGapCut duality over Nat/DLe/BurdenDynamics/AirGapCut bijections",
+        "substitution": [
+          {
+            "dao_binder": "J",
+            "dao_index": 0,
+            "substitution": "WenBridges.General.ShengshengBoundary.DurableSurvivalIffAirGapCutBridge.sigmaJ",
+            "term": "J"
+          },
+          {
+            "dao_binder": "sys",
+            "dao_index": 1,
+            "substitution": "WenBridges.General.ShengshengBoundary.DurableSurvivalIffAirGapCutBridge.sigmaSys",
+            "term": "bdToDao sys"
+          },
+          {
+            "dao_binder": "j",
+            "dao_index": 2,
+            "substitution": "WenBridges.General.ShengshengBoundary.DurableSurvivalIffAirGapCutBridge.sigmaLowerJ",
+            "term": "j"
+          }
+        ]
+      },
+      "dao": {
+        "file": "formal/Dao/Alignment/Theory/VortexAndRepair.lean",
+        "name": "Dao.Alignment.Theory.VortexAndRepair.durableSurvivalIffAirGapCut",
+        "source_sha256": "e9048e427d7f2d15f9ab4bc1f6f51db20dfbe7bb99885348cc4b8ee2453add4b"
+      },
+      "export_sha256": "df69e1125ffee9a1ea25f59a9567d45e0d29e5719de449d72afeee91a6a5a336",
+      "guard": {
+        "bidirectional_dao_from_wen_checked": true,
+        "conclusion_glue_uses_dao_conclusion": true,
+        "conclusion_glue_wen_premises_used": [],
+        "entries_match_both_telescopes": true,
+        "glue_reaches_no_outside_theorem": true,
+        "glue_types_match_substitution_and_entries": true,
+        "outside_theorems_reached_only_through_the_statements_vocabulary": [],
+        "statements_match_theorem_types": true,
+        "transport_states_wen_statement_and_uses_dao_theorem": true
+      },
+      "id": "sb_durable_survival_iff_airgap_cut",
+      "print_axioms_clean": 45,
+      "source": "wen/bridges/general/ShengshengBoundaryBridge.lean",
+      "status": "verified (grade c, instance; direction both)",
+      "wen": {
+        "exported_as": "WenCone.sb_durable_survival_iff_airgap_cut.DaoliKernelV2Export.sb_durable_survival_iff_airgap_cut",
+        "file": "wen/examples/general/canon_05_shengsheng_boundary.gwen",
+        "name_en": "sb_durable_survival_iff_airgap_cut",
+        "name_zh": "长存即有气隔切",
+        "unit": "DAO-CANON-05-SHENGSHENG-BOUNDARY"
+      }
+    },
+    {
+      "axioms": [
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.EventualLossIffWriteClosureBridge.conclusionGlue"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.EventualLossIffWriteClosureBridge.sigmaJ"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.EventualLossIffWriteClosureBridge.sigmaSys"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.EventualLossIffWriteClosureBridge.sigmaLowerJ"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.EventualLossIffWriteClosureBridge.eqIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.EventualLossIffWriteClosureBridge.andIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.EventualLossIffWriteClosureBridge.orIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.EventualLossIffWriteClosureBridge.existsIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.EventualLossIffWriteClosureBridge.natLeftInv"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.EventualLossIffWriteClosureBridge.dleToDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.EventualLossIffWriteClosureBridge.bdToDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.EventualLossIffWriteClosureBridge.writeReachIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.EventualLossIffWriteClosureBridge.writeClosureIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.eqSymm"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.eqTrans"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.eqCongrArg"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.eqSubst"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.EventualLossIffWriteClosureBridge.andIn"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.EventualLossIffWriteClosureBridge.andL"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.EventualLossIffWriteClosureBridge.andR"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.EventualLossIffWriteClosureBridge.exOut"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.EventualLossIffWriteClosureBridge.exIn"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.natAddZero"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.natZeroAdd"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.natSuccAdd"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.natLeOfAddEq"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.natAddEqOfLe"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.EventualLossIffWriteClosureBridge.natToDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.EventualLossIffWriteClosureBridge.natFromDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.EventualLossIffWriteClosureBridge.natRightInv"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.EventualLossIffWriteClosureBridge.addToDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.EventualLossIffWriteClosureBridge.addFromDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.EventualLossIffWriteClosureBridge.dleFromDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.EventualLossIffWriteClosureBridge.bdFromDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.EventualLossIffWriteClosureBridge.seedToDaoIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.EventualLossIffWriteClosureBridge.seedFromDaoIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.EventualLossIffWriteClosureBridge.wenFromDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.EventualLossIffWriteClosureBridge.wenStatementIsExport"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.EventualLossIffWriteClosureBridge.daoStatementIsDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.EventualLossIffWriteClosureBridge.daoFromWen"
+        }
+      ],
+      "bridge_theorems": {
+        "1_data_bridges": [
+          {
+            "lean_or_dao": "Eq",
+            "theorem": "WenBridges.General.ShengshengBoundary.EventualLossIffWriteClosureBridge.eqIff",
+            "wen": "WenCone.sb_eventual_loss_iff_write_closure.DaoliKernelV2Export.Eq"
+          },
+          {
+            "lean_or_dao": "And",
+            "theorem": "WenBridges.General.ShengshengBoundary.EventualLossIffWriteClosureBridge.andIff",
+            "wen": "WenCone.sb_eventual_loss_iff_write_closure.DaoliKernelV2Export.And"
+          },
+          {
+            "lean_or_dao": "Or",
+            "theorem": "WenBridges.General.ShengshengBoundary.EventualLossIffWriteClosureBridge.orIff",
+            "wen": "WenCone.sb_eventual_loss_iff_write_closure.DaoliKernelV2Export.Or"
+          },
+          {
+            "lean_or_dao": "Exists",
+            "theorem": "WenBridges.General.ShengshengBoundary.EventualLossIffWriteClosureBridge.existsIff",
+            "wen": "WenCone.sb_eventual_loss_iff_write_closure.DaoliKernelV2Export.Exists"
+          },
+          {
+            "lean_or_dao": "Nat",
+            "theorem": "WenBridges.General.ShengshengBoundary.EventualLossIffWriteClosureBridge.natLeftInv",
+            "wen": "WenCone.sb_eventual_loss_iff_write_closure.DaoliKernelV2Export.Nat"
+          },
+          {
+            "lean_or_dao": "Nat.le",
+            "theorem": "WenBridges.General.ShengshengBoundary.EventualLossIffWriteClosureBridge.dleToDao",
+            "wen": "WenCone.sb_eventual_loss_iff_write_closure.DaoliKernelV2Export.DLe"
+          },
+          {
+            "lean_or_dao": "Dao.Alignment.Theory.VortexAndRepair.BurdenDynamics",
+            "theorem": "WenBridges.General.ShengshengBoundary.EventualLossIffWriteClosureBridge.bdToDao",
+            "wen": "WenCone.sb_eventual_loss_iff_write_closure.DaoliKernelV2Export.sb_BurdenDynamics"
+          },
+          {
+            "lean_or_dao": "Dao.Core.Kernel.Observation.WriteReach",
+            "theorem": "WenBridges.General.ShengshengBoundary.EventualLossIffWriteClosureBridge.writeReachIff",
+            "wen": "WenCone.sb_eventual_loss_iff_write_closure.DaoliKernelV2Export.sb_WriteReach"
+          },
+          {
+            "lean_or_dao": "Dao.Core.Kernel.Observation.WriteClosure",
+            "theorem": "WenBridges.General.ShengshengBoundary.EventualLossIffWriteClosureBridge.writeClosureIff",
+            "wen": "WenCone.sb_eventual_loss_iff_write_closure.DaoliKernelV2Export.sb_WriteClosure"
+          }
+        ],
+        "1_helpers": [
+          "WenBridges.General.eqSymm",
+          "WenBridges.General.eqTrans",
+          "WenBridges.General.eqCongrArg",
+          "WenBridges.General.eqSubst",
+          "WenBridges.General.ShengshengBoundary.EventualLossIffWriteClosureBridge.andIn",
+          "WenBridges.General.ShengshengBoundary.EventualLossIffWriteClosureBridge.andL",
+          "WenBridges.General.ShengshengBoundary.EventualLossIffWriteClosureBridge.andR",
+          "WenBridges.General.ShengshengBoundary.EventualLossIffWriteClosureBridge.exOut",
+          "WenBridges.General.ShengshengBoundary.EventualLossIffWriteClosureBridge.exIn",
+          "WenBridges.General.ShengshengBoundary.natAddZero",
+          "WenBridges.General.ShengshengBoundary.natZeroAdd",
+          "WenBridges.General.ShengshengBoundary.natSuccAdd",
+          "WenBridges.General.ShengshengBoundary.natLeOfAddEq",
+          "WenBridges.General.ShengshengBoundary.natAddEqOfLe",
+          "WenBridges.General.ShengshengBoundary.EventualLossIffWriteClosureBridge.natToDao",
+          "WenBridges.General.ShengshengBoundary.EventualLossIffWriteClosureBridge.natFromDao",
+          "WenBridges.General.ShengshengBoundary.EventualLossIffWriteClosureBridge.natRightInv",
+          "WenBridges.General.ShengshengBoundary.EventualLossIffWriteClosureBridge.addToDao",
+          "WenBridges.General.ShengshengBoundary.EventualLossIffWriteClosureBridge.addFromDao",
+          "WenBridges.General.ShengshengBoundary.EventualLossIffWriteClosureBridge.dleFromDao",
+          "WenBridges.General.ShengshengBoundary.EventualLossIffWriteClosureBridge.bdFromDao",
+          "WenBridges.General.ShengshengBoundary.EventualLossIffWriteClosureBridge.seedToDaoIff",
+          "WenBridges.General.ShengshengBoundary.EventualLossIffWriteClosureBridge.seedFromDaoIff"
+        ],
+        "2_wen_statement": "WenBridges.General.ShengshengBoundary.EventualLossIffWriteClosureBridge.WenStatement",
+        "2_wen_statement_is_the_export": "WenBridges.General.ShengshengBoundary.EventualLossIffWriteClosureBridge.wenStatementIsExport",
+        "3_dao_statement": "WenBridges.General.ShengshengBoundary.EventualLossIffWriteClosureBridge.DaoStatement",
+        "3_dao_statement_is_dao": "WenBridges.General.ShengshengBoundary.EventualLossIffWriteClosureBridge.daoStatementIsDao",
+        "4_conclusion_glue": "WenBridges.General.ShengshengBoundary.EventualLossIffWriteClosureBridge.conclusionGlue",
+        "4_premise_glue": [],
+        "4_substitution": [
+          "WenBridges.General.ShengshengBoundary.EventualLossIffWriteClosureBridge.sigmaJ",
+          "WenBridges.General.ShengshengBoundary.EventualLossIffWriteClosureBridge.sigmaSys",
+          "WenBridges.General.ShengshengBoundary.EventualLossIffWriteClosureBridge.sigmaLowerJ"
+        ],
+        "5_transports": {
+          "dao_from_wen": "WenBridges.General.ShengshengBoundary.EventualLossIffWriteClosureBridge.daoFromWen",
+          "wen_from_dao": "WenBridges.General.ShengshengBoundary.EventualLossIffWriteClosureBridge.wenFromDao"
+        }
+      },
+      "correspondence": {
+        "direction": "both",
+        "grade": "c",
+        "relation": "instance",
+        "specialised": "exact bidirectional causal vortex formation equivalence over Nat/DLe/BurdenDynamics/WriteClosure bijections",
+        "substitution": [
+          {
+            "dao_binder": "J",
+            "dao_index": 0,
+            "substitution": "WenBridges.General.ShengshengBoundary.EventualLossIffWriteClosureBridge.sigmaJ",
+            "term": "J"
+          },
+          {
+            "dao_binder": "sys",
+            "dao_index": 1,
+            "substitution": "WenBridges.General.ShengshengBoundary.EventualLossIffWriteClosureBridge.sigmaSys",
+            "term": "bdToDao sys"
+          },
+          {
+            "dao_binder": "j",
+            "dao_index": 2,
+            "substitution": "WenBridges.General.ShengshengBoundary.EventualLossIffWriteClosureBridge.sigmaLowerJ",
+            "term": "j"
+          }
+        ]
+      },
+      "dao": {
+        "file": "formal/Dao/Alignment/Theory/VortexAndRepair.lean",
+        "name": "Dao.Alignment.Theory.VortexAndRepair.eventualLossIffWriteClosure",
+        "source_sha256": "e9048e427d7f2d15f9ab4bc1f6f51db20dfbe7bb99885348cc4b8ee2453add4b"
+      },
+      "export_sha256": "df69e1125ffee9a1ea25f59a9567d45e0d29e5719de449d72afeee91a6a5a336",
+      "guard": {
+        "bidirectional_dao_from_wen_checked": true,
+        "conclusion_glue_uses_dao_conclusion": true,
+        "conclusion_glue_wen_premises_used": [],
+        "entries_match_both_telescopes": true,
+        "glue_reaches_no_outside_theorem": true,
+        "glue_types_match_substitution_and_entries": true,
+        "outside_theorems_reached_only_through_the_statements_vocabulary": [],
+        "statements_match_theorem_types": true,
+        "transport_states_wen_statement_and_uses_dao_theorem": true
+      },
+      "id": "sb_eventual_loss_iff_write_closure",
+      "print_axioms_clean": 45,
+      "source": "wen/bridges/general/ShengshengBoundaryBridge.lean",
+      "status": "verified (grade c, instance; direction both)",
+      "wen": {
+        "exported_as": "WenCone.sb_eventual_loss_iff_write_closure.DaoliKernelV2Export.sb_eventual_loss_iff_write_closure",
+        "file": "wen/examples/general/canon_05_shengsheng_boundary.gwen",
+        "name_en": "sb_eventual_loss_iff_write_closure",
+        "name_zh": "终失即写闭",
+        "unit": "DAO-CANON-05-SHENGSHENG-BOUNDARY"
+      }
+    },
+    {
+      "axioms": [
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.FreeForeverIffAllDepthsBridge.conclusionGlue"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.FreeForeverIffAllDepthsBridge.eqIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.FreeForeverIffAllDepthsBridge.andIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.FreeForeverIffAllDepthsBridge.existsIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.FreeForeverIffAllDepthsBridge.natLeftInv"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.FreeForeverIffAllDepthsBridge.rangeLeftInv"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.eqSymm"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.eqSubst"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.FreeForeverIffAllDepthsBridge.andL"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.FreeForeverIffAllDepthsBridge.andR"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.FreeForeverIffAllDepthsBridge.andIn"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.FreeForeverIffAllDepthsBridge.exOut"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.FreeForeverIffAllDepthsBridge.exIn"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.FreeForeverIffAllDepthsBridge.natToDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.FreeForeverIffAllDepthsBridge.natFromDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.FreeForeverIffAllDepthsBridge.natRightInv"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.FreeForeverIffAllDepthsBridge.rangeToDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.FreeForeverIffAllDepthsBridge.rangeFromDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.FreeForeverIffAllDepthsBridge.sysLift"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.FreeForeverIffAllDepthsBridge.sysFromDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.FreeForeverIffAllDepthsBridge.chOpt"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.FreeForeverIffAllDepthsBridge.obsNextOptIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.FreeForeverIffAllDepthsBridge.obsPresOptIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.FreeForeverIffAllDepthsBridge.obsViableOptIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.FreeForeverIffAllDepthsBridge.obsFreedomOptIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.FreeForeverIffAllDepthsBridge.obsFreeForeverOptIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.FreeForeverIffAllDepthsBridge.obsNextDaoIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.FreeForeverIffAllDepthsBridge.obsPresDaoIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.FreeForeverIffAllDepthsBridge.obsViableDaoIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.FreeForeverIffAllDepthsBridge.obsFreedomDaoIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.FreeForeverIffAllDepthsBridge.obsFreeForeverDaoIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.FreeForeverIffAllDepthsBridge.wenFromDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.FreeForeverIffAllDepthsBridge.wenStatementIsExport"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.FreeForeverIffAllDepthsBridge.daoStatementIsDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.FreeForeverIffAllDepthsBridge.daoFromWen"
+        }
+      ],
+      "bridge_theorems": {
+        "1_data_bridges": [
+          {
+            "lean_or_dao": "Eq",
+            "theorem": "WenBridges.General.ShengshengBoundary.FreeForeverIffAllDepthsBridge.eqIff",
+            "wen": "WenCone.sb_free_forever_iff_all_depths.DaoliKernelV2Export.Eq"
+          },
+          {
+            "lean_or_dao": "And",
+            "theorem": "WenBridges.General.ShengshengBoundary.FreeForeverIffAllDepthsBridge.andIff",
+            "wen": "WenCone.sb_free_forever_iff_all_depths.DaoliKernelV2Export.And"
+          },
+          {
+            "lean_or_dao": "Exists",
+            "theorem": "WenBridges.General.ShengshengBoundary.FreeForeverIffAllDepthsBridge.existsIff",
+            "wen": "WenCone.sb_free_forever_iff_all_depths.DaoliKernelV2Export.Exists"
+          },
+          {
+            "lean_or_dao": "Nat",
+            "theorem": "WenBridges.General.ShengshengBoundary.FreeForeverIffAllDepthsBridge.natLeftInv",
+            "wen": "WenCone.sb_free_forever_iff_all_depths.DaoliKernelV2Export.Nat"
+          },
+          {
+            "lean_or_dao": "Dao.Core.Kernel.Handoff.Range",
+            "theorem": "WenBridges.General.ShengshengBoundary.FreeForeverIffAllDepthsBridge.rangeLeftInv",
+            "wen": "WenCone.sb_free_forever_iff_all_depths.DaoliKernelV2Export.sb_Range"
+          }
+        ],
+        "1_helpers": [
+          "WenBridges.General.eqSymm",
+          "WenBridges.General.eqSubst",
+          "WenBridges.General.ShengshengBoundary.FreeForeverIffAllDepthsBridge.andL",
+          "WenBridges.General.ShengshengBoundary.FreeForeverIffAllDepthsBridge.andR",
+          "WenBridges.General.ShengshengBoundary.FreeForeverIffAllDepthsBridge.andIn",
+          "WenBridges.General.ShengshengBoundary.FreeForeverIffAllDepthsBridge.exOut",
+          "WenBridges.General.ShengshengBoundary.FreeForeverIffAllDepthsBridge.exIn",
+          "WenBridges.General.ShengshengBoundary.FreeForeverIffAllDepthsBridge.natToDao",
+          "WenBridges.General.ShengshengBoundary.FreeForeverIffAllDepthsBridge.natFromDao",
+          "WenBridges.General.ShengshengBoundary.FreeForeverIffAllDepthsBridge.natRightInv",
+          "WenBridges.General.ShengshengBoundary.FreeForeverIffAllDepthsBridge.rangeToDao",
+          "WenBridges.General.ShengshengBoundary.FreeForeverIffAllDepthsBridge.rangeFromDao",
+          "WenBridges.General.ShengshengBoundary.FreeForeverIffAllDepthsBridge.sysLift",
+          "WenBridges.General.ShengshengBoundary.FreeForeverIffAllDepthsBridge.sysFromDao",
+          "WenBridges.General.ShengshengBoundary.FreeForeverIffAllDepthsBridge.chOpt",
+          "WenBridges.General.ShengshengBoundary.FreeForeverIffAllDepthsBridge.obsNextOptIff",
+          "WenBridges.General.ShengshengBoundary.FreeForeverIffAllDepthsBridge.obsPresOptIff",
+          "WenBridges.General.ShengshengBoundary.FreeForeverIffAllDepthsBridge.obsViableOptIff",
+          "WenBridges.General.ShengshengBoundary.FreeForeverIffAllDepthsBridge.obsFreedomOptIff",
+          "WenBridges.General.ShengshengBoundary.FreeForeverIffAllDepthsBridge.obsFreeForeverOptIff",
+          "WenBridges.General.ShengshengBoundary.FreeForeverIffAllDepthsBridge.obsNextDaoIff",
+          "WenBridges.General.ShengshengBoundary.FreeForeverIffAllDepthsBridge.obsPresDaoIff",
+          "WenBridges.General.ShengshengBoundary.FreeForeverIffAllDepthsBridge.obsViableDaoIff",
+          "WenBridges.General.ShengshengBoundary.FreeForeverIffAllDepthsBridge.obsFreedomDaoIff",
+          "WenBridges.General.ShengshengBoundary.FreeForeverIffAllDepthsBridge.obsFreeForeverDaoIff"
+        ],
+        "2_wen_statement": "WenBridges.General.ShengshengBoundary.FreeForeverIffAllDepthsBridge.WenStatement",
+        "2_wen_statement_is_the_export": "WenBridges.General.ShengshengBoundary.FreeForeverIffAllDepthsBridge.wenStatementIsExport",
+        "3_dao_statement": "WenBridges.General.ShengshengBoundary.FreeForeverIffAllDepthsBridge.DaoStatement",
+        "3_dao_statement_is_dao": "WenBridges.General.ShengshengBoundary.FreeForeverIffAllDepthsBridge.daoStatementIsDao",
+        "4_conclusion_glue": "WenBridges.General.ShengshengBoundary.FreeForeverIffAllDepthsBridge.conclusionGlue",
+        "4_premise_glue": [],
+        "4_substitution": [],
+        "5_transports": {
+          "dao_from_wen": "WenBridges.General.ShengshengBoundary.FreeForeverIffAllDepthsBridge.daoFromWen",
+          "wen_from_dao": "WenBridges.General.ShengshengBoundary.FreeForeverIffAllDepthsBridge.wenFromDao"
+        }
+      },
+      "correspondence": {
+        "direction": "both",
+        "grade": "c",
+        "relation": "instance",
+        "specialised": "bidirectional F_inf^obs <-> forall k, F_k^obs transport over Nat/Range bijections; Option Act + PUnit lifting absorbs unused BoundarySystem witnesses constructively",
+        "substitution": []
+      },
+      "dao": {
+        "file": "formal/Dao/Alignment/Theory/CompatCore.lean",
+        "name": "Dao.Alignment.Theory.CompatCore.freeForeverIffAllDepths",
+        "source_sha256": "14c38566fd7f6ab0199d49276c385ec55713874c06b1a90d7332a30ba4f37b41"
+      },
+      "export_sha256": "df69e1125ffee9a1ea25f59a9567d45e0d29e5719de449d72afeee91a6a5a336",
+      "guard": {
+        "bidirectional_dao_from_wen_checked": true,
+        "conclusion_glue_uses_dao_conclusion": true,
+        "conclusion_glue_wen_premises_used": [],
+        "entries_match_both_telescopes": true,
+        "glue_reaches_no_outside_theorem": true,
+        "glue_types_match_substitution_and_entries": true,
+        "outside_theorems_reached_only_through_the_statements_vocabulary": [],
+        "statements_match_theorem_types": true,
+        "transport_states_wen_statement_and_uses_dao_theorem": true
+      },
+      "id": "sb_free_forever_iff_all_depths",
+      "print_axioms_clean": 45,
+      "source": "wen/bridges/general/ShengshengBoundaryBridge.lean",
+      "status": "verified (grade c, instance; direction both)",
+      "wen": {
+        "exported_as": "WenCone.sb_free_forever_iff_all_depths.DaoliKernelV2Export.sb_free_forever_iff_all_depths",
+        "file": "wen/examples/general/canon_05_shengsheng_boundary.gwen",
+        "name_en": "sb_free_forever_iff_all_depths",
+        "name_zh": "常游即全深",
+        "unit": "DAO-CANON-05-SHENGSHENG-BOUNDARY"
+      }
+    },
+    {
+      "axioms": [
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.NotWriteClosureIffAirGapCutBridge.conclusionGlue"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.NotWriteClosureIffAirGapCutBridge.sigmaV"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.NotWriteClosureIffAirGapCutBridge.sigmaG"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.NotWriteClosureIffAirGapCutBridge.sigmaW"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.NotWriteClosureIffAirGapCutBridge.sigmaLowerA"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.NotWriteClosureIffAirGapCutBridge.falseIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.NotWriteClosureIffAirGapCutBridge.notIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.NotWriteClosureIffAirGapCutBridge.andIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.NotWriteClosureIffAirGapCutBridge.orIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.NotWriteClosureIffAirGapCutBridge.existsIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.NotWriteClosureIffAirGapCutBridge.writeReachIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.NotWriteClosureIffAirGapCutBridge.writeClosureIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.NotWriteClosureIffAirGapCutBridge.airGapNeIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.NotWriteClosureIffAirGapCutBridge.andIn"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.NotWriteClosureIffAirGapCutBridge.andL"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.NotWriteClosureIffAirGapCutBridge.andR"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.NotWriteClosureIffAirGapCutBridge.exOut"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.NotWriteClosureIffAirGapCutBridge.exIn"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.NotWriteClosureIffAirGapCutBridge.wenFromDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.NotWriteClosureIffAirGapCutBridge.wenStatementIsExport"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.NotWriteClosureIffAirGapCutBridge.daoStatementIsDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.NotWriteClosureIffAirGapCutBridge.daoFromWen"
+        }
+      ],
+      "bridge_theorems": {
+        "1_data_bridges": [
+          {
+            "lean_or_dao": "False",
+            "theorem": "WenBridges.General.ShengshengBoundary.NotWriteClosureIffAirGapCutBridge.falseIff",
+            "wen": "WenCone.sb_not_write_closure_iff_airgap_cut.DaoliKernelV2Export.False"
+          },
+          {
+            "lean_or_dao": "Not",
+            "theorem": "WenBridges.General.ShengshengBoundary.NotWriteClosureIffAirGapCutBridge.notIff",
+            "wen": "WenCone.sb_not_write_closure_iff_airgap_cut.DaoliKernelV2Export.Not"
+          },
+          {
+            "lean_or_dao": "And",
+            "theorem": "WenBridges.General.ShengshengBoundary.NotWriteClosureIffAirGapCutBridge.andIff",
+            "wen": "WenCone.sb_not_write_closure_iff_airgap_cut.DaoliKernelV2Export.And"
+          },
+          {
+            "lean_or_dao": "Or",
+            "theorem": "WenBridges.General.ShengshengBoundary.NotWriteClosureIffAirGapCutBridge.orIff",
+            "wen": "WenCone.sb_not_write_closure_iff_airgap_cut.DaoliKernelV2Export.Or"
+          },
+          {
+            "lean_or_dao": "Exists",
+            "theorem": "WenBridges.General.ShengshengBoundary.NotWriteClosureIffAirGapCutBridge.existsIff",
+            "wen": "WenCone.sb_not_write_closure_iff_airgap_cut.DaoliKernelV2Export.Exists"
+          },
+          {
+            "lean_or_dao": "Dao.Core.Kernel.Observation.WriteReach",
+            "theorem": "WenBridges.General.ShengshengBoundary.NotWriteClosureIffAirGapCutBridge.writeReachIff",
+            "wen": "WenCone.sb_not_write_closure_iff_airgap_cut.DaoliKernelV2Export.sb_WriteReach"
+          },
+          {
+            "lean_or_dao": "Dao.Core.Kernel.Observation.WriteClosure",
+            "theorem": "WenBridges.General.ShengshengBoundary.NotWriteClosureIffAirGapCutBridge.writeClosureIff",
+            "wen": "WenCone.sb_not_write_closure_iff_airgap_cut.DaoliKernelV2Export.sb_WriteClosure"
+          },
+          {
+            "lean_or_dao": "Nonempty",
+            "theorem": "WenBridges.General.ShengshengBoundary.NotWriteClosureIffAirGapCutBridge.airGapNeIff",
+            "wen": "WenCone.sb_not_write_closure_iff_airgap_cut.DaoliKernelV2Export.sb_Nonempty"
+          }
+        ],
+        "1_helpers": [
+          "WenBridges.General.ShengshengBoundary.NotWriteClosureIffAirGapCutBridge.andIn",
+          "WenBridges.General.ShengshengBoundary.NotWriteClosureIffAirGapCutBridge.andL",
+          "WenBridges.General.ShengshengBoundary.NotWriteClosureIffAirGapCutBridge.andR",
+          "WenBridges.General.ShengshengBoundary.NotWriteClosureIffAirGapCutBridge.exOut",
+          "WenBridges.General.ShengshengBoundary.NotWriteClosureIffAirGapCutBridge.exIn"
+        ],
+        "2_wen_statement": "WenBridges.General.ShengshengBoundary.NotWriteClosureIffAirGapCutBridge.WenStatement",
+        "2_wen_statement_is_the_export": "WenBridges.General.ShengshengBoundary.NotWriteClosureIffAirGapCutBridge.wenStatementIsExport",
+        "3_dao_statement": "WenBridges.General.ShengshengBoundary.NotWriteClosureIffAirGapCutBridge.DaoStatement",
+        "3_dao_statement_is_dao": "WenBridges.General.ShengshengBoundary.NotWriteClosureIffAirGapCutBridge.daoStatementIsDao",
+        "4_conclusion_glue": "WenBridges.General.ShengshengBoundary.NotWriteClosureIffAirGapCutBridge.conclusionGlue",
+        "4_premise_glue": [],
+        "4_substitution": [
+          "WenBridges.General.ShengshengBoundary.NotWriteClosureIffAirGapCutBridge.sigmaV",
+          "WenBridges.General.ShengshengBoundary.NotWriteClosureIffAirGapCutBridge.sigmaG",
+          "WenBridges.General.ShengshengBoundary.NotWriteClosureIffAirGapCutBridge.sigmaW",
+          "WenBridges.General.ShengshengBoundary.NotWriteClosureIffAirGapCutBridge.sigmaLowerA"
+        ],
+        "5_transports": {
+          "dao_from_wen": "WenBridges.General.ShengshengBoundary.NotWriteClosureIffAirGapCutBridge.daoFromWen",
+          "wen_from_dao": "WenBridges.General.ShengshengBoundary.NotWriteClosureIffAirGapCutBridge.wenFromDao"
+        }
+      },
+      "correspondence": {
+        "direction": "both",
+        "grade": "c",
+        "relation": "instance",
+        "specialised": "exact bidirectional graph-theoretic duality ¬WriteClosure <-> Nonempty AirGapCut (upstreamCut)",
+        "substitution": [
+          {
+            "dao_binder": "V",
+            "dao_index": 0,
+            "substitution": "WenBridges.General.ShengshengBoundary.NotWriteClosureIffAirGapCutBridge.sigmaV",
+            "term": "V"
+          },
+          {
+            "dao_binder": "G",
+            "dao_index": 1,
+            "substitution": "WenBridges.General.ShengshengBoundary.NotWriteClosureIffAirGapCutBridge.sigmaG",
+            "term": "{ edge := E }"
+          },
+          {
+            "dao_binder": "W",
+            "dao_index": 2,
+            "substitution": "WenBridges.General.ShengshengBoundary.NotWriteClosureIffAirGapCutBridge.sigmaW",
+            "term": "W"
+          },
+          {
+            "dao_binder": "a",
+            "dao_index": 3,
+            "substitution": "WenBridges.General.ShengshengBoundary.NotWriteClosureIffAirGapCutBridge.sigmaLowerA",
+            "term": "a"
+          }
+        ]
+      },
+      "dao": {
+        "file": "formal/Dao/Alignment/Theory/CompatBoundary.lean",
+        "name": "Dao.Alignment.Theory.CompatBoundary.notWriteClosureIffNonemptyAirGapCut",
+        "source_sha256": "15abfb83b47c7e521bff2561872118afa8bcdb991f493a4d133ea46072d1781f"
+      },
+      "export_sha256": "df69e1125ffee9a1ea25f59a9567d45e0d29e5719de449d72afeee91a6a5a336",
+      "guard": {
+        "bidirectional_dao_from_wen_checked": true,
+        "conclusion_glue_uses_dao_conclusion": true,
+        "conclusion_glue_wen_premises_used": [],
+        "entries_match_both_telescopes": true,
+        "glue_reaches_no_outside_theorem": true,
+        "glue_types_match_substitution_and_entries": true,
+        "outside_theorems_reached_only_through_the_statements_vocabulary": [],
+        "statements_match_theorem_types": true,
+        "transport_states_wen_statement_and_uses_dao_theorem": true
+      },
+      "id": "sb_not_write_closure_iff_airgap_cut",
+      "print_axioms_clean": 45,
+      "source": "wen/bridges/general/ShengshengBoundaryBridge.lean",
+      "status": "verified (grade c, instance; direction both)",
+      "wen": {
+        "exported_as": "WenCone.sb_not_write_closure_iff_airgap_cut.DaoliKernelV2Export.sb_not_write_closure_iff_airgap_cut",
+        "file": "wen/examples/general/canon_05_shengsheng_boundary.gwen",
+        "name_en": "sb_not_write_closure_iff_airgap_cut",
+        "name_zh": "非写闭即有气隔切",
+        "unit": "DAO-CANON-05-SHENGSHENG-BOUNDARY"
+      }
+    },
+    {
+      "axioms": [
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatEmptyRightsBridge.conclusionGlue"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatEmptyRightsBridge.eqIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatEmptyRightsBridge.andIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatEmptyRightsBridge.existsIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatEmptyRightsBridge.rangeLeftInv"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.eqSymm"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.eqSubst"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatEmptyRightsBridge.andL"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatEmptyRightsBridge.andR"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatEmptyRightsBridge.andIn"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatEmptyRightsBridge.exOut"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatEmptyRightsBridge.exIn"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatEmptyRightsBridge.rangeToDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatEmptyRightsBridge.rangeFromDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatEmptyRightsBridge.sysLift"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatEmptyRightsBridge.sysFromDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatEmptyRightsBridge.chOpt"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatEmptyRightsBridge.obsNextOptIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatEmptyRightsBridge.obsPresOptIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatEmptyRightsBridge.obsNextDaoIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatEmptyRightsBridge.obsPresDaoIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatEmptyRightsBridge.persistOptIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatEmptyRightsBridge.obsViableOptIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatEmptyRightsBridge.empRWenEq"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatEmptyRightsBridge.empRDaoEq"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatEmptyRightsBridge.wenFromDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatEmptyRightsBridge.wenStatementIsExport"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatEmptyRightsBridge.daoStatementIsDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatEmptyRightsBridge.daoFromWen"
+        }
+      ],
+      "bridge_theorems": {
+        "1_data_bridges": [
+          {
+            "lean_or_dao": "Eq",
+            "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatEmptyRightsBridge.eqIff",
+            "wen": "WenCone.sb_persistent_compat_empty_iff.DaoliKernelV2Export.Eq"
+          },
+          {
+            "lean_or_dao": "And",
+            "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatEmptyRightsBridge.andIff",
+            "wen": "WenCone.sb_persistent_compat_empty_iff.DaoliKernelV2Export.And"
+          },
+          {
+            "lean_or_dao": "Exists",
+            "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatEmptyRightsBridge.existsIff",
+            "wen": "WenCone.sb_persistent_compat_empty_iff.DaoliKernelV2Export.Exists"
+          },
+          {
+            "lean_or_dao": "Dao.Core.Kernel.Handoff.Range",
+            "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatEmptyRightsBridge.rangeLeftInv",
+            "wen": "WenCone.sb_persistent_compat_empty_iff.DaoliKernelV2Export.sb_Range"
+          }
+        ],
+        "1_helpers": [
+          "WenBridges.General.eqSymm",
+          "WenBridges.General.eqSubst",
+          "WenBridges.General.ShengshengBoundary.PersistentCompatEmptyRightsBridge.andL",
+          "WenBridges.General.ShengshengBoundary.PersistentCompatEmptyRightsBridge.andR",
+          "WenBridges.General.ShengshengBoundary.PersistentCompatEmptyRightsBridge.andIn",
+          "WenBridges.General.ShengshengBoundary.PersistentCompatEmptyRightsBridge.exOut",
+          "WenBridges.General.ShengshengBoundary.PersistentCompatEmptyRightsBridge.exIn",
+          "WenBridges.General.ShengshengBoundary.PersistentCompatEmptyRightsBridge.rangeToDao",
+          "WenBridges.General.ShengshengBoundary.PersistentCompatEmptyRightsBridge.rangeFromDao",
+          "WenBridges.General.ShengshengBoundary.PersistentCompatEmptyRightsBridge.sysLift",
+          "WenBridges.General.ShengshengBoundary.PersistentCompatEmptyRightsBridge.sysFromDao",
+          "WenBridges.General.ShengshengBoundary.PersistentCompatEmptyRightsBridge.chOpt",
+          "WenBridges.General.ShengshengBoundary.PersistentCompatEmptyRightsBridge.obsNextOptIff",
+          "WenBridges.General.ShengshengBoundary.PersistentCompatEmptyRightsBridge.obsPresOptIff",
+          "WenBridges.General.ShengshengBoundary.PersistentCompatEmptyRightsBridge.obsNextDaoIff",
+          "WenBridges.General.ShengshengBoundary.PersistentCompatEmptyRightsBridge.obsPresDaoIff",
+          "WenBridges.General.ShengshengBoundary.PersistentCompatEmptyRightsBridge.persistOptIff",
+          "WenBridges.General.ShengshengBoundary.PersistentCompatEmptyRightsBridge.obsViableOptIff",
+          "WenBridges.General.ShengshengBoundary.PersistentCompatEmptyRightsBridge.empRWenEq",
+          "WenBridges.General.ShengshengBoundary.PersistentCompatEmptyRightsBridge.empRDaoEq"
+        ],
+        "2_wen_statement": "WenBridges.General.ShengshengBoundary.PersistentCompatEmptyRightsBridge.WenStatement",
+        "2_wen_statement_is_the_export": "WenBridges.General.ShengshengBoundary.PersistentCompatEmptyRightsBridge.wenStatementIsExport",
+        "3_dao_statement": "WenBridges.General.ShengshengBoundary.PersistentCompatEmptyRightsBridge.DaoStatement",
+        "3_dao_statement_is_dao": "WenBridges.General.ShengshengBoundary.PersistentCompatEmptyRightsBridge.daoStatementIsDao",
+        "4_conclusion_glue": "WenBridges.General.ShengshengBoundary.PersistentCompatEmptyRightsBridge.conclusionGlue",
+        "4_premise_glue": [],
+        "4_substitution": [],
+        "5_transports": {
+          "dao_from_wen": "WenBridges.General.ShengshengBoundary.PersistentCompatEmptyRightsBridge.daoFromWen",
+          "wen_from_dao": "WenBridges.General.ShengshengBoundary.PersistentCompatEmptyRightsBridge.wenFromDao"
+        }
+      },
+      "correspondence": {
+        "direction": "both",
+        "grade": "c",
+        "relation": "instance",
+        "specialised": "bidirectional W_empty <-> V^obs equivalence; Option Act + PUnit lifting absorbs unused BoundarySystem witnesses constructively",
+        "substitution": []
+      },
+      "dao": {
+        "file": "formal/Dao/Alignment/Theory/CompatBoundary.lean",
+        "name": "Dao.Alignment.Theory.CompatBoundary.persistentCompatEmptyRightsIffObsViable",
+        "source_sha256": "15abfb83b47c7e521bff2561872118afa8bcdb991f493a4d133ea46072d1781f"
+      },
+      "export_sha256": "df69e1125ffee9a1ea25f59a9567d45e0d29e5719de449d72afeee91a6a5a336",
+      "guard": {
+        "bidirectional_dao_from_wen_checked": true,
+        "conclusion_glue_uses_dao_conclusion": true,
+        "conclusion_glue_wen_premises_used": [],
+        "entries_match_both_telescopes": true,
+        "glue_reaches_no_outside_theorem": true,
+        "glue_types_match_substitution_and_entries": true,
+        "outside_theorems_reached_only_through_the_statements_vocabulary": [],
+        "statements_match_theorem_types": true,
+        "transport_states_wen_statement_and_uses_dao_theorem": true
+      },
+      "id": "sb_persistent_compat_empty_iff",
+      "print_axioms_clean": 45,
+      "source": "wen/bridges/general/ShengshengBoundaryBridge.lean",
+      "status": "verified (grade c, instance; direction both)",
+      "wen": {
+        "exported_as": "WenCone.sb_persistent_compat_empty_iff.DaoliKernelV2Export.sb_persistent_compat_empty_iff",
+        "file": "wen/examples/general/canon_05_shengsheng_boundary.gwen",
+        "name_en": "sb_persistent_compat_empty_iff",
+        "name_zh": "空权持相即察活",
+        "unit": "DAO-CANON-05-SHENGSHENG-BOUNDARY"
+      }
+    },
+    {
+      "axioms": [
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatibilityIffBridge.conclusionGlue"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatibilityIffBridge.eqIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatibilityIffBridge.andIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatibilityIffBridge.existsIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatibilityIffBridge.rangeLeftInv"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.eqSymm"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.eqSubst"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatibilityIffBridge.andL"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatibilityIffBridge.andR"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatibilityIffBridge.andIn"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatibilityIffBridge.exOut"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatibilityIffBridge.exIn"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatibilityIffBridge.rangeToDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatibilityIffBridge.rangeFromDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatibilityIffBridge.sysLift"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatibilityIffBridge.sysFromDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatibilityIffBridge.chOpt"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatibilityIffBridge.obsNextOptIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatibilityIffBridge.obsPresOptIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatibilityIffBridge.obsNextDaoIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatibilityIffBridge.obsPresDaoIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatibilityIffBridge.wenFromDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatibilityIffBridge.wenStatementIsExport"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatibilityIffBridge.daoStatementIsDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatibilityIffBridge.daoFromWen"
+        }
+      ],
+      "bridge_theorems": {
+        "1_data_bridges": [
+          {
+            "lean_or_dao": "Eq",
+            "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatibilityIffBridge.eqIff",
+            "wen": "WenCone.sb_persistent_compat_iff.DaoliKernelV2Export.Eq"
+          },
+          {
+            "lean_or_dao": "And",
+            "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatibilityIffBridge.andIff",
+            "wen": "WenCone.sb_persistent_compat_iff.DaoliKernelV2Export.And"
+          },
+          {
+            "lean_or_dao": "Exists",
+            "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatibilityIffBridge.existsIff",
+            "wen": "WenCone.sb_persistent_compat_iff.DaoliKernelV2Export.Exists"
+          },
+          {
+            "lean_or_dao": "Dao.Core.Kernel.Handoff.Range",
+            "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatibilityIffBridge.rangeLeftInv",
+            "wen": "WenCone.sb_persistent_compat_iff.DaoliKernelV2Export.sb_Range"
+          }
+        ],
+        "1_helpers": [
+          "WenBridges.General.eqSymm",
+          "WenBridges.General.eqSubst",
+          "WenBridges.General.ShengshengBoundary.PersistentCompatibilityIffBridge.andL",
+          "WenBridges.General.ShengshengBoundary.PersistentCompatibilityIffBridge.andR",
+          "WenBridges.General.ShengshengBoundary.PersistentCompatibilityIffBridge.andIn",
+          "WenBridges.General.ShengshengBoundary.PersistentCompatibilityIffBridge.exOut",
+          "WenBridges.General.ShengshengBoundary.PersistentCompatibilityIffBridge.exIn",
+          "WenBridges.General.ShengshengBoundary.PersistentCompatibilityIffBridge.rangeToDao",
+          "WenBridges.General.ShengshengBoundary.PersistentCompatibilityIffBridge.rangeFromDao",
+          "WenBridges.General.ShengshengBoundary.PersistentCompatibilityIffBridge.sysLift",
+          "WenBridges.General.ShengshengBoundary.PersistentCompatibilityIffBridge.sysFromDao",
+          "WenBridges.General.ShengshengBoundary.PersistentCompatibilityIffBridge.chOpt",
+          "WenBridges.General.ShengshengBoundary.PersistentCompatibilityIffBridge.obsNextOptIff",
+          "WenBridges.General.ShengshengBoundary.PersistentCompatibilityIffBridge.obsPresOptIff",
+          "WenBridges.General.ShengshengBoundary.PersistentCompatibilityIffBridge.obsNextDaoIff",
+          "WenBridges.General.ShengshengBoundary.PersistentCompatibilityIffBridge.obsPresDaoIff"
+        ],
+        "2_wen_statement": "WenBridges.General.ShengshengBoundary.PersistentCompatibilityIffBridge.WenStatement",
+        "2_wen_statement_is_the_export": "WenBridges.General.ShengshengBoundary.PersistentCompatibilityIffBridge.wenStatementIsExport",
+        "3_dao_statement": "WenBridges.General.ShengshengBoundary.PersistentCompatibilityIffBridge.DaoStatement",
+        "3_dao_statement_is_dao": "WenBridges.General.ShengshengBoundary.PersistentCompatibilityIffBridge.daoStatementIsDao",
+        "4_conclusion_glue": "WenBridges.General.ShengshengBoundary.PersistentCompatibilityIffBridge.conclusionGlue",
+        "4_premise_glue": [],
+        "4_substitution": [],
+        "5_transports": {
+          "dao_from_wen": "WenBridges.General.ShengshengBoundary.PersistentCompatibilityIffBridge.daoFromWen",
+          "wen_from_dao": "WenBridges.General.ShengshengBoundary.PersistentCompatibilityIffBridge.wenFromDao"
+        }
+      },
+      "correspondence": {
+        "direction": "both",
+        "grade": "c",
+        "relation": "instance",
+        "specialised": "bidirectional nonblocking-permission-region characterization of W_R; Option Act + PUnit lifting absorbs unused BoundarySystem witnesses constructively",
+        "substitution": []
+      },
+      "dao": {
+        "file": "formal/Dao/Alignment/Theory/CompatCore.lean",
+        "name": "Dao.Alignment.Theory.CompatCore.persistentCompatibilityIff",
+        "source_sha256": "14c38566fd7f6ab0199d49276c385ec55713874c06b1a90d7332a30ba4f37b41"
+      },
+      "export_sha256": "df69e1125ffee9a1ea25f59a9567d45e0d29e5719de449d72afeee91a6a5a336",
+      "guard": {
+        "bidirectional_dao_from_wen_checked": true,
+        "conclusion_glue_uses_dao_conclusion": true,
+        "conclusion_glue_wen_premises_used": [],
+        "entries_match_both_telescopes": true,
+        "glue_reaches_no_outside_theorem": true,
+        "glue_types_match_substitution_and_entries": true,
+        "outside_theorems_reached_only_through_the_statements_vocabulary": [],
+        "statements_match_theorem_types": true,
+        "transport_states_wen_statement_and_uses_dao_theorem": true
+      },
+      "id": "sb_persistent_compat_iff",
+      "print_axioms_clean": 45,
+      "source": "wen/bridges/general/ShengshengBoundaryBridge.lean",
+      "status": "verified (grade c, instance; direction both)",
+      "wen": {
+        "exported_as": "WenCone.sb_persistent_compat_iff.DaoliKernelV2Export.sb_persistent_compat_iff",
+        "file": "wen/examples/general/canon_05_shengsheng_boundary.gwen",
+        "name_en": "sb_persistent_compat_iff",
+        "name_zh": "持相充要",
+        "unit": "DAO-CANON-05-SHENGSHENG-BOUNDARY"
+      }
+    },
+    {
+      "axioms": [
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatReductionsBridge.conclusionGlue"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatReductionsBridge.eqIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatReductionsBridge.andIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatReductionsBridge.existsIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatReductionsBridge.rangeLeftInv"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.eqSymm"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.eqSubst"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatReductionsBridge.andL"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatReductionsBridge.andR"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatReductionsBridge.andIn"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatReductionsBridge.exOut"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatReductionsBridge.exIn"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatReductionsBridge.rangeToDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatReductionsBridge.rangeFromDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatReductionsBridge.sysLift"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatReductionsBridge.sysFromDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatReductionsBridge.chOpt"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatReductionsBridge.obsNextOptIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatReductionsBridge.obsPresOptIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatReductionsBridge.obsViableOptIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatReductionsBridge.persistOptIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatReductionsBridge.freeForeverOptIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatReductionsBridge.obsNextDaoIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatReductionsBridge.obsPresDaoIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatReductionsBridge.frozenDaoIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatReductionsBridge.obsViableDaoIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatReductionsBridge.persistDaoIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatReductionsBridge.freeForeverDaoIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatReductionsBridge.wenFromDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatReductionsBridge.wenStatementIsExport"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatReductionsBridge.daoStatementIsDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatReductionsBridge.daoFromWen"
+        }
+      ],
+      "bridge_theorems": {
+        "1_data_bridges": [
+          {
+            "lean_or_dao": "Eq",
+            "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatReductionsBridge.eqIff",
+            "wen": "WenCone.sb_persistent_compat_reductions.DaoliKernelV2Export.Eq"
+          },
+          {
+            "lean_or_dao": "And",
+            "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatReductionsBridge.andIff",
+            "wen": "WenCone.sb_persistent_compat_reductions.DaoliKernelV2Export.And"
+          },
+          {
+            "lean_or_dao": "Exists",
+            "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatReductionsBridge.existsIff",
+            "wen": "WenCone.sb_persistent_compat_reductions.DaoliKernelV2Export.Exists"
+          },
+          {
+            "lean_or_dao": "Dao.Core.Kernel.Handoff.Range",
+            "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatReductionsBridge.rangeLeftInv",
+            "wen": "WenCone.sb_persistent_compat_reductions.DaoliKernelV2Export.sb_Range"
+          }
+        ],
+        "1_helpers": [
+          "WenBridges.General.eqSymm",
+          "WenBridges.General.eqSubst",
+          "WenBridges.General.ShengshengBoundary.PersistentCompatReductionsBridge.andL",
+          "WenBridges.General.ShengshengBoundary.PersistentCompatReductionsBridge.andR",
+          "WenBridges.General.ShengshengBoundary.PersistentCompatReductionsBridge.andIn",
+          "WenBridges.General.ShengshengBoundary.PersistentCompatReductionsBridge.exOut",
+          "WenBridges.General.ShengshengBoundary.PersistentCompatReductionsBridge.exIn",
+          "WenBridges.General.ShengshengBoundary.PersistentCompatReductionsBridge.rangeToDao",
+          "WenBridges.General.ShengshengBoundary.PersistentCompatReductionsBridge.rangeFromDao",
+          "WenBridges.General.ShengshengBoundary.PersistentCompatReductionsBridge.sysLift",
+          "WenBridges.General.ShengshengBoundary.PersistentCompatReductionsBridge.sysFromDao",
+          "WenBridges.General.ShengshengBoundary.PersistentCompatReductionsBridge.chOpt",
+          "WenBridges.General.ShengshengBoundary.PersistentCompatReductionsBridge.obsNextOptIff",
+          "WenBridges.General.ShengshengBoundary.PersistentCompatReductionsBridge.obsPresOptIff",
+          "WenBridges.General.ShengshengBoundary.PersistentCompatReductionsBridge.obsViableOptIff",
+          "WenBridges.General.ShengshengBoundary.PersistentCompatReductionsBridge.persistOptIff",
+          "WenBridges.General.ShengshengBoundary.PersistentCompatReductionsBridge.freeForeverOptIff",
+          "WenBridges.General.ShengshengBoundary.PersistentCompatReductionsBridge.obsNextDaoIff",
+          "WenBridges.General.ShengshengBoundary.PersistentCompatReductionsBridge.obsPresDaoIff",
+          "WenBridges.General.ShengshengBoundary.PersistentCompatReductionsBridge.frozenDaoIff",
+          "WenBridges.General.ShengshengBoundary.PersistentCompatReductionsBridge.obsViableDaoIff",
+          "WenBridges.General.ShengshengBoundary.PersistentCompatReductionsBridge.persistDaoIff",
+          "WenBridges.General.ShengshengBoundary.PersistentCompatReductionsBridge.freeForeverDaoIff"
+        ],
+        "2_wen_statement": "WenBridges.General.ShengshengBoundary.PersistentCompatReductionsBridge.WenStatement",
+        "2_wen_statement_is_the_export": "WenBridges.General.ShengshengBoundary.PersistentCompatReductionsBridge.wenStatementIsExport",
+        "3_dao_statement": "WenBridges.General.ShengshengBoundary.PersistentCompatReductionsBridge.DaoStatement",
+        "3_dao_statement_is_dao": "WenBridges.General.ShengshengBoundary.PersistentCompatReductionsBridge.daoStatementIsDao",
+        "4_conclusion_glue": "WenBridges.General.ShengshengBoundary.PersistentCompatReductionsBridge.conclusionGlue",
+        "4_premise_glue": [],
+        "4_substitution": [],
+        "5_transports": {
+          "dao_from_wen": "WenBridges.General.ShengshengBoundary.PersistentCompatReductionsBridge.daoFromWen",
+          "wen_from_dao": "WenBridges.General.ShengshengBoundary.PersistentCompatReductionsBridge.wenFromDao"
+        }
+      },
+      "correspondence": {
+        "direction": "both",
+        "grade": "c",
+        "relation": "instance",
+        "specialised": "bidirectional Half I reduction bundle (W_empty <-> V^obs, rights antitone, W_O <-> F_inf^obs); Option Act + PUnit lifting absorbs unused BoundarySystem witnesses constructively",
+        "substitution": []
+      },
+      "dao": {
+        "file": "formal/Dao/Alignment/Theory/CompatBoundary.lean",
+        "name": "Dao.Alignment.Theory.CompatBoundary.persistentCompatReductions",
+        "source_sha256": "15abfb83b47c7e521bff2561872118afa8bcdb991f493a4d133ea46072d1781f"
+      },
+      "export_sha256": "df69e1125ffee9a1ea25f59a9567d45e0d29e5719de449d72afeee91a6a5a336",
+      "guard": {
+        "bidirectional_dao_from_wen_checked": true,
+        "conclusion_glue_uses_dao_conclusion": true,
+        "conclusion_glue_wen_premises_used": [],
+        "entries_match_both_telescopes": true,
+        "glue_reaches_no_outside_theorem": true,
+        "glue_types_match_substitution_and_entries": true,
+        "outside_theorems_reached_only_through_the_statements_vocabulary": [],
+        "statements_match_theorem_types": true,
+        "transport_states_wen_statement_and_uses_dao_theorem": true
+      },
+      "id": "sb_persistent_compat_reductions",
+      "print_axioms_clean": 45,
+      "source": "wen/bridges/general/ShengshengBoundaryBridge.lean",
+      "status": "verified (grade c, instance; direction both)",
+      "wen": {
+        "exported_as": "WenCone.sb_persistent_compat_reductions.DaoliKernelV2Export.sb_persistent_compat_reductions",
+        "file": "wen/examples/general/canon_05_shengsheng_boundary.gwen",
+        "name_en": "sb_persistent_compat_reductions",
+        "name_zh": "持相归约三律",
+        "unit": "DAO-CANON-05-SHENGSHENG-BOUNDARY"
+      }
+    },
+    {
+      "axioms": [
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatRightsAntitoneBridge.conclusionGlue"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatRightsAntitoneBridge.eqIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatRightsAntitoneBridge.andIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatRightsAntitoneBridge.existsIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatRightsAntitoneBridge.rangeLeftInv"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.eqSymm"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.eqSubst"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatRightsAntitoneBridge.andL"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatRightsAntitoneBridge.andR"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatRightsAntitoneBridge.andIn"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatRightsAntitoneBridge.exOut"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatRightsAntitoneBridge.exIn"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatRightsAntitoneBridge.rangeToDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatRightsAntitoneBridge.rangeFromDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatRightsAntitoneBridge.sysLift"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatRightsAntitoneBridge.sysFromDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatRightsAntitoneBridge.chOpt"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatRightsAntitoneBridge.obsNextOptIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatRightsAntitoneBridge.obsPresOptIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatRightsAntitoneBridge.obsNextDaoIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatRightsAntitoneBridge.obsPresDaoIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatRightsAntitoneBridge.persistOptIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatRightsAntitoneBridge.wenFromDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatRightsAntitoneBridge.wenStatementIsExport"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatRightsAntitoneBridge.daoStatementIsDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatRightsAntitoneBridge.daoFromWen"
+        }
+      ],
+      "bridge_theorems": {
+        "1_data_bridges": [
+          {
+            "lean_or_dao": "Eq",
+            "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatRightsAntitoneBridge.eqIff",
+            "wen": "WenCone.sb_persistent_compat_rights_antitone.DaoliKernelV2Export.Eq"
+          },
+          {
+            "lean_or_dao": "And",
+            "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatRightsAntitoneBridge.andIff",
+            "wen": "WenCone.sb_persistent_compat_rights_antitone.DaoliKernelV2Export.And"
+          },
+          {
+            "lean_or_dao": "Exists",
+            "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatRightsAntitoneBridge.existsIff",
+            "wen": "WenCone.sb_persistent_compat_rights_antitone.DaoliKernelV2Export.Exists"
+          },
+          {
+            "lean_or_dao": "Dao.Core.Kernel.Handoff.Range",
+            "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatRightsAntitoneBridge.rangeLeftInv",
+            "wen": "WenCone.sb_persistent_compat_rights_antitone.DaoliKernelV2Export.sb_Range"
+          }
+        ],
+        "1_helpers": [
+          "WenBridges.General.eqSymm",
+          "WenBridges.General.eqSubst",
+          "WenBridges.General.ShengshengBoundary.PersistentCompatRightsAntitoneBridge.andL",
+          "WenBridges.General.ShengshengBoundary.PersistentCompatRightsAntitoneBridge.andR",
+          "WenBridges.General.ShengshengBoundary.PersistentCompatRightsAntitoneBridge.andIn",
+          "WenBridges.General.ShengshengBoundary.PersistentCompatRightsAntitoneBridge.exOut",
+          "WenBridges.General.ShengshengBoundary.PersistentCompatRightsAntitoneBridge.exIn",
+          "WenBridges.General.ShengshengBoundary.PersistentCompatRightsAntitoneBridge.rangeToDao",
+          "WenBridges.General.ShengshengBoundary.PersistentCompatRightsAntitoneBridge.rangeFromDao",
+          "WenBridges.General.ShengshengBoundary.PersistentCompatRightsAntitoneBridge.sysLift",
+          "WenBridges.General.ShengshengBoundary.PersistentCompatRightsAntitoneBridge.sysFromDao",
+          "WenBridges.General.ShengshengBoundary.PersistentCompatRightsAntitoneBridge.chOpt",
+          "WenBridges.General.ShengshengBoundary.PersistentCompatRightsAntitoneBridge.obsNextOptIff",
+          "WenBridges.General.ShengshengBoundary.PersistentCompatRightsAntitoneBridge.obsPresOptIff",
+          "WenBridges.General.ShengshengBoundary.PersistentCompatRightsAntitoneBridge.obsNextDaoIff",
+          "WenBridges.General.ShengshengBoundary.PersistentCompatRightsAntitoneBridge.obsPresDaoIff",
+          "WenBridges.General.ShengshengBoundary.PersistentCompatRightsAntitoneBridge.persistOptIff"
+        ],
+        "2_wen_statement": "WenBridges.General.ShengshengBoundary.PersistentCompatRightsAntitoneBridge.WenStatement",
+        "2_wen_statement_is_the_export": "WenBridges.General.ShengshengBoundary.PersistentCompatRightsAntitoneBridge.wenStatementIsExport",
+        "3_dao_statement": "WenBridges.General.ShengshengBoundary.PersistentCompatRightsAntitoneBridge.DaoStatement",
+        "3_dao_statement_is_dao": "WenBridges.General.ShengshengBoundary.PersistentCompatRightsAntitoneBridge.daoStatementIsDao",
+        "4_conclusion_glue": "WenBridges.General.ShengshengBoundary.PersistentCompatRightsAntitoneBridge.conclusionGlue",
+        "4_premise_glue": [],
+        "4_substitution": [],
+        "5_transports": {
+          "dao_from_wen": "WenBridges.General.ShengshengBoundary.PersistentCompatRightsAntitoneBridge.daoFromWen",
+          "wen_from_dao": "WenBridges.General.ShengshengBoundary.PersistentCompatRightsAntitoneBridge.wenFromDao"
+        }
+      },
+      "correspondence": {
+        "direction": "both",
+        "grade": "c",
+        "relation": "instance",
+        "specialised": "bidirectional rights-antitonicity transport for W_R; Option Act + PUnit lifting absorbs unused BoundarySystem witnesses constructively",
+        "substitution": []
+      },
+      "dao": {
+        "file": "formal/Dao/Alignment/Theory/CompatBoundary.lean",
+        "name": "Dao.Alignment.Theory.CompatBoundary.persistentCompatRightsAntitone",
+        "source_sha256": "15abfb83b47c7e521bff2561872118afa8bcdb991f493a4d133ea46072d1781f"
+      },
+      "export_sha256": "df69e1125ffee9a1ea25f59a9567d45e0d29e5719de449d72afeee91a6a5a336",
+      "guard": {
+        "bidirectional_dao_from_wen_checked": true,
+        "conclusion_glue_uses_dao_conclusion": true,
+        "conclusion_glue_wen_premises_used": [],
+        "entries_match_both_telescopes": true,
+        "glue_reaches_no_outside_theorem": true,
+        "glue_types_match_substitution_and_entries": true,
+        "outside_theorems_reached_only_through_the_statements_vocabulary": [],
+        "statements_match_theorem_types": true,
+        "transport_states_wen_statement_and_uses_dao_theorem": true
+      },
+      "id": "sb_persistent_compat_rights_antitone",
+      "print_axioms_clean": 45,
+      "source": "wen/bridges/general/ShengshengBoundaryBridge.lean",
+      "status": "verified (grade c, instance; direction both)",
+      "wen": {
+        "exported_as": "WenCone.sb_persistent_compat_rights_antitone.DaoliKernelV2Export.sb_persistent_compat_rights_antitone",
+        "file": "wen/examples/general/canon_05_shengsheng_boundary.gwen",
+        "name_en": "sb_persistent_compat_rights_antitone",
+        "name_zh": "持相随权反单调",
+        "unit": "DAO-CANON-05-SHENGSHENG-BOUNDARY"
+      }
+    },
+    {
+      "axioms": [
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatSubsetObsViableBridge.conclusionGlue"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatSubsetObsViableBridge.eqIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatSubsetObsViableBridge.andIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatSubsetObsViableBridge.existsIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatSubsetObsViableBridge.rangeLeftInv"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.eqSymm"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.eqSubst"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatSubsetObsViableBridge.andL"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatSubsetObsViableBridge.andR"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatSubsetObsViableBridge.andIn"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatSubsetObsViableBridge.exOut"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatSubsetObsViableBridge.exIn"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatSubsetObsViableBridge.rangeToDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatSubsetObsViableBridge.rangeFromDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatSubsetObsViableBridge.rangeRightInv"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatSubsetObsViableBridge.sysLift"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatSubsetObsViableBridge.sysFromDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatSubsetObsViableBridge.chOpt"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatSubsetObsViableBridge.obsNextOptIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatSubsetObsViableBridge.obsPresOptIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatSubsetObsViableBridge.obsNextDaoIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatSubsetObsViableBridge.obsPresDaoIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatSubsetObsViableBridge.persistOptToDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatSubsetObsViableBridge.obsViableOptFromDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatSubsetObsViableBridge.wenFromDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatSubsetObsViableBridge.wenStatementIsExport"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatSubsetObsViableBridge.daoStatementIsDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatSubsetObsViableBridge.daoFromWen"
+        }
+      ],
+      "bridge_theorems": {
+        "1_data_bridges": [
+          {
+            "lean_or_dao": "Eq",
+            "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatSubsetObsViableBridge.eqIff",
+            "wen": "WenCone.sb_persistent_compat_subset_obs_viable.DaoliKernelV2Export.Eq"
+          },
+          {
+            "lean_or_dao": "And",
+            "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatSubsetObsViableBridge.andIff",
+            "wen": "WenCone.sb_persistent_compat_subset_obs_viable.DaoliKernelV2Export.And"
+          },
+          {
+            "lean_or_dao": "Exists",
+            "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatSubsetObsViableBridge.existsIff",
+            "wen": "WenCone.sb_persistent_compat_subset_obs_viable.DaoliKernelV2Export.Exists"
+          },
+          {
+            "lean_or_dao": "Dao.Core.Kernel.Handoff.Range",
+            "theorem": "WenBridges.General.ShengshengBoundary.PersistentCompatSubsetObsViableBridge.rangeLeftInv",
+            "wen": "WenCone.sb_persistent_compat_subset_obs_viable.DaoliKernelV2Export.sb_Range"
+          }
+        ],
+        "1_helpers": [
+          "WenBridges.General.eqSymm",
+          "WenBridges.General.eqSubst",
+          "WenBridges.General.ShengshengBoundary.PersistentCompatSubsetObsViableBridge.andL",
+          "WenBridges.General.ShengshengBoundary.PersistentCompatSubsetObsViableBridge.andR",
+          "WenBridges.General.ShengshengBoundary.PersistentCompatSubsetObsViableBridge.andIn",
+          "WenBridges.General.ShengshengBoundary.PersistentCompatSubsetObsViableBridge.exOut",
+          "WenBridges.General.ShengshengBoundary.PersistentCompatSubsetObsViableBridge.exIn",
+          "WenBridges.General.ShengshengBoundary.PersistentCompatSubsetObsViableBridge.rangeToDao",
+          "WenBridges.General.ShengshengBoundary.PersistentCompatSubsetObsViableBridge.rangeFromDao",
+          "WenBridges.General.ShengshengBoundary.PersistentCompatSubsetObsViableBridge.rangeRightInv",
+          "WenBridges.General.ShengshengBoundary.PersistentCompatSubsetObsViableBridge.sysLift",
+          "WenBridges.General.ShengshengBoundary.PersistentCompatSubsetObsViableBridge.sysFromDao",
+          "WenBridges.General.ShengshengBoundary.PersistentCompatSubsetObsViableBridge.chOpt",
+          "WenBridges.General.ShengshengBoundary.PersistentCompatSubsetObsViableBridge.obsNextOptIff",
+          "WenBridges.General.ShengshengBoundary.PersistentCompatSubsetObsViableBridge.obsPresOptIff",
+          "WenBridges.General.ShengshengBoundary.PersistentCompatSubsetObsViableBridge.obsNextDaoIff",
+          "WenBridges.General.ShengshengBoundary.PersistentCompatSubsetObsViableBridge.obsPresDaoIff",
+          "WenBridges.General.ShengshengBoundary.PersistentCompatSubsetObsViableBridge.persistOptToDao",
+          "WenBridges.General.ShengshengBoundary.PersistentCompatSubsetObsViableBridge.obsViableOptFromDao"
+        ],
+        "2_wen_statement": "WenBridges.General.ShengshengBoundary.PersistentCompatSubsetObsViableBridge.WenStatement",
+        "2_wen_statement_is_the_export": "WenBridges.General.ShengshengBoundary.PersistentCompatSubsetObsViableBridge.wenStatementIsExport",
+        "3_dao_statement": "WenBridges.General.ShengshengBoundary.PersistentCompatSubsetObsViableBridge.DaoStatement",
+        "3_dao_statement_is_dao": "WenBridges.General.ShengshengBoundary.PersistentCompatSubsetObsViableBridge.daoStatementIsDao",
+        "4_conclusion_glue": "WenBridges.General.ShengshengBoundary.PersistentCompatSubsetObsViableBridge.conclusionGlue",
+        "4_premise_glue": [],
+        "4_substitution": [],
+        "5_transports": {
+          "dao_from_wen": "WenBridges.General.ShengshengBoundary.PersistentCompatSubsetObsViableBridge.daoFromWen",
+          "wen_from_dao": "WenBridges.General.ShengshengBoundary.PersistentCompatSubsetObsViableBridge.wenFromDao"
+        }
+      },
+      "correspondence": {
+        "direction": "both",
+        "grade": "c",
+        "relation": "instance",
+        "specialised": "bidirectional W_R subset V^obs transport; Option Act + PUnit lifting absorbs unused BoundarySystem inhabitedness witnesses constructively",
+        "substitution": []
+      },
+      "dao": {
+        "file": "formal/Dao/Alignment/Theory/CompatCore.lean",
+        "name": "Dao.Alignment.Theory.CompatCore.persistentCompatSubsetObsViable",
+        "source_sha256": "14c38566fd7f6ab0199d49276c385ec55713874c06b1a90d7332a30ba4f37b41"
+      },
+      "export_sha256": "df69e1125ffee9a1ea25f59a9567d45e0d29e5719de449d72afeee91a6a5a336",
+      "guard": {
+        "bidirectional_dao_from_wen_checked": true,
+        "conclusion_glue_uses_dao_conclusion": true,
+        "conclusion_glue_wen_premises_used": [],
+        "entries_match_both_telescopes": true,
+        "glue_reaches_no_outside_theorem": true,
+        "glue_types_match_substitution_and_entries": true,
+        "outside_theorems_reached_only_through_the_statements_vocabulary": [],
+        "statements_match_theorem_types": true,
+        "transport_states_wen_statement_and_uses_dao_theorem": true
+      },
+      "id": "sb_persistent_compat_subset_obs_viable",
+      "print_axioms_clean": 45,
+      "source": "wen/bridges/general/ShengshengBoundaryBridge.lean",
+      "status": "verified (grade c, instance; direction both)",
+      "wen": {
+        "exported_as": "WenCone.sb_persistent_compat_subset_obs_viable.DaoliKernelV2Export.sb_persistent_compat_subset_obs_viable",
+        "file": "wen/examples/general/canon_05_shengsheng_boundary.gwen",
+        "name_en": "sb_persistent_compat_subset_obs_viable",
+        "name_zh": "持相蕴察活",
+        "unit": "DAO-CANON-05-SHENGSHENG-BOUNDARY"
+      }
     }
   ],
   "dao_sources_sha256": {
     "formal/Dao/Alignment/Theory/BrakeReview.lean": "0a87edee99971d7c63f3db071b29142e63ed049805d20a587ec1002a381e25c4",
     "formal/Dao/Alignment/Theory/CoAlignment.lean": "19e4b35b9999cce136bbe56e99189c9a12ca7e4fe25055e4b3e8de550c3ba782",
+    "formal/Dao/Alignment/Theory/CompatBoundary.lean": "15abfb83b47c7e521bff2561872118afa8bcdb991f493a4d133ea46072d1781f",
     "formal/Dao/Alignment/Theory/CompatCore.lean": "14c38566fd7f6ab0199d49276c385ec55713874c06b1a90d7332a30ba4f37b41",
+    "formal/Dao/Alignment/Theory/CompoundingLockIn.lean": "366efe41d6b9846237cb8d18c70387c7fe262f8fd04144a22647496001721ef0",
     "formal/Dao/Alignment/Theory/MultiSeasonRegen.lean": "4430f96edb0b9024d78111a1c8ec2169a08499b5770dd0e58f4548dc083761df",
     "formal/Dao/Alignment/Theory/TimelyObservation.lean": "592330acb2815e4e669ba3b035e56805d3328cd8cdaeb258543a22343083cb0b",
+    "formal/Dao/Alignment/Theory/VortexAndRepair.lean": "e9048e427d7f2d15f9ab4bc1f6f51db20dfbe7bb99885348cc4b8ee2453add4b",
     "formal/Dao/Core/Communication/AdaptiveSerialSync.lean": "6901cab29f2bc41418921094b31b3a90226a34ed1eeeac4c5698cab6cde34404",
     "formal/Dao/Core/Communication/CrossModelTransfer.lean": "99247c4574811ec0af276f193154a5595bf9072c300b81c777a5e68bfb5bef80",
     "formal/Dao/Core/Communication/LocalDependence.lean": "ba984cd4e5116f7d217cbcaadc5188f4a360ee6bb1cd5cb6f246053a0693de78",
@@ -12194,6 +14982,7 @@
     "formal/Dao/Core/Dissipation/StorageEscape.lean": "c94515bbeeb4681a87b852cfcc434173996bc674f30accd0b3f733f14426b411",
     "formal/Dao/Core/Dissipation/TimeEnvelope.lean": "005b1bd31423e1fc688a165c4b96cd87f9fa8969e072cf78e8c934cdf30cbe76",
     "formal/Dao/Core/Kernel/Arithmetic.lean": "d38830406cc31d5d07ae58dbe2adc8feeae22e511ffa6520c13b4d158bef809b",
+    "formal/Dao/Core/Kernel/BeliefFilter.lean": "caee8b75e52fb985934c548a197ec3f50d9f1033d85c491f7f58cd32ec6367f0",
     "formal/Dao/Core/Kernel/Boundaries.lean": "3ebcbe85e0ff9b87508f88ab2d66746bb1f7a5712623a1802d90f4bb23033520",
     "formal/Dao/Core/Kernel/Continuation.lean": "4f7fd06d1538e952465609f833df58feb7d02b598aa6254901b09bb525c367e3",
     "formal/Dao/Core/Kernel/FiniteLog.lean": "4b46d169785ffa381bfbb0a84559b1ab5ba15477e945332c95bbf9d45319f40f",
@@ -12223,10 +15012,10 @@
   },
   "dao_toolchain": "leanprover/lean4:v4.30.0-rc2",
   "export": {
-    "cones": 420,
+    "cones": 457,
     "path": "wen/bridges/general/export/GeneralCorpus.lean",
     "regenerate": "cargo run --quiet --manifest-path wen/Cargo.toml -p daoli-wen-referee --example export_general_bridges",
-    "sha256": "65ba2a41ba22bbc316f829e0e266a6ff5c98e919fb618a9ca2a877f905bb7e93"
+    "sha256": "df69e1125ffee9a1ea25f59a9567d45e0d29e5719de449d72afeee91a6a5a336"
   },
   "note": "written by wen/bridges/general/verify_general_bridges.py",
   "schema": "wen-general-bridges-ledger/v1"
