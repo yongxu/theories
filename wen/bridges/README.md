@@ -91,6 +91,12 @@ see "Grades of correspondence"). Every record says which.
    `docs/design/formal-spine-review/extract/stable-laws.json` (the same proof read twice, so a
    mismatch there is a failure).
 
+## General Corpus Bridges (`wen/bridges/general/`)
+
+Alongside the `30` classical bridges recorded in [`../spec/bridges_ledger.json`](../spec/bridges_ledger.json), [`general/`](general/) holds **`61` general `#[]` grade-(c) bridges** (`55` bidirectional, `6` `wen_from_dao`) recorded in [`general/general_bridges_ledger.json`](general/general_bridges_ledger.json) over [`general/export/GeneralCorpus.lean`](general/export/GeneralCorpus.lean) (`457` exported cones, `sha256: df69e1125ffee9a1…`).
+
+The separate fourth-kernel receipt [`general/nanoda_fourth_kernel_receipt.json`](general/nanoda_fourth_kernel_receipt.json) records `nanoda_bin` `0.4.33` checking `4/4` `perm=[]` targets (`16,991` total checked declarations, base `8ed3f16edc`): `XingUnifiedMeta` (`2,290`), `GradableScaleDrift` (`397`), `GrammarDynamicsMap` (`1,370`) in `all_owned_declarations` mode, and **`GeneralCorpus` (`12,934/25,176` owned declarations) in `wencone_theorem_roots` mode**. This receipt is distinct from `empirical/mirror/nanoda-receipts-v1` (`41,449` decls) and `v2` (`8,771` decls), and verifies proof-object soundness only — not prose-to-statement fidelity.
+
 ## Files
 
 | file | what |

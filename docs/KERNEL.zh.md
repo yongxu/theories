@@ -83,7 +83,7 @@
 
 最后一行把一对状态当作一个点。`sameIffBestSound` 将「所有有限后续都同答」化回「当下同答且同步一步仍能保持」。在[投票交接](../formal/Dao/Alignment/Governance/VoteHandoff.lean)中，先收甲或乙各一票，当下都不足两票；同添乙票，前者够票，后者重复——同答到现在，不保证同答到下一封信。
 
-**公理与隔离核验范围。** [正式驱动](../formal/Dao/Test/Axioms.lean) 按声明所属模块调用[共享审计](../formal/Dao/Test/Audit.lean)。[策略文件](../formal/layers.toml)指定的严格层要求空公理集 `#[]`，生成的 `.injEq` 亦无豁免。[隔离构建](../formal/core-isolated/lakefile.toml)另查无 Mathlib 依赖。[第二内核回执](../empirical/mirror/nanoda-receipts-v1/README.md)仅覆盖列出的模块与快照；形式推导之外，仍须由人核对问题是否写对了。
+**公理与隔离核验范围。** [正式驱动](../formal/Dao/Test/Axioms.lean) 按声明所属模块调用[共享审计](../formal/Dao/Test/Audit.lean)。[策略文件](../formal/layers.toml)指定的严格层要求空公理集 `#[]`，生成的 `.injEq` 亦无豁免。[隔离构建](../formal/core-isolated/lakefile.toml)另查无 Mathlib 依赖。第二内核 `nanoda_bin` 回执——[v1](../empirical/mirror/nanoda-receipts-v1/README.md)（`10/10`，`41,449` decls）、[v2](../empirical/mirror/nanoda-receipts-v2/README.md)（`15/15`，`8,771` decls，`perm=[]`；跨 v1+v2 共 `24` 个唯一 Dao 模块）及独立的 [Wen/`GeneralCorpus` 第四核回执](../wen/bridges/general/nanoda_fourth_kernel_receipt.json)（`4/4`，`16,991` decls；其中 `GeneralCorpus` 以 `wencone_theorem_roots` 模式核验 `12,934/25,176` 自有声明）——仅覆盖所列模块与快照的证明对象可靠性；形式推导之外，仍须由人核对问题是否写对了。
 
 ---
 
@@ -103,7 +103,7 @@
 **[`SpineBus`](../formal/Dao/Core/Structure/SpineBus.lean) 的五项统一：**
 
 1. **`Unit.Triple` 与 `JointKernel`：** `tripleToDynSys` 携带 `liveGuard = guard ∧ CanStep`。`dynHomWithJumps` 把任意 `DynHom` 抬升至带纤维跳步的 `withJumps` 系统，从而 `dynHomTransfersJointKernel` 逆向传递联合核，`tripleBodyIffDynSysJointKernel` 把 `Triple.body` 等价于 `stepRel ∨ DynSys.Ker` 上的 `BestSound`，`tripleBodyExactDynSysViabilityIff` 给出它与原始 `ViabilityKernel` 重合的充要条件。反例：`tripleBodyDropCanStepWitness` 与 `dynHomJointKernelDropObsCommWitness`。
-2. **`BeliefFilter.ObsStep` 与 `FiberLift`：** `obsStepToDynSys`、`obsRunIffDynSysObsTrace` 与 `beliefAlongIffDynSysObsTrace` 把信念运行译成 `DynSys` 观察轨迹；`beliefDynSys` 与 `obsStepBeliefMatchesDynSys` 把 `WinningBelief` 等价为信念空间上的 `ViabilityKernel`；`jointFiberLiftIffBeliefFiberLift` 与 `tripleAsWholeIffBeliefFiberLift` 证实两侧同名的 `FiberLift` 语义一致。反例：`winningBeliefNotImpliesStateViabilityWitness` 表明闭环信念可胜严格弱于开环状态存续。
+2. **`BeliefFilter.ObsStep` 与 `FiberLift`：** `obsStepToDynSys`、`obsRunIffDynSysObsTrace` 与 `beliefAlongIffDynSysObsTrace` 把信念运行译成 `DynSys` 观察轨迹；`beliefDynSys` 与 `obsStepBeliefMatchesDynSys` 把 `WinningBelief` 等价为信念空间上的 `ViabilityKernel`；`jointFiberLiftIffBeliefFiberLift` 与 `tripleAsWholeIffBeliefFiberLift` 证实两侧同名的 `FiberLift` 语义一致。反例：`winningBeliefNotImpliesStateViabilityWitness` 表明闭环信念可胜**不**蕴含开环状态存续（两者在此未证全序可比）。
 3. **`CarrierExpansion` 双向态射：** `carrierExpansionToDynHom` 给出前向 `DynHom`（反向传递 `D₂ → D₁`）；`carrierExpansionRangeToSourceDynHom` 在 `NoEscape`、`stepReflect`、回缩 `ret` 与 `GuardPush` 下给出值域上的反向 `DynHom`（前向传递 `D₁ → D₂`）；无需回缩时 `carrierExpansionNoEscapePreservesViability` 仍以最小前提成立。三条独立尖锐反例：`dropNoEscapeBreaksViabilityTransfer`、`dropGuardPullbackBreaksViabilityTransfer`、`dropStepForwardBreaksViabilityTransfer`。
 4. **`ModularSystem` 与写隔离统一：** `modularSystemToDynSys` 把被动步与获准外科覆盖统一为 `Option (Idx × Mech)` 动作。`ziWriteIsolatedImpliesPassiveIdAndModular` 证明在 `stepOf` 逐点外延及 `∀ i, I₀ (sys i)` 下，`ZiWriteIsolated` 蕴含被动保持与 `ModularWriteIsolated`（反例 `modularWriteIsolatedNotZiWithoutPassivePres` 说明无被动保持时逆不成立）。`ziWriteIsolatedIffAirGapPreserves` 与 `modularWriteIsolatedIffAirGapPreserves` 复用了 [`DynamicWriteGraph`](../formal/Dao/Core/Structure/DynamicWriteGraph.lean) 的 `notWriteClosureIffNonemptyAirGapCut`；反例 `dropTransitivityBreaksAirGapIffWitness` 说明三通道非传递 `causalScope` 会破坏该等价。
 5. **四路可达性统一：** 针对 [只读主干审计](design/formal-spine-review/SPINE-AUDIT-2026-12-22.zh.md) 指出的平行 `Reach` 重复，`relClosureIffReachProcess`、`dynSysReachIffRelClosure`、`monoidReachIffRelClosure` 与 `discreteFlowReachIffRelClosure` 将 `Unfolding.Reach`、`Fixpoint.relClosure`、`MonoidReach` 与 `DiscreteFlow` 拉齐；`relClosureIffEqOrWriteReach`、`depReachIffEdgeReach` 与 `depReachIffWriteReach` 则把自反传递闭包与正步长的 `WriteReach` / `EdgeReach` / `DepReach` 精确分开（反例：`writeReachNotReflexiveWitness`）。
@@ -139,7 +139,7 @@
 
 **开放性与自指边界。** 任何固定词表都无法穷尽自己：
 - [`Openness`](../formal/Dao/Core/Kernel/Openness.lean) 中，把问题与输入同用 `A` 编号，旧表 `ψ : A → A → Prop` 的第 `a` 行回答第 `a` 问；新问题 `x ↦ ¬ ψ x x` 若等于第 `a` 行便得 `ψ a a ↔ ¬ ψ a a`（`claimsGap`）。一般形式 `gapUnsaid` 允许用任意无不动点操作替代否定。沿保留旧表达并不断补入前次缺口的展开链，`Unfolds.neverReturns` 排除退回原范围。
-- [`SelfReferenceBoundary`](../formal/Dao/Core/Structure/SelfReferenceBoundary.lean) 形式化定义依赖图 `DefGraph`：良基（`WellFoundedDef`）保证赋值存在且唯一（`wellFoundedUniqueValuation`）；但有限非空图若无未定义原语必成环（`totalFinDefGraphHasCycle`），无环必留原语（`acyclicFinDefGraphHasPrimitive`）。`noTotalSelfTruthPredicate` 证明对否定封闭的代码空间无法内部算出自身的对角真值谓词。这一构造并不替读者找出现场究竟漏了什么。
+- [`SelfReferenceBoundary`](../formal/Dao/Core/Structure/SelfReferenceBoundary.lean) 形式化定义依赖图 `DefGraph`：良基（`WellFoundedDef`）保证赋值存在（`wellFoundedExistsValuation`，给定原语赋值）且唯一（`wellFoundedUniqueValuation`，在原语赋值一致的 satisfying 估值间）；但有限非空图若无未定义原语必成环（`totalFinDefGraphHasCycle`），无环必留原语（`acyclicFinDefGraphHasPrimitive`）。`noTotalSelfTruthPredicate` 证明对否定封闭的代码空间无法内部算出自身的对角真值谓词。这一构造并不替读者找出现场究竟漏了什么。
 
 ---
 
@@ -228,7 +228,7 @@ DetDynSys / DynHom  ──►  ApproxDynHom(ε)  ──►  StochDynHom(ε)
 - **[`CompatCore`](../formal/Dao/Alignment/Theory/CompatCore.lean)（上半部骨架）：** 不可重置的义务死线 `dueFloor`（`waitRestorePerpetualDeprivationSeparation` 分离永久拖延的滚动恢复与强制到期履约）；三层建设性失守阻障 `L_all → L_adv → ¬ V`（`notViableToLosingAdvImpliesWEM` / `Markov` 说明逆向需要经典逻辑）；先冻结常选菜单再取观察的自由度塔 `F_k^obs`、`F_∞^obs`（`menuFreezingRegressionCounterexample`）；动态持续兼容核 `PersistentCompat`（`W_R`）与 `landedCatchSurveyRestoresPersistentCompat`；去中心化矩形兼容性 `rectangularCompatibilityIff`。
 - **[`VortexAndRepair`](../formal/Dao/Alignment/Theory/VortexAndRepair.lean)（下半部动态引擎）：** 引擎 A 从无锁初态（`L_0 = ∅`）刻画因果漩涡捕获 `eventualLossIffWriteClosure` 与生存对偶 `durableSurvivalIffAirGapCut`，并给出四步护栏/校准漩涡对称见证（`guardVortexSymmetryWitness`、`guardZeroDissentCannotCertify`）；引擎 B 对比持久修复防再捕获（`durableRepairPreventsRecapture`）与仅重置状态的再落陷阱（`stateOnlyResetGetsRecaptured`）；引擎 C 给出公平匹配停止 `uniformStoppingIff`、`landedCatchConservationSeparation`（强制最大化把新增余量 `3` 压到 `0`）与冲击鲁棒性代价 `BestSafeShock`。
 - **[`CompatBoundary`](../formal/Dao/Alignment/Theory/CompatBoundary.lean)（跨半部统一边界）：** 统一约化 `persistentCompatReductions`（`W_∅ ↔ V^obs`、对权利反单调、`W_O ↔ F_∞^obs`）；有限必选违约轨迹与不可避免损失证伪（`requiredTraceRefutesCompatibility`、`unavoidableLossRefutesCompatibility`）；由 `AirGapCut` 内生推出修复恢复 `voluntaryRepairRestoresCompatibility` 与仅差一条反馈边的双通道反事实 `twoChanCounterfactualSeparation`；`uniformStoppingCompatibilityIff`、`shockMovesDecisionBeforeSurvey` 与 `erosionRefutesTimelyCorrection`。
-- **[`CostlyGenerativity`](../formal/Dao/Alignment/Theory/CostlyGenerativity.lean)（稀缺预算、零错通道与昂贵存续）：** `BudgetedOptions` 证明全子集前提下预算可加（`jointBudgetFeasibleIff`），但删去全子集前提即破坏保持与迁移（`envRestrictionBreaksKeepsAndTransfer`）；`ChannelDominance` 证明确定性零错最坏情形下四路等价（`zeroErrorDominanceEquiv`，非贝叶斯 Blackwell），给出 `Fin n` 上三态穷尽划分（`regimesExhaustiveFin`）并接通 `独 ⊭`（`regimeCIsOughtBoundary`）；`CostlyPluralism` 证明在「单文化遇突变即死」的**显式模型假设**下，所有因果历史依赖策略的存续充要阈值恰好是 `baseCost + upkeep ≤ yield`（`universalSustainabilityIff`），并接通 `calmPrefixBlindness` 与 `pluralismIsOughtBoundary`。
+- **[`CostlyGenerativity`](../formal/Dao/Alignment/Theory/CostlyGenerativity.lean)（稀缺预算、零错通道与昂贵存续）：** `BudgetedOptions` 证明全子集前提下预算可加（`jointBudgetFeasibleIff`；`scarcityJointInfeasibleWitness` 说明各自可承受的任务合取可能超出联合预算），而删去全子集前提（`envRestrictionBreaksKeepsAndTransfer`，该定理不含预算）破坏 `KeepingOptions.keepsIff` 与 `transferIff`；`ChannelDominance` 证明确定性零错最坏情形下四路等价（`zeroErrorDominanceEquiv`，非贝叶斯 Blackwell），给出 `Fin n` 上三态穷尽划分（`regimesExhaustiveFin`）并接通 `独 ⊭`（`regimeCIsOughtBoundary`）；`CostlyPluralism` 证明在「单文化遇突变即死」的**显式模型假设**以及 `BothAlive s₀`、`1 ≤ P.gPlur` 前提下，所有因果历史依赖策略的存续充要阈值恰好是 `baseCost + upkeep ≤ yield`（`universalSustainabilityIff`），并接通 `calmPrefixBlindness` 与 `pluralismIsOughtBoundary`。
 
 **相关治理与运行时端点：** [旧刹车](../formal/Dao/Alignment/Theory/BrakeReview.lean)在正门槛下启用后无法靠表决撤销（靠到期恢复，但存在永久开启运行）；[投票交接](../formal/Dao/Alignment/Governance/VoteHandoff.lean)依赖会期与席位；[运行时审计守卫](../formal/Dao/Alignment/Runtime/AuditGuard.lean)（`runtimePassRefinesKernelViability`）将安全限定在 `AuditSafe ∘ obs`；[零导入 Wasm 模块](../formal/Dao/Alignment/Runtime/VerdictWasmModule.lean)（`verifiedVerdictWasm_zero_imports`）验证解码不含导入节 `2`（[消费测试](../formal/Dao/Test.lean)另查回环与零浮点）；历史证据桥 [`OssCommitSplitBridge`](../formal/Dao/Alignment/OssCommitSplitBridge.lean) 隔离在 `DaoQuarantined`。
 
@@ -246,9 +246,9 @@ DetDynSys / DynHom  ──►  ApproxDynHom(ε)  ──►  StochDynHom(ε)
 | `MorphismTower.approxGuardMarginBound`（Ch 7） | `guardPull` + 每步 TV `≤ ε` | `dropGuardPullBreaksGuardTransfer`、`guardDeadlineCrossedWitness` |
 | `MorphismTower.stochZeroRecoversHistoryLossless`（Ch 7） | `ε = 0`（精确商） | `posEpsBreaksSupportPreservation` |
 | `OpenRevision.*`（Ch 8） | `NoEscape`、`VocabStep`、`noPrimRebind`、`ocapNoPullProcess`（含 `¬ policyTainted src`） | 第 8 章所列 5 条尖锐反例 |
-| `CostlyGenerativity.BudgetedOptions.jointBudgetFeasibleIff`（Ch 9） | 全子集环境前提 | `envRestrictionBreaksKeepsAndTransfer` |
+| `CostlyGenerativity.BudgetedOptions.jointBudgetFeasibleIff`（Ch 9） | 全子集前提与联合预算 `B` | `scarcityJointInfeasibleWitness` *（联合预算；`envRestrictionBreaksKeepsAndTransfer` 删去全子集以破坏 `keepsIff`/`transferIff`，不含预算）* |
 
-完整且经编译期类型锁定的 **51 行 × 14 模块**对照矩阵见 [`formal/Dao/Test/SpineSharpness.lean`](../formal/Dao/Test/SpineSharpness.lean)（零 `sorry`、零自定义公理；Core/Alignment 引用保持严格 `#[]`）。
+**51 行 × 14 模块**对照矩阵（`125` 个无类型标注的 `@decl` `def row*` 引用，`0/125` 带类型标注）见 [`formal/Dao/Test/SpineSharpness.lean`](../formal/Dao/Test/SpineSharpness.lean)。该文件零 `sorry`、零自定义公理，但目前尚未被 [`Dao.Test`](../formal/Dao/Test.lean) 或 [`Dao.Test.Axioms`](../formal/Dao/Test/Axioms.lean) 导入（因此其中 13 条内联定理未经过 `Axioms.lean` 扫查）。
 
 ---
 
@@ -267,7 +267,7 @@ DetDynSys / DynHom  ──►  ApproxDynHom(ε)  ──►  StochDynHom(ε)
 | `ExactHorizon`、`realizedQuotientExistsIff`、`StochDynHom 0` | Kemeny–Snell 马尔可夫核可集总性（lumpability）与精确商 |
 | `ViabilityKernel`、`JointKernel`、`Triple.body`、`BestSound` | Aubin 存活性核（viability kernel）与最大不动点（Tarski） |
 | `acyclicOverlapGlues`、`cycleGluesIffHolonomyFixpoint`、`HorizonAtlas` | Freuder (1982) 树形 CSP 无回溯一致性与 Čech 0-上链 / 离散和乐（holonomy） |
-| `InformationGap`、`zeroErrorDominanceEquiv`、`asymmetricVisibility` | Blackwell (1953) 信息比较（本文为确定性零错版）与 Witsenhausen (1976) 混淆图 / 非经典信息结构 |
+| `InformationGap`、`zeroErrorDominanceEquiv`、`asymmetricVisibilityIntersectionWitness` | Blackwell (1953) 信息比较（本文为确定性零错版）与 Witsenhausen (1976) 混淆图 / 非经典信息结构 |
 | `StochDynHom.comp`、`StochChain.fold`、`tvDistDpi` | Dobrushin 收缩与总变差数据处理不等式（TV DPI） |
 | `Openness.claimsGap`、`SelfReferenceBoundary.noTotalSelfTruthPredicate` | Cantor / Lawvere / Tarski 对角化不可定义性 |
 | `ocapNoPullProcess`、`AirGapCut`、`ModularWriteIsolated` | 对象能力（object-capability）非干扰、污点单调性与有向图割集 |
