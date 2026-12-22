@@ -1,0 +1,21 @@
+{
+  "schema": "wen-bridge-spec/v1",
+  "id": "cd_nat_right_cancellative",
+  "module": "DissipationRightCancBridge",
+  "bridge_ns": "NatRightCancellativeBridge",
+  "pattern": "nat_scale_right_cancellative",
+  "wen": {
+    "name_zh": "自然尺度右消",
+    "name_en": "cd_nat_right_cancellative",
+    "unit": "DAO-CANON-02-DISSIPATION-LAWS",
+    "file": "wen/examples/general/canon_02_dissipation_laws.gwen"
+  },
+  "dao": {
+    "import": "Dao.Core.Dissipation.OrderedScale",
+    "theorem": "Dao.Core.Dissipation.OrderedScale.natOrderedScaleRightCancellative",
+    "file": "formal/Dao/Core/Dissipation/OrderedScale.lean"
+  },
+  "grade": "c",
+  "relation": "instance",
+  "specialised": "bidirectional Nat/add/DLe <-> Nat.le transport of RightCancellative on natOrderedScale"
+}

@@ -1,0 +1,21 @@
+{
+  "schema": "wen-bridge-spec/v1",
+  "id": "cd_nat_interchange",
+  "module": "DissipationInterchangeBridge",
+  "bridge_ns": "NatInterchangeBridge",
+  "pattern": "nat_scale_interchange",
+  "wen": {
+    "name_zh": "自然尺度互换",
+    "name_en": "cd_nat_interchange",
+    "unit": "DAO-CANON-02-DISSIPATION-LAWS",
+    "file": "wen/examples/general/canon_02_dissipation_laws.gwen"
+  },
+  "dao": {
+    "import": "Dao.Core.Dissipation.OrderedScale",
+    "theorem": "Dao.Core.Dissipation.OrderedScale.natOrderedScaleInterchange",
+    "file": "formal/Dao/Core/Dissipation/OrderedScale.lean"
+  },
+  "grade": "c",
+  "relation": "instance",
+  "specialised": "bidirectional Nat/add/Eq transport of four-term Interchange on natOrderedScale"
+}

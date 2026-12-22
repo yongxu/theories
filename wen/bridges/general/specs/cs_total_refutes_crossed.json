@@ -1,0 +1,37 @@
+{
+  "schema": "wen-bridge-spec/v1",
+  "id": "cs_total_refutes_crossed",
+  "module": "StructureCanonBridge",
+  "bridge_ns": "TotalRefutesCrossedBridge",
+  "pattern": "relational_prop",
+  "wen": {
+    "name_zh": "全序破交",
+    "name_en": "cs_total_refutes_crossed",
+    "unit": "DAO-CANON-03-STRUCTURE-COMM",
+    "file": "wen/examples/general/canon_03_structure_comm.gwen"
+  },
+  "dao": {
+    "import": "Dao.Core.Structure.OrderAndCycles",
+    "theorem": "Dao.Core.Structure.OrderAndCycles.totalRefutesCrossedRelations",
+    "file": "formal/Dao/Core/Structure/OrderAndCycles.lean"
+  },
+  "grade": "c",
+  "relation": "instance",
+  "specialised": "universe-polymorphic anti-ranking equivalence across Or/Not/CsIsTotal/CsSafeOrder (zero carrier restriction)",
+  "binder_names": ["C", "S", "live", "le", "hTotal", "c", "d", "a", "b", "hCA", "hCnB", "hDB", "hDnA"],
+  "dao_implicit_binders": ["C", "S", "c", "d", "a", "b"],
+  "dao_pred_defs": {
+    "CsIsTotal": "∀ x y, {1} x y ∨ {1} y x"
+  },
+  "dao_entry_overrides": {
+    "conclusion": "¬ (∀ x y, le x y → ∀ ctx, live ctx x → live ctx y)"
+  },
+  "entry_iff_proofs": {
+    "hTotal": "⟨fun h x y => orToDao (h x y), fun h x y => orFromDao (h x y)⟩",
+    "hCA": "iffRefl _",
+    "hCnB": "notIff _",
+    "hDB": "iffRefl _",
+    "hDnA": "notIff _",
+    "conclusion": "notIff _"
+  }
+}

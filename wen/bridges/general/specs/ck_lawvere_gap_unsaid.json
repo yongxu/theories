@@ -1,0 +1,37 @@
+{
+  "schema": "wen-bridge-spec/v1",
+  "id": "ck_lawvere_gap_unsaid",
+  "module": "OpennessCanonBridge",
+  "bridge_ns": "LawvereGapUnsaidBridge",
+  "pattern": "relational_prop",
+  "wen": {
+    "name_zh": "展隙",
+    "name_en": "ck_lawvere_gap_unsaid",
+    "unit": "DAO-CANON-01-KERNEL-LAWS",
+    "file": "wen/examples/general/canon_01_kernel_laws.gwen"
+  },
+  "dao": {
+    "import": "Dao.Core.Kernel.Openness",
+    "theorem": "Dao.Core.Kernel.Openness.gapUnsaid",
+    "file": "formal/Dao/Core/Kernel/Openness.lean"
+  },
+  "grade": "c",
+  "relation": "instance",
+  "specialised": "universe-polymorphic Lawvere diagonalization across Not/Exists/CkMoves/CkSays/ck_gap (zero carrier restriction)",
+  "binder_names": ["A", "B", "same", "f", "hMoves", "psi"],
+  "dao_names": ["A", "B", "same", "f", "moves", "ψ"],
+  "dao_implicit_binders": ["A", "B", "same", "f"],
+  "dao_const_map": {
+    "CkMoves": "Dao.Core.Kernel.Openness.Moves",
+    "CkSays": "Dao.Core.Kernel.Openness.Says",
+    "ck_gap": "Dao.Core.Kernel.Openness.gap"
+  },
+  "dao_entry_overrides": {
+    "hMoves": "Dao.Core.Kernel.Openness.Moves same f",
+    "conclusion": "¬ Dao.Core.Kernel.Openness.Says same psi (Dao.Core.Kernel.Openness.gap f psi)"
+  },
+  "entry_iff_proofs": {
+    "hMoves": "⟨fun h b hb => falseToDao (h b hb), fun h b hb => falseFromDao (h b hb)⟩",
+    "conclusion": "⟨fun h hD => falseToDao (h (existsFromDao hD)), fun h hW => falseFromDao (h (existsToDao hW))⟩"
+  }
+}
