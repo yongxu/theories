@@ -22,7 +22,7 @@ Architecture:
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 import hashlib
 import os
 from pathlib import Path
@@ -289,9 +289,7 @@ def _seal_citation_record(
         citation_sha256="",
     )
     digest = canonical_sha256(prelim.body_dict())
-    return CitationRecord(
-        **{**prelim.body_dict(), "citation_sha256": digest}  # type: ignore[arg-type]
-    )
+    return replace(prelim, citation_sha256=digest)
 
 
 def _build_citation_record_from_packet(
@@ -1256,7 +1254,7 @@ def evaluate_claim(
                         in_budget=review_input.in_budget,
                     )
                     semantic_receipt_out = validated.to_dict()
-                    if validated.receipt_origin == "trusted_local_runner":
+                    if validated.valid and validated.receipt_origin == "trusted_local_runner":
                         ai_reviewed_standing = True
                     findings.extend(receipt_to_findings(validated, subject_id="claim", check_id="semantic.review"))
 

@@ -148,12 +148,18 @@ class TestSemanticReview(unittest.TestCase):
                     "evidence_ref": "FANTASY_VALUE_NOT_IN_PACKET",
                     "kind": "hallucinated_ref",
                 },
+                {
+                    "claim_span": "passed all gates",
+                    "packet_field": "FEAT",
+                    "evidence_ref": "DEFEATED",
+                    "kind": "substring_not_field",
+                },
             ],
         )
         val = validate_semantic_receipt(rcpt, claim, pkt)
         self.assertTrue(val.valid)
         self.assertEqual(len(val.verified_discrepancies), 0)
-        self.assertEqual(len(val.rejected_hallucinations), 3)
+        self.assertEqual(len(val.rejected_hallucinations), 4)
         findings = receipt_to_findings(val)
         self.assertEqual(len(findings), 1)
         self.assertEqual(findings[0].state, CheckState.UNKNOWN)

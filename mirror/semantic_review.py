@@ -766,7 +766,7 @@ def validate_semantic_receipt(
             resolved_ok, resolved_val = _resolve_packet_field(public_packet, pf)
             if resolved_ok:
                 field_ok = True
-            elif pf in packet_keys or pf in serialized_evidence:
+            elif pf in packet_keys:
                 field_ok = True
             elif pf.startswith("source_texts.") and pf[len("source_texts."):] in clean_sources:
                 field_ok = True
