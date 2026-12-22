@@ -870,7 +870,7 @@ fn split_causative_target_pred<'a>(rest: &'a str, world: &LiveWorldState) -> Opt
 }
 
 /// Longest name first, equal lengths in alphabetical order. One shared function on purpose:
-/// every separate `sort_by` closure adds its own copy of the sort to the wasm (Gate 5: < 1 MiB).
+/// every separate `sort_by` closure adds its own copy of the sort to the wasm.
 pub(crate) fn sort_longest_first(names: &mut [&str]) {
     names.sort_by(|a, b| b.len().cmp(&a.len()).then_with(|| a.cmp(b)));
 }

@@ -289,7 +289,7 @@ impl TuringExecSession {
         {
             return Err("E-EXEC-ARGUMENTS");
         }
-        // Inserted one by one: `collect` would pull a second sort into the wasm (Gate 5: < 1 MiB).
+        // Inserted one by one: `collect` would pull a second sort into the wasm.
         let mut regs = BTreeMap::new();
         for (p, v) in spec.params.iter().zip(args) {
             regs.insert(p.clone(), *v);

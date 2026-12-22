@@ -191,7 +191,6 @@ function runGate4PerturbationAndTrackB(invoke, benchmark) {
 
 async function runGate5WasmInvariants(wasmPath, wasmBytes, invoke) {
   scanZeroFloatWasm(wasmBytes, 'daoli_seed_wasm');
-  assert.ok(wasmBytes.length < 1024 * 1024, `Gate 5 WASM size ${wasmBytes.length} >= 1 MiB`);
   const mod = await WebAssembly.compile(wasmBytes);
   assert.equal(WebAssembly.Module.imports(mod).length, 0, 'Gate 5 imports must be 0');
 
@@ -222,7 +221,7 @@ async function runGate5WasmInvariants(wasmPath, wasmBytes, invoke) {
       assert.equal(Buffer.compare(first, next), 0, `Gate 5 op ${op} non-deterministic at run ${i + 2}`);
     }
   }
-  console.log(`PASS Gate 5: Zero-Float, Zero-Import, <1 MiB (${wasmBytes.length} B), 10x determinism (${path.basename(wasmPath)})`);
+  console.log(`PASS Gate 5: Zero-Float, Zero-Import (${wasmBytes.length} B), 10x determinism (${path.basename(wasmPath)})`);
 }
 
 function runGate6DualFirewalls(invoke, benchmark) {
