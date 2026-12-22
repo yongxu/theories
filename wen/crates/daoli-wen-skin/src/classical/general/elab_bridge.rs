@@ -168,6 +168,21 @@ impl GeneralSession {
         &self.store
     }
 
+    /// Run a read-only rehearsal over the committed store (such as
+    /// `daoli-wen-dong` analyses that rehearse candidate witnesses through
+    /// `Store::lin`), asserting that the committed log length is unchanged on
+    /// exit.
+    pub fn with_rehearsal_store<T>(&mut self, f: impl FnOnce(&mut Store<Xing, WenLiLaw>) -> T) -> T {
+        let log_len = self.store.log().len();
+        let out = f(&mut self.store);
+        assert_eq!(
+            self.store.log().len(),
+            log_len,
+            "rehearsal mutated committed store log"
+        );
+        out
+    }
+
     pub fn table(&self) -> &SkinSideTable {
         &self.table
     }
