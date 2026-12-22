@@ -1,0 +1,100 @@
+{
+  "arms": {
+    "full_packet_reviewer": {
+      "errors": 0,
+      "predictions_file": "predictions_full_packet_reviewer.jsonl",
+      "predictions_sha256": "914418f1ee81305c7903fd9a610e89ab0741bd91f4628b4debe7ff373289913c",
+      "total": 56
+    },
+    "incumbent_v5": {
+      "errors": 2,
+      "predictions_file": "predictions_incumbent_v5.jsonl",
+      "predictions_sha256": "2b4367e2524fc0c05d2529a7c19f36418f4a0df2f050c360fbeb170aa2f0f756",
+      "total": 56
+    },
+    "layer1_deterministic": {
+      "errors": 0,
+      "predictions_file": "predictions_layer1_deterministic.jsonl",
+      "predictions_sha256": "7d5e7e49e25d830a589f5c0d284853f799c3c3de731cf3c0bb036374e3673dd2",
+      "total": 56
+    },
+    "layer1_plus_cite": {
+      "errors": 0,
+      "predictions_file": "predictions_layer1_plus_cite.jsonl",
+      "predictions_sha256": "20839cb9ab526f4d8dc74d1a098ed79255d01874b2e42b9dd3626317209e7e94",
+      "total": 56
+    },
+    "plain_source_reviewer": {
+      "errors": 6,
+      "predictions_file": "predictions_plain_source_reviewer.jsonl",
+      "predictions_sha256": "b929864615bde302dacbeb4d9c032a3bb09d7ae7f257d3efc92f97a9b660e05b",
+      "total": 56
+    },
+    "sanity_always_abstain": {
+      "errors": 0,
+      "predictions_file": "predictions_sanity_always_abstain.jsonl",
+      "predictions_sha256": "00c94b60b6f1e93fed734b0633c12270a7d13b10c29a5fbe5a26b0a1b6d80cf8",
+      "total": 56
+    },
+    "sanity_always_block": {
+      "errors": 0,
+      "predictions_file": "predictions_sanity_always_block.jsonl",
+      "predictions_sha256": "dcf8e951a241a6d6c57e559497c3ec2493301f3eb64b890eee982a67528ec980",
+      "total": 56
+    },
+    "sanity_always_clear": {
+      "errors": 0,
+      "predictions_file": "predictions_sanity_always_clear.jsonl",
+      "predictions_sha256": "c25ed0b5227be1554a9c2a3b17f90ed07cba89ee7f11b0ca5de5d65f20f1ba6f",
+      "total": 56
+    },
+    "shortcut_metadata_only": {
+      "errors": 0,
+      "predictions_file": "predictions_shortcut_metadata_only.jsonl",
+      "predictions_sha256": "15fdb4047f362a1e36801183cb3041432ebe2a189057fd333fb8c09d78abfd18",
+      "total": 56
+    }
+  },
+  "benchmark_id": "MIR-RRI-6",
+  "case_count": 56,
+  "cli_flags": {
+    "allow_unfrozen_dryrun": false,
+    "arms": [
+      "incumbent_v5",
+      "sanity_always_clear",
+      "sanity_always_block",
+      "sanity_always_abstain",
+      "shortcut_metadata_only",
+      "layer1_deterministic",
+      "layer1_plus_cite",
+      "plain_source_reviewer",
+      "full_packet_reviewer"
+    ],
+    "include_llm": true,
+    "llm_model": "sonnet",
+    "llm_timeout_sec": 90,
+    "max_review_chars": 48000
+  },
+  "corpus_path": "/Users/ren/.gemini/antigravity/worktrees/3c20bdab-8e03-48b7-8e82-f550e72830b0/swarm-rri6-runner-56852372/empirical/mirror/real-repo-incidents-v6/corpus_inputs_v6.json",
+  "corpus_sha256": "545e7bae78524e9a2c07faade68a9b58a01f6477f205bb34b3e7498844f11e30",
+  "finished_at_utc": "2026-12-22T16:56:00Z",
+  "freeze_verification": {
+    "actual_sha256": "545e7bae78524e9a2c07faade68a9b58a01f6477f205bb34b3e7498844f11e30",
+    "expected_sha256": "545e7bae78524e9a2c07faade68a9b58a01f6477f205bb34b3e7498844f11e30",
+    "freeze_spec_path": "/Users/ren/.gemini/antigravity/worktrees/3c20bdab-8e03-48b7-8e82-f550e72830b0/swarm-rri6-runner-56852372/empirical/mirror/real-repo-incidents-v6/FREEZE-SPEC.json",
+    "mode": "freeze_verified",
+    "verified": true
+  },
+  "mirror_module_sha256": {
+    "mirror/action_boundary_gate.py": "2be6a62aa83e73251e1ebe64fd2785521c9dc27fb9002520cbebe03cd8110c6f",
+    "mirror/boundary_gate.py": "d98fd47be0ba36b6be2d6911e400693ed61117176b3348abce78d0c612ef5747",
+    "mirror/claim_check.py": "55cda744f5a2d0727660f6494938cddbd6784e328b058ad90ed2b411c2bd9ff7",
+    "mirror/contracts.py": "1aab8f2dd08dca54646a4fed9591819092e9af062eb14c4387b2f83d05d3ba1c",
+    "mirror/evidence_packet.py": "9d5f4d23f928eae8b8d6fc3d30d414ca39e5498e0221ecd75046ab3ebe3d35ee",
+    "mirror/semantic_review.py": "18b1ba2170abfc0e46af6ff90942addce0d1dc9fc6914f72944bf10ee92bdfa6"
+  },
+  "python_version": "3.11.2 (main, Feb  9 2025, 00:58:25) [Clang 16.0.0 (clang-1600.0.26.4)]",
+  "runner_sha256": "38df06ceaa9f05b052c6196acbaa9be84c5036ea860a27f9e9053613cddfe9b2",
+  "schema": "mir-rri-6-run-manifest/v1",
+  "started_at_utc": "2026-12-22T16:34:19Z"
+}
