@@ -164,6 +164,13 @@ def SingleCharPrimitive.codepoint : SingleCharPrimitive → Nat
   | .xu => 24207    -- 序 U+5E8F
   | .bian => 36776  -- 辨 U+8FA8 (collision-free replacement for 析 U+6790)
 
+/-- Structural parity tying each `SingleCharPrimitive.glyph` literal to its declared
+Unicode scalar `SingleCharPrimitive.codepoint` (changing a glyph to `析`/`界` without
+updating `codepoint` fails to compile; strictly `#[]` zero axioms). -/
+theorem primitiveGlyphMatchesCodepoint (p : SingleCharPrimitive) :
+    p.glyph = String.mk [Char.ofNat p.codepoint] := by
+  cases p <;> rfl
+
 /-- Unicode scalar codepoint of reserved bootstrap keyword `析` (`match`). -/
 def bootstrapMatchCodepoint : Nat := 26512  -- 析 U+6790
 
@@ -445,9 +452,11 @@ theorem thematicMarkerBeqBoolTrueIff {a b : ThematicMarker} :
     exact ⟨fun h => by first | rfl | exact Bool.noConfusion h,
            fun h => by first | rfl | exact ThematicMarker.noConfusion h⟩
 
-/-- Total non-overlapping assignment from thematic markers to `SituationOperator.CausalRole`. -/
+/-- Total non-overlapping assignment from thematic markers to `SituationOperator.CausalRole`.
+Aligned 1:1 with `grammar_runtime.rs`: `以 → taker` (reserving `限 → constraint`),
+`于/受 → anchor`, `自 → source`, `至 → outcome`. -/
 def ThematicMarker.toCausalRole : ThematicMarker → CausalRole
-  | .yi => .constraint
+  | .yi => .taker
   | .yu => .anchor
   | .zi => .source
   | .zhi => .outcome
@@ -502,9 +511,48 @@ def RoleFrame.slotBoundAt {S : Type u} {Val : Type v}
     (rf : RoleFrame S Val) (m : ThematicMarker) (σ : S) : Prop :=
   ∃ b, findRoleBinding m rf.bindings = some b ∧ rf.slotAdmits m b.filler σ
 
-/-- Combined required-slot guard induced by a `RoleFrame` on state space `S`. -/
+/-- Conflict-free invariant on a role frame: any two bindings sharing the same thematic marker
+must carry identical filler values (mirrors `grammar_runtime.rs::SitOpRoleFrame::validate`). -/
+def RoleFrame.noConflictingDuplicates {S : Type u} {Val : Type v}
+    (rf : RoleFrame S Val) : Prop :=
+  ∀ b₁ b₂, b₁ ∈ rf.bindings → b₂ ∈ rf.bindings → b₁.marker = b₂.marker → b₁.filler = b₂.filler
+
+/-- Detect whether `bindings` contains a duplicate binding for `m` whose filler disagrees
+with `expected` under boolean equality `eqB`. -/
+def hasConflictFor {Val : Type v} (eqB : Val → Val → Bool)
+    (m : ThematicMarker) (expected : Val) : List (RoleBinding Val) → Bool
+  | [] => false
+  | b :: rest =>
+    match m.beqBool b.marker with
+    | true =>
+      match eqB expected b.filler with
+      | true => hasConflictFor eqB m expected rest
+      | false => true
+    | false => hasConflictFor eqB m expected rest
+
+/-- Detect whether `bindings` contains any pair of conflicting duplicate bindings for the
+same thematic marker. -/
+def hasAnyRoleConflict {Val : Type v} (eqB : Val → Val → Bool) :
+    List (RoleBinding Val) → Bool
+  | [] => false
+  | b :: rest =>
+    match hasConflictFor eqB b.marker b.filler rest with
+    | true => true
+    | false => hasAnyRoleConflict eqB rest
+
+/-- Constructive role-frame validation aligned 1:1 with `grammar_runtime.rs`:
+1. Conflicting duplicate marker bindings → `TriVerdict.reject` (`悖`);
+2. Missing required marker slot → `TriVerdict.openLocus` (`缺`);
+3. Otherwise → `TriVerdict.allow` (`定`). -/
+def RoleFrame.validateWith {S : Type u} {Val : Type v}
+    (rf : RoleFrame S Val) (eqB : Val → Val → Bool) : TriVerdict :=
+  match hasAnyRoleConflict eqB rf.bindings with
+  | true => .reject
+  | false => checkMarkersBound rf.bindings rf.required
+
+/-- Combined required-slot and conflict-free guard induced by a `RoleFrame` on state space `S`. -/
 def RoleFrame.toGuard {S : Type u} {Val : Type v} (rf : RoleFrame S Val) (σ : S) : Prop :=
-  ∀ m, m ∈ rf.required → rf.slotBoundAt m σ
+  rf.noConflictingDuplicates ∧ ∀ m, m ∈ rf.required → rf.slotBoundAt m σ
 
 /-- Bind a `RoleFrame` onto a `SituationOperator.SitOp`, tightening `phiS1` without erasing any
 horizon guard, polarity, seam, origin, badge, or cost entry. -/
@@ -593,9 +641,89 @@ theorem missingRequiredRoleYieldsQue {S : Type u} {Val : Type v}
     rw [hMiss] at hb
     cases hb
   · intro σ hAd
-    obtain ⟨b, hb, _⟩ := hAd.1.2 m hReq
+    obtain ⟨b, hb, _⟩ := hAd.1.2.2 m hReq
     rw [hMiss] at hb
     cases hb
+
+private theorem hasConflictForTrueOfMemNe {Val : Type v} {eqB : Val → Val → Bool}
+    (hSound : ∀ x y : Val, eqB x y = true ↔ x = y)
+    {m : ThematicMarker} {v : Val} :
+    ∀ {bs : List (RoleBinding Val)} {b : RoleBinding Val},
+      b ∈ bs → b.marker = m → v ≠ b.filler →
+      hasConflictFor eqB m v bs = true
+  | [], _, hMem, _, _ => nomatch hMem
+  | hd :: tl, b, hMem, hMark, hNe => by
+    unfold hasConflictFor
+    cases hMem with
+    | head =>
+      have hm : m.beqBool hd.marker = true :=
+        (thematicMarkerBeqBoolTrueIff (a := m) (b := hd.marker)).mpr hMark.symm
+      rw [hm]
+      cases hEq : eqB v hd.filler with
+      | false => rfl
+      | true => exact False.elim (hNe ((hSound v hd.filler).mp hEq))
+    | tail _ hTail =>
+      have ih := hasConflictForTrueOfMemNe hSound hTail hMark hNe
+      cases hm : m.beqBool hd.marker with
+      | false => exact ih
+      | true =>
+        cases he : eqB v hd.filler with
+        | false => rfl
+        | true => exact ih
+
+private theorem hasAnyRoleConflictTrueOfMem {Val : Type v} {eqB : Val → Val → Bool}
+    (hSound : ∀ x y : Val, eqB x y = true ↔ x = y) :
+    ∀ {bs : List (RoleBinding Val)} {b₁ b₂ : RoleBinding Val},
+      b₁ ∈ bs → b₂ ∈ bs → b₁.marker = b₂.marker → b₁.filler ≠ b₂.filler →
+      hasAnyRoleConflict eqB bs = true
+  | [], _, _, h1, _, _, _ => nomatch h1
+  | hd :: tl, b₁, b₂, h1, h2, hMark, hNe => by
+    unfold hasAnyRoleConflict
+    cases h1 with
+    | head =>
+      cases h2 with
+      | head => exact False.elim (hNe rfl)
+      | tail _ h2t =>
+        have hc := hasConflictForTrueOfMemNe hSound h2t hMark.symm hNe
+        rw [hc]
+    | tail _ h1t =>
+      cases h2 with
+      | head =>
+        have hc := hasConflictForTrueOfMemNe hSound h1t hMark (fun heq => hNe heq.symm)
+        rw [hc]
+      | tail _ h2t =>
+        have ih := hasAnyRoleConflictTrueOfMem hSound h1t h2t hMark hNe
+        cases hc : hasConflictFor eqB hd.marker hd.filler tl with
+        | true => rfl
+        | false => exact ih
+
+/-- **`conflictingDuplicateRoleRejected` (`0` axioms):**
+Whenever `rf.bindings` contains two bindings for the same thematic marker with distinct
+fillers (under any sound boolean equality `eqB`), `rf.validateWith eqB` fails closed
+with `TriVerdict.reject` (`悖`), never returns `.allow`, violates `noConflictingDuplicates`,
+and admits NO state `σ` under `roleBindSitOp op rf`. -/
+theorem conflictingDuplicateRoleRejected {S : Type u} {Val : Type v}
+    (op : SitOp S) (rf : RoleFrame S Val) (H : S → Prop)
+    (eqB : Val → Val → Bool) (hSound : ∀ x y : Val, eqB x y = true ↔ x = y)
+    {b₁ b₂ : RoleBinding Val}
+    (h1 : b₁ ∈ rf.bindings) (h2 : b₂ ∈ rf.bindings)
+    (hMark : b₁.marker = b₂.marker) (hNe : b₁.filler ≠ b₂.filler) :
+    rf.validateWith eqB = .reject ∧
+    rf.validateWith eqB ≠ .allow ∧
+    ¬ rf.noConflictingDuplicates ∧
+    (∀ σ : S, ¬ (roleBindSitOp op rf).admits H σ) := by
+  have hConf : hasAnyRoleConflict eqB rf.bindings = true :=
+    hasAnyRoleConflictTrueOfMem hSound h1 h2 hMark hNe
+  have hRej : rf.validateWith eqB = .reject := by
+    unfold RoleFrame.validateWith
+    rw [hConf]
+  refine ⟨hRej, ?_, ?_, ?_⟩
+  · intro hAllow
+    exact TriVerdict.noConfusion (hRej.symm.trans hAllow)
+  · intro hNoConf
+    exact hNe (hNoConf b₁ b₂ h1 h2 hMark)
+  · intro σ hAd
+    exact hNe (hAd.1.2.1 b₁ b₂ h1 h2 hMark)
 
 /-! ## 3. Anaphora Resolution Bridge (`FocusCombinators.FocusStack` `临`/`其` → `TriVerdict`) -/
 

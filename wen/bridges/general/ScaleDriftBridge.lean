@@ -15,12 +15,12 @@ Endpoint convention reconciliation (explicitly preserved, zero silent collapse):
   `BandBelow` (`x < low`) with a closed gray zone `[low, high]`.
 - `ideal_wen_scale_drift.gwen` defines closed `iws_band_above` (`high ≤ x`) and closed
   `iws_band_below` (`x ≤ low`) with an open gray zone `low < x < high`.
-- On `natOrderedScale`, we bridge the exact integer shifts:
-  * For `iws_band_above_monotone`: when `high = 0`, `0 ≤ y` is immediate (`Nat.zero_le`); when
-    `high = k + 1`, `k + 1 ≤ z ↔ BandAbove natOrderedScale ⟨min low k, k, minLeRight low k⟩ z`,
+- On `localNatScale` (a local zero-axiom `OrderedScale Nat`), we bridge the exact integer shifts:
+  * For `iws_band_above_monotone`: when `high = 0`, `0 ≤ y` is immediate (`leZero`); when
+    `high = k + 1`, `k + 1 ≤ z ↔ BandAbove localNatScale ⟨0, k, leZero k⟩ z`,
     discharged directly by `bandAboveMonotoneCoherent`.
-  * For `iws_band_below_antitone`: uniformly shift `b' = ⟨low + 1, high + 1, Nat.succ_le_succ valid⟩`
-    so `z ≤ low ↔ BandBelow natOrderedScale b' z` for every `low : Nat`, discharged directly by
+  * For `iws_band_below_antitone`: uniformly shift `b' = ⟨low + 1, low + 1, Nat.le.refl⟩`
+    so `z ≤ low ↔ BandBelow localNatScale b' z` for every `low : Nat`, discharged directly by
     `bandBelowAntitone`.
 
 All declarations are pure camelCase with strictly `#[]` axioms.

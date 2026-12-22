@@ -57,7 +57,7 @@
 |---|---|---|---|---|
 | 1 | `NominalCarrier` | 名载域垣 | `载` `境` `窗` `垣` | `Carrier` / `Context` / `ObservationWindow` / `Boundary`（`垣` 替 `界`，`载` 替 `体`） |
 | 2 | `VerbNarrowing` | 动迁流轨 | `动` `流` `轨` | `SitOpNarrowing` / `DynFlow` / `Trajectory` |
-| 3 | `CaseThematicRole` | 格位因果 | `以` `受` `自` `至` | `CausalRole.taker` / `CausalRole.anchor`（`受` 避 `于`） / `CausalRole.source` / `CausalRole.outcome` |
+| 3 | `CaseThematicRole` | 格位因果 | `以` `受` `自` `至` | `CausalRole.taker`（Lean `GrammarDynamicsMap.lean` 已对齐为 `.taker`，`限` 专用于 `.constraint`） / `CausalRole.anchor`（`受` 避 `于`） / `CausalRole.source` / `CausalRole.outcome` |
 | 4 | `CausativeIntervention` | 使令干预 | `使` | `SurgicalIntervention`（避 `.wenz` 别名 `令`） |
 | 5 | `NominalizationSlice` | 名化切片 | `所` `者` | `SuoImage` / `ZheCarrier` |
 | 6 | `ConditionalClause` | 条件从句 | `倘` `且` `则` | `Implication`（`倘` 避 `若`） / `ConjunctionClause` / `Consequence` |
@@ -95,7 +95,7 @@
 
 ## 3. 模糊谓词与阈值漂移无损追踪（`度`/`阈`/`移`/`顺`）
 
-针对自然语言与现实度量中常见的「高/低/安全/危险」等渐进谓词，Phase-A 以**四态不塌缩**（`定`/`悖`/`缺`/`未`）与**精确整数/有理数**（零浮点）打通了 Lean 形式化、纯 `理` `.gwen` 与 Rust 运行时三层：
+针对自然语言与现实度量中常见的「高/低/安全/危险」等渐进谓词，Phase-A/B 以**四态不塌缩**（`定`/`悖`/`缺`/`未`）、**精确整数/有理数**（零浮点）与**非空洞的 `数位` 编码见证**打通了 Lean 形式化、纯 `理` `.gwen` 与 Rust 运行时三层：
 
 ### 3.1 端点约定差异（如实记录，防止跨层误读）
 
@@ -103,7 +103,7 @@
 |---|---|---|---|---|---|
 | **Lean 形式层** | [`formal/Dao/Core/WenSemantics/GradableScaleDrift.lean`](../../../formal/Dao/Core/WenSemantics/GradableScaleDrift.lean) | 严格 `high < x` | 严格 `x < low` | **闭灰区** `[low, high]` | `GradableVerdict.toTriVerdict`（`ding→allow`，`bei→reject`，`que\|wei→openLocus`） |
 | **Rust 运行时** | [`wen/crates/daoli-wen-skin/src/classical/general/grammar_runtime.rs`](../../../wen/crates/daoli-wen-skin/src/classical/general/grammar_runtime.rs) | 严格 `high < x` | 严格 `x < low` | **闭灰区** `[low, high]` | `GradableVerdict::to_tri_verdict`（`ef08bc7b` 已修正为 `Bei => "reject"`，对齐 `Openness.TriVerdict`） |
-| **General 《文》语料** | [`wen/examples/general/ideal_wen_scale_drift.gwen`](../../../wen/examples/general/ideal_wen_scale_drift.gwen) | 闭 `high ≤ x` | 闭 `x ≤ low` | **开灰区** `low < x < high` | 纯 `.gwen` 四态归纳 `度判\|IwsVerdict`（`定`/`悖`/`缺`/`未`） |
+| **General 《文》语料** | [`wen/examples/general/ideal_wen_scale_drift.gwen`](../../../wen/examples/general/ideal_wen_scale_drift.gwen) | 闭 `high ≤ x` | 闭 `x ≤ low` | **开灰区** `low < x < high`（退化情形 `low = high = x` 时两谓词同时成立，求值器优先归 `定`） | 纯 `.gwen` 四态归纳 `度判\|IwsVerdict`（`定`/`悖`/`缺`/`未`） |
 
 > 注：两套端点约定各自内部严格一致且均不把灰区塌缩为布尔值；[`ScaleDriftBridge.lean`](../../../wen/bridges/general/ScaleDriftBridge.lean) 在自然数尺度上显式执行开/闭端点转换（`iws_band_above_monotone` 经 `high = 0` 分支与 `high - 1 < x` 移位；`iws_band_below_antitone` 经 `x < low + 1` 统一移位），严禁混同边界等号情形。
 
@@ -119,7 +119,7 @@
      - `uncalibratedDriftInvalidatesOldClaim`：同一不变状态 `x = 5` 在阈带 `[2,4]` → `[4,6]` → `[6,8]` 漂移下由 `ding` 转为 `que` 再转为 `bei`（均违反 `highCovariant`）。
 2. **Rust 精确有理运行时与 CLI（`grammar_runtime.rs` / `wen_general drift`，`ef08bc7b`，零浮点）**：
    - `ExactRat`：约简 `i128/i128`，以 256 位拓宽乘法 `mul_u128_wide` 实现无溢出全序 `Ord`，拒绝浮点与零分母。
-   - `GradableDriftTracker`：检查 `CoherentCovariant`、`BandInversion`、`MonotoneContradiction`、`DriftInvalidation`，并由 `emit_drift_witness_gwen` 为前三类异常自动发射秩压缩的纯 `理`（`wall_bits == 0`）、双版一致（`dual_edition_verified == true`）、零 `立据` 的 `.gwen` 见证（全部经 `tests/grammar_runtime.rs` 通过 `GeneralSession::with_bootstrap()` 复验）。
+   - `GradableDriftTracker`：检查 `CoherentCovariant`（**仅当**每步阈带有效、相邻步满足协变收紧 `prev.low ≤ next.low ∧ next.high ≤ prev.high`、观测与阈带一致、满足单调性且无跨步失效）、`BandInversion`、`ObservationMismatch`、`MonotoneContradiction`、`DriftInvalidation`、`UncalibratedDrift`；`emit_drift_witness_gwen` 使用定宽十进制 `数位` 列表与四态 `度判`（`定`/`悖`/`缺`/`未`，严格区分 `缺` 与 `悖`）直接从经最小公倍数缩放后的真实整数见证坐标发射纯 `理`（`wall_bits == 0`）、双版一致（`dual_edition_verified == true`）、零 `立据` 的 `.gwen` 见证（无 `true ≠ false` 哑占位符，全部经 `tests/grammar_runtime.rs` 通过 `GeneralSession::with_bootstrap()` 复验）。
    - 实测 CLI（`#94`）：`wen_general drift --step 1/2:5/2 --step 7/2:9/2 --track-state 3 --json` → `{"status":"DriftInvalidation","verdict":"BEI","has_witness_gwen":true,...}`。
 3. **纯 `理` 《文》语料（`ideal_wen_scale_drift.gwen`，`c05dc0e7`）**：完整收录 14 条定理与两类反例见证（详见 §4.2）。
 
@@ -163,7 +163,7 @@
 | `灰区不双判\|iws_band_disjoint_above_below` | `low < high` | 不可能同时 `BandAbove` 与 `BandBelow` | — | `GradableScaleDrift.bandNeverBothAboveAndBelow`（待桥接） |
 | `阈上归定\|iws_above_evals_to_ding` | `high ≤ x` | 观测求值为 `定` | — | `GradableScaleDrift.evalBandDingIff`（待桥接） |
 | `灰区归缺\|iws_gray_evals_to_que` | `low < x < high` | 观测求值为 `缺`（不塌缩） | — | `GradableScaleDrift.evalBandQueIff` / `evalBandGraySound`（待桥接） |
-| `阈下归悖\|iws_below_strict_evals_to_bei` | 严格低于下阈 | 观测求值为 `悖` | — | `GradableScaleDrift.evalBandBeiIff`（待桥接） |
+| `阈下归悖\|iws_below_strict_evals_to_bei` | 严格低于下阈（`x ≤ low ∧ x < high`；退化 `low = high = x` 优先归 `定`） | 观测求值为 `悖` | — | `GradableScaleDrift.evalBandBeiIff`（待桥接） |
 | `未观归未\|iws_unobserved_evals_to_wei` | 未观测输入 | 观测求值为 `未` | — | `GradableScaleDrift.evalBandOptNone`（待桥接） |
 | `移顺保定\|iws_covariant_drift_preserves_ding` | 单调尺度映射 + 协变阈值 | 保持 `定` 与 `顺` | `阈移旧判失效见证` | `GradableScaleDrift.driftPreservesValidity`（待桥接） |
 | `移迹保顺\|iws_drift_trace_preserves_above` | 整条协变漂移轨迹 | 沿迹各步保持 `阈上` | `阈移旧判失效见证` | `GradableScaleDrift.driftTraceCoherentAllSteps`（待桥接） |
@@ -179,13 +179,13 @@
 |---|---|---|---|---|
 | `核判异则不等\|ck_nat_ne_of_beq_false` | `beq = false` | `¬ a = b` | — | 基础判等（语料自证） |
 | `闭蕴破证\|ck_agree_refutes_closed_cert` | 同读两态且真值相反 | 驳倒一切可靠且完备的封闭证书 | 本条即反例见证 | [`Observation.lean`](../../../formal/Dao/Core/Kernel/Observation.lean) `agreeRefutesClosedCert`（**已桥接**：[`KernelCanonBridge.lean`](../../../wen/bridges/general/KernelCanonBridge.lean)） |
-| `纤维无裂始可闭\|ck_closed_iff_not_fiber_split` | 读出等价与命题谓词 | 封闭 ↔ 无纤维分裂 | `闭蕴破证` | [`Observation.lean`](../../../formal/Dao/Core/Kernel/Observation.lean) `closedIffNotFiberSplit`（待桥接） |
+| `纤维无裂始可闭\|ck_closed_iff_not_fiber_split` | 读出等价与显式可判前提 `decP : ∀ s, 可判 (P s)` | 封闭 ↔ 无纤维分裂 | `闭蕴破证` | [`Observation.lean`](../../../formal/Dao/Core/Kernel/Observation.lean) `closedIffNotFiberSplit`（待桥接） |
 | `读出判\|ck_split_refutes_reads_off` | 存在 `FiberSplit` | 否定 `ReadsOff` 判据 | 本条即反例见证 | [`Observation.lean`](../../../formal/Dao/Core/Kernel/Observation.lean) `fiberSplitRefutesReadsOff`（待桥接） |
 | `核大极最大\|ck_gfp_greatest`、`核大极展\|ck_gfp_unfold`、`核大极敛\|ck_gfp_fold`、`大极展敛\|ck_gfp_unfold_fold` | 单调算子 `F` 与后不动点 `K` | 最大不动点最大性、展开、折叠与双向展敛 | `gfpRejectsStepOutState`（Lean） | [`Fixpoint.lean`](../../../formal/Dao/Core/Kernel/Fixpoint.lean) `gfpGreatest` / `gfpPostfixed` / `gfpPrefixed` / `gfpFixed`（`ck_gfp_unfold_fold` **已桥接**：[`KernelCanonBridge.lean`](../../../wen/bridges/general/KernelCanonBridge.lean)） |
 | `验不推常\|ck_prefix_split_leaks_bad` | 前缀分裂与无误报监控 | 有限前缀警报必漏放坏轨（`验 ⊭`） | 本条即反例见证 | [`FiniteLog.lean`](../../../formal/Dao/Core/Kernel/FiniteLog.lean) `splitPassesBad` · [`Boundaries.lean`](../../../formal/Dao/Core/Kernel/Boundaries.lean) `soundPrefixMonitorPassesBad`（待桥接） |
 | `独不推义\|ck_normative_non_entailment` | 动力学同时相容冲突价值取向 | 动力学单独推不出该选哪一种（`独 ⊭`） | `耦律可推义反例` | [`Boundaries.lean`](../../../formal/Dao/Core/Kernel/Boundaries.lean) `ParamIndep.notEntails`（待桥接） |
 | `耦律可推义反例\|ck_coupled_law_entails_counterexample` | 去掉价值独立性（耦合律） | 可推出单一选择（证 `独` 之独立前提不可省） | 本条即反例见证 | [`Boundaries.lean`](../../../formal/Dao/Core/Kernel/Boundaries.lean) `independentNecessaryCountermodel`（待桥接） |
-| `展隙\|ck_lawvere_gap_unsaid`、`非无定点\|ck_moves_not` | 对角满射与无定点移动 `Moves` | 必有未说之谓词；布尔否定无定点 | — | [`Openness.lean`](../../../formal/Dao/Core/Kernel/Openness.lean) `gapUnsaid`（待桥接） |
+| `展隙\|ck_lawvere_gap_unsaid`、`非无定点\|ck_moves_not` | `CkMoves` 无定点算子 `f` 与索引族 `psi : A → A → B`（`ck_lawvere_gap_unsaid`）；命题否定 `非 : 理境 → 理境`（`ck_moves_not`） | `psi` 说不出自身对角隙（`CkGap`）；命题否定无 `P ↔ ¬ P` 不动点（区别于布尔否定） | — | [`Openness.lean`](../../../formal/Dao/Core/Kernel/Openness.lean) `gapUnsaid`（待桥接） |
 | `展不归\|ck_unfolds_never_returns`、`核展开保域\|ck_unfolds_keeps_on`、`对角展不归\|ck_diagonal_unfolds_never_returns` | 构造性步进 `k + (n + 1)` 与 `Unfolds` | 展开永不回返旧项并保持域内 | — | [`Openness.lean`](../../../formal/Dao/Core/Kernel/Openness.lean) `Unfolds.keepsOn` / `Unfolds.neverReturns`（待桥接） |
 | `续接分岔见证\|ck_continuation_handoff_split_witness` | 相同前缀、更换续接目标 | 产出相反结果（续接依赖后续） | 本条即反例见证 | [`Continuation.lean`](../../../formal/Dao/Core/Kernel/Continuation.lean) `exactSummaryIffSame`（待桥接） |
 

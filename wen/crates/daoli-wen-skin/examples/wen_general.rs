@@ -768,6 +768,30 @@ fn cmd_drift(args: &[String]) {
                     to_verdict.as_zh()
                 );
             }
+            DriftFinding::ObservationMismatch {
+                step_index,
+                state,
+                claimed_verdict,
+                actual_verdict,
+                ..
+            } => {
+                println!(
+                    "  ✗ 步 {step_index}: 观判相悖 x={state} (声称={} 实判={})",
+                    claimed_verdict.as_zh(),
+                    actual_verdict.as_zh()
+                );
+            }
+            DriftFinding::UncalibratedDrift {
+                from_step,
+                to_step,
+                from_band,
+                to_band,
+            } => {
+                println!(
+                    "  ✗ 步 {from_step}→{to_step}: 未校阈移 [{}, {}] → [{}, {}]",
+                    from_band.low, from_band.high, to_band.low, to_band.high
+                );
+            }
         }
     }
 }
