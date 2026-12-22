@@ -203,32 +203,24 @@ impl NTm {
 #[derive(Clone, Debug)]
 enum NCtxEntry {
     Bind(NTm),
-    Defn(NTm, NTm),
 }
 
 impl NCtxEntry {
     fn to_json(&self) -> String {
         match self {
             NCtxEntry::Bind(ty) => format!("{{\"k\":\"bind\",\"ty\":{}}}", ty.to_json()),
-            NCtxEntry::Defn(ty, val) => {
-                format!("{{\"k\":\"defn\",\"ty\":{},\"val\":{}}}", ty.to_json(), val.to_json())
-            }
         }
     }
 }
 
 #[derive(Clone, Debug)]
 enum NField {
-    NonRec(NTm, NLvl),
     DirectRec,
 }
 
 impl NField {
     fn to_json(&self) -> String {
         match self {
-            NField::NonRec(ty, lvl) => {
-                format!("{{\"k\":\"non_rec\",\"ty\":{},\"lvl\":{}}}", ty.to_json(), lvl.to_json())
-            }
             NField::DirectRec => "{\"k\":\"direct_rec\"}".to_string(),
         }
     }
@@ -289,7 +281,6 @@ impl NConstEntry {
 
 #[derive(Clone, Debug)]
 enum NIndTy {
-    Sort(NLvl),
     SelfInd,
     Base(u32),
     Pi(Box<NIndTy>, Box<NIndTy>),
@@ -298,7 +289,6 @@ enum NIndTy {
 impl NIndTy {
     fn to_json(&self) -> String {
         match self {
-            NIndTy::Sort(l) => format!("{{\"k\":\"sort\",\"l\":{}}}", l.to_json()),
             NIndTy::SelfInd => "{\"k\":\"self_ind\"}".to_string(),
             NIndTy::Base(id) => format!("{{\"k\":\"base\",\"id\":{id}}}"),
             NIndTy::Pi(d, c) => {
@@ -308,7 +298,6 @@ impl NIndTy {
     }
     fn lower_li(&self, b: &mut B, nat_imp: ImportIdx) -> Local {
         match self {
-            NIndTy::Sort(l) => b.sort(l.to_li()),
             NIndTy::SelfInd => b.selfi(),
             NIndTy::Base(_) => b.ext(nat_imp, &[]),
             NIndTy::Pi(d, c) => {
@@ -744,10 +733,6 @@ fn wrap_ctx_pair(ctx: &[NCtxEntry], term: &NTm, ty: &NTm) -> (NTm, NTm) {
                 t = NTm::lam(dom.clone(), t);
                 e = NTm::pi(dom.clone(), e);
             }
-            NCtxEntry::Defn(dty, dval) => {
-                t = NTm::let_(dty.clone(), dval.clone(), t);
-                e = NTm::let_(dty.clone(), dval.clone(), e);
-            }
         }
     }
     let _ = shift_ntm;
@@ -836,12 +821,6 @@ fn eval_rust_conv(
                 let dl = lower_tm(dom, &mut b, &imp);
                 sig_body_ty = b.pi(dl, sig_body_ty);
                 pf = b.lam(dl, pf);
-            }
-            NCtxEntry::Defn(dty, dval) => {
-                let tl = lower_tm(dty, &mut b, &imp);
-                let vl = lower_tm(dval, &mut b, &imp);
-                sig_body_ty = b.let_(tl, vl, sig_body_ty);
-                pf = b.let_(tl, vl, pf);
             }
         }
     }
