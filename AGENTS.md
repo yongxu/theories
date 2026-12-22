@@ -113,16 +113,16 @@
 <a id="verification"></a>
 **检验随改动而定**
 
-共享机器上的全量运行可能花上数小时，并使其他人的检验超时。先跑最可能改变判断的最小检验，防止「最容易变绿的线」挤占共享算力。按当下负载、内存压力和磁盘余量安排并发，不设固定水位。重任务前看 `uptime` 和 `ps`，已有同一任务在跑就复用其结果。重任务放在后台，留日志，等待退出。负载下失败的项目先单独重跑，再判断原因。
+**这台 Mac 上只做最少而足够的检验。** 内存、CPU 和磁盘由许多会话共用，全量构建或测试会拖慢所有人，还会使别人的检验超时。先跑最可能改变判断的最小检验，够下判断就停。本机不跑全量，阶段结束或日常推送也不例外。整体发布时才跑全量，放到服务器上跑。其他耗资源的事同样从简：复用已有的工作树、依赖和构建目录，检索限定在相关路径。按当下负载、内存压力和磁盘余量安排并发，不设固定水位。重任务前看 `uptime` 和 `ps`，已有同一任务在跑就复用其结果。重任务放在后台，留日志，等待退出。负载下失败的项目先单独重跑，再判断原因。
 
 | 时机 | 对应检验 |
 |---|---|
 | 日常改动 | 只跑所改模块的编译或类型检查、受影响的测试及相应的文档或格式检查。Lean 在 `formal/` 下用 [`./lakew build Dao.<Module>`](formal/README.md#worktree-dependencies)（触及零公理或层序时加验 `Dao.Test.Axioms` 与 [`check_architecture.py`](formal/scripts/check_architecture.py)），新工作树按需复用依赖。改动 Rust 时聚焦对应 crate 或测试文件。改动 Python 时用 `python3 -B -m unittest discover -s <目录> -p "test_*.py"` 聚焦 `mirror/tests`、`wen/tests` 或对应实证离线校验。《文》单项从仓库根运行 `node --no-maglev wen/tests/run_wen4_all.mjs --only <gate>`。 |
 | 多线汇合 | 编译或类型检查一次，跑各线聚焦检验的并集。 |
 | 每次合入 `main` 前 | 从仓库根运行 `python3 -B -O wen/scripts/cutover_verify.py --static-only`，检查根目录、链接、隐私和架构等。 |
-| 大阶段最后一次合入之后，以及推送或发布之前 | 各跑一次全量。包括 `formal/` 下的 `./lakew build && ./lakew test`、完整的 [`run_wen4_all.mjs`](wen/tests/run_wen4_all.mjs) 和 [`cutover_verify.py`](wen/scripts/cutover_verify.py) 的 `--with-lean --with-cargo` 检验（现已涵盖 30 条古典 + 61 条一般 Wen→Dao 桥核验与 36 例 Lean↔Rust Xing 共享向量对齐）。此后只重跑失败项和聚焦检验。 |
+| 整体发布之前 | 在服务器上跑一次全量，不在本机跑。包括 `formal/` 下的 `./lakew build && ./lakew test`、完整的 [`run_wen4_all.mjs`](wen/tests/run_wen4_all.mjs) 和 [`cutover_verify.py`](wen/scripts/cutover_verify.py) 的 `--with-lean --with-cargo` 检验（现已涵盖 30 条古典 + 61 条一般 Wen→Dao 桥核验与 36 例 Lean↔Rust Xing 共享向量对齐）。此后只重跑失败项和聚焦检验。 |
 
-汇报写明实际跑过的检查、结果和未覆盖范围，方便下一位接手者判断哪些证据可以复用。聚焦检验通过只说明覆盖的部分，日常改动注明全量留到阶段末。
+汇报写明实际跑过的检查、结果和未覆盖范围，方便下一位接手者判断哪些证据可以复用。聚焦检验通过只说明覆盖的部分，日常改动注明全量未跑，留到发布前在服务器上跑。
 
 ### 7. 本地工作与对外承诺
 
