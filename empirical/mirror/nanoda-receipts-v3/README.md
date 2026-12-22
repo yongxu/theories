@@ -1,6 +1,6 @@
 # `nanoda-receipts-v3`: strict zero-axiom modules checked by an independent kernel
 
-Lean's own kernel accepts every module under `formal/Dao`. Here a second program, `nanoda_bin`, written separately from Lean, replays the exported proofs. The earlier receipts ([v1](../nanoda-receipts-v1/README.md), [v2](../nanoda-receipts-v2/README.md)) cover 24 modules between them. This tool can cover the whole strict tier: every module that [`layers.toml`](../../../formal/layers.toml) places under `zero_axiom_prefixes`, except the excluded `Dao.Core.Meta` and quarantined modules. The [formal index](../../../formal/INDEX.md#summary) reports the verified subset whose source, transitive imports and build configuration still match the current tree. A `nanoda-v3-stale` tag identifies historical evidence only. `--check` lists every module that is not covered now; do not cite those as checked by `nanoda_bin`.
+Lean's own kernel accepts every module under `formal/Dao`. Here a second program, `nanoda_bin`, written separately from Lean, replays the exported proofs. The earlier receipts ([v1](../nanoda-receipts-v1/README.md), [v2](../nanoda-receipts-v2/README.md)) cover 24 modules between them. This tool can cover the whole strict tier — every module that [`layers.toml`](../../../formal/layers.toml) places under `zero_axiom_prefixes`, except `Dao.Core.Meta` and the quarantined modules — and, via `--spine-only`, every active `spine` module listed under `[policy.prefix_tiers]` (both strict `#[]` and Mathlib standard-3-axiom modules). The [formal index](../../../formal/INDEX.md#summary) reports the verified subset whose source, transitive imports and build configuration still match the current tree; a `nanoda-v3-stale` tag identifies historical evidence only. The `nanoda-spine` batch covered all `87/87` active `spine` modules (`69/69` zero-axiom `spine`: `66` `VERIFIED` + `3` `IMPORT_ONLY`, `axioms=[]`; `18/18` Mathlib `spine`: `17` `VERIFIED` + `1` `IMPORT_ONLY`, `axioms ⊆ {propext, Classical.choice, Quot.sound}`, zero `sorryAx`). The remaining non-spine strict `extension` modules are listed by `--check` as not covered; do not cite those as checked by `nanoda_bin`.
 
 **What a receipt says.** The declarations named in the module, and everything they depend on, pass `nanoda_bin` with no axiom permitted. **What it does not say:** that a docstring, a page or a claim in words means the same thing as the Lean statement it cites. That takes a reader. Nothing here has been reviewed for it.
 
@@ -13,7 +13,7 @@ The result file is `strict_module_receipts.json`, written by [`generate_receipts
 - `named_declarations`: how many names were given to the exporter, with a hash of the list. `checked_declarations` also counts their dependencies, including those from Lean's own library.
 - `axioms`: empty for every strict module.
 
-`Dao.Analysis.Quotients.MorphismTower` is an extra case. It uses Mathlib, so `propext`, `Classical.choice` and `Quot.sound` are permitted there. It may be absent.
+Active Mathlib `spine` modules (the subset of `[policy.prefix_tiers] == "spine"` outside `zero_axiom_prefixes`, currently `18` modules including `Dao.Alignment`, `Dao.Alignment.Bridges.Mechanistic`, `Dao.Alignment.Quantitative.*`, and `Dao.Analysis.*`, plus `Dao.Analysis.Quotients.MorphismTower` in `OPTIONAL_MATHLIB_MODULES`) permit strictly `propext`, `Classical.choice`, and `Quot.sound` — zero `sorryAx` and zero custom axioms. Strict `#[]` modules remain strictly zero-axiom.
 
 ## Limits
 
@@ -28,6 +28,7 @@ Build `formal/` first. The generator never builds. It writes after each module, 
 
 ```sh
 G=empirical/mirror/nanoda-receipts-v3/generate_receipts.py
+python3 -B -O $G --spine-only                         # all active spine modules (strict + Mathlib)
 python3 -B -O $G --modules Dao.Core.Structure.SpineBus   # only these
 python3 -B -O $G                                    # everything missing or out of date
 python3 -B -O $G --time-budget-s 540                # one bounded piece; repeat until nothing is open

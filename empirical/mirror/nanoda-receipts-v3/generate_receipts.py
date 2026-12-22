@@ -1,6 +1,7 @@
 """Check strict zero-axiom Dao modules with nanoda, and write one compact receipt file (v3).
 
     generate_receipts.py                     check what is missing or out of date, then write
+    generate_receipts.py --spine-only        check only active `spine` modules from layers.toml
     generate_receipts.py --shard 1/4 --output part1.json --time-budget-s 540
     generate_receipts.py --merge part1.json part2.json ...
     generate_receipts.py --check             offline: compare the file with the current tree
@@ -90,6 +91,24 @@ def strict_modules(root: Path) -> list[str]:
     )
 
 
+def spine_modules(root: Path) -> list[str]:
+    """All active modules explicitly marked `"spine"` in `formal/layers.toml`."""
+    policy = tomllib.loads((root / "formal" / "layers.toml").read_text(encoding="utf-8"))["policy"]
+    tiers = policy.get("prefix_tiers", {})
+    return sorted(m for m, tier in tiers.items() if tier == "spine")
+
+
+def mathlib_spine_modules(root: Path) -> list[str]:
+    """Active `spine` modules outside the strict zero-axiom tier (standard 3 axioms only)."""
+    strict = set(strict_modules(root))
+    return [m for m in spine_modules(root) if m not in strict]
+
+
+def permitted_mathlib_modules(root: Path) -> tuple[str, ...]:
+    """Optional and active Mathlib spine modules permitted strictly STANDARD_LEAN_AXIOMS."""
+    return tuple(sorted({*OPTIONAL_MATHLIB_MODULES, *mathlib_spine_modules(root)}))
+
+
 class Tree:
     """Hashes and imports of the Dao sources, each file read once."""
 
@@ -97,6 +116,8 @@ class Tree:
         self.root = root
         self.build_inputs = {f"formal/{n}": sha256_file(root / "formal" / n) for n in BUILD_INPUTS}
         self.source = cache(self._source)
+        self.strict_set = frozenset(strict_modules(root))
+        self.mathlib_allowed = frozenset(permitted_mathlib_modules(root)) - self.strict_set
 
     def _source(self, module: str) -> tuple[str, tuple[str, ...]]:
         data = (self.root / _module_source_rel(module)).read_bytes()
@@ -141,6 +162,9 @@ def _digest(value: Any) -> str:
 
 def make_bundle(root: Path, tools: dict[str, str], entries: dict[str, dict[str, Any]]) -> dict[str, Any]:
     strict = strict_modules(root)
+    strict_set = set(strict)
+    spine = spine_modules(root)
+    mathlib_extra = tuple(m for m in permitted_mathlib_modules(root) if m not in strict_set)
     done = lambda e: e["status"] in (VERIFIED, IMPORT_ONLY)  # noqa: E731
     bundle: dict[str, Any] = {
         "schema": SCHEMA,
@@ -152,8 +176,13 @@ def make_bundle(root: Path, tools: dict[str, str], entries: dict[str, dict[str, 
             "import_only": sum(1 for m in strict if m in entries and entries[m]["status"] == IMPORT_ONLY),
             "not_verified": [m for m in strict if m in entries and not done(entries[m])],
             "not_run": [m for m in strict if m not in entries],
+            "spine_modules": len(spine),
+            "spine_verified": sum(1 for m in spine if m in entries and entries[m]["status"] == VERIFIED),
+            "spine_import_only": sum(1 for m in spine if m in entries and entries[m]["status"] == IMPORT_ONLY),
+            "spine_not_verified": [m for m in spine if m in entries and not done(entries[m])],
+            "spine_not_run": [m for m in spine if m not in entries],
         },
-        "modules": [entries[m] for m in (*strict, *OPTIONAL_MATHLIB_MODULES) if m in entries],
+        "modules": [entries[m] for m in (*strict, *mathlib_extra) if m in entries],
     }
     bundle["digest_sha256"] = _digest(bundle)
     return bundle
@@ -193,13 +222,18 @@ def load_bundle(path: Path) -> dict[str, Any]:
 # ---- Offline check ------------------------------------------------------------------------------
 
 
-def entry_wrong(entry: dict[str, Any]) -> str | None:
+def entry_wrong(
+    entry: dict[str, Any],
+    mathlib_allowed: frozenset[str] = frozenset(OPTIONAL_MATHLIB_MODULES),
+    strict_set: frozenset[str] = frozenset(),
+) -> str | None:
     """What in the entry itself speaks against the module, whatever the tree looks like now, or None."""
     if entry["status"] == FAILED:
         return f"{FAILED}: {entry.get('note', '')}"
     if entry["status"] != VERIFIED:
         return None
-    allowed = STANDARD_LEAN_AXIOMS if entry["module"] in OPTIONAL_MATHLIB_MODULES else frozenset()
+    module = entry["module"]
+    allowed = STANDARD_LEAN_AXIOMS if (module in mathlib_allowed and module not in strict_set) else frozenset()
     extra = sorted(set(entry["axioms"]) - allowed)
     if extra:
         return f"unexpected axioms {extra}"
@@ -223,7 +257,7 @@ def entry_problem(entry: dict[str, Any], tree: Tree) -> str | None:
         return "a file it imports, or the Lean or Lake setup, changed since it was checked"
     if entry["status"] == IMPORT_ONLY:
         return None if is_import_only(tree.root, module) else "recorded as import-only but it is not"
-    return entry_wrong(entry)
+    return entry_wrong(entry, tree.mathlib_allowed, tree.strict_set)
 
 
 def check_receipts(root: Path, path: Path) -> tuple[list[str], list[str]]:
@@ -240,17 +274,25 @@ def check_receipts(root: Path, path: Path) -> tuple[list[str], list[str]]:
             wrong.append("a module has two receipts")
         if bundle["tools"]["lean_toolchain"] != _toolchain(root):
             open_.append("formal/lean-toolchain changed since the receipts were made")
-        strict = strict_modules(root)
+        tree = Tree(root)
+        strict = sorted(tree.strict_set)
         open_ += [f"{m}: no receipt" for m in strict if m not in entries]
-        known = {*strict, *OPTIONAL_MATHLIB_MODULES}
+        known = {*strict, *tree.mathlib_allowed}
         rows = make_bundle(root, bundle["tools"], entries)["summary"]
         if any(bundle["summary"][k] != rows[k] for k in ("verified", "import_only", "not_verified")) or (
             set(bundle["summary"]["not_run"]) & set(entries)
         ):
             wrong.append("the summary does not match the module lines")
-        tree = Tree(root)
+        if "spine_modules" in bundle["summary"] and (
+            any(
+                bundle["summary"].get(k) != rows[k]
+                for k in ("spine_modules", "spine_verified", "spine_import_only", "spine_not_verified")
+            )
+            or (set(bundle["summary"].get("spine_not_run", ())) & set(entries))
+        ):
+            wrong.append("the spine summary does not match the module lines")
         for module, entry in entries.items():
-            if why := entry_wrong(entry):
+            if why := entry_wrong(entry, tree.mathlib_allowed, tree.strict_set):
                 wrong.append(f"{module}: {why}")
             elif module not in known:
                 open_.append(f"{module}: has a receipt but is not a strict module now")
@@ -301,10 +343,17 @@ def _run(cmd: list[str], *, cwd: Path, env: dict[str, str], timeout_s: int, stdo
     return (out or "").strip()
 
 
-def _build_env(formal: Path, module: str, closure: list[str], lake: Path, clock: Clock) -> dict[str, str]:
+def _build_env(
+    formal: Path,
+    module: str,
+    closure: list[str],
+    lake: Path,
+    clock: Clock,
+    mathlib_allowed: frozenset[str] = frozenset(OPTIONAL_MATHLIB_MODULES),
+) -> dict[str, str]:
     """The environment of a build that Lake confirms is up to date. Never builds or fetches."""
     toolchain = _toolchain(formal.parent)
-    if module not in OPTIONAL_MATHLIB_MODULES:
+    if module not in mathlib_allowed:
         return checked_dao_env(formal, module, closure, toolchain=toolchain, lake=lake, timeout_s=clock.step())
     # checked_dao_env admits Dao imports only. Here Lake compares its traces, without rehashing Mathlib.
     env = {k: v for k, v in os.environ.items() if k not in ("LEAN_PATH", "LEAN_SYSROOT")}
@@ -373,7 +422,8 @@ def check_module(
     tree = Tree(root)
     formal = root / "formal"
     entry: dict[str, Any] = {"module": module, **tree.binding(module)}
-    permitted = sorted(STANDARD_LEAN_AXIOMS) if module in OPTIONAL_MATHLIB_MODULES else []
+    is_mathlib = module in tree.mathlib_allowed
+    permitted = sorted(STANDARD_LEAN_AXIOMS) if is_mathlib else []
 
     def ended(status: str, note: str) -> dict[str, Any]:
         note = " ".join(note.replace(str(root), "<repo>").replace(str(Path.home()), "~").split())
@@ -387,7 +437,7 @@ def check_module(
     if not names:
         return ended(FAILED, "no public declaration found in a file that is not import-only")
     try:
-        env = _build_env(formal, module, tree.closure(module), bins.lake_bin, clock)
+        env = _build_env(formal, module, tree.closure(module), bins.lake_bin, clock, tree.mathlib_allowed)
     except (ValueError, OSError) as exc:
         return ended(NOT_BUILT, str(exc))
     try:
@@ -521,7 +571,7 @@ def merge(root: Path, parts: list[Path], output: Path) -> int:
         print("The parts were made with different checker tools; not merged.", file=sys.stderr)
         return 2
     tree = Tree(root)
-    known = {*strict_modules(root), *OPTIONAL_MATHLIB_MODULES}
+    known = {*tree.strict_set, *tree.mathlib_allowed}
     entries: dict[str, dict[str, Any]] = {}
     for entry in (e for b in bundles for e in b["modules"] if e["module"] in known):
         old = entries.get(entry["module"])
@@ -555,6 +605,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--output", type=Path, help=f"receipt file (default: {DEFAULT_OUTPUT.name} beside this script)")
     parser.add_argument("--check", action="store_true", help="offline check of the receipt file; runs no Lean")
     parser.add_argument("--merge", nargs="+", type=Path, metavar="PART", help="join shard files into --output")
+    parser.add_argument("--spine-only", action="store_true", help="check all active spine modules from formal/layers.toml")
     parser.add_argument("--modules", nargs="+", metavar="MODULE", help="check only these modules")
     parser.add_argument("--shard", metavar="I/N", help="check every N-th module, starting at the I-th")
     parser.add_argument("--time-budget-s", type=int, default=0, help="stop starting work after this long (0: no limit)")
@@ -573,11 +624,16 @@ def main(argv: list[str] | None = None) -> int:
         return report(REPO_ROOT, args.output)
     if args.merge:
         return merge(REPO_ROOT, args.merge, args.output)
-    selected = [*strict_modules(REPO_ROOT), *OPTIONAL_MATHLIB_MODULES]
+    strict = strict_modules(REPO_ROOT)
+    strict_set = set(strict)
+    mathlib_extra = [m for m in permitted_mathlib_modules(REPO_ROOT) if m not in strict_set]
+    all_allowed = [*strict, *mathlib_extra]
+    selected = spine_modules(REPO_ROOT) if args.spine_only else all_allowed
     if args.modules:
         unknown = sorted(set(args.modules) - set(selected))
         if unknown:
-            parser.error(f"not strict zero-axiom modules: {unknown}")
+            kind = "active spine modules" if args.spine_only else "strict or Mathlib spine modules"
+            parser.error(f"not {kind}: {unknown}")
         selected = [m for m in selected if m in args.modules]
     if args.shard:
         try:
