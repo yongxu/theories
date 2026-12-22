@@ -271,7 +271,13 @@ class TestFreezeAndResultsIntegrity(unittest.TestCase):
     def test_recompute_verdicts_from_results_json_when_present(self) -> None:
         if not runner.RESULTS_PATH.exists():
             self.skipTest("RESULTS.json not yet scored")
+        import build_dataset as bd
         payload = json.loads(runner.RESULTS_PATH.read_text(encoding="utf-8"))
+        self.assertEqual(
+            payload["freeze_spec_sha256"],
+            bd.sha256_file(frz.FREEZE_PATH),
+            "RESULTS.json freeze_spec_sha256 does not match FREEZE-SPEC.json",
+        )
         res = payload["results"]
 
         def load_scores(tbl: dict) -> dict:
