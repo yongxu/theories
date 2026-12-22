@@ -76,7 +76,7 @@
           (合立 (P x) (¬ (P y)) hPx hNotPy)))。
 
 // 5. 具体辅助：利用内核可计算 `数判同` 证不同自然数不等（零公设）
-律曰 判异则不等|nat_ne_of_beq_false (m : 数) (n : 数) (h : 数判同 m n = 假然) :
+律曰 判异则不等|ti_nat_ne_of_beq_false (m : 数) (n : 数) (h : 数判同 m n = 假然) :
   ¬ (m = n)
   证 :=
     λ (heq : m = n) =>

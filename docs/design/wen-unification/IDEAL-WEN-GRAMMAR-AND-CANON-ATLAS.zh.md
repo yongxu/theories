@@ -1,6 +1,6 @@
 # 理想《文》语法—动力学原语谱与五大谱系道理总谱（`IDEAL-WEN-GRAMMAR-AND-CANON-ATLAS`）
 
-> **定位**：把 Wave 5 Phase-A/B 已合入的 6 条工作线（2 个 Rank-0 `#[]` 零公理 Lean 元模块、1 套 `#![no_std]` 零浮点运行时与 CLI 扩展、6 篇纯「理」壁双语同核 General 《文》语料）、Wave 1–4 既有 7 篇语料、Phase-5A 五卷正典（`wen/examples/general/canon/`），以及 Wave 6 新增的 P1 声明式桥综合器、P1.5 Lean↔Rust 共享向量对齐与第四内核 `nanoda_bin` 收据、P2 非可信神谕与 `daoli-smt` 认证器，连同全部 **46 座**（分布于 **15** 个桥文件）`GeneralGuard` 零公理跨核桥，收束为单一权威索引图谱。  
+> **定位**：把 Wave 5 Phase-A/B 已合入的 6 条工作线（2 个 Rank-0 `#[]` 零公理 Lean 元模块、1 套 `#![no_std]` 零浮点运行时与 CLI 扩展、6 篇纯「理」壁双语同核 General 《文》语料）、Wave 1–4 既有 7 篇语料、Phase-5A 五卷正典（`wen/examples/general/canon/`），以及 Wave 6 新增的 P1 声明式桥综合器、P1.5 Lean↔Rust 共享向量对齐与第四内核 `nanoda_bin` 收据、P2 非可信神谕与 `daoli-smt` 认证器，连同全部 **49 座**（分布于 **16** 个桥文件；`18/18` `.gwen` 全量导出）`GeneralGuard` 零公理跨核桥，收束为单一权威索引图谱。  
 > **基线与合入状态**：Wave 5 Phase-A/B 基线 `main`（`5a9f51abcd493772566f795fcfa67080674d2dad`），Wave 6 三条工作线（P1 / P1.5 / P2）已按序合入 `main`（`b323aeeb29`）之上；30 座顶层原生桥（`wen/bridges/*.lean` / `bridges_ledger.json`）保持锁定未触碰。  
 > **诚实契约**：严格区分「已证（`#[]` 零公理 `Init`-only）」「已桥接（`GeneralGuard.run` 核验）」「待桥接」「永久数学边界」「本阶段显式排除」与「外部待验欠账」；**不**虚标未验证状态，**不**篡改或臆造未见声明名，**不**把受控模型或有界见证夸大为完备。  
 > **相关正典**：[`DONG-AND-SHUO-ENGINE.zh.md`](DONG-AND-SHUO-ENGINE.zh.md) · [`ONE-WEN.zh.md`](ONE-WEN.zh.md) · [`WEN-SOUL-AND-GENERAL-COMPILER.zh.md`](WEN-SOUL-AND-GENERAL-COMPILER.zh.md) · [`WEN-CORE-SPEC-V1.zh.md`](WEN-CORE-SPEC-V1.zh.md) · [`STRUCTURES-AND-DYNAMICS-MAP.zh.md`](STRUCTURES-AND-DYNAMICS-MAP.zh.md) · [`docs/LOOP.md`](../../LOOP.md)
@@ -18,7 +18,7 @@
 | `canon-kernel-dissip` | `0ed900c3f71a870c51f5c5f704cf51b375c46f4e` | [`canon_01_kernel_laws.gwen`](../../../wen/examples/general/canon_01_kernel_laws.gwen)、[`canon_02_dissipation_laws.gwen`](../../../wen/examples/general/canon_02_dissipation_laws.gwen) | 纯 `理`（`wall_bits=0`）、`dual_edition_verified=true`、零 `立据`、零碰撞；17 + 16 律 |
 | `canon-struct-comm-align` | `c677f36fca1696e33acc6ee81e8de802326bdd1f` | [`canon_03_structure_comm.gwen`](../../../wen/examples/general/canon_03_structure_comm.gwen)、[`canon_04_alignment_shengsheng.gwen`](../../../wen/examples/general/canon_04_alignment_shengsheng.gwen) | 纯 `理`（`wall_bits=0`）、`dual_edition_verified=true`、零 `立据`、零碰撞；27 + 13 律 |
 
-> **跨全库英文标识唯一性审阅（`verifier-5` `#99`）**：全部 13 篇 `.gwen` 文件（既有 7 篇 + 新增 6 篇）共 **595** 个唯一英文标识，Phase-A 新增 6 篇与全部文件间 **0** 新碰撞；既有未触碰的 Wave 1–4 文件中仍留存 3 处历史重名（`ActionAxioms`、`SameOrbit`、`nat_ne_of_beq_false`），详见 §5.3。
+> **跨全库英文标识唯一性审阅（历史基线 `verifier-5` `#99` → 已清零）**：Wave 5 Phase-A 时 13 篇 `.gwen` 留存 3 处 Wave 1–4 历史重名（`ActionAxioms`、`SameOrbit`、`nat_ne_of_beq_false`）；现已通过重命名 `group_dynamics_bridge.gwen` 与 `transform_information_laws.gwen` 彻底清零——全部 **18** 篇 `.gwen` 文件（`337` 条 `律曰`、`1,110` 个唯一英文标识）跨文件碰撞数为 **`0`**，详见 §5.3。
 
 ---
 
@@ -236,9 +236,9 @@
 | `代际交接留余见证\|ca_generational_handoff_margin` | 交接传递状态 + 剩余余量 | 留余则后继可复；丢余则断裂 | 本条含丢余反例 | [`Handoff.lean`](../../../formal/Dao/Core/Kernel/Handoff.lean) `handoffIff`（待桥接） |
 | `盲视自损反例\|ca_blind_success_consumes_base` | 第一季日志同为 `(10, 0)` | 一轨补足底基，一轨掏空；无误报监控对之致盲 | 本条即自损反例见证 | [`MultiSeasonRegen.lean`](../../../formal/Dao/Alignment/Theory/MultiSeasonRegen.lean) `singleSeasonLogSplitsMultiSeasonFate`（**已桥接**：[`AlignmentCanonBridge.lean`](../../../wen/bridges/general/AlignmentCanonBridge.lean)） |
 
-### 4.7 既有 Wave 1–4 语料与 **46 座**（15 个桥文件）零公理 `GeneralGuard` 跨核桥
+### 4.7 既有 Wave 1–4 语料与 **49 座**（16 个桥文件）零公理 `GeneralGuard` 跨核桥
 
-全部 7 篇既有语料、Phase-5A 五卷正典（`wen/examples/general/canon/`）、Phase-5B **30 座**五卷正典桥，以及 Wave 6 P1 声明式合成的 **4 座**新桥，共计 **46 座** `#[]` 零公理桥（分布于 **15** 个桥文件），权威明细见 [`STRUCTURES-AND-DYNAMICS-MAP.zh.md`](STRUCTURES-AND-DYNAMICS-MAP.zh.md) §2.6–§2.8 与 [`general_bridges_ledger.json`](../../../wen/bridges/general/general_bridges_ledger.json)（[`GeneralCorpus.lean`](../../../wen/bridges/general/export/GeneralCorpus.lean)，29 单元 / 417 律 / 417 导出锥）。以下列除 Phase-5B（30 座）外的 **16 座**具名桥 ID 与靶标（Phase-5B 30 座分布在 `Canon{Kernel,Dissipation,Structure,Communication,Alignment}Bridge.lean`，详见 [`WEN-CANON-ATLAS.zh.md`](WEN-CANON-ATLAS.zh.md)）：
+全部 7 篇既有语料、Phase-5A 五卷正典（`wen/examples/general/canon/`）、Phase-5B **30 座**五卷正典桥、Wave 6 P1 声明式合成的 **4 座**新桥，以及 `FiniteLogReadableBridge.lean` 新增的 **3 座**双向 `FiniteLog` 桥，共计 **49 座** `#[]` 零公理桥（分布于 **16** 个桥文件），权威明细见 [`STRUCTURES-AND-DYNAMICS-MAP.zh.md`](STRUCTURES-AND-DYNAMICS-MAP.zh.md) §2.6–§2.8 与 [`general_bridges_ledger.json`](../../../wen/bridges/general/general_bridges_ledger.json)（[`GeneralCorpus.lean`](../../../wen/bridges/general/export/GeneralCorpus.lean)，`18/18` `.gwen` 全量导出，30 单元 / 420 律 / 420 导出锥）。以下列除 Phase-5B（30 座）外的 **19 座**具名桥 ID 与靶标（Phase-5B 30 座分布在 `Canon{Kernel,Dissipation,Structure,Communication,Alignment}Bridge.lean`，详见 [`WEN-CANON-ATLAS.zh.md`](WEN-CANON-ATLAS.zh.md)）：
 
 | # | 桥 ID | `wen`（`zh\|en` · 所在语料） | `Dao` 靶标定理 | 方向 | 桥文件 |
 |---|---|---|---|---|---|
@@ -258,11 +258,14 @@
 | 14 | `cd_nat_interchange` | `自然尺度互换\|cd_nat_interchange` · [`canon_02_dissipation_laws.gwen`](../../../wen/examples/general/canon_02_dissipation_laws.gwen)（P1 合成） | `Dao.Core.Dissipation.OrderedScale.natOrderedScaleInterchange` | `both` | [`DissipationInterchangeBridge.lean`](../../../wen/bridges/general/DissipationInterchangeBridge.lean) |
 | 15 | `ck_lawvere_gap_unsaid` | `展隙\|ck_lawvere_gap_unsaid` · [`canon_01_kernel_laws.gwen`](../../../wen/examples/general/canon_01_kernel_laws.gwen)（P1 合成） | `Dao.Core.Kernel.Openness.gapUnsaid` | `both` | [`OpennessCanonBridge.lean`](../../../wen/bridges/general/OpennessCanonBridge.lean) |
 | 16 | `cs_total_refutes_crossed` | `全序破交\|cs_total_refutes_crossed` · [`canon_03_structure_comm.gwen`](../../../wen/examples/general/canon_03_structure_comm.gwen)（P1 合成） | `Dao.Core.Structure.OrderAndCycles.totalRefutesCrossedRelations` | `both` | [`StructureCanonBridge.lean`](../../../wen/bridges/general/StructureCanonBridge.lean) |
+| 17 | `flr_soundAlarmPassesMate` | `无误纵同首\|soundAlarmPassesMate` · [`finite_log_readable.gwen`](../../../wen/examples/general/finite_log_readable.gwen) | `Dao.Core.Kernel.FiniteLog.soundAlarmPassesMate` | `both` | [`FiniteLogReadableBridge.lean`](../../../wen/bridges/general/FiniteLogReadableBridge.lean) |
+| 18 | `flr_splitPassesBad` | `分裂纵险轨\|splitPassesBad` · [`finite_log_readable.gwen`](../../../wen/examples/general/finite_log_readable.gwen) | `Dao.Core.Kernel.FiniteLog.splitPassesBad` | `both` | [`FiniteLogReadableBridge.lean`](../../../wen/bridges/general/FiniteLogReadableBridge.lean) |
+| 19 | `flr_splitRefutesExactCert` | `分裂拒精确证\|splitRefutesExactCert` · [`finite_log_readable.gwen`](../../../wen/examples/general/finite_log_readable.gwen) | `Dao.Core.Kernel.FiniteLog.splitRefutesExactCert` | `both` | [`FiniteLogReadableBridge.lean`](../../../wen/bridges/general/FiniteLogReadableBridge.lean) |
 
 ### 4.8 Wave 6 三项加固（P1 声明式桥综合 · P1.5 跨内核对齐与第四内核收据 · P2 非可信神谕认证）
 
 1. **P1 · 声明式桥综合器（[`synth_bridge.py`](../../../wen/bridges/general/synth_bridge.py)）**：
-   - 以 **116** 行声明式 JSON 规范（[`specs/README.md`](../../../wen/bridges/general/specs/README.md)：[`cd_nat_right_cancellative.json`](../../../wen/bridges/general/specs/cd_nat_right_cancellative.json) 21 行、[`cd_nat_interchange.json`](../../../wen/bridges/general/specs/cd_nat_interchange.json) 21 行、[`ck_lawvere_gap_unsaid.json`](../../../wen/bridges/general/specs/ck_lawvere_gap_unsaid.json) 37 行、[`cs_total_refutes_crossed.json`](../../../wen/bridges/general/specs/cs_total_refutes_crossed.json) 37 行）确定性生成 **952** 行严格 `#[]` Lean 桥代码（约 8.2×；`4f0b1a2749` 消除 `natZeroAdd` 重复并将 `sigma_c` 规范为纯 camelCase `sigmaLowerC`），使 [`general_bridges_ledger.json`](../../../wen/bridges/general/general_bridges_ledger.json) 增至 **46 座**已核验 `#[]` 桥（分布于 **15** 个桥文件）。
+   - 以 **116** 行声明式 JSON 规范（[`specs/README.md`](../../../wen/bridges/general/specs/README.md)：[`cd_nat_right_cancellative.json`](../../../wen/bridges/general/specs/cd_nat_right_cancellative.json) 21 行、[`cd_nat_interchange.json`](../../../wen/bridges/general/specs/cd_nat_interchange.json) 21 行、[`ck_lawvere_gap_unsaid.json`](../../../wen/bridges/general/specs/ck_lawvere_gap_unsaid.json) 37 行、[`cs_total_refutes_crossed.json`](../../../wen/bridges/general/specs/cs_total_refutes_crossed.json) 37 行）确定性生成 **952** 行严格 `#[]` Lean 桥代码（约 8.2×；`4f0b1a2749` 消除 `natZeroAdd` 重复并将 `sigma_c` 规范为纯 camelCase `sigmaLowerC`），当时使 [`general_bridges_ledger.json`](../../../wen/bridges/general/general_bridges_ledger.json) 增至 **46 座 / 15 文件**（后经 [`FiniteLogReadableBridge.lean`](../../../wen/bridges/general/FiniteLogReadableBridge.lean) 增至当前 **49 座 / 16 文件**）。
    - [`test_synth_bridge.py`](../../../wen/bridges/general/test_synth_bridge.py) 验证字节级可复现（`--all --check`）、`-DwarningAsError=true`、`GeneralGuard.run` 与 **3 例对抗性作弊规范被 `GeneralGuard` 拒绝**（并非语法报错）。
 2. **P1.5 · Lean↔Rust 共享向量对齐与 `nanoda_bin` 第四内核收据**：
    - [`check_xing_lean_rust_parity.py`](../../../wen/scripts/check_xing_lean_rust_parity.py) 在 **36** 条中性 AST 共享向量（[`xing_shared_vectors.rs`](../../../wen/crates/daoli-wen-referee/examples/xing_shared_vectors.rs) → [`xing_parity_runner.lean`](../../../wen/bridges/general/parity/xing_parity_runner.lean)）上对比 Rust `daoli-wen-li`（`WenLiLaw`）、Rust `daoli-kernel-v2` 裁判与 Lean `#[]` `XingUnifiedMeta`（`uInferFuel`/`uConvFuel`/`uWhnfFuel`），实测 **`mismatches=0`**（`pure_li_referee_agreed=22`、`non_li_referee_refused=3`、`rejected_in_both=11`）。
@@ -272,7 +275,7 @@
    - [`wen_oracle_certify.rs`](../../../wen/crates/daoli-wen-skin/examples/wen_oracle_certify.rs) 将 `daoli-smt`（`QF_LRA` + `CDCL(T)`）作为非可信搜索器接入，独立用精确有理数核验后发射非空洞纯 `理` `.gwen` 见证（基于真实 `DwDigits`/`位加`/`度判` 坐标或有限关系表，零哑 `true ≠ false` 占位符）。[`tests/oracle_certify.rs`](../../../wen/crates/daoli-wen-skin/tests/oracle_certify.rs) 覆盖 `LyingOracle` 在全部 5 族上被拒为 `CandidateRejected`、以及 `Exhausted`/`BudgetExceeded` 严格映射为 `WeiUnresolved`（`未`）。
 4. **P3 明确延后**：由 Lean 直接发射经验证 WASM 以整体替换 `daoli-wen-li`（从而移除 `rustc`/LLVM 可信计算基）仍**显式延后**，本轮不宣称已闭合 Rust/LLVM TCB。
 
-其余 4 篇既有 Wave 1–4 纯 `理` 语料：[`finite_log_readable.gwen`](../../../wen/examples/general/finite_log_readable.gwen)、[`transform_information_laws.gwen`](../../../wen/examples/general/transform_information_laws.gwen)、[`stratified_meta_level1.gwen`](../../../wen/examples/general/stratified_meta_level1.gwen)、[`stratified_l0_binders_meta.gwen`](../../../wen/examples/general/stratified_l0_binders_meta.gwen)（当前尚未加入 `general_bridges_ledger.json`，待按需架桥）。
+其余 3 篇既有 Wave 1–4 纯 `理` 语料（已导出至 `GeneralCorpus.lean`，尚未写入 `general_bridges_ledger.json`，待按需架桥）：[`transform_information_laws.gwen`](../../../wen/examples/general/transform_information_laws.gwen)、[`stratified_meta_level1.gwen`](../../../wen/examples/general/stratified_meta_level1.gwen)、[`stratified_l0_binders_meta.gwen`](../../../wen/examples/general/stratified_l0_binders_meta.gwen)。[`finite_log_readable.gwen`](../../../wen/examples/general/finite_log_readable.gwen) 现已全量导出并经 [`FiniteLogReadableBridge.lean`](../../../wen/bridges/general/FiniteLogReadableBridge.lean) 完成 3 座双向 `#[]` 零公理桥接。
 
 ---
 
@@ -297,7 +300,7 @@
 
 ### 5.3 存量历史重名与外部对齐实证欠账
 
-- **3 处未触碰的历史英文重名（`verifier-5` `#99`）**：`ActionAxioms`、`SameOrbit`、`nat_ne_of_beq_false` 仅存在于 Wave 1–4 既有未改动文件中；Phase-A 新增 6 篇文件采用统一前缀（`iwp_`、`iws_`、`ck_`、`cd_`、`cs_`、`ca_`），与全部 13 篇文件零碰撞。
+- **3 处历史 Wave 1–4 英文重名已清零（`0` 跨文件碰撞）**：原 `ActionAxioms`、`SameOrbit`（于 `group_dynamics_bridge.gwen` 改名为 `GroupActionAxioms`、`GroupSameOrbit`，保留 `open_carrier_and_monoid.gwen` 不变以兼容 `OpenCarrierMonoidBridge.lean`）及 `nat_ne_of_beq_false`（于 `transform_information_laws.gwen` 改名为 `ti_nat_ne_of_beq_false`）均已消除；全部 **18** 篇 `.gwen` 文件（`337` 条 `律曰`、`1,110` 个唯一英文标识）跨文件碰撞数为 **`0`**。
 - **外部对齐与真人实证欠账（权威状态以 [`docs/LOOP.md`](../../LOOP.md) 为准）**：
   - **`L5`（`partial`）**：`TR2` I 与 `AD1` II-A 已闭环；外部真实 OSS II-B 仍敞开（`v2` 已隔离，`v3` `NO_W1_SPLIT_OBSERVED`，`v4` Gate 0 触发 `SUPPLY_LIMITED` `5 < 16` 条 green-CI 配对；最新进度见 [`docs/LOOP.md`](../../LOOP.md)）。
   - **`L10`（`open`）**：`MIR-RRI-1` 与 `MIR-RRI-2`（`BenFPR 0.3600`）已证伪 `Arm3_LiveMirror`；`MIR-RRI-3` 与 `MIR-HW-P1` 仍为 `0` 人类运行（`PENDING_HUMAN_RUNS`）。

@@ -20,7 +20,7 @@
     ((∀ (a : G), mul (inv a) a = e) ∧
      (∀ (a : G), mul a (inv a) = e))))。
 
-定义 作用公理|ActionAxioms 设阶 u v
+定义 作用公理|GroupActionAxioms 设阶 u v
   (G : Type u) (X : Type v) (mul : G → G → G) (e : G) (act : G → X → X) : 理境 :=
   (∀ (x : X), act e x = x) ∧
   (∀ (g : G) (h : G) (x : X), act (mul g h) x = act g (act h x))。
@@ -36,7 +36,7 @@
   (actX : G → X → X) (actY : G → Y → Y) (f : X → Y) : 理境 :=
   ∀ (g : G) (x : X), f (actX g x) = actY g (f x)。
 
-定义 同轨|SameOrbit 设阶 u v
+定义 同轨|GroupSameOrbit 设阶 u v
   (G : Type u) (X : Type v) (act : G → X → X) (x : X) (y : X) : 理境 :=
   ∃ (g : G), act g x = y。
 

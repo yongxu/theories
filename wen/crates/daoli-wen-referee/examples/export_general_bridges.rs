@@ -42,6 +42,7 @@ const CORPUS_FILES: &[&str] = &[
     "canon_02_dissipation_laws.gwen",
     "canon_03_structure_comm.gwen",
     "canon_04_alignment_shengsheng.gwen",
+    "finite_log_readable.gwen",
 ];
 
 fn wen_root() -> &'static Path {
