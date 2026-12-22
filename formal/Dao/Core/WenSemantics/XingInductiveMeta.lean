@@ -20,7 +20,7 @@ zero `Quot.sound`, zero `.injEq` exemptions) formalization of the inductive frag
      (accepting non-recursive, direct recursive, and positive arrow positions;
      rejecting any occurrence of `selfInd` in a binder domain or left of arrow).
    - `IndDecl` (`tag`, `numParams`, `arity`, `arityLvl`, `ctorTys`, `largeElim`,
-     `instSelfInd`) and `canLargeElim` matching `inductive.rs`.
+     `instSelfInd`) and `canLargeElim`, a simplified form of the gate in `inductive.rs`.
    - `equalShapeDistinctTagSeparated` (plus concrete `boolPolarityTagSeparated`).
 3. **Self-Contained Dependent Calculus with `Ind`, `SelfInd`, Constructors & `Rec`:**
    - De Bruijn terms `Tm` supporting `var`, `sort`, `ind`, `selfInd`, `pi`, `lam`,
@@ -54,19 +54,22 @@ zero `Quot.sound`, zero `.injEq` exemptions) formalization of the inductive frag
 
 ## Honest Scope & Known Gaps
 
-- **Strict positivity vs. consistency/normalization:** `EnvWf` enforces syntactic tag
-  stratification (`allFieldsIndsLt`: non-recursive fields and `posArrow` domains may only
-  mention inductive tags strictly below the declaring tag, and disallow raw `.selfInd`,
-  forbidding direct self-references and mutual `tag' ≥ tag` cycles). This closes the
-  `Empty`-inhabitation counterexample (`posCounterexampleRejected`) and aligns positivity
-  gating with Rust `daoli-wen-li`. (This module has `IndEnv` with no `Sig`/`defOf`, so
-  transparent constant-definition unfolding does not exist here; see `XingUnifiedMeta`
-  for `SigDefAcyclic` / `IndFieldsConstSafe`.) However, subject reduction together with
-  strict positivity **still does NOT prove logical consistency or strong normalization**
-  (no normalization/model-theoretic soundness theorem is proved here).
-- **Function η-equivalence:** Rust `daoli-wen-li` includes function η-equivalence in
-  conversion, whereas this Lean model (`Step`/`ParStep`/`Conv`) does **not** include
-  η-equivalence.
+- **Consistency and normalization are not proved.** `EnvWf` asks for closed fields and tag
+  stratification (`allFieldsIndsLt`: non-recursive fields and `posArrow` domains mention only
+  inductive tags strictly below the declaring tag, and no raw `.selfInd`), which refuses negative and
+  mutual occurrences (`posCounterexampleRejected`). Subject reduction uses only
+  the closedness part, together with `EnvTypesWf` (field types are typed).
+- **Strict positivity is not enough.** The field universe bound and the large elimination gate are
+  stated separately as `EnvUnivWf`: `stdEnv` satisfies it, `unsafePropEnv` does not. For
+  `XingUnifiedMeta`, `XingEnvBoundary` proves that without either one the empty type is inhabited.
+- **Relation to Rust `daoli-wen-li`.** The conditions are modelled on `inductive.rs`, which computes
+  levels and the elimination flag itself, where this model states them as hypotheses. No equivalence
+  or refinement is proved. This module has `IndEnv` with no `Sig`/`defOf`, so unfolding of constants
+  does not arise here; see `XingUnifiedMeta`.
+- **Function η-equivalence:** Rust `daoli-wen-li` includes function η-equivalence in conversion,
+  whereas this Lean model (`Step`/`ParStep`/`Conv`) does **not** include η-equivalence.
+- **Inductive declarations are narrower than in Rust:** the `IndEntry` used by the typing rules has
+  no parameters or indices, and field types are closed, so a field cannot depend on an earlier one.
 
 All proofs are self-contained and compile independently of `XingDependentMeta.lean`.
 -/
@@ -352,6 +355,10 @@ def levelLeq (a b : XingLevel) : Prop :=
 def levelIsAlwaysZero (l : XingLevel) : Prop :=
   ∀ env : Nat → Nat, evalLevel env l = 0
 
+/-- A universe level that is `0` (`Prop`) under no valuation (`!level_can_be_zero` in `level.rs`). -/
+def levelNeverZero (l : XingLevel) : Prop :=
+  ∀ env : Nat → Nat, evalLevel env l = 0 → False
+
 /-- Syntactic conservative check for levels guaranteed to be `0` (`Prop`). -/
 def isZeroSyn : XingLevel → Bool
   | .zero => true
@@ -482,7 +489,9 @@ theorem instUnivAllClean (args : List XingLevel) :
       (instUnivAllClean args xs)
 
 /-- Strict positivity predicate on recursive field types for an inductive with
-    `nArgs = numParams + numIndices` arguments, matching `inductive.rs::positivity`. -/
+    `nArgs = numParams + numIndices` arguments, modelled on
+    `inductive.rs::positivity` but weaker: it does not require the parameter arguments of a
+    self-reference to be the constructor's own parameter variables (Rust `literal_params`). -/
 inductive StrictPos (nArgs : Nat) : IndTy → Prop where
   | nonRec (t : IndTy) (h : mentionsSelf t = false) : StrictPos nArgs t
   | selfApp (args : List IndTy) (hlen : args.length = nArgs) (hclean : allClean args = true) :
@@ -563,8 +572,11 @@ structure IndDecl where
   ctorTys : List IndTy
   largeElim : Bool
 
-/-- Exact `large` elimination gate from `daoli-wen-li/src/inductive.rs`:
-    `!canProp || ctorCount == 0 || (ctorCount == 1 && allPropFields)`. -/
+/-- Simplified form of the large-elimination gate in `daoli-wen-li/src/inductive.rs`
+    (`!canProp || ctorCount == 0 || (ctorCount == 1 && allPropFields)`). Rust's `canProp` means
+    the arity level can be zero; here it is replaced by `isZeroSyn`. The two differ for levels
+    that are zero only under some assignments (e.g. `param u`), where this may return `true` and
+    Rust `false`. Not connected to `IndEntry.largeElim`. -/
 def canLargeElim (arityLvl : XingLevel) (ctorCount : Nat) (singletonAllProp : Bool) : Bool :=
   match isZeroSyn arityLvl with
   | false => true
@@ -2896,7 +2908,8 @@ def mkMinorTypeAux (tag ci : Nat) (lvls : List XingLevel) (motive : Tm)
 def minorType (tag ci : Nat) (lvls : List XingLevel) (motive : Tm) (fields : List FieldSpec) : Tm :=
   mkMinorTypeAux tag ci lvls motive [] fields
 
-/-- `largeElim` gating predicate matching `daoli-wen-li/src/inductive.rs`. -/
+/-- Gate on the motive level, given the entry's `largeElim` flag. Rust computes that flag from
+    the declaration; here it is supplied with the entry, and `EnvUnivWf` states when it may be set. -/
 def allowsMotive (entry : IndEntry) (motiveLvl : XingLevel) : Prop :=
   entry.largeElim = true ∨ levelIsAlwaysZero motiveLvl
 
@@ -4425,6 +4438,35 @@ theorem buildIhsEqFoldr (tag : Nat) (ml : XingLevel) (lvls : List XingLevel)
         | some t => t :: (zipSpecsArgs fs as).foldr _ [])
     rw [ih]
 
+/-- The binder domains of a `posArrow` field, each typed at the level declared for it. -/
+def DomsHaveSorts (env : IndEnv) (Γ : List Tm) (lvls : List XingLevel) : List Tm → List XingLevel → Prop
+  | [], [] => True
+  | d :: ds, l :: ls =>
+    HasType env Γ (instUnivTm lvls d) (.sort (instLevel lvls l)) ∧ DomsHaveSorts env Γ lvls ds ls
+  | _, _ => False
+
+/-- The two universe conditions of `daoli-wen-li/src/inductive.rs` that `EnvWf` does not state:
+    no field lives in a larger universe than its inductive, unless that is always a proposition
+    (`LiError::CtorUniverse`), and `largeElim` is set only if the inductive is never a proposition
+    or has one constructor whose fields are all propositions. The third clause
+    makes the levels declared for `posArrow` domains the real ones; `EnvTypesWf` below does so for
+    non-recursive fields, so the two are meant to be used together.
+
+    Subject reduction does not need them, so it is proved without them, and `unsafePropEnv` below
+    satisfies `EnvWf` while breaking the second. For the larger calculus of `XingUnifiedMeta`,
+    `XingEnvBoundary` proves that dropping either one lets a closed term inhabit the empty type. -/
+def EnvUnivWf (env : IndEnv) : Prop :=
+  ∀ tag entry, env tag = some entry →
+    ∀ spec, (∃ ci, getCtorSpec entry.ctors ci = some spec) →
+      (levelIsAlwaysZero entry.arityLvl ∨
+        ∀ f, f ∈ spec.fields →
+          ∀ lvls, levelLeq (fieldLvl entry.arityLvl lvls f) (instLevel lvls entry.arityLvl)) ∧
+      (entry.largeElim = true →
+        levelNeverZero entry.arityLvl ∨
+          (entry.ctors.length = 1 ∧
+            ∀ f, f ∈ spec.fields → ∀ lvls, levelIsAlwaysZero (fieldLvl entry.arityLvl lvls f))) ∧
+      (∀ doms dlvls, .posArrow doms dlvls ∈ spec.fields → ∀ Γ lvls, DomsHaveSorts env Γ lvls doms dlvls)
+
 /-- Closedness of all `posArrow` domains (plus sort-typing in every context) in `env`. -/
 def EnvTypesWf (env : IndEnv) : Prop :=
   ∀ tag entry, env tag = some entry →
@@ -5626,6 +5668,82 @@ theorem nonPositiveInductiveRefutesConsistency :
     inductive (`TwoProp : Sort 0` with `left`, `right`). -/
 theorem propLargeElimGateRefused : canLargeElim .zero 2 false = false := rfl
 
+/-- The standard environment also meets the universe conditions. -/
+theorem stdEnvUnivWf : EnvUnivWf stdEnv := by
+  have never : levelNeverZero (.succ .zero) := fun _ h => Nat.noConfusion h
+  have one : ∀ {g : FieldSpec}, (∀ lvls, levelLeq (fieldLvl (.succ .zero) lvls g) (.succ .zero)) →
+      ∀ f, f ∈ [g] → ∀ lvls, levelLeq (fieldLvl (.succ .zero) lvls f) (.succ .zero) := by
+    intro g hg f hf
+    cases hf with
+    | head => exact hg
+    | tail _ h => cases h
+  have two : ∀ {g h : FieldSpec}, (∀ lvls, levelLeq (fieldLvl (.succ .zero) lvls g) (.succ .zero)) →
+      (∀ lvls, levelLeq (fieldLvl (.succ .zero) lvls h) (.succ .zero)) →
+      ∀ f, f ∈ [g, h] → ∀ lvls, levelLeq (fieldLvl (.succ .zero) lvls f) (.succ .zero) := by
+    intro g h hg hh f hf
+    cases hf with
+    | head => exact hg
+    | tail _ hf => exact one hh f hf
+  have refl1 : ∀ _ : List XingLevel, levelLeq (.succ .zero) (.succ .zero) := fun _ _ => Nat.le.refl
+  intro tag entry he spec hsp
+  match tag, he with
+  | 1, he =>
+    cases Option.some.inj he
+    match hsp with
+    | ⟨0, h⟩ | ⟨1, h⟩ =>
+      cases Option.some.inj h
+      exact ⟨.inr (fun _ hf => nomatch hf), fun _ => .inl never, fun _ _ hf => nomatch hf⟩
+  | 2, he =>
+    cases Option.some.inj he
+    match hsp with
+    | ⟨0, h⟩ =>
+      cases Option.some.inj h
+      exact ⟨.inr (fun _ hf => nomatch hf), fun _ => .inl never, fun _ _ hf => nomatch hf⟩
+    | ⟨1, h⟩ =>
+      cases Option.some.inj h
+      exact ⟨.inr (one refl1), fun _ => .inl never,
+        fun _ _ hf => nomatch hf⟩
+  | 3, he =>
+    cases Option.some.inj he
+    match hsp with
+    | ⟨0, h⟩ =>
+      cases Option.some.inj h
+      exact ⟨.inr (two refl1 refl1),
+        fun _ => .inl never, fun _ _ hf => nomatch hf⟩
+  | 4, he =>
+    cases Option.some.inj he
+    match hsp with
+    | ⟨0, h⟩ =>
+      cases Option.some.inj h
+      exact ⟨.inr (fun _ hf => nomatch hf), fun _ => .inl never, fun _ _ hf => nomatch hf⟩
+    | ⟨1, h⟩ =>
+      cases Option.some.inj h
+      exact ⟨.inr (two refl1 refl1),
+        fun _ => .inl never, fun _ _ hf => nomatch hf⟩
+  | 5, he =>
+    cases Option.some.inj he
+    match hsp with
+    | ⟨0, h⟩ =>
+      cases Option.some.inj h
+      exact ⟨.inr (fun _ hf => nomatch hf), fun _ => .inl never, fun _ _ hf => nomatch hf⟩
+    | ⟨1, h⟩ =>
+      cases Option.some.inj h
+      exact ⟨.inr (one refl1), fun _ => .inl never,
+        fun _ _ hf => nomatch hf⟩
+    | ⟨2, h⟩ =>
+      cases Option.some.inj h
+      exact ⟨.inr (one refl1), fun _ => .inl never,
+        fun _ _ hf => by
+          cases hf with
+          | head => exact fun _ _ => ⟨.ind tagNat _ natEntry rfl, trivial⟩
+          | tail _ h => cases h⟩
+  | 6, he =>
+    cases Option.some.inj he
+    match hsp with
+    | ⟨0, h⟩ | ⟨1, h⟩ =>
+      cases Option.some.inj h
+      exact ⟨.inl (fun _ => rfl), fun h => Bool.noConfusion h, fun _ _ hf => nomatch hf⟩
+
 /-- Unrestricted variant of `stdEnv` that flips `largeElim := true` on `twoPropEntry`. -/
 def twoPropUnsafeEntry : IndEntry :=
   { tag := tagTwoProp
@@ -5669,6 +5787,12 @@ theorem unsafePropEnvWf : EnvWf unsafePropEnv := by
                 | zero => cases Option.some.inj hsp; exact ⟨rfl, rfl⟩
                 | succ k => cases k with | zero => cases Option.some.inj hsp; exact ⟨rfl, rfl⟩ | succ _ => nomatch hsp
               | succ _ => nomatch he
+
+/-- The gate that `EnvWf` leaves out is exactly what `unsafePropEnv` breaks. -/
+theorem unsafePropEnvNotUnivWf : ¬ EnvUnivWf unsafePropEnv := fun h =>
+  match (h 6 twoPropUnsafeEntry rfl ⟨[]⟩ ⟨0, rfl⟩).2.1 rfl with
+  | .inl never => never (fun _ => 0) rfl
+  | .inr one => Nat.noConfusion (Nat.succ.inj one.1)
 
 /-- **Large Elimination from `Prop` Breaks Proof Irrelevance:**
     1. Our safe gate refuses large elimination on `TwoProp` (`canLargeElim .zero 2 false = false`)

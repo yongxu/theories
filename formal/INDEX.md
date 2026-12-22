@@ -8,9 +8,9 @@
 
 ## Summary
 
-- Total `.lean` files under `formal/Dao/`: `271`
-- Axiom tiers: `182` strict `#[]`, `0` legacy `.injEq` exempt, `80` Mathlib 3-ax, `1` quarantined strict `#[]`
-- Lifecycle tiers: `94` `spine`, `169` `extension`, `1` `quarantined`, `7` `tooling`
+- Total `.lean` files under `formal/Dao/`: `272`
+- Axiom tiers: `183` strict `#[]`, `0` legacy `.injEq` exempt, `80` Mathlib 3-ax, `1` quarantined strict `#[]`
+- Lifecycle tiers: `94` `spine`, `170` `extension`, `1` `quarantined`, `7` `tooling`
 - Status headers (`STATUS YYYY-MM-DD`): `10` `retracted`, `6` `narrowed`
 - External pins: `10` `pilot-v2 frozen`, `19` `bridge-pinned`
 - Declaration-level contracts (`[[declaration_contracts]]`): `43`
@@ -112,6 +112,7 @@
 | [`Dao.Core.WenSemantics.RehearsalAndMing`](Dao/Core/WenSemantics/RehearsalAndMing.lean) | R0 Core | WenSemantics | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Core.WenSemantics.SituationOperator`](Dao/Core/WenSemantics/SituationOperator.lean) | R0 Core | WenSemantics | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Core.WenSemantics.XingDependentMeta`](Dao/Core/WenSemantics/XingDependentMeta.lean) | R0 Core | WenSemantics | 0-ax strict `#[]` | — | extension | — |
+| [`Dao.Core.WenSemantics.XingEnvBoundary`](Dao/Core/WenSemantics/XingEnvBoundary.lean) | R0 Core | WenSemantics | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Core.WenSemantics.XingInductiveMeta`](Dao/Core/WenSemantics/XingInductiveMeta.lean) | R0 Core | WenSemantics | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Core.WenSemantics.XingUnifiedMeta`](Dao/Core/WenSemantics/XingUnifiedMeta.lean) | R0 Core | WenSemantics | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Analysis`](Dao/Analysis.lean) | R1 Analysis | (barrel) | Mathlib 3-ax | — | extension | — |

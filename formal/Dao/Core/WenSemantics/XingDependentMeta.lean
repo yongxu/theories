@@ -55,6 +55,9 @@ monotonic epistemic wall lattice (`wen/crates/daoli-wen-ti/src/wall.rs`):
 sibling module `XingInductiveMeta.lean`. Local `let`-definition transparency during conversion
 (used in `check.rs`'s NbE `Ctx::define`) is also outside the context-free `Conv` modeled here;
 `let` uses the standard syntactic dependent PTS rule `let x : A := v in b : B[0 := v]`.
+Rust conversion also includes function η-equivalence; `Conv` here does not. No consistency or
+normalization theorem is proved here, and `SigWf` in this file does not require declaration order: it
+accepts `c := c` at any type, which Rust refuses. See `SigDeclOrdered` in `XingUnifiedMeta.lean`.
 -/
 
 namespace Dao.Core.WenSemantics.XingDependentMeta

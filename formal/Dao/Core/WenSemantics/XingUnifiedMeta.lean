@@ -45,18 +45,32 @@ matching `wen/crates/daoli-wen-li/src/check.rs` (`Ctx::bind` and `Ctx::define`):
 
 ## Honest Scope & Known Gaps
 
-- **Strict positivity vs. consistency/normalization:** `EnvWf` enforces syntactic tag
-  stratification (`allFieldsIndsLt`: non-recursive fields and `posArrow` domains may only mention
-  inductive tags strictly below the declaring tag, forbidding direct self-references and mutual
-  `tag' ≥ tag` cycles), and `SigWf` additionally enforces acyclic transparent constant definitions
-  (`SigDefAcyclic`) plus tag-bounded unfolding (`IndFieldsConstSafe`) so negative occurrences
-  cannot be smuggled via `sig.defOf`. This closes the `Empty`-inhabitation counterexample
-  (`posCounterexampleRejected`) and aligns positivity gating with Rust `daoli-wen-li`. However,
-  subject reduction together with strict positivity **still does NOT prove logical consistency or
-  strong normalization** (e.g. arbitrary opaque axioms in `sig.tyOf` remain unbarred, and no
-  normalization/model-theoretic soundness theorem is proved here).
+- **Consistency and normalization are not proved.** Subject reduction and confluence use only part
+  of the well-formedness conditions, so they do not show that the conditions suffice. A
+  constant with `tyOf` but no `defOf` counts as an axiom, and `SigWf` refuses it under the pure wall
+  only. Rust's hidden items (body checked, never unfolded, allowed under the pure wall) have no
+  counterpart here.
+- **What the conditions are for.** `EnvWf` asks for closed fields, tag stratification
+  (`allFieldsIndsLt`, against negative and mutual occurrences), the field universe bound
+  (`CtorUnivOk`) and the large elimination gate (`LargeElimOk`). `EnvTypesWf` makes the field levels
+  used there the real ones. `SigWf` asks that constants are declared in order (`SigDeclOrdered`),
+  that none under the pure wall is opaque, and that unfolding cannot smuggle in a negative
+  occurrence (`IndFieldsConstSafe`). `XingEnvBoundary` proves that without the universe bound,
+  without the gate, or with acyclicity in place of the order, some constructor-less inductive type
+  has a closed inhabitant.
+- **Relation to Rust `daoli-wen-li`.** The shape and universe conditions are modelled on `inductive.rs`,
+  which computes levels and the elimination flag itself, where this model states them as hypotheses.
+  Declaration order is modelled on `law.rs` (`ForwardItemRef`), which keeps one order for constants and
+  inductives together; `SigDeclOrdered` orders constants only. Rust also checks the number of level
+  arguments of inductives, constructors and recursors, which the rules here do not (missing ones read
+  as `0`), and it allows constant and field types with a non-`LI` taint, which `SigWf` and `EnvTypesWf`
+  refuse. No equivalence or refinement is proved.
 - **Function η-equivalence:** Rust `daoli-wen-li` includes function η-equivalence in conversion,
   whereas this Lean model (`UStep`/`UParStep`/`UConv`) does **not** include η-equivalence.
+- **Inductive declarations are narrower than in Rust:** `IndEntry` has no parameters or indices, and
+  field types are closed, so a field cannot depend on an earlier one.
+- **The executable checker is not proved sound:** only `uWhnfFuel` has a soundness theorem;
+  `uConvFuel` and `uInferFuel` have none.
 -/
 
 namespace Dao.Core.WenSemantics.XingUnifiedMeta
@@ -382,6 +396,14 @@ def LevelEq (a b : XingLevel) : Prop :=
 /-- A universe level is semantically always `0` (`Prop`). -/
 def levelIsAlwaysZero (l : XingLevel) : Prop :=
   ∀ val : Nat → Nat, evalLevel val l = 0
+
+/-- Semantic order on universe levels (`level_leq` in `level.rs`). -/
+def levelLeq (a b : XingLevel) : Prop :=
+  ∀ val : Nat → Nat, Nat.le (evalLevel val a) (evalLevel val b)
+
+/-- A universe level that is `0` (`Prop`) under no valuation (`!level_can_be_zero` in `level.rs`). -/
+def levelNeverZero (l : XingLevel) : Prop :=
+  ∀ val : Nat → Nat, evalLevel val l = 0 → False
 
 /-- Syntactic conservative check for always-zero (`Prop`) levels. -/
 def isZeroSyn : XingLevel → Bool
@@ -840,7 +862,9 @@ theorem instUnivAllClean (sub : Nat → XingLevel) :
       (congrArg Bool.not (instUnivIndTyMentionsSelf sub x))
       (instUnivAllClean sub xs)
 
-/-- Strict positivity predicate matching `daoli-wen-li/src/inductive.rs`. -/
+/-- Strict positivity predicate modelled on `daoli-wen-li/src/inductive.rs`, but weaker: at a
+    self-reference it does not require the parameter arguments to be the constructor's own
+    parameter variables, which Rust does (`literal_params`). -/
 inductive StrictPos (nArgs : Nat) : IndTy → Prop where
   | nonRec (t : IndTy) (h : mentionsSelf t = false) : StrictPos nArgs t
   | selfApp (args : List IndTy) (hlen : args.length = nArgs) (hclean : allClean args = true) :
@@ -899,7 +923,11 @@ theorem instUnivPreservesStrictPos (sub : Nat → XingLevel) {nArgs : Nat} {t : 
     · rw [instUnivIndTyMentionsSelf sub dom]; exact hdom
     · exact ih
 
-/-- Exact `large` elimination gate from `daoli-wen-li/src/inductive.rs`. -/
+/-- Simplified large-elimination gate on `IndDecl`. It agrees with `daoli-wen-li/src/inductive.rs`
+    when the arity level is syntactically zero or can never be zero. For a level that is zero only
+    under some assignments (e.g. `param u`) this returns `true`, while Rust refuses when there are two
+    or more constructors, or one constructor with a non-`Prop` field. The typing rules do not use it;
+    the condition on environments is `LargeElimOk`. -/
 def canLargeElim (arityLvl : XingLevel) (ctorCount : Nat) (singletonAllProp : Bool) : Bool :=
   match isZeroSyn arityLvl with
   | false => true
@@ -2138,6 +2166,22 @@ inductive ConstReaches (sig : Sig) : Nat → Nat → Prop where
 def SigDefAcyclic (sig : Sig) : Prop :=
   ∀ id, ¬ ConstReaches sig id id
 
+/-- Constants are declared one after another: the type and the body of each mention only constants
+    of smaller rank. This is stronger than `SigDefAcyclic`, which allows the endless chain
+    `c₀ := c₁`, `c₁ := c₂`, … (`XingEnvBoundary.declOrderNeeded`). -/
+def SigDeclOrdered (sig : Sig) : Prop :=
+  ∃ rank : Nat → Nat, ∀ id t, (sig.tyOf id = some t ∨ sig.defOf id = some t) →
+    ∀ c, tmMentionsConst c t = true → rank c < rank id
+
+theorem SigDeclOrdered.acyclic {sig : Sig} (h : SigDeclOrdered sig) : SigDefAcyclic sig := by
+  have ⟨rank, hr⟩ := h
+  have down : ∀ {a b : Nat}, ConstReaches sig a b → rank b < rank a := by
+    intro a b hab
+    induction hab with
+    | base hd hm => exact hr _ _ (.inr hd) _ hm
+    | step _ hd hm ih => exact Nat.lt_trans (hr _ _ (.inr hd) _ hm) ih
+  exact fun id hid => Nat.lt_irrefl _ (down hid)
+
 /-- Every transparent constant reachable (directly or through any chain of `sig.defOf` unfoldings)
     from a non-recursive field or `posArrow` domain of inductive `tag` has all inductive tags
     in its definition body strictly `< tag`. -/
@@ -2206,10 +2250,38 @@ def fieldSpecWallLi (sig : Sig) : FieldSpec → Prop
   | .directRec => True
   | .posArrow doms _ => wallOfList sig doms = WallMask.li
 
+/-- Universe of a constructor field of an inductive living in `Sort arity`: the declared level of a
+    non-recursive field, `arity` for a direct recursive field, and
+    `imax d₁ (imax d₂ (… arity))` for `Π (_ : D₁) (_ : D₂) …, Self`. -/
+def fieldLvl (arity : XingLevel) : FieldSpec → XingLevel
+  | .nonRec _ l => l
+  | .directRec => arity
+  | .posArrow _ dlvls => dlvls.foldr .imax arity
+
+/-- Constructor field universe bound (`LiError::CtorUniverse` in `inductive.rs`): unless the
+    inductive is always a proposition, no field may live in a larger universe than it does. -/
+def CtorUnivOk (arity : XingLevel) (fields : List FieldSpec) : Prop :=
+  levelIsAlwaysZero arity ∨ ∀ f, f ∈ fields → levelLeq (fieldLvl arity f) arity
+
+/-- Large elimination gate (`large` in `inductive.rs`): an entry with a constructor may set
+    `largeElim` only if it is never a proposition, or that constructor is its only one and all
+    of its fields are propositions. An entry without constructors may always set it. -/
+def LargeElimOk (entry : IndEntry) (spec : CtorSpec) : Prop :=
+  entry.largeElim = true →
+    levelNeverZero entry.arityLvl ∨
+      (entry.ctors.length = 1 ∧
+        ∀ f, f ∈ spec.fields → levelIsAlwaysZero (fieldLvl entry.arityLvl f))
+
+/-- Admission conditions on constructor shapes, as in `daoli-wen-li/src/inductive.rs`: closed
+    fields, strict positivity by tag stratification, the field universe bound and the large
+    elimination gate. Confluence and subject reduction use only closedness. The other three
+    are there to keep the empty type from being inhabited; that they suffice is not proved.
+    `XingEnvBoundary` gives a closed inhabitant when either of the last two is dropped. -/
 def EnvWf (env : IndEnv) : Prop :=
   ∀ tag entry, env tag = some entry →
     ∀ spec, (∃ ci, getCtorSpec entry.ctors ci = some spec) →
-      allFieldsClosed spec.fields = true ∧ allFieldsIndsLt tag spec.fields = true
+      allFieldsClosed spec.fields = true ∧ allFieldsIndsLt tag spec.fields = true ∧
+        CtorUnivOk entry.arityLvl spec.fields ∧ LargeElimOk entry spec
 
 def EnvWallLi (env : IndEnv) (sig : Sig) : Prop :=
   ∀ tag entry, env tag = some entry →
@@ -5922,7 +5994,9 @@ def mkMinorTypeAux (tag ci : Nat) (lvls : List XingLevel) (motive : UTm)
 def minorType (tag ci : Nat) (lvls : List XingLevel) (motive : UTm) (fields : List FieldSpec) : UTm :=
   mkMinorTypeAux tag ci lvls motive [] fields
 
-/-- `largeElim` gating predicate matching `daoli-wen-li/src/inductive.rs`. -/
+/-- Gate on the motive level, given the entry's `largeElim` flag. Rust computes that flag from
+    the declaration; here it is supplied with the entry, and `EnvWf` (`LargeElimOk`) requires that
+    it be set only where Rust would set it. -/
 def allowsMotive (entry : IndEntry) (motiveLvl : XingLevel) : Prop :=
   entry.largeElim = true ∨ levelIsAlwaysZero motiveLvl
 
@@ -6430,14 +6504,19 @@ mutual
 end
 
 /-- Well-formed global signature (closed types/definitions, pure `LI` types, wall-bounded bodies,
-    acyclic `defOf`, and tag-bounded unfolding for constants referenced from inductive fields). -/
+    constants in declaration order, no opaque constant under the pure wall, and tag-bounded unfolding
+    for constants referenced from inductive fields). -/
 structure SigWf (env : IndEnv) (sig : Sig) : Prop where
   closedDef : SigClosed sig
   wallBound : SigWallBound sig
   closedTy : ∀ id ty, sig.tyOf id = some ty → isClosedAt 0 ty = true
   tyValid : ∀ id ty, sig.tyOf id = some ty →
     ∃ l, UHasType env sig WallMask.li [] ty (.sort l)
-  defAcyclic : SigDefAcyclic sig
+  declOrdered : SigDeclOrdered sig
+  /-- No constant without `defOf` under the pure wall. Rust refuses a posited item there
+      (`PositedUnderLi`) but accepts a hidden one, whose body it checks and never unfolds. This model
+      cannot tell the two apart, so it refuses both and is stricter than Rust here. -/
+  noAxiomLi : ∀ id ty, sig.tyOf id = some ty → sig.defOf id = none → sig.wallOf id ≠ WallMask.li
   fieldsConstSafe : IndFieldsConstSafe env sig
 
 /-- Well-formed local-`let` context under wall ceiling `w`. -/
@@ -7406,13 +7485,32 @@ theorem uCtxConvDefn {env : IndEnv} {sig : Sig} {w : WallMask}
 
 /-! ### `uIotaSubjectReduction` Helpers -/
 
+/-- The binder domains of a `posArrow` field, each typed at the level declared for it. -/
+def DomsHaveSorts (env : IndEnv) (sig : Sig) (Γ : List CtxEntry) (lvls : List XingLevel) :
+    List UTm → List XingLevel → Prop
+  | [], [] => True
+  | d :: ds, l :: ls =>
+    UHasType env sig WallMask.li Γ (instUnivTm (levelAt lvls) d) (.sort (instLevel (levelAt lvls) l)) ∧
+      DomsHaveSorts env sig Γ lvls ds ls
+  | _, _ => False
+
+theorem domsHaveSortsMem {env : IndEnv} {sig : Sig} {Γ : List CtxEntry} {lvls : List XingLevel} :
+    ∀ {ds : List UTm} {ls : List XingLevel}, DomsHaveSorts env sig Γ lvls ds ls →
+      ∀ d, d ∈ ds → ∃ ld, UHasType env sig WallMask.li Γ (instUnivTm (levelAt lvls) d) (.sort ld)
+  | [], _, _, _, hd => nomatch hd
+  | _ :: _, [], h, _, _ => h.elim
+  | _ :: _, _ :: _, h, _, .head _ => ⟨_, h.1⟩
+  | _ :: _, _ :: _, h, d, .tail _ hd => domsHaveSortsMem h.2 d hd
+
+/-- Every constructor field is a type at exactly the level its `FieldSpec` declares, so the
+    levels compared in `EnvWf` are the real ones. -/
 def EnvTypesWf (env : IndEnv) (sig : Sig) : Prop :=
   ∀ tag entry, env tag = some entry →
     ∀ spec, (∃ ci, getCtorSpec entry.ctors ci = some spec) →
       (∀ ty l, .nonRec ty l ∈ spec.fields →
         ∀ Γ lvls, UHasType env sig WallMask.li Γ (instUnivTm (levelAt lvls) ty) (.sort (instLevel (levelAt lvls) l))) ∧
       (∀ doms dlvls, .posArrow doms dlvls ∈ spec.fields →
-        ∀ Γ lvls d, d ∈ doms → ∃ ld, UHasType env sig WallMask.li Γ (instUnivTm (levelAt lvls) d) (.sort ld))
+        ∀ Γ lvls, DomsHaveSorts env sig Γ lvls doms dlvls)
 
 private def zipSpecsArgs : List FieldSpec → List UTm → List (FieldSpec × UTm)
   | [], _ => []
@@ -7729,7 +7827,7 @@ theorem uIotaSubjectReduction {env : IndEnv} {sig : Sig} {w : WallMask}
               exact ⟨y0, List.Mem.tail _ hm0, heq0⟩
         have ⟨d0, hd0, heq0⟩ := auxMem doms d hd
         rw [heq0]
-        have ⟨ld, hld⟩ := (htwf tag entry hentry spec ⟨ci, hspec⟩).2 doms dlvls hfmem Γ lvls d0 hd0
+        have ⟨ld, hld⟩ := domsHaveSortsMem ((htwf tag entry hentry spec ⟨ci, hspec⟩).2 doms dlvls hfmem Γ lvls) d0 hd0
         exact ⟨ld, uHasTypeWallMono (wallLeLi w) hld⟩
       have hx0 : UHasType env sig w Γ (mkApps (shift 0 0 x) (revVars 0))
           (mkPis (instUnivList (levelAt lvls) doms) (.ind tag lvls)) := by
@@ -7809,7 +7907,7 @@ private theorem fieldTmSortOfEnv {env : IndEnv} {sig : Sig} {w : WallMask}
             have ⟨y0, hm0, heq0⟩ := iha ht; exact ⟨y0, List.Mem.tail _ hm0, heq0⟩
       have ⟨d0, hd0, heq0⟩ := auxMem doms d hd
       rw [heq0]
-      have ⟨ld, hld⟩ := (htwf tag entry hentry spec ⟨ci, hspec⟩).2 doms dlvls hfmem Γ lvls d0 hd0
+      have ⟨ld, hld⟩ := domsHaveSortsMem ((htwf tag entry hentry spec ⟨ci, hspec⟩).2 doms dlvls hfmem Γ lvls) d0 hd0
       exact ⟨ld, uHasTypeWallMono (wallLeLi w) hld⟩)
 
 private theorem uConvMkPisMotive {env : IndEnv} {sig : Sig}
@@ -8004,7 +8102,7 @@ private theorem ihDomainHasSort {env : IndEnv} {sig : Sig} {w : WallMask}
             have ⟨y0, hm0, heq0⟩ := iha ht; exact ⟨y0, List.Mem.tail _ hm0, heq0⟩
       have ⟨d0, hd0, heq0⟩ := auxMem doms d hd
       rw [heq0]
-      have ⟨ld, hld⟩ := (htwf tag entry hentry spec ⟨ci, hspec⟩).2 doms dlvls hfmem Γ lvls d0 hd0
+      have ⟨ld, hld⟩ := domsHaveSortsMem ((htwf tag entry hentry spec ⟨ci, hspec⟩).2 doms dlvls hfmem Γ lvls) d0 hd0
       exact ⟨ld, uHasTypeWallMono (wallLeLi w) hld⟩
     have auxPis : ∀ (ds : List UTm) (k : Nat) {Δ : List CtxEntry} {m x0 : UTm},
         isClosedAtList 0 ds = true →
@@ -8425,10 +8523,8 @@ theorem emptySigWf : SigWf emptyIndEnv emptySig where
   wallBound := fun _ _ h => by cases h
   closedTy := fun _ _ h => by cases h
   tyValid := fun _ _ h => by cases h
-  defAcyclic := fun _ h => by
-    cases h with
-    | base hd _ => cases hd
-    | step _ hd _ => cases hd
+  declOrdered := ⟨id, fun _ _ h => h.elim (fun h => nomatch h) (fun h => nomatch h)⟩
+  noAxiomLi := fun _ _ h => nomatch h
   fieldsConstSafe := fun _ _ h => by cases h
 
 /-- Concrete negative witness: `fix` is strictly REFUSED under pure `WallMask.li`
@@ -8444,7 +8540,8 @@ theorem uFixInYunWallAccepted (env : IndEnv) (sig : Sig) :
     UHasType env sig WallMask.yunBit [] (.fix (.sort .zero) (.var 0)) (.sort .zero) :=
   .fix rfl (.sort .zero) (.var rfl)
 
-/-- Gate refusal for large elimination on a 2-constructor `Prop` inductive. -/
+/-- `canLargeElim` is `false` for a 2-constructor `Prop` inductive. The typing rule reads
+    `IndEntry.largeElim`, which `EnvWf` constrains through `LargeElimOk`; it does not call this. -/
 theorem propLargeElimGateRefused : canLargeElim .zero 2 false = false := rfl
 
 /-- **Transparent local `let` witness (`uLocalLetTransparencyWitness`):**
@@ -8540,7 +8637,7 @@ def posCounterexampleEnv : IndEnv
 /-- Direct negative occurrence of `tag = 1` in `.nonRec` is rejected by `EnvWf`. -/
 theorem posCounterexampleRejected : ¬ EnvWf posCounterexampleEnv := by
   intro h
-  have hpos := (h 1 posCounterexampleEB rfl posCounterexampleSpec ⟨0, rfl⟩).2
+  have hpos := (h 1 posCounterexampleEB rfl posCounterexampleSpec ⟨0, rfl⟩).2.1
   exact Bool.noConfusion hpos
 
 /-- Direct negative occurrence of `tag = 1` in `.posArrow` domain is rejected by `EnvWf`. -/
@@ -8556,7 +8653,7 @@ def posArrowCounterexampleEnv : IndEnv
 
 theorem posCounterexamplePosArrowRejected : ¬ EnvWf posArrowCounterexampleEnv := by
   intro h
-  have hpos := (h 1 posArrowCounterexampleEB rfl posArrowCounterexampleSpec ⟨0, rfl⟩).2
+  have hpos := (h 1 posArrowCounterexampleEB rfl posArrowCounterexampleSpec ⟨0, rfl⟩).2.1
   exact Bool.noConfusion hpos
 
 /-- Mutual inductive cycle (`tag = 0` mentions `tag = 1`, `tag = 1` mentions `tag = 0`)
@@ -8577,7 +8674,7 @@ def posMutualEnv : IndEnv
 
 theorem posCounterexampleMutualRejected : ¬ EnvWf posMutualEnv := by
   intro h
-  have hpos := (h 0 posMutualEA rfl posMutualSpecA ⟨0, rfl⟩).2
+  have hpos := (h 0 posMutualEA rfl posMutualSpecA ⟨0, rfl⟩).2.1
   exact Bool.noConfusion hpos
 
 /-- Indirect bypass via transparent `sig.defOf 0 := B → F` referenced from `eB` via `.const 0 []`
@@ -8605,7 +8702,7 @@ theorem posCounterexampleDeltaRejected : ¬ SigWf posDeltaEnv posDeltaSig := by
   have hbad := hsafe (.pi (.ind 1 []) (.ind 0 [])) rfl
   exact Bool.noConfusion hbad
 
-/-- Self-referential transparent definition `def c0 := c0 → F` is rejected by `SigWf.defAcyclic`. -/
+/-- Self-referential transparent definition `def c0 := c0 → F` is rejected by `SigWf.declOrdered`. -/
 def posCyclicSig : Sig where
   arity := fun _ => 0
   tyOf := fun | 0 => some (.sort .zero) | _ => none
@@ -8614,7 +8711,7 @@ def posCyclicSig : Sig where
 
 theorem sigDefCycleRejected : ¬ SigWf emptyIndEnv posCyclicSig := by
   intro hsig
-  exact hsig.defAcyclic 0 (.base rfl rfl)
+  exact hsig.declOrdered.acyclic 0 (.base rfl rfl)
 
 /-! ## 12. Computable Executable Reference Evaluator & Checker (`uEvalStep`, `uWhnfFuel`, `uConvFuel`, `uInferFuel`) -/
 
@@ -8851,9 +8948,10 @@ mutual
 end
 
 mutual
-  /-- Fuel-bounded executable bidirectional type inference matching `daoli-wen-li/src/check.rs`
-      (with `WallMask.yun` gating for `fix`, `sig.wallOf` checks for `const`, `canLargeElim`
-      gating for `recTm`, transparent `CtxEntry.defn` for `let`, and `uConvFuel` for conversion). -/
+  /-- Fuel-bounded executable bidirectional type inference modelled on `daoli-wen-li/src/check.rs`
+      (with `WallMask.yun` gating for `fix`, `sig.wallOf` checks for `const`, the entry's
+      `largeElim` flag for `recTm`, transparent `CtxEntry.defn` for `let`, and `uConvFuel` for
+      conversion). No soundness theorem is proved for this function or for `uConvFuel`. -/
   def uInferFuel (env : IndEnv) (sig : Sig) (w : WallMask) (Γ : List CtxEntry) :
       Nat → UTm → Option UTm
     | 0, _ => none
