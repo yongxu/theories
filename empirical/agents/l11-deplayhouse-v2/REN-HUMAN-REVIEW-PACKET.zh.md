@@ -35,5 +35,5 @@
 
 - [ ] **1. `Q6`（东白令海雪蟹 `2010–2026`）：** 同意按现有铁证直接正式收口为 `closed (honest defeat / narrowed)`，不再针对低温窗口调参？
 - [ ] **2. `L11` 去「过家家」修复（本分支）：** 对 `ConcurrentHandoffBounds.lean` 与 `l11-deplayhouse-v2` 的边界诚实度是否满意？是否同意待主仓并行会话收尾后合入 `main`？
-- [ ] **3. 外部真实多大模型实测（Part II）：** 是否授权下一步调用外部多模型（如小额 API 预算或本地开源模型）正式采集 `Q10`、`Q13`+三原则、`Q14 v2`（待主仓 `q14-genesis-v2` 落地）与 `Q15 v2` 到 `live_runs_ledger.jsonl`？若授权，偏好哪些模型与预算上限？
-- [ ] **4. 真人轻量闭环（`Q5 Leg C` + `L10`）：** 下一步是否愿意直接用你日常真实的 6–10 次审阅/交接来填真实人类记录（零造题负担）？
+- [x] **3. 外部真实多大模型实测（Part II）：** 已授权并跑完。三家外部模型的 `Q10`、`Q13`、`Q14 v2` 与 `Q15 v2` 结果混合，另存于 [`L11-EXTERNAL-LLM-V1`](../l11-external-llm-v1/RESULTS.md)，原 `live_runs_ledger.jsonl` 仍为 `0` 字节。
+- [x] **4. 真人轻量闭环（`Q5 Leg C` + `L10`）：** 已决定（2026-12-22）：真人支线不做，改用不测人类理解的[机检遥测](../../mirror/machine-check-log-v1/RESULTS.md)。

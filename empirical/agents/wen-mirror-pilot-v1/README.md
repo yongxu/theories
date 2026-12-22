@@ -1,6 +1,6 @@
 # 《文》与 Lean 试卷的 AI 答卷
 
-准备自己试答时，请先完成[空白卷](../../human/wen-mirror-pilot-v1/PILOT-SHEET.zh.md)。下列答卷和[计分与分歧](RESULTS.zh.md)含答案。
+准备自己试答时，请先完成[空白卷](../../../history/retired-protocols/wen-mirror-pilot-v1/PILOT-SHEET.zh.md)。下列答卷和[计分与分歧](RESULTS.zh.md)含答案。
 
 四个方向各有两份计时卷。每份保留原卷末尾的八行作答表。各卷独立填写，未按题钥改写。
 
@@ -20,7 +20,7 @@
 用时从通读后逐题再次显示到提交，含模型生成、工具调用和调度时间，按秒四舍五入。清晰度是答卷者给出的 1–5 分。两组均不写入真人试运行账本。复核计时卷时请在仓库根使用只读计分，例如下行命令。
 
 ```sh
-python3 -B empirical/human/wen-mirror-pilot-v1/record_pilot_response.py --dry-run --input empirical/agents/wen-mirror-pilot-v1/PILOT-SHEET.C1.zh.md
+python3 -B history/retired-protocols/wen-mirror-pilot-v1/record_pilot_response.py --dry-run --input empirical/agents/wen-mirror-pilot-v1/PILOT-SHEET.C1.zh.md
 ```
 
 原卷 SHA-256 为 `6853c15744d29cd8982c85f3560cde00d25de3f4a35ea01bc2b068e64a300646`。

@@ -6,7 +6,7 @@ Pure Python 3.11+ standard library only; safe under ``python3 -B -O``
 
 Default mode runs with ``EXACT_LEAN=0`` (no ``lake``/``lean`` subprocesses).
 Pass ``--with-lean`` to additionally run ``lake build`` inside ``formal/`` plus
-full Wen→Dao bridge verification (30 classic bridges + 46 general ``.gwen`` bridges).
+full Wen→Dao bridge verification (30 classic bridges + 49 general ``.gwen`` bridges).
 Pass ``--with-lean --with-cargo`` to additionally enforce fresh Cargo exports for
 both bridge suites and run the 36-case Lean↔Rust Xing parity check
 (``wen/scripts/check_xing_lean_rust_parity.py``).
@@ -2520,7 +2520,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--with-lean",
         action="store_true",
-        help="Additionally run `lake build` inside formal/ plus full Wen->Dao bridge verification (30 classic + 46 general .gwen bridges; uses --no-regen unless --with-cargo is also set).",
+        help="Additionally run `lake build` inside formal/ plus full Wen->Dao bridge verification (30 classic + 49 general .gwen bridges; uses --no-regen unless --with-cargo is also set).",
     )
     parser.add_argument(
         "--with-cargo",
@@ -2755,7 +2755,7 @@ def main(argv: list[str] | None = None) -> int:
                 ok, rc, tail, kind="classic", min_bridges=30
             )
 
-        # Full general .gwen->Dao bridges verification (46 bridges across 15 files)
+        # Full general .gwen->Dao bridges verification (49 bridges across 16 files)
         general_bridges_script = root / "wen" / "bridges" / "general" / "verify_general_bridges.py"
         if not formal_ok:
             gates["wen_general_bridges_verify"] = {
@@ -2785,7 +2785,7 @@ def main(argv: list[str] | None = None) -> int:
                 timeout_s=900,
             )
             gates["wen_general_bridges_verify"] = validate_bridge_verify_output(
-                ok, rc, tail, kind="general", min_bridges=46
+                ok, rc, tail, kind="general", min_bridges=49
             )
 
         # 36-case Lean<->Rust Xing shared-vector parity check (requires both Lean and Cargo)

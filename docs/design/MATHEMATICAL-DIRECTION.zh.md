@@ -239,7 +239,7 @@ Lean 已证优先权条件    /    费用由旧合成题重读    /    观察成
 
 > 雪蟹资料连渔场模型的一个弱前提都驳回了。按项目核算，调查量的下降超过同期商业上岸量十一倍。非捕捞净变化永不为负的封闭账对不上，不能把模型阈值当现实参数。
 
-**原件**　[覆盖旧句](../../empirical/agents/concern-contrast/REWRITE.zh.md) · [新版复算](../../empirical/agents/concern-contrast/REWRITE.zh.md#again) · [足票却放不下](../../wen/tests/test_revision_issue.mjs) · [各席与余量](../../docs/design/CONCERN-AND-REVISION.zh.md#pause) · [本代恢复](../../formal/Dao/Alignment/Theory/OnlineHandoff.lean#L253) · [同成品不同欠项](../../formal/Dao/Alignment/Theory/OnlineHandoff.lean#L273) · [交权与失手](../../empirical/agents/correction-choice/CHOICE.zh.md#answer) · [间隔与编码](../../formal/Dao/Alignment/Theory/HandoffReports.lean#L217) · [一位足够的条件](../../formal/Dao/Alignment/Theory/HandoffReports.lean#L304) · [16 个仓库](../../empirical/human/q5-bearer-return-v1/RESULTS.md#L40) · [雪蟹核算](../../empirical/ecological/ebs-snow-crab-v1/PREMISE-REJECTION.md)
+**原件**　[覆盖旧句](../../empirical/agents/concern-contrast/REWRITE.zh.md) · [新版复算](../../empirical/agents/concern-contrast/REWRITE.zh.md#again) · [足票却放不下](../../wen/tests/test_revision_issue.mjs) · [各席与余量](../../docs/design/CONCERN-AND-REVISION.zh.md#pause) · [本代恢复](../../formal/Dao/Alignment/Theory/OnlineHandoff.lean#L253) · [同成品不同欠项](../../formal/Dao/Alignment/Theory/OnlineHandoff.lean#L273) · [交权与失手](../../empirical/agents/correction-choice/CHOICE.zh.md#answer) · [间隔与编码](../../formal/Dao/Alignment/Theory/HandoffReports.lean#L223) · [一位足够的条件](../../formal/Dao/Alignment/Theory/HandoffReports.lean#L310) · [16 个仓库](../../empirical/human/q5-bearer-return-v1/RESULTS.md#L40) · [雪蟹核算](../../empirical/ecological/ebs-snow-crab-v1/PREMISE-REJECTION.md)
 
 ## 10　最省的消息，能不能只有一套分法？
 
@@ -307,7 +307,7 @@ Lean 已证优先权条件    /    费用由旧合成题重读    /    观察成
 
 ### 第二段    再用一两个月，追到分辨办法的来历
 
-沿用自然交接方案的初判、独查和换人环节，另做材料对照，不改原试验。先让同一个人在未提示的题上自由留一句。让他看到成败，再换关键句位置，以同样预算重试。先交出，后揭晓复核题。另与只交最新版和全存比较。分开记写下、收到、实际用到和及时改对。
+（自然交接的真人支线已于 2026-12-22 归档，不做。本段留作原设计。）沿用自然交接方案的初判、独查和换人环节，另做材料对照，不改原试验。先让同一个人在未提示的题上自由留一句。让他看到成败，再换关键句位置，以同样预算重试。先交出，后揭晓复核题。另与只交最新版和全存比较。分开记写下、收到、实际用到和及时改对。
 
 若固定抄最后一句、照列举顺序试或沿用旧门槛能逐项重现，就撤回“学会找关键处”。若像两位答题者第一轮全都省下邮费那样，根本没产生可辨别的反馈，记为未测。先做内部重放。真人接手须另有自愿参与和新的材料，任何模拟均单列。
 

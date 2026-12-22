@@ -8,9 +8,9 @@
 >
 > 「**证**」问给定 `(Γ, p, C)` 对不对（可判定）；「**懂**」问一条证明实际用了哪些境、抽掉哪一项就断（依赖可算，必要性要反例）；「**说**」问在眼前处境 `Γ` 里，库里哪些理用得上、还差什么、值得追问什么（搜索）。下面五卷典籍，就是把 `formal/Dao/` 里最坚硬的骨架搬进纯「理」壁，并逐条与 `Dao` 定理做零公理双向机器核对。
 >
-> **诚实口径（基于 `main` `5a9f51abcd` 与 5 条待汇合 Phase-5B 桥分支）**：
+> **诚实口径（写作时基于 `main` `5a9f51abcd` 与 5 条 Phase-5B 桥分支，后者现已合入）**：
 > - **五卷 `.gwen` 与 `318` 锥导出**：已合入 `main`（`5a9f51abcd`），[`GeneralCorpus.lean`](../../../wen/bridges/general/export/GeneralCorpus.lean) 含 `23` 单元、`318` 律、`318` 锥（`3,520,825` 字节，零 `sorry` / `axiom`）。
-> - **Phase-5B 五座新桥文件**：下文所引 [`CanonKernelBridge.lean`](../../../wen/bridges/general/CanonKernelBridge.lean)、[`CanonDissipationBridge.lean`](../../../wen/bridges/general/CanonDissipationBridge.lean)、[`CanonStructureBridge.lean`](../../../wen/bridges/general/CanonStructureBridge.lean)、[`CanonCommunicationBridge.lean`](../../../wen/bridges/general/CanonCommunicationBridge.lean)、[`CanonAlignmentBridge.lean`](../../../wen/bridges/general/CanonAlignmentBridge.lean) 均已在各自独立工作树以 `lean -DwarningAsError=true` 与 `GeneralGuard.run` 核验为严格 `#[]` 零公理，待 `integrator-5b` 汇合至 `main` 后路径即在主干落盘。
+> - **Phase-5B 五座新桥文件**：下文所引 [`CanonKernelBridge.lean`](../../../wen/bridges/general/CanonKernelBridge.lean)、[`CanonDissipationBridge.lean`](../../../wen/bridges/general/CanonDissipationBridge.lean)、[`CanonStructureBridge.lean`](../../../wen/bridges/general/CanonStructureBridge.lean)、[`CanonCommunicationBridge.lean`](../../../wen/bridges/general/CanonCommunicationBridge.lean)、[`CanonAlignmentBridge.lean`](../../../wen/bridges/general/CanonAlignmentBridge.lean) 均已在各自独立工作树以 `lean -DwarningAsError=true` 与 `GeneralGuard.run` 核验为严格 `#[]` 零公理，现已合入 `main`。
 > - **桥接等级统一说明**：以下 30 座新增桥全部给出**双向传送**（`wenFromDao` 与 `daoFromWen`，`direction = both`）；元数据中统一记为 `grade = c`、`relation = instance`，是因为当前 [`Common.lean`](../../../wen/bridges/general/Common.lean) 的 `GeneralGuard.run` 要求 `grade == "c"`。凡文中未标「已建 `#[]` 桥」的定理，均严格标明为「已进 318 导出锥、待逐条架桥」或「如实省略（附原因）」，绝不夸大。
 
 ---
@@ -254,7 +254,7 @@ flowchart LR
 |---|---|---|---|
 | **既有通用 `.gwen`（Wave 1–3，7 篇）** | [`finite_log_readable.gwen`](../../../wen/examples/general/finite_log_readable.gwen) · [`group_dynamics_bridge.gwen`](../../../wen/examples/general/group_dynamics_bridge.gwen) · [`transform_information_laws.gwen`](../../../wen/examples/general/transform_information_laws.gwen) · [`stratified_meta_level1.gwen`](../../../wen/examples/general/stratified_meta_level1.gwen) · [`stratified_l0_binders_meta.gwen`](../../../wen/examples/general/stratified_l0_binders_meta.gwen) · [`open_carrier_and_monoid.gwen`](../../../wen/examples/general/open_carrier_and_monoid.gwen) · [`xing_dependent_and_noether_laws.gwen`](../../../wen/examples/general/xing_dependent_and_noether_laws.gwen) | 纯 `理` 壁（`wall_bits == 0`）、零 `立据`、双语同核（共 `10` 单元 / `183` 律，与五卷正典共组成 `318` 锥导出） | 有限日志前缀分裂、群等变动力学、信息商/G2 漂移、第 1 层元理论（含绑定器）、不可逆幺半群与开放扩域、依赖型阶式代数与离散诺特守恒。 |
 | **Wave 4 既有通用桥（7 座）** | [`TransformInfoBridge.lean`](../../../wen/bridges/general/TransformInfoBridge.lean)（`equiv_preserves_safety`） · [`XingLevelBridge.lean`](../../../wen/bridges/general/XingLevelBridge.lean)（`imax_succ_right`, `imax_zero_right`, `inst_level_eval`, `inst_level_id`） · [`OpenCarrierMonoidBridge.lean`](../../../wen/bridges/general/OpenCarrierMonoidBridge.lean)（`monoid_orbit_refl`, `monoid_orbit_trans`） | `#[]` 零公理（`GeneralGuard.run`，账本见 [`general_bridges_ledger.json`](../../../wen/bridges/general/general_bridges_ledger.json)） | 证明 `viabilityKernelInvariant`（`grade=c`, `wen_from_dao`）、`XingLevel` 4 律与幺半群可达 2 律（均 `grade=c`, `both`）；与 Phase-5B 的 30 座合起来为 **37 座**。 |
-| **Wave 4 统一元理论与差分对齐** | [`XingUnifiedMeta.lean`](../../../formal/Dao/Core/WenSemantics/XingUnifiedMeta.lean) · [`xing_differential.rs`](../../../wen/crates/daoli-wen-referee/tests/xing_differential.rs) | `#[]` 零公理（2177 常量）+ 52 例差分对齐（`mismatches=0`） | 合一依赖 `Pi`/`Fix` + `Ind`/`Rec` + 局部透明 `let`；覆盖纯 `理` 26、墙门控 8、负向拒收 18。 |
+| **Wave 4 统一元理论与差分对齐** | [`XingUnifiedMeta.lean`](../../../formal/Dao/Core/WenSemantics/XingUnifiedMeta.lean) · [`xing_differential.rs`](../../../wen/crates/daoli-wen-referee/tests/xing_differential.rs) | `#[]` 零公理（2177 常量）+ 52 例差分对齐（`mismatches=0`） | 合一依赖 `Pi`/`Fix` + `Ind`/`Rec` + 局部透明 `let`；覆盖纯 `理` 26、墙门控 8、负向拒收 18。其中只有 29 例（纯 `理` 26、墙门控 3）让 `daoli-kernel-v2` 也判了一次，其余 23 例只核对原生栈自己的拒收码；全部不经过 Lean 模型。Lean 模型不含函数 η、归纳族的参数与指标，也未证逻辑一致性与强规范化。 |
 | **Wave 4 有界反例综合器** | [`counterexample.rs`](../../../wen/crates/daoli-wen-skin/src/classical/general/counterexample.rs) | `#![no_std]` + `alloc`、零 `unsafe`、零浮点 | 5 族有限载体穷举迭代加深（最小 `n = 2, 2, 2, 3, 2`），生成的 `.gwen` 与 Lean 片段均为纯 `理` / `#[]`。 |
 | **Wave 4 连续辛几何与场论诺特** | [`SymplecticPoisson.lean`](../../../formal/Dao/Analysis/Dynamics/SymplecticPoisson.lean) · [`FieldNoether.lean`](../../../formal/Dao/Analysis/Dynamics/FieldNoether.lean) | Mathlib 标准三公理（`0 sorryAx`） | 有限维辛形式/`C²` 泊松雅可比/阻尼破辛反例；经典场第一与第二诺特、`U(1)`、`C³` 麦克斯韦规范恒等式与普罗卡破规范反例。 |
 | **顶层原生 `.wenz` 桥（30 条）** | [`wen/bridges/`](../../../wen/bridges/README.md) · [`bridges_ledger.json`](../../../wen/spec/bridges_ledger.json) | `#[]` 零公理（`9` 条 `grade=b` 等价句 + `21` 条 `grade=c` 实例/弱化） | 覆盖 `wen/wen-native/*.wenz` 的 `AgreeRefutesClosedCert`、`TotalRefutesCrossedRelations`、`LawvereGapUnsaid`、`GfpFixed`、`TwistHolonomyRefutesGlobalSection`、`FiniteLogSplitPassesBad`、`ParamIndepNotEntails`、`UnfoldsNeverReturns`、`MinimalCausalQuotientUniversal` 等 30 条桥。 |
@@ -268,9 +268,9 @@ flowchart LR
 1. **「理」墙内已证 ≠ 「验 / 愿」墙外已核验**
    - 本总谱涉及的一切 `.gwen` 与 `#[]` 桥，只回答「在给定假设 `Γ` 下，逻辑上是否成立」。
    - **现实到底满不满足 `Γ`、我们到底愿不愿意承担某个代价**，属于 [`docs/LOOP.md`](../../LOOP.md) 所追踪的开放现实欠账（当前快照见 `docs/LOOP.md`，本文不替它改口径）：
-     - **`L5`（`partial`）**：外部真实 OSS II-B 配对样本仍受供给限制与分裂观测约束。
-     - **`L10`（`open`）**：`MIR-RRI-1`/`2` 已证伪 `Arm3_LiveMirror`；`MIR-RRI-3` 与 `MIR-HW-P1` 仍待真实人类运行（`PENDING_HUMAN_RUNS`）。
-     - **`L11`（`open`）**：受控/NOAA 实验为 `Mixed`、`Q6` 为 `DEFEATED`；外部多 LLM / 人类机构真实运行仍为 `PENDING_LIVE_RUNS`。
+     - **`L5`（`partial`）**：外部开源 II-B 未关闭：`v5` 已得 `20` 对，`7` 对同仓 `W1` 分裂中只有 `2` 对的良性提交在前，且靠事后针对漏洞写的探针分开。
+     - **`L10`（`open`）**：`MIR-RRI-1`/`2` 已证伪 `Arm3_LiveMirror`；[`MIR-RRI-3`](../../../empirical/mirror/real-repo-incidents-v3/RESULTS.md)（与前两批不重叠的 `50` 例）的主臂 `Arm4_LiveMirror_SecondChecker_Nanoda` 判为 `DEFEATED`，良性误报 `6/25`；`MIR-HW-P1` 真人记录为 `0`，真人支线不做，改用不测人类理解的[机检遥测](../../../empirical/mirror/machine-check-log-v1/RESULTS.md)。
+     - **`L11`（`open`）**：受控/NOAA 实验为 `Mixed`、`Q6` 为 `DEFEATED`；外部三家模型[实跑](../../../empirical/agents/l11-external-llm-v1/RESULTS.md)已完成，结果混合；人类机构支线不做。
 
 2. **永久数学边界（加多少算力、写多少代码也消不掉）**
    - **模世之界（`验 ⊭`）**：在前缀分裂处，只看有限记录又从不误报的警报必漏放不安全轨迹（`无误前监纵险`、`验不推见证`）。

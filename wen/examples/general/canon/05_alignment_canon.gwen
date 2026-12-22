@@ -160,7 +160,8 @@
     | 刹态立 (_a _sm _r _v _th _k ag) => ag
   }。
 
-// 与 `CoAlignment.constitutionalBrakeProcess.step` 逐支严格对齐
+// 引刹、流刻、表决撤三支与 `CoAlignment.constitutionalBrakeProcess.step` 对应；常行一支不同：
+// 这里保留 刹余刻、刹票数、刹主存，Dao 一侧把它们重置为 0、0、true（见 CanonAlignmentBridge.lean）。
 定义 刹步|canon_a_brake_step (s : 刹态) (act : 刹令) (t : 刹态) : 理境 :=
   析 act 归 (λ (_ : 刹令) => 理境) {
     | 引刹 () =>

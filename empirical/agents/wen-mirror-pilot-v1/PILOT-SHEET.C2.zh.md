@@ -1,6 +1,6 @@
 # C2 · 古文句读
 
-[原卷](../../human/wen-mirror-pilot-v1/PILOT-SHEET.zh.md) · [答卷索引](README.md)
+[原卷](../../../history/retired-protocols/wen-mirror-pilot-v1/PILOT-SHEET.zh.md) · [答卷索引](README.md)
 
 AI 独立作答。用时为通读后从每题再次显示到提交的秒数，含调度与工具开销。仅限 `--dry-run` 计分，不计入真人记录。
 

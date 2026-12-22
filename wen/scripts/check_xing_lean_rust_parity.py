@@ -7,13 +7,14 @@ Stdlib-only, `python3 -B -O` safe.
    to emit the neutral AST shared vector JSON + exact Rust `WenLiLaw` & `daoli-wen-referee` verdicts.
 2. Pipes that exact JSON file into:
    `cd formal && ./lakew env lean --run ../wen/bridges/general/parity/xing_parity_runner.lean <tmp.json>`
-   to execute `Dao.Core.WenSemantics.XingUnifiedMeta` (`uInferFuel` / `uConvFuel` / `uWhnfFuel` / `StrictPos`).
-3. Asserts exact parity across all three engines on every single vector:
+   to execute `Dao.Core.WenSemantics.XingUnifiedMeta` (`uInferFuel` / `uConvFuel` / `uWhnfFuel`, plus the runner's own boolean positivity check).
+3. Compares verdicts on every vector (the referee only on vectors `WenLiLaw` accepts):
    - `rust_wen_li.accepted == lean.accepted` on ALL vectors.
    - For pure-`理` (`wall == 0`) accepted vectors: `rust_referee.checked == True` and `rust_referee.accepted == True`.
    - For non-`理` (`wall != 0`) accepted vectors: `rust_referee.checked == True` and `rust_referee.accepted == False`.
 4. With `--nanoda`, also invokes `/Users/ren/.local/bin/nanoda_bin` (via `lean4export` + JSON config)
-   as a 4th independent kernel checker on `Dao.Core.WenSemantics.XingUnifiedMeta` (zero axioms: `permitted_axioms=[]`).
+   to re-check the exported Lean proof objects of `Dao.Core.WenSemantics.XingUnifiedMeta` (zero axioms:
+   `permitted_axioms=[]`). It runs none of the vectors and checks nothing about the Rust kernel.
 """
 
 from __future__ import annotations

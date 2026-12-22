@@ -149,5 +149,5 @@ cargo run --quiet --manifest-path wen/Cargo.toml -p daoli-wen-dong --example wen
 4. **结构性的懂 ≠ 人的懂**：`daoli-wen-dong` 只刻画受控《文》已核验项内部的结构依赖、移境缺口与反例认证；是否等价于人类的理解仍为开放问题。
 5. **P3 与外部试验开放欠账**：
    - **P3 延后**：跨单元通用自动证明合成、Lean ↔ 《文》自动陈述等价证明与大规模索引搜索均未启动；
-   - **主干实证账本边界（见 [`docs/LOOP.md`](../../LOOP.md)）**：`L5` 在窄化后的 `TR2` I + `AD1` II-A + `v5` II-B（含 `W1.5` 局部 `not_run == not_run` 与检验效能不足 caveat）上结案，但不宣称跨所有 OSS 仓库的检测器泛化；**`L10`**（`MIR-RRI-1/2/3` 已败、`MIR-HW-1-AI` 已撤回、`git-decision-audit-v1` 为 `WEI`、人工包待做）与 **`L11`**（真实人类制度腿与陌生真人盲测 `0` 人次）均保持 **`open`**。
+   - **主干实证账本边界（见 [`docs/LOOP.md`](../../LOOP.md)）**：`L5` 为 **`partial`**：`TR2` I 与窄化后的 `AD1` II-A 成立；`v5` 的 `20` 对中有 `7` 对 `W1` 分裂，只有 `2` 对时序干净，且靠事后针对漏洞写的探针分开，不关闭外部 OSS II-B；形式 `FiniteLog` 定理独立成立；**`L10`**（`MIR-RRI-1/2/3` 已败、`MIR-HW-1-AI` 已撤回、`git-decision-audit-v1` 为 `WEI`、真人支线不做，改用不测人类理解的[机检遥测](../../../empirical/mirror/machine-check-log-v1/RESULTS.md)）与 **`L11`**（外部三家模型[实跑](../../../empirical/agents/l11-external-llm-v1/RESULTS.md)已完成，结果混合，`Q14` 正向半边仍开；真人制度支线不做，真人样本为 `0`）均保持 **`open`**。
 6. **检验范围声明**：Wave 7 各分支仅跑了各自聚焦验证（`BeliefFilter.lean` 单模块构建与全模块公理审计；`daoli-wen-dong` 单元测试与 `dong_shuo_e2e`；`daoli-wen-skin` lib + `general_compiler`；`wen_dong_shuo scenario all --json`）；**全仓库测试套件留待阶段末集成后统一运行**。

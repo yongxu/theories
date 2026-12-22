@@ -2,7 +2,7 @@
 
 Zero-leakage, arm-blind, exact-rational successor to [`q14-q15-genesis-followability-v1`](../q14-q15-genesis-followability-v1/ERRATUM.md).
 
-**Status:** `PENDING_LIVE_RUNS` — `live_runs_ledger_v2.jsonl` is strictly **0 bytes** (`e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`).
+**Status:** Gate 0 frozen. This folder's own live ledger is `PENDING_LIVE_RUNS` — `live_runs_ledger_v2.jsonl` is strictly **0 bytes** (`e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`). Later runs of this suite are kept in separate ledgers; see the honesty note at the end.
 
 ## Fixes Over v1 (`ERRATUM.md`)
 
@@ -121,6 +121,6 @@ python3 -B -O empirical/agents/q14-genesis-v2/score_v2.py \
 
 ## DE-30 / DE-31 Contamination-Boundary Honesty Note
 
-- **`live_runs_ledger_v2.jsonl` = `0 B` (`PENDING_LIVE_RUNS`).** No live LLM, external API, or human runs have been executed.
+- **`live_runs_ledger_v2.jsonl` = `0 B` (`PENDING_LIVE_RUNS`).** Nothing has been written to this ledger. The suite has since been run into separate ledgers: `416` blinded sub-agent runs ([`runs/blinded-subagent-cohort-v1`](runs/blinded-subagent-cohort-v1/RESULTS.md)) and `2,016` planned runs on each of three external models ([`l11-external-llm-v1`](../l11-external-llm-v1/RESULTS.md) Pack A). No human runs have been executed.
 - **DE-31 Firewall:** `harness_v2.py --mode mock-selftest` unconditionally raises `ValueError` if its output path resolves to `live_runs_ledger_v2.jsonl`. Synthetic unit-test fixtures never touch the live ledger.
 - **DE-30 Separation:** `score_v2.py` strictly partitions results by `contamination_boundary` (`blinded_subagent_queue`, `clean_external_api`, `human_participant`, `synthetic_mock_selftest`) and **never pools** across distinct boundaries. Track A, Track B, and Track B-Online are always scored separately.

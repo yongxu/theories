@@ -47,7 +47,7 @@ flowchart LR
   - 在定量层，经典概率总变差收缩与量子通道迹距离收缩（DPI），在态对与零外部补给（`supply = 0`）的窄带上与 Willems 耗散系统严格双向等价（[`Operational.pairDissipativeIffNonExpansive`](../formal/Dao/Analysis/Geometry/WillemsDissipative.lean)）；一旦需要抵抗内在消耗以维持活态，就必须跨越零补给边界并计入转向滞后死线（[`Persistence.lateMarginBreach`](../formal/Dao/Core/Dissipation/Deadlines.lean)）。
 - **`P3` 合与阻（不可单标量压扁、环戾与漂移半径）：**
   - 四行零公理反排序定理证明，交叉生存语境绝不可无损压成单一标量全序（[`Composition.totalRefutesCrossedRelations`](../formal/Dao/Core/Structure/OrderAndCycles.lean)——“和而不流”的数学底盘）。
-  - 局部无矛盾（`PairwiseOverlapConsistent`）的覆境拼合在一起，仍可能因全局和乐扭结而不存在整体截面（[`CoproductAndCovering.coverTwistHolonomyRefutesGlue`](../formal/Dao/Core/Structure/CoveringAndGluing.lean) 与 [`ScaleUnit.twistHolonomyRefutesGlobalSection`](../formal/Dao/Core/Structure/HorizonAtlas.lean)）；而在随机 `ε`-商下，$T$ 步漂移受控于 $T\cdot\varepsilon$，按 $1+\eta$ 折减的单步 e 值，其期望对数增长 $\mu - \log(1+\eta)$ 在临界半径 $\eta^* = e^\mu - 1$ 处变号（[`QuantitativeLift.concreteEtaStarPhaseWitness`](../formal/Dao/Analysis/Quotients/QuantitativeLift.lean#L1481)）。
+  - 局部无矛盾（`PairwiseOverlapConsistent`）的覆境拼合在一起，仍可能因全局和乐扭结而不存在整体截面（[`CoproductAndCovering.coverTwistHolonomyRefutesGlue`](../formal/Dao/Core/Structure/CoveringAndGluing.lean) 与 [`ScaleUnit.twistHolonomyRefutesGlobalSection`](../formal/Dao/Core/Structure/HorizonAtlas.lean)）；而在随机 `ε`-商下，$T$ 步漂移受控于 $T\cdot\varepsilon$，按 $1+\eta$ 折减的单步 e 值，其期望对数增长 $\mu - \log(1+\eta)$ 在临界半径 $\eta^* = e^\mu - 1$ 处变号（[`QuantitativeLift.concreteEtaStarPhaseWitness`](../formal/Dao/Analysis/Quotients/QuantitativeLift.lean#L1508)）。
 - **`P4` 展与开**
   - 给定相应的无不动点条件，[对角论证](../formal/Dao/Core/Kernel/Openness.lean#L60)构造出一个原读数族表达不了的区别。另有[不可径行放行的判据](../formal/Dao/Core/Kernel/Openness.lean#L242)，前提是当前处境与一个不安全的处境仍无法分开。
   - [有限推演的具体样本](../formal/Dao/Core/Structure/HorizonAtlas.lean)验证在给定预算内进入、推演与回滚的若干性质。推演能力的形成仍待解释。
@@ -60,7 +60,7 @@ flowchart LR
    - **III · 外部四壁边界分级 `Gr_格`**（`称 · 愿` + 四壁 `理 · 验 · 愿 · 闻`）。
 2. **两道永久防火墙竟然是 `P1` 同一几何的两个特例：**
    - **有限记录的适用范围（验 ⊭）**　给定容许的轨迹类，若有两条轨迹前缀相同而安全性相反，任何不误报的前缀警报都会放过其中的坏轨。若没有这种分裂，且安全性对双重否定稳定，则存在精确的命题判据。见 [FiniteLog.exactRange](../formal/Dao/Core/Kernel/FiniteLog.lean#L143)。现实是否满足这些条件，需要另行查验。
-   - **律义之界（`独 ⊭`，[`Boundaries.ParamIndep.notEntails`](../formal/Dao/Core/Kernel/Boundaries.lean#L174)）：** 对评价参数不变的动力学律，永不蕴含“应当如何选择”的规范立场。
+   - **律义之界（`独 ⊭`，[`Boundaries.ParamIndep.notEntails`](../formal/Dao/Core/Kernel/Boundaries.lean#L163)）：** 对评价参数不变的动力学律，永不蕴含“应当如何选择”的规范立场。
 
 ---
 
@@ -79,7 +79,7 @@ flowchart LR
 1. **新的结构怎样出现（开放）** 目前使用给定的状态和操作。一个系统怎样形成自己的表示和新操作，又怎样把它们带到未遇过的处境，仍需构造。
 2. **物理起源与无主制度自举（`[开放]`）：** 高维 Hilbert 空间为何同时涌现极低初态熵与 `(3+1)`D 局域时空切分（目前仅证得条件性窄窗）、连续热力学下首枚活 `子` 的充要门槛、以及冷酷多极博弈中“带牙护界制度”如何白手自举，仍在基础科学深水区。
 3. **自由自然语义与非线性对抗墙（`[实测]` 败绩）：** 一旦落入结构化核，`16/16` 越权写劫持与数值篡改被干净拦住；但面对**自由散文改写（`20/20` 漏过）**、**混合语义哨兵误报（`20.83%`，`DEFEATED`）**、**强模型非线性藏拙**与**线性擦除撞击能力底线**，活语言无损进入 `元` 结构的桥梁仍在持续演化中。
-4. **外部真人实地检验（`[开放]`）：** 形式证明与机器测试已跑通，但面向未经作者引导的外部真实人类的独立理解与日常使用检验，目前真实样本仍极稀缺，尚待实地碰撞与证伪。
+4. **外部真人实地检验（`[开放]`）：** 形式证明与机器测试已跑通，但面向未经作者引导的外部真实人类的独立理解与日常使用检验，目前真实样本为 `0`。2026-12-22 起真人试验不做，这一项仍未经检验；[机检遥测](../empirical/mirror/machine-check-log-v1/RESULTS.md)不测人类理解，不能代替它。
 
 > 形式化证明的范围由实际陈述决定。研究取向和现实适用性分别交代。
 

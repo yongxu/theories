@@ -67,7 +67,7 @@
     },
     "hvw1_readme": {
       "file": "empirical/human/human-validation-workbench/README.md",
-      "required_markers": ["awaiting_human_run", "lean_anchors == []"]
+      "required_markers": ["awaiting_human_run", "`0` real human sessions"]
     }
   }
 }

@@ -10,7 +10,9 @@ neutral AST term / context / signature / inductive environment directly into
 `Dao.Core.WenSemantics.XingUnifiedMeta`, genuinely executes:
 - `uInferFuel` / `uConvFuel` for `"term"` vectors
 - `uConvFuel` (backed by `uWhnfFuel`) for `"conv"` vectors
-- `XingUnifiedMeta.mentionsSelf` / `allClean` / `canLargeElim` for `"ind_decl"` vectors
+- a local strict-positivity check built from `XingUnifiedMeta.mentionsSelf` / `allClean` for
+  `"ind_decl"` vectors (`canLargeElim` is evaluated but does not affect the verdict; the
+  `large_elim` flags are read from the vector file)
 
 Prints deterministic JSON verdicts with ZERO hardcoded expected answers and
 WITHOUT reading `rust_wen_li` or `rust_referee` fields.

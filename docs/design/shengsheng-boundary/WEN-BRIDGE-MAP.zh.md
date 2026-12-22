@@ -380,7 +380,7 @@
 
 ### 4.1 约束分析
 
-对照 [`verify_bridges.py`](../../../wen/bridges/verify_bridges.py#L115-L140) 与 [`cutover_verify.py`](../../../wen/scripts/cutover_verify.py#L2215-L2344)：
+对照 [`verify_bridges.py`](../../../wen/bridges/verify_bridges.py#L115-L140) 与 [`cutover_verify.py`](../../../wen/scripts/cutover_verify.py#L2453-L2502)：
 1. **`NativeCorpus.lean` 已达 8.09 MB（488 个导出锥）**；向 `wen/wen-native/*.wenz` 塞入整套新模型并重导出会持续推高导出编译耗时（初始单线程 51.2 s）。
 2. **`wen_bridges_ledger` 对所有 `wen/bridges/*.lean` 导入的 `Dao.*` 源文件闭包做 `sha256` 锁死**。`formal/Dao/Alignment/ShengshengBoundary.lean` 在 Phase 2 仍在合入与演进；若让 `wen/bridges/*.lean` 直接导入它，每次修改都会触发 `wen_bridges_ledger` 失配。
 
@@ -399,7 +399,7 @@
 
 #### 轨 B（`stable_list.json` `native_counterpart` 诚实界定：为什么 `ParamIndep.notEntails` 不能直接强塞进 `WenBridges.Guard.runC`）
 - **不膨胀 `NativeCorpus.lean` 的现有资产**：`WenCone.param_indep_not_entails`（[`01_c1_four_laws.wenz`](../../../wen/wen-native/01_c1_four_laws.wenz#L4078)）与 `WenCone.monitor_plant_early_saves_vs_blind_collapse`（[`03_c3_compression_and_iso.wenz`](../../../wen/wen-native/03_c3_compression_and_iso.wenz#L3022)）**均已在当前 `NativeCorpus.lean` 中**。
-- **在现行桥检查器 [`Common.lean`](../../../wen/bridges/Common.lean#L880) 下的诚实结论**：[`Dao.Core.Boundaries.ParamIndep.notEntails`](../../../formal/Dao/Core/Kernel/Boundaries.lean#L174) 签名为 `ParamIndep law → (∀ d v, law d v → Target v) → ¬ Target v₀ → ¬ law d v`，而 `独不推义`（`01_c1_four_laws.wenz:4078`）给的是前提 `hHolds : law d v1`、结论 `(¬ ∀ x y, law x y → Target y) ∧ <两条独立 Bool 见证>`。依据 [`WenBridges.Guard.runC`](../../../wen/bridges/Common.lean#L880) 与 [`结论叶非空检查`](../../../wen/bridges/Common.lean#L989-L999)：
+- **在现行桥检查器 [`Common.lean`](../../../wen/bridges/Common.lean#L880) 下的诚实结论**：[`Dao.Core.Boundaries.ParamIndep.notEntails`](../../../formal/Dao/Core/Kernel/Boundaries.lean#L163) 签名为 `ParamIndep law → (∀ d v, law d v → Target v) → ¬ Target v₀ → ¬ law d v`，而 `独不推义`（`01_c1_four_laws.wenz:4078`）给的是前提 `hHolds : law d v1`、结论 `(¬ ∀ x y, law x y → Target y) ∧ <两条独立 Bool 见证>`。依据 [`WenBridges.Guard.runC`](../../../wen/bridges/Common.lean#L880) 与 [`结论叶非空检查`](../../../wen/bridges/Common.lean#L989-L999)：
   1. 每一条 Dao 前提都必须由 Wen 望远镜推出胶合定理 `∀ Wen telescope, DaoEntry (σ …)`——但 Wen 望远镜里**没有** `entails : ∀ d v, law d v → Target v`；
   2. 结论胶合的**每一个** Wen 结论叶都必须实际使用 Dao 结论——但 `独不推义` 中的两条独立 `Bool` 见证叶与 `¬ law d v` 无关。
 - 因此，`ParamIndep.notEntails` 在 [`stable_list.json`](../../../wen/bridges/stable_list.json#L38-L40) 中**保持 `native_counterpart` 才是诚实的**；若要打通其双向或从 `Dao` 证明到 `Wen` 形式，应放到允许独立构造辅助 Bool 见证且不受 `runC` 逐叶/全前提合约限制的 `wen/proofs/`（与轨 A 并行，零膨胀、不碰 `bridges_ledger.json`），除非未来额外在 `.wenz` 中新增一条严格匹配 `ParamIndep.notEntails` 签名的纯律再行重建 `NativeCorpus.lean`。
@@ -421,7 +421,7 @@
 1. **三类闭包的数学结构角色与表示边界不同（与 [`ONE-WEN.zh.md`](../wen-unification/ONE-WEN.zh.md#L67) 警告一致）**（并非声称形式上互相不可编码，而是各自的归纳/代数约束与不变式不同，不应强行并作单一闭包原语）：
    - **认知纤维（`核同` / `焦蕴` / `HistAgree`）** 是由观测映射诱导的**对称**等价关系，而多主体去中心化兼容中的 **`Rect_q` 是关系上的矩形闭包算子**（并非对称等价关系）；
    - **因果写拓扑（`WriteGraph` / `WriteClosure` / `AirGapCut`）** 是**有向**因果传写结构，其绝缘切 `AirGapCut` 保护的是下游锚点不被上游政策写触及（向后封闭），若强行压平为无向对称纤维就会丢失上下游因果角色；
-   - **规范参数独立性与不可逆时钟**：[`Boundaries.ParamIndep`](../../../formal/Dao/Core/Kernel/Boundaries.lean#L151-L156) 在形式上确可写成关于第一坐标的模态闭包（已由 `参无关即闭|param_indep_iff_closed` 桥接），但**选择哪个 `Target` / `ℓ(w)` / `DueFloor` 作为硬底线**属于规范抉择（`独 ⊭`），且 `H_b^due` 的严格前进时钟 `clock s < clock t` 与未履行不延期的截止期 `deadline b t ≤ deadline b s` 属于**不可逆时序约束**，不能还原为静态纤维闭合。
+   - **规范参数独立性与不可逆时钟**：[`Boundaries.ParamIndep`](../../../formal/Dao/Core/Kernel/Boundaries.lean#L137) 在形式上确可写成关于第一坐标的模态闭包（已由 `参无关即闭|param_indep_iff_closed` 桥接），但**选择哪个 `Target` / `ℓ(w)` / `DueFloor` 作为硬底线**属于规范抉择（`独 ⊭`），且 `H_b^due` 的严格前进时钟 `clock s < clock t` 与未履行不延期的截止期 `deadline b t ≤ deadline b s` 属于**不可逆时序约束**，不能还原为静态纤维闭合。
 2. **`.wen4` 古典散文表层与 `.wenz` 内核层之间的表示落差**：
    - [`statement_fidelity_ledger.json`](../../../wen/spec/statement_fidelity_ledger.json) 显示 `.wen4` 当前 **148/256（57.8%）落入 `RelationalSkeleton` 恒真骨架、24/256 走模板替换**；依赖配置（`Profile A`）、高阶 `Gfp`（`W_R`）与归纳簇（`WriteReach`）目前只有 `.wenz` 内核语料能无损承载，`.wen4` 自动展开器尚未打通。
 3. **“证理（`理`）”与“立运执行（`动` / `立运曰`）”之间的工程保真落差**：

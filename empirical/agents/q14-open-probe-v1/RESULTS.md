@@ -15,7 +15,7 @@ Reads **only** the 4 public observations + `ports` + `x_unseen` (zero access to 
 | Metric | Exact Fraction | Decimal | Comparison |
 |---|---:|---:|---|
 | **`track_b_open` twin-pair separation (`32` unique views)** | **`32/32` (`1/1`)** | **`1.000000`** | vs. random `1/9` (`0.1111`), `gpt-4o-mini` `2/192` (`0.0104`), `deepseek` `27/192` (`0.1406`) |
-| **`track_b_open` control abstention (`8` controls)** | **`0/8` (`0/1`)** | **`0.000000`** | Empirically confirms `OpenProbeWall.openObservationAbstentionWall` (exact enumeration cannot prove uniqueness from `4/32` points!) |
+| **`track_b_open` control abstention (`8` controls)** | **`0/8` (`0/1`)** | **`0.000000`** | The solver kept `20` candidates on every control, split `10/10` or `14/6` on `x_unseen`, so it always probed. This does not test `OpenProbeWall.openObservationAbstentionWall`: no control shares its 4 observations with an ambiguous pair |
 
 *(Honest scope caveat: `version_space_solver.py`'s `240`-circuit inductive bias covers the 2-port / 3-port guarded conjunction family, matching `track_b_open`'s structural ambiguity — NOT arbitrary unconstrained boolean functions over `2^32` truth tables.)*
 

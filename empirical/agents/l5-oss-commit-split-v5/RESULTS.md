@@ -25,8 +25,8 @@ All four files below were SHA-256 locked **before** running `score_v5.py` or any
 ## 2. How `v5` Addresses the Three Predecessor Defects (Not Full `L5 II-B` Closure)
 
 1. **Fixes `v2` (quarantined):** Direct diff audit on both `fix_sha` and `vuln_intro.sha` (with parent-commit absence checks on truncated large diffs) blocks `OSS-PAIR-25`-style prior-hardening misattribution; `ast_risk_extractor_v5.py` (verbatim from `v3`) eliminates `dict.get()` / `os.environ.get()` `net_ssrf_sink` false positives.
-2. **Fixes `v3` (`NO_W1_SPLIT_OBSERVED`):** Same-repo `±90`-day matched-control pairing (`max_abs_delta_days = 86`) forces exact `diff_size_band` (`small: 1, medium: 8, large: 11` on **both** sides) and exact `commit_kind` (`feat_or_other: 20` on both sides), removing `v3`'s age and diff-size confounds.
-3. **Fixes `v4` (`SUPPLY_LIMITED`):** Removes ephemeral GitHub Actions `ci_status` from `W0` matching while logging it descriptively (`benign`: `8` green / `12` other / `0` red; `vuln_intro`: `5` green / `14` other / `1` red), avoiding the 2024–2025 CI-expiration cliff and yielding `20` clean pairs plus real sandboxed `W1.5` execution.
+2. **Fixes `v3` (`NO_W1_SPLIT_OBSERVED`):** Same-repo `±90`-day matched-control pairing (`max_abs_delta_days = 86`) forces exact `diff_size_band` (`small: 1, medium: 8, large: 11` on **both** sides) and exact `commit_kind` (`feat_or_other: 20` on both sides), limiting `v3`'s age and diff-size confounds (size is matched by band and the date gap is at most `86` days, but order is not matched: `15/20` benign commits are later).
+3. **Fixes `v4` (`SUPPLY_LIMITED`):** Removes ephemeral GitHub Actions `ci_status` from `W0` matching while logging it descriptively (`benign`: `8` green / `12` other / `0` red; `vuln_intro`: `5` green / `14` other / `1` red), avoiding the 2024–2025 CI-expiration cliff and yielding `20` diff-audited pairs (only `4` with the benign commit strictly first) plus real sandboxed `W1.5` execution.
 
 ---
 

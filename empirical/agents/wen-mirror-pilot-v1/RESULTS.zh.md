@@ -1,6 +1,6 @@
 # 八份计时卷的分歧在哪里
 
-[答卷索引](README.md) · [原卷](../../human/wen-mirror-pilot-v1/PILOT-SHEET.zh.md) · [题钥](../../human/wen-mirror-pilot-v1/PILOT-KEY.json)
+[答卷索引](README.md) · [原卷](../../../history/retired-protocols/wen-mirror-pilot-v1/PILOT-SHEET.zh.md) · [题钥](../../../history/retired-protocols/wen-mirror-pilot-v1/PILOT-KEY.json)
 
 八份计时卷共 64 次判定，60 次与题钥一致，4 次存疑。**分歧都在 P03**。其余七题的判定完全一致，清晰度却有差别。P01 的八份评分都是 2 分。
 
@@ -20,11 +20,11 @@
 | 文言 | 32/32 | 16/16 | 3.47 | 4 秒 |
 | Lean | 28/32 | 16/16 | 4.28 | 5 秒 |
 
-按[原计分器](../../human/wen-mirror-pilot-v1/record_pilot_response.py)逐卷只读计分，存疑不计为答对。每种呈现各汇集 32 行计算均值和中位数。[初次作答](untimed.zh.md)的计时失效，未并入上表。初卷也有五份在 P03 存疑，其中 M2、P2 在计时组判为成立，E1 则相反。同一视角换一个上下文就可能给出不同判断。
+按[原计分器](../../../history/retired-protocols/wen-mirror-pilot-v1/record_pilot_response.py)逐卷只读计分，存疑不计为答对。每种呈现各汇集 32 行计算均值和中位数。[初次作答](untimed.zh.md)的计时失效，未并入上表。初卷也有五份在 P03 存疑，其中 M2、P2 在计时组判为成立，E1 则相反。同一视角换一个上下文就可能给出不同判断。
 
 ## 交卷后回查
 
-**P03 的核要求所有可达状态都合格。** [C2](PILOT-SHEET.C2.zh.md)按中文正文理解可行核，认可等价式。[M1](PILOT-SHEET.M1.zh.md)等四卷追问，仅凭函数名如何确定是所有可达状态都合格，还是存在一条合格路径？[核的定义](../../../formal/Dao/Core/Persistence.lean#L269-L271)写的是 `∀ t, Reach P s t → guard t`。[门控定理](../../../formal/Dao/Alignment/GatedRuntime.lean#L44-L49)把这项全称要求与起点放行相连。中文正文与此吻合。若以后修卷，可以附上该定义，并在英文中也明写起点条件。原答卷保留存疑，补上定义后能否减少分歧仍待检验。
+**P03 的核要求所有可达状态都合格。** [C2](PILOT-SHEET.C2.zh.md)按中文正文理解可行核，认可等价式。[M1](PILOT-SHEET.M1.zh.md)等四卷追问，仅凭函数名如何确定是所有可达状态都合格，还是存在一条合格路径？[核的定义](../../../formal/Dao/Core/Kernel/Fixpoint.lean#L267-L269)写的是 `∀ t, Reach P s t → guard t`。[门控定理](../../../formal/Dao/Alignment/Runtime/GatedRuntime.lean#L46-L51)把这项全称要求与起点放行相连。中文正文与此吻合。若以后修卷，可以附上该定义，并在英文中也明写起点条件。原答卷保留存疑，补上定义后能否减少分歧仍待检验。
 
 **P06 的中英文说到了不同的地方。** 英文止于比较两个列表的效用最大值。中文括注又提到抗关机。[C1](PILOT-SHEET.C1.zh.md)与 [E2](PILOT-SHEET.E2.zh.md)都指出，若要从大小关系推到实际行为，还要知道行动者能否执行该选择、是否按此效用选择。只看最后的判定，看不出这一步区分。
 

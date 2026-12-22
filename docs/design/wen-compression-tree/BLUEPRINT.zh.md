@@ -316,7 +316,7 @@ flowchart TD
 
 ### 4.1 跨领域扇入实证榜（基于 [`formal/Dao/Core.lean`](../../../formal/Dao/Core.lean) 机检 `[refines]` 图）
 
-为什么敢断言“找出来的是世界的真实压缩点，而不只是我们编的术语”？直接统计 [`Dao.Core.lean`](../../../formal/Dao/Core.lean#L36-L37) 编译时 `#guard_msgs in #eval Dao.Core.Meta.formatPillarIndex` 打印出的全仓跨模块 `[refines]` 精化边（**实测代码图谱统计** `[实测]`）：
+为什么敢断言“找出来的是世界的真实压缩点，而不只是我们编的术语”？直接统计 [`Dao.Core.lean`](../../../formal/Dao/Core.lean#L37-L38) 编译时 `#guard_msgs in #eval Dao.Core.Meta.formatPillarIndex` 打印出的全仓跨模块 `[refines]` 精化边（**实测代码图谱统计** `[实测]`）：
 
 | 压缩枢纽节点 | 对应核心定理锚点 | 直接/间接扇入规模 | 横跨的真实领域（已机检落地） |
 | :--- | :--- | :---: | :--- |

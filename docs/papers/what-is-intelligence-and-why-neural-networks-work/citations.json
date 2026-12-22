@@ -91,7 +91,7 @@
     },
     "hvw1_readme": {
       "file": "empirical/human/human-validation-workbench/README.md",
-      "required_markers": ["awaiting_human_run", "lean_anchors == []", "NEVER_CERTIFIED_BY_FINITE_LOGS"]
+      "required_markers": ["awaiting_human_run", "`0` real human sessions"]
     }
   }
 }

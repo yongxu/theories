@@ -67,7 +67,7 @@
 
 最后一行累计 `T` 季实得 `10+4T−s_{T+1}`，下一季初只会是 9 或 10。**不能把计划里那十四条，当成滚动执行实际拿到的收入。** 固定每次捕四条也能重现其中一条长久繁荣的路径。只看结果还分不出有远见和碰巧沿用一条好规矩。
 
-[Lean 的 Planning 段](../../formal/Dao/Alignment/Theory/MultiSeasonRegen.lean#L696)核对任意申请序列的上界和可达性、最后一步及第一步的充要条件、滚动执行的不变量（`landedBound`、`landedAttained`、`bestLastIff`、`bestFirstIff`、`rollingKeepsBrood`）。累计差额和上表用它们手推。后面的多人博弈增加了分配制度，另作证明。
+[Lean 的 Planning 段](../../formal/Dao/Alignment/Theory/MultiSeasonRegen.lean#L704)核对任意申请序列的上界和可达性、最后一步及第一步的充要条件、滚动执行的不变量（`landedBound`、`landedAttained`、`bestLastIff`、`bestFirstIff`、`rollingKeepsBrood`）。累计差额和上表用它们手推。后面的多人博弈增加了分配制度，另作证明。
 
 <a id="many"></a>
 ## 二　把同一片水交给几个人，为什么百季也不够？

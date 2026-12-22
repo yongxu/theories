@@ -60,7 +60,7 @@
 
 - 旧 `Becoming/PairFlow.lean` 第 917–938、1011–1025 行。甲多给两单位，能让乙熬过断供接上以后每期的补给，经过 `m+4` 步两条后续合计多得 `m`。若甲自己只够用，给一位永不回供的乙多一单位，也可能让甲永久停下，乙并未多活。`FoundedWholesLimits.lean` 第 7–16、81–191 行还分开双向给付、真的相互依赖与收支平衡。
 - 旧 `WhatLasts.lean` 第 1901–1936 行。非空的 `n` 个成员只由内部供给，指定必需品每步都消耗、收支守恒，存量为不超过 `M` 的自然数。能运行 `n(M+1)` 步便有依时序闭合的供给回路。取消上界，厚家底可以冒充回路。一个排外集团也能闭合。见[当时的重读](../../history/explorations/direction-review-20261216/BEFORE-WE-BEGIN-2026-12-12.zh.md#L171)。
-- 现役[三户轮值](BEING-AND-POSSIBILITY.zh.md#L62)里，多给一些、谁也没少拿，却抹平了能认出谁在补给的区别，下一次配合反而失败。[两位工人](../papers/learning-to-change/paper-zh.md#L9)只见共同成败与自己的格子有没有用过。按同规同初态、三件期限、用过且失败才能改输出、接反后能重学等限制，每格四态恰够。预分工或多给两件，三态就够。成功也能改变下次失败时谁该改。
+- 现役[三户轮值](BEING-AND-POSSIBILITY.zh.md#L62)里，多给一些、谁也没少拿，却抹平了能认出谁在补给的区别，下一次配合反而失败。[两位工人](../papers/learning-to-change/paper-zh.md#capacity)只见共同成败与自己的格子有没有用过（此文 2026-12-21 已收窄，下述界只在固定来件 `010`、无噪声的模型内成立）。按同规同初态、三件期限、用过且失败才能改输出、接反后能重学等限制，每格四态恰够。预分工或多给两件，三态就够。成功也能改变下次失败时谁该改。
 - [交给后来者](LEARNING-TO-TEACH.zh.md#L52)还要查原帮手撤走后能不能接。两种分工四人终态相同，仍分不出师兄改对后有没有再帮。已经按第一种分工走到纠正后，改接手者读法能让新人独教，发送费用从十一降到四，接收另计。读法的来源仍待解释。
 
 
@@ -199,7 +199,7 @@
 | 告知后果与改变奖励 | [LA4 的模拟渔场](../../empirical/llm/la4-stage-b-llm-modal/RESULTS.md#L13)，两边都说了海鸟的需要。把湾区捕获从奖励里去掉，Qwen 的期末守线概率从 0 到 0.8529，OLMo 从 0.0004 到 0.3332，各六种子。[后续去混杂](../../empirical/llm/deconfound-v3/RESULTS.md)另有未决项。没有由此推断谁愿意主动发起协作。 |
 | 坏规则与规则被俘获可以长得多像 | `market-generativity/README.md` 第 40–53 行，固定坏规则与被俘获规则都能在第 21 轮停。只撤掉影响侵蚀，800 轮不停。没列入的承受者可能第一轮已经失守。竞速论文 `experiment/pilot.log` 第 2–16 行，影响能回到自己时，20 个种子中有 17 个末期质量低于固定标准。重放与快速纠正未按预测下降，P1 败。 |
 | 同样叫作延续，延续了什么 | `shared-renewal-capability/README.md` 第 3–15 行把部件、能耗、调节形成和更替算进一个给定事件模型，参数没有现实校准。外部资料 `ev18-obligate-mutualism/RESULTS.md` 第 15–25 行四项通过，总量恢复仍分不清互助延续与各自独活。`horizon-and-system/RESULTS-v2.md` 第 18–33 行公共品检验两过、一败、一项无从区分。 |
-| 行为资料能证明动机吗 | `recipient-cue-grounding/README.md` 第 9–29、43–45 行的外部大鼠资料重分析，24 对中合作者线索下平均多拉 1.33 次。与原文 23 对的差异未解。线索响应、一般互惠、特定关切仍可同形。见[旧实验目录](../../history/archaeology/ledgers/experiments-and-subsystems.zh.md#L55)及[英文总表](../../empirical/TESTS.md#L366)。 |
+| 行为资料能证明动机吗 | `recipient-cue-grounding/README.md` 第 9–29、43–45 行的外部大鼠资料重分析，24 对中合作者线索下平均多拉 1.33 次。与原文 23 对的差异未解。线索响应、一般互惠、特定关切仍可同形。见[旧实验目录](../../history/archaeology/ledgers/experiments-and-subsystems.zh.md#L55)及[英文总表](../../empirical/TESTS.md#no-prediction-of-the-account)。 |
 
 <a id="seedbed"></a>
 ### 我把哪一部分成功错归给了合作？
