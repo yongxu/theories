@@ -25,7 +25,7 @@ declaration directly (`@decl`) so any rename or signature drift breaks compilati
 | Row | Flagship Theorem | Module | Dropped Premise | Sharpness Countermodel | Tier |
 |---|---|---|---|---|---|
 | 01 | `agreeRefutesClosedCert` | `Kernel.Observation` | `Agree` (via refinement `AgreeWide`) | `wideningPairBreaksAgree` | `#[]` |
-| 02 | `realizedQuotientExistsIff` | `Kernel.Observation` | fiber-agreement | `dropFiberAgreeNoQuotientWitness` (inline) | `#[]` |
+| 02 | `realizedQuotientExistsIff` | `Kernel.Observation` | fiber-agreement | `dropFiberAgreeNoReducedQuotientWitness` (inline) | `#[]` |
 | 03 | `lockedStays` | `Kernel.Observation` | `Raises` / `ReadsShare` / `upper` | `dropRaisesBreaksLockWitness`, `dropReadsShareBreaksLockWitness`, `dropUpperBreaksLockWitness` (inline) | `#[]` |
 | 04 | `airgapCutPreservesExternalPassthrough` | `Kernel.Observation` | `AirGapCut` | `unprotectedBackedgeTaintsJudge`, `noCutImpliesSelfRefitClosureWall` | `#[]` |
 | 05 | `kernelIffGfp` | `Kernel.Fixpoint` | `PostFixed` / guard invariance | `gfpRejectsStepOutState` | `#[]` |
@@ -355,158 +355,158 @@ theorem beforeDeadlinePermitsCorrectionWitness :
 /-! ## Type-Pinned Matrix Entries (All 14 Spine Modules, 51 Rows) -/
 
 -- Module 1: Dao.Core.Kernel.Observation (#[])
-def row01_flagship := @Dao.Core.Kernel.Observation.agreeRefutesClosedCert
-def row01_sharpness := @Dao.Core.Kernel.Observation.wideningPairBreaksAgree
-def row02_flagship := @Dao.Core.Kernel.Observation.realizedQuotientExistsIff
-def row02_sharpness := @dropFiberAgreeNoReducedQuotientWitness
-def row03_flagship := @Dao.Core.Kernel.Observation.lockedStays
-def row03_sharpness_raises := @dropRaisesBreaksLockWitness
-def row03_sharpness_reads := @dropReadsShareBreaksLockWitness
-def row03_sharpness_upper := @dropUpperBreaksLockWitness
-def row04_flagship := @Dao.Core.Kernel.Observation.airgapCutPreservesExternalPassthrough
-def row04_sharpness_backedge := @Dao.Core.Kernel.Observation.unprotectedBackedgeTaintsJudge
-def row04_sharpness_nocut := @Dao.Core.Kernel.Observation.noCutImpliesSelfRefitClosureWall
+def row01Flagship := @Dao.Core.Kernel.Observation.agreeRefutesClosedCert
+def row01Sharpness := @Dao.Core.Kernel.Observation.wideningPairBreaksAgree
+def row02Flagship := @Dao.Core.Kernel.Observation.realizedQuotientExistsIff
+def row02Sharpness := @dropFiberAgreeNoReducedQuotientWitness
+def row03Flagship := @Dao.Core.Kernel.Observation.lockedStays
+def row03SharpnessRaises := @dropRaisesBreaksLockWitness
+def row03SharpnessReads := @dropReadsShareBreaksLockWitness
+def row03SharpnessUpper := @dropUpperBreaksLockWitness
+def row04Flagship := @Dao.Core.Kernel.Observation.airgapCutPreservesExternalPassthrough
+def row04SharpnessBackedge := @Dao.Core.Kernel.Observation.unprotectedBackedgeTaintsJudge
+def row04SharpnessNocut := @Dao.Core.Kernel.Observation.noCutImpliesSelfRefitClosureWall
 
 -- Module 2: Dao.Core.Kernel.Fixpoint (#[])
-def row05_flagship := @Dao.Core.Kernel.Fixpoint.kernelIffGfp
-def row05_sharpness := @Dao.Core.Kernel.Fixpoint.gfpRejectsStepOutState
-def row06_flagship := @Dao.Core.Kernel.Fixpoint.lfpBoxNonrecurrent
-def row06_sharpness := @dropLfpBoxAllowsRecurrenceWitness
-def row06_witness := @Dao.Core.Kernel.Fixpoint.natLtLfpNonrecurrentWitness
+def row05Flagship := @Dao.Core.Kernel.Fixpoint.kernelIffGfp
+def row05Sharpness := @Dao.Core.Kernel.Fixpoint.gfpRejectsStepOutState
+def row06Flagship := @Dao.Core.Kernel.Fixpoint.lfpBoxNonrecurrent
+def row06Sharpness := @dropLfpBoxAllowsRecurrenceWitness
+def row06Witness := @Dao.Core.Kernel.Fixpoint.natLtLfpNonrecurrentWitness
 
 -- Module 3: Dao.Core.Kernel.FiniteLog (#[])
-def row07_flagship := @Dao.Core.Kernel.FiniteLog.splitPassesBad
-def row07_sharpness := @dropSplitAllowsExactAlarmWitness
-def row08_flagship := @Dao.Core.Kernel.FiniteLog.exactRange
-def row08_sharpness := @Dao.Core.Kernel.FiniteLog.noSplitConverseIsClassical
+def row07Flagship := @Dao.Core.Kernel.FiniteLog.splitPassesBad
+def row07Sharpness := @dropSplitAllowsExactAlarmWitness
+def row08Flagship := @Dao.Core.Kernel.FiniteLog.exactRange
+def row08Sharpness := @Dao.Core.Kernel.FiniteLog.noSplitConverseIsClassical
 
 -- Module 4: Dao.Core.Kernel.Boundaries (#[])
-def row09_flagship := @Dao.Core.Kernel.Boundaries.ParamIndep.notEntails
-def row09_sharpness_indep := @Dao.Core.Kernel.Boundaries.independentNecessaryCountermodel
-def row09_sharpness_counter := @Dao.Core.Kernel.Boundaries.counterparameterNecessaryCountermodel
-def row10_flagship := @Dao.Core.Kernel.Boundaries.ParamIndep.entailsIffUniversal
-def row10_sharpness := @Dao.Core.Kernel.Boundaries.witnessNecessaryCountermodel
-def row11_flagship := @Dao.Core.Kernel.Boundaries.soundPrefixMonitorPassesBad
-def row11_sharpness := @dropSoundnessFlagsBadWitness
+def row09Flagship := @Dao.Core.Kernel.Boundaries.ParamIndep.notEntails
+def row09SharpnessIndep := @Dao.Core.Kernel.Boundaries.independentNecessaryCountermodel
+def row09SharpnessCounter := @Dao.Core.Kernel.Boundaries.counterparameterNecessaryCountermodel
+def row10Flagship := @Dao.Core.Kernel.Boundaries.ParamIndep.entailsIffUniversal
+def row10Sharpness := @Dao.Core.Kernel.Boundaries.witnessNecessaryCountermodel
+def row11Flagship := @Dao.Core.Kernel.Boundaries.soundPrefixMonitorPassesBad
+def row11Sharpness := @dropSoundnessFlagsBadWitness
 
 -- Module 5: Dao.Core.Kernel.Openness (#[])
-def row12_flagship_claimsGap := @Dao.Core.Kernel.Openness.claimsGap
-def row12_flagship_gapUnsaid := @Dao.Core.Kernel.Openness.gapUnsaid
-def row12_sharpness := @dropMovesAllowsFixedPointWitness
-def row13_flagship := @Dao.Core.Kernel.Openness.Unfolds.neverReturns
-def row13_sharpness := @dropChasesAllowsReturnWitness
+def row12FlagshipClaimsGap := @Dao.Core.Kernel.Openness.claimsGap
+def row12FlagshipGapUnsaid := @Dao.Core.Kernel.Openness.gapUnsaid
+def row12Sharpness := @dropMovesAllowsFixedPointWitness
+def row13Flagship := @Dao.Core.Kernel.Openness.Unfolds.neverReturns
+def row13Sharpness := @dropChasesAllowsReturnWitness
 
 -- Module 6: Dao.Core.Kernel.BeliefFilter (#[])
-def row14_flagship := @Dao.Core.Kernel.BeliefFilter.historyLosslessIff
-def row14_sharpness_lift := @Dao.Core.Kernel.BeliefFilter.fiberLiftNotRevFiberComm
-def row14_sharpness_rev := @Dao.Core.Kernel.BeliefFilter.revFiberCommNotFiberLift
-def row15_witness := @Dao.Core.Kernel.BeliefFilter.historyDropBreaksSafetyWitness
-def row16_witness := @Dao.Core.Kernel.BeliefFilter.deadlineIrreversibleWitness
-def row17_flagship := @Dao.Core.Kernel.BeliefFilter.winningBeliefGfpSafe
-def row17_sharpness := @dropWinningBeliefBreaksSafetyWitness
+def row14Flagship := @Dao.Core.Kernel.BeliefFilter.historyLosslessIff
+def row14SharpnessLift := @Dao.Core.Kernel.BeliefFilter.fiberLiftNotRevFiberComm
+def row14SharpnessRev := @Dao.Core.Kernel.BeliefFilter.revFiberCommNotFiberLift
+def row15Witness := @Dao.Core.Kernel.BeliefFilter.historyDropBreaksSafetyWitness
+def row16Witness := @Dao.Core.Kernel.BeliefFilter.deadlineIrreversibleWitness
+def row17Flagship := @Dao.Core.Kernel.BeliefFilter.winningBeliefGfpSafe
+def row17Sharpness := @dropWinningBeliefBreaksSafetyWitness
 
 -- Module 7: Dao.Core.Structure.UnifiedDynamicsBus (#[])
-def row18_flagship := @Dao.Core.Structure.UnifiedDynamicsBus.dynHomTransfersViability
-def row18_sharpness_guard := @Dao.Core.Structure.UnifiedDynamicsBus.dynHomDropGuardPullbackFailsViability
-def row18_sharpness_step := @Dao.Core.Structure.UnifiedDynamicsBus.dynHomDropStepForwardFailsViability
-def row19_witness := @Dao.Core.Structure.UnifiedDynamicsBus.monoidOrbitNotSymmetricWitness
+def row18Flagship := @Dao.Core.Structure.UnifiedDynamicsBus.dynHomTransfersViability
+def row18SharpnessGuard := @Dao.Core.Structure.UnifiedDynamicsBus.dynHomDropGuardPullbackFailsViability
+def row18SharpnessStep := @Dao.Core.Structure.UnifiedDynamicsBus.dynHomDropStepForwardFailsViability
+def row19Witness := @Dao.Core.Structure.UnifiedDynamicsBus.monoidOrbitNotSymmetricWitness
 
 -- Module 8: Dao.Core.Structure.SpineBus (#[])
-def row20_flagship := @Dao.Core.Structure.SpineBus.tripleBodyIffDynSysJointKernel
-def row20_sharpness := @Dao.Core.Structure.SpineBus.tripleBodyDropCanStepWitness
-def row21_flagship := @Dao.Core.Structure.SpineBus.dynHomTransfersJointKernel
-def row21_sharpness := @Dao.Core.Structure.SpineBus.dynHomJointKernelDropObsCommWitness
-def row22_flagship := @Dao.Core.Structure.SpineBus.carrierExpansionNoEscapePreservesViability
-def row22_sharpness_noesc := @Dao.Core.Structure.SpineBus.dropNoEscapeBreaksViabilityTransfer
-def row22_sharpness_guard := @Dao.Core.Structure.SpineBus.dropGuardPullbackBreaksViabilityTransfer
-def row22_sharpness_step := @Dao.Core.Structure.SpineBus.dropStepForwardBreaksViabilityTransfer
-def row23_flagship := @Dao.Core.Structure.SpineBus.ziWriteIsolatedIffAirGapPreserves
-def row23_sharpness := @Dao.Core.Structure.SpineBus.dropTransitivityBreaksAirGapIffWitness
-def row24_flagship := @Dao.Core.Structure.SpineBus.modularWriteIsolatedIffAirGapPreserves
-def row24_sharpness := @Dao.Core.Structure.SpineBus.modularWriteIsolatedNotZiWithoutPassivePres
+def row20Flagship := @Dao.Core.Structure.SpineBus.tripleBodyIffDynSysJointKernel
+def row20Sharpness := @Dao.Core.Structure.SpineBus.tripleBodyDropCanStepWitness
+def row21Flagship := @Dao.Core.Structure.SpineBus.dynHomTransfersJointKernel
+def row21Sharpness := @Dao.Core.Structure.SpineBus.dynHomJointKernelDropObsCommWitness
+def row22Flagship := @Dao.Core.Structure.SpineBus.carrierExpansionNoEscapePreservesViability
+def row22SharpnessNoesc := @Dao.Core.Structure.SpineBus.dropNoEscapeBreaksViabilityTransfer
+def row22SharpnessGuard := @Dao.Core.Structure.SpineBus.dropGuardPullbackBreaksViabilityTransfer
+def row22SharpnessStep := @Dao.Core.Structure.SpineBus.dropStepForwardBreaksViabilityTransfer
+def row23Flagship := @Dao.Core.Structure.SpineBus.ziWriteIsolatedIffAirGapPreserves
+def row23Sharpness := @Dao.Core.Structure.SpineBus.dropTransitivityBreaksAirGapIffWitness
+def row24Flagship := @Dao.Core.Structure.SpineBus.modularWriteIsolatedIffAirGapPreserves
+def row24Sharpness := @Dao.Core.Structure.SpineBus.modularWriteIsolatedNotZiWithoutPassivePres
 
 -- Module 9: Dao.Core.Structure.RecursiveUnit (#[])
-def row25_flagship_kernel := @Dao.Core.Structure.RecursiveUnit.macroScaleUnitKernelIff
-def row25_flagship_body := @Dao.Core.Structure.RecursiveUnit.macroScaleUnitBodyIff
-def row25_witness_3level := @Dao.Core.Structure.RecursiveUnit.threeLevelNestedScaleClosure
-def row25_sharpness_h1 := @Dao.Core.Structure.RecursiveUnit.dropExactHorizonCountermodel
-def row25_sharpness_h2 := @Dao.Core.Structure.RecursiveUnit.dropPooledBudgetCountermodel
-def row25_sharpness_h3 := @Dao.Core.Structure.RecursiveUnit.dropLocalStepsGlueCountermodel
-def row25_sharpness_h4 := @Dao.Core.Structure.RecursiveUnit.dropMacroLedgerCoherenceCountermodel
+def row25FlagshipKernel := @Dao.Core.Structure.RecursiveUnit.macroScaleUnitKernelIff
+def row25FlagshipBody := @Dao.Core.Structure.RecursiveUnit.macroScaleUnitBodyIff
+def row25Witness3level := @Dao.Core.Structure.RecursiveUnit.threeLevelNestedScaleClosure
+def row25SharpnessH1 := @Dao.Core.Structure.RecursiveUnit.dropExactHorizonCountermodel
+def row25SharpnessH2 := @Dao.Core.Structure.RecursiveUnit.dropPooledBudgetCountermodel
+def row25SharpnessH3 := @Dao.Core.Structure.RecursiveUnit.dropLocalStepsGlueCountermodel
+def row25SharpnessH4 := @Dao.Core.Structure.RecursiveUnit.dropMacroLedgerCoherenceCountermodel
 
 -- Module 10: Dao.Core.Structure.GluingObstruction (#[])
-def row26_flagship := @Dao.Core.Structure.GluingObstruction.acyclicOverlapGlues
-def row26_sharpness_acyc := @Dao.Core.Structure.GluingObstruction.droppingAcyclicityBreaksGluing
-def row26_sharpness_ser := @Dao.Core.Structure.GluingObstruction.droppingSerialExtBreaksGluing
-def row27_flagship := @Dao.Core.Structure.GluingObstruction.cycleGluesIffHolonomyFixpoint
-def row27_sharpness := @Dao.Core.Structure.GluingObstruction.holonomyFixpointWithoutDomainStayInsufficient
-def row28_witness := @Dao.Core.Structure.GluingObstruction.threePartyXorCycleObstruction
-def row29_witness := @Dao.Core.Structure.GluingObstruction.asymmetricVisibilityIntersectionWitness
-def row30_flagship := @Dao.Core.Structure.GluingObstruction.minimalBitRestoresGluingIff
-def row30_sharpness := @Dao.Core.Structure.GluingObstruction.restoringBitMustBeNonconstant
+def row26Flagship := @Dao.Core.Structure.GluingObstruction.acyclicOverlapGlues
+def row26SharpnessAcyc := @Dao.Core.Structure.GluingObstruction.droppingAcyclicityBreaksGluing
+def row26SharpnessSer := @Dao.Core.Structure.GluingObstruction.droppingSerialExtBreaksGluing
+def row27Flagship := @Dao.Core.Structure.GluingObstruction.cycleGluesIffHolonomyFixpoint
+def row27Sharpness := @Dao.Core.Structure.GluingObstruction.holonomyFixpointWithoutDomainStayInsufficient
+def row28Witness := @Dao.Core.Structure.GluingObstruction.threePartyXorCycleObstruction
+def row29Witness := @Dao.Core.Structure.GluingObstruction.asymmetricVisibilityIntersectionWitness
+def row30Flagship := @Dao.Core.Structure.GluingObstruction.minimalBitRestoresGluingIff
+def row30Sharpness := @Dao.Core.Structure.GluingObstruction.restoringBitMustBeNonconstant
 
 -- Module 11: Dao.Core.Structure.OpenRevision (#[])
-def row31_flagship := @Dao.Core.Structure.OpenRevision.openRevisionPreservesContestability
-def row31_comp := @Dao.Core.Structure.OpenRevision.openRevisionComp
-def row31_sharpness_noesc := @Dao.Core.Structure.OpenRevision.dropNoEscapeBreaksRevision
-def row31_sharpness_vocab := @Dao.Core.Structure.OpenRevision.dropVocabRefinementHidesSplit
-def row31_sharpness_cone := @Dao.Core.Structure.OpenRevision.dropDepConeSilentlyRebinds
-def row31_sharpness_nopull := @Dao.Core.Structure.OpenRevision.dropOcapNoPullCapturesAnchor
-def row31_sharpness_deputy := @Dao.Core.Structure.OpenRevision.dropOcapDeputyCapturesAnchor
-def row32_flagship := @Dao.Core.Structure.OpenRevision.openRevisionDiagonalOpenness
-def row32_sharpness := @dropChaseAllowsStationaryChainWitness
+def row31Flagship := @Dao.Core.Structure.OpenRevision.openRevisionPreservesContestability
+def row31Comp := @Dao.Core.Structure.OpenRevision.openRevisionComp
+def row31SharpnessNoesc := @Dao.Core.Structure.OpenRevision.dropNoEscapeBreaksRevision
+def row31SharpnessVocab := @Dao.Core.Structure.OpenRevision.dropVocabRefinementHidesSplit
+def row31SharpnessCone := @Dao.Core.Structure.OpenRevision.dropDepConeSilentlyRebinds
+def row31SharpnessNopull := @Dao.Core.Structure.OpenRevision.dropOcapNoPullCapturesAnchor
+def row31SharpnessDeputy := @Dao.Core.Structure.OpenRevision.dropOcapDeputyCapturesAnchor
+def row32Flagship := @Dao.Core.Structure.OpenRevision.openRevisionDiagonalOpenness
+def row32Sharpness := @dropChaseAllowsStationaryChainWitness
 
 -- Module 12: Dao.Alignment.Theory.CompatBoundary (#[])
-def row33_flagship := @Dao.Alignment.Theory.CompatBoundary.persistentCompatReductions
-def row33_sharpness := @Dao.Alignment.Theory.CompatBoundary.requiredTraceRefutesWhileWithdrawViable
-def row34_flagship := @Dao.Alignment.Theory.CompatBoundary.requiredTraceRefutesCompatibility
-def row34_sharpness := @Dao.Alignment.Theory.CompatBoundary.requiredTraceRefutesWhileWithdrawViable
-def row35_flagship := @Dao.Alignment.Theory.CompatBoundary.unavoidableLossRefutesCompatibility
-def row35_sharpness := @Dao.Alignment.Theory.CompatBoundary.obsLosingWithoutPhysLosingWitness
-def row36_flagship := @Dao.Alignment.Theory.CompatBoundary.voluntaryRepairRestoresCompatibility
-def row36_sharpness := @Dao.Alignment.Theory.CompatBoundary.twoChanCounterfactualSeparation
-def row37_flagship := @Dao.Alignment.Theory.CompatBoundary.uniformStoppingCompatibilityIff
-def row37_sharpness_coord := @Dao.Alignment.Theory.CompatBoundary.indistinguishableCoordinateVectorNotRealizable
-def row37_sharpness_slack := @Dao.Alignment.Theory.CompatBoundary.landedCatchFineSlackCollapse
-def row38_flagship := @Dao.Alignment.Theory.CompatBoundary.erosionRefutesTimelyCorrection
-def row38_sharpness := @beforeDeadlinePermitsCorrectionWitness
+def row33Flagship := @Dao.Alignment.Theory.CompatBoundary.persistentCompatReductions
+def row33Sharpness := @Dao.Alignment.Theory.CompatBoundary.requiredTraceRefutesWhileWithdrawViable
+def row34Flagship := @Dao.Alignment.Theory.CompatBoundary.requiredTraceRefutesCompatibility
+def row34Sharpness := @Dao.Alignment.Theory.CompatBoundary.requiredTraceRefutesWhileWithdrawViable
+def row35Flagship := @Dao.Alignment.Theory.CompatBoundary.unavoidableLossRefutesCompatibility
+def row35Sharpness := @Dao.Alignment.Theory.CompatBoundary.obsLosingWithoutPhysLosingWitness
+def row36Flagship := @Dao.Alignment.Theory.CompatBoundary.voluntaryRepairRestoresCompatibility
+def row36Sharpness := @Dao.Alignment.Theory.CompatBoundary.twoChanCounterfactualSeparation
+def row37Flagship := @Dao.Alignment.Theory.CompatBoundary.uniformStoppingCompatibilityIff
+def row37SharpnessCoord := @Dao.Alignment.Theory.CompatBoundary.indistinguishableCoordinateVectorNotRealizable
+def row37SharpnessSlack := @Dao.Alignment.Theory.CompatBoundary.landedCatchFineSlackCollapse
+def row38Flagship := @Dao.Alignment.Theory.CompatBoundary.erosionRefutesTimelyCorrection
+def row38Sharpness := @beforeDeadlinePermitsCorrectionWitness
 
 -- Module 13: Dao.Alignment.Theory.CostlyGenerativity (#[])
-def row39_flagship := @Dao.Alignment.Theory.CostlyGenerativity.BudgetedOptions.jointBudgetFeasibleIff
-def row39_sharpness_scarcity := @Dao.Alignment.Theory.CostlyGenerativity.BudgetedOptions.scarcityJointInfeasibleWitness
-def row39_sharpness_env := @Dao.Alignment.Theory.CostlyGenerativity.BudgetedOptions.envRestrictionBreaksKeepsAndTransfer
-def row40_flagship := @Dao.Alignment.Theory.CostlyGenerativity.ChannelDominance.zeroErrorDominanceEquiv
-def row40_sharpness := @Dao.Alignment.Theory.CostlyGenerativity.ChannelDominance.cycleC4StrictDominance
-def row41_flagship := @Dao.Alignment.Theory.CostlyGenerativity.ChannelDominance.regimesExhaustiveFin
-def row41_sharpness_ought := @Dao.Alignment.Theory.CostlyGenerativity.ChannelDominance.regimeCIsOughtBoundary
-def row41_sharpness_myopic := @Dao.Alignment.Theory.CostlyGenerativity.ChannelDominance.regimeCMyopicRejectsOther
-def row42_flagship := @Dao.Alignment.Theory.CostlyGenerativity.CostlyPluralism.universalSustainabilityIff
-def row42_sharpness_over := @Dao.Alignment.Theory.CostlyGenerativity.CostlyPluralism.overCostlyPluralismLosesOnCalm
-def row42_sharpness_stock := @Dao.Alignment.Theory.CostlyGenerativity.CostlyPluralism.myopicStockMaxExtinct
-def row42_sharpness_cap := @Dao.Alignment.Theory.CostlyGenerativity.CostlyPluralism.myopicCapMaxExtinct
-def row43_flagship := @Dao.Alignment.Theory.CostlyGenerativity.CostlyPluralism.pluralismIsOughtBoundary
-def row43_sharpness := @Dao.Alignment.Theory.CostlyGenerativity.CostlyPluralism.calmPrefixBlindness
+def row39Flagship := @Dao.Alignment.Theory.CostlyGenerativity.BudgetedOptions.jointBudgetFeasibleIff
+def row39SharpnessScarcity := @Dao.Alignment.Theory.CostlyGenerativity.BudgetedOptions.scarcityJointInfeasibleWitness
+def row39SharpnessEnv := @Dao.Alignment.Theory.CostlyGenerativity.BudgetedOptions.envRestrictionBreaksKeepsAndTransfer
+def row40Flagship := @Dao.Alignment.Theory.CostlyGenerativity.ChannelDominance.zeroErrorDominanceEquiv
+def row40Sharpness := @Dao.Alignment.Theory.CostlyGenerativity.ChannelDominance.cycleC4StrictDominance
+def row41Flagship := @Dao.Alignment.Theory.CostlyGenerativity.ChannelDominance.regimesExhaustiveFin
+def row41SharpnessOught := @Dao.Alignment.Theory.CostlyGenerativity.ChannelDominance.regimeCIsOughtBoundary
+def row41SharpnessMyopic := @Dao.Alignment.Theory.CostlyGenerativity.ChannelDominance.regimeCMyopicRejectsOther
+def row42Flagship := @Dao.Alignment.Theory.CostlyGenerativity.CostlyPluralism.universalSustainabilityIff
+def row42SharpnessOver := @Dao.Alignment.Theory.CostlyGenerativity.CostlyPluralism.overCostlyPluralismLosesOnCalm
+def row42SharpnessStock := @Dao.Alignment.Theory.CostlyGenerativity.CostlyPluralism.myopicStockMaxExtinct
+def row42SharpnessCap := @Dao.Alignment.Theory.CostlyGenerativity.CostlyPluralism.myopicCapMaxExtinct
+def row43Flagship := @Dao.Alignment.Theory.CostlyGenerativity.CostlyPluralism.pluralismIsOughtBoundary
+def row43Sharpness := @Dao.Alignment.Theory.CostlyGenerativity.CostlyPluralism.calmPrefixBlindness
 
 -- Module 14: Dao.Analysis.Quotients.MorphismTower (std Mathlib, zero sorryAx)
-noncomputable def row44_flagship_comp := @Dao.Analysis.Quotients.MorphismTower.StochDynHom.comp
-def row44_flagship_id := @Dao.Analysis.Quotients.MorphismTower.StochDynHom.compIdLaws
-def row44_sharpness := @Dao.Analysis.Quotients.MorphismTower.compTightnessWitness
-def row45_flagship := @Dao.Analysis.Quotients.MorphismTower.multiLevelRolloutTvBound
-def row45_sharpness := @Dao.Analysis.Quotients.MorphismTower.stochMicroPeekingBreaksMacroBound
-def row46_flagship := @Dao.Analysis.Quotients.MorphismTower.approxGuardMarginBound
-def row46_sharpness_cross := @Dao.Analysis.Quotients.MorphismTower.guardMarginCrossingWitness
-def row46_sharpness_guard := @Dao.Analysis.Quotients.MorphismTower.dropGuardPullBreaksGuardTransfer
-def row47_flagship := @Dao.Analysis.Quotients.MorphismTower.approxDeadlineShift
-def row47_sharpness := @Dao.Analysis.Quotients.MorphismTower.guardDeadlineCrossedWitness
-def row48_flagship := @Dao.Analysis.Quotients.MorphismTower.stochZeroRecoversExactQuotient
-def row48_sharpness := @Dao.Analysis.Quotients.MorphismTower.dropGuardPullBreaksGuardTransfer
-def row49_flagship := @Dao.Analysis.Quotients.MorphismTower.stochZeroRecoversFiberSplit
-def row49_sharpness := @Dao.Analysis.Quotients.MorphismTower.dropObsCommBreaksFiberSplitTransfer
-def row50_flagship_comm := @Dao.Analysis.Quotients.MorphismTower.stochZeroSupportCommutes
-def row50_flagship_lossless := @Dao.Analysis.Quotients.MorphismTower.stochZeroRecoversHistoryLossless
-def row50_sharpness := @Dao.Analysis.Quotients.MorphismTower.posEpsBreaksSupportPreservation
-def row51_flagship := @Dao.Analysis.Quotients.MorphismTower.stochZeroRecoversSurgicalQuotient
-def row51_sharpness := @Dao.Analysis.Quotients.MorphismTower.halfTvBreaksFunctionalQuotient
+noncomputable def row44FlagshipComp := @Dao.Analysis.Quotients.MorphismTower.StochDynHom.comp
+def row44FlagshipId := @Dao.Analysis.Quotients.MorphismTower.StochDynHom.compIdLaws
+def row44Sharpness := @Dao.Analysis.Quotients.MorphismTower.compTightnessWitness
+def row45Flagship := @Dao.Analysis.Quotients.MorphismTower.multiLevelRolloutTvBound
+def row45Sharpness := @Dao.Analysis.Quotients.MorphismTower.stochMicroPeekingBreaksMacroBound
+def row46Flagship := @Dao.Analysis.Quotients.MorphismTower.approxGuardMarginBound
+def row46SharpnessCross := @Dao.Analysis.Quotients.MorphismTower.guardMarginCrossingWitness
+def row46SharpnessGuard := @Dao.Analysis.Quotients.MorphismTower.dropGuardPullBreaksGuardTransfer
+def row47Flagship := @Dao.Analysis.Quotients.MorphismTower.approxDeadlineShift
+def row47Sharpness := @Dao.Analysis.Quotients.MorphismTower.guardDeadlineCrossedWitness
+def row48Flagship := @Dao.Analysis.Quotients.MorphismTower.stochZeroRecoversExactQuotient
+def row48Sharpness := @Dao.Analysis.Quotients.MorphismTower.dropGuardPullBreaksGuardTransfer
+def row49Flagship := @Dao.Analysis.Quotients.MorphismTower.stochZeroRecoversFiberSplit
+def row49Sharpness := @Dao.Analysis.Quotients.MorphismTower.dropObsCommBreaksFiberSplitTransfer
+def row50FlagshipComm := @Dao.Analysis.Quotients.MorphismTower.stochZeroSupportCommutes
+def row50FlagshipLossless := @Dao.Analysis.Quotients.MorphismTower.stochZeroRecoversHistoryLossless
+def row50Sharpness := @Dao.Analysis.Quotients.MorphismTower.posEpsBreaksSupportPreservation
+def row51Flagship := @Dao.Analysis.Quotients.MorphismTower.stochZeroRecoversSurgicalQuotient
+def row51Sharpness := @Dao.Analysis.Quotients.MorphismTower.halfTvBreaksFunctionalQuotient
 
 /-! ## Explicit Signature-Checked Conjunction Pairs (Selected Cross-Module Invariants) -/
 
