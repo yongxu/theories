@@ -72,6 +72,9 @@ import Dao.Alignment.Theory.ConcurrentHandoffBounds
 import Dao.Alignment.Theory.OpenProbeWall
 import Dao.Alignment.Theory.OpenBoundaryDiscovery
 import Dao.Alignment.Theory.VoluntaryRelease
+import Dao.Alignment.Theory.CompressionSpillover
+import Dao.Alignment.Theory.CompositionalBottleneck
+import Dao.Alignment.Theory.GenesisSeamBridge
 
 -- Alignment Governance (`0`-axiom `Init`-only)
 import Dao.Alignment.Governance.GovState
