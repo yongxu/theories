@@ -32,6 +32,8 @@ pub enum GenTok {
     RBracket, // ]
     LBrace,   // {
     RBrace,   // }
+    LAngle,   // ⟨ (U+27E8)
+    RAngle,   // ⟩ (U+27E9)
     Colon,    // : or ：
     Assign,   // :=
     FatArrow, // =>
@@ -99,6 +101,8 @@ fn is_delimiter_or_punct(c: char) -> bool {
                 | ']'
                 | '{'
                 | '}'
+                | '⟨'
+                | '⟩'
                 | ':'
                 | '：'
                 | ','
@@ -287,6 +291,8 @@ pub fn lex_general(src: &str, extra_symbols: &BTreeSet<String>) -> Result<Vec<Ge
             ']' => Some(GenTok::RBracket),
             '{' => Some(GenTok::LBrace),
             '}' => Some(GenTok::RBrace),
+            '⟨' => Some(GenTok::LAngle),
+            '⟩' => Some(GenTok::RAngle),
             ':' | '：' => Some(GenTok::Colon),
             ',' | '，' => Some(GenTok::Comma),
             '、' => Some(GenTok::Pause),
@@ -382,6 +388,7 @@ pub fn lex_general(src: &str, extra_symbols: &BTreeSet<String>) -> Result<Vec<Ge
 #[cfg(test)]
 mod tests {
     use super::*;
+    use alloc::vec;
 
     #[test]
     fn mixes_chinese_english_greek_and_math_symbols() {
@@ -404,5 +411,28 @@ mod tests {
         assert_eq!(toks[0].tok, GenTok::Ident("句曰".into()));
         assert_eq!(toks[1].tok, GenTok::Quote("自 〔a〕 经 〔f〕 至 〔b〕".into()));
         assert_eq!(toks[2].tok, GenTok::Assign);
+    }
+
+    #[test]
+    fn lexes_angle_brackets_and_underscores() {
+        let src = "⟨a, _b, _⟩=⟨_⟩";
+        let toks = lex_general(src, &BTreeSet::new()).unwrap();
+        let kinds: Vec<&GenTok> = toks.iter().map(|t| &t.tok).collect();
+        assert_eq!(
+            kinds,
+            vec![
+                &GenTok::LAngle,
+                &GenTok::Ident("a".into()),
+                &GenTok::Comma,
+                &GenTok::Ident("_b".into()),
+                &GenTok::Comma,
+                &GenTok::Ident("_".into()),
+                &GenTok::RAngle,
+                &GenTok::Sym("=".into()),
+                &GenTok::LAngle,
+                &GenTok::Ident("_".into()),
+                &GenTok::RAngle,
+            ]
+        );
     }
 }

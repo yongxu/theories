@@ -41,6 +41,7 @@ pub enum GenLevel {
 pub struct GenBinder {
     pub name: String,
     pub ty: GenTerm,
+    pub implicit: bool,
 }
 
 /// Match arm in a [`GenTerm`].
@@ -51,11 +52,24 @@ pub struct GenArm {
     pub body: GenTerm,
 }
 
+/// Justification for a step in an equational proof chain (`步证`).
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum EqJustification {
+    /// Definitional equality (omitted `由` or `由 展`).
+    DefEq,
+    /// Explicit equality proof (`由 <pf>`).
+    Proof(GenTerm),
+    /// Reversed equality proof (`由 逆 <pf>`).
+    SymProof(GenTerm),
+    /// Single-step equational rewrite (`由 换 <eq>` / `由 逆换 <eq>`).
+    Rewrite { eq: GenTerm, reverse: bool },
+}
+
 /// A step in an equational proof chain (`步证`).
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct EqStep {
     pub rhs: GenTerm,
-    pub justification: GenTerm,
+    pub justification: EqJustification,
 }
 
 /// General dependent-type surface term (extends `crate::ast::Term` with
@@ -126,6 +140,18 @@ pub enum GenTerm {
     Unpack {
         scrutinee: Box<GenTerm>,
         binders: Vec<String>,
+        body: Box<GenTerm>,
+    },
+    /// `_`, omitted binder type, or omitted `析` motive.
+    Hole,
+    /// `成(e1, e2, ...)` or `⟨e1, e2, ...⟩`: single-constructor introduction sugar.
+    Construct(Vec<GenTerm>),
+    /// `展`: definitional reflexivity.
+    Refl,
+    /// `换 <eq> 得 <body>` or `逆换 <eq> 得 <body>`: predicate transport / rewrite.
+    Rewrite {
+        eq: Box<GenTerm>,
+        reverse: bool,
         body: Box<GenTerm>,
     },
 }
@@ -476,7 +502,7 @@ fn mixfix_skeleton(parts: &[MixfixPart]) -> Vec<Option<&str>> {
 /// Collect all `GenTerm::Slot` names referenced in `t`.
 pub fn collect_slots(t: &GenTerm, out: &mut BTreeSet<String>) {
     match t {
-        GenTerm::Prop | GenTerm::Ident(_) => {}
+        GenTerm::Prop | GenTerm::Ident(_) | GenTerm::Hole | GenTerm::Refl => {}
         GenTerm::Type(l) | GenTerm::Sort(l) => collect_level_slots(l, out),
         GenTerm::Slot(s) => {
             out.insert(s.clone());
@@ -525,7 +551,15 @@ pub fn collect_slots(t: &GenTerm, out: &mut BTreeSet<String>) {
             collect_slots(start, out);
             for st in steps {
                 collect_slots(&st.rhs, out);
-                collect_slots(&st.justification, out);
+                match &st.justification {
+                    EqJustification::DefEq => {}
+                    EqJustification::Proof(pf) | EqJustification::SymProof(pf) => {
+                        collect_slots(pf, out);
+                    }
+                    EqJustification::Rewrite { eq, .. } => {
+                        collect_slots(eq, out);
+                    }
+                }
             }
         }
         GenTerm::RuleCall { args, .. } => {
@@ -535,6 +569,15 @@ pub fn collect_slots(t: &GenTerm, out: &mut BTreeSet<String>) {
         }
         GenTerm::Unpack { scrutinee, body, .. } => {
             collect_slots(scrutinee, out);
+            collect_slots(body, out);
+        }
+        GenTerm::Construct(elems) => {
+            for e in elems {
+                collect_slots(e, out);
+            }
+        }
+        GenTerm::Rewrite { eq, body, .. } => {
+            collect_slots(eq, out);
             collect_slots(body, out);
         }
     }
@@ -555,7 +598,7 @@ fn collect_level_slots(l: &GenLevel, out: &mut BTreeSet<String>) {
 /// Collect all free identifier names in `t` (for capture-avoiding substitution).
 fn free_idents(t: &GenTerm, bound: &BTreeSet<String>, out: &mut BTreeSet<String>) {
     match t {
-        GenTerm::Prop | GenTerm::Slot(_) => {}
+        GenTerm::Prop | GenTerm::Slot(_) | GenTerm::Hole | GenTerm::Refl => {}
         GenTerm::Type(l) | GenTerm::Sort(l) => free_idents_level(l, bound, out),
         GenTerm::Ident(s) => {
             if !bound.contains(s) {
@@ -619,7 +662,15 @@ fn free_idents(t: &GenTerm, bound: &BTreeSet<String>, out: &mut BTreeSet<String>
             free_idents(start, bound, out);
             for st in steps {
                 free_idents(&st.rhs, bound, out);
-                free_idents(&st.justification, bound, out);
+                match &st.justification {
+                    EqJustification::DefEq => {}
+                    EqJustification::Proof(pf) | EqJustification::SymProof(pf) => {
+                        free_idents(pf, bound, out);
+                    }
+                    EqJustification::Rewrite { eq, .. } => {
+                        free_idents(eq, bound, out);
+                    }
+                }
             }
         }
         GenTerm::RuleCall { args, .. } => {
@@ -634,6 +685,15 @@ fn free_idents(t: &GenTerm, bound: &BTreeSet<String>, out: &mut BTreeSet<String>
                 inner.insert(b.clone());
             }
             free_idents(body, &inner, out);
+        }
+        GenTerm::Construct(elems) => {
+            for e in elems {
+                free_idents(e, bound, out);
+            }
+        }
+        GenTerm::Rewrite { eq, body, .. } => {
+            free_idents(eq, bound, out);
+            free_idents(body, bound, out);
         }
     }
 }
@@ -706,6 +766,8 @@ fn subst_slots(
 ) -> GenTerm {
     match t {
         GenTerm::Prop => GenTerm::Prop,
+        GenTerm::Hole => GenTerm::Hole,
+        GenTerm::Refl => GenTerm::Refl,
         GenTerm::Type(l) => GenTerm::Type(subst_slots_level(l, env, renames, avoid)),
         GenTerm::Sort(l) => GenTerm::Sort(subst_slots_level(l, env, renames, avoid)),
         GenTerm::Ident(s) => GenTerm::Ident(renames.get(s).cloned().unwrap_or_else(|| s.clone())),
@@ -734,7 +796,7 @@ fn subst_slots(
                     renames.remove(&b.name);
                     b.name.clone()
                 };
-                new_binders.push(GenBinder { name: new_name, ty });
+                new_binders.push(GenBinder { name: new_name, ty, implicit: b.implicit });
             }
             let new_body = Box::new(subst_slots(body, env, renames, avoid));
             *renames = saved;
@@ -817,7 +879,19 @@ fn subst_slots(
                 .iter()
                 .map(|st| EqStep {
                     rhs: subst_slots(&st.rhs, env, renames, avoid),
-                    justification: subst_slots(&st.justification, env, renames, avoid),
+                    justification: match &st.justification {
+                        EqJustification::DefEq => EqJustification::DefEq,
+                        EqJustification::Proof(pf) => {
+                            EqJustification::Proof(subst_slots(pf, env, renames, avoid))
+                        }
+                        EqJustification::SymProof(pf) => {
+                            EqJustification::SymProof(subst_slots(pf, env, renames, avoid))
+                        }
+                        EqJustification::Rewrite { eq, reverse } => EqJustification::Rewrite {
+                            eq: subst_slots(eq, env, renames, avoid),
+                            reverse: *reverse,
+                        },
+                    },
                 })
                 .collect(),
         },
@@ -846,6 +920,14 @@ fn subst_slots(
             *renames = saved;
             GenTerm::Unpack { scrutinee, binders: new_bs, body }
         }
+        GenTerm::Construct(elems) => GenTerm::Construct(
+            elems.iter().map(|e| subst_slots(e, env, renames, avoid)).collect(),
+        ),
+        GenTerm::Rewrite { eq, reverse, body } => GenTerm::Rewrite {
+            eq: Box::new(subst_slots(eq, env, renames, avoid)),
+            reverse: *reverse,
+            body: Box::new(subst_slots(body, env, renames, avoid)),
+        },
     }
 }
 
@@ -892,11 +974,11 @@ pub fn fmt_gen_term(t: &GenTerm) -> String {
             format!("({})", ps.join(" → "))
         }
         GenTerm::Forall { binders, body } => {
-            let bs: Vec<String> = binders.iter().map(|b| format!("({} : {})", b.name, fmt_gen_term(&b.ty))).collect();
+            let bs: Vec<String> = binders.iter().map(fmt_gen_binder).collect();
             format!("(∀ {}, {})", bs.join(" "), fmt_gen_term(body))
         }
         GenTerm::Fun { binders, body } => {
-            let bs: Vec<String> = binders.iter().map(|b| format!("({} : {})", b.name, fmt_gen_term(&b.ty))).collect();
+            let bs: Vec<String> = binders.iter().map(fmt_gen_binder).collect();
             format!("(λ {} => {})", bs.join(" "), fmt_gen_term(body))
         }
         GenTerm::App { head, args } => {
@@ -922,7 +1004,16 @@ pub fn fmt_gen_term(t: &GenTerm) -> String {
         GenTerm::EqChain { start, steps } => {
             let mut s = format!("步证[{}", fmt_gen_term(start));
             for st in steps {
-                s.push_str(&format!(" = {} 由 {}", fmt_gen_term(&st.rhs), fmt_gen_term(&st.justification)));
+                let just = match &st.justification {
+                    EqJustification::DefEq => String::from("展"),
+                    EqJustification::Proof(pf) => fmt_gen_term(pf),
+                    EqJustification::SymProof(pf) => format!("逆 {}", fmt_gen_term(pf)),
+                    EqJustification::Rewrite { eq, reverse } => {
+                        let kw = if *reverse { "逆换" } else { "换" };
+                        format!("{} {}", kw, fmt_gen_term(eq))
+                    }
+                };
+                s.push_str(&format!(" = {} 由 {}", fmt_gen_term(&st.rhs), just));
             }
             s.push(']');
             s
@@ -934,5 +1025,23 @@ pub fn fmt_gen_term(t: &GenTerm) -> String {
         GenTerm::Unpack { scrutinee, binders, body } => {
             format!("拆 {} 得 ({}) ; {}", fmt_gen_term(scrutinee), binders.join(", "), fmt_gen_term(body))
         }
+        GenTerm::Hole => String::from("_"),
+        GenTerm::Construct(elems) => {
+            let ps: Vec<String> = elems.iter().map(fmt_gen_term).collect();
+            format!("成({})", ps.join(", "))
+        }
+        GenTerm::Refl => String::from("展"),
+        GenTerm::Rewrite { eq, reverse, body } => {
+            let kw = if *reverse { "逆换" } else { "换" };
+            format!("{} {} 得 {}", kw, fmt_gen_term(eq), fmt_gen_term(body))
+        }
+    }
+}
+
+fn fmt_gen_binder(b: &GenBinder) -> String {
+    if b.implicit {
+        format!("{{{} : {}}}", b.name, fmt_gen_term(&b.ty))
+    } else {
+        format!("({} : {})", b.name, fmt_gen_term(&b.ty))
     }
 }

@@ -34,6 +34,8 @@ pub mod oracle;
 pub mod parser;
 pub mod precedence;
 pub mod printer;
+pub mod rewrite;
+pub mod unify;
 
 pub use bundle::{
     analyze_concept_split, compare_bundles, compare_definitions, compare_definitions_with_proof,
@@ -59,8 +61,8 @@ pub use grammar_runtime::{
 };
 pub use lexer::{lex_general, GenTok, GenToken, LexError};
 pub use notation::{
-    EqStep, Fixity, GenArm, GenBinder, GenLevel, GenTerm, MixfixPart, MixfixTemplate,
-    NotationError, NotationSnapshot, NotationTable, OpNotation,
+    EqJustification, EqStep, Fixity, GenArm, GenBinder, GenLevel, GenTerm, MixfixPart,
+    MixfixTemplate, NotationError, NotationSnapshot, NotationTable, OpNotation,
 };
 pub use oracle::{
     certify_oracle_candidate, run_oracle_and_certify, CertifiedVerdict, CounterexampleOracle,
@@ -72,7 +74,9 @@ pub use precedence::{
     MAX_ASK_CHAIN_OPS,
 };
 pub use printer::{
-    render_chapter_readable, render_decl_readable, render_term_readable, render_unit_readable,
+    render_chapter_readable, render_decl_readable, render_decl_readable_with_implicits,
+    render_term_readable, render_term_readable_with_implicits, render_unit_readable,
+    render_unit_readable_with_implicits,
 };
 
 /// Compile a single general Wen document against the standard Wen C0 bootstrap.

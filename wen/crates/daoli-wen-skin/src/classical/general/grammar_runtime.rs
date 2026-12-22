@@ -1937,7 +1937,7 @@ pub const GENERAL_PARSER_RESERVED_KEYWORDS: &[&str] = &[
     // Visibility & body modifiers
     "出", "内", "透", "藏", "立",
     // Statement starters
-    "篇", "续篇", "立型", "型曰", "定义", "立定", "立据", "立公", "律曰", "立律",
+    "篇", "续篇", "引", "立型", "型曰", "定义", "立定", "立据", "立公", "律曰", "立律",
     "记法", "句曰", "定读", "推曰", "问读", "回填核对",
     // Clause / header / proof separators
     "格", "设阶", "壁", "理", "验", "愿", "闻", "运", "归", "构", "证", "证以步",
@@ -1946,6 +1946,7 @@ pub const GENERAL_PARSER_RESERVED_KEYWORDS: &[&str] = &[
     // Level & term keywords
     "凡", "存在", "函", "置", "为", "驻", "拆", "得", "理境", "型", "界",
     "省型", "省境", "省阶", "省型阶", "零", "升", "大", "极大", "推", "析",
+    "展", "换", "逆换",
 ];
 
 /// Return every distinct Han keyword (plus `.wenz` alias `令`) from the real

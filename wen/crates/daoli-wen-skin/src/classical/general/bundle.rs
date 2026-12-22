@@ -3,6 +3,7 @@
 //! surface conventions/continuations), and Independent-Author Definition
 //! Comparison (`compare_definitions`, realizing G7).
 
+use alloc::collections::BTreeMap;
 use alloc::format;
 use alloc::string::String;
 use alloc::vec::Vec;
@@ -68,15 +69,18 @@ pub struct VerifiedChapter {
     pub verbatim_chapter_source: String,
     pub notations_after: Vec<NotationSnapshot>,
     pub precedence_after: PrecedenceSnapshot,
+    pub implicits_after: BTreeMap<String, Vec<bool>>,
+    pub imported_chapters: Vec<String>,
 }
 
 /// Complete intent-preserving handoff bundle emitted by the general Wen compiler.
 ///
 /// Carries BOTH the kernel identities (`FaceId`, `RootId`, canonical ZH/EN
 /// `.wenz`) AND the verbatim human source + active surface conventions
-/// (notations, mixfix templates, precedence DAG, derived rules) so a successor
-/// can audit whether two kernel-identical handoffs silently diverged in surface
-/// meaning or continuation behavior (G2).
+/// (notations, mixfix templates, precedence DAG, derived rules, implicit
+/// parameter masks, imported chapters) so a successor can audit whether two
+/// kernel-identical handoffs silently diverged in surface meaning or
+/// continuation behavior (G2).
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct GeneralBundle {
     pub verbatim_source: String,
@@ -84,6 +88,8 @@ pub struct GeneralBundle {
     pub active_notations: Vec<NotationSnapshot>,
     pub active_precedence: PrecedenceSnapshot,
     pub active_derived_rules: Vec<DerivedRuleSnapshot>,
+    pub active_implicits: BTreeMap<String, Vec<bool>>,
+    pub imported_chapters: Vec<String>,
 }
 
 /// Itemized comparison between two [`GeneralBundle`]s.
@@ -95,11 +101,14 @@ pub struct BundleComparison {
     pub surface_conventions_equal: bool,
     /// True when both bundles produce bit-identical `FaceId` & `RootId` for every
     /// chapter YET carry divergent surface conventions (notations, precedence,
-    /// derived rules, or per-chapter convention snapshots) — the G2 hazard!
+    /// derived rules, implicit masks, imports, or per-chapter convention
+    /// snapshots) — the G2 hazard!
     pub kernel_identical_but_surface_divergent: bool,
     pub notation_diffs: Vec<String>,
     pub precedence_diffs: Vec<String>,
     pub rule_diffs: Vec<String>,
+    pub implicit_diffs: Vec<String>,
+    pub import_diffs: Vec<String>,
     pub source_differs: bool,
 }
 
@@ -158,14 +167,51 @@ pub fn compare_bundles(a: &GeneralBundle, b: &GeneralBundle) -> BundleComparison
         }
     }
 
+    let mut implicit_diffs = Vec::new();
+    for (name, mask) in &a.active_implicits {
+        match b.active_implicits.get(name) {
+            Some(other) if other == mask => {}
+            Some(_) => implicit_diffs.push(format!("隐参掩码不一致: {name}")),
+            None => implicit_diffs.push(format!("仅甲稿含隐参掩码: {name}")),
+        }
+    }
+    for name in b.active_implicits.keys() {
+        if !a.active_implicits.contains_key(name) {
+            implicit_diffs.push(format!("仅乙稿含隐参掩码: {name}"));
+        }
+    }
+
+    let mut import_diffs = Vec::new();
+    for imp in &a.imported_chapters {
+        if !b.imported_chapters.contains(imp) {
+            import_diffs.push(format!("仅甲稿引入: {imp}"));
+        }
+    }
+    for imp in &b.imported_chapters {
+        if !a.imported_chapters.contains(imp) {
+            import_diffs.push(format!("仅乙稿引入: {imp}"));
+        }
+    }
+    if import_diffs.is_empty() && a.imported_chapters != b.imported_chapters {
+        import_diffs.push(format!(
+            "引入顺序不一致: {:?} vs {:?}",
+            a.imported_chapters, b.imported_chapters
+        ));
+    }
+
     let per_chapter_conventions_equal = same_chapter_count
         && a.chapters.iter().zip(&b.chapters).all(|(x, y)| {
-            x.notations_after == y.notations_after && x.precedence_after == y.precedence_after
+            x.notations_after == y.notations_after
+                && x.precedence_after == y.precedence_after
+                && x.implicits_after == y.implicits_after
+                && x.imported_chapters == y.imported_chapters
         });
 
     let surface_conventions_equal = notation_diffs.is_empty()
         && precedence_diffs.is_empty()
         && rule_diffs.is_empty()
+        && implicit_diffs.is_empty()
+        && import_diffs.is_empty()
         && per_chapter_conventions_equal;
 
     let kernel_identical_but_surface_divergent =
@@ -180,6 +226,8 @@ pub fn compare_bundles(a: &GeneralBundle, b: &GeneralBundle) -> BundleComparison
         notation_diffs,
         precedence_diffs,
         rule_diffs,
+        implicit_diffs,
+        import_diffs,
         source_differs: a.verbatim_source != b.verbatim_source,
     }
 }

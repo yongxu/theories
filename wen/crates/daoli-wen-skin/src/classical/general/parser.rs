@@ -22,8 +22,8 @@ use crate::MAX_PARSE_DEPTH;
 
 use super::lexer::{lex_general, GenTok, GenToken};
 use super::notation::{
-    instantiate_template, EqStep, Fixity, GenArm, GenBinder, GenLevel, GenTerm, MixfixPart,
-    MixfixTemplate, NotationTable, OpNotation,
+    instantiate_template, EqJustification, EqStep, Fixity, GenArm, GenBinder, GenLevel, GenTerm,
+    MixfixPart, MixfixTemplate, NotationTable, OpNotation,
 };
 use super::precedence::{enumerate_all_groupings, Assoc, GroupTree, PrecTable};
 
@@ -62,6 +62,8 @@ pub enum Stmt {
         stratum: Option<u16>,
         is_continuation: bool,
     },
+    /// `引 <name>。`: module/file import statement.
+    Import(String),
     /// `立型` / `型曰`: inductive type declaration.
     Ind {
         reach: Reach,
@@ -150,6 +152,7 @@ pub fn split_statements(src: &str) -> Result<Vec<(usize, &str)>, ParseError> {
     let mut paren = 0usize;
     let mut bracket = 0usize;
     let mut brace = 0usize;
+    let mut angle = 0usize;
     let mut quote_depth = 0usize;
     let mut in_str = false;
 
@@ -221,7 +224,15 @@ pub fn split_statements(src: &str) -> Result<Vec<(usize, &str)>, ParseError> {
                 brace = brace.saturating_sub(1);
                 i += 1;
             }
-            '。' if paren == 0 && bracket == 0 && brace == 0 => {
+            '⟨' => {
+                angle += 1;
+                i += c.len_utf8();
+            }
+            '⟩' => {
+                angle = angle.saturating_sub(1);
+                i += c.len_utf8();
+            }
+            '。' if paren == 0 && bracket == 0 && brace == 0 && angle == 0 => {
                 let end = i + c.len_utf8();
                 let slice = src[start..end].trim();
                 if !slice.is_empty() {
@@ -456,7 +467,15 @@ fn collect_idents(t: &GenTerm, out: &mut BTreeSet<String>) {
             collect_idents(start, out);
             for st in steps {
                 collect_idents(&st.rhs, out);
-                collect_idents(&st.justification, out);
+                match &st.justification {
+                    EqJustification::DefEq => {}
+                    EqJustification::Proof(pf) | EqJustification::SymProof(pf) => {
+                        collect_idents(pf, out);
+                    }
+                    EqJustification::Rewrite { eq, .. } => {
+                        collect_idents(eq, out);
+                    }
+                }
             }
         }
         GenTerm::RuleCall { args, .. } => {
@@ -468,7 +487,22 @@ fn collect_idents(t: &GenTerm, out: &mut BTreeSet<String>) {
             collect_idents(scrutinee, out);
             collect_idents(body, out);
         }
-        GenTerm::Prop | GenTerm::Type(_) | GenTerm::Sort(_) | GenTerm::Slot(_) | GenTerm::Inst { .. } => {}
+        GenTerm::Construct(elems) => {
+            for e in elems {
+                collect_idents(e, out);
+            }
+        }
+        GenTerm::Rewrite { eq, body, .. } => {
+            collect_idents(eq, out);
+            collect_idents(body, out);
+        }
+        GenTerm::Prop
+        | GenTerm::Type(_)
+        | GenTerm::Sort(_)
+        | GenTerm::Slot(_)
+        | GenTerm::Inst { .. }
+        | GenTerm::Hole
+        | GenTerm::Refl => {}
     }
 }
 
@@ -629,6 +663,9 @@ impl<'a> Parser<'a> {
         if self.eat_ident("续篇") {
             return self.parse_chapter(true);
         }
+        if self.eat_ident("引") || self.eat_ident("import") {
+            return self.parse_import();
+        }
         if self.eat_ident("立型") || self.eat_ident("型曰") || self.eat_ident("inductive") {
             return self.parse_ind(reach, explicit_body.unwrap_or(BodyKind::Shown));
         }
@@ -663,7 +700,7 @@ impl<'a> Parser<'a> {
         self.err(
             "E-GEN-SYNTAX",
             format!(
-                "未识别的句首 {:?}（支持：篇/续篇/立型/定义/律曰/记法/句曰/定读/推曰/问读/回填核对）",
+                "未识别的句首 {:?}（支持：篇/续篇/引/立型/定义/律曰/记法/句曰/定读/推曰/问读/回填核对）",
                 self.peek()
             ),
         )
@@ -712,6 +749,56 @@ impl<'a> Parser<'a> {
             None
         };
         Ok(Stmt::Chapter { id, zh_label, en_label, stratum, is_continuation })
+    }
+
+    fn parse_import(&mut self) -> R<Stmt> {
+        let target = match self.peek() {
+            Some(GenTok::Quote(s)) | Some(GenTok::Str(s)) => {
+                let s = s.clone();
+                self.i += 1;
+                s
+            }
+            Some(GenTok::Ident(_)) => {
+                let mut id = self.expect_ident("引入模块名")?;
+                loop {
+                    let sep = if self.eat_sym("/") {
+                        '/'
+                    } else if self.eat_sym("-") {
+                        '-'
+                    } else {
+                        break;
+                    };
+                    id.push(sep);
+                    match self.peek() {
+                        Some(GenTok::Ident(s)) => {
+                            id.push_str(s);
+                            self.i += 1;
+                        }
+                        Some(GenTok::Nat(n)) => {
+                            id.push_str(&format!("{n}"));
+                            self.i += 1;
+                        }
+                        other => {
+                            return self.err(
+                                "E-GEN-SYNTAX",
+                                format!("模块路径「{}」后期望标识或数字，实得 {:?}", sep, other),
+                            );
+                        }
+                    }
+                }
+                id
+            }
+            other => {
+                return self.err(
+                    "E-GEN-SYNTAX",
+                    format!("引后须跟模块名或引文路径，实得 {:?}", other),
+                );
+            }
+        };
+        if target.trim().is_empty() {
+            return self.err("E-GEN-SYNTAX", "引的模块名不能为空");
+        }
+        Ok(Stmt::Import(target))
     }
 
     fn parse_optional_univs(&mut self) -> R<Vec<String>> {
@@ -777,16 +864,22 @@ impl<'a> Parser<'a> {
         Ok(walls)
     }
 
-    /// Parse zero or more explicit parameter groups: `(x : T) (y z : U)` or `[x : T]`.
+    /// Parse zero or more parameter groups: `(x : T)`, `(a b : T)`, `(a, b : T)`,
+    /// implicit `{x : T}`, `{a b : T}`, `{a, b : T}`, or `[x : T]`.
     fn parse_param_list(&mut self) -> R<Vec<GenBinder>> {
         let mut out = Vec::new();
         loop {
             if self.at(&GenTok::LParen) && self.looks_like_binder_group(GenTok::LParen, GenTok::RParen) {
                 self.i += 1;
-                out.extend(self.parse_binder_group_inner(GenTok::RParen)?);
+                out.extend(self.parse_binder_group_inner(GenTok::RParen, false)?);
+            } else if self.at(&GenTok::LBrace)
+                && self.looks_like_binder_group(GenTok::LBrace, GenTok::RBrace)
+            {
+                self.i += 1;
+                out.extend(self.parse_binder_group_inner(GenTok::RBrace, true)?);
             } else if self.at(&GenTok::LBracket) {
                 self.i += 1;
-                out.extend(self.parse_binder_group_inner(GenTok::RBracket)?);
+                out.extend(self.parse_binder_group_inner(GenTok::RBracket, false)?);
             } else {
                 break;
             }
@@ -794,7 +887,102 @@ impl<'a> Parser<'a> {
         Ok(out)
     }
 
-    /// Look ahead from an opening delimiter (`(` or `[`) to see if it contains `<ident>+ : ...`.
+    fn is_non_binder_ident(s: &str) -> bool {
+        matches!(
+            s,
+            "构" | "ctor"
+                | "证" | "证以步" | "proof"
+                | "由" | "by"
+                | "止" | "为" | "in" | "归" | "于" | "名" | "得" | "as"
+                | "凡" | "forall" | "存在" | "exists" | "函" | "fun"
+                | "置" | "let" | "驻" | "fix"
+                | "步证" | "起" | "拆" | "unpack"
+                | "析" | "match" | "换" | "逆换" | "展"
+                | "理境" | "Prop" | "型" | "Type" | "界" | "Sort"
+                | "省型" | "省境" | "推" | "apply_rule"
+        )
+    }
+
+    /// True if tokens from `self.i` form a non-empty run of bare binder identifiers
+    /// immediately followed by `,` (for `∀ x, body` / `∃ x y, body`).
+    fn has_untyped_binder_tail(&self) -> bool {
+        let mut j = self.i;
+        let mut count = 0usize;
+        while let Some(tk) = self.toks.get(j) {
+            match &tk.tok {
+                GenTok::Ident(s) if !Self::is_non_binder_ident(s) => {
+                    count += 1;
+                    j += 1;
+                }
+                GenTok::Comma if count > 0 => return true,
+                _ => return false,
+            }
+        }
+        false
+    }
+
+    /// Parse binders for `∀`/`∃`, allowing typed groups (`(...)`, `{...}`, `[...]`)
+    /// and bare untyped names followed by `,` (`∀ x, body`, `∃ x y, body`).
+    fn parse_quant_binders(&mut self) -> R<Vec<GenBinder>> {
+        let mut out = Vec::new();
+        loop {
+            if self.at(&GenTok::LParen) && self.looks_like_binder_group(GenTok::LParen, GenTok::RParen) {
+                self.i += 1;
+                out.extend(self.parse_binder_group_inner(GenTok::RParen, false)?);
+            } else if self.at(&GenTok::LBrace)
+                && self.looks_like_binder_group(GenTok::LBrace, GenTok::RBrace)
+            {
+                self.i += 1;
+                out.extend(self.parse_binder_group_inner(GenTok::RBrace, true)?);
+            } else if self.at(&GenTok::LBracket) {
+                self.i += 1;
+                out.extend(self.parse_binder_group_inner(GenTok::RBracket, false)?);
+            } else if matches!(self.peek(), Some(GenTok::Ident(s)) if !Self::is_non_binder_ident(s))
+                && self.has_untyped_binder_tail()
+            {
+                while let Some(GenTok::Ident(s)) = self.peek() {
+                    if Self::is_non_binder_ident(s) {
+                        break;
+                    }
+                    let name = s.clone();
+                    self.i += 1;
+                    out.push(GenBinder { name, ty: GenTerm::Hole, implicit: false });
+                }
+                break;
+            } else {
+                break;
+            }
+        }
+        Ok(out)
+    }
+
+    /// Parse binders for `λ`/`fun`/`函`, allowing typed groups (`(...)`, `{...}`, `[...]`)
+    /// and bare untyped names (`λ x => body`, `λ x y => body`, `函 x => body`).
+    fn parse_lambda_binders(&mut self) -> R<Vec<GenBinder>> {
+        let mut out = Vec::new();
+        loop {
+            if self.at(&GenTok::LParen) && self.looks_like_binder_group(GenTok::LParen, GenTok::RParen) {
+                self.i += 1;
+                out.extend(self.parse_binder_group_inner(GenTok::RParen, false)?);
+            } else if self.at(&GenTok::LBrace)
+                && self.looks_like_binder_group(GenTok::LBrace, GenTok::RBrace)
+            {
+                self.i += 1;
+                out.extend(self.parse_binder_group_inner(GenTok::RBrace, true)?);
+            } else if self.at(&GenTok::LBracket) {
+                self.i += 1;
+                out.extend(self.parse_binder_group_inner(GenTok::RBracket, false)?);
+            } else if matches!(self.peek(), Some(GenTok::Ident(s)) if !Self::is_non_binder_ident(s)) {
+                let name = self.expect_ident("参数名")?;
+                out.push(GenBinder { name, ty: GenTerm::Hole, implicit: false });
+            } else {
+                break;
+            }
+        }
+        Ok(out)
+    }
+
+    /// Look ahead from an opening delimiter (`(`, `{`, or `[`) to see if it contains `<ident>+ : ...`.
     fn looks_like_binder_group(&self, open: GenTok, close: GenTok) -> bool {
         if self.peek() != Some(&open) {
             return false;
@@ -807,7 +995,7 @@ impl<'a> Parser<'a> {
                     count += 1;
                     j += 1;
                 }
-                GenTok::Pause => {
+                GenTok::Pause | GenTok::Comma => {
                     j += 1;
                 }
                 GenTok::Colon if count > 0 => {
@@ -833,11 +1021,23 @@ impl<'a> Parser<'a> {
         false
     }
 
-    fn parse_binder_group_inner(&mut self, close: GenTok) -> R<Vec<GenBinder>> {
+    fn parse_binder_group_inner(&mut self, close: GenTok, implicit: bool) -> R<Vec<GenBinder>> {
         let mut names = Vec::new();
+        let mut seen = BTreeSet::new();
         while matches!(self.peek(), Some(GenTok::Ident(_))) {
-            names.push(self.expect_ident("参数名")?);
-            self.eat(&GenTok::Pause);
+            let name = self.expect_ident("参数名")?;
+            if name != "_" && !seen.insert(name.clone()) {
+                return self.err(
+                    "E-GEN-SYNTAX",
+                    format!("绑定组内参数名「{}」重复", name),
+                );
+            }
+            names.push(name);
+            if self.eat(&GenTok::Comma) || self.eat(&GenTok::Pause) {
+                if !matches!(self.peek(), Some(GenTok::Ident(_))) {
+                    return self.err("E-GEN-SYNTAX", "绑定组逗号/顿号后缺少参数名");
+                }
+            }
         }
         if names.is_empty() {
             return self.err("E-GEN-SYNTAX", "绑定组中缺少参数名");
@@ -845,7 +1045,10 @@ impl<'a> Parser<'a> {
         self.expect(&GenTok::Colon, "`:`")?;
         let ty = self.parse_expr_until(&[close.clone()])?;
         self.expect(&close, "闭合括号")?;
-        Ok(names.into_iter().map(|name| GenBinder { name, ty: ty.clone() }).collect())
+        Ok(names
+            .into_iter()
+            .map(|name| GenBinder { name, ty: ty.clone(), implicit })
+            .collect())
     }
 
     fn parse_ind(&mut self, reach: Reach, body_kind: BodyKind) -> R<Stmt> {
@@ -914,6 +1117,8 @@ impl<'a> Parser<'a> {
                     self.expect(&GenTok::RBrace, "`}`")?;
                 }
                 c
+            } else if self.at_ident("起") {
+                self.parse_eq_chain()?
             } else {
                 self.parse_expr_until(&[GenTok::Stop])?
             }
@@ -921,22 +1126,67 @@ impl<'a> Parser<'a> {
         Ok(Stmt::Theorem { reach, body_kind, name, univs, walls, params, ty, proof })
     }
 
-    /// Parse `起 e0 = e1 由 pf1 = e2 由 pf2 ... 止`.
+    fn is_eq_step_end_at(&self, idx: usize) -> bool {
+        match self.toks.get(idx).map(|t| &t.tok) {
+            None | Some(GenTok::Stop | GenTok::RBrace) => true,
+            Some(GenTok::Ident(s)) if s == "止" => true,
+            Some(GenTok::Sym(s)) if s == "=" => true,
+            _ => false,
+        }
+    }
+
+    /// Parse `起 e0 = e1 [由 (展 | 逆 <pf> | 换 <eq> | 逆换 <eq> | <pf>)] ... 止`.
     fn parse_eq_chain(&mut self) -> R<GenTerm> {
         self.expect_kw_ident("起", "步证起点「起」")?;
         let start = self.parse_expr_until_sym_or(&["="], &[GenTok::Stop, GenTok::RBrace])?;
         let mut steps = Vec::new();
         while self.eat_sym("=") {
-            let rhs = self.parse_expr_until_ident_or(&["由", "by"], &[GenTok::Stop, GenTok::RBrace])?;
-            if !self.eat_ident("由") && !self.eat_ident("by") {
-                return self.err("E-GEN-SYNTAX", "步证每步须以「由 <证明项>」给出根据");
-            }
-            let pf = self.parse_expr_until_ident_or_sym(&["止"], &["="], &[GenTok::Stop, GenTok::RBrace])?;
-            steps.push(EqStep { rhs, justification: pf });
+            let rhs = self.parse_expr_until_ident_or_sym(
+                &["由", "by", "止"],
+                &["="],
+                &[GenTok::Stop, GenTok::RBrace],
+            )?;
+            let justification = if self.eat_ident("由") || self.eat_ident("by") {
+                if self.at_ident("展") && self.is_eq_step_end_at(self.i + 1) {
+                    self.i += 1;
+                    EqJustification::DefEq
+                } else if self.eat_ident("逆换") {
+                    let eq = self.parse_expr_until_ident_or_sym(
+                        &["止"],
+                        &["="],
+                        &[GenTok::Stop, GenTok::RBrace],
+                    )?;
+                    EqJustification::Rewrite { eq, reverse: true }
+                } else if self.eat_ident("换") {
+                    let eq = self.parse_expr_until_ident_or_sym(
+                        &["止"],
+                        &["="],
+                        &[GenTok::Stop, GenTok::RBrace],
+                    )?;
+                    EqJustification::Rewrite { eq, reverse: false }
+                } else if self.eat_ident("逆") {
+                    let pf = self.parse_expr_until_ident_or_sym(
+                        &["止"],
+                        &["="],
+                        &[GenTok::Stop, GenTok::RBrace],
+                    )?;
+                    EqJustification::SymProof(pf)
+                } else {
+                    let pf = self.parse_expr_until_ident_or_sym(
+                        &["止"],
+                        &["="],
+                        &[GenTok::Stop, GenTok::RBrace],
+                    )?;
+                    EqJustification::Proof(pf)
+                }
+            } else {
+                EqJustification::DefEq
+            };
+            steps.push(EqStep { rhs, justification });
         }
         self.expect_kw_ident("止", "步证终点「止」")?;
         if steps.is_empty() {
-            return self.err("E-GEN-SYNTAX", "步证至少须包含一步「= <右式> 由 <根据>」");
+            return self.err("E-GEN-SYNTAX", "步证至少须包含一步「= <右式> [由 <根据>]」");
         }
         Ok(GenTerm::EqChain { start: Box::new(start), steps })
     }
@@ -1270,20 +1520,20 @@ impl<'a> Parser<'a> {
         stop_idents: &[&str],
         stop_syms: &[&str],
     ) -> R<GenTerm> {
-        // 1. Binder forms: ∀ / 凡, λ / fun / 函, let / 置, fix / 驻, 步证
+        // 1. Binder forms: ∀ / 凡, ∃ / 存在, λ / fun / 函, let / 置, fix / 驻, 步证 / 起, 换 / 逆换, 拆
         if self.eat(&GenTok::Forall) || self.eat_ident("凡") || self.eat_ident("forall") {
-            let binders = self.parse_param_list()?;
+            let binders = self.parse_quant_binders()?;
             if binders.is_empty() {
-                return self.err("E-GEN-SYNTAX", "∀/凡 后须至少有一个参数组，如 `(x : T)`");
+                return self.err("E-GEN-SYNTAX", "∀/凡 后须至少有一个参数组或绑定名，如 `(x : T)`、`{x : T}` 或 `x,`");
             }
             self.eat(&GenTok::Comma);
             let body = self.parse_expr_bounded(stops, stop_idents, stop_syms)?;
             return Ok(GenTerm::Forall { binders, body: Box::new(body) });
         }
         if self.eat(&GenTok::Exists) || self.eat_ident("存在") || self.eat_ident("exists") {
-            let binders = self.parse_param_list()?;
+            let binders = self.parse_quant_binders()?;
             if binders.is_empty() {
-                return self.err("E-GEN-SYNTAX", "∃/存在 后须至少有一个参数组，如 `(x : T)`");
+                return self.err("E-GEN-SYNTAX", "∃/存在 后须至少有一个参数组或绑定名，如 `(x : T)`、`{x : T}` 或 `x,`");
             }
             self.eat(&GenTok::Comma);
             let body = self.parse_expr_bounded(stops, stop_idents, stop_syms)?;
@@ -1303,9 +1553,9 @@ impl<'a> Parser<'a> {
             return Ok(folded);
         }
         if self.eat(&GenTok::Lambda) || self.eat_ident("fun") || self.eat_ident("函") {
-            let binders = self.parse_param_list()?;
+            let binders = self.parse_lambda_binders()?;
             if binders.is_empty() {
-                return self.err("E-GEN-SYNTAX", "λ/函 后须至少有一个参数组，如 `(x : T)`");
+                return self.err("E-GEN-SYNTAX", "λ/函 后须至少有一个参数组或绑定名，如 `(x : T)` 或 `x`");
             }
             if !self.eat(&GenTok::FatArrow) && !self.eat(&GenTok::MapsTo) {
                 self.eat(&GenTok::Comma);
@@ -1352,10 +1602,37 @@ impl<'a> Parser<'a> {
             }
             return Ok(c);
         }
+        if self.at_ident("起") {
+            return self.parse_eq_chain();
+        }
+        if self.eat_ident("换") {
+            let eq = self.parse_expr_slice_until_ident(stops, &["得"], "换")?;
+            if !self.eat_ident("得") {
+                return self.err("E-GEN-SYNTAX", "换 后须写「得 <目标项>」");
+            }
+            let body = self.parse_expr_bounded(stops, stop_idents, stop_syms)?;
+            return Ok(GenTerm::Rewrite {
+                eq: Box::new(eq),
+                reverse: false,
+                body: Box::new(body),
+            });
+        }
+        if self.eat_ident("逆换") {
+            let eq = self.parse_expr_slice_until_ident(stops, &["得"], "逆换")?;
+            if !self.eat_ident("得") {
+                return self.err("E-GEN-SYNTAX", "逆换 后须写「得 <目标项>」");
+            }
+            let body = self.parse_expr_bounded(stops, stop_idents, stop_syms)?;
+            return Ok(GenTerm::Rewrite {
+                eq: Box::new(eq),
+                reverse: true,
+                body: Box::new(body),
+            });
+        }
         if self.eat_ident("拆") || self.eat_ident("unpack") {
-            let scrutinee = self.parse_unpack_scrutinee(stops)?;
+            let scrutinee = self.parse_expr_slice_until_ident(stops, &["得", "as"], "拆/unpack")?;
             if !self.eat_ident("得") && !self.eat_ident("as") {
-                return self.err("E-GEN-SYNTAX", "拆/unpack 后须写「得 (a, b, ...)」");
+                return self.err("E-GEN-SYNTAX", "拆/unpack 后须写「得 (a, ...)」");
             }
             self.expect(&GenTok::LParen, "`(`")?;
             let mut binders = Vec::new();
@@ -1366,8 +1643,8 @@ impl<'a> Parser<'a> {
                 }
             }
             self.expect(&GenTok::RParen, "`)`")?;
-            if binders.len() < 2 {
-                return self.err("E-GEN-SYNTAX", "拆/unpack 至少须绑定两个名字（如 `(a, b)`）");
+            if binders.is_empty() {
+                return self.err("E-GEN-SYNTAX", "拆/unpack 至少须绑定一个名字（如 `(a)` 或 `(a, b)`）");
             }
             if !self.eat(&GenTok::Semi) && !self.eat(&GenTok::FatArrow) && !self.eat(&GenTok::MapsTo) {
                 self.eat(&GenTok::Comma);
@@ -1380,8 +1657,11 @@ impl<'a> Parser<'a> {
             });
         }
 
-        // Dependent arrow or maps-to shorthand: `(x : A) → B` or `(x : A) ↦ body`
-        if self.at(&GenTok::LParen) && self.looks_like_binder_group(GenTok::LParen, GenTok::RParen) {
+        // Dependent arrow or maps-to shorthand: `(x : A) → B`, `{x : A} → B`, or `(x : A) ↦ body`
+        if (self.at(&GenTok::LParen) && self.looks_like_binder_group(GenTok::LParen, GenTok::RParen))
+            || (self.at(&GenTok::LBrace)
+                && self.looks_like_binder_group(GenTok::LBrace, GenTok::RBrace))
+        {
             let save = self.i;
             let binders = self.parse_param_list()?;
             if self.eat(&GenTok::Arrow) {
@@ -1443,14 +1723,19 @@ impl<'a> Parser<'a> {
         self.parse_arrow_expr(stops, stop_idents, stop_syms)
     }
 
-    /// Parse the scrutinee of `拆 <scrutinee> 得 (a, b, ...)` by slicing tokens
-    /// strictly up to the matching top-level `得` / `as` token so juxtaposition
-    /// application never swallows `得` as an argument.
-    fn parse_unpack_scrutinee(&mut self, stops: &[GenTok]) -> R<GenTerm> {
+    /// Parse a sub-expression by slicing tokens strictly up to a matching
+    /// top-level delimiter keyword (e.g., `得` / `as` in `拆` or `得` in `换`/`逆换`)
+    /// so juxtaposition application never swallows the delimiter keyword as an argument.
+    fn parse_expr_slice_until_ident(
+        &mut self,
+        stops: &[GenTok],
+        stop_idents: &[&str],
+        label: &str,
+    ) -> R<GenTerm> {
         let start = self.i;
-        let end = self.find_span_end(stops, &["得", "as"], &[]);
+        let end = self.find_span_end(stops, stop_idents, &[]);
         if start >= end {
-            return self.err("E-GEN-SYNTAX", "拆/unpack 后缺少待拆解对象");
+            return self.err("E-GEN-SYNTAX", format!("{label} 后缺少表达式"));
         }
         let mut sub = Parser {
             src: self.src,
@@ -1464,12 +1749,12 @@ impl<'a> Parser<'a> {
             depth: self.depth + 1,
             allow_slots: self.allow_slots,
         };
-        let scrut = sub.parse_expr_bounded(&[], &[], &[])?;
+        let expr = sub.parse_expr_bounded(&[], &[], &[])?;
         if sub.i != end {
-            return self.err("E-GEN-SYNTAX", "拆/unpack 待拆解对象未完整解析");
+            return self.err("E-GEN-SYNTAX", format!("{label} 表达式未完整解析"));
         }
         self.i = end;
-        Ok(scrut)
+        Ok(expr)
     }
 
     /// Find the token index where the current expression span terminates at top-level delimiter depth 0.
@@ -1478,9 +1763,10 @@ impl<'a> Parser<'a> {
         let mut p = 0usize;
         let mut b = 0usize;
         let mut c = 0usize;
+        let mut a = 0usize;
         while j < self.toks.len() {
             let tk = &self.toks[j].tok;
-            if p == 0 && b == 0 && c == 0 {
+            if p == 0 && b == 0 && c == 0 && a == 0 {
                 if stops.contains(tk) {
                     break;
                 }
@@ -1511,6 +1797,13 @@ impl<'a> Parser<'a> {
                         break;
                     }
                     c -= 1;
+                }
+                GenTok::LAngle => a += 1,
+                GenTok::RAngle => {
+                    if a == 0 {
+                        break;
+                    }
+                    a -= 1;
                 }
                 _ => {}
             }
@@ -1619,8 +1912,9 @@ impl<'a> Parser<'a> {
                     let mut p = 0usize;
                     let mut b = 0usize;
                     let mut c = 0usize;
+                    let mut a = 0usize;
                     for j in cur..end {
-                        if j > cur && p == 0 && b == 0 && c == 0
+                        if j > cur && p == 0 && b == 0 && c == 0 && a == 0
                             && token_lit(&self.toks[j].tok) == Some(next_lit.as_str())
                         {
                             acc.push((slot.clone(), cur, j));
@@ -1637,6 +1931,8 @@ impl<'a> Parser<'a> {
                             GenTok::RBracket => b = b.saturating_sub(1),
                             GenTok::LBrace => c += 1,
                             GenTok::RBrace => c = c.saturating_sub(1),
+                            GenTok::LAngle => a += 1,
+                            GenTok::RAngle => a = a.saturating_sub(1),
                             _ => {}
                         }
                     }
@@ -1807,6 +2103,7 @@ impl<'a> Parser<'a> {
                 GenTok::RParen
                 | GenTok::RBracket
                 | GenTok::RBrace
+                | GenTok::RAngle
                 | GenTok::Comma
                 | GenTok::Pause
                 | GenTok::Semi
@@ -1831,8 +2128,8 @@ impl<'a> Parser<'a> {
                     "构" | "ctor" | "证" | "证以步" | "proof" | "由" | "by" | "止" | "为" | "in" | "归" | "于" | "名"
                 )
             }
-            Some(GenTok::LParen | GenTok::Slot(_) | GenTok::Nat(_)) => true,
-            Some(GenTok::LBracket | GenTok::LBrace | GenTok::Str(_) | GenTok::Quote(_) | GenTok::At) => false,
+            Some(GenTok::LParen | GenTok::LAngle | GenTok::At | GenTok::Slot(_) | GenTok::Nat(_)) => true,
+            Some(GenTok::LBracket | GenTok::LBrace | GenTok::Str(_) | GenTok::Quote(_)) => false,
         }
     }
 
@@ -1879,9 +2176,52 @@ impl<'a> Parser<'a> {
                 self.expect(&GenTok::RParen, "`)`")?;
                 Ok(inner)
             }
+            Some(GenTok::At) => {
+                self.i += 1;
+                let name = self.expect_ident("显式项名")?;
+                Ok(GenTerm::Inst { name, levels: Vec::new() })
+            }
+            Some(GenTok::LAngle) => {
+                self.i += 1;
+                if self.at(&GenTok::RAngle) {
+                    return self.err("E-GEN-SYNTAX", "构造简写 `⟨...⟩` 不能为空");
+                }
+                let mut elems = Vec::new();
+                loop {
+                    elems.push(self.parse_expr_until(&[GenTok::Comma, GenTok::RAngle])?);
+                    if !self.eat(&GenTok::Comma) {
+                        break;
+                    }
+                }
+                self.expect(&GenTok::RAngle, "`⟩`")?;
+                Ok(GenTerm::Construct(elems))
+            }
             Some(GenTok::Ident(s)) => {
                 let word = s.clone();
                 match word.as_str() {
+                    "_" => {
+                        self.i += 1;
+                        Ok(GenTerm::Hole)
+                    }
+                    "展" => {
+                        self.i += 1;
+                        Ok(GenTerm::Refl)
+                    }
+                    "成" if matches!(self.toks.get(self.i + 1).map(|t| &t.tok), Some(GenTok::LParen)) => {
+                        self.i += 2;
+                        if self.at(&GenTok::RParen) {
+                            return self.err("E-GEN-SYNTAX", "构造简写 `成(...)` 不能为空");
+                        }
+                        let mut elems = Vec::new();
+                        loop {
+                            elems.push(self.parse_expr_until(&[GenTok::Comma, GenTok::RParen])?);
+                            if !self.eat(&GenTok::Comma) {
+                                break;
+                            }
+                        }
+                        self.expect(&GenTok::RParen, "`)`")?;
+                        Ok(GenTerm::Construct(elems))
+                    }
                     "理境" | "Prop" => {
                         self.i += 1;
                         Ok(GenTerm::Prop)
@@ -1942,11 +2282,15 @@ impl<'a> Parser<'a> {
                     }
                     "析" | "match" => {
                         self.i += 1;
-                        let scrutinee = self.parse_expr_until_ident_or(&["归"], &[GenTok::Colon])?;
-                        if !self.eat_ident("归") {
-                            self.expect(&GenTok::Colon, "`:` 或「归」")?;
-                        }
-                        let motive = self.parse_expr_until(&[GenTok::LBrace])?;
+                        let scrutinee = self.parse_expr_until_ident_or(
+                            &["归"],
+                            &[GenTok::Colon, GenTok::LBrace],
+                        )?;
+                        let motive = if self.eat_ident("归") || self.eat(&GenTok::Colon) {
+                            self.parse_expr_until(&[GenTok::LBrace])?
+                        } else {
+                            GenTerm::Hole
+                        };
                         self.expect(&GenTok::LBrace, "`{`")?;
                         let mut arms = Vec::new();
                         while !self.at(&GenTok::RBrace) {
@@ -2010,5 +2354,182 @@ impl<'a> Parser<'a> {
             }
             other => self.err("E-GEN-SYNTAX", format!("期望表达式原子，实得 {:?}", other)),
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::classical::general::notation::fmt_gen_term;
+
+    fn parse_one(src: &str) -> R<Stmt> {
+        let notations = NotationTable::new();
+        let prec = PrecTable::new();
+        let known = BTreeSet::new();
+        parse_statement(src, 0, &notations, &prec, &known)
+    }
+
+    #[test]
+    fn parses_import_variants() {
+        assert_eq!(parse_one("引 通用记法。").unwrap(), Stmt::Import("通用记法".into()));
+        assert_eq!(parse_one("引 「通用记法」。").unwrap(), Stmt::Import("通用记法".into()));
+        assert_eq!(parse_one("引 \"a/b.gwen\"。").unwrap(), Stmt::Import("a/b.gwen".into()));
+        assert_eq!(parse_one("引 foo/bar-1。").unwrap(), Stmt::Import("foo/bar-1".into()));
+        assert_eq!(parse_one("引。").unwrap_err().code, "E-GEN-SYNTAX");
+        assert_eq!(parse_one("引 \"\"。").unwrap_err().code, "E-GEN-SYNTAX");
+    }
+
+    #[test]
+    fn parses_implicit_and_multi_name_binders_and_rejects_malformed() {
+        let s = parse_one("定义 f {α : Type} {a, b : α} (c d : α) (e, f' : α) : α := a。").unwrap();
+        let Stmt::Def { params, .. } = s else { panic!("expected Def") };
+        assert_eq!(params.len(), 7);
+        assert!(params[0].implicit && params[0].name == "α");
+        assert!(params[1].implicit && params[1].name == "a");
+        assert!(params[2].implicit && params[2].name == "b");
+        assert!(!params[3].implicit && params[3].name == "c");
+        assert!(!params[4].implicit && params[4].name == "d");
+        assert!(!params[5].implicit && params[5].name == "e");
+        assert!(!params[6].implicit && params[6].name == "f'");
+
+        // Duplicate non-wildcard binder inside one group rejected
+        assert_eq!(parse_one("定义 g (a a : 数) : 数 := a。").unwrap_err().code, "E-GEN-SYNTAX");
+        assert_eq!(parse_one("定义 g {a, a : 数} : 数 := a。").unwrap_err().code, "E-GEN-SYNTAX");
+        // Trailing comma before colon rejected
+        assert_eq!(parse_one("定义 g (a, : 数) : 数 := a。").unwrap_err().code, "E-GEN-SYNTAX");
+        // Wildcard repetition allowed
+        assert!(parse_one("定义 g (_ _ : 数) : 数 := 0。").is_ok());
+        // Implicit dependent arrow in term position
+        let s2 = parse_one("定义 id_ty : 型 := {α : 型} → α → α。").unwrap();
+        let Stmt::Def { value: Some(v), .. } = s2 else { panic!("expected value") };
+        assert_eq!(fmt_gen_term(&v), "(∀ {α : (Type 0)}, (α → α))");
+    }
+
+    #[test]
+    fn parses_untyped_lambda_and_quantifier_binders() {
+        let s = parse_one("定义 f : T := λ x y => x。").unwrap();
+        let Stmt::Def { value: Some(v), .. } = s else { panic!() };
+        assert_eq!(fmt_gen_term(&v), "(λ (x : _) (y : _) => x)");
+
+        let s = parse_one("定义 g : T := 函 x => x。").unwrap();
+        let Stmt::Def { value: Some(v), .. } = s else { panic!() };
+        assert_eq!(fmt_gen_term(&v), "(λ (x : _) => x)");
+
+        let s = parse_one("定义 p : T := ∀ x y, P x y。").unwrap();
+        let Stmt::Def { value: Some(v), .. } = s else { panic!() };
+        assert_eq!(fmt_gen_term(&v), "(∀ (x : _) (y : _), (P x y))");
+
+        let s = parse_one("定义 q : T := ∃ x, P x。").unwrap();
+        let Stmt::Def { value: Some(v), .. } = s else { panic!() };
+        assert!(matches!(v, GenTerm::App { .. }));
+        assert!(fmt_gen_term(&v).contains("(λ (x : _) => (P x))"));
+
+        // Mixed implicit + untyped
+        let s = parse_one("定义 r : T := ∀ {α : Type} x, P α x。").unwrap();
+        let Stmt::Def { value: Some(v), .. } = s else { panic!() };
+        assert_eq!(fmt_gen_term(&v), "(∀ {α : (Type 0)} (x : _), (P α x))");
+    }
+
+    #[test]
+    fn parses_construct_hole_refl_rewrite_and_explicit_at() {
+        let s = parse_one("定义 c1 : T := 成(a, b, c)。").unwrap();
+        let Stmt::Def { value: Some(v), .. } = s else { panic!() };
+        assert_eq!(
+            v,
+            GenTerm::Construct(vec![
+                GenTerm::Ident("a".into()),
+                GenTerm::Ident("b".into()),
+                GenTerm::Ident("c".into()),
+            ])
+        );
+        assert_eq!(fmt_gen_term(&v), "成(a, b, c)");
+
+        let s = parse_one("定义 c2 : T := ⟨a, b⟩。").unwrap();
+        let Stmt::Def { value: Some(v), .. } = s else { panic!() };
+        assert_eq!(
+            v,
+            GenTerm::Construct(vec![GenTerm::Ident("a".into()), GenTerm::Ident("b".into())])
+        );
+
+        // Application with angle-bracket construct arg
+        let s = parse_one("定义 c3 : T := f ⟨a, b⟩。").unwrap();
+        let Stmt::Def { value: Some(v), .. } = s else { panic!() };
+        assert!(matches!(v, GenTerm::App { .. }));
+
+        // Standalone 成 not followed by `(` remains an ordinary identifier
+        let s = parse_one("定义 c4 : T := 成 x。").unwrap();
+        let Stmt::Def { value: Some(v), .. } = s else { panic!() };
+        assert!(matches!(v, GenTerm::App { head, .. } if matches!(&*head, GenTerm::Ident(n) if n == "成")));
+
+        // Empty constructs rejected
+        assert_eq!(parse_one("定义 e1 : T := 成()。").unwrap_err().code, "E-GEN-SYNTAX");
+        assert_eq!(parse_one("定义 e2 : T := ⟨⟩。").unwrap_err().code, "E-GEN-SYNTAX");
+
+        // Hole & _x identifier distinction
+        let s = parse_one("定义 h : T := f _ _x。").unwrap();
+        let Stmt::Def { value: Some(GenTerm::App { args, .. }), .. } = s else { panic!() };
+        assert_eq!(args, vec![GenTerm::Hole, GenTerm::Ident("_x".into())]);
+
+        // Refl
+        let s = parse_one("律曰 r : T := 展。").unwrap();
+        let Stmt::Theorem { proof, .. } = s else { panic!() };
+        assert_eq!(proof, GenTerm::Refl);
+
+        // Rewrite / reverse rewrite
+        let s = parse_one("律曰 rw1 : P := 换 h x 得 pf。").unwrap();
+        let Stmt::Theorem { proof, .. } = s else { panic!() };
+        assert!(matches!(proof, GenTerm::Rewrite { reverse: false, .. }));
+        assert_eq!(fmt_gen_term(&proof), "换 (h x) 得 pf");
+
+        let s = parse_one("律曰 rw2 : P := 逆换 h 得 pf。").unwrap();
+        let Stmt::Theorem { proof, .. } = s else { panic!() };
+        assert!(matches!(proof, GenTerm::Rewrite { reverse: true, .. }));
+        assert_eq!(fmt_gen_term(&proof), "逆换 h 得 pf");
+
+        // Missing 得 rejected
+        assert_eq!(parse_one("律曰 rw3 : P := 换 h。").unwrap_err().code, "E-GEN-SYNTAX");
+
+        // Bare `@name` explicit escape
+        let s = parse_one("定义 ex : T := @foo a b。").unwrap();
+        let Stmt::Def { value: Some(GenTerm::App { head, args }), .. } = s else { panic!() };
+        assert_eq!(*head, GenTerm::Inst { name: "foo".into(), levels: vec![] });
+        assert_eq!(args.len(), 2);
+
+        let s = parse_one("定义 ex2 : T := g @foo。").unwrap();
+        let Stmt::Def { value: Some(GenTerm::App { args, .. }), .. } = s else { panic!() };
+        assert_eq!(args, vec![GenTerm::Inst { name: "foo".into(), levels: vec![] }]);
+    }
+
+    #[test]
+    fn parses_match_without_motive_and_eq_chain_forms() {
+        // Match omitting `归 <motive>`
+        let s = parse_one("定义 m : T := 析 x { | C (a) => a | D => b }。").unwrap();
+        let Stmt::Def { value: Some(GenTerm::Match { motive, arms, .. }), .. } = s else { panic!() };
+        assert_eq!(*motive, GenTerm::Hole);
+        assert_eq!(arms.len(), 2);
+
+        // Unpack with 1 binder accepted at surface parse layer; 0 binders rejected
+        let s = parse_one("定义 u1 : T := 拆 x 得 (a); a。").unwrap();
+        let Stmt::Def { value: Some(GenTerm::Unpack { binders, .. }), .. } = s else { panic!() };
+        assert_eq!(binders, vec!["a"]);
+        assert_eq!(parse_one("定义 u0 : T := 拆 x 得 (); a。").unwrap_err().code, "E-GEN-SYNTAX");
+
+        // Direct `起 ... 止` without `步证`, plus every EqJustification form
+        let src = "律曰 ch : T := 起 a = b = c 由 展 = d 由 逆 h1 = e 由 换 h2 = f 由 逆换 h3 = g 由 pf 止。";
+        let s = parse_one(src).unwrap();
+        let Stmt::Theorem { proof: GenTerm::EqChain { steps, .. }, .. } = s else { panic!() };
+        assert_eq!(steps.len(), 6);
+        assert_eq!(steps[0].justification, EqJustification::DefEq);
+        assert_eq!(steps[1].justification, EqJustification::DefEq);
+        assert_eq!(steps[2].justification, EqJustification::SymProof(GenTerm::Ident("h1".into())));
+        assert_eq!(
+            steps[3].justification,
+            EqJustification::Rewrite { eq: GenTerm::Ident("h2".into()), reverse: false }
+        );
+        assert_eq!(
+            steps[4].justification,
+            EqJustification::Rewrite { eq: GenTerm::Ident("h3".into()), reverse: true }
+        );
+        assert_eq!(steps[5].justification, EqJustification::Proof(GenTerm::Ident("pf".into())));
     }
 }

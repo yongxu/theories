@@ -7,6 +7,7 @@
 //! surface notation/precedence conventions (G2 drift detection), never prose-to-
 //! Lean semantic fidelity claims.
 
+use alloc::collections::BTreeMap;
 use alloc::string::String;
 use alloc::vec::Vec;
 
@@ -95,6 +96,24 @@ fn hash_derived_rules(h: &mut Sha256, rules: &[DerivedRuleSnapshot]) {
             }
             None => h.update(&[0]),
         }
+    }
+}
+
+fn hash_implicits(h: &mut Sha256, implicits: &BTreeMap<String, Vec<bool>>) {
+    h.update(&(implicits.len() as u64).to_le_bytes());
+    for (name, mask) in implicits {
+        hash_str(h, name);
+        h.update(&(mask.len() as u64).to_le_bytes());
+        for &b in mask {
+            h.update(&[u8::from(b)]);
+        }
+    }
+}
+
+fn hash_imports(h: &mut Sha256, imports: &[String]) {
+    h.update(&(imports.len() as u64).to_le_bytes());
+    for s in imports {
+        hash_str(h, s);
     }
 }
 
@@ -340,6 +359,23 @@ impl JsonWriter {
         self.push_raw("}");
     }
 
+    fn push_implicits(&mut self, implicits: &BTreeMap<String, Vec<bool>>) {
+        let mut first = true;
+        self.push_raw("{");
+        for (name, mask) in implicits {
+            self.push_key(&mut first, name);
+            self.push_raw("[");
+            for (i, &b) in mask.iter().enumerate() {
+                if i > 0 {
+                    self.out.push(',');
+                }
+                self.push_bool(b);
+            }
+            self.push_raw("]");
+        }
+        self.push_raw("}");
+    }
+
     fn push_chapter(&mut self, ch: &VerifiedChapter) {
         let mut first = true;
         self.push_raw("{");
@@ -387,6 +423,10 @@ impl JsonWriter {
         self.push_notations(&ch.notations_after);
         self.push_key(&mut first, "precedence_after");
         self.push_precedence(&ch.precedence_after);
+        self.push_key(&mut first, "implicits_after");
+        self.push_implicits(&ch.implicits_after);
+        self.push_key(&mut first, "imported_chapters");
+        self.push_str_slice(&ch.imported_chapters);
         self.push_raw("}");
     }
 }
@@ -402,11 +442,27 @@ impl GeneralBundle {
         hash_notations(&mut h, &self.active_notations);
         hash_precedence(&mut h, &self.active_precedence);
         hash_derived_rules(&mut h, &self.active_derived_rules);
+        if !self.active_implicits.is_empty() {
+            h.update(b"IMPLICITS_V1");
+            hash_implicits(&mut h, &self.active_implicits);
+        }
+        if !self.imported_chapters.is_empty() {
+            h.update(b"IMPORTS_V1");
+            hash_imports(&mut h, &self.imported_chapters);
+        }
         h.update(&(self.chapters.len() as u64).to_le_bytes());
         for ch in &self.chapters {
             hash_str(&mut h, &ch.id);
             hash_notations(&mut h, &ch.notations_after);
             hash_precedence(&mut h, &ch.precedence_after);
+            if !ch.implicits_after.is_empty() {
+                h.update(b"IMPLICITS_V1");
+                hash_implicits(&mut h, &ch.implicits_after);
+            }
+            if !ch.imported_chapters.is_empty() {
+                h.update(b"IMPORTS_V1");
+                hash_imports(&mut h, &ch.imported_chapters);
+            }
         }
         h.finalize()
     }
@@ -441,6 +497,10 @@ impl GeneralBundle {
         w.push_precedence(&self.active_precedence);
         w.push_key(&mut first, "active_derived_rules");
         w.push_derived_rules(&self.active_derived_rules);
+        w.push_key(&mut first, "active_implicits");
+        w.push_implicits(&self.active_implicits);
+        w.push_key(&mut first, "imported_chapters");
+        w.push_str_slice(&self.imported_chapters);
         w.push_raw("}");
         w.finish()
     }
@@ -471,6 +531,10 @@ impl BundleComparison {
         w.push_str_slice(&self.precedence_diffs);
         w.push_key(&mut first, "rule_diffs");
         w.push_str_slice(&self.rule_diffs);
+        w.push_key(&mut first, "implicit_diffs");
+        w.push_str_slice(&self.implicit_diffs);
+        w.push_key(&mut first, "import_diffs");
+        w.push_str_slice(&self.import_diffs);
         w.push_key(&mut first, "source_differs");
         w.push_bool(self.source_differs);
         w.push_raw("}");

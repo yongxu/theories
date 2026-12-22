@@ -22,7 +22,7 @@ use super::notation::{GenTerm, MixfixPart, MixfixTemplate, NotationTable};
 use super::precedence::{Assoc, PrecTable};
 
 /// Render an admitted [`VerifiedChapter`] into readable general Wen text using
-/// its saved active notations and precedence rules.
+/// its saved active notations, precedence rules, and implicit parameter masks.
 pub fn render_chapter_readable(
     chapter: &VerifiedChapter,
     notations: &NotationTable,
@@ -32,7 +32,16 @@ pub fn render_chapter_readable(
         .map_err(|e| GeneralError::new("E-GEN-PRINT", 0, format!("解析单元回印失败: {e}")))?;
     let mut out = Vec::with_capacity(units.len());
     for u in &units {
-        out.push(render_unit_readable(u, notations, prec));
+        if !chapter.implicits_after.is_empty() {
+            out.push(render_unit_readable_with_implicits(
+                u,
+                notations,
+                prec,
+                &chapter.implicits_after,
+            ));
+        } else {
+            out.push(render_unit_readable(u, notations, prec));
+        }
     }
     Ok(out.join("\n\n"))
 }
@@ -42,6 +51,27 @@ pub fn render_unit_readable(
     unit: &UnitAst,
     notations: &NotationTable,
     prec: &PrecTable,
+) -> String {
+    render_unit_readable_inner(unit, notations, prec, None)
+}
+
+/// Render a [`UnitAst`] into readable general Wen text, using `implicits` both
+/// to format declaration headers with `{x : T}` and to hide implicit call-site
+/// arguments in declaration types, constructor fields, and bodies.
+pub fn render_unit_readable_with_implicits(
+    unit: &UnitAst,
+    notations: &NotationTable,
+    prec: &PrecTable,
+    implicits: &BTreeMap<String, Vec<bool>>,
+) -> String {
+    render_unit_readable_inner(unit, notations, prec, Some(implicits))
+}
+
+fn render_unit_readable_inner(
+    unit: &UnitAst,
+    notations: &NotationTable,
+    prec: &PrecTable,
+    implicits: Option<&BTreeMap<String, Vec<bool>>>,
 ) -> String {
     let mut lines = Vec::new();
     let mut hdr = format!("篇 {} 「{}」 「{}」", unit.id, unit.zh_label, unit.en_label);
@@ -53,13 +83,38 @@ pub fn render_unit_readable(
 
     for d in &unit.decls {
         lines.push(String::new());
-        lines.push(render_decl_readable(d, notations, prec));
+        let mask = implicits
+            .and_then(|m| m.get(&d.name.zh).or_else(|| m.get(&d.name.en)))
+            .map(Vec::as_slice)
+            .unwrap_or(&[]);
+        lines.push(render_decl_readable_inner(d, mask, notations, prec, implicits));
     }
     lines.join("\n")
 }
 
 /// Render a single [`DeclAst`] into readable general Wen syntax.
 pub fn render_decl_readable(d: &DeclAst, notations: &NotationTable, prec: &PrecTable) -> String {
+    render_decl_readable_with_implicits(d, &[], notations, prec)
+}
+
+/// Render a single [`DeclAst`] into readable general Wen syntax, formatting
+/// binders with `implicit_mask[i] == true` as `{name : ty}`.
+pub fn render_decl_readable_with_implicits(
+    d: &DeclAst,
+    implicit_mask: &[bool],
+    notations: &NotationTable,
+    prec: &PrecTable,
+) -> String {
+    render_decl_readable_inner(d, implicit_mask, notations, prec, None)
+}
+
+fn render_decl_readable_inner(
+    d: &DeclAst,
+    implicit_mask: &[bool],
+    notations: &NotationTable,
+    prec: &PrecTable,
+    implicits: Option<&BTreeMap<String, Vec<bool>>>,
+) -> String {
     let mut out = String::new();
     if d.reach == Reach::In {
         out.push_str("内 ");
@@ -108,15 +163,17 @@ pub fn render_decl_readable(d: &DeclAst, notations: &NotationTable, prec: &PrecT
             .collect();
         out.push_str(&format!(" 壁 ({})", ws.join(" ")));
     }
-    for b in &d.params {
-        out.push_str(&format!(
-            " ({} : {})",
-            b.name,
-            render_term_readable(&b.ty, notations, prec)
-        ));
+    for (i, b) in d.params.iter().enumerate() {
+        let is_imp = implicit_mask.get(i).copied().unwrap_or(false);
+        let ty_s = render_term_prec(&b.ty, notations, prec, ParentCtx::Bp(0), implicits);
+        if is_imp {
+            out.push_str(&format!(" {{{} : {}}}", b.name, ty_s));
+        } else {
+            out.push_str(&format!(" ({} : {})", b.name, ty_s));
+        }
     }
     out.push_str(" : ");
-    out.push_str(&render_term_readable(&d.ty, notations, prec));
+    out.push_str(&render_term_prec(&d.ty, notations, prec, ParentCtx::Bp(0), implicits));
 
     if d.role == Role::Ti {
         for c in &d.ctors {
@@ -130,11 +187,11 @@ pub fn render_decl_readable(d: &DeclAst, notations: &NotationTable, prec: &PrecT
                 out.push_str(&format!(
                     " ({} : {})",
                     f.name,
-                    render_term_readable(&f.ty, notations, prec)
+                    render_term_prec(&f.ty, notations, prec, ParentCtx::Bp(0), implicits)
                 ));
             }
             out.push_str(" : ");
-            out.push_str(&render_term_readable(&c.ret, notations, prec));
+            out.push_str(&render_term_prec(&c.ret, notations, prec, ParentCtx::Bp(0), implicits));
         }
         out.push('。');
         return out;
@@ -146,7 +203,7 @@ pub fn render_decl_readable(d: &DeclAst, notations: &NotationTable, prec: &PrecT
         } else {
             out.push_str(" :=\n  ");
         }
-        out.push_str(&render_term_readable(val, notations, prec));
+        out.push_str(&render_term_prec(val, notations, prec, ParentCtx::Bp(0), implicits));
     }
     out.push('。');
     out
@@ -155,7 +212,18 @@ pub fn render_decl_readable(d: &DeclAst, notations: &NotationTable, prec: &PrecT
 /// Render a [`Term`] into readable general Wen syntax, matching active simple
 /// author-defined infix/prefix/postfix/mixfix notations when unambiguous.
 pub fn render_term_readable(t: &Term, notations: &NotationTable, prec: &PrecTable) -> String {
-    render_term_prec(t, notations, prec, ParentCtx::Bp(0))
+    render_term_prec(t, notations, prec, ParentCtx::Bp(0), None)
+}
+
+/// Render a [`Term`] into readable general Wen syntax, hiding implicit
+/// call-site arguments according to `implicits`.
+pub fn render_term_readable_with_implicits(
+    t: &Term,
+    notations: &NotationTable,
+    prec: &PrecTable,
+    implicits: &BTreeMap<String, Vec<bool>>,
+) -> String {
+    render_term_prec(t, notations, prec, ParentCtx::Bp(0), Some(implicits))
 }
 
 #[derive(Clone, Copy)]
@@ -396,6 +464,7 @@ fn try_render_unpack(
     notations: &NotationTable,
     prec: &PrecTable,
     ctx: ParentCtx<'_>,
+    implicits: Option<&BTreeMap<String, Vec<bool>>>,
 ) -> Option<String> {
     if args.len() != 5 {
         return None;
@@ -416,10 +485,10 @@ fn try_render_unpack(
     }
     let s = format!(
         "拆 {} 得 ({}, {}); {}",
-        render_term_prec(&args[4], notations, prec, ParentCtx::Bp(0)),
+        render_term_prec(&args[4], notations, prec, ParentCtx::Bp(0), implicits),
         b0,
         b1,
-        render_term_prec(body, notations, prec, ParentCtx::Bp(0))
+        render_term_prec(body, notations, prec, ParentCtx::Bp(0), implicits)
     );
     Some(wrap_for_ctx(s, ctx, prec, None, 10))
 }
@@ -429,6 +498,7 @@ fn render_term_prec(
     notations: &NotationTable,
     prec: &PrecTable,
     ctx: ParentCtx<'_>,
+    implicits: Option<&BTreeMap<String, Vec<bool>>>,
 ) -> String {
     if let Some(n) = try_peano_nat(t) {
         return format!("{n}");
@@ -449,9 +519,9 @@ fn render_term_prec(
         Term::Arrow { doms, cod } => {
             let mut parts: Vec<String> = doms
                 .iter()
-                .map(|d| render_term_prec(d, notations, prec, ParentCtx::Bp(25)))
+                .map(|d| render_term_prec(d, notations, prec, ParentCtx::Bp(25), implicits))
                 .collect();
-            parts.push(render_term_prec(cod, notations, prec, ParentCtx::Bp(15)));
+            parts.push(render_term_prec(cod, notations, prec, ParentCtx::Bp(15), implicits));
             wrap_for_ctx(parts.join(" → "), ctx, prec, None, 20)
         }
         Term::Forall { binders, body } => {
@@ -461,14 +531,14 @@ fn render_term_prec(
                     format!(
                         "({} : {})",
                         b.name,
-                        render_term_prec(&b.ty, notations, prec, ParentCtx::Bp(0))
+                        render_term_prec(&b.ty, notations, prec, ParentCtx::Bp(0), implicits)
                     )
                 })
                 .collect();
             let s = format!(
                 "∀ {}, {}",
                 bs.join(" "),
-                render_term_prec(body, notations, prec, ParentCtx::Bp(0))
+                render_term_prec(body, notations, prec, ParentCtx::Bp(0), implicits)
             );
             wrap_for_ctx(s, ctx, prec, None, 10)
         }
@@ -479,14 +549,14 @@ fn render_term_prec(
                     format!(
                         "({} : {})",
                         b.name,
-                        render_term_prec(&b.ty, notations, prec, ParentCtx::Bp(0))
+                        render_term_prec(&b.ty, notations, prec, ParentCtx::Bp(0), implicits)
                     )
                 })
                 .collect();
             let s = format!(
                 "{} ↦ {}",
                 bs.join(" "),
-                render_term_prec(body, notations, prec, ParentCtx::Bp(0))
+                render_term_prec(body, notations, prec, ParentCtx::Bp(0), implicits)
             );
             wrap_for_ctx(s, ctx, prec, None, 10)
         }
@@ -494,9 +564,9 @@ fn render_term_prec(
             let s = format!(
                 "置 {} : {} := {} ; {}",
                 name,
-                render_term_prec(ty, notations, prec, ParentCtx::Bp(0)),
-                render_term_prec(val, notations, prec, ParentCtx::Bp(0)),
-                render_term_prec(body, notations, prec, ParentCtx::Bp(0))
+                render_term_prec(ty, notations, prec, ParentCtx::Bp(0), implicits),
+                render_term_prec(val, notations, prec, ParentCtx::Bp(0), implicits),
+                render_term_prec(body, notations, prec, ParentCtx::Bp(0), implicits)
             );
             wrap_for_ctx(s, ctx, prec, None, 10)
         }
@@ -504,8 +574,8 @@ fn render_term_prec(
             let s = format!(
                 "驻 ({} : {}) => {}",
                 name,
-                render_term_prec(ty, notations, prec, ParentCtx::Bp(0)),
-                render_term_prec(body, notations, prec, ParentCtx::Bp(0))
+                render_term_prec(ty, notations, prec, ParentCtx::Bp(0), implicits),
+                render_term_prec(body, notations, prec, ParentCtx::Bp(0), implicits)
             );
             wrap_for_ctx(s, ctx, prec, None, 10)
         }
@@ -517,21 +587,21 @@ fn render_term_prec(
                         "| {} ({}) => {}",
                         a.ctor,
                         a.binders.join(" "),
-                        render_term_prec(&a.body, notations, prec, ParentCtx::Bp(0))
+                        render_term_prec(&a.body, notations, prec, ParentCtx::Bp(0), implicits)
                     )
                 })
                 .collect();
             let s = format!(
                 "析 {} 归 ({}) {{ {} }}",
-                render_term_prec(scrutinee, notations, prec, ParentCtx::Bp(0)),
-                render_term_prec(motive, notations, prec, ParentCtx::Bp(0)),
+                render_term_prec(scrutinee, notations, prec, ParentCtx::Bp(0), implicits),
+                render_term_prec(motive, notations, prec, ParentCtx::Bp(0), implicits),
                 as_.join(" ")
             );
             wrap_for_ctx(s, ctx, prec, None, 80)
         }
         Term::App { head, args } => {
             // Recognize non-dependent `有归`/`合归` eliminations back into `拆 s 得 (a, b); body`.
-            if let Some(unpacked) = try_render_unpack(head, args, notations, prec, ctx) {
+            if let Some(unpacked) = try_render_unpack(head, args, notations, prec, ctx, implicits) {
                 return unpacked;
             }
             if args.len() == 2 {
@@ -544,8 +614,8 @@ fn render_term_prec(
                                 let s = format!(
                                     "∃ ({} : {}), {}",
                                     b.name,
-                                    render_term_prec(&b.ty, notations, prec, ParentCtx::Bp(0)),
-                                    render_term_prec(body, notations, prec, ParentCtx::Bp(0))
+                                    render_term_prec(&b.ty, notations, prec, ParentCtx::Bp(0), implicits),
+                                    render_term_prec(body, notations, prec, ParentCtx::Bp(0), implicits)
                                 );
                                 return wrap_for_ctx(s, ctx, prec, None, 10);
                             }
@@ -561,16 +631,16 @@ fn render_term_prec(
                             if d1.len() == 1 && d2.len() == 1 && d1[0] == **c2 && d2[0] == **c1 {
                                 let s = format!(
                                     "{} ↔ {}",
-                                    render_term_prec(&d1[0], notations, prec, ParentCtx::Bp(28)),
-                                    render_term_prec(c1, notations, prec, ParentCtx::Bp(28))
+                                    render_term_prec(&d1[0], notations, prec, ParentCtx::Bp(28), implicits),
+                                    render_term_prec(c1, notations, prec, ParentCtx::Bp(28), implicits)
                                 );
                                 return wrap_for_ctx(s, ctx, prec, Some("↔"), 25);
                             }
                         }
                         let s = format!(
                             "{} ∧ {}",
-                            render_term_prec(&args[0], notations, prec, ParentCtx::Bp(35)),
-                            render_term_prec(&args[1], notations, prec, ParentCtx::Bp(30))
+                            render_term_prec(&args[0], notations, prec, ParentCtx::Bp(35), implicits),
+                            render_term_prec(&args[1], notations, prec, ParentCtx::Bp(30), implicits)
                         );
                         return wrap_for_ctx(s, ctx, prec, Some("∧"), 30);
                     }
@@ -578,16 +648,16 @@ fn render_term_prec(
                     if hname == "数加" || hname == "Nat.add" {
                         let s = format!(
                             "{} + {}",
-                            render_term_prec(&args[0], notations, prec, ParentCtx::Bp(50)),
-                            render_term_prec(&args[1], notations, prec, ParentCtx::Bp(51))
+                            render_term_prec(&args[0], notations, prec, ParentCtx::Bp(50), implicits),
+                            render_term_prec(&args[1], notations, prec, ParentCtx::Bp(51), implicits)
                         );
                         return wrap_for_ctx(s, ctx, prec, Some("+"), 50);
                     }
                     if hname == "数乘" || hname == "Nat.mul" {
                         let s = format!(
                             "{} × {}",
-                            render_term_prec(&args[0], notations, prec, ParentCtx::Bp(60)),
-                            render_term_prec(&args[1], notations, prec, ParentCtx::Bp(61))
+                            render_term_prec(&args[0], notations, prec, ParentCtx::Bp(60), implicits),
+                            render_term_prec(&args[1], notations, prec, ParentCtx::Bp(61), implicits)
                         );
                         return wrap_for_ctx(s, ctx, prec, Some("×"), 60);
                     }
@@ -602,14 +672,16 @@ fn render_term_prec(
                                 &args[0],
                                 notations,
                                 prec,
-                                ParentCtx::InfixLeft { parent_op: sym }
+                                ParentCtx::InfixLeft { parent_op: sym },
+                                implicits,
                             ),
                             sym,
                             render_term_prec(
                                 &args[1],
                                 notations,
                                 prec,
-                                ParentCtx::InfixRight { parent_op: sym }
+                                ParentCtx::InfixRight { parent_op: sym },
+                                implicits,
                             )
                         );
                         return wrap_for_ctx(s, ctx, prec, Some(sym), 45);
@@ -622,8 +694,8 @@ fn render_term_prec(
                     if hname == "同" || hname == "Eq" {
                         let s = format!(
                             "{} = {}",
-                            render_term_prec(&args[1], notations, prec, ParentCtx::Bp(41)),
-                            render_term_prec(&args[2], notations, prec, ParentCtx::Bp(41))
+                            render_term_prec(&args[1], notations, prec, ParentCtx::Bp(41), implicits),
+                            render_term_prec(&args[2], notations, prec, ParentCtx::Bp(41), implicits)
                         );
                         return wrap_for_ctx(s, ctx, prec, Some("="), 40);
                     }
@@ -635,7 +707,7 @@ fn render_term_prec(
                     if hname == "非" || hname == "Not" {
                         let s = format!(
                             "¬{}",
-                            render_term_prec(&args[0], notations, prec, ParentCtx::Bp(75))
+                            render_term_prec(&args[0], notations, prec, ParentCtx::Bp(75), implicits)
                         );
                         return wrap_for_ctx(s, ctx, prec, None, 70);
                     }
@@ -645,14 +717,14 @@ fn render_term_prec(
                         let s = format!(
                             "{} {}",
                             sym,
-                            render_term_prec(&args[0], notations, prec, ParentCtx::Bp(75))
+                            render_term_prec(&args[0], notations, prec, ParentCtx::Bp(75), implicits)
                         );
                         return wrap_for_ctx(s, ctx, prec, None, 70);
                     }
                     if let Some(sym) = match_author_postfix(notations, hname) {
                         let s = format!(
                             "{} {}",
-                            render_term_prec(&args[0], notations, prec, ParentCtx::Bp(82)),
+                            render_term_prec(&args[0], notations, prec, ParentCtx::Bp(82), implicits),
                             sym
                         );
                         return wrap_for_ctx(s, ctx, prec, None, 80);
@@ -678,6 +750,7 @@ fn render_term_prec(
                                     notations,
                                     prec,
                                     ParentCtx::Bp(inner_bp),
+                                    implicits,
                                 ));
                             }
                         }
@@ -685,13 +758,25 @@ fn render_term_prec(
                     return wrap_for_ctx(parts.join(" "), ctx, prec, None, 45);
                 }
             }
-            // General application.
+            // General application (suppress explicit `(@ name u...)` and omit implicit args).
+            let imp_mask = implicits.and_then(|m| head_name(head).and_then(|n| m.get(n)));
             let mut parts = Vec::with_capacity(1 + args.len());
-            parts.push(render_term_prec(head, notations, prec, ParentCtx::Bp(85)));
-            for a in args {
-                parts.push(render_term_prec(a, notations, prec, ParentCtx::Bp(90)));
+            if let (Some(_), Some(hname)) = (imp_mask, head_name(head)) {
+                parts.push(String::from(hname));
+            } else {
+                parts.push(render_term_prec(head, notations, prec, ParentCtx::Bp(85), implicits));
             }
-            wrap_for_ctx(parts.join(" "), ctx, prec, None, 85)
+            for (i, a) in args.iter().enumerate() {
+                if imp_mask.and_then(|m| m.get(i)) == Some(&true) {
+                    continue;
+                }
+                parts.push(render_term_prec(a, notations, prec, ParentCtx::Bp(90), implicits));
+            }
+            if imp_mask.is_some() && parts.len() == 1 {
+                parts.pop().unwrap_or_default()
+            } else {
+                wrap_for_ctx(parts.join(" "), ctx, prec, None, 85)
+            }
         }
     }
 }

@@ -31,10 +31,15 @@ use super::bundle::{
     DerivedRuleSnapshot, GeneralBundle, ReadingClass, ReadingEntry, ReadingReport, VerifiedChapter,
 };
 use super::notation::{
-    collect_slots, fmt_gen_term, instantiate_template, GenBinder, GenLevel, GenTerm, NotationTable,
+    collect_slots, fmt_gen_term, instantiate_template, EqJustification, GenBinder, GenLevel,
+    GenTerm, NotationTable,
 };
 use super::parser::{parse_statement, split_statements, GenCtorDecl, ParseError, Stmt};
 use super::precedence::PrecTable;
+use super::rewrite::{plan_rewrite, plan_transport, EqCombinators};
+use super::unify::{
+    inspect_single_ctor, plan_construct_arity, ConstructPlan, MetaCtx, ULevel, UTm,
+};
 
 /// Standard Wen C0 bootstrap corpus (`LogicPrimitives`, `Prod`/`Sigma`, `Nat`, `Scale`).
 pub const BOOTSTRAP_WENZ: &str = include_str!("../../../../../wen-native/00_c0_bootstrap.wenz");
@@ -112,6 +117,33 @@ struct ChapterDraft {
 /// notations (`记法`/`句曰`), precedence DAG (`定读`), and derived inference
 /// rules (`推曰`) faithfully across chapters (`续篇`), making silent fallback
 /// to built-in conventions structurally impossible.
+/// Built-in opt-in notation prelude activated strictly by `引 通用记法。`.
+const STD_NOTATION_PRELUDE: &str = "\
+记法 中缀 〔a〕 = 〔b〕 := (@ 同 省阶(〔a〕)) 省型(〔a〕) 〔a〕 〔b〕。
+记法 前缀 ¬ 〔P〕 := 非 〔P〕。
+记法 中缀 〔P〕 ∧ 〔Q〕 := 合 〔P〕 〔Q〕。
+记法 中缀 〔P〕 ∨ 〔Q〕 := 分命 〔P〕 〔Q〕。
+记法 中缀 〔P〕 ↔ 〔Q〕 := 合 (〔P〕 → 〔Q〕) (〔Q〕 → 〔P〕)。
+记法 中缀 〔a〕 ≤ 〔b〕 := 不逾 〔a〕 〔b〕。
+记法 中缀 〔a〕 < 〔b〕 := 严小 〔a〕 〔b〕。
+记法 中缀 〔a〕 + 〔b〕 := 数加 〔a〕 〔b〕。
+定读 + 先于 =。
+定读 + 先于 ≤。
+定读 + 先于 <。
+定读 = 先于 ∧。
+定读 ≤ 先于 ∧。
+定读 < 先于 ∧。
+定读 ∧ 先于 ∨。
+定读 ∨ 先于 ↔。
+定读 + 左结合。
+定读 ∧ 右结合。
+定读 ∨ 右结合。
+定读 = 不结合。
+定读 ≤ 不结合。
+定读 < 不结合。
+定读 ↔ 不结合。
+";
+
 pub struct GeneralSession {
     with_bootstrap: bool,
     store: Store<Xing, WenLiLaw>,
@@ -119,6 +151,8 @@ pub struct GeneralSession {
     notations: NotationTable,
     prec: PrecTable,
     derived_rules: BTreeMap<String, DerivedRule>,
+    implicits: BTreeMap<String, Vec<bool>>,
+    imported_chapters: Vec<String>,
     known_words: BTreeSet<String>,
     chapters: Vec<VerifiedChapter>,
     verbatim_sources: Vec<String>,
@@ -141,6 +175,8 @@ impl GeneralSession {
             notations: NotationTable::new(),
             prec: PrecTable::new(),
             derived_rules: BTreeMap::new(),
+            implicits: BTreeMap::new(),
+            imported_chapters: Vec::new(),
             known_words,
             chapters: Vec::new(),
             verbatim_sources: Vec::new(),
@@ -157,6 +193,8 @@ impl GeneralSession {
             notations: NotationTable::new(),
             prec: PrecTable::new(),
             derived_rules: BTreeMap::new(),
+            implicits: BTreeMap::new(),
+            imported_chapters: Vec::new(),
             known_words: BTreeSet::new(),
             chapters: Vec::new(),
             verbatim_sources: Vec::new(),
@@ -208,6 +246,14 @@ impl GeneralSession {
         &self.derived_rules
     }
 
+    pub fn implicits(&self) -> &BTreeMap<String, Vec<bool>> {
+        &self.implicits
+    }
+
+    pub fn imported_chapters(&self) -> &[String] {
+        &self.imported_chapters
+    }
+
     pub fn chapters(&self) -> &[VerifiedChapter] {
         &self.chapters
     }
@@ -220,6 +266,8 @@ impl GeneralSession {
         let saved_notations = self.notations.clone();
         let saved_prec = self.prec.clone();
         let saved_rules = self.derived_rules.clone();
+        let saved_implicits = self.implicits.clone();
+        let saved_imports = self.imported_chapters.clone();
         let saved_words = self.known_words.clone();
         let saved_chapters_len = self.chapters.len();
         let saved_verbatim_len = self.verbatim_sources.len();
@@ -231,6 +279,8 @@ impl GeneralSession {
             self.notations = saved_notations;
             self.prec = saved_prec;
             self.derived_rules = saved_rules;
+            self.implicits = saved_implicits;
+            self.imported_chapters = saved_imports;
             self.known_words = saved_words;
             self.fillback_counter = saved_fb;
             self.verbatim_sources.truncate(saved_verbatim_len);
@@ -350,12 +400,48 @@ impl GeneralSession {
             active_notations: self.notations.snapshot(),
             active_precedence: self.prec.snapshot(),
             active_derived_rules,
+            active_implicits: self.implicits.clone(),
+            imported_chapters: self.imported_chapters.clone(),
         }
+    }
+
+    fn process_import(&mut self, draft: &mut ChapterDraft, name: &str, pos: usize) -> R<()> {
+        if name == "通用记法" {
+            if !self.imported_chapters.iter().any(|s| s == name) {
+                let stmts = split_statements(STD_NOTATION_PRELUDE)?;
+                for (off, slice) in stmts {
+                    let st = parse_statement(slice, off, &self.notations, &self.prec, &self.known_words)?;
+                    self.process_statement(draft, st, pos)?;
+                }
+                self.imported_chapters.push(String::from(name));
+            }
+            return Ok(());
+        }
+        if let Some(ch) = self
+            .chapters
+            .iter()
+            .find(|c| c.id == name || c.zh_label == name || c.en_label == name)
+            .cloned()
+        {
+            for (k, v) in ch.implicits_after {
+                self.implicits.entry(k).or_insert(v);
+            }
+            if !self.imported_chapters.iter().any(|s| s == name) {
+                self.imported_chapters.push(String::from(name));
+            }
+            return Ok(());
+        }
+        Err(GeneralError::new(
+            "E-GEN-IMPORT",
+            pos,
+            format!("未知引入模块「{name}」（可引入「通用记法」或本会话已封存的篇名）"),
+        ))
     }
 
     fn process_statement(&mut self, draft: &mut ChapterDraft, stmt: Stmt, pos: usize) -> R<()> {
         match stmt {
             Stmt::Chapter { .. } => unreachable!(),
+            Stmt::Import(name) => self.process_import(draft, &name, pos),
             Stmt::Notation(note) => {
                 self.notations
                     .add_op(note)
@@ -402,6 +488,7 @@ impl GeneralSession {
                 Ok(())
             }
             Stmt::Ind { reach, body_kind, name, rec_name, univs, walls, params, arity, ctors } => {
+                let imp_mask: Vec<bool> = params.iter().map(|b| b.implicit).collect();
                 let decl = self.lower_ind(
                     &draft.decls,
                     reach,
@@ -416,10 +503,12 @@ impl GeneralSession {
                     pos,
                 )?;
                 self.record_decl_words(&decl);
+                self.record_implicits(&decl.name, &imp_mask);
                 draft.decls.push(decl);
                 Ok(())
             }
             Stmt::Def { reach, body_kind, name, univs, walls, params, ty, value } => {
+                let imp_mask: Vec<bool> = params.iter().map(|b| b.implicit).collect();
                 let decl = self.lower_def(
                     &draft.decls,
                     reach,
@@ -434,10 +523,12 @@ impl GeneralSession {
                     pos,
                 )?;
                 self.record_decl_words(&decl);
+                self.record_implicits(&decl.name, &imp_mask);
                 draft.decls.push(decl);
                 Ok(())
             }
             Stmt::Theorem { reach, body_kind, name, univs, walls, params, ty, proof } => {
+                let imp_mask: Vec<bool> = params.iter().map(|b| b.implicit).collect();
                 let decl = self.lower_def(
                     &draft.decls,
                     reach,
@@ -452,6 +543,7 @@ impl GeneralSession {
                     pos,
                 )?;
                 self.record_decl_words(&decl);
+                self.record_implicits(&decl.name, &imp_mask);
                 draft.decls.push(decl);
                 Ok(())
             }
@@ -502,10 +594,19 @@ impl GeneralSession {
         }
     }
 
+    fn record_implicits(&mut self, name: &DualName, mask: &[bool]) {
+        if mask.iter().any(|&b| b) {
+            self.implicits.insert(name.zh.clone(), mask.to_vec());
+            if name.en != name.zh {
+                self.implicits.insert(name.en.clone(), mask.to_vec());
+            }
+        }
+    }
+
     // ------------------------------------------------------------ lowering with Sem
 
     fn build_lowerer<'a>(&'a self, prior_decls: &[DeclAst]) -> R<Lowerer<'a>> {
-        let mut l = Lowerer::new(self.store.view(), &self.table, &self.derived_rules);
+        let mut l = Lowerer::new(self.store.view(), &self.table, &self.derived_rules, &self.implicits);
         for d in prior_decls {
             l.load_local_decl(d)?;
         }
@@ -539,6 +640,13 @@ impl GeneralSession {
         }
         let (arity_ast, arity_rest_tm) = l.lower_term(&univs, None, &mut sc, &arity, pos)?;
         let full_arity = wrap_pi(&param_tms, arity_rest_tm);
+        let imp_mask: Vec<bool> = params.iter().map(|b| b.implicit).collect();
+        if imp_mask.iter().any(|&b| b) {
+            l.implicits.insert(name.zh.clone(), imp_mask.clone());
+            if name.en != name.zh {
+                l.implicits.insert(name.en.clone(), imp_mask);
+            }
+        }
         l.sem.locals.push(Rc::new(ItemSem {
             univ: univs.len(),
             sig: full_arity,
@@ -588,17 +696,101 @@ impl GeneralSession {
     ) -> R<DeclAst> {
         let mut l = self.build_lowerer(prior_decls)?;
         let mut sc = LowerScope::default();
-        let mut ast_params = Vec::with_capacity(params.len());
-        for b in &params {
-            let (ty_ast, ty_tm) = l.lower_term(&univs, None, &mut sc, &b.ty, pos)?;
-            sc.push(&b.name, ty_tm);
-            ast_params.push(Binder { name: b.name.clone(), ty: ty_ast });
+        let use_bidir = params.iter().any(|b| l.term_uses_bidir(&sc, &b.ty))
+            || l.term_uses_bidir(&sc, &ty)
+            || value.as_ref().is_some_and(|v| l.term_uses_bidir(&sc, v));
+
+        if !use_bidir {
+            let mut ast_params = Vec::with_capacity(params.len());
+            for b in &params {
+                let (ty_ast, ty_tm) = l.lower_term(&univs, None, &mut sc, &b.ty, pos)?;
+                sc.push(&b.name, ty_tm);
+                ast_params.push(Binder { name: b.name.clone(), ty: ty_ast });
+            }
+            let (ty_ast, _) = l.lower_term(&univs, None, &mut sc, &ty, pos)?;
+            let val_ast = match value {
+                Some(v) => Some(l.lower_term(&univs, None, &mut sc, &v, pos)?.0),
+                None => None,
+            };
+            return Ok(DeclAst {
+                reach,
+                role,
+                body: body_kind,
+                name,
+                rec_name: None,
+                univs,
+                walls,
+                params: ast_params,
+                ty: ty_ast,
+                ctors: Vec::new(),
+                value: val_ast,
+            });
         }
-        let (ty_ast, _) = l.lower_term(&univs, None, &mut sc, &ty, pos)?;
-        let val_ast = match value {
-            Some(v) => Some(l.lower_term(&univs, None, &mut sc, &v, pos)?.0),
+
+        // Bidirectional meta-assisted lowering (single-declaration `MetaCtx`).
+        let mut mctx = MetaCtx::new();
+        let mut param_us = Vec::with_capacity(params.len());
+        let mut param_names = Vec::with_capacity(params.len());
+        for b in &params {
+            let ty_u = if matches!(b.ty, GenTerm::Hole) {
+                let u = mctx.fresh_level_meta();
+                let m = mctx.fresh_term_meta(sc.ctx.len(), UTm::Sort(ULevel::Meta(u)));
+                UTm::Meta(m, vec![])
+            } else {
+                l.lower_term_bidir(&mut mctx, &univs, None, &mut sc, &b.ty, None, pos)?
+            };
+            sc.push_u(&b.name, ty_u.clone());
+            param_us.push(ty_u);
+            param_names.push(b.name.clone());
+        }
+        let body_ctx_len = sc.ctx.len();
+        let ty_u = if matches!(ty, GenTerm::Hole) {
+            let u = mctx.fresh_level_meta();
+            let m = mctx.fresh_term_meta(body_ctx_len, UTm::Sort(ULevel::Meta(u)));
+            UTm::Meta(m, vec![])
+        } else {
+            l.lower_term_bidir(&mut mctx, &univs, None, &mut sc, &ty, None, pos)?
+        };
+        let val_u = match value {
+            Some(v) => {
+                let vu = l.lower_term_bidir(&mut mctx, &univs, None, &mut sc, &v, Some(&ty_u), pos)?;
+                // Only unify inferred type against `ty_u` when either side still contains
+                // an unsolved meta (the kernel `WenLiLaw` remains sole judge of well-typedness).
+                if ty_u.has_any_meta() || vu.has_any_meta() || matches!(ty, GenTerm::Hole) {
+                    if let Ok(vt) = l.infer_utm(&mut mctx, &mut sc, &vu, pos) {
+                        let _ = mctx.unify_tm(&mut l.sem, &sc.ctx, &vt, &ty_u);
+                    }
+                }
+                Some(vu)
+            }
             None => None,
         };
+
+        // Zonk strictly at declaration boundary — fail closed on ANY unsolved meta!
+        let mut ast_params = Vec::with_capacity(param_us.len());
+        let mut zonk_names: Vec<String> = Vec::with_capacity(param_us.len());
+        for (idx, (pname, pu)) in param_names.iter().zip(&param_us).enumerate() {
+            let pt = mctx
+                .zonk_tm_at(pu, idx)
+                .map_err(|e| GeneralError::new(e.code, pos, e.msg))?;
+            let pa = l.tm_to_ast(&pt, &zonk_names, &univs, pos)?;
+            zonk_names.push(pname.clone());
+            ast_params.push(Binder { name: pname.clone(), ty: pa });
+        }
+        let ty_tm = mctx
+            .zonk_tm_at(&ty_u, body_ctx_len)
+            .map_err(|e| GeneralError::new(e.code, pos, e.msg))?;
+        let ty_ast = l.tm_to_ast(&ty_tm, &zonk_names, &univs, pos)?;
+        let val_ast = match val_u {
+            Some(vu) => {
+                let vtm = mctx
+                    .zonk_tm_at(&vu, body_ctx_len)
+                    .map_err(|e| GeneralError::new(e.code, pos, e.msg))?;
+                Some(l.tm_to_ast(&vtm, &zonk_names, &univs, pos)?)
+            }
+            None => None,
+        };
+
         Ok(DeclAst {
             reach,
             role,
@@ -1357,6 +1549,8 @@ impl GeneralSession {
             verbatim_chapter_source: draft.source_chunks.join("\n"),
             notations_after: self.notations.snapshot(),
             precedence_after: self.prec.snapshot(),
+            implicits_after: self.implicits.clone(),
+            imported_chapters: self.imported_chapters.clone(),
         };
         self.chapters.push(chapter);
 
@@ -1479,22 +1673,41 @@ fn check_hypotheses_used(
 struct LowerScope {
     names: Vec<String>,
     ctx: Vec<Entry>,
+    utys: Vec<UTm>,
 }
 
 impl LowerScope {
     fn push(&mut self, name: &str, ty: T) {
         self.names.push(String::from(name));
+        self.utys.push(UTm::from_tm(&ty));
         self.ctx.push(Entry { ty, val: None });
+    }
+
+    fn push_u(&mut self, name: &str, ty_u: UTm) {
+        let fallback_ty = ty_u.to_tm().unwrap_or_else(|_| mk(Tm::Sort(Level::Zero)));
+        self.names.push(String::from(name));
+        self.utys.push(ty_u);
+        self.ctx.push(Entry { ty: fallback_ty, val: None });
     }
 
     fn push_let(&mut self, name: &str, ty: T, val: T) {
         self.names.push(String::from(name));
+        self.utys.push(UTm::from_tm(&ty));
         self.ctx.push(Entry { ty, val: Some(val) });
+    }
+
+    fn push_let_u(&mut self, name: &str, ty_u: UTm, val_u: UTm) {
+        let fallback_ty = ty_u.to_tm().unwrap_or_else(|_| mk(Tm::Sort(Level::Zero)));
+        let fallback_val = val_u.to_tm().ok();
+        self.names.push(String::from(name));
+        self.utys.push(ty_u);
+        self.ctx.push(Entry { ty: fallback_ty, val: fallback_val });
     }
 
     fn pop(&mut self, n: usize) {
         let k = self.names.len().saturating_sub(n);
         self.names.truncate(k);
+        self.utys.truncate(k);
         self.ctx.truncate(k);
     }
 
@@ -1507,6 +1720,7 @@ struct Lowerer<'v> {
     sem: Sem<'v>,
     table: &'v SkinSideTable,
     rules: &'v BTreeMap<String, DerivedRule>,
+    implicits: BTreeMap<String, Vec<bool>>,
     local_names: BTreeMap<String, LocalTarget>,
     local_items: Vec<ItemNames>,
     local_inductives: u32,
@@ -1520,16 +1734,26 @@ fn wrap_lam(doms: &[T], body: T) -> T {
     doms.iter().rev().fold(body, |acc, d| mk(Tm::Lam(d.clone(), acc)))
 }
 
+fn wrap_pi_u(doms: &[UTm], body: UTm) -> UTm {
+    doms.iter().rev().fold(body, |acc, d| UTm::Pi(Box::new(d.clone()), Box::new(acc)))
+}
+
+fn wrap_lam_u(doms: &[UTm], body: UTm) -> UTm {
+    doms.iter().rev().fold(body, |acc, d| UTm::Lam(Box::new(d.clone()), Box::new(acc)))
+}
+
 impl<'v> Lowerer<'v> {
     fn new(
         view: StoreView<'v, Xing>,
         table: &'v SkinSideTable,
         rules: &'v BTreeMap<String, DerivedRule>,
+        implicits: &BTreeMap<String, Vec<bool>>,
     ) -> Self {
         Self {
             sem: Sem::new(view),
             table,
             rules,
+            implicits: implicits.clone(),
             local_names: BTreeMap::new(),
             local_items: Vec::new(),
             local_inductives: 0,
@@ -2002,7 +2226,22 @@ impl<'v> Lowerer<'v> {
 
                 for st in steps {
                     let (rhs_ast, rhs_tm) = self.lower_term(univs, self_ind, sc, &st.rhs, pos)?;
-                    let (pf_ast, pf_tm) = self.lower_term(univs, self_ind, sc, &st.justification, pos)?;
+                    let (pf_ast, pf_tm) = match &st.justification {
+                        EqJustification::Proof(pf) => self.lower_term(univs, self_ind, sc, pf, pos)?,
+                        EqJustification::DefEq
+                        | EqJustification::SymProof(_)
+                        | EqJustification::Rewrite { .. } => {
+                            let mut mctx = MetaCtx::new();
+                            let out_u = self.lower_eq_chain_bidir(
+                                &mut mctx, univs, self_ind, sc, start, steps, pos,
+                            )?;
+                            let out_tm = mctx
+                                .zonk_tm_at(&out_u, sc.ctx.len())
+                                .map_err(|e| GeneralError::new(e.code, pos, e.msg))?;
+                            let out_ast = self.tm_to_ast(&out_tm, &sc.names, univs, pos)?;
+                            return Ok((out_ast, out_tm));
+                        }
+                    };
                     match acc_ast {
                         None => {
                             // Explicitly annotate step 0 with `e0 = rhs_0` so a single-step
@@ -2103,7 +2342,1632 @@ impl<'v> Lowerer<'v> {
             GenTerm::Unpack { scrutinee, binders, body } => {
                 self.lower_unpack(univs, self_ind, sc, scrutinee, binders, body, pos)
             }
+            GenTerm::Hole | GenTerm::Construct(_) | GenTerm::Refl | GenTerm::Rewrite { .. } => {
+                let mut mctx = MetaCtx::new();
+                let out_u = self.lower_term_bidir(&mut mctx, univs, self_ind, sc, t, None, pos)?;
+                let out_tm = mctx
+                    .zonk_tm_at(&out_u, sc.ctx.len())
+                    .map_err(|e| GeneralError::new(e.code, pos, e.msg))?;
+                let out_ast = self.tm_to_ast(&out_tm, &sc.names, univs, pos)?;
+                Ok((out_ast, out_tm))
+            }
         }
+    }
+
+    // ------------------------------------------------------------ Bidirectional / meta-assisted elaboration
+
+    /// Returns `true` when `t` (or any subterm) requires the `MetaCtx`-backed
+    /// bidirectional elaborator. Keeping explicit legacy `.gwen` terms on
+    /// `lower_term` guarantees 100% bit-identical output for all 19 existing files.
+    fn term_uses_bidir(&mut self, sc: &LowerScope, t: &GenTerm) -> bool {
+        match t {
+            GenTerm::Hole
+            | GenTerm::Construct(_)
+            | GenTerm::Refl
+            | GenTerm::Rewrite { .. } => true,
+            GenTerm::Ident(name) => {
+                if sc.lookup(name).is_some() {
+                    return false;
+                }
+                if let Some(tg) = self.resolve(name) {
+                    return self.resolve_implicit_mask(name, tg).is_some();
+                }
+                false
+            }
+            GenTerm::Inst { name, levels } => {
+                if levels.is_empty() {
+                    if let Some(tg) = self.resolve(name) {
+                        return self.target_univ_count(tg).unwrap_or(0) > 0;
+                    }
+                }
+                false
+            }
+            GenTerm::Forall { binders, body } | GenTerm::Fun { binders, body } => {
+                binders.iter().any(|b| matches!(b.ty, GenTerm::Hole) || self.term_uses_bidir(sc, &b.ty))
+                    || self.term_uses_bidir(sc, body)
+            }
+            GenTerm::Arrow { doms, cod } => {
+                doms.iter().any(|d| self.term_uses_bidir(sc, d)) || self.term_uses_bidir(sc, cod)
+            }
+            GenTerm::App { head, args } => {
+                if let GenTerm::Ident(name) = head.as_ref() {
+                    if sc.lookup(name).is_none() {
+                        if let Some(tg) = self.resolve(name) {
+                            if self.resolve_implicit_mask(name, tg).is_some() {
+                                return true;
+                            }
+                            // Only treat bare universe-polymorphic heads as bidir when
+                            // NOT intercepted by the legacy `eq_sugar_target` fast path.
+                            let is_eq_sugar = matches!(
+                                (name.as_str(), args.len()),
+                                ("同反", 1) | ("同对", 1) | ("同传", 2) | ("同映", 2) | ("同延", 3)
+                            ) && self
+                                .eq_sugar_target(
+                                    sc,
+                                    name,
+                                    if name == "同映" { 2 } else { 1 },
+                                )
+                                .is_some();
+                            if !is_eq_sugar && self.target_univ_count(tg).unwrap_or(0) > 0 {
+                                return true;
+                            }
+                        }
+                    }
+                }
+                self.term_uses_bidir(sc, head) || args.iter().any(|a| self.term_uses_bidir(sc, a))
+            }
+            GenTerm::Let { ty, val, body, .. } => {
+                self.term_uses_bidir(sc, ty)
+                    || self.term_uses_bidir(sc, val)
+                    || self.term_uses_bidir(sc, body)
+            }
+            GenTerm::Fix { ty, body, .. } => {
+                self.term_uses_bidir(sc, ty) || self.term_uses_bidir(sc, body)
+            }
+            GenTerm::Match { scrutinee, motive, arms } => {
+                matches!(motive.as_ref(), GenTerm::Hole)
+                    || self.term_uses_bidir(sc, scrutinee)
+                    || self.term_uses_bidir(sc, motive)
+                    || arms.iter().any(|a| self.term_uses_bidir(sc, &a.body))
+            }
+            GenTerm::EqChain { start, steps } => {
+                self.term_uses_bidir(sc, start)
+                    || steps.iter().any(|st| {
+                        self.term_uses_bidir(sc, &st.rhs)
+                            || match &st.justification {
+                                EqJustification::DefEq | EqJustification::SymProof(_) | EqJustification::Rewrite { .. } => true,
+                                EqJustification::Proof(pf) => self.term_uses_bidir(sc, pf),
+                            }
+                    })
+            }
+            GenTerm::RuleCall { rule, args } => {
+                self.rules
+                    .get(rule)
+                    .and_then(|d| d.body.as_ref())
+                    .is_some_and(|b| self.term_uses_bidir(sc, b))
+                    || args.iter().any(|a| self.term_uses_bidir(sc, a))
+            }
+            GenTerm::Unpack { scrutinee, binders, body } => {
+                binders.len() == 1
+                    || self.term_uses_bidir(sc, scrutinee)
+                    || self.term_uses_bidir(sc, body)
+            }
+            GenTerm::InferType(e) | GenTerm::InferCtx(e) => self.term_uses_bidir(sc, e),
+            GenTerm::Prop | GenTerm::Type(_) | GenTerm::Sort(_) | GenTerm::Slot(_) => false,
+        }
+    }
+
+    fn resolve_implicit_mask(&self, name: &str, tg: LocalTarget) -> Option<Vec<bool>> {
+        if let Some(m) = self.implicits.get(name) {
+            return Some(m.clone());
+        }
+        if let LocalTarget::Ctor(g, _) = tg {
+            let parent_name = match g {
+                GRef::Local(i) => self.local_items.get(i as usize).map(|n| n.name.zh.as_str()),
+                GRef::Ext(f, i) => self.table.item_names(f, ItemIdx(i)).map(|n| n.name.zh.as_str()),
+            }?;
+            if let Some(m) = self.implicits.get(parent_name) {
+                return Some(m.clone());
+            }
+        }
+        None
+    }
+
+    fn target_univ_count(&mut self, tg: LocalTarget) -> R<usize> {
+        match tg {
+            LocalTarget::Item(g) => Ok(self
+                .sem
+                .item(g)
+                .map_err(|e| GeneralError::new("E-GEN-ELAB", 0, e))?
+                .univ),
+            LocalTarget::Ctor(g, _) => Ok(self
+                .sem
+                .ind(g)
+                .map_err(|e| GeneralError::new("E-GEN-ELAB", 0, e))?
+                .univ),
+            LocalTarget::Rec(g) => Ok(self
+                .sem
+                .ind(g)
+                .map_err(|e| GeneralError::new("E-GEN-ELAB", 0, e))?
+                .rec_levels()),
+        }
+    }
+
+    fn target_sig_utm(&mut self, tg: LocalTarget, ls: &[ULevel], pos: usize) -> R<UTm> {
+        let (raw_sig, self_ref) = match tg {
+            LocalTarget::Item(g) => (
+                self.sem
+                    .item(g)
+                    .map_err(|e| GeneralError::new("E-GEN-ELAB", pos, e))?
+                    .sig
+                    .clone(),
+                None,
+            ),
+            LocalTarget::Ctor(g, ci) => {
+                let ind = self
+                    .sem
+                    .ind(g)
+                    .map_err(|e| GeneralError::new("E-GEN-ELAB", pos, e))?;
+                let ct = ind
+                    .ctor_tys
+                    .get(ci as usize)
+                    .ok_or_else(|| GeneralError::new("E-GEN-ELAB", pos, "构造子索引越界"))?
+                    .clone();
+                (ct, Some(g))
+            }
+            LocalTarget::Rec(_) => {
+                return Err(GeneralError::new("E-GEN-ELAB", pos, "不可推断未应用归算子签名"));
+            }
+        };
+        subst_univ_self_utm(&UTm::from_tm(&raw_sig), ls, self_ref, 0)
+            .map_err(|e| GeneralError::new(e.code, pos, e.msg))
+    }
+
+    fn eq_combinators(&self, pos: usize) -> R<EqCombinators> {
+        let req = |name: &str| -> R<GRef> {
+            match self.resolve(name) {
+                Some(LocalTarget::Item(g)) => Ok(g),
+                _ => Err(GeneralError::new(
+                    "E-GEN-EQSUGAR",
+                    pos,
+                    format!("需要基础等式项「{name}」在作用域内"),
+                )),
+            }
+        };
+        let eq = req("同")?;
+        Ok(EqCombinators {
+            eq,
+            eq_symm: req("同对")?,
+            eq_cong: req("同映")?,
+            eq_subst: req("同延")?,
+        })
+    }
+
+    fn whnf_utm(&mut self, mctx: &MetaCtx, sc: &LowerScope, t: &UTm, pos: usize) -> R<UTm> {
+        let mut cur = mctx
+            .zonk_utm_at(t, sc.ctx.len())
+            .map_err(|e| GeneralError::new(e.code, pos, e.msg))?;
+        for _ in 0..super::unify::MAX_UNIFY_UNFOLD_STEPS {
+            match super::unify::whnf_step_utm(&mut self.sem, &sc.ctx, &cur)
+                .map_err(|e| GeneralError::new(e.code, pos, e.msg))?
+            {
+                Some(next) => {
+                    cur = mctx
+                        .zonk_utm_at(&next, sc.ctx.len())
+                        .map_err(|e| GeneralError::new(e.code, pos, e.msg))?;
+                }
+                None => return Ok(cur),
+            }
+        }
+        Ok(cur)
+    }
+
+    fn sort_of_utm(&mut self, mctx: &mut MetaCtx, sc: &mut LowerScope, t: &UTm, pos: usize) -> R<ULevel> {
+        let ty = self.infer_utm(mctx, sc, t, pos)?;
+        let w = self.whnf_utm(mctx, sc, &ty, pos)?;
+        match w {
+            UTm::Sort(l) => Ok(l),
+            UTm::Meta(m, args) if args.is_empty() => {
+                let u = mctx.fresh_level_meta();
+                mctx.unify_tm(&mut self.sem, &sc.ctx, &UTm::Meta(m, vec![]), &UTm::Sort(ULevel::Meta(u)))
+                    .map_err(|e| GeneralError::new(e.code, pos, e.msg))?;
+                Ok(ULevel::Meta(u))
+            }
+            _ => Err(GeneralError::new("E-GEN-ELAB", pos, "期望类型（Sort）")),
+        }
+    }
+
+    /// Trusting `UTm` type inferencer that preserves unsolved term/level metas.
+    fn infer_utm(&mut self, mctx: &mut MetaCtx, sc: &mut LowerScope, t: &UTm, pos: usize) -> R<UTm> {
+        let z = mctx
+            .zonk_utm_at(t, sc.ctx.len())
+            .map_err(|e| GeneralError::new(e.code, pos, e.msg))?;
+        match &z {
+            UTm::Sort(l) => Ok(UTm::Sort(ULevel::succ(l.clone()))),
+            UTm::Var(i) => {
+                let idx = sc
+                    .utys
+                    .len()
+                    .checked_sub(*i as usize + 1)
+                    .ok_or_else(|| GeneralError::new("E-GEN-UNBOUND", pos, "变量索引越界"))?;
+                let shifted = sc.utys[idx]
+                    .shift(*i + 1, 0, 0)
+                    .map_err(|e| GeneralError::new(e.code, pos, e.msg))?;
+                mctx.zonk_utm_at(&shifted, sc.ctx.len())
+                    .map_err(|e| GeneralError::new(e.code, pos, e.msg))
+            }
+            UTm::Const(g, ls) => self.target_sig_utm(LocalTarget::Item(*g), ls, pos),
+            UTm::Ctor(g, c, ls) => self.target_sig_utm(LocalTarget::Ctor(*g, *c), ls, pos),
+            UTm::Rec(..) => Err(GeneralError::new("E-GEN-ELAB", pos, "不可推断未应用归算子类型")),
+            UTm::SelfInd => Err(GeneralError::new("E-GEN-ELAB", pos, "正在声明的归纳类型尚无独立类型")),
+            UTm::Meta(m, _) => {
+                let Some(mty) = mctx.term_meta_ty(*m).cloned() else {
+                    return Err(GeneralError::new("E-GEN-ELAB", pos, format!("未知元变量 ?{}", m.0)));
+                };
+                let mlen = mctx.term_meta_ctx_len(*m).unwrap_or(0);
+                let delta = sc.ctx.len().saturating_sub(mlen) as u32;
+                let lifted = mty.shift(delta, 0, 0).map_err(|e| GeneralError::new(e.code, pos, e.msg))?;
+                mctx.zonk_utm_at(&lifted, sc.ctx.len())
+                    .map_err(|e| GeneralError::new(e.code, pos, e.msg))
+            }
+            UTm::Pi(a, b) => {
+                let la = self.sort_of_utm(mctx, sc, a, pos)?;
+                sc.push_u("", (**a).clone());
+                let lb = self.sort_of_utm(mctx, sc, b, pos);
+                sc.pop(1);
+                Ok(UTm::Sort(ULevel::imax(la, lb?).normalize()))
+            }
+            UTm::Lam(a, b) => {
+                sc.push_u("", (**a).clone());
+                let tb = self.infer_utm(mctx, sc, b, pos);
+                sc.pop(1);
+                Ok(UTm::Pi(a.clone(), Box::new(tb?)))
+            }
+            UTm::Let(a, v, b) => {
+                sc.push_let_u("", (**a).clone(), (**v).clone());
+                let tb = self.infer_utm(mctx, sc, b, pos);
+                sc.pop(1);
+                tb?.inst(v).map_err(|e| GeneralError::new(e.code, pos, e.msg))
+            }
+            UTm::Fix(a, _) => Ok((**a).clone()),
+            UTm::App(..) => {
+                let (h, args) = z.spine();
+                let (mut ty, rest) = match &h {
+                    UTm::Rec(g, _) => {
+                        let info = self
+                            .sem
+                            .ind(*g)
+                            .map_err(|e| GeneralError::new("E-GEN-ELAB", pos, e))?;
+                        let (p, c, m) = (info.params, info.ctors.len(), info.indices);
+                        let major = p + 1 + c + m;
+                        if args.len() <= major {
+                            return Err(GeneralError::new("E-GEN-ELAB", pos, "不可推断未完全应用的归算子"));
+                        }
+                        let mut r = args[p].clone();
+                        for a in &args[p + 1 + c..=major] {
+                            r = UTm::app(r, a.clone());
+                        }
+                        (r, &args[major + 1..])
+                    }
+                    _ => (self.infer_utm(mctx, sc, &h, pos)?, &args[..]),
+                };
+                for a in rest {
+                    let w = self.whnf_utm(mctx, sc, &ty, pos)?;
+                    let UTm::Pi(_, cod) = w else {
+                        return Err(GeneralError::new("E-GEN-ELAB", pos, "应用了非函数项"));
+                    };
+                    ty = cod.inst(a).map_err(|e| GeneralError::new(e.code, pos, e.msg))?;
+                }
+                Ok(ty)
+            }
+        }
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    fn lower_term_bidir(
+        &mut self,
+        mctx: &mut MetaCtx,
+        univs: &[String],
+        self_ind: Option<&DualName>,
+        sc: &mut LowerScope,
+        t: &GenTerm,
+        expected: Option<&UTm>,
+        pos: usize,
+    ) -> R<UTm> {
+        match t {
+            GenTerm::Prop => Ok(UTm::Sort(ULevel::Zero)),
+            GenTerm::Type(l) => {
+                let (_, lv) = self.lower_level_bidir(mctx, univs, self_ind, sc, l, pos)?;
+                Ok(UTm::Sort(ULevel::succ(lv)))
+            }
+            GenTerm::Sort(l) => {
+                let (_, lv) = self.lower_level_bidir(mctx, univs, self_ind, sc, l, pos)?;
+                Ok(UTm::Sort(lv))
+            }
+            GenTerm::Slot(s) => Err(GeneralError::new(
+                "E-GEN-SYNTAX",
+                pos,
+                format!("未展开的占位符〔{s}〕"),
+            )),
+            GenTerm::Hole => {
+                let exp_ty = match expected {
+                    Some(e) => e.clone(),
+                    None => {
+                        let u = mctx.fresh_level_meta();
+                        let tm = mctx.fresh_term_meta(sc.ctx.len(), UTm::Sort(ULevel::Meta(u)));
+                        UTm::Meta(tm, vec![])
+                    }
+                };
+                let m = mctx.fresh_term_meta(sc.ctx.len(), exp_ty);
+                Ok(UTm::Meta(m, vec![]))
+            }
+            GenTerm::Ident(name) => {
+                if let Some(i) = sc.lookup(name) {
+                    return Ok(UTm::Var(i));
+                }
+                if self_ind.is_some_and(|s| s.is(name)) {
+                    return Ok(UTm::SelfInd);
+                }
+                let Some(tg) = self.resolve(name) else {
+                    return Err(GeneralError::new("E-GEN-UNBOUND", pos, format!("未绑定名称「{name}」")));
+                };
+                self.apply_head_bidir(mctx, univs, self_ind, sc, name, tg, None, &[], expected, pos)
+            }
+            GenTerm::Inst { name, levels } => {
+                if self_ind.is_some_and(|s| s.is(name)) {
+                    return Ok(UTm::SelfInd);
+                }
+                let Some(tg) = self.resolve(name) else {
+                    return Err(GeneralError::new("E-GEN-UNBOUND", pos, format!("未绑定名称「{name}」")));
+                };
+                let explicit_ls = if levels.is_empty() {
+                    let want = self.target_univ_count(tg)?;
+                    let ls: Vec<ULevel> = (0..want).map(|_| ULevel::Meta(mctx.fresh_level_meta())).collect();
+                    Some(ls)
+                } else {
+                    let mut out = Vec::with_capacity(levels.len());
+                    for l in levels {
+                        out.push(self.lower_level_bidir(mctx, univs, self_ind, sc, l, pos)?.1);
+                    }
+                    Some(out)
+                };
+                // `@name` explicitly disables implicit insertion!
+                self.apply_head_explicit_bidir(mctx, univs, self_ind, sc, name, tg, explicit_ls, &[], expected, pos)
+            }
+            GenTerm::Arrow { doms, cod } => {
+                let mut u_doms = Vec::with_capacity(doms.len());
+                for dm in doms {
+                    let dt = self.lower_term_bidir(mctx, univs, self_ind, sc, dm, None, pos)?;
+                    sc.push_u("", dt.clone());
+                    u_doms.push(dt);
+                }
+                let cod_exp = expected.and_then(|e| {
+                    let w = self.whnf_utm(mctx, sc, e, pos).ok()?;
+                    matches!(w, UTm::Sort(ULevel::Zero)).then_some(UTm::Sort(ULevel::Zero))
+                });
+                let res = self.lower_term_bidir(mctx, univs, self_ind, sc, cod, cod_exp.as_ref(), pos);
+                sc.pop(u_doms.len());
+                Ok(wrap_pi_u(&u_doms, res?))
+            }
+            GenTerm::Forall { binders, body } => {
+                let mut u_doms = Vec::with_capacity(binders.len());
+                for b in binders {
+                    let dt = if matches!(b.ty, GenTerm::Hole) {
+                        let u = mctx.fresh_level_meta();
+                        let m = mctx.fresh_term_meta(sc.ctx.len(), UTm::Sort(ULevel::Meta(u)));
+                        UTm::Meta(m, vec![])
+                    } else {
+                        self.lower_term_bidir(mctx, univs, self_ind, sc, &b.ty, None, pos)?
+                    };
+                    sc.push_u(&b.name, dt.clone());
+                    u_doms.push(dt);
+                }
+                let res = self.lower_term_bidir(mctx, univs, self_ind, sc, body, None, pos);
+                sc.pop(u_doms.len());
+                Ok(wrap_pi_u(&u_doms, res?))
+            }
+            GenTerm::Fun { binders, body } => {
+                let mut u_doms = Vec::with_capacity(binders.len());
+                let mut cur_exp = expected.cloned();
+                for b in binders {
+                    let exp_pi = match &cur_exp {
+                        Some(e) => match self.whnf_utm(mctx, sc, e, pos) {
+                            Ok(UTm::Pi(d, c)) => Some((*d, *c)),
+                            _ => None,
+                        },
+                        None => None,
+                    };
+                    let dt = if matches!(b.ty, GenTerm::Hole) {
+                        if let Some((ref dom, _)) = exp_pi {
+                            dom.clone()
+                        } else {
+                            let u = mctx.fresh_level_meta();
+                            let m = mctx.fresh_term_meta(sc.ctx.len(), UTm::Sort(ULevel::Meta(u)));
+                            UTm::Meta(m, vec![])
+                        }
+                    } else {
+                        let explicit_d = self.lower_term_bidir(mctx, univs, self_ind, sc, &b.ty, None, pos)?;
+                        if let Some((ref dom, _)) = exp_pi {
+                            let _ = mctx.unify_tm(&mut self.sem, &sc.ctx, &explicit_d, dom);
+                        }
+                        explicit_d
+                    };
+                    cur_exp = exp_pi.map(|(_, cod)| cod);
+                    sc.push_u(&b.name, dt.clone());
+                    u_doms.push(dt);
+                }
+                let res = self.lower_term_bidir(mctx, univs, self_ind, sc, body, cur_exp.as_ref(), pos);
+                sc.pop(u_doms.len());
+                Ok(wrap_lam_u(&u_doms, res?))
+            }
+            GenTerm::App { head, args } => {
+                if let GenTerm::Ident(name) = head.as_ref() {
+                    if sc.lookup(name).is_none() {
+                        if let Some(eq_u) =
+                            self.try_lower_eq_sugar_bidir(mctx, univs, self_ind, sc, name, args, pos)?
+                        {
+                            return Ok(eq_u);
+                        }
+                        if let Some(tg) = self.resolve(name) {
+                            return self.apply_head_bidir(
+                                mctx, univs, self_ind, sc, name, tg, None, args, expected, pos,
+                            );
+                        }
+                    }
+                } else if let GenTerm::Inst { name, levels } = head.as_ref() {
+                    if !self_ind.is_some_and(|s| s.is(name)) {
+                        let Some(tg) = self.resolve(name) else {
+                            return Err(GeneralError::new("E-GEN-UNBOUND", pos, format!("未绑定名称「{name}」")));
+                        };
+                        let explicit_ls = if levels.is_empty() {
+                            let want = self.target_univ_count(tg)?;
+                            Some((0..want).map(|_| ULevel::Meta(mctx.fresh_level_meta())).collect())
+                        } else {
+                            let mut out = Vec::with_capacity(levels.len());
+                            for l in levels {
+                                out.push(self.lower_level_bidir(mctx, univs, self_ind, sc, l, pos)?.1);
+                            }
+                            Some(out)
+                        };
+                        return self.apply_head_explicit_bidir(
+                            mctx, univs, self_ind, sc, name, tg, explicit_ls, args, expected, pos,
+                        );
+                    }
+                }
+                let mut f_u = self.lower_term_bidir(mctx, univs, self_ind, sc, head, None, pos)?;
+                let mut f_ty = self.infer_utm(mctx, sc, &f_u, pos).ok();
+                for a in args {
+                    let dom_cod = match &f_ty {
+                        Some(ty) => match self.whnf_utm(mctx, sc, ty, pos) {
+                            Ok(UTm::Pi(d, c)) => Some((*d, *c)),
+                            Ok(UTm::Meta(m, margs)) if margs.is_empty() => {
+                                let m_ctx_len = mctx.term_meta_ctx_len(m).unwrap_or(sc.ctx.len());
+                                let delta = sc.ctx.len().saturating_sub(m_ctx_len) as u32;
+                                let ud = mctx.fresh_level_meta();
+                                let dm = mctx.fresh_term_meta(m_ctx_len, UTm::Sort(ULevel::Meta(ud)));
+                                let dom_at_m = UTm::Meta(dm, vec![]);
+                                let uc = mctx.fresh_level_meta();
+                                let cm = mctx.fresh_term_meta(m_ctx_len + 1, UTm::Sort(ULevel::Meta(uc)));
+                                let cod_at_m = UTm::Meta(cm, vec![]);
+                                let pi_at_m = UTm::Pi(Box::new(dom_at_m.clone()), Box::new(cod_at_m.clone()));
+                                if mctx.assign_term_meta(m, pi_at_m).is_ok() {
+                                    let dom_here = dom_at_m.shift(delta, 0, 0).ok();
+                                    let cod_here = cod_at_m.shift(delta, 1, 0).ok();
+                                    dom_here.zip(cod_here)
+                                } else {
+                                    None
+                                }
+                            }
+                            _ => None,
+                        },
+                        None => None,
+                    };
+                    let a_u = self.lower_term_bidir(
+                        mctx,
+                        univs,
+                        self_ind,
+                        sc,
+                        a,
+                        dom_cod.as_ref().map(|(d, _)| d),
+                        pos,
+                    )?;
+                    if let Some((ref dom, _)) = dom_cod {
+                        if let Ok(aty) = self.infer_utm(mctx, sc, &a_u, pos) {
+                            let _ = mctx.unify_tm(&mut self.sem, &sc.ctx, &aty, dom);
+                            self.propagate_meta_sorts(mctx, sc);
+                        }
+                    }
+                    f_ty = dom_cod.and_then(|(_, cod)| cod.inst(&a_u).ok());
+                    f_u = UTm::app(f_u, a_u);
+                }
+                if let (Some(exp_u), Some(ref ret_ty)) = (expected, &f_ty) {
+                    let _ = mctx.unify_tm(&mut self.sem, &sc.ctx, ret_ty, exp_u);
+                    self.propagate_meta_sorts(mctx, sc);
+                }
+                Ok(f_u)
+            }
+            GenTerm::Let { name, ty, val, body } => {
+                let ty_u = if matches!(ty.as_ref(), GenTerm::Hole) {
+                    let u = mctx.fresh_level_meta();
+                    let m = mctx.fresh_term_meta(sc.ctx.len(), UTm::Sort(ULevel::Meta(u)));
+                    UTm::Meta(m, vec![])
+                } else {
+                    self.lower_term_bidir(mctx, univs, self_ind, sc, ty, None, pos)?
+                };
+                let val_u = self.lower_term_bidir(mctx, univs, self_ind, sc, val, Some(&ty_u), pos)?;
+                if ty_u.has_any_meta() {
+                    if let Ok(vt) = self.infer_utm(mctx, sc, &val_u, pos) {
+                        let _ = mctx.unify_tm(&mut self.sem, &sc.ctx, &vt, &ty_u);
+                    }
+                }
+                sc.push_let_u(name, ty_u.clone(), val_u.clone());
+                let exp_shifted = expected.and_then(|e| e.shift(1, 0, 0).ok());
+                let res = self.lower_term_bidir(mctx, univs, self_ind, sc, body, exp_shifted.as_ref(), pos);
+                sc.pop(1);
+                Ok(UTm::Let(Box::new(ty_u), Box::new(val_u), Box::new(res?)))
+            }
+            GenTerm::Fix { name, ty, body } => {
+                let ty_u = self.lower_term_bidir(mctx, univs, self_ind, sc, ty, None, pos)?;
+                sc.push_u(name, ty_u.clone());
+                let res = self.lower_term_bidir(mctx, univs, self_ind, sc, body, None, pos);
+                sc.pop(1);
+                Ok(UTm::Fix(Box::new(ty_u), Box::new(res?)))
+            }
+            GenTerm::Construct(elems) => {
+                self.lower_construct_bidir(mctx, univs, self_ind, sc, elems, expected, pos)
+            }
+            GenTerm::Refl => {
+                let exp_u = expected.ok_or_else(|| {
+                    GeneralError::new("E-GEN-REFL", pos, "自反简写「展」需要期望的等式类型 `a = b`")
+                })?;
+                let eq_g = self.eq_combinators(pos)?.eq;
+                let w = self.whnf_utm(mctx, sc, exp_u, pos)?;
+                let (h, sp) = w.spine();
+                let (u_lv, a_ty, lhs, rhs) = match (h, sp.as_slice()) {
+                    (UTm::Const(g, ls), [a_ty, lhs, rhs]) if g == eq_g && ls.len() == 1 => {
+                        (ls[0].clone(), a_ty.clone(), lhs.clone(), rhs.clone())
+                    }
+                    _ => {
+                        return Err(GeneralError::new(
+                            "E-GEN-REFL",
+                            pos,
+                            "自反简写「展」仅适用于等式目标 `(@ 同 u) A a b`",
+                        ));
+                    }
+                };
+                mctx.unify_tm(&mut self.sem, &sc.ctx, &lhs, &rhs)
+                    .map_err(|e| GeneralError::new("E-GEN-REFL", pos, format!("「展」两边不等: {}", e.msg)))?;
+                Ok(UTm::apps(UTm::Ctor(eq_g, 0, vec![u_lv]), &[a_ty, lhs]))
+            }
+            GenTerm::Rewrite { eq, reverse, body } => {
+                let exp_u = expected.ok_or_else(|| {
+                    GeneralError::new(
+                        "E-GEN-REWRITE",
+                        pos,
+                        "「换`/`逆换 ... 得 ...」需要期望目标类型",
+                    )
+                })?;
+                let exp_tm = mctx
+                    .zonk_tm_at(exp_u, sc.ctx.len())
+                    .map_err(|e| GeneralError::new(e.code, pos, e.msg))?;
+                let eq_u = self.lower_term_bidir(mctx, univs, self_ind, sc, eq, None, pos)?;
+                let eq_tm = mctx
+                    .zonk_tm_at(&eq_u, sc.ctx.len())
+                    .map_err(|e| GeneralError::new(e.code, pos, e.msg))?;
+                let body_u = self.lower_term_bidir(mctx, univs, self_ind, sc, body, None, pos)?;
+                let body_tm = mctx
+                    .zonk_tm_at(&body_u, sc.ctx.len())
+                    .map_err(|e| GeneralError::new(e.code, pos, e.msg))?;
+                let comb = self.eq_combinators(pos)?;
+                self.propagate_meta_sorts(mctx, sc);
+                let zctx = zonked_ctx(mctx, sc);
+                let sol = plan_transport(
+                    &mut self.sem,
+                    &zctx,
+                    comb,
+                    &exp_tm,
+                    &body_tm,
+                    &eq_tm,
+                    *reverse,
+                )
+                .map_err(|e| GeneralError::new(e.code, pos, e.msg))?;
+                Ok(UTm::from_tm(&sol.proof_tm))
+            }
+            GenTerm::Match { scrutinee, motive, arms } => {
+                self.lower_match_bidir(mctx, univs, self_ind, sc, scrutinee, motive, arms, expected, pos)
+            }
+            GenTerm::Unpack { scrutinee, binders, body } => {
+                self.lower_unpack_bidir(mctx, univs, self_ind, sc, scrutinee, binders, body, expected, pos)
+            }
+            GenTerm::EqChain { start, steps } => {
+                self.lower_eq_chain_bidir(mctx, univs, self_ind, sc, start, steps, pos)
+            }
+            GenTerm::InferType(e) => {
+                let u = self.lower_term_bidir(mctx, univs, self_ind, sc, e, None, pos)?;
+                self.infer_utm(mctx, sc, &u, pos)
+            }
+            GenTerm::InferCtx(ty_expr) => {
+                let want_u = self.lower_term_bidir(mctx, univs, self_ind, sc, ty_expr, None, pos)?;
+                let want_w = self.whnf_utm(mctx, sc, &want_u, pos)?;
+                let mut matches = Vec::new();
+                for (rev_i, (name, uty)) in sc.names.iter().zip(&sc.utys).rev().enumerate() {
+                    if name.is_empty() {
+                        continue;
+                    }
+                    let lifted = uty
+                        .shift(rev_i as u32 + 1, 0, 0)
+                        .map_err(|e| GeneralError::new("E-GEN-OMIT", pos, e.msg))?;
+                    let lw = self.whnf_utm(mctx, sc, &lifted, pos)?;
+                    if lw == want_w {
+                        matches.push((name.clone(), rev_i as u32));
+                    }
+                }
+                match matches.len() {
+                    1 => Ok(UTm::Var(matches[0].1)),
+                    0 => Err(GeneralError::new("E-GEN-OMIT", pos, "省境：上下文中无此类型的绑定变量")),
+                    _ => Err(GeneralError::new(
+                        "E-GEN-AMBIGUOUS",
+                        pos,
+                        format!(
+                            "规则 A1 拒收省境歧义：上下文中有多个匹配该类型的变量（{} 与 {}）",
+                            matches[0].0, matches[1].0
+                        ),
+                    )),
+                }
+            }
+            GenTerm::RuleCall { rule, args } => {
+                let Some(def) = self.rules.get(rule) else {
+                    return Err(GeneralError::new("E-GEN-RULE", pos, format!("未知推法「{rule}」")));
+                };
+                if let Some(body) = &def.body {
+                    if args.len() != def.params.len() {
+                        return Err(GeneralError::new(
+                            "E-GEN-RULE",
+                            pos,
+                            format!("推法「{rule}」需要 {} 个实参，实给 {} 个", def.params.len(), args.len()),
+                        ));
+                    }
+                    let mut env = BTreeMap::new();
+                    for (p, a) in def.params.iter().zip(args) {
+                        env.insert(p.clone(), a.clone());
+                    }
+                    let expanded = instantiate_template(body, &env);
+                    self.lower_term_bidir(mctx, univs, self_ind, sc, &expanded, expected, pos)
+                } else {
+                    let head = GenTerm::Ident(def.theorem.clone());
+                    let call = if args.is_empty() {
+                        head
+                    } else {
+                        GenTerm::App { head: Box::new(head), args: args.clone() }
+                    };
+                    self.lower_term_bidir(mctx, univs, self_ind, sc, &call, expected, pos)
+                }
+            }
+        }
+    }
+
+    fn extract_eq_args_utm(
+        &mut self,
+        mctx: &mut MetaCtx,
+        sc: &mut LowerScope,
+        h_u: &UTm,
+        combinator: &str,
+        pos: usize,
+    ) -> R<(ULevel, UTm, UTm, UTm)> {
+        let eq_g = self.eq_combinators(pos)?.eq;
+        let h_ty = self.infer_utm(mctx, sc, h_u, pos)?;
+        let w = self.whnf_utm(mctx, sc, &h_ty, pos)?;
+        let (h, sp) = w.spine();
+        match (h, sp.as_slice()) {
+            (UTm::Const(g, ls), [a_ty, lhs, rhs]) if g == eq_g && ls.len() == 1 => {
+                Ok((ls[0].clone(), a_ty.clone(), lhs.clone(), rhs.clone()))
+            }
+            _ => Err(GeneralError::new(
+                "E-GEN-EQSUGAR",
+                pos,
+                format!("「{combinator}」期望等式证明项 `(@ 同 u) A a b`"),
+            )),
+        }
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    fn try_lower_eq_sugar_bidir(
+        &mut self,
+        mctx: &mut MetaCtx,
+        univs: &[String],
+        self_ind: Option<&DualName>,
+        sc: &mut LowerScope,
+        name: &str,
+        args: &[GenTerm],
+        pos: usize,
+    ) -> R<Option<UTm>> {
+        match (name, args) {
+            ("同反", [e]) => {
+                let Some(tg) = self.eq_sugar_target(sc, "同反", 1) else {
+                    return Ok(None);
+                };
+                let e_u = self.lower_term_bidir(mctx, univs, self_ind, sc, e, None, pos)?;
+                let ty_u = self.infer_utm(mctx, sc, &e_u, pos)?;
+                let u_lv = self.sort_of_utm(mctx, sc, &ty_u, pos)?;
+                Ok(Some(UTm::apps(Self::build_head_utm(tg, vec![u_lv]), &[ty_u, e_u])))
+            }
+            ("同对", [h]) => {
+                let Some(tg) = self.eq_sugar_target(sc, "同对", 1) else {
+                    return Ok(None);
+                };
+                let h_u = self.lower_term_bidir(mctx, univs, self_ind, sc, h, None, pos)?;
+                let (u_lv, a_u, lhs_u, rhs_u) = self.extract_eq_args_utm(mctx, sc, &h_u, "同对", pos)?;
+                Ok(Some(UTm::apps(
+                    Self::build_head_utm(tg, vec![u_lv]),
+                    &[a_u, lhs_u, rhs_u, h_u],
+                )))
+            }
+            ("同传", [h1, h2]) => {
+                let Some(tg) = self.eq_sugar_target(sc, "同传", 1) else {
+                    return Ok(None);
+                };
+                let h1_u = self.lower_term_bidir(mctx, univs, self_ind, sc, h1, None, pos)?;
+                let h2_u = self.lower_term_bidir(mctx, univs, self_ind, sc, h2, None, pos)?;
+                let (u1, a_u, lhs_u, mid_u) = self.extract_eq_args_utm(mctx, sc, &h1_u, "同传", pos)?;
+                let (_u2, _a2, _mid2, rhs_u) = self.extract_eq_args_utm(mctx, sc, &h2_u, "同传", pos)?;
+                Ok(Some(UTm::apps(
+                    Self::build_head_utm(tg, vec![u1]),
+                    &[a_u, lhs_u, mid_u, rhs_u, h1_u, h2_u],
+                )))
+            }
+            ("同映", [f, h]) => {
+                let Some(tg) = self.eq_sugar_target(sc, "同映", 2) else {
+                    return Ok(None);
+                };
+                let f_u = self.lower_term_bidir(mctx, univs, self_ind, sc, f, None, pos)?;
+                let h_u = self.lower_term_bidir(mctx, univs, self_ind, sc, h, None, pos)?;
+                let (u_lv, a_u, lhs_u, rhs_u) = self.extract_eq_args_utm(mctx, sc, &h_u, "同映", pos)?;
+                let f_ty = self.infer_utm(mctx, sc, &f_u, pos)?;
+                let f_w = self.whnf_utm(mctx, sc, &f_ty, pos)?;
+                let UTm::Pi(_, cod) = f_w else {
+                    return Err(GeneralError::new("E-GEN-EQSUGAR", pos, "「同映」首参须为函数 `A → B`"));
+                };
+                let cod_tm = mctx
+                    .zonk_tm_at(&cod, sc.ctx.len() + 1)
+                    .map_err(|e| GeneralError::new("E-GEN-EQSUGAR", pos, e.msg))?;
+                if has_var(&cod_tm, 0, 0, self.sem.steps())
+                    .map_err(|m| GeneralError::new("E-GEN-EQSUGAR", pos, m))?
+                {
+                    return Err(GeneralError::new(
+                        "E-GEN-EQSUGAR",
+                        pos,
+                        "「同映」仅适用于非依赖函数 `A → B`；依赖映射请改用显式 `(@ 同延 ...)`",
+                    ));
+                }
+                let b_tm = unshift(&cod_tm, 1, 0, 0, self.sem.steps())
+                    .map_err(|m| GeneralError::new("E-GEN-EQSUGAR", pos, m))?;
+                let b_u = UTm::from_tm(&b_tm);
+                let v_lv = self.sort_of_utm(mctx, sc, &b_u, pos)?;
+                Ok(Some(UTm::apps(
+                    Self::build_head_utm(tg, vec![u_lv, v_lv]),
+                    &[a_u, b_u, f_u, lhs_u, rhs_u, h_u],
+                )))
+            }
+            ("同延", [pred, h, pa]) => {
+                let Some(tg) = self.eq_sugar_target(sc, "同延", 1) else {
+                    return Ok(None);
+                };
+                let pred_u = self.lower_term_bidir(mctx, univs, self_ind, sc, pred, None, pos)?;
+                let h_u = self.lower_term_bidir(mctx, univs, self_ind, sc, h, None, pos)?;
+                let (u_lv, a_u, lhs_u, rhs_u) = self.extract_eq_args_utm(mctx, sc, &h_u, "同延", pos)?;
+                let pa_exp = UTm::app(pred_u.clone(), lhs_u.clone());
+                let pa_u = self.lower_term_bidir(mctx, univs, self_ind, sc, pa, Some(&pa_exp), pos)?;
+                Ok(Some(UTm::apps(
+                    Self::build_head_utm(tg, vec![u_lv]),
+                    &[a_u, pred_u, lhs_u, rhs_u, h_u, pa_u],
+                )))
+            }
+            _ => Ok(None),
+        }
+    }
+
+    fn lower_level_bidir(
+        &mut self,
+        mctx: &mut MetaCtx,
+        univs: &[String],
+        self_ind: Option<&DualName>,
+        sc: &mut LowerScope,
+        l: &GenLevel,
+        pos: usize,
+    ) -> R<(LevelAst, ULevel)> {
+        match l {
+            GenLevel::Concrete(ast) => {
+                let lv = self.eval_level_ast(univs, ast, pos)?;
+                Ok((ast.clone(), ULevel::from_level(&lv)))
+            }
+            GenLevel::Succ(a) => {
+                let (aa, al) = self.lower_level_bidir(mctx, univs, self_ind, sc, a, pos)?;
+                Ok((LevelAst::Succ(Box::new(aa)), ULevel::succ(al)))
+            }
+            GenLevel::Max(a, b) => {
+                let (aa, al) = self.lower_level_bidir(mctx, univs, self_ind, sc, a, pos)?;
+                let (ba, bl) = self.lower_level_bidir(mctx, univs, self_ind, sc, b, pos)?;
+                Ok((LevelAst::Max(Box::new(aa), Box::new(ba)), ULevel::max(al, bl)))
+            }
+            GenLevel::IMax(a, b) => {
+                let (aa, al) = self.lower_level_bidir(mctx, univs, self_ind, sc, a, pos)?;
+                let (ba, bl) = self.lower_level_bidir(mctx, univs, self_ind, sc, b, pos)?;
+                Ok((LevelAst::IMax(Box::new(aa), Box::new(ba)), ULevel::imax(al, bl)))
+            }
+            GenLevel::InferOf(e) => {
+                let u = self.lower_term_bidir(mctx, univs, self_ind, sc, e, None, pos)?;
+                let ty = self.infer_utm(mctx, sc, &u, pos)?;
+                let lv = self.sort_of_utm(mctx, sc, &ty, pos)?;
+                let ast = lv
+                    .to_level()
+                    .ok()
+                    .and_then(|cl| level_to_ast(&cl, univs).ok())
+                    .unwrap_or(LevelAst::Zero);
+                Ok((ast, lv))
+            }
+            GenLevel::InferSortOf(e) => {
+                let u = self.lower_term_bidir(mctx, univs, self_ind, sc, e, None, pos)?;
+                let lv = self.sort_of_utm(mctx, sc, &u, pos)?;
+                let ast = lv
+                    .to_level()
+                    .ok()
+                    .and_then(|cl| level_to_ast(&cl, univs).ok())
+                    .unwrap_or(LevelAst::Zero);
+                Ok((ast, lv))
+            }
+        }
+    }
+
+    /// After term metas are assigned, propagate their inferred sorts back into
+    /// any `LevelMeta`s inside each solved term meta's expected type (so e.g.
+    /// solving `?X := X` inside `?X → ?X` automatically solves `?u` in `?X : Type ?u`).
+    fn propagate_meta_sorts(&mut self, mctx: &mut MetaCtx, sc: &LowerScope) {
+        for _ in 0..8 {
+            let mut progressed = false;
+            let count = mctx.term_meta_count();
+            for id in 0..count {
+                let m = super::unify::TermMeta(id as u32);
+                let Some(mty) = mctx.term_meta_ty(m).cloned() else {
+                    continue;
+                };
+                let mlen = mctx.term_meta_ctx_len(m).unwrap_or(0);
+                if mlen > sc.ctx.len() {
+                    continue;
+                }
+                let Ok(z_mty) = mctx.zonk_utm_at(&mty, mlen) else {
+                    continue;
+                };
+                let mut tms = BTreeSet::new();
+                let mut lms = BTreeSet::new();
+                z_mty.collect_metas(&mut tms, &mut lms);
+                if lms.is_empty() {
+                    continue;
+                }
+                let Ok(sol) = mctx.zonk_utm_at(&UTm::Meta(m, vec![]), mlen) else {
+                    continue;
+                };
+                if matches!(sol, UTm::Meta(..)) {
+                    continue;
+                }
+                let mut sub_sc = LowerScope {
+                    names: sc.names[..mlen].to_vec(),
+                    ctx: sc.ctx[..mlen].to_vec(),
+                    utys: sc.utys[..mlen].to_vec(),
+                };
+                if let Ok(sol_ty) = self.infer_utm(mctx, &mut sub_sc, &sol, 0) {
+                    if mctx.unify_tm(&mut self.sem, &sub_sc.ctx, &z_mty, &sol_ty).is_ok() {
+                        if let Ok(after) = mctx.zonk_utm_at(&mty, mlen) {
+                            let mut t2 = BTreeSet::new();
+                            let mut l2 = BTreeSet::new();
+                            after.collect_metas(&mut t2, &mut l2);
+                            if l2.len() < lms.len() {
+                                progressed = true;
+                            }
+                        }
+                    }
+                }
+            }
+            if !progressed {
+                break;
+            }
+        }
+    }
+
+    fn build_head_utm(tg: LocalTarget, ls: Vec<ULevel>) -> UTm {
+        match tg {
+            LocalTarget::Item(g) => UTm::Const(g, ls),
+            LocalTarget::Ctor(g, c) => UTm::Ctor(g, c, ls),
+            LocalTarget::Rec(g) => UTm::Rec(g, ls),
+        }
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    fn apply_head_bidir(
+        &mut self,
+        mctx: &mut MetaCtx,
+        univs: &[String],
+        self_ind: Option<&DualName>,
+        sc: &mut LowerScope,
+        name: &str,
+        tg: LocalTarget,
+        explicit_ls: Option<Vec<ULevel>>,
+        args: &[GenTerm],
+        expected: Option<&UTm>,
+        pos: usize,
+    ) -> R<UTm> {
+        let mask = self.resolve_implicit_mask(name, tg).unwrap_or_default();
+        let want_u = self.target_univ_count(tg)?;
+        let ls = match explicit_ls {
+            Some(v) if v.len() == want_u => v,
+            Some(v) => {
+                return Err(GeneralError::new(
+                    "E-GEN-ELAB",
+                    pos,
+                    format!("「{name}」需要 {want_u} 个宇宙阶参数，实给 {} 个", v.len()),
+                ));
+            }
+            None => (0..want_u).map(|_| ULevel::Meta(mctx.fresh_level_meta())).collect(),
+        };
+        let mut head_u = Self::build_head_utm(tg, ls.clone());
+        let mut head_ty = if matches!(tg, LocalTarget::Rec(_)) {
+            None
+        } else {
+            Some(self.target_sig_utm(tg, &ls, pos)?)
+        };
+
+        let mut arg_idx = 0usize;
+        let mut param_idx = 0usize;
+        let mut deferred: Vec<(UTm, UTm)> = Vec::new();
+
+        while arg_idx < args.len() || (param_idx < mask.len() && mask[param_idx]) {
+            let is_imp = mask.get(param_idx).copied().unwrap_or(false);
+            let dom_cod = match &head_ty {
+                Some(ty) => match self.whnf_utm(mctx, sc, ty, pos) {
+                    Ok(UTm::Pi(d, c)) => Some((*d, *c)),
+                    _ => None,
+                },
+                None => None,
+            };
+            if is_imp {
+                let dom_ty = dom_cod.as_ref().map(|(d, _)| d.clone()).unwrap_or_else(|| {
+                    let u = mctx.fresh_level_meta();
+                    let m = mctx.fresh_term_meta(sc.ctx.len(), UTm::Sort(ULevel::Meta(u)));
+                    UTm::Meta(m, vec![])
+                });
+                let m = mctx.fresh_term_meta(sc.ctx.len(), dom_ty);
+                let mu = UTm::Meta(m, vec![]);
+                head_u = UTm::app(head_u, mu.clone());
+                head_ty = dom_cod.and_then(|(_, cod)| cod.inst(&mu).ok());
+                param_idx += 1;
+            } else {
+                let a = &args[arg_idx];
+                arg_idx += 1;
+                param_idx += 1;
+                let a_u = self.lower_term_bidir(
+                    mctx,
+                    univs,
+                    self_ind,
+                    sc,
+                    a,
+                    dom_cod.as_ref().map(|(d, _)| d),
+                    pos,
+                )?;
+                if let Some((ref dom, _)) = dom_cod {
+                    if let Ok(aty) = self.infer_utm(mctx, sc, &a_u, pos) {
+                        if mctx.unify_tm(&mut self.sem, &sc.ctx, &aty, dom).is_ok() {
+                            self.propagate_meta_sorts(mctx, sc);
+                        } else {
+                            deferred.push((aty, dom.clone()));
+                        }
+                    }
+                }
+                head_u = UTm::app(head_u, a_u.clone());
+                head_ty = dom_cod.and_then(|(_, cod)| cod.inst(&a_u).ok());
+            }
+        }
+
+        if let (Some(exp_u), Some(ref ret_ty)) = (expected, &head_ty) {
+            if mctx.unify_tm(&mut self.sem, &sc.ctx, ret_ty, exp_u).is_ok() {
+                self.propagate_meta_sorts(mctx, sc);
+            } else {
+                deferred.push((ret_ty.clone(), exp_u.clone()));
+            }
+        }
+
+        // Fixed-point replay of constraints that were initially non-pattern
+        // (e.g. `?D ?g = D g`) once later arguments or the expected type pin
+        // the head/index metavariables. `unify_tm` is transactional and Rule-A1 strict.
+        while !deferred.is_empty() {
+            let mut next = Vec::new();
+            let mut progressed = false;
+            for (lhs, rhs) in deferred {
+                if mctx.unify_tm(&mut self.sem, &sc.ctx, &lhs, &rhs).is_ok() {
+                    self.propagate_meta_sorts(mctx, sc);
+                    progressed = true;
+                } else {
+                    next.push((lhs, rhs));
+                }
+            }
+            if !progressed {
+                break;
+            }
+            deferred = next;
+        }
+        Ok(head_u)
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    fn apply_head_explicit_bidir(
+        &mut self,
+        mctx: &mut MetaCtx,
+        univs: &[String],
+        self_ind: Option<&DualName>,
+        sc: &mut LowerScope,
+        name: &str,
+        tg: LocalTarget,
+        explicit_ls: Option<Vec<ULevel>>,
+        args: &[GenTerm],
+        expected: Option<&UTm>,
+        pos: usize,
+    ) -> R<UTm> {
+        let want_u = self.target_univ_count(tg)?;
+        let ls = match explicit_ls {
+            Some(v) if v.len() == want_u => v,
+            Some(v) => {
+                return Err(GeneralError::new(
+                    "E-GEN-ELAB",
+                    pos,
+                    format!("「{name}」需要 {want_u} 个宇宙阶参数，实给 {} 个", v.len()),
+                ));
+            }
+            None => (0..want_u).map(|_| ULevel::Meta(mctx.fresh_level_meta())).collect(),
+        };
+        let mut head_u = Self::build_head_utm(tg, ls.clone());
+        let mut head_ty = if matches!(tg, LocalTarget::Rec(_)) {
+            None
+        } else {
+            Some(self.target_sig_utm(tg, &ls, pos)?)
+        };
+        for a in args {
+            let dom_cod = match &head_ty {
+                Some(ty) => match self.whnf_utm(mctx, sc, ty, pos) {
+                    Ok(UTm::Pi(d, c)) => Some((*d, *c)),
+                    _ => None,
+                },
+                None => None,
+            };
+            let a_u = self.lower_term_bidir(
+                mctx,
+                univs,
+                self_ind,
+                sc,
+                a,
+                dom_cod.as_ref().map(|(d, _)| d),
+                pos,
+            )?;
+            if let Some((ref dom, _)) = dom_cod {
+                if let Ok(aty) = self.infer_utm(mctx, sc, &a_u, pos) {
+                    let _ = mctx.unify_tm(&mut self.sem, &sc.ctx, &aty, dom);
+                    self.propagate_meta_sorts(mctx, sc);
+                }
+            }
+            head_u = UTm::app(head_u, a_u.clone());
+            head_ty = dom_cod.and_then(|(_, cod)| cod.inst(&a_u).ok());
+        }
+        if let (Some(exp_u), Some(ref ret_ty)) = (expected, &head_ty) {
+            let _ = mctx.unify_tm(&mut self.sem, &sc.ctx, ret_ty, exp_u);
+            self.propagate_meta_sorts(mctx, sc);
+        }
+        Ok(head_u)
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    fn lower_construct_bidir(
+        &mut self,
+        mctx: &mut MetaCtx,
+        univs: &[String],
+        self_ind: Option<&DualName>,
+        sc: &mut LowerScope,
+        elems: &[GenTerm],
+        expected: Option<&UTm>,
+        pos: usize,
+    ) -> R<UTm> {
+        let exp_u = expected.ok_or_else(|| {
+            GeneralError::new(
+                "E-GEN-CONSTRUCT",
+                pos,
+                "「成(...)」/「⟨...⟩」需要期望的单构造子归纳类型",
+            )
+        })?;
+        let exp_tm = mctx
+            .zonk_tm_at(exp_u, sc.ctx.len())
+            .map_err(|e| GeneralError::new("E-GEN-CONSTRUCT", pos, format!("构造目标类型未决: {}", e.msg)))?;
+        let zctx = zonked_ctx(mctx, sc);
+        let info = inspect_single_ctor(&mut self.sem, &zctx, &exp_tm)
+            .map_err(|e| GeneralError::new(e.code, pos, e.msg))?;
+        let plan = plan_construct_arity(&info, elems.len())
+            .map_err(|e| GeneralError::new(e.code, pos, e.msg))?;
+
+        let ctor_head = UTm::Ctor(
+            info.gref,
+            info.ctor_idx,
+            info.levels.iter().map(ULevel::from_level).collect(),
+        );
+        let mut out = ctor_head;
+        for p in &info.params {
+            out = UTm::app(out, UTm::from_tm(p));
+        }
+
+        match plan {
+            ConstructPlan::Flat => {
+                // Instantiate field types sequentially with previously lowered field values.
+                let mut cur_field_tys: Vec<UTm> = info.field_tys.iter().map(UTm::from_tm).collect();
+                for (k, el) in elems.iter().enumerate() {
+                    let fty = cur_field_tys[k].clone();
+                    let eu = self.lower_term_bidir(mctx, univs, self_ind, sc, el, Some(&fty), pos)?;
+                    // Substitute `eu` into remaining field types (dependent records like `有`/`依积`).
+                    for later in cur_field_tys.iter_mut().skip(k + 1) {
+                        *later = later.inst(&eu).map_err(|e| GeneralError::new(e.code, pos, e.msg))?;
+                    }
+                    out = UTm::app(out, eu);
+                }
+                Ok(out)
+            }
+            ConstructPlan::RightNested => {
+                let f0_ty = UTm::from_tm(&info.field_tys[0]);
+                let e0 = self.lower_term_bidir(mctx, univs, self_ind, sc, &elems[0], Some(&f0_ty), pos)?;
+                let f1_ty = UTm::from_tm(&info.field_tys[1])
+                    .inst(&e0)
+                    .map_err(|e| GeneralError::new(e.code, pos, e.msg))?;
+                let rest = self.lower_construct_bidir(
+                    mctx,
+                    univs,
+                    self_ind,
+                    sc,
+                    &elems[1..],
+                    Some(&f1_ty),
+                    pos,
+                )?;
+                Ok(UTm::apps(out, &[e0, rest]))
+            }
+        }
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    fn lower_match_bidir(
+        &mut self,
+        mctx: &mut MetaCtx,
+        univs: &[String],
+        self_ind: Option<&DualName>,
+        sc: &mut LowerScope,
+        scrutinee: &GenTerm,
+        motive: &GenTerm,
+        arms: &[super::notation::GenArm],
+        expected: Option<&UTm>,
+        pos: usize,
+    ) -> R<UTm> {
+        let s_u = self.lower_term_bidir(mctx, univs, self_ind, sc, scrutinee, None, pos)?;
+        let s_tm = mctx
+            .zonk_tm_at(&s_u, sc.ctx.len())
+            .map_err(|e| GeneralError::new(e.code, pos, e.msg))?;
+
+        let m_tm = if matches!(motive, GenTerm::Hole) {
+            let exp_u = expected.ok_or_else(|| {
+                GeneralError::new("E-GEN-MATCH", pos, "省略「归 motive」时需要期望目标类型")
+            })?;
+            let exp_tm = mctx
+                .zonk_tm_at(exp_u, sc.ctx.len())
+                .map_err(|e| GeneralError::new(e.code, pos, e.msg))?;
+            let mut zctx = zonked_ctx(mctx, sc);
+            let sty = self
+                .sem
+                .infer(&mut zctx, &s_tm, 0)
+                .map_err(|e| GeneralError::new("E-GEN-MATCH", pos, e))?;
+            let sw = self
+                .sem
+                .whnf(&zctx, &sty)
+                .map_err(|e| GeneralError::new("E-GEN-MATCH", pos, e))?;
+            let (sh, sargs) = spine(&sw);
+            let Tm::Const(sg, _) = &*sh else {
+                return Err(GeneralError::new("E-GEN-MATCH", pos, "析之对象非归纳类型"));
+            };
+            let sinfo = self
+                .sem
+                .ind(*sg)
+                .map_err(|e| GeneralError::new("E-GEN-MATCH", pos, e))?;
+            if sinfo.indices == 0 {
+                // Abstract scrutinee out of `exp_tm` if it occurs; otherwise constant motive.
+                let (mbody, _) = abstract_all_tm(&exp_tm, &s_tm, 0, 0, self.sem.steps())
+                    .map_err(|e| GeneralError::new("E-GEN-MATCH", pos, e))?;
+                mk(Tm::Lam(sty, mbody))
+            } else {
+                // Indexed inductive: build non-dependent motive over indices + scrutinee.
+                let mut mbody = shift(&exp_tm, (sinfo.indices + 1) as u32, 0, 0, self.sem.steps())
+                    .map_err(|e| GeneralError::new("E-GEN-MATCH", pos, e))?;
+                mbody = mk(Tm::Lam(sty, mbody));
+                for idx_tm in sargs[sinfo.params..].iter().rev() {
+                    let ity = self
+                        .sem
+                        .infer(&mut zctx, idx_tm, 0)
+                        .map_err(|e| GeneralError::new("E-GEN-MATCH", pos, e))?;
+                    mbody = mk(Tm::Lam(ity, mbody));
+                }
+                mbody
+            }
+        } else {
+            let mu = self.lower_term_bidir(mctx, univs, self_ind, sc, motive, None, pos)?;
+            mctx.zonk_tm_at(&mu, sc.ctx.len())
+                .map_err(|e| GeneralError::new(e.code, pos, e.msg))?
+        };
+
+        let (g, ls, info, params_tm, idx_tm, rec_ls) = self.prepare_match(sc, &s_tm, &m_tm, pos)?;
+        let (p, nc) = (info.params, info.ctors.len());
+        let mut by_ctor: Vec<Option<usize>> = vec![None; nc];
+        for (idx, arm) in arms.iter().enumerate() {
+            let Some(LocalTarget::Ctor(cg, ci)) = self.resolve(&arm.ctor) else {
+                return Err(GeneralError::new("E-GEN-MATCH", pos, format!("「{}」不是构造子", arm.ctor)));
+            };
+            if cg != g {
+                return Err(GeneralError::new("E-GEN-MATCH", pos, format!("「{}」不是被析归纳类型的构造子", arm.ctor)));
+            }
+            if by_ctor[ci as usize].replace(idx).is_some() {
+                return Err(GeneralError::new("E-GEN-MATCH", pos, format!("「析」中构造子「{}」重复分支", arm.ctor)));
+            }
+        }
+        let mut minors: Vec<Option<T>> = vec![None; nc];
+        for (ci, maybe_idx) in by_ctor.iter().enumerate() {
+            let Some(orig_idx) = maybe_idx else {
+                return Err(GeneralError::new("E-GEN-MATCH", pos, format!("「析」缺少第 {ci} 个构造子分支")));
+            };
+            let arm = &arms[*orig_idx];
+            let cs = &info.ctors[ci];
+            let doms = self.push_match_arm_binders(
+                sc, g, ci as u16, &ls, &params_tm, &m_tm, cs, p, &arm.binders, pos,
+            )?;
+            let arm_exp = self.compute_arm_expected(&m_tm, g, ci as u16, &ls, &params_tm, cs, doms.len(), sc, pos);
+            let res = self.lower_term_bidir(mctx, univs, self_ind, sc, &arm.body, arm_exp.as_ref(), pos);
+            let arm_bt = res.and_then(|u| {
+                mctx.zonk_tm_at(&u, sc.ctx.len())
+                    .map_err(|e| GeneralError::new(e.code, pos, e.msg))
+            });
+            sc.pop(doms.len());
+            minors[ci] = Some(wrap_lam(&doms, arm_bt?));
+        }
+        let mut all = params_tm;
+        all.push(m_tm);
+        for m in minors {
+            all.push(m.unwrap());
+        }
+        all.extend(idx_tm);
+        all.push(s_tm);
+        Ok(UTm::from_tm(&apps(mk(Tm::Rec(g, rec_ls)), &all)))
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    fn compute_arm_expected(
+        &mut self,
+        m_tm: &T,
+        g: GRef,
+        ci: u16,
+        ls: &[Level],
+        params_tm: &[T],
+        cs: &crate::engine::CtorSem,
+        arm_binders: usize,
+        sc: &LowerScope,
+        _pos: usize,
+    ) -> Option<UTm> {
+        let shifted_m = shift(m_tm, arm_binders as u32, 0, 0, self.sem.steps()).ok()?;
+        let mut c_app = mk(Tm::Ctor(g, ci, ls.to_vec().into()));
+        for p in params_tm {
+            let ps = shift(p, arm_binders as u32, 0, 0, self.sem.steps()).ok()?;
+            c_app = app(c_app, ps);
+        }
+        for fi in 0..cs.fields {
+            c_app = app(c_app, mk(Tm::Var((arm_binders - 1 - fi) as u32)));
+        }
+        let applied = app(shifted_m, c_app);
+        let w = self.sem.whnf(&sc.ctx, &applied).ok()?;
+        Some(UTm::from_tm(&w))
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    fn lower_unpack_bidir(
+        &mut self,
+        mctx: &mut MetaCtx,
+        univs: &[String],
+        self_ind: Option<&DualName>,
+        sc: &mut LowerScope,
+        scrutinee: &GenTerm,
+        binders: &[String],
+        body: &GenTerm,
+        expected: Option<&UTm>,
+        pos: usize,
+    ) -> R<UTm> {
+        if binders.is_empty() {
+            return Err(GeneralError::new("E-GEN-UNPACK", pos, "拆解至少需要一个绑定名"));
+        }
+        let s_u = self.lower_term_bidir(mctx, univs, self_ind, sc, scrutinee, None, pos)?;
+        let s_tm = mctx
+            .zonk_tm_at(&s_u, sc.ctx.len())
+            .map_err(|e| GeneralError::new(e.code, pos, e.msg))?;
+        let mut zctx = zonked_ctx(mctx, sc);
+        let sty = self
+            .sem
+            .infer(&mut zctx, &s_tm, 0)
+            .map_err(|e| GeneralError::new("E-GEN-UNPACK", pos, format!("拆解对象推断类型失败: {e}")))?;
+        let info = inspect_single_ctor(&mut self.sem, &zctx, &sty)
+            .map_err(|e| GeneralError::new("E-GEN-UNPACK", pos, e.msg))?;
+        if info.is_recursive || !info.indices.is_empty() {
+            return Err(GeneralError::new(
+                "E-GEN-UNPACK",
+                pos,
+                "「拆 … 得 (…)」仅适用于非递归、无索引的单构造子归纳类型；请改用显式「析 … 归」",
+            ));
+        }
+        let plan = plan_construct_arity(&info, binders.len())
+            .map_err(|e| GeneralError::new("E-GEN-UNPACK", pos, e.msg))?;
+
+        match plan {
+            ConstructPlan::Flat => {
+                let k = info.fields;
+                let doms = info.field_tys.clone();
+                for (bname, d) in binders.iter().zip(&doms) {
+                    sc.push(bname, d.clone());
+                }
+                let inner_exp = expected.and_then(|e| e.shift(k as u32, 0, 0).ok());
+                let res = self.lower_term_bidir(mctx, univs, self_ind, sc, body, inner_exp.as_ref(), pos);
+                let bt_and_ty = res.and_then(|bu| {
+                    let btm = mctx
+                        .zonk_tm_at(&bu, sc.ctx.len())
+                        .map_err(|e| GeneralError::new(e.code, pos, e.msg))?;
+                    let bty = match expected {
+                        Some(eu) => mctx
+                            .zonk_tm_at(eu, sc.ctx.len() - k)
+                            .map_err(|e| GeneralError::new(e.code, pos, e.msg))?,
+                        None => {
+                            let inferred = self
+                                .sem
+                                .infer(&mut sc.ctx, &btm, 0)
+                                .map_err(|e| GeneralError::new("E-GEN-UNPACK", pos, format!("拆解体推断类型失败: {e}")))?;
+                            let iw = self.sem.whnf(&sc.ctx, &inferred).unwrap_or(inferred);
+                            for vi in 0..k {
+                                if has_var(&iw, vi as u32, 0, self.sem.steps()).unwrap_or(true) {
+                                    return Err(GeneralError::new(
+                                        "E-GEN-UNPACK",
+                                        pos,
+                                        "拆解结果的结论类型依赖于被拆出的内部变量，请改用显式「析 … 归」",
+                                    ));
+                                }
+                            }
+                            unshift(&iw, k as u32, 0, 0, self.sem.steps())
+                                .map_err(|e| GeneralError::new("E-GEN-UNPACK", pos, e))?
+                        }
+                    };
+                    Ok((btm, bty))
+                });
+                sc.pop(k);
+                let (body_tm, outer_ty) = bt_and_ty?;
+                let m_tm = mk(Tm::Lam(
+                    sty.clone(),
+                    shift(&outer_ty, 1, 0, 0, self.sem.steps())
+                        .map_err(|e| GeneralError::new("E-GEN-UNPACK", pos, e))?,
+                ));
+                let zctx = zonked_ctx(mctx, sc);
+                let saved_ctx = core::mem::replace(&mut sc.ctx, zctx);
+                let pm = self.prepare_match(sc, &s_tm, &m_tm, pos);
+                sc.ctx = saved_ctx;
+                let (_, _, _, _, _, rec_ls) = pm?;
+                let minor = wrap_lam(&doms, body_tm);
+                let mut all = info.params;
+                all.push(m_tm);
+                all.push(minor);
+                all.push(s_tm);
+                Ok(UTm::from_tm(&apps(mk(Tm::Rec(info.gref, rec_ls)), &all)))
+            }
+            ConstructPlan::RightNested => {
+                let mut avoid = sc.names.clone();
+                for b in binders {
+                    avoid.push(b.clone());
+                }
+                let tmp_name = fresh_local_ident(&avoid);
+                let dom0 = info.field_tys[0].clone();
+                let dom1 = info.field_tys[1].clone();
+                sc.push(&binders[0], dom0.clone());
+                sc.push(&tmp_name, dom1.clone());
+                let next_scrut = GenTerm::Ident(tmp_name.clone());
+                let inner_exp = expected.and_then(|e| e.shift(2, 0, 0).ok());
+                let res = self.lower_unpack_bidir(
+                    mctx,
+                    univs,
+                    self_ind,
+                    sc,
+                    &next_scrut,
+                    &binders[1..],
+                    body,
+                    inner_exp.as_ref(),
+                    pos,
+                );
+                let bt_and_ty = res.and_then(|bu| {
+                    let btm = mctx
+                        .zonk_tm_at(&bu, sc.ctx.len())
+                        .map_err(|e| GeneralError::new(e.code, pos, e.msg))?;
+                    let bty = match expected {
+                        Some(eu) => mctx
+                            .zonk_tm_at(eu, sc.ctx.len() - 2)
+                            .map_err(|e| GeneralError::new(e.code, pos, e.msg))?,
+                        None => {
+                            let inferred = self
+                                .sem
+                                .infer(&mut sc.ctx, &btm, 0)
+                                .map_err(|e| GeneralError::new("E-GEN-UNPACK", pos, format!("拆解体推断类型失败: {e}")))?;
+                            let iw = self.sem.whnf(&sc.ctx, &inferred).unwrap_or(inferred);
+                            if has_var(&iw, 0, 0, self.sem.steps()).unwrap_or(true)
+                                || has_var(&iw, 1, 0, self.sem.steps()).unwrap_or(true)
+                            {
+                                return Err(GeneralError::new(
+                                    "E-GEN-UNPACK",
+                                    pos,
+                                    "拆解结果的结论类型依赖于被拆出的内部变量，请改用显式「析 … 归」",
+                                ));
+                            }
+                            unshift(&iw, 2, 0, 0, self.sem.steps())
+                                .map_err(|e| GeneralError::new("E-GEN-UNPACK", pos, e))?
+                        }
+                    };
+                    Ok((btm, bty))
+                });
+                sc.pop(2);
+                let (body_tm, outer_ty) = bt_and_ty?;
+                let m_tm = mk(Tm::Lam(
+                    sty.clone(),
+                    shift(&outer_ty, 1, 0, 0, self.sem.steps())
+                        .map_err(|e| GeneralError::new("E-GEN-UNPACK", pos, e))?,
+                ));
+                let zctx = zonked_ctx(mctx, sc);
+                let saved_ctx = core::mem::replace(&mut sc.ctx, zctx);
+                let pm = self.prepare_match(sc, &s_tm, &m_tm, pos);
+                sc.ctx = saved_ctx;
+                let (_, _, _, _, _, rec_ls) = pm?;
+                let minor = wrap_lam(&[dom0, dom1], body_tm);
+                let mut all = info.params;
+                all.push(m_tm);
+                all.push(minor);
+                all.push(s_tm);
+                Ok(UTm::from_tm(&apps(mk(Tm::Rec(info.gref, rec_ls)), &all)))
+            }
+        }
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    fn lower_eq_chain_bidir(
+        &mut self,
+        mctx: &mut MetaCtx,
+        univs: &[String],
+        self_ind: Option<&DualName>,
+        sc: &mut LowerScope,
+        start: &GenTerm,
+        steps: &[super::notation::EqStep],
+        pos: usize,
+    ) -> R<UTm> {
+        let comb = self.eq_combinators(pos)?;
+        let e0_u = self.lower_term_bidir(mctx, univs, self_ind, sc, start, None, pos)?;
+        let ty_u = self.infer_utm(mctx, sc, &e0_u, pos)?;
+        let sort_ul = self.sort_of_utm(mctx, sc, &ty_u, pos)?;
+        let sort_lvl = mctx
+            .zonk_level(&sort_ul)
+            .map_err(|e| GeneralError::new("E-GEN-EQCHAIN", pos, e.msg))?;
+        let e0_tm = mctx
+            .zonk_tm_at(&e0_u, sc.ctx.len())
+            .map_err(|e| GeneralError::new("E-GEN-EQCHAIN", pos, e.msg))?;
+        let ty_tm = mctx
+            .zonk_tm_at(&ty_u, sc.ctx.len())
+            .map_err(|e| GeneralError::new("E-GEN-EQCHAIN", pos, e.msg))?;
+
+        let mut prev_u = e0_u.clone();
+        let mut prev_tm = e0_tm.clone();
+        let mut acc_tm: Option<T> = None;
+
+        for st in steps {
+            let rhs_u = self.lower_term_bidir(mctx, univs, self_ind, sc, &st.rhs, Some(&ty_u), pos)?;
+            let rhs_tm = mctx
+                .zonk_tm_at(&rhs_u, sc.ctx.len())
+                .map_err(|e| GeneralError::new("E-GEN-EQCHAIN", pos, e.msg))?;
+
+            let step_pf_tm = match &st.justification {
+                EqJustification::DefEq => {
+                    mctx.unify_tm(&mut self.sem, &sc.ctx, &prev_u, &rhs_u).map_err(|e| {
+                        GeneralError::new(
+                            "E-GEN-EQCHAIN",
+                            pos,
+                            format!("步证定义相等/`由 展` 失败: {}", e.msg),
+                        )
+                    })?;
+                    apps(
+                        mk(Tm::Ctor(comb.eq, 0, vec![sort_lvl.clone()].into())),
+                        &[ty_tm.clone(), prev_tm.clone()],
+                    )
+                }
+                EqJustification::Proof(pf) => {
+                    let step_eq_u = UTm::apps(
+                        UTm::Const(comb.eq, vec![ULevel::from_level(&sort_lvl)]),
+                        &[ty_u.clone(), prev_u.clone(), rhs_u.clone()],
+                    );
+                    let pf_u =
+                        self.lower_term_bidir(mctx, univs, self_ind, sc, pf, Some(&step_eq_u), pos)?;
+                    mctx.zonk_tm_at(&pf_u, sc.ctx.len())
+                        .map_err(|e| GeneralError::new("E-GEN-EQCHAIN", pos, e.msg))?
+                }
+                EqJustification::SymProof(pf) => {
+                    let rev_eq_u = UTm::apps(
+                        UTm::Const(comb.eq, vec![ULevel::from_level(&sort_lvl)]),
+                        &[ty_u.clone(), rhs_u.clone(), prev_u.clone()],
+                    );
+                    let pf_u =
+                        self.lower_term_bidir(mctx, univs, self_ind, sc, pf, Some(&rev_eq_u), pos)?;
+                    let pf_tm = mctx
+                        .zonk_tm_at(&pf_u, sc.ctx.len())
+                        .map_err(|e| GeneralError::new("E-GEN-EQCHAIN", pos, e.msg))?;
+                    apps(
+                        mk(Tm::Const(comb.eq_symm, vec![sort_lvl.clone()].into())),
+                        &[ty_tm.clone(), rhs_tm.clone(), prev_tm.clone(), pf_tm],
+                    )
+                }
+                EqJustification::Rewrite { eq, reverse } => {
+                    let eq_u = self.lower_term_bidir(mctx, univs, self_ind, sc, eq, None, pos)?;
+                    let eq_tm = mctx
+                        .zonk_tm_at(&eq_u, sc.ctx.len())
+                        .map_err(|e| GeneralError::new("E-GEN-REWRITE", pos, e.msg))?;
+                    let zctx = zonked_ctx(mctx, sc);
+                    let sol = plan_rewrite(
+                        &mut self.sem,
+                        &zctx,
+                        comb.eq,
+                        &prev_tm,
+                        &rhs_tm,
+                        &eq_tm,
+                        *reverse,
+                        comb,
+                    )
+                    .map_err(|e| GeneralError::new(e.code, pos, e.msg))?;
+                    sol.proof_tm
+                }
+            };
+
+            match acc_tm {
+                None => {
+                    let eq_ty_tm = apps(
+                        mk(Tm::Const(comb.eq, vec![sort_lvl.clone()].into())),
+                        &[ty_tm.clone(), e0_tm.clone(), rhs_tm.clone()],
+                    );
+                    acc_tm = Some(mk(Tm::Let(eq_ty_tm, step_pf_tm, mk(Tm::Var(0)))));
+                }
+                Some(prev_acc) => {
+                    let trans_head = self.resolve("同传").ok_or_else(|| {
+                        GeneralError::new("E-GEN-EQCHAIN", pos, "步证需要「同传」(eq_trans) 在作用域内")
+                    })?;
+                    let trans_tm = self.build_target(
+                        "同传",
+                        trans_head,
+                        Some(vec![sort_lvl.clone()]),
+                        pos,
+                    )?;
+                    acc_tm = Some(apps(
+                        trans_tm,
+                        &[
+                            ty_tm.clone(),
+                            e0_tm.clone(),
+                            prev_tm.clone(),
+                            rhs_tm.clone(),
+                            prev_acc,
+                            step_pf_tm,
+                        ],
+                    ));
+                }
+            }
+            prev_u = rhs_u;
+            prev_tm = rhs_tm;
+        }
+        Ok(UTm::from_tm(&acc_tm.unwrap()))
     }
 
     /// Match an unshadowed bootstrap equality combinator living in the same unit as `同`.
@@ -2364,8 +4228,19 @@ impl<'v> Lowerer<'v> {
         body: &GenTerm,
         pos: usize,
     ) -> R<(Term, T)> {
-        if binders.len() < 2 {
-            return Err(GeneralError::new("E-GEN-UNPACK", pos, "拆解至少需要两个绑定名"));
+        if binders.is_empty() {
+            return Err(GeneralError::new("E-GEN-UNPACK", pos, "拆解至少需要一个绑定名"));
+        }
+        if binders.len() != 2 {
+            let mut mctx = MetaCtx::new();
+            let out_u = self.lower_unpack_bidir(
+                &mut mctx, univs, self_ind, sc, scrutinee, binders, body, None, pos,
+            )?;
+            let out_tm = mctx
+                .zonk_tm_at(&out_u, sc.ctx.len())
+                .map_err(|e| GeneralError::new(e.code, pos, e.msg))?;
+            let out_ast = self.tm_to_ast(&out_tm, &sc.names, univs, pos)?;
+            return Ok((out_ast, out_tm));
         }
         let (sa, s_tm) = self.lower_term(univs, self_ind, sc, scrutinee, pos)?;
         let sty = self
@@ -3128,7 +5003,7 @@ pub(crate) fn probe_definition_equivalence(
     proof_thm: Option<&str>,
     sample_arg_lists: &[Vec<&str>],
 ) -> R<super::bundle::DefinitionComparison> {
-    let mut l = Lowerer::new(session.store().view(), session.table(), session.derived_rules());
+    let mut l = Lowerer::new(session.store().view(), session.table(), session.derived_rules(), session.implicits());
     let univ_a = l.resolve_item_univ_count(name_a, 0)?;
     let univ_b = l.resolve_item_univ_count(name_b, 0)?;
     if univ_a != univ_b {
@@ -3527,6 +5402,8 @@ fn push_admitted_chapter(session: &mut GeneralSession, u: UnitAst, face: FaceId)
         verbatim_chapter_source: String::new(),
         notations_after: session.notations.snapshot(),
         precedence_after: session.prec.snapshot(),
+        implicits_after: session.implicits.clone(),
+        imported_chapters: session.imported_chapters.clone(),
     });
     Ok(())
 }
@@ -3926,7 +5803,15 @@ fn collect_term_refs(t: &GenTerm, out: &mut BTreeSet<String>) {
             collect_term_refs(start, out);
             for st in steps {
                 collect_term_refs(&st.rhs, out);
-                collect_term_refs(&st.justification, out);
+                match &st.justification {
+                    EqJustification::DefEq => {}
+                    EqJustification::Proof(pf) | EqJustification::SymProof(pf) => {
+                        collect_term_refs(pf, out);
+                    }
+                    EqJustification::Rewrite { eq, .. } => {
+                        collect_term_refs(eq, out);
+                    }
+                }
             }
         }
         GenTerm::RuleCall { args, .. } => {
@@ -3938,7 +5823,16 @@ fn collect_term_refs(t: &GenTerm, out: &mut BTreeSet<String>) {
             collect_term_refs(scrutinee, out);
             collect_term_refs(body, out);
         }
-        GenTerm::Prop | GenTerm::Slot(_) => {}
+        GenTerm::Construct(elems) => {
+            for e in elems {
+                collect_term_refs(e, out);
+            }
+        }
+        GenTerm::Rewrite { eq, body, .. } => {
+            collect_term_refs(eq, out);
+            collect_term_refs(body, out);
+        }
+        GenTerm::Prop | GenTerm::Slot(_) | GenTerm::Hole | GenTerm::Refl => {}
     }
 }
 
@@ -3952,6 +5846,133 @@ fn collect_level_refs(l: &GenLevel, out: &mut BTreeSet<String>) {
         }
         GenLevel::InferOf(e) | GenLevel::InferSortOf(e) => collect_term_refs(e, out),
     }
+}
+
+fn zonked_ctx(mctx: &MetaCtx, sc: &LowerScope) -> Vec<Entry> {
+    let mut out = Vec::with_capacity(sc.ctx.len());
+    for (i, entry) in sc.ctx.iter().enumerate() {
+        let ty = mctx
+            .zonk_tm_at(&sc.utys[i], i)
+            .unwrap_or_else(|_| entry.ty.clone());
+        out.push(Entry { ty, val: entry.val.clone() });
+    }
+    out
+}
+
+fn subst_univ_self_utm(
+    t: &UTm,
+    ls: &[ULevel],
+    self_ref: Option<GRef>,
+    d: u32,
+) -> Result<UTm, super::unify::UnifyError> {
+    let d = deeper(d).map_err(super::unify::UnifyError::unify)?;
+    let map_ls = |v: &[ULevel]| -> Result<Vec<ULevel>, super::unify::UnifyError> {
+        v.iter().map(|l| subst_ulevel_params(l, ls, 0)).collect()
+    };
+    Ok(match t {
+        UTm::Sort(l) => UTm::Sort(subst_ulevel_params(l, ls, 0)?),
+        UTm::Const(g, v) => UTm::Const(*g, map_ls(v)?),
+        UTm::Ctor(g, c, v) => UTm::Ctor(*g, *c, map_ls(v)?),
+        UTm::Rec(g, v) => UTm::Rec(*g, map_ls(v)?),
+        UTm::SelfInd => match self_ref {
+            Some(g) => UTm::Const(g, ls.to_vec()),
+            None => t.clone(),
+        },
+        UTm::Var(_) => t.clone(),
+        UTm::Pi(a, b) => UTm::Pi(
+            Box::new(subst_univ_self_utm(a, ls, self_ref, d)?),
+            Box::new(subst_univ_self_utm(b, ls, self_ref, d)?),
+        ),
+        UTm::Lam(a, b) => UTm::Lam(
+            Box::new(subst_univ_self_utm(a, ls, self_ref, d)?),
+            Box::new(subst_univ_self_utm(b, ls, self_ref, d)?),
+        ),
+        UTm::Fix(a, b) => UTm::Fix(
+            Box::new(subst_univ_self_utm(a, ls, self_ref, d)?),
+            Box::new(subst_univ_self_utm(b, ls, self_ref, d)?),
+        ),
+        UTm::App(f, a) => UTm::App(
+            Box::new(subst_univ_self_utm(f, ls, self_ref, d)?),
+            Box::new(subst_univ_self_utm(a, ls, self_ref, d)?),
+        ),
+        UTm::Let(a, v, b) => UTm::Let(
+            Box::new(subst_univ_self_utm(a, ls, self_ref, d)?),
+            Box::new(subst_univ_self_utm(v, ls, self_ref, d)?),
+            Box::new(subst_univ_self_utm(b, ls, self_ref, d)?),
+        ),
+        UTm::Meta(m, args) => UTm::Meta(
+            *m,
+            args.iter()
+                .map(|a| subst_univ_self_utm(a, ls, self_ref, d))
+                .collect::<Result<Vec<_>, _>>()?,
+        ),
+    })
+}
+
+fn subst_ulevel_params(
+    l: &ULevel,
+    ls: &[ULevel],
+    d: u32,
+) -> Result<ULevel, super::unify::UnifyError> {
+    let d = deeper(d).map_err(super::unify::UnifyError::unify)?;
+    Ok(match l {
+        ULevel::Zero => ULevel::Zero,
+        ULevel::Param(p) => ls
+            .get(*p as usize)
+            .cloned()
+            .ok_or_else(|| super::unify::UnifyError::unify(format!("universe parameter {p} out of range")))?,
+        ULevel::Meta(m) => ULevel::Meta(*m),
+        ULevel::Succ(a) => ULevel::succ(subst_ulevel_params(a, ls, d)?),
+        ULevel::Max(a, b) => ULevel::max(subst_ulevel_params(a, ls, d)?, subst_ulevel_params(b, ls, d)?),
+        ULevel::IMax(a, b) => ULevel::imax(subst_ulevel_params(a, ls, d)?, subst_ulevel_params(b, ls, d)?),
+    })
+}
+
+fn abstract_all_tm(
+    t: &T,
+    target: &T,
+    depth: u32,
+    rec_d: u32,
+    steps: &mut u64,
+) -> Result<(T, usize), String> {
+    let rec_d = deeper(rec_d)?;
+    tick(steps)?;
+    let lifted = shift(target, depth, 0, rec_d, steps)?;
+    if **t == *lifted {
+        return Ok((mk(Tm::Var(depth)), 1));
+    }
+    Ok(match &**t {
+        Tm::Var(i) if *i >= depth => (mk(Tm::Var(*i + 1)), 0),
+        Tm::Var(_) | Tm::Sort(_) | Tm::Const(..) | Tm::Ctor(..) | Tm::Rec(..) | Tm::SelfInd => {
+            (t.clone(), 0)
+        }
+        Tm::App(f, a) => {
+            let (f2, c1) = abstract_all_tm(f, target, depth, rec_d, steps)?;
+            let (a2, c2) = abstract_all_tm(a, target, depth, rec_d, steps)?;
+            (mk(Tm::App(f2, a2)), c1 + c2)
+        }
+        Tm::Lam(a, b) => {
+            let (a2, c1) = abstract_all_tm(a, target, depth, rec_d, steps)?;
+            let (b2, c2) = abstract_all_tm(b, target, depth + 1, rec_d, steps)?;
+            (mk(Tm::Lam(a2, b2)), c1 + c2)
+        }
+        Tm::Pi(a, b) => {
+            let (a2, c1) = abstract_all_tm(a, target, depth, rec_d, steps)?;
+            let (b2, c2) = abstract_all_tm(b, target, depth + 1, rec_d, steps)?;
+            (mk(Tm::Pi(a2, b2)), c1 + c2)
+        }
+        Tm::Fix(a, b) => {
+            let (a2, c1) = abstract_all_tm(a, target, depth, rec_d, steps)?;
+            let (b2, c2) = abstract_all_tm(b, target, depth + 1, rec_d, steps)?;
+            (mk(Tm::Fix(a2, b2)), c1 + c2)
+        }
+        Tm::Let(a, v, b) => {
+            let (a2, c1) = abstract_all_tm(a, target, depth, rec_d, steps)?;
+            let (v2, c2) = abstract_all_tm(v, target, depth, rec_d, steps)?;
+            let (b2, c3) = abstract_all_tm(b, target, depth + 1, rec_d, steps)?;
+            (mk(Tm::Let(a2, v2, b2)), c1 + c2 + c3)
+        }
+    })
 }
 
 /// Silence unused import lint when `inst_univ`/`DNode` are used only via sibling modules.
