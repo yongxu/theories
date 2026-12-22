@@ -190,6 +190,21 @@ class TestIsolatedGitRepo(unittest.TestCase):
             self.assertEqual(rep_ok["zone"], cl.ZONE_FREE_INTERIOR_SILENT)
             self.assertEqual(rep_ok["exit_code"], 0)
 
+            # Unrelated edit to FREEZE-SPEC.json (without updating the locked SHA-256)
+            # MUST still flag FROZEN_SPEC_FILE_MUTATED.
+            tampered_spec = dict(new_spec)
+            tampered_spec["note"] = "unrelated metadata edit"
+            spec_file.write_text(json.dumps(tampered_spec, indent=2) + "\n", encoding="utf-8")
+            locked_repo_file.write_bytes(b"VALUE = 2b\n")
+            head_fake = _commit_all(repo, "touch freeze spec note while mutating locked file")
+            rep_fake = cl.evaluate_git_history(repo=repo, rev_range=f"{head_refreeze}..{head_fake}")
+            self.assertEqual(rep_fake["zone"], cl.ZONE_HARD_FLOOR_BREACH)
+            self.assertEqual(rep_fake["exit_code"], 1)
+            fake_breaches = [b for b in rep_fake["hard_floor_breaches"] if b["code"] == "FROZEN_SPEC_FILE_MUTATED"]
+            self.assertEqual(len(fake_breaches), 1)
+            self.assertEqual(fake_breaches[0]["file"], "mirror/locked.py")
+            self.assertTrue(fake_breaches[0]["context"]["spec_updated"])
+
             # Deleting FREEZE-SPEC.json while mutating a locked file MUST still flag.
             spec_file.unlink()
             locked_repo_file.write_bytes(b"VALUE = 3\n")
@@ -222,17 +237,33 @@ class TestIsolatedGitRepo(unittest.TestCase):
                 "const x = readFileSync(path.join(WEN_DIR, 'history/wen4-archive/a.wen4'), 'utf8');\n",
                 encoding="utf-8",
             )
+            (repo / "mirror" / "fixture_ok.py").write_text(
+                'from pathlib import Path\nWEN_DIR = Path("wen")\nDATA = (WEN_DIR / "history/wen4-archive/a.wen4").read_text()\n',
+                encoding="utf-8",
+            )
             head_clean = _commit_all(repo, "clean references")
             rep_clean = cl.evaluate_git_history(repo=repo, rev_range=f"{base}..{head_clean}")
             self.assertEqual(rep_clean["zone"], cl.ZONE_FREE_INTERIOR_SILENT)
             self.assertEqual(rep_clean["hard_floor_breaches"], [])
 
-            # Real dependencies on repo-root history/ MUST trigger.
+            # Real dependencies on repo-root history/ (including traversal escapes) MUST trigger.
             (repo / "mirror" / "bad_import.py").write_text(
                 "from history.pieces import something\n", encoding="utf-8"
             )
             (repo / "mirror" / "bad_open.py").write_text(
                 'DATA = open("history/archaeology/data/dead_ends.json").read()\n', encoding="utf-8"
+            )
+            (repo / "mirror" / "bad_traversal_const.py").write_text(
+                'from pathlib import Path\nWEN_DIR = Path("wen")\nDATA = open(WEN_DIR / "../history/secret.json").read()\n',
+                encoding="utf-8",
+            )
+            (repo / "mirror" / "bad_traversal_lit.py").write_text(
+                'DATA = open("mirror/history/../../history/secret.json").read()\n',
+                encoding="utf-8",
+            )
+            (repo / "mirror" / "bad_traversal_fstr.py").write_text(
+                'DATA = open(f"wen/history/../../history/secret.json").read()\n',
+                encoding="utf-8",
             )
             (repo / "wen" / "tests" / "bad_req.mjs").write_text(
                 "const d = require('../../history/secret.json');\n", encoding="utf-8"
@@ -250,6 +281,9 @@ class TestIsolatedGitRepo(unittest.TestCase):
                 {
                     "mirror/bad_import.py",
                     "mirror/bad_open.py",
+                    "mirror/bad_traversal_const.py",
+                    "mirror/bad_traversal_lit.py",
+                    "mirror/bad_traversal_fstr.py",
                     "wen/tests/bad_req.mjs",
                     "wen/crates/daoli-seed/tests/bad_inc.rs",
                 },

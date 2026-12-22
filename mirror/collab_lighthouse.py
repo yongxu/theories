@@ -182,6 +182,7 @@ def _run_git(
         cwd=str(repo_root),
         capture_output=True,
         text=not binary,
+        errors="replace" if not binary else None,
         check=False,
     )
     if check and proc.returncode != 0:
@@ -429,10 +430,6 @@ def _check_frozen_specs(
     seen_pairs: set[tuple[str, str]] = set()
 
     for spec_path in spec_paths:
-        # If the freeze spec itself was explicitly updated (not deleted or renamed away)
-        # in the same range/diff, treat it as an accompanying refreeze.
-        if spec_path in updated_spec_paths:
-            continue
         raw = _read_blob_bytes(repo_root, spec_snapshot_rev, spec_path, staged=spec_staged)
         if raw is None:
             continue
@@ -442,6 +439,25 @@ def _check_frozen_specs(
             continue
         if not isinstance(spec_data, dict):
             continue
+
+        spec_was_touched = spec_path in updated_spec_paths
+        updated_spec_valid = False
+        updated_maps: dict[str, dict[str, str]] = {}
+        updated_by_candidate: dict[str, set[str]] = {}
+        if spec_was_touched:
+            updated_raw = _read_blob_bytes(repo_root, after_rev, spec_path, staged=after_staged)
+            if updated_raw is not None:
+                try:
+                    updated_data = json.loads(updated_raw.decode("utf-8"))
+                except (UnicodeDecodeError, json.JSONDecodeError):
+                    updated_data = None
+                if isinstance(updated_data, dict):
+                    updated_spec_valid = True
+                    for u_key, u_map in _extract_sha_maps(updated_data):
+                        updated_maps[u_key] = u_map
+                        for u_rel, u_sha in u_map.items():
+                            for cand in _normalize_locked_candidates(spec_path, u_rel):
+                                updated_by_candidate.setdefault(cand, set()).add(u_sha)
 
         spec_dir = posixpath.dirname(spec_path)
         for map_key, sha_map in _extract_sha_maps(spec_data):
@@ -461,15 +477,39 @@ def _check_frozen_specs(
                 actual_bytes = _read_blob_bytes(repo_root, after_rev, matched_path, staged=after_staged)
                 if actual_bytes is None:
                     actual_sha = None
+                    # Exempt deletion only if the updated spec explicitly removed this lock entry.
+                    if (
+                        spec_was_touched
+                        and updated_spec_valid
+                        and rel_key not in updated_maps.get(map_key, {})
+                        and matched_path not in updated_by_candidate
+                    ):
+                        continue
                 else:
                     actual_sha = hashlib.sha256(actual_bytes).hexdigest().lower()
                     # If bytes reverted back to exact locked SHA-256 over a multi-commit window,
                     # the locked artifact is intact.
                     if actual_sha == expected_sha:
                         continue
+                    # Exempt modification only if the updated spec records the new SHA-256.
+                    if spec_was_touched and updated_spec_valid:
+                        if updated_maps.get(map_key, {}).get(rel_key) == actual_sha:
+                            continue
+                        if actual_sha in updated_by_candidate.get(matched_path, ()):
+                            continue
 
                 seen_pairs.add((spec_path, matched_path))
                 accompanying = sorted(set(addenda_by_dir.get(spec_dir, ())))
+                if spec_was_touched:
+                    detail = (
+                        f"Locked file '{matched_path}' ({ch.status}) changed and '{spec_path}' "
+                        f"was touched without updating the locked SHA-256 ({map_key})."
+                    )
+                else:
+                    detail = (
+                        f"Locked file '{matched_path}' ({ch.status}) changed without updating "
+                        f"'{spec_path}' ({map_key})."
+                    )
                 breaches.append(
                     {
                         "code": "FROZEN_SPEC_FILE_MUTATED",
@@ -480,12 +520,9 @@ def _check_frozen_specs(
                         "locked_key": rel_key,
                         "expected_sha256": expected_sha,
                         "actual_sha256": actual_sha,
-                        "detail": (
-                            f"Locked file '{matched_path}' ({ch.status}) changed without updating "
-                            f"'{spec_path}' ({map_key})."
-                        ),
+                        "detail": detail,
                         "context": {
-                            "spec_updated": False,
+                            "spec_updated": spec_was_touched,
                             "accompanying_errata_or_addenda": accompanying,
                         },
                     }
@@ -524,30 +561,90 @@ def _extract_added_lines_with_lineno(diff_text: str) -> list[tuple[int, str]]:
     return added
 
 
-def _expr_contains_history_ref(node: ast.AST) -> bool:
+_PY_SUBDIR_CONSTANTS = {
+    "WEN_DIR": "wen",
+    "wen_dir": "wen",
+    "wenDir": "wen",
+    "MIRROR_DIR": "mirror",
+    "mirror_dir": "mirror",
+    "FORMAL_DIR": "formal",
+    "formal_dir": "formal",
+}
+
+
+def _normalized_path_is_root_history(raw_path: str) -> bool:
+    """Return True iff `raw_path` normalizes to repo-root `history` or `history/...`."""
+    cleaned = raw_path.replace("\\", "/").strip()
+    if not cleaned:
+        return False
+    is_abs = cleaned.startswith("/")
+    norm = posixpath.normpath(cleaned)
+    if norm == "history" or norm.startswith("history/"):
+        return True
+    if is_abs:
+        # For absolute paths, keep ignoring subdir-local `.../wen/history/...` etc.
+        parts = [p for p in norm.split("/") if p]
+        for idx, part in enumerate(parts):
+            if part == "history":
+                if idx > 0 and parts[idx - 1] in ("wen", "mirror", "formal"):
+                    continue
+                return True
+        return False
+    # For unknown dynamic prefix placeholders like `__dyn__/history/...` or `__dyn__/../history/...`,
+    # check normalized segments while respecting explicit live subdir prefixes.
+    parts = [p for p in norm.split("/") if p]
+    for idx, part in enumerate(parts):
+        if part == "history":
+            if idx > 0 and parts[idx - 1] in ("wen", "mirror", "formal"):
+                continue
+            return True
+    return False
+
+
+def _extract_py_path_expr(node: ast.AST) -> str | None:
+    """Reconstruct a normalized-friendly slash path from simple Python path expressions."""
     if isinstance(node, ast.Constant) and isinstance(node.value, str):
-        val = node.value.replace("\\", "/")
-        if val.startswith(("wen/history", "mirror/history", "formal/history")):
-            return False
-        return bool(_HISTORY_PATH_RE.search(val))
+        return node.value.replace("\\", "/")
     if isinstance(node, ast.JoinedStr):
-        joined = "".join(
-            part.value for part in node.values if isinstance(part, ast.Constant) and isinstance(part.value, str)
-        ).replace("\\", "/")
-        if joined.startswith(("wen/history", "mirror/history", "formal/history")):
-            return False
-        return bool(_HISTORY_PATH_RE.search(joined))
+        chunks: list[str] = []
+        for part in node.values:
+            if isinstance(part, ast.Constant) and isinstance(part.value, str):
+                chunks.append(part.value.replace("\\", "/"))
+            else:
+                chunks.append("__dyn__")
+        return "".join(chunks)
+    if isinstance(node, ast.Name):
+        if node.id in _PY_SUBDIR_CONSTANTS:
+            return _PY_SUBDIR_CONSTANTS[node.id]
+        return "__dyn__"
     if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Div):
-        # If left operand names a subdir constant like WEN_DIR / "history/...", ignore.
-        if isinstance(node.left, ast.Name) and node.left.id in (
-            "WEN_DIR",
-            "wen_dir",
-            "MIRROR_DIR",
-            "mirror_dir",
-            "FORMAL_DIR",
-            "formal_dir",
-        ):
-            return False
+        left = _extract_py_path_expr(node.left)
+        right = _extract_py_path_expr(node.right)
+        if left is not None and right is not None:
+            return f"{left}/{right}"
+        if right is not None:
+            return right
+        return left
+    if isinstance(node, ast.Call):
+        fn = _call_target_name(node.func)
+        if fn == "join" and node.args:
+            parts: list[str] = []
+            for arg in node.args:
+                seg = _extract_py_path_expr(arg)
+                if seg is None:
+                    return None
+                parts.append(seg)
+            return "/".join(parts)
+        if fn in ("str", "Path", "normpath", "abspath", "expanduser", "resolve") and node.args:
+            return _extract_py_path_expr(node.args[0])
+    return None
+
+
+def _expr_contains_history_ref(node: ast.AST) -> bool:
+    combined = _extract_py_path_expr(node)
+    if combined is not None:
+        return _normalized_path_is_root_history(combined)
+    if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Div):
         return _expr_contains_history_ref(node.left) or _expr_contains_history_ref(node.right)
     if isinstance(node, ast.Call):
         fn = _call_target_name(node.func)
