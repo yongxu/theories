@@ -1,0 +1,31 @@
+{
+  "id": "shared-roots-code-v1",
+  "trial_id": "SHARED-ROOTS-CODE-V1",
+  "title": "Do 文's groups of characters help a reader of classical Chinese at pairs it has never seen?",
+  "target_bucket": "linguistic",
+  "outcome_class": "Failed",
+  "verdict_summary": "TRACE (counts as DEFEATED): W_dyn TRACE, W_fam NO SIGNAL",
+  "claims": {
+    "A_W_dyn": "DEFEATED",
+    "A_W_fam": "DEFEATED",
+    "B_W_dyn": "HOLDS, no support: A failed and the interval of W minus L reaches zero",
+    "B_W_fam": "HOLDS, no support: A failed and the interval of W minus L reaches zero"
+  },
+  "W_dyn_rank_of_1000": {
+    "H1": 2,
+    "H2": 3
+  },
+  "W_dyn_saving_vs_median_deal": {
+    "H1": 0.001272,
+    "H2": 0.000515
+  },
+  "W_fam_rank_of_1000": {
+    "H1": 883,
+    "H2": 8
+  },
+  "W_fam_saving_vs_median_deal": {
+    "H1": -0.000165,
+    "H2": 0.000379
+  },
+  "gpu_cost_usd": 0
+}

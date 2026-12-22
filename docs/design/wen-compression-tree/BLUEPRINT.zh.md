@@ -1,6 +1,6 @@
 # 极小种子 → 生长压缩树：理想《文》第一性原理重构蓝图
 
-> **定位与机器事实源（SSOT）：** 本蓝图系统阐明如何把当前《文 4.0》从“拟古文言语法解析器 + 混合内置原语栈”，重构为一套**表示无关（Representation-Agnostic）的最优世界压缩 DAG（生长压缩树）**；并从第一性原理同时打通 **B（前形式本体张力）→ A（绝对不可约 `3+1` 构造内核）**，沿着严格无环的 **7 级依赖梯（`Tier 0 → Tier 6`）**，零黑盒地长出 `数 → 量（Value）→ 四律 → 子/蕴/临 → 生生不息 → 智能与压缩律`。
+> **定位与机器事实源（SSOT）：** 本蓝图系统阐明如何把当前《文 4.0》从“拟古文言语法解析器 + 混合内置原语栈”，重构为一套**表示无关（Representation-Agnostic）的最优世界压缩 DAG（生长压缩树）**；并从第一性原理同时打通 **B（前形式本体张力）→ A（绝对不可约 `3+1` 构造内核）**，沿着严格无环的 **7 级依赖梯（`Tier 0 → Tier 6`）**，零黑盒地长出 `数 → 量（Value）→ 四律 → 子/蕴/临 → 生生不息 → 智能与压缩律`。**「最优」尚无根据（2026-12-22）：** 下文说的「最优世界压缩」是设计的目标，不是结论。第一次拿真实古籍来试，只试了单个字的分类，没有过事先定的线（[结果](../../../empirical/linguistic/shared-roots-code-v1/RESULTS.md)）。整棵树还没有试过。什么叫压缩，见[《什么是智能》第 2 节](../../papers/what-is-intelligence-and-why-neural-networks-work/paper-zh.md#one-account)。
 >
 > - **机器 DAG 注册表（SSOT）：** [`compression_tree_v1.json`](../../../wen/spec/compression_tree_v1.json)（36 节点 `Tier 0 → Tier 6` 全量无环结构、双射句柄、`lean_anchors` 与 `mdl_stats` 实测数据）
 > - **零依赖静态核验器：** [`verify_compression_tree.py`](../../../wen/spec/verify_compression_tree.py)（在 `PYTHONDONTWRITEBYTECODE=1 python3 -B -O` 下运行无裸 `assert`）
