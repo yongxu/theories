@@ -36,9 +36,27 @@ matching `wen/crates/daoli-wen-li/src/check.rs` (`Ctx::bind` and `Ctx::define`):
    - `uLocalLetTransparencyWitness` (concrete derivation requiring local `let` unfolding in `UConv`,
      with explicit negative witness under syntactic-only `bind`)
    - `uFixInLiWallRefused` (non-vacuous witness that `fix` is refused outside `WallMask.yun`)
+   - `posCounterexampleRejected`, `posCounterexampleDeltaRejected`, `posCounterexampleMutualRejected`,
+     `posCounterexamplePosArrowRejected`, `sigDefCycleRejected` (regression witnesses rejecting
+     the `Empty`-inhabitation counterexample and its bypasses)
 7. **Computable Executable Reference Evaluator & Checker:**
    `uEvalStep`, `uWhnfFuel`, `uConvFuel`, `uInferFuel`, and soundness theorem `uWhnfFuelSound`
    connecting the fuel-bounded evaluator back to `USteps` and `UConv`.
+
+## Honest Scope & Known Gaps
+
+- **Strict positivity vs. consistency/normalization:** `EnvWf` enforces syntactic tag
+  stratification (`allFieldsIndsLt`: non-recursive fields and `posArrow` domains may only mention
+  inductive tags strictly below the declaring tag, forbidding direct self-references and mutual
+  `tag' ≥ tag` cycles), and `SigWf` additionally enforces acyclic transparent constant definitions
+  (`SigDefAcyclic`) plus tag-bounded unfolding (`IndFieldsConstSafe`) so negative occurrences
+  cannot be smuggled via `sig.defOf`. This closes the `Empty`-inhabitation counterexample
+  (`posCounterexampleRejected`) and aligns positivity gating with Rust `daoli-wen-li`. However,
+  subject reduction together with strict positivity **still does NOT prove logical consistency or
+  strong normalization** (e.g. arbitrary opaque axioms in `sig.tyOf` remain unbarred, and no
+  normalization/model-theoretic soundness theorem is proved here).
+- **Function η-equivalence:** Rust `daoli-wen-li` includes function η-equivalence in conversion,
+  whereas this Lean model (`UStep`/`UParStep`/`UConv`) does **not** include η-equivalence.
 -/
 
 namespace Dao.Core.WenSemantics.XingUnifiedMeta
@@ -2040,6 +2058,97 @@ def allFieldsClosed : List FieldSpec → Bool
   | [] => true
   | f :: fs => fieldSpecClosed f && allFieldsClosed fs
 
+mutual
+  /-- Every inductive tag (`ind`/`ctor`/`recTm`) occurring syntactically in `t`
+      is strictly below `bound`. -/
+  def tmIndsLt (bound : Nat) : UTm → Bool
+    | .var _ => true
+    | .sort _ => true
+    | .const _ _ => true
+    | .ind t _ => natBlt t bound
+    | .pi d c => tmIndsLt bound d && tmIndsLt bound c
+    | .lam d b => tmIndsLt bound d && tmIndsLt bound b
+    | .app f a => tmIndsLt bound f && tmIndsLt bound a
+    | .letBind t v b => tmIndsLt bound t && tmIndsLt bound v && tmIndsLt bound b
+    | .fix t b => tmIndsLt bound t && tmIndsLt bound b
+    | .ctor t _ _ args => natBlt t bound && tmListIndsLt bound args
+    | .recTm t _ _ m mins maj =>
+      natBlt t bound && tmIndsLt bound m && tmListIndsLt bound mins && tmIndsLt bound maj
+
+  def tmListIndsLt (bound : Nat) : List UTm → Bool
+    | [] => true
+    | t :: ts => tmIndsLt bound t && tmListIndsLt bound ts
+end
+
+/-- Strict positivity and tag stratification for a constructor field specification:
+    non-recursive fields and `posArrow` domains may only mention inductive tags `< tag`,
+    preventing direct self-occurrence (negative or otherwise) and mutual `tag' ≥ tag` cycles.
+    Recursive occurrences of `tag` are permitted only via `.directRec` or the implicit
+    positive codomain of `.posArrow`. -/
+def fieldSpecIndsLt (tag : Nat) : FieldSpec → Bool
+  | .nonRec ty _ => tmIndsLt tag ty
+  | .directRec => true
+  | .posArrow doms _ => tmListIndsLt tag doms
+
+def allFieldsIndsLt (tag : Nat) : List FieldSpec → Bool
+  | [] => true
+  | f :: fs => fieldSpecIndsLt tag f && allFieldsIndsLt tag fs
+
+mutual
+  /-- Whether constant `cid` occurs syntactically anywhere in `t`. -/
+  def tmMentionsConst (cid : Nat) : UTm → Bool
+    | .var _ => false
+    | .sort _ => false
+    | .const id _ => natEqBool cid id
+    | .ind _ _ => false
+    | .pi d c => tmMentionsConst cid d || tmMentionsConst cid c
+    | .lam d b => tmMentionsConst cid d || tmMentionsConst cid b
+    | .app f a => tmMentionsConst cid f || tmMentionsConst cid a
+    | .letBind t v b =>
+      tmMentionsConst cid t || tmMentionsConst cid v || tmMentionsConst cid b
+    | .fix t b => tmMentionsConst cid t || tmMentionsConst cid b
+    | .ctor _ _ _ args => tmListMentionsConst cid args
+    | .recTm _ _ _ m mins maj =>
+      tmMentionsConst cid m || tmListMentionsConst cid mins || tmMentionsConst cid maj
+
+  def tmListMentionsConst (cid : Nat) : List UTm → Bool
+    | [] => false
+    | t :: ts => tmMentionsConst cid t || tmListMentionsConst cid ts
+end
+
+/-- Whether constant `cid` occurs syntactically in a non-recursive field or `posArrow` domain. -/
+def fieldSpecMentionsConst (cid : Nat) : FieldSpec → Bool
+  | .nonRec ty _ => tmMentionsConst cid ty
+  | .directRec => false
+  | .posArrow doms _ => tmListMentionsConst cid doms
+
+/-- Transitive reference relation through transparent `sig.defOf` bodies. -/
+inductive ConstReaches (sig : Sig) : Nat → Nat → Prop where
+  | base {src dst : Nat} {d : UTm} :
+      sig.defOf src = some d →
+      tmMentionsConst dst d = true →
+      ConstReaches sig src dst
+  | step {src mid dst : Nat} {d : UTm} :
+      ConstReaches sig src mid →
+      sig.defOf mid = some d →
+      tmMentionsConst dst d = true →
+      ConstReaches sig src dst
+
+/-- Transparent constant definitions form no self-referential or mutual cycles. -/
+def SigDefAcyclic (sig : Sig) : Prop :=
+  ∀ id, ¬ ConstReaches sig id id
+
+/-- Every transparent constant reachable (directly or through any chain of `sig.defOf` unfoldings)
+    from a non-recursive field or `posArrow` domain of inductive `tag` has all inductive tags
+    in its definition body strictly `< tag`. -/
+def IndFieldsConstSafe (env : IndEnv) (sig : Sig) : Prop :=
+  ∀ tag entry, env tag = some entry →
+    ∀ spec, (∃ ci, getCtorSpec entry.ctors ci = some spec) →
+      ∀ f, f ∈ spec.fields →
+        ∀ cid, fieldSpecMentionsConst cid f = true →
+          (∀ d, sig.defOf cid = some d → tmIndsLt tag d = true) ∧
+          (∀ cid' d', ConstReaches sig cid cid' → sig.defOf cid' = some d' → tmIndsLt tag d' = true)
+
 def fieldTm (tag : Nat) (lvls : List XingLevel) : FieldSpec → UTm
   | .nonRec ty _ => instUnivTm (levelAt lvls) ty
   | .directRec => .ind tag lvls
@@ -2100,7 +2209,7 @@ def fieldSpecWallLi (sig : Sig) : FieldSpec → Prop
 def EnvWf (env : IndEnv) : Prop :=
   ∀ tag entry, env tag = some entry →
     ∀ spec, (∃ ci, getCtorSpec entry.ctors ci = some spec) →
-      allFieldsClosed spec.fields = true
+      allFieldsClosed spec.fields = true ∧ allFieldsIndsLt tag spec.fields = true
 
 def EnvWallLi (env : IndEnv) (sig : Sig) : Prop :=
   ∀ tag entry, env tag = some entry →
@@ -4029,7 +4138,7 @@ mutual
         unfold lookupCtorSpec at hspec
         cases hen : env tag with
         | none => rw [hen] at hspec; cases hspec
-        | some entry => rw [hen] at hspec; exact he tag entry hen spec ⟨ci, hspec⟩
+        | some entry => rw [hen] at hspec; exact (he tag entry hen spec ⟨ci, hspec⟩).1
       rw [shiftIotaRhsClosed 1 P.length tag ci ml lvls _ _ _ spec.fields hcl]
       exact .iota tag ci ml lvls clvls spec hspec
         (by rw [shiftListLen]; exact hlen) (by rw [shiftListLen]; exact hci)
@@ -4183,7 +4292,7 @@ mutual
         unfold lookupCtorSpec at hspec
         cases hen : env tag with
         | none => rw [hen] at hspec; cases hspec
-        | some entry => rw [hen] at hspec; exact he tag entry hen spec ⟨ci, hspec⟩
+        | some entry => rw [hen] at hspec; exact (he tag entry hen spec ⟨ci, hspec⟩).1
       rw [substIotaRhsClosed P.length (shift P.length 0 s') tag ci ml lvls _ _ _ spec.fields hcl]
       exact .iota tag ci ml lvls clvls spec hspec
         (by rw [substAtListLen]; exact hlen) (by rw [substAtListLen]; exact hci)
@@ -4656,7 +4765,7 @@ mutual
               unfold lookupCtorSpec at hsp
               cases hen : env tag with
               | none => rw [hen] at hsp; cases hsp
-              | some entry => rw [hen] at hsp; exact he tag entry hen spec ⟨ci, hsp⟩
+              | some entry => rw [hen] at hsp; exact (he tag entry hen spec ⟨ci, hsp⟩).1
             dsimp only
             rw [ihm, ihms, iha]
             exact (shiftIotaRhsClosed 1 c tag ci ml ls _ _ _ spec.fields hcl).symm
@@ -6320,13 +6429,16 @@ mutual
         UMinorsHaveType env sig w Γ tag lvls motive ci (c :: cs) (m :: ms)
 end
 
-/-- Well-formed global signature (closed types/definitions, pure `LI` types, wall-bounded bodies). -/
+/-- Well-formed global signature (closed types/definitions, pure `LI` types, wall-bounded bodies,
+    acyclic `defOf`, and tag-bounded unfolding for constants referenced from inductive fields). -/
 structure SigWf (env : IndEnv) (sig : Sig) : Prop where
   closedDef : SigClosed sig
   wallBound : SigWallBound sig
   closedTy : ∀ id ty, sig.tyOf id = some ty → isClosedAt 0 ty = true
   tyValid : ∀ id ty, sig.tyOf id = some ty →
     ∃ l, UHasType env sig WallMask.li [] ty (.sort l)
+  defAcyclic : SigDefAcyclic sig
+  fieldsConstSafe : IndFieldsConstSafe env sig
 
 /-- Well-formed local-`let` context under wall ceiling `w`. -/
 inductive CtxWf (env : IndEnv) (sig : Sig) (w : WallMask) : List CtxEntry → Prop where
@@ -6458,11 +6570,11 @@ mutual
     | _, _, _, .ind tag lvls entry hen, _, _, _, _ => .ind tag lvls entry hen
     | _, _, _, .ctor tag ci lvls args entry spec hen hsp hargs, P, Q, e, hΓ =>
       .ctor tag ci lvls _ entry spec hen hsp
-        (uWeakeningInsertArgs hsig henv hargs P Q e hΓ (henv tag entry hen spec ⟨ci, hsp⟩))
+        (uWeakeningInsertArgs hsig henv hargs P Q e hΓ (henv tag entry hen spec ⟨ci, hsp⟩).1)
     | _, _, _, .recTm tag ml lvls m mins maj entry hen hgate hm hmins hmaj, P, Q, e, hΓ =>
       .recTm tag ml lvls _ _ _ entry hen hgate
         (uWeakeningInsert hsig henv hm P Q e hΓ)
-        (uWeakeningInsertMinors hsig henv hmins P Q e hΓ (fun ci sp hsp => henv tag entry hen sp ⟨ci, hsp⟩))
+        (uWeakeningInsertMinors hsig henv hmins P Q e hΓ (fun ci sp hsp => (henv tag entry hen sp ⟨ci, hsp⟩).1))
         (uWeakeningInsert hsig henv hmaj P Q e hΓ)
     | _, _, _, .conv ht hB hc, P, Q, e, hΓ => by
       rw [hΓ] at hc
@@ -6596,12 +6708,12 @@ mutual
     | _, _, _, .ind tag lvls entry hen, _, _, _, _, _, _, _, _ => .ind tag lvls entry hen
     | _, _, _, .ctor tag ci lvls args entry spec hen hsp hargs, P, Q, e, A, s, hΓ, hmatch, hs =>
       .ctor tag ci lvls _ entry spec hen hsp
-        (uSubstPreservesTypingArgs hsig henv hargs P Q e A s hΓ hmatch hs (henv tag entry hen spec ⟨ci, hsp⟩))
+        (uSubstPreservesTypingArgs hsig henv hargs P Q e A s hΓ hmatch hs (henv tag entry hen spec ⟨ci, hsp⟩).1)
     | _, _, _, .recTm tag ml lvls m mins maj entry hen hgate hm hmins hmaj, P, Q, e, A, s, hΓ, hmatch, hs =>
       .recTm tag ml lvls _ _ _ entry hen hgate
         (uSubstPreservesTypingAux hsig henv hm P Q e A s hΓ hmatch hs)
         (uSubstPreservesTypingMinors hsig henv hmins P Q e A s hΓ hmatch hs
-          (fun ci sp hsp => henv tag entry hen sp ⟨ci, hsp⟩))
+          (fun ci sp hsp => (henv tag entry hen sp ⟨ci, hsp⟩).1))
         (uSubstPreservesTypingAux hsig henv hmaj P Q e A s hΓ hmatch hs)
     | _, _, _, .conv ht hB hc, P, Q, e, A, s, hΓ, hmatch, hs => by
       rw [hΓ] at hc
@@ -7497,7 +7609,7 @@ private theorem mkPosArrowIhAux {env : IndEnv} {sig : Sig} {w : WallMask}
     have hmins1 : UMinorsHaveType env sig w (.bind d :: Γ) tag lvls (shift 1 0 motive) 0 entry.ctors
         (shiftList 1 0 mins) :=
       uWeakeningInsertMinors hsig henv hmins [] Γ (.bind d) rfl
-        (fun ci sp hsp => henv tag entry hentry sp ⟨ci, hsp⟩)
+        (fun ci sp hsp => (henv tag entry hentry sp ⟨ci, hsp⟩).1)
     have hds1 : ∀ d', d' ∈ ds → ∃ ld', UHasType env sig w (.bind d :: Γ) d' (.sort ld') := by
       intro d' hd'
       have ⟨ld', ht⟩ := hds d' (List.Mem.tail _ hd')
@@ -7568,7 +7680,7 @@ theorem uIotaSubjectReduction {env : IndEnv} {sig : Sig} {w : WallMask}
   have hargs' := uArgsConvertLvls hsig henv hlvlsEq hargs hargsLvls
   have hminor := uMinorsHaveTypeLookup hmins ci spec hspec
   rw [Nat.zero_add] at hminor
-  have hcl : allFieldsClosed spec.fields = true := henv tag entry hentry spec ⟨ci, hspec⟩
+  have hcl : allFieldsClosed spec.fields = true := (henv tag entry hentry spec ⟨ci, hspec⟩).1
   have hargLen : args.length = spec.fields.length := uArgsHaveTypeLen hargs'
   have hfieldTy := applyFieldArgsTyping hsig henv spec.fields [] args hcl rfl hargs' hminor
   dsimp only at hfieldTy
@@ -7663,7 +7775,7 @@ private theorem fieldTmSortOfEnv {env : IndEnv} {sig : Sig} {w : WallMask}
           cases hfm with
           | head => exact hg
           | tail _ ht => exact ihg hgs ht
-      exact auxC spec.fields (henv tag entry hentry spec ⟨ci, hspec⟩) hfmem
+      exact auxC spec.fields (henv tag entry hentry spec ⟨ci, hspec⟩).1 hfmem
     have auxMkPisCl : ∀ (ds : List UTm) (c : Nat), isClosedAtList c ds = true →
         isClosedAt c (mkPis ds (.ind tag lvls)) = true := by
       intro ds; induction ds with
@@ -8079,7 +8191,7 @@ private theorem minorTypeSort {env : IndEnv} {sig : Sig} {w : WallMask}
     {motive : UTm} (hm : UHasType env sig w Γ motive (.pi (.ind tag lvls) (.sort ml))) :
     ∃ l, UHasType env sig w Γ (minorType tag ci lvls motive spec.fields) (.sort l) :=
   mkMinorTypeAuxSort hsig henv htwf hentry hspec spec.fields []
-    (henv tag entry hentry spec ⟨ci, hspec⟩) rfl (fun _ h => h) (fun _ h => nomatch h) rfl hm
+    (henv tag entry hentry spec ⟨ci, hspec⟩).1 rfl (fun _ h => h) (fun _ h => nomatch h) rfl hm
 
 private theorem uMinorsConvertMotive {env : IndEnv} {sig : Sig} {w : WallMask}
     (hsig : SigWf env sig) (henv : EnvWf env) {Γ : List CtxEntry} {tag : Nat} {lvls : List XingLevel}
@@ -8313,6 +8425,11 @@ theorem emptySigWf : SigWf emptyIndEnv emptySig where
   wallBound := fun _ _ h => by cases h
   closedTy := fun _ _ h => by cases h
   tyValid := fun _ _ h => by cases h
+  defAcyclic := fun _ h => by
+    cases h with
+    | base hd _ => cases hd
+    | step _ hd _ => cases hd
+  fieldsConstSafe := fun _ _ h => by cases h
 
 /-- Concrete negative witness: `fix` is strictly REFUSED under pure `WallMask.li`
     (and under every wall mask with `yun = false`). -/
@@ -8404,6 +8521,100 @@ theorem uLocalLetTransparencyWitness :
       exact aux hu rfl
     rw [hvarInv h1, uStepsSortInv h2] at heq
     cases heq
+
+/-! ### Strict-Positivity Counterexample Regression Witnesses -/
+
+/-- Exact `eF`/`eB`/`spec` environment from the non-positive `Empty`-inhabitation counterexample
+    (`F = .ind 0 []`, `B = .ind 1 []`, `B.mk : (B → F) → B` as `.nonRec`). -/
+def posCounterexampleSpec : CtorSpec :=
+  ⟨[.nonRec (.pi (.ind 1 []) (.ind 0 [])) (.imax (.succ .zero) .zero)]⟩
+
+def posCounterexampleEF : IndEntry := ⟨.zero, [], true⟩
+def posCounterexampleEB : IndEntry := ⟨.succ .zero, [posCounterexampleSpec], true⟩
+
+def posCounterexampleEnv : IndEnv
+  | 0 => some posCounterexampleEF
+  | 1 => some posCounterexampleEB
+  | _ => none
+
+/-- Direct negative occurrence of `tag = 1` in `.nonRec` is rejected by `EnvWf`. -/
+theorem posCounterexampleRejected : ¬ EnvWf posCounterexampleEnv := by
+  intro h
+  have hpos := (h 1 posCounterexampleEB rfl posCounterexampleSpec ⟨0, rfl⟩).2
+  exact Bool.noConfusion hpos
+
+/-- Direct negative occurrence of `tag = 1` in `.posArrow` domain is rejected by `EnvWf`. -/
+def posArrowCounterexampleSpec : CtorSpec :=
+  ⟨[.posArrow [.pi (.ind 1 []) (.ind 0 [])] [.imax (.succ .zero) .zero]]⟩
+
+def posArrowCounterexampleEB : IndEntry := ⟨.succ .zero, [posArrowCounterexampleSpec], true⟩
+
+def posArrowCounterexampleEnv : IndEnv
+  | 0 => some posCounterexampleEF
+  | 1 => some posArrowCounterexampleEB
+  | _ => none
+
+theorem posCounterexamplePosArrowRejected : ¬ EnvWf posArrowCounterexampleEnv := by
+  intro h
+  have hpos := (h 1 posArrowCounterexampleEB rfl posArrowCounterexampleSpec ⟨0, rfl⟩).2
+  exact Bool.noConfusion hpos
+
+/-- Mutual inductive cycle (`tag = 0` mentions `tag = 1`, `tag = 1` mentions `tag = 0`)
+    is rejected by `EnvWf` tag stratification. -/
+def posMutualSpecA : CtorSpec :=
+  ⟨[.nonRec (.pi (.ind 1 []) (.sort .zero)) (.imax (.succ .zero) .zero)]⟩
+
+def posMutualSpecB : CtorSpec :=
+  ⟨[.nonRec (.ind 0 []) (.succ .zero)]⟩
+
+def posMutualEA : IndEntry := ⟨.succ .zero, [posMutualSpecA], true⟩
+def posMutualEB : IndEntry := ⟨.succ .zero, [posMutualSpecB], true⟩
+
+def posMutualEnv : IndEnv
+  | 0 => some posMutualEA
+  | 1 => some posMutualEB
+  | _ => none
+
+theorem posCounterexampleMutualRejected : ¬ EnvWf posMutualEnv := by
+  intro h
+  have hpos := (h 0 posMutualEA rfl posMutualSpecA ⟨0, rfl⟩).2
+  exact Bool.noConfusion hpos
+
+/-- Indirect bypass via transparent `sig.defOf 0 := B → F` referenced from `eB` via `.const 0 []`
+    is rejected by `SigWf`. -/
+def posDeltaSpec : CtorSpec :=
+  ⟨[.nonRec (.const 0 []) (.succ .zero)]⟩
+
+def posDeltaEB : IndEntry := ⟨.succ .zero, [posDeltaSpec], true⟩
+
+def posDeltaEnv : IndEnv
+  | 0 => some posCounterexampleEF
+  | 1 => some posDeltaEB
+  | _ => none
+
+def posDeltaSig : Sig where
+  arity := fun _ => 0
+  tyOf := fun | 0 => some (.sort (.imax (.succ .zero) .zero)) | _ => none
+  defOf := fun | 0 => some (.pi (.ind 1 []) (.ind 0 [])) | _ => none
+  wallOf := fun _ => WallMask.li
+
+theorem posCounterexampleDeltaRejected : ¬ SigWf posDeltaEnv posDeltaSig := by
+  intro hsig
+  have hsafe := (hsig.fieldsConstSafe 1 posDeltaEB rfl posDeltaSpec ⟨0, rfl⟩
+    (.nonRec (.const 0 []) (.succ .zero)) (List.Mem.head _) 0 rfl).1
+  have hbad := hsafe (.pi (.ind 1 []) (.ind 0 [])) rfl
+  exact Bool.noConfusion hbad
+
+/-- Self-referential transparent definition `def c0 := c0 → F` is rejected by `SigWf.defAcyclic`. -/
+def posCyclicSig : Sig where
+  arity := fun _ => 0
+  tyOf := fun | 0 => some (.sort .zero) | _ => none
+  defOf := fun | 0 => some (.pi (.const 0 []) (.ind 0 [])) | _ => none
+  wallOf := fun _ => WallMask.li
+
+theorem sigDefCycleRejected : ¬ SigWf emptyIndEnv posCyclicSig := by
+  intro hsig
+  exact hsig.defAcyclic 0 (.base rfl rfl)
 
 /-! ## 12. Computable Executable Reference Evaluator & Checker (`uEvalStep`, `uWhnfFuel`, `uConvFuel`, `uInferFuel`) -/
 
