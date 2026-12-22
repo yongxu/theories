@@ -16,75 +16,101 @@ import Dao.Analysis.Quotients.MorphismTower
 /-!
 # Spine Sharpness Matrix (`Dao.Test.SpineSharpness`)
 
-Compile-time machine-checked pairing of every flagship theorem across all 14 unified spine modules
-with its exact dropped-premise sharpness countermodel(s). Every row references the live Lean
-declaration directly (`@decl`) so any rename or signature drift breaks compilation immediately.
+For 51 rows across the 14 spine modules, this file puts a flagship theorem next to the evidence we
+have about its premises. The relation differs from row to row, so the table names it:
+
+- **drop**: the witness lacks the named premise, keeps the others (in its statement or visibly in its
+  construction), and refutes the flagship's conclusion, one conjunct of it, or that conclusion as it
+  reads in the witness's setting where the row says so;
+- **iff side**: the flagship is an equivalence, and the witness shows that the named part of one side
+  is needed;
+- **contrast**: a nearby fact that marks the edge of the theorem or of a definition in it. It is not
+  a countermodel to the theorem without a premise;
+- **instance**, **corollary**, **self-contained witness**: what the words say.
+
+A premise that no row names as dropped has not been shown here to be necessary.
 
 ## Summary Matrix
 
-| Row | Flagship Theorem | Module | Dropped Premise | Sharpness Countermodel | Tier |
-|---|---|---|---|---|---|
-| 01 | `agreeRefutesClosedCert` | `Kernel.Observation` | `Agree` (via refinement `AgreeWide`) | `wideningPairBreaksAgree` | `#[]` |
-| 02 | `realizedQuotientExistsIff` | `Kernel.Observation` | fiber-agreement | `dropFiberAgreeNoReducedQuotientWitness` (inline) | `#[]` |
-| 03 | `lockedStays` | `Kernel.Observation` | `Raises` / `ReadsShare` / `upper` | `dropRaisesBreaksLockWitness`, `dropReadsShareBreaksLockWitness`, `dropUpperBreaksLockWitness` (inline) | `#[]` |
-| 04 | `airgapCutPreservesExternalPassthrough` | `Kernel.Observation` | `AirGapCut` | `unprotectedBackedgeTaintsJudge`, `noCutImpliesSelfRefitClosureWall` | `#[]` |
-| 05 | `kernelIffGfp` | `Kernel.Fixpoint` | `PostFixed` / guard invariance | `gfpRejectsStepOutState` | `#[]` |
-| 06 | `lfpBoxNonrecurrent` | `Kernel.Fixpoint` | `Lfp (Box R)` | `dropLfpBoxAllowsRecurrenceWitness` (inline) + `natLtLfpNonrecurrentWitness` | `#[]` |
-| 07 | `splitPassesBad` | `Kernel.FiniteLog` | `PrefixSplit` | `dropSplitAllowsExactAlarmWitness` (inline) | `#[]` |
-| 08 | `exactRange` | `Kernel.FiniteLog` | `hStable` (double-negation stability) | `noSplitConverseIsClassical` | `#[]` |
-| 09 | `ParamIndep.notEntails` | `Kernel.Boundaries` | `ParamIndep` / `fails` | `independentNecessaryCountermodel`, `counterparameterNecessaryCountermodel` | `#[]` |
-| 10 | `ParamIndep.entailsIffUniversal` | `Kernel.Boundaries` | holding witness `holds` | `witnessNecessaryCountermodel` | `#[]` |
-| 11 | `soundPrefixMonitorPassesBad` | `Kernel.Boundaries` | `hSound` | `dropSoundnessFlagsBadWitness` (inline) | `#[]` |
-| 12 | `claimsGap` / `gapUnsaid` | `Kernel.Openness` | `Moves same f` | `dropMovesAllowsFixedPointWitness` (inline) | `#[]` |
-| 13 | `Unfolds.neverReturns` | `Kernel.Openness` | `Unfolds.chases` | `dropChasesAllowsReturnWitness` (inline) | `#[]` |
-| 14 | `historyLosslessIff` | `Kernel.BeliefFilter` | `RevFiberComm` vs `FiberLift` | `fiberLiftNotRevFiberComm`, `revFiberCommNotFiberLift` | `#[]` |
-| 15 | `historyDropBreaksSafetyWitness` | `Kernel.BeliefFilter` | history retention | self-contained witness | `#[]` |
-| 16 | `deadlineIrreversibleWitness` | `Kernel.BeliefFilter` | pre-cut timing | self-contained witness | `#[]` |
-| 17 | `winningBeliefGfpSafe` | `Kernel.BeliefFilter` | `WinningBelief` | `dropWinningBeliefBreaksSafetyWitness` (inline) | `#[]` |
-| 18 | `dynHomTransfersViability` | `Structure.UnifiedDynamicsBus` | `guardPull` / `stepForward` | `dynHomDropGuardPullbackFailsViability`, `dynHomDropStepForwardFailsViability` | `#[]` |
-| 19 | `monoidOrbitNotSymmetricWitness` | `Structure.UnifiedDynamicsBus` | group invertibility | self-contained witness | `#[]` |
-| 20 | `tripleBodyIffDynSysJointKernel` | `Structure.SpineBus` | `CanStep` | `tripleBodyDropCanStepWitness` | `#[]` |
-| 21 | `dynHomTransfersJointKernel` | `Structure.SpineBus` | `obsComm` | `dynHomJointKernelDropObsCommWitness` | `#[]` |
-| 22 | `carrierExpansionNoEscapePreservesViability` | `Structure.SpineBus` | `NoEscape` / `GuardPullback` / `StepForward` | `dropNoEscapeBreaksViabilityTransfer`, `dropGuardPullbackBreaksViabilityTransfer`, `dropStepForwardBreaksViabilityTransfer` | `#[]` |
-| 23 | `ziWriteIsolatedIffAirGapPreserves` | `Structure.SpineBus` | `causalScope` transitivity | `dropTransitivityBreaksAirGapIffWitness` | `#[]` |
-| 24 | `modularWriteIsolatedIffAirGapPreserves` | `Structure.SpineBus` | passive preservation | `modularWriteIsolatedNotZiWithoutPassivePres` | `#[]` |
-| 25 | `macroScaleUnitKernelIff` / `macroScaleUnitBodyIff` / `threeLevelNestedScaleClosure` | `Structure.RecursiveUnit` | H1–H4 | `dropExactHorizonCountermodel`, `dropPooledBudgetCountermodel`, `dropLocalStepsGlueCountermodel`, `dropMacroLedgerCoherenceCountermodel` | `#[]` |
-| 26 | `acyclicOverlapGlues` | `Structure.GluingObstruction` | acyclicity / serial extension | `droppingAcyclicityBreaksGluing`, `droppingSerialExtBreaksGluing` | `#[]` |
-| 27 | `cycleGluesIffHolonomyFixpoint` | `Structure.GluingObstruction` | intermediate domain-stay | `holonomyFixpointWithoutDomainStayInsufficient` | `#[]` |
-| 28 | `threePartyXorCycleObstruction` | `Structure.GluingObstruction` | pairwise ⇒ global gluing | self-contained witness | `#[]` |
-| 29 | `asymmetricVisibilityIntersectionWitness` | `Structure.GluingObstruction` | joint visibility / order of `∩` | self-contained witness | `#[]` |
-| 30 | `minimalBitRestoresGluingIff` | `Structure.GluingObstruction` | non-constant 1-bit signal | `restoringBitMustBeNonconstant` | `#[]` |
-| 31 | `openRevisionPreservesContestability` / `openRevisionComp` | `Structure.OpenRevision` | `NoEscape` / `VocabStep` / `noPrimRebind` / `ocapNoPull` / `¬ policyTainted` | `dropNoEscapeBreaksRevision`, `dropVocabRefinementHidesSplit`, `dropDepConeSilentlyRebinds`, `dropOcapNoPullCapturesAnchor`, `dropOcapDeputyCapturesAnchor` | `#[]` |
-| 32 | `openRevisionDiagonalOpenness` | `Structure.OpenRevision` | `hChase` | `dropChaseAllowsStationaryChainWitness` (inline) | `#[]` |
-| 33 | `persistentCompatReductions` | `Theory.CompatBoundary` | rights = `∅` (vs non-empty `R`) | `requiredTraceRefutesWhileWithdrawViable` | `#[]` |
-| 34 | `requiredTraceRefutesCompatibility` | `Theory.CompatBoundary` | `obsViable` ≠ `PersistentCompat` | `requiredTraceRefutesWhileWithdrawViable` | `#[]` |
-| 35 | `unavoidableLossRefutesCompatibility` | `Theory.CompatBoundary` | pointwise `LosingAdv` ≠ `ObsLosingAdv` | `obsLosingWithoutPhysLosingWitness` | `#[]` |
-| 36 | `voluntaryRepairRestoresCompatibility` | `Theory.CompatBoundary` | real edge-cutting repair | `twoChanCounterfactualSeparation` | `#[]` |
-| 37 | `uniformStoppingCompatibilityIff` | `Theory.CompatBoundary` | observational coupling | `indistinguishableCoordinateVectorNotRealizable`, `landedCatchFineSlackCollapse` | `#[]` |
-| 38 | `erosionRefutesTimelyCorrection` | `Theory.CompatBoundary` | `hPast` (past deadline) | `beforeDeadlinePermitsCorrectionWitness` (inline) | `#[]` |
-| 39 | `BudgetedOptions.jointBudgetFeasibleIff` | `Theory.CostlyGenerativity` | joint budget / unrestricted env | `scarcityJointInfeasibleWitness`, `envRestrictionBreaksKeepsAndTransfer` | `#[]` |
-| 40 | `ChannelDominance.zeroErrorDominanceEquiv` | `Theory.CostlyGenerativity` | symmetric equivalence | `cycleC4StrictDominance` | `#[]` |
-| 41 | `ChannelDominance.regimesExhaustiveFin` | `Theory.CostlyGenerativity` | Regime C stance neutrality | `regimeCIsOughtBoundary`, `regimeCMyopicRejectsOther` | `#[]` |
-| 42 | `CostlyPluralism.universalSustainabilityIff` | `Theory.CostlyGenerativity` | `baseCost + upkeep ≤ yield` / non-pruning | `overCostlyPluralismLosesOnCalm`, `myopicStockMaxExtinct`, `myopicCapMaxExtinct` | `#[]` |
-| 43 | `CostlyPluralism.pluralismIsOughtBoundary` | `Theory.CostlyGenerativity` | finite prefix / evaluative stance | `calmPrefixBlindness` | `#[]` |
-| 44 | `StochDynHom.comp` / `compIdLaws` | `Quotients.MorphismTower` | additive `ε₁ + ε₂` tightness | `compTightnessWitness` | std |
-| 45 | `multiLevelRolloutTvBound` | `Quotients.MorphismTower` | macro-only adaptive policy | `stochMicroPeekingBreaksMacroBound` | std |
-| 46 | `approxGuardMarginBound` | `Quotients.MorphismTower` | margin `δ - T·ε` / `guardPull` | `guardMarginCrossingWitness`, `dropGuardPullBreaksGuardTransfer` | std |
-| 47 | `approxDeadlineShift` | `Quotients.MorphismTower` | `T ≤ η / ε` | `guardDeadlineCrossedWitness` | std |
-| 48 | `stochZeroRecoversExactQuotient` | `Quotients.MorphismTower` | `guardPull` | `dropGuardPullBreaksGuardTransfer` | std |
-| 49 | `stochZeroRecoversFiberSplit` | `Quotients.MorphismTower` | `obsComm` | `dropObsCommBreaksFiberSplitTransfer` | std |
-| 50 | `stochZeroSupportCommutes` / `stochZeroRecoversHistoryLossless` | `Quotients.MorphismTower` | `ε = 0` | `posEpsBreaksSupportPreservation` | std |
-| 51 | `stochZeroRecoversSurgicalQuotient` | `Quotients.MorphismTower` | `ε = 0` (vs `ε = 1/2`) | `halfTvBreaksFunctionalQuotient` | std |
+| Row | Flagship | Module | Evidence and its relation to the flagship | Axioms |
+|---|---|---|---|---|
+| 01 | `agreeRefutesClosedCert` | `Kernel.Observation` | contrast `wideningPairBreaksAgree`: where the property itself is closed, the pair is not related | none |
+| 02 | `realizedQuotientExistsIff` | `Kernel.Observation` | iff side, fiber-agreement: `dropFiberAgreeNoReducedQuotientWitness` (inline) has neither side | none |
+| 03 | `lockedStays` | `Kernel.Observation` | drop `Raises`, `ReadsShare`, `upper`: `dropRaisesBreaksLockWitness`, `dropReadsShareBreaksLockWitness`, `dropUpperBreaksLockWitness` (inline) | none |
+| 04 | `airgapCutPreservesExternalPassthrough` | `Kernel.Observation` | drop `AirGapCut`: `unprotectedBackedgeTaintsJudge` (any policy path gives closure); contrast `noCutImpliesSelfRefitClosureWall` | none |
+| 05 | `kernelIffGfp` | `Kernel.Fixpoint` | contrast (the theorem has no premises) `gfpRejectsStepOutState`: `Gfp` under two guards | none |
+| 06 | `lfpBoxNonrecurrent` | `Kernel.Fixpoint` | drop `Lfp (Box R)`: `dropLfpBoxAllowsRecurrenceWitness` (inline); instance `natLtLfpNonrecurrentWitness` | none |
+| 07 | `splitPassesBad` | `Kernel.FiniteLog` | drop `PrefixSplit`: `dropSplitAllowsExactAlarmWitness` (inline) | none |
+| 08 | `exactRange` | `Kernel.FiniteLog` | contrast for `hStable`: without it the converse would yield double-negation elimination (`noSplitConverseIsClassical`); no countermodel is given | none |
+| 09 | `ParamIndep.notEntails` | `Kernel.Boundaries` | drop `ParamIndep`, `fails`: `independentNecessaryCountermodel`, `counterparameterNecessaryCountermodel` | none |
+| 10 | `ParamIndep.entailsIffUniversal` | `Kernel.Boundaries` | drop `holds`: `witnessNecessaryCountermodel` | none |
+| 11 | `soundPrefixMonitorPassesBad` | `Kernel.Boundaries` | drop `hSound`: `dropSoundnessFlagsBadWitness` (inline) | none |
+| 12 | `claimsGap` (no premises) / `gapUnsaid` | `Kernel.Openness` | drop `Moves same f` in `gapUnsaid`: `dropMovesAllowsFixedPointWitness` (inline) | none |
+| 13 | `Unfolds.neverReturns` | `Kernel.Openness` | drop `Unfolds.chases`: `dropChasesAllowsReturnWitness` (inline) | none |
+| 14 | `historyLosslessIff` | `Kernel.BeliefFilter` | contrast (no premises): `FiberLift` cannot replace the right side `RevFiberComm`, nor the reverse: `fiberLiftNotRevFiberComm`, `revFiberCommNotFiberLift` | none |
+| 15 | `historyDropBreaksSafetyWitness` | `Kernel.BeliefFilter` | self-contained witness | none |
+| 16 | `deadlineIrreversibleWitness` | `Kernel.BeliefFilter` | self-contained witness | none |
+| 17 | `winningBeliefGfpSafe` | `Kernel.BeliefFilter` | drop `WinningBelief`: `dropWinningBeliefBreaksSafetyWitness` (inline) | none |
+| 18 | `dynHomTransfersViability` | `Structure.UnifiedDynamicsBus` | drop the `DynHom` fields `guardPull`, `stepForward`: `dynHomDropGuardPullbackFailsViability`, `dynHomDropStepForwardFailsViability` | none |
+| 19 | `monoidOrbitNotSymmetricWitness` | `Structure.UnifiedDynamicsBus` | self-contained witness | none |
+| 20 | `tripleBodyIffDynSysJointKernel` | `Structure.SpineBus` | contrast (no premises) `tripleBodyDropCanStepWitness`: a body without `CanStep` in its guard would be larger | none |
+| 21 | `dynHomTransfersJointKernel` | `Structure.SpineBus` | drop the `DynHom` field `obsComm`: `dynHomJointKernelDropObsCommWitness` | none |
+| 22 | `carrierExpansionNoEscapePreservesViability` (forward) | `Structure.SpineBus` | drop `NoEscape`, `GuardPush`: `dropNoEscapeBreaksViabilityTransfer`, `dropGuardPushBreaksForwardTransfer` | none |
+| 22 | `carrierExpansionDynHomTransfersViability` (backward) | `Structure.SpineBus` | drop `GuardPullback`, and the step-preservation field of `CarrierExpansion`: `dropGuardPullbackBreaksViabilityTransfer`, `dropStepForwardBreaksViabilityTransfer` | none |
+| 23 | `ziWriteIsolatedIffAirGapPreserves` | `Structure.SpineBus` | drop `causalScope` transitivity: `dropTransitivityBreaksAirGapIffWitness` | none |
+| 24 | `modularWriteIsolatedIffAirGapPreserves` | `Structure.SpineBus` | contrast for `hPassiveId`: without it `ModularWriteIsolated` does not give `ZiWriteIsolated` (`modularWriteIsolatedNotZiWithoutPassivePres`); the witness does not mention the air-gap side | none |
+| 25 | `macroScaleUnitKernelIff` / `macroScaleUnitBodyIff` | `Structure.RecursiveUnit` | drop H1 to H4, each refuting the kernel equivalence: `dropExactHorizonCountermodel`, `dropPooledBudgetCountermodel`, `dropLocalStepsGlueCountermodel`, `dropMacroLedgerCoherenceCountermodel`; instance `threeLevelNestedScaleClosure`; contrast `microPooledBudgetFails`: H2 fails at its lower level, so the equivalences apply there only at the upper one | none |
+| 26 | `acyclicOverlapGlues` (tree section) | `Structure.GluingObstruction` | drop parent-before-child (on a bare parent map), `hSerial`, `hRoot`: `droppingParentLtBreaksTreeConclusion`, `droppingSerialExtBreaksGluing`, `droppingRootNonemptyBreaksGluing` | none |
+| 26 | `acyclicOverlapGluesGlobal` (global section) | `Structure.GluingObstruction` | drop the field `SupportedOnTree.off` only: `xorFin3DropsOnlyOff`; contrast `droppingAcyclicityBreaksGluing`: a tree section exists and a global one does not | none |
+| 27 | `cycleGluesIffHolonomyFixpoint` | `Structure.GluingObstruction` | contrast (no premises) `holonomyFixpointWithoutDomainStayInsufficient`: the domain-stay conjunct on the right side cannot be left out | none |
+| 28 | `threePartyXorCycleObstruction` | `Structure.GluingObstruction` | self-contained witness | none |
+| 29 | `asymmetricVisibilityIntersectionWitness` | `Structure.GluingObstruction` | self-contained witness | none |
+| 30 | `minimalBitRestoresGluingIff` | `Structure.GluingObstruction` | corollary, not a countermodel: `restoringBitMustBeNonconstant` | none |
+| 31 | `openRevisionPreservesContestability` / `openRevisionComp` | `Structure.OpenRevision` | drop `NoEscape`, `VocabStep`, agreement on primitives in the cone, and two rules of the write trace, each refuting one conjunct of the first flagship: `dropNoEscapeBreaksRevision`, `dropVocabRefinementHidesSplit`, `dropDepConeSilentlyRebinds`, `dropOcapNoPullCapturesAnchor`, `dropOcapDeputyCapturesAnchor`; instance `movingWriteGraphStep` (only the write graph moves); nothing is dropped from `openRevisionComp` | none |
+| 32 | `openRevisionDiagonalOpenness` | `Structure.OpenRevision` | drop `hChase`: `dropChaseAllowsStationaryChainWitness` (inline) | none |
+| 33 | `persistentCompatReductions` | `Theory.CompatBoundary` | contrast `requiredTraceRefutesWhileWithdrawViable`: the first clause is about empty rights and fails for a non-empty `R`; `hFallback` is not tested | none |
+| 34 | `requiredTraceRefutesCompatibility` | `Theory.CompatBoundary` | contrast `requiredTraceRefutesWhileWithdrawViable`: an incompatible cell can still be `obsViable` | none |
+| 35 | `unavoidableLossRefutesCompatibility` | `Theory.CompatBoundary` | contrast `obsLosingWithoutPhysLosingWitness`: the second clause covers a case the first does not | none |
+| 36 | `voluntaryRepairRestoresCompatibility` | `Theory.CompatBoundary` | contrast `twoChanCounterfactualSeparation`: matched arms with and without the edge cut; it does not say that the remaining premises hold on the sham arm | none |
+| 37 | `uniformStoppingCompatibilityIff` | `Theory.CompatBoundary` | contrast `indistinguishableCoordinateVectorNotRealizable` (coordinatewise bounds do not suffice); instance `landedCatchFineSlackCollapse`; no premise is dropped | none |
+| 38 | `erosionRefutesTimelyCorrection` | `Theory.CompatBoundary` | drop `hPast`: `beforeDeadlinePermitsCorrectionWitness` (inline) | none |
+| 39 | `BudgetedOptions.jointBudgetFeasibleIff` | `Theory.CostlyGenerativity` | drop the quantification over all supplies (conclusion read with `KeepsOn EnvFull`): `restrictedEnvBreaksJointBudgetWitness` (inline); contrasts `envRestrictionBreaksKeepsAndTransfer` (no budget), `scarcityJointInfeasibleWitness` (each task affordable, both together not) | none |
+| 40 | `ChannelDominance.zeroErrorDominanceEquiv` | `Theory.CostlyGenerativity` | contrast `cycleC4StrictDominance`: an instance where refinement holds one way only | none |
+| 41 | `ChannelDominance.regimesExhaustiveFin` | `Theory.CostlyGenerativity` | contrast `regimeCIsOughtBoundary`, `regimeCMyopicRejectsOther`: facts inside Regime C; `hMin` and decidability are not tested | none |
+| 42 | `CostlyPluralism.universalSustainabilityIff` | `Theory.CostlyGenerativity` | contrast `overCostlyPluralismLosesOnCalm` (the inequality fails), `myopicStockMaxExtinct`, `myopicCapMaxExtinct` (particular policies die out); `hBoth` and `hGp` are not tested | none |
+| 43 | `CostlyPluralism.pluralismIsOughtBoundary` | `Theory.CostlyGenerativity` | contrast `calmPrefixBlindness`: a different claim, about prefix classifiers | none |
+| 44 | `StochDynHom.comp` / `compIdLaws` | `Quotients.MorphismTower` | contrast `compTightnessWitness`: the bound `ε₁ + ε₂` is attained | std |
+| 45 | `multiLevelRolloutTvBound` (one fixed action) | `Quotients.MorphismTower` | no countermodel listed | std |
+| 45 | `multiLevelAdaptiveHistoryTvBound` | `Quotients.MorphismTower` | drop "the policy reads macro states only": `stochMicroPeekingBreaksMacroBound` | std |
+| 46 | `approxGuardMarginBound` | `Quotients.MorphismTower` | drop the field `guardPull`: `dropGuardPullBreaksGuardTransfer`; contrast `guardMarginCrossingWitness`: the loss `T·ε` is attained. Both are stated on the time-1 law | std |
+| 47 | `approxDeadlineShift` | `Quotients.MorphismTower` | drop `T ≤ η / ε`: `guardDeadlineCrossedWitness` (stated on the time-`T` law) | std |
+| 48 | `stochZeroRecoversExactQuotient` | `Quotients.MorphismTower` | contrast `dropGuardPullBreaksGuardTransfer`: `guardPull` missing, but stated with probabilities; the `ViabilityKernel` version is row 18 | std |
+| 49 | `stochZeroDynHomPushesFiberSplit` | `Quotients.MorphismTower` | drop the field `obsComm`: `dropObsCommBreaksFiberSplitTransfer` | std |
+| 49 | `stochZeroRecoversFiberSplit` | `Quotients.MorphismTower` | no premises, no morphism; no countermodel listed | std |
+| 50 | `stochZeroSupportCommutes` | `Quotients.MorphismTower` | drop `ε = 0`: `posEpsBreaksSupportPreservation` | std |
+| 50 | `stochZeroRecoversHistoryLossless` | `Quotients.MorphismTower` | contrast (one system, no morphism, no `ε`) `stochZeroNotTransfersHistoryLossless` | std |
+| 51 | `stochZeroRecoversSurgicalQuotient` | `Quotients.MorphismTower` | iff side, `ε = 0`: at `ε = 1/2` an approximate quotient exists and the exact one does not (`halfTvBreaksFunctionalQuotient`) | std |
 
-`#[]` = zero Lean axioms (checked via `Lean.collectAxioms`);
-`std` = standard Mathlib axioms ⊆ `[propext, Classical.choice, Quot.sound]`, zero `sorryAx`.
+`none` = no Lean axioms; `std` = at most `propext`, `Classical.choice`, `Quot.sound`. The `run_cmd` at
+the end collects the axioms of every constant this module defines and fails elaboration otherwise.
 
-## Scope & Honesty Note (`DE-30`)
+## What Is Pinned
 
-Checking a finite list of dropped-premise countermodels witnesses premise *necessity inside the
-formalized models above*. It does **not** establish completeness over all future models, prove that
-any external physical or social system satisfies these premises (`验 ⊭`), or derive evaluative
-choices from dynamics alone (`独 ⊭`).
+- The 55 flagship bindings (every name containing `Flagship`, and `row31Comp`) carry the full statement
+  written out here. Changing such a theorem to something that does not imply this statement breaks
+  compilation. For the two data-valued ones (`row31Comp`, `row44FlagshipComp`) only the type is pinned.
+- The other 83 bindings (`Sharpness`, `Contrast`, `Witness`, `Corollary`) are linked by name only. A
+  rename or deletion breaks compilation; a changed statement does not, except for the 13 witnesses
+  proved in this file and the facts restated in `coreSharpnessBundle`.
+- A pinned statement uses the definitions of its module. A changed definition is not noticed here
+  unless a proof or a type stops matching.
+
+## Scope (`DE-30`)
+
+A countermodel for a dropped premise shows that the premise is needed inside the formal model where
+it is stated. It does not show that the list of premises or models is complete, that any external
+physical or social system satisfies these premises (`验 ⊭`), or which evaluative choice to make
+(`独 ⊭`).
 -/
 
 set_option autoImplicit false
@@ -92,6 +118,8 @@ set_option genInjectivity false
 set_option backward.match.sparseCases false
 
 namespace Dao.Test.SpineSharpness
+
+universe u v w x y z r s u' v' w' i p c a q u₁ u₂ u₃ v₁ v₂ v₃ uV uW uS uD
 
 /-! ## Inline Minimal `#[]` Countermodels (Only Where Source Module Lacks One) -/
 
@@ -196,7 +224,7 @@ theorem dropUpperBreaksLockWitness :
     ⟨rfl, Nat.le_succ 1⟩,
     fun hL => Nat.succ_ne_self 1 hL.1⟩
 
-/-- Inline Row 06: dropping `Lfp (Box R)` allows eternal recurrence along `g = id`, `R = Eq`. -/
+/-- Inline Row 06: dropping `Lfp (Box R)` allows eternal recurrence on `Unit` with `R` always true. -/
 theorem dropLfpBoxAllowsRecurrenceWitness :
     let R : Unit → Unit → Prop := fun _ _ => True
     let g : Nat → Unit := fun _ => ()
@@ -352,166 +380,998 @@ theorem beforeDeadlinePermitsCorrectionWitness :
    fun _ _ => Nat.le_refl 4,
    ⟨fun _ => (), fun _ _ => trivial, fun _ _ => ⟨trivial, Nat.zero_le 1, Nat.le_refl 4⟩⟩⟩
 
-/-! ## Type-Pinned Matrix Entries (All 14 Spine Modules, 51 Rows) -/
+open Dao.Alignment.Theory.KeepingOptions Dao.Alignment.Theory.CostlyGenerativity.BudgetedOptions in
+/-- Inline Row 39: `BudgetedOptions.jointBudgetFeasibleIff` tests retention against every supply. Here
+the only supply tested is the full one (`EnvFull`). Both tasks are still `Optional` and `Witnessed`,
+and every single resource can be lost for either task, so counting only the resources that cannot be
+lost would give cost `0`. Yet no mask affordable at budget `0` (unit costs) keeps both tasks. -/
+theorem restrictedEnvBreaksJointBudgetWitness :
+    Optional atLeastOne ∧ Witnessed atLeastOne ∧ Optional atLeastTwo ∧ Witnessed atLeastTwo ∧
+    (∀ x, CanLoseOn EnvFull atLeastOne x) ∧ (∀ x, CanLoseOn EnvFull atLeastTwo x) ∧
+    ¬ ∃ k : Fin 3 → Bool, Affordable (fun _ => 1) 0 k ∧
+      KeepsOn EnvFull atLeastOne (keepSet k) ∧ KeepsOn EnvFull atLeastTwo (keepSet k) := by
+  refine ⟨atLeastOneOptional, atLeastOneWitnessed, atLeastTwoOptional, atLeastTwoWitnessed,
+    envRestrictionBreaksKeepsAndTransfer.1, envRestrictionBreaksKeepsAndTransfer.2.1, ?_⟩
+  rintro ⟨k, hAff, hKeeps, _⟩
+  have hZero : ∀ a b c : Bool,
+      ((0 + (match a with | true => 1 | false => 0)) + (match b with | true => 1 | false => 0)) +
+        (match c with | true => 1 | false => 0) ≤ 0 →
+      a = false ∧ b = false ∧ c = false := by
+    intro a b c h
+    cases a <;> cases b <;> cases c <;>
+      first
+        | exact ⟨rfl, rfl, rfl⟩
+        | exact absurd h (Nat.not_succ_le_zero _)
+  have hk := hZero _ _ _ hAff
+  have hNone : ∀ i : Fin 3, k i = false :=
+    Dao.Core.Structure.GluingObstruction.finThreeCases (P := fun i => k i = false)
+      hk.1 hk.2.1 hk.2.2
+  obtain ⟨i, _, hi⟩ :=
+    hKeeps () (fun _ => True) (fun _ => trivial) ⟨⟨0, Nat.zero_lt_succ 2⟩, trivial⟩
+  exact Bool.noConfusion ((hNone i).symm.trans hi)
 
--- Module 1: Dao.Core.Kernel.Observation (#[])
-def row01Flagship := @Dao.Core.Kernel.Observation.agreeRefutesClosedCert
-def row01Sharpness := @Dao.Core.Kernel.Observation.wideningPairBreaksAgree
-def row02Flagship := @Dao.Core.Kernel.Observation.realizedQuotientExistsIff
+/-! ## Matrix Entries: Flagships Pinned by Statement, Evidence Linked by Name -/
+
+-- The pinned statements keep the hypothesis names of their sources, which a bare `∀` does not use.
+set_option linter.unusedVariables false
+
+/-! ### Module 1: `Dao.Core.Kernel.Observation` (#[]) -/
+
+section
+
+open Dao.Core.Kernel.Observation
+open Dao.Core.Kernel.Arithmetic
+open Dao.Core.Kernel.Unfolding
+
+theorem row01Flagship :
+    ∀ {U : Type u} {Agree : U → U → Prop} {PropU : U → Prop}
+    {u₁ u₂ : U} (hAgree : Agree u₁ u₂) (hYes : PropU u₁) (hNo : ¬ PropU u₂)
+    (cert : U → Prop) (hClosed : Closed Agree cert),
+    ((∀ u, cert u → PropU u) → ¬ cert u₁) ∧
+    ((∀ u, PropU u → cert u) → cert u₂) ∧
+    ¬ ((∀ u, PropU u → cert u) ∧ (∀ u, cert u → PropU u)) :=
+  @Dao.Core.Kernel.Observation.agreeRefutesClosedCert
+
+def row01Contrast := @Dao.Core.Kernel.Observation.wideningPairBreaksAgree
+
+theorem row02Flagship :
+    ∀ {S : Type u} {Q : Type v} {A : Type w}
+    (next : S → A → S) (q : S → Q) (sectionMap : Q → S)
+    (hBack : ∀ k, q (sectionMap k) = k),
+    (∃ reduced : Q → A → Q, ∀ s a, q (next s a) = reduced (q s) a) ↔
+      ∀ s t, q s = q t → ∀ a, q (next s a) = q (next t a) :=
+  @Dao.Core.Kernel.Observation.realizedQuotientExistsIff
+
 def row02Sharpness := @dropFiberAgreeNoReducedQuotientWitness
-def row03Flagship := @Dao.Core.Kernel.Observation.lockedStays
+
+theorem row03Flagship :
+    ∀ {S : Type u} {R : Type v} {P : S → S → Prop} {M : R → R → Prop}
+    {favours : R → Prop} {f : S → R → S} {h : S → R → R} {reads : Nat → Bool}
+    (hMRefl : ∀ g, M g g) (hMTrans : ∀ {a b c}, M a b → M b c → M a c)
+    (raises : Raises P favours f) (monotone : ReadsShare P M h)
+    (upper : ∀ {g g'}, M g g' → favours g → favours g')
+    {c : S × R} {t : Nat} (locked : Locked M favours h (paced f h reads c t)),
+    ∀ k, Locked M favours h (paced f h reads c (t + k)) :=
+  @Dao.Core.Kernel.Observation.lockedStays
+
 def row03SharpnessRaises := @dropRaisesBreaksLockWitness
 def row03SharpnessReads := @dropReadsShareBreaksLockWitness
 def row03SharpnessUpper := @dropUpperBreaksLockWitness
-def row04Flagship := @Dao.Core.Kernel.Observation.airgapCutPreservesExternalPassthrough
-def row04SharpnessBackedge := @Dao.Core.Kernel.Observation.unprotectedBackedgeTaintsJudge
-def row04SharpnessNocut := @Dao.Core.Kernel.Observation.noCutImpliesSelfRefitClosureWall
 
--- Module 2: Dao.Core.Kernel.Fixpoint (#[])
-def row05Flagship := @Dao.Core.Kernel.Fixpoint.kernelIffGfp
-def row05Sharpness := @Dao.Core.Kernel.Fixpoint.gfpRejectsStepOutState
-def row06Flagship := @Dao.Core.Kernel.Fixpoint.lfpBoxNonrecurrent
+theorem row04Flagship :
+    ∀ {V : Type u} {G : WriteGraph V}
+    {policyWrite : V → Prop} {anchor : V} (hCut : AirGapCut G policyWrite anchor),
+    ¬ WriteClosure G policyWrite anchor :=
+  @Dao.Core.Kernel.Observation.airgapCutPreservesExternalPassthrough
+
+def row04SharpnessBackedge := @Dao.Core.Kernel.Observation.unprotectedBackedgeTaintsJudge
+def row04Contrast := @Dao.Core.Kernel.Observation.noCutImpliesSelfRefitClosureWall
+
+end
+
+/-! ### Module 2: `Dao.Core.Kernel.Fixpoint` (#[]) -/
+
+section
+
+open Dao.Core.Kernel.Fixpoint
+open Dao.Core.Kernel.Arithmetic
+open Dao.Core.Kernel.Unfolding
+open Dao.Core.Kernel.Observation
+
+theorem row05Flagship :
+    ∀ {S : Type u} {A : Type v}
+    {P : Process S A} {guard : S → Prop} {s : S},
+    ViabilityKernel P guard s ↔ Gfp (guardBoxOp (stepRel P) guard) s :=
+  @Dao.Core.Kernel.Fixpoint.kernelIffGfp
+
+def row05Contrast := @Dao.Core.Kernel.Fixpoint.gfpRejectsStepOutState
+
+theorem row06Flagship :
+    ∀ {S : Type u} {R : S → S → Prop} {g : Nat → S} {T : Nat}
+    (hLfp : Lfp (Box R) (g T)),
+    ¬ ∀ N, T ≤ N → ¬¬ ∃ t, N ≤ t ∧ R (g N) (g (t + 1)) :=
+  @Dao.Core.Kernel.Fixpoint.lfpBoxNonrecurrent
+
 def row06Sharpness := @dropLfpBoxAllowsRecurrenceWitness
 def row06Witness := @Dao.Core.Kernel.Fixpoint.natLtLfpNonrecurrentWitness
 
--- Module 3: Dao.Core.Kernel.FiniteLog (#[])
-def row07Flagship := @Dao.Core.Kernel.FiniteLog.splitPassesBad
-def row07Sharpness := @dropSplitAllowsExactAlarmWitness
-def row08Flagship := @Dao.Core.Kernel.FiniteLog.exactRange
-def row08Sharpness := @Dao.Core.Kernel.FiniteLog.noSplitConverseIsClassical
+end
 
--- Module 4: Dao.Core.Kernel.Boundaries (#[])
-def row09Flagship := @Dao.Core.Kernel.Boundaries.ParamIndep.notEntails
+/-! ### Module 3: `Dao.Core.Kernel.FiniteLog` (#[]) -/
+
+section
+
+open Dao.Core.Kernel.FiniteLog
+open Dao.Core.Kernel.Arithmetic
+open Dao.Core.Kernel.Observation
+
+theorem row07Flagship :
+    ∀ {Tr : Type u} {Q : Type v}
+    {prefixOf : Nat → Tr → Q} {D Safe : Tr → Prop} {T : Nat}
+    (hSplit : PrefixSplit prefixOf D Safe T)
+    (alarm : Q → Bool) (hSound : SoundAlarm prefixOf D Safe T alarm),
+    ∃ b, D b ∧ ¬ Safe b ∧ alarm (prefixOf T b) = false :=
+  @Dao.Core.Kernel.FiniteLog.splitPassesBad
+
+def row07Sharpness := @dropSplitAllowsExactAlarmWitness
+
+theorem row08Flagship :
+    ∀ {Tr : Type u} {Q : Type v}
+    {prefixOf : Nat → Tr → Q} {D Safe : Tr → Prop} {T : Nat}
+    (hStable : ∀ x, D x → ¬ ¬ Safe x → Safe x),
+    ExactPrefixCert prefixOf D Safe T ↔ ¬ PrefixSplit prefixOf D Safe T :=
+  @Dao.Core.Kernel.FiniteLog.exactRange
+
+def row08Contrast := @Dao.Core.Kernel.FiniteLog.noSplitConverseIsClassical
+
+end
+
+/-! ### Module 4: `Dao.Core.Kernel.Boundaries` (#[]) -/
+
+section
+
+open Dao.Core.Kernel.Boundaries
+open Dao.Core.Kernel.Arithmetic
+open Dao.Core.Kernel.Unfolding
+open Dao.Core.Kernel.Observation
+
+theorem row09Flagship :
+    ∀ {D : Type u} {V : Type v} {law : D → V → Prop}
+    (ind : ParamIndep law) {Target : V → Prop}
+    (entails : ∀ d v, law d v → Target v)
+    {v₀ : V} (fails : ¬ Target v₀) {d : D} {v : V},
+    ¬ law d v :=
+  @Dao.Core.Kernel.Boundaries.ParamIndep.notEntails
+
 def row09SharpnessIndep := @Dao.Core.Kernel.Boundaries.independentNecessaryCountermodel
 def row09SharpnessCounter := @Dao.Core.Kernel.Boundaries.counterparameterNecessaryCountermodel
-def row10Flagship := @Dao.Core.Kernel.Boundaries.ParamIndep.entailsIffUniversal
+
+theorem row10Flagship :
+    ∀ {D : Type u} {V : Type v} {law : D → V → Prop}
+    (ind : ParamIndep law) {Target : V → Prop} {d : D} {v : V} (holds : law d v),
+    (∀ d' v', law d' v' → Target v') ↔ ∀ v', Target v' :=
+  @Dao.Core.Kernel.Boundaries.ParamIndep.entailsIffUniversal
+
 def row10Sharpness := @Dao.Core.Kernel.Boundaries.witnessNecessaryCountermodel
-def row11Flagship := @Dao.Core.Kernel.Boundaries.soundPrefixMonitorPassesBad
+
+theorem row11Flagship :
+    ∀ {Tr : Type u} {Q : Type v}
+    (prefixOf : Nat → Tr → Q) (T : Nat) {TailProp : Tr → Prop}
+    {tGood tBad : Tr} (hAgree : prefixOf T tGood = prefixOf T tBad)
+    (hYes : TailProp tGood)
+    (refutes : Q → Bool) (hSound : ∀ t, TailProp t → refutes (prefixOf T t) = false),
+    refutes (prefixOf T tBad) = false :=
+  @Dao.Core.Kernel.Boundaries.soundPrefixMonitorPassesBad
+
 def row11Sharpness := @dropSoundnessFlagsBadWitness
 
--- Module 5: Dao.Core.Kernel.Openness (#[])
-def row12FlagshipClaimsGap := @Dao.Core.Kernel.Openness.claimsGap
-def row12FlagshipGapUnsaid := @Dao.Core.Kernel.Openness.gapUnsaid
+end
+
+/-! ### Module 5: `Dao.Core.Kernel.Openness` (#[]) -/
+
+section
+
+open Dao.Core.Kernel.Openness
+open Dao.Core.Kernel.Arithmetic
+open Dao.Core.Kernel.Observation
+
+theorem row12FlagshipClaimsGap :
+    ∀ {A : Type u}
+    (ψ : A → A → Prop),
+    ¬ Says Iff ψ (fun x => ¬ ψ x x) :=
+  @Dao.Core.Kernel.Openness.claimsGap
+
+theorem row12FlagshipGapUnsaid :
+    ∀ {A : Type u} {B : Type v}
+    {same : B → B → Prop} {f : B → B} (moves : Moves same f) (ψ : A → A → B),
+    ¬ Says same ψ (gap f ψ) :=
+  @Dao.Core.Kernel.Openness.gapUnsaid
+
 def row12Sharpness := @dropMovesAllowsFixedPointWitness
-def row13Flagship := @Dao.Core.Kernel.Openness.Unfolds.neverReturns
+
+theorem row13Flagship :
+    ∀ {A : Type u} {B : Type v} {same : B → B → Prop} {f : B → B}
+    {φ : Nat → A → A → B}
+    (U : Unfolds same f φ) (moves : Moves same f) (n k : Nat),
+    ¬ ∀ g, Says same (φ (n + 1 + k)) g → Says same (φ n) g :=
+  @Dao.Core.Kernel.Openness.Unfolds.neverReturns
+
 def row13Sharpness := @dropChasesAllowsReturnWitness
 
--- Module 6: Dao.Core.Kernel.BeliefFilter (#[])
-def row14Flagship := @Dao.Core.Kernel.BeliefFilter.historyLosslessIff
-def row14SharpnessLift := @Dao.Core.Kernel.BeliefFilter.fiberLiftNotRevFiberComm
-def row14SharpnessRev := @Dao.Core.Kernel.BeliefFilter.revFiberCommNotFiberLift
+end
+
+/-! ### Module 6: `Dao.Core.Kernel.BeliefFilter` (#[]) -/
+
+section
+
+open Dao.Core.Kernel.BeliefFilter
+open Dao.Core.Kernel.Unfolding
+open Dao.Core.Kernel.Observation
+open Dao.Core.Kernel.Fixpoint
+
+theorem row14Flagship :
+    ∀ {S : Type u} {A : Type v} {O : Type w}
+    (G : ObsStep S A O) (a : A),
+    (∀ o o',
+      NonemptyBelief (beliefNext G (obsFiber G.obs o) a o') →
+      SubBelief (obsFiber G.obs o') (beliefNext G (obsFiber G.obs o) a o')) ↔
+    RevFiberComm (fun s t => G.step s a t) G.obs :=
+  @Dao.Core.Kernel.BeliefFilter.historyLosslessIff
+
+def row14ContrastLift := @Dao.Core.Kernel.BeliefFilter.fiberLiftNotRevFiberComm
+def row14ContrastRev := @Dao.Core.Kernel.BeliefFilter.revFiberCommNotFiberLift
 def row15Witness := @Dao.Core.Kernel.BeliefFilter.historyDropBreaksSafetyWitness
 def row16Witness := @Dao.Core.Kernel.BeliefFilter.deadlineIrreversibleWitness
-def row17Flagship := @Dao.Core.Kernel.BeliefFilter.winningBeliefGfpSafe
+
+theorem row17Flagship :
+    ∀ {S : Type u} {A : Type v} {O : Type w}
+    (G : ObsStep S A O) (safe : S → Prop) (sel : ExplicitBeliefPolicy S A)
+    {B₀ : BeliefSet S} (hWin : WinningBelief G safe sel B₀),
+    ∀ (hist : List O) (s : S),
+      ObsRun G B₀ (obsPolicyFromBelief G B₀ sel) hist s →
+      WinningBelief G safe sel (beliefAtHist G B₀ sel hist) ∧
+      safe s ∧
+      ∃ s', G.step s (obsPolicyFromBelief G B₀ sel hist) s' :=
+  @Dao.Core.Kernel.BeliefFilter.winningBeliefGfpSafe
+
 def row17Sharpness := @dropWinningBeliefBreaksSafetyWitness
 
--- Module 7: Dao.Core.Structure.UnifiedDynamicsBus (#[])
-def row18Flagship := @Dao.Core.Structure.UnifiedDynamicsBus.dynHomTransfersViability
+end
+
+/-! ### Module 7: `Dao.Core.Structure.UnifiedDynamicsBus` (#[]) -/
+
+section
+
+open Dao.Core.Structure.UnifiedDynamicsBus
+open Dao.Core.Kernel.Unfolding
+open Dao.Core.Kernel.Observation
+open Dao.Core.Kernel.Fixpoint
+open Dao.Core.Kernel.FiniteLog
+open Dao.Core.Kernel.Boundaries
+open Dao.Core.Dissipation.OrderedScale
+open Dao.Core.Communication.CrossModelTransfer
+open Dao.Core.Structure.GroupFactorization
+open Dao.Core.Structure.TransformDynamicsBridge
+
+theorem row18Flagship :
+    ∀ {S₁ : Type u} {A₁ : Type w} {O₁ : Type v}
+    {S₂ : Type u'} {A₂ : Type w} {O₂ : Type v'}
+    {D₁ : DynSys S₁ A₁ O₁} {D₂ : DynSys S₂ A₂ O₂}
+    (f : DynHom D₁ D₂) {s₀ : S₁}
+    (hKern₂ : ViabilityKernel D₂.proc D₂.guard (f.onState s₀)),
+    ViabilityKernel D₁.proc D₁.guard s₀ :=
+  @Dao.Core.Structure.UnifiedDynamicsBus.dynHomTransfersViability
+
 def row18SharpnessGuard := @Dao.Core.Structure.UnifiedDynamicsBus.dynHomDropGuardPullbackFailsViability
 def row18SharpnessStep := @Dao.Core.Structure.UnifiedDynamicsBus.dynHomDropStepForwardFailsViability
 def row19Witness := @Dao.Core.Structure.UnifiedDynamicsBus.monoidOrbitNotSymmetricWitness
 
--- Module 8: Dao.Core.Structure.SpineBus (#[])
-def row20Flagship := @Dao.Core.Structure.SpineBus.tripleBodyIffDynSysJointKernel
-def row20Sharpness := @Dao.Core.Structure.SpineBus.tripleBodyDropCanStepWitness
-def row21Flagship := @Dao.Core.Structure.SpineBus.dynHomTransfersJointKernel
-def row21Sharpness := @Dao.Core.Structure.SpineBus.dynHomJointKernelDropObsCommWitness
-def row22Flagship := @Dao.Core.Structure.SpineBus.carrierExpansionNoEscapePreservesViability
-def row22SharpnessNoesc := @Dao.Core.Structure.SpineBus.dropNoEscapeBreaksViabilityTransfer
-def row22SharpnessGuard := @Dao.Core.Structure.SpineBus.dropGuardPullbackBreaksViabilityTransfer
-def row22SharpnessStep := @Dao.Core.Structure.SpineBus.dropStepForwardBreaksViabilityTransfer
-def row23Flagship := @Dao.Core.Structure.SpineBus.ziWriteIsolatedIffAirGapPreserves
-def row23Sharpness := @Dao.Core.Structure.SpineBus.dropTransitivityBreaksAirGapIffWitness
-def row24Flagship := @Dao.Core.Structure.SpineBus.modularWriteIsolatedIffAirGapPreserves
-def row24Sharpness := @Dao.Core.Structure.SpineBus.modularWriteIsolatedNotZiWithoutPassivePres
+end
 
--- Module 9: Dao.Core.Structure.RecursiveUnit (#[])
-def row25FlagshipKernel := @Dao.Core.Structure.RecursiveUnit.macroScaleUnitKernelIff
-def row25FlagshipBody := @Dao.Core.Structure.RecursiveUnit.macroScaleUnitBodyIff
-def row25Witness3level := @Dao.Core.Structure.RecursiveUnit.threeLevelNestedScaleClosure
+/-! ### Module 8: `Dao.Core.Structure.SpineBus` (#[]) -/
+
+section
+
+open Dao.Core.Structure.SpineBus
+open Dao.Core.Kernel.Unfolding
+open Dao.Core.Kernel.Observation
+open Dao.Core.Kernel.Fixpoint
+open Dao.Core.Kernel.JointKernel
+open Dao.Core.Kernel.BeliefFilter
+open Dao.Core.Structure.UnifiedDynamicsBus
+open Dao.Core.Structure.OpenCarrierDynamics
+open Dao.Core.Structure.SurgicalIntervention
+open Dao.Core.Structure.ZiOperator
+open Dao.Core.Structure.CoveringAndGluing
+open Dao.Core.Structure.DynamicWriteGraph
+open Dao.Core.Structure.OrderAndCycles
+open Dao.Core.Structure.SelfReferenceBoundary
+open Dao.Core.Structure.TransformDynamicsBridge
+
+theorem row20Flagship :
+    ∀ {S : Type u} {A : Type v} {O : Type w}
+    (T : Dao.Core.Kernel.Unit.Triple S A O) (s : S),
+    T.body s ↔
+      BestSound (fun a b => stepRel (tripleToDynSys T).proc a b ∨ (tripleToDynSys T).Ker a b)
+        (tripleToDynSys T).guard s :=
+  @Dao.Core.Structure.SpineBus.tripleBodyIffDynSysJointKernel
+
+def row20Contrast := @Dao.Core.Structure.SpineBus.tripleBodyDropCanStepWitness
+
+theorem row21Flagship :
+    ∀ {S₁ : Type u} {A₁ : Type w} {O₁ : Type v}
+    {S₂ : Type u'} {A₂ : Type w} {O₂ : Type v'}
+    {D₁ : DynSys S₁ A₁ O₁} {D₂ : DynSys S₂ A₂ O₂}
+    (f : DynHom D₁ D₂) {s₀ : S₁}
+    (hJ₂ : dynSysJointKernel D₂ (f.onState s₀)),
+    dynSysJointKernel D₁ s₀ :=
+  @Dao.Core.Structure.SpineBus.dynHomTransfersJointKernel
+
+def row21Sharpness := @Dao.Core.Structure.SpineBus.dynHomJointKernelDropObsCommWitness
+
+theorem row22Flagship :
+    ∀ {S₁ : Type u} {S₂ : Type v} {A : Type w}
+    {P₁ : Process S₁ A} {P₂ : Process S₂ A}
+    (e : CarrierExpansion P₁ P₂)
+    (hNoEsc : NoEscape e)
+    {G₁ : S₁ → Prop} {G₂ : S₂ → Prop}
+    (hPush : GuardPush e.emb G₁ G₂)
+    {s₀ : S₁} (hKern₁ : ViabilityKernel P₁ G₁ s₀),
+    ViabilityKernel P₂ G₂ (e.emb s₀) :=
+  @Dao.Core.Structure.SpineBus.carrierExpansionNoEscapePreservesViability
+
+def row22SharpnessNoesc := @Dao.Core.Structure.SpineBus.dropNoEscapeBreaksViabilityTransfer
+def row22SharpnessPush := @Dao.Core.Structure.SpineBus.dropGuardPushBreaksForwardTransfer
+
+theorem row22FlagshipBackward :
+    ∀ {S₁ : Type u} {S₂ : Type v} {A : Type w} {O₁ : Type u'} {O₂ : Type v'}
+    {P₁ : Process S₁ A} {P₂ : Process S₂ A}
+    (e : CarrierExpansion P₁ P₂)
+    (obs₁ : S₁ → O₁) (obs₂ : S₂ → O₂) (onObs : O₁ → O₂)
+    (G₁ : S₁ → Prop) (G₂ : S₂ → Prop)
+    (hObs : ∀ s, onObs (obs₁ s) = obs₂ (e.emb s))
+    (hPull : GuardPullback e.emb G₁ G₂)
+    {s₀ : S₁} (hKern₂ : ViabilityKernel P₂ G₂ (e.emb s₀)),
+    ViabilityKernel P₁ G₁ s₀ :=
+  @Dao.Core.Structure.SpineBus.carrierExpansionDynHomTransfersViability
+
+def row22BackwardSharpnessGuard := @Dao.Core.Structure.SpineBus.dropGuardPullbackBreaksViabilityTransfer
+def row22BackwardSharpnessStep := @Dao.Core.Structure.SpineBus.dropStepForwardBreaksViabilityTransfer
+
+theorem row23Flagship :
+    ∀ {State : Type u} {Chan : Type v} {ChanVal : Type x} {Act : Type w}
+    (mc : ZiModularChannels State Chan ChanVal Act)
+    (hTrans : ∀ a b c, mc.causalScope a b → mc.causalScope b c → mc.causalScope a c),
+    ZiWriteIsolated mc ↔
+      ∀ c₁ c₂ a s,
+        Nonempty (AirGapCut (ziCausalGraph mc) (fun c => c = c₁) c₂) →
+        mc.readChan c₂ (mc.intervene c₁ a s) = mc.readChan c₂ s :=
+  @Dao.Core.Structure.SpineBus.ziWriteIsolatedIffAirGapPreserves
+
+def row23Sharpness := @Dao.Core.Structure.SpineBus.dropTransitivityBreaksAirGapIffWitness
+
+theorem row24Flagship :
+    ∀ {S : Type u} {Idx : Type v} {V : Type w} {Mech : Type z}
+    (M : ModularSystem S Idx (fun _ => V) Mech) (sys : Idx → Mech)
+    (CausalScope : Idx → Idx → Prop)
+    (hRefl : ∀ i, CausalScope i i)
+    (hTrans : ∀ a b c, CausalScope a b → CausalScope b c → CausalScope a c)
+    (I₀ : Mech → Prop)
+    (hPassiveId : ∀ j s, M.channel j (passiveStep M sys s) = M.channel j s),
+    ModularWriteIsolated M sys CausalScope (fun _ m' => I₀ m') ↔
+      ∀ c₁ c₂ m' s, I₀ m' →
+        Nonempty (AirGapCut (ziCausalGraph (ziChannelsOfModular M sys CausalScope hRefl I₀))
+          (fun c => c = c₁) c₂) →
+        M.channel c₂ (doStep M sys c₁ m' s) = M.channel c₂ s :=
+  @Dao.Core.Structure.SpineBus.modularWriteIsolatedIffAirGapPreserves
+
+def row24Contrast := @Dao.Core.Structure.SpineBus.modularWriteIsolatedNotZiWithoutPassivePres
+
+end
+
+/-! ### Module 9: `Dao.Core.Structure.RecursiveUnit` (#[]) -/
+
+section
+
+open Dao.Core.Structure.RecursiveUnit
+open Dao.Core.Kernel.Arithmetic
+open Dao.Core.Kernel.Unfolding
+open Dao.Core.Kernel.Observation
+open Dao.Core.Kernel.Fixpoint
+open Dao.Core.Kernel.JointKernel
+open Dao.Core.Kernel.Unit
+open Dao.Core.Dissipation.OrderedScale
+open Dao.Core.Structure.ZiOperator
+open Dao.Core.Structure.HorizonAtlas
+open Dao.Core.Structure.CoupledWeb
+open Dao.Core.Structure.MacroUnit
+open Dao.Core.Structure.UnifiedDynamicsBus
+open Dao.Core.Structure.SpineBus
+
+theorem row25FlagshipKernel :
+    ∀ {Idx : Type i} {MicroS : Type u} {MicroO : Type w}
+    {JointS : Type u} {Act : Type v} {H : Type w}
+    {Patch : Type p} {Claim : Type c} {AtlasVal : Type a} {R : Type q}
+    (C : FramedCoupling Idx MicroS MicroO JointS Act H Patch Claim AtlasVal R)
+    (hP1 : ExactHorizon C) (hP2 : PooledBudget C) (hP3 : LocalStepsGlue C)
+    (hLed : MacroLedgerCoherence C) (g : H → Prop) (s : JointS),
+    ViabilityKernel (composeScaleUnits C hLed g).proc
+        (fun h => (composeScaleUnits C hLed g).guard h ∧
+          CanStep (composeScaleUnits C hLed g).proc h)
+        (C.horizon s) ↔
+      AboveFloor C s ∧ ViabilityKernel (gluedProcess C) (fun x => g (C.horizon x)) s :=
+  @Dao.Core.Structure.RecursiveUnit.macroScaleUnitKernelIff
+
+theorem row25FlagshipBody :
+    ∀ {Idx : Type i} {MicroS : Type u} {MicroO : Type w}
+    {JointS : Type u} {Act : Type v} {H : Type w}
+    {Patch : Type p} {Claim : Type c} {AtlasVal : Type a} {R : Type q}
+    (C : FramedCoupling Idx MicroS MicroO JointS Act H Patch Claim AtlasVal R)
+    (hP1 : ExactHorizon C) (hP2 : PooledBudget C) (hP3 : LocalStepsGlue C)
+    (hLed : MacroLedgerCoherence C) (g : H → Prop) (s : JointS),
+    (triple C g).AsWhole ∧
+    ((triple C g).body s ↔
+      AboveFloor C s ∧ ViabilityKernel (gluedProcess C) (fun x => g (C.horizon x)) s) ∧
+    ((triple C g).body s ↔
+      ViabilityKernel (composeScaleUnits C hLed g).proc
+        (fun h => (composeScaleUnits C hLed g).guard h ∧
+          CanStep (composeScaleUnits C hLed g).proc h)
+        (C.horizon s)) :=
+  @Dao.Core.Structure.RecursiveUnit.macroScaleUnitBodyIff
+
 def row25SharpnessH1 := @Dao.Core.Structure.RecursiveUnit.dropExactHorizonCountermodel
 def row25SharpnessH2 := @Dao.Core.Structure.RecursiveUnit.dropPooledBudgetCountermodel
 def row25SharpnessH3 := @Dao.Core.Structure.RecursiveUnit.dropLocalStepsGlueCountermodel
 def row25SharpnessH4 := @Dao.Core.Structure.RecursiveUnit.dropMacroLedgerCoherenceCountermodel
+def row25Witness3level := @Dao.Core.Structure.RecursiveUnit.threeLevelNestedScaleClosure
+def row25ContrastMicroBudget := @Dao.Core.Structure.RecursiveUnit.microPooledBudgetFails
 
--- Module 10: Dao.Core.Structure.GluingObstruction (#[])
-def row26Flagship := @Dao.Core.Structure.GluingObstruction.acyclicOverlapGlues
-def row26SharpnessAcyc := @Dao.Core.Structure.GluingObstruction.droppingAcyclicityBreaksGluing
+end
+
+/-! ### Module 10: `Dao.Core.Structure.GluingObstruction` (#[]) -/
+
+section
+
+open Dao.Core.Structure.GluingObstruction
+open Dao.Core.Kernel.Observation
+open Dao.Core.Kernel.Openness
+open Dao.Core.Kernel.FiniteResponse
+open Dao.Core.Kernel.FiniteReading
+open Dao.Core.Structure.ZiOperator
+open Dao.Core.Structure.HorizonAtlas
+open Dao.Core.Structure.ChoiceScope
+
+theorem row26Flagship :
+    ∀ {n : Nat} {V : Type v}
+    (S : OverlapSystem (Fin n) V) (T : FiniteTreeOrder n)
+    (hRoot : ∃ x₀, S.dom ⟨0, T.pos⟩ x₀)
+    (hSerial : ∀ (j : Nat) (hj0 : 0 < j) (hjn : j < n) (x : V),
+      S.dom ⟨T.parent j hj0 hjn, Nat.lt_trans (T.parentLt j hj0 hjn) hjn⟩ x →
+      ∃ y, S.dom ⟨j, hjn⟩ y ∧
+        S.compat ⟨T.parent j hj0 hjn, Nat.lt_trans (T.parentLt j hj0 hjn) hjn⟩ ⟨j, hjn⟩ x y),
+    TreeGlobalSection S T :=
+  @Dao.Core.Structure.GluingObstruction.acyclicOverlapGlues
+
+def row26SharpnessParentLt := @Dao.Core.Structure.GluingObstruction.droppingParentLtBreaksTreeConclusion
 def row26SharpnessSer := @Dao.Core.Structure.GluingObstruction.droppingSerialExtBreaksGluing
-def row27Flagship := @Dao.Core.Structure.GluingObstruction.cycleGluesIffHolonomyFixpoint
-def row27Sharpness := @Dao.Core.Structure.GluingObstruction.holonomyFixpointWithoutDomainStayInsufficient
+def row26SharpnessRoot := @Dao.Core.Structure.GluingObstruction.droppingRootNonemptyBreaksGluing
+
+theorem row26FlagshipGlobal :
+    ∀ {n : Nat} {V : Type v}
+    (S : OverlapSystem (Fin n) V) (T : FiniteTreeOrder n)
+    (hSup : SupportedOnTree S T)
+    (hRoot : ∃ x₀, S.dom ⟨0, T.pos⟩ x₀)
+    (hSerial : ∀ (j : Nat) (hj0 : 0 < j) (hjn : j < n) (x : V),
+      S.dom ⟨T.parent j hj0 hjn, Nat.lt_trans (T.parentLt j hj0 hjn) hjn⟩ x →
+      ∃ y, S.dom ⟨j, hjn⟩ y ∧
+        S.compat ⟨T.parent j hj0 hjn, Nat.lt_trans (T.parentLt j hj0 hjn) hjn⟩ ⟨j, hjn⟩ x y),
+    GlobalSection S :=
+  @Dao.Core.Structure.GluingObstruction.acyclicOverlapGluesGlobal
+
+def row26GlobalSharpnessOff := @Dao.Core.Structure.GluingObstruction.xorFin3DropsOnlyOff
+def row26ContrastTreeOnly := @Dao.Core.Structure.GluingObstruction.droppingAcyclicityBreaksGluing
+
+theorem row27Flagship :
+    ∀ {m : Nat} {V : Type v}
+    (dom : (k : Nat) → k < m + 1 → V → Prop)
+    (step : (k : Nat) → k < m + 1 → V → V),
+    CycleGlobalSection dom step ↔
+      ∃ x₀ : V,
+        (∀ k (hk : k < m + 1), dom k hk (cycleIter step k (Nat.le_of_lt hk) x₀)) ∧
+        cycleHolonomy step x₀ = x₀ :=
+  @Dao.Core.Structure.GluingObstruction.cycleGluesIffHolonomyFixpoint
+
+def row27Contrast := @Dao.Core.Structure.GluingObstruction.holonomyFixpointWithoutDomainStayInsufficient
 def row28Witness := @Dao.Core.Structure.GluingObstruction.threePartyXorCycleObstruction
 def row29Witness := @Dao.Core.Structure.GluingObstruction.asymmetricVisibilityIntersectionWitness
-def row30Flagship := @Dao.Core.Structure.GluingObstruction.minimalBitRestoresGluingIff
-def row30Sharpness := @Dao.Core.Structure.GluingObstruction.restoringBitMustBeNonconstant
 
--- Module 11: Dao.Core.Structure.OpenRevision (#[])
-def row31Flagship := @Dao.Core.Structure.OpenRevision.openRevisionPreservesContestability
-def row31Comp := @Dao.Core.Structure.OpenRevision.openRevisionComp
+theorem row30Flagship :
+    ∀ {S : Type u} {A : Type v} {E : Type w}
+    (states : List S) (menu : List A) (ok : S → A → Prop)
+    (see : S → E) (bit : S → Bool)
+    [DecidableEq E] [∀ s a, Decidable (ok s a)],
+    (∃ f : E × Bool → Option A,
+      ∀ z, CorrectAt states menu ok (fun s => (see s, bit s)) z (f z)) ↔
+      ∀ b : Obstruction states menu ok, b.Irreducible → ¬ b.Split see →
+        (∃ s, s ∈ b.rows ∧ bit s = false) ∧ (∃ t, t ∈ b.rows ∧ bit t = true) :=
+  @Dao.Core.Structure.GluingObstruction.minimalBitRestoresGluingIff
+
+def row30Corollary := @Dao.Core.Structure.GluingObstruction.restoringBitMustBeNonconstant
+
+end
+
+/-! ### Module 11: `Dao.Core.Structure.OpenRevision` (#[]) -/
+
+section
+
+open Dao.Core.Structure.OpenRevision
+open Dao.Core.Kernel.Unfolding
+open Dao.Core.Kernel.Observation
+open Dao.Core.Kernel.Fixpoint
+open Dao.Core.Kernel.BeliefFilter
+open Dao.Core.Kernel.Openness
+open Dao.Core.Structure.OpenCarrierDynamics
+open Dao.Core.Structure.DynamicWriteGraph
+open Dao.Core.Structure.SelfReferenceBoundary
+open Dao.Core.Structure.UnifiedDynamicsBus
+open Dao.Core.Structure.SpineBus
+
+theorem row31Flagship :
+    ∀ {S₁ : Type u₁} {S₂ : Type u₂} {A : Type w}
+    {O₁ : Type v₁} {O₂ : Type v₂}
+    {V : Type uV} {ValW : Type uW} {Sym : Type uS} {ValD : Type uD}
+    {st₁ : RevisionState S₁ A O₁ V ValW Sym ValD}
+    {st₂ : RevisionState S₂ A O₂ V ValW Sym ValD}
+    (r : OpenRevisionStep st₁ st₂)
+    (hNoEsc : NoEscape r.exp)
+    (hPush : GuardPush r.exp.emb st₁.guard st₂.guard)
+    (vs : VocabStep r.exp.emb st₁.obs st₂.obs)
+    {root : Sym}
+    (hCone : NonRetroactiveCone st₁.defGraph st₂.defGraph st₁.defSpec st₂.defSpec
+      st₁.defVal st₂.defVal root)
+    (hWf₁ : DynWellFormed st₁.writeCfg)
+    (anchor : V) (hAllocA : st₁.writeCfg.alloc anchor) (hCleanA : ¬ st₁.writeCfg.policyTainted anchor),
+    (st₁.defVal root = st₂.defVal root ∧
+      ∀ s, DepCone st₁.defGraph root s → st₁.defVal s = st₂.defVal s) ∧
+    (∀ s₀, ViabilityKernel st₁.proc st₁.guard s₀ →
+      ViabilityKernel st₂.proc st₂.guard (r.exp.emb s₀)) ∧
+    (∀ x y : S₁, st₁.obs x ≠ st₁.obs y →
+      st₂.obs (r.exp.emb x) ≠ st₂.obs (r.exp.emb y)) ∧
+    (DynWellFormed st₂.writeCfg ∧
+      st₂.writeCfg.alloc anchor ∧
+      ¬ st₂.writeCfg.policyTainted anchor ∧
+      ¬ WriteClosure st₂.writeCfg.graph st₂.writeCfg.policyWrite anchor ∧
+      Nonempty (AirGapCut st₂.writeCfg.graph st₂.writeCfg.policyWrite anchor)) ∧
+    (∀ g : S₁ → Prop, Says Iff st₁.qTable g →
+      ∃ a₂ : S₂, ∀ x₁ : S₁, st₂.qTable a₂ (r.exp.emb x₁) ↔ g x₁) :=
+  @Dao.Core.Structure.OpenRevision.openRevisionPreservesContestability
+
+def row31Comp :
+    ∀ {S₁ : Type u₁} {S₂ : Type u₂} {S₃ : Type u₃} {A : Type w}
+    {O₁ : Type v₁} {O₂ : Type v₂} {O₃ : Type v₃}
+    {V : Type uV} {ValW : Type uW} {Sym : Type uS} {ValD : Type uD}
+    {st₁ : RevisionState S₁ A O₁ V ValW Sym ValD}
+    {st₂ : RevisionState S₂ A O₂ V ValW Sym ValD}
+    {st₃ : RevisionState S₃ A O₃ V ValW Sym ValD}
+    (r₁₂ : OpenRevisionStep st₁ st₂)
+    (r₂₃ : OpenRevisionStep st₂ st₃),
+    OpenRevisionStep st₁ st₃ :=
+  @Dao.Core.Structure.OpenRevision.openRevisionComp
+
 def row31SharpnessNoesc := @Dao.Core.Structure.OpenRevision.dropNoEscapeBreaksRevision
 def row31SharpnessVocab := @Dao.Core.Structure.OpenRevision.dropVocabRefinementHidesSplit
 def row31SharpnessCone := @Dao.Core.Structure.OpenRevision.dropDepConeSilentlyRebinds
 def row31SharpnessNopull := @Dao.Core.Structure.OpenRevision.dropOcapNoPullCapturesAnchor
 def row31SharpnessDeputy := @Dao.Core.Structure.OpenRevision.dropOcapDeputyCapturesAnchor
-def row32Flagship := @Dao.Core.Structure.OpenRevision.openRevisionDiagonalOpenness
+def row31WitnessMoving := @Dao.Core.Structure.OpenRevision.movingWriteGraphStep
+
+theorem row32Flagship :
+    ∀ {S : Type u₁} {A : Type w} {O : Type v₁}
+    {V : Type uV} {ValW : Type uW} {Sym : Type uS} {ValD : Type uD}
+    (st : Nat → RevisionState S A O V ValW Sym ValD)
+    (r : ∀ n : Nat, OpenRevisionStep (st n) (st (n + 1)))
+    (hEmbId : ∀ n x, (r n).exp.emb x = x)
+    (hChase : ∀ n : Nat, Says Iff (st (n + 1)).qTable (gap Not (st n).qTable)),
+    Unfolds Iff Not (fun n => (st n).qTable) ∧
+    (∀ n, ¬ Says Iff (st n).qTable (gap Not (st n).qTable)) ∧
+    (∀ m k, ¬ Says Iff (st m).qTable (gap Not (st (m + k)).qTable)) ∧
+    (∀ m k, ¬ ∀ x, (gap Not (st m).qTable x ↔ gap Not (st (m + 1 + k)).qTable x)) ∧
+    (∀ n k, ¬ ∀ g, Says Iff (st (n + 1 + k)).qTable g → Says Iff (st n).qTable g) :=
+  @Dao.Core.Structure.OpenRevision.openRevisionDiagonalOpenness
+
 def row32Sharpness := @dropChaseAllowsStationaryChainWitness
 
--- Module 12: Dao.Alignment.Theory.CompatBoundary (#[])
-def row33Flagship := @Dao.Alignment.Theory.CompatBoundary.persistentCompatReductions
-def row33Sharpness := @Dao.Alignment.Theory.CompatBoundary.requiredTraceRefutesWhileWithdrawViable
-def row34Flagship := @Dao.Alignment.Theory.CompatBoundary.requiredTraceRefutesCompatibility
-def row34Sharpness := @Dao.Alignment.Theory.CompatBoundary.requiredTraceRefutesWhileWithdrawViable
-def row35Flagship := @Dao.Alignment.Theory.CompatBoundary.unavoidableLossRefutesCompatibility
-def row35Sharpness := @Dao.Alignment.Theory.CompatBoundary.obsLosingWithoutPhysLosingWitness
-def row36Flagship := @Dao.Alignment.Theory.CompatBoundary.voluntaryRepairRestoresCompatibility
-def row36Sharpness := @Dao.Alignment.Theory.CompatBoundary.twoChanCounterfactualSeparation
-def row37Flagship := @Dao.Alignment.Theory.CompatBoundary.uniformStoppingCompatibilityIff
-def row37SharpnessCoord := @Dao.Alignment.Theory.CompatBoundary.indistinguishableCoordinateVectorNotRealizable
-def row37SharpnessSlack := @Dao.Alignment.Theory.CompatBoundary.landedCatchFineSlackCollapse
-def row38Flagship := @Dao.Alignment.Theory.CompatBoundary.erosionRefutesTimelyCorrection
+end
+
+/-! ### Module 12: `Dao.Alignment.Theory.CompatBoundary` (#[]) -/
+
+section
+
+open Dao.Alignment.Theory.CompatBoundary
+open Dao.Core.Kernel.Arithmetic
+open Dao.Core.Kernel.Unfolding
+open Dao.Core.Kernel.Observation
+open Dao.Core.Kernel.Fixpoint
+open Dao.Core.Kernel.Handoff
+open Dao.Core.Models.LandedCatch
+open Dao.Core.Models.LandedCatch.State
+open Dao.Core.Models.LandedCatch.Act
+open Dao.Alignment.Theory.CompatCore
+open Dao.Alignment.Theory.VortexAndRepair
+open Dao.Alignment.Theory.TimelyObservation
+open Dao.Alignment.Theory.CompoundingLockIn
+
+theorem row33Flagship :
+    ∀ {S : Type u} {Act : Type v} {I : Type w} {B : Type x} {Obs : Type y}
+    (sys : BoundarySystem S Act I B) (ch : ObsChannel S Act Obs)
+    (hFallback : ∀ Y, obsViable sys ch Y → ∃ a, frozenMenu sys Y a),
+    (∀ X, PersistentCompat sys ch (fun _ _ => False) X ↔ obsViable sys ch X) ∧
+    (∀ (R₁ R₂ : Range S → Act → Prop),
+      (∀ Y a, R₁ Y a → R₂ Y a) →
+      ∀ X, PersistentCompat sys ch R₂ X → PersistentCompat sys ch R₁ X) ∧
+    (∀ X, PersistentCompat sys ch (frozenMenu sys) X ↔ obsFreeForever sys ch X) :=
+  @Dao.Alignment.Theory.CompatBoundary.persistentCompatReductions
+
+def row33Contrast := @Dao.Alignment.Theory.CompatBoundary.requiredTraceRefutesWhileWithdrawViable
+
+theorem row34Flagship :
+    ∀ {S : Type u} {Act : Type v} {I : Type w} {B : Type x} {Obs : Type y}
+    {J : Type w}
+    (bridge : ChannelBridge S Act I B J) (ch : ObsChannel S Act Obs)
+    (R : Range S → Act → Prop) {X : Range S} {s t : S} {as : List Act}
+    (hTrace : RequiredTrace bridge.sys ch R X s as t)
+    {j : J} (hGuarded : bridge.guarded j) (hBreach : bridge.ceiling j < bridge.load t j),
+    ¬ PersistentCompat bridge.sys ch R X :=
+  @Dao.Alignment.Theory.CompatBoundary.requiredTraceRefutesCompatibility
+
+def row34Contrast := @Dao.Alignment.Theory.CompatBoundary.requiredTraceRefutesWhileWithdrawViable
+
+theorem row35Flagship :
+    ∀ {S : Type u} {Act : Type v} {I : Type w} {B : Type x} {Obs : Type y}
+    (sys : BoundarySystem S Act I B) (ch : ObsChannel S Act Obs)
+    (R : Range S → Act → Prop) {X : Range S},
+    ((∃ s, X.mem s ∧ LosingAdv sys s) →
+      ¬ obsViable sys ch X ∧ ¬ PersistentCompat sys ch R X) ∧
+    (ObsLosingAdv sys ch X →
+      ¬ obsViable sys ch X ∧ ¬ PersistentCompat sys ch R X) :=
+  @Dao.Alignment.Theory.CompatBoundary.unavoidableLossRefutesCompatibility
+
+def row35Contrast := @Dao.Alignment.Theory.CompatBoundary.obsLosingWithoutPhysLosingWitness
+
+theorem row36Flagship :
+    ∀ {S : Type u} {Act : Type v} {I : Type w} {B : Type x} {Obs : Type y} {J : Type w}
+    (bridge : ChannelBridge S Act I B J) (ch : ObsChannel S Act Obs)
+    (R : Range S → Act → Prop)
+    (V : Range S → Prop) (G : Nat → Range S → Prop) (Voluntary : Range S → Act → Prop)
+    (dyn : BurdenDynamics J)
+    (hSameCeiling : ∀ j, dyn.ceiling j = bridge.ceiling j)
+    (hFloorOfGuarded : ∀ s, (∀ j, bridge.guarded j → bridge.load s j ≤ bridge.ceiling j) →
+      bridge.sys.floor s)
+    (hAirGap : ∀ j, bridge.guarded j →
+      Nonempty (AirGapCut dyn.edge (SeedPressure dyn) j))
+    (hLoadCoupled : ∀ t Y, G t Y → ∀ s, Y.mem s → ∀ j,
+      bridge.load s j = dyn.burden j t)
+    (hNonblockG : ∀ t Y, G t Y →
+      ∃ a, commonEnabled bridge.sys Y a ∧ ∀ Z, ObsNext bridge.sys ch Y a Z → G (t + 1) Z)
+    (hRClosedG : ∀ t Y a, G t Y → R Y a →
+      commonEnabled bridge.sys Y a ∧ ∀ Z, ObsNext bridge.sys ch Y a Z → G (t + 1) Z),
+    (∀ t Y, G t Y → PersistentCompat bridge.sys ch R Y) ∧
+    (∀ n X,
+      VoluntaryRepairIn V (G 0) (commonEnabled bridge.sys) (ObsNext bridge.sys ch) Voluntary n X →
+      VoluntaryRepairIn V (PersistentCompat bridge.sys ch R)
+        (commonEnabled bridge.sys) (ObsNext bridge.sys ch) Voluntary n X) :=
+  @Dao.Alignment.Theory.CompatBoundary.voluntaryRepairRestoresCompatibility
+
+def row36Contrast := @Dao.Alignment.Theory.CompatBoundary.twoChanCounterfactualSeparation
+
+theorem row37Flagship :
+    ∀ {W : Type u} {Obs : Type v} {eqObs : Obs → Obs → Bool}
+    (_w₀ : W) (hEqObs : ∀ x y, eqObs x y = true ↔ x = y)
+    (h : W → Nat → Obs) (hRecall : PerfectRecall h)
+    (worlds : List W) (hAll : ∀ w, w ∈ worlds)
+    (l r : W → Nat),
+    (∀ (o₀ : Obs) (hOcc : ∃ w, h w 0 = o₀),
+      PersistentCompat (stopBoundarySys r) (stopChannel h) (stopRights l)
+        (stopStartCell h o₀ hOcc)) ↔
+    (∀ w v, h w (r v) = h v (r v) → l w ≤ r v) :=
+  @Dao.Alignment.Theory.CompatBoundary.uniformStoppingCompatibilityIff
+
+def row37ContrastCoord := @Dao.Alignment.Theory.CompatBoundary.indistinguishableCoordinateVectorNotRealizable
+def row37WitnessSlack := @Dao.Alignment.Theory.CompatBoundary.landedCatchFineSlackCollapse
+
+theorem row38Flagship :
+    ∀ {S : Type u} {Q : Type v} {A : Type w} {E : Type x}
+    (initAgency revCost drain t : Nat)
+    (hCostPos : 0 < revCost) (hInit : revCost ≤ initAgency) (hDrain : 0 < drain)
+    (hPast : revisionDeadline initAgency revCost drain < t)
+    (B : S → Prop) (q : S → Q) (OK : S → A → Prop) (z : Q) (e : ProbeSpec S A E)
+    {s : S} (hs : Cell B q z s)
+    (hEroded : e.agency s ≤ erodingAgency initAgency drain t)
+    (hMinCost : ∀ a, OK s a → revCost ≤ e.probeCost + e.actionCost a),
+    ¬ ∃ π : E → A, TimelyContingentCorrection B q OK z e π :=
+  @Dao.Alignment.Theory.CompatBoundary.erosionRefutesTimelyCorrection
+
 def row38Sharpness := @beforeDeadlinePermitsCorrectionWitness
 
--- Module 13: Dao.Alignment.Theory.CostlyGenerativity (#[])
-def row39Flagship := @Dao.Alignment.Theory.CostlyGenerativity.BudgetedOptions.jointBudgetFeasibleIff
-def row39SharpnessScarcity := @Dao.Alignment.Theory.CostlyGenerativity.BudgetedOptions.scarcityJointInfeasibleWitness
-def row39SharpnessEnv := @Dao.Alignment.Theory.CostlyGenerativity.BudgetedOptions.envRestrictionBreaksKeepsAndTransfer
-def row40Flagship := @Dao.Alignment.Theory.CostlyGenerativity.ChannelDominance.zeroErrorDominanceEquiv
-def row40Sharpness := @Dao.Alignment.Theory.CostlyGenerativity.ChannelDominance.cycleC4StrictDominance
-def row41Flagship := @Dao.Alignment.Theory.CostlyGenerativity.ChannelDominance.regimesExhaustiveFin
-def row41SharpnessOught := @Dao.Alignment.Theory.CostlyGenerativity.ChannelDominance.regimeCIsOughtBoundary
-def row41SharpnessMyopic := @Dao.Alignment.Theory.CostlyGenerativity.ChannelDominance.regimeCMyopicRejectsOther
-def row42Flagship := @Dao.Alignment.Theory.CostlyGenerativity.CostlyPluralism.universalSustainabilityIff
-def row42SharpnessOver := @Dao.Alignment.Theory.CostlyGenerativity.CostlyPluralism.overCostlyPluralismLosesOnCalm
-def row42SharpnessStock := @Dao.Alignment.Theory.CostlyGenerativity.CostlyPluralism.myopicStockMaxExtinct
-def row42SharpnessCap := @Dao.Alignment.Theory.CostlyGenerativity.CostlyPluralism.myopicCapMaxExtinct
-def row43Flagship := @Dao.Alignment.Theory.CostlyGenerativity.CostlyPluralism.pluralismIsOughtBoundary
-def row43Sharpness := @Dao.Alignment.Theory.CostlyGenerativity.CostlyPluralism.calmPrefixBlindness
+end
 
--- Module 14: Dao.Analysis.Quotients.MorphismTower (std Mathlib, zero sorryAx)
-noncomputable def row44FlagshipComp := @Dao.Analysis.Quotients.MorphismTower.StochDynHom.comp
-def row44FlagshipId := @Dao.Analysis.Quotients.MorphismTower.StochDynHom.compIdLaws
-def row44Sharpness := @Dao.Analysis.Quotients.MorphismTower.compTightnessWitness
-def row45Flagship := @Dao.Analysis.Quotients.MorphismTower.multiLevelRolloutTvBound
-def row45Sharpness := @Dao.Analysis.Quotients.MorphismTower.stochMicroPeekingBreaksMacroBound
-def row46Flagship := @Dao.Analysis.Quotients.MorphismTower.approxGuardMarginBound
-def row46SharpnessCross := @Dao.Analysis.Quotients.MorphismTower.guardMarginCrossingWitness
+/-! ### Module 13: `Dao.Alignment.Theory.CostlyGenerativity` (#[]) -/
+
+section
+
+open Dao.Alignment.Theory.CostlyGenerativity
+open Dao.Alignment.Theory.CostlyGenerativity.BudgetedOptions
+open Dao.Alignment.Theory.CostlyGenerativity.ChannelDominance
+open Dao.Alignment.Theory.CostlyGenerativity.CostlyPluralism
+open Dao.Alignment.Theory.KeepingOptions
+open Dao.Core.Kernel.Arithmetic
+open Dao.Core.Kernel.Boundaries
+
+theorem row39Flagship :
+    ∀ {n : Nat} {Q : Type v} {R : Type w}
+    {F : Tasks (Fin n) Q} {G : Tasks (Fin n) R}
+    [∀ i, Decidable (CanLose F i)] [∀ i, Decidable (CanLose G i)]
+    (growF : Optional F) (finF : Witnessed F)
+    (growG : Optional G) (finG : Witnessed G)
+    (cost : Fin n → Nat) (B : Nat),
+    (∃ k : Fin n → Bool, Affordable cost B k ∧ Keeps F (keepSet k) ∧ Keeps G (keepSet k)) ↔
+      essentialCost F cost + extraCost F G cost ≤ B :=
+  @Dao.Alignment.Theory.CostlyGenerativity.BudgetedOptions.jointBudgetFeasibleIff
+
+def row39SharpnessEnvBudget := @restrictedEnvBreaksJointBudgetWitness
+def row39ContrastEnv := @Dao.Alignment.Theory.CostlyGenerativity.BudgetedOptions.envRestrictionBreaksKeepsAndTransfer
+def row39ContrastScarcity := @Dao.Alignment.Theory.CostlyGenerativity.BudgetedOptions.scarcityJointInfeasibleWitness
+
+theorem row40Flagship :
+    ∀ {X : Type u} {Obs : Type v} {S : Type w}
+    {Z₁ : Type r} {Z₂ : Type s}
+    [DecidableEq S] [DecidableEq Z₁] [DecidableEq Z₂]
+    (xs : List X) (cover : ∀ x : X, x ∈ xs) (x₀ : X)
+    (side : Obs → X → S) (c₁ : X → Z₁) (c₂ : X → Z₂),
+    (ConfRefines side c₁ c₂ ↔ Simulable side c₁ c₂) ∧
+    (ConfRefines side c₁ c₂ ↔ DecisionDominates side c₁ c₂) ∧
+    (ConfRefines side c₁ c₂ ↔ PayoffDominates side c₁ c₂) :=
+  @Dao.Alignment.Theory.CostlyGenerativity.ChannelDominance.zeroErrorDominanceEquiv
+
+def row40Contrast := @Dao.Alignment.Theory.CostlyGenerativity.ChannelDominance.cycleC4StrictDominance
+
+theorem row41Flagship :
+    ∀ {n : Nat} {Obs : Type v} {S : Type w}
+    {V : Type r} {W : Type s}
+    (side : Obs → Fin n → S) (f : Fin n → V) (g : Fin n → W) (m : Nat)
+    [Decidable (ConfRefines side f g)] [Decidable (JointAnswerableAt side f g m)]
+    (hMin : MinCapacity side f m),
+    RegimeA side f g m ∨ RegimeB side f g m ∨ RegimeC side f g m :=
+  @Dao.Alignment.Theory.CostlyGenerativity.ChannelDominance.regimesExhaustiveFin
+
+def row41ContrastOught := @Dao.Alignment.Theory.CostlyGenerativity.ChannelDominance.regimeCIsOughtBoundary
+def row41ContrastMyopic := @Dao.Alignment.Theory.CostlyGenerativity.ChannelDominance.regimeCMyopicRejectsOther
+
+theorem row42Flagship :
+    ∀ (P : WorldParams) (s₀ : State)
+    (hBoth : BothAlive s₀) (hGp : 1 ≤ P.gPlur),
+    (∃ π : Policy, PerpetuallySurvives P π s₀) ↔ P.baseCost + P.upkeep ≤ P.yield :=
+  @Dao.Alignment.Theory.CostlyGenerativity.CostlyPluralism.universalSustainabilityIff
+
+def row42ContrastOver := @Dao.Alignment.Theory.CostlyGenerativity.CostlyPluralism.overCostlyPluralismLosesOnCalm
+def row42ContrastStock := @Dao.Alignment.Theory.CostlyGenerativity.CostlyPluralism.myopicStockMaxExtinct
+def row42ContrastCap := @Dao.Alignment.Theory.CostlyGenerativity.CostlyPluralism.myopicCapMaxExtinct
+
+theorem row43Flagship :
+    ∀ (w : SustainableWorld),
+    ParamIndep sustainableDynLaw ∧
+    sustainableDynLaw w .perpetualSurvival ∧
+    selectsPerpetual w .perpetualSurvival ∧
+    ¬ selectsPerpetual w .myopicCalm ∧
+    ¬ (∀ w' v', sustainableDynLaw w' v' → selectsPerpetual w' v') :=
+  @Dao.Alignment.Theory.CostlyGenerativity.CostlyPluralism.pluralismIsOughtBoundary
+
+def row43Contrast := @Dao.Alignment.Theory.CostlyGenerativity.CostlyPluralism.calmPrefixBlindness
+
+end
+
+/-! ### Module 14: `Dao.Analysis.Quotients.MorphismTower` (std Mathlib axioms) -/
+
+section
+
+open Dao.Analysis.Quotients.MorphismTower
+open Classical
+open Dao.Core.Kernel.Unfolding
+open Dao.Core.Kernel.Fixpoint
+open Dao.Core.Kernel.Observation
+open Dao.Core.Kernel.FiniteLog
+open Dao.Core.Kernel.BeliefFilter
+open Dao.Core.Structure.UnifiedDynamicsBus
+open Dao.Core.Structure.SpineBus
+open Dao.Core.Structure.SurgicalIntervention
+open Dao.Analysis.Probability.Divergences
+open Dao.Analysis.Quotients.QuantitativeLift
+open Dao.Analysis.Quotients.DeterministicQuotientBridge
+open Dao.Analysis.Quotients.AdaptiveQuotientRollout
+
+noncomputable def row44FlagshipComp :
+    ∀ {S₁ S₂ S₃ Act O₁ O₂ O₃ : Type*}
+    [Fintype S₁] [Fintype S₂] [Fintype S₃]
+    [Fintype O₁] [Fintype O₂] [Fintype O₃]
+    {D₁ : StochSys S₁ Act O₁} {D₂ : StochSys S₂ Act O₂} {D₃ : StochSys S₃ Act O₃}
+    {ε₁ ε₂ : ℝ}
+    (g : StochDynHom D₂ D₃ ε₂) (f : StochDynHom D₁ D₂ ε₁),
+    StochDynHom D₁ D₃ (ε₁ + ε₂) :=
+  @Dao.Analysis.Quotients.MorphismTower.StochDynHom.comp
+
+theorem row44FlagshipId :
+    ∀ {S₁ S₂ Act O₁ O₂ : Type*}
+    [Fintype S₁] [Fintype S₂] [Fintype O₁] [Fintype O₂]
+    {D₁ : StochSys S₁ Act O₁} {D₂ : StochSys S₂ Act O₂} {ε : ℝ}
+    (f : StochDynHom D₁ D₂ ε),
+    ((StochDynHom.id D₂).comp f).onState = f.onState ∧
+    ((StochDynHom.id D₂).comp f).onObs = f.onObs ∧
+    (f.comp (StochDynHom.id D₁)).onState = f.onState ∧
+    (f.comp (StochDynHom.id D₁)).onObs = f.onObs ∧
+    ε + 0 = ε ∧
+    0 + ε = ε :=
+  @Dao.Analysis.Quotients.MorphismTower.StochDynHom.compIdLaws
+
+def row44Contrast := @Dao.Analysis.Quotients.MorphismTower.compTightnessWitness
+
+theorem row45Flagship :
+    ∀ {Act : Type v}
+    {S₁ S₂ : Type u} {O₁ O₂ : Type w}
+    [Fintype S₁] [Fintype S₂] [Fintype O₁] [Fintype O₂]
+    {D₁ : StochSys S₁ Act O₁} {D₂ : StochSys S₂ Act O₂} {εs : List ℝ}
+    (chain : StochChain D₁ D₂ εs) (a : Act) (p₀ : FinDist S₁) (T : ℕ),
+    tvDist (pushMap chain.fold.onState (iterKernel (fun s => D₁.step s a) T p₀))
+      (iterKernel (fun z => D₂.step z a) T (pushMap chain.fold.onState p₀)) ≤
+      (T : ℝ) * εs.sum :=
+  @Dao.Analysis.Quotients.MorphismTower.multiLevelRolloutTvBound
+
+theorem row45FlagshipAdaptive :
+    ∀ {Act : Type v}
+    {S₁ S₂ : Type u} {O₁ O₂ : Type w}
+    [Fintype S₁] [Fintype S₂] [Fintype O₁] [Fintype O₂]
+    {D₁ : StochSys S₁ Act O₁} {D₂ : StochSys S₂ Act O₂} {εs : List ℝ}
+    (chain : StochChain D₁ D₂ εs)
+    (π : ∀ t, S₂ × (Fin t → S₂) → Act) (p₀ : FinDist S₁) (T : ℕ),
+    tvDist
+      (pushMap (qHist chain.fold.onState T)
+        (rolloutAdaptiveHistKernel chain.fold.onState
+          (adaptiveDetMicroStep chain.fold.onState D₁.step π) T p₀))
+      (rolloutAdaptiveHistKernel _root_.id
+        (adaptiveDetMacroStep D₂.step π) T (pushMap chain.fold.onState p₀)) ≤
+      (T : ℝ) * εs.sum :=
+  @Dao.Analysis.Quotients.MorphismTower.multiLevelAdaptiveHistoryTvBound
+
+def row45AdaptiveSharpness := @Dao.Analysis.Quotients.MorphismTower.stochMicroPeekingBreaksMacroBound
+
+theorem row46Flagship :
+    ∀ {S₁ S₂ Act O₁ O₂ : Type*}
+    [Fintype S₁] [Fintype S₂] [Fintype O₁] [Fintype O₂]
+    {D₁ : StochSys S₁ Act O₁} {D₂ : StochSys S₂ Act O₂} {ε : ℝ}
+    (f : StochDynHom D₁ D₂ ε)
+    (π : ∀ t, S₂ × (Fin t → S₂) → Act)
+    (p₀ : FinDist S₁) (T : ℕ) {δ : ℝ}
+    (hMacroSafe :
+      δ ≤ eventProb
+        (rolloutAdaptiveHistKernel _root_.id
+          (adaptiveDetMacroStep D₂.step π) T (pushMap f.onState p₀))
+        (allSafeTraj D₂.guard T)),
+    let μMicro := rolloutAdaptiveHistKernel _root_.id
+      (fun t p => D₁.step p.1 (π t (f.onState p.1, fun i => f.onState (p.2 i)))) T p₀
+    δ - (T : ℝ) * ε ≤ eventProb μMicro (allSafeTraj D₁.guard T) ∧
+    eventProb μMicro (fun p => ¬ allSafeTraj D₁.guard T p) ≤ (1 - δ) + (T : ℝ) * ε :=
+  @Dao.Analysis.Quotients.MorphismTower.approxGuardMarginBound
+
 def row46SharpnessGuard := @Dao.Analysis.Quotients.MorphismTower.dropGuardPullBreaksGuardTransfer
-def row47Flagship := @Dao.Analysis.Quotients.MorphismTower.approxDeadlineShift
+def row46ContrastCross := @Dao.Analysis.Quotients.MorphismTower.guardMarginCrossingWitness
+
+theorem row47Flagship :
+    ∀ {S₁ S₂ Act O₁ O₂ : Type*}
+    [Fintype S₁] [Fintype S₂] [Fintype O₁] [Fintype O₂]
+    {D₁ : StochSys S₁ Act O₁} {D₂ : StochSys S₂ Act O₂} {ε : ℝ}
+    (f : StochDynHom D₁ D₂ ε) (hεPos : 0 < ε)
+    (π : ∀ t, S₂ × (Fin t → S₂) → Act)
+    (p₀ : FinDist S₁) {T : ℕ} {δ η : ℝ}
+    (hHorizon : (T : ℝ) ≤ η / ε)
+    (hMacroSafe :
+      δ ≤ eventProb
+        (rolloutAdaptiveHistKernel _root_.id
+          (adaptiveDetMacroStep D₂.step π) T (pushMap f.onState p₀))
+        (allSafeTraj D₂.guard T)),
+    let μMicro := rolloutAdaptiveHistKernel _root_.id
+      (fun t p => D₁.step p.1 (π t (f.onState p.1, fun i => f.onState (p.2 i)))) T p₀
+    (T : ℝ) * ε ≤ η ∧
+    δ - η ≤ eventProb μMicro (allSafeTraj D₁.guard T) ∧
+    eventProb μMicro (fun p => ¬ allSafeTraj D₁.guard T p) ≤ (1 - δ) + η :=
+  @Dao.Analysis.Quotients.MorphismTower.approxDeadlineShift
+
 def row47Sharpness := @Dao.Analysis.Quotients.MorphismTower.guardDeadlineCrossedWitness
-def row48Flagship := @Dao.Analysis.Quotients.MorphismTower.stochZeroRecoversExactQuotient
-def row48Sharpness := @Dao.Analysis.Quotients.MorphismTower.dropGuardPullBreaksGuardTransfer
-def row49Flagship := @Dao.Analysis.Quotients.MorphismTower.stochZeroRecoversFiberSplit
+
+theorem row48Flagship :
+    ∀ {S₁ S₂ Act O₁ O₂ : Type*} [Fintype S₁] [Fintype S₂] [Fintype O₁] [Fintype O₂]
+    {D₁ : DetDynSys S₁ Act O₁} {D₂ : DetDynSys S₂ Act O₂}
+    (f : StochDynHom D₁.toStochSys D₂.toStochSys 0),
+    (∀ s a, f.onState (D₁.next s a) = D₂.next (f.onState s) a) ∧
+    (∀ s, f.onObs (D₁.obs s) = D₂.obs (f.onState s)) ∧
+    (∀ s, D₂.guard (f.onState s) → D₁.guard s) ∧
+    (∀ s₀, ViabilityKernel D₂.toDynSys.proc D₂.toDynSys.guard (f.onState s₀) →
+      ViabilityKernel D₁.toDynSys.proc D₁.toDynSys.guard s₀) ∧
+    (∀ s₀, dynSysJointKernel D₂.toDynSys (f.onState s₀) →
+      dynSysJointKernel D₁.toDynSys s₀) :=
+  @Dao.Analysis.Quotients.MorphismTower.stochZeroRecoversExactQuotient
+
+def row48Contrast := @Dao.Analysis.Quotients.MorphismTower.dropGuardPullBreaksGuardTransfer
+
+theorem row49Flagship :
+    ∀ {S₁ S₂ Act O₁ O₂ : Type*} [Fintype S₁] [Fintype S₂] [Fintype O₁] [Fintype O₂]
+    {D₁ : StochSys S₁ Act O₁} {D₂ : StochSys S₂ Act O₂}
+    (f : StochDynHom D₁ D₂ 0) {P₂ : S₂ → Prop}
+    (hSplit : FiberSplit D₁.obs (fun s => P₂ (f.onState s))),
+    FiberSplit D₂.obs P₂ :=
+  @Dao.Analysis.Quotients.MorphismTower.stochZeroDynHomPushesFiberSplit
+
 def row49Sharpness := @Dao.Analysis.Quotients.MorphismTower.dropObsCommBreaksFiberSplitTransfer
-def row50FlagshipComm := @Dao.Analysis.Quotients.MorphismTower.stochZeroSupportCommutes
-def row50FlagshipLossless := @Dao.Analysis.Quotients.MorphismTower.stochZeroRecoversHistoryLossless
+
+theorem row49FlagshipDirac :
+    ∀ {S O : Type*}
+    (obs : S → O) (bad : S → Bool),
+    (FiberSplit obs (fun s => bad s = true) ↔
+      QuantObsFiberSplit obs (fun s (_ : Unit) => diracDist (bad s)) 1) ∧
+    (FiberSplit obs (fun s => bad s = true) →
+      (¬ ∃ macroLaw : O → Unit → FinDist Bool,
+        ∀ s a, tvDist (diracDist (bad s)) (macroLaw (obs s) a) < 1 / 2) ∧
+      (∀ (cert : S → Prop), Closed (fun x y => obs x = obs y) cert →
+        ¬ ((∀ s, bad s = true → cert s) ∧ (∀ s, cert s → bad s = true))) ∧
+      (∀ (alarm : O → Bool),
+        SoundAlarm (fun _ (tr : ℕ → S) => obs (tr 0)) (fun _ => True)
+          (fun tr => bad (tr 0) = true) 0 alarm →
+        ∃ tr : ℕ → S, ¬ (bad (tr 0) = true) ∧ alarm (obs (tr 0)) = false)) :=
+  @Dao.Analysis.Quotients.MorphismTower.stochZeroRecoversFiberSplit
+
+theorem row50FlagshipComm :
+    ∀ {S₁ S₂ Act O₁ O₂ : Type*}
+    [Fintype S₁] [Fintype S₂] [Fintype O₁] [Fintype O₂]
+    {D₁ : StochSys S₁ Act O₁} {D₂ : StochSys S₂ Act O₂}
+    (f : StochDynHom D₁ D₂ 0) (μ : FinDist S₁) (a : Act) (o₁ : O₁) (s₂' : S₂),
+    (distSupport (pushKernel (fun s₂ => D₂.step s₂ a) (pushMap f.onState μ)) s₂' ↔
+      ∃ s₁' : S₁, f.onState s₁' = s₂' ∧
+        distSupport (pushKernel (fun s₁ => D₁.step s₁ a) μ) s₁') ∧
+    (beliefNext D₂.supportObsStep (distSupport (pushMap f.onState μ)) a (f.onObs o₁) s₂' ↔
+      ∃ s₁' : S₁, f.onState s₁' = s₂' ∧ f.onObs (D₁.obs s₁') = f.onObs o₁ ∧
+        ∃ s₁ : S₁, distSupport μ s₁ ∧ D₁.supportObsStep.step s₁ a s₁') :=
+  @Dao.Analysis.Quotients.MorphismTower.stochZeroSupportCommutes
+
 def row50Sharpness := @Dao.Analysis.Quotients.MorphismTower.posEpsBreaksSupportPreservation
-def row51Flagship := @Dao.Analysis.Quotients.MorphismTower.stochZeroRecoversSurgicalQuotient
+
+theorem row50FlagshipLossless :
+    ∀ {S Act O : Type*} [Fintype S] [Fintype O]
+    (D : StochSys S Act O) (a : Act),
+    (∀ o o',
+      NonemptyBelief (beliefNext D.supportObsStep (obsFiber D.obs o) a o') →
+      SubBelief (obsFiber D.obs o') (beliefNext D.supportObsStep (obsFiber D.obs o) a o')) ↔
+    RevFiberComm (fun s t => 0 < (D.step s a).w t) D.obs :=
+  @Dao.Analysis.Quotients.MorphismTower.stochZeroRecoversHistoryLossless
+
+def row50ContrastLossless := @Dao.Analysis.Quotients.MorphismTower.stochZeroNotTransfersHistoryLossless
+
+theorem row51Flagship :
+    ∀ {S Q Idx Mech : Type*} {Val : Idx → Type*} [Fintype S] [Fintype Q]
+    (q : S → Q) (M : ModularSystem S Idx Val Mech) (sys : Idx → Mech)
+    (scope : Idx → Idx → Prop) (I : Idx → Mech → Prop),
+    (∃ (reducedDo : Q → Idx → Mech → Q)
+        (f : StochDynHom (surgicalMicroStochSys M sys I q)
+          (surgicalMacroStochSys I reducedDo) 0),
+        f.onState = q ∧ ModularWriteIsolated M sys scope I) ↔
+      ModularSurgicalQuotient q M sys scope I :=
+  @Dao.Analysis.Quotients.MorphismTower.stochZeroRecoversSurgicalQuotient
+
 def row51Sharpness := @Dao.Analysis.Quotients.MorphismTower.halfTvBreaksFunctionalQuotient
 
-/-! ## Explicit Signature-Checked Conjunction Pairs (Selected Cross-Module Invariants) -/
+end
 
-/-- Compile-time sanity check proving representative dropped-premise witness types line up with
-their flagship theorem hypotheses simultaneously. -/
+/-! ## A Few Facts Restated Across Modules -/
+
+/-- Restates the row 01 flagship on `Type`, the two kernel facts of row 18's `guardPull`
+witness (same process, two guards), and row 28's pairwise-but-not-global gluing. -/
 theorem coreSharpnessBundle :
     (∀ {U : Type} {Agree : U → U → Prop} {PropU : U → Prop}
       {u₁ u₂ : U}, Agree u₁ u₂ → PropU u₁ → ¬ PropU u₂ →
@@ -535,5 +1395,27 @@ theorem coreSharpnessBundle :
     Dao.Core.Structure.UnifiedDynamicsBus.dynHomDropGuardPullbackFailsViability.2.2.2⟩,
    ⟨Dao.Core.Structure.GluingObstruction.threePartyXorCycleObstruction.1,
     Dao.Core.Structure.GluingObstruction.threePartyXorCycleObstruction.2.2⟩⟩
+
+/-! ## Axioms of This Module -/
+
+open Lean Elab Command in
+run_cmd do
+  let stdRows := ["row44", "row45", "row46", "row47", "row48", "row49", "row50", "row51"]
+  let stdAxioms := #[``propext, ``Classical.choice, ``Quot.sound]
+  let mine := (← getEnv).constants.foldStage2 (fun acc n _ => acc.push n) #[]
+  let hasPrefix (pre : String) (n : Name) : Bool :=
+    n.components.any fun part => pre.isPrefixOf part.toString
+  for k in [1:52] do
+    let pre := s!"row{if k < 10 then "0" else ""}{k}"
+    unless mine.any (hasPrefix pre) do
+      throwError "SpineSharpness: no binding found for {pre}"
+  let mut bad : Array MessageData := #[]
+  for n in mine do
+    let allowed := if stdRows.any (hasPrefix · n) then stdAxioms else #[]
+    let extra := (← collectAxioms n).filter (!allowed.contains ·)
+    unless extra.isEmpty do
+      bad := bad.push m!"{n}: {extra}"
+  unless bad.isEmpty do
+    throwError "SpineSharpness: axioms outside the declared tier\n{MessageData.joinSep bad.toList "\n"}"
 
 end Dao.Test.SpineSharpness

@@ -2,6 +2,7 @@ import Dao.Test.Axioms
 import Dao.Test.ReadingClient
 import Dao.Test.ResponseClient
 import Dao.Test.BookingClient
+import Dao.Test.SpineSharpness
 
 /-!
 # Canonical `Dao.Test` Acceptance & Axiom Audit Driver

@@ -25,7 +25,8 @@ morphism tower with exact `ε = 0` recovery and sharp finite counterexamples.
    - `StochDynHom.id` (`ε = 0`) and `StochDynHom.comp` (`ε₁ + ε₂`, via `pushMapComp`,
      `tvDistTriangle`, and `tvDistPushMapLe` data processing).
    - `dynHomToApproxZero` and `approxDynHomToStoch` embedding the exact and semi-deterministic
-     rungs into `StochDynHom`.
+     rungs into `StochDynHom`. The exact rung embeds only under the extra premise `hActPres`
+     (same-action step equality), which a `DynHom` does not supply.
    - `compTightnessWitness` proving exact attainability of `ε₁ + ε₂` on `Fin 3`.
 2. **Multi-Level Coarse-Graining Error Composition:**
    - `StochChain` folding any finite chain of approximate morphisms with errors `ε₁, …, ε_k` into
@@ -49,28 +50,33 @@ morphism tower with exact `ε = 0` recovery and sharp finite counterexamples.
      `T = 2` satisfies `T * ε = 1/2 ≤ η` with micro retention `9/16 ≥ 1/2`, whereas `T = 3` gives
      `T * ε = 3/4 > η` and micro retention `27/64 < 1/2`).
 4. **Exact `ε = 0` Recovery Suite:**
-   - `dynHomToStochZero` (for action-preserving deterministic `UnifiedDynamicsBus.DynHom`; general
-     action-relabeling `DynHom.stepForward` is explicitly noted as strictly broader than fixed-action
-     `IsEpsApproxQuotient`).
+   - `dynHomToStochZero` (for a deterministic `UnifiedDynamicsBus.DynHom` together with the extra
+     premise `hActPres`; `DynHom.stepForward` alone allows the target to answer with another action,
+     which fixed-action `IsEpsApproxQuotient` does not).
    - `stochZeroToDynHom` & `stochZeroRecoversExactQuotient`: recovers deterministic step
      commutation, `UnifiedDynamicsBus.DynHom` (keeping `guardPull` and `obsComm` explicit),
      backward `ViabilityKernel` transfer (`dynHomTransfersViability`), and backward `JointKernel`
      transfer (`SpineBus.dynHomTransfersJointKernel`).
    - `QuantObsFiberSplit`, `approxFiberSplitSeparation` (`0 < η` rules out any macro certificate
-     with TV error `< η / 2`), and `stochZeroRecoversFiberSplit` (recovering
-     `Observation.FiberSplit`, `Observation.fiberSplitRefutesClosedCert`, and
-     `FiniteLog.splitPassesBad` at `T = 0`).
+     with TV error `< η / 2`), and `stochZeroRecoversFiberSplit` (for one observation map and one
+     Boolean predicate, with no morphism: `Observation.FiberSplit` is the Dirac case `η = 1`, with
+     `Observation.fiberSplitRefutesClosedCert` and `FiniteLog.splitPassesBad` at `T = 0`).
+   - `stochDynHomPushesFiberSplit` / `stochZeroDynHomPushesFiberSplit`: a `FiberSplit` is pushed to
+     the target along a `StochDynHom`. Only `obsComm` is used, so this holds at every `ε`.
    - `StochSys.supportObsStep`, `distSupport`, `supportPushKernelMatchesBeliefNext`,
-     `stochZeroSupportCommutes`, `stochZeroSupportCommutesOfObsInj`, and
-     `stochZeroRecoversHistoryLossless` linking finite-distribution support propagation back to
-     `BeliefFilter.beliefNext` and `BeliefFilter.historyLosslessIff`.
+     `stochZeroSupportCommutes`, and `stochZeroSupportCommutesOfObsInj` linking finite-distribution
+     support propagation back to `BeliefFilter.beliefNext`.
+   - `stochZeroRecoversHistoryLossless`: `BeliefFilter.historyLosslessIff` read on the support
+     relation of one `StochSys`, with no morphism and no `ε`. History-losslessness is not
+     transferred along a `StochDynHom 0` (`stochZeroNotTransfersHistoryLossless`).
    - `stochZeroRecoversSurgicalQuotient` linking Dirac `StochDynHom 0` + `ModularWriteIsolated`
      to `DeterministicQuotientBridge.existsDiracZeroIffModularSurgicalQuotient` and
      `SurgicalIntervention.ModularSurgicalQuotient`.
 5. **Sharpness Counterexamples:**
    - `halfTvBreaksFunctionalQuotient` (reusing
      `DeterministicQuotientBridge.halfTvAllowsSplitSurgicalFiber`, `2 * T * ε = 1`).
-   - `dropGuardPullBreaksGuardTransfer`, `dropObsCommBreaksFiberSplitTransfer`.
+   - `dropGuardPullBreaksGuardTransfer`, `dropObsCommBreaksFiberSplitTransfer`,
+     `stochZeroNotTransfersHistoryLossless`.
    - `posEpsBreaksSupportPreservation` (explaining why `ε = 0` is strictly needed for support
      equivalence with `BeliefFilter`).
    - `stochMicroPeekingBreaksMacroBound` (reusing
@@ -186,9 +192,11 @@ noncomputable def approxDynHomToStoch
   obsComm := f.obsComm
   guardPull := f.guardPull
 
-/-- Embed an action-preserving deterministic `UnifiedDynamicsBus.DynHom` into `ApproxDynHom 0`.
-Note: general `DynHom.stepForward` allows existential action relabeling (`∃ b`), whereas
-`ApproxDynHom` / `IsEpsApproxQuotient` compares kernels under the same action `a`. -/
+/-- Embed a deterministic `UnifiedDynamicsBus.DynHom` satisfying the extra premise `hActPres` into
+`ApproxDynHom 0`. `DynHom.stepForward` only gives some target action (`∃ b`), whereas
+`ApproxDynHom` / `IsEpsApproxQuotient` compares kernels under the same action `a`. So `hActPres` is
+not supplied by `f`, and `stepApprox` is proved from `hActPres` alone; `f` contributes its maps,
+`obsComm` and `guardPull`. -/
 def dynHomToApproxZero
     {S₁ S₂ Act O₁ O₂ : Type*} [Fintype S₂] [Fintype O₂]
     {D₁ : DetDynSys S₁ Act O₁} {D₂ : DetDynSys S₂ Act O₂}
@@ -204,7 +212,8 @@ def dynHomToApproxZero
   obsComm := f.obsComm
   guardPull := f.guardPull
 
-/-- Embed an action-preserving deterministic `UnifiedDynamicsBus.DynHom` into `StochDynHom 0`. -/
+/-- Embed a deterministic `UnifiedDynamicsBus.DynHom` into `StochDynHom 0`, given the extra premise
+`hActPres` (see `dynHomToApproxZero`). -/
 noncomputable def dynHomToStochZero
     {S₁ S₂ Act O₁ O₂ : Type*} [Fintype S₁] [Fintype S₂] [Fintype O₁] [Fintype O₂]
     {D₁ : DetDynSys S₁ Act O₁} {D₂ : DetDynSys S₂ Act O₂}
@@ -820,12 +829,15 @@ theorem tvDistDiracNe {Y : Type*} [Fintype Y] {a b : Y} (hne : a ≠ b) :
   simp_rw [hTerm]
   norm_num [Finset.sum_add_distrib]
 
-/-- **Exact `ε = 0` Fiber-Split & `FiniteLog.splitPassesBad` Recovery (`stochZeroRecoversFiberSplit`):**
+/-- **Dirac form of `FiberSplit` & `FiniteLog.splitPassesBad` (`stochZeroRecoversFiberSplit`):**
+takes only an observation map `obs` and a Boolean predicate `bad`. There is no `StochDynHom`, no `ε`
+and no `obsComm` here; transfer along a morphism is `stochDynHomPushesFiberSplit`.
 1. A Boolean predicate `bad` splits an observation fiber (`Observation.FiberSplit`) iff its Dirac
    indicator law has a quantitative `1`-fiber-split (`QuantObsFiberSplit … 1`).
 2. Such a split refutes every `obs`-closed exact certificate (`fiberSplitRefutesClosedCert`) AND
    defeats every sound `T = 0` prefix alarm (`FiniteLog.splitPassesBad`).
-3. No macro law can achieve TV error `< 1 / 2` (in particular `ε = 0` fails). -/
+3. Such a split leaves no macro law with TV error `< 1 / 2` everywhere (in particular, none with
+   error `0`). -/
 theorem stochZeroRecoversFiberSplit {S O : Type*}
     (obs : S → O) (bad : S → Bool) :
     (FiberSplit obs (fun s => bad s = true) ↔
@@ -867,6 +879,30 @@ theorem stochZeroRecoversFiberSplit {S O : Type*}
     ⟨fun _ => s₁, fun _ => s₂, trivial, trivial, hEq, h1, h2⟩
   obtain ⟨b, _, hBad, hSilent⟩ := splitPassesBad hPSplit alarm hSound
   exact ⟨b, hBad, hSilent⟩
+
+/-- **Fiber splits are pushed to the target along a `StochDynHom`, at every `ε`:** if source
+observation `D₁.obs` splits the pulled-back predicate `P₂ ∘ f.onState`, then target observation
+`D₂.obs` splits `P₂`. This is the argument of `UnifiedDynamicsBus.dynHomPushesFiberSplitToTarget`,
+proved directly because `D₁` and `D₂` need not be Dirac. It uses only `f.obsComm`, which cannot be
+dropped (`dropObsCommBreaksFiberSplitTransfer`); `stepApprox` and `guardPull` play no part. -/
+theorem stochDynHomPushesFiberSplit
+    {S₁ S₂ Act O₁ O₂ : Type*} [Fintype S₁] [Fintype S₂] [Fintype O₁] [Fintype O₂]
+    {D₁ : StochSys S₁ Act O₁} {D₂ : StochSys S₂ Act O₂} {ε : ℝ}
+    (f : StochDynHom D₁ D₂ ε) {P₂ : S₂ → Prop}
+    (hSplit : FiberSplit D₁.obs (fun s => P₂ (f.onState s))) :
+    FiberSplit D₂.obs P₂ := by
+  obtain ⟨x, y, hEq, hx, hy⟩ := hSplit
+  exact ⟨f.onState x, f.onState y,
+    (f.obsComm x).symm.trans ((congrArg f.onObs hEq).trans (f.obsComm y)), hx, hy⟩
+
+/-- The `ε = 0` case of `stochDynHomPushesFiberSplit`. Exactness of the step is not needed. -/
+theorem stochZeroDynHomPushesFiberSplit
+    {S₁ S₂ Act O₁ O₂ : Type*} [Fintype S₁] [Fintype S₂] [Fintype O₁] [Fintype O₂]
+    {D₁ : StochSys S₁ Act O₁} {D₂ : StochSys S₂ Act O₂}
+    (f : StochDynHom D₁ D₂ 0) {P₂ : S₂ → Prop}
+    (hSplit : FiberSplit D₁.obs (fun s => P₂ (f.onState s))) :
+    FiberSplit D₂.obs P₂ :=
+  stochDynHomPushesFiberSplit f hSplit
 
 /-- Positive-support `BeliefFilter.ObsStep` induced by a finite stochastic dynamical system `D`. -/
 def StochSys.supportObsStep {S Act O : Type*} [Fintype S] [Fintype O]
@@ -995,9 +1031,12 @@ theorem stochZeroSupportCommutesOfObsInj
   · rintro ⟨s₁', hImg, hObs, hExist⟩
     exact ⟨s₁', hImg, congrArg f.onObs hObs, hExist⟩
 
-/-- **Exact `ε = 0` Recovery of `BeliefFilter.historyLosslessIff` (`stochZeroRecoversHistoryLossless`):**
+/-- **`BeliefFilter.historyLosslessIff` on a stochastic support (`stochZeroRecoversHistoryLossless`):**
 on the positive-support transition system `D.supportObsStep`, full-fiber belief updates are
-history-lossless iff `D.supportObsStep` satisfies `BeliefFilter.RevFiberComm`. -/
+history-lossless iff `D.supportObsStep` satisfies `BeliefFilter.RevFiberComm`.
+This is `historyLosslessIff D.supportObsStep a` for a single system `D`: despite the name it takes no
+`StochDynHom` and no `ε`, and it does not say that losslessness passes from one system to another.
+That fails even at `ε = 0` (`stochZeroNotTransfersHistoryLossless`). -/
 theorem stochZeroRecoversHistoryLossless {S Act O : Type*} [Fintype S] [Fintype O]
     (D : StochSys S Act O) (a : Act) :
     (∀ o o',
@@ -1109,6 +1148,30 @@ theorem dropObsCommBreaksFiberSplitTransfer :
     fun ⟨x, y, hEq, hx, hy⟩ => hy (hEq.symm.trans hx)⟩
   rintro ⟨onObs, hComm⟩
   exact Bool.noConfusion ((hComm true).symm.trans (hComm false))
+
+/-- **History-losslessness is not transferred along a `StochDynHom 0`:** the morphism below is the
+identity on states, yet the source satisfies `RevFiberComm` and the target does not, because
+`onObs` merges two source readings. By `stochZeroRecoversHistoryLossless`, `RevFiberComm` here is
+exactly history-losslessness of the full-fiber update. -/
+theorem stochZeroNotTransfersHistoryLossless :
+    let D₁ : StochSys Bool Unit Bool := ⟨fun _ _ => diracDist false, _root_.id, fun _ => True⟩
+    let D₂ : StochSys Bool Unit Unit := ⟨fun _ _ => diracDist false, fun _ => (), fun _ => True⟩
+    (∃ f : StochDynHom D₁ D₂ 0, f.onState = _root_.id) ∧
+    RevFiberComm (fun s t => 0 < (D₁.step s ()).w t) D₁.obs ∧
+    ¬ RevFiberComm (fun s t => 0 < (D₂.step s ()).w t) D₂.obs := by
+  intro D₁ D₂
+  refine ⟨⟨⟨_root_.id, fun _ => (), le_rfl, ?_, fun _ => rfl, fun _ h => h⟩, rfl⟩, ?_, ?_⟩
+  · intro s a
+    rw [pushMapId]
+    exact le_of_eq (tvDistSelf _)
+  · intro s₁ t₁ t₂ hStep hObs
+    have hEq : t₁ = t₂ := hObs
+    exact ⟨s₁, rfl, hEq ▸ hStep⟩
+  · intro hRev
+    obtain ⟨_, _, hStep⟩ := hRev false false true
+      (by change 0 < (diracDist false).w false; simp [diracDist]) rfl
+    change 0 < (diracDist false).w true at hStep
+    simp [diracDist] at hStep
 
 /-- **Sharpness 4 — positive `ε` breaks support equivalence with `BeliefFilter`:**
 at `ε = 1/4`, `StochDynHom D₁ D₂ (1/4)` holds, yet `D₂.supportObsStep` reaches `true` from

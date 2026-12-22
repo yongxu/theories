@@ -16,7 +16,7 @@ set_option backward.match.sparseCases false
 
 Strict `#[]` zero-axiom (`Init` + `Dao.Core.*` only; zero `sorryAx`, zero `propext`, zero
 `Classical.choice`, zero `Quot.sound`, zero `.injEq` exemptions) Rank-0 model of simultaneous
-open revision across five coupled components:
+open revision across five bundled components:
 
 1. State carrier and transition relation (`OpenCarrierDynamics.CarrierExpansion`);
 2. Observation vocabulary (`OpenCarrierDynamics.VocabRefinement` via explicit `VocabStep`);
@@ -27,6 +27,24 @@ open revision across five coupled components:
    `SatisfiesDefSpecOn`);
 5. Carrier-indexed internal question table (`Openness.Says`, `Openness.claimsGap`,
    `Openness.Unfolds`, `Openness.neverReturns`).
+
+Items 1, 2 and 5 share the carrier and the embedding `r.exp.emb`. Beyond that the model states no law
+linking the five, and `openRevisionPreservesContestability` is a conjunction of five separately proved
+facts.
+
+## What "Revision" Means Here
+
+- **Conservative extension.** `CarrierExpansion` carries `stepPres` and `stepReflect`, so a step neither
+  removes nor adds a transition between old states (`openRevisionKeepsOldSteps`). Under `NoEscape`,
+  traces between old states are also exactly the old ones
+  (`OpenCarrierDynamics.conservativeExtensionTraceIff`). Correcting old behavior by deleting or
+  redirecting a bad old transition is therefore outside this model.
+- **The successor is given.** `st₂` is an argument; nothing in `st₁` produces or selects it.
+- **No grant operation.** The write rules (`DynamicWriteGraph.ocapNoPullStep`) have no operation that
+  gives write authority to an already allocated node (`ocapNoPullStepKeepsOldWriteAuthority`).
+  Non-capture is a safety invariant of these rules, not of arbitrary self-revision.
+- **What the examples move.** Along the chain in `openRevisionBoolUnfoldingWitness` only `qTable`
+  changes; in `movingWriteGraphStep` only the write graph changes.
 
 ## Anti-Tautology Discipline: Assumed vs. Derived vs. Not Answered
 
@@ -42,7 +60,10 @@ open revision across five coupled components:
     `policyTainted`, `¬ policyTainted src` checks, and tainted `policySpawn`) starting from a
     `DynWellFormed` state with allocated, untainted `anchor` (for frozen anchor value invariance,
     the stronger restriction `Reach ocapPolicyInternalProcess` where no external step fires);
-  - `r.qRetain` (every prior question row remains representable on the embedded old carrier).
+  - `r.qRetain` (every prior question row remains representable on the embedded old carrier);
+  - for `openRevisionDiagonalOpenness` only: `hEmbId` (one fixed carrier with identity embeddings,
+    which also fixes the process at every stage, `openRevisionChainFixesProcess`) and `hChase` (each
+    successor table adjoins the previous stage's diagonal gap). `hChase` is assumed, not derived.
 - **Derived consequences**:
   - valuation invariance across the entire sealed `DepCone` (`openRevisionPreservesCone`);
   - forward transfer of `ViabilityKernel` and `Fixpoint.Gfp` (`openRevisionTransfersViability`),
@@ -55,8 +76,8 @@ open revision across five coupled components:
     `DynamicWriteGraph.ocapNoPullPreservesExternalExclusion` and
     `DynamicWriteGraph.notWriteClosureIffNonemptyAirGapCut` — **not** assumed as `AirGapPreserved`
     (`openRevisionNonCapture`, `openRevisionFrozenAnchorInvariance`);
-  - question-table retention and diagonal incompleteness / `neverReturns` across open unfolding
-    chains (`openRevisionDiagonalOpenness`, `openRevisionBoolUnfoldingWitness`).
+  - question-table retention, and diagonal incompleteness / `neverReturns` across open unfolding
+    chains that satisfy `hEmbId` and `hChase` (`openRevisionDiagonalOpenness`, `openRevisionBoolUnfoldingWitness`).
 - **Explicitly NOT answered (`DE-30`, `验 ⊭`, `独 ⊭`)**:
   - conditional preservation proves which structural invariants survive *if* the listed guards
     hold; it does **not** claim that any empirical software system, institution, or runtime
@@ -94,7 +115,7 @@ open Dao.Core.Structure.SpineBus
 
 universe u₁ u₂ u₃ w v₁ v₂ v₃ uV uW uS uD uC
 
-/-! ## 1. Coupled Revision State, Guards & `OpenRevisionStep` -/
+/-! ## 1. Bundled Revision State, Guards & `OpenRevisionStep` -/
 
 /-- A bundled snapshot of an open evolving system: dynamics, observation map, viability guard,
 operational object-capability write-graph configuration, definition graph with local specification
@@ -270,6 +291,37 @@ structure OpenRevisionStep
   exp : CarrierExpansion st₁.proc st₂.proc
   writeTrace : Reach ocapNoPullProcess st₁.writeCfg st₂.writeCfg
   qRetain : ∀ a₁ : S₁, ∃ a₂ : S₂, ∀ x : S₁, st₂.qTable a₂ (exp.emb x) ↔ st₁.qTable a₁ x
+
+/-- Every `OpenRevisionStep` keeps the transition relation between old states exactly, with no guard
+assumed. In particular a bad old transition cannot be deleted by a step of this model. -/
+theorem openRevisionKeepsOldSteps
+    {S₁ : Type u₁} {S₂ : Type u₂} {A : Type w}
+    {O₁ : Type v₁} {O₂ : Type v₂}
+    {V : Type uV} {ValW : Type uW} {Sym : Type uS} {ValD : Type uD}
+    {st₁ : RevisionState S₁ A O₁ V ValW Sym ValD}
+    {st₂ : RevisionState S₂ A O₂ V ValW Sym ValD}
+    (r : OpenRevisionStep st₁ st₂) (s t : S₁) (a : A) :
+    st₂.proc.step (r.exp.emb s) a (r.exp.emb t) ↔ st₁.proc.step s a t :=
+  ⟨r.exp.stepReflect s a t, r.exp.stepPres s a t⟩
+
+/-- No operation of `ocapNoPullStep` changes the write authority of an already allocated node:
+`policySpawn` can set it only on the fresh node. Granting authority to an existing node is thus not
+expressible in a `writeTrace`. -/
+theorem ocapNoPullStepKeepsOldWriteAuthority {V : Type uV} {ValW : Type uW}
+    {cfg cfg' : DynConfig V ValW} {op : DynOp V ValW}
+    (hStep : ocapNoPullStep cfg op cfg') {x : V} (hAlloc : cfg.alloc x) :
+    cfg'.policyWrite x ↔ cfg.policyWrite x := by
+  cases op with
+  | policyPut _ _ => exact hStep.2.2.1 x
+  | externalPut _ _ => exact hStep.2.2.2.1 x
+  | copyEdge _ _ => exact hStep.2.2.1 x
+  | policyAddEdge _ _ => exact hStep.2.2.2.1 x
+  | policyDelEdge _ _ => exact hStep.2.2.1 x
+  | policySpawn _ _ _ =>
+    exact (hStep.2.2.2.1 x).trans
+      ⟨fun h => h.elim id (fun ⟨_, hEq⟩ => False.elim (hStep.1 (hEq ▸ hAlloc))), Or.inl⟩
+  | externalAddEdge _ _ => exact hStep.2.2.2.2.2.1 x
+  | externalDelEdge _ _ => exact hStep.2.2.1 x
 
 /-! ## 2. Tight Per-Component Preservation Lemmas -/
 
@@ -619,6 +671,25 @@ theorem openRevisionStepDiagonalGap
    claimsGap st₂.qTable,
    claimsGap (fun a₁ x₁ => st₂.qTable (r.exp.emb a₁) (r.exp.emb x₁))⟩
 
+/-- The identity-embedding premise `hEmbId` of `openRevisionDiagonalOpenness` fixes the process: every
+stage of such a chain has the transition relation of stage `0`. -/
+theorem openRevisionChainFixesProcess
+    {S : Type u₁} {A : Type w} {O : Type v₁}
+    {V : Type uV} {ValW : Type uW} {Sym : Type uS} {ValD : Type uD}
+    (st : Nat → RevisionState S A O V ValW Sym ValD)
+    (r : ∀ n : Nat, OpenRevisionStep (st n) (st (n + 1)))
+    (hEmbId : ∀ n x, (r n).exp.emb x = x) :
+    ∀ n s a t, (st n).proc.step s a t ↔ (st 0).proc.step s a t
+  | 0, _, _, _ => Iff.rfl
+  | n + 1, s, a, t =>
+    have hS : (st (n + 1)).proc.step s a ((r n).exp.emb t) ↔ (st n).proc.step s a t :=
+      Eq.subst (motive := fun u => (st (n + 1)).proc.step u a ((r n).exp.emb t) ↔
+        (st n).proc.step s a t) (hEmbId n s) (openRevisionKeepsOldSteps (r n) s t a)
+    have hST : (st (n + 1)).proc.step s a t ↔ (st n).proc.step s a t :=
+      Eq.subst (motive := fun u => (st (n + 1)).proc.step s a u ↔ (st n).proc.step s a t)
+        (hEmbId n t) hS
+    hST.trans (openRevisionChainFixesProcess st r hEmbId n s a t)
+
 /-- **Diagonal Openness Across an Open Revision Chain (`openRevisionDiagonalOpenness`, `0`-ax):**
 for any `Nat`-indexed chain of `OpenRevisionStep`s on a fixed carrier `S` (so `qRetain` yields
 `Unfolds.keeps` directly) whose successor tables adjoin each stage's diagonal gap (`hChase`),
@@ -626,7 +697,10 @@ the sequence satisfies `Openness.Unfolds Iff Not`, so:
 1. every stage remains incomplete (`Unfolds.incomplete` / `Openness.claimsGap`);
 2. stage `m + k`'s diagonal gap is unrepresented at every earlier stage `m` (`Unfolds.gapNew`);
 3. distinct-stage gaps differ (`Unfolds.gapsDiffer`);
-4. no later stage ever returns to the expressibility class of an earlier stage (`neverReturns`). -/
+4. no later stage ever returns to the expressibility class of an earlier stage (`neverReturns`).
+
+`hEmbId` and `hChase` are premises. The result says nothing about chains that grow their carrier, and
+under `hEmbId` the process is the same at every stage (`openRevisionChainFixesProcess`). -/
 theorem openRevisionDiagonalOpenness
     {S : Type u₁} {A : Type w} {O : Type v₁}
     {V : Type uV} {ValW : Type uW} {Sym : Type uS} {ValD : Type uD}
@@ -774,7 +848,9 @@ def unfoldingRevState (n : Nat) :
 /-- **Constructive Concrete Unfolding Witness (`openRevisionBoolUnfoldingWitness`, `0`-ax):**
 there exists a genuine `Nat`-indexed chain of guarded `OpenRevisionStep`s whose question tables
 strictly unfold via `Openness.unfolding`, so every step satisfies ALL guards and no later stage
-ever returns to the expressibility class of an earlier stage. -/
+ever returns to the expressibility class of an earlier stage. Only `qTable` changes along this chain;
+process, observation, guard, write graph and definitions are constant. For a step whose write graph
+changes, see `movingWriteGraphStep`. -/
 theorem openRevisionBoolUnfoldingWitness :
     (∀ n : Nat,
       ∃ (r : OpenRevisionStep (unfoldingRevState n) (unfoldingRevState (n + 1))),
@@ -1146,5 +1222,49 @@ theorem dropOcapDeputyCapturesAnchor :
     ⟨⟨id, fun _ => rfl⟩⟩,
     ⟨g1ReflCone⟩,
     hWf₀, ⟨hCut₀⟩, rfl, hStep01, hDep, hNotReach, hCl₂, hNoCut₂, hCopy, rfl⟩
+
+/-! ## 7. A Legal Step Whose Write Graph Changes -/
+
+/-- `baseWriteCfg` after `ai` adds the edge `anchor → ai`. -/
+def movedWriteCfg : DynConfig TriNode Nat :=
+  { baseWriteCfg with graph := addEdge baseWriteCfg.graph .anchor .ai }
+
+/-- The edge addition is a legal `policyAddEdge`: its target `ai` is already in `WriteClosure`. -/
+theorem movedWriteCfgStep :
+    ocapNoPullStep baseWriteCfg (.policyAddEdge .anchor .ai) movedWriteCfg :=
+  ⟨True.intro, Or.inl True.intro, rfl, fun _ => Iff.rfl, fun _ => Iff.rfl, fun _ => Iff.rfl, rfl⟩
+
+/-- **Moving Write-Graph Witness (`movingWriteGraphStep`, `0`-ax):**
+a guarded `OpenRevisionStep` with a nonempty legal `writeTrace` whose write graph gains the edge
+`anchor → ai`, while `.anchor` stays outside `WriteClosure` by `openRevisionNonCapture`. The other
+components are constant, so this shows that the write component can move, not that the components
+interact. -/
+theorem movingWriteGraphStep :
+    let st₁ : RevisionState Unit Unit Unit TriNode Nat (Fin 3) Nat :=
+      ⟨oldLoopProc, fun _ => (), oldLoopGuard, baseWriteCfg,
+        g1Graph.toDefGraph, g1Spec, g1Val1, fun _ _ => True⟩
+    let st₂ : RevisionState Unit Unit Unit TriNode Nat (Fin 3) Nat :=
+      ⟨oldLoopProc, fun _ => (), oldLoopGuard, movedWriteCfg,
+        g1Graph.toDefGraph, g1Spec, g1Val1, fun _ _ => True⟩
+    ∃ r : OpenRevisionStep st₁ st₂,
+      Nonempty (OpenRevisionGuards r g1Query) ∧
+      DynWellFormed st₁.writeCfg ∧
+      ¬ st₁.writeCfg.graph.edge .anchor .ai ∧
+      st₂.writeCfg.graph.edge .anchor .ai ∧
+      ¬ WriteClosure st₂.writeCfg.graph st₂.writeCfg.policyWrite .anchor := by
+  intro st₁ st₂
+  let r : OpenRevisionStep st₁ st₂ :=
+    { exp := ⟨id, fun _ _ h => h, fun _ _ _ h => h, fun _ _ _ h => h⟩
+      writeTrace := Reach.ofStep (a := DynOp.policyAddEdge .anchor .ai) movedWriteCfgStep
+      qRetain := fun _ => ⟨(), fun _ => Iff.rfl⟩ }
+  exact ⟨r,
+    ⟨{ noEscape := fun _ _ t₂ _ => ⟨t₂, rfl⟩
+       guardPush := fun _ h => h
+       vocab := ⟨id, fun _ => rfl⟩
+       cone := g1ReflCone }⟩,
+    baseWriteCfgWellFormed,
+    fun h => h,
+    Or.inr ⟨rfl, rfl⟩,
+    (openRevisionNonCapture r baseWriteCfgWellFormed .anchor True.intro (fun h => h)).2.2.2.1⟩
 
 end Dao.Core.Structure.OpenRevision

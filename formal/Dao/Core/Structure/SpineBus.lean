@@ -49,8 +49,14 @@ Reuses existing bridges rather than duplicating them:
      `dynHomPushesBeliefNext`.
    - `jointFiberLiftIffBeliefFiberLift` and `tripleAsWholeIffBeliefFiberLift` (aligning
      `JointKernel.FiberLift` with `BeliefFilter.FiberLift`).
-   - Sharpness witness: `winningBeliefNotImpliesStateViabilityWitness` (closed-loop belief
-     viability strictly weaker than open-loop state `ViabilityKernel`).
+   - Closed-loop belief winning and open-loop state `ViabilityKernel` are **incomparable**:
+     `winningBeliefNotImpliesStateViabilityWitness` (winning does not give state viability), and
+     conversely `stateViabilityNotImpliesWinningDeadStateWitness` (a safe dead state is viable, but
+     no action is enabled there) and `stateViabilityNotImpliesWinningNoCommonActionWitness` (every
+     state is live, but two compatible states share no enabled action).
+   - `stateViabilityAdmissibleImpliesWinningBelief`: state viability does give a winning belief once
+     the selector is admissible on the starting belief and on every belief that lies in the kernel
+     and shares one observation (sufficient; not claimed necessary).
 
 3. **`OpenCarrierDynamics.CarrierExpansion` morphism embeddings & sharpness:**
    - `carrierExpansionToDynHom` (forward `DynHom` from `(P₁, obs₁, G₁)` into `(P₂, obs₂, G₂)`
@@ -64,13 +70,17 @@ Reuses existing bridges rather than duplicating them:
      retraction required), and `carrierExpansionNoEscapePreservesViabilityViaDynHom` (factoring
      forward transfer through `dynHomTransfersViability` when a retraction exists).
    - Sharpness countermodels (each satisfying all remaining hypotheses):
-     - `dropNoEscapeBreaksViabilityTransfer`
-     - `dropGuardPullbackBreaksViabilityTransfer`
-     - `dropStepForwardBreaksViabilityTransfer`
+     - forward transfer `D₁ → D₂` (`carrierExpansionNoEscapePreservesViability`):
+       `dropNoEscapeBreaksViabilityTransfer` and `dropGuardPushBreaksForwardTransfer`;
+     - backward transfer `D₂ → D₁` (`carrierExpansionDynHomTransfersViability`):
+       `dropGuardPullbackBreaksViabilityTransfer` and `dropStepForwardBreaksViabilityTransfer`.
 
 4. **`SurgicalIntervention.ModularSystem` embedding & write-isolation unification:**
    - `modularSystemToDynSys` (actions `Option (Idx × Mech)` covering passive steps and allowed
      surgical overrides `I i m'`) and `modularDynSysPreservesChannel`.
+   - `modularMapToDynHom` (a state map commuting with passive and allowed surgical steps, with
+     observation commutation and guard pullback, is a `DynHom` between the two embeddings; both
+     systems share `Idx`, `Mech`, `sys`, and `I`, and nothing is said about channels).
    - `ziWriteIsolatedImpliesPassiveIdAndModular` (under pointwise extensionality of `M.stepOf` and
      `∀ i, I₀ (sys i)`, `ZiWriteIsolated` implies both passive preservation and
      `ModularWriteIsolated` without assuming `hPassiveId`), paired with
@@ -93,8 +103,27 @@ Reuses existing bridges rather than duplicating them:
      `discreteFlowRelClosureIffMonoidReach`, `discreteFlowExistsIffReach`,
      `discreteFlowExistsIffRelClosure`.
    - `relClosureIffEqOrWriteReach` (composing `OrderAndCycles.relClosureIffEqOrEdgeReach` and
-     `writeReachIffEdgeReach`), `depReachIffEdgeReach`, `depReachIffWriteReach`, and
-     sharpness witness `writeReachNotReflexiveWitness`.
+     `writeReachIffEdgeReach`), `eqOrWriteReachIffDynSysReach` (the same `Eq ∨ WriteReach` as
+     `Reach` on a `DynSys` built from `G.edge`), `depReachIffEdgeReach`, `depReachIffWriteReach`,
+     and sharpness witness `writeReachNotReflexiveWitness`.
+
+## What Is Not Stated on `DynSys` / `DynHom`
+
+Sharing this module does not put a result on the bus. These statements mention neither `DynSys`
+nor `DynHom`:
+- **Write isolation:** `ziWriteIsolatedImpliesPassiveIdAndModular`, `ziCausalClosureIffScope`,
+  `ziWriteIsolatedIffAirGapPreserves`, `modularWriteIsolatedIffAirGapPreserves`,
+  `airGapCutShieldsWriteClosureInterventions`, and their three sharpness witnesses. Only
+  `modularDynSysPreservesChannel` is stated on `DynSys`, with `ModularWriteIsolated` as a
+  hypothesis; no theorem here transfers write isolation along a `DynHom`.
+- **Reachability:** `relClosureIffReachProcess`, `monoidReachIffRelClosure`, the four
+  `discreteFlow*` equivalences, `relClosureIffEqOrWriteReach`, `depReachIffEdgeReach`,
+  `depReachIffWriteReach`, and `writeReachNotReflexiveWitness`. Only `dynSysReachIffRelClosure` and
+  `eqOrWriteReachIffDynSysReach` are stated on `DynSys`.
+- **Fiber lifting:** `jointFiberLiftIffBeliefFiberLift` and `tripleAsWholeIffBeliefFiberLift`.
+- **Viability on bare `Process`:** `tripleBodyDropCanStepWitness`, `dropGuardPushBreaksForwardTransfer`,
+  and the three `carrierExpansion*Viability*` transfer theorems (two of them are proved through
+  `dynHomTransfersViability`; `carrierExpansionNoEscapePreservesViability` is not).
 
 ## Classical Mathematical Counterparts (Zero Fake Novelty)
 
@@ -427,6 +456,61 @@ theorem winningBeliefNotImpliesStateViabilityWitness :
   intro hK
   exact Bool.noConfusion (hK false (Reach.ofStep (a := false) (Or.inr ⟨rfl, rfl⟩)) : false = true)
 
+/-- Converse separation 1 — a safe dead state: with no transitions at all, `()` lies in the
+open-loop `ViabilityKernel` (every reachable state is safe), yet no selector wins on `{()}`,
+because `WinningBelief` also requires the chosen action to be enabled at every state of the
+belief. -/
+theorem stateViabilityNotImpliesWinningDeadStateWitness :
+    let G : ObsStep Unit Unit Unit := ⟨fun _ _ _ => False, fun _ => ()⟩
+    let safe : Unit → Prop := fun _ => True
+    ViabilityKernel (obsStepToDynSys G safe).proc (obsStepToDynSys G safe).guard () ∧
+    ∀ sel : ExplicitBeliefPolicy Unit Unit, ¬ WinningBelief G safe sel (fun s => s = ()) :=
+  ⟨fun _ _ => trivial,
+   fun _ hWin => (winningBeliefAdmissible hWin () rfl).elim fun _ hStep => hStep⟩
+
+/-- Converse separation 2 — no common enabled action: state `s` enables only action `s`, so every
+state has a successor and lies in the `ViabilityKernel` of "some step is enabled", yet no selector
+wins on the full (observationally indistinguishable) belief. Requiring every state to be live
+therefore does not repair the converse. -/
+theorem stateViabilityNotImpliesWinningNoCommonActionWitness :
+    let G : ObsStep Bool Bool Unit := ⟨fun s a t => a = s ∧ t = s, fun _ => ()⟩
+    let safe : Bool → Prop := fun s => ∃ a t, G.step s a t
+    (∀ s, ViabilityKernel (obsStepToDynSys G safe).proc (obsStepToDynSys G safe).guard s) ∧
+    ∀ sel : ExplicitBeliefPolicy Bool Bool, ¬ WinningBelief G safe sel (fun _ => True) := by
+  intro G safe
+  refine ⟨fun _ t _ => ⟨t, t, rfl, rfl⟩, fun sel hWin => ?_⟩
+  obtain ⟨_, hTrue, _⟩ := winningBeliefAdmissible hWin true trivial
+  obtain ⟨_, hFalse, _⟩ := winningBeliefAdmissible hWin false trivial
+  exact Bool.noConfusion (hTrue.symm.trans hFalse)
+
+/-- The implication from open-loop to closed-loop that does hold: if every state of `B₀` lies in
+the `ViabilityKernel`, and `sel` is admissible on `B₀` and on every belief that lies in that kernel
+and shares one observation, then `sel` wins from `B₀`. States with different observations may need
+different actions, so the selector may depend on what is observed. Admissibility is what both
+converse witnesses lack; it is sufficient and is not claimed to be necessary, since a run need not
+reach every such belief. -/
+theorem stateViabilityAdmissibleImpliesWinningBelief
+    {S : Type u} {A : Type v} {O : Type w}
+    (G : ObsStep S A O) (safe : S → Prop) (sel : ExplicitBeliefPolicy S A) (B₀ : BeliefSet S)
+    (hKern : ∀ s, B₀ s →
+      ViabilityKernel (obsStepToDynSys G safe).proc (obsStepToDynSys G safe).guard s)
+    (hAdm₀ : AdmissibleAct G B₀ (sel B₀))
+    (hAdm : ∀ (B : BeliefSet S) (o : O), (∀ s, B s → G.obs s = o) →
+      (∀ s, B s →
+        ViabilityKernel (obsStepToDynSys G safe).proc (obsStepToDynSys G safe).guard s) →
+      AdmissibleAct G B (sel B)) :
+    WinningBelief G safe sel B₀ := by
+  refine ⟨fun B => (∀ s, B s →
+    ViabilityKernel (obsStepToDynSys G safe).proc (obsStepToDynSys G safe).guard s) ∧
+    AdmissibleAct G B (sel B), ?_, hKern, hAdm₀⟩
+  intro B hB
+  refine ⟨fun s hs => hB.1 s hs s (Reach.refl _ s), hB.2, fun o _ => ?_⟩
+  have hNext : ∀ s', beliefNext G B (sel B) o s' →
+      ViabilityKernel (obsStepToDynSys G safe).proc (obsStepToDynSys G safe).guard s' := by
+    rintro s' ⟨_, s, hs, hStep⟩ t hR
+    exact hB.1 s hs t (Reach.trans (Reach.ofStep (a := sel B) hStep) hR)
+  exact ⟨hNext, hAdm _ o (fun _ h => h.1) hNext⟩
+
 /-! ## 3. `OpenCarrierDynamics.CarrierExpansion` Embeddings & Sharpness -/
 
 /-- Canonical forward `DynHom` induced by any `CarrierExpansion` with observation commutation
@@ -548,7 +632,7 @@ theorem carrierExpansionNoEscapePreservesViabilityViaDynHom
       (hInv.reach hR₁ (Reach.refl _ _))
   exact hKernRange t₂ hRangeR ⟨t₁, hEq.symm⟩
 
-/-! ### Minimal Sharpness Countermodels: Dropping `NoEscape`, `GuardPullback`, or `StepForward` -/
+/-! ### Minimal Sharpness Countermodels: Dropping `NoEscape`, `GuardPush`, `GuardPullback`, or `StepForward` -/
 
 /-- **Sharpness 1 — dropping `NoEscape` breaks forward viability transfer:**
 on `OpenCarrierDynamics.leakyExtExp` (`Unit ↪ Option Unit`), `StepForward`, `obsComm`,
@@ -572,6 +656,26 @@ theorem dropNoEscapeBreaksViabilityTransfer :
    nonConservativeExtensionBreaksOldViability.2.2.2.2.2.1,
    nonConservativeExtensionBreaksOldViability.2.2.2.1,
    nonConservativeExtensionBreaksOldViability.2.2.2.2.2.2.1⟩
+
+/-- **Sharpness 1b — dropping `GuardPush` breaks forward viability transfer:**
+on `Unit` with its self-loop and `emb = id`, `NoEscape`, `GuardPullback`, and `ViabilityKernel` at
+`()` for the source guard `True` ALL hold; only `GuardPush` fails (target guard `False`), and
+`ViabilityKernel` fails at `e.emb ()`. -/
+theorem dropGuardPushBreaksForwardTransfer :
+    let P : Process Unit Unit := ⟨fun _ _ _ => True⟩
+    let G₁ : Unit → Prop := fun _ => True
+    let G₂ : Unit → Prop := fun _ => False
+    let e : CarrierExpansion P P := ⟨id, fun _ _ h => h, fun _ _ _ h => h, fun _ _ _ h => h⟩
+    NoEscape e ∧
+    GuardPullback e.emb G₁ G₂ ∧
+    ¬ GuardPush e.emb G₁ G₂ ∧
+    ViabilityKernel P G₁ () ∧
+    ¬ ViabilityKernel P G₂ (e.emb ()) :=
+  ⟨fun _ _ t _ => ⟨t, rfl⟩,
+   fun _ _ => trivial,
+   fun hPush => hPush () trivial,
+   fun _ _ => trivial,
+   fun hK => hK () (Reach.refl _ _)⟩
 
 /-- **Sharpness 2 — dropping `GuardPullback` breaks backward viability transfer:**
 on `Bool` with the identity loop, `CarrierExpansion` (`emb = id`), `NoEscape`, `StepForward`,
@@ -638,6 +742,31 @@ def modularSystemToDynSys
     | some p => I p.1 p.2 ∧ t = doStep M sys p.1 p.2 s⟩
   obs := obs
   guard := guard
+
+/-- A state map `q` between two `ModularSystem`s over the same `Idx`, `Mech`, `sys`, and `I`, which
+commutes with the passive step and with every allowed surgical step, commutes with observations,
+and pulls the target guard back, is a `DynHom` between their `modularSystemToDynSys` embeddings.
+No hypothesis or conclusion mentions `channel`, so this carries no write-isolation statement. -/
+def modularMapToDynHom
+    {S₁ : Type u} {S₂ : Type u'} {Idx : Type v} {Val₁ : Idx → Type w} {Val₂ : Idx → Type w'}
+    {Mech : Type z} {O₁ : Type x} {O₂ : Type v'}
+    (M₁ : ModularSystem S₁ Idx Val₁ Mech) (M₂ : ModularSystem S₂ Idx Val₂ Mech)
+    (sys : Idx → Mech) (I : Idx → Mech → Prop)
+    (obs₁ : S₁ → O₁) (obs₂ : S₂ → O₂) (G₁ : S₁ → Prop) (G₂ : S₂ → Prop)
+    (q : S₁ → S₂) (onObs : O₁ → O₂)
+    (hPassive : ∀ s, q (passiveStep M₁ sys s) = passiveStep M₂ sys (q s))
+    (hDo : ∀ i m' s, I i m' → q (doStep M₁ sys i m' s) = doStep M₂ sys i m' (q s))
+    (hObs : ∀ s, onObs (obs₁ s) = obs₂ (q s))
+    (hPull : ∀ s, G₂ (q s) → G₁ s) :
+    DynHom (modularSystemToDynSys M₁ sys I obs₁ G₁) (modularSystemToDynSys M₂ sys I obs₂ G₂) where
+  onState := q
+  onObs := onObs
+  stepForward s a _ hStep := ⟨a, by
+    cases a with
+    | none => exact (congrArg q hStep).trans (hPassive s)
+    | some p => exact ⟨hStep.1, (congrArg q hStep.2).trans (hDo p.1 p.2 s hStep.1)⟩⟩
+  obsComm := hObs
+  guardPull := hPull
 
 /-- Every surgical step of `modularSystemToDynSys` preserves non-downstream channel `j` relative
 to `passiveStep` under `ModularWriteIsolated`. -/
@@ -955,6 +1084,13 @@ theorem relClosureIffEqOrWriteReach {V : Type u} (G : WriteGraph V) (u v : V) :
   (relClosureIffEqOrEdgeReach G.edge u v).trans
     ⟨fun h => h.elim Or.inl (fun hr => Or.inr ((writeReachIffEdgeReach G u v).mpr hr)),
      fun h => h.elim Or.inl (fun hr => Or.inr ((writeReachIffEdgeReach G u v).mp hr))⟩
+
+/-- On the `DynSys` whose steps are the edges of `G` (for any `obs` and `guard`, which play no role),
+`Unfolding.Reach` coincides with `Eq ∨ Observation.WriteReach G`. -/
+theorem eqOrWriteReachIffDynSysReach {V : Type u} {O : Type v} (G : WriteGraph V)
+    (obs : V → O) (guard : V → Prop) (a b : V) :
+    Reach (dynSysOfProcess (relProcess G.edge) obs guard).proc a b ↔ (a = b ∨ WriteReach G a b) :=
+  (relClosureIffReachProcess G.edge a b).symm.trans (relClosureIffEqOrWriteReach G a b)
 
 /-- `SelfReferenceBoundary.DepReach` coincides with `OrderAndCycles.EdgeReach`. -/
 theorem depReachIffEdgeReach {Term : Type u} (g : DefGraph Term) (a b : Term) :

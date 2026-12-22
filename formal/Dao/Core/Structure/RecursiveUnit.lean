@@ -20,8 +20,9 @@ set_option backward.match.sparseCases false
 # Cross-Scale Recursive Closure (`Dao.Core.Structure.RecursiveUnit`)
 
 Strict `#[]` zero-axiom (`Init` + `Dao.Core.*` only; zero `sorryAx`, zero `propext`, zero
-`Classical.choice`, zero `Quot.sound`, zero `.injEq` exemptions) Rank-0 module closing the
-cross-scale recursive closure gap noted in `Dao.Core.Structure.MacroUnit`:
+`Classical.choice`, zero `Quot.sound`, zero `.injEq` exemptions) Rank-0 module. It puts a ledger on
+the horizon readings, which `Dao.Core.Structure.MacroUnit` leaves out, so that the composite is
+again a `ScaleUnit`. Progress is still a premise here, as it is there:
 
 1. **`ScaleUnit S A O R`:** self-contained unit bundling a transition process `proc : Process S A`,
    observation map `obs : S → O`, ordered-scale ledger (`scale : OrderedScale R`, `stock`,
@@ -39,29 +40,37 @@ cross-scale recursive closure gap noted in `Dao.Core.Structure.MacroUnit`:
      carrying the macro `OrderedScale R` ledger directly on readings `H` — **no universe bump**
      (when `MicroS`, `MicroO`, `JointS`, `H` share universe `u`, input and output live in the
      exact same type instantiation `ScaleUnit.{u, v, u, q}`).
-   - `composeScaleUnitsRetentive` proves `composeScaleUnits` preserves `ScaleUnit.Retentive`
-     endomorphically, enabling arbitrary-depth recursive composition.
+   - `composeScaleUnitsRetentive`: the composite is `ScaleUnit.Retentive`, so it can be a site of
+     a further `FramedCoupling`, given that level's own coupling and ledger coherence.
+     `towerRetentive` says the same for every finite depth (`Tower`). Only `Retentive` is carried
+     through depth this way; H1–H3 below must be checked again at each level.
 3. **Core Theorems:**
-   - `macroProgressFromSites`: derives `Offers`, `CanStep (gluedProcess C)`, and
-     `CanStep (macroProcess C)` directly from the sites' own `proc.step` relations plus atlas
-     overlap gluing (`SiteDrivenGlue`), closing the gap in `MacroUnit.lean` where progress was
-     not derived from site `step` relations.
+   - `macroProgressFromSites`: under `SiteDrivenGlue`, above the floor, `Offers`,
+     `CanStep (gluedProcess C)`, and `CanStep (macroProcess C)`. The premise is stated in terms of
+     site steps rather than `allowed`; under the other four fields its last field `localSteps` is
+     equivalent to one-step progress (`localStepsIffProgressAt`), so it is a patch-by-patch form
+     of that premise, not a derivation of it from each site being able to step.
    - `SiteDrivenGlue.toLocalStepsGlue`: `SiteDrivenGlue` implies `LocalStepsGlue`.
    - `rawMacroKernelIff`: exact equivalence between micro joint viability/body and macro reading
      viability under minimal hypotheses (`ExactHorizon`, `PooledBudget`, `LocalStepsGlue`, and
      the stock/floor components of `MacroLedgerCoherence`).
    - `macroScaleUnitKernelIff` & `macroScaleUnitBodyIff` (plus `macroScaleUnitKernelIffOfSites`):
      exact viability and `Unit.Triple.body` equivalences stated directly on
-     `composeScaleUnits C hLed g`.
-4. **`threeLevelNestedScaleClosure`:** concrete, non-trivial 3-level hierarchy
+     `composeScaleUnits C hLed g`. They relate one coupling's joint states to its readings; no
+     theorem here composes them across levels.
+4. **`threeLevelNestedScaleClosure`:** concrete, lossy 3-level hierarchy
    (Micro → Meso → Macro, 4 micro token stores grouped into 2 open meso hubs coupled by a closed
    macro link atlas) applying the **exact same `composeScaleUnits` operator twice**, with:
    - lossy observations at BOTH transitions (`(2, 1) ~ (1, 2) ↦ 3` and `(3, 2) ~ (2, 3) ↦ 5`),
    - non-constant guards at both levels,
-   - inhabited viable basin and `Unit.Triple.body`,
-   - pooled budgets succeeding where individual site budgets alone fail at BOTH Micro→Meso
-     (`(1, 1) → (0, 2)`) and Meso→Macro (`(2, 2) → (1, 3)`),
-   - `SiteDrivenGlue` deriving progress from the units' own `step` relations.
+   - an inhabited `Unit.Triple.body` and live viability kernel at the closed top level only,
+   - at each transition one `hold` move, `(1, 1) → (0, 2)` and `(2, 2) → (1, 3)`, that takes one
+     site below its floor on a failing site budget and leaves the pool at its floor,
+   - the kernel equivalence instantiated only at Meso→Macro: `PooledBudget` is false for the
+     Micro→Meso coupling (`microPooledBudgetFails`).
+   Limits of the witness: only `hold` is offered at the top, so `macroUnit` is a self-loop on each
+   positive reading (`macroStepIff`), and `openMicroUnit` and `mesoUnit`, taken alone, have empty
+   viability kernels (`microKernelEmpty`, `mesoKernelEmpty`).
 5. **Four independent dropped-premise sharpness countermodels** (each proving the other three
    hypotheses hold, the dropped hypothesis fails, and `MacroKernelIff` fails):
    - `dropExactHorizonCountermodel` (hidden site step splits fiber under `Prod.fst`),
@@ -422,9 +431,13 @@ structure LocalStepsGlue : Prop where
       ∀ k₁ k₂ cl, C.atlas.covers k₁ cl → C.atlas.covers k₂ cl →
         C.frame s (σ k₁) cl = C.frame s (σ k₂) cl
 
-/-- **H3-Site (`SiteDrivenGlue`):** derives progress directly from the sites' own `proc.step`
-relations (`SiteRealizes`), patch-to-site coverage, and atlas overlap gluing — closing the gap in
-`MacroUnit.lean` where `LocalStepsGlue` assumed `allowed` rather than site steps. -/
+/-- **H3-Site (`SiteDrivenGlue`):** H3 stated in terms of site steps (`SiteRealizes`) rather than
+`allowed`, with patch-to-site coverage and atlas overlap gluing. The last field `localSteps` assumes,
+above the floor, a joint move for each patch, realized by that patch's sites, admitted, and agreeing
+on overlaps. Under the other four fields this is equivalent to one-step progress
+(`localStepsIffProgressAt`): it is a patch-by-patch form of that premise, not a derivation of it.
+Each site being able to step does not supply it: in `dropLocalStepsGlueCoupling` every site can step
+from every state, and `SiteDrivenGlue` fails. -/
 structure SiteDrivenGlue : Prop where
   atlasLocal : AtlasLocal C.atlas
   sitesCovered : ∀ idx, idx ∈ C.sites → ∃ k, C.patchSites k idx
@@ -499,9 +512,10 @@ theorem canStepOfLocalStepsGlue (hP3 : LocalStepsGlue C) (s : JointS) (hs : Abov
           hP3.atlasLocal k (C.frame s (σ k)) (C.frame s act)
             (fun cl hcl => (hRestr k cl hcl).symm) (hσ k).2⟩, rfl⟩
 
-/-- **`macroProgressFromSites`:** derives `Offers`, `CanStep (gluedProcess C)`,
-`CanStep (macroProcess C)`, and every site's own `CanStep` directly from `SiteDrivenGlue`
-(site-local `proc.step` relations + atlas overlap gluing). -/
+/-- **`macroProgressFromSites`:** under `SiteDrivenGlue`, at a state above the floor some move is
+offered, the glued and the macro process can step, and every site can step. The patch moves given by
+`localSteps` are assumed; what is proved is that they glue into one offered move. By
+`localStepsIffProgressAt` that assumption is no weaker than the first conclusion. -/
 theorem macroProgressFromSites (hGlue : SiteDrivenGlue C) (s : JointS) (hs : AboveFloor C s) :
     (∃ act, Offers C s act) ∧
     CanStep (gluedProcess C) s ∧
@@ -524,6 +538,42 @@ theorem macroProgressFromSites (hGlue : SiteDrivenGlue C) (s : JointS) (hs : Abo
        ⟨act, C.jointNext s act, hOff, rfl⟩,
        ⟨act, C.horizon (C.jointNext s act), s, C.jointNext s act, rfl, ⟨hOff, rfl⟩, rfl⟩,
        fun idx hMem => ⟨C.localAct idx s act, C.projSite idx (C.jointNext s act), hAll idx hMem⟩⟩
+
+/-- At each state `s`, under the first four fields of `SiteDrivenGlue`, the patch moves asked for by
+its fifth field `localSteps` exist if and only if some move is offered at `s`. From left to right the
+patch moves, which may differ, are glued into one. From right to left the offered move serves every
+patch, and none of the four premises is used. -/
+theorem localStepsIffProgressAt
+    (hAtlas : AtlasLocal C.atlas)
+    (hCovered : ∀ idx, idx ∈ C.sites → ∃ k, C.patchSites k idx)
+    (hAllowed : ∀ s act, (∀ idx, idx ∈ C.sites → SiteRealizes C s act idx) → C.allowed s act)
+    (hMerge : ∀ (s : JointS) (σ : Patch → Act),
+      (∀ k idx, idx ∈ C.sites → C.patchSites k idx → SiteRealizes C s (σ k) idx) →
+      (∀ k₁ k₂ cl, C.atlas.covers k₁ cl → C.atlas.covers k₂ cl →
+        C.frame s (σ k₁) cl = C.frame s (σ k₂) cl) →
+      ∃ act,
+        (∀ k idx, idx ∈ C.sites → C.patchSites k idx → SiteRealizes C s act idx) ∧
+        (∀ k cl, C.atlas.covers k cl → C.frame s act cl = C.frame s (σ k) cl))
+    (s : JointS) :
+    (∃ σ : Patch → Act,
+      (∀ k, PatchStepAdmissible C k s (σ k)) ∧
+      (∀ k₁ k₂ cl, C.atlas.covers k₁ cl → C.atlas.covers k₂ cl →
+        C.frame s (σ k₁) cl = C.frame s (σ k₂) cl)) ↔
+    ∃ act, Offers C s act :=
+  ⟨fun ⟨σ, hσ, hAgree⟩ =>
+     match hMerge s σ (fun k => (hσ k).1) hAgree with
+     | ⟨act, hSiteAll, hRestr⟩ =>
+       ⟨act,
+        hAllowed s act (fun idx hMem =>
+          match hCovered idx hMem with
+          | ⟨k, hk⟩ => hSiteAll k idx hMem hk),
+        fun k =>
+          hAtlas k (C.frame s (σ k)) (C.frame s act)
+            (fun cl hcl => (hRestr k cl hcl).symm) (hσ k).2⟩,
+   fun ⟨act, hOff⟩ =>
+     ⟨fun _ => act,
+      fun k => ⟨fun idx hMem _ => C.siteStepConsistent idx hMem s act hOff.1, hOff.2 k⟩,
+      fun _ _ _ _ _ => rfl⟩⟩
 
 /-- `SiteDrivenGlue` implies `LocalStepsGlue`. -/
 theorem SiteDrivenGlue.toLocalStepsGlue {C : FramedCoupling Idx MicroS MicroO JointS Act H
@@ -585,8 +635,9 @@ def composeScaleUnits (hLed : MacroLedgerCoherence C) (g : H → Prop) : ScaleUn
               eS.symm
               hUp)))
 
-/-- **`composeScaleUnitsRetentive`:** `composeScaleUnits` preserves `ScaleUnit.Retentive`
-endomorphically, allowing its output to feed directly into another `FramedCoupling`. -/
+/-- **`composeScaleUnitsRetentive`:** `composeScaleUnits` preserves `ScaleUnit.Retentive`: the sites
+are `Retentive` by `FramedCoupling.siteRetentive`, and so is the composite. Its output can therefore
+be a site of another `FramedCoupling`, once that level's own coupling and ledger coherence are given. -/
 theorem composeScaleUnitsRetentive (hLed : MacroLedgerCoherence C) (g : H → Prop) :
     (composeScaleUnits C hLed g).Retentive := by
   intro hA act hB hStep
@@ -665,7 +716,7 @@ theorem macroScaleUnitKernelIff
       AboveFloor C s ∧ ViabilityKernel (gluedProcess C) (fun x => g (C.horizon x)) s :=
   rawMacroKernelIff C hP1 hP2 hP3 hLed.stockEq hLed.floorEq g s
 
-/-- Corollary of `macroScaleUnitKernelIff` deriving progress from `SiteDrivenGlue`. -/
+/-- Corollary of `macroScaleUnitKernelIff` with H3 supplied by `SiteDrivenGlue`. -/
 theorem macroScaleUnitKernelIffOfSites
     (hP1 : ExactHorizon C) (hP2 : PooledBudget C) (hGlue : SiteDrivenGlue C)
     (hLed : MacroLedgerCoherence C) (g : H → Prop) (s : JointS) :
@@ -708,6 +759,26 @@ theorem macroScaleUnitBodyIff
   ⟨hL, hBody, hBody.trans (macroScaleUnitKernelIff C hP1 hP2 hP3 hLed g s).symm⟩
 
 end Coupling
+
+/-- `Tower n U`: `U` is built by `n` nested applications of `composeScaleUnits`, starting from
+`Retentive` units, each over at least one site. Every level supplies its own `FramedCoupling` and its own `MacroLedgerCoherence`;
+neither is inherited from the level below. Index types of the couplings are kept in `Type`. -/
+inductive Tower {S : Type u} {A : Type v} {R : Type q} : Nat → ScaleUnit S A S R → Prop where
+  | base (U : ScaleUnit S A S R) (hRet : U.Retentive) : Tower 0 U
+  | up {n : Nat} {Idx Patch Claim AtlasVal : Type} {JointS : Type u}
+      (C : FramedCoupling Idx S S JointS A S Patch Claim AtlasVal R)
+      (hLed : MacroLedgerCoherence C) (g : S → Prop) (hNonempty : ∃ idx, idx ∈ C.sites)
+      (hSites : ∀ idx, idx ∈ C.sites → Tower n (C.units idx)) :
+      Tower (n + 1) (composeScaleUnits C hLed g)
+
+/-- A tower of any finite depth ends in a `Retentive` unit. One application of
+`composeScaleUnitsRetentive` is enough, because each `FramedCoupling` already requires its sites to
+be `Retentive`. Nothing is said about `ExactHorizon`, `PooledBudget`, H3 or the kernel equivalence,
+which are not carried from one level to the next. -/
+theorem towerRetentive {S : Type u} {A : Type v} {R : Type q} :
+    ∀ {n : Nat} {U : ScaleUnit S A S R}, Tower n U → U.Retentive
+  | _, _, .base _ hRet => hRet
+  | _, _, .up C hLed g _ _ => composeScaleUnitsRetentive C hLed g
 
 /-- Canonical embedding of `MacroUnit.FramedWeb` into `FramedCoupling` (single patch covering all
 sites, parameterized by a reading-level `MacroLedger`). Setting `allowed s act := W.allowed s act ∧
@@ -802,6 +873,17 @@ theorem openMicroRetentive : openMicroUnit.Retentive :=
     | .give, h => Nat.le_of_eq h.symm
     | .take, h => Nat.le_of_eq h.symm
     | .hold, h => Nat.le_of_eq (congrArg (· + 1) h.symm)
+
+/-- If `give` always takes one token away, every store can be run down to `0`. -/
+private theorem reachZeroOfGive {P : Process Nat TokenAct} (hGive : ∀ m, P.step (m + 1) .give m) :
+    ∀ m, Reach P m 0
+  | 0 => Reach.refl P 0
+  | m + 1 => Reach.trans (Reach.ofStep (hGive m)) (reachZeroOfGive hGive m)
+
+/-- `openMicroUnit`, taken alone, has an empty viability kernel: `give` can always drain it. -/
+theorem microKernelEmpty (m : Nat) :
+    ¬ ViabilityKernel openMicroUnit.proc openMicroUnit.guard m :=
+  fun hK => Nat.not_succ_le_zero 0 (hK 0 (reachZeroOfGive (fun _ => rfl) m))
 
 /-- Left store gives iff it is nonempty. -/
 def pairLeftGives : Nat × Nat → Bool
@@ -968,6 +1050,13 @@ private theorem microOffersIff (s : Nat × Nat) (act : TokenAct) :
      | .hold, (0, _), hL, _ => Bool.noConfusion (congrArg tokenActIsGive hL)
      | .hold, (_ + 1, _), _, hR => Bool.noConfusion (congrArg tokenActIsGive hR)⟩⟩
 
+/-- H2 fails at Micro → Meso: from `(1, 0)`, `give` is offered with pooled draw `2` against pooled
+supply `1`. So `macroScaleUnitKernelIff` and `macroScaleUnitBodyIff` do not apply to
+`microCouplingExact`. -/
+theorem microPooledBudgetFails : ¬ PooledBudget microCouplingExact :=
+  fun hP2 =>
+    Nat.not_succ_le_self 1 (hP2 (1, 0) .give ((microOffersIff (1, 0) .give).mpr (Nat.le_refl 1)))
+
 /-- Closed-link atlas for Level 1 → Level 2: forbids uncompensated net `give`/`take`, allowing
 ONLY balanced inter-meso exchange (`(give, take)` or `(take, give)`). -/
 def closedExchangeAtlas : HorizonAtlas Unit Bool TokenAct where
@@ -1017,6 +1106,12 @@ theorem mesoStepTake (m : Nat) : mesoUnit.proc.step m .take (m + 1) :=
   ⟨(m, 0), (m + 1, 0), Nat.add_zero m,
    ⟨(microOffersIff (m, 0) .take).mpr trivial, rfl⟩,
    Nat.add_zero (m + 1)⟩
+
+/-- `mesoUnit`, taken alone, has an empty viability kernel: `give` can always drain it. -/
+theorem mesoKernelEmpty (m : Nat) : ¬ ViabilityKernel mesoUnit.proc mesoUnit.guard m :=
+  fun hK =>
+    Nat.not_succ_le_zero 1
+      (hK 0 (reachZeroOfGive (fun n => mesoStepGive (Nat.succ_le_succ (Nat.zero_le n))) m)).2
 
 /-- On `mesoCoupling`, a move is offered iff it is `hold` and the grand total is at least `1`. -/
 theorem mesoOffersIff (s : Nat × Nat) (act : TokenAct) :
@@ -1079,8 +1174,9 @@ theorem mesoPooledBudget : PooledBudget mesoCoupling :=
       | (0, _) => Nat.le_refl 3
       | (_ + 1, _) => Nat.le_refl 3
 
-/-- `mesoCoupling` satisfies H3-Site (`SiteDrivenGlue`): derives progress from `mesoUnit`'s own
-`proc.step` relations! -/
+/-- `mesoCoupling` satisfies H3-Site (`SiteDrivenGlue`). `allowed` is by definition realization by
+both sites (`mesoAllowed`). The field `localSteps` is filled from progress already known through
+`mesoOffersIff`: `hold` is offered, and it is used for the one patch. -/
 theorem mesoSiteDrivenGlue : SiteDrivenGlue mesoCoupling where
   atlasLocal := fun _ _ _ hSame hAdm =>
     match hAdm with
@@ -1120,21 +1216,47 @@ def macroUnit : ScaleUnit Nat TokenAct Nat Nat :=
 theorem macroUnitRetentive : macroUnit.Retentive :=
   composeScaleUnitsRetentive mesoCoupling mesoLedgerCoherent (fun h => 5 ≤ h)
 
-/-- **`threeLevelNestedScaleClosure`:** concrete, non-trivial 3-level recursive closure
+/-- The steps of `macroUnit` are exactly the `hold` self-loops on positive readings. The joint
+process below it does move: `hold` passes a token between the two hubs, which the total forgets. -/
+theorem macroStepIff (h h' : Nat) (act : TokenAct) :
+    macroUnit.proc.step h act h' ↔ act = .hold ∧ 1 ≤ h ∧ h' = h :=
+  ⟨fun ⟨s, _, hs, ⟨hOff, ht⟩, hq⟩ =>
+     match act, (mesoOffersIff s act).mp hOff with
+     | _, ⟨rfl, hPos⟩ =>
+       ⟨rfl, Eq.subst (motive := fun n => 1 ≤ n) hs hPos,
+        hq.symm.trans ((congrArg mesoCoupling.horizon ht).trans ((pairNextSum s .hold).trans hs))⟩,
+   fun hStep =>
+     match act, h', hStep with
+     | _, _, ⟨rfl, hPos, rfl⟩ =>
+       ⟨(0, h), pairNext (0, h) .hold, Nat.zero_add h,
+        ⟨(mesoOffersIff (0, h) .hold).mpr
+          ⟨rfl, Eq.subst (motive := fun n => 1 ≤ n) (Nat.zero_add h).symm hPos⟩, rfl⟩,
+        (pairNextSum (0, h) .hold).trans (Nat.zero_add h)⟩⟩
+
+/-- **`threeLevelNestedScaleClosure`:** concrete, lossy 3-level recursive closure
 (Micro → Meso → Macro) applying the **EXACT same `composeScaleUnits` operator twice**:
 1. Lossy observations at BOTH transitions:
    - Micro → Meso: `(2, 1)` and `(1, 2)` both map to `3`;
    - Meso → Macro: `(3, 2)` and `(2, 3)` both map to `5`.
 2. Non-constant guards at both levels (`mesoUnit.guard`: `2` vs `1`; `macroUnit.guard`: `5` vs `4`).
-3. Inhabited viable basin and `Unit.Triple.body` at `(2, 3)` (reading `5`), matching via
-   `macroScaleUnitBodyIff` and `macroScaleUnitKernelIffOfSites`.
-4. Pooled budget succeeds where individual site budgets alone fail at BOTH transitions:
+3. `Unit.Triple.body` of `mesoCoupling` holds at `(2, 3)` and the live viability kernel of
+   `macroUnit` at its reading `5`, matched by `macroScaleUnitBodyIff`.
+4. One `hold` move at each transition where a site's budget fails and the pool stays at its floor:
    - Micro → Meso: `(1, 1) —hold→ (0, 2)` drops micro 0 below its floor `1` and has individual
-     draw `1 > 0` supply, while pooled stock `2 ≥ 2` and pooled draw `1 ≤ 1` supply;
+     draw `1 > 0` supply, while pooled stock is `2 ≥ 2`;
    - Meso → Macro: `(2, 2) —hold→ (1, 3)` drops meso 0 below its floor `2` and has individual
-     draw `2 > 1` supply, while pooled stock `4 ≥ 4` and pooled draw `3 ≤ 3` supply.
-5. `macroProgressFromSites` derives `CanStep` directly from `mesoUnit.proc.step`.
-6. Both `mesoUnit` and `macroUnit` are `Retentive` `ScaleUnit Nat TokenAct Nat Nat` objects. -/
+     draw `2 > 1` supply, while pooled stock is `4 ≥ 4`.
+   At Micro → Meso this holds at the displayed move only: `PooledBudget microCouplingExact` is false
+   (`microPooledBudgetFails`; `give` draws `2` against supply `1`). At Meso → Macro `PooledBudget`
+   holds at every offered move (`mesoPooledBudget`).
+5. The macro process can step at reading `5`, by `macroProgressFromSites` and `mesoSiteDrivenGlue`.
+6. Both `mesoUnit` and `macroUnit` are `Retentive` `ScaleUnit Nat TokenAct Nat Nat` objects.
+
+Scope: the kernel equivalence is instantiated only at Meso → Macro. At the top level only `hold` is
+offered, so `macroUnit` is a self-loop on each positive reading (`macroStepIff`). `openMicroUnit` and
+`mesoUnit`, taken alone, have empty viability kernels because `give` can always drain them
+(`microKernelEmpty`, `mesoKernelEmpty`). The inhabited kernel is that of the closed top level only.
+The joint states at the top are pairs of meso readings, not four-tuples of micro stores. -/
 theorem threeLevelNestedScaleClosure :
     -- (1) Lossy observations at both transitions
     (microCouplingExact.horizon (2, 1) = microCouplingExact.horizon (1, 2) ∧
@@ -1148,7 +1270,7 @@ theorem threeLevelNestedScaleClosure :
     ((triple mesoCoupling (fun h => 5 ≤ h)).AsWhole ∧
       (triple mesoCoupling (fun h => 5 ≤ h)).body (2, 3) ∧
       ViabilityKernel macroUnit.proc (fun h => macroUnit.guard h ∧ CanStep macroUnit.proc h) 5) ∧
-    -- (4) Pooled budgets succeed where individual site budgets alone fail (BOTH levels!)
+    -- (4) One `hold` move per transition: one site's guard and budget fail, the pool is at its floor
     ((gluedProcess microCouplingExact).step (1, 1) .hold (0, 2) ∧
       ¬ openMicroUnit.guard (pairProj false (0, 2)) ∧
       ¬ openMicroUnit.draw 1 (pairLocalAct false (1, 1) .hold) ≤
@@ -1159,7 +1281,7 @@ theorem threeLevelNestedScaleClosure :
       ¬ mesoUnit.draw 2 (pairLocalAct false (2, 2) .hold) ≤
           mesoUnit.supply 2 (pairLocalAct false (2, 2) .hold) ∧
       AboveFloor mesoCoupling (1, 3)) ∧
-    -- (5) Macro progress derived directly from meso sites' own step relations
+    -- (5) The macro process can step at the reading of `(2, 3)`
     CanStep (macroProcess mesoCoupling) (mesoCoupling.horizon (2, 3)) ∧
     -- (6) Retentiveness preserved across both levels
     (mesoUnit.Retentive ∧ macroUnit.Retentive) := by
