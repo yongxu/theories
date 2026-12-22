@@ -48,6 +48,7 @@ extern crate alloc;
 pub mod ablate;
 pub mod ask;
 pub mod pool;
+pub mod probe_split;
 pub mod proofs;
 pub mod recognize;
 pub mod shift;
@@ -65,6 +66,13 @@ pub use ablate::{
     AblationStatus,
 };
 pub use pool::{Draft, DraftBody, Home, Pool, Shape, Sub, Tm};
+pub use probe_split::{
+    certify_fiber_split_que, compare_history_vs_memoryless, evaluate_deadline,
+    extract_coarsest_probe, extract_probe_frontier, obs_fiber, select_with_yuan_stance,
+    step_belief, three_layer_frontier, wall_purity_rank, BeliefState, BeliefTransition,
+    CoarseProbe, DeadlineAlert, DeadlineSpec, FrontierEntry, HistoryVsMemoryless,
+    ProbeFrontier, SelectedByStance, StanceError, StancePreference, WorldTrace, YuanStance,
+};
 pub use recognize::{Context, ContextEntry, Limits, MatchRule, Recognition, Report, Sigma};
 pub use proofs::{AnswerEvidence, Conjunct, Evidence, EvidenceError, Parts, Proofs, Shared};
 pub use shift::{
