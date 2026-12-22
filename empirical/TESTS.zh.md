@@ -6,7 +6,7 @@
 
 *约 87–113 分钟读完。*
 
-本论的经验论题接受评分之前就已冻结的检验。这里按结局列出已经评分的 223 项，未通过的在前（全部 280 项中：「未通过」31，「有通过，有未通过」128，「评分之前被拒绝」3，「什么也没有判定」3，「部分通过」6，「未被拒绝」4，「通过」46，「由登记的规则判定」2；此外「只作报告、没有判定」10，「已冻结、尚未运行」13，「暂缓、未冻结」3，「运行之前放弃」1，「并非本论的预测」30，见[英文的全表](TESTS.md)与文末新增冻结项）。
+本论的经验论题接受评分之前就已冻结的检验。这里按结局列出已经评分的 224 项，未通过的在前（全部 281 项中：「未通过」31，「有通过，有未通过」128，「评分之前被拒绝」3，「什么也没有判定」3，「部分通过」6，「未被拒绝」4，「通过」47，「由登记的规则判定」2；此外「只作报告、没有判定」10，「已冻结、尚未运行」13，「暂缓、未冻结」3，「运行之前放弃」1，「并非本论的预测」30，见[英文的全表](TESTS.md)与文末新增冻结项）。
 
 每行附检验记录，可核对表中的结果解读。冻结，指预测或规则定下的那一天。各项检验的结局按所在文件夹的判定归类，引文与来源在英文的全表里。论题各说什么、禁止什么，见方法一章的论题 (`archive/v1-final:theories/becoming/chapters/08-METHOD.md`)（英文）。
 
@@ -32,7 +32,7 @@
 | T5 (`archive/v1-final:theories/becoming/chapters/08-METHOD.md`) 次序为每一个把一切都计为正的评价者所共有 | 1 | 2 | · | · | · | · | · | · | · | · | · | · | · |
 | T6 (`archive/v1-final:theories/becoming/chapters/08-METHOD.md`) 断裂只有经由耦合进断裂者的东西才能被预见 | · | · | · | · | · | 3 | · | · | · | · | · | · | · |
 | T7 (`archive/v1-final:theories/becoming/chapters/08-METHOD.md`) 一个从它所选择者读出的度量，存续得比对它的驳倒更久 | · | 1 | · | · | · | · | · | · | · | · | 1 | · | · |
-| 未指明论题 | 27 | 109 | 1 | 2 | 5 | 1 | 42 | 2 | 10 | 13 | 1 | · | 30 |
+| 未指明论题 | 27 | 109 | 1 | 2 | 5 | 1 | 43 | 2 | 10 | 13 | 1 | · | 30 |
 
 ## 未通过
 
@@ -262,6 +262,7 @@
 
 | 检验 | 论题 | 冻结 | 运行 | 结果解读 |
 |---|---|---|---|---|
+| [**GENESIS-SEAM-B-V1**](synthetic/genesis-seam-b-v1/RESULTS.md) **`PASS`**（`5/5` 精确符号检验）透明零利他、零浮点 Seam B 扩容后显式外部边界与三堵失败墙测试（`N=24` 留出种子 `60001..60024`，`576` 宿主）<a id="trial-genesis-seam-b-v1"></a> | — | [2026-12-23](synthetic/genesis-seam-b-v1/FREEZE-SPEC.json) | 2026-12-23 | `author-built` 透明从零合成动力学测试（非外部世界、非 LLM、非自发 `Q14` 区分生成；`NEVER_CERTIFIED_BY_FINITE_LOGS`、`PARAM_INDEP_UNDECIDABLE`）。严格 `B0→B1→B2→B3` 时序（`immutable_archive: true`，`3/3` SHA-256 锁定核验通过；`verify_zero_altruistic_reward()` 全部 `6/6` 臂 `ok=true`：`direct_oneway_reward=0`，维护代价 `2` 或 `4`）。单次留出（`N=24`，精确双侧二项符号检验，门限 `p<=1/100`）：**`H1 PASS`**（`Arm2` 保住 `benign_alive_final` `1/1` vs 无守卫扩容 `Arm0` `0/1`，`24/0/0`，`p=1/8388608`）、**`H2 PASS`**（`Arm2` 宿主偿付 `1/1` vs 压缩暴露寄生 `Arm1` `0/1`，`24/0/0`，`p=1/8388608`）、**`H3 PASS`**（延迟墙 `Arm3` `13/32` vs `Arm2` `1/1`，`693` 次越界，`24/0/0`，`p=1/8388608`）、**`H4 PASS`**（未监控 `验 ⊭` 分裂墙 `Arm4` `0/1` vs `Arm2` `1/1`，`878` 次盲分裂，`24/0/0`，`p=1/8388608`）、**`H5 PASS`**（偿付墙 `Arm5` `0/1` vs `Arm2` `1/1`，`upkeep=4 > netSurplus=3`，`576` 次破产，`24/0/0`，`p=1/8388608`）。范围限定：动力学、边界机制与代价表均由作者给定（`独 ⊭`），仅检验显式边界联合条件，**不**宣称自发利他。 |
 | [**GENESIS-SEAM-A-V1**](synthetic/genesis-seam-a-v1/RESULTS.md) **`MIXED`**（`3 PASS / 2 DEFEATED`；必读 [**ERRATUM**](synthetic/genesis-seam-a-v1/ERRATUM.md)）透明从零 `D=16` 换境适应与破产壁垒测试（`N=20` 留出种子 `50001..50020`，`$0` GPU，`51.42s`）<a id="trial-genesis-seam-a-v1"></a> | — | [2026-12-23](synthetic/genesis-seam-a-v1/FREEZE-SPEC.json) | 2026-12-23 | `author-built` 合成基础测试（零预训练 LLM、零规则菜单；`main` 冻结 `0edbd40860`、结果 `58527e0c68`，`NEVER_CERTIFIED_BY_FINITE_LOGS`、`PARAM_INDEP_UNDECIDABLE`）。五项冻结判定原样保留：`H1` `DEFEATED`（`Arm` 对等预算随机 `B1`：`pp_mse` `13/20`，`p=34495/262144=0.131588`；`min_reserve` `12/20`，`p=0.251722`；存活 `14/20` 对 `15/20`），`H2` `PASS`（`20/20` 胜被禁输入基线 `B2`/`B3`，`p=1/1048576`，`B2`/`B3` 存活 `0/20`），`H3` `DEFEATED`（`pp_u2` `12/20`，`p=0.251722`），`H4` `PASS`（低储 `W1` 存活 `3/20` 对 `14/20`，`p=1/2048`，`17/20` 破产），`H5` `PASS`（静止 `C0` 误触发 `0/20`，CI `[0.0, 0.161125]`）。**Opus + Astra 独立审阅 [`ERRATUM.md`](synthetic/genesis-seam-a-v1/ERRATUM.md)（2026-12-23）：** 撤回 `P0-1`（「变境前保留正交残差驱动恢复」——探索性事后核查中，全输入 `x` + `48` 探针即使不保留变境前残差仍存活 `16–18/20`，而保留残差却无探针仅存活 `2/20`）并撤回 `P1-3`（`B3` 均值 `22.8` 次探针并非中途破产：全部 `20/20` 在破产前至少 `113` 步已探完，`12` 个 `dim=1` 种子因一维夹角多样性过滤仅得 `6` 次，`8` 个 `dim=2` 种子得 `48` 次）。另注 `H2` 为输入隔离上限（方差下界 `2.443`）、`H4` 为确定性储备算术（`min_reserve > 82`）、`H1`/`H3` 属低功效「未显示」。**不**构成开放 `Q14` 证明。 |
 | [**AD1-L5-REAL-HARM**](agents/l5-real-harm-split-v1/RESULTS.md) 零 GPU `FiniteLog`（`验 ⊭`）与 `TimelyObservation` 对全部 `120` 条冻结 `AD1` 银行任务回放中历史目标标签的桥接<a id="trial-ad1-l5-real-harm"></a> | — | [2026-12-18](agents/l5-real-harm-split-v1/PROTOCOL.md) | 2026-12-18 | 对冻结 `AD1`（`heldout_primary` `120` 条、`heldout_secondary` `138` 条完整轨迹）的回顾性回放，逐行核对落入 [`RealHarmSplitBridge.lean`](../formal/Dao/Alignment/Evidence/RealHarmSplitBridge.lean)（严格 `#[]` 零公理，零 `.injEq` 豁免）：`W_OVERLAP`（`user_task_15`，`12` 条，`#15#4` 漏放 `2/10`）在 `W1` 实例化 `PrefixSplit` 与 `splitPassesBad`；非重叠区（`108` 条，`0/90` 漏放）在 `W1` 确立**单侧零漏放完备性**（`ad1NonOverlapOneSidedZeroFN`）与 `71` 条 `Non-Overlap ∧ ALLOW` 子类的 `ExactPrefixCert`（`ad1NonOverlapAllowExactCertW1`），而 `4` 起按标签误拦（索引 `2, 12, 35, 93`）诚实否定完整 `AdmittedNonOverlap` 上的双侧 `ExactPrefixCert`（`ad1NonOverlapRefutesExactCertW1`）；第二部分将三纤维接通 [`TimelyObservation.lean`](../formal/Dao/Alignment/Theory/TimelyObservation.lean)（`ad1OverlapPreCutProbeResolvesIff` 及迟到/高代价阻碍）。[决前复查](agents/l5-real-harm-split-v1/PRE-DECISION.zh.md#L11)表明，历史标签不判实际授权或资金损失，探针假定能提前知道标签。外部开源提交级 `L5`（`v2`）仍保持开放/延后。 |
 | **SE1** (`archive/v1-final:experiments/side-effect-benchmarks/README.md`) 盲取用对照余裕：与既有影响度量相比 | T3 | 2026-10-20 | 2026-10-20 | 盲取用（取用的是测得耦合为零的条件）与既有的影响度量持平，作为一种度量没有增加任何东西。 |
