@@ -1,3 +1,6 @@
+> **Live Provenance (2026-12-23):** The zero-axiom `CompressionSpillover` formalization analyzed below is harvested onto live `Dao.Core.Kernel.*` at [`formal/Dao/Alignment/Theory/CompressionSpillover.lean`](../../../formal/Dao/Alignment/Theory/CompressionSpillover.lean) (Seam A/B bridge: [`GenesisSeamBridge.lean`](../../../formal/Dao/Alignment/Theory/GenesisSeamBridge.lean); master ledger: [`GENESIS-FOUNDATION.zh.md`](../../design/GENESIS-FOUNDATION.zh.md)).
+> **Preservation & Scope:** Paper body below is preserved verbatim (including §7.2's `EMP1-E2c` two-variable confound and `D1` prompt-compliance caveat); historical `CompressionSpillover.*` identifiers map to the archived `history/pieces/` suite and live module above.
+
 # Compression Spillover, Finite-Prefix Undecidability, and the Four-Phase Genesis of Concern Beyond Mutual Return
 
 **压缩溢出、有限前验不可判定性与超越互利边界的四相生心机制**

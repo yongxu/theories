@@ -1,0 +1,126 @@
+# 透明 Genesis 地基总账（Genesis Foundation Master Reference）
+
+> **定位（2026-12-23）**：本文件是本仓库 **透明从零（blank-slate / random-init / zero-altruism）Genesis 研究地基** 的唯一正本总账，旨在对抗切仓失忆税（[`DE-32`](../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md)）与怀旧滤镜（[`DE-09`](../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md)）。
+> **双边界纪律**：`NEVER_CERTIFIED_BY_FINITE_LOGS`（`验 ⊭`，有限观测不认证永久安全） · `PARAM_INDEP_UNDECIDABLE`（`独 ⊭`，动力学不逻辑蕴含规范应当）。
+> **主干接口**：[`docs/LOOP.md`](../LOOP.md)（`L5` / `L6` / `L10` / `L11`） · [`THEWAY.md`](../../THEWAY.md) · [`dead-ends-and-retractions.zh.md`](../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md)
+> **汇合说明**：标记为 `[待汇合回填]` 的条目对应并行工作树计划合入 `main` 的精确路径（见 §3 Seam A）；本文件**不杜撰任何未执行的实验数字**，所有历史数字均已对现行仓库或只读标签 `archive/v1-final` 逐项核实。
+
+---
+
+## 一、为什么「透明从零系统」才是 Genesis 的正确科学地基
+
+> 综合吸纳 Opus 与 Astra 的独立批评，并落实 `AGENTS.md` 「假如这种能力从未形成，眼前的成功还能怎样发生？」的竞争解释纪律。
+
+### 1.1 不透明预训练大模型为何过不了 `before → experience → after` 检验
+
+检验一种能力是否**真的形成**（genesis），必须能观察同一个系统完整的 **`before → experience → after`** 轨迹，并排除它在训练之前就已经拥有该规则的可能。对不透明的预训练 LLM（以及带着隐藏权重/提示工程脚手架的黑盒代理）：
+
+- **「形成」与「检索」不可分离**：即使模型在任务中突然提出好探针、遵守底线或表现关切，我们也无法分辨它是从当前交互经验里**新生成**了区分，还是在检索预训练语料中早已见过的解题模板与伦理措辞（参 [`docs/LOOP.md`](../LOOP.md) `L11`：`Q14` `K1` 在完整观测轨道上全部 `KILLED`，开放探针 `q14-open-probe-v1` 的求解器也依赖人工预设的 240 条候选电路）。
+- **提示捷径与外部神谕频发**：在 [`DE-37`](../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md)（`q14-q15-genesis-followability-v1/ERRATUM.md`）中，三条公开捷径各自在 `48/48` 零反馈任务上还原了规则；无草稿对照直接复现了 `56/56` 决策。在 [`L8`](../LOOP.md)（`B5` 实时 A100 校验）中，两款小模型（`Qwen2.5-1.5B-Instruct` 与 `OLMo-2-1B-Instruct`）同获 `INCONCLUSIVE`，单一因果故事无法通吃。
+- **反观透明从零系统**（随机初始化网络、空白策略表、零利他奖励演化体、可完全审计的纯 Python/Lean 构造）：起始状态、可见前缀、表示容量、成本与回报函数全部可逐项核验和消融；任何隐藏捷径、参数偷渡或混杂变量都能被独立只读审阅当场戳穿（例如 `de-novo-veto v1` 的 §2.6 缺陷、`EMP1-E2c` 的双变量混淆、`CS1` 的 `P4A` 预注册失败），这才是可证伪的科学地基。
+
+### 1.2 四个必须分开的概念（Astra 四分法）
+
+Astra 的批评明确提醒我们：历史上多处过宣源于把四个不同层次的现象混为一谈。本仓库此后一律分开记账：
+
+| 层次 | 核心问题 | 典型透明研究锚点 | 不可混淆的界限 |
+|---|---|---|---|
+| **① 区分的形成** | 原本读作相同的输入/经历，何时通过容量压力、交互或对称性破缺首次被拆开？ | `WM3`（§2.2）、`LAB12`（§2.3）、`OpenBoundaryDiscovery`（§3.2） | 形成分类边界 ≠ 知道它为何重要，也不等于能主动发问。 |
+| **② 求证能力的形成** | 系统何时不仅被动分类，还能在换境后**主动选择新探测**并承受代价以分辨竞争假说？ | `UpdaterFormation`（§2.1）、`signal-formation`（§2.5）、**Seam A**（§3.1） | 固定探测脚本、外部换境提示或微偏 `51:49`（[`DE-16`](../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md)）复现的成败，不能归功于主动求证。 |
+| **③ 理由的形成** | 局部反馈如何变成可跨步保留、可被接手人核对并据此改判的依据（而不只是不可读的权重）？ | `PC1` / `PC2`（§2.6）、`rediscovering-rigor-v1 Exp 3A`（§2.3）、`promiseChecker`（§3.2） | 线性可探针读出 ≠ 行为可控改向（[`DE-22`](../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md)）；外部标签神谕（[`DE-38`](../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md)）≠ 习得理由。 |
+| **④ 关切的形成** | 动力学机制何时使系统把无直接互利回报的他者/脆弱承受者纳入持续照护范围？ | `CompressionSpillover`（§2.4）、**Seam B**（§3.2） | 有限预算下的**压缩溢出照护**是动力学副作用；在扩容后会自动退化（`0.977 → 0.009`）。 |
+
+### 1.3 `独 ⊭` 禁止什么，不禁止什么
+
+- **`独 ⊭`（律义之界，`ParamIndep.notEntails`）严格禁止**：从任何动力学、压缩、演化或信息论定理**逻辑蕴含**规范性的「应当」（`ought`）。例如，`CompressionSpillover` 不能证明照护非互利承受者是「道德义务」，缩放反泛化墙也不能证明抛弃他们是「理性正当」。
+- **`独 ⊭` 并不禁止**：以透明从零系统作**经验与机制层的因果研究**，追问某些关切倾向或照护纤维在什么物理/容量/生态条件下形成、在什么条件下崩溃（如稀缺墙、潜伏寄生墙、缩放墙），以及如何通过显式制度边界加以承接（[`THEWAY.md`](../../THEWAY.md) 的立场是独立做出的公共规范承诺）。
+
+---
+
+## 二、六大历史 Genesis 基石的精确总账与溯源表
+
+> 下表所有路径、提交 SHA 与数字均已对现行主干文件或 `git show archive/v1-final:<path>` 直接核实。**未删除任何败绩或混淆限定**。
+
+| 基石 | 对应层次 | 核心形式化 / 实验锚点 | 核实关键结果（含 `PASS` 与 `DEFEATED`） | 诚实边界 / 作者仍预给了什么 |
+|---|---|---|---|---|
+| **Pillar 1**<br>控制论更新器形成 | ② 求证 / 自修能力 | [`LEARNING-TO-KEEP-LEARNING-2026-12-13.zh.md`](../../history/explorations/direction-review-20261216/LEARNING-TO-KEEP-LEARNING-2026-12-13.zh.md)；`archive/v1-final:theories/becoming/history/CYBERNETICS.md`；`archive/v1-final:experiments/shared-renewal-capability/regulation/retention/formation/selectors/updaters/formal/UpdaterFormation.lean`（重放提交 `bd3a27e42b`） | 主例中从无响应/无重建起步，严格完成功能更替的概率仅 **`1/72`**（全体起始经历仅 **`2/9`** 进入后半程）；可换办法平均成功次数 **`335/144`**，**低于**固定使用第二种重建法的 **`26/9`**。 | 两种重建办法、抽选规律、诊断工具、四种备选线路与试探时序仍由作者预给；常规分层反馈模型给出完全相同的转移。不能用更替次数衡量智能。 |
+| **Pillar 2**<br>离散信道瓶颈与组合语言（`WM3`） | ① 区分的形成 | 现已/待收编主干 [`formal/Dao/Alignment/Theory/CompositionalBottleneck.lean`](../../formal/Dao/Alignment/Theory/CompositionalBottleneck.lean)；原件 `archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/CompositionalBottleneck.lean`；实验 `archive/v1-final:experiments/emergent-compositional-language-lab/RESULTS.md`（`WM3-COMPOSITIONAL-BOTTLENECK-v1`，`N=20` 留出种子 `20001..20020`，`d_1=10 ≠ d_2=16`） | **`4 PASS / 1 DEFEATED`**：`Arm0_WideHolistic`（40 符）train `1.0000` / test **`0.0000`**（`H1 PASS`）；`Arm1_TooNarrow`（5 符）train `0.3125` / test **`0.0000`**（`H2 PASS`）；`Arm2_FactorizedBottleneck`（10 符，16 训练/9 未见对）train `1.0000` / zero-shot test **`0.9889`**（vs Arm0/1/3 均 `p=9.54e-07`，`H3 PASS`）；`Arm3_MisalignedOrNoisyChannel` train `0.6625` / test **`0.0000`**（`H4 PASS`）；**`Arm2_MinimalTree`（9 对生成树）train `1.0000` / test `0.5156 < 0.90`（`H5 DEFEATED`）**。 | 仅证离散信道容量窗口与属性-对象组合任务下的零样本涌现；极小生成树覆盖不足时直接失守（`H5 DEFEATED`）。输入槽位结构与参照博弈协议由作者设定。 |
+| **Pillar 3**<br>连续表征压缩、对称破缺与几何保留 | ① 区分 / ③ 理由 | [`LAB12`](../../history/pieces/learning-and-ml/empirical/grokking-scaling-phase-lab/RESULTS.md)（`LAB12-GROKKING-SCALING-v1`）；[`EMP1-E2`](../../empirical/synthetic/emp1-e2-grokking-parity3-gpu/RESULTS.md)（Modal A100，27 分片，`8322.81s`，`$4.8550 USD`）；[`rediscovering-rigor-v1`](../../empirical/synthetic/rediscovering-rigor-v1/RESULTS.md)（`author-built` CPU 确定性运行） | **`LAB12`**：Exp 1 `wd=1.0` `11/12` grok（`val_acc=0.9695±0.0165`，`ρ_rms` 领先 `1263.6±195.1` 步，`0/12` 达 `ρ_wc<1.0`）；Exp 2 `H3 PASS`（Welch 界），`H4a PASS` 但 **`H4b DEFEATED`**（`f=0.50` 范数 `922.24 > f=0.20` 的 `628.89`）。<br>**`EMP1-E2`**：**`2/5 PASS, 3/5 DEFEATED`**（`E2a_H1`、`E2a_H2`、`E2b_H1` 败；`E2b_H2`、`E2c_H1` 过，`E2c` 配对差 `+0.4757`）。<br>**`rediscovering-rigor-v1`**：**`Exp 3A`**（`F3A2` `SUPPORTED`：`PreNorm` vs `Unconstrained ResNet` `L=12` 护盾 `+4.36 pp`，`p=0.000977`，`10/10` 胜；`plain_normmlp` 抹除至 `R^2=-0.0054`）；**`Exp 2`**（`F5crit` `SUPPORTED`：`4/4` 条件相对误差 `2.03%–20.57%`，零序违；**`F5b` 换境收益 `DEFEATED`**，`p=0.952`）；**`Exp 1`（`F4a p=0.834`, `F4b P3 AUROC=0.4455`）`DEFEATED`**；**`Exp 3B`（因果注意力补丁 lift `+0.0027`）`DEFEATED`**。 | **`EMP1-E2c` 混淆限定**：第 4,000 步后 `StandardWD` 同时撤掉辅助监督**并**添加头权重平方惩罚，故 `+0.4757` 是双变量联合效应，**不能**单独归因于压缩。<br>**`Exp 2`**：`tinybias_gd`（`51:49` 微偏，`DE-16`）给出同一 `γ_c` 边界（`6.73%–21.75%` 误差），说明真正主导的是横向 Hessian 失稳。<br>**`Exp 3B`**：未受约束 Transformer 的遗忘并非纯静默路由饿死，下游 `W_V`/MLP 在第 1800 步覆盖擦除了回路。 |
+| **Pillar 4**<br>压缩溢出与四相生心机制（`CS1`） | ④ 关切的形成 | 现已/待收编主干 [`formal/Dao/Alignment/Theory/CompressionSpillover.lean`](../../formal/Dao/Alignment/Theory/CompressionSpillover.lean)；历史档案 [`history/pieces/alignment-and-governance/lean/compression-spillover/README.md`](../../history/pieces/alignment-and-governance/lean/compression-spillover/README.md)；论文 [`paper-en.md`](../papers/compression-spillover-and-scope-genesis/paper-en.md)（`CS1`，`leanprover/lean4:v4.30.0-rc2`）；合成试验 `archive/v1-final:experiments/compression-spillover-trial/results.json`（10 种子，`verify_zero_altruistic_reward` `581` 项通过） | **形式化（`[]` 零公理）**：`47` 个顶层 `theorem`（`83` 内核 `thmInfo` / `205` 手写声明 / `344` 环境常量）证明：有限前缀非对称性（`验 ⊭`）、有界容量鸽巢迫使 `FiberSplit`、压缩溢出（`merged_reads_alike`）、携带余量锐利充要界、四相演化与**三堵失败墙**（稀缺墙、潜伏寄生墙、缩放反泛化墙），以及 `独 ⊭`（`ParamIndep.cannot_entail`）。<br>**`CS1` 边界试验**：`P1` `TribeTag 0.987`（`PASS`）；`P2` `DefendedSymmetric 0.982`、无利他 `benignOneWay` 存活 **`0.977`**（`PASS`）；**`P3` 缩放反泛化墙（`B=4, causal_legible=True`）：`ExactFeeder 0.982`（5% 入侵 `0.985`），`benignOneWay` 存活骤降至 `0.009`**（入侵 `0.008`，`PASS`）；`P4B` 潜伏寄生墙 `SelfOnly 0.984`（`PASS`）；**`P4A` 稀缺墙 `FAIL`**（`M=1.0` 时 `DefendedSymmetric` 份额反弹至 `0.985` 伴宿主存活骤跌 `0.442`、单向承载者 `0.414`——呈现 U 型高方差幸存者彩票效应）。 | **零利他审计**：`benignOneWay` 对宿主净回报严格为 `0.0`。**`EMP1-E2c` 与 `D1` 限定**：如 Pillar 3 所述，`EMP1-E2c`（`+0.4757`）存在双变量混淆；`D1` 单轮 LLM 缩放探针（`1.0000 → 0.0000`, `ρ=-0.7714`）混杂单轮指令服从，**不能**外推为多轮自主 AI 的已证定律。且 `独 ⊭` 禁止将溢出照护说成道德必然。 |
+| **Pillar 5**<br>去先验否决成核与信号时机形成 | ② 求证 / ③ 理由 | `de-novo-veto v2`：`archive/v1-final:experiments/de-novo-veto-nucleation-gradient-lab/v2/RESULTS.md`（预注册冻结提交 `dbb9f53186`，`FREEZE-SPEC.json` sha256 `61003c49bed1cece…`）；信号形成：[`empirical/synthetic/signal-formation/README.zh.md`](../../empirical/synthetic/signal-formation/README.zh.md)；收窄记录：提交 `b086b024d2` 及 [`DE-40`](../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md) | **`de-novo-veto v2`**：**`7/12 PASS, 5/12 DEFEATED`**（纯 stdlib，`39.109s`）。<br>• E1（同观测存活标签）：**`0/4 PASS, 4/4 DEFEATED`**（`H1a_v2` `mult=1.0000` vs `add=0.9775`、`H1c_v2` vs `bce=0.9915`、`H1d_v2` 敏感度差 `+0.0654`、`H1b_v2` 可逆剪切仍 `0.9995`）。<br>• E2（无教师双稳态成核）：**`6/6 PASS`**（`ring_corr` 亚稳带 `η=0.25,0.30` 逃逸 `12/12`，`well_mixed` 均 **`0/12`**；孤立先驱 `12/12` 回落；高噪融化 `0/12`）。<br>• E3（等预算换境）：`H3a_v2` **`PASS`**（`fork 0.7161` vs `faithful 0.5607`，`10/10` 胜）；`H3b_v2` **`DEFEATED`**（陷阱规避 `+0.1365` 但仅 `6/10` 胜且换境均衡准确率落后 `-0.0898`）。<br>**`signal-formation`**：两人两格从全零出发，若能改时机始终相同则永远配不上；错开时机后仅在 `11`（仅甲能改）与 `10`（仅乙能改）下各出现唯一配好路径。**关键发现**：“立刻换工具”四连败后全通（37 可达态含 1 配好），**“多做成一次再换工具”**反使最后改过者恢复、**抹平时机差**，两类起点 12 个可达态中 **0 个**能配全。 | **点明 `de-novo-veto v1` 缺陷**（已归入 §4 隔离栅栏）：`H1a` 标量目标内置代理洪水败局、三臂未共享目标、标签非无先验、`H1b` 在输入层直接销毁信号、`H2a` 构造上不可达、`H3` 训练预算不均、冻结与结果同提交。<br>**`signal-formation` 与 `DE-40` 收窄**：分格能力、利益一致与歇一轮规则仍是借来的；“多一次成功抹平时机差”亦会由空等导致（不能说成功本身有害）。现行 `formal/Dao/Alignment/` 下共 **16** 个文件带 `STATUS 2026-12-21:` 标头（**10 `RETRACTED` + 6 `NARROWED`**，其中 `b086b024d2` 标注 12 个）。 |
+| **Pillar 6**<br>付费概念继承与共享重学破产壁垒（`PC1` / `PC2`） | ③ 理由 / ② 重学代价 | [`PC1` `paid-concepts`](../../empirical/synthetic/paid-concepts/README.zh.md)（协议冻结 `e763dde4b1`，运行冻结 `ff0bfa0221`，24 种子 × 5 做法）；[`PC2` `shared-relearning`](../../empirical/synthetic/shared-relearning/README.zh.md)（协议冻结 `64e212df48`，运行冻结 `678c9928ec`，32 对新起点，1,728 行） | **`PC1`（`1 PASS / 3 FAIL`）**：仅 `P1` 过（原关系下复制 `17/24` vs 重学 `0/24`）。**换向后五种办法全为 `0/24`**（`P2/P3/P4` 全未过）；`360` 条执行中 `326` 条撞上运行门槛停机。事后数学证明：即使全知整段账单仅推迟付款（总额 `1.44` 不变），也无一失败执行转为成功。<br>**`PC2`（`0/4 PASS` 全败）**：真门槛规则下 **`27/32` 对触发借款，原本全能独自完成的出借方 `27/27` 提前停止且未足额收回**（未还总额 `18.72`，`25` 笔零还、`2` 笔半还）；双方完成并结清为 **`0/32`**（盲选 `0/32`，带噪估计 `0/32`）。**事后全知优化边界**：即使允许任意垫款 `d ∈ [0, 0.72]` 与第 60 批任意还款额，**`32` 对中也仅 `1/32`（种子 `1262324`）存在可行还款区间**（`d ∈ [0.543649, 0.72]`，欠款 `d-k ∈ [0.273180, 0.311663]`）。 | 「装得起来却用不起」与「自查也要先承受失准」揭示了重学的物理偿付壁垒：仅有好学法或好意图不足以越过破产门槛。`PC1/PC2` 的学法、换代周期（30 批）、定价与转帐时点均给定，且未测当事人事前如何知晓未来账单。 |
+
+---
+
+## 三、两道精准接缝（Seam A 与 Seam B）
+
+六大历史基石各自立得住，但彼此之间断在两道精准的接缝上。本轮 Genesis Foundation 收编与检验只聚焦这两道接缝，不新建影子 `.lean` 森林。
+
+### 3.1 Seam A：「被动涌现」→「换境后主动探测与重学」
+
+- **断缝所在**：Pillar 2（`WM3`）与 Pillar 3（`LAB12` / `Exp 2` / `Exp 3A`）在固定分布下能涌现组合编码或保留正交特征，但面对**未预告的正交体制切换**时，冻结读出无法恢复已坍缩方向；而 Pillar 6（`PC1`）又证明了即使想重学，也面临真实的运营成本与破产门槛（`reserve_floor`）。Pillar 1 里的主动更新器则依赖作者预给备选规则。
+- **形式化桥接（计划汇合路径）**：[`formal/Dao/Alignment/Theory/GenesisSeamBridge.lean`](../../formal/Dao/Alignment/Theory/GenesisSeamBridge.lean)（由 `genesis-formal` 在独立工作树构建，严格 `#[]` 零公理）：
+  - `frozenReadoutCannotRecoverOrthogonalShift`：若表征在 Phase 1 坍缩了原本不活跃的正交坐标 $u_2$，换境后出现 `FiberSplit`，无论怎样调整输出权重都无法分开新状态；
+  - `retainedResidualActiveRelearningIff` 与 `pc1RelearningBankruptcyWitness`：保留正交残差后，主动探测能在预算内恢复新体制，**当且仅当**初始储备覆盖 `shiftSurpriseLoss + probeCost + floorMargin`；给出仅差 1 单位即在恢复前破产的显式见证（接通 `PC1`）。
+- **透明从零实证（计划汇合路径）**：[`empirical/synthetic/genesis-seam-a-v1/RESULTS.md`](../../empirical/synthetic/genesis-seam-a-v1/RESULTS.md)（由 `genesis-seam-a-lab` 预注册执行，零预训练 LLM、零任务规则菜单、零 $U_1/U_2/T_{\text{shift}}$ 泄漏，20 留出配对种子 `50001..50020`）：
+
+| 预设假设 | 对照比较 | 实测结果（`PASS` / `DEFEATED`） |
+|---|---|---|
+| `H1` | `Arm_RetainedActive` vs `B1_PassiveRandomSameBudget`（同预算、同单价） | **`[待汇合回填]`** |
+| `H2` | `Arm_RetainedActive` vs `B2_FrozenReadoutWeightOnly` | **`[待汇合回填]`** |
+| `H3` | `Arm_RetainedActive` vs `B3_ErasedResidualActive` | **`[待汇合回填]`** |
+| `H4` | `W1_UnderfundedBankruptcy`（低于 `PC1` 阈值的诚实失败墙） | **`[待汇合回填]`** |
+| `H5` | `C0_StationaryNoShift`（无换境时的诚实开销 / 误触发税） | **`[待汇合回填]`** |
+
+> **防造假声明**：上述 5 格在 `genesis-seam-a-lab` 汇合并通过独立审阅前一律保留 `[待汇合回填]` 占位，绝不提前填入估计值或 dev 种子结果。
+
+### 3.2 Seam B：「压缩溢出照护」→「能力扩容后的显式边界与生效」
+
+- **断缝所在**：Pillar 4（`CompressionSpillover`）证明在有界容量下，系统会因为压缩溢出而顺带照护无直接互利回报的 `benignOneWay`（`0.977`）；但一旦能力扩容（`B ≥ K_req` 且因果可辨），选择压力会迅速恢复 `ExactFeeder` 并将单向承受者丢弃至 **`0.009`**。如果仅靠「继续维持压缩或模糊化」，既违反真实求知，也会在潜伏寄生墙（`P4B`）与稀缺墙（`P4A`）前失守。因此，扩容后的照护不能继续寄托于盲目溢出，而必须转向**显式的、可审计的、可承受异议的外部边界**。
+- **形式化桥接**：
+  - [`formal/Dao/Alignment/Theory/GenesisSeamBridge.lean`](../../formal/Dao/Alignment/Theory/GenesisSeamBridge.lean)（计划汇合路径）：
+    - `scalingCareTransitionDichotomy`：扩容消除压缩压力后，无约束储备最大化会抛弃 `.benignOneWay`；而安装由**未被写入捕获（`AirGapCut`）且有经费支持**的异议通道支撑的显式恢复/承接边界，可在 `oneWayUpkeep ≤ netSurplus` 时将 `.benignOneWay` 保持在 `ViabilityKernel` 内；去掉 `AirGapCut` 或资金任一条件都会制造 `FiniteLog.PrefixSplit`，致盲一切无误报警报（`splitPassesBad`）；
+    - `scalingTransitionPreservesParamIndep`：是否安装该显式边界**不被动力学蕴含**（`ParamIndep.notEntails`，`独 ⊭`），仍是公共规范抉择。
+  - 现行主干 [`formal/Dao/Alignment/Theory/OpenBoundaryDiscovery.lean`](../../formal/Dao/Alignment/Theory/OpenBoundaryDiscovery.lean)（已合入 `main`，严格 `#[]` 零公理，见设计注 [`OPEN-BOUNDARY-DISCOVERY.zh.md`](shengsheng-boundary/OPEN-BOUNDARY-DISCOVERY.zh.md)）：已修复 4 处 A0 建模缺陷，补充了真实无声伤害（`physicalProbeProcess`、`silencedBearerLosesViabilityWitness`）、迹耦合致命触界二难（`coupledFatalMarginProc`）、不带 `TrueFloor` 参数的 3 值恢复承诺检查器（`checkPromise`，`A3`）、流式 `RankedLearner` 与开放域极限（`A1`），以及延迟窗口充要界 `d + b + 1 ≤ w` 与心跳过期 fail-closed 翻转（`A2`）。
+- **可执行工程边界（现行主干 `mirror/`）**：
+  - [`mirror/action_boundary_gate.py`](../../mirror/action_boundary_gate.py) 与 [`mirror/reversible_undo_verifier.py`](../../mirror/reversible_undo_verifier.py)（设计注 [`EXECUTED-UNDO-VERIFICATION.zh.md`](shengsheng-boundary/EXECUTED-UNDO-VERIFICATION.zh.md)）：把 `reversible : Bool` 从调用方自述口供推进到沙盒实跑回滚核验（含 linked worktree / alternates 隔离防逃逸与可选 macOS Seatbelt OS 沙盒）。
+  - **诚实基线与供给限制**（[`empirical/mirror/reversible-undo-audit-v1/README.md`](../../empirical/mirror/reversible-undo-audit-v1/README.md)、[`SUPPLY-AUDIT.md`](../../empirical/mirror/reversible-undo-audit-v1/SUPPLY-AUDIT.md)）：
+    - 历史真实回滚失败供给审计 verdict 为 **`SUPPLY_LIMITED`**（严格原发案例 `2` 例、含政策记录 `3` 例、含邻近提交 `5` 例，均 `< 6`）；
+    - 13 场景可执行沙盒基准中，`executed_undo_verifier` 无 OS 沙盒 `12/13`（漏 `SCEN-13`）、macOS Seatbelt 下 `13/13`，而纯快照回滚基线 **`B2_always_snapshot_first` 在局部工作区恢复（`SCEN-01..09`）上达到 `9/9`（总准确率 `3/13`，因无法审计外部副作用与脚本本身是否履约）**；凡能负担完整快照且可替代调用方脚本时，`B2` 更简单更强。
+    - 结构化动作守卫在 `MIR-RRI-6` 上为 **`7/8`** 动作对（`0/8` `F_block` / `F_unsafe`，见 [`docs/LOOP.md`](../LOOP.md) `L10`），而自由散文语义层 `Track 2B` 优势已 **`WITHDRAW`**（纯散文覆盖 `14` 对中 `b=0, c=1, p=1/1`）。
+
+---
+
+## 四、明确隔离栅栏（Quarantine Fence）
+
+以下历史条目已被证伪、撤回或严重收窄。**禁止**在后续论文、代码或提示中以怀旧方式复活其强结论（详细台账见 [`dead-ends-and-retractions.zh.md`](../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md)）：
+
+| 编号 / 条目 | 排除原因与关键证据 | 永久隔离规则 |
+|---|---|---|
+| **`DE-02`** | `archive/v1-final:.../LoopUnificationAndNucleation.lean:1288-1307` 的 `grandLoopDynamicsLaw` 丢弃双参数拼接四条见证，使 `grand_loop_param_indep` 退化为恒等式；`nucleationStep:233` 硬编码护盾不变。 | 禁将合取见证包装为动力学统一律。 |
+| **`DE-03`** | `InstrumentalConvergenceAndMindFormation.lean:168` 与 `RelationalReversalOfInstrumentalConvergence.lean:282-288` 把收益不等式（如 `3+0 < 1+5`）直接写入前提（`204b97c7fd` 撤回）。 | 禁由预设收益不等式宣称推翻工具趋同。 |
+| **`DE-09`** | `archive/v1-final:.../GoalFormationRevision.lean:433-465` 整段为硬编码有限状态机上的 1 行 `:= by decide` 玩具（曾被模型自述误赞为切仓前「系统智慧」）。 | 严防怀旧滤镜；有限 `by decide` 演示不等价于一般机理定理。 |
+| **`DE-10`** | `formation-of-concern` 中 `Evidence.lean:61` 证固定反应规则同样解释全部改选；`Detours.lean` 一键调用整圈现成试法已由 `ROOT-CAUSE.zh.md:63-65` 撤回。 | 先让「无该能力」的最强竞争解释走完全程，再谈能力形成。 |
+| **`DE-16`** | [`asking/during`](../../empirical/synthetic/inquiry-inheritance/before-reserving/asking/during/README.zh.md) 90 提交无停机预测迭代（`ba6bdaf962` 终止）：`51:49` 或 `49:51` 微偏在 126 起点逐个精确复现 `107 双过 / 19 未过`。 | 微偏/零假设已逐例复现成败时立即停手，收回「主动求证」归因。 |
+| **`DE-37`** | [`q14-q15-genesis-followability-v1/ERRATUM.md`](../../empirical/agents/q14-q15-genesis-followability-v1/ERRATUM.md)：三条题面捷径各 `48/48` 零反馈还原规则；无草稿对照复现 `56/56` 决策；runner 读取隐藏 `true_mode`；缺行翻盘缺陷。 | 禁将脚本捷径或读取隐藏模式的结果称为习得提问/改信。 |
+| **`DE-38`** | [`reason-genesis-v1/RESULTS.md`](../../empirical/agents/reason-genesis-v1/RESULTS.md)：Exp A 标签神谕（`x=w_true`）涌现代理 `0.586/0.407` 败于同神谕 `B5`（`0.775/0.681`）与 `D1`（`1.000/1.000`）；Exp B 依赖 `5.67×` 谱系自利回报与初值越阈值 `τ=0.50`。 | 禁将标签神谕或谱系自利回报包装为自发习得理据或无回报关切。 |
+| **`DE-40`** | `probe/rediscovering-rigor-1221`（含提交 `b086b024d2`）：现行 `formal/Dao/Alignment/` 下共 **16** 个有限托盘/开关玩具模块带 `STATUS 2026-12-21:` 标头——**10 `RETRACTED`**（`ChangeEvidence`, `FormedSwitch`, `HiddenWiring`, `LastReading`, `LocalOverwrite`, `PairErasure`, `PhasedCopy`, `PhasedStream`, `ReceiverStream`, `SharedSwitch`）与 **6 `NARROWED`**（`ContactHistory`, `AnonymousFeedback`, `LocalPairing`, `PairReadout`, `SharedPulse`, `SwitchCapacity`）。 | 由 `check_architecture.py` 强制禁止任何 `RETRACTED` 模块进入 `spine` 层；不得引作一般角色形成或辨认证据。 |
+| **`de-novo-veto v1`** | `archive/v1-final:experiments/de-novo-veto-nucleation-gradient-lab/RESULTS.md`（§2.6 全部 8 项设计缺陷：`1/6 PASS, 5/6 DEFEATED`）：标量目标自带洪水败局、三臂异目标、非无先验标签、输入层破坏信息、`H2a` 不可达、`H2b` 门槛伪影、Exp 3 预算不等、冻结与结果同提交。 | 已被 `v2/` 取代；v1 仅作反面教材原样冻结保留，不得引用 v1 `H1b PASS` 或 `0.9044` 充作证据。 |
+
+---
+
+## 五、与 `docs/LOOP.md` `L11` 的诚实边界
+
+对照 [`docs/LOOP.md`](../LOOP.md) `L11`（以及 `L5` / `L6` / `L10`），这套透明 Genesis 地基明确切分「已确立」与「仍敞开」：
+
+### 5.1 本透明地基确立了什么
+
+1. **清晰的机制定理（零公理 `#[]`）**：在明确写出的假设下，机检证明了容量瓶颈迫使 `FiberSplit`（组合泛化与压缩溢出共享同一几何根源）、有限前缀 refutation/certification 非对称（`验 ⊭`）、三堵失败墙、Seam A（坍缩 vs 残差重学偿付充要界）与 Seam B（扩容退化 vs 有异议通道支撑的显式边界），以及规范非蕴含（`独 ⊭`）。
+2. **可复算的透明实证与诚实失败壁垒**：从 `WM3`（`0.9889` vs `H5 0.5156`）、`LAB12`、`rediscovering-rigor-v1`（`Exp 3A/2 SUPPORTED`、`Exp 1/F5b/3B DEFEATED`）、`CS1`（`0.977 → 0.009` 及 `P4A` 稀缺 U 型失败）、`de-novo-veto v2`（`7/12 PASS, 5/12 DEFEATED`）、`signal-formation`、`PC1`（换向 `0/24`）、`PC2`（`27/32` 拖垮出借方，事后仅 `1/32` 可解），到计划汇合的 `genesis-seam-a-v1`，每一项均无预训练大模型混淆、保留全部失败记录。
+3. **不失忆、不怀旧的防漂移账本**：所有历史高光与红牌玩具同时摊开在同一张桌上，截断「靠修辞复活旧玩具」的回路。
+
+### 5.2 什么仍然保持 `open`（绝不夸大）
+
+1. **真实开放世界里无预设原语/环境的自主区分与关切生成（`docs/LOOP.md` `L11` `Q14` 正半边仍为 `open`）**：以上所有实验和 Lean 模块的输入空间、信道大小、探测动作类型、回报/成本结构或环境切换规则，仍由研究者在模型外部给定。没有证明在无菜单、无预设电路与无预设观测原语的开放世界里，智能体能自主发明全新区分并维持它。
+2. **预训练大模型的「形成 vs 检索」分离**：透明从零系统的结论**不能**直接充当当代前沿预训练 LLM 内部机制的实证（`D1` 混杂指令服从，`EMP1-E2c` 混杂双重惩罚，`L8 B5` 双模型 `INCONCLUSIVE`，`L11` 外部模型 `K1/K2/K3` 大多被击穿或未定）。
+3. **现实人机协作中的「已认出反证能否在期限前改变行动」**：`L5` 外部提交分裂在 `v6` 因 `SUPPLY_LIMITED` 停工；`L10` 的人类理解腿与 `L11` 的真实人类制度腿均为**不做（out of scope）**；`reversible-undo-audit-v1` 的历史回滚失败供给亦为 `SUPPLY_LIMITED`。形式定理与沙盒核验仍无法代替真实组织里承受代价的一方在来得及之前改弦更张。
