@@ -181,6 +181,8 @@ def _evaluate_single_obligation(
         violations.append({**base, "reason": "TRIGGER_TIME_AFTER_CLOCK"})
     elif discharged_at_v is not None and (
         discharged_at_v > clock_v
+        # Intentional parity with CompatCore.lean / _shengsheng_compat.py:
+        # discharging AT deadline is allowed (<=), while remaining active AT deadline breaches (<).
         or discharged_at_v > deadline_v
         or (trigger_v is not None and discharged_at_v < trigger_v)
     ):
@@ -809,12 +811,21 @@ def _check_epoch_spec(epoch_spec: Any) -> dict[str, Any]:
             "advisory_reasons": ["MALFORMED_EPOCH_SPEC"],
             "probes": ["Set epoch_spec['guard'] to 'MiddlewareEpochFence' or omit it."],
         }
+    sender_raw = epoch_spec["sender"] if "sender" in epoch_spec else "unknown"
+    payload_raw = epoch_spec["payload"] if "payload" in epoch_spec else ""
+    if not isinstance(sender_raw, str) or not isinstance(payload_raw, str):
+        return {
+            "status": "MALFORMED_EPOCH_SPEC",
+            "hard_reasons": [],
+            "advisory_reasons": ["MALFORMED_EPOCH_SPEC"],
+            "probes": ["Ensure epoch_spec 'sender' and 'payload' are strings when provided."],
+        }
     try:
         fence = MiddlewareEpochFence(epoch_spec.get("current_epoch"))
         res = fence.filter_message(
             epoch_spec.get("msg_epoch"),
-            str(epoch_spec.get("sender", "unknown")),
-            str(epoch_spec.get("payload", "")),
+            sender_raw,
+            payload_raw,
         )
     except (TypeError, ValueError) as exc:
         return {

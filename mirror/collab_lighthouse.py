@@ -711,10 +711,14 @@ def _find_python_history_deps(
         elif isinstance(node, ast.Call):
             target = _call_target_name(node.func)
             if target in ("open", "Path", "read_text", "read_bytes"):
-                for arg in node.args:
-                    if _expr_contains_history_ref(arg):
-                        _record(node.lineno)
-                        break
+                if any(_expr_contains_history_ref(arg) for arg in node.args):
+                    _record(node.lineno)
+                elif (
+                    target in ("open", "read_text", "read_bytes")
+                    and isinstance(node.func, ast.Attribute)
+                    and _expr_contains_history_ref(node.func.value)
+                ):
+                    _record(node.lineno)
             elif target == "import_module" and node.args:
                 first = node.args[0]
                 if isinstance(first, ast.Constant) and isinstance(first.value, str):

@@ -467,10 +467,10 @@ MCP_TOOLS: tuple[dict[str, Any], ...] = (
                 "rev_range": {"type": "string", "description": "Git revision range <base>..<head>."},
                 "staged": {"type": "boolean", "description": "Inspect staged index changes vs HEAD."},
                 "working_tree": {"type": "boolean", "description": "Inspect working-tree changes vs HEAD."},
-                "max_net_new_files": {"type": "integer", "minimum": 1},
+                "max_net_new_files": {"type": "integer", "minimum": 0},
                 "max_net_insertions": {"type": "integer", "minimum": 1},
-                "max_unintegrated_sprawl_files": {"type": "integer", "minimum": 1},
-                "max_shadow_lean_files": {"type": "integer", "minimum": 1},
+                "max_unintegrated_sprawl_files": {"type": "integer", "minimum": 0},
+                "max_shadow_lean_files": {"type": "integer", "minimum": 0},
             },
             "required": [],
         },
@@ -740,8 +740,9 @@ def _call_tool(name: str, arguments: dict[str, Any]) -> dict[str, Any]:
         ):
             if key in arguments and arguments[key] is not None:
                 val = arguments[key]
-                if isinstance(val, bool) or not isinstance(val, int) or val < 1:
-                    raise ValueError(f"{key} must be a positive integer")
+                min_val = 1 if key == "max_net_insertions" else 0
+                if isinstance(val, bool) or not isinstance(val, int) or val < min_val:
+                    raise ValueError(f"{key} must be an integer >= {min_val}")
                 threshold_kwargs[key] = val
         thresholds = CollabThresholds(**threshold_kwargs) if threshold_kwargs else None
         try:

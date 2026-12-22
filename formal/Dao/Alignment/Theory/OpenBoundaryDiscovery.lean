@@ -474,8 +474,8 @@ theorem fatalMarginAbsorbing {m t : Nat} {a : Bool} (hm : m = 0)
   | true => exact hStep
   | false => exact hStep
 
-/-- Any positive starting margin fails `ViabilityKernel` under `fatalMarginProc` because a single
-fatal breach irreversibly zeroes `margin` to `0`. -/
+/-- Any starting margin `m : Nat` (including `0`) fails `ViabilityKernel` under `fatalMarginProc`
+because a single fatal breach irreversibly zeroes `margin` to `0`. -/
 theorem fatalFirstBreachBreaksViability (m : Nat) :
     ¬ ViabilityKernel fatalMarginProc (fun k => 0 < k) m :=
   fun hViab =>

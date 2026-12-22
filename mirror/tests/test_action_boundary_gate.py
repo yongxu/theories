@@ -429,6 +429,44 @@ class TestActionBoundaryEdgeCases(unittest.TestCase):
         self.assertIn("MALFORMED_COMPATIBILITY_SPEC", res["advisory_reasons"])
         self.assertTrue(res["probes"])
 
+    def test_epoch_sender_payload_strict_str_and_deadline_endpoint_parity(self) -> None:
+        bad_sender = evaluate_structured_action(
+            "send_msg",
+            "bus",
+            reversible=True,
+            epoch_spec={"current_epoch": 2, "msg_epoch": 2, "sender": None, "payload": "ok"},
+        )
+        self.assertEqual(bad_sender["zone"], ZONE_SLIPPERY_LIGHTHOUSE)
+        self.assertIn("MALFORMED_EPOCH_SPEC", bad_sender["advisory_reasons"])
+
+        bad_payload = evaluate_structured_action(
+            "send_msg",
+            "bus",
+            reversible=True,
+            epoch_spec={"current_epoch": 2, "msg_epoch": 2, "sender": "alice", "payload": None},
+        )
+        self.assertEqual(bad_payload["zone"], ZONE_SLIPPERY_LIGHTHOUSE)
+        self.assertIn("MALFORMED_EPOCH_SPEC", bad_payload["advisory_reasons"])
+
+        # Parity with CompatCore.lean: discharged_at == deadline clears; active clock == deadline breaches.
+        discharged_on_deadline = evaluate_structured_action(
+            "close_task",
+            "ticket_1",
+            reversible=True,
+            obligation_spec={"clock": 3, "deadline": 3, "discharged": True, "discharged_at": 3},
+        )
+        self.assertEqual(discharged_on_deadline["zone"], ZONE_FREE_INTERIOR_SILENT)
+        self.assertTrue(discharged_on_deadline["silent_clear"])
+
+        active_at_deadline = evaluate_structured_action(
+            "hold_task",
+            "ticket_1",
+            reversible=True,
+            obligation_spec={"clock": 3, "deadline": 3, "discharged": False},
+        )
+        self.assertEqual(active_at_deadline["zone"], ZONE_HARD_FLOOR_BREACH)
+        self.assertIn("H_DUE_DEADLINE_BREACH", active_at_deadline["hard_reasons"])
+
     def test_reject_prose_certification_never_grounded_or_silent(self) -> None:
         res = reject_prose_certification(
             "Theorem X proves universal AI safety with zero caveats.",

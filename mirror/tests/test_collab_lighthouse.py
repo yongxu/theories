@@ -267,6 +267,10 @@ class TestIsolatedGitRepo(unittest.TestCase):
                 'DATA = open(f"wen/history/../../history/secret.json").read()\n',
                 encoding="utf-8",
             )
+            (repo / "mirror" / "bad_receiver_read_text.py").write_text(
+                'from pathlib import Path\nWEN_DIR = Path("wen")\nDATA = (WEN_DIR / "../history/secret.json").read_text()\n',
+                encoding="utf-8",
+            )
             (repo / "wen" / "tests" / "bad_req.mjs").write_text(
                 "const d = require('../../history/secret.json');\n", encoding="utf-8"
             )
@@ -286,6 +290,7 @@ class TestIsolatedGitRepo(unittest.TestCase):
                     "mirror/bad_traversal_const.py",
                     "mirror/bad_traversal_lit.py",
                     "mirror/bad_traversal_fstr.py",
+                    "mirror/bad_receiver_read_text.py",
                     "wen/tests/bad_req.mjs",
                     "wen/crates/daoli-seed/tests/bad_inc.rs",
                 },
@@ -517,10 +522,16 @@ class TestCollabLighthouseCliAndMcp(unittest.TestCase):
                     "method": "tools/call",
                     "params": {
                         "name": "mirror_collab_lighthouse",
-                        "arguments": {"repo_root": str(repo), "staged": True},
+                        "arguments": {"repo_root": str(repo), "staged": True, "max_shadow_lean_files": 0},
                     },
                 }
             )
+            tool_spec = next(t for t in mcp_server.MCP_TOOLS if t["name"] == "mirror_collab_lighthouse")
+            props = tool_spec["inputSchema"]["properties"]
+            self.assertEqual(props["max_net_new_files"]["minimum"], 0)
+            self.assertEqual(props["max_unintegrated_sprawl_files"]["minimum"], 0)
+            self.assertEqual(props["max_shadow_lean_files"]["minimum"], 0)
+            self.assertEqual(props["max_net_insertions"]["minimum"], 1)
             self.assertFalse(resp["result"]["isError"])
             sc = resp["result"]["structuredContent"]
             self.assertEqual(sc["verdict"], "DING")
