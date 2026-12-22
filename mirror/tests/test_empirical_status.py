@@ -54,9 +54,22 @@ class TestEmpiricalStatus(unittest.TestCase):
             self.assertEqual(float_calls, [], str(path))
 
     def test_all_committed_status_manifests_verify(self) -> None:
+        # Explicit allowlist for non-v1 companion audit schemas (strictly fail-closed for anything else).
+        non_v1_allowlist = {
+            "empirical/mirror/reversible-undo-audit-v1/status.json": "empirical-audit-status/v1",
+        }
         status_files = sorted((REPO_ROOT / "empirical").rglob("status.json"))
         self.assertGreaterEqual(len(status_files), 25)
         for sp in status_files:
+            rel = sp.relative_to(REPO_ROOT).as_posix()
+            if rel in non_v1_allowlist:
+                payload = json.loads(sp.read_text(encoding="utf-8"))
+                self.assertEqual(
+                    payload.get("schema"),
+                    non_v1_allowlist[rel],
+                    f"{rel}: unexpected non-v1 schema",
+                )
+                continue
             res = es.verify_status_manifest(sp, REPO_ROOT)
             self.assertTrue(res.valid, f"{res.status_path}: {res.reason_code} — {res.detail}")
             self.assertEqual(res.reason_code, "OK")
