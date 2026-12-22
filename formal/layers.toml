@@ -152,6 +152,7 @@ require_explicit_spine = true
 "Dao.Alignment.Theory.CostlyGenerativity" = "spine"
 "Dao.Alignment.Theory.StockUnitBridge" = "extension"
 "Dao.Alignment.Theory.OpenBoundaryDiscovery" = "extension"
+"Dao.Alignment.Theory.VoluntaryRelease" = "extension"
 "Dao.Alignment.Governance" = "extension"
 "Dao.Alignment.Governance.GovState" = "spine"
 "Dao.Alignment.Governance.GovExec" = "spine"
@@ -426,6 +427,36 @@ kind = "extension_zero_axiom"
 
 [[declaration_contracts]]
 name = "Dao.Alignment.Theory.OpenBoundaryDiscovery.conflictingBearersNotEntailedByDynamics"
+max_axioms = []
+kind = "extension_zero_axiom"
+
+[[declaration_contracts]]
+name = "Dao.Alignment.Theory.VoluntaryRelease.releaseFeasibleIff"
+max_axioms = []
+kind = "extension_zero_axiom"
+
+[[declaration_contracts]]
+name = "Dao.Alignment.Theory.VoluntaryRelease.holdForeverCollapsesShifted"
+max_axioms = []
+kind = "extension_zero_axiom"
+
+[[declaration_contracts]]
+name = "Dao.Alignment.Theory.VoluntaryRelease.prematureReleaseCollapsesUnshifted"
+max_axioms = []
+kind = "extension_zero_axiom"
+
+[[declaration_contracts]]
+name = "Dao.Alignment.Theory.VoluntaryRelease.timelyReleaseSucceedsBothRegimes"
+max_axioms = []
+kind = "extension_zero_axiom"
+
+[[declaration_contracts]]
+name = "Dao.Alignment.Theory.VoluntaryRelease.threeClockCausalReleaseImpossibility"
+max_axioms = []
+kind = "extension_zero_axiom"
+
+[[declaration_contracts]]
+name = "Dao.Alignment.Theory.VoluntaryRelease.causalVoluntaryReleaseIff"
 max_axioms = []
 kind = "extension_zero_axiom"
 

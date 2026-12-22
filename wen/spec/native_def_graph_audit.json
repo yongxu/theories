@@ -777,8 +777,8 @@
     "exact_match": true
   },
   "formal_dao_dag": {
-    "modules_count": 278,
-    "leaf_modules_count": 272,
+    "modules_count": 279,
+    "leaf_modules_count": 273,
     "barrel_modules": [
       "Dao.Alignment",
       "Dao.Analysis",
@@ -787,7 +787,7 @@
       "Dao.Core.Spine",
       "Dao.Learning"
     ],
-    "internal_edges_count": 1342,
+    "internal_edges_count": 1347,
     "unresolved_imports_count": 0,
     "unresolved_imports": [],
     "cycles": {
@@ -872,7 +872,7 @@
         "3": 10,
         "4": 17,
         "5": 20,
-        "6": 21,
+        "6": 22,
         "7": 30,
         "8": 36,
         "9": 31,
@@ -892,7 +892,7 @@
         "3": 10,
         "4": 17,
         "5": 20,
-        "6": 21,
+        "6": 22,
         "7": 30,
         "8": 35,
         "9": 31,
@@ -972,7 +972,7 @@
         "max_rank": 12
       },
       "Alignment": {
-        "modules_count": 103,
+        "modules_count": 104,
         "min_rank": 0,
         "max_rank": 14
       }
@@ -1079,8 +1079,9 @@
       "formal/Dao/Alignment/Theory/TrayLearning.lean": "4ad93f2edc885f9b8d4d4ae16c0e18bd477b1f4e342774bf0e4ab4830fae8758",
       "formal/Dao/Alignment/Theory/UnaskedResponse.lean": "9a92901783bf25daa7d4c9ea96d8bafe9f17577e8115cbfa0886230479b73514",
       "formal/Dao/Alignment/Theory/UnitFormation.lean": "3e42deee2a475d0866c3998035c55d7e894b96f750136f25d10b64920e212b6e",
+      "formal/Dao/Alignment/Theory/VoluntaryRelease.lean": "f5f33f44fe05efad0adce1dc7e1f5b55b328df7e0f872b1f87a8c9ef30afeebd",
       "formal/Dao/Alignment/Theory/VortexAndRepair.lean": "e9048e427d7f2d15f9ab4bc1f6f51db20dfbe7bb99885348cc4b8ee2453add4b",
-      "formal/Dao/Alignment.lean": "4eb887aa66da7322bed1b8f429e1ad042aeb8b7f7573d154b83dd0ea0c31c14b",
+      "formal/Dao/Alignment.lean": "bdb5858f24a619e11f6c7952d27d56b4f490c471b20c53d800bf866de01e2f8c",
       "formal/Dao/Analysis/Decision/ActionValue.lean": "fd9995e1865e030d136a4ad2ef81dad4bad42fb59c6797ea5d23c8c8dabc2329",
       "formal/Dao/Analysis/Decision/BeliefSynthesis.lean": "82fc241266bb5707807d5366d48448cfe318fc7279a41699fcb25cee87f357ee",
       "formal/Dao/Analysis/Decision/BelievableWords.lean": "e3e172ec9fa7dfed73b4248a76503203fc04e955fb592958d63c0bf3d85afa7b",

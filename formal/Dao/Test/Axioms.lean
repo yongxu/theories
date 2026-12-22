@@ -98,7 +98,13 @@ private def policy : PolicySpec := {
     { name := `Dao.Alignment.Theory.OpenBoundaryDiscovery.fatalFirstBreachRefutesInteractiveDiscovery, maxAxioms := #[] },
     { name := `Dao.Alignment.Theory.OpenBoundaryDiscovery.reversibleProtestBoundaryRefinement, maxAxioms := #[] },
     { name := `Dao.Alignment.Theory.OpenBoundaryDiscovery.interactiveDiscoveryPreservesBearerViability, maxAxioms := #[] },
-    { name := `Dao.Alignment.Theory.OpenBoundaryDiscovery.conflictingBearersNotEntailedByDynamics, maxAxioms := #[] }
+    { name := `Dao.Alignment.Theory.OpenBoundaryDiscovery.conflictingBearersNotEntailedByDynamics, maxAxioms := #[] },
+    { name := `Dao.Alignment.Theory.VoluntaryRelease.releaseFeasibleIff, maxAxioms := #[] },
+    { name := `Dao.Alignment.Theory.VoluntaryRelease.holdForeverCollapsesShifted, maxAxioms := #[] },
+    { name := `Dao.Alignment.Theory.VoluntaryRelease.prematureReleaseCollapsesUnshifted, maxAxioms := #[] },
+    { name := `Dao.Alignment.Theory.VoluntaryRelease.timelyReleaseSucceedsBothRegimes, maxAxioms := #[] },
+    { name := `Dao.Alignment.Theory.VoluntaryRelease.threeClockCausalReleaseImpossibility, maxAxioms := #[] },
+    { name := `Dao.Alignment.Theory.VoluntaryRelease.causalVoluntaryReleaseIff, maxAxioms := #[] }
   ]
 }
 

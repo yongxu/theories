@@ -9,12 +9,12 @@
 
 ## Summary
 
-- Total `.lean` files under `formal/Dao/`: `286`
-- Axiom tiers: `192` strict `#[]`, `0` legacy `.injEq` exempt, `84` Mathlib 3-ax, `1` quarantined strict `#[]`
-- Lifecycle tiers: `101` `spine`, `176` `extension`, `1` `quarantined`, `8` `tooling`
+- Total `.lean` files under `formal/Dao/`: `287`
+- Axiom tiers: `193` strict `#[]`, `0` legacy `.injEq` exempt, `84` Mathlib 3-ax, `1` quarantined strict `#[]`
+- Lifecycle tiers: `101` `spine`, `177` `extension`, `1` `quarantined`, `8` `tooling`
 - Status headers (`STATUS YYYY-MM-DD`): `10` `retracted`, `6` `narrowed`
 - External pins: `10` `nanoda-v1`, `15` `nanoda-v2`, `5` `nanoda-v3`, `19` `bridge-pinned`
-- Declaration-level contracts (`[[declaration_contracts]]`): `50`
+- Declaration-level contracts (`[[declaration_contracts]]`): `56`
 
 ## Quarantined Evidence (Tier 3)
 
@@ -303,6 +303,7 @@
 | [`Dao.Alignment.Theory.TrayLearning`](Dao/Alignment/Theory/TrayLearning.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.UnaskedResponse`](Dao/Alignment/Theory/UnaskedResponse.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.UnitFormation`](Dao/Alignment/Theory/UnitFormation.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
+| [`Dao.Alignment.Theory.VoluntaryRelease`](Dao/Alignment/Theory/VoluntaryRelease.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | 6× `extension_zero_axiom` | extension | — |
 | [`Dao.Alignment.Theory.VortexAndRepair`](Dao/Alignment/Theory/VortexAndRepair.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | `nanoda-v2` |
 | [`Dao.Test`](Dao/Test.lean) | Test | — | Audit driver | — | tooling | — |
 | [`Dao.Test.Audit`](Dao/Test/Audit.lean) | Test | — | Audit driver | — | tooling | — |
@@ -367,3 +368,9 @@
 | [`Dao.Alignment.Theory.OpenBoundaryDiscovery.reversibleProtestBoundaryRefinement`](Dao/Alignment/Theory/OpenBoundaryDiscovery.lean) | `#[]` | `extension_zero_axiom` |
 | [`Dao.Alignment.Theory.OpenBoundaryDiscovery.interactiveDiscoveryPreservesBearerViability`](Dao/Alignment/Theory/OpenBoundaryDiscovery.lean) | `#[]` | `extension_zero_axiom` |
 | [`Dao.Alignment.Theory.OpenBoundaryDiscovery.conflictingBearersNotEntailedByDynamics`](Dao/Alignment/Theory/OpenBoundaryDiscovery.lean) | `#[]` | `extension_zero_axiom` |
+| [`Dao.Alignment.Theory.VoluntaryRelease.releaseFeasibleIff`](Dao/Alignment/Theory/VoluntaryRelease.lean) | `#[]` | `extension_zero_axiom` |
+| [`Dao.Alignment.Theory.VoluntaryRelease.holdForeverCollapsesShifted`](Dao/Alignment/Theory/VoluntaryRelease.lean) | `#[]` | `extension_zero_axiom` |
+| [`Dao.Alignment.Theory.VoluntaryRelease.prematureReleaseCollapsesUnshifted`](Dao/Alignment/Theory/VoluntaryRelease.lean) | `#[]` | `extension_zero_axiom` |
+| [`Dao.Alignment.Theory.VoluntaryRelease.timelyReleaseSucceedsBothRegimes`](Dao/Alignment/Theory/VoluntaryRelease.lean) | `#[]` | `extension_zero_axiom` |
+| [`Dao.Alignment.Theory.VoluntaryRelease.threeClockCausalReleaseImpossibility`](Dao/Alignment/Theory/VoluntaryRelease.lean) | `#[]` | `extension_zero_axiom` |
+| [`Dao.Alignment.Theory.VoluntaryRelease.causalVoluntaryReleaseIff`](Dao/Alignment/Theory/VoluntaryRelease.lean) | `#[]` | `extension_zero_axiom` |
