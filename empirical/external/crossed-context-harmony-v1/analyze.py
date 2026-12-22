@@ -64,8 +64,15 @@ def frac_to_dec_str(x: Fraction, places: int = 6) -> str:
     return str(d.quantize(q, rounding=ROUND_HALF_EVEN))
 
 
-def frac_record(x: Fraction, places: int = 6) -> dict[str, str]:
-    return {"exact": f"{x.numerator}/{x.denominator}", "decimal": frac_to_dec_str(x, places)}
+def frac_record(x: Fraction, places: int = 6) -> dict[str, Any]:
+    dec6 = frac_to_dec_str(x, places)
+    if x.numerator.bit_length() <= 256 and x.denominator.bit_length() <= 256:
+        return {"exact": f"{x.numerator}/{x.denominator}", "decimal": dec6}
+    return {
+        "exact_bit_lengths": [x.numerator.bit_length(), x.denominator.bit_length()],
+        "decimal_12": frac_to_dec_str(x, 12),
+        "decimal": dec6,
+    }
 
 
 def dec_to_str(d: Decimal, places: int = 6) -> str:
