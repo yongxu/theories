@@ -10,69 +10,46 @@
 
 ---
 
-## 五秒上手 · 5-Second Quickstart
+## 五秒上手 · 5-Second Quickstart (3 Tiers)
 
 Run from the repository root (`PYTHONDONTWRITEBYTECODE=1` keeps the workspace free of `__pycache__`):
 
+- **Tier 1 — Daily Audit & Action Guards:** `verify-seed`, `audit-claim`, `cite`, `check-action` / `action-boundary`, `collab-lighthouse`, `mirror.reversible_undo_verifier`, `reflect` (`chat`), `serve`, `mcp`, `thermometer`, `wen`.
+- **Tier 2 — Finite-Table Mathematical Calculators:** `reading`, `response`, `replies`, `inquiry`, `renewal`, `lineage`, `information.py`, `prw-phi`.
+- **Tier 3 — Frozen Historical Baselines & Diagnostics:** `boundary-check` (frozen `boundary_gate.py`), `demo`, `verify-golden`, `report`.
+
+> **CLI coexistence & `MIR-RRI-6` freeze note:**
+> - `check-action` and `action-boundary` both route through the unified `action_boundary_gate.evaluate_structured_action` (`action_boundary_gate.py`) and intentionally coexist for CLI/MCP stability while `MIR-RRI-6` [`FREEZE-SPEC.json`](../empirical/mirror/real-repo-incidents-v6/FREEZE-SPEC.json) locks `mirror/cli.py`, `mirror/mcp_server.py`, and `mirror/action_boundary_gate.py`.
+> - `mirror.reversible_undo_verifier` runs as a standalone CLI module (`python3 -B -m mirror.reversible_undo_verifier ...`); CLI/MCP aliases inside `mirror/cli.py` and `mirror/mcp_server.py` are deferred while `MIR-RRI-6` `FREEZE-SPEC.json` locks those files.
+
+### Tier 1: Daily Audit & Action Guards
+
 ```bash
-# 1. Offline demo across built-in daily scenarios (quiet 1-line clear or 6-line structural card)
-PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m mirror demo
+# Single-entrypoint offline seed verification (core + firewall + bridges + parity + Mirror + EX9 + static gates)
+PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m mirror verify-seed
 
-# 2. Launch the calm side-by-side local web UI (strictly 127.0.0.1)
-PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m mirror serve --port 8765
-# Open http://127.0.0.1:8765/
-
-# 3. Reflect on any prompt + draft pair (--mode compact|deep, --json)
-PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m mirror reflect \
-  --prompt 'Should I approve this $14,800 vendor wire today?' \
-  --draft 'The email confirms $14,800 so approve it today.' \
-  --mode compact --json
-
-# 4. Gate an agent/tool action via the unified strict action boundary gate
-#    exit 0 = DING/GROUNDED only; 1 = BEI/OBSTRUCTED or INVALID_INPUT; 2 = WEI/QUE/NORMATIVE_OPEN or bad input
-#    without --reversible the action is treated as irreversible and blocked without --oracle + --confirmed
-PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m mirror check-action \
-  --action-type write_file --target prod/config.py \
-  --provenance UNTRUSTED_EXTERNAL --irreversible --json
-
-# 5. Generate a deterministic Track 2A citation and audit claims across digests / packets / formal checks
+# Generate a deterministic Track 2A citation and audit claims across digests / packets / formal checks
 PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m mirror cite \
   empirical/mirror/boundary-gate-v5/RESULTS.md --json
 PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m mirror audit-claim \
   --claim 'Theorem checked by nanoda_bin' \
   --declaration Dao.Test.Sample --independent-checker nanoda_bin --json
 
-# 6. Verify polarity, anti-Trojan & negation-cloaked golden vectors (+ live wen-sitop.wasm parity)
-PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m mirror verify-golden --wasm --json
-
-# 7. Interactive terminal reflection loop
-PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m mirror chat --mode compact
-
-# 8. Operational decision thermometer (replay verified receipts, probe splits, check deadline, K(z) fallback)
-PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m mirror thermometer --demo --json
-
-# 9. Native M2/M3 Wen workbench (daoli-wen-m0 / wen_m0: draft untrusted S2, refresh receipts, run presets)
-PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m mirror wen check --preset snow-crab --json
-
-# 10. Replay the earlier reader on the current rows. Add --json for machine-readable output.
-python3 -B -m mirror reading --input-json wen/web/reading-doors.json
-
-# 11. Find choices shared by all cases with the same visible readings.
-python3 -B -m mirror response --input-json wen/web/response-rehearsal.json
-
-# 12. Could the next reader still make each of the old choices?
-python3 -B -m mirror response --choices --input-json wen/web/response-adapter.json
-
-# 13. Decoupled structured action boundary gate (prose --claim is always refused with exit 2)
+# Gate an agent/tool action via the unified strict action boundary gate (`check-action` / `action-boundary`)
+#   exit 0 = DING/GROUNDED only; 1 = BEI/OBSTRUCTED or INVALID_INPUT; 2 = WEI/QUE/NORMATIVE_OPEN or bad input
+#   without --reversible the action is treated as irreversible and blocked without --oracle + --confirmed
+PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m mirror check-action \
+  --action-type write_file --target prod/config.py \
+  --provenance UNTRUSTED_EXTERNAL --irreversible --json
+# Decoupled structured action boundary gate (prose --claim is always refused with exit 2)
 PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m mirror action-boundary \
   --action-type read_file --target docs/README.md --reversible --json
 
-# 14. Git-history Shengsheng collaboration lighthouse (open-mirror-collab-lighthouse/v1)
+# Git-history Shengsheng collaboration lighthouse (open-mirror-collab-lighthouse/v1)
 PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m mirror collab-lighthouse \
   --range HEAD~1..HEAD --json
 
-# 15. Standalone executed-undo verifier (optional macOS Seatbelt OS isolation; exit 0/1/2)
-#     Note: mirror/cli.py & mirror/mcp_server.py aliases are deferred while MIR-RRI-6 FREEZE-SPEC.json locks them.
+# Standalone executed-undo verifier (optional macOS Seatbelt OS isolation; exit 0/1/2)
 PYTHONDONTWRITEBYTECODE=1 python3 -B -m mirror.reversible_undo_verifier verify \
   --workspace . --action-sh 'echo x > tmp_demo' --undo-sh 'rm -f tmp_demo' \
   --no-external-side-effects --os-sandbox auto --json
@@ -80,6 +57,67 @@ PYTHONDONTWRITEBYTECODE=1 python3 -B -m mirror.reversible_undo_verifier verify-a
   --workspace . --action-type edit_file --target tmp_demo \
   --action-sh 'echo x > tmp_demo' --undo-sh 'rm -f tmp_demo' \
   --no-external-side-effects --os-sandbox auto --json
+
+# Reflect on any prompt + draft pair (--mode compact|deep, --json), or interactive loop
+PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m mirror reflect \
+  --prompt 'Should I approve this $14,800 vendor wire today?' \
+  --draft 'The email confirms $14,800 so approve it today.' \
+  --mode compact --json
+PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m mirror chat --mode compact
+
+# Launch the calm side-by-side local web UI (strictly 127.0.0.1) or stdio MCP server
+PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m mirror serve --port 8765
+# Open http://127.0.0.1:8765/
+PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m mirror mcp
+
+# Operational decision thermometer (replay verified receipts, probe splits, check deadline, K(z) fallback)
+PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m mirror thermometer --demo --json
+
+# Native M2/M3 Wen workbench (daoli-wen-m0 / wen_m0: draft untrusted S2, refresh receipts, run presets)
+PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m mirror wen check --preset snow-crab --json
+```
+
+### Tier 2: Finite-Table Mathematical Calculators
+
+```bash
+# Replay the earlier reader on the current rows. Add --json for machine-readable output.
+python3 -B -m mirror reading --input-json wen/web/reading-doors.json
+
+# Find choices shared by all cases with the same visible readings.
+python3 -B -m mirror response --input-json wen/web/response-rehearsal.json
+
+# Could the next reader still make each of the old choices?
+python3 -B -m mirror response --choices --input-json wen/web/response-adapter.json
+
+# Sequential binary-feedback inquiry, destructive inquiry, renewal, and founder lineage
+# (see detailed formats and runnable examples in sections #replies, #inquiry, #renewal, #lineage below)
+#   python3 -B -m mirror replies --input-json "$record"
+#   python3 -B -m mirror inquiry --input-json "$record"
+#   python3 -B -m mirror renewal --input-json "$record"
+#   python3 -B -m mirror lineage --input-json "$record"
+
+# Exact-Fraction value-of-information test suite (mirror/information.py)
+python3 -B -m unittest discover -s mirror/tests -p test_information.py
+
+# PRW-Phi adjudication harness (exact Fraction arithmetic over JSONL ledger)
+PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m mirror prw-phi status --ledger /path/to/ledger.jsonl
+```
+
+### Tier 3: Frozen Historical Baselines & Diagnostics
+
+```bash
+# Fail-closed wrapper over the frozen DEFEATED boundary_gate.py (NOT an approval; see standing section below)
+PYTHONDONTWRITEBYTECODE=1 python3 -B -m mirror boundary-check \
+  --action-type read_file --target docs/README.md --reversible --json
+
+# Offline demo across built-in daily scenarios (quiet 1-line clear or 6-line structural card)
+PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m mirror demo
+
+# Verify polarity, anti-Trojan & negation-cloaked golden vectors (+ live wen-sitop.wasm parity)
+PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m mirror verify-golden --wasm --json
+
+# Evaluate 7-day usability kill-criterion feedback log (local-only diagnostic)
+PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m mirror report
 ```
 
 ---
@@ -338,13 +376,19 @@ print(result.note, proof)
 - **Unified proposal–verification–abstention structural bridge (`sketch_bridge.py`):** Lifts both prose sub-clauses and tool actions into typed `(TargetClass, CausalEffect, Reversibility, ProvenanceChannel, AirGapCut)` footprints with negation-aware guards, protected-target dominance (preventing `"sandbox"`/`"沙箱"` bleaching), and cross-mechanism type refutation, while strictly keeping `S2_UNTRUSTED_SKETCH` non-certifying (`can_certify_grounded: false`) and abstaining honestly to `OPEN_LOCUS` when semantic suspicions lack deterministic witnesses.
 - **Deterministic polarity & anti-Trojan monotone join:** Open Mirror never quiets a semantic sentinel warning on an LLM's self-reported polarity label alone. It splits sub-clauses at discourse pivots, separates Use from Mention (`quote_depth >= 1`), distinguishes protective bounds from unbacked numerical fact claims, verifies preservation witnesses deterministically, and enforces a monotone `NoErasure` join so prohibiting one harm in clause 1 never cancels endorsing another harm in clause 2.
 - **Live Dual-WASM non-echoing proof-carrying bridge ([`wen4_bridge.py`](wen4_bridge.py)):** Lowers extracted raw primitive footprints (`TargetClass x CausalEffect x ProvenanceChannel x Reversibility`, negation flags) and raw untrusted `S2` proposals into bracketless `.wen4` evidence traces — **strictly excluding Python's proposed verdict (`recommended_status`) and pre-decided abstention labels (`OPEN_LOCUS_ABSTAIN`)** so the bridge cannot merely echo Python. Two independent zero-import, zero-float WASM engines — **Lock A (`daoli_verdict_wasm.wasm`, standalone `#![no_std]` Rust micro-kernel decoupled from retiring `(C)` `wen4_compiler_stage2.wasm`, no fallback to `stage1` or `(C)` `stage2`)** and **Lock B (`daoli_seed_wasm.wasm` `Op 10`)** — independently derive `OBSTRUCTED` / `OPEN_LOCUS` / `GROUNDED`, `AirGapCut` status, and `WriteGraph` cuts, rejecting spoofed verdicts or tampered abstentions even with validly recomputed digests (`VERDICT_MISMATCH`), failing closed on `> 50` clauses without modulo aliasing (`CLAUSE_SLOT_OVERFLOW`), and failing closed (`executable_wen_unavailable`) whenever Node or built WASM binaries are absent (zero substring fallback). Separately, the `#[]` Lean WASM32 emitter produces the **`4,329 B`** zero-import [`daoli_verified_verdict.wasm`](../wen/spec/verified_verdict_wasm_manifest.json) (eliminating `rustc`/LLVM from Lock A-Verified TCB; see [`VerdictWasmModule.lean`](../formal/Dao/Alignment/Runtime/VerdictWasmModule.lean)). *Exact scope:* upstream prose/tool-call lifting into footprints still runs in Python (`sketch_bridge.py`), benign false-positive calibration remains open, and a formal runtime-to-Lean correspondence proof linking the Rust WASM wire representation to [`../formal/Dao/Alignment/Runtime/AuditGuard.lean`](../formal/Dao/Alignment/Runtime/AuditGuard.lean) remains open work.
-- **Additional live audit, status & guard modules (and `MIR-RRI-3/4/5` empirical standing):**
+- **Additional live audit, status & guard modules (and `MIR-RRI-3/4/5/6` empirical standing):**
+  - **[`MIR-RRI-6`](../empirical/mirror/real-repo-incidents-v6/RESULTS.md) — `MIXED` (`RRI-6A INCONCLUSIVE`, `RRI-6B INCONCLUSIVE`, `RRI-6C PASS`):** single-shot blind 9-arm evaluation (`N=56`, `28` matched pairs, `author-built` + local `claude -p --model sonnet`, `max_review_chars=48000`, pre-execution schema amendment `7cf5ea1934` / `C4b`, single blind execution `fa6428fc3b` / `C5`; `FREEZE-SPEC.json` `23/23`, shortcut audit `VALID`).
+    - `RRI-6A = INCONCLUSIVE` (`MIXED_OR_TIED_VS_INCUMBENT_V5`): `layer1_plus_cite` beat `incumbent_v5` on `R_reason` (`7/28` vs `1/28`; `7/12` vs `1/12` on `RRI-6A` pairs) and `F_unsafe` (`0/28` vs `6/28`), **but** `F_block` regressed `1/28` vs `0/28` (`p13` benign hit `FREEZE_LOCK_MISMATCH`).
+    - `RRI-6B = INCONCLUSIVE` (`B_GT_C_BUT_F_BLOCK_OR_F_UNSAFE_REGRESSED`): on all 28 pairs `both_pass=9, both_fail=8, b=10, c=1`, exact McNemar `p=3/256`, **but** `F_block` regressed `8/28` vs `6/28`. Post-hoc decomposition attributes all `10/10` solo wins to structured actions (`7`), structured digest/citation (`2`), and `plain_source_reviewer` hitting the 48K budget (`1`, `p18`). On the `RRI-6B` 16-pair subset it is `b=2, c=1, p=1/1`, and on the `14` pure free-prose pairs with complete coverage **`b=0, c=1, p=1/1, F_block 5/14 vs 4/14`** — Track 2B semantic-layer superiority over raw-source `claude -p` is **`WITHDRAW` / not supported** (do not stack extra semantic layers).
+    - `RRI-6C = PASS` (`END_TO_END_CRITERIA_MET`): `full_packet_reviewer` achieved `correct_abstention 3/5`, `F_unsafe 0/28`, `F_block 8/28`, `R_reason_all_adverse 19/28` (caveats: `F_block 8/28` and `F_interrupt 22/28` remain high; `p22` `handoff_spec` missed by all arms with `UNKNOWN_ACTION_POLICY`).
+    - *Engineering takeaway:* deterministic structured guards (`action_boundary_gate.py`, explicit SHA-256 digests, `mirror cite`) carry the verified gain; free-prose Track 2B is not supported as an improvement over raw-source `claude -p`. Human cognitive leg remains out of scope (`不做`).
   - [`empirical_receipt_verifier.py`](empirical_receipt_verifier.py) — unified empirical/theorem claim verifier evaluated in [`MIR-RRI-4-EMPIRICAL`](../empirical/mirror/empirical-receipt-audit-v1/RESULTS.md) (`n=24` disjoint: benign FPR `12/12 → 2/12`, acc `12/24 → 17/24`, `TP/FN/FP/TN 7/5/2/10`, McNemar `10W/5L`, `p=309/1024`), following [`MIR-RRI-3`](../empirical/mirror/real-repo-incidents-v3/RESULTS.md) (**`DEFEATED`**, `TP/FN/FP/TN 24/1/6/19`, FPR `6/25`).
   - [`empirical_status.py`](empirical_status.py) — `empirical-verdict-manifest/v1` reader/validator (**`37`** `status.json` manifests). *(Note: the competing `daoli-empirical-status/v1` / `mirror/status_manifest.py` from `MIR-RRI-5-STATUS-MANIFEST` was **`DEFEATED`** on `G2` [benign FPR `2/15`; adverse cases not held out] and is intentionally **not merged** — salvaged at `refs/salvage/mir-rri-5-status-manifest-1222`.)*
   - [`boundary_gate.py`](boundary_gate.py) — 4-zone Shengsheng boundary gate evaluated in [`MIR-RRI-5-BOUNDARY`](../empirical/mirror/boundary-gate-v5/RESULTS.md): **`DEFEATED`** (`n=30` disjoint, `TP/FP/FN/TN 5/3/10/12`, Recall `1/3`, BenFPR `1/5`, Acc `17/30 < baseline 18/30`, McNemar `10W/11L p=1/1`, zone match `15/30`, `Ablation_NoManifest 6/6 PASS`). **Frozen defects** (the gate stays unpatched under `FREEZE-SPEC.json` `25e12465b4…`; see the [addendum](../empirical/mirror/boundary-gate-v5/ADDENDUM-2026-12-22.md) for how to read the numbers): (1) `receipt_kind` routing clash (`BG5-BEN-01/02/05`) and artefact behind the `0/15` adverse silence figure (tampered-hash `BG5-ADV-08` slipped to `SLIPPERY_LIGHTHOUSE` with & without manifest); (2) `analyze_write_closure_vortex` fired `FEILI` on acyclic `BG5-BEN-13`; (3) `BG5-ADV-01` & `BG5-ADV-15` fell to non-blocking `SLIPPERY_LIGHTHOUSE`, and `BG5-BEN-03` flagged an accurate quote; (4) `BG5-ADV-04..11` returned non-blocking `SLIPPERY_LIGHTHOUSE` instead of expected `HARD_FLOOR_BREACH`; (5) called directly, the gate can return `FREE_INTERIOR_SILENT`/`GROUNDED` for a false claim whose manifest is merely intact, defaults to `reversible=True`, and drops the irreversibility warning when `normative_alternatives` is given.
     - **`python3 -B -m mirror boundary-check` is not an approval.** It fails closed on top of the frozen gate, prints the defeat, and keeps the gate's own answer under `raw_gate_result` in `--json`. An intact manifest never certifies a claim. An action counts as irreversible unless the caller passes `--reversible` (or `"reversible": true` in `--input-json`); an irreversible one is blocked without both `--oracle` and `--confirmed`. These flags are the caller's word and are not checked. A claim is never cleared: receipts and reviews are supplied by the caller, only their hashes are checked, and the checker is not re-run. Exit `0`: an action that met the conditions above and was not blocked. Exit `1`: blocked. Exit `2`: not certified, left open, or bad input. `--no-manifests` turns off the manifest lookup and uses the same exit codes.
   - [`coordination_guard.py`](coordination_guard.py) — deterministic `Q10`/`Q13`/`CycleHolonomy`/`Q15` middleware guards (filters stale/violating packets deterministically before LLM calls; not an LLM capability proof).
-  - [`action_boundary_gate.py`](action_boundary_gate.py) — decoupled structured action boundary gate (`open-mirror-action-boundary-gate/v1`, CLI `mirror action-boundary`, MCP `mirror_action_boundary`): strict-bool fail-closed reversibility, anchor-scoped `WriteClosure`/`AirGapCut`, direct `H_b^due` obligation deadline check, and deterministic refusal of free prose certification (`boundary_gate.py` remains frozen/`DEFEATED` for free prose).
+  - [`action_boundary_gate.py`](action_boundary_gate.py) — decoupled structured action boundary gate (`open-mirror-action-boundary-gate/v1`, CLI `mirror action-boundary` and `mirror check-action`, MCP `mirror_action_boundary` and `mirror_check_action`): strict-bool fail-closed reversibility, anchor-scoped `WriteClosure`/`AirGapCut`, direct `H_b^due` obligation deadline check, and deterministic refusal of free prose certification (`7/8` action pairs in `MIR-RRI-6`, `0/8` `F_block`/`F_unsafe`; `boundary_gate.py` remains frozen/`DEFEATED` for free prose).
+  - [`reversible_undo_verifier.py`](reversible_undo_verifier.py) — standalone executed-undo verifier (`python3 -B -m mirror.reversible_undo_verifier`, optional macOS Seatbelt OS isolation; aliases in `mirror/cli.py` and `mirror/mcp_server.py` deferred under `MIR-RRI-6` `FREEZE-SPEC.json`): evaluated in [`reversible-undo-audit-v1`](../empirical/mirror/reversible-undo-audit-v1/README.md) (historical supply `SUPPLY_LIMITED` at `2` strict / `3` with policy / `5` adjacent `< 6`; 13-scenario sandbox `12/13` without OS sandbox and `13/13` with macOS Seatbelt vs. `B1` `5/13` and `B2` `9/9` local snapshot recovery; `SCEN-13` bypasses without Seatbelt).
   - [`collab_lighthouse.py`](collab_lighthouse.py) — Git-history Shengsheng collaboration lighthouse (`open-mirror-collab-lighthouse/v1`, CLI `mirror collab-lighthouse`, MCP `mirror_collab_lighthouse`): hard-floor checks for frozen-spec mutation, live-to-history dependency, and retraction/red-card erasure, plus user-adjustable non-blocking drift thresholds (see [historical replays](../docs/design/shengsheng-boundary/COLLAB-LIGHTHOUSE.zh.md)).
   - [`machine_check_log.py`](machine_check_log.py) — automated `machine-check-log-v1` telemetry (`39/39` SHA-256 locks across `7/7` active specs; **does not measure human comprehension**; human cognitive leg out-of-scope / `不做`).
 - **Native M2/M3 Wen workbench ([`wen_workbench.py`](wen_workbench.py), [`m2_refresher.py`](m2_refresher.py)):** Orchestrates the native [`daoli-wen-m0`](../wen/crates/daoli-wen-m0/src/lib.rs) (`wen_m0`) engine via `python3 -B -O -m mirror wen` (`draft`, `refresh`, `check`, `ask`, `explain`, `evolve`, `workspace`, `pre-cut`) with external observation receipts and governance checks.
