@@ -1994,13 +1994,18 @@ def validate_nanoda_v3_receipt(
         if expected_target and expected_target.strip():
             tgt = expected_target.strip()
             matched_entry: Mapping[str, Any] | None = None
+            matched_len = -1
             for item in modules:
                 if not isinstance(item, Mapping):
                     continue
                 mod = item.get("module")
-                if isinstance(mod, str) and (tgt == mod or tgt.startswith(mod + ".")):
+                if (
+                    isinstance(mod, str)
+                    and (tgt == mod or tgt.startswith(mod + "."))
+                    and len(mod) > matched_len
+                ):
                     matched_entry = item
-                    break
+                    matched_len = len(mod)
             if matched_entry is None:
                 base["reason_code"] = "MODULE_NOT_IN_RECEIPT_BUNDLE"
                 base["reasons"] = ["MODULE_NOT_IN_RECEIPT_BUNDLE"]
