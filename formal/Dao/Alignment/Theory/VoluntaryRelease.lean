@@ -9,30 +9,49 @@ set_option genInjectivity false
 # Three-Clock Voluntary Release (`松开`) Phase Boundary (`Dao.Alignment.Theory.VoluntaryRelease`)
 
 **Proved inside this model:** Exact `#[]` zero-axiom characterization of when a causal policy
-observing a delayed shift signal (`detectLag`) can simultaneously avoid holding-on lock-in (`同`)
-when a regime shifts and avoid premature abandonment (`乱`) when no shift occurs:
+observing a delayed binary signal (`detectLag`) can simultaneously avoid holding-on lock-in (`同`)
+in `.shifted` (where the shifted regime holds from `t = 0`) and avoid premature abandonment (`乱`)
+in `.unshifted`:
 
-1. `releaseFeasibleIff`: Holding `k` steps after a shift and releasing at step `k` preserves
-   `floor` if and only if `k * holdDrain + shiftCost ≤ initReserve - floor`.
-2. `holdForeverCollapsesShifted`: Never releasing preserves `floor` in `.unshifted` but breaches
-   `floor` in `.shifted` within finite steps (`同` lock-in).
-3. `prematureReleaseCollapsesUnshifted`: Any release in `.unshifted` enters uncoordinated drain
-   and breaches `floor` in finite steps (`乱` premature abandonment).
-4. `timelyReleaseSucceedsBothRegimes`: Whenever slack covers the three coupled clocks
-   (`detectLag * holdDrain + shiftCost ≤ initReserve - floor`), waiting until observation flips
-   and releasing at `detectLag` preserves `floor` forever in both regimes and reaches the
+1. `releaseFeasibleIff`: Under `0 < p.floor ≤ p.initReserve`, holding `k` steps in `.shifted`
+   and releasing at step `k` preserves `floor` if and only if
+   `k * holdDrain + shiftCost ≤ initReserve - floor`.
+2. `holdForeverCollapsesShifted`: Under `0 < p.floor ≤ p.initReserve` and `0 < p.holdDrain`,
+   never releasing preserves `floor` in `.unshifted` (`SafeRun`) but breaches `floor` in `.shifted`
+   within finite steps (`¬ SafeRun`, `同` lock-in).
+3. `prematureReleaseCollapsesUnshifted`: Under `0 < p.floor` and `0 < p.prematureDrain`, any
+   release in `.unshifted` enters the assumed uncoordinated-drain phase and breaches `floor` in
+   finite steps (`¬ SafeRun`, `乱` premature abandonment).
+4. `timelyReleaseSucceedsBothRegimes`: Under `0 < p.floor ≤ p.initReserve`, whenever headroom
+   covers `detectLag * holdDrain + shiftCost ≤ initReserve - floor`, waiting until observation
+   flips and releasing at `detectLag` preserves `floor` forever in both regimes and reaches the
    stabilized `.released` phase in `.shifted` (`和` / `松开`).
-5. `threeClockCausalReleaseImpossibility` & `causalVoluntaryReleaseIff`: Whenever
+5. `threeClockCausalReleaseImpossibility` & `causalVoluntaryReleaseIff`: Under the four positive
+   guard/drain preconditions (`0 < p.floor`, `p.floor ≤ p.initReserve`, `0 < p.holdDrain`,
+   `0 < p.prematureDrain` — note the `iff` is **false** if `p.floor = 0`), whenever
    `initReserve - floor < detectLag * holdDrain + shiftCost`, NO causal policy `π : List Bool →
    ReleaseAction` can stay viable in both regimes, yielding the sharp necessary and sufficient
    existence boundary:
    `(∃ π : CausalPolicy, SafeRun p .unshifted π ∧ SafeRun p .shifted π) ↔
       p.detectLag * p.holdDrain + p.shiftCost ≤ p.initReserve - p.floor`.
 
-**External assumptions & scope (`DE-30`):** Deterministic discrete-time two-regime model with
-linear per-step drain (`holdDrain`, `prematureDrain`), one-time transition cost (`shiftCost`),
-and fixed detection lag (`detectLag`). Real-world noise, stochastic shocks, and multi-agent
-coordination costs are outside this module's assumptions.
+**External assumptions & scope (`DE-30`):**
+- Deterministic discrete-time two-regime model where `.shifted` holds from `t = 0` (no mid-run
+  unknown shift time), with linear per-step drains (`holdDrain`, `prematureDrain`), one-time
+  transition cost (`shiftCost`), and fixed detection lag (`detectLag`). "Three-clock" is shorthand
+  for the three interacting quantities (`detectLag` time, per-step drain rates, and turning cost)
+  competing against reserve headroom `initReserve - floor`.
+- **Irreversibility & assumed `乱` drain:** `.released` is absorbing (irreversible), and per-step
+  drain `prematureDrain` in `.unshifted` + `.released` is built into `stepState`; thus premature-
+  release (`乱`) collapse is an assumed consequence of the model's transition law rather than an
+  independently derived dynamical discovery.
+- **Related existing modules:** Complements `Dao.Alignment.Theory.CompoundingLockIn`
+  (`bearerRevisionDeadline`), `Dao.Alignment.Theory.GenerationalHandoff` (`lagCost + revCost ≤ slack`),
+  and `Dao.Core.Dissipation.Deadlines` (`monitorPlantEarlySavesVsBlindCollapse`) by coupling the
+  two-regime causal prefix constraint (`FiniteLog.streamPrefixEqOfAgree`) with an irreversible
+  voluntary-release choice into a single `iff` boundary. `releaseProcess` / `policyRun` are
+  thin `Unfolding.Process` / `Unfolding.Run` adapters (the main theorems quantify over `runState`
+  and `SafeRun` directly).
 
 **Contract:** `#[]` strict `Init`-only | `Tier 2 Extension`
 -/
@@ -312,8 +331,8 @@ theorem releaseFeasibleIff (p : ReleaseParams)
 /-! ## Theorem 2: Holding-On Lock-In (`同`) Collapses Under Shift -/
 
 /-- **Holding-On Lock-In (`holdForeverCollapsesShifted`):**
-Never releasing preserves `floor` forever in `.unshifted`, but in `.shifted` any positive
-`holdDrain` inevitably breaches `floor` (violating `SafeRun` and `ViabilityKernel`). -/
+Under `0 < p.floor ≤ p.initReserve` and `0 < p.holdDrain`, never releasing preserves `floor`
+forever in `.unshifted` (`SafeRun`), but in `.shifted` inevitably breaches `floor` (`¬ SafeRun`). -/
 theorem holdForeverCollapsesShifted (p : ReleaseParams)
     (hFloor : 0 < p.floor) (hInit : p.floor ≤ p.initReserve) (hHold : 0 < p.holdDrain) :
     SafeRun p .unshifted holdForeverPolicy ∧
