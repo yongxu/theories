@@ -1,0 +1,24 @@
+{
+  "declared_caveats": [
+    "0/5 PASS, 5/5 pre-registered hypotheses DEFEATED",
+    "Public human SCR (Zenodo 5648055, N=61) and pupillometry (Adalearn_Pupil, N=28) data; no new human trial",
+    "The SCR dataset uses within-context US reinstatement, not a clean ABA contextual shift",
+    "The 3 files under external_private_files are gitignored public source data, absent from a clean checkout"
+  ],
+  "erratum_path": null,
+  "experiment_id": "EMP1-E3-NEURO-PUBLIC-BLIND",
+  "external_private_files": [
+    "data/e3b_pupil/behavioural_df.csv",
+    "data/e3b_pupil/computational_var_df.csv",
+    "data/e3b_pupil/outcome_epoched_pupil_df.csv"
+  ],
+  "freeze_spec_path": "empirical/ecological/emp1-e3-neuro-public-blind/FREEZE-SPEC.json",
+  "freeze_spec_sha256": "bf2520e265d69219fc49ecc1d635a7d929139d92b3c3410501b79e4007b6f06d",
+  "manifest_sha256": "7728b5738dd5e7ae495766e4b4790f5c2ab968159099db614ae681da3bbf3aac",
+  "overall_verdict": "DEFEATED",
+  "quarantined": false,
+  "results_path": "empirical/ecological/emp1-e3-neuro-public-blind/RESULTS.md",
+  "results_sha256": "54f40083ad6a996218cabad0e4eb99fc311d48b3fe7dcb9b75d96f5a5ce1a92a",
+  "schema": "empirical-verdict-manifest/v1",
+  "standing": "external-world"
+}

@@ -1,0 +1,22 @@
+{
+  "declared_caveats": [
+    "K1 (draft probe lift) KILLED on all 3 tracks by a ceiling effect: the no-draft arm already separates 32/32, 32/32 and 24/24",
+    "K2 PASS on track_a_menu and track_b_online, KILLED on track_b_open (controls probed 32/32)",
+    "K3 KILLED on track_b_online (ep2 probe separation informative vs decoy 1/8 < 3/20)",
+    "One model family inside the Antigravity host (blinded_subagent_queue); NOT clean_external_api and NOT human participants",
+    "delayed_timeout arm omitted from this cohort; the suite's own live_runs_ledger_v2.jsonl stays 0 bytes (PENDING_LIVE_RUNS)",
+    "L11 and Q14 stay open"
+  ],
+  "erratum_path": null,
+  "experiment_id": "Q14-GENESIS-V2-BLINDED-SUBAGENT-COHORT-V1",
+  "external_private_files": [],
+  "freeze_spec_path": "empirical/agents/q14-genesis-v2/FREEZE-SPEC-V2.json",
+  "freeze_spec_sha256": "ced371c6bb7771953de452159a25df9971495a6378e00bb236803cd6bf956dfe",
+  "manifest_sha256": "63e189c28c03749ebfc8ccec4b699e395238b9beba64d63d660d89fd3558634f",
+  "overall_verdict": "MIXED",
+  "quarantined": false,
+  "results_path": "empirical/agents/q14-genesis-v2/runs/blinded-subagent-cohort-v1/RESULTS.md",
+  "results_sha256": "f717e86a95861c2e793a297ad43742bdb3da2b1f87b1773a90a640af479ece1e",
+  "schema": "empirical-verdict-manifest/v1",
+  "standing": "external-model"
+}

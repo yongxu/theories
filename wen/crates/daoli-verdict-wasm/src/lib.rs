@@ -9,7 +9,7 @@
 //! Supported ops:
 //! - `op == 1` (`OP_EVAL_VERDICT`): evaluate raw clause bitmasks + raw S2 proposals, derive
 //!   `derived_verdict_code`, `derived_airgap_code`, `proposal_abstain_flags`, `derived_wire_edges`,
-//!   fixed-point `WriteClosure` / `AirGapCut` cuts, and `Refinement.lean` `WireNodeCert` invariants.
+//!   fixed-point `WriteClosure` / `AirGapCut` cuts, and `AuditGuard.lean` `WireNodeCert` invariants.
 //! - `op == 2` (`OP_CHECK_WIRE_CERT`): verify a standalone `WireNodeCert` JSON payload via
 //!   `check_cut_mask` and `check_taint_path`.
 //! - `op == 3` (`OP_KERNEL_INFO`): return kernel metadata JSON.

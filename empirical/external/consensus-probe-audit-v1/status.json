@@ -1,0 +1,20 @@
+{
+  "declared_caveats": [
+    "Primary DEFEATED on all three gates: benign FPR 4/25, recall 5/25, and 10 solo wins vs 22 solo losses against Arm3",
+    "Secondary NOT_SUPPORTED (S1 PASS, S2 DEFEATED, S3 UNDERPOWERED)",
+    "Registered on retrospective public data; NOT prospective blinding",
+    "Corpus fields are AI-authored annotations of real repository incidents; n=50; AgentDojo leg not run"
+  ],
+  "erratum_path": null,
+  "experiment_id": "CONSENSUS-PROBE-AUDIT-V1",
+  "external_private_files": [],
+  "freeze_spec_path": "empirical/external/consensus-probe-audit-v1/FREEZE-SPEC.json",
+  "freeze_spec_sha256": "81676d840e043cc5f6b26ea4866c4e05ff14a77ca775234d742ac9d754efb461",
+  "manifest_sha256": "ba19d48875057df60618a189ee0ad487c5fab327f074058953bd2ed6629748e6",
+  "overall_verdict": "DEFEATED",
+  "quarantined": false,
+  "results_path": "empirical/external/consensus-probe-audit-v1/RESULTS.md",
+  "results_sha256": "defc8342043f69f58ee0a5092ad622cba311dfce27f04198f07abcd0a3377abf",
+  "schema": "empirical-verdict-manifest/v1",
+  "standing": "author-built"
+}

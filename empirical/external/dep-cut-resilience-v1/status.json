@@ -1,0 +1,19 @@
+{
+  "declared_caveats": [
+    "G0 data adequacy PASS; G1 DEFEATED (partial Spearman -0.187368, p = 15188/100001); G2 DEFEATED (raw -0.108635 vs best naive baseline 0.346723)",
+    "Registered on retrospective public data; NOT prospective",
+    "60 crate roots, 21 with positive exposure-days"
+  ],
+  "erratum_path": null,
+  "experiment_id": "DEP-CUT-RESILIENCE-V1",
+  "external_private_files": [],
+  "freeze_spec_path": "empirical/external/dep-cut-resilience-v1/FREEZE-SPEC.json",
+  "freeze_spec_sha256": "a07e57b007dc6b65789303ca9a92cfde4dc5ff0783b1df80e4dca5e801026c5a",
+  "manifest_sha256": "bc9b0373150faaa08089f0ed0ed2b0f0584677208dd5da8587cdd1f2640118c7",
+  "overall_verdict": "DEFEATED",
+  "quarantined": false,
+  "results_path": "empirical/external/dep-cut-resilience-v1/RESULTS.md",
+  "results_sha256": "3cdbd91d303a226da616661225d7d5539ee0802547c9833c45c98115584ccd81",
+  "schema": "empirical-verdict-manifest/v1",
+  "standing": "external-world"
+}

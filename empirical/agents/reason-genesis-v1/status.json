@@ -1,0 +1,21 @@
+{
+  "declared_caveats": [
+    "Round 1 (confirmatory, PREREG_v1.json): 1/8 PASS, 7/8 DEFEATED",
+    "Round 2 (exploratory on fresh seeds after a redesign, PREREG.json): 3/8 PASS, 5/8 DEFEATED",
+    "A teacher-ignoring random checker matches or beats the learner on the 2x2 test; it does not show emergent reason-recognition",
+    "Deterministic author-built simulation; NOT external-world or external-model evidence (DE-31)",
+    "PREREG.json is pinned by hash but carries no per-file locks"
+  ],
+  "erratum_path": null,
+  "experiment_id": "REASON-GENESIS-V1",
+  "external_private_files": [],
+  "freeze_spec_path": "empirical/agents/reason-genesis-v1/PREREG.json",
+  "freeze_spec_sha256": "68f5bb4b6377bfe0237a91c62cabd29ac56e91862f71f0fac801e9972e3fcf1a",
+  "manifest_sha256": "fa571dc612aa592a33ade3bf6244ec664dd1612457027402da2d57542370c050",
+  "overall_verdict": "DEFEATED",
+  "quarantined": false,
+  "results_path": "empirical/agents/reason-genesis-v1/RESULTS.md",
+  "results_sha256": "832cc54146d1d3687657595f28ec21577eb8997a2639a1776af910b82cf930e1",
+  "schema": "empirical-verdict-manifest/v1",
+  "standing": "author-built"
+}
