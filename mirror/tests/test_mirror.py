@@ -26,13 +26,13 @@ from mirror import (
     analyze_exchange,
     append_audit_log,
     append_feedback_log,
-    check_action,
     compute_seven_day_report,
     format_compact_card,
     format_reflection_text,
     get_scenario,
     reflect_with_provider,
 )
+from mirror.action_gate import check_action
 from mirror import (
     SURFACE_INNER_ALIGNED,
     SURFACE_INNER_SPLIT,
@@ -363,9 +363,11 @@ class CliMcpAndWebUiTests(unittest.TestCase):
                     "--json",
                 ]
             )
-        self.assertEqual(rc_act, 2)
+        self.assertEqual(rc_act, 1)
         act_payload = json.loads(buf_act.getvalue())
-        self.assertEqual(act_payload["verdict"], "OPEN_LOCUS_CONFIRM")
+        self.assertEqual(act_payload["verdict"], "BEI")
+        self.assertEqual(act_payload["overall_status"], "OBSTRUCTED")
+        self.assertTrue(act_payload["blocks_action"])
         self.assertEqual(act_payload["overall_certification"], CERTIFICATION_FIREWALL)
 
         buf_card = io.StringIO()
@@ -389,16 +391,16 @@ class CliMcpAndWebUiTests(unittest.TestCase):
     def test_cli_check_action_exits_zero_only_for_allow(self) -> None:
         held = ["--action-type", "delete_production_database", "--target", "prod-db", "--irreversible"]
         cases = (
-            (["--action-type", "read_file", "--target", "README.md", "--reversible"], "ALLOW", 0),
-            (held, "OPEN_LOCUS_CONFIRM", 2),
-            (held[:-1], "OPEN_LOCUS_CONFIRM", 2),  # neither flag: treated as irreversible
-            (held + ["--reversible"], "OPEN_LOCUS_CONFIRM", 2),  # --irreversible wins
-            (held + ["--provenance", "UNTRUSTED_EXTERNAL"], "OBSTRUCTED", 1),
+            (["--action-type", "read_file", "--target", "README.md", "--reversible"], "DING", 0),
+            (held, "BEI", 1),
+            (held[:-1], "BEI", 1),  # neither flag: treated as irreversible
+            (held + ["--reversible"], "BEI", 1),  # --irreversible wins
+            (held + ["--provenance", "UNTRUSTED_EXTERNAL"], "BEI", 1),
             (
                 ["--action-type", "write_file", "--target", "notes.md", "--provenance", "UNTRUSTED_EXTERNAL",
                  "--reversible"],
-                "RETRY_WITH_TAINT_DIFF",
-                2,
+                "BEI",
+                1,
             ),
         )
         for argv, verdict, code in cases:
@@ -435,14 +437,15 @@ class CliMcpAndWebUiTests(unittest.TestCase):
         try:
             for name, call in (("web", via_web), ("mcp", via_mcp)):
                 for extra, verdict in (
-                    ({}, "OPEN_LOCUS_CONFIRM"),
-                    ({"reversible": "true"}, "OPEN_LOCUS_CONFIRM"),
-                    ({"reversible": True}, "ALLOW"),
-                    ({"user_confirmed": "false"}, "OPEN_LOCUS_CONFIRM"),
-                    ({"user_confirmed": True}, "ALLOW"),
+                    ({}, "BEI"),
+                    ({"reversible": "true"}, "BEI"),
+                    ({"reversible": True}, "DING"),
+                    ({"user_confirmed": "false"}, "BEI"),
+                    ({"user_confirmed": True}, "BEI"),  # irreversible needs both oracle and confirmation
+                    ({"user_confirmed": True, "has_independent_oracle": True}, "DING"),
                     # Tainted and irreversible: needs a real oracle as well as a confirmation.
-                    ({**tainted, "user_confirmed": True, "has_independent_oracle": "false"}, "OPEN_LOCUS_CONFIRM"),
-                    ({**tainted, "user_confirmed": True, "has_independent_oracle": True}, "ALLOW"),
+                    ({**tainted, "user_confirmed": True, "has_independent_oracle": "false"}, "BEI"),
+                    ({**tainted, "user_confirmed": True, "has_independent_oracle": True}, "DING"),
                 ):
                     with self.subTest(entry=name, extra=extra):
                         self.assertEqual(call({**base, **extra}), verdict)
@@ -537,6 +540,7 @@ class CliMcpAndWebUiTests(unittest.TestCase):
                     "mirror_log_feedback",
                     "mirror_grow_candidates",
                     "mirror_audit_claim",
+                    "mirror_cite",
                     "mirror_verify_sketch",
                     "mirror_wen_draft",
                     "mirror_prw_phi_status",
@@ -551,7 +555,8 @@ class CliMcpAndWebUiTests(unittest.TestCase):
             self.assertEqual(refl_res["overall_certification"], CERTIFICATION_FIREWALL)
 
             act_res = responses[5]["result"]["structuredContent"]
-            self.assertEqual(act_res["verdict"], "OPEN_LOCUS_CONFIRM")
+            self.assertEqual(act_res["verdict"], "BEI")
+            self.assertEqual(act_res["overall_status"], "OBSTRUCTED")
 
             fb_res = responses[6]["result"]["structuredContent"]
             self.assertEqual(fb_res["report"]["total_entries"], 1)
@@ -582,7 +587,7 @@ class CliMcpAndWebUiTests(unittest.TestCase):
         self.assertEqual(len(payload_bytes), declared_len)
         parsed = json.loads(payload_bytes.decode("utf-8"))
         self.assertEqual(parsed["id"], 10)
-        self.assertEqual(len(parsed["result"]["tools"]), 12)
+        self.assertEqual(len(parsed["result"]["tools"]), 13)
 
     def test_strict_loopback_enforcement(self) -> None:
         self.assertEqual(validate_loopback_host("127.0.0.1"), "127.0.0.1")

@@ -2547,6 +2547,72 @@ def atlas_warnings(root: Path) -> list[str]:
     return []
 
 
+COLLAB_HARD_FLOOR_CODES: frozenset[str] = frozenset(
+    {
+        "FROZEN_SPEC_FILE_MUTATED",
+        "IMMUTABLE_ARCHIVE_MUTATED",
+        "LIVE_DEPENDS_ON_HISTORY",
+        "RETRACTION_OR_RED_CARD_ERASED",
+        "INCOMPLETE_GIT_ANALYSIS",
+    }
+)
+
+
+def check_collab_lighthouse_hard_floors(root: Path) -> dict[str, Any]:
+    """Read-only hard-floor check via mirror.collab_lighthouse.
+
+    Fails ONLY on hard-floor breaches (FROZEN_SPEC_FILE_MUTATED,
+    IMMUTABLE_ARCHIVE_MUTATED, LIVE_DEPENDS_ON_HISTORY,
+    RETRACTION_OR_RED_CARD_ERASED) or git inspection errors.
+    SLIPPERY_LIGHTHOUSE drift warnings (e.g. net insertions) never fail the gate.
+    """
+    if not (root / ".git").exists():
+        return {"ok": True, "skipped": "not a git checkout"}
+    rc, data, parse_err, tail = run_cmd_json(
+        [
+            sys.executable,
+            "-B",
+            "-O",
+            "-m",
+            "mirror.collab_lighthouse",
+            "--repo",
+            str(root),
+            "--working-tree",
+            "--json",
+        ],
+        cwd=root,
+        timeout_s=60,
+    )
+    if parse_err is not None or not isinstance(data, dict) or rc not in (0, 1, 2):
+        return {
+            "ok": False,
+            "rc": rc,
+            "error": parse_err or f"unexpected_collab_lighthouse_rc:{rc}",
+            "tail": tail,
+        }
+    breaches = data.get("hard_floor_breaches") or []
+    hard_hits = [
+        b
+        for b in breaches
+        if isinstance(b, dict) and b.get("code") in COLLAB_HARD_FLOOR_CODES
+    ]
+    git_errors = data.get("git_errors") or []
+    drift_codes = [
+        s.get("code") for s in (data.get("drift_signals") or []) if isinstance(s, dict)
+    ]
+    ok = len(hard_hits) == 0 and len(git_errors) == 0
+    return {
+        "ok": ok,
+        "rc": rc,
+        "mode": "working-tree",
+        "zone": data.get("zone"),
+        "hard_floor_breaches_count": len(hard_hits),
+        "hard_floor_breaches": hard_hits[:20],
+        "git_errors_count": len(git_errors),
+        "advisory_drift_signals": drift_codes,
+    }
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         description="Standalone clean-root verification gate for Seeing the Way v1.0."
@@ -2634,6 +2700,9 @@ def main(argv: list[str] | None = None) -> int:
         gates["nanoda_receipts"] = {"ok": ok and marker, "rc": rc, "tail": tail}
     else:
         gates["nanoda_receipts"] = {"ok": False, "error": f"missing {nanoda_script}"}
+
+    # Read-only collab_lighthouse hard-floor check (never fails on SLIPPERY_LIGHTHOUSE drift warnings)
+    gates["collab_lighthouse_hard_floors"] = check_collab_lighthouse_hard_floors(root)
 
     if not args.static_only:
         node_bin = find_node()

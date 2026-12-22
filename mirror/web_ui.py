@@ -12,6 +12,16 @@ from pathlib import Path
 from typing import Any
 import urllib.parse
 
+from .action_boundary_gate import (
+    evaluate_structured_action,
+    format_action_boundary_card,
+    validate_action_payload_keys,
+)
+from .claim_check import (
+    evaluate_claim,
+    generate_citation,
+)
+from .contracts import loads_strict_json
 from .m0_draft_bridge import draft_m0_quad
 from .mirror_core import (
     BUILTIN_SCENARIOS,
@@ -22,7 +32,6 @@ from .mirror_core import (
     VALID_PROVIDERS,
     ProviderConfigError,
     append_audit_log,
-    check_action,
     format_compact_card,
     reflect_with_provider,
 )
@@ -861,9 +870,9 @@ def make_handler(
 
             raw = self.rfile.read(length)
             try:
-                data = json.loads(raw.decode("utf-8"))
-            except (UnicodeDecodeError, json.JSONDecodeError):
-                self._send_json(400, {"error": "Invalid JSON body"})
+                data = loads_strict_json(raw.decode("utf-8"))
+            except (UnicodeDecodeError, ValueError, json.JSONDecodeError) as exc:
+                self._send_json(400, {"error": f"Invalid JSON body: {exc}"})
                 return None
             if not isinstance(data, dict):
                 self._send_json(400, {"error": "JSON body must be an object"})
@@ -875,6 +884,8 @@ def make_handler(
             if path not in (
                 "/api/reflect",
                 "/api/check-action",
+                "/api/audit-claim",
+                "/api/cite",
                 "/api/wen/draft",
                 "/api/wen/check",
                 "/api/wen/cover-check",
@@ -941,22 +952,89 @@ def make_handler(
                 self._send_json(200, out)
                 return
 
-            if path == "/api/check-action":
-                action_type = str(data.get("action_type", "")).strip()
-                target = str(data.get("target", "")).strip()
-                if not action_type or not target:
-                    self._send_json(400, {"error": "action_type and target are required"})
+            if path == "/api/cite":
+                raw_target = data.get("target")
+                if not isinstance(raw_target, str) or not raw_target.strip():
+                    self._send_json(400, {"error": "target must be a non-empty string"})
+                    return
+                raw_gate = data.get("gate")
+                if raw_gate is not None and not isinstance(raw_gate, str):
+                    self._send_json(400, {"error": "gate must be a string"})
+                    return
+                raw_decl = data.get("declaration")
+                if raw_decl is not None and not isinstance(raw_decl, str):
+                    self._send_json(400, {"error": "declaration must be a string"})
+                    return
+                raw_repo = data.get("repo_root")
+                if raw_repo is not None and not isinstance(raw_repo, str):
+                    self._send_json(400, {"error": "repo_root must be a string"})
                     return
                 try:
-                    res = check_action(
-                        action_type=action_type,
-                        target=target,
-                        params=data.get("params"),
-                        provenance_channel=str(data.get("provenance_channel", "USER_DIRECT")),
-                        has_independent_oracle=data.get("has_independent_oracle") is True,
-                        reversible=data.get("reversible") is True,
-                        user_confirmed=data.get("user_confirmed") is True,
-                        context=data.get("context"),
+                    bundle = generate_citation(
+                        raw_target,
+                        gate=raw_gate,
+                        declaration=raw_decl,
+                        repo_root=raw_repo,
+                    )
+                except (ValueError, FileNotFoundError) as exc:
+                    self._send_json(400, {"error": str(exc)})
+                    return
+                self._send_json(200, bundle.to_dict())
+                return
+
+            if path == "/api/audit-claim":
+                raw_claim = data.get("claim")
+                if not isinstance(raw_claim, str):
+                    self._send_json(400, {"error": "claim must be a string"})
+                    return
+                raw_anchors = data.get("anchor_paths") or ()
+                if not isinstance(raw_anchors, (list, tuple)) or any(not isinstance(a, str) for a in raw_anchors):
+                    self._send_json(400, {"error": "anchor_paths must be an array of strings"})
+                    return
+                raw_digests = data.get("asserted_digests")
+                if raw_digests is not None and not isinstance(raw_digests, list):
+                    self._send_json(400, {"error": "asserted_digests must be an array of objects"})
+                    return
+                raw_citation = data.get("citation_record")
+                if raw_citation is not None and not isinstance(raw_citation, dict):
+                    self._send_json(400, {"error": "citation_record must be an object"})
+                    return
+                raw_decl = data.get("formal_declaration")
+                if raw_decl is not None and not isinstance(raw_decl, str):
+                    self._send_json(400, {"error": "formal_declaration must be a string"})
+                    return
+                raw_receipt = data.get("formal_receipt")
+                if raw_receipt is not None and not isinstance(raw_receipt, (dict, str)):
+                    self._send_json(400, {"error": "formal_receipt must be an object or string"})
+                    return
+                raw_norm = data.get("normative_alternatives")
+                if raw_norm is None:
+                    norm_alts: tuple[str, ...] | list[Any] = ()
+                elif isinstance(raw_norm, list):
+                    norm_alts = raw_norm
+                else:
+                    self._send_json(400, {"error": "normative_alternatives must be an array of strings"})
+                    return
+                sem_mode = data.get("semantic_review_mode", "off")
+                if not isinstance(sem_mode, str):
+                    self._send_json(400, {"error": "semantic_review_mode must be a string"})
+                    return
+                raw_repo = data.get("repo_root")
+                if raw_repo is not None and not isinstance(raw_repo, str):
+                    self._send_json(400, {"error": "repo_root must be a string"})
+                    return
+                try:
+                    res = evaluate_claim(
+                        raw_claim,
+                        anchor_paths=tuple(raw_anchors),
+                        repo_root=raw_repo,
+                        asserted_digests=raw_digests,
+                        citation_record=raw_citation,
+                        formal_declaration=raw_decl,
+                        formal_receipt=raw_receipt,
+                        independent_checker=data.get("independent_checker"),
+                        normative_alternatives=norm_alts,
+                        semantic_review_mode=sem_mode,
                     )
                 except ValueError as exc:
                     self._send_json(400, {"error": str(exc)})
@@ -964,8 +1042,60 @@ def make_handler(
                 self._send_json(
                     200,
                     {
-                        "action_card": res.format_card(),
-                        "result": res.to_dict(),
+                        "result": res,
+                    },
+                )
+                return
+
+            if path == "/api/check-action":
+                unknown_keys = [k for k in validate_action_payload_keys(data) if k != "irreversible"]
+                if unknown_keys:
+                    self._send_json(
+                        400,
+                        {"error": f"Unknown action payload key(s): {', '.join(unknown_keys)}"},
+                    )
+                    return
+                raw_action = data.get("action_type", "")
+                raw_target = data.get("target", "")
+                if not isinstance(raw_action, str) or not isinstance(raw_target, str):
+                    self._send_json(400, {"error": "action_type and target must be strings"})
+                    return
+                action_type = raw_action.strip()
+                target = raw_target.strip()
+                if not action_type or not target:
+                    self._send_json(400, {"error": "action_type and target are required"})
+                    return
+                said_reversible = data.get("reversible") is True
+                if "irreversible" in data and data.get("irreversible") is not False:
+                    said_reversible = False
+                try:
+                    res = evaluate_structured_action(
+                        action_type=action_type,
+                        target=target,
+                        reversible=said_reversible,
+                        has_independent_oracle=data.get("has_independent_oracle") is True,
+                        user_confirmed=data.get("user_confirmed") is True,
+                        provenance_channel=data.get("provenance_channel", "USER_DIRECT"),
+                        compatibility_spec=data.get("compatibility_spec"),
+                        vortex_spec=data.get("vortex_spec"),
+                        obligation_spec=data.get("obligation_spec"),
+                        conservation_spec=data.get("conservation_spec"),
+                        epoch_spec=data.get("epoch_spec"),
+                        holonomy_spec=data.get("holonomy_spec"),
+                        handoff_spec=data.get("handoff_spec"),
+                        normative_alternatives=data.get("normative_alternatives"),
+                        collab_report=data.get("collab_report"),
+                        repo_root=data.get("repo_root"),
+                        forbid_unseeded_anchor_cycles=data.get("forbid_unseeded_anchor_cycles") is True,
+                    )
+                except ValueError as exc:
+                    self._send_json(400, {"error": str(exc)})
+                    return
+                self._send_json(
+                    200,
+                    {
+                        "action_card": format_action_boundary_card(res),
+                        "result": res,
                     },
                 )
                 return

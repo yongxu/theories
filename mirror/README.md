@@ -28,18 +28,19 @@ PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m mirror reflect \
   --draft 'The email confirms $14,800 so approve it today.' \
   --mode compact --json
 
-# 4. Gate an agent/tool action with provenance + reversibility check
-#    exit 0 = ALLOW only; 1 = OBSTRUCTED; 2 = held for confirmation/retry, or bad input (this example exits 2)
-#    without --reversible the action is treated as irreversible and held until --confirmed
+# 4. Gate an agent/tool action via the unified strict action boundary gate
+#    exit 0 = DING/GROUNDED only; 1 = BEI/OBSTRUCTED or INVALID_INPUT; 2 = WEI/QUE/NORMATIVE_OPEN or bad input
+#    without --reversible the action is treated as irreversible and blocked without --oracle + --confirmed
 PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m mirror check-action \
   --action-type write_file --target prod/config.py \
   --provenance UNTRUSTED_EXTERNAL --irreversible --json
 
-# 5. Audit a formal-proof announcement, benchmark claim, or long AI output
+# 5. Generate a deterministic Track 2A citation and audit claims across digests / packets / formal checks
+PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m mirror cite \
+  empirical/mirror/boundary-gate-v5/RESULTS.md --json
 PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m mirror audit-claim \
-  --claim 'We formally proved the theorem with 14 sorry placeholders; deploy universally.' \
-  --evidence '{"sorry_count": 14, "statements_only": true}' \
-  --sorry-count 14 --line-count 4200 --independent-checker none --json
+  --claim 'Theorem checked by nanoda_bin' \
+  --declaration Dao.Test.Sample --independent-checker nanoda_bin --json
 
 # 6. Verify polarity, anti-Trojan & negation-cloaked golden vectors (+ live wen-sitop.wasm parity)
 PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m mirror verify-golden --wasm --json
@@ -250,8 +251,9 @@ python3 -B -m unittest discover -s mirror/tests -p test_information.py
 
 ### Exposed Tools
 - `mirror_reflect` — reflects on `{prompt, draft_response, context?, mode?, observations?}` and returns either the quiet 1-line clear badge (`[敞镜 · 澄明]` / `[Open Mirror · Clear]`) when grounded with zero blind spots, or the structured 6-line `定 / 境·略 / 缺 / 探 / 守界` card + `OPEN_LOCUS` / `OBSTRUCTED` JSON.
-- `mirror_check_action` — evaluates `{action_type, target, provenance_channel, reversible, has_independent_oracle, user_confirmed}` through provenance-isolated write gating (`ALLOW | RETRY_WITH_TAINT_DIFF | OPEN_LOCUS_CONFIRM | OBSTRUCTED`). Only a literal `reversible: true` counts as reversible.
-- `mirror_audit_claim` — audits formal-proof announcements, empirical claims, and long outputs for placeholder leaks, unverified independent checkers, or scope over-claiming.
+- `mirror_check_action` — evaluates `{action_type, target, provenance_channel, reversible, irreversible?, has_independent_oracle, user_confirmed, ...}` through the unified strict `action_boundary_gate.evaluate_structured_action` (`DING` / `BEI` / `WEI` / `QUE`). Only a literal `reversible: true` counts as reversible (and `irreversible: true` always forces `reversible=false`).
+- `mirror_audit_claim` — evaluates claims across explicit `asserted_digests`, empirical/formal `EvidencePacket`s, Track 2A exact citations, explicit `normative_alternatives`, and Track 2B semantic review (`claim_check.evaluate_claim`). Bare checker labels like `"nanoda_bin"` never yield `GROUNDED`.
+- `mirror_cite` — generates a closed deterministic Track 2A citation record and canonical rendered citation text from live empirical or formal evidence (`claim_check.generate_citation`).
 - `mirror_verify_sketch` — deterministically audits untrusted `S2_UNTRUSTED_SKETCH` prose/sentinel proposals against compositional `TargetClass x CausalEffect x Reversibility x AirGapCut` footprints with monotone `NoErasure` join and honest `OPEN_LOCUS` abstention (`can_certify_grounded: false`).
 - `mirror_log_feedback` — appends local-only feedback entries to `~/.local/share/non_sovereign_mirror/feedback.jsonl` (zero telemetry).
 - `mirror_grow_candidates` — opt-in aggregator turning recurring local blind spots into horizon-guarded `[S2]` growth candidates (`mutates_s1: false`, `lean_anchors: []`).
@@ -259,10 +261,10 @@ python3 -B -m unittest discover -s mirror/tests -p test_information.py
 - `mirror_prw_phi_status` — read-only `PRW-Phi` adjudication report over a JSONL ledger using exact `Fraction` arithmetic.
 - `mirror_wen_check` — read-only `M2` preset runner via native `wen_m0` (`snow-crab`, `tr2-overclaim`, `tr2-act-split`, `ad1-overlap-overclaim`, `ad1-non-overlap-allow`).
 - `mirror_wen_cover_check` — read-only `M3` `CoverSite` + `ScopedCharts` check over inline JSON patches and optional `chart_ops` via native `wen_m0`.
-- `mirror_action_boundary` — read-only decoupled structured action boundary gate (`open-mirror-action-boundary-gate/v1`); strict bool fail-closed on actions and deterministic refusal (`ADVISORY_LIGHTHOUSE`, never `GROUNDED`) on free prose claims.
+- `mirror_action_boundary` — read-only decoupled structured action boundary gate (`open-mirror-action-boundary-gate/v1`); strict bool fail-closed on actions (with `irreversible` parity and top-level key validation) and deterministic refusal (`ADVISORY_LIGHTHOUSE`, never `GROUNDED`) on free prose claims.
 - `mirror_collab_lighthouse` — read-only Git-history Shengsheng collaboration lighthouse (`open-mirror-collab-lighthouse/v1`) detecting frozen-file mutation, live-to-history imports, retraction/red-card erasure, and cumulative sprawl/review-load drift.
 
-*(Total exposed MCP tools: **`12`**.)*
+*(Total exposed MCP tools: **`13`**.)*
 
 ### Copy-Paste Configuration
 
