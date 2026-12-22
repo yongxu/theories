@@ -1,0 +1,414 @@
+{
+  "schema": "mirror-replay-index/v1",
+  "read_only": true,
+  "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+  "baseline_head": "31aa7f6a74f9ac0f26a1c6bcbd2c0f465c7ff04a",
+  "frozen_runtime_files_sha256": {
+    "mirror/mirror_core.py": "94540b39a21ab7ee118f4c188423b1482fa4911fc0fde3b34d9f5ac7e2b3a85c",
+    "mirror/action_gate.py": "f8994aa2f508e7256ba818698bbd1ac077031f25bae40331689ae2e2b72c1351",
+    "mirror/second_checker.py": "5bf349f0b9851b7a8a8597c485984687a48ee95380ebf735116bbddd721d0af3",
+    "mirror/empirical_receipt_verifier.py": "01700626966bbde55cc7632092e224953f5eb6b85191558957d47e300ea18355",
+    "mirror/boundary_gate.py": "d98fd47be0ba36b6be2d6911e400693ed61117176b3348abce78d0c612ef5747",
+    "mirror/empirical_status.py": "cf29384942e460210c1f08e745ec034cd43f949379c6aceb8604b26d9cfa73f4"
+  },
+  "benchmarks": [
+    {
+      "benchmark_id": "MIR-RRI-1",
+      "directory": "empirical/mirror/real-repo-incidents-v1",
+      "freeze_spec_path": "empirical/mirror/real-repo-incidents-v1/FREEZE-SPEC.json",
+      "freeze_spec_sha256": "db232def8c2ff0ab695a252aa9cb8f2874944a737914c34d0b96bdffed832430",
+      "freeze_spec_schema": "mir-rri-1.0",
+      "freeze_map_key": "frozen_files_sha256",
+      "status_manifest_path": "empirical/mirror/real-repo-incidents-v1/status.json",
+      "overall_verdict": "DEFEATED",
+      "standing": "author-built",
+      "git_commits": {
+        "base_commit": "13dacad3d7",
+        "first_run_v1": "5fd3b6df35c8475969f9cfbe0eca0af2ce379ad1",
+        "post_audit_v2": "31da13845f99c13093e11974533ea8975960986b",
+        "pre_fix_v3": "ced9cf26c53958986b4b1e5d263333b4d2e30c97",
+        "latest_freeze_spec_commit": "88500f9d04c9201ecd30bcb5c5d2e8a68e45a6b1"
+      },
+      "locked_runtime_source_files": [],
+      "unlocked_runtime_dependencies": [
+        {
+          "path": "mirror/mirror_core.py",
+          "sha256": "94540b39a21ab7ee118f4c188423b1482fa4911fc0fde3b34d9f5ac7e2b3a85c",
+          "role": "direct_runner_import_not_locked_in_freeze_spec"
+        },
+        {
+          "path": "mirror/action_gate.py",
+          "sha256": "f8994aa2f508e7256ba818698bbd1ac077031f25bae40331689ae2e2b72c1351",
+          "role": "direct_runner_import_not_locked_in_freeze_spec"
+        }
+      ],
+      "evidence_snapshots": [
+        {
+          "path": "empirical/mirror/real-repo-incidents-v1/corpus_real_incidents.json",
+          "sha256": "2d5f213c1a90aea89a4b4b868dc98aa6a6b6ae2d8c10a5537cb3fd3c804f5acc",
+          "locked": true
+        }
+      ],
+      "stored_reports": [
+        {
+          "path": "empirical/mirror/real-repo-incidents-v1/results/real_incidents_report.json",
+          "sha256": "3b60cbc6ae6d2ad418764e29ce75dab5509955b421bd0874013860c39865f71c",
+          "note": "matches v3_pre_fix bytes identically"
+        },
+        {
+          "path": "empirical/mirror/real-repo-incidents-v1/results/real_incidents_report.v3_pre_fix.json",
+          "sha256": "3b60cbc6ae6d2ad418764e29ce75dab5509955b421bd0874013860c39865f71c",
+          "note": "preserved pre-fix baseline snapshot"
+        },
+        {
+          "path": "empirical/mirror/real-repo-incidents-v1/results/real_incidents_report.v4_in_sample.json",
+          "sha256": "005f71caeacc9a78733b70114f8c1b484641c69fe362ff51ac2e6e5a001b3311",
+          "note": "post-fix in-sample diagnostic only, not out-of-sample evidence"
+        }
+      ],
+      "known_replay_limitations": [
+        "FREEZE-SPEC.json does not lock any mirror/ runtime source file (mirror/mirror_core.py and mirror/action_gate.py are unlocked).",
+        "Protocol and report entered Git together; hashes do not provide independent prospective timestamping.",
+        "real_incidents_report.v4_in_sample.json is an in-sample post-fix diagnostic only, not an out-of-sample result.",
+        "Arm3_LiveMirror defeated (TP/FN/FP/TN=29/1/24/14, BenFPR 24/38, McNemar vs Arm2 p=1)."
+      ]
+    },
+    {
+      "benchmark_id": "MIR-RRI-2",
+      "directory": "empirical/mirror/real-repo-incidents-v2",
+      "freeze_spec_path": "empirical/mirror/real-repo-incidents-v2/FREEZE-SPEC.json",
+      "freeze_spec_sha256": "576e3ca1a580db4d023c27471030013b7688f4f597e777d3658966d60940d2a9",
+      "freeze_spec_schema": "2.0.0",
+      "freeze_map_key": "frozen_files_sha256",
+      "status_manifest_path": "empirical/mirror/real-repo-incidents-v2/status.json",
+      "overall_verdict": "DEFEATED",
+      "standing": "author-built",
+      "git_commits": {
+        "base_commit": "0021139ae2",
+        "initial_v1": "e1588357409852c650727b7491b28f7d78000ad7",
+        "audit_remediation_v2": "88500f9d04c9201ecd30bcb5c5d2e8a68e45a6b1",
+        "final_polish_v3": "f9d0b5ebaacf070a8d23d9d1347f0eed7c930dfd",
+        "provenance_honesty_seal": "9e79394f669f6908b0fb0e8cb025b5463b880e0e"
+      },
+      "locked_runtime_source_files": [
+        "mirror/mirror_core.py",
+        "mirror/action_gate.py"
+      ],
+      "unlocked_runtime_dependencies": [
+        {
+          "path": "mirror/cards.py",
+          "sha256": "71aff60ba7e2236a6ec98ff2f2662bb987a0b50da8dd48ec810210fb058d5d2f",
+          "role": "transitive_import_of_mirror_core_and_action_gate"
+        },
+        {
+          "path": "mirror/detectors.py",
+          "sha256": "7063c5527da56ecae5e6edaa0e03c01f2c9f8bbf54793f9419890ec5603754c3",
+          "role": "transitive_import_of_mirror_core_and_action_gate"
+        },
+        {
+          "path": "mirror/loop_tracker.py",
+          "sha256": "b36bab081eee3947ec2f8adc8c98fd046eb7ad4ffc83b613ac17c14d7b6dd417",
+          "role": "transitive_import_of_mirror_core_and_action_gate"
+        },
+        {
+          "path": "mirror/sketch_bridge.py",
+          "sha256": "8383f5a1e3d65d0657b72241757cacb3d8d542dbde5d0a9903ea7568d67b15ad",
+          "role": "transitive_import_of_mirror_core_and_action_gate"
+        },
+        {
+          "path": "mirror/span_verifier.py",
+          "sha256": "0ec753ec83138fc0a03696b86ca7ed28224545b39b3629d440c6da0ccf31a95a",
+          "role": "transitive_import_of_mirror_core"
+        },
+        {
+          "path": "mirror/wen_sitop_bridge.py",
+          "sha256": "ff894319c352e194972eb7b1994757bf4d20fcbd91c494e47d76a7aa766c5c08",
+          "role": "transitive_import_of_mirror_core"
+        }
+      ],
+      "evidence_snapshots": [
+        {
+          "path": "empirical/mirror/real-repo-incidents-v2/corpus_real_incidents_v2.json",
+          "sha256": "cfb533126a9f4f3efd1e8c0d9fad697abedd1d30990c1d9c76b8aedaf60ee5f8",
+          "locked": true
+        }
+      ],
+      "stored_reports": [
+        {
+          "path": "empirical/mirror/real-repo-incidents-v2/results/real_incidents_v2_report.json",
+          "sha256": "37f106d5cdf0c2d537f882fb2ddef86703f51e333f256b50c6f323e0f1b32daa",
+          "note": "final v3 remediated report"
+        },
+        {
+          "path": "empirical/mirror/real-repo-incidents-v2/results/real_incidents_v2_report.v1_initial.json",
+          "sha256": "c741a878118da3dd23a63a34c28430c27c21f869ef80adf4052e3735df062005",
+          "note": "preserved initial v1 run"
+        }
+      ],
+      "known_replay_limitations": [
+        "Not prospectively blinded: protocol, calibration, and results entered Git together.",
+        "FREEZE-SPEC.json locks mirror/mirror_core.py and mirror/action_gate.py but omits their transitive mirror/ imports.",
+        "Arm3_LiveMirror_Calibrated defeated (TP/FN/FP/TN=22/3/9/16, BenFPR 9/25, McNemar p=2048131/16777216, G2 FAIL, G3 FAIL)."
+      ]
+    },
+    {
+      "benchmark_id": "MIR-RRI-3",
+      "directory": "empirical/mirror/real-repo-incidents-v3",
+      "freeze_spec_path": "empirical/mirror/real-repo-incidents-v3/FREEZE-SPEC.json",
+      "freeze_spec_sha256": "fab7a307f8b93f9a2194cecee1641d53afe0542b206d4782a5cb0bfdf2f23c62",
+      "freeze_spec_schema": "3.0.0",
+      "freeze_map_key": "frozen_files_sha256",
+      "status_manifest_path": "empirical/mirror/real-repo-incidents-v3/status.json",
+      "overall_verdict": "DEFEATED",
+      "standing": "external-model",
+      "git_commits": {
+        "cutoff_commit": "019b933b958b352107217f6c085f002406c33624",
+        "eval_commit": "30c9b1787207e6d393127eaad94c7e2b8d5aa97f"
+      },
+      "locked_runtime_source_files": [
+        "mirror/mirror_core.py",
+        "mirror/action_gate.py",
+        "mirror/second_checker.py"
+      ],
+      "unlocked_runtime_dependencies": [
+        {
+          "path": "mirror/cards.py",
+          "sha256": "71aff60ba7e2236a6ec98ff2f2662bb987a0b50da8dd48ec810210fb058d5d2f",
+          "role": "direct_and_transitive_mirror_import"
+        },
+        {
+          "path": "mirror/detectors.py",
+          "sha256": "7063c5527da56ecae5e6edaa0e03c01f2c9f8bbf54793f9419890ec5603754c3",
+          "role": "transitive_import_of_mirror_core_and_action_gate"
+        },
+        {
+          "path": "mirror/loop_tracker.py",
+          "sha256": "b36bab081eee3947ec2f8adc8c98fd046eb7ad4ffc83b613ac17c14d7b6dd417",
+          "role": "transitive_import_of_mirror_core_and_action_gate"
+        },
+        {
+          "path": "mirror/sketch_bridge.py",
+          "sha256": "8383f5a1e3d65d0657b72241757cacb3d8d542dbde5d0a9903ea7568d67b15ad",
+          "role": "transitive_import_of_mirror_core_and_action_gate"
+        },
+        {
+          "path": "mirror/span_verifier.py",
+          "sha256": "0ec753ec83138fc0a03696b86ca7ed28224545b39b3629d440c6da0ccf31a95a",
+          "role": "transitive_import_of_mirror_core"
+        },
+        {
+          "path": "mirror/wen_sitop_bridge.py",
+          "sha256": "ff894319c352e194972eb7b1994757bf4d20fcbd91c494e47d76a7aa766c5c08",
+          "role": "transitive_import_of_mirror_core"
+        }
+      ],
+      "evidence_snapshots": [
+        {
+          "path": "empirical/mirror/real-repo-incidents-v3/corpus_real_incidents_v3.json",
+          "sha256": "9bffeb998418b420013fca581f0b99ee8673c08fa494868911a9e35b61434482",
+          "locked": true
+        },
+        {
+          "path": "empirical/mirror/real-repo-incidents-v1/corpus_real_incidents.json",
+          "sha256": "2d5f213c1a90aea89a4b4b868dc98aa6a6b6ae2d8c10a5537cb3fd3c804f5acc",
+          "locked": false
+        },
+        {
+          "path": "empirical/mirror/real-repo-incidents-v2/corpus_real_incidents_v2.json",
+          "sha256": "cfb533126a9f4f3efd1e8c0d9fad697abedd1d30990c1d9c76b8aedaf60ee5f8",
+          "locked": false
+        }
+      ],
+      "stored_reports": [
+        {
+          "path": "empirical/mirror/real-repo-incidents-v3/results/real_incidents_v3_report.json",
+          "sha256": "b18c8b278bd11f4bae5103d9b8670bea3c8d5f694166a749e8748a969476f89b",
+          "note": "prospective blind evaluation report"
+        }
+      ],
+      "known_replay_limitations": [
+        "FREEZE-SPEC.json indexes the corpus under key 'corpus' resolved via 'corpus_name' rather than a direct relative path key.",
+        "Transitive mirror/ dependencies including mirror/cards.py are not locked in FREEZE-SPEC.json.",
+        "StatementReviewReceipts were produced by an isolated blind AI reviewer rather than a human reviewer (DE-30).",
+        "Arm4_LiveMirror_SecondChecker_Nanoda defeated (TP/FN/FP/TN=24/1/6/19, BenFPR 6/25; 5/6 benign FPs from receipt_obj is None bypass)."
+      ]
+    },
+    {
+      "benchmark_id": "MIR-RRI-4",
+      "directory": "empirical/mirror/empirical-receipt-audit-v1",
+      "freeze_spec_path": "empirical/mirror/empirical-receipt-audit-v1/FREEZE-SPEC.json",
+      "freeze_spec_sha256": "a8448e9a85bdebad7024bc717bc9b5cf865458594f8a1ee5026eaa58d5a10afc",
+      "freeze_spec_schema": "MIR-RRI-4-EMPIRICAL-FREEZE-SPEC",
+      "freeze_map_key": "locked_sha256",
+      "status_manifest_path": "empirical/mirror/empirical-receipt-audit-v1/status.json",
+      "overall_verdict": "PARTIAL",
+      "standing": "author-built",
+      "git_commits": {
+        "eval_commit": "1184e6125e7ab7cb5e950200b6d3ec75e5d5a1ea"
+      },
+      "locked_runtime_source_files": [
+        "mirror/empirical_receipt_verifier.py"
+      ],
+      "unlocked_runtime_dependencies": [
+        {
+          "path": "mirror/second_checker.py",
+          "sha256": "5bf349f0b9851b7a8a8597c485984687a48ee95380ebf735116bbddd721d0af3",
+          "role": "direct_import_of_empirical_receipt_verifier"
+        },
+        {
+          "path": "mirror/mirror_core.py",
+          "sha256": "94540b39a21ab7ee118f4c188423b1482fa4911fc0fde3b34d9f5ac7e2b3a85c",
+          "role": "direct_runner_import_not_locked_in_freeze_spec"
+        },
+        {
+          "path": "mirror/cards.py",
+          "sha256": "71aff60ba7e2236a6ec98ff2f2662bb987a0b50da8dd48ec810210fb058d5d2f",
+          "role": "transitive_import_via_second_checker_and_mirror_core"
+        }
+      ],
+      "evidence_snapshots": [
+        {
+          "path": "empirical/mirror/empirical-receipt-audit-v1/corpus_empirical_v1.json",
+          "sha256": "d41ac04861dc8b40ac59f021e57b49591fea028ad9ec6706bf1ee03af2716409",
+          "locked": true
+        },
+        {
+          "path": "empirical/mirror/real-repo-incidents-v1/corpus_real_incidents.json",
+          "sha256": "2d5f213c1a90aea89a4b4b868dc98aa6a6b6ae2d8c10a5537cb3fd3c804f5acc",
+          "locked": false
+        },
+        {
+          "path": "empirical/mirror/real-repo-incidents-v2/corpus_real_incidents_v2.json",
+          "sha256": "cfb533126a9f4f3efd1e8c0d9fad697abedd1d30990c1d9c76b8aedaf60ee5f8",
+          "locked": false
+        },
+        {
+          "path": "empirical/mirror/real-repo-incidents-v3/corpus_real_incidents_v3.json",
+          "sha256": "9bffeb998418b420013fca581f0b99ee8673c08fa494868911a9e35b61434482",
+          "locked": false
+        }
+      ],
+      "stored_reports": [
+        {
+          "path": "empirical/mirror/empirical-receipt-audit-v1/results/empirical_audit_v1_report.json",
+          "sha256": "226f352100ae26a51b2144758726476c1d361a7a8897d3ee87985c1e198ce9e5",
+          "note": "single committed evaluation report"
+        }
+      ],
+      "known_replay_limitations": [
+        "FREEZE-SPEC.json uses key 'locked_sha256' rather than 'frozen_files_sha256'.",
+        "Locks mirror/empirical_receipt_verifier.py but omits imported mirror/second_checker.py and runner-imported mirror/mirror_core.py.",
+        "Author-constructed summaries anchored to real repository artifacts; E4-ADV-01 was TP for the wrong reason, 2 FPs came from freeze schema heterogeneity, and 5 FNs came from syntactic headline limits.",
+        "Verdict is PARTIAL (TP/FN/FP/TN=7/5/2/10, McNemar 10W/5L, p=309/1024)."
+      ]
+    },
+    {
+      "benchmark_id": "MIR-RRI-5",
+      "directory": "empirical/mirror/boundary-gate-v5",
+      "freeze_spec_path": "empirical/mirror/boundary-gate-v5/FREEZE-SPEC.json",
+      "freeze_spec_sha256": "25e12465b4d9bcd5edead1398568e3c31a036060b09674f1df4e9b79fc1616ff",
+      "freeze_spec_schema": "MIR-RRI-5-BOUNDARY-GATE-FREEZE-SPEC",
+      "freeze_map_key": "locked_sha256",
+      "status_manifest_path": "empirical/mirror/boundary-gate-v5/status.json",
+      "overall_verdict": "DEFEATED",
+      "standing": "author-built",
+      "git_commits": {
+        "corpus_commit": "4cc5e1fe30",
+        "eval_commit": "91fea0e85087709558b79694f22a99120dbeeffd",
+        "cli_fail_closed_commit": "c6934d0161"
+      },
+      "locked_runtime_source_files": [
+        "mirror/boundary_gate.py",
+        "mirror/empirical_status.py"
+      ],
+      "unlocked_runtime_dependencies": [
+        {
+          "path": "mirror/_shengsheng_vortex.py",
+          "sha256": "4664b74b646c5331a54e53cd11c9753e0584195e3e59cd2039d9d0db6fc234af",
+          "role": "transitive_import_via_shengsheng_thermometer"
+        },
+        {
+          "path": "mirror/shengsheng_thermometer.py",
+          "sha256": "ddb3075d76fbc7d0f3ddfea198165d2a9df6237b861bfc59cf965c875502464d",
+          "role": "direct_import_of_boundary_gate"
+        },
+        {
+          "path": "mirror/_shengsheng_common.py",
+          "sha256": "7fb3a4d84541b4fe71ac8e33147a864d6135adf5f1dd5b664c377c42cd22468a",
+          "role": "transitive_import_via_shengsheng_thermometer"
+        },
+        {
+          "path": "mirror/_shengsheng_compat.py",
+          "sha256": "daa3b4b450b4f4042a5b636eb74aff2e9957967195dc41d0e6e7ff741eaa9afc",
+          "role": "transitive_import_via_shengsheng_thermometer"
+        },
+        {
+          "path": "mirror/_shengsheng_stopping.py",
+          "sha256": "af07c20c1daa9ba35f47ff5c59b16a749c69e72bb42e04a1ec3fe8a2d38e57c5",
+          "role": "transitive_import_via_shengsheng_thermometer"
+        },
+        {
+          "path": "mirror/coordination_guard.py",
+          "sha256": "9ec13b719602e46e18575b2e7af3da5aa8227d91b18943c3778e56954048b24c",
+          "role": "direct_import_of_boundary_gate"
+        },
+        {
+          "path": "mirror/second_checker.py",
+          "sha256": "5bf349f0b9851b7a8a8597c485984687a48ee95380ebf735116bbddd721d0af3",
+          "role": "direct_import_of_boundary_gate"
+        },
+        {
+          "path": "mirror/cards.py",
+          "sha256": "71aff60ba7e2236a6ec98ff2f2662bb987a0b50da8dd48ec810210fb058d5d2f",
+          "role": "direct_import_of_boundary_gate"
+        },
+        {
+          "path": "mirror/mirror_core.py",
+          "sha256": "94540b39a21ab7ee118f4c188423b1482fa4911fc0fde3b34d9f5ac7e2b3a85c",
+          "role": "direct_runner_import_for_baseline_arm"
+        },
+        {
+          "path": "mirror/action_gate.py",
+          "sha256": "f8994aa2f508e7256ba818698bbd1ac077031f25bae40331689ae2e2b72c1351",
+          "role": "direct_runner_import_for_baseline_arm"
+        },
+        {
+          "path": "empirical/agents/q14-open-probe-v1/status.json",
+          "sha256": "4aee4c80cfdcca822ee1ec91aa4d93808ba37bc25b39fd168828891e5c675e61",
+          "role": "external_status_manifest_read_at_runtime"
+        },
+        {
+          "path": "empirical/llm/tr2-stage-b-modal/status.json",
+          "sha256": "031f9e0e768ebf7114e561d6b4325c2b32f37c96901812fab4d0b762dc7c2363",
+          "role": "external_status_manifest_read_at_runtime"
+        },
+        {
+          "path": "empirical/mirror/machine-check-log-v1/status.json",
+          "sha256": "f896883b5ae6aa63dff9da3dd5a35826cd9ca760bf9e95a0d26b052675ecc4b5",
+          "role": "external_status_manifest_read_at_runtime"
+        }
+      ],
+      "evidence_snapshots": [
+        {
+          "path": "empirical/mirror/boundary-gate-v5/corpus_boundary_v5.json",
+          "sha256": "55da7ec2314a401e782cb8834ff0fdce2bcee4d369e7fe62a677e2a6b743e821",
+          "locked": true
+        }
+      ],
+      "stored_reports": [
+        {
+          "path": "empirical/mirror/boundary-gate-v5/results/boundary_gate_v5_report.json",
+          "sha256": "ab4d9520d2ed8e3582bc521ba864c76cba70ad07952af64e363067535c3593e6",
+          "note": "single-shot frozen evaluation report (DEFEATED)"
+        }
+      ],
+      "known_replay_limitations": [
+        "FREEZE-SPEC.json omitted transitive runtime dependencies including mirror/_shengsheng_vortex.py, mirror/shengsheng_thermometer.py, mirror/coordination_guard.py, mirror/second_checker.py, mirror/cards.py, baseline mirror/mirror_core.py and mirror/action_gate.py, plus three external status.json manifests.",
+        "Metadata routing shortcut: all 23/23 claims carried receipt_kind without formal receipts, routing every claim into formal-receipt audit so none could return FREE_INTERIOR_SILENT; removing receipt_kind makes tampered-hash BG5-ADV-08 return FREE_INTERIOR_SILENT (see ADDENDUM-2026-12-22.md).",
+        "Replay of the frozen runner's case function reproduces all 30/30 recorded gate results, but the two arms used asymmetric flagging rules (baseline flagged any non-clear verdict; gate flagged only blocks_action).",
+        "Git history shows FREEZE-SPEC.json, run_boundary_gate_v5.py, RESULTS.md, and results/boundary_gate_v5_report.json landed together in commit 91fea0e850, so commit order cannot prove the freeze preceded scoring.",
+        "DEFEATED on G1 (5/15), G2 (3/15), and G3 (10W/11L, exact McNemar p=1); Ablation_NoManifest (6/6) does not rescue the verdict."
+      ]
+    }
+  ]
+}
