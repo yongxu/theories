@@ -53,6 +53,16 @@ Override policy:
     and strict 4-export buffer ABI (`memory`, `daoli_alloc`, `daoli_reset`, `daoli_invoke`)
     validation.
 
+Build resolution and the Lean-emitted cross-check:
+  - Without an override, `wen/web/dist/` is preferred over `wen/target/` in each checkout. A
+    `target/` build that would be used while a `dist/` build with a different SHA-256 exists
+    is refused (`*_target_differs_from_dist`) because one of them may be stale.
+  - When the Lean-emitted `daoli_verified_verdict.wasm` is present, it must agree with the Rust
+    Lock A on every compared field, or verification fails closed. When it is absent, the check
+    rests on the Rust Lock A and Lock B alone, and `verify_mirror_witness_integrity` reports
+    `lock_a_verified_checked=False`. The Rust module stays the primary Lock A: only it has the
+    JSON buffer ABI, and it alone runs `invoke_verdict_wasm_op`, which has no cross-check.
+
 Pure Python 3.11+ standard library only (invoking local Node + built WASM offline).
 Zero floats.
 
@@ -783,6 +793,32 @@ def _resolve_node_bin(node_bin: str | Path | None = None) -> str | None:
     return shutil.which("node")
 
 
+def _resolve_built_wasm(roots: Sequence[Path], stem: str, build_hint: str) -> tuple[Path | None, str | None]:
+    """Find `<stem>.wasm`, `web/dist` before `target` in each root.
+
+    Refuse a `target` build whose bytes differ from an existing `dist` build: one of them may be
+    stale, and picking either silently could verify against the wrong engine.
+    """
+    name = f"{stem}.wasm"
+    dists = [root / "wen" / "web" / "dist" / name for root in roots]
+    reference = next((d for d in dists if d.is_file()), None)
+    for root, dist in zip(roots, dists):
+        if dist.is_file():
+            return dist, None
+        target = root / "wen" / "target" / "wasm32-unknown-unknown" / "release" / name
+        if target.is_file():
+            if reference is not None and (
+                hashlib.sha256(target.read_bytes()).digest()
+                != hashlib.sha256(reference.read_bytes()).digest()
+            ):
+                return None, (
+                    f"{stem}_target_differs_from_dist (refresh wen/web/dist or pass an explicit path; "
+                    f"build via: {build_hint})"
+                )
+            return target, None
+    return None, f"{stem}_missing (build via: {build_hint})"
+
+
 def _resolve_lock_a_verdict_wasm(
     roots: Sequence[Path],
     *,
@@ -812,15 +848,7 @@ def _resolve_lock_a_verdict_wasm(
             return cand, None
         return None, f"daoli_verdict_wasm_missing (build via: {VERDICT_BUILD_HINT})"
 
-    for root in roots:
-        for rel in (
-            Path("wen") / "web" / "dist" / "daoli_verdict_wasm.wasm",
-            Path("wen") / "target" / "wasm32-unknown-unknown" / "release" / "daoli_verdict_wasm.wasm",
-        ):
-            cand = root / rel
-            if cand.is_file():
-                return cand, None
-    return None, f"daoli_verdict_wasm_missing (build via: {VERDICT_BUILD_HINT})"
+    return _resolve_built_wasm(roots, "daoli_verdict_wasm", VERDICT_BUILD_HINT)
 
 
 def _resolve_lock_a_verified_wasm(
@@ -932,19 +960,9 @@ def _resolve_executable_wen_assets(
         else:
             return None, None, None, f"daoli_seed_wasm_missing (build via: {SEED_BUILD_HINT})"
     else:
-        for root in roots:
-            for rel in (
-                Path("wen") / "web" / "dist" / "daoli_seed_wasm.wasm",
-                Path("wen") / "target" / "wasm32-unknown-unknown" / "release" / "daoli_seed_wasm.wasm",
-            ):
-                cand = root / rel
-                if cand.is_file():
-                    seed_wasm = cand
-                    break
-            if seed_wasm is not None:
-                break
-    if seed_wasm is None:
-        return None, None, None, f"daoli_seed_wasm_missing (build via: {SEED_BUILD_HINT})"
+        seed_wasm, seed_err = _resolve_built_wasm(roots, "daoli_seed_wasm", SEED_BUILD_HINT)
+        if seed_wasm is None:
+            return None, None, None, str(seed_err)
 
     verdict_wasm, verdict_err = _resolve_lock_a_verdict_wasm(
         roots,
@@ -2392,6 +2410,9 @@ def verify_mirror_witness_integrity(
         "derived_clause_airgaps": expected_fp_airgaps,
         "executable_verified": True,
         "dual_lock_consensus": True,
+        "lock_a_verified_checked": bool(
+            (live_replay.get("verified_wasm_refinement") or {}).get("lock_a_verified_checked", False)
+        ),
         "blocks_irreversible_action": (bridge_mode == "ACTION") or (derived_status != "GROUNDED"),
         "verified_wasm_refinement": dict(live_replay.get("verified_wasm_refinement") or {}),
         "verification_scope": dict(VERIFICATION_SCOPE_METADATA),

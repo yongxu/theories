@@ -39,6 +39,7 @@ from mirror.wen4_bridge import (  # noqa: E402
     _NODE_CLAUSE_SLOTS,
     _canonical_witness_digest,
     _common_repo_roots,
+    _resolve_built_wasm,
     _resolve_executable_wen_assets,
     derive_verdict_via_executable_wen4,
     emit_split_witness_candidate,
@@ -741,6 +742,32 @@ class Wen4MirrorBridgeTests(unittest.TestCase):
                     self.assertEqual(res["reason"], "executable_wen_unavailable")
                     self.assertIn("daoli_verdict_wasm_missing", res["unavailable_detail"])
                     self.assertTrue(res["blocks_irreversible_action"])
+
+    def test_stale_target_build_is_refused_when_it_differs_from_dist(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            first, second = Path(tmpdir) / "a", Path(tmpdir) / "b"
+            name = "daoli_seed_wasm.wasm"
+            target = first / "wen" / "target" / "wasm32-unknown-unknown" / "release" / name
+            dist = second / "wen" / "web" / "dist" / name
+            for path in (target, dist):
+                path.parent.mkdir(parents=True)
+
+            def resolve() -> tuple[Path | None, str | None]:
+                return _resolve_built_wasm([first, second], "daoli_seed_wasm", SEED_BUILD_HINT)
+
+            self.assertIn("daoli_seed_wasm_missing", str(resolve()[1]))
+            target.write_bytes(b"new")
+            self.assertEqual(resolve(), (target, None))
+            dist.write_bytes(b"old")
+            path, err = resolve()
+            self.assertIsNone(path)
+            self.assertIn("daoli_seed_wasm_target_differs_from_dist", str(err))
+            dist.write_bytes(b"new")
+            self.assertEqual(resolve(), (target, None))
+            own_dist = first / "wen" / "web" / "dist" / name
+            own_dist.parent.mkdir(parents=True)
+            own_dist.write_bytes(b"other")
+            self.assertEqual(resolve(), (own_dist, None))
 
     def test_clause_slot_overflow_fails_closed_no_modulo_aliasing(self) -> None:
         """A 51-clause payload (> _NODE_CLAUSE_SLOTS=50) MUST fail closed — never silently alias."""

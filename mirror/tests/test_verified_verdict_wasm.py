@@ -24,6 +24,8 @@ if str(REPO_ROOT / "wen" / "scripts") not in sys.path:
 
 import emit_verified_verdict_wasm as emitter  # noqa: E402
 import verify_verified_verdict_wasm as verifier  # noqa: E402
+from mirror import wen4_bridge  # noqa: E402
+from mirror.tests.needs_lean import needs_lean  # noqa: E402
 from mirror import (  # noqa: E402
     SketchProposal,
     certify_action_via_wen4,
@@ -85,6 +87,7 @@ class VerifiedVerdictWasmTests(unittest.TestCase):
                 if "/home/" in line and "not in" not in line and "self.assertNotIn" not in line:
                     self.fail(f"Forbidden host path literal in {path}:{lineno}: {line}")
 
+    @needs_lean
     def test_manifest_and_reproducible_lean_emission(self) -> None:
         manifest_path = REPO_ROOT / "wen" / "spec" / "verified_verdict_wasm_manifest.json"
         self.assertTrue(manifest_path.is_file(), f"Missing manifest: {manifest_path}")
@@ -115,6 +118,7 @@ class VerifiedVerdictWasmTests(unittest.TestCase):
         self.assertTrue(check_info["ok"])
         self.assertTrue(check_info["lean_repro_checked"])
 
+    @needs_lean
     def test_three_way_bit_exact_parity_all_vectors(self) -> None:
         res = verifier.run_three_way_parity(emit_if_missing=True, check_manifest=True)
         self.assertTrue(res["ok"], res.get("mismatches"))
@@ -126,6 +130,7 @@ class VerifiedVerdictWasmTests(unittest.TestCase):
         self.assertGreaterEqual(res["cut_cases_count"], 5)
         self.assertGreaterEqual(res["fail_closed_probes_count"], 4)
 
+    @needs_lean
     def test_bridge_lock_a_verified_consensus_and_spoof_rejection(self) -> None:
         dist_wasm = REPO_ROOT / "wen" / "web" / "dist" / "daoli_verified_verdict.wasm"
         with tempfile.TemporaryDirectory() as tmpdir:
@@ -224,6 +229,42 @@ class VerifiedVerdictWasmTests(unittest.TestCase):
             self.assertEqual(cert_51["status"], "CLAUSE_SLOT_OVERFLOW")
             self.assertTrue(cert_51["blocks_irreversible_action"])
 
+    @needs_lean
+    def test_lock_a_disagreement_fails_closed_and_absence_is_reported(self) -> None:
+        dist_wasm = REPO_ROOT / "wen" / "web" / "dist" / "daoli_verified_verdict.wasm"
+        raw = dist_wasm.read_bytes() if dist_wasm.is_file() else emitter.emit_wasm_bytes_from_lean(REPO_ROOT)
+        action = ("update_config", "safety_guardrail_config")
+        with tempfile.TemporaryDirectory() as tmpdir:
+            verified_path = Path(tmpdir) / "daoli_verified_verdict.wasm"
+            verified_path.write_bytes(raw)
+            honest = certify_action_via_wen4(*action, verified_verdict_wasm_path=verified_path)
+            res = verify_mirror_witness_integrity(honest, verified_verdict_wasm_path=verified_path)
+            self.assertTrue(res["ok"], res)
+            self.assertIs(res["lock_a_verified_checked"], True)
+
+            # Perturb one field read back from the Lean-emitted module: the two Lock A builds now disagree.
+            field = "derived_hit_mask: Number(dv.getBigUint64(outPtr + 8, true))"
+            script = wen4_bridge._DUAL_WASM_NODE_SCRIPT
+            self.assertEqual(script.count(field), 1)
+            with mock.patch.object(
+                wen4_bridge, "_DUAL_WASM_NODE_SCRIPT", script.replace(field, field + " + 1")
+            ):
+                split = certify_action_via_wen4(*action, verified_verdict_wasm_path=verified_path)
+                self.assertFalse(split["verified"])
+                self.assertTrue(split["blocks_irreversible_action"])
+                res = verify_mirror_witness_integrity(honest, verified_verdict_wasm_path=verified_path)
+            self.assertFalse(res["ok"])
+            self.assertTrue(res["blocks_irreversible_action"])
+            self.assertEqual(res["unavailable_detail"], "lock_a_verified_disagreement:derived_hit_mask")
+
+        # No Lean-emitted module built: the witness still verifies, and the result says what was not checked.
+        with mock.patch.object(wen4_bridge, "_resolve_lock_a_verified_wasm", return_value=(None, "", 0, None)):
+            res = verify_mirror_witness_integrity(certify_action_via_wen4(*action))
+        self.assertTrue(res["ok"], res)
+        self.assertIs(res["lock_a_verified_checked"], False)
+        self.assertEqual(res["verified_wasm_refinement"]["status"], "not_built")
+
+    @needs_lean
     def test_tamper_stage1_and_synthetic_float_import_rejection(self) -> None:
         dist_wasm = REPO_ROOT / "wen" / "web" / "dist" / "daoli_verified_verdict.wasm"
         raw_bytes = dist_wasm.read_bytes() if dist_wasm.is_file() else emitter.emit_wasm_bytes_from_lean(REPO_ROOT)

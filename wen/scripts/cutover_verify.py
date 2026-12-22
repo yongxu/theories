@@ -12,7 +12,8 @@ both bridge suites and run the 36-case Lean↔Rust Xing parity check
 (``wen/scripts/check_xing_lean_rust_parity.py``).
 Pass ``--static-only`` to run root layout, .gitignore, frozen kernel SHA-256,
 formal architecture, SitOp wire parity, Lean anchor registry, Markdown relative links,
-zero-codename, secrets, history integrity, and LOOP.md 4-leg consistency gates
+zero-codename, secrets, history integrity, LOOP.md 4-leg consistency, Wen→Dao bridges ledger,
+verified verdict wasm, and nanoda receipt integrity gates (uncovered modules are counted, not failed)
 without invoking Node/Cargo/Lean/unittest suites.
 """
 from __future__ import annotations
@@ -2502,6 +2503,29 @@ def check_bridges_ledger(root: Path) -> dict[str, Any]:
     }
 
 
+def check_verified_verdict_wasm(root: Path) -> dict[str, Any]:
+    """The Lean-emitted verdict wasm against its committed manifest. The wasm itself is not in Git,
+    so a checkout that has not emitted it has nothing to compare."""
+    manifest_rel = "wen/spec/verified_verdict_wasm_manifest.json"
+    try:
+        manifest = json.loads((root / manifest_rel).read_text(encoding="utf-8"))
+        rel, size, sha = manifest["dist_relpath"], manifest["bytes"], manifest["sha256"]
+        wasm = root / rel
+        if not wasm.is_file():
+            return {"ok": True, "skipped": f"{rel} has not been emitted in this checkout"}
+        data = wasm.read_bytes()
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        return {"ok": False, "error": f"cannot read {manifest_rel} or its wasm: {type(exc).__name__}: {exc}"}
+    now = hashlib.sha256(data).hexdigest()
+    ok = len(data) == size and now == sha
+    return {
+        "ok": ok,
+        "bytes": len(data),
+        "sha256": now,
+        "hint": "" if ok else f"{rel} differs from {manifest_rel}; see wen/scripts/emit_verified_verdict_wasm.py",
+    }
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         description="Standalone clean-root verification gate for Seeing the Way v1.0."
@@ -2579,6 +2603,16 @@ def main(argv: list[str] | None = None) -> int:
 
     # Wen <-> Dao bridges: the ledger's sha256s against the committed export and Dao sources
     gates["wen_bridges_ledger"] = check_bridges_ledger(root)
+    gates["verified_verdict_wasm"] = check_verified_verdict_wasm(root)
+
+    # Independent checker (nanoda) receipts: red only if a receipt itself is wrong; run --check for the uncovered modules
+    nanoda_script = root / "empirical" / "mirror" / "nanoda-receipts-v3" / "generate_receipts.py"
+    if nanoda_script.is_file():
+        ok, rc, tail = run_cmd([sys.executable, "-B", "-O", str(nanoda_script), "--check"], cwd=root)
+        marker = "nanoda-receipts-v3: PASS" in tail
+        gates["nanoda_receipts"] = {"ok": ok and marker, "rc": rc, "tail": tail}
+    else:
+        gates["nanoda_receipts"] = {"ok": False, "error": f"missing {nanoda_script}"}
 
     if not args.static_only:
         node_bin = find_node()
