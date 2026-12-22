@@ -6,7 +6,7 @@ Stdlib-only, `python3 -B -O` safe.
 1. Runs `cargo run --quiet --manifest-path wen/Cargo.toml -p daoli-wen-referee --example xing_shared_vectors`
    to emit the neutral AST shared vector JSON + exact Rust `WenLiLaw` & `daoli-wen-referee` verdicts.
 2. Pipes that exact JSON file into:
-   `cd formal && ./lakew env lean --run scripts/xing_parity_runner.lean <tmp.json>`
+   `cd formal && ./lakew env lean --run ../wen/bridges/general/parity/xing_parity_runner.lean <tmp.json>`
    to execute `Dao.Core.WenSemantics.XingUnifiedMeta` (`uInferFuel` / `uConvFuel` / `uWhnfFuel` / `StrictPos`).
 3. Asserts exact parity across all three engines on every single vector:
    - `rust_wen_li.accepted == lean.accepted` on ALL vectors.
@@ -80,7 +80,7 @@ def run_lean_runner(vector_json_path: Path) -> dict:
         "env",
         "lean",
         "--run",
-        str(FORMAL_DIR / "scripts" / "xing_parity_runner.lean"),
+        str(REPO_ROOT / "wen" / "bridges" / "general" / "parity" / "xing_parity_runner.lean"),
         str(vector_json_path),
     ]
     proc = subprocess.run(
