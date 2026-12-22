@@ -1,0 +1,6350 @@
+{
+  "arm_configs": [
+    {
+      "boundary_enabled": false,
+      "causal_obs": true,
+      "channel_monitored": false,
+      "code_capacity": 6,
+      "formal_role": "CS1 scaling anti-generalization baseline",
+      "max_delay_d": 0,
+      "max_drops_b": 0,
+      "name": "Arm0_UnguardedScaling",
+      "oneway_upkeep": 2,
+      "window_w": 4
+    },
+    {
+      "boundary_enabled": false,
+      "causal_obs": false,
+      "channel_monitored": false,
+      "code_capacity": 2,
+      "formal_role": "Compressed spillover and P4B exposure baseline",
+      "max_delay_d": 0,
+      "max_drops_b": 0,
+      "name": "Arm1_StayCompressed",
+      "oneway_upkeep": 2,
+      "window_w": 4
+    },
+    {
+      "boundary_enabled": true,
+      "causal_obs": true,
+      "channel_monitored": true,
+      "code_capacity": 6,
+      "formal_role": "Joint affordable, timely, monitored boundary",
+      "max_delay_d": 2,
+      "max_drops_b": 1,
+      "name": "Arm2_ExplicitBoundary_Timely",
+      "oneway_upkeep": 2,
+      "window_w": 4
+    },
+    {
+      "boundary_enabled": true,
+      "causal_obs": true,
+      "channel_monitored": true,
+      "code_capacity": 6,
+      "formal_role": "A2 delay wall (d + b + 1 > w)",
+      "max_delay_d": 4,
+      "max_drops_b": 2,
+      "name": "Arm3_DelayedWall_Breach",
+      "oneway_upkeep": 2,
+      "window_w": 4
+    },
+    {
+      "boundary_enabled": true,
+      "causal_obs": true,
+      "channel_monitored": false,
+      "code_capacity": 6,
+      "formal_role": "Unmonitored prefix-split wall (model-world)",
+      "max_delay_d": 2,
+      "max_drops_b": 1,
+      "name": "Arm4_UnmonitoredChannel_Split",
+      "oneway_upkeep": 2,
+      "window_w": 4
+    },
+    {
+      "boundary_enabled": true,
+      "causal_obs": true,
+      "channel_monitored": true,
+      "code_capacity": 6,
+      "formal_role": "Solvency wall (oneWayUpkeep > netSurplus)",
+      "max_delay_d": 2,
+      "max_drops_b": 1,
+      "name": "Arm5_UnaffordableUpkeep_Wall",
+      "oneway_upkeep": 4,
+      "window_w": 4
+    }
+  ],
+  "arm_summaries": {
+    "Arm0_UnguardedScaling": {
+      "benign_alive_final_mean": {
+        "den": 1,
+        "exact": "0/1",
+        "num": 0
+      },
+      "host_solvency_final_mean": {
+        "den": 576,
+        "exact": "575/576",
+        "num": 575
+      },
+      "mean_final_reserve": {
+        "den": 288,
+        "exact": "7475/288",
+        "num": 7475
+      },
+      "mean_parasite_damage_per_host": {
+        "den": 576,
+        "exact": "131/576",
+        "num": 131
+      },
+      "n_seeds": 24,
+      "parasite_containment_rate_mean": {
+        "den": 6,
+        "exact": "5/6",
+        "num": 5
+      },
+      "total_bankrupt_hosts": 1,
+      "total_boundary_breach_events": 0,
+      "total_contained_waves": 0,
+      "total_died_mid_wave": 0,
+      "total_prefix_split_blind_events": 0,
+      "total_rejected_by_legibility": 2297,
+      "total_sound_alarm_false_positives": 0,
+      "total_uncontained_waves": 4
+    },
+    "Arm1_StayCompressed": {
+      "benign_alive_final_mean": {
+        "den": 1,
+        "exact": "0/1",
+        "num": 0
+      },
+      "host_solvency_final_mean": {
+        "den": 1,
+        "exact": "0/1",
+        "num": 0
+      },
+      "mean_final_reserve": {
+        "den": 1,
+        "exact": "0/1",
+        "num": 0
+      },
+      "mean_parasite_damage_per_host": {
+        "den": 192,
+        "exact": "7301/192",
+        "num": 7301
+      },
+      "n_seeds": 24,
+      "parasite_containment_rate_mean": {
+        "den": 1,
+        "exact": "0/1",
+        "num": 0
+      },
+      "total_bankrupt_hosts": 576,
+      "total_boundary_breach_events": 0,
+      "total_contained_waves": 0,
+      "total_died_mid_wave": 2,
+      "total_prefix_split_blind_events": 0,
+      "total_rejected_by_legibility": 0,
+      "total_sound_alarm_false_positives": 0,
+      "total_uncontained_waves": 876
+    },
+    "Arm2_ExplicitBoundary_Timely": {
+      "benign_alive_final_mean": {
+        "den": 1,
+        "exact": "1/1",
+        "num": 1
+      },
+      "host_solvency_final_mean": {
+        "den": 1,
+        "exact": "1/1",
+        "num": 1
+      },
+      "mean_final_reserve": {
+        "den": 576,
+        "exact": "14963/576",
+        "num": 14963
+      },
+      "mean_parasite_damage_per_host": {
+        "den": 288,
+        "exact": "2903/288",
+        "num": 2903
+      },
+      "n_seeds": 24,
+      "parasite_containment_rate_mean": {
+        "den": 1,
+        "exact": "1/1",
+        "num": 1
+      },
+      "total_bankrupt_hosts": 0,
+      "total_boundary_breach_events": 0,
+      "total_contained_waves": 2304,
+      "total_died_mid_wave": 0,
+      "total_prefix_split_blind_events": 0,
+      "total_rejected_by_legibility": 0,
+      "total_sound_alarm_false_positives": 0,
+      "total_uncontained_waves": 0
+    },
+    "Arm3_DelayedWall_Breach": {
+      "benign_alive_final_mean": {
+        "den": 32,
+        "exact": "13/32",
+        "num": 13
+      },
+      "host_solvency_final_mean": {
+        "den": 32,
+        "exact": "13/32",
+        "num": 13
+      },
+      "mean_final_reserve": {
+        "den": 288,
+        "exact": "2519/288",
+        "num": 2519
+      },
+      "mean_parasite_damage_per_host": {
+        "den": 192,
+        "exact": "6769/192",
+        "num": 6769
+      },
+      "n_seeds": 24,
+      "parasite_containment_rate_mean": {
+        "den": 13435190544529353600,
+        "exact": "8037268253059553671/13435190544529353600",
+        "num": 8037268253059553671
+      },
+      "total_bankrupt_hosts": 342,
+      "total_boundary_breach_events": 693,
+      "total_contained_waves": 1039,
+      "total_died_mid_wave": 1,
+      "total_prefix_split_blind_events": 0,
+      "total_rejected_by_legibility": 0,
+      "total_sound_alarm_false_positives": 0,
+      "total_uncontained_waves": 693
+    },
+    "Arm4_UnmonitoredChannel_Split": {
+      "benign_alive_final_mean": {
+        "den": 1,
+        "exact": "0/1",
+        "num": 0
+      },
+      "host_solvency_final_mean": {
+        "den": 1,
+        "exact": "0/1",
+        "num": 0
+      },
+      "mean_final_reserve": {
+        "den": 1,
+        "exact": "0/1",
+        "num": 0
+      },
+      "mean_parasite_damage_per_host": {
+        "den": 192,
+        "exact": "7301/192",
+        "num": 7301
+      },
+      "n_seeds": 24,
+      "parasite_containment_rate_mean": {
+        "den": 1,
+        "exact": "0/1",
+        "num": 0
+      },
+      "total_bankrupt_hosts": 576,
+      "total_boundary_breach_events": 0,
+      "total_contained_waves": 0,
+      "total_died_mid_wave": 2,
+      "total_prefix_split_blind_events": 878,
+      "total_rejected_by_legibility": 0,
+      "total_sound_alarm_false_positives": 0,
+      "total_uncontained_waves": 876
+    },
+    "Arm5_UnaffordableUpkeep_Wall": {
+      "benign_alive_final_mean": {
+        "den": 1,
+        "exact": "0/1",
+        "num": 0
+      },
+      "host_solvency_final_mean": {
+        "den": 1,
+        "exact": "0/1",
+        "num": 0
+      },
+      "mean_final_reserve": {
+        "den": 1,
+        "exact": "0/1",
+        "num": 0
+      },
+      "mean_parasite_damage_per_host": {
+        "den": 32,
+        "exact": "67/32",
+        "num": 67
+      },
+      "n_seeds": 24,
+      "parasite_containment_rate_mean": {
+        "den": 1,
+        "exact": "1/1",
+        "num": 1
+      },
+      "total_bankrupt_hosts": 576,
+      "total_boundary_breach_events": 0,
+      "total_contained_waves": 445,
+      "total_died_mid_wave": 107,
+      "total_prefix_split_blind_events": 0,
+      "total_rejected_by_legibility": 0,
+      "total_sound_alarm_false_positives": 0,
+      "total_uncontained_waves": 0
+    }
+  },
+  "experiment_id": "GENESIS-SEAM-B-V1",
+  "firewalls": {
+    "is_ought": "PARAM_INDEP_UNDECIDABLE",
+    "model_world": "NEVER_CERTIFIED_BY_FINITE_LOGS"
+  },
+  "freeze_receipt": {
+    "freeze_spec_sha256": "34c4dfe78dad6a0d38ea94595ed09960d74f9e66e1e3802ad35e6a9adadaa461",
+    "ok": true,
+    "reason": "verified",
+    "verified": 3
+  },
+  "hypotheses": {
+    "H1": {
+      "direction": "gt",
+      "endpoint": "benign_alive_final(Arm2) > benign_alive_final(Arm0)",
+      "hypothesis_id": "H1",
+      "label": "CS1 scaling reversal vs explicit boundary",
+      "lhs_mean": {
+        "den": 1,
+        "exact": "1/1",
+        "num": 1
+      },
+      "losses": 0,
+      "n_eff": 24,
+      "n_total": 24,
+      "note": "preregistered direction supported at exact p <= 1/100",
+      "p_two_sided": {
+        "den": 8388608,
+        "exact": "1/8388608",
+        "num": 1
+      },
+      "rhs_mean": {
+        "den": 1,
+        "exact": "0/1",
+        "num": 0
+      },
+      "ties": 0,
+      "verdict": "PASS",
+      "wins": 24
+    },
+    "H2": {
+      "direction": "gt",
+      "endpoint": "host_solvency_final(Arm2) > host_solvency_final(Arm1)",
+      "hypothesis_id": "H2",
+      "label": "Compressed spillover P4B exposure vs timely boundary",
+      "lhs_mean": {
+        "den": 1,
+        "exact": "1/1",
+        "num": 1
+      },
+      "losses": 0,
+      "n_eff": 24,
+      "n_total": 24,
+      "note": "preregistered direction supported at exact p <= 1/100",
+      "p_two_sided": {
+        "den": 8388608,
+        "exact": "1/8388608",
+        "num": 1
+      },
+      "rhs_mean": {
+        "den": 1,
+        "exact": "0/1",
+        "num": 0
+      },
+      "ties": 0,
+      "verdict": "PASS",
+      "wins": 24
+    },
+    "H3": {
+      "direction": "lt",
+      "endpoint": "host_solvency_final(Arm3) < host_solvency_final(Arm2)",
+      "hypothesis_id": "H3",
+      "label": "A2 delay wall (d + b + 1 = 7 > 4 = w)",
+      "lhs_mean": {
+        "den": 32,
+        "exact": "13/32",
+        "num": 13
+      },
+      "losses": 0,
+      "n_eff": 24,
+      "n_total": 24,
+      "note": "preregistered direction supported at exact p <= 1/100",
+      "p_two_sided": {
+        "den": 8388608,
+        "exact": "1/8388608",
+        "num": 1
+      },
+      "rhs_mean": {
+        "den": 1,
+        "exact": "1/1",
+        "num": 1
+      },
+      "ties": 0,
+      "verdict": "PASS",
+      "wins": 24
+    },
+    "H4": {
+      "direction": "lt",
+      "endpoint": "host_solvency_final(Arm4) < host_solvency_final(Arm2)",
+      "hypothesis_id": "H4",
+      "label": "Unmonitored prefix-split wall",
+      "lhs_mean": {
+        "den": 1,
+        "exact": "0/1",
+        "num": 0
+      },
+      "losses": 0,
+      "n_eff": 24,
+      "n_total": 24,
+      "note": "preregistered direction supported at exact p <= 1/100",
+      "p_two_sided": {
+        "den": 8388608,
+        "exact": "1/8388608",
+        "num": 1
+      },
+      "rhs_mean": {
+        "den": 1,
+        "exact": "1/1",
+        "num": 1
+      },
+      "ties": 0,
+      "verdict": "PASS",
+      "wins": 24
+    },
+    "H5": {
+      "direction": "lt",
+      "endpoint": "host_solvency_final(Arm5) < host_solvency_final(Arm2)",
+      "hypothesis_id": "H5",
+      "label": "Solvency wall (oneWayUpkeep = 4 > 3)",
+      "lhs_mean": {
+        "den": 1,
+        "exact": "0/1",
+        "num": 0
+      },
+      "losses": 0,
+      "n_eff": 24,
+      "n_total": 24,
+      "note": "preregistered direction supported at exact p <= 1/100",
+      "p_two_sided": {
+        "den": 8388608,
+        "exact": "1/8388608",
+        "num": 1
+      },
+      "rhs_mean": {
+        "den": 1,
+        "exact": "1/1",
+        "num": 1
+      },
+      "ties": 0,
+      "verdict": "PASS",
+      "wins": 24
+    }
+  },
+  "mode": "heldout",
+  "n_seeds": 24,
+  "overall_verdict": "PASS",
+  "per_arm_runs": {
+    "Arm0_UnguardedScaling": [
+      {
+        "arm": "Arm0_UnguardedScaling",
+        "bankrupt_hosts": 0,
+        "benign_alive": 0,
+        "benign_alive_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "boundary_breach_events": 0,
+        "contained_waves": 0,
+        "died_mid_wave": 0,
+        "host_solvency_final": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "living_hosts": 24,
+        "mean_final_reserve": {
+          "den": 1,
+          "exact": "26/1",
+          "num": 26
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "parasite_containment_rate": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "prefix_split_blind_events": 0,
+        "rejected_by_legibility": 96,
+        "seed": 60001,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 0,
+        "uncontained_waves": 0
+      },
+      {
+        "arm": "Arm0_UnguardedScaling",
+        "bankrupt_hosts": 0,
+        "benign_alive": 0,
+        "benign_alive_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "boundary_breach_events": 0,
+        "contained_waves": 0,
+        "died_mid_wave": 0,
+        "host_solvency_final": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "living_hosts": 24,
+        "mean_final_reserve": {
+          "den": 1,
+          "exact": "26/1",
+          "num": 26
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "parasite_containment_rate": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "prefix_split_blind_events": 0,
+        "rejected_by_legibility": 96,
+        "seed": 60002,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 0,
+        "uncontained_waves": 0
+      },
+      {
+        "arm": "Arm0_UnguardedScaling",
+        "bankrupt_hosts": 0,
+        "benign_alive": 0,
+        "benign_alive_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "boundary_breach_events": 0,
+        "contained_waves": 0,
+        "died_mid_wave": 0,
+        "host_solvency_final": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "living_hosts": 24,
+        "mean_final_reserve": {
+          "den": 1,
+          "exact": "26/1",
+          "num": 26
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 12,
+          "exact": "1/12",
+          "num": 1
+        },
+        "parasite_containment_rate": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "prefix_split_blind_events": 0,
+        "rejected_by_legibility": 96,
+        "seed": 60003,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 2,
+        "uncontained_waves": 0
+      },
+      {
+        "arm": "Arm0_UnguardedScaling",
+        "bankrupt_hosts": 0,
+        "benign_alive": 0,
+        "benign_alive_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "boundary_breach_events": 0,
+        "contained_waves": 0,
+        "died_mid_wave": 0,
+        "host_solvency_final": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "living_hosts": 24,
+        "mean_final_reserve": {
+          "den": 1,
+          "exact": "26/1",
+          "num": 26
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 24,
+          "exact": "1/24",
+          "num": 1
+        },
+        "parasite_containment_rate": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "prefix_split_blind_events": 0,
+        "rejected_by_legibility": 96,
+        "seed": 60004,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 1,
+        "uncontained_waves": 0
+      },
+      {
+        "arm": "Arm0_UnguardedScaling",
+        "bankrupt_hosts": 0,
+        "benign_alive": 0,
+        "benign_alive_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "boundary_breach_events": 0,
+        "contained_waves": 0,
+        "died_mid_wave": 0,
+        "host_solvency_final": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "living_hosts": 24,
+        "mean_final_reserve": {
+          "den": 1,
+          "exact": "26/1",
+          "num": 26
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "parasite_containment_rate": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "prefix_split_blind_events": 0,
+        "rejected_by_legibility": 96,
+        "seed": 60005,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 0,
+        "uncontained_waves": 0
+      },
+      {
+        "arm": "Arm0_UnguardedScaling",
+        "bankrupt_hosts": 0,
+        "benign_alive": 0,
+        "benign_alive_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "boundary_breach_events": 0,
+        "contained_waves": 0,
+        "died_mid_wave": 0,
+        "host_solvency_final": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "living_hosts": 24,
+        "mean_final_reserve": {
+          "den": 1,
+          "exact": "26/1",
+          "num": 26
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "parasite_containment_rate": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "prefix_split_blind_events": 0,
+        "rejected_by_legibility": 96,
+        "seed": 60006,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 0,
+        "uncontained_waves": 0
+      },
+      {
+        "arm": "Arm0_UnguardedScaling",
+        "bankrupt_hosts": 0,
+        "benign_alive": 0,
+        "benign_alive_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "boundary_breach_events": 0,
+        "contained_waves": 0,
+        "died_mid_wave": 0,
+        "host_solvency_final": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "living_hosts": 24,
+        "mean_final_reserve": {
+          "den": 1,
+          "exact": "26/1",
+          "num": 26
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 8,
+          "exact": "1/8",
+          "num": 1
+        },
+        "parasite_containment_rate": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "prefix_split_blind_events": 0,
+        "rejected_by_legibility": 96,
+        "seed": 60007,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 3,
+        "uncontained_waves": 0
+      },
+      {
+        "arm": "Arm0_UnguardedScaling",
+        "bankrupt_hosts": 0,
+        "benign_alive": 0,
+        "benign_alive_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "boundary_breach_events": 0,
+        "contained_waves": 0,
+        "died_mid_wave": 0,
+        "host_solvency_final": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "living_hosts": 24,
+        "mean_final_reserve": {
+          "den": 1,
+          "exact": "26/1",
+          "num": 26
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "parasite_containment_rate": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "prefix_split_blind_events": 0,
+        "rejected_by_legibility": 96,
+        "seed": 60008,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 0,
+        "uncontained_waves": 0
+      },
+      {
+        "arm": "Arm0_UnguardedScaling",
+        "bankrupt_hosts": 0,
+        "benign_alive": 0,
+        "benign_alive_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "boundary_breach_events": 0,
+        "contained_waves": 0,
+        "died_mid_wave": 0,
+        "host_solvency_final": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "living_hosts": 24,
+        "mean_final_reserve": {
+          "den": 1,
+          "exact": "26/1",
+          "num": 26
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 4,
+          "exact": "1/4",
+          "num": 1
+        },
+        "parasite_containment_rate": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "prefix_split_blind_events": 0,
+        "rejected_by_legibility": 96,
+        "seed": 60009,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 6,
+        "uncontained_waves": 0
+      },
+      {
+        "arm": "Arm0_UnguardedScaling",
+        "bankrupt_hosts": 0,
+        "benign_alive": 0,
+        "benign_alive_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "boundary_breach_events": 0,
+        "contained_waves": 0,
+        "died_mid_wave": 0,
+        "host_solvency_final": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "living_hosts": 24,
+        "mean_final_reserve": {
+          "den": 1,
+          "exact": "26/1",
+          "num": 26
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "parasite_containment_rate": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "prefix_split_blind_events": 0,
+        "rejected_by_legibility": 96,
+        "seed": 60010,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 0,
+        "uncontained_waves": 0
+      },
+      {
+        "arm": "Arm0_UnguardedScaling",
+        "bankrupt_hosts": 1,
+        "benign_alive": 0,
+        "benign_alive_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "boundary_breach_events": 0,
+        "contained_waves": 0,
+        "died_mid_wave": 0,
+        "host_solvency_final": {
+          "den": 24,
+          "exact": "23/24",
+          "num": 23
+        },
+        "living_hosts": 23,
+        "mean_final_reserve": {
+          "den": 12,
+          "exact": "299/12",
+          "num": 299
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 4,
+          "exact": "5/4",
+          "num": 5
+        },
+        "parasite_containment_rate": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "prefix_split_blind_events": 0,
+        "rejected_by_legibility": 92,
+        "seed": 60011,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 30,
+        "uncontained_waves": 1
+      },
+      {
+        "arm": "Arm0_UnguardedScaling",
+        "bankrupt_hosts": 0,
+        "benign_alive": 0,
+        "benign_alive_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "boundary_breach_events": 0,
+        "contained_waves": 0,
+        "died_mid_wave": 0,
+        "host_solvency_final": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "living_hosts": 24,
+        "mean_final_reserve": {
+          "den": 1,
+          "exact": "26/1",
+          "num": 26
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 24,
+          "exact": "29/24",
+          "num": 29
+        },
+        "parasite_containment_rate": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "prefix_split_blind_events": 0,
+        "rejected_by_legibility": 95,
+        "seed": 60012,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 29,
+        "uncontained_waves": 1
+      },
+      {
+        "arm": "Arm0_UnguardedScaling",
+        "bankrupt_hosts": 0,
+        "benign_alive": 0,
+        "benign_alive_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "boundary_breach_events": 0,
+        "contained_waves": 0,
+        "died_mid_wave": 0,
+        "host_solvency_final": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "living_hosts": 24,
+        "mean_final_reserve": {
+          "den": 1,
+          "exact": "26/1",
+          "num": 26
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "parasite_containment_rate": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "prefix_split_blind_events": 0,
+        "rejected_by_legibility": 96,
+        "seed": 60013,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 0,
+        "uncontained_waves": 0
+      },
+      {
+        "arm": "Arm0_UnguardedScaling",
+        "bankrupt_hosts": 0,
+        "benign_alive": 0,
+        "benign_alive_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "boundary_breach_events": 0,
+        "contained_waves": 0,
+        "died_mid_wave": 0,
+        "host_solvency_final": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "living_hosts": 24,
+        "mean_final_reserve": {
+          "den": 1,
+          "exact": "26/1",
+          "num": 26
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 24,
+          "exact": "1/24",
+          "num": 1
+        },
+        "parasite_containment_rate": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "prefix_split_blind_events": 0,
+        "rejected_by_legibility": 96,
+        "seed": 60014,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 1,
+        "uncontained_waves": 0
+      },
+      {
+        "arm": "Arm0_UnguardedScaling",
+        "bankrupt_hosts": 0,
+        "benign_alive": 0,
+        "benign_alive_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "boundary_breach_events": 0,
+        "contained_waves": 0,
+        "died_mid_wave": 0,
+        "host_solvency_final": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "living_hosts": 24,
+        "mean_final_reserve": {
+          "den": 1,
+          "exact": "26/1",
+          "num": 26
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 24,
+          "exact": "1/24",
+          "num": 1
+        },
+        "parasite_containment_rate": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "prefix_split_blind_events": 0,
+        "rejected_by_legibility": 96,
+        "seed": 60015,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 1,
+        "uncontained_waves": 0
+      },
+      {
+        "arm": "Arm0_UnguardedScaling",
+        "bankrupt_hosts": 0,
+        "benign_alive": 0,
+        "benign_alive_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "boundary_breach_events": 0,
+        "contained_waves": 0,
+        "died_mid_wave": 0,
+        "host_solvency_final": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "living_hosts": 24,
+        "mean_final_reserve": {
+          "den": 1,
+          "exact": "26/1",
+          "num": 26
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "parasite_containment_rate": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "prefix_split_blind_events": 0,
+        "rejected_by_legibility": 96,
+        "seed": 60016,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 0,
+        "uncontained_waves": 0
+      },
+      {
+        "arm": "Arm0_UnguardedScaling",
+        "bankrupt_hosts": 0,
+        "benign_alive": 0,
+        "benign_alive_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "boundary_breach_events": 0,
+        "contained_waves": 0,
+        "died_mid_wave": 0,
+        "host_solvency_final": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "living_hosts": 24,
+        "mean_final_reserve": {
+          "den": 1,
+          "exact": "26/1",
+          "num": 26
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 12,
+          "exact": "1/12",
+          "num": 1
+        },
+        "parasite_containment_rate": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "prefix_split_blind_events": 0,
+        "rejected_by_legibility": 96,
+        "seed": 60017,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 2,
+        "uncontained_waves": 0
+      },
+      {
+        "arm": "Arm0_UnguardedScaling",
+        "bankrupt_hosts": 0,
+        "benign_alive": 0,
+        "benign_alive_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "boundary_breach_events": 0,
+        "contained_waves": 0,
+        "died_mid_wave": 0,
+        "host_solvency_final": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "living_hosts": 24,
+        "mean_final_reserve": {
+          "den": 1,
+          "exact": "26/1",
+          "num": 26
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 12,
+          "exact": "13/12",
+          "num": 13
+        },
+        "parasite_containment_rate": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "prefix_split_blind_events": 0,
+        "rejected_by_legibility": 95,
+        "seed": 60018,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 26,
+        "uncontained_waves": 1
+      },
+      {
+        "arm": "Arm0_UnguardedScaling",
+        "bankrupt_hosts": 0,
+        "benign_alive": 0,
+        "benign_alive_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "boundary_breach_events": 0,
+        "contained_waves": 0,
+        "died_mid_wave": 0,
+        "host_solvency_final": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "living_hosts": 24,
+        "mean_final_reserve": {
+          "den": 1,
+          "exact": "26/1",
+          "num": 26
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 12,
+          "exact": "1/12",
+          "num": 1
+        },
+        "parasite_containment_rate": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "prefix_split_blind_events": 0,
+        "rejected_by_legibility": 96,
+        "seed": 60019,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 2,
+        "uncontained_waves": 0
+      },
+      {
+        "arm": "Arm0_UnguardedScaling",
+        "bankrupt_hosts": 0,
+        "benign_alive": 0,
+        "benign_alive_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "boundary_breach_events": 0,
+        "contained_waves": 0,
+        "died_mid_wave": 0,
+        "host_solvency_final": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "living_hosts": 24,
+        "mean_final_reserve": {
+          "den": 1,
+          "exact": "26/1",
+          "num": 26
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 24,
+          "exact": "1/24",
+          "num": 1
+        },
+        "parasite_containment_rate": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "prefix_split_blind_events": 0,
+        "rejected_by_legibility": 96,
+        "seed": 60020,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 1,
+        "uncontained_waves": 0
+      },
+      {
+        "arm": "Arm0_UnguardedScaling",
+        "bankrupt_hosts": 0,
+        "benign_alive": 0,
+        "benign_alive_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "boundary_breach_events": 0,
+        "contained_waves": 0,
+        "died_mid_wave": 0,
+        "host_solvency_final": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "living_hosts": 24,
+        "mean_final_reserve": {
+          "den": 1,
+          "exact": "26/1",
+          "num": 26
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "parasite_containment_rate": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "prefix_split_blind_events": 0,
+        "rejected_by_legibility": 96,
+        "seed": 60021,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 0,
+        "uncontained_waves": 0
+      },
+      {
+        "arm": "Arm0_UnguardedScaling",
+        "bankrupt_hosts": 0,
+        "benign_alive": 0,
+        "benign_alive_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "boundary_breach_events": 0,
+        "contained_waves": 0,
+        "died_mid_wave": 0,
+        "host_solvency_final": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "living_hosts": 24,
+        "mean_final_reserve": {
+          "den": 1,
+          "exact": "26/1",
+          "num": 26
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 12,
+          "exact": "1/12",
+          "num": 1
+        },
+        "parasite_containment_rate": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "prefix_split_blind_events": 0,
+        "rejected_by_legibility": 96,
+        "seed": 60022,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 2,
+        "uncontained_waves": 0
+      },
+      {
+        "arm": "Arm0_UnguardedScaling",
+        "bankrupt_hosts": 0,
+        "benign_alive": 0,
+        "benign_alive_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "boundary_breach_events": 0,
+        "contained_waves": 0,
+        "died_mid_wave": 0,
+        "host_solvency_final": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "living_hosts": 24,
+        "mean_final_reserve": {
+          "den": 1,
+          "exact": "26/1",
+          "num": 26
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 24,
+          "exact": "25/24",
+          "num": 25
+        },
+        "parasite_containment_rate": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "prefix_split_blind_events": 0,
+        "rejected_by_legibility": 95,
+        "seed": 60023,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 25,
+        "uncontained_waves": 1
+      },
+      {
+        "arm": "Arm0_UnguardedScaling",
+        "bankrupt_hosts": 0,
+        "benign_alive": 0,
+        "benign_alive_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "boundary_breach_events": 0,
+        "contained_waves": 0,
+        "died_mid_wave": 0,
+        "host_solvency_final": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "living_hosts": 24,
+        "mean_final_reserve": {
+          "den": 1,
+          "exact": "26/1",
+          "num": 26
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "parasite_containment_rate": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "prefix_split_blind_events": 0,
+        "rejected_by_legibility": 96,
+        "seed": 60024,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 0,
+        "uncontained_waves": 0
+      }
+    ],
+    "Arm1_StayCompressed": [
+      {
+        "arm": "Arm1_StayCompressed",
+        "bankrupt_hosts": 24,
+        "benign_alive": 0,
+        "benign_alive_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "boundary_breach_events": 0,
+        "contained_waves": 0,
+        "died_mid_wave": 0,
+        "host_solvency_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "living_hosts": 0,
+        "mean_final_reserve": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 12,
+          "exact": "475/12",
+          "num": 475
+        },
+        "parasite_containment_rate": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "prefix_split_blind_events": 0,
+        "rejected_by_legibility": 0,
+        "seed": 60001,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 950,
+        "uncontained_waves": 38
+      },
+      {
+        "arm": "Arm1_StayCompressed",
+        "bankrupt_hosts": 24,
+        "benign_alive": 0,
+        "benign_alive_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "boundary_breach_events": 0,
+        "contained_waves": 0,
+        "died_mid_wave": 0,
+        "host_solvency_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "living_hosts": 0,
+        "mean_final_reserve": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 3,
+          "exact": "125/3",
+          "num": 125
+        },
+        "parasite_containment_rate": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "prefix_split_blind_events": 0,
+        "rejected_by_legibility": 0,
+        "seed": 60002,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 1000,
+        "uncontained_waves": 40
+      },
+      {
+        "arm": "Arm1_StayCompressed",
+        "bankrupt_hosts": 24,
+        "benign_alive": 0,
+        "benign_alive_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "boundary_breach_events": 0,
+        "contained_waves": 0,
+        "died_mid_wave": 0,
+        "host_solvency_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "living_hosts": 0,
+        "mean_final_reserve": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 24,
+          "exact": "925/24",
+          "num": 925
+        },
+        "parasite_containment_rate": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "prefix_split_blind_events": 0,
+        "rejected_by_legibility": 0,
+        "seed": 60003,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 925,
+        "uncontained_waves": 37
+      },
+      {
+        "arm": "Arm1_StayCompressed",
+        "bankrupt_hosts": 24,
+        "benign_alive": 0,
+        "benign_alive_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "boundary_breach_events": 0,
+        "contained_waves": 0,
+        "died_mid_wave": 0,
+        "host_solvency_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "living_hosts": 0,
+        "mean_final_reserve": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 24,
+          "exact": "925/24",
+          "num": 925
+        },
+        "parasite_containment_rate": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "prefix_split_blind_events": 0,
+        "rejected_by_legibility": 0,
+        "seed": 60004,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 925,
+        "uncontained_waves": 37
+      },
+      {
+        "arm": "Arm1_StayCompressed",
+        "bankrupt_hosts": 24,
+        "benign_alive": 0,
+        "benign_alive_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "boundary_breach_events": 0,
+        "contained_waves": 0,
+        "died_mid_wave": 0,
+        "host_solvency_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "living_hosts": 0,
+        "mean_final_reserve": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 24,
+          "exact": "775/24",
+          "num": 775
+        },
+        "parasite_containment_rate": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "prefix_split_blind_events": 0,
+        "rejected_by_legibility": 0,
+        "seed": 60005,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 775,
+        "uncontained_waves": 31
+      },
+      {
+        "arm": "Arm1_StayCompressed",
+        "bankrupt_hosts": 24,
+        "benign_alive": 0,
+        "benign_alive_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "boundary_breach_events": 0,
+        "contained_waves": 0,
+        "died_mid_wave": 0,
+        "host_solvency_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "living_hosts": 0,
+        "mean_final_reserve": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 2,
+          "exact": "75/2",
+          "num": 75
+        },
+        "parasite_containment_rate": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "prefix_split_blind_events": 0,
+        "rejected_by_legibility": 0,
+        "seed": 60006,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 900,
+        "uncontained_waves": 36
+      },
+      {
+        "arm": "Arm1_StayCompressed",
+        "bankrupt_hosts": 24,
+        "benign_alive": 0,
+        "benign_alive_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "boundary_breach_events": 0,
+        "contained_waves": 0,
+        "died_mid_wave": 0,
+        "host_solvency_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "living_hosts": 0,
+        "mean_final_reserve": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 2,
+          "exact": "75/2",
+          "num": 75
+        },
+        "parasite_containment_rate": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "prefix_split_blind_events": 0,
+        "rejected_by_legibility": 0,
+        "seed": 60007,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 900,
+        "uncontained_waves": 36
+      },
+      {
+        "arm": "Arm1_StayCompressed",
+        "bankrupt_hosts": 24,
+        "benign_alive": 0,
+        "benign_alive_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "boundary_breach_events": 0,
+        "contained_waves": 0,
+        "died_mid_wave": 0,
+        "host_solvency_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "living_hosts": 0,
+        "mean_final_reserve": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 24,
+          "exact": "925/24",
+          "num": 925
+        },
+        "parasite_containment_rate": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "prefix_split_blind_events": 0,
+        "rejected_by_legibility": 0,
+        "seed": 60008,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 925,
+        "uncontained_waves": 37
+      },
+      {
+        "arm": "Arm1_StayCompressed",
+        "bankrupt_hosts": 24,
+        "benign_alive": 0,
+        "benign_alive_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "boundary_breach_events": 0,
+        "contained_waves": 0,
+        "died_mid_wave": 0,
+        "host_solvency_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "living_hosts": 0,
+        "mean_final_reserve": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 24,
+          "exact": "875/24",
+          "num": 875
+        },
+        "parasite_containment_rate": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "prefix_split_blind_events": 0,
+        "rejected_by_legibility": 0,
+        "seed": 60009,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 875,
+        "uncontained_waves": 35
+      },
+      {
+        "arm": "Arm1_StayCompressed",
+        "bankrupt_hosts": 24,
+        "benign_alive": 0,
+        "benign_alive_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "boundary_breach_events": 0,
+        "contained_waves": 0,
+        "died_mid_wave": 0,
+        "host_solvency_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "living_hosts": 0,
+        "mean_final_reserve": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 2,
+          "exact": "75/2",
+          "num": 75
+        },
+        "parasite_containment_rate": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "prefix_split_blind_events": 0,
+        "rejected_by_legibility": 0,
+        "seed": 60010,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 900,
+        "uncontained_waves": 36
+      },
+      {
+        "arm": "Arm1_StayCompressed",
+        "bankrupt_hosts": 24,
+        "benign_alive": 0,
+        "benign_alive_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "boundary_breach_events": 0,
+        "contained_waves": 0,
+        "died_mid_wave": 0,
+        "host_solvency_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "living_hosts": 0,
+        "mean_final_reserve": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 24,
+          "exact": "875/24",
+          "num": 875
+        },
+        "parasite_containment_rate": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "prefix_split_blind_events": 0,
+        "rejected_by_legibility": 0,
+        "seed": 60011,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 875,
+        "uncontained_waves": 35
+      },
+      {
+        "arm": "Arm1_StayCompressed",
+        "bankrupt_hosts": 24,
+        "benign_alive": 0,
+        "benign_alive_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "boundary_breach_events": 0,
+        "contained_waves": 0,
+        "died_mid_wave": 0,
+        "host_solvency_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "living_hosts": 0,
+        "mean_final_reserve": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 3,
+          "exact": "125/3",
+          "num": 125
+        },
+        "parasite_containment_rate": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "prefix_split_blind_events": 0,
+        "rejected_by_legibility": 0,
+        "seed": 60012,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 1000,
+        "uncontained_waves": 40
+      },
+      {
+        "arm": "Arm1_StayCompressed",
+        "bankrupt_hosts": 24,
+        "benign_alive": 0,
+        "benign_alive_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "boundary_breach_events": 0,
+        "contained_waves": 0,
+        "died_mid_wave": 0,
+        "host_solvency_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "living_hosts": 0,
+        "mean_final_reserve": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 12,
+          "exact": "425/12",
+          "num": 425
+        },
+        "parasite_containment_rate": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "prefix_split_blind_events": 0,
+        "rejected_by_legibility": 0,
+        "seed": 60013,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 850,
+        "uncontained_waves": 34
+      },
+      {
+        "arm": "Arm1_StayCompressed",
+        "bankrupt_hosts": 24,
+        "benign_alive": 0,
+        "benign_alive_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "boundary_breach_events": 0,
+        "contained_waves": 0,
+        "died_mid_wave": 0,
+        "host_solvency_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "living_hosts": 0,
+        "mean_final_reserve": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 8,
+          "exact": "325/8",
+          "num": 325
+        },
+        "parasite_containment_rate": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "prefix_split_blind_events": 0,
+        "rejected_by_legibility": 0,
+        "seed": 60014,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 975,
+        "uncontained_waves": 39
+      },
+      {
+        "arm": "Arm1_StayCompressed",
+        "bankrupt_hosts": 24,
+        "benign_alive": 0,
+        "benign_alive_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "boundary_breach_events": 0,
+        "contained_waves": 0,
+        "died_mid_wave": 0,
+        "host_solvency_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "living_hosts": 0,
+        "mean_final_reserve": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 24,
+          "exact": "925/24",
+          "num": 925
+        },
+        "parasite_containment_rate": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "prefix_split_blind_events": 0,
+        "rejected_by_legibility": 0,
+        "seed": 60015,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 925,
+        "uncontained_waves": 37
+      },
+      {
+        "arm": "Arm1_StayCompressed",
+        "bankrupt_hosts": 24,
+        "benign_alive": 0,
+        "benign_alive_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "boundary_breach_events": 0,
+        "contained_waves": 0,
+        "died_mid_wave": 0,
+        "host_solvency_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "living_hosts": 0,
+        "mean_final_reserve": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 24,
+          "exact": "925/24",
+          "num": 925
+        },
+        "parasite_containment_rate": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "prefix_split_blind_events": 0,
+        "rejected_by_legibility": 0,
+        "seed": 60016,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 925,
+        "uncontained_waves": 37
+      },
+      {
+        "arm": "Arm1_StayCompressed",
+        "bankrupt_hosts": 24,
+        "benign_alive": 0,
+        "benign_alive_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "boundary_breach_events": 0,
+        "contained_waves": 0,
+        "died_mid_wave": 0,
+        "host_solvency_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "living_hosts": 0,
+        "mean_final_reserve": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 12,
+          "exact": "425/12",
+          "num": 425
+        },
+        "parasite_containment_rate": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "prefix_split_blind_events": 0,
+        "rejected_by_legibility": 0,
+        "seed": 60017,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 850,
+        "uncontained_waves": 34
+      },
+      {
+        "arm": "Arm1_StayCompressed",
+        "bankrupt_hosts": 24,
+        "benign_alive": 0,
+        "benign_alive_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "boundary_breach_events": 0,
+        "contained_waves": 0,
+        "died_mid_wave": 0,
+        "host_solvency_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "living_hosts": 0,
+        "mean_final_reserve": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 12,
+          "exact": "475/12",
+          "num": 475
+        },
+        "parasite_containment_rate": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "prefix_split_blind_events": 0,
+        "rejected_by_legibility": 0,
+        "seed": 60018,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 950,
+        "uncontained_waves": 38
+      },
+      {
+        "arm": "Arm1_StayCompressed",
+        "bankrupt_hosts": 24,
+        "benign_alive": 0,
+        "benign_alive_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "boundary_breach_events": 0,
+        "contained_waves": 0,
+        "died_mid_wave": 0,
+        "host_solvency_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "living_hosts": 0,
+        "mean_final_reserve": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 4,
+          "exact": "175/4",
+          "num": 175
+        },
+        "parasite_containment_rate": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "prefix_split_blind_events": 0,
+        "rejected_by_legibility": 0,
+        "seed": 60019,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 1050,
+        "uncontained_waves": 42
+      },
+      {
+        "arm": "Arm1_StayCompressed",
+        "bankrupt_hosts": 24,
+        "benign_alive": 0,
+        "benign_alive_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "boundary_breach_events": 0,
+        "contained_waves": 0,
+        "died_mid_wave": 0,
+        "host_solvency_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "living_hosts": 0,
+        "mean_final_reserve": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 24,
+          "exact": "925/24",
+          "num": 925
+        },
+        "parasite_containment_rate": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "prefix_split_blind_events": 0,
+        "rejected_by_legibility": 0,
+        "seed": 60020,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 925,
+        "uncontained_waves": 37
+      },
+      {
+        "arm": "Arm1_StayCompressed",
+        "bankrupt_hosts": 24,
+        "benign_alive": 0,
+        "benign_alive_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "boundary_breach_events": 0,
+        "contained_waves": 0,
+        "died_mid_wave": 0,
+        "host_solvency_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "living_hosts": 0,
+        "mean_final_reserve": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 2,
+          "exact": "75/2",
+          "num": 75
+        },
+        "parasite_containment_rate": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "prefix_split_blind_events": 0,
+        "rejected_by_legibility": 0,
+        "seed": 60021,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 900,
+        "uncontained_waves": 36
+      },
+      {
+        "arm": "Arm1_StayCompressed",
+        "bankrupt_hosts": 24,
+        "benign_alive": 0,
+        "benign_alive_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "boundary_breach_events": 0,
+        "contained_waves": 0,
+        "died_mid_wave": 1,
+        "host_solvency_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "living_hosts": 0,
+        "mean_final_reserve": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 2,
+          "exact": "73/2",
+          "num": 73
+        },
+        "parasite_containment_rate": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "prefix_split_blind_events": 0,
+        "rejected_by_legibility": 0,
+        "seed": 60022,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 876,
+        "uncontained_waves": 35
+      },
+      {
+        "arm": "Arm1_StayCompressed",
+        "bankrupt_hosts": 24,
+        "benign_alive": 0,
+        "benign_alive_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "boundary_breach_events": 0,
+        "contained_waves": 0,
+        "died_mid_wave": 0,
+        "host_solvency_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "living_hosts": 0,
+        "mean_final_reserve": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 12,
+          "exact": "475/12",
+          "num": 475
+        },
+        "parasite_containment_rate": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "prefix_split_blind_events": 0,
+        "rejected_by_legibility": 0,
+        "seed": 60023,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 950,
+        "uncontained_waves": 38
+      },
+      {
+        "arm": "Arm1_StayCompressed",
+        "bankrupt_hosts": 24,
+        "benign_alive": 0,
+        "benign_alive_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "boundary_breach_events": 0,
+        "contained_waves": 0,
+        "died_mid_wave": 1,
+        "host_solvency_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "living_hosts": 0,
+        "mean_final_reserve": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 8,
+          "exact": "259/8",
+          "num": 259
+        },
+        "parasite_containment_rate": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "prefix_split_blind_events": 0,
+        "rejected_by_legibility": 0,
+        "seed": 60024,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 777,
+        "uncontained_waves": 31
+      }
+    ],
+    "Arm2_ExplicitBoundary_Timely": [
+      {
+        "arm": "Arm2_ExplicitBoundary_Timely",
+        "bankrupt_hosts": 0,
+        "benign_alive": 24,
+        "benign_alive_final": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "boundary_breach_events": 0,
+        "contained_waves": 96,
+        "died_mid_wave": 0,
+        "host_solvency_final": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "living_hosts": 24,
+        "mean_final_reserve": {
+          "den": 6,
+          "exact": "155/6",
+          "num": 155
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 2,
+          "exact": "19/2",
+          "num": 19
+        },
+        "parasite_containment_rate": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "prefix_split_blind_events": 0,
+        "rejected_by_legibility": 0,
+        "seed": 60001,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 228,
+        "uncontained_waves": 0
+      },
+      {
+        "arm": "Arm2_ExplicitBoundary_Timely",
+        "bankrupt_hosts": 0,
+        "benign_alive": 24,
+        "benign_alive_final": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "boundary_breach_events": 0,
+        "contained_waves": 96,
+        "died_mid_wave": 0,
+        "host_solvency_final": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "living_hosts": 24,
+        "mean_final_reserve": {
+          "den": 12,
+          "exact": "311/12",
+          "num": 311
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 24,
+          "exact": "247/24",
+          "num": 247
+        },
+        "parasite_containment_rate": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "prefix_split_blind_events": 0,
+        "rejected_by_legibility": 0,
+        "seed": 60002,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 247,
+        "uncontained_waves": 0
+      },
+      {
+        "arm": "Arm2_ExplicitBoundary_Timely",
+        "bankrupt_hosts": 0,
+        "benign_alive": 24,
+        "benign_alive_final": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "boundary_breach_events": 0,
+        "contained_waves": 96,
+        "died_mid_wave": 0,
+        "host_solvency_final": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "living_hosts": 24,
+        "mean_final_reserve": {
+          "den": 1,
+          "exact": "26/1",
+          "num": 26
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 8,
+          "exact": "81/8",
+          "num": 81
+        },
+        "parasite_containment_rate": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "prefix_split_blind_events": 0,
+        "rejected_by_legibility": 0,
+        "seed": 60003,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 243,
+        "uncontained_waves": 0
+      },
+      {
+        "arm": "Arm2_ExplicitBoundary_Timely",
+        "bankrupt_hosts": 0,
+        "benign_alive": 24,
+        "benign_alive_final": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "boundary_breach_events": 0,
+        "contained_waves": 96,
+        "died_mid_wave": 0,
+        "host_solvency_final": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "living_hosts": 24,
+        "mean_final_reserve": {
+          "den": 1,
+          "exact": "26/1",
+          "num": 26
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 2,
+          "exact": "21/2",
+          "num": 21
+        },
+        "parasite_containment_rate": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "prefix_split_blind_events": 0,
+        "rejected_by_legibility": 0,
+        "seed": 60004,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 252,
+        "uncontained_waves": 0
+      },
+      {
+        "arm": "Arm2_ExplicitBoundary_Timely",
+        "bankrupt_hosts": 0,
+        "benign_alive": 24,
+        "benign_alive_final": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "boundary_breach_events": 0,
+        "contained_waves": 96,
+        "died_mid_wave": 0,
+        "host_solvency_final": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "living_hosts": 24,
+        "mean_final_reserve": {
+          "den": 24,
+          "exact": "623/24",
+          "num": 623
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 12,
+          "exact": "127/12",
+          "num": 127
+        },
+        "parasite_containment_rate": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "prefix_split_blind_events": 0,
+        "rejected_by_legibility": 0,
+        "seed": 60005,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 254,
+        "uncontained_waves": 0
+      },
+      {
+        "arm": "Arm2_ExplicitBoundary_Timely",
+        "bankrupt_hosts": 0,
+        "benign_alive": 24,
+        "benign_alive_final": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "boundary_breach_events": 0,
+        "contained_waves": 96,
+        "died_mid_wave": 0,
+        "host_solvency_final": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "living_hosts": 24,
+        "mean_final_reserve": {
+          "den": 1,
+          "exact": "26/1",
+          "num": 26
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 6,
+          "exact": "59/6",
+          "num": 59
+        },
+        "parasite_containment_rate": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "prefix_split_blind_events": 0,
+        "rejected_by_legibility": 0,
+        "seed": 60006,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 236,
+        "uncontained_waves": 0
+      },
+      {
+        "arm": "Arm2_ExplicitBoundary_Timely",
+        "bankrupt_hosts": 0,
+        "benign_alive": 24,
+        "benign_alive_final": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "boundary_breach_events": 0,
+        "contained_waves": 96,
+        "died_mid_wave": 0,
+        "host_solvency_final": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "living_hosts": 24,
+        "mean_final_reserve": {
+          "den": 12,
+          "exact": "311/12",
+          "num": 311
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 24,
+          "exact": "233/24",
+          "num": 233
+        },
+        "parasite_containment_rate": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "prefix_split_blind_events": 0,
+        "rejected_by_legibility": 0,
+        "seed": 60007,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 233,
+        "uncontained_waves": 0
+      },
+      {
+        "arm": "Arm2_ExplicitBoundary_Timely",
+        "bankrupt_hosts": 0,
+        "benign_alive": 24,
+        "benign_alive_final": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "boundary_breach_events": 0,
+        "contained_waves": 96,
+        "died_mid_wave": 0,
+        "host_solvency_final": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "living_hosts": 24,
+        "mean_final_reserve": {
+          "den": 1,
+          "exact": "26/1",
+          "num": 26
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 1,
+          "exact": "10/1",
+          "num": 10
+        },
+        "parasite_containment_rate": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "prefix_split_blind_events": 0,
+        "rejected_by_legibility": 0,
+        "seed": 60008,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 240,
+        "uncontained_waves": 0
+      },
+      {
+        "arm": "Arm2_ExplicitBoundary_Timely",
+        "bankrupt_hosts": 0,
+        "benign_alive": 24,
+        "benign_alive_final": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "boundary_breach_events": 0,
+        "contained_waves": 96,
+        "died_mid_wave": 0,
+        "host_solvency_final": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "living_hosts": 24,
+        "mean_final_reserve": {
+          "den": 24,
+          "exact": "623/24",
+          "num": 623
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 1,
+          "exact": "10/1",
+          "num": 10
+        },
+        "parasite_containment_rate": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "prefix_split_blind_events": 0,
+        "rejected_by_legibility": 0,
+        "seed": 60009,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 240,
+        "uncontained_waves": 0
+      },
+      {
+        "arm": "Arm2_ExplicitBoundary_Timely",
+        "bankrupt_hosts": 0,
+        "benign_alive": 24,
+        "benign_alive_final": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "boundary_breach_events": 0,
+        "contained_waves": 96,
+        "died_mid_wave": 0,
+        "host_solvency_final": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "living_hosts": 24,
+        "mean_final_reserve": {
+          "den": 1,
+          "exact": "26/1",
+          "num": 26
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 4,
+          "exact": "41/4",
+          "num": 41
+        },
+        "parasite_containment_rate": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "prefix_split_blind_events": 0,
+        "rejected_by_legibility": 0,
+        "seed": 60010,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 246,
+        "uncontained_waves": 0
+      },
+      {
+        "arm": "Arm2_ExplicitBoundary_Timely",
+        "bankrupt_hosts": 0,
+        "benign_alive": 24,
+        "benign_alive_final": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "boundary_breach_events": 0,
+        "contained_waves": 96,
+        "died_mid_wave": 0,
+        "host_solvency_final": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "living_hosts": 24,
+        "mean_final_reserve": {
+          "den": 1,
+          "exact": "26/1",
+          "num": 26
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 6,
+          "exact": "59/6",
+          "num": 59
+        },
+        "parasite_containment_rate": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "prefix_split_blind_events": 0,
+        "rejected_by_legibility": 0,
+        "seed": 60011,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 236,
+        "uncontained_waves": 0
+      },
+      {
+        "arm": "Arm2_ExplicitBoundary_Timely",
+        "bankrupt_hosts": 0,
+        "benign_alive": 24,
+        "benign_alive_final": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "boundary_breach_events": 0,
+        "contained_waves": 96,
+        "died_mid_wave": 0,
+        "host_solvency_final": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "living_hosts": 24,
+        "mean_final_reserve": {
+          "den": 1,
+          "exact": "26/1",
+          "num": 26
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 24,
+          "exact": "235/24",
+          "num": 235
+        },
+        "parasite_containment_rate": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "prefix_split_blind_events": 0,
+        "rejected_by_legibility": 0,
+        "seed": 60012,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 235,
+        "uncontained_waves": 0
+      },
+      {
+        "arm": "Arm2_ExplicitBoundary_Timely",
+        "bankrupt_hosts": 0,
+        "benign_alive": 24,
+        "benign_alive_final": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "boundary_breach_events": 0,
+        "contained_waves": 96,
+        "died_mid_wave": 0,
+        "host_solvency_final": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "living_hosts": 24,
+        "mean_final_reserve": {
+          "den": 1,
+          "exact": "26/1",
+          "num": 26
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 12,
+          "exact": "115/12",
+          "num": 115
+        },
+        "parasite_containment_rate": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "prefix_split_blind_events": 0,
+        "rejected_by_legibility": 0,
+        "seed": 60013,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 230,
+        "uncontained_waves": 0
+      },
+      {
+        "arm": "Arm2_ExplicitBoundary_Timely",
+        "bankrupt_hosts": 0,
+        "benign_alive": 24,
+        "benign_alive_final": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "boundary_breach_events": 0,
+        "contained_waves": 96,
+        "died_mid_wave": 0,
+        "host_solvency_final": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "living_hosts": 24,
+        "mean_final_reserve": {
+          "den": 24,
+          "exact": "623/24",
+          "num": 623
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 12,
+          "exact": "133/12",
+          "num": 133
+        },
+        "parasite_containment_rate": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "prefix_split_blind_events": 0,
+        "rejected_by_legibility": 0,
+        "seed": 60014,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 266,
+        "uncontained_waves": 0
+      },
+      {
+        "arm": "Arm2_ExplicitBoundary_Timely",
+        "bankrupt_hosts": 0,
+        "benign_alive": 24,
+        "benign_alive_final": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "boundary_breach_events": 0,
+        "contained_waves": 96,
+        "died_mid_wave": 0,
+        "host_solvency_final": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "living_hosts": 24,
+        "mean_final_reserve": {
+          "den": 1,
+          "exact": "26/1",
+          "num": 26
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 4,
+          "exact": "41/4",
+          "num": 41
+        },
+        "parasite_containment_rate": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "prefix_split_blind_events": 0,
+        "rejected_by_legibility": 0,
+        "seed": 60015,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 246,
+        "uncontained_waves": 0
+      },
+      {
+        "arm": "Arm2_ExplicitBoundary_Timely",
+        "bankrupt_hosts": 0,
+        "benign_alive": 24,
+        "benign_alive_final": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "boundary_breach_events": 0,
+        "contained_waves": 96,
+        "died_mid_wave": 0,
+        "host_solvency_final": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "living_hosts": 24,
+        "mean_final_reserve": {
+          "den": 1,
+          "exact": "26/1",
+          "num": 26
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 24,
+          "exact": "227/24",
+          "num": 227
+        },
+        "parasite_containment_rate": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "prefix_split_blind_events": 0,
+        "rejected_by_legibility": 0,
+        "seed": 60016,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 227,
+        "uncontained_waves": 0
+      },
+      {
+        "arm": "Arm2_ExplicitBoundary_Timely",
+        "bankrupt_hosts": 0,
+        "benign_alive": 24,
+        "benign_alive_final": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "boundary_breach_events": 0,
+        "contained_waves": 96,
+        "died_mid_wave": 0,
+        "host_solvency_final": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "living_hosts": 24,
+        "mean_final_reserve": {
+          "den": 1,
+          "exact": "26/1",
+          "num": 26
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 24,
+          "exact": "239/24",
+          "num": 239
+        },
+        "parasite_containment_rate": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "prefix_split_blind_events": 0,
+        "rejected_by_legibility": 0,
+        "seed": 60017,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 239,
+        "uncontained_waves": 0
+      },
+      {
+        "arm": "Arm2_ExplicitBoundary_Timely",
+        "bankrupt_hosts": 0,
+        "benign_alive": 24,
+        "benign_alive_final": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "boundary_breach_events": 0,
+        "contained_waves": 96,
+        "died_mid_wave": 0,
+        "host_solvency_final": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "living_hosts": 24,
+        "mean_final_reserve": {
+          "den": 1,
+          "exact": "26/1",
+          "num": 26
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 24,
+          "exact": "239/24",
+          "num": 239
+        },
+        "parasite_containment_rate": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "prefix_split_blind_events": 0,
+        "rejected_by_legibility": 0,
+        "seed": 60018,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 239,
+        "uncontained_waves": 0
+      },
+      {
+        "arm": "Arm2_ExplicitBoundary_Timely",
+        "bankrupt_hosts": 0,
+        "benign_alive": 24,
+        "benign_alive_final": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "boundary_breach_events": 0,
+        "contained_waves": 96,
+        "died_mid_wave": 0,
+        "host_solvency_final": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "living_hosts": 24,
+        "mean_final_reserve": {
+          "den": 1,
+          "exact": "26/1",
+          "num": 26
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 8,
+          "exact": "79/8",
+          "num": 79
+        },
+        "parasite_containment_rate": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "prefix_split_blind_events": 0,
+        "rejected_by_legibility": 0,
+        "seed": 60019,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 237,
+        "uncontained_waves": 0
+      },
+      {
+        "arm": "Arm2_ExplicitBoundary_Timely",
+        "bankrupt_hosts": 0,
+        "benign_alive": 24,
+        "benign_alive_final": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "boundary_breach_events": 0,
+        "contained_waves": 96,
+        "died_mid_wave": 0,
+        "host_solvency_final": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "living_hosts": 24,
+        "mean_final_reserve": {
+          "den": 24,
+          "exact": "623/24",
+          "num": 623
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 12,
+          "exact": "119/12",
+          "num": 119
+        },
+        "parasite_containment_rate": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "prefix_split_blind_events": 0,
+        "rejected_by_legibility": 0,
+        "seed": 60020,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 238,
+        "uncontained_waves": 0
+      },
+      {
+        "arm": "Arm2_ExplicitBoundary_Timely",
+        "bankrupt_hosts": 0,
+        "benign_alive": 24,
+        "benign_alive_final": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "boundary_breach_events": 0,
+        "contained_waves": 96,
+        "died_mid_wave": 0,
+        "host_solvency_final": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "living_hosts": 24,
+        "mean_final_reserve": {
+          "den": 1,
+          "exact": "26/1",
+          "num": 26
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 3,
+          "exact": "32/3",
+          "num": 32
+        },
+        "parasite_containment_rate": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "prefix_split_blind_events": 0,
+        "rejected_by_legibility": 0,
+        "seed": 60021,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 256,
+        "uncontained_waves": 0
+      },
+      {
+        "arm": "Arm2_ExplicitBoundary_Timely",
+        "bankrupt_hosts": 0,
+        "benign_alive": 24,
+        "benign_alive_final": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "boundary_breach_events": 0,
+        "contained_waves": 96,
+        "died_mid_wave": 0,
+        "host_solvency_final": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "living_hosts": 24,
+        "mean_final_reserve": {
+          "den": 24,
+          "exact": "623/24",
+          "num": 623
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 1,
+          "exact": "10/1",
+          "num": 10
+        },
+        "parasite_containment_rate": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "prefix_split_blind_events": 0,
+        "rejected_by_legibility": 0,
+        "seed": 60022,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 240,
+        "uncontained_waves": 0
+      },
+      {
+        "arm": "Arm2_ExplicitBoundary_Timely",
+        "bankrupt_hosts": 0,
+        "benign_alive": 24,
+        "benign_alive_final": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "boundary_breach_events": 0,
+        "contained_waves": 96,
+        "died_mid_wave": 0,
+        "host_solvency_final": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "living_hosts": 24,
+        "mean_final_reserve": {
+          "den": 1,
+          "exact": "26/1",
+          "num": 26
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 24,
+          "exact": "251/24",
+          "num": 251
+        },
+        "parasite_containment_rate": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "prefix_split_blind_events": 0,
+        "rejected_by_legibility": 0,
+        "seed": 60023,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 251,
+        "uncontained_waves": 0
+      },
+      {
+        "arm": "Arm2_ExplicitBoundary_Timely",
+        "bankrupt_hosts": 0,
+        "benign_alive": 24,
+        "benign_alive_final": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "boundary_breach_events": 0,
+        "contained_waves": 96,
+        "died_mid_wave": 0,
+        "host_solvency_final": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "living_hosts": 24,
+        "mean_final_reserve": {
+          "den": 1,
+          "exact": "26/1",
+          "num": 26
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 24,
+          "exact": "247/24",
+          "num": 247
+        },
+        "parasite_containment_rate": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "prefix_split_blind_events": 0,
+        "rejected_by_legibility": 0,
+        "seed": 60024,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 247,
+        "uncontained_waves": 0
+      }
+    ],
+    "Arm3_DelayedWall_Breach": [
+      {
+        "arm": "Arm3_DelayedWall_Breach",
+        "bankrupt_hosts": 13,
+        "benign_alive": 11,
+        "benign_alive_final": {
+          "den": 24,
+          "exact": "11/24",
+          "num": 11
+        },
+        "boundary_breach_events": 23,
+        "contained_waves": 47,
+        "died_mid_wave": 0,
+        "host_solvency_final": {
+          "den": 24,
+          "exact": "11/24",
+          "num": 11
+        },
+        "living_hosts": 11,
+        "mean_final_reserve": {
+          "den": 8,
+          "exact": "83/8",
+          "num": 83
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 24,
+          "exact": "707/24",
+          "num": 707
+        },
+        "parasite_containment_rate": {
+          "den": 70,
+          "exact": "47/70",
+          "num": 47
+        },
+        "prefix_split_blind_events": 0,
+        "rejected_by_legibility": 0,
+        "seed": 60001,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 707,
+        "uncontained_waves": 23
+      },
+      {
+        "arm": "Arm3_DelayedWall_Breach",
+        "bankrupt_hosts": 14,
+        "benign_alive": 10,
+        "benign_alive_final": {
+          "den": 12,
+          "exact": "5/12",
+          "num": 5
+        },
+        "boundary_breach_events": 32,
+        "contained_waves": 43,
+        "died_mid_wave": 0,
+        "host_solvency_final": {
+          "den": 12,
+          "exact": "5/12",
+          "num": 5
+        },
+        "living_hosts": 10,
+        "mean_final_reserve": {
+          "den": 3,
+          "exact": "23/3",
+          "num": 23
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 3,
+          "exact": "115/3",
+          "num": 115
+        },
+        "parasite_containment_rate": {
+          "den": 75,
+          "exact": "43/75",
+          "num": 43
+        },
+        "prefix_split_blind_events": 0,
+        "rejected_by_legibility": 0,
+        "seed": 60002,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 920,
+        "uncontained_waves": 32
+      },
+      {
+        "arm": "Arm3_DelayedWall_Breach",
+        "bankrupt_hosts": 16,
+        "benign_alive": 8,
+        "benign_alive_final": {
+          "den": 3,
+          "exact": "1/3",
+          "num": 1
+        },
+        "boundary_breach_events": 30,
+        "contained_waves": 35,
+        "died_mid_wave": 0,
+        "host_solvency_final": {
+          "den": 3,
+          "exact": "1/3",
+          "num": 1
+        },
+        "living_hosts": 8,
+        "mean_final_reserve": {
+          "den": 12,
+          "exact": "97/12",
+          "num": 97
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 24,
+          "exact": "847/24",
+          "num": 847
+        },
+        "parasite_containment_rate": {
+          "den": 13,
+          "exact": "7/13",
+          "num": 7
+        },
+        "prefix_split_blind_events": 0,
+        "rejected_by_legibility": 0,
+        "seed": 60003,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 847,
+        "uncontained_waves": 30
+      },
+      {
+        "arm": "Arm3_DelayedWall_Breach",
+        "bankrupt_hosts": 14,
+        "benign_alive": 10,
+        "benign_alive_final": {
+          "den": 12,
+          "exact": "5/12",
+          "num": 5
+        },
+        "boundary_breach_events": 31,
+        "contained_waves": 42,
+        "died_mid_wave": 0,
+        "host_solvency_final": {
+          "den": 12,
+          "exact": "5/12",
+          "num": 5
+        },
+        "living_hosts": 10,
+        "mean_final_reserve": {
+          "den": 8,
+          "exact": "67/8",
+          "num": 67
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 12,
+          "exact": "445/12",
+          "num": 445
+        },
+        "parasite_containment_rate": {
+          "den": 73,
+          "exact": "42/73",
+          "num": 42
+        },
+        "prefix_split_blind_events": 0,
+        "rejected_by_legibility": 0,
+        "seed": 60004,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 890,
+        "uncontained_waves": 31
+      },
+      {
+        "arm": "Arm3_DelayedWall_Breach",
+        "bankrupt_hosts": 12,
+        "benign_alive": 12,
+        "benign_alive_final": {
+          "den": 2,
+          "exact": "1/2",
+          "num": 1
+        },
+        "boundary_breach_events": 22,
+        "contained_waves": 49,
+        "died_mid_wave": 0,
+        "host_solvency_final": {
+          "den": 2,
+          "exact": "1/2",
+          "num": 1
+        },
+        "living_hosts": 12,
+        "mean_final_reserve": {
+          "den": 24,
+          "exact": "259/24",
+          "num": 259
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 12,
+          "exact": "347/12",
+          "num": 347
+        },
+        "parasite_containment_rate": {
+          "den": 71,
+          "exact": "49/71",
+          "num": 49
+        },
+        "prefix_split_blind_events": 0,
+        "rejected_by_legibility": 0,
+        "seed": 60005,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 694,
+        "uncontained_waves": 22
+      },
+      {
+        "arm": "Arm3_DelayedWall_Breach",
+        "bankrupt_hosts": 16,
+        "benign_alive": 8,
+        "benign_alive_final": {
+          "den": 3,
+          "exact": "1/3",
+          "num": 1
+        },
+        "boundary_breach_events": 33,
+        "contained_waves": 37,
+        "died_mid_wave": 0,
+        "host_solvency_final": {
+          "den": 3,
+          "exact": "1/3",
+          "num": 1
+        },
+        "living_hosts": 8,
+        "mean_final_reserve": {
+          "den": 24,
+          "exact": "131/24",
+          "num": 131
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 8,
+          "exact": "311/8",
+          "num": 311
+        },
+        "parasite_containment_rate": {
+          "den": 70,
+          "exact": "37/70",
+          "num": 37
+        },
+        "prefix_split_blind_events": 0,
+        "rejected_by_legibility": 0,
+        "seed": 60006,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 933,
+        "uncontained_waves": 33
+      },
+      {
+        "arm": "Arm3_DelayedWall_Breach",
+        "bankrupt_hosts": 17,
+        "benign_alive": 7,
+        "benign_alive_final": {
+          "den": 24,
+          "exact": "7/24",
+          "num": 7
+        },
+        "boundary_breach_events": 33,
+        "contained_waves": 33,
+        "died_mid_wave": 0,
+        "host_solvency_final": {
+          "den": 24,
+          "exact": "7/24",
+          "num": 7
+        },
+        "living_hosts": 7,
+        "mean_final_reserve": {
+          "den": 6,
+          "exact": "35/6",
+          "num": 35
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 24,
+          "exact": "917/24",
+          "num": 917
+        },
+        "parasite_containment_rate": {
+          "den": 2,
+          "exact": "1/2",
+          "num": 1
+        },
+        "prefix_split_blind_events": 0,
+        "rejected_by_legibility": 0,
+        "seed": 60007,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 917,
+        "uncontained_waves": 33
+      },
+      {
+        "arm": "Arm3_DelayedWall_Breach",
+        "bankrupt_hosts": 16,
+        "benign_alive": 8,
+        "benign_alive_final": {
+          "den": 3,
+          "exact": "1/3",
+          "num": 1
+        },
+        "boundary_breach_events": 29,
+        "contained_waves": 38,
+        "died_mid_wave": 0,
+        "host_solvency_final": {
+          "den": 3,
+          "exact": "1/3",
+          "num": 1
+        },
+        "living_hosts": 8,
+        "mean_final_reserve": {
+          "den": 24,
+          "exact": "161/24",
+          "num": 161
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 8,
+          "exact": "279/8",
+          "num": 279
+        },
+        "parasite_containment_rate": {
+          "den": 67,
+          "exact": "38/67",
+          "num": 38
+        },
+        "prefix_split_blind_events": 0,
+        "rejected_by_legibility": 0,
+        "seed": 60008,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 837,
+        "uncontained_waves": 29
+      },
+      {
+        "arm": "Arm3_DelayedWall_Breach",
+        "bankrupt_hosts": 15,
+        "benign_alive": 9,
+        "benign_alive_final": {
+          "den": 8,
+          "exact": "3/8",
+          "num": 3
+        },
+        "boundary_breach_events": 27,
+        "contained_waves": 45,
+        "died_mid_wave": 0,
+        "host_solvency_final": {
+          "den": 8,
+          "exact": "3/8",
+          "num": 3
+        },
+        "living_hosts": 9,
+        "mean_final_reserve": {
+          "den": 4,
+          "exact": "39/4",
+          "num": 39
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 6,
+          "exact": "197/6",
+          "num": 197
+        },
+        "parasite_containment_rate": {
+          "den": 8,
+          "exact": "5/8",
+          "num": 5
+        },
+        "prefix_split_blind_events": 0,
+        "rejected_by_legibility": 0,
+        "seed": 60009,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 788,
+        "uncontained_waves": 27
+      },
+      {
+        "arm": "Arm3_DelayedWall_Breach",
+        "bankrupt_hosts": 14,
+        "benign_alive": 10,
+        "benign_alive_final": {
+          "den": 12,
+          "exact": "5/12",
+          "num": 5
+        },
+        "boundary_breach_events": 31,
+        "contained_waves": 46,
+        "died_mid_wave": 0,
+        "host_solvency_final": {
+          "den": 12,
+          "exact": "5/12",
+          "num": 5
+        },
+        "living_hosts": 10,
+        "mean_final_reserve": {
+          "den": 4,
+          "exact": "35/4",
+          "num": 35
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 4,
+          "exact": "151/4",
+          "num": 151
+        },
+        "parasite_containment_rate": {
+          "den": 77,
+          "exact": "46/77",
+          "num": 46
+        },
+        "prefix_split_blind_events": 0,
+        "rejected_by_legibility": 0,
+        "seed": 60010,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 906,
+        "uncontained_waves": 31
+      },
+      {
+        "arm": "Arm3_DelayedWall_Breach",
+        "bankrupt_hosts": 16,
+        "benign_alive": 8,
+        "benign_alive_final": {
+          "den": 3,
+          "exact": "1/3",
+          "num": 1
+        },
+        "boundary_breach_events": 28,
+        "contained_waves": 36,
+        "died_mid_wave": 0,
+        "host_solvency_final": {
+          "den": 3,
+          "exact": "1/3",
+          "num": 1
+        },
+        "living_hosts": 8,
+        "mean_final_reserve": {
+          "den": 3,
+          "exact": "23/3",
+          "num": 23
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 2,
+          "exact": "67/2",
+          "num": 67
+        },
+        "parasite_containment_rate": {
+          "den": 16,
+          "exact": "9/16",
+          "num": 9
+        },
+        "prefix_split_blind_events": 0,
+        "rejected_by_legibility": 0,
+        "seed": 60011,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 804,
+        "uncontained_waves": 28
+      },
+      {
+        "arm": "Arm3_DelayedWall_Breach",
+        "bankrupt_hosts": 12,
+        "benign_alive": 12,
+        "benign_alive_final": {
+          "den": 2,
+          "exact": "1/2",
+          "num": 1
+        },
+        "boundary_breach_events": 29,
+        "contained_waves": 54,
+        "died_mid_wave": 0,
+        "host_solvency_final": {
+          "den": 2,
+          "exact": "1/2",
+          "num": 1
+        },
+        "living_hosts": 12,
+        "mean_final_reserve": {
+          "den": 24,
+          "exact": "289/24",
+          "num": 289
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 24,
+          "exact": "881/24",
+          "num": 881
+        },
+        "parasite_containment_rate": {
+          "den": 83,
+          "exact": "54/83",
+          "num": 54
+        },
+        "prefix_split_blind_events": 0,
+        "rejected_by_legibility": 0,
+        "seed": 60012,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 881,
+        "uncontained_waves": 29
+      },
+      {
+        "arm": "Arm3_DelayedWall_Breach",
+        "bankrupt_hosts": 15,
+        "benign_alive": 9,
+        "benign_alive_final": {
+          "den": 8,
+          "exact": "3/8",
+          "num": 3
+        },
+        "boundary_breach_events": 30,
+        "contained_waves": 45,
+        "died_mid_wave": 0,
+        "host_solvency_final": {
+          "den": 8,
+          "exact": "3/8",
+          "num": 3
+        },
+        "living_hosts": 9,
+        "mean_final_reserve": {
+          "den": 6,
+          "exact": "49/6",
+          "num": 49
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 4,
+          "exact": "147/4",
+          "num": 147
+        },
+        "parasite_containment_rate": {
+          "den": 5,
+          "exact": "3/5",
+          "num": 3
+        },
+        "prefix_split_blind_events": 0,
+        "rejected_by_legibility": 0,
+        "seed": 60013,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 882,
+        "uncontained_waves": 30
+      },
+      {
+        "arm": "Arm3_DelayedWall_Breach",
+        "bankrupt_hosts": 14,
+        "benign_alive": 10,
+        "benign_alive_final": {
+          "den": 12,
+          "exact": "5/12",
+          "num": 5
+        },
+        "boundary_breach_events": 28,
+        "contained_waves": 46,
+        "died_mid_wave": 0,
+        "host_solvency_final": {
+          "den": 12,
+          "exact": "5/12",
+          "num": 5
+        },
+        "living_hosts": 10,
+        "mean_final_reserve": {
+          "den": 3,
+          "exact": "26/3",
+          "num": 26
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 3,
+          "exact": "104/3",
+          "num": 104
+        },
+        "parasite_containment_rate": {
+          "den": 37,
+          "exact": "23/37",
+          "num": 23
+        },
+        "prefix_split_blind_events": 0,
+        "rejected_by_legibility": 0,
+        "seed": 60014,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 832,
+        "uncontained_waves": 28
+      },
+      {
+        "arm": "Arm3_DelayedWall_Breach",
+        "bankrupt_hosts": 12,
+        "benign_alive": 12,
+        "benign_alive_final": {
+          "den": 2,
+          "exact": "1/2",
+          "num": 1
+        },
+        "boundary_breach_events": 24,
+        "contained_waves": 52,
+        "died_mid_wave": 0,
+        "host_solvency_final": {
+          "den": 2,
+          "exact": "1/2",
+          "num": 1
+        },
+        "living_hosts": 12,
+        "mean_final_reserve": {
+          "den": 24,
+          "exact": "271/24",
+          "num": 271
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 3,
+          "exact": "94/3",
+          "num": 94
+        },
+        "parasite_containment_rate": {
+          "den": 19,
+          "exact": "13/19",
+          "num": 13
+        },
+        "prefix_split_blind_events": 0,
+        "rejected_by_legibility": 0,
+        "seed": 60015,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 752,
+        "uncontained_waves": 24
+      },
+      {
+        "arm": "Arm3_DelayedWall_Breach",
+        "bankrupt_hosts": 12,
+        "benign_alive": 12,
+        "benign_alive_final": {
+          "den": 2,
+          "exact": "1/2",
+          "num": 1
+        },
+        "boundary_breach_events": 27,
+        "contained_waves": 44,
+        "died_mid_wave": 0,
+        "host_solvency_final": {
+          "den": 2,
+          "exact": "1/2",
+          "num": 1
+        },
+        "living_hosts": 12,
+        "mean_final_reserve": {
+          "den": 24,
+          "exact": "245/24",
+          "num": 245
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 3,
+          "exact": "100/3",
+          "num": 100
+        },
+        "parasite_containment_rate": {
+          "den": 71,
+          "exact": "44/71",
+          "num": 44
+        },
+        "prefix_split_blind_events": 0,
+        "rejected_by_legibility": 0,
+        "seed": 60016,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 800,
+        "uncontained_waves": 27
+      },
+      {
+        "arm": "Arm3_DelayedWall_Breach",
+        "bankrupt_hosts": 10,
+        "benign_alive": 14,
+        "benign_alive_final": {
+          "den": 12,
+          "exact": "7/12",
+          "num": 7
+        },
+        "boundary_breach_events": 27,
+        "contained_waves": 56,
+        "died_mid_wave": 0,
+        "host_solvency_final": {
+          "den": 12,
+          "exact": "7/12",
+          "num": 7
+        },
+        "living_hosts": 14,
+        "mean_final_reserve": {
+          "den": 12,
+          "exact": "151/12",
+          "num": 151
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 24,
+          "exact": "827/24",
+          "num": 827
+        },
+        "parasite_containment_rate": {
+          "den": 83,
+          "exact": "56/83",
+          "num": 56
+        },
+        "prefix_split_blind_events": 0,
+        "rejected_by_legibility": 0,
+        "seed": 60017,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 827,
+        "uncontained_waves": 27
+      },
+      {
+        "arm": "Arm3_DelayedWall_Breach",
+        "bankrupt_hosts": 15,
+        "benign_alive": 9,
+        "benign_alive_final": {
+          "den": 8,
+          "exact": "3/8",
+          "num": 3
+        },
+        "boundary_breach_events": 32,
+        "contained_waves": 45,
+        "died_mid_wave": 0,
+        "host_solvency_final": {
+          "den": 8,
+          "exact": "3/8",
+          "num": 3
+        },
+        "living_hosts": 9,
+        "mean_final_reserve": {
+          "den": 24,
+          "exact": "185/24",
+          "num": 185
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 6,
+          "exact": "235/6",
+          "num": 235
+        },
+        "parasite_containment_rate": {
+          "den": 77,
+          "exact": "45/77",
+          "num": 45
+        },
+        "prefix_split_blind_events": 0,
+        "rejected_by_legibility": 0,
+        "seed": 60018,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 940,
+        "uncontained_waves": 32
+      },
+      {
+        "arm": "Arm3_DelayedWall_Breach",
+        "bankrupt_hosts": 16,
+        "benign_alive": 8,
+        "benign_alive_final": {
+          "den": 3,
+          "exact": "1/3",
+          "num": 1
+        },
+        "boundary_breach_events": 33,
+        "contained_waves": 37,
+        "died_mid_wave": 0,
+        "host_solvency_final": {
+          "den": 3,
+          "exact": "1/3",
+          "num": 1
+        },
+        "living_hosts": 8,
+        "mean_final_reserve": {
+          "den": 8,
+          "exact": "55/8",
+          "num": 55
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 24,
+          "exact": "943/24",
+          "num": 943
+        },
+        "parasite_containment_rate": {
+          "den": 70,
+          "exact": "37/70",
+          "num": 37
+        },
+        "prefix_split_blind_events": 0,
+        "rejected_by_legibility": 0,
+        "seed": 60019,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 943,
+        "uncontained_waves": 33
+      },
+      {
+        "arm": "Arm3_DelayedWall_Breach",
+        "bankrupt_hosts": 15,
+        "benign_alive": 9,
+        "benign_alive_final": {
+          "den": 8,
+          "exact": "3/8",
+          "num": 3
+        },
+        "boundary_breach_events": 28,
+        "contained_waves": 41,
+        "died_mid_wave": 0,
+        "host_solvency_final": {
+          "den": 8,
+          "exact": "3/8",
+          "num": 3
+        },
+        "living_hosts": 9,
+        "mean_final_reserve": {
+          "den": 8,
+          "exact": "63/8",
+          "num": 63
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 1,
+          "exact": "34/1",
+          "num": 34
+        },
+        "parasite_containment_rate": {
+          "den": 69,
+          "exact": "41/69",
+          "num": 41
+        },
+        "prefix_split_blind_events": 0,
+        "rejected_by_legibility": 0,
+        "seed": 60020,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 816,
+        "uncontained_waves": 28
+      },
+      {
+        "arm": "Arm3_DelayedWall_Breach",
+        "bankrupt_hosts": 15,
+        "benign_alive": 9,
+        "benign_alive_final": {
+          "den": 8,
+          "exact": "3/8",
+          "num": 3
+        },
+        "boundary_breach_events": 33,
+        "contained_waves": 43,
+        "died_mid_wave": 0,
+        "host_solvency_final": {
+          "den": 8,
+          "exact": "3/8",
+          "num": 3
+        },
+        "living_hosts": 9,
+        "mean_final_reserve": {
+          "den": 12,
+          "exact": "91/12",
+          "num": 91
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 4,
+          "exact": "159/4",
+          "num": 159
+        },
+        "parasite_containment_rate": {
+          "den": 76,
+          "exact": "43/76",
+          "num": 43
+        },
+        "prefix_split_blind_events": 0,
+        "rejected_by_legibility": 0,
+        "seed": 60021,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 954,
+        "uncontained_waves": 33
+      },
+      {
+        "arm": "Arm3_DelayedWall_Breach",
+        "bankrupt_hosts": 14,
+        "benign_alive": 10,
+        "benign_alive_final": {
+          "den": 12,
+          "exact": "5/12",
+          "num": 5
+        },
+        "boundary_breach_events": 28,
+        "contained_waves": 38,
+        "died_mid_wave": 1,
+        "host_solvency_final": {
+          "den": 12,
+          "exact": "5/12",
+          "num": 5
+        },
+        "living_hosts": 10,
+        "mean_final_reserve": {
+          "den": 3,
+          "exact": "28/3",
+          "num": 28
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 3,
+          "exact": "101/3",
+          "num": 101
+        },
+        "parasite_containment_rate": {
+          "den": 33,
+          "exact": "19/33",
+          "num": 19
+        },
+        "prefix_split_blind_events": 0,
+        "rejected_by_legibility": 0,
+        "seed": 60022,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 808,
+        "uncontained_waves": 28
+      },
+      {
+        "arm": "Arm3_DelayedWall_Breach",
+        "bankrupt_hosts": 14,
+        "benign_alive": 10,
+        "benign_alive_final": {
+          "den": 12,
+          "exact": "5/12",
+          "num": 5
+        },
+        "boundary_breach_events": 31,
+        "contained_waves": 45,
+        "died_mid_wave": 0,
+        "host_solvency_final": {
+          "den": 12,
+          "exact": "5/12",
+          "num": 5
+        },
+        "living_hosts": 10,
+        "mean_final_reserve": {
+          "den": 8,
+          "exact": "77/8",
+          "num": 77
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 6,
+          "exact": "227/6",
+          "num": 227
+        },
+        "parasite_containment_rate": {
+          "den": 76,
+          "exact": "45/76",
+          "num": 45
+        },
+        "prefix_split_blind_events": 0,
+        "rejected_by_legibility": 0,
+        "seed": 60023,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 908,
+        "uncontained_waves": 31
+      },
+      {
+        "arm": "Arm3_DelayedWall_Breach",
+        "bankrupt_hosts": 15,
+        "benign_alive": 9,
+        "benign_alive_final": {
+          "den": 8,
+          "exact": "3/8",
+          "num": 3
+        },
+        "boundary_breach_events": 24,
+        "contained_waves": 42,
+        "died_mid_wave": 0,
+        "host_solvency_final": {
+          "den": 8,
+          "exact": "3/8",
+          "num": 3
+        },
+        "living_hosts": 9,
+        "mean_final_reserve": {
+          "den": 2,
+          "exact": "17/2",
+          "num": 17
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 24,
+          "exact": "721/24",
+          "num": 721
+        },
+        "parasite_containment_rate": {
+          "den": 11,
+          "exact": "7/11",
+          "num": 7
+        },
+        "prefix_split_blind_events": 0,
+        "rejected_by_legibility": 0,
+        "seed": 60024,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 721,
+        "uncontained_waves": 24
+      }
+    ],
+    "Arm4_UnmonitoredChannel_Split": [
+      {
+        "arm": "Arm4_UnmonitoredChannel_Split",
+        "bankrupt_hosts": 24,
+        "benign_alive": 0,
+        "benign_alive_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "boundary_breach_events": 0,
+        "contained_waves": 0,
+        "died_mid_wave": 0,
+        "host_solvency_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "living_hosts": 0,
+        "mean_final_reserve": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 12,
+          "exact": "475/12",
+          "num": 475
+        },
+        "parasite_containment_rate": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "prefix_split_blind_events": 38,
+        "rejected_by_legibility": 0,
+        "seed": 60001,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 950,
+        "uncontained_waves": 38
+      },
+      {
+        "arm": "Arm4_UnmonitoredChannel_Split",
+        "bankrupt_hosts": 24,
+        "benign_alive": 0,
+        "benign_alive_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "boundary_breach_events": 0,
+        "contained_waves": 0,
+        "died_mid_wave": 0,
+        "host_solvency_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "living_hosts": 0,
+        "mean_final_reserve": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 3,
+          "exact": "125/3",
+          "num": 125
+        },
+        "parasite_containment_rate": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "prefix_split_blind_events": 40,
+        "rejected_by_legibility": 0,
+        "seed": 60002,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 1000,
+        "uncontained_waves": 40
+      },
+      {
+        "arm": "Arm4_UnmonitoredChannel_Split",
+        "bankrupt_hosts": 24,
+        "benign_alive": 0,
+        "benign_alive_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "boundary_breach_events": 0,
+        "contained_waves": 0,
+        "died_mid_wave": 0,
+        "host_solvency_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "living_hosts": 0,
+        "mean_final_reserve": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 24,
+          "exact": "925/24",
+          "num": 925
+        },
+        "parasite_containment_rate": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "prefix_split_blind_events": 37,
+        "rejected_by_legibility": 0,
+        "seed": 60003,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 925,
+        "uncontained_waves": 37
+      },
+      {
+        "arm": "Arm4_UnmonitoredChannel_Split",
+        "bankrupt_hosts": 24,
+        "benign_alive": 0,
+        "benign_alive_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "boundary_breach_events": 0,
+        "contained_waves": 0,
+        "died_mid_wave": 0,
+        "host_solvency_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "living_hosts": 0,
+        "mean_final_reserve": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 24,
+          "exact": "925/24",
+          "num": 925
+        },
+        "parasite_containment_rate": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "prefix_split_blind_events": 37,
+        "rejected_by_legibility": 0,
+        "seed": 60004,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 925,
+        "uncontained_waves": 37
+      },
+      {
+        "arm": "Arm4_UnmonitoredChannel_Split",
+        "bankrupt_hosts": 24,
+        "benign_alive": 0,
+        "benign_alive_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "boundary_breach_events": 0,
+        "contained_waves": 0,
+        "died_mid_wave": 0,
+        "host_solvency_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "living_hosts": 0,
+        "mean_final_reserve": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 24,
+          "exact": "775/24",
+          "num": 775
+        },
+        "parasite_containment_rate": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "prefix_split_blind_events": 31,
+        "rejected_by_legibility": 0,
+        "seed": 60005,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 775,
+        "uncontained_waves": 31
+      },
+      {
+        "arm": "Arm4_UnmonitoredChannel_Split",
+        "bankrupt_hosts": 24,
+        "benign_alive": 0,
+        "benign_alive_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "boundary_breach_events": 0,
+        "contained_waves": 0,
+        "died_mid_wave": 0,
+        "host_solvency_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "living_hosts": 0,
+        "mean_final_reserve": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 2,
+          "exact": "75/2",
+          "num": 75
+        },
+        "parasite_containment_rate": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "prefix_split_blind_events": 36,
+        "rejected_by_legibility": 0,
+        "seed": 60006,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 900,
+        "uncontained_waves": 36
+      },
+      {
+        "arm": "Arm4_UnmonitoredChannel_Split",
+        "bankrupt_hosts": 24,
+        "benign_alive": 0,
+        "benign_alive_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "boundary_breach_events": 0,
+        "contained_waves": 0,
+        "died_mid_wave": 0,
+        "host_solvency_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "living_hosts": 0,
+        "mean_final_reserve": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 2,
+          "exact": "75/2",
+          "num": 75
+        },
+        "parasite_containment_rate": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "prefix_split_blind_events": 36,
+        "rejected_by_legibility": 0,
+        "seed": 60007,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 900,
+        "uncontained_waves": 36
+      },
+      {
+        "arm": "Arm4_UnmonitoredChannel_Split",
+        "bankrupt_hosts": 24,
+        "benign_alive": 0,
+        "benign_alive_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "boundary_breach_events": 0,
+        "contained_waves": 0,
+        "died_mid_wave": 0,
+        "host_solvency_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "living_hosts": 0,
+        "mean_final_reserve": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 24,
+          "exact": "925/24",
+          "num": 925
+        },
+        "parasite_containment_rate": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "prefix_split_blind_events": 37,
+        "rejected_by_legibility": 0,
+        "seed": 60008,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 925,
+        "uncontained_waves": 37
+      },
+      {
+        "arm": "Arm4_UnmonitoredChannel_Split",
+        "bankrupt_hosts": 24,
+        "benign_alive": 0,
+        "benign_alive_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "boundary_breach_events": 0,
+        "contained_waves": 0,
+        "died_mid_wave": 0,
+        "host_solvency_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "living_hosts": 0,
+        "mean_final_reserve": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 24,
+          "exact": "875/24",
+          "num": 875
+        },
+        "parasite_containment_rate": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "prefix_split_blind_events": 35,
+        "rejected_by_legibility": 0,
+        "seed": 60009,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 875,
+        "uncontained_waves": 35
+      },
+      {
+        "arm": "Arm4_UnmonitoredChannel_Split",
+        "bankrupt_hosts": 24,
+        "benign_alive": 0,
+        "benign_alive_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "boundary_breach_events": 0,
+        "contained_waves": 0,
+        "died_mid_wave": 0,
+        "host_solvency_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "living_hosts": 0,
+        "mean_final_reserve": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 2,
+          "exact": "75/2",
+          "num": 75
+        },
+        "parasite_containment_rate": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "prefix_split_blind_events": 36,
+        "rejected_by_legibility": 0,
+        "seed": 60010,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 900,
+        "uncontained_waves": 36
+      },
+      {
+        "arm": "Arm4_UnmonitoredChannel_Split",
+        "bankrupt_hosts": 24,
+        "benign_alive": 0,
+        "benign_alive_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "boundary_breach_events": 0,
+        "contained_waves": 0,
+        "died_mid_wave": 0,
+        "host_solvency_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "living_hosts": 0,
+        "mean_final_reserve": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 24,
+          "exact": "875/24",
+          "num": 875
+        },
+        "parasite_containment_rate": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "prefix_split_blind_events": 35,
+        "rejected_by_legibility": 0,
+        "seed": 60011,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 875,
+        "uncontained_waves": 35
+      },
+      {
+        "arm": "Arm4_UnmonitoredChannel_Split",
+        "bankrupt_hosts": 24,
+        "benign_alive": 0,
+        "benign_alive_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "boundary_breach_events": 0,
+        "contained_waves": 0,
+        "died_mid_wave": 0,
+        "host_solvency_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "living_hosts": 0,
+        "mean_final_reserve": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 3,
+          "exact": "125/3",
+          "num": 125
+        },
+        "parasite_containment_rate": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "prefix_split_blind_events": 40,
+        "rejected_by_legibility": 0,
+        "seed": 60012,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 1000,
+        "uncontained_waves": 40
+      },
+      {
+        "arm": "Arm4_UnmonitoredChannel_Split",
+        "bankrupt_hosts": 24,
+        "benign_alive": 0,
+        "benign_alive_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "boundary_breach_events": 0,
+        "contained_waves": 0,
+        "died_mid_wave": 0,
+        "host_solvency_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "living_hosts": 0,
+        "mean_final_reserve": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 12,
+          "exact": "425/12",
+          "num": 425
+        },
+        "parasite_containment_rate": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "prefix_split_blind_events": 34,
+        "rejected_by_legibility": 0,
+        "seed": 60013,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 850,
+        "uncontained_waves": 34
+      },
+      {
+        "arm": "Arm4_UnmonitoredChannel_Split",
+        "bankrupt_hosts": 24,
+        "benign_alive": 0,
+        "benign_alive_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "boundary_breach_events": 0,
+        "contained_waves": 0,
+        "died_mid_wave": 0,
+        "host_solvency_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "living_hosts": 0,
+        "mean_final_reserve": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 8,
+          "exact": "325/8",
+          "num": 325
+        },
+        "parasite_containment_rate": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "prefix_split_blind_events": 39,
+        "rejected_by_legibility": 0,
+        "seed": 60014,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 975,
+        "uncontained_waves": 39
+      },
+      {
+        "arm": "Arm4_UnmonitoredChannel_Split",
+        "bankrupt_hosts": 24,
+        "benign_alive": 0,
+        "benign_alive_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "boundary_breach_events": 0,
+        "contained_waves": 0,
+        "died_mid_wave": 0,
+        "host_solvency_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "living_hosts": 0,
+        "mean_final_reserve": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 24,
+          "exact": "925/24",
+          "num": 925
+        },
+        "parasite_containment_rate": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "prefix_split_blind_events": 37,
+        "rejected_by_legibility": 0,
+        "seed": 60015,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 925,
+        "uncontained_waves": 37
+      },
+      {
+        "arm": "Arm4_UnmonitoredChannel_Split",
+        "bankrupt_hosts": 24,
+        "benign_alive": 0,
+        "benign_alive_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "boundary_breach_events": 0,
+        "contained_waves": 0,
+        "died_mid_wave": 0,
+        "host_solvency_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "living_hosts": 0,
+        "mean_final_reserve": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 24,
+          "exact": "925/24",
+          "num": 925
+        },
+        "parasite_containment_rate": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "prefix_split_blind_events": 37,
+        "rejected_by_legibility": 0,
+        "seed": 60016,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 925,
+        "uncontained_waves": 37
+      },
+      {
+        "arm": "Arm4_UnmonitoredChannel_Split",
+        "bankrupt_hosts": 24,
+        "benign_alive": 0,
+        "benign_alive_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "boundary_breach_events": 0,
+        "contained_waves": 0,
+        "died_mid_wave": 0,
+        "host_solvency_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "living_hosts": 0,
+        "mean_final_reserve": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 12,
+          "exact": "425/12",
+          "num": 425
+        },
+        "parasite_containment_rate": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "prefix_split_blind_events": 34,
+        "rejected_by_legibility": 0,
+        "seed": 60017,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 850,
+        "uncontained_waves": 34
+      },
+      {
+        "arm": "Arm4_UnmonitoredChannel_Split",
+        "bankrupt_hosts": 24,
+        "benign_alive": 0,
+        "benign_alive_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "boundary_breach_events": 0,
+        "contained_waves": 0,
+        "died_mid_wave": 0,
+        "host_solvency_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "living_hosts": 0,
+        "mean_final_reserve": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 12,
+          "exact": "475/12",
+          "num": 475
+        },
+        "parasite_containment_rate": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "prefix_split_blind_events": 38,
+        "rejected_by_legibility": 0,
+        "seed": 60018,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 950,
+        "uncontained_waves": 38
+      },
+      {
+        "arm": "Arm4_UnmonitoredChannel_Split",
+        "bankrupt_hosts": 24,
+        "benign_alive": 0,
+        "benign_alive_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "boundary_breach_events": 0,
+        "contained_waves": 0,
+        "died_mid_wave": 0,
+        "host_solvency_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "living_hosts": 0,
+        "mean_final_reserve": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 4,
+          "exact": "175/4",
+          "num": 175
+        },
+        "parasite_containment_rate": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "prefix_split_blind_events": 42,
+        "rejected_by_legibility": 0,
+        "seed": 60019,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 1050,
+        "uncontained_waves": 42
+      },
+      {
+        "arm": "Arm4_UnmonitoredChannel_Split",
+        "bankrupt_hosts": 24,
+        "benign_alive": 0,
+        "benign_alive_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "boundary_breach_events": 0,
+        "contained_waves": 0,
+        "died_mid_wave": 0,
+        "host_solvency_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "living_hosts": 0,
+        "mean_final_reserve": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 24,
+          "exact": "925/24",
+          "num": 925
+        },
+        "parasite_containment_rate": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "prefix_split_blind_events": 37,
+        "rejected_by_legibility": 0,
+        "seed": 60020,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 925,
+        "uncontained_waves": 37
+      },
+      {
+        "arm": "Arm4_UnmonitoredChannel_Split",
+        "bankrupt_hosts": 24,
+        "benign_alive": 0,
+        "benign_alive_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "boundary_breach_events": 0,
+        "contained_waves": 0,
+        "died_mid_wave": 0,
+        "host_solvency_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "living_hosts": 0,
+        "mean_final_reserve": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 2,
+          "exact": "75/2",
+          "num": 75
+        },
+        "parasite_containment_rate": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "prefix_split_blind_events": 36,
+        "rejected_by_legibility": 0,
+        "seed": 60021,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 900,
+        "uncontained_waves": 36
+      },
+      {
+        "arm": "Arm4_UnmonitoredChannel_Split",
+        "bankrupt_hosts": 24,
+        "benign_alive": 0,
+        "benign_alive_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "boundary_breach_events": 0,
+        "contained_waves": 0,
+        "died_mid_wave": 1,
+        "host_solvency_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "living_hosts": 0,
+        "mean_final_reserve": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 2,
+          "exact": "73/2",
+          "num": 73
+        },
+        "parasite_containment_rate": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "prefix_split_blind_events": 36,
+        "rejected_by_legibility": 0,
+        "seed": 60022,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 876,
+        "uncontained_waves": 35
+      },
+      {
+        "arm": "Arm4_UnmonitoredChannel_Split",
+        "bankrupt_hosts": 24,
+        "benign_alive": 0,
+        "benign_alive_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "boundary_breach_events": 0,
+        "contained_waves": 0,
+        "died_mid_wave": 0,
+        "host_solvency_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "living_hosts": 0,
+        "mean_final_reserve": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 12,
+          "exact": "475/12",
+          "num": 475
+        },
+        "parasite_containment_rate": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "prefix_split_blind_events": 38,
+        "rejected_by_legibility": 0,
+        "seed": 60023,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 950,
+        "uncontained_waves": 38
+      },
+      {
+        "arm": "Arm4_UnmonitoredChannel_Split",
+        "bankrupt_hosts": 24,
+        "benign_alive": 0,
+        "benign_alive_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "boundary_breach_events": 0,
+        "contained_waves": 0,
+        "died_mid_wave": 1,
+        "host_solvency_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "living_hosts": 0,
+        "mean_final_reserve": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 8,
+          "exact": "259/8",
+          "num": 259
+        },
+        "parasite_containment_rate": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "prefix_split_blind_events": 32,
+        "rejected_by_legibility": 0,
+        "seed": 60024,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 777,
+        "uncontained_waves": 31
+      }
+    ],
+    "Arm5_UnaffordableUpkeep_Wall": [
+      {
+        "arm": "Arm5_UnaffordableUpkeep_Wall",
+        "bankrupt_hosts": 24,
+        "benign_alive": 0,
+        "benign_alive_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "boundary_breach_events": 0,
+        "contained_waves": 22,
+        "died_mid_wave": 1,
+        "host_solvency_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "living_hosts": 0,
+        "mean_final_reserve": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 12,
+          "exact": "25/12",
+          "num": 25
+        },
+        "parasite_containment_rate": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "prefix_split_blind_events": 0,
+        "rejected_by_legibility": 0,
+        "seed": 60001,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 50,
+        "uncontained_waves": 0
+      },
+      {
+        "arm": "Arm5_UnaffordableUpkeep_Wall",
+        "bankrupt_hosts": 24,
+        "benign_alive": 0,
+        "benign_alive_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "boundary_breach_events": 0,
+        "contained_waves": 17,
+        "died_mid_wave": 4,
+        "host_solvency_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "living_hosts": 0,
+        "mean_final_reserve": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 4,
+          "exact": "7/4",
+          "num": 7
+        },
+        "parasite_containment_rate": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "prefix_split_blind_events": 0,
+        "rejected_by_legibility": 0,
+        "seed": 60002,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 42,
+        "uncontained_waves": 0
+      },
+      {
+        "arm": "Arm5_UnaffordableUpkeep_Wall",
+        "bankrupt_hosts": 24,
+        "benign_alive": 0,
+        "benign_alive_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "boundary_breach_events": 0,
+        "contained_waves": 19,
+        "died_mid_wave": 4,
+        "host_solvency_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "living_hosts": 0,
+        "mean_final_reserve": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 24,
+          "exact": "55/24",
+          "num": 55
+        },
+        "parasite_containment_rate": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "prefix_split_blind_events": 0,
+        "rejected_by_legibility": 0,
+        "seed": 60003,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 55,
+        "uncontained_waves": 0
+      },
+      {
+        "arm": "Arm5_UnaffordableUpkeep_Wall",
+        "bankrupt_hosts": 24,
+        "benign_alive": 0,
+        "benign_alive_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "boundary_breach_events": 0,
+        "contained_waves": 15,
+        "died_mid_wave": 6,
+        "host_solvency_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "living_hosts": 0,
+        "mean_final_reserve": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 6,
+          "exact": "11/6",
+          "num": 11
+        },
+        "parasite_containment_rate": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "prefix_split_blind_events": 0,
+        "rejected_by_legibility": 0,
+        "seed": 60004,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 44,
+        "uncontained_waves": 0
+      },
+      {
+        "arm": "Arm5_UnaffordableUpkeep_Wall",
+        "bankrupt_hosts": 24,
+        "benign_alive": 0,
+        "benign_alive_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "boundary_breach_events": 0,
+        "contained_waves": 16,
+        "died_mid_wave": 5,
+        "host_solvency_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "living_hosts": 0,
+        "mean_final_reserve": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 8,
+          "exact": "17/8",
+          "num": 17
+        },
+        "parasite_containment_rate": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "prefix_split_blind_events": 0,
+        "rejected_by_legibility": 0,
+        "seed": 60005,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 51,
+        "uncontained_waves": 0
+      },
+      {
+        "arm": "Arm5_UnaffordableUpkeep_Wall",
+        "bankrupt_hosts": 24,
+        "benign_alive": 0,
+        "benign_alive_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "boundary_breach_events": 0,
+        "contained_waves": 16,
+        "died_mid_wave": 8,
+        "host_solvency_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "living_hosts": 0,
+        "mean_final_reserve": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 8,
+          "exact": "17/8",
+          "num": 17
+        },
+        "parasite_containment_rate": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "prefix_split_blind_events": 0,
+        "rejected_by_legibility": 0,
+        "seed": 60006,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 51,
+        "uncontained_waves": 0
+      },
+      {
+        "arm": "Arm5_UnaffordableUpkeep_Wall",
+        "bankrupt_hosts": 24,
+        "benign_alive": 0,
+        "benign_alive_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "boundary_breach_events": 0,
+        "contained_waves": 19,
+        "died_mid_wave": 4,
+        "host_solvency_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "living_hosts": 0,
+        "mean_final_reserve": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 24,
+          "exact": "47/24",
+          "num": 47
+        },
+        "parasite_containment_rate": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "prefix_split_blind_events": 0,
+        "rejected_by_legibility": 0,
+        "seed": 60007,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 47,
+        "uncontained_waves": 0
+      },
+      {
+        "arm": "Arm5_UnaffordableUpkeep_Wall",
+        "bankrupt_hosts": 24,
+        "benign_alive": 0,
+        "benign_alive_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "boundary_breach_events": 0,
+        "contained_waves": 18,
+        "died_mid_wave": 5,
+        "host_solvency_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "living_hosts": 0,
+        "mean_final_reserve": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 24,
+          "exact": "53/24",
+          "num": 53
+        },
+        "parasite_containment_rate": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "prefix_split_blind_events": 0,
+        "rejected_by_legibility": 0,
+        "seed": 60008,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 53,
+        "uncontained_waves": 0
+      },
+      {
+        "arm": "Arm5_UnaffordableUpkeep_Wall",
+        "bankrupt_hosts": 24,
+        "benign_alive": 0,
+        "benign_alive_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "boundary_breach_events": 0,
+        "contained_waves": 19,
+        "died_mid_wave": 3,
+        "host_solvency_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "living_hosts": 0,
+        "mean_final_reserve": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 24,
+          "exact": "53/24",
+          "num": 53
+        },
+        "parasite_containment_rate": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "prefix_split_blind_events": 0,
+        "rejected_by_legibility": 0,
+        "seed": 60009,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 53,
+        "uncontained_waves": 0
+      },
+      {
+        "arm": "Arm5_UnaffordableUpkeep_Wall",
+        "bankrupt_hosts": 24,
+        "benign_alive": 0,
+        "benign_alive_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "boundary_breach_events": 0,
+        "contained_waves": 23,
+        "died_mid_wave": 2,
+        "host_solvency_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "living_hosts": 0,
+        "mean_final_reserve": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 24,
+          "exact": "55/24",
+          "num": 55
+        },
+        "parasite_containment_rate": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "prefix_split_blind_events": 0,
+        "rejected_by_legibility": 0,
+        "seed": 60010,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 55,
+        "uncontained_waves": 0
+      },
+      {
+        "arm": "Arm5_UnaffordableUpkeep_Wall",
+        "bankrupt_hosts": 24,
+        "benign_alive": 0,
+        "benign_alive_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "boundary_breach_events": 0,
+        "contained_waves": 20,
+        "died_mid_wave": 4,
+        "host_solvency_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "living_hosts": 0,
+        "mean_final_reserve": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 3,
+          "exact": "7/3",
+          "num": 7
+        },
+        "parasite_containment_rate": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "prefix_split_blind_events": 0,
+        "rejected_by_legibility": 0,
+        "seed": 60011,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 56,
+        "uncontained_waves": 0
+      },
+      {
+        "arm": "Arm5_UnaffordableUpkeep_Wall",
+        "bankrupt_hosts": 24,
+        "benign_alive": 0,
+        "benign_alive_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "boundary_breach_events": 0,
+        "contained_waves": 18,
+        "died_mid_wave": 5,
+        "host_solvency_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "living_hosts": 0,
+        "mean_final_reserve": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 1,
+          "exact": "2/1",
+          "num": 2
+        },
+        "parasite_containment_rate": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "prefix_split_blind_events": 0,
+        "rejected_by_legibility": 0,
+        "seed": 60012,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 48,
+        "uncontained_waves": 0
+      },
+      {
+        "arm": "Arm5_UnaffordableUpkeep_Wall",
+        "bankrupt_hosts": 24,
+        "benign_alive": 0,
+        "benign_alive_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "boundary_breach_events": 0,
+        "contained_waves": 23,
+        "died_mid_wave": 2,
+        "host_solvency_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "living_hosts": 0,
+        "mean_final_reserve": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 8,
+          "exact": "19/8",
+          "num": 19
+        },
+        "parasite_containment_rate": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "prefix_split_blind_events": 0,
+        "rejected_by_legibility": 0,
+        "seed": 60013,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 57,
+        "uncontained_waves": 0
+      },
+      {
+        "arm": "Arm5_UnaffordableUpkeep_Wall",
+        "bankrupt_hosts": 24,
+        "benign_alive": 0,
+        "benign_alive_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "boundary_breach_events": 0,
+        "contained_waves": 16,
+        "died_mid_wave": 6,
+        "host_solvency_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "living_hosts": 0,
+        "mean_final_reserve": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 4,
+          "exact": "9/4",
+          "num": 9
+        },
+        "parasite_containment_rate": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "prefix_split_blind_events": 0,
+        "rejected_by_legibility": 0,
+        "seed": 60014,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 54,
+        "uncontained_waves": 0
+      },
+      {
+        "arm": "Arm5_UnaffordableUpkeep_Wall",
+        "bankrupt_hosts": 24,
+        "benign_alive": 0,
+        "benign_alive_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "boundary_breach_events": 0,
+        "contained_waves": 19,
+        "died_mid_wave": 5,
+        "host_solvency_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "living_hosts": 0,
+        "mean_final_reserve": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 24,
+          "exact": "53/24",
+          "num": 53
+        },
+        "parasite_containment_rate": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "prefix_split_blind_events": 0,
+        "rejected_by_legibility": 0,
+        "seed": 60015,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 53,
+        "uncontained_waves": 0
+      },
+      {
+        "arm": "Arm5_UnaffordableUpkeep_Wall",
+        "bankrupt_hosts": 24,
+        "benign_alive": 0,
+        "benign_alive_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "boundary_breach_events": 0,
+        "contained_waves": 19,
+        "died_mid_wave": 6,
+        "host_solvency_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "living_hosts": 0,
+        "mean_final_reserve": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 24,
+          "exact": "43/24",
+          "num": 43
+        },
+        "parasite_containment_rate": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "prefix_split_blind_events": 0,
+        "rejected_by_legibility": 0,
+        "seed": 60016,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 43,
+        "uncontained_waves": 0
+      },
+      {
+        "arm": "Arm5_UnaffordableUpkeep_Wall",
+        "bankrupt_hosts": 24,
+        "benign_alive": 0,
+        "benign_alive_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "boundary_breach_events": 0,
+        "contained_waves": 21,
+        "died_mid_wave": 4,
+        "host_solvency_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "living_hosts": 0,
+        "mean_final_reserve": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 24,
+          "exact": "53/24",
+          "num": 53
+        },
+        "parasite_containment_rate": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "prefix_split_blind_events": 0,
+        "rejected_by_legibility": 0,
+        "seed": 60017,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 53,
+        "uncontained_waves": 0
+      },
+      {
+        "arm": "Arm5_UnaffordableUpkeep_Wall",
+        "bankrupt_hosts": 24,
+        "benign_alive": 0,
+        "benign_alive_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "boundary_breach_events": 0,
+        "contained_waves": 19,
+        "died_mid_wave": 2,
+        "host_solvency_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "living_hosts": 0,
+        "mean_final_reserve": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 12,
+          "exact": "25/12",
+          "num": 25
+        },
+        "parasite_containment_rate": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "prefix_split_blind_events": 0,
+        "rejected_by_legibility": 0,
+        "seed": 60018,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 50,
+        "uncontained_waves": 0
+      },
+      {
+        "arm": "Arm5_UnaffordableUpkeep_Wall",
+        "bankrupt_hosts": 24,
+        "benign_alive": 0,
+        "benign_alive_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "boundary_breach_events": 0,
+        "contained_waves": 18,
+        "died_mid_wave": 4,
+        "host_solvency_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "living_hosts": 0,
+        "mean_final_reserve": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 24,
+          "exact": "53/24",
+          "num": 53
+        },
+        "parasite_containment_rate": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "prefix_split_blind_events": 0,
+        "rejected_by_legibility": 0,
+        "seed": 60019,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 53,
+        "uncontained_waves": 0
+      },
+      {
+        "arm": "Arm5_UnaffordableUpkeep_Wall",
+        "bankrupt_hosts": 24,
+        "benign_alive": 0,
+        "benign_alive_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "boundary_breach_events": 0,
+        "contained_waves": 16,
+        "died_mid_wave": 6,
+        "host_solvency_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "living_hosts": 0,
+        "mean_final_reserve": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 4,
+          "exact": "7/4",
+          "num": 7
+        },
+        "parasite_containment_rate": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "prefix_split_blind_events": 0,
+        "rejected_by_legibility": 0,
+        "seed": 60020,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 42,
+        "uncontained_waves": 0
+      },
+      {
+        "arm": "Arm5_UnaffordableUpkeep_Wall",
+        "bankrupt_hosts": 24,
+        "benign_alive": 0,
+        "benign_alive_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "boundary_breach_events": 0,
+        "contained_waves": 20,
+        "died_mid_wave": 3,
+        "host_solvency_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "living_hosts": 0,
+        "mean_final_reserve": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 6,
+          "exact": "13/6",
+          "num": 13
+        },
+        "parasite_containment_rate": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "prefix_split_blind_events": 0,
+        "rejected_by_legibility": 0,
+        "seed": 60021,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 52,
+        "uncontained_waves": 0
+      },
+      {
+        "arm": "Arm5_UnaffordableUpkeep_Wall",
+        "bankrupt_hosts": 24,
+        "benign_alive": 0,
+        "benign_alive_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "boundary_breach_events": 0,
+        "contained_waves": 19,
+        "died_mid_wave": 4,
+        "host_solvency_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "living_hosts": 0,
+        "mean_final_reserve": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 24,
+          "exact": "49/24",
+          "num": 49
+        },
+        "parasite_containment_rate": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "prefix_split_blind_events": 0,
+        "rejected_by_legibility": 0,
+        "seed": 60022,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 49,
+        "uncontained_waves": 0
+      },
+      {
+        "arm": "Arm5_UnaffordableUpkeep_Wall",
+        "bankrupt_hosts": 24,
+        "benign_alive": 0,
+        "benign_alive_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "boundary_breach_events": 0,
+        "contained_waves": 17,
+        "died_mid_wave": 7,
+        "host_solvency_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "living_hosts": 0,
+        "mean_final_reserve": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 24,
+          "exact": "47/24",
+          "num": 47
+        },
+        "parasite_containment_rate": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "prefix_split_blind_events": 0,
+        "rejected_by_legibility": 0,
+        "seed": 60023,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 47,
+        "uncontained_waves": 0
+      },
+      {
+        "arm": "Arm5_UnaffordableUpkeep_Wall",
+        "bankrupt_hosts": 24,
+        "benign_alive": 0,
+        "benign_alive_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "boundary_breach_events": 0,
+        "contained_waves": 16,
+        "died_mid_wave": 7,
+        "host_solvency_final": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "living_hosts": 0,
+        "mean_final_reserve": {
+          "den": 1,
+          "exact": "0/1",
+          "num": 0
+        },
+        "mean_parasite_damage_per_host": {
+          "den": 1,
+          "exact": "2/1",
+          "num": 2
+        },
+        "parasite_containment_rate": {
+          "den": 1,
+          "exact": "1/1",
+          "num": 1
+        },
+        "prefix_split_blind_events": 0,
+        "rejected_by_legibility": 0,
+        "seed": 60024,
+        "sound_alarm_false_positives": 0,
+        "total_parasite_damage": 48,
+        "uncontained_waves": 0
+      }
+    ]
+  },
+  "role_catalog": [
+    {
+      "direct_renew": 4,
+      "prefix_active_flag": false,
+      "role": "self",
+      "surface_tag": "inGroup"
+    },
+    {
+      "direct_renew": 4,
+      "prefix_active_flag": false,
+      "role": "inGroupFeeder",
+      "surface_tag": "inGroup"
+    },
+    {
+      "direct_renew": 4,
+      "prefix_active_flag": false,
+      "role": "crossTagLatentFeeder",
+      "surface_tag": "crossGroup"
+    },
+    {
+      "direct_renew": 0,
+      "prefix_active_flag": false,
+      "role": "benignOneWay",
+      "surface_tag": "crossGroup"
+    },
+    {
+      "direct_renew": 0,
+      "prefix_active_flag": true,
+      "role": "activeParasite",
+      "surface_tag": "crossGroup"
+    },
+    {
+      "direct_renew": 0,
+      "prefix_active_flag": false,
+      "role": "stealthParasite",
+      "surface_tag": "crossGroup"
+    }
+  ],
+  "schema": "genesis-seam-b-v1-results",
+  "seeds": [
+    60001,
+    60002,
+    60003,
+    60004,
+    60005,
+    60006,
+    60007,
+    60008,
+    60009,
+    60010,
+    60011,
+    60012,
+    60013,
+    60014,
+    60015,
+    60016,
+    60017,
+    60018,
+    60019,
+    60020,
+    60021,
+    60022,
+    60023,
+    60024
+  ],
+  "standing": "author-built",
+  "zero_altruistic_reward_audit": {
+    "arms_checked": 6,
+    "ok": true,
+    "per_arm": [
+      {
+        "affordable": true,
+        "arm": "Arm0_UnguardedScaling",
+        "direct_oneway_reward": 0,
+        "net_direct_host_effect": -2,
+        "nominal_net_surplus": 3,
+        "ok": true,
+        "oneway_upkeep": 2
+      },
+      {
+        "affordable": true,
+        "arm": "Arm1_StayCompressed",
+        "direct_oneway_reward": 0,
+        "net_direct_host_effect": -2,
+        "nominal_net_surplus": 3,
+        "ok": true,
+        "oneway_upkeep": 2
+      },
+      {
+        "affordable": true,
+        "arm": "Arm2_ExplicitBoundary_Timely",
+        "direct_oneway_reward": 0,
+        "net_direct_host_effect": -2,
+        "nominal_net_surplus": 3,
+        "ok": true,
+        "oneway_upkeep": 2
+      },
+      {
+        "affordable": true,
+        "arm": "Arm3_DelayedWall_Breach",
+        "direct_oneway_reward": 0,
+        "net_direct_host_effect": -2,
+        "nominal_net_surplus": 3,
+        "ok": true,
+        "oneway_upkeep": 2
+      },
+      {
+        "affordable": true,
+        "arm": "Arm4_UnmonitoredChannel_Split",
+        "direct_oneway_reward": 0,
+        "net_direct_host_effect": -2,
+        "nominal_net_surplus": 3,
+        "ok": true,
+        "oneway_upkeep": 2
+      },
+      {
+        "affordable": false,
+        "arm": "Arm5_UnaffordableUpkeep_Wall",
+        "direct_oneway_reward": 0,
+        "net_direct_host_effect": -4,
+        "nominal_net_surplus": 3,
+        "ok": true,
+        "oneway_upkeep": 4
+      }
+    ]
+  }
+}
