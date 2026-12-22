@@ -31,7 +31,7 @@ use super::bundle::{
     DerivedRuleSnapshot, GeneralBundle, ReadingClass, ReadingEntry, ReadingReport, VerifiedChapter,
 };
 use super::notation::{
-    collect_slots, fmt_gen_term, instantiate_template, EqJustification, GenBinder, GenLevel,
+    collect_slots, fmt_gen_term, free_idents, instantiate_template, EqJustification, GenBinder, GenLevel,
     GenTerm, NotationTable,
 };
 use super::parser::{parse_statement, split_statements, GenCtorDecl, ParseError, Stmt};
@@ -854,30 +854,9 @@ impl GeneralSession {
                     ));
                 }
             }
-            for p in &params {
-                if !used_slots.contains(p.as_str()) {
-                    return Err(GeneralError::new(
-                        "E-GEN-RULE",
-                        pos,
-                        format!(
-                            "推法「{}」声明了参数「{}」，但在展开式中未使用（禁止静默忽略参数）",
-                            name, p
-                        ),
-                    ));
-                }
-            }
+            // Audit the unreduced source for posited dependencies, even in dead code.
             let mut refs = BTreeSet::new();
-            collect_term_refs(b, &mut refs);
-            if !refs.contains(&theorem_dual.zh) && !refs.contains(&theorem_dual.en) {
-                return Err(GeneralError::new(
-                    "E-GEN-RULE",
-                    pos,
-                    format!(
-                        "推法「{}」声称依「{}」，但其展开式并未实际引用该已证律",
-                        name, theorem
-                    ),
-                ));
-            }
+            free_idents(b, &BTreeSet::new(), &mut refs);
             for r in &refs {
                 if let Some(ax) = self.find_posited_dep(prior_decls, r) {
                     let msg = if &ax == r {
@@ -892,6 +871,23 @@ impl GeneralSession {
                         )
                     };
                     return Err(GeneralError::new("E-GEN-RULE-UNPROVED", pos, msg));
+                }
+            }
+            let mut lowerer = self.build_lowerer(prior_decls)?;
+            let mut audit = TemplateUsage { lowerer: &mut lowerer, theorem: &theorem_dual, params: &params, bound: Vec::new() };
+            let used = audit.check(b).map_err(|e| GeneralError::new("E-GEN-RULE", pos, e))?;
+            if !used[0] {
+                return Err(GeneralError::new(
+                    "E-GEN-RULE", pos,
+                    format!("推法「{name}」的展开式化简后未引用所依律「{theorem}」"),
+                ));
+            }
+            for (p, live) in params.iter().zip(&used[1..]) {
+                if !live {
+                    return Err(GeneralError::new(
+                        "E-GEN-RULE", pos,
+                        format!("推法「{name}」的展开式化简后未使用参数「{p}」"),
+                    ));
                 }
             }
         } else if !params.is_empty() {
@@ -1620,8 +1616,48 @@ fn reload_wenz_ids(with_bootstrap: bool, src: &str, skin: Skin) -> R<Vec<(String
     Ok(out)
 }
 
-/// Check that every proposition-typed parameter of `(sig, body)` is actually
-/// referenced in `body` (G6: refuse premise-ignoring theorems as `推曰` rules).
+/// Mark telescope variables that survive reduction of this proof. Visit arguments
+/// and nested bodies too: reducing only the outermost redex misses dead lets inside
+/// an application. Lambda annotations alone are not uses of a premise.
+fn mark_rule_uses(
+    sem: &mut Sem<'_>,
+    ctx: &mut Vec<Entry>,
+    term: &T,
+    used: &mut [bool],
+    depth: u32,
+) -> Result<(), String> {
+    let depth = deeper(depth)?;
+    let reduced = sem.whnf(ctx, term)?;
+    match &*reduced {
+        Tm::Var(i) => {
+            let idx = ctx.len().checked_sub(*i as usize + 1)
+                .ok_or_else(|| String::from("unbound variable in rule proof"))?;
+            if let Some(slot) = used.get_mut(idx) {
+                *slot = true;
+            }
+        }
+        Tm::App(f, arg) => {
+            mark_rule_uses(sem, ctx, f, used, depth)?;
+            mark_rule_uses(sem, ctx, arg, used, depth)?;
+        }
+        Tm::Lam(ty, body) | Tm::Pi(ty, body) | Tm::Fix(ty, body) => {
+            if matches!(&*reduced, Tm::Pi(..)) {
+                mark_rule_uses(sem, ctx, ty, used, depth)?;
+            }
+            ctx.push(Entry { ty: ty.clone(), val: None });
+            let result = mark_rule_uses(sem, ctx, body, used, depth);
+            ctx.pop();
+            result?;
+        }
+        Tm::Let(..) => return Err(String::from("unreduced let in rule proof")),
+        Tm::Sort(_) | Tm::Const(..) | Tm::Ctor(..) | Tm::Rec(..) | Tm::SelfInd => {}
+    }
+    Ok(())
+}
+
+/// G6 checks this proof modulo β/ζ, transparent δ and computable ι. An
+/// occurrence under an opaque constant is still a citation. This check cannot
+/// establish that every proof of the conclusion needs the premise.
 fn check_hypotheses_used(
     sem: &mut Sem<'_>,
     sig: &T,
@@ -1632,39 +1668,39 @@ fn check_hypotheses_used(
     let mut ctx: Vec<Entry> = Vec::new();
     let mut cur_sig = sig.clone();
     let mut cur_body = body.clone();
-    let mut param_idx = 0usize;
-    let mut hyp_count = 0usize;
-    loop {
-        let (dom, next_sig, next_body) = match (&*cur_sig, &*cur_body) {
-            (Tm::Pi(d, s2), Tm::Lam(_, b2)) => (d.clone(), s2.clone(), b2.clone()),
-            _ => break,
-        };
-        let is_prop = match sem.sort_of(&mut ctx, &dom) {
-            Ok(lvl) => level_is_always_zero(&lvl, &mut Fuel::new(1 << 20)).unwrap_or(false),
-            Err(_) => false,
-        };
-        if is_prop {
-            hyp_count += 1;
-            let used = has_var(&next_body, 0, 0, sem.steps())
-                .map_err(|e| GeneralError::new("E-GEN-RULE", pos, e))?;
-            if !used {
-                return Err(GeneralError::new(
-                    "E-GEN-RULE-UNUSED-HYP",
-                    pos,
-                    format!(
-                        "推法所依律「{}」的第 {} 个前提参数在证明体中从未被使用（G6 防伪前提推导）；请删去冗余前提或改用真正依赖前提的定理",
-                        theorem,
-                        param_idx + 1
-                    ),
-                ));
-            }
+    let mut hypotheses = Vec::new();
+    let audit_error = |e| GeneralError::new("E-GEN-RULE", pos, e);
+    let mut fuel = Fuel::new(1 << 20);
+    // A transparent type alias can hide a premise in the remaining telescope.
+    while let Tm::Pi(dom, next_sig) = &*sem.whnf(&ctx, &cur_sig).map_err(audit_error)? {
+        let level = sem.sort_of(&mut ctx, dom).map_err(audit_error)?;
+        if level_is_always_zero(&level, &mut fuel).map_err(|e| audit_error(format!("{e:?}")))? {
+            hypotheses.push(ctx.len());
         }
-        ctx.push(Entry { ty: dom, val: None });
-        cur_sig = next_sig;
-        cur_body = next_body;
-        param_idx += 1;
+        // A function-valued proof may not have a syntactic lambda prefix.
+        let proof = sem.whnf(&ctx, &cur_body).map_err(audit_error)?;
+        cur_body = match &*proof {
+            Tm::Lam(_, body) => body.clone(),
+            _ => app(shift(&proof, 1, 0, 0, sem.steps()).map_err(audit_error)?, mk(Tm::Var(0))),
+        };
+        ctx.push(Entry { ty: dom.clone(), val: None });
+        cur_sig = next_sig.clone();
     }
-    Ok(hyp_count)
+    if hypotheses.is_empty() {
+        return Ok(0);
+    }
+    let mut used = vec![false; ctx.len()];
+    mark_rule_uses(sem, &mut ctx, &cur_body, &mut used, 0).map_err(audit_error)?;
+    for &idx in &hypotheses {
+        if !used[idx] {
+            return Err(GeneralError::new(
+                "E-GEN-RULE-UNUSED-HYP",
+                pos,
+                format!("推法所依律「{theorem}」的证明体化简后未引用第 {} 个参数（G6）", idx + 1),
+            ));
+        }
+    }
+    Ok(hypotheses.len())
 }
 
 // ------------------------------------------------------------ GenTerm -> Term Lowerer
@@ -5752,99 +5788,130 @@ fn collect_term_free_ast_refs(t: &Term, bound: &BTreeSet<String>, out: &mut BTre
     }
 }
 
-fn collect_term_refs(t: &GenTerm, out: &mut BTreeSet<String>) {
-    match t {
-        GenTerm::Ident(s) => {
-            out.insert(s.clone());
-        }
-        GenTerm::Inst { name, levels } => {
-            out.insert(name.clone());
-            for l in levels {
-                collect_level_refs(l, out);
-            }
-        }
-        GenTerm::Type(l) | GenTerm::Sort(l) => collect_level_refs(l, out),
-        GenTerm::Arrow { doms, cod } => {
-            for d in doms {
-                collect_term_refs(d, out);
-            }
-            collect_term_refs(cod, out);
-        }
-        GenTerm::Forall { binders, body } | GenTerm::Fun { binders, body } => {
-            for b in binders {
-                collect_term_refs(&b.ty, out);
-            }
-            collect_term_refs(body, out);
-        }
-        GenTerm::App { head, args } => {
-            collect_term_refs(head, out);
-            for a in args {
-                collect_term_refs(a, out);
-            }
-        }
-        GenTerm::Let { ty, val, body, .. } => {
-            collect_term_refs(ty, out);
-            collect_term_refs(val, out);
-            collect_term_refs(body, out);
-        }
-        GenTerm::Match { scrutinee, motive, arms } => {
-            collect_term_refs(scrutinee, out);
-            collect_term_refs(motive, out);
-            for arm in arms {
-                collect_term_refs(&arm.body, out);
-            }
-        }
-        GenTerm::Fix { ty, body, .. } => {
-            collect_term_refs(ty, out);
-            collect_term_refs(body, out);
-        }
-        GenTerm::InferType(e) | GenTerm::InferCtx(e) => collect_term_refs(e, out),
-        GenTerm::EqChain { start, steps } => {
-            collect_term_refs(start, out);
-            for st in steps {
-                collect_term_refs(&st.rhs, out);
-                match &st.justification {
-                    EqJustification::DefEq => {}
-                    EqJustification::Proof(pf) | EqJustification::SymProof(pf) => {
-                        collect_term_refs(pf, out);
-                    }
-                    EqJustification::Rewrite { eq, .. } => {
-                        collect_term_refs(eq, out);
-                    }
-                }
-            }
-        }
-        GenTerm::RuleCall { args, .. } => {
-            for a in args {
-                collect_term_refs(a, out);
-            }
-        }
-        GenTerm::Unpack { scrutinee, body, .. } => {
-            collect_term_refs(scrutinee, out);
-            collect_term_refs(body, out);
-        }
-        GenTerm::Construct(elems) => {
-            for e in elems {
-                collect_term_refs(e, out);
-            }
-        }
-        GenTerm::Rewrite { eq, body, .. } => {
-            collect_term_refs(eq, out);
-            collect_term_refs(body, out);
-        }
-        GenTerm::Prop | GenTerm::Slot(_) | GenTerm::Hole | GenTerm::Refl => {}
-    }
+/// Slots have no types until a call. For a registration-time *use* check only,
+/// give the declared theorem and each slot distinct free variables. Preserve
+/// lambda/let binding and visible helper applications so the proof walker can
+/// eliminate dead arguments. Other surface constructs are neutral containers;
+/// this projection is never submitted to the kernel or used as an expansion.
+struct TemplateUsage<'a, 'v> {
+    lowerer: &'a mut Lowerer<'v>,
+    theorem: &'a DualName,
+    params: &'a [String],
+    bound: Vec<String>,
 }
 
-fn collect_level_refs(l: &GenLevel, out: &mut BTreeSet<String>) {
-    match l {
-        GenLevel::Concrete(_) => {}
-        GenLevel::Succ(a) => collect_level_refs(a, out),
-        GenLevel::Max(a, b) | GenLevel::IMax(a, b) => {
-            collect_level_refs(a, out);
-            collect_level_refs(b, out);
+impl TemplateUsage<'_, '_> {
+    fn check(&mut self, template: &GenTerm) -> Result<Vec<bool>, String> {
+        let term = self.project(template, 0)?;
+        let mut used = vec![false; self.params.len() + 1];
+        let mut ctx = vec![Entry { ty: mk(Tm::Sort(Level::Zero)), val: None }; used.len()];
+        mark_rule_uses(&mut self.lowerer.sem, &mut ctx, &term, &mut used, 0)?;
+        Ok(used)
+    }
+
+    fn under(&mut self, names: &[String], body: &GenTerm, depth: u32) -> Result<T, String> {
+        let outer = self.bound.len();
+        self.bound.extend_from_slice(names);
+        let mut term = self.project(body, depth)?;
+        self.bound.truncate(outer);
+        for _ in names {
+            term = mk(Tm::Lam(mk(Tm::Sort(Level::Zero)), term));
         }
-        GenLevel::InferOf(e) | GenLevel::InferSortOf(e) => collect_term_refs(e, out),
+        Ok(term)
+    }
+
+    fn project(&mut self, t: &GenTerm, depth: u32) -> Result<T, String> {
+        self.lowerer.sem.tick()?;
+        let d = deeper(depth)?;
+        let neutral = || mk(Tm::Sort(Level::Zero));
+        let mut result = neutral();
+        match t {
+            GenTerm::Slot(s) => {
+                let i = self.params.iter().rev().position(|p| p == s)
+                    .ok_or_else(|| format!("undeclared slot {s}"))?;
+                result = mk(Tm::Var((self.bound.len() + i) as u32));
+            }
+            GenTerm::Ident(name) | GenTerm::Inst { name, .. } => {
+                if let Some(i) = self.bound.iter().rev().position(|n| n == name) {
+                    result = mk(Tm::Var(i as u32));
+                } else if self.theorem.is(name) {
+                    result = mk(Tm::Var((self.bound.len() + self.params.len()) as u32));
+                } else if let Some(LocalTarget::Item(g)) = self.lowerer.resolve(name) {
+                    let n = self.lowerer.sem.item(g)?.univ;
+                    let levels = (0..n).map(|i| Level::Param(i as u16)).collect();
+                    result = mk(Tm::Const(g, levels));
+                }
+            }
+            GenTerm::Let { name, val, body, .. } => {
+                let val = self.project(val, d)?;
+                result = app(self.under(core::slice::from_ref(name), body, d)?, val);
+            }
+            GenTerm::Fun { binders, body } => {
+                let names: Vec<_> = binders.iter().map(|b| b.name.clone()).collect();
+                result = self.under(&names, body, d)?;
+            }
+            GenTerm::App { head, args } => {
+                result = self.project(head, d)?;
+                let mut mask = match &**head {
+                    GenTerm::Ident(n) if !self.bound.contains(n) => self.lowerer.implicits.get(n).cloned(),
+                    _ => None,
+                }.unwrap_or_default().into_iter().peekable();
+                for arg in args {
+                    while mask.next_if_eq(&true).is_some() {
+                        result = app(result, neutral());
+                    }
+                    mask.next();
+                    result = app(result, self.project(arg, d)?);
+                }
+            }
+            GenTerm::Forall { binders, body } => {
+                let outer = self.bound.len();
+                let mut doms = Vec::new();
+                for b in binders {
+                    doms.push(self.project(&b.ty, d)?);
+                    self.bound.push(b.name.clone());
+                }
+                result = wrap_pi(&doms, self.project(body, d)?);
+                self.bound.truncate(outer);
+            }
+            GenTerm::Arrow { doms, cod } => {
+                for a in doms { result = app(result, self.project(a, d)?); }
+                result = app(result, self.project(cod, d)?);
+            }
+            GenTerm::Match { scrutinee, arms, .. } => {
+                result = app(result, self.project(scrutinee, d)?);
+                for arm in arms { result = app(result, self.under(&arm.binders, &arm.body, d)?); }
+            }
+            GenTerm::Fix { name, body, .. } => {
+                result = app(result, self.under(core::slice::from_ref(name), body, d)?);
+            }
+            GenTerm::EqChain { start, steps } => {
+                result = app(result, self.project(start, d)?);
+                for step in steps {
+                    result = app(result, self.project(&step.rhs, d)?);
+                    let proof = match &step.justification {
+                        EqJustification::DefEq => continue,
+                        EqJustification::Proof(p) | EqJustification::SymProof(p) => p,
+                        EqJustification::Rewrite { eq, .. } => eq,
+                    };
+                    result = app(result, self.project(proof, d)?);
+                }
+            }
+            GenTerm::RuleCall { args, .. } | GenTerm::Construct(args) => {
+                for a in args { result = app(result, self.project(a, d)?); }
+            }
+            GenTerm::Unpack { scrutinee, binders, body } => {
+                result = app(result, self.project(scrutinee, d)?);
+                result = app(result, self.under(binders, body, d)?);
+            }
+            GenTerm::Rewrite { eq, body, .. } => {
+                result = app(result, self.project(eq, d)?);
+                result = app(result, self.project(body, d)?);
+            }
+            GenTerm::Prop | GenTerm::Type(_) | GenTerm::Sort(_) | GenTerm::InferType(_)
+            | GenTerm::InferCtx(_) | GenTerm::Hole | GenTerm::Refl => {}
+        }
+        Ok(result)
     }
 }
 

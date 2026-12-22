@@ -596,7 +596,7 @@ fn collect_level_slots(l: &GenLevel, out: &mut BTreeSet<String>) {
 }
 
 /// Collect all free identifier names in `t` (for capture-avoiding substitution).
-fn free_idents(t: &GenTerm, bound: &BTreeSet<String>, out: &mut BTreeSet<String>) {
+pub(super) fn free_idents(t: &GenTerm, bound: &BTreeSet<String>, out: &mut BTreeSet<String>) {
     match t {
         GenTerm::Prop | GenTerm::Slot(_) | GenTerm::Hole | GenTerm::Refl => {}
         GenTerm::Type(l) | GenTerm::Sort(l) => free_idents_level(l, bound, out),

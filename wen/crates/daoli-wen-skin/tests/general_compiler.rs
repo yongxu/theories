@@ -666,6 +666,63 @@ fn golden_g6_rule_a1_ambiguity_cycles_overlap_nonretroactivity_and_unused_hyp() 
 }
 
 #[test]
+fn golden_g6_premise_must_survive_reduction_in_the_proof() {
+    // The old G6D counterexample with the same proof hidden under dead code.
+    // Each law is well-typed. Only its use as a derived rule must be refused.
+    for (extra, proof) in [
+        ("", "let tmp : 空 := h in (@ 同反 1) 数 n"),
+        ("", "(λ (tmp : 空) => (@ 同反 1) 数 n) h"),
+        ("", "(@ 同反 1) 数 (let tmp : 空 := h in n)"),
+        ("定义 discard (t : 空) (x : 数) : 数 := x。", "(@ 同反 1) 数 (discard h n)"),
+    ] {
+        let law = format!(
+            "篇 G6D。 引 通用记法。 {extra}
+             律曰 假借前提|ignores_hyp (n : 数) (h : 空) : n = n 证 := {proof}。"
+        );
+        compile_document(&law).expect("law itself must check");
+        let rule = format!("{law} 推曰 伪推 依 假借前提。");
+        assert_eq!(compile_document(&rule).unwrap_err().code, "E-GEN-RULE-UNUSED-HYP", "{proof}");
+    }
+
+    let alias = "篇 G6Alias。 引 通用记法。
+                 定义 可忽 (n : 数) : 理境 := 空 → (n = n)。
+                 律曰 别名引 (n : 数) : 可忽 n 证 := λ (h : 空) => (@ 同反 1) 数 n。
+                 推曰 假推 依 别名引。";
+    assert_eq!(compile_document(alias).unwrap_err().code, "E-GEN-RULE-UNUSED-HYP");
+
+    let mut session = GeneralSession::with_bootstrap().unwrap();
+    session.compile(
+        "篇 G6A。 引 通用记法。
+         律曰 真引 (P : 理境) (h : P) : P 证 := let tmp : P := h in (λ (q : P) => q) tmp。
+         律曰 空引 (P : 理境) (h : P) (q : P) : P 证 := let tmp : P := h in q。"
+    ).unwrap();
+    let err = session.compile("续篇 G6B。 推曰 伪推 依 空引。").unwrap_err();
+    assert_eq!(err.code, "E-GEN-RULE-UNUSED-HYP");
+    session.compile("续篇 G6C。 推曰 真推 依 真引。 定义 示例 : 数 := 0。").unwrap();
+}
+
+#[test]
+fn golden_g6_template_must_retain_theorem_and_arguments() {
+    let base = "篇 G6Template。 律曰 真引 (h : 空) : 空 证 := h。
+                定义 discard (t : 空) (x : 空) : 空 := x。";
+    for template in [
+        "let tmp : 空 := 真引 〔h〕 in (@ 同反 1) 数 〔n〕",
+        "(λ (tmp : 空) => (@ 同反 1) 数 〔n〕) (真引 〔h〕)",
+        "let tmp : 空 := 〔n〕 in 真引 〔h〕",
+        "(λ (tmp : 空) => 真引 〔h〕) 〔n〕",
+        "discard (真引 〔h〕) 〔n〕",
+        "let 真引 : 空 := 〔h〕 in discard 〔n〕 真引",
+    ] {
+        let rule = format!("{base} 推曰 伪推 依 真引 (h,n) := {template}。");
+        assert_eq!(compile_document(&rule).unwrap_err().code, "E-GEN-RULE", "{template}");
+    }
+    let valid = format!("{base}
+        推曰 真推 依 真引 (h) := let tmp : 空 := 真引 〔h〕 in (λ (q : 空) => q) tmp。
+        律曰 引用 (h : 空) : 空 证 := 推 真推(h)。");
+    compile_document(&valid).expect("live alias through let and lambda");
+}
+
+#[test]
 fn golden_g7_independent_authors_definition_comparison() {
     // G7: Distinguish (a) universal definitional equivalence, (b) agreed on tested
     // sample inputs only (NOT proved equivalent everywhere), and (c) witnessed divergence!

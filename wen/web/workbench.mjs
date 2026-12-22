@@ -389,7 +389,7 @@ function renderWenBundle(data) {
   setGlobalPreviewBadge(`已检 · ${chapters.length} 篇 (wen-general-bundle/v1)`, 'ok');
 }
 
-function renderWenCompare(data) {
+export function renderWenCompare(data) {
   $('wen-raw-json').textContent = JSON.stringify(data, null, 2);
   const badges = $('wen-diff-badges');
   const list = $('wen-diff-list');
@@ -417,7 +417,7 @@ function renderWenCompare(data) {
       el(
         'div',
         { class: 'wb-row is-bad' },
-        '检测到 G2 表面漂移：甲/乙 FaceId 与 RootId 完全相同，但记法/定读/推法约定不同！',
+        '检测到 G2 表面漂移。两稿的 FaceId 与 RootId 完全相同，表面约定不同。',
       ),
     );
   }
@@ -425,11 +425,16 @@ function renderWenCompare(data) {
     ...(data.notation_diffs || []),
     ...(data.precedence_diffs || []),
     ...(data.rule_diffs || []),
+    ...(data.implicit_diffs || []),
+    ...(data.import_diffs || []),
   ];
   for (const d of diffs) {
     list.append(el('div', { class: 'wb-row is-warn' }, d));
   }
-  if (!diffs.length && data.surface_conventions_equal) {
+  if (data.same_faces === false || data.same_roots === false) {
+    list.append(el('div', { class: 'wb-row is-warn' }, '两稿核指纹不同，请核对各篇的 FaceId 与 RootId。'));
+  } else if (data.same_faces === true && data.same_roots === true
+    && data.surface_conventions_equal === true && !diffs.length) {
     list.append(el('div', { class: 'wb-row is-ok' }, '表面约定与核指纹一致（未见 G2 漂移）'));
   }
   $('wen-status').textContent = data.kernel_identical_but_surface_divergent
@@ -858,4 +863,4 @@ function init() {
   probeAllWasms();
 }
 
-init();
+if (typeof document !== 'undefined') init();

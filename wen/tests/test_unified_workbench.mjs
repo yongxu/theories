@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { renderWenCompare } from '../web/workbench.mjs';
 import {
   instantiateBufferModule,
   scanZeroFloatWasm,
@@ -89,6 +90,15 @@ assert.equal(typeof ch.wall_bits, 'number');
 assert.equal(ch.wall_bits & 0xf0, 0, 'upper 4 wall bits must stay clear');
 assert.equal(ch.dual_edition_verified, true);
 
+// Op 1 must run the same derived-rule audit as the native compiler.
+const deadPremise = `
+篇 G6D。 引 通用记法。
+律曰 假借前提|ignores_hyp (n : 数) (h : 空) : n = n 证 := let tmp : 空 := h in (@ 同反 1) 数 n。
+`;
+assert.equal(callJson(1, { source: deadPremise }).ok, true);
+const rejectedRule = callJson(1, { source: deadPremise + '推曰 伪推 依 假借前提。' });
+assert.equal(rejectedRule.code, 'E-GEN-RULE-UNUSED-HYP', JSON.stringify(rejectedRule));
+
 // Op 2: compare_bundles (G2 drift even when FaceId & RootId match)
 const cmp = callJson(2, { source_a: draftA, source_b: draftB });
 assert.equal(cmp.ok, true, JSON.stringify(cmp));
@@ -99,6 +109,53 @@ assert.equal(cmp.surface_conventions_equal, false);
 assert.equal(cmp.kernel_identical_but_surface_divergent, true);
 assert.ok(Array.isArray(cmp.precedence_diffs) && cmp.precedence_diffs.length > 0);
 assert.notEqual(cmp.surface_conventions_sha256_a, cmp.surface_conventions_sha256_b);
+
+// Feed Op 2 into the actual comparison panel. A convention match alone says
+// nothing about a changed definition, and every returned difference should show.
+function comparisonRows(result) {
+  const nodes = new Map();
+  const makeNode = () => ({
+    children: [],
+    replaceChildren() { this.children = []; },
+    append(...children) { this.children.push(...children); },
+  });
+  globalThis.document = {
+    createElement: makeNode,
+    getElementById(id) {
+      if (!nodes.has(id)) nodes.set(id, makeNode());
+      return nodes.get(id);
+    },
+  };
+  try {
+    renderWenCompare(result);
+    return nodes.get('wen-diff-list').children;
+  } finally {
+    delete globalThis.document;
+  }
+}
+const changed = callJson(2, { source_a: draftA, source_b: draftA.replace('f (g (f x))', 'f (g x)') });
+assert.equal(changed.surface_conventions_equal, true);
+assert.equal(changed.same_roots, false);
+const changedRows = comparisonRows(changed);
+assert.ok(changedRows.some((row) => row.textContent.includes('核指纹不同')));
+assert.ok(changedRows.every((row) => !row.className.includes('is-ok')));
+const law = '篇 G2。 律曰 getP (P : 理境) (h : P) (q : P) : P 证 := ';
+const changedProof = callJson(2, { source_a: law + 'h。', source_b: law + 'q。' });
+assert.equal(changedProof.same_faces, true);
+assert.equal(changedProof.same_roots, false);
+assert.equal(changedProof.surface_conventions_equal, true);
+assert.ok(comparisonRows(changedProof).every((row) => !row.className.includes('is-ok')));
+const identical = callJson(2, { source_a: draftA, source_b: draftA });
+assert.ok(comparisonRows(identical).some((row) => row.className.includes('is-ok')));
+const explicit = '篇 G2。 定义 idfn (A : Type 0) (x : A) : A := x。';
+const implicit = '篇 G2。 引 通用记法。 定义 idfn {A : Type 0} (x : A) : A := x。';
+const drift = callJson(2, { source_a: explicit, source_b: implicit });
+assert.equal(drift.kernel_identical_but_surface_divergent, true);
+assert.ok(drift.implicit_diffs.length && drift.import_diffs.length);
+const driftRows = comparisonRows(drift);
+for (const diff of [...drift.implicit_diffs, ...drift.import_diffs]) {
+  assert.ok(driftRows.some((row) => row.textContent === diff), diff);
+}
 
 // Op 3: compare_definitions (AgreedOnSamplesOnly -> "WEI", never "DING" or "QUE")
 const g7Doc = `
