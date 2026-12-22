@@ -1,7 +1,7 @@
 {
   "schema": "nanoda-fourth-kernel-receipt/v1",
-  "generated_at_utc": "2026-12-22T04:28:24Z",
-  "base_commit": "8ff1d77915d118ca2bd404fed00bdc707200bb6d",
+  "generated_at_utc": "2026-12-22T06:55:08Z",
+  "base_commit": "11ab451c641d67d20d8336fcb33b2b640da1d46e",
   "checker": "nanoda_bin",
   "checker_path": "/Users/ren/.local/bin/nanoda_bin",
   "checker_version": "nanoda_bin 0.4.33",
@@ -13,28 +13,28 @@
   "permitted_axioms": [],
   "unpermitted_axiom_hard_error": true,
   "modules_checked": 4,
-  "total_checked_declarations": 15663,
+  "total_checked_declarations": 15716,
   "all_zero_axioms": true,
   "all_returncode_zero": true,
   "results": [
     {
       "target": "Dao.Core.WenSemantics.XingUnifiedMeta",
       "source_path": "formal/Dao/Core/WenSemantics/XingUnifiedMeta.lean",
-      "source_sha256": "946950579a6f61004d950cbe4c1fdd481c354ff96cf8027bc2a735a7f7b01d0b",
+      "source_sha256": "553aa0ac54642699d2004e9a673b67e71fd3d554c8ca90aeb7b3b808fa37aa87",
       "export_mode": "all_owned_declarations",
-      "export_roots_count": 1199,
-      "owned_declarations_count": 1199,
-      "exported_declaration_blocks": 2212,
-      "checked_declarations_count": 2212,
-      "export_bytes": 49566174,
-      "export_sha256": "d8fad44906581b12b015b2efee45324f1633fb0ab52cb83e099fef75b91df3ac",
+      "export_roots_count": 1246,
+      "owned_declarations_count": 1246,
+      "exported_declaration_blocks": 2265,
+      "checked_declarations_count": 2265,
+      "export_bytes": 49667431,
+      "export_sha256": "4960487e9a2031db86cb4158f3b6ac7f4e2199f0495be70347cc9602bdc0ae79",
       "permitted_axioms": [],
       "axioms_observed": [],
       "sorry_count": 0,
       "returncode": 0,
-      "elapsed_ms": 7095,
-      "stdout_summary": "Checked 2212 declarations with no errors",
-      "entry_digest_sha256": "8cf022fcf0efee481434cd55581838eb2e8fc335d29fa82bcfdec2f351d3ad27"
+      "elapsed_ms": 1131,
+      "stdout_summary": "Checked 2265 declarations with no errors",
+      "entry_digest_sha256": "76a39c267c22dd83e17cc022d2063cad25623a912ae41d94464500d9407a5df9"
     },
     {
       "target": "Dao.Core.WenSemantics.GradableScaleDrift",
@@ -95,5 +95,5 @@
     }
   ],
   "statement_fidelity_note": "nanoda_bin independently verifies proof-object type-checking soundness and strict zero-axiom closure (permitted_axioms=[], unpermitted_axiom_hard_error=true) over the lean4export v3.1.0 NDJSON declaration cones ONLY. It does NOT establish prose-to-statement fidelity, empirical validity, or cross-language AST equivalence (which are audited separately by check_xing_lean_rust_parity.py and statement review).",
-  "receipt_digest_sha256": "9dbd298fe52a645c6a406e5ca5bb5a7c94d554bce1709ff9ae6bc329fea37194"
+  "receipt_digest_sha256": "2548514e3e8bc30638aff33ea6fb52c5d8e814bc1db22f9458b3aab15ac09236"
 }
