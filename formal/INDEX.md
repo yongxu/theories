@@ -8,9 +8,9 @@
 
 ## Summary
 
-- Total `.lean` files under `formal/Dao/`: `272`
-- Axiom tiers: `183` strict `#[]`, `0` legacy `.injEq` exempt, `80` Mathlib 3-ax, `1` quarantined strict `#[]`
-- Lifecycle tiers: `94` `spine`, `170` `extension`, `1` `quarantined`, `7` `tooling`
+- Total `.lean` files under `formal/Dao/`: `273`
+- Axiom tiers: `184` strict `#[]`, `0` legacy `.injEq` exempt, `80` Mathlib 3-ax, `1` quarantined strict `#[]`
+- Lifecycle tiers: `95` `spine`, `170` `extension`, `1` `quarantined`, `7` `tooling`
 - Status headers (`STATUS YYYY-MM-DD`): `10` `retracted`, `6` `narrowed`
 - External pins: `10` `pilot-v2 frozen`, `19` `bridge-pinned`
 - Declaration-level contracts (`[[declaration_contracts]]`): `43`
@@ -99,6 +99,7 @@
 | [`Dao.Core.Structure.OpenCarrierDynamics`](Dao/Core/Structure/OpenCarrierDynamics.lean) | R0 Core | Structure | 0-ax strict `#[]` | — | spine | — |
 | [`Dao.Core.Structure.OrderAndCycles`](Dao/Core/Structure/OrderAndCycles.lean) | R0 Core | Structure | 0-ax strict `#[]` | — | spine | `bridge-pinned` |
 | [`Dao.Core.Structure.SelfReferenceBoundary`](Dao/Core/Structure/SelfReferenceBoundary.lean) | R0 Core | Structure | 0-ax strict `#[]` | — | spine | — |
+| [`Dao.Core.Structure.SpineBus`](Dao/Core/Structure/SpineBus.lean) | R0 Core | Structure | 0-ax strict `#[]` | — | spine | — |
 | [`Dao.Core.Structure.SurgicalIntervention`](Dao/Core/Structure/SurgicalIntervention.lean) | R0 Core | Structure | 0-ax strict `#[]` | 1× `spine_api` | spine | `bridge-pinned` |
 | [`Dao.Core.Structure.SymmetryComposition`](Dao/Core/Structure/SymmetryComposition.lean) | R0 Core | Structure | 0-ax strict `#[]` | — | spine | — |
 | [`Dao.Core.Structure.TransformDynamicsBridge`](Dao/Core/Structure/TransformDynamicsBridge.lean) | R0 Core | Structure | 0-ax strict `#[]` | — | spine | — |

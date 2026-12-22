@@ -21,6 +21,7 @@ import Dao.Core.Structure.MacroUnit
 import Dao.Core.Structure.OpenCarrierDynamics
 import Dao.Core.Structure.OrderAndCycles
 import Dao.Core.Structure.SelfReferenceBoundary
+import Dao.Core.Structure.SpineBus
 import Dao.Core.Structure.SurgicalIntervention
 import Dao.Core.Structure.SymmetryComposition
 import Dao.Core.Structure.TransformDynamicsBridge
