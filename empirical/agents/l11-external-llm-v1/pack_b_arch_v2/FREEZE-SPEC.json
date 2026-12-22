@@ -1,0 +1,13 @@
+{
+  "locked_sha256": {
+    "PROTOCOL.md": "0569aafcdb49ce8e7d7c78866b13982179ee8be52ea603d6c1105cef34cab1ee",
+    "audit_pack_b_v2_gate0.py": "a309d055455a46574054d8683a740a11453c0e40a203fe3ea938fa18410da946",
+    "gate0_receipt.json": "8cca8c7de4c776b5fe52055be74c03c62af5202b4b93bb75660034627b9daccd",
+    "generator_pack_b_v2.py": "c1633b5f4b3039b16eb89de3c3d718b260f1baf971b650d009c59afa1229cc4b",
+    "run_pack_b_v2.py": "b3f5af8daf2762bd1c13502952ea3eddce1188e2fd1b6cbf3d7123030625decd",
+    "score_pack_b_v2.py": "dbf19e0187e3b9fec16cea2eab8eb537a9096067576236aa33b4ef4371275694",
+    "test_pack_b_v2.py": "acf9f5bbb38ab77b44f378fbde9a85fa9d7dd33d49cf89ea63698c69962c6d2a"
+  },
+  "schema": "L11-PACK-B-V2-FREEZE-SPEC",
+  "status": "FROZEN_PRE_LIVE_RUNS"
+}

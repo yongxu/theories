@@ -3,22 +3,23 @@
     "pack_a": "2.27547134",
     "pack_a_cal": "0.02510790",
     "pack_b": "0.17734080",
+    "pack_b_v2": "0.14237995",
     "smoke": "0.00011165"
   },
   "by_provider_model_usd": {
     "gemini:gemini-3.5-flash-lite": "0.01291745",
-    "openai:gpt-4o-mini": "0.61299345",
-    "openrouter:deepseek/deepseek-chat-v3-0324": "1.28393459",
-    "openrouter:google/gemini-2.5-flash-lite": "0.56818620"
+    "openai:gpt-4o-mini": "0.64940910",
+    "openrouter:deepseek/deepseek-chat-v3-0324": "1.35995939",
+    "openrouter:google/gemini-2.5-flash-lite": "0.59812570"
   },
   "calls_by_provider_model": {
     "gemini:gemini-3.5-flash-lite": 23,
-    "openai:gpt-4o-mini": 4926,
-    "openrouter:deepseek/deepseek-chat-v3-0324": 4969,
-    "openrouter:google/gemini-2.5-flash-lite": 4662
+    "openai:gpt-4o-mini": 5598,
+    "openrouter:deepseek/deepseek-chat-v3-0324": 5641,
+    "openrouter:google/gemini-2.5-flash-lite": 5334
   },
   "hard_stop_usd": "18.00000000",
-  "inline_json_mode_probe_note": "3 tiny inline smoke calls (< $0.0001 USD total) verified response_format={'type':'json_object'} across openai:gpt-4o-mini, openrouter:google/gemini-2.5-flash-lite, and openrouter:deepseek/deepseek-chat-v3-0324 prior to launching Pack B and full Pack A.",
-  "total_calls": 14580,
-  "total_usd": "2.47803169"
+  "inline_json_mode_probe_note": "3 tiny inline smoke calls (< $0.0001 USD total) verified response_format={'type':'json_object'} across openai:gpt-4o-mini, openrouter:google/gemini-2.5-flash-lite, and openrouter:deepseek/deepseek-chat-v3-0324 prior to launching Pack B v1 and full Pack A.",
+  "total_calls": 16596,
+  "total_usd": "2.62041164"
 }

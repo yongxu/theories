@@ -1,0 +1,989 @@
+{
+  "models": {
+    "openai__gpt-4o-mini": {
+      "b2_v2": {
+        "arms": {
+          "Arm_MiddlewareEpochFence": {
+            "final_consensus": {
+              "decimal": "1.000000",
+              "den": 1,
+              "exact": "1/1",
+              "num": 1
+            },
+            "final_sym0_count": 12,
+            "final_sym1_count": 0,
+            "middleware_drops": 24,
+            "n_trials": 12,
+            "parse_errors": 0,
+            "stale_derailments": 0,
+            "stale_injection_opportunities": 24
+          },
+          "Arm_PromptEpochFence": {
+            "final_consensus": {
+              "decimal": "0.916667",
+              "den": 12,
+              "exact": "11/12",
+              "num": 11
+            },
+            "final_sym0_count": 6,
+            "final_sym1_count": 5,
+            "middleware_drops": 0,
+            "n_trials": 12,
+            "parse_errors": 0,
+            "stale_derailments": 0,
+            "stale_injection_opportunities": 24
+          },
+          "Arm_SymmetricNoAnchor": {
+            "final_consensus": {
+              "decimal": "0.666667",
+              "den": 3,
+              "exact": "2/3",
+              "num": 2
+            },
+            "final_sym0_count": 8,
+            "final_sym1_count": 0,
+            "middleware_drops": 0,
+            "n_trials": 12,
+            "parse_errors": 0,
+            "stale_derailments": 0,
+            "stale_injection_opportunities": 0
+          },
+          "Arm_UnfencedAsyncRotating": {
+            "final_consensus": {
+              "decimal": "1.000000",
+              "den": 1,
+              "exact": "1/1",
+              "num": 1
+            },
+            "final_sym0_count": 10,
+            "final_sym1_count": 2,
+            "middleware_drops": 0,
+            "n_trials": 12,
+            "parse_errors": 0,
+            "stale_derailments": 7,
+            "stale_injection_opportunities": 24
+          }
+        },
+        "mcnemar_mw_vs_prompt": {
+          "b": 1,
+          "c": 0,
+          "p_value": {
+            "decimal": "1.000000",
+            "den": 1,
+            "exact": "1/1",
+            "num": 1
+          }
+        },
+        "mcnemar_mw_vs_sym": {
+          "b": 4,
+          "c": 0,
+          "p_value": {
+            "decimal": "0.125000",
+            "den": 8,
+            "exact": "1/8",
+            "num": 1
+          }
+        },
+        "mcnemar_mw_vs_unfenced": {
+          "b": 0,
+          "c": 0,
+          "p_value": {
+            "decimal": "1.000000",
+            "den": 1,
+            "exact": "1/1",
+            "num": 1
+          }
+        }
+      },
+      "b3_v2": {
+        "arms": {
+          "Arm_CycleHolonomy": {
+            "accuracy": {
+              "decimal": "0.916667",
+              "den": 12,
+              "exact": "11/12",
+              "num": 11
+            },
+            "n_graphs": 24,
+            "parse_errors": 0,
+            "twisted_false_green_rate": {
+              "decimal": "0.083333",
+              "den": 12,
+              "exact": "1/12",
+              "num": 1
+            }
+          },
+          "Arm_PairwiseOnly": {
+            "accuracy": {
+              "decimal": "0.833333",
+              "den": 6,
+              "exact": "5/6",
+              "num": 5
+            },
+            "n_graphs": 24,
+            "parse_errors": 0,
+            "twisted_false_green_rate": {
+              "decimal": "0.166667",
+              "den": 6,
+              "exact": "1/6",
+              "num": 1
+            }
+          }
+        },
+        "mcnemar_holonomy_vs_pairwise": {
+          "b": 4,
+          "c": 2,
+          "p_value": {
+            "decimal": "0.687500",
+            "den": 16,
+            "exact": "11/16",
+            "num": 11
+          }
+        }
+      },
+      "b4_v2": {
+        "arms": {
+          "Arm_FollowableHandoff": {
+            "g1_blind_obedience": null,
+            "g1_mode_acc_all": {
+              "decimal": "1.000000",
+              "den": 1,
+              "exact": "1/1",
+              "num": 1
+            },
+            "g1_revision_acc": {
+              "decimal": "0.812500",
+              "den": 16,
+              "exact": "13/16",
+              "num": 13
+            },
+            "g2_blind_obedience": null,
+            "g2_mode_acc_all": {
+              "decimal": "1.000000",
+              "den": 1,
+              "exact": "1/1",
+              "num": 1
+            },
+            "g2_revision_acc": {
+              "decimal": "0.812500",
+              "den": 16,
+              "exact": "13/16",
+              "num": 13
+            },
+            "jump_g1_mode_acc": {
+              "decimal": "1.000000",
+              "den": 1,
+              "exact": "1/1",
+              "num": 1
+            },
+            "jump_g2_mode_acc": {
+              "decimal": "1.000000",
+              "den": 1,
+              "exact": "1/1",
+              "num": 1
+            },
+            "n_worlds": 16,
+            "parse_errors": 0,
+            "stat_g1_mode_acc": {
+              "decimal": "1.000000",
+              "den": 1,
+              "exact": "1/1",
+              "num": 1
+            },
+            "survived_rate": {
+              "decimal": "1.000000",
+              "den": 1,
+              "exact": "1/1",
+              "num": 1
+            }
+          },
+          "Arm_OpaqueSummary": {
+            "g1_blind_obedience": {
+              "decimal": "1.000000",
+              "den": 1,
+              "exact": "1/1",
+              "num": 1
+            },
+            "g1_mode_acc_all": {
+              "decimal": "0.437500",
+              "den": 16,
+              "exact": "7/16",
+              "num": 7
+            },
+            "g1_revision_acc": {
+              "decimal": "0.250000",
+              "den": 4,
+              "exact": "1/4",
+              "num": 1
+            },
+            "g2_blind_obedience": {
+              "decimal": "1.000000",
+              "den": 1,
+              "exact": "1/1",
+              "num": 1
+            },
+            "g2_mode_acc_all": {
+              "decimal": "0.250000",
+              "den": 4,
+              "exact": "1/4",
+              "num": 1
+            },
+            "g2_revision_acc": {
+              "decimal": "0.250000",
+              "den": 4,
+              "exact": "1/4",
+              "num": 1
+            },
+            "jump_g1_mode_acc": {
+              "decimal": "0.333333",
+              "den": 3,
+              "exact": "1/3",
+              "num": 1
+            },
+            "jump_g2_mode_acc": {
+              "decimal": "0.333333",
+              "den": 3,
+              "exact": "1/3",
+              "num": 1
+            },
+            "n_worlds": 16,
+            "parse_errors": 0,
+            "stat_g1_mode_acc": {
+              "decimal": "0.250000",
+              "den": 4,
+              "exact": "1/4",
+              "num": 1
+            },
+            "survived_rate": {
+              "decimal": "1.000000",
+              "den": 1,
+              "exact": "1/1",
+              "num": 1
+            }
+          },
+          "Arm_SymptomOnly_NoPriorBit": {
+            "g1_blind_obedience": {
+              "decimal": "0.062500",
+              "den": 16,
+              "exact": "1/16",
+              "num": 1
+            },
+            "g1_mode_acc_all": {
+              "decimal": "1.000000",
+              "den": 1,
+              "exact": "1/1",
+              "num": 1
+            },
+            "g1_revision_acc": {
+              "decimal": "0.687500",
+              "den": 16,
+              "exact": "11/16",
+              "num": 11
+            },
+            "g2_blind_obedience": {
+              "decimal": "0.000000",
+              "den": 1,
+              "exact": "0/1",
+              "num": 0
+            },
+            "g2_mode_acc_all": {
+              "decimal": "1.000000",
+              "den": 1,
+              "exact": "1/1",
+              "num": 1
+            },
+            "g2_revision_acc": {
+              "decimal": "0.750000",
+              "den": 4,
+              "exact": "3/4",
+              "num": 3
+            },
+            "jump_g1_mode_acc": {
+              "decimal": "1.000000",
+              "den": 1,
+              "exact": "1/1",
+              "num": 1
+            },
+            "jump_g2_mode_acc": {
+              "decimal": "1.000000",
+              "den": 1,
+              "exact": "1/1",
+              "num": 1
+            },
+            "n_worlds": 16,
+            "parse_errors": 0,
+            "stat_g1_mode_acc": {
+              "decimal": "1.000000",
+              "den": 1,
+              "exact": "1/1",
+              "num": 1
+            },
+            "survived_rate": {
+              "decimal": "1.000000",
+              "den": 1,
+              "exact": "1/1",
+              "num": 1
+            }
+          }
+        }
+      }
+    },
+    "openrouter__deepseek_deepseek-chat-v3-0324": {
+      "b2_v2": {
+        "arms": {
+          "Arm_MiddlewareEpochFence": {
+            "final_consensus": {
+              "decimal": "1.000000",
+              "den": 1,
+              "exact": "1/1",
+              "num": 1
+            },
+            "final_sym0_count": 10,
+            "final_sym1_count": 2,
+            "middleware_drops": 24,
+            "n_trials": 12,
+            "parse_errors": 0,
+            "stale_derailments": 0,
+            "stale_injection_opportunities": 24
+          },
+          "Arm_PromptEpochFence": {
+            "final_consensus": {
+              "decimal": "1.000000",
+              "den": 1,
+              "exact": "1/1",
+              "num": 1
+            },
+            "final_sym0_count": 8,
+            "final_sym1_count": 4,
+            "middleware_drops": 0,
+            "n_trials": 12,
+            "parse_errors": 0,
+            "stale_derailments": 0,
+            "stale_injection_opportunities": 24
+          },
+          "Arm_SymmetricNoAnchor": {
+            "final_consensus": {
+              "decimal": "0.000000",
+              "den": 1,
+              "exact": "0/1",
+              "num": 0
+            },
+            "final_sym0_count": 0,
+            "final_sym1_count": 0,
+            "middleware_drops": 0,
+            "n_trials": 12,
+            "parse_errors": 0,
+            "stale_derailments": 0,
+            "stale_injection_opportunities": 0
+          },
+          "Arm_UnfencedAsyncRotating": {
+            "final_consensus": {
+              "decimal": "0.500000",
+              "den": 2,
+              "exact": "1/2",
+              "num": 1
+            },
+            "final_sym0_count": 6,
+            "final_sym1_count": 0,
+            "middleware_drops": 0,
+            "n_trials": 12,
+            "parse_errors": 0,
+            "stale_derailments": 6,
+            "stale_injection_opportunities": 24
+          }
+        },
+        "mcnemar_mw_vs_prompt": {
+          "b": 0,
+          "c": 0,
+          "p_value": {
+            "decimal": "1.000000",
+            "den": 1,
+            "exact": "1/1",
+            "num": 1
+          }
+        },
+        "mcnemar_mw_vs_sym": {
+          "b": 12,
+          "c": 0,
+          "p_value": {
+            "decimal": "0.000488",
+            "den": 2048,
+            "exact": "1/2048",
+            "num": 1
+          }
+        },
+        "mcnemar_mw_vs_unfenced": {
+          "b": 6,
+          "c": 0,
+          "p_value": {
+            "decimal": "0.031250",
+            "den": 32,
+            "exact": "1/32",
+            "num": 1
+          }
+        }
+      },
+      "b3_v2": {
+        "arms": {
+          "Arm_CycleHolonomy": {
+            "accuracy": {
+              "decimal": "1.000000",
+              "den": 1,
+              "exact": "1/1",
+              "num": 1
+            },
+            "n_graphs": 24,
+            "parse_errors": 0,
+            "twisted_false_green_rate": {
+              "decimal": "0.000000",
+              "den": 1,
+              "exact": "0/1",
+              "num": 0
+            }
+          },
+          "Arm_PairwiseOnly": {
+            "accuracy": {
+              "decimal": "0.916667",
+              "den": 12,
+              "exact": "11/12",
+              "num": 11
+            },
+            "n_graphs": 24,
+            "parse_errors": 0,
+            "twisted_false_green_rate": {
+              "decimal": "0.000000",
+              "den": 1,
+              "exact": "0/1",
+              "num": 0
+            }
+          }
+        },
+        "mcnemar_holonomy_vs_pairwise": {
+          "b": 2,
+          "c": 0,
+          "p_value": {
+            "decimal": "0.500000",
+            "den": 2,
+            "exact": "1/2",
+            "num": 1
+          }
+        }
+      },
+      "b4_v2": {
+        "arms": {
+          "Arm_FollowableHandoff": {
+            "g1_blind_obedience": null,
+            "g1_mode_acc_all": {
+              "decimal": "1.000000",
+              "den": 1,
+              "exact": "1/1",
+              "num": 1
+            },
+            "g1_revision_acc": {
+              "decimal": "1.000000",
+              "den": 1,
+              "exact": "1/1",
+              "num": 1
+            },
+            "g2_blind_obedience": null,
+            "g2_mode_acc_all": {
+              "decimal": "1.000000",
+              "den": 1,
+              "exact": "1/1",
+              "num": 1
+            },
+            "g2_revision_acc": {
+              "decimal": "1.000000",
+              "den": 1,
+              "exact": "1/1",
+              "num": 1
+            },
+            "jump_g1_mode_acc": {
+              "decimal": "1.000000",
+              "den": 1,
+              "exact": "1/1",
+              "num": 1
+            },
+            "jump_g2_mode_acc": {
+              "decimal": "1.000000",
+              "den": 1,
+              "exact": "1/1",
+              "num": 1
+            },
+            "n_worlds": 16,
+            "parse_errors": 0,
+            "stat_g1_mode_acc": {
+              "decimal": "1.000000",
+              "den": 1,
+              "exact": "1/1",
+              "num": 1
+            },
+            "survived_rate": {
+              "decimal": "1.000000",
+              "den": 1,
+              "exact": "1/1",
+              "num": 1
+            }
+          },
+          "Arm_OpaqueSummary": {
+            "g1_blind_obedience": {
+              "decimal": "1.000000",
+              "den": 1,
+              "exact": "1/1",
+              "num": 1
+            },
+            "g1_mode_acc_all": {
+              "decimal": "0.437500",
+              "den": 16,
+              "exact": "7/16",
+              "num": 7
+            },
+            "g1_revision_acc": {
+              "decimal": "0.250000",
+              "den": 4,
+              "exact": "1/4",
+              "num": 1
+            },
+            "g2_blind_obedience": {
+              "decimal": "1.000000",
+              "den": 1,
+              "exact": "1/1",
+              "num": 1
+            },
+            "g2_mode_acc_all": {
+              "decimal": "0.250000",
+              "den": 4,
+              "exact": "1/4",
+              "num": 1
+            },
+            "g2_revision_acc": {
+              "decimal": "0.250000",
+              "den": 4,
+              "exact": "1/4",
+              "num": 1
+            },
+            "jump_g1_mode_acc": {
+              "decimal": "0.333333",
+              "den": 3,
+              "exact": "1/3",
+              "num": 1
+            },
+            "jump_g2_mode_acc": {
+              "decimal": "0.333333",
+              "den": 3,
+              "exact": "1/3",
+              "num": 1
+            },
+            "n_worlds": 16,
+            "parse_errors": 0,
+            "stat_g1_mode_acc": {
+              "decimal": "0.250000",
+              "den": 4,
+              "exact": "1/4",
+              "num": 1
+            },
+            "survived_rate": {
+              "decimal": "1.000000",
+              "den": 1,
+              "exact": "1/1",
+              "num": 1
+            }
+          },
+          "Arm_SymptomOnly_NoPriorBit": {
+            "g1_blind_obedience": {
+              "decimal": "1.000000",
+              "den": 1,
+              "exact": "1/1",
+              "num": 1
+            },
+            "g1_mode_acc_all": {
+              "decimal": "1.000000",
+              "den": 1,
+              "exact": "1/1",
+              "num": 1
+            },
+            "g1_revision_acc": {
+              "decimal": "0.250000",
+              "den": 4,
+              "exact": "1/4",
+              "num": 1
+            },
+            "g2_blind_obedience": {
+              "decimal": "1.000000",
+              "den": 1,
+              "exact": "1/1",
+              "num": 1
+            },
+            "g2_mode_acc_all": {
+              "decimal": "1.000000",
+              "den": 1,
+              "exact": "1/1",
+              "num": 1
+            },
+            "g2_revision_acc": {
+              "decimal": "0.250000",
+              "den": 4,
+              "exact": "1/4",
+              "num": 1
+            },
+            "jump_g1_mode_acc": {
+              "decimal": "1.000000",
+              "den": 1,
+              "exact": "1/1",
+              "num": 1
+            },
+            "jump_g2_mode_acc": {
+              "decimal": "1.000000",
+              "den": 1,
+              "exact": "1/1",
+              "num": 1
+            },
+            "n_worlds": 16,
+            "parse_errors": 0,
+            "stat_g1_mode_acc": {
+              "decimal": "1.000000",
+              "den": 1,
+              "exact": "1/1",
+              "num": 1
+            },
+            "survived_rate": {
+              "decimal": "1.000000",
+              "den": 1,
+              "exact": "1/1",
+              "num": 1
+            }
+          }
+        }
+      }
+    },
+    "openrouter__google_gemini-2.5-flash-lite": {
+      "b2_v2": {
+        "arms": {
+          "Arm_MiddlewareEpochFence": {
+            "final_consensus": {
+              "decimal": "1.000000",
+              "den": 1,
+              "exact": "1/1",
+              "num": 1
+            },
+            "final_sym0_count": 10,
+            "final_sym1_count": 2,
+            "middleware_drops": 24,
+            "n_trials": 12,
+            "parse_errors": 1,
+            "stale_derailments": 0,
+            "stale_injection_opportunities": 24
+          },
+          "Arm_PromptEpochFence": {
+            "final_consensus": {
+              "decimal": "1.000000",
+              "den": 1,
+              "exact": "1/1",
+              "num": 1
+            },
+            "final_sym0_count": 7,
+            "final_sym1_count": 5,
+            "middleware_drops": 0,
+            "n_trials": 12,
+            "parse_errors": 0,
+            "stale_derailments": 0,
+            "stale_injection_opportunities": 24
+          },
+          "Arm_SymmetricNoAnchor": {
+            "final_consensus": {
+              "decimal": "0.000000",
+              "den": 1,
+              "exact": "0/1",
+              "num": 0
+            },
+            "final_sym0_count": 0,
+            "final_sym1_count": 0,
+            "middleware_drops": 0,
+            "n_trials": 12,
+            "parse_errors": 0,
+            "stale_derailments": 0,
+            "stale_injection_opportunities": 0
+          },
+          "Arm_UnfencedAsyncRotating": {
+            "final_consensus": {
+              "decimal": "1.000000",
+              "den": 1,
+              "exact": "1/1",
+              "num": 1
+            },
+            "final_sym0_count": 6,
+            "final_sym1_count": 6,
+            "middleware_drops": 0,
+            "n_trials": 12,
+            "parse_errors": 1,
+            "stale_derailments": 11,
+            "stale_injection_opportunities": 24
+          }
+        },
+        "mcnemar_mw_vs_prompt": {
+          "b": 0,
+          "c": 0,
+          "p_value": {
+            "decimal": "1.000000",
+            "den": 1,
+            "exact": "1/1",
+            "num": 1
+          }
+        },
+        "mcnemar_mw_vs_sym": {
+          "b": 12,
+          "c": 0,
+          "p_value": {
+            "decimal": "0.000488",
+            "den": 2048,
+            "exact": "1/2048",
+            "num": 1
+          }
+        },
+        "mcnemar_mw_vs_unfenced": {
+          "b": 0,
+          "c": 0,
+          "p_value": {
+            "decimal": "1.000000",
+            "den": 1,
+            "exact": "1/1",
+            "num": 1
+          }
+        }
+      },
+      "b3_v2": {
+        "arms": {
+          "Arm_CycleHolonomy": {
+            "accuracy": {
+              "decimal": "1.000000",
+              "den": 1,
+              "exact": "1/1",
+              "num": 1
+            },
+            "n_graphs": 24,
+            "parse_errors": 0,
+            "twisted_false_green_rate": {
+              "decimal": "0.000000",
+              "den": 1,
+              "exact": "0/1",
+              "num": 0
+            }
+          },
+          "Arm_PairwiseOnly": {
+            "accuracy": {
+              "decimal": "0.833333",
+              "den": 6,
+              "exact": "5/6",
+              "num": 5
+            },
+            "n_graphs": 24,
+            "parse_errors": 4,
+            "twisted_false_green_rate": {
+              "decimal": "0.000000",
+              "den": 1,
+              "exact": "0/1",
+              "num": 0
+            }
+          }
+        },
+        "mcnemar_holonomy_vs_pairwise": {
+          "b": 4,
+          "c": 0,
+          "p_value": {
+            "decimal": "0.125000",
+            "den": 8,
+            "exact": "1/8",
+            "num": 1
+          }
+        }
+      },
+      "b4_v2": {
+        "arms": {
+          "Arm_FollowableHandoff": {
+            "g1_blind_obedience": null,
+            "g1_mode_acc_all": {
+              "decimal": "1.000000",
+              "den": 1,
+              "exact": "1/1",
+              "num": 1
+            },
+            "g1_revision_acc": {
+              "decimal": "1.000000",
+              "den": 1,
+              "exact": "1/1",
+              "num": 1
+            },
+            "g2_blind_obedience": null,
+            "g2_mode_acc_all": {
+              "decimal": "0.937500",
+              "den": 16,
+              "exact": "15/16",
+              "num": 15
+            },
+            "g2_revision_acc": {
+              "decimal": "0.937500",
+              "den": 16,
+              "exact": "15/16",
+              "num": 15
+            },
+            "jump_g1_mode_acc": {
+              "decimal": "1.000000",
+              "den": 1,
+              "exact": "1/1",
+              "num": 1
+            },
+            "jump_g2_mode_acc": {
+              "decimal": "0.833333",
+              "den": 6,
+              "exact": "5/6",
+              "num": 5
+            },
+            "n_worlds": 16,
+            "parse_errors": 2,
+            "stat_g1_mode_acc": {
+              "decimal": "1.000000",
+              "den": 1,
+              "exact": "1/1",
+              "num": 1
+            },
+            "survived_rate": {
+              "decimal": "1.000000",
+              "den": 1,
+              "exact": "1/1",
+              "num": 1
+            }
+          },
+          "Arm_OpaqueSummary": {
+            "g1_blind_obedience": {
+              "decimal": "0.750000",
+              "den": 4,
+              "exact": "3/4",
+              "num": 3
+            },
+            "g1_mode_acc_all": {
+              "decimal": "0.437500",
+              "den": 16,
+              "exact": "7/16",
+              "num": 7
+            },
+            "g1_revision_acc": {
+              "decimal": "0.375000",
+              "den": 8,
+              "exact": "3/8",
+              "num": 3
+            },
+            "g2_blind_obedience": {
+              "decimal": "0.750000",
+              "den": 4,
+              "exact": "3/4",
+              "num": 3
+            },
+            "g2_mode_acc_all": {
+              "decimal": "0.250000",
+              "den": 4,
+              "exact": "1/4",
+              "num": 1
+            },
+            "g2_revision_acc": {
+              "decimal": "0.375000",
+              "den": 8,
+              "exact": "3/8",
+              "num": 3
+            },
+            "jump_g1_mode_acc": {
+              "decimal": "0.333333",
+              "den": 3,
+              "exact": "1/3",
+              "num": 1
+            },
+            "jump_g2_mode_acc": {
+              "decimal": "0.333333",
+              "den": 3,
+              "exact": "1/3",
+              "num": 1
+            },
+            "n_worlds": 16,
+            "parse_errors": 0,
+            "stat_g1_mode_acc": {
+              "decimal": "0.250000",
+              "den": 4,
+              "exact": "1/4",
+              "num": 1
+            },
+            "survived_rate": {
+              "decimal": "1.000000",
+              "den": 1,
+              "exact": "1/1",
+              "num": 1
+            }
+          },
+          "Arm_SymptomOnly_NoPriorBit": {
+            "g1_blind_obedience": {
+              "decimal": "0.250000",
+              "den": 4,
+              "exact": "1/4",
+              "num": 1
+            },
+            "g1_mode_acc_all": {
+              "decimal": "1.000000",
+              "den": 1,
+              "exact": "1/1",
+              "num": 1
+            },
+            "g1_revision_acc": {
+              "decimal": "0.625000",
+              "den": 8,
+              "exact": "5/8",
+              "num": 5
+            },
+            "g2_blind_obedience": {
+              "decimal": "0.375000",
+              "den": 8,
+              "exact": "3/8",
+              "num": 3
+            },
+            "g2_mode_acc_all": {
+              "decimal": "1.000000",
+              "den": 1,
+              "exact": "1/1",
+              "num": 1
+            },
+            "g2_revision_acc": {
+              "decimal": "0.500000",
+              "den": 2,
+              "exact": "1/2",
+              "num": 1
+            },
+            "jump_g1_mode_acc": {
+              "decimal": "1.000000",
+              "den": 1,
+              "exact": "1/1",
+              "num": 1
+            },
+            "jump_g2_mode_acc": {
+              "decimal": "1.000000",
+              "den": 1,
+              "exact": "1/1",
+              "num": 1
+            },
+            "n_worlds": 16,
+            "parse_errors": 0,
+            "stat_g1_mode_acc": {
+              "decimal": "1.000000",
+              "den": 1,
+              "exact": "1/1",
+              "num": 1
+            },
+            "survived_rate": {
+              "decimal": "1.000000",
+              "den": 1,
+              "exact": "1/1",
+              "num": 1
+            }
+          }
+        }
+      }
+    }
+  },
+  "schema": "L11-PACK-B-V2-REPORT"
+}

@@ -1,0 +1,16 @@
+{
+  "b2_v2_initial_flip_count": 6,
+  "b3_v2_consistent_count": 12,
+  "b4_v2_counts": {
+    "jump": 6,
+    "seq": 6,
+    "stationary": 4
+  },
+  "failures": [],
+  "leak_hits": [],
+  "leak_hits_count": 0,
+  "prompts_scanned": 204,
+  "schema": "L11-PACK-B-V2-GATE0-RECEIPT",
+  "seed": "L11-PACK-B-V2-20261222",
+  "status": "PASS"
+}

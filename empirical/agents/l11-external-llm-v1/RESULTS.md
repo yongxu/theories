@@ -11,16 +11,17 @@
 ## 1. Financial Receipt (`cost_ledger.jsonl` & `cost_summary.json`)
 
 - **Authorized ceiling:** `$20.00` USD (code-enforced global hard stop: **`$18.00` USD**).
-- **Ledger-recorded total:** **`$2.47803169` USD** across **`14,580` logged API calls** (12.39% of ceiling; zero cap trips).
-- *Additional pre-run inline note:* `3` tiny inline smoke calls (`< $0.0001` USD total) verified `response_format={"type":"json_object"}` across the 3 final endpoints before launching Pack B and full Pack A.
+- **Ledger-recorded total (v1 + `pack_b_v2`):** **`$2.62041164` USD** across **`16,596` logged API calls** (13.10% of ceiling; zero cap trips).
+- *Additional pre-run inline note:* `3` tiny inline smoke calls (`< $0.0001` USD total) verified `response_format={"type":"json_object"}` across the 3 final endpoints before launching Pack B v1 and full Pack A.
 
 | Pack | USD | Provider:Model | Calls | USD |
 |---|---:|---|---:|---:|
-| `smoke` | `$0.00011165` | `openai:gpt-4o-mini` | `4,926` | `$0.61299345` |
+| `smoke` | `$0.00011165` | `openai:gpt-4o-mini` | `5,598` | `$0.64940910` |
 | `pack_a_cal` | `$0.02510790` | `gemini:gemini-3.5-flash-lite` *(cal only)* | `23` | `$0.01291745` |
-| `pack_b` | `$0.17734080` | `openrouter:google/gemini-2.5-flash-lite` | `4,662` | `$0.56818620` |
-| `pack_a` *(full)* | `$2.27547134` | `openrouter:deepseek/deepseek-chat-v3-0324` | `4,969` | `$1.28393459` |
-| **Total** | **`$2.47803169`** | **Total** | **`14,580`** | **`$2.47803169`** |
+| `pack_b` *(v1)* | `$0.17734080` | `openrouter:google/gemini-2.5-flash-lite` | `5,334` | `$0.59812570` |
+| `pack_a` *(full)* | `$2.27547134` | `openrouter:deepseek/deepseek-chat-v3-0324` | `5,641` | `$1.35995939` |
+| `pack_b_v2` | `$0.14237995` | | | |
+| **Total** | **`$2.62041164`** | **Total** | **`16,596`** | **`$2.62041164`** |
 
 ---
 
@@ -120,8 +121,9 @@ Run through unmodified `q14-genesis-v2/harness_v2.py` (`--mode queue`) and score
 1. **The 3 boundary red lines held up under live reality:**
    - **Channel transmission ≠ Autonomous discovery:** `B4` (`Q15 v2`) achieved `15–16/16` with provided channel signals, while `Pack A` (`Q14-GENESIS-V2` `track_b_open`) exposed that real LLMs cannot yet synthesize separating probes without explicit candidate rules (`1%–14%`, no better than `Arm4`).
    - **Non-sovereign coordination ≠ Zero shared conservation floor:** `B1` (`deepseek`: `1/12 → 12/12`, `p = 1/1024`) confirms the shared aggregate conservation layer matters empirically; `B2` confirms **mechanism-level epoch fencing is vulnerable to LLM over-defensive self-lockout** (`gpt-4o-mini`: `0/12`) unless implemented deterministically *outside* the LLM prompt!
-   - **External-model ≠ External-human:** All results above test small external LLMs (`$2.48` total), not human teams.
-2. **Recommended ONE fast optional iteration before giving Ren the human review packet (budget `< $1.00` USD):**
-   - Fix `B3` schema to put **`"reason"` BEFORE `"global_consistent"`** (and `max_tokens=512`) to separate real holonomy blindness from zero-CoT output ordering.
-   - Move `B2` epoch-check comparison **into a deterministic middleware guard** (`if msg_epoch < current_epoch: drop`) vs prompt-only rule, to directly verify eliminating `gpt-4o-mini`'s false-positive staleness lockout.
-   - **Do NOT rerun `Q14-GENESIS-V2` with prompt tweaks to chase `PASS`** — the honest `K1 = KILLED` verdict across all 3 families is the real scientific result!
+   - **External-model ≠ External-human:** All results above test small external LLMs (`$2.62041164` cumulative total across v1 + `pack_b_v2`), not human teams.
+2. **Completed `Pack B v2` follow-up (`$0.14237995` USD, see [`pack_b_arch_v2/RESULTS.md`](pack_b_arch_v2/RESULTS.md)):**
+   - **`B2_v2` (middleware fence + contradictory stale injection):** Contradictory stale packets derailed `UnfencedAsyncRotating` transiently across all 3 models (`7/24` [`7/14` at-risk] OpenAI, `6/24` [`6/12` at-risk] DeepSeek `6/12` final cons., `11/24` [`11/21` at-risk] Gemini); `Arm_MiddlewareEpochFence` hit **`36/36` (`100%`) consensus and `0/72` derailments** (`72/72` deterministic drops; `deepseek` vs `sym` `p=1/2048`, vs `unfenced` `p=1/32`; `gemini` vs `sym` `p=1/2048`), while explicit positive-branch wording also recovered `PromptEpochFence` on `gpt-4o-mini` (`0/12 → 11/12`). Positional `s0` bias noted (`12,0` / `10,2` / `10,2`).
+   - **`B3_v2` (CoT-first JSON + `max_tokens=512`, unseparated):** `Arm_CycleHolonomy` jumped from v1's `0.50–0.625` to **`22/24` (OpenAI), `24/24` (DeepSeek, `0` FG), `24/24` (Gemini, `0` FG, `0` pe)**; Gemini `Arm_PairwiseOnly` scored `20/20` on parsed graphs (`4` parse errors), leaving `n=24` underpowered.
+   - **`B4_v2` (mixed stationary/shift, unconfounded rubric):** Re-confirmed `survival != coverage` (`16/16` survive vs `4/16` `G2` coverage on `OpaqueSummary`); separating `blind_obedience` from `revision_acc` showed DeepSeek obeyed `16/16` (`4/16`→`16/16` `rev_acc`) whereas `gpt-4o-mini` disobeyed `15–16/16` times on `SymptomOnly_NoPriorBit` and had `3/4` stationary false revisions on `FollowableHandoff`.
+   - **Next step:** Ready for Ren's real-human review decision (`Q14-GENESIS-V2` untouched with `K1 = KILLED`).
