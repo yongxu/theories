@@ -1,12 +1,13 @@
 use std::fs;
 use std::path::PathBuf;
 
+use daoli_wen_skin::classical::general::GeneralSession;
 use daoli_wen_skin::{parse_wenz, Skin};
 use daoli_wen_ti::sha256::Sha256;
 
 use daoli_wen_m0::{
-    hex32_lower, parse_receipt_json, EmpiricalReceipt, WorkspaceManifest, WorkspaceReceipt,
-    WorkspaceSource,
+    hex32_lower, parse_receipt_json, EmpiricalReceipt, WorkspaceGwenSource, WorkspaceManifest,
+    WorkspaceReceipt, WorkspaceSource,
 };
 
 use super::cli_parse::{
@@ -17,13 +18,16 @@ use super::cmd_m3::{cmd_workspace_gov_status, cmd_workspace_gov_step};
 
 pub(crate) fn cmd_workspace(args: &[String]) -> i32 {
     let Some((sub, rest)) = args.split_first() else {
-        eprintln!("error: workspace expects a subcommand: init | add-wenz | attach-receipt | status");
+        eprintln!(
+            "error: workspace expects a subcommand: init | add-wenz | add-gwen | attach-receipt | status"
+        );
         return 1;
     };
 
     match sub.as_str() {
         "init" => cmd_workspace_init(rest),
         "add-wenz" => cmd_workspace_add_wenz(rest),
+        "add-gwen" => cmd_workspace_add_gwen(rest),
         "attach-receipt" => cmd_workspace_attach_receipt(rest),
         "status" => cmd_workspace_status(rest),
         "gov-status" => cmd_workspace_gov_status(rest),
@@ -133,6 +137,65 @@ fn cmd_workspace_add_wenz(rest: &[String]) -> i32 {
     println!("status=ADDED_WENZ");
     println!("path={stored_path}");
     println!("sha256_hex={sha256_hex}");
+    0
+}
+
+fn cmd_workspace_add_gwen(rest: &[String]) -> i32 {
+    if rest.len() != 2 {
+        eprintln!("error: workspace add-gwen expects <ws.json> <file.gwen>");
+        return 1;
+    }
+    let ws_path = PathBuf::from(&rest[0]);
+    let gwen_path = PathBuf::from(&rest[1]);
+    let mut ws = match load_workspace_manifest(&ws_path) {
+        Ok(w) => w,
+        Err(e) => {
+            eprintln!("error: {e}");
+            return 1;
+        }
+    };
+    let bytes = match fs::read(&gwen_path) {
+        Ok(b) => b,
+        Err(e) => {
+            eprintln!("error: failed to read `{}`: {e}", gwen_path.display());
+            return 1;
+        }
+    };
+    let src = match String::from_utf8(bytes.clone()) {
+        Ok(s) => s,
+        Err(e) => {
+            eprintln!("error: `{}` is not valid UTF-8: {e}", gwen_path.display());
+            return 1;
+        }
+    };
+    let mut session = match GeneralSession::with_bootstrap() {
+        Ok(s) => s,
+        Err(e) => {
+            eprintln!("error: failed to initialize general session: {e:?}");
+            return 1;
+        }
+    };
+    let bundle = match session.compile(&src) {
+        Ok(b) => b,
+        Err(e) => {
+            eprintln!("error: invalid .gwen `{}`: {e:?}", gwen_path.display());
+            return 1;
+        }
+    };
+    let sha256_hex = hex32_lower(&Sha256::digest(&bytes));
+    let stored_path = store_path_for_workspace(&gwen_path);
+    ws.upsert_gwen_source(WorkspaceGwenSource {
+        path: stored_path.clone(),
+        sha256_hex: sha256_hex.clone(),
+    });
+    if let Err(e) = write_workspace_manifest(&ws_path, &ws) {
+        eprintln!("error: {e}");
+        return 1;
+    }
+    println!("status=ADDED_GWEN");
+    println!("path={stored_path}");
+    println!("sha256_hex={sha256_hex}");
+    println!("chapters={}", bundle.chapters.len());
     0
 }
 
@@ -265,6 +328,27 @@ fn cmd_workspace_status(rest: &[String]) -> i32 {
         source_entries.push((src, state, actual_hex));
     }
 
+    let mut gwen_entries = Vec::with_capacity(ws.gwen_sources.len());
+    for src in &ws.gwen_sources {
+        let resolved = resolve_ws_entry_path(&ws_path, &src.path);
+        let (state, actual_hex) = match fs::read(&resolved) {
+            Ok(bytes) => {
+                let actual = hex32_lower(&Sha256::digest(&bytes));
+                if actual == src.sha256_hex {
+                    ("OK", Some(actual))
+                } else {
+                    any_stale = true;
+                    ("STALE", Some(actual))
+                }
+            }
+            Err(_) => {
+                any_missing = true;
+                ("MISSING", None)
+            }
+        };
+        gwen_entries.push((src, state, actual_hex));
+    }
+
     let mut receipt_entries = Vec::with_capacity(ws.receipts.len());
     for rc in &ws.receipts {
         let resolved = resolve_ws_entry_path(&ws_path, &rc.path);
@@ -310,6 +394,21 @@ fn cmd_workspace_status(rest: &[String]) -> i32 {
                 )
             })
             .collect();
+        let gwen_json: Vec<String> = gwen_entries
+            .iter()
+            .map(|(src, state, actual)| {
+                let act = actual
+                    .as_deref()
+                    .map(json_str)
+                    .unwrap_or_else(|| "null".to_string());
+                format!(
+                    "{{\"path\":{},\"expected_sha256_hex\":{},\"actual_sha256_hex\":{act},\"status\":{}}}",
+                    json_str(&src.path),
+                    json_str(&src.sha256_hex),
+                    json_str(state)
+                )
+            })
+            .collect();
         let rc_json: Vec<String> = receipt_entries
             .iter()
             .map(|(rc, state, actual)| {
@@ -328,10 +427,11 @@ fn cmd_workspace_status(rest: &[String]) -> i32 {
             })
             .collect();
         println!(
-            "{{\"schema\":\"m0-workspace-status/v1\",\"overall_status\":{},\"bootstrap_included\":{},\"sources\":[{}],\"receipts\":[{}],\"retirements_count\":{},\"evolutions_count\":{}}}",
+            "{{\"schema\":\"m0-workspace-status/v1\",\"overall_status\":{},\"bootstrap_included\":{},\"sources\":[{}],\"gwen_sources\":[{}],\"receipts\":[{}],\"retirements_count\":{},\"evolutions_count\":{}}}",
             json_str(overall),
             ws.bootstrap_included,
             src_json.join(","),
+            gwen_json.join(","),
             rc_json.join(","),
             ws.retirements.len(),
             ws.evolutions.len()
@@ -343,6 +443,15 @@ fn cmd_workspace_status(rest: &[String]) -> i32 {
         for (src, state, actual) in &source_entries {
             println!(
                 "source status={state} path={} expected={} actual={}",
+                src.path,
+                src.sha256_hex,
+                actual.as_deref().unwrap_or("missing")
+            );
+        }
+        println!("gwen_sources={}", ws.gwen_sources.len());
+        for (src, state, actual) in &gwen_entries {
+            println!(
+                "gwen_source status={state} path={} expected={} actual={}",
                 src.path,
                 src.sha256_hex,
                 actual.as_deref().unwrap_or("missing")

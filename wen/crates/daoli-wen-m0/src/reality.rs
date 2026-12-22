@@ -22,6 +22,9 @@ use daoli_wen_dong::{
     Verdict, WenStore,
 };
 use daoli_wen_li::{WenLiLaw, Xing};
+use daoli_wen_skin::classical::general::{
+    GeneralBundle, GeneralError, GeneralSession, BOOTSTRAP_WENZ,
+};
 use daoli_wen_skin::{admit_source, unit_to_wenz, Skin, SkinError, SkinSideTable};
 use daoli_wen_ti::sha256::Sha256;
 use daoli_wen_ti::{Body, EpochState, FaceId, Fuel, RootId, Store, Wall};
@@ -51,6 +54,7 @@ pub enum EmpiricalReceipt {
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum RealityError {
     Skin(SkinError),
+    General(GeneralError),
     Dong(DongError),
     Refusal(Refusal),
     UnknownName(String),
@@ -59,6 +63,12 @@ pub enum RealityError {
 impl From<SkinError> for RealityError {
     fn from(e: SkinError) -> Self {
         RealityError::Skin(e)
+    }
+}
+
+impl From<GeneralError> for RealityError {
+    fn from(e: GeneralError) -> Self {
+        RealityError::General(e)
     }
 }
 
@@ -368,6 +378,31 @@ impl GroundedStore {
     ) -> Result<(), RealityError> {
         admit_source(&mut self.store, &mut self.names, source, skin, fuel)?;
         Ok(())
+    }
+
+    /// Compile `.gwen` (General Wen) source via [`GeneralSession::with_bootstrap`] and admit
+    /// `BOOTSTRAP_WENZ` once (if neither `"同"` nor `"数"` is already resolvable in `self.names`)
+    /// followed by each compiled chapter's `canonical_zh_wenz` with `Skin::Zh`.
+    pub fn admit_gwen(
+        &mut self,
+        source: &str,
+        fuel: &mut Fuel,
+    ) -> Result<GeneralBundle, RealityError> {
+        let mut session = GeneralSession::with_bootstrap()?;
+        let bundle = session.compile(source)?;
+        if self.names.item_by_name("同").is_none() && self.names.item_by_name("数").is_none() {
+            admit_source(&mut self.store, &mut self.names, BOOTSTRAP_WENZ, Skin::Zh, fuel)?;
+        }
+        for ch in &bundle.chapters {
+            admit_source(
+                &mut self.store,
+                &mut self.names,
+                &ch.canonical_zh_wenz,
+                Skin::Zh,
+                fuel,
+            )?;
+        }
+        Ok(bundle)
     }
 
     pub fn resolve(&self, name: &str) -> Result<ItemAt, RealityError> {

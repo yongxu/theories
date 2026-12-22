@@ -66,6 +66,6 @@ pub use stream::{
     WorldCell,
 };
 pub use workspace::{
-    WorkspaceError, WorkspaceEvolution, WorkspaceManifest, WorkspaceReceipt, WorkspaceRetirement,
-    WorkspaceSource, WORKSPACE_SCHEMA,
+    WorkspaceError, WorkspaceEvolution, WorkspaceGwenSource, WorkspaceManifest, WorkspaceReceipt,
+    WorkspaceRetirement, WorkspaceSource, WORKSPACE_SCHEMA,
 };

@@ -581,6 +581,7 @@ pub(crate) fn cmd_cut_gate(args: &[String]) -> i32 {
 
 pub(crate) fn cmd_ask(args: &[String]) -> i32 {
     let mut wenz_files: Vec<PathBuf> = Vec::new();
+    let mut gwen_files: Vec<PathBuf> = Vec::new();
     let mut workspace: Option<PathBuf> = None;
     let mut skin = Skin::Zh;
     let mut skin_set = false;
@@ -603,8 +604,8 @@ pub(crate) fn cmd_ask(args: &[String]) -> i32 {
                 json_out = true;
                 i += 1;
             }
-            flag @ ("--wenz" | "--workspace" | "--skin" | "--law" | "--split" | "--posit"
-            | "--receipt" | "--domain") => {
+            flag @ ("--wenz" | "--gwen" | "--workspace" | "--skin" | "--law" | "--split"
+            | "--posit" | "--receipt" | "--domain") => {
                 if i + 1 >= args.len() {
                     eprintln!("error: missing value for `{flag}`");
                     return 1;
@@ -612,6 +613,7 @@ pub(crate) fn cmd_ask(args: &[String]) -> i32 {
                 let val = &args[i + 1];
                 match flag {
                     "--wenz" => wenz_files.push(PathBuf::from(val)),
+                    "--gwen" => gwen_files.push(PathBuf::from(val)),
                     "--workspace" => {
                         if workspace.is_some() {
                             eprintln!("error: duplicate `--workspace`");
@@ -706,6 +708,7 @@ pub(crate) fn cmd_ask(args: &[String]) -> i32 {
     let mut engine = match load_engine(
         workspace.as_deref(),
         &wenz_files,
+        &gwen_files,
         skin,
         no_bootstrap,
         &receipts,
@@ -893,6 +896,7 @@ pub(crate) fn cmd_ask(args: &[String]) -> i32 {
 
 pub(crate) fn cmd_explain(args: &[String]) -> i32 {
     let mut wenz_files: Vec<PathBuf> = Vec::new();
+    let mut gwen_files: Vec<PathBuf> = Vec::new();
     let mut workspace: Option<PathBuf> = None;
     let mut skin = Skin::Zh;
     let mut skin_set = false;
@@ -914,7 +918,8 @@ pub(crate) fn cmd_explain(args: &[String]) -> i32 {
                 json_out = true;
                 i += 1;
             }
-            flag @ ("--wenz" | "--workspace" | "--skin" | "--item" | "--split" | "--render") => {
+            flag @ ("--wenz" | "--gwen" | "--workspace" | "--skin" | "--item" | "--split"
+            | "--render") => {
                 if i + 1 >= args.len() {
                     eprintln!("error: missing value for `{flag}`");
                     return 1;
@@ -922,6 +927,7 @@ pub(crate) fn cmd_explain(args: &[String]) -> i32 {
                 let val = &args[i + 1];
                 match flag {
                     "--wenz" => wenz_files.push(PathBuf::from(val)),
+                    "--gwen" => gwen_files.push(PathBuf::from(val)),
                     "--workspace" => {
                         if workspace.is_some() {
                             eprintln!("error: duplicate `--workspace`");
@@ -1000,6 +1006,7 @@ pub(crate) fn cmd_explain(args: &[String]) -> i32 {
     let mut engine = match load_engine(
         workspace.as_deref(),
         &wenz_files,
+        &gwen_files,
         skin,
         no_bootstrap,
         &[],
@@ -1113,6 +1120,7 @@ pub(crate) fn cmd_explain(args: &[String]) -> i32 {
 
 pub(crate) fn cmd_evolve(args: &[String]) -> i32 {
     let mut wenz_files: Vec<PathBuf> = Vec::new();
+    let mut gwen_files: Vec<PathBuf> = Vec::new();
     let mut workspace: Option<PathBuf> = None;
     let mut skin = Skin::Zh;
     let mut skin_set = false;
@@ -1136,8 +1144,8 @@ pub(crate) fn cmd_evolve(args: &[String]) -> i32 {
                 json_out = true;
                 i += 1;
             }
-            flag @ ("--wenz" | "--workspace" | "--skin" | "--law" | "--split" | "--posit"
-            | "--receipt" | "--domain" | "--proposal") => {
+            flag @ ("--wenz" | "--gwen" | "--workspace" | "--skin" | "--law" | "--split"
+            | "--posit" | "--receipt" | "--domain" | "--proposal") => {
                 if i + 1 >= args.len() {
                     eprintln!("error: missing value for `{flag}`");
                     return 1;
@@ -1145,6 +1153,7 @@ pub(crate) fn cmd_evolve(args: &[String]) -> i32 {
                 let val = &args[i + 1];
                 match flag {
                     "--wenz" => wenz_files.push(PathBuf::from(val)),
+                    "--gwen" => gwen_files.push(PathBuf::from(val)),
                     "--workspace" => {
                         if workspace.is_some() {
                             eprintln!("error: duplicate `--workspace`");
@@ -1305,6 +1314,7 @@ pub(crate) fn cmd_evolve(args: &[String]) -> i32 {
     let mut engine = match load_engine(
         workspace.as_deref(),
         &wenz_files,
+        &gwen_files,
         skin,
         no_bootstrap,
         &receipts,

@@ -32,6 +32,13 @@ pub struct WorkspaceSource {
     pub skin: Skin,
 }
 
+/// One `.gwen` (General Wen) source file tracked in a [`WorkspaceManifest`].
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct WorkspaceGwenSource {
+    pub path: String,
+    pub sha256_hex: String,
+}
+
 /// One empirical receipt file attached to an item in a [`WorkspaceManifest`].
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct WorkspaceReceipt {
@@ -66,6 +73,7 @@ pub struct WorkspaceManifest {
     pub schema: String,
     pub bootstrap_included: bool,
     pub sources: Vec<WorkspaceSource>,
+    pub gwen_sources: Vec<WorkspaceGwenSource>,
     pub receipts: Vec<WorkspaceReceipt>,
     pub retirements: Vec<WorkspaceRetirement>,
     pub evolutions: Vec<WorkspaceEvolution>,
@@ -137,6 +145,7 @@ impl WorkspaceManifest {
             schema: WORKSPACE_SCHEMA.to_string(),
             bootstrap_included,
             sources: Vec::new(),
+            gwen_sources: Vec::new(),
             receipts: Vec::new(),
             retirements: Vec::new(),
             evolutions: Vec::new(),
@@ -169,6 +178,32 @@ impl WorkspaceManifest {
                 skin: parse_skin_str(req_str(m, "skin")?, "skin")?,
             });
         }
+
+        let gwen_sources = match obj.get("gwen_sources") {
+            None => Vec::new(),
+            Some(JsonVal::Arr(raw_gwen)) => {
+                let mut out = Vec::with_capacity(raw_gwen.len());
+                for entry in raw_gwen {
+                    let JsonVal::Obj(m) = entry else {
+                        return Err(ReceiptParseError::InvalidFieldType {
+                            field: "gwen_sources",
+                            expected: "array of gwen source objects",
+                        });
+                    };
+                    out.push(WorkspaceGwenSource {
+                        path: req_nonempty_str(m, "path")?,
+                        sha256_hex: req_hex32_lower(m, "sha256_hex")?,
+                    });
+                }
+                out
+            }
+            Some(_) => {
+                return Err(ReceiptParseError::InvalidFieldType {
+                    field: "gwen_sources",
+                    expected: "array of gwen source objects",
+                });
+            }
+        };
 
         let raw_receipts = req_arr(&obj, "receipts")?;
         let mut receipts = Vec::with_capacity(raw_receipts.len());
@@ -243,6 +278,7 @@ impl WorkspaceManifest {
             schema,
             bootstrap_included,
             sources,
+            gwen_sources,
             receipts,
             retirements,
             evolutions,
@@ -283,6 +319,26 @@ impl WorkspaceManifest {
             out.push_str("  ");
         }
         out.push_str("],\n");
+
+        // gwen_sources (omitted when empty for byte-identical legacy .wenz manifests)
+        if !self.gwen_sources.is_empty() {
+            out.push_str("  \"gwen_sources\": [\n");
+            for (idx, src) in self.gwen_sources.iter().enumerate() {
+                out.push_str("    {\n");
+                out.push_str("      \"path\": ");
+                push_json_escaped(&mut out, &src.path);
+                out.push_str(",\n");
+                out.push_str("      \"sha256_hex\": ");
+                push_json_escaped(&mut out, &src.sha256_hex);
+                out.push('\n');
+                out.push_str("    }");
+                if idx + 1 < self.gwen_sources.len() {
+                    out.push(',');
+                }
+                out.push('\n');
+            }
+            out.push_str("  ],\n");
+        }
 
         // receipts
         out.push_str("  \"receipts\": [");
@@ -386,6 +442,15 @@ impl WorkspaceManifest {
         }
     }
 
+    /// Insert or update a tracked `.gwen` source entry by path.
+    pub fn upsert_gwen_source(&mut self, source: WorkspaceGwenSource) {
+        if let Some(existing) = self.gwen_sources.iter_mut().find(|s| s.path == source.path) {
+            *existing = source;
+        } else {
+            self.gwen_sources.push(source);
+        }
+    }
+
     /// Insert or update a tracked receipt entry by `item_name`.
     pub fn upsert_receipt(&mut self, receipt: WorkspaceReceipt) {
         if let Some(existing) = self
@@ -428,6 +493,19 @@ impl WorkspaceManifest {
         loaded_sources: &[&str],
         fuel: &mut Fuel,
     ) -> Result<(), WorkspaceError> {
+        self.replay_into_with_gwen(gs, bootstrap_source, loaded_sources, &[], fuel)
+    }
+
+    /// Replay workspace bootstrap, `.wenz` sources, `.gwen` sources, and monotonic `Delta::Tui`
+    /// retirements into an existing [`GroundedStore`].
+    pub fn replay_into_with_gwen(
+        &self,
+        gs: &mut GroundedStore,
+        bootstrap_source: Option<&str>,
+        loaded_sources: &[&str],
+        loaded_gwen_sources: &[&str],
+        fuel: &mut Fuel,
+    ) -> Result<(), WorkspaceError> {
         if self.bootstrap_included {
             let bs = bootstrap_source.ok_or(WorkspaceError::MissingBootstrap)?;
             gs.admit_wenz(bs, Skin::Zh, fuel)?;
@@ -438,8 +516,17 @@ impl WorkspaceManifest {
                 found: loaded_sources.len(),
             });
         }
+        if loaded_gwen_sources.len() != self.gwen_sources.len() {
+            return Err(WorkspaceError::SourceCountMismatch {
+                expected: self.gwen_sources.len(),
+                found: loaded_gwen_sources.len(),
+            });
+        }
         for (entry, &src) in self.sources.iter().zip(loaded_sources.iter()) {
             gs.admit_wenz(src, entry.skin, fuel)?;
+        }
+        for &src in loaded_gwen_sources {
+            let _ = gs.admit_gwen(src, fuel)?;
         }
         for ret in &self.retirements {
             let old_face = FaceId(parse_hex_32(&ret.old_face_hex)?);

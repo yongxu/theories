@@ -158,6 +158,7 @@ const wenz = `(子 DONG-S1|"懂移一"|"DONG-S1"
 const dongIdle = callJson(4, { wenz_source: wenz, drop_entry: 3, fuel: 5000000 });
 assert.equal(dongIdle.ok, true, JSON.stringify(dongIdle));
 assert.equal(dongIdle.schema, 'wen-dong-report/v1');
+assert.equal(dongIdle.source_kind, 'wenz');
 assert.equal(dongIdle.verdict, 'DING');
 assert.equal(dongIdle.verdict_zh, '定');
 assert.equal(dongIdle.recheck_ok, true);
@@ -170,6 +171,7 @@ assert.equal(typeof dongIdle.checked[0].held, 'boolean');
 
 const dongUsed = callJson(4, { wenz_source: wenz, drop_entry: 2, fuel: 5000000 });
 assert.equal(dongUsed.ok, true, JSON.stringify(dongUsed));
+assert.equal(dongUsed.source_kind, 'wenz');
 assert.equal(dongUsed.verdict, 'WEI');
 assert.equal(dongUsed.verdict_zh, '未');
 assert.equal(dongUsed.recheck_ok, true);
@@ -180,9 +182,48 @@ assert.ok(Array.isArray(dongUsed.checked) && dongUsed.checked.length === 1, 'res
 
 const dongStmt = callJson(4, { wenz_source: wenz, drop_entry: 0, fuel: 5000000 });
 assert.equal(dongStmt.ok, true, JSON.stringify(dongStmt));
+assert.equal(dongStmt.source_kind, 'wenz');
 assert.equal(dongStmt.verdict, 'WEI');
 assert.equal(dongStmt.drop.class, 'InStatement');
 assert.ok(dongStmt.obligations.length >= 1);
+
+// Op 4 with gwen_source (General Wen compiled via GeneralSession::with_bootstrap -> Store -> daoli_wen_dong)
+const gwenDong = `篇 DONG-G1 「懂移一」 「RedundantPremise」。
+律曰 冗设|redundant_premise (P : 理境) (Q : 理境) (hp : P) (hq : Q) : P 证 := hp。`;
+
+const gwenIdle = callJson(4, { gwen_source: gwenDong, drop_entry: 3, fuel: 5000000 });
+assert.equal(gwenIdle.ok, true, JSON.stringify(gwenIdle));
+assert.equal(gwenIdle.schema, 'wen-dong-report/v1');
+assert.equal(gwenIdle.source_kind, 'gwen');
+assert.equal(gwenIdle.verdict, 'DING');
+assert.equal(gwenIdle.verdict_zh, '定');
+assert.equal(gwenIdle.recheck_ok, true);
+assert.equal(gwenIdle.drop.class, 'Unused');
+assert.ok(Array.isArray(gwenIdle.checked) && gwenIdle.checked.length === 1);
+
+const gwenUsed = callJson(4, { gwen_source: gwenDong, drop_entry: 2, fuel: 5000000 });
+assert.equal(gwenUsed.ok, true, JSON.stringify(gwenUsed));
+assert.equal(gwenUsed.source_kind, 'gwen');
+assert.equal(gwenUsed.verdict, 'WEI');
+assert.equal(gwenUsed.verdict_zh, '未');
+assert.equal(gwenUsed.recheck_ok, true);
+assert.equal(gwenUsed.drop.class, 'ProofOnly');
+assert.ok(gwenUsed.drop.hole_count >= 1);
+assert.ok(Array.isArray(gwenUsed.obligations) && gwenUsed.obligations.length >= 1);
+assert.ok(Array.isArray(gwenUsed.checked) && gwenUsed.checked.length === 1);
+
+const gwenByIdx = callJson(4, {
+  gwen_source: gwenDong,
+  chapter_index: 0,
+  item_index: 0,
+  drop_entry: 0,
+  fuel: 5000000,
+});
+assert.equal(gwenByIdx.ok, true, JSON.stringify(gwenByIdx));
+assert.equal(gwenByIdx.source_kind, 'gwen');
+assert.equal(gwenByIdx.verdict, 'WEI');
+assert.equal(gwenByIdx.drop.class, 'InStatement');
+assert.equal(gwenByIdx.recheck_ok, true);
 
 // Static checks on workbench.{html,mjs,css}
 const wbHtml = readFileSync(path.join(wenRoot, 'web/workbench.html'), 'utf8');
@@ -210,6 +251,18 @@ for (const slug of [
 ]) {
   assert.match(wbMjs, new RegExp(`slug:\\s*'${slug}'`), `specimens drawer missing ${slug}`);
 }
+assert.doesNotMatch(wbHtml, /\sstyle=/i, 'workbench.html must have zero inline style attributes');
+assert.match(wbHtml, /id="btn-dong-mode-gwen"/, 'View 2 must include .gwen mode toggle');
+assert.match(wbHtml, /id="btn-dong-mode-wenz"/, 'View 2 must include .wenz mode toggle');
+assert.match(wbMjs, /payload\.gwen_source/, 'workbench.mjs must send gwen_source to Op 4');
+
+const idxHtml = readFileSync(path.join(wenRoot, 'web/index.html'), 'utf8');
+assert.match(idxHtml, /href="\.\/workbench\.html"/, 'index.html must link to ./workbench.html');
+assert.doesNotMatch(idxHtml, /\sstyle=/i, 'index.html must have zero inline style attributes');
+
+const serveLocal = readFileSync(path.join(wenRoot, 'web/serve_local.mjs'), 'utf8');
+assert.match(serveLocal, /pathname==='\/'\?'index\.html':pathname/, 'serve_local.mjs must keep GET / serving index.html');
+assert.match(serveLocal, /Unified Workbench: http:\/\/127\.0\.0\.1:\$\{port\}\/workbench\.html/, 'serve_local.mjs must print Unified Workbench URL');
 
 console.log(
   `PASS test_unified_workbench: wasm=${wasmBytes.length} B, 0-import, 0-float, strict 4-export ABI, Ops 0..4 + static UI checks OK`,

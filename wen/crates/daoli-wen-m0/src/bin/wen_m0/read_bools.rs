@@ -59,7 +59,7 @@ fn read_bool(gs: &mut GroundedStore, at: ItemAt, fuel: &mut Fuel) -> Result<bool
 }
 
 fn read_batch(sources: &[&str], items: &[&str]) -> Result<String, String> {
-    let mut engine = load_engine(None, &[], Skin::Zh, false, &[], None)?;
+    let mut engine = load_engine(None, &[], &[], Skin::Zh, false, &[], None)?;
     let gs = &mut engine.gs;
     let mut hashes = Vec::new();
     for path in sources {

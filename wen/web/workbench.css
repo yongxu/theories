@@ -47,6 +47,10 @@ a:hover { text-decoration: underline; }
 .wb-card h2 { margin: 0; font: 600 .8rem ui-monospace, Menlo, monospace; color: var(--mint); letter-spacing: .04em; text-transform: uppercase; }
 .wb-card h3 { margin: .25rem 0 0; font: 600 .76rem ui-monospace, Menlo, monospace; color: var(--muted); }
 .wb-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.wb-mode-switch { display: inline-flex; border: 1px solid var(--line); border-radius: 3px; overflow: hidden; }
+.wb-mode-switch button { border: 0; border-radius: 0; padding: .34rem .62rem; font: .76rem ui-monospace, Menlo, monospace; color: var(--muted); }
+.wb-mode-switch button + button { border-left: 1px solid var(--line); }
+.wb-mode-switch button[aria-pressed="true"] { background: #1d352c; color: var(--mint); font-weight: 600; }
 .wb-primary { background: var(--mint); color: #10241b; border-color: var(--mint); font-weight: 600; }
 .wb-primary:hover { background: #bfebd3; }
 .wb-quiet { color: var(--muted); }

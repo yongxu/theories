@@ -94,13 +94,17 @@
       <div class="wb-card">
         <h2>二 · 懂 · 境展开 / 移境删参 / 复核见证 (daoli_wen_native_wasm Op 4)</h2>
         <div class="wb-toolbar">
+          <div class="wb-mode-switch" role="group" aria-label="View 2 Source Format">
+            <button type="button" id="btn-dong-mode-gwen" aria-pressed="true">.gwen (通用文)</button>
+            <button type="button" id="btn-dong-mode-wenz" aria-pressed="false">.wenz (IR)</button>
+          </div>
           <button type="button" id="btn-dong-run" class="wb-primary">Op 4 · 分析并复核</button>
           <button type="button" id="btn-dong-drop-idle" class="wb-quiet">删冗设 (#3 → 定)</button>
           <button type="button" id="btn-dong-drop-used" class="wb-quiet">删实参 (#2 → 未 + 残余律)</button>
           <button type="button" id="btn-dong-drop-stmt" class="wb-quiet">删命题 (#0 → 句内依赖)</button>
           <span id="dong-status" class="wb-note" role="status" aria-live="polite">等待运行</span>
         </div>
-        <label class="wb-field-label" for="dong-wenz"><span>.wenz 单元源码（仅使用本机 Store::lin / recheck_twin 复核）</span></label>
+        <label class="wb-field-label" for="dong-wenz"><span id="dong-source-label">.gwen 通用文源码（经 GeneralSession 编译后交 Store::lin / recheck_twin 复核）</span></label>
         <textarea id="dong-wenz" class="wb-compact" spellcheck="false" autocapitalize="off"></textarea>
         <div class="wb-inline-inputs">
           <label>条目名 (可选)<input id="dong-item" type="text" placeholder="默认最后出项"></label>

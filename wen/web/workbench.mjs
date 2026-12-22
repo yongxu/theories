@@ -68,6 +68,9 @@ const SAMPLE_G7 = `篇 G7-CMP 「两人各造一字辨同异」 「CompareIndepe
       }
   }。`;
 
+const SAMPLE_DONG_GWEN = `篇 DONG-G1 「懂移一」 「RedundantPremise」。
+律曰 冗设|redundant_premise (P : 理境) (Q : 理境) (hp : P) (hq : Q) : P 证 := hp。`;
+
 const SAMPLE_DONG_WENZ = `(子 DONG-S1|"懂移一"|"DONG-S1"
 (出 律 藏 冗设|redundant_premise (理)
   ([P : 理境] [Q : 理境] [hp : P] [hq : Q]) : P := hp)
@@ -142,6 +145,8 @@ const invokers = {
   verdict: null,
   seed: null,
 };
+
+let dongSourceMode = 'gwen';
 
 function $(id) {
   return document.getElementById(id);
@@ -507,6 +512,9 @@ function renderDongReport(data) {
     makeBadge(`${data.verdict_zh} · ${data.verdict}`, tone),
     makeBadge(`recheck_ok=${Boolean(data.recheck_ok)}`, data.recheck_ok ? 'ok' : 'bad'),
   );
+  if (data.source_kind) {
+    badges.append(makeBadge(`source=${data.source_kind}`, 'info'));
+  }
   if (data.item) {
     renderWallBadges(badges, data.item.wall_bits);
     setGlobalPreviewBadge(
@@ -749,49 +757,58 @@ function wireEvents() {
     renderWenDefComparison(res);
   });
 
-  $('btn-dong-drop-idle').addEventListener('click', () => {
-    $('dong-wenz').value = SAMPLE_DONG_WENZ;
-    $('dong-drop-idx').value = '3';
-    renderDongReport(
-      invokeJson('native', 4, {
-        wenz_source: $('dong-wenz').value,
-        drop_entry: 3,
-        fuel: Number($('dong-fuel').value || 5000000),
-      }),
-    );
-  });
-  $('btn-dong-drop-used').addEventListener('click', () => {
-    $('dong-wenz').value = SAMPLE_DONG_WENZ;
-    $('dong-drop-idx').value = '2';
-    renderDongReport(
-      invokeJson('native', 4, {
-        wenz_source: $('dong-wenz').value,
-        drop_entry: 2,
-        fuel: Number($('dong-fuel').value || 5000000),
-      }),
-    );
-  });
-  $('btn-dong-drop-stmt').addEventListener('click', () => {
-    $('dong-wenz').value = SAMPLE_DONG_WENZ;
-    $('dong-drop-idx').value = '0';
-    renderDongReport(
-      invokeJson('native', 4, {
-        wenz_source: $('dong-wenz').value,
-        drop_entry: 0,
-        fuel: Number($('dong-fuel').value || 5000000),
-      }),
-    );
-  });
-  $('btn-dong-run').addEventListener('click', () => {
-    const rawDrop = $('dong-drop-idx').value.trim();
+  function buildDongPayload(dropEntryOverride = undefined) {
     const payload = {
-      wenz_source: $('dong-wenz').value,
       fuel: Number($('dong-fuel').value || 5000000),
     };
+    if (dongSourceMode === 'gwen') {
+      payload.gwen_source = $('dong-wenz').value;
+    } else {
+      payload.wenz_source = $('dong-wenz').value;
+    }
     const itemName = $('dong-item').value.trim();
     if (itemName) payload.item_name = itemName;
-    if (rawDrop !== '') payload.drop_entry = Number(rawDrop);
-    renderDongReport(invokeJson('native', 4, payload));
+    if (dropEntryOverride !== undefined) {
+      payload.drop_entry = dropEntryOverride;
+    } else {
+      const rawDrop = $('dong-drop-idx').value.trim();
+      if (rawDrop !== '') payload.drop_entry = Number(rawDrop);
+    }
+    return payload;
+  }
+
+  function setDongMode(mode) {
+    dongSourceMode = mode === 'wenz' ? 'wenz' : 'gwen';
+    $('btn-dong-mode-gwen').setAttribute('aria-pressed', dongSourceMode === 'gwen' ? 'true' : 'false');
+    $('btn-dong-mode-wenz').setAttribute('aria-pressed', dongSourceMode === 'wenz' ? 'true' : 'false');
+    $('dong-source-label').textContent =
+      dongSourceMode === 'gwen'
+        ? '.gwen 通用文源码（经 GeneralSession 编译后交 Store::lin / recheck_twin 复核）'
+        : '.wenz 单元源码（仅使用本机 Store::lin / recheck_twin 复核）';
+    $('dong-wenz').value = dongSourceMode === 'gwen' ? SAMPLE_DONG_GWEN : SAMPLE_DONG_WENZ;
+    $('dong-status').textContent = `已切换至 .${dongSourceMode} 模式`;
+  }
+
+  $('btn-dong-mode-gwen').addEventListener('click', () => setDongMode('gwen'));
+  $('btn-dong-mode-wenz').addEventListener('click', () => setDongMode('wenz'));
+
+  $('btn-dong-drop-idle').addEventListener('click', () => {
+    $('dong-wenz').value = dongSourceMode === 'gwen' ? SAMPLE_DONG_GWEN : SAMPLE_DONG_WENZ;
+    $('dong-drop-idx').value = '3';
+    renderDongReport(invokeJson('native', 4, buildDongPayload(3)));
+  });
+  $('btn-dong-drop-used').addEventListener('click', () => {
+    $('dong-wenz').value = dongSourceMode === 'gwen' ? SAMPLE_DONG_GWEN : SAMPLE_DONG_WENZ;
+    $('dong-drop-idx').value = '2';
+    renderDongReport(invokeJson('native', 4, buildDongPayload(2)));
+  });
+  $('btn-dong-drop-stmt').addEventListener('click', () => {
+    $('dong-wenz').value = dongSourceMode === 'gwen' ? SAMPLE_DONG_GWEN : SAMPLE_DONG_WENZ;
+    $('dong-drop-idx').value = '0';
+    renderDongReport(invokeJson('native', 4, buildDongPayload(0)));
+  });
+  $('btn-dong-run').addEventListener('click', () => {
+    renderDongReport(invokeJson('native', 4, buildDongPayload()));
   });
 
   $('btn-airgap-verdict').addEventListener('click', () => {
@@ -832,7 +849,8 @@ function wireEvents() {
 function init() {
   $('wen-source-a').value = SAMPLE_G2_A;
   $('wen-source-b').value = SAMPLE_G2_B;
-  $('dong-wenz').value = SAMPLE_DONG_WENZ;
+  dongSourceMode = 'gwen';
+  $('dong-wenz').value = SAMPLE_DONG_GWEN;
   $('airgap-verdict-json').value = JSON.stringify(SAMPLE_VERDICT_INPUT, null, 2);
   $('mirror-json').value = JSON.stringify(SAMPLE_AUDIT_RESULT, null, 2);
   renderSpecimens();

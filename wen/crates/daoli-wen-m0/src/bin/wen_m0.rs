@@ -27,11 +27,12 @@ fn print_usage() {
            live-evolve <receipt.json>\n  \
            cut-gate --prior-match <true|false> --dims <n> --vocab <n> --turns <n> --sb <none|bijective>\n  \
            read-bools --wenz <file|-> ... --item <name> ...\n  \
-           ask [--wenz <file> ...] [--workspace <ws.json>] [--skin zh|en] [--no-bootstrap] --law <name> --split <n> [--posit <name> ...] [--receipt <item>=<path.json> ...] [--domain <bundle.json>] [--json]\n  \
-           explain [--wenz <file> ...] [--workspace <ws.json>] [--skin zh|en] [--no-bootstrap] --item <name> [--split <n>] [--render zh|en|both] [--json]\n  \
-           evolve [--wenz <file> ...] [--workspace <ws.json>] [--skin zh|en] [--no-bootstrap] --law <name> --split <n> [--posit <name> ...] [--receipt <item>=<path.json> ...] [--domain <bundle.json>] --proposal <proposal.json> [--json]\n  \
+           ask [--wenz <file> ...] [--gwen <file> ...] [--workspace <ws.json>] [--skin zh|en] [--no-bootstrap] --law <name> --split <n> [--posit <name> ...] [--receipt <item>=<path.json> ...] [--domain <bundle.json>] [--json]\n  \
+           explain [--wenz <file> ...] [--gwen <file> ...] [--workspace <ws.json>] [--skin zh|en] [--no-bootstrap] --item <name> [--split <n>] [--render zh|en|both] [--json]\n  \
+           evolve [--wenz <file> ...] [--gwen <file> ...] [--workspace <ws.json>] [--skin zh|en] [--no-bootstrap] --law <name> --split <n> [--posit <name> ...] [--receipt <item>=<path.json> ...] [--domain <bundle.json>] --proposal <proposal.json> [--json]\n  \
            workspace init <ws.json> [--no-bootstrap]\n  \
            workspace add-wenz <ws.json> <file.wenz> [--skin zh|en]\n  \
+           workspace add-gwen <ws.json> <file.gwen>\n  \
            workspace attach-receipt <ws.json> <item_name> <receipt.json>\n  \
            workspace status <ws.json> [--json]\n  \
            workspace gov-status <ws.json> [--json]\n  \

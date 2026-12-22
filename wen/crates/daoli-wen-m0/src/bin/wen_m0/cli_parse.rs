@@ -4,6 +4,7 @@ use std::io::{self, Read};
 use std::path::{Path, PathBuf};
 
 use daoli_wen_dong::ItemAt;
+use daoli_wen_skin::classical::general::GeneralSession;
 use daoli_wen_skin::Skin;
 use daoli_wen_ti::sha256::Sha256;
 use daoli_wen_ti::{Fuel, Wall};
@@ -139,6 +140,7 @@ pub(crate) fn load_workspace_manifest(ws_path: &Path) -> Result<WorkspaceManifes
 pub(crate) fn load_engine(
     workspace_path: Option<&Path>,
     wenz_files: &[PathBuf],
+    gwen_files: &[PathBuf],
     skin: Skin,
     no_bootstrap: bool,
     cli_receipts: &[(String, PathBuf)],
@@ -177,7 +179,32 @@ pub(crate) fn load_engine(
             })?;
             loaded_sources.push(text);
         }
+        let mut loaded_gwen_sources = Vec::with_capacity(ws.gwen_sources.len());
+        for src in &ws.gwen_sources {
+            let resolved = resolve_ws_entry_path(ws_path, &src.path);
+            let bytes = fs::read(&resolved).map_err(|e| {
+                format!(
+                    "failed to read workspace gwen source `{}`: {e}",
+                    resolved.display()
+                )
+            })?;
+            let actual_hex = hex32_lower(&Sha256::digest(&bytes));
+            if actual_hex != src.sha256_hex {
+                return Err(format!(
+                    "workspace gwen source `{}` is STALE (expected sha256 {}, actual {})",
+                    src.path, src.sha256_hex, actual_hex
+                ));
+            }
+            let text = String::from_utf8(bytes).map_err(|e| {
+                format!(
+                    "workspace gwen source `{}` is not valid UTF-8: {e}",
+                    resolved.display()
+                )
+            })?;
+            loaded_gwen_sources.push(text);
+        }
         let source_refs: Vec<&str> = loaded_sources.iter().map(String::as_str).collect();
+        let gwen_refs: Vec<&str> = loaded_gwen_sources.iter().map(String::as_str).collect();
         let mut effective_ws = ws.clone();
         if no_bootstrap {
             effective_ws.bootstrap_included = false;
@@ -188,7 +215,7 @@ pub(crate) fn load_engine(
             None
         };
         effective_ws
-            .replay_into(&mut gs, bootstrap_arg, &source_refs, &mut fuel)
+            .replay_into_with_gwen(&mut gs, bootstrap_arg, &source_refs, &gwen_refs, &mut fuel)
             .map_err(|e| format!("failed to replay workspace `{}`: {e:?}", ws_path.display()))?;
 
         if let Some(item) = admitted_item(&gs) {
@@ -197,6 +224,29 @@ pub(crate) fn load_engine(
                     Source::find(src, entry.skin, item, &format!("workspace.sources[{i}]"))?;
                 if explain_source.is_some() {
                     break;
+                }
+            }
+            if explain_source.is_none() {
+                for (i, src) in gwen_refs.iter().enumerate() {
+                    let mut sess = GeneralSession::with_bootstrap()
+                        .map_err(|e| format!("failed to initialize general session: {e:?}"))?;
+                    let bundle = sess
+                        .compile(src)
+                        .map_err(|e| format!("failed to compile workspace gwen[{i}]: {e:?}"))?;
+                    for (ci, ch) in bundle.chapters.iter().enumerate() {
+                        explain_source = Source::find(
+                            &ch.canonical_zh_wenz,
+                            Skin::Zh,
+                            item,
+                            &format!("workspace.gwen_sources[{i}].chapters[{ci}]"),
+                        )?;
+                        if explain_source.is_some() {
+                            break;
+                        }
+                    }
+                    if explain_source.is_some() {
+                        break;
+                    }
                 }
             }
         }
@@ -262,6 +312,31 @@ pub(crate) fn load_engine(
         if let Some(item) = admitted_item(&gs).filter(|_| explain_source.is_none()) {
             explain_source = Source::find(&src, skin, item, &format!("--wenz[{i}]"))?;
         }
+    }
+
+    for (i, path) in gwen_files.iter().enumerate() {
+        let src = fs::read_to_string(path)
+            .map_err(|e| format!("failed to read `{}`: {e}", path.display()))?;
+        let bundle = gs
+            .admit_gwen(&src, &mut fuel)
+            .map_err(|e| format!("failed to admit gwen `{}`: {e:?}", path.display()))?;
+        if let Some(item) = admitted_item(&gs).filter(|_| explain_source.is_none()) {
+            for (ci, ch) in bundle.chapters.iter().enumerate() {
+                explain_source = Source::find(
+                    &ch.canonical_zh_wenz,
+                    Skin::Zh,
+                    item,
+                    &format!("--gwen[{i}].chapters[{ci}]"),
+                )?;
+                if explain_source.is_some() {
+                    break;
+                }
+            }
+        }
+    }
+
+    if let Some(item) = admitted_item(&gs).filter(|_| explain_source.is_none()) {
+        explain_source = Source::find(BOOTSTRAP_LOGIC, Skin::Zh, item, "bootstrap")?;
     }
 
     for (item_name, rpath) in cli_receipts {

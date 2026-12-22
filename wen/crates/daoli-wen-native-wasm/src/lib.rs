@@ -14,9 +14,10 @@
 //!   returning `"wen-bundle-comparison/v1"` JSON (live G2 surface-drift detector).
 //! - `op == 3` (`OP_COMPARE_DEFINITIONS`): compile draft(s) and run `compare_definitions`,
 //!   returning `"wen-def-comparison/v1"` JSON (`AgreedOnSamplesOnly -> "WEI"`).
-//! - `op == 4` (`OP_DONG_ASK_RECHECK`): admit `.wenz` source, run `daoli_wen_dong`
-//!   `telescope` / optional `shift::drop_entry`, re-check every witness via
-//!   `Verdict::recheck` / `Witness::recheck`, and return `"wen-dong-report/v1"` JSON.
+//! - `op == 4` (`OP_DONG_ASK_RECHECK`): admit `.gwen` (via `GeneralSession::with_bootstrap`)
+//!   or `.wenz` source, run `daoli_wen_dong` `telescope` / optional `shift::drop_entry`,
+//!   re-check every witness via `Verdict::recheck` / `Witness::recheck`, and return
+//!   `"wen-dong-report/v1"` JSON with `source_kind: "gwen" | "wenz"`.
 
 #![cfg_attr(target_arch = "wasm32", no_std)]
 
@@ -33,7 +34,7 @@ use daoli_wen_dong::telescope::{telescope, EntryKind, Telescope};
 use daoli_wen_dong::{Checked, ItemAt, Obligation, Pool, Source, Split, Verdict, WenStore, Witness};
 use daoli_wen_li::{WenLiLaw, Xing};
 use daoli_wen_skin::classical::general::{
-    compare_bundles, compare_definitions, GeneralError, GeneralSession,
+    compare_bundles, compare_definitions, GeneralError, GeneralSession, BOOTSTRAP_WENZ,
 };
 use daoli_wen_skin::{admit_source, Skin, SkinSideTable};
 use daoli_wen_ti::{Delta, Fuel, ItemIdx, Reach, Store, Wall};
@@ -626,15 +627,49 @@ fn push_obligation(w: &mut JsonWriter, pool: &Pool, table: &SkinSideTable, o: &O
 fn find_target_item(
     store: &WenStore,
     table: &SkinSideTable,
-    requested: Option<&str>,
+    requested_name: Option<&str>,
+    preferred_face: Option<daoli_wen_ti::FaceId>,
+    requested_item_index: Option<usize>,
 ) -> Option<(ItemAt, daoli_wen_ti::CandidateZi<Xing>)> {
-    if let Some(name) = requested {
-        let (face, item) = table.item_by_name(name)?;
-        let cand = store.log().iter().find_map(|d| match d {
+    let find_cand_by_face = |face: daoli_wen_ti::FaceId| {
+        store.log().iter().find_map(|d| match d {
             Delta::Ning(c) if c.face_hash() == face => Some(c.clone()),
             _ => None,
-        })?;
+        })
+    };
+    if let Some(name) = requested_name {
+        let (face, item) = table.item_by_name(name)?;
+        let cand = find_cand_by_face(face)?;
         return Some((ItemAt::new(face, item), cand));
+    }
+    if let Some(face) = preferred_face {
+        let cand = find_cand_by_face(face)?;
+        if let Some(idx) = requested_item_index {
+            if idx < cand.items().len() {
+                return Some((ItemAt::new(face, ItemIdx(idx as u16)), cand));
+            }
+            return None;
+        }
+        for (i, meta) in cand.items().iter().enumerate().rev() {
+            if meta.reach == Reach::Out {
+                return Some((ItemAt::new(face, ItemIdx(i as u16)), cand));
+            }
+        }
+        if !cand.items().is_empty() {
+            return Some((ItemAt::new(face, ItemIdx((cand.items().len() - 1) as u16)), cand));
+        }
+        return None;
+    }
+    if let Some(idx) = requested_item_index {
+        for d in store.log().iter().rev() {
+            if let Delta::Ning(cand) = d {
+                if idx < cand.items().len() {
+                    return Some((ItemAt::new(cand.face_hash(), ItemIdx(idx as u16)), cand.clone()));
+                }
+                return None;
+            }
+        }
+        return None;
     }
     for d in store.log().iter().rev() {
         if let Delta::Ning(cand) = d {
@@ -650,46 +685,142 @@ fn find_target_item(
 }
 
 fn op_dong_ask_recheck(input: &[u8]) -> Vec<u8> {
-    let (wenz_source, item_name, drop_idx, fuel_steps) = if input.iter().all(|b| b.is_ascii_whitespace()) {
-        (String::from(DEFAULT_DONG_WENZ), None, Some(3usize), DEFAULT_DONG_FUEL)
-    } else {
-        let root = match parse_json(input) {
-            Ok(v) => v,
-            Err(code) => return err_json(code, "invalid JSON request", None),
+    let (source_kind, source, chapter_idx, item_name, item_idx, drop_idx, fuel_steps) =
+        if input.iter().all(|b| b.is_ascii_whitespace()) {
+            (
+                "wenz",
+                String::from(DEFAULT_DONG_WENZ),
+                None,
+                None,
+                None,
+                Some(3usize),
+                DEFAULT_DONG_FUEL,
+            )
+        } else {
+            let root = match parse_json(input) {
+                Ok(v) => v,
+                Err(code) => return err_json(code, "invalid JSON request", None),
+            };
+            let gwen_src = root
+                .get("gwen_source")
+                .and_then(JsonVal::as_str)
+                .filter(|s| !s.trim().is_empty());
+            let (kind, src) = if let Some(g) = gwen_src {
+                ("gwen", g)
+            } else {
+                let w = root
+                    .get("wenz_source")
+                    .and_then(JsonVal::as_str)
+                    .filter(|s| !s.trim().is_empty())
+                    .unwrap_or(DEFAULT_DONG_WENZ);
+                ("wenz", w)
+            };
+            let chapter = match root.get("chapter_index") {
+                Some(JsonVal::Null) | None => None,
+                Some(JsonVal::Uint(n)) => Some(*n as usize),
+                Some(_) => {
+                    return err_json("E-REQ-CHAPTER", "'chapter_index' must be uint or null", None)
+                }
+            };
+            let item = root
+                .get("item_name")
+                .and_then(JsonVal::as_str)
+                .filter(|s| !s.trim().is_empty())
+                .map(String::from);
+            let item_i = match root.get("item_index") {
+                Some(JsonVal::Null) | None => None,
+                Some(JsonVal::Uint(n)) => Some(*n as usize),
+                Some(_) => {
+                    return err_json("E-REQ-ITEM-IDX", "'item_index' must be uint or null", None)
+                }
+            };
+            let drop = match root.get("drop_entry") {
+                Some(JsonVal::Null) | None => None,
+                Some(JsonVal::Uint(n)) => Some(*n as usize),
+                Some(_) => return err_json("E-REQ-DROP", "'drop_entry' must be uint or null", None),
+            };
+            let fuel = root
+                .get("fuel")
+                .and_then(JsonVal::as_u64)
+                .unwrap_or(DEFAULT_DONG_FUEL)
+                .min(MAX_DONG_FUEL)
+                .max(1);
+            (kind, String::from(src), chapter, item, item_i, drop, fuel)
         };
-        let src = root
-            .get("wenz_source")
-            .and_then(JsonVal::as_str)
-            .filter(|s| !s.trim().is_empty())
-            .unwrap_or(DEFAULT_DONG_WENZ);
-        let item = root
-            .get("item_name")
-            .and_then(JsonVal::as_str)
-            .filter(|s| !s.trim().is_empty())
-            .map(String::from);
-        let drop = match root.get("drop_entry") {
-            Some(JsonVal::Null) | None => None,
-            Some(JsonVal::Uint(n)) => Some(*n as usize),
-            Some(_) => return err_json("E-REQ-DROP", "'drop_entry' must be uint or null", None),
-        };
-        let fuel = root
-            .get("fuel")
-            .and_then(JsonVal::as_u64)
-            .unwrap_or(DEFAULT_DONG_FUEL)
-            .min(MAX_DONG_FUEL)
-            .max(1);
-        (String::from(src), item, drop, fuel)
-    };
 
     let mut store: WenStore = Store::new(WenLiLaw);
     let mut table = SkinSideTable::new();
     let mut fuel = Fuel::new(fuel_steps);
 
-    if let Err(e) = admit_source(&mut store, &mut table, &wenz_source, Skin::Zh, &mut fuel) {
-        return err_json("E-DONG-ADMIT", &format!("{e:?}"), None);
-    }
+    let preferred_face = if source_kind == "gwen" {
+        let mut session = match GeneralSession::with_bootstrap() {
+            Ok(s) => s,
+            Err(e) => return gen_err_json(&e),
+        };
+        let bundle = match session.compile(&source) {
+            Ok(b) => b,
+            Err(e) => return gen_err_json(&e),
+        };
+        if bundle.chapters.is_empty() {
+            return err_json(
+                "E-DONG-NO-CHAPTER",
+                "compiled .gwen source produced no chapters",
+                None,
+            );
+        }
+        let chosen_face = if let Some(ci) = chapter_idx {
+            match bundle.chapters.get(ci) {
+                Some(ch) => Some(ch.face),
+                None => {
+                    return err_json(
+                        "E-DONG-CHAPTER",
+                        &format!(
+                            "chapter_index {ci} out of range (chapters={})",
+                            bundle.chapters.len()
+                        ),
+                        None,
+                    );
+                }
+            }
+        } else {
+            bundle.chapters.last().map(|ch| ch.face)
+        };
+        if let Err(e) = admit_source(&mut store, &mut table, BOOTSTRAP_WENZ, Skin::Zh, &mut fuel) {
+            return err_json("E-DONG-BOOTSTRAP", &format!("{e:?}"), None);
+        }
+        for ch in &bundle.chapters {
+            if let Err(e) = admit_source(
+                &mut store,
+                &mut table,
+                &ch.canonical_zh_wenz,
+                Skin::Zh,
+                &mut fuel,
+            ) {
+                return err_json("E-DONG-ADMIT", &format!("{e:?}"), None);
+            }
+        }
+        chosen_face
+    } else {
+        if chapter_idx.is_some() {
+            return err_json(
+                "E-REQ-CHAPTER",
+                "'chapter_index' is only supported with 'gwen_source'",
+                None,
+            );
+        }
+        if let Err(e) = admit_source(&mut store, &mut table, &source, Skin::Zh, &mut fuel) {
+            return err_json("E-DONG-ADMIT", &format!("{e:?}"), None);
+        }
+        None
+    };
 
-    let Some((target, cand)) = find_target_item(&store, &table, item_name.as_deref()) else {
+    let Some((target, cand)) = find_target_item(
+        &store,
+        &table,
+        item_name.as_deref(),
+        preferred_face,
+        item_idx,
+    ) else {
         return err_json("E-DONG-ITEM", "target Out item not found in admitted unit(s)", None);
     };
     let meta = cand.items()[target.item.0 as usize];
@@ -732,6 +863,8 @@ fn op_dong_ask_recheck(input: &[u8]) -> Vec<u8> {
     w.push_bool(true);
     w.push_key(&mut first, "schema");
     w.push_str("wen-dong-report/v1");
+    w.push_key(&mut first, "source_kind");
+    w.push_str(source_kind);
     w.push_key(&mut first, "verdict");
     w.push_str(verdict_code_str(active_verdict));
     w.push_key(&mut first, "verdict_zh");
