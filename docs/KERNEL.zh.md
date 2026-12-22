@@ -53,6 +53,8 @@
 
 **读数相同还能差多少？** [有限情形的信息缺口](../formal/Dao/Analysis/Decision/InformationGap.lean)把同答接到概率上：固定先验，给定来源后独立产生消息与待问结果。同一消息下所有正概率来源给出相同结果分布，当且仅当消息保住了关于结果的全部互信息，也当且仅当任意两项按结果计酬的选择都不损失最优收益。逐一拿有限后续的答案来问，且消息确定、来源满支撑时，回到 `ExactSummary`；删去满支撑，零概率来源在精确同答里仍可能要紧。[未来证据](../formal/Dao/Analysis/Decision/FutureEvidence.lean)进一步把选择放在下一次取样之前：固定两种解释、完整记录和交接方法，后来者少收到的平均对数证据可拆成选实验的损失与交接的损失，只看末端分布分不出两者（见 [`sameDelivery` 与保存反例](design/INFORMATION-AND-TIME.zh.md#integration)）。
 
+**同一组检验，换到文字这一边。** 上面问两个处境何时不必分开，[`alikeIffReplaceable`](../formal/Dao/Core/Kernel/Expression.lean#L70) 问两段文何时不必分开。不论读者处在什么处境、后面接什么都同答，恰好等于在任何一篇里都能互换。顺着定义往下追若总能追到根，都从头往下一个字一个字读、守同样的定义、对根的看法又一致的读者，对一切篇章都一致（[`sharedVocabulary`](../formal/Dao/Core/Structure/Vocabulary.lean#L136)）。加上概率，只要听者没有把会发生的事当成绝不可能，他的平均意外就恰好分成世界未定、话里漏掉、听者读错三项（[`threeParts`](../formal/Dao/Analysis/Decision/ListenerLoss.lean#L82)）。这几件事合起来怎样说明理解、压缩、语言和智能，见[《什么是智能》第 2 节](papers/what-is-intelligence-and-why-neural-networks-work/paper-zh.md#one-account)。
+
 <a id="param-indep-not-entails"></a>
 
 **独 ⊭（律义之界）。** 保持动力学 `d`，换一个评价参数 `v`。若律在此成立且换参后仍成立，而另一参数使目标失败，这条律就推不出目标。目标也依赖 `d` 时，反例须落在同一个 `d` 上。见 [`paramIndepIffClosed` 与 `ParamIndep.notEntailsDep`](../formal/Dao/Core/Kernel/Boundaries.lean)。
@@ -283,7 +285,7 @@ DetDynSys / DynHom  ──►  ApproxDynHom(ε)  ──►  StochDynHom(ε)
 **形式证明之外仍须独立给出：** 水位表还能显示「稳定」，取水人却可能已经换了。谁有权取多少水、哪种损失算失败、谁能喊停，由[我们愿意承担的方向](../THEWAY.md)与当事人的实际处境决定；现实中哪些轨迹真的可能发生，回到[实测、反例与撤回记录](../empirical/TESTS.zh.md)查。
 
 - **已识别的架构欠账（详见[只读主干审计快照](design/formal-spine-review/SPINE-AUDIT-2026-12-22.zh.md)）：**
-  - 在 63 个 `Dao.Analysis.*` 叶/子模块中，46 个传递连通至 `Dao.Core.*`，仍有 **17 个纯 Mathlib 孤岛**未接入核心（`Decision` 3 个：`DelayedQuestion`、`ReadBudget`、`TimelyReply`；`Dynamics` 11 个：`EligibilitySNR`、`FeedbackWeight`、`FieldNoether`、`LieAlgebraDynamics`、`NoetherConservation`、`PhaseResponse`、`RecentInput`、`ReciprocalResponse`、`SymmetryFlowBridge`、`SymplecticPoisson`、`WalkFeedback`；`Geometry` 3 个：`RenouNetwork`、`ReturnDimension`、`SignalDimension`）。
+  - 在 66 个 `Dao.Analysis.*` 叶/子模块中，49 个传递连通至 `Dao.Core.*`，仍有 **17 个纯 Mathlib 孤岛**未接入核心（`Decision` 3 个：`DelayedQuestion`、`ReadBudget`、`TimelyReply`；`Dynamics` 11 个：`EligibilitySNR`、`FeedbackWeight`、`FieldNoether`、`LieAlgebraDynamics`、`NoetherConservation`、`PhaseResponse`、`RecentInput`、`ReciprocalResponse`、`SymmetryFlowBridge`、`SymplecticPoisson`、`WalkFeedback`；`Geometry` 3 个：`RenouNetwork`、`ReturnDimension`、`SignalDimension`）。
   - 审计盘点出 **6 类平行原语家族**：`Reach`/传递闭包、转移系统打包、商的存在性、写隔离/非干扰、裁决/结果类型、迭代算子。Stage 1 的 `SpineBus` 已收敛了其中第 1、2、4 类的核心部分，但**裁决类型统一格**与**迭代算子统一**仍未合并；`layers.toml` 也仍有若干叶模块待评估是否降为 `extension`。
 - **其余层级各自带有独立前提：**
   - **分析层：** [信念综合](../formal/Dao/Analysis/Decision/BeliefSynthesis.lean)的 `finiteExecSynthesis` 另需有限载体、可判定性与穷尽动作表；[`anytimeVilleInequality`](../formal/Dao/Analysis/Decision/SequentialDetection.lean) 只给有限期限内的界；[散度](../formal/Dao/Analysis/Probability/Divergences.lean)里 `klDivDpi` 需 `AbsCont p q`，`donskerVaradhanBound` 另需 `AbsCont q π` 与 `β > 0`。

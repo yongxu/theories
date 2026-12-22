@@ -400,6 +400,7 @@ $$
 | 有损编码 | [RateDistortion](../../formal/Dao/Analysis/Probability/RateDistortion.lean) 的 `rateOptimalIff`、`gibbsGap` | 参考分布错配多付的恰是输出边缘的 KL。固定参照、失真表和正权重后求 Gibbs 最优核。未同时替人选失真表 |
 | 从 KL 恢复 | [Recovery](../../formal/Dao/Analysis/Probability/Recovery.lean) 的 `klLossEqPosterior`、`tvRecoveryLeSqrt`、`klLossZeroIffCommonRecovery` | 对 $P\ll Q$，损失不超过 $\epsilon$ 时按 $Q$ 反推的分布误差至多 $\sqrt{\epsilon/2}$。不要求所有格子都出现 |
 | 计数、后验与变分自由能 | [CountEvidence](../../formal/Dao/Analysis/Probability/CountEvidence.lean) 的 `freeEnergyGapEqKl`、`gapCountsGivenRecord`、`countBound` | 观察有正概率，候选不越出后验支撑，目标函数超出惊奇量的部分正是对后验的 KL。这里由实数 KL 推回自然数界。[原有独立计数证明](../../history/pieces/life-and-ecology/lean/free-energy/FreeEnergyReals.lean)仍在原处 |
+| 听者为什么会错，听得再多能不能改好 | [ListenerLoss](../../formal/Dao/Analysis/Decision/ListenerLoss.lean) 的 `threeParts`、`cannotTellApart`，[LearningCost](../../formal/Dao/Analysis/Decision/LearningCost.lean) 的 `misreadingBecomesBelief`、`shortRulesCostLittle` | 平均意外恰好分成世界未定的、话里漏掉的（即上面的缺口）和听者读错的三项。只看听到的和后来的，分不开前两项。读错的一项，若规则不变，又在听者能拼写的有限族里，听者一开始给了它正的权重并按贝叶斯法则更新，平均总量就有上限。这和上文把损失分给选样与交接是两种不同的分法。通俗说法见[《什么是智能》第 2 节](../papers/what-is-intelligence-and-why-neural-networks-work/paper-zh.md#three-parts) |
 | 换题、方向与交接 | [敞镜复算](../../mirror/tests/test_information.py)及[论文例的穷举](../../mirror/tests/test_information_lamp.py) | 两种问法互信息相同，改问 R、D 后 $13/16$ 与 $12/16$ 对调。另核对预告与按时翻译、三灯一至四步、三词保管决策。任意长度的三灯结论见第四节纸笔论证 |
 
 <a id="integrated-physics"></a>

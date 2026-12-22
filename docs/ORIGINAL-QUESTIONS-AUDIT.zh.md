@@ -53,6 +53,7 @@
 - *什么会迫使改口。* 有人证明《文》核心词汇的定义依赖图有良基，或者给出一处不可消除的循环。
 - *现状补充（Round 4，基线之后；不改上表的基线判别）。* 新增 [`SelfReferenceBoundary.lean`](../formal/Dao/Core/Structure/SelfReferenceBoundary.lean)（严格 `#[]` 零公理，零 `.injEq` 豁免）正式把 Q2 的前半（自指或未定义原初项的必然性）落入 Rank-0 核心：（1）正面证出良基或分层定义系统唯一决定语义（`wellFoundedUniqueValuation`、`wellFoundedExistsValuation`）；（2）反面以有限鸽笼构造性证出任何非空有限定义图若不留未定义原初项则必有循环（`totalFinDefGraphHasCycle`、`acyclicFinDefGraphHasPrimitive`、`acyclicFinDefGraphHasRank`）；（3）对角线阻塞 `noTotalSelfTruthPredicate` 证出布尔自解码空间内部不可计算自身真值谓词；（4）`seedCycleGraph`（`World → Order → Pattern → World`）见证环状定义允许多解（`circularSystemNonUniqueValuation`，接回 `Boundaries.ParamIndep.notEntails`），而 `groundedSeedGraph`（以 `Diff` 为原初项）与 4 层 `wenNativeStratumGraph` 皆良基分层（有限图模型边界见模块内 `DE-30` 说明；后半句 Q14 与自然语言演化仍敞开）。
 - *现状补充（Round 4B，全量真实语料审计）。* [`audit_native_def_graph.py`](../wen/scripts/audit_native_def_graph.py) 与 [`46-q2-native-def-graph-audit.zh.md`](design/nature-of-wen/46-q2-native-def-graph-audit.zh.md) 对全量原生 `.wenz`（`31` 单元、`1,097` 条声明、`1,275` 个命名符号）及 `114` 份 `formal/Dao/` 模块运行确定性词法/AST 图审计（`--check` 通过）：剥离归纳类型自身递归后，原生 `.wenz` **非归纳自环 = `0`、多节点强连通分量 = `0`、原初基元 `44` 个、`15` 层严格良基（`max_rank = 14`）**，`formal/Dao/` `114` 模块（`600` 边）亦严格无环（`DE-30` 词法依赖边界：`0` 环仅针对当前核心语料定义图，不替代 Q14）。
+- *现状补充（2026-12-22，不改基线判别）。* 定义系统的定理现在读到了语言上（[`Vocabulary.lean`](../formal/Dao/Core/Structure/Vocabulary.lean)，零公理）。顺着一个词的定义往下追若总能追到头，它就有一段只用根的写法（[`tracesToRoots`](../formal/Dao/Core/Structure/Vocabulary.lean#L101)）。词数有限时，不绕圈就总能追到头。两个词互相定义时，人人守约仍可各说各的（[`circleLeavesOpen`](../formal/Dao/Core/Structure/Vocabulary.lean#L175)）。这回答「定义够不够用」，没有回答读者怎样在定义不全时接住意思。
 
 **Q3 · 系统的持守。** 种子把「在时间中维持某种动态样式」的物称为系统（[L19](../history/pieces/foundations-and-logic/sources/2022-04-07_World-of-Possibilities.txt#L19)）。
 - *最强回答（玩具模型内）。* 整数线上的局部再生：间隙为六时轨道在第二拍复原，为七时中心永久空掉；完整的中心记录分不出两者（[`centralSplit`](../formal/Dao/Core/Communication/LocalRegeneration.lean#L243)），多看一个位点就够（[`repairIffSupport`](../formal/Dao/Core/Communication/LocalRegeneration.lean#L261)）。
@@ -120,6 +121,12 @@
 - *什么会迫使改口。* 一个没有中心、没有偏好之形、听取次序也对称的交流模型，出现了收敛。
 - *现状补充（Round 3，基线之后；不改上表的基线判别）。* 现已重落主干 [`MultiAgentCoSelection.lean`](../formal/Dao/Alignment/Theory/MultiAgentCoSelection.lean) 第二部分（`#[]` 零公理，不依赖 `archive/v1-final`）：`symmetricRuleNeverBreaksDisagreement` 证出同时对主体交换与符号交换对称的规则把对称分歧永久留在 `ViabilityKernel` 内，而 `rotatingOrderConvergesWithoutDominance` 证明给定首轮发言人即可在 1 步内由其符号锁死共识（此后 `speaker` 标签交替但不再改变 `pair`，本质为首轮发言人决胜，并非迭代式无主权协商收敛）。
 - *现状补充（Round 4B，穷举规则与丢包/乱序边界）。* [`q10-q13-q15-coselection-v1`](../empirical/agents/q10-q13-q15-coselection-v1/RESULTS.md) Part B 穷举全部 `256` 条确定性双符号规则（`4/4` 双对称死锁），并给出精确 `Fraction` 丢包退化曲线与异步乱序边界（无纪元围栏异步乱序 `DEFEATED`，单调纪元围栏 `11/12` 恢复）。
+- *现状补充（2026-12-22，不改基线判别）。* 几处新结果，都是零公理，在 [`SharedSigns.lean`](../formal/Dao/Core/Communication/SharedSigns.lean) 与 [`Vocabulary.lean`](../formal/Dao/Core/Structure/Vocabulary.lean)。合起来怎样说明语言和理解，见[《什么是智能》第 2 节](papers/what-is-intelligence-and-why-neural-networks-work/paper-zh.md#one-account)。
+  - **上面那句「永不」还要两个前提。** 律的结果要唯一，换名又要把每个字都换掉（[`evenSplitStays`](../formal/Dao/Core/Communication/SharedSigns.lean#L291)）。归档的 `never_agrees_of_both` 两条都有，转述时丢了。只有相争的两个字时，后一条自然成立。有第三个字，两方可以同时改用谁都没用的那个，一步就相合，规则不偏任何一方，也不偏任何一个字（[`thirdSignSettles`](../formal/Dao/Core/Communication/SharedSigns.lean#L330)）。照字面，这已合于上面的改口条件。它靠的是字恰好三个，因此「谁都没用的那个」只有一个，而且两方是一同改用新字，不是互相听。所以要改的是「永不」这句话，还不能由此说「和」的环境会使人相合。
+  - **听取次序能使两方相合，上文已经列出，归档也证过。** 听取不偏哪个字，归档也证过（`hear_keeps_renaming`）。这次新证的是，准许一切听取次序的律，也不偏哪一方（[`talkIsEvenHanded`](../formal/Dao/Core/Communication/SharedSigns.lean#L360)）。两方之间无论谁先听，听一次就相合，留下的是说话一方的字（[`eitherOrderSettles`](../formal/Dao/Core/Communication/SharedSigns.lean#L382)）。人多时，从任何开头都有一串听取使全体相合（[`shareableIffInUse`](../formal/Dao/Core/Communication/SharedSigns.lean#L126)）。这支持上面的「对手解释」。打破对称的仍是每一次听取里谁听谁说，只是不必有人来规定。它没有说每一种次序都会使许多人相合，也没有说相合在哪个字上更好。
+  - **「可追溯到同一根」有了确切的说法，也有了一半答案。** 顺着定义往下追若总能追到根，守同样的定义、对根的看法又一致的人，对一切篇章都一致（[`sharedVocabulary`](../formal/Dao/Core/Structure/Vocabulary.lean#L136)）。另一半仍缺：没有结果说明「和」会使人偏向由根长成的字。
+  - **合掉的分法怎样回来。** 靠互相听能分开两件事，当且仅当有人说前一件事的字，不同于有人说后一件事的字。两人可以不同，哪怕各人自己说这两件事都只用一个字（[`separableIff`](../formal/Dao/Core/Communication/SharedSigns.lean#L148)）。人人对两件事都用同一个字时，才要有人另造一字（[`coinedReturns`](../formal/Dao/Core/Communication/SharedSigns.lean#L171)）。
+- *现状补充（2026-12-22，关于「争」）。* 在 Crawford 与 Sobel 1982 年的模型里，私利相对共担的损失越大，信得过的词越少，直到只剩一个（[`believableIff`](../formal/Dao/Analysis/Decision/BelievableWords.lean#L211)、[`contentionSilences`](../formal/Dao/Analysis/Decision/BelievableWords.lean#L243)）。「我大于理」时，语言会失去什么，这是一个例子。它只谈一人说一人听，共担多少是给定的，没有接上关系之我的那个机制。
 
 **Q14 · 准则怎样形成。** 总纲：「要是问一个原来辨不清方向的生命怎样学会了辨路，读懂痕迹的也许还只有我们」（[#generation](../AGENTS.md#generation)）。关系之我母题也指出它的两个机制（环境选择行为模式、和的环境选择语言）从未接上，大同机制与关系本体之间「靠断言，不靠推导」（[L468–L470](../history/pieces/foundations-and-logic/theories/relational-self-and-datong/README.md#L468-L470)）。
 - *已收窄的回答。* 见链 IV：外部给出的停止位就能解释「何时完成」，因此成功本身不能证明思想形成。
@@ -232,7 +239,7 @@ organizing-action 从 Ren 的一句话出发：写字时我们想的是思想，
 
 ## 本文最可能被推翻之处
 
-- 状态判别是 AI 读法。最弱的两处：Q12 判「已真答」依赖逐句对应章自己的类别；Q13 依赖仅存于 `archive/v1-final` 的 `SharedCodes`，主干 `formal/` 中没有对应模块。
+- 状态判别是 AI 读法。最弱的两处：Q12 判「已真答」依赖逐句对应章自己的类别；Q13 依赖仅存于 `archive/v1-final` 的 `SharedCodes`，主干 `formal/` 中没有对应模块。（2026-12-22 补：现已由 [`SharedSigns.lean`](../formal/Dao/Core/Communication/SharedSigns.lean) 在主干重证，归档没有的几处也列在 Q13 的补充里。）
 - Q5「全库无处接住」是一个全称否定，只按 `LOOP.md`、`formal/Dao/` 与所列母题检索过；`history/` 中若有未入索引的分配模型，这一判就要改。（形式一侧已由 Round 2 的 `CompoundingLockIn` 改判，实测一侧仍成立。）
 - 链 IV 第 4 点的 `Observation.Response.conflict` 对应未经核实，只是结构同型。
 

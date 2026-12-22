@@ -102,8 +102,8 @@
 
 | 使用处 | 现在可以据此做什么 | 应停在哪一步 |
 |---|---|---|
-| [Q14 原问补充](../ORIGINAL-QUESTIONS-AUDIT.zh.md#L127)和[形式导读](q14-q15-genesis-and-followability.zh.md#L28) | 对已给余迹判断能否区分，对已给操作判断能否及时纠错。另查了外置停止位的前提。 | 撤回把已有读法说成自主发现操作。草稿题泄漏已有[旧勘误](../../empirical/agents/q14-q15-genesis-followability-v1/ERRATUM.md)，不重复算成果。 |
-| [L5 原问补充](../ORIGINAL-QUESTIONS-AUDIT.zh.md#L166)、[中文](../../empirical/TESTS.zh.md#trial-ad1-l5-real-harm)与[英文实验总表](../../empirical/TESTS.md#trial-ad1-l5-real-harm) | [原研究](../../empirical/agents/l5-real-harm-split-v1/PRE-DECISION.zh.md#L11)与[总账](../LOOP.md#L17)已分清历史目标和实际授权。此次重放确认第 15、95 条拟改参数相同、评测不同，第 99 条多一笔付款而标签阴性。现在把限制带回摘要。 | 模拟银行任务的历史标签不能判定真实资金损失。[直接读取结局的理想探针](../../formal/Dao/Alignment/Evidence/RealHarmSplitBridge.lean#L467)未证明决前有信号或能阻止。 |
+| [Q14 原问补充](../ORIGINAL-QUESTIONS-AUDIT.zh.md#L133)和[形式导读](q14-q15-genesis-and-followability.zh.md#L28) | 对已给余迹判断能否区分，对已给操作判断能否及时纠错。另查了外置停止位的前提。 | 撤回把已有读法说成自主发现操作。草稿题泄漏已有[旧勘误](../../empirical/agents/q14-q15-genesis-followability-v1/ERRATUM.md)，不重复算成果。 |
+| [L5 原问补充](../ORIGINAL-QUESTIONS-AUDIT.zh.md#L172)、[中文](../../empirical/TESTS.zh.md#trial-ad1-l5-real-harm)与[英文实验总表](../../empirical/TESTS.md#trial-ad1-l5-real-harm) | [原研究](../../empirical/agents/l5-real-harm-split-v1/PRE-DECISION.zh.md#L11)与[总账](../LOOP.md#L17)已分清历史目标和实际授权。此次重放确认第 15、95 条拟改参数相同、评测不同，第 99 条多一笔付款而标签阴性。现在把限制带回摘要。 | 模拟银行任务的历史标签不能判定真实资金损失。[直接读取结局的理想探针](../../formal/Dao/Alignment/Evidence/RealHarmSplitBridge.lean#L467)未证明决前有信号或能阻止。 |
 | [Mirror 的 Arm4](../../empirical/mirror/real-repo-incidents-v3/run_real_incidents_v3.py#L834) | 旧版仅凭证明回执就把原句升至 `GROUNDED`。修正后，[同一回执](#check)仍能核对证明，原句保持 `OPEN_LOCUS`。 | 旧例只供回归，不进新盲集。原句审阅有无在决定前独立发生，仍靠来源核实。 |
 | [Q14/Q15 评分与交接](#missing) | 只报告现有输入支持的计算。先查原应发生的交接、能否退出和缺测。 | 原候选未采用。现版[另给名单再算](../../empirical/agents/q14-q15-genesis-followability-v1/ERRATUM.md#k3)，仍无现场成绩。 |
 | [生生与轮换见证](COOPERATION-AND-RENEWAL.zh.md#seedbed) | 保留内部活着仍可能损及下游的反例。 | 不再用换种子回答身份是否生效。代码没读身份，与另有保护托底，是两种不同的解释。 |

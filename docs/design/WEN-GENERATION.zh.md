@@ -231,7 +231,7 @@ F([x]) = F(L_x([空串])) = L_x(F([空串])) = [xw]。
 
 「结构化表达」和「行为的名」至此有了精确的分工。要从名取回原证、出处和谁曾经改过它，就保留指向那次构造的引用。只为继续应答，几个构造可以共用一个行为。把后一种合并当成前一种可逆展开，丢失的恰好是后来者重审那条理所需的材料。
 
-仓库的 [`Continuation.Same`](../../formal/Dao/Core/Kernel/Continuation.lean#L31)处理固定确定系统里同一串后续动作和问题。[`extensionIff`](../../formal/Dao/Core/Kernel/Continuation.lean#L101)给出扩展后仍保住旧区分的充要条件，新问对旧同答者仍同答，每个新动作也把旧同答者送到旧同答者。上面推广到有左右文和绑定的说法是纸面推论，需另守合法代入的条件。
+仓库的 [`Continuation.Same`](../../formal/Dao/Core/Kernel/Continuation.lean#L31)处理固定确定系统里同一串后续动作和问题。[`extensionIff`](../../formal/Dao/Core/Kernel/Continuation.lean#L101)给出扩展后仍保住旧区分的充要条件，新问对旧同答者仍同答，每个新动作也把旧同答者送到旧同答者。逐字往下读时，两段文若不论读者处在什么处境、后面接什么都同答，就可以在任何一篇里互换，接起来也仍同答（[`alikeIffReplaceable`](../../formal/Dao/Core/Kernel/Expression.lean#L70)、[`alikeAppend`](../../formal/Dao/Core/Kernel/Expression.lean#L84)）。本节前面对一般上下文（带接口、合法性和绑定）的说法仍是纸面推论，需另守合法代入的条件。
 
 <a id="new"></a>
 ## 六、旧表达不够时，怎样生出一种法，供许多字共用？
@@ -305,7 +305,7 @@ F([x]) = F(L_x([空串])) = L_x(F([空串])) = [xw]。
 - 省独立规定。一个「守步还原」覆盖所有合格的起点、动作和换境。新来的实例能否沿用旧证，取决于能否交出对应的保步根据。这种节省有时比少写几个字更大。
 - 省需要区分的情形。只记刚好够答的东西，能减少后续推演要处理的分支。一旦新问题把它分开，回到原记录重新划分。
 
-若只关心书写代价，定义一次花 `d`，每次展开要 `l`，改为引用花 `r`，另有全部换境和核对代价 `a`，用 `q` 次要满足 `q(l−r) > d+a` 才真节省。字未必越少越好。一个人省掉的说明若转成十个读者的猜测，就得把读者一边也算进去。[原有宏展开证明](../../formal/Dao/Core/Communication/OperatorGenesis.lean#L212)给出重复宏与原串的最终状态一致。[另一条证明](../../formal/Dao/Core/WenSemantics/RehearsalAndMing.lean#L542)说明给定逐步相容时整段也相容。二者都未替此处选择代价和观察者。
+若只关心书写代价，定义一次花 `d`，每次展开要 `l`，改为引用花 `r`，另有全部换境和核对代价 `a`，用 `q` 次要满足 `q(l−r) > d+a` 才真节省。字未必越少越好。一个人省掉的说明若转成十个读者的猜测，就得把读者一边也算进去。意思这一边不会因起名而变，前提是读者守着那条定义（[`namingKeepsMeaning`](../../formal/Dao/Core/Structure/Vocabulary.lean#L146)）。[原有宏展开证明](../../formal/Dao/Core/Communication/OperatorGenesis.lean#L212)给出重复宏与原串的最终状态一致。[另一条证明](../../formal/Dao/Core/WenSemantics/RehearsalAndMing.lean#L542)说明给定逐步相容时整段也相容。这几条都未替此处选择代价和观察者。
 
 ### 生长的三种来源
 

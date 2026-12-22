@@ -123,7 +123,7 @@
 
 ### 为什么会为了下一人，在眼下已经判明时再查一行？
 
-[Q10 原审计](../ORIGINAL-QUESTIONS-AUDIT.zh.md#L100)曾说，任意给定的初态只要票够即可按表决撤销刹车。[原勘误](CONCERN-AND-REVISION.zh.md#quorum-correction)有据可查。任意初态还须满足钥匙隔离条件。我们重跑了[原证明与取数程序](../../wen/bridges/replay_audit_citations.py)，核对了[页面原表](../../wen/web/revision-brake.json)。表中每行是一个初态，不是假定可以从启用刹车沿着这些行一步步走过来。
+[Q10 原审计](../ORIGINAL-QUESTIONS-AUDIT.zh.md#L101)曾说，任意给定的初态只要票够即可按表决撤销刹车。[原勘误](CONCERN-AND-REVISION.zh.md#quorum-correction)有据可查。任意初态还须满足钥匙隔离条件。我们重跑了[原证明与取数程序](../../wen/bridges/replay_audit_citations.py)，核对了[页面原表](../../wen/web/revision-brake.json)。表中每行是一个初态，不是假定可以从启用刹车沿着这些行一步步走过来。
 
 | 票数达标 | 钥匙隔离标志 | 规则允许这一步 | 本次交给接手者什么 |
 |---|---|---|---|

@@ -22,7 +22,7 @@
 
 ### 1.2 神经网络与「文」的两道硬分叉（为何不能只靠 LLM 自己完成「文」的承诺）
 
-1. **缓存压缩必然伴随自动失明（Automated Inattention）`[已证/仓库现有]`：**  
+1. **漂移把合并的两种情形分开时，缓存压缩会自动失明（Automated Inattention）`[已证/仓库现有]`：**  
    [`cachedCompressionInducesAutomatedInattention`](../../../formal/Dao/Core/Extensions/AttentionAndCompression.lean#L471) 证明：一旦预编译词元 `C.token` 把一组切片 `C.dims` 折叠固化，当真实世界在某条切片 `d ∈ C.dims` 上发生漂移（`FDrift.slice d s₁ ≠ FDrift.slice d s₂`）并劈开生死谓词 `Viable` 时，**只要漂移前观测一致，`C.token s₁ = C.token s₂` 必定成立**——一切依赖冻结解码器 `Code → Bool` 与 `C.token`-闭合证书的判断全部失效。  
    在部署期权重冻结的 LLM 上，这一机制与 [`frozenSlowStateDriftWallVsEmbodiedCoBecoming`](../../../formal/Dao/Core/Extensions/AdaptiveHorizons.lean#L731) 叠加：哪怕快上下文调度 `sched` 每步做到窗内最优，一旦外部制度漂移越过慢权重容限，宿主储备必归零。`[构造/推演]` 换言之，**LLM 在推理期只能靠注意力重组已有切片（`解字 / decompressionRestoresLostDistinction`），却无法凭单次前向自身生出未曾见过的稳定慢算子（`开维`）。**
 2. **有损思维链（Lossy CoT）会直接在 1D 串行流内复现 `FiberSplit` `[已证/仓库现有]`：**  

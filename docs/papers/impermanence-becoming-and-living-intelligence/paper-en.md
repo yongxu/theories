@@ -107,7 +107,7 @@ flowchart LR
 
 This yields crisp operational characterizations `[Argued]`:
 - **Cognition:** Under finite resource budgets, forming focus via orthogonal slice intersections, compiling recurring regularities into tokens, and diagnosing whether drift requires decompression or endogenous axis genesis.
-- **Living Intelligence:** Not a frozen high-scoring parameter snapshot, but **a system's sustained capacity to co-become with an impermanent world across repeated cycles of token condensation, drift exposure, decompression, and open genesis without sealing off feedback.**
+- **Living Intelligence:** Not a frozen high-scoring parameter snapshot, but **a system's sustained capacity to co-become with an impermanent world across repeated cycles of token condensation, drift exposure, decompression, and open genesis without sealing off feedback.** This says how it lasts in time. For what it revises, see [What Is Intelligence, §2](../what-is-intelligence-and-why-neural-networks-work/paper-en.md#one-account).
 
 ---
 

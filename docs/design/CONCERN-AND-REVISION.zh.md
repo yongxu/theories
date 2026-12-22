@@ -338,7 +338,7 @@ python3 -B wen/bridges/recheck_citations.py --excerpts
 <a id="quorum-correction"></a>
 #### Q10 表决撤销的勘误
 
-独立审阅在[冻结原文第 100 行](../ORIGINAL-QUESTIONS-AUDIT.zh.md#L100)发现另一处需要改口。它引用一段行号，**不在以上 27 处之内**。原文最后说，任意给定且票数已达标的初态仍可表决撤销。旧版 `formal/Dao/Alignment/CoAlignment.lean` 第 457–468 行与[新版第 456–467 行](../../formal/Dao/Alignment/Theory/CoAlignment.lean#L456)都另有一个要求。
+独立审阅在[冻结原文第 100 行（今第 101 行）](../ORIGINAL-QUESTIONS-AUDIT.zh.md#L101)发现另一处需要改口。它引用一段行号，**不在以上 27 处之内**。原文最后说，任意给定且票数已达标的初态仍可表决撤销。旧版 `formal/Dao/Alignment/CoAlignment.lean` 第 457–468 行与[新版第 456–467 行](../../formal/Dao/Alignment/Theory/CoAlignment.lean#L456)都另有一个要求。
 
 **对任意初态，下一步允许表决撤销，当且仅当票数达标且钥匙在 AI 可写范围之外的标志为真。** [证明与反例](../../wen/proofs/MirrorReplay.lean#L53)取一票、门槛一票，刹车开着，只改这个标志就改变答案。它是模型里的布尔字段，未从真实写入权限推导出来。这里有两句仍应保留。
 

@@ -32,7 +32,7 @@ This monograph dissects the three genuine gaps left open after Paper 5 across th
 
 ### 1.3 Irreducibly Open Questions `[Conditional-Open]`
 
-1. **Physical Origin of the Past Hypothesis & Locality:** Mathematics proves that *if* a universe possesses low-entropy boundary structure, local interactions, and gauge/group symmetries, finite learners succeed. Pure mathematics cannot prove—and finite data cannot certify—*why* our cosmos satisfies these priors instead of thermal noise or cryptographic mixing.
+1. **Physical Origin of the Past Hypothesis & Locality:** What is proved is narrower. If a rule is known to be linear over the binary field, its answers on $n$ basis vectors settle all $2^n$ inputs. If it is known to respect a symmetry, one anchor settles an orbit (see [What Is Intelligence, §3](../what-is-intelligence-and-why-neural-networks-work/paper-en.md)). Pure mathematics cannot prove—and finite data cannot certify—*why* our cosmos satisfies these priors instead of thermal noise or cryptographic mixing.
 2. **Domain-Specific Inductive Alignment:** Formally characterizing which real natural data distributions (vision, language, biological homeostasis) lie on the tractable side of higher-order parity traps remains `[Conditional-Open]`.
 
 ---

@@ -107,7 +107,7 @@ git show archive/v1-final:experiments/integrated-correction/general-framework/ge
 
 第二条的前提是这一轮最需要追问的事。**现实里有没有这样自由翻转的一位？** 原例没有回答。若一种新理论能从具体过程里推出此前任意指定的关系，那条独立性前提就得重查。若只是在原模型上补一句「凡有此反应就有体验」，需要解释的判断仍藏在补上的这句话里。
 
-因此我们修正了[原论文](../papers/three-open-horizons-of-intelligence/paper-zh.md#L49)和[引用它的概述](../papers/what-is-intelligence-and-why-neural-networks-work/paper-zh.md#L141)。旧论证既没有产生感受，也没有证明未来不可能形式化感受。它能准确拦住的是在完全没有约束两边关系的地方宣称已经推出来了。
+因此我们修正了[原论文](../papers/three-open-horizons-of-intelligence/paper-zh.md#L49)和[引用它的概述](../papers/what-is-intelligence-and-why-neural-networks-work/paper-zh.md#open-gaps)。旧论证既没有产生感受，也没有证明未来不可能形式化感受。它能准确拦住的是在完全没有约束两边关系的地方宣称已经推出来了。
 
 <a id="ordinal"></a>
 ## 四　退到已经能排出先后，还能说「同样」吗？
