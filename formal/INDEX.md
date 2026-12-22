@@ -8,9 +8,9 @@
 
 ## Summary
 
-- Total `.lean` files under `formal/Dao/`: `276`
-- Axiom tiers: `187` strict `#[]`, `0` legacy `.injEq` exempt, `80` Mathlib 3-ax, `1` quarantined strict `#[]`
-- Lifecycle tiers: `97` `spine`, `171` `extension`, `1` `quarantined`, `7` `tooling`
+- Total `.lean` files under `formal/Dao/`: `277`
+- Axiom tiers: `187` strict `#[]`, `0` legacy `.injEq` exempt, `81` Mathlib 3-ax, `1` quarantined strict `#[]`
+- Lifecycle tiers: `98` `spine`, `171` `extension`, `1` `quarantined`, `7` `tooling`
 - Status headers (`STATUS YYYY-MM-DD`): `10` `retracted`, `6` `narrowed`
 - External pins: `10` `pilot-v2 frozen`, `19` `bridge-pinned`
 - Declaration-level contracts (`[[declaration_contracts]]`): `43`
@@ -179,6 +179,7 @@
 | [`Dao.Analysis.Probability.WriteTrace`](Dao/Analysis/Probability/WriteTrace.lean) | R1 Analysis | Probability | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Quotients.AdaptiveQuotientRollout`](Dao/Analysis/Quotients/AdaptiveQuotientRollout.lean) | R1 Analysis | Quotients | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Quotients.DeterministicQuotientBridge`](Dao/Analysis/Quotients/DeterministicQuotientBridge.lean) | R1 Analysis | Quotients | Mathlib 3-ax | — | extension | — |
+| [`Dao.Analysis.Quotients.MorphismTower`](Dao/Analysis/Quotients/MorphismTower.lean) | R1 Analysis | Quotients | Mathlib 3-ax | — | spine | — |
 | [`Dao.Analysis.Quotients.ProbAdaptiveSync`](Dao/Analysis/Quotients/ProbAdaptiveSync.lean) | R1 Analysis | Quotients | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Quotients.QuantitativeLift`](Dao/Analysis/Quotients/QuantitativeLift.lean) | R1 Analysis | Quotients | Mathlib 3-ax | 5× `mathlib_zero_axiom` | spine | — |
 | [`Dao.Learning`](Dao/Learning.lean) | R2 Domains | (barrel) | Mathlib 3-ax | — | extension | — |

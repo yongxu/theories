@@ -49,6 +49,7 @@ optional_targets = []
 "Dao.Analysis.Dynamics.ContractionAndTracking" = "spine"
 "Dao.Analysis.Quotients" = "extension"
 "Dao.Analysis.Quotients.QuantitativeLift" = "spine"
+"Dao.Analysis.Quotients.MorphismTower" = "spine"
 "Dao.Analysis.Decision" = "extension"
 "Dao.Analysis.Decision.Blackwell" = "spine"
 "Dao.Analysis.Decision.BeliefSynthesis" = "spine"
