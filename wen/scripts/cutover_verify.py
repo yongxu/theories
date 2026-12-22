@@ -2641,6 +2641,7 @@ def main(argv: list[str] | None = None) -> int:
         ok, rc, tail = run_cmd(
             [sys.executable, "-B", "-O", "-m", "unittest", "discover", "-s", "mirror/tests", "-p", "test_*.py", "-v"],
             cwd=root,
+            timeout_s=900,  # 402 tests with live Lean exports: 433 s on a busy machine (2026-12-22)
         )
         gates["mirror_unittest_suite"] = {"ok": ok, "rc": rc, "tail": tail}
 
