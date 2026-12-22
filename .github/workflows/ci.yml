@@ -121,12 +121,17 @@ jobs:
       PYTHONDONTWRITEBYTECODE: "1"
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 50  # test_machine_check_log audits HEAD~15..HEAD
       - uses: actions/setup-node@v4
         with:
           node-version: "23.11.0"
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Build the wen_m0 binary that the live workbench tests call
+        run: cargo build --manifest-path wen/Cargo.toml -p daoli-wen-m0
       - name: Download built wen/web/dist bundle
         uses: actions/download-artifact@v4
         with:
