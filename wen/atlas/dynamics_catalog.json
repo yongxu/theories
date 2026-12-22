@@ -1,8 +1,10 @@
 {
   "schema_version": "wen-atlas-dynamics-v1",
-  "total_leaf_modules": 230,
+  "total_leaf_modules": 272,
   "modules": [
     "Dao.Alignment.Bridges.Mechanistic",
+    "Dao.Alignment.Evidence.OssCommitSplitV5Bridge",
+    "Dao.Alignment.Evidence.OssCommitSplitV6Bridge",
     "Dao.Alignment.Evidence.RealHarmSplitBridge",
     "Dao.Alignment.Evidence.SeasonReward",
     "Dao.Alignment.Evidence.TR2SplitBridge",
@@ -39,7 +41,9 @@
     "Dao.Alignment.Theory.CompatBoundary",
     "Dao.Alignment.Theory.CompatCore",
     "Dao.Alignment.Theory.CompoundingLockIn",
+    "Dao.Alignment.Theory.ConcurrentHandoffBounds",
     "Dao.Alignment.Theory.ContextualChoice",
+    "Dao.Alignment.Theory.CostlyGenerativity",
     "Dao.Alignment.Theory.DecentralizedCellWitnesses",
     "Dao.Alignment.Theory.DecentralizedCompat",
     "Dao.Alignment.Theory.Dialogue",
@@ -52,28 +56,36 @@
     "Dao.Alignment.Theory.GuardedScalar",
     "Dao.Alignment.Theory.HandoffReports",
     "Dao.Alignment.Theory.HiddenWiring",
+    "Dao.Alignment.Theory.HypergraphRegen",
     "Dao.Alignment.Theory.InquiryBoundary",
     "Dao.Alignment.Theory.InquiryRenewal",
     "Dao.Alignment.Theory.JointInquiry",
+    "Dao.Alignment.Theory.KeepingOptions",
     "Dao.Alignment.Theory.LastChance",
     "Dao.Alignment.Theory.LastReading",
     "Dao.Alignment.Theory.LearnedReading",
     "Dao.Alignment.Theory.Lineage",
     "Dao.Alignment.Theory.LocalOverwrite",
     "Dao.Alignment.Theory.LocalPairing",
+    "Dao.Alignment.Theory.MisspecifiedInquiry",
     "Dao.Alignment.Theory.MultiAgentCoSelection",
     "Dao.Alignment.Theory.MultiSeasonRegen",
     "Dao.Alignment.Theory.MutualReading",
     "Dao.Alignment.Theory.OneShotInquiry",
+    "Dao.Alignment.Theory.OnlineDistinctionGenesis",
     "Dao.Alignment.Theory.OnlineHandoff",
+    "Dao.Alignment.Theory.OpenBoundaryDiscovery",
     "Dao.Alignment.Theory.OpenDuties",
+    "Dao.Alignment.Theory.OpenProbeWall",
     "Dao.Alignment.Theory.PairErasure",
     "Dao.Alignment.Theory.PairReadout",
     "Dao.Alignment.Theory.Perspective",
+    "Dao.Alignment.Theory.PhaseAlignmentWalls",
     "Dao.Alignment.Theory.PhasedCopy",
     "Dao.Alignment.Theory.PhasedStream",
     "Dao.Alignment.Theory.ReceiverStream",
     "Dao.Alignment.Theory.RecoveryTime",
+    "Dao.Alignment.Theory.RelativeAlignmentArchitecture",
     "Dao.Alignment.Theory.Retry",
     "Dao.Alignment.Theory.ReviewDepth",
     "Dao.Alignment.Theory.Revision",
@@ -110,26 +122,36 @@
     "Dao.Analysis.Decision.UpperSets",
     "Dao.Analysis.Dynamics.ContractionAndTracking",
     "Dao.Analysis.Dynamics.DescentAndInvariance",
+    "Dao.Analysis.Dynamics.EligibilitySNR",
     "Dao.Analysis.Dynamics.EntropyBalance",
     "Dao.Analysis.Dynamics.Envelopes",
     "Dao.Analysis.Dynamics.FeedbackWeight",
+    "Dao.Analysis.Dynamics.FieldNoether",
     "Dao.Analysis.Dynamics.FourierReadout",
     "Dao.Analysis.Dynamics.FreeEnergyRecovery",
+    "Dao.Analysis.Dynamics.LieAlgebraDynamics",
     "Dao.Analysis.Dynamics.MetastabilityAndFlux",
+    "Dao.Analysis.Dynamics.NoetherConservation",
     "Dao.Analysis.Dynamics.PhaseResponse",
     "Dao.Analysis.Dynamics.RecentInput",
     "Dao.Analysis.Dynamics.ReciprocalResponse",
+    "Dao.Analysis.Dynamics.SymmetryFlowBridge",
+    "Dao.Analysis.Dynamics.SymplecticPoisson",
     "Dao.Analysis.Dynamics.WalkFeedback",
     "Dao.Analysis.Geometry.BaseNorm",
     "Dao.Analysis.Geometry.CarrierReadout",
+    "Dao.Analysis.Geometry.ComplexGenesisBridge",
+    "Dao.Analysis.Geometry.ComplexNecessity",
     "Dao.Analysis.Geometry.ContactControl",
     "Dao.Analysis.Geometry.ContactEcho",
     "Dao.Analysis.Geometry.EuclideanProjection",
+    "Dao.Analysis.Geometry.MultiBodyChirality",
     "Dao.Analysis.Geometry.PathDuality",
     "Dao.Analysis.Geometry.QuantumEntropyBalance",
     "Dao.Analysis.Geometry.QuantumExactSlice",
     "Dao.Analysis.Geometry.QuantumRelativeEntropy",
     "Dao.Analysis.Geometry.RecordedOutcome",
+    "Dao.Analysis.Geometry.RenouNetwork",
     "Dao.Analysis.Geometry.ReturnDimension",
     "Dao.Analysis.Geometry.SignalDimension",
     "Dao.Analysis.Geometry.WillemsDissipative",
@@ -145,6 +167,7 @@
     "Dao.Analysis.Probability.WriteTrace",
     "Dao.Analysis.Quotients.AdaptiveQuotientRollout",
     "Dao.Analysis.Quotients.DeterministicQuotientBridge",
+    "Dao.Analysis.Quotients.MorphismTower",
     "Dao.Analysis.Quotients.ProbAdaptiveSync",
     "Dao.Analysis.Quotients.QuantitativeLift",
     "Dao.Core.Communication.AdaptiveSerialSync",
@@ -173,6 +196,7 @@
     "Dao.Core.Extensions.ImpermanentBecoming",
     "Dao.Core.Extensions.IntersubjectiveField",
     "Dao.Core.Kernel.Arithmetic",
+    "Dao.Core.Kernel.BeliefFilter",
     "Dao.Core.Kernel.Boundaries",
     "Dao.Core.Kernel.ChoiceExamples",
     "Dao.Core.Kernel.CommonReading",
@@ -195,6 +219,8 @@
     "Dao.Core.Models.LivingUnit",
     "Dao.Core.Models.LosableUnit",
     "Dao.Core.Models.Witnesses",
+    "Dao.Core.Number.ComplexAlgebra",
+    "Dao.Core.Number.ComplexGenesis",
     "Dao.Core.Number.CounterMachine",
     "Dao.Core.Number.ModalFixpoint",
     "Dao.Core.Number.NumberArithmetic",
@@ -209,20 +235,35 @@
     "Dao.Core.Structure.CoupledWeb",
     "Dao.Core.Structure.CoveringAndGluing",
     "Dao.Core.Structure.DynamicWriteGraph",
+    "Dao.Core.Structure.GluingObstruction",
     "Dao.Core.Structure.GroupFactorization",
     "Dao.Core.Structure.HeytingCoproduct",
     "Dao.Core.Structure.HorizonAtlas",
     "Dao.Core.Structure.JointChoice",
     "Dao.Core.Structure.MacroUnit",
+    "Dao.Core.Structure.OpenCarrierDynamics",
+    "Dao.Core.Structure.OpenRevision",
     "Dao.Core.Structure.OrderAndCycles",
+    "Dao.Core.Structure.RecursiveUnit",
     "Dao.Core.Structure.SelfReferenceBoundary",
+    "Dao.Core.Structure.SpineBus",
     "Dao.Core.Structure.SurgicalIntervention",
+    "Dao.Core.Structure.SymmetryComposition",
+    "Dao.Core.Structure.TransformDynamicsBridge",
+    "Dao.Core.Structure.UnifiedDynamicsBus",
     "Dao.Core.Structure.Vocabulary",
     "Dao.Core.Structure.ZiOperator",
+    "Dao.Core.WenSemantics.CoreKernelMeta",
     "Dao.Core.WenSemantics.DifferentialRing",
     "Dao.Core.WenSemantics.FocusCombinators",
+    "Dao.Core.WenSemantics.GradableScaleDrift",
+    "Dao.Core.WenSemantics.GrammarDynamicsMap",
     "Dao.Core.WenSemantics.RehearsalAndMing",
     "Dao.Core.WenSemantics.SituationOperator",
+    "Dao.Core.WenSemantics.XingDependentMeta",
+    "Dao.Core.WenSemantics.XingEnvBoundary",
+    "Dao.Core.WenSemantics.XingInductiveMeta",
+    "Dao.Core.WenSemantics.XingUnifiedMeta",
     "Dao.Learning.Discrete.RelationalGenesis",
     "Dao.Learning.Neural.AttentionAndICL",
     "Dao.Learning.Neural.CompressionAndGrokking",
@@ -231,7 +272,8 @@
     "Dao.Learning.Neural.EoSHypocoerciveTube",
     "Dao.Learning.Neural.ResidualAndNorm",
     "Dao.Learning.Neural.ResidualReadout",
-    "Dao.Learning.Neural.SuperpositionAndLoRA"
+    "Dao.Learning.Neural.SuperpositionAndLoRA",
+    "Dao.Learning.Neural.SymmetrySplitting"
   ],
   "dynamics": [
     {
@@ -622,16 +664,25 @@
       "rank": "Core",
       "family": "02_observation_fiber",
       "title": "联合核与可观活核",
-      "summary": "Joint kernel nesting, KnowsAlways, observed process equivalence, and fiber-lift conditions for live kernels.",
+      "summary": "Joint kernel nesting, KnowsAlways, observed process equivalence, and fiber-lift conditions for live kernels. When states are seen only through a readout, a given policy on beliefs keeps every run safe exactly when the starting belief lies in its greatest winning set. Updating from the full set of states behind the last reading returns the full set behind the next exactly when the step satisfies a reverse commutation with the readout. In one example only a policy that remembers the earlier reading succeeds. In another the same question answers in time before a cut and too late after it, with no visible change.",
       "modules": [
-        "Dao.Core.Kernel.JointKernel"
+        "Dao.Core.Kernel.JointKernel",
+        "Dao.Core.Kernel.BeliefFilter"
       ],
       "lean_anchors": [
         "Dao.Core.Kernel.JointKernel.JointKernel",
         "Dao.Core.Kernel.JointKernel.KnowsAlways",
         "Dao.Core.Kernel.JointKernel.observedProcess",
         "Dao.Core.Kernel.JointKernel.FiberLift",
-        "Dao.Core.Kernel.JointKernel.jointKernelIffObservedKernel"
+        "Dao.Core.Kernel.JointKernel.jointKernelIffObservedKernel",
+        "Dao.Core.Kernel.BeliefFilter.ObsStep",
+        "Dao.Core.Kernel.BeliefFilter.beliefForwardPostSubIffPre",
+        "Dao.Core.Kernel.BeliefFilter.RevFiberComm",
+        "Dao.Core.Kernel.BeliefFilter.historyLosslessIff",
+        "Dao.Core.Kernel.BeliefFilter.historyDropBreaksSafetyWitness",
+        "Dao.Core.Kernel.BeliefFilter.safePolicyIffWinningBelief",
+        "Dao.Core.Kernel.BeliefFilter.coarsestProbeMinimal",
+        "Dao.Core.Kernel.BeliefFilter.deadlineIrreversibleWitness"
       ],
       "pillar": "P1",
       "wall": "W1",
@@ -1146,10 +1197,11 @@
       "rank": "Core",
       "family": "04_boundary_gluing_feedback",
       "title": "宏观单元与扭环反例",
-      "summary": "Framed webs gluing local steps into exact macro horizons; twisted-ring counterexample when gluing fails. For a fixed local decision per reading, two tasks compose by retaining joint assignments on their overlap. Affordable replacement for every partner tests the budget at each exposed assignment. With a reset each round and uncapped carry, all possible ordered bills must clear once and restore the initial balance.",
+      "summary": "Framed webs gluing local steps into exact macro horizons; twisted-ring counterexample when gluing fails. For a fixed local decision per reading, two tasks compose by retaining joint assignments on their overlap. Affordable replacement for every partner tests the budget at each exposed assignment. With a reset each round and uncapped carry, all possible ordered bills must clear once and restore the initial balance. Giving the macro reading its own ledger makes the composite a unit of the same kind, so composition can be repeated, as a three-level example does. Joint viability is then read at the macro level exactly when the horizon is exact, the budget pools, local steps glue and the ledgers agree. Dropping any one breaks this in an example. These conditions must be checked again at each level.",
       "modules": [
         "Dao.Core.Structure.MacroUnit",
-        "Dao.Core.Structure.JointChoice"
+        "Dao.Core.Structure.JointChoice",
+        "Dao.Core.Structure.RecursiveUnit"
       ],
       "lean_anchors": [
         "Dao.Core.Structure.MacroUnit.FramedWeb",
@@ -1161,7 +1213,14 @@
         "Dao.Core.Structure.JointChoice.allPartnersIff",
         "Dao.Core.Structure.JointChoice.Renewal.foreverIff",
         "Dao.Core.Structure.JointChoice.Renewal.sustainsIff",
-        "Dao.Core.Structure.JointChoice.Renewal.repeatJointIff"
+        "Dao.Core.Structure.JointChoice.Renewal.repeatJointIff",
+        "Dao.Core.Structure.RecursiveUnit.ScaleUnit",
+        "Dao.Core.Structure.RecursiveUnit.composeScaleUnits",
+        "Dao.Core.Structure.RecursiveUnit.macroScaleUnitKernelIff",
+        "Dao.Core.Structure.RecursiveUnit.localStepsIffProgressAt",
+        "Dao.Core.Structure.RecursiveUnit.towerRetentive",
+        "Dao.Core.Structure.RecursiveUnit.threeLevelNestedScaleClosure",
+        "Dao.Core.Structure.RecursiveUnit.dropPooledBudgetCountermodel"
       ],
       "pillar": "P3",
       "wall": "none",
@@ -1392,10 +1451,11 @@
       "rank": "Core",
       "family": "07_walls_logic_particles",
       "title": "处境算子与引用分层",
-      "summary": "Carrier defines strata, carrier bijections and the strict bound on quotation depth. SituationOperator adds carrier sorts, causal roles and action polarity. Relabeling by a bijection preserves admissibility. Mutual refinement additionally requires an admissible witness.",
+      "summary": "Carrier defines strata, carrier bijections and the strict bound on quotation depth. SituationOperator adds carrier sorts, causal roles and action polarity. Relabeling by a bijection preserves admissibility. Mutual refinement additionally requires an admissible witness. Role markers bind arguments as extra guards, so narrowing distributes over them. A required role left empty is reported as open and admits nothing.",
       "modules": [
         "Dao.Core.Structure.Carrier",
-        "Dao.Core.WenSemantics.SituationOperator"
+        "Dao.Core.WenSemantics.SituationOperator",
+        "Dao.Core.WenSemantics.GrammarDynamicsMap"
       ],
       "lean_anchors": [
         "Dao.Core.WenSemantics.SituationOperator.CarrierSort",
@@ -1406,7 +1466,11 @@
         "Dao.Core.WenSemantics.SituationOperator.quoteSeamWellStratifiedBlocksUpward",
         "Dao.Core.WenSemantics.SituationOperator.CarrierBijection",
         "Dao.Core.WenSemantics.SituationOperator.refinesLabelSwapEquiv",
-        "Dao.Core.WenSemantics.SituationOperator.refinesImpliesNonEmpty"
+        "Dao.Core.WenSemantics.SituationOperator.refinesImpliesNonEmpty",
+        "Dao.Core.WenSemantics.GrammarDynamicsMap.ThematicMarker",
+        "Dao.Core.WenSemantics.GrammarDynamicsMap.RoleFrame",
+        "Dao.Core.WenSemantics.GrammarDynamicsMap.roleBoundSitOpPreservesNarrowing",
+        "Dao.Core.WenSemantics.GrammarDynamicsMap.missingRequiredRoleYieldsQue"
       ],
       "pillar": "none",
       "wall": "W4",
@@ -1690,7 +1754,7 @@
       "rank": "Analysis",
       "family": "05_quant_learning_dynamics",
       "title": "探针调度、收发与信号读出",
-      "summary": "Fixed observation schedules over channels with history memory; optimality and transfer criteria. Probe access also depends on deadlines, joint phase response and which sending or receiving events are accessible. Reciprocal responses can settle or alternate depending on update order and initial values. For two decaying records, the exact noise limit for recovering the last input depends on both retention and read delay. A return test selects three directions under steering, stability and a strict contrast bound.",
+      "summary": "Fixed observation schedules over channels with history memory; optimality and transfer criteria. Probe access also depends on deadlines, joint phase response and which sending or receiving events are accessible. Reciprocal responses can settle or alternate depending on update order and initial values. For two decaying records, the exact noise limit for recovering the last input depends on both retention and read delay. A return test selects three directions under steering, stability and a strict contrast bound. For a linear trace that holds credit until a delayed outcome, the signal-to-noise ratio is highest when the trace matches the delay profile. With k states it recovers at most the part of the profile in their span, and a trace that never grows with lag collects at most 1/(τ+1) of its energy at lag τ. A step that helps a second task along its gradient raises the loss of the first by at least a stated curvature.",
       "modules": [
         "Dao.Analysis.Decision.ProbeControl",
         "Dao.Analysis.Dynamics.FourierReadout",
@@ -1698,7 +1762,8 @@
         "Dao.Analysis.Dynamics.RecentInput",
         "Dao.Analysis.Dynamics.ReciprocalResponse",
         "Dao.Analysis.Geometry.ReturnDimension",
-        "Dao.Analysis.Geometry.SignalDimension"
+        "Dao.Analysis.Geometry.SignalDimension",
+        "Dao.Analysis.Dynamics.EligibilitySNR"
       ],
       "lean_anchors": [
         "Dao.Analysis.Decision.ProbeControl.completedEq",
@@ -1717,7 +1782,14 @@
         "Dao.Analysis.Dynamics.RecentInput.recentIff",
         "Dao.Analysis.Dynamics.RecentInput.sharedReading",
         "Dao.Analysis.Geometry.ReturnDimension.Test.dimension",
-        "Dao.Analysis.Geometry.ReturnDimension.Test.signalCapacity"
+        "Dao.Analysis.Geometry.ReturnDimension.Test.signalCapacity",
+        "Dao.Analysis.Dynamics.EligibilitySNR.snrLe",
+        "Dao.Analysis.Dynamics.EligibilitySNR.snrMatched",
+        "Dao.Analysis.Dynamics.EligibilitySNR.stateBound",
+        "Dao.Analysis.Dynamics.EligibilitySNR.decayingTraceBound",
+        "Dao.Analysis.Dynamics.EligibilitySNR.geometricTraceAttained",
+        "Dao.Analysis.Dynamics.EligibilitySNR.forgettingCurvature",
+        "Dao.Analysis.Dynamics.EligibilitySNR.zeroJointExcessIff"
       ],
       "pillar": "P1",
       "wall": "none",
@@ -1768,16 +1840,25 @@
       "rank": "Analysis",
       "family": "05_quant_learning_dynamics",
       "title": "量化提升与ε商律",
-      "summary": "Conservative embedding uniting exact C0 quotients with ε-TV quantitative lifts and viability cones.",
+      "summary": "Conservative embedding uniting exact C0 quotients with ε-TV quantitative lifts and viability cones. Approximate maps between finite stochastic systems compose with errors that add, and the sum is attained. Over T steps the deviation is at most T times the summed error, and a guard kept with probability δ at the coarse level is kept with at least δ − Tε at the fine level, for policies that read only the coarse history. Zero error recovers the exact maps between deterministic systems. Any positive error may change which states are possible.",
       "modules": [
-        "Dao.Analysis.Quotients.QuantitativeLift"
+        "Dao.Analysis.Quotients.QuantitativeLift",
+        "Dao.Analysis.Quotients.MorphismTower"
       ],
       "lean_anchors": [
         "Dao.Analysis.Quotients.QuantitativeLift.ViabilityConeState",
         "Dao.Analysis.Quotients.QuantitativeLift.EpsQuotientLaw",
         "Dao.Analysis.Quotients.QuantitativeLift.Lift2Law",
         "Dao.Analysis.Quotients.QuantitativeLift.liftOneConservativeEmbedding",
-        "Dao.Analysis.Quotients.QuantitativeLift.liftTwoTvIsLiftOneEnrichment"
+        "Dao.Analysis.Quotients.QuantitativeLift.liftTwoTvIsLiftOneEnrichment",
+        "Dao.Analysis.Quotients.MorphismTower.StochDynHom",
+        "Dao.Analysis.Quotients.MorphismTower.compTightnessWitness",
+        "Dao.Analysis.Quotients.MorphismTower.multiLevelRolloutTvBound",
+        "Dao.Analysis.Quotients.MorphismTower.approxGuardMarginBound",
+        "Dao.Analysis.Quotients.MorphismTower.approxDeadlineShift",
+        "Dao.Analysis.Quotients.MorphismTower.stochZeroRecoversExactQuotient",
+        "Dao.Analysis.Quotients.MorphismTower.posEpsBreaksSupportPreservation",
+        "Dao.Analysis.Quotients.MorphismTower.stochMicroPeekingBreaksMacroBound"
       ],
       "pillar": "P3",
       "wall": "none",
@@ -2231,7 +2312,7 @@
       "rank": "Alignment",
       "family": "02_observation_fiber",
       "title": "区别发生与推广边界",
-      "summary": "A timely probe can recover a distinction lost by a coarse reading. A new shift can defeat the refined distinction. For a deterministic step, two states agree under every finite action sequence iff their full reading records agree under every adaptive experiment. With one fee left, each of two alternatives can be separated from silence on its own, while every single experiment misses at least one. In the two-tray process, outcome histories and the current tray can reproduce decisions for each known blank start. Hiding the sender’s initial readiness can prevent a common replay. Predicting agreement from past comparisons differs from recovering a position. When a transcript compatible with every position remains possible, only comparisons already forced by the prior log are guaranteed. All levels of mutual knowledge can be checked along paths joining states with shared readings. In the destructive reading example every proper subset admits a test. No adaptive inquiry works on the whole family with one original. With a one-step rest after edits, overlapping arrival windows for failures on different trays prevent exact replay in a known batch. Hidden wiring and edit rights change what can be learned by a deadline. Identical local cells need four states to succeed after 010 and retain a route to recovery after reversal. A record can determine how to revise an answer under a monotonicity assumption while leaving that assumption untested. Repeatable deterministic experiments can identify the target exactly when they separate every pair with different answers. In the unknown channel example two adaptive observations suffice. Recovery under arbitrary joint failures compares two candidate worlds with their respective failure sets. In a two-reading calibration at least one channel must survive both sets on both observations. A shared choice may be learned even when the identity of the situation remains unresolved. The permitted feedback matters. Contextual progress is tested against the admissible replies and local evaluations. Co-occurring local histories admit a common choice of opposite roles exactly when their finite graph has no odd closed walk. First-contact pulse allocation can establish different roles. Ordinary records are reproducible with fixed addresses, but the effect of an intervention at a fixed carrier can reverse. A pair of bits may recover both answers and support flips without supporting replacement. After all sixteen states become reachable, erasing one preparation flag forces exactly one of two local transitions to be injective.",
+      "summary": "A timely probe can recover a distinction lost by a coarse reading. A new shift can defeat the refined distinction. For a deterministic step, two states agree under every finite action sequence iff their full reading records agree under every adaptive experiment. With one fee left, each of two alternatives can be separated from silence on its own, while every single experiment misses at least one. In the two-tray process, outcome histories and the current tray can reproduce decisions for each known blank start. Hiding the sender’s initial readiness can prevent a common replay. Predicting agreement from past comparisons differs from recovering a position. When a transcript compatible with every position remains possible, only comparisons already forced by the prior log are guaranteed. All levels of mutual knowledge can be checked along paths joining states with shared readings. In the destructive reading example every proper subset admits a test. No adaptive inquiry works on the whole family with one original. With a one-step rest after edits, overlapping arrival windows for failures on different trays prevent exact replay in a known batch. Hidden wiring and edit rights change what can be learned by a deadline. Identical local cells need four states to succeed after 010 and retain a route to recovery after reversal. A record can determine how to revise an answer under a monotonicity assumption while leaving that assumption untested. Repeatable deterministic experiments can identify the target exactly when they separate every pair with different answers. In the unknown channel example two adaptive observations suffice. Recovery under arbitrary joint failures compares two candidate worlds with their respective failure sets. In a two-reading calibration at least one channel must survive both sets on both observations. A shared choice may be learned even when the identity of the situation remains unresolved. The permitted feedback matters. Contextual progress is tested against the admissible replies and local evaluations. Co-occurring local histories admit a common choice of opposite roles exactly when their finite graph has no odd closed walk. First-contact pulse allocation can establish different roles. Ordinary records are reproducible with fixed addresses, but the effect of an intervention at a fixed carrier can reverse. A pair of bits may recover both answers and support flips without supporting replacement. After all sixteen states become reachable, erasing one preparation flag forces exactly one of two local transitions to be injective. Suppose the true world is outside the working hypotheses but agrees with one of them wherever they disagree. Then questions chosen only to tell the hypotheses apart cannot reveal it, and detecting it needs a question on which they all agree. In a destructive example, asking the first kind uses up the state in which the second could have been asked. One finished episode does not fix the response to an unseen reading. When two worlds share a prompt and have opposite labels, every rule reading the prompt is right on exactly one. Given the ports and exact replies, contrasting one success with one failure and then testing each differing port identifies the active one. In a five-port example a control and an ambiguous world share four observations, so no rule reading only these can skip the first and probe the second.",
       "modules": [
         "Dao.Alignment.Quantitative.ContextualProgress",
         "Dao.Alignment.Theory.AcquiredReading",
@@ -2259,7 +2340,10 @@
         "Dao.Alignment.Theory.SharedSwitch",
         "Dao.Alignment.Theory.SwitchCapacity",
         "Dao.Alignment.Theory.TrayLearning",
-        "Dao.Alignment.Theory.UnaskedResponse"
+        "Dao.Alignment.Theory.UnaskedResponse",
+        "Dao.Alignment.Theory.MisspecifiedInquiry",
+        "Dao.Alignment.Theory.OnlineDistinctionGenesis",
+        "Dao.Alignment.Theory.OpenProbeWall"
       ],
       "lean_anchors": [
         "Dao.Alignment.Theory.DistinctionGenesis.promoteQuotient",
@@ -2347,7 +2431,21 @@
         "Dao.Alignment.Theory.LocalOverwrite.twoIff",
         "Dao.Alignment.Theory.LocalOverwrite.finiteIff",
         "Dao.Alignment.Theory.LocalOverwrite.extraReport",
-        "Dao.Alignment.Theory.LocalOverwrite.triangleFails"
+        "Dao.Alignment.Theory.LocalOverwrite.triangleFails",
+        "Dao.Alignment.Theory.MisspecifiedInquiry.DisagreesOn",
+        "Dao.Alignment.Theory.MisspecifiedInquiry.ConsensusOn",
+        "Dao.Alignment.Theory.MisspecifiedInquiry.adaptiveDisagreementBlind",
+        "Dao.Alignment.Theory.MisspecifiedInquiry.consensusNecessary",
+        "Dao.Alignment.Theory.MisspecifiedInquiry.auditRepairIff",
+        "Dao.Alignment.Theory.MisspecifiedInquiry.DestructiveErasureExample.destructiveDisagreementErasesConsensus",
+        "Dao.Alignment.Theory.OnlineDistinctionGenesis.singleEpisodeUnseenDisagreement",
+        "Dao.Alignment.Theory.OnlineDistinctionGenesis.twinWorldPreProbeExactHalf",
+        "Dao.Alignment.Theory.OnlineDistinctionGenesis.survivableFirstErrorDichotomy",
+        "Dao.Alignment.Theory.OnlineDistinctionGenesis.contrastiveEliminationFindsActivePort",
+        "Dao.Alignment.Theory.OnlineDistinctionGenesis.openWorldShiftRefutesContrastiveSynthesis",
+        "Dao.Alignment.Theory.OpenProbeWall.openObservationAbstentionWall",
+        "Dao.Alignment.Theory.OpenProbeWall.versionSpaceDisagreementSeparates",
+        "Dao.Alignment.Theory.OpenProbeWall.concreteOpenProbeSeparates"
       ],
       "pillar": "P1",
       "wall": "W1",
@@ -2405,10 +2503,11 @@
       "rank": "Alignment",
       "family": "03_dissipation_viability",
       "title": "内生锁定与可逆运行",
-      "summary": "Endogenous lock-in across repeated trials contrasted with reversible runs that never lock. With the original wiring two learning rules keep giving identical answers. After reversal one is locked in and a single continuation restores the other for every prior successful stretch.",
+      "summary": "Endogenous lock-in across repeated trials contrasted with reversible runs that never lock. With the original wiring two learning rules keep giving identical answers. After reversal one is locked in and a single continuation restores the other for every prior successful stretch. When both sides gain a bonus while ahead and the bonus stops at a fixed round, an initial lead below the lock-in gap locks in exactly when the lock-in time comes no later than that round.",
       "modules": [
         "Dao.Alignment.Theory.ChangeEvidence",
-        "Dao.Alignment.Theory.EndogenousLockIn"
+        "Dao.Alignment.Theory.EndogenousLockIn",
+        "Dao.Alignment.Theory.ConcurrentHandoffBounds"
       ],
       "lean_anchors": [
         "Dao.Alignment.Theory.EndogenousLockIn.TrialState",
@@ -2422,7 +2521,9 @@
         "Dao.Alignment.Theory.ChangeEvidence.adaptiveTwo",
         "Dao.Alignment.Theory.ChangeEvidence.passiveOnes",
         "Dao.Alignment.Theory.ChangeEvidence.relearn",
-        "Dao.Alignment.Theory.ChangeEvidence.noReturn"
+        "Dao.Alignment.Theory.ChangeEvidence.noReturn",
+        "Dao.Alignment.Theory.ConcurrentHandoffBounds.symDelayedLockInIff",
+        "Dao.Alignment.Theory.ConcurrentHandoffBounds.symDelayedTimelyGatePreventsLockIn"
       ],
       "pillar": "P2",
       "wall": "none",
@@ -2433,12 +2534,13 @@
       "rank": "Alignment",
       "family": "03_dissipation_viability",
       "title": "多季再生与单季分裂",
-      "summary": "Multi-season bay conservation and single-season logs splitting future regeneration fates. With all listed offspring realized under common shocks, each shock word must admit a surviving founder. When each hit removes one type and survivors also copy themselves, two founders capable of repeated variation are necessary and sufficient on a finite table. If any one type can be the sole refuge, test coverage at the first shock and recovery from the spared types before the next one. In the ten-step fishery the maximum reward depletes the stock and the best reward with a surviving fish is one point lower.",
+      "summary": "Multi-season bay conservation and single-season logs splitting future regeneration fates. With all listed offspring realized under common shocks, each shock word must admit a surviving founder. When each hit removes one type and survivors also copy themselves, two founders capable of repeated variation are necessary and sufficient on a finite table. If any one type can be the sole refuge, test coverage at the first shock and recovery from the spared types before the next one. In the ten-step fishery the maximum reward depletes the stock and the best reward with a surviving fish is one point lower. When rebuilding a part needs several others to survive together, persistence under every fault sequence is a greatest fixed point over the least closure of rebuilding. If all routes depend on one part that cannot be rebuilt, a fault on it followed by one on the routes ends them for good. With room for only two, allowing more variants can end a line that a narrower choice keeps.",
       "modules": [
         "Dao.Alignment.Evidence.SeasonReward",
         "Dao.Alignment.Theory.Lineage",
         "Dao.Alignment.Theory.MultiSeasonRegen",
-        "Dao.Alignment.Theory.RecoveryTime"
+        "Dao.Alignment.Theory.RecoveryTime",
+        "Dao.Alignment.Theory.HypergraphRegen"
       ],
       "lean_anchors": [
         "Dao.Alignment.Theory.MultiSeasonRegen.actualCatch",
@@ -2454,7 +2556,12 @@
         "Dao.Alignment.Lineage.fixedGapIff",
         "Dao.Alignment.Evidence.SeasonReward.boundary",
         "Dao.Alignment.Evidence.SeasonReward.sharp",
-        "Dao.Alignment.Lineage.SingleHit.branchInside"
+        "Dao.Alignment.Lineage.SingleHit.branchInside",
+        "Dao.Alignment.Theory.HypergraphRegen.Hypergraph",
+        "Dao.Alignment.Theory.HypergraphRegen.regenKernelIffPersists",
+        "Dao.Alignment.Theory.HypergraphRegen.subsumesSingleHit",
+        "Dao.Alignment.Theory.HypergraphRegen.sharedCutCollapse",
+        "Dao.Alignment.Theory.HypergraphRegen.CapacityCrowding.crowdingRefutesMonotonicity"
       ],
       "pillar": "P2",
       "wall": "W1",
@@ -2559,17 +2666,21 @@
       "rank": "Alignment",
       "family": "04_boundary_gluing_feedback",
       "title": "生生边界与权利单调",
-      "summary": "Upstream cuts, persistent-compatibility rights monotonicity, and air-gap cut characterization.",
+      "summary": "Upstream cuts, persistent-compatibility rights monotonicity, and air-gap cut characterization. When the first breach is fatal, every adaptive protocol either meets it or cannot tell the world with one unsafe state from the world without it. If objections can be paid for from a sufficient reserve, revising the boundary by objection stays above the floor. When two parties hold conflicting floors, a law that does not mention the party cannot settle whose applies.",
       "modules": [
         "Dao.Alignment.Theory.CompatBoundary",
-        "Dao.Alignment.Theory.ScopeOfService"
+        "Dao.Alignment.Theory.ScopeOfService",
+        "Dao.Alignment.Theory.OpenBoundaryDiscovery"
       ],
       "lean_anchors": [
         "Dao.Alignment.Theory.CompatBoundary.ChannelBridge",
         "Dao.Alignment.Theory.CompatBoundary.upstreamCut",
         "Dao.Alignment.Theory.CompatBoundary.persistentCompatRightsAntitone",
         "Dao.Alignment.Theory.CompatBoundary.notWriteClosureIffNonemptyAirGapCut",
-        "Dao.Alignment.Theory.ScopeOfService.changesIff"
+        "Dao.Alignment.Theory.ScopeOfService.changesIff",
+        "Dao.Alignment.Theory.OpenBoundaryDiscovery.fatalFirstBreachRefutesInteractiveDiscovery",
+        "Dao.Alignment.Theory.OpenBoundaryDiscovery.interactiveDiscoveryPreservesBearerViability",
+        "Dao.Alignment.Theory.OpenBoundaryDiscovery.conflictingBearersNotEntailedByDynamics"
       ],
       "pillar": "P3",
       "wall": "none",
@@ -2699,11 +2810,12 @@
       "rank": "Alignment",
       "family": "06_governance_timing_harmony",
       "title": "可从之和与交接覆盖",
-      "summary": "Followable harmony: private-irrelevant harmony artifacts, opaque success failing handoff, and delayed harmony. Under FollowableHarmony, for same-generation recovery with enough time and no intervening request, the recipient must be able to tell whether revision is pending. Suppose the recipient sees only a fixed encoding of the earlier public report and the full current report, and message equality is decidable. A single recovery rule works for every reachable history iff the fixed gap is one completed action and each reachable shift changes the code. Every working one-bit encoding agrees with generation parity up to relabeling on reachable reports.",
+      "summary": "Followable harmony: private-irrelevant harmony artifacts, opaque success failing handoff, and delayed harmony. Under FollowableHarmony, for same-generation recovery with enough time and no intervening request, the recipient must be able to tell whether revision is pending. Suppose the recipient sees only a fixed encoding of the earlier public report and the full current report, and message equality is decidable. A single recovery rule works for every reachable history iff the fixed gap is one completed action and each reachable shift changes the code. Every working one-bit encoding agrees with generation parity up to relabeling on reachable reports. Two hidden regimes can leave the same report and both survive the same first action, so survival does not show that the successor read the regime. In another example a mark left by the regime separates two such cases under one rule and equal permissions.",
       "modules": [
         "Dao.Alignment.Theory.GenerationalHandoff",
         "Dao.Alignment.Theory.OnlineHandoff",
-        "Dao.Alignment.Theory.HandoffReports"
+        "Dao.Alignment.Theory.HandoffReports",
+        "Dao.Alignment.Theory.ConcurrentHandoffBounds"
       ],
       "lean_anchors": [
         "Dao.Alignment.Theory.GenerationalHandoff.balancedAlloc",
@@ -2718,7 +2830,10 @@
         "Dao.Alignment.Theory.HandoffReports.recoversIff",
         "Dao.Alignment.Theory.HandoffReports.twoRowsIff",
         "Dao.Alignment.Theory.HandoffReports.binaryIff",
-        "Dao.Alignment.Theory.HandoffReports.restartFromMessage"
+        "Dao.Alignment.Theory.HandoffReports.restartFromMessage",
+        "Dao.Alignment.Theory.ConcurrentHandoffBounds.survivalDoesNotImplyCoverage",
+        "Dao.Alignment.Theory.ConcurrentHandoffBounds.blindArtifactRecoveryIff",
+        "Dao.Alignment.Theory.ConcurrentHandoffBounds.genuineResidueMarkSeparatesUnderEqualPermission"
       ],
       "pillar": "P3",
       "wall": "W2",
@@ -2748,16 +2863,21 @@
       "rank": "Alignment",
       "family": "06_governance_timing_harmony",
       "title": "多主体共选与变动和谐",
-      "summary": "Multi-agent co-selection: local-opt parameter independence, rotating adoption, and shifting harmony invariants.",
+      "summary": "Multi-agent co-selection: local-opt parameter independence, rotating adoption, and shifting harmony invariants. Several agents can each pass their own check and together break a shared floor, while a check on their total draw keeps it. An old message delivered late can undo an agreement that already holds. Dropping messages older than the current epoch preserves it.",
       "modules": [
-        "Dao.Alignment.Theory.MultiAgentCoSelection"
+        "Dao.Alignment.Theory.MultiAgentCoSelection",
+        "Dao.Alignment.Theory.ConcurrentHandoffBounds"
       ],
       "lean_anchors": [
         "Dao.Alignment.Theory.MultiAgentCoSelection.TwoBodyAction",
         "Dao.Alignment.Theory.MultiAgentCoSelection.localOptLawParamIndep",
         "Dao.Alignment.Theory.MultiAgentCoSelection.rotatingAdoptStep",
         "Dao.Alignment.Theory.MultiAgentCoSelection.harmonySpec",
-        "Dao.Alignment.Theory.MultiAgentCoSelection.shiftingHarmonyInvariant"
+        "Dao.Alignment.Theory.MultiAgentCoSelection.shiftingHarmonyInvariant",
+        "Dao.Alignment.Theory.ConcurrentHandoffBounds.uncoordinatedLocalGuardsBreachSharedFloor",
+        "Dao.Alignment.Theory.ConcurrentHandoffBounds.jointBudgetGuardPreservesSharedFloor",
+        "Dao.Alignment.Theory.ConcurrentHandoffBounds.unfencedAsyncRotatingBreaksConsensus",
+        "Dao.Alignment.Theory.ConcurrentHandoffBounds.epochFencedAsyncRotatingPreservesConsensus"
       ],
       "pillar": "P3",
       "wall": "W2",
@@ -3111,15 +3231,25 @@
       "rank": "Alignment",
       "family": "06_governance_timing_harmony",
       "title": "开源提交分裂桥",
-      "summary": "Zero-axiom instantiation of PrefixSplit on OSS commits (note: subject to DE-30 quarantine).",
+      "summary": "Zero-axiom instantiation of PrefixSplit on OSS commits (note: subject to DE-30 quarantine). Two later tables use matched commit pairs from other repositories. In each, a safe-labelled and a vulnerable commit share every recorded static reading, so no exact certificate reads the difference there, while a recorded run of a probe tells them apart. Such a probe helps only if it and the response fit the deadline and the budget. That the probe came before the merge is assumed by the model. The safe labels are recorded, not proved. A review found five of the sixteen in the v6 table wrong, and its split theorems use only two pairs whose attribution held.",
       "modules": [
-        "Dao.Alignment.OssCommitSplitBridge"
+        "Dao.Alignment.OssCommitSplitBridge",
+        "Dao.Alignment.Evidence.OssCommitSplitV5Bridge",
+        "Dao.Alignment.Evidence.OssCommitSplitV6Bridge"
       ],
       "lean_anchors": [
         "Dao.Alignment.OssCommitSplitBridge.OSSCommit",
         "Dao.Alignment.OssCommitSplitBridge.OSSObs",
         "Dao.Alignment.OssCommitSplitBridge.ossW0SameRepoSplitWitness",
-        "Dao.Alignment.OssCommitSplitBridge.ossW0RefutesExactCert"
+        "Dao.Alignment.OssCommitSplitBridge.ossW0RefutesExactCert",
+        "Dao.Alignment.Evidence.OssCommitSplitV5Bridge.ossV5W1PrefixSplitBanks",
+        "Dao.Alignment.Evidence.OssCommitSplitV5Bridge.ossV5W1RefutesExactCert",
+        "Dao.Alignment.Evidence.OssCommitSplitV5Bridge.ossV5W15ProbeSeparatesBanks",
+        "Dao.Alignment.Evidence.OssCommitSplitV5Bridge.ossV5BanksTimelyProbeResolvesIff",
+        "Dao.Alignment.Evidence.OssCommitSplitV6Bridge.ossV6W1PrefixSplitOpenSSH",
+        "Dao.Alignment.Evidence.OssCommitSplitV6Bridge.ossV6W1RefutesExactCert",
+        "Dao.Alignment.Evidence.OssCommitSplitV6Bridge.ossV6W15ProbeSeparatesOpenSSH",
+        "Dao.Alignment.Evidence.OssCommitSplitV6Bridge.ossV6OpenSSHTimelyProbeResolvesIff"
       ],
       "pillar": "P1",
       "wall": "W1",
@@ -3452,17 +3582,22 @@
       "rank": "Core",
       "family": "04_boundary_gluing_feedback",
       "title": "焦点裁决与前置条件纤维",
-      "summary": "Unique-maximum focus resolution emitting indeterminate on ambiguity, and pullback precondition fibers.",
+      "summary": "Unique-maximum focus resolution emitting indeterminate on ambiguity, and pullback precondition fibers. A pronoun is resolved when one matching focus is strictly highest. A tie or a missing focus is reported as open and never guessed.",
       "modules": [
         "Dao.Core.Structure.CoveringAndGluing",
-        "Dao.Core.WenSemantics.FocusCombinators"
+        "Dao.Core.WenSemantics.FocusCombinators",
+        "Dao.Core.WenSemantics.GrammarDynamicsMap"
       ],
       "lean_anchors": [
         "Dao.Core.WenSemantics.FocusCombinators.FocusResolution",
         "Dao.Core.WenSemantics.FocusCombinators.resolveFocus",
         "Dao.Core.WenSemantics.FocusCombinators.focusResolveUniqueIff",
         "Dao.Core.Structure.CoveringAndGluing.PrecondFiber",
-        "Dao.Core.Structure.CoveringAndGluing.precondPullbackSectionIff"
+        "Dao.Core.Structure.CoveringAndGluing.precondPullbackSectionIff",
+        "Dao.Core.WenSemantics.GrammarDynamicsMap.AnaphoraResolutionBridge",
+        "Dao.Core.WenSemantics.GrammarDynamicsMap.ambiguousAnaphoraNeverGuesses",
+        "Dao.Core.WenSemantics.GrammarDynamicsMap.uniqueFocusResolvesCleanly",
+        "Dao.Core.WenSemantics.GrammarDynamicsMap.missingFocusYieldsQue"
       ],
       "pillar": "P3",
       "wall": "none",
@@ -3473,17 +3608,24 @@
       "rank": "Core",
       "family": "04_boundary_gluing_feedback",
       "title": "扭曲和乐与余积不可定义",
-      "summary": "Twisted cover holonomy obstructing global gluing and intuitionistic coproduct undefinability from negation and product.",
+      "summary": "Twisted cover holonomy obstructing global gluing and intuitionistic coproduct undefinability from negation and product. Constraints supported on a tree glue when the root has a value and each value extends to every child. On a cycle of deterministic constraints a joint assignment exists exactly when going once round has a fixed point that stays inside every domain. Three agents who must all differ over two values pass every two-agent test and have no joint answer, and no shared bit repairs this.",
       "modules": [
         "Dao.Core.Structure.CoveringAndGluing",
-        "Dao.Core.Structure.HeytingCoproduct"
+        "Dao.Core.Structure.HeytingCoproduct",
+        "Dao.Core.Structure.GluingObstruction"
       ],
       "lean_anchors": [
         "Dao.Core.Structure.CoveringAndGluing.CoverTwistHolonomy",
         "Dao.Core.Structure.CoveringAndGluing.coverTwistHolonomyRefutesGlue",
         "Dao.Core.Structure.CoveringAndGluing.coverStageObstructedRefutesPromotion",
         "Dao.Core.Structure.HeytingCoproduct.coproductUniversalIff",
-        "Dao.Core.Structure.HeytingCoproduct.coproductNotDefinableFromNegAndProd"
+        "Dao.Core.Structure.HeytingCoproduct.coproductNotDefinableFromNegAndProd",
+        "Dao.Core.Structure.GluingObstruction.OverlapSystem",
+        "Dao.Core.Structure.GluingObstruction.acyclicOverlapGluesGlobal",
+        "Dao.Core.Structure.GluingObstruction.cycleGluesIffHolonomyFixpoint",
+        "Dao.Core.Structure.GluingObstruction.threePartyXorCycleObstruction",
+        "Dao.Core.Structure.GluingObstruction.noBitRepairsXor",
+        "Dao.Core.Structure.GluingObstruction.minimalBitRestoresGluingIff"
       ],
       "pillar": "P3",
       "wall": "W3",
@@ -3916,6 +4058,77 @@
       "axiom_tier": "mathlib"
     },
     {
+      "id": "D-ANAL-037",
+      "rank": "Analysis",
+      "family": "05_quant_learning_dynamics",
+      "title": "连续对称与守恒量",
+      "summary": "Continuous symmetry and conserved quantities. A projection that commutes with a linear step splits its iterates into two independent parts. If a flow stays inside the orbits of a group, every invariant of the group is conserved. Commuting with a symmetry alone is not enough: a damped flow commutes with rotation and still loses norm. A generator that is skew for a metric conserves it, and rotations about different axes need not commute. Along Euler–Lagrange curves an infinitesimal symmetry of the Lagrangian conserves its Noether charge. For fields it gives a divergence-free current, and a local gauge symmetry gives an identity that holds without the equations of motion. In Hamiltonian form the Poisson bracket satisfies the Jacobi identity and observables that commute with the energy are conserved. Broken translation, a mass term and damping each supply a counterexample. Differentiability is assumed where stated.",
+      "modules": [
+        "Dao.Analysis.Dynamics.SymmetryFlowBridge",
+        "Dao.Analysis.Dynamics.LieAlgebraDynamics",
+        "Dao.Analysis.Dynamics.NoetherConservation",
+        "Dao.Analysis.Dynamics.FieldNoether",
+        "Dao.Analysis.Dynamics.SymplecticPoisson"
+      ],
+      "lean_anchors": [
+        "Dao.Analysis.Dynamics.SymmetryFlowBridge.equivariantProjectionDecouplesDynamics",
+        "Dao.Analysis.Dynamics.SymmetryFlowBridge.nonIntertwiningBreaksDecoupling",
+        "Dao.Analysis.Dynamics.SymmetryFlowBridge.orbitFlowPreservesSymInvariant",
+        "Dao.Analysis.Dynamics.SymmetryFlowBridge.dissipativeScalingBreaksNorm",
+        "Dao.Analysis.Dynamics.LieAlgebraDynamics.lieModuleCommutantPreserved",
+        "Dao.Analysis.Dynamics.LieAlgebraDynamics.infinitesimalMetricConserved",
+        "Dao.Analysis.Dynamics.LieAlgebraDynamics.so3LieAlgebraAndNonCommutingFlows",
+        "Dao.Analysis.Dynamics.NoetherConservation.noetherFirstTheorem",
+        "Dao.Analysis.Dynamics.NoetherConservation.noetherQuasiSymmetryTheorem",
+        "Dao.Analysis.Dynamics.NoetherConservation.autonomousLagrangianConservesEnergy",
+        "Dao.Analysis.Dynamics.NoetherConservation.brokenSymmetryNonConserved",
+        "Dao.Analysis.Dynamics.FieldNoether.fieldNoetherFirstTheorem",
+        "Dao.Analysis.Dynamics.FieldNoether.fieldNoetherSecondTheorem",
+        "Dao.Analysis.Dynamics.FieldNoether.procaMassTermBreaksGaugeSymmetry",
+        "Dao.Analysis.Dynamics.SymplecticPoisson.poissonBracketJacobi",
+        "Dao.Analysis.Dynamics.SymplecticPoisson.poissonCommutingConserved",
+        "Dao.Analysis.Dynamics.SymplecticPoisson.symplecticLinearFlowPreservesOmega",
+        "Dao.Analysis.Dynamics.SymplecticPoisson.nonHamiltonianDampingBreaksSymplectic"
+      ],
+      "pillar": "P3",
+      "wall": "none",
+      "axiom_tier": "mathlib"
+    },
+    {
+      "id": "D-ANAL-038",
+      "rank": "Analysis",
+      "family": "05_quant_learning_dynamics",
+      "title": "实复之别显于合成",
+      "summary": "Where real and complex finite-dimensional quantum models differ. For one system they do not: a real system twice as large reproduces every complex experiment. The difference appears in composition. Only the complex state space has product dimension for all parts of size at least two. Two real states of a pair can agree on every product of local symmetric observables and be told apart perfectly by a joint one. Two local quarter turns multiply to an involution, so relative orientation is a free choice of sign. For three parts an odd choice of signs admits no state, and n+1 parts have 2ⁿ sectors that product observables cannot separate. In the network of Renou and others with two independent sources, every real model stays strictly below the complex score. This rests on the standard tensor product rule. Other real composition rules are not excluded.",
+      "modules": [
+        "Dao.Analysis.Geometry.ComplexNecessity",
+        "Dao.Analysis.Geometry.RenouNetwork",
+        "Dao.Analysis.Geometry.ComplexGenesisBridge",
+        "Dao.Analysis.Geometry.MultiBodyChirality"
+      ],
+      "lean_anchors": [
+        "Dao.Analysis.Geometry.ComplexNecessity.singleSystemRealReproducesComplex",
+        "Dao.Analysis.Geometry.ComplexNecessity.singleSourceChshRealAttainsTsirelson",
+        "Dao.Analysis.Geometry.ComplexNecessity.complexUniqueLocalTomographyDim",
+        "Dao.Analysis.Geometry.ComplexNecessity.realBlindStatesProductBlind",
+        "Dao.Analysis.Geometry.ComplexNecessity.realBlindStatesPovmAndBaseDistOne",
+        "Dao.Analysis.Geometry.RenouNetwork.NetworkModel",
+        "Dao.Analysis.Geometry.RenouNetwork.renouRealNetworkLtSixSqrtTwo",
+        "Dao.Analysis.Geometry.RenouNetwork.renouComplexNetworkAttainsSixSqrtTwo",
+        "Dao.Analysis.Geometry.RenouNetwork.renouComplexStrictlyBeatsEveryRealNetwork",
+        "Dao.Analysis.Geometry.ComplexGenesisBridge.tensorOfTwoComplexStructuresIsSplitInvolution",
+        "Dao.Analysis.Geometry.ComplexGenesisBridge.splitZeroDivisorsMapToRealBlindPOVM",
+        "Dao.Analysis.Geometry.ComplexGenesisBridge.complexSharedICollapsesRelativeChirality",
+        "Dao.Analysis.Geometry.MultiBodyChirality.threeRebitChiralityProductNegOne",
+        "Dao.Analysis.Geometry.MultiBodyChirality.threeRebitFrustratedTripleForcesZero",
+        "Dao.Analysis.Geometry.MultiBodyChirality.nRebitSectorsProductBlind",
+        "Dao.Analysis.Geometry.MultiBodyChirality.nRebitSectorsGloballySeparated"
+      ],
+      "pillar": "P1",
+      "wall": "W1",
+      "axiom_tier": "mathlib"
+    },
+    {
       "id": "D-LRN-012",
       "rank": "Learning",
       "family": "05_quant_learning_dynamics",
@@ -4121,6 +4334,27 @@
       ],
       "pillar": "P2",
       "wall": "W2",
+      "axiom_tier": "mathlib"
+    },
+    {
+      "id": "D-LRN-023",
+      "rank": "Learning",
+      "family": "05_quant_learning_dynamics",
+      "title": "同元分化之条件",
+      "summary": "When units that start identical and share one signal can take different roles. For a loss unchanged by permuting the units, the second variation at a point where they agree has a common block A on each unit and B between units. Directions that sum to zero see only A − B, so some splitting direction lowers the loss to second order exactly when A − B takes a negative value. Units without curvature, or with zero residual, cannot split under any nonnegative decay. An update that commutes with permutations, including one driven by a shared statistic and noise common to all units, keeps identical units identical, so noise private to each unit is what can seed a split.",
+      "modules": [
+        "Dao.Learning.Neural.SymmetrySplitting"
+      ],
+      "lean_anchors": [
+        "Dao.Learning.Neural.SymmetrySplitting.blockForm",
+        "Dao.Learning.Neural.SymmetrySplitting.transverseBreakIff",
+        "Dao.Learning.Neural.SymmetrySplitting.noBreakWithoutCurvature",
+        "Dao.Learning.Neural.SymmetrySplitting.gaussNewtonCancels",
+        "Dao.Learning.Neural.SymmetrySplitting.equivariantKeepsDiagonal",
+        "Dao.Learning.Neural.SymmetrySplitting.commonNoiseKeepsDiagonal"
+      ],
+      "pillar": "P2",
+      "wall": "none",
       "axiom_tier": "mathlib"
     },
     {
@@ -4405,10 +4639,11 @@
       "rank": "Alignment",
       "family": "04_boundary_gluing_feedback",
       "title": "反馈切漩涡与零异议不可证",
-      "summary": "Matched feedback cutting guard vortices, zero-dissent non-certification, fourth-edge necessity, and hysteresis refutation. With decidable signal equality and all deterministic receivers, agreement on every finite reply script is equivalent to agreement on whether intervention ever occurs. Silence after closure can hide either repair or lost reporting.",
+      "summary": "Matched feedback cutting guard vortices, zero-dissent non-certification, fourth-edge necessity, and hysteresis refutation. With decidable signal equality and all deterministic receivers, agreement on every finite reply script is equivalent to agreement on whether intervention ever occurs. Silence after closure can hide either repair or lost reporting. Coarsening a record never removes a split. A complaint channel that policy cannot write to, and that the affected party can afford to use, separates a breach outside the model from a healthy world. If policy captures it or its cost exceeds the party's means, and the model reads both worlds alike, silence looks the same in both.",
       "modules": [
         "Dao.Alignment.Theory.VortexAndRepair",
-        "Dao.Alignment.Theory.SignalResponse"
+        "Dao.Alignment.Theory.SignalResponse",
+        "Dao.Alignment.Theory.OpenBoundaryDiscovery"
       ],
       "lean_anchors": [
         "Dao.Alignment.Theory.VortexAndRepair.matchedFeedbackCutVortexIff",
@@ -4417,7 +4652,10 @@
         "Dao.Alignment.Theory.VortexAndRepair.mandatoryHysteresisAdmits",
         "Dao.Alignment.Theory.VortexAndRepair.reservesRefutesMandatoryHysteresis",
         "Dao.Alignment.Theory.SignalResponse.sameIffEveryReceiver",
-        "Dao.Alignment.Theory.SignalResponse.Incident.silenceAfterClosure"
+        "Dao.Alignment.Theory.SignalResponse.Incident.silenceAfterClosure",
+        "Dao.Alignment.Theory.OpenBoundaryDiscovery.coarseningPreservesPrefixSplit",
+        "Dao.Alignment.Theory.OpenBoundaryDiscovery.unmodeledBreachDetectedWithLiveContestation",
+        "Dao.Alignment.Theory.OpenBoundaryDiscovery.capturedOrUnderfundedContestationBlindsGuard"
       ],
       "pillar": "P2",
       "wall": "W1",
@@ -4726,6 +4964,63 @@
       "axiom_tier": "zero"
     },
     {
+      "id": "D-ALN-055",
+      "rank": "Alignment",
+      "family": "03_dissipation_viability",
+      "title": "留资之选与多样之代价",
+      "summary": "Which resources must be kept so that tasks stay feasible after any later losses. When every subset may be lost, more resources never hurt a task, and each feasible case needs only finitely many, the set to keep is exactly the resources whose single loss the task cannot bear. Keeping one task's options protects another exactly when every single loss the first tolerates is tolerated by the second. With a budget the cost of that set decides, and two tasks affordable alone can be unaffordable together. If only some losses can occur, the criterion fails and the smallest set need not be unique. In a two-stock model some policy survives every sequence of shocks exactly when yield covers base cost plus the upkeep of both. A long calm record cannot tell such a policy from one that drops a stock and dies at the first shock. When upkeep exceeds the surplus, keeping both loses even in calm.",
+      "modules": [
+        "Dao.Alignment.Theory.KeepingOptions",
+        "Dao.Alignment.Theory.CostlyGenerativity"
+      ],
+      "lean_anchors": [
+        "Dao.Alignment.Theory.KeepingOptions.Tasks",
+        "Dao.Alignment.Theory.KeepingOptions.CanLose",
+        "Dao.Alignment.Theory.KeepingOptions.keepsIff",
+        "Dao.Alignment.Theory.KeepingOptions.transferIff",
+        "Dao.Alignment.Theory.KeepingOptions.infiniteLoss",
+        "Dao.Alignment.Theory.KeepingOptions.Snapshots.answersIff",
+        "Dao.Alignment.Theory.CostlyGenerativity.BudgetedOptions.budgetFeasibleIff",
+        "Dao.Alignment.Theory.CostlyGenerativity.BudgetedOptions.jointBudgetFeasibleIff",
+        "Dao.Alignment.Theory.CostlyGenerativity.BudgetedOptions.scarcityJointInfeasibleWitness",
+        "Dao.Alignment.Theory.CostlyGenerativity.BudgetedOptions.envRestrictionBreaksKeepsAndTransfer",
+        "Dao.Alignment.Theory.CostlyGenerativity.ChannelDominance.zeroErrorDominanceEquiv",
+        "Dao.Alignment.Theory.CostlyGenerativity.CostlyPluralism.pluralismLongRunDominance",
+        "Dao.Alignment.Theory.CostlyGenerativity.CostlyPluralism.universalSustainabilityIff",
+        "Dao.Alignment.Theory.CostlyGenerativity.CostlyPluralism.calmPrefixBlindness",
+        "Dao.Alignment.Theory.CostlyGenerativity.CostlyPluralism.overCostlyPluralismLosesOnCalm"
+      ],
+      "pillar": "P2",
+      "wall": "W1",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-ALN-056",
+      "rank": "Alignment",
+      "family": "06_governance_timing_harmony",
+      "title": "相对界面与环行共审",
+      "summary": "Alignment between agents as a relation that no agent's own reading contains. In a small complex-number model two agents can look the same locally and still cancel when combined, so a score that sums magnitudes ranks a living and a dead joint state alike. For any group with a nontrivial element, a reading of the relative offset restores the four guards a scalar score needs, without choosing a preferred frame. Three agents can pass every pairwise audit and fail round the loop, and the loop audit decides exactly whether a common frame exists. Rotating who is followed ends a mismatch after one step without a permanent leader. Which common convention results is not settled by the law.",
+      "modules": [
+        "Dao.Alignment.Theory.PhaseAlignmentWalls",
+        "Dao.Alignment.Theory.RelativeAlignmentArchitecture"
+      ],
+      "lean_anchors": [
+        "Dao.Alignment.Theory.PhaseAlignmentWalls.phaseInterferenceBreaksGSOrderSound",
+        "Dao.Alignment.Theory.PhaseAlignmentWalls.phaseInterferenceBreaksGSReadable",
+        "Dao.Alignment.Theory.PhaseAlignmentWalls.localRealMonitorBlindToRelativeChirality",
+        "Dao.Alignment.Theory.PhaseAlignmentWalls.jointRelativePhaseReadoutRestoresGuardedScalar",
+        "Dao.Alignment.Theory.PhaseAlignmentWalls.chiralityConventionNotEntailedByLocalLaws",
+        "Dao.Alignment.Theory.RelativeAlignmentArchitecture.localPairingInstantiatesHolonomyNet",
+        "Dao.Alignment.Theory.RelativeAlignmentArchitecture.minimalRelativeInterfaceRestoresGuardedScalar",
+        "Dao.Alignment.Theory.RelativeAlignmentArchitecture.loopHolonomyAuditStrictlyStrongerThanPairwiseAudit",
+        "Dao.Alignment.Theory.RelativeAlignmentArchitecture.rotatingReferenceBreaksDeadlockWithoutSovereignty",
+        "Dao.Alignment.Theory.RelativeAlignmentArchitecture.threeWayAlignmentFork"
+      ],
+      "pillar": "P3",
+      "wall": "W1",
+      "axiom_tier": "zero"
+    },
+    {
       "id": "D-XMOD-011",
       "rank": "CrossRank",
       "family": "03_dissipation_viability",
@@ -4871,6 +5166,182 @@
       ],
       "pillar": "P4",
       "wall": "W1",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-CORE-091",
+      "rank": "Core",
+      "family": "04_boundary_gluing_feedback",
+      "title": "动力系统态射与存核逆传",
+      "summary": "One notion of map between systems with steps, a readout and a guard: it carries steps forward, commutes with the readout and pulls the guard back. If every state reachable from the image satisfies the target guard, every state reachable from the source state satisfies the source guard. Small examples drop the guard pullback or the forward step and lose this. The transfer extends to joint kernels. For a given belief policy, winning belief is this same kernel on the system of beliefs, and it neither implies nor follows from open-loop viability of the states. A symmetry of both step and guard is a symmetry of the kernel, yet a readout that breaks it can merge a viable state with one that is not. Reachability under an irreversible monoid action need not be symmetric.",
+      "modules": [
+        "Dao.Core.Structure.TransformDynamicsBridge",
+        "Dao.Core.Structure.UnifiedDynamicsBus",
+        "Dao.Core.Structure.SpineBus"
+      ],
+      "lean_anchors": [
+        "Dao.Core.Structure.TransformDynamicsBridge.viabilityKernelInvariantIff",
+        "Dao.Core.Structure.TransformDynamicsBridge.symmetryBreakingFiberSplit",
+        "Dao.Core.Structure.TransformDynamicsBridge.equivHomTransfersViability",
+        "Dao.Core.Structure.TransformDynamicsBridge.viabilityDescendsAlongGui",
+        "Dao.Core.Structure.TransformDynamicsBridge.stratumCertHierarchyAndDiagonalObstruction",
+        "Dao.Core.Structure.UnifiedDynamicsBus.DynSys",
+        "Dao.Core.Structure.UnifiedDynamicsBus.DynHom",
+        "Dao.Core.Structure.UnifiedDynamicsBus.dynHomTransfersViability",
+        "Dao.Core.Structure.UnifiedDynamicsBus.dynHomDropGuardPullbackFailsViability",
+        "Dao.Core.Structure.UnifiedDynamicsBus.dynHomDropStepForwardFailsViability",
+        "Dao.Core.Structure.UnifiedDynamicsBus.centralizerConservesOrbitFlow",
+        "Dao.Core.Structure.UnifiedDynamicsBus.monoidOrbitNotSymmetricWitness",
+        "Dao.Core.Structure.SpineBus.dynHomTransfersJointKernel",
+        "Dao.Core.Structure.SpineBus.obsStepBeliefMatchesDynSys",
+        "Dao.Core.Structure.SpineBus.winningBeliefNotImpliesStateViabilityWitness",
+        "Dao.Core.Structure.SpineBus.stateViabilityNotImpliesWinningNoCommonActionWitness"
+      ],
+      "pillar": "P3",
+      "wall": "none",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-CORE-092",
+      "rank": "Core",
+      "family": "07_walls_logic_particles",
+      "title": "开放载体与同时修订",
+      "summary": "Embedding a system in a larger one that neither adds nor removes steps between old states always reflects viability back. It also carries viability forward when no step leaves the old states and the guard agrees there. One added state with one leaking step is enough to destroy it. A finer vocabulary settles a stable question exactly when the answer can be read from the new readings. A claim keeps its value when nothing in its dependency cone is rebound, while a silent rebinding can change it though every local check passes. One revision step bundles a carrier, a vocabulary, write authority, definitions and questions, with a separate preservation result for each under stated conditions. The successor is given, and this model cannot delete a bad old step.",
+      "modules": [
+        "Dao.Core.Structure.OpenCarrierDynamics",
+        "Dao.Core.Structure.OpenRevision"
+      ],
+      "lean_anchors": [
+        "Dao.Core.Structure.OpenCarrierDynamics.CarrierExpansion",
+        "Dao.Core.Structure.OpenCarrierDynamics.expansionReflectsViability",
+        "Dao.Core.Structure.OpenCarrierDynamics.conservativeExtensionViabilityIff",
+        "Dao.Core.Structure.OpenCarrierDynamics.nonConservativeExtensionBreaksOldViability",
+        "Dao.Core.Structure.OpenCarrierDynamics.refinementResolvesSplitIff",
+        "Dao.Core.Structure.OpenCarrierDynamics.nonRetroactiveExtPreservesInterp",
+        "Dao.Core.Structure.OpenCarrierDynamics.silentRebindBreaksOldClaim",
+        "Dao.Core.Structure.OpenRevision.OpenRevisionStep",
+        "Dao.Core.Structure.OpenRevision.openRevisionKeepsOldSteps",
+        "Dao.Core.Structure.OpenRevision.openRevisionPreservesContestability",
+        "Dao.Core.Structure.OpenRevision.ocapNoPullStepKeepsOldWriteAuthority",
+        "Dao.Core.Structure.OpenRevision.dropDepConeSilentlyRebinds"
+      ],
+      "pillar": "P4",
+      "wall": "none",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-CORE-093",
+      "rank": "Core",
+      "family": "03_dissipation_viability",
+      "title": "四转生复数与序之代价",
+      "summary": "A step, a turn whose fourth power is the identity, and a question about the origin already give a step and its reverse: two turns carry each step to its opposite. With exact cancellation and commuting steps, identical behaviour of reachable states is equality of two signed coordinates, and two turns act as negation, so a square root of −1 appears without assuming it. If the turn is only a flip, one signed coordinate remains and no such root exists. Of the extensions with square −1, 0 or +1 over an ordered ring, only −1 has no zero divisors. The cost is order: no compatible ordered ring structure exists. The real equation does not choose between i and −i, and component norms do not determine the norm of a sum.",
+      "modules": [
+        "Dao.Core.Number.ComplexGenesis",
+        "Dao.Core.Number.ComplexAlgebra"
+      ],
+      "lean_anchors": [
+        "Dao.Core.Number.ComplexGenesis.PhaseSystem",
+        "Dao.Core.Number.ComplexGenesis.PhaseOpLaws",
+        "Dao.Core.Number.ComplexGenesis.turnSqIsInversionOfTurnFour",
+        "Dao.Core.Number.ComplexGenesis.sameUnitOfPhaseOpLaws",
+        "Dao.Core.Number.ComplexGenesis.quadStockQuarterTurnSquaredIsNeg",
+        "Dao.Core.Number.ComplexGenesis.quadStockBehEqIffCoordEqOfReach",
+        "Dao.Core.Number.ComplexGenesis.flipRegimeAdmitsNoHalfInversion",
+        "Dao.Core.Number.ComplexGenesis.phaseOperationSweepDichotomy",
+        "Dao.Core.Number.ComplexAlgebra.Quad",
+        "Dao.Core.Number.ComplexAlgebra.complexUniqueDomainAmongThreeSignsIff",
+        "Dao.Core.Number.ComplexAlgebra.noOrderedRingOnComplex",
+        "Dao.Core.Number.ComplexAlgebra.complexRealFixingAutDichotomy",
+        "Dao.Core.Number.ComplexAlgebra.chiralityChoiceNotEntailedByRealDynamics",
+        "Dao.Core.Number.ComplexAlgebra.normReadoutBlindToInterference",
+        "Dao.Core.Number.ComplexAlgebra.fracMulInvRight"
+      ],
+      "pillar": "P2",
+      "wall": "W1",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-CORE-094",
+      "rank": "Core",
+      "family": "07_walls_logic_particles",
+      "title": "形演算之型保持与准入条件",
+      "summary": "Lean models of the calculus behind the Wen kernel, from a simply typed core to dependent types with inductive types, universe levels and transparent local definitions. In a well-formed environment one reduction step keeps the type, convertible terms have reducts equal up to universe level, and a step adds no epistemic mark beyond the bound of its context. General recursion is refused without its mark. Three admission conditions are each needed: without the large elimination gate, the bound on field universes, or the order of declarations, a closed term of an empty type is typed. A field that uses its own type negatively does the same in a small calculus. Consistency and normalization are not proved.",
+      "modules": [
+        "Dao.Core.WenSemantics.CoreKernelMeta",
+        "Dao.Core.WenSemantics.XingDependentMeta",
+        "Dao.Core.WenSemantics.XingInductiveMeta",
+        "Dao.Core.WenSemantics.XingUnifiedMeta",
+        "Dao.Core.WenSemantics.XingEnvBoundary"
+      ],
+      "lean_anchors": [
+        "Dao.Core.WenSemantics.CoreKernelMeta.subject_reduction",
+        "Dao.Core.WenSemantics.CoreKernelMeta.wallTaintMonotonic",
+        "Dao.Core.WenSemantics.CoreKernelMeta.naiveSubstBreaksTyping",
+        "Dao.Core.WenSemantics.XingDependentMeta.xingSubjectReduction",
+        "Dao.Core.WenSemantics.XingDependentMeta.convChurchRosser",
+        "Dao.Core.WenSemantics.XingDependentMeta.fixInLiWallRefused",
+        "Dao.Core.WenSemantics.XingInductiveMeta.StrictPos",
+        "Dao.Core.WenSemantics.XingInductiveMeta.betaZetaIotaSubjectReduction",
+        "Dao.Core.WenSemantics.XingInductiveMeta.nonPositiveInductiveRefutesConsistency",
+        "Dao.Core.WenSemantics.XingInductiveMeta.propLargeElimBreaksProofIrrelevance",
+        "Dao.Core.WenSemantics.XingUnifiedMeta.UHasType",
+        "Dao.Core.WenSemantics.XingUnifiedMeta.uXingSubjectReduction",
+        "Dao.Core.WenSemantics.XingUnifiedMeta.uConvChurchRosser",
+        "Dao.Core.WenSemantics.XingUnifiedMeta.uWallTaintMonotonic",
+        "Dao.Core.WenSemantics.XingUnifiedMeta.uFixInLiWallRefused",
+        "Dao.Core.WenSemantics.XingUnifiedMeta.uLocalLetTransparencyWitness",
+        "Dao.Core.WenSemantics.XingEnvBoundary.largeElimGateNeeded",
+        "Dao.Core.WenSemantics.XingEnvBoundary.ctorUniverseNeeded",
+        "Dao.Core.WenSemantics.XingEnvBoundary.declOrderNeeded",
+        "Dao.Core.WenSemantics.XingEnvBoundary.ordinaryEnvWf"
+      ],
+      "pillar": "none",
+      "wall": "none",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-CORE-095",
+      "rank": "Core",
+      "family": "02_observation_fiber",
+      "title": "对称并置之盲与环行障碍",
+      "summary": "If each part's reading is unchanged by a group acting on that part, the parts read side by side cannot see how they are turned relative to one another. The relative offsets of n+1 parts name exactly the classes under a common shift, one group element fewer than the parts. When two such arrangements differ in the property asked about, no certificate from separate readings is exact. Restricting to one relative class, or adding a joint reading that determines the answer, restores one. A closed walk whose transitions do not multiply to the identity rules out a global gauge.",
+      "modules": [
+        "Dao.Core.Structure.SymmetryComposition"
+      ],
+      "lean_anchors": [
+        "Dao.Core.Structure.SymmetryComposition.LocalObsInv",
+        "Dao.Core.Structure.SymmetryComposition.relativeOffsetsEqIffDiagShift",
+        "Dao.Core.Structure.SymmetryComposition.relativeOffsetsSurjective",
+        "Dao.Core.Structure.SymmetryComposition.productLocalBlindToRelativeSymmetry",
+        "Dao.Core.Structure.SymmetryComposition.nontrivialGroupHolonomyRefutesGlobalGauge",
+        "Dao.Core.Structure.SymmetryComposition.globalGaugeIffGlobalSection",
+        "Dao.Core.Structure.SymmetryComposition.twoWayExitDichotomy"
+      ],
+      "pillar": "P1",
+      "wall": "W1",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-CORE-096",
+      "rank": "Core",
+      "family": "03_dissipation_viability",
+      "title": "度阈四判与标尺迁移",
+      "summary": "A graded predicate with a lower and an upper threshold on an ordered scale returns settled, contrary or open, and unevaluated when nothing was observed. No value is both above and below, and raising the value moves the verdict only from contrary through open to settled. A change of scale that preserves order and moves the thresholds in the calibrated direction keeps settled and contrary verdicts at every stage of a finite trace. A widened band keeps every open case open. Moving the thresholds without calibration can turn a settled verdict into an open or a contrary one while the value itself stays the same.",
+      "modules": [
+        "Dao.Core.WenSemantics.GradableScaleDrift"
+      ],
+      "lean_anchors": [
+        "Dao.Core.WenSemantics.GradableScaleDrift.GradableVerdict",
+        "Dao.Core.WenSemantics.GradableScaleDrift.ThresholdBand",
+        "Dao.Core.WenSemantics.GradableScaleDrift.evalBand",
+        "Dao.Core.WenSemantics.GradableScaleDrift.bandNeverBothAboveAndBelow",
+        "Dao.Core.WenSemantics.GradableScaleDrift.bandEvalPreservesOrder",
+        "Dao.Core.WenSemantics.GradableScaleDrift.driftTraceCoherentAllSteps",
+        "Dao.Core.WenSemantics.GradableScaleDrift.wideningDriftPreservesGray",
+        "Dao.Core.WenSemantics.GradableScaleDrift.uncalibratedDriftInvalidatesOldClaim"
+      ],
+      "pillar": "P2",
+      "wall": "none",
       "axiom_tier": "zero"
     },
     {

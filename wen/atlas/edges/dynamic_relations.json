@@ -2443,6 +2443,139 @@
       "type": "composes_with",
       "evidence": "lean_import",
       "note": "Dao.Learning.Discrete.RelationalGenesis imports Dao.Core.Kernel.Arithmetic and hosts transplanted intLipResidualShiftFloor."
+    },
+    {
+      "from": "D-CORE-039",
+      "to": "D-CORE-091",
+      "type": "lifts_to",
+      "evidence": "lean_import",
+      "note": "TransformDynamicsBridge and UnifiedDynamicsBus import GroupFactorization: equivariant maps of group systems become DynHom instances."
+    },
+    {
+      "from": "D-CORE-091",
+      "to": "D-CORE-018",
+      "type": "composes_with",
+      "evidence": "lean_import",
+      "note": "SpineBus imports BeliefFilter: obsStepBeliefMatchesDynSys identifies WinningBelief with the kernel of beliefDynSys."
+    },
+    {
+      "from": "D-CORE-091",
+      "to": "D-ANAL-014",
+      "type": "lifts_to",
+      "evidence": "lean_import",
+      "note": "MorphismTower imports UnifiedDynamicsBus and SpineBus: exact DynHom is lifted to StochDynHom with error ε."
+    },
+    {
+      "from": "D-CORE-092",
+      "to": "D-CORE-091",
+      "type": "composes_with",
+      "evidence": "lean_import",
+      "note": "SpineBus imports OpenCarrierDynamics and OpenRevision imports SpineBus: a carrier expansion without escape gives a DynHom."
+    },
+    {
+      "from": "D-CORE-055",
+      "to": "D-CORE-092",
+      "type": "composes_with",
+      "evidence": "lean_import",
+      "note": "OpenCarrierDynamics imports SelfReferenceBoundary: DepCone and well-founded valuation give preservation of sealed claims."
+    },
+    {
+      "from": "D-CORE-087",
+      "to": "D-CORE-093",
+      "type": "lifts_to",
+      "evidence": "lean_import",
+      "note": "ComplexAlgebra and ComplexGenesis import StockInitiality: signed and complex coordinates are built on CanonicalStock."
+    },
+    {
+      "from": "D-CORE-093",
+      "to": "D-ANAL-038",
+      "type": "lifts_to",
+      "evidence": "lean_import",
+      "note": "ComplexGenesisBridge imports ComplexAlgebra: matrix quarter turns realize its universal properties."
+    },
+    {
+      "from": "D-CORE-094",
+      "to": "D-CORE-055",
+      "type": "analogous_to",
+      "evidence": "math_dual",
+      "note": "declOrderNeeded shows that acyclic transparent definitions do not suffice without a declaration order; SelfReferenceBoundary likewise separates well-founded from acyclic definition graphs."
+    },
+    {
+      "from": "D-CORE-039",
+      "to": "D-CORE-095",
+      "type": "lifts_to",
+      "evidence": "lean_import",
+      "note": "SymmetryComposition imports GroupFactorization and reuses its GroupStruct, CarrierGroupSys and boolXorGroup."
+    },
+    {
+      "from": "D-CORE-046",
+      "to": "D-CORE-095",
+      "type": "composes_with",
+      "evidence": "lean_import",
+      "note": "SymmetryComposition imports HorizonAtlas: group loop holonomy instantiates twistHolonomyRefutesGlobalSection."
+    },
+    {
+      "from": "D-CORE-095",
+      "to": "D-ANAL-038",
+      "type": "lifts_to",
+      "evidence": "lean_import",
+      "note": "MultiBodyChirality imports SymmetryComposition: three-rebit sign frustration is a nontrivial holonomy."
+    },
+    {
+      "from": "D-CORE-095",
+      "to": "D-ALN-056",
+      "type": "lifts_to",
+      "evidence": "lean_import",
+      "note": "RelativeAlignmentArchitecture imports SymmetryComposition: relInterface and the pairing net specialize its relative offsets and holonomy."
+    },
+    {
+      "from": "D-ALN-054",
+      "to": "D-ALN-056",
+      "type": "composes_with",
+      "evidence": "lean_import",
+      "note": "PhaseAlignmentWalls and RelativeAlignmentArchitecture import GuardedScalar and test its four guards."
+    },
+    {
+      "from": "D-CORE-067",
+      "to": "D-CORE-096",
+      "type": "lifts_to",
+      "evidence": "lean_import",
+      "note": "GradableScaleDrift imports OrderedScale: threshold bands live on its scales."
+    },
+    {
+      "from": "D-CORE-091",
+      "to": "D-ANAL-037",
+      "type": "analogous_to",
+      "evidence": "math_dual",
+      "note": "centralizerConservesOrbitFlow is the discrete monoid counterpart of orbitFlowPreservesSymInvariant for semiflows."
+    },
+    {
+      "from": "D-ANAL-022",
+      "to": "D-ANAL-038",
+      "type": "composes_with",
+      "evidence": "lean_import",
+      "note": "ComplexNecessity imports QuantumRelativeEntropy for DensityState and MultiBodyChirality imports ContactEcho."
+    },
+    {
+      "from": "D-LRN-023",
+      "to": "D-CORE-091",
+      "type": "analogous_to",
+      "evidence": "math_dual",
+      "note": "equivariantKeepsDiagonal and viabilityKernelInvariantIff both use a step that commutes with a symmetry to keep a symmetric property."
+    },
+    {
+      "from": "D-CORE-052",
+      "to": "D-ALN-055",
+      "type": "composes_with",
+      "evidence": "lean_import",
+      "note": "CostlyGenerativity imports Boundaries: prefix blindness and ParamIndep bound what calm records and dynamics can decide."
+    },
+    {
+      "from": "D-ALN-055",
+      "to": "D-ALN-006",
+      "type": "analogous_to",
+      "evidence": "math_dual",
+      "note": "universalSustainabilityIff and Lineage recovery criteria both ask which kept variants survive every sequence of shocks."
     }
   ]
 }

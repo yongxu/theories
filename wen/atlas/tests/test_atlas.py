@@ -176,21 +176,21 @@ class AtlasRepoTest(unittest.TestCase):
         self.assertLessEqual(reexports, self.LIVE_MODULES)
         self.assertEqual(st["covered_leaf_modules"], len(self.LIVE_MODULES - reexports))
         self.assertEqual(st["live_leaf_modules"], len(self.LIVE_MODULES - reexports))
-        self.assertEqual(st["dynamics"], 214)
+        self.assertEqual(st["dynamics"], 225)
         self.assertEqual(st["dynamics_by_rank"]["CrossRank"], 12)
         self.assertEqual(st["anchors_verified"], st["anchors_checked"])
         self.assertGreaterEqual(st["anchors_checked"], 1269)
         self.assertGreaterEqual(st["dynamic_relations"], 280)
         self.assertLessEqual(st["dynamic_relations"], 380)
         self.assertEqual(st["isolated_dynamics"], 0)
-        self.assertEqual(st["non_wasm_dynamics"], 209)
+        self.assertEqual(st["non_wasm_dynamics"], 220)
         self.assertGreaterEqual(st["combined_exact_dynamics"], st["exact_primitive_dynamics"])
         self.assertTrue((ATLAS_ROOT / "laws.json").is_file(), "laws.json must exist in repo")
         self.assertTrue((ATLAS_ROOT / "lowering_contracts.json").is_file(), "lowering_contracts.json must exist in repo")
-        self.assertEqual(st["laws"], 36)
+        self.assertEqual(st["laws"], 47)
         self.assertEqual(
             st["laws_by_kind"],
-            {"wall_law": 2, "instance_binding": 3, "law_formula": 31},
+            {"wall_law": 2, "instance_binding": 3, "law_formula": 42},
         )
         self.assertEqual(st["lowering_contracts"], 6)
         self.assertEqual(
@@ -203,7 +203,7 @@ class AtlasRepoTest(unittest.TestCase):
             {
                 "L1_primitive": 117,
                 "L2_combinator": 55,
-                "L3_law": 36,
+                "L3_law": 47,
                 "L4_contract": 6,
                 "unrepresented": 0,
             },
@@ -300,7 +300,7 @@ class AtlasRepoTest(unittest.TestCase):
         self.assertIn("pairs_yellow", embedded)
         self.assertIn("laws", embedded)
         self.assertIn("lowering_contracts", embedded)
-        self.assertEqual(len(embedded["laws"]), 36)
+        self.assertEqual(len(embedded["laws"]), 47)
         self.assertEqual(len(embedded["lowering_contracts"]), 6)
         self.assertIn("dynamic_arch_layer", embedded)
         self.assertEqual(len(embedded["dynamic_arch_layer"]), res["stats"]["dynamics"])
@@ -340,6 +340,23 @@ class AtlasRepoTest(unittest.TestCase):
 
 
 class AtlasValidationGatesTest(unittest.TestCase):
+    def test_parser_reads_declarations_inside_mutual_blocks(self) -> None:
+        public, private = atlas_tool.parse_lean_declarations(
+            "namespace A\n"
+            "mutual\n"
+            "  theorem inBlock : True := by\n"
+            "    exact trivial\n"
+            "  private def hidden : Nat := 0\n"
+            "end\n"
+            "theorem after : True := by\n"
+            "  have def' := trivial\n"
+            "  exact def'\n"
+            "  theorem indentedOutside : True := trivial\n"
+            "end A\n"
+        )
+        self.assertEqual(public, {"A.inBlock", "A.after"})
+        self.assertEqual(private, {"A.hidden"})
+
     def test_mini_fixture_passes(self) -> None:
         with tempfile.TemporaryDirectory() as td:
             atlas, formal = _make_mini_fixture(Path(td))
@@ -916,7 +933,7 @@ class ResolverTest(unittest.TestCase):
             self.assertEqual(rb["tokens"][0]["status"], "未")
 
     def test_check_laws_cli_and_negative_cases(self) -> None:
-        # Repo 36 L3 laws pass cleanly
+        # Repo 47 L3 laws pass cleanly
         proc = subprocess.run(
             [sys.executable, "-B", "-O", str(ATLAS_ROOT / "scripts" / "resolve_wen.py"), "--check-laws", "--json"],
             capture_output=True,
@@ -926,8 +943,8 @@ class ResolverTest(unittest.TestCase):
         self.assertEqual(proc.returncode, 0, msg=proc.stderr + proc.stdout)
         chk = json.loads(proc.stdout)
         self.assertTrue(chk["ok"])
-        self.assertEqual(chk["passed"], 36)
-        self.assertEqual(chk["total"], 36)
+        self.assertEqual(chk["passed"], 47)
+        self.assertEqual(chk["total"], 47)
 
         # Negative & shard test using live atlas glyphs via temp root
         with tempfile.TemporaryDirectory() as td:

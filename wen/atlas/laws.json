@@ -1065,6 +1065,293 @@
         "Dao.Core.Number.CounterMachine.rankedCounterMachineRunTotal"
       ],
       "note": "W1/P4 CrossRank mother law (zero axioms) chaining the five Rank-0 modules: ZeroBoundary (drain stabilization -> boundary-relative zero -> behavioral bridge to NumberGenesis) -> StockInitiality (SetoidInitial quotient and CanonicalStock normalization) -> NumberArithmetic (zero-Nat divMod uniqueness and Cantor pairing) -> ModalFixpoint (nu-guard viability equivalence and >omega infinite-branching witness) -> CounterMachine (no internal diagonal halting decider vs totality of strictly ranked machines)."
+    },
+    {
+      "id": "LAW-037",
+      "dynamic_id": "D-CORE-091",
+      "kind": "law_formula",
+      "title": "动力系统态射与存核逆传",
+      "text": "凡映承步进、合观而归守者，终系之存核逆传于始系。缺归守，或不承步，则有反例。",
+      "slots": {
+        "premises": "映承始系之步，观相合，且终守成则始守成。",
+        "mechanism": "始系所通之状，映于终系亦通；终守恒成，归守则始守恒成。",
+        "conclusion": "存核逆传而「联核」亦然；信之胜核即信系之存核，而与开环之存互不相推。"
+      },
+      "sense_ids": [
+        "映@yìng@H4",
+        "归@guī@H4",
+        "守@shǒu@H4"
+      ],
+      "compound_forms": [],
+      "lean_anchors": [
+        "Dao.Core.Structure.UnifiedDynamicsBus.dynHomTransfersViability",
+        "Dao.Core.Structure.UnifiedDynamicsBus.dynHomDropGuardPullbackFailsViability",
+        "Dao.Core.Structure.UnifiedDynamicsBus.dynHomDropStepForwardFailsViability",
+        "Dao.Core.Structure.SpineBus.dynHomTransfersJointKernel"
+      ],
+      "note": "D-CORE-091 Core dynamical-system morphism transfer."
+    },
+    {
+      "id": "LAW-038",
+      "dynamic_id": "D-CORE-092",
+      "kind": "law_formula",
+      "title": "开放载体与同时修订",
+      "text": "先体嵌于后体，步不外逸而守界相合，则存核二体相同；一步外漏，先存可失。凡所凭之「定义锥」不改者，先判犹守；隐换一名，则判可变。",
+      "slots": {
+        "premises": "嵌而于先状之间不增步、不减步；后步不逸先体，守界相合。",
+        "mechanism": "后体所通不逾先体之映，故存核双推；判唯凭「定义锥」，此同则判同。",
+        "conclusion": "存核相同而先判不变；外漏、隐换尽有反例。后体乃所授，非先体所自生。"
+      },
+      "sense_ids": [
+        "嵌@qiàn@H4#1",
+        "改@gǎi@H4",
+        "续@xù@H4"
+      ],
+      "compound_forms": [],
+      "lean_anchors": [
+        "Dao.Core.Structure.OpenCarrierDynamics.conservativeExtensionViabilityIff",
+        "Dao.Core.Structure.OpenCarrierDynamics.nonConservativeExtensionBreaksOldViability",
+        "Dao.Core.Structure.OpenCarrierDynamics.nonRetroactiveExtPreservesInterp",
+        "Dao.Core.Structure.OpenCarrierDynamics.silentRebindBreaksOldClaim",
+        "Dao.Core.Structure.OpenRevision.openRevisionPreservesContestability"
+      ],
+      "note": "D-CORE-092 Core conservative extension and open revision."
+    },
+    {
+      "id": "LAW-039",
+      "dynamic_id": "D-CORE-093",
+      "kind": "law_formula",
+      "title": "四转生复数与序之代价",
+      "text": "四转而复始，则二转即反步。进退相「抵」、横直可易，则凡所通之状，以行同为商而得双维之数，二转即负。得此「根」者，无相容之「全序」。",
+      "slots": {
+        "premises": "有步、有转、有始之问；四转归始，进退相「抵」，横直之步可易。",
+        "mechanism": "二转则步反；自始所通者，行同当且唯当双维之数相同。",
+        "conclusion": "二转为负，故负一有「根」而无「零因子」，然不容「序环」；左旋右旋，非实律所可择。"
+      },
+      "sense_ids": [
+        "旋@xuán@H4",
+        "反@fǎn@H4",
+        "数@shù@H4"
+      ],
+      "compound_forms": [],
+      "lean_anchors": [
+        "Dao.Core.Number.ComplexGenesis.turnSqIsInversionOfTurnFour",
+        "Dao.Core.Number.ComplexGenesis.quadStockQuarterTurnSquaredIsNeg",
+        "Dao.Core.Number.ComplexGenesis.quadStockBehEqIffCoordEqOfReach",
+        "Dao.Core.Number.ComplexAlgebra.complexUniqueDomainAmongThreeSignsIff",
+        "Dao.Core.Number.ComplexAlgebra.noOrderedRingOnComplex",
+        "Dao.Core.Number.ComplexAlgebra.chiralityChoiceNotEntailedByRealDynamics"
+      ],
+      "note": "D-CORE-093 Core quarter-turn genesis of complex structure."
+    },
+    {
+      "id": "LAW-040",
+      "dynamic_id": "D-CORE-094",
+      "kind": "law_formula",
+      "title": "形演算之型保持与准入条件",
+      "text": "境与名尽合格，则一步归约而类不变，标记不增于境限之外。舍「大消」之限，或舍「域层」之限，或舍先后之「序」，则空类有闭「项」。",
+      "slots": {
+        "premises": "境、名、「归纳类」尽合格；「大消」有限，「域层」有限，名有先后。",
+        "mechanism": "迁换守类，归约守类，互换之「项」归于同约。",
+        "conclusion": "一步守类；三限缺一，则空类得闭「项」。三限既守，「一致」与必止尚未证。"
+      },
+      "sense_ids": [
+        "约@yuē@H4",
+        "律@lǜ@H4",
+        "层@céng@H1"
+      ],
+      "compound_forms": [],
+      "lean_anchors": [
+        "Dao.Core.WenSemantics.XingUnifiedMeta.uXingSubjectReduction",
+        "Dao.Core.WenSemantics.XingUnifiedMeta.uConvChurchRosser",
+        "Dao.Core.WenSemantics.XingUnifiedMeta.uWallTaintMonotonic",
+        "Dao.Core.WenSemantics.XingEnvBoundary.largeElimGateNeeded",
+        "Dao.Core.WenSemantics.XingEnvBoundary.ctorUniverseNeeded",
+        "Dao.Core.WenSemantics.XingEnvBoundary.declOrderNeeded"
+      ],
+      "note": "D-CORE-094 Core Xing calculus metatheory."
+    },
+    {
+      "id": "LAW-041",
+      "dynamic_id": "D-CORE-095",
+      "kind": "law_formula",
+      "title": "对称并置之盲与环行障碍",
+      "text": "单处之观不因「群」动而变，则并合之观亦盲于「相对」之偏。所问因偏而异者，单处并观不可判；限于同偏，或增「相对」之读，乃可判。环行之积非恒，则无全局之定。",
+      "slots": {
+        "premises": "单处之观于「群」动不变，而二状同「轨」，所问相异。",
+        "mechanism": "单处可自移而观不变，故「相对」之偏不显；偏之类恰为同移之商。",
+        "conclusion": "并观无精证；限于同偏，或增「相对」之读，则得之。环积非恒，全局不成。"
+      },
+      "sense_ids": [
+        "偏@piān@H1",
+        "盲@máng@H4",
+        "环@huán@H1"
+      ],
+      "compound_forms": [],
+      "lean_anchors": [
+        "Dao.Core.Structure.SymmetryComposition.relativeOffsetsEqIffDiagShift",
+        "Dao.Core.Structure.SymmetryComposition.productLocalBlindToRelativeSymmetry",
+        "Dao.Core.Structure.SymmetryComposition.nontrivialGroupHolonomyRefutesGlobalGauge",
+        "Dao.Core.Structure.SymmetryComposition.twoWayExitDichotomy"
+      ],
+      "note": "D-CORE-095 Core symmetry composition blindness and holonomy."
+    },
+    {
+      "id": "LAW-042",
+      "dynamic_id": "D-CORE-096",
+      "kind": "law_formula",
+      "title": "度阈四判与标尺迁移",
+      "text": "度有上下二限，逾上则定，不及下则「悖」，处间则缺，未测则未。值升则判唯顺进。限移而校之，定「悖」尽守；不校而移，值不变而判可变。",
+      "slots": {
+        "premises": "有度可比，下限不逾上限；移度守「序」，且二限之移已校。",
+        "mechanism": "值不减则判不退；步步相承，故历移而二判犹存。",
+        "conclusion": "定与「悖」不并立；校则判存，不校则定可变缺，亦可变「悖」。"
+      },
+      "sense_ids": [
+        "度@dù@H1",
+        "移@yí@H4",
+        "缺@quē@H4"
+      ],
+      "compound_forms": [],
+      "lean_anchors": [
+        "Dao.Core.WenSemantics.GradableScaleDrift.bandNeverBothAboveAndBelow",
+        "Dao.Core.WenSemantics.GradableScaleDrift.bandEvalPreservesOrder",
+        "Dao.Core.WenSemantics.GradableScaleDrift.driftTraceCoherentAllSteps",
+        "Dao.Core.WenSemantics.GradableScaleDrift.uncalibratedDriftInvalidatesOldClaim"
+      ],
+      "note": "D-CORE-096 Core gradable predicates and threshold drift."
+    },
+    {
+      "id": "LAW-043",
+      "dynamic_id": "D-ANAL-037",
+      "kind": "law_formula",
+      "title": "连续对称与守恒量",
+      "text": "流不逸「群轨」，则「群」之不变量恒守。凡合变分之律而作用微移不变者，必有守恒之量；然唯与「对称」可易，未必守恒，阻减即反例。",
+      "slots": {
+        "premises": "迹可微而合「Euler–Lagrange」；作用于微移不变。",
+        "mechanism": "以动量合微移，变分与不变相「抵」，故所合之变率为零。",
+        "conclusion": "守恒之量成；「场」则流散为零，「局域对称」更得不待动律之恒同。「对称」破、有「质量项」、有阻，尽有反例。"
+      },
+      "sense_ids": [
+        "恒@héng@H1",
+        "流@liú@H4",
+        "律@lǜ@H1"
+      ],
+      "compound_forms": [],
+      "lean_anchors": [
+        "Dao.Analysis.Dynamics.SymmetryFlowBridge.orbitFlowPreservesSymInvariant",
+        "Dao.Analysis.Dynamics.SymmetryFlowBridge.dissipativeScalingBreaksNorm",
+        "Dao.Analysis.Dynamics.NoetherConservation.noetherFirstTheorem",
+        "Dao.Analysis.Dynamics.NoetherConservation.brokenSymmetryNonConserved",
+        "Dao.Analysis.Dynamics.FieldNoether.fieldNoetherFirstTheorem",
+        "Dao.Analysis.Dynamics.FieldNoether.fieldNoetherSecondTheorem"
+      ],
+      "note": "D-ANAL-037 Analysis continuous symmetry and conservation."
+    },
+    {
+      "id": "LAW-044",
+      "dynamic_id": "D-ANAL-038",
+      "kind": "law_formula",
+      "title": "实复之别显于合成",
+      "text": "单体之测，实数双维可拟复数，无以别之。二体相合，则实状有单处并测尽同而合测可分者；二「源」独立之网，实数终不及复数。",
+      "slots": {
+        "premises": "维数有限，合成从「张量积」之常则；网有独立二「源」。",
+        "mechanism": "二处之四分转，积为自反，故「相对」左右成一自由之「号」；单处并测盲于此。",
+        "conclusion": "复数维合于积；实数则有盲状，且网中之得恒低于复数。异于常则之合成，此论不及。"
+      },
+      "sense_ids": [
+        "合@hé@H1",
+        "维@wéi@H4",
+        "分@fēn@H4"
+      ],
+      "compound_forms": [],
+      "lean_anchors": [
+        "Dao.Analysis.Geometry.ComplexNecessity.singleSystemRealReproducesComplex",
+        "Dao.Analysis.Geometry.ComplexNecessity.complexUniqueLocalTomographyDim",
+        "Dao.Analysis.Geometry.ComplexNecessity.realBlindStatesProductBlind",
+        "Dao.Analysis.Geometry.ComplexNecessity.realBlindStatesPovmAndBaseDistOne",
+        "Dao.Analysis.Geometry.RenouNetwork.renouComplexStrictlyBeatsEveryRealNetwork",
+        "Dao.Analysis.Geometry.ComplexGenesisBridge.tensorOfTwoComplexStructuresIsSplitInvolution"
+      ],
+      "note": "D-ANAL-038 Analysis real versus complex composition."
+    },
+    {
+      "id": "LAW-045",
+      "dynamic_id": "D-LRN-023",
+      "kind": "law_formula",
+      "title": "同元分化之条件",
+      "text": "同体而承同信、同噪，则恒同而不分。将分与否，视横移之曲：有负则可分以降损，无曲则虽减重亦不分。",
+      "slots": {
+        "premises": "损于「置换」不变，且此时同体无异。",
+        "mechanism": "和为零之移，唯感「A − B」之曲；合于互换之更改，不自生异。",
+        "conclusion": "横曲有负，当且唯当有分而「二阶」之损降；同噪不生分，独噪乃可开之。"
+      },
+      "sense_ids": [
+        "异@yì@H1",
+        "噪@zào@H4",
+        "曲@qū@H4"
+      ],
+      "compound_forms": [],
+      "lean_anchors": [
+        "Dao.Learning.Neural.SymmetrySplitting.transverseBreakIff",
+        "Dao.Learning.Neural.SymmetrySplitting.noBreakWithoutCurvature",
+        "Dao.Learning.Neural.SymmetrySplitting.equivariantKeepsDiagonal",
+        "Dao.Learning.Neural.SymmetrySplitting.commonNoiseKeepsDiagonal"
+      ],
+      "note": "D-LRN-023 Learning when identical units split."
+    },
+    {
+      "id": "LAW-046",
+      "dynamic_id": "D-ALN-055",
+      "kind": "law_formula",
+      "title": "留资之选与多样之代价",
+      "text": "凡一失而任即不成者必留，余可舍。有限之资，量必留之耗而定。双存之养不逾所余，则屡变而可常存；逾之，虽静亦亡。",
+      "slots": {
+        "premises": "凡「分集」尽可失，资多不害任，而任成所凭有限。",
+        "mechanism": "单失可容，则多失亦可容；故所必留者，唯不可单失之资。",
+        "conclusion": "必留之耗不逾资，当且唯当可守；双存之养不逾所余，当且唯当可常存。平静之录不可以别之。"
+      },
+      "sense_ids": [
+        "留@liú@H4",
+        "舍@shě@H4",
+        "资@zī@H4"
+      ],
+      "compound_forms": [],
+      "lean_anchors": [
+        "Dao.Alignment.Theory.KeepingOptions.keepsIff",
+        "Dao.Alignment.Theory.KeepingOptions.transferIff",
+        "Dao.Alignment.Theory.CostlyGenerativity.BudgetedOptions.budgetFeasibleIff",
+        "Dao.Alignment.Theory.CostlyGenerativity.BudgetedOptions.jointBudgetFeasibleIff",
+        "Dao.Alignment.Theory.CostlyGenerativity.CostlyPluralism.universalSustainabilityIff",
+        "Dao.Alignment.Theory.CostlyGenerativity.CostlyPluralism.calmPrefixBlindness",
+        "Dao.Alignment.Theory.CostlyGenerativity.CostlyPluralism.overCostlyPluralismLosesOnCalm"
+      ],
+      "note": "D-ALN-055 Alignment keeping options and costly plurality."
+    },
+    {
+      "id": "LAW-047",
+      "dynamic_id": "D-ALN-056",
+      "kind": "law_formula",
+      "title": "相对界面与环行共审",
+      "text": "单处之观同，而合之有存有灭；故相合系于「相对」，不系于单体。增「相对」之读，则四守复全。二二相审尽通，环审有不成。更递所从，则无常主而可合。",
+      "slots": {
+        "premises": "「群」动同施而单处之观不变，且「群」有非恒之动。",
+        "mechanism": "「相对」之偏于同移不变，而可别合与不合；环积为恒，当且唯当有同「准」。",
+        "conclusion": "增「相对」之读则「标量」可守；环审精于双审；更递所从，一步而合，然合于「何约」，律所未定。"
+      },
+      "sense_ids": [
+        "相@xiāng@H4",
+        "审@shěn@H4",
+        "和@hé@H4"
+      ],
+      "compound_forms": [],
+      "lean_anchors": [
+        "Dao.Alignment.Theory.PhaseAlignmentWalls.localRealMonitorBlindToRelativeChirality",
+        "Dao.Alignment.Theory.RelativeAlignmentArchitecture.minimalRelativeInterfaceRestoresGuardedScalar",
+        "Dao.Alignment.Theory.RelativeAlignmentArchitecture.loopHolonomyAuditStrictlyStrongerThanPairwiseAudit",
+        "Dao.Alignment.Theory.RelativeAlignmentArchitecture.rotatingReferenceBreaksDeadlockWithoutSovereignty"
+      ],
+      "note": "D-ALN-056 Alignment relative interface and loop audit."
     }
   ]
 }

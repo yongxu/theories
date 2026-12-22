@@ -6330,6 +6330,204 @@
       "dynamic_id": "D-XMOD-012",
       "fit": "partial_facet",
       "note": "贯穿 μ/ν 不动点循环与计数器机运行的主线母律。"
+    },
+    {
+      "sense_id": "映@yìng@H4",
+      "dynamic_id": "D-CORE-091",
+      "fit": "partial_facet",
+      "note": "系间之映：承步、合观、归守三约并具，方能逆传存核（DynHom）。"
+    },
+    {
+      "sense_id": "归@guī@H4",
+      "dynamic_id": "D-CORE-091",
+      "fit": "partial_facet",
+      "note": "守卫沿映拉回于始系（guardPull）。"
+    },
+    {
+      "sense_id": "守@shǒu@H4",
+      "dynamic_id": "D-CORE-091",
+      "fit": "partial_facet",
+      "note": "存核即所通之状恒成其守（ViabilityKernel）。"
+    },
+    {
+      "sense_id": "嵌@qiàn@H4#1",
+      "dynamic_id": "D-CORE-092",
+      "fit": "partial_facet",
+      "note": "先体嵌入后体，旧态之间步数不增不减（CarrierExpansion）。"
+    },
+    {
+      "sense_id": "改@gǎi@H4",
+      "dynamic_id": "D-CORE-092",
+      "fit": "partial_facet",
+      "note": "五部并修，各立保持之约（OpenRevisionStep）。"
+    },
+    {
+      "sense_id": "续@xù@H4",
+      "dynamic_id": "D-CORE-092",
+      "fit": "partial_facet",
+      "note": "不逸不改则旧存旧判得以延续。"
+    },
+    {
+      "sense_id": "旋@xuán@H4",
+      "dynamic_id": "D-CORE-093",
+      "fit": "partial_facet",
+      "note": "四旋归一，二旋即反（turn⁴ = id）。"
+    },
+    {
+      "sense_id": "反@fǎn@H4",
+      "dynamic_id": "D-CORE-093",
+      "fit": "partial_facet",
+      "note": "二转之后，步变为其反步（turn² 与 stepWest 相合）。"
+    },
+    {
+      "sense_id": "数@shù@H4",
+      "dynamic_id": "D-CORE-093",
+      "fit": "partial_facet",
+      "note": "行同之商得双维有向之数（Quad）。"
+    },
+    {
+      "sense_id": "约@yuē@H4",
+      "dynamic_id": "D-CORE-094",
+      "fit": "partial_facet",
+      "note": "归约一步而类不变（uXingSubjectReduction）。"
+    },
+    {
+      "sense_id": "律@lǜ@H4",
+      "dynamic_id": "D-CORE-094",
+      "fit": "partial_facet",
+      "note": "准入三限，缺一则空类有项。"
+    },
+    {
+      "sense_id": "层@céng@H1",
+      "dynamic_id": "D-CORE-094",
+      "fit": "partial_facet",
+      "note": "构造之域不得逾本类之层（ctorUniverseNeeded）。"
+    },
+    {
+      "sense_id": "偏@piān@H1",
+      "dynamic_id": "D-CORE-095",
+      "fit": "partial_facet",
+      "note": "相对之偏，以同移为商（relativeOffsets）。"
+    },
+    {
+      "sense_id": "盲@máng@H4",
+      "dynamic_id": "D-CORE-095",
+      "fit": "partial_facet",
+      "note": "单处并观不见相对之偏。"
+    },
+    {
+      "sense_id": "环@huán@H1",
+      "dynamic_id": "D-CORE-095",
+      "fit": "partial_facet",
+      "note": "环行之积非恒则无全局规范。"
+    },
+    {
+      "sense_id": "度@dù@H1",
+      "dynamic_id": "D-CORE-096",
+      "fit": "partial_facet",
+      "note": "有序标尺，立上下二限（ThresholdBand）。"
+    },
+    {
+      "sense_id": "移@yí@H4",
+      "dynamic_id": "D-CORE-096",
+      "fit": "partial_facet",
+      "note": "标尺与二限同迁，校则旧判可守（ScaleDriftTrace）。"
+    },
+    {
+      "sense_id": "缺@quē@H4",
+      "dynamic_id": "D-CORE-096",
+      "fit": "partial_facet",
+      "note": "二限之间不强断，存为缺。"
+    },
+    {
+      "sense_id": "恒@héng@H1",
+      "dynamic_id": "D-ANAL-037",
+      "fit": "partial_facet",
+      "note": "守恒量沿轨不变（noetherCharge）。"
+    },
+    {
+      "sense_id": "流@liú@H4",
+      "dynamic_id": "D-ANAL-037",
+      "fit": "partial_facet",
+      "note": "流不离轨，则群不变量守恒（orbitFlowPreservesSymInvariant）。"
+    },
+    {
+      "sense_id": "律@lǜ@H1",
+      "dynamic_id": "D-ANAL-037",
+      "fit": "partial_facet",
+      "note": "对称与守恒相配之律，并列其不成之例。"
+    },
+    {
+      "sense_id": "合@hé@H1",
+      "dynamic_id": "D-ANAL-038",
+      "fit": "partial_facet",
+      "note": "合成之际，实复之别始显。"
+    },
+    {
+      "sense_id": "维@wéi@H4",
+      "dynamic_id": "D-ANAL-038",
+      "fit": "partial_facet",
+      "note": "唯复数之态维恰为分体之积。"
+    },
+    {
+      "sense_id": "分@fēn@H4",
+      "dynamic_id": "D-ANAL-038",
+      "fit": "partial_facet",
+      "note": "局部积测尽同，合测乃分（realBlindStates）。"
+    },
+    {
+      "sense_id": "异@yì@H1",
+      "dynamic_id": "D-LRN-023",
+      "fit": "partial_facet",
+      "note": "同元初无别，曲有负处方可生异（transverseBreakIff）。"
+    },
+    {
+      "sense_id": "噪@zào@H4",
+      "dynamic_id": "D-LRN-023",
+      "fit": "partial_facet",
+      "note": "共噪守同，独噪方可播分（commonNoiseKeepsDiagonal）。"
+    },
+    {
+      "sense_id": "曲@qū@H4",
+      "dynamic_id": "D-LRN-023",
+      "fit": "partial_facet",
+      "note": "横向二阶变分之曲率 A − B。"
+    },
+    {
+      "sense_id": "留@liú@H4",
+      "dynamic_id": "D-ALN-055",
+      "fit": "partial_facet",
+      "note": "必留者，单失即败之资（CanLose 之否）。"
+    },
+    {
+      "sense_id": "舍@shě@H4",
+      "dynamic_id": "D-ALN-055",
+      "fit": "partial_facet",
+      "note": "可单失者皆可舍而事犹成（keepsIff）。"
+    },
+    {
+      "sense_id": "资@zī@H4",
+      "dynamic_id": "D-ALN-055",
+      "fit": "partial_facet",
+      "note": "有限预算与双存之养（budgetFeasibleIff）。"
+    },
+    {
+      "sense_id": "相@xiāng@H4",
+      "dynamic_id": "D-ALN-056",
+      "fit": "partial_facet",
+      "note": "相对之偏，非单体所有（relInterface）。"
+    },
+    {
+      "sense_id": "审@shěn@H4",
+      "dynamic_id": "D-ALN-056",
+      "fit": "partial_facet",
+      "note": "双审尽通而环审可败（LoopHolonomyAudit）。"
+    },
+    {
+      "sense_id": "和@hé@H4",
+      "dynamic_id": "D-ALN-056",
+      "fit": "partial_facet",
+      "note": "轮从而合，无常主。"
     }
   ]
 }

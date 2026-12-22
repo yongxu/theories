@@ -187,8 +187,10 @@ def parse_lean_declarations(src: str) -> tuple[set[str], set[str]]:
                 stack.pop()
             continue
 
-        if line and not line[0].isspace():
-            m = DECL_RE.match(line)
+        # Declarations inside `mutual … end` are conventionally indented.
+        in_mutual = bool(stack) and stack[-1][0] == "mut"
+        if line and (in_mutual or not line[0].isspace()):
+            m = DECL_RE.match(stripped if in_mutual else line)
             if m:
                 vis, _kind, name = m.group(1), m.group(2), m.group(3)
                 ns_parts = [p for kind, pts in stack if kind == "ns" for p in pts]
