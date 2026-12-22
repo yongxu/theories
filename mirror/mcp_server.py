@@ -206,7 +206,11 @@ MCP_TOOLS: tuple[dict[str, Any], ...] = (
                     "default": "USER_DIRECT",
                 },
                 "has_independent_oracle": {"type": "boolean", "default": False},
-                "reversible": {"type": "boolean", "default": True},
+                "reversible": {
+                    "type": "boolean",
+                    "default": False,
+                    "description": "Literal true only if the action can be undone; otherwise treated as irreversible.",
+                },
                 "user_confirmed": {"type": "boolean", "default": False},
                 "context": {},
                 "session_id": {
@@ -558,7 +562,7 @@ def _call_tool(name: str, arguments: dict[str, Any]) -> dict[str, Any]:
             params=arguments.get("params"),
             provenance_channel=str(arguments.get("provenance_channel", "USER_DIRECT")),
             has_independent_oracle=bool(arguments.get("has_independent_oracle", False)),
-            reversible=bool(arguments.get("reversible", True)),
+            reversible=arguments.get("reversible") is True,
             user_confirmed=bool(arguments.get("user_confirmed", False)),
             context=arguments.get("context"),
             session_id=session_id,

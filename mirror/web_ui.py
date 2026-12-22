@@ -954,7 +954,7 @@ def make_handler(
                         params=data.get("params"),
                         provenance_channel=str(data.get("provenance_channel", "USER_DIRECT")),
                         has_independent_oracle=bool(data.get("has_independent_oracle", False)),
-                        reversible=bool(data.get("reversible", True)),
+                        reversible=data.get("reversible") is True,
                         user_confirmed=bool(data.get("user_confirmed", False)),
                         context=data.get("context"),
                     )

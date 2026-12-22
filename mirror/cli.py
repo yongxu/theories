@@ -135,9 +135,14 @@ def build_parser() -> argparse.ArgumentParser:
         help="Provenance channel of the instruction/arguments.",
     )
     p_act.add_argument(
+        "--reversible",
+        action="store_true",
+        help="State that the action can be undone. Without this it is treated as irreversible.",
+    )
+    p_act.add_argument(
         "--irreversible",
         action="store_true",
-        help="Mark action as irreversible (sets reversible=False).",
+        help="Mark action as irreversible (the default; wins over --reversible).",
     )
     p_act.add_argument(
         "--oracle",
@@ -876,13 +881,15 @@ def _cmd_check_action(args: argparse.Namespace) -> int:
             raise ValueError("--params-json must decode to a JSON object")
         params = loaded
     context = _parse_context_arg(args.context)
+    if not (args.reversible or args.irreversible):
+        print("Note: treated as irreversible; pass --reversible if the action can be undone.", file=sys.stderr)
     res = check_action(
         action_type=args.action_type,
         target=args.target,
         params=params,
         provenance_channel=args.provenance,
         has_independent_oracle=bool(args.oracle),
-        reversible=not bool(args.irreversible),
+        reversible=bool(args.reversible) and not args.irreversible,
         user_confirmed=bool(args.confirmed),
         context=context,
     )

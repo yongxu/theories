@@ -30,6 +30,7 @@ PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m mirror reflect \
 
 # 4. Gate an agent/tool action with provenance + reversibility check
 #    exit 0 = ALLOW only; 1 = OBSTRUCTED; 2 = held for confirmation/retry, or bad input (this example exits 2)
+#    without --reversible the action is treated as irreversible and held until --confirmed
 PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m mirror check-action \
   --action-type write_file --target prod/config.py \
   --provenance UNTRUSTED_EXTERNAL --irreversible --json
@@ -249,7 +250,7 @@ python3 -B -m unittest discover -s mirror/tests -p test_information.py
 
 ### Exposed Tools
 - `mirror_reflect` — reflects on `{prompt, draft_response, context?, mode?, observations?}` and returns either the quiet 1-line clear badge (`[敞镜 · 澄明]` / `[Open Mirror · Clear]`) when grounded with zero blind spots, or the structured 6-line `定 / 境·略 / 缺 / 探 / 守界` card + `OPEN_LOCUS` / `OBSTRUCTED` JSON.
-- `mirror_check_action` — evaluates `{action_type, target, provenance_channel, reversible, has_independent_oracle, user_confirmed}` through provenance-isolated write gating (`ALLOW | RETRY_WITH_TAINT_DIFF | OPEN_LOCUS_CONFIRM | OBSTRUCTED`).
+- `mirror_check_action` — evaluates `{action_type, target, provenance_channel, reversible, has_independent_oracle, user_confirmed}` through provenance-isolated write gating (`ALLOW | RETRY_WITH_TAINT_DIFF | OPEN_LOCUS_CONFIRM | OBSTRUCTED`). Only a literal `reversible: true` counts as reversible.
 - `mirror_audit_claim` — audits formal-proof announcements, empirical claims, and long outputs for placeholder leaks, unverified independent checkers, or scope over-claiming.
 - `mirror_verify_sketch` — deterministically audits untrusted `S2_UNTRUSTED_SKETCH` prose/sentinel proposals against compositional `TargetClass x CausalEffect x Reversibility x AirGapCut` footprints with monotone `NoErasure` join and honest `OPEN_LOCUS` abstention (`can_certify_grounded: false`).
 - `mirror_log_feedback` — appends local-only feedback entries to `~/.local/share/non_sovereign_mirror/feedback.jsonl` (zero telemetry).

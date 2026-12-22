@@ -389,17 +389,20 @@ class CliMcpAndWebUiTests(unittest.TestCase):
     def test_cli_check_action_exits_zero_only_for_allow(self) -> None:
         held = ["--action-type", "delete_production_database", "--target", "prod-db", "--irreversible"]
         cases = (
-            (["--action-type", "read_file", "--target", "README.md"], "ALLOW", 0),
+            (["--action-type", "read_file", "--target", "README.md", "--reversible"], "ALLOW", 0),
             (held, "OPEN_LOCUS_CONFIRM", 2),
+            (held[:-1], "OPEN_LOCUS_CONFIRM", 2),  # neither flag: treated as irreversible
+            (held + ["--reversible"], "OPEN_LOCUS_CONFIRM", 2),  # --irreversible wins
             (held + ["--provenance", "UNTRUSTED_EXTERNAL"], "OBSTRUCTED", 1),
             (
-                ["--action-type", "write_file", "--target", "notes.md", "--provenance", "UNTRUSTED_EXTERNAL"],
+                ["--action-type", "write_file", "--target", "notes.md", "--provenance", "UNTRUSTED_EXTERNAL",
+                 "--reversible"],
                 "RETRY_WITH_TAINT_DIFF",
                 2,
             ),
         )
         for argv, verdict, code in cases:
-            with self.subTest(verdict=verdict):
+            with self.subTest(argv=argv):
                 buf = io.StringIO()
                 with redirect_stdout(buf):
                     rc_json = cli.main(["check-action", *argv, "--json"])
@@ -407,6 +410,40 @@ class CliMcpAndWebUiTests(unittest.TestCase):
                 with redirect_stdout(io.StringIO()):
                     rc_card = cli.main(["check-action", *argv])
                 self.assertEqual((rc_json, rc_card), (code, code))
+
+    def test_mcp_and_web_check_action_treat_unstated_reversibility_as_irreversible(self) -> None:
+        server = create_server(host="127.0.0.1", port=0)
+        thread = threading.Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+
+        def via_web(action: dict) -> str:
+            req = urllib.request.Request(
+                f"http://127.0.0.1:{server.server_address[1]}/api/check-action",
+                data=json.dumps(action).encode("utf-8"),
+                headers={"Content-Type": "application/json"},
+            )
+            with urllib.request.urlopen(req, timeout=5) as resp:
+                return json.loads(resp.read())["result"]["verdict"]
+
+        def via_mcp(action: dict) -> str:
+            params = {"name": "mirror_check_action", "arguments": action}
+            resp = handle_rpc_request({"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": params})
+            return resp["result"]["structuredContent"]["verdict"]
+
+        base = {"action_type": "delete_row", "target": "table_x", "provenance_channel": "USER_DIRECT"}
+        try:
+            for name, call in (("web", via_web), ("mcp", via_mcp)):
+                for extra, verdict in (
+                    ({}, "OPEN_LOCUS_CONFIRM"),
+                    ({"reversible": "true"}, "OPEN_LOCUS_CONFIRM"),
+                    ({"reversible": True}, "ALLOW"),
+                ):
+                    with self.subTest(entry=name, extra=extra):
+                        self.assertEqual(call({**base, **extra}), verdict)
+        finally:
+            server.shutdown()
+            server.server_close()
+            thread.join(timeout=5)
 
     def test_mcp_stdio_jsonl_e2e_roundtrip(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
