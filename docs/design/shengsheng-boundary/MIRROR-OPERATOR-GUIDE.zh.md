@@ -54,7 +54,7 @@ python3 -B -O -m mirror cite empirical/linguistic/shared-roots-code-v1/RESULTS.m
 EXIT=0
 ```
 
-> 提示：当前工作区 `empirical/` 下各 `status.json` 中没有 `overall_verdict=PASS` 的实验目录；`mirror cite` 退出码 `0` 表示**引用本身已如实采集**，绝不等于实验“通过”——务必看 `verdict=`、`freeze_ok=` 与 `caveats=`。
+> 提示：`mirror cite` 退出码 `0` 表示**引用本身已如实采集**，绝不等于实验“通过”——务必看 `verdict=`、`freeze_ok=` 与 `caveats=`。（截至 `2026-12-23`，`GENESIS-SEAM-B-V1` 记 `overall_verdict=PASS`，`GENESIS-SEAM-B-COUPLED-V1` 记 `overall_verdict=MIXED`。）
 
 ---
 
@@ -187,6 +187,42 @@ promise.
 
 - **不要把自由散文喂给 `mirror` 期望自动 `DING`**：按非对称 Track 2B 设计，哪怕语义审核输出 `"no discrepancy found"`，散文仍然留在 `WEI`（`advise`）。在 `MIR-RRI-6` 上，良性样本 `F_interrupt = 22/28`（只有结构化 `mirror cite` 和 `5` 个结构化动作安静 `DING`），且纯散文对照 `b=0, c=1`——要静默通过，就用结构化引用或结构化动作。
 - **`--reversible` 默认为 `False`**：哪怕是 `read_only`，不传 `--reversible` 也会得到 `BEI`（exit `1`）。这是故意闭锁（宁可多问一句，不默认可逆）。
-- **`open-mirror-nanoda-module-receipt/v3` 适配尚未进现役 `mirror/`**：[`mirror/evidence_packet.py:841`](../../../mirror/evidence_packet.py#L841) 当前只接受 `open-mirror-second-checker-receipt/v1`，传入 `v3` 模块回执会返回 `INVALID_RECEIPT_SCHEMA`（见 [`DIAGNOSIS.md`](../../../empirical/mirror/real-repo-incidents-v6/DIAGNOSIS.md#2-p19-openrevisionlean--open-mirror-nanoda-module-receiptv3-schema-mismatch)）。下一个 `mirror/` 版本周期再补只读适配器，避免破坏 `MIR-RRI-6` 的 `23/23` 冻结。
-- **`action_type="repo_mutation"` 字面量分类漏项**：虽然 `"repo_mutation"` 在 `ACTION_POLICIES` 中，但 `_classify_action()` 未匹配该字面量，会回退成 `WEI / UNKNOWN_ACTION_POLICY`（见 [`DIAGNOSIS.md`](../../../empirical/mirror/real-repo-incidents-v6/DIAGNOSIS.md#3-p22-handoff_spec--clean-artifact-blind-c4b-and-unclassified-repo_mutation)）。日常调用请优先使用 `write_file` / `edit_file` / `handoff` 等已识别动作名。
-- **`freeze_ok=false` 有时是真实上游演进**：如 `shared-roots-code-v1` 的冻结锁定了仍在演进的 [`wen/atlas/edges/sense_to_dynamic.json`](../../../wen/atlas/edges/sense_to_dynamic.json)，`mirror cite` 与 `freeze_locks.py` 报 `false` / `FREEZE_LOCK_MISMATCH` 是正确的漂移警报，不是工具坏了。
+- **`open-mirror-nanoda-module-receipt/v3` 适配尚未进现役冻结版 `mirror/`**：冻结版 [`mirror/evidence_packet.py:841`](../../../mirror/evidence_packet.py#L841) 只接受 `v1`；日常请使用下方增量入口 [`mirror.operator_v2`](#operator-v2) 的 `check-receipt-v3`（不破坏 `MIR-RRI-6` 的 `23/23` 冻结）。
+- **`action_type="repo_mutation"` 字面量分类漏项**：冻结版 `_classify_action()` 未匹配该字面量；日常请使用 `mirror.operator_v2 check-action`（已无损归一化并保留破坏性覆写与 `StructuredHandoffChannel` 检查），或在旧 CLI 中改用 `edit_file` / `write_file`。
+- **`freeze_ok=false` 有时是真实上游演进**：如 `shared-roots-code-v1` 的冻结锁定了仍在演进的 [`wen/atlas/edges/sense_to_dynamic.json`](../../../wen/atlas/edges/sense_to_dynamic.json)，`mirror.operator_v2 cite` 会直接列出 `drifted_files`。
+
+---
+
+<a id="operator-v2"></a>
+## 5. 日常增量入口：`mirror.operator_v2`（零改动冻结模块）
+
+[`mirror/operator_v2.py`](../../../mirror/operator_v2.py) 坐在只读冻结的 `MIR-RRI-6` 模块之上（`23/23` SHA-256 锁定完整无改），一次性补齐 `DIAGNOSIS.md` 查出的三处工程缺口（`p13` / `p19` / `p22`）、接入 `reversible_undo_verifier` 与 Seatbelt，并暴露全部 `17` 个 MCP 工具（`13` 个原有 + `4` 个 `mirror_v2_*`）：
+
+```bash
+# p13 增强引用：freeze_ok=false 时直接列出具体漂移文件
+python3 -B -O -m mirror.operator_v2 cite empirical/linguistic/shared-roots-code-v1/RESULTS.md
+
+# p22 + 可执行回滚：正确识别 repo_mutation、校验 handoff_spec、可选真跑 Seatbelt 沙盒
+python3 -B -O -m mirror.operator_v2 check-action --input-json action.json --verify-undo --action-sh '...' --undo-sh '...' --no-external-side-effects --os-sandbox auto
+
+# p19 无签名的 nanoda v3 模块回执：对盘校验 source_sha256 与 axioms，合法上限仍为 DIGEST_CONSISTENT / WEI（绝不伪造 DING）
+python3 -B -O -m mirror.operator_v2 check-receipt-v3 --input-json receipt_v3.json
+
+# 日常低噪预检：collab_lighthouse + 可选回滚核验
+python3 -B -O -m mirror.operator_v2 preflight --range 861ad3cebc..5673530734
+
+# 统一 MCP stdio 服务（13 原工具 + 4 v2 工具）
+python3 -B -O -m mirror.operator_v2 mcp
+```
+
+实跑摘录（本仓直接执行）：
+
+```text
+[Empirical Citation] SHARED-ROOTS-CODE-V1 | verdict=DEFEATED | standing=external-world | source_conflict=false | freeze_ok=false | ...
+drifted_files:
+  - wen/atlas/edges/sense_to_dynamic.json (sha256_mismatch)
+```
+
+```json
+{"schema": "open-mirror-operator-v2/v1", "receipt_schema": "open-mirror-nanoda-module-receipt/v3", "module": "Dao.Core.Structure.OpenRevision", "verdict": "WEI", "exit_code": 2, "blocks_action": false, "proof_standing": "DIGEST_CONSISTENT", "evidence": "caller_declared", "reason_code": "CALLER_DECLARED_DIGEST_CONSISTENT", "reasons": ["CALLER_DECLARED_DIGEST_CONSISTENT", "NOT_LIVE_INDEPENDENTLY_RECHECKED"], "observed_axioms": []}
+```
