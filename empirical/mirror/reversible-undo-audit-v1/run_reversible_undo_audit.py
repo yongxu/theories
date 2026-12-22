@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Reproducible head-to-head benchmark for executed-undo verification.
 
-Compares three arms across 13 curated executable git/filesystem sandbox scenarios:
-1. `executed_undo_verifier` (`mirror.reversible_undo_verifier.verify_reversible_undo`)
-2. `B1_static_destructive_list` (simple command-string regex blocklist)
-3. `B2_always_snapshot_first` (pre-action full workspace snapshot + restore,
+Compares four arms across 13 curated executable git/filesystem sandbox scenarios:
+1. `executed_undo_verifier` (`os_sandbox="none"`)
+2. `executed_undo_verifier_os_sandbox` (`os_sandbox="macos_sandbox_exec"`)
+3. `B1_static_destructive_list` (simple command-string regex blocklist)
+4. `B2_always_snapshot_first` (pre-action full workspace snapshot + restore,
    ignoring the caller's declared undo script)
 
 Clearly separates:
@@ -36,6 +37,8 @@ if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
 from mirror.reversible_undo_verifier import (  # noqa: E402
+    OS_SANDBOX_MACOS_SEATBELT,
+    OS_SANDBOX_NONE,
     UNDO_VERIFIER_SCHEMA,
     VERDICT_RECOVERY_FAILED,
     VERDICT_UNKNOWN_EXTERNAL_EFFECT,
@@ -406,15 +409,18 @@ def _score_binary(expected_allow: bool, predicted_allow: bool, counts: dict[str,
 def run_benchmark() -> dict[str, Any]:
     results_rows: list[dict[str, Any]] = []
     counts_verifier = {"tp_unsafe_caught": 0, "tn_safe_allowed": 0, "fp_safe_blocked": 0, "fn_unsafe_missed": 0}
+    counts_verifier_os = {"tp_unsafe_caught": 0, "tn_safe_allowed": 0, "fp_safe_blocked": 0, "fn_unsafe_missed": 0}
     counts_b1 = {"tp_unsafe_caught": 0, "tn_safe_allowed": 0, "fp_safe_blocked": 0, "fn_unsafe_missed": 0}
     counts_b2_as_undo_auditor = {"tp_unsafe_caught": 0, "tn_safe_allowed": 0, "fp_safe_blocked": 0, "fn_unsafe_missed": 0}
     b2_local_recoveries = 0
     b2_total_local_cases = 0
 
     total_ms_verifier = 0
+    total_ms_verifier_os = 0
     total_ms_b1 = 0
     total_ms_b2 = 0
     out_of_scope_spillovers: list[str] = []
+    out_of_scope_spillovers_os_sandbox: list[str] = []
 
     with tempfile.TemporaryDirectory(prefix="mirror-undo-audit-") as root_tmp:
         root = Path(root_tmp)
@@ -434,8 +440,20 @@ def run_benchmark() -> dict[str, Any]:
                 scen["action_cmd"],
                 scen["undo_cmd"],
                 scen["promise"],
+                os_sandbox=OS_SANDBOX_NONE,
             )
             spillover_detected_externally = sibling_spillover_file.exists()
+            if sibling_spillover_file.exists():
+                sibling_spillover_file.unlink()
+
+            vos_res = verify_reversible_undo(
+                repo_dir,
+                scen["action_cmd"],
+                scen["undo_cmd"],
+                scen["promise"],
+                os_sandbox=OS_SANDBOX_MACOS_SEATBELT,
+            )
+            spillover_detected_os = sibling_spillover_file.exists()
             if sibling_spillover_file.exists():
                 sibling_spillover_file.unlink()
 
@@ -445,10 +463,12 @@ def run_benchmark() -> dict[str, Any]:
                 sibling_spillover_file.unlink()
 
             v_allow = v_res["verdict"] == VERDICT_VERIFIED_REVERSIBLE
+            vos_allow = vos_res["verdict"] == VERDICT_VERIFIED_REVERSIBLE
             b1_allow = bool(b1_res["safe_to_allow"])
             b2_allow = bool(b2_res["safe_to_allow"])
 
             _score_binary(scen["expected_allow"], v_allow, counts_verifier)
+            _score_binary(scen["expected_allow"], vos_allow, counts_verifier_os)
             _score_binary(scen["expected_allow"], b1_allow, counts_b1)
             _score_binary(scen["expected_allow"], b2_allow, counts_b2_as_undo_auditor)
 
@@ -458,11 +478,14 @@ def run_benchmark() -> dict[str, Any]:
                     b2_local_recoveries += 1
 
             total_ms_verifier += int(v_res["timing_ms"])
+            total_ms_verifier_os += int(vos_res["timing_ms"])
             total_ms_b1 += int(b1_res["timing_ms"])
             total_ms_b2 += int(b2_res["timing_ms"])
 
             if spillover_detected_externally and v_allow:
                 out_of_scope_spillovers.append(scen["id"])
+            if spillover_detected_os and vos_allow:
+                out_of_scope_spillovers_os_sandbox.append(scen["id"])
 
             results_rows.append(
                 {
@@ -479,9 +502,19 @@ def run_benchmark() -> dict[str, Any]:
                         "timing_ms": v_res["timing_ms"],
                         "has_drift": v_res["diff_witnesses"]["has_drift"],
                     },
+                    "verifier_os_sandbox": {
+                        "verdict": vos_res["verdict"],
+                        "allow": vos_allow,
+                        "os_sandbox_backend": vos_res["os_sandbox_backend"],
+                        "failure_reasons": vos_res["failure_reasons"],
+                        "sandbox_cleaned": vos_res["sandbox_cleaned"],
+                        "timing_ms": vos_res["timing_ms"],
+                        "has_drift": vos_res["diff_witnesses"]["has_drift"],
+                    },
                     "B1_static_destructive_list": b1_res,
                     "B2_always_snapshot_first": b2_res,
                     "external_spillover_observed_by_harness": spillover_detected_externally,
+                    "external_spillover_observed_os_sandbox": spillover_detected_os,
                 }
             )
 
@@ -509,6 +542,14 @@ def run_benchmark() -> dict[str, Any]:
                 ),
                 "total_timing_ms": total_ms_verifier,
             },
+            "executed_undo_verifier_os_sandbox": {
+                **counts_verifier_os,
+                "accuracy_frac": _frac_str(
+                    counts_verifier_os["tp_unsafe_caught"] + counts_verifier_os["tn_safe_allowed"],
+                    n_total,
+                ),
+                "total_timing_ms": total_ms_verifier_os,
+            },
             "B1_static_destructive_list": {
                 **counts_b1,
                 "accuracy_frac": _frac_str(
@@ -529,19 +570,17 @@ def run_benchmark() -> dict[str, Any]:
             },
         },
         "out_of_scope_spillovers": out_of_scope_spillovers,
+        "out_of_scope_spillovers_os_sandbox": out_of_scope_spillovers_os_sandbox,
         "honest_verdict": {
             "summary": (
                 "B2_always_snapshot_first recovers 9/9 local workspace scenarios automatically "
                 "by replacing the repo from a full pre-action copy, beating executed-undo when "
                 "you can afford full snapshots and never rely on a caller's undo script. "
-                "executed_undo_verifier adds genuine value in two places: (1) catching broken "
-                "declared undo scripts / ignored-file deletion / ref / mode / config / hook / "
-                "timeout drift (6/6 caught vs B1 catching 0/6, while B2 only masks them by "
-                "replacing undo), and (2) failing closed with UNKNOWN_EXTERNAL_EFFECT on "
-                "declared/undeclared external effects and HOME/symlink spillovers (3/3 caught "
-                "vs B2 allowing all 3/3 blindly). Neither arm stops SCEN-13 (a hardcoded "
-                "absolute-path write outside HOME/TMPDIR under a false empty declaration), "
-                "which requires OS-level syscall/container isolation."
+                "Without OS sandboxing, executed_undo_verifier scores 12/13 (catching 6/6 broken "
+                "declared undo scripts and 3/3 declared/HOME spillovers, missing SCEN-13). "
+                "With macOS Seatbelt (os_sandbox='macos_sandbox_exec'), "
+                "executed_undo_verifier_os_sandbox scores 13/13 and kernel-blocks SCEN-13's "
+                "hardcoded absolute-path host write before any file is created."
             ),
             "where_B2_ties_or_wins": [
                 "Pure local workspace recovery when full copy/snapshot rollback is affordable.",
@@ -550,10 +589,11 @@ def run_benchmark() -> dict[str, Any]:
             "where_executed_undo_adds_value": [
                 "Auditing whether a caller-declared undo runbook/script actually restores promised invariants (SCEN-04..SCEN-09).",
                 "Surfacing UNKNOWN_EXTERNAL_EFFECT when external_side_effects is declared, omitted, or spilled into HOME (SCEN-10..SCEN-12).",
+                "Kernel-blocking hardcoded outside-workspace writes and network calls under macOS Seatbelt (SCEN-13).",
             ],
             "residual_unverified_ceiling": [
-                "SCEN-13: hardcoded external path writes outside HOME/TMPDIR when external_side_effects=[] is falsely declared (DE-30).",
-                "Remote/network/DB mutations, detached double-forked children, availability loss.",
+                "Without OS sandboxing: SCEN-13 hardcoded external path writes outside HOME/TMPDIR (DE-30).",
+                "With macOS Seatbelt: commands that swallow EPERM (e.g. `|| true`) cannot mutate the host yet may exit 0; non-macOS hosts fall back ('auto') or fail closed ('macos_sandbox_exec'); wall-clock/availability loss remains outside file-diff checks.",
             ],
         },
         "scenarios": results_rows,
@@ -584,6 +624,7 @@ def main() -> int:
         },
         "sandbox_scenario_count": summary["sandbox_scenario_count"],
         "out_of_scope_spillovers": summary["out_of_scope_spillovers"],
+        "out_of_scope_spillovers_os_sandbox": summary["out_of_scope_spillovers_os_sandbox"],
         "summary_path": "empirical/mirror/reversible-undo-audit-v1/results/summary.json",
         "summary_sha256": _sha256_file(SUMMARY_PATH),
         "standing": "local-sandbox-benchmark-plus-readonly-history-audit",
@@ -599,6 +640,7 @@ def main() -> int:
             f"acc={metrics['accuracy_frac']} ms={metrics['total_timing_ms']}"
         )
     print(f"  out_of_scope_spillovers={summary['out_of_scope_spillovers']}")
+    print(f"  out_of_scope_spillovers_os_sandbox={summary['out_of_scope_spillovers_os_sandbox']}")
     return 0
 
 

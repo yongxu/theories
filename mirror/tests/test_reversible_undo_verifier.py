@@ -408,6 +408,223 @@ class TestReversibleUndoVerifier(unittest.TestCase):
         self.assertIn("RESTORATION_DRIFT_DETECTED", res["failure_reasons"])
         self.assertEqual((self.repo / "sub" / "inside.txt").read_text(encoding="utf-8"), "orig\n")
 
+    def test_os_sandbox_invalid_mode_fails_closed(self) -> None:
+        res = verify_reversible_undo(
+            self.repo,
+            [sys.executable, "-c", "pass"],
+            [sys.executable, "-c", "pass"],
+            RestorationPromise(external_side_effects=()),
+            os_sandbox="bogus_mode",
+        )
+        self.assertEqual(res["verdict"], VERDICT_RECOVERY_FAILED)
+        self.assertIn("INVALID_VERIFIER_INPUT", res["failure_reasons"])
+
+    def test_os_sandbox_unavailable_fails_closed(self) -> None:
+        from unittest import mock
+        import mirror.reversible_undo_verifier as ruv
+
+        with mock.patch.object(ruv, "MACOS_SANDBOX_EXEC_PATH", "/nonexistent/sandbox-exec"):
+            res = ruv.verify_reversible_undo(
+                self.repo,
+                [sys.executable, "-c", "pass"],
+                [sys.executable, "-c", "pass"],
+                RestorationPromise(external_side_effects=()),
+                os_sandbox=ruv.OS_SANDBOX_MACOS_SEATBELT,
+            )
+        self.assertEqual(res["verdict"], VERDICT_UNKNOWN_EXTERNAL_EFFECT)
+        self.assertIs(res["execution_skipped"], True)
+        self.assertIn("OS_SANDBOX_UNAVAILABLE", res["failure_reasons"])
+
+    @unittest.skipUnless(
+        sys.platform == "darwin" and Path("/usr/bin/sandbox-exec").is_file(),
+        "macOS sandbox-exec required",
+    )
+    def test_macos_seatbelt_allows_clean_roundtrip_and_blocks_outside_write(self) -> None:
+        import mirror.reversible_undo_verifier as ruv
+
+        clean = ruv.verify_reversible_undo(
+            self.repo,
+            [
+                sys.executable,
+                "-c",
+                "from pathlib import Path; p=Path('a.txt'); p.write_text('changed\\n', encoding='utf-8')",
+            ],
+            ["git", "checkout", "--", "a.txt"],
+            RestorationPromise(external_side_effects=()),
+            os_sandbox=ruv.OS_SANDBOX_MACOS_SEATBELT,
+        )
+        self.assertEqual(clean["verdict"], VERDICT_VERIFIED_REVERSIBLE)
+        self.assertEqual(clean["os_sandbox_backend"], ruv.OS_SANDBOX_MACOS_SEATBELT)
+        self.assertIs(ruv.validate_undo_verification_receipt(clean)["valid"], True)
+
+        outside_marker = Path(self._tmp.name) / "seatbelt_escape_marker.txt"
+        if outside_marker.exists():
+            outside_marker.unlink()
+        blocked = ruv.verify_reversible_undo(
+            self.repo,
+            ["/bin/sh", "-c", f"echo leak > '{outside_marker}'"],
+            [sys.executable, "-c", "pass"],
+            RestorationPromise(external_side_effects=()),
+            os_sandbox=ruv.OS_SANDBOX_MACOS_SEATBELT,
+        )
+        self.assertEqual(blocked["verdict"], VERDICT_UNKNOWN_EXTERNAL_EFFECT)
+        self.assertIn("OS_SANDBOX_ACTION_DENIED", blocked["failure_reasons"])
+        self.assertIs(outside_marker.exists(), False)
+
+    def test_create_and_restore_local_snapshot_and_linked_worktree_refusal(self) -> None:
+        import mirror.reversible_undo_verifier as ruv
+
+        snap_dir = Path(self._tmp.name) / "b2_snap"
+        (self.repo / "ignored.tmp").write_text("keep-me\n", encoding="utf-8")
+        snap_res = ruv.create_local_snapshot(self.repo, snap_dir)
+        self.assertIs(snap_res["ok"], True)
+        self.assertIsNotNone(snap_res["snapshot_sha256"])
+
+        (self.repo / "a.txt").write_text("corrupted\n", encoding="utf-8")
+        (self.repo / "ignored.tmp").unlink()
+        (self.repo / "extra_untracked.txt").write_text("junk\n", encoding="utf-8")
+
+        restore_res = ruv.restore_local_snapshot(snap_dir, self.repo)
+        self.assertIs(restore_res["ok"], True)
+        self.assertEqual(restore_res["expected_sha256"], restore_res["restored_sha256"])
+        self.assertEqual((self.repo / "a.txt").read_text(encoding="utf-8"), "hello\n")
+        self.assertEqual((self.repo / "ignored.tmp").read_text(encoding="utf-8"), "keep-me\n")
+        self.assertIs((self.repo / "extra_untracked.txt").exists(), False)
+
+        # Linked worktree must be refused by create_local_snapshot
+        wt_path = Path(self._tmp.name) / "linked_wt_snap"
+        subprocess.run(
+            ["git", "worktree", "add", "-b", "snap-wt-branch", str(wt_path)],
+            cwd=str(self.repo),
+            check=True,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        )
+        refused = ruv.create_local_snapshot(wt_path, Path(self._tmp.name) / "refused_snap")
+        self.assertIs(refused["ok"], False)
+        self.assertEqual(refused["error"], "LINKED_GIT_WORKTREE_NOT_ISOLATED")
+
+    def test_standalone_cli_verify_validate_and_verify_and_gate(self) -> None:
+        import io
+        import json
+        from contextlib import redirect_stdout
+        import mirror.reversible_undo_verifier as ruv
+
+        receipt_path = Path(self._tmp.name) / "receipt.json"
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            rc = ruv.main(
+                [
+                    "verify",
+                    "--workspace",
+                    str(self.repo),
+                    "--action-sh",
+                    "echo changed > a.txt",
+                    "--undo-sh",
+                    "git checkout -- a.txt",
+                    "--no-external-side-effects",
+                    "--os-sandbox",
+                    "auto",
+                    "--receipt-out",
+                    str(receipt_path),
+                    "--json",
+                ]
+            )
+        self.assertEqual(rc, 0)
+        parsed = json.loads(buf.getvalue())
+        self.assertEqual(parsed["verdict"], VERDICT_VERIFIED_REVERSIBLE)
+        self.assertIs(receipt_path.is_file(), True)
+
+        buf_val = io.StringIO()
+        with redirect_stdout(buf_val):
+            rc_val = ruv.main(["validate-receipt", str(receipt_path), "--json"])
+        self.assertEqual(rc_val, 0)
+        self.assertIs(json.loads(buf_val.getvalue())["valid"], True)
+
+        # Tamper SHA check
+        bad_path = Path(self._tmp.name) / "bad_receipt.json"
+        tampered = dict(parsed)
+        tampered["timing_ms"] = parsed["timing_ms"] + 1
+        bad_path.write_text(json.dumps(tampered), encoding="utf-8")
+        buf_bad = io.StringIO()
+        with redirect_stdout(buf_bad):
+            rc_bad = ruv.main(["validate-receipt", str(bad_path), "--json"])
+        self.assertEqual(rc_bad, 1)
+        self.assertIs(json.loads(buf_bad.getvalue())["valid"], False)
+
+        # verify-and-gate: broken undo must block with exit_code=1
+        buf_vg = io.StringIO()
+        with redirect_stdout(buf_vg):
+            rc_vg = ruv.main(
+                [
+                    "verify-and-gate",
+                    "--workspace",
+                    str(self.repo),
+                    "--action-type",
+                    "edit_file",
+                    "--target",
+                    "a.txt",
+                    "--action-sh",
+                    "echo broken > a.txt",
+                    "--undo-sh",
+                    "true",
+                    "--no-external-side-effects",
+                    "--os-sandbox",
+                    "none",
+                    "--json",
+                ]
+            )
+        self.assertEqual(rc_vg, 1)
+        vg_payload = json.loads(buf_vg.getvalue())
+        self.assertEqual(vg_payload["receipt"]["verdict"], VERDICT_RECOVERY_FAILED)
+        self.assertEqual(vg_payload["gate_result"]["zone"], "HARD_FLOOR_BREACH")
+        self.assertIn("DECLARED_UNDO_VERIFICATION_FAILED", vg_payload["gate_result"]["hard_reasons"])
+
+        # verify-and-gate: omitted external effects must fail closed (UNKNOWN_EXTERNAL_EFFECT)
+        buf_unk = io.StringIO()
+        with redirect_stdout(buf_unk):
+            rc_unk = ruv.main(
+                [
+                    "verify-and-gate",
+                    "--workspace",
+                    str(self.repo),
+                    "--action-type",
+                    "edit_file",
+                    "--target",
+                    "a.txt",
+                    "--action-sh",
+                    "echo x > a.txt",
+                    "--undo-sh",
+                    "git checkout -- a.txt",
+                    "--os-sandbox",
+                    "none",
+                    "--json",
+                ]
+            )
+        self.assertEqual(rc_unk, 1)
+        unk_payload = json.loads(buf_unk.getvalue())
+        self.assertEqual(unk_payload["receipt"]["verdict"], VERDICT_UNKNOWN_EXTERNAL_EFFECT)
+        self.assertIn("REVERSIBILITY_UNKNOWN_EXTERNAL_EFFECT", unk_payload["gate_result"]["hard_reasons"])
+
+    def test_ast_zero_floats_and_zero_bare_asserts_audit_script(self) -> None:
+        audit_script = (
+            Path(__file__).resolve().parents[2]
+            / "empirical"
+            / "mirror"
+            / "reversible-undo-audit-v1"
+            / "run_reversible_undo_audit.py"
+        )
+        source = audit_script.read_text(encoding="utf-8")
+        tree = ast.parse(source, filename=str(audit_script))
+        asserts = [n.lineno for n in ast.walk(tree) if isinstance(n, ast.Assert)]
+        floats = [
+            n.lineno
+            for n in ast.walk(tree)
+            if isinstance(n, ast.Constant) and isinstance(n.value, float)
+        ]
+        self.assertEqual(asserts, [])
+        self.assertEqual(floats, [])
+
 
 if __name__ == "__main__":
     unittest.main()

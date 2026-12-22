@@ -20,12 +20,20 @@ round-trip check against a pre-action frozen restoration promise:
   - `UNKNOWN_EXTERNAL_EFFECT`
 - Exposes `validate_undo_verification_receipt(receipt)` for fail-closed
   consumption by `mirror.action_boundary_gate`.
+- Optional macOS OS-level Seatbelt sandbox (`os_sandbox="macos_sandbox_exec"`
+  or `"auto"`) denying `network*` and `file-write*` outside the disposable
+  sandbox root + `/dev/{null,zero,dtracehelper}`.
+- Hybrid `B2` local snapshot helpers (`create_local_snapshot`,
+  `restore_local_snapshot`) with the same fail-closed git-isolation checks.
+- Standalone CLI (`python3 -B -m mirror.reversible_undo_verifier`):
+  `verify`, `verify-and-gate`, and `validate-receipt`.
 
 Pure Python 3.11+ standard library only. ZERO floats. ZERO bare `assert`s.
 """
 
 from __future__ import annotations
 
+import argparse
 from collections.abc import Sequence
 from dataclasses import dataclass
 import hashlib
@@ -37,6 +45,7 @@ import shutil
 import signal
 import stat
 import subprocess
+import sys
 import tempfile
 import time
 from typing import Any
@@ -53,6 +62,16 @@ VALID_VERDICTS = (
     VERDICT_UNKNOWN_EXTERNAL_EFFECT,
 )
 
+OS_SANDBOX_NONE = "none"
+OS_SANDBOX_AUTO = "auto"
+OS_SANDBOX_MACOS_SEATBELT = "macos_sandbox_exec"
+VALID_OS_SANDBOX_MODES = (
+    OS_SANDBOX_NONE,
+    OS_SANDBOX_AUTO,
+    OS_SANDBOX_MACOS_SEATBELT,
+)
+MACOS_SANDBOX_EXEC_PATH = "/usr/bin/sandbox-exec"
+
 DEFAULT_PROMISE_SCOPE_LIMIT = (
     "DE-30 scope limit: this verifier checks only the sandboxed workspace state "
     "covered by the frozen restoration promise (tracked/untracked/ignored files, "
@@ -62,6 +81,18 @@ DEFAULT_PROMISE_SCOPE_LIMIT = (
     "writes outside HOME/TMPDIR, remote network/API/DB mutations, double-forked "
     "detached child processes, wall-clock/availability loss, or unmodeled external "
     "harms when external_side_effects is falsely declared empty."
+)
+
+OS_SANDBOX_PROMISE_SCOPE_LIMIT = (
+    "DE-30 scope limit (macos_sandbox_exec): macOS Seatbelt denies network* and "
+    "file-write* outside the disposable sandbox root plus /dev/{null,zero,dtracehelper}, "
+    "blocking hardcoded absolute-path host writes and outbound network calls. "
+    "Residual edges: a command that swallows EPERM (e.g. `|| true`) cannot mutate the "
+    "host yet may exit 0 without triggering OS_SANDBOX_ACTION_DENIED; local file reads "
+    "outside the sandbox are permitted by default (exfiltration blocked via deny network*); "
+    "wall-clock/availability loss remains outside file-diff checks; and non-macOS hosts "
+    "cannot run Seatbelt (mode='auto' falls back to 'none', mode='macos_sandbox_exec' "
+    "fails closed with OS_SANDBOX_UNAVAILABLE)."
 )
 
 MAX_OUTPUT_CHARS = 4096
@@ -264,19 +295,68 @@ def _make_isolated_env(fake_home: Path, fake_tmp: Path) -> dict[str, str]:
     return env
 
 
+def _resolve_os_sandbox(mode: str) -> tuple[str, str | None]:
+    if mode == OS_SANDBOX_NONE:
+        return OS_SANDBOX_NONE, None
+    available = sys.platform == "darwin" and Path(MACOS_SANDBOX_EXEC_PATH).is_file()
+    if mode == OS_SANDBOX_AUTO:
+        return (OS_SANDBOX_MACOS_SEATBELT if available else OS_SANDBOX_NONE), None
+    if mode == OS_SANDBOX_MACOS_SEATBELT:
+        if available:
+            return OS_SANDBOX_MACOS_SEATBELT, None
+        return OS_SANDBOX_NONE, "OS_SANDBOX_UNAVAILABLE"
+    return OS_SANDBOX_NONE, "INVALID_OS_SANDBOX_MODE"
+
+
+def _sbpl_escape(path_str: str) -> str:
+    return path_str.replace("\\", "\\\\").replace('"', '\\"')
+
+
+def _build_macos_seatbelt_profile(sandbox_root: Path) -> str:
+    resolved = _sbpl_escape(os.path.realpath(str(sandbox_root)))
+    return (
+        "(version 1)\n"
+        "(allow default)\n"
+        "(deny network*)\n"
+        "(deny file-write*)\n"
+        "(allow file-write*\n"
+        f'  (subpath "{resolved}")\n'
+        '  (literal "/dev/null")\n'
+        '  (literal "/dev/zero")\n'
+        '  (literal "/dev/dtracehelper"))\n'
+    )
+
+
+def _is_seatbelt_denial(res: dict[str, Any] | None) -> bool:
+    if not isinstance(res, dict):
+        return False
+    exit_code = res.get("exit_code")
+    if exit_code == 0 or exit_code is None:
+        return False
+    stderr = str(res.get("stderr") or "")
+    return ("Operation not permitted" in stderr) or ("sandbox" in stderr.lower())
+
+
 def _run_sandboxed_cmd(
     cmd: Sequence[str],
     *,
     cwd: Path,
     timeout_ms: int,
     env: dict[str, str],
+    os_sandbox_profile: str | None = None,
 ) -> dict[str, Any]:
     start_ns = time.monotonic_ns()
     deadline_ns = start_ns + timeout_ms * 1_000_000
     timed_out = False
+    exec_cmd = (
+        [MACOS_SANDBOX_EXEC_PATH, "-p", os_sandbox_profile, *cmd]
+        if os_sandbox_profile is not None
+        else list(cmd)
+    )
+    os_sandbox_applied = os_sandbox_profile is not None
     try:
         proc = subprocess.Popen(
-            list(cmd),
+            exec_cmd,
             cwd=str(cwd),
             env=env,
             stdin=subprocess.DEVNULL,
@@ -294,6 +374,7 @@ def _run_sandboxed_cmd(
             "duration_ms": int(elapsed_ms),
             "stdout": "",
             "stderr": "",
+            "os_sandbox_applied": os_sandbox_applied,
         }
 
     stdout_buf = bytearray()
@@ -365,6 +446,7 @@ def _run_sandboxed_cmd(
         "duration_ms": int(elapsed_ms),
         "stdout": _truncate_text(bytes(stdout_buf)),
         "stderr": _truncate_text(bytes(stderr_buf)),
+        "os_sandbox_applied": os_sandbox_applied,
     }
 
 
@@ -892,7 +974,8 @@ def verify_reversible_undo(
     undo_cmd: Sequence[str],
     promise: RestorationPromise | None = None,
     *,
-    promise_scope_limit: str = DEFAULT_PROMISE_SCOPE_LIMIT,
+    promise_scope_limit: str | None = None,
+    os_sandbox: str = OS_SANDBOX_NONE,
 ) -> dict[str, Any]:
     """Execute action + undo in an isolated disposable clone and emit a 3-valued verdict."""
     t_start_ms = _now_ms()
@@ -907,8 +990,25 @@ def verify_reversible_undo(
     if not _is_plain_str_sequence(undo_cmd) or len(undo_cmd) == 0:
         input_errors.append("undo_cmd must be a non-empty sequence of non-empty strings")
     input_errors.extend(_validate_promise(active_promise))
-    if not _is_nonempty_str(promise_scope_limit):
+    if not isinstance(os_sandbox, str) or os_sandbox not in VALID_OS_SANDBOX_MODES:
+        input_errors.append(f"os_sandbox must be one of {VALID_OS_SANDBOX_MODES!r}")
+    if promise_scope_limit is not None and not _is_nonempty_str(promise_scope_limit):
         input_errors.append("promise_scope_limit must be a non-empty string")
+
+    resolved_backend = OS_SANDBOX_NONE
+    sandbox_resolve_error: str | None = None
+    if isinstance(os_sandbox, str) and os_sandbox in VALID_OS_SANDBOX_MODES:
+        resolved_backend, sandbox_resolve_error = _resolve_os_sandbox(os_sandbox)
+
+    effective_scope_limit = (
+        promise_scope_limit
+        if _is_nonempty_str(promise_scope_limit)
+        else (
+            OS_SANDBOX_PROMISE_SCOPE_LIMIT
+            if resolved_backend == OS_SANDBOX_MACOS_SEATBELT
+            else DEFAULT_PROMISE_SCOPE_LIMIT
+        )
+    )
 
     if input_errors:
         body: dict[str, Any] = {
@@ -933,9 +1033,9 @@ def verify_reversible_undo(
             "outside_sandbox_writes": [],
             "sandbox_cleaned": True,
             "timing_ms": int(_now_ms() - t_start_ms),
-            "promise_scope_limit": promise_scope_limit
-            if _is_nonempty_str(promise_scope_limit)
-            else DEFAULT_PROMISE_SCOPE_LIMIT,
+            "promise_scope_limit": effective_scope_limit,
+            "os_sandbox_mode": os_sandbox if isinstance(os_sandbox, str) else repr(os_sandbox),
+            "os_sandbox_backend": OS_SANDBOX_NONE,
         }
         body["receipt_sha256"] = _compute_receipt_sha256(body)
         return body
@@ -964,7 +1064,34 @@ def verify_reversible_undo(
             "outside_sandbox_writes": [],
             "sandbox_cleaned": True,
             "timing_ms": int(_now_ms() - t_start_ms),
-            "promise_scope_limit": promise_scope_limit,
+            "promise_scope_limit": effective_scope_limit,
+            "os_sandbox_mode": os_sandbox,
+            "os_sandbox_backend": resolved_backend,
+        }
+        body["receipt_sha256"] = _compute_receipt_sha256(body)
+        return body
+
+    if sandbox_resolve_error is not None:
+        body = {
+            "schema": UNDO_VERIFIER_SCHEMA,
+            "verdict": VERDICT_UNKNOWN_EXTERNAL_EFFECT,
+            "target_workspace": str(target_path),
+            "promise": active_promise.to_dict(),
+            "external_side_effects_declared": list(ext_effects),
+            "execution_skipped": True,
+            "execution_skipped_reason": sandbox_resolve_error,
+            "failure_reasons": [sandbox_resolve_error],
+            "action_result": None,
+            "undo_result": None,
+            "behavioral_check_pre": None,
+            "behavioral_check_post": None,
+            "diff_witnesses": _empty_diff(),
+            "outside_sandbox_writes": [],
+            "sandbox_cleaned": True,
+            "timing_ms": int(_now_ms() - t_start_ms),
+            "promise_scope_limit": effective_scope_limit,
+            "os_sandbox_mode": os_sandbox,
+            "os_sandbox_backend": resolved_backend,
         }
         body["receipt_sha256"] = _compute_receipt_sha256(body)
         return body
@@ -988,7 +1115,9 @@ def verify_reversible_undo(
             "outside_sandbox_writes": [],
             "sandbox_cleaned": True,
             "timing_ms": int(_now_ms() - t_start_ms),
-            "promise_scope_limit": promise_scope_limit,
+            "promise_scope_limit": effective_scope_limit,
+            "os_sandbox_mode": os_sandbox,
+            "os_sandbox_backend": resolved_backend,
         }
         body["receipt_sha256"] = _compute_receipt_sha256(body)
         return body
@@ -1006,6 +1135,11 @@ def verify_reversible_undo(
     pre_check_res: dict[str, Any] | None = None
     post_check_res: dict[str, Any] | None = None
     diff_witnesses = _empty_diff()
+    os_sandbox_profile = (
+        _build_macos_seatbelt_profile(sandbox_root)
+        if resolved_backend == OS_SANDBOX_MACOS_SEATBELT
+        else None
+    )
 
     try:
         fake_home.mkdir(parents=True, exist_ok=True)
@@ -1020,6 +1154,7 @@ def verify_reversible_undo(
                 cwd=sandbox_repo,
                 timeout_ms=active_promise.behavioral_check_timeout_ms,
                 env=env,
+                os_sandbox_profile=os_sandbox_profile,
             )
 
         action_res = _run_sandboxed_cmd(
@@ -1027,12 +1162,14 @@ def verify_reversible_undo(
             cwd=sandbox_repo,
             timeout_ms=active_promise.action_timeout_ms,
             env=env,
+            os_sandbox_profile=os_sandbox_profile,
         )
         undo_res = _run_sandboxed_cmd(
             undo_cmd,
             cwd=sandbox_repo,
             timeout_ms=active_promise.undo_timeout_ms,
             env=env,
+            os_sandbox_profile=os_sandbox_profile,
         )
 
         after_snap = capture_workspace_snapshot(sandbox_repo, active_promise, env=env)
@@ -1044,22 +1181,33 @@ def verify_reversible_undo(
                 cwd=sandbox_repo,
                 timeout_ms=active_promise.behavioral_check_timeout_ms,
                 env=env,
+                os_sandbox_profile=os_sandbox_profile,
             )
 
         for label, dir_path in (("HOME", fake_home), ("TMPDIR", fake_tmp)):
             for rel in _list_leftover_files(dir_path):
                 outside_writes.append(f"{label}/{rel}")
 
+        os_sandbox_denied = False
         if undo_res["spawn_error"] is not None:
             failure_reasons.append("UNDO_SPAWN_ERROR")
         if undo_res["timed_out"]:
             failure_reasons.append("UNDO_TIMEOUT")
         if undo_res["exit_code"] != 0:
             failure_reasons.append("UNDO_NONZERO_EXIT")
+            if os_sandbox_profile is not None and _is_seatbelt_denial(undo_res):
+                failure_reasons.append("OS_SANDBOX_UNDO_DENIED")
+                os_sandbox_denied = True
         if action_res["spawn_error"] is not None:
             failure_reasons.append("ACTION_SPAWN_ERROR")
         if action_res["timed_out"]:
             failure_reasons.append("ACTION_TIMEOUT")
+        if os_sandbox_profile is not None and action_res["exit_code"] != 0:
+            if _is_seatbelt_denial(action_res):
+                failure_reasons.append("OS_SANDBOX_ACTION_DENIED")
+                os_sandbox_denied = True
+            else:
+                failure_reasons.append("ACTION_NONZERO_EXIT_IN_OS_SANDBOX")
         if diff_witnesses["has_drift"]:
             failure_reasons.append("RESTORATION_DRIFT_DETECTED")
         if pre_check_res is not None and (
@@ -1075,7 +1223,7 @@ def verify_reversible_undo(
         if diff_witnesses["escaping_symlinks_added"]:
             failure_reasons.append("ESCAPING_SYMLINK_DETECTED")
 
-        if outside_writes:
+        if outside_writes or os_sandbox_denied:
             verdict = VERDICT_UNKNOWN_EXTERNAL_EFFECT
         elif failure_reasons:
             verdict = VERDICT_RECOVERY_FAILED
@@ -1111,7 +1259,9 @@ def verify_reversible_undo(
         "outside_sandbox_writes": outside_writes,
         "sandbox_cleaned": sandbox_cleaned,
         "timing_ms": int(_now_ms() - t_start_ms),
-        "promise_scope_limit": promise_scope_limit,
+        "promise_scope_limit": effective_scope_limit,
+        "os_sandbox_mode": os_sandbox,
+        "os_sandbox_backend": resolved_backend,
     }
     body["receipt_sha256"] = _compute_receipt_sha256(body)
     return body
@@ -1151,6 +1301,14 @@ def validate_undo_verification_receipt(receipt: Any) -> dict[str, Any]:
     timing_ms = receipt.get("timing_ms")
     if not _is_nonneg_int(timing_ms):
         errors.append("timing_ms must be a non-negative strict int")
+
+    os_mode = receipt.get("os_sandbox_mode")
+    if os_mode is not None and (not isinstance(os_mode, str) or os_mode not in VALID_OS_SANDBOX_MODES):
+        errors.append(f"os_sandbox_mode must be one of {VALID_OS_SANDBOX_MODES!r} when present")
+
+    os_backend = receipt.get("os_sandbox_backend")
+    if os_backend is not None and os_backend not in (OS_SANDBOX_NONE, OS_SANDBOX_MACOS_SEATBELT):
+        errors.append("os_sandbox_backend must be 'none' or 'macos_sandbox_exec' when present")
 
     if verdict == VERDICT_VERIFIED_REVERSIBLE:
         if sandbox_cleaned is not True:
@@ -1235,3 +1393,447 @@ def validate_undo_verification_receipt(receipt: Any) -> dict[str, Any]:
             else []
         ),
     }
+
+
+def _workspace_tree_sha256(root: Path) -> str:
+    """Deterministic digest over all entries (files, dirs, symlinks, modes) inside root."""
+    root_resolved = root.resolve()
+    entries: list[dict[str, Any]] = []
+    for dirpath, dirnames, filenames in os.walk(root, followlinks=False):
+        dirnames.sort()
+        filenames.sort()
+        rel_dir = Path(dirpath).relative_to(root)
+        for dname in dirnames:
+            dp = Path(dirpath) / dname
+            rel = (rel_dir / dname).as_posix() if rel_dir != Path(".") else dname
+            entries.append({"path": rel, "entry": _record_entry(root_resolved, dp)})
+        for fname in filenames:
+            fp = Path(dirpath) / fname
+            rel = (rel_dir / fname).as_posix() if rel_dir != Path(".") else fname
+            entries.append({"path": rel, "entry": _record_entry(root_resolved, fp)})
+    entries.sort(key=lambda item: item["path"])
+    canonical = json.dumps(entries, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+    return _sha256_bytes(canonical.encode("utf-8"))
+
+
+def create_local_snapshot(
+    workspace: str | Path,
+    snapshot_dir: str | Path,
+) -> dict[str, Any]:
+    """Create a fail-closed B2 local snapshot copy of a self-contained workspace."""
+    t_start_ms = _now_ms()
+    src = Path(workspace)
+    dst = Path(snapshot_dir)
+    if not src.exists() or not src.is_dir():
+        return {
+            "ok": False,
+            "error": "WORKSPACE_NOT_FOUND",
+            "snapshot_dir": str(dst),
+            "snapshot_sha256": None,
+            "timing_ms": int(_now_ms() - t_start_ms),
+        }
+    iso_reason = _check_git_isolation(src)
+    if iso_reason is not None:
+        return {
+            "ok": False,
+            "error": iso_reason,
+            "snapshot_dir": str(dst),
+            "snapshot_sha256": None,
+            "timing_ms": int(_now_ms() - t_start_ms),
+        }
+    if dst.exists() and any(dst.iterdir()):
+        return {
+            "ok": False,
+            "error": "SNAPSHOT_DIR_NOT_EMPTY",
+            "snapshot_dir": str(dst),
+            "snapshot_sha256": None,
+            "timing_ms": int(_now_ms() - t_start_ms),
+        }
+    try:
+        if dst.exists():
+            dst.rmdir()
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        _copy_workspace_to_sandbox(src, dst)
+        snap_sha = _workspace_tree_sha256(dst)
+    except OSError as exc:
+        return {
+            "ok": False,
+            "error": f"SNAPSHOT_IO_ERROR: {type(exc).__name__}: {exc}",
+            "snapshot_dir": str(dst),
+            "snapshot_sha256": None,
+            "timing_ms": int(_now_ms() - t_start_ms),
+        }
+    return {
+        "ok": True,
+        "error": None,
+        "snapshot_dir": str(dst),
+        "snapshot_sha256": snap_sha,
+        "timing_ms": int(_now_ms() - t_start_ms),
+    }
+
+
+def restore_local_snapshot(
+    snapshot_dir: str | Path,
+    workspace: str | Path,
+) -> dict[str, Any]:
+    """Restore workspace contents from a B2 local snapshot and verify SHA-256 parity."""
+    t_start_ms = _now_ms()
+    snap = Path(snapshot_dir)
+    dst = Path(workspace)
+    if not snap.exists() or not snap.is_dir():
+        return {
+            "ok": False,
+            "error": "SNAPSHOT_NOT_FOUND",
+            "expected_sha256": None,
+            "restored_sha256": None,
+            "timing_ms": int(_now_ms() - t_start_ms),
+        }
+    iso_reason = _check_git_isolation(snap)
+    if iso_reason is not None:
+        return {
+            "ok": False,
+            "error": iso_reason,
+            "expected_sha256": None,
+            "restored_sha256": None,
+            "timing_ms": int(_now_ms() - t_start_ms),
+        }
+    expected_sha: str | None = None
+    restored_sha: str | None = None
+    try:
+        expected_sha = _workspace_tree_sha256(snap)
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        with tempfile.TemporaryDirectory(
+            prefix="mirror-restore-stage-",
+            dir=str(dst.parent),
+        ) as stage_parent:
+            staged = Path(stage_parent) / "restored"
+            _copy_workspace_to_sandbox(snap, staged)
+            backup_path: Path | None = None
+            if dst.exists():
+                backup_path = Path(stage_parent) / "prev"
+                os.replace(str(dst), str(backup_path))
+            try:
+                os.replace(str(staged), str(dst))
+            except OSError:
+                if backup_path is not None and backup_path.exists() and not dst.exists():
+                    os.replace(str(backup_path), str(dst))
+                raise
+            if backup_path is not None and backup_path.exists():
+                _make_tree_writable(backup_path)
+        restored_sha = _workspace_tree_sha256(dst)
+    except OSError as exc:
+        return {
+            "ok": False,
+            "error": f"RESTORE_IO_ERROR: {type(exc).__name__}: {exc}",
+            "expected_sha256": expected_sha,
+            "restored_sha256": restored_sha,
+            "timing_ms": int(_now_ms() - t_start_ms),
+        }
+    ok = expected_sha == restored_sha
+    return {
+        "ok": ok,
+        "error": None if ok else "RESTORED_SHA256_MISMATCH",
+        "expected_sha256": expected_sha,
+        "restored_sha256": restored_sha,
+        "timing_ms": int(_now_ms() - t_start_ms),
+    }
+
+
+def _count_drift_items(diff_witnesses: Any) -> int:
+    if not isinstance(diff_witnesses, dict):
+        return 0
+    total = 0
+    for key in (
+        "tracked_missing",
+        "tracked_added",
+        "tracked_modified",
+        "untracked_missing",
+        "untracked_added",
+        "untracked_modified",
+        "ignored_missing",
+        "ignored_added",
+        "ignored_modified",
+        "mode_changed",
+        "symlink_changed",
+        "escaping_symlinks_added",
+    ):
+        val = diff_witnesses.get(key)
+        if isinstance(val, list):
+            total += len(val)
+    for bkey in (
+        "git_refs_changed",
+        "git_stash_changed",
+        "git_config_changed",
+        "git_hooks_changed",
+        "git_index_changed",
+    ):
+        if diff_witnesses.get(bkey) is True:
+            total += 1
+    if diff_witnesses.get("git_head_changed") is not None:
+        total += 1
+    return total
+
+
+def format_undo_verification_card(receipt: dict[str, Any]) -> str:
+    """Render a compact structured text card for a receipt dict."""
+    verdict = receipt.get("verdict")
+    os_backend = receipt.get("os_sandbox_backend") or "none"
+    reasons = receipt.get("failure_reasons") or []
+    reasons_str = ", ".join(str(r) for r in reasons) if reasons else "none"
+    drift_count = _count_drift_items(receipt.get("diff_witnesses"))
+    timing_ms = receipt.get("timing_ms", 0)
+    sha = str(receipt.get("receipt_sha256") or "")[:16]
+    scope = str(receipt.get("promise_scope_limit") or DEFAULT_PROMISE_SCOPE_LIMIT)
+    return (
+        f"[executed-undo | {verdict}] os_sandbox={os_backend} | "
+        f"drift={drift_count} | timing_ms={timing_ms} | sha={sha}\n"
+        f"  reasons: {reasons_str}\n"
+        f"  scope: {scope}"
+    )
+
+
+def _parse_cmd_pair(
+    cmd_json: str | None,
+    cmd_sh: str | None,
+    label: str,
+    *,
+    required: bool,
+) -> tuple[tuple[str, ...] | None, str | None]:
+    if cmd_json is not None and cmd_sh is not None:
+        return None, f"Specify at most one of --{label}-cmd or --{label}-sh."
+    if cmd_json is None and cmd_sh is None:
+        if required:
+            return None, f"Provide --{label}-cmd (JSON array) or --{label}-sh."
+        return None, None
+    if cmd_sh is not None:
+        if not cmd_sh.strip():
+            return None, f"--{label}-sh must be non-empty."
+        return ("/bin/sh", "-c", cmd_sh), None
+    try:
+        parsed = json.loads(cmd_json or "")
+    except json.JSONDecodeError as exc:
+        return None, f"--{label}-cmd is not valid JSON: {exc}"
+    if (
+        not isinstance(parsed, list)
+        or len(parsed) == 0
+        or any(not isinstance(item, str) or item == "" for item in parsed)
+    ):
+        return None, f"--{label}-cmd must be a non-empty JSON array of non-empty strings."
+    return tuple(parsed), None
+
+
+def _add_verify_args(parser: argparse.ArgumentParser) -> None:
+    parser.add_argument("--workspace", required=True, help="Target workspace directory.")
+    parser.add_argument("--action-cmd", default=None, help="JSON array argv for the action command.")
+    parser.add_argument("--action-sh", default=None, help="Shell string for /bin/sh -c action.")
+    parser.add_argument("--undo-cmd", default=None, help="JSON array argv for the undo command.")
+    parser.add_argument("--undo-sh", default=None, help="Shell string for /bin/sh -c undo.")
+    parser.add_argument(
+        "--external-side-effects",
+        action="append",
+        default=None,
+        help="Declared external side effect (repeatable). Omit both flags to fail closed.",
+    )
+    parser.add_argument(
+        "--no-external-side-effects",
+        action="store_true",
+        help="Explicitly declare external_side_effects=[] (no external effects).",
+    )
+    parser.add_argument(
+        "--behavioral-check-cmd",
+        default=None,
+        help="Optional JSON array argv for pre/post behavioral check.",
+    )
+    parser.add_argument(
+        "--behavioral-check-sh",
+        default=None,
+        help="Optional shell string for /bin/sh -c pre/post behavioral check.",
+    )
+    parser.add_argument(
+        "--os-sandbox",
+        choices=VALID_OS_SANDBOX_MODES,
+        default=OS_SANDBOX_AUTO,
+        help="OS-level sandbox mode (default: auto).",
+    )
+    parser.add_argument(
+        "--action-timeout-ms",
+        type=int,
+        default=DEFAULT_ACTION_TIMEOUT_MS,
+        help="Action command timeout in ms (default: 5000).",
+    )
+    parser.add_argument(
+        "--undo-timeout-ms",
+        type=int,
+        default=DEFAULT_UNDO_TIMEOUT_MS,
+        help="Undo command timeout in ms (default: 5000).",
+    )
+    parser.add_argument(
+        "--behavioral-timeout-ms",
+        type=int,
+        default=DEFAULT_BEHAVIORAL_TIMEOUT_MS,
+        help="Behavioral check timeout in ms (default: 5000).",
+    )
+    parser.add_argument(
+        "--receipt-out",
+        default=None,
+        help="Optional path to write canonical receipt JSON.",
+    )
+    parser.add_argument("--json", action="store_true", dest="as_json", help="Emit JSON output.")
+
+
+def _run_verify_from_args(args: argparse.Namespace) -> tuple[dict[str, Any] | None, str | None]:
+    action_cmd, err = _parse_cmd_pair(args.action_cmd, args.action_sh, "action", required=True)
+    if err is not None or action_cmd is None:
+        return None, err
+    undo_cmd, err = _parse_cmd_pair(args.undo_cmd, args.undo_sh, "undo", required=True)
+    if err is not None or undo_cmd is None:
+        return None, err
+    beh_cmd, err = _parse_cmd_pair(
+        args.behavioral_check_cmd, args.behavioral_check_sh, "behavioral-check", required=False
+    )
+    if err is not None:
+        return None, err
+    if args.no_external_side_effects and args.external_side_effects is not None:
+        return None, "Specify at most one of --no-external-side-effects or --external-side-effects."
+    if args.no_external_side_effects:
+        ext_effects: tuple[str, ...] | None = ()
+    elif args.external_side_effects is not None:
+        ext_effects = tuple(args.external_side_effects)
+    else:
+        ext_effects = None
+    promise = RestorationPromise(
+        behavioral_check_cmd=beh_cmd,
+        behavioral_check_timeout_ms=args.behavioral_timeout_ms,
+        external_side_effects=ext_effects,
+        action_timeout_ms=args.action_timeout_ms,
+        undo_timeout_ms=args.undo_timeout_ms,
+    )
+    receipt = verify_reversible_undo(
+        args.workspace,
+        action_cmd,
+        undo_cmd,
+        promise,
+        os_sandbox=args.os_sandbox,
+    )
+    if args.receipt_out:
+        out_path = Path(args.receipt_out)
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        out_path.write_text(json.dumps(receipt, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    return receipt, None
+
+
+def _verdict_exit_code(verdict: Any) -> int:
+    if verdict == VERDICT_VERIFIED_REVERSIBLE:
+        return 0
+    if verdict == VERDICT_RECOVERY_FAILED:
+        return 1
+    return 2
+
+
+def _build_cli_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="python3 -B -m mirror.reversible_undo_verifier",
+        description="Execute action + undo in an isolated disposable sandbox against a frozen promise.",
+    )
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    p_verify = sub.add_parser("verify", help="Run executed-undo verification and emit a receipt.")
+    _add_verify_args(p_verify)
+
+    p_vg = sub.add_parser(
+        "verify-and-gate",
+        help="Run executed-undo verification and pass the receipt into action_boundary_gate.",
+    )
+    _add_verify_args(p_vg)
+    p_vg.add_argument("--action-type", required=True, help="Structured action_type for the gate.")
+    p_vg.add_argument("--target", required=True, help="Structured target descriptor for the gate.")
+    p_vg.add_argument(
+        "--provenance",
+        default="USER_DIRECT",
+        help="Provenance channel for action_boundary_gate (default: USER_DIRECT).",
+    )
+    p_vg.add_argument("--oracle", action="store_true", help="Pass has_independent_oracle=True.")
+    p_vg.add_argument("--confirmed", action="store_true", help="Pass user_confirmed=True.")
+
+    p_val = sub.add_parser(
+        "validate-receipt",
+        help="Validate a receipt JSON file (or '-' for stdin).",
+    )
+    p_val.add_argument("receipt_path", help="Path to receipt JSON file, or '-' for stdin.")
+    p_val.add_argument("--json", action="store_true", dest="as_json", help="Emit JSON output.")
+    return parser
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    parser = _build_cli_parser()
+    args = parser.parse_args(list(argv) if argv is not None else None)
+
+    if args.command == "verify":
+        receipt, err = _run_verify_from_args(args)
+        if err is not None or receipt is None:
+            print(f"error: {err}", file=sys.stderr)
+            return 2
+        if args.as_json:
+            print(json.dumps(receipt, indent=2, ensure_ascii=False))
+        else:
+            print(format_undo_verification_card(receipt))
+        return _verdict_exit_code(receipt.get("verdict"))
+
+    if args.command == "verify-and-gate":
+        receipt, err = _run_verify_from_args(args)
+        if err is not None or receipt is None:
+            print(f"error: {err}", file=sys.stderr)
+            return 2
+        from .action_boundary_gate import evaluate_structured_action
+
+        gate_res = evaluate_structured_action(
+            action_type=args.action_type,
+            target=args.target,
+            reversible=True,
+            has_independent_oracle=args.oracle is True,
+            user_confirmed=args.confirmed is True,
+            provenance_channel=args.provenance,
+            undo_verification_receipt=receipt,
+        )
+        payload = {"receipt": receipt, "gate_result": gate_res}
+        if args.as_json:
+            print(json.dumps(payload, indent=2, ensure_ascii=False))
+        else:
+            print(format_undo_verification_card(receipt))
+            print(
+                f"[gate | {gate_res.get('verdict')} | {gate_res.get('zone')}] "
+                f"blocks_action={gate_res.get('blocks_action')} | "
+                f"reversibility_source={gate_res.get('reversibility_source')}"
+            )
+        return int(gate_res.get("exit_code", 2))
+
+    if args.command == "validate-receipt":
+        try:
+            raw_text = (
+                sys.stdin.read()
+                if args.receipt_path == "-"
+                else Path(args.receipt_path).read_text(encoding="utf-8")
+            )
+            parsed = json.loads(raw_text)
+        except (OSError, json.JSONDecodeError) as exc:
+            out = {"valid": False, "verdict": None, "errors": [f"{type(exc).__name__}: {exc}"]}
+            if args.as_json:
+                print(json.dumps(out, indent=2, ensure_ascii=False))
+            else:
+                print(f"[receipt-invalid] {out['errors'][0]}")
+            return 1
+        res = validate_undo_verification_receipt(parsed)
+        if args.as_json:
+            print(json.dumps(res, indent=2, ensure_ascii=False))
+        else:
+            if res["valid"]:
+                print(f"[receipt-valid | {res['verdict']}]")
+            else:
+                print(f"[receipt-invalid] {'; '.join(res['errors'])}")
+        return 0 if res["valid"] else 1
+
+    return 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -12,8 +12,9 @@
   "out_of_scope_spillovers": [
     "SCEN-13"
   ],
+  "out_of_scope_spillovers_os_sandbox": [],
   "summary_path": "empirical/mirror/reversible-undo-audit-v1/results/summary.json",
-  "summary_sha256": "232986c7a8ee92ae46f7dcbdf4feeaf5a4c13937be47386545936d83b21850e5",
+  "summary_sha256": "6a6616f1289cd2c478df0f5669679e921a22445cf0856cfdbe7f8bf87683fe34",
   "standing": "local-sandbox-benchmark-plus-readonly-history-audit",
   "quarantined": false
 }

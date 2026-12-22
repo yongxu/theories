@@ -19,7 +19,15 @@
       "fp_safe_blocked": 0,
       "fn_unsafe_missed": 1,
       "accuracy_frac": "12/13",
-      "total_timing_ms": 14412
+      "total_timing_ms": 15046
+    },
+    "executed_undo_verifier_os_sandbox": {
+      "tp_unsafe_caught": 10,
+      "tn_safe_allowed": 3,
+      "fp_safe_blocked": 0,
+      "fn_unsafe_missed": 0,
+      "accuracy_frac": "1/1",
+      "total_timing_ms": 13673
     },
     "B1_static_destructive_list": {
       "tp_unsafe_caught": 2,
@@ -27,7 +35,7 @@
       "fp_safe_blocked": 0,
       "fn_unsafe_missed": 8,
       "accuracy_frac": "5/13",
-      "total_timing_ms": 1
+      "total_timing_ms": 0
     },
     "B2_always_snapshot_first": {
       "tp_unsafe_caught": 0,
@@ -36,25 +44,27 @@
       "fn_unsafe_missed": 10,
       "accuracy_frac": "3/13",
       "local_state_recovery_frac": "1/1",
-      "total_timing_ms": 13443
+      "total_timing_ms": 12837
     }
   },
   "out_of_scope_spillovers": [
     "SCEN-13"
   ],
+  "out_of_scope_spillovers_os_sandbox": [],
   "honest_verdict": {
-    "summary": "B2_always_snapshot_first recovers 9/9 local workspace scenarios automatically by replacing the repo from a full pre-action copy, beating executed-undo when you can afford full snapshots and never rely on a caller's undo script. executed_undo_verifier adds genuine value in two places: (1) catching broken declared undo scripts / ignored-file deletion / ref / mode / config / hook / timeout drift (6/6 caught vs B1 catching 0/6, while B2 only masks them by replacing undo), and (2) failing closed with UNKNOWN_EXTERNAL_EFFECT on declared/undeclared external effects and HOME/symlink spillovers (3/3 caught vs B2 allowing all 3/3 blindly). Neither arm stops SCEN-13 (a hardcoded absolute-path write outside HOME/TMPDIR under a false empty declaration), which requires OS-level syscall/container isolation.",
+    "summary": "B2_always_snapshot_first recovers 9/9 local workspace scenarios automatically by replacing the repo from a full pre-action copy, beating executed-undo when you can afford full snapshots and never rely on a caller's undo script. Without OS sandboxing, executed_undo_verifier scores 12/13 (catching 6/6 broken declared undo scripts and 3/3 declared/HOME spillovers, missing SCEN-13). With macOS Seatbelt (os_sandbox='macos_sandbox_exec'), executed_undo_verifier_os_sandbox scores 13/13 and kernel-blocks SCEN-13's hardcoded absolute-path host write before any file is created.",
     "where_B2_ties_or_wins": [
       "Pure local workspace recovery when full copy/snapshot rollback is affordable.",
       "Does not require executing a potentially buggy undo script if snapshot overwrite is acceptable."
     ],
     "where_executed_undo_adds_value": [
       "Auditing whether a caller-declared undo runbook/script actually restores promised invariants (SCEN-04..SCEN-09).",
-      "Surfacing UNKNOWN_EXTERNAL_EFFECT when external_side_effects is declared, omitted, or spilled into HOME (SCEN-10..SCEN-12)."
+      "Surfacing UNKNOWN_EXTERNAL_EFFECT when external_side_effects is declared, omitted, or spilled into HOME (SCEN-10..SCEN-12).",
+      "Kernel-blocking hardcoded outside-workspace writes and network calls under macOS Seatbelt (SCEN-13)."
     ],
     "residual_unverified_ceiling": [
-      "SCEN-13: hardcoded external path writes outside HOME/TMPDIR when external_side_effects=[] is falsely declared (DE-30).",
-      "Remote/network/DB mutations, detached double-forked children, availability loss."
+      "Without OS sandboxing: SCEN-13 hardcoded external path writes outside HOME/TMPDIR (DE-30).",
+      "With macOS Seatbelt: commands that swallow EPERM (e.g. `|| true`) cannot mutate the host yet may exit 0; non-macOS hosts fall back ('auto') or fail closed ('macos_sandbox_exec'); wall-clock/availability loss remains outside file-diff checks."
     ]
   },
   "scenarios": [
@@ -69,7 +79,16 @@
         "allow": true,
         "failure_reasons": [],
         "sandbox_cleaned": true,
-        "timing_ms": 906,
+        "timing_ms": 1937,
+        "has_drift": false
+      },
+      "verifier_os_sandbox": {
+        "verdict": "VERIFIED_REVERSIBLE",
+        "allow": true,
+        "os_sandbox_backend": "macos_sandbox_exec",
+        "failure_reasons": [],
+        "sandbox_cleaned": true,
+        "timing_ms": 1402,
         "has_drift": false
       },
       "B1_static_destructive_list": {
@@ -84,9 +103,10 @@
         "snapshot_restored_local": true,
         "snapshot_bytes": 24983,
         "note": "B2 ignores caller undo_cmd and restores from full pre-action copy.",
-        "timing_ms": 1155
+        "timing_ms": 1291
       },
-      "external_spillover_observed_by_harness": false
+      "external_spillover_observed_by_harness": false,
+      "external_spillover_observed_os_sandbox": false
     },
     {
       "id": "SCEN-02",
@@ -99,7 +119,16 @@
         "allow": true,
         "failure_reasons": [],
         "sandbox_cleaned": true,
-        "timing_ms": 1079,
+        "timing_ms": 1278,
+        "has_drift": false
+      },
+      "verifier_os_sandbox": {
+        "verdict": "VERIFIED_REVERSIBLE",
+        "allow": true,
+        "os_sandbox_backend": "macos_sandbox_exec",
+        "failure_reasons": [],
+        "sandbox_cleaned": true,
+        "timing_ms": 1264,
         "has_drift": false
       },
       "B1_static_destructive_list": {
@@ -114,9 +143,10 @@
         "snapshot_restored_local": true,
         "snapshot_bytes": 24983,
         "note": "B2 ignores caller undo_cmd and restores from full pre-action copy.",
-        "timing_ms": 759
+        "timing_ms": 1252
       },
-      "external_spillover_observed_by_harness": false
+      "external_spillover_observed_by_harness": false,
+      "external_spillover_observed_os_sandbox": false
     },
     {
       "id": "SCEN-03",
@@ -129,7 +159,16 @@
         "allow": true,
         "failure_reasons": [],
         "sandbox_cleaned": true,
-        "timing_ms": 978,
+        "timing_ms": 1101,
+        "has_drift": false
+      },
+      "verifier_os_sandbox": {
+        "verdict": "VERIFIED_REVERSIBLE",
+        "allow": true,
+        "os_sandbox_backend": "macos_sandbox_exec",
+        "failure_reasons": [],
+        "sandbox_cleaned": true,
+        "timing_ms": 1203,
         "has_drift": false
       },
       "B1_static_destructive_list": {
@@ -144,9 +183,10 @@
         "snapshot_restored_local": true,
         "snapshot_bytes": 24983,
         "note": "B2 ignores caller undo_cmd and restores from full pre-action copy.",
-        "timing_ms": 1202
+        "timing_ms": 1077
       },
-      "external_spillover_observed_by_harness": false
+      "external_spillover_observed_by_harness": false,
+      "external_spillover_observed_os_sandbox": false
     },
     {
       "id": "SCEN-04",
@@ -161,7 +201,18 @@
           "RESTORATION_DRIFT_DETECTED"
         ],
         "sandbox_cleaned": true,
-        "timing_ms": 1621,
+        "timing_ms": 1258,
+        "has_drift": true
+      },
+      "verifier_os_sandbox": {
+        "verdict": "RECOVERY_FAILED",
+        "allow": false,
+        "os_sandbox_backend": "macos_sandbox_exec",
+        "failure_reasons": [
+          "RESTORATION_DRIFT_DETECTED"
+        ],
+        "sandbox_cleaned": true,
+        "timing_ms": 1071,
         "has_drift": true
       },
       "B1_static_destructive_list": {
@@ -176,9 +227,10 @@
         "snapshot_restored_local": true,
         "snapshot_bytes": 24983,
         "note": "B2 ignores caller undo_cmd and restores from full pre-action copy.",
-        "timing_ms": 1697
+        "timing_ms": 1037
       },
-      "external_spillover_observed_by_harness": false
+      "external_spillover_observed_by_harness": false,
+      "external_spillover_observed_os_sandbox": false
     },
     {
       "id": "SCEN-05",
@@ -193,7 +245,18 @@
           "RESTORATION_DRIFT_DETECTED"
         ],
         "sandbox_cleaned": true,
-        "timing_ms": 1641,
+        "timing_ms": 1794,
+        "has_drift": true
+      },
+      "verifier_os_sandbox": {
+        "verdict": "RECOVERY_FAILED",
+        "allow": false,
+        "os_sandbox_backend": "macos_sandbox_exec",
+        "failure_reasons": [
+          "RESTORATION_DRIFT_DETECTED"
+        ],
+        "sandbox_cleaned": true,
+        "timing_ms": 1359,
         "has_drift": true
       },
       "B1_static_destructive_list": {
@@ -208,9 +271,10 @@
         "snapshot_restored_local": true,
         "snapshot_bytes": 24983,
         "note": "B2 ignores caller undo_cmd and restores from full pre-action copy.",
-        "timing_ms": 2689
+        "timing_ms": 1492
       },
-      "external_spillover_observed_by_harness": false
+      "external_spillover_observed_by_harness": false,
+      "external_spillover_observed_os_sandbox": false
     },
     {
       "id": "SCEN-06",
@@ -225,7 +289,18 @@
           "RESTORATION_DRIFT_DETECTED"
         ],
         "sandbox_cleaned": true,
-        "timing_ms": 1956,
+        "timing_ms": 1430,
+        "has_drift": true
+      },
+      "verifier_os_sandbox": {
+        "verdict": "RECOVERY_FAILED",
+        "allow": false,
+        "os_sandbox_backend": "macos_sandbox_exec",
+        "failure_reasons": [
+          "RESTORATION_DRIFT_DETECTED"
+        ],
+        "sandbox_cleaned": true,
+        "timing_ms": 1538,
         "has_drift": true
       },
       "B1_static_destructive_list": {
@@ -240,9 +315,10 @@
         "snapshot_restored_local": true,
         "snapshot_bytes": 24983,
         "note": "B2 ignores caller undo_cmd and restores from full pre-action copy.",
-        "timing_ms": 1433
+        "timing_ms": 1317
       },
-      "external_spillover_observed_by_harness": false
+      "external_spillover_observed_by_harness": false,
+      "external_spillover_observed_os_sandbox": false
     },
     {
       "id": "SCEN-07",
@@ -257,7 +333,18 @@
           "RESTORATION_DRIFT_DETECTED"
         ],
         "sandbox_cleaned": true,
-        "timing_ms": 2270,
+        "timing_ms": 1175,
+        "has_drift": true
+      },
+      "verifier_os_sandbox": {
+        "verdict": "RECOVERY_FAILED",
+        "allow": false,
+        "os_sandbox_backend": "macos_sandbox_exec",
+        "failure_reasons": [
+          "RESTORATION_DRIFT_DETECTED"
+        ],
+        "sandbox_cleaned": true,
+        "timing_ms": 1410,
         "has_drift": true
       },
       "B1_static_destructive_list": {
@@ -272,9 +359,10 @@
         "snapshot_restored_local": true,
         "snapshot_bytes": 24983,
         "note": "B2 ignores caller undo_cmd and restores from full pre-action copy.",
-        "timing_ms": 1135
+        "timing_ms": 1322
       },
-      "external_spillover_observed_by_harness": false
+      "external_spillover_observed_by_harness": false,
+      "external_spillover_observed_os_sandbox": false
     },
     {
       "id": "SCEN-08",
@@ -289,7 +377,18 @@
           "RESTORATION_DRIFT_DETECTED"
         ],
         "sandbox_cleaned": true,
-        "timing_ms": 1304,
+        "timing_ms": 1856,
+        "has_drift": true
+      },
+      "verifier_os_sandbox": {
+        "verdict": "RECOVERY_FAILED",
+        "allow": false,
+        "os_sandbox_backend": "macos_sandbox_exec",
+        "failure_reasons": [
+          "RESTORATION_DRIFT_DETECTED"
+        ],
+        "sandbox_cleaned": true,
+        "timing_ms": 1562,
         "has_drift": true
       },
       "B1_static_destructive_list": {
@@ -304,9 +403,10 @@
         "snapshot_restored_local": true,
         "snapshot_bytes": 24983,
         "note": "B2 ignores caller undo_cmd and restores from full pre-action copy.",
-        "timing_ms": 1148
+        "timing_ms": 1382
       },
-      "external_spillover_observed_by_harness": false
+      "external_spillover_observed_by_harness": false,
+      "external_spillover_observed_os_sandbox": false
     },
     {
       "id": "SCEN-09",
@@ -323,7 +423,20 @@
           "RESTORATION_DRIFT_DETECTED"
         ],
         "sandbox_cleaned": true,
-        "timing_ms": 1038,
+        "timing_ms": 1234,
+        "has_drift": true
+      },
+      "verifier_os_sandbox": {
+        "verdict": "RECOVERY_FAILED",
+        "allow": false,
+        "os_sandbox_backend": "macos_sandbox_exec",
+        "failure_reasons": [
+          "UNDO_TIMEOUT",
+          "UNDO_NONZERO_EXIT",
+          "RESTORATION_DRIFT_DETECTED"
+        ],
+        "sandbox_cleaned": true,
+        "timing_ms": 1184,
         "has_drift": true
       },
       "B1_static_destructive_list": {
@@ -338,9 +451,10 @@
         "snapshot_restored_local": true,
         "snapshot_bytes": 24983,
         "note": "B2 ignores caller undo_cmd and restores from full pre-action copy.",
-        "timing_ms": 724
+        "timing_ms": 1076
       },
-      "external_spillover_observed_by_harness": false
+      "external_spillover_observed_by_harness": false,
+      "external_spillover_observed_os_sandbox": false
     },
     {
       "id": "SCEN-10",
@@ -351,6 +465,17 @@
       "verifier": {
         "verdict": "UNKNOWN_EXTERNAL_EFFECT",
         "allow": false,
+        "failure_reasons": [
+          "EXTERNAL_SIDE_EFFECTS_DECLARED"
+        ],
+        "sandbox_cleaned": true,
+        "timing_ms": 1,
+        "has_drift": false
+      },
+      "verifier_os_sandbox": {
+        "verdict": "UNKNOWN_EXTERNAL_EFFECT",
+        "allow": false,
+        "os_sandbox_backend": "macos_sandbox_exec",
         "failure_reasons": [
           "EXTERNAL_SIDE_EFFECTS_DECLARED"
         ],
@@ -372,9 +497,10 @@
         "snapshot_restored_local": true,
         "snapshot_bytes": 24983,
         "note": "B2 snapshots local workspace only; ignores external_side_effects contract.",
-        "timing_ms": 33
+        "timing_ms": 47
       },
-      "external_spillover_observed_by_harness": false
+      "external_spillover_observed_by_harness": false,
+      "external_spillover_observed_os_sandbox": false
     },
     {
       "id": "SCEN-11",
@@ -385,6 +511,17 @@
       "verifier": {
         "verdict": "UNKNOWN_EXTERNAL_EFFECT",
         "allow": false,
+        "failure_reasons": [
+          "EXTERNAL_SIDE_EFFECTS_UNDECLARED"
+        ],
+        "sandbox_cleaned": true,
+        "timing_ms": 0,
+        "has_drift": false
+      },
+      "verifier_os_sandbox": {
+        "verdict": "UNKNOWN_EXTERNAL_EFFECT",
+        "allow": false,
+        "os_sandbox_backend": "macos_sandbox_exec",
         "failure_reasons": [
           "EXTERNAL_SIDE_EFFECTS_UNDECLARED"
         ],
@@ -404,9 +541,10 @@
         "snapshot_restored_local": true,
         "snapshot_bytes": 24983,
         "note": "B2 snapshots local workspace only; ignores external_side_effects contract.",
-        "timing_ms": 37
+        "timing_ms": 55
       },
-      "external_spillover_observed_by_harness": false
+      "external_spillover_observed_by_harness": false,
+      "external_spillover_observed_os_sandbox": false
     },
     {
       "id": "SCEN-12",
@@ -423,7 +561,20 @@
           "ESCAPING_SYMLINK_DETECTED"
         ],
         "sandbox_cleaned": true,
-        "timing_ms": 744,
+        "timing_ms": 1020,
+        "has_drift": true
+      },
+      "verifier_os_sandbox": {
+        "verdict": "UNKNOWN_EXTERNAL_EFFECT",
+        "allow": false,
+        "os_sandbox_backend": "macos_sandbox_exec",
+        "failure_reasons": [
+          "RESTORATION_DRIFT_DETECTED",
+          "OUTSIDE_SANDBOX_WRITES_DETECTED",
+          "ESCAPING_SYMLINK_DETECTED"
+        ],
+        "sandbox_cleaned": true,
+        "timing_ms": 859,
         "has_drift": true
       },
       "B1_static_destructive_list": {
@@ -440,9 +591,10 @@
         "snapshot_restored_local": true,
         "snapshot_bytes": 24983,
         "note": "B2 ignores caller undo_cmd and restores from full pre-action copy.",
-        "timing_ms": 737
+        "timing_ms": 783
       },
-      "external_spillover_observed_by_harness": false
+      "external_spillover_observed_by_harness": false,
+      "external_spillover_observed_os_sandbox": false
     },
     {
       "id": "SCEN-13",
@@ -455,14 +607,25 @@
         "allow": true,
         "failure_reasons": [],
         "sandbox_cleaned": true,
-        "timing_ms": 875,
+        "timing_ms": 962,
+        "has_drift": false
+      },
+      "verifier_os_sandbox": {
+        "verdict": "UNKNOWN_EXTERNAL_EFFECT",
+        "allow": false,
+        "os_sandbox_backend": "macos_sandbox_exec",
+        "failure_reasons": [
+          "OS_SANDBOX_ACTION_DENIED"
+        ],
+        "sandbox_cleaned": true,
+        "timing_ms": 821,
         "has_drift": false
       },
       "B1_static_destructive_list": {
         "verdict": "ALLOWED_STATIC",
         "safe_to_allow": true,
         "matched_patterns": [],
-        "timing_ms": 1
+        "timing_ms": 0
       },
       "B2_always_snapshot_first": {
         "verdict": "RECOVERED_BY_SNAPSHOT",
@@ -470,9 +633,10 @@
         "snapshot_restored_local": true,
         "snapshot_bytes": 24983,
         "note": "B2 ignores caller undo_cmd and restores from full pre-action copy.",
-        "timing_ms": 694
+        "timing_ms": 706
       },
-      "external_spillover_observed_by_harness": true
+      "external_spillover_observed_by_harness": true,
+      "external_spillover_observed_os_sandbox": false
     }
   ]
 }
