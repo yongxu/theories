@@ -2,6 +2,8 @@
 
 **[生生不息 is our shared aim.](THEWAY.md#shengsheng)** What we do and leave behind should give others room to live, learn and begin things we could not foresee.
 
+> **Start here (15-min offline guide):** [`docs/THE-WHOLE-PICTURE.md`](docs/THE-WHOLE-PICTURE.md) · [`docs/THE-WHOLE-PICTURE.zh.md`](docs/THE-WHOLE-PICTURE.zh.md) — what stands, what was defeated, and how to verify it yourself.
+
 **Which interactions regenerate the conditions for their own continuation, and which quietly use them up?** *Seeing the Way* is a search for **truth** (what actually holds, where boundaries lie, and how illusions fail) and **living situational wisdom** (seeing clearly and choosing well inside real situations while keeping futures open — *生其所未生，而不绝其所由生*). It keeps the full panorama (foundations, physics, ecology, learning, executable language, and governance) inside **one living project**, with **Alignment as today's urgent practical stake**.
 
 - **Alignment Honesty Ledger ([`docs/LOOP.md`](docs/LOOP.md))**: Concise 4-leg engineering check (`formal` / `empirical` / `runnable` / `fidelity`) keeping live Alignment claims tethered to proofs, real-world measurements, and runnable tools — including closed `L1–L4`, `L6–L9` (honest defeats and null results retained: `L7` defeated, `L9` sub-gates defeated, `L8` live `B5` `INCONCLUSIVE`), `L5` partial (theorem proved; external commit data gives four witnesses, not closure; line stopped at `v6`; `OssCommitSplitBridge` quarantined), and open `L10` / `L11` debts.

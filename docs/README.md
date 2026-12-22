@@ -2,7 +2,7 @@
 
 > **求真与智慧先行，全景一体**：本项目真正的方向，是**求真**（弄清什么在现实中真正成立、边界在哪里、错觉如何发生）与**在具体处境中看得清、选得对的活智慧**（*生其所未生，而不绝其所由生*）——既不是自造尺子的「过家家」，也不是为了刷表而不断迭代 `LOOP` 的机械循环。*生生之问*贯通基础逻辑、物理量子、生命生态、学习理论、活文与对齐，不驱逐任何领地；当下最紧迫的现实关切是 Alignment，而[**对齐诚实核对账本 (`docs/LOOP.md`)**](LOOP.md)只是一份朴素的工程自检工具（防止论断与证明、实测、工具脱节的仆人，而非研究目的本身），同时严守**反借用声望防火墙**（非对齐领域数学深度绝不冒充对齐证据）。
 
-[**对齐闭环总账 (`LOOP.md`)**](LOOP.md) · [**形式数学核 (`KERNEL.zh.md`)**](KERNEL.zh.md) · [**形式化导览 (`formal/README.md`)**](../formal/README.md) · [**自动模块总表 (`formal/INDEX.md`)**](../formal/INDEX.md) · [**实证与败绩总簿 (`TESTS.zh.md`)**](../empirical/TESTS.zh.md) · [**设计档案 (`design/README.md`)**](design/README.md) · [**历史组件与图谱 (`history/README.md`)**](../history/README.md) · [**English Front Door (`README.md`)**](../README.md)
+[**全局一页纸 (`THE-WHOLE-PICTURE.zh.md`)**](THE-WHOLE-PICTURE.zh.md) · [**English (`THE-WHOLE-PICTURE.md`)**](THE-WHOLE-PICTURE.md) · [**对齐闭环总账 (`LOOP.md`)**](LOOP.md) · [**形式数学核 (`KERNEL.zh.md`)**](KERNEL.zh.md) · [**形式化导览 (`formal/README.md`)**](../formal/README.md) · [**自动模块总表 (`formal/INDEX.md`)**](../formal/INDEX.md) · [**实证与败绩总簿 (`TESTS.zh.md`)**](../empirical/TESTS.zh.md) · [**设计档案 (`design/README.md`)**](design/README.md) · [**历史组件与图谱 (`history/README.md`)**](../history/README.md) · [**English Front Door (`README.md`)**](../README.md)
 
 ---
 
