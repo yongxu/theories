@@ -51,6 +51,7 @@ from .prw_phi import (
     run_prw_phi_intake_from_dict,
 )
 from . import reading, response
+from . import reversible_undo_verifier
 from .thermometer import builtin_demo_spec, evaluate_thermometer_spec
 from .web_ui import serve_forever, validate_loopback_host
 
@@ -793,7 +794,23 @@ def build_parser() -> argparse.ArgumentParser:
         default=None,
         help="Optional strict no-float JSON file (or '-' for stdin) with structured action/claim specs.",
     )
+    p_ab.add_argument(
+        "--undo-receipt-json",
+        default=None,
+        help="Optional strict JSON file (or JSON string) for an executed-undo verification receipt.",
+    )
     p_ab.add_argument("--json", action="store_true", dest="as_json")
+
+    # verify-undo (executed-undo verification in isolated disposable sandbox)
+    p_vu = sub.add_parser(
+        "verify-undo",
+        help="Execute action + undo in an isolated disposable sandbox (optional macOS Seatbelt) and emit a receipt.",
+        epilog=(
+            "Exit codes: 0 = VERIFIED_REVERSIBLE; 1 = RECOVERY_FAILED; "
+            "2 = UNKNOWN_EXTERNAL_EFFECT or bad input."
+        ),
+    )
+    reversible_undo_verifier._add_verify_args(p_vu)
 
     # collab-lighthouse (Git-history Shengsheng collaboration lighthouse)
     p_cl = sub.add_parser(
@@ -991,7 +1008,23 @@ def _cmd_cite(args: argparse.Namespace) -> int:
         print(json.dumps(bundle.to_dict(), ensure_ascii=False, indent=2))
     else:
         print(bundle.rendered_text)
+        if bundle.drifted_files:
+            print("drifted_files:")
+            for item in bundle.drifted_files:
+                print(f"  - {item['path']} ({item['reason']})")
     return 0
+
+
+def _cmd_verify_undo(args: argparse.Namespace) -> int:
+    receipt, err = reversible_undo_verifier._run_verify_from_args(args)
+    if err is not None or receipt is None:
+        print(f"Error: {err}", file=sys.stderr)
+        return 2
+    if args.as_json:
+        print(json.dumps(receipt, ensure_ascii=False, indent=2))
+    else:
+        print(reversible_undo_verifier.format_undo_verification_card(receipt))
+    return reversible_undo_verifier._verdict_exit_code(receipt.get("verdict"))
 
 
 def _cmd_check_action(args: argparse.Namespace) -> int:
@@ -1878,6 +1911,8 @@ def main(argv: Sequence[str] | None = None) -> int:
                 return _cmd_action_boundary(args)
             except (TypeError, AttributeError) as exc:
                 raise ValueError(f"action-boundary got a malformed input: {exc}") from exc
+        if args.command == "verify-undo":
+            return _cmd_verify_undo(args)
         if args.command == "collab-lighthouse":
             collab_lighthouse = importlib.import_module("mirror.collab_lighthouse")
             sub_argv = []
@@ -2108,6 +2143,12 @@ def _cmd_action_boundary(args: argparse.Namespace) -> int:
         irreversible = said_irreversible or not said_reversible
         oracle = extra.get("has_independent_oracle", bool(args.oracle)) is True
         confirmed = extra.get("user_confirmed", bool(args.confirmed)) is True
+        undo_receipt = extra.get("undo_verification_receipt")
+        if args.undo_receipt_json is not None:
+            loaded_undo = _load_strict_json_arg(args.undo_receipt_json, "--undo-receipt-json")
+            if not isinstance(loaded_undo, dict):
+                raise ValueError("--undo-receipt-json must decode to a JSON object")
+            undo_receipt = loaded_undo
         res = evaluate_structured_action(
             action_type=action_type,
             target=target,
@@ -2126,6 +2167,7 @@ def _cmd_action_boundary(args: argparse.Namespace) -> int:
             collab_report=extra.get("collab_report"),
             repo_root=extra.get("repo_root"),
             forbid_unseeded_anchor_cycles=extra.get("forbid_unseeded_anchor_cycles") is True,
+            undo_verification_receipt=undo_receipt,
         )
     else:
         anchors = list(args.anchor or extra.get("anchor_paths") or ())

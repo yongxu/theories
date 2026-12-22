@@ -64,7 +64,7 @@ v1 只比较行动前和撤回后的状态。改动甲再恢复、改动乙再�
 
 - `evaluate_structured_action(..., undo_verification_receipt=None)` 默认保持既有行为 100% 不变（`reversibility_source="caller_input"`）。
 - 传入收据时先经 `validate_undo_verification_receipt()` 严格校验（拒浮点、拒 schema/verdict 错误、拒 `receipt_sha256` 篡改、拒矛盾的 `VERIFIED_REVERSIBLE` 字段）。若收据畸形，**绝不信任调用者自报的 `reversible=True`**，追加 `MALFORMED_UNDO_VERIFICATION_RECEIPT`。
-- v1 回执只保留为历史记录。v2 的成功回执须含中间证据及完整摘要。摘要只能检查内部一致性，不能认证来源。冻结的底层门禁单独接收回执时不会核对其目标是否匹配本次请求。核对某一操作时，使用 `verify-and-gate` 或 [`operator_v2`](../../../mirror/operator_v2.py) 的 `check-action --verify-undo`，现场绑定本次目标。
+- v1 回执只保留为历史记录。v2 的成功回执须含中间证据及完整摘要。摘要只能检查内部一致性，不能认证来源。冻结的底层门禁单独接收回执时不会核对其目标是否匹配本次请求。核对某一操作时，使用 `mirror.reversible_undo_verifier verify-and-gate` 或统一入口 `python3 -B -O -m mirror verify-undo --expected-target ...`，现场绑定本次目标。
 
 ---
 

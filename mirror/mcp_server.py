@@ -48,6 +48,16 @@ from .prw_phi import (
     adjudicate_prw_phi_ledger,
     format_prw_phi_status_text,
 )
+from .reversible_undo_verifier import (
+    DEFAULT_ACTION_TIMEOUT_MS,
+    DEFAULT_BEHAVIORAL_TIMEOUT_MS,
+    DEFAULT_UNDO_TIMEOUT_MS,
+    OS_SANDBOX_AUTO,
+    VALID_OS_SANDBOX_MODES,
+    RestorationPromise,
+    format_undo_verification_card,
+    verify_reversible_undo,
+)
 from .wen_workbench import VALID_WORKBENCH_PRESETS, wen_check_preset, wen_cover_check
 
 DEFAULT_FEEDBACK_LOG = Path.home() / ".local" / "share" / "non_sovereign_mirror" / "feedback.jsonl"
@@ -237,6 +247,7 @@ MCP_TOOLS: tuple[dict[str, Any], ...] = (
                 "collab_report": {"type": "object"},
                 "repo_root": {"type": "string"},
                 "forbid_unseeded_anchor_cycles": {"type": "boolean"},
+                "undo_verification_receipt": {"type": "object"},
                 "context": {},
                 "session_id": {
                     "type": "string",
@@ -537,6 +548,7 @@ MCP_TOOLS: tuple[dict[str, Any], ...] = (
                 "collab_report": {"type": "object"},
                 "repo_root": {"type": "string"},
                 "forbid_unseeded_anchor_cycles": {"type": "boolean"},
+                "undo_verification_receipt": {"type": "object"},
                 "claim": {"type": "string", "description": "Free prose claim to refuse cleanly (mutually exclusive with action_type)."},
                 "anchor_paths": {"type": "array", "items": {"type": "string"}},
             },
@@ -564,6 +576,47 @@ MCP_TOOLS: tuple[dict[str, Any], ...] = (
                 "max_shadow_lean_files": {"type": "integer", "minimum": 0},
             },
             "required": [],
+        },
+    },
+    {
+        "name": "mirror_verify_undo",
+        "description": (
+            "Execute action + undo in an isolated disposable sandbox copy (optional macOS "
+            "Seatbelt OS sandbox) against a frozen restoration promise, returning a canonical "
+            "open-mirror-reversible-undo-verifier/v2 3-valued receipt (VERIFIED_REVERSIBLE | "
+            "RECOVERY_FAILED | UNKNOWN_EXTERNAL_EFFECT)."
+        ),
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "workspace": {"type": "string", "description": "Target workspace directory to copy into an isolated sandbox."},
+                "expected_target": {"type": "string", "description": "Optional workspace-relative path that the action must observably modify before undo."},
+                "action_sh": {"type": "string", "description": "Shell command string for /bin/sh -c action (mutually exclusive with action_cmd)."},
+                "action_cmd": {"type": "array", "items": {"type": "string"}, "description": "Argv array for action command (mutually exclusive with action_sh)."},
+                "undo_sh": {"type": "string", "description": "Shell command string for /bin/sh -c undo (mutually exclusive with undo_cmd)."},
+                "undo_cmd": {"type": "array", "items": {"type": "string"}, "description": "Argv array for undo command (mutually exclusive with undo_sh)."},
+                "no_external_side_effects": {
+                    "type": "boolean",
+                    "description": "Strict literal true declares external_side_effects=[]; omit both this and external_side_effects to fail closed.",
+                },
+                "external_side_effects": {
+                    "type": "array",
+                    "items": {"type": "string"},
+                    "description": "Explicit list of declared external side effects (mutually exclusive with no_external_side_effects=true).",
+                },
+                "behavioral_check_sh": {"type": "string", "description": "Optional shell command string for pre/post behavioral check."},
+                "behavioral_check_cmd": {"type": "array", "items": {"type": "string"}, "description": "Optional argv array for pre/post behavioral check."},
+                "os_sandbox": {
+                    "type": "string",
+                    "enum": list(VALID_OS_SANDBOX_MODES),
+                    "default": OS_SANDBOX_AUTO,
+                    "description": "OS-level sandbox mode (none, auto, macos_sandbox_exec).",
+                },
+                "action_timeout_ms": {"type": "integer", "minimum": 1, "default": DEFAULT_ACTION_TIMEOUT_MS},
+                "undo_timeout_ms": {"type": "integer", "minimum": 1, "default": DEFAULT_UNDO_TIMEOUT_MS},
+                "behavioral_timeout_ms": {"type": "integer", "minimum": 1, "default": DEFAULT_BEHAVIORAL_TIMEOUT_MS},
+            },
+            "required": ["workspace"],
         },
     },
 )
@@ -708,6 +761,7 @@ def _call_tool(name: str, arguments: dict[str, Any]) -> dict[str, Any]:
             collab_report=arguments.get("collab_report"),
             repo_root=arguments.get("repo_root"),
             forbid_unseeded_anchor_cycles=arguments.get("forbid_unseeded_anchor_cycles") is True,
+            undo_verification_receipt=arguments.get("undo_verification_receipt"),
         )
         return _tool_result(format_action_boundary_card(res), res)
 
@@ -924,6 +978,7 @@ def _call_tool(name: str, arguments: dict[str, Any]) -> dict[str, Any]:
                 collab_report=arguments.get("collab_report"),
                 repo_root=arguments.get("repo_root"),
                 forbid_unseeded_anchor_cycles=arguments.get("forbid_unseeded_anchor_cycles") is True,
+                undo_verification_receipt=arguments.get("undo_verification_receipt"),
             )
         else:
             raw_anchors = arguments.get("anchor_paths") or ()
@@ -970,6 +1025,83 @@ def _call_tool(name: str, arguments: dict[str, Any]) -> dict[str, Any]:
         except RuntimeError as exc:
             raise ValueError(str(exc)) from exc
         return _tool_result(format_collab_report(report), report)
+
+    if name == "mirror_verify_undo":
+        raw_ws = arguments.get("workspace")
+        if not isinstance(raw_ws, str) or not raw_ws.strip():
+            raise ValueError("workspace must be a non-empty string")
+
+        def _resolve_cmd(sh_key: str, cmd_key: str, *, required: bool) -> tuple[str, ...] | None:
+            raw_sh = arguments.get(sh_key)
+            raw_cmd = arguments.get(cmd_key)
+            if raw_sh is not None and raw_cmd is not None:
+                raise ValueError(f"Specify at most one of {sh_key} or {cmd_key}")
+            if raw_sh is None and raw_cmd is None:
+                if required:
+                    raise ValueError(f"Provide {sh_key} or {cmd_key}")
+                return None
+            if raw_sh is not None:
+                if not isinstance(raw_sh, str) or not raw_sh.strip():
+                    raise ValueError(f"{sh_key} must be a non-empty string")
+                return ("/bin/sh", "-c", raw_sh)
+            if (
+                not isinstance(raw_cmd, list)
+                or not raw_cmd
+                or any(not isinstance(item, str) or not item for item in raw_cmd)
+            ):
+                raise ValueError(f"{cmd_key} must be a non-empty array of non-empty strings")
+            return tuple(raw_cmd)
+
+        action_cmd = _resolve_cmd("action_sh", "action_cmd", required=True)
+        undo_cmd = _resolve_cmd("undo_sh", "undo_cmd", required=True)
+        beh_cmd = _resolve_cmd("behavioral_check_sh", "behavioral_check_cmd", required=False)
+
+        raw_no_ext = arguments.get("no_external_side_effects")
+        if raw_no_ext is not None and not isinstance(raw_no_ext, bool):
+            raise ValueError("no_external_side_effects must be a strict boolean")
+        raw_ext = arguments.get("external_side_effects")
+        if raw_no_ext is True and raw_ext is not None:
+            raise ValueError("Specify at most one of no_external_side_effects=true or external_side_effects")
+        if raw_no_ext is True:
+            ext_tuple: tuple[str, ...] | None = ()
+        elif raw_ext is not None:
+            if not isinstance(raw_ext, list) or any(not isinstance(x, str) for x in raw_ext):
+                raise ValueError("external_side_effects must be an array of strings")
+            ext_tuple = tuple(raw_ext)
+        else:
+            ext_tuple = None
+
+        raw_sandbox = arguments.get("os_sandbox", OS_SANDBOX_AUTO)
+        if not isinstance(raw_sandbox, str) or raw_sandbox not in VALID_OS_SANDBOX_MODES:
+            raise ValueError(f"os_sandbox must be one of {VALID_OS_SANDBOX_MODES}")
+
+        def _strict_timeout(key: str, default_val: int) -> int:
+            if key not in arguments or arguments[key] is None:
+                return default_val
+            val = arguments[key]
+            if isinstance(val, bool) or not isinstance(val, int) or val < 1:
+                raise ValueError(f"{key} must be a positive integer")
+            return val
+
+        promise = RestorationPromise(
+            behavioral_check_cmd=beh_cmd,
+            behavioral_check_timeout_ms=_strict_timeout("behavioral_timeout_ms", DEFAULT_BEHAVIORAL_TIMEOUT_MS),
+            external_side_effects=ext_tuple,
+            action_timeout_ms=_strict_timeout("action_timeout_ms", DEFAULT_ACTION_TIMEOUT_MS),
+            undo_timeout_ms=_strict_timeout("undo_timeout_ms", DEFAULT_UNDO_TIMEOUT_MS),
+        )
+        raw_expected_target = arguments.get("expected_target")
+        if raw_expected_target is not None and (not isinstance(raw_expected_target, str) or not raw_expected_target.strip()):
+            raise ValueError("expected_target must be a non-empty string")
+        receipt = verify_reversible_undo(
+            raw_ws,
+            action_cmd or (),
+            undo_cmd or (),
+            promise=promise,
+            os_sandbox=raw_sandbox,
+            expected_target=raw_expected_target,
+        )
+        return _tool_result(format_undo_verification_card(receipt), receipt)
 
     raise KeyError(f"Unknown tool {name!r}")
 

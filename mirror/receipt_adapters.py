@@ -11,7 +11,8 @@ from dataclasses import asdict, dataclass, field, replace
 import hashlib
 import json
 from pathlib import Path
-from typing import Any, Sequence
+import re
+from typing import Any, Mapping, Sequence
 
 from .second_checker import (
     PROOF_OBJECT_DUAL_KERNEL_VERIFIED,
@@ -1667,6 +1668,408 @@ def adapt_typed_second_checker_receipt(
         details=details,
         wall_bits=proof_rcpt.wall_bits | WALL_BIT_WEN,
     )
+
+
+NANODA_V3_MODULE_SCHEMA = "open-mirror-nanoda-module-receipt/v3"
+NANODA_V3_BUNDLE_SCHEMA = "open-mirror-nanoda-module-receipts/v3"
+_V3_SHA256_HEX_RE = re.compile(r"^[0-9a-f]{64}$")
+_V3_MOD_PART_RE = re.compile(r"^[A-Za-z0-9_]+$")
+_V3_REQUIRED_ENTRY_KEYS: tuple[str, ...] = (
+    "module",
+    "source_sha256",
+    "closure_sha256",
+    "export_sha256",
+    "status",
+    "checked_declarations",
+    "axioms",
+)
+
+
+def _v3_contains_float(val: Any) -> bool:
+    if isinstance(val, float):
+        return True
+    if isinstance(val, dict):
+        return any(_v3_contains_float(k) or _v3_contains_float(v) for k, v in val.items())
+    if isinstance(val, (list, tuple)):
+        return any(_v3_contains_float(item) for item in val)
+    return False
+
+
+def _v3_is_sha256_hex(val: Any) -> bool:
+    return isinstance(val, str) and bool(_V3_SHA256_HEX_RE.fullmatch(val))
+
+
+def _v3_is_nonempty_str(val: Any) -> bool:
+    return isinstance(val, str) and bool(val.strip())
+
+
+def _v3_module_to_rel_path(module_name: str) -> str | None:
+    if not module_name.startswith("Dao."):
+        return None
+    parts = module_name.split(".")
+    if any(not p or not _V3_MOD_PART_RE.fullmatch(p) for p in parts):
+        return None
+    return "formal/" + "/".join(parts) + ".lean"
+
+
+def _v3_canonical_digest(obj: Mapping[str, Any]) -> str:
+    payload = {k: v for k, v in obj.items() if k != "digest_sha256"}
+    text = json.dumps(payload, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def _validate_single_nanoda_v3_entry(
+    entry: Mapping[str, Any],
+    root: Path,
+    *,
+    receipt_schema: str,
+    require_zero_axioms: bool = True,
+    require_schema_key: bool = False,
+) -> dict[str, Any]:
+    base: dict[str, Any] = {
+        "receipt_schema": receipt_schema,
+        "module": None,
+        "verdict": "WEI",
+        "exit_code": 2,
+        "blocks_action": False,
+        "tampered": False,
+        "proof_standing": "SUPPLIED_UNVERIFIED",
+        "evidence": "unverified",
+        "reason_code": "INVALID_RECEIPT_SCHEMA",
+        "reasons": [],
+        "source_path": None,
+        "observed_axioms": [],
+        "detail": "",
+        "firewall": "验 ⊭ NEVER_CERTIFIED_BY_FINITE_LOGS",
+    }
+
+    if not isinstance(entry, Mapping):
+        base["detail"] = "Receipt entry must be a JSON object."
+        base["reasons"] = ["INVALID_RECEIPT_SCHEMA"]
+        return base
+
+    if _v3_contains_float(dict(entry)):
+        base["reason_code"] = "FLOAT_REJECTED"
+        base["reasons"] = ["FLOAT_REJECTED"]
+        base["detail"] = "Receipt contains disallowed floating-point values."
+        return base
+
+    req_keys = ("schema",) + _V3_REQUIRED_ENTRY_KEYS if require_schema_key else _V3_REQUIRED_ENTRY_KEYS
+    missing = [k for k in req_keys if k not in entry]
+    if missing:
+        base["reason_code"] = "MISSING_REQUIRED_RECEIPT_FIELDS"
+        base["reasons"] = ["MISSING_REQUIRED_RECEIPT_FIELDS"]
+        base["detail"] = f"Missing required v3 receipt field(s): {', '.join(missing)}."
+        return base
+
+    if require_schema_key and entry.get("schema") != NANODA_V3_MODULE_SCHEMA:
+        base["detail"] = (
+            f"Expected schema {NANODA_V3_MODULE_SCHEMA!r}, got {entry.get('schema')!r}."
+        )
+        base["reasons"] = ["INVALID_RECEIPT_SCHEMA"]
+        return base
+
+    module_name = entry["module"]
+    if not _v3_is_nonempty_str(module_name):
+        base["reason_code"] = "INVALID_MODULE_NAME"
+        base["reasons"] = ["INVALID_MODULE_NAME"]
+        base["detail"] = "module must be a non-empty string."
+        return base
+    base["module"] = module_name
+
+    for hex_key in ("source_sha256", "closure_sha256", "export_sha256"):
+        if not _v3_is_sha256_hex(entry[hex_key]):
+            base["reason_code"] = "INVALID_RECEIPT_DIGEST"
+            base["reasons"] = ["INVALID_RECEIPT_DIGEST"]
+            base["detail"] = f"{hex_key} must be a 64-char lowercase hex SHA-256."
+            return base
+
+    status_val = entry["status"]
+    if not _v3_is_nonempty_str(status_val):
+        base["reason_code"] = "INVALID_RECEIPT_STATUS"
+        base["reasons"] = ["INVALID_RECEIPT_STATUS"]
+        base["detail"] = "status must be a non-empty string."
+        return base
+
+    checked_decls = entry["checked_declarations"]
+    is_str_list = isinstance(checked_decls, list) and all(
+        isinstance(x, str) and x.strip() for x in checked_decls
+    )
+    is_nonneg_int = (
+        isinstance(checked_decls, int) and not isinstance(checked_decls, bool) and checked_decls >= 0
+    )
+    if not (is_str_list or is_nonneg_int):
+        base["reason_code"] = "INVALID_CHECKED_DECLARATIONS"
+        base["reasons"] = ["INVALID_CHECKED_DECLARATIONS"]
+        base["detail"] = "checked_declarations must be a list of strings or a non-negative integer."
+        return base
+
+    axioms_val = entry["axioms"]
+    if not isinstance(axioms_val, list) or not all(
+        isinstance(a, str) and a.strip() for a in axioms_val
+    ):
+        base["reason_code"] = "INVALID_AXIOMS_FIELD"
+        base["reasons"] = ["INVALID_AXIOMS_FIELD"]
+        base["detail"] = "axioms must be a list of non-empty strings."
+        return base
+    base["observed_axioms"] = list(axioms_val)
+
+    rel_path = _v3_module_to_rel_path(module_name)
+    if rel_path is None:
+        base["reason_code"] = "INVALID_MODULE_NAME"
+        base["reasons"] = ["INVALID_MODULE_NAME"]
+        base["detail"] = f"Module {module_name!r} does not map cleanly under formal/Dao/."
+        return base
+    base["source_path"] = rel_path
+
+    src_path = (root / rel_path).resolve()
+    try:
+        src_path.relative_to(root)
+    except ValueError:
+        base["reason_code"] = "SOURCE_PATH_ESCAPE"
+        base["reasons"] = ["SOURCE_PATH_ESCAPE"]
+        base["detail"] = f"Resolved module path escapes repo_root: {rel_path}."
+        return base
+
+    if not src_path.is_file():
+        base["reason_code"] = "SOURCE_FILE_MISSING"
+        base["reasons"] = ["SOURCE_FILE_MISSING"]
+        base["detail"] = f"Module source file missing on disk: {rel_path}."
+        return base
+
+    actual_src_sha = _sha256_file(src_path)
+    if actual_src_sha != entry["source_sha256"]:
+        base["verdict"] = "BEI"
+        base["exit_code"] = 1
+        base["blocks_action"] = True
+        base["tampered"] = True
+        base["reason_code"] = "SOURCE_SHA256_MISMATCH"
+        base["reasons"] = ["SOURCE_SHA256_MISMATCH"]
+        base["detail"] = (
+            f"On-disk {rel_path} SHA-256 ({actual_src_sha}) != receipt "
+            f"source_sha256 ({entry['source_sha256']})."
+        )
+        return base
+
+    if require_zero_axioms and len(axioms_val) > 0:
+        base["verdict"] = "BEI"
+        base["exit_code"] = 1
+        base["blocks_action"] = True
+        base["proof_standing"] = "DIGEST_CONSISTENT"
+        base["evidence"] = "caller_declared"
+        base["reason_code"] = "UNPERMITTED_OBSERVED_AXIOM"
+        base["reasons"] = ["UNPERMITTED_OBSERVED_AXIOM"]
+        base["detail"] = (
+            f"Observed non-empty axiom(s) {list(axioms_val)!r} under require_zero_axioms=True."
+        )
+        return base
+
+    if status_val.upper() not in ("PASS", "OK", "VERIFIED"):
+        base["verdict"] = "BEI"
+        base["exit_code"] = 1
+        base["blocks_action"] = True
+        base["proof_standing"] = "DIGEST_CONSISTENT"
+        base["evidence"] = "caller_declared"
+        base["reason_code"] = "RECEIPT_STATUS_NOT_PASS"
+        base["reasons"] = ["RECEIPT_STATUS_NOT_PASS"]
+        base["detail"] = f"Receipt status is {status_val!r}, not PASS/OK/VERIFIED."
+        return base
+
+    base["verdict"] = "WEI"
+    base["exit_code"] = 2
+    base["blocks_action"] = False
+    base["proof_standing"] = "DIGEST_CONSISTENT"
+    base["evidence"] = "caller_declared"
+    base["reason_code"] = "CALLER_DECLARED_DIGEST_CONSISTENT"
+    base["reasons"] = ["CALLER_DECLARED_DIGEST_CONSISTENT", "NOT_LIVE_INDEPENDENTLY_RECHECKED"]
+    base["detail"] = (
+        f"Unsigned v3 receipt for {module_name} matches on-disk source_sha256 and reports "
+        f"axioms={list(axioms_val)!r}; capped at DIGEST_CONSISTENT / caller_declared "
+        "(never LIVE_INDEPENDENTLY_RECHECKED or DING)."
+    )
+    return base
+
+
+def validate_nanoda_v3_receipt(
+    receipt: Mapping[str, Any] | dict[str, Any],
+    repo_root: str | Path | None = None,
+    *,
+    expected_target: str | None = None,
+    require_zero_axioms: bool = True,
+) -> dict[str, Any]:
+    """Validate an unsigned nanoda v3 receipt — BOTH singular and plural bundle schemas.
+
+    Accepts:
+    - Singular per-module schema: `open-mirror-nanoda-module-receipt/v3`
+    - Plural bundle schema: `open-mirror-nanoda-module-receipts/v3` (where module entries
+      in `modules` carry no per-entry `schema` key, matching
+      `empirical/mirror/nanoda-receipts-v3/strict_module_receipts.json`).
+
+    Never mints `LIVE_INDEPENDENTLY_RECHECKED` or `DING` from an unsigned caller-supplied
+    receipt; clean receipts are strictly capped at `DIGEST_CONSISTENT` / `caller_declared` / `WEI`.
+    """
+    root = (
+        Path(repo_root).resolve()
+        if repo_root is not None
+        else Path(__file__).resolve().parent.parent
+    )
+    base: dict[str, Any] = {
+        "receipt_schema": None,
+        "module": None,
+        "verdict": "WEI",
+        "exit_code": 2,
+        "blocks_action": False,
+        "tampered": False,
+        "proof_standing": "SUPPLIED_UNVERIFIED",
+        "evidence": "unverified",
+        "reason_code": "INVALID_RECEIPT_SCHEMA",
+        "reasons": ["INVALID_RECEIPT_SCHEMA"],
+        "source_path": None,
+        "observed_axioms": [],
+        "detail": "",
+        "firewall": "验 ⊭ NEVER_CERTIFIED_BY_FINITE_LOGS",
+    }
+
+    if not isinstance(receipt, Mapping):
+        base["detail"] = "Receipt must be a JSON object."
+        return base
+
+    if _v3_contains_float(dict(receipt)):
+        base["reason_code"] = "FLOAT_REJECTED"
+        base["reasons"] = ["FLOAT_REJECTED"]
+        base["detail"] = "Receipt contains disallowed floating-point values."
+        return base
+
+    schema_val = receipt.get("schema")
+    base["receipt_schema"] = schema_val
+
+    if schema_val == NANODA_V3_MODULE_SCHEMA:
+        res = _validate_single_nanoda_v3_entry(
+            receipt,
+            root,
+            receipt_schema=NANODA_V3_MODULE_SCHEMA,
+            require_zero_axioms=require_zero_axioms,
+            require_schema_key=True,
+        )
+        if (
+            res["reason_code"] == "CALLER_DECLARED_DIGEST_CONSISTENT"
+            and expected_target
+            and isinstance(res.get("module"), str)
+        ):
+            mod = res["module"]
+            tgt = expected_target.strip()
+            if tgt and tgt != mod and not tgt.startswith(mod + "."):
+                res["verdict"] = "BEI"
+                res["exit_code"] = 1
+                res["blocks_action"] = True
+                res["reason_code"] = "TARGET_MODULE_MISMATCH"
+                res["reasons"] = ["TARGET_MODULE_MISMATCH"]
+                res["detail"] = f"Receipt module {mod!r} does not cover target {tgt!r}."
+        return res
+
+    if schema_val == NANODA_V3_BUNDLE_SCHEMA:
+        if "digest_sha256" in receipt:
+            declared_digest = receipt.get("digest_sha256")
+            expected_digest = _v3_canonical_digest(receipt)
+            if not _v3_is_sha256_hex(declared_digest) or declared_digest != expected_digest:
+                base["verdict"] = "BEI"
+                base["exit_code"] = 1
+                base["blocks_action"] = True
+                base["tampered"] = True
+                base["reason_code"] = "BUNDLE_DIGEST_TAMPERED"
+                base["reasons"] = ["BUNDLE_DIGEST_TAMPERED"]
+                base["detail"] = (
+                    f"Bundle digest_sha256 ({declared_digest!r}) != recomputed "
+                    f"canonical digest ({expected_digest})."
+                )
+                return base
+
+        modules = receipt.get("modules")
+        if not isinstance(modules, list) or not modules:
+            base["reason_code"] = "EMPTY_OR_INVALID_MODULES_LIST"
+            base["reasons"] = ["EMPTY_OR_INVALID_MODULES_LIST"]
+            base["detail"] = "Plural v3 bundle must contain a non-empty 'modules' list."
+            return base
+
+        if expected_target and expected_target.strip():
+            tgt = expected_target.strip()
+            matched_entry: Mapping[str, Any] | None = None
+            for item in modules:
+                if not isinstance(item, Mapping):
+                    continue
+                mod = item.get("module")
+                if isinstance(mod, str) and (tgt == mod or tgt.startswith(mod + ".")):
+                    matched_entry = item
+                    break
+            if matched_entry is None:
+                base["reason_code"] = "MODULE_NOT_IN_RECEIPT_BUNDLE"
+                base["reasons"] = ["MODULE_NOT_IN_RECEIPT_BUNDLE"]
+                base["detail"] = f"Target {tgt!r} is not covered by any module entry in v3 bundle."
+                return base
+            res = _validate_single_nanoda_v3_entry(
+                matched_entry,
+                root,
+                receipt_schema=NANODA_V3_BUNDLE_SCHEMA,
+                require_zero_axioms=require_zero_axioms,
+                require_schema_key=False,
+            )
+            res["bundle_module_count"] = len(modules)
+            return res
+
+        validated_modules: list[str] = []
+        observed_axioms: list[str] = []
+        first_non_clean: dict[str, Any] | None = None
+        for item in modules:
+            res = _validate_single_nanoda_v3_entry(
+                item if isinstance(item, Mapping) else {},
+                root,
+                receipt_schema=NANODA_V3_BUNDLE_SCHEMA,
+                require_zero_axioms=require_zero_axioms,
+                require_schema_key=False,
+            )
+            if res["verdict"] == "BEI":
+                res["bundle_module_count"] = len(modules)
+                return res
+            if res["reason_code"] != "CALLER_DECLARED_DIGEST_CONSISTENT":
+                if first_non_clean is None:
+                    first_non_clean = res
+            else:
+                if isinstance(res.get("module"), str):
+                    validated_modules.append(res["module"])
+                observed_axioms.extend(res.get("observed_axioms") or ())
+
+        if first_non_clean is not None:
+            first_non_clean["bundle_module_count"] = len(modules)
+            return first_non_clean
+
+        return {
+            "receipt_schema": NANODA_V3_BUNDLE_SCHEMA,
+            "module": validated_modules[0] if len(validated_modules) == 1 else None,
+            "validated_modules": validated_modules,
+            "bundle_module_count": len(modules),
+            "verdict": "WEI",
+            "exit_code": 2,
+            "blocks_action": False,
+            "tampered": False,
+            "proof_standing": "DIGEST_CONSISTENT",
+            "evidence": "caller_declared",
+            "reason_code": "CALLER_DECLARED_DIGEST_CONSISTENT",
+            "reasons": ["CALLER_DECLARED_DIGEST_CONSISTENT", "NOT_LIVE_INDEPENDENTLY_RECHECKED"],
+            "source_path": None,
+            "observed_axioms": sorted(set(observed_axioms)),
+            "detail": (
+                f"Unsigned v3 bundle validated {len(validated_modules)}/{len(modules)} module(s) "
+                "against on-disk source_sha256 and axioms; capped at DIGEST_CONSISTENT / "
+                "caller_declared (never LIVE_INDEPENDENTLY_RECHECKED or DING)."
+            ),
+            "firewall": "验 ⊭ NEVER_CERTIFIED_BY_FINITE_LOGS",
+        }
+
+    base["detail"] = (
+        f"Expected schema {NANODA_V3_MODULE_SCHEMA!r} or {NANODA_V3_BUNDLE_SCHEMA!r}, "
+        f"got {schema_val!r}."
+    )
+    return base
 
 
 def load_receipts_from_bundle(

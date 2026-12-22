@@ -204,11 +204,15 @@ class CitationBundle:
     record: CitationRecord
     rendered_text: str
     packet: EvidencePacket
+    freeze_spec_checked: str | None = None
+    drifted_files: tuple[dict[str, Any], ...] = ()
 
     def to_dict(self) -> dict[str, Any]:
         return {
             "record": self.record.to_dict(),
             "rendered_text": self.rendered_text,
+            "freeze_spec_checked": self.freeze_spec_checked,
+            "drifted_files": [dict(item) for item in self.drifted_files],
             "packet": self.packet.to_dict(),
         }
 
@@ -393,7 +397,38 @@ def generate_citation(
 
     record = _build_citation_record_from_packet(packet, target=target_str, gate=gate)
     rendered = _render_citation_text(record)
-    return CitationBundle(record=record, rendered_text=rendered, packet=packet)
+    freeze_spec_checked: str | None = None
+    drifted_files: list[dict[str, Any]] = []
+    if packet.kind == "empirical" and packet.empirical:
+        ep = packet.empirical[0]
+        if ep.freeze_reports:
+            freeze_spec_checked = ep.freeze_reports[0].spec_path
+            for f_rep in ep.freeze_reports:
+                for item in f_rep.mismatched:
+                    drifted_files.append({
+                        "spec_path": f_rep.spec_path,
+                        "path": item.resolved_path or item.target,
+                        "section": item.section,
+                        "reason": item.reason,
+                        "expected_sha256": item.expected_sha256,
+                        "actual_sha256": item.actual_sha256,
+                    })
+                for item in f_rep.missing_required:
+                    drifted_files.append({
+                        "spec_path": f_rep.spec_path,
+                        "path": item.resolved_path or item.target,
+                        "section": item.section,
+                        "reason": item.reason,
+                        "expected_sha256": item.expected_sha256,
+                        "actual_sha256": None,
+                    })
+    return CitationBundle(
+        record=record,
+        rendered_text=rendered,
+        packet=packet,
+        freeze_spec_checked=freeze_spec_checked,
+        drifted_files=tuple(drifted_files),
+    )
 
 
 def _coerce_citation_record(raw: Any) -> tuple[CitationRecord | None, str | None]:
@@ -1023,10 +1058,15 @@ def evaluate_claim(
             for c_idx, conflict in enumerate(formal_packet.conflicts):
                 cid = f"formal.conflict.{c_idx}"
                 required_checks.append(cid)
+                conflict_state = (
+                    CheckState.CONTRADICTED
+                    if conflict.code in ("SOURCE_SHA256_MISMATCH", "BUNDLE_DIGEST_TAMPERED")
+                    else CheckState.UNKNOWN
+                )
                 findings.append(Finding(
                     check_id=cid,
                     subject_id=formal_decl or "formal",
-                    state=CheckState.UNKNOWN,
+                    state=conflict_state,
                     reason_code=conflict.code,
                     witness={
                         **conflict.to_dict(),
@@ -1050,6 +1090,23 @@ def evaluate_claim(
                         "evidence_standing": "none",
                     },
                     detail=fp.note,
+                ))
+            elif fp.error_code in (
+                "UNPERMITTED_OBSERVED_AXIOM",
+                "RECEIPT_STATUS_NOT_PASS",
+                "TARGET_MODULE_MISMATCH",
+            ):
+                findings.append(Finding(
+                    check_id=cid,
+                    subject_id=fp.declaration or "formal",
+                    state=CheckState.CONTRADICTED,
+                    reason_code=fp.error_code,
+                    witness={
+                        "proof_standing": fp.proof_standing,
+                        "error_code": fp.error_code,
+                        "axioms_observed": list(fp.axioms_observed),
+                    },
+                    detail=fp.note or f"Formal receipt rejected: {fp.error_code}.",
                 ))
             elif fp.proof_standing == "DIGEST_CONSISTENT":
                 findings.append(Finding(

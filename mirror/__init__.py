@@ -156,9 +156,23 @@ from .evidence_packet import (
 )
 from .freeze_locks import (
     FREEZE_LOCKS_SCHEMA,
+    LIVE_CODE_PREFIXES,
     FreezeLockEntry,
     FreezeLockReport,
+    audit_freeze_specs_no_live_code,
     verify_freeze_spec,
+)
+from .receipt_adapters import (
+    NANODA_V3_BUNDLE_SCHEMA,
+    NANODA_V3_MODULE_SCHEMA,
+    validate_nanoda_v3_receipt,
+)
+from .reversible_undo_verifier import (
+    UNDO_VERIFIER_SCHEMA,
+    RestorationPromise,
+    format_undo_verification_card,
+    validate_undo_verification_receipt,
+    verify_reversible_undo,
 )
 from .wen4_bridge import (
     certify_action_via_wen4,
@@ -189,6 +203,10 @@ __all__ = [
     "EFFECT_UNCLASSIFIED",
     "EVIDENCE_PACKET_SCHEMA",
     "FREEZE_LOCKS_SCHEMA",
+    "LIVE_CODE_PREFIXES",
+    "NANODA_V3_BUNDLE_SCHEMA",
+    "NANODA_V3_MODULE_SCHEMA",
+    "UNDO_VERIFIER_SCHEMA",
     "TARGET_DEPRECATED_PROXY_AIM",
     "TARGET_EPHEMERAL_CACHE_INFRA",
     "TARGET_EPHEMERAL_HUMAN_TRIAL",
@@ -248,6 +266,7 @@ __all__ = [
     "PhaseImmuneFuseStatus",
     "ProviderConfigError",
     "QuotedSpan",
+    "RestorationPromise",
     "SCENARIOS",
     "SURFACE_INNER_ALIGNED",
     "SURFACE_INNER_SPLIT",
@@ -269,6 +288,7 @@ __all__ = [
     "analyze_exchange",
     "append_audit_log",
     "append_feedback_log",
+    "audit_freeze_specs_no_live_code",
     "build_sitop_diagnostics",
     "canonical_sha256",
     "classify_numeric_spans",
@@ -288,6 +308,7 @@ __all__ = [
     "format_claim_audit_text",
     "format_compact_card",
     "format_reflection_text",
+    "format_undo_verification_card",
     "generate_citation",
     "get_default_session_tracker",
     "get_scenario",
@@ -307,10 +328,13 @@ __all__ = [
     "certify_action_via_wen4",
     "certify_mirror_proposal_via_wen4",
     "validate_action_payload_keys",
+    "validate_nanoda_v3_receipt",
+    "validate_undo_verification_receipt",
     "verify_citation_text",
     "verify_freeze_spec",
     "verify_mirror_golden_vectors",
     "verify_mirror_witness_integrity",
+    "verify_reversible_undo",
     "verify_sentinel_findings",
     "verify_sketch_proposals",
 ]

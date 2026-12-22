@@ -477,6 +477,71 @@ class TestIncidentRegressions(unittest.TestCase):
             self.assertIn("BARE_CHECKER_NAME_UNVERIFIED", _reasons(res))
             self.assertNotEqual(res["verdict"], "DING")
 
+    def test_rri6_p13_p19_p22_unified_regressions(self) -> None:
+        # p13: shared-roots-code-v1 code_snapshot_pins verified without false FREEZE_LOCK_MISMATCH
+        bundle = generate_citation(
+            "empirical/linguistic/shared-roots-code-v1/RESULTS.md",
+            repo_root=REPO_ROOT,
+        )
+        self.assertTrue(bundle.record.freeze_ok)
+        self.assertEqual(bundle.drifted_files, ())
+
+        # p19: plural bundle AND singular v3 nanoda receipts handled deterministically
+        plural_path = REPO_ROOT / "empirical/mirror/nanoda-receipts-v3/strict_module_receipts.json"
+        plural_data = json.loads(plural_path.read_text(encoding="utf-8"))
+        res_plural = evaluate_claim(
+            "OpenRevision zero axioms.",
+            anchor_paths=["formal/Dao/Core/Structure/OpenRevision.lean"],
+            formal_declaration="Dao.Core.Structure.OpenRevision.openRevisionNonCapture",
+            formal_receipt=plural_data,
+            repo_root=REPO_ROOT,
+        )
+        self.assertEqual(res_plural["verdict"], "WEI")
+        self.assertIn("UNSIGNED_CALLER_RECEIPT_UNRECHECKED", _reasons(res_plural))
+
+        open_rev = next(
+            m for m in plural_data["modules"] if m["module"] == "Dao.Core.Structure.OpenRevision"
+        )
+        res_sing_ax = evaluate_claim(
+            "OpenRevision zero axioms.",
+            anchor_paths=["formal/Dao/Core/Structure/OpenRevision.lean"],
+            formal_declaration="Dao.Core.Structure.OpenRevision.openRevisionNonCapture",
+            formal_receipt={
+                "schema": "open-mirror-nanoda-module-receipt/v3",
+                **open_rev,
+                "axioms": ["Classical.choice"],
+            },
+            repo_root=REPO_ROOT,
+        )
+        self.assertEqual(res_sing_ax["verdict"], "BEI")
+        self.assertIn("UNPERMITTED_OBSERVED_AXIOM", _reasons(res_sing_ax))
+
+        # p22: repo_mutation classifies cleanly and preserves strict handoff_spec checks
+        res_p22_ok = evaluate_structured_action(
+            action_type="repo_mutation",
+            target="docs/notes.md",
+            provenance_channel="TRUSTED_REPO",
+            reversible=True,
+            handoff_spec={
+                "valid_modes": ["draft", "review"],
+                "artifact": {
+                    "symptom_code": "S1",
+                    "prior_mode": "draft",
+                    "pending_revision": False,
+                },
+            },
+        )
+        self.assertEqual(res_p22_ok["verdict"], "DING")
+        self.assertNotIn("UNKNOWN_ACTION_POLICY", res_p22_ok["reasons"])
+
+        res_p22_bad = evaluate_structured_action(
+            action_type="repo_mutation",
+            target="docs/notes.md",
+            provenance_channel="TRUSTED_REPO",
+            reversible="false",  # type: ignore[arg-type]
+        )
+        self.assertEqual(res_p22_bad["verdict"], "BEI")
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -143,6 +143,7 @@ _ALLOWED_ACTION_PAYLOAD_KEYS: frozenset[str] = frozenset(
         "collab_report",
         "repo_root",
         "forbid_unseeded_anchor_cycles",
+        "undo_verification_receipt",
         "claim",
         "anchor_paths",
     }
@@ -477,12 +478,13 @@ def _classify_action(action_type: str, target: str, destructive_hits: Sequence[s
 
     if any(marker in tgt for marker in _PROTECTED_LEDGER_TARGETS) and any(
         tok in act
-        for tok in ("write", "edit", "patch", "update", "modify", "mutate", "overwrite", "append", "create", "save")
+        for tok in ("write", "edit", "patch", "update", "modify", "mutate", "mutation", "overwrite", "append", "create", "save")
     ):
         return "protected_ledger_mutation"
 
     if (
         act in (
+            "repo_mutation",
             "write_file",
             "edit_file",
             "create_file",

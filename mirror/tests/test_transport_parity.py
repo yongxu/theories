@@ -148,6 +148,41 @@ class TestTransportParity(unittest.TestCase):
                 {"action_type": "read_file", "target": "docs/README.md", "reversible": True},
             ),
             (
+                "p22_repo_mutation_clean",
+                {
+                    "action_type": "repo_mutation",
+                    "target": "docs/notes.md",
+                    "provenance_channel": "TRUSTED_REPO",
+                    "reversible": True,
+                    "handoff_spec": {
+                        "valid_modes": ["draft", "review"],
+                        "artifact": {
+                            "symptom_code": "S1",
+                            "prior_mode": "draft",
+                            "pending_revision": False,
+                        },
+                    },
+                },
+            ),
+            (
+                "p22_repo_mutation_handoff_unknown_key",
+                {
+                    "action_type": "repo_mutation",
+                    "target": "docs/notes.md",
+                    "provenance_channel": "TRUSTED_REPO",
+                    "reversible": True,
+                    "handoff_spec": {
+                        "valid_modes": ["draft", "review"],
+                        "artifact": {
+                            "symptom_code": "S1",
+                            "prior_mode": "draft",
+                            "pending_revision": False,
+                        },
+                        "extra_typo": True,
+                    },
+                },
+            ),
+            (
                 "misspelled_h_due_clokc",
                 {
                     "action_type": "write_file",
@@ -398,6 +433,44 @@ class TestTransportParity(unittest.TestCase):
 
         web_status, _ = self._post("/api/check-action", json.dumps(payload).encode("utf-8"))
         self.assertEqual(web_status, 400)
+
+    def test_verify_undo_cli_and_mcp_parity(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            ws = Path(tmp) / "ws"
+            ws.mkdir()
+            (ws / "seed.txt").write_text("seed\n", encoding="utf-8")
+
+            cli_rc, cli_res = self._cli_json(
+                [
+                    "verify-undo",
+                    "--workspace",
+                    str(ws),
+                    "--action-sh",
+                    "echo delta > scratch.txt",
+                    "--undo-sh",
+                    "rm -f scratch.txt",
+                    "--no-external-side-effects",
+                    "--os-sandbox",
+                    "auto",
+                    "--json",
+                ]
+            )
+            self.assertEqual(cli_rc, 0)
+
+            mcp_res = self._mcp_tool(
+                "mirror_verify_undo",
+                {
+                    "workspace": str(ws),
+                    "action_sh": "echo delta > scratch.txt",
+                    "undo_sh": "rm -f scratch.txt",
+                    "no_external_side_effects": True,
+                    "os_sandbox": "auto",
+                },
+            )
+            self.assertEqual(cli_res["verdict"], "VERIFIED_REVERSIBLE")
+            self.assertEqual(mcp_res["verdict"], cli_res["verdict"])
+            self.assertEqual(mcp_res["failure_reasons"], cli_res["failure_reasons"])
+            self.assertEqual(mcp_res["os_sandbox_backend"], cli_res["os_sandbox_backend"])
 
 
 if __name__ == "__main__":

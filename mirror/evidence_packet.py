@@ -23,6 +23,11 @@ from typing import Any, Mapping, Sequence
 
 from .freeze_locks import FreezeLockReport, sha256_file, verify_freeze_spec
 from .lean_obligations import validate_phi_export_decl
+from .receipt_adapters import (
+    NANODA_V3_BUNDLE_SCHEMA,
+    NANODA_V3_MODULE_SCHEMA,
+    validate_nanoda_v3_receipt,
+)
 from .second_checker import (
     SECOND_CHECKER_RECEIPT_SCHEMA,
     extract_lean_declaration_statement_sha256,
@@ -838,7 +843,56 @@ def acquire_formal_packet(
         if isinstance(raw_checker, str) and raw_checker.strip():
             checker_label = raw_checker.strip()
 
-        if receipt_schema != SECOND_CHECKER_RECEIPT_SCHEMA:
+        if receipt_schema in (NANODA_V3_MODULE_SCHEMA, NANODA_V3_BUNDLE_SCHEMA):
+            tools_obj = receipt_obj.get("tools")
+            if isinstance(tools_obj, dict) and isinstance(tools_obj.get("nanoda_bin"), str):
+                checker_label = tools_obj["nanoda_bin"].strip() or "nanoda_bin"
+            elif not checker_label:
+                checker_label = "nanoda_bin"
+            v3_res = validate_nanoda_v3_receipt(
+                receipt_obj,
+                repo_root=root,
+                expected_target=declaration,
+                require_zero_axioms=True,
+            )
+            axioms_observed = tuple(v3_res.get("observed_axioms") or ()) or phi_axioms
+            error_code = str(v3_res.get("reason_code") or "INVALID_RECEIPT_SCHEMA")
+            note = str(v3_res.get("detail") or "")
+            if error_code == "CALLER_DECLARED_DIGEST_CONSISTENT":
+                # Unsigned caller-supplied v3 receipt: strictly capped at DIGEST_CONSISTENT
+                # / caller_declared — NEVER LIVE_INDEPENDENTLY_RECHECKED or DING.
+                proof_standing = "DIGEST_CONSISTENT"
+                evidence = "caller_declared"
+                receipt_digest_valid = True
+                source_bound = True
+                export_bound = phi_valid is True
+                live_rechecked = False
+                coverage_gaps.append("UNSIGNED_CALLER_RECEIPT_NOT_LIVE_RECHECKED")
+            elif v3_res.get("tampered") is True:
+                proof_standing = "SUPPLIED_UNVERIFIED"
+                evidence = "conflict"
+                receipt_digest_valid = False
+                conflicts.append(SourceConflict(
+                    code=error_code,
+                    left_source="supplied_receipt",
+                    left_value=error_code,
+                    right_source="on_disk_or_bundle_digest",
+                    right_value="MISMATCH",
+                    detail=note,
+                ))
+            elif error_code in (
+                "UNPERMITTED_OBSERVED_AXIOM",
+                "RECEIPT_STATUS_NOT_PASS",
+                "TARGET_MODULE_MISMATCH",
+            ):
+                proof_standing = str(v3_res.get("proof_standing") or "SUPPLIED_UNVERIFIED")
+                evidence = "conflict"
+                receipt_digest_valid = False
+            else:
+                proof_standing = "SUPPLIED_UNVERIFIED"
+                evidence = "unverified"
+                receipt_digest_valid = False
+        elif receipt_schema != SECOND_CHECKER_RECEIPT_SCHEMA:
             error_code = "INVALID_RECEIPT_SCHEMA"
             note = "Supplied receipt object lacks canonical second-checker receipt schema."
             proof_standing = "SUPPLIED_UNVERIFIED"

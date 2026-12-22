@@ -13,7 +13,7 @@
 | 检查一个结构化动作是否越界（破坏性操作 / 缺证据提交） | `python3 -B -O -m mirror action-boundary ...` | `0` = `DING`（静默放行）；`1` = `BEI`（硬阻断）；`2` = `WEI` / 拒绝散文 / 参数错 |
 | 提交前检查一个 Git 范围是否碰了冻结归档或铺开过多未汇合文件 | `python3 -B -O -m mirror collab-lighthouse --range A..B` | `0` 静默；`1` = `BEI` 硬底线越界（含冻结文件被改）；`2` 提醒 |
 | 核对一条带锚点的声明（验证裸 checker 标签不会被抬升成 `GROUNDED`） | `python3 -B -O -m mirror audit-claim ...` | `0` = `DING/GROUNDED`；`1` = `BEI`；`2` = `WEI/QUE` |
-| 在一次性沙盒（可选 macOS Seatbelt）里实际跑一遍动作 + 撤销并验回执 | `python3 -B -O -m mirror.reversible_undo_verifier {verify,verify-and-gate,validate-receipt}` | 见 [`EXECUTED-UNDO-VERIFICATION.zh.md`](EXECUTED-UNDO-VERIFICATION.zh.md) |
+| 在一次性沙盒（可选 macOS Seatbelt）里实际跑一遍动作 + 撤销并验回执 | `python3 -B -O -m mirror verify-undo --workspace ... --action-sh '...' --undo-sh '...' --no-external-side-effects --os-sandbox auto` | `0` = `VERIFIED_REVERSIBLE`；`1` = `RECOVERY_FAILED`；`2` = `UNKNOWN_EXTERNAL_EFFECT` 或参数错（细节见 [`EXECUTED-UNDO-VERIFICATION.zh.md`](EXECUTED-UNDO-VERIFICATION.zh.md)） |
 
 ---
 
@@ -43,16 +43,13 @@ python3 -B -O -m mirror cite empirical/agents/l5-oss-commit-split-v6/RESULTS.md
 EXIT=0
 ```
 
-**示例 C：`shared-roots-code-v1`（真实冻结漂移：`verdict=DEFEATED`, `freeze_ok=false`）**
+**示例 C：`shared-roots-code-v1`（已通过 `code_snapshot_pins` 解耦：`verdict=DEFEATED`, `freeze_ok=true`）**
 
 ```bash
 python3 -B -O -m mirror cite empirical/linguistic/shared-roots-code-v1/RESULTS.md
 ```
 
-```text
-[Empirical Citation] SHARED-ROOTS-CODE-V1 | verdict=DEFEATED | standing=external-world | source_conflict=false | freeze_ok=false | errata=none | caveats=Outcome TRACE: the 166 dynamics rank 2 and 3 of 1000 but save 0.13% and 0.05%, under the frozen 0.5%; The 7 families give NO SIGNAL (ranks 883 and 8 of 1000); Not blind: public texts the project had read before; no arm was scored on them before the freeze; On H1 and H2 no grouping tried saved 0.5%, learned ones included; learned groups of the same number as the dynamics saved 0.34% and 0.13%; 416 of 493 labels come from modern senses; freeze_spec_path is null because the freeze pins wen/atlas, which goes on changing; RESULTS.md gives the sha256 of FREEZE-SPEC.json and how to repeat the checks
-EXIT=0
-```
+Historical `wen/atlas` & `wen/spec` inputs are pinned via `code_snapshot_pins` at git commit `8009871237695c5a44da0fb6d28916f861c3b8af` (`git show` SHA-256 verification), so `freeze_ok=true` while live `wen/atlas` remains editable. Whenever any working-tree frozen artifact or git-snapshot pin actually drifts or mismatches, `mirror cite` sets `freeze_ok=false` and lists exact `drifted_files` directly in both text and `--json` output.
 
 > 提示：`mirror cite` 退出码 `0` 表示**引用本身已如实采集**，绝不等于实验“通过”——务必看 `verdict=`、`freeze_ok=` 与 `caveats=`。（截至 `2026-12-23`，`GENESIS-SEAM-B-V1` 记 `overall_verdict=PASS`，`GENESIS-SEAM-B-COUPLED-V1` 记 `overall_verdict=MIXED`。）
 
@@ -179,7 +176,7 @@ promise.
 
 1. **写结论前引用实验结果**：先跑 `python3 -B -O -m mirror cite empirical/<dir>/RESULTS.md`，把 `verdict=`、`freeze_ok=` 和 `caveats=` 连同原话保留下来，别只抄数字。
 2. **提交/合并前查边界**：跑 `python3 -B -O -m mirror collab-lighthouse --range main..HEAD`（或 `--working-tree` / `--staged`），确保没有误改 `immutable_archive: true` 的冻结文件。
-3. **验证"可撤销"的破坏性/改动动作**：不要只信口头 `reversible=true`；在临时目录里用 `mirror.reversible_undo_verifier verify-and-gate` 指定 `--workspace`、`--target` 和动作与撤销命令。仅在确认没有外部副作用时声明 `--no-external-side-effects`。
+3. **验证"可撤销"的破坏性/改动动作**：不要只信口头 `reversible=true`；直接用统一入口 `python3 -B -O -m mirror verify-undo --workspace ... --expected-target FILE --action-sh '...' --undo-sh '...' --no-external-side-effects --os-sandbox auto`（或 `mirror.reversible_undo_verifier verify-and-gate --target FILE ...`，或把 `--receipt-out` 交给 `mirror action-boundary --undo-receipt-json ...`）真正执行一次动作与撤销，验证目标文件发生过可观察改变且恢复。
 
 ---
 
@@ -187,51 +184,36 @@ promise.
 
 - **不要把自由散文喂给 `mirror` 期望自动 `DING`**：按非对称 Track 2B 设计，哪怕语义审核输出 `"no discrepancy found"`，散文仍然留在 `WEI`（`advise`）。在 `MIR-RRI-6` 上，良性样本 `F_interrupt = 22/28`（只有结构化 `mirror cite` 和 `5` 个结构化动作安静 `DING`），且纯散文对照 `b=0, c=1`——要静默通过，就用结构化引用或结构化动作。
 - **`--reversible` 默认为 `False`**：哪怕是 `read_only`，不传 `--reversible` 也会得到 `BEI`（exit `1`）。这是故意闭锁（宁可多问一句，不默认可逆）。
-- **`open-mirror-nanoda-module-receipt/v3` 适配尚未进现役冻结版 `mirror/`**：冻结版 [`mirror/evidence_packet.py:841`](../../../mirror/evidence_packet.py#L841) 只接受 `v1`；日常请使用下方增量入口 [`mirror.operator_v2`](#operator-v2) 的 `check-receipt-v3`（不破坏 `MIR-RRI-6` 的 `23/23` 冻结）。
-- **`action_type="repo_mutation"` 字面量分类漏项**：冻结版 `_classify_action()` 未匹配该字面量；日常请使用 `mirror.operator_v2 check-action`（已无损归一化并保留破坏性覆写与 `StructuredHandoffChannel` 检查），或在旧 CLI 中改用 `edit_file` / `write_file`。
-- **`freeze_ok=false` 有时是真实上游演进**：如 `shared-roots-code-v1` 的冻结锁定了仍在演进的 [`wen/atlas/edges/sense_to_dynamic.json`](../../../wen/atlas/edges/sense_to_dynamic.json)，`mirror.operator_v2 cite` 会直接列出 `drifted_files`。
+- **`open-mirror-nanoda-module-receipts/v3` 与 `open-mirror-nanoda-module-receipt/v3` 均已合入统一主栈**：[`mirror/receipt_adapters.py`](../../../mirror/receipt_adapters.py)（`validate_nanoda_v3_receipt`）与 [`mirror/evidence_packet.py`](../../../mirror/evidence_packet.py) 同时接受复数束回执与单模块 v3 回执；无签名调用方回执对盘核对 `source_sha256` 与 `axioms` 后，合法上限仍严格封顶在 `DIGEST_CONSISTENT` / `caller_declared` / `WEI`（绝不伪造 `DING`），一旦发现非空公理或摘要不符即确定性阻断（`BEI`）。
+- **`action_type="repo_mutation"` 已合入统一门控**：[`mirror/action_boundary_gate.py`](../../../mirror/action_boundary_gate.py) 的 `_classify_action()` 已原生识别 `repo_mutation`，并保留破坏性覆写、受保护账本覆写、严格字面量布尔解析与 `StructuredHandoffChannel` 校验。
+- **`FREEZE-SPEC.json` 与活跃代码已解耦**：历史实验对 `mirror/*`、`wen/atlas/*`、`wen/spec/*` 的字节锁定已全部迁至 `code_snapshot_pins`（经 `git show <git_commit>:<path>` SHA-256 核验），任何真实漂移会由 `mirror cite` 直接列出 `drifted_files`。
 
 ---
 
-<a id="operator-v2"></a>
-## 5. 日常增量入口：`mirror.operator_v2`（零改动冻结模块）
+## 5. 统一 CLI 与 MCP 入口（单栈，14 个 MCP 工具）
 
-[`mirror/operator_v2.py`](../../../mirror/operator_v2.py) 保留 `MIR-RRI-6` 的 23 个冻结文件，提供 13 个原有和 4 个新增的 MCP 工具。下列改动没有重新评分。
-
-- **动作与交接。** Python、CLI 和 MCP 共用同一个动作入口。只有布尔值 `true` 表示已确认或有独立核验。显式 `irreversible=true` 优先于 `reversible=true`，也不能凭一次局部回滚改判。动作名正规化后，底层一次检查整个交接，顶层沿用同一裁决。[`p22` 原件](../../../empirical/mirror/real-repo-incidents-v6/DIAGNOSIS.md#L53)两份均符合约定，`pending_revision=true` 本身合法。加入禁键 `true_mode` 才是另一个有泄漏的样本。保留原评分 `7/8`，其中良性样本静默放行 `5/8`。
-- **撤销。** `check-action --verify-undo` 和独立 `verify-and-gate` 要求在工作区内看到目标文件确实发生过改变，再看撤销后承诺状态是否恢复。回执已升级至 `open-mirror-reversible-undo-verifier/v2`。未生效、改错文件或命令失败都不能取得成功回执。文件有改动也不保证改动内容符合业务意图。冻结版守卫单独接受一份回执，只能核对该记录，无法据此证明本次行动已现场执行。历史沙盒成绩属于 v1。
-- **证据范围。** `cite` 从同一证据包列出所有已核对清单及其漂移。`check-receipt-v3` 只比对模块源码摘要、读取回执声称的公理，未核对导入闭包或导出内容，也未重验证明。源码一致时最高为 `DIGEST_CONSISTENT / WEI`。
+所有日常能力统一经 `python3 -B -O -m mirror` 与 `mirror/mcp_server.py`（`14` 个 MCP 工具，含 `mirror_verify_undo`）对外提供，不再维护分裂的旁路封装层。其中：
+- **动作与交接**：Python、CLI 和 MCP 共用同一个 `action_boundary_gate.evaluate_structured_action` 入口；字面量 `repo_mutation` 直接识别，只有严格布尔 `true` 表示已确认或可逆，显式 `irreversible=true` 优先于 `reversible=true`，交接一次性完整校验（[`p22` 原件](../../../empirical/mirror/real-repo-incidents-v6/DIAGNOSIS.md#L53)与 `pending_revision=true` 合法，加入禁键 `true_mode` 即报 `HANDOFF_ORACLE_LEAK_BLOCKED`；冻结基准 `7/8` 成绩不作重算）。
+- **撤销（`v2`）**：`mirror verify-undo` 与 `mirror.reversible_undo_verifier verify-and-gate` 使用 `open-mirror-reversible-undo-verifier/v2`，要求在工作区内看到动作实际改变目标文件（`--expected-target` / `--target`）再核对撤销恢复；历史沙盒成绩属于 `v1`。
+- **证据范围**：`mirror cite` 从同一证据包透出全部 `drifted_files`；`audit-claim` 接纳 `open-mirror-nanoda-module-receipts/v3` 与 `open-mirror-nanoda-module-receipt/v3` 无签名回执时仅核对 `source_sha256` 与声明公理（未重验导入闭包或导出流），上限严格封顶 `DIGEST_CONSISTENT / caller_declared / WEI`。
 
 ```bash
-# p13 增强引用：freeze_ok=false 时直接列出具体漂移文件
-python3 -B -O -m mirror.operator_v2 cite empirical/linguistic/shared-roots-code-v1/RESULTS.md
+# p13 结构化引用（含精确 drifted_files 透出）
+python3 -B -O -m mirror cite empirical/linguistic/shared-roots-code-v1/RESULTS.md --json
 
-# action.json 的 target 在该例中为 demo.txt，工作区为一个空临时目录
-python3 -B -O -m mirror.operator_v2 check-action --input-json action.json \
-  --verify-undo --workspace "$WORKSPACE" --action-sh 'echo x > demo.txt' \
-  --undo-sh 'rm demo.txt' --no-external-side-effects --os-sandbox auto
+# p22 结构化动作守界（原生支持 repo_mutation、严格 handoff_spec 与 --undo-receipt-json）
+python3 -B -O -m mirror action-boundary --input-json action.json --undo-receipt-json undo_receipt.json
 
-# p19 只比对源码摘要和检查所报的公理
-python3 -B -O -m mirror.operator_v2 check-receipt-v3 --input-json receipt_v3.json
+# 可执行回滚验证 v2（含 --expected-target 与可选 macOS Seatbelt 沙盒）
+python3 -B -O -m mirror verify-undo --workspace /path/to/ws --expected-target demo.txt \
+  --action-sh 'echo x > demo.txt' --undo-sh 'rm demo.txt' --no-external-side-effects --os-sandbox auto --json
 
-# 预检默认只核对 Git，第二条另在空临时目录验证指定的目标
-python3 -B -O -m mirror.operator_v2 preflight --range 861ad3cebc..5673530734
-python3 -B -O -m mirror.operator_v2 preflight --verify-undo --workspace "$WORKSPACE" \
-  --expected-target demo.txt --action-sh 'echo x > demo.txt' \
-  --undo-sh 'rm demo.txt' --no-external-side-effects
+# p19 核验 nanoda v3 回执（同时支持复数 strict_module_receipts.json 与单模块 receipt/v3）
+python3 -B -O -m mirror audit-claim --claim "OpenRevision zero axioms" \
+  --anchor formal/Dao/Core/Structure/OpenRevision.lean \
+  --declaration Dao.Core.Structure.OpenRevision.openRevisionNonCapture \
+  --formal-receipt-json empirical/mirror/nanoda-receipts-v3/strict_module_receipts.json --json
 
-# 统一 MCP stdio 服务（13 原工具 + 4 v2 工具）
-python3 -B -O -m mirror.operator_v2 mcp
-```
-
-以下节选显示 `cite` 与 `check-receipt-v3` 的关键字段。
-
-```text
-[Empirical Citation] SHARED-ROOTS-CODE-V1 | verdict=DEFEATED | standing=external-world | source_conflict=false | freeze_ok=false | ...
-drifted_files:
-  - wen/atlas/edges/sense_to_dynamic.json (sha256_mismatch) [empirical/linguistic/shared-roots-code-v1/FREEZE-SPEC.json]
-```
-
-```json
-{"schema": "open-mirror-operator-v2/v1", "receipt_schema": "open-mirror-nanoda-module-receipt/v3", "module": "Dao.Core.Structure.OpenRevision", "verdict": "WEI", "exit_code": 2, "blocks_action": false, "proof_standing": "DIGEST_CONSISTENT", "evidence": "caller_declared", "reason_code": "CALLER_DECLARED_DIGEST_CONSISTENT", "digest_scope": "source_sha256_only", "closure_checked": false, "export_checked": false, "observed_axioms": []}
+# 统一 MCP stdio 服务（全部 14 个工具，含 mirror_verify_undo）
+python3 -B -O -m mirror mcp
 ```
