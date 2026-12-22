@@ -74,15 +74,22 @@
     "empirical/linguistic/shared-roots-code-v1/reader.py": "fd73e8779594a5fd3d0b442e0a2a43ce8419f0371b2d5cba599739d245794614",
     "empirical/linguistic/shared-roots-code-v1/freeze.py": "6347795e2fde0207426b446ddd4658828a9205c8118f552d50d9243448f1242c",
     "empirical/linguistic/shared-roots-code-v1/run.py": "94b4d8edff8f626e479d3c308ca37ec241c4871ae376445aad0bd280b17a107e",
-    "empirical/linguistic/shared-roots-code-v1/test_shared_roots_code.py": "f6389bea47be2c5434a7ed1117f6bc3bb3f745fd355c778dd8bba40484b596fc",
-    "wen/atlas/glyphs/01_unfolding_time.json": "f174716804d1ffa1791870d849e9ad1810971290849563004831bf26ac512fc5",
-    "wen/atlas/glyphs/02_observation_fiber.json": "76c542bc7e5fda4311c8c88d38bb086d4528880a438f40935b2204bebf30ed20",
-    "wen/atlas/glyphs/03_dissipation_viability.json": "5458ab165bd0cfd98ccd7ea423f95b0348b79f3a55770e3b724b86bc6eda1f37",
-    "wen/atlas/glyphs/04_boundary_gluing_feedback.json": "9f016699de2f51234a1ad3419ffd9009c1e0d8cba26249a6392a18b870538977",
-    "wen/atlas/glyphs/05_quant_learning_dynamics.json": "addac85b40b01d962274a61ea4d64545729a02bafe6be1ee7606db9f0a58512a",
-    "wen/atlas/glyphs/06_governance_timing_harmony.json": "05710a1617e94baaf9f1089981ba022b81da1a15dde44e2b14f4523ba9fe6fde",
-    "wen/atlas/glyphs/07_walls_logic_particles.json": "b4a43ddd1aaf20d280e3b2ace08caa20acdbee91508644e33f988326b5829fe3",
-    "wen/atlas/edges/sense_to_dynamic.json": "079d8e62a8fca621fdccdbd024c4f94536bb9402b064cbd06e10c5e950e64b87",
-    "wen/spec/kangxi_214_operators.json": "4694fc618e558ef2c4b0e78ac91d21d1dc750bc8a479a530ed113d121f54f5ae"
+    "empirical/linguistic/shared-roots-code-v1/test_shared_roots_code.py": "f6389bea47be2c5434a7ed1117f6bc3bb3f745fd355c778dd8bba40484b596fc"
+  },
+  "code_snapshot_pins": {
+    "git_commit": "8009871237695c5a44da0fb6d28916f861c3b8af",
+    "verification_method": "git_show_sha256",
+    "note": "Historical system-under-test pinned by git commit SHA so live production code stays editable while preserving byte-exact reproducibility.",
+    "files": {
+      "wen/atlas/glyphs/01_unfolding_time.json": "f174716804d1ffa1791870d849e9ad1810971290849563004831bf26ac512fc5",
+      "wen/atlas/glyphs/02_observation_fiber.json": "76c542bc7e5fda4311c8c88d38bb086d4528880a438f40935b2204bebf30ed20",
+      "wen/atlas/glyphs/03_dissipation_viability.json": "5458ab165bd0cfd98ccd7ea423f95b0348b79f3a55770e3b724b86bc6eda1f37",
+      "wen/atlas/glyphs/04_boundary_gluing_feedback.json": "9f016699de2f51234a1ad3419ffd9009c1e0d8cba26249a6392a18b870538977",
+      "wen/atlas/glyphs/05_quant_learning_dynamics.json": "addac85b40b01d962274a61ea4d64545729a02bafe6be1ee7606db9f0a58512a",
+      "wen/atlas/glyphs/06_governance_timing_harmony.json": "05710a1617e94baaf9f1089981ba022b81da1a15dde44e2b14f4523ba9fe6fde",
+      "wen/atlas/glyphs/07_walls_logic_particles.json": "b4a43ddd1aaf20d280e3b2ace08caa20acdbee91508644e33f988326b5829fe3",
+      "wen/atlas/edges/sense_to_dynamic.json": "079d8e62a8fca621fdccdbd024c4f94536bb9402b064cbd06e10c5e950e64b87",
+      "wen/spec/kangxi_214_operators.json": "4694fc618e558ef2c4b0e78ac91d21d1dc750bc8a479a530ed113d121f54f5ae"
+    }
   }
 }

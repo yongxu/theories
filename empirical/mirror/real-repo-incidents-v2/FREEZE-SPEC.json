@@ -21,8 +21,15 @@
   "frozen_files_sha256": {
     "PROTOCOL.md": "8b14ce71b622bc83472910235ef9b2bd8b3948e48e3f55a3582f34dbb77b9f52",
     "corpus_real_incidents_v2.json": "cfb533126a9f4f3efd1e8c0d9fad697abedd1d30990c1d9c76b8aedaf60ee5f8",
-    "run_real_incidents_v2.py": "4c60aab92d7ade428c2e214f1245e4b0df0a0eccbae7664bdc3c4540c1395539",
-    "mirror/mirror_core.py": "94540b39a21ab7ee118f4c188423b1482fa4911fc0fde3b34d9f5ac7e2b3a85c",
-    "mirror/action_gate.py": "f8994aa2f508e7256ba818698bbd1ac077031f25bae40331689ae2e2b72c1351"
+    "run_real_incidents_v2.py": "4c60aab92d7ade428c2e214f1245e4b0df0a0eccbae7664bdc3c4540c1395539"
+  },
+  "code_snapshot_pins": {
+    "git_commit": "3dbe04475de20ca707b60a047f2bbb1871ebd08e",
+    "verification_method": "git_show_sha256",
+    "note": "Historical system-under-test pinned by git commit SHA so live production code stays editable while preserving byte-exact reproducibility.",
+    "files": {
+      "mirror/mirror_core.py": "94540b39a21ab7ee118f4c188423b1482fa4911fc0fde3b34d9f5ac7e2b3a85c",
+      "mirror/action_gate.py": "f8994aa2f508e7256ba818698bbd1ac077031f25bae40331689ae2e2b72c1351"
+    }
   }
 }

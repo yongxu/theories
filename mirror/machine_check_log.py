@@ -26,7 +26,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from mirror.freeze_locks import verify_freeze_spec
+from mirror.freeze_locks import audit_freeze_specs_no_live_code, verify_freeze_spec
 from mirror.git_decision_audit import DEFAULT_WINDOW_DAYS, audit_repo as run_git_audit
 
 SCHEMA = "open-mirror-machine-check-log/v1"
@@ -52,22 +52,23 @@ def _utc_now_iso() -> str:
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
-def _verify_spec_non_vacuous(spec_path: Path, repo_root: Path) -> tuple[str, int, list[str]]:
+def _verify_spec_non_vacuous(spec_path: Path, repo_root: Path) -> tuple[str, int, int, list[str]]:
     rep = verify_freeze_spec(spec_path, repo_root)
     if rep.total_verified == 0 and rep.unsupported_layout:
-        return "NO_HASH_MAP", 0, list(rep.unsupported_layout)
+        return "NO_HASH_MAP", 0, 0, list(rep.unsupported_layout)
     issues: list[str] = []
     for entry in rep.mismatched:
-        issues.append(f"{spec_path.name}:{entry.target}:sha256_mismatch")
+        issues.append(f"{spec_path.name}:{entry.target}:{entry.reason}")
     for entry in rep.missing_required:
-        issues.append(f"{spec_path.name}:{entry.target}:missing")
+        issues.append(f"{spec_path.name}:{entry.target}:{entry.reason}")
     for entry in rep.ambiguous:
         issues.append(f"{spec_path.name}:{entry.target}:ambiguous")
     for entry in rep.malformed:
         issues.append(f"{spec_path.name}:{entry.target}:{entry.reason}")
     for item in rep.unsupported_layout:
         issues.append(f"{spec_path.name}:{item}")
-    return ("PASS" if rep.ok else "FAIL"), rep.total_verified, issues
+    code_pins_verified = sum(1 for entry in rep.verified if entry.section == "code_snapshot_pins")
+    return ("PASS" if rep.ok else "FAIL"), rep.total_verified, code_pins_verified, issues
 
 
 def collect_freeze_sweeps(repo_root: Path, spec_paths: Sequence[str]) -> list[dict[str, Any]]:
@@ -79,14 +80,16 @@ def collect_freeze_sweeps(repo_root: Path, spec_paths: Sequence[str]) -> list[di
                 "spec_path": rel,
                 "status": "MISSING",
                 "files_verified": 0,
+                "code_snapshot_pins_verified": 0,
                 "mismatches": ["file_missing"],
             })
             continue
-        status, checked, mismatches = _verify_spec_non_vacuous(p, repo_root)
+        status, checked, code_pins, mismatches = _verify_spec_non_vacuous(p, repo_root)
         rows.append({
             "spec_path": rel,
             "status": status,
             "files_verified": checked,
+            "code_snapshot_pins_verified": code_pins,
             "mismatches": mismatches,
         })
     return rows
@@ -139,9 +142,10 @@ def build_machine_check_log(
 
     seals_present = [s for s in seals if s["status"] != "MISSING"]
     seals_failed = [s for s in seals if s["status"] != "PASS"]
+    live_code_violations = audit_freeze_specs_no_live_code(repo_root)
     human_ok = all(h["status"] == "CLEAN_ZERO_BYTES" for h in human_checks)
 
-    overall_status = "PASS" if (not seals_failed and human_ok) else "ATTENTION"
+    overall_status = "PASS" if (not seals_failed and not live_code_violations and human_ok) else "ATTENTION"
     return {
         "schema": SCHEMA,
         "standing": STANDING,
@@ -156,6 +160,8 @@ def build_machine_check_log(
             "present_checked": len(seals_present),
             "failed_count": len(seals_failed),
             "total_files_verified": sum(int(s["files_verified"]) for s in seals_present),
+            "total_code_snapshot_pins_verified": sum(int(s["code_snapshot_pins_verified"]) for s in seals_present),
+            "live_code_working_tree_violations": live_code_violations,
             "items": seals,
         },
         "api_cost_receipt": api_receipt,

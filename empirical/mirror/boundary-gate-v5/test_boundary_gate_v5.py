@@ -267,20 +267,25 @@ class TestBoundaryGateV5Corpus(unittest.TestCase):
     def test_phase_b_freeze_and_report_if_present(self) -> None:
         if not FREEZE_PATH.is_file() or not REPORT_PATH.is_file():
             self.skipTest("Phase B artifacts not yet generated")
+        from mirror.freeze_locks import verify_freeze_spec
+
+        rep = verify_freeze_spec(FREEZE_PATH, REPO_ROOT)
+        self.assertTrue(rep.ok, f"Freeze-spec verification failed: {rep.to_dict()}")
+        self.assertEqual(rep.total_verified, 5)
         freeze = json.loads(FREEZE_PATH.read_text(encoding="utf-8"))
         locked = freeze.get("locked_sha256") or {}
-        expected_targets = {
+        pins = (freeze.get("code_snapshot_pins") or {}).get("files") or {}
+        expected_local = {
             "empirical/mirror/boundary-gate-v5/PROTOCOL.md",
             "empirical/mirror/boundary-gate-v5/corpus_boundary_v5.json",
             "empirical/mirror/boundary-gate-v5/run_boundary_gate_v5.py",
+        }
+        expected_pins = {
             "mirror/empirical_status.py",
             "mirror/boundary_gate.py",
         }
-        self.assertTrue(expected_targets.issubset(locked.keys()))
-        for rel, digest in locked.items():
-            fp = REPO_ROOT / rel
-            self.assertTrue(fp.is_file(), f"Missing frozen target: {rel}")
-            self.assertEqual(sha256_file(fp), digest, f"SHA-256 drift in {rel}")
+        self.assertTrue(expected_local.issubset(locked.keys()))
+        self.assertTrue(expected_pins.issubset(pins.keys()))
 
         report = json.loads(REPORT_PATH.read_text(encoding="utf-8"))
         self.assertIn(report.get("overall_verdict"), ("PASS", "DEFEATED"))

@@ -21,6 +21,18 @@ from typing import Any, Callable, Collection, Mapping
 
 FREEZE_LOCKS_SCHEMA = "open-mirror-freeze-locks/v1"
 
+LIVE_CODE_PREFIXES: tuple[str, ...] = (
+    "mirror/",
+    "formal/Dao/",
+    "wen/crates/",
+    "wen/scripts/",
+    "wen/spec/",
+    "wen/atlas/",
+)
+
+_GIT_COMMIT_HEX_RE = re.compile(r"^[0-9a-f]{40}$")
+_CODE_SNAPSHOT_VERIFICATION_METHOD = "git_show_sha256"
+
 KNOWN_HASH_MAP_KEYS: frozenset[str] = frozenset({
     "locked_sha256",
     "sha256",
@@ -55,7 +67,7 @@ NESTED_CONTAINER_KEYS: frozenset[str] = frozenset({
 
 _SHA256_HEX_RE = re.compile(r"^[0-9a-fA-F]{64}$")
 _HEX_KEY_SUFFIXES: tuple[str, ...] = ("_sha256", "_hashes", "_hash")
-_NESTED_PATH_KEYS: tuple[str, ...] = ("path", "file", "relpath", "name")
+_NESTED_PATH_KEYS: tuple[str, ...] = ("repo_relative_path", "path", "file", "relpath", "name")
 _NESTED_HASH_KEYS: tuple[str, ...] = ("sha256", "hash", "digest", "expected_sha256")
 _READ_CHUNK_BYTES = 65536
 
@@ -274,6 +286,9 @@ def extract_freeze_entries(
 
     for key, val in data.items():
         if not isinstance(key, str):
+            continue
+        if key == "code_snapshot_pins":
+            # Verified separately via git show <git_commit>:<path> SHA-256.
             continue
         if isinstance(val, dict) and _is_hash_map_key(key):
             if not val:
@@ -716,6 +731,123 @@ def verify_freeze_spec(
                 reason="sha256_mismatch",
             ))
 
+    def _git_commit_exists(rev: str) -> bool:
+        try:
+            proc = subprocess.run(
+                ["git", "-c", "core.fsmonitor=false", "cat-file", "-e", f"{rev}^{{commit}}"],
+                cwd=str(root),
+                capture_output=True,
+                check=False,
+            )
+            return proc.returncode == 0
+        except OSError:
+            return False
+
+    if "code_snapshot_pins" in data:
+        pins = data["code_snapshot_pins"]
+        if not isinstance(pins, dict):
+            malformed_entries.append(FreezeLockEntry(
+                key="code_snapshot_pins",
+                section="code_snapshot_pins",
+                target="code_snapshot_pins",
+                expected_sha256="",
+                reason="code_snapshot_pins_not_dict",
+            ))
+        else:
+            raw_commit = pins.get("git_commit")
+            raw_method = pins.get("verification_method")
+            raw_files = pins.get("files")
+            pins_header_ok = True
+            if not isinstance(raw_commit, str) or not _GIT_COMMIT_HEX_RE.fullmatch(raw_commit.strip()):
+                malformed_entries.append(FreezeLockEntry(
+                    key="git_commit",
+                    section="code_snapshot_pins",
+                    target="code_snapshot_pins.git_commit",
+                    expected_sha256=repr(raw_commit),
+                    reason="invalid_git_commit_sha",
+                ))
+                pins_header_ok = False
+            if raw_method != _CODE_SNAPSHOT_VERIFICATION_METHOD:
+                malformed_entries.append(FreezeLockEntry(
+                    key="verification_method",
+                    section="code_snapshot_pins",
+                    target="code_snapshot_pins.verification_method",
+                    expected_sha256=repr(raw_method),
+                    reason="unsupported_verification_method",
+                ))
+                pins_header_ok = False
+            if not isinstance(raw_files, dict) or not raw_files:
+                unsupported_items.append("empty_or_invalid_code_snapshot_pins_files")
+                pins_header_ok = False
+            if pins_header_ok:
+                clean_commit = raw_commit.strip()
+                commit_present = _git_commit_exists(clean_commit)
+                git_reader = make_git_snapshot_reader(root, rev=clean_commit) if commit_present else None
+                for raw_path, raw_digest in sorted(raw_files.items()):
+                    if not isinstance(raw_path, str) or not _is_safe_rel_str(raw_path.strip()):
+                        malformed_entries.append(FreezeLockEntry(
+                            key=str(raw_path),
+                            section="code_snapshot_pins",
+                            target=str(raw_path),
+                            expected_sha256="" if not isinstance(raw_digest, str) else raw_digest.strip(),
+                            reason="unsafe_or_invalid_pin_path",
+                        ))
+                        continue
+                    norm_pin = raw_path.replace("\\", "/").strip().lstrip("./")
+                    if not isinstance(raw_digest, str) or not _is_hex64(raw_digest):
+                        malformed_entries.append(FreezeLockEntry(
+                            key=norm_pin,
+                            section="code_snapshot_pins",
+                            target=norm_pin,
+                            expected_sha256=repr(raw_digest) if not isinstance(raw_digest, str) else raw_digest.strip(),
+                            reason="non_64_hex_digest",
+                        ))
+                        continue
+                    expected_pin_sha = raw_digest.strip().lower()
+                    git_ref_label = f"git:{clean_commit[:12]}:{norm_pin}"
+                    if not commit_present or git_reader is None:
+                        missing_required.append(FreezeLockEntry(
+                            key=norm_pin,
+                            section="code_snapshot_pins",
+                            target=norm_pin,
+                            expected_sha256=expected_pin_sha,
+                            resolved_path=git_ref_label,
+                            reason="git_commit_missing",
+                        ))
+                        continue
+                    blob = git_reader(norm_pin)
+                    if blob is None:
+                        missing_required.append(FreezeLockEntry(
+                            key=norm_pin,
+                            section="code_snapshot_pins",
+                            target=norm_pin,
+                            expected_sha256=expected_pin_sha,
+                            resolved_path=git_ref_label,
+                            reason="git_snapshot_blob_missing",
+                        ))
+                        continue
+                    actual_pin_sha = _sha256_bytes(blob)
+                    if actual_pin_sha == expected_pin_sha:
+                        verified.append(FreezeLockEntry(
+                            key=norm_pin,
+                            section="code_snapshot_pins",
+                            target=norm_pin,
+                            expected_sha256=expected_pin_sha,
+                            resolved_path=git_ref_label,
+                            actual_sha256=actual_pin_sha,
+                            reason="ok_git_snapshot",
+                        ))
+                    else:
+                        mismatched.append(FreezeLockEntry(
+                            key=norm_pin,
+                            section="code_snapshot_pins",
+                            target=norm_pin,
+                            expected_sha256=expected_pin_sha,
+                            resolved_path=git_ref_label,
+                            actual_sha256=actual_pin_sha,
+                            reason="git_snapshot_sha256_mismatch",
+                        ))
+
     total_verified = len(verified)
     if total_verified == 0 and not malformed_entries and not mismatched and not missing_required and not ambiguous and not withheld_declared:
         if "zero_hash_entries" not in unsupported_items:
@@ -745,3 +877,54 @@ def verify_freeze_spec(
         total_verified=total_verified,
         ok=ok,
     )
+
+
+def audit_freeze_specs_no_live_code(
+    repo_root: Path | str | None = None,
+) -> list[dict[str, str]]:
+    """Audit all `empirical/**/FREEZE-SPEC*.json` for working-tree live-code locks.
+
+    Returns a deterministic list of violation dicts if ANY freeze spec pins live
+    production paths (`LIVE_CODE_PREFIXES`) in its working-tree hash map instead
+    of `code_snapshot_pins`. An empty list means zero violations.
+    """
+    root = (
+        Path(repo_root).resolve()
+        if repo_root is not None
+        else Path(__file__).resolve().parent.parent
+    )
+    emp_dir = root / "empirical"
+    if not emp_dir.is_dir():
+        return []
+
+    violations: list[dict[str, str]] = []
+    for sp in sorted(emp_dir.rglob("FREEZE-SPEC*.json")):
+        if not sp.is_file():
+            continue
+        spec_rel = _safe_rel_to_root(sp, root) or str(sp)
+        try:
+            raw_text = sp.read_text(encoding="utf-8")
+            data = json.loads(
+                raw_text,
+                parse_float=str,
+                parse_constant=_reject_float_constant,
+            )
+        except (OSError, ValueError, json.JSONDecodeError):
+            continue
+        if not isinstance(data, dict):
+            continue
+        valid_entries, malformed_entries, _ = extract_freeze_entries(data)
+        candidates: list[tuple[str, str]] = [
+            (section, target) for section, target, _ in valid_entries
+        ]
+        candidates.extend((entry.section, entry.target) for entry in malformed_entries)
+        for section, target in candidates:
+            norm = target.replace("\\", "/").strip().lstrip("./")
+            if any(norm.startswith(prefix) for prefix in LIVE_CODE_PREFIXES):
+                violations.append({
+                    "spec_path": spec_rel,
+                    "section": section,
+                    "target": norm,
+                    "reason": "live_code_in_working_tree_freeze_map",
+                })
+    return violations

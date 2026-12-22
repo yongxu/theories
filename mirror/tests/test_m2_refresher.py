@@ -105,17 +105,17 @@ class M2RefresherHygieneAndFreezeTests(unittest.TestCase):
             self.assertEqual(long_lines, [], f"Line > 100 chars in {path}: {long_lines}")
 
     def test_frozen_mirror_core_and_action_gate_untouched(self) -> None:
+        from mirror.freeze_locks import verify_freeze_spec
+
         freeze_path = (
             REPO_ROOT / "empirical" / "mirror" / "real-repo-incidents-v2" / "FREEZE-SPEC.json"
         )
+        rep = verify_freeze_spec(freeze_path, REPO_ROOT)
+        self.assertTrue(rep.ok, f"MIR-RRI-2 freeze verification failed: {rep.to_dict()}")
         freeze = json.loads(freeze_path.read_text(encoding="utf-8"))
-        locked = freeze["frozen_files_sha256"]
+        pins = freeze["code_snapshot_pins"]["files"]
         for rel in ("mirror/mirror_core.py", "mirror/action_gate.py"):
-            self.assertEqual(
-                _sha256_file(REPO_ROOT / rel),
-                locked[rel],
-                f"Frozen file {rel} SHA-256 drifted!",
-            )
+            self.assertIn(rel, pins)
 
 
 class M2RefresherDigestAndBundleTests(unittest.TestCase):

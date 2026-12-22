@@ -11,6 +11,7 @@ import subprocess
 import unittest
 
 from mirror.contracts import loads_strict_json
+from mirror.freeze_locks import audit_freeze_specs_no_live_code, verify_freeze_spec
 
 REPO_ROOT = pathlib.Path(__file__).resolve().parents[2]
 REPLAY_INDEX_PATH = REPO_ROOT / "empirical" / "mirror" / "REPLAY-INDEX.json"
@@ -61,20 +62,24 @@ def _resolve_spec_entry(spec_dir: pathlib.Path, spec: dict[str, object], key: st
 
 
 class TestFrozenReplayContract(unittest.TestCase):
-    def test_six_frozen_files_match_all_locking_freeze_specs(self) -> None:
+    def test_six_frozen_files_match_all_locking_freeze_specs_via_git_snapshot_pins(self) -> None:
         observed_locks: set[str] = set()
+        self.assertEqual(audit_freeze_specs_no_live_code(REPO_ROOT), [])
         for spec_rel in FREEZE_SPECS:
             spec_path = REPO_ROOT / spec_rel
             self.assertTrue(spec_path.is_file(), f"missing freeze spec: {spec_rel}")
+            rep = verify_freeze_spec(spec_path, REPO_ROOT)
+            self.assertTrue(rep.ok, f"freeze verification failed on {spec_rel}: {rep.to_dict()}")
             spec = loads_strict_json(spec_path.read_text(encoding="utf-8"))
-            mapping = spec.get("frozen_files_sha256") or spec.get("locked_sha256")
-            self.assertIsInstance(mapping, dict, f"no hash map in {spec_rel}")
-            for key, expected_digest in mapping.items():
-                target = _resolve_spec_entry(spec_path.parent, spec, key)
-                self.assertTrue(target.is_file(), f"locked target missing: {target}")
-                actual_digest = _sha256_file(target)
-                rel_target = target.relative_to(REPO_ROOT).as_posix()
-                with self.subTest(spec=spec_rel, target=rel_target):
+            pins = spec.get("code_snapshot_pins")
+            self.assertIsInstance(pins, dict, f"missing code_snapshot_pins in {spec_rel}")
+            git_commit = pins.get("git_commit")
+            self.assertIsInstance(git_commit, str)
+            pin_files = pins.get("files")
+            self.assertIsInstance(pin_files, dict)
+            for rel_target, expected_digest in pin_files.items():
+                actual_digest = _sha256_git_blob(git_commit, rel_target)
+                with self.subTest(spec=spec_rel, target=rel_target, commit=git_commit):
                     self.assertEqual(actual_digest, expected_digest)
                 if rel_target in FROZEN_FILES:
                     observed_locks.add(rel_target)
@@ -89,12 +94,14 @@ class TestFrozenReplayContract(unittest.TestCase):
         self.assertEqual(index.get("overall_certification"), "NEVER_CERTIFIED_BY_FINITE_LOGS")
 
         frozen_runtime = index.get("frozen_runtime_files_sha256")
+        frozen_runtime_commit = index.get("frozen_runtime_git_commit")
         self.assertIsInstance(frozen_runtime, dict)
+        self.assertIsInstance(frozen_runtime_commit, str)
         self.assertEqual(sorted(frozen_runtime.keys()), sorted(FROZEN_FILES))
         for rel_path, expected_digest in frozen_runtime.items():
             fpath = REPO_ROOT / rel_path
             self.assertTrue(fpath.is_file(), f"missing frozen file: {rel_path}")
-            self.assertEqual(_sha256_file(fpath), expected_digest)
+            self.assertEqual(_sha256_git_blob(frozen_runtime_commit, rel_path), expected_digest)
 
         benchmarks = index.get("benchmarks")
         self.assertIsInstance(benchmarks, list)

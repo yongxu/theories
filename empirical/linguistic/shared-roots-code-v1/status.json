@@ -5,14 +5,14 @@
     "Not blind: public texts the project had read before; no arm was scored on them before the freeze",
     "On H1 and H2 no grouping tried saved 0.5%, learned ones included; learned groups of the same number as the dynamics saved 0.34% and 0.13%",
     "416 of 493 labels come from modern senses",
-    "freeze_spec_path is null because the freeze pins wen/atlas, which goes on changing; RESULTS.md gives the sha256 of FREEZE-SPEC.json and how to repeat the checks"
+    "FREEZE-SPEC.json pins historical wen/atlas & wen/spec via code_snapshot_pins at git commit 8009871237695c5a44da0fb6d28916f861c3b8af; RESULTS.md gives the original pre-migration sha256 and how to repeat the checks"
   ],
   "erratum_path": null,
   "experiment_id": "SHARED-ROOTS-CODE-V1",
   "external_private_files": [],
-  "freeze_spec_path": null,
-  "freeze_spec_sha256": null,
-  "manifest_sha256": "d819365701f772e948fe7854dec0428f8c5335d6dce00972a4308bc89ed144f3",
+  "freeze_spec_path": "empirical/linguistic/shared-roots-code-v1/FREEZE-SPEC.json",
+  "freeze_spec_sha256": "426549c15e8c7362f16a3687a1f6048c977d0b2cb70965bb4b54dbc75ca6624d",
+  "manifest_sha256": "1b318d3b82cf774e60b83bf8e1e5b91973554976a64a3c1ccb1b7ff1388edc27",
   "overall_verdict": "DEFEATED",
   "quarantined": false,
   "results_path": "empirical/linguistic/shared-roots-code-v1/RESULTS.md",

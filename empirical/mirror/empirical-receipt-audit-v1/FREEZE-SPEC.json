@@ -2,9 +2,16 @@
   "locked_sha256": {
     "PROTOCOL.md": "c7b5e4a3376e209132c0e3f61dec3d6fc9e22d87c8384ddc476b2f5bb4af5508",
     "corpus_empirical_v1.json": "d41ac04861dc8b40ac59f021e57b49591fea028ad9ec6706bf1ee03af2716409",
-    "mirror/empirical_receipt_verifier.py": "01700626966bbde55cc7632092e224953f5eb6b85191558957d47e300ea18355",
     "run_empirical_audit_v1.py": "1dcaf10c1b0b3940bec75d5283f46d037ec8ce8c3dd3c71b11a8bde5fef3199d"
   },
   "schema": "MIR-RRI-4-EMPIRICAL-FREEZE-SPEC",
-  "status": "FROZEN_PRE_SCORING"
+  "status": "FROZEN_PRE_SCORING",
+  "code_snapshot_pins": {
+    "git_commit": "3dbe04475de20ca707b60a047f2bbb1871ebd08e",
+    "verification_method": "git_show_sha256",
+    "note": "Historical system-under-test pinned by git commit SHA so live production code stays editable while preserving byte-exact reproducibility.",
+    "files": {
+      "mirror/empirical_receipt_verifier.py": "01700626966bbde55cc7632092e224953f5eb6b85191558957d47e300ea18355"
+    }
+  }
 }

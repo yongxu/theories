@@ -248,12 +248,15 @@ class SecondCheckerTests(unittest.TestCase):
             self.assertEqual(float_calls, [], str(path))
 
     def test_mirror_core_freeze_sha256_preserved(self) -> None:
+        from mirror.freeze_locks import verify_freeze_spec
+
         freeze_path = REPO_ROOT / "empirical" / "mirror" / "real-repo-incidents-v2" / "FREEZE-SPEC.json"
+        rep = verify_freeze_spec(freeze_path, REPO_ROOT)
+        self.assertTrue(rep.ok, rep.to_dict())
         freeze = json.loads(freeze_path.read_text(encoding="utf-8"))
+        pins = freeze["code_snapshot_pins"]["files"]
         for rel_path in ("mirror/mirror_core.py", "mirror/action_gate.py"):
-            expected_sha = freeze["frozen_files_sha256"][rel_path]
-            actual_sha = second_checker.sha256_file(REPO_ROOT / rel_path)
-            self.assertEqual(actual_sha, expected_sha, rel_path)
+            self.assertIn(rel_path, pins)
 
     def test_leanchecker_and_single_kernel_never_promoted(self) -> None:
         for bad_name in ("leanchecker", "lean4checker", "lean", "lean4", "lean_only", "lake", "self", "none"):

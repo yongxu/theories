@@ -120,9 +120,20 @@ def verify_mir_rri_2_honest_defeat(repo_root: Path | None = None) -> dict[str, A
     )
 
     frozen_hashes = freeze.get("frozen_files_sha256")
+    code_pins = freeze.get("code_snapshot_pins")
+    pin_files = (
+        code_pins.get("files")
+        if isinstance(code_pins, dict) and isinstance(code_pins.get("files"), dict)
+        else {}
+    )
+    combined_keys = (
+        (set(frozen_hashes.keys()) | set(pin_files.keys()))
+        if isinstance(frozen_hashes, dict)
+        else set()
+    )
     if (
         not isinstance(frozen_hashes, dict)
-        or set(frozen_hashes.keys()) != EXPECTED_MIR_RRI_2_FROZEN_FILES
+        or combined_keys != EXPECTED_MIR_RRI_2_FROZEN_FILES
     ):
         return {
             "status": "MIR_RRI_2_INTEGRITY_OR_GOALPOST_DRIFT",
@@ -134,19 +145,22 @@ def verify_mir_rri_2_honest_defeat(repo_root: Path | None = None) -> dict[str, A
             ],
             "honest_defeat_preserved": False,
         }
+    from .freeze_locks import verify_freeze_spec as _verify_freeze_spec_authoritative
+
+    freeze_rep = _verify_freeze_spec_authoritative(freeze_path, repo_root=root)
     hash_mismatches: list[dict[str, str]] = []
-    for rel_key, expected_sha in sorted(frozen_hashes.items()):
-        candidate = (
-            (root / rel_key) if rel_key.startswith("mirror/") else (bench_dir / rel_key)
+    for entry in freeze_rep.mismatched:
+        hash_mismatches.append(
+            {"file": entry.target, "expected": entry.expected_sha256, "actual": entry.actual_sha256}
         )
-        if not candidate.is_file():
-            hash_mismatches.append({"file": rel_key, "reason": "MISSING"})
-            continue
-        actual_sha = _sha256_file(candidate)
-        if actual_sha != expected_sha:
-            hash_mismatches.append(
-                {"file": rel_key, "expected": expected_sha, "actual": actual_sha}
-            )
+    for entry in freeze_rep.missing_required:
+        hash_mismatches.append({"file": entry.target, "reason": "MISSING"})
+    for entry in freeze_rep.malformed:
+        hash_mismatches.append({"file": entry.target, "reason": entry.reason})
+    for entry in freeze_rep.ambiguous:
+        hash_mismatches.append({"file": entry.target, "reason": entry.reason})
+    for item in freeze_rep.unsupported_layout:
+        hash_mismatches.append({"file": "FREEZE-SPEC.json", "reason": item})
 
     arm3 = (report.get("arms") or {}).get("Arm3_LiveMirror_Calibrated") or {}
     cm = arm3.get("confusion_matrix") or {}
@@ -217,9 +231,10 @@ def verify_mir_rri_2_honest_defeat(repo_root: Path | None = None) -> dict[str, A
         and g3_exact is False
     )
 
+    combined_hashes = {**frozen_hashes, **pin_files}
     report_freeze_sha = report.get("freeze_sha256")
     report_freeze_ok = (
-        isinstance(report_freeze_sha, dict) and report_freeze_sha == frozen_hashes
+        isinstance(report_freeze_sha, dict) and report_freeze_sha == combined_hashes
     )
 
     freeze_ok = len(hash_mismatches) == 0 and report_freeze_ok

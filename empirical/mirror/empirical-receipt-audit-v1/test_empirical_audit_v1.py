@@ -31,11 +31,13 @@ class TestEmpiricalAuditV1(unittest.TestCase):
         fp = HERE / "FREEZE-SPEC.json"
         if not fp.exists():
             return
-        spec = json.loads(fp.read_text(encoding="utf-8"))
-        for rel, exp in spec["locked_sha256"].items():
-            p = (HERE / rel) if (HERE / rel).exists() else (REPO_ROOT / rel)
-            got = hashlib.sha256(p.read_bytes()).hexdigest()
-            self.assertEqual(got, exp, f"Hash mismatch for {rel}")
+        if str(REPO_ROOT) not in sys.path:
+            sys.path.insert(0, str(REPO_ROOT))
+        from mirror.freeze_locks import verify_freeze_spec
+
+        rep = verify_freeze_spec(fp, REPO_ROOT)
+        self.assertTrue(rep.ok, f"Freeze-spec verification failed: {rep.to_dict()}")
+        self.assertEqual(rep.total_verified, 4)
 
 
 if __name__ == "__main__":

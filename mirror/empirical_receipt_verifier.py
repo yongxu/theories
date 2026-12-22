@@ -84,31 +84,27 @@ def _extract_hash_map(data: dict[str, Any]) -> dict[str, str]:
 
 
 def verify_freeze_spec_file(spec_path: Path, repo_root: Path) -> tuple[int, list[str]]:
-    """Verify SHA-256 entries inside a FREEZE-SPEC*.json file. Returns (checked_count, mismatches)."""
-    try:
-        data = json.loads(spec_path.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError) as exc:
-        return 0, [f"{spec_path.name}:unreadable({exc})"]
-    if not isinstance(data, dict):
-        return 0, [f"{spec_path.name}:not_dict"]
-    hmap = _extract_hash_map(data)
-    if not hmap:
+    """Verify SHA-256 entries (including `code_snapshot_pins`) inside a FREEZE-SPEC*.json file.
+
+    Returns (checked_count, mismatches).
+    """
+    from .freeze_locks import verify_freeze_spec as _verify_freeze_spec_authoritative
+
+    rep = _verify_freeze_spec_authoritative(spec_path, repo_root=repo_root)
+    if rep.total_verified == 0 and rep.unsupported_layout == ("zero_hash_entries",):
         return 0, []
-    base = spec_path.parent
-    checked = 0
     mismatches: list[str] = []
-    for rel, expected in sorted(hmap.items()):
-        # Resolve relative to spec parent first, then repo root if prefixed with repo-relative path
-        cand = base / rel
-        if not cand.exists() and (repo_root / rel).exists():
-            cand = repo_root / rel
-        if not cand.is_file():
-            mismatches.append(f"{spec_path.name}:{rel}:missing")
-            continue
-        checked += 1
-        actual = _sha256_file(cand)
-        if actual != expected:
-            mismatches.append(f"{spec_path.name}:{rel}:sha256_mismatch")
+    for entry in rep.mismatched:
+        mismatches.append(f"{spec_path.name}:{entry.target}:sha256_mismatch")
+    for entry in rep.missing_required:
+        mismatches.append(f"{spec_path.name}:{entry.target}:missing")
+    for entry in rep.ambiguous:
+        mismatches.append(f"{spec_path.name}:{entry.target}:ambiguous")
+    for entry in rep.malformed:
+        mismatches.append(f"{spec_path.name}:{entry.target}:{entry.reason}")
+    for item in rep.unsupported_layout:
+        mismatches.append(f"{spec_path.name}:{item}")
+    checked = len(rep.verified) + len(rep.mismatched)
     return checked, mismatches
 
 

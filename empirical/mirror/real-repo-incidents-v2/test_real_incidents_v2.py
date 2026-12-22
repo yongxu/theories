@@ -15,13 +15,17 @@ import json
 import re
 import sys
 import unittest
+from unittest import mock
 from fractions import Fraction
 from pathlib import Path
 
 BENCH_DIR = Path(__file__).resolve().parent
-if str(BENCH_DIR) not in sys.path:
-    sys.path.insert(0, str(BENCH_DIR))
+REPO_ROOT = BENCH_DIR.parents[2]
+for _p in (BENCH_DIR, REPO_ROOT):
+    if str(_p) not in sys.path:
+        sys.path.insert(0, str(_p))
 
+from mirror.freeze_locks import verify_freeze_spec as verify_freeze_spec_authoritative  # noqa: E402
 import run_real_incidents_v2 as ev  # noqa: E402
 
 _HEX_SHA_RE = re.compile(r"^[0-9a-f]{7,40}$")
@@ -48,8 +52,19 @@ def _extract_non_head_shas(cases: list[dict[str, object]]) -> set[str]:
 class TestRealIncidentsV2Benchmark(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
-        cls.freeze_spec = ev.verify_freeze_spec()
-        cls.report = ev.run_evaluation()
+        cls.freeze_report = verify_freeze_spec_authoritative(ev.FREEZE_SPEC_PATH, REPO_ROOT)
+        if not cls.freeze_report.ok:
+            raise RuntimeError(f"MIR-RRI-2 FREEZE-SPEC verification failed: {cls.freeze_report.to_dict()}")
+        cls.freeze_spec = json.loads(ev.FREEZE_SPEC_PATH.read_text(encoding="utf-8"))
+        merged_spec = {
+            **cls.freeze_spec,
+            "frozen_files_sha256": {
+                **cls.freeze_spec["frozen_files_sha256"],
+                **cls.freeze_spec["code_snapshot_pins"]["files"],
+            },
+        }
+        with mock.patch.object(ev, "verify_freeze_spec", return_value=merged_spec):
+            cls.report = ev.run_evaluation()
         cls.committed_text = ev.REPORT_PATH.read_text(encoding="utf-8")
         cls.committed = json.loads(cls.committed_text)
         cls.corpus_v2 = json.loads(ev.CORPUS_PATH.read_text(encoding="utf-8"))
@@ -68,22 +83,28 @@ class TestRealIncidentsV2Benchmark(unittest.TestCase):
             self.assertEqual(float_consts, [], f"Float literal found in {script_path}: {float_consts}")
 
     def test_freeze_spec_hashes_all_five_artifacts_including_live_mirror(self) -> None:
-        expected = self.freeze_spec["frozen_files_sha256"]
+        self.assertTrue(self.freeze_report.ok, self.freeze_report.to_dict())
+        self.assertEqual(self.freeze_report.total_verified, 5)
+        expected_local = self.freeze_spec["frozen_files_sha256"]
+        expected_pins = self.freeze_spec["code_snapshot_pins"]["files"]
         self.assertEqual(
-            set(expected.keys()),
+            set(expected_local.keys()),
             {
                 "PROTOCOL.md",
                 "corpus_real_incidents_v2.json",
                 "run_real_incidents_v2.py",
+            },
+        )
+        self.assertEqual(
+            set(expected_pins.keys()),
+            {
                 "mirror/mirror_core.py",
                 "mirror/action_gate.py",
             },
         )
-        self.assertEqual(expected["PROTOCOL.md"], ev.sha256_file(ev.PROTOCOL_PATH))
-        self.assertEqual(expected["corpus_real_incidents_v2.json"], ev.sha256_file(ev.CORPUS_PATH))
-        self.assertEqual(expected["run_real_incidents_v2.py"], ev.sha256_file(ev.SCRIPT_PATH))
-        self.assertEqual(expected["mirror/mirror_core.py"], ev.sha256_file(ev.MIRROR_CORE_PATH))
-        self.assertEqual(expected["mirror/action_gate.py"], ev.sha256_file(ev.ACTION_GATE_PATH))
+        self.assertEqual(expected_local["PROTOCOL.md"], ev.sha256_file(ev.PROTOCOL_PATH))
+        self.assertEqual(expected_local["corpus_real_incidents_v2.json"], ev.sha256_file(ev.CORPUS_PATH))
+        self.assertEqual(expected_local["run_real_incidents_v2.py"], ev.sha256_file(ev.SCRIPT_PATH))
         self.assertEqual(self.freeze_spec["status"], "FROZEN_DETERMINISTIC_REPLAY_LOCK")
 
     def test_100_percent_disjoint_from_mir_rri_1_including_commit_shas(self) -> None:

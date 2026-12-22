@@ -266,20 +266,45 @@ class TestSyntheticControls(unittest.TestCase):
 
 class TestFreezeAndResultsIntegrity(unittest.TestCase):
     def test_freeze_spec_hashes_when_present(self) -> None:
-        if not frz.FREEZE_PATH.exists():
+        freeze_path = Path(__file__).resolve().parent / "FREEZE-SPEC.json"
+        if not freeze_path.exists():
             self.skipTest("FREEZE-SPEC.json not yet created")
-        spec = frz.verify_freeze()
+        repo_root = Path(__file__).resolve().parents[3]
+        if str(repo_root) not in sys.path:
+            sys.path.insert(0, str(repo_root))
+        from mirror.freeze_locks import verify_freeze_spec
+
+        rep = verify_freeze_spec(freeze_path, repo_root)
+        self.assertTrue(rep.ok, rep.to_dict())
+        self.assertEqual(rep.total_verified, 16)
+        spec = json.loads(freeze_path.read_text(encoding="utf-8"))
         self.assertEqual(spec["experiment_id"], "compositional-disambiguation-v1")
 
     def test_recompute_verdicts_from_results_json_when_present(self) -> None:
-        if not runner.RESULTS_PATH.exists():
+        results_path = Path(__file__).resolve().parent / "RESULTS.json"
+        freeze_path = Path(__file__).resolve().parent / "FREEZE-SPEC.json"
+        if not results_path.exists():
             self.skipTest("RESULTS.json not yet scored")
-        import build_dataset as bd
-        payload = json.loads(runner.RESULTS_PATH.read_text(encoding="utf-8"))
+        import hashlib
+        import subprocess
+        payload = json.loads(results_path.read_text(encoding="utf-8"))
+        spec = json.loads(freeze_path.read_text(encoding="utf-8"))
+        repo_root = Path(__file__).resolve().parents[3]
+        git_commit = spec["code_snapshot_pins"]["git_commit"]
+        orig_spec_bytes = subprocess.check_output(
+            [
+                "git",
+                "-c",
+                "core.fsmonitor=false",
+                "show",
+                f"{git_commit}:empirical/linguistic/compositional-disambiguation-v1/FREEZE-SPEC.json",
+            ],
+            cwd=repo_root,
+        )
         self.assertEqual(
             payload["freeze_spec_sha256"],
-            bd.sha256_file(frz.FREEZE_PATH),
-            "RESULTS.json freeze_spec_sha256 does not match FREEZE-SPEC.json",
+            hashlib.sha256(orig_spec_bytes).hexdigest(),
+            "RESULTS.json freeze_spec_sha256 does not match pre-migration FREEZE-SPEC.json",
         )
         res = payload["results"]
 

@@ -154,15 +154,25 @@ class FrozenArtifactTests(unittest.TestCase):
         spec_path = HERE / "FREEZE-SPEC.json"
         if not spec_path.exists():
             self.skipTest("not frozen yet")
-        from freeze import verify
-        spec = verify()
+        repo_root = HERE.parents[2]
+        if str(repo_root) not in sys.path:
+            sys.path.insert(0, str(repo_root))
+        from mirror.freeze_locks import verify_freeze_spec
+
+        rep = verify_freeze_spec(spec_path, repo_root)
+        self.assertTrue(rep.ok, rep.to_dict())
+        spec = json.loads(spec_path.read_text(encoding="utf-8"))
+        combined_sha = {
+            **spec["file_sha256"],
+            **spec["code_snapshot_pins"]["files"],
+        }
         snap = HERE / "data" / "snapshot.json"
         results = HERE / "RESULTS.json"
         if not (snap.exists() and results.exists()):
             self.skipTest("outcomes not collected yet")
         got = analyze.score(json.loads(snap.read_text(encoding="utf-8")))
         saved = json.loads(results.read_text(encoding="utf-8"))
-        self.assertEqual(saved["freeze_spec_sha256"], spec["file_sha256"])
+        self.assertEqual(saved["freeze_spec_sha256"], combined_sha)
         self.assertEqual(got["verdict"], saved["verdict"])
         self.assertEqual(got["raw_spearman_vs_Y"], saved["raw_spearman_vs_Y"])
         if "G1_partial" in saved:

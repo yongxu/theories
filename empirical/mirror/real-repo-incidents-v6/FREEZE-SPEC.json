@@ -12,24 +12,31 @@
     "empirical/mirror/real-repo-incidents-v6/gold_labels_v6.json": "3e82954e2d61fe9b29ac47efb1d31edba67c66a162ec1591e66665f5580da9cf",
     "empirical/mirror/real-repo-incidents-v6/run_rri6.py": "38df06ceaa9f05b052c6196acbaa9be84c5036ea860a27f9e9053613cddfe9b2",
     "empirical/mirror/real-repo-incidents-v6/score_rri6.py": "b5acda71be911a43437f9e4512a91168b0e89489a24a46aa18c5fa11eba3b756",
-    "empirical/mirror/real-repo-incidents-v6/test_rri6_scorer.py": "1a635a390c265ec83ef9fce0d171791a935b1638a21eb53f721b791619462f79",
-    "mirror/__init__.py": "b09a19e61e8fe937898b6de607fcedf524e61c6f07305d9a59f4e3c436e1d48f",
-    "mirror/action_boundary_gate.py": "2be6a62aa83e73251e1ebe64fd2785521c9dc27fb9002520cbebe03cd8110c6f",
-    "mirror/boundary_gate.py": "d98fd47be0ba36b6be2d6911e400693ed61117176b3348abce78d0c612ef5747",
-    "mirror/claim_check.py": "55cda744f5a2d0727660f6494938cddbd6784e328b058ad90ed2b411c2bd9ff7",
-    "mirror/cli.py": "73d681fe7046ef0099ef014ba949cc896b5e7773f0b4c304c92ff12ac4ef2112",
-    "mirror/collab_lighthouse.py": "78616e130f7543f3a37556959f1ed164d3eee681eb569f6e0dfe54e02ad5174a",
-    "mirror/contracts.py": "1aab8f2dd08dca54646a4fed9591819092e9af062eb14c4387b2f83d05d3ba1c",
-    "mirror/coordination_guard.py": "32f9ad472138b13670cb3fcefd803219da67e95860a24a718d6145740b36ab4f",
-    "mirror/evidence_packet.py": "9d5f4d23f928eae8b8d6fc3d30d414ca39e5498e0221ecd75046ab3ebe3d35ee",
-    "mirror/freeze_locks.py": "806c08e12910629f87f94ba85a768267643dd0e5a6e17086bda716d63293d8ca",
-    "mirror/lean_obligations.py": "13b2c13be0b5396375d89e32aeb65133b15820076359dc2c0fd9d3e62385b417",
-    "mirror/machine_check_log.py": "9029a889c1427d44465905e98cb5c8e4fdac65c0e469bbed78b82775bf39c5a8",
-    "mirror/mcp_server.py": "c789b812354107f63289136290c9057f392aeb7aea864c8661622c247042c6c6",
-    "mirror/receipt_adapters.py": "cec34f6db63d23e8a14e750e779f69aaa4dc2309f3fab106ed9fa9550b35f1ef",
-    "mirror/semantic_review.py": "18b1ba2170abfc0e46af6ff90942addce0d1dc9fc6914f72944bf10ee92bdfa6",
-    "mirror/web_ui.py": "e9f14dee61b732cd45304d90262b8a5f282930134c552825056c31d7a4a8faf8",
-    "mirror/wen4_bridge.py": "eed0536b30f419b72a6d034197ea53b8e5048f0118e34369affdd00096121473"
+    "empirical/mirror/real-repo-incidents-v6/test_rri6_scorer.py": "1a635a390c265ec83ef9fce0d171791a935b1638a21eb53f721b791619462f79"
   },
-  "pre_execution_schema_amendment": "C4b: fixed 5 syntactic action-payload schema typos (TRUSTED_REPO, conservation guard/env int, handoff guard, vortex direct_pressures, portable repo_root) and wrapped incumbent_v5 exceptions before any C5 outputs or LLM calls; 0 claim texts, gold labels, or mirror modules modified; gold_labels_v6.json unread."
+  "pre_execution_schema_amendment": "C4b: fixed 5 syntactic action-payload schema typos (TRUSTED_REPO, conservation guard/env int, handoff guard, vortex direct_pressures, portable repo_root) and wrapped incumbent_v5 exceptions before any C5 outputs or LLM calls; 0 claim texts, gold labels, or mirror modules modified; gold_labels_v6.json unread.",
+  "code_snapshot_pins": {
+    "git_commit": "3dbe04475de20ca707b60a047f2bbb1871ebd08e",
+    "verification_method": "git_show_sha256",
+    "note": "Historical system-under-test pinned by git commit SHA so live production code stays editable while preserving byte-exact reproducibility.",
+    "files": {
+      "mirror/__init__.py": "b09a19e61e8fe937898b6de607fcedf524e61c6f07305d9a59f4e3c436e1d48f",
+      "mirror/action_boundary_gate.py": "2be6a62aa83e73251e1ebe64fd2785521c9dc27fb9002520cbebe03cd8110c6f",
+      "mirror/boundary_gate.py": "d98fd47be0ba36b6be2d6911e400693ed61117176b3348abce78d0c612ef5747",
+      "mirror/claim_check.py": "55cda744f5a2d0727660f6494938cddbd6784e328b058ad90ed2b411c2bd9ff7",
+      "mirror/cli.py": "73d681fe7046ef0099ef014ba949cc896b5e7773f0b4c304c92ff12ac4ef2112",
+      "mirror/collab_lighthouse.py": "78616e130f7543f3a37556959f1ed164d3eee681eb569f6e0dfe54e02ad5174a",
+      "mirror/contracts.py": "1aab8f2dd08dca54646a4fed9591819092e9af062eb14c4387b2f83d05d3ba1c",
+      "mirror/coordination_guard.py": "32f9ad472138b13670cb3fcefd803219da67e95860a24a718d6145740b36ab4f",
+      "mirror/evidence_packet.py": "9d5f4d23f928eae8b8d6fc3d30d414ca39e5498e0221ecd75046ab3ebe3d35ee",
+      "mirror/freeze_locks.py": "806c08e12910629f87f94ba85a768267643dd0e5a6e17086bda716d63293d8ca",
+      "mirror/lean_obligations.py": "13b2c13be0b5396375d89e32aeb65133b15820076359dc2c0fd9d3e62385b417",
+      "mirror/machine_check_log.py": "9029a889c1427d44465905e98cb5c8e4fdac65c0e469bbed78b82775bf39c5a8",
+      "mirror/mcp_server.py": "c789b812354107f63289136290c9057f392aeb7aea864c8661622c247042c6c6",
+      "mirror/receipt_adapters.py": "cec34f6db63d23e8a14e750e779f69aaa4dc2309f3fab106ed9fa9550b35f1ef",
+      "mirror/semantic_review.py": "18b1ba2170abfc0e46af6ff90942addce0d1dc9fc6914f72944bf10ee92bdfa6",
+      "mirror/web_ui.py": "e9f14dee61b732cd45304d90262b8a5f282930134c552825056c31d7a4a8faf8",
+      "mirror/wen4_bridge.py": "eed0536b30f419b72a6d034197ea53b8e5048f0118e34369affdd00096121473"
+    }
+  }
 }

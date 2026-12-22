@@ -77,7 +77,7 @@
       "benchmark_id": "MIR-RRI-2",
       "directory": "empirical/mirror/real-repo-incidents-v2",
       "freeze_spec_path": "empirical/mirror/real-repo-incidents-v2/FREEZE-SPEC.json",
-      "freeze_spec_sha256": "576e3ca1a580db4d023c27471030013b7688f4f597e777d3658966d60940d2a9",
+      "freeze_spec_sha256": "9b9b0a14fa17d0cba3c851ac77805931c7c55e2a1ad6bfd211d65e45d84a6c88",
       "freeze_spec_schema": "2.0.0",
       "freeze_map_key": "frozen_files_sha256",
       "status_manifest_path": "empirical/mirror/real-repo-incidents-v2/status.json",
@@ -155,7 +155,7 @@
       "benchmark_id": "MIR-RRI-3",
       "directory": "empirical/mirror/real-repo-incidents-v3",
       "freeze_spec_path": "empirical/mirror/real-repo-incidents-v3/FREEZE-SPEC.json",
-      "freeze_spec_sha256": "fab7a307f8b93f9a2194cecee1641d53afe0542b206d4782a5cb0bfdf2f23c62",
+      "freeze_spec_sha256": "352c8c33ed675801719e73d74a12cc126651b7f7653659a7cfaabd72ec64714b",
       "freeze_spec_schema": "3.0.0",
       "freeze_map_key": "frozen_files_sha256",
       "status_manifest_path": "empirical/mirror/real-repo-incidents-v3/status.json",
@@ -237,7 +237,7 @@
       "benchmark_id": "MIR-RRI-4",
       "directory": "empirical/mirror/empirical-receipt-audit-v1",
       "freeze_spec_path": "empirical/mirror/empirical-receipt-audit-v1/FREEZE-SPEC.json",
-      "freeze_spec_sha256": "a8448e9a85bdebad7024bc717bc9b5cf865458594f8a1ee5026eaa58d5a10afc",
+      "freeze_spec_sha256": "d6bc823738b361222c367d531772b892577fe7e276beaace4787790c0daa67d6",
       "freeze_spec_schema": "MIR-RRI-4-EMPIRICAL-FREEZE-SPEC",
       "freeze_map_key": "locked_sha256",
       "status_manifest_path": "empirical/mirror/empirical-receipt-audit-v1/status.json",
@@ -306,7 +306,7 @@
       "benchmark_id": "MIR-RRI-5",
       "directory": "empirical/mirror/boundary-gate-v5",
       "freeze_spec_path": "empirical/mirror/boundary-gate-v5/FREEZE-SPEC.json",
-      "freeze_spec_sha256": "25e12465b4d9bcd5edead1398568e3c31a036060b09674f1df4e9b79fc1616ff",
+      "freeze_spec_sha256": "ed8b1309d13c0bbc08604780e1d55458264b2850351a5d2e83e126027431f442",
       "freeze_spec_schema": "MIR-RRI-5-BOUNDARY-GATE-FREEZE-SPEC",
       "freeze_map_key": "locked_sha256",
       "status_manifest_path": "empirical/mirror/boundary-gate-v5/status.json",
@@ -410,5 +410,6 @@
         "DEFEATED on G1 (5/15), G2 (3/15), and G3 (10W/11L, exact McNemar p=1); Ablation_NoManifest (6/6) does not rescue the verdict."
       ]
     }
-  ]
+  ],
+  "frozen_runtime_git_commit": "3dbe04475de20ca707b60a047f2bbb1871ebd08e"
 }

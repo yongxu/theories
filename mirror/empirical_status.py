@@ -19,6 +19,8 @@ from pathlib import Path
 import re
 from typing import Any, Sequence
 
+from .freeze_locks import verify_freeze_spec as _verify_freeze_spec_authoritative
+
 STATUS_MANIFEST_SCHEMA = "empirical-verdict-manifest/v1"
 
 VALID_STANDINGS: tuple[str, ...] = (
@@ -235,7 +237,7 @@ def _verify_freeze_spec_locks(
     root: Path,
     declared_private: frozenset[str],
 ) -> tuple[int, list[str], list[str]]:
-    """Verify SHA-256 locks inside `FREEZE-SPEC*.json`.
+    """Verify SHA-256 locks (working-tree and `code_snapshot_pins`) inside `FREEZE-SPEC*.json`.
 
     Returns `(files_verified, external_private_skipped, mismatches)`.
     """
@@ -265,6 +267,28 @@ def _verify_freeze_spec_locks(
             mismatches.append(f"{spec_path.name}:{key_name}:{target}:sha256_mismatch")
             continue
         verified += 1
+
+    if "code_snapshot_pins" in data:
+        rep = _verify_freeze_spec_authoritative(
+            spec_path,
+            repo_root=root,
+            withheld_files=declared_private,
+        )
+        for entry in rep.verified:
+            if entry.section == "code_snapshot_pins":
+                verified += 1
+        for entry in rep.mismatched:
+            if entry.section == "code_snapshot_pins":
+                mismatches.append(f"{spec_path.name}:code_snapshot_pins:{entry.target}:{entry.reason}")
+        for entry in rep.missing_required:
+            if entry.section == "code_snapshot_pins":
+                mismatches.append(f"{spec_path.name}:code_snapshot_pins:{entry.target}:{entry.reason}")
+        for entry in rep.malformed:
+            if entry.section == "code_snapshot_pins":
+                mismatches.append(f"{spec_path.name}:code_snapshot_pins:{entry.target}:{entry.reason}")
+        for item in rep.unsupported_layout:
+            if "code_snapshot_pins" in item:
+                mismatches.append(f"{spec_path.name}:{item}")
 
     return verified, skipped, mismatches
 

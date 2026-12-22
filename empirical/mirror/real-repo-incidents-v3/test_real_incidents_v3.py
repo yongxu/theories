@@ -165,11 +165,17 @@ class TestRealIncidentsV3(unittest.TestCase):
             self.assertEqual(long_lines, [], f"Lines > 100 chars in {path}: {long_lines}")
 
     def test_mir_rri_2_frozen_sha256_preserved(self) -> None:
+        from mirror.freeze_locks import verify_freeze_spec
+
         v2_dir = REPO_ROOT / "empirical" / "mirror" / "real-repo-incidents-v2"
+        rep = verify_freeze_spec(v2_dir / "FREEZE-SPEC.json", REPO_ROOT)
+        self.assertTrue(rep.ok, rep.to_dict())
+        self.assertEqual(rep.total_verified, 5)
         freeze = json.loads((v2_dir / "FREEZE-SPEC.json").read_text(encoding="utf-8"))
         expected = freeze["frozen_files_sha256"]
-        self.assertEqual(expected["mirror/mirror_core.py"], ev.sha256_file(ev.MIRROR_CORE_PATH))
-        self.assertEqual(expected["mirror/action_gate.py"], ev.sha256_file(ev.ACTION_GATE_PATH))
+        pins = freeze["code_snapshot_pins"]["files"]
+        self.assertIn("mirror/mirror_core.py", pins)
+        self.assertIn("mirror/action_gate.py", pins)
         self.assertEqual(expected["PROTOCOL.md"], ev.sha256_file(v2_dir / "PROTOCOL.md"))
         self.assertEqual(
             expected["corpus_real_incidents_v2.json"],
