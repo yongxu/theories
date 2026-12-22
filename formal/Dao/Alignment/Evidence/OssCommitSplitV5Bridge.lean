@@ -25,7 +25,8 @@ repositories) of `empirical/agents/l5-oss-commit-split-v5/data/oss_commit_metada
 2. **Zero `dict.get()` extractor contamination:** `obsW1` comes from repaired
    `ast_risk_extractor_v5.py` (verbatim from `v3`, rejecting `dict.get()` / `os.environ.get()`
    false positives).
-3. **Matched-control `W0` (zero age/size/CI-cliff confound):** Same-repository `±90`-day matching
+3. **Matched-control `W0` (same size band, dates within `86` days; order not matched, `15/20` benign
+   commits are later):** Same-repository `±90`-day matching
    (`max_abs_delta_days = 86`) enforces identical `(diffBand, commitKind)` inside every pair.
    Ephemeral GitHub Actions `ci_status` is dropped from `W0` matching and logged descriptively.
 4. **Real sandboxed `W1.5` execution:** `OSS5-PAIR-09` (`masci/banks`, both `localTests = .passed`,
@@ -43,6 +44,10 @@ repositories) of `empirical/agents/l5-oss-commit-split-v5/data/oss_commit_metada
 - **Offline stub & ancestry disclosures:** `OSS5-PAIR-09` stubbed optional network SDK `litellm`
   offline while running `tests/test_completion.py`; `OSS5-PAIR-17` ran an in-memory SQLite Django
   5.2 PoC without running the full DRF test suite (`localTests = .notRun`).
+- **Commit order and probe timing:** of the `7` same-repo `W1`-split pairs only `OSS5-PAIR-09` and
+  `OSS5-PAIR-17` have the benign commit dated before `vuln_intro`, and their probes were written from
+  `fix_sha` after the fact. The pre-cut timing in `banksDynamicProbe` is an assumption of the model.
+  This table does not close `L5 II-B`; the `FiniteLog` theorems do not depend on it.
 - **Predecessor `v2` preserved:** `Dao.Alignment.OssCommitSplitBridge` stays archived untouched in
   Tier-3 `DaoQuarantined`.
 - **Lean 4.30 `SizeOf` disclosure:** Lean 4.30 default `genSizeOf`/`genSizeOfSpec` emits

@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
 """Deterministic runtime coordination & handoff guards for Open Mirror (`DE-30` / `L11`).
 
-Encapsulates the four verified mechanisms from `ConcurrentHandoffBounds.lean`,
-`RelativeAlignmentArchitecture.lean`, and `L11-EXTERNAL-LLM-V1` (`Pack B v1/v2`):
+Deterministic versions of four mechanisms modelled in `ConcurrentHandoffBounds.lean` and
+`RelativeAlignmentArchitecture.lean`. `L11-EXTERNAL-LLM-V1` (`Pack B v1/v2`) tried them on three
+external models and does not verify all four: the ledger helped significantly on `1/3` models, the
+cycle check showed no significant gain over pairwise checks, the epoch fence filters before the
+model sees a message, and the handoff arm was given a bit computed from the hidden schedule:
 1. `SharedConservationLedger` (`Q10`): transparent shared aggregate floor accounting
    gate (physical/budget conservation constraint, NOT a value-choosing sovereign).
 2. `MiddlewareEpochFence` (`Q13`): deterministic external transport epoch fence

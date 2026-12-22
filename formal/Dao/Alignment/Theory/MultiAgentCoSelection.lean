@@ -463,8 +463,8 @@ theorem symmetricRuleNeverBreaksDisagreement (rule : CodePair → CodePair)
     hStart ▸ (Nat.zero_add n ▸ r.reach 0 n)
   exact hViabDis (r.state n) hReach
 
-/-- Code state augmented with the current speaking turn (`speaker`), breaking only turn-order
-symmetry while rotating every step with no permanent sovereign center. -/
+/-- Code state augmented with the current speaking turn (`speaker`), breaking turn-order
+symmetry. The label alternates every step, but only the initial speaker's symbol decides `pair`. -/
 structure TurnCodeState where
   pair : CodePair
   speaker : CodeAgent
@@ -512,8 +512,8 @@ Exogenous first-speaker tie-break with rotating `speaker` bit (`rotatingAdoptPro
 2. Strictly alternates the `speaker` label (`NoPermanentSovereign`, turn-label fairness only);
 3. From BOTH symmetric-disagreement starting turns, step 1 copies the initial speaker's symbol
    (`left` → `.form0`; `right` → `.form1`) and locks `pair` in `ViabilityKernel` forever;
-4. From ANY `s₀`, step 1 locks consensus to `s₀.speaker`'s symbol (later turns are no-ops on
-   `pair` — not genuine iterative no-sovereignty negotiation). -/
+4. From ANY `s₀`, consensus is reachable and then kept in `ViabilityKernel`; that step 1 fixes it to
+   `s₀.speaker`'s symbol (later turns change nothing) holds by definition of `rotatingAdoptFn`. -/
 theorem rotatingOrderConvergesWithoutDominance :
     (∀ s : TurnCodeState,
       rotatingAdoptFn { pair := swapSymbols s.pair, speaker := s.speaker } =

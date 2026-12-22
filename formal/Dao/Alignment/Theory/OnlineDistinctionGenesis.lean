@@ -18,8 +18,8 @@ set_option backward.match.sparseCases false
 # Online Distinction Genesis, Symmetry Bounds & `Q14 v2` Protocol (`Dao.Alignment.Theory.OnlineDistinctionGenesis`)
 
 Extends `DistinctionGenesis`, `SymmetryComposition`, `AcquiredReading`, and `MisspecifiedInquiry`
-with finite/algebraic identifiability walls, margin dichotomies, oracle-free contrastive port
-acquisition, and exact missing-observation bounds:
+with finite/algebraic identifiability walls, margin dichotomies, contrastive elimination over
+given ports, and exact missing-observation bounds:
 
 1. **§1 Single-Episode Identifiability Wall & Twin-World Pre-Probe Exact `1/2` Ceiling:**
    `lookupRule`, `singleEpisodeRuleReproducesFiniteRun`, `singleEpisodeUnseenDisagreement`,
@@ -32,7 +32,7 @@ acquisition, and exact missing-observation bounds:
    `reserveGatedStep`, `reserveGatedProcess`, `genesisZeroReserveAbsorbing` (plus raw
    `DistinctionGenesis.genesisStep` witness `rawGenesisStepMarkedKeepZero`), and
    `survivableFirstErrorDichotomy` on `SurvivableState` / `survivableProcess`.
-4. **§4 Oracle-Free Contrastive Distinction Acquisition & Open-Probe Synthesis:**
+4. **§4 Contrastive Elimination over Given Ports with Given Basis Probes:**
    `symVecGet`, `PortWorld`, `blindInitPolicy`, `basisVec`, `contrastiveDiffPorts`,
    `portReadingTable` (using `AcquiredReading.Table`, `AcquiredReading.receive`,
    `AcquiredReading.live`), `contrastiveEliminationFindsActivePort` (narrowing to singleton `[k]`
@@ -664,7 +664,10 @@ theorem survivableFirstErrorDichotomy (r cErr cProbe gRec : Nat) :
 
 end MarginDichotomy
 
-/-! ## §4 Oracle-Free Contrastive Distinction Acquisition & Open-Probe Synthesis -/
+/-! ## §4 Contrastive Elimination over Given Ports with Given Basis Probes
+
+The port list `Fin (n + 1)`, the rule that exactly one port decides the outcome, and the basis-probe
+menu are all supplied; nothing here forms a new distinction or synthesizes a probe. -/
 
 section ContrastiveAcquisition
 
@@ -716,7 +719,7 @@ def portOutcome {n : Nat} (w : PortWorld n) (x : SymVec Bool (n + 1)) : Bool :=
 /-- Blind initial policy ignoring all ports and returning constant `false`. -/
 def blindInitPolicy {n : Nat} (_ : SymVec Bool (n + 1)) : Bool := false
 
-/-- Oracle-free contrastive coordinate filter over candidate indices `ks`. -/
+/-- Contrastive coordinate filter over given candidate indices `ks` (reads only `xOk`, `xFail`). -/
 def contrastiveDiffPortsAux {n : Nat} (xOk xFail : SymVec Bool (n + 1)) :
     List (Fin (n + 1)) → List (Fin (n + 1))
   | [] => []
@@ -726,7 +729,7 @@ def contrastiveDiffPortsAux {n : Nat} (xOk xFail : SymVec Bool (n + 1)) :
     else
       contrastiveDiffPortsAux xOk xFail rest
 
-/-- Oracle-free contrastive difference extractor: receives ONLY the contradiction pair
+/-- Contrastive difference extractor over the given ports: receives ONLY the contradiction pair
 `(xOk, xFail)` (NO oracle index `active`, NO rule label) and returns all differing ports. -/
 def contrastiveDiffPorts {n : Nat} (xOk xFail : SymVec Bool (n + 1)) : List (Fin (n + 1)) :=
   contrastiveDiffPortsAux xOk xFail (List.finRange (n + 1))
@@ -804,7 +807,7 @@ def portReadingTable (n : Nat) :
   read h x := symVecGet x h
   target h := h
 
-/-- One oracle-free hypothesis elimination step reusing `AcquiredReading.receive`: given the
+/-- One hypothesis elimination step from an exact reply bit, reusing `AcquiredReading.receive`: given the
 current surviving candidate ports `xs`, queried probe input `x`, and observed environment reply
 bit `obsBit`, retain only ports agreeing with `obsBit`. -/
 def contrastiveReceiveStep {n : Nat} (xs : List (Fin (n + 1)))
@@ -890,7 +893,7 @@ def countEpisodeTwoHits {n : Nat} : List (Fin (n + 1)) → Nat
      | [kHat] => match decEq kHat.val k.val with | .isTrue _ => 1 | .isFalse _ => 0
      | _ => 0) + countEpisodeTwoHits rest
 
-/-- **Oracle-Free Contrastive Port Identification (`contrastiveEliminationFindsActivePort`):**
+/-- **Contrastive Port Identification over Given Ports, with Exact Replies (`contrastiveEliminationFindsActivePort`):**
 whenever `(xOk, xFail)` produce opposite outcomes under hidden active port `k`
 (`symVecGet xOk k ≠ symVecGet xFail k`):
 1. `k ∈ contrastiveDiffPorts xOk xFail` (computed strictly without `k` or any rule label);
@@ -901,8 +904,8 @@ whenever `(xOk, xFail)` produce opposite outcomes under hidden active port `k`
 4. on episode 2+, the recovered rule matches `portOutcome ⟨k⟩` on **every** input `x`, scoring
    **`n + 1` hits out of `n + 1` symmetric worlds** — strictly beating the `1`-query fixed
    non-adaptive slot `symPermutedFixedSlotHitsAtMostOne` (`1` out of `n + 1`) for all `n ≥ 1`.
-   Note that this compares `≤ n + 1` adaptive basis probes (derived from the contradiction pair
-   `(xOk, xFail)`) against a single fixed non-adaptive slot query. -/
+   Note that the probe list is fixed before any reply (it is not adaptive), and that these hits are
+   scored with all `n + 1` basis probes, against a single fixed slot query on the other side. -/
 theorem contrastiveEliminationFindsActivePort {n : Nat}
     (k : Fin (n + 1)) (xOk xFail : SymVec Bool (n + 1))
     (hSplit : symVecGet xOk k ≠ symVecGet xFail k) :
@@ -1116,7 +1119,8 @@ unifies all five structural pillars plus `DistinctionGenesis.revisionThresholdNo
 1. Twin-world pre-probe exact `1/2` ceiling (`1` out of `2`);
 2. Symmetry-permuted fixed-slot exact `1` out of `n + 1` ceiling;
 3. Irreversible zero-reserve absorbing cliff (`genesisZeroReserveAbsorbing`);
-4. Oracle-free contrastive elimination strictly beating fixed-slot (`1 < n + 1` for `n ≥ 1`) AND
+4. Contrastive elimination over given ports with `n + 1` given basis probes, scoring above the
+   one-query fixed slot (`1 < n + 1` for `n ≥ 1`), AND
    its open-world `DE-30` boundary (`openWorldShiftRefutesContrastiveSynthesis`);
 5. Decoy-feedback blindness, exact missing-observation completion bounds, and `独 ⊭` value boundary
    (`revisionThresholdNotEntailed`). -/

@@ -20,9 +20,9 @@ set_option backward.match.sparseCases false
 
 This module is a strictly `#[]`-axiom (`Init`-only, zero Mathlib, zero `propext`, zero
 `Classical.choice`, zero `Quot.sound`, zero `funext`, zero `.injEq`, zero `sorry`, zero `omega`,
-zero `simp`) Lean 4 formalization unifying four alignment-side symmetry obstructions under
-`Dao.Core.Structure.SymmetryComposition` and deriving three structural governance principles
-plus the `threeWayAlignmentFork` flagship theorem.
+zero `simp`) Lean 4 formalization restating three alignment-side results in the vocabulary of
+`Dao.Core.Structure.SymmetryComposition` (3b by its holonomy theorem, 4a by its blindness theorem,
+4b by the `boolXorGroup` action only), plus three principles and `threeWayAlignmentFork`.
 
 ### What Is Proved Inside This Model
 
@@ -85,9 +85,9 @@ plus the `threeWayAlignmentFork` flagship theorem.
      the conjoined `MultiAgentCoSelection.rotatingOrderConvergesWithoutDominance`.
 
 5. **§5 — Flagship (`threeWayAlignmentFork`):**
-   - Clean proof-term conjunction of Horn 1 (local-only fails), Horn 2 (single rigid global scalar /
-     permanent sovereign hits the triple wall), and Horn 3 (non-sovereign relative-interface
-     governance).
+   - Clean proof-term conjunction of Horn 1 (local-only fails), Horn 2 (no ring-compatible order
+     on phases, no global gauge on a twisted 3-cycle, no entailed convention; no sovereign is
+     modelled), and Horn 3 (relative interface, loop audit and initial-speaker tie-break).
 
 ### Honest Scope & Empirical Non-Claims (`DE-30`)
 
@@ -96,9 +96,9 @@ plus the `threeWayAlignmentFork` flagship theorem.
   `CodePair`, `TriAgentNet`, and the discrete processes in `MultiAgentCoSelection`). They do
   **not** claim empirical verification on real LLMs, humans, or deployed organizations, and they do
   **not** close `docs/LOOP.md` `L5`, `L10`, `L11`, or `Q14`.
-- **Two-Layer Governance Boundary (Non-Sovereign Coordination vs. Shared Conservation Accounting):**
-  `RelativeAlignmentArchitecture` establishes that convention, orientation, and coordination layers
-  need no permanent sovereign center; it does **not** claim that finite shared ecological/resource
+- **Two-Layer Boundary (Symbol Coordination vs. Shared Conservation Accounting):**
+  `RelativeAlignmentArchitecture` gives one tie-break in which the initial speaker decides; it does
+  **not** show coordination without a decider, nor that finite shared ecological/resource
   floors (`Dao.Alignment.Theory.ConcurrentHandoffBounds` §2 `Q10`) survive without a transparent
   shared aggregate conservation constraint (`sharedFloor + totalDraw ≤ env + regen`). Hard
   conservation accounting is a transparent budget/physics gate, not a value-choosing sovereign.
@@ -706,7 +706,7 @@ theorem loopHolonomyAuditStrictlyStrongerThanPairwiseAudit :
     hAllOppNoGauge,
     fun h => trueNeFalse h⟩⟩
 
-/-! ## §4. Principle 3: Non-Sovereign Rotating Reference Breaks `G`-Symmetry Deadlock -/
+/-! ## §4. Principle 3: Initial-Speaker Tie-Break Breaks the `G`-Symmetry Deadlock -/
 
 /-- Swap the two agents in a `G × G` orientation pair. -/
 def groupSwapAgents {G : Type u} (p : G × G) : G × G :=
@@ -819,8 +819,8 @@ For ANY group `grp : GroupStruct G` and nontrivial `g₀ ≠ grp.one`:
 2. `relInterface grp (h, h) = grp.one` is `ParamIndep` in `h`, so consensus never entails a unique
    privileged global orientation (`h = grp.one` or `h = g₀`) via `Boundaries.ParamIndep.notEntails`;
 3. Every run alternates `speaker` (`GroupNoPermanentSovereign`, turn-label fairness only);
-4. From any `s₀`, step 1 unilaterally locks `pair` to `s₀.speaker`'s orientation forever (subsequent
-   turns are no-ops on `pair` — exogenous first-speaker tie-break, not iterative rotation);
+4. From any `s₀`, one step reaches `p.1 = p.2` (`relInterface = grp.one`) and stays there
+   (`ViabilityKernel`); that the value remains `s₀.speaker`'s follows from the step function only;
 5. Conjoins `MultiAgentCoSelection.rotatingOrderConvergesWithoutDominance` (same step-1 lock-in). -/
 theorem rotatingReferenceBreaksDeadlockWithoutSovereignty {G : Type u} (grp : GroupStruct G)
     (g₀ : G) (hNe : g₀ ≠ grp.one) :
@@ -920,7 +920,7 @@ symmetry composition:
      utility alignment strictly accelerates shared-floor collapse);
   3. Instantiated `SymmetryComposition.pairLocalBlindToRelativeSymmetry` on `phaseConjSys`.
 
-- **Horn 2 (Single rigid global scalar / permanent sovereign hits the triple wall):**
+- **Horn 2 (No ring-compatible order or global gauge, no entailed convention; no sovereign is modelled):**
   1. `PhaseAlignmentWalls.phaseCompositionNoRingCompatibleOrder` (no ring-compatible scalar order
      under complex/quarter-turn composition);
   2. `PhaseAlignmentWalls.phaseInterferenceRefutesMagnitudeCert` (component magnitudes cannot
@@ -932,13 +932,14 @@ symmetry composition:
   5. `MultiAgentCoSelection.nonStationaryHarmonySurvivesWhileUniformityCollapses` (`Q15`: uniform
      peak optimization collapses under regime shift while complementary harmony survives).
 
-- **Horn 3 (Non-sovereign relative-interface governance succeeds):**
+- **Horn 3 (Relative interface, loop audit and initial-speaker tie-break):**
   1. `minimalRelativeInterfaceRestoresGuardedScalar` (Principle 1: `relInterface` restores all
-     four `GuardedScalar` guards without exposing global orientation);
+     four `GuardedScalar` guards; its invariance under global shifts is not repeated here);
   2. `loopHolonomyAuditStrictlyStrongerThanPairwiseAudit` (Principle 2: loop-holonomy audit
      catches global frustration missed by every pairwise check);
   3. `rotatingReferenceBreaksDeadlockWithoutSovereignty` (Principle 3: initial-speaker tie-break
-     locks `pair` in 1 step while alternating `speaker` and preserving `GroupLeftGaugeSym`). -/
+     reaches `p.1 = p.2` in 1 step and keeps it, while `speaker` alternates; its gauge-symmetry
+     conjunct is not repeated in this statement). -/
 theorem threeWayAlignmentFork {G : Type u} (grp : GroupStruct G) [DecidableEq G]
     (g₀ : G) (hNe : g₀ ≠ grp.one)
     (pQ15 : RegimeParams) (sched : Nat → EnvMode) (tShift : Nat)
@@ -972,7 +973,7 @@ theorem threeWayAlignmentFork {G : Type u} (grp : GroupStruct G) [DecidableEq G]
         ¬ sharedFloorOk p (rAmp.state tFast) ∧
         ¬ sharedFloorOk p (rBase.state tBase) ∧
         ¬ ViabilityKernel (faithfulAmpProcess p) (sharedFloorOk p) s₀)) ∧
-    -- Horn 2: Rigid global scalar / permanent sovereign hits the triple wall
+    -- Horn 2: No ring-compatible order or global gauge, no entailed convention
     (((¬ ∃ ordC : OrderedRingData PhaseVal, ordC.ring = csComplexRing) ∧
       (∀ {V : Type u} (ordV : OrderedRingData V),
         RingHom csComplexRing ordV.ring → False)) ∧
@@ -1013,7 +1014,7 @@ theorem threeWayAlignmentFork {G : Type u} (grp : GroupStruct G) [DecidableEq G]
               (match ctx with
                | .modeA => ensembleYield pQ15 .modeA uniformSpec ≤ ensembleYield pQ15 .modeA y
                | .modeB => pQ15.upkeepCost ≤ ensembleYield pQ15 .modeB y))))) ∧
-    -- Horn 3: Non-sovereign relative-interface governance
+    -- Horn 3: Relative interface, loop audit and initial-speaker tie-break
     (GuardedScalar (twoAgentGroupRelSys grp) ∧
      (∀ n : TriAgentNet, GlobalGauge n.toHolonomyNet ↔ LoopHolonomyAudit n) ∧
      (PairwiseCompatAudit mobiusTriNet ∧

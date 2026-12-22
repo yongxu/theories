@@ -40,8 +40,10 @@ anti-"过家家" audit, without modifying any frozen `v1` module or claiming emp
    on `deliver`!). Proves `unfencedAsyncRotatingBreaksConsensus` (stale delayed packet breaks
    consensus into `CodeDisagree`) and `epochFencedAsyncRotatingPreservesConsensus` (jointly
    preserving `AsyncNetworkInv`: consensus + watermarks at `epoch` + valid in-flight packets
-   bounded by `epoch`, plus general `stalePacketDropped`, `SymbolSym` on both `broadcast` and
-   `deliver`, and strict speaker alternation).
+   bounded by `epoch`, plus stale packets to `.left` dropped, `SymbolSym` on both `broadcast` and
+   `deliver`, and `speaker.swap ≠ speaker`). **Scope:** `broadcast` writes symbol and epoch into
+   both agents in the same step and only queues copies, so this shows that old in-flight packets
+   cannot break a consensus that already holds, not that agreement is reached through delayed delivery.
 4. **§4 (`Q15`) — Blind Handoff Without `true_mode` Oracle:**
    Formalizes `survivalDoesNotImplyCoverage` (`FiberSplit` over identical blind artifact and reserve
    history where fixed action `.modeA` keeps both states alive), `cyclicGuesserDefeatedByJumpAC`,
@@ -604,7 +606,8 @@ structure AsyncCodeState where
   lastEpochR : Nat
   inFlight : List AsyncMsg
 
-/-- Async network actions: clean rotating broadcast or delivery of an in-flight packet. -/
+/-- Async network actions: `broadcast` writes the speaker's symbol and epoch into BOTH agents in the
+same step and also queues a copy for each; `deliver` processes one in-flight packet. -/
 inductive AsyncAction where
   | broadcast : AsyncAction
   | deliver : AsyncMsg → AsyncAction
@@ -744,9 +747,11 @@ private theorem mapSwapAppend (xs ys : List AsyncMsg) :
 in-flight packet buffer (zero payload precondition on `deliver`!):
 1. `AsyncNetworkInv` (hence `AsyncConsensus`) is an `Invariant` and `ViabilityKernel` for every
    valid starting state (even containing arbitrary stale dissenting packets with `sendEpoch < epoch`!);
-2. **General stale-packet drop:** ANY in-flight packet with `msg.sendEpoch < lastEpoch` is
-   dropped as a no-op;
-3. Broadcast turns strictly alternate speakers (`speaker.swap ≠ speaker`, zero permanent sovereign);
+2. **Stale-packet drop (`.left` target):** an in-flight packet to `.left` with
+   `msg.sendEpoch < s.lastEpochL` is dropped as a no-op (`.right` behaves the same by definition,
+   but is not a conjunct);
+3. `s.speaker.swap ≠ s.speaker`: the turn label changes; once both agents agree, who speaks
+   never changes the symbol;
 4. Full `SymbolSym` holds for **both** `broadcast` and `deliver` transitions. -/
 theorem epochFencedAsyncRotatingPreservesConsensus (s₀ : AsyncCodeState)
     (hInit : AsyncNetworkInv s₀) :

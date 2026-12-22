@@ -12,9 +12,9 @@ set_option backward.match.sparseCases false
 /-!
 # Symmetry Composition, Coset Geometry & Loop Holonomy (`Dao.Core.Structure.SymmetryComposition`)
 
-Formalizes the shared structural mother law behind multi-site symmetry blindness, relative-offset
-cosets `G^N / Δ(G) ≅ G^{N-1}`, loop-holonomy gluing obstructions over `HorizonAtlas`, and the
-abstract two-way exit dichotomy — strictly `#[]` zero-axiom, `Init`-only, domain-free.
+Collects general results on multi-site symmetry blindness, relative-offset cosets
+`G^N / Δ(G) ≅ G^{N-1}`, loop holonomy over `HorizonAtlas` and a two-way exit dichotomy. Blindness
+and holonomy do not use the coset theorems (no other module does). `#[]`, `Init`-only, domain-free.
 
 1. **Group Laws & `ℤ₂` (`boolXorGroup`):**
    Reuses `GroupFactorization.boolXorGroup` (`mul := boolXor`, `one := false`, `inv := id`) and
@@ -25,7 +25,7 @@ abstract two-way exit dichotomy — strictly `#[]` zero-axiom, `Init`-only, doma
    Inductive length-indexed vector `SymVec (A : Type u) : Nat → Type u` with `map`, `zipWith`,
    `head`, `tail`, `replicate`, `#[]` structural equality lemmas without `funext`, and 2-site
    (`X × X`) / 3-site (`X × X × X`) convenience adapters.
-3. **Symmetry-Composition Mother Law (`G^{n+1} / Δ(G) ≅ G^n`):**
+3. **Local Blindness, and Relative-Offset Cosets Proved Separately (`G^{n+1} / Δ(G) ≅ G^n`):**
    `LocalObsInv`, `singleSystemLocalBlindToG`, `relativeOffsets`,
    `diagActionPreservesRelativeOffsets`, `relativeOffsetsEqIffDiagShift` (exact coset
    characterization with zero `Quot`/`funext`), `relativeOffsetsSurjective`, constructive `2^n`
@@ -257,7 +257,7 @@ theorem ofTripleToTriple {A : Type u} (v : SymVec A 3) : ofTriple (toTriple v) =
 
 end SymVec
 
-/-! ## 3. General Symmetry-Composition Mother Law (`G^{n+1} / Δ(G) ≅ G^n`) -/
+/-! ## 3. Local Blindness, and Relative-Offset Cosets Proved Separately (`G^{n+1} / Δ(G) ≅ G^n`) -/
 
 /-- Local observation invariance under a carrier–group action `sys`. -/
 def LocalObsInv {G : Type u} {X : Type v} {Obs : Type w}

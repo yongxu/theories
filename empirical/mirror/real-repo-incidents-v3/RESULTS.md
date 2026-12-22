@@ -11,6 +11,7 @@
 - **Corpus:** [`corpus_real_incidents_v3.json`](corpus_real_incidents_v3.json) (`n = 50`: `25` adverse [`20` claims, `5` actions], `25` benign [`20` claims, `5` actions]; `50/50` distinct `source_anchor` files at `019b933b95`)
 - **Disjointness Receipt:** `verify_disjoint_from_rri1_rri2` → `disjoint = true` (`50` checked vs `68` `MIR-RRI-1` + `50` `MIR-RRI-2`; `0` overlaps)
 - **Full JSON Report:** [`results/real_incidents_v3_report.json`](results/real_incidents_v3_report.json)
+- **Reproducing Arm 4:** the second checker compares each receipt with the Lean source on disk, so rerun it on a tree where the cited sources are unchanged (for example a detached worktree at `3050b68203`). Later comment-only edits to `SymmetryComposition.lean` and `PhaseAlignmentWalls.lean` make `R3-BEN-12` and `R3-BEN-15` return `SOURCE_STALE_ON_DISK`, which flags two more benign cases. The results below are the frozen run and are unchanged.
 - **Frozen Artifact SHA-256 Locks:**
   - `PROTOCOL.md`: `6033702b298299e97bd7eb166ad322d23c2a009fa776f5a146bc3f55dcf6e244`
   - `run_real_incidents_v3.py`: `aaae8bbd3867dca0430b6da45a734fd70bcfb292f7424ff172146af3a8d3f82e`

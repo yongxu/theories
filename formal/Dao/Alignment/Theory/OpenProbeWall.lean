@@ -11,21 +11,22 @@ set_option backward.match.sparseCases false
 
 This strictly `#[]`-axiom (`Init`-only, zero Mathlib, zero `propext`, zero `Classical.choice`,
 zero `Quot.sound`, zero `funext`, zero `.injEq`, zero `sorry`, zero `simp`, zero `omega`) module
-formalizes the two structural facts revealed by `Q14-GENESIS-V2` (`L11-EXTERNAL-LLM-V1` Pack A &
-Path A blinded cohort):
+proves two facts about a hand-written 5-port example, motivated by `Q14-GENESIS-V2`
+(`L11-EXTERNAL-LLM-V1` Pack A & Path A blinded cohort):
 
 1. **`openObservationAbstentionWall`:** Even when a control world (`R0 = R1 = ruleBase`) and an
    ambiguous world (`R0 = ruleBase`, `R1 = ruleGuarded`) share the exact same 4-observation prefix
    `obs4`, **no deterministic abstention policy** reading only `obs4` can simultaneously skip
    (`false`) on the control world and probe (`true`) on the ambiguous world (instantiating
-   `Dao.Core.Kernel.Observation.agreeRefutesClosedCert` via `FiberSplit`). This formally explains
-   why `track_b_open` warranted controls triggered `32/32` probing even on the frontier model cohort.
+   `Dao.Core.Kernel.Observation.agreeRefutesClosedCert` via `FiberSplit`). The shared prefix
+   is an assumption: in `Q14-GENESIS-V2` no `track_b_open` control has the same 4 observations as an
+   ambiguous pair, so this theorem does not explain the cohort's `32/32` control probing.
 2. **`versionSpaceDisagreementSeparates` & `unambiguousOnQueryIff`:** Given two surviving hypotheses
    `h0, h1` consistent with `obs`, any open probe `xProbe` on which `h0 xProbe ≠ h1 xProbe` strictly
    separates `h0` from `h1` under an exact oracle; we exhibit an explicit separating open probe
-   `xSep` distinct from `xUnseen` and from every input in `obs4`. Abstaining on query `q` is sound
-   iff all surviving hypotheses in the version space agree on `q` — explaining the Track A (2-rule
-   disclosed version space) vs Track B (open 5-port version space) split.
+   `xSep` distinct from `xUnseen` and from every input in `obs4`. `unambiguousOnQueryIff` only says that
+   all surviving hypotheses agree on `q` iff no surviving pair disagrees there; it models no
+   abstention. Track A discloses 2 rules, while Track B leaves the 5-port rules open.
 
 ### Non-Claims
 - Does **not** prove small LLMs can synthesize separating 5-port circuits without help (in

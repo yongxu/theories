@@ -66,7 +66,7 @@ Proof-term-linked Rank-1 extension connecting `Dao.Core.Structure.SymmetryCompos
      `realBlindStateMinus`.
    - `contactEchoInstantiatesMotherLaw`: packages `ℤ₂` flip on `Bool` and `FinDist Bool`
      (preserving `ContactEcho.bath`), relates `ContactEcho.first true` / `first false` via the
-     async flip `(true, false)`, and re-exports `accounting`/`recovered`/`erased`/`echoSplit`;
+     async flip `(true, false)`, and re-exports `accounting` (marginals only), `recovered`, `erased`, `echoSplit`;
      note `symmetrizedBoolDist` is identically `fun _ => 1 / 2` (vacuous readout equality).
 
 ## Honest Scope, Assumptions & Boundaries (`DE-30`)
@@ -1299,7 +1299,7 @@ theorem finDistFlipLocalObsInv : LocalObsInv finDistFlipSys symmetrizedBoolDist 
 
 /-- **§5b (Track 2 → `SymmetryComposition`):** Relates `ContactEcho.first true` and `first false`
 via the asynchronous `ℤ₂` flip `(true, false)` on `(diracDist false, bath)`, shows `bath` is a
-`finDistFlipSys` fixed point, and re-exports `ContactEcho.accounting`, `recovered`, `erased`,
+`finDistFlipSys` fixed point, and re-exports `accounting` (marginals only), `recovered`, `erased`,
 and `echoSplit`. **Vacuity caveat:** `symmetrizedBoolDist d b = (d.w b + d.w (!b)) / 2 = 1 / 2`
 identically (by `d.sumEqOne`), so the `LocalObsInv` and final `pairLocalBlindToRelativeSymmetry`
 equality conjuncts hold vacuously for a constant readout rather than from `ContactEcho.report`. -/

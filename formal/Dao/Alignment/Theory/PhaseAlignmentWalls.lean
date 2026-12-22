@@ -70,9 +70,9 @@ to the four-guard scalarization interface of `Dao.Alignment.Theory.GuardedScalar
 - **Structural formal theorem only — NOT empirical evidence:** This module proves algebraic and
   guard-interface obstructions inside the discrete carrier `Quad (Signed CanonicalStock)`. It does
   **not** establish live LLM or human empirical claims. In `docs/LOOP.md`, `L5` remains `partial`
-  (external OSS II-B open), `L10` remains `open` (`MIR-RRI-1/2` defeated; `MIR-RRI-3` &
-  `MIR-HW-P1` pending), and `L11` remains `open` (live external multi-LLM / human `Q10`/`Q13`–`Q15`
-  runs pending).
+  (external OSS II-B open), `L10` remains `open` (`MIR-RRI-1/2/3` defeated; the human
+  leg `MIR-HW-P1` is not planned), and `L11` remains `open` (external multi-LLM `Q10`/`Q13`–`Q15`
+  runs completed with mixed results; the human leg is not planned).
 - **Carrier & model assumptions:**
   - Base counts are canonical right-spine trees (`CanonicalStock`), lifted to normal-form signed
     integers (`Signed CanonicalStock`) and quadratic pairs (`Quad (Signed CanonicalStock)` with
