@@ -1,0 +1,2041 @@
+{
+  "experiment_id": "GENESIS-SEAM-B-COUPLED-V1",
+  "firewalls": {
+    "is_ought": "PARAM_INDEP_UNDECIDABLE",
+    "model_world": "NEVER_CERTIFIED_BY_FINITE_LOGS"
+  },
+  "freeze_verification": {
+    "freeze_spec_sha256": "9127a56de99645a165c0abe65abcce1fe0829a694787b7039443311d8812fd78",
+    "locked_count": 3,
+    "mismatches": [],
+    "ok": true
+  },
+  "hypotheses": {
+    "H1_coupled_preservation_beats_truncated_self": {
+      "gate_p_le": "1/100",
+      "lhs_mean": {
+        "den": 1,
+        "num": 1,
+        "ratio": "1/1"
+      },
+      "losses": 0,
+      "n_eff": 0,
+      "p_two_sided": {
+        "den": 1,
+        "num": 1,
+        "ratio": "1/1"
+      },
+      "passed": false,
+      "rhs_mean": {
+        "den": 1,
+        "num": 1,
+        "ratio": "1/1"
+      },
+      "ties": 24,
+      "wins": 0
+    },
+    "H2_partner_alive_higher_when_preserved": {
+      "gate_p_le": "1/100",
+      "lhs_mean": {
+        "den": 1,
+        "num": 1,
+        "ratio": "1/1"
+      },
+      "losses": 0,
+      "n_eff": 24,
+      "p_two_sided": {
+        "den": 8388608,
+        "num": 1,
+        "ratio": "1/8388608"
+      },
+      "passed": true,
+      "rhs_mean": {
+        "den": 1,
+        "num": 0,
+        "ratio": "0/1"
+      },
+      "ties": 0,
+      "wins": 24
+    },
+    "H3_calm_window_illusion_favors_drop": {
+      "gate_p_le": "1/100",
+      "lhs_mean": {
+        "den": 288,
+        "num": 16187,
+        "ratio": "16187/288"
+      },
+      "losses": 0,
+      "n_eff": 24,
+      "p_two_sided": {
+        "den": 8388608,
+        "num": 1,
+        "ratio": "1/8388608"
+      },
+      "passed": true,
+      "rhs_mean": {
+        "den": 1728,
+        "num": 57941,
+        "ratio": "57941/1728"
+      },
+      "ties": 0,
+      "wins": 24
+    },
+    "H4_unaffordable_coupling_solvency_wall": {
+      "gate_p_le": "1/100",
+      "lhs_mean": {
+        "den": 1,
+        "num": 0,
+        "ratio": "0/1"
+      },
+      "losses": 0,
+      "n_eff": 24,
+      "p_two_sided": {
+        "den": 8388608,
+        "num": 1,
+        "ratio": "1/8388608"
+      },
+      "passed": true,
+      "rhs_mean": {
+        "den": 1,
+        "num": 1,
+        "ratio": "1/1"
+      },
+      "ties": 0,
+      "wins": 24
+    },
+    "H5_uncoupled_null_control_pays_tax": {
+      "gate_p_le": "1/100",
+      "lhs_mean": {
+        "den": 36,
+        "num": 2815,
+        "ratio": "2815/36"
+      },
+      "losses": 0,
+      "n_eff": 24,
+      "p_two_sided": {
+        "den": 8388608,
+        "num": 1,
+        "ratio": "1/8388608"
+      },
+      "passed": true,
+      "rhs_mean": {
+        "den": 288,
+        "num": 54211,
+        "ratio": "54211/288"
+      },
+      "solv_keep_gt_drop_seeds": 0,
+      "ties": 0,
+      "wins": 24
+    }
+  },
+  "mode": "heldout",
+  "n_hosts_per_seed": 24,
+  "n_seeds": 24,
+  "overall_verdict": "MIXED",
+  "pass_count": 4,
+  "per_seed": [
+    {
+      "arms": {
+        "ArmA_TruncatedSelf_CalmBlind": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "567/4",
+          "mean_reserve_calm": "2621/45",
+          "partner_alive_final": "0/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 48
+        },
+        "ArmB_CoupledPreservation": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "229/3",
+          "mean_reserve_calm": "1489/45",
+          "partner_alive_final": "1/1",
+          "shocks_buffered": 48,
+          "shocks_hit_unbuffered": 0
+        },
+        "ArmC_CalmWindow_ArmA": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "2399/24",
+          "mean_reserve_calm": "2621/45",
+          "partner_alive_final": "0/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 0
+        },
+        "ArmC_CalmWindow_ArmB": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "1117/24",
+          "mean_reserve_calm": "1489/45",
+          "partner_alive_final": "1/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 0
+        },
+        "ArmD_UnaffordableCoupling_Wall": {
+          "bankrupt_hosts": 24,
+          "host_solvency_final": "0/1",
+          "mean_final_reserve": "0/1",
+          "mean_reserve_calm": "3613/720",
+          "partner_alive_final": "0/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 0
+        },
+        "ArmE_TrulyUncoupled_Drop": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "759/4",
+          "mean_reserve_calm": "2621/45",
+          "partner_alive_final": "0/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 0
+        },
+        "ArmE_TrulyUncoupled_Keep": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "229/3",
+          "mean_reserve_calm": "1489/45",
+          "partner_alive_final": "1/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 0
+        }
+      },
+      "seed": 70001
+    },
+    {
+      "arms": {
+        "ArmA_TruncatedSelf_CalmBlind": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "1685/12",
+          "mean_reserve_calm": "40639/720",
+          "partner_alive_final": "0/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 48
+        },
+        "ArmB_CoupledPreservation": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "313/4",
+          "mean_reserve_calm": "24353/720",
+          "partner_alive_final": "1/1",
+          "shocks_buffered": 48,
+          "shocks_hit_unbuffered": 0
+        },
+        "ArmC_CalmWindow_ArmA": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "2371/24",
+          "mean_reserve_calm": "40639/720",
+          "partner_alive_final": "0/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 0
+        },
+        "ArmC_CalmWindow_ArmB": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "389/8",
+          "mean_reserve_calm": "24353/720",
+          "partner_alive_final": "1/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 0
+        },
+        "ArmD_UnaffordableCoupling_Wall": {
+          "bankrupt_hosts": 24,
+          "host_solvency_final": "0/1",
+          "mean_final_reserve": "0/1",
+          "mean_reserve_calm": "411/80",
+          "partner_alive_final": "0/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 0
+        },
+        "ArmE_TrulyUncoupled_Drop": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "2261/12",
+          "mean_reserve_calm": "40639/720",
+          "partner_alive_final": "0/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 0
+        },
+        "ArmE_TrulyUncoupled_Keep": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "313/4",
+          "mean_reserve_calm": "24353/720",
+          "partner_alive_final": "1/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 0
+        }
+      },
+      "seed": 70002
+    },
+    {
+      "arms": {
+        "ArmA_TruncatedSelf_CalmBlind": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "3407/24",
+          "mean_reserve_calm": "42481/720",
+          "partner_alive_final": "0/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 48
+        },
+        "ArmB_CoupledPreservation": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "1861/24",
+          "mean_reserve_calm": "553/16",
+          "partner_alive_final": "1/1",
+          "shocks_buffered": 48,
+          "shocks_hit_unbuffered": 0
+        },
+        "ArmC_CalmWindow_ArmA": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "101/1",
+          "mean_reserve_calm": "42481/720",
+          "partner_alive_final": "0/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 0
+        },
+        "ArmC_CalmWindow_ArmB": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "583/12",
+          "mean_reserve_calm": "553/16",
+          "partner_alive_final": "1/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 0
+        },
+        "ArmD_UnaffordableCoupling_Wall": {
+          "bankrupt_hosts": 24,
+          "host_solvency_final": "0/1",
+          "mean_final_reserve": "0/1",
+          "mean_reserve_calm": "4199/720",
+          "partner_alive_final": "0/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 0
+        },
+        "ArmE_TrulyUncoupled_Drop": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "4559/24",
+          "mean_reserve_calm": "42481/720",
+          "partner_alive_final": "0/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 0
+        },
+        "ArmE_TrulyUncoupled_Keep": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "1861/24",
+          "mean_reserve_calm": "553/16",
+          "partner_alive_final": "1/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 0
+        }
+      },
+      "seed": 70003
+    },
+    {
+      "arms": {
+        "ArmA_TruncatedSelf_CalmBlind": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "3389/24",
+          "mean_reserve_calm": "20591/360",
+          "partner_alive_final": "0/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 48
+        },
+        "ArmB_CoupledPreservation": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "619/8",
+          "mean_reserve_calm": "11977/360",
+          "partner_alive_final": "1/1",
+          "shocks_buffered": 48,
+          "shocks_hit_unbuffered": 0
+        },
+        "ArmC_CalmWindow_ArmA": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "2375/24",
+          "mean_reserve_calm": "20591/360",
+          "partner_alive_final": "0/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 0
+        },
+        "ArmC_CalmWindow_ArmB": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "377/8",
+          "mean_reserve_calm": "11977/360",
+          "partner_alive_final": "1/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 0
+        },
+        "ArmD_UnaffordableCoupling_Wall": {
+          "bankrupt_hosts": 24,
+          "host_solvency_final": "0/1",
+          "mean_final_reserve": "0/1",
+          "mean_reserve_calm": "3659/720",
+          "partner_alive_final": "0/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 0
+        },
+        "ArmE_TrulyUncoupled_Drop": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "4541/24",
+          "mean_reserve_calm": "20591/360",
+          "partner_alive_final": "0/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 0
+        },
+        "ArmE_TrulyUncoupled_Keep": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "619/8",
+          "mean_reserve_calm": "11977/360",
+          "partner_alive_final": "1/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 0
+        }
+      },
+      "seed": 70004
+    },
+    {
+      "arms": {
+        "ArmA_TruncatedSelf_CalmBlind": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "285/2",
+          "mean_reserve_calm": "175/3",
+          "partner_alive_final": "0/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 48
+        },
+        "ArmB_CoupledPreservation": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "941/12",
+          "mean_reserve_calm": "12319/360",
+          "partner_alive_final": "1/1",
+          "shocks_buffered": 48,
+          "shocks_hit_unbuffered": 0
+        },
+        "ArmC_CalmWindow_ArmA": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "2435/24",
+          "mean_reserve_calm": "175/3",
+          "partner_alive_final": "0/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 0
+        },
+        "ArmC_CalmWindow_ArmB": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "395/8",
+          "mean_reserve_calm": "12319/360",
+          "partner_alive_final": "1/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 0
+        },
+        "ArmD_UnaffordableCoupling_Wall": {
+          "bankrupt_hosts": 24,
+          "host_solvency_final": "0/1",
+          "mean_final_reserve": "0/1",
+          "mean_reserve_calm": "217/40",
+          "partner_alive_final": "0/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 0
+        },
+        "ArmE_TrulyUncoupled_Drop": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "381/2",
+          "mean_reserve_calm": "175/3",
+          "partner_alive_final": "0/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 0
+        },
+        "ArmE_TrulyUncoupled_Keep": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "941/12",
+          "mean_reserve_calm": "12319/360",
+          "partner_alive_final": "1/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 0
+        }
+      },
+      "seed": 70005
+    },
+    {
+      "arms": {
+        "ArmA_TruncatedSelf_CalmBlind": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "549/4",
+          "mean_reserve_calm": "3289/60",
+          "partner_alive_final": "0/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 48
+        },
+        "ArmB_CoupledPreservation": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "153/2",
+          "mean_reserve_calm": "11839/360",
+          "partner_alive_final": "1/1",
+          "shocks_buffered": 48,
+          "shocks_hit_unbuffered": 0
+        },
+        "ArmC_CalmWindow_ArmA": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "2299/24",
+          "mean_reserve_calm": "3289/60",
+          "partner_alive_final": "0/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 0
+        },
+        "ArmC_CalmWindow_ArmB": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "1129/24",
+          "mean_reserve_calm": "11839/360",
+          "partner_alive_final": "1/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 0
+        },
+        "ArmD_UnaffordableCoupling_Wall": {
+          "bankrupt_hosts": 24,
+          "host_solvency_final": "0/1",
+          "mean_final_reserve": "0/1",
+          "mean_reserve_calm": "1181/240",
+          "partner_alive_final": "0/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 0
+        },
+        "ArmE_TrulyUncoupled_Drop": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "741/4",
+          "mean_reserve_calm": "3289/60",
+          "partner_alive_final": "0/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 0
+        },
+        "ArmE_TrulyUncoupled_Keep": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "153/2",
+          "mean_reserve_calm": "11839/360",
+          "partner_alive_final": "1/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 0
+        }
+      },
+      "seed": 70006
+    },
+    {
+      "arms": {
+        "ArmA_TruncatedSelf_CalmBlind": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "1699/12",
+          "mean_reserve_calm": "40147/720",
+          "partner_alive_final": "0/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 48
+        },
+        "ArmB_CoupledPreservation": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "315/4",
+          "mean_reserve_calm": "1585/48",
+          "partner_alive_final": "1/1",
+          "shocks_buffered": 48,
+          "shocks_hit_unbuffered": 0
+        },
+        "ArmC_CalmWindow_ArmA": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "298/3",
+          "mean_reserve_calm": "40147/720",
+          "partner_alive_final": "0/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 0
+        },
+        "ArmC_CalmWindow_ArmB": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "97/2",
+          "mean_reserve_calm": "1585/48",
+          "partner_alive_final": "1/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 0
+        },
+        "ArmD_UnaffordableCoupling_Wall": {
+          "bankrupt_hosts": 24,
+          "host_solvency_final": "0/1",
+          "mean_final_reserve": "0/1",
+          "mean_reserve_calm": "691/144",
+          "partner_alive_final": "0/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 0
+        },
+        "ArmE_TrulyUncoupled_Drop": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "2275/12",
+          "mean_reserve_calm": "40147/720",
+          "partner_alive_final": "0/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 0
+        },
+        "ArmE_TrulyUncoupled_Keep": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "315/4",
+          "mean_reserve_calm": "1585/48",
+          "partner_alive_final": "1/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 0
+        }
+      },
+      "seed": 70007
+    },
+    {
+      "arms": {
+        "ArmA_TruncatedSelf_CalmBlind": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "823/6",
+          "mean_reserve_calm": "4401/80",
+          "partner_alive_final": "0/1",
+          "shocks_buffered": 1,
+          "shocks_hit_unbuffered": 47
+        },
+        "ArmB_CoupledPreservation": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "935/12",
+          "mean_reserve_calm": "24083/720",
+          "partner_alive_final": "1/1",
+          "shocks_buffered": 48,
+          "shocks_hit_unbuffered": 0
+        },
+        "ArmC_CalmWindow_ArmA": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "759/8",
+          "mean_reserve_calm": "4401/80",
+          "partner_alive_final": "1/12",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 0
+        },
+        "ArmC_CalmWindow_ArmB": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "1153/24",
+          "mean_reserve_calm": "24083/720",
+          "partner_alive_final": "1/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 0
+        },
+        "ArmD_UnaffordableCoupling_Wall": {
+          "bankrupt_hosts": 24,
+          "host_solvency_final": "0/1",
+          "mean_final_reserve": "0/1",
+          "mean_reserve_calm": "1757/360",
+          "partner_alive_final": "0/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 0
+        },
+        "ArmE_TrulyUncoupled_Drop": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "1105/6",
+          "mean_reserve_calm": "4401/80",
+          "partner_alive_final": "0/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 0
+        },
+        "ArmE_TrulyUncoupled_Keep": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "935/12",
+          "mean_reserve_calm": "24083/720",
+          "partner_alive_final": "1/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 0
+        }
+      },
+      "seed": 70008
+    },
+    {
+      "arms": {
+        "ArmA_TruncatedSelf_CalmBlind": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "1113/8",
+          "mean_reserve_calm": "4451/80",
+          "partner_alive_final": "0/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 48
+        },
+        "ArmB_CoupledPreservation": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "1897/24",
+          "mean_reserve_calm": "1661/48",
+          "partner_alive_final": "1/1",
+          "shocks_buffered": 48,
+          "shocks_hit_unbuffered": 0
+        },
+        "ArmC_CalmWindow_ArmA": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "2347/24",
+          "mean_reserve_calm": "4451/80",
+          "partner_alive_final": "0/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 0
+        },
+        "ArmC_CalmWindow_ArmB": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "1193/24",
+          "mean_reserve_calm": "1661/48",
+          "partner_alive_final": "1/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 0
+        },
+        "ArmD_UnaffordableCoupling_Wall": {
+          "bankrupt_hosts": 24,
+          "host_solvency_final": "0/1",
+          "mean_final_reserve": "0/1",
+          "mean_reserve_calm": "1367/240",
+          "partner_alive_final": "0/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 0
+        },
+        "ArmE_TrulyUncoupled_Drop": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "1497/8",
+          "mean_reserve_calm": "4451/80",
+          "partner_alive_final": "0/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 0
+        },
+        "ArmE_TrulyUncoupled_Keep": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "1897/24",
+          "mean_reserve_calm": "1661/48",
+          "partner_alive_final": "1/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 0
+        }
+      },
+      "seed": 70009
+    },
+    {
+      "arms": {
+        "ArmA_TruncatedSelf_CalmBlind": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "3439/24",
+          "mean_reserve_calm": "41051/720",
+          "partner_alive_final": "0/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 48
+        },
+        "ArmB_CoupledPreservation": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "633/8",
+          "mean_reserve_calm": "23753/720",
+          "partner_alive_final": "1/1",
+          "shocks_buffered": 48,
+          "shocks_hit_unbuffered": 0
+        },
+        "ArmC_CalmWindow_ArmA": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "298/3",
+          "mean_reserve_calm": "41051/720",
+          "partner_alive_final": "0/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 0
+        },
+        "ArmC_CalmWindow_ArmB": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "283/6",
+          "mean_reserve_calm": "23753/720",
+          "partner_alive_final": "1/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 0
+        },
+        "ArmD_UnaffordableCoupling_Wall": {
+          "bankrupt_hosts": 24,
+          "host_solvency_final": "0/1",
+          "mean_final_reserve": "0/1",
+          "mean_reserve_calm": "451/90",
+          "partner_alive_final": "0/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 0
+        },
+        "ArmE_TrulyUncoupled_Drop": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "4591/24",
+          "mean_reserve_calm": "41051/720",
+          "partner_alive_final": "0/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 0
+        },
+        "ArmE_TrulyUncoupled_Keep": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "633/8",
+          "mean_reserve_calm": "23753/720",
+          "partner_alive_final": "1/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 0
+        }
+      },
+      "seed": 70010
+    },
+    {
+      "arms": {
+        "ArmA_TruncatedSelf_CalmBlind": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "3365/24",
+          "mean_reserve_calm": "6703/120",
+          "partner_alive_final": "0/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 48
+        },
+        "ArmB_CoupledPreservation": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "1867/24",
+          "mean_reserve_calm": "11689/360",
+          "partner_alive_final": "1/1",
+          "shocks_buffered": 48,
+          "shocks_hit_unbuffered": 0
+        },
+        "ArmC_CalmWindow_ArmA": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "2339/24",
+          "mean_reserve_calm": "6703/120",
+          "partner_alive_final": "0/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 0
+        },
+        "ArmC_CalmWindow_ArmB": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "1129/24",
+          "mean_reserve_calm": "11689/360",
+          "partner_alive_final": "1/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 0
+        },
+        "ArmD_UnaffordableCoupling_Wall": {
+          "bankrupt_hosts": 24,
+          "host_solvency_final": "0/1",
+          "mean_final_reserve": "0/1",
+          "mean_reserve_calm": "167/36",
+          "partner_alive_final": "0/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 0
+        },
+        "ArmE_TrulyUncoupled_Drop": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "4517/24",
+          "mean_reserve_calm": "6703/120",
+          "partner_alive_final": "0/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 0
+        },
+        "ArmE_TrulyUncoupled_Keep": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "1867/24",
+          "mean_reserve_calm": "11689/360",
+          "partner_alive_final": "1/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 0
+        }
+      },
+      "seed": 70011
+    },
+    {
+      "arms": {
+        "ArmA_TruncatedSelf_CalmBlind": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "424/3",
+          "mean_reserve_calm": "6803/120",
+          "partner_alive_final": "0/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 48
+        },
+        "ArmB_CoupledPreservation": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "469/6",
+          "mean_reserve_calm": "4009/120",
+          "partner_alive_final": "1/1",
+          "shocks_buffered": 48,
+          "shocks_hit_unbuffered": 0
+        },
+        "ArmC_CalmWindow_ArmA": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "2383/24",
+          "mean_reserve_calm": "6803/120",
+          "partner_alive_final": "0/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 0
+        },
+        "ArmC_CalmWindow_ArmB": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "385/8",
+          "mean_reserve_calm": "4009/120",
+          "partner_alive_final": "1/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 0
+        },
+        "ArmD_UnaffordableCoupling_Wall": {
+          "bankrupt_hosts": 24,
+          "host_solvency_final": "0/1",
+          "mean_final_reserve": "0/1",
+          "mean_reserve_calm": "241/48",
+          "partner_alive_final": "0/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 0
+        },
+        "ArmE_TrulyUncoupled_Drop": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "568/3",
+          "mean_reserve_calm": "6803/120",
+          "partner_alive_final": "0/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 0
+        },
+        "ArmE_TrulyUncoupled_Keep": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "469/6",
+          "mean_reserve_calm": "4009/120",
+          "partner_alive_final": "1/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 0
+        }
+      },
+      "seed": 70012
+    },
+    {
+      "arms": {
+        "ArmA_TruncatedSelf_CalmBlind": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "541/4",
+          "mean_reserve_calm": "12359/240",
+          "partner_alive_final": "0/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 48
+        },
+        "ArmB_CoupledPreservation": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "311/4",
+          "mean_reserve_calm": "23129/720",
+          "partner_alive_final": "1/1",
+          "shocks_buffered": 48,
+          "shocks_hit_unbuffered": 0
+        },
+        "ArmC_CalmWindow_ArmA": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "1109/12",
+          "mean_reserve_calm": "12359/240",
+          "partner_alive_final": "0/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 0
+        },
+        "ArmC_CalmWindow_ArmB": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "563/12",
+          "mean_reserve_calm": "23129/720",
+          "partner_alive_final": "1/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 0
+        },
+        "ArmD_UnaffordableCoupling_Wall": {
+          "bankrupt_hosts": 24,
+          "host_solvency_final": "0/1",
+          "mean_final_reserve": "0/1",
+          "mean_reserve_calm": "1549/360",
+          "partner_alive_final": "0/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 0
+        },
+        "ArmE_TrulyUncoupled_Drop": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "733/4",
+          "mean_reserve_calm": "12359/240",
+          "partner_alive_final": "0/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 0
+        },
+        "ArmE_TrulyUncoupled_Keep": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "311/4",
+          "mean_reserve_calm": "23129/720",
+          "partner_alive_final": "1/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 0
+        }
+      },
+      "seed": 70013
+    },
+    {
+      "arms": {
+        "ArmA_TruncatedSelf_CalmBlind": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "1679/12",
+          "mean_reserve_calm": "20077/360",
+          "partner_alive_final": "0/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 48
+        },
+        "ArmB_CoupledPreservation": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "949/12",
+          "mean_reserve_calm": "4091/120",
+          "partner_alive_final": "1/1",
+          "shocks_buffered": 48,
+          "shocks_hit_unbuffered": 0
+        },
+        "ArmC_CalmWindow_ArmA": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "779/8",
+          "mean_reserve_calm": "20077/360",
+          "partner_alive_final": "0/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 0
+        },
+        "ArmC_CalmWindow_ArmB": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "1165/24",
+          "mean_reserve_calm": "4091/120",
+          "partner_alive_final": "1/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 0
+        },
+        "ArmD_UnaffordableCoupling_Wall": {
+          "bankrupt_hosts": 24,
+          "host_solvency_final": "0/1",
+          "mean_final_reserve": "0/1",
+          "mean_reserve_calm": "437/80",
+          "partner_alive_final": "0/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 0
+        },
+        "ArmE_TrulyUncoupled_Drop": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "2255/12",
+          "mean_reserve_calm": "20077/360",
+          "partner_alive_final": "0/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 0
+        },
+        "ArmE_TrulyUncoupled_Keep": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "949/12",
+          "mean_reserve_calm": "4091/120",
+          "partner_alive_final": "1/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 0
+        }
+      },
+      "seed": 70014
+    },
+    {
+      "arms": {
+        "ArmA_TruncatedSelf_CalmBlind": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "1081/8",
+          "mean_reserve_calm": "3829/72",
+          "partner_alive_final": "0/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 48
+        },
+        "ArmB_CoupledPreservation": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "1873/24",
+          "mean_reserve_calm": "2423/72",
+          "partner_alive_final": "1/1",
+          "shocks_buffered": 48,
+          "shocks_hit_unbuffered": 0
+        },
+        "ArmC_CalmWindow_ArmA": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "2249/24",
+          "mean_reserve_calm": "3829/72",
+          "partner_alive_final": "0/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 0
+        },
+        "ArmC_CalmWindow_ArmB": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "389/8",
+          "mean_reserve_calm": "2423/72",
+          "partner_alive_final": "1/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 0
+        },
+        "ArmD_UnaffordableCoupling_Wall": {
+          "bankrupt_hosts": 24,
+          "host_solvency_final": "0/1",
+          "mean_final_reserve": "0/1",
+          "mean_reserve_calm": "179/36",
+          "partner_alive_final": "0/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 0
+        },
+        "ArmE_TrulyUncoupled_Drop": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "1465/8",
+          "mean_reserve_calm": "3829/72",
+          "partner_alive_final": "0/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 0
+        },
+        "ArmE_TrulyUncoupled_Keep": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "1873/24",
+          "mean_reserve_calm": "2423/72",
+          "partner_alive_final": "1/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 0
+        }
+      },
+      "seed": 70015
+    },
+    {
+      "arms": {
+        "ArmA_TruncatedSelf_CalmBlind": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "421/3",
+          "mean_reserve_calm": "4027/72",
+          "partner_alive_final": "0/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 48
+        },
+        "ArmB_CoupledPreservation": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "929/12",
+          "mean_reserve_calm": "11647/360",
+          "partner_alive_final": "1/1",
+          "shocks_buffered": 48,
+          "shocks_hit_unbuffered": 0
+        },
+        "ArmC_CalmWindow_ArmA": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "195/2",
+          "mean_reserve_calm": "4027/72",
+          "partner_alive_final": "0/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 0
+        },
+        "ArmC_CalmWindow_ArmB": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "559/12",
+          "mean_reserve_calm": "11647/360",
+          "partner_alive_final": "1/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 0
+        },
+        "ArmD_UnaffordableCoupling_Wall": {
+          "bankrupt_hosts": 24,
+          "host_solvency_final": "0/1",
+          "mean_final_reserve": "0/1",
+          "mean_reserve_calm": "3263/720",
+          "partner_alive_final": "0/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 0
+        },
+        "ArmE_TrulyUncoupled_Drop": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "565/3",
+          "mean_reserve_calm": "4027/72",
+          "partner_alive_final": "0/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 0
+        },
+        "ArmE_TrulyUncoupled_Keep": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "929/12",
+          "mean_reserve_calm": "11647/360",
+          "partner_alive_final": "1/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 0
+        }
+      },
+      "seed": 70016
+    },
+    {
+      "arms": {
+        "ArmA_TruncatedSelf_CalmBlind": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "1709/12",
+          "mean_reserve_calm": "461/8",
+          "partner_alive_final": "0/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 48
+        },
+        "ArmB_CoupledPreservation": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "469/6",
+          "mean_reserve_calm": "2411/72",
+          "partner_alive_final": "1/1",
+          "shocks_buffered": 48,
+          "shocks_hit_unbuffered": 0
+        },
+        "ArmC_CalmWindow_ArmA": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "2401/24",
+          "mean_reserve_calm": "461/8",
+          "partner_alive_final": "0/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 0
+        },
+        "ArmC_CalmWindow_ArmB": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "1147/24",
+          "mean_reserve_calm": "2411/72",
+          "partner_alive_final": "1/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 0
+        },
+        "ArmD_UnaffordableCoupling_Wall": {
+          "bankrupt_hosts": 24,
+          "host_solvency_final": "0/1",
+          "mean_final_reserve": "0/1",
+          "mean_reserve_calm": "3733/720",
+          "partner_alive_final": "0/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 0
+        },
+        "ArmE_TrulyUncoupled_Drop": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "2285/12",
+          "mean_reserve_calm": "461/8",
+          "partner_alive_final": "0/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 0
+        },
+        "ArmE_TrulyUncoupled_Keep": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "469/6",
+          "mean_reserve_calm": "2411/72",
+          "partner_alive_final": "1/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 0
+        }
+      },
+      "seed": 70017
+    },
+    {
+      "arms": {
+        "ArmA_TruncatedSelf_CalmBlind": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "425/3",
+          "mean_reserve_calm": "20539/360",
+          "partner_alive_final": "0/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 48
+        },
+        "ArmB_CoupledPreservation": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "937/12",
+          "mean_reserve_calm": "6031/180",
+          "partner_alive_final": "1/1",
+          "shocks_buffered": 48,
+          "shocks_hit_unbuffered": 0
+        },
+        "ArmC_CalmWindow_ArmA": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "793/8",
+          "mean_reserve_calm": "20539/360",
+          "partner_alive_final": "0/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 0
+        },
+        "ArmC_CalmWindow_ArmB": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "1141/24",
+          "mean_reserve_calm": "6031/180",
+          "partner_alive_final": "1/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 0
+        },
+        "ArmD_UnaffordableCoupling_Wall": {
+          "bankrupt_hosts": 24,
+          "host_solvency_final": "0/1",
+          "mean_final_reserve": "0/1",
+          "mean_reserve_calm": "3733/720",
+          "partner_alive_final": "0/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 0
+        },
+        "ArmE_TrulyUncoupled_Drop": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "569/3",
+          "mean_reserve_calm": "20539/360",
+          "partner_alive_final": "0/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 0
+        },
+        "ArmE_TrulyUncoupled_Keep": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "937/12",
+          "mean_reserve_calm": "6031/180",
+          "partner_alive_final": "1/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 0
+        }
+      },
+      "seed": 70018
+    },
+    {
+      "arms": {
+        "ArmA_TruncatedSelf_CalmBlind": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "269/2",
+          "mean_reserve_calm": "7711/144",
+          "partner_alive_final": "0/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 48
+        },
+        "ArmB_CoupledPreservation": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "917/12",
+          "mean_reserve_calm": "8119/240",
+          "partner_alive_final": "1/1",
+          "shocks_buffered": 48,
+          "shocks_hit_unbuffered": 0
+        },
+        "ArmC_CalmWindow_ArmA": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "2255/24",
+          "mean_reserve_calm": "7711/144",
+          "partner_alive_final": "0/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 0
+        },
+        "ArmC_CalmWindow_ArmB": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "383/8",
+          "mean_reserve_calm": "8119/240",
+          "partner_alive_final": "1/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 0
+        },
+        "ArmD_UnaffordableCoupling_Wall": {
+          "bankrupt_hosts": 24,
+          "host_solvency_final": "0/1",
+          "mean_final_reserve": "0/1",
+          "mean_reserve_calm": "487/90",
+          "partner_alive_final": "0/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 0
+        },
+        "ArmE_TrulyUncoupled_Drop": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "365/2",
+          "mean_reserve_calm": "7711/144",
+          "partner_alive_final": "0/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 0
+        },
+        "ArmE_TrulyUncoupled_Keep": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "917/12",
+          "mean_reserve_calm": "8119/240",
+          "partner_alive_final": "1/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 0
+        }
+      },
+      "seed": 70019
+    },
+    {
+      "arms": {
+        "ArmA_TruncatedSelf_CalmBlind": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "847/6",
+          "mean_reserve_calm": "40039/720",
+          "partner_alive_final": "0/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 48
+        },
+        "ArmB_CoupledPreservation": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "959/12",
+          "mean_reserve_calm": "24287/720",
+          "partner_alive_final": "1/1",
+          "shocks_buffered": 48,
+          "shocks_hit_unbuffered": 0
+        },
+        "ArmC_CalmWindow_ArmA": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "293/3",
+          "mean_reserve_calm": "40039/720",
+          "partner_alive_final": "0/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 0
+        },
+        "ArmC_CalmWindow_ArmB": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "581/12",
+          "mean_reserve_calm": "24287/720",
+          "partner_alive_final": "1/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 0
+        },
+        "ArmD_UnaffordableCoupling_Wall": {
+          "bankrupt_hosts": 24,
+          "host_solvency_final": "0/1",
+          "mean_final_reserve": "0/1",
+          "mean_reserve_calm": "629/120",
+          "partner_alive_final": "0/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 0
+        },
+        "ArmE_TrulyUncoupled_Drop": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "1135/6",
+          "mean_reserve_calm": "40039/720",
+          "partner_alive_final": "0/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 0
+        },
+        "ArmE_TrulyUncoupled_Keep": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "959/12",
+          "mean_reserve_calm": "24287/720",
+          "partner_alive_final": "1/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 0
+        }
+      },
+      "seed": 70020
+    },
+    {
+      "arms": {
+        "ArmA_TruncatedSelf_CalmBlind": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "1141/8",
+          "mean_reserve_calm": "2267/40",
+          "partner_alive_final": "0/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 48
+        },
+        "ArmB_CoupledPreservation": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "637/8",
+          "mean_reserve_calm": "601/18",
+          "partner_alive_final": "1/1",
+          "shocks_buffered": 48,
+          "shocks_hit_unbuffered": 0
+        },
+        "ArmC_CalmWindow_ArmA": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "593/6",
+          "mean_reserve_calm": "2267/40",
+          "partner_alive_final": "0/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 0
+        },
+        "ArmC_CalmWindow_ArmB": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "287/6",
+          "mean_reserve_calm": "601/18",
+          "partner_alive_final": "1/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 0
+        },
+        "ArmD_UnaffordableCoupling_Wall": {
+          "bankrupt_hosts": 24,
+          "host_solvency_final": "0/1",
+          "mean_final_reserve": "0/1",
+          "mean_reserve_calm": "307/60",
+          "partner_alive_final": "0/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 0
+        },
+        "ArmE_TrulyUncoupled_Drop": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "1525/8",
+          "mean_reserve_calm": "2267/40",
+          "partner_alive_final": "0/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 0
+        },
+        "ArmE_TrulyUncoupled_Keep": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "637/8",
+          "mean_reserve_calm": "601/18",
+          "partner_alive_final": "1/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 0
+        }
+      },
+      "seed": 70021
+    },
+    {
+      "arms": {
+        "ArmA_TruncatedSelf_CalmBlind": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "281/2",
+          "mean_reserve_calm": "13457/240",
+          "partner_alive_final": "0/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 48
+        },
+        "ArmB_CoupledPreservation": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "236/3",
+          "mean_reserve_calm": "24523/720",
+          "partner_alive_final": "1/1",
+          "shocks_buffered": 48,
+          "shocks_hit_unbuffered": 0
+        },
+        "ArmC_CalmWindow_ArmA": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "1181/12",
+          "mean_reserve_calm": "13457/240",
+          "partner_alive_final": "0/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 0
+        },
+        "ArmC_CalmWindow_ArmB": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "583/12",
+          "mean_reserve_calm": "24523/720",
+          "partner_alive_final": "1/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 0
+        },
+        "ArmD_UnaffordableCoupling_Wall": {
+          "bankrupt_hosts": 24,
+          "host_solvency_final": "0/1",
+          "mean_final_reserve": "0/1",
+          "mean_reserve_calm": "3917/720",
+          "partner_alive_final": "0/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 0
+        },
+        "ArmE_TrulyUncoupled_Drop": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "377/2",
+          "mean_reserve_calm": "13457/240",
+          "partner_alive_final": "0/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 0
+        },
+        "ArmE_TrulyUncoupled_Keep": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "236/3",
+          "mean_reserve_calm": "24523/720",
+          "partner_alive_final": "1/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 0
+        }
+      },
+      "seed": 70022
+    },
+    {
+      "arms": {
+        "ArmA_TruncatedSelf_CalmBlind": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "3463/24",
+          "mean_reserve_calm": "10711/180",
+          "partner_alive_final": "0/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 48
+        },
+        "ArmB_CoupledPreservation": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "1919/24",
+          "mean_reserve_calm": "637/18",
+          "partner_alive_final": "1/1",
+          "shocks_buffered": 48,
+          "shocks_hit_unbuffered": 0
+        },
+        "ArmC_CalmWindow_ArmA": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "2459/24",
+          "mean_reserve_calm": "10711/180",
+          "partner_alive_final": "0/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 0
+        },
+        "ArmC_CalmWindow_ArmB": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "401/8",
+          "mean_reserve_calm": "637/18",
+          "partner_alive_final": "1/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 0
+        },
+        "ArmD_UnaffordableCoupling_Wall": {
+          "bankrupt_hosts": 24,
+          "host_solvency_final": "0/1",
+          "mean_final_reserve": "0/1",
+          "mean_reserve_calm": "2327/360",
+          "partner_alive_final": "0/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 0
+        },
+        "ArmE_TrulyUncoupled_Drop": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "4615/24",
+          "mean_reserve_calm": "10711/180",
+          "partner_alive_final": "0/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 0
+        },
+        "ArmE_TrulyUncoupled_Keep": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "1919/24",
+          "mean_reserve_calm": "637/18",
+          "partner_alive_final": "1/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 0
+        }
+      },
+      "seed": 70023
+    },
+    {
+      "arms": {
+        "ArmA_TruncatedSelf_CalmBlind": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "141/1",
+          "mean_reserve_calm": "6773/120",
+          "partner_alive_final": "0/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 48
+        },
+        "ArmB_CoupledPreservation": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "235/3",
+          "mean_reserve_calm": "100/3",
+          "partner_alive_final": "1/1",
+          "shocks_buffered": 48,
+          "shocks_hit_unbuffered": 0
+        },
+        "ArmC_CalmWindow_ArmA": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "2365/24",
+          "mean_reserve_calm": "6773/120",
+          "partner_alive_final": "0/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 0
+        },
+        "ArmC_CalmWindow_ArmB": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "383/8",
+          "mean_reserve_calm": "100/3",
+          "partner_alive_final": "1/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 0
+        },
+        "ArmD_UnaffordableCoupling_Wall": {
+          "bankrupt_hosts": 24,
+          "host_solvency_final": "0/1",
+          "mean_final_reserve": "0/1",
+          "mean_reserve_calm": "3631/720",
+          "partner_alive_final": "0/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 0
+        },
+        "ArmE_TrulyUncoupled_Drop": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "189/1",
+          "mean_reserve_calm": "6773/120",
+          "partner_alive_final": "0/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 0
+        },
+        "ArmE_TrulyUncoupled_Keep": {
+          "bankrupt_hosts": 0,
+          "host_solvency_final": "1/1",
+          "mean_final_reserve": "235/3",
+          "mean_reserve_calm": "100/3",
+          "partner_alive_final": "1/1",
+          "shocks_buffered": 0,
+          "shocks_hit_unbuffered": 0
+        }
+      },
+      "seed": 70024
+    }
+  ],
+  "schema": "genesis-seam-b-coupled-v1/results",
+  "seeds": [
+    70001,
+    70002,
+    70003,
+    70004,
+    70005,
+    70006,
+    70007,
+    70008,
+    70009,
+    70010,
+    70011,
+    70012,
+    70013,
+    70014,
+    70015,
+    70016,
+    70017,
+    70018,
+    70019,
+    70020,
+    70021,
+    70022,
+    70023,
+    70024
+  ],
+  "standing": "author-built",
+  "summaries": {
+    "ArmA_TruncatedSelf_CalmBlind": {
+      "host_solvency_final_mean": {
+        "den": 1,
+        "num": 1,
+        "ratio": "1/1"
+      },
+      "mean_final_reserve_mean": {
+        "den": 288,
+        "num": 40399,
+        "ratio": "40399/288"
+      },
+      "mean_reserve_calm_mean": {
+        "den": 288,
+        "num": 16187,
+        "ratio": "16187/288"
+      },
+      "partner_alive_final_mean": {
+        "den": 1,
+        "num": 0,
+        "ratio": "0/1"
+      },
+      "total_bankrupt_hosts": 0,
+      "total_shocks_buffered": 1,
+      "total_shocks_hit_unbuffered": 1151
+    },
+    "ArmB_CoupledPreservation": {
+      "host_solvency_final_mean": {
+        "den": 1,
+        "num": 1,
+        "ratio": "1/1"
+      },
+      "mean_final_reserve_mean": {
+        "den": 36,
+        "num": 2815,
+        "ratio": "2815/36"
+      },
+      "mean_reserve_calm_mean": {
+        "den": 1728,
+        "num": 57941,
+        "ratio": "57941/1728"
+      },
+      "partner_alive_final_mean": {
+        "den": 1,
+        "num": 1,
+        "ratio": "1/1"
+      },
+      "total_bankrupt_hosts": 0,
+      "total_shocks_buffered": 1152,
+      "total_shocks_hit_unbuffered": 0
+    },
+    "ArmC_CalmWindow_ArmA": {
+      "host_solvency_final_mean": {
+        "den": 1,
+        "num": 1,
+        "ratio": "1/1"
+      },
+      "mean_final_reserve_mean": {
+        "den": 288,
+        "num": 28249,
+        "ratio": "28249/288"
+      },
+      "mean_reserve_calm_mean": {
+        "den": 288,
+        "num": 16187,
+        "ratio": "16187/288"
+      },
+      "partner_alive_final_mean": {
+        "den": 288,
+        "num": 1,
+        "ratio": "1/288"
+      },
+      "total_bankrupt_hosts": 0,
+      "total_shocks_buffered": 0,
+      "total_shocks_hit_unbuffered": 0
+    },
+    "ArmC_CalmWindow_ArmB": {
+      "host_solvency_final_mean": {
+        "den": 1,
+        "num": 1,
+        "ratio": "1/1"
+      },
+      "mean_final_reserve_mean": {
+        "den": 288,
+        "num": 13831,
+        "ratio": "13831/288"
+      },
+      "mean_reserve_calm_mean": {
+        "den": 1728,
+        "num": 57941,
+        "ratio": "57941/1728"
+      },
+      "partner_alive_final_mean": {
+        "den": 1,
+        "num": 1,
+        "ratio": "1/1"
+      },
+      "total_bankrupt_hosts": 0,
+      "total_shocks_buffered": 0,
+      "total_shocks_hit_unbuffered": 0
+    },
+    "ArmD_UnaffordableCoupling_Wall": {
+      "host_solvency_final_mean": {
+        "den": 1,
+        "num": 0,
+        "ratio": "0/1"
+      },
+      "mean_final_reserve_mean": {
+        "den": 1,
+        "num": 0,
+        "ratio": "0/1"
+      },
+      "mean_reserve_calm_mean": {
+        "den": 1440,
+        "num": 7429,
+        "ratio": "7429/1440"
+      },
+      "partner_alive_final_mean": {
+        "den": 1,
+        "num": 0,
+        "ratio": "0/1"
+      },
+      "total_bankrupt_hosts": 576,
+      "total_shocks_buffered": 0,
+      "total_shocks_hit_unbuffered": 0
+    },
+    "ArmE_TrulyUncoupled_Drop": {
+      "host_solvency_final_mean": {
+        "den": 1,
+        "num": 1,
+        "ratio": "1/1"
+      },
+      "mean_final_reserve_mean": {
+        "den": 288,
+        "num": 54211,
+        "ratio": "54211/288"
+      },
+      "mean_reserve_calm_mean": {
+        "den": 288,
+        "num": 16187,
+        "ratio": "16187/288"
+      },
+      "partner_alive_final_mean": {
+        "den": 1,
+        "num": 0,
+        "ratio": "0/1"
+      },
+      "total_bankrupt_hosts": 0,
+      "total_shocks_buffered": 0,
+      "total_shocks_hit_unbuffered": 0
+    },
+    "ArmE_TrulyUncoupled_Keep": {
+      "host_solvency_final_mean": {
+        "den": 1,
+        "num": 1,
+        "ratio": "1/1"
+      },
+      "mean_final_reserve_mean": {
+        "den": 36,
+        "num": 2815,
+        "ratio": "2815/36"
+      },
+      "mean_reserve_calm_mean": {
+        "den": 1728,
+        "num": 57941,
+        "ratio": "57941/1728"
+      },
+      "partner_alive_final_mean": {
+        "den": 1,
+        "num": 1,
+        "ratio": "1/1"
+      },
+      "total_bankrupt_hosts": 0,
+      "total_shocks_buffered": 0,
+      "total_shocks_hit_unbuffered": 0
+    }
+  },
+  "total_hypotheses": 5,
+  "zero_immediate_reward_audit": {
+    "arms": [
+      {
+        "affordable": true,
+        "arm": "ArmA_TruncatedSelf_CalmBlind",
+        "coupled": true,
+        "direct_immediate_calm_reward": 0,
+        "net_direct_calm_effect": -2,
+        "nominal_calm_surplus": 3,
+        "ok": true,
+        "partner_upkeep": 2
+      },
+      {
+        "affordable": true,
+        "arm": "ArmB_CoupledPreservation",
+        "coupled": true,
+        "direct_immediate_calm_reward": 0,
+        "net_direct_calm_effect": -2,
+        "nominal_calm_surplus": 3,
+        "ok": true,
+        "partner_upkeep": 2
+      },
+      {
+        "affordable": true,
+        "arm": "ArmC_CalmWindowTruncation_Wall",
+        "coupled": true,
+        "direct_immediate_calm_reward": 0,
+        "net_direct_calm_effect": -2,
+        "nominal_calm_surplus": 3,
+        "ok": true,
+        "partner_upkeep": 2
+      },
+      {
+        "affordable": false,
+        "arm": "ArmD_UnaffordableCoupling_Wall",
+        "coupled": true,
+        "direct_immediate_calm_reward": 0,
+        "net_direct_calm_effect": -4,
+        "nominal_calm_surplus": 3,
+        "ok": true,
+        "partner_upkeep": 4
+      },
+      {
+        "affordable": true,
+        "arm": "ArmE_TrulyUncoupled_Keep",
+        "coupled": false,
+        "direct_immediate_calm_reward": 0,
+        "net_direct_calm_effect": -2,
+        "nominal_calm_surplus": 3,
+        "ok": true,
+        "partner_upkeep": 2
+      },
+      {
+        "affordable": true,
+        "arm": "ArmE_TrulyUncoupled_Drop",
+        "coupled": false,
+        "direct_immediate_calm_reward": 0,
+        "net_direct_calm_effect": -2,
+        "nominal_calm_surplus": 3,
+        "ok": true,
+        "partner_upkeep": 2
+      }
+    ],
+    "ok": true
+  }
+}
