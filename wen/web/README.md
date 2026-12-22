@@ -43,7 +43,8 @@ To also refresh the legacy/compatibility WASM bundles tracked in `wen/web/dist/`
 ```bash
 cargo build --manifest-path wen/Cargo.toml --release --target wasm32-unknown-unknown \
   -p daoli-kernel-wasm -p daoli-core-wasm -p daoli-stage0-wasm \
-  -p daoli-elab-wasm -p daoli-smt-wasm -p daoli-cgg-wasm -p daoli-seed-wasm -p daoli-verdict-wasm
+  -p daoli-elab-wasm -p daoli-smt-wasm -p daoli-cgg-wasm -p daoli-seed-wasm -p daoli-verdict-wasm \
+  -p daoli-wen-native-wasm
 node --no-maglev wen/web/copy_wasm.mjs
 ```
 

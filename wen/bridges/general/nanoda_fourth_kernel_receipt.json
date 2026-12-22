@@ -3,7 +3,7 @@
   "generated_at_utc": "2026-12-22T10:15:10Z",
   "base_commit": "8ed3f16edc",
   "checker": "nanoda_bin",
-  "checker_path": "/Users/ren/.local/bin/nanoda_bin",
+  "checker_path": "~/.local/bin/nanoda_bin",
   "checker_version": "nanoda_bin 0.4.33",
   "exporter": "lean4export",
   "exporter_version": "3.1.0",
@@ -95,5 +95,5 @@
     }
   ],
   "statement_fidelity_note": "nanoda_bin independently verifies proof-object type-checking soundness and strict zero-axiom closure (permitted_axioms=[], unpermitted_axiom_hard_error=true) over the lean4export v3.1.0 NDJSON declaration cones ONLY. It does NOT establish prose-to-statement fidelity, empirical validity, or cross-language AST equivalence (which are audited separately by check_xing_lean_rust_parity.py and statement review).",
-  "receipt_digest_sha256": "538bc9c988d2972fbcfe5a9b93f3fa21731333ee4fec452bcf1df3dd04f74e79"
+  "receipt_digest_sha256": "6ddad0535d27a7d79cf1d6c30b04d708e485197404926707f3e184f2def9b26a"
 }

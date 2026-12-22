@@ -21,6 +21,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import signal
 import subprocess
 import sys
@@ -232,8 +233,8 @@ def entry_wrong(
         return f"{FAILED}: {entry.get('note', '')}"
     if entry["status"] != VERIFIED:
         return None
-    module = entry["module"]
-    allowed = STANDARD_LEAN_AXIOMS if (module in mathlib_allowed and module not in strict_set) else frozenset()
+    is_mathlib = entry["module"] in mathlib_allowed and entry["module"] not in strict_set
+    allowed = STANDARD_LEAN_AXIOMS if is_mathlib else frozenset()
     extra = sorted(set(entry["axioms"]) - allowed)
     if extra:
         return f"unexpected axioms {extra}"
@@ -245,12 +246,39 @@ def entry_wrong(
     return None
 
 
+_INDEX_ROW_MOD_RE = re.compile(r"\[`(Dao(?:\.[A-Za-z0-9_]+)+)`\]\([^)]+\)")
+
+
+def index_nanoda_v3_modules(root: Path) -> list[str]:
+    """Return sorted Dao module names tagged `nanoda-v3` in formal/INDEX.md."""
+    index_path = root / "formal" / "INDEX.md"
+    if not index_path.is_file():
+        return []
+    found: set[str] = set()
+    for raw_line in index_path.read_text(encoding="utf-8", errors="replace").splitlines():
+        stripped = raw_line.strip()
+        if not stripped.startswith("|") or "`nanoda-v3`" not in stripped:
+            continue
+        cells = [c.strip() for c in stripped.strip("|").split("|")]
+        if len(cells) < 2:
+            continue
+        if "`nanoda-v3`" not in cells[-1]:
+            continue
+        m = _INDEX_ROW_MOD_RE.search(cells[0])
+        if m:
+            found.add(m.group(1))
+    return sorted(found)
+
+
 def entry_problem(entry: dict[str, Any], tree: Tree) -> str | None:
     """Why this entry does not vouch for the module as it is now, or None."""
     module = entry["module"]
     if entry["status"] not in (VERIFIED, IMPORT_ONLY):
         return f"{entry['status']}: {entry.get('note', '')}"
-    now = tree.binding(module)
+    try:
+        now = tree.binding(module)
+    except OSError as exc:
+        return f"source or imported module missing ({exc})"
     if entry.get("source_sha256") != now["source_sha256"]:
         return "its source changed since it was checked"
     if any(entry.get(k) != v for k, v in now.items()):
@@ -263,8 +291,11 @@ def entry_problem(entry: dict[str, Any], tree: Tree) -> str | None:
 def check_receipts(root: Path, path: Path) -> tuple[list[str], list[str]]:
     """(wrong, open): what speaks against the receipts, and what they do not cover in the current tree.
 
-    Only the first is an error. An edit to a low module leaves many receipts out of date, and a merge
-    should not have to wait for them; such a module just may not be cited as checked by nanoda.
+    `wrong` includes:
+      - malformed or tampered entries / digest / summary mismatches
+      - when checking the canonical repo receipt file, any module tagged `nanoda-v3` in
+        `formal/INDEX.md` that is missing a receipt or whose receipt is stale
+      - zero verified-and-current modules in the receipt bundle (no silent vacuous PASS).
     """
     try:
         bundle = load_bundle(path)
@@ -277,27 +308,49 @@ def check_receipts(root: Path, path: Path) -> tuple[list[str], list[str]]:
         tree = Tree(root)
         strict = sorted(tree.strict_set)
         open_ += [f"{m}: no receipt" for m in strict if m not in entries]
-        known = {*strict, *tree.mathlib_allowed}
+        known = {*tree.strict_set, *tree.mathlib_allowed}
         rows = make_bundle(root, bundle["tools"], entries)["summary"]
         if any(bundle["summary"][k] != rows[k] for k in ("verified", "import_only", "not_verified")) or (
             set(bundle["summary"]["not_run"]) & set(entries)
         ):
             wrong.append("the summary does not match the module lines")
-        if "spine_modules" in bundle["summary"] and (
+        if "spine_verified" in bundle["summary"] and (
             any(
                 bundle["summary"].get(k) != rows[k]
-                for k in ("spine_modules", "spine_verified", "spine_import_only", "spine_not_verified")
+                for k in ("spine_verified", "spine_import_only", "spine_not_verified")
             )
             or (set(bundle["summary"].get("spine_not_run", ())) & set(entries))
         ):
             wrong.append("the spine summary does not match the module lines")
+        canonical_receipt = (
+            root / "empirical" / "mirror" / "nanoda-receipts-v3" / "strict_module_receipts.json"
+        ).resolve()
+        is_canonical = path.resolve() == canonical_receipt
+        indexed_v3 = set(index_nanoda_v3_modules(root)) if is_canonical else set()
+        verified_current = 0
         for module, entry in entries.items():
             if why := entry_wrong(entry, tree.mathlib_allowed, tree.strict_set):
                 wrong.append(f"{module}: {why}")
             elif module not in known:
-                open_.append(f"{module}: has a receipt but is not a strict module now")
+                msg = f"{module}: has a receipt but is not a strict module now"
+                if module in indexed_v3:
+                    wrong.append(f"{module}: tagged nanoda-v3 in formal/INDEX.md but is not a strict module now")
+                else:
+                    open_.append(msg)
             elif why := entry_problem(entry, tree):
-                open_.append(f"{module}: {why}")
+                if module in indexed_v3:
+                    wrong.append(f"{module}: tagged nanoda-v3 in formal/INDEX.md but receipt is stale ({why})")
+                else:
+                    open_.append(f"{module}: {why}")
+            elif entry["status"] == VERIFIED:
+                verified_current += 1
+        for module in sorted(indexed_v3):
+            if module not in entries:
+                wrong.append(f"{module}: tagged nanoda-v3 in formal/INDEX.md but missing from {path.name}")
+        if verified_current == 0:
+            wrong.append(
+                f"0 modules verified and current in {path.name} (refusing silent-green vacuous PASS)"
+            )
         return wrong, open_
     except (OSError, ValueError, KeyError, TypeError) as exc:
         return [f"cannot read the receipts: {type(exc).__name__}: {exc}"], []
@@ -589,13 +642,16 @@ def report(root: Path, path: Path) -> int:
     for problem in wrong:
         print(f"  WRONG {problem}")
     if wrong:
-        print(f"nanoda-receipts-v3: FAIL ({len(wrong)} problems)")
+        print(f"nanoda-receipts-v3: FAIL ({len(wrong)} problems; run {RERUN})")
         return 1
     for item in open_:
         print(f"  not covered: {item}")
     entries = load_bundle(path)["modules"]
     tree = Tree(root)
     current = sum(1 for e in entries if e["status"] == VERIFIED and not entry_problem(e, tree))
+    if current == 0:
+        print(f"nanoda-receipts-v3: FAIL (0 modules verified and current, {len(open_)} not covered; run {RERUN})")
+        return 1
     print(f"nanoda-receipts-v3: PASS ({current} modules verified and current, {len(open_)} not covered)")
     return 0
 

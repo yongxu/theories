@@ -12,7 +12,7 @@ Stdlib-only, `python3 -B -O` safe.
    - `rust_wen_li.accepted == lean.accepted` on ALL vectors.
    - For pure-`理` (`wall == 0`) accepted vectors: `rust_referee.checked == True` and `rust_referee.accepted == True`.
    - For non-`理` (`wall != 0`) accepted vectors: `rust_referee.checked == True` and `rust_referee.accepted == False`.
-4. With `--nanoda`, also invokes `/Users/ren/.local/bin/nanoda_bin` (via `lean4export` + JSON config)
+4. With `--nanoda`, also invokes `~/.local/bin/nanoda_bin` (or `--nanoda-bin`, via `lean4export` + JSON config)
    to re-check the exported Lean proof objects of `Dao.Core.WenSemantics.XingUnifiedMeta` (zero axioms:
    `permitted_axioms=[]`). It runs none of the vectors and checks nothing about the Rust kernel.
 """
@@ -30,10 +30,10 @@ import sys
 import tempfile
 import time
 
-REPO_ROOT = Path(__file__).resolve().parent.parent.parent
+REPO_ROOT = Path(__file__).resolve().parents[2]
 FORMAL_DIR = REPO_ROOT / "formal"
-DEFAULT_NANODA = Path("/Users/ren/.local/bin/nanoda_bin")
-DEFAULT_LEAN4EXPORT = Path("/Users/ren/.local/bin/lean4export")
+DEFAULT_NANODA = Path.home() / ".local" / "bin" / "nanoda_bin"
+DEFAULT_LEAN4EXPORT = Path.home() / ".local" / "bin" / "lean4export"
 NANODA_SUCCESS_RE = re.compile(r"Checked\s+(\d+)\s+declarations\s+with\s+no\s+errors\b")
 
 

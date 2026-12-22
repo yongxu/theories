@@ -367,7 +367,7 @@ def _load_pin_tags(repo_root: Path) -> tuple[set[str], dict[str, list[str]]]:
             verifier = importlib.import_module("empirical.mirror.nanoda-receipts-v3.generate_receipts")
             bundle = verifier.load_bundle(nanoda_file)
             tree = verifier.Tree(repo_root)
-            eligible = set(verifier.strict_modules(repo_root)) | set(verifier.OPTIONAL_MATHLIB_MODULES)
+            eligible = set(verifier.strict_modules(repo_root)) | set(verifier.permitted_mathlib_modules(repo_root))
             same_toolchain = bundle["tools"]["lean_toolchain"] == verifier._toolchain(repo_root)
             for entry in bundle["modules"]:
                 if entry["status"] != verifier.VERIFIED:

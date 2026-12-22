@@ -6,15 +6,16 @@ Pure Python 3.11+ standard library only; safe under ``python3 -B -O``
 
 Default mode runs with ``EXACT_LEAN=0`` (no ``lake``/``lean`` subprocesses).
 Pass ``--with-lean`` to additionally run ``lake build`` inside ``formal/`` plus
-full Wen→Dao bridge verification (30 classic bridges + 49 general ``.gwen`` bridges).
+full Wen→Dao bridge verification (30 classic bridges + 61 general ``.gwen`` bridges).
 Pass ``--with-lean --with-cargo`` to additionally enforce fresh Cargo exports for
 both bridge suites and run the 36-case Lean↔Rust Xing parity check
 (``wen/scripts/check_xing_lean_rust_parity.py``).
 Pass ``--static-only`` to run root layout, .gitignore, frozen kernel SHA-256,
-formal architecture, SitOp wire parity, Lean anchor registry, Markdown relative links,
-zero-codename, secrets, history integrity, LOOP.md 4-leg consistency, Wen→Dao bridges ledger,
-verified verdict wasm, and nanoda receipt integrity gates (uncovered modules are counted, not failed)
-without invoking Node/Cargo/Lean/unittest suites.
+formal architecture, formal doc SSOT sync, SitOp wire parity, Lean anchor registry,
+Markdown relative links, zero-codename, secrets, host-path privacy, FREEZE-SPEC
+live-code guard, TESTS.md/TESTS.zh.md ledger integrity, history integrity, LOOP.md
+4-leg consistency, classic & general Wen→Dao bridges ledgers, verified verdict wasm,
+and non-vacuous nanoda receipt integrity gates without invoking Node/Cargo/Lean/unittest suites.
 
 Every mode also lists, under ``warnings`` and on stderr, the Lean modules that have no entry in
 ``wen/atlas``. A warning never changes ``overall_ok`` or the exit code.
@@ -134,6 +135,9 @@ RETIRED_ARCHIVE_PREFIXES: tuple[str, ...] = (
     "spec/",
     "wen/wen-core/",
     "wen/history/wen3-archive/wen-li/文理执核.wen",
+    "wen/tests/rust-test.log",
+    "wen/tests/step5-rust-test.log",
+    "wen/tests/step5-build.log",
     "README.zh.md",
     "AGENTS.md",
 )
@@ -2506,26 +2510,834 @@ def check_bridges_ledger(root: Path) -> dict[str, Any]:
     }
 
 
-def check_verified_verdict_wasm(root: Path) -> dict[str, Any]:
-    """The Lean-emitted verdict wasm against its committed manifest. The wasm itself is not in Git,
-    so a checkout that has not emitted it has nothing to compare."""
-    manifest_rel = "wen/spec/verified_verdict_wasm_manifest.json"
+def check_general_bridges_ledger(root: Path) -> dict[str, Any]:
+    """Static verification of wen/bridges/general/general_bridges_ledger.json (no cargo, no lean):
+    all 61+ bridges across 18+ files, export sha256, all 48+ Dao source sha256s, every bridge .lean
+    and referenced .gwen file on disk, and zero dirty axioms."""
+    ledger_rel = "wen/bridges/general/general_bridges_ledger.json"
+    rerun = "rerun python3 -B -O wen/bridges/general/verify_general_bridges.py --check --require-fresh"
+    lp = root / ledger_rel
+    if not lp.is_file():
+        return {"ok": False, "error": f"missing {ledger_rel}"}
     try:
-        manifest = json.loads((root / manifest_rel).read_text(encoding="utf-8"))
-        rel, size, sha = manifest["dist_relpath"], manifest["bytes"], manifest["sha256"]
-        wasm = root / rel
-        if not wasm.is_file():
-            return {"ok": True, "skipped": f"{rel} has not been emitted in this checkout"}
-        data = wasm.read_bytes()
-    except (OSError, ValueError, KeyError, TypeError) as exc:
-        return {"ok": False, "error": f"cannot read {manifest_rel} or its wasm: {type(exc).__name__}: {exc}"}
-    now = hashlib.sha256(data).hexdigest()
-    ok = len(data) == size and now == sha
+        ledger = json.loads(lp.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        return {"ok": False, "error": f"cannot read {ledger_rel}: {exc}"}
+    if not isinstance(ledger, dict):
+        return {"ok": False, "error": f"{ledger_rel} root must be a JSON object"}
+
+    def digest(rel: str) -> str | None:
+        p = root / rel
+        return hashlib.sha256(p.read_bytes()).hexdigest() if p.is_file() else None
+
+    failures: list[str] = []
+    bridges = ledger.get("bridges")
+    if not isinstance(bridges, list):
+        return {"ok": False, "error": f"{ledger_rel} missing 'bridges' list"}
+
+    export = ledger.get("export") if isinstance(ledger.get("export"), dict) else {}
+    export_rel = str(export.get("path") or "wen/bridges/general/export/GeneralCorpus.lean")
+    export_sha = digest(export_rel)
+    recorded_exports = {export.get("sha256")} | {
+        b.get("export_sha256") for b in bridges if isinstance(b, dict)
+    }
+    if export_sha is None:
+        failures.append(f"{export_rel} is missing")
+    elif recorded_exports != {export_sha}:
+        failures.append(f"{export_rel} moved: its sha256 differs from {ledger_rel}")
+
+    dao_map = dict(ledger.get("dao_sources_sha256") or {})
+    bridge_sources: set[str] = set()
+    gwen_sources: set[str] = set()
+    for idx, b in enumerate(bridges):
+        if not isinstance(b, dict):
+            failures.append(f"bridges[{idx}] is not an object")
+            continue
+        bid = str(b.get("id") or f"bridges[{idx}]")
+        src_rel = str(b.get("source") or "")
+        if not src_rel or not (root / src_rel).is_file():
+            failures.append(f"{bid}: bridge source {src_rel or '(none)'} is missing")
+        else:
+            bridge_sources.add(src_rel)
+        wen_info = b.get("wen") if isinstance(b.get("wen"), dict) else {}
+        gwen_rel = str(wen_info.get("file") or "")
+        if not gwen_rel or not (root / gwen_rel).is_file():
+            failures.append(f"{bid}: referenced .gwen source {gwen_rel or '(none)'} is missing")
+        else:
+            gwen_sources.add(gwen_rel)
+        d_info = b.get("dao") if isinstance(b.get("dao"), dict) else {}
+        d_file = d_info.get("file")
+        d_sha = d_info.get("source_sha256")
+        if isinstance(d_file, str) and d_file and isinstance(d_sha, str) and d_sha:
+            if dao_map.setdefault(d_file, d_sha) != d_sha:
+                failures.append(f"{d_file}: {ledger_rel} records two different sha256 values")
+        else:
+            failures.append(f"{bid}: missing dao.file or dao.source_sha256")
+        axs = b.get("axioms")
+        if not isinstance(axs, list) or not axs:
+            failures.append(f"{bid}: missing axioms list")
+        else:
+            dirty = [
+                a.get("theorem", "?")
+                for a in axs
+                if not isinstance(a, dict) or bool(a.get("axioms"))
+            ]
+            if dirty:
+                failures.append(f"{bid}: dirty axioms in {dirty[:5]}")
+
+    for rel, sha in sorted(dao_map.items()):
+        now = digest(rel)
+        if now is None:
+            failures.append(f"{rel} is missing")
+        elif now != sha:
+            failures.append(f"{rel} moved: its sha256 differs from {ledger_rel}")
+
+    if len(bridges) < 61:
+        failures.append(f"expected >= 61 general bridges, got {len(bridges)}")
+    if len(bridge_sources) < 18:
+        failures.append(f"expected >= 18 general bridge .lean files, got {len(bridge_sources)}")
+    if len(dao_map) < 48:
+        failures.append(f"expected >= 48 Dao sources in general ledger, got {len(dao_map)}")
+
     return {
-        "ok": ok,
+        "ok": len(failures) == 0,
+        "bridges": len(bridges),
+        "bridge_files": len(bridge_sources),
+        "gwen_files": len(gwen_sources),
+        "dao_sources_checked": len(dao_map),
+        "export_sha256": export_sha,
+        "failures": failures[:30],
+        "hint": rerun if failures else "",
+    }
+
+
+def check_verified_verdict_wasm(
+    root: Path,
+    *,
+    require_built_wasm: bool = False,
+) -> dict[str, Any]:
+    """Always validate wen/spec/verified_verdict_wasm_manifest.json structure and its referenced
+    Lean source(s) statically (never a silent no-op). When daoli_verified_verdict.wasm exists on
+    disk, verify its exact byte length, WASM magic, and SHA-256; when absent, record an explicit
+    warning (`binary_not_built_locally`) or hard FAIL if `require_built_wasm=True`."""
+    manifest_rel = "wen/spec/verified_verdict_wasm_manifest.json"
+    mp = root / manifest_rel
+    if not mp.is_file():
+        return {"ok": False, "error": f"missing {manifest_rel}"}
+    try:
+        manifest = json.loads(mp.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        return {"ok": False, "error": f"cannot read {manifest_rel}: {type(exc).__name__}: {exc}"}
+    if not isinstance(manifest, dict):
+        return {"ok": False, "error": f"{manifest_rel} root must be a JSON object"}
+
+    errors: list[str] = []
+    if manifest.get("schema") != "daoli-verified-verdict-wasm-manifest/v1":
+        errors.append(f"unexpected schema: {manifest.get('schema')!r}")
+    for key in ("module_name", "lean_module", "lean_export", "dist_relpath"):
+        val = manifest.get(key)
+        if not isinstance(val, str) or not val.strip():
+            errors.append(f"missing/empty string field {key!r}")
+    size = manifest.get("bytes")
+    if not isinstance(size, int) or isinstance(size, bool) or size <= 0:
+        errors.append(f"invalid positive integer field 'bytes': {size!r}")
+    sha = manifest.get("sha256")
+    if not isinstance(sha, str) or not re.fullmatch(r"[0-9a-f]{64}", sha):
+        errors.append(f"invalid 64-hex field 'sha256': {sha!r}")
+    for bkey in ("zero_imports", "zero_floats", "webassembly_validate"):
+        if manifest.get(bkey) is not True:
+            errors.append(f"required boolean flag {bkey!r} must be true")
+    exports = manifest.get("exports")
+    if not isinstance(exports, list) or len(exports) == 0:
+        errors.append("manifest 'exports' must be a non-empty list")
+    abi = manifest.get("abi")
+    if not isinstance(abi, dict) or not abi:
+        errors.append("manifest 'abi' must be a non-empty object")
+    anchors = manifest.get("theorem_anchors")
+    if not isinstance(anchors, list) or len(anchors) == 0 or any(not isinstance(a, str) or not a.strip() for a in anchors):
+        errors.append("manifest 'theorem_anchors' must be a non-empty list of strings")
+
+    # Static Lean source verification (always runs even if wasm binary is absent locally)
+    lean_module = str(manifest.get("lean_module") or "")
+    lean_rel = "formal/" + lean_module.replace(".", "/") + ".lean" if lean_module else ""
+    lean_source_sha256: str | None = None
+    lean_sources_checked = 0
+    if lean_rel:
+        lp = root / lean_rel
+        if not lp.is_file():
+            errors.append(f"referenced Lean module source missing: {lean_rel}")
+        else:
+            raw_lean = lp.read_bytes()
+            lean_source_sha256 = hashlib.sha256(raw_lean).hexdigest()
+            lean_sources_checked += 1
+            lean_txt = raw_lean.decode("utf-8", errors="replace")
+            if isinstance(anchors, list):
+                for anchor in anchors:
+                    if isinstance(anchor, str) and anchor.startswith(lean_module + "."):
+                        decl_name = anchor[len(lean_module) + 1 :]
+                        if decl_name and not re.search(rf"\b{re.escape(decl_name)}\b", lean_txt):
+                            errors.append(f"theorem anchor {anchor!r} not found in {lean_rel}")
+
+    # If the manifest also records explicit Lean source SHA-256 locks, verify every one statically.
+    for map_key in ("lean_sources_sha256", "sources_sha256", "dao_sources_sha256"):
+        smap = manifest.get(map_key)
+        if isinstance(smap, dict):
+            for srel, expected_sha in sorted(smap.items()):
+                sp = root / str(srel)
+                if not sp.is_file():
+                    errors.append(f"{map_key}: missing Lean source {srel}")
+                else:
+                    actual_sha = hashlib.sha256(sp.read_bytes()).hexdigest()
+                    lean_sources_checked += 1
+                    if actual_sha != str(expected_sha):
+                        errors.append(f"{map_key}: SHA-256 mismatch on {srel}")
+    if isinstance(manifest.get("lean_source_sha256"), str) and lean_source_sha256 is not None:
+        if lean_source_sha256 != manifest["lean_source_sha256"]:
+            errors.append(f"lean_source_sha256 mismatch on {lean_rel}")
+
+    dist_rel = str(manifest.get("dist_relpath") or "")
+    wasm = root / dist_rel if dist_rel else None
+    if wasm is None or not wasm.is_file():
+        if require_built_wasm:
+            errors.append(f"binary_not_built_locally: required {dist_rel or 'wasm'} is missing")
+        return {
+            "ok": len(errors) == 0,
+            "manifest_valid": len([e for e in errors if not e.startswith("binary_not_built_locally")]) == 0,
+            "binary_present": False,
+            "lean_source": lean_rel,
+            "lean_source_sha256": lean_source_sha256,
+            "lean_sources_checked": lean_sources_checked,
+            "warning": "binary_not_built_locally" if not require_built_wasm else "",
+            "errors": errors,
+            "hint": f"emit with python3 -B -O wen/scripts/emit_verified_verdict_wasm.py --out {dist_rel}",
+        }
+
+    try:
+        data = wasm.read_bytes()
+    except OSError as exc:
+        errors.append(f"cannot read {dist_rel}: {exc}")
+        return {"ok": False, "binary_present": True, "errors": errors}
+
+    now = hashlib.sha256(data).hexdigest()
+    if not data.startswith(b"\x00asm"):
+        errors.append(f"{dist_rel} missing WASM magic header")
+    if isinstance(size, int) and len(data) != size:
+        errors.append(f"{dist_rel} byte length {len(data)} != manifest {size}")
+    if isinstance(sha, str) and now != sha:
+        errors.append(f"{dist_rel} sha256 {now} != manifest {sha}")
+    return {
+        "ok": len(errors) == 0,
+        "manifest_valid": True,
+        "binary_present": True,
         "bytes": len(data),
         "sha256": now,
-        "hint": "" if ok else f"{rel} differs from {manifest_rel}; see wen/scripts/emit_verified_verdict_wasm.py",
+        "lean_source": lean_rel,
+        "lean_source_sha256": lean_source_sha256,
+        "lean_sources_checked": lean_sources_checked,
+        "errors": errors,
+        "hint": "" if not errors else f"{dist_rel} differs from {manifest_rel}; see wen/scripts/emit_verified_verdict_wasm.py",
+    }
+
+
+LIVE_CODE_FREEZE_PREFIXES: tuple[str, ...] = (
+    "mirror/",
+    "formal/Dao/",
+    "wen/crates/",
+    "wen/scripts/",
+    "wen/spec/",
+    "wen/atlas/",
+)
+
+_HEX64_RE: re.Pattern[str] = re.compile(r"^[0-9a-fA-F]{64}$")
+_GIT_SHA_RE: re.Pattern[str] = re.compile(r"^[0-9a-fA-F]{7,40}$")
+
+
+def _is_live_code_path(rel: str) -> bool:
+    norm = rel.lstrip("./")
+    return any(norm.startswith(pref) for pref in LIVE_CODE_FREEZE_PREFIXES)
+
+
+def _find_working_tree_live_pins(obj: Any, path_prefix: str = "") -> list[dict[str, str]]:
+    """Find any working-tree file-hash pin targeting LIVE_CODE_FREEZE_PREFIXES outside code_snapshot_pins."""
+    hits: list[dict[str, str]] = []
+    if isinstance(obj, dict):
+        # Detect object form {"path": "mirror/...", "sha256": "<64hex>"}
+        p_val = obj.get("path") or obj.get("file")
+        h_val = obj.get("sha256") or obj.get("file_sha256") or obj.get("hash")
+        if (
+            isinstance(p_val, str)
+            and _is_live_code_path(p_val)
+            and isinstance(h_val, str)
+            and _HEX64_RE.fullmatch(h_val)
+        ):
+            hits.append({"field": path_prefix or "(root)", "path": p_val})
+        for k, v in obj.items():
+            if path_prefix == "" and k == "code_snapshot_pins":
+                continue
+            sub_path = f"{path_prefix}.{k}" if path_prefix else str(k)
+            if isinstance(k, str) and _is_live_code_path(k):
+                if isinstance(v, str) and _HEX64_RE.fullmatch(v):
+                    hits.append({"field": path_prefix or "(root)", "path": k})
+                    continue
+                if isinstance(v, dict) and any(
+                    isinstance(v.get(hk), str) and _HEX64_RE.fullmatch(str(v.get(hk)))
+                    for hk in ("sha256", "hash", "digest")
+                ):
+                    hits.append({"field": path_prefix or "(root)", "path": k})
+                    continue
+            hits.extend(_find_working_tree_live_pins(v, sub_path))
+    elif isinstance(obj, list):
+        for idx, item in enumerate(obj):
+            hits.extend(_find_working_tree_live_pins(item, f"{path_prefix}[{idx}]"))
+    return hits
+
+
+def check_freeze_spec_live_code_guard(root: Path) -> dict[str, Any]:
+    """Guard 1 (Disease 1): scan empirical/**/FREEZE-SPEC*.json.
+
+    - FAIL if any working-tree hash dict pins live production/shared paths
+      (mirror/, formal/Dao/, wen/crates/, wen/scripts/, wen/spec/, wen/atlas/).
+    - Allow historical live-code pins ONLY inside `code_snapshot_pins`
+      ({"git_commit": "<sha>", "verification_method": "git_show_sha256", "files": {...}}),
+      and verify that `git_commit` exists and each `git show <git_commit>:<path>` SHA-256 matches.
+    """
+    root = root.resolve()
+    emp_dir = root / "empirical"
+    specs: list[Path] = []
+    if emp_dir.is_dir():
+        for dirpath, dirnames, filenames in os.walk(emp_dir):
+            dirnames[:] = sorted(d for d in dirnames if d not in WALK_SKIP_DIRS)
+            for fn in sorted(filenames):
+                if fn.startswith("FREEZE-SPEC") and fn.endswith(".json"):
+                    specs.append(Path(dirpath) / fn)
+
+    has_git = (root / ".git").exists()
+    commit_exists_cache: dict[str, bool] = {}
+    git_blob_sha_cache: dict[tuple[str, str], str | None] = {}
+
+    def verify_commit(sha: str) -> bool:
+        if sha not in commit_exists_cache:
+            cp = subprocess.run(
+                ["git", "-c", "core.fsmonitor=false", "-C", str(root), "rev-parse", "--verify", f"{sha}^{{commit}}"],
+                capture_output=True,
+                timeout=15,
+                check=False,
+            )
+            commit_exists_cache[sha] = cp.returncode == 0
+        return commit_exists_cache[sha]
+
+    def git_show_sha256(commit: str, rel_path: str) -> str | None:
+        key = (commit, rel_path)
+        if key not in git_blob_sha_cache:
+            cp = subprocess.run(
+                ["git", "-c", "core.fsmonitor=false", "-C", str(root), "show", f"{commit}:{rel_path}"],
+                capture_output=True,
+                timeout=30,
+                check=False,
+            )
+            if cp.returncode != 0:
+                git_blob_sha_cache[key] = None
+            else:
+                git_blob_sha_cache[key] = hashlib.sha256(cp.stdout).hexdigest()
+        return git_blob_sha_cache[key]
+
+    working_tree_violations: list[dict[str, str]] = []
+    snapshot_errors: list[str] = []
+    parse_errors: list[str] = []
+    snapshot_pins_verified = 0
+
+    for sp in specs:
+        rel_spec = sp.relative_to(root).as_posix()
+        try:
+            data = json.loads(sp.read_text(encoding="utf-8"))
+        except (OSError, ValueError) as exc:
+            parse_errors.append(f"{rel_spec}: invalid JSON ({exc})")
+            continue
+        if not isinstance(data, dict):
+            parse_errors.append(f"{rel_spec}: root must be a JSON object")
+            continue
+
+        for hit in _find_working_tree_live_pins(data):
+            working_tree_violations.append(
+                {
+                    "spec": rel_spec,
+                    "field": hit["field"],
+                    "path": hit["path"],
+                }
+            )
+
+        pins_raw = data.get("code_snapshot_pins")
+        if pins_raw is not None:
+            pin_blocks = pins_raw if isinstance(pins_raw, list) else [pins_raw]
+            if not pin_blocks:
+                snapshot_errors.append(f"{rel_spec}: code_snapshot_pins must not be empty")
+            for b_idx, block in enumerate(pin_blocks):
+                label = f"{rel_spec}:code_snapshot_pins[{b_idx}]"
+                if not isinstance(block, dict):
+                    snapshot_errors.append(f"{label} must be a JSON object")
+                    continue
+                commit = block.get("git_commit")
+                method = block.get("verification_method")
+                files_map = block.get("files")
+                if not isinstance(commit, str) or not _GIT_SHA_RE.fullmatch(commit):
+                    snapshot_errors.append(f"{label} invalid git_commit: {commit!r}")
+                    continue
+                if method != "git_show_sha256":
+                    snapshot_errors.append(
+                        f"{label} verification_method must be 'git_show_sha256', got {method!r}"
+                    )
+                    continue
+                if not isinstance(files_map, dict) or not files_map:
+                    snapshot_errors.append(f"{label} 'files' must be a non-empty object")
+                    continue
+                if not has_git:
+                    snapshot_errors.append(
+                        f"{label} cannot verify git_show_sha256 without .git"
+                    )
+                    continue
+                if not verify_commit(commit):
+                    snapshot_errors.append(f"{label} git_commit {commit} not found in git history")
+                    continue
+                for frel, expected_sha in sorted(files_map.items()):
+                    if not isinstance(frel, str) or not frel.strip():
+                        snapshot_errors.append(f"{label} invalid file key {frel!r}")
+                        continue
+                    if not isinstance(expected_sha, str) or not _HEX64_RE.fullmatch(expected_sha):
+                        snapshot_errors.append(f"{label} invalid sha256 for {frel}: {expected_sha!r}")
+                        continue
+                    actual = git_show_sha256(commit, frel)
+                    if actual is None:
+                        snapshot_errors.append(f"{label} git show {commit}:{frel} failed")
+                    elif actual != expected_sha.lower():
+                        snapshot_errors.append(
+                            f"{label} SHA-256 mismatch for {commit}:{frel} "
+                            f"(actual={actual}, expected={expected_sha.lower()})"
+                        )
+                    else:
+                        snapshot_pins_verified += 1
+
+    ok = (
+        len(working_tree_violations) == 0
+        and len(snapshot_errors) == 0
+        and len(parse_errors) == 0
+    )
+    return {
+        "ok": ok,
+        "specs_scanned": len(specs),
+        "working_tree_live_pin_violations_count": len(working_tree_violations),
+        "working_tree_live_pin_violations": working_tree_violations[:30],
+        "code_snapshot_pins_verified": snapshot_pins_verified,
+        "snapshot_errors": snapshot_errors[:30],
+        "parse_errors": parse_errors[:20],
+    }
+
+
+def check_doc_ssot_sync(root: Path) -> dict[str, Any]:
+    """Guard 2 (Disease 2): run formal/scripts/sync_formal_docs.py --check."""
+    script = root / "formal" / "scripts" / "sync_formal_docs.py"
+    if not script.is_file():
+        return {"ok": False, "error": f"missing {script.relative_to(root).as_posix()}"}
+    ok, rc, tail = run_cmd(
+        [sys.executable, "-B", "-O", str(script), "--check", "--root", str(root)],
+        cwd=root,
+        timeout_s=120,
+    )
+    return {"ok": ok, "rc": rc, "tail": tail}
+
+
+_TRIAL_ANCHOR_RE: re.Pattern[str] = re.compile(r'<a\s+id="(trial-[^"]+)"\s*></a>')
+_BOLD_TRIAL_RE: re.Pattern[str] = re.compile(r"\*\*([^*]+)\*\*")
+
+_TESTS_EN_LEAD_SECTION_MAP: dict[str, str] = {
+    "failed": "Failed",
+    "mixed": "Mixed",
+    "refused before scoring": "Refused before scoring",
+    "decided nothing": "Decided nothing",
+    "partly passed": "Partly passed",
+    "not rejected": "Not rejected",
+    "passed": "Passed",
+    "decided by a registered rule": "Decided by a registered rule",
+    "reported without a verdict": "Reported without a verdict",
+    "frozen, not run": "Frozen, not run",
+    "held": "Held",
+    "dropped": "Dropped",
+    "no prediction of the account": "No prediction of the account",
+}
+
+_TESTS_ZH_SCORED_SECTIONS: tuple[str, ...] = (
+    "未通过",
+    "有通过，有未通过",
+    "评分之前被拒绝",
+    "什么也没有判定",
+    "部分通过",
+    "未被拒绝",
+    "通过",
+    "由登记的规则判定",
+)
+
+_TESTS_ZH_TO_EN_SCORED: dict[str, str] = {
+    "未通过": "Failed",
+    "有通过，有未通过": "Mixed",
+    "评分之前被拒绝": "Refused before scoring",
+    "什么也没有判定": "Decided nothing",
+    "部分通过": "Partly passed",
+    "未被拒绝": "Not rejected",
+    "通过": "Passed",
+    "由登记的规则判定": "Decided by a registered rule",
+}
+
+
+def _parse_tests_ledger_file(
+    path: Path,
+    *,
+    skip_sections: frozenset[str],
+    header_first_col: str,
+) -> dict[str, Any]:
+    text = path.read_text(encoding="utf-8", errors="replace")
+    section: str | None = None
+    section_counts: dict[str, int] = {}
+    anchors_seen: dict[str, list[int]] = {}
+    trials_seen: dict[str, list[tuple[int, str]]] = {}
+
+    for lineno, raw_line in enumerate(text.splitlines(), 1):
+        for anchor in _TRIAL_ANCHOR_RE.findall(raw_line):
+            anchors_seen.setdefault(anchor, []).append(lineno)
+        stripped = raw_line.strip()
+        if stripped.startswith("## "):
+            section = stripped[3:].strip()
+            if section not in skip_sections and not section.startswith(
+                ("Reanalysis", "已发表材料的再分析")
+            ):
+                section_counts.setdefault(section, 0)
+            continue
+        if (
+            section is None
+            or section in skip_sections
+            or section.startswith(("Reanalysis", "已发表材料的再分析"))
+        ):
+            continue
+        if not stripped.startswith("|"):
+            continue
+        cells = [c.strip() for c in stripped.strip("|").split("|")]
+        if not cells:
+            continue
+        if cells[0] == header_first_col or all(re.fullmatch(r":?-{3,}:?", c.replace(" ", "")) for c in cells):
+            continue
+        section_counts[section] = section_counts.get(section, 0) + 1
+        m_bold = _BOLD_TRIAL_RE.search(cells[0])
+        trial_id = m_bold.group(1).strip() if m_bold else cells[0]
+        trials_seen.setdefault(trial_id, []).append((lineno, section))
+
+    dup_anchors = {k: v for k, v in anchors_seen.items() if len(v) > 1}
+    dup_trials = {k: v for k, v in trials_seen.items() if len(v) > 1}
+    return {
+        "text": text,
+        "section_counts": section_counts,
+        "unique_anchors": len(anchors_seen),
+        "duplicate_anchors": dup_anchors,
+        "duplicate_trials": dup_trials,
+    }
+
+
+def check_tests_ledger_integrity(root: Path) -> dict[str, Any]:
+    """Guard 3 (Disease 3): parse empirical/TESTS.md & empirical/TESTS.zh.md.
+
+    FAIL on any duplicate `<a id="trial-...">` anchor, any duplicate trial ID across tables,
+    or any mismatch between the lead summary counts and actual parsed table row counts.
+    """
+    root = root.resolve()
+    en_path = root / "empirical" / "TESTS.md"
+    zh_path = root / "empirical" / "TESTS.zh.md"
+    errors: list[str] = []
+
+    if not en_path.is_file():
+        errors.append("missing empirical/TESTS.md")
+    if not zh_path.is_file():
+        errors.append("missing empirical/TESTS.zh.md")
+    if errors:
+        return {"ok": False, "errors": errors}
+
+    en = _parse_tests_ledger_file(
+        en_path, skip_sections=frozenset({"By thesis"}), header_first_col="Test"
+    )
+    zh = _parse_tests_ledger_file(
+        zh_path, skip_sections=frozenset({"按论题"}), header_first_col="检验"
+    )
+
+    for label, parsed in (("empirical/TESTS.md", en), ("empirical/TESTS.zh.md", zh)):
+        if parsed["duplicate_anchors"]:
+            for anc, lines in sorted(parsed["duplicate_anchors"].items()):
+                errors.append(f"{label}: duplicate anchor {anc!r} at lines {lines}")
+        if parsed["duplicate_trials"]:
+            for tid, locs in sorted(parsed["duplicate_trials"].items()):
+                errors.append(f"{label}: duplicate trial {tid!r} ({len(locs)} occurrences)")
+
+    # Validate TESTS.md lead summary counts against exact parsed section row counts
+    en_lead_total: int | None = None
+    en_lead_counts: dict[str, int] = {}
+    m_en = re.search(r"There are (\d+) entries \(([^)]+)\)", en["text"])
+    if not m_en:
+        errors.append("empirical/TESTS.md: missing lead summary count line 'There are N entries (...)'")
+    else:
+        en_lead_total = int(m_en.group(1))
+        for part in m_en.group(2).split(";"):
+            pm = re.match(r"^\s*(\d+)\s+(.+?)\s*$", part)
+            if not pm:
+                errors.append(f"empirical/TESTS.md: unparseable lead count clause {part!r}")
+                continue
+            cnt = int(pm.group(1))
+            key = pm.group(2).strip().lower()
+            sec_name = _TESTS_EN_LEAD_SECTION_MAP.get(key)
+            if sec_name is None:
+                errors.append(f"empirical/TESTS.md: unknown lead category {key!r}")
+                continue
+            en_lead_counts[sec_name] = cnt
+        if sum(en_lead_counts.values()) != en_lead_total:
+            errors.append(
+                f"empirical/TESTS.md: lead total {en_lead_total} != sum of lead breakdown {sum(en_lead_counts.values())}"
+            )
+        parsed_total_en = sum(en["section_counts"].get(sec, 0) for sec in _TESTS_EN_LEAD_SECTION_MAP.values())
+        if parsed_total_en != en_lead_total:
+            errors.append(
+                f"empirical/TESTS.md: parsed total rows {parsed_total_en} != lead total {en_lead_total}"
+            )
+        for sec, expected in en_lead_counts.items():
+            actual = en["section_counts"].get(sec, 0)
+            if actual != expected:
+                errors.append(
+                    f"empirical/TESTS.md: section {sec!r} has {actual} rows, lead claims {expected}"
+                )
+
+    # Validate TESTS.zh.md lead summary counts against exact parsed scored section row counts
+    zh_scored_total: int | None = None
+    zh_all_total: int | None = None
+    zh_lead_counts: dict[str, int] = {}
+    m_zh = re.search(r"已经评分的\s*(\d+)\s*项[^（]*（全部\s*(\d+)\s*项中：([^）]+)）", zh["text"])
+    if not m_zh:
+        errors.append("empirical/TESTS.zh.md: missing lead summary count line")
+    else:
+        zh_scored_total = int(m_zh.group(1))
+        zh_all_total = int(m_zh.group(2))
+        for cat, num in re.findall(r"「([^」]+)」\s*(\d+)", m_zh.group(3)):
+            zh_lead_counts[cat] = int(num)
+        scored_lead_sum = sum(zh_lead_counts.get(s, 0) for s in _TESTS_ZH_SCORED_SECTIONS)
+        if scored_lead_sum != zh_scored_total:
+            errors.append(
+                f"empirical/TESTS.zh.md: lead scored total {zh_scored_total} != sum of 8 scored categories {scored_lead_sum}"
+            )
+        if sum(zh_lead_counts.values()) != zh_all_total:
+            errors.append(
+                f"empirical/TESTS.zh.md: lead overall total {zh_all_total} != sum of all 13 categories {sum(zh_lead_counts.values())}"
+            )
+        parsed_scored_zh = sum(zh["section_counts"].get(s, 0) for s in _TESTS_ZH_SCORED_SECTIONS)
+        if parsed_scored_zh != zh_scored_total:
+            errors.append(
+                f"empirical/TESTS.zh.md: parsed scored rows {parsed_scored_zh} != lead scored total {zh_scored_total}"
+            )
+        for sec in _TESTS_ZH_SCORED_SECTIONS:
+            expected = zh_lead_counts.get(sec)
+            actual = zh["section_counts"].get(sec, 0)
+            if expected is None:
+                errors.append(f"empirical/TESTS.zh.md: missing lead count for {sec!r}")
+            elif actual != expected:
+                errors.append(
+                    f"empirical/TESTS.zh.md: section {sec!r} has {actual} rows, lead claims {expected}"
+                )
+
+    # Cross-language parity check
+    if en_lead_total is not None and zh_all_total is not None and en_lead_total != zh_all_total:
+        errors.append(
+            f"TESTS.md total ({en_lead_total}) != TESTS.zh.md total ({zh_all_total})"
+        )
+    for zh_sec, en_sec in _TESTS_ZH_TO_EN_SCORED.items():
+        if zh["section_counts"].get(zh_sec) != en["section_counts"].get(en_sec):
+            errors.append(
+                f"cross-language row count mismatch: TESTS.md {en_sec!r}={en['section_counts'].get(en_sec)} "
+                f"!= TESTS.zh.md {zh_sec!r}={zh['section_counts'].get(zh_sec)}"
+            )
+
+    return {
+        "ok": len(errors) == 0,
+        "en_total_rows": sum(en["section_counts"].values()),
+        "en_lead_total": en_lead_total,
+        "en_unique_anchors": en["unique_anchors"],
+        "zh_scored_rows": sum(zh["section_counts"].get(s, 0) for s in _TESTS_ZH_SCORED_SECTIONS),
+        "zh_lead_total": zh_all_total,
+        "zh_unique_anchors": zh["unique_anchors"],
+        "errors": errors[:30],
+    }
+
+
+def check_nanoda_receipts(root: Path) -> dict[str, Any]:
+    """Guard 4 (Disease 3): non-vacuous nanoda-receipts-v3 integrity check.
+
+    Fails whenever generate_receipts.py --check exits non-zero, lacks the PASS marker,
+    or reports 0 modules verified and current.
+    """
+    nanoda_script = root / "empirical" / "mirror" / "nanoda-receipts-v3" / "generate_receipts.py"
+    if not nanoda_script.is_file():
+        return {"ok": False, "error": f"missing {nanoda_script}"}
+    ok, rc, tail = run_cmd([sys.executable, "-B", "-O", str(nanoda_script), "--check"], cwd=root)
+    marker = "nanoda-receipts-v3: PASS" in tail
+    m_cur = re.search(r"nanoda-receipts-v3:\s+PASS\s+\((\d+)\s+modules?\s+verified\s+and\s+current", tail)
+    verified_current = int(m_cur.group(1)) if m_cur else 0
+    non_vacuous = verified_current > 0
+    return {
+        "ok": ok and marker and non_vacuous,
+        "rc": rc,
+        "pass_marker": marker,
+        "verified_current": verified_current,
+        "tail": tail,
+    }
+
+
+HOST_PATH_SCAN_DIRS: tuple[str, ...] = ("wen", "mirror", "formal", "docs", "empirical")
+_URL_STRIP_RE: re.Pattern[str] = re.compile(r"https?://\S+")
+_HOST_PATH_RE: re.Pattern[str] = re.compile(r"(?<![A-Za-z0-9._-])/(?:Users|home)/([A-Za-z0-9._-]+)/")
+_HOST_PATH_SKIP_FILES: frozenset[str] = frozenset(
+    {
+        "wen/scripts/cutover_verify.py",
+        "wen/tests/test_cutover_verify_guards.py",
+    }
+)
+# Exact set-subtraction grandfather list for pre-existing historical audit reports & frozen
+# empirical result logs under docs/ and empirical/ only. Zero entries permitted in wen/,
+# formal/, or mirror/. Any new or unlisted file containing /Users/<user>/ or /home/<user>/ fails.
+GRANDFATHERED_HOST_PATH_FILES: frozenset[str] = frozenset(
+    {
+        "docs/design/GENERATIVE-ALIGNMENT-UNIFIED.zh.md",
+        "docs/design/LIVING-INQUIRY-WHOLE-PICTURE.zh.md",
+        "docs/design/formal-spine-review/SPINE-AUDIT-2026-12-22.zh.md",
+        "docs/design/nature-of-wen/08-slice2-admission-test.zh.md",
+        "docs/design/nature-of-wen/15-deep-review-astra.zh.md",
+        "docs/design/nature-of-wen/18-v2-review-astra.zh.md",
+        "docs/design/nature-of-wen/21-v3-review-astra.zh.md",
+        "docs/design/nature-of-wen/24-v4-review-claude-opus.zh.md",
+        "docs/design/nature-of-wen/25-v4-review-astra.zh.md",
+        "docs/design/nature-of-wen/29-worktree-cleanup-audit.zh.md",
+        "docs/design/nature-of-wen/34-option-a-plus-astra-audit.zh.md",
+        "docs/design/nature-of-wen/36-dual-track-astra-audit.zh.md",
+        "docs/design/nature-of-wen/39-native-m1-live-loop.zh.md",
+        "docs/design/nature-of-wen/exp_b/AUDIT-V2.zh.md",
+        "docs/design/nature-of-wen/exp_b/M-AUDIT-KIT.zh.md",
+        "docs/design/nature-of-wen/exp_b/RESULTS.zh.md",
+        "docs/design/nature-of-wen/exp_b/SURFACE-SPEC.zh.md",
+        "docs/design/nature-of-wen/exp_b2/RESULTS.zh.md",
+        "docs/design/nature-of-wen/exp_c/README.zh.md",
+        "docs/design/nature-of-wen/exp_theory/RESULTS.zh.md",
+        "docs/design/unified-dynamics-foundation/docs/04_adversarial_audit_and_redteam.md",
+        "docs/design/unified-dynamics-foundation/docs/05_phase3_final_verification.md",
+        "docs/design/unified-dynamics-foundation/docs/07_capstone_final_audit.md",
+        "docs/design/unified-dynamics-foundation/reports/02_frontier_advancement_report.md",
+        "docs/design/unified-dynamics-foundation/reports/03_preprint_and_sandbox_deliverables.md",
+        "docs/design/unified-dynamics-foundation/reports/06_v3_frontier_expedition_report.md",
+        "empirical/agents/l11-deplayhouse-v2/REN-HUMAN-REVIEW-PACKET.zh.md",
+        "empirical/agents/l11-deplayhouse-v2/rehearsal_ai_persona/human_persona_review.md",
+        "empirical/agents/l11-external-llm-v1/pack_a_q14_v2/results/summary_full.json",
+        "empirical/agents/q14-genesis-v2/runs/blinded-subagent-cohort-v1/audit_transcripts_v1.py",
+        "empirical/agents/q14-genesis-v2/runs/blinded-subagent-cohort-v1/transcript_isolation_audit.json",
+        "empirical/external/dep-cut-resilience-v1/fetch.py",
+        "empirical/llm/rlvr-anti-self-locking/test_track2.py",
+        "empirical/llm/shared-latent-anchored-erasure/test_track1.py",
+        "empirical/mirror/mir-hw1-ai-cohort-v1/test_hw1_ai.py",
+        "empirical/mirror/mirror-paraphrase-sentinel-v3/results/sm1_postfix_36of36.json",
+        "empirical/mirror/real-repo-incidents-v3/RESULTS.md",
+        "empirical/mirror/real-repo-incidents-v6/corpus_inputs_v6.json",
+        "empirical/mirror/real-repo-incidents-v6/results/run_manifest.json",
+        "empirical/mirror/situation-mirror-adversarial/RESULTS.md",
+        "empirical/mirror/situation-mirror-adversarial/results/sm1_report.json",
+        "empirical/synthetic/rediscovering-rigor-v1/RESULTS.md",
+        "empirical/synthetic/rediscovering-rigor-v1/exp1_plasticity/FREEZE-SPEC.json",
+        "empirical/synthetic/rediscovering-rigor-v1/exp1_plasticity/results/dev.json",
+        "empirical/synthetic/rediscovering-rigor-v1/exp1_plasticity/results/heldout.json",
+        "empirical/synthetic/rediscovering-rigor-v1/exp1_plasticity/results/smoke.json",
+        "empirical/synthetic/rediscovering-rigor-v1/exp2_symmetry_breaking/FREEZE-SPEC.json",
+        "empirical/synthetic/rediscovering-rigor-v1/exp2_symmetry_breaking/results/heldout.json",
+        "empirical/synthetic/rediscovering-rigor-v1/exp2_symmetry_breaking/results/smoke.json",
+        "empirical/synthetic/rediscovering-rigor-v1/exp2_symmetry_breaking/results/theory.json",
+        "empirical/synthetic/rediscovering-rigor-v1/exp3a_norm_residual/FREEZE-SPEC.json",
+        "empirical/synthetic/rediscovering-rigor-v1/exp3a_norm_residual/results/heldout.json",
+        "empirical/synthetic/rediscovering-rigor-v1/exp3a_norm_residual/results/smoke.json",
+        "empirical/synthetic/rediscovering-rigor-v1/exp3b_attention_forgetting/FREEZE-SPEC.json",
+        "empirical/synthetic/rediscovering-rigor-v1/exp3b_attention_forgetting/results/dev.json",
+        "empirical/synthetic/rediscovering-rigor-v1/exp3b_attention_forgetting/results/heldout.json",
+        "empirical/synthetic/rediscovering-rigor-v1/exp3b_attention_forgetting/results/smoke.json",
+        "empirical/synthetic/unified-dynamics-lab/sandbox/results/bb3_bb4_metrics.json",
+        "empirical/synthetic/unified-dynamics-lab/sandbox/results/llm_metrics.json",
+        "empirical/synthetic/unified-dynamics-lab/v3_frontiers/04_symbiogenesis_phase_law/symbiogenesis_phase_sim.py",
+    }
+)
+
+
+def check_host_path_privacy(root: Path) -> dict[str, Any]:
+    """Guard 6 (Disease 3): scan active tracked text/code/json files under wen/, mirror/, formal/,
+    docs/, empirical/ for /Users/<user>/ or /home/<user>/ leaks (skipping history/ and binaries)."""
+    root = root.resolve()
+    rel_list: list[str] = []
+    used_git = False
+    if (root / ".git").exists():
+        cp = subprocess.run(
+            ["git", "-c", "core.fsmonitor=false", "-C", str(root), "ls-files", "-z", *HOST_PATH_SCAN_DIRS],
+            capture_output=True,
+            timeout=30,
+            check=False,
+        )
+        if cp.returncode == 0:
+            used_git = True
+            rel_list = [s.decode("utf-8", errors="ignore") for s in cp.stdout.split(b"\0") if s]
+    if not used_git:
+        for top in HOST_PATH_SCAN_DIRS:
+            base = root / top
+            if not base.is_dir():
+                continue
+            for dirpath, dirnames, filenames in os.walk(base):
+                dirnames[:] = sorted(d for d in dirnames if d not in WALK_SKIP_DIRS)
+                for fn in sorted(filenames):
+                    rel_list.append((Path(dirpath) / fn).relative_to(root).as_posix())
+
+    binary_exts = frozenset(
+        {".wasm", ".png", ".jpg", ".jpeg", ".gif", ".pdf", ".olean", ".ilean", ".gz", ".zip", ".tar"}
+    )
+    max_bytes = 2 * 1024 * 1024
+    scanned = 0
+    grandfathered_hits = 0
+    findings: list[dict[str, str]] = []
+
+    for rel in sorted(set(rel_list)):
+        if rel in _HOST_PATH_SKIP_FILES or rel.startswith("history/"):
+            continue
+        p = root / rel
+        if not p.is_file() or p.is_symlink():
+            continue
+        if p.suffix.lower() in binary_exts:
+            continue
+        try:
+            st = p.stat()
+            if st.st_size > max_bytes:
+                continue
+            raw = p.read_bytes()
+        except OSError:
+            continue
+        if b"\x00" in raw[:4096]:
+            continue
+        scanned += 1
+        text = _URL_STRIP_RE.sub("", raw.decode("utf-8", errors="ignore"))
+        users = sorted(set(_HOST_PATH_RE.findall(text)))
+        if rel == "mirror/tests/test_verify_seed.py":
+            users = [u for u in users if u != "example"]
+        if not users:
+            continue
+        if rel in GRANDFATHERED_HOST_PATH_FILES:
+            grandfathered_hits += 1
+            continue
+        findings.append({"file": rel, "users": ",".join(users)})
+
+    return {
+        "ok": len(findings) == 0,
+        "files_scanned": scanned,
+        "grandfathered_present": grandfathered_hits,
+        "finding_count": len(findings),
+        "findings": findings[:30],
     }
 
 
@@ -2631,7 +3443,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--with-lean",
         action="store_true",
-        help="Additionally run `lake build` inside formal/ plus full Wen->Dao bridge verification (30 classic + 49 general .gwen bridges; uses --no-regen unless --with-cargo is also set).",
+        help="Additionally run `lake build` inside formal/ plus full Wen->Dao bridge verification (30 classic + 61 general .gwen bridges; uses --no-regen unless --with-cargo is also set).",
     )
     parser.add_argument(
         "--with-cargo",
@@ -2643,6 +3455,11 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="For fresh CI source builds on Linux where daoli_kernel_wasm.wasm is rebuilt by rustc: verify WASM magic & non-empty binary rather than macOS frozen SHA-256.",
     )
+    parser.add_argument(
+        "--require-built-wasm",
+        action="store_true",
+        help="Require daoli_verified_verdict.wasm to exist on disk and match verified_verdict_wasm_manifest.json (hard FAIL if missing; used in CI).",
+    )
     args = parser.parse_args(argv)
     root = args.root.resolve()
 
@@ -2653,18 +3470,23 @@ def main(argv: list[str] | None = None) -> int:
     gates["relative_links"] = check_relative_links(root)
     gates["zero_banned_codenames"] = check_banned_codenames(root)
     gates["secrets"] = check_secrets(root)
+    gates["host_path_privacy_guard"] = check_host_path_privacy(root)
+    gates["freeze_spec_live_code_guard"] = check_freeze_spec_live_code_guard(root)
+    gates["tests_ledger_integrity"] = check_tests_ledger_integrity(root)
     gates["lean_location_firewall"] = check_lean_location_firewall(root)
     gates["front_door_isolation"] = check_front_door_isolation(root)
     gates["loop_ledger"] = check_loop_ledger(root)
     gates["history_integrity"] = check_history_integrity(root)
 
-    # Formal architecture & Lean Wire <-> SitOp JSON parity checks (pure Python, zero Lean procs)
+    # Formal architecture, SSOT doc sync & Lean Wire <-> SitOp JSON parity checks (pure Python, zero Lean procs)
     arch_script = root / "formal" / "scripts" / "check_architecture.py"
     if arch_script.is_file():
         ok, rc, tail = run_cmd([sys.executable, "-B", "-O", str(arch_script)], cwd=root)
         gates["formal_check_architecture"] = {"ok": ok, "rc": rc, "tail": tail}
     else:
         gates["formal_check_architecture"] = {"ok": False, "error": f"missing {arch_script}"}
+
+    gates["doc_ssot_sync"] = check_doc_ssot_sync(root)
 
     parity_script = root / "formal" / "scripts" / "verify_sitop_wire_parity.py"
     if parity_script.is_file():
@@ -2688,18 +3510,15 @@ def main(argv: list[str] | None = None) -> int:
     else:
         gates["anchor_registry"] = {"ok": False, "error": f"missing {anchor_script}"}
 
-    # Wen <-> Dao bridges: the ledger's sha256s against the committed export and Dao sources
+    # Wen <-> Dao bridges: classic & general ledgers against committed exports and Dao sources
     gates["wen_bridges_ledger"] = check_bridges_ledger(root)
-    gates["verified_verdict_wasm"] = check_verified_verdict_wasm(root)
+    gates["wen_general_bridges_ledger"] = check_general_bridges_ledger(root)
+    gates["verified_verdict_wasm"] = check_verified_verdict_wasm(
+        root, require_built_wasm=bool(args.require_built_wasm)
+    )
 
-    # Independent checker (nanoda) receipts: red only if a receipt itself is wrong; run --check for the uncovered modules
-    nanoda_script = root / "empirical" / "mirror" / "nanoda-receipts-v3" / "generate_receipts.py"
-    if nanoda_script.is_file():
-        ok, rc, tail = run_cmd([sys.executable, "-B", "-O", str(nanoda_script), "--check"], cwd=root)
-        marker = "nanoda-receipts-v3: PASS" in tail
-        gates["nanoda_receipts"] = {"ok": ok and marker, "rc": rc, "tail": tail}
-    else:
-        gates["nanoda_receipts"] = {"ok": False, "error": f"missing {nanoda_script}"}
+    # Independent checker (nanoda) receipts: non-vacuous check (fails on 0 current or stale INDEX.md nanoda-v3)
+    gates["nanoda_receipts"] = check_nanoda_receipts(root)
 
     # Read-only collab_lighthouse hard-floor check (never fails on SLIPPERY_LIGHTHOUSE drift warnings)
     gates["collab_lighthouse_hard_floors"] = check_collab_lighthouse_hard_floors(root)
@@ -2880,7 +3699,7 @@ def main(argv: list[str] | None = None) -> int:
                 ok, rc, tail, kind="classic", min_bridges=30
             )
 
-        # Full general .gwen->Dao bridges verification (49 bridges across 16 files)
+        # Full general .gwen->Dao bridges verification (61 bridges across 18 files)
         general_bridges_script = root / "wen" / "bridges" / "general" / "verify_general_bridges.py"
         if not formal_ok:
             gates["wen_general_bridges_verify"] = {
@@ -2910,7 +3729,7 @@ def main(argv: list[str] | None = None) -> int:
                 timeout_s=900,
             )
             gates["wen_general_bridges_verify"] = validate_bridge_verify_output(
-                ok, rc, tail, kind="general", min_bridges=49
+                ok, rc, tail, kind="general", min_bridges=61
             )
 
         # 36-case Lean<->Rust Xing shared-vector parity check (requires both Lean and Cargo)
@@ -2950,6 +3769,9 @@ def main(argv: list[str] | None = None) -> int:
 
     failed = [name for name, res in gates.items() if not res.get("ok")]
     warnings = atlas_warnings(root)
+    vw_warn = gates.get("verified_verdict_wasm", {}).get("warning")
+    if vw_warn:
+        warnings.append(f"verified_verdict_wasm: {vw_warn}")
     report = {
         "overall_ok": len(failed) == 0,
         "root": str(root),

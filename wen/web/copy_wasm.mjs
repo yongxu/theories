@@ -15,13 +15,27 @@ function validateZeroImportZeroFloat(bytes,filename){
  scanZeroFloatWasm(bytes,filename);
 }
 
-async function copy(name,dir,optional=false){
+async function copy(name,dir,optional=false,preserveExistingOnMissing=false){
  const filename=name+'.wasm';
  let bytes;
  try{bytes=await readFile(new URL(filename,dir));}
  catch(error){
   if(optional&&error.code==='ENOENT'){
-   await rm(new URL(filename,dist),{force:true});
+   const dstUrl=new URL(filename,dist);
+   if(preserveExistingOnMissing){
+    try{
+     const existing=await readFile(dstUrl);
+     validateZeroImportZeroFloat(existing,filename);
+     manifest[name]={bytes:existing.length,sha256:createHash('sha256').update(existing).digest('hex')};
+     console.warn('WARN: '+filename+' not built in release target; preserving existing wen/web/dist/'+filename+' ('+existing.length+' bytes)');
+     return;
+    }catch(dstErr){
+     if(dstErr.code!=='ENOENT')throw dstErr;
+    }
+    console.warn('WARN: '+filename+' not built in release target and absent from wen/web/dist/ (build with: cargo build --manifest-path wen/Cargo.toml --release --target wasm32-unknown-unknown -p '+name.replace(/_/g,'-')+')');
+    return;
+   }
+   await rm(dstUrl,{force:true});
    return;
   }
   throw error;
@@ -179,7 +193,7 @@ async function preserveOrCopyKernel(){
  await copy('daoli_kernel_wasm',release,false);
 }
 for(const name of ['daoli_core_wasm','daoli_stage0_wasm','daoli_elab_wasm','daoli_smt_wasm','daoli_cgg_wasm','daoli_seed_wasm','daoli_verdict_wasm'])await copy(name,release,false);
-await copy('daoli_wen_native_wasm',release,true);
+await copy('daoli_wen_native_wasm',release,true,true);
 await preserveOrCopyKernel();
 await copy('wen-stage2',phase4b,true);
 await copyWenKernel();

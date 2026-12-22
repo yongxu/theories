@@ -121,7 +121,7 @@ fn trial_stone_1_dependent_math_notations_mixfix_and_dual_edition() {
 
 #[test]
 fn trial_stone_2a_dao_finite_log_boundary_in_general_wen() {
-    // Mirrors `/Users/ren/theories/formal/Dao/Core/Kernel/FiniteLog.lean` §1:
+    // Mirrors `formal/Dao/Core/Kernel/FiniteLog.lean` §1:
     //   - `PrefixSplit`, `SoundAlarm`, `ExactPrefixCert`
     //   - `soundAlarmPassesMate`
     //   - `splitPassesBad`
@@ -263,7 +263,7 @@ fn trial_stone_2a_dao_finite_log_boundary_in_general_wen() {
 
 #[test]
 fn trial_stone_2b_dao_residual_readout_over_arbitrary_nonabelian_group() {
-    // Mirrors `/Users/ren/theories/formal/Dao/Learning/Neural/ResidualReadout.lean`:
+    // Mirrors `formal/Dao/Learning/Neural/ResidualReadout.lean`:
     // Over an ARBITRARY non-commutative group `(S, add, neg, zero)` with readout `C : S → O`,
     // if `R x = x + F (C x)` for all `x`, then `C x = C y → R x - R y = x - y`,
     // where `a - b = a + neg b` (proved via equational chain `证以步`!).

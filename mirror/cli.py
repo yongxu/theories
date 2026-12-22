@@ -811,6 +811,12 @@ def build_parser() -> argparse.ArgumentParser:
         ),
     )
     reversible_undo_verifier._add_verify_args(p_vu)
+    p_vu.add_argument(
+        "--expected-target",
+        dest="target",
+        default=None,
+        help="Require the action to change this workspace file before undo.",
+    )
 
     # collab-lighthouse (Git-history Shengsheng collaboration lighthouse)
     p_cl = sub.add_parser(

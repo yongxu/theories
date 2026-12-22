@@ -357,6 +357,41 @@ const steps = [
     args: ["-B", "-O", "wen/bridges/verify_bridges.py", "--check", "--require-fresh"],
     extraEnv: { RUSTFLAGS: "-D warnings", CARGO_BUILD_JOBS: "2", LEAN_NUM_THREADS: "1" },
   },
+  {
+    // Live native General Wen WASM & Lock A micro-kernel Rust unit tests.
+    name: "native_wasm_cargo",
+    cmd: "cargo",
+    args: [
+      "test",
+      "--manifest-path",
+      "wen/Cargo.toml",
+      "-p",
+      "daoli-wen-native-wasm",
+      "-p",
+      "daoli-verdict-wasm",
+    ],
+    extraEnv: { RUSTFLAGS: "-D warnings", CARGO_BUILD_JOBS: "2" },
+  },
+  {
+    // General .gwen <-> Dao bridges (61 bridges across 18 files, 48 Dao sources).
+    name: "general_bridges",
+    cmd: py,
+    args: ["-B", "-O", "wen/bridges/general/verify_general_bridges.py", "--check", "--require-fresh"],
+    extraEnv: { CARGO_BUILD_JOBS: "2", LEAN_NUM_THREADS: "1" },
+  },
+  {
+    // 36-case Lean <-> Rust XingUnifiedMeta shared-vector parity harness.
+    name: "xing_parity",
+    cmd: py,
+    args: ["-B", "-O", "wen/scripts/check_xing_lean_rust_parity.py"],
+    extraEnv: { CARGO_BUILD_JOBS: "2", LEAN_NUM_THREADS: "1" },
+  },
+  {
+    // Permanent static guardrails unit tests for wen/scripts/cutover_verify.py.
+    name: "cutover_guards",
+    cmd: py,
+    args: ["-B", "-O", "-m", "unittest", "wen/tests/test_cutover_verify_guards.py"],
+  },
 ];
 
 if (listOnly) {

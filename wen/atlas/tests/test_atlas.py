@@ -274,14 +274,14 @@ class AtlasRepoTest(unittest.TestCase):
         # Keep the constructive result and the limits on its scope visible together.
         dynamics = {d["id"]: d for d in embedded["dynamics"]}
         caveats = embedded["stats"]["module_caveats"]
-        self.assertEqual(caveats["Dao.Alignment.Theory.ChangeEvidence"], ["quarantined", "retracted"])
-        self.assertEqual(caveats["Dao.Alignment.Theory.SharedPulse"], ["quarantined", "narrowed"])
+        self.assertEqual(caveats["Dao.Alignment.Quarantined.ChangeEvidence"], ["quarantined", "retracted"])
+        self.assertEqual(caveats["Dao.Alignment.Quarantined.SharedPulse"], ["quarantined", "narrowed"])
         self.assertEqual(caveats["Dao.Alignment.Theory.SwitchCapacity"], ["narrowed"])
-        self.assertIn("quarantined", caveats["Dao.Alignment.OssCommitSplitBridge"])
+        self.assertIn("quarantined", caveats["Dao.Alignment.Quarantined.OssCommitSplitBridge"])
         self.assertIn("DE-36", dynamics["D-ALN-038"]["summary"])
         self.assertIn("历史注，适用范围见上方说明", html1)
         laws = {law["id"]: law for law in embedded["laws"]}
-        self.assertNotIn("Dao.Alignment.OssCommitSplitBridge", dynamics["D-XMOD-008"]["modules"])
+        self.assertNotIn("Dao.Alignment.Quarantined.OssCommitSplitBridge", dynamics["D-XMOD-008"]["modules"])
         self.assertFalse(any(a.startswith("Dao.Alignment.OssCommitSplitBridge.") for a in laws["LAW-001"]["lean_anchors"]))
         self.assertIn("Dao.Alignment.OssCommitSplitBridge.ossW0RefutesExactCert", laws["LAW-005"]["lean_anchors"])
         links = {(r["from"], r["to"]) for r in embedded["dynamic_relations"] if r["evidence"] == "lean_import"}
