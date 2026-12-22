@@ -36,18 +36,18 @@ morphism tower with exact `ε = 0` recovery and sharp finite counterexamples.
      adaptive macro policy (`multiLevelAdaptiveHistoryTvBound`, `multiLevelAdaptiveTerminalTvBound`)
      corollaries delegating directly to `AdaptiveQuotientRollout`.
    - `multiLevelChainRecoversExactZero` when every hop has `ε = 0`.
-3. **Trajectory-Wide Safety Margin Transfer & Deadline Shift:**
+3. **Trajectory-Wide Guard Margin Transfer & Deadline Shift:**
    - `eventProb`, `absEventProbSubLeTv` (variational TV-event bound / one direction of Scheffé's
-     lemma), and `allSafeTraj` (safety across all steps `0, …, T`).
-   - `approxSafetyMarginBound`: given macro trajectory safety probability `≥ δ`, micro trajectory
-     safety probability (enforced via `f.guardPull` at every step `0..T`) is `≥ δ - T * ε`, and
+     lemma), and `allSafeTraj` (staying inside `guard` across all steps `0, …, T`).
+   - `approxGuardMarginBound`: given macro trajectory guard probability `≥ δ`, micro trajectory
+     guard probability (enforced via `f.guardPull` at every step `0..T`) is `≥ δ - T * ε`, and
      micro violation probability is `≤ (1 - δ) + T * ε`.
    - `approxDeadlineShift`: for slack `η ≥ 0` and `T * ε ≤ η` (equivalently `T ≤ η / ε` when
-     `ε > 0`), safety stays `≥ δ - η` and violation stays `≤ (1 - δ) + η`.
-   - `safetyMarginCrossingWitness` (`δ = 1/2, ε = 1/2, T = 1` attains `0 = δ - T * ε` and
-     `1 = (1 - δ) + T * ε` exactly) and `safetyDeadlineCrossedWitness` (`δ = 1, ε = 1/4, η = 1/2`:
-     `T = 2` satisfies `T * ε = 1/2 ≤ η` with micro safety `9/16 ≥ 1/2`, whereas `T = 3` gives
-     `T * ε = 3/4 > η` and micro safety `27/64 < 1/2`).
+     `ε > 0`), guard retention stays `≥ δ - η` and violation stays `≤ (1 - δ) + η`.
+   - `guardMarginCrossingWitness` (`δ = 1/2, ε = 1/2, T = 1` attains `0 = δ - T * ε` and
+     `1 = (1 - δ) + T * ε` exactly) and `guardDeadlineCrossedWitness` (`δ = 1, ε = 1/4, η = 1/2`:
+     `T = 2` satisfies `T * ε = 1/2 ≤ η` with micro retention `9/16 ≥ 1/2`, whereas `T = 3` gives
+     `T * ε = 3/4 > η` and micro retention `27/64 < 1/2`).
 4. **Exact `ε = 0` Recovery Suite:**
    - `dynHomToStochZero` (for action-preserving deterministic `UnifiedDynamicsBus.DynHom`; general
      action-relabeling `DynHom.stepForward` is explicitly noted as strictly broader than fixed-action
@@ -70,7 +70,7 @@ morphism tower with exact `ε = 0` recovery and sharp finite counterexamples.
 5. **Sharpness Counterexamples:**
    - `halfTvBreaksFunctionalQuotient` (reusing
      `DeterministicQuotientBridge.halfTvAllowsSplitSurgicalFiber`, `2 * T * ε = 1`).
-   - `dropGuardPullBreaksSafetyTransfer`, `dropObsCommBreaksFiberSplitTransfer`.
+   - `dropGuardPullBreaksGuardTransfer`, `dropObsCommBreaksFiberSplitTransfer`.
    - `posEpsBreaksSupportPreservation` (explaining why `ε = 0` is strictly needed for support
      equivalence with `BeliefFilter`).
    - `stochMicroPeekingBreaksMacroBound` (reusing
@@ -84,7 +84,7 @@ All theorems are standard finite-state formalizations:
   `StochDynHom.comp`, `StochChain.fold`);
 - Blackwell (1953) / Witsenhausen (1976) information-structure limits (`approxFiberSplitSeparation`,
   `stochMicroPeekingBreaksMacroBound`);
-- Finite-horizon stochastic viability / reachability error bounds (`approxSafetyMarginBound`,
+- Finite-horizon stochastic viability / reachability error bounds (`approxGuardMarginBound`,
   `approxDeadlineShift`);
 - Support propagation of hidden Markov / belief filters (`supportPushKernelMatchesBeliefNext`,
   `stochZeroRecoversHistoryLossless`).
@@ -95,7 +95,7 @@ This module proves mathematical inequalities and structural equivalences solely 
 kernels (`[Fintype]`) and discrete transition systems inside Lean 4. It does **not** prove:
 - that any continuous, infinite-state, or empirical system satisfies `StochDynHom` or any given
   per-step TV bound `ε` (`验 ⊭`);
-- which safety guard `guard`, observation map `obs`, or slack budget `η` should be chosen (`独 ⊭`).
+- which guard predicate `guard`, observation map `obs`, or slack budget `η` should be chosen (`独 ⊭`).
 - Standard Mathlib axioms only (`[propext, Classical.choice, Quot.sound]`, `0 sorryAx`).
 -/
 
@@ -121,7 +121,7 @@ universe u v w
 /-! ## 1. Morphism Tower: `DetDynSys / DynHom → ApproxDynHom(ε) → StochDynHom(ε)` -/
 
 /-- Deterministic dynamical system with total transition map `next`, observation map `obs`,
-and safety predicate `guard`. -/
+and guard predicate `guard`. -/
 structure DetDynSys (S : Type*) (Act : Type*) (O : Type*) where
   next : S → Act → S
   obs : S → O
@@ -134,7 +134,7 @@ def DetDynSys.toDynSys {S Act O : Type*} (D : DetDynSys S Act O) : DynSys S Act 
   guard := D.guard
 
 /-- Finite stochastic dynamical system with Markov kernel `step`, observation map `obs`,
-and safety predicate `guard`. -/
+and guard predicate `guard`. -/
 structure StochSys (S : Type*) (Act : Type*) (O : Type*) [Fintype S] [Fintype O] where
   step : S → Act → FinDist S
   obs : S → O
@@ -463,7 +463,7 @@ theorem multiLevelChainRecoversExactZero {Act : Type v}
       _ = 0 := by rw [hSumZero, mul_zero]
   exact ⟨hSumZero, (tvDistEqZeroIff _ _).mp (le_antisymm hZero (tvDistNonneg _ _))⟩
 
-/-! ## 3. Trajectory Safety Margin Transfer & Safe-Horizon Shift -/
+/-! ## 3. Trajectory Guard Margin Transfer & Safe-Horizon Shift -/
 
 /-- Probability mass assigned by a finite distribution `μ` to event `E`. -/
 noncomputable def eventProb {α : Type*} [Fintype α] (μ : FinDist α) (E : α → Prop) : ℝ :=
@@ -608,12 +608,12 @@ theorem pushMapFullHistEqObsHist {S Q Act : Type*} [Fintype S] [Fintype Q]
     rw [hL, hR]
     exact congrArg (fun d => d.w y) (congrArg (fun K' => pushKernel K' μPrev) (funext hComm))
 
-/-- **Trajectory-Wide Safety Margin Transfer (`approxSafetyMarginBound`):**
+/-- **Trajectory-Wide Guard Margin Transfer (`approxGuardMarginBound`):**
 under `f : StochDynHom D₁ D₂ ε` and any adaptive macro policy `π`, if the macro trajectory stays
 inside `D₂.guard` across all steps `0, …, T` with probability at least `δ`, then the micro
 trajectory stays inside `D₁.guard` across all steps `0, …, T` with probability at least `δ - T * ε`,
 and its violation probability is at most `(1 - δ) + T * ε`. -/
-theorem approxSafetyMarginBound
+theorem approxGuardMarginBound
     {S₁ S₂ Act O₁ O₂ : Type*}
     [Fintype S₁] [Fintype S₂] [Fintype O₁] [Fintype O₂]
     {D₁ : StochSys S₁ Act O₁} {D₂ : StochSys S₂ Act O₂} {ε : ℝ}
@@ -657,7 +657,7 @@ theorem approxSafetyMarginBound
 
 /-- **Safe-Horizon Deadline Shift (`approxDeadlineShift`):**
 given slack `η` with `0 < ε` and horizon `T` bounded by `(T : ℝ) ≤ η / ε`, trajectory-wide micro
-safety stays at least `δ - η` and micro violation probability stays at most `(1 - δ) + η`. -/
+guard retention stays at least `δ - η` and micro violation probability stays at most `(1 - δ) + η`. -/
 theorem approxDeadlineShift
     {S₁ S₂ Act O₁ O₂ : Type*}
     [Fintype S₁] [Fintype S₂] [Fintype O₁] [Fintype O₂]
@@ -678,15 +678,15 @@ theorem approxDeadlineShift
     eventProb μMicro (fun p => ¬ allSafeTraj D₁.guard T p) ≤ (1 - δ) + η := by
   intro μMicro
   have hProd : (T : ℝ) * ε ≤ η := (le_div_iff₀ hεPos).mp hHorizon
-  have ⟨hSafe, hViol⟩ := approxSafetyMarginBound f π p₀ T hMacroSafe
+  have ⟨hSafe, hViol⟩ := approxGuardMarginBound f π p₀ T hMacroSafe
   exact ⟨hProd, by linarith, by linarith⟩
 
-/-- **Exact Safety-Margin Tightness Witness (`safetyMarginCrossingWitness`):**
+/-- **Exact Guard-Margin Tightness Witness (`guardMarginCrossingWitness`):**
 on `Bool` (`true` = safe, absorbing `false` = unsafe), with `D₂(true) = fairBool`,
 `D₁(true) = δ_false` (`ε = 1/2`), at `T = 1` and `δ = 1/2`:
-`T * ε = δ`, micro safety hits `0 = δ - T * ε` exactly, and micro violation hits
+`T * ε = δ`, micro guard probability hits `0 = δ - T * ε` exactly, and micro violation hits
 `1 = (1 - δ) + T * ε` exactly. -/
-theorem safetyMarginCrossingWitness :
+theorem guardMarginCrossingWitness :
     let D₁ : StochSys Bool Unit Bool :=
       ⟨fun _ _ => diracDist false, _root_.id, fun s => s = true⟩
     let D₂ : StochSys Bool Unit Bool :=
@@ -704,12 +704,12 @@ theorem safetyMarginCrossingWitness :
   · norm_num [iterKernel, pushKernel, eventProb, D₁, diracDist, Fintype.sum_bool]
   · norm_num [iterKernel, pushKernel, eventProb, D₁, diracDist, Fintype.sum_bool]
 
-/-- **Numerical Deadline-Shift Crossing Witness (`safetyDeadlineCrossedWitness`):**
+/-- **Numerical Deadline-Shift Crossing Witness (`guardDeadlineCrossedWitness`):**
 on `Bool` (`true` = safe, absorbing `false` = unsafe), with `D₂(true) = δ_true` (`δ = 1` forever),
 `D₁(true) = (3/4) δ_true + (1/4) δ_false` (`ε = 1/4`), and slack `η = 1/2` (`δ - η = 1/2`):
-- at `T = 2`, `T * ε = 1/2 ≤ η` and micro safety is `9/16 ≥ 1/2`;
-- at `T = 3`, `T * ε = 3/4 > η` and micro safety drops to `27/64 < 1/2`! -/
-theorem safetyDeadlineCrossedWitness :
+- at `T = 2`, `T * ε = 1/2 ≤ η` and micro guard retention is `9/16 ≥ 1/2`;
+- at `T = 3`, `T * ε = 3/4 > η` and micro guard retention drops to `27/64 < 1/2`! -/
+theorem guardDeadlineCrossedWitness :
     let step₁ : FinDist Bool :=
       { w := fun b => if b then (3 / 4 : ℝ) else 1 / 4
         nonneg := fun b => by cases b <;> norm_num
@@ -883,18 +883,18 @@ theorem distSupportPushMap {S₁ S₂ : Type*} [Fintype S₁] [Fintype S₂]
     (f : S₁ → S₂) (μ : FinDist S₁) (s₂ : S₂) :
     distSupport (pushMap f μ) s₂ ↔ ∃ s₁, f s₁ = s₂ ∧ distSupport μ s₁ := by
   unfold distSupport pushMap
-  have hTermNN : ∀ s₁ : S₁, 0 ≤ if f s₁ = s₂ then μ.w s₁ else 0 := fun s₁ => by
+  have hTermNonneg : ∀ s₁ : S₁, 0 ≤ if f s₁ = s₂ then μ.w s₁ else 0 := fun s₁ => by
     split_ifs
     · exact μ.nonneg s₁
     · exact le_rfl
   constructor
   · intro hPos
-    obtain ⟨s₁, _, hTermPos⟩ := (Finset.sum_pos_iff_of_nonneg fun x _ => hTermNN x).mp hPos
+    obtain ⟨s₁, _, hTermPos⟩ := (Finset.sum_pos_iff_of_nonneg fun x _ => hTermNonneg x).mp hPos
     by_cases hEq : f s₁ = s₂
     · exact ⟨s₁, hEq, by simpa [hEq] using hTermPos⟩
     · simp [hEq] at hTermPos
   · rintro ⟨s₁, hEq, hWPos⟩
-    exact (Finset.sum_pos_iff_of_nonneg fun x _ => hTermNN x).mpr
+    exact (Finset.sum_pos_iff_of_nonneg fun x _ => hTermNonneg x).mpr
       ⟨s₁, Finset.mem_univ s₁, by simpa [hEq] using hWPos⟩
 
 /-- **Finite-Distribution Support Propagation Matches `BeliefFilter.beliefNext`:**
@@ -904,14 +904,14 @@ theorem supportPushKernelMatchesBeliefNext {S Act O : Type*} [Fintype S] [Fintyp
     (D : StochSys S Act O) (μ : FinDist S) (a : Act) (o : O) (s' : S) :
     (D.obs s' = o ∧ distSupport (pushKernel (fun s => D.step s a) μ) s') ↔
       beliefNext D.supportObsStep (distSupport μ) a o s' := by
-  have hTermNN : ∀ s : S, 0 ≤ μ.w s * (D.step s a).w s' :=
+  have hTermNonneg : ∀ s : S, 0 ≤ μ.w s * (D.step s a).w s' :=
     fun s => mul_nonneg (μ.nonneg s) ((D.step s a).nonneg s')
   have hSupp : distSupport (pushKernel (fun s => D.step s a) μ) s' ↔
       ∃ s : S, distSupport μ s ∧ D.supportObsStep.step s a s' := by
     unfold distSupport pushKernel StochSys.supportObsStep
     constructor
     · intro hPos
-      obtain ⟨s, _, hProdPos⟩ := (Finset.sum_pos_iff_of_nonneg fun x _ => hTermNN x).mp hPos
+      obtain ⟨s, _, hProdPos⟩ := (Finset.sum_pos_iff_of_nonneg fun x _ => hTermNonneg x).mp hPos
       have hμ : 0 < μ.w s := by
         by_contra hLe
         have hZ : μ.w s = 0 := le_antisymm (not_lt.mp hLe) (μ.nonneg s)
@@ -922,7 +922,7 @@ theorem supportPushKernelMatchesBeliefNext {S Act O : Type*} [Fintype S] [Fintyp
         simp [hZ] at hProdPos
       exact ⟨s, hμ, hK⟩
     · rintro ⟨s, hμ, hK⟩
-      exact (Finset.sum_pos_iff_of_nonneg fun x _ => hTermNN x).mpr
+      exact (Finset.sum_pos_iff_of_nonneg fun x _ => hTermNonneg x).mpr
         ⟨s, Finset.mem_univ s, mul_pos hμ hK⟩
   exact and_congr_right fun _ => hSupp
 
@@ -1080,8 +1080,8 @@ theorem halfTvBreaksFunctionalQuotient :
   exact h.2 ((stochZeroRecoversSurgicalQuotient q M M.mech (fun _ _ => True)
     (fun _ _ => True)).mp ⟨reducedDo, f, hEq, fun _ => trivial, fun _ _ _ _ _ hj => (hj trivial).elim⟩)
 
-/-- **Sharpness 2 — dropping `guardPull` breaks safety transfer even at `ε = 0`.** -/
-theorem dropGuardPullBreaksSafetyTransfer :
+/-- **Sharpness 2 — dropping `guardPull` breaks guard transfer even at `ε = 0`.** -/
+theorem dropGuardPullBreaksGuardTransfer :
     let D₁ : StochSys Bool Unit Bool := ⟨fun s _ => diracDist s, _root_.id, fun s => s = true⟩
     let D₂ : StochSys Bool Unit Bool := ⟨fun s _ => diracDist s, _root_.id, fun _ => True⟩
     IsEpsApproxQuotient _root_.id D₁.step D₂.step 0 ∧
