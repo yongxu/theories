@@ -1312,7 +1312,7 @@ class HardenedPhiExportAndDeltaPhiMinTests(unittest.TestCase):
             self.assertTrue(src_path.is_file(), f"missing source anchor for {cid}: {src_path}")
             sd = compute_source_digest(src_path.read_text(encoding="utf-8"))
             if mod_name != "Dao.Test.Axioms" and olean_path.is_file():
-                # These modules import Mathlib: an export took 234 s on a loaded machine (2026-12-22).
+                # Two of these import Mathlib. An export took 234 s under load (2026-12-22).
                 manifest = derive_manifest_from_lean(
                     module=mod_name, decl_name=decl_name, timeout_sec=600
                 )
