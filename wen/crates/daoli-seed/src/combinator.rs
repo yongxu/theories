@@ -848,10 +848,10 @@ fn split_causative_target_pred<'a>(rest: &'a str, world: &LiveWorldState) -> Opt
         }
     }
     // 2. Match registered operator suffix as `<pred>`
-    let mut ops: Vec<&String> = world.operators.keys().collect();
-    ops.sort_by(|a, b| b.len().cmp(&a.len()));
+    let mut ops: Vec<&str> = world.operators.keys().map(String::as_str).collect();
+    sort_longest_first(&mut ops);
     for op in ops {
-        if let Some(target) = rest.strip_suffix(op.as_str()) {
+        if let Some(target) = rest.strip_suffix(op) {
             if !target.is_empty() {
                 return Some((target, &rest[target.len()..]));
             }
@@ -869,12 +869,18 @@ fn split_causative_target_pred<'a>(rest: &'a str, world: &LiveWorldState) -> Opt
     None
 }
 
+/// Longest name first, equal lengths in alphabetical order. One shared function on purpose:
+/// every separate `sort_by` closure adds its own copy of the sort to the wasm (Gate 5: < 1 MiB).
+pub(crate) fn sort_longest_first(names: &mut [&str]) {
+    names.sort_by(|a, b| b.len().cmp(&a.len()).then_with(|| a.cmp(b)));
+}
+
 fn split_agent_verb<'a>(av: &'a str, world: &LiveWorldState) -> Option<(&'a str, &'a str)> {
     // 1. Match registered operator suffix (longest first)
-    let mut ops: Vec<&String> = world.operators.keys().collect();
-    ops.sort_by(|a, b| b.len().cmp(&a.len()));
+    let mut ops: Vec<&str> = world.operators.keys().map(String::as_str).collect();
+    sort_longest_first(&mut ops);
     for op in ops {
-        if let Some(ag) = av.strip_suffix(op.as_str()) {
+        if let Some(ag) = av.strip_suffix(op) {
             if !ag.is_empty() {
                 return Some((ag, &av[ag.len()..]));
             }
@@ -908,7 +914,7 @@ fn split_yi_inst_verb_obj<'a>(
         .map(String::as_str)
         .chain(world.bridges.iter().map(|b| b.name.as_str()))
         .collect();
-    verb_cands.sort_by(|a, b| b.len().cmp(&a.len()).then_with(|| a.cmp(b)));
+    sort_longest_first(&mut verb_cands);
 
     let syms = collect_registered_symbols(world);
 

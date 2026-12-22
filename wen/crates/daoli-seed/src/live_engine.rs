@@ -289,7 +289,11 @@ impl TuringExecSession {
         {
             return Err("E-EXEC-ARGUMENTS");
         }
-        let mut regs: BTreeMap<_, _> = spec.params.iter().cloned().zip(args.iter().copied()).collect();
+        // Inserted one by one: `collect` would pull a second sort into the wasm (Gate 5: < 1 MiB).
+        let mut regs = BTreeMap::new();
+        for (p, v) in spec.params.iter().zip(args) {
+            regs.insert(p.clone(), *v);
+        }
         match &kind {
             TuringProgramKind::SubtractiveGcd { left, right, fuel } => {
                 regs.insert(left.clone(), args[0]);

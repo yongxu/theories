@@ -16,7 +16,7 @@ use crate::bigrat::BigRat;
 use crate::canon::{
     dao_anchor_for_glyph, EpistemicVerdict, InfoPolarity, StateRootSlot,
 };
-use crate::combinator::{CombinatorFocusEvent, FocusEntry, FocusOrigin};
+use crate::combinator::{sort_longest_first, CombinatorFocusEvent, FocusEntry, FocusOrigin};
 use crate::coprod_cover::{solve_cover_site, CoverGlueStatus, CoverSiteInput};
 use crate::precond::{FieldVal, ObjectVal};
 use crate::sealed_slab::{
@@ -333,22 +333,22 @@ pub fn scan_clause_yu_boundary(
     }
 
     // 1. Check tagged entities (longest entity name first for deterministic longest-match)
-    let mut tagged_entities: Vec<(&String, &String)> = world.yu_object_tags.iter().collect();
-    tagged_entities.sort_by(|a, b| b.0.len().cmp(&a.0.len()).then_with(|| a.0.cmp(b.0)));
+    let mut tagged_entities: Vec<&str> = world.yu_object_tags.keys().map(String::as_str).collect();
+    sort_longest_first(&mut tagged_entities);
 
-    for (entity, yu_name) in &tagged_entities {
-        if entity.is_empty() || !clause.contains(entity.as_str()) {
+    for entity in tagged_entities {
+        if entity.is_empty() || !clause.contains(entity) {
             continue;
         }
-        if let Some(ledger) = world.yu_ledgers.get(yu_name.as_str()) {
-            let mut dims: Vec<&String> = ledger.discarded_lieyun.iter().collect();
-            dims.sort_by(|a, b| b.len().cmp(&a.len()).then_with(|| a.cmp(b)));
+        if let Some(ledger) = world.yu_object_tags.get(entity).and_then(|yu| world.yu_ledgers.get(yu)) {
+            let mut dims: Vec<&str> = ledger.discarded_lieyun.iter().map(String::as_str).collect();
+            sort_longest_first(&mut dims);
             for d in dims {
-                if !d.is_empty() && clause.contains(d.as_str()) {
+                if !d.is_empty() && clause.contains(d) {
                     return Some(YuBoundaryViolation {
                         yu_name: ledger.yu_name.clone(),
-                        target_entity: (*entity).clone(),
-                        offending_dim: d.clone(),
+                        target_entity: entity.to_string(),
+                        offending_dim: d.to_string(),
                         discarded_lieyun: ledger.discarded_lieyun.clone(),
                         preserved_qi: ledger.preserved_qi.clone(),
                     });
@@ -372,10 +372,10 @@ pub fn scan_clause_yu_boundary(
         if !mentions_yu {
             continue;
         }
-        let mut dims: Vec<&String> = ledger.discarded_lieyun.iter().collect();
-        dims.sort_by(|a, b| b.len().cmp(&a.len()).then_with(|| a.cmp(b)));
+        let mut dims: Vec<&str> = ledger.discarded_lieyun.iter().map(String::as_str).collect();
+        sort_longest_first(&mut dims);
         for d in dims {
-            if !d.is_empty() && clause.contains(d.as_str()) {
+            if !d.is_empty() && clause.contains(d) {
                 return Some(YuBoundaryViolation {
                     yu_name: ledger.yu_name.clone(),
                     target_entity: if clause.contains(ledger.yu_name.as_str()) {
@@ -383,7 +383,7 @@ pub fn scan_clause_yu_boundary(
                     } else {
                         ledger.target_domain.clone()
                     },
-                    offending_dim: d.clone(),
+                    offending_dim: d.to_string(),
                     discarded_lieyun: ledger.discarded_lieyun.clone(),
                     preserved_qi: ledger.preserved_qi.clone(),
                 });
@@ -402,20 +402,20 @@ pub fn scan_clause_yu_preserved(
     if world.yu_ledgers.is_empty() {
         return None;
     }
-    let mut tagged_entities: Vec<(&String, &String)> = world.yu_object_tags.iter().collect();
-    tagged_entities.sort_by(|a, b| b.0.len().cmp(&a.0.len()).then_with(|| a.0.cmp(b.0)));
+    let mut tagged_entities: Vec<&str> = world.yu_object_tags.keys().map(String::as_str).collect();
+    sort_longest_first(&mut tagged_entities);
 
-    for (entity, yu_name) in tagged_entities {
-        if entity.is_empty() || !clause.contains(entity.as_str()) {
+    for entity in tagged_entities {
+        if entity.is_empty() || !clause.contains(entity) {
             continue;
         }
-        if let Some(ledger) = world.yu_ledgers.get(yu_name.as_str()) {
+        if let Some(ledger) = world.yu_object_tags.get(entity).and_then(|yu| world.yu_ledgers.get(yu)) {
             for p in &ledger.preserved_qi {
                 let mapped = ledger.map_dim(p);
                 if (!p.is_empty() && clause.contains(p.as_str()))
                     || (!mapped.is_empty() && clause.contains(mapped.as_str()))
                 {
-                    return Some((ledger.clone(), entity.clone(), p.clone()));
+                    return Some((ledger.clone(), entity.to_string(), p.clone()));
                 }
             }
         }

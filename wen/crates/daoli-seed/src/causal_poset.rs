@@ -387,7 +387,10 @@ impl CausalPosetDag {
             return Some(0);
         }
         let adj = self.adjacency();
-        let mut indeg: BTreeMap<String, usize> = self.events.iter().map(|e| (e.clone(), 0)).collect();
+        let mut indeg: BTreeMap<String, usize> = BTreeMap::new();
+        for e in &self.events {
+            indeg.insert(e.clone(), 0);
+        }
         for (_, w) in &self.edges {
             *indeg.entry(w.clone()).or_insert(0) += 1;
         }
