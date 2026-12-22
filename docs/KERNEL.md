@@ -5,156 +5,299 @@
 
 [中文](KERNEL.zh.md) · [Home](../README.md) · [Panorama](README.md) · **Formal Kernel** · [Formal Spine Map](../formal/README.md) · [Auto Module Index](../formal/INDEX.md) · [Alignment Ledger](LOOP.md) · [History](../history/README.md) · [Tests](../empirical/TESTS.md)
 
-> Follow one pool through the proofs. What does its level tell you? Which missing case could overturn the answer? What would someone else need to check before using it? See the [module and axiom index](../formal/INDEX.md) and [build instructions](../formal/README.md). At each link, check who sees what, at what time, and over which cases the theorem quantifies.
+> This is a self-contained, 10-chapter mathematical monograph along a Lean 4–verified **conditional** formal spine: starting from a single pool's water gauge, it moves through fixed points, the canonical morphism bus, belief filtering and deadlines, cross-scale recursive closure, multi-agent gluing obstructions, the exact–approximate–stochastic morphism tower, and open self-revising dynamics, then finishes with alignment instantiations, classical mathematical counterparts, and honest boundaries. It is **not** a theory of everything and does **not** claim to solve real-world alignment; every theorem holds only under explicitly stated premises whose fit to reality must be checked independently (`验 ⊭`, `独 ⊭`). See the [module and axiom index](../formal/INDEX.md) and [build instructions](../formal/README.md).
 
 ---
 
 <a id="ch1-one-unit"></a>
-## 1. Start with one unit
+## 1. From One Unit
 
 The gauge says the water level is falling. Will the pool run dry?
 
-In [this pool](../formal/Dao/Core/Models/LosableUnit.lean), high and low alternate. Both read “steady.” Two other states read “waning.” From `ebb`, the pool may return to low or drain completely. From `lull`, the only step returns to high. A dry pool reads “empty” and has no next step.
+In [this pool](../formal/Dao/Core/Models/LosableUnit.lean), high and low alternate, and both read "steady." Two other states read "waning." From `ebb`, the pool may return to low or drain completely. From `lull`, the only step returns to high. A dry pool reads "empty" and has no next step.
 
-Three ingredients make a [`Triple`](../formal/Dao/Core/Kernel/Unit.lean).
+Three ingredients make a [`Triple`](../formal/Dao/Core/Kernel/Unit.lean):
 
 - The **process** `P.step s a t` says that taking action `a` at state `s` can lead to `t`. An action may have several outcomes.
-- The **window** `q s` gives the current reading. The process on readings, `outer`, allows a step whenever some pair of underlying states realizes it.
+- The **window** `q s` gives the current reading. The display process `outer` allows one reading to step to another whenever some pair of underlying states realizes it.
 - The **guard** `G s` says what to preserve. Here the pool must contain water. Continuing also requires `CanStep P s`, at least one available step. Their conjunction is `liveGuard`.
 
-The `body` is the largest region inside this live guard that is closed under every possible step and every switch to a state with the same reading. A `ZiCore` supplies a seed with proof of membership in that body. The pool's body contains exactly high and low. The pool stays wet forever from `lull`, yet `lull` shares its reading with `ebb`, which can drain. This keeps `lull` outside the body.
+The `body` is the largest region inside this live guard that stays closed under every possible step and every switch to a state with the same reading. A `ZiCore` supplies a seed together with a proof that it lies in `body`. The pool's body contains exactly high and low. From `lull` the pool stays wet forever, yet `lull` shares its reading with `ebb`, which can drain—keeping `lull` outside the body.
 
-**Can you replay everything the gauge permits?** For **every** underlying start, finite action list and final reading, the display must permit that trace exactly when the pool can reach that reading from that start using the same actions. By [`projectionExactIff`](../formal/Dao/Core/Kernel/Unfolding.lean), this amounts to two conditions. Every step projects, and every displayed step lifts from **each** representative of its starting reading. The construction of `outer` gives projection. The lifting condition is `FiberLift` by [`liftIffExactStep`](../formal/Dao/Core/Kernel/Unit.lean), called `AsWhole` on a triple. From `lull` both processes permit a step to “steady”. Only the display permits a step to “empty”. For two given runs, [`runsRelated`](../formal/Dao/Core/Kernel/Unfolding.lean) derives correspondence at each time from related starts, aligned actions and preservation in one step.
+**Can you replay everything the gauge permits?** Require that for **every** underlying start, finite action list, and final reading, the display permits that trace precisely when the pool can reach that reading from that start under the same actions. By [`projectionExactIff`](../formal/Dao/Core/Kernel/Unfolding.lean), this reduces to two conditions: every step projects, and every displayed step lifts from **each** representative of its starting reading. The construction of `outer` supplies projection; the lifting condition is `FiberLift` in [`liftIffExactStep`](../formal/Dao/Core/Kernel/Unit.lean), called `AsWhole` on a triple. From `lull`, both processes permit a step to "steady," while only the display permits a step to "empty." For two given runs, [`runsRelated`](../formal/Dao/Core/Kernel/Unfolding.lean) derives step-by-step correspondence from related starts, aligned actions, and single-step preservation.
 
-**Do you need every trace to recover the body?** Suppose `G s ↔ g (q s)`. Let `K` contain the readings from which every finite outer trace ends where `g` holds and a next step is available. [`Triple.outerExactIff`](../formal/Dao/Core/Kernel/Unit.lean) gives the exact test.
+**Do you need every trace to recover the body?** Suppose `G s ↔ g (q s)`. Let `K` contain the readings from which every finite outer trace ends where `g` holds and a next step is available. [`Triple.outerExactIff`](../formal/Dao/Core/Kernel/Unit.lean) gives the exact test:
 
 > The body is the preimage of `K` precisely when every state behind every reading accepted by `K` can actually take a step.
 
-Going from the body to the display needs only the forward implication for the guard, by `bodyToOuter`. In the other direction, the preimage of `K` already stays closed under steps and changes of representative. Each underlying state there needs at least one possible step. Actions and destinations can differ. The original `bodyIffOuter` gets it from `AsWhole`.
+Going from body to display needs only the forward implication for the guard (`bodyToOuter`). Conversely, the preimage of `K` is already closed under steps and changes of representative; each underlying state there merely needs at least one available step (actions and destinations may differ). The legacy entry `bodyIffOuter` derives this from the stronger `AsWhole`.
 
-The pool fails `AsWhole` but passes this test. Now replace `lull → high` by `ebb → lull`. The reading “waning” hides even the ability to take a step. Yet `K` already rejected “waning” because the pool can drain. The steady cycle remains, and all five states are still connected if we ignore edge direction. See [`exactDespiteHiddenStop`](../formal/Dao/Core/Models/LosableUnit.lean). A self-loop and a dead state under one **accepted** reading break the equivalence in [`observedLiveNotJointLive`](../formal/Dao/Core/Kernel/JointKernel.lean).
+The original pool fails `AsWhole` yet passes `outerExactIff`. Now replace `lull → high` by `ebb → lull`: "waning" now hides even the ability to take a step, yet `K` already rejected "waning" because the pool can drain. The steady cycle survives, and all five states remain connected ignoring edge direction ([`exactDespiteHiddenStop`](../formal/Dao/Core/Models/LosableUnit.lean)). By contrast, a self-loop and a dead state sharing an **accepted** reading break the equivalence ([`observedLiveNotJointLive`](../formal/Dao/Core/Kernel/JointKernel.lean)).
 
 ---
 
 <a id="ch2-closure-principle"></a>
 <a id="quotient-blindness"></a>
-## 2. What the reading merges
+## 2. What Readings Merge
 
-[`Closed R P`](../formal/Dao/Core/Kernel/Observation.lean) requires `R x y` and `P x` to imply `P y`. When `R` means equal readings, we can swap the two states. Return to the original pool and ask whether it stays wet along every path from here. It stays wet from `lull` and can drain from `ebb`. This pair witnesses a `FiberSplit`, ruling out any sound and complete answer from the current reading alone. A general directed relation gives only the forward implication.
+[`Closed R P`](../formal/Dao/Core/Kernel/Observation.lean) requires `R x y` and `P x` to imply `P y`. When `R` means equal readings, the relation is symmetric. Ask of the pool whether it stays wet along every future path: it does from `lull` and can drain from `ebb`, yet both share a reading. This pair witnesses a `FiberSplit`, ruling out any sound and complete answer from the current reading alone. A directed relation imposes only the one-way constraint.
 
-- **Add a signal.** For a Boolean question on listed cases, [`FiniteReading.solve`](../formal/Dao/Core/Kernel/FiniteReading.lean) returns a pair with the same reading and opposite answers, or a correct lookup that abstains on unseen readings. `extraIff` identifies exactly which pairs any sufficient message must separate. Try [adding a case the author missed](design/REASON-IN-USE.zh.md#try).
-- **Predict another step.** Given a deterministic update `next` and a section choosing one representative per reading, a reduced update exists exactly when equal readings remain equal under the same action. See [`realizedQuotientExistsIff`](../formal/Dao/Core/Kernel/Observation.lean). When both updates ignore another component, `unreadCourse` uses equal initial shares and rules and a common reading schedule to preserve agreement of shares and rules.
-- **Ask what success costs.** In [`leastOfRoom`](../formal/Dao/Core/Kernel/Observation.lean), improving one counted coordinate without lowering any other counted coordinate must rank higher. The `Room` premise says such a feasible improvement exists whenever a remaining coordinate could be lower in some feasible outcome. Then every unbeaten outcome minimizes each remaining coordinate. Persistence of lock-in in `lockedStays` requires an existing lock, a preorder on rules, `Raises`, `ReadsShare` and upward closure of the favored rules.
-- **Finite logs (验 ⊭).** Fix a class of trajectories and a time. If two admitted trajectories share a prefix but disagree on safety, an alarm with no false positives misses the unsafe one. Under double-negation stability of safety, [`exactRange`](../formal/Dao/Core/Kernel/FiniteLog.lean) says an exact prefix certificate exists precisely when there is no such split. The certificate has type `Q → Prop`. An executable alarm requires a further construction.
+- **Add a signal.** For a Boolean question on listed rows, [`FiniteReading.solve`](../formal/Dao/Core/Kernel/FiniteReading.lean) returns either a same-reading opposite-answer pair or an exact lookup that abstains on unseen readings. `extraIff` identifies exactly which pairs any extra message must separate. Try [adding a row the author missed](design/REASON-IN-USE.zh.md#try).
+- **Predict another step.** Given a deterministic update `next` and a section picking one representative per reading, a quotient update on readings exists precisely when equal readings remain equal under the same action ([`realizedQuotientExistsIff`](../formal/Dao/Core/Kernel/Observation.lean)). When both updates ignore another component, `unreadCourse` further needs equal initial shares, rules, and reading schedule to preserve agreement of shares and rules.
+- **Ask what success costs.** In [`leastOfRoom`](../formal/Dao/Core/Kernel/Observation.lean), raising one counted coordinate without lowering any other ranks higher. If any remaining coordinate could be lower in some feasible outcome and thereby creates such an improvement (`Room`), every unbeaten feasible outcome minimizes each remaining coordinate. Persistence of lock-in (`lockedStays`) additionally needs an existing lock, a preorder on rules, `Raises`, `ReadsShare`, and upward closure of favored rules.
+- **Finite logs (`验 ⊭`).** Fix an admitted class of trajectories and a time. If two admitted trajectories share a prefix yet disagree on safety, an alarm with zero false positives misses the unsafe one. Under double-negation stability of safety, [`exactRange`](../formal/Dao/Core/Kernel/FiniteLog.lean) says an exact prefix certificate exists precisely when no such split occurs (`splitPassesBad`). The certificate has type `Q → Prop`; an executable alarm requires a further construction.
 
-A stream prefix includes both reading zero and reading `T`. The two directions `streamPrefixEqOfAgree` and `agreeOfStreamPrefix` relate pointwise agreement to prefix equality. The [monitor with deadlines](../formal/Dao/Core/Dissipation/Deadlines.lean) applies `soundAlarmPassesMate` at each horizon through `T`. As long as the readings match a run satisfying the premise, the monitor must stay silent. In `noGreenLightFromAgreement` its verdict is “undecided.”
+A stream prefix runs inclusively from index `0` through `T`. [`streamPrefixEqOfAgree` / `agreeOfStreamPrefix`](../formal/Dao/Core/Kernel/FiniteLog.lean) link pointwise agreement to prefix equality. A [monitor with deadlines](../formal/Dao/Core/Dissipation/Deadlines.lean) applies `soundAlarmPassesMate` at every horizon through `T`: as long as the readings match a premise-satisfying run, it must remain silent, and [`noGreenLightFromAgreement`](../formal/Dao/Core/Dissipation/Deadlines.lean) labels that silence "undecided."
+
+<a id="information"></a>
+
+**How much can equal readings still differ?** [Finite information gaps](../formal/Dao/Analysis/Decision/InformationGap.lean) connect exact agreement to probability: fix a prior, and generate message and target conditionally independently given the source. All positive-probability sources under a message yield the same target distribution iff the message preserves all mutual information about the target, iff no two-action payoff choice loses optimal reward. Asking over finite continuations with deterministic messages and full support recovers `ExactSummary`; dropping full support leaves zero-probability sources relevant to exact agreement. [Future evidence](../formal/Dao/Analysis/Decision/FutureEvidence.lean) places the choice before the next draw: fixing two hypotheses, the full log, and a handoff rule, the expected log-evidence lost by a successor splits into experiment-selection loss and handoff loss—indistinguishable from terminal marginals alone (see [`sameDelivery` and its counterexample](design/INFORMATION-AND-TIME.zh.md#integration)).
 
 <a id="param-indep-not-entails"></a>
 
-**Dynamics and values (独 ⊭).** Hold the dynamics `d` fixed and vary an evaluative parameter `v`. If a law holds here and survives that change, yet another parameter violates the target, the law cannot entail the target. If the target also depends on `d`, its counterexample must use the same `d`. See [`paramIndepIffClosed` and `ParamIndep.notEntailsDep`](../formal/Dao/Core/Kernel/Boundaries.lean).
+**Dynamics and values (`独 ⊭`).** Hold the dynamics `d` fixed and vary an evaluative parameter `v`. If a law holds here and survives that variation, yet another parameter violates the target, the law cannot entail the target. When the target also depends on `d`, the counterexample must use the same `d`. See [`paramIndepIffClosed` and `ParamIndep.notEntailsDep`](../formal/Dao/Core/Kernel/Boundaries.lean).
 
 ---
 
 <a id="ch3-genesis-persistence"></a>
 <a id="dissipative-open"></a>
-## 3. From one step to the future
+## 3. From One Step to Forever
 
-You can prove that the pool will stay wet without listing every tomorrow. Find a region containing the start, show that every state in it has water, then show that every possible step stays in it. The high–low cycle supplies such a certificate.
+To prove the pool stays wet, you need not list every tomorrow. Find a region containing the start, verify every state inside has water, and verify every possible step remains inside. The high–low cycle is such a certificate.
 
-[`Fixpoint`](../formal/Dao/Core/Kernel/Fixpoint.lean) expresses this argument with fixed points. `Box R K x` says that every `R`-successor of `x` lies in `K`. For a monotone operator `F`, `Gfp F` contains a point if some `K ⊆ F K` contains it. `Lfp F` contains it if every `K` with `F K ⊆ K` does. The state space can be infinite.
+[`Fixpoint`](../formal/Dao/Core/Kernel/Fixpoint.lean) states this with fixed points. `Box R K x` says every `R`-successor of `x` lies in `K`. For a monotone operator `F`, `Gfp F` collects points inside some `K ⊆ F K`, and `Lfp F` collects points inside every `K` with `F K ⊆ K`, with no finiteness assumption.
 
-- Take `F K x = G x ∧ Box R K x`, where `R` forgets the action label of a step. By `gfpStepViability` and `kernelIffGfp` we obtain `ViabilityKernel P G`. Every finite trace, including the empty trace, ends inside `G`. A dead state can meet this condition. To require progress, include it in the guard as in Chapter 1.
-- If `g T` lies in `Lfp (Box R)`, [`lfpBoxNonrecurrent`](../formal/Dao/Core/Kernel/Fixpoint.lean) rules out a particular recurrence. It cannot be that for every `N ≥ T`, the term `g N` is related by `R` to some later term. The result even rules out putting double negation around each such existence claim. To use this for consumption, decide what counts as a decrease, as in [Chapter 6](#ch6-larger-units).
+- Setting `F K x = G x ∧ Box R K x` (where `R` forgets action labels), `gfpStepViability` and `kernelIffGfp` yield `ViabilityKernel P G`: every finite trace, including the empty trace, ends inside `G`. Dead states may satisfy it; to require progress, fold `CanStep` into the guard as in Chapter 1.
+- If `g T` lies in `Lfp (Box R)`, [`lfpBoxNonrecurrent`](../formal/Dao/Core/Kernel/Fixpoint.lean) rules out recurrence where for every `N ≥ T`, `g N` reaches some later term along `R` (even under double negation of each existence claim). Applying this to consumption requires specifying what counts as a decrease ([Chapter 6](#ch6-larger-units)).
 
-**What was checked?** The [driver](../formal/Dao/Test/Axioms.lean) runs a [shared audit](../formal/Dao/Test/Audit.lean) by module of origin. The strict tiers specified by the [policy](../formal/layers.toml) require an empty axiom set, including for generated `.injEq` declarations. The [isolated build](../formal/core-isolated/lakefile.toml) separately checks independence from Mathlib. The [second-kernel receipts](../empirical/mirror/nanoda-receipts-v1/README.md) cover the listed modules and snapshots only. A human reader still needs to check that the formal statement asks the intended question.
+**One closure operator: `BestSound`.** Given a relation `R` to preserve and an allowed region `T`, [`BestSound R T`](../formal/Dao/Core/Kernel/Fixpoint.lean) is the largest region inside `T` closed under `R`. Six central objects are instances:
+
+| Relation preserved | Allowed region | Result |
+|---|---|---|
+| `step` (forgetting action labels) | Guard `G` | [`ViabilityKernel P G`](../formal/Dao/Core/Kernel/Fixpoint.lean) |
+| `Ker q` (equal readings) | `ViabilityKernel P G` | [`KnowsAlways P q G`](../formal/Dao/Core/Kernel/JointKernel.lean) |
+| `step` | `KnowsAlways P q G` | Continued knowledge of safety after every step |
+| `step ∪ Ker q` | `G` | [`JointKernel P q G`](../formal/Dao/Core/Kernel/JointKernel.lean) |
+| `step ∪ Ker q` | `G ∧ CanStep P` | [`Triple.body`](../formal/Dao/Core/Kernel/Unit.lean) |
+| Synchronous step on a state pair under the same input | Current agreement on specified questions | [`Continuation.Same`](../formal/Dao/Core/Kernel/Continuation.lean) |
+
+The last row treats a pair of states as one point: `sameIffBestSound` reduces agreement after every finite continuation to maintaining current agreement under synchronous steps. In [vote handoff](../formal/Dao/Alignment/Governance/VoteHandoff.lean), receiving one vote from A or B leaves the tally below two; adding B's vote reaches the threshold in one history and duplicates a vote in the other.
+
+**Axiom and isolation checks.** The [driver](../formal/Dao/Test/Axioms.lean) calls the [shared audit](../formal/Dao/Test/Audit.lean) by module of origin. The strict tiers in [layers.toml](../formal/layers.toml) require an empty axiom set `#[]`, with no exemption for generated `.injEq` declarations. The [isolated build](../formal/core-isolated/lakefile.toml) separately verifies zero Mathlib dependency. [Second-kernel receipts](../empirical/mirror/nanoda-receipts-v1/README.md) cover only the listed modules and snapshots; human readers still must verify that the formal statement asks the intended question.
 
 ---
 
 <a id="ch4-one-operator"></a>
-## 4. One operator, several questions
+## 4. The Canonical Morphism Bus
 
-Given a relation `R` and an allowed region `T`, [`BestSound R T`](../formal/Dao/Core/Kernel/Fixpoint.lean) is the largest region inside `T` closed under `R`. Below, `step` drops the action label and `Ker q` relates states with equal readings.
+Previously, processes, units, belief filtering, carrier expansions, modular interventions, and several notions of reachability lived in separate interfaces. [`UnifiedDynamicsBus`](../formal/Dao/Core/Structure/UnifiedDynamicsBus.lean) and the strict zero-axiom [`SpineBus`](../formal/Dao/Core/Structure/SpineBus.lean) connect them through one composable interface.
 
-| Relation to preserve | Required region | Result |
-|---|---|---|
-| `step` | Guard `G` | [`ViabilityKernel P G`](../formal/Dao/Core/Kernel/Fixpoint.lean) |
-| `Ker q` | `ViabilityKernel P G` | [`KnowsAlways P q G`](../formal/Dao/Core/Kernel/JointKernel.lean) |
-| `step` | `KnowsAlways P q G` | Continued knowledge of safety at each reachable state |
-| `step ∪ Ker q` | `G` | [`JointKernel P q G`](../formal/Dao/Core/Kernel/JointKernel.lean) |
-| `step ∪ Ker q` | `G ∧ CanStep P` | [`Triple.body`](../formal/Dao/Core/Kernel/Unit.lean) |
-| Apply the same input to both states using a deterministic update | Agreement on all specified questions now | [`Continuation.Same`](../formal/Dao/Core/Kernel/Continuation.lean) |
+**Base: `DynSys` and `DynHom`.** [`DynSys`](../formal/Dao/Core/Structure/UnifiedDynamicsBus.lean) bundles `(proc, obs, guard)`. A morphism `DynHom D₁ D₂` carries `onState`, `onObs`, forward simulation `StepForward`, observation commutation `obsComm`, and guard pullback `guardPull`. It provides:
 
-The last row treats a pair of states as a single point. By `sameIffBestSound`, agreement after every finite continuation amounts to maintaining current agreement under synchronous steps. In [vote handoff](../formal/Dao/Alignment/Governance/VoteHandoff.lean), a first vote from A or B leaves the tally below two. Add B's vote to both histories. One reaches the threshold and the other receives a duplicate.
+- identity and composition (`DynHom.id`, `DynHom.comp`);
+- backward transfer of `ViabilityKernel` and `Gfp` (`dynHomTransfersViability`, `dynHomTransfersGfp`);
+- pushing/reflecting `FiberSplit` and preserving finite-prefix splits (`dynHomPushesFiberSplitToTarget`, `dynHomReflectsFiberSplit`, `dynHomPreservesPrefixSplit`);
+- sharpness counterexamples for dropping `guardPull` or `StepForward` (`dynHomDropGuardPullbackFailsViability`, `dynHomDropStepForwardFailsViability`);
+- irreversible monoid actions (`MonoidAction`, `MonoidReach`) and discrete flows (`DiscreteFlow`), kept strictly distinct from symmetric group orbits (`TransformDynamicsBridge`).
+
+**Five unifications in [`SpineBus`](../formal/Dao/Core/Structure/SpineBus.lean):**
+
+1. **`Unit.Triple` & `JointKernel`:** `tripleToDynSys` carries `liveGuard = guard ∧ CanStep`. `dynHomWithJumps` lifts any `DynHom` to `withJumps`, yielding backward `JointKernel` transfer (`dynHomTransfersJointKernel`), `tripleBodyIffDynSysJointKernel` (identifying `Triple.body` with `BestSound` over `stepRel ∨ DynSys.Ker`), and `tripleBodyExactDynSysViabilityIff`. Witnesses: `tripleBodyDropCanStepWitness`, `dynHomJointKernelDropObsCommWitness`.
+2. **`BeliefFilter.ObsStep` & `FiberLift`:** `obsStepToDynSys`, `obsRunIffDynSysObsTrace`, and `beliefAlongIffDynSysObsTrace` translate belief runs to `DynSys` observation traces. `beliefDynSys` and `obsStepBeliefMatchesDynSys` equate `WinningBelief` with `ViabilityKernel` on belief space. `jointFiberLiftIffBeliefFiberLift` and `tripleAsWholeIffBeliefFiberLift` reconcile the two identically named `FiberLift` definitions. Witness: `winningBeliefNotImpliesStateViabilityWitness` (closed-loop belief winning is strictly weaker than open-loop state viability).
+3. **Bidirectional `CarrierExpansion`:** `carrierExpansionToDynHom` gives the forward morphism (pulling viability back `D₂ → D₁`); `carrierExpansionRangeToSourceDynHom` uses `NoEscape`, `stepReflect`, retraction `ret`, and `GuardPush` to map the range back to source (pushing viability forward `D₁ → D₂`). Without a retraction, `carrierExpansionNoEscapePreservesViability` still holds under minimal hypotheses. Three independent countermodels: `dropNoEscapeBreaksViabilityTransfer`, `dropGuardPullbackBreaksViabilityTransfer`, `dropStepForwardBreaksViabilityTransfer`.
+4. **`ModularSystem` & write-isolation:** `modularSystemToDynSys` encodes passive steps and surgical overrides as `Option (Idx × Mech)`. `ziWriteIsolatedImpliesPassiveIdAndModular` proves that under pointwise extensionality of `stepOf` and `∀ i, I₀ (sys i)`, `ZiWriteIsolated` implies both passive preservation and `ModularWriteIsolated` (converse fails without passive preservation: `modularWriteIsolatedNotZiWithoutPassivePres`). `ziWriteIsolatedIffAirGapPreserves` and `modularWriteIsolatedIffAirGapPreserves` reuse `notWriteClosureIffNonemptyAirGapCut` from [`DynamicWriteGraph`](../formal/Dao/Core/Structure/DynamicWriteGraph.lean); `dropTransitivityBreaksAirGapIffWitness` refutes the equivalence for a non-transitive 3-channel `causalScope`.
+5. **Four-way reachability unification:** addressing the parallel `Reach` duplication flagged in the [spine audit](design/formal-spine-review/SPINE-AUDIT-2026-12-22.zh.md), `relClosureIffReachProcess`, `dynSysReachIffRelClosure`, `monoidReachIffRelClosure`, and `discreteFlowReachIffRelClosure` unify `Unfolding.Reach`, `Fixpoint.relClosure`, `MonoidReach`, and `DiscreteFlow`, while `relClosureIffEqOrWriteReach`, `depReachIffEdgeReach`, and `depReachIffWriteReach` separate reflexive-transitive closure from positive-length `WriteReach` / `EdgeReach` / `DepReach` (witness: `writeReachNotReflexiveWitness`).
 
 ---
 
 <a id="ch5-knowing-keeping-acting"></a>
-## 5. Knowing, keeping and acting
+## 5. Information, Belief Filtering, Deadlines & Openness
 
-Fix a process, a window and a guard. In [`fourLevels`](../formal/Dao/Core/Kernel/JointKernel.lean), each row implies the preceding one.
+**Four levels of knowing and keeping.** Fix a process, window, and guard. In [`JointKernel.fourLevels`](../formal/Dao/Core/Kernel/JointKernel.lean), each row strengthens the previous:
 
 | Question at the start | Region |
 |---|---|
 | Does the guard hold forever from here? | `ViabilityKernel P G` |
 | Can the current reading establish that? | `KnowsAlways P q G` |
 | At every reachable state, can its current reading still establish that? | `ViabilityKernel P (KnowsAlways P q G)` |
-| Does the guard survive arbitrary interleavings of steps and switches to states with equal readings? | `JointKernel P q G` |
+| Does the guard survive arbitrary interleavings of steps and equal-reading switches? | `JointKernel P q G` |
 
-The converse can fail at each boundary. [`sixSeparates`](../formal/Dao/Core/Kernel/JointKernel.lean) witnesses all three failures in a single finite model. In the [original pool, `poolLevels`](../formal/Dao/Core/Models/LosableUnit.lean) uses `liveGuard`, requiring both water and the ability to take another step. Here `lull` belongs to the first row and falls outside the second. The last three rows coincide. `ReachLift` holds exactly when the viability kernel is closed under equal readings for **every** guard on readings, as shown by `reachLiftIffReadableKernelsClosed`. For a fixed guard, `jointKernelExactIff` asks only about that guard's own kernel.
+[`sixSeparates`](../formal/Dao/Core/Kernel/JointKernel.lean) separates all three adjacent boundaries in one finite model. In the pool's `poolLevels` (under `liveGuard`), `lull` satisfies the first row and fails the second, while the last three coincide. `reachLiftIffReadableKernelsClosed` shows viability kernels are closed under equal readings for **every** readable guard iff `ReachLift` holds; for one fixed guard, `jointKernelExactIff` checks only its own kernel.
 
-**A path exists. Who can choose it?** [`Can`](../formal/Dao/Core/Kernel/Guarantee.lean) requires choosing one enabled action whose every possible outcome meets the target. `transfersIff` characterizes transfer of all greatest fixed point guarantees in the specified positive language. In a [counterexample with matching paths in both directions](../formal/Dao/Core/Communication/CrossModelResourceControl.lean), success and a trap become outcomes of the same action. Finding a witness per path leaves the choice before the outcome unresolved. When knowledge limits the choice, check what can be selected on equal readings. See [handoff](../formal/Dao/Core/Kernel/Handoff.lean) and [common reading](../formal/Dao/Core/Kernel/CommonReading.lean).
+**Belief filtering and lossless history.** [`BeliefFilter`](../formal/Dao/Core/Kernel/BeliefFilter.lean) formalizes partial observability strictly without choice (`#[]`):
 
-**Does the reading suffice to choose?** Close one of three doors in each case. Any pair of cases leaves a common door open, yet no door works across all three. Pick one row ruling out each menu entry. Together they form an obstruction. On a finite table, with decidable acceptance and signal equality, a signal permits a choice exactly when it distinguishes two rows in every such obstruction. Check the entire table when replacing a reading. When appending a message, only obstructions with the same original reading remain to be split. See [`repairIff` and `sharp`](../formal/Dao/Core/Kernel/FiniteResponse.lean) and [a working client](../formal/Dao/Test/ResponseClient.lean).
+- `beliefNext`, `beliefAlong`, `memBeliefAlongIffObsRun`, and the Galois adjunction `beliefForwardPostSubIffPre` track compatible states.
+- `historyLosslessIff` characterizes when the current reading alone loses no information; `fiberLiftNotRevFiberComm` and `revFiberCommNotFiberLift` show it is incomparable with forward `FiberLift`. `historyDropBreaksSafetyWitness` ("reveal 0/1, then choose") exhibits a winning history-aware policy while every memoryless policy fails.
+- `WinningBelief` (via `Fixpoint.Gfp`) supplies a choice-free safety policy certificate (`winningBeliefGfpSafe`, `safePolicyIffWinningBelief`).
+- `coarsestProbeMinimal` and `coarsestProbeSeparatesSplit` characterize coarsest separating probes.
 
-**When is there still time?** The [fishery](../formal/Dao/Core/Models/LandedCatch.lean) has a breeding pair left after the second haul. Closing the season costs one more fish. To keep the pair the boat must stop by the end of the first haul. In another process, recheck the [timing of intervention and depletion](../formal/Dao/Core/Dissipation/Deadlines.lean).
+**A path exists. Who can choose it?** [`Can`](../formal/Dao/Core/Kernel/Guarantee.lean) requires choosing one enabled action whose every possible outcome succeeds; `transfersIff` characterizes transfer of all greatest fixed point guarantees in the positive language. In a [counterexample](../formal/Dao/Core/Communication/CrossModelResourceControl.lean), success and a trap are outcomes of the same action—per-path witnesses cannot replace choosing the action up front. When knowledge constrains choice, see [handoff](../formal/Dao/Core/Kernel/Handoff.lean) and [common reading](../formal/Dao/Core/Kernel/CommonReading.lean).
+
+**Does the reading suffice to choose?** Close one of three doors in each case: every pair shares an open door, yet all three together share none. Pick one row rejecting each menu entry to form an obstruction. On a finite table with decidable acceptance and signal equality, a signal supports a feasible choice iff it separates two rows in every obstruction; when appending a signal, only same-reading obstructions remain to split. See [`FiniteResponse`](../formal/Dao/Core/Kernel/FiniteResponse.lean) (`repairIff`, `sharp`) and [when to query further](design/REASON-IN-USE.zh.md#finite-actions).
+
+**When is there still time?** The [fishery](../formal/Dao/Core/Models/LandedCatch.lean) retains a breeding pair after the second haul, yet closing costs one more fish—so to keep the pair, the boat must stop after the first haul. [`Deadlines`](../formal/Dao/Core/Dissipation/Deadlines.lean) characterizes latest turn-back times under monotone drain (`CutAt.turnInTimeIff`, `CutAt.lateTurnFails`, `NoReturnAt.recoverableIff`) and connects prefix monitors to early-stop control (`monitorVerdictNeverTrue`, `monitorPlantEarlySavesVsBlindCollapse`). See also [`BeliefFilter.deadlineIrreversibleWitness`](../formal/Dao/Core/Kernel/BeliefFilter.lean).
+
+**Openness and self-reference boundaries.** No fixed vocabulary exhausts itself:
+- In [`Openness`](../formal/Dao/Core/Kernel/Openness.lean), index both questions and inputs by `A`; row `a` of `ψ : A → A → Prop` answers question `a`. The new question `x ↦ ¬ ψ x x` cannot be row `a`, else `ψ a a ↔ ¬ ψ a a` (`claimsGap`). More generally, `gapUnsaid` replaces negation with any fixed-point-free operation, and along an unfolding chain preserving prior expressions and adding each gap, `Unfolds.neverReturns` rules out returning to an earlier range.
+- [`SelfReferenceBoundary`](../formal/Dao/Core/Structure/SelfReferenceBoundary.lean) studies definition dependency graphs `DefGraph`: well-foundedness (`WellFoundedDef`) guarantees a unique valuation (`wellFoundedUniqueValuation`), whereas every nonempty finite graph without primitives has a cycle (`totalFinDefGraphHasCycle`) and every acyclic one leaves an undefined primitive (`acyclicFinDefGraphHasPrimitive`). `noTotalSelfTruthPredicate` shows no negation-closed code space computes its own diagonal truth predicate internally. Neither construction tells a reader which real-world case was missed.
 
 ---
 
 <a id="ch6-larger-units"></a>
-## 6. Which guarantees survive composition?
+## 6. Cross-Scale Recursive Closure & Multi-Agent Gluing
 
-**What if someone changes a mechanism?** Specify which interventions are allowed. Given a section of the observation map, [`surgicalQuotientExistsIff`](../formal/Dao/Core/Structure/SurgicalIntervention.lean) requires agreement on fibers under those interventions and isolation of writes. [`minimalCausalQuotientUniversal`](../formal/Dao/Core/Structure/CausalCompression.lean) starts from a map realizing exactly the causal equivalence and a proof of write isolation. Changing the permitted interventions or the outcomes under study calls for checking that map again.
+**Existing composition primitives: interventions, approximate simulation, reserves.** Given a section, [`surgicalQuotientExistsIff`](../formal/Dao/Core/Structure/SurgicalIntervention.lean) requires fiber agreement under allowed interventions and write isolation; [`minimalCausalQuotientUniversal`](../formal/Dao/Core/Structure/CausalCompression.lean) requires a map realizing the causal equivalence plus write isolation. Path transfer uses [`CrossModelTransfer`](../formal/Dao/Core/Communication/CrossModelTransfer.lean) and [`Invariant.reach`](../formal/Dao/Core/Kernel/Unfolding.lean); approximate simulation ([`QuasiMetric`](../formal/Dao/Core/Dissipation/QuasiMetric.lean), `VSimulation.compAdd`) requires nonnegative gains on both legs, initial pairs inside the radius, and guard transfer within it. For reserves, [`orderedScaleTimesLfp`](../formal/Dao/Core/Dissipation/OrderedScale.lean) rules out infinite recurrence of steps draining at least `ε` below a floor when reserves never increase (without giving a date of exhaustion), and two individually safe withdrawals from a shared pool can breach the floor together ([`concurrentDrainBreachesFloor`](../formal/Dao/Core/Dissipation/ReservePool.lean)). A total preorder preserving survival in every context exists iff viable context sets are pairwise nested ([`totalSafeIffNested`](../formal/Dao/Core/Structure/OrderAndCycles.lean)).
 
-**How do matching paths extend?** In [cross-model transfer](../formal/Dao/Core/Communication/CrossModelTransfer.lean), fix a starting state on the other side. Maintain one fact at each step. A state reachable from that start corresponds to the present state. [`Invariant.reach`](../formal/Dao/Core/Kernel/Unfolding.lean) carries this fact along the entire path. The [restricted and timed versions](../formal/Dao/Core/Communication/CrossModelResourceControl.lean) must preserve the domain and charge time to the very action that matched the step. For [approximate simulation](../formal/Dao/Core/Dissipation/QuasiMetric.lean), `VSimulation.compAdd` requires pointwise nonnegative gains on both legs. Transferring viability also needs initial states within the radius, a gain that keeps them inside it and a guard that transfers within it.
+**Cross-scale recursive closure: [`RecursiveUnit`](../formal/Dao/Core/Structure/RecursiveUnit.lean).** Whereas [`CoupledWeb.ziComposeEmergesMacroZi`](../formal/Dao/Core/Structure/CoupledWeb.lean) assumes a global section, [`RecursiveUnit`](../formal/Dao/Core/Structure/RecursiveUnit.lean) makes composition an **endomorphism with no universe bump**:
 
-**Each pair can agree. Can everyone agree at once?** In [`mobiusTricycleLocallyValidNoGlobal`](../formal/Dao/Core/Structure/HorizonAtlas.lean), each pair admits compatible local choices. Going around the loop would require a fixed point of the return map, which has none. [`ziComposeEmergesMacroZi`](../formal/Dao/Core/Structure/CoupledWeb.lean) takes a global section as a premise. It also requires a section of the macro observation, dynamics and guard respecting equal readings, total draw covered by supply on every allowed step, a strict increase in stratum and sufficient initial storage. Together these give macro coherence and viability at the start. By [`totalSafeIffNested`](../formal/Dao/Core/Structure/OrderAndCycles.lean), a total preorder of states in which moving up preserves survival in every previously viable context exists exactly when their sets of viable contexts are pairwise nested.
+- `ScaleUnit S A O R` bundles process, observation, ordered-scale ledger (`OrderedScale R`), guard, and upper/lower conservation laws. `tripleToScaleUnit`, `ziToScaleUnit`, and `framedWebToScaleUnit` embed existing interfaces cleanly.
+- **`composeScaleUnits` (no universe bump):** given `FramedCoupling` and `MacroLedgerCoherence`, it returns a `ScaleUnit H Act H R`—when `MicroS, MicroO, JointS, H` share universe `u`, input and output occupy the exact same instantiation `ScaleUnit.{u, v, u, q}`. `composeScaleUnitsRetentive` preserves `Retentive` endomorphically for arbitrary nesting depth.
+- **Progress derived from sites:** `macroProgressFromSites` derives `Offers` and macro `CanStep` from the sites' own `proc.step` relations plus atlas overlap gluing (`SiteDrivenGlue`), closing the gap in earlier `MacroUnit`. `macroScaleUnitKernelIff`, `macroScaleUnitBodyIff`, and `macroScaleUnitKernelIffOfSites` establish exact micro–macro kernel and `Triple.body` equivalences.
+- **Three-level nested witness:** `threeLevelNestedScaleClosure` applies the **same** `composeScaleUnits` operator twice (Micro → Meso → Macro: 4 micro stores → 2 meso hubs → 1 macro unit) with lossy observations at both transitions (`(2,1) ~ (1,2) ↦ 3` and `(3,2) ~ (2,3) ↦ 5`), non-constant guards, and pooled budgets succeeding where individual sites fail.
+- **Four independent dropped-premise countermodels:** each preserves the other three premises and refutes `MacroKernelIff`—`dropExactHorizonCountermodel` (hidden step splits fiber), `dropPooledBudgetCountermodel` (unfed drain), `dropLocalStepsGlueCountermodel` (Möbius 3-cycle twist), and `dropMacroLedgerCoherenceCountermodel` (mismatched macro floor).
 
-**If the reserve falls every step, when does it hit zero?** Halving it each time can leave a positive balance forever. [`orderedScaleTimesLfp`](../formal/Dao/Core/Dissipation/OrderedScale.lean) bounds a different behavior. If zero is a lower bound and some finite multiple of `ε` exceeds what the initial budget can cover, steps consuming at least `ε` cannot recur indefinitely while reserves never increase. This gives no date of exhaustion. With a shared reserve, two withdrawals can each preserve the floor in isolation and breach it together. See [`concurrentDrainBreachesFloor`](../formal/Dao/Core/Dissipation/ReservePool.lean). A serial alternative still has to meet the conditions of `serialSchedulePreservesFloor`.
+**Multi-agent gluing obstructions: [`GluingObstruction`](../formal/Dao/Core/Structure/GluingObstruction.lean).** `OverlapSystem` models local domains and pairwise compatibility, bridging to [`HorizonAtlas`](../formal/Dao/Core/Structure/HorizonAtlas.lean) (`pairwiseCompatAtlasIff`, `globalSectionAtlasIff`) and Rank-0 static rectangular factorization (`StaticRectOn`, `localPolicySolvableIffStaticRect`).
 
-**Can a successor ask a question outside the original vocabulary?** Use the same set `A` to index both questions and inputs. In a table `ψ : A → A → Prop`, row `a` answers question `a`. Give the new question the answer `¬ ψ x x` on input `x`. If row `a` already answered it, substituting `a` would give `ψ a a ↔ ¬ ψ a a`, a contradiction. This is [`claimsGap`](../formal/Dao/Core/Kernel/Openness.lean). The general result `gapUnsaid` allows any operation without a fixed point in place of negation. If each stage preserves earlier expressions and adds the previous gap, `Unfolds.neverReturns` precludes returning to the old range. The construction leaves open which real case the reader overlooked.
+- **Tree sufficiency:** [`acyclicOverlapGlues`](../formal/Dao/Core/Structure/GluingObstruction.lean) (Freuder 1982) constructively builds a global section on a rooted `FiniteTreeOrder` whenever the root domain is nonempty and every parent→child edge extends serially (zero choice). Countermodels `droppingAcyclicityBreaksGluing` and `droppingSerialExtBreaksGluing` drop each hypothesis in turn.
+- **Cycle holonomy:** `cycleGluesIffHolonomyFixpoint` shows a finite deterministic cycle glues iff the composed holonomy map has a fixed point whose **intermediate iterates stay inside every vertex domain** (necessity shown by `holonomyFixpointWithoutDomainStayInsufficient`).
+- **3-party XOR & Möbius twist:** `threePartyXorCycleObstruction` gives a 3-agent `Bool` inequality cycle where every 2-of-3 subset succeeds while no global solution exists, mapping via parity gauge directly into [`mobiusTricycleLocallyValidNoGlobal`](../formal/Dao/Core/Structure/HorizonAtlas.lean).
+- **Asymmetric visibility (`§10`):** `asymmetricVisibilityIntersectionWitness` formalizes the 4-situation, 2-agent table from [MATHEMATICAL-DIRECTION §10](design/MATHEMATICAL-DIRECTION.zh.md): joint visibility succeeds with 2 messages; hiding from agent 2 rules out 2 messages and allows 3 messages under both `a2 ∈ {0, 1}`; intersecting per-situation sets before grouping yields a false positive.
+- **1-bit repair:** reusing [`FiniteResponse`](../formal/Dao/Core/Kernel/FiniteResponse.lean), `minimalBitRestoresGluingIff` and `binaryBitRestoresIff` characterize when one shared `Bool` restores a global nonblocking policy; `k3NoSingleBitRepair` proves no single shared bit repairs $K_3$.
 
 ---
 
+<a id="ch7-morphism-tower"></a>
+## 7. Exact ↔ Approximate ↔ Stochastic Morphism Tower
+
+Real systems rarely satisfy zero-error quotients. [`MorphismTower`](../formal/Dao/Analysis/Quotients/MorphismTower.lean) connects the Rank-0 exact relational spine to Rank-1 finite Markov kernels (`[Fintype]`, standard Mathlib axioms, zero `sorryAx`) through a three-rung composable tower:
+
+```text
+DetDynSys / DynHom  ──►  ApproxDynHom(ε)  ──►  StochDynHom(ε)
+```
+
+- **Composition & tightness:** `StochDynHom.id` has error `0`; `StochDynHom.comp` combines the TV triangle inequality and pushforward data processing (`tvDistPushMapLe`) to achieve error **`ε₁ + ε₂`** (exactly attained on `Fin 3` in `compTightnessWitness`).
+- **Multi-level `T · Σε` rollout bounds:** `StochChain.fold` composes any finite chain of errors `ε₁, …, εₖ` into one `StochDynHom` of error `εs.sum`. `multiLevelRolloutTvBound`, `multiLevelActionSeqTvBound`, `multiLevelMarkovPolicyTvBound`, `multiLevelStochMarkovPolicyTvBound`, and `multiLevelAdaptiveHistoryTvBound` all yield `T`-step TV error **`≤ T * εs.sum`**, recovering `0` via `multiLevelChainRecoversExactZero` when every hop is exact.
+- **Guard margin & deadline shift:** via the variational bound `absEventProbSubLeTv`:
+  - [`approxGuardMarginBound`](../formal/Dao/Analysis/Quotients/MorphismTower.lean): if the macro trajectory stays inside the guard with probability `≥ δ` (and `guardPull` holds), the micro trajectory stays inside with probability **`≥ δ - T * ε`**, with violation **`≤ (1 - δ) + T * ε`**.
+  - [`approxDeadlineShift`](../formal/Dao/Analysis/Quotients/MorphismTower.lean): for slack `η ≥ 0` and `T * ε ≤ η` (`T ≤ η / ε` when `ε > 0`), micro retention stays `≥ δ - η`.
+  - **Sharp crossing witnesses:** `guardMarginCrossingWitness` (`δ = 1/2, ε = 1/2, T = 1`) hits `0 = δ - T * ε` exactly; in `guardDeadlineCrossedWitness` (`δ = 1, ε = 1/4, η = 1/2`), `T = 2` retains `9/16 ≥ 1/2` while `T = 3` drops to `27/64 < 1/2`.
+- **Exact `ε = 0` recovery suite:**
+  - `dynHomToApproxZero` / `dynHomToStochZero` (noting general `DynHom.stepForward` allows action relabeling, whereas `IsEpsApproxQuotient` fixes action `a`);
+  - `stochZeroToDynHom` / `stochZeroRecoversExactQuotient` recover deterministic commutation, `DynHom`, and backward `ViabilityKernel` / `JointKernel` transfer;
+  - `approxFiberSplitSeparation` (`0 < η` rules out error `< η / 2` certificates) reduces at `ε = 0` to `Observation.FiberSplit` and `FiniteLog.splitPassesBad` (`stochZeroRecoversFiberSplit`);
+  - `supportPushKernelMatchesBeliefNext`, `stochZeroSupportCommutes`, and `stochZeroRecoversHistoryLossless` reconnect support propagation to `BeliefFilter`;
+  - `stochZeroRecoversSurgicalQuotient` reconnects to `SurgicalIntervention.ModularSurgicalQuotient`.
+- **Five sharpness counterexamples:** `halfTvBreaksFunctionalQuotient` (`2 * T * ε = 1`), `dropGuardPullBreaksGuardTransfer`, `dropObsCommBreaksFiberSplitTransfer`, `posEpsBreaksSupportPreservation` (why `ε = 0` is strictly needed for support equivalence), and `stochMicroPeekingBreaksMacroBound`.
+
+---
+
+<a id="ch8-open-revision"></a>
+## 8. Open Self-Revising Dynamics
+
+Systems do not merely run; they **revise themselves**—extending state carriers, refining observation vocabularies, evolving write-capability graphs, and adding definitions and questions. [`OpenRevision`](../formal/Dao/Core/Structure/OpenRevision.lean) (strict `#[]` zero-axiom) bundles these five components into `RevisionState` and `OpenRevisionStep`, under an explicit **anti-tautology discipline**.
+
+### Assumed vs. Derived vs. Explicitly NOT Answered
+
+| Status | Content |
+|---|---|
+| **Assumed (explicit premises)** | (1) `NoEscape r.exp` (range does not leak out); (2) `GuardPush` (old guard verdicts hold on embedded states); (3) `VocabStep` (explicit `coarsen : O₂ → O₁` factoring `obs₁ = coarsen ∘ obs₂ ∘ emb`); (4) `NonRetroactiveCone` (well-founded old `DefGraph`, decidable primitiveness, matching edges & `DefSpec` on `DepCone`, local satisfaction on both states, and **no primitive rebinding inside `DepCone`**); (5) operational `Reach ocapNoPullProcess st₁.writeCfg st₂.writeCfg` step discipline (persistent `policyTainted`, `¬ policyTainted src` checks, tainted `policySpawn`; frozen anchor values additionally use `ocapPolicyInternalProcess`) from a `DynWellFormed` state with allocated, untainted anchor; (6) `r.qRetain` (old question rows remain representable). |
+| **Derived (proved consequences)** | (1) `openRevisionPreservesCone`: valuation invariance across the entire sealed `DepCone` (outside the cone may change freely); (2) `openRevisionTransfersViability` and `openRevisionBeliefTraceCompat`: `ViabilityKernel`, `Gfp`, and `coarsen`-compatible belief-trace guard retention; (3) `openRevisionPreservesDistinction` and `openRevisionPreservesClosedAndSummary`: preservation of observation separation, `Closed`, and `ExactSummary`; (4) `openRevisionNonCapture` and `openRevisionFrozenAnchorInvariance`: `¬ WriteClosure` and `Nonempty (AirGapCut ...)` **derived from `ocapNoPullProcess` and `notWriteClosureIffNonemptyAirGapCut`—never assumed as `AirGapPreserved` on the post-state**; (5) `openRevisionDiagonalOpenness` and `openRevisionBoolUnfoldingWitness`: question retention and diagonal `neverReturns`. |
+| **Explicitly NOT Answered** | Conditional preservation establishes what survives **if** the listed guards hold. It does **not** claim any real software system, institution, or runtime satisfies `NoEscape`, `VocabStep`, `NonRetroactiveCone`, or `ocapNoPullProcess`. It does **not** explain how or why a successor in the real world discovers an unmodeled mistake and redirects (`验 ⊭`), nor which guards, vocabularies, or anchors ought to be kept (`独 ⊭`). |
+
+Sequential composition holds for both revision steps and guards (`openRevisionComp`, `OpenRevisionGuards.comp`, `noEscapeComp`, `guardPushComp`, `VocabStep.comp`, `NonRetroactiveCone.comp`).
+
+### Five Sharpness Countermodels
+
+Each countermodel preserves all remaining guards while dropping exactly one premise:
+
+| Countermodel | Dropped premise | Held constant | Failure |
+|---|---|---|---|
+| `dropNoEscapeBreaksRevision` | `NoEscape` | `GuardPush`, `VocabStep`, `NonRetroactiveCone`, `AirGapCut` | Old viable state leaves `ViabilityKernel` after embedding |
+| `dropVocabRefinementHidesSplit` | `VocabStep` | `NoEscape`, `GuardPush`, `NonRetroactiveCone`, `AirGapCut` | `Bool → Unit` coarsening hides old distinction, creating `FiberSplit` |
+| `dropDepConeSilentlyRebinds` | `noPrimRebind` (in cone) | Local `SatisfiesDefSpecOn` on both states & all other guards | Sealed claim silently flips from `5` to `4` |
+| `dropOcapNoPullCapturesAnchor` | `ocapNoPullProcess` (replaced by `relaxedPushAddEdgeStep`) | `NoEscape`, `GuardPush`, `VocabStep`, `NonRetroactiveCone` | `.anchor` enters `WriteClosure`, refuting every `AirGapCut`, allowing `policyPut` to `1` |
+| `dropOcapDeputyCapturesAnchor` | `¬ policyTainted src` on `externalAddEdge` (confused deputy) | `NoEscape`, `GuardPush`, `VocabStep`, `NonRetroactiveCone` | `.anchor` is captured, allowing legal `copyEdge .ai .anchor` to `1` |
+
+---
+
+<a id="ch9-alignment-sharpness"></a>
+## 9. Alignment Instantiations & Premise-Independence Summary
+
+Four strict zero-axiom (`#[]`) modules instantiate the spine on alignment questions:
+
+- **[`CompatCore`](../formal/Dao/Alignment/Theory/CompatCore.lean) (Half I skeleton):** non-resettable obligation deadlines `dueFloor` (`waitRestorePerpetualDeprivationSeparation` separates rolling restoration allowing perpetual `wait` from deadline-gated enforcement); constructive losing hierarchy `L_all → L_adv → ¬ V` (`notViableToLosingAdvImpliesWEM` / `Markov` show inversion requires classical principles); menu-frozen freedom tower `F_k^obs`, `F_∞^obs` (`menuFreezingRegressionCounterexample`); dynamic `PersistentCompat` (`W_R`) with `landedCatchSurveyRestoresPersistentCompat`; and `rectangularCompatibilityIff`.
+- **[`VortexAndRepair`](../formal/Dao/Alignment/Theory/VortexAndRepair.lean) (Half II engine):** Engine A characterizes vortex capture from unlocked start (`L_0 = ∅`) via `eventualLossIffWriteClosure` and its dual `durableSurvivalIffAirGapCut`, plus a symmetric 4-step guard/calibration vortex (`guardVortexSymmetryWitness`, `guardZeroDissentCannotCertify`); Engine B contrasts `durableRepairPreventsRecapture` with `stateOnlyResetGetsRecaptured`; Engine C proves `uniformStoppingIff`, `landedCatchConservationSeparation` (compulsory maximization drains unlocked slack from `3` to `0`), and shock-safe bounds (`BestSafeShock`).
+- **[`CompatBoundary`](../formal/Dao/Alignment/Theory/CompatBoundary.lean) (cross-half boundary):** `persistentCompatReductions` (`W_∅ ↔ V^obs`, rights antitone, `W_O ↔ F_∞^obs`); finite breach/unavoidable-loss refutations (`requiredTraceRefutesCompatibility`, `unavoidableLossRefutesCompatibility`); `voluntaryRepairRestoresCompatibility` deriving recovery from `AirGapCut` and a matched 2-channel counterfactual (`twoChanCounterfactualSeparation`); `uniformStoppingCompatibilityIff`, `shockMovesDecisionBeforeSurvey`, and `erosionRefutesTimelyCorrection`.
+- **[`CostlyGenerativity`](../formal/Dao/Alignment/Theory/CostlyGenerativity.lean) (scarcity, zero-error channels & costly survival):** `BudgetedOptions` proves additive budgets under all-subsets (`jointBudgetFeasibleIff`), refuted when restricting environments (`envRestrictionBreaksKeepsAndTransfer`); `ChannelDominance` proves deterministic zero-error 4-way dominance (`zeroErrorDominanceEquiv`, non-Bayesian), exhaustive `Fin n` tripartition (`regimesExhaustiveFin`), and `regimeCIsOughtBoundary`; `CostlyPluralism` proves, under the **explicit modeling assumption** that pruned monoculture dies on `.shift`, that `baseCost + upkeep ≤ yield` is the exact threshold across all causal policies (`universalSustainabilityIff`), wired to `calmPrefixBlindness` and `pluralismIsOughtBoundary`.
+
+**Governance & runtime endpoints:** the [earlier brake model](../formal/Dao/Alignment/Theory/BrakeReview.lean) blocks vote revocation at positive threshold (expiry recovers, yet a forever-active run exists); [vote handoff](../formal/Dao/Alignment/Governance/VoteHandoff.lean) depends on session and seats; [audit guard](../formal/Dao/Alignment/Runtime/AuditGuard.lean) (`runtimePassRefinesKernelViability`) restricts safety to `AuditSafe ∘ obs`; [zero-import Wasm](../formal/Dao/Alignment/Runtime/VerdictWasmModule.lean) (`verifiedVerdictWasm_zero_imports`) excludes import section `2` (the [consumer test](../formal/Dao/Test.lean) also checks round trip and zero-float scan); the quarantined evidence bridge [`OssCommitSplitBridge`](../formal/Dao/Alignment/OssCommitSplitBridge.lean) stays in `DaoQuarantined`.
+
+### Flagship Theorems vs. Dropped-Premise Countermodels
+
+| Flagship theorem | Key premise | Dropped-premise countermodel |
+|---|---|---|
+| `Triple.outerExactIff` (Ch 1) | Every state under accepted `K`-readings can step | `observedLiveNotJointLive` |
+| `SpineBus.dynHomTransfersJointKernel` (Ch 4) | `obsComm` + `StepForward` + `guardPull` | `dynHomJointKernelDropObsCommWitness` |
+| `SpineBus.tripleBodyIffDynSysJointKernel` (Ch 4) | `liveGuard` includes `CanStep` | `tripleBodyDropCanStepWitness` |
+| `SpineBus.ziWriteIsolatedIffAirGapPreserves` (Ch 4) | Transitive `causalScope` | `dropTransitivityBreaksAirGapIffWitness` |
+| `RecursiveUnit.macroScaleUnitKernelIff` (Ch 6) | `ExactHorizon`, `PooledBudget`, `LocalStepsGlue`, `MacroLedgerCoherence` | `dropExactHorizonCountermodel` & 3 peers |
+| `GluingObstruction.acyclicOverlapGlues` (Ch 6) | Acyclic tree order + serial edge extension | `droppingAcyclicityBreaksGluing`, `droppingSerialExtBreaksGluing` |
+| `GluingObstruction.cycleGluesIffHolonomyFixpoint` (Ch 6) | Intermediate iterates stay in vertex domains | `holonomyFixpointWithoutDomainStayInsufficient` |
+| `MorphismTower.approxGuardMarginBound` (Ch 7) | `guardPull` + per-step TV `≤ ε` | `dropGuardPullBreaksGuardTransfer`, `guardDeadlineCrossedWitness` |
+| `MorphismTower.stochZeroRecoversHistoryLossless` (Ch 7) | `ε = 0` (exact quotient) | `posEpsBreaksSupportPreservation` |
+| `OpenRevision.*` (Ch 8) | `NoEscape`, `VocabStep`, `noPrimRebind`, `ocapNoPullProcess` (incl. `¬ policyTainted src`) | 5 sharpness countermodels in Ch 8 |
+| `CostlyGenerativity.BudgetedOptions.jointBudgetFeasibleIff` (Ch 9) | All-subsets environment premise | `envRestrictionBreaksKeepsAndTransfer` |
+
+---
+
+<a id="ch10-counterparts-boundaries"></a>
 <a id="ch7-independent-inputs"></a>
 <a id="2-dual-core-module-reference"></a>
-## 7. What still needs independent support?
+## 10. Classical Mathematical Counterparts & Honest Boundaries
 
-The gauge might still read “steady” after the people drawing water have changed. Who may draw how much, whose loss counts and who can call a halt? [Our stated commitments](../THEWAY.md) guide those choices. Check specific rights and actual costs with the people affected. Which histories are possible in practice is a question for [observations, counterexamples and retractions](../empirical/TESTS.md). Three further layers offer results with their own premises.
+### Classical Mathematical Counterparts (No Novelty Claim)
 
-**Analysis.** In [belief synthesis](../formal/Dao/Analysis/Decision/BeliefSynthesis.lean), an initial set of possible states is winning exactly when a policy depending on observation history keeps the guard and enables a next step on all compatible histories. `winningBeliefJointKernelBridge` connects it to the joint kernel. To compute actions, `finiteExecSynthesis` also requires finite types, the relevant decision procedures, an exhaustive list of actions and a fallback. [`anytimeVilleInequality`](../formal/Dao/Analysis/Decision/SequentialDetection.lean) supplies a bound for each fixed finite horizon. In [divergences](../formal/Dao/Analysis/Probability/Divergences.lean), `tvDistDpi` follows via base norm contraction on the simplex. `klDivDpi` requires `AbsCont p q`, while `donskerVaradhanBound` needs `AbsCont q π` and positive `β`.
+The contribution here is constructive zero-axiom organization (`#[]` in the core spine) and explicit premise-independence testing across alignment interfaces—not new branches of pure mathematics:
 
-**Learning.** From [discrete relation formation](../formal/Dao/Learning/Discrete/RelationalGenesis.lean) to [limits on neural representations](../formal/Dao/Learning/Neural/CompressionAndGrokking.lean), each result depends on a specific update law. [`EoSHypocoerciveTube`](../formal/Dao/Learning/Neural/EoSHypocoerciveTube.lean) studies a surrogate map. Applying its results to training requires an account of the correspondence. Trace an existing cross-layer use in [`Mechanistic`](../formal/Dao/Alignment/Bridges/Mechanistic.lean).
+| Spine construct / module | Classical counterpart |
+|---|---|
+| `DynSys`, `DynHom`, `withJumps`, `Continuation.Same` | Coalgebra and bisimulation / observational refinement |
+| `ExactHorizon`, `realizedQuotientExistsIff`, `StochDynHom 0` | Kemeny–Snell Markov-kernel lumpability and exact quotients |
+| `ViabilityKernel`, `JointKernel`, `Triple.body`, `BestSound` | Aubin viability kernels and Tarski greatest fixed points |
+| `acyclicOverlapGlues`, `cycleGluesIffHolonomyFixpoint`, `HorizonAtlas` | Freuder (1982) tree-structured CSP and Čech 0-cochains / discrete holonomy |
+| `InformationGap`, `zeroErrorDominanceEquiv`, `asymmetricVisibility` | Blackwell (1953) comparison (deterministic zero-error analogue here) and Witsenhausen (1976) confusability graphs / non-classical information patterns |
+| `StochDynHom.comp`, `StochChain.fold`, `tvDistDpi` | Dobrushin contraction and total-variation data processing (TV DPI) |
+| `Openness.claimsGap`, `SelfReferenceBoundary.noTotalSelfTruthPredicate` | Cantor / Lawvere / Tarski diagonalization |
+| `ocapNoPullProcess`, `AirGapCut`, `ModularWriteIsolated` | Object-capability noninterference, taint monotonicity, and directed cutsets |
 
-**Alignment.** In the [earlier brake model](../formal/Dao/Alignment/Theory/BrakeReview.lean), a positive threshold prevents revocation by vote after activation. A path to release by expiry coexists with a run that keeps the brake active forever. In the [separate governance executor](../formal/Dao/Alignment/Governance/VoteHandoff.lean), the session and the voting seats matter. In [generational handoff](design/q14-q15-genesis-and-followability.zh.md#handoff-order), a public record can reveal the mode while hiding whether revision is due.
+### Honest Boundaries & Known Ununified Items
 
-At runtime, [`runtimePassRefinesKernelViability`](../formal/Dao/Alignment/Runtime/AuditGuard.lean) assumes initial approval and its preservation under each step. The safety predicate obtained is `AuditSafe ∘ obs`. [`verifiedVerdictWasm_zero_imports`](../formal/Dao/Alignment/Runtime/VerdictWasmModule.lean) says the emitted bytes decode to a list of section IDs without the import section `2`. A [consumer of those bytes](../formal/Dao/Test.lean) also requires a round trip and a successful zero-float scan. The [quarantined evidence bridge](../formal/Dao/Alignment/OssCommitSplitBridge.lean) stays in `DaoQuarantined`.
+**What still needs independent input:** the gauge may still read "steady" after the people drawing water have changed. Who may draw how much, whose loss counts, and who can call a halt belong to [our stated commitments](../THEWAY.md) and the people affected. Which histories occur in reality is a question for [observations, counterexamples, and retractions](../empirical/TESTS.md).
 
-Back at the pool, have you seen a step missing from this graph? Add it. Which proof still applies, which verdict has failed and who can still intervene? You can also [try the two door signs and add a case someone else can replay](design/REASON-IN-USE.zh.md#try).
+- **Tracked architectural debt (see the [read-only spine audit](design/formal-spine-review/SPINE-AUDIT-2026-12-22.zh.md)):**
+  - Of 62 `Dao.Analysis.*` leaf/sub-modules, 45 transitively connect to `Dao.Core.*`, while **17 disconnected pure-Mathlib islands** remain (`Decision` 3: `DelayedQuestion`, `ReadBudget`, `TimelyReply`; `Dynamics` 11: `EligibilitySNR`, `FeedbackWeight`, `FieldNoether`, `LieAlgebraDynamics`, `NoetherConservation`, `PhaseResponse`, `RecentInput`, `ReciprocalResponse`, `SymmetryFlowBridge`, `SymplecticPoisson`, `WalkFeedback`; `Geometry` 3: `RenouNetwork`, `ReturnDimension`, `SignalDimension`).
+  - The audit catalogued **6 parallel-primitive families**: `Reach`/transitive closure, transition-system bundles, quotient existence, write-isolation/noninterference, verdict/outcome types, and iteration operators. Stage 1 `SpineBus` converged core parts of families 1, 2, and 4, while **verdict-type unification** and **iteration-operator unification** remain open, alongside candidate `extension` demotions in `layers.toml`.
+- **Neighboring layers carry their own premises:**
+  - **Analysis:** `finiteExecSynthesis` in [belief synthesis](../formal/Dao/Analysis/Decision/BeliefSynthesis.lean) needs finite carriers, decision procedures, and exhaustive action lists; [`anytimeVilleInequality`](../formal/Dao/Analysis/Decision/SequentialDetection.lean) bounds each fixed finite horizon; in [divergences](../formal/Dao/Analysis/Probability/Divergences.lean), `klDivDpi` requires `AbsCont p q` and `donskerVaradhanBound` needs `AbsCont q π` and `β > 0`.
+  - **Learning:** from [discrete relation formation](../formal/Dao/Learning/Discrete/RelationalGenesis.lean) to [limits on neural representations](../formal/Dao/Learning/Neural/CompressionAndGrokking.lean), conclusions depend on concrete update laws; [`EoSHypocoerciveTube`](../formal/Dao/Learning/Neural/EoSHypocoerciveTube.lean) analyzes a surrogate map, with cross-layer links traced via [`Mechanistic`](../formal/Dao/Alignment/Bridges/Mechanistic.lean).
+  - **Shared handoff scale:** [residual readout](../formal/Dao/Learning/Neural/ResidualReadout.lean), [WriteTrace](../formal/Dao/Analysis/Probability/WriteTrace.lean), [DelayedQuestion](../formal/Dao/Analysis/Decision/DelayedQuestion.lean), and [LearnedReading](../formal/Dao/Alignment/Theory/LearnedReading.lean) meet in [the rediscovery notes](design/REDISCOVERING-CONCEPTS.zh.md#findings); see also [generational handoff](design/q14-q15-genesis-and-followability.zh.md#handoff-order).
+
+Back at the pool: if you see a step missing from this map, add it—which proof still applies, which verdict broke, and who can still intervene? Or [try the two door signs and add a replayable case](design/REASON-IN-USE.zh.md#try).
 
 ---
 
 <a id="appendix-pillars"></a>
-## Appendix — Finding theorems by pillar
+## Appendix — Finding Theorems by Pillar
 
-The four pillars (`P1`–`P4`) index the theorems. The [early review](design/formal-spine-review/SPINE-REVIEW.zh.md) explains why we dropped the claim that all dynamics decompose into four orthogonal parts.
+The four pillars (`P1`–`P4`) serve strictly as a retrieval index. The [early review](design/formal-spine-review/SPINE-REVIEW.zh.md) explains why we dropped the claim that all dynamics decompose orthogonally into four pillars.
 
-| Pillar | Retrieval Question | Core Entry Modules |
+| Pillar | Retrieval question | Core entry modules |
 |---|---|---|
-| **`P1` Observation & Blindness** | When do summaries blind certificates, finite logs, or stances? | [`Observation`](../formal/Dao/Core/Kernel/Observation.lean) · [`FiniteLog`](../formal/Dao/Core/Kernel/FiniteLog.lean) · [`Boundaries`](../formal/Dao/Core/Kernel/Boundaries.lean) · [`SurgicalIntervention`](../formal/Dao/Core/Structure/SurgicalIntervention.lean) |
-| **`P2` Persistence & Drain** | What survives unfolding (`Gfp`), budgets, and deadlines? | [`Fixpoint`](../formal/Dao/Core/Kernel/Fixpoint.lean) · [`JointKernel`](../formal/Dao/Core/Kernel/JointKernel.lean) · [`OrderedScale`](../formal/Dao/Core/Dissipation/OrderedScale.lean) · [`Deadlines`](../formal/Dao/Core/Dissipation/Deadlines.lean) |
-| **`P3` Gluing & Obstruction** | When do locally safe parts collide or fail to glue globally? | [`OrderAndCycles`](../formal/Dao/Core/Structure/OrderAndCycles.lean) · [`HorizonAtlas`](../formal/Dao/Core/Structure/HorizonAtlas.lean) · [`CoupledWeb`](../formal/Dao/Core/Structure/CoupledWeb.lean) · [`ReservePool`](../formal/Dao/Core/Dissipation/ReservePool.lean) |
-| **`P4` Unfolding & Openness** | When does a diagonal question fall outside an encoding? | [`Openness`](../formal/Dao/Core/Kernel/Openness.lean) · [`CausalCompression`](../formal/Dao/Core/Structure/CausalCompression.lean) · [`CoAlignment`](../formal/Dao/Alignment/Theory/CoAlignment.lean) |
+| **`P1` Observation & Blindness** | When do summaries blind certificates, finite logs, or stances? | [`Observation`](../formal/Dao/Core/Kernel/Observation.lean) · [`FiniteLog`](../formal/Dao/Core/Kernel/FiniteLog.lean) · [`Boundaries`](../formal/Dao/Core/Kernel/Boundaries.lean) · [`SurgicalIntervention`](../formal/Dao/Core/Structure/SurgicalIntervention.lean) · [`MorphismTower`](../formal/Dao/Analysis/Quotients/MorphismTower.lean) |
+| **`P2` Persistence & Drain** | What survives unfolding (`Gfp`), belief filtering, budgets, and deadlines? | [`Fixpoint`](../formal/Dao/Core/Kernel/Fixpoint.lean) · [`JointKernel`](../formal/Dao/Core/Kernel/JointKernel.lean) · [`BeliefFilter`](../formal/Dao/Core/Kernel/BeliefFilter.lean) · [`OrderedScale`](../formal/Dao/Core/Dissipation/OrderedScale.lean) · [`Deadlines`](../formal/Dao/Core/Dissipation/Deadlines.lean) |
+| **`P3` Gluing & Obstruction** | When do locally compatible parts recurse cleanly or fail to glue globally? | [`RecursiveUnit`](../formal/Dao/Core/Structure/RecursiveUnit.lean) · [`GluingObstruction`](../formal/Dao/Core/Structure/GluingObstruction.lean) · [`OrderAndCycles`](../formal/Dao/Core/Structure/OrderAndCycles.lean) · [`HorizonAtlas`](../formal/Dao/Core/Structure/HorizonAtlas.lean) · [`CoupledWeb`](../formal/Dao/Core/Structure/CoupledWeb.lean) · [`ReservePool`](../formal/Dao/Core/Dissipation/ReservePool.lean) |
+| **`P4` Unfolding & Openness** | When do diagonal questions, self-reference, or open revisions exceed a fixed encoding? | [`Openness`](../formal/Dao/Core/Kernel/Openness.lean) · [`SelfReferenceBoundary`](../formal/Dao/Core/Structure/SelfReferenceBoundary.lean) · [`OpenRevision`](../formal/Dao/Core/Structure/OpenRevision.lean) · [`SpineBus`](../formal/Dao/Core/Structure/SpineBus.lean) · [`CausalCompression`](../formal/Dao/Core/Structure/CausalCompression.lean) |
 
 ### Terminology
 
-`Triple` / `ZiCore` (observed unit / 「子」) · `Closed` (relation-closed predicate) · `FiberSplit` (indistinguishable pair with opposite property) · `BestSound` (greatest closed sound region) · `ViabilityKernel` (greatest safe invariant) · `KnowsAlways` (currently known always safe) · `JointKernel` (jointly viable and readable kernel) · `验 ⊭` (a split prefix cannot certify safety exactly) · `独 ⊭` (when conflicting values fit the same dynamics, those dynamics alone cannot decide between them).
+`Triple` / `ZiCore` (observed unit / 「子」) · `Closed` (relation-closed predicate) · `FiberSplit` (indistinguishable pair with opposite property) · `BestSound` (greatest closed sound region) · `ViabilityKernel` (greatest safe invariant) · `KnowsAlways` (currently known always safe) · `JointKernel` (jointly viable and readable kernel) · `DynSys` / `DynHom` (unified dynamical system / morphism) · `ScaleUnit` (cross-scale recursive unit) · `OverlapSystem` (local overlap system) · `StochDynHom(ε)` (`ε`-approximate stochastic morphism) · `AirGapCut` (non-capture air-gap cutset) · `DepCone` (definitional dependency cone) · `验 ⊭` (a split prefix cannot certify safety exactly) · `独 ⊭` (when conflicting values fit the same dynamics, those dynamics alone cannot decide between them).
