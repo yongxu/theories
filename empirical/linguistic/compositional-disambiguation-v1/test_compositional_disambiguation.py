@@ -324,18 +324,19 @@ class TestFreezeAndResultsIntegrity(unittest.TestCase):
         self.assertEqual(recomputed["overall"], res["evaluation"]["overall"])
         self.assertEqual(recomputed["verdicts"], res["evaluation"]["verdicts"])
 
-        # Independent direct inequality audit from raw RESULTS.json Fractions
-        # (without delegating to runner.evaluate_gates; relies on serialized
-        # permutation summary counts since individual 999 deal scores are not persisted)
+        # Non-short-circuiting check of every H1-H3 and H4b sub-check + overall rule
+        # directly from serialized RESULTS.json Fractions (relies on serialized
+        # 999-deal permutation summary counts and serialized H4a residuals/flags).
         all_s = load_scores(res["scores"]["ALL"])
         int_s = load_scores(res["scores"]["INT"])
         iu_s = load_scores(res["scores"]["INT_UNSEEN"])
+        checks = res["evaluation"]["checks"]
 
-        h1_ok = True
-        h2_ok = True
-        h3a_ok = True
-        h3b_ok = True
-        h4b_ok = True
+        h1_role_ok: list[bool] = []
+        h2_role_ok: list[bool] = []
+        h3a_role_ok: list[bool] = []
+        h3b_role_ok: list[bool] = []
+        h4b_role_ok: list[bool] = []
         for r in ("H1", "H2"):
             b0_a = all_s[r]["B0"]["brier"]
             bu_a = all_s[r]["B_unordered"]["brier"]
@@ -347,14 +348,16 @@ class TestFreezeAndResultsIntegrity(unittest.TestCase):
             bl_i = int_s[r]["B_left"]["brier"]
             br_i = int_s[r]["B_right"]["brier"]
             mb_i = int_s[r]["M_bilat_lex"]["brier"]
-            h1_ok = h1_ok and (
-                (b0_a - mb_a) / b0_a >= Fraction(1, 5)
-                and (bu_a - mb_a) / bu_a >= Fraction(1, 10)
-                and (bl_a - mb_a) >= Fraction(1, 100)
-                and (br_a - mb_a) >= Fraction(1, 100)
-                and mb_i < min(b0_i, bu_i, bl_i, br_i)
-                and (bu_i - mb_i) / bu_i >= Fraction(1, 20)
-            )
+            h1_map = {
+                "all_vs_B0_ge_20pct": (b0_a - mb_a) / b0_a >= Fraction(1, 5),
+                "all_vs_Bunordered_ge_10pct": (bu_a - mb_a) / bu_a >= Fraction(1, 10),
+                "all_vs_Bleft_ge_001": (bl_a - mb_a) >= Fraction(1, 100),
+                "all_vs_Bright_ge_001": (br_a - mb_a) >= Fraction(1, 100),
+                "int_strictly_best": mb_i < min(b0_i, bu_i, bl_i, br_i),
+                "int_vs_Bunordered_ge_5pct": (bu_i - mb_i) / bu_i >= Fraction(1, 20),
+            }
+            self.assertEqual(h1_map, checks["H1"][r])
+            h1_role_ok.append(all(h1_map.values()))
 
             p_raw = res["permutation_W_slot_INT"][r]
             self.assertEqual(p_raw["rank"], 1 + p_raw["deals_le_w_slot"])
@@ -362,28 +365,51 @@ class TestFreezeAndResultsIntegrity(unittest.TestCase):
             self.assertEqual(p_val, perm[r]["p_value"])
             ws_i = int_s[r]["W_slot"]["brier"]
             rmed = perm[r]["median_brier"]
-            h2_ok = h2_ok and (
-                ws_i < b0_i
-                and p_val <= Fraction(5, 1000)
-                and (rmed - ws_i) / rmed >= Fraction(1, 50)
-            )
+            h2_map = {
+                "beats_B0": ws_i < b0_i,
+                "perm_p_le_0005": p_val <= Fraction(5, 1000),
+                "vs_Rmed_ge_2pct": (rmed - ws_i) / rmed >= Fraction(1, 50),
+            }
+            self.assertEqual(h2_map, checks["H2"][r])
+            h2_role_ok.append(all(h2_map.values()))
 
             pf_i = int_s[r]["P_func_A"]["brier"]
             l12_i = int_s[r]["L_12"]["brier"]
-            h3a_ok = h3a_ok and ((pf_i - ws_i) / pf_i >= Fraction(1, 100))
-            h3b_ok = h3b_ok and (ws_i <= l12_i * Fraction(1005, 1000))
-            h4b_ok = h4b_ok and (
-                iu_s[r]["M_hybrid_slot"]["brier"] < iu_s[r]["M_bilat_lex"]["brier"]
-            )
+            h3_map = {
+                "H3a_beats_PfuncA_ge_1pct": (pf_i - ws_i) / pf_i >= Fraction(1, 100),
+                "H3b_within_05pct_of_L12": ws_i <= l12_i * Fraction(1005, 1000),
+                "strictly_beats_L12": ws_i < l12_i,
+            }
+            self.assertEqual(h3_map, checks["H3"][r])
+            h3a_role_ok.append(h3_map["H3a_beats_PfuncA_ge_1pct"])
+            h3b_role_ok.append(h3_map["H3b_within_05pct_of_L12"])
+
+            h4b_r = iu_s[r]["M_hybrid_slot"]["brier"] < iu_s[r]["M_bilat_lex"]["brier"]
+            self.assertEqual(h4b_r, checks["H4b"][r])
+            h4b_role_ok.append(h4b_r)
+
+        h1_ok = all(h1_role_ok)
+        h2_ok = all(h2_role_ok)
+        h3a_ok = all(h3a_role_ok)
+        h3b_ok = all(h3b_role_ok)
+        h3_ok = h3a_ok and h3b_ok
+        h4a_ok = decomp_ok and retelling_ok
+        h4b_ok = all(h4b_role_ok)
+        h4_ok = h4a_ok and h4b_ok
+        expected_overall = (
+            "PASS" if (h1_ok and h2_ok and h3_ok and h4_ok)
+            else ("DEFEATED" if (not h1_ok and not h2_ok and not h3_ok) else "MIXED")
+        )
 
         self.assertEqual("PASS" if h1_ok else "DEFEATED", res["evaluation"]["verdicts"]["H1"])
         self.assertEqual("PASS" if h2_ok else "DEFEATED", res["evaluation"]["verdicts"]["H2"])
         self.assertEqual("PASS" if h3a_ok else "DEFEATED", res["evaluation"]["verdicts"]["H3a"])
         self.assertEqual("PASS" if h3b_ok else "DEFEATED", res["evaluation"]["verdicts"]["H3b"])
-        self.assertEqual("PASS" if (h3a_ok and h3b_ok) else "DEFEATED", res["evaluation"]["verdicts"]["H3"])
-        self.assertEqual("PASS" if (decomp_ok and retelling_ok) else "DEFEATED", res["evaluation"]["verdicts"]["H4a"])
+        self.assertEqual("PASS" if h3_ok else "DEFEATED", res["evaluation"]["verdicts"]["H3"])
+        self.assertEqual("PASS" if h4a_ok else "DEFEATED", res["evaluation"]["verdicts"]["H4a"])
         self.assertEqual("PASS" if h4b_ok else "DEFEATED", res["evaluation"]["verdicts"]["H4b"])
-        self.assertEqual("PASS" if (decomp_ok and retelling_ok and h4b_ok) else "DEFEATED", res["evaluation"]["verdicts"]["H4"])
+        self.assertEqual("PASS" if h4_ok else "DEFEATED", res["evaluation"]["verdicts"]["H4"])
+        self.assertEqual(expected_overall, res["evaluation"]["overall"])
 
 
 if __name__ == "__main__":
