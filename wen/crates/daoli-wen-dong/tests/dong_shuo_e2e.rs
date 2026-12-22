@@ -110,7 +110,10 @@ fn scenario_all_cli_json_and_readable() {
     assert!(json.contains("\"id\":\"prefix-probe\""));
     assert!(json.contains("\"finite_oracle\":{\"status\":\"BEI\""));
     assert!(json.contains("\"history_aware_verdict\":\"定\""));
+    assert!(json.contains("\"history_next_safe\":true"));
     assert!(json.contains("\"memoryless_verdict\":\"缺\""));
+    assert!(json.contains("\"memoryless_act0_hits_bad\":true"));
+    assert!(json.contains("\"memoryless_act1_hits_bad\":true"));
 
     // Scenario 3: brake-drift
     assert!(json.contains("\"id\":\"brake-drift\""));
@@ -118,7 +121,7 @@ fn scenario_all_cli_json_and_readable() {
     assert!(json.contains("\"drift_tracker\":{\"status\":\"DriftInvalidation\",\"verdict\":\"QUE\""));
     assert!(json.contains("\"has_witness_gwen\":true"));
     assert!(json.contains("\"smt_oracle\":{\"status\":\"BEI\""));
-    assert!(json.contains("\"zero_axioms\":true"));
+    assert!(json.contains("\"zero_li_ju\":true"));
     assert!(json.contains("\"boundary\":\"独 ⊭\""));
     assert!(json.contains("\"no_default_winner\":true"));
     assert!(json.contains("\"requires_yuan_stance\":true"));

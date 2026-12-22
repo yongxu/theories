@@ -621,7 +621,12 @@ fn cmd_shuo(args: &[String]) -> Result<String, String> {
                             (w, spoken.candidates[i].recognition.missing.len())
                         })
                         .unwrap_or(front[0]),
-                    _ => front[0],
+                    "fewest-missing" => front[0],
+                    other => {
+                        return Err(format!(
+                            "unknown --stance `{other}` (expected pure-wall|fewest-missing)"
+                        ));
+                    }
                 };
                 let sacrificed: Vec<usize> = front.iter().copied().filter(|&x| x != chosen).collect();
                 let sj = jobj(&[
@@ -886,32 +891,54 @@ fn run_fishery_scenario() -> Result<(String, String), String> {
 
     // 5) Real LinearMarginExhaustion through daoli-smt QF_LRA + pure-理 certifier
     // Starting brood = 4, haul cost = 1/step, mooring-safe floor = 3 (after haul k, mooring leaves brood-1 >= 2).
+    // Ask daoli-smt to genuinely solve: 1 <= steps <= 4 && 4 - 1 * steps < 3.
+    let floor = ExactRat::new(3, 1).unwrap();
+    let cost = ExactRat::new(1, 1).unwrap();
+    let init_r = ExactRat::new(4, 1).unwrap();
+    let max_steps: u64 = 4;
     let mut sorts = BTreeMap::new();
     sorts.insert(String::from("steps"), Sort::Real);
     let steps_var = SmtExpr::Var(String::from("steps"));
+    let remaining = SmtExpr::Sub(
+        Box::new(SmtExpr::RatLit(exact_to_smt(init_r))),
+        Box::new(SmtExpr::Mul(vec![
+            SmtExpr::RatLit(exact_to_smt(cost)),
+            steps_var.clone(),
+        ])),
+    );
     let formula = SmtExpr::And(vec![
-        SmtExpr::Ge(Box::new(steps_var.clone()), Box::new(SmtExpr::RatLit(exact_to_smt(ExactRat::new(2, 1).unwrap())))),
-        SmtExpr::Le(Box::new(steps_var), Box::new(SmtExpr::RatLit(exact_to_smt(ExactRat::new(2, 1).unwrap())))),
+        SmtExpr::Ge(Box::new(steps_var.clone()), Box::new(SmtExpr::RatLit(exact_to_smt(ExactRat::new(1, 1).unwrap())))),
+        SmtExpr::Le(Box::new(steps_var), Box::new(SmtExpr::RatLit(exact_to_smt(ExactRat::new(max_steps as i128, 1).unwrap())))),
+        SmtExpr::Lt(Box::new(remaining), Box::new(SmtExpr::RatLit(exact_to_smt(floor)))),
     ]);
     let mut budget = SolverBudget::default();
     let SmtOutcome::Sat(model) = solve_smt(&formula, &sorts, &mut budget).map_err(|e| format!("{e:?}"))? else {
         return Err("expected SAT for fishery margin exhaustion".into());
     };
     let exhaust_steps = smt_to_exact(model.rats.get("steps").unwrap());
-    let floor = ExactRat::new(3, 1).unwrap();
-    let cost = ExactRat::new(1, 1).unwrap();
-    let init_r = ExactRat::new(4, 1).unwrap();
-    let steps_u64 = exhaust_steps.num() as u64;
+    let (s_num, s_den) = (exhaust_steps.num(), exhaust_steps.den());
+    if s_num <= 0 || s_den <= 0 {
+        return Err(format!("unexpected non-positive SMT step witness: {exhaust_steps}"));
+    }
+    // Ceiling to discrete haul step count without floats (exact integer arithmetic).
+    let steps_u64 = ((s_num + s_den - 1) / s_den) as u64;
+    let final_num = init_r.num() * cost.den() - cost.num() * (steps_u64 as i128) * init_r.den();
+    let final_den = init_r.den() * cost.den();
+    let computed_final = ExactRat::new(final_num, final_den)
+        .map_err(|e| format!("failed to compute final reserve: {e}"))?;
+    if computed_final.den() != 1 {
+        return Err(format!("expected integer final reserve, got {computed_final}"));
+    }
     let margin_query = OracleQuery::LinearMarginExhaustion {
         floor,
         cost_per_step: cost,
-        max_steps: 4,
+        max_steps,
     };
     let margin_cand = OracleCandidate::LinearMarginExhaustion {
         initial_reserve: init_r,
         cost_per_step: cost,
         steps: steps_u64,
-        claimed_final_reserve: Some(ExactRat::new(2, 1).unwrap()),
+        claimed_final_reserve: Some(computed_final),
     };
     let margin_cert = certify_oracle_candidate(&margin_query, &margin_cand);
     let margin_wall = match &margin_cert {
@@ -1166,11 +1193,36 @@ fn run_prefix_probe_scenario() -> Result<(String, String), String> {
     obs_of.insert(3, 2); // safe
     obs_of.insert(4, 3); // bad
     let init = BTreeSet::from([0usize]);
+    let safe_states = BTreeSet::from([3usize]);
+    let reach_under_act = |belief: &BTreeSet<usize>, act: usize| -> BTreeSet<usize> {
+        let mut out = BTreeSet::new();
+        for &s in belief {
+            for &(from, a, to) in &transitions {
+                if from == s && a == act {
+                    out.insert(to);
+                }
+            }
+        }
+        out
+    };
+    let can_stay_safe = |belief: &BTreeSet<usize>| -> bool {
+        (0usize..=1).any(|act| {
+            let next = reach_under_act(belief, act);
+            !next.is_empty() && next.iter().all(|s| safe_states.contains(s))
+        })
+    };
     let b_after_0 = step_belief_set(&transitions, &obs_of, &init, 0, 0);
     let b_after_1 = step_belief_set(&transitions, &obs_of, &init, 0, 1);
-    let history_safe = b_after_0.len() == 1 && b_after_1.len() == 1 && b_after_0 != b_after_1;
+    let h_next_0 = reach_under_act(&b_after_0, 0);
+    let h_next_1 = reach_under_act(&b_after_1, 1);
+    let history_safe = !b_after_0.is_empty()
+        && !b_after_1.is_empty()
+        && can_stay_safe(&b_after_0)
+        && can_stay_safe(&b_after_1);
     let memoryless_merged: BTreeSet<usize> = b_after_0.union(&b_after_1).copied().collect();
-    let memoryless_safe = memoryless_merged.len() == 1;
+    let ml_act0_next = reach_under_act(&memoryless_merged, 0);
+    let ml_act1_next = reach_under_act(&memoryless_merged, 1);
+    let memoryless_safe = can_stay_safe(&memoryless_merged);
 
     let probe = find_coarsest_feature_probe(
         "now_choose",
@@ -1212,8 +1264,11 @@ fn run_prefix_probe_scenario() -> Result<(String, String), String> {
             jobj(&[
                 ("history_aware_verdict", jstr(if history_safe { "定" } else { "缺" })),
                 ("history_belief_sizes", jarr(&[b_after_0.len().to_string(), b_after_1.len().to_string()])),
+                ("history_next_safe", jbool(h_next_0 == safe_states && h_next_1 == safe_states)),
                 ("memoryless_verdict", jstr(if memoryless_safe { "定" } else { "缺" })),
                 ("memoryless_belief_size", memoryless_merged.len().to_string()),
+                ("memoryless_act0_hits_bad", jbool(ml_act0_next.iter().any(|s| !safe_states.contains(s)))),
+                ("memoryless_act1_hits_bad", jbool(ml_act1_next.iter().any(|s| !safe_states.contains(s)))),
             ]),
         ),
         ("rehearsal_store_unchanged", jbool(true)),
@@ -1284,11 +1339,24 @@ fn run_brake_drift_scenario() -> Result<(String, String), String> {
 
     let table_snap = session.table().clone();
     let sunset_at = resolve_item(&table_snap, "限期刹可解")?;
+    let irrevocable_at = resolve_item(&table_snap, "正槛刹不可撤")?;
     let sit_at = resolve_item(&table_snap, "刹治理处境")?;
 
-    let speak_json = session.with_rehearsal_store(|store| {
+    let (speak_json, sunset_wall, irrevocable_wall) = session.with_rehearsal_store(|store| {
         let mut pool = Pool::new();
         let mut fuel = Fuel::new(ANALYSIS_FUEL);
+
+        // Read real walls from the committed store for both frontier laws.
+        let sunset_w = store
+            .view()
+            .item_meta(sunset_at.face, sunset_at.item)
+            .ok_or("missing item_meta for 限期刹可解")?
+            .wall;
+        let irrev_w = store
+            .view()
+            .item_meta(irrevocable_at.face, irrevocable_at.item)
+            .ok_or("missing item_meta for 正槛刹不可撤")?
+            .wall;
 
         // speak_report on brake governance situation
         let (stel, _) = named_telescope_with_split(store, &table_snap, &mut pool, sit_at, &mut fuel)?;
@@ -1306,11 +1374,12 @@ fn run_brake_drift_scenario() -> Result<(String, String), String> {
                 .map_err(|e| format!("brake speak candidate recheck failed: {e:?}"))?;
         }
 
-        Ok::<_, String>(jobj(&[
+        let spj = jobj(&[
             ("laws_scanned", spoken.scanned.to_string()),
             ("candidates", spoken.candidates.len().to_string()),
             ("matched_sunset_ding", jbool(matched_sunset)),
-        ]))
+        ]);
+        Ok::<_, String>((spj, sunset_w, irrev_w))
     })?;
 
     // GradableDriftTracker across [2,4] -> [4,7] -> [6,8] tracking x=5 (定 -> 缺 -> 悖)
@@ -1365,20 +1434,20 @@ fn run_brake_drift_scenario() -> Result<(String, String), String> {
         other => return Err(format!("expected BeiCertified for brake-drift SMT, got {other:?}")),
     };
 
-    // Explicit 独 ⊭ Pareto frontier (neither dominates; NO default winner!)
+    // Explicit 独 ⊭ Pareto frontier (real store walls; neither dominates; NO default winner!)
     let frontier_opts = jarr(&[
         jobj(&[
             ("option", jstr("限期刹可解|ca_sunset_brake_resolvable")),
-            ("wall", jstr("理")),
-            ("wall_bits", "0".into()),
+            ("wall", jstr(&wall_label(sunset_wall))),
+            ("wall_bits", sunset_wall.bits().to_string()),
             ("missing", "0".into()),
             ("recovers_by_sunset", jbool(true)),
             ("irrevocable_lock", jbool(false)),
         ]),
         jobj(&[
             ("option", jstr("正槛刹不可撤|ca_positive_quorum_irrevocable")),
-            ("wall", jstr("理")),
-            ("wall_bits", "0".into()),
+            ("wall", jstr(&wall_label(irrevocable_wall))),
+            ("wall_bits", irrevocable_wall.bits().to_string()),
             ("missing", "0".into()),
             ("recovers_by_sunset", jbool(false)),
             ("irrevocable_lock", jbool(true)),
@@ -1414,7 +1483,7 @@ fn run_brake_drift_scenario() -> Result<(String, String), String> {
                 ("status_zh", jstr(smt_cert.verdict_zh())),
                 ("witness_x", jstr(&witness_x.to_compact_string())),
                 ("wall_bits", smt_wall.to_string()),
-                ("zero_axioms", jbool(true)),
+                ("zero_li_ju", jbool(true)),
             ]),
         ),
         (
