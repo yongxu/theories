@@ -8,9 +8,9 @@
 
 ## Summary
 
-- Total `.lean` files under `formal/Dao/`: `278`
+- Total `.lean` files under `formal/Dao/`: `279`
 - Axiom tiers: `188` strict `#[]`, `0` legacy `.injEq` exempt, `81` Mathlib 3-ax, `1` quarantined strict `#[]`
-- Lifecycle tiers: `99` `spine`, `171` `extension`, `1` `quarantined`, `7` `tooling`
+- Lifecycle tiers: `99` `spine`, `171` `extension`, `1` `quarantined`, `8` `tooling`
 - Status headers (`STATUS YYYY-MM-DD`): `10` `retracted`, `6` `narrowed`
 - External pins: `10` `pilot-v2 frozen`, `19` `bridge-pinned`
 - Declaration-level contracts (`[[declaration_contracts]]`): `43`
@@ -302,6 +302,7 @@
 | [`Dao.Test.BookingClient`](Dao/Test/BookingClient.lean) | Test | — | Audit driver | — | tooling | — |
 | [`Dao.Test.ReadingClient`](Dao/Test/ReadingClient.lean) | Test | — | Audit driver | — | tooling | — |
 | [`Dao.Test.ResponseClient`](Dao/Test/ResponseClient.lean) | Test | — | Audit driver | — | tooling | — |
+| [`Dao.Test.SpineSharpness`](Dao/Test/SpineSharpness.lean) | Test | — | Audit driver | — | tooling | — |
 | [`Dao.Tools.PhiExport`](Dao/Tools/PhiExport.lean) | Tools | — | CLI tool | — | tooling | — |
 
 ## Declaration-Level Contracts (`[[declaration_contracts]]`)

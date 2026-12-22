@@ -248,6 +248,8 @@ Four strict zero-axiom (`#[]`) modules instantiate the spine on alignment questi
 | `OpenRevision.*` (Ch 8) | `NoEscape`, `VocabStep`, `noPrimRebind`, `ocapNoPullProcess` (incl. `¬ policyTainted src`) | 5 sharpness countermodels in Ch 8 |
 | `CostlyGenerativity.BudgetedOptions.jointBudgetFeasibleIff` (Ch 9) | All-subsets environment premise | `envRestrictionBreaksKeepsAndTransfer` |
 
+The full compile-time type-pinned **51-row × 14-module** matrix lives in [`formal/Dao/Test/SpineSharpness.lean`](../formal/Dao/Test/SpineSharpness.lean) (zero `sorry`, zero custom axioms; Core/Alignment references strictly `#[]`).
+
 ---
 
 <a id="ch10-counterparts-boundaries"></a>

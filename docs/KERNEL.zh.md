@@ -248,6 +248,8 @@ DetDynSys / DynHom  ──►  ApproxDynHom(ε)  ──►  StochDynHom(ε)
 | `OpenRevision.*`（Ch 8） | `NoEscape`、`VocabStep`、`noPrimRebind`、`ocapNoPullProcess`（含 `¬ policyTainted src`） | 第 8 章所列 5 条尖锐反例 |
 | `CostlyGenerativity.BudgetedOptions.jointBudgetFeasibleIff`（Ch 9） | 全子集环境前提 | `envRestrictionBreaksKeepsAndTransfer` |
 
+完整且经编译期类型锁定的 **51 行 × 14 模块**对照矩阵见 [`formal/Dao/Test/SpineSharpness.lean`](../formal/Dao/Test/SpineSharpness.lean)（零 `sorry`、零自定义公理；Core/Alignment 引用保持严格 `#[]`）。
+
 ---
 
 <a id="ch10-counterparts-boundaries"></a>
