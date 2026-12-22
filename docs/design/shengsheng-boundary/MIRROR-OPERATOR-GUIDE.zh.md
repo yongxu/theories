@@ -167,8 +167,8 @@ promise.
 ```
 
 三个子命令的实际关键参数（实查 `--help`）：
-- **`verify`**：`--workspace DIR`、(`--action-cmd JSON_ARGV` | `--action-sh STR`)、(`--undo-cmd JSON_ARGV` | `--undo-sh STR`)、(`--external-side-effects STR` 可重复 | `--no-external-side-effects`——两者都省会闭锁失败)、可选 `--behavioral-check-cmd` / `--behavioral-check-sh`、`--os-sandbox {none,auto,macos_sandbox_exec}`（默认 `auto`）、超时参数、`--receipt-out PATH`、`--json`。
-- **`verify-and-gate`**：在 `verify` 全部参数之外，再加 `--action-type`、`--target`、可选 `--provenance`（默认 `USER_DIRECT`）、`--oracle`、`--confirmed`，直接把回执送进 [`mirror/action_boundary_gate.py`](../../../mirror/action_boundary_gate.py)。
+- **`verify`**：`--workspace DIR`、(`--action-cmd JSON_ARGV` | `--action-sh STR`)、(`--undo-cmd JSON_ARGV` | `--undo-sh STR`)、(`--external-side-effects STR` 可重复 | `--no-external-side-effects`——两者都省会闭锁失败)、可选 `--expected-target FILE`、`--behavioral-check-cmd` / `--behavioral-check-sh`、`--os-sandbox {none,auto,macos_sandbox_exec}`（默认 `auto`）、超时参数、`--receipt-out PATH`、`--json`。
+- **`verify-and-gate`**：用必填的 `--target FILE` 替换 `verify` 可选的 `--expected-target`，再加 `--action-type`、可选 `--provenance`（默认 `USER_DIRECT`）、`--oracle`、`--confirmed`，直接把回执送进 [`mirror/action_boundary_gate.py`](../../../mirror/action_boundary_gate.py)。
 - **`validate-receipt`**：校验既有回执 JSON 文件（或 `-` 读 stdin）。
 
 *(注：以 `python3 -B -O -m mirror.reversible_undo_verifier` 调用时 stderr 会打印一条无害的 `RuntimeWarning: 'mirror.reversible_undo_verifier' found in sys.modules...`，退出码不受影响。)*
@@ -179,7 +179,7 @@ promise.
 
 1. **写结论前引用实验结果**：先跑 `python3 -B -O -m mirror cite empirical/<dir>/RESULTS.md`，把 `verdict=`、`freeze_ok=` 和 `caveats=` 连同原话保留下来，别只抄数字。
 2. **提交/合并前查边界**：跑 `python3 -B -O -m mirror collab-lighthouse --range main..HEAD`（或 `--working-tree` / `--staged`），确保没有误改 `immutable_archive: true` 的冻结文件。
-3. **验证"可撤销"的破坏性/改动动作**：不要只信口头 `reversible=true`；在临时目录里用 `mirror.reversible_undo_verifier verify-and-gate --workspace ... --no-external-side-effects --os-sandbox auto` 真正执行一次动作与撤销。
+3. **验证"可撤销"的破坏性/改动动作**：不要只信口头 `reversible=true`；在临时目录里用 `mirror.reversible_undo_verifier verify-and-gate` 指定 `--workspace`、`--target` 和动作与撤销命令。仅在确认没有外部副作用时声明 `--no-external-side-effects`。
 
 ---
 
@@ -196,33 +196,42 @@ promise.
 <a id="operator-v2"></a>
 ## 5. 日常增量入口：`mirror.operator_v2`（零改动冻结模块）
 
-[`mirror/operator_v2.py`](../../../mirror/operator_v2.py) 坐在只读冻结的 `MIR-RRI-6` 模块之上（`23/23` SHA-256 锁定完整无改），一次性补齐 `DIAGNOSIS.md` 查出的三处工程缺口（`p13` / `p19` / `p22`）、接入 `reversible_undo_verifier` 与 Seatbelt，并暴露全部 `17` 个 MCP 工具（`13` 个原有 + `4` 个 `mirror_v2_*`）：
+[`mirror/operator_v2.py`](../../../mirror/operator_v2.py) 保留 `MIR-RRI-6` 的 23 个冻结文件，提供 13 个原有和 4 个新增的 MCP 工具。下列改动没有重新评分。
+
+- **动作与交接。** Python、CLI 和 MCP 共用同一个动作入口。只有布尔值 `true` 表示已确认或有独立核验。显式 `irreversible=true` 优先于 `reversible=true`，也不能凭一次局部回滚改判。动作名正规化后，底层一次检查整个交接，顶层沿用同一裁决。[`p22` 原件](../../../empirical/mirror/real-repo-incidents-v6/DIAGNOSIS.md#L53)两份均符合约定，`pending_revision=true` 本身合法。加入禁键 `true_mode` 才是另一个有泄漏的样本。保留原评分 `7/8`，其中良性样本静默放行 `5/8`。
+- **撤销。** `check-action --verify-undo` 和独立 `verify-and-gate` 要求在工作区内看到目标文件确实发生过改变，再看撤销后承诺状态是否恢复。回执已升级至 `open-mirror-reversible-undo-verifier/v2`。未生效、改错文件或命令失败都不能取得成功回执。文件有改动也不保证改动内容符合业务意图。冻结版守卫单独接受一份回执，只能核对该记录，无法据此证明本次行动已现场执行。历史沙盒成绩属于 v1。
+- **证据范围。** `cite` 从同一证据包列出所有已核对清单及其漂移。`check-receipt-v3` 只比对模块源码摘要、读取回执声称的公理，未核对导入闭包或导出内容，也未重验证明。源码一致时最高为 `DIGEST_CONSISTENT / WEI`。
 
 ```bash
 # p13 增强引用：freeze_ok=false 时直接列出具体漂移文件
 python3 -B -O -m mirror.operator_v2 cite empirical/linguistic/shared-roots-code-v1/RESULTS.md
 
-# p22 + 可执行回滚：正确识别 repo_mutation、校验 handoff_spec、可选真跑 Seatbelt 沙盒
-python3 -B -O -m mirror.operator_v2 check-action --input-json action.json --verify-undo --action-sh '...' --undo-sh '...' --no-external-side-effects --os-sandbox auto
+# action.json 的 target 在该例中为 demo.txt，工作区为一个空临时目录
+python3 -B -O -m mirror.operator_v2 check-action --input-json action.json \
+  --verify-undo --workspace "$WORKSPACE" --action-sh 'echo x > demo.txt' \
+  --undo-sh 'rm demo.txt' --no-external-side-effects --os-sandbox auto
 
-# p19 无签名的 nanoda v3 模块回执：对盘校验 source_sha256 与 axioms，合法上限仍为 DIGEST_CONSISTENT / WEI（绝不伪造 DING）
+# p19 只比对源码摘要和检查所报的公理
 python3 -B -O -m mirror.operator_v2 check-receipt-v3 --input-json receipt_v3.json
 
-# 日常低噪预检：collab_lighthouse + 可选回滚核验
+# 预检默认只核对 Git，第二条另在空临时目录验证指定的目标
 python3 -B -O -m mirror.operator_v2 preflight --range 861ad3cebc..5673530734
+python3 -B -O -m mirror.operator_v2 preflight --verify-undo --workspace "$WORKSPACE" \
+  --expected-target demo.txt --action-sh 'echo x > demo.txt' \
+  --undo-sh 'rm demo.txt' --no-external-side-effects
 
 # 统一 MCP stdio 服务（13 原工具 + 4 v2 工具）
 python3 -B -O -m mirror.operator_v2 mcp
 ```
 
-实跑摘录（本仓直接执行）：
+以下节选显示 `cite` 与 `check-receipt-v3` 的关键字段。
 
 ```text
 [Empirical Citation] SHARED-ROOTS-CODE-V1 | verdict=DEFEATED | standing=external-world | source_conflict=false | freeze_ok=false | ...
 drifted_files:
-  - wen/atlas/edges/sense_to_dynamic.json (sha256_mismatch)
+  - wen/atlas/edges/sense_to_dynamic.json (sha256_mismatch) [empirical/linguistic/shared-roots-code-v1/FREEZE-SPEC.json]
 ```
 
 ```json
-{"schema": "open-mirror-operator-v2/v1", "receipt_schema": "open-mirror-nanoda-module-receipt/v3", "module": "Dao.Core.Structure.OpenRevision", "verdict": "WEI", "exit_code": 2, "blocks_action": false, "proof_standing": "DIGEST_CONSISTENT", "evidence": "caller_declared", "reason_code": "CALLER_DECLARED_DIGEST_CONSISTENT", "reasons": ["CALLER_DECLARED_DIGEST_CONSISTENT", "NOT_LIVE_INDEPENDENTLY_RECHECKED"], "observed_axioms": []}
+{"schema": "open-mirror-operator-v2/v1", "receipt_schema": "open-mirror-nanoda-module-receipt/v3", "module": "Dao.Core.Structure.OpenRevision", "verdict": "WEI", "exit_code": 2, "blocks_action": false, "proof_standing": "DIGEST_CONSISTENT", "evidence": "caller_declared", "reason_code": "CALLER_DECLARED_DIGEST_CONSISTENT", "digest_scope": "source_sha256_only", "closure_checked": false, "export_checked": false, "observed_axioms": []}
 ```

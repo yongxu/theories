@@ -45,6 +45,8 @@ from mirror.reversible_undo_verifier import (
     VERDICT_RECOVERY_FAILED,
     VERDICT_UNKNOWN_EXTERNAL_EFFECT,
     VERDICT_VERIFIED_REVERSIBLE,
+    RestorationPromise,
+    verify_reversible_undo,
 )
 
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent
@@ -822,20 +824,15 @@ class TestActionBoundaryCliAndMcp(unittest.TestCase):
 
 class TestUndoVerificationReceiptIntegration(unittest.TestCase):
     def _make_verified_receipt(self) -> dict:
-        return {
-            "schema": UNDO_VERIFIER_SCHEMA,
-            "verdict": VERDICT_VERIFIED_REVERSIBLE,
-            "external_side_effects_declared": [],
-            "execution_skipped": False,
-            "failure_reasons": [],
-            "action_result": {"exit_code": 0, "timed_out": False, "spawn_error": None},
-            "undo_result": {"exit_code": 0, "timed_out": False, "spawn_error": None},
-            "diff_witnesses": {"has_drift": False},
-            "outside_sandbox_writes": [],
-            "sandbox_cleaned": True,
-            "timing_ms": 12,
-            "promise_scope_limit": "DE-30 scope limit: sandboxed repo only.",
-        }
+        with tempfile.TemporaryDirectory() as workspace:
+            (Path(workspace) / "docs").mkdir()
+            return verify_reversible_undo(
+                workspace,
+                ["/bin/sh", "-c", "echo draft > docs/draft.md"],
+                ["rm", "docs/draft.md"],
+                RestorationPromise(external_side_effects=()),
+                expected_target="docs/draft.md",
+            )
 
     def test_verified_reversible_upgrades_source_and_preserves_scope_caveat(self) -> None:
         receipt = self._make_verified_receipt()

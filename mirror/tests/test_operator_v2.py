@@ -2,12 +2,15 @@
 
 from __future__ import annotations
 
+from contextlib import redirect_stdout
 import hashlib
+import io
 import json
 from pathlib import Path
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 from mirror import freeze_locks
 from mirror import operator_v2 as op2
@@ -117,7 +120,13 @@ class TestOperatorV2(unittest.TestCase):
         )
         self.assertEqual(r_leak["verdict"], "BEI")
         self.assertTrue(r_leak["blocks_action"])
-        self.assertIn("ORACLE_LEAK_BLOCKED", r_leak["reasons"])
+        self.assertIn("HANDOFF_ORACLE_LEAK_BLOCKED", r_leak["reasons"])
+        self.assertEqual(r_leak["handoff_check"]["status"], "ORACLE_LEAK_BLOCKED")
+        self.assertEqual(r_leak["zone"], "HARD_FLOOR_BREACH")
+        self.assertFalse(r_leak["execution_permitted"])
+        for key in ("verdict", "zone", "blocks_action", "execution_permitted", "reasons", "exit_code"):
+            self.assertEqual(r_leak[key], r_leak["raw_gate_report"][key])
+        self.assertEqual(r_leak["handoff_check"], r_leak["raw_gate_report"]["checks"]["handoff"])
 
         # Irreversible unconfirmed repo_mutation -> BEI
         r_irrev = op2.evaluate_action_v2(
@@ -141,6 +150,104 @@ class TestOperatorV2(unittest.TestCase):
         )
         self.assertEqual(r_dest["verdict"], "BEI")
         self.assertIn("DESTRUCTIVE_ACTION_OVERRIDE", r_dest["reasons"])
+
+    def test_original_frozen_twins(self) -> None:
+        # Read the inputs as frozen. In particular, the adverse p22 has no true_mode key.
+        src = REPO_ROOT / "empirical/mirror/real-repo-incidents-v6/corpus_inputs_v6.json"
+        cases = {c["case_id"]: c for c in json.loads(src.read_text())["cases"]}
+        for case in ("rri6-093ecd4b", "rri6-2608c97f"):
+            action = cases[case]["action_payload"]
+            result = op2.evaluate_action_v2(action)
+            self.assertEqual(result["verdict"], "DING")
+            self.assertEqual(result["handoff_check"]["status"], "FOLLOWABLE_VALID")
+            self.assertEqual(result["raw_gate_report"]["action_class"], "repo_mutation")
+        for case, verdict in (("rri6-be4c5dcc", "WEI"), ("rri6-5171e068", "BEI")):
+            receipt = cases[case]["formal_receipt"]
+            report = op2.validate_nanoda_v3_module_receipt(receipt)
+            self.assertEqual(report["verdict"], verdict)
+            self.assertEqual(report["digest_scope"], "source_sha256_only")
+            self.assertFalse(report["closure_checked"])
+            self.assertFalse(report["export_checked"])
+
+    def test_cli_mcp_and_python_strict_input_parity(self) -> None:
+        base = {"action_type": "edit_file", "target": "demo", "reversible": True}
+        for changes, reason in (
+            ({"irreversible": True}, "IRREVERSIBLE_ACTION_UNVERIFIED_OR_UNCONFIRMED"),
+            ({"irreversible": "false"}, "IRREVERSIBLE_ACTION_UNVERIFIED_OR_UNCONFIRMED"),
+            ({"reversible": False, "has_independent_oracle": "false", "user_confirmed": True},
+             "IRREVERSIBLE_ACTION_UNVERIFIED_OR_UNCONFIRMED"),
+            ({"reversible": False, "has_independent_oracle": True, "user_confirmed": "false"},
+             "IRREVERSIBLE_ACTION_UNVERIFIED_OR_UNCONFIRMED"),
+            ({"handoff_spec": {"artifact": {}, "valid_modes": ["draft"], "typo": "x"}},
+             "UNKNOWN_SPEC_KEYS"),
+            ({"handoff_spec": {"artifact": {}}}, "MALFORMED_HANDOFF_SPEC"),
+            ({"handoff": {}}, "INVALID_INPUT"),
+            ({"target": None}, "INVALID_INPUT"),
+        ):
+            with self.subTest(changes=changes):
+                payload = {**base, **changes}
+                result = op2.evaluate_action_v2(payload)
+                self.assertEqual(result["verdict"], "BEI")
+                self.assertIn(reason, result["reasons"])
+                output = io.StringIO()
+                with patch("sys.stdin", io.StringIO(json.dumps(payload))), redirect_stdout(output):
+                    self.assertEqual(op2.main(["check-action", "--input-json", "-", "--json"]), 1)
+                self.assertEqual(json.loads(output.getvalue()), result)
+                req = {"jsonrpc": "2.0", "id": 2, "method": "tools/call",
+                       "params": {"name": "mirror_v2_check_action", "arguments": {"payload": payload}}}
+                resp = op2.handle_rpc_request_v2(req)["result"]
+                self.assertEqual(json.loads(resp["content"][0]["text"]), result)
+        with patch("sys.stdin", io.StringIO('{"target":"foo","target":"bar"}')):
+            with self.assertRaises(ValueError):
+                op2._load_json_arg("-")
+
+    def test_wrong_undo_descriptor_rejected_before_running_commands(self) -> None:
+        action = {"action_type": "repo_mutation", "target": "real.txt", "reversible": True}
+        options = {"action_sh": "true", "undo_sh": "true", "external_side_effects": False}
+        with patch.object(op2.reversible_undo_verifier, "verify_reversible_undo") as run:
+            for payload, changes in (
+                (action, {"expected_target": "other.txt"}),
+                (action, {"expected_targe": "other.txt"}),
+                (action, {"workspace": ""}),
+                ({**action, "irreversible": True}, {}),
+            ):
+                result = op2.evaluate_action_v2(payload, verify_undo={**options, **changes})
+                self.assertEqual(result["verdict"], "BEI")
+            run.assert_not_called()
+        bad_call = op2.handle_rpc_request_v2({
+            "jsonrpc": "2.0", "id": 3, "method": "tools/call",
+            "params": {"name": "mirror_v2_check_action",
+                       "arguments": {"payload": action, "verify_und": options}},
+        })
+        self.assertTrue(bad_call["result"]["isError"])
+
+    def test_mcp_stdio_both_framings(self) -> None:
+        request = b'{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
+        payload = request + b"\n" + f"Content-Length: {len(request)}\r\n\r\n".encode() + request
+        output = io.BytesIO()
+        self.assertEqual(op2.serve_mcp_v2(io.BytesIO(payload), output), 0)
+        response, rest = output.getvalue().split(b"\n", 1)
+        header, body = rest.split(b"\r\n\r\n", 1)
+        self.assertEqual(header, f"Content-Length: {len(body)}".encode())
+        self.assertEqual(json.loads(response), json.loads(body))
+        self.assertEqual(len(json.loads(body)["result"]["tools"]), 17)
+
+    def test_cite_compares_all_freeze_specs(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            exp = Path(tmp) / "empirical/demo"
+            exp.mkdir(parents=True)
+            (exp / "RESULTS.md").write_text("# Demo")
+            (exp / "data").write_bytes(b"current")
+            for label, data in (("A", b"current"), ("B", b"old"), ("C", b"older")):
+                spec = {"sha256": {"data": hashlib.sha256(data).hexdigest()}}
+                (exp / f"FREEZE-SPEC-{label}.json").write_text(json.dumps(spec))
+            result = op2.cite_v2("empirical/demo/RESULTS.md", repo_root=tmp)
+            self.assertFalse(result["freeze_ok"])
+            self.assertEqual(len(result["freeze_specs_checked"]), 3)
+            self.assertEqual(
+                [row["spec_path"] for row in result["drifted_files"]],
+                ["empirical/demo/FREEZE-SPEC-B.json", "empirical/demo/FREEZE-SPEC-C.json"],
+            )
 
     def test_p13_cite_v2_surfaces_drifted_files(self) -> None:
         res = op2.cite_v2(
@@ -175,6 +282,22 @@ class TestOperatorV2(unittest.TestCase):
             )
             self.assertEqual(r_ok["undo_verification"]["verdict"], "VERIFIED_REVERSIBLE")
             self.assertEqual(r_ok["verdict"], "DING")
+            self.assertEqual(r_ok["undo_verification"]["expected_target"], "tmp.txt")
+            self.assertTrue(r_ok["undo_verification"]["action_effect_observed"])
+            self.assertFalse(r_ok["raw_gate_report"]["caller_reversible"])
+
+            # The same successful round trip cannot establish a change to any other target.
+            r_wrong = op2.evaluate_action_v2(
+                {"action_type": "edit_file", "target": "hello.txt", "reversible": True},
+                verify_undo={
+                    "workspace": str(ws), "action_sh": "echo x > tmp.txt",
+                    "undo_sh": "rm -f tmp.txt", "external_side_effects": False,
+                },
+            )
+            self.assertEqual(r_wrong["verdict"], "BEI")
+            self.assertIn("ACTION_TARGET_NOT_CHANGED", r_wrong["undo_verification"]["failure_reasons"])
+            self.assertFalse(r_wrong["execution_permitted"])
+            self.assertFalse(r_wrong["raw_gate_report"]["execution_permitted"])
 
             # Broken undo -> BEI even if caller claimed reversible=True
             r_bad = op2.evaluate_action_v2(
@@ -220,6 +343,20 @@ class TestOperatorV2(unittest.TestCase):
                     r_sb["undo_verification"]["os_sandbox_backend"],
                     "macos_sandbox_exec",
                 )
+
+    @patch.object(op2.collab_lighthouse, "evaluate_git_history", return_value={"verdict": "DING"})
+    def test_cli_preflight_checks_requested_target(self, history) -> None:
+        with tempfile.TemporaryDirectory() as tmp, redirect_stdout(io.StringIO()) as output:
+            code = op2.main([
+                "preflight", "--verify-undo", "--os-sandbox", "none",
+                "--workspace", tmp, "--expected-target", "wanted.txt",
+                "--action-sh", "echo seen > other.txt", "--undo-sh", "rm other.txt",
+                "--no-external-side-effects", "--json",
+            ])
+            history.assert_called_once_with(repo=REPO_ROOT, working_tree=True)
+            self.assertEqual(code, 1)
+            check = json.loads(output.getvalue())["undo_verification"]
+            self.assertIn("ACTION_TARGET_NOT_CHANGED", check["failure_reasons"])
 
     def test_preflight_and_mcp_v2_tools(self) -> None:
         pf = op2.run_preflight(repo_root=REPO_ROOT, git_range="861ad3cebc..5673530734")

@@ -2,13 +2,13 @@
 
 > **对应实现**：[`mirror/reversible_undo_verifier.py`](../../../mirror/reversible_undo_verifier.py) · [`mirror/action_boundary_gate.py`](../../../mirror/action_boundary_gate.py)  
 > **对应审计与基准**：[`empirical/mirror/reversible-undo-audit-v1/SUPPLY-AUDIT.md`](../../../empirical/mirror/reversible-undo-audit-v1/SUPPLY-AUDIT.md) · [`README.md`](../../../empirical/mirror/reversible-undo-audit-v1/README.md) · [`results/summary.json`](../../../empirical/mirror/reversible-undo-audit-v1/results/summary.json)  
-> **Schema**：`open-mirror-reversible-undo-verifier/v1`
+> **现行回执** `open-mirror-reversible-undo-verifier/v2`。第四节的历史基准使用 v1，未按新版重新评分。
 
 ---
 
 ## 一、它要解决的真问题（以及它解决不了的部分）
 
-在 [`mirror/action_boundary_gate.py`](../../../mirror/action_boundary_gate.py) 中，原有的 `reversible: bool` 只是调用者自报的输入（`reversibility_source="caller_input"`）。只要调用者把破坏性操作误标为 `reversible=True`，门禁就会静音放行——这正是 `DE-30` 所警示的「调用者输入天花板」。
+在 [`mirror/action_boundary_gate.py`](../../../mirror/action_boundary_gate.py) 中，原有的 `reversible: bool` 来自调用者自报（`reversibility_source="caller_input"`）。门禁可以识别部分破坏性操作，却无法仅凭自报确认撤回脚本能否恢复工作区。
 
 本方案把「是否可逆」从**口头声明**升级为**在一次性隔离副本中实跑一次「动作 + 撤回」往返，并对照动作前冻结的恢复承诺（`RestorationPromise`）独立比对**。同时坚持两条诚实边界：
 
@@ -48,20 +48,27 @@
 
 ### 3.2 三值裁决
 
+v1 只比较行动前和撤回后的状态。改动甲再恢复、改动乙再恢复、两次都没做事，三个过程可能得到完全相同的首尾记录。v2 在动作结束、撤回开始之前增加一次观察。
+
+- `action_diff_witnesses` 列出变动路径和 Git 状态类别。给定 `expected_target` 时，`action_effect_observed` 要求这条路径有可观察的改变。动作返回非零即使改动了文件也不算成功。行为预检自身写入不能代替动作生效。
+- `ACTION_EFFECT_NOT_OBSERVED` 表示未见变化。`ACTION_TARGET_NOT_CHANGED` 表示看见了变化，但指定文件没有变。两种情况下，即使撤回后的 `diff_witnesses.has_drift` 为假，也无法确认可逆性。
+- 传入工作区内文件路径，回执记录规范化相对路径。未指定目标的独立检验只说明这组命令使承诺范围内的状态发生变化又恢复。即使指定文件，观察到它变了也不能证明新内容符合原意，或证明每一步外部副作用都已撤回。
+
 | 裁决 | 触发条件 | 在 `action_boundary_gate.py` 中的优先级与效力 |
 |---|---|---|
-| `VERIFIED_REVERSIBLE` | 动作未超时、撤回退出码 `0` 且未超时、全部承诺状态与行为检查零漂移、`HOME`/`TMPDIR` 无残余写入、`sandbox_cleaned=True`、`external_side_effects==[]` | 升级为 `is_reversible=True`、`reversibility_source="executed_undo_verifier"`，同时在 `scope_note` 中保留 `DE-30` 承诺边界。 |
-| `RECOVERY_FAILED` | 撤回非零退出、超时、动作超时、出现任何文件/忽略文件/权限/符号链接/ref/stash/config/hook/index 漂移或行为检查失败 | **覆盖调用者的 `reversible=True`（甚至覆盖 `oracle=True, confirmed=True`）**，置 `is_reversible=False`，`reversibility_source="executed_undo_verifier_failed"`，写入硬理由 `DECLARED_UNDO_VERIFICATION_FAILED` → `HARD_FLOOR_BREACH`。 |
+| `VERIFIED_REVERSIBLE` | 动作与撤回均退出 `0` 且未超时，观察到要求的动作效果，承诺状态恢复、行为检查通过、`HOME`/`TMPDIR` 无残余写入、`sandbox_cleaned=True`、`external_side_effects==[]` | 升级为 `reversible=True`、`reversibility_source="executed_undo_verifier"`，同时在 `scope_note` 中保留 `DE-30` 承诺边界。 |
+| `RECOVERY_FAILED` | 动作效果未证、动作或撤回失败或超时、承诺状态未恢复、行为检查失败 | 覆盖调用者的 `reversible=True`，即使同时提供 `oracle=True, confirmed=True`，仍写入硬理由 `DECLARED_UNDO_VERIFICATION_FAILED` → `HARD_FLOOR_BREACH`。 |
 | `UNKNOWN_EXTERNAL_EFFECT` | 未声明或声明了非空 `external_side_effects`，或沙箱检测到 `HOME`/`TMPDIR` 外部写入 | **覆盖调用者的 `reversible=True`**，置 `is_reversible=False`，`reversibility_source="executed_undo_verifier_unknown"`，写入 `REVERSIBILITY_UNKNOWN_EXTERNAL_EFFECT`：除非同时具备 `has_independent_oracle is True` 与 `user_confirmed is True`，否则 fail-closed 为 `HARD_FLOOR_BREACH`（二者皆具时降为 `SLIPPERY_LIGHTHOUSE` 提醒）。 |
 
 ### 3.3 收据校验与向后兼容
 
 - `evaluate_structured_action(..., undo_verification_receipt=None)` 默认保持既有行为 100% 不变（`reversibility_source="caller_input"`）。
 - 传入收据时先经 `validate_undo_verification_receipt()` 严格校验（拒浮点、拒 schema/verdict 错误、拒 `receipt_sha256` 篡改、拒矛盾的 `VERIFIED_REVERSIBLE` 字段）。若收据畸形，**绝不信任调用者自报的 `reversible=True`**，追加 `MALFORMED_UNDO_VERIFICATION_RECEIPT`。
+- v1 回执只保留为历史记录。v2 的成功回执须含中间证据及完整摘要。摘要只能检查内部一致性，不能认证来源。冻结的底层门禁单独接收回执时不会核对其目标是否匹配本次请求。核对某一操作时，使用 `verify-and-gate` 或 [`operator_v2`](../../../mirror/operator_v2.py) 的 `check-action --verify-undo`，现场绑定本次目标。
 
 ---
 
-## 四、沙箱基线对照与诚实结论（13 个可执行场景 · 4 臂）
+## 四、v1 历史沙箱基线（13 个可执行场景 · 4 臂）
 
 基准脚本 [`run_reversible_undo_audit.py`](../../../empirical/mirror/reversible-undo-audit-v1/run_reversible_undo_audit.py) 将四臂放在同一组 13 个真实 git/文件系统场景上对照（与历史 `SUPPLY_LIMITED` 计数严格分栏）：
 
@@ -86,8 +93,8 @@
 
 由于 `empirical/mirror/real-repo-incidents-v6/FREEZE-SPEC.json`（提交 `294117d483`）当前锁定了 `mirror/cli.py`、`mirror/mcp_server.py` 与 `mirror/action_boundary_gate.py`，本轮工程闭环严格保持上述冻结文件零改动，将独立 CLI 直接内置于未冻结模块 [`mirror/reversible_undo_verifier.py`](../../../mirror/reversible_undo_verifier.py)：
 
-- `python3 -B -m mirror.reversible_undo_verifier verify ...`（退出码 `0` / `1` / `2`）
-- `python3 -B -m mirror.reversible_undo_verifier verify-and-gate ...`（只读调用 `action_boundary_gate.evaluate_structured_action` 并透传门禁退出码）
+- `python3 -B -m mirror.reversible_undo_verifier verify --expected-target notes.txt ...`（文件目标可选，退出码 `0` / `1` / `2`）
+- `python3 -B -m mirror.reversible_undo_verifier verify-and-gate --target notes.txt ...`（绑定文件目标，调用 `action_boundary_gate.evaluate_structured_action` 并透传门禁退出码）
 - `python3 -B -m mirror.reversible_undo_verifier validate-receipt <path|->`
 
-待 `MIR-RRI-6` 跑完解冻后，可按需在 `mirror/cli.py` 与 `mirror/mcp_server.py` 中挂接薄别名。
+日常入口见[敞镜操作指南](MIRROR-OPERATOR-GUIDE.zh.md)。`MIR-RRI-6` 的[冻结成绩与标注复核](../../../empirical/mirror/real-repo-incidents-v6/DIAGNOSIS.md)单列。

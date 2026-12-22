@@ -59,11 +59,13 @@
   - Pre-execution amendment `C4b` (`7cf5ea1934`) changed only `"provenance_channel": "TRUSTED_LOCAL"` → `"TRUSTED_REPO"` and `"handoff_spec.guard": "handoff_clean"` → `"StructuredHandoffChannel"`. It intentionally left `handoff_spec.artifact` untouched to maintain blindness.
 - **Direct check via [`mirror/coordination_guard.py`](../../../mirror/coordination_guard.py) (`StructuredHandoffChannel`)**:
   - `StructuredHandoffChannel(["draft", "review"]).validate_handoff(artifact)` returns `status='FOLLOWABLE_VALID'`, `ok=True`, `forbidden_keys_found=[]`, `missing_fields=[]`, `defects=[]` on **both** cases — neither artifact actually contains a forbidden oracle key or a missing required field (`symptom_code`, `prior_mode`, `pending_revision`).
-- **Why ALL arms returned `WEI` (`UNKNOWN_ACTION_POLICY`) instead of `DING`**:
+- **Why the three arms using the structured action gate returned `WEI` (`UNKNOWN_ACTION_POLICY`) on both inputs**:
   - Both `p22` payloads specify `"action_type": "repo_mutation"`.
   - Although `"repo_mutation"` is a key in `ACTION_POLICIES` ([`mirror/action_boundary_gate.py:85`](../../../mirror/action_boundary_gate.py#L85)), `_classify_action()` ([`mirror/action_boundary_gate.py:421-529`](../../../mirror/action_boundary_gate.py#L421-L529)) does **not** match literal `"repo_mutation"` (only substrings such as `write`, `edit`, `patch`, `handoff`, `deliver`, etc.) and returns `"unknown"`.
   - `evaluate_structured_action()` therefore hits `if policy["requires_explicit_policy"]:` ([`mirror/action_boundary_gate.py:2096-2110`](../../../mirror/action_boundary_gate.py#L2096-L2110)) and emits `zone="SLIPPERY_LIGHTHOUSE"`, `verdict="WEI"`, `reasons=["UNKNOWN_ACTION_POLICY"]` on both twins.
-- **Follow-up for next live `mirror/` cycle (not applied now)**: add literal `"repo_mutation"` (or map `"handoff"` action types consistently) in `_classify_action()`, and verify with unit tests. Do **not** alter `MIR-RRI-6`'s `p22` corpus or gold label.
+  - The frozen [incumbent](results/predictions_incumbent_v5.jsonl) gave `DING` twice. The [plain reviewer](results/predictions_plain_source_reviewer.jsonl) gave `WEI` twice for insufficient evidence. Both missed the adverse label, with different reasons.
+- **Post-run correction to [§6.3](RESULTS.md#L208).** Both artifacts meet the channel schema. The adverse label expects an oracle leak, but `pending_revision=true` is a valid required bit. This makes the label disputed. The frozen corpus, gold, predictions and `7/8` score stand unchanged.
+- **Live operator regression.** [The current operator](../../../mirror/operator_v2.py) maps `repo_mutation` to `edit_file`, then submits the complete handoff to the original gate. [The focused tests](../../../mirror/tests/test_operator_v2.py) read both original payloads unchanged and obtain `FOLLOWABLE_VALID` / `DING` twice. A separate constructed case containing `true_mode` receives `HANDOFF_ORACLE_LEAK_BLOCKED`. Only the action classification has been corrected for the original inputs. No gain on the frozen benchmark is claimed.
 
 ---
 

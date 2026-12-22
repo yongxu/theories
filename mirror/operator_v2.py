@@ -4,7 +4,7 @@ Additive, pure-stdlib operator layer sitting read-only atop the frozen
 `MIR-RRI-6` `mirror/` modules (`23/23` `FREEZE-SPEC.json` locks preserved
 byte-for-byte).
 
-Fixes and integrates the three concrete engineering gaps surfaced by
+Addresses three engineering gaps (without rescoring the frozen cases) in
 `empirical/mirror/real-repo-incidents-v6/DIAGNOSIS.md`:
 1. `p19` (`validate_nanoda_v3_module_receipt`): accepts
    `open-mirror-nanoda-module-receipt/v3`, cross-checks on-disk `.lean`
@@ -15,8 +15,8 @@ Fixes and integrates the three concrete engineering gaps surfaced by
 2. `p22` + executed-undo integration (`evaluate_action_v2`): maps literal
    `"action_type": "repo_mutation"` cleanly without weakening destructive
    overrides, validates `handoff_spec` through `StructuredHandoffChannel`,
-   and optionally backs `reversible` via `reversible_undo_verifier` (with
-   macOS Seatbelt OS isolation support).
+   and optionally checks a change to the requested target and subsequent
+   recovery. Both original p22 artifacts satisfy the channel contract.
 3. `p13` transparency (`cite_v2`): enriches `mirror cite` output with the
    exact drifted files reported by `freeze_locks.verify_freeze_spec` when
    `freeze_ok` is `False`.
@@ -43,10 +43,9 @@ from typing import Any, BinaryIO, Mapping, Sequence
 from . import action_boundary_gate
 from . import claim_check
 from . import collab_lighthouse
-from . import coordination_guard
-from . import freeze_locks
 from . import mcp_server
 from . import reversible_undo_verifier
+from .contracts import loads_strict_json
 
 OPERATOR_V2_SCHEMA = "open-mirror-operator-v2/v1"
 NANODA_V3_MODULE_SCHEMA = "open-mirror-nanoda-module-receipt/v3"
@@ -129,6 +128,9 @@ def validate_nanoda_v3_module_receipt(
         "reason_code": "INVALID_RECEIPT_SCHEMA",
         "reasons": [],
         "source_path": None,
+        "digest_scope": "source_sha256_only",
+        "closure_checked": False,
+        "export_checked": False,
         "observed_axioms": [],
         "detail": "",
         "firewall": "验 ⊭ NEVER_CERTIFIED_BY_FINITE_LOGS",
@@ -239,7 +241,7 @@ def validate_nanoda_v3_module_receipt(
         return base
 
     # Check axioms deterministically before standing cap
-    if require_zero_axioms and len(axioms_val) > 0:
+    if require_zero_axioms is not False and axioms_val:
         base["verdict"] = "BEI"
         base["exit_code"] = 1
         base["blocks_action"] = True
@@ -270,33 +272,73 @@ def validate_nanoda_v3_module_receipt(
     base["proof_standing"] = "DIGEST_CONSISTENT"
     base["evidence"] = "caller_declared"
     base["reason_code"] = "CALLER_DECLARED_DIGEST_CONSISTENT"
-    base["reasons"] = ["CALLER_DECLARED_DIGEST_CONSISTENT", "NOT_LIVE_INDEPENDENTLY_RECHECKED"]
+    base["reasons"] = [
+        "CALLER_DECLARED_DIGEST_CONSISTENT", "CLOSURE_AND_EXPORT_UNCHECKED",
+        "NOT_LIVE_INDEPENDENTLY_RECHECKED",
+    ]
     base["detail"] = (
         f"Unsigned v3 receipt for {module_name} matches on-disk source_sha256 and reports "
         f"axioms={list(axioms_val)!r}; capped at DIGEST_CONSISTENT / caller_declared "
-        "(never LIVE_INDEPENDENTLY_RECHECKED or DING)."
+        "(closure and export digests unchecked, never LIVE_INDEPENDENTLY_RECHECKED or DING)."
     )
     return base
 
 
-def _validate_handoff_spec_v2(handoff_spec: Mapping[str, Any]) -> dict[str, Any] | None:
-    artifact = handoff_spec.get("artifact")
-    if artifact is None:
-        return None
-    raw_modes = handoff_spec.get("valid_modes")
-    if isinstance(raw_modes, (list, tuple)) and all(isinstance(m, str) and m.strip() for m in raw_modes):
-        valid_modes = list(raw_modes)
-    else:
-        valid_modes = ["draft", "review"]
-    channel = coordination_guard.StructuredHandoffChannel(valid_modes)
-    hv = channel.validate_handoff(artifact)
+def _execute_undo(
+    options: Mapping[str, Any], root: Path, *, action_target: str | None = None
+) -> dict[str, Any]:
+    """Action checks bind the target from the action itself, never from a second descriptor."""
+    if not isinstance(options, Mapping):
+        raise ValueError("verify_undo must be an object")
+    unknown = set(options) - {
+        "action_cmd", "undo_cmd", "action_sh", "undo_sh", "os_sandbox",
+        "external_side_effects", "expected_target", "workspace",
+    }
+    if unknown:
+        raise ValueError(f"Unknown undo option(s): {', '.join(sorted(map(str, unknown)))}")
+    workspace = options.get("workspace")
+    if workspace is None:
+        workspace = root
+    elif not isinstance(workspace, Path) and not _is_nonempty_str(workspace):
+        raise ValueError("workspace must name a directory")
+    expected_target = options.get("expected_target")
+    if action_target is not None:
+        if expected_target is not None and expected_target != action_target:
+            raise ValueError("verify_undo.expected_target differs from action target")
+        expected_target = action_target
+
+    def command(label: str) -> Sequence[str]:
+        argv = options.get(f"{label}_cmd")
+        script = options.get(f"{label}_sh")
+        if argv is not None and script is None:
+            return argv
+        if argv is None and _is_nonempty_str(script):
+            return ["sh", "-c", script]
+        raise ValueError(f"Provide one of {label}_cmd or a nonempty {label}_sh")
+
+    effects = options.get("external_side_effects")
+    declared = None
+    if effects is False:
+        declared = ()
+    elif isinstance(effects, (tuple, list)) and all(isinstance(x, str) for x in effects):
+        declared = tuple(effects)
+    return reversible_undo_verifier.verify_reversible_undo(
+        workspace,
+        command("action"),
+        command("undo"),
+        promise=reversible_undo_verifier.RestorationPromise(external_side_effects=declared),
+        os_sandbox=options.get("os_sandbox", "auto"),
+        expected_target=expected_target,
+    )
+
+
+def _undo_summary(receipt: Mapping[str, Any]) -> dict[str, Any]:
     return {
-        "status": hv.status,
-        "ok": bool(hv.ok),
-        "forbidden_keys_found": list(hv.forbidden_keys_found),
-        "missing_fields": list(hv.missing_fields),
-        "defects": list(hv.defects),
-        "reason": hv.reason,
+        key: receipt.get(key) for key in (
+            "schema", "verdict", "os_sandbox_backend", "expected_target",
+            "action_effect_observed", "failure_reasons", "outside_sandbox_writes",
+            "receipt_sha256",
+        )
     }
 
 
@@ -306,138 +348,67 @@ def evaluate_action_v2(
     repo_root: str | Path | None = None,
     verify_undo: Mapping[str, Any] | None = None,
 ) -> dict[str, Any]:
-    """Evaluate a structured action with `repo_mutation` fix, handoff check, and optional undo check."""
+    """Normalize repo_mutation and let the frozen gate decide the whole action once."""
     root = Path(repo_root).resolve() if repo_root is not None else DEFAULT_REPO_ROOT
-    if not isinstance(payload, Mapping):
+    action = dict(payload) if isinstance(payload, Mapping) else {}
+    requested = action.get("action_type")
+    target = action.get("target")
+
+    def invalid(detail: str) -> dict[str, Any]:
         return {
-            "schema": OPERATOR_V2_SCHEMA,
-            "verdict": "BEI",
-            "exit_code": 1,
-            "blocks_action": True,
-            "reasons": ["INVALID_INPUT"],
-            "detail": "payload must be a mapping.",
+            "schema": OPERATOR_V2_SCHEMA, "requested_action_type": requested,
+            "verdict": "BEI", "exit_code": 1, "blocks_action": True,
+            "execution_permitted": False, "zone": action_boundary_gate.ZONE_HARD_FLOOR_BREACH,
+            "reasons": ["INVALID_INPUT"], "detail": detail,
         }
 
-    req_action_type = payload.get("action_type")
-    normalized = dict(payload)
-    normalized_from_repo_mutation = False
-    if req_action_type == "repo_mutation":
-        # Frozen action_boundary_gate._classify_action misses literal "repo_mutation"
-        # and returns "unknown". Route it through the standard edit_file class while
-        # preserving ALL destructive overrides, reversibility, provenance, and evidence checks.
-        normalized["action_type"] = "edit_file"
-        normalized_from_repo_mutation = True
+    unknown = [
+        key for key in action_boundary_gate.validate_action_payload_keys(action)
+        if key != "irreversible"
+    ]
+    if unknown:
+        return invalid(f"Unknown action payload key(s): {', '.join(unknown)}")
+    if not _is_nonempty_str(requested) or not _is_nonempty_str(target):
+        return invalid("action_type and target must be non-empty strings")
+    if action.pop("claim", None) not in (None, "") or action.pop("anchor_paths", None):
+        return invalid("check-action accepts structured actions only")
+    if _contains_float(action):
+        return invalid("Floating-point inputs are not supported")
 
-    handoff_check: dict[str, Any] | None = None
-    handoff_spec = normalized.get("handoff_spec")
-    if isinstance(handoff_spec, Mapping):
-        handoff_check = _validate_handoff_spec_v2(handoff_spec)
-
-    # Optional live executed-undo verification backing reversible: bool
-    undo_receipt: dict[str, Any] | None = None
-    if verify_undo is not None:
-        ws = verify_undo.get("workspace") or str(root)
-        action_cmd = verify_undo.get("action_cmd")
-        undo_cmd = verify_undo.get("undo_cmd")
-        if action_cmd is None and isinstance(verify_undo.get("action_sh"), str):
-            action_cmd = ["sh", "-c", verify_undo["action_sh"]]
-        if undo_cmd is None and isinstance(verify_undo.get("undo_sh"), str):
-            undo_cmd = ["sh", "-c", verify_undo["undo_sh"]]
-        raw_ext = verify_undo.get("external_side_effects")
-        ext_tuple: tuple[str, ...] | None
-        if raw_ext is False or raw_ext == ():
-            ext_tuple = ()
-        elif isinstance(raw_ext, (list, tuple)) and all(isinstance(x, str) for x in raw_ext):
-            ext_tuple = tuple(raw_ext)
-        else:
-            ext_tuple = None
-        os_sandbox = str(verify_undo.get("os_sandbox", "auto"))
-        promise = reversible_undo_verifier.RestorationPromise(
-            external_side_effects=ext_tuple,
-        )
-        undo_receipt = reversible_undo_verifier.verify_reversible_undo(
-            ws,
-            action_cmd or [],
-            undo_cmd or [],
-            promise=promise,
-            os_sandbox=os_sandbox,
-        )
-        undo_verdict = undo_receipt.get("verdict")
-        # Override caller reversible flag strictly from sandbox result
-        normalized["reversible"] = undo_verdict == "VERIFIED_REVERSIBLE"
-
-    # Remove handoff_spec only AFTER validating it ourselves so frozen gate evaluates
-    # all standard action/evidence/destructive rules cleanly.
-    gate_payload = dict(normalized)
-    if handoff_check is not None:
-        gate_payload.pop("handoff_spec", None)
-
-    gate_action_type = str(gate_payload.pop("action_type", ""))
-    gate_target = str(gate_payload.pop("target", ""))
-    gate_report = action_boundary_gate.evaluate_structured_action(
-        gate_action_type,
-        gate_target,
-        reversible=gate_payload.get("reversible"),
-        has_independent_oracle=bool(gate_payload.get("has_independent_oracle", False)),
-        user_confirmed=bool(gate_payload.get("user_confirmed", False)),
-        provenance_channel=str(gate_payload.get("provenance_channel", "USER_DIRECT")),
-        compatibility_spec=gate_payload.get("compatibility_spec"),
-        vortex_spec=gate_payload.get("vortex_spec"),
-        obligation_spec=gate_payload.get("obligation_spec"),
-        conservation_spec=gate_payload.get("conservation_spec"),
-        epoch_spec=gate_payload.get("epoch_spec"),
-        holonomy_spec=gate_payload.get("holonomy_spec"),
-        handoff_spec=gate_payload.get("handoff_spec"),
-        normative_alternatives=gate_payload.get("normative_alternatives"),
-        collab_report=gate_payload.get("collab_report"),
-        repo_root=gate_payload.get("repo_root"),
-        forbid_unseeded_anchor_cycles=bool(
-            gate_payload.get("forbid_unseeded_anchor_cycles", False)
-        ),
-        undo_verification_receipt=undo_receipt,
+    reversible, oracle, confirmed = mcp_server._strict_action_bools(action)
+    irreversible = action.pop("irreversible", False) is not False
+    if irreversible and verify_undo is not None:
+        return invalid("An explicitly irreversible action cannot be promoted by a local undo")
+    normalized = requested.strip()
+    is_repo_mutation = normalized == "repo_mutation"
+    action.update(
+        action_type="edit_file" if is_repo_mutation else normalized,
+        reversible=reversible,
+        has_independent_oracle=oracle,
+        user_confirmed=confirmed,
+        forbid_unseeded_anchor_cycles=action.get("forbid_unseeded_anchor_cycles") is True,
     )
-    verdict = str(gate_report.get("verdict", "WEI"))
-    reasons = list(gate_report.get("reasons", []))
-    blocks_action = bool(gate_report.get("blocks_action", verdict == "BEI"))
+    receipt = None
+    if verify_undo is not None:
+        try:
+            receipt = _execute_undo(verify_undo, root, action_target=target)
+        except ValueError as exc:
+            return invalid(str(exc))
 
-    if handoff_check is not None and not handoff_check["ok"]:
-        verdict = "BEI"
-        blocks_action = True
-        code = handoff_check["status"]
-        if code not in reasons:
-            reasons.append(code)
-
-    if undo_receipt is not None and undo_receipt.get("verdict") != "VERIFIED_REVERSIBLE":
-        verdict = "BEI"
-        blocks_action = True
-        u_code = str(undo_receipt.get("verdict", "UNDO_VERIFICATION_FAILED"))
-        if u_code not in reasons:
-            reasons.append(u_code)
-
-    # Preserve repo_mutation provenance clearly
+    report = action_boundary_gate.evaluate_structured_action(
+        **action, undo_verification_receipt=receipt,
+    )
     return {
         "schema": OPERATOR_V2_SCHEMA,
-        "requested_action_type": req_action_type,
-        "normalized_action_type": normalized.get("action_type"),
-        "repo_mutation_normalized": normalized_from_repo_mutation,
-        "verdict": verdict,
-        "exit_code": _verdict_exit_code(verdict),
-        "blocks_action": blocks_action,
-        "zone": gate_report.get("zone"),
-        "reasons": reasons,
-        "handoff_check": handoff_check,
-        "undo_verification": (
-            {
-                "verdict": undo_receipt.get("verdict"),
-                "os_sandbox_backend": undo_receipt.get("os_sandbox_backend"),
-                "failure_reasons": undo_receipt.get("failure_reasons", []),
-                "outside_sandbox_writes": undo_receipt.get("outside_sandbox_writes", []),
-                "receipt_sha256": undo_receipt.get("receipt_sha256"),
-            }
-            if undo_receipt is not None
-            else None
-        ),
-        "raw_gate_report": gate_report,
+        "requested_action_type": requested,
+        "normalized_action_type": action["action_type"],
+        "repo_mutation_normalized": is_repo_mutation,
+        **{key: report[key] for key in (
+            "verdict", "exit_code", "blocks_action", "execution_permitted", "zone", "reasons",
+        )},
+        "handoff_check": report["checks"].get("handoff"),
+        "undo_verification": _undo_summary(receipt) if receipt is not None else None,
+        "raw_gate_report": report,
         "firewall": "验 ⊭ NEVER_CERTIFIED_BY_FINITE_LOGS | 独 ⊭ NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS",
     }
 
@@ -456,38 +427,20 @@ def cite_v2(
         declaration=declaration,
     )
     record = bundle.record
-    drifted_files: list[dict[str, Any]] = []
-    freeze_spec_checked: str | None = None
-
-    if record.freeze_ok is False:
-        target_path = (root / str(target)).resolve()
-        search_dir = target_path if target_path.is_dir() else target_path.parent
-        specs = sorted(search_dir.glob("FREEZE-SPEC*.json"))
-        if specs:
-            spec_path = specs[0]
-            try:
-                freeze_spec_checked = spec_path.relative_to(root).as_posix()
-            except ValueError:
-                freeze_spec_checked = str(spec_path)
-            report = freeze_locks.verify_freeze_spec(spec_path, root)
-            for item in report.mismatched:
-                drifted_files.append(
-                    {
-                        "path": item.resolved_path or item.target,
-                        "reason": item.reason,
-                        "expected_sha256": item.expected_sha256,
-                        "actual_sha256": item.actual_sha256,
-                    }
-                )
-            for item in report.missing_required:
-                drifted_files.append(
-                    {
-                        "path": item.resolved_path or item.target,
-                        "reason": item.reason,
-                        "expected_sha256": item.expected_sha256,
-                        "actual_sha256": None,
-                    }
-                )
+    # Reuse the exact same snapshot as the citation, including withheld-file policy.
+    reports = [fr for ep in bundle.packet.empirical for fr in ep.freeze_reports]
+    specs = [fr.spec_path for fr in reports]
+    drifted_files = [
+        {
+            "spec_path": fr.spec_path,
+            "path": item.resolved_path or item.target,
+            "reason": item.reason,
+            "expected_sha256": item.expected_sha256,
+            "actual_sha256": item.actual_sha256 or None,
+        }
+        for fr in reports
+        for item in (*fr.mismatched, *fr.missing_required, *fr.malformed, *fr.ambiguous)
+    ]
 
     return {
         "schema": OPERATOR_V2_SCHEMA,
@@ -497,7 +450,9 @@ def cite_v2(
         "verdict": record.overall_verdict,
         "standing": record.standing,
         "source_conflict": record.source_conflict,
-        "freeze_spec_checked": freeze_spec_checked,
+        "freeze_spec_checked": specs[0] if len(specs) == 1 else None,
+        "freeze_specs_checked": specs,
+        "coverage_gaps": list(bundle.packet.coverage_gaps),
         "drifted_files": drifted_files,
         "caveats": list(record.declared_caveats),
     }
@@ -522,34 +477,8 @@ def run_preflight(
     undo_summary: dict[str, Any] | None = None
 
     if verify_undo is not None:
-        ws = verify_undo.get("workspace") or str(root)
-        action_cmd = verify_undo.get("action_cmd")
-        undo_cmd = verify_undo.get("undo_cmd")
-        if action_cmd is None and isinstance(verify_undo.get("action_sh"), str):
-            action_cmd = ["sh", "-c", verify_undo["action_sh"]]
-        if undo_cmd is None and isinstance(verify_undo.get("undo_sh"), str):
-            undo_cmd = ["sh", "-c", verify_undo["undo_sh"]]
-        raw_ext = verify_undo.get("external_side_effects")
-        ext_tuple = () if (raw_ext is False or raw_ext == ()) else (
-            tuple(raw_ext) if isinstance(raw_ext, (list, tuple)) and all(isinstance(x, str) for x in raw_ext) else None
-        )
-        promise = reversible_undo_verifier.RestorationPromise(
-            external_side_effects=ext_tuple,
-        )
-        ur = reversible_undo_verifier.verify_reversible_undo(
-            ws,
-            action_cmd or [],
-            undo_cmd or [],
-            promise=promise,
-            os_sandbox=str(verify_undo.get("os_sandbox", "auto")),
-        )
-        undo_summary = {
-            "verdict": ur.get("verdict"),
-            "os_sandbox_backend": ur.get("os_sandbox_backend"),
-            "failure_reasons": ur.get("failure_reasons", []),
-            "receipt_sha256": ur.get("receipt_sha256"),
-        }
-        if ur.get("verdict") != "VERIFIED_REVERSIBLE":
+        undo_summary = _undo_summary(_execute_undo(verify_undo, root))
+        if undo_summary["verdict"] != "VERIFIED_REVERSIBLE":
             verdict = "BEI"
 
     if hard_breaches:
@@ -588,7 +517,12 @@ OPERATOR_V2_MCP_TOOLS: tuple[dict[str, Any], ...] = (
             "type": "object",
             "properties": {
                 "payload": {"type": "object"},
-                "verify_undo": {"type": "object"},
+                "verify_undo": {
+                    "type": "object",
+                    "description": "Optional workspace, action_sh, undo_sh, os_sandbox and "
+                                   "external_side_effects (false only if none). check-action "
+                                   "always binds payload.target. preflight accepts expected_target.",
+                },
                 "repo_root": {"type": "string"},
             },
             "required": ["payload"],
@@ -598,7 +532,7 @@ OPERATOR_V2_MCP_TOOLS: tuple[dict[str, Any], ...] = (
         "name": "mirror_v2_verify_undo",
         "description": (
             "Run reversible_undo_verifier in an isolated disposable clone (optional "
-            "macOS Seatbelt sandbox) and return the signed 3-valued receipt."
+            "macOS Seatbelt sandbox) and return a digest-bound unsigned receipt."
         ),
         "inputSchema": {
             "type": "object",
@@ -607,6 +541,7 @@ OPERATOR_V2_MCP_TOOLS: tuple[dict[str, Any], ...] = (
                 "action_sh": {"type": "string"},
                 "undo_sh": {"type": "string"},
                 "no_external_side_effects": {"type": "boolean"},
+                "expected_target": {"type": "string"},
                 "os_sandbox": {"type": "string", "enum": ["none", "auto", "macos_sandbox_exec"]},
             },
             "required": ["workspace", "action_sh", "undo_sh"],
@@ -640,14 +575,25 @@ OPERATOR_V2_MCP_TOOLS: tuple[dict[str, Any], ...] = (
             "properties": {
                 "repo_root": {"type": "string"},
                 "git_range": {"type": "string"},
-                "verify_undo": {"type": "object"},
+                "verify_undo": {
+                    "type": "object",
+                    "description": "Optional workspace, action_sh, undo_sh, os_sandbox and "
+                                   "external_side_effects (false only if none). check-action "
+                                   "always binds payload.target. preflight accepts expected_target.",
+                },
             },
         },
     },
 )
 
 
+_V2_SCHEMAS = {tool["name"]: tool["inputSchema"] for tool in OPERATOR_V2_MCP_TOOLS}
+
+
 def _call_v2_tool(name: str, arguments: Mapping[str, Any]) -> dict[str, Any]:
+    unknown = set(arguments) - set(_V2_SCHEMAS[name]["properties"])
+    if unknown:
+        raise ValueError(f"Unknown tool argument(s): {', '.join(sorted(unknown))}")
     if name == "mirror_v2_check_action":
         res = evaluate_action_v2(
             arguments["payload"],
@@ -655,21 +601,19 @@ def _call_v2_tool(name: str, arguments: Mapping[str, Any]) -> dict[str, Any]:
             verify_undo=arguments.get("verify_undo"),
         )
     elif name == "mirror_v2_verify_undo":
-        promise = reversible_undo_verifier.RestorationPromise(
-            external_side_effects=() if bool(arguments.get("no_external_side_effects", False)) else None,
-        )
-        res = reversible_undo_verifier.verify_reversible_undo(
-            arguments["workspace"],
-            ["sh", "-c", str(arguments["action_sh"])],
-            ["sh", "-c", str(arguments["undo_sh"])],
-            promise=promise,
-            os_sandbox=str(arguments.get("os_sandbox", "auto")),
-        )
+        res = _execute_undo({
+            "workspace": arguments["workspace"],
+            "action_sh": arguments["action_sh"],
+            "undo_sh": arguments["undo_sh"],
+            "expected_target": arguments.get("expected_target"),
+            "external_side_effects": arguments.get("no_external_side_effects") is not True,
+            "os_sandbox": arguments.get("os_sandbox", "auto"),
+        }, DEFAULT_REPO_ROOT)
     elif name == "mirror_v2_check_receipt_v3":
         res = validate_nanoda_v3_module_receipt(
             arguments["receipt"],
             repo_root=arguments.get("repo_root"),
-            require_zero_axioms=bool(arguments.get("require_zero_axioms", True)),
+            require_zero_axioms=arguments.get("require_zero_axioms") is not False,
         )
     elif name == "mirror_v2_preflight":
         res = run_preflight(
@@ -693,6 +637,12 @@ def handle_rpc_request_v2(msg: dict[str, Any]) -> dict[str, Any] | None:
     if msg_id is None:
         return None
 
+    if not isinstance(params, dict):
+        return {
+            "jsonrpc": "2.0", "id": msg_id,
+            "error": {"code": -32602, "message": "Invalid parameters"},
+        }
+
     if method == "tools/list":
         base_resp = mcp_server.handle_rpc_request(msg)
         tools = list((base_resp or {}).get("result", {}).get("tools", []))
@@ -701,8 +651,7 @@ def handle_rpc_request_v2(msg: dict[str, Any]) -> dict[str, Any] | None:
 
     if method == "tools/call":
         tname = params.get("name")
-        v2_names = {t["name"] for t in OPERATOR_V2_MCP_TOOLS}
-        if isinstance(tname, str) and tname in v2_names:
+        if isinstance(tname, str) and tname in _V2_SCHEMAS:
             args = params.get("arguments") or {}
             if not isinstance(args, dict):
                 return {
@@ -712,7 +661,7 @@ def handle_rpc_request_v2(msg: dict[str, Any]) -> dict[str, Any] | None:
                 }
             try:
                 return {"jsonrpc": "2.0", "id": msg_id, "result": _call_v2_tool(tname, args)}
-            except (KeyError, ValueError, TypeError, FileNotFoundError) as exc:
+            except (KeyError, ValueError, TypeError, OSError) as exc:
                 return {
                     "jsonrpc": "2.0",
                     "id": msg_id,
@@ -733,12 +682,51 @@ def serve_mcp_v2(
     in_stream = stdin or sys.stdin.buffer
     out_stream = stdout or sys.stdout.buffer
     while True:
-        req, framing = mcp_server._read_frame(in_stream)
-        if req is None:
+        try:
+            item = mcp_server._read_message(in_stream)
+        except ValueError as exc:
+            mcp_server._write_message(out_stream, {
+                "jsonrpc": "2.0", "id": None, "error": {"code": -32700, "message": str(exc)},
+            }, "jsonl")
+            continue
+        if item is None:
             return 0
-        resp = handle_rpc_request_v2(req)
+        req, framing = item
+        if not isinstance(req, dict):
+            resp = {
+                "jsonrpc": "2.0", "id": None,
+                "error": {"code": -32600, "message": "Invalid Request"},
+            }
+        else:
+            resp = handle_rpc_request_v2(req)
         if resp is not None:
-            mcp_server._write_frame(out_stream, resp, framing)
+            mcp_server._write_message(out_stream, resp, framing)
+
+
+def _add_undo_args(parser: argparse.ArgumentParser, *, standalone: bool = False) -> None:
+    if not standalone:
+        parser.add_argument("--verify-undo", action="store_true")
+    parser.add_argument("--workspace", required=standalone)
+    parser.add_argument("--action-sh", required=standalone)
+    parser.add_argument("--undo-sh", required=standalone)
+    parser.add_argument("--no-external-side-effects", action="store_true")
+    parser.add_argument("--os-sandbox", default="auto", choices=["none", "auto", "macos_sandbox_exec"])
+
+
+def _cli_undo(args: argparse.Namespace) -> dict[str, Any] | None:
+    if args.cmd != "verify-undo" and not args.verify_undo:
+        if (args.workspace or args.action_sh or args.undo_sh or args.no_external_side_effects
+                or args.os_sandbox != "auto" or getattr(args, "expected_target", None)):
+            raise ValueError("Undo options require --verify-undo")
+        return None
+    return {
+        "workspace": args.workspace,
+        "action_sh": args.action_sh,
+        "undo_sh": args.undo_sh,
+        "external_side_effects": not args.no_external_side_effects,
+        "os_sandbox": args.os_sandbox,
+        "expected_target": getattr(args, "expected_target", None),
+    }
 
 
 def _build_parser() -> argparse.ArgumentParser:
@@ -757,20 +745,12 @@ def _build_parser() -> argparse.ArgumentParser:
     p_act = sub.add_parser("check-action", help="Structured action gate v2 (repo_mutation, handoff_spec, optional undo).")
     p_act.add_argument("--input-json", required=True, help="Path to action payload JSON (or '-' for stdin).")
     p_act.add_argument("--repo-root", default=None)
-    p_act.add_argument("--verify-undo", action="store_true")
-    p_act.add_argument("--workspace", default=None)
-    p_act.add_argument("--action-sh", default=None)
-    p_act.add_argument("--undo-sh", default=None)
-    p_act.add_argument("--no-external-side-effects", action="store_true")
-    p_act.add_argument("--os-sandbox", default="auto", choices=["none", "auto", "macos_sandbox_exec"])
+    _add_undo_args(p_act)
     p_act.add_argument("--json", action="store_true")
 
     p_undo = sub.add_parser("verify-undo", help="Execute action + undo in an isolated disposable clone.")
-    p_undo.add_argument("--workspace", required=True)
-    p_undo.add_argument("--action-sh", required=True)
-    p_undo.add_argument("--undo-sh", required=True)
-    p_undo.add_argument("--no-external-side-effects", action="store_true")
-    p_undo.add_argument("--os-sandbox", default="auto", choices=["none", "auto", "macos_sandbox_exec"])
+    _add_undo_args(p_undo, standalone=True)
+    p_undo.add_argument("--expected-target", help="Path whose change must be observed inside the workspace.")
     p_undo.add_argument("--json", action="store_true")
 
     p_rcpt = sub.add_parser("check-receipt-v3", help="Validate unsigned nanoda v3 module receipt.")
@@ -782,6 +762,8 @@ def _build_parser() -> argparse.ArgumentParser:
     p_pre = sub.add_parser("preflight", help="Low-noise daily preflight (collab_lighthouse + optional undo).")
     p_pre.add_argument("--repo-root", default=None)
     p_pre.add_argument("--range", dest="git_range", default=None)
+    _add_undo_args(p_pre)
+    p_pre.add_argument("--expected-target", help="Path whose change must be observed inside the workspace.")
     p_pre.add_argument("--json", action="store_true")
 
     sub.add_parser("mcp", help="Run stdio MCP JSON-RPC 2.0 server (13 original + 4 v2 tools).")
@@ -790,11 +772,19 @@ def _build_parser() -> argparse.ArgumentParser:
 
 def _load_json_arg(spec: str) -> Any:
     raw = sys.stdin.read() if spec == "-" else Path(spec).read_text(encoding="utf-8")
-    return json.loads(raw, parse_float=lambda _: (_ for _ in ()).throw(ValueError("floats disallowed")))
+    return loads_strict_json(raw)
 
 
 def main(argv: Sequence[str] | None = None) -> int:
-    args = _build_parser().parse_args(list(argv) if argv is not None else None)
+    parser = _build_parser()
+    args = parser.parse_args(list(argv) if argv is not None else None)
+    try:
+        return _run_cli(args)
+    except (ValueError, OSError) as exc:
+        parser.error(str(exc))
+
+
+def _run_cli(args: argparse.Namespace) -> int:
     if args.cmd == "mcp":
         return serve_mcp_v2()
 
@@ -807,41 +797,23 @@ def main(argv: Sequence[str] | None = None) -> int:
             if res["drifted_files"]:
                 print("drifted_files:")
                 for item in res["drifted_files"]:
-                    print(f"  - {item['path']} ({item['reason']})")
+                    print(f"  - {item['path']} ({item['reason']}) [{item['spec_path']}]")
         return 0
 
     if args.cmd == "check-action":
         payload = _load_json_arg(args.input_json)
-        vu: dict[str, Any] | None = None
-        if args.verify_undo:
-            vu = {
-                "workspace": args.workspace or args.repo_root or str(DEFAULT_REPO_ROOT),
-                "action_sh": args.action_sh or "",
-                "undo_sh": args.undo_sh or "",
-                "external_side_effects": not bool(args.no_external_side_effects),
-                "os_sandbox": args.os_sandbox,
-            }
-        res = evaluate_action_v2(payload, repo_root=args.repo_root, verify_undo=vu)
+        res = evaluate_action_v2(payload, repo_root=args.repo_root, verify_undo=_cli_undo(args))
         if args.json:
             print(json.dumps(res, ensure_ascii=False, indent=2))
         else:
             print(
                 f"[敞镜 v2 · {res['verdict']}] {res['requested_action_type']} | "
-                f"reasons={res['reasons']}"
+                f"reasons={res['reasons']} {res.get('detail', '')}".rstrip()
             )
         return int(res["exit_code"])
 
     if args.cmd == "verify-undo":
-        promise = reversible_undo_verifier.RestorationPromise(
-            external_side_effects=() if bool(args.no_external_side_effects) else None,
-        )
-        res = reversible_undo_verifier.verify_reversible_undo(
-            args.workspace,
-            ["sh", "-c", args.action_sh],
-            ["sh", "-c", args.undo_sh],
-            promise=promise,
-            os_sandbox=args.os_sandbox,
-        )
+        res = _execute_undo(_cli_undo(args) or {}, DEFAULT_REPO_ROOT)
         if args.json:
             print(json.dumps(res, ensure_ascii=False, indent=2))
         else:
@@ -860,12 +832,12 @@ def main(argv: Sequence[str] | None = None) -> int:
         else:
             print(
                 f"[敞镜 v2 · 回执 {res['verdict']}] {res['module']} | "
-                f"{res['proof_standing']} | {res['reason_code']}"
+                f"{res['proof_standing']} | {res['reason_code']} | {res['digest_scope']}"
             )
         return int(res["exit_code"])
 
     if args.cmd == "preflight":
-        res = run_preflight(repo_root=args.repo_root, git_range=args.git_range)
+        res = run_preflight(repo_root=args.repo_root, git_range=args.git_range, verify_undo=_cli_undo(args))
         if args.json:
             print(json.dumps(res, ensure_ascii=False, indent=2))
         else:

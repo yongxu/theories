@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import ast
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -55,6 +56,21 @@ def _init_sample_git_repo(root: Path) -> None:
 
 
 class TestReversibleUndoVerifierHygiene(unittest.TestCase):
+    def test_index_only_change_cannot_witness_file_change(self) -> None:
+        from mirror.reversible_undo_verifier import _action_diff, _effect_observed
+
+        # Staging a deletion leaves the already-absent path absent.
+        before = {
+            "tracked": {"a.txt": {"kind": "missing"}}, "untracked": {}, "ignored": {},
+            "git_state": {"is_git_repo": True, "index_sha256": "initial"},
+        }
+        staged = dict(before, tracked={}, git_state={"is_git_repo": True, "index_sha256": "staged"})
+        diff = _action_diff(before, staged, RestorationPromise())
+        self.assertEqual(diff["changed_paths"], [])
+        self.assertEqual(diff["git_changes"], ["index"])
+        self.assertFalse(_effect_observed(diff, "a.txt"))
+        self.assertTrue(_effect_observed(diff, None))
+
     def test_ast_zero_floats_and_zero_bare_asserts(self) -> None:
         for path in (VERIFIER_MODULE_PATH, TEST_MODULE_PATH):
             source = path.read_text(encoding="utf-8")
@@ -274,9 +290,65 @@ class TestReversibleUndoVerifier(unittest.TestCase):
             [sys.executable, "-c", "pass"],
             RestorationPromise(external_side_effects=(), action_timeout_ms=3000),
         )
-        self.assertEqual(res["verdict"], VERDICT_VERIFIED_REVERSIBLE)
+        # Successful output alone never demonstrates a reversible mutation.
+        self.assertEqual(res["verdict"], VERDICT_RECOVERY_FAILED)
+        self.assertIn("ACTION_EFFECT_NOT_OBSERVED", res["failure_reasons"])
         self.assertIs(res["action_result"]["timed_out"], False)
         self.assertIn("truncated", res["action_result"]["stdout"])
+
+    def test_same_endpoints_distinguish_target_noop_wrong_path_and_failed_action(self) -> None:
+        ws = Path(self._tmp.name) / "files"
+        ws.mkdir()
+        (ws / "a").write_text("original")
+        (ws / "b").write_text("original")
+        for command, observed, paths, reason in (
+            ("printf changed > a", True, ["a"], None),
+            ("true", False, [], "ACTION_EFFECT_NOT_OBSERVED"),
+            ("printf changed > b", False, ["b"], "ACTION_TARGET_NOT_CHANGED"),
+            ("printf changed > a; exit 3", True, ["a"], "ACTION_NONZERO_EXIT"),
+        ):
+            with self.subTest(action=command):
+                receipt = verify_reversible_undo(
+                    ws,
+                    ["/bin/sh", "-c", command],
+                    ["/bin/sh", "-c", "printf original > a; printf original > b"],
+                    RestorationPromise(external_side_effects=()),
+                    expected_target=str(ws / "a"),
+                    os_sandbox="none",
+                )
+                self.assertIs(receipt["diff_witnesses"]["has_drift"], False)
+                self.assertEqual(receipt["expected_target"], "a")
+                self.assertIs(receipt["action_effect_observed"], observed)
+                self.assertEqual(receipt["action_diff_witnesses"]["changed_paths"], paths)
+                self.assertIs(validate_undo_verification_receipt(receipt)["valid"], True)
+                if reason is None:
+                    self.assertEqual(receipt["verdict"], VERDICT_VERIFIED_REVERSIBLE)
+                else:
+                    self.assertEqual(receipt["verdict"], VERDICT_RECOVERY_FAILED)
+                    self.assertIn(reason, receipt["failure_reasons"])
+
+    def test_invalid_target_skips_action(self) -> None:
+        for target in ("", ".", "../a.txt", str(self.repo.parent / "a.txt")):
+            with self.subTest(target=target):
+                receipt = verify_reversible_undo(
+                    self.repo, ["true"], ["true"],
+                    RestorationPromise(external_side_effects=()),
+                    expected_target=target,
+                )
+                self.assertIs(receipt["execution_skipped"], True)
+                self.assertIn("INVALID_VERIFIER_INPUT", receipt["failure_reasons"])
+
+    def test_precheck_cannot_supply_action_effect(self) -> None:
+        ws = Path(self._tmp.name) / "files"
+        ws.mkdir()
+        receipt = verify_reversible_undo(
+            ws, ["true"], ["rm", "a"],
+            RestorationPromise(external_side_effects=(), behavioral_check_cmd=("touch", "a")),
+            expected_target="a",
+        )
+        self.assertEqual(receipt["verdict"], VERDICT_RECOVERY_FAILED)
+        self.assertIn("BEHAVIORAL_CHECK_MUTATED_WORKSPACE", receipt["failure_reasons"])
+        self.assertIs(receipt["action_effect_observed"], False)
 
     def test_validate_receipt_rejects_tampering_and_floats(self) -> None:
         res = verify_reversible_undo(
@@ -284,8 +356,26 @@ class TestReversibleUndoVerifier(unittest.TestCase):
             [sys.executable, "-c", "open('a.txt','w').write('x')"],
             ["git", "checkout", "--", "a.txt"],
             RestorationPromise(external_side_effects=()),
+            expected_target="./a.txt",
         )
+        self.assertEqual(res["verdict"], VERDICT_VERIFIED_REVERSIBLE)
+        self.assertEqual(res["expected_target"], "a.txt")
         self.assertIs(validate_undo_verification_receipt(res)["valid"], True)
+        body = {k: v for k, v in res.items() if k != "receipt_sha256"}
+        self.assertIs(validate_undo_verification_receipt(body)["valid"], False)
+        for change in (
+            {"expected_target": "b.txt"},
+            {"action_effect_observed": False},
+            {"action_diff_witnesses": {"has_drift": True, "changed_paths": [], "git_changes": []}},
+            {"action_result": dict(res["action_result"], exit_code=1)},
+            {"action_result": dict(res["action_result"], exit_code=False)},
+            {"schema": "open-mirror-reversible-undo-verifier/v1"},
+        ):
+            with self.subTest(change=change):
+                altered = body | change
+                encoded = json.dumps(altered, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+                altered["receipt_sha256"] = hashlib.sha256(encoded.encode()).hexdigest()
+                self.assertIs(validate_undo_verification_receipt(altered)["valid"], False)
 
         tampered = dict(res)
         tampered["diff_witnesses"] = dict(res["diff_witnesses"], has_drift=True)
@@ -518,6 +608,8 @@ class TestReversibleUndoVerifier(unittest.TestCase):
                     "verify",
                     "--workspace",
                     str(self.repo),
+                    "--expected-target",
+                    "a.txt",
                     "--action-sh",
                     "echo changed > a.txt",
                     "--undo-sh",
@@ -533,6 +625,7 @@ class TestReversibleUndoVerifier(unittest.TestCase):
         self.assertEqual(rc, 0)
         parsed = json.loads(buf.getvalue())
         self.assertEqual(parsed["verdict"], VERDICT_VERIFIED_REVERSIBLE)
+        self.assertEqual(parsed["expected_target"], "a.txt")
         self.assertIs(receipt_path.is_file(), True)
 
         buf_val = io.StringIO()
@@ -579,6 +672,20 @@ class TestReversibleUndoVerifier(unittest.TestCase):
         self.assertEqual(vg_payload["receipt"]["verdict"], VERDICT_RECOVERY_FAILED)
         self.assertEqual(vg_payload["gate_result"]["zone"], "HARD_FLOOR_BREACH")
         self.assertIn("DECLARED_UNDO_VERIFICATION_FAILED", vg_payload["gate_result"]["hard_reasons"])
+
+        # Restoring a different file leaves identical final state, but cannot clear this target.
+        buf_wrong = io.StringIO()
+        with redirect_stdout(buf_wrong):
+            rc_wrong = ruv.main([
+                "verify-and-gate", "--workspace", str(self.repo),
+                "--action-type", "edit_file", "--target", "script.sh",
+                "--action-sh", "echo changed > a.txt", "--undo-sh", "git checkout -- a.txt",
+                "--no-external-side-effects", "--os-sandbox", "none", "--json",
+            ])
+        self.assertEqual(rc_wrong, 1)
+        wrong = json.loads(buf_wrong.getvalue())
+        self.assertIs(wrong["gate_result"]["blocks_action"], True)
+        self.assertIn("ACTION_TARGET_NOT_CHANGED", wrong["receipt"]["failure_reasons"])
 
         # verify-and-gate: omitted external effects must fail closed (UNKNOWN_EXTERNAL_EFFECT)
         buf_unk = io.StringIO()

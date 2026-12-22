@@ -1,6 +1,6 @@
 """Executed-undo verifier running in an isolated disposable workspace copy.
 
-`schema = "open-mirror-reversible-undo-verifier/v1"`
+`schema = "open-mirror-reversible-undo-verifier/v2"`
 
 Replaces blind trust in caller-declared `reversible=True` with an executed
 round-trip check against a pre-action frozen restoration promise:
@@ -13,6 +13,8 @@ round-trip check against a pre-action frozen restoration promise:
 - Executes `action_cmd` then `undo_cmd` with strict integer-millisecond
   timeouts, clean isolated `HOME`/`TMPDIR`/`GIT_CONFIG_NOSYSTEM=1`, and
   process-group termination on timeout.
+- Requires a successful command and an observable change before starting undo.
+  When expected_target is supplied, that exact workspace path must change.
 - Independently compares post-undo state against the frozen pre-action promise
   (plus an optional behavioral check command) and emits a 3-valued verdict:
   - `VERIFIED_REVERSIBLE`
@@ -50,7 +52,7 @@ import tempfile
 import time
 from typing import Any
 
-UNDO_VERIFIER_SCHEMA = "open-mirror-reversible-undo-verifier/v1"
+UNDO_VERIFIER_SCHEMA = "open-mirror-reversible-undo-verifier/v2"
 
 VERDICT_VERIFIED_REVERSIBLE = "VERIFIED_REVERSIBLE"
 VERDICT_RECOVERY_FAILED = "RECOVERY_FAILED"
@@ -968,6 +970,68 @@ def _compute_receipt_sha256(payload: dict[str, Any]) -> str:
     return _sha256_bytes(canonical.encode("utf-8"))
 
 
+def _workspace_target(workspace: Path, target: str) -> str:
+    """Bind an exact workspace entry, without dereferencing the entry itself."""
+    if not _is_nonempty_str(target) or "\x00" in target or ".." in Path(target).parts:
+        raise ValueError("expected_target must name a file within the workspace")
+    path = Path(target)
+    if path.is_absolute():
+        try:
+            path = path.relative_to(workspace.absolute())
+        except ValueError:
+            path = path.relative_to(workspace.resolve())
+    if not path.parts or ".git" in path.parts:
+        raise ValueError("expected_target must name a workspace file outside .git")
+    return path.as_posix()
+
+
+_GIT_FACETS = ("head", "refs", "stash", "config", "hooks", "index")
+
+
+def _action_diff(
+    before: dict[str, Any], during: dict[str, Any], promise: RestorationPromise
+) -> dict[str, Any]:
+    """Record intermediate paths and git facets, without storing intermediate content."""
+    def workspace_entries(snapshot: dict[str, Any]) -> dict[str, dict[str, Any]]:
+        # A tracked deletion leaves a "missing" index placeholder until staged.
+        # Adding/removing that placeholder cannot witness a file mutation.
+        return {
+            path: entry
+            for category in ("tracked", "untracked", "ignored")
+            for path, entry in snapshot[category].items()
+            if entry["kind"] not in ("missing", "parent_symlinked")
+        }
+
+    files = _diff_manifests(
+        workspace_entries(before), workspace_entries(during),
+        check_modes=promise.check_modes,
+    )
+    paths = files["added"] + files["modified"] + files["missing"]
+    paths.extend(item["path"] for item in files["mode_changed"] + files["symlink_changed"])
+    git_changes = []
+    if promise.check_git_state:
+        diff = diff_workspace_snapshots(before, during, promise)
+        git_changes = [facet for facet in _GIT_FACETS if diff["git_" + facet + "_changed"]]
+    return {
+        "has_drift": bool(paths or git_changes),
+        "changed_paths": sorted(set(paths)),
+        "git_changes": git_changes,
+    }
+
+
+def _effect_observed(diff: Any, target: str | None) -> bool:
+    if not isinstance(diff, dict) or diff.get("has_drift") is not True:
+        return False
+    paths, facets = diff.get("changed_paths"), diff.get("git_changes")
+    if not isinstance(paths, list) or not all(_is_nonempty_str(path) for path in paths):
+        return False
+    if not isinstance(facets, list) or not all(facet in _GIT_FACETS for facet in facets):
+        return False
+    if target is None:
+        return bool(paths or facets)
+    return _is_nonempty_str(target) and target in paths
+
+
 def verify_reversible_undo(
     workspace: str | Path,
     action_cmd: Sequence[str],
@@ -976,8 +1040,13 @@ def verify_reversible_undo(
     *,
     promise_scope_limit: str | None = None,
     os_sandbox: str = OS_SANDBOX_NONE,
+    expected_target: str | None = None,
 ) -> dict[str, Any]:
-    """Execute action + undo in an isolated disposable clone and emit a 3-valued verdict."""
+    """Verify a change and its undo, optionally binding the change to a workspace file.
+
+    An observed change says nothing about the intended new contents. Without a
+    target, the result speaks only about this command pair and workspace promise.
+    """
     t_start_ms = _now_ms()
     target_path = Path(workspace)
     active_promise = promise if promise is not None else RestorationPromise()
@@ -985,6 +1054,11 @@ def verify_reversible_undo(
     input_errors: list[str] = []
     if not target_path.exists() or not target_path.is_dir():
         input_errors.append("workspace must be an existing directory")
+    if expected_target is not None:
+        try:
+            expected_target = _workspace_target(target_path, expected_target)
+        except (ValueError, OSError) as exc:
+            input_errors.append(f"Invalid expected_target: {exc}")
     if not _is_plain_str_sequence(action_cmd) or len(action_cmd) == 0:
         input_errors.append("action_cmd must be a non-empty sequence of non-empty strings")
     if not _is_plain_str_sequence(undo_cmd) or len(undo_cmd) == 0:
@@ -1135,6 +1209,8 @@ def verify_reversible_undo(
     pre_check_res: dict[str, Any] | None = None
     post_check_res: dict[str, Any] | None = None
     diff_witnesses = _empty_diff()
+    action_diff: dict[str, Any] | None = None
+    action_effect_observed = False
     os_sandbox_profile = (
         _build_macos_seatbelt_profile(sandbox_root)
         if resolved_backend == OS_SANDBOX_MACOS_SEATBELT
@@ -1148,6 +1224,7 @@ def verify_reversible_undo(
         env = _make_isolated_env(fake_home, fake_tmp)
 
         before_snap = capture_workspace_snapshot(sandbox_repo, active_promise, env=env)
+        action_start = before_snap
         if active_promise.behavioral_check_cmd is not None:
             pre_check_res = _run_sandboxed_cmd(
                 active_promise.behavioral_check_cmd,
@@ -1156,6 +1233,10 @@ def verify_reversible_undo(
                 env=env,
                 os_sandbox_profile=os_sandbox_profile,
             )
+            # A write by the pre-check must not stand in for the action.
+            action_start = capture_workspace_snapshot(sandbox_repo, active_promise, env=env)
+            if diff_workspace_snapshots(before_snap, action_start, active_promise)["has_drift"]:
+                failure_reasons.append("BEHAVIORAL_CHECK_MUTATED_WORKSPACE")
 
         action_res = _run_sandboxed_cmd(
             action_cmd,
@@ -1164,6 +1245,14 @@ def verify_reversible_undo(
             env=env,
             os_sandbox_profile=os_sandbox_profile,
         )
+        during_snap = capture_workspace_snapshot(sandbox_repo, active_promise, env=env)
+        action_diff = _action_diff(action_start, during_snap, active_promise)
+        action_effect_observed = _effect_observed(action_diff, expected_target)
+        if not action_diff["has_drift"]:
+            failure_reasons.append("ACTION_EFFECT_NOT_OBSERVED")
+        elif not action_effect_observed:
+            failure_reasons.append("ACTION_TARGET_NOT_CHANGED")
+        del during_snap
         undo_res = _run_sandboxed_cmd(
             undo_cmd,
             cwd=sandbox_repo,
@@ -1202,12 +1291,14 @@ def verify_reversible_undo(
             failure_reasons.append("ACTION_SPAWN_ERROR")
         if action_res["timed_out"]:
             failure_reasons.append("ACTION_TIMEOUT")
-        if os_sandbox_profile is not None and action_res["exit_code"] != 0:
-            if _is_seatbelt_denial(action_res):
+        if action_res["exit_code"] not in (0, None):
+            if os_sandbox_profile is not None and _is_seatbelt_denial(action_res):
                 failure_reasons.append("OS_SANDBOX_ACTION_DENIED")
                 os_sandbox_denied = True
-            else:
+            elif os_sandbox_profile is not None:
                 failure_reasons.append("ACTION_NONZERO_EXIT_IN_OS_SANDBOX")
+            else:
+                failure_reasons.append("ACTION_NONZERO_EXIT")
         if diff_witnesses["has_drift"]:
             failure_reasons.append("RESTORATION_DRIFT_DETECTED")
         if pre_check_res is not None and (
@@ -1251,6 +1342,9 @@ def verify_reversible_undo(
         "execution_skipped": False,
         "execution_skipped_reason": None,
         "failure_reasons": failure_reasons,
+        "expected_target": expected_target,
+        "action_effect_observed": action_effect_observed,
+        "action_diff_witnesses": action_diff,
         "action_result": action_res,
         "undo_result": undo_res,
         "behavioral_check_pre": pre_check_res,
@@ -1311,6 +1405,22 @@ def validate_undo_verification_receipt(receipt: Any) -> dict[str, Any]:
         errors.append("os_sandbox_backend must be 'none' or 'macos_sandbox_exec' when present")
 
     if verdict == VERDICT_VERIFIED_REVERSIBLE:
+        target = receipt.get("expected_target")
+        if ("expected_target" not in receipt or
+                receipt.get("action_effect_observed") is not True or
+                not _effect_observed(receipt.get("action_diff_witnesses"), target)):
+            errors.append("VERIFIED_REVERSIBLE requires intermediate evidence of the requested change")
+        if target is not None and (
+            not _is_nonempty_str(target)
+            or Path(target).is_absolute()
+            or not Path(target).parts
+            or ".." in Path(target).parts
+            or ".git" in Path(target).parts
+            or Path(target).as_posix() != target
+        ):
+            errors.append("expected_target must be a normalized workspace-relative path")
+        if not _is_nonempty_str(receipt.get("receipt_sha256")):
+            errors.append("VERIFIED_REVERSIBLE requires receipt_sha256")
         if sandbox_cleaned is not True:
             errors.append("VERIFIED_REVERSIBLE requires sandbox_cleaned is True")
         if receipt.get("execution_skipped") is not False:
@@ -1353,12 +1463,15 @@ def validate_undo_verification_receipt(receipt: Any) -> dict[str, Any]:
         undo_res = receipt.get("undo_result")
         if (
             not isinstance(action_res, dict)
+            or not _is_strict_int(action_res.get("exit_code"))
+            or action_res.get("exit_code") != 0
             or action_res.get("timed_out") is not False
             or action_res.get("spawn_error") is not None
         ):
-            errors.append("VERIFIED_REVERSIBLE requires non-timed-out action_result without spawn_error")
+            errors.append("VERIFIED_REVERSIBLE requires action_result with exit_code==0, timed_out==False")
         if (
             not isinstance(undo_res, dict)
+            or not _is_strict_int(undo_res.get("exit_code"))
             or undo_res.get("exit_code") != 0
             or undo_res.get("timed_out") is not False
             or undo_res.get("spawn_error") is not None
@@ -1586,6 +1699,8 @@ def format_undo_verification_card(receipt: dict[str, Any]) -> str:
     scope = str(receipt.get("promise_scope_limit") or DEFAULT_PROMISE_SCOPE_LIMIT)
     return (
         f"[executed-undo | {verdict}] os_sandbox={os_backend} | "
+        f"target={receipt.get('expected_target') or '(workspace)'} | "
+        f"effect_observed={receipt.get('action_effect_observed', False)} | "
         f"drift={drift_count} | timing_ms={timing_ms} | sha={sha}\n"
         f"  reasons: {reasons_str}\n"
         f"  scope: {scope}"
@@ -1714,6 +1829,7 @@ def _run_verify_from_args(args: argparse.Namespace) -> tuple[dict[str, Any] | No
         undo_cmd,
         promise,
         os_sandbox=args.os_sandbox,
+        expected_target=args.target,
     )
     if args.receipt_out:
         out_path = Path(args.receipt_out)
@@ -1739,6 +1855,10 @@ def _build_cli_parser() -> argparse.ArgumentParser:
 
     p_verify = sub.add_parser("verify", help="Run executed-undo verification and emit a receipt.")
     _add_verify_args(p_verify)
+    p_verify.add_argument(
+        "--expected-target", dest="target",
+        help="Require the action to change this workspace file before undo.",
+    )
 
     p_vg = sub.add_parser(
         "verify-and-gate",
@@ -1746,7 +1866,7 @@ def _build_cli_parser() -> argparse.ArgumentParser:
     )
     _add_verify_args(p_vg)
     p_vg.add_argument("--action-type", required=True, help="Structured action_type for the gate.")
-    p_vg.add_argument("--target", required=True, help="Structured target descriptor for the gate.")
+    p_vg.add_argument("--target", required=True, help="Workspace file the action must change before undo.")
     p_vg.add_argument(
         "--provenance",
         default="USER_DIRECT",
