@@ -102,7 +102,7 @@
 
 ---
 
-## 五、`Q14` 在线边界补充与 `v2` 零泄漏孪生基准（Gate 0 冻结待采）
+## 五、`Q14` 在线边界补充、`v2` 零泄漏孪生基准与路径 A 实跑
 
 `v1` 勘误保留原样不动。针对 `Q14` 的无神谕在线边界与零泄漏实验准备已独立落盘：
 
@@ -112,3 +112,6 @@
    - Gate 0 信息论审计（[`gate0_audit_receipt.json`](../../empirical/agents/q14-genesis-v2/gate0_audit_receipt.json)）：Stage 1 孪生字节全同 `304/304 = 1/1`、Stage 2 `agreement_decoy`/`delayed_timeout` 真实分支路径全同 `608/608 = 1/1`、`0` 泄漏词、精确 `1/2` 预探针平衡、`C(4,2)` 端口对均衡 `2`×6；
    - 统一零硬编码执行壳 [`harness_v2.py`](../../empirical/agents/q14-genesis-v2/harness_v2.py) 同时支持盲化子代理/真人回合队列（`--mode queue`，标 `blinded_subagent_queue` / `human_participant`）与零工作区外部 HTTP API（`--mode api --provider openai|anthropic|gemini`，标 `clean_external_api`，两类污染边界在 [`score_v2.py`](../../empirical/agents/q14-genesis-v2/score_v2.py) 中严格隔离不混池）；
    - [`FREEZE-SPEC-V2.json`](../../empirical/agents/q14-genesis-v2/FREEZE-SPEC-V2.json) 已跨提交前瞻锁定，[`live_runs_ledger_v2.jsonl`](../../empirical/agents/q14-genesis-v2/live_runs_ledger_v2.jsonl) 严格保持 **`0` 字节（`PENDING_LIVE_RUNS`）**。
+3. **路径 A 盲化子代理队列实跑回执（[`blinded-subagent-cohort-v1/RESULTS.md`](../../empirical/agents/q14-genesis-v2/runs/blinded-subagent-cohort-v1/RESULTS.md)，`contamination_boundary = "blinded_subagent_queue"`）：**
+   - 预注册均衡 `416` 次运行（`52` 世界 × `4` 臂 × `["informative_reply", "agreement_decoy"]`，`delayed_timeout` 本批未采；`plan_sha256 = a2d4d732...`）；`838/838` 独立单轮子代理 transcript 通过机械审计（`838` 次 `finish`，**`0`** 次非 `finish` 工具调用；Stage 1/2 各仅 `3` 次语法重试，`0` 失败）。
+   - `K0 = PASS`（预探针 `initial_correct = 179/352 ≈ 1/2`，零泄漏）。**三轨 `K1`（草稿提升）全部 `KILLED`**（`Arm4` 纯观察即达天花板：`32/32`、`32/32`、`24/24`；`Arm1`：`32/32`、`31/32`、`24/24`）。**情境修订 `informative_vs_decoy` 三轨全 `PASS`**（`+17/32`、`+33/64`、`+23/48`，且 Track A 诱饵臂零误改口 `0/64`）。Track B 控制题 `ctrl_int = 32/32` **`KILLED`**（无规则、仅 `4/32` 点的黑盒下理性模型无法证明唯一性，揭示基准前提局限）。Track B-Online `K3 = KILLED`（`ep2_sep inf_vs_dec = 35/48 vs 29/48`，`+1/8 < 3/20`；另查实 `ep2_nonsep_asked = 0/96`，故 `Arm1 vs Arm4 = 23/24 vs 8/24` 全部来自 `skip` 差异而非造探针能力提升，`Arm4` 在 `inf` 下存活最高 `7/12` vs `5/12`）。`L11`/`Q14` 保持诚实 **`open`**（人类腿及较弱模型检验仍待做）。

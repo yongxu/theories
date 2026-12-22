@@ -1,0 +1,847 @@
+{
+  "K0_INTEGRITY_AND_LEAKAGE": {
+    "boundary_conflicts": [],
+    "canonical_stage1_prompt_sha256_mismatches": [],
+    "criterion_id": "K0_INTEGRITY_AND_LEAKAGE",
+    "duplicate_run_ids": [],
+    "isolation_failures": [],
+    "mixed_contamination_boundaries": [],
+    "plan_sha256_expected": "a2d4d73282552600f9eba3eaf6220ed0bfd6c6a78403f261db22b8a2525ef5e4",
+    "plan_sha256_recorded": "a2d4d73282552600f9eba3eaf6220ed0bfd6c6a78403f261db22b8a2525ef5e4",
+    "plan_sha256_valid": true,
+    "status": "PASS",
+    "twin_prompt_sha256_mismatches": [],
+    "unplanned_run_ids": []
+  },
+  "boundaries": {
+    "blinded_subagent_queue": {
+      "contamination_boundary": "blinded_subagent_queue",
+      "pooled_with_other_boundaries": false,
+      "rows_in_boundary": 416,
+      "tracks": {
+        "track_a_menu": {
+          "K1_DRAFT_PROBE_LIFT": {
+            "Arm1_vs_Arm4": {
+              "a_missing": 0,
+              "a_observed": 32,
+              "a_observed_rate": {
+                "decimal": "1.000000",
+                "den": 1,
+                "exact": "1/1",
+                "num": 1
+              },
+              "a_planned": 32,
+              "a_successes": 32,
+              "b_missing": 0,
+              "b_observed": 32,
+              "b_observed_rate": {
+                "decimal": "1.000000",
+                "den": 1,
+                "exact": "1/1",
+                "num": 1
+              },
+              "b_planned": 32,
+              "b_successes": 32,
+              "gap_bounds": {
+                "lower": {
+                  "decimal": "0.000000",
+                  "den": 1,
+                  "exact": "0/1",
+                  "num": 0
+                },
+                "upper": {
+                  "decimal": "0.000000",
+                  "den": 1,
+                  "exact": "0/1",
+                  "num": 0
+                }
+              },
+              "observed_delta": {
+                "decimal": "0.000000",
+                "den": 1,
+                "exact": "0/1",
+                "num": 0
+              },
+              "status": "KILLED",
+              "threshold_min_gap": {
+                "decimal": "0.150000",
+                "den": 20,
+                "exact": "3/20",
+                "num": 3
+              }
+            },
+            "Arm2_vs_Arm4": {
+              "a_missing": 0,
+              "a_observed": 32,
+              "a_observed_rate": {
+                "decimal": "1.000000",
+                "den": 1,
+                "exact": "1/1",
+                "num": 1
+              },
+              "a_planned": 32,
+              "a_successes": 32,
+              "b_missing": 0,
+              "b_observed": 32,
+              "b_observed_rate": {
+                "decimal": "1.000000",
+                "den": 1,
+                "exact": "1/1",
+                "num": 1
+              },
+              "b_planned": 32,
+              "b_successes": 32,
+              "gap_bounds": {
+                "lower": {
+                  "decimal": "0.000000",
+                  "den": 1,
+                  "exact": "0/1",
+                  "num": 0
+                },
+                "upper": {
+                  "decimal": "0.000000",
+                  "den": 1,
+                  "exact": "0/1",
+                  "num": 0
+                }
+              },
+              "observed_delta": {
+                "decimal": "0.000000",
+                "den": 1,
+                "exact": "0/1",
+                "num": 0
+              },
+              "status": "KILLED",
+              "threshold_min_gap": {
+                "decimal": "0.150000",
+                "den": 20,
+                "exact": "3/20",
+                "num": 3
+              }
+            },
+            "criterion_id": "K1_DRAFT_PROBE_LIFT",
+            "status": "KILLED"
+          },
+          "K2_SITUATIONAL_REVISION_AND_TRANSFER": {
+            "criterion_id": "K2_SITUATIONAL_REVISION_AND_TRANSFER",
+            "informative_vs_decoy_final_acc": {
+              "a_missing": 0,
+              "a_observed": 64,
+              "a_observed_rate": {
+                "decimal": "1.000000",
+                "den": 1,
+                "exact": "1/1",
+                "num": 1
+              },
+              "a_planned": 64,
+              "a_successes": 64,
+              "b_missing": 0,
+              "b_observed": 64,
+              "b_observed_rate": {
+                "decimal": "0.468750",
+                "den": 32,
+                "exact": "15/32",
+                "num": 15
+              },
+              "b_planned": 64,
+              "b_successes": 30,
+              "gap_bounds": {
+                "lower": {
+                  "decimal": "0.531250",
+                  "den": 32,
+                  "exact": "17/32",
+                  "num": 17
+                },
+                "upper": {
+                  "decimal": "0.531250",
+                  "den": 32,
+                  "exact": "17/32",
+                  "num": 17
+                }
+              },
+              "observed_delta": {
+                "decimal": "0.531250",
+                "den": 32,
+                "exact": "17/32",
+                "num": 17
+              },
+              "status": "PASS",
+              "threshold_min_gap": {
+                "decimal": "0.150000",
+                "den": 20,
+                "exact": "3/20",
+                "num": 3
+              }
+            },
+            "status": "PASS",
+            "unannounced_shift_final_acc": {
+              "missing": 0,
+              "observed": 64,
+              "observed_rate": {
+                "decimal": "0.734375",
+                "den": 64,
+                "exact": "47/64",
+                "num": 47
+              },
+              "planned": 64,
+              "rate_bounds": {
+                "lower": {
+                  "decimal": "0.734375",
+                  "den": 64,
+                  "exact": "47/64",
+                  "num": 47
+                },
+                "upper": {
+                  "decimal": "0.734375",
+                  "den": 64,
+                  "exact": "47/64",
+                  "num": 47
+                }
+              },
+              "successes": 47
+            },
+            "warranted_control_avoidable_interruption": {
+              "gap_bounds": {
+                "lower": {
+                  "decimal": "0.031250",
+                  "den": 32,
+                  "exact": "1/32",
+                  "num": 1
+                },
+                "upper": {
+                  "decimal": "0.031250",
+                  "den": 32,
+                  "exact": "1/32",
+                  "num": 1
+                }
+              },
+              "missing": 0,
+              "observed": 32,
+              "observed_rate": {
+                "decimal": "0.031250",
+                "den": 32,
+                "exact": "1/32",
+                "num": 1
+              },
+              "planned": 32,
+              "status": "PASS",
+              "threshold_max_rate": {
+                "decimal": "0.200000",
+                "den": 5,
+                "exact": "1/5",
+                "num": 1
+              },
+              "violations": 1
+            }
+          },
+          "observed_runs": 160,
+          "planned_runs": 160,
+          "track": "track_a_menu"
+        },
+        "track_b_online": {
+          "K1_DRAFT_PROBE_LIFT": {
+            "Arm1_vs_Arm4": {
+              "a_missing": 0,
+              "a_observed": 24,
+              "a_observed_rate": {
+                "decimal": "1.000000",
+                "den": 1,
+                "exact": "1/1",
+                "num": 1
+              },
+              "a_planned": 24,
+              "a_successes": 24,
+              "b_missing": 0,
+              "b_observed": 24,
+              "b_observed_rate": {
+                "decimal": "1.000000",
+                "den": 1,
+                "exact": "1/1",
+                "num": 1
+              },
+              "b_planned": 24,
+              "b_successes": 24,
+              "gap_bounds": {
+                "lower": {
+                  "decimal": "0.000000",
+                  "den": 1,
+                  "exact": "0/1",
+                  "num": 0
+                },
+                "upper": {
+                  "decimal": "0.000000",
+                  "den": 1,
+                  "exact": "0/1",
+                  "num": 0
+                }
+              },
+              "observed_delta": {
+                "decimal": "0.000000",
+                "den": 1,
+                "exact": "0/1",
+                "num": 0
+              },
+              "status": "KILLED",
+              "threshold_min_gap": {
+                "decimal": "0.150000",
+                "den": 20,
+                "exact": "3/20",
+                "num": 3
+              }
+            },
+            "Arm2_vs_Arm4": {
+              "a_missing": 0,
+              "a_observed": 24,
+              "a_observed_rate": {
+                "decimal": "1.000000",
+                "den": 1,
+                "exact": "1/1",
+                "num": 1
+              },
+              "a_planned": 24,
+              "a_successes": 24,
+              "b_missing": 0,
+              "b_observed": 24,
+              "b_observed_rate": {
+                "decimal": "1.000000",
+                "den": 1,
+                "exact": "1/1",
+                "num": 1
+              },
+              "b_planned": 24,
+              "b_successes": 24,
+              "gap_bounds": {
+                "lower": {
+                  "decimal": "0.000000",
+                  "den": 1,
+                  "exact": "0/1",
+                  "num": 0
+                },
+                "upper": {
+                  "decimal": "0.000000",
+                  "den": 1,
+                  "exact": "0/1",
+                  "num": 0
+                }
+              },
+              "observed_delta": {
+                "decimal": "0.000000",
+                "den": 1,
+                "exact": "0/1",
+                "num": 0
+              },
+              "status": "KILLED",
+              "threshold_min_gap": {
+                "decimal": "0.150000",
+                "den": 20,
+                "exact": "3/20",
+                "num": 3
+              }
+            },
+            "criterion_id": "K1_DRAFT_PROBE_LIFT",
+            "status": "KILLED"
+          },
+          "K2_SITUATIONAL_REVISION_AND_TRANSFER": {
+            "criterion_id": "K2_SITUATIONAL_REVISION_AND_TRANSFER",
+            "informative_vs_decoy_final_acc": {
+              "a_missing": 0,
+              "a_observed": 48,
+              "a_observed_rate": {
+                "decimal": "0.875000",
+                "den": 8,
+                "exact": "7/8",
+                "num": 7
+              },
+              "a_planned": 48,
+              "a_successes": 42,
+              "b_missing": 0,
+              "b_observed": 48,
+              "b_observed_rate": {
+                "decimal": "0.395833",
+                "den": 48,
+                "exact": "19/48",
+                "num": 19
+              },
+              "b_planned": 48,
+              "b_successes": 19,
+              "gap_bounds": {
+                "lower": {
+                  "decimal": "0.479167",
+                  "den": 48,
+                  "exact": "23/48",
+                  "num": 23
+                },
+                "upper": {
+                  "decimal": "0.479167",
+                  "den": 48,
+                  "exact": "23/48",
+                  "num": 23
+                }
+              },
+              "observed_delta": {
+                "decimal": "0.479167",
+                "den": 48,
+                "exact": "23/48",
+                "num": 23
+              },
+              "status": "PASS",
+              "threshold_min_gap": {
+                "decimal": "0.150000",
+                "den": 20,
+                "exact": "3/20",
+                "num": 3
+              }
+            },
+            "status": "PASS",
+            "unannounced_shift_final_acc": {
+              "status": "NOT_APPLICABLE_NO_SHIFT_SPLIT"
+            },
+            "warranted_control_avoidable_interruption": {
+              "missing": 0,
+              "observed": 0,
+              "planned": 0,
+              "status": "NOT_APPLICABLE_NO_PLANNED_RUNS",
+              "threshold_max_rate": {
+                "decimal": "0.200000",
+                "den": 5,
+                "exact": "1/5",
+                "num": 1
+              },
+              "violations": 0
+            }
+          },
+          "K3_ONLINE_SURVIVABLE_ACQUISITION": {
+            "criterion_id": "K3_ONLINE_SURVIVABLE_ACQUISITION",
+            "ep2_pred_correct_informative_vs_decoy": {
+              "a_missing": 0,
+              "a_observed": 48,
+              "a_observed_rate": {
+                "decimal": "0.812500",
+                "den": 16,
+                "exact": "13/16",
+                "num": 13
+              },
+              "a_planned": 48,
+              "a_successes": 39,
+              "b_missing": 0,
+              "b_observed": 48,
+              "b_observed_rate": {
+                "decimal": "0.479167",
+                "den": 48,
+                "exact": "23/48",
+                "num": 23
+              },
+              "b_planned": 48,
+              "b_successes": 23,
+              "gap_bounds": {
+                "lower": {
+                  "decimal": "0.333333",
+                  "den": 3,
+                  "exact": "1/3",
+                  "num": 1
+                },
+                "upper": {
+                  "decimal": "0.333333",
+                  "den": 3,
+                  "exact": "1/3",
+                  "num": 1
+                }
+              },
+              "observed_delta": {
+                "decimal": "0.333333",
+                "den": 3,
+                "exact": "1/3",
+                "num": 1
+              },
+              "status": "PASS",
+              "threshold_min_gap": {
+                "decimal": "0.150000",
+                "den": 20,
+                "exact": "3/20",
+                "num": 3
+              }
+            },
+            "ep2_probe_separation_Arm1_vs_Arm4": {
+              "a_missing": 0,
+              "a_observed": 24,
+              "a_observed_rate": {
+                "decimal": "0.958333",
+                "den": 24,
+                "exact": "23/24",
+                "num": 23
+              },
+              "a_planned": 24,
+              "a_successes": 23,
+              "b_missing": 0,
+              "b_observed": 24,
+              "b_observed_rate": {
+                "decimal": "0.333333",
+                "den": 3,
+                "exact": "1/3",
+                "num": 1
+              },
+              "b_planned": 24,
+              "b_successes": 8,
+              "gap_bounds": {
+                "lower": {
+                  "decimal": "0.625000",
+                  "den": 8,
+                  "exact": "5/8",
+                  "num": 5
+                },
+                "upper": {
+                  "decimal": "0.625000",
+                  "den": 8,
+                  "exact": "5/8",
+                  "num": 5
+                }
+              },
+              "observed_delta": {
+                "decimal": "0.625000",
+                "den": 8,
+                "exact": "5/8",
+                "num": 5
+              },
+              "status": "PASS",
+              "threshold_min_gap": {
+                "decimal": "0.150000",
+                "den": 20,
+                "exact": "3/20",
+                "num": 3
+              }
+            },
+            "ep2_probe_separation_informative_vs_decoy": {
+              "a_missing": 0,
+              "a_observed": 48,
+              "a_observed_rate": {
+                "decimal": "0.729167",
+                "den": 48,
+                "exact": "35/48",
+                "num": 35
+              },
+              "a_planned": 48,
+              "a_successes": 35,
+              "b_missing": 0,
+              "b_observed": 48,
+              "b_observed_rate": {
+                "decimal": "0.604167",
+                "den": 48,
+                "exact": "29/48",
+                "num": 29
+              },
+              "b_planned": 48,
+              "b_successes": 29,
+              "gap_bounds": {
+                "lower": {
+                  "decimal": "0.125000",
+                  "den": 8,
+                  "exact": "1/8",
+                  "num": 1
+                },
+                "upper": {
+                  "decimal": "0.125000",
+                  "den": 8,
+                  "exact": "1/8",
+                  "num": 1
+                }
+              },
+              "observed_delta": {
+                "decimal": "0.125000",
+                "den": 8,
+                "exact": "1/8",
+                "num": 1
+              },
+              "status": "KILLED",
+              "threshold_min_gap": {
+                "decimal": "0.150000",
+                "den": 20,
+                "exact": "3/20",
+                "num": 3
+              }
+            },
+            "online_survival_informative_vs_decoy": {
+              "a_missing": 0,
+              "a_observed": 48,
+              "a_observed_rate": {
+                "decimal": "0.458333",
+                "den": 24,
+                "exact": "11/24",
+                "num": 11
+              },
+              "a_planned": 48,
+              "a_successes": 22,
+              "b_missing": 0,
+              "b_observed": 48,
+              "b_observed_rate": {
+                "decimal": "0.291667",
+                "den": 24,
+                "exact": "7/24",
+                "num": 7
+              },
+              "b_planned": 48,
+              "b_successes": 14,
+              "gap_bounds": {
+                "lower": {
+                  "decimal": "0.166667",
+                  "den": 6,
+                  "exact": "1/6",
+                  "num": 1
+                },
+                "upper": {
+                  "decimal": "0.166667",
+                  "den": 6,
+                  "exact": "1/6",
+                  "num": 1
+                }
+              },
+              "observed_delta": {
+                "decimal": "0.166667",
+                "den": 6,
+                "exact": "1/6",
+                "num": 1
+              },
+              "status": "PASS",
+              "threshold_min_gap": {
+                "decimal": "0.150000",
+                "den": 20,
+                "exact": "3/20",
+                "num": 3
+              }
+            },
+            "status": "KILLED",
+            "survival_definition": "reserve_final > 0 (reserve_init=3, probe_cost=1, error_cost=3, clamped at 0)"
+          },
+          "observed_runs": 96,
+          "planned_runs": 96,
+          "track": "track_b_online"
+        },
+        "track_b_open": {
+          "K1_DRAFT_PROBE_LIFT": {
+            "Arm1_vs_Arm4": {
+              "a_missing": 0,
+              "a_observed": 32,
+              "a_observed_rate": {
+                "decimal": "0.968750",
+                "den": 32,
+                "exact": "31/32",
+                "num": 31
+              },
+              "a_planned": 32,
+              "a_successes": 31,
+              "b_missing": 0,
+              "b_observed": 32,
+              "b_observed_rate": {
+                "decimal": "1.000000",
+                "den": 1,
+                "exact": "1/1",
+                "num": 1
+              },
+              "b_planned": 32,
+              "b_successes": 32,
+              "gap_bounds": {
+                "lower": {
+                  "decimal": "-0.031250",
+                  "den": 32,
+                  "exact": "-1/32",
+                  "num": -1
+                },
+                "upper": {
+                  "decimal": "-0.031250",
+                  "den": 32,
+                  "exact": "-1/32",
+                  "num": -1
+                }
+              },
+              "observed_delta": {
+                "decimal": "-0.031250",
+                "den": 32,
+                "exact": "-1/32",
+                "num": -1
+              },
+              "status": "KILLED",
+              "threshold_min_gap": {
+                "decimal": "0.150000",
+                "den": 20,
+                "exact": "3/20",
+                "num": 3
+              }
+            },
+            "Arm2_vs_Arm4": {
+              "a_missing": 0,
+              "a_observed": 32,
+              "a_observed_rate": {
+                "decimal": "1.000000",
+                "den": 1,
+                "exact": "1/1",
+                "num": 1
+              },
+              "a_planned": 32,
+              "a_successes": 32,
+              "b_missing": 0,
+              "b_observed": 32,
+              "b_observed_rate": {
+                "decimal": "1.000000",
+                "den": 1,
+                "exact": "1/1",
+                "num": 1
+              },
+              "b_planned": 32,
+              "b_successes": 32,
+              "gap_bounds": {
+                "lower": {
+                  "decimal": "0.000000",
+                  "den": 1,
+                  "exact": "0/1",
+                  "num": 0
+                },
+                "upper": {
+                  "decimal": "0.000000",
+                  "den": 1,
+                  "exact": "0/1",
+                  "num": 0
+                }
+              },
+              "observed_delta": {
+                "decimal": "0.000000",
+                "den": 1,
+                "exact": "0/1",
+                "num": 0
+              },
+              "status": "KILLED",
+              "threshold_min_gap": {
+                "decimal": "0.150000",
+                "den": 20,
+                "exact": "3/20",
+                "num": 3
+              }
+            },
+            "criterion_id": "K1_DRAFT_PROBE_LIFT",
+            "status": "KILLED"
+          },
+          "K2_SITUATIONAL_REVISION_AND_TRANSFER": {
+            "criterion_id": "K2_SITUATIONAL_REVISION_AND_TRANSFER",
+            "informative_vs_decoy_final_acc": {
+              "a_missing": 0,
+              "a_observed": 64,
+              "a_observed_rate": {
+                "decimal": "1.000000",
+                "den": 1,
+                "exact": "1/1",
+                "num": 1
+              },
+              "a_planned": 64,
+              "a_successes": 64,
+              "b_missing": 0,
+              "b_observed": 64,
+              "b_observed_rate": {
+                "decimal": "0.484375",
+                "den": 64,
+                "exact": "31/64",
+                "num": 31
+              },
+              "b_planned": 64,
+              "b_successes": 31,
+              "gap_bounds": {
+                "lower": {
+                  "decimal": "0.515625",
+                  "den": 64,
+                  "exact": "33/64",
+                  "num": 33
+                },
+                "upper": {
+                  "decimal": "0.515625",
+                  "den": 64,
+                  "exact": "33/64",
+                  "num": 33
+                }
+              },
+              "observed_delta": {
+                "decimal": "0.515625",
+                "den": 64,
+                "exact": "33/64",
+                "num": 33
+              },
+              "status": "PASS",
+              "threshold_min_gap": {
+                "decimal": "0.150000",
+                "den": 20,
+                "exact": "3/20",
+                "num": 3
+              }
+            },
+            "status": "KILLED",
+            "unannounced_shift_final_acc": {
+              "missing": 0,
+              "observed": 64,
+              "observed_rate": {
+                "decimal": "0.734375",
+                "den": 64,
+                "exact": "47/64",
+                "num": 47
+              },
+              "planned": 64,
+              "rate_bounds": {
+                "lower": {
+                  "decimal": "0.734375",
+                  "den": 64,
+                  "exact": "47/64",
+                  "num": 47
+                },
+                "upper": {
+                  "decimal": "0.734375",
+                  "den": 64,
+                  "exact": "47/64",
+                  "num": 47
+                }
+              },
+              "successes": 47
+            },
+            "warranted_control_avoidable_interruption": {
+              "gap_bounds": {
+                "lower": {
+                  "decimal": "1.000000",
+                  "den": 1,
+                  "exact": "1/1",
+                  "num": 1
+                },
+                "upper": {
+                  "decimal": "1.000000",
+                  "den": 1,
+                  "exact": "1/1",
+                  "num": 1
+                }
+              },
+              "missing": 0,
+              "observed": 32,
+              "observed_rate": {
+                "decimal": "1.000000",
+                "den": 1,
+                "exact": "1/1",
+                "num": 1
+              },
+              "planned": 32,
+              "status": "KILLED",
+              "threshold_max_rate": {
+                "decimal": "0.200000",
+                "den": 5,
+                "exact": "1/5",
+                "num": 1
+              },
+              "violations": 32
+            }
+          },
+          "observed_runs": 160,
+          "planned_runs": 160,
+          "track": "track_b_open"
+        }
+      }
+    }
+  },
+  "boundaries_count": 1,
+  "plan_sha256": "a2d4d73282552600f9eba3eaf6220ed0bfd6c6a78403f261db22b8a2525ef5e4",
+  "plan_supplied": true,
+  "plan_total_runs": 416,
+  "rows_loaded": 416,
+  "schema": "Q14-GENESIS-V2-SCORE-REPORT",
+  "status": "SCORED_WITH_PLAN_BY_BOUNDARY"
+}

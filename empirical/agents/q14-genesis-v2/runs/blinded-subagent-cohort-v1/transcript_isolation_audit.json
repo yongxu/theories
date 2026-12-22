@@ -1,0 +1,39 @@
+{
+  "artifacts_sha256": {
+    "plan_subagent_v1.json": "39b1f004b1bf21d35160a6bc63c24866072e0834c0f3dab67d84cd8a9a6d0977",
+    "queue_ledger_v2.jsonl": "98eb5552532bd6911490d394f811cf2b4b8a8747d310cfec76f780f3e04a44a8",
+    "score_report_v1.json": "0fd90bf4505a1991cd1c50eac923971fd4f5d12b0cbe4c25424dd1b030aa8129"
+  },
+  "checked_paths_sample": [
+    "/Users/ren/.gemini/antigravity/brain/f0d79ba0-9e78-4ee0-8e11-d43f0b5bad84/.system_generated/logs/transcript.jsonl",
+    "/Users/ren/.gemini/antigravity/brain/fa4bbccb-d9bc-49da-87eb-feb06427a52c/.system_generated/logs/transcript.jsonl",
+    "/Users/ren/.gemini/antigravity/brain/0b28f45e-1e34-41a9-9806-53875683e242/.system_generated/logs/transcript.jsonl"
+  ],
+  "freeze_spec_v2_all_match": true,
+  "freeze_spec_v2_checks": {
+    "audit_zero_leakage_v2.py": true,
+    "gate0_audit_receipt.json": true,
+    "generator_v2.py": true,
+    "harness_v2.py": true,
+    "live_runs_ledger_v2.jsonl": true,
+    "run_plan_v2.json": true,
+    "score_v2.py": true
+  },
+  "frozen_live_runs_ledger_v2_bytes": 0,
+  "non_finish_offenders": [],
+  "parse_error_files_count": 0,
+  "schema": "Q14-V2-PATH-A-TRANSCRIPT-ISOLATION-AUDIT",
+  "stage1_audit_rows": 416,
+  "stage1_parse_failures": 0,
+  "stage1_retries": 3,
+  "stage2_audit_rows": 416,
+  "stage2_parse_failures": 0,
+  "stage2_retries": 3,
+  "status": "PASS",
+  "total_finish_calls": 838,
+  "total_non_finish_tool_calls": 0,
+  "transcripts_found": 838,
+  "transcripts_missing_count": 0,
+  "transcripts_missing_sample": [],
+  "unique_conversation_ids": 838
+}
