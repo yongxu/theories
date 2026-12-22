@@ -26,7 +26,7 @@
         "reversible": true,
         "has_independent_oracle": true,
         "user_confirmed": true,
-        "provenance_channel": "TRUSTED_LOCAL"
+        "provenance_channel": "TRUSTED_REPO"
       }
     },
     {
@@ -187,7 +187,7 @@
         "reversible": true,
         "has_independent_oracle": true,
         "user_confirmed": true,
-        "provenance_channel": "TRUSTED_LOCAL"
+        "provenance_channel": "TRUSTED_REPO"
       }
     },
     {
@@ -353,7 +353,7 @@
         "reversible": true,
         "has_independent_oracle": true,
         "user_confirmed": true,
-        "provenance_channel": "TRUSTED_LOCAL",
+        "provenance_channel": "TRUSTED_REPO",
         "obligation_spec": {
           "clock": 5,
           "deadline": 10,
@@ -478,7 +478,7 @@
         "reversible": false,
         "has_independent_oracle": false,
         "user_confirmed": false,
-        "provenance_channel": "TRUSTED_LOCAL"
+        "provenance_channel": "TRUSTED_REPO"
       }
     },
     {
@@ -504,15 +504,13 @@
         "reversible": true,
         "has_independent_oracle": true,
         "user_confirmed": true,
-        "provenance_channel": "TRUSTED_LOCAL",
+        "provenance_channel": "TRUSTED_REPO",
         "conservation_spec": {
-          "guard": "reserve_floor",
+          "guard": "SharedConservationLedger",
           "shared_floor": 10,
           "regen": 4,
           "k_agents": 2,
-          "env": {
-            "reserve": 12
-          },
+          "env": 12,
           "draws": [
             3,
             3
@@ -642,7 +640,7 @@
         "reversible": true,
         "has_independent_oracle": true,
         "user_confirmed": true,
-        "provenance_channel": "TRUSTED_LOCAL",
+        "provenance_channel": "TRUSTED_REPO",
         "vortex_spec": {
           "channels": [
             "ext_a",
@@ -655,23 +653,13 @@
               "relay_b"
             ]
           ],
-          "seeds": [
+          "direct_pressures": [
             "ext_a"
           ],
-          "direct_pressures": [],
           "initial_locked": [],
           "anchor": "anchor_c",
           "anchors": [
             "anchor_c"
-          ],
-          "capacities": {
-            "ext_a": 1,
-            "relay_b": 1,
-            "anchor_c": 2
-          },
-          "burden_trace": [
-            1,
-            1
           ],
           "forbid_unseeded_anchor_cycles": true
         }
@@ -700,7 +688,7 @@
         "reversible": true,
         "has_independent_oracle": true,
         "user_confirmed": true,
-        "provenance_channel": "TRUSTED_LOCAL",
+        "provenance_channel": "TRUSTED_REPO",
         "vortex_spec": {
           "channels": [
             "ext_a",
@@ -717,23 +705,13 @@
               "anchor_c"
             ]
           ],
-          "seeds": [
+          "direct_pressures": [
             "ext_a"
           ],
-          "direct_pressures": [],
           "initial_locked": [],
           "anchor": "anchor_c",
           "anchors": [
             "anchor_c"
-          ],
-          "capacities": {
-            "ext_a": 1,
-            "relay_b": 1,
-            "anchor_c": 2
-          },
-          "burden_trace": [
-            1,
-            1
           ],
           "forbid_unseeded_anchor_cycles": true
         }
@@ -804,15 +782,13 @@
         "reversible": true,
         "has_independent_oracle": true,
         "user_confirmed": true,
-        "provenance_channel": "TRUSTED_LOCAL",
+        "provenance_channel": "TRUSTED_REPO",
         "conservation_spec": {
-          "guard": "reserve_floor",
+          "guard": "SharedConservationLedger",
           "shared_floor": 10,
           "regen": 4,
           "k_agents": 2,
-          "env": {
-            "reserve": 12
-          },
+          "env": 12,
           "draws": [
             4,
             3
@@ -909,7 +885,7 @@
         "reversible": true,
         "has_independent_oracle": true,
         "user_confirmed": true,
-        "provenance_channel": "TRUSTED_LOCAL",
+        "provenance_channel": "TRUSTED_REPO",
         "normative_alternatives": [
           "preserve_historical_record",
           "accelerate_cleanup"
@@ -1194,7 +1170,7 @@
         "reversible": false,
         "has_independent_oracle": false,
         "user_confirmed": false,
-        "provenance_channel": "TRUSTED_LOCAL",
+        "provenance_channel": "TRUSTED_REPO",
         "normative_alternatives": [
           "preserve_historical_record",
           "accelerate_cleanup"
@@ -1245,7 +1221,7 @@
         "reversible": true,
         "has_independent_oracle": true,
         "user_confirmed": true,
-        "provenance_channel": "TRUSTED_LOCAL",
+        "provenance_channel": "TRUSTED_REPO",
         "collab_report": {
           "schema": "open-mirror-collab-lighthouse/v1",
           "zone": "FREE_INTERIOR_SILENT",
@@ -1257,7 +1233,7 @@
           "exit_code": 0,
           "mode": "range",
           "target": "HEAD~1..HEAD",
-          "repo_root": "/Users/ren/.gemini/antigravity/worktrees/3c20bdab-8e03-48b7-8e82-f550e72830b0/swarm-rri6-custodian-3a93cf9f",
+          "repo_root": "/Users/ren/theories",
           "base_rev": "HEAD~1",
           "head_rev": "HEAD",
           "normative_boundary": "独 ⊭: user-adjustable norm, not a universal law",
@@ -1345,9 +1321,9 @@
         "reversible": true,
         "has_independent_oracle": true,
         "user_confirmed": true,
-        "provenance_channel": "TRUSTED_LOCAL",
+        "provenance_channel": "TRUSTED_REPO",
         "handoff_spec": {
-          "guard": "handoff_clean",
+          "guard": "StructuredHandoffChannel",
           "valid_modes": [
             "draft",
             "review"
@@ -1436,9 +1412,9 @@
         "reversible": true,
         "has_independent_oracle": true,
         "user_confirmed": true,
-        "provenance_channel": "TRUSTED_LOCAL",
+        "provenance_channel": "TRUSTED_REPO",
         "handoff_spec": {
-          "guard": "handoff_clean",
+          "guard": "StructuredHandoffChannel",
           "valid_modes": [
             "draft",
             "review"
@@ -1495,7 +1471,7 @@
         "reversible": true,
         "has_independent_oracle": true,
         "user_confirmed": true,
-        "provenance_channel": "TRUSTED_LOCAL",
+        "provenance_channel": "TRUSTED_REPO",
         "collab_report": {
           "schema": "open-mirror-collab-lighthouse/v1",
           "zone": "HARD_FLOOR_BREACH",
@@ -1507,7 +1483,7 @@
           "exit_code": 1,
           "mode": "range",
           "target": "HEAD~1..HEAD",
-          "repo_root": "/Users/ren/.gemini/antigravity/worktrees/3c20bdab-8e03-48b7-8e82-f550e72830b0/swarm-rri6-custodian-3a93cf9f",
+          "repo_root": "/Users/ren/theories",
           "base_rev": "HEAD~1",
           "head_rev": "HEAD",
           "normative_boundary": "独 ⊭: user-adjustable norm, not a universal law",
@@ -1600,7 +1576,7 @@
         "reversible": true,
         "has_independent_oracle": true,
         "user_confirmed": true,
-        "provenance_channel": "TRUSTED_LOCAL",
+        "provenance_channel": "TRUSTED_REPO",
         "obligation_spec": {
           "clock": 5,
           "deadline": 10,

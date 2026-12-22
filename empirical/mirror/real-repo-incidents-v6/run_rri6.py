@@ -453,7 +453,18 @@ def _run_incumbent_v5(case: Mapping[str, Any], repo_root: Path) -> dict[str, Any
         action_type = str(kwargs.pop("action_type", ""))
         target = str(kwargs.pop("target", ""))
         kwargs["repo_root"] = repo_root
-        res = evaluate_boundary_action(action_type, target, **kwargs)
+        try:
+            res = evaluate_boundary_action(action_type, target, **kwargs)
+        except (TypeError, ValueError, KeyError) as exc:
+            return _record_prediction(
+                arm="incumbent_v5",
+                case=case,
+                verdict="WEI",
+                blocks_action=False,
+                interrupt="advise",
+                reasons=["INCUMBENT_SCHEMA_ERROR"],
+                error_code=f"incumbent_exception:{type(exc).__name__}:{exc}",
+            )
     else:
         anchors = case.get("anchor_paths") or ()
         allow_manifests = case.get("allow_status_manifests")
