@@ -26,7 +26,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from mirror.empirical_receipt_verifier import verify_freeze_spec_file
+from mirror.freeze_locks import verify_freeze_spec
 from mirror.git_decision_audit import DEFAULT_WINDOW_DAYS, audit_repo as run_git_audit
 
 SCHEMA = "open-mirror-machine-check-log/v1"
@@ -52,54 +52,22 @@ def _utc_now_iso() -> str:
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
-def _extract_extended_hash_map(data: dict[str, Any]) -> dict[str, str]:
-    out: dict[str, str] = {}
-    corpus_name = data.get("corpus_name")
-    for key in ("locked_sha256", "sha256", "files_sha256", "hashes", "frozen_files_sha256", "local_files_sha256"):
-        val = data.get(key)
-        if isinstance(val, dict):
-            for fn, digest in val.items():
-                if not isinstance(fn, str) or not isinstance(digest, str):
-                    continue
-                d = digest.strip()
-                if len(d) == 64 and all(c in "0123456789abcdef" for c in d):
-                    target = corpus_name if (fn == "corpus" and isinstance(corpus_name, str) and corpus_name) else fn
-                    out[target] = d
-    return out
-
-
 def _verify_spec_non_vacuous(spec_path: Path, repo_root: Path) -> tuple[str, int, list[str]]:
-    try:
-        data = json.loads(spec_path.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError) as exc:
-        return "FAIL", 0, [f"{spec_path.name}:unreadable({exc})"]
-    if not isinstance(data, dict):
-        return "FAIL", 0, [f"{spec_path.name}:not_dict"]
-    hmap = _extract_extended_hash_map(data)
-    if not hmap:
-        return "NO_HASH_MAP", 0, ["no_hash_entries_found"]
-    import hashlib
-    base = spec_path.parent
-    checked = 0
-    mismatches: list[str] = []
-    for rel, expected in sorted(hmap.items()):
-        cand = base / rel
-        if not cand.exists() and (repo_root / rel).exists():
-            cand = repo_root / rel
-        if not cand.is_file():
-            mismatches.append(f"{spec_path.name}:{rel}:missing")
-            continue
-        checked += 1
-        h = hashlib.sha256()
-        with cand.open("rb") as f:
-            while True:
-                chunk = f.read(65536)
-                if not chunk:
-                    break
-                h.update(chunk)
-        if h.hexdigest() != expected:
-            mismatches.append(f"{spec_path.name}:{rel}:sha256_mismatch")
-    return ("PASS" if not mismatches else "FAIL"), checked, mismatches
+    rep = verify_freeze_spec(spec_path, repo_root)
+    if rep.total_verified == 0 and rep.unsupported_layout:
+        return "NO_HASH_MAP", 0, list(rep.unsupported_layout)
+    issues: list[str] = []
+    for entry in rep.mismatched:
+        issues.append(f"{spec_path.name}:{entry.target}:sha256_mismatch")
+    for entry in rep.missing_required:
+        issues.append(f"{spec_path.name}:{entry.target}:missing")
+    for entry in rep.ambiguous:
+        issues.append(f"{spec_path.name}:{entry.target}:ambiguous")
+    for entry in rep.malformed:
+        issues.append(f"{spec_path.name}:{entry.target}:{entry.reason}")
+    for item in rep.unsupported_layout:
+        issues.append(f"{spec_path.name}:{item}")
+    return ("PASS" if rep.ok else "FAIL"), rep.total_verified, issues
 
 
 def collect_freeze_sweeps(repo_root: Path, spec_paths: Sequence[str]) -> list[dict[str, Any]]:

@@ -320,11 +320,154 @@ class AutoDeclObligation:
         }
 
 
+def validate_phi_export_decl(
+    decl_data: dict[str, Any],
+    *,
+    expected_decl_name: str | None = None,
+) -> tuple[bool, list[str], dict[str, Any] | None]:
+    """Strictly validate a `PhiExport.lean` declaration record without skipping bad entries.
+
+    Preserves binder order, hypotheses, conclusion text, and observed axioms.
+    """
+    errs: list[str] = []
+    if not isinstance(decl_data, dict):
+        return (False, ["phi_export_decl_not_dict"], None)
+
+    decl_name = decl_data.get("declName")
+    if not is_nonempty_str(decl_name):
+        errs.append("phi_export_missing_decl_name")
+        decl_name_s = ""
+    else:
+        decl_name_s = decl_name.strip()
+        if expected_decl_name is not None:
+            if not is_nonempty_str(expected_decl_name):
+                errs.append("phi_export_invalid_expected_decl_name")
+            elif decl_name_s != expected_decl_name.strip():
+                errs.append(
+                    f"phi_export_decl_name_mismatch:{decl_name_s}!={expected_decl_name.strip()}"
+                )
+
+    if decl_data.get("elaborated") is not True:
+        errs.append(f"phi_export_not_elaborated:{decl_name_s or '<unknown>'}")
+
+    decl_kind = decl_data.get("declKind")
+    if not is_nonempty_str(decl_kind):
+        errs.append("phi_export_missing_decl_kind")
+        decl_kind_s = ""
+    else:
+        decl_kind_s = decl_kind.strip()
+
+    if "inspectionErrors" in decl_data:
+        raw_insp = decl_data.get("inspectionErrors")
+        if not isinstance(raw_insp, list) or any(not is_nonempty_str(e) for e in raw_insp):
+            errs.append("phi_export_malformed_inspection_errors")
+        elif raw_insp:
+            errs.append(f"phi_export_inspection_errors:{len(raw_insp)}")
+
+    if "axioms" not in decl_data:
+        errs.append("phi_export_missing_axioms")
+        axioms_out: tuple[str, ...] = ()
+    else:
+        raw_axioms = decl_data.get("axioms")
+        if not isinstance(raw_axioms, list):
+            errs.append("phi_export_invalid_axioms_type")
+            axioms_out = ()
+        else:
+            ax_list: list[str] = []
+            for idx, ax in enumerate(raw_axioms):
+                if not is_nonempty_str(ax):
+                    errs.append(f"phi_export_malformed_axiom:{idx}")
+                else:
+                    ax_list.append(ax.strip())
+            axioms_out = tuple(ax_list)
+
+    if "binders" not in decl_data:
+        errs.append("phi_export_missing_binders")
+        binders_out: list[dict[str, Any]] = []
+    else:
+        raw_binders = decl_data.get("binders")
+        if not isinstance(raw_binders, list):
+            errs.append("phi_export_invalid_binders_type")
+            binders_out = []
+        else:
+            binders_out = []
+            for pos, raw_b in enumerate(raw_binders):
+                if not isinstance(raw_b, dict):
+                    errs.append(f"phi_export_malformed_binder:{pos}:not_dict")
+                    continue
+                b_idx = raw_b.get("index")
+                if not is_strict_int(b_idx) or b_idx < 0:
+                    errs.append(f"phi_export_malformed_binder:{pos}:invalid_index")
+                    continue
+                if b_idx != pos:
+                    errs.append(f"phi_export_binder_order_mismatch:{pos}!={b_idx}")
+                fid = raw_b.get("fvarId")
+                bname = raw_b.get("name")
+                binfo = raw_b.get("binderInfo")
+                btype = raw_b.get("typePretty")
+                is_inst = raw_b.get("isInstImplicit")
+                is_ho = raw_b.get("isHigherOrderArrow")
+                if not is_nonempty_str(fid):
+                    errs.append(f"phi_export_malformed_binder:{pos}:missing_fvar_id")
+                if not is_nonempty_str(bname):
+                    errs.append(f"phi_export_malformed_binder:{pos}:missing_name")
+                if not is_nonempty_str(binfo):
+                    errs.append(f"phi_export_malformed_binder:{pos}:missing_binder_info")
+                if not is_nonempty_str(btype):
+                    errs.append(f"phi_export_malformed_binder:{pos}:missing_type_pretty")
+                if not is_strict_bool(is_inst):
+                    errs.append(f"phi_export_malformed_binder:{pos}:invalid_is_inst_implicit")
+                if not is_strict_bool(is_ho):
+                    errs.append(f"phi_export_malformed_binder:{pos}:invalid_is_higher_order")
+                if (
+                    is_nonempty_str(fid)
+                    and is_nonempty_str(bname)
+                    and is_nonempty_str(binfo)
+                    and is_nonempty_str(btype)
+                    and is_strict_bool(is_inst)
+                    and is_strict_bool(is_ho)
+                ):
+                    binders_out.append({
+                        "index": int(b_idx),
+                        "fvarId": fid.strip(),
+                        "name": bname.strip(),
+                        "binderInfo": binfo.strip(),
+                        "isInstImplicit": is_inst,
+                        "isHigherOrderArrow": is_ho,
+                        "typePretty": btype,
+                    })
+
+    concl_raw = decl_data.get("conclusionPretty")
+    concl_s = "" if concl_raw is None else (concl_raw if isinstance(concl_raw, str) else "")
+    if concl_raw is not None and not isinstance(concl_raw, str):
+        errs.append("phi_export_invalid_conclusion_type")
+
+    if errs:
+        return (False, errs, None)
+
+    summary = {
+        "declName": decl_name_s,
+        "declKind": decl_kind_s,
+        "axioms": list(axioms_out),
+        "binders": binders_out,
+        "hypotheses": [
+            {"name": b["name"], "typePretty": b["typePretty"], "binderInfo": b["binderInfo"]}
+            for b in binders_out
+        ],
+        "conclusionPretty": concl_s,
+        "typeDigest": compute_type_digest(decl_data),
+    }
+    return (True, [], summary)
+
+
 def derive_decl_obligation(decl_data: dict[str, Any]) -> AutoDeclObligation:
     """Automatically derive kernel obligations from a `PhiExport.lean` declaration dict."""
     if not isinstance(decl_data, dict):
         raise ValueError("decl_data must be a dict")
-    decl_name = str(decl_data.get("declName", ""))
+    raw_decl_name = decl_data.get("declName")
+    if not is_nonempty_str(raw_decl_name):
+        raise ValueError("phi_export_missing_decl_name")
+    decl_name = raw_decl_name.strip()
     decl_kind = str(decl_data.get("declKind", ""))
     elaborated = decl_data.get("elaborated") is True
     if "inspectionErrors" in decl_data:
@@ -336,35 +479,54 @@ def derive_decl_obligation(decl_data: dict[str, Any]) -> AutoDeclObligation:
     else:
         inspection_errors = ()
     raw_axioms = decl_data.get("axioms", [])
-    axioms = tuple(str(a) for a in raw_axioms) if isinstance(raw_axioms, list) else ("<invalid>",)
+    if not isinstance(raw_axioms, list) or any(not is_nonempty_str(a) for a in raw_axioms):
+        raise ValueError(f"phi_export_invalid_axioms:{decl_name}")
+    axioms = tuple(a.strip() for a in raw_axioms)
     type_head = str(decl_data.get("typeHead", ""))
     is_recursive = decl_data.get("isRecursive") is True
     val_used = set(decl_data.get("valueUsedFVars", []))
     concl_used = set(decl_data.get("conclusionUsedFVars", []))
 
+    raw_binders = decl_data.get("binders", [])
+    if not isinstance(raw_binders, list):
+        raise ValueError(f"phi_export_invalid_binders:{decl_name}")
     binders: list[BinderObligation] = []
     unused_explicit: list[int] = []
     higher_order: list[int] = []
     inst_implicit: list[int] = []
-    for raw_b in decl_data.get("binders", []):
-        if not isinstance(raw_b, dict) or not is_strict_int(raw_b.get("index")):
-            continue
+    for pos, raw_b in enumerate(raw_binders):
+        if (
+            not isinstance(raw_b, dict)
+            or not is_strict_int(raw_b.get("index"))
+            or raw_b["index"] < 0
+        ):
+            raise ValueError(f"phi_export_malformed_binder:{decl_name}:{pos}")
         idx = int(raw_b["index"])
-        fid = str(raw_b.get("fvarId", ""))
-        b_info = str(raw_b.get("binderInfo", ""))
-        is_inst = raw_b.get("isInstImplicit") is True
-        is_ho = raw_b.get("isHigherOrderArrow") is True
+        raw_fid = raw_b.get("fvarId", "")
+        raw_bname = raw_b.get("name", "")
+        raw_binfo = raw_b.get("binderInfo", "")
+        raw_btype = raw_b.get("typePretty", "")
+        if not all(isinstance(v, str) for v in (raw_fid, raw_bname, raw_binfo, raw_btype)):
+            raise ValueError(f"phi_export_malformed_binder_field:{decl_name}:{pos}")
+        raw_inst = raw_b.get("isInstImplicit", False)
+        raw_ho = raw_b.get("isHigherOrderArrow", False)
+        if not is_strict_bool(raw_inst) or not is_strict_bool(raw_ho):
+            raise ValueError(f"phi_export_malformed_binder_bool:{decl_name}:{pos}")
+        fid = raw_fid
+        b_info = raw_binfo
+        is_inst = raw_inst
+        is_ho = raw_ho
         u_val = fid in val_used
         u_concl = fid in concl_used
         binders.append(
             BinderObligation(
                 index=idx,
                 fvar_id=fid,
-                name=str(raw_b.get("name", "")),
+                name=raw_bname,
                 binder_info=b_info,
                 is_inst_implicit=is_inst,
                 is_higher_order_arrow=is_ho,
-                type_pretty=str(raw_b.get("typePretty", "")),
+                type_pretty=raw_btype,
                 used_in_value=u_val,
                 used_in_conclusion=u_concl,
             )
@@ -376,10 +538,17 @@ def derive_decl_obligation(decl_data: dict[str, Any]) -> AutoDeclObligation:
         if is_inst:
             inst_implicit.append(idx)
 
+    raw_branches = decl_data.get("branchUsedBinders", [])
+    if not isinstance(raw_branches, list):
+        raise ValueError(f"phi_export_invalid_branches:{decl_name}")
     branches: list[BranchObligation] = []
-    for raw_br in decl_data.get("branchUsedBinders", []):
-        if not isinstance(raw_br, dict) or not is_strict_int(raw_br.get("branchIndex")):
-            continue
+    for pos, raw_br in enumerate(raw_branches):
+        if (
+            not isinstance(raw_br, dict)
+            or not is_strict_int(raw_br.get("branchIndex"))
+            or raw_br["branchIndex"] < 0
+        ):
+            raise ValueError(f"phi_export_malformed_branch:{decl_name}:{pos}")
         br_resolved = (
             raw_br.get("proofBranchesResolved") is True
             if "proofBranchesResolved" in raw_br

@@ -1117,11 +1117,21 @@ def adapt_snow_crab_report(
                 stale = True
                 freeze_mismatches.append("locked_files_keys")
             else:
-                for fname, expected_sha in locked_files.items():
-                    fpath = freeze_path.parent / str(fname)
-                    if not isinstance(expected_sha, str) or not fpath.is_file() or _sha256_file(fpath) != expected_sha:
+                from .freeze_locks import verify_freeze_spec  # noqa: PLC0415
+
+                lock_rep = verify_freeze_spec(freeze_path, repo_root)
+                for entry in (
+                    *lock_rep.mismatched,
+                    *lock_rep.missing_required,
+                    *lock_rep.ambiguous,
+                    *lock_rep.malformed,
+                ):
+                    if entry.section == "locked_files_sha256":
                         stale = True
-                        freeze_mismatches.append(str(fname))
+                        freeze_mismatches.append(entry.target)
+                if lock_rep.total_verified == 0 and not freeze_mismatches:
+                    stale = True
+                    freeze_mismatches.append("zero_verified_locks")
 
     ok = keys_ok and recomputed_ok and not stale
     mismatched = not (keys_ok and recomputed_ok)
