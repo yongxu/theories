@@ -18,7 +18,7 @@ use alloc::vec::Vec;
 
 use daoli_wen_li::level::level_eq;
 use daoli_wen_li::{Level, Xing};
-use daoli_wen_ti::{Body, CandidateZi, Fuel, ItemIdx, Reach};
+use daoli_wen_ti::{Body, CandidateZi, CommitError, Fuel, ItemIdx, Reach, Wall};
 
 use crate::ask;
 use crate::pool::{Pool, Shape, Tm};
@@ -40,6 +40,7 @@ pub enum AblationStatus {
         drop_class: DropClass,
         holes: Vec<Hole>,
         residual_law: Option<Witness>,
+        obligations: Vec<Obligation>,
     },
     /// Entry appears in a later entry's type or in the conclusion; no
     /// statement exists without it.
@@ -107,6 +108,7 @@ pub fn plan_ablation_with(
             drop_class: DropClass::ProofOnly,
             holes: shifted.holes,
             residual_law: residue.law,
+            obligations: residue.obligations,
         },
         (DropClass::InStatement, Verdict::Wei(residue)) => AblationStatus::InStatement {
             obligations: residue.obligations,
@@ -186,14 +188,17 @@ fn certify_bei_for_claim(
         Some(m) if m.reach == Reach::Out => *m,
         _ => return Err(DongError::Refused(Refusal::NoSuchItem(counter_item))),
     };
-    if matches!(meta.body, Body::Posited) {
+    if matches!(meta.body, Body::Posited) || meta.wall.contains(Wall::YUN) {
         return Err(DongError::Refused(Refusal::NoProof(counter_item)));
     }
 
     // 2. Rehearse the untrusted counter-unit against the store and law
     //    (real `Store::lin` or `Store::recheck_twin`). Store is untouched.
     let candidate = Witness { unit: counter_unit.clone(), item: counter_item };
-    candidate.recheck(store, fuel).map_err(DongError::Refused)?;
+    let checked = candidate.recheck(store, fuel).map_err(DongError::Refused)?;
+    if checked.wall.contains(Wall::YUN) {
+        return Err(DongError::Refused(Refusal::NoProof(counter_item)));
+    }
 
     // 3. Enforce refutation shape: `Π (_ : counter_dom). F` with `is_falsum(F)`.
     let (counter_dom, falsum_tm) = candidate.refutes(store.view(), pool).map_err(DongError::Refused)?;
@@ -206,6 +211,7 @@ fn certify_bei_for_claim(
     //    `Reach::In` helper inlining on `dropped` and valid universe level
     //    instantiation into `meta.univ_params`, verified by exact equality or
     //    the law's own conversion check).
+    let orig_dropped_statement = dropped.statement;
     let matched_statement = match_dropped_claim(
         store.view(),
         pool,
@@ -216,21 +222,44 @@ fn certify_bei_for_claim(
         fuel,
     )?
     .ok_or(DongError::Refused(Refusal::Shape(ShapeError::NotOpposite)))?;
+    let (dropped_wall, _) =
+        pool.standing(store.view(), &[orig_dropped_statement, matched_statement])?;
+    if dropped_wall.contains(Wall::YUN) {
+        return Err(DongError::Refused(Refusal::NoProof(counter_item)));
+    }
     let matched_claim = Claim { statement: matched_statement, univ_params: meta.univ_params };
 
     // 5. When the counter-unit is already committed in the store, route through
-    //    `verdict::attest_bei` so the bridge unit is also checked via `Store::lin`.
+    //    `verdict::attest_bei` so the bridge unit is also checked via `Store::lin`
+    //    (which joins the wall of `matched_claim` into the bridge unit).
     let face = counter_unit.face_hash();
     if store.view().item_meta(face, counter_item).is_some() {
         let verdict = attest_bei(store, pool, matched_claim, falsum_at, ItemAt::new(face, counter_item), fuel)?;
-        verdict.recheck(store, fuel).map_err(DongError::Refused)?;
+        let rechecked = verdict.recheck(store, fuel).map_err(DongError::Refused)?;
+        if rechecked.iter().any(|c| c.wall.contains(Wall::YUN)) {
+            return Err(DongError::Refused(Refusal::NoProof(counter_item)));
+        }
         return Ok(verdict);
     }
 
-    // For a fresh uncommitted candidate, verify the exact verdict shape and
-    // `Store::lin` acceptance through `Verdict::recheck` without mutating the store.
+    // For a fresh uncommitted candidate, refuse to launder away any wall carried
+    // by `dropped_claim`'s cone: if the candidate does not declare at least
+    // `dropped_wall`, reject as `TaintDropped`.
+    if !meta.wall.contains(dropped_wall) {
+        return Err(DongError::Refused(Refusal::Commit(CommitError::TaintDropped {
+            item: counter_item,
+            inferred: dropped_wall,
+            declared: meta.wall,
+        })));
+    }
+
+    // Verify the exact verdict shape and `Store::lin` acceptance through
+    // `Verdict::recheck` without mutating the store.
     let verdict = Verdict::Bei { witness: candidate, yu: None };
-    verdict.recheck(store, fuel).map_err(DongError::Refused)?;
+    let rechecked = verdict.recheck(store, fuel).map_err(DongError::Refused)?;
+    if rechecked.iter().any(|c| c.wall.contains(Wall::YUN)) {
+        return Err(DongError::Refused(Refusal::NoProof(counter_item)));
+    }
     Ok(verdict)
 }
 
@@ -251,10 +280,12 @@ fn match_dropped_claim(
     if dropped.univ_params == target_univ_params && dropped.statement == counter_dom {
         return Ok(Some(dropped.statement));
     }
-    // Check with same-unit `Reach::In` helpers inlined only if needed.
+    // Check with same-unit `Reach::In` helpers inlined only if needed;
+    // propagate resource/depth/capacity errors instead of masking them as mismatch.
     let candidates = match inline_same_unit_in(view, pool, home, dropped.statement, fuel) {
         Ok(inlined) if inlined != dropped.statement => vec![dropped.statement, inlined],
         Ok(_) => vec![dropped.statement],
+        Err(e @ (DongError::Budget(_) | DongError::TooDeep | DongError::Capacity)) => return Err(e),
         Err(_) => vec![dropped.statement],
     };
     for pat in candidates {
@@ -287,8 +318,13 @@ fn try_match_instance(
                 return Ok(Some(inst));
             }
             if pool.free_bound(inst) == 0 && pool.free_bound(target) == 0 {
-                if let Ok(true) = ask::convertible_in(view, pool, &[], inst, target, fuel) {
-                    return Ok(Some(inst));
+                match ask::convertible_in(view, pool, &[], inst, target, fuel) {
+                    Ok(true) => return Ok(Some(inst)),
+                    Ok(false) => {}
+                    Err(e @ (DongError::Budget(_) | DongError::TooDeep | DongError::Capacity)) => {
+                        return Err(e);
+                    }
+                    Err(_) => {}
                 }
             }
         }
@@ -299,16 +335,26 @@ fn try_match_instance(
         && pool.free_bound(pat) == 0
         && pool.free_bound(target) == 0
     {
-        if let Ok(true) = ask::convertible_in(view, pool, &[], pat, target, fuel) {
-            return Ok(Some(pat));
+        match ask::convertible_in(view, pool, &[], pat, target, fuel) {
+            Ok(true) => return Ok(Some(pat)),
+            Ok(false) => {}
+            Err(e @ (DongError::Budget(_) | DongError::TooDeep | DongError::Capacity)) => {
+                return Err(e);
+            }
+            Err(_) => {}
         }
     }
     if pat_univ_params > 0 && pool.free_bound(target) == 0 {
         let zeros = vec![Level::Zero; usize::from(pat_univ_params)];
         let inst = pool.inst_levels(pat, &zeros, fuel)?;
         if pool.free_bound(inst) == 0 {
-            if let Ok(true) = ask::convertible_in(view, pool, &[], inst, target, fuel) {
-                return Ok(Some(inst));
+            match ask::convertible_in(view, pool, &[], inst, target, fuel) {
+                Ok(true) => return Ok(Some(inst)),
+                Ok(false) => {}
+                Err(e @ (DongError::Budget(_) | DongError::TooDeep | DongError::Capacity)) => {
+                    return Err(e);
+                }
+                Err(_) => {}
             }
         }
     }

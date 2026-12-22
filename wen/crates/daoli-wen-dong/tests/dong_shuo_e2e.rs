@@ -108,14 +108,17 @@ fn scenario_all_cli_json_and_readable() {
     assert!(json.contains("最晚第 1 网后必须问/停，第 2 网后已晚"));
     assert!(json.contains("\"matched_ledger_ding\":true"));
 
-    // Scenario 2: prefix-probe
+    // Scenario 2: prefix-probe (shared decision obs=3)
     assert!(json.contains("\"id\":\"prefix-probe\""));
     assert!(json.contains("\"finite_oracle\":{\"status\":\"BEI\""));
+    assert!(json.contains("\"shared_decision_obs\":3"));
     assert!(json.contains("\"history_aware_verdict\":\"定\""));
     assert!(json.contains("\"history_next_safe\":true"));
     assert!(json.contains("\"trace_history_safe\":true"));
     assert!(json.contains("\"trace_belief_empty\":false"));
+    assert!(json.contains("\"history_strictly_better\":true"));
     assert!(json.contains("\"memoryless_verdict\":\"缺\""));
+    assert!(json.contains("\"memoryless_fiber_states\":[3,4]"));
     assert!(json.contains("\"memoryless_act0_hits_bad\":true"));
     assert!(json.contains("\"memoryless_act1_hits_bad\":true"));
 
@@ -124,10 +127,14 @@ fn scenario_all_cli_json_and_readable() {
     assert!(json.contains("\"matched_sunset_ding\":true"));
     assert!(json.contains("\"drift_tracker\":{\"status\":\"DriftInvalidation\",\"verdict\":\"QUE\""));
     assert!(json.contains("\"has_witness_gwen\":true"));
+    assert!(json.contains("\"witness_gwen_compiled\":true"));
+    assert!(json.contains("\"witness_gwen_wall_bits\":0"));
+    assert!(json.contains("\"witness_gwen_dual_verified\":true"));
     assert!(json.contains("\"smt_oracle\":{\"status\":\"BEI\""));
     assert!(json.contains("\"zero_li_ju\":true"));
     assert!(json.contains("\"boundary\":\"独 ⊭\""));
-    assert!(json.contains("\"frontier_indices\":[0,1]"));
+    assert!(json.contains("\"compatible_properties\":["));
+    assert!(json.contains("\"blocks_timer_expiry\":false"));
     assert!(json.contains("\"no_default_winner\":true"));
     assert!(json.contains("\"requires_yuan_stance\":true"));
     assert!(json.contains("\"required_wall\":\"愿\""));
@@ -152,9 +159,99 @@ fn scenario_all_cli_json_and_readable() {
     ]);
     assert!(dong_json.contains("\"mode\":\"dong\""));
     assert!(dong_json.contains("\"class\":\"ProofOnly\""));
+    assert!(dong_json.contains("\"obligation_details\":["));
     assert!(dong_json.contains("\"ablation_summary\":["));
     assert!(dong_json.contains("\"recheck_ok\":true"));
     assert!(dong_json.contains("\"wall_bits\":0"));
+}
+
+#[test]
+fn cli_subprocess_dong_on_temp_reservoir_and_shuo_strict_stance() {
+    let manifest = Path::new(env!("CARGO_MANIFEST_DIR"))
+        .parent()
+        .unwrap()
+        .parent()
+        .unwrap()
+        .join("Cargo.toml");
+    let pid = std::process::id();
+    let res_path = std::env::temp_dir().join(format!("wen_dong_shuo_res_{pid}.gwen"));
+    let sit_path = std::env::temp_dir().join(format!("wen_dong_shuo_sit_{pid}.gwen"));
+    let res_src = r#"
+篇 TMP-RESERVOIR-CLI 「水库蓄水与泄洪」 「TmpReservoirCli」。
+立型 库态|ResState 归 库态归|ResState.rec : Type 0
+  | 构 稳蓄|ResState.steady (level : 数) : 库态
+  | 构 险溢|ResState.overflow (level : 数) : 库态。
+定义 蓄足|ResSafe (s : 库态) : 理境 :=
+  析 s 归 (λ (_ : 库态) => 理境) {
+    | 稳蓄 (_l) => 真
+    | 险溢 (_l) => 空
+  }。
+律曰 库容守余|reservoir_keep_margin (s : 库态) (Q : 理境) (unusedNoise : Q) (hSafe : 蓄足 s) : 蓄足 s
+  证 := hSafe。
+"#;
+    let sit_src = r#"
+篇 TMP-RESERVOIR-SIT 「水库处境」 「TmpReservoirSit」。
+律曰 水库处境|reservoir_situation (s : 库态) (R : 理境) (n : R) (h : 蓄足 s) : 蓄足 s
+  证 := 库容守余 s R n h。
+"#;
+    fs::write(&res_path, res_src).unwrap();
+    fs::write(&sit_path, sit_src).unwrap();
+
+    // 1) CLI `dong` on renamed synthetic domain
+    let dong_out = run_cli_example(&[
+        "dong",
+        res_path.to_str().unwrap(),
+        "--law",
+        "库容守余",
+        "--drop",
+        "2",
+        "--json",
+    ]);
+    assert!(dong_out.contains("\"class\":\"Unused\""));
+    assert!(dong_out.contains("\"recheck_ok\":true"));
+
+    // 2) CLI `shuo --stance pure-wall`
+    let shuo_out = run_cli_example(&[
+        "shuo",
+        "--corpus",
+        res_path.to_str().unwrap(),
+        "--situation",
+        sit_path.to_str().unwrap(),
+        "--stance",
+        "pure-wall",
+        "--json",
+    ]);
+    assert!(shuo_out.contains("\"frontier_three_layer\":["));
+    assert!(shuo_out.contains("\"wall\":\"愿\""));
+    assert!(shuo_out.contains("\"stance\":\"pure-wall\""));
+
+    // 3) CLI `shuo --stance bogus` MUST fail non-zero with `unknown --stance`
+    let bad = Command::new("cargo")
+        .args(["run", "--quiet", "--manifest-path"])
+        .arg(&manifest)
+        .args([
+            "-p",
+            "daoli-wen-dong",
+            "--example",
+            "wen_dong_shuo",
+            "--",
+            "shuo",
+            "--corpus",
+            res_path.to_str().unwrap(),
+            "--situation",
+            sit_path.to_str().unwrap(),
+            "--stance",
+            "bogus",
+            "--json",
+        ])
+        .output()
+        .expect("run bogus stance");
+    assert!(!bad.status.success(), "unknown --stance must exit non-zero");
+    let stderr = String::from_utf8_lossy(&bad.stderr);
+    assert!(stderr.contains("unknown --stance"), "unexpected stderr: {stderr}");
+
+    let _ = fs::remove_file(&res_path);
+    let _ = fs::remove_file(&sit_path);
 }
 
 #[test]

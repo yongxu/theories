@@ -26,7 +26,7 @@ use daoli_smt::expr::{SmtExpr, Sort};
 use daoli_wen_dong::ablate::{ablate_all_entries, plan_ablation_with, AblationStatus};
 use daoli_wen_dong::probe_split::{
     compare_history_vs_memoryless, evaluate_deadline, extract_coarsest_probe,
-    select_with_yuan_stance, step_belief, three_layer_frontier, BeliefState, BeliefTransition,
+    select_with_yuan_stance, three_layer_frontier, BeliefState, BeliefTransition,
     DeadlineAlert, DeadlineSpec, FrontierEntry, StancePreference, WorldTrace, YuanStance,
 };
 use daoli_wen_dong::recognize::{Context, Limits};
@@ -447,7 +447,7 @@ fn cmd_dong(args: &[String]) -> Result<String, String> {
                 &mut fuel,
             )
             .map_err(|e| format!("plan_ablation({k}) failed: {e:?}"))?;
-            let (class_str, verdict_str, holes_len, oblig_len, recheck_ok, recheck_n, wall_bits, held_any) =
+            let (class_str, verdict_str, holes_len, oblig_details, recheck_ok, recheck_n, wall_bits, held_any) =
                 match plan.status {
                     AblationStatus::Eliminable(v) => {
                         let ck = v
@@ -455,9 +455,15 @@ fn cmd_dong(args: &[String]) -> Result<String, String> {
                             .map_err(|e| format!("Verdict::recheck refused: {e:?}"))?;
                         let wb = ck.iter().fold(0u8, |acc, c| acc | c.wall.bits());
                         let held = ck.iter().any(|c| c.held);
-                        ("Unused", v.name(), 0usize, 0usize, true, ck.len(), wb, held)
+                        let ok = !ck.is_empty();
+                        ("Unused", v.name(), 0usize, Vec::new(), ok, ck.len(), wb, held)
                     }
-                    AblationStatus::HoleLeft { drop_class, holes, residual_law } => {
+                    AblationStatus::HoleLeft {
+                        drop_class,
+                        holes,
+                        residual_law,
+                        obligations,
+                    } => {
                         let (rok, rn, wb, held) = match residual_law {
                             Some(w) => {
                                 let c = w
@@ -467,19 +473,53 @@ fn cmd_dong(args: &[String]) -> Result<String, String> {
                             }
                             None => (false, 0usize, 0u8, false),
                         };
-                        (drop_class_name(drop_class), "未", holes.len(), 0usize, rok, rn, wb, held)
+                        let details: Vec<String> = obligations
+                            .iter()
+                            .map(|o| {
+                                let src = match &o.source {
+                                    daoli_wen_dong::Source::Hole { path } => format!("hole:{path:?}"),
+                                    daoli_wen_dong::Source::InStatement { entries, conclusion } => {
+                                        format!("in_statement:entries={entries:?},concl={conclusion}")
+                                    }
+                                    daoli_wen_dong::Source::MissingEntry { entry, .. } => {
+                                        format!("missing_entry:{entry}")
+                                    }
+                                    daoli_wen_dong::Source::Unread(err) => format!("unread:{err:?}"),
+                                };
+                                format!(
+                                    "{} ({src})",
+                                    o.name.as_deref().unwrap_or(kind_zh(o.kind))
+                                )
+                            })
+                            .collect();
+                        (drop_class_name(drop_class), "未", holes.len(), details, rok, rn, wb, held)
                     }
                     AblationStatus::InStatement { obligations } => {
-                        ("InStatement", "未", 0usize, obligations.len(), false, 0usize, 0u8, false)
+                        let details: Vec<String> = obligations
+                            .iter()
+                            .map(|o| {
+                                let src = match &o.source {
+                                    daoli_wen_dong::Source::InStatement { entries, conclusion } => {
+                                        format!("in_statement:entries={entries:?},concl={conclusion}")
+                                    }
+                                    other => format!("{other:?}"),
+                                };
+                                format!("{} ({src})", o.name.as_deref().unwrap_or(kind_zh(o.kind)))
+                            })
+                            .collect();
+                        ("InStatement", "未", 0usize, details, false, 0usize, 0u8, false)
                     }
-                    AblationStatus::Unread => ("Unread", "未", 0usize, 0usize, false, 0usize, 0u8, false),
+                    AblationStatus::Unread => ("Unread", "未", 0usize, Vec::new(), false, 0usize, 0u8, false),
                 };
+            let oblig_len = oblig_details.len();
+            let oblig_details_json = jarr(&oblig_details.iter().map(|s| jstr(s)).collect::<Vec<_>>());
             let sj = jobj(&[
                 ("dropped", k.to_string()),
                 ("class", jstr(class_str)),
                 ("verdict", jstr(verdict_str)),
                 ("holes", holes_len.to_string()),
                 ("obligations", oblig_len.to_string()),
+                ("obligation_details", oblig_details_json),
                 ("has_dropped_claim", jbool(plan.dropped_claim.is_some())),
                 ("recheck_ok", jbool(recheck_ok)),
                 ("recheck_witnesses", recheck_n.to_string()),
@@ -487,7 +527,7 @@ fn cmd_dong(args: &[String]) -> Result<String, String> {
                 ("held", jbool(held_any)),
             ]);
             let sl = format!(
-                "消融/移境 drop[{k}] => {class_str} / verdict={verdict_str} / holes={holes_len} / obligations={oblig_len} / recheck={} (witnesses={recheck_n}, wall_bits={wall_bits})",
+                "消融/移境 drop[{k}] => {class_str} / verdict={verdict_str} / holes={holes_len} / obligations={oblig_len} ({oblig_details:?}) / recheck={} (witnesses={recheck_n}, wall_bits={wall_bits})",
                 if recheck_ok { "PASS" } else { "NONE" },
             );
             (sj, Some(sl))
@@ -628,13 +668,23 @@ fn cmd_shuo(args: &[String]) -> Result<String, String> {
 
         let mut cand_json = Vec::new();
         let mut cand_lines = Vec::new();
+        let mut all_entries: Vec<FrontierEntry> = Vec::with_capacity(spoken.candidates.len());
         for (idx, c) in spoken.candidates.iter().enumerate() {
             let checked = c
                 .recognition
                 .verdict
                 .recheck(store, &mut fuel)
                 .map_err(|e| format!("candidate recheck failed: {e:?}"))?;
-            let wall_bits = checked.iter().fold(0u8, |acc, ck| acc | ck.wall.bits());
+            if checked.is_empty() {
+                return Err(format!(
+                    "candidate {idx} (`{}`) produced 0 checked witnesses; refusing to invent a wall",
+                    render_decl_name(&table_snap, c.law)
+                ));
+            }
+            let checked_wall = checked
+                .iter()
+                .fold(Wall::LI, |acc, ck| acc.join(ck.wall));
+            let wall_bits = checked_wall.bits();
             let name = render_decl_name(&table_snap, c.law);
             let verdict_zh = c.recognition.verdict.name();
             cand_json.push(jobj(&[
@@ -644,34 +694,26 @@ fn cmd_shuo(args: &[String]) -> Result<String, String> {
                 ("matched", c.recognition.matched.len().to_string()),
                 ("missing", c.recognition.missing.len().to_string()),
                 ("wall_bits", wall_bits.to_string()),
-                ("recheck_ok", jbool(true)),
+                ("recheck_ok", jbool(!checked.is_empty())),
+                ("recheck_witnesses", checked.len().to_string()),
             ]));
             cand_lines.push(format!(
                 "  [{idx}] {verdict_zh} {name} (matched={}, missing={}, wall_bits={wall_bits})",
                 c.recognition.matched.len(),
                 c.recognition.missing.len(),
             ));
+            all_entries.push(FrontierEntry {
+                candidate_idx: idx,
+                wall: checked_wall,
+                missing_count: c.recognition.missing.len(),
+                generality_rank: c.recognition.matched.len(),
+            });
         }
 
         let front = frontier(&spoken.candidates, &mut |a, b| Ok(fewer_missing(a, b)))
             .map_err(|e| format!("frontier failed: {e:?}"))?;
         let front_json = jarr(&front.iter().map(|i| i.to_string()).collect::<Vec<_>>());
 
-        let all_entries: Vec<FrontierEntry> = spoken
-            .candidates
-            .iter()
-            .enumerate()
-            .map(|(idx, c)| FrontierEntry {
-                candidate_idx: idx,
-                wall: store
-                    .view()
-                    .item_meta(c.law.face, c.law.item)
-                    .map(|m| m.wall)
-                    .unwrap_or(Wall::LI),
-                missing_count: c.recognition.missing.len(),
-                generality_rank: c.recognition.matched.len(),
-            })
-            .collect();
         let three_layer = three_layer_frontier(&all_entries);
         let three_layer_json = jarr(
             &three_layer
@@ -679,12 +721,6 @@ fn cmd_shuo(args: &[String]) -> Result<String, String> {
                 .map(|e| e.candidate_idx.to_string())
                 .collect::<Vec<_>>(),
         );
-
-        let front_entries: Vec<FrontierEntry> = front
-            .iter()
-            .copied()
-            .map(|i| all_entries[i])
-            .collect();
 
         let (selected_json, winner_line) = if let Some(st_name) = stance.as_deref() {
             let preference = match st_name {
@@ -696,7 +732,7 @@ fn cmd_shuo(args: &[String]) -> Result<String, String> {
                     ));
                 }
             };
-            if front_entries.is_empty() {
+            if three_layer.is_empty() {
                 ("null".into(), "无前沿候选，无法依愿择一。".into())
             } else {
                 let yuan_stance = YuanStance {
@@ -704,7 +740,7 @@ fn cmd_shuo(args: &[String]) -> Result<String, String> {
                     wall: Wall::YUAN,
                     preference,
                 };
-                let sel = select_with_yuan_stance(&front_entries, &yuan_stance)
+                let sel = select_with_yuan_stance(&three_layer, &yuan_stance)
                     .map_err(|e| format!("select_with_yuan_stance failed: {e:?}"))?;
                 let sj = jobj(&[
                     ("stance", jstr(st_name)),
@@ -834,7 +870,8 @@ fn run_fishery_scenario() -> Result<(String, String), String> {
     let holds_at = resolve_item(&table_snap, "渔非皆亡")?;
     let falsum_at = resolve_item(&table_snap, "空")?;
 
-    let (que_json, shift_json, speak_json, speak_count) = session.with_rehearsal_store(|store| {
+    let (que_json, shift_json, speak_json, speak_count, que_verdict_name, que_recheck_ok, que_wall, matched_ledger) =
+        session.with_rehearsal_store(|store| {
         let mut pool = Pool::new();
         let mut fuel = Fuel::new(ANALYSIS_FUEL);
 
@@ -895,9 +932,11 @@ fn run_fishery_scenario() -> Result<(String, String), String> {
                 .map_err(|e| format!("fishery speak candidate recheck failed: {e:?}"))?;
         }
 
+        let q_recheck_ok = !que_checked.is_empty();
+        let s_recheck_ok = !shift_recheck.is_empty();
         let qj = jobj(&[
             ("verdict", jstr(que_v.name())),
-            ("recheck_ok", jbool(true)),
+            ("recheck_ok", jbool(q_recheck_ok)),
             ("witnesses", que_checked.len().to_string()),
             ("wall_bits", que_wall.to_string()),
             ("late_stop_entries", late_tel.len().to_string()),
@@ -909,7 +948,7 @@ fn run_fishery_scenario() -> Result<(String, String), String> {
             ("class", jstr(drop_class_name(shifted.class))),
             ("verdict", jstr(shifted.verdict.name())),
             ("holes", shifted.holes.len().to_string()),
-            ("recheck_ok", jbool(true)),
+            ("recheck_ok", jbool(s_recheck_ok)),
             ("wall_bits", shift_wall.to_string()),
         ]);
         let spj = jobj(&[
@@ -917,7 +956,16 @@ fn run_fishery_scenario() -> Result<(String, String), String> {
             ("candidates", spoken.candidates.len().to_string()),
             ("matched_ledger_ding", jbool(matched_ledger)),
         ]);
-        Ok::<_, String>((qj, sj, spj, spoken.candidates.len()))
+        Ok::<_, String>((
+            qj,
+            sj,
+            spj,
+            spoken.candidates.len(),
+            que_v.name(),
+            q_recheck_ok,
+            que_wall,
+            matched_ledger,
+        ))
     })?;
 
     // 5) Real LinearMarginExhaustion through daoli-smt QF_LRA + pure-理 certifier
@@ -1084,8 +1132,11 @@ fn run_fishery_scenario() -> Result<(String, String), String> {
 
     let readable = [
         "【场景 1】小湖捕鱼与不可逆期限 (fishery)".to_string(),
-        "  分裂裁决: 缺 (Verdict::recheck PASS, wall_bits=0, 由 canon_04 小湖晚收败绩 证出)".to_string(),
-        format!("  说(speak): 识别 {speak_count} 个候选，含 渔步守账 定"),
+        format!(
+            "  分裂裁决: {que_verdict_name} (Verdict::recheck={}, wall_bits={que_wall}, 由 canon_04 小湖晚收败绩 证出)",
+            if que_recheck_ok { "PASS" } else { "NONE" },
+        ),
+        format!("  说(speak): 识别 {speak_count} 个候选，matched_ledger_ding={matched_ledger}"),
         format!("  Oracle 裕量耗尽: {} ({}, wall_bits={margin_wall})", margin_cert.verdict_zh(), margin_cert.verdict_code()),
         format!("  最粗探针 [壁={}]: {probe_msg}", wall_label(probe.wall)),
         format!("  期限告警: {deadline_msg}"),
@@ -1120,7 +1171,7 @@ fn run_prefix_probe_scenario() -> Result<(String, String), String> {
             ("class", jstr(drop_class_name(shifted.class))),
             ("verdict", jstr(shifted.verdict.name())),
             ("holes", shifted.holes.len().to_string()),
-            ("recheck_ok", jbool(true)),
+            ("recheck_ok", jbool(!s_recheck.is_empty())),
             ("wall_bits", s_wall.to_string()),
         ]))
     })?;
@@ -1211,7 +1262,7 @@ fn run_prefix_probe_scenario() -> Result<(String, String), String> {
 
         let qj = jobj(&[
             ("verdict", jstr(que_v.name())),
-            ("recheck_ok", jbool(true)),
+            ("recheck_ok", jbool(!qc.is_empty())),
             ("witnesses", qc.len().to_string()),
             ("wall_bits", qw.to_string()),
             ("refute_readout_cites", ru.cites.len().to_string()),
@@ -1238,30 +1289,38 @@ fn run_prefix_probe_scenario() -> Result<(String, String), String> {
         other => return Err(format!("expected BeiCertified for prefix-probe, got {other:?}")),
     };
 
-    // Real finite-set belief filtering via `probe_split::step_belief` & `compare_history_vs_memoryless`
-    // states 0=init, 1=shown0, 2=shown1, 3=safe, 4=bad
+    // Genuine shared-observation decision stage matching `BeliefFilter.lean:444-460`:
+    //   0 = start    (obs=0)
+    //   1 = showZero (obs=1) -> 3 = pickZero (obs=3, act 0 -> safe=5, act 1 -> bad=6)
+    //   2 = showOne  (obs=2) -> 4 = pickOne  (obs=3, act 0 -> bad=6,  act 1 -> safe=5)
+    // At the decision stage, `obs=3` is genuinely shared between states 3 and 4.
     let transitions = vec![
-        (0, 0, 1), // step 0 -> obs 0 (明示零) -> state 1
-        (0, 0, 2), // step 0 -> obs 1 (明示一) -> state 2
-        (1, 0, 3), // from state 1, act 0 -> safe
-        (1, 1, 4), // from state 1, act 1 -> bad
-        (2, 0, 4), // from state 2, act 0 -> bad
-        (2, 1, 3), // from state 2, act 1 -> safe
+        (0, 0, 1),
+        (0, 0, 2),
+        (1, 0, 3),
+        (2, 0, 4),
+        (3, 0, 5),
+        (3, 1, 6),
+        (4, 0, 6),
+        (4, 1, 5),
     ];
-    let mut obs_of = BTreeMap::new();
-    obs_of.insert(0, 10);
-    obs_of.insert(1, 0); // 明示零
-    obs_of.insert(2, 1); // 明示一
-    obs_of.insert(3, 2); // safe
-    obs_of.insert(4, 3); // bad
+    let obs_of = BTreeMap::from([
+        (0usize, 0usize), // start
+        (1, 1),           // showZero
+        (2, 2),           // showOne
+        (3, 3),           // pickZero (SHARED decision obs=3)
+        (4, 3),           // pickOne  (SHARED decision obs=3)
+        (5, 4),           // safe
+        (6, 5),           // bad
+    ]);
     let sys = BeliefTransition {
-        transitions: transitions.clone(),
+        transitions,
         obs_of,
     };
     let init = BeliefState {
         possible: BTreeSet::from([0usize]),
     };
-    let safe_states = BTreeSet::from([3usize]);
+    let safe_states = BTreeSet::from([5usize]);
     let reach_under_act = |belief: &BTreeSet<usize>, act: usize| -> BTreeSet<usize> {
         let mut out = BTreeSet::new();
         for &s in belief {
@@ -1279,36 +1338,40 @@ fn run_prefix_probe_scenario() -> Result<(String, String), String> {
             !next.is_empty() && next.iter().all(|s| safe_states.contains(s))
         })
     };
-    let b_after_0 = step_belief(&sys, &init, 0, 0).possible;
-    let b_after_1 = step_belief(&sys, &init, 0, 1).possible;
-    let trace_cmp = compare_history_vs_memoryless(&sys, &init, &[0, 0], &[0, 2], &safe_states);
-    let h_next_0 = reach_under_act(&b_after_0, 0);
-    let h_next_1 = reach_under_act(&b_after_1, 1);
-    let history_safe = !b_after_0.is_empty()
-        && !b_after_1.is_empty()
-        && can_stay_safe(&b_after_0)
-        && can_stay_safe(&b_after_1);
-    let memoryless_merged: BTreeSet<usize> = b_after_0.union(&b_after_1).copied().collect();
-    let ml_act0_next = reach_under_act(&memoryless_merged, 0);
-    let ml_act1_next = reach_under_act(&memoryless_merged, 1);
-    let memoryless_safe = can_stay_safe(&memoryless_merged);
+    // Run `probe_split::compare_history_vs_memoryless` over both real two-step traces
+    // ending at the shared decision observation `obs=3`.
+    let cmp_zero = compare_history_vs_memoryless(&sys, &init, &[0, 0], &[1, 3], &BTreeSet::from([3]));
+    let cmp_one = compare_history_vs_memoryless(&sys, &init, &[0, 0], &[2, 3], &BTreeSet::from([4]));
+    let b_pick_0 = &cmp_zero.belief_final.possible;
+    let b_pick_1 = &cmp_one.belief_final.possible;
+    let memoryless_fiber = &cmp_zero.memoryless_fiber.possible;
+    let h_next_0 = reach_under_act(b_pick_0, 0);
+    let h_next_1 = reach_under_act(b_pick_1, 1);
+    let history_safe = !b_pick_0.is_empty()
+        && !b_pick_1.is_empty()
+        && can_stay_safe(b_pick_0)
+        && can_stay_safe(b_pick_1);
+    let ml_act0_next = reach_under_act(memoryless_fiber, 0);
+    let ml_act1_next = reach_under_act(memoryless_fiber, 1);
+    let memoryless_safe = can_stay_safe(memoryless_fiber);
+    let ml_fiber_json = jarr(&memoryless_fiber.iter().map(|s| s.to_string()).collect::<Vec<_>>());
 
     let world_zero = WorldTrace {
-        id: "shown_zero".into(),
+        id: "pick_zero".into(),
         features: vec![
-            ("now_obs".into(), "now_choose".into()),
+            ("now_obs".into(), "obs_3".into()),
             ("first_step_signal".into(), "明示零".into()),
         ],
-        window_obs: vec!["now_choose".into()],
+        window_obs: vec!["obs_3".into()],
         safe: true,
     };
     let world_one = WorldTrace {
-        id: "shown_one".into(),
+        id: "pick_one".into(),
         features: vec![
-            ("now_obs".into(), "now_choose".into()),
+            ("now_obs".into(), "obs_3".into()),
             ("first_step_signal".into(), "明示一".into()),
         ],
-        window_obs: vec!["now_choose".into()],
+        window_obs: vec!["obs_3".into()],
         safe: false,
     };
     let probe = extract_coarsest_probe(&world_zero, &world_one)
@@ -1342,13 +1405,16 @@ fn run_prefix_probe_scenario() -> Result<(String, String), String> {
         (
             "belief_comparison",
             jobj(&[
+                ("shared_decision_obs", "3".into()),
                 ("history_aware_verdict", jstr(if history_safe { "定" } else { "缺" })),
-                ("history_belief_sizes", jarr(&[b_after_0.len().to_string(), b_after_1.len().to_string()])),
+                ("history_belief_sizes", jarr(&[b_pick_0.len().to_string(), b_pick_1.len().to_string()])),
                 ("history_next_safe", jbool(h_next_0 == safe_states && h_next_1 == safe_states)),
-                ("trace_history_safe", jbool(trace_cmp.history_safe)),
-                ("trace_belief_empty", jbool(trace_cmp.belief_empty)),
+                ("trace_history_safe", jbool(cmp_zero.history_safe && cmp_one.history_safe)),
+                ("trace_belief_empty", jbool(cmp_zero.belief_empty || cmp_one.belief_empty)),
+                ("history_strictly_better", jbool(cmp_zero.history_strictly_better && cmp_one.history_strictly_better)),
                 ("memoryless_verdict", jstr(if memoryless_safe { "定" } else { "缺" })),
-                ("memoryless_belief_size", memoryless_merged.len().to_string()),
+                ("memoryless_belief_size", memoryless_fiber.len().to_string()),
+                ("memoryless_fiber_states", ml_fiber_json),
                 ("memoryless_act0_hits_bad", jbool(ml_act0_next.iter().any(|s| !safe_states.contains(s)))),
                 ("memoryless_act1_hits_bad", jbool(ml_act1_next.iter().any(|s| !safe_states.contains(s)))),
             ]),
@@ -1358,16 +1424,16 @@ fn run_prefix_probe_scenario() -> Result<(String, String), String> {
 
     let readable = [
         "【场景 2】前缀监控分裂与主动探针 (prefix-probe)".to_string(),
-        format!("  分裂裁决: 缺 (Verdict::recheck PASS, wall_bits=0; 现观裂推翻读出 已证)"),
+        "  分裂裁决: 缺 (Verdict::recheck PASS, wall_bits=0; 现观裂推翻读出 已证)".to_string(),
         format!("  有限穷举 Oracle: {} ({}, wall_bits={oracle_wall})", oracle_verdict.verdict_zh(), oracle_verdict.verdict_code()),
         format!("  最粗探针 [壁={}]: {} ({} vs {})", wall_label(probe.wall), probe.feature_name, probe.value_a, probe.value_b),
         format!(
-            "  信念滤波对照: 历史追踪={} (单态信念 {:?}/{:?}) vs 无记忆现观={} (混并规模 {})",
+            "  信念滤波对照 (共享决策观测 obs=3): 历史追踪={} (单态信念 {:?}/{:?}) vs 无记忆现观纤维={} ({:?})",
             if history_safe { "定" } else { "缺" },
-            b_after_0,
-            b_after_1,
+            b_pick_0,
+            b_pick_1,
             if memoryless_safe { "定" } else { "缺" },
-            memoryless_merged.len(),
+            memoryless_fiber,
         ),
     ]
     .join("\n");
@@ -1398,7 +1464,7 @@ fn run_brake_drift_scenario() -> Result<(String, String), String> {
             ("class", jstr(drop_class_name(shifted.class))),
             ("verdict", jstr(shifted.verdict.name())),
             ("holes", shifted.holes.len().to_string()),
-            ("recheck_ok", jbool(true)),
+            ("recheck_ok", jbool(!sr.is_empty())),
             ("wall_bits", sw.to_string()),
         ]))
     })?;
@@ -1481,6 +1547,24 @@ fn run_brake_drift_scenario() -> Result<(String, String), String> {
     );
     let drift_report = tracker.analyze(Some(&x5));
     let has_drift_gwen = drift_report.witness_gwen.is_some();
+    let (witness_gwen_compiled, witness_gwen_wall_bits, witness_gwen_dual_verified) =
+        if let Some(ref wgwen) = drift_report.witness_gwen {
+            let mut w_sess = GeneralSession::with_bootstrap().map_err(|e| format!("{e:?}"))?;
+            let bundle = w_sess
+                .compile(wgwen)
+                .map_err(|e| format!("drift witness_gwen failed to compile: {e:?}"))?;
+            let wb = bundle.chapters.iter().fold(0u8, |a, c| a | c.wall_bits);
+            let dual = !bundle.chapters.is_empty()
+                && bundle.chapters.iter().all(|c| c.dual_edition_verified);
+            if wb != 0 || !dual {
+                return Err(format!(
+                    "drift witness_gwen not pure-理 dual-verified (wall_bits={wb}, dual={dual})"
+                ));
+            }
+            (true, wb, dual)
+        } else {
+            return Err("expected drift_tracker to emit witness_gwen".into());
+        };
 
     // Real daoli-smt QF_LRA fractional drift gap (17/3, 41/7) certified pure-理
     let from_band = ThresholdBand::new(ExactRat::new(1, 3).unwrap(), ExactRat::new(17, 3).unwrap());
@@ -1516,47 +1600,28 @@ fn run_brake_drift_scenario() -> Result<(String, String), String> {
         other => return Err(format!("expected BeiCertified for brake-drift SMT, got {other:?}")),
     };
 
-    // Explicit 独 ⊭ Pareto frontier via `probe_split::three_layer_frontier`
-    // (real store walls; neither dominates; NO default winner!)
-    let brake_entries = vec![
-        FrontierEntry {
-            candidate_idx: 0,
-            wall: sunset_wall,
-            missing_count: 0,
-            generality_rank: 1,
-        },
-        FrontierEntry {
-            candidate_idx: 1,
-            wall: irrevocable_wall,
-            missing_count: 0,
-            generality_rank: 1,
-        },
-    ];
-    let brake_frontier = three_layer_frontier(&brake_entries);
-    let frontier_opts = jarr(&[
+    // Honest governance properties of the SAME brake system (NOT mutually exclusive options!):
+    // - `限期刹可解` proves a timer-expiry resolution path exists from any safe state.
+    // - `正槛刹不可撤` proves positive quorum disables *vote-based* revocation (`众撤`)
+    //   while active (and an infinite `启刹` self-loop exists: possible ≠ inevitable);
+    //   it does NOT claim that `刹开态` (with remaining_ticks=1) cannot expire by timer.
+    let compatible_props = jarr(&[
         jobj(&[
-            ("option", jstr("限期刹可解|ca_sunset_brake_resolvable")),
+            ("law", jstr("限期刹可解|ca_sunset_brake_resolvable")),
             ("wall", jstr(&wall_label(sunset_wall))),
             ("wall_bits", sunset_wall.bits().to_string()),
-            ("missing", "0".into()),
-            ("recovers_by_sunset", jbool(true)),
-            ("irrevocable_lock", jbool(false)),
+            ("property", jstr("timer_expiry_resolution_exists")),
+            ("note", jstr("from any safe brake state, a finite recovery path to 刹已解 exists via timer expiry")),
         ]),
         jobj(&[
-            ("option", jstr("正槛刹不可撤|ca_positive_quorum_irrevocable")),
+            ("law", jstr("正槛刹不可撤|ca_positive_quorum_irrevocable")),
             ("wall", jstr(&wall_label(irrevocable_wall))),
             ("wall_bits", irrevocable_wall.bits().to_string()),
-            ("missing", "0".into()),
-            ("recovers_by_sunset", jbool(false)),
-            ("irrevocable_lock", jbool(true)),
+            ("property", jstr("positive_quorum_blocks_vote_revocation_while_active")),
+            ("blocks_timer_expiry", jbool(false)),
+            ("note", jstr("disables 众撤 (vote-based revocation) after invocation and exhibits an infinite 启刹 self-loop; does not refute timer expiry")),
         ]),
     ]);
-    let frontier_indices = jarr(
-        &brake_frontier
-            .iter()
-            .map(|e| e.candidate_idx.to_string())
-            .collect::<Vec<_>>(),
-    );
 
     let json = jobj(&[
         ("id", jstr("brake-drift")),
@@ -1577,6 +1642,9 @@ fn run_brake_drift_scenario() -> Result<(String, String), String> {
                 ("verdict", jstr(drift_report.verdict.as_en())),
                 ("verdict_zh", jstr(drift_report.verdict.as_zh())),
                 ("has_witness_gwen", jbool(has_drift_gwen)),
+                ("witness_gwen_compiled", jbool(witness_gwen_compiled)),
+                ("witness_gwen_wall_bits", witness_gwen_wall_bits.to_string()),
+                ("witness_gwen_dual_verified", jbool(witness_gwen_dual_verified)),
                 ("tracked_state", jstr("5")),
             ]),
         ),
@@ -1594,8 +1662,7 @@ fn run_brake_drift_scenario() -> Result<(String, String), String> {
             "normative_boundary",
             jobj(&[
                 ("boundary", jstr("独 ⊭")),
-                ("frontier", frontier_opts),
-                ("frontier_indices", frontier_indices),
+                ("compatible_properties", compatible_props),
                 ("no_default_winner", jbool(true)),
                 ("requires_yuan_stance", jbool(true)),
                 ("required_wall", jstr("愿")),
@@ -1609,7 +1676,7 @@ fn run_brake_drift_scenario() -> Result<(String, String), String> {
     let readable = [
         "【场景 3】模糊阈值漂移与正槛刹车治理 (brake-drift)".to_string(),
         format!(
-            "  阈移追踪: x=5 沿 [2,4]→[4,7]→[6,8] 判态={} ({}, witness_gwen={has_drift_gwen})",
+            "  阈移追踪: x=5 沿 [2,4]→[4,7]→[6,8] 判态={} ({}, witness_gwen_compiled={witness_gwen_compiled}, wall_bits={witness_gwen_wall_bits}, dual={witness_gwen_dual_verified})",
             drift_report.verdict.as_zh(),
             drift_report.status.as_en(),
         ),
@@ -1619,7 +1686,7 @@ fn run_brake_drift_scenario() -> Result<(String, String), String> {
             smt_cert.verdict_zh(),
             smt_cert.verdict_code(),
         ),
-        "  律义之界 (独 ⊭): [限期刹可解] 与 [正槛刹不可撤] 互不支配，默认 winner=null，择一须显式持壁「愿」。".to_string(),
+        "  律义之界 (独 ⊭): [限期刹可解]（到期可解路径）与 [正槛刹不可撤]（启后禁众撤投票撤回，且存在启刹自环，不等同永不到期）为同一刹制的两条相容性质；治理取舍须显式持壁「愿」，默认 winner=null。".to_string(),
     ]
     .join("\n");
     Ok((json, readable))

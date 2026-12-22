@@ -442,6 +442,108 @@ fn deadline_alerts_never_guess_undeclared_deadline() {
 // ------------------------------------------------------------------ 4. 前沿与愿
 
 #[test]
+fn certify_fiber_split_que_rejects_posited_and_yun_fix_witnesses() {
+    let (mut store, table) = load_corpus();
+    let mut pool = Pool::new();
+    let falsum = global(&mut pool, &table, "空", &[]);
+    let truth = global(&mut pool, &table, "真", &[]);
+    let sig_fails = pool.pi(truth, falsum);
+    let sig_holds = pool.pi(sig_fails, falsum);
+
+    // 1) Two well-typed `Body::Posited` witnesses under `Wall::YUAN` MUST be rejected!
+    let pos_posited = pool
+        .seal(&[Draft {
+            sig: sig_holds,
+            body: DraftBody::Posited,
+            role: Role::Lv,
+            reach: Reach::Out,
+            wall: Wall::YUAN,
+            stratum: 0,
+            univ_params: 0,
+        }])
+        .unwrap();
+    let neg_posited = pool
+        .seal(&[Draft {
+            sig: sig_fails,
+            body: DraftBody::Posited,
+            role: Role::Lv,
+            reach: Reach::Out,
+            wall: Wall::YUAN,
+            stratum: 0,
+            univ_params: 0,
+        }])
+        .unwrap();
+    assert!(
+        store.lin().commit(Delta::Ning(pos_posited.clone()), &mut fuel()).is_ok()
+            && store.lin().commit(Delta::Ning(neg_posited.clone()), &mut fuel()).is_ok(),
+        "sanity: posited YUAN units are well-typed under Store::lin"
+    );
+    let r_posited = certify_fiber_split_que(
+        &mut store,
+        &mut pool,
+        truth,
+        0,
+        &pos_posited,
+        ItemIdx(0),
+        &neg_posited,
+        ItemIdx(0),
+        &mut fuel(),
+    );
+    assert!(
+        matches!(r_posited, Err(DongError::Refused(Refusal::NoProof(ItemIdx(0))))),
+        "posited witnesses must never certify 缺: {r_posited:?}"
+    );
+
+    // 2) Two well-typed `Wall::YUN` `Fix` self-loop witnesses MUST be rejected!
+    let v0 = pool.var(0);
+    let fix_loop = pool.fix(falsum, v0);
+    let pos_yun_body = pool.lam(sig_fails, fix_loop);
+    let pos_yun = pool
+        .seal(&[Draft {
+            sig: sig_holds,
+            body: DraftBody::Shown(pos_yun_body),
+            role: Role::Lv,
+            reach: Reach::Out,
+            wall: Wall::YUN,
+            stratum: 0,
+            univ_params: 0,
+        }])
+        .unwrap();
+    let neg_yun_body = pool.lam(truth, fix_loop);
+    let neg_yun = pool
+        .seal(&[Draft {
+            sig: sig_fails,
+            body: DraftBody::Shown(neg_yun_body),
+            role: Role::Lv,
+            reach: Reach::Out,
+            wall: Wall::YUN,
+            stratum: 0,
+            univ_params: 0,
+        }])
+        .unwrap();
+    assert!(
+        store.lin().commit(Delta::Ning(pos_yun.clone()), &mut fuel()).is_ok()
+            && store.lin().commit(Delta::Ning(neg_yun.clone()), &mut fuel()).is_ok(),
+        "sanity: YUN Fix units are accepted by Store::lin"
+    );
+    let r_yun = certify_fiber_split_que(
+        &mut store,
+        &mut pool,
+        truth,
+        0,
+        &pos_yun,
+        ItemIdx(0),
+        &neg_yun,
+        ItemIdx(0),
+        &mut fuel(),
+    );
+    assert!(
+        matches!(r_yun, Err(DongError::Refused(Refusal::NoProof(ItemIdx(0))))),
+        "Wall::YUN Fix witnesses must never certify 缺: {r_yun:?}"
+    );
+}
+
+#[test]
 fn three_layer_frontier_and_explicit_yuan_stance_selector() {
     assert!(wall_purity_rank(Wall::LI) < wall_purity_rank(Wall::YAN));
     assert!(wall_purity_rank(Wall::YAN) < wall_purity_rank(Wall::YUAN));
@@ -479,6 +581,12 @@ fn three_layer_frontier_and_explicit_yuan_stance_selector() {
         preference: StancePreference::PreferPureWall,
     };
     assert_eq!(select_with_yuan_stance(&[], &ok_stance), Err(StanceError::EmptyFrontier));
+
+    let dup_ids = vec![
+        FrontierEntry { candidate_idx: 7, wall: Wall::LI, missing_count: 0, generality_rank: 1 },
+        FrontierEntry { candidate_idx: 7, wall: Wall::YAN, missing_count: 0, generality_rank: 1 },
+    ];
+    assert_eq!(select_with_yuan_stance(&dup_ids, &ok_stance), Err(StanceError::DuplicateCandidateIdx(7)));
 
     // PreferPureWall selects candidate 0 and sacrifices [1, 2], carrying Wall::YUAN.
     let s_pure = select_with_yuan_stance(&f, &ok_stance).unwrap();

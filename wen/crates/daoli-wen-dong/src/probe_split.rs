@@ -29,7 +29,7 @@ use alloc::vec::Vec;
 use core::cmp::Reverse;
 
 use daoli_wen_li::Xing;
-use daoli_wen_ti::{CandidateZi, Fuel, ItemIdx, Wall};
+use daoli_wen_ti::{Body, CandidateZi, Fuel, ItemIdx, Reach, Wall};
 
 use crate::pool::{Pool, Tm};
 use crate::speak::frontier;
@@ -70,10 +70,26 @@ pub fn certify_fiber_split_que(
     neg_item: ItemIdx,
     fuel: &mut Fuel,
 ) -> Result<Verdict, DongError> {
+    let validate_half = |unit: &CandidateZi<Xing>, item: ItemIdx| -> Result<(), DongError> {
+        let meta = match unit.items().get(item.0 as usize) {
+            Some(m) if m.reach == Reach::Out => *m,
+            _ => return Err(DongError::Refused(Refusal::NoSuchItem(item))),
+        };
+        if matches!(meta.body, Body::Posited) || meta.wall.contains(Wall::YUN) {
+            return Err(DongError::Refused(Refusal::NoProof(item)));
+        }
+        Ok(())
+    };
+    validate_half(pos_unit, pos_item)?;
+    validate_half(neg_unit, neg_item)?;
+
     let holds = Witness { unit: pos_unit.clone(), item: pos_item };
     let fails = Witness { unit: neg_unit.clone(), item: neg_item };
     let verdict = Verdict::Que { ctx_len: context_len, fails: fails.clone(), holds };
-    verdict.recheck(store, fuel).map_err(DongError::Refused)?;
+    let checked = verdict.recheck(store, fuel).map_err(DongError::Refused)?;
+    if let Some(c) = checked.iter().find(|c| c.wall.contains(Wall::YUN)) {
+        return Err(DongError::Refused(Refusal::NoProof(c.item)));
+    }
 
     let (all, _) = fails.refutes(store.view(), pool).map_err(DongError::Refused)?;
     if all != claim {
@@ -486,6 +502,8 @@ pub enum StanceError {
     MissingYuanWall(Wall),
     /// The supplied frontier is empty.
     EmptyFrontier,
+    /// Two entries share the same `candidate_idx`.
+    DuplicateCandidateIdx(usize),
 }
 
 /// Select one entry from `frontier` under an explicit [`YuanStance`].
@@ -503,6 +521,12 @@ pub fn select_with_yuan_stance(
     }
     if frontier.is_empty() {
         return Err(StanceError::EmptyFrontier);
+    }
+    let mut seen_ids = BTreeSet::new();
+    for e in frontier {
+        if !seen_ids.insert(e.candidate_idx) {
+            return Err(StanceError::DuplicateCandidateIdx(e.candidate_idx));
+        }
     }
     let chosen_pos = match stance.preference {
         StancePreference::PreferPureWall => frontier

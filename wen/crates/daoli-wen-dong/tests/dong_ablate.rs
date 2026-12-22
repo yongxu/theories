@@ -235,9 +235,10 @@ fn plan_ablation_classifies_unused_proof_only_in_statement_and_unread() {
     let p_hole = plan_ablation(&mut store, &mut pool, item(&table, "闭蕴破证"), 5, &mut fuel()).unwrap();
     assert!(p_hole.dropped_claim.is_some());
     match p_hole.status {
-        AblationStatus::HoleLeft { drop_class, holes, residual_law } => {
+        AblationStatus::HoleLeft { drop_class, holes, residual_law, obligations } => {
             assert_eq!(drop_class, DropClass::ProofOnly);
             assert_eq!(holes.len(), 3);
+            assert!(!obligations.is_empty());
             let w = residual_law.expect("residual law should be built");
             assert!(!w.recheck(&mut store, &mut fuel()).unwrap().held);
         }
@@ -481,7 +482,117 @@ fn certify_ablation_bei_strictly_rejects_lying_and_invalid_counter_units() {
         "missing counter_item must be rejected: {r:?}"
     );
 
+    // (h) Well-typed `Wall::YUN` `Fix` self-loop counterproof (`λ _. Fix f : 空. f`)
+    //     passes `Store::lin` as an execution-only item, yet MUST be rejected as a
+    //     logical `悖` verdict!
+    let fix_loop = {
+        let f_var = pool.var(0);
+        pool.fix(falsum, f_var)
+    };
+    let yun_body = pool.lam(dropped_zero, fix_loop);
+    let yun_counter = seal_candidate(
+        &mut pool,
+        ill_sig,
+        DraftBody::Shown(yun_body),
+        Role::Lv,
+        Reach::Out,
+        Wall::YUN,
+        0,
+        0,
+    );
+    assert!(
+        store.lin().commit(daoli_wen_ti::Delta::Ning(yun_counter.clone()), &mut fuel()).is_ok(),
+        "sanity: YUN Fix counter-unit must actually be accepted by Store::lin"
+    );
+    let r = certify_ablation_bei(&mut store, &mut pool, law, 7, &yun_counter, ItemIdx(0), &mut fuel());
+    assert!(
+        matches!(r, Err(DongError::Refused(Refusal::NoProof(ItemIdx(0))))),
+        "Wall::YUN Fix counterproof must be rejected: {r:?}"
+    );
+
     assert_eq!((store.chain(), store.len()), before, "rejections never mutate the store");
+}
+
+#[test]
+fn certify_ablation_bei_rejects_wall_laundering_on_fresh_candidate() {
+    let (mut store, table) = load_corpus();
+    let mut pool = Pool::new();
+    let truth = global(&mut pool, &table, "真", &[]);
+    let truth_intro = global(&mut pool, &table, "真立", &[]);
+    let falsum = global(&mut pool, &table, "空", &[]);
+    let sort0 = pool.sort(Level::Zero);
+
+    // YAN-walled alias `yan_true : 理境 := 真`.
+    let yan_true_unit = pool
+        .seal(&[Draft {
+            sig: sort0,
+            body: DraftBody::Shown(truth),
+            role: Role::Ti,
+            reach: Reach::Out,
+            wall: Wall::YAN,
+            stratum: 0,
+            univ_params: 0,
+        }])
+        .unwrap();
+    store
+        .commit(daoli_wen_ti::Delta::Ning(yan_true_unit.clone()), &mut fuel())
+        .expect("commit yan_true");
+    let yan_true = pool.cst(daoli_wen_dong::ItemAt::new(yan_true_unit.face_hash(), ItemIdx(0)), &[]);
+
+    // Law: `(q : 真) -> (h : 空) -> yan_true -> 空`.
+    // Dropping entry 1 (`h : 空`) yields `dropped_claim = Π (_ : 真), (yan_true -> 空)` (carries `Wall::YAN`!).
+    let yan_true_to_f = pool.pi(yan_true, falsum);
+    let l2_sig = pool.pis(&[truth, falsum], yan_true_to_f);
+    let v1 = pool.var(1);
+    let b1 = pool.lam(yan_true, v1);
+    let b2 = pool.lam(falsum, b1);
+    let l2_body = pool.lam(truth, b2);
+    let l2_unit = seal_candidate(
+        &mut pool,
+        l2_sig,
+        DraftBody::Hidden(l2_body),
+        Role::Lv,
+        Reach::Out,
+        Wall::YAN,
+        0,
+        0,
+    );
+    store
+        .commit(daoli_wen_ti::Delta::Ning(l2_unit.clone()), &mut fuel())
+        .expect("commit yan law");
+    let l2_at = daoli_wen_dong::ItemAt::new(l2_unit.face_hash(), ItemIdx(0));
+
+    // Uncommitted pure `Wall::LI` proof of `(真 -> 真 -> 空) -> 空` (convertible to `dropped_claim -> 空`!).
+    // Must NOT launder away `Wall::YAN`!
+    let pure_dropped = pool.pis(&[truth, truth], falsum);
+    let pure_refuter_sig = pool.pi(pure_dropped, falsum);
+    let v0 = pool.var(0);
+    let app_body = pool.apps(v0, &[truth_intro, truth_intro]);
+    let pure_refuter_body = pool.lam(pure_dropped, app_body);
+    let pure_launder = seal_candidate(
+        &mut pool,
+        pure_refuter_sig,
+        DraftBody::Hidden(pure_refuter_body),
+        Role::Lv,
+        Reach::Out,
+        Wall::LI,
+        0,
+        0,
+    );
+    let r = certify_ablation_bei(&mut store, &mut pool, l2_at, 1, &pure_launder, ItemIdx(0), &mut fuel());
+    assert!(
+        matches!(
+            r,
+            Err(DongError::Refused(Refusal::Commit(
+                daoli_wen_ti::CommitError::TaintDropped {
+                    inferred,
+                    declared: Wall::LI,
+                    ..
+                }
+            ))) if inferred.contains(Wall::YAN)
+        ),
+        "pure LI uncommitted proof must NOT launder YAN dropped_claim: {r:?}"
+    );
 }
 
 // ------------------------------------------------------------ ablate_all_entries
