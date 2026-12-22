@@ -445,7 +445,7 @@ class TestBoundaryGate(unittest.TestCase):
             text=True,
             check=False,
         )
-        self.assertEqual(p_ablate.returncode, 0, p_ablate.stderr)
+        self.assertEqual(p_ablate.returncode, 2, p_ablate.stderr)  # not blocked, not certified
         data_ablate = json.loads(p_ablate.stdout)
         self.assertEqual(data_ablate["zone"], bg.ZONE_SLIPPERY_LIGHTHOUSE)
 
@@ -454,6 +454,7 @@ class TestBoundaryGate(unittest.TestCase):
                 sys.executable, "-B", "-O", "-m", "mirror", "boundary-check",
                 "--action-type", "read_file",
                 "--target", "README.md",
+                "--reversible",
                 "--json",
             ],
             cwd=str(REPO_ROOT),

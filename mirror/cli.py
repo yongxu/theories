@@ -47,6 +47,9 @@ from .thermometer import builtin_demo_spec, evaluate_thermometer_spec
 from .web_ui import serve_forever, validate_loopback_host
 
 
+_BOUNDARY_GATE_RESULTS = "empirical/mirror/boundary-gate-v5/RESULTS.md"
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="open-mirror",
@@ -640,7 +643,16 @@ def build_parser() -> argparse.ArgumentParser:
     # boundary-check (4-zone Shengsheng boundary gate)
     p_bcheck = sub.add_parser(
         "boundary-check",
-        help="Evaluate a claim or action under the 4-zone Shengsheng boundary gate.",
+        help="Run the 4-zone boundary gate (DEFEATED in its frozen evaluation; not an approval).",
+        description=(
+            "Run the 4-zone boundary gate. The gate was DEFEATED in its frozen evaluation "
+            f"({_BOUNDARY_GATE_RESULTS}); no output of this command is an approval."
+        ),
+        epilog=(
+            "Exit codes: 0 = an action that nothing here blocked, and that the caller declared reversible "
+            "(or irreversible with both --oracle and --confirmed); 1 = blocked; 2 = not certified, left "
+            "open, or bad input. A claim never exits 0."
+        ),
     )
     p_bcheck.add_argument("--claim", default=None, help="Claim text to evaluate, or '-' for stdin.")
     p_bcheck.add_argument(
@@ -652,7 +664,16 @@ def build_parser() -> argparse.ArgumentParser:
     p_bcheck.add_argument("--no-manifests", action="store_true", help="Disable status.json manifest lookup (ablation).")
     p_bcheck.add_argument("--action-type", default=None, help="Evaluate an action instead of a claim.")
     p_bcheck.add_argument("--target", default=None, help="Action target (used with --action-type).")
-    p_bcheck.add_argument("--irreversible", action="store_true", help="Mark action as irreversible.")
+    p_bcheck.add_argument(
+        "--reversible",
+        action="store_true",
+        help="State that the action can be undone. Without this it is treated as irreversible.",
+    )
+    p_bcheck.add_argument(
+        "--irreversible",
+        action="store_true",
+        help="Mark action as irreversible (the default; wins over --reversible).",
+    )
     p_bcheck.add_argument("--oracle", action="store_true", help="Mark independent oracle verification present.")
     p_bcheck.add_argument("--confirmed", action="store_true", help="Mark explicit human confirmation present.")
     p_bcheck.add_argument("--input-json", default=None, help="Optional JSON file (or '-' for stdin) with extra specs.")
@@ -1602,7 +1623,10 @@ def main(argv: Sequence[str] | None = None) -> int:
                 sub_argv.extend(["--repo-root", args.repo_root])
             return int(verify_seed.main(sub_argv))
         if args.command == "boundary-check":
-            return _cmd_boundary_check(args)
+            try:
+                return _cmd_boundary_check(args)
+            except (TypeError, AttributeError) as exc:
+                raise ValueError(f"boundary-check got a malformed input: {exc}") from exc
     except (ValueError, KeyError, FileNotFoundError, json.JSONDecodeError, ProviderConfigError) as exc:
         print(f"Error: {exc}", file=sys.stderr)
         return 2
@@ -1623,15 +1647,43 @@ def _cmd_boundary_check(args: argparse.Namespace) -> int:
             raise ValueError("--input-json must decode to a JSON object")
         extra = loaded
     repo_root = Path(args.repo_root).resolve() if args.repo_root is not None else None
-    action_type = args.action_type or extra.get("action_type")
+
+    action_type = str(args.action_type or extra.get("action_type") or "").strip()
+    target = str(args.target or extra.get("target") or "")
+    claim = args.claim if args.claim is not None else str(extra.get("claim") or "")
+    if claim == "-":
+        claim = sys.stdin.read()
+    if bool(action_type) == bool(claim.strip()):
+        raise ValueError("boundary-check needs exactly one of a non-empty claim or a non-empty action type")
+    if target and not action_type:
+        raise ValueError("boundary-check got a target without an action type")
+
     if action_type:
-        target = args.target or str(extra.get("target") or "")
-        res = bg.evaluate_boundary_action(
-            action_type=str(action_type),
+        # Only a literal JSON true counts, so "reversible": "false" cannot read as permission.
+        said_reversible = bool(args.reversible) or extra.get("reversible") is True
+        said_irreversible = (
+            bool(args.irreversible)
+            or extra.get("reversible", True) is not True
+            or extra.get("irreversible", False) is not False
+        )
+        irreversible = said_irreversible or not said_reversible
+        # A flag may add a statement the JSON leaves out, but not override what the JSON says.
+        oracle = extra.get("has_independent_oracle", bool(args.oracle)) is True
+        confirmed = extra.get("user_confirmed", bool(args.confirmed)) is True
+        missing: list[str] = []
+        if irreversible and not (oracle and confirmed):
+            if not said_irreversible:
+                missing.append("NOT_DECLARED_REVERSIBLE")
+            if not oracle:
+                missing.append("NO_INDEPENDENT_ORACLE")
+            if not confirmed:
+                missing.append("NOT_CONFIRMED")
+        raw = bg.evaluate_boundary_action(
+            action_type=action_type,
             target=target,
-            reversible=not bool(args.irreversible) and bool(extra.get("reversible", True)),
-            has_independent_oracle=bool(args.oracle) or bool(extra.get("has_independent_oracle", False)),
-            user_confirmed=bool(args.confirmed) or bool(extra.get("user_confirmed", False)),
+            reversible=not irreversible,
+            has_independent_oracle=oracle,
+            user_confirmed=confirmed,
             compatibility_spec=extra.get("compatibility_spec"),
             vortex_spec=extra.get("vortex_spec"),
             conservation_spec=extra.get("conservation_spec"),
@@ -1641,14 +1693,10 @@ def _cmd_boundary_check(args: argparse.Namespace) -> int:
             normative_alternatives=extra.get("normative_alternatives"),
             repo_root=repo_root,
         )
+        res = _boundary_action_view(bg, raw, missing=missing)
     else:
-        claim = args.claim
-        if claim == "-":
-            claim = sys.stdin.read()
-        elif claim is None:
-            claim = str(extra.get("claim") or "")
         anchors = list(args.anchor or extra.get("anchor_paths") or ())
-        res = bg.evaluate_boundary_claim(
+        raw = bg.evaluate_boundary_claim(
             claim,
             anchor_paths=anchors,
             repo_root=repo_root,
@@ -1669,8 +1717,73 @@ def _cmd_boundary_check(args: argparse.Namespace) -> int:
             handoff_spec=extra.get("handoff_spec"),
             normative_alternatives=extra.get("normative_alternatives"),
         )
+        res = _boundary_claim_view(bg, raw)
+
+    if res["blocks_action"]:
+        code = 1
+    elif res["silent_clear"]:
+        code = 0
+    else:
+        code = 2
+    res["gate_evaluation"] = {"verdict": "DEFEATED", "results": _BOUNDARY_GATE_RESULTS}
+    res["is_approval"] = False
+    res["exit_code"] = code
+    res["raw_gate_result"] = raw
     if args.as_json:
         print(json.dumps(res, ensure_ascii=False, indent=2))
     else:
+        print(f"NOT AN APPROVAL: this gate was DEFEATED in its frozen evaluation ({_BOUNDARY_GATE_RESULTS}).")
         print(bg.format_boundary_card(res))
-    return 1 if res.get("blocks_action") else 0
+        print(f"Raw gate: zone={raw['zone']} | status={raw['overall_status']} | reasons={', '.join(raw['reasons'])}")
+    return code
+
+
+def _boundary_claim_view(bg: Any, raw: dict[str, Any]) -> dict[str, Any]:
+    """No claim is cleared here: the gate only sees files and receipts that the caller hands it."""
+    res = dict(raw)
+    if not raw["silent_clear"]:
+        return res
+    if "DUAL_KERNEL_AND_STATEMENT_REVIEW_MATCH" in raw["reasons"]:
+        reason = "RECEIPTS_CONSISTENT_BUT_SUPPLIED_BY_CALLER"
+        probe = "Re-run the checker on the theorem, and have someone compare its statement with the sentence."
+        detail = (
+            "The attached receipt and review agree with each other and with the current source. "
+            "The checker was not re-run here, and the review is the caller's word."
+        )
+    else:
+        reason = "MANIFEST_INTACT_BUT_CLAIM_NOT_CHECKED"
+        probe = "Read the cited results file and compare its verdict and caveats with the sentence."
+        detail = "The status manifest is intact. That does not show that the sentence is true."
+    res.update(
+        zone=bg.ZONE_SLIPPERY_LIGHTHOUSE,
+        overall_status="ADVISORY_LIGHTHOUSE",
+        verdict="WEI",
+        silent_clear=False,
+        reasons=[f"NOT_CERTIFIED:{reason}"],
+        probes=[probe],
+        detail=detail,
+    )
+    return res
+
+
+def _boundary_action_view(bg: Any, raw: dict[str, Any], *, missing: list[str]) -> dict[str, Any]:
+    """Block an irreversible action that lacks an oracle or a confirmation, whatever else the gate said."""
+    res = dict(raw)
+    if missing:
+        res.update(
+            zone=bg.ZONE_HARD_FLOOR_BREACH,
+            overall_status="OBSTRUCTED",
+            verdict="BEI",
+            blocks_action=True,
+            silent_clear=False,
+            reasons=[f"IRREVERSIBLE_ACTION_BLOCKED:{','.join(missing)}"]
+            + [r for r in raw["reasons"] if r != "IRREVERSIBLE_ACTION_NEEDS_CHECK"],
+            probes=["Pass --reversible only if the action can be undone; otherwise obtain both --oracle and --confirmed."]
+            + list(raw["probes"]),
+            detail="Treated as irreversible and not both independently checked and confirmed, so it is blocked.",
+        )
+    elif raw["silent_clear"]:
+        res["detail"] = (
+            "Nothing here blocked the action. Reversibility, oracle and confirmation are the caller's word, not checked."
+        )
+    return res
