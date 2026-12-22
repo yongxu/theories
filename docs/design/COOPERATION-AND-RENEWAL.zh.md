@@ -165,6 +165,12 @@
 | 一种安排从少数能否扩展 | 旧 `CoalitionBasinDynamics.lean` 第 669–692、772–786 行有十人例，分界 16/21，要到八人。`MarkovBasinStability.lean` 第 985–1022 行固定阶段收益、换机制，分界从 16/21 变 1/7，稀突变下的长期分布可分别集中在零人与十人。这个极限不给期限内的到达保证。 |
 | 各自只能见到局部，如何交接 | 旧[私下监测](../../history/pieces/alignment-and-governance/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/PrivateMonitoringBeliefFree.lean#L969)、[抗合谋](../../history/pieces/alignment-and-governance/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/CollusionResistantCoGovernance.lean#L411)、[更一般的重复博弈](../../history/pieces/alignment-and-governance/lean/constructive-synthesis/ConstructiveSynthesis/GeneralFolkTheorem.lean#L118)是不同前提的旧入口。现役另有[分散相容](../../formal/Dao/Alignment/Theory/DecentralizedCompat.lean)、[多主体共选与代价](../../formal/Dao/Alignment/Theory/MultiAgentCoSelection.lean#L812)、[代际交接](../../formal/Dao/Alignment/Theory/GenerationalHandoff.lean#L1123)。不能把各自存在的做法默认成同一份可执行的约定。 |
 
+**三处复核补正（边界仍敞开，未解 `Q5`/`Q11`）：**
+
+- **独立类型抗贿界（`bbm_independent_type_bribe_wall`）**：该界不依赖预算平衡假设——将两向误报激励不等式相加，转移支付即恒等抵消，直接得 `B ≤ span`；它仅约束单人如实申报的激励条件，尚不直接推出整套制度被俘获；而同文件的共命运正例限于全员一致危险信号，不含首个独自吹哨人。
+- **私下监测恢复桥反例（`PrivateMonitoringBeliefFree`）**：归档证明并未从实际汇报过程推出所用的公开监控博弈——取其自身参数 `n=4, t=3, c=1` 与分歧率 `1/5`，当诚实汇报 `110` 具正概率时，第 4 人可单方左右公告板（`DE-04` 边界）；且同伴一致奖励同样会奖赏「齐声撒谎的被俘获多数」。
+- **内生耦合演化墙与 `IT12` 勘误（`EndogenousCouplingEvolution`）**：短视界下存在筑墙陷阱，且耦合一旦收缩至阈值下方，小幅扰动无法重建耦合（迟滞不可逆收缩墙）；配套合成验证 `IT12` 须连同 [C5 复核](../../history/explorations/direction-review-20261216/PROBE-AND-RETURN-2026-12-12.zh.md#it12) 一起读——冻结正文写 `0.45` 而代码实为 `0.30`（实测 `32/80 = 0.40`）。此外，[协作基础设施（`the-fork`）](../../history/pieces/foundations-and-logic/theories/the-fork-and-cooperative-infrastructure/README.md#L40)的反俘获五征（隐蔽、单向、强制、不可替代、不可逆）与「退出成本不危及生计」底线目前仍属设计原则，尚待真实制度检验。
+
 ### 早已算过从竞赛转向合作，也有几处把出发当成到达
 
 **竞速论文有过渡方案。** `selecting-the-selectors` 一路修到 v7.3，问赢一轮究竟能换来什么。限制把胜利兑换成下一轮的控制权，保障基本供给，留下独立复核、申诉和替换的机会。在稿中两人例，守约得 `R`，抢先成功得 `T`，及时处置后得 `P−F`。当 `T>R`、`T−P+F>0`，对守约者守约严格较好，恰需及时处置率 `p > (T−R)/(T−P+F)`。等号打平。赢家所得很大时，光靠检查会要求接近次次及时。降低抢先能带走的好处也能改变门槛。

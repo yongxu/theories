@@ -5,7 +5,7 @@ schema = 1
 keys = [
   { name = "loop-row",      pattern = '^L([1-9]|1[0-5])$',   home = "docs/LOOP.md",   note = "L1-L15 alignment ledger rows (R1-R4 receipts)" },
   { name = "red-card",      pattern = '^DE-(0[1-9]|[12][0-9]|3[0-3])$', home = "history/archaeology/ledgers/dead-ends-and-retractions.zh.md", note = "DE-01..DE-33; per-card status in history/archaeology/data/dead_ends.json" },
-  { name = "empirical-id",  pattern = '^(EX[1-9]|TR2|LA4|AD1|UE31b|MQ[1-7]|EV19|MIR-RRI-[12]|MIR-HW-(1|P1)|DECONFOUND-V2|TR2-L5|EBS-SNOW-CRAB-V1)$', home = "empirical/TESTS.md", note = "registered trials" },
+  { name = "empirical-id",  pattern = '^(EX[1-9]|TR2|LA4|AD1|UE31b|MQ[1-7]|EV1[89]|MIR-RRI-[12]|MIR-HW-(1|P1)|DECONFOUND-V2|TR2-L5|EBS-SNOW-CRAB-V1)$', home = "empirical/TESTS.md", note = "registered trials" },
   { name = "empirical-id-branch", pattern = '^MEOS1$',   home = "history/branches/meos1-multi-eig-eos-tube-20261210/experiments/multi-eig-eos-tube-lab/RESULTS.md", note = "not in live TESTS.md; unmerged branch overlay" },
   { name = "thesis",        pattern = '^T[1-8]$',        home = "empirical/TESTS.md", note = "By-thesis table" },
   { name = "formal-retired", pattern = '^RET-\d{2,}$',   home = "history/archaeology/data/lean_retired.json", note = "Tier-4 retired formal artifacts (zero-loss vault)" },
