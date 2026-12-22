@@ -1,7 +1,12 @@
 import Dao.Core.Spine
 import Dao.Core.Structure.CausalPoset
+import Dao.Core.Structure.ChoiceScope
+import Dao.Core.Structure.GluingObstruction
 import Dao.Core.Structure.HeytingCoproduct
 import Dao.Core.Structure.JointChoice
+import Dao.Core.Structure.MacroUnit
+import Dao.Core.Structure.OpenRevision
+import Dao.Core.Structure.RecursiveUnit
 import Dao.Core.Communication.CrossModelResourceControl
 import Dao.Core.Communication.Completion
 import Dao.Core.Structure.Vocabulary

@@ -41,7 +41,7 @@ private def isBarrelModule (modStr : String) : Bool :=
 private def classifyModule (policy : PolicySpec) (modStr : String) : Except String PolicyTier :=
   let isQuar := policy.quarantinedModules.any (· == modStr)
   let isMeta := policy.excludeZeroAxiom.contains modStr
-  let isZero := !isMeta && policy.zeroAxiomPrefixes.any (matchesPrefix modStr)
+  let isZero := !isQuar && !isMeta && policy.zeroAxiomPrefixes.any (matchesPrefix modStr)
   let isStdDomain :=
     !isQuar && !isMeta && !isZero &&
     (matchesPrefix modStr "Dao.Analysis" ||

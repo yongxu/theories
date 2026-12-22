@@ -608,6 +608,71 @@ def check_parity_and_barrels(
             )
 
 
+def check_analysis_connectivity(
+    layers: dict,
+    all_adj: dict[str, list[tuple[str, str, int]]],
+    disk_rank_mods: dict[str, str],
+    errors: list[str],
+) -> None:
+    """Enforce that every Dao.Analysis.* module either transitively imports Dao.Core.*
+    or is explicitly registered under [policy].standalone_analysis_modules (no stale entries)."""
+    policy = layers.get("policy", {})
+    raw_list = policy.get("standalone_analysis_modules")
+    if raw_list is None:
+        return
+    if not isinstance(raw_list, list) or not all(isinstance(v, str) for v in raw_list):
+        errors.append("formal/layers.toml:1: standalone_analysis_modules must be a list of strings")
+        return
+    seen_list: set[str] = set()
+    for mod in raw_list:
+        if mod in seen_list:
+            errors.append(f"formal/layers.toml:1: duplicate entry '{mod}' in standalone_analysis_modules")
+        seen_list.add(mod)
+
+    standalone = seen_list
+
+    def reaches_core(start: str) -> bool:
+        visited: set[str] = set()
+        stack = [start]
+        while stack:
+            cur = stack.pop()
+            if cur in visited:
+                continue
+            visited.add(cur)
+            if cur == "Dao.Core" or cur.startswith("Dao.Core."):
+                return True
+            for nxt, _, _ in all_adj.get(cur, ()):
+                if nxt not in visited:
+                    stack.append(nxt)
+        return False
+
+    analysis_mods = sorted(m for m in disk_rank_mods if m.startswith("Dao.Analysis."))
+    for mod in analysis_mods:
+        connected = reaches_core(mod)
+        if not connected and mod not in standalone:
+            errors.append(
+                f"{disk_rank_mods[mod]}:1: disconnected Dao.Analysis island '{mod}' does not "
+                "transitively import Dao.Core.* and is missing from [policy].standalone_analysis_modules"
+            )
+        elif connected and mod in standalone:
+            errors.append(
+                f"formal/layers.toml:1: stale standalone_analysis_modules entry '{mod}' "
+                "(module now transitively imports Dao.Core.*)"
+            )
+
+    for mod in sorted(standalone):
+        if mod not in disk_rank_mods:
+            errors.append(
+                f"formal/layers.toml:1: stale standalone_analysis_modules entry '{mod}' "
+                "(module does not exist on disk)"
+            )
+        elif not mod.startswith("Dao.Analysis."):
+            errors.append(
+                f"formal/layers.toml:1: invalid standalone_analysis_modules entry '{mod}' "
+                "(must start with 'Dao.Analysis.')"
+            )
+
+
 def check_repo(repo_root: Path, *, check_index: bool = True) -> list[str]:
     formal_dir = repo_root / "formal"
     layers_path = formal_dir / "layers.toml"
@@ -943,6 +1008,7 @@ def check_repo(repo_root: Path, *, check_index: bool = True) -> list[str]:
         # Parity check 1: formal/layers.toml <-> formal/Dao/Test/Axioms.lean PolicySpec
         check_policy_spec(axioms_path, expected_policy, errors)
         check_parity_and_barrels(formal_dir, layers, all_adj, disk_rank_mods, rank_zero, errors)
+        check_analysis_connectivity(layers, all_adj, disk_rank_mods, errors)
 
     # 6. Auto-generated formal/INDEX.md freshness lock
     if check_index and expected_policy is not None:

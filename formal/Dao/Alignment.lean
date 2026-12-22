@@ -20,20 +20,9 @@ import Dao.Alignment.Theory.OneShotInquiry
 import Dao.Alignment.Theory.SignalResponse
 import Dao.Alignment.Theory.TrayLearning
 import Dao.Alignment.Theory.LearnedReading
-import Dao.Alignment.Theory.HiddenWiring
 import Dao.Alignment.Theory.SwitchCapacity
-import Dao.Alignment.Theory.ChangeEvidence
 import Dao.Alignment.Theory.LocalPairing
 import Dao.Alignment.Theory.PairReadout
-import Dao.Alignment.Theory.PairErasure
-import Dao.Alignment.Theory.FormedSwitch
-import Dao.Alignment.Theory.PhasedStream
-import Dao.Alignment.Theory.PhasedCopy
-import Dao.Alignment.Theory.ReceiverStream
-import Dao.Alignment.Theory.LocalOverwrite
-import Dao.Alignment.Theory.LastReading
-import Dao.Alignment.Theory.SharedPulse
-import Dao.Alignment.Theory.SharedSwitch
 import Dao.Alignment.Theory.AnonymousFeedback
 import Dao.Alignment.Theory.UnaskedResponse
 import Dao.Alignment.Theory.Perspective
@@ -97,6 +86,7 @@ import Dao.Alignment.Runtime.ExtractorRefinement
 import Dao.Alignment.Runtime.VerdictWasmScalars
 import Dao.Alignment.Runtime.VerdictWasmCuts
 import Dao.Alignment.Runtime.VerdictWasmModule
+import Dao.Alignment.Runtime.VerdictAdapters
 
 -- Alignment Empirical Evidence Bridges (`0`-axiom `Init`-only, Tier 2 Extension)
 import Dao.Alignment.Evidence.TR2SplitBridge
@@ -119,5 +109,6 @@ import Dao.Alignment.Bridges.Mechanistic
 # Alignment, Governance, Runtime & Mechanistic Bridges (`Dao.Alignment`, Rank 3)
 
 Barrel re-exporting all active `Dao.Alignment.{Theory,Governance,Runtime,Evidence,Quantitative,Bridges}`
-modules. Tier-3 quarantined `Dao.Alignment.OssCommitSplitBridge` is isolated in `DaoQuarantined`.
+modules. Tier-3 quarantined modules (`OssCommitSplitBridge`, the 10 `RETRACTED` `Theory` modules,
+and tightly coupled `SharedPulse`) are isolated in `DaoQuarantined`.
 -/

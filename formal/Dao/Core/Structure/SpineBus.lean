@@ -5,6 +5,9 @@ import Dao.Core.Structure.OpenCarrierDynamics
 import Dao.Core.Structure.CoveringAndGluing
 import Dao.Core.Structure.DynamicWriteGraph
 import Dao.Core.Structure.OrderAndCycles
+import Dao.Core.Kernel.FiniteResponse
+import Dao.Core.Kernel.ResponseDiagnosis
+import Dao.Core.Kernel.FiniteReading
 
 set_option autoImplicit false
 set_option genInjectivity false
@@ -1120,5 +1123,181 @@ theorem writeReachNotReflexiveWitness :
   ⟨relClosureRefl _ (),
    Reach.refl _ (),
    fun hR => by cases hR with | one h => exact h | more h _ => exact h⟩
+
+/-! ## 6. Canonical Verdict Lattice & Core Verdict Adapters (`#[]` zero-axiom) -/
+
+/-- Canonical three-level severity verdict shared across Core and Alignment:
+`allow` (no obstruction detected), `openLocus` (unresolved/undecided/needs more signal or locus),
+and `obstruct` (hard breach, split, contradiction, or structural obstruction). -/
+inductive CanonVerdict where
+  | allow
+  | openLocus
+  | obstruct
+  deriving BEq, DecidableEq
+
+/-- Total severity preorder on `CanonVerdict`: `allow ≤ openLocus ≤ obstruct`.
+(Distinct from `Openness.TriVerdict.le`, which is the information ordering with `openLocus` bottom.) -/
+def CanonVerdict.le : CanonVerdict → CanonVerdict → Prop
+  | .allow, _ => True
+  | .openLocus, .openLocus => True
+  | .openLocus, .obstruct => True
+  | .obstruct, .obstruct => True
+  | _, _ => False
+
+theorem canonVerdictLeRefl (v : CanonVerdict) : CanonVerdict.le v v := by
+  cases v <;> trivial
+
+theorem canonVerdictLeTrans {a b c : CanonVerdict}
+    (hab : CanonVerdict.le a b) (hbc : CanonVerdict.le b c) : CanonVerdict.le a c := by
+  cases a <;> cases b <;> cases c <;> simp only [CanonVerdict.le] at hab hbc ⊢ <;>
+    first | trivial | exact hab | exact hbc
+
+theorem canonVerdictLeAntisym {a b : CanonVerdict}
+    (hab : CanonVerdict.le a b) (hba : CanonVerdict.le b a) : a = b := by
+  cases a <;> cases b <;> simp only [CanonVerdict.le] at hab hba <;>
+    first | rfl | exact False.elim hab | exact False.elim hba
+
+theorem canonVerdictLeTotal (a b : CanonVerdict) :
+    CanonVerdict.le a b ∨ CanonVerdict.le b a := by
+  cases a <;> cases b <;> first | exact Or.inl trivial | exact Or.inr trivial
+
+theorem canonVerdictAllowBottom (v : CanonVerdict) : CanonVerdict.le .allow v := by
+  cases v <;> trivial
+
+theorem canonVerdictObstructTop (v : CanonVerdict) : CanonVerdict.le v .obstruct := by
+  cases v <;> trivial
+
+/-- Severity join (least upper bound under `CanonVerdict.le`):
+`obstruct` dominates `openLocus`, which dominates `allow`. -/
+def CanonVerdict.join : CanonVerdict → CanonVerdict → CanonVerdict
+  | .obstruct, _ => .obstruct
+  | _, .obstruct => .obstruct
+  | .openLocus, _ => .openLocus
+  | _, .openLocus => .openLocus
+  | .allow, .allow => .allow
+
+theorem canonVerdictJoinIdem (a : CanonVerdict) : CanonVerdict.join a a = a := by
+  cases a <;> rfl
+
+theorem canonVerdictJoinComm (a b : CanonVerdict) :
+    CanonVerdict.join a b = CanonVerdict.join b a := by
+  cases a <;> cases b <;> rfl
+
+theorem canonVerdictJoinAssoc (a b c : CanonVerdict) :
+    CanonVerdict.join (CanonVerdict.join a b) c =
+      CanonVerdict.join a (CanonVerdict.join b c) := by
+  cases a <;> cases b <;> cases c <;> rfl
+
+theorem canonVerdictJoinAllowLeft (a : CanonVerdict) :
+    CanonVerdict.join .allow a = a := by
+  cases a <;> rfl
+
+theorem canonVerdictJoinAllowRight (a : CanonVerdict) :
+    CanonVerdict.join a .allow = a := by
+  cases a <;> rfl
+
+theorem canonVerdictJoinObstructLeft (a : CanonVerdict) :
+    CanonVerdict.join .obstruct a = .obstruct := by
+  cases a <;> rfl
+
+theorem canonVerdictJoinObstructRight (a : CanonVerdict) :
+    CanonVerdict.join a .obstruct = .obstruct := by
+  cases a <;> rfl
+
+theorem canonVerdictLeJoinLeft (a b : CanonVerdict) :
+    CanonVerdict.le a (CanonVerdict.join a b) := by
+  cases a <;> cases b <;> trivial
+
+theorem canonVerdictLeJoinRight (a b : CanonVerdict) :
+    CanonVerdict.le b (CanonVerdict.join a b) := by
+  cases a <;> cases b <;> trivial
+
+theorem canonVerdictJoinLeast {a b c : CanonVerdict}
+    (ha : CanonVerdict.le a c) (hb : CanonVerdict.le b c) :
+    CanonVerdict.le (CanonVerdict.join a b) c := by
+  cases a <;> cases b <;> cases c <;> simp only [CanonVerdict.le, CanonVerdict.join] at ha hb ⊢ <;>
+    first | trivial | exact ha | exact hb
+
+theorem canonVerdictJoinMono {a₁ a₂ b₁ b₂ : CanonVerdict}
+    (ha : CanonVerdict.le a₁ a₂) (hb : CanonVerdict.le b₁ b₂) :
+    CanonVerdict.le (CanonVerdict.join a₁ b₁) (CanonVerdict.join a₂ b₂) :=
+  canonVerdictJoinLeast
+    (canonVerdictLeTrans ha (canonVerdictLeJoinLeft a₂ b₂))
+    (canonVerdictLeTrans hb (canonVerdictLeJoinRight a₂ b₂))
+
+/-- Adapter from `Openness.TriVerdict` onto `CanonVerdict` (severity order).
+Note that `TriVerdict.le` places `openLocus` at the bottom (information order), whereas
+`CanonVerdict.le` orders by severity `allow ≤ openLocus ≤ obstruct`. -/
+def ofTriVerdict : Dao.Core.Kernel.Openness.TriVerdict → CanonVerdict
+  | .allow => .allow
+  | .openLocus => .openLocus
+  | .reject => .obstruct
+
+theorem ofTriVerdict_reject_obstruct : ofTriVerdict .reject = .obstruct := rfl
+
+theorem ofTriVerdict_allow_le_openLocus :
+    CanonVerdict.le (ofTriVerdict .allow) (ofTriVerdict .openLocus) := trivial
+
+theorem ofTriVerdict_openLocus_le_reject :
+    CanonVerdict.le (ofTriVerdict .openLocus) (ofTriVerdict .reject) := trivial
+
+/-- Adapter from `Dissipation.Deadlines.MonitorVerdict` (`t/u/f`) onto `CanonVerdict`. -/
+def ofMonitorVerdict : Dao.Core.Dissipation.Deadlines.MonitorVerdict → CanonVerdict
+  | .t => .allow
+  | .u => .openLocus
+  | .f => .obstruct
+
+theorem ofMonitorVerdict_f_obstruct : ofMonitorVerdict .f = .obstruct := rfl
+
+/-- Adapter from `CoveringAndGluing.GluingOutcome` onto `CanonVerdict`. -/
+def ofGluingOutcome {Patch : Type u} {Point : Type v} {Val : Type w}
+    {C : CoverSite Patch Point Val} : GluingOutcome Patch Point Val C → CanonVerdict
+  | .preserved _ => .allow
+  | .obstructed _ => .obstruct
+
+theorem ofGluingOutcome_obstructed_eq {Patch : Type u} {Point : Type v} {Val : Type w}
+    {C : CoverSite Patch Point Val} (twist : CoverTwistHolonomy C) :
+    ofGluingOutcome (.obstructed twist) = .obstruct := rfl
+
+/-- Adapter from `Kernel.FiniteResponse.Reply` onto `CanonVerdict`. -/
+def ofFiniteResponseReply {S : Type u} {A : Type v} {E : Type w}
+    {states : List S} {menu : List A} {ok : S → A → Prop} {see : S → E} {z : E} :
+    Dao.Core.Kernel.FiniteResponse.Reply states menu ok see z → CanonVerdict
+  | .pick .. => .allow
+  | .unseen .. => .openLocus
+  | .blocked .. => .obstruct
+
+theorem ofFiniteResponseReply_blocked_eq {S : Type u} {A : Type v} {E : Type w}
+    {states : List S} {menu : List A} {ok : S → A → Prop} {see : S → E} {z : E}
+    (b : Dao.Core.Kernel.FiniteResponse.Obstruction states menu ok)
+    (present : Dao.Core.Kernel.FiniteResponse.Occupied states see z)
+    (same : ∀ s, s ∈ b.rows → see s = z) :
+    ofFiniteResponseReply (.blocked b present same) = .obstruct := rfl
+
+/-- Adapter from `Kernel.ResponseDiagnosis` (`FiniteResponse.Diagnosis`) onto `CanonVerdict`. -/
+def ofResponseDiagnosis {S : Type u} {A : Type v} {E : Type w}
+    {states : List S} {menu : List A} {ok : S → A → Prop} {see : S → E} :
+    Dao.Core.Kernel.FiniteResponse.Diagnosis states menu ok see → CanonVerdict
+  | .rule .. => .allow
+  | .needsSignal .. => .openLocus
+  | .noAction .. => .obstruct
+
+theorem ofResponseDiagnosis_noAction_eq {S : Type u} {A : Type v} {E : Type w}
+    {states : List S} {menu : List A} {ok : S → A → Prop} {see : S → E}
+    (s : S) (listed : s ∈ states) (rejects : ∀ a ∈ menu, ¬ ok s a) :
+    ofResponseDiagnosis (see := see) (.noAction s listed rejects) = .obstruct := rfl
+
+/-- Adapter from `Kernel.FiniteReading.Answer` onto `CanonVerdict`. -/
+def ofFiniteReadingAnswer {S : Type u} {O : Type v}
+    {xs : List S} {see : S → O} {q : S → Bool} :
+    Dao.Core.Kernel.FiniteReading.Answer xs see q → CanonVerdict
+  | .rule .. => .allow
+  | .split .. => .obstruct
+
+theorem ofFiniteReadingAnswer_split_eq {S : Type u} {O : Type v}
+    {xs : List S} {see : S → O} {q : S → Bool}
+    (a b : Dao.Core.Kernel.FiniteReading.Row xs)
+    (indist : see a = see b) (yes : q a = true) (no : q b ≠ true) :
+    ofFiniteReadingAnswer (.split a b indist yes no) = .obstruct := rfl
 
 end Dao.Core.Structure.SpineBus

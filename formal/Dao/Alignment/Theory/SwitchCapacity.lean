@@ -10,8 +10,6 @@ Fragility: the number 4 depends on the script and the symmetry. Delaying the dea
 Do not cite this as a general states-per-site law for plasticity. The rebuilt question
 is tracked in docs/design/REDISCOVERING-CONCEPTS.zh.md#change.
 -/
-import Dao.Alignment.Theory.HiddenWiring
-
 set_option genInjectivity false
 set_option autoImplicit false
 
@@ -30,7 +28,13 @@ output. The lower bound does not give the program the switch time.
 
 namespace Dao.Alignment.Theory.SwitchCapacity
 
-open HiddenWiring (Tables Perfect)
+/-- Minimal table/wiring interface inlined locally so `SwitchCapacity` does not
+depend on quarantined `HiddenWiring`. -/
+abbrev Tables := (Bool → Bool) × (Bool → Bool)
+
+def tool (w : Bool) (p : Tables) (x : Bool) : Bool := p.2 (p.1 x ^^ w)
+
+def Perfect (w : Bool) (p : Tables) : Prop := ∀ x, tool w p x = x
 
 structure Rule (S : Type) where
   initial : S
@@ -85,7 +89,7 @@ private theorem orientation (w : Bool) (p : Tables)
     p.1 true = false ∧ p.1 false = true ∧ p.2 w = true := by
   have one := good true
   have zero := good false
-  unfold HiddenWiring.tool at one zero
+  unfold tool at one zero
   have a : p.1 true = false := by
     cases e : p.1 true with
     | false => rfl

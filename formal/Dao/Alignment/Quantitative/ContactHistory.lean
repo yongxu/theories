@@ -10,7 +10,6 @@ Reusable: the technique of proving a real-valued update sound for a finite abstr
 Do not cite this as a general result on eligibility traces or plasticity. The rebuilt
 question is tracked in docs/design/REDISCOVERING-CONCEPTS.zh.md#change.
 -/
-import Dao.Alignment.Theory.HiddenWiring
 import Dao.Alignment.Theory.TrayLearning
 import Mathlib.Data.Real.Basic
 import Mathlib.Tactic.Linarith
@@ -137,9 +136,15 @@ theorem localStep (d : Setting) {s : Cell} {m : Mark} (h : Fits s m) (used ok : 
 
 /-! ## Closing the loop on the original two jobs -/
 
-open Dao.Alignment.Theory.HiddenWiring (Tables)
+/-- Pair of two-entry lookup tables (sender and receiver), inlined locally so
+`ContactHistory` does not depend on quarantined `HiddenWiring`. -/
+abbrev Tables := (Bool → Bool) × (Bool → Bool)
+
 namespace H
-export Dao.Alignment.Theory.HiddenWiring (tool Perfect OneEach)
+def tool (w : Bool) (p : Tables) (x : Bool) : Bool := p.2 (p.1 x ^^ w)
+def Perfect (w : Bool) (p : Tables) : Prop := ∀ x, tool w p x = x
+def OneEach (p q : Tables) : Prop :=
+  (∃ x, q.1 x = p.1 x) ∧ ∃ y, q.2 y = p.2 y
 end H
 
 /-- First coordinate selects a worker (false for sender), second its local port. -/

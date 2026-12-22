@@ -12,6 +12,7 @@ it can. Its general form belongs to Dao.Analysis.Decision (FutureEvidence, Black
 See docs/design/REDISCOVERING-CONCEPTS.zh.md#change.
 -/
 import Dao.Alignment.Theory.SwitchCapacity
+import Dao.Alignment.Theory.HiddenWiring
 
 set_option genInjectivity false
 set_option autoImplicit false

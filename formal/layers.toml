@@ -18,8 +18,49 @@ zero_axiom_prefixes = [
 # Exact module names only. No descendant inherits this exception.
 exclude_zero_axiom = ["Dao.Core.Meta"]
 # Tier-3 path-stable quarantine: strict #[] zero-axiom, excluded from default rank barrels
-# and DaoAlignment globs, imported only by DaoQuarantined / Dao.Test.Axioms.
-quarantined_modules = ["Dao.Alignment.OssCommitSplitBridge"]
+# and DaoAlignment/DaoZeroAxiomDomains globs, imported only by DaoQuarantined / Dao.Test.Axioms.
+# Includes OssCommitSplitBridge, the 10 STATUS RETRACTED Theory modules, and tightly coupled
+# SharedPulse (STATUS NARROWED, built directly on PhasedCopy/FormedSwitch/ChangeEvidence).
+quarantined_modules = [
+  "Dao.Alignment.OssCommitSplitBridge",
+  "Dao.Alignment.Theory.ChangeEvidence",
+  "Dao.Alignment.Theory.FormedSwitch",
+  "Dao.Alignment.Theory.HiddenWiring",
+  "Dao.Alignment.Theory.LastReading",
+  "Dao.Alignment.Theory.LocalOverwrite",
+  "Dao.Alignment.Theory.PairErasure",
+  "Dao.Alignment.Theory.PhasedCopy",
+  "Dao.Alignment.Theory.PhasedStream",
+  "Dao.Alignment.Theory.ReceiverStream",
+  "Dao.Alignment.Theory.SharedPulse",
+  "Dao.Alignment.Theory.SharedSwitch",
+]
+# Pure-Mathlib standalone Dao.Analysis substrate modules that intentionally do not import
+# Dao.Core.* (every Dao.Analysis.* module must either transitively import Dao.Core.* or be
+# listed here; stale or now-connected entries are rejected by check_architecture.py).
+standalone_analysis_modules = [
+  # Decision theory: sequential reading & timing budgets
+  "Dao.Analysis.Decision.DelayedQuestion",
+  "Dao.Analysis.Decision.ReadBudget",
+  "Dao.Analysis.Decision.TimelyReply",
+  # Dynamics: eligibility SNR, feedback weights, and delayed/reciprocal response
+  "Dao.Analysis.Dynamics.EligibilitySNR",
+  "Dao.Analysis.Dynamics.FeedbackWeight",
+  "Dao.Analysis.Dynamics.PhaseResponse",
+  "Dao.Analysis.Dynamics.RecentInput",
+  "Dao.Analysis.Dynamics.ReciprocalResponse",
+  "Dao.Analysis.Dynamics.WalkFeedback",
+  # Dynamics: geometric mechanics, Noether conservation, Lie algebra & symplectic/Poisson flow
+  "Dao.Analysis.Dynamics.FieldNoether",
+  "Dao.Analysis.Dynamics.LieAlgebraDynamics",
+  "Dao.Analysis.Dynamics.NoetherConservation",
+  "Dao.Analysis.Dynamics.SymmetryFlowBridge",
+  "Dao.Analysis.Dynamics.SymplecticPoisson",
+  # Geometry: finite-dimensional network & signal/return dimension substrates
+  "Dao.Analysis.Geometry.RenouNetwork",
+  "Dao.Analysis.Geometry.ReturnDimension",
+  "Dao.Analysis.Geometry.SignalDimension",
+]
 optional_targets = []
 # Require every 'spine' module (including barrels and Dao.Core.Kernel.*) to appear as an
 # exact key in [policy.prefix_tiers] rather than silently inheriting 'spine' from a prefix.
@@ -67,20 +108,20 @@ require_explicit_spine = true
 "Dao.Core.Structure.Carrier" = "spine"
 "Dao.Core.Structure.CausalCompression" = "spine"
 "Dao.Core.Structure.CausalPoset" = "extension"
-"Dao.Core.Structure.ChoiceScope" = "spine"
+"Dao.Core.Structure.ChoiceScope" = "extension"
 "Dao.Core.Structure.CoupledWeb" = "spine"
 "Dao.Core.Structure.CoveringAndGluing" = "spine"
 "Dao.Core.Structure.DynamicWriteGraph" = "spine"
-"Dao.Core.Structure.GluingObstruction" = "spine"
+"Dao.Core.Structure.GluingObstruction" = "extension"
 "Dao.Core.Structure.GroupFactorization" = "spine"
 "Dao.Core.Structure.HeytingCoproduct" = "extension"
 "Dao.Core.Structure.HorizonAtlas" = "spine"
 "Dao.Core.Structure.JointChoice" = "extension"
-"Dao.Core.Structure.MacroUnit" = "spine"
+"Dao.Core.Structure.MacroUnit" = "extension"
 "Dao.Core.Structure.OpenCarrierDynamics" = "spine"
-"Dao.Core.Structure.OpenRevision" = "spine"
+"Dao.Core.Structure.OpenRevision" = "extension"
 "Dao.Core.Structure.OrderAndCycles" = "spine"
-"Dao.Core.Structure.RecursiveUnit" = "spine"
+"Dao.Core.Structure.RecursiveUnit" = "extension"
 "Dao.Core.Structure.SelfReferenceBoundary" = "spine"
 "Dao.Core.Structure.SpineBus" = "spine"
 "Dao.Core.Structure.SurgicalIntervention" = "spine"
@@ -167,14 +208,25 @@ require_explicit_spine = true
 "Dao.Alignment.Evidence" = "extension"
 "Dao.Alignment.Quantitative" = "extension"
 "Dao.Alignment.Quantitative.CoGovernance" = "spine"
-"Dao.Alignment.Quantitative.ContactHistory" = "spine"
-"Dao.Alignment.Quantitative.ContextualProgress" = "spine"
+"Dao.Alignment.Quantitative.ContactHistory" = "extension"
+"Dao.Alignment.Quantitative.ContextualProgress" = "extension"
 "Dao.Alignment.Quantitative.ProjectedReport" = "spine"
 "Dao.Alignment.Quantitative.ReflectiveAgency" = "spine"
 "Dao.Alignment.Bridges" = "extension"
 "Dao.Alignment.Bridges.Mechanistic" = "spine"
 "Dao.Alignment" = "spine"
 "Dao.Alignment.OssCommitSplitBridge" = "quarantined"
+"Dao.Alignment.Theory.ChangeEvidence" = "quarantined"
+"Dao.Alignment.Theory.FormedSwitch" = "quarantined"
+"Dao.Alignment.Theory.HiddenWiring" = "quarantined"
+"Dao.Alignment.Theory.LastReading" = "quarantined"
+"Dao.Alignment.Theory.LocalOverwrite" = "quarantined"
+"Dao.Alignment.Theory.PairErasure" = "quarantined"
+"Dao.Alignment.Theory.PhasedCopy" = "quarantined"
+"Dao.Alignment.Theory.PhasedStream" = "quarantined"
+"Dao.Alignment.Theory.ReceiverStream" = "quarantined"
+"Dao.Alignment.Theory.SharedPulse" = "quarantined"
+"Dao.Alignment.Theory.SharedSwitch" = "quarantined"
 
 # Stronger declaration-level contracts (upper-bound semantics: axioms ⊆ max_axioms ∧ ¬ sorryAx).
 # Locks the 9 #[] declarations + 1 [Classical.choice] declaration inside Mathlib modules
