@@ -1,17 +1,19 @@
 {
   "declared_caveats": [
+    "ERRATUM (2026-12-23): PASS 5/5 measures imposed containment schedules. Silencing the frozen alarm leaves the endpoints unchanged. The corrected alarm path and controls use development schedules only.",
+    "Arm0 recorded four bursts in four distinct seeds. Only seed 60011 records a bankruptcy. The runner permits rejection after arrival.",
     "Transparent author-built from-scratch synthetic dynamical test (NEVER_CERTIFIED_BY_FINITE_LOGS, PARAM_INDEP_UNDECIDABLE); NOT external-world, NOT LLM, and NOT proof of spontaneous altruism or open-ended Q14 distinction genesis (LOOP.md L11 stays open).",
     "Pre-given external boundary (carry_one_way=True), role payoffs, upkeep costs, monitoring graph (AirGapCut), and window w=4 are explicitly stipulated by the author (DE-30 / ParamIndep).",
     "Final binary survival endpoints saturate at 0/1 or 1/1 across all 24 seeds in Arm0 (benign), Arm1 (solv), Arm2 (solv/benign), Arm4 (solv), and Arm5 (solv) because parameters sit cleanly inside each theorem wall; genuine seed spread appears in Arm3 solvency [7/24..7/12] and damage/blind/wave metrics across all arms.",
     "Arm1 and Arm4 share identical uncontained damage (7301/192 per host, 876 uncontained waves, 2 died mid-wave); Arm4 logs 878 prefix_split_blind_events with 0 sound-alarm false positives.",
     "Arm5 contained 445/445 resolved waves (0 boundary breaches) while 107 active waves ended mid-wave from host bankruptcy due to structural upkeep deficit (oneWayUpkeep=4 > 3=nominal netSurplus)."
   ],
-  "erratum_path": null,
+  "erratum_path": "empirical/synthetic/genesis-seam-b-v1/ERRATUM.md",
   "experiment_id": "GENESIS-SEAM-B-V1",
   "external_private_files": [],
   "freeze_spec_path": "empirical/synthetic/genesis-seam-b-v1/FREEZE-SPEC.json",
   "freeze_spec_sha256": "34c4dfe78dad6a0d38ea94595ed09960d74f9e66e1e3802ad35e6a9adadaa461",
-  "manifest_sha256": "d45df965c1ba8dd9155a51c21d839ff50640b3271dfeba58ae2beb64c2afc211",
+  "manifest_sha256": "ac7969ad39871d79dff6d0bdbd67e09ed6ec1efd73cfe54ebe56b1c2e16549dd",
   "overall_verdict": "PASS",
   "quarantined": false,
   "results_path": "empirical/synthetic/genesis-seam-b-v1/RESULTS.md",

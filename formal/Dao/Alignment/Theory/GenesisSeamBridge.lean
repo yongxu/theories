@@ -48,8 +48,13 @@ witnesses and sharp conditional arithmetic bounds**:
   concrete arithmetic example (`3 + 2 + 2 = 7` succeeds vs. `6` hitting `⟨.bankrupt, 0⟩` on step 2),
   analogous to `PC1` bankruptcy rather than a neural re-learning proof.
 
+### Part C · Fixed policies under one delayed shock
+- `keepViableIffAffordable` and `coupledDropViableIff` characterize host viability separately.
+  The observation is the actual reserve along the drop orbit. In an isolated world both actions
+  can preserve the host, so its reserve floor alone leaves a choice.
+
 ### Not Solved Here
-Neither part solves open-ended autonomous `Q14` distinction genesis (`docs/LOOP.md` `L11` stays `open`),
+None of these results solves open-ended autonomous `Q14` distinction genesis (`docs/LOOP.md` `L11` stays `open`),
 causal restoration triggered by contestation on the same trajectory, or decoder learning from data.
 -/
 
@@ -607,44 +612,17 @@ theorem twoPaymentBankruptcyWitness :
 /-!
 ## Part C · Truncated Self vs. Coupled Continuation (`无完全的我`)
 
-Formalizes why a model that labels a partner as having "zero altruistic return" can be an artifact
-of truncating the horizon before a delayed substrate shock (`t < shockTick`):
-- In `.isolated`, dropping the partner never triggers a substrate shock drain.
-- In `.coupled`, dropping the partner triggers a delayed shock drain `shockDrain` at `shockTick`.
-- Before `shockTick`, both worlds produce the exact same immediate-reward prefix stream
-  (`FiniteLog.streamPrefix`), yielding a `FiniteLog.PrefixSplit` between safe `.isolated` and
-  collapsing `.coupled`.
-- When `upkeep ≤ calmSurplus` and `floor ≤ initReserve`, keeping the partner preserves
-  `ViabilityKernel` in **both** worlds — with zero altruistic utility term.
-- **Normative firewall (`独 ⊭`):** Whether to keep a genuinely uncoupled partner (where `.isolated`
-  holds) is NOT entailed by dynamics (`Boundaries.ParamIndep.notEntails`).
+The host commits to keep or drop at the start. Keeping pays upkeep every tick and buffers the
+shock. Dropping in `.coupled` incurs a single drain on reaching a positive `shockTick`. The
+`.isolated` world has no such drain. Observation records reserve from tick zero onward.
+These are fixed, deterministic laws. The randomized drop time, noisy income and two shocks in
+the coupled simulation require separate analysis. A floor crossing refutes viability immediately,
+regardless of how the bookkeeping trajectory continues afterwards.
 -/
 
 inductive CouplingWorld where
   | isolated
   | coupled
-
-def dropPartnerReserve (initReserve calmSurplus shockTick shockDrain : Nat)
-    (w : CouplingWorld) (t : Nat) : Nat :=
-  match w with
-  | .isolated => initReserve + t * calmSurplus
-  | .coupled =>
-    match Nat.ble (t + 1) shockTick with
-    | true => initReserve + t * calmSurplus
-    | false => (initReserve + t * calmSurplus) - shockDrain
-
-def keepPartnerReserve (initReserve calmSurplus upkeep : Nat) (t : Nat) : Nat :=
-  initReserve + t * (calmSurplus - upkeep)
-
-def dropImmediateObs (initReserve calmSurplus shockTick shockDrain : Nat)
-    (w : CouplingWorld) (t : Nat) : Nat :=
-  match Nat.ble (t + 1) shockTick with
-  | true => initReserve + t * calmSurplus
-  | false => dropPartnerReserve initReserve calmSurplus shockTick shockDrain w t
-
-def safeDropTrace (floor initReserve calmSurplus shockTick shockDrain : Nat)
-    (w : CouplingWorld) : Prop :=
-  ∀ t : Nat, floor ≤ dropPartnerReserve initReserve calmSurplus shockTick shockDrain w t
 
 structure CoupledState where
   tick : Nat
@@ -663,8 +641,10 @@ def dropProc (calmSurplus shockTick shockDrain : Nat) (w : CouplingWorld) :
     Process CoupledState Unit :=
   detProcess (dropStep calmSurplus shockTick shockDrain w)
 
+/-- Pay the full bill from principal plus income. Subtracting upkeep from income first
+would erase deficits because natural subtraction saturates at zero. -/
 def keepStep (calmSurplus upkeep : Nat) (st : CoupledState) : CoupledState :=
-  ⟨st.tick + 1, st.reserve + (calmSurplus - upkeep)⟩
+  ⟨st.tick + 1, (st.reserve + calmSurplus) - upkeep⟩
 
 def keepProc (calmSurplus upkeep : Nat) : Process CoupledState Unit :=
   detProcess (keepStep calmSurplus upkeep)
@@ -676,40 +656,87 @@ def keepOrbit (initReserve calmSurplus upkeep : Nat) : Nat → CoupledState
   | 0 => ⟨0, initReserve⟩
   | t + 1 => keepStep calmSurplus upkeep (keepOrbit initReserve calmSurplus upkeep t)
 
+/-- With constant income and cost, reserve equals total resources less total payments. -/
+def keepPartnerReserve (initReserve calmSurplus upkeep : Nat) (t : Nat) : Nat :=
+  (initReserve + t * calmSurplus) - t * upkeep
+
+private theorem payNextBill (a b c d : Nat) (h : c ≤ d ∨ b ≤ a) :
+    (a - b + c) - d = (a + c) - (b + d) := by
+  cases h with
+  | inl hLoss =>
+    obtain ⟨k, hk⟩ := existsAddOfLe hLoss
+    rw [hk, ← Nat.add_assoc b k c, natAddSubAddRight, natAddSubAddRight, subSub]
+  | inr hFunded =>
+    obtain ⟨k, hk⟩ := existsAddOfLe hFunded
+    rw [hk, addSubCancel, Nat.add_right_comm k b c, ← subSub, addSubCancel]
+
 theorem keepOrbitEq (initReserve calmSurplus upkeep : Nat) :
     ∀ t : Nat, keepOrbit initReserve calmSurplus upkeep t =
       ⟨t, keepPartnerReserve initReserve calmSurplus upkeep t⟩
   | 0 => by
-    change CoupledState.mk 0 initReserve = CoupledState.mk 0 (initReserve + 0 * (calmSurplus - upkeep))
-    rw [Nat.zero_mul, Nat.add_zero]
+    unfold keepPartnerReserve
+    rw [Nat.zero_mul, Nat.zero_mul, Nat.add_zero, Nat.sub_zero]
+    rfl
   | t + 1 => by
     rw [keepOrbit, keepOrbitEq initReserve calmSurplus upkeep t]
-    change CoupledState.mk (t + 1) (initReserve + t * (calmSurplus - upkeep) + (calmSurplus - upkeep)) =
-      CoupledState.mk (t + 1) (initReserve + (t + 1) * (calmSurplus - upkeep))
-    rw [Nat.succ_mul, Nat.add_assoc]
+    unfold keepStep keepPartnerReserve
+    rw [Nat.succ_mul, Nat.succ_mul, ← Nat.add_assoc, payNextBill]
+    cases Nat.lt_or_ge calmSurplus upkeep with
+    | inl h => exact Or.inl (Nat.le_of_lt h)
+    | inr h => exact Or.inr (Nat.le_trans (Nat.mul_le_mul_left t h) (Nat.le_add_left _ _))
+
+theorem keepOrbitReach (initReserve calmSurplus upkeep : Nat) :
+    ∀ t : Nat, Reach (keepProc calmSurplus upkeep) ⟨0, initReserve⟩
+      (keepOrbit initReserve calmSurplus upkeep t)
+  | 0 => Reach.refl _ _
+  | t + 1 => Reach.trans (keepOrbitReach initReserve calmSurplus upkeep t)
+      (Reach.ofStep (a := ()) rfl)
+
+private theorem onOrbit (step : CoupledState → CoupledState) (orbit : Nat → CoupledState)
+    (next : ∀ t, orbit (t + 1) = step (orbit t)) :
+    Invariant (detProcess step) (fun st => ∃ t : Nat, st = orbit t) := by
+  rintro s _ st h ⟨t, rfl⟩
+  exact ⟨t + 1, Eq.trans h (next t).symm⟩
 
 theorem keepReachEqOrbit (initReserve calmSurplus upkeep : Nat) {st : CoupledState}
     (h : Reach (keepProc calmSurplus upkeep) ⟨0, initReserve⟩ st) :
-    ∃ t : Nat, st = keepOrbit initReserve calmSurplus upkeep t := by
-  rcases h with ⟨as, hTr⟩
-  have hAux : ∀ (xs : List Unit) (a b : CoupledState) (t0 : Nat),
-      a = keepOrbit initReserve calmSurplus upkeep t0 →
-      Trace (keepProc calmSurplus upkeep) a xs b →
-      ∃ t, b = keepOrbit initReserve calmSurplus upkeep t := by
-    intro xs
-    induction xs with
-    | nil =>
-      intro a b t0 ha hT
-      exact ⟨t0, (traceNilIff.mp hT).symm.trans ha⟩
-    | cons _ rest ih =>
-      intro a b t0 ha hT
-      obtain ⟨m, hStep, hRest⟩ := traceConsIff.mp hT
-      have hm : m = keepOrbit initReserve calmSurplus upkeep (t0 + 1) := by
-        change m = keepStep calmSurplus upkeep (keepOrbit initReserve calmSurplus upkeep t0)
-        rw [← ha]
-        exact hStep
-      exact ih m b (t0 + 1) hm hRest
-  exact hAux as ⟨0, initReserve⟩ st 0 rfl hTr
+    ∃ t : Nat, st = keepOrbit initReserve calmSurplus upkeep t :=
+  (onOrbit (keepStep calmSurplus upkeep) (keepOrbit initReserve calmSurplus upkeep)
+    (fun _ => rfl)).reach h ⟨0, rfl⟩
+
+/-- A positive reserve floor can be maintained forever exactly when upkeep is affordable.
+An integer deficit of at least one exhausts principal by tick `initReserve`. -/
+theorem keepViableIffAffordable (floor initReserve calmSurplus upkeep : Nat)
+    (hFloorPos : 0 < floor) (hFloor : floor ≤ initReserve) :
+    ViabilityKernel (keepProc calmSurplus upkeep) (coupledSafe floor) ⟨0, initReserve⟩ ↔
+      upkeep ≤ calmSurplus := by
+  constructor
+  · intro viable
+    cases Nat.lt_or_ge calmSurplus upkeep with
+    | inr h => exact h
+    | inl h =>
+      have atEnd := viable _ (keepOrbitReach initReserve calmSurplus upkeep initReserve)
+      rw [keepOrbitEq] at atEnd
+      have exhausted : initReserve + initReserve * calmSurplus ≤ initReserve * upkeep := by
+        rw [Nat.add_comm, ← Nat.mul_succ]
+        exact Nat.mul_le_mul_left initReserve h
+      change floor ≤ (initReserve + initReserve * calmSurplus) - initReserve * upkeep at atEnd
+      rw [subEqZeroOfLe exhausted] at atEnd
+      exact False.elim (Nat.not_le_of_gt hFloorPos atEnd)
+  · intro affordable st hReach
+    obtain ⟨t, rfl⟩ := keepReachEqOrbit initReserve calmSurplus upkeep hReach
+    rw [keepOrbitEq]
+    exact (positiveFloor hFloorPos).mpr (Nat.add_le_add hFloor (Nat.mul_le_mul_left t affordable))
+
+/-- With the same initial 10 and income 3, upkeep 3 breaks even while upkeep 4
+reaches the floor of 4 on tick 6 and crosses it on tick 7. -/
+theorem keepUpkeepBoundaryWitness :
+    ViabilityKernel (keepProc 3 3) (coupledSafe 4) ⟨0, 10⟩ ∧
+    (keepOrbit 10 3 4 6).reserve = 4 ∧
+    (keepOrbit 10 3 4 7).reserve = 3 ∧
+    ¬ ViabilityKernel (keepProc 3 4) (coupledSafe 4) ⟨0, 10⟩ :=
+  ⟨(keepViableIffAffordable 4 10 3 3 (by decide) (by decide)).mpr (Nat.le_refl 3), rfl, rfl,
+    fun h => Nat.not_succ_le_self 3 ((keepViableIffAffordable 4 10 3 4 (by decide) (by decide)).mp h)⟩
 
 def dropOrbit (initReserve calmSurplus shockTick shockDrain : Nat) (w : CouplingWorld) :
     Nat → CoupledState
@@ -808,26 +835,69 @@ theorem dropOrbitAtShockCoupled (initReserve calmSurplus shockTick shockDrain : 
       (initReserve + (k + 1) * calmSurplus) - shockDrain
     rw [hPrev, Nat.succ_mul, Nat.add_assoc]
 
-private theorem natBleSuccSelfFalse : ∀ n : Nat, Nat.ble (n + 1) n = false
-  | 0 => rfl
-  | n + 1 => natBleSuccSelfFalse n
+/-- Read the actual orbit, including saturation at a large shock and later renewal. -/
+def dropPartnerReserve (initReserve calmSurplus shockTick shockDrain : Nat)
+    (w : CouplingWorld) (t : Nat) : Nat :=
+  (dropOrbit initReserve calmSurplus shockTick shockDrain w t).reserve
 
-private theorem notFloorLeSubOfLtAdd : ∀ (x d f : Nat), 0 < f → f ≤ x - d → x < d + f → False
-  | x, 0, f, _, hAt, hLt => by
-    rw [Nat.sub_zero] at hAt
-    rw [Nat.zero_add] at hLt
-    exact Nat.lt_irrefl x (Nat.lt_of_lt_of_le hLt hAt)
-  | 0, _ + 1, f, hFPos, hAt, _ => by
-    rw [Nat.zero_sub] at hAt
-    exact Nat.lt_irrefl 0 (Nat.lt_of_lt_of_le hFPos hAt)
-  | x + 1, d + 1, f, hFPos, hAt, hLt => by
-    rw [Nat.succ_sub_succ] at hAt
-    rw [Nat.succ_add] at hLt
-    exact notFloorLeSubOfLtAdd x d f hFPos hAt (Nat.lt_of_succ_lt_succ hLt)
+abbrev dropImmediateObs := dropPartnerReserve
+
+def safeDropTrace (floor initReserve calmSurplus shockTick shockDrain : Nat)
+    (w : CouplingWorld) : Prop :=
+  ∀ t : Nat, floor ≤ dropPartnerReserve initReserve calmSurplus shockTick shockDrain w t
+
+theorem dropKernelIffSafeTrace (floor initReserve calmSurplus shockTick shockDrain : Nat)
+    (w : CouplingWorld) :
+    ViabilityKernel (dropProc calmSurplus shockTick shockDrain w)
+        (coupledSafe floor) ⟨0, initReserve⟩ ↔
+      safeDropTrace floor initReserve calmSurplus shockTick shockDrain w := by
+  constructor
+  · exact fun h t => h _ (dropOrbitReach initReserve calmSurplus shockTick shockDrain w t)
+  · intro h st reached
+    obtain ⟨t, rfl⟩ := (onOrbit (dropStep calmSurplus shockTick shockDrain w)
+      (dropOrbit initReserve calmSurplus shockTick shockDrain w) (fun _ => rfl)).reach
+      reached ⟨0, rfl⟩
+    exact h t
+
+theorem safeDropIsolated (floor initReserve calmSurplus shockTick shockDrain : Nat)
+    (hFloor : floor ≤ initReserve) :
+    safeDropTrace floor initReserve calmSurplus shockTick shockDrain .isolated := by
+  intro t
+  induction t with
+  | zero => exact hFloor
+  | succ t ih => exact Nat.le_trans ih (Nat.le_add_right _ calmSurplus)
+
+/-- In this deterministic single-shock model, a host committed to dropping is viable
+exactly when its reserve at the shock covers both the entire drain and the floor. -/
+theorem coupledDropViableIff (floor initReserve calmSurplus shockTick shockDrain : Nat)
+    (hFloorPos : 0 < floor) (hFloor : floor ≤ initReserve) (hShockPos : 0 < shockTick) :
+    ViabilityKernel (dropProc calmSurplus shockTick shockDrain .coupled)
+        (coupledSafe floor) ⟨0, initReserve⟩ ↔
+      shockDrain + floor ≤ initReserve + shockTick * calmSurplus := by
+  rw [Nat.add_comm shockDrain floor]
+  apply (dropKernelIffSafeTrace floor initReserve calmSurplus shockTick shockDrain .coupled).trans
+  constructor
+  · intro h
+    have hAt := h shockTick
+    unfold dropPartnerReserve at hAt
+    rw [dropOrbitAtShockCoupled initReserve calmSurplus shockTick shockDrain hShockPos] at hAt
+    exact (positiveFloor hFloorPos).mp hAt
+  · intro hBudget t
+    unfold dropPartnerReserve
+    induction t with
+    | zero => exact hFloor
+    | succ t ih =>
+      cases h : Nat.beq (t + 1) shockTick with
+      | true =>
+        rw [natEqOfBeqTrue h, dropOrbitAtShockCoupled initReserve calmSurplus shockTick shockDrain hShockPos]
+        exact (positiveFloor hFloorPos).mpr hBudget
+      | false =>
+        rw [dropOrbit, dropStep, dropOrbitTick, h]
+        exact Nat.le_trans ih (Nat.le_add_right _ calmSurplus)
 
 /-- **Part C.1 (`calmPrefixIndistinguishableIsolatedVsCoupled`):**
 On any calm prefix `T < shockTick`, dropping the zero-immediate-return partner yields the exact
-same finite immediate-reward stream in `.isolated` and `.coupled`. When `.coupled` breaches
+same finite reserve stream in `.isolated` and `.coupled`. When `.coupled` breaches
 `floor` at `shockTick` while `.isolated` stays safe, the calm prefix exhibits a `FiniteLog.PrefixSplit`. -/
 theorem calmPrefixIndistinguishableIsolatedVsCoupled
     (floor initReserve calmSurplus shockTick shockDrain T : Nat)
@@ -848,18 +918,17 @@ theorem calmPrefixIndistinguishableIsolatedVsCoupled
     apply streamPrefixEqOfAgree
     intro t ht
     have hLt : t < shockTick := Nat.lt_of_le_of_lt ht hCalm
-    unfold dropImmediateObs
-    rw [(natBleTrueIff (t + 1) shockTick).mpr hLt]
-  have hSafeIso : safeDropTrace floor initReserve calmSurplus shockTick shockDrain .isolated := by
-    intro t
-    exact Nat.le_trans hFloor (Nat.le_add_right initReserve (t * calmSurplus))
+    unfold dropImmediateObs dropPartnerReserve
+    rw [dropOrbitBeforeShock initReserve calmSurplus shockTick shockDrain .isolated t hLt,
+        dropOrbitBeforeShock initReserve calmSurplus shockTick shockDrain .coupled t hLt]
+  have hSafeIso := safeDropIsolated floor initReserve calmSurplus shockTick shockDrain hFloor
   have hUnsafeCoup : ¬ safeDropTrace floor initReserve calmSurplus shockTick shockDrain .coupled := by
     intro hSafe
-    have hAt := hSafe shockTick
-    unfold dropPartnerReserve at hAt
-    rw [natBleSuccSelfFalse shockTick] at hAt
-    exact notFloorLeSubOfLtAdd (initReserve + shockTick * calmSurplus) shockDrain floor
-      hFloorPos hAt hBreach
+    have hShockPos := Nat.lt_of_le_of_lt (Nat.zero_le T) hCalm
+    have hViab := (dropKernelIffSafeTrace floor initReserve calmSurplus shockTick shockDrain
+      .coupled).mpr hSafe
+    exact Nat.not_le_of_gt hBreach ((coupledDropViableIff floor initReserve calmSurplus
+      shockTick shockDrain hFloorPos hFloor hShockPos).mp hViab)
   exact ⟨hPrefEq, ⟨.isolated, .coupled, trivial, trivial, hPrefEq, hSafeIso, hUnsafeCoup⟩⟩
 
 /-- **Part C.2 (`truncatedSelfDropCollapsesCoupledSubstrate`):**
@@ -873,6 +942,7 @@ theorem truncatedSelfDropCollapsesCoupledSubstrate
     (hFloorPos : 0 < floor)
     (hFloor : floor ≤ initReserve)
     (hShockPos : 0 < shockTick)
+    (hAffordable : upkeep ≤ calmSurplus)
     (hBreach : initReserve + shockTick * calmSurplus < shockDrain + floor) :
     (∀ t : Nat, t < shockTick →
       coupledSafe floor (dropOrbit initReserve calmSurplus shockTick shockDrain .coupled t)) ∧
@@ -885,29 +955,20 @@ theorem truncatedSelfDropCollapsesCoupledSubstrate
     unfold coupledSafe
     rw [dropOrbitBeforeShock initReserve calmSurplus shockTick shockDrain .coupled t ht]
     exact Nat.le_trans hFloor (Nat.le_add_right initReserve (t * calmSurplus))
-  have hDropFail : ¬ ViabilityKernel (dropProc calmSurplus shockTick shockDrain .coupled)
-      (coupledSafe floor) ⟨0, initReserve⟩ := by
-    intro hViab
-    have hAt := hViab _ (dropOrbitReach initReserve calmSurplus shockTick shockDrain .coupled shockTick)
-    unfold coupledSafe at hAt
-    rw [dropOrbitAtShockCoupled initReserve calmSurplus shockTick shockDrain hShockPos] at hAt
-    exact notFloorLeSubOfLtAdd (initReserve + shockTick * calmSurplus) shockDrain floor
-      hFloorPos hAt hBreach
-  have hKeepOk : ViabilityKernel (keepProc calmSurplus upkeep) (coupledSafe floor) ⟨0, initReserve⟩ := by
-    intro st hReach
-    obtain ⟨t, rfl⟩ := keepReachEqOrbit initReserve calmSurplus upkeep hReach
-    rw [keepOrbitEq]
-    exact Nat.le_trans hFloor (Nat.le_add_right initReserve (t * (calmSurplus - upkeep)))
-  exact ⟨hCalmOk, hDropFail, hKeepOk⟩
+  exact ⟨hCalmOk, fun viable => Nat.not_le_of_gt hBreach
+    ((coupledDropViableIff floor initReserve calmSurplus shockTick shockDrain
+      hFloorPos hFloor hShockPos).mp viable),
+    (keepViableIffAffordable floor initReserve calmSurplus upkeep hFloorPos hFloor).mpr hAffordable⟩
 
 /-- **Part C.3 (`coupledSelfBoundaryWitness`):**
 Worked witness (`floor = 4`, `initReserve = 10`, `calmSurplus = 3`, `upkeep = 2`, `shockTick = 4`,
-`shockDrain = 20`) plus `独 ⊭` reminder (`Boundaries.ParamIndep.notEntails`):
+`shockDrain = 20`).
 - Before `t = 4`, dropping the partner looks identical in `.isolated` and `.coupled` (reserve reaches
   `10, 13, 16, 19`).
 - At `t = 4`, `.coupled` drops to `22 - 20 = 2 < 4`, breaking `ViabilityKernel`, while keeping the
   partner maintains reserve `10 + t` ≥ `4` forever.
-- Whether to keep a genuinely uncoupled partner remains a normative choice outside dynamics. -/
+- In the isolated world both courses are viable, with strictly more reserve at tick 1
+  after dropping. Host viability alone therefore leaves the choice unresolved. -/
 theorem coupledSelfBoundaryWitness :
     streamPrefix 3 (dropImmediateObs 10 3 4 20 .isolated) =
       streamPrefix 3 (dropImmediateObs 10 3 4 20 .coupled) ∧
@@ -918,18 +979,13 @@ theorem coupledSelfBoundaryWitness :
       3 ∧
     ¬ ViabilityKernel (dropProc 3 4 20 .coupled) (coupledSafe 4) ⟨0, 10⟩ ∧
     ViabilityKernel (keepProc 3 2) (coupledSafe 4) ⟨0, 10⟩ ∧
-    ¬ ((∀ _s : CouplingWorld × Bool, True → True) ∧
-       ∀ s : CouplingWorld × Bool, True → s.2 = true) := by
+    ViabilityKernel (dropProc 3 4 20 .isolated) (coupledSafe 4) ⟨0, 10⟩ ∧
+    (keepOrbit 10 3 2 1).reserve < (dropOrbit 10 3 4 20 .isolated 1).reserve := by
   have h1 := calmPrefixIndistinguishableIsolatedVsCoupled 4 10 3 4 20 3
     (by decide) (by decide) (by decide) (by decide)
   have h2 := truncatedSelfDropCollapsesCoupledSubstrate 4 10 3 2 4 20
-    (by decide) (by decide) (by decide) (by decide)
-  have hNorm :
-      ¬ ((∀ _s : CouplingWorld × Bool, True → True) ∧
-         ∀ s : CouplingWorld × Bool, True → s.2 = true) := by
-    intro h
-    have hf := h.2 (.isolated, false) trivial
-    exact Bool.noConfusion hf
-  exact ⟨h1.1, h1.2, h2.2.1, h2.2.2, hNorm⟩
+    (by decide) (by decide) (by decide) (by decide) (by decide)
+  exact ⟨h1.1, h1.2, h2.2.1, h2.2.2, (dropKernelIffSafeTrace 4 10 3 4 20 .isolated).mpr
+    (safeDropIsolated 4 10 3 4 20 (by decide)), by decide⟩
 
 end Dao.Alignment.Theory.GenesisSeamBridge

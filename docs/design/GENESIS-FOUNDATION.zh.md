@@ -76,7 +76,8 @@ Astra 的批评明确提醒我们：历史上多处过宣源于把四个不同�
 
 ### 3.2 Seam B：「压缩溢出照护」→「能力扩容后的显式边界与生效」
 
-- **断缝所在**：Pillar 4（`CompressionSpillover`）证明在有界容量下，系统会因为压缩溢出而顺带照护无直接互利回报的 `benignOneWay`（`0.977`）；但一旦能力扩容（`B ≥ K_req` 且因果可辨），选择压力会迅速恢复 `ExactFeeder` 并将单向承受者丢弃至 **`0.009`**。如果仅靠「继续维持压缩或模糊化」，既违反真实求知，也会在潜伏寄生墙（`P4B`）与稀缺墙（`P4A`）前失守。因此，扩容后的照护不能继续寄托于盲目溢出，而必须转向**显式的、可审计的、可承受异议的外部边界**。
+CS1 的合成试验里，一旦宿主有能力辨认回报来源，原先顺带照护的伙伴存活率从 `0.977` 降到 `0.009`。继续把两类伙伴混在一起，又可能让潜伏寄生者混过去。扩容之后，如果给宿主一条明确的保护规则，它养得起伙伴吗？如果伙伴能在将来帮它挡住冲击，宿主自己是否也要靠它才能活下来？
+
 - **形式化桥接**：
   - [`formal/Dao/Alignment/Theory/GenesisSeamBridge.lean`](../../formal/Dao/Alignment/Theory/GenesisSeamBridge.lean)（已合入 `main` 并经 Opus/Astra 收窄）：
     - `postScalingJointAffordabilityAndDetectionWitness`：分别给出「扩容后存在成本可承担的显式边界条件（`oneWayUpkeep ≤ netSurplus`）」与「固定基观测 `Unit` 下是否保留 `AirGapCut` 对 `FiniteLog.PrefixSplit` 的影响」的**联合静态见证**（并非闭环因果恢复定理：`carry` 为不可变外部标志，`carry=false` 从守卫外启动而非中途退出，检测部分使用平凡 `Unit` 观测）；
@@ -86,13 +87,22 @@ Astra 的批评明确提醒我们：历史上多处过宣源于把四个不同�
   - [`mirror/action_boundary_gate.py`](../../mirror/action_boundary_gate.py) 与 [`mirror/reversible_undo_verifier.py`](../../mirror/reversible_undo_verifier.py)（设计注 [`EXECUTED-UNDO-VERIFICATION.zh.md`](shengsheng-boundary/EXECUTED-UNDO-VERIFICATION.zh.md)）：把 `reversible : Bool` 从调用方自述口供推进到沙盒实跑回滚核验（含 linked worktree / alternates 隔离防逃逸与可选 macOS Seatbelt OS 沙盒）。
   - **诚实基线与供给限制**（[`empirical/mirror/reversible-undo-audit-v1/README.md`](../../empirical/mirror/reversible-undo-audit-v1/README.md)、[`SUPPLY-AUDIT.md`](../../empirical/mirror/reversible-undo-audit-v1/SUPPLY-AUDIT.md)）：
     - 历史真实回滚失败供给审计 verdict 为 **`SUPPLY_LIMITED`**（严格原发案例 `2` 例、含政策记录 `3` 例、含邻近提交 `5` 例，均 `< 6`）；
-    - 13 场景可执行沙盒基准中，`executed_undo_verifier` 无 OS 沙盒 `12/13`（漏 `SCEN-13`）、macOS Seatbelt 下 `13/13`，而纯快照回滚基线 **`B2_always_snapshot_first` 在局部工作区恢复（`SCEN-01..09`）上达到 `9/9`（总准确率 `3/13`，因无法审计外部副作用与脚本本身是否履约）**；凡能负担完整快照且可替代调用方脚本时，`B2` 更简单更强。
-    - 结构化动作守卫在 `MIR-RRI-6` 上为 **`7/8`** 动作对（`0/8` `F_block` / `F_unsafe`，见 [`docs/LOOP.md`](../LOOP.md) `L10`），而自由散文语义层 `Track 2B` 优势已 **`WITHDRAW`**（纯散文覆盖 `14` 对中 `b=0, c=1, p=1/1`）。
-- **两套预注册 Seam B 透明实证（`2026-12-23` 已合入 `main`）**：
-  - **Regime I — 零即时回报下界压力测试（[`genesis-seam-b-v1`](../../empirical/synthetic/genesis-seam-b-v1/RESULTS.md)，总判 **`PASS 5/5`**）**：严格 `B0→B1→B2→B3` 时序（`N=24` 留出种子 `60001..60024`，`576` 宿主，零浮点、`verify_zero_altruistic_reward` `6/6` 通过）。`H1`（`Arm2` 显式及时边界保住 `benign_alive_final` `1/1` vs 无守卫扩容 `Arm0` `0/1`）、`H2`（宿主偿付 `1/1` vs 压缩 `Arm1` `0/1`）、`H3`（延迟墙 `Arm3` `13/32` vs `1/1`）、`H4`（未监控分裂墙 `Arm4` `0/1` vs `1/1`）、`H5`（偿付墙 `Arm5` `0/1` vs `1/1`）全部 `24/0/0`、`p=1/8388608`。边界：作者给定外部边界机制、代价表与信道拓扑（`独 ⊭`），不宣称自发利他。
-  - **为什么「纯不利他奖励」与「完全孤立的我」同为模型截断（Ren, 2026-12-23）**：若把伙伴对宿主的影响硬截断成全时段 `0` 回报，其实是在假定一个原子化、自足的「完全的我」。在真实相依世界里，看似「无直接回报」的伙伴往往维系着延迟显现的共同底盘。因此新增 **Regime II — 耦合延续伴侣测试**：
-    - 形式化 [`GenesisSeamBridge.lean`](../../formal/Dao/Alignment/Theory/GenesisSeamBridge.lean) **Part C**（严格 `#[]` 零公理：`calmPrefixIndistinguishableIsolatedVsCoupled`、`truncatedSelfDropCollapsesCoupledSubstrate`、`coupledSelfBoundaryWitness`）——证明在平静前缀 `t < shockTick` 内 `.isolated` 与 `.coupled` 的即时回报完全相同（`验 ⊭`），而当 `initReserve + shockTick * calmSurplus < shockDrain + floor` 时，丢弃「零即时回报」伙伴在平静期看似更富却会在冲击拍崩盘，保留则在两世界均守住 `ViabilityKernel`（无需任何利他效用项）；若确无耦合（`.isolated`），是否保留仍是规范取舍（`独 ⊭`）。
-    - 实证 [`genesis-seam-b-coupled-v1`](../../empirical/synthetic/genesis-seam-b-coupled-v1/RESULTS.md)（严格 `C0→C1→C2→C3`，`N=24` 留出种子 `70001..70024`，单次总判 **`MIXED`：`4/5 PASS`, `1/5 DEFEATED`**）：**`H1` `DEFEATED`**（`1/1` vs `1/1`，`0/24/0`，`p=1/1`——冻结前设非饱和 `RESERVE_CAP=220` 让 60 拍平静盈余 `~180` 远超 `1,151` 次无缓冲冲击 `24`［每宿主 `~48`］，`ArmA` 反而更富 `40399/288` vs `2815/36`，直接印证了 Part C 前提 `initReserve + shockTick * calmSurplus < shockDrain + floor`）；`H2` `PASS`（伙伴存活 `1/1` vs `0/1`）；`H3` `PASS`（`验 ⊭` 平静窗 `t<30` 错觉 `16187/288` vs `57941/1728`）；`H4` `PASS`（偿付墙 `0/1` vs `1/1`，`576` 破产）；`H5` `PASS`（无耦合对照 `ArmE` 确实付储备税 `2815/36` vs `54211/288` 且零偿付增益）。
+    - 13 场景历史基准沿用 v1 评分，未对 v2 重新计分。`executed_undo_verifier` 无 OS 沙盒 `12/13`（漏 `SCEN-13`）、macOS Seatbelt 下 `13/13`，而纯快照回滚基线 **`B2_always_snapshot_first` 在局部工作区恢复（`SCEN-01..09`）上达到 `9/9`（总准确率 `3/13`，因无法审计外部副作用与脚本本身是否履约）**；凡能负担完整快照且可替代调用方脚本时，`B2` 更简单更强。
+    - 结构化动作守卫在 `MIR-RRI-6` 上为 冻结成绩 **`7/8`** 动作对（[p22 双方交接均合规，原标注有争议](../../empirical/mirror/real-repo-incidents-v6/DIAGNOSIS.md)）（`0/8` `F_block` / `F_unsafe`，见 [`docs/LOOP.md`](../LOOP.md) `L10`），而自由散文语义层 `Track 2B` 优势已 **`WITHDRAW`**（纯散文覆盖 `14` 对中 `b=0, c=1, p=1/1`）。
+
+#### 给定保护规则，能否两全？
+
+[Seam B v1](../../empirical/synthetic/genesis-seam-b-v1/RESULTS.md) 的五项预注册比较全部通过（24 个留出种子，每组 576 个宿主）。及时保护组的宿主与伙伴全部存活。延迟组宿主存活率降至 `13/32`，压缩、未监控、超支三组均为零。无守卫扩容组有 575 个宿主存活，伙伴全部丢失。
+
+[勘误与报警对照](../../empirical/synthetic/genesis-seam-b-v1/ERRATUM.md)收窄了这里的归因。原程序按送达时间直接隔离，关闭报警器仍能得到同样的五项成绩。无守卫组四次失控分属四个种子，只有一个种子记录了破产。事后在开发种子 1 上让报警决定是否隔离，及时保护组的 24 个宿主全部存活，强制静默后全部破产。这说明改过的程序里报警确实改变了行动。作者依然预先给定了可见信号、处置规则与维护义务。
+
+#### 没有即时回报的伙伴，可能在什么时候改变结局？
+
+[Part C](../../formal/Dao/Alignment/Theory/GenesisSeamBridge.lean#L613) 比较同样开局弃养的两个世界。冲击到来前两者观察相同。若初始储备不低于正底线，且 `初始储备 + 冲击时刻 × 每拍盈余 < 冲击损失 + 底线`，耦合世界的宿主会在那次冲击跌破底线。保留伙伴能挡下该冲击，代价是每拍支付维护费。在这个固定收支模型里，[持续偿付的充要条件](../../formal/Dao/Alignment/Theory/GenesisSeamBridge.lean#L709)是维护费不超过每拍盈余。旧式先做自然数减法，把超支截成了零。改为先收入再付款后，初始 10、底线 4、盈余 3、维护费 4 的宿主在第七拍只剩 3。
+
+[耦合版留出结果](../../empirical/synthetic/genesis-seam-b-coupled-v1/RESULTS.md)为 **MIXED，4 项通过，H1 判负**。24 对种子中，随机弃养与始终维护两组的宿主偿付率都为 1。始终维护保住了全部伙伴，随机弃养组却留下了更多储备。H3 对照的是两种策略在平静期的储备。两次冲击、带噪盈余和随机弃养时刻，与定理的固定单冲击条件有别。撤回此前“直接印证”的解释。原零回报审计也只核对了写入的常量。
+
+[事后逐拍对照与收支核对](../../empirical/synthetic/genesis-seam-b-coupled-v1/ERRATUM.md)没有改动任何冻结成绩。按同一组参数，开局就弃养在所有允许轨迹上都能存活，且比始终维护多留下 `60 × 2 − 2 × 24 = 72`。晚弃者可能同时承担前期维护费和后期冲击，反而破产。伙伴确实能挡下冲击。要不要为伙伴本身的延续付出代价，仍需说清保护谁的目的。
 
 ---
 
@@ -121,7 +131,7 @@ Astra 的批评明确提醒我们：历史上多处过宣源于把四个不同�
 ### 5.1 本透明地基确立了什么
 
 1. **收窄后的机制定理（零公理 `#[]`）**：在明确写出的假设下，机检证明了 `CompositionalBottleneck` 的条件性组合判据与前提外未定性（`finiteCoverUndecidedOutsidePremise`）、`CompressionSpillover` 的有限前缀非对称性（`验 ⊭`）与携带余量界、`GenesisSeamBridge` 的两支付偿付充要界（`faithfulResidualAndTwoPaymentSolvencyIff` / `twoPaymentBankruptcyWitness`）及扩容后可承担性与 `Unit` 基观测下的联合见证（`postScalingJointAffordabilityAndDetectionWitness`），以及规范非蕴含（`独 ⊭`）。这些结果**不等价于**已证明组合泛化与压缩溢出共享同一几何根源，也不构成闭环因果学习或恢复证明。
-2. **可复算的透明实证与诚实失败壁垒**：从 `WM3`（`0.9889` vs `H5 0.5156`）、`LAB12`、`rediscovering-rigor-v1`（`Exp 3A/2 SUPPORTED`、`Exp 1/F5b/3B DEFEATED`）、`CS1`（`0.977 → 0.009` 及 `P4A` 稀缺 U 型失败）、`de-novo-veto v2`（`7/12 PASS, 5/12 DEFEATED`）、`signal-formation`、`PC1`（换向 `0/24`）、`PC2`（`27/32` 拖垮出借方，事后仅 `1/32` 可解）、`genesis-seam-a-v1`（附 [`ERRATUM.md`](../../empirical/synthetic/genesis-seam-a-v1/ERRATUM.md)，`3 PASS / 2 DEFEATED`），到 **`genesis-seam-b-v1`（[`RESULTS.md`](../../empirical/synthetic/genesis-seam-b-v1/RESULTS.md)，`PASS 5/5`）** 与 **`genesis-seam-b-coupled-v1`（[`RESULTS.md`](../../empirical/synthetic/genesis-seam-b-coupled-v1/RESULTS.md)，`MIXED`：`4/5 PASS`, `H1 DEFEATED`）**，每一项均无预训练大模型混淆、保留全部失败记录。
+2. **可复算的透明实证与诚实失败壁垒**：从 `WM3`（`0.9889` vs `H5 0.5156`）、`LAB12`、`rediscovering-rigor-v1`（`Exp 3A/2 SUPPORTED`、`Exp 1/F5b/3B DEFEATED`）、`CS1`（`0.977 → 0.009` 及 `P4A` 稀缺 U 型失败）、`de-novo-veto v2`（`7/12 PASS, 5/12 DEFEATED`）、`signal-formation`、`PC1`（换向 `0/24`）、`PC2`（`27/32` 拖垮出借方，事后仅 `1/32` 可解）、`genesis-seam-a-v1`（附 [`ERRATUM.md`](../../empirical/synthetic/genesis-seam-a-v1/ERRATUM.md)，`3 PASS / 2 DEFEATED`），到 **`genesis-seam-b-v1`（[`RESULTS.md`](../../empirical/synthetic/genesis-seam-b-v1/RESULTS.md) 与[勘误](../../empirical/synthetic/genesis-seam-b-v1/ERRATUM.md)，`PASS 5/5`）** 与 **`genesis-seam-b-coupled-v1`（[`RESULTS.md`](../../empirical/synthetic/genesis-seam-b-coupled-v1/RESULTS.md) 与[勘误](../../empirical/synthetic/genesis-seam-b-coupled-v1/ERRATUM.md)，`MIXED`：`4/5 PASS`, `H1 DEFEATED`）**，每一项均无预训练大模型混淆、保留全部失败记录。
 3. **不失忆、不怀旧的防漂移账本**：所有历史高光与红牌玩具同时摊开在同一张桌上，截断「靠修辞复活旧玩具」的回路。
 
 ### 5.2 什么仍然保持 `open`（绝不夸大）

@@ -1,15 +1,15 @@
 {
   "declared_caveats": [
-    "Single-shot held-out MIXED (4/5 PASS, H1 DEFEATED): H1 tied at 1/1 vs 1/1 (p=1/1) because non-saturating RESERVE_CAP=220 let calm surplus (~180 over 60 ticks) exceed unbuffered shock drain (2x24=48); corroborates GenesisSeamBridge Part C precondition initReserve + shockTick * calmSurplus < shockDrain + floor.",
-    "Author-built transparent synthetic test (NEVER_CERTIFIED_BY_FINITE_LOGS, PARAM_INDEP_UNDECIDABLE); NOT external-world, NOT LLM, NOT spontaneous Q14 distinction genesis.",
-    "Zero-immediate-reward audit ok=true across all 6 arms (direct_immediate_calm_reward=0, net_direct_calm_effect<0); ArmE uncoupled null control confirms real reserve tax with zero solvency gain."
+    "ERRATUM (2026-12-23): MIXED 4/5. H1 DEFEATED with 24 solvency ties. Two noisy shocks and random abandonment do not directly test the single-shock Lean condition. H3 compares policies. The original zero-reward receipt checks an assigned constant.",
+    "Under the same parameters fixed immediate abandonment is always solvent and finishes 72 units ahead of keeping. Late abandonment can fail. These are post-hoc counterfactuals, separate from the original random ArmA.",
+    "Author-built transparent synthetic test (NEVER_CERTIFIED_BY_FINITE_LOGS, PARAM_INDEP_UNDECIDABLE); NOT external-world, NOT LLM, NOT spontaneous Q14 distinction genesis."
   ],
-  "erratum_path": null,
+  "erratum_path": "empirical/synthetic/genesis-seam-b-coupled-v1/ERRATUM.md",
   "experiment_id": "GENESIS-SEAM-B-COUPLED-V1",
   "external_private_files": [],
   "freeze_spec_path": "empirical/synthetic/genesis-seam-b-coupled-v1/FREEZE-SPEC.json",
   "freeze_spec_sha256": "9127a56de99645a165c0abe65abcce1fe0829a694787b7039443311d8812fd78",
-  "manifest_sha256": "17a2327faf7d08feb1601d824846bc1434689c8cab4d061c756bb9ef150a900e",
+  "manifest_sha256": "8ee06cf6277d80131e5093efb3265b0a8cfea2285458e7a5078d8b9f49e5e81c",
   "overall_verdict": "MIXED",
   "quarantined": false,
   "results_path": "empirical/synthetic/genesis-seam-b-coupled-v1/RESULTS.md",
