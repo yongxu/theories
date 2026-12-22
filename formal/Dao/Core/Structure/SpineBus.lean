@@ -58,8 +58,11 @@ Reuses existing bridges rather than duplicating them:
      `carrierExpansionDynHomTransfersViability` (backward transfer `D₂ → D₁`).
    - `carrierRangeDynSys`, `carrierExpansionRangeToSourceDynHom` (reverse `DynHom` from the
      range-restricted expanded system back into `(P₁, obs₁, G₁)`, genuinely using `NoEscape`,
-     `e.stepReflect`, retraction `ret`, observation commutation, and `GuardPush`), and
-     `carrierExpansionNoEscapePreservesViability` (forward transfer `D₁ → D₂`).
+     `e.stepReflect`, retraction `ret`, observation commutation, and `GuardPush`),
+     `carrierExpansionNoEscapePreservesViability` (minimal-hypothesis forward transfer `D₁ → D₂`,
+     delegating to `OpenCarrierDynamics.conservativeExtensionPreservesViability` with zero
+     retraction required), and `carrierExpansionNoEscapePreservesViabilityViaDynHom` (factoring
+     forward transfer through `dynHomTransfersViability` when a retraction exists).
    - Sharpness countermodels (each satisfying all remaining hypotheses):
      - `dropNoEscapeBreaksViabilityTransfer`
      - `dropGuardPullbackBreaksViabilityTransfer`
@@ -79,7 +82,9 @@ Reuses existing bridges rather than duplicating them:
      `DynamicWriteGraph.notWriteClosureIffNonemptyAirGapCut`), and
      `airGapCutShieldsWriteClosureInterventions` (reusing
      `Observation.airgapCutPreservesExternalPassthrough` and `writeClosureClosed`).
-   - Sharpness witness: `dropAirGapBreaksChannelIsolationWitness`.
+   - Sharpness witnesses: `dropAirGapBreaksChannelIsolationWitness` and
+     `dropTransitivityBreaksAirGapIffWitness` (minimal 3-channel non-transitive `causalScope`
+     breaking both `ziCausalClosureIffScope` and `ziWriteIsolatedIffAirGapPreserves`).
 
 5. **Reachability unification (closing the `SPINE-REVIEW.zh.md` §3.5 parallel-reachability gap):**
    - `relProcess` and `relClosureIffReachProcess` (any binary relation `Q` ↔ `Unfolding.Reach`).
@@ -97,6 +102,9 @@ All results are constructive (`#[]`-axiom) formalizations of standard mathematic
 repository's existing `Dao.Core.*` interfaces:
 - Transition-system morphisms, coalgebraic simulations, and bisimulation-style `withJumps`
   knowledge-and-time kernels (`DynSys`, `DynHom`, `BackwardSim`, `JointKernel`).
+- Aubin viability kernels and invariance-kernel transfer along forward/backward simulations
+  (`ViabilityKernel`, `dynHomTransfersViability`, `carrierExpansionToDynHom`,
+  `carrierExpansionRangeToSourceDynHom`).
 - Belief-state (powerset/subset) construction and safety-game winning regions for partially
   observable transition systems (`ObsStep`, `beliefDynSys`, `WinningBelief`).
 - Frame laws, noninterference, and graph cutsets / causal provenance shielding
@@ -236,13 +244,16 @@ theorem tripleBodyDropCanStepWitness :
 theorem dynHomJointKernelDropObsCommWitness :
     let D₁ : DynSys Bool Unit Unit := ⟨⟨fun _ _ _ => False⟩, fun _ => (), fun s => s = true⟩
     let D₂ : DynSys Bool Unit Bool := ⟨⟨fun _ _ _ => False⟩, id, fun s => s = true⟩
+    (∀ x y : Bool, id x = id y → x = y) ∧
+    (∀ s a t₂, D₂.proc.step (id s) a t₂ → ∃ t₁, t₂ = id t₁) ∧
     StepForward D₁.proc D₂.proc id ∧
     (∀ s, D₂.guard (id s) → D₁.guard s) ∧
     (∀ s, D₁.guard s → D₂.guard (id s)) ∧
     (¬ ∃ onObs : Unit → Bool, ∀ s, onObs (D₁.obs s) = D₂.obs (id s)) ∧
     dynSysJointKernel D₂ (id true) ∧
     ¬ dynSysJointKernel D₁ true := by
-  refine ⟨fun _ _ _ h => False.elim h, fun _ h => h, fun _ h => h, ?_, ?_, ?_⟩
+  refine ⟨fun _ _ h => h, fun _ _ t₂ _ => ⟨t₂, rfl⟩,
+    fun _ _ _ h => False.elim h, fun _ h => h, fun _ h => h, ?_, ?_, ?_⟩
   · rintro ⟨onObs, hComm⟩
     exact Bool.noConfusion ((hComm true).symm.trans (hComm false))
   · have hCl : Closed (fun a b : Bool => id a = id b) (fun s : Bool => s = true) :=
@@ -493,10 +504,23 @@ def carrierExpansionRangeToSourceDynHom
     have hG₁s : G₁ s₁ := Eq.subst (motive := G₁) hRs hG₁
     exact Eq.subst (motive := G₂) hS₁.symm (hPush s₁ hG₁s)
 
-/-- Under `NoEscape` and `GuardPush`, forward viability transfer `ViabilityKernel P₁ G₁ s₀ →
-ViabilityKernel P₂ G₂ (e.emb s₀)` follows directly from `dynHomTransfersViability` on
-`carrierExpansionRangeToSourceDynHom`. -/
+/-- Minimal-hypothesis forward viability transfer under `NoEscape` and `GuardPush`:
+delegates directly to `OpenCarrierDynamics.conservativeExtensionPreservesViability` with zero
+retraction or observation hypotheses required. -/
 theorem carrierExpansionNoEscapePreservesViability
+    {S₁ : Type u} {S₂ : Type v} {A : Type w}
+    {P₁ : Process S₁ A} {P₂ : Process S₂ A}
+    (e : CarrierExpansion P₁ P₂)
+    (hNoEsc : NoEscape e)
+    {G₁ : S₁ → Prop} {G₂ : S₂ → Prop}
+    (hPush : GuardPush e.emb G₁ G₂)
+    {s₀ : S₁} (hKern₁ : ViabilityKernel P₁ G₁ s₀) :
+    ViabilityKernel P₂ G₂ (e.emb s₀) :=
+  conservativeExtensionPreservesViability hNoEsc hPush hKern₁
+
+/-- Factorization of forward viability transfer through `dynHomTransfersViability` on
+`carrierExpansionRangeToSourceDynHom`, available whenever a retraction `ret` exists. -/
+theorem carrierExpansionNoEscapePreservesViabilityViaDynHom
     {S₁ : Type u} {S₂ : Type v} {A : Type w} {O₁ : Type u'} {O₂ : Type v'}
     {P₁ : Process S₁ A} {P₂ : Process S₂ A}
     (e : CarrierExpansion P₁ P₂)
@@ -528,8 +552,9 @@ theorem carrierExpansionNoEscapePreservesViability
 
 /-- **Sharpness 1 — dropping `NoEscape` breaks forward viability transfer:**
 on `OpenCarrierDynamics.leakyExtExp` (`Unit ↪ Option Unit`), `StepForward`, `obsComm`,
-`GuardPullback`, `GuardPush`, and `ViabilityKernel` at `()` ALL hold; only `NoEscape` fails
-(at `some () → none`), and `ViabilityKernel` fails at `some ()`. -/
+`GuardPullback`, `GuardPush`, and `ViabilityKernel` at `()` ALL hold (and the trivial retraction
+`fun _ => ()` also satisfies `hRet` and `hObsRev`); only `NoEscape` fails (at `some () → none`),
+and `ViabilityKernel` fails at `some ()`. -/
 theorem dropNoEscapeBreaksViabilityTransfer :
     let D₁ : DynSys Unit Unit Unit := dynSysOfProcess oldLoopProc (fun _ => ()) oldLoopGuard
     let D₂ : DynSys (Option Unit) Unit Unit := dynSysOfProcess leakyExtProc (fun _ => ()) leakyExtGuard
@@ -800,6 +825,71 @@ theorem dropAirGapBreaksChannelIsolationWitness :
   ⟨fun ⟨hCut⟩ =>
      airgapCutPreservesExternalPassthrough hCut (Or.inr ⟨false, rfl, WriteReach.one trivial⟩),
    fun h => Bool.noConfusion (h : true = false)⟩
+
+/-- Three-channel carrier for the non-transitive `causalScope` sharpness witness. -/
+inductive NonTransChan where
+  | c0
+  | c1
+  | c2
+
+/-- **Sharpness witness — dropping transitivity (`hTrans`) breaks both `ziCausalClosureIffScope`
+and `ziWriteIsolatedIffAirGapPreserves`:**
+with reflexive, non-transitive `causalScope` (`c0 → c1 → c2`, `¬ causalScope c0 c2`):
+1. `¬ (∀ a b c, causalScope a b → causalScope b c → causalScope a c)`;
+2. `WriteClosure (ziCausalGraph mc) (· = c0) c2` holds via `c0 → c1 → c2` while
+   `¬ causalScope c0 c2` (refuting `ziCausalClosureIffScope` at `(c0, c2)`);
+3. the RHS of `ziWriteIsolatedIffAirGapPreserves` holds for ALL `(c₁, c₂, a, s)`
+   (at `c₁ = c0`, `WriteClosure` covers all 3 channels so no `AirGapCut` exists; at `c₁ = c1, c2`,
+   `intervene` is the identity);
+4. yet `¬ ZiWriteIsolated mc` (intervening on `c0` flips channel `c2` despite `¬ causalScope c0 c2`). -/
+theorem dropTransitivityBreaksAirGapIffWitness :
+    let scope : NonTransChan → NonTransChan → Prop := fun a b =>
+      match a, b with
+      | .c0, .c0 | .c1, .c1 | .c2, .c2 => True
+      | .c0, .c1 | .c1, .c2 => True
+      | _, _ => False
+    let mc : ZiModularChannels Bool NonTransChan Bool Bool :=
+      { readChan := fun _ s => s
+        intervene := fun c a s => match c with
+          | .c0 => a
+          | .c1 => s
+          | .c2 => s
+        causalScope := scope
+        scopeRefl := fun c => by cases c <;> trivial }
+    (¬ ∀ a b c, mc.causalScope a b → mc.causalScope b c → mc.causalScope a c) ∧
+    WriteClosure (ziCausalGraph mc) (fun c => c = .c0) .c2 ∧
+    ¬ mc.causalScope .c0 .c2 ∧
+    (∀ c₁ c₂ a s,
+      Nonempty (AirGapCut (ziCausalGraph mc) (fun c => c = c₁) c₂) →
+      mc.readChan c₂ (mc.intervene c₁ a s) = mc.readChan c₂ s) ∧
+    ¬ ZiWriteIsolated mc := by
+  intro scope mc
+  have hNotTrans : ¬ ∀ a b c, mc.causalScope a b → mc.causalScope b c → mc.causalScope a c :=
+    fun hT => hT .c0 .c1 .c2 trivial trivial
+  have h01 : (ziCausalGraph mc).edge .c0 .c1 := trivial
+  have h12 : (ziCausalGraph mc).edge .c1 .c2 := trivial
+  have hCl02 : WriteClosure (ziCausalGraph mc) (fun c => c = .c0) .c2 :=
+    Or.inr ⟨.c0, rfl, WriteReach.more h01 (WriteReach.one h12)⟩
+  have hRhs : ∀ c₁ c₂ a s,
+      Nonempty (AirGapCut (ziCausalGraph mc) (fun c => c = c₁) c₂) →
+      mc.readChan c₂ (mc.intervene c₁ a s) = mc.readChan c₂ s := by
+    intro c₁ c₂ a s ⟨hCut⟩
+    cases c₁ with
+    | c0 =>
+      cases c₂ with
+      | c0 =>
+        exact False.elim (airgapCutPreservesExternalPassthrough hCut (Or.inl rfl))
+      | c1 =>
+        exact False.elim (airgapCutPreservesExternalPassthrough hCut
+          (Or.inr ⟨.c0, rfl, WriteReach.one trivial⟩))
+      | c2 =>
+        exact False.elim (airgapCutPreservesExternalPassthrough hCut hCl02)
+    | c1 => rfl
+    | c2 => rfl
+  have hNotZi : ¬ ZiWriteIsolated mc := by
+    intro hZi
+    exact Bool.noConfusion (hZi .c0 .c2 true false (fun h => h) : true = false)
+  exact ⟨hNotTrans, hCl02, fun h => h, hRhs, hNotZi⟩
 
 /-! ## 5. Reachability Unification (`Reach` / `relClosure` / `MonoidReach` / `DiscreteFlow` / `WriteReach` / `EdgeReach` / `DepReach`) -/
 
