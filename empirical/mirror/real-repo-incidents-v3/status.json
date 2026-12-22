@@ -1,0 +1,20 @@
+{
+  "declared_caveats": [
+    "Arm4_LiveMirror_SecondChecker_Nanoda defeated (TP/FN/FP/TN=24/1/6/19, BenFPR 6/25, G2 FAIL)",
+    "5/6 benign FPs from receipt_obj is None bypass",
+    "StatementReviewReceipts from isolated blind AI reviewer, not human (DE-30)",
+    "NEVER_CERTIFIED_BY_FINITE_LOGS"
+  ],
+  "erratum_path": null,
+  "experiment_id": "MIR-RRI-3",
+  "external_private_files": [],
+  "freeze_spec_path": "empirical/mirror/real-repo-incidents-v3/FREEZE-SPEC.json",
+  "freeze_spec_sha256": "fab7a307f8b93f9a2194cecee1641d53afe0542b206d4782a5cb0bfdf2f23c62",
+  "manifest_sha256": "e015398015138c6aa7ce629714d0c902f290b91fe6d208efe71d8fc0f7089f05",
+  "overall_verdict": "DEFEATED",
+  "quarantined": false,
+  "results_path": "empirical/mirror/real-repo-incidents-v3/RESULTS.md",
+  "results_sha256": "edb10a7d35f25c360b96612caa30389dde82769f9ed0fc16dc2ae9165944ce2d",
+  "schema": "empirical-verdict-manifest/v1",
+  "standing": "external-model"
+}

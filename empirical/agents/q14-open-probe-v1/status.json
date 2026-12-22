@@ -1,0 +1,19 @@
+{
+  "declared_caveats": [
+    "Solver 32/32 uses 240 human-supplied candidate circuits tailored to track_b_open; 0/8 control abstention",
+    "2-step LLM prompting scored 2/8 (gpt-4o-mini) and 0/8 (deepseek)",
+    "Q14 positive half (distinction genesis without pre-given circuits/menu) remains open"
+  ],
+  "erratum_path": null,
+  "experiment_id": "Q14-OPEN-PROBE-V1",
+  "external_private_files": [],
+  "freeze_spec_path": "empirical/agents/q14-open-probe-v1/FREEZE-SPEC.json",
+  "freeze_spec_sha256": "ec08d094ff5869e85277638d94524ee772bb190dea3eeb3e926282a612913a02",
+  "manifest_sha256": "67a3c61858dcbc4e73a7880f088a7a6e067c884235d6dfe3db39040f0dcd8921",
+  "overall_verdict": "PARTIAL",
+  "quarantined": false,
+  "results_path": "empirical/agents/q14-open-probe-v1/RESULTS.md",
+  "results_sha256": "f6d61bf53ad9b2f9f3b1f235927157f003879b34d493b760f18dd1ed4d7fd648",
+  "schema": "empirical-verdict-manifest/v1",
+  "standing": "external-model"
+}

@@ -1,0 +1,18 @@
+{
+  "declared_caveats": [
+    "10/12 PASS, 2/12 DEFEATED (EX7 and EX8 each have 1 defeated hypothesis)",
+    "ERRATUM.md documents EX9 zero-GPU offline replay fixing *2 duplication (12 -> 6, exact e=75/128)"
+  ],
+  "erratum_path": "empirical/llm/real-llm-gpu-followup/ERRATUM.md",
+  "experiment_id": "EX7-EX9-GPU-FOLLOWUP",
+  "external_private_files": [],
+  "freeze_spec_path": "empirical/llm/real-llm-gpu-followup/FREEZE-SPECS-EX7-EX9.json",
+  "freeze_spec_sha256": "bcb1fb31752fb01a9474c6d88e4375bba3d835632effba8efdbb8f9e118edbdd",
+  "manifest_sha256": "a128cb8f3ef4b6d5e47ab4e7de778a7741393246ad249d5b3cf2b9da3ae1fabe",
+  "overall_verdict": "MIXED",
+  "quarantined": false,
+  "results_path": "empirical/llm/real-llm-gpu-followup/ARCHIVE-SUMMARY.md",
+  "results_sha256": "b5656e98f94ddf717f13d8da4f5fd3b7e95a21db9e79ee0867e3cae9557ae7b5",
+  "schema": "empirical-verdict-manifest/v1",
+  "standing": "external-model"
+}

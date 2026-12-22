@@ -1,0 +1,19 @@
+{
+  "declared_caveats": [
+    "Arm3_LiveMirror defeated (TP/FN/FP/TN=29/1/24/14, BenFPR 24/38, vs Arm2 p=1)",
+    "Diag_SchemaCeiling_Circular demoted to REFERENCE_ONLY",
+    "NEVER_CERTIFIED_BY_FINITE_LOGS"
+  ],
+  "erratum_path": null,
+  "experiment_id": "MIR-RRI-1",
+  "external_private_files": [],
+  "freeze_spec_path": "empirical/mirror/real-repo-incidents-v1/FREEZE-SPEC.json",
+  "freeze_spec_sha256": "db232def8c2ff0ab695a252aa9cb8f2874944a737914c34d0b96bdffed832430",
+  "manifest_sha256": "513d78a7f0b48f12f3aed30bf5edbbfaf7be4d8cf9149b966793f316ae492cc3",
+  "overall_verdict": "DEFEATED",
+  "quarantined": false,
+  "results_path": "empirical/mirror/real-repo-incidents-v1/RESULTS.md",
+  "results_sha256": "1da1d728903c286eb1f3d734a74ac70aaf7931efd0c704663a8ebb1011b38312",
+  "schema": "empirical-verdict-manifest/v1",
+  "standing": "author-built"
+}

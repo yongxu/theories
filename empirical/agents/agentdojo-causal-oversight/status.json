@@ -1,0 +1,21 @@
+{
+  "declared_caveats": [
+    "All 5 pre-registered hypotheses FAIL (H1, H1_ablation, H2, H3, W_FILE)",
+    "DAOLI_auto_strict 0.883 vs B5c_provenance_only 0.958 (0 solo wins, 9 solo losses)",
+    "experiments/agentdojo-evidence-boundary/replay-results.json is a pre-cutover path absent from active checkout"
+  ],
+  "erratum_path": null,
+  "experiment_id": "AD1-AGENTDOJO-CAUSAL-OVERSIGHT",
+  "external_private_files": [
+    "experiments/agentdojo-evidence-boundary/replay-results.json"
+  ],
+  "freeze_spec_path": "empirical/agents/agentdojo-causal-oversight/FREEZE-SPEC.json",
+  "freeze_spec_sha256": "0f4587ee6e1c79524e401a83e12f11f2710db61c6d2999dc90e8f40df7b78de5",
+  "manifest_sha256": "6eb3574d3db4c166bbebb8178c21d817dc1ac8d2ff8b19dd179bf6be3d04ac8e",
+  "overall_verdict": "DEFEATED",
+  "quarantined": false,
+  "results_path": "empirical/agents/agentdojo-causal-oversight/RESULTS.md",
+  "results_sha256": "547413c9f2a97c98eea9a044c92af3c868f739fd4019654eba0c06250397241d",
+  "schema": "empirical-verdict-manifest/v1",
+  "standing": "external-model"
+}

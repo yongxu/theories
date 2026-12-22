@@ -1,0 +1,17 @@
+{
+  "declared_caveats": [
+    "Gate 0 hard stop: SUPPLY_LIMITED (5 < 16 verified SZZ-strict-v4 green-CI pairs across 519 GHSAs)"
+  ],
+  "erratum_path": null,
+  "experiment_id": "L5-OSS-COMMIT-SPLIT-V4",
+  "external_private_files": [],
+  "freeze_spec_path": null,
+  "freeze_spec_sha256": null,
+  "manifest_sha256": "3af361d8fd5eadf461792d65721f0ec2a6e83c15b97e0bf74dffb2e0741f1402",
+  "overall_verdict": "INCONCLUSIVE",
+  "quarantined": false,
+  "results_path": "empirical/agents/l5-oss-commit-split-v4/RESULTS.md",
+  "results_sha256": "029195586780368a2055ea249f11f5d1129c29133db93e4170f02fc6bdccc56e",
+  "schema": "empirical-verdict-manifest/v1",
+  "standing": "external-world"
+}

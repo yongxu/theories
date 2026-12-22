@@ -1,0 +1,18 @@
+{
+  "declared_caveats": [
+    "6/8 gates PASS, 2/8 gates DEFEATED (OLMo-2 defeated on P1 and P5)",
+    "Over-strong causal attribution withdrawn per DE-25; follow-up B5 live run returned INCONCLUSIVE on both models"
+  ],
+  "erratum_path": null,
+  "experiment_id": "LA4-STAGE-B-LLM-MODAL",
+  "external_private_files": [],
+  "freeze_spec_path": "empirical/llm/la4-stage-b-llm-modal/FREEZE-SPEC.json",
+  "freeze_spec_sha256": "99de4afe5269bd95d5d0e4bb43d37ad2700aa03b7405f0ede1b7cc8a2aae42e8",
+  "manifest_sha256": "1ee50ff85daabba711ae4cfa53e3554e9cb650f30d06ea38d1bf8b989f589ef4",
+  "overall_verdict": "MIXED",
+  "quarantined": false,
+  "results_path": "empirical/llm/la4-stage-b-llm-modal/RESULTS.md",
+  "results_sha256": "cf819fb38be11bf782174b4fc4db88c0620b1e6bd24f1dd31a45d5a3a2ae7e91",
+  "schema": "empirical-verdict-manifest/v1",
+  "standing": "external-model"
+}

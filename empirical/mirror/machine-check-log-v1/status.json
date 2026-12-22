@@ -1,0 +1,18 @@
+{
+  "declared_caveats": [
+    "MACHINE_TELEMETRY_NOT_HUMAN_COGNITIVE_TRIAL (DE-31)",
+    "Git decision sub-checks return WEI; does not measure human reading time, fatigue, or semantic prose truth"
+  ],
+  "erratum_path": null,
+  "experiment_id": "MACHINE-CHECK-LOG-V1",
+  "external_private_files": [],
+  "freeze_spec_path": null,
+  "freeze_spec_sha256": null,
+  "manifest_sha256": "ae772a16fc516e31fb72180b21370664845f729e135ef59c808a377f35d1d5e5",
+  "overall_verdict": "PARTIAL",
+  "quarantined": false,
+  "results_path": "empirical/mirror/machine-check-log-v1/RESULTS.md",
+  "results_sha256": "d74ba5433c9155a41b016d39821d3dd53492c907d72f3cbe2d88dcaf6689d5f6",
+  "schema": "empirical-verdict-manifest/v1",
+  "standing": "author-built"
+}

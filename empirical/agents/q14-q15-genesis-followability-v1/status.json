@@ -1,0 +1,19 @@
+{
+  "declared_caveats": [
+    "ERRATUM.md retracts Part I Exp A zero-answer-leakage claim (three public shortcuts recover 48/48)",
+    "Author-built deterministic suite; NOT external-world validation",
+    "Part II live_runs_ledger.jsonl is 0 B (PENDING_LIVE_RUNS)"
+  ],
+  "erratum_path": "empirical/agents/q14-q15-genesis-followability-v1/ERRATUM.md",
+  "experiment_id": "Q14-Q15-GENESIS-FOLLOWABILITY-V1",
+  "external_private_files": [],
+  "freeze_spec_path": "empirical/agents/q14-q15-genesis-followability-v1/FREEZE-SPEC.json",
+  "freeze_spec_sha256": "958ce6afaa696c9c592e1916dd2a71a348fc57ec05dbbc49dc83d118d1b681d1",
+  "manifest_sha256": "bbe120aad9cd058f20a94c7a816690a2285cb02fc9a767636e3bd13440baef1d",
+  "overall_verdict": "PARTIAL",
+  "quarantined": false,
+  "results_path": "empirical/agents/q14-q15-genesis-followability-v1/RESULTS.md",
+  "results_sha256": "d2db77ad2d73377f8751ee3fce42d87fac5f6c457e94402b1a211cee2d3012db",
+  "schema": "empirical-verdict-manifest/v1",
+  "standing": "author-built"
+}

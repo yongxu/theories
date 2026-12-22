@@ -1,0 +1,18 @@
+{
+  "declared_caveats": [
+    "Leg A (WB/ILOSTAT N=57) DEFEATED; Leg B (GitHub 16 repos) MIXED; Leg C PENDING_HUMAN_RUNS",
+    "Sub-test A(i) alone passed; headline overall result is mixed/defeated"
+  ],
+  "erratum_path": null,
+  "experiment_id": "Q5-BR-1",
+  "external_private_files": [],
+  "freeze_spec_path": "empirical/human/q5-bearer-return-v1/FREEZE-SPEC.json",
+  "freeze_spec_sha256": "8a2a2bf6b0716cfaf0033ec2b300dc1f4b5d54a3bc513b39b251a1a43eb15514",
+  "manifest_sha256": "ab7ed6ca37da9c5bec25e32c9d9dee6ad0857320a6d81c005ccb035897671fff",
+  "overall_verdict": "MIXED",
+  "quarantined": false,
+  "results_path": "empirical/human/q5-bearer-return-v1/RESULTS.md",
+  "results_sha256": "3a7f24bec39312d8abe0488d030041ef63c6df7d0552379641d38202f99a2e39",
+  "schema": "empirical-verdict-manifest/v1",
+  "standing": "external-world"
+}

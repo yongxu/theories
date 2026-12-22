@@ -1,0 +1,19 @@
+{
+  "declared_caveats": [
+    "Controlled author-built exact-arithmetic verification; NOT external multi-LLM or human validation (DE-31)",
+    "Symmetric WalkSAT lowers Coupled lock-in 12/12->10/12 and reveals 1/12 counter-lock-in",
+    "symptom_code is a provided observable proxy"
+  ],
+  "erratum_path": null,
+  "experiment_id": "L11-DEPLAYHOUSE-V2",
+  "external_private_files": [],
+  "freeze_spec_path": "empirical/agents/l11-deplayhouse-v2/FREEZE-SPEC.json",
+  "freeze_spec_sha256": "03e2f8beb99f468eba725f6a93efcc96ef46761dcb7b932c9894fe467929ea0b",
+  "manifest_sha256": "aa3f71819c7b9d012446df0cc048d09cae58415c1243057f1a375e228a5a685d",
+  "overall_verdict": "PARTIAL",
+  "quarantined": false,
+  "results_path": "empirical/agents/l11-deplayhouse-v2/RESULTS.md",
+  "results_sha256": "44e7e6c943daae17968ec0d2117e2888ce9c68eff1e6b0a6775a2f6a2bcee81f",
+  "schema": "empirical-verdict-manifest/v1",
+  "standing": "author-built"
+}

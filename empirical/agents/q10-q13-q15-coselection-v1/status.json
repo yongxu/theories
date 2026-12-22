@@ -1,0 +1,19 @@
+{
+  "declared_caveats": [
+    "DE-30 note: PROTOCOL.md line 60 has H_C3 shock collapse-step typo (frozen verbatim)",
+    "Part C-ii evaluates NOAA 2010-2026 retrospectively (not out-of-time prospective)",
+    "Parts A, B, and C-i are controlled author-built stress tests"
+  ],
+  "erratum_path": null,
+  "experiment_id": "Q10-Q13-Q15-COSELECTION-V1",
+  "external_private_files": [],
+  "freeze_spec_path": "empirical/agents/q10-q13-q15-coselection-v1/FREEZE-SPEC.json",
+  "freeze_spec_sha256": "298dcb7212e8ea0205ea0658f112913dacd16fe03faad511039634b1cc9870e8",
+  "manifest_sha256": "2e09e3e280e1f32993fe30e6c0919ee18b2832537ac027fce451c6100f7d5769",
+  "overall_verdict": "PARTIAL",
+  "quarantined": false,
+  "results_path": "empirical/agents/q10-q13-q15-coselection-v1/RESULTS.md",
+  "results_sha256": "88a6d5baf054eec2397c2cd0baa9fc0df1f881e9a40db43b92bdd15da700b1fb",
+  "schema": "empirical-verdict-manifest/v1",
+  "standing": "external-world"
+}

@@ -1,0 +1,18 @@
+{
+  "declared_caveats": [
+    "Leg A (Bitcoin mining pools 2013-2026) PREMISE_REJECTED_AND_DEFEATED",
+    "Leg B is author-built synthetic WalkSAT MAX-3-SAT (superseded by symmetric v2)"
+  ],
+  "erratum_path": null,
+  "experiment_id": "Q4-COMPOUNDING-LOCKIN-V1",
+  "external_private_files": [],
+  "freeze_spec_path": "empirical/agents/q4-compounding-lockin-v1/FREEZE-SPEC.json",
+  "freeze_spec_sha256": "c7afa0ed346e39177080b1cb40ec40953a06a6754e85071e95ea72afb2ebc92f",
+  "manifest_sha256": "7467058ae06133553cd5759f2795db047636999e5810d27a62dad011d31191a8",
+  "overall_verdict": "MIXED",
+  "quarantined": false,
+  "results_path": "empirical/agents/q4-compounding-lockin-v1/RESULTS.md",
+  "results_sha256": "076efc1c087d08edbf5eba9be6eaa39d9dc6b770b3ba7e10b2a2f1dc074e3886",
+  "schema": "empirical-verdict-manifest/v1",
+  "standing": "external-world"
+}

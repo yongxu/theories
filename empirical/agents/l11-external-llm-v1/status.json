@@ -1,0 +1,19 @@
+{
+  "declared_caveats": [
+    "External multi-LLM telemetry only (NOT human-participant evidence, DE-31)",
+    "Pack A Q14 K1 KILLED on fully observed tracks; Gemini INCONCLUSIVE_MISSING (581 parse errors)",
+    "B1 significant on 1/3 models (deepseek only); B2 MW intercepts pre-LLM; B3 NULL vs PairwiseOnly on 3/3; B4 passes hidden-schedule 1-bit flag"
+  ],
+  "erratum_path": null,
+  "experiment_id": "L11-EXTERNAL-LLM-V1",
+  "external_private_files": [],
+  "freeze_spec_path": null,
+  "freeze_spec_sha256": null,
+  "manifest_sha256": "cffa9e25775d9e5a45e52476778b483b14828b38ac5c0620f67394533aa51f82",
+  "overall_verdict": "MIXED",
+  "quarantined": false,
+  "results_path": "empirical/agents/l11-external-llm-v1/RESULTS.md",
+  "results_sha256": "5638421101684873be4889cb14325f0e5bbcbd1bdd9f20e18ef0740132533fed",
+  "schema": "empirical-verdict-manifest/v1",
+  "standing": "external-model"
+}

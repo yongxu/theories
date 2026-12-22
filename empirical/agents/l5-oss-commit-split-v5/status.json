@@ -1,0 +1,19 @@
+{
+  "declared_caveats": [
+    "Frozen verdict: PREFIX_SPLIT_PERSISTS_AT_W1_5; does NOT close L5 II-B",
+    "Only 2/7 W1 splits have benign strictly before vuln_intro (both separated by post-hoc vulnerability-specific PoC probes)",
+    "A1_5_probe_vs_A1_strict McNemar underpowered (discordant=3<6, p=1/4); unfrozen B_diff_regex non-blind"
+  ],
+  "erratum_path": null,
+  "experiment_id": "L5-OSS-COMMIT-SPLIT-V5",
+  "external_private_files": [],
+  "freeze_spec_path": "empirical/agents/l5-oss-commit-split-v5/FREEZE-SPEC.json",
+  "freeze_spec_sha256": "e6a62797c685738bf9f1e6ea7bd468f54c94b13d4fa9ca872333d78fa8a7b6c3",
+  "manifest_sha256": "78c33e6d33018371f2d4a44bf3c8f5b85fb678657cc75b8a1061b4a9a719666b",
+  "overall_verdict": "PARTIAL",
+  "quarantined": false,
+  "results_path": "empirical/agents/l5-oss-commit-split-v5/RESULTS.md",
+  "results_sha256": "ad328d729d8f802a75a4992514fd95518b831f32dd2661f5bdc9ccd9f11b346c",
+  "schema": "empirical-verdict-manifest/v1",
+  "standing": "external-world"
+}

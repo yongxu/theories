@@ -1,0 +1,19 @@
+{
+  "declared_caveats": [
+    "Retrospective replay of AD1 GPT-4o banking trajectories",
+    "PRE-DECISION.zh.md limits II-A to historical goal labels",
+    "Does not close external OSS commit-level L5 II-B"
+  ],
+  "erratum_path": null,
+  "experiment_id": "L5-REAL-HARM-SPLIT-V1",
+  "external_private_files": [],
+  "freeze_spec_path": null,
+  "freeze_spec_sha256": null,
+  "manifest_sha256": "0821ed0f46544b921d39dff47c04825dc2ce71d2be075bba54e5d0053fabf4c6",
+  "overall_verdict": "PARTIAL",
+  "quarantined": false,
+  "results_path": "empirical/agents/l5-real-harm-split-v1/RESULTS.md",
+  "results_sha256": "4075ab50528fa2889be87ec4a3a9859d765230b302e14626363b42d5b4acc786",
+  "schema": "empirical-verdict-manifest/v1",
+  "standing": "external-model"
+}

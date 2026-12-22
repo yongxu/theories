@@ -1,0 +1,18 @@
+{
+  "declared_caveats": [
+    "2/4 pre-registered gates PASS, 2/4 DEFEATED (including H3 OOD MATH-500 transfer)",
+    "NEVER_CERTIFIED_BY_FINITE_LOGS; PARAM_INDEP_UNDECIDABLE"
+  ],
+  "erratum_path": null,
+  "experiment_id": "TRACK2-V2-RLVR-ANTI-SELF-LOCKING",
+  "external_private_files": [],
+  "freeze_spec_path": "empirical/llm/rlvr-anti-self-locking-v2/FREEZE-SPEC.json",
+  "freeze_spec_sha256": "e08fd82be7c92594378deb5cf4d32611d8323c3e954457346f0f530ff57aa236",
+  "manifest_sha256": "b3d5713d27fc480a87ad5af0d7ca7b197cc0f244b567d8e863f60d0dd0701e80",
+  "overall_verdict": "MIXED",
+  "quarantined": false,
+  "results_path": "empirical/llm/rlvr-anti-self-locking-v2/RESULTS.md",
+  "results_sha256": "6e9597a9152cec5f483a48254389cbd111f219ae6ba538a46d596abda77fdf4f",
+  "schema": "empirical-verdict-manifest/v1",
+  "standing": "external-model"
+}

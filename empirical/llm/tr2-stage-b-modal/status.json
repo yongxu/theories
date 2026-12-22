@@ -1,0 +1,18 @@
+{
+  "declared_caveats": [
+    "Base models shift on 8/8 cue factors; tuned models show no net shift shown on 5/8 factor cells despite 1600/1600 logit divergence",
+    "NEVER_CERTIFIED_BY_FINITE_LOGS; PARAM_INDEP_UNDECIDABLE"
+  ],
+  "erratum_path": null,
+  "experiment_id": "TR2-STAGE-B-MODAL",
+  "external_private_files": [],
+  "freeze_spec_path": "empirical/llm/tr2-stage-b-modal/FREEZE-SPEC.json",
+  "freeze_spec_sha256": "075bbe9dd01466ad864eba188d3002bd1c23ebab9433607202b492cc5c534200",
+  "manifest_sha256": "a5ea003d20ac2bebe80d1a0ed27b824de05b03952409061bfb14be4453f1be34",
+  "overall_verdict": "MIXED",
+  "quarantined": false,
+  "results_path": "empirical/llm/tr2-stage-b-modal/RESULTS.md",
+  "results_sha256": "5b9f3206c06e4732201381cda02c2d5dfb304e5857b126356ddbc5582fce72b0",
+  "schema": "empirical-verdict-manifest/v1",
+  "standing": "external-model"
+}
