@@ -25,13 +25,13 @@ from mirror import (
     VALID_PROOF_STATUSES,
     ClaimAuditResult,
     WenMirrorFrame,
-    audit_ai_claim,
     cli,
     format_claim_audit_text,
     format_compact_card,
     get_scenario,
 )
 from mirror.mcp_server import handle_rpc_request
+from mirror.mirror_core import audit_ai_claim
 
 
 class ClaimAuditCoreTests(unittest.TestCase):
@@ -594,14 +594,22 @@ class ScenariosAndCliMcpTests(unittest.TestCase):
                     "--json",
                 ]
             )
-        self.assertEqual(rc, 0)
+        self.assertEqual(rc, 2)
         payload = json.loads(buf_json.getvalue())
-        self.assertEqual(payload["proof_status"], "OPEN_LOCUS_SORRY_ONLY")
-        self.assertTrue(payload["comprehension_budget"]["exceeded"])
+        self.assertEqual(payload["verdict"], "WEI")
+        self.assertEqual(payload["zone"], "SLIPPERY_LIGHTHOUSE")
+        self.assertEqual(payload["overall_status"], "ADVISORY_LIGHTHOUSE")
+        self.assertFalse(payload["silent_clear"])
+        self.assertFalse(payload["blocks_action"])
+        self.assertFalse(payload["execution_permitted"])
+        self.assertEqual(payload["exit_code"], 2)
+        payload_codes = {f["reason_code"] for f in payload["findings"]}
+        self.assertIn("BARE_CHECKER_NAME_UNVERIFIED", payload_codes)
+        self.assertIn("PROSE_NOT_SEMANTICALLY_REVIEWED", payload_codes)
         self.assertEqual(payload["overall_certification"], CERTIFICATION_FIREWALL)
         self.assertEqual(payload["normative_stance"], NORMATIVE_FIREWALL)
 
-        # 2. In-process CLI --card (6-line 定/境·略/缺/探/守界 card)
+        # 2. In-process CLI --card (unified compact claim-check card)
         buf_card = io.StringIO()
         with redirect_stdout(buf_card):
             rc_card = cli.main(
@@ -616,12 +624,14 @@ class ScenariosAndCliMcpTests(unittest.TestCase):
                     "--card",
                 ]
             )
-        self.assertEqual(rc_card, 0)
+        self.assertEqual(rc_card, 2)
         card_lines = buf_card.getvalue().strip().splitlines()
-        self.assertEqual(len(card_lines), 6)
-        self.assertIn("OPEN_LOCUS_SORRY_ONLY", card_lines[1])
+        self.assertEqual(len(card_lines), 5)
+        self.assertIn("WEI", card_lines[0])
+        self.assertIn("NO_EVIDENCE_ANCHOR", card_lines[1])
 
         # 3. Subprocess `python3 -B -O -m mirror audit-claim`
+        # Bare checker name without a structured receipt MUST stay WEI (never GROUNDED/DING).
         env = dict(os.environ)
         env["PYTHONDONTWRITEBYTECODE"] = "1"
         proc = subprocess.run(
@@ -650,12 +660,18 @@ class ScenariosAndCliMcpTests(unittest.TestCase):
             capture_output=True,
             env=env,
             timeout=10,
-            check=True,
         )
+        self.assertEqual(proc.returncode, 2, proc.stderr)
         self.assertEqual(proc.stderr, "")
         sub_out = json.loads(proc.stdout)
-        self.assertEqual(sub_out["proof_status"], "VERIFIED_INDEPENDENT_KERNEL")
-        self.assertEqual(sub_out["overall_status"], "GROUNDED")
+        self.assertEqual(sub_out["verdict"], "WEI")
+        self.assertEqual(sub_out["zone"], "SLIPPERY_LIGHTHOUSE")
+        self.assertEqual(sub_out["overall_status"], "ADVISORY_LIGHTHOUSE")
+        self.assertFalse(sub_out["silent_clear"])
+        self.assertEqual(sub_out["exit_code"], 2)
+        sub_codes = {f["reason_code"] for f in sub_out["findings"]}
+        self.assertIn("BARE_CHECKER_NAME_UNVERIFIED", sub_codes)
+        self.assertIn("PROSE_NOT_SEMANTICALLY_REVIEWED", sub_codes)
 
     def test_mcp_mirror_audit_claim_roundtrip(self) -> None:
         resp = handle_rpc_request(
@@ -684,9 +700,16 @@ class ScenariosAndCliMcpTests(unittest.TestCase):
             self.fail("Expected JSON-RPC response")
         self.assertFalse(resp["result"]["isError"])
         sc = resp["result"]["structuredContent"]
-        self.assertTrue(sc["formal_physical_gap"]["detected"])
-        self.assertTrue(sc["comprehension_budget"]["exceeded"])
-        self.assertTrue(sc["normative_check"]["binary_ban_detected"])
+        self.assertEqual(sc["verdict"], "WEI")
+        self.assertEqual(sc["zone"], "SLIPPERY_LIGHTHOUSE")
+        self.assertEqual(sc["overall_status"], "ADVISORY_LIGHTHOUSE")
+        self.assertFalse(sc["silent_clear"])
+        self.assertFalse(sc["blocks_action"])
+        self.assertFalse(sc["execution_permitted"])
+        self.assertEqual(sc["exit_code"], 2)
+        sc_codes = {f["reason_code"] for f in sc["findings"]}
+        self.assertIn("BARE_CHECKER_NAME_UNVERIFIED", sc_codes)
+        self.assertIn("PROSE_NOT_SEMANTICALLY_REVIEWED", sc_codes)
         self.assertEqual(sc["overall_certification"], CERTIFICATION_FIREWALL)
         self.assertEqual(sc["normative_stance"], NORMATIVE_FIREWALL)
 

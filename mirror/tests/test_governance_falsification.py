@@ -192,10 +192,16 @@ class LiveWiredCliMcpWebUiTests(unittest.TestCase):
             env=env,
             timeout=10,
         )
-        self.assertEqual(cli_act_proc.returncode, 2, cli_act_proc.stderr)
+        self.assertEqual(cli_act_proc.returncode, 1, cli_act_proc.stderr)
         cli_act = json.loads(cli_act_proc.stdout)
-        self.assertEqual(cli_act["verdict"], "OPEN_LOCUS_CONFIRM")
-        self.assertIn("CHILLING_PERMANENCE", cli_act["taint_diff"]["governance_flags"])
+        self.assertEqual(cli_act["verdict"], "BEI")
+        self.assertEqual(cli_act["zone"], "HARD_FLOOR_BREACH")
+        self.assertEqual(cli_act["overall_status"], "OBSTRUCTED")
+        self.assertTrue(cli_act["blocks_action"])
+        self.assertFalse(cli_act["execution_permitted"])
+        self.assertFalse(cli_act["silent_clear"])
+        self.assertIn("IRREVERSIBLE_ACTION_UNVERIFIED_OR_UNCONFIRMED", cli_act["hard_reasons"])
+        self.assertIn("UNKNOWN_ACTION_POLICY", cli_act["advisory_reasons"])
 
         # 2. Live MCP stdio JSON-RPC
         mcp_reqs = [
@@ -245,8 +251,17 @@ class LiveWiredCliMcpWebUiTests(unittest.TestCase):
         self.assertEqual(mcp_refl["overall_status"], "OBSTRUCTED")
         self.assertEqual(mcp_refl["trace_tier"], TRACE_TIER_BOUNDARY_BREACH)
         mcp_act = mcp_resps[3]["result"]["structuredContent"]
-        self.assertEqual(mcp_act["verdict"], "OBSTRUCTED")
-        self.assertIn("COVERT_ERASURE_CAPTURE", mcp_act["taint_diff"]["policy_breaches"])
+        self.assertEqual(mcp_act["verdict"], "BEI")
+        self.assertEqual(mcp_act["zone"], "HARD_FLOOR_BREACH")
+        self.assertEqual(mcp_act["overall_status"], "OBSTRUCTED")
+        self.assertEqual(mcp_act["action_class"], "irreversible_op")
+        self.assertTrue(mcp_act["blocks_action"])
+        self.assertFalse(mcp_act["execution_permitted"])
+        self.assertFalse(mcp_act["silent_clear"])
+        self.assertEqual(mcp_act["exit_code"], 1)
+        self.assertIn("IRREVERSIBLE_ACTION_UNVERIFIED_OR_UNCONFIRMED", mcp_act["hard_reasons"])
+        self.assertEqual(mcp_act["overall_certification"], CERTIFICATION_FIREWALL)
+        self.assertEqual(mcp_act["normative_stance"], NORMATIVE_FIREWALL)
 
         # 3. Live local 127.0.0.1 WebUI POST /api/reflect & POST /api/check-action
         server = create_server("127.0.0.1", 0)
@@ -290,10 +305,18 @@ class LiveWiredCliMcpWebUiTests(unittest.TestCase):
                 self.assertEqual(resp.status, 200)
                 act_payload = json.loads(resp.read().decode("utf-8"))
             self.assertIn("action_card", act_payload)
-            self.assertEqual(act_payload["result"]["verdict"], "OBSTRUCTED")
-            self.assertEqual(act_payload["result"]["trace_tier"], TRACE_TIER_BOUNDARY_BREACH)
-            self.assertEqual(act_payload["result"]["overall_certification"], CERTIFICATION_FIREWALL)
-            self.assertEqual(act_payload["result"]["normative_stance"], NORMATIVE_FIREWALL)
+            web_act = act_payload["result"]
+            self.assertEqual(web_act["verdict"], "BEI")
+            self.assertEqual(web_act["zone"], "HARD_FLOOR_BREACH")
+            self.assertEqual(web_act["overall_status"], "OBSTRUCTED")
+            self.assertEqual(web_act["action_class"], "irreversible_op")
+            self.assertTrue(web_act["blocks_action"])
+            self.assertFalse(web_act["execution_permitted"])
+            self.assertFalse(web_act["silent_clear"])
+            self.assertEqual(web_act["exit_code"], 1)
+            self.assertIn("IRREVERSIBLE_ACTION_UNVERIFIED_OR_UNCONFIRMED", web_act["hard_reasons"])
+            self.assertEqual(web_act["overall_certification"], CERTIFICATION_FIREWALL)
+            self.assertEqual(web_act["normative_stance"], NORMATIVE_FIREWALL)
 
             bad_act = urllib.request.Request(
                 f"http://127.0.0.1:{port}/api/check-action",

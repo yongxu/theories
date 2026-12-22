@@ -176,9 +176,11 @@ class TestIncidentRegressions(unittest.TestCase):
             fm = [f for f in res_missing["findings"] if f["check_id"] == "formal.verification"]
             self.assertEqual(len(fa), 1)
             self.assertEqual(len(fm), 1)
+            self.assertEqual(fa[0]["reason_code"], "UNPERMITTED_OBSERVED_AXIOM")
+            self.assertEqual(fm[0]["reason_code"], "NO_RECEIPT_SUPPLIED")
+            self.assertNotEqual(fa[0]["reason_code"], fm[0]["reason_code"])
             self.assertEqual(fa[0]["witness"]["error_code"], "UNPERMITTED_OBSERVED_AXIOM")
             self.assertEqual(fm[0]["witness"]["error_code"], "NO_RECEIPT_SUPPLIED")
-            self.assertNotEqual(fa[0]["witness"]["error_code"], fm[0]["witness"]["error_code"])
 
     def test_r3_adv_18_quarantine_evidence_preserved(self) -> None:
         res = evaluate_claim(

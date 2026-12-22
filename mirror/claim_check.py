@@ -1079,11 +1079,12 @@ def evaluate_claim(
                     detail="Formal proof live-rechecked by independent kernel.",
                 ))
             else:
+                raw_code = (fp.error_code or "").strip()
                 findings.append(Finding(
                     check_id=cid,
                     subject_id=fp.declaration or "formal",
                     state=CheckState.UNKNOWN,
-                    reason_code="FORMAL_PROOF_UNVERIFIED",
+                    reason_code=raw_code if raw_code else "FORMAL_PROOF_UNVERIFIED",
                     witness={
                         "proof_standing": fp.proof_standing,
                         "error_code": fp.error_code,
