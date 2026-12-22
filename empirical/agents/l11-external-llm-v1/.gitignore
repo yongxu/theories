@@ -1,0 +1,10 @@
+# Ignore bulky reproducible prompt/raw dumps (all ledgers, scores, parse failures, and cost receipts stay tracked)
+pack_a_q14_v2/calibration/
+pack_a_q14_v2/calibration_plan_v2.json
+pack_a_q14_v2/results/*/s1_prompts.jsonl
+pack_a_q14_v2/results/*/s2_prompts.jsonl
+pack_a_q14_v2/results/*/s1_state.jsonl
+pack_a_q14_v2/results/*/s1_responses_raw.jsonl
+pack_a_q14_v2/results/*/s2_responses_raw.jsonl
+pack_a_q14_v2/results/*/s1_responses_harness.jsonl
+pack_a_q14_v2/results/*/s2_responses_harness.jsonl

@@ -1,0 +1,14 @@
+{
+  "locked_sha256": {
+    "PROTOCOL.md": "520332b084bd4162a60acab89d16e2a35ab804d0605adda1ffe91e3a5f21d69d",
+    "audit_pack_b_gate0.py": "4bd1e6caa0b9f38df952bf9bc52ed4cd58e3bb14af76404c81eac2da3e1171c8",
+    "gate0_receipt.json": "ff785ac08b3512d775bd01dc97bb51a0d621a55de365dc32f05bb875b5c879c2",
+    "generator_pack_b.py": "021712b8fb3baede1f2621c27032ce72be72b59ecd5d3cf9cecde2f7c67acc66",
+    "run_pack_b.py": "9fb9b6c6db66d20cf37b6e8fb32809866fed510588ab5759ab3aee7badcf9173",
+    "score_pack_b.py": "89c543f27195df383c38524e1984a5cb8441df73bcf1a7abe16d0f8b7af47bfe",
+    "test_pack_b.py": "fc912aa2e51287a068ea4293ef272ed149721f129a991cdec094e873989d29e4"
+  },
+  "note": "Fixed KeyError res['text'] -> res['raw_text'] in run_b3 before any B3/B4 scored output (resumed cleanly after OpenAI B1/B2 completed).",
+  "schema": "L11-PACK-B-FREEZE-SPEC",
+  "status": "FROZEN_AFTER_B3_KEYERROR_FIX"
+}

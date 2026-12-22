@@ -1,0 +1,88 @@
+{
+  "cost_summary": {
+    "by_pack_usd": {
+      "pack_a": "2.27547134",
+      "pack_a_cal": "0.02510790",
+      "pack_b": "0.17734080",
+      "smoke": "0.00011165"
+    },
+    "by_provider_model_usd": {
+      "gemini:gemini-3.5-flash-lite": "0.01291745",
+      "openai:gpt-4o-mini": "0.61299345",
+      "openrouter:deepseek/deepseek-chat-v3-0324": "1.28393459",
+      "openrouter:google/gemini-2.5-flash-lite": "0.56818620"
+    },
+    "calls_by_provider_model": {
+      "gemini:gemini-3.5-flash-lite": 23,
+      "openai:gpt-4o-mini": 4926,
+      "openrouter:deepseek/deepseek-chat-v3-0324": 4969,
+      "openrouter:google/gemini-2.5-flash-lite": 4662
+    },
+    "hard_stop_usd": "18.00000000",
+    "total_calls": 14580,
+    "total_usd": "2.47803169"
+  },
+  "mode": "full",
+  "models": [
+    {
+      "hit_budget_cap": false,
+      "model_id": "openai:gpt-4o-mini",
+      "parse_failures": 90,
+      "planned_runs": 2016,
+      "s1_cost_usd": "0.30434460",
+      "s1_parse_modes": {
+        "strict": 2016
+      },
+      "s1_received": 2016,
+      "s1_valid": 1926,
+      "s2_cost_usd": "0.25969860",
+      "s2_parse_modes": {
+        "strict": 1926
+      },
+      "s2_received": 1926,
+      "s2_valid": 1926,
+      "total_cost_usd": "0.56404320"
+    },
+    {
+      "hit_budget_cap": false,
+      "model_id": "openrouter:google/gemini-2.5-flash-lite",
+      "parse_failures": 581,
+      "planned_runs": 2016,
+      "s1_cost_usd": "0.24567000",
+      "s1_parse_modes": {
+        "parse_error": 282,
+        "strict": 1734
+      },
+      "s1_received": 2016,
+      "s1_valid": 1734,
+      "s2_cost_usd": "0.28737690",
+      "s2_parse_modes": {
+        "parse_error": 299,
+        "strict": 1435
+      },
+      "s2_received": 1734,
+      "s2_valid": 1435,
+      "total_cost_usd": "0.53304690"
+    },
+    {
+      "hit_budget_cap": false,
+      "model_id": "openrouter:deepseek/deepseek-chat-v3-0324",
+      "parse_failures": 0,
+      "planned_runs": 2016,
+      "s1_cost_usd": "0.59436008",
+      "s1_parse_modes": {
+        "strict": 2016
+      },
+      "s1_received": 2016,
+      "s1_valid": 2016,
+      "s2_cost_usd": "0.58402116",
+      "s2_parse_modes": {
+        "strict": 2016
+      },
+      "s2_received": 2016,
+      "s2_valid": 2016,
+      "total_cost_usd": "1.17838124"
+    }
+  ],
+  "plan_path": "/Users/ren/theories/empirical/agents/q14-genesis-v2/run_plan_v2.json"
+}

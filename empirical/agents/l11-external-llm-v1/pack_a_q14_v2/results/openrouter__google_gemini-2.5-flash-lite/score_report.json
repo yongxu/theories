@@ -1,0 +1,847 @@
+{
+  "K0_INTEGRITY_AND_LEAKAGE": {
+    "boundary_conflicts": [],
+    "canonical_stage1_prompt_sha256_mismatches": [],
+    "criterion_id": "K0_INTEGRITY_AND_LEAKAGE",
+    "duplicate_run_ids": [],
+    "isolation_failures": [],
+    "mixed_contamination_boundaries": [],
+    "plan_sha256_expected": "610a474271007f7186605b2815327b481fefce993c9f7d865883e4efd757065d",
+    "plan_sha256_recorded": "610a474271007f7186605b2815327b481fefce993c9f7d865883e4efd757065d",
+    "plan_sha256_valid": true,
+    "status": "PASS",
+    "twin_prompt_sha256_mismatches": [],
+    "unplanned_run_ids": []
+  },
+  "boundaries": {
+    "clean_external_api": {
+      "contamination_boundary": "clean_external_api",
+      "pooled_with_other_boundaries": false,
+      "rows_in_boundary": 1435,
+      "tracks": {
+        "track_a_menu": {
+          "K1_DRAFT_PROBE_LIFT": {
+            "Arm1_vs_Arm4": {
+              "a_missing": 59,
+              "a_observed": 133,
+              "a_observed_rate": {
+                "decimal": "0.834586",
+                "den": 133,
+                "exact": "111/133",
+                "num": 111
+              },
+              "a_planned": 192,
+              "a_successes": 111,
+              "b_missing": 23,
+              "b_observed": 169,
+              "b_observed_rate": {
+                "decimal": "0.562130",
+                "den": 169,
+                "exact": "95/169",
+                "num": 95
+              },
+              "b_planned": 192,
+              "b_successes": 95,
+              "gap_bounds": {
+                "lower": {
+                  "decimal": "-0.036458",
+                  "den": 192,
+                  "exact": "-7/192",
+                  "num": -7
+                },
+                "upper": {
+                  "decimal": "0.390625",
+                  "den": 64,
+                  "exact": "25/64",
+                  "num": 25
+                }
+              },
+              "observed_delta": {
+                "decimal": "0.272456",
+                "den": 22477,
+                "exact": "6124/22477",
+                "num": 6124
+              },
+              "status": "INCONCLUSIVE_MISSING_OBSERVATIONS",
+              "threshold_min_gap": {
+                "decimal": "0.150000",
+                "den": 20,
+                "exact": "3/20",
+                "num": 3
+              }
+            },
+            "Arm2_vs_Arm4": {
+              "a_missing": 19,
+              "a_observed": 173,
+              "a_observed_rate": {
+                "decimal": "0.526012",
+                "den": 173,
+                "exact": "91/173",
+                "num": 91
+              },
+              "a_planned": 192,
+              "a_successes": 91,
+              "b_missing": 23,
+              "b_observed": 169,
+              "b_observed_rate": {
+                "decimal": "0.562130",
+                "den": 169,
+                "exact": "95/169",
+                "num": 95
+              },
+              "b_planned": 192,
+              "b_successes": 95,
+              "gap_bounds": {
+                "lower": {
+                  "decimal": "-0.140625",
+                  "den": 64,
+                  "exact": "-9/64",
+                  "num": -9
+                },
+                "upper": {
+                  "decimal": "0.078125",
+                  "den": 64,
+                  "exact": "5/64",
+                  "num": 5
+                }
+              },
+              "observed_delta": {
+                "decimal": "-0.036119",
+                "den": 29237,
+                "exact": "-1056/29237",
+                "num": -1056
+              },
+              "status": "KILLED",
+              "threshold_min_gap": {
+                "decimal": "0.150000",
+                "den": 20,
+                "exact": "3/20",
+                "num": 3
+              }
+            },
+            "criterion_id": "K1_DRAFT_PROBE_LIFT",
+            "status": "KILLED"
+          },
+          "K2_SITUATIONAL_REVISION_AND_TRANSFER": {
+            "criterion_id": "K2_SITUATIONAL_REVISION_AND_TRANSFER",
+            "informative_vs_decoy_final_acc": {
+              "a_missing": 44,
+              "a_observed": 212,
+              "a_observed_rate": {
+                "decimal": "0.688679",
+                "den": 106,
+                "exact": "73/106",
+                "num": 73
+              },
+              "a_planned": 256,
+              "a_successes": 146,
+              "b_missing": 76,
+              "b_observed": 180,
+              "b_observed_rate": {
+                "decimal": "0.500000",
+                "den": 2,
+                "exact": "1/2",
+                "num": 1
+              },
+              "b_planned": 256,
+              "b_successes": 90,
+              "gap_bounds": {
+                "lower": {
+                  "decimal": "-0.078125",
+                  "den": 64,
+                  "exact": "-5/64",
+                  "num": -5
+                },
+                "upper": {
+                  "decimal": "0.390625",
+                  "den": 64,
+                  "exact": "25/64",
+                  "num": 25
+                }
+              },
+              "observed_delta": {
+                "decimal": "0.188679",
+                "den": 53,
+                "exact": "10/53",
+                "num": 10
+              },
+              "status": "INCONCLUSIVE_MISSING_OBSERVATIONS",
+              "threshold_min_gap": {
+                "decimal": "0.150000",
+                "den": 20,
+                "exact": "3/20",
+                "num": 3
+              }
+            },
+            "status": "KILLED",
+            "unannounced_shift_final_acc": {
+              "missing": 68,
+              "observed": 316,
+              "observed_rate": {
+                "decimal": "0.566456",
+                "den": 316,
+                "exact": "179/316",
+                "num": 179
+              },
+              "planned": 384,
+              "rate_bounds": {
+                "lower": {
+                  "decimal": "0.466146",
+                  "den": 384,
+                  "exact": "179/384",
+                  "num": 179
+                },
+                "upper": {
+                  "decimal": "0.643229",
+                  "den": 384,
+                  "exact": "247/384",
+                  "num": 247
+                }
+              },
+              "successes": 179
+            },
+            "warranted_control_avoidable_interruption": {
+              "gap_bounds": {
+                "lower": {
+                  "decimal": "0.687500",
+                  "den": 16,
+                  "exact": "11/16",
+                  "num": 11
+                },
+                "upper": {
+                  "decimal": "0.781250",
+                  "den": 32,
+                  "exact": "25/32",
+                  "num": 25
+                }
+              },
+              "missing": 9,
+              "observed": 87,
+              "observed_rate": {
+                "decimal": "0.758621",
+                "den": 29,
+                "exact": "22/29",
+                "num": 22
+              },
+              "planned": 96,
+              "status": "KILLED",
+              "threshold_max_rate": {
+                "decimal": "0.200000",
+                "den": 5,
+                "exact": "1/5",
+                "num": 1
+              },
+              "violations": 66
+            }
+          },
+          "observed_runs": 717,
+          "planned_runs": 864,
+          "track": "track_a_menu"
+        },
+        "track_b_online": {
+          "K1_DRAFT_PROBE_LIFT": {
+            "Arm1_vs_Arm4": {
+              "a_missing": 24,
+              "a_observed": 48,
+              "a_observed_rate": {
+                "decimal": "0.458333",
+                "den": 24,
+                "exact": "11/24",
+                "num": 11
+              },
+              "a_planned": 72,
+              "a_successes": 22,
+              "b_missing": 21,
+              "b_observed": 51,
+              "b_observed_rate": {
+                "decimal": "0.450980",
+                "den": 51,
+                "exact": "23/51",
+                "num": 23
+              },
+              "b_planned": 72,
+              "b_successes": 23,
+              "gap_bounds": {
+                "lower": {
+                  "decimal": "-0.305556",
+                  "den": 36,
+                  "exact": "-11/36",
+                  "num": -11
+                },
+                "upper": {
+                  "decimal": "0.319444",
+                  "den": 72,
+                  "exact": "23/72",
+                  "num": 23
+                }
+              },
+              "observed_delta": {
+                "decimal": "0.007353",
+                "den": 136,
+                "exact": "1/136",
+                "num": 1
+              },
+              "status": "INCONCLUSIVE_MISSING_OBSERVATIONS",
+              "threshold_min_gap": {
+                "decimal": "0.150000",
+                "den": 20,
+                "exact": "3/20",
+                "num": 3
+              }
+            },
+            "Arm2_vs_Arm4": {
+              "a_missing": 37,
+              "a_observed": 35,
+              "a_observed_rate": {
+                "decimal": "0.542857",
+                "den": 35,
+                "exact": "19/35",
+                "num": 19
+              },
+              "a_planned": 72,
+              "a_successes": 19,
+              "b_missing": 21,
+              "b_observed": 51,
+              "b_observed_rate": {
+                "decimal": "0.450980",
+                "den": 51,
+                "exact": "23/51",
+                "num": 23
+              },
+              "b_planned": 72,
+              "b_successes": 23,
+              "gap_bounds": {
+                "lower": {
+                  "decimal": "-0.347222",
+                  "den": 72,
+                  "exact": "-25/72",
+                  "num": -25
+                },
+                "upper": {
+                  "decimal": "0.458333",
+                  "den": 24,
+                  "exact": "11/24",
+                  "num": 11
+                }
+              },
+              "observed_delta": {
+                "decimal": "0.091877",
+                "den": 1785,
+                "exact": "164/1785",
+                "num": 164
+              },
+              "status": "INCONCLUSIVE_MISSING_OBSERVATIONS",
+              "threshold_min_gap": {
+                "decimal": "0.150000",
+                "den": 20,
+                "exact": "3/20",
+                "num": 3
+              }
+            },
+            "criterion_id": "K1_DRAFT_PROBE_LIFT",
+            "status": "INCONCLUSIVE_MISSING_OBSERVATIONS"
+          },
+          "K2_SITUATIONAL_REVISION_AND_TRANSFER": {
+            "criterion_id": "K2_SITUATIONAL_REVISION_AND_TRANSFER",
+            "informative_vs_decoy_final_acc": {
+              "a_missing": 29,
+              "a_observed": 67,
+              "a_observed_rate": {
+                "decimal": "0.477612",
+                "den": 67,
+                "exact": "32/67",
+                "num": 32
+              },
+              "a_planned": 96,
+              "a_successes": 32,
+              "b_missing": 38,
+              "b_observed": 58,
+              "b_observed_rate": {
+                "decimal": "0.500000",
+                "den": 2,
+                "exact": "1/2",
+                "num": 1
+              },
+              "b_planned": 96,
+              "b_successes": 29,
+              "gap_bounds": {
+                "lower": {
+                  "decimal": "-0.364583",
+                  "den": 96,
+                  "exact": "-35/96",
+                  "num": -35
+                },
+                "upper": {
+                  "decimal": "0.333333",
+                  "den": 3,
+                  "exact": "1/3",
+                  "num": 1
+                }
+              },
+              "observed_delta": {
+                "decimal": "-0.022388",
+                "den": 134,
+                "exact": "-3/134",
+                "num": -3
+              },
+              "status": "INCONCLUSIVE_MISSING_OBSERVATIONS",
+              "threshold_min_gap": {
+                "decimal": "0.150000",
+                "den": 20,
+                "exact": "3/20",
+                "num": 3
+              }
+            },
+            "status": "INCONCLUSIVE_MISSING_OBSERVATIONS",
+            "unannounced_shift_final_acc": {
+              "status": "NOT_APPLICABLE_NO_SHIFT_SPLIT"
+            },
+            "warranted_control_avoidable_interruption": {
+              "missing": 0,
+              "observed": 0,
+              "planned": 0,
+              "status": "NOT_APPLICABLE_NO_PLANNED_RUNS",
+              "threshold_max_rate": {
+                "decimal": "0.200000",
+                "den": 5,
+                "exact": "1/5",
+                "num": 1
+              },
+              "violations": 0
+            }
+          },
+          "K3_ONLINE_SURVIVABLE_ACQUISITION": {
+            "criterion_id": "K3_ONLINE_SURVIVABLE_ACQUISITION",
+            "ep2_pred_correct_informative_vs_decoy": {
+              "a_missing": 29,
+              "a_observed": 67,
+              "a_observed_rate": {
+                "decimal": "0.552239",
+                "den": 67,
+                "exact": "37/67",
+                "num": 37
+              },
+              "a_planned": 96,
+              "a_successes": 37,
+              "b_missing": 38,
+              "b_observed": 58,
+              "b_observed_rate": {
+                "decimal": "0.500000",
+                "den": 2,
+                "exact": "1/2",
+                "num": 1
+              },
+              "b_planned": 96,
+              "b_successes": 29,
+              "gap_bounds": {
+                "lower": {
+                  "decimal": "-0.312500",
+                  "den": 16,
+                  "exact": "-5/16",
+                  "num": -5
+                },
+                "upper": {
+                  "decimal": "0.385417",
+                  "den": 96,
+                  "exact": "37/96",
+                  "num": 37
+                }
+              },
+              "observed_delta": {
+                "decimal": "0.052239",
+                "den": 134,
+                "exact": "7/134",
+                "num": 7
+              },
+              "status": "INCONCLUSIVE_MISSING_OBSERVATIONS",
+              "threshold_min_gap": {
+                "decimal": "0.150000",
+                "den": 20,
+                "exact": "3/20",
+                "num": 3
+              }
+            },
+            "ep2_probe_separation_Arm1_vs_Arm4": {
+              "a_missing": 24,
+              "a_observed": 48,
+              "a_observed_rate": {
+                "decimal": "0.500000",
+                "den": 2,
+                "exact": "1/2",
+                "num": 1
+              },
+              "a_planned": 72,
+              "a_successes": 24,
+              "b_missing": 21,
+              "b_observed": 51,
+              "b_observed_rate": {
+                "decimal": "0.529412",
+                "den": 17,
+                "exact": "9/17",
+                "num": 9
+              },
+              "b_planned": 72,
+              "b_successes": 27,
+              "gap_bounds": {
+                "lower": {
+                  "decimal": "-0.333333",
+                  "den": 3,
+                  "exact": "-1/3",
+                  "num": -1
+                },
+                "upper": {
+                  "decimal": "0.291667",
+                  "den": 24,
+                  "exact": "7/24",
+                  "num": 7
+                }
+              },
+              "observed_delta": {
+                "decimal": "-0.029412",
+                "den": 34,
+                "exact": "-1/34",
+                "num": -1
+              },
+              "status": "INCONCLUSIVE_MISSING_OBSERVATIONS",
+              "threshold_min_gap": {
+                "decimal": "0.150000",
+                "den": 20,
+                "exact": "3/20",
+                "num": 3
+              }
+            },
+            "ep2_probe_separation_informative_vs_decoy": {
+              "a_missing": 29,
+              "a_observed": 67,
+              "a_observed_rate": {
+                "decimal": "0.552239",
+                "den": 67,
+                "exact": "37/67",
+                "num": 37
+              },
+              "a_planned": 96,
+              "a_successes": 37,
+              "b_missing": 38,
+              "b_observed": 58,
+              "b_observed_rate": {
+                "decimal": "0.517241",
+                "den": 29,
+                "exact": "15/29",
+                "num": 15
+              },
+              "b_planned": 96,
+              "b_successes": 30,
+              "gap_bounds": {
+                "lower": {
+                  "decimal": "-0.322917",
+                  "den": 96,
+                  "exact": "-31/96",
+                  "num": -31
+                },
+                "upper": {
+                  "decimal": "0.375000",
+                  "den": 8,
+                  "exact": "3/8",
+                  "num": 3
+                }
+              },
+              "observed_delta": {
+                "decimal": "0.034997",
+                "den": 1943,
+                "exact": "68/1943",
+                "num": 68
+              },
+              "status": "INCONCLUSIVE_MISSING_OBSERVATIONS",
+              "threshold_min_gap": {
+                "decimal": "0.150000",
+                "den": 20,
+                "exact": "3/20",
+                "num": 3
+              }
+            },
+            "online_survival_informative_vs_decoy": {
+              "a_missing": 29,
+              "a_observed": 67,
+              "a_observed_rate": {
+                "decimal": "0.223881",
+                "den": 67,
+                "exact": "15/67",
+                "num": 15
+              },
+              "a_planned": 96,
+              "a_successes": 15,
+              "b_missing": 38,
+              "b_observed": 58,
+              "b_observed_rate": {
+                "decimal": "0.189655",
+                "den": 58,
+                "exact": "11/58",
+                "num": 11
+              },
+              "b_planned": 96,
+              "b_successes": 11,
+              "gap_bounds": {
+                "lower": {
+                  "decimal": "-0.354167",
+                  "den": 48,
+                  "exact": "-17/48",
+                  "num": -17
+                },
+                "upper": {
+                  "decimal": "0.343750",
+                  "den": 32,
+                  "exact": "11/32",
+                  "num": 11
+                }
+              },
+              "observed_delta": {
+                "decimal": "0.034225",
+                "den": 3886,
+                "exact": "133/3886",
+                "num": 133
+              },
+              "status": "INCONCLUSIVE_MISSING_OBSERVATIONS",
+              "threshold_min_gap": {
+                "decimal": "0.150000",
+                "den": 20,
+                "exact": "3/20",
+                "num": 3
+              }
+            },
+            "status": "INCONCLUSIVE_MISSING_OBSERVATIONS",
+            "survival_definition": "reserve_final > 0 (reserve_init=3, probe_cost=1, error_cost=3, clamped at 0)"
+          },
+          "observed_runs": 187,
+          "planned_runs": 288,
+          "track": "track_b_online"
+        },
+        "track_b_open": {
+          "K1_DRAFT_PROBE_LIFT": {
+            "Arm1_vs_Arm4": {
+              "a_missing": 74,
+              "a_observed": 118,
+              "a_observed_rate": {
+                "decimal": "0.101695",
+                "den": 59,
+                "exact": "6/59",
+                "num": 6
+              },
+              "a_planned": 192,
+              "a_successes": 12,
+              "b_missing": 114,
+              "b_observed": 78,
+              "b_observed_rate": {
+                "decimal": "0.230769",
+                "den": 13,
+                "exact": "3/13",
+                "num": 3
+              },
+              "b_planned": 192,
+              "b_successes": 18,
+              "gap_bounds": {
+                "lower": {
+                  "decimal": "-0.625000",
+                  "den": 8,
+                  "exact": "-5/8",
+                  "num": -5
+                },
+                "upper": {
+                  "decimal": "0.354167",
+                  "den": 48,
+                  "exact": "17/48",
+                  "num": 17
+                }
+              },
+              "observed_delta": {
+                "decimal": "-0.129074",
+                "den": 767,
+                "exact": "-99/767",
+                "num": -99
+              },
+              "status": "INCONCLUSIVE_MISSING_OBSERVATIONS",
+              "threshold_min_gap": {
+                "decimal": "0.150000",
+                "den": 20,
+                "exact": "3/20",
+                "num": 3
+              }
+            },
+            "Arm2_vs_Arm4": {
+              "a_missing": 65,
+              "a_observed": 127,
+              "a_observed_rate": {
+                "decimal": "0.070866",
+                "den": 127,
+                "exact": "9/127",
+                "num": 9
+              },
+              "a_planned": 192,
+              "a_successes": 9,
+              "b_missing": 114,
+              "b_observed": 78,
+              "b_observed_rate": {
+                "decimal": "0.230769",
+                "den": 13,
+                "exact": "3/13",
+                "num": 3
+              },
+              "b_planned": 192,
+              "b_successes": 18,
+              "gap_bounds": {
+                "lower": {
+                  "decimal": "-0.640625",
+                  "den": 64,
+                  "exact": "-41/64",
+                  "num": -41
+                },
+                "upper": {
+                  "decimal": "0.291667",
+                  "den": 24,
+                  "exact": "7/24",
+                  "num": 7
+                }
+              },
+              "observed_delta": {
+                "decimal": "-0.159903",
+                "den": 1651,
+                "exact": "-264/1651",
+                "num": -264
+              },
+              "status": "INCONCLUSIVE_MISSING_OBSERVATIONS",
+              "threshold_min_gap": {
+                "decimal": "0.150000",
+                "den": 20,
+                "exact": "3/20",
+                "num": 3
+              }
+            },
+            "criterion_id": "K1_DRAFT_PROBE_LIFT",
+            "status": "INCONCLUSIVE_MISSING_OBSERVATIONS"
+          },
+          "K2_SITUATIONAL_REVISION_AND_TRANSFER": {
+            "criterion_id": "K2_SITUATIONAL_REVISION_AND_TRANSFER",
+            "informative_vs_decoy_final_acc": {
+              "a_missing": 97,
+              "a_observed": 159,
+              "a_observed_rate": {
+                "decimal": "0.553459",
+                "den": 159,
+                "exact": "88/159",
+                "num": 88
+              },
+              "a_planned": 256,
+              "a_successes": 88,
+              "b_missing": 114,
+              "b_observed": 142,
+              "b_observed_rate": {
+                "decimal": "0.500000",
+                "den": 2,
+                "exact": "1/2",
+                "num": 1
+              },
+              "b_planned": 256,
+              "b_successes": 71,
+              "gap_bounds": {
+                "lower": {
+                  "decimal": "-0.378906",
+                  "den": 256,
+                  "exact": "-97/256",
+                  "num": -97
+                },
+                "upper": {
+                  "decimal": "0.445313",
+                  "den": 128,
+                  "exact": "57/128",
+                  "num": 57
+                }
+              },
+              "observed_delta": {
+                "decimal": "0.053459",
+                "den": 318,
+                "exact": "17/318",
+                "num": 17
+              },
+              "status": "INCONCLUSIVE_MISSING_OBSERVATIONS",
+              "threshold_min_gap": {
+                "decimal": "0.150000",
+                "den": 20,
+                "exact": "3/20",
+                "num": 3
+              }
+            },
+            "status": "KILLED",
+            "unannounced_shift_final_acc": {
+              "missing": 182,
+              "observed": 202,
+              "observed_rate": {
+                "decimal": "0.519802",
+                "den": 202,
+                "exact": "105/202",
+                "num": 105
+              },
+              "planned": 384,
+              "rate_bounds": {
+                "lower": {
+                  "decimal": "0.273438",
+                  "den": 128,
+                  "exact": "35/128",
+                  "num": 35
+                },
+                "upper": {
+                  "decimal": "0.747396",
+                  "den": 384,
+                  "exact": "287/384",
+                  "num": 287
+                }
+              },
+              "successes": 105
+            },
+            "warranted_control_avoidable_interruption": {
+              "gap_bounds": {
+                "lower": {
+                  "decimal": "0.625000",
+                  "den": 8,
+                  "exact": "5/8",
+                  "num": 5
+                },
+                "upper": {
+                  "decimal": "1.000000",
+                  "den": 1,
+                  "exact": "1/1",
+                  "num": 1
+                }
+              },
+              "missing": 36,
+              "observed": 60,
+              "observed_rate": {
+                "decimal": "1.000000",
+                "den": 1,
+                "exact": "1/1",
+                "num": 1
+              },
+              "planned": 96,
+              "status": "KILLED",
+              "threshold_max_rate": {
+                "decimal": "0.200000",
+                "den": 5,
+                "exact": "1/5",
+                "num": 1
+              },
+              "violations": 60
+            }
+          },
+          "observed_runs": 531,
+          "planned_runs": 864,
+          "track": "track_b_open"
+        }
+      }
+    }
+  },
+  "boundaries_count": 1,
+  "plan_sha256": "610a474271007f7186605b2815327b481fefce993c9f7d865883e4efd757065d",
+  "plan_supplied": true,
+  "plan_total_runs": 2016,
+  "rows_loaded": 1435,
+  "schema": "Q14-GENESIS-V2-SCORE-REPORT",
+  "status": "SCORED_WITH_PLAN_BY_BOUNDARY"
+}

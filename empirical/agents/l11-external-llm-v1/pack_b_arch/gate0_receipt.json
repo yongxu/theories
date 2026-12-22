@@ -1,0 +1,18 @@
+{
+  "b1_env_counts": {
+    "11": 4,
+    "12": 4,
+    "13": 4
+  },
+  "b2_initial_flip_count": 6,
+  "b3_consistent_count": 12,
+  "b4_jump_count": 8,
+  "b4_seq_count": 8,
+  "failures": [],
+  "leak_hits": [],
+  "leak_hits_count": 0,
+  "prompts_scanned": 204,
+  "schema": "L11-PACK-B-GATE0-RECEIPT",
+  "seed": "L11-PACK-B-EXTERNAL-LLM-20261222",
+  "status": "PASS"
+}
