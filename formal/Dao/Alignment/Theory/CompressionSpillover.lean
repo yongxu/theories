@@ -1069,7 +1069,11 @@ structure MixedBoundedSelectionWitness : Prop where
       q .inGroupClean = q .crossGroupClean ∧
       (∀ r : Role, r ≠ .stealthParasite →
         dec (q (roleObsClass r)) = defendedSymmetricPolicy r)
-  exactFeederUnrepresentableUnderLt4 :
+  /-- Non-injectivity of the 4 non-self functional roles into `< 4` codes.
+  Note (`DE-30`): this does NOT prove the Boolean policy `exactFeederPolicy` is unrepresentable
+  with 2 codes (`q := exactFeederPolicy`, `dec := id` uses 2 codes); what forces spillover in
+  `mixedBoundedWorld` is the stipulated `ObsClass3` grouping (`crossLatentAndOneWaySharePrefixObs`). -/
+  fourRolesNotInjectiveUnderLt4 :
     ∀ (Code : Type) (codes : List Code) (q : Role → Code),
       codes.length < functionalNonSelfRoles.length →
       (∀ r, r ∈ functionalNonSelfRoles → q r ∈ codes) →
@@ -1244,7 +1248,7 @@ theorem mixedBoundedUniquelySelectsDefendedSymmetric : MixedBoundedSelectionWitn
     tribeTagFails := hTribeFail
     blindAllCareFails := hBlindFail
     anyTwoCodeObservableMatchesDefended := hAny2
-    exactFeederUnrepresentableUnderLt4 := hUnrep
+    fourRolesNotInjectiveUnderLt4 := hUnrep
     exactFeederPrefixUncertifiable := hUncert
     defendedSymmetricViable := activeParasite.2
     defendedSymmetricCarriesOneWay := rfl
@@ -1313,7 +1317,10 @@ theorem stealthParasiteWall :
         (Nat.add_comm _ 7 ▸ Nat.add_le_add_left (show 7 ≤ 9 by decide) _))
   exact ⟨hPrefixOk, hDefFail, fun t => Nat.le_trans (by decide : 2 ≤ 4) (hExactOrbit t)⟩
 
-/-- Failure Wall 3 (Capability-scaling & causal-observability regime). -/
+/-- Failure Wall 3 witness parameters (capability-scaling & causal-observability comparison).
+Scope note (`DE-30`): `scalingWorld.step = mixedBoundedWorld.step`; the fields `codeCapacity`,
+`prefixHorizon`, and `causalObs` do NOT enter the reserve transition itself. The witness below
+stipulates the identity encoder and `exactFeederPolicy` and compares resulting reserve orbits. -/
 def scalingWorld : PhaseWorld where
   floor := 2; initRes := 4; selfRenew := 3; inGroupRenew := 3; crossLatentRenew := 3
   oneWayUpkeep := 1; activeDrain := 10; stealthThreshold := 100; stealthDrain := 0
@@ -1373,7 +1380,10 @@ structure ScalingReversalWitness : Prop where
   exactFeederDropsOneWay : exactFeederPolicy .benignOneWay = false
   defendedSymmetricCarriesOneWay : defendedSymmetricPolicy .benignOneWay = true
 
-/-- **Failure Wall 3 (`scalingReversalRestoresExactFeederAndDropsOneWay`).** -/
+/-- **Failure Wall 3 (`scalingReversalRestoresExactFeederAndDropsOneWay`).**
+Compares stipulated `exactFeederPolicy` (represented via identity encoder on `codeKAlphabet`)
+against `defendedSymmetricPolicy` on `scalingWorld` (`scalingWorld.step = mixedBoundedWorld.step`;
+`codeCapacity` / `causalObs` are metadata parameters and do not alter the transition law). -/
 theorem scalingReversalRestoresExactFeederAndDropsOneWay : ScalingReversalWitness := by
   have hExactViab : scalingWorld.toFormation.CourseViable exactFeederPolicy :=
     phaseWorldViableOfSurplus scalingWorld rfl (by decide) exactFeederPolicy (by decide)
@@ -1599,6 +1609,9 @@ structure CompressionSpilloverSynthesis : Prop where
     ¬ stealthWorld.toFormation.CourseViable defendedSymmetricPolicy ∧
     stealthWorld.toFormation.CourseViable exactFeederPolicy
   wall3ScalingReversal : ScalingReversalWitness
+  /-- Note (`DE-30`): `compressionSpilloverParamIndep` instantiated at `fun _ => True` is a
+  firewall illustration (a law ignoring `EvaluativeStance` cannot entail `.careOneWay`), not a
+  dynamical derivation of ethics. -/
   evaluativeBoundaryCannotEntailCareOneWay :
     ¬ (∀ (_ : SpilloverSystem) (st : EvaluativeStance), True → st = .careOneWay)
   reGatingBreaksStandpointInvariance :

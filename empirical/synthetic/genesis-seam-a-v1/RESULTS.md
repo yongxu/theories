@@ -1,5 +1,8 @@
 # Genesis Seam A Held-Out Results (`genesis-seam-a-v1`)
 
+> [!WARNING]
+> **Read [`ERRATUM.md`](ERRATUM.md) (2026-12-23) before citing interpretations below.** Independent Claude Opus + Codex Astra audit preserved all five frozen verdicts verbatim (`MIXED`: `3 PASS / 2 DEFEATED`) but retracted (1) the claim that pre-shift residual retention drives recovery (`P0-1`), and (2) the explanation that `B3` averaged `22.8` probes due to mid-probing bankruptcy (`P1-3` — all 20/20 `B3` seeds finished probing ≥113 steps before bankruptcy; 12 `dim=1` seeds got `6` probes due to the angular diversity filter rejecting `±1`). Landed `main` commit SHAs are `0edbd40860` (freeze) and `58527e0c68` (results).
+
 - **Standing:** `author-built` (transparent synthetic foundation test — **NOT** proof of open-ended `Q14` genesis in the wild)
 - **Overall Verdict:** `MIXED` (**3 / 5 `PASS`, 2 / 5 `DEFEATED`** — recorded verbatim; zero post-heldout edits to `PROTOCOL.md`, `run_seam_a.py`, or `FREEZE-SPEC.json`)
 - **Epistemic Firewalls:**

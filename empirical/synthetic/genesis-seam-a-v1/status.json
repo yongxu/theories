@@ -1,19 +1,19 @@
 {
   "declared_caveats": [
-    "H2 (20/20 vs B2 & B3, p=1/1048576), H4 (W1 17/20 bankrupt, p=1/2048), and H5 (C0 0/20 false triggers) PASS; H1 (13/20 pp_mse p=0.1316, 12/20 min_reserve p=0.2517) and H3 (12/20 pp_u2 p=0.2517) DEFEATED",
-    "Retained orthogonal residual drives recovery (0/20 -> 14-15/20 survival, 2.55 -> 0.44 MSE); QBC probe selection over a 36-vector isotropic sphere pool did NOT significantly beat matched uniform random probing",
-    "On held-out seeds median_r1_dim=1.0 (median_u1_alignment=0.497); Regime-1 MSE remained 0.124 with 0/20 stationary false triggers",
-    "Single-shot held-out runtime was 51.42s (slightly above <45s soft target); B3 averaged 22.8 probes due to mid-probing PC1 bankruptcy",
-    "Transparent author-built D=16 synthetic foundation test (NEVER_CERTIFIED_BY_FINITE_LOGS, PARAM_INDEP_UNDECIDABLE); NOT proof of open-ended Q14 genesis in the wild"
+    "ERRATUM (2026-12-23, see ERRATUM.md): independent Opus + Astra audit preserved all 5 frozen verdicts verbatim (MIXED: 3 PASS / 2 DEFEATED) but retracted the 'retained residual drives recovery' attribution (P0-1) and the 'B3 bankruptcy mid-probing' explanation (P1-3: all 20/20 B3 seeds finished probing >=113 steps before bankruptcy; 12 dim=1 seeds got 6 probes from the 1D angular diversity filter, 8 dim=2 seeds got 48 probes)",
+    "H2 compares against input-barred baselines (variance floor 2.443); H4 is deterministic reserve arithmetic (Arm min_reserve > 82); H1/H3 are low-power defeats ('not shown', not 'no advantage'); H5 upper Wilson CI 0.1611 > 0.15",
+    "r1_dim split: 12 seeds at 1, 8 seeds at 2 (median 1.0, median_u1_alignment=0.497); Regime-1 MSE 0.124 with 0/20 stationary false triggers",
+    "Single-shot held-out runtime was 51.42s (above <45s soft target); landed main commits are 0edbd40860 (freeze) and 58527e0c68 (results)",
+    "Transparent author-built D=16 bounded adaptation/resource test (NEVER_CERTIFIED_BY_FINITE_LOGS, PARAM_INDEP_UNDECIDABLE); NOT proof of open-ended Q14 genesis in the wild"
   ],
-  "erratum_path": null,
+  "erratum_path": "empirical/synthetic/genesis-seam-a-v1/ERRATUM.md",
   "experiment_id": "GENESIS-SEAM-A-V1",
   "external_private_files": [],
   "firewalls": {
     "is_ought": "PARAM_INDEP_UNDECIDABLE",
     "model_world": "NEVER_CERTIFIED_BY_FINITE_LOGS"
   },
-  "freeze_commit": "9326105c06",
+  "freeze_commit": "0edbd40860",
   "freeze_spec_path": "empirical/synthetic/genesis-seam-a-v1/FREEZE-SPEC.json",
   "freeze_spec_sha256": "e20dd8388e0074fa41246997f3233f57dd8c30e620b6aa2e1ad4759ac7ec7c5b",
   "hypothesis_verdicts": {
@@ -23,11 +23,11 @@
     "H4_underfunded_pc1_bankruptcy_wall": "PASS",
     "H5_stationary_overhead_and_false_trigger": "PASS"
   },
-  "manifest_sha256": "2d1d8664a06813a35be18de236f666e1aff0b2ea37fedb45297224b01eb00148",
+  "manifest_sha256": "1728a99a9e255452f6a99095c260cfa518b2c4ed9200b88ce49265289affff7d",
   "overall_verdict": "MIXED",
   "quarantined": false,
   "results_path": "empirical/synthetic/genesis-seam-a-v1/RESULTS.md",
-  "results_sha256": "da3bf9fd5d9f3f5b521b8226a2c925029de28299e193c881a98398f5a8f4d0e7",
+  "results_sha256": "0cd923b9b927b0ba31a1707ed2cad275c319a0d6571042d64dc8f0e5b657a213",
   "schema": "empirical-verdict-manifest/v1",
   "standing": "author-built"
 }

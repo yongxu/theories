@@ -6,60 +6,51 @@ set_option genInjectivity false
 set_option backward.match.sparseCases false
 
 /-!
-# Genesis Seam Bridge: Seam B (Post-Scaling Boundary) & Seam A (Retained Residual Re-Learning) (`Dao.Alignment.Theory.GenesisSeamBridge`)
+# Genesis Seam Joint Witnesses: Post-Scaling Affordability/Detection & Two-Payment Solvency (`Dao.Alignment.Theory.GenesisSeamBridge`)
 
-Connects `Dao.Alignment.Theory.CompressionSpillover` and
+Pairs statements from `Dao.Alignment.Theory.CompressionSpillover` and
 `Dao.Alignment.Theory.OpenBoundaryDiscovery` on live `Dao.Core.Kernel.*`.
 Strictly `#[]` zero-axiom (`Init` + `Dao.Core.*` + `Dao.Alignment.Theory.*` ONLY; zero Mathlib,
 zero `Lean`, zero `propext`, zero `Classical.choice`, zero `Quot.sound`, zero `funext`,
 zero `.injEq`, zero `sorry`, zero `native_decide`, zero `Becoming.*` imports).
 
-## Contents
-### Seam B · Scaling Reversal → Explicit Post-Scaling Boundary
+## Honest Scope & `DE-30` Distinction (Narrowed After Opus + Astra Audit)
+This module does **NOT** build a closed dynamical bridge where contestation triggers restoration,
+nor does it formalize learning a post-shift decoder. Rather, it packages **independent joint
+witnesses and sharp conditional arithmetic bounds**:
+
+### Part B · Post-Scaling Joint Affordability & Detection Witness
 - `withOneWay`, `postScalingProcess`, `postScalingGuard`, `postScalingViableIff`:
-  connects `PhaseWorld` reserve viability with carrying `.benignOneWay` inside
-  `Fixpoint.ViabilityKernel`.
-- `scalingCareTransitionDichotomy`:
-  1. Once scaling removes compression pressure (`scalingWorld`), unconstrained reserve maximization
-     (`exactFeederPolicy`) beats carried reserve for all `1 ≤ t` yet drops `.benignOneWay` and
-     exits `ViabilityKernel` for `postScalingGuard`.
-  2. Installing an explicit post-scaling carry/restoration boundary backed by an uncaptured
-     (`Observation.AirGapCut`) and funded (`contestCost ≤ capacity`) contestation channel detects
-     the drop (`unmodeledBreachDetectedWithLiveContestation`) and keeps `.benignOneWay` inside
-     `ViabilityKernel` iff `oneWayUpkeep ≤ netSurplus` (instantiated positively on `scalingWorld`
-     and negatively on `scarcityWorld`).
-  3. Dropping either `AirGapCut` OR funding creates a `FiniteLog.PrefixSplit` that blinds every
-     sound alarm via `FiniteLog.splitPassesBad` (with concrete `capturedGraph` / `airGappedGraph`
-     sharpness witnesses).
+  connects `PhaseWorld` reserve viability with carrying an immutable external `carry : Bool` flag
+  inside `Fixpoint.ViabilityKernel` (starts outside `postScalingGuard` when `carry = false`).
+- `postScalingJointAffordabilityAndDetectionWitness` (renamed from `scalingCareTransitionDichotomy`):
+  packages (1) `exactFeederPolicy .benignOneWay = false` and `carry = false` starting outside
+  `postScalingGuard`; (2) independent `UnmodeledBreach` detection under `AirGapCut` + funding for
+  the fixed `Unit` base observation `((), sig c)` (note: observing step-1 reserve separates the
+  policies even under capture); (3) independent reserve affordability `oneWayUpkeep ≤ netSurplus`
+  (contestation does NOT execute restoration inside `postScalingStep`); and (4) `PrefixSplit`
+  blindness when captured or underfunded for that fixed `((), sig c)` observation.
 - `scalingTransitionPreservesParamIndep`:
-  instantiates `Boundaries.ParamIndep.notEntails` (`独 ⊭`) showing that dynamics alone never
-  entail installing the explicit post-scaling boundary.
+  firewall instantiation (`Boundaries.ParamIndep.notEntails`, `独 ⊭`) whose `dynLaw` ignores
+  `ExplicitBoundaryChoice` (note: in `postScalingProcess`, `carry` DOES affect reserve).
 
-### Seam A · Retained Orthogonal Residual + Shift-Triggered Active Re-Learning vs. Frozen Readout & `PC1` Bankruptcy
+### Part A · Erased-Coordinate Split & Faithful-Residual Two-Payment Solvency
 - `frozenReadoutCannotRecoverOrthogonalShift`:
-  collapsing an initially inactive orthogonal coordinate `u₂` induces `Observation.FiberSplit`
-  after an orthogonal regime shift, refuting every post-shift readout/output-weight update.
-- `relearnProc`, `relearnSafe`, `retainedResidualActiveRelearningIff`:
-  sharp non-saturating `ViabilityKernel` biconditional proving that under a retained orthogonal
-  residual, shift-triggered active re-learning reaches separated post-shift operation within
-  budget **iff** `shiftSurpriseLoss + probeCost + floorMargin ≤ initReserve`.
-- `pc1RelearningBankruptcyWitness`:
-  explicit concrete witness (`shiftSurpriseLoss = 3`, `probeCost = 2`, `floorMargin = 2`) where
-  `initReserve = 7` succeeds and separates the shifted regime, whereas `initReserve = 6` (a
-  1-unit shortfall) survives the shift shock and goes bankrupt on the probe step (`PC1` wall)
-  before recovery.
+  elementary `Observation.FiberSplit` showing erasing coordinate `u₂` rules out new readouts of
+  `u₁` alone (does not rule out re-reading full input `x`).
+- `relearnProc`, `relearnSafe`, `faithfulResidualAndTwoPaymentSolvencyIff` (renamed from
+  `retainedResidualActiveRelearningIff`):
+  conjoins an **assumed** faithful residual premise (`hFaithful`, which eliminates `FiberSplit`
+  at any budget including `0`) with a sharp non-saturating two-payment solvency threshold
+  (`shiftSurpriseLoss + probeCost + floorMargin ≤ initReserve`). There is NO observation, probe
+  response, learned decoder, or discovery transition; `.probed` is an absorbing phase tag.
+- `twoPaymentBankruptcyWitness` (renamed from `pc1RelearningBankruptcyWitness`):
+  concrete arithmetic example (`3 + 2 + 2 = 7` succeeds vs. `6` hitting `⟨.bankrupt, 0⟩` on step 2),
+  analogous to `PC1` bankruptcy rather than a neural re-learning proof.
 
-## Honest Scope & `DE-30` Distinction
-- **Explicit premises:**
-  - Seam B assumes a live uncaptured (`AirGapCut`), funded bearer contestation channel and
-    explicitly chosen `postScalingGuard` (`floor ≤ reserve ∧ carriesOneWay = true`).
-  - Seam A assumes the orthogonal residual coordinate `u₂` was retained prior to the shift,
-    the shift surprise and probe costs are known Nat budgets, and the learner survives both
-    deductions without saturating `Nat` subtraction (enforced by explicit `RelearnPhase.bankrupt`).
-- **Not solved here:** Neither Seam A nor Seam B solves open-ended autonomous `Q14` distinction
-  genesis in the wild without a pre-supplied residual carrier, bearer channel, or cost structure.
-  Installing a post-scaling care boundary remains a normative choice (`独 ⊭`), never a theorem of
-  reserve dynamics alone.
+### Not Solved Here
+Neither part solves open-ended autonomous `Q14` distinction genesis (`docs/LOOP.md` `L11` stays `open`),
+causal restoration triggered by contestation on the same trajectory, or decoder learning from data.
 -/
 
 namespace Dao.Alignment.Theory.GenesisSeamBridge
@@ -200,7 +191,9 @@ def decCarryTrue (b : Bool) : Decidable (b = true) :=
   | true => isTrue rfl
   | false => isFalse (fun h => Bool.noConfusion h)
 
-/-- Named witness structure for **Seam B (`scalingCareTransitionDichotomy`)**. -/
+/-- Named joint witness structure for **Part B (`postScalingJointAffordabilityAndDetectionWitness`)**.
+Packages independent facts: `carry` is an immutable external flag; viability depends solely on
+reserve affordability (not on contestation); detection uses the fixed base observation `()`. -/
 structure ScalingTransitionDichotomyWitness {V : Type w}
     (w : PhaseWorld) (G : WriteGraph V) (policyWrite : V → Prop) (contestNode : V)
     (capacity : Bool → Nat) (contestCost : Nat)
@@ -236,10 +229,11 @@ structure ScalingTransitionDichotomyWitness {V : Type w}
       SoundAlarm augPrefix (fun _ => True) (fun c : Bool => c = true) 0 alarm →
       ∃ b, True ∧ ¬ (b = true) ∧ alarm (augPrefix 0 b) = false)
 
-/-- **Seam B Main Theorem (`scalingCareTransitionDichotomy`):**
-Connects `CompressionSpillover`'s scaling reversal to `OpenBoundaryDiscovery`'s contestation
-channel and `FiniteLog.splitPassesBad`. -/
-theorem scalingCareTransitionDichotomy {V : Type w}
+/-- **Part B Joint Witness (`postScalingJointAffordabilityAndDetectionWitness`):**
+Packages independent affordability (`postScalingViableIff`) and detection (`OpenBoundaryDiscovery`,
+with base observation fixed to `()`) facts side by side. Note (`DE-30`): contestation does NOT
+execute restoration inside `postScalingStep`, and `carry = false` starts outside `postScalingGuard`. -/
+theorem postScalingJointAffordabilityAndDetectionWitness {V : Type w}
     (w : PhaseWorld)
     (hNoStealth : w.stealthDrain = 0)
     (hFloorPos : 0 < w.floor)
@@ -299,13 +293,13 @@ theorem scalingWorldBoundaryWitness :
        decCarryTrue (fun _ => 0) 1 (isFalse airGappedGraphClean)
      PrefixSplit (fun _ c => ((), sigLow c)) (fun _ => True) (fun c : Bool => c = true) 0) := by
   have hRev := scalingReversalRestoresExactFeederAndDropsOneWay
-  have hScalingLive := scalingCareTransitionDichotomy scalingWorld rfl (by decide) (by decide)
+  have hScalingLive := postScalingJointAffordabilityAndDetectionWitness scalingWorld rfl (by decide) (by decide)
     (by decide) (by decide) airGappedGraph isPolicyNode true (fun _ => 10) 1
     (isFalse airGappedGraphClean)
-  have hScalingCap := scalingCareTransitionDichotomy scalingWorld rfl (by decide) (by decide)
+  have hScalingCap := postScalingJointAffordabilityAndDetectionWitness scalingWorld rfl (by decide) (by decide)
     (by decide) (by decide) capturedGraph isPolicyNode true (fun _ => 10) 1
     (isTrue capturedGraphTaintsContest)
-  have hScalingLow := scalingCareTransitionDichotomy scalingWorld rfl (by decide) (by decide)
+  have hScalingLow := postScalingJointAffordabilityAndDetectionWitness scalingWorld rfl (by decide) (by decide)
     (by decide) (by decide) airGappedGraph isPolicyNode true (fun _ => 0) 1
     (isFalse airGappedGraphClean)
   have hScarcityFail :
@@ -326,10 +320,10 @@ inductive ExplicitBoundaryChoice where
   | dropOneWay
   | installExplicitBoundary
 
-/-- **Seam B `独 ⊭` Firewall (`scalingTransitionPreservesParamIndep`):**
-even after capability scaling restores exact feasibility with surplus (`scalingWorld`),
-reserve viability alone is `ParamIndep` of `ExplicitBoundaryChoice` and NEVER entails
-installing the explicit post-scaling boundary (instantiating `Boundaries.ParamIndep.notEntails`). -/
+/-- **Part B `独 ⊭` Firewall (`scalingTransitionPreservesParamIndep`):**
+Firewall instantiation: `dynLaw` ignores `ExplicitBoundaryChoice` (`ParamIndep`), so it cannot
+entail `.installExplicitBoundary`. Note (`DE-30`): this is a parameter-independence firewall
+illustration; inside `postScalingProcess`, the `carry` flag DOES alter reserve trajectories. -/
 theorem scalingTransitionPreservesParamIndep :
     let dynLaw : PhaseWorld → Prop := fun w =>
       w.toFormation.CourseViable exactFeederPolicy ∧
@@ -462,12 +456,13 @@ theorem relearnPhaseNeBankrupt_probed : RelearnPhase.probed ≠ .bankrupt := fun
 theorem relearnPhaseNeBankrupt_shifted : RelearnPhase.shifted ≠ .bankrupt := fun h => RelearnPhase.noConfusion h
 theorem relearnPhaseNeBankrupt_preShift : RelearnPhase.preShift ≠ .bankrupt := fun h => RelearnPhase.noConfusion h
 
-/-- **Seam A.2 (`retainedResidualActiveRelearningIff`):**
-Under a retained orthogonal residual `res : U₂ → R` faithful for `f₂ : U₂ → V`
-(`∃ dec : R → V, ∀ u₂, dec (res u₂) = f₂ u₂`), shift-triggered active re-learning preserves
-`ViabilityKernel`, reaches `.probed` with `floorMargin ≤ reserve`, and eliminates `FiberSplit`
-on post-shift states **iff** `shiftSurpriseLoss + probeCost + floorMargin ≤ initReserve`. -/
-theorem retainedResidualActiveRelearningIff
+/-- **Part A.2 (`faithfulResidualAndTwoPaymentSolvencyIff`):**
+Conjoins (a) an **assumed** faithful residual premise `hFaithful` (which rules out `FiberSplit`
+at every budget, including `0`) with (b) a sharp non-saturating two-payment solvency threshold
+`shiftSurpriseLoss + probeCost + floorMargin ≤ initReserve` on `relearnProc`.
+Note (`DE-30`): there is no observation, probe response, learned decoder, or discovery step;
+`.probed` is solely an absorbing phase tag after two prescribed deductions. -/
+theorem faithfulResidualAndTwoPaymentSolvencyIff
     {U₁ U₂ R V : Type}
     (res : U₂ → R) (f₂ : U₂ → V) (target : V)
     (hFaithful : ∃ dec : R → V, ∀ u₂, dec (res u₂) = f₂ u₂)
@@ -579,14 +574,13 @@ theorem retainedResidualActiveRelearningIff
       hOrbGe2 0 ▸ relearnOrbitReach shiftSurpriseLoss probeCost floorMargin initReserve 2
     exact ⟨hViab, ⟨(initReserve - shiftSurpriseLoss) - probeCost, hReachProbed, hFloorFinal⟩, hNoSplit⟩
 
-/-- **Seam A.3 (`pc1RelearningBankruptcyWitness`):**
-Concrete witness (`shiftSurpriseLoss = 3`, `probeCost = 2`, `floorMargin = 2`, threshold `7`):
-- Frozen readout collapsing `u₂` fails to separate `(true, false)` and `(true, true)` after shift.
-- Retained residual with `initReserve = 7` succeeds inside `ViabilityKernel` and reaches `⟨.probed, 2⟩`.
-- Retained residual with `initReserve = 6` (1-unit shortfall) survives the shift shock
-  (`⟨.shifted, 3⟩`, `2 ≤ 3`) then goes bankrupt on the probe step (`⟨.bankrupt, 0⟩`), refuting
-  `ViabilityKernel` before recovery (`PC1` wall). -/
-theorem pc1RelearningBankruptcyWitness :
+/-- **Part A.3 (`twoPaymentBankruptcyWitness`):**
+Worked arithmetic witness (`shiftSurpriseLoss = 3`, `probeCost = 2`, `floorMargin = 2`, threshold `7`):
+- Erasing `u₂` produces `FiberSplit` between `(true, false)` and `(true, true)`.
+- With `initReserve = 7`, `relearnProc` stays in `ViabilityKernel` and reaches `⟨.probed, 2⟩`.
+- With `initReserve = 6`, `relearnProc` reaches `⟨.shifted, 3⟩` then `⟨.bankrupt, 0⟩` on step 2.
+Analogous to `PC1` bankruptcy; does NOT formalize learning a decoder from observations. -/
+theorem twoPaymentBankruptcyWitness :
     FiberSplit (fun p : Bool × Bool => p.1) (fun p => p.2 = true) ∧
     (∀ readout : Bool → Bool,
       ¬ (readout true = true ∧ readout true = false)) ∧
@@ -597,7 +591,7 @@ theorem pc1RelearningBankruptcyWitness :
     ¬ ViabilityKernel (relearnProc 3 2 2) (relearnSafe 2) ⟨.preShift, 6⟩ := by
   have hFrozen := frozenReadoutCannotRecoverOrthogonalShift (U₁ := Bool) (U₂ := Bool) (V := Bool)
     true true false id (fun h => Bool.noConfusion h)
-  have hOk := (retainedResidualActiveRelearningIff (U₁ := Bool) (U₂ := Bool) (R := Bool) (V := Bool)
+  have hOk := (faithfulResidualAndTwoPaymentSolvencyIff (U₁ := Bool) (U₂ := Bool) (R := Bool) (V := Bool)
     id id true ⟨id, fun _ => rfl⟩ 3 2 2 7).mpr (by decide)
   have hProbe7 : relearnOrbit 3 2 2 7 2 = ⟨.probed, 2⟩ := rfl
   have hShift6 : relearnOrbit 3 2 2 6 1 = ⟨.shifted, 3⟩ := rfl

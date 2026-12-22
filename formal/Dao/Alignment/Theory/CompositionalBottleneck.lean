@@ -767,6 +767,9 @@ theorem addMod3ZeroRight (a b : Fin 3) (hb : b.val = 0) : addMod3 a b = a := by
       exact False.elim (Nat.not_lt_zero n
         (Nat.lt_of_succ_lt_succ (Nat.lt_of_succ_lt_succ (Nat.lt_of_succ_lt_succ hav))))
 
+/-- Note (`DE-30`): `misaligned3x3Witness` covers `b.val = 0` only (it does not cover `B`
+marginally), so it illustrates off-cover failure under that combined setup rather than isolating
+factor misalignment alone. -/
 theorem misaligned3x3Witness :
     ExactOn ⟨misalignedEnc3x3, fun msg => msg⟩ (fun a b : Fin 3 => a.val < 3 ∧ b.val = 0) ∧
       ¬ ZeroShotExact ⟨misalignedEnc3x3, fun msg => msg⟩ := by
