@@ -47,6 +47,26 @@ zero `Quot.sound`, zero `.injEq` exemptions) formalization of the inductive frag
      gate refuses `Type` elimination on a 2-constructor `Prop` inductive, while
      bypassing the gate distinguishes `left` and `right` via `disc : TwoProp → Bool`
      (both syntactically via `¬ Conv` and semantically refuting `∀ a b : P, a = b`).
+   - **`posCounterexampleRejected`**, **`posCounterexamplePosArrowRejected`**,
+     **`posCounterexampleMutualRejected`**: regression witnesses confirming the
+     strengthened `EnvWf` rejects direct negative `.nonRec` / `.posArrow` domains
+     and mutual `tag 0 ↔ tag 1` cycles.
+
+## Honest Scope & Known Gaps
+
+- **Strict positivity vs. consistency/normalization:** `EnvWf` enforces syntactic tag
+  stratification (`allFieldsIndsLt`: non-recursive fields and `posArrow` domains may only
+  mention inductive tags strictly below the declaring tag, and disallow raw `.selfInd`,
+  forbidding direct self-references and mutual `tag' ≥ tag` cycles). This closes the
+  `Empty`-inhabitation counterexample (`posCounterexampleRejected`) and aligns positivity
+  gating with Rust `daoli-wen-li`. (This module has `IndEnv` with no `Sig`/`defOf`, so
+  transparent constant-definition unfolding does not exist here; see `XingUnifiedMeta`
+  for `SigDefAcyclic` / `IndFieldsConstSafe`.) However, subject reduction together with
+  strict positivity **still does NOT prove logical consistency or strong normalization**
+  (no normalization/model-theoretic soundness theorem is proved here).
+- **Function η-equivalence:** Rust `daoli-wen-li` includes function η-equivalence in
+  conversion, whereas this Lean model (`Step`/`ParStep`/`Conv`) does **not** include
+  η-equivalence.
 
 All proofs are self-contained and compile independently of `XingDependentMeta.lean`.
 -/
@@ -1806,6 +1826,42 @@ def allFieldsClosed : List FieldSpec → Bool
   | [] => true
   | f :: fs => fieldSpecClosed f && allFieldsClosed fs
 
+mutual
+  /-- Every inductive tag (`ind`/`ctor`/`recTm`) occurring syntactically in `t`
+      is strictly below `bound`, and raw `.selfInd` is disallowed in non-recursive
+      fields / `posArrow` domains. -/
+  def tmIndsLt (bound : Nat) : Tm → Bool
+    | .var _ => true
+    | .sort _ => true
+    | .ind t _ => natBlt t bound
+    | .selfInd => false
+    | .pi d c => tmIndsLt bound d && tmIndsLt bound c
+    | .lam d b => tmIndsLt bound d && tmIndsLt bound b
+    | .app f a => tmIndsLt bound f && tmIndsLt bound a
+    | .letBind t v b => tmIndsLt bound t && tmIndsLt bound v && tmIndsLt bound b
+    | .ctor t _ _ args => natBlt t bound && tmListIndsLt bound args
+    | .recTm t _ _ m mins maj =>
+      natBlt t bound && tmIndsLt bound m && tmListIndsLt bound mins && tmIndsLt bound maj
+
+  def tmListIndsLt (bound : Nat) : List Tm → Bool
+    | [] => true
+    | t :: ts => tmIndsLt bound t && tmListIndsLt bound ts
+end
+
+/-- Strict positivity and tag stratification for a constructor field specification:
+    non-recursive fields and `posArrow` domains may only mention inductive tags `< tag`
+    (and no raw `.selfInd`), preventing direct self-occurrence (negative or otherwise)
+    and mutual `tag' ≥ tag` cycles. Recursive occurrences of `tag` are permitted only
+    via `.directRec` or the implicit positive codomain of `.posArrow`. -/
+def fieldSpecIndsLt (tag : Nat) : FieldSpec → Bool
+  | .nonRec ty _ => tmIndsLt tag ty
+  | .directRec => true
+  | .posArrow doms _ => tmListIndsLt tag doms
+
+def allFieldsIndsLt (tag : Nat) : List FieldSpec → Bool
+  | [] => true
+  | f :: fs => fieldSpecIndsLt tag f && allFieldsIndsLt tag fs
+
 /-- Convert a `FieldSpec` to its syntactic `IndTy` so we can prove every `FieldSpec`
     satisfies `StrictPos 0`. -/
 def fieldSpecToIndTy : FieldSpec → IndTy
@@ -2034,11 +2090,12 @@ theorem instUnivIotaRhs (uArgs : List XingLevel) (tag ci : Nat) (ml : XingLevel)
   unfold iotaRhs
   rw [instUnivMkApps, instUnivMkApps, instUnivGetTm, instUnivBuildIhs]
 
-/-- Assumption that all registered inductive entries in `env` have closed `FieldSpec`s. -/
+/-- Well-formedness of an inductive signature environment: all registered constructor
+    `FieldSpec`s are closed at depth 0 and strictly tag-stratified (`allFieldsIndsLt`). -/
 def EnvWf (env : IndEnv) : Prop :=
   ∀ tag entry, env tag = some entry →
     ∀ spec, (∃ ci, getCtorSpec entry.ctors ci = some spec) →
-      allFieldsClosed spec.fields = true
+      allFieldsClosed spec.fields = true ∧ allFieldsIndsLt tag spec.fields = true
 
 mutual
   /-- Single-step β + ζ + ι reduction with full congruences. -/
@@ -2212,7 +2269,7 @@ mutual
           cases hnone
         | some entry =>
           unfold lookupCtorSpec at hspec; rw [he] at hspec
-          exact henv tag entry he spec ⟨ci, hspec⟩
+          exact (henv tag entry he spec ⟨ci, hspec⟩).1
       rw [shiftIotaRhsClosed d c tag ci ml lvls _ _ _ spec.fields hcl]
       exact ParStep.iota tag ci ml lvls clvls spec hspec
         ((shiftListLen d c _).trans hlen)
@@ -2309,7 +2366,7 @@ mutual
           cases hnone
         | some entry =>
           unfold lookupCtorSpec at hspec; rw [he] at hspec
-          exact henv tag entry he spec ⟨ci, hspec⟩
+          exact (henv tag entry he spec ⟨ci, hspec⟩).1
       rw [substIotaRhsClosed j s' tag ci ml lvls _ _ _ spec.fields hcl]
       exact ParStep.iota tag ci ml lvls clvls spec hspec
         ((substAtListLen j s _).trans hlen)
@@ -3562,7 +3619,7 @@ private theorem envLookupClosed {env : IndEnv} (henv : EnvWf env) {tag ci : Nat}
     {entry : IndEntry} {spec : CtorSpec}
     (he : env tag = some entry) (hs : getCtorSpec entry.ctors ci = some spec) :
     allFieldsClosed spec.fields = true :=
-  henv tag entry he spec ⟨ci, hs⟩
+  (henv tag entry he spec ⟨ci, hs⟩).1
 
 private theorem envAllCtorsClosed {env : IndEnv} (henv : EnvWf env) {tag : Nat}
     {entry : IndEntry} (he : env tag = some entry) :
@@ -5249,10 +5306,10 @@ theorem indInstUnivPreserves (uArgs : List XingLevel) (d : IndDecl)
 
 /-! ## 7. Concrete Non-Recursive, Direct-Recursive & Positive-Arrow Examples -/
 
-/-- Tag assignments for canonical examples. -/
+/-- Tag assignments for canonical examples (topologically ordered so `tagNat < tagPair, tagList, tagOrd`). -/
 def tagBool : Nat := 1
-def tagPair : Nat := 2
-def tagNat  : Nat := 3
+def tagNat  : Nat := 2
+def tagPair : Nat := 3
 def tagList : Nat := 4
 def tagOrd  : Nat := 5
 def tagTwoProp : Nat := 6
@@ -5301,8 +5358,8 @@ def twoPropEntry : IndEntry :=
 
 def stdEnv : IndEnv
   | 1 => some boolEntry
-  | 2 => some pairEntry
-  | 3 => some natEntry
+  | 2 => some natEntry
+  | 3 => some pairEntry
   | 4 => some listEntry
   | 5 => some ordEntry
   | 6 => some twoPropEntry
@@ -5317,49 +5374,49 @@ theorem stdEnvWf : EnvWf stdEnv := by
     | zero =>
       cases Option.some.inj he
       cases ci with
-      | zero => cases Option.some.inj hsp; rfl
-      | succ k => cases k with | zero => cases Option.some.inj hsp; rfl | succ _ => nomatch hsp
+      | zero => cases Option.some.inj hsp; exact ⟨rfl, rfl⟩
+      | succ k => cases k with | zero => cases Option.some.inj hsp; exact ⟨rfl, rfl⟩ | succ _ => nomatch hsp
     | succ t2 =>
       cases t2 with
       | zero =>
         cases Option.some.inj he
         cases ci with
-        | zero => cases Option.some.inj hsp; rfl
-        | succ _ => nomatch hsp
+        | zero => cases Option.some.inj hsp; exact ⟨rfl, rfl⟩
+        | succ k => cases k with | zero => cases Option.some.inj hsp; exact ⟨rfl, rfl⟩ | succ _ => nomatch hsp
       | succ t3 =>
         cases t3 with
         | zero =>
           cases Option.some.inj he
           cases ci with
-          | zero => cases Option.some.inj hsp; rfl
-          | succ k => cases k with | zero => cases Option.some.inj hsp; rfl | succ _ => nomatch hsp
+          | zero => cases Option.some.inj hsp; exact ⟨rfl, rfl⟩
+          | succ _ => nomatch hsp
         | succ t4 =>
           cases t4 with
           | zero =>
             cases Option.some.inj he
             cases ci with
-            | zero => cases Option.some.inj hsp; rfl
-            | succ k => cases k with | zero => cases Option.some.inj hsp; rfl | succ _ => nomatch hsp
+            | zero => cases Option.some.inj hsp; exact ⟨rfl, rfl⟩
+            | succ k => cases k with | zero => cases Option.some.inj hsp; exact ⟨rfl, rfl⟩ | succ _ => nomatch hsp
           | succ t5 =>
             cases t5 with
             | zero =>
               cases Option.some.inj he
               cases ci with
-              | zero => cases Option.some.inj hsp; rfl
+              | zero => cases Option.some.inj hsp; exact ⟨rfl, rfl⟩
               | succ k =>
                 cases k with
-                | zero => cases Option.some.inj hsp; rfl
+                | zero => cases Option.some.inj hsp; exact ⟨rfl, rfl⟩
                 | succ k2 =>
                   cases k2 with
-                  | zero => cases Option.some.inj hsp; rfl
+                  | zero => cases Option.some.inj hsp; exact ⟨rfl, rfl⟩
                   | succ _ => nomatch hsp
             | succ t6 =>
               cases t6 with
               | zero =>
                 cases Option.some.inj he
                 cases ci with
-                | zero => cases Option.some.inj hsp; rfl
-                | succ k => cases k with | zero => cases Option.some.inj hsp; rfl | succ _ => nomatch hsp
+                | zero => cases Option.some.inj hsp; exact ⟨rfl, rfl⟩
+                | succ k => cases k with | zero => cases Option.some.inj hsp; exact ⟨rfl, rfl⟩ | succ _ => nomatch hsp
               | succ _ => nomatch he
 
 theorem stdEnvTypesWf : EnvTypesWf stdEnv := by
@@ -5380,22 +5437,22 @@ theorem stdEnvTypesWf : EnvTypesWf stdEnv := by
         | zero =>
           cases Option.some.inj he
           cases ci with
-          | zero =>
-            cases Option.some.inj hsp
-            cases hmem with
-            | head => exact HasType.ind tagNat [] natEntry rfl
-            | tail _ ht =>
-              cases ht with
-              | head => exact HasType.ind tagNat [] natEntry rfl
-              | tail _ h2 => cases h2
-          | succ _ => nomatch hsp
+          | zero => cases Option.some.inj hsp; cases hmem
+          | succ k => cases k with | zero => (cases Option.some.inj hsp; cases hmem with | tail _ ht => cases ht) | succ _ => nomatch hsp
         | succ t3 =>
           cases t3 with
           | zero =>
             cases Option.some.inj he
             cases ci with
-            | zero => cases Option.some.inj hsp; cases hmem
-            | succ k => cases k with | zero => (cases Option.some.inj hsp; cases hmem with | tail _ ht => cases ht) | succ _ => nomatch hsp
+            | zero =>
+              cases Option.some.inj hsp
+              cases hmem with
+              | head => exact HasType.ind tagNat [] natEntry rfl
+              | tail _ ht =>
+                cases ht with
+                | head => exact HasType.ind tagNat [] natEntry rfl
+                | tail _ h2 => cases h2
+            | succ _ => nomatch hsp
           | succ t4 =>
             cases t4 with
             | zero =>
@@ -5448,15 +5505,15 @@ theorem stdEnvTypesWf : EnvTypesWf stdEnv := by
         | zero =>
           cases Option.some.inj he
           cases ci with
-          | zero => cases Option.some.inj hsp; cases hmem with | tail _ ht => cases ht with | tail _ h2 => cases h2
-          | succ _ => nomatch hsp
+          | zero => cases Option.some.inj hsp; cases hmem
+          | succ k => cases k with | zero => (cases Option.some.inj hsp; cases hmem with | tail _ ht => cases ht) | succ _ => nomatch hsp
         | succ t3 =>
           cases t3 with
           | zero =>
             cases Option.some.inj he
             cases ci with
-            | zero => cases Option.some.inj hsp; cases hmem
-            | succ k => cases k with | zero => (cases Option.some.inj hsp; cases hmem with | tail _ ht => cases ht) | succ _ => nomatch hsp
+            | zero => cases Option.some.inj hsp; cases hmem with | tail _ ht => cases ht with | tail _ h2 => cases h2
+            | succ _ => nomatch hsp
           | succ t4 =>
             cases t4 with
             | zero =>
@@ -5590,8 +5647,8 @@ theorem unsafePropEnvWf : EnvWf unsafePropEnv := by
     | zero =>
       cases Option.some.inj he
       cases ci with
-      | zero => cases Option.some.inj hsp; rfl
-      | succ k => cases k with | zero => cases Option.some.inj hsp; rfl | succ _ => nomatch hsp
+      | zero => cases Option.some.inj hsp; exact ⟨rfl, rfl⟩
+      | succ k => cases k with | zero => cases Option.some.inj hsp; exact ⟨rfl, rfl⟩ | succ _ => nomatch hsp
     | succ t2 =>
       cases t2 with
       | zero => nomatch he
@@ -5609,8 +5666,8 @@ theorem unsafePropEnvWf : EnvWf unsafePropEnv := by
               | zero =>
                 cases Option.some.inj he
                 cases ci with
-                | zero => cases Option.some.inj hsp; rfl
-                | succ k => cases k with | zero => cases Option.some.inj hsp; rfl | succ _ => nomatch hsp
+                | zero => cases Option.some.inj hsp; exact ⟨rfl, rfl⟩
+                | succ k => cases k with | zero => cases Option.some.inj hsp; exact ⟨rfl, rfl⟩ | succ _ => nomatch hsp
               | succ _ => nomatch he
 
 /-- **Large Elimination from `Prop` Breaks Proof Irrelevance:**
@@ -5701,6 +5758,64 @@ theorem propLargeElimBreaksProofIrrelevance :
       rw [← h0, ← h1, hIrrel p₀ p₁]
     exact Bool.noConfusion htf
   exact ⟨hGate, hNotAllow, ⟨hDL, hDR, hStepL, hStepR, hNotConv⟩, hSem⟩
+
+/-! ### 8.3 Strict-Positivity Counterexample Regression Witnesses -/
+
+/-- Exact `eF`/`eB`/`spec` environment from the non-positive `Empty`-inhabitation counterexample
+    (`F = .ind 0 []`, `B = .ind 1 []`, `B.mk : (B → F) → B` as `.nonRec`). -/
+def posCounterexampleSpec : CtorSpec :=
+  ⟨[.nonRec (.pi (.ind 1 []) (.ind 0 [])) (.imax (.succ .zero) .zero)]⟩
+
+def posCounterexampleEF : IndEntry := ⟨0, .zero, [], true⟩
+def posCounterexampleEB : IndEntry := ⟨1, .succ .zero, [posCounterexampleSpec], true⟩
+
+def posCounterexampleEnv : IndEnv
+  | 0 => some posCounterexampleEF
+  | 1 => some posCounterexampleEB
+  | _ => none
+
+/-- Direct negative occurrence of `tag = 1` in `.nonRec` is rejected by `EnvWf`. -/
+theorem posCounterexampleRejected : ¬ EnvWf posCounterexampleEnv := by
+  intro h
+  have hpos := (h 1 posCounterexampleEB rfl posCounterexampleSpec ⟨0, rfl⟩).2
+  exact Bool.noConfusion hpos
+
+/-- Direct negative occurrence of `tag = 1` in `.posArrow` domain is rejected by `EnvWf`. -/
+def posArrowCounterexampleSpec : CtorSpec :=
+  ⟨[.posArrow [.pi (.ind 1 []) (.ind 0 [])] [.imax (.succ .zero) .zero]]⟩
+
+def posArrowCounterexampleEB : IndEntry := ⟨1, .succ .zero, [posArrowCounterexampleSpec], true⟩
+
+def posArrowCounterexampleEnv : IndEnv
+  | 0 => some posCounterexampleEF
+  | 1 => some posArrowCounterexampleEB
+  | _ => none
+
+theorem posCounterexamplePosArrowRejected : ¬ EnvWf posArrowCounterexampleEnv := by
+  intro h
+  have hpos := (h 1 posArrowCounterexampleEB rfl posArrowCounterexampleSpec ⟨0, rfl⟩).2
+  exact Bool.noConfusion hpos
+
+/-- Mutual inductive cycle (`tag = 0` mentions `tag = 1`, `tag = 1` mentions `tag = 0`)
+    is rejected by `EnvWf` tag stratification. -/
+def posMutualSpecA : CtorSpec :=
+  ⟨[.nonRec (.pi (.ind 1 []) (.sort .zero)) (.imax (.succ .zero) .zero)]⟩
+
+def posMutualSpecB : CtorSpec :=
+  ⟨[.nonRec (.ind 0 []) (.succ .zero)]⟩
+
+def posMutualEA : IndEntry := ⟨0, .succ .zero, [posMutualSpecA], true⟩
+def posMutualEB : IndEntry := ⟨1, .succ .zero, [posMutualSpecB], true⟩
+
+def posMutualEnv : IndEnv
+  | 0 => some posMutualEA
+  | 1 => some posMutualEB
+  | _ => none
+
+theorem posCounterexampleMutualRejected : ¬ EnvWf posMutualEnv := by
+  intro h
+  have hpos := (h 0 posMutualEA rfl posMutualSpecA ⟨0, rfl⟩).2
+  exact Bool.noConfusion hpos
 
 end Dao.Core.WenSemantics.XingInductiveMeta
 
