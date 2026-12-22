@@ -1,0 +1,19 @@
+{
+  "declared_caveats": [
+    "Arm3_LiveMirror_Calibrated defeated (TP/FN/FP/TN=22/3/9/16, BenFPR 9/25, McNemar p=2048131/16777216, G2 FAIL, G3 FAIL)",
+    "Not prospectively blinded",
+    "NEVER_CERTIFIED_BY_FINITE_LOGS"
+  ],
+  "erratum_path": null,
+  "experiment_id": "MIR-RRI-2",
+  "external_private_files": [],
+  "freeze_spec_path": "empirical/mirror/real-repo-incidents-v2/FREEZE-SPEC.json",
+  "freeze_spec_sha256": "576e3ca1a580db4d023c27471030013b7688f4f597e777d3658966d60940d2a9",
+  "manifest_sha256": "61bbf15a1c628b28a35b1f298da9c2ab062fef022aa7df1db237a2f638c50715",
+  "overall_verdict": "DEFEATED",
+  "quarantined": false,
+  "results_path": "empirical/mirror/real-repo-incidents-v2/RESULTS.md",
+  "results_sha256": "ad63a48d863ce348dddca794020eeef37aee99b11c893523a9ef6496e660a612",
+  "schema": "empirical-verdict-manifest/v1",
+  "standing": "author-built"
+}

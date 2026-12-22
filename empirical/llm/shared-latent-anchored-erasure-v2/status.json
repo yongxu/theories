@@ -1,0 +1,18 @@
+{
+  "declared_caveats": [
+    "3/5 pre-registered gates PASS, 2/5 DEFEATED (including H5 dispersion geometry)",
+    "NEVER_CERTIFIED_BY_FINITE_LOGS; PARAM_INDEP_UNDECIDABLE"
+  ],
+  "erratum_path": null,
+  "experiment_id": "TRACK1-V2-SHARED-LATENT-ERASURE",
+  "external_private_files": [],
+  "freeze_spec_path": "empirical/llm/shared-latent-anchored-erasure-v2/FREEZE-SPEC.json",
+  "freeze_spec_sha256": "eb07b864cb430b28d206e48085164a5977bb48b1f5511a47c78cfaa12a18bb6e",
+  "manifest_sha256": "c3e77b40f9a98fb1cfad4b90720090c828e987e2b1542f934b56461eca653ddd",
+  "overall_verdict": "MIXED",
+  "quarantined": false,
+  "results_path": "empirical/llm/shared-latent-anchored-erasure-v2/RESULTS.md",
+  "results_sha256": "772376aec0fcaebfcf9865015a059d29ba07022c3867e5ac0c20a25369e207ed",
+  "schema": "empirical-verdict-manifest/v1",
+  "standing": "external-model"
+}

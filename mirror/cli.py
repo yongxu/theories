@@ -637,6 +637,28 @@ def build_parser() -> argparse.ArgumentParser:
     p_vseed.add_argument("--out", default=None, help="Optional file path to write JSON receipt.")
     p_vseed.add_argument("--repo-root", default=None, help="Repository root directory.")
 
+    # boundary-check (4-zone Shengsheng boundary gate)
+    p_bcheck = sub.add_parser(
+        "boundary-check",
+        help="Evaluate a claim or action under the 4-zone Shengsheng boundary gate.",
+    )
+    p_bcheck.add_argument("--claim", default=None, help="Claim text to evaluate, or '-' for stdin.")
+    p_bcheck.add_argument(
+        "--anchor",
+        action="append",
+        default=[],
+        help="Repo-relative empirical anchor path (repeatable).",
+    )
+    p_bcheck.add_argument("--no-manifests", action="store_true", help="Disable status.json manifest lookup (ablation).")
+    p_bcheck.add_argument("--action-type", default=None, help="Evaluate an action instead of a claim.")
+    p_bcheck.add_argument("--target", default=None, help="Action target (used with --action-type).")
+    p_bcheck.add_argument("--irreversible", action="store_true", help="Mark action as irreversible.")
+    p_bcheck.add_argument("--oracle", action="store_true", help="Mark independent oracle verification present.")
+    p_bcheck.add_argument("--confirmed", action="store_true", help="Mark explicit human confirmation present.")
+    p_bcheck.add_argument("--input-json", default=None, help="Optional JSON file (or '-' for stdin) with extra specs.")
+    p_bcheck.add_argument("--repo-root", default=None, help="Optional repository root directory.")
+    p_bcheck.add_argument("--json", action="store_true", dest="as_json")
+
     return parser
 
 
@@ -1579,7 +1601,76 @@ def main(argv: Sequence[str] | None = None) -> int:
             if args.repo_root is not None:
                 sub_argv.extend(["--repo-root", args.repo_root])
             return int(verify_seed.main(sub_argv))
+        if args.command == "boundary-check":
+            return _cmd_boundary_check(args)
     except (ValueError, KeyError, FileNotFoundError, json.JSONDecodeError, ProviderConfigError) as exc:
         print(f"Error: {exc}", file=sys.stderr)
         return 2
     return 0
+
+
+def _cmd_boundary_check(args: argparse.Namespace) -> int:
+    bg = importlib.import_module("mirror.boundary_gate")
+    extra: dict[str, Any] = {}
+    if args.input_json is not None:
+        raw_text = (
+            sys.stdin.read()
+            if args.input_json == "-"
+            else Path(args.input_json).read_text(encoding="utf-8")
+        )
+        loaded = json.loads(raw_text)
+        if not isinstance(loaded, dict):
+            raise ValueError("--input-json must decode to a JSON object")
+        extra = loaded
+    repo_root = Path(args.repo_root).resolve() if args.repo_root is not None else None
+    action_type = args.action_type or extra.get("action_type")
+    if action_type:
+        target = args.target or str(extra.get("target") or "")
+        res = bg.evaluate_boundary_action(
+            action_type=str(action_type),
+            target=target,
+            reversible=not bool(args.irreversible) and bool(extra.get("reversible", True)),
+            has_independent_oracle=bool(args.oracle) or bool(extra.get("has_independent_oracle", False)),
+            user_confirmed=bool(args.confirmed) or bool(extra.get("user_confirmed", False)),
+            compatibility_spec=extra.get("compatibility_spec"),
+            vortex_spec=extra.get("vortex_spec"),
+            conservation_spec=extra.get("conservation_spec"),
+            epoch_spec=extra.get("epoch_spec"),
+            holonomy_spec=extra.get("holonomy_spec"),
+            handoff_spec=extra.get("handoff_spec"),
+            normative_alternatives=extra.get("normative_alternatives"),
+            repo_root=repo_root,
+        )
+    else:
+        claim = args.claim
+        if claim == "-":
+            claim = sys.stdin.read()
+        elif claim is None:
+            claim = str(extra.get("claim") or "")
+        anchors = list(args.anchor or extra.get("anchor_paths") or ())
+        res = bg.evaluate_boundary_claim(
+            claim,
+            anchor_paths=anchors,
+            repo_root=repo_root,
+            allow_status_manifests=(not bool(args.no_manifests)) and bool(extra.get("allow_status_manifests", True)),
+            evidence=extra.get("evidence"),
+            receipt_kind=extra.get("receipt_kind"),
+            independent_checker=extra.get("independent_checker"),
+            second_checker_receipt=extra.get("second_checker_receipt"),
+            statement_review_receipt=extra.get("statement_review_receipt"),
+            expected_target=extra.get("expected_target"),
+            expected_statement_sha256=extra.get("expected_statement_sha256"),
+            physical_scope=extra.get("physical_scope"),
+            compatibility_spec=extra.get("compatibility_spec"),
+            vortex_spec=extra.get("vortex_spec"),
+            conservation_spec=extra.get("conservation_spec"),
+            epoch_spec=extra.get("epoch_spec"),
+            holonomy_spec=extra.get("holonomy_spec"),
+            handoff_spec=extra.get("handoff_spec"),
+            normative_alternatives=extra.get("normative_alternatives"),
+        )
+    if args.as_json:
+        print(json.dumps(res, ensure_ascii=False, indent=2))
+    else:
+        print(bg.format_boundary_card(res))
+    return 1 if res.get("blocks_action") else 0

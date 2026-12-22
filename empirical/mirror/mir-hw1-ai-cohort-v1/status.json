@@ -1,0 +1,21 @@
+{
+  "declared_caveats": [
+    "Pre-registered verdict WITHDRAW due to 12/12 ceiling tie across all 4 arms",
+    "AI_REVIEWER_COHORT_NOT_HUMAN: measures zero human cognitive load or minutes",
+    "private_schedule.json withheld outside git by blinding design"
+  ],
+  "erratum_path": null,
+  "experiment_id": "MIR-HW-1-AI",
+  "external_private_files": [
+    "private_schedule.json"
+  ],
+  "freeze_spec_path": "empirical/mirror/mir-hw1-ai-cohort-v1/FREEZE-SPEC.json",
+  "freeze_spec_sha256": "d4ea461a6b8bbd032545a47e64b215525ec1dc04b7e2906af291b47fc3645411",
+  "manifest_sha256": "f1f5650e6769cef1b9c80cab482a7aa95e0815cc1bedabb85cbe24f8eb193beb",
+  "overall_verdict": "WITHDRAW",
+  "quarantined": false,
+  "results_path": "empirical/mirror/mir-hw1-ai-cohort-v1/RESULTS.md",
+  "results_sha256": "c6cd2e456887db30bc234b1ea44179376082593494e0d61143cd501d74198bb9",
+  "schema": "empirical-verdict-manifest/v1",
+  "standing": "external-model"
+}

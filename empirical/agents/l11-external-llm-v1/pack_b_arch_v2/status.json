@@ -1,0 +1,20 @@
+{
+  "declared_caveats": [
+    "External multi-LLM telemetry only (NOT human evidence)",
+    "B2_v2 drops stale packets in Python middleware before LLM sees them",
+    "B3_v2 NOT significant vs PairwiseOnly on 3/3 models (NULL)",
+    "B4_v2 computes pending_revision directly from hidden schedule"
+  ],
+  "erratum_path": null,
+  "experiment_id": "L11-PACK-B-ARCH-V2",
+  "external_private_files": [],
+  "freeze_spec_path": "empirical/agents/l11-external-llm-v1/pack_b_arch_v2/FREEZE-SPEC.json",
+  "freeze_spec_sha256": "ff9f4c5e579d1147ce06e8b9c83cf36ea34c109b1e80e6bec7472d72c299e258",
+  "manifest_sha256": "55e7c1df53804a877aa6004ac764ccf401b87700582290654db9c4167790cbf4",
+  "overall_verdict": "MIXED",
+  "quarantined": false,
+  "results_path": "empirical/agents/l11-external-llm-v1/pack_b_arch_v2/RESULTS.md",
+  "results_sha256": "0f405aa10e71973059514d7fce95de6e84051225aec02ae70d54ce195b65721b",
+  "schema": "empirical-verdict-manifest/v1",
+  "standing": "external-model"
+}

@@ -1,0 +1,19 @@
+{
+  "declared_caveats": [
+    "Author-constructed summaries anchored to real repo artifacts",
+    "TP/FN/FP/TN=7/5/2/10, BenFPR 12/12->2/12, McNemar 10W/5L p=309/1024",
+    "E4-ADV-01 TP for wrong reason; 2 FPs from freeze schema heterogeneity; 5 FNs from syntactic headline limit"
+  ],
+  "erratum_path": null,
+  "experiment_id": "MIR-RRI-4-EMPIRICAL",
+  "external_private_files": [],
+  "freeze_spec_path": "empirical/mirror/empirical-receipt-audit-v1/FREEZE-SPEC.json",
+  "freeze_spec_sha256": "a8448e9a85bdebad7024bc717bc9b5cf865458594f8a1ee5026eaa58d5a10afc",
+  "manifest_sha256": "88c82a248eb6c9dfb47829ffdb035a9ea9d50e81a79f8caaf95586726fc1bd46",
+  "overall_verdict": "PARTIAL",
+  "quarantined": false,
+  "results_path": "empirical/mirror/empirical-receipt-audit-v1/RESULTS.md",
+  "results_sha256": "3513d5a693cb3a50e0e32e45c0e237d6d210d022065283416853d6b634dc4106",
+  "schema": "empirical-verdict-manifest/v1",
+  "standing": "author-built"
+}

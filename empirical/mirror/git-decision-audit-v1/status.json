@@ -1,0 +1,18 @@
+{
+  "declared_caveats": [
+    "Both git ranges return WEI (window_open_count=3 and 1)",
+    "Automated telemetry only; does not measure human comprehension"
+  ],
+  "erratum_path": null,
+  "experiment_id": "GIT-DECISION-AUDIT-V1",
+  "external_private_files": [],
+  "freeze_spec_path": null,
+  "freeze_spec_sha256": null,
+  "manifest_sha256": "d46aeb8be1fa62fe09593d4e2df2c91e08e026e7da6eb887a52470e315cc8b25",
+  "overall_verdict": "WEI",
+  "quarantined": false,
+  "results_path": "empirical/mirror/git-decision-audit-v1/RESULTS.md",
+  "results_sha256": "1231dc40eb0caa1c10dc0d66db5bad1d0fbefa13ee4f1120f730d5923019ed93",
+  "schema": "empirical-verdict-manifest/v1",
+  "standing": "external-world"
+}
