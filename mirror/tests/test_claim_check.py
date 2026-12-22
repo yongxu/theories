@@ -232,6 +232,7 @@ class TestClaimCheckTrack2AAndMultiDomain(unittest.TestCase):
                     "UNSIGNED_CALLER_RECEIPT_UNRECHECKED",
                     "FORMAL_PROOF_UNVERIFIED",
                     "RECEIPT_TAMPER_OR_MISMATCH",
+                    "MISSING_CURRENT_TREE",
                 )
                 for f in res["findings"]
             ))
