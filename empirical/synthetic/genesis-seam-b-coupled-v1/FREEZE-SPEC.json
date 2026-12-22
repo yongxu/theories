@@ -1,0 +1,37 @@
+{
+  "experiment_id": "GENESIS-SEAM-B-COUPLED-V1",
+  "heldout_seeds": [
+    70001,
+    70002,
+    70003,
+    70004,
+    70005,
+    70006,
+    70007,
+    70008,
+    70009,
+    70010,
+    70011,
+    70012,
+    70013,
+    70014,
+    70015,
+    70016,
+    70017,
+    70018,
+    70019,
+    70020,
+    70021,
+    70022,
+    70023,
+    70024
+  ],
+  "immutable_archive": true,
+  "locked_sha256": {
+    "empirical/synthetic/genesis-seam-b-coupled-v1/PROTOCOL.md": "f8252278bf6961c4f888ecc1a294b069baf08828398f108c6da1970df7204874",
+    "empirical/synthetic/genesis-seam-b-coupled-v1/run_seam_b_coupled.py": "7d7610fd9e9682a3239bd3e45b489e7d41576f38d365dc4236ff7753ccb15e6b",
+    "empirical/synthetic/genesis-seam-b-coupled-v1/test_seam_b_coupled.py": "9f7f3bad8e6ee434100688c805eb7aeb95e2a0114d9a4b5a97296bb1f1ef8fcd"
+  },
+  "schema": "genesis-seam-b-coupled-freeze-spec/v1",
+  "standing": "author-built"
+}
