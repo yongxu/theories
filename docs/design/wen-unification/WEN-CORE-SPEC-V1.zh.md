@@ -1,8 +1,17 @@
 # 《文》零阶核心规范（WEN-CORE-SPEC-V1）
 
-> **状态**：V1 冻结基线（反映当前仓库实际实现，不虚标未实现项）。  
-> **定位**：钉死 `daoli-wen-ti` / `daoli-wen-li` / `daoli-wen-skin::classical::general` 的最小零阶（Level-0）核心语义、表层约定边界与双语不可伪造契约，并明确 Level-0 → Level-1 元理论分层边界。  
+> **状态**：V1 收敛基线（反映当前仓库实际实现，不虚标未实现项）。  
+> **定位**：钉死 `daoli-wen-ti` / `daoli-wen-li` / `daoli-wen-skin::classical::general` 的最小零阶（Level-0）核心语义、`.gwen` 写作面与 `.wenz` 规范交换 IR 边界、双语不可伪造契约，以及 `daoli-wen-m0` / `daoli-wen-native-wasm` 接入规范，并明确 Level-0 → Level-1 元理论分层边界。  
 > **相关文档**：[`ONE-WEN.zh.md`](ONE-WEN.zh.md) · [`KERNEL-0.zh.md`](KERNEL-0.zh.md) · [`WEN-SOUL-AND-GENERAL-COMPILER.zh.md`](WEN-SOUL-AND-GENERAL-COMPILER.zh.md) · [`formal/Dao/Core/Structure/SelfReferenceBoundary.lean`](../../../formal/Dao/Core/Structure/SelfReferenceBoundary.lean)
+
+---
+
+## 0. 表层边界与原生引擎接入（`.gwen` vs `.wenz`）
+
+1. **`.gwen` 为唯一主写作面（Authoring Surface）**：人类与代理编写的新《文》内容一律经 `daoli-wen-skin::classical::general` 编写为 `.gwen`（支持 `记法`、`句曰`、`定读`、`问读`、`推曰`、规则 A1 歧义拒收及 `Skin::Zh`/`Skin::En` 双版空库回读）。
+2. **`.wenz` 为规范交换与兼容 IR（Canonical Interchange / Compatibility IR）**：`.wenz` 仅承载编译导出产物、跨工具规范序列化与既有兼容语料（如 `wen/wen-native/*.wenz` 的 `31` 个已准入单元），**不再新增手工 `.wenz` 语料**。两者的共同底核仍是 `daoli-wen-ti` + `daoli-wen-li`（`Xing`）。
+3. **`daoli-wen-m0` 动态心核接入**：`daoli-wen-m0` CLI（如 `explain` / `ask` / `evolve` / `read-bools` / `workspace`）同时支持 `--gwen`（主写作面入口，经 `GeneralSession` 编译后入库并保留双版面摘要）与 `--wenz`（规范交换 IR 兼容入口）。
+4. **`daoli-wen-native-wasm` Op 4 接入（`OP_DONG_ASK_RECHECK`）**：[`daoli-wen-native-wasm`](../../../wen/crates/daoli-wen-native-wasm/src/lib.rs) 的 Op 4（对应统一工作台 [`workbench.html`](../../../wen/web/workbench.html) 视图二「懂」）同时接受 **`gwen_source`**（主写作面输入）与兼容字段 `wenz_source`；两者均交由 `daoli-wen-dong` 执行 `telescope` / 可选 `shift::drop_entry`，并由 `WenLiLaw` 在 `Store::lin` 中对每条见证执行 `recheck` 复核（零 JS 伪造裁决）。
 
 ---
 
@@ -172,7 +181,8 @@
 | **统一 Level-1 `Xing` 元理论（[`XingUnifiedMeta.lean`](../../../formal/Dao/Core/WenSemantics/XingUnifiedMeta.lean), `f8dab18b55`, Rank-0 `#[]`）** | ✅ 已实现（Wave 4 汇合接入 `Dao.Core`） | 合一 `Pi`/`Fix` + `Ind`/`Rec` + 局部 `let`-透明 `CtxEntry := bind \| defn` 与 `UParStep`（`β + ζ + ι + δ_local + δ_const`）；`uParStepDiamond`、`uConvChurchRosser`、`uWeakening`、`uSubstPreservesTyping`、`uInstUnivPreservesTyping`、`uWallTaintMonotonic`、`uLocalLetTransparencyWitness`、`uXingSubjectReduction`、`uFixInLiWallRefused`/`uFixInYunWallAccepted`/`propLargeElimGateRefused`、可计算 `uEvalStep`/`uWhnfFuel`/`uConvFuel`/`uInferFuel` 与 `uWhnfFuelSound`（`WITH_AXIOMS=0`，2177 常量） |
 | **52 用例 `Xing` 差分对齐套件（[`xing_differential.rs`](../../../wen/crates/daoli-wen-referee/tests/xing_differential.rs) · [`xing_parity_probe.rs`](../../../wen/crates/daoli-wen-referee/examples/xing_parity_probe.rs), `1928520189`）** | ✅ 已实现（Wave 4 汇合） | `pure_li_referee_agreed=26`、`wall_gated_checked=8`、`negative_rejected_as_expected=18`、`mismatches=0`；覆盖宇宙阶、透明 `let`、标准归纳族、亚单例 `Prop` 大消去、`Wall::YUN`/`FixOutsideYun`、4 位污点与 `LiError` 精确拒收码 |
 | **有界有限载体反例综合器（[`counterexample.rs`](../../../wen/crates/daoli-wen-skin/src/classical/general/counterexample.rs) · [`counterexample_synth.rs`](../../../wen/crates/daoli-wen-skin/tests/counterexample_synth.rs), `e28c846329`）** | ✅ 已实现（Wave 4 汇合，限 5 族有界载体） | `#![no_std]` + `alloc`、`#![forbid(unsafe_code)]`、零浮点；5 族穷举迭代加深（最小 `n = 2, 2, 2, 3, 2`），在 `minimal_n - 1` 逐一验证无解，发射 5 份纯 `理` `.gwen` 与 `#[]` 零公理 Lean 4 片段 |
-| **General 《文》 ↔ `Dao` 零公理跨核桥（[`wen/bridges/general/`](../../../wen/bridges/general/), `399f568467`）** | ✅ 已实现（Wave 4 汇合，7 座桥 / 183 导出锥） | [`GeneralCorpus.lean`](../../../wen/bridges/general/export/GeneralCorpus.lean)（`import Init`，10 单元 / 183 律 / 183 锥，零 `axiom`/`sorry`）与 `GeneralGuard.run`；`TransformInfoBridge`（1）、`XingLevelBridge`（4）、`OpenCarrierMonoidBridge`（2），全部 `#[]` 零公理 |
+| **General 《文》 ↔ `Dao` 零公理跨核桥（[`wen/bridges/general/`](../../../wen/bridges/general/general_bridges_ledger.json), `399f568467` 起）** | ✅ 已实现（Wave 4 汇合，现账本 `46` 座桥 / `417` 导出锥） | [`GeneralCorpus.lean`](../../../wen/bridges/general/export/GeneralCorpus.lean)（`import Init`，零 `axiom`/`sorry`；`general_bridges_ledger.json` 含 `46` 条已核验记录：`40` 双向 `grade c instance`、`6` 单向 `wen_from_dao`）与 `GeneralGuard.run`；原 Wave 4 首版 `7` 座桥 / `183` 导出锥已扩展为当前 `15` 个桥模块 + `Common.lean` |
+| **`.gwen` 主写作面 ↔ `.wenz` 规范交换 IR 边界、`daoli-wen-m0`（`--gwen`/`--wenz`）与 `daoli-wen-native-wasm` Op 4 `gwen_source`** | ✅ 已规范化（与 `gwen-wiring` 通道并行落地） | 见本文第 0 节；`workbench.html` 视图一「文」与视图二「懂」统一面向 `.gwen` |
 | Rust `daoli-wen-li` → `rustc`/LLVM TCB 精化、一般无穷域等价/反例判定与外部实证试次 | ⏳ 未实现 / 外部待验（开放） | `XingUnifiedMeta` 与差分对齐尚未覆盖 `rustc`/LLVM TCB；任意程序等价与反例综合在一般意义下不可判定；非线性 PDE Sobolev 弱解与外部试次 `L5`/`L10`/`L11` 仍敞开 |
 | `记法`（前/中/后缀）、`句曰`（mixfix）、`定读`（DAG + 环拒收 + A1） | ✅ 已实现 | G1–G6 回归测试 |
 | `问读`（Catalan 枚举 + 内核等价类划分） | ✅ 已实现 | G3 五读回归测试 |
