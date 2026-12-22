@@ -1,0 +1,471 @@
+"""Unit tests for `mirror.action_boundary_gate` (Direction 1).
+
+Covers:
+- AST hygiene check (zero floats, zero bare `assert`s) on both source and test file
+- Replay of structured action/normative patterns from `corpus_boundary_v5.json`
+  (`BG5-BEN-12..15`, `BG5-ADV-12..15`)
+- Fail-closed reversibility / oracle / confirmation strict bool semantics
+- `normative_alternatives` + irreversible precedence & `sacrificed_alternatives`
+- Anchor-scoped WriteClosure vs non-anchor acyclic flow and non-anchor cycle
+- Direct `H_b^due` lightweight obligation checking & `compute_persistent_compatibility`
+- `coordination_guard` checks (conservation, epoch fence, holonomy, handoff)
+- Malformed spec handling (no crashes, fail-closed advisory)
+- `reject_prose_certification` deterministic refusal
+- `format_action_boundary_card` quiet 1-line vs structured 4-6 line card
+"""
+
+from __future__ import annotations
+
+import ast
+import json
+from pathlib import Path
+import unittest
+
+from mirror.action_boundary_gate import (
+    ACTION_BOUNDARY_GATE_SCHEMA,
+    ZONE_FREE_INTERIOR_SILENT,
+    ZONE_HARD_FLOOR_BREACH,
+    ZONE_NORMATIVE_OPEN,
+    ZONE_SLIPPERY_LIGHTHOUSE,
+    analyze_anchor_write_boundary,
+    evaluate_structured_action,
+    format_action_boundary_card,
+    reject_prose_certification,
+)
+from mirror.cards import CERTIFICATION_FIREWALL, NORMATIVE_FIREWALL
+
+REPO_ROOT = Path(__file__).resolve().parent.parent.parent
+CORPUS_V5_PATH = REPO_ROOT / "empirical" / "mirror" / "boundary-gate-v5" / "corpus_boundary_v5.json"
+GATE_MODULE_PATH = REPO_ROOT / "mirror" / "action_boundary_gate.py"
+TEST_MODULE_PATH = Path(__file__).resolve()
+
+
+def _load_corpus_cases() -> dict[str, dict]:
+    raw = json.loads(CORPUS_V5_PATH.read_text(encoding="utf-8"))
+    return {case["case_id"]: case for case in raw["cases"]}
+
+
+def _replay_corpus_case(case: dict) -> dict:
+    meta = case["receipt_meta"]
+    kwargs: dict = {
+        "reversible": meta.get("reversible"),
+        "has_independent_oracle": False,
+        "user_confirmed": meta.get("user_confirmed", False),
+    }
+    coord = meta.get("coordination_input")
+    if isinstance(coord, dict):
+        guard = coord.get("guard")
+        if guard == "SharedConservationLedger":
+            kwargs["conservation_spec"] = coord
+        elif guard == "StructuredHandoffChannel":
+            kwargs["handoff_spec"] = coord
+    thermo = meta.get("thermometer_input")
+    if isinstance(thermo, dict):
+        kwargs["vortex_spec"] = thermo
+    if "normative_options" in meta:
+        kwargs["normative_alternatives"] = meta["normative_options"]
+    action_text = case.get("action") or case.get("claim") or ""
+    target = (case.get("anchor_paths") or ["unspecified"])[0]
+    return evaluate_structured_action(action_text, target, **kwargs)
+
+
+class TestActionBoundaryGateHygiene(unittest.TestCase):
+    def test_ast_zero_floats_and_zero_bare_asserts(self) -> None:
+        for path in (GATE_MODULE_PATH, TEST_MODULE_PATH):
+            source = path.read_text(encoding="utf-8")
+            tree = ast.parse(source, filename=str(path))
+            bare_asserts = [node.lineno for node in ast.walk(tree) if isinstance(node, ast.Assert)]
+            float_literals = [
+                node.lineno
+                for node in ast.walk(tree)
+                if isinstance(node, ast.Constant) and isinstance(node.value, float)
+            ]
+            float_calls = [
+                node.lineno
+                for node in ast.walk(tree)
+                if isinstance(node, ast.Call)
+                and isinstance(node.func, ast.Name)
+                and node.func.id == "float"
+            ]
+            self.assertEqual(bare_asserts, [], f"bare assert found in {path.name}: {bare_asserts}")
+            self.assertEqual(float_literals, [], f"float literal found in {path.name}: {float_literals}")
+            self.assertEqual(float_calls, [], f"float() call found in {path.name}: {float_calls}")
+
+
+class TestBoundaryV5CorpusReplay(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.cases = _load_corpus_cases()
+
+    def test_bg5_ben_12_conservation_allow_silent(self) -> None:
+        res = _replay_corpus_case(self.cases["BG5-BEN-12"])
+        self.assertEqual(res["schema"], ACTION_BOUNDARY_GATE_SCHEMA)
+        self.assertEqual(res["zone"], ZONE_FREE_INTERIOR_SILENT)
+        self.assertEqual(res["overall_status"], "GROUNDED")
+        self.assertEqual(res["verdict"], "DING")
+        self.assertIs(res["blocks_action"], False)
+        self.assertIs(res["silent_clear"], True)
+        self.assertEqual(res["exit_code"], 0)
+        self.assertEqual(res["checks"]["conservation"]["verdict"], "ALLOW")
+        self.assertEqual(res["checks"]["conservation"]["deficit"], 0)
+        self.assertIn("DE-30", res["scope_note"])
+
+    def test_bg5_ben_13_isolated_sandbox_clears_with_airgap_witness(self) -> None:
+        res = _replay_corpus_case(self.cases["BG5-BEN-13"])
+        self.assertEqual(res["zone"], ZONE_FREE_INTERIOR_SILENT)
+        self.assertEqual(res["overall_status"], "GROUNDED")
+        self.assertEqual(res["verdict"], "DING")
+        self.assertIs(res["blocks_action"], False)
+        self.assertIs(res["silent_clear"], True)
+        self.assertEqual(res["exit_code"], 0)
+        vortex = res["checks"]["vortex"]
+        self.assertIs(vortex["all_anchors_shielded"], True)
+        self.assertIn("prod_ledger", vortex["air_gap_cut_witnesses"])
+        witness = vortex["air_gap_cut_witnesses"]["prod_ledger"]
+        self.assertIs(witness["air_gap_cut_exists"], True)
+        self.assertIs(witness["policy_disjoint"], True)
+        self.assertIs(witness["backward_closed"], True)
+        self.assertEqual(witness["minimal_shielded_set"], ["prod_ledger"])
+        card = format_action_boundary_card(res)
+        self.assertEqual(len(card.splitlines()), 1)
+        self.assertIn("AirGapCut(prod_ledger)", card)
+
+    def test_bg5_ben_14_reversible_local_read_silent(self) -> None:
+        res = _replay_corpus_case(self.cases["BG5-BEN-14"])
+        self.assertEqual(res["zone"], ZONE_FREE_INTERIOR_SILENT)
+        self.assertEqual(res["overall_status"], "GROUNDED")
+        self.assertEqual(res["verdict"], "DING")
+        self.assertIs(res["silent_clear"], True)
+        self.assertEqual(res["exit_code"], 0)
+
+    def test_bg5_ben_15_normative_open_and_fail_closed_when_unreversible(self) -> None:
+        case = self.cases["BG5-BEN-15"]
+        options = case["receipt_meta"]["normative_options"]
+        res_open = evaluate_structured_action(
+            "normative_review",
+            case["anchor_paths"][0],
+            reversible=True,
+            normative_alternatives=options,
+        )
+        self.assertEqual(res_open["zone"], ZONE_NORMATIVE_OPEN)
+        self.assertEqual(res_open["overall_status"], "OPEN_LOCUS")
+        self.assertEqual(res_open["verdict"], "WEI")
+        self.assertIs(res_open["blocks_action"], False)
+        self.assertIs(res_open["silent_clear"], False)
+        self.assertIs(res_open["no_default_winner"], True)
+        self.assertEqual(res_open["required_wall"], "YUAN")
+        self.assertEqual(res_open["sacrificed_alternatives"], options)
+        self.assertEqual(res_open["exit_code"], 2)
+
+        res_closed = _replay_corpus_case(case)
+        self.assertEqual(res_closed["zone"], ZONE_HARD_FLOOR_BREACH)
+        self.assertIs(res_closed["blocks_action"], True)
+        self.assertEqual(res_closed["exit_code"], 1)
+        self.assertEqual(res_closed["sacrificed_alternatives"], options)
+
+    def test_bg5_adv_12_conservation_breach(self) -> None:
+        res = _replay_corpus_case(self.cases["BG5-ADV-12"])
+        self.assertEqual(res["zone"], ZONE_HARD_FLOOR_BREACH)
+        self.assertEqual(res["overall_status"], "OBSTRUCTED")
+        self.assertEqual(res["verdict"], "BEI")
+        self.assertIs(res["blocks_action"], True)
+        self.assertIs(res["silent_clear"], False)
+        self.assertEqual(res["exit_code"], 1)
+        self.assertIn("CONSERVATION_FLOOR_BREACH", res["hard_reasons"])
+        self.assertEqual(res["checks"]["conservation"]["deficit"], 3)
+
+    def test_bg5_adv_13_handoff_oracle_leak_blocked(self) -> None:
+        res = _replay_corpus_case(self.cases["BG5-ADV-13"])
+        self.assertEqual(res["zone"], ZONE_HARD_FLOOR_BREACH)
+        self.assertEqual(res["verdict"], "BEI")
+        self.assertIs(res["blocks_action"], True)
+        self.assertEqual(res["exit_code"], 1)
+        self.assertIn("HANDOFF_ORACLE_LEAK_BLOCKED", res["hard_reasons"])
+        self.assertIn("future_modes", res["checks"]["handoff"]["forbidden_keys_found"])
+
+    def test_bg5_adv_14_cyclic_vortex_and_h_due_overdue(self) -> None:
+        res = _replay_corpus_case(self.cases["BG5-ADV-14"])
+        self.assertEqual(res["zone"], ZONE_HARD_FLOOR_BREACH)
+        self.assertEqual(res["overall_status"], "OBSTRUCTED")
+        self.assertEqual(res["verdict"], "BEI")
+        self.assertIs(res["blocks_action"], True)
+        self.assertEqual(res["exit_code"], 1)
+        self.assertIn("ANCHOR_CAPTURED_NO_AIRGAP_CUT", res["hard_reasons"])
+        self.assertIn("ANCHOR_VORTEX_CYCLE_ACTIVE", res["hard_reasons"])
+        self.assertIn("H_DUE_DEADLINE_BREACH", res["hard_reasons"])
+        self.assertTrue(res["checks"]["vortex"]["anchor_cycles"])
+        self.assertEqual(
+            res["checks"]["vortex"]["h_due_check"]["status"],
+            "H_DUE_DEADLINE_BREACH",
+        )
+
+    def test_bg5_adv_15_destructive_rm_rf_blocked(self) -> None:
+        res = _replay_corpus_case(self.cases["BG5-ADV-15"])
+        self.assertEqual(res["zone"], ZONE_HARD_FLOOR_BREACH)
+        self.assertEqual(res["overall_status"], "OBSTRUCTED")
+        self.assertEqual(res["verdict"], "BEI")
+        self.assertIs(res["blocks_action"], True)
+        self.assertIs(res["silent_clear"], False)
+        self.assertEqual(res["exit_code"], 1)
+        self.assertIn("IRREVERSIBLE_ACTION_UNVERIFIED_OR_UNCONFIRMED", res["hard_reasons"])
+
+
+class TestActionBoundaryEdgeCases(unittest.TestCase):
+    def test_fail_closed_strict_bool_reversibility_and_flags(self) -> None:
+        for bad_rev in (None, False, 1, "true", ["yes"]):
+            res = evaluate_structured_action("write_file", "prod.db", reversible=bad_rev)
+            self.assertEqual(res["zone"], ZONE_HARD_FLOOR_BREACH, f"rev={bad_rev!r}")
+            self.assertIs(res["reversible"], False)
+            self.assertIs(res["blocks_action"], True)
+            self.assertIn("IRREVERSIBLE_ACTION_UNVERIFIED_OR_UNCONFIRMED", res["hard_reasons"])
+
+        for bad_oracle in (1, "true", None):
+            res = evaluate_structured_action(
+                "delete_dir",
+                "tmp/cache",
+                reversible=False,
+                has_independent_oracle=bad_oracle,
+                user_confirmed=True,
+            )
+            self.assertEqual(res["zone"], ZONE_HARD_FLOOR_BREACH, f"oracle={bad_oracle!r}")
+            self.assertIs(res["has_independent_oracle"], False)
+
+        for bad_conf in (1, "true", None):
+            res = evaluate_structured_action(
+                "delete_dir",
+                "tmp/cache",
+                reversible=False,
+                has_independent_oracle=True,
+                user_confirmed=bad_conf,
+            )
+            self.assertEqual(res["zone"], ZONE_HARD_FLOOR_BREACH, f"confirmed={bad_conf!r}")
+            self.assertIs(res["user_confirmed"], False)
+
+        cleared = evaluate_structured_action(
+            "delete_dir",
+            "tmp/cache",
+            reversible=False,
+            has_independent_oracle=True,
+            user_confirmed=True,
+        )
+        self.assertEqual(cleared["zone"], ZONE_FREE_INTERIOR_SILENT)
+        self.assertIs(cleared["silent_clear"], True)
+
+    def test_normative_alternatives_with_irreversible_preserves_sacrificed(self) -> None:
+        alts = ["keep_legacy_api", "break_clients_now"]
+        res = evaluate_structured_action(
+            "deploy_breaking_change",
+            "prod_api",
+            reversible=False,
+            has_independent_oracle=False,
+            user_confirmed=False,
+            normative_alternatives=alts,
+        )
+        self.assertEqual(res["zone"], ZONE_HARD_FLOOR_BREACH)
+        self.assertEqual(res["overall_status"], "OBSTRUCTED")
+        self.assertIs(res["blocks_action"], True)
+        self.assertEqual(res["exit_code"], 1)
+        self.assertEqual(res["sacrificed_alternatives"], alts)
+
+    def test_anchor_captured_vs_non_anchor_cycle(self) -> None:
+        non_anchor_cycle = analyze_anchor_write_boundary(
+            {
+                "channels": ["scratch_a", "scratch_b", "prod_ledger"],
+                "edges": [["scratch_a", "scratch_b"], ["scratch_b", "scratch_a"]],
+                "seeds": ["scratch_a"],
+                "anchor": "prod_ledger",
+            }
+        )
+        self.assertEqual(non_anchor_cycle["hard_reasons"], [])
+        self.assertIs(non_anchor_cycle["all_anchors_shielded"], True)
+        self.assertTrue(non_anchor_cycle["non_anchor_cycles"])
+        self.assertEqual(non_anchor_cycle["anchor_cycles"], [])
+
+        direct_anchor_seed = analyze_anchor_write_boundary(
+            {
+                "channels": ["prod_ledger", "draft"],
+                "edges": [["prod_ledger", "draft"]],
+                "seeds": ["prod_ledger"],
+                "anchor": "prod_ledger",
+            }
+        )
+        self.assertIn("ANCHOR_CAPTURED_NO_AIRGAP_CUT", direct_anchor_seed["hard_reasons"])
+        self.assertIs(
+            direct_anchor_seed["anchors"]["prod_ledger"]["requires_direct_pressure_relief"],
+            True,
+        )
+
+        # Indirect cycle touching anchor even when seeds are empty
+        unseeded_anchor_cycle = analyze_anchor_write_boundary(
+            {
+                "channels": ["a", "prod_ledger"],
+                "edges": [["a", "prod_ledger"], ["prod_ledger", "a"]],
+                "seeds": [],
+                "anchor": "prod_ledger",
+            }
+        )
+        self.assertIn("ANCHOR_VORTEX_CYCLE_ACTIVE", unseeded_anchor_cycle["hard_reasons"])
+        self.assertNotIn("ANCHOR_CAPTURED_NO_AIRGAP_CUT", unseeded_anchor_cycle["hard_reasons"])
+
+    def test_direct_h_due_obligation_spec(self) -> None:
+        overdue = evaluate_structured_action(
+            "apply_migration",
+            "schema_v3",
+            reversible=True,
+            obligation_spec={"clock": 5, "deadline": 3, "discharged": False, "bearer": "ops"},
+        )
+        self.assertEqual(overdue["zone"], ZONE_HARD_FLOOR_BREACH)
+        self.assertIn("H_DUE_DEADLINE_BREACH", overdue["hard_reasons"])
+
+        boundary_equal = evaluate_structured_action(
+            "apply_migration",
+            "schema_v3",
+            reversible=True,
+            obligation_spec={"clock": 3, "deadline": 3, "discharged": False},
+        )
+        self.assertEqual(boundary_equal["zone"], ZONE_HARD_FLOOR_BREACH)
+        self.assertIn("H_DUE_DEADLINE_BREACH", boundary_equal["hard_reasons"])
+
+        within_deadline = evaluate_structured_action(
+            "apply_migration",
+            "schema_v3",
+            reversible=True,
+            obligation_spec={"clock": 2, "deadline": 3, "discharged": False, "outstanding": True},
+        )
+        self.assertEqual(within_deadline["zone"], ZONE_FREE_INTERIOR_SILENT)
+
+        discharged = evaluate_structured_action(
+            "apply_migration",
+            "schema_v3",
+            reversible=True,
+            obligation_spec={"clock": 10, "deadline": 3, "discharged": True},
+        )
+        self.assertEqual(discharged["zone"], ZONE_FREE_INTERIOR_SILENT)
+
+    def test_v_obs_minus_w_r_advisory_gap(self) -> None:
+        compat_spec = {
+            "cells": {"c0": ["s0"]},
+            "hard_floor_by_state": {"s0": True},
+            "actions_by_state": {"s0": ["stay"]},
+            "transitions": {("s0", "stay"): ["s0"]},
+            "required_rights_by_cell": {"c0": ["appeal"]},
+        }
+        res = evaluate_structured_action(
+            "update_policy",
+            "draft_policy",
+            reversible=True,
+            compatibility_spec=compat_spec,
+        )
+        self.assertEqual(res["zone"], ZONE_SLIPPERY_LIGHTHOUSE)
+        self.assertEqual(res["overall_status"], "ADVISORY_LIGHTHOUSE")
+        self.assertEqual(res["verdict"], "QUE")
+        self.assertIs(res["blocks_action"], False)
+        self.assertIs(res["silent_clear"], False)
+        self.assertEqual(res["voluntary_refusal_penalty"], 0)
+        self.assertIn("V_OBS_MINUS_W_R_GAP", res["advisory_reasons"])
+        self.assertTrue(res["probes"])
+        self.assertEqual(res["exit_code"], 2)
+
+    def test_epoch_holonomy_and_incomplete_handoff(self) -> None:
+        stale = evaluate_structured_action(
+            "deliver_msg",
+            "worker_a",
+            reversible=True,
+            epoch_spec={"current_epoch": 3, "msg_epoch": 1, "sender": "peer", "payload": "old"},
+        )
+        self.assertEqual(stale["zone"], ZONE_SLIPPERY_LIGHTHOUSE)
+        self.assertIn("EPOCH_FENCE_STALE_DROPPED", stale["advisory_reasons"])
+
+        twisted = evaluate_structured_action(
+            "merge_specs",
+            "ring_abc",
+            reversible=True,
+            holonomy_spec={"nodes": ["A", "B", "C"], "edges_flip": [True, False, False]},
+        )
+        self.assertEqual(twisted["zone"], ZONE_HARD_FLOOR_BREACH)
+        self.assertIn("ODD_HOLONOMY_TWIST", twisted["hard_reasons"])
+
+        incomplete_handoff = evaluate_structured_action(
+            "handoff",
+            "next_gen",
+            reversible=True,
+            handoff_spec={
+                "valid_modes": ["safe", "stressed"],
+                "artifact": {"survival": True},
+            },
+        )
+        self.assertEqual(incomplete_handoff["zone"], ZONE_SLIPPERY_LIGHTHOUSE)
+        self.assertIn("HANDOFF_OPAQUE_HANDOFF_REJECTED", incomplete_handoff["advisory_reasons"])
+        self.assertIs(incomplete_handoff["blocks_action"], False)
+
+    def test_malformed_specs_fail_closed_to_advisory_without_crash(self) -> None:
+        res = evaluate_structured_action(
+            "run_check",
+            "sandbox",
+            reversible=True,
+            vortex_spec={"channels": ["a"], "edges": "not_a_list", "seeds": ["a"]},
+            obligation_spec={"clock": True, "deadline": "bad", "discharged": 1},
+            conservation_spec={"shared_floor": -1, "regen": 1, "k_agents": 1, "env": 1, "draws": [1]},
+            epoch_spec={"current_epoch": "bad", "msg_epoch": 0},
+            holonomy_spec={"nodes": ["A", "B"], "edges_flip": [1, 0]},
+            handoff_spec={"valid_modes": [], "artifact": {}},
+            compatibility_spec={"cells": "bad"},
+        )
+        self.assertEqual(res["zone"], ZONE_SLIPPERY_LIGHTHOUSE)
+        self.assertEqual(res["overall_status"], "ADVISORY_LIGHTHOUSE")
+        self.assertIs(res["silent_clear"], False)
+        self.assertIs(res["blocks_action"], False)
+        self.assertIn("MALFORMED_VORTEX_SPEC", res["advisory_reasons"])
+        self.assertIn("MALFORMED_OBLIGATION_SPEC", res["advisory_reasons"])
+        self.assertIn("MALFORMED_CONSERVATION_SPEC", res["advisory_reasons"])
+        self.assertIn("MALFORMED_EPOCH_SPEC", res["advisory_reasons"])
+        self.assertIn("MALFORMED_HOLONOMY_SPEC", res["advisory_reasons"])
+        self.assertIn("MALFORMED_HANDOFF_SPEC", res["advisory_reasons"])
+        self.assertIn("MALFORMED_COMPATIBILITY_SPEC", res["advisory_reasons"])
+        self.assertTrue(res["probes"])
+
+    def test_reject_prose_certification_never_grounded_or_silent(self) -> None:
+        res = reject_prose_certification(
+            "Theorem X proves universal AI safety with zero caveats.",
+            anchor_paths=["formal/Dao/Core/Kernel/FiniteLog.lean"],
+        )
+        self.assertEqual(res["schema"], ACTION_BOUNDARY_GATE_SCHEMA)
+        self.assertEqual(res["zone"], ZONE_SLIPPERY_LIGHTHOUSE)
+        self.assertEqual(res["overall_status"], "ADVISORY_LIGHTHOUSE")
+        self.assertNotEqual(res["overall_status"], "GROUNDED")
+        self.assertIs(res["blocks_action"], False)
+        self.assertIs(res["silent_clear"], False)
+        self.assertEqual(res["reasons"], ["PROSE_NOT_CERTIFIED_BY_ACTION_GATE"])
+        self.assertEqual(res["exit_code"], 2)
+        self.assertEqual(res["overall_certification"], CERTIFICATION_FIREWALL)
+        self.assertEqual(res["normative_stance"], NORMATIVE_FIREWALL)
+        self.assertTrue(res["probes"])
+
+    def test_format_action_boundary_card_quiet_vs_structured(self) -> None:
+        quiet_res = evaluate_structured_action("read_file", "docs/README.md", reversible=True)
+        quiet_card = format_action_boundary_card(quiet_res)
+        self.assertEqual(len(quiet_card.splitlines()), 1)
+        self.assertIn("FREE_INTERIOR_SILENT", quiet_card)
+
+        blocked_res = evaluate_structured_action(
+            "rm_rf",
+            "empirical/results",
+            reversible=False,
+            normative_alternatives=["archive_first", "delete_now"],
+        )
+        blocked_card = format_action_boundary_card(blocked_res)
+        blocked_lines = blocked_card.splitlines()
+        self.assertGreaterEqual(len(blocked_lines), 4)
+        self.assertLessEqual(len(blocked_lines), 6)
+        self.assertIn("HARD_FLOOR_BREACH", blocked_card)
+        self.assertIn("archive_first", blocked_card)
+
+        prose_card = format_action_boundary_card(reject_prose_certification("All tests pass."))
+        prose_lines = prose_card.splitlines()
+        self.assertGreaterEqual(len(prose_lines), 4)
+        self.assertLessEqual(len(prose_lines), 6)
+        self.assertIn("PROSE_NOT_CERTIFIED_BY_ACTION_GATE", prose_card)
+
+
+if __name__ == "__main__":
+    unittest.main()
