@@ -9,14 +9,16 @@ Runs cleanly under `PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m unittest`:
 from __future__ import annotations
 
 import ast
+import contextlib
 import hashlib
+import io
 import json
 from pathlib import Path
 import subprocess
 import tempfile
 import unittest
 
-from mirror import collab_lighthouse as cl
+from mirror import cli, collab_lighthouse as cl, mcp_server
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 
@@ -465,6 +467,90 @@ class TestRealRepoReplays(unittest.TestCase):
         self.assertEqual(rep["exit_code"], 2)
         self.assertEqual(rep["metrics"]["shadow_lean_files"], 35)
         self.assertEqual(rep["hard_floor_breaches"], [])
+
+
+class TestCollabLighthouseCliAndMcp(unittest.TestCase):
+    def test_cli_collab_lighthouse_staged_and_threshold_override(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            repo = Path(tmpdir)
+            _init_temp_repo(repo)
+            (repo / "notes.md").write_text("line1\nline2\nline3\n", encoding="utf-8")
+            _git(repo, "add", "notes.md")
+
+            out_ok = io.StringIO()
+            with contextlib.redirect_stdout(out_ok):
+                rc_ok = cli.main(["collab-lighthouse", "--repo-root", str(repo), "--staged", "--json"])
+            self.assertEqual(rc_ok, 0)
+            payload_ok = json.loads(out_ok.getvalue())
+            self.assertEqual(payload_ok["verdict"], "DING")
+            self.assertFalse(_contains_float(payload_ok))
+
+            out_tight = io.StringIO()
+            with contextlib.redirect_stdout(out_tight):
+                rc_tight = cli.main(
+                    [
+                        "collab-lighthouse",
+                        "--repo-root",
+                        str(repo),
+                        "--staged",
+                        "--max-net-insertions",
+                        "1",
+                        "--json",
+                    ]
+                )
+            self.assertEqual(rc_tight, 2)
+            payload_tight = json.loads(out_tight.getvalue())
+            self.assertEqual(payload_tight["zone"], cl.ZONE_SLIPPERY_LIGHTHOUSE)
+            self.assertFalse(payload_tight["blocks_action"])
+
+    def test_mcp_collab_lighthouse_call_and_validation(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            repo = Path(tmpdir)
+            _init_temp_repo(repo)
+            (repo / "small.txt").write_text("hello\n", encoding="utf-8")
+            _git(repo, "add", "small.txt")
+
+            resp = mcp_server.handle_rpc_request(
+                {
+                    "jsonrpc": "2.0",
+                    "id": 10,
+                    "method": "tools/call",
+                    "params": {
+                        "name": "mirror_collab_lighthouse",
+                        "arguments": {"repo_root": str(repo), "staged": True},
+                    },
+                }
+            )
+            self.assertFalse(resp["result"]["isError"])
+            sc = resp["result"]["structuredContent"]
+            self.assertEqual(sc["verdict"], "DING")
+            self.assertFalse(_contains_float(sc))
+
+            resp_bad_mode = mcp_server.handle_rpc_request(
+                {
+                    "jsonrpc": "2.0",
+                    "id": 11,
+                    "method": "tools/call",
+                    "params": {
+                        "name": "mirror_collab_lighthouse",
+                        "arguments": {"repo_root": str(repo), "staged": True, "working_tree": True},
+                    },
+                }
+            )
+            self.assertTrue(resp_bad_mode["result"]["isError"])
+
+            resp_bad_thresh = mcp_server.handle_rpc_request(
+                {
+                    "jsonrpc": "2.0",
+                    "id": 12,
+                    "method": "tools/call",
+                    "params": {
+                        "name": "mirror_collab_lighthouse",
+                        "arguments": {"repo_root": str(repo), "staged": True, "max_net_insertions": True},
+                    },
+                }
+            )
+            self.assertTrue(resp_bad_thresh["result"]["isError"])
 
 
 if __name__ == "__main__":

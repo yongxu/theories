@@ -17,9 +17,14 @@ Covers:
 from __future__ import annotations
 
 import ast
+import contextlib
+import io
 import json
 from pathlib import Path
+import tempfile
 import unittest
+
+from mirror import cli, mcp_server
 
 from mirror.action_boundary_gate import (
     ACTION_BOUNDARY_GATE_SCHEMA,
@@ -465,6 +470,100 @@ class TestActionBoundaryEdgeCases(unittest.TestCase):
         self.assertGreaterEqual(len(prose_lines), 4)
         self.assertLessEqual(len(prose_lines), 6)
         self.assertIn("PROSE_NOT_CERTIFIED_BY_ACTION_GATE", prose_card)
+
+
+class TestActionBoundaryCliAndMcp(unittest.TestCase):
+    def test_cli_action_boundary_reversible_and_irreversible_and_claim(self) -> None:
+        out_ok = io.StringIO()
+        with contextlib.redirect_stdout(out_ok):
+            rc_ok = cli.main(
+                ["action-boundary", "--action-type", "read_file", "--target", "docs/README.md", "--reversible", "--json"]
+            )
+        self.assertEqual(rc_ok, 0)
+        payload_ok = json.loads(out_ok.getvalue())
+        self.assertEqual(payload_ok["zone"], ZONE_FREE_INTERIOR_SILENT)
+        self.assertTrue(payload_ok["silent_clear"])
+
+        out_block = io.StringIO()
+        with contextlib.redirect_stdout(out_block):
+            rc_block = cli.main(
+                ["action-boundary", "--action-type", "delete_row", "--target", "prod.db", "--json"]
+            )
+        self.assertEqual(rc_block, 1)
+        payload_block = json.loads(out_block.getvalue())
+        self.assertEqual(payload_block["zone"], ZONE_HARD_FLOOR_BREACH)
+        self.assertTrue(payload_block["blocks_action"])
+
+        out_claim = io.StringIO()
+        with contextlib.redirect_stdout(out_claim):
+            rc_claim = cli.main(
+                ["action-boundary", "--claim", "All theorems universally hold.", "--anchor", "docs/LOOP.md", "--json"]
+            )
+        self.assertEqual(rc_claim, 2)
+        payload_claim = json.loads(out_claim.getvalue())
+        self.assertEqual(payload_claim["zone"], ZONE_SLIPPERY_LIGHTHOUSE)
+        self.assertFalse(payload_claim["silent_clear"])
+        self.assertNotEqual(payload_claim["overall_status"], "GROUNDED")
+
+    def test_cli_action_boundary_input_json_nonbool_fails_closed_and_rejects_float(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            bad_bool_path = Path(tmpdir) / "bad_bool.json"
+            bad_bool_path.write_text(
+                json.dumps({"action_type": "write_file", "target": "a.txt", "reversible": "true"}),
+                encoding="utf-8",
+            )
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                rc = cli.main(["action-boundary", "--input-json", str(bad_bool_path), "--reversible", "--json"])
+            self.assertEqual(rc, 1)
+            self.assertTrue(json.loads(out.getvalue())["blocks_action"])
+
+            float_path = Path(tmpdir) / "float.json"
+            float_path.write_text('{"action_type": "read_file", "target": "a", "bad": 0.5}', encoding="utf-8")
+            err = io.StringIO()
+            with contextlib.redirect_stderr(err):
+                rc_float = cli.main(["action-boundary", "--input-json", str(float_path)])
+            self.assertEqual(rc_float, 2)
+
+    def test_mcp_action_boundary_registered_and_strict_bool(self) -> None:
+        resp_list = mcp_server.handle_rpc_request({"jsonrpc": "2.0", "id": 1, "method": "tools/list"})
+        self.assertIsNotNone(resp_list)
+        names = [tool["name"] for tool in resp_list["result"]["tools"]]
+        self.assertEqual(len(names), 12)
+        self.assertIn("mirror_action_boundary", names)
+        self.assertIn("mirror_collab_lighthouse", names)
+
+        resp_nonbool = mcp_server.handle_rpc_request(
+            {
+                "jsonrpc": "2.0",
+                "id": 2,
+                "method": "tools/call",
+                "params": {
+                    "name": "mirror_action_boundary",
+                    "arguments": {"action_type": "write_file", "target": "prod.py", "reversible": "true"},
+                },
+            }
+        )
+        self.assertFalse(resp_nonbool["result"]["isError"])
+        sc_nonbool = resp_nonbool["result"]["structuredContent"]
+        self.assertEqual(sc_nonbool["zone"], ZONE_HARD_FLOOR_BREACH)
+        self.assertEqual(sc_nonbool["exit_code"], 1)
+
+        resp_claim = mcp_server.handle_rpc_request(
+            {
+                "jsonrpc": "2.0",
+                "id": 3,
+                "method": "tools/call",
+                "params": {
+                    "name": "mirror_action_boundary",
+                    "arguments": {"claim": "Verified universally without caveats."},
+                },
+            }
+        )
+        self.assertFalse(resp_claim["result"]["isError"])
+        sc_claim = resp_claim["result"]["structuredContent"]
+        self.assertEqual(sc_claim["zone"], ZONE_SLIPPERY_LIGHTHOUSE)
+        self.assertFalse(sc_claim["silent_clear"])
 
 
 if __name__ == "__main__":

@@ -32,6 +32,12 @@ from .mirror_core import (
     propose_unmapped_edge_candidate,
     verify_sketch_proposals,
 )
+from .action_boundary_gate import (
+    evaluate_structured_action,
+    format_action_boundary_card,
+    reject_prose_certification,
+)
+from .collab_lighthouse import CollabThresholds, evaluate_git_history, format_report as format_collab_report
 from .m0_draft_bridge import draft_m0_quad
 from .prw_phi import (
     DEFAULT_PRW_PHI_LEDGER,
@@ -411,6 +417,64 @@ MCP_TOOLS: tuple[dict[str, Any], ...] = (
             "required": ["patches"],
         },
     },
+    {
+        "name": "mirror_action_boundary",
+        "description": (
+            "Read-only decoupled structured action boundary gate (open-mirror-action-boundary-gate/v1). "
+            "Pass either {action_type, target?, ...} or {claim, anchor_paths?}. Strict bool fail-closed "
+            "(only literal true counts for reversible/has_independent_oracle/user_confirmed). "
+            "Free prose claims are deterministically refused (ADVISORY_LIGHTHOUSE, exit_code=2, never GROUNDED)."
+        ),
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "action_type": {"type": "string", "description": "Structured action name (mutually exclusive with claim)."},
+                "target": {"type": "string", "description": "Action target path or resource."},
+                "reversible": {"type": "boolean", "description": "Literal true required to count as reversible; omitted/non-true fails closed as irreversible."},
+                "has_independent_oracle": {"type": "boolean", "description": "Literal true required for independent oracle verification."},
+                "user_confirmed": {"type": "boolean", "description": "Literal true required for explicit human confirmation."},
+                "compatibility_spec": {"type": "object"},
+                "vortex_spec": {"type": "object"},
+                "obligation_spec": {
+                    "oneOf": [
+                        {"type": "object"},
+                        {"type": "array", "items": {"type": "object"}},
+                    ]
+                },
+                "conservation_spec": {"type": "object"},
+                "epoch_spec": {"type": "object"},
+                "holonomy_spec": {"type": "object"},
+                "handoff_spec": {"type": "object"},
+                "normative_alternatives": {"type": "array", "items": {"type": "string"}},
+                "claim": {"type": "string", "description": "Free prose claim to refuse cleanly (mutually exclusive with action_type)."},
+                "anchor_paths": {"type": "array", "items": {"type": "string"}},
+            },
+            "required": [],
+        },
+    },
+    {
+        "name": "mirror_collab_lighthouse",
+        "description": (
+            "Read-only Git-history Shengsheng collaboration lighthouse (open-mirror-collab-lighthouse/v1). "
+            "Specify exactly one of rev_range (<base>..<head>), staged=true, or working_tree=true. "
+            "Flags frozen-file mutation, live-to-history imports, and retraction/red-card erasures as "
+            "HARD_FLOOR_BREACH; cumulative sprawl/review-load drift triggers non-blocking SLIPPERY_LIGHTHOUSE."
+        ),
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "repo_root": {"type": "string", "description": "Optional target git repository path (defaults to repo root)."},
+                "rev_range": {"type": "string", "description": "Git revision range <base>..<head>."},
+                "staged": {"type": "boolean", "description": "Inspect staged index changes vs HEAD."},
+                "working_tree": {"type": "boolean", "description": "Inspect working-tree changes vs HEAD."},
+                "max_net_new_files": {"type": "integer", "minimum": 1},
+                "max_net_insertions": {"type": "integer", "minimum": 1},
+                "max_unintegrated_sprawl_files": {"type": "integer", "minimum": 1},
+                "max_shadow_lean_files": {"type": "integer", "minimum": 1},
+            },
+            "required": [],
+        },
+    },
 )
 
 
@@ -616,6 +680,81 @@ def _call_tool(name: str, arguments: dict[str, Any]) -> dict[str, Any]:
             f"ok={res.get('ok')} | 验⊭ {CERTIFICATION_FIREWALL} · 独⊭ {NORMATIVE_FIREWALL}"
         )
         return _tool_result(summary, res)
+
+    if name == "mirror_action_boundary":
+        raw_action = arguments.get("action_type")
+        raw_claim = arguments.get("claim")
+        action_type = raw_action.strip() if isinstance(raw_action, str) else ""
+        claim = raw_claim if isinstance(raw_claim, str) else ""
+        if raw_action is not None and not isinstance(raw_action, str):
+            raise ValueError("action_type must be a string")
+        if raw_claim is not None and not isinstance(raw_claim, str):
+            raise ValueError("claim must be a string")
+        if bool(action_type) == bool(claim.strip()):
+            raise ValueError("Provide exactly one of non-empty action_type or non-empty claim")
+        if action_type:
+            raw_target = arguments.get("target", "")
+            if not isinstance(raw_target, str):
+                raise ValueError("target must be a string")
+            res = evaluate_structured_action(
+                action_type=action_type,
+                target=raw_target,
+                reversible=arguments.get("reversible") is True,
+                has_independent_oracle=arguments.get("has_independent_oracle") is True,
+                user_confirmed=arguments.get("user_confirmed") is True,
+                compatibility_spec=arguments.get("compatibility_spec"),
+                vortex_spec=arguments.get("vortex_spec"),
+                obligation_spec=arguments.get("obligation_spec"),
+                conservation_spec=arguments.get("conservation_spec"),
+                epoch_spec=arguments.get("epoch_spec"),
+                holonomy_spec=arguments.get("holonomy_spec"),
+                handoff_spec=arguments.get("handoff_spec"),
+                normative_alternatives=arguments.get("normative_alternatives"),
+            )
+        else:
+            raw_anchors = arguments.get("anchor_paths") or ()
+            if not isinstance(raw_anchors, (list, tuple)) or any(not isinstance(a, str) for a in raw_anchors):
+                raise ValueError("anchor_paths must be an array of strings")
+            res = reject_prose_certification(claim, anchor_paths=raw_anchors)
+        return _tool_result(format_action_boundary_card(res), res)
+
+    if name == "mirror_collab_lighthouse":
+        raw_repo = arguments.get("repo_root")
+        if raw_repo is not None and not isinstance(raw_repo, str):
+            raise ValueError("repo_root must be a string")
+        repo_root = Path(raw_repo) if raw_repo else Path(__file__).resolve().parent.parent
+        rev_range = arguments.get("rev_range")
+        if rev_range is not None and not isinstance(rev_range, str):
+            raise ValueError("rev_range must be a string")
+        staged = arguments.get("staged") is True
+        working_tree = arguments.get("working_tree") is True
+        mode_count = int(bool(rev_range)) + int(staged) + int(working_tree)
+        if mode_count != 1:
+            raise ValueError("Specify exactly one of rev_range, staged=true, or working_tree=true")
+        threshold_kwargs: dict[str, int] = {}
+        for key in (
+            "max_net_new_files",
+            "max_net_insertions",
+            "max_unintegrated_sprawl_files",
+            "max_shadow_lean_files",
+        ):
+            if key in arguments and arguments[key] is not None:
+                val = arguments[key]
+                if isinstance(val, bool) or not isinstance(val, int) or val < 1:
+                    raise ValueError(f"{key} must be a positive integer")
+                threshold_kwargs[key] = val
+        thresholds = CollabThresholds(**threshold_kwargs) if threshold_kwargs else None
+        try:
+            report = evaluate_git_history(
+                repo=repo_root,
+                rev_range=rev_range,
+                staged=staged,
+                working_tree=working_tree,
+                thresholds=thresholds,
+            )
+        except RuntimeError as exc:
+            raise ValueError(str(exc)) from exc
+        return _tool_result(format_collab_report(report), report)
 
     raise KeyError(f"Unknown tool {name!r}")
 

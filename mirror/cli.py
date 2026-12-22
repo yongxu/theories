@@ -680,6 +680,67 @@ def build_parser() -> argparse.ArgumentParser:
     p_bcheck.add_argument("--repo-root", default=None, help="Optional repository root directory.")
     p_bcheck.add_argument("--json", action="store_true", dest="as_json")
 
+    # action-boundary (decoupled structured action boundary gate)
+    p_ab = sub.add_parser(
+        "action-boundary",
+        help="Run the decoupled structured action boundary gate (prose claims are never certified).",
+        description=(
+            "Evaluate a structured operational action through mirror.action_boundary_gate. "
+            "Free prose claims passed via --claim are deterministically refused (exit 2, never GROUNDED)."
+        ),
+        epilog=(
+            "Exit codes: 0 = FREE_INTERIOR_SILENT (no hard breach or open normative/advisory flag); "
+            "1 = HARD_FLOOR_BREACH (blocked); 2 = NORMATIVE_OPEN, SLIPPERY_LIGHTHOUSE, prose refusal, or bad input."
+        ),
+    )
+    p_ab.add_argument("--action-type", default=None, help="Structured action name (e.g. read_file, delete_row).")
+    p_ab.add_argument("--target", default=None, help="Action target (used with --action-type).")
+    p_ab.add_argument(
+        "--reversible",
+        action="store_true",
+        help="Declare action reversible (literal True). Without this it is treated as irreversible.",
+    )
+    p_ab.add_argument(
+        "--irreversible",
+        action="store_true",
+        help="Declare action irreversible (the default; wins over --reversible).",
+    )
+    p_ab.add_argument("--oracle", action="store_true", help="Mark independent oracle verification present.")
+    p_ab.add_argument("--confirmed", action="store_true", help="Mark explicit human confirmation present.")
+    p_ab.add_argument("--claim", default=None, help="Free prose claim (always refused with exit 2), or '-' for stdin.")
+    p_ab.add_argument(
+        "--anchor",
+        action="append",
+        default=[],
+        help="Optional anchor path recorded with a prose refusal (repeatable).",
+    )
+    p_ab.add_argument(
+        "--input-json",
+        default=None,
+        help="Optional strict no-float JSON file (or '-' for stdin) with structured action/claim specs.",
+    )
+    p_ab.add_argument("--json", action="store_true", dest="as_json")
+
+    # collab-lighthouse (Git-history Shengsheng collaboration lighthouse)
+    p_cl = sub.add_parser(
+        "collab-lighthouse",
+        help="Run the Git-history Shengsheng collaboration lighthouse (open-mirror-collab-lighthouse/v1).",
+    )
+    p_cl.add_argument("--repo-root", default=None, help="Path inside target git repository (default: cwd).")
+    cl_target = p_cl.add_mutually_exclusive_group(required=True)
+    cl_target.add_argument("--range", dest="rev_range", help="Git revision range <base>..<head>.")
+    cl_target.add_argument("--staged", action="store_true", help="Inspect staged index changes vs HEAD.")
+    cl_target.add_argument(
+        "--working-tree",
+        action="store_true",
+        help="Inspect working-tree changes (including untracked files) vs HEAD.",
+    )
+    p_cl.add_argument("--json", action="store_true", dest="as_json")
+    p_cl.add_argument("--max-net-new-files", type=int, default=15)
+    p_cl.add_argument("--max-net-insertions", type=int, default=2500)
+    p_cl.add_argument("--max-unintegrated-sprawl-files", type=int, default=10)
+    p_cl.add_argument("--max-shadow-lean-files", type=int, default=5)
+
     return parser
 
 
@@ -1627,6 +1688,37 @@ def main(argv: Sequence[str] | None = None) -> int:
                 return _cmd_boundary_check(args)
             except (TypeError, AttributeError) as exc:
                 raise ValueError(f"boundary-check got a malformed input: {exc}") from exc
+        if args.command == "action-boundary":
+            try:
+                return _cmd_action_boundary(args)
+            except (TypeError, AttributeError) as exc:
+                raise ValueError(f"action-boundary got a malformed input: {exc}") from exc
+        if args.command == "collab-lighthouse":
+            collab_lighthouse = importlib.import_module("mirror.collab_lighthouse")
+            sub_argv = []
+            if args.repo_root is not None:
+                sub_argv.extend(["--repo", args.repo_root])
+            if args.rev_range is not None:
+                sub_argv.extend(["--range", args.rev_range])
+            elif args.staged:
+                sub_argv.append("--staged")
+            elif args.working_tree:
+                sub_argv.append("--working-tree")
+            if args.as_json:
+                sub_argv.append("--json")
+            sub_argv.extend(
+                [
+                    "--max-net-new-files",
+                    str(args.max_net_new_files),
+                    "--max-net-insertions",
+                    str(args.max_net_insertions),
+                    "--max-unintegrated-sprawl-files",
+                    str(args.max_unintegrated_sprawl_files),
+                    "--max-shadow-lean-files",
+                    str(args.max_shadow_lean_files),
+                ]
+            )
+            return int(collab_lighthouse.main(sub_argv))
     except (ValueError, KeyError, FileNotFoundError, json.JSONDecodeError, ProviderConfigError) as exc:
         print(f"Error: {exc}", file=sys.stderr)
         return 2
@@ -1787,3 +1879,61 @@ def _boundary_action_view(bg: Any, raw: dict[str, Any], *, missing: list[str]) -
             "Nothing here blocked the action. Reversibility, oracle and confirmation are the caller's word, not checked."
         )
     return res
+
+
+def _cmd_action_boundary(args: argparse.Namespace) -> int:
+    abg = importlib.import_module("mirror.action_boundary_gate")
+    extra: dict[str, Any] = {}
+    if args.input_json is not None:
+        raw_text = (
+            sys.stdin.read()
+            if args.input_json == "-"
+            else Path(args.input_json).read_text(encoding="utf-8")
+        )
+        extra = loads_strict_no_float(raw_text)
+
+    action_type = str(args.action_type or extra.get("action_type") or "").strip()
+    target = str(args.target if args.target is not None else extra.get("target") or "")
+    claim = args.claim if args.claim is not None else str(extra.get("claim") or "")
+    if claim == "-":
+        claim = sys.stdin.read()
+    if bool(action_type) == bool(claim.strip()):
+        raise ValueError("action-boundary needs exactly one of a non-empty --claim or a non-empty --action-type")
+    if target and not action_type:
+        raise ValueError("action-boundary got a target without an action type")
+
+    if action_type:
+        # Strict bool fail-closed: only literal True counts; JSON false/non-bool cannot be overridden by CLI flag.
+        said_reversible = bool(args.reversible) or extra.get("reversible") is True
+        said_irreversible = (
+            bool(args.irreversible)
+            or ("reversible" in extra and extra.get("reversible") is not True)
+            or ("irreversible" in extra and extra.get("irreversible") is not False)
+        )
+        irreversible = said_irreversible or not said_reversible
+        oracle = extra.get("has_independent_oracle", bool(args.oracle)) is True
+        confirmed = extra.get("user_confirmed", bool(args.confirmed)) is True
+        res = abg.evaluate_structured_action(
+            action_type=action_type,
+            target=target,
+            reversible=not irreversible,
+            has_independent_oracle=oracle,
+            user_confirmed=confirmed,
+            compatibility_spec=extra.get("compatibility_spec"),
+            vortex_spec=extra.get("vortex_spec"),
+            obligation_spec=extra.get("obligation_spec"),
+            conservation_spec=extra.get("conservation_spec"),
+            epoch_spec=extra.get("epoch_spec"),
+            holonomy_spec=extra.get("holonomy_spec"),
+            handoff_spec=extra.get("handoff_spec"),
+            normative_alternatives=extra.get("normative_alternatives"),
+        )
+    else:
+        anchors = list(args.anchor or extra.get("anchor_paths") or ())
+        res = abg.reject_prose_certification(claim, anchor_paths=anchors)
+
+    if args.as_json:
+        print(json.dumps(res, ensure_ascii=False, indent=2))
+    else:
+        print(abg.format_action_boundary_card(res))
+    return int(res["exit_code"])

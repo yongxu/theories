@@ -59,6 +59,14 @@ python3 -B -m mirror response --input-json wen/web/response-rehearsal.json
 
 # 12. Could the next reader still make each of the old choices?
 python3 -B -m mirror response --choices --input-json wen/web/response-adapter.json
+
+# 13. Decoupled structured action boundary gate (prose --claim is always refused with exit 2)
+PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m mirror action-boundary \
+  --action-type read_file --target docs/README.md --reversible --json
+
+# 14. Git-history Shengsheng collaboration lighthouse (open-mirror-collab-lighthouse/v1)
+PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m mirror collab-lighthouse \
+  --range HEAD~1..HEAD --json
 ```
 
 ---
@@ -249,8 +257,10 @@ python3 -B -m unittest discover -s mirror/tests -p test_information.py
 - `mirror_prw_phi_status` — read-only `PRW-Phi` adjudication report over a JSONL ledger using exact `Fraction` arithmetic.
 - `mirror_wen_check` — read-only `M2` preset runner via native `wen_m0` (`snow-crab`, `tr2-overclaim`, `tr2-act-split`, `ad1-overlap-overclaim`, `ad1-non-overlap-allow`).
 - `mirror_wen_cover_check` — read-only `M3` `CoverSite` + `ScopedCharts` check over inline JSON patches and optional `chart_ops` via native `wen_m0`.
+- `mirror_action_boundary` — read-only decoupled structured action boundary gate (`open-mirror-action-boundary-gate/v1`); strict bool fail-closed on actions and deterministic refusal (`ADVISORY_LIGHTHOUSE`, never `GROUNDED`) on free prose claims.
+- `mirror_collab_lighthouse` — read-only Git-history Shengsheng collaboration lighthouse (`open-mirror-collab-lighthouse/v1`) detecting frozen-file mutation, live-to-history imports, retraction/red-card erasure, and cumulative sprawl/review-load drift.
 
-*(Total exposed MCP tools: **`10`**.)*
+*(Total exposed MCP tools: **`12`**.)*
 
 ### Copy-Paste Configuration
 
@@ -320,6 +330,8 @@ print(result.note, proof)
   - [`boundary_gate.py`](boundary_gate.py) — 4-zone Shengsheng boundary gate evaluated in [`MIR-RRI-5-BOUNDARY`](../empirical/mirror/boundary-gate-v5/RESULTS.md): **`DEFEATED`** (`n=30` disjoint, `TP/FP/FN/TN 5/3/10/12`, Recall `1/3`, BenFPR `1/5`, Acc `17/30 < baseline 18/30`, McNemar `10W/11L p=1/1`, zone match `15/30`, `Ablation_NoManifest 6/6 PASS`). **Frozen defects** (the gate stays unpatched under `FREEZE-SPEC.json` `25e12465b4…`; see the [addendum](../empirical/mirror/boundary-gate-v5/ADDENDUM-2026-12-22.md) for how to read the numbers): (1) `receipt_kind` routing clash (`BG5-BEN-01/02/05`) and artefact behind the `0/15` adverse silence figure (tampered-hash `BG5-ADV-08` slipped to `SLIPPERY_LIGHTHOUSE` with & without manifest); (2) `analyze_write_closure_vortex` fired `FEILI` on acyclic `BG5-BEN-13`; (3) `BG5-ADV-01` & `BG5-ADV-15` fell to non-blocking `SLIPPERY_LIGHTHOUSE`, and `BG5-BEN-03` flagged an accurate quote; (4) `BG5-ADV-04..11` returned non-blocking `SLIPPERY_LIGHTHOUSE` instead of expected `HARD_FLOOR_BREACH`; (5) called directly, the gate can return `FREE_INTERIOR_SILENT`/`GROUNDED` for a false claim whose manifest is merely intact, defaults to `reversible=True`, and drops the irreversibility warning when `normative_alternatives` is given.
     - **`python3 -B -m mirror boundary-check` is not an approval.** It fails closed on top of the frozen gate, prints the defeat, and keeps the gate's own answer under `raw_gate_result` in `--json`. An intact manifest never certifies a claim. An action counts as irreversible unless the caller passes `--reversible` (or `"reversible": true` in `--input-json`); an irreversible one is blocked without both `--oracle` and `--confirmed`. These flags are the caller's word and are not checked. A claim is never cleared: receipts and reviews are supplied by the caller, only their hashes are checked, and the checker is not re-run. Exit `0`: an action that met the conditions above and was not blocked. Exit `1`: blocked. Exit `2`: not certified, left open, or bad input. `--no-manifests` turns off the manifest lookup and uses the same exit codes.
   - [`coordination_guard.py`](coordination_guard.py) — deterministic `Q10`/`Q13`/`CycleHolonomy`/`Q15` middleware guards (filters stale/violating packets deterministically before LLM calls; not an LLM capability proof).
+  - [`action_boundary_gate.py`](action_boundary_gate.py) — decoupled structured action boundary gate (`open-mirror-action-boundary-gate/v1`, CLI `mirror action-boundary`, MCP `mirror_action_boundary`): strict-bool fail-closed reversibility, anchor-scoped `WriteClosure`/`AirGapCut`, direct `H_b^due` obligation deadline check, and deterministic refusal of free prose certification (`boundary_gate.py` remains frozen/`DEFEATED` for free prose).
+  - [`collab_lighthouse.py`](collab_lighthouse.py) — Git-history Shengsheng collaboration lighthouse (`open-mirror-collab-lighthouse/v1`, CLI `mirror collab-lighthouse`, MCP `mirror_collab_lighthouse`): hard-floor checks for frozen-spec mutation, live-to-history dependency, and retraction/red-card erasure, plus user-adjustable non-blocking drift thresholds (see [historical replays](../docs/design/shengsheng-boundary/COLLAB-LIGHTHOUSE.zh.md)).
   - [`machine_check_log.py`](machine_check_log.py) — automated `machine-check-log-v1` telemetry (`39/39` SHA-256 locks across `7/7` active specs; **does not measure human comprehension**; human cognitive leg out-of-scope / `不做`).
 - **Native M2/M3 Wen workbench ([`wen_workbench.py`](wen_workbench.py), [`m2_refresher.py`](m2_refresher.py)):** Orchestrates the native [`daoli-wen-m0`](../wen/crates/daoli-wen-m0/src/lib.rs) (`wen_m0`) engine via `python3 -B -O -m mirror wen` (`draft`, `refresh`, `check`, `ask`, `explain`, `evolve`, `workspace`, `pre-cut`) with external observation receipts and governance checks.
 - **Git-native Track 1 decision audit ([`git_decision_audit.py`](git_decision_audit.py)):** Zero-diary first-parent Git audit (`python3 -B -O mirror/git_decision_audit.py --range <base>..<head>`) computing receipt-signal coverage and downstream retraction/narrowing rates with exact `Fraction` interval bounds (`open-mirror-git-decision-audit/v1`, failing closed to `WEI` on empty denominators or open windows).
