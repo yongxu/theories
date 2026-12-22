@@ -1,4 +1,8 @@
 import Dao.Core.Spine
+import Dao.Core.Structure.CausalPoset
+import Dao.Core.Structure.HeytingCoproduct
+import Dao.Core.Structure.JointChoice
+import Dao.Core.Communication.CrossModelResourceControl
 import Dao.Core.Communication.Completion
 import Dao.Core.Structure.Vocabulary
 import Dao.Core.Models.LandedCatch

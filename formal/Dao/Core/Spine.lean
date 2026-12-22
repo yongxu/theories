@@ -8,16 +8,13 @@ import Dao.Core.Dissipation.StorageEscape
 import Dao.Core.Dissipation.TimeEnvelope
 import Dao.Core.Structure.Carrier
 import Dao.Core.Structure.CausalCompression
-import Dao.Core.Structure.CausalPoset
 import Dao.Core.Structure.ChoiceScope
 import Dao.Core.Structure.CoupledWeb
 import Dao.Core.Structure.CoveringAndGluing
 import Dao.Core.Structure.DynamicWriteGraph
 import Dao.Core.Structure.GluingObstruction
 import Dao.Core.Structure.GroupFactorization
-import Dao.Core.Structure.HeytingCoproduct
 import Dao.Core.Structure.HorizonAtlas
-import Dao.Core.Structure.JointChoice
 import Dao.Core.Structure.MacroUnit
 import Dao.Core.Structure.OpenCarrierDynamics
 import Dao.Core.Structure.OpenRevision
@@ -32,7 +29,6 @@ import Dao.Core.Structure.UnifiedDynamicsBus
 import Dao.Core.Structure.ZiOperator
 import Dao.Core.Communication.AdaptiveSerialSync
 import Dao.Core.Communication.Segments
-import Dao.Core.Communication.CrossModelResourceControl
 import Dao.Core.Communication.CrossModelTransfer
 import Dao.Core.Communication.LocalDependence
 import Dao.Core.Communication.LocalRegeneration
