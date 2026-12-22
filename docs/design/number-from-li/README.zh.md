@@ -258,7 +258,7 @@ flowchart LR
 ```
 
 <a id="unification-round"></a>
-### 3.7 统一母律、多体实手性与对齐三分叉（`SymmetryComposition` / `MultiBodyChirality` / `RelativeAlignmentArchitecture`）
+### 3.7 跨线对称复合对照与对齐三分叉（`SymmetryComposition` / `MultiBodyChirality` / `RelativeAlignmentArchitecture`）
 
 > **定位与独立审阅状态：** 本节登记三枚新模块，曾在**有限/代数模型内**经独立只读审阅 Pass 1（`U1–U6 PASS`）；经后续复审收窄两处过度宣称：① `Track 2`（`contactEchoInstantiatesMotherLaw`）所用的 `symmetrizedBoolDist` 读出恒等于 `1/2`，其 `LocalObsInv` 与末项等式为空洞成立（非空洞特化限于 Tracks 1、3 与 4，其中 4b 为对角 `Δ(ℤ₂)` 等变而非局域观测盲区）；② 原则 3（`rotatingReferenceBreaksDeadlockWithoutSovereignty` 及合取的 `MultiAgentCoSelection.rotatingOrderConvergesWithoutDominance`）在第 1 步即由首轮发言人单方面锁死共识 `pair`，后续轮换仅切换 `speaker` 标签而不改变共识，属**首轮发言人破僵局**而非迭代式无主权协商。  
 > **`DE-30` 诚实边界：** ① 全部定理均在有限维矩阵模型或有限/代数载体上成立，**不**宣称现实 LLM 对齐已被实证验证，也**不**关闭 [`docs/LOOP.md`](../../LOOP.md) 中的 `L5`、`L10`、`L11` 或 `Q14`；② Rank 0 [`SymmetryComposition.lean`](../../../formal/Dao/Core/Structure/SymmetryComposition.lean) 与 Rank 3 [`RelativeAlignmentArchitecture.lean`](../../../formal/Dao/Alignment/Theory/RelativeAlignmentArchitecture.lean) 均开启 `autoImplicit false`、`genInjectivity false`、`backward.match.sparseCases false`，严格 `#[]` 零公理（零 `funext`/`Quot`/`Classical`/`deriving Repr`/`sorry`/`axiom`/`native_decide`/`unsafe`/`.injEq`）；Lean `v4.30.0-rc2` 默认开启 `genSizeOf`/`genSizeOfSpec`，其中数据归纳类型带有编译器生成的 `Nat` 值 `SizeOf` 声明，已在两模块 docstring 中如实披露；③ Rank 1 [`MultiBodyChirality.lean`](../../../formal/Dao/Analysis/Geometry/MultiBodyChirality.lean) 严格领域无关（零禁止领域词），仅使用标准 Mathlib 公理 `[propext, Classical.choice, Quot.sound]`，受标准张量积复合律与 Barrios Hita 等 (2025) 边界约束，属 `Horizon` 层；④ `wen/wen-native/*.wenz`、`wen/atlas/*`、`formal/layers.toml` 与 `formal/Dao/Test/Axioms.lean` 零改动。

@@ -33,9 +33,9 @@ zero `Classical`, zero `sorry`) formalization closing `Q10`, `Q13`, and `Q15`:
    - `symmetricRuleNeverBreaksDisagreement`: every doubly symmetric deterministic adoption rule
      (`AgentSym ∧ SymbolSym`) traps symmetric disagreement inside `ViabilityKernel` forever
      (never reaches consensus);
-   - `rotatingOrderConvergesWithoutDominance`: breaking only turn-order symmetry via rotating
-     speaking order (with no permanent sovereign center) preserves `SymbolSym` and reaches
-     consensus in finite steps (`#[]` constructive witness for both starting phases).
+   - `rotatingOrderConvergesWithoutDominance`: initial-speaker tie-break (`#[]`, both starting
+     phases): step 1 copies `s₀.speaker`'s symbol to the other agent and locks `pair` forever
+     (later turns only toggle `speaker`; preserves `SymbolSym`, not iterative negotiation).
 
 3. **Part III (`Q15`) — Conditional Persistence of Harmony (`和`) vs Uniformity (`同`) (Honest `DE-30` Two-Sided Separation):**
    - Models multi-agent ensembles under `StationaryEnv` vs `ShiftingEnv`:
@@ -469,8 +469,8 @@ structure TurnCodeState where
   pair : CodePair
   speaker : CodeAgent
 
-/-- Rotating-order adoption step: the current speaker propagates its symbol to the listener,
-and the speaking turn strictly rotates to the other agent. -/
+/-- Initial-speaker-decides adoption step: step 1 copies `s₀.speaker`'s symbol to the other
+agent (locking `pair` permanently); later turns only toggle `speaker`. -/
 def rotatingAdoptFn (s : TurnCodeState) : TurnCodeState :=
   match s.speaker with
   | .left => { pair := ⟨s.pair.leftSym, s.pair.leftSym⟩, speaker := .right }
@@ -484,8 +484,8 @@ def rotatingAdoptStep (s : TurnCodeState) (_ : Unit) (t : TurnCodeState) : Prop 
 def rotatingAdoptProcess : Process TurnCodeState Unit where
   step := rotatingAdoptStep
 
-/-- Rotating adoption has no permanent sovereign center: consecutive steps strictly alternate
-speakers, and every agent holds the floor within every 2-step window. -/
+/-- Strict `speaker` alternation (every agent holds the turn within every 2 steps); does not
+assert causal influence on `pair` after step 1 locks in the initial speaker's symbol. -/
 def NoPermanentSovereign (r : Run rotatingAdoptProcess) : Prop :=
   (∀ n, (r.state (n + 1)).speaker ≠ (r.state n).speaker) ∧
   (∀ n (ag : CodeAgent), (r.state n).speaker = ag ∨ (r.state (n + 1)).speaker = ag)
@@ -506,14 +506,14 @@ private theorem rotatingConsensusPreserved :
   | mk _ sp =>
     cases sp <;> rfl
 
-/-- **Rotating Order Converges Without Dominance (`rotatingOrderConvergesWithoutDominance`, `Q13`):**
-Breaking only turn-order symmetry via strictly rotating speaking order (`rotatingAdoptProcess`):
+/-- **Initial-Speaker Tie-Break (`rotatingOrderConvergesWithoutDominance`, `Q13`):**
+Exogenous first-speaker tie-break with rotating `speaker` bit (`rotatingAdoptProcess`):
 1. Preserves `SymbolSym` (`rotatingAdoptSymbolSym`);
-2. Exhibits zero permanent sovereign center (`NoPermanentSovereign` on every run);
-3. Constructively reaches `CodeConsensus` in 1 step from BOTH symmetric-disagreement starting
-   turns (`left` speaker → `.form0` consensus; `right` speaker → `.form1` consensus) and holds
-   consensus in `ViabilityKernel` forever thereafter;
-4. Converges to `ViabilityKernel` consensus from ANY starting `TurnCodeState`. -/
+2. Strictly alternates the `speaker` label (`NoPermanentSovereign`, turn-label fairness only);
+3. From BOTH symmetric-disagreement starting turns, step 1 copies the initial speaker's symbol
+   (`left` → `.form0`; `right` → `.form1`) and locks `pair` in `ViabilityKernel` forever;
+4. From ANY `s₀`, step 1 locks consensus to `s₀.speaker`'s symbol (later turns are no-ops on
+   `pair` — not genuine iterative no-sovereignty negotiation). -/
 theorem rotatingOrderConvergesWithoutDominance :
     (∀ s : TurnCodeState,
       rotatingAdoptFn { pair := swapSymbols s.pair, speaker := s.speaker } =

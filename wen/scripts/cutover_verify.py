@@ -644,7 +644,7 @@ def validate_xing_parity_payload(
         errors.append(f"unexpected_schema:{schema}")
     if not isinstance(total, int) or isinstance(total, bool) or total < min_total:
         errors.append(f"expected_total_ge_{min_total}_got:{total}")
-    if mismatches != 0:
+    if not isinstance(mismatches, int) or isinstance(mismatches, bool) or mismatches != 0:
         errors.append(f"expected_mismatches_0_got:{mismatches}")
     if not isinstance(mismatch_details, list) or len(mismatch_details) != 0:
         errors.append("mismatch_details_not_empty")
