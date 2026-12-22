@@ -1,0 +1,64 @@
+{
+  "alpha": "1/20",
+  "benchmark_id": "CCH-V1",
+  "invvar_eps": "1/1000000",
+  "locked_files": {
+    "PROTOCOL.md": {
+      "bytes": 18887,
+      "repo_relative_path": "empirical/external/crossed-context-harmony-v1/PROTOCOL.md",
+      "sha256": "f96e3124861b4c6a7925bc3e69f3956144969fd9cbded01116e30c99ced4b848"
+    },
+    "analyze.py": {
+      "bytes": 47932,
+      "repo_relative_path": "empirical/external/crossed-context-harmony-v1/analyze.py",
+      "sha256": "8ba8a29c880dde4513b7c1cf7d8632e4a1509f6f84ef998c440524bb59a38a8c"
+    },
+    "ebs_crab_safe_2010_2026.csv": {
+      "bytes": 18753,
+      "repo_relative_path": "empirical/ecological/ebs-snow-crab-v1/phase2/data/ebs_crab_safe_2010_2026.csv",
+      "sha256": "8583101fd96b846646d2245aa443d1f76c9b09715a5b79dc411513deb857bc38"
+    },
+    "wb_SL_GDP_PCAP_EM_KD_raw.zip": {
+      "bytes": 86089,
+      "repo_relative_path": "empirical/human/q5-bearer-return-v1/data/wb_SL_GDP_PCAP_EM_KD_raw.zip",
+      "sha256": "71e36db4bc2083ad6be6890e5a434438ea7f64999052f692cd3d4e5e73743cfd"
+    }
+  },
+  "permutation_B": 100000,
+  "permutation_seed": 20261222,
+  "wb_cal_years": [
+    1992,
+    1993,
+    1994,
+    1995,
+    1996,
+    1997,
+    1998,
+    1999,
+    2000,
+    2001,
+    2002,
+    2003,
+    2004,
+    2005,
+    2006
+  ],
+  "wb_test_years": [
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023
+  ]
+}
