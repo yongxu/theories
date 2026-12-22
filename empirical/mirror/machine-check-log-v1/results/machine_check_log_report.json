@@ -1,0 +1,356 @@
+{
+  "api_cost_receipt": {
+    "by_pack_usd": {
+      "pack_a": "2.27547134",
+      "pack_a_cal": "0.02510790",
+      "pack_b": "0.17734080",
+      "pack_b_v2": "0.14237995",
+      "q14_open_probe_v1": "0.00301920",
+      "smoke": "0.00011165"
+    },
+    "cost_summary_present": true,
+    "hard_stop_usd": "18.00000000",
+    "q14_v2_live_ledger_bytes": 0,
+    "total_calls": 16612,
+    "total_usd": "2.62343084"
+  },
+  "freeze_seals": {
+    "failed_count": 0,
+    "items": [
+      {
+        "files_verified": 7,
+        "mismatches": [],
+        "spec_path": "empirical/agents/q14-genesis-v2/FREEZE-SPEC-V2.json",
+        "status": "PASS"
+      },
+      {
+        "files_verified": 4,
+        "mismatches": [],
+        "spec_path": "empirical/agents/l11-deplayhouse-v2/FREEZE-SPEC.json",
+        "status": "PASS"
+      },
+      {
+        "files_verified": 7,
+        "mismatches": [],
+        "spec_path": "empirical/agents/l11-external-llm-v1/pack_b_arch/FREEZE-SPEC.json",
+        "status": "PASS"
+      },
+      {
+        "files_verified": 7,
+        "mismatches": [],
+        "spec_path": "empirical/agents/l11-external-llm-v1/pack_b_arch_v2/FREEZE-SPEC.json",
+        "status": "PASS"
+      },
+      {
+        "files_verified": 6,
+        "mismatches": [],
+        "spec_path": "empirical/mirror/real-repo-incidents-v3/FREEZE-SPEC.json",
+        "status": "PASS"
+      },
+      {
+        "files_verified": 4,
+        "mismatches": [],
+        "spec_path": "empirical/mirror/empirical-receipt-audit-v1/FREEZE-SPEC.json",
+        "status": "PASS"
+      },
+      {
+        "files_verified": 4,
+        "mismatches": [],
+        "spec_path": "empirical/agents/q14-open-probe-v1/FREEZE-SPEC.json",
+        "status": "PASS"
+      }
+    ],
+    "present_checked": 7,
+    "total_files_verified": 39,
+    "total_listed": 7
+  },
+  "generated_at_utc": "2026-12-22T06:20:50Z",
+  "git_decision_audit": {
+    "primary": {
+      "bounds": {
+        "has_receipt_signal_count": 6,
+        "missing_signal_count": 1,
+        "receipt_coverage_bounds": [
+          "6/7",
+          "6/7"
+        ],
+        "retracted_count": 0,
+        "retraction_rate_bounds": [
+          "0/1",
+          "1/1"
+        ],
+        "unretracted_within_window_count": 0,
+        "window_open_count": 7
+      },
+      "commits": [
+        {
+          "core_paths_touched": [
+            "docs/LOOP.md"
+          ],
+          "downstream_retractions": [],
+          "has_receipt_signal": true,
+          "receipt_signals": [
+            "DE-30",
+            "DE-31",
+            "ERRATUM",
+            "nanoda_bin"
+          ],
+          "retraction_status": "WINDOW_OPEN",
+          "sha": "fb993bf45dd0bb02b29ce1b9bacd33a577e9589e",
+          "subject": "feat(empirical): Q14 v2 byte-identical twin-world & open-probe synthesis suite (Gate 0 frozen)",
+          "timestamp": "2026-12-21T22:42:59Z"
+        },
+        {
+          "core_paths_touched": [
+            "empirical/TESTS.md",
+            "empirical/TESTS.zh.md"
+          ],
+          "downstream_retractions": [],
+          "has_receipt_signal": true,
+          "receipt_signals": [
+            "DE-30"
+          ],
+          "retraction_status": "WINDOW_OPEN",
+          "sha": "9790cac9be6b7b2bb2ac976c7ae52d8d0609d2ab",
+          "subject": "feat(alignment): zero-axiom OssCommitSplitV5Bridge & sync L5 ledgers",
+          "timestamp": "2026-12-21T22:43:12Z"
+        },
+        {
+          "core_paths_touched": [
+            "docs/LOOP.md",
+            "empirical/TESTS.md",
+            "empirical/TESTS.zh.md"
+          ],
+          "downstream_retractions": [],
+          "has_receipt_signal": true,
+          "receipt_signals": [
+            "DE-01",
+            "DE-06",
+            "DE-16",
+            "DE-17",
+            "DE-22",
+            "DE-25",
+            "DE-28",
+            "DE-31",
+            "DE-33",
+            "DE-34",
+            "DE-35",
+            "DE-36",
+            "DE-37",
+            "DE-38",
+            "DE-39",
+            "DE-40",
+            "ERRATUM",
+            "GeneralBundle",
+            "StatementReviewReceipt",
+            "bridges_ledger",
+            "cutover_verify",
+            "nanoda_bin"
+          ],
+          "retraction_status": "WINDOW_OPEN",
+          "sha": "bdad95422014a087fe215869594ed2d07ead0e1b",
+          "subject": "feat(empirical): add Git-native decision audit v1 and sync L10 ledger & empirical index",
+          "timestamp": "2026-12-21T22:46:06Z"
+        },
+        {
+          "core_paths_touched": [
+            "docs/LOOP.md",
+            "empirical/TESTS.md",
+            "empirical/TESTS.zh.md"
+          ],
+          "downstream_retractions": [],
+          "has_receipt_signal": true,
+          "receipt_signals": [
+            "DE-30",
+            "DE-31"
+          ],
+          "retraction_status": "WINDOW_OPEN",
+          "sha": "dbd54ec962644375a962ec4b2d169ddd20391607",
+          "subject": "docs(loop): sync L11 with merged de-playhouse v2, 3 red lines & Q6 honest defeat",
+          "timestamp": "2026-12-21T23:05:45Z"
+        },
+        {
+          "core_paths_touched": [
+            "docs/LOOP.md",
+            "empirical/TESTS.md",
+            "empirical/TESTS.zh.md"
+          ],
+          "downstream_retractions": [],
+          "has_receipt_signal": true,
+          "receipt_signals": [
+            "DE-30",
+            "DE-31"
+          ],
+          "retraction_status": "WINDOW_OPEN",
+          "sha": "0e78c18dad25fa76f1456b0b8c60729bef38dd24",
+          "subject": "feat(empirical): execute L11-EXTERNAL-LLM-V1 across 3 external LLM families ($2.48 / 14,580 calls)",
+          "timestamp": "2026-12-22T00:05:21Z"
+        },
+        {
+          "core_paths_touched": [
+            "docs/LOOP.md",
+            "empirical/TESTS.md",
+            "empirical/TESTS.zh.md"
+          ],
+          "downstream_retractions": [],
+          "has_receipt_signal": false,
+          "receipt_signals": [],
+          "retraction_status": "WINDOW_OPEN",
+          "sha": "8ff1d77915d118ca2bd404fed00bdc707200bb6d",
+          "subject": "feat(empirical): Q14 v2 Path A blinded subagent cohort results (416 runs, audited)",
+          "timestamp": "2026-12-22T00:27:12Z"
+        },
+        {
+          "core_paths_touched": [
+            "docs/LOOP.md",
+            "empirical/TESTS.md",
+            "empirical/TESTS.zh.md"
+          ],
+          "downstream_retractions": [],
+          "has_receipt_signal": true,
+          "receipt_signals": [
+            "DE-30",
+            "DE-31"
+          ],
+          "retraction_status": "WINDOW_OPEN",
+          "sha": "b323aeeb29a5cb434ce6972ee20a75811c68c2da",
+          "subject": "feat(empirical): execute Pack B v2 follow-up (MW fence, CoT B3, mixed B4; +$0.14 / total $2.62)",
+          "timestamp": "2026-12-22T04:22:07Z"
+        }
+      ],
+      "core_paths": [
+        "docs/LOOP.md",
+        "empirical/TESTS.md",
+        "empirical/TESTS.zh.md",
+        "formal/layers.toml"
+      ],
+      "denominator_n": 7,
+      "head_sha": "1e08e13fd8d4a9d68aa638efc615797dd1eddca4",
+      "head_timestamp": "2026-12-22T04:33:34Z",
+      "limits": [
+        "Git receipt-signal presence is not a semantic proof of correctness.",
+        "Zero out-of-git diary is required; audit covers only first-parent git history in the specified range.",
+        "Downstream retraction matching is heuristic over overlapping non-trivial paths, IDs, and SHAs; unmentioned retractions may be missed and coincidental token overlaps may flag false positives.",
+        "Commits with status WINDOW_OPEN have not yet completed the observation window and keep the upper retraction bound open."
+      ],
+      "range": "HEAD~60..HEAD",
+      "schema": "open-mirror-git-decision-audit/v1",
+      "verdict": "WEI",
+      "wall_bits": 1,
+      "walls": [
+        "YAN"
+      ],
+      "window_days": 14
+    },
+    "short": {
+      "bounds": {
+        "has_receipt_signal_count": 2,
+        "missing_signal_count": 1,
+        "receipt_coverage_bounds": [
+          "2/3",
+          "2/3"
+        ],
+        "retracted_count": 0,
+        "retraction_rate_bounds": [
+          "0/1",
+          "1/1"
+        ],
+        "unretracted_within_window_count": 0,
+        "window_open_count": 3
+      },
+      "commits": [
+        {
+          "core_paths_touched": [
+            "docs/LOOP.md",
+            "empirical/TESTS.md",
+            "empirical/TESTS.zh.md"
+          ],
+          "downstream_retractions": [],
+          "has_receipt_signal": true,
+          "receipt_signals": [
+            "DE-30",
+            "DE-31"
+          ],
+          "retraction_status": "WINDOW_OPEN",
+          "sha": "0e78c18dad25fa76f1456b0b8c60729bef38dd24",
+          "subject": "feat(empirical): execute L11-EXTERNAL-LLM-V1 across 3 external LLM families ($2.48 / 14,580 calls)",
+          "timestamp": "2026-12-22T00:05:21Z"
+        },
+        {
+          "core_paths_touched": [
+            "docs/LOOP.md",
+            "empirical/TESTS.md",
+            "empirical/TESTS.zh.md"
+          ],
+          "downstream_retractions": [],
+          "has_receipt_signal": false,
+          "receipt_signals": [],
+          "retraction_status": "WINDOW_OPEN",
+          "sha": "8ff1d77915d118ca2bd404fed00bdc707200bb6d",
+          "subject": "feat(empirical): Q14 v2 Path A blinded subagent cohort results (416 runs, audited)",
+          "timestamp": "2026-12-22T00:27:12Z"
+        },
+        {
+          "core_paths_touched": [
+            "docs/LOOP.md",
+            "empirical/TESTS.md",
+            "empirical/TESTS.zh.md"
+          ],
+          "downstream_retractions": [],
+          "has_receipt_signal": true,
+          "receipt_signals": [
+            "DE-30",
+            "DE-31"
+          ],
+          "retraction_status": "WINDOW_OPEN",
+          "sha": "b323aeeb29a5cb434ce6972ee20a75811c68c2da",
+          "subject": "feat(empirical): execute Pack B v2 follow-up (MW fence, CoT B3, mixed B4; +$0.14 / total $2.62)",
+          "timestamp": "2026-12-22T04:22:07Z"
+        }
+      ],
+      "core_paths": [
+        "docs/LOOP.md",
+        "empirical/TESTS.md",
+        "empirical/TESTS.zh.md",
+        "formal/layers.toml"
+      ],
+      "denominator_n": 3,
+      "head_sha": "1e08e13fd8d4a9d68aa638efc615797dd1eddca4",
+      "head_timestamp": "2026-12-22T04:33:34Z",
+      "limits": [
+        "Git receipt-signal presence is not a semantic proof of correctness.",
+        "Zero out-of-git diary is required; audit covers only first-parent git history in the specified range.",
+        "Downstream retraction matching is heuristic over overlapping non-trivial paths, IDs, and SHAs; unmentioned retractions may be missed and coincidental token overlaps may flag false positives.",
+        "Commits with status WINDOW_OPEN have not yet completed the observation window and keep the upper retraction bound open."
+      ],
+      "range": "HEAD~20..HEAD",
+      "schema": "open-mirror-git-decision-audit/v1",
+      "verdict": "WEI",
+      "wall_bits": 1,
+      "walls": [
+        "YAN"
+      ],
+      "window_days": 14
+    }
+  },
+  "human_ledgers_untouched": {
+    "all_zero_bytes": true,
+    "items": [
+      {
+        "bytes": 0,
+        "exists": true,
+        "path": "empirical/human/wen-mirror-pilot-v2/pilot_runs_ledger.jsonl",
+        "status": "CLEAN_ZERO_BYTES"
+      },
+      {
+        "bytes": 0,
+        "exists": true,
+        "path": "docs/design/nature-of-wen/prw_phi_ledger.jsonl",
+        "status": "CLEAN_ZERO_BYTES"
+      }
+    ]
+  },
+  "overall_status": "PASS",
+  "schema": "open-mirror-machine-check-log/v1",
+  "standing": "MACHINE_TELEMETRY_NOT_HUMAN_COGNITIVE_TRIAL"
+}
