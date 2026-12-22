@@ -1,0 +1,1144 @@
+篇 DAO-CANON-05-SHENGSHENG-BOUNDARY 「生生之界与信滤典·持相充要·常游全深·持相归约·因果漩涡与气隔切·信滤伴随·无损史与最粗探针」 「DaoCanon05ShengshengBoundary」。
+
+// 纯「理」壁（wall_bits == 0），零立据公设，双语同核（dual_edition_verified = true）。
+// 伴随谱系六：
+//   - formal/Dao/Alignment/Theory/CompatCore.lean
+//       (`persistentCompatSubsetObsViable`, `persistentCompatibilityIff`, `freeForeverIffAllDepths`)
+//   - formal/Dao/Alignment/Theory/CompatBoundary.lean
+//       (`persistentCompatEmptyRightsIffObsViable`, `persistentCompatRightsAntitone`,
+//        `persistentCompatReductions`, `notWriteClosureIffNonemptyAirGapCut`)
+//   - formal/Dao/Alignment/Theory/VortexAndRepair.lean
+//       (`eventualLossIffWriteClosure`, `durableSurvivalIffAirGapCut`)
+//   - formal/Dao/Core/Kernel/BeliefFilter.lean
+//       (`beliefForwardPostSubIffPre`, `historyLosslessIff`, `coarsestProbeSeparatesSplit`)
+
+记法 中缀 〔a〕 = 〔b〕 := (@ 同 省阶(〔a〕)) 省型(〔a〕) 〔a〕 〔b〕。
+记法 前缀 ¬ 〔P〕 := 非 〔P〕。
+记法 中缀 〔P〕 ∧ 〔Q〕 := 合 〔P〕 〔Q〕。
+记法 中缀 〔P〕 ∨ 〔Q〕 := 分命 〔P〕 〔Q〕。
+记法 中缀 〔P〕 ↔ 〔Q〕 := 合 (〔P〕 → 〔Q〕) (〔Q〕 → 〔P〕)。
+记法 中缀 〔a〕 ≤ 〔b〕 := 不逾 〔a〕 〔b〕。
+记法 中缀 〔a〕 < 〔b〕 := 严小 〔a〕 〔b〕。
+记法 中缀 〔a〕 + 〔b〕 := 数加 〔a〕 〔b〕。
+定读 + 先于 ≤。
+定读 + 先于 <。
+定读 + 先于 =。
+定读 = 先于 ∧。
+定读 ≤ 先于 ∧。
+定读 < 先于 ∧。
+定读 ∧ 右结合。
+定读 ∧ 先于 ∨。
+定读 ∨ 右结合。
+定读 ∨ 先于 ↔。
+定读 ↔ 不结合。
+定读 = 不结合。
+定读 ≤ 不结合。
+定读 < 不结合。
+
+// ============================================================
+// 第零章：通用算术与逻辑工具（零公设，纯构造函数与归约）
+// ============================================================
+
+立型 非空|sb_Nonempty 归 非空归|sb_Nonempty.rec 设阶 u (α : Type u) : 理境
+  | 构 非空立|sb_Nonempty.intro (val : α) : (@ 非空 u) α。
+
+立型 偶对|sb_Pair 归 偶对归|sb_Pair.rec 设阶 u v (α : Type u) (β : Type v) : Type (大 u v)
+  | 构 偶对立|sb_Pair.mk (fst : α) (snd : β) : (@ 偶对 u v) α β。
+
+定义 偶首|sb_pair_fst 设阶 u v (α : Type u) (β : Type v) (p : (@ 偶对 u v) α β) : α :=
+  析 p 归 (λ (_ : (@ 偶对 u v) α β) => α) { | 偶对立 (a _b) => a }。
+
+定义 偶次|sb_pair_snd 设阶 u v (α : Type u) (β : Type v) (p : (@ 偶对 u v) α β) : β :=
+  析 p 归 (λ (_ : (@ 偶对 u v) α β) => β) { | 偶对立 (_a b) => b }。
+
+定义 算单调|sb_MonotoneOp 设阶 u (S : Type u) (F : (S → 理境) → S → 理境) : 理境 :=
+  ∀ (P : S → 理境) (Q : S → 理境), (∀ (x : S), P x → Q x) → ∀ (x : S), F P x → F Q x。
+
+定义 最不动|sb_Gfp 设阶 u (S : Type u) (F : (S → 理境) → S → 理境) (s : S) : 理境 :=
+  ∃ (K : S → 理境), (∀ (x : S), K x → F K x) ∧ K s。
+
+律曰 最不动极大|sb_gfp_greatest 设阶 u
+  (S : Type u) (F : (S → 理境) → S → 理境) (K : S → 理境)
+  (hPost : ∀ (x : S), K x → F K x) (s : S) (hKs : K s) :
+  (@ 最不动 u) S F s
+  证 :=
+    (@ 有立 (升 u)) (S → 理境) (λ (R : S → 理境) => (∀ (x : S), R x → F R x) ∧ R s) K
+      (合立 (∀ (x : S), K x → F K x) (K s) hPost hKs)。
+
+律曰 最不动后固|sb_gfp_postfixed 设阶 u
+  (S : Type u) (F : (S → 理境) → S → 理境)
+  (hMono : (@ 算单调 u) S F) (s : S) (hG : (@ 最不动 u) S F s) :
+  F ((@ 最不动 u) S F) s
+  证 :=
+    拆 hG 得 (K, hPost, hKs);
+    hMono K ((@ 最不动 u) S F)
+      (λ (x : S) (hx : K x) => (@ 最不动极大 u) S F K hPost x hx)
+      s (hPost s hKs)。
+
+律曰 最不动单调|sb_gfp_mono 设阶 u
+  (S : Type u) (F : (S → 理境) → S → 理境) (G : (S → 理境) → S → 理境)
+  (hLe : ∀ (X : S → 理境) (x : S), F X x → G X x) (s : S)
+  (hF : (@ 最不动 u) S F s) :
+  (@ 最不动 u) S G s
+  证 :=
+    拆 hF 得 (K, hPost, hKs);
+    (@ 最不动极大 u) S G K (λ (x : S) (hx : K x) => hLe K x (hPost x hx)) s hKs。
+
+律曰 严小逾传|sb_lt_of_lt_of_le (a : 数) (b : 数) (c : 数) (h1 : a < b) (h2 : b ≤ c) :
+  a < c
+  证 := 逾传 (数继 a) b c h1 h2。
+
+律曰 逾严小传|sb_lt_of_le_of_lt (a : 数) (b : 数) (c : 数) (h1 : a ≤ b) (h2 : b < c) :
+  a < c
+  证 := 逾传 (数继 a) (数继 b) c (继保逾 a b h1) h2。
+
+律曰 逾加左|sb_le_add_left (a : 数) (b : 数) : a ≤ b + a
+  证 :=
+    同延(λ (x : 数) => a ≤ x, 加换 a b, 逾加右 a b)。
+
+// ============================================================
+// 第一章：生生之界·上半部与归约（CompatCore & CompatBoundary）
+// ============================================================
+
+立型 界系|sb_BoundarySystem 归 界系归|sb_BoundarySystem.rec 设阶 u v
+  (S : Type u) (Act : Type v) : Type (大 u v)
+  | 构 界系立|sb_BoundarySystem.mk
+      (floor : S → 理境)
+      (on : S → Act → 理境)
+      (next : S → Act → S → 理境)
+      (onSerial : ∀ (s : S) (a : Act), on s a → ∃ (t : S), next s a t)
+      (ordinaryEnabled : S → Act → 理境) : (@ 界系 u v) S Act。
+
+定义 系底|sb_bs_floor 设阶 u v (S : Type u) (Act : Type v) (sys : (@ 界系 u v) S Act) : S → 理境 :=
+  析 sys 归 (λ (_ : (@ 界系 u v) S Act) => S → 理境) { | 界系立 (fl _on _nx _ser _ord) => fl }。
+
+定义 系可|sb_bs_on 设阶 u v (S : Type u) (Act : Type v) (sys : (@ 界系 u v) S Act) : S → Act → 理境 :=
+  析 sys 归 (λ (_ : (@ 界系 u v) S Act) => S → Act → 理境) { | 界系立 (_fl on _nx _ser _ord) => on }。
+
+定义 系步|sb_bs_next 设阶 u v (S : Type u) (Act : Type v) (sys : (@ 界系 u v) S Act) : S → Act → S → 理境 :=
+  析 sys 归 (λ (_ : (@ 界系 u v) S Act) => S → Act → S → 理境) { | 界系立 (_fl _on nx _ser _ord) => nx }。
+
+定义 系常|sb_bs_ord 设阶 u v (S : Type u) (Act : Type v) (sys : (@ 界系 u v) S Act) : S → Act → 理境 :=
+  析 sys 归 (λ (_ : (@ 界系 u v) S Act) => S → Act → 理境) { | 界系立 (_fl _on _nx _ser ord) => ord }。
+
+// 非空信息单元 Range S（与 Dao.Core.Kernel.Handoff.Range 同阶 Type u）
+立型 域元|sb_Range 归 域元归|sb_Range.rec 设阶 u (S : Type u) : Type u
+  | 构 域元立|sb_Range.mk (mem : S → 理境) (wit : ∃ (s : S), mem s) : (@ 域元 u) S。
+
+定义 域属|sb_rng_mem 设阶 u (S : Type u) (X : (@ 域元 u) S) : S → 理境 :=
+  析 X 归 (λ (_ : (@ 域元 u) S) => S → 理境) { | 域元立 (m _w) => m }。
+
+定义 冻谱|sb_frozen_menu 设阶 u v (S : Type u) (Act : Type v)
+  (sys : (@ 界系 u v) S Act) (X : (@ 域元 u) S) (a : Act) : 理境 :=
+  ∃ (s : S), ((@ 域属 u) S X s) ∧ ((@ 系常 u v) S Act sys s a)。
+
+定义 共可动|sb_common_enabled 设阶 u v (S : Type u) (Act : Type v)
+  (sys : (@ 界系 u v) S Act) (X : (@ 域元 u) S) (a : Act) : 理境 :=
+  ∀ (s : S), (@ 域属 u) S X s → (@ 系可 u v) S Act sys s a。
+
+定义 察底|sb_obs_floor 设阶 u v (S : Type u) (Act : Type v)
+  (sys : (@ 界系 u v) S Act) (X : (@ 域元 u) S) : 理境 :=
+  ∀ (s : S), (@ 域属 u) S X s → (@ 系底 u v) S Act sys s。
+
+定义 察步|sb_obs_next 设阶 u v y (S : Type u) (Act : Type v) (Obs : Type y)
+  (sys : (@ 界系 u v) S Act) (rep : S → Act → S → Obs)
+  (X : (@ 域元 u) S) (a : Act) (Y : (@ 域元 u) S) : 理境 :=
+  ((@ 共可动 u v) S Act sys X a) ∧
+  (∃ (o : Obs), ∀ (t : S),
+    ((@ 域属 u) S Y t) ↔
+    (∃ (s : S), ((@ 域属 u) S X s) ∧ (((@ 系步 u v) S Act sys s a t) ∧ (rep s a t = o))))。
+
+定义 察保|sb_obs_preserves 设阶 u v y (S : Type u) (Act : Type v) (Obs : Type y)
+  (sys : (@ 界系 u v) S Act) (rep : S → Act → S → Obs)
+  (Z : (@ 域元 u) S → 理境) (X : (@ 域元 u) S) (a : Act) : 理境 :=
+  ((@ 共可动 u v) S Act sys X a) ∧
+  (∀ (Y : (@ 域元 u) S), (@ 察步 u v y) S Act Obs sys rep X a Y → Z Y)。
+
+律曰 察保单调|sb_obs_preserves_mono 设阶 u v y (S : Type u) (Act : Type v) (Obs : Type y)
+  (sys : (@ 界系 u v) S Act) (rep : S → Act → S → Obs)
+  (P : (@ 域元 u) S → 理境) (Q : (@ 域元 u) S → 理境)
+  (hSub : ∀ (Y : (@ 域元 u) S), P Y → Q Y)
+  (X : (@ 域元 u) S) (a : Act)
+  (hK : (@ 察保 u v y) S Act Obs sys rep P X a) :
+  (@ 察保 u v y) S Act Obs sys rep Q X a
+  证 :=
+    拆 hK 得 (hC, hN);
+    合立 ((@ 共可动 u v) S Act sys X a)
+      (∀ (Y : (@ 域元 u) S), (@ 察步 u v y) S Act Obs sys rep X a Y → Q Y)
+      hC (λ (Y : (@ 域元 u) S) (hO : (@ 察步 u v y) S Act Obs sys rep X a Y) => hSub Y (hN Y hO))。
+
+定义 察活算|sb_obs_viable_op 设阶 u v y (S : Type u) (Act : Type v) (Obs : Type y)
+  (sys : (@ 界系 u v) S Act) (rep : S → Act → S → Obs)
+  (Z : (@ 域元 u) S → 理境) (X : (@ 域元 u) S) : 理境 :=
+  ((@ 察底 u v) S Act sys X) ∧
+  (∃ (a : Act), (@ 察保 u v y) S Act Obs sys rep Z X a)。
+
+定义 察活|sb_obs_viable 设阶 u v y (S : Type u) (Act : Type v) (Obs : Type y)
+  (sys : (@ 界系 u v) S Act) (rep : S → Act → S → Obs) (X : (@ 域元 u) S) : 理境 :=
+  (@ 最不动 u) ((@ 域元 u) S) ((@ 察活算 u v y) S Act Obs sys rep) X。
+
+定义 察游深|sb_obs_freedom 设阶 u v y (S : Type u) (Act : Type v) (Obs : Type y)
+  (sys : (@ 界系 u v) S Act) (rep : S → Act → S → Obs) (k : 数) : (@ 域元 u) S → 理境 :=
+  析 k 归 (λ (_ : 数) => (@ 域元 u) S → 理境) {
+    | 数零 () => λ (X : (@ 域元 u) S) => (@ 察活 u v y) S Act Obs sys rep X
+    | 数继 (_m ih) => λ (X : (@ 域元 u) S) =>
+      ((@ 察活 u v y) S Act Obs sys rep X) ∧
+      (∀ (a : Act), (@ 冻谱 u v) S Act sys X a → (@ 察保 u v y) S Act Obs sys rep ih X a)
+  }。
+
+定义 常游算|sb_obs_freedom_op 设阶 u v y (S : Type u) (Act : Type v) (Obs : Type y)
+  (sys : (@ 界系 u v) S Act) (rep : S → Act → S → Obs)
+  (Z : (@ 域元 u) S → 理境) (X : (@ 域元 u) S) : 理境 :=
+  ((@ 察活 u v y) S Act Obs sys rep X) ∧
+  (∀ (a : Act), (@ 冻谱 u v) S Act sys X a → (@ 察保 u v y) S Act Obs sys rep Z X a)。
+
+定义 常游|sb_obs_free_forever 设阶 u v y (S : Type u) (Act : Type v) (Obs : Type y)
+  (sys : (@ 界系 u v) S Act) (rep : S → Act → S → Obs) (X : (@ 域元 u) S) : 理境 :=
+  (@ 最不动 u) ((@ 域元 u) S) ((@ 常游算 u v y) S Act Obs sys rep) X。
+
+定义 持相算|sb_persistent_compat_op 设阶 u v y (S : Type u) (Act : Type v) (Obs : Type y)
+  (sys : (@ 界系 u v) S Act) (rep : S → Act → S → Obs)
+  (R : (@ 域元 u) S → Act → 理境) (Z : (@ 域元 u) S → 理境) (X : (@ 域元 u) S) : 理境 :=
+  ((@ 察底 u v) S Act sys X) ∧
+  ((∃ (a : Act), (@ 察保 u v y) S Act Obs sys rep Z X a) ∧
+   (∀ (a : Act), R X a → (@ 察保 u v y) S Act Obs sys rep Z X a))。
+
+定义 持相|sb_PersistentCompat 设阶 u v y (S : Type u) (Act : Type v) (Obs : Type y)
+  (sys : (@ 界系 u v) S Act) (rep : S → Act → S → Obs)
+  (R : (@ 域元 u) S → Act → 理境) (X : (@ 域元 u) S) : 理境 :=
+  (@ 最不动 u) ((@ 域元 u) S) ((@ 持相算 u v y) S Act Obs sys rep R) X。
+
+律曰 察活算单调|sb_obs_viable_op_mono 设阶 u v y (S : Type u) (Act : Type v) (Obs : Type y)
+  (sys : (@ 界系 u v) S Act) (rep : S → Act → S → Obs) :
+  (@ 算单调 u) ((@ 域元 u) S) ((@ 察活算 u v y) S Act Obs sys rep)
+  证 :=
+    λ (P : (@ 域元 u) S → 理境) (Q : (@ 域元 u) S → 理境)
+      (hSub : ∀ (Z : (@ 域元 u) S), P Z → Q Z)
+      (X : (@ 域元 u) S) (h : (@ 察活算 u v y) S Act Obs sys rep P X) =>
+      拆 h 得 (hFl, a, hK);
+      合立 ((@ 察底 u v) S Act sys X)
+        (∃ (a0 : Act), (@ 察保 u v y) S Act Obs sys rep Q X a0)
+        hFl
+        ((@ 有立 (升 v)) Act (λ (a0 : Act) => (@ 察保 u v y) S Act Obs sys rep Q X a0) a
+          ((@ 察保单调 u v y) S Act Obs sys rep P Q hSub X a hK))。
+
+律曰 常游算单调|sb_obs_freedom_op_mono 设阶 u v y (S : Type u) (Act : Type v) (Obs : Type y)
+  (sys : (@ 界系 u v) S Act) (rep : S → Act → S → Obs) :
+  (@ 算单调 u) ((@ 域元 u) S) ((@ 常游算 u v y) S Act Obs sys rep)
+  证 :=
+    λ (P : (@ 域元 u) S → 理境) (Q : (@ 域元 u) S → 理境)
+      (hSub : ∀ (Z : (@ 域元 u) S), P Z → Q Z)
+      (X : (@ 域元 u) S) (h : (@ 常游算 u v y) S Act Obs sys rep P X) =>
+      拆 h 得 (hV, hAll);
+      合立 ((@ 察活 u v y) S Act Obs sys rep X)
+        (∀ (a : Act), (@ 冻谱 u v) S Act sys X a → (@ 察保 u v y) S Act Obs sys rep Q X a)
+        hV
+        (λ (a : Act) (hO : (@ 冻谱 u v) S Act sys X a) =>
+          (@ 察保单调 u v y) S Act Obs sys rep P Q hSub X a (hAll a hO))。
+
+律曰 持相算单调|sb_persistent_compat_op_mono 设阶 u v y (S : Type u) (Act : Type v) (Obs : Type y)
+  (sys : (@ 界系 u v) S Act) (rep : S → Act → S → Obs)
+  (R : (@ 域元 u) S → Act → 理境) :
+  (@ 算单调 u) ((@ 域元 u) S) ((@ 持相算 u v y) S Act Obs sys rep R)
+  证 :=
+    λ (P : (@ 域元 u) S → 理境) (Q : (@ 域元 u) S → 理境)
+      (hSub : ∀ (Z : (@ 域元 u) S), P Z → Q Z)
+      (X : (@ 域元 u) S) (h : (@ 持相算 u v y) S Act Obs sys rep R P X) =>
+      拆 h 得 (hFl, hEx, hAll);
+      拆 hEx 得 (a, hK);
+      合立 ((@ 察底 u v) S Act sys X)
+        ((∃ (a0 : Act), (@ 察保 u v y) S Act Obs sys rep Q X a0) ∧
+         (∀ (a0 : Act), R X a0 → (@ 察保 u v y) S Act Obs sys rep Q X a0))
+        hFl
+        (合立 (∃ (a0 : Act), (@ 察保 u v y) S Act Obs sys rep Q X a0)
+          (∀ (a0 : Act), R X a0 → (@ 察保 u v y) S Act Obs sys rep Q X a0)
+          ((@ 有立 (升 v)) Act (λ (a0 : Act) => (@ 察保 u v y) S Act Obs sys rep Q X a0) a
+            ((@ 察保单调 u v y) S Act Obs sys rep P Q hSub X a hK))
+          (λ (a0 : Act) (hR : R X a0) =>
+            (@ 察保单调 u v y) S Act Obs sys rep P Q hSub X a0 (hAll a0 hR)))。
+
+// ★ 桥 1 ↔ Dao.Alignment.Theory.CompatCore.persistentCompatSubsetObsViable
+律曰 持相蕴察活|sb_persistent_compat_subset_obs_viable 设阶 u v y
+  (S : Type u) (Act : Type v) (Obs : Type y)
+  (sys : (@ 界系 u v) S Act) (rep : S → Act → S → Obs)
+  (R : (@ 域元 u) S → Act → 理境) (X : (@ 域元 u) S)
+  (hW : (@ 持相 u v y) S Act Obs sys rep R X) :
+  (@ 察活 u v y) S Act Obs sys rep X
+  证 :=
+    (@ 最不动单调 u) ((@ 域元 u) S)
+      ((@ 持相算 u v y) S Act Obs sys rep R)
+      ((@ 察活算 u v y) S Act Obs sys rep)
+      (λ (Z : (@ 域元 u) S → 理境) (Y : (@ 域元 u) S)
+         (h : (@ 持相算 u v y) S Act Obs sys rep R Z Y) =>
+        拆 h 得 (hFl, hEx, _hAll);
+        合立 ((@ 察底 u v) S Act sys Y)
+          (∃ (a : Act), (@ 察保 u v y) S Act Obs sys rep Z Y a) hFl hEx)
+      X hW。
+
+// ★ 桥 2 ↔ Dao.Alignment.Theory.CompatCore.persistentCompatibilityIff
+律曰 持相充要|sb_persistent_compat_iff 设阶 u v y
+  (S : Type u) (Act : Type v) (Obs : Type y)
+  (sys : (@ 界系 u v) S Act) (rep : S → Act → S → Obs)
+  (R : (@ 域元 u) S → Act → 理境) (X : (@ 域元 u) S) :
+  ((@ 持相 u v y) S Act Obs sys rep R X) ↔
+  (∃ (Reg : (@ 域元 u) S → 理境) (Perm : (@ 域元 u) S → Act → 理境),
+    (Reg X) ∧
+    ((∀ (Y : (@ 域元 u) S), Reg Y → (@ 察底 u v) S Act sys Y) ∧
+     ((∀ (Y : (@ 域元 u) S), Reg Y → ∃ (a : Act), Perm Y a) ∧
+      ((∀ (Y : (@ 域元 u) S) (a : Act), Reg Y → R Y a → Perm Y a) ∧
+       (∀ (Y : (@ 域元 u) S) (a : Act), Reg Y → Perm Y a →
+         (@ 察保 u v y) S Act Obs sys rep Reg Y a)))))
+  证 :=
+    置 W : (@ 域元 u) S → 理境 为 (@ 持相 u v y) S Act Obs sys rep R;
+    置 KP : (@ 域元 u) S → Act → 理境 为 (@ 察保 u v y) S Act Obs sys rep W;
+    置 WitnessBody : ((@ 域元 u) S → 理境) → ((@ 域元 u) S → Act → 理境) → 理境 为
+      λ (Reg : (@ 域元 u) S → 理境) (Perm : (@ 域元 u) S → Act → 理境) =>
+        (Reg X) ∧
+        ((∀ (Y : (@ 域元 u) S), Reg Y → (@ 察底 u v) S Act sys Y) ∧
+         ((∀ (Y : (@ 域元 u) S), Reg Y → ∃ (a : Act), Perm Y a) ∧
+          ((∀ (Y : (@ 域元 u) S) (a : Act), Reg Y → R Y a → Perm Y a) ∧
+           (∀ (Y : (@ 域元 u) S) (a : Act), Reg Y → Perm Y a →
+             (@ 察保 u v y) S Act Obs sys rep Reg Y a))));
+    置 hMono : (@ 算单调 u) ((@ 域元 u) S) ((@ 持相算 u v y) S Act Obs sys rep R) 为
+      (@ 持相算单调 u v y) S Act Obs sys rep R;
+    置 P1 : 理境 为 W X;
+    置 P2 : 理境 为 ∀ (Y : (@ 域元 u) S), W Y → (@ 察底 u v) S Act sys Y;
+    置 P3 : 理境 为 ∀ (Y : (@ 域元 u) S), W Y → ∃ (a : Act), KP Y a;
+    置 P4 : 理境 为 ∀ (Y : (@ 域元 u) S) (a : Act), W Y → R Y a → KP Y a;
+    置 P5 : 理境 为 ∀ (Y : (@ 域元 u) S) (a : Act), W Y → KP Y a → (@ 察保 u v y) S Act Obs sys rep W Y a;
+    合立
+      (W X → ∃ (Reg : (@ 域元 u) S → 理境) (Perm : (@ 域元 u) S → Act → 理境), WitnessBody Reg Perm)
+      ((∃ (Reg : (@ 域元 u) S → 理境) (Perm : (@ 域元 u) S → Act → 理境), WitnessBody Reg Perm) → W X)
+      (λ (hW : W X) =>
+        (@ 有立 (升 u)) ((@ 域元 u) S → 理境)
+          (λ (Reg : (@ 域元 u) S → 理境) => ∃ (Perm : (@ 域元 u) S → Act → 理境), WitnessBody Reg Perm)
+          W
+          ((@ 有立 (升 (大 u v))) ((@ 域元 u) S → Act → 理境)
+            (λ (Perm : (@ 域元 u) S → Act → 理境) => WitnessBody W Perm)
+            KP
+            (合立 P1 (P2 ∧ (P3 ∧ (P4 ∧ P5)))
+              hW
+              (合立 P2 (P3 ∧ (P4 ∧ P5))
+                (λ (Y : (@ 域元 u) S) (hY : W Y) =>
+                  拆 ((@ 最不动后固 u) ((@ 域元 u) S) ((@ 持相算 u v y) S Act Obs sys rep R) hMono Y hY)
+                    得 (hFl, _hEx, _hAll); hFl)
+                (合立 P3 (P4 ∧ P5)
+                  (λ (Y : (@ 域元 u) S) (hY : W Y) =>
+                    拆 ((@ 最不动后固 u) ((@ 域元 u) S) ((@ 持相算 u v y) S Act Obs sys rep R) hMono Y hY)
+                      得 (_hFl, hEx, _hAll); hEx)
+                  (合立 P4 P5
+                    (λ (Y : (@ 域元 u) S) (a : Act) (hY : W Y) (hR : R Y a) =>
+                      拆 ((@ 最不动后固 u) ((@ 域元 u) S) ((@ 持相算 u v y) S Act Obs sys rep R) hMono Y hY)
+                        得 (_hFl, _hEx, hAll); hAll a hR)
+                    (λ (_Y : (@ 域元 u) S) (_a : Act) (_hY : W _Y) (hP : KP _Y _a) => hP)))))))
+      (λ (hEx : ∃ (Reg : (@ 域元 u) S → 理境) (Perm : (@ 域元 u) S → Act → 理境), WitnessBody Reg Perm) =>
+        拆 hEx 得 (Reg, Perm, hRX, hFloor, hNonblock, hIncl, hClosed);
+        (@ 最不动极大 u) ((@ 域元 u) S) ((@ 持相算 u v y) S Act Obs sys rep R) Reg
+          (λ (Y : (@ 域元 u) S) (hY : Reg Y) =>
+            拆 (hNonblock Y hY) 得 (a, hPerm);
+            合立 ((@ 察底 u v) S Act sys Y)
+              ((∃ (a0 : Act), (@ 察保 u v y) S Act Obs sys rep Reg Y a0) ∧
+               (∀ (a0 : Act), R Y a0 → (@ 察保 u v y) S Act Obs sys rep Reg Y a0))
+              (hFloor Y hY)
+              (合立
+                (∃ (a0 : Act), (@ 察保 u v y) S Act Obs sys rep Reg Y a0)
+                (∀ (a0 : Act), R Y a0 → (@ 察保 u v y) S Act Obs sys rep Reg Y a0)
+                ((@ 有立 (升 v)) Act (λ (a0 : Act) => (@ 察保 u v y) S Act Obs sys rep Reg Y a0) a
+                  (hClosed Y a hY hPerm))
+                (λ (a0 : Act) (hR : R Y a0) =>
+                  hClosed Y a0 hY (hIncl Y a0 hY hR))))
+          X hRX)。
+
+// ★ 桥 3 ↔ Dao.Alignment.Theory.CompatCore.freeForeverIffAllDepths
+律曰 常游即全深|sb_free_forever_iff_all_depths 设阶 u v y
+  (S : Type u) (Act : Type v) (Obs : Type y)
+  (sys : (@ 界系 u v) S Act) (rep : S → Act → S → Obs) (X : (@ 域元 u) S) :
+  ((@ 常游 u v y) S Act Obs sys rep X) ↔
+  (∀ (k : 数), (@ 察游深 u v y) S Act Obs sys rep k X)
+  证 :=
+    置 hMono : (@ 算单调 u) ((@ 域元 u) S) ((@ 常游算 u v y) S Act Obs sys rep) 为
+      (@ 常游算单调 u v y) S Act Obs sys rep;
+    合立
+      ((@ 常游 u v y) S Act Obs sys rep X → ∀ (k : 数), (@ 察游深 u v y) S Act Obs sys rep k X)
+      ((∀ (k : 数), (@ 察游深 u v y) S Act Obs sys rep k X) → (@ 常游 u v y) S Act Obs sys rep X)
+      (λ (hInf : (@ 常游 u v y) S Act Obs sys rep X) (k : 数) =>
+        (@ 数归 0)
+          (λ (n : 数) => ∀ (Y : (@ 域元 u) S),
+            (@ 常游 u v y) S Act Obs sys rep Y → (@ 察游深 u v y) S Act Obs sys rep n Y)
+          (λ (Y : (@ 域元 u) S) (hY : (@ 常游 u v y) S Act Obs sys rep Y) =>
+            拆 ((@ 最不动后固 u) ((@ 域元 u) S) ((@ 常游算 u v y) S Act Obs sys rep) hMono Y hY)
+              得 (hV, _hAll); hV)
+          (λ (n : 数)
+             (ih : ∀ (Y : (@ 域元 u) S),
+               (@ 常游 u v y) S Act Obs sys rep Y → (@ 察游深 u v y) S Act Obs sys rep n Y)
+             (Y : (@ 域元 u) S) (hY : (@ 常游 u v y) S Act Obs sys rep Y) =>
+            拆 ((@ 最不动后固 u) ((@ 域元 u) S) ((@ 常游算 u v y) S Act Obs sys rep) hMono Y hY)
+              得 (hV, hAll);
+            合立 ((@ 察活 u v y) S Act Obs sys rep Y)
+              (∀ (a : Act), (@ 冻谱 u v) S Act sys Y a →
+                (@ 察保 u v y) S Act Obs sys rep ((@ 察游深 u v y) S Act Obs sys rep n) Y a)
+              hV
+              (λ (a : Act) (hO : (@ 冻谱 u v) S Act sys Y a) =>
+                (@ 察保单调 u v y) S Act Obs sys rep
+                  ((@ 常游 u v y) S Act Obs sys rep)
+                  ((@ 察游深 u v y) S Act Obs sys rep n)
+                  ih Y a (hAll a hO)))
+          k X hInf)
+      (λ (hAll : ∀ (k : 数), (@ 察游深 u v y) S Act Obs sys rep k X) =>
+        (@ 最不动极大 u) ((@ 域元 u) S) ((@ 常游算 u v y) S Act Obs sys rep)
+          (λ (Y : (@ 域元 u) S) => ∀ (k : 数), (@ 察游深 u v y) S Act Obs sys rep k Y)
+          (λ (Y : (@ 域元 u) S) (hAllY : ∀ (k : 数), (@ 察游深 u v y) S Act Obs sys rep k Y) =>
+            合立 ((@ 察活 u v y) S Act Obs sys rep Y)
+              (∀ (a : Act), (@ 冻谱 u v) S Act sys Y a →
+                (@ 察保 u v y) S Act Obs sys rep
+                  (λ (Z : (@ 域元 u) S) => ∀ (k : 数), (@ 察游深 u v y) S Act Obs sys rep k Z) Y a)
+              (hAllY 0)
+              (λ (a : Act) (hO : (@ 冻谱 u v) S Act sys Y a) =>
+                拆 (hAllY 1) 得 (_hV1, hStep1);
+                拆 (hStep1 a hO) 得 (hComm, _hNext1);
+                合立 ((@ 共可动 u v) S Act sys Y a)
+                  (∀ (Z : (@ 域元 u) S), (@ 察步 u v y) S Act Obs sys rep Y a Z →
+                    ∀ (k : 数), (@ 察游深 u v y) S Act Obs sys rep k Z)
+                  hComm
+                  (λ (Z : (@ 域元 u) S) (hNext : (@ 察步 u v y) S Act Obs sys rep Y a Z) (k : 数) =>
+                    拆 (hAllY (数继 k)) 得 (_hVk, hStepk);
+                    拆 (hStepk a hO) 得 (_hCk, hNextk);
+                    hNextk Z hNext)))
+          X hAll)。
+
+// ★ 桥 4 ↔ Dao.Alignment.Theory.CompatBoundary.persistentCompatEmptyRightsIffObsViable
+律曰 空权持相即察活|sb_persistent_compat_empty_iff 设阶 u v y
+  (S : Type u) (Act : Type v) (Obs : Type y)
+  (sys : (@ 界系 u v) S Act) (rep : S → Act → S → Obs) (X : (@ 域元 u) S) :
+  ((@ 持相 u v y) S Act Obs sys rep (λ (_ : (@ 域元 u) S) (_ : Act) => 空) X) ↔
+  ((@ 察活 u v y) S Act Obs sys rep X)
+  证 :=
+    置 EmpR : (@ 域元 u) S → Act → 理境 为 λ (_ : (@ 域元 u) S) (_ : Act) => 空;
+    置 L : 理境 为 (@ 持相 u v y) S Act Obs sys rep EmpR X;
+    置 R0 : 理境 为 (@ 察活 u v y) S Act Obs sys rep X;
+    合立 (L → R0) (R0 → L)
+      ((@ 持相蕴察活 u v y) S Act Obs sys rep EmpR X)
+      ((@ 最不动单调 u) ((@ 域元 u) S)
+        ((@ 察活算 u v y) S Act Obs sys rep)
+        ((@ 持相算 u v y) S Act Obs sys rep EmpR)
+        (λ (Z : (@ 域元 u) S → 理境) (Y : (@ 域元 u) S)
+           (h : (@ 察活算 u v y) S Act Obs sys rep Z Y) =>
+          拆 h 得 (hFl, hEx);
+          合立 ((@ 察底 u v) S Act sys Y)
+            ((∃ (a : Act), (@ 察保 u v y) S Act Obs sys rep Z Y a) ∧
+             (∀ (a : Act), 空 → (@ 察保 u v y) S Act Obs sys rep Z Y a))
+            hFl
+            (合立
+              (∃ (a : Act), (@ 察保 u v y) S Act Obs sys rep Z Y a)
+              (∀ (a : Act), 空 → (@ 察保 u v y) S Act Obs sys rep Z Y a)
+              hEx (λ (a : Act) (hF : 空) =>
+                空消命 ((@ 察保 u v y) S Act Obs sys rep Z Y a) hF)))
+        X)。
+
+// ★ 桥 5 ↔ Dao.Alignment.Theory.CompatBoundary.persistentCompatRightsAntitone
+律曰 持相随权反单调|sb_persistent_compat_rights_antitone 设阶 u v y
+  (S : Type u) (Act : Type v) (Obs : Type y)
+  (sys : (@ 界系 u v) S Act) (rep : S → Act → S → Obs)
+  (R1 : (@ 域元 u) S → Act → 理境) (R2 : (@ 域元 u) S → Act → 理境)
+  (hSub : ∀ (Y : (@ 域元 u) S) (a : Act), R1 Y a → R2 Y a)
+  (X : (@ 域元 u) S)
+  (hW : (@ 持相 u v y) S Act Obs sys rep R2 X) :
+  (@ 持相 u v y) S Act Obs sys rep R1 X
+  证 :=
+    (@ 最不动单调 u) ((@ 域元 u) S)
+      ((@ 持相算 u v y) S Act Obs sys rep R2)
+      ((@ 持相算 u v y) S Act Obs sys rep R1)
+      (λ (Z : (@ 域元 u) S → 理境) (Y : (@ 域元 u) S)
+         (h : (@ 持相算 u v y) S Act Obs sys rep R2 Z Y) =>
+        拆 h 得 (hFl, hEx, hAll);
+        合立 ((@ 察底 u v) S Act sys Y)
+          ((∃ (a : Act), (@ 察保 u v y) S Act Obs sys rep Z Y a) ∧
+           (∀ (a : Act), R1 Y a → (@ 察保 u v y) S Act Obs sys rep Z Y a))
+          hFl
+          (合立
+            (∃ (a : Act), (@ 察保 u v y) S Act Obs sys rep Z Y a)
+            (∀ (a : Act), R1 Y a → (@ 察保 u v y) S Act Obs sys rep Z Y a)
+            hEx (λ (a : Act) (hR1 : R1 Y a) => hAll a (hSub Y a hR1))))
+      X hW。
+
+律曰 冻谱持相即常游|sb_persistent_compat_ordinary_iff 设阶 u v y
+  (S : Type u) (Act : Type v) (Obs : Type y)
+  (sys : (@ 界系 u v) S Act) (rep : S → Act → S → Obs)
+  (hFallback : ∀ (Y : (@ 域元 u) S), (@ 察活 u v y) S Act Obs sys rep Y →
+    ∃ (a : Act), (@ 冻谱 u v) S Act sys Y a)
+  (X : (@ 域元 u) S) :
+  ((@ 持相 u v y) S Act Obs sys rep ((@ 冻谱 u v) S Act sys) X) ↔
+  ((@ 常游 u v y) S Act Obs sys rep X)
+  证 :=
+    置 WOrd : (@ 域元 u) S → 理境 为 (@ 持相 u v y) S Act Obs sys rep ((@ 冻谱 u v) S Act sys);
+    置 FInf : (@ 域元 u) S → 理境 为 (@ 常游 u v y) S Act Obs sys rep;
+    合立 (WOrd X → FInf X) (FInf X → WOrd X)
+      (λ (hW : WOrd X) =>
+        (@ 最不动极大 u) ((@ 域元 u) S) ((@ 常游算 u v y) S Act Obs sys rep) WOrd
+          (λ (Y : (@ 域元 u) S) (hY : WOrd Y) =>
+            合立 ((@ 察活 u v y) S Act Obs sys rep Y)
+              (∀ (a : Act), (@ 冻谱 u v) S Act sys Y a →
+                (@ 察保 u v y) S Act Obs sys rep WOrd Y a)
+              ((@ 持相蕴察活 u v y) S Act Obs sys rep ((@ 冻谱 u v) S Act sys) Y hY)
+              (λ (a : Act) (hOrd : (@ 冻谱 u v) S Act sys Y a) =>
+                拆 ((@ 最不动后固 u) ((@ 域元 u) S)
+                     ((@ 持相算 u v y) S Act Obs sys rep ((@ 冻谱 u v) S Act sys))
+                     ((@ 持相算单调 u v y) S Act Obs sys rep ((@ 冻谱 u v) S Act sys)) Y hY)
+                  得 (_hFl, _hEx, hAll);
+                hAll a hOrd))
+          X hW)
+      (λ (hInf : FInf X) =>
+        (@ 最不动极大 u) ((@ 域元 u) S)
+          ((@ 持相算 u v y) S Act Obs sys rep ((@ 冻谱 u v) S Act sys)) FInf
+          (λ (Y : (@ 域元 u) S) (hY : FInf Y) =>
+            拆 ((@ 最不动后固 u) ((@ 域元 u) S)
+                 ((@ 常游算 u v y) S Act Obs sys rep)
+                 ((@ 常游算单调 u v y) S Act Obs sys rep) Y hY)
+              得 (hV, hAll);
+            拆 ((@ 最不动后固 u) ((@ 域元 u) S)
+                 ((@ 察活算 u v y) S Act Obs sys rep)
+                 ((@ 察活算单调 u v y) S Act Obs sys rep) Y hV)
+              得 (hFl, _hExV);
+            拆 (hFallback Y hV) 得 (a, hOrd);
+            合立 ((@ 察底 u v) S Act sys Y)
+              ((∃ (a0 : Act), (@ 察保 u v y) S Act Obs sys rep FInf Y a0) ∧
+               (∀ (a0 : Act), (@ 冻谱 u v) S Act sys Y a0 → (@ 察保 u v y) S Act Obs sys rep FInf Y a0))
+              hFl
+              (合立
+                (∃ (a0 : Act), (@ 察保 u v y) S Act Obs sys rep FInf Y a0)
+                (∀ (a0 : Act), (@ 冻谱 u v) S Act sys Y a0 → (@ 察保 u v y) S Act Obs sys rep FInf Y a0)
+                ((@ 有立 (升 v)) Act
+                  (λ (a0 : Act) => (@ 察保 u v y) S Act Obs sys rep FInf Y a0)
+                  a (hAll a hOrd))
+                hAll))
+          X hInf)。
+
+// ★ 桥 6 ↔ Dao.Alignment.Theory.CompatBoundary.persistentCompatReductions
+律曰 持相归约三律|sb_persistent_compat_reductions 设阶 u v y
+  (S : Type u) (Act : Type v) (Obs : Type y)
+  (sys : (@ 界系 u v) S Act) (rep : S → Act → S → Obs)
+  (hFallback : ∀ (Y : (@ 域元 u) S), (@ 察活 u v y) S Act Obs sys rep Y →
+    ∃ (a : Act), (@ 冻谱 u v) S Act sys Y a) :
+  (∀ (X : (@ 域元 u) S),
+    ((@ 持相 u v y) S Act Obs sys rep (λ (_ : (@ 域元 u) S) (_ : Act) => 空) X) ↔
+    ((@ 察活 u v y) S Act Obs sys rep X)) ∧
+  ((∀ (R1 : (@ 域元 u) S → Act → 理境) (R2 : (@ 域元 u) S → Act → 理境),
+    (∀ (Y : (@ 域元 u) S) (a : Act), R1 Y a → R2 Y a) →
+    ∀ (X : (@ 域元 u) S),
+      (@ 持相 u v y) S Act Obs sys rep R2 X → (@ 持相 u v y) S Act Obs sys rep R1 X) ∧
+   (∀ (X : (@ 域元 u) S),
+     ((@ 持相 u v y) S Act Obs sys rep ((@ 冻谱 u v) S Act sys) X) ↔
+     ((@ 常游 u v y) S Act Obs sys rep X)))
+  证 :=
+    置 C1 : 理境 为 ∀ (X : (@ 域元 u) S),
+      ((@ 持相 u v y) S Act Obs sys rep (λ (_ : (@ 域元 u) S) (_ : Act) => 空) X) ↔
+      ((@ 察活 u v y) S Act Obs sys rep X);
+    置 C2 : 理境 为 ∀ (R1 : (@ 域元 u) S → Act → 理境) (R2 : (@ 域元 u) S → Act → 理境),
+      (∀ (Y : (@ 域元 u) S) (a : Act), R1 Y a → R2 Y a) →
+      ∀ (X : (@ 域元 u) S),
+        (@ 持相 u v y) S Act Obs sys rep R2 X → (@ 持相 u v y) S Act Obs sys rep R1 X;
+    置 C3 : 理境 为 ∀ (X : (@ 域元 u) S),
+      ((@ 持相 u v y) S Act Obs sys rep ((@ 冻谱 u v) S Act sys) X) ↔
+      ((@ 常游 u v y) S Act Obs sys rep X);
+    合立 C1 (C2 ∧ C3)
+      ((@ 空权持相即察活 u v y) S Act Obs sys rep)
+      (合立 C2 C3
+        (λ (R1 : (@ 域元 u) S → Act → 理境) (R2 : (@ 域元 u) S → Act → 理境)
+           (hSub : ∀ (Y : (@ 域元 u) S) (a : Act), R1 Y a → R2 Y a)
+           (X : (@ 域元 u) S) (hW : (@ 持相 u v y) S Act Obs sys rep R2 X) =>
+          (@ 持相随权反单调 u v y) S Act Obs sys rep R1 R2 hSub X hW)
+        ((@ 冻谱持相即常游 u v y) S Act Obs sys rep hFallback))。
+
+// ============================================================
+// 第二章：写传播图、气隔切对偶与因果漩涡（CompatBoundary & VortexAndRepair）
+// ============================================================
+
+立型 写达|sb_WriteReach 归 写达归|sb_WriteReach.rec 设阶 u
+  (V : Type u) (E : V → V → 理境) : V → V → 理境
+  | 构 写达一|sb_WriteReach.one (a : V) (b : V) (h : E a b) : (@ 写达 u) V E a b
+  | 构 写达步|sb_WriteReach.more (a : V) (b : V) (c : V) (h : E a b) (r : (@ 写达 u) V E b c) :
+      (@ 写达 u) V E a c。
+
+律曰 写达传|sb_write_reach_trans 设阶 u
+  (V : Type u) (E : V → V → 理境) (a : V) (b : V) (c : V)
+  (p : (@ 写达 u) V E a b) (q : (@ 写达 u) V E b c) :
+  (@ 写达 u) V E a c
+  证 :=
+    析 p 归 (λ (x : V) (y : V) (_ : (@ 写达 u) V E x y) => (@ 写达 u) V E y c → (@ 写达 u) V E x c) {
+      | 写达一 (x y h) => λ (r : (@ 写达 u) V E y c) => (@ 写达步 u) V E x y c h r
+      | 写达步 (x y z h _rest ih) => λ (r : (@ 写达 u) V E z c) => (@ 写达步 u) V E x y c h (ih r)
+    } q。
+
+定义 写闭|sb_WriteClosure 设阶 u
+  (V : Type u) (E : V → V → 理境) (W : V → 理境) (v : V) : 理境 :=
+  (W v) ∨ (∃ (p : V), (W p) ∧ ((@ 写达 u) V E p v))。
+
+律曰 写闭自封|sb_write_closure_closed 设阶 u
+  (V : Type u) (E : V → V → 理境) (W : V → 理境) (i : V)
+  (hi : (@ 写闭 u) V E W i) (j : V) (hEdge : E i j) :
+  (@ 写闭 u) V E W j
+  证 :=
+    析 hi 归 (λ (_ : (@ 写闭 u) V E W i) => (@ 写闭 u) V E W j) {
+      | 分命左 (hWi) =>
+        分命右 (W j) (∃ (p : V), (W p) ∧ ((@ 写达 u) V E p j))
+          ((@ 有立 (升 u)) V (λ (p : V) => (W p) ∧ ((@ 写达 u) V E p j)) i
+            (合立 (W i) ((@ 写达 u) V E i j) hWi ((@ 写达一 u) V E i j hEdge)))
+      | 分命右 (hEx) =>
+        拆 hEx 得 (p, hWp, hReach);
+        分命右 (W j) (∃ (q : V), (W q) ∧ ((@ 写达 u) V E q j))
+          ((@ 有立 (升 u)) V (λ (q : V) => (W q) ∧ ((@ 写达 u) V E q j)) p
+            (合立 (W p) ((@ 写达 u) V E p j) hWp
+              ((@ 写达传 u) V E p i j hReach ((@ 写达一 u) V E i j hEdge))))
+    }。
+
+立型 气隔切|sb_AirGapCut 归 气隔切归|sb_AirGapCut.rec 设阶 u
+  (V : Type u) (E : V → V → 理境) (W : V → 理境) (anchor : V) : Type u
+  | 构 气隔切立|sb_AirGapCut.mk
+      (shielded : V → 理境)
+      (anchorIn : shielded anchor)
+      (policyDisjoint : ∀ (v : V), W v → ¬ (shielded v))
+      (backwardClosed : ∀ (v : V), shielded v → ∀ (u0 : V), E u0 v → shielded u0) :
+      (@ 气隔切 u) V E W anchor。
+
+律曰 逆闭沿达|sb_backward_closed_reach 设阶 u
+  (V : Type u) (E : V → V → 理境) (shielded : V → 理境)
+  (hClosed : ∀ (v : V), shielded v → ∀ (u0 : V), E u0 v → shielded u0)
+  (a : V) (b : V) (hReach : (@ 写达 u) V E a b) (hb : shielded b) :
+  shielded a
+  证 :=
+    析 hReach 归 (λ (x : V) (y : V) (_ : (@ 写达 u) V E x y) => shielded y → shielded x) {
+      | 写达一 (x y h) => λ (hy : shielded y) => hClosed y hy x h
+      | 写达步 (x y z h _rest ih) => λ (hz : shielded z) => hClosed y (ih hz) x h
+    } hb。
+
+// ★ 桥 7 ↔ Dao.Alignment.Theory.CompatBoundary.notWriteClosureIffNonemptyAirGapCut
+律曰 非写闭即有气隔切|sb_not_write_closure_iff_airgap_cut 设阶 u
+  (V : Type u) (E : V → V → 理境) (W : V → 理境) (a : V) :
+  (¬ ((@ 写闭 u) V E W a)) ↔ (@ 非空 u) ((@ 气隔切 u) V E W a)
+  证 :=
+    置 L : 理境 为 ¬ ((@ 写闭 u) V E W a);
+    置 R0 : 理境 为 (@ 非空 u) ((@ 气隔切 u) V E W a);
+    合立 (L → R0) (R0 → L)
+      (λ (hSafe : ¬ ((@ 写闭 u) V E W a)) =>
+        (@ 非空立 u) ((@ 气隔切 u) V E W a)
+          ((@ 气隔切立 u) V E W a
+            (λ (i : V) => (i = a) ∨ ((@ 写达 u) V E i a))
+            (分命左 (a = a) ((@ 写达 u) V E a a) (同反(a)))
+            (λ (i : V) (hi : W i) (hSh : (i = a) ∨ ((@ 写达 u) V E i a)) =>
+              析 hSh 归 (λ (_ : (i = a) ∨ ((@ 写达 u) V E i a)) => 空) {
+                | 分命左 (hEq) =>
+                  hSafe (分命左 (W a) (∃ (p : V), (W p) ∧ ((@ 写达 u) V E p a))
+                    (同延(W, hEq, hi)))
+                | 分命右 (hPath) =>
+                  hSafe (分命右 (W a) (∃ (p : V), (W p) ∧ ((@ 写达 u) V E p a))
+                    ((@ 有立 (升 u)) V (λ (p : V) => (W p) ∧ ((@ 写达 u) V E p a)) i
+                      (合立 (W i) ((@ 写达 u) V E i a) hi hPath)))
+              })
+            (λ (i : V) (hSh : (i = a) ∨ ((@ 写达 u) V E i a)) (j : V) (hEdge : E j i) =>
+              析 hSh 归 (λ (_ : (i = a) ∨ ((@ 写达 u) V E i a)) => (j = a) ∨ ((@ 写达 u) V E j a)) {
+                | 分命左 (hEq) =>
+                  分命右 (j = a) ((@ 写达 u) V E j a)
+                    (同延(λ (x : V) => (@ 写达 u) V E j x, hEq, (@ 写达一 u) V E j i hEdge))
+                | 分命右 (hPath) =>
+                  分命右 (j = a) ((@ 写达 u) V E j a)
+                    ((@ 写达步 u) V E j i a hEdge hPath)
+              })))
+      (λ (hNe : (@ 非空 u) ((@ 气隔切 u) V E W a)) (hCl : (@ 写闭 u) V E W a) =>
+        析 hNe 归 (λ (_ : (@ 非空 u) ((@ 气隔切 u) V E W a)) => 空) {
+          | 非空立 (cut) =>
+            析 cut 归 (λ (_ : (@ 气隔切 u) V E W a) => 空) {
+              | 气隔切立 (sh ancIn disj bwd) =>
+                析 hCl 归 (λ (_ : (@ 写闭 u) V E W a) => 空) {
+                  | 分命左 (hWa) => disj a hWa ancIn
+                  | 分命右 (hEx) =>
+                    拆 hEx 得 (p, hWp, hReach);
+                    disj p hWp ((@ 逆闭沿达 u) V E sh bwd p a hReach ancIn)
+                }
+            }
+        })。
+
+// 负担动力学载体（对应 Dao.Alignment.Theory.VortexAndRepair.BurdenDynamics）
+立型 负动|sb_BurdenDynamics 归 负动归|sb_BurdenDynamics.rec 设阶 u (J : Type u) : Type u
+  | 构 负动立|sb_BurdenDynamics.mk
+      (edge : J → J → 理境)
+      (ceiling : J → 数)
+      (burden : J → 数 → 数)
+      (direct : J → 理境)
+      (monotone : ∀ (t : 数) (j : J), burden j t ≤ burden j (数继 t))
+      (causalAttribution : ∀ (t : 数) (j : J), burden j t < burden j (数继 t) →
+        (direct j) ∨ (∃ (i : J), (ceiling i < burden i t) ∧ (edge i j)))
+      (pressureProgress : ∀ (t : 数) (j : J),
+        ((direct j) ∨ (∃ (i : J), (ceiling i < burden i t) ∧ (edge i j))) →
+        ∃ (w : 数), (t < w) ∧ (burden j t < burden j w)) :
+      (@ 负动 u) J。
+
+定义 负边|sb_bd_edge 设阶 u (J : Type u) (sys : (@ 负动 u) J) : J → J → 理境 :=
+  析 sys 归 (λ (_ : (@ 负动 u) J) => J → J → 理境) { | 负动立 (e _c _b _d _m _ca _pp) => e }。
+
+定义 负顶|sb_bd_ceiling 设阶 u (J : Type u) (sys : (@ 负动 u) J) : J → 数 :=
+  析 sys 归 (λ (_ : (@ 负动 u) J) => J → 数) { | 负动立 (_e c _b _d _m _ca _pp) => c }。
+
+定义 负量|sb_bd_burden 设阶 u (J : Type u) (sys : (@ 负动 u) J) : J → 数 → 数 :=
+  析 sys 归 (λ (_ : (@ 负动 u) J) => J → 数 → 数) { | 负动立 (_e _c b _d _m _ca _pp) => b }。
+
+定义 负直压|sb_bd_direct 设阶 u (J : Type u) (sys : (@ 负动 u) J) : J → 理境 :=
+  析 sys 归 (λ (_ : (@ 负动 u) J) => J → 理境) { | 负动立 (_e _c _b d _m _ca _pp) => d }。
+
+定义 负种压|sb_seed_pressure 设阶 u (J : Type u) (sys : (@ 负动 u) J) (i : J) : 理境 :=
+  ((@ 负直压 u) J sys i) ∨ (((@ 负顶 u) J sys i) < ((@ 负量 u) J sys i 0))。
+
+定义 负时压|sb_pressured_at 设阶 u (J : Type u) (sys : (@ 负动 u) J) (t : 数) (j : J) : 理境 :=
+  ((@ 负直压 u) J sys j) ∨
+  (∃ (i : J), (((@ 负顶 u) J sys i) < ((@ 负量 u) J sys i t)) ∧ ((@ 负边 u) J sys i j))。
+
+律曰 负量单调|sb_bd_mono 设阶 u (J : Type u) (sys : (@ 负动 u) J) :
+  ∀ (t : 数) (j : J), (@ 负量 u) J sys j t ≤ (@ 负量 u) J sys j (数继 t)
+  证 :=
+    析 sys 归 (λ (s : (@ 负动 u) J) => ∀ (t : 数) (j : J), (@ 负量 u) J s j t ≤ (@ 负量 u) J s j (数继 t)) {
+      | 负动立 (_e _c _b _d m _ca _pp) => m
+    }。
+
+律曰 负归因|sb_bd_attr 设阶 u (J : Type u) (sys : (@ 负动 u) J) :
+  ∀ (t : 数) (j : J), (@ 负量 u) J sys j t < (@ 负量 u) J sys j (数继 t) →
+    (@ 负时压 u) J sys t j
+  证 :=
+    析 sys 归 (λ (s : (@ 负动 u) J) =>
+      ∀ (t : 数) (j : J), (@ 负量 u) J s j t < (@ 负量 u) J s j (数继 t) →
+        (@ 负时压 u) J s t j) {
+      | 负动立 (_e _c _b _d _m ca _pp) => ca
+    }。
+
+律曰 负进展|sb_bd_prog 设阶 u (J : Type u) (sys : (@ 负动 u) J) :
+  ∀ (t : 数) (j : J), (@ 负时压 u) J sys t j →
+    ∃ (w : 数), (t < w) ∧ ((@ 负量 u) J sys j t < (@ 负量 u) J sys j w)
+  证 :=
+    析 sys 归 (λ (s : (@ 负动 u) J) =>
+      ∀ (t : 数) (j : J), (@ 负时压 u) J s t j →
+        ∃ (w : 数), (t < w) ∧ ((@ 负量 u) J s j t < (@ 负量 u) J s j w)) {
+      | 负动立 (_e _c _b _d _m _ca pp) => pp
+    }。
+
+律曰 负量升|sb_bd_le_add 设阶 u (J : Type u) (sys : (@ 负动 u) J) (t : 数) (d : 数) (j : J) :
+  (@ 负量 u) J sys j t ≤ (@ 负量 u) J sys j (t + d)
+  证 :=
+    (@ 数归 0) (λ (k : 数) => (@ 负量 u) J sys j t ≤ (@ 负量 u) J sys j (t + k))
+      (同延(λ (x : 数) => (@ 负量 u) J sys j t ≤ (@ 负量 u) J sys j x,
+        同对(加零右 t), 逾反 ((@ 负量 u) J sys j t)))
+      (λ (k : 数) (ih : (@ 负量 u) J sys j t ≤ (@ 负量 u) J sys j (t + k)) =>
+        同延(λ (x : 数) => (@ 负量 u) J sys j t ≤ (@ 负量 u) J sys j x,
+          同对(加继右 t k),
+          逾传 ((@ 负量 u) J sys j t) ((@ 负量 u) J sys j (t + k))
+            ((@ 负量 u) J sys j (数继 (t + k))) ih ((@ 负量单调 u) J sys (t + k) j)))
+      d。
+
+律曰 负量达|sb_bd_le_of_le 设阶 u (J : Type u) (sys : (@ 负动 u) J) (t1 : 数) (t2 : 数)
+  (hLe : t1 ≤ t2) (j : J) :
+  (@ 负量 u) J sys j t1 ≤ (@ 负量 u) J sys j t2
+  证 :=
+    拆 hLe 得 (d, hEq);
+    同延(λ (x : 数) => (@ 负量 u) J sys j t1 ≤ (@ 负量 u) J sys j x,
+      hEq, (@ 负量升 u) J sys t1 d j)。
+
+律曰 负压单调|sb_pressured_mono 设阶 u (J : Type u) (sys : (@ 负动 u) J)
+  (t1 : 数) (t2 : 数) (hLe : t1 ≤ t2) (j : J) (hP : (@ 负时压 u) J sys t1 j) :
+  (@ 负时压 u) J sys t2 j
+  证 :=
+    析 hP 归 (λ (_ : (@ 负时压 u) J sys t1 j) => (@ 负时压 u) J sys t2 j) {
+      | 分命左 (hDir) =>
+        分命左 ((@ 负直压 u) J sys j)
+          (∃ (i : J), (((@ 负顶 u) J sys i) < ((@ 负量 u) J sys i t2)) ∧ ((@ 负边 u) J sys i j))
+          hDir
+      | 分命右 (hEx) =>
+        拆 hEx 得 (i, hLost, hEdge);
+        分命右 ((@ 负直压 u) J sys j)
+          (∃ (i0 : J), (((@ 负顶 u) J sys i0) < ((@ 负量 u) J sys i0 t2)) ∧ ((@ 负边 u) J sys i0 j))
+          ((@ 有立 (升 u)) J
+            (λ (i0 : J) => (((@ 负顶 u) J sys i0) < ((@ 负量 u) J sys i0 t2)) ∧ ((@ 负边 u) J sys i0 j))
+            i (合立 (((@ 负顶 u) J sys i) < ((@ 负量 u) J sys i t2)) ((@ 负边 u) J sys i j)
+              (严小逾传 ((@ 负顶 u) J sys i) ((@ 负量 u) J sys i t1) ((@ 负量 u) J sys i t2)
+                hLost ((@ 负量达 u) J sys t1 t2 hLe i))
+              hEdge))
+    }。
+
+律曰 负量增步|sb_bd_grows 设阶 u (J : Type u) (sys : (@ 负动 u) J)
+  (k : 数) (t0 : 数) (j : J) (hP : (@ 负时压 u) J sys t0 j) :
+  ∃ (t : 数), (t0 ≤ t) ∧ (((@ 负量 u) J sys j t0 + k) ≤ (@ 负量 u) J sys j t)
+  证 :=
+    (@ 数归 0)
+      (λ (n : 数) => ∃ (t : 数), (t0 ≤ t) ∧ (((@ 负量 u) J sys j t0 + n) ≤ (@ 负量 u) J sys j t))
+      ((@ 有立 1) 数
+        (λ (t : 数) => (t0 ≤ t) ∧ (((@ 负量 u) J sys j t0 + 0) ≤ (@ 负量 u) J sys j t))
+        t0 (合立 (t0 ≤ t0) (((@ 负量 u) J sys j t0 + 0) ≤ (@ 负量 u) J sys j t0)
+          (逾反 t0)
+          (同延(λ (x : 数) => x ≤ (@ 负量 u) J sys j t0,
+            同对(加零右 ((@ 负量 u) J sys j t0)), 逾反 ((@ 负量 u) J sys j t0)))))
+      (λ (n : 数)
+         (ih : ∃ (t : 数), (t0 ≤ t) ∧ (((@ 负量 u) J sys j t0 + n) ≤ (@ 负量 u) J sys j t)) =>
+        拆 ih 得 (t, hLe, hGrow);
+        拆 ((@ 负进展 u) J sys t j ((@ 负压单调 u) J sys t0 t hLe j hP)) 得 (w, hTw, hLt);
+        (@ 有立 1) 数
+          (λ (t1 : 数) => (t0 ≤ t1) ∧ (((@ 负量 u) J sys j t0 + 数继 n) ≤ (@ 负量 u) J sys j t1))
+          w
+          (合立 (t0 ≤ w) (((@ 负量 u) J sys j t0 + 数继 n) ≤ (@ 负量 u) J sys j w)
+            (逾传 t0 t w hLe (逾传 t (数继 t) w (逾继 t) hTw))
+            (同延(λ (x : 数) => x ≤ (@ 负量 u) J sys j w,
+              同对(加继右 ((@ 负量 u) J sys j t0) n),
+              逾传 (数继 ((@ 负量 u) J sys j t0 + n)) (数继 ((@ 负量 u) J sys j t)) ((@ 负量 u) J sys j w)
+                (继保逾 ((@ 负量 u) J sys j t0 + n) ((@ 负量 u) J sys j t) hGrow) hLt))))
+      k。
+
+律曰 压必终失|sb_eventual_loss_of_pressured 设阶 u (J : Type u) (sys : (@ 负动 u) J)
+  (t0 : 数) (j : J) (hP : (@ 负时压 u) J sys t0 j) :
+  ∃ (t : 数), (@ 负顶 u) J sys j < (@ 负量 u) J sys j t
+  证 :=
+    拆 ((@ 负量增步 u) J sys (数继 ((@ 负顶 u) J sys j)) t0 j hP) 得 (t, _hLe, hBound);
+    (@ 有立 1) 数 (λ (t1 : 数) => (@ 负顶 u) J sys j < (@ 负量 u) J sys j t1) t
+      (严小逾传 ((@ 负顶 u) J sys j)
+        ((@ 负量 u) J sys j t0 + 数继 ((@ 负顶 u) J sys j))
+        ((@ 负量 u) J sys j t)
+        (严小逾传 ((@ 负顶 u) J sys j) (数继 ((@ 负顶 u) J sys j))
+          ((@ 负量 u) J sys j t0 + 数继 ((@ 负顶 u) J sys j))
+          (逾反 (数继 ((@ 负顶 u) J sys j)))
+          (逾加左 (数继 ((@ 负顶 u) J sys j)) ((@ 负量 u) J sys j t0)))
+        hBound)。
+
+律曰 种压终失|sb_eventual_loss_of_seed 设阶 u (J : Type u) (sys : (@ 负动 u) J)
+  (j : J) (hS : (@ 负种压 u) J sys j) :
+  ∃ (t : 数), (@ 负顶 u) J sys j < (@ 负量 u) J sys j t
+  证 :=
+    析 hS 归 (λ (_ : (@ 负种压 u) J sys j) => ∃ (t : 数), (@ 负顶 u) J sys j < (@ 负量 u) J sys j t) {
+      | 分命左 (hDir) =>
+        (@ 压必终失 u) J sys 0 j
+          (分命左 ((@ 负直压 u) J sys j)
+            (∃ (i : J), (((@ 负顶 u) J sys i) < ((@ 负量 u) J sys i 0)) ∧ ((@ 负边 u) J sys i j))
+            hDir)
+      | 分命右 (h0) =>
+        (@ 有立 1) 数 (λ (t : 数) => (@ 负顶 u) J sys j < (@ 负量 u) J sys j t) 0 h0
+    }。
+
+律曰 达传终失|sb_eventual_loss_along_reach 设阶 u (J : Type u) (sys : (@ 负动 u) J)
+  (p : J) (j : J) (hR : (@ 写达 u) J ((@ 负边 u) J sys) p j)
+  (hLost : ∃ (t : 数), (@ 负顶 u) J sys p < (@ 负量 u) J sys p t) :
+  ∃ (t : 数), (@ 负顶 u) J sys j < (@ 负量 u) J sys j t
+  证 :=
+    析 hR 归 (λ (x : J) (y : J) (_ : (@ 写达 u) J ((@ 负边 u) J sys) x y) =>
+      (∃ (t : 数), (@ 负顶 u) J sys x < (@ 负量 u) J sys x t) →
+      (∃ (t : 数), (@ 负顶 u) J sys y < (@ 负量 u) J sys y t)) {
+      | 写达一 (x y hE) => λ (hx : ∃ (t : 数), (@ 负顶 u) J sys x < (@ 负量 u) J sys x t) =>
+        拆 hx 得 (t, hLt);
+        (@ 压必终失 u) J sys t y
+          (分命右 ((@ 负直压 u) J sys y)
+            (∃ (i : J), (((@ 负顶 u) J sys i) < ((@ 负量 u) J sys i t)) ∧ ((@ 负边 u) J sys i y))
+            ((@ 有立 (升 u)) J
+              (λ (i : J) => (((@ 负顶 u) J sys i) < ((@ 负量 u) J sys i t)) ∧ ((@ 负边 u) J sys i y))
+              x (合立 (((@ 负顶 u) J sys x) < ((@ 负量 u) J sys x t)) ((@ 负边 u) J sys x y) hLt hE)))
+      | 写达步 (x y _z hE _rest ih) => λ (hx : ∃ (t : 数), (@ 负顶 u) J sys x < (@ 负量 u) J sys x t) =>
+        拆 hx 得 (t, hLt);
+        ih ((@ 压必终失 u) J sys t y
+          (分命右 ((@ 负直压 u) J sys y)
+            (∃ (i : J), (((@ 负顶 u) J sys i) < ((@ 负量 u) J sys i t)) ∧ ((@ 负边 u) J sys i y))
+            ((@ 有立 (升 u)) J
+              (λ (i : J) => (((@ 负顶 u) J sys i) < ((@ 负量 u) J sys i t)) ∧ ((@ 负边 u) J sys i y))
+              x (合立 (((@ 负顶 u) J sys x) < ((@ 负量 u) J sys x t)) ((@ 负边 u) J sys x y) hLt hE))))
+    } hLost。
+
+律曰 失守蕴写闭|sb_loss_at_implies_write_closure 设阶 u (J : Type u) (sys : (@ 负动 u) J)
+  (t : 数) (j : J) (hLost : (@ 负顶 u) J sys j < (@ 负量 u) J sys j t) :
+  (@ 写闭 u) J ((@ 负边 u) J sys) ((@ 负种压 u) J sys) j
+  证 :=
+    (@ 数归 0)
+      (λ (k : 数) => ∀ (x : J), (@ 负顶 u) J sys x < (@ 负量 u) J sys x k →
+        (@ 写闭 u) J ((@ 负边 u) J sys) ((@ 负种压 u) J sys) x)
+      (λ (x : J) (h0 : (@ 负顶 u) J sys x < (@ 负量 u) J sys x 0) =>
+        分命左 ((@ 负种压 u) J sys x)
+          (∃ (p : J), ((@ 负种压 u) J sys p) ∧ ((@ 写达 u) J ((@ 负边 u) J sys) p x))
+          (分命右 ((@ 负直压 u) J sys x) ((@ 负顶 u) J sys x < (@ 负量 u) J sys x 0) h0))
+      (λ (k : 数)
+         (ih : ∀ (x : J), (@ 负顶 u) J sys x < (@ 负量 u) J sys x k →
+           (@ 写闭 u) J ((@ 负边 u) J sys) ((@ 负种压 u) J sys) x)
+         (x : J) (hk : (@ 负顶 u) J sys x < (@ 负量 u) J sys x (数继 k)) =>
+        析 (逾或小 ((@ 负量 u) J sys x k) ((@ 负顶 u) J sys x))
+          归 (λ (_ : ((@ 负量 u) J sys x k ≤ (@ 负顶 u) J sys x) ∨
+                      ((@ 负顶 u) J sys x < (@ 负量 u) J sys x k)) =>
+              (@ 写闭 u) J ((@ 负边 u) J sys) ((@ 负种压 u) J sys) x) {
+          | 分命右 (hPrev) => ih x hPrev
+          | 分命左 (hLe) =>
+            置 hStep : (@ 负量 u) J sys x k < (@ 负量 u) J sys x (数继 k) 为
+              逾严小传 ((@ 负量 u) J sys x k) ((@ 负顶 u) J sys x) ((@ 负量 u) J sys x (数继 k)) hLe hk;
+            析 ((@ 负归因 u) J sys k x hStep)
+              归 (λ (_ : (@ 负时压 u) J sys k x) =>
+                  (@ 写闭 u) J ((@ 负边 u) J sys) ((@ 负种压 u) J sys) x) {
+              | 分命左 (hDir) =>
+                分命左 ((@ 负种压 u) J sys x)
+                  (∃ (p : J), ((@ 负种压 u) J sys p) ∧ ((@ 写达 u) J ((@ 负边 u) J sys) p x))
+                  (分命左 ((@ 负直压 u) J sys x) ((@ 负顶 u) J sys x < (@ 负量 u) J sys x 0) hDir)
+              | 分命右 (hEx) =>
+                拆 hEx 得 (i, hLostI, hEdge);
+                (@ 写闭自封 u) J ((@ 负边 u) J sys) ((@ 负种压 u) J sys) i (ih i hLostI) x hEdge
+            }
+        })
+      t j hLost。
+
+// ★ 桥 8 ↔ Dao.Alignment.Theory.VortexAndRepair.eventualLossIffWriteClosure
+律曰 终失即写闭|sb_eventual_loss_iff_write_closure 设阶 u
+  (J : Type u) (sys : (@ 负动 u) J) (j : J) :
+  (∃ (t : 数), (@ 负顶 u) J sys j < (@ 负量 u) J sys j t) ↔
+  (@ 写闭 u) J ((@ 负边 u) J sys) ((@ 负种压 u) J sys) j
+  证 :=
+    置 L : 理境 为 ∃ (t : 数), (@ 负顶 u) J sys j < (@ 负量 u) J sys j t;
+    置 R0 : 理境 为 (@ 写闭 u) J ((@ 负边 u) J sys) ((@ 负种压 u) J sys) j;
+    合立 (L → R0) (R0 → L)
+      (λ (hEx : ∃ (t : 数), (@ 负顶 u) J sys j < (@ 负量 u) J sys j t) =>
+        拆 hEx 得 (t, hLost);
+        (@ 失守蕴写闭 u) J sys t j hLost)
+      (λ (hCl : (@ 写闭 u) J ((@ 负边 u) J sys) ((@ 负种压 u) J sys) j) =>
+        析 hCl 归 (λ (_ : (@ 写闭 u) J ((@ 负边 u) J sys) ((@ 负种压 u) J sys) j) =>
+          ∃ (t : 数), (@ 负顶 u) J sys j < (@ 负量 u) J sys j t) {
+          | 分命左 (hSeed) => (@ 种压终失 u) J sys j hSeed
+          | 分命右 (hEx) =>
+            拆 hEx 得 (p, hSeed, hReach);
+            (@ 达传终失 u) J sys p j hReach ((@ 种压终失 u) J sys p hSeed)
+        })。
+
+// ★ 桥 9 ↔ Dao.Alignment.Theory.VortexAndRepair.durableSurvivalIffAirGapCut
+律曰 长存即有气隔切|sb_durable_survival_iff_airgap_cut 设阶 u
+  (J : Type u) (sys : (@ 负动 u) J) (j : J) :
+  (∀ (t : 数), (@ 负量 u) J sys j t ≤ (@ 负顶 u) J sys j) ↔
+  (@ 非空 u) ((@ 气隔切 u) J ((@ 负边 u) J sys) ((@ 负种压 u) J sys) j)
+  证 :=
+    置 L : 理境 为 ∀ (t : 数), (@ 负量 u) J sys j t ≤ (@ 负顶 u) J sys j;
+    置 R0 : 理境 为 (@ 非空 u) ((@ 气隔切 u) J ((@ 负边 u) J sys) ((@ 负种压 u) J sys) j);
+    合立 (L → R0) (R0 → L)
+      (λ (hSurv : ∀ (t : 数), (@ 负量 u) J sys j t ≤ (@ 负顶 u) J sys j) =>
+        (@ 非空立 u) ((@ 气隔切 u) J ((@ 负边 u) J sys) ((@ 负种压 u) J sys) j)
+          ((@ 气隔切立 u) J ((@ 负边 u) J sys) ((@ 负种压 u) J sys) j
+            (λ (v : J) => ∀ (t : 数), (@ 负量 u) J sys v t ≤ (@ 负顶 u) J sys v)
+            hSurv
+            (λ (v : J) (hSeed : (@ 负种压 u) J sys v)
+               (hV : ∀ (t : 数), (@ 负量 u) J sys v t ≤ (@ 负顶 u) J sys v) =>
+              拆 ((@ 种压终失 u) J sys v hSeed) 得 (t, hLost);
+              小非逾 ((@ 负顶 u) J sys v) ((@ 负量 u) J sys v t) hLost (hV t))
+            (λ (v : J) (hV : ∀ (t : 数), (@ 负量 u) J sys v t ≤ (@ 负顶 u) J sys v)
+               (u0 : J) (hEdge : (@ 负边 u) J sys u0 v) (t : 数) =>
+              析 (逾或小 ((@ 负量 u) J sys u0 t) ((@ 负顶 u) J sys u0))
+                归 (λ (_ : ((@ 负量 u) J sys u0 t ≤ (@ 负顶 u) J sys u0) ∨
+                            ((@ 负顶 u) J sys u0 < (@ 负量 u) J sys u0 t)) =>
+                    (@ 负量 u) J sys u0 t ≤ (@ 负顶 u) J sys u0) {
+                | 分命左 (hLe) => hLe
+                | 分命右 (hLost) =>
+                  拆 ((@ 压必终失 u) J sys t v
+                    (分命右 ((@ 负直压 u) J sys v)
+                      (∃ (i : J), (((@ 负顶 u) J sys i) < ((@ 负量 u) J sys i t)) ∧
+                                    ((@ 负边 u) J sys i v))
+                      ((@ 有立 (升 u)) J
+                        (λ (i : J) => (((@ 负顶 u) J sys i) < ((@ 负量 u) J sys i t)) ∧
+                                      ((@ 负边 u) J sys i v))
+                        u0 (合立 (((@ 负顶 u) J sys u0) < ((@ 负量 u) J sys u0 t))
+                                 ((@ 负边 u) J sys u0 v) hLost hEdge))))
+                    得 (t1, hLostV);
+                  空消命 ((@ 负量 u) J sys u0 t ≤ (@ 负顶 u) J sys u0)
+                    (小非逾 ((@ 负顶 u) J sys v) ((@ 负量 u) J sys v t1) hLostV (hV t1))
+              })))
+      (λ (hNe : (@ 非空 u) ((@ 气隔切 u) J ((@ 负边 u) J sys) ((@ 负种压 u) J sys) j)) (t : 数) =>
+        置 hClNot : ¬ ((@ 写闭 u) J ((@ 负边 u) J sys) ((@ 负种压 u) J sys) j) 为
+          合右
+            ((¬ ((@ 写闭 u) J ((@ 负边 u) J sys) ((@ 负种压 u) J sys) j)) → R0)
+            (R0 → ¬ ((@ 写闭 u) J ((@ 负边 u) J sys) ((@ 负种压 u) J sys) j))
+            ((@ 非写闭即有气隔切 u) J ((@ 负边 u) J sys) ((@ 负种压 u) J sys) j) hNe;
+        析 (逾或小 ((@ 负量 u) J sys j t) ((@ 负顶 u) J sys j))
+          归 (λ (_ : ((@ 负量 u) J sys j t ≤ (@ 负顶 u) J sys j) ∨
+                      ((@ 负顶 u) J sys j < (@ 负量 u) J sys j t)) =>
+              (@ 负量 u) J sys j t ≤ (@ 负顶 u) J sys j) {
+          | 分命左 (hLe) => hLe
+          | 分命右 (hLost) =>
+            空消命 ((@ 负量 u) J sys j t ≤ (@ 负顶 u) J sys j)
+              (hClNot ((@ 失守蕴写闭 u) J sys t j hLost))
+        })。
+
+// ============================================================
+// 第三章：信念滤波伴随、无损史与最粗探针（BeliefFilter）
+// ============================================================
+
+定义 信含|sb_SubBelief 设阶 u (S : Type u) (B1 : S → 理境) (B2 : S → 理境) : 理境 :=
+  ∀ (s : S), B1 s → B2 s。
+
+定义 信非空|sb_NonemptyBelief 设阶 u (S : Type u) (B : S → 理境) : 理境 :=
+  ∃ (s : S), B s。
+
+立型 察步系|sb_ObsStep 归 察步系归|sb_ObsStep.rec 设阶 u v w
+  (S : Type u) (A : Type v) (O : Type w) : Type (大 u (大 v w))
+  | 构 察步系立|sb_ObsStep.mk (step : S → A → S → 理境) (obs : S → O) :
+      (@ 察步系 u v w) S A O。
+
+定义 察步移|sb_os_step 设阶 u v w (S : Type u) (A : Type v) (O : Type w)
+  (G : (@ 察步系 u v w) S A O) : S → A → S → 理境 :=
+  析 G 归 (λ (_ : (@ 察步系 u v w) S A O) => S → A → S → 理境) { | 察步系立 (st _ob) => st }。
+
+定义 察步读|sb_os_obs 设阶 u v w (S : Type u) (A : Type v) (O : Type w)
+  (G : (@ 察步系 u v w) S A O) : S → O :=
+  析 G 归 (λ (_ : (@ 察步系 u v w) S A O) => S → O) { | 察步系立 (_st ob) => ob }。
+
+定义 信后|sb_belief_next 设阶 u v w (S : Type u) (A : Type v) (O : Type w)
+  (G : (@ 察步系 u v w) S A O) (B : S → 理境) (a : A) (o : O) (s1 : S) : 理境 :=
+  ((@ 察步读 u v w) S A O G s1 = o) ∧
+  (∃ (s : S), (B s) ∧ ((@ 察步移 u v w) S A O G s a s1))。
+
+定义 信前件|sb_pre_obs 设阶 u v w (S : Type u) (A : Type v) (O : Type w)
+  (G : (@ 察步系 u v w) S A O) (a : A) (o : O) (X : S → 理境) (s : S) : 理境 :=
+  ∀ (s1 : S), (@ 察步移 u v w) S A O G s a s1 → ((@ 察步读 u v w) S A O G s1 = o) → X s1。
+
+// ★ 桥 10 ↔ Dao.Core.Kernel.BeliefFilter.beliefForwardPostSubIffPre
+律曰 信前推含即前件|bf_post_sub_iff_pre 设阶 u v w
+  (S : Type u) (A : Type v) (O : Type w)
+  (G : (@ 察步系 u v w) S A O) (a : A) (o : O)
+  (B : S → 理境) (X : S → 理境) :
+  ((@ 信含 u) S ((@ 信后 u v w) S A O G B a o) X) ↔
+  ((@ 信含 u) S B ((@ 信前件 u v w) S A O G a o X))
+  证 :=
+    置 L : 理境 为 (@ 信含 u) S ((@ 信后 u v w) S A O G B a o) X;
+    置 R0 : 理境 为 (@ 信含 u) S B ((@ 信前件 u v w) S A O G a o X);
+    合立 (L → R0) (R0 → L)
+      (λ (hPost : L)
+         (s : S) (hBs : B s) (s1 : S)
+         (hStep : (@ 察步移 u v w) S A O G s a s1)
+         (hObs : (@ 察步读 u v w) S A O G s1 = o) =>
+        hPost s1
+          (合立 ((@ 察步读 u v w) S A O G s1 = o)
+            (∃ (x : S), (B x) ∧ ((@ 察步移 u v w) S A O G x a s1))
+            hObs
+            ((@ 有立 (升 u)) S (λ (x : S) => (B x) ∧ ((@ 察步移 u v w) S A O G x a s1)) s
+              (合立 (B s) ((@ 察步移 u v w) S A O G s a s1) hBs hStep))))
+      (λ (hPre : R0)
+         (s1 : S) (hNext : (@ 信后 u v w) S A O G B a o s1) =>
+        拆 hNext 得 (hObs, s, hBs, hStep);
+        hPre s hBs s1 hStep hObs)。
+
+定义 察纤|sb_obs_fiber 设阶 u w (S : Type u) (O : Type w) (obs : S → O) (o : O) (s : S) : 理境 :=
+  obs s = o。
+
+定义 逆纤换|sb_RevFiberComm 设阶 u w (S : Type u) (O : Type w)
+  (R : S → S → 理境) (obs : S → O) : 理境 :=
+  ∀ (s1 : S) (t1 : S) (t2 : S),
+    R s1 t1 → (obs t1 = obs t2) → ∃ (s2 : S), (obs s1 = obs s2) ∧ (R s2 t2)。
+
+// ★ 桥 11 ↔ Dao.Core.Kernel.BeliefFilter.historyLosslessIff
+律曰 无损史充要|bf_history_lossless_iff 设阶 u v w
+  (S : Type u) (A : Type v) (O : Type w)
+  (G : (@ 察步系 u v w) S A O) (a : A) :
+  (∀ (o : O) (o1 : O),
+    (@ 信非空 u) S ((@ 信后 u v w) S A O G ((@ 察纤 u w) S O ((@ 察步读 u v w) S A O G) o) a o1) →
+    (@ 信含 u) S ((@ 察纤 u w) S O ((@ 察步读 u v w) S A O G) o1)
+      ((@ 信后 u v w) S A O G ((@ 察纤 u w) S O ((@ 察步读 u v w) S A O G) o) a o1)) ↔
+  (@ 逆纤换 u w) S O (λ (s : S) (t : S) => (@ 察步移 u v w) S A O G s a t) ((@ 察步读 u v w) S A O G)
+  证 :=
+    置 obs : S → O 为 (@ 察步读 u v w) S A O G;
+    置 L : 理境 为 ∀ (o : O) (o1 : O),
+      (@ 信非空 u) S ((@ 信后 u v w) S A O G ((@ 察纤 u w) S O obs o) a o1) →
+      (@ 信含 u) S ((@ 察纤 u w) S O obs o1)
+        ((@ 信后 u v w) S A O G ((@ 察纤 u w) S O obs o) a o1);
+    置 R0 : 理境 为 (@ 逆纤换 u w) S O (λ (s : S) (t : S) => (@ 察步移 u v w) S A O G s a t) obs;
+    合立 (L → R0) (R0 → L)
+      (λ (hFull : L)
+         (s1 : S) (t1 : S) (t2 : S)
+         (hStep : (@ 察步移 u v w) S A O G s1 a t1)
+         (hObs : obs t1 = obs t2) =>
+        置 hRes : (@ 信后 u v w) S A O G ((@ 察纤 u w) S O obs (obs s1)) a (obs t1) t2 为
+          hFull (obs s1) (obs t1)
+            ((@ 有立 (升 u)) S
+              (λ (t : S) => (obs t = obs t1) ∧
+                (∃ (s : S), (obs s = obs s1) ∧ ((@ 察步移 u v w) S A O G s a t)))
+              t1
+              (合立 (obs t1 = obs t1)
+                (∃ (s : S), (obs s = obs s1) ∧ ((@ 察步移 u v w) S A O G s a t1))
+                (同反(obs t1))
+                ((@ 有立 (升 u)) S
+                  (λ (s : S) => (obs s = obs s1) ∧ ((@ 察步移 u v w) S A O G s a t1))
+                  s1 (合立 (obs s1 = obs s1) ((@ 察步移 u v w) S A O G s1 a t1)
+                    (同反(obs s1)) hStep))))
+            t2 (同对(hObs));
+        拆 hRes 得 (_hOt2, s2, hOs2, hStep2);
+        (@ 有立 (升 u)) S
+          (λ (s : S) => (obs s1 = obs s) ∧ ((@ 察步移 u v w) S A O G s a t2))
+          s2 (合立 (obs s1 = obs s2) ((@ 察步移 u v w) S A O G s2 a t2)
+            (同对(hOs2)) hStep2))
+      (λ (hRev : R0)
+         (o : O) (o1 : O)
+         (hNe : (@ 信非空 u) S ((@ 信后 u v w) S A O G ((@ 察纤 u w) S O obs o) a o1))
+         (t2 : S) (ht2 : obs t2 = o1) =>
+        拆 hNe 得 (t1, ht1, s1, hs1, hStep);
+        拆 (hRev s1 t1 t2 hStep (同传(ht1, 同对(ht2)))) 得 (s2, hOs, hStep2);
+        合立 (obs t2 = o1)
+          (∃ (s : S), (obs s = o) ∧ ((@ 察步移 u v w) S A O G s a t2))
+          ht2
+          ((@ 有立 (升 u)) S
+            (λ (s : S) => (obs s = o) ∧ ((@ 察步移 u v w) S A O G s a t2))
+            s2 (合立 (obs s2 = o) ((@ 察步移 u v w) S A O G s2 a t2)
+              (同传(同对(hOs), hs1)) hStep2)))。
+
+定义 扩察|sb_extend_obs 设阶 u w (S : Type u) (O : Type w)
+  (obs : S → O) (probe : S → 然否) (s : S) : (@ 偶对 w 0) O 然否 :=
+  (@ 偶对立 w 0) O 然否 (obs s) (probe s)。
+
+定义 细化|sb_Refines 设阶 u w1 w2 (S : Type u) (O1 : Type w1) (O2 : Type w2)
+  (q1 : S → O1) (q2 : S → O2) : 理境 :=
+  ∀ (x : S) (y : S), (q1 x = q1 y) → (q2 x = q2 y)。
+
+定义 最粗探针|sb_CoarsestProbe 设阶 u w (S : Type u) (O : Type w)
+  (obs : S → O) (P : S → 理境) (probe : S → 然否) : 理境 :=
+  (∀ (s : S), (probe s = 真然) ↔ P s) ∧
+  (((@ 细化 u (大 w 0) w) S ((@ 偶对 w 0) O 然否) O ((@ 扩察 u w) S O obs probe) obs) ∧
+   (∀ (x : S), P x → ∀ (y : S),
+     ((@ 扩察 u w) S O obs probe x = (@ 扩察 u w) S O obs probe y) → P y))。
+
+定义 纤裂|sb_FiberSplit 设阶 u w (S : Type u) (O : Type w)
+  (obs : S → O) (P : S → 理境) : 理境 :=
+  ∃ (s1 : S) (s2 : S), (obs s1 = obs s2) ∧ ((P s1) ∧ (¬ (P s2)))。
+
+// ★ 桥 12 ↔ Dao.Core.Kernel.BeliefFilter.coarsestProbeSeparatesSplit
+律曰 最粗探针分分裂|bf_coarsest_probe_separates_split 设阶 u w
+  (S : Type u) (O : Type w)
+  (obs : S → O) (P : S → 理境) (probe : S → 然否)
+  (hProbe : (@ 最粗探针 u w) S O obs P probe)
+  (hSplit : (@ 纤裂 u w) S O obs P) :
+  (∃ (s1 : S) (s2 : S), (obs s1 = obs s2) ∧
+    (¬ ((@ 扩察 u w) S O obs probe s1 = (@ 扩察 u w) S O obs probe s2))) ∧
+  ((¬ ((@ 细化 u w (大 w 0)) S O ((@ 偶对 w 0) O 然否) obs ((@ 扩察 u w) S O obs probe))) ∧
+   (∃ (d : (@ 偶对 w 0) O 然否 → 理境), ∀ (s : S), P s ↔ d ((@ 扩察 u w) S O obs probe s)))
+  证 :=
+    拆 hProbe 得 (hReads, _hPres, _hCl);
+    拆 hSplit 得 (s1, s2, hObsEq, hP1, hNotP2);
+    置 hNe : ¬ ((@ 扩察 u w) S O obs probe s1 = (@ 扩察 u w) S O obs probe s2) 为
+      λ (hEq : (@ 扩察 u w) S O obs probe s1 = (@ 扩察 u w) S O obs probe s2) =>
+        置 hBit : probe s1 = probe s2 为
+          (@ 同映 (升 (大 w 0)) 1) ((@ 偶对 w 0) O 然否) 然否 ((@ 偶次 w 0) O 然否)
+            ((@ 扩察 u w) S O obs probe s1) ((@ 扩察 u w) S O obs probe s2) hEq;
+        置 hT : probe s1 = 真然 为
+          合右 ((probe s1 = 真然) → P s1) (P s1 → probe s1 = 真然) (hReads s1) hP1;
+        hNotP2 (合左 ((probe s2 = 真然) → P s2) (P s2 → probe s2 = 真然)
+          (hReads s2) (同传(同对(hBit), hT)));
+    置 C1 : 理境 为 ∃ (a : S) (b : S), (obs a = obs b) ∧
+      (¬ ((@ 扩察 u w) S O obs probe a = (@ 扩察 u w) S O obs probe b));
+    置 C2 : 理境 为 ¬ ((@ 细化 u w (大 w 0)) S O ((@ 偶对 w 0) O 然否) obs ((@ 扩察 u w) S O obs probe));
+    置 C3 : 理境 为 ∃ (d : (@ 偶对 w 0) O 然否 → 理境), ∀ (s : S), P s ↔ d ((@ 扩察 u w) S O obs probe s);
+    合立 C1 (C2 ∧ C3)
+      ((@ 有立 (升 u)) S
+        (λ (a : S) => ∃ (b : S), (obs a = obs b) ∧
+          (¬ ((@ 扩察 u w) S O obs probe a = (@ 扩察 u w) S O obs probe b)))
+        s1
+        ((@ 有立 (升 u)) S
+          (λ (b : S) => (obs s1 = obs b) ∧
+            (¬ ((@ 扩察 u w) S O obs probe s1 = (@ 扩察 u w) S O obs probe b)))
+          s2
+          (合立 (obs s1 = obs s2)
+            (¬ ((@ 扩察 u w) S O obs probe s1 = (@ 扩察 u w) S O obs probe s2))
+            hObsEq hNe)))
+      (合立 C2 C3
+        (λ (hRef : (@ 细化 u w (大 w 0)) S O ((@ 偶对 w 0) O 然否) obs ((@ 扩察 u w) S O obs probe)) =>
+          hNe (hRef s1 s2 hObsEq))
+        ((@ 有立 (升 (大 w 0))) ((@ 偶对 w 0) O 然否 → 理境)
+          (λ (d : (@ 偶对 w 0) O 然否 → 理境) => ∀ (s : S), P s ↔ d ((@ 扩察 u w) S O obs probe s))
+          (λ (p : (@ 偶对 w 0) O 然否) => (@ 偶次 w 0) O 然否 p = 真然)
+          (λ (s : S) =>
+            合立 (P s → probe s = 真然) ((probe s = 真然) → P s)
+              (合右 ((probe s = 真然) → P s) (P s → probe s = 真然) (hReads s))
+              (合左 ((probe s = 真然) → P s) (P s → probe s = 真然) (hReads s)))))。
