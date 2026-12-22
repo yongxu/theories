@@ -1,0 +1,88 @@
+{
+  "experiment_id": "shared-roots-code-v1",
+  "registration_kind": "PRE-ANALYSIS REGISTRATION ON PUBLIC TEXTS the project had already read. Not blind. Frequency counts, coverage, S1 position counts and overlap were seen before this file was written; arms were scored on synthetic text only, never on real text.",
+  "frozen_at_utc": "2026-12-22T15:07:47Z",
+  "atlas_commit": "4a4946ee39d8c8c209871346287225343098ff17",
+  "python": "3.10.9",
+  "numpy": "1.23.5",
+  "params": {
+    "deals": 999,
+    "side_deals": 199,
+    "learned_sizes": [
+      7,
+      15,
+      30,
+      60,
+      166
+    ],
+    "a2_cuts": [
+      10000,
+      30000,
+      100000,
+      300000
+    ],
+    "a3_top": 100,
+    "rank_p": 0.005,
+    "saving": 0.005,
+    "as_good": 0.001,
+    "seeds": {
+      "dyn": 10000,
+      "fam": 20000,
+      "R": 30000,
+      "a2_block_order": 40000,
+      "spread": 50000,
+      "older": 60000
+    }
+  },
+  "deal_seeds": {
+    "dyn": "PCG64(10000 + i), i = 0..998",
+    "fam": "PCG64(20000 + i), i = 0..998",
+    "R": "PCG64(30000 + i), i = 0..998"
+  },
+  "claims": {
+    "A": "S1, H1 and H2: (1 + deals at least as good as W)/1000 <= 0.005; W costs less than no groups; W saves >= 0.5% of the median deal's bits",
+    "B": "S1, H1 and H2: W costs at most 0.1% more than L, the learned groups whose number TUNE chose",
+    "outcome_rule": "For each of W_dyn and W_fam. NO SIGNAL: the rank or the comparison with no groups fails on a set. TRACE: both hold on both sets, the 0.5% saving does not. SIGNAL, BELOW LEARNED: A holds, B does not. SIGNAL, LEVEL WITH LEARNED: A and B hold. The outcome of the test is the better of the two.",
+    "manifest_word": {
+      "SIGNAL, LEVEL WITH LEARNED": "PASS",
+      "SIGNAL, BELOW LEARNED": "MIXED",
+      "TRACE": "DEFEATED",
+      "NO SIGNAL": "DEFEATED"
+    },
+    "reported_only": [
+      "H3",
+      "TUNE",
+      "cost",
+      "A1",
+      "A2",
+      "A3",
+      "A4 (radicals)",
+      "A6",
+      "A7",
+      "A8",
+      "L_same_size",
+      "bootstrap intervals",
+      "distinct pairs"
+    ]
+  },
+  "sha256": {
+    "empirical/linguistic/shared-roots-code-v1/PROTOCOL.md": "5eb30ce4af7c864617d8e93098c1c53cd85d9529bbc6c182c3e0411d0f777e36",
+    "empirical/linguistic/shared-roots-code-v1/INPUTS.json": "ab7c63c22ef9aca188ef0de89bdd7f1d7451c93ed33f06e982c6955291c96ca1",
+    "empirical/linguistic/shared-roots-code-v1/build_inputs.py": "7525bb47e09f6cb2f905321a45a335e917e2910fa2a18f6a0f1ab89dc7a5aabd",
+    "empirical/linguistic/shared-roots-code-v1/fold.tsv": "eafd6627b241e64619ea4e4a1b6c7d3125be349bb320a932e3ff06cd2e5806a1",
+    "empirical/linguistic/shared-roots-code-v1/radicals.tsv": "14b4ef0727681409b34c4a064758e1118d2091687ab8e4d3771a2f5ce3b35410",
+    "empirical/linguistic/shared-roots-code-v1/reader.py": "fd73e8779594a5fd3d0b442e0a2a43ce8419f0371b2d5cba599739d245794614",
+    "empirical/linguistic/shared-roots-code-v1/freeze.py": "6347795e2fde0207426b446ddd4658828a9205c8118f552d50d9243448f1242c",
+    "empirical/linguistic/shared-roots-code-v1/run.py": "94b4d8edff8f626e479d3c308ca37ec241c4871ae376445aad0bd280b17a107e",
+    "empirical/linguistic/shared-roots-code-v1/test_shared_roots_code.py": "f6389bea47be2c5434a7ed1117f6bc3bb3f745fd355c778dd8bba40484b596fc",
+    "wen/atlas/glyphs/01_unfolding_time.json": "f174716804d1ffa1791870d849e9ad1810971290849563004831bf26ac512fc5",
+    "wen/atlas/glyphs/02_observation_fiber.json": "76c542bc7e5fda4311c8c88d38bb086d4528880a438f40935b2204bebf30ed20",
+    "wen/atlas/glyphs/03_dissipation_viability.json": "5458ab165bd0cfd98ccd7ea423f95b0348b79f3a55770e3b724b86bc6eda1f37",
+    "wen/atlas/glyphs/04_boundary_gluing_feedback.json": "9f016699de2f51234a1ad3419ffd9009c1e0d8cba26249a6392a18b870538977",
+    "wen/atlas/glyphs/05_quant_learning_dynamics.json": "addac85b40b01d962274a61ea4d64545729a02bafe6be1ee7606db9f0a58512a",
+    "wen/atlas/glyphs/06_governance_timing_harmony.json": "05710a1617e94baaf9f1089981ba022b81da1a15dde44e2b14f4523ba9fe6fde",
+    "wen/atlas/glyphs/07_walls_logic_particles.json": "b4a43ddd1aaf20d280e3b2ace08caa20acdbee91508644e33f988326b5829fe3",
+    "wen/atlas/edges/sense_to_dynamic.json": "079d8e62a8fca621fdccdbd024c4f94536bb9402b064cbd06e10c5e950e64b87",
+    "wen/spec/kangxi_214_operators.json": "4694fc618e558ef2c4b0e78ac91d21d1dc750bc8a479a530ed113d121f54f5ae"
+  }
+}

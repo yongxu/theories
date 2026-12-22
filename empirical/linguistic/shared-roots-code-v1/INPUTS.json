@@ -1,0 +1,954 @@
+{
+ "tag": "archive/v1-final",
+ "tag_commit": "51a1415c6735e7d335ae750331a5ea5ef3d6c4eb",
+ "inputs": [
+  {
+   "path": "sources/chinese-classical-texts/atlas-v9.1/evidence/texts/BS01.txt",
+   "blob": "0617529568943d2e38bfdfef250ced9f867254b9",
+   "role": "H3",
+   "sha256": "da60c6b5b16d1a893e68a4d4eafeae8963c994362615d269f7b02c5b6c1df221"
+  },
+  {
+   "path": "sources/chinese-classical-texts/atlas-v9.1/evidence/texts/DS05.txt",
+   "blob": "ff0901e772003ddf5509f543c22a071c9ac2bffc",
+   "role": "READ",
+   "sha256": "3c501460d500817610214dd3d1afc0baba6d0aef3349e15daf603a7811efa16c"
+  },
+  {
+   "path": "sources/chinese-classical-texts/atlas-v9.1/evidence/texts/DS06.txt",
+   "blob": "453ca93dc001e94076816ae72bbfbb70ad3ff27f",
+   "role": "READ",
+   "sha256": "e034ef524361a4d2c6e89f5d2313ec01e4066eb9657375f07111b23c0d29c47d"
+  },
+  {
+   "path": "sources/chinese-classical-texts/atlas-v9.1/evidence/texts/HS03.txt",
+   "blob": "7c4f9a88b87601f372a327fcbf2179b6602a9f87",
+   "role": "READ",
+   "sha256": "57db3fcaadaa72eabfd619de06b4801b584a599f37e0371cc5502bb1333c5ee6"
+  },
+  {
+   "path": "sources/chinese-classical-texts/atlas-v9.1/evidence/texts/HS08.txt",
+   "blob": "662cedbee94563eb83eadb833ba0151f91a0bf84",
+   "role": "READ",
+   "sha256": "7195bb7722876b7526125cd4c49e11c4f1f6fc0b905e07bab8a54717ee7753b0"
+  },
+  {
+   "path": "sources/chinese-classical-texts/atlas-v9.1/evidence/texts/IS01.txt",
+   "blob": "00101faa4d9bb8fa80c49f619f8b65e304808ab0",
+   "role": "READ",
+   "sha256": "f35e2f065bfb9ea9b8b0cb18c3e215a90e902368af47bbda391d759813d63d34"
+  },
+  {
+   "path": "sources/chinese-classical-texts/atlas-v9.1/evidence/texts/IS03.txt",
+   "blob": "5e2529d1c75cdc7b177fad473f87f7cf9c0ffd05",
+   "role": "READ",
+   "sha256": "ca73e9e2565c12d5741951ecd6b910eb30ae65d0857abc7b2d303c7b247b1cfe"
+  },
+  {
+   "path": "sources/chinese-classical-texts/atlas-v9.1/evidence/texts/IS05.txt",
+   "blob": "6922715c3755def223685bb84237b596c848774d",
+   "role": "READ",
+   "sha256": "d5010f6b43861156c7993c26250e067439b4e4680a79c733049d9ae6f6ff20e9"
+  },
+  {
+   "path": "sources/chinese-classical-texts/atlas-v9.1/evidence/texts/IS06.txt",
+   "blob": "bec7dd2ec6c4c2e21c09bb4e8e6e71739b205cc6",
+   "role": "READ",
+   "sha256": "e1cb1a75921790a7736faf0c7574e4edd0813bdd2cdfa0d907adad6d6ca71398"
+  },
+  {
+   "path": "sources/chinese-classical-texts/atlas-v9.1/evidence/texts/IS07.txt",
+   "blob": "468b566db65a7eef4dc794cc589b1fc380f07781",
+   "role": "READ",
+   "sha256": "2cbb861c741220e0008ea813ca6d62d70c44743238fdbd6fdb37bc3fcc3b4715"
+  },
+  {
+   "path": "sources/chinese-classical-texts/atlas-v9.1/evidence/texts/IS09.txt",
+   "blob": "d5610d6432c6240015110d58f987eab4051b208b",
+   "role": "READ",
+   "sha256": "30df7453603b5aa31d8aff6d072a5582a92b464f241f8a51998163e534de3644"
+  },
+  {
+   "path": "sources/chinese-classical-texts/atlas-v9.1/evidence/texts/IS13.txt",
+   "blob": "c62afa28667f8bbdd1d40afaff3ccb84b00fdad0",
+   "role": "READ",
+   "sha256": "bd881e23615b2c8e7098c7058ee3c1fea5b64961aaf2ade38c1c69509a87a423"
+  },
+  {
+   "path": "sources/chinese-classical-texts/atlas-v9.1/evidence/texts/IS15.txt",
+   "blob": "e29f35e01752dd9bba4ca58dfcf88740cb23ee34",
+   "role": "READ",
+   "sha256": "18d6d5b85efecdc8316fc49406e54fc7d724ba396769ab1a20f4c5c76fb14458"
+  },
+  {
+   "path": "sources/chinese-classical-texts/atlas-v9.1/evidence/texts/IS16.txt",
+   "blob": "bc5857493d634c5aca24e614846a4daf3a569059",
+   "role": "READ",
+   "sha256": "b909c1e20d52364ebdcac07fbfb8d88324b5adc48db4ebe8b98b0cc062f4311b"
+  },
+  {
+   "path": "sources/chinese-classical-texts/atlas-v9.1/evidence/texts/IS17.txt",
+   "blob": "950ae048a9900ddb62ada1699bb685c34aaf64eb",
+   "role": "READ",
+   "sha256": "3afcc7731366cfe821ff24e9fbfd54e94d3e8731934a5e42ae21b8cb247936e1"
+  },
+  {
+   "path": "sources/chinese-classical-texts/atlas-v9.1/evidence/texts/IS18.txt",
+   "blob": "c31917e3d0fc316775a5c70f538ae12fe457ca6b",
+   "role": "READ",
+   "sha256": "6a52f042110382f59e7a4fd0d57eefd7e245a4d1aa68e589f5b32e08a5198518"
+  },
+  {
+   "path": "sources/chinese-classical-texts/atlas-v9.1/evidence/texts/IS21.txt",
+   "blob": "56a9ff4a95f0fc29f9c936d82552b83ed2c18a99",
+   "role": "READ",
+   "sha256": "92bc3b8c44cf1199ea291ea61109ce578e2c568870b4156e1c64da0e96b06bcc"
+  },
+  {
+   "path": "sources/chinese-classical-texts/atlas-v9.1/evidence/texts/IS22.txt",
+   "blob": "a3b25fbb6bc127af8b8c2942d7ef0e2b57e32dbe",
+   "role": "READ",
+   "sha256": "11672a9c55f74925df8ecab7491e8cf05c8448c9c1a7a24ee010d3549d9a1bf4"
+  },
+  {
+   "path": "sources/chinese-classical-texts/atlas-v9.1/evidence/texts/LS07.txt",
+   "blob": "de30093d099650e428f73d1c158eed414d61565c",
+   "role": "READ",
+   "sha256": "a3173ec49784ac3f453e6bd6e2a481fe15ba33d31fff5cee8b0b4433707d71d4"
+  },
+  {
+   "path": "sources/chinese-classical-texts/atlas-v9.1/evidence/texts/LS08.txt",
+   "blob": "1da94c6be0f635f6654d5743d013730db26c12d3",
+   "role": "READ",
+   "sha256": "ce9e79689766d0c98286f7c5de2f3762189342c0d46539cba8684ae652332a6b"
+  },
+  {
+   "path": "sources/chinese-classical-texts/atlas-v9.1/evidence/texts/MS02.txt",
+   "blob": "84073fa5708266ccba14c4547bc7c8caf67fbc5f",
+   "role": "READ",
+   "sha256": "f79070ff73f1ca98991ec967f269e05eddc7aee2a9b2283dc6ee427ec900241d"
+  },
+  {
+   "path": "sources/chinese-classical-texts/atlas-v9.1/evidence/texts/MS10.txt",
+   "blob": "d2a39c50d809f2051698684041299d8f13433522",
+   "role": "READ",
+   "sha256": "aca3301bfd12593f6bd1d13eaba6469076b81e146b1fed5dccdd98c4c91928d9"
+  },
+  {
+   "path": "sources/chinese-classical-texts/atlas-v9.1/evidence/texts/MS13.txt",
+   "blob": "cac69fc67df426933e8917fb7155316bdc4050ff",
+   "role": "READ",
+   "sha256": "0e82a9cdedfebe68f4119b6d3f1f7a2603e6c799296849d4200c49ccdc493896"
+  },
+  {
+   "path": "sources/chinese-classical-texts/atlas-v9.1/evidence/texts/MS18.txt",
+   "blob": "845cc2d662563399adbee4b288b9abb4f201fddc",
+   "role": "READ",
+   "sha256": "33cd50179e02d16dd4e9384d4b15026888b0b6853318936ba65b8bb3224cae70"
+  },
+  {
+   "path": "sources/chinese-classical-texts/atlas-v9.1/evidence/texts/P06.txt",
+   "blob": "984b46febf4fc167365cf8e0cf454c7521688abb",
+   "role": "READ",
+   "sha256": "0ae44f719ddce142263398aec0c483a623671234f763a5638d1b41d1a5b06fc8"
+  },
+  {
+   "path": "sources/chinese-classical-texts/atlas-v9.1/evidence/texts/R01.txt",
+   "blob": "f169214b9bd98ba8546be8f4ca84ffd80bc9df7a",
+   "role": "READ",
+   "sha256": "745dbeccf3382758ce89cb0dae5400c78f8c0321a8f1fac687bfb894674eec99"
+  },
+  {
+   "path": "sources/chinese-classical-texts/atlas-v9.1/evidence/texts/R02.txt",
+   "blob": "bc5e7195ffdaf8105fb82b89d1c85bd3402c8811",
+   "role": "READ",
+   "sha256": "9512f50d3e87714167c96495f1791779d20991c3147f8c56e3e1d71558b22c2b"
+  },
+  {
+   "path": "sources/chinese-classical-texts/atlas-v9.1/evidence/texts/R03.txt",
+   "blob": "5a12c35e6840329a59063e58cc0a9d304dfdbf7a",
+   "role": "READ",
+   "sha256": "ec8a1cc31d66a8ec14cc0c3f9488ec9abfc8ddbf110b9ac00fbade6bede5a2a8"
+  },
+  {
+   "path": "sources/chinese-classical-texts/atlas-v9.1/evidence/texts/R04.txt",
+   "blob": "014be104432966f3144adba64285e849630e40ba",
+   "role": "READ",
+   "sha256": "858fe977b3f34c7e0b27a0d6f34971aee126e9aef0f8a74eb12e4a9a1327a750"
+  },
+  {
+   "path": "sources/chinese-classical-texts/atlas-v9.1/evidence/texts/R05.txt",
+   "blob": "c896a799a4dadd775ff8fa4b3c7998c6bf0b849d",
+   "role": "READ",
+   "sha256": "22d9193bf2ff8f4e6ff870551bbad07daf2ff9b49e4edc2ccfe898e0f9985d2a"
+  },
+  {
+   "path": "sources/chinese-classical-texts/atlas-v9.1/evidence/texts/R5BU001.txt",
+   "blob": "6761a8837069f6dbc43a31a76b3e90bc0066b14c",
+   "role": "READ",
+   "sha256": "a3dcabb13272edd34cf91d03736b40f1fac26c2a96f357b3e4374908eb2ff644"
+  },
+  {
+   "path": "sources/chinese-classical-texts/atlas-v9.1/evidence/texts/R5BU003.txt",
+   "blob": "3360ef61293b6f3e621333b097d1bfc24d6849d9",
+   "role": "READ",
+   "sha256": "2b85009d3a62fdc7135a905d5b0d66aa8f065f66dc22cf8ac7b022bf3ddb8ba3"
+  },
+  {
+   "path": "sources/chinese-classical-texts/atlas-v9.1/evidence/texts/R5CM001.txt",
+   "blob": "15e1e8ef7e4edd492ef24bb558e48a70fbff04ef",
+   "role": "READ",
+   "sha256": "7264b26472eb4a48547e88f043b7176dfa194ab1f094860fd10300e85bd80c5f"
+  },
+  {
+   "path": "sources/chinese-classical-texts/atlas-v9.1/evidence/texts/R5DY001.txt",
+   "blob": "a32ad166a90996cf7b2b39387990c6ab8966d243",
+   "role": "READ",
+   "sha256": "54805ee3c1420c9f6ada5a67fccf7ca2ec30becc5577fd186311df6129c056c2"
+  },
+  {
+   "path": "sources/chinese-classical-texts/atlas-v9.1/evidence/texts/R5DY002.txt",
+   "blob": "436663bc90156f6713fb88154f06cd226cfc2021",
+   "role": "READ",
+   "sha256": "bb2502b606433462e81556bc1fe399ffcf7fab9f6ee87cc2924abb7dfc82623c"
+  },
+  {
+   "path": "sources/chinese-classical-texts/atlas-v9.1/evidence/texts/R5DY004.txt",
+   "blob": "40b6626d9e64b61dfed84cfbdfce42f7a30e31b3",
+   "role": "READ",
+   "sha256": "273dcd09fe8c97625eb6490fd51876d1e4b550e7a76c8f36865fa0b445dfbcba"
+  },
+  {
+   "path": "sources/chinese-classical-texts/atlas-v9.1/evidence/texts/R5GV001.txt",
+   "blob": "2cb22cbe3f123ff49c4a67b8ac83fbae8b2a1c03",
+   "role": "READ",
+   "sha256": "56c89a09a440b822276cd8332c2c09f77cee04b8b30416cfd7509b91fae9a1e3"
+  },
+  {
+   "path": "sources/chinese-classical-texts/atlas-v9.1/evidence/texts/R9FIXSW001.txt",
+   "blob": "6ff312ff0d899bacef0625de58e329866fa2c1c6",
+   "role": "READ",
+   "sha256": "c02480408be40209b1e146c14f99dd0171e7826733024d5914fae5ff859c30d2"
+  },
+  {
+   "path": "sources/chinese-classical-texts/atlas-v9.1/evidence/texts/S01.txt",
+   "blob": "6a9006f321fc72f7f5910fe1ca28402a0364aeb8",
+   "role": "READ",
+   "sha256": "0c79d0a6ff3c97e4d459dabae045f4843baaefc6a01686e9ae163ea8c20bcc10"
+  },
+  {
+   "path": "sources/chinese-classical-texts/atlas-v9.1/evidence/texts/S02.txt",
+   "blob": "fd273ccf73286c720d9a2bd3c59b359ba0b2cbb8",
+   "role": "READ",
+   "sha256": "7f18bf4e031a25fb86be588e09b28f7d3d460a8d8ceb8054f77f651e0dc1a40b"
+  },
+  {
+   "path": "sources/chinese-classical-texts/atlas-v9.1/evidence/texts/S05.txt",
+   "blob": "016a18a092a38cbe4cba34b2e2266c5050edd915",
+   "role": "READ",
+   "sha256": "c52a86a278350348e8c7c8d437fa9d0369e7e2ec512d3249e42aaedfb2e0d02a"
+  },
+  {
+   "path": "sources/chinese-classical-texts/atlas-v9.1/evidence/texts/S06.txt",
+   "blob": "ddfec164ce8fde6801d94f8195914194f8f91450",
+   "role": "READ",
+   "sha256": "8e64db1cdaeb1fa37aa131dc15b951ede6ed4af4f2a3b8295485c44fd97695c3"
+  },
+  {
+   "path": "sources/chinese-classical-texts/atlas-v9.1/evidence/texts/S09.txt",
+   "blob": "627057a42c376f1e7bf27dfd815582af728ade5f",
+   "role": "READ",
+   "sha256": "3454675135aa2096023a44890430a1c47221db58b13cc35e977215c538f35262"
+  },
+  {
+   "path": "sources/chinese-classical-texts/atlas-v9.1/evidence/texts/S14.txt",
+   "blob": "00a3c2de77bc3fcd4cfbbb6833e3b32ed2cd05ee",
+   "role": "READ",
+   "sha256": "0647b2df4d62a5fd208cbd7ab16c7225459e3bec9bc70e85dc1f3a1ccd30f588"
+  },
+  {
+   "path": "sources/chinese-classical-texts/atlas-v9.1/evidence/texts/V3D06.txt",
+   "blob": "0db5dd9602a8d17fe46e4d51b277849ab8a682c8",
+   "role": "READ",
+   "sha256": "2526bd52280ab5961aac529702c4f67ae420c178aadee5ce0d53e3e8ef4e52a5"
+  },
+  {
+   "path": "sources/chinese-classical-texts/atlas-v9.1/evidence/texts/V3M04.txt",
+   "blob": "df2bc2b65d8ab88e9aa78d83fd364976fe3bd8dc",
+   "role": "READ",
+   "sha256": "75d6c639c5b056fce9e1f61c248ac981f73bf6eca024e8d813f96c97b50f79bb"
+  },
+  {
+   "path": "sources/chinese-classical-texts/atlas-v9.1/evidence/texts/V3M11.txt",
+   "blob": "151d30827fef868771936f57e39bb35e8982ccae",
+   "role": "READ",
+   "sha256": "baaeea0a685c6885cf3d696dc74cfc8f54d0f67d7672859f2460dfa7cc1921fa"
+  },
+  {
+   "path": "sources/chinese-classical-texts/atlas-v9.1/evidence/texts/V3Q01.txt",
+   "blob": "1747b5e658afa6b282001d5197706c7365487d9b",
+   "role": "READ",
+   "sha256": "f5b1878516044a27055fe7e90637f9112f934b4bd48fa358534e3327dbaf22ca"
+  },
+  {
+   "path": "sources/chinese-classical-texts/atlas-v9.1/evidence/texts/V3Q02.txt",
+   "blob": "5b45a7c14dccdaf4c0bc1ab84640002354446462",
+   "role": "READ",
+   "sha256": "e20c9a16b628e901ec7a28814490fe249eb6a873d82ac337f9743a1a1e296834"
+  },
+  {
+   "path": "sources/chinese-classical-texts/atlas-v9.1/evidence/texts/V4DA002.txt",
+   "blob": "ef2fd32ee7115a71f560fff688c668ccd591ef2a",
+   "role": "READ",
+   "sha256": "c7a330e9bf740df9e16e298b23a328a01cf2cae07dc4f2931c0799c0b88a754f"
+  },
+  {
+   "path": "sources/chinese-classical-texts/atlas-v9.1/evidence/texts/V4MO003.txt",
+   "blob": "822424e60bd8cdafbb43bbe4054f32c3d7d7397b",
+   "role": "READ",
+   "sha256": "1d27f6b3c107eb31ee94f7ce8d990926ed62661a08640baee5113542fc361730"
+  },
+  {
+   "path": "sources/chinese-classical-texts/atlas-v9.1/evidence/texts/V4SO005.txt",
+   "blob": "4396a299b7b7344135aabece1998fdac4d6dfb0f",
+   "role": "READ",
+   "sha256": "0cdaa0ae04ec6184b63df1087ef6a55483f6d056e6fe7cd0d250df38fc1650e2"
+  },
+  {
+   "path": "sources/chinese-classical-texts/atlas-v9.1/evidence/texts/V7AE01.txt",
+   "blob": "60ab821b5a155594cb0dfabd7cb97b958aab6d6b",
+   "role": "READ",
+   "sha256": "6dd07ae75a836d93cb2d9001c75e928f8ad40b668fbd1cae22f2a17b6634cb2a"
+  },
+  {
+   "path": "sources/chinese-classical-texts/atlas-v9.1/evidence/texts/XS04.txt",
+   "blob": "489b1daf396d75608de362ea66e860210a089300",
+   "role": "READ",
+   "sha256": "537fbcded14faf098a1ccdff42b9268a555eea0986fec67ee005ae5c82947dc8"
+  },
+  {
+   "path": "sources/chinese-classical-texts/atlas-v9.1/evidence/texts/XS07.txt",
+   "blob": "50f7e3d3a190cde119f5be30191256650cf4859d",
+   "role": "READ",
+   "sha256": "4e0e87cbda566da7e642717268024e204de5e0bb7ec898c33b0157b78652a08f"
+  },
+  {
+   "path": "sources/chinese-classical-texts/atlas-v9.1/evidence/texts/XS12.txt",
+   "blob": "6a78cbb9f7efde07a13d76f18876e10ead603473",
+   "role": "READ",
+   "sha256": "101968305f11bdd6caa9098ce37d48dbd39a942ac70a170ecdac2858aeb3372b"
+  },
+  {
+   "path": "sources/wang-yangming/chuanxilu-shang.json",
+   "blob": "62341985d52eca182373cc7d179ab2949e02c0b9",
+   "role": "H2",
+   "sha256": "d9fe2ba63c7b31e9b93151a278839d12ea07401599ece4ef64825d59062fb271"
+  },
+  {
+   "path": "sources/wang-yangming/chuanxilu-xia.json",
+   "blob": "28262d88a7dd3f616ed51db61fe435f6f8b26e15",
+   "role": "H2",
+   "sha256": "acf7ec6dc77adf5f8789ebc0b64f8872d342f8f94341bb602f1df5a2ae503938"
+  },
+  {
+   "path": "sources/wang-yangming/chuanxilu-zhong.json",
+   "blob": "8752c4ff3982c5a93bbfd4e11b0563562c6879a6",
+   "role": "H2",
+   "sha256": "a99f8604e24df65c49a818f4ac627eb499042fd06037ee9f5d7253c606d2215f"
+  },
+  {
+   "path": "sources/wang-yangming/daxuewen.json",
+   "blob": "d0b59cb9d3b19ef0e180704c2587dc988c8e2a85",
+   "role": "H2",
+   "sha256": "6924a2c246f519d33aec83210b98469e34cffdb6b7c602751ea3aa84d7a145d4"
+  },
+  {
+   "path": "sources/zhou-texts/guoyu-01-zhouyu-shang.json",
+   "blob": "8337d825872f7de8ce1aab5d070d2a5a1ce41fa0",
+   "role": "H1",
+   "sha256": "2457a3524af8e4e5127b257bdf6870e27e5498946a30bfa0d5ced0b6df9cab65"
+  },
+  {
+   "path": "sources/zhou-texts/guoyu-03-zhouyu-xia.json",
+   "blob": "43f9738e0435c5f4745dc871c43deb7b66d7d1d7",
+   "role": "H1",
+   "sha256": "6b23ef61b698a9f54e589ec6aa9276ee37eddc7db34cc79a83fcc38eac3c4653"
+  },
+  {
+   "path": "sources/zhou-texts/guoyu-16-zhengyu.json",
+   "blob": "fd833d65e32d3e15e9663de25fe59d1d66245413",
+   "role": "H1",
+   "sha256": "0092b1edb526f11bc28d684e352644d4a6c81e8d54b37b923965b2c31bd569e6"
+  },
+  {
+   "path": "sources/zhou-texts/shangshu-da-yu-mo.json",
+   "blob": "767164759a740473e03aa478abcf16d9004141c8",
+   "role": "H1",
+   "sha256": "61f9273d5eea320decab578733d909cd42c2504b7fe50f6e84bef4cbe8697282"
+  },
+  {
+   "path": "sources/zhou-texts/shangshu-duo-fang.json",
+   "blob": "fb7d07d80eb4e9ab95ddf700ab5929304536a16a",
+   "role": "H1",
+   "sha256": "a3344e4e0cf6f5bc2dca75c9a12d843cc8871e0e1de67482d115d8a0cca56fce"
+  },
+  {
+   "path": "sources/zhou-texts/shangshu-gaoyao-mo.json",
+   "blob": "abf1f0d119b6da9618429936d963a80d09ba4964",
+   "role": "H1",
+   "sha256": "1f81299e2a5e9b9191756ba15a6967f5419ae0e748117602674bd654ee7d5ab4"
+  },
+  {
+   "path": "sources/zhou-texts/shangshu-hong-fan.json",
+   "blob": "790e740df02064ff259792ebb0028de2c88b01ce",
+   "role": "H1",
+   "sha256": "021758f5a9d5fee79815e0cafab0c23808c44eda79e29eb52fc0ddca2c87ece1"
+  },
+  {
+   "path": "sources/zhou-texts/shangshu-jiu-gao.json",
+   "blob": "e5cec6bc9b22195cd6d3b293e9a80c85a222ee35",
+   "role": "H1",
+   "sha256": "e1fc5ffa3bfef2894fd3fbff189753f3374272b7f08dceaf6d4bb52fee7b1a52"
+  },
+  {
+   "path": "sources/zhou-texts/shangshu-kang-gao.json",
+   "blob": "557531bc87754f49be65959e33057274e9c4d7d2",
+   "role": "H1",
+   "sha256": "cb0bfc784eed01151f2ffc2616d5d895d192320ed68574a8e9f5432d0b087993"
+  },
+  {
+   "path": "sources/zhou-texts/shangshu-pan-geng-shang.json",
+   "blob": "09c80a9909411cee1e1e978f90ebf759e6d63775",
+   "role": "H1",
+   "sha256": "f5d43e478cf12d85b8fa75b84e7583e1b8be724a814ebaee85bacda2752c8e5e"
+  },
+  {
+   "path": "sources/zhou-texts/shangshu-shao-gao.json",
+   "blob": "75830cc3af1d76746a7e160dd767071f30e56b00",
+   "role": "H1",
+   "sha256": "311be2de9f4c7b7cd529cc9885964536ebc46b653f3bc61f9d311409fca10790"
+  },
+  {
+   "path": "sources/zhou-texts/shangshu-taishi-shang.json",
+   "blob": "dcb862cb72f68d9c9fb26ec1c569ab6567b3a91e",
+   "role": "H1",
+   "sha256": "cef556e207e9b27ce9b742fdc0e018321138a9c739a81a241e60550195952b51"
+  },
+  {
+   "path": "sources/zhou-texts/shangshu-taishi-zhong.json",
+   "blob": "37af47c3bc18d4d7ca87a6862b2138ea5a97b9ad",
+   "role": "H1",
+   "sha256": "54c7a1f55ef63ef516fc0e8b9f246ee99afe6f81b063c0be7008f1988c045101"
+  },
+  {
+   "path": "sources/zhou-texts/shangshu-wu-yi.json",
+   "blob": "22e2309f5eee7a748965fc486d809a37bff22617",
+   "role": "H1",
+   "sha256": "e37bc4af869be5a7a060d315012341cce6b8bec4275e7332bfbfd1de0dbe5546"
+  },
+  {
+   "path": "sources/zhou-texts/zuozhuan-huan.json",
+   "blob": "69a12bf1f16b4e2b1eafe193352065f535d05b15",
+   "role": "H1",
+   "sha256": "3bbc284fb595595924de366f32cf6c7c404915bb120901f5b0010273c520d97d"
+  },
+  {
+   "path": "sources/zhou-texts/zuozhuan-xi.json",
+   "blob": "6478ff4bdc8766cebf9a23037adf3c443c9fd98c",
+   "role": "H1",
+   "sha256": "bc9e2d69cfa711afbee4e3a391c67f431dd16f2806da2d8c890c9e34c3cab056"
+  },
+  {
+   "path": "sources/zhou-texts/zuozhuan-xiang.json",
+   "blob": "8183eb9f19c3bf745238a6c9435415a0c27a0550",
+   "role": "H1",
+   "sha256": "01238c23539f082823b99a9d717507318e63ce3dfa87853968c4105186c4de5b"
+  },
+  {
+   "path": "sources/zhou-texts/zuozhuan-zhao.json",
+   "blob": "7837602036018a1e3f62f0a854d226cc06adb11f",
+   "role": "H1",
+   "sha256": "6cf6ed381fd7122673fc6b86feb4013bf6283f2904df47515c5ddeb2a2e3bde4"
+  },
+  {
+   "path": "sources/zhou-texts/zuozhuan-zhuang.json",
+   "blob": "e3c267e553cfecea020ce62730e2e6f74b4bc98a",
+   "role": "H1",
+   "sha256": "24c0066be7ad62a3152cc62278fe948b0d0d5e585434a756560bd35beb2ebf19"
+  },
+  {
+   "path": "sources/zhouyi-yizhuan/commentary/waizhuan-5.json",
+   "blob": "6b6afe4c6ea3392e95f5458e52c1cd92a9d7760f",
+   "role": "H2",
+   "sha256": "b84bc0f07522696fe639fb922e0510a0af4d85998e00164d70fcb9178652d527"
+  },
+  {
+   "path": "sources/zhouyi-yizhuan/commentary/zhengyi-10.json",
+   "blob": "10a233971b3c600571067f54706ad200cd230287",
+   "role": "H2",
+   "sha256": "9331380dc9b58dc12b10ac6f486aaf19cd8b584c296acd9f964ab2f550b2b8fd"
+  },
+  {
+   "path": "sources/zhouyi-yizhuan/hexagrams/01.json",
+   "blob": "1d3e73cf8a2c90120da9022cb140776d0c9a9707",
+   "role": "H2",
+   "sha256": "aa49af05c031035a3ea2ae638c6ece6d7f078bd14549148319d239ce98a12ca6"
+  },
+  {
+   "path": "sources/zhouyi-yizhuan/hexagrams/02.json",
+   "blob": "121a0eb609902d983034f7e10c00928456c18f21",
+   "role": "H2",
+   "sha256": "16d18278997156707a9d2b04a2a2c7d46724122e2da013efc17e1ccf00d70688"
+  },
+  {
+   "path": "sources/zhouyi-yizhuan/hexagrams/03.json",
+   "blob": "107967ccb415c43361eca17590260e990c301051",
+   "role": "H2",
+   "sha256": "0502363f16a899b61f315d5a148f16092ab125f192caa9316c4c228ee3a1b2d8"
+  },
+  {
+   "path": "sources/zhouyi-yizhuan/hexagrams/04.json",
+   "blob": "1f84f42c9a010b8c5b744e78464ef2d556bf26bb",
+   "role": "H2",
+   "sha256": "5e7b3c24d5cedde9128511c5294ed566d0daaf8e4c02e16b7af7d447dfee59c9"
+  },
+  {
+   "path": "sources/zhouyi-yizhuan/hexagrams/05.json",
+   "blob": "7acc0147d78079f2999c6f095975ef09b2bf626b",
+   "role": "H2",
+   "sha256": "8b4c05d9664659669039258f8a0973d352cfe7162b512b99c6a14831729d119a"
+  },
+  {
+   "path": "sources/zhouyi-yizhuan/hexagrams/06.json",
+   "blob": "995109e46aa20005de8db8ea6c6e86eff2157b79",
+   "role": "H2",
+   "sha256": "7ef1161a9c4b2e0f50c739f77f806efa8c31ade5305811a2bed745747d3306c7"
+  },
+  {
+   "path": "sources/zhouyi-yizhuan/hexagrams/07.json",
+   "blob": "da75d22611e721dbc6493e03419dc47dccc55337",
+   "role": "H2",
+   "sha256": "0d513b96fe31dfbb5e08019202a9b3c09439803d9d84f118e0e55bfc80269e5a"
+  },
+  {
+   "path": "sources/zhouyi-yizhuan/hexagrams/08.json",
+   "blob": "f7b2c698763eb276c03176fbf26dd6eb25c5d49d",
+   "role": "H2",
+   "sha256": "18a7e9b9bb7d466ac4ede84dc7e56634e5e52b05cf56103954b8e1b984340da0"
+  },
+  {
+   "path": "sources/zhouyi-yizhuan/hexagrams/09.json",
+   "blob": "a8a992c85ee7bc59c6ce3c280f1e4e92971e0806",
+   "role": "H2",
+   "sha256": "0c31746ac5e412cf4d748fe76e2ef1f072f866c1a368b91db8f4e99e4d85c590"
+  },
+  {
+   "path": "sources/zhouyi-yizhuan/hexagrams/10.json",
+   "blob": "b6dea09fd5ea44b9b3a7d8f284a397b7b5847731",
+   "role": "H2",
+   "sha256": "55efa74618ef7716740f5535d83c0dd0ec0fe5292082d1ce902e82b893b612ab"
+  },
+  {
+   "path": "sources/zhouyi-yizhuan/hexagrams/11.json",
+   "blob": "2089411695d7b40a249ad1c226e91d4eef7b33a4",
+   "role": "H2",
+   "sha256": "1eaed91fe77fc62b927ed72afdf703e0e99dd3d6ad3c6068efd352f2e253b5af"
+  },
+  {
+   "path": "sources/zhouyi-yizhuan/hexagrams/12.json",
+   "blob": "0dad68d02f62ab006eb3551325ae5c732193cbb9",
+   "role": "H2",
+   "sha256": "7edc1a59af6b5de2f60ea9ae872f8c38e9464facce78425a82e3276f291ca8f1"
+  },
+  {
+   "path": "sources/zhouyi-yizhuan/hexagrams/13.json",
+   "blob": "e9d157595f0b9271daec9b3de39fed34b5305041",
+   "role": "H2",
+   "sha256": "f9b5d785041af63b9c4e52ff10f7b8c50804cbc5221410805573cdce4f01e7d9"
+  },
+  {
+   "path": "sources/zhouyi-yizhuan/hexagrams/14.json",
+   "blob": "c5468aee4c58f0cddb0116dcafe316a0773bd15b",
+   "role": "H2",
+   "sha256": "557849d5ecd0efa7602a3806517a84edd9b225b6f08874e9420d6deaa9a37ecd"
+  },
+  {
+   "path": "sources/zhouyi-yizhuan/hexagrams/15.json",
+   "blob": "8892ff4b61e46e00a21027af2bef25a56fa4a2b5",
+   "role": "H2",
+   "sha256": "e2fe212c342ee3e978be5e2bbc0c87e17cf3e0e06592830c2855f1ecd893ee0b"
+  },
+  {
+   "path": "sources/zhouyi-yizhuan/hexagrams/16.json",
+   "blob": "eb6918dcc0f5c77942c74711c4a1b4326d8a843c",
+   "role": "H2",
+   "sha256": "4b00176d4204048502da03710b3a33334eed9279c070dbdcee5f6c8cfbc88b0b"
+  },
+  {
+   "path": "sources/zhouyi-yizhuan/hexagrams/17.json",
+   "blob": "b0d5ba6952cfe1ede7e8ae2c0ab9961d5a7b00d7",
+   "role": "H2",
+   "sha256": "2ca405c4fb6fd0f7ef3dc648d78f1d78ac6498aee4c3e7f182c93d954fd83037"
+  },
+  {
+   "path": "sources/zhouyi-yizhuan/hexagrams/18.json",
+   "blob": "91e44d1f5d5985ff079c6a04a17d900cb7e6c265",
+   "role": "H2",
+   "sha256": "decb8422cf7cb5a6ec51f869572cc4ff7ecbaf5d95210fad999a3b5ba4be71ca"
+  },
+  {
+   "path": "sources/zhouyi-yizhuan/hexagrams/19.json",
+   "blob": "8dfafe8130f38508bc323e6c2ebcdda3bc7c9319",
+   "role": "H2",
+   "sha256": "3fe742a7a02fbc5acae448c310bcb79edc468420c1194bffe9f8bdbfca2728ec"
+  },
+  {
+   "path": "sources/zhouyi-yizhuan/hexagrams/20.json",
+   "blob": "adab5ffba700b48d76d532955d7e64a66f6fda4f",
+   "role": "H2",
+   "sha256": "670f139fdabe55b548f5bc8606360a9f375dd01b4c89782a6c9ee2c7269898aa"
+  },
+  {
+   "path": "sources/zhouyi-yizhuan/hexagrams/21.json",
+   "blob": "60d137445e36a493d222952de01356b684bd775d",
+   "role": "H2",
+   "sha256": "3261dba8cec4324704f6c25ff391d646544f0fa0f82fa82ec02868d435f27912"
+  },
+  {
+   "path": "sources/zhouyi-yizhuan/hexagrams/22.json",
+   "blob": "9b7b88617d6913b71cdba0b4cb5cd4d21beabcd2",
+   "role": "H2",
+   "sha256": "d76532a847425ee38c3a4198580f56fd3503b72f85d7b91d4e12c6a0138c2e5b"
+  },
+  {
+   "path": "sources/zhouyi-yizhuan/hexagrams/23.json",
+   "blob": "3cf30839843722caa64453982fe185cb164dc007",
+   "role": "H2",
+   "sha256": "aaf104ab7cb152eceadf4021f568818afdc2df7849487387dbfff26a30b96c93"
+  },
+  {
+   "path": "sources/zhouyi-yizhuan/hexagrams/24.json",
+   "blob": "4c4820f05b1568a81cefc59859c55de434900578",
+   "role": "H2",
+   "sha256": "0b67f5b4d3522c1e7777e810e1c5bb90548e1cbfb4ff8729c964e723b575c650"
+  },
+  {
+   "path": "sources/zhouyi-yizhuan/hexagrams/25.json",
+   "blob": "54c5c364afc4fe0b67e078f4eaebe5a92f4087b1",
+   "role": "H2",
+   "sha256": "611aa2f5a072fea133787c3df7be34a9e840c899e854d60932e56ac62f693ed2"
+  },
+  {
+   "path": "sources/zhouyi-yizhuan/hexagrams/26.json",
+   "blob": "b3350acb80a0108aa1434f296e8203039ad6945a",
+   "role": "H2",
+   "sha256": "a881bdc6953eb2059de30e09203fc59bcecabbb19df50964a58016c36f89b43a"
+  },
+  {
+   "path": "sources/zhouyi-yizhuan/hexagrams/27.json",
+   "blob": "5819383bca8dbf79ce7d074cc3672dd1a34b844b",
+   "role": "H2",
+   "sha256": "63a264118e4813267021d215d74c8d2459081d60518d362cd93a842a86e8269d"
+  },
+  {
+   "path": "sources/zhouyi-yizhuan/hexagrams/28.json",
+   "blob": "ffdec26a3550d24757085811d36fecece4400493",
+   "role": "H2",
+   "sha256": "af35ad04831f8dfb56d3d2c480aa13c6dc28aab47da5c310cf9f4cc8011ff7a3"
+  },
+  {
+   "path": "sources/zhouyi-yizhuan/hexagrams/29.json",
+   "blob": "f3b2236621a9719935aae7223ed72544f56bcc90",
+   "role": "H2",
+   "sha256": "6b8c0d18aaf56e2e03070e4bdf5c753196de7e58ae17ca6b17c3e90f1859266b"
+  },
+  {
+   "path": "sources/zhouyi-yizhuan/hexagrams/30.json",
+   "blob": "b9d278c0942ea81d3a36ad775da7b4569a9c8f7d",
+   "role": "H2",
+   "sha256": "3c95ac4f4607e2fe33fe44b6393554d6e03997ac4e5de18fc58b6d017dc56cb5"
+  },
+  {
+   "path": "sources/zhouyi-yizhuan/hexagrams/31.json",
+   "blob": "3ee9d6b0eb8695dff3a763b1aa7824f12937f2db",
+   "role": "H2",
+   "sha256": "6ad0550ac04079ceb52543e0c9dc6ff79ff6f50982aae855de9b22ee83346d1d"
+  },
+  {
+   "path": "sources/zhouyi-yizhuan/hexagrams/32.json",
+   "blob": "5c2b9f1518905f72fb74b0956c8072048e051711",
+   "role": "H2",
+   "sha256": "de4dba6dff5568964e1d821267db7ef705e5904e4a17e243a903529f02b963d6"
+  },
+  {
+   "path": "sources/zhouyi-yizhuan/hexagrams/33.json",
+   "blob": "0f91d5223e0d1471fe79b4bc30cddeda5868cade",
+   "role": "H2",
+   "sha256": "36871f29183ec224991cc084d6ad0aa5fdd65745a66ea41b7f20137b5ea57677"
+  },
+  {
+   "path": "sources/zhouyi-yizhuan/hexagrams/34.json",
+   "blob": "a9002abe81f10062a4710a143695ead078152e8f",
+   "role": "H2",
+   "sha256": "427d6ae736553df425e2dcadba1b823146a9c4f089535de9930f2f7a66128eae"
+  },
+  {
+   "path": "sources/zhouyi-yizhuan/hexagrams/35.json",
+   "blob": "419053d720fa3070a1fecd88119f6479ac722575",
+   "role": "H2",
+   "sha256": "2c8be2fc071007d9cf1c83abd716062b6df1088ab6d563ab2fee1c7055c87d50"
+  },
+  {
+   "path": "sources/zhouyi-yizhuan/hexagrams/36.json",
+   "blob": "3a96ca663b82e500c6fde377f8910216b25b9c25",
+   "role": "H2",
+   "sha256": "edaeedbe24556c82bd0f2b0313681b8d779dee64e51345526c79a7db7a0621f0"
+  },
+  {
+   "path": "sources/zhouyi-yizhuan/hexagrams/37.json",
+   "blob": "6f111f882725fbac3b137e1415f537142e140b70",
+   "role": "H2",
+   "sha256": "5b9cfa973584288e74d8330618b0bc3ad399c217aa9049782665a2d64f0f4944"
+  },
+  {
+   "path": "sources/zhouyi-yizhuan/hexagrams/38.json",
+   "blob": "5a061a6f61b12921c016ec0c7abc92996030f3b1",
+   "role": "H2",
+   "sha256": "0a7bf478ca9d8cf934641953412654b0db00ce3b9b7e30eeee7c94988bae7cee"
+  },
+  {
+   "path": "sources/zhouyi-yizhuan/hexagrams/39.json",
+   "blob": "05a578fd0f0e3a7ea261bfb43190e6ce2583d663",
+   "role": "H2",
+   "sha256": "fe505373bf4ede46780d6161c494ce606a8342162cb140f1eba91fa57be2e917"
+  },
+  {
+   "path": "sources/zhouyi-yizhuan/hexagrams/40.json",
+   "blob": "3126589f5d5e54d1e22eedf0d34020e40c6bc465",
+   "role": "H2",
+   "sha256": "6ea93b45606fca94f9a82b032180c54d25830fb6ceb11d60c0e4bd2bc8e4b536"
+  },
+  {
+   "path": "sources/zhouyi-yizhuan/hexagrams/41.json",
+   "blob": "273504ba1987691bb522b3b4065387ac3fe25014",
+   "role": "H2",
+   "sha256": "1268220c5ff6f97e66ed1a52cebff3cba8230e8befc38597849c09b52f15727a"
+  },
+  {
+   "path": "sources/zhouyi-yizhuan/hexagrams/42.json",
+   "blob": "d41abe92e23c094f0157f885f3aea65afaf491ea",
+   "role": "H2",
+   "sha256": "bf0a14a89ac071f2affe72c9b7a70dc667c029dd9052a59df5beed281c28e390"
+  },
+  {
+   "path": "sources/zhouyi-yizhuan/hexagrams/43.json",
+   "blob": "7d0aef9d153f48a2507ef66c5795a7dbb158e1c6",
+   "role": "H2",
+   "sha256": "918d1cba755f268c526d6ced66752fafe000e305c5cc1f5ff167ab4a802bbe74"
+  },
+  {
+   "path": "sources/zhouyi-yizhuan/hexagrams/44.json",
+   "blob": "33298f71f5756166372b0726af2f0f6d3bb5991b",
+   "role": "H2",
+   "sha256": "85365ca18ebcaf7201161df440a2d73ed0af9d1be95de1484188e2a47486849d"
+  },
+  {
+   "path": "sources/zhouyi-yizhuan/hexagrams/45.json",
+   "blob": "3793d7832d41af7ea8b8beb20f36daf8eab03415",
+   "role": "H2",
+   "sha256": "097eb6c3bfea29deaae917b8518a39b09a88b0e672ba7f721a3a26a4815788d3"
+  },
+  {
+   "path": "sources/zhouyi-yizhuan/hexagrams/46.json",
+   "blob": "ba922c7b9707e1c84f5713bb70e237b48eaee0ab",
+   "role": "H2",
+   "sha256": "6528e1b8c9f8b9b8ee29acbb782a4112ed8daf7ce62657965223322c0df6dad5"
+  },
+  {
+   "path": "sources/zhouyi-yizhuan/hexagrams/47.json",
+   "blob": "430b47234bb9bea999234d5061002de7b2148f08",
+   "role": "H2",
+   "sha256": "1530caf96778d09492932b9df59ce62ec55b6948da5e234387118ea95e419dc9"
+  },
+  {
+   "path": "sources/zhouyi-yizhuan/hexagrams/48.json",
+   "blob": "37ba4a023e1adb136af4c4dbf92cbe115e8ef3e7",
+   "role": "H2",
+   "sha256": "4d5e4a0d2a321acaf40e709e8410ececd832ba3b92bf4bc7c7916ef1a01bed6a"
+  },
+  {
+   "path": "sources/zhouyi-yizhuan/hexagrams/49.json",
+   "blob": "8c53454c015daa9b5dc0587b7e1a7d14b33b82a3",
+   "role": "H2",
+   "sha256": "09fab3638372d95996dcabf04b063ef2ae89c75e06715cfbf180d4db40318e3c"
+  },
+  {
+   "path": "sources/zhouyi-yizhuan/hexagrams/50.json",
+   "blob": "1e6ccc86377329d00d5d2d38f41806a1c4cae8a2",
+   "role": "H2",
+   "sha256": "f0900f3be8b8701fdedb4e511be606bf1d184c9e2efe35afc93fdec0251e076b"
+  },
+  {
+   "path": "sources/zhouyi-yizhuan/hexagrams/51.json",
+   "blob": "5cc724fbc02f629c30c2ed8d0c86a19acdf4b0ac",
+   "role": "H2",
+   "sha256": "b4ac8cee4ed9c85ff7f44c68730d8e689d1498ddd911bab40a4935988c57bb8a"
+  },
+  {
+   "path": "sources/zhouyi-yizhuan/hexagrams/52.json",
+   "blob": "3313b280106665938d7d292ab870973f611bf79c",
+   "role": "H2",
+   "sha256": "8824c80512a3c8bac2efb10697a97d80b00d72f55d37c997058584f81eaa9320"
+  },
+  {
+   "path": "sources/zhouyi-yizhuan/hexagrams/53.json",
+   "blob": "58ba6412672ca6ddd5042855a6386e2846434963",
+   "role": "H2",
+   "sha256": "b3d31a365b2b16244d58265e7959f5a96f394c1e6132e4b588fec7a0b2e7d8e3"
+  },
+  {
+   "path": "sources/zhouyi-yizhuan/hexagrams/54.json",
+   "blob": "7195b73f28f7b8a4f97204527f51f3190c504ba5",
+   "role": "H2",
+   "sha256": "5836fe571f982bb3b2c2bf6a04582777b8e8c6aaf1cfcb87d2eae4deff796ae0"
+  },
+  {
+   "path": "sources/zhouyi-yizhuan/hexagrams/55.json",
+   "blob": "8e51e12ec62d208fb470ede5cbba0517cfea5ff2",
+   "role": "H2",
+   "sha256": "91b8b17144178dc7eab0d8927495d5d36b4b0014189a5cb7c658f13279ab2d96"
+  },
+  {
+   "path": "sources/zhouyi-yizhuan/hexagrams/56.json",
+   "blob": "e219e6d65b22d313917266c2e0f1c42f95d22bea",
+   "role": "H2",
+   "sha256": "9141ac72a9c870c6aa707d74dcef5e44debb2b82cfc326de0a8ef44f3ca39e2d"
+  },
+  {
+   "path": "sources/zhouyi-yizhuan/hexagrams/57.json",
+   "blob": "345bc65ba5a289ac3335761c55cdc8d2dc026d38",
+   "role": "H2",
+   "sha256": "b43b08fd2f8eaac9e784dd3dbd69e26cb18bef9f8cf2d5f9b3c07a9d12e70685"
+  },
+  {
+   "path": "sources/zhouyi-yizhuan/hexagrams/58.json",
+   "blob": "844f57ef5eb0ef4cbfdbeb4a311636152808744d",
+   "role": "H2",
+   "sha256": "cee0e4399da78e35b3739282902ab0acdc63c62203452bd321d7dbd28f1a3bfc"
+  },
+  {
+   "path": "sources/zhouyi-yizhuan/hexagrams/59.json",
+   "blob": "3a14479b2c797da70521cc3e35391b51066b915e",
+   "role": "H2",
+   "sha256": "91bc451f6cfa7f59c5e3c3dfdd304f9503abb7a5c2dcf00099677ba924381186"
+  },
+  {
+   "path": "sources/zhouyi-yizhuan/hexagrams/60.json",
+   "blob": "e4c8af4eb3c1a1de821fb0adbb91ff09b3ad1e47",
+   "role": "H2",
+   "sha256": "38cd00ec1c32e9f08e988a57a7c01e5929f71b1266dededbebdbac038b60b472"
+  },
+  {
+   "path": "sources/zhouyi-yizhuan/hexagrams/61.json",
+   "blob": "6d257e1af1a528303c78b2b12bdb5a47717a3b04",
+   "role": "H2",
+   "sha256": "45dfd35ffa7249676baa2b09cf5ee4d6e94e1136170ec1a9c346377f056ff5df"
+  },
+  {
+   "path": "sources/zhouyi-yizhuan/hexagrams/62.json",
+   "blob": "532c24123156348c33626e1eadfbea435f551b3b",
+   "role": "H2",
+   "sha256": "c2fe0c37e6b2b664b5c4258e50d4c8dca1c2a49d6f3ee60883dcbbad4936dfce"
+  },
+  {
+   "path": "sources/zhouyi-yizhuan/hexagrams/63.json",
+   "blob": "f6c1ee6b01d9b62c3a2190011a37aa07cacc209c",
+   "role": "H2",
+   "sha256": "8bd58e261c971b67153b18f97b96b72f555612b373de8e2362c46e40c1086cc9"
+  },
+  {
+   "path": "sources/zhouyi-yizhuan/hexagrams/64.json",
+   "blob": "56fc89c84044fcdd7da62f09cb0827580cc5a116",
+   "role": "H2",
+   "sha256": "c4f85d6a321b267d71c86a5a87d63411fb8426dc0ccf38c208efc86a314fefb2"
+  },
+  {
+   "path": "sources/zhouyi-yizhuan/lueli/bianwei.json",
+   "blob": "9d15a67438d3c56756a57426d06409cc5f43d4a3",
+   "role": "H2",
+   "sha256": "2536ebd9707e10f6d45e9bf9f6e5725782f9999ec0b71bb80af0437a577ca853"
+  },
+  {
+   "path": "sources/zhouyi-yizhuan/lueli/guale.json",
+   "blob": "8da61d2f951024ae326a1c595919c464714fb80c",
+   "role": "H2",
+   "sha256": "8e25ea7cad151a337d96811cc05160b22c3fcd68ce3aa0673c92cac5be0916ea"
+  },
+  {
+   "path": "sources/zhouyi-yizhuan/lueli/index.json",
+   "blob": "46de14200056b14c05bef6d0029978a474513f58",
+   "role": "H2",
+   "sha256": "c89674b53f36c76dabcf68fe4da2ed072ebecaf1cf7d8723404022d2dacda163"
+  },
+  {
+   "path": "sources/zhouyi-yizhuan/lueli/lueli-xia.json",
+   "blob": "ef23a07e6b59677eaf3f8044bf7c1849de4200f4",
+   "role": "H2",
+   "sha256": "ba2c660f6703bb15c39280cab494ffb937b587006d56d520dae5a4b592ce5840"
+  },
+  {
+   "path": "sources/zhouyi-yizhuan/lueli/minggua-shibian-tongyao.json",
+   "blob": "408f5609f5eda646fc2cb1e9c2086ba30a6511b6",
+   "role": "H2",
+   "sha256": "cc9936c22098879fc0715cf93a23a45f8a8e5e5d320ada6b3a4681c2c59c1fa6"
+  },
+  {
+   "path": "sources/zhouyi-yizhuan/lueli/mingtuan.json",
+   "blob": "3cab71d97bc325941a3f20207eb6e474bb40aed9",
+   "role": "H2",
+   "sha256": "fd52255f3dc7bb148e6469e528e93d750af0d2e7c1796eb94011f3ab1f4bd769"
+  },
+  {
+   "path": "sources/zhouyi-yizhuan/lueli/mingxiang.json",
+   "blob": "776782cab322b9ecae553d104bc099d454b95223",
+   "role": "H2",
+   "sha256": "80d8444038f865baf114f3ec5e65eb97b3e244629d0148f77db09b8578ab894a"
+  },
+  {
+   "path": "sources/zhouyi-yizhuan/lueli/mingyao-tongbian.json",
+   "blob": "a4c9a1ffb1e4cf10c47172fc77e6b64ecfb2d8e1",
+   "role": "H2",
+   "sha256": "a607515c9a0a575e59028dfad3c3b154cf4ce0ede9da540b550d9fbc116a4abb"
+  },
+  {
+   "path": "sources/zhouyi-yizhuan/yizhuan/shuogua.json",
+   "blob": "0308463d855c13c0dd7e71b566b51f6ac4a73a0d",
+   "role": "H2",
+   "sha256": "7cf7b04df74f44311ae7634ccdea6ff677f9c4222863fcd640da471eae74881b"
+  },
+  {
+   "path": "sources/zhouyi-yizhuan/yizhuan/wenyan.json",
+   "blob": "21fd30666236adf3616be79f9051404b83d0f5e8",
+   "role": "H2",
+   "sha256": "1af9ff81ce74e4883c9e3fb0d4661aed6a4bd606cd3d4d51a3f6e82938214eaa"
+  },
+  {
+   "path": "sources/zhouyi-yizhuan/yizhuan/xici-shang.json",
+   "blob": "dfe852594fd0b717eca534a862188a583b982fdb",
+   "role": "H2",
+   "sha256": "f3d5c0fd01e1663e6ad19a3e5cb81cf6df197210e88056340bd66812d0cf4f2a"
+  },
+  {
+   "path": "sources/zhouyi-yizhuan/yizhuan/xici-xia.json",
+   "blob": "9c4d7b9707e6ac3df79b44efb40d29dec5a38d8e",
+   "role": "H2",
+   "sha256": "ae839b81aa145be8224fd8c88701a3ff299e8d3cc5983d84b1fd9e506935b474"
+  },
+  {
+   "path": "sources/zhouyi-yizhuan/yizhuan/xugua.json",
+   "blob": "a8ff1b7c369901470f65b328fd4d4ae0e183f3f2",
+   "role": "H2",
+   "sha256": "2e997070e4647a70b781b6cac74638b9ca384de1dd72e4b68e47f23f8e57029b"
+  }
+ ]
+}
