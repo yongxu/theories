@@ -2,14 +2,14 @@
 
 ## Summary
 
-- Leaf Lean modules covered: **272/272**
+- Leaf Lean modules covered: **273/273**
 - Import-only modules outside the leaf count: `Dao.Core.Kernel`, `Dao.Core.Spine`
-- Dynamics catalog entries: **225** (mapped: **220**, `unmapped_yet`: **5**)
-- Lean anchors verified: **1879/1879**
+- Dynamics catalog entries: **226** (mapped: **220**, `unmapped_yet`: **6**)
+- Lean anchors verified: **1892/1892**
 - Glyphs: **514** | Senses: **2110** | Compounds: **165** | Specimens: **20**
-- L3 Laws: **47** (`law_formula` 42, `wall_law` 2, `instance_binding` 3) | L4 Lowering Contracts: **6** (`L4_machine_refinement` 5, `L4_meta_index` 1)
-- Edges: intra **2154**, inter **1095**, sense→dynamic **1088**, dynamic_relations **368** (isolated dynamics: **0**)
-- **L1+L2 Lexical Precision**: **172/225** total (**172/220** non-Wasm) — `exact_primitive` dynamics: **117**, `exact_combinator` dynamics: **89**
+- L3 Laws: **48** (`law_formula` 43, `wall_law` 2, `instance_binding` 3) | L4 Lowering Contracts: **6** (`L4_machine_refinement` 5, `L4_meta_index` 1)
+- Edges: intra **2154**, inter **1095**, sense→dynamic **1088**, dynamic_relations **373** (isolated dynamics: **0**)
+- **L1+L2 Lexical Precision**: **172/226** total (**172/221** non-Wasm) — `exact_primitive` dynamics: **117**, `exact_combinator` dynamics: **89**
 
 ## 4-Layer Architectural Coverage (`L1–L4` Disjoint)
 
@@ -17,17 +17,17 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 
 | Layer | Dynamics | Share |
 |---|---:|---:|
-| `L1_primitive` | 117 | 52.0% |
-| `L2_combinator` | 55 | 24.4% |
-| `L3_law` | 47 | 20.9% |
+| `L1_primitive` | 117 | 51.8% |
+| `L2_combinator` | 55 | 24.3% |
+| `L3_law` | 48 | 21.2% |
 | `L4_contract` | 6 | 2.7% |
 | `unrepresented` | 0 | 0.0% |
 
 ## Dynamic Relations Graph (`dynamic_relations.json`)
 
-- Total edges: **368** | Isolated dynamics (degree 0): **0**
-- By type: `refines` **55**, `analogous_to` **22**, `instantiates` **60**, `lifts_to` **109**, `dual_of` **8**, `obstructs` **6**, `composes_with` **105**, `counter_regime_of` **3**
-- By evidence: `lean_refines` **54**, `lean_analogous` **18**, `lean_import` **201**, `xmod_spine` **60**, `math_dual` **35**
+- Total edges: **373** | Isolated dynamics (degree 0): **0**
+- By type: `refines` **55**, `analogous_to` **23**, `instantiates` **60**, `lifts_to` **110**, `dual_of` **8**, `obstructs` **6**, `composes_with` **108**, `counter_regime_of` **3**
+- By evidence: `lean_refines` **54**, `lean_analogous` **18**, `lean_import` **205**, `xmod_spine` **60**, `math_dual` **36**
 
 ## Coverage by Rank
 
@@ -36,7 +36,7 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 | Core | 96 | 96 | 0 |
 | Analysis | 38 | 38 | 0 |
 | Learning | 23 | 23 | 0 |
-| Alignment | 56 | 51 | 5 |
+| Alignment | 57 | 51 | 6 |
 | CrossRank | 12 | 12 | 0 |
 
 ## Topology & Purity Metrics
@@ -156,6 +156,7 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 | `Dao.Alignment.Theory.TrayLearning` | Alignment | `zero` | `D-ALN-002` | 3 |
 | `Dao.Alignment.Theory.UnaskedResponse` | Alignment | `zero` | `D-ALN-002` | 3 |
 | `Dao.Alignment.Theory.UnitFormation` | Alignment | `zero` | `D-ALN-054`, `D-XMOD-011` | 29 |
+| `Dao.Alignment.Theory.VoluntaryRelease` | Alignment | `zero` | `D-ALN-057` | 0 |
 | `Dao.Alignment.Theory.VortexAndRepair` | Alignment | `zero` | `D-ALN-009`, `D-ALN-010`, `D-ALN-052`, `D-ALN-053` | 13 |
 | `Dao.Analysis.Decision.ActionValue` | Analysis | `mathlib` | `D-ANAL-010` | 2 |
 | `Dao.Analysis.Decision.BeliefSynthesis` | Analysis | `mathlib` | `D-ANAL-018`, `D-ANAL-030`, `D-XMOD-003` | 10 |
@@ -328,7 +329,7 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 | `Dao.Learning.Neural.SuperpositionAndLoRA` | Learning | `mathlib` | `D-LRN-010`, `D-LRN-018`, `D-LRN-019` | 10 |
 | `Dao.Learning.Neural.SymmetrySplitting` | Learning | `mathlib` | `D-LRN-023` | 3 |
 
-## `unmapped_yet` Dynamics (5)
+## `unmapped_yet` Dynamics (6)
 
 | ID | Rank | Family | Title | Modules |
 |---|---|---|---|---|
@@ -337,3 +338,4 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 | `D-ALN-031` | Alignment | `06_governance_timing_harmony` | 验证裁决Wasm标量层 | `Dao.Alignment.Runtime.VerdictWasmScalars` |
 | `D-ALN-032` | Alignment | `06_governance_timing_harmony` | 验证裁决Wasm切面层 | `Dao.Alignment.Runtime.VerdictWasmCuts` |
 | `D-ALN-033` | Alignment | `06_governance_timing_harmony` | 验证裁决Wasm顶层 | `Dao.Alignment.Runtime.VerdictWasmModule` |
+| `D-ALN-057` | Alignment | `06_governance_timing_harmony` | 迟滞放开之三时界 | `Dao.Alignment.Theory.VoluntaryRelease` |

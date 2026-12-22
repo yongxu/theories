@@ -1352,6 +1352,34 @@
         "Dao.Alignment.Theory.RelativeAlignmentArchitecture.rotatingReferenceBreaksDeadlockWithoutSovereignty"
       ],
       "note": "D-ALN-056 Alignment relative interface and loop audit."
+    },
+    {
+      "id": "LAW-048",
+      "dynamic_id": "D-ALN-057",
+      "kind": "law_formula",
+      "title": "松开释守之期界",
+      "text": "未变而先释，必耗逾底；久守而不释，当变亦耗逾底。迟滞之耗与转耗不逾余，当且唯当有凭前录而择者，于变与未变并守底。",
+      "slots": {
+        "premises": "「两域」定演，「已变」自始即然；「底」正而不逾「初储」，「守耗」与「早耗」尽正。未及「迟滞」，「两域」之录全同；既「释」不复「守」，「未变」下步步「早耗」乃所设之律。",
+        "mechanism": "凡凭前录而择者，于未及「迟滞」时「两域」所择必同：早释则「未变」耗尽，久守则「已变」耗尽，迟释则逾「转耗」之界。",
+        "conclusion": "「两域」并守底之「循录择法」存，当且唯当「迟滞」之「守耗」合「转耗」不逾「初储」所余；既及而释者，于此时兼守「两域」。"
+      },
+      "sense_ids": [
+        "松@sōng@H4",
+        "释@shì@H4",
+        "滞@zhì@H4",
+        "耗@hào@H4"
+      ],
+      "compound_forms": [],
+      "lean_anchors": [
+        "Dao.Alignment.Theory.VoluntaryRelease.releaseFeasibleIff",
+        "Dao.Alignment.Theory.VoluntaryRelease.holdForeverCollapsesShifted",
+        "Dao.Alignment.Theory.VoluntaryRelease.prematureReleaseCollapsesUnshifted",
+        "Dao.Alignment.Theory.VoluntaryRelease.timelyReleaseSucceedsBothRegimes",
+        "Dao.Alignment.Theory.VoluntaryRelease.threeClockCausalReleaseImpossibility",
+        "Dao.Alignment.Theory.VoluntaryRelease.causalVoluntaryReleaseIff"
+      ],
+      "note": "D-ALN-057 Alignment voluntary release (extension, strict #[] zero-axiom). Narrowed scope (DE-30): deterministic two-regime model where .shifted holds from t = 0 (no mid-run unknown shift time); .released is absorbing and per-step prematureDrain in .unshifted + .released is assumed in stepState rather than derived. All four positive preconditions (0 < floor, floor <= initReserve, 0 < holdDrain, 0 < prematureDrain) are required for causalVoluntaryReleaseIff."
     }
   ]
 }

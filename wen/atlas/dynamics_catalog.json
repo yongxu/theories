@@ -1,6 +1,6 @@
 {
   "schema_version": "wen-atlas-dynamics-v1",
-  "total_leaf_modules": 272,
+  "total_leaf_modules": 273,
   "modules": [
     "Dao.Alignment.Bridges.Mechanistic",
     "Dao.Alignment.Evidence.OssCommitSplitV5Bridge",
@@ -103,6 +103,7 @@
     "Dao.Alignment.Theory.TrayLearning",
     "Dao.Alignment.Theory.UnaskedResponse",
     "Dao.Alignment.Theory.UnitFormation",
+    "Dao.Alignment.Theory.VoluntaryRelease",
     "Dao.Alignment.Theory.VortexAndRepair",
     "Dao.Analysis.Decision.ActionValue",
     "Dao.Analysis.Decision.BeliefSynthesis",
@@ -5021,6 +5022,28 @@
         "Dao.Alignment.Theory.RelativeAlignmentArchitecture.threeWayAlignmentFork"
       ],
       "pillar": "P3",
+      "wall": "W1",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-ALN-057",
+      "rank": "Alignment",
+      "family": "06_governance_timing_harmony",
+      "title": "迟滞放开之三时界",
+      "summary": "Deterministic discrete-time two-regime model (.unshifted vs .shifted, where .shifted holds from t = 0) with a delayed binary signal (detectLag), linear per-step drains (holdDrain, prematureDrain), one-time transition cost (shiftCost), and an irreversible .released phase. Under 0 < floor <= initReserve, 0 < holdDrain, and 0 < prematureDrain, a causal policy observing only the finite prefix preserves floor in both regimes iff detectLag * holdDrain + shiftCost <= initReserve - floor; holding forever breaches floor in .shifted and releasing before detectLag breaches floor in .unshifted. Scope note (DE-30): premature-release drain in .unshifted + .released is built into stepState rather than derived, and there is no unknown mid-run shift time.",
+      "modules": [
+        "Dao.Alignment.Theory.VoluntaryRelease"
+      ],
+      "lean_anchors": [
+        "Dao.Alignment.Theory.VoluntaryRelease.policyActionAgreeBeforeLag",
+        "Dao.Alignment.Theory.VoluntaryRelease.releaseFeasibleIff",
+        "Dao.Alignment.Theory.VoluntaryRelease.holdForeverCollapsesShifted",
+        "Dao.Alignment.Theory.VoluntaryRelease.prematureReleaseCollapsesUnshifted",
+        "Dao.Alignment.Theory.VoluntaryRelease.timelyReleaseSucceedsBothRegimes",
+        "Dao.Alignment.Theory.VoluntaryRelease.threeClockCausalReleaseImpossibility",
+        "Dao.Alignment.Theory.VoluntaryRelease.causalVoluntaryReleaseIff"
+      ],
+      "pillar": "P2",
       "wall": "W1",
       "axiom_tier": "zero"
     },

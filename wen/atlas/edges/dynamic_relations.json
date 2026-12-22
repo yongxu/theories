@@ -2576,6 +2576,41 @@
       "type": "analogous_to",
       "evidence": "math_dual",
       "note": "universalSustainabilityIff and Lineage recovery criteria both ask which kept variants survive every sequence of shocks."
+    },
+    {
+      "from": "D-CORE-016",
+      "to": "D-ALN-057",
+      "type": "lifts_to",
+      "evidence": "lean_import",
+      "note": "VoluntaryRelease imports FiniteLog and uses streamPrefixEqOfAgree to prove policyActionAgreeBeforeLag before detectLag."
+    },
+    {
+      "from": "D-CORE-026",
+      "to": "D-ALN-057",
+      "type": "composes_with",
+      "evidence": "lean_import",
+      "note": "VoluntaryRelease imports Deadlines alongside its reserve-floor phase boundary."
+    },
+    {
+      "from": "D-CORE-051",
+      "to": "D-ALN-057",
+      "type": "composes_with",
+      "evidence": "lean_import",
+      "note": "VoluntaryRelease imports Arithmetic for subSub, reserveMarginViableIff, addSubOfLe, and firstOfDecided."
+    },
+    {
+      "from": "D-CORE-001",
+      "to": "D-ALN-057",
+      "type": "composes_with",
+      "evidence": "lean_import",
+      "note": "VoluntaryRelease imports Unfolding for the thin Process/Run adapters releaseProcess and policyRun."
+    },
+    {
+      "from": "D-ALN-004",
+      "to": "D-ALN-057",
+      "type": "analogous_to",
+      "evidence": "math_dual",
+      "note": "Complements CompoundingLockIn's revision deadline by pairing a delayed binary observation prefix constraint with an irreversible voluntary-release choice (assuming .shifted from t = 0 and prematureDrain in stepState)."
     }
   ]
 }
