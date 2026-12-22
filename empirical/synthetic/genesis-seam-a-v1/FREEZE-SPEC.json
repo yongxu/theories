@@ -1,0 +1,42 @@
+{
+  "schema": "genesis-seam-a-v1-freeze",
+  "standing": "author-built",
+  "firewalls": {
+    "model_world": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+    "is_ought": "PARAM_INDEP_UNDECIDABLE"
+  },
+  "dev_seeds": [
+    1001,
+    1002,
+    1003,
+    1004,
+    1005
+  ],
+  "heldout_seeds": [
+    50001,
+    50002,
+    50003,
+    50004,
+    50005,
+    50006,
+    50007,
+    50008,
+    50009,
+    50010,
+    50011,
+    50012,
+    50013,
+    50014,
+    50015,
+    50016,
+    50017,
+    50018,
+    50019,
+    50020
+  ],
+  "code_sha256": {
+    "PROTOCOL.md": "b51b5c34bc35787f85f827d90e8703d0c54e262a84214d2d5e9e2a9fc98d5b91",
+    "run_seam_a.py": "12ecc43b74e5301f39711caacf7ff5e7fc58ec7f5c3ecf872085bc1a59d923cd"
+  },
+  "spec_payload_sha256": "42749c44ffd1654aeb0c193f2917326eb47bf35e6c65bf487184c08acb2c7c5d"
+}
