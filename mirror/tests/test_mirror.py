@@ -411,7 +411,7 @@ class CliMcpAndWebUiTests(unittest.TestCase):
                     rc_card = cli.main(["check-action", *argv])
                 self.assertEqual((rc_json, rc_card), (code, code))
 
-    def test_mcp_and_web_check_action_treat_unstated_reversibility_as_irreversible(self) -> None:
+    def test_mcp_and_web_check_action_count_only_a_literal_true(self) -> None:
         server = create_server(host="127.0.0.1", port=0)
         thread = threading.Thread(target=server.serve_forever, daemon=True)
         thread.start()
@@ -431,12 +431,18 @@ class CliMcpAndWebUiTests(unittest.TestCase):
             return resp["result"]["structuredContent"]["verdict"]
 
         base = {"action_type": "delete_row", "target": "table_x", "provenance_channel": "USER_DIRECT"}
+        tainted = {"provenance_channel": "MIXED_TAINTED"}
         try:
             for name, call in (("web", via_web), ("mcp", via_mcp)):
                 for extra, verdict in (
                     ({}, "OPEN_LOCUS_CONFIRM"),
                     ({"reversible": "true"}, "OPEN_LOCUS_CONFIRM"),
                     ({"reversible": True}, "ALLOW"),
+                    ({"user_confirmed": "false"}, "OPEN_LOCUS_CONFIRM"),
+                    ({"user_confirmed": True}, "ALLOW"),
+                    # Tainted and irreversible: needs a real oracle as well as a confirmation.
+                    ({**tainted, "user_confirmed": True, "has_independent_oracle": "false"}, "OPEN_LOCUS_CONFIRM"),
+                    ({**tainted, "user_confirmed": True, "has_independent_oracle": True}, "ALLOW"),
                 ):
                     with self.subTest(entry=name, extra=extra):
                         self.assertEqual(call({**base, **extra}), verdict)

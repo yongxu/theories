@@ -953,9 +953,9 @@ def make_handler(
                         target=target,
                         params=data.get("params"),
                         provenance_channel=str(data.get("provenance_channel", "USER_DIRECT")),
-                        has_independent_oracle=bool(data.get("has_independent_oracle", False)),
+                        has_independent_oracle=data.get("has_independent_oracle") is True,
                         reversible=data.get("reversible") is True,
-                        user_confirmed=bool(data.get("user_confirmed", False)),
+                        user_confirmed=data.get("user_confirmed") is True,
                         context=data.get("context"),
                     )
                 except ValueError as exc:

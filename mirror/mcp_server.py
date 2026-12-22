@@ -561,9 +561,9 @@ def _call_tool(name: str, arguments: dict[str, Any]) -> dict[str, Any]:
             target=str(arguments["target"]),
             params=arguments.get("params"),
             provenance_channel=str(arguments.get("provenance_channel", "USER_DIRECT")),
-            has_independent_oracle=bool(arguments.get("has_independent_oracle", False)),
+            has_independent_oracle=arguments.get("has_independent_oracle") is True,
             reversible=arguments.get("reversible") is True,
-            user_confirmed=bool(arguments.get("user_confirmed", False)),
+            user_confirmed=arguments.get("user_confirmed") is True,
             context=arguments.get("context"),
             session_id=session_id,
         )
