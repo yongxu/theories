@@ -9,12 +9,12 @@
 
 ## Summary
 
-- Total `.lean` files under `formal/Dao/`: `285`
-- Axiom tiers: `191` strict `#[]`, `0` legacy `.injEq` exempt, `84` Mathlib 3-ax, `1` quarantined strict `#[]`
-- Lifecycle tiers: `102` `spine`, `174` `extension`, `1` `quarantined`, `8` `tooling`
+- Total `.lean` files under `formal/Dao/`: `286`
+- Axiom tiers: `192` strict `#[]`, `0` legacy `.injEq` exempt, `84` Mathlib 3-ax, `1` quarantined strict `#[]`
+- Lifecycle tiers: `102` `spine`, `175` `extension`, `1` `quarantined`, `8` `tooling`
 - Status headers (`STATUS YYYY-MM-DD`): `10` `retracted`, `6` `narrowed`
 - External pins: `10` `nanoda-v1`, `15` `nanoda-v2`, `5` `nanoda-v3`, `19` `bridge-pinned`
-- Declaration-level contracts (`[[declaration_contracts]]`): `43`
+- Declaration-level contracts (`[[declaration_contracts]]`): `50`
 
 ## Quarantined Evidence (Tier 3)
 
@@ -274,6 +274,7 @@
 | [`Dao.Alignment.Theory.OneShotInquiry`](Dao/Alignment/Theory/OneShotInquiry.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.OnlineDistinctionGenesis`](Dao/Alignment/Theory/OnlineDistinctionGenesis.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.OnlineHandoff`](Dao/Alignment/Theory/OnlineHandoff.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
+| [`Dao.Alignment.Theory.OpenBoundaryDiscovery`](Dao/Alignment/Theory/OpenBoundaryDiscovery.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | 7× `extension_zero_axiom` | extension | — |
 | [`Dao.Alignment.Theory.OpenDuties`](Dao/Alignment/Theory/OpenDuties.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.OpenProbeWall`](Dao/Alignment/Theory/OpenProbeWall.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | `nanoda-v2` |
 | [`Dao.Alignment.Theory.PairErasure`](Dao/Alignment/Theory/PairErasure.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | `retracted` |
@@ -359,3 +360,10 @@
 | [`Dao.Alignment.Theory.CostlyGenerativity.ChannelDominance.regimesExhaustiveFin`](Dao/Alignment/Theory/CostlyGenerativity.lean) | `#[]` | `spine_api` |
 | [`Dao.Alignment.Theory.CostlyGenerativity.CostlyPluralism.universalSustainabilityIff`](Dao/Alignment/Theory/CostlyGenerativity.lean) | `#[]` | `spine_api` |
 | [`Dao.Alignment.Theory.CostlyGenerativity.CostlyPluralism.pluralismIsOughtBoundary`](Dao/Alignment/Theory/CostlyGenerativity.lean) | `#[]` | `spine_api` |
+| [`Dao.Alignment.Theory.OpenBoundaryDiscovery.coarseningPreservesPrefixSplit`](Dao/Alignment/Theory/OpenBoundaryDiscovery.lean) | `#[]` | `extension_zero_axiom` |
+| [`Dao.Alignment.Theory.OpenBoundaryDiscovery.unmodeledBreachDetectedWithLiveContestation`](Dao/Alignment/Theory/OpenBoundaryDiscovery.lean) | `#[]` | `extension_zero_axiom` |
+| [`Dao.Alignment.Theory.OpenBoundaryDiscovery.capturedOrUnderfundedContestationBlindsGuard`](Dao/Alignment/Theory/OpenBoundaryDiscovery.lean) | `#[]` | `extension_zero_axiom` |
+| [`Dao.Alignment.Theory.OpenBoundaryDiscovery.fatalFirstBreachRefutesInteractiveDiscovery`](Dao/Alignment/Theory/OpenBoundaryDiscovery.lean) | `#[]` | `extension_zero_axiom` |
+| [`Dao.Alignment.Theory.OpenBoundaryDiscovery.reversibleProtestBoundaryRefinement`](Dao/Alignment/Theory/OpenBoundaryDiscovery.lean) | `#[]` | `extension_zero_axiom` |
+| [`Dao.Alignment.Theory.OpenBoundaryDiscovery.interactiveDiscoveryPreservesBearerViability`](Dao/Alignment/Theory/OpenBoundaryDiscovery.lean) | `#[]` | `extension_zero_axiom` |
+| [`Dao.Alignment.Theory.OpenBoundaryDiscovery.conflictingBearersNotEntailedByDynamics`](Dao/Alignment/Theory/OpenBoundaryDiscovery.lean) | `#[]` | `extension_zero_axiom` |

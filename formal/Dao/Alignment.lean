@@ -70,6 +70,7 @@ import Dao.Alignment.Theory.RelativeAlignmentArchitecture
 import Dao.Alignment.Theory.OnlineDistinctionGenesis
 import Dao.Alignment.Theory.ConcurrentHandoffBounds
 import Dao.Alignment.Theory.OpenProbeWall
+import Dao.Alignment.Theory.OpenBoundaryDiscovery
 
 -- Alignment Governance (`0`-axiom `Init`-only)
 import Dao.Alignment.Governance.GovState

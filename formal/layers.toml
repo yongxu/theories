@@ -66,6 +66,7 @@ optional_targets = []
 "Dao.Alignment.Theory.DecentralizedCompat" = "spine"
 "Dao.Alignment.Theory.CostlyGenerativity" = "spine"
 "Dao.Alignment.Theory.StockUnitBridge" = "extension"
+"Dao.Alignment.Theory.OpenBoundaryDiscovery" = "extension"
 "Dao.Alignment.Governance" = "extension"
 "Dao.Alignment.Governance.GovState" = "spine"
 "Dao.Alignment.Governance.GovExec" = "spine"
@@ -301,6 +302,41 @@ kind = "spine_api"
 name = "Dao.Alignment.Theory.CostlyGenerativity.CostlyPluralism.pluralismIsOughtBoundary"
 max_axioms = []
 kind = "spine_api"
+
+[[declaration_contracts]]
+name = "Dao.Alignment.Theory.OpenBoundaryDiscovery.coarseningPreservesPrefixSplit"
+max_axioms = []
+kind = "extension_zero_axiom"
+
+[[declaration_contracts]]
+name = "Dao.Alignment.Theory.OpenBoundaryDiscovery.unmodeledBreachDetectedWithLiveContestation"
+max_axioms = []
+kind = "extension_zero_axiom"
+
+[[declaration_contracts]]
+name = "Dao.Alignment.Theory.OpenBoundaryDiscovery.capturedOrUnderfundedContestationBlindsGuard"
+max_axioms = []
+kind = "extension_zero_axiom"
+
+[[declaration_contracts]]
+name = "Dao.Alignment.Theory.OpenBoundaryDiscovery.fatalFirstBreachRefutesInteractiveDiscovery"
+max_axioms = []
+kind = "extension_zero_axiom"
+
+[[declaration_contracts]]
+name = "Dao.Alignment.Theory.OpenBoundaryDiscovery.reversibleProtestBoundaryRefinement"
+max_axioms = []
+kind = "extension_zero_axiom"
+
+[[declaration_contracts]]
+name = "Dao.Alignment.Theory.OpenBoundaryDiscovery.interactiveDiscoveryPreservesBearerViability"
+max_axioms = []
+kind = "extension_zero_axiom"
+
+[[declaration_contracts]]
+name = "Dao.Alignment.Theory.OpenBoundaryDiscovery.conflictingBearersNotEntailedByDynamics"
+max_axioms = []
+kind = "extension_zero_axiom"
 
 [[ranks]]
 rank = 0

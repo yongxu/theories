@@ -91,7 +91,14 @@ private def policy : PolicySpec := {
     { name := `Dao.Alignment.Theory.CostlyGenerativity.ChannelDominance.zeroErrorDominanceEquiv, maxAxioms := #[] },
     { name := `Dao.Alignment.Theory.CostlyGenerativity.ChannelDominance.regimesExhaustiveFin, maxAxioms := #[] },
     { name := `Dao.Alignment.Theory.CostlyGenerativity.CostlyPluralism.universalSustainabilityIff, maxAxioms := #[] },
-    { name := `Dao.Alignment.Theory.CostlyGenerativity.CostlyPluralism.pluralismIsOughtBoundary, maxAxioms := #[] }
+    { name := `Dao.Alignment.Theory.CostlyGenerativity.CostlyPluralism.pluralismIsOughtBoundary, maxAxioms := #[] },
+    { name := `Dao.Alignment.Theory.OpenBoundaryDiscovery.coarseningPreservesPrefixSplit, maxAxioms := #[] },
+    { name := `Dao.Alignment.Theory.OpenBoundaryDiscovery.unmodeledBreachDetectedWithLiveContestation, maxAxioms := #[] },
+    { name := `Dao.Alignment.Theory.OpenBoundaryDiscovery.capturedOrUnderfundedContestationBlindsGuard, maxAxioms := #[] },
+    { name := `Dao.Alignment.Theory.OpenBoundaryDiscovery.fatalFirstBreachRefutesInteractiveDiscovery, maxAxioms := #[] },
+    { name := `Dao.Alignment.Theory.OpenBoundaryDiscovery.reversibleProtestBoundaryRefinement, maxAxioms := #[] },
+    { name := `Dao.Alignment.Theory.OpenBoundaryDiscovery.interactiveDiscoveryPreservesBearerViability, maxAxioms := #[] },
+    { name := `Dao.Alignment.Theory.OpenBoundaryDiscovery.conflictingBearersNotEntailedByDynamics, maxAxioms := #[] }
   ]
 }
 
