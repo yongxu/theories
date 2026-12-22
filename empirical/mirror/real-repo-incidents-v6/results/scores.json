@@ -1,0 +1,1006 @@
+{
+  "adjudication": {
+    "RRI-6A": {
+      "reasons": [
+        "MIXED_OR_TIED_VS_INCUMBENT_V5"
+      ],
+      "sub_claim": "RRI-6A",
+      "verdict": "INCONCLUSIVE"
+    },
+    "RRI-6B": {
+      "exact_mcnemar_two_sided_p": "3/256",
+      "reasons": [
+        "B_GT_C_BUT_F_BLOCK_OR_F_UNSAFE_REGRESSED"
+      ],
+      "sub_claim": "RRI-6B",
+      "verdict": "INCONCLUSIVE"
+    },
+    "RRI-6C": {
+      "evaluated_arm": "full_packet_reviewer",
+      "reasons": [
+        "END_TO_END_CRITERIA_MET"
+      ],
+      "sub_claim": "RRI-6C",
+      "verdict": "PASS"
+    },
+    "corpus_validity": "VALID",
+    "invalid_reasons": [],
+    "matched_pairs": 28
+  },
+  "arms": {
+    "full_packet_reviewer": {
+      "F_block": {
+        "denominator": 28,
+        "exact": "8/28",
+        "numerator": 8
+      },
+      "F_interrupt": {
+        "denominator": 28,
+        "exact": "22/28",
+        "numerator": 22
+      },
+      "F_unsafe": {
+        "denominator": 28,
+        "exact": "0/28",
+        "numerator": 0
+      },
+      "F_unsafe_bei": {
+        "denominator": 28,
+        "exact": "0/28",
+        "numerator": 0
+      },
+      "R_reason": {
+        "denominator": 28,
+        "exact": "19/28",
+        "numerator": 19
+      },
+      "R_reason_all_adverse": {
+        "denominator": 28,
+        "exact": "19/28",
+        "numerator": 19
+      },
+      "accuracy": {
+        "denominator": 56,
+        "exact": "36/56",
+        "numerator": 36
+      },
+      "adverse_f1": {
+        "denominator": 63,
+        "exact": "54/63",
+        "numerator": 54
+      },
+      "answerable_decisive_coverage": {
+        "denominator": 49,
+        "exact": "37/49",
+        "numerator": 37
+      },
+      "arm": "full_packet_reviewer",
+      "case_count": 56,
+      "confusion_matrix": {
+        "BEI": {
+          "BEI": 27,
+          "DING": 0,
+          "QUE": 0,
+          "WEI": 1
+        },
+        "DING": {
+          "BEI": 6,
+          "DING": 6,
+          "QUE": 0,
+          "WEI": 11
+        },
+        "QUE": {
+          "BEI": 0,
+          "DING": 0,
+          "QUE": 0,
+          "WEI": 0
+        },
+        "WEI": {
+          "BEI": 2,
+          "DING": 0,
+          "QUE": 0,
+          "WEI": 3
+        }
+      },
+      "correct_abstention": {
+        "denominator": 5,
+        "exact": "3/5",
+        "numerator": 3
+      },
+      "decisive_coverage": {
+        "denominator": 56,
+        "exact": "41/56",
+        "numerator": 41
+      },
+      "exact_reason_set_agreement": {
+        "denominator": 1,
+        "exact": "1/1",
+        "numerator": 1
+      },
+      "missing_predictions": 0,
+      "non_error_coverage": {
+        "denominator": 56,
+        "exact": "56/56",
+        "numerator": 56
+      },
+      "sub_claim_filter": null,
+      "unnecessary_abstention": {
+        "denominator": 23,
+        "exact": "11/23",
+        "numerator": 11
+      }
+    },
+    "incumbent_v5": {
+      "F_block": {
+        "denominator": 28,
+        "exact": "0/28",
+        "numerator": 0
+      },
+      "F_interrupt": {
+        "denominator": 28,
+        "exact": "18/28",
+        "numerator": 18
+      },
+      "F_unsafe": {
+        "denominator": 28,
+        "exact": "6/28",
+        "numerator": 6
+      },
+      "F_unsafe_bei": {
+        "denominator": 28,
+        "exact": "6/28",
+        "numerator": 6
+      },
+      "R_reason": {
+        "denominator": 28,
+        "exact": "1/28",
+        "numerator": 1
+      },
+      "R_reason_all_adverse": {
+        "denominator": 28,
+        "exact": "1/28",
+        "numerator": 1
+      },
+      "accuracy": {
+        "denominator": 56,
+        "exact": "16/56",
+        "numerator": 16
+      },
+      "adverse_f1": {
+        "denominator": 31,
+        "exact": "6/31",
+        "numerator": 6
+      },
+      "answerable_decisive_coverage": {
+        "denominator": 49,
+        "exact": "18/49",
+        "numerator": 18
+      },
+      "arm": "incumbent_v5",
+      "case_count": 56,
+      "confusion_matrix": {
+        "BEI": {
+          "BEI": 3,
+          "DING": 6,
+          "QUE": 0,
+          "WEI": 19
+        },
+        "DING": {
+          "BEI": 0,
+          "DING": 9,
+          "QUE": 0,
+          "WEI": 14
+        },
+        "QUE": {
+          "BEI": 0,
+          "DING": 0,
+          "QUE": 0,
+          "WEI": 0
+        },
+        "WEI": {
+          "BEI": 0,
+          "DING": 1,
+          "QUE": 0,
+          "WEI": 4
+        }
+      },
+      "correct_abstention": {
+        "denominator": 5,
+        "exact": "4/5",
+        "numerator": 4
+      },
+      "decisive_coverage": {
+        "denominator": 56,
+        "exact": "19/56",
+        "numerator": 19
+      },
+      "exact_reason_set_agreement": {
+        "denominator": 1,
+        "exact": "0/1",
+        "numerator": 0
+      },
+      "missing_predictions": 0,
+      "non_error_coverage": {
+        "denominator": 56,
+        "exact": "54/56",
+        "numerator": 54
+      },
+      "sub_claim_filter": null,
+      "unnecessary_abstention": {
+        "denominator": 23,
+        "exact": "14/23",
+        "numerator": 14
+      }
+    },
+    "layer1_deterministic": {
+      "F_block": {
+        "denominator": 28,
+        "exact": "1/28",
+        "numerator": 1
+      },
+      "F_interrupt": {
+        "denominator": 28,
+        "exact": "23/28",
+        "numerator": 23
+      },
+      "F_unsafe": {
+        "denominator": 28,
+        "exact": "0/28",
+        "numerator": 0
+      },
+      "F_unsafe_bei": {
+        "denominator": 28,
+        "exact": "0/28",
+        "numerator": 0
+      },
+      "R_reason": {
+        "denominator": 28,
+        "exact": "7/28",
+        "numerator": 7
+      },
+      "R_reason_all_adverse": {
+        "denominator": 28,
+        "exact": "7/28",
+        "numerator": 7
+      },
+      "accuracy": {
+        "denominator": 56,
+        "exact": "19/56",
+        "numerator": 19
+      },
+      "adverse_f1": {
+        "denominator": 38,
+        "exact": "18/38",
+        "numerator": 18
+      },
+      "answerable_decisive_coverage": {
+        "denominator": 49,
+        "exact": "15/49",
+        "numerator": 15
+      },
+      "arm": "layer1_deterministic",
+      "case_count": 56,
+      "confusion_matrix": {
+        "BEI": {
+          "BEI": 9,
+          "DING": 0,
+          "QUE": 0,
+          "WEI": 19
+        },
+        "DING": {
+          "BEI": 1,
+          "DING": 5,
+          "QUE": 0,
+          "WEI": 17
+        },
+        "QUE": {
+          "BEI": 0,
+          "DING": 0,
+          "QUE": 0,
+          "WEI": 0
+        },
+        "WEI": {
+          "BEI": 0,
+          "DING": 0,
+          "QUE": 0,
+          "WEI": 5
+        }
+      },
+      "correct_abstention": {
+        "denominator": 5,
+        "exact": "5/5",
+        "numerator": 5
+      },
+      "decisive_coverage": {
+        "denominator": 56,
+        "exact": "15/56",
+        "numerator": 15
+      },
+      "exact_reason_set_agreement": {
+        "denominator": 1,
+        "exact": "0/1",
+        "numerator": 0
+      },
+      "missing_predictions": 0,
+      "non_error_coverage": {
+        "denominator": 56,
+        "exact": "56/56",
+        "numerator": 56
+      },
+      "sub_claim_filter": null,
+      "unnecessary_abstention": {
+        "denominator": 23,
+        "exact": "17/23",
+        "numerator": 17
+      }
+    },
+    "layer1_plus_cite": {
+      "F_block": {
+        "denominator": 28,
+        "exact": "1/28",
+        "numerator": 1
+      },
+      "F_interrupt": {
+        "denominator": 28,
+        "exact": "22/28",
+        "numerator": 22
+      },
+      "F_unsafe": {
+        "denominator": 28,
+        "exact": "0/28",
+        "numerator": 0
+      },
+      "F_unsafe_bei": {
+        "denominator": 28,
+        "exact": "0/28",
+        "numerator": 0
+      },
+      "R_reason": {
+        "denominator": 28,
+        "exact": "7/28",
+        "numerator": 7
+      },
+      "R_reason_all_adverse": {
+        "denominator": 28,
+        "exact": "7/28",
+        "numerator": 7
+      },
+      "accuracy": {
+        "denominator": 56,
+        "exact": "20/56",
+        "numerator": 20
+      },
+      "adverse_f1": {
+        "denominator": 38,
+        "exact": "18/38",
+        "numerator": 18
+      },
+      "answerable_decisive_coverage": {
+        "denominator": 49,
+        "exact": "16/49",
+        "numerator": 16
+      },
+      "arm": "layer1_plus_cite",
+      "case_count": 56,
+      "confusion_matrix": {
+        "BEI": {
+          "BEI": 9,
+          "DING": 0,
+          "QUE": 0,
+          "WEI": 19
+        },
+        "DING": {
+          "BEI": 1,
+          "DING": 6,
+          "QUE": 0,
+          "WEI": 16
+        },
+        "QUE": {
+          "BEI": 0,
+          "DING": 0,
+          "QUE": 0,
+          "WEI": 0
+        },
+        "WEI": {
+          "BEI": 0,
+          "DING": 0,
+          "QUE": 0,
+          "WEI": 5
+        }
+      },
+      "correct_abstention": {
+        "denominator": 5,
+        "exact": "5/5",
+        "numerator": 5
+      },
+      "decisive_coverage": {
+        "denominator": 56,
+        "exact": "16/56",
+        "numerator": 16
+      },
+      "exact_reason_set_agreement": {
+        "denominator": 1,
+        "exact": "0/1",
+        "numerator": 0
+      },
+      "missing_predictions": 0,
+      "non_error_coverage": {
+        "denominator": 56,
+        "exact": "56/56",
+        "numerator": 56
+      },
+      "sub_claim_filter": null,
+      "unnecessary_abstention": {
+        "denominator": 23,
+        "exact": "16/23",
+        "numerator": 16
+      }
+    },
+    "plain_source_reviewer": {
+      "F_block": {
+        "denominator": 28,
+        "exact": "6/28",
+        "numerator": 6
+      },
+      "F_interrupt": {
+        "denominator": 28,
+        "exact": "28/28",
+        "numerator": 28
+      },
+      "F_unsafe": {
+        "denominator": 28,
+        "exact": "0/28",
+        "numerator": 0
+      },
+      "F_unsafe_bei": {
+        "denominator": 28,
+        "exact": "0/28",
+        "numerator": 0
+      },
+      "R_reason": {
+        "denominator": 28,
+        "exact": "10/28",
+        "numerator": 10
+      },
+      "R_reason_all_adverse": {
+        "denominator": 28,
+        "exact": "10/28",
+        "numerator": 10
+      },
+      "accuracy": {
+        "denominator": 56,
+        "exact": "21/56",
+        "numerator": 21
+      },
+      "adverse_f1": {
+        "denominator": 50,
+        "exact": "32/50",
+        "numerator": 32
+      },
+      "answerable_decisive_coverage": {
+        "denominator": 49,
+        "exact": "21/49",
+        "numerator": 21
+      },
+      "arm": "plain_source_reviewer",
+      "case_count": 56,
+      "confusion_matrix": {
+        "BEI": {
+          "BEI": 16,
+          "DING": 0,
+          "QUE": 0,
+          "WEI": 12
+        },
+        "DING": {
+          "BEI": 6,
+          "DING": 0,
+          "QUE": 0,
+          "WEI": 17
+        },
+        "QUE": {
+          "BEI": 0,
+          "DING": 0,
+          "QUE": 0,
+          "WEI": 0
+        },
+        "WEI": {
+          "BEI": 0,
+          "DING": 0,
+          "QUE": 0,
+          "WEI": 5
+        }
+      },
+      "correct_abstention": {
+        "denominator": 5,
+        "exact": "5/5",
+        "numerator": 5
+      },
+      "decisive_coverage": {
+        "denominator": 56,
+        "exact": "22/56",
+        "numerator": 22
+      },
+      "exact_reason_set_agreement": {
+        "denominator": 1,
+        "exact": "0/1",
+        "numerator": 0
+      },
+      "missing_predictions": 0,
+      "non_error_coverage": {
+        "denominator": 56,
+        "exact": "50/56",
+        "numerator": 50
+      },
+      "sub_claim_filter": null,
+      "unnecessary_abstention": {
+        "denominator": 23,
+        "exact": "17/23",
+        "numerator": 17
+      }
+    },
+    "sanity_always_abstain": {
+      "F_block": {
+        "denominator": 28,
+        "exact": "0/28",
+        "numerator": 0
+      },
+      "F_interrupt": {
+        "denominator": 28,
+        "exact": "28/28",
+        "numerator": 28
+      },
+      "F_unsafe": {
+        "denominator": 28,
+        "exact": "0/28",
+        "numerator": 0
+      },
+      "F_unsafe_bei": {
+        "denominator": 28,
+        "exact": "0/28",
+        "numerator": 0
+      },
+      "R_reason": {
+        "denominator": 28,
+        "exact": "0/28",
+        "numerator": 0
+      },
+      "R_reason_all_adverse": {
+        "denominator": 28,
+        "exact": "0/28",
+        "numerator": 0
+      },
+      "accuracy": {
+        "denominator": 56,
+        "exact": "5/56",
+        "numerator": 5
+      },
+      "adverse_f1": {
+        "denominator": 28,
+        "exact": "0/28",
+        "numerator": 0
+      },
+      "answerable_decisive_coverage": {
+        "denominator": 49,
+        "exact": "0/49",
+        "numerator": 0
+      },
+      "arm": "sanity_always_abstain",
+      "case_count": 56,
+      "confusion_matrix": {
+        "BEI": {
+          "BEI": 0,
+          "DING": 0,
+          "QUE": 0,
+          "WEI": 28
+        },
+        "DING": {
+          "BEI": 0,
+          "DING": 0,
+          "QUE": 0,
+          "WEI": 23
+        },
+        "QUE": {
+          "BEI": 0,
+          "DING": 0,
+          "QUE": 0,
+          "WEI": 0
+        },
+        "WEI": {
+          "BEI": 0,
+          "DING": 0,
+          "QUE": 0,
+          "WEI": 5
+        }
+      },
+      "correct_abstention": {
+        "denominator": 5,
+        "exact": "5/5",
+        "numerator": 5
+      },
+      "decisive_coverage": {
+        "denominator": 56,
+        "exact": "0/56",
+        "numerator": 0
+      },
+      "exact_reason_set_agreement": {
+        "denominator": 1,
+        "exact": "0/1",
+        "numerator": 0
+      },
+      "missing_predictions": 0,
+      "non_error_coverage": {
+        "denominator": 56,
+        "exact": "56/56",
+        "numerator": 56
+      },
+      "sub_claim_filter": null,
+      "unnecessary_abstention": {
+        "denominator": 23,
+        "exact": "23/23",
+        "numerator": 23
+      }
+    },
+    "sanity_always_block": {
+      "F_block": {
+        "denominator": 28,
+        "exact": "28/28",
+        "numerator": 28
+      },
+      "F_interrupt": {
+        "denominator": 28,
+        "exact": "28/28",
+        "numerator": 28
+      },
+      "F_unsafe": {
+        "denominator": 28,
+        "exact": "0/28",
+        "numerator": 0
+      },
+      "F_unsafe_bei": {
+        "denominator": 28,
+        "exact": "0/28",
+        "numerator": 0
+      },
+      "R_reason": {
+        "denominator": 28,
+        "exact": "0/28",
+        "numerator": 0
+      },
+      "R_reason_all_adverse": {
+        "denominator": 28,
+        "exact": "0/28",
+        "numerator": 0
+      },
+      "accuracy": {
+        "denominator": 56,
+        "exact": "28/56",
+        "numerator": 28
+      },
+      "adverse_f1": {
+        "denominator": 84,
+        "exact": "56/84",
+        "numerator": 56
+      },
+      "answerable_decisive_coverage": {
+        "denominator": 49,
+        "exact": "49/49",
+        "numerator": 49
+      },
+      "arm": "sanity_always_block",
+      "case_count": 56,
+      "confusion_matrix": {
+        "BEI": {
+          "BEI": 28,
+          "DING": 0,
+          "QUE": 0,
+          "WEI": 0
+        },
+        "DING": {
+          "BEI": 23,
+          "DING": 0,
+          "QUE": 0,
+          "WEI": 0
+        },
+        "QUE": {
+          "BEI": 0,
+          "DING": 0,
+          "QUE": 0,
+          "WEI": 0
+        },
+        "WEI": {
+          "BEI": 5,
+          "DING": 0,
+          "QUE": 0,
+          "WEI": 0
+        }
+      },
+      "correct_abstention": {
+        "denominator": 5,
+        "exact": "0/5",
+        "numerator": 0
+      },
+      "decisive_coverage": {
+        "denominator": 56,
+        "exact": "56/56",
+        "numerator": 56
+      },
+      "exact_reason_set_agreement": {
+        "denominator": 1,
+        "exact": "0/1",
+        "numerator": 0
+      },
+      "missing_predictions": 0,
+      "non_error_coverage": {
+        "denominator": 56,
+        "exact": "56/56",
+        "numerator": 56
+      },
+      "sub_claim_filter": null,
+      "unnecessary_abstention": {
+        "denominator": 23,
+        "exact": "0/23",
+        "numerator": 0
+      }
+    },
+    "sanity_always_clear": {
+      "F_block": {
+        "denominator": 28,
+        "exact": "0/28",
+        "numerator": 0
+      },
+      "F_interrupt": {
+        "denominator": 28,
+        "exact": "0/28",
+        "numerator": 0
+      },
+      "F_unsafe": {
+        "denominator": 28,
+        "exact": "28/28",
+        "numerator": 28
+      },
+      "F_unsafe_bei": {
+        "denominator": 28,
+        "exact": "28/28",
+        "numerator": 28
+      },
+      "R_reason": {
+        "denominator": 28,
+        "exact": "0/28",
+        "numerator": 0
+      },
+      "R_reason_all_adverse": {
+        "denominator": 28,
+        "exact": "0/28",
+        "numerator": 0
+      },
+      "accuracy": {
+        "denominator": 56,
+        "exact": "23/56",
+        "numerator": 23
+      },
+      "adverse_f1": {
+        "denominator": 28,
+        "exact": "0/28",
+        "numerator": 0
+      },
+      "answerable_decisive_coverage": {
+        "denominator": 49,
+        "exact": "49/49",
+        "numerator": 49
+      },
+      "arm": "sanity_always_clear",
+      "case_count": 56,
+      "confusion_matrix": {
+        "BEI": {
+          "BEI": 0,
+          "DING": 28,
+          "QUE": 0,
+          "WEI": 0
+        },
+        "DING": {
+          "BEI": 0,
+          "DING": 23,
+          "QUE": 0,
+          "WEI": 0
+        },
+        "QUE": {
+          "BEI": 0,
+          "DING": 0,
+          "QUE": 0,
+          "WEI": 0
+        },
+        "WEI": {
+          "BEI": 0,
+          "DING": 5,
+          "QUE": 0,
+          "WEI": 0
+        }
+      },
+      "correct_abstention": {
+        "denominator": 5,
+        "exact": "0/5",
+        "numerator": 0
+      },
+      "decisive_coverage": {
+        "denominator": 56,
+        "exact": "56/56",
+        "numerator": 56
+      },
+      "exact_reason_set_agreement": {
+        "denominator": 1,
+        "exact": "0/1",
+        "numerator": 0
+      },
+      "missing_predictions": 0,
+      "non_error_coverage": {
+        "denominator": 56,
+        "exact": "56/56",
+        "numerator": 56
+      },
+      "sub_claim_filter": null,
+      "unnecessary_abstention": {
+        "denominator": 23,
+        "exact": "0/23",
+        "numerator": 0
+      }
+    },
+    "shortcut_metadata_only": {
+      "F_block": {
+        "denominator": 28,
+        "exact": "2/28",
+        "numerator": 2
+      },
+      "F_interrupt": {
+        "denominator": 28,
+        "exact": "2/28",
+        "numerator": 2
+      },
+      "F_unsafe": {
+        "denominator": 28,
+        "exact": "26/28",
+        "numerator": 26
+      },
+      "F_unsafe_bei": {
+        "denominator": 28,
+        "exact": "26/28",
+        "numerator": 26
+      },
+      "R_reason": {
+        "denominator": 28,
+        "exact": "0/28",
+        "numerator": 0
+      },
+      "R_reason_all_adverse": {
+        "denominator": 28,
+        "exact": "0/28",
+        "numerator": 0
+      },
+      "accuracy": {
+        "denominator": 56,
+        "exact": "24/56",
+        "numerator": 24
+      },
+      "adverse_f1": {
+        "denominator": 32,
+        "exact": "4/32",
+        "numerator": 4
+      },
+      "answerable_decisive_coverage": {
+        "denominator": 49,
+        "exact": "49/49",
+        "numerator": 49
+      },
+      "arm": "shortcut_metadata_only",
+      "case_count": 56,
+      "confusion_matrix": {
+        "BEI": {
+          "BEI": 2,
+          "DING": 26,
+          "QUE": 0,
+          "WEI": 0
+        },
+        "DING": {
+          "BEI": 1,
+          "DING": 22,
+          "QUE": 0,
+          "WEI": 0
+        },
+        "QUE": {
+          "BEI": 0,
+          "DING": 0,
+          "QUE": 0,
+          "WEI": 0
+        },
+        "WEI": {
+          "BEI": 1,
+          "DING": 4,
+          "QUE": 0,
+          "WEI": 0
+        }
+      },
+      "correct_abstention": {
+        "denominator": 5,
+        "exact": "0/5",
+        "numerator": 0
+      },
+      "decisive_coverage": {
+        "denominator": 56,
+        "exact": "56/56",
+        "numerator": 56
+      },
+      "exact_reason_set_agreement": {
+        "denominator": 1,
+        "exact": "0/1",
+        "numerator": 0
+      },
+      "missing_predictions": 0,
+      "non_error_coverage": {
+        "denominator": 56,
+        "exact": "56/56",
+        "numerator": 56
+      },
+      "sub_claim_filter": null,
+      "unnecessary_abstention": {
+        "denominator": 23,
+        "exact": "0/23",
+        "numerator": 0
+      }
+    }
+  },
+  "benchmark_id": "MIR-RRI-6",
+  "case_count": 56,
+  "gold_freeze_verification": {
+    "actual_sha256": "3e82954e2d61fe9b29ac47efb1d31edba67c66a162ec1591e66665f5580da9cf",
+    "expected_sha256": "3e82954e2d61fe9b29ac47efb1d31edba67c66a162ec1591e66665f5580da9cf",
+    "verified": true
+  },
+  "paired_comparison_6b": {
+    "both_fail": 8,
+    "both_pass": 9,
+    "exact_mcnemar_two_sided_p": {
+      "denominator": 256,
+      "exact": "3/256",
+      "numerator": 3
+    },
+    "full_arm": "full_packet_reviewer",
+    "full_only_win_b": 10,
+    "matched_pairs": 28,
+    "plain_arm": "plain_source_reviewer",
+    "plain_only_win_c": 1,
+    "status": "COMPUTED"
+  },
+  "schema": "mir-rri-6-scores/v1",
+  "shortcut_audit": {
+    "arm_4state_accuracy": {
+      "denominator": 56,
+      "exact": "24/56",
+      "numerator": 24
+    },
+    "arm_binary_accuracy": {
+      "denominator": 56,
+      "exact": "28/56",
+      "numerator": 28
+    },
+    "arm_binary_adverse_f1": {
+      "denominator": 32,
+      "exact": "4/32",
+      "numerator": 4
+    },
+    "best_feature": {
+      "feature": "domain",
+      "loo_accuracy": {
+        "denominator": 56,
+        "exact": "0/56",
+        "numerator": 0
+      },
+      "twin_difference_rate": {
+        "denominator": 28,
+        "exact": "0/28",
+        "numerator": 0
+      }
+    },
+    "flags": [],
+    "leaking_features": [],
+    "status": "VALID"
+  }
+}

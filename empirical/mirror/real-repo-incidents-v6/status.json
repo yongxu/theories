@@ -1,0 +1,20 @@
+{
+  "declared_caveats": [
+    "Author-built N=56 (28 matched pairs) + local claude -p --model sonnet equal-budget evaluation; engineering evidence only, not a 300-case population trial or human comprehension trial.",
+    "C4b pre-execution schema amendment (7cf5ea1934) fixed 5 syntactic action-payload typos and wrapped incumbent_v5 exceptions before any C5 outputs or LLM calls; 0 claim texts, gold labels, or mirror modules modified.",
+    "Sub-claims: RRI-6A=INCONCLUSIVE (layer1_plus_cite F_block 1/28 vs incumbent 0/28 on p13 benign FREEZE_LOCK_MISMATCH), RRI-6B=INCONCLUSIVE (b=10, c=1, p=3/256, F_block regressed 8/28 vs 6/28; pure-prose 14-pair complete-coverage diagnostic b=0, c=1, F_block 5/14 vs 4/14, Track 2B semantic-layer superiority unsupported), RRI-6C=PASS (F_interrupt 22/28 remains high).",
+    "plain_source_reviewer hit over_budget_incomplete_coverage (>48000 chars) on 6/56 cases (p17-p19); incumbent_v5 hit TypeError on 2/56 cases (p23); p22 (handoff_spec) missed by all arms."
+  ],
+  "erratum_path": null,
+  "experiment_id": "MIR-RRI-6",
+  "external_private_files": [],
+  "freeze_spec_path": "empirical/mirror/real-repo-incidents-v6/FREEZE-SPEC.json",
+  "freeze_spec_sha256": "7766d49928890f545448583509e9eafb95c3f5e4df399d30833548b0325056df",
+  "manifest_sha256": "5785aaf58ab1a2bf27b1d9a12c7665ba0df5d276b26c3e99aab502a5eac38115",
+  "overall_verdict": "MIXED",
+  "quarantined": false,
+  "results_path": "empirical/mirror/real-repo-incidents-v6/RESULTS.md",
+  "results_sha256": "6436e608808634c690d793aea903089db5a7cf931f2c29884dd875910c65c30c",
+  "schema": "empirical-verdict-manifest/v1",
+  "standing": "author-built"
+}
