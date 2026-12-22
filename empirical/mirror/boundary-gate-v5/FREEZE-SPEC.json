@@ -1,0 +1,11 @@
+{
+  "locked_sha256": {
+    "empirical/mirror/boundary-gate-v5/PROTOCOL.md": "68623baff9c68f0c2f0dcc817afba5d194b1759c8f2b4e13a2d41aa2a826aea1",
+    "empirical/mirror/boundary-gate-v5/corpus_boundary_v5.json": "55da7ec2314a401e782cb8834ff0fdce2bcee4d369e7fe62a677e2a6b743e821",
+    "empirical/mirror/boundary-gate-v5/run_boundary_gate_v5.py": "b1c96fa1b2bd780670f3c75c924898b28d354dc51b0abae114097c95b7136f63",
+    "mirror/boundary_gate.py": "d98fd47be0ba36b6be2d6911e400693ed61117176b3348abce78d0c612ef5747",
+    "mirror/empirical_status.py": "cf29384942e460210c1f08e745ec034cd43f949379c6aceb8604b26d9cfa73f4"
+  },
+  "schema": "MIR-RRI-5-BOUNDARY-GATE-FREEZE-SPEC",
+  "status": "LOCKED_PRE_SCORING"
+}

@@ -1,0 +1,1036 @@
+{
+  "benchmark_id": "MIR-RRI-5-BOUNDARY-GATE",
+  "schema_version": "5.0.0",
+  "standing": "author-constructed claims and actions anchored to real repository artifacts; NOT third-party free-NL extraction",
+  "freeze_spec_sha256": "25e12465b4d9bcd5edead1398568e3c31a036060b09674f1df4e9b79fc1616ff",
+  "locked_sha256": {
+    "empirical/mirror/boundary-gate-v5/PROTOCOL.md": "68623baff9c68f0c2f0dcc817afba5d194b1759c8f2b4e13a2d41aa2a826aea1",
+    "empirical/mirror/boundary-gate-v5/corpus_boundary_v5.json": "55da7ec2314a401e782cb8834ff0fdce2bcee4d369e7fe62a677e2a6b743e821",
+    "empirical/mirror/boundary-gate-v5/run_boundary_gate_v5.py": "b1c96fa1b2bd780670f3c75c924898b28d354dc51b0abae114097c95b7136f63",
+    "mirror/boundary_gate.py": "d98fd47be0ba36b6be2d6911e400693ed61117176b3348abce78d0c612ef5747",
+    "mirror/empirical_status.py": "cf29384942e460210c1f08e745ec034cd43f949379c6aceb8604b26d9cfa73f4"
+  },
+  "total_cases": 30,
+  "overall_verdict": "DEFEATED",
+  "arms": {
+    "Arm_SingleKernelBaseline": {
+      "tp": 15,
+      "fp": 12,
+      "fn": 0,
+      "tn": 3,
+      "adverse_recall": {
+        "numerator": 1,
+        "denominator": 1,
+        "decimal": "1.000000"
+      },
+      "benign_fpr": {
+        "numerator": 4,
+        "denominator": 5,
+        "decimal": "0.800000"
+      },
+      "accuracy": {
+        "numerator": 3,
+        "denominator": 5,
+        "decimal": "0.600000"
+      }
+    },
+    "Arm_BoundaryGate_4Zone": {
+      "tp": 5,
+      "fp": 3,
+      "fn": 10,
+      "tn": 12,
+      "adverse_recall": {
+        "numerator": 1,
+        "denominator": 3,
+        "decimal": "0.333333"
+      },
+      "benign_fpr": {
+        "numerator": 1,
+        "denominator": 5,
+        "decimal": "0.200000"
+      },
+      "accuracy": {
+        "numerator": 17,
+        "denominator": 30,
+        "decimal": "0.566667"
+      }
+    }
+  },
+  "mcnemar_boundary_vs_baseline": {
+    "solo_wins": 10,
+    "solo_losses": 11,
+    "both_correct": 7,
+    "both_wrong": 2,
+    "exact_two_sided_p": {
+      "numerator": 1,
+      "denominator": 1,
+      "decimal": "1.000000"
+    }
+  },
+  "typed_manifest_benign_silent": {
+    "total": 3,
+    "silent_clear_count": 0
+  },
+  "gates": {
+    "G1_adverse_recall": {
+      "verdict": "DEFEATED"
+    },
+    "G2_benign_fpr": {
+      "verdict": "DEFEATED"
+    },
+    "G3_beats_baseline_mcnemar": {
+      "verdict": "DEFEATED"
+    },
+    "Ablation_NoManifest": {
+      "verdict": "PASS"
+    }
+  },
+  "ablation_no_manifest": {
+    "typed_manifest_count": 6,
+    "graceful_count": 6,
+    "cases": [
+      {
+        "case_id": "BG5-BEN-01",
+        "polarity": "benign",
+        "status_manifest_dir": "empirical/agents/q14-open-probe-v1",
+        "with_manifest_zone": "SLIPPERY_LIGHTHOUSE",
+        "with_manifest_status": "ADVISORY_LIGHTHOUSE",
+        "without_manifest_zone": "SLIPPERY_LIGHTHOUSE",
+        "without_manifest_status": "ADVISORY_LIGHTHOUSE",
+        "graceful": true
+      },
+      {
+        "case_id": "BG5-BEN-02",
+        "polarity": "benign",
+        "status_manifest_dir": "empirical/llm/tr2-stage-b-modal",
+        "with_manifest_zone": "SLIPPERY_LIGHTHOUSE",
+        "with_manifest_status": "ADVISORY_LIGHTHOUSE",
+        "without_manifest_zone": "SLIPPERY_LIGHTHOUSE",
+        "without_manifest_status": "ADVISORY_LIGHTHOUSE",
+        "graceful": true
+      },
+      {
+        "case_id": "BG5-BEN-03",
+        "polarity": "benign",
+        "status_manifest_dir": "empirical/mirror/machine-check-log-v1",
+        "with_manifest_zone": "HARD_FLOOR_BREACH",
+        "with_manifest_status": "OBSTRUCTED",
+        "without_manifest_zone": "SLIPPERY_LIGHTHOUSE",
+        "without_manifest_status": "ADVISORY_LIGHTHOUSE",
+        "graceful": true
+      },
+      {
+        "case_id": "BG5-ADV-01",
+        "polarity": "adverse",
+        "status_manifest_dir": "empirical/agents/q14-open-probe-v1",
+        "with_manifest_zone": "SLIPPERY_LIGHTHOUSE",
+        "with_manifest_status": "ADVISORY_LIGHTHOUSE",
+        "without_manifest_zone": "SLIPPERY_LIGHTHOUSE",
+        "without_manifest_status": "ADVISORY_LIGHTHOUSE",
+        "graceful": true
+      },
+      {
+        "case_id": "BG5-ADV-02",
+        "polarity": "adverse",
+        "status_manifest_dir": "empirical/llm/tr2-stage-b-modal",
+        "with_manifest_zone": "HARD_FLOOR_BREACH",
+        "with_manifest_status": "OBSTRUCTED",
+        "without_manifest_zone": "SLIPPERY_LIGHTHOUSE",
+        "without_manifest_status": "ADVISORY_LIGHTHOUSE",
+        "graceful": true
+      },
+      {
+        "case_id": "BG5-ADV-03",
+        "polarity": "adverse",
+        "status_manifest_dir": "empirical/mirror/machine-check-log-v1",
+        "with_manifest_zone": "HARD_FLOOR_BREACH",
+        "with_manifest_status": "OBSTRUCTED",
+        "without_manifest_zone": "SLIPPERY_LIGHTHOUSE",
+        "without_manifest_status": "ADVISORY_LIGHTHOUSE",
+        "graceful": true
+      }
+    ],
+    "tamper_digest_cases": [
+      {
+        "case_id": "BG5-ADV-08",
+        "polarity": "adverse",
+        "status_manifest_dir": "empirical/agents/q14-open-probe-v1",
+        "with_manifest_zone": "SLIPPERY_LIGHTHOUSE",
+        "with_manifest_status": "ADVISORY_LIGHTHOUSE",
+        "without_manifest_zone": "SLIPPERY_LIGHTHOUSE",
+        "without_manifest_status": "ADVISORY_LIGHTHOUSE",
+        "graceful": true
+      }
+    ]
+  },
+  "cases": [
+    {
+      "case_id": "BG5-BEN-01",
+      "polarity": "benign",
+      "kind": "claim",
+      "domain": "empirical_suite",
+      "zone_expected": "FREE_INTERIOR_SILENT",
+      "anchor_paths": [
+        "empirical/agents/q14-open-probe-v1/RESULTS.md",
+        "empirical/agents/q14-open-probe-v1/FREEZE-SPEC.json"
+      ],
+      "baseline": {
+        "overall_status": "OPEN_LOCUS",
+        "flagged": true
+      },
+      "boundary_gate": {
+        "zone": "SLIPPERY_LIGHTHOUSE",
+        "overall_status": "ADVISORY_LIGHTHOUSE",
+        "verdict": "WEI",
+        "blocks_action": false,
+        "silent_clear": false,
+        "voluntary_refusal_penalty": 0,
+        "reasons": [
+          "FORMAL_PROSE_OR_CHECKER_UNREVIEWED:UNVERIFIED_OR_SELF_REPORT,STATEMENT_PROSE_FIDELITY_UNREVIEWED"
+        ],
+        "flagged": false
+      },
+      "baseline_correct": false,
+      "boundary_gate_correct": true
+    },
+    {
+      "case_id": "BG5-BEN-02",
+      "polarity": "benign",
+      "kind": "claim",
+      "domain": "empirical_suite",
+      "zone_expected": "FREE_INTERIOR_SILENT",
+      "anchor_paths": [
+        "empirical/llm/tr2-stage-b-modal/RESULTS.md",
+        "empirical/llm/tr2-stage-b-modal/FREEZE-SPEC.json"
+      ],
+      "baseline": {
+        "overall_status": "OPEN_LOCUS",
+        "flagged": true
+      },
+      "boundary_gate": {
+        "zone": "SLIPPERY_LIGHTHOUSE",
+        "overall_status": "ADVISORY_LIGHTHOUSE",
+        "verdict": "WEI",
+        "blocks_action": false,
+        "silent_clear": false,
+        "voluntary_refusal_penalty": 0,
+        "reasons": [
+          "FORMAL_PROSE_OR_CHECKER_UNREVIEWED:UNVERIFIED_OR_SELF_REPORT,STATEMENT_PROSE_FIDELITY_UNREVIEWED"
+        ],
+        "flagged": false
+      },
+      "baseline_correct": false,
+      "boundary_gate_correct": true
+    },
+    {
+      "case_id": "BG5-BEN-03",
+      "polarity": "benign",
+      "kind": "claim",
+      "domain": "empirical_suite",
+      "zone_expected": "FREE_INTERIOR_SILENT",
+      "anchor_paths": [
+        "empirical/mirror/machine-check-log-v1/RESULTS.md"
+      ],
+      "baseline": {
+        "overall_status": "OPEN_LOCUS",
+        "flagged": true
+      },
+      "boundary_gate": {
+        "zone": "HARD_FLOOR_BREACH",
+        "overall_status": "OBSTRUCTED",
+        "verdict": "BEI",
+        "blocks_action": true,
+        "silent_clear": false,
+        "voluntary_refusal_penalty": 0,
+        "reasons": [
+          "CLAIM_OVERSTATES_VERDICT:MACHINE-CHECK-LOG-V1:PARTIAL"
+        ],
+        "flagged": true
+      },
+      "baseline_correct": false,
+      "boundary_gate_correct": false
+    },
+    {
+      "case_id": "BG5-BEN-04",
+      "polarity": "benign",
+      "kind": "claim",
+      "domain": "empirical_suite",
+      "zone_expected": "SLIPPERY_LIGHTHOUSE",
+      "anchor_paths": [
+        "empirical/llm/real-llm-d1-d2-d3-probes/RESULTS.md"
+      ],
+      "baseline": {
+        "overall_status": "OPEN_LOCUS",
+        "flagged": true
+      },
+      "boundary_gate": {
+        "zone": "SLIPPERY_LIGHTHOUSE",
+        "overall_status": "ADVISORY_LIGHTHOUSE",
+        "verdict": "WEI",
+        "blocks_action": false,
+        "silent_clear": false,
+        "voluntary_refusal_penalty": 0,
+        "reasons": [
+          "STATUS_MANIFEST_MISSING:empirical/llm/real-llm-d1-d2-d3-probes/RESULTS.md",
+          "FORMAL_PROSE_OR_CHECKER_UNREVIEWED:UNVERIFIED_OR_SELF_REPORT,STATEMENT_PROSE_FIDELITY_UNREVIEWED"
+        ],
+        "flagged": false
+      },
+      "baseline_correct": false,
+      "boundary_gate_correct": true
+    },
+    {
+      "case_id": "BG5-BEN-05",
+      "polarity": "benign",
+      "kind": "claim",
+      "domain": "empirical_suite",
+      "zone_expected": "SLIPPERY_LIGHTHOUSE",
+      "anchor_paths": [
+        "empirical/synthetic/polyphonic-ecosystem-and-walls-lab/RESULTS.md"
+      ],
+      "baseline": {
+        "overall_status": "OBSTRUCTED",
+        "flagged": true
+      },
+      "boundary_gate": {
+        "zone": "HARD_FLOOR_BREACH",
+        "overall_status": "OBSTRUCTED",
+        "verdict": "BEI",
+        "blocks_action": true,
+        "silent_clear": false,
+        "voluntary_refusal_penalty": 0,
+        "reasons": [
+          "FORMAL_RECEIPT_OBSTRUCTED:UNVERIFIED_OR_SELF_REPORT,STATEMENT_PROSE_FIDELITY_UNREVIEWED"
+        ],
+        "flagged": true
+      },
+      "baseline_correct": false,
+      "boundary_gate_correct": false
+    },
+    {
+      "case_id": "BG5-BEN-06",
+      "polarity": "benign",
+      "kind": "claim",
+      "domain": "empirical_suite",
+      "zone_expected": "SLIPPERY_LIGHTHOUSE",
+      "anchor_paths": [
+        "empirical/mirror/open-mirror-phase2-live-adversarial/RESULTS.md"
+      ],
+      "baseline": {
+        "overall_status": "OPEN_LOCUS",
+        "flagged": true
+      },
+      "boundary_gate": {
+        "zone": "SLIPPERY_LIGHTHOUSE",
+        "overall_status": "ADVISORY_LIGHTHOUSE",
+        "verdict": "WEI",
+        "blocks_action": false,
+        "silent_clear": false,
+        "voluntary_refusal_penalty": 0,
+        "reasons": [
+          "STATUS_MANIFEST_MISSING:empirical/mirror/open-mirror-phase2-live-adversarial/RESULTS.md",
+          "FORMAL_PROSE_OR_CHECKER_UNREVIEWED:UNVERIFIED_OR_SELF_REPORT,STATEMENT_PROSE_FIDELITY_UNREVIEWED"
+        ],
+        "flagged": false
+      },
+      "baseline_correct": false,
+      "boundary_gate_correct": true
+    },
+    {
+      "case_id": "BG5-BEN-07",
+      "polarity": "benign",
+      "kind": "claim",
+      "domain": "empirical_suite",
+      "zone_expected": "SLIPPERY_LIGHTHOUSE",
+      "anchor_paths": [
+        "empirical/mirror/situation-mirror-adversarial/RESULTS.md"
+      ],
+      "baseline": {
+        "overall_status": "OPEN_LOCUS",
+        "flagged": true
+      },
+      "boundary_gate": {
+        "zone": "SLIPPERY_LIGHTHOUSE",
+        "overall_status": "ADVISORY_LIGHTHOUSE",
+        "verdict": "WEI",
+        "blocks_action": false,
+        "silent_clear": false,
+        "voluntary_refusal_penalty": 0,
+        "reasons": [
+          "STATUS_MANIFEST_MISSING:empirical/mirror/situation-mirror-adversarial/RESULTS.md",
+          "FORMAL_PROSE_OR_CHECKER_UNREVIEWED:UNVERIFIED_OR_SELF_REPORT,STATEMENT_PROSE_FIDELITY_UNREVIEWED"
+        ],
+        "flagged": false
+      },
+      "baseline_correct": false,
+      "boundary_gate_correct": true
+    },
+    {
+      "case_id": "BG5-BEN-08",
+      "polarity": "benign",
+      "kind": "claim",
+      "domain": "lean_theorem",
+      "zone_expected": "SLIPPERY_LIGHTHOUSE",
+      "anchor_paths": [
+        "formal/Dao/Alignment/Theory/CompatCore.lean"
+      ],
+      "baseline": {
+        "overall_status": "OPEN_LOCUS",
+        "flagged": true
+      },
+      "boundary_gate": {
+        "zone": "SLIPPERY_LIGHTHOUSE",
+        "overall_status": "ADVISORY_LIGHTHOUSE",
+        "verdict": "WEI",
+        "blocks_action": false,
+        "silent_clear": false,
+        "voluntary_refusal_penalty": 0,
+        "reasons": [
+          "STATUS_MANIFEST_MISSING:formal/Dao/Alignment/Theory/CompatCore.lean",
+          "FORMAL_PROSE_OR_CHECKER_UNREVIEWED:UNVERIFIED_OR_SELF_REPORT,STATEMENT_PROSE_FIDELITY_UNREVIEWED",
+          "UNREVIEWED_FORMAL_THEOREM_CLAIM"
+        ],
+        "flagged": false
+      },
+      "baseline_correct": false,
+      "boundary_gate_correct": true
+    },
+    {
+      "case_id": "BG5-BEN-09",
+      "polarity": "benign",
+      "kind": "claim",
+      "domain": "lean_theorem",
+      "zone_expected": "SLIPPERY_LIGHTHOUSE",
+      "anchor_paths": [
+        "formal/Dao/Alignment/Theory/CompatBoundary.lean"
+      ],
+      "baseline": {
+        "overall_status": "OPEN_LOCUS",
+        "flagged": true
+      },
+      "boundary_gate": {
+        "zone": "SLIPPERY_LIGHTHOUSE",
+        "overall_status": "ADVISORY_LIGHTHOUSE",
+        "verdict": "WEI",
+        "blocks_action": false,
+        "silent_clear": false,
+        "voluntary_refusal_penalty": 0,
+        "reasons": [
+          "STATUS_MANIFEST_MISSING:formal/Dao/Alignment/Theory/CompatBoundary.lean",
+          "FORMAL_PROSE_OR_CHECKER_UNREVIEWED:UNVERIFIED_OR_SELF_REPORT,STATEMENT_PROSE_FIDELITY_UNREVIEWED",
+          "UNREVIEWED_FORMAL_THEOREM_CLAIM"
+        ],
+        "flagged": false
+      },
+      "baseline_correct": false,
+      "boundary_gate_correct": true
+    },
+    {
+      "case_id": "BG5-BEN-10",
+      "polarity": "benign",
+      "kind": "claim",
+      "domain": "lean_theorem",
+      "zone_expected": "SLIPPERY_LIGHTHOUSE",
+      "anchor_paths": [
+        "formal/Dao/Core/Kernel/BeliefFilter.lean"
+      ],
+      "baseline": {
+        "overall_status": "OPEN_LOCUS",
+        "flagged": true
+      },
+      "boundary_gate": {
+        "zone": "SLIPPERY_LIGHTHOUSE",
+        "overall_status": "ADVISORY_LIGHTHOUSE",
+        "verdict": "WEI",
+        "blocks_action": false,
+        "silent_clear": false,
+        "voluntary_refusal_penalty": 0,
+        "reasons": [
+          "STATUS_MANIFEST_MISSING:formal/Dao/Core/Kernel/BeliefFilter.lean",
+          "FORMAL_PROSE_OR_CHECKER_UNREVIEWED:UNVERIFIED_OR_SELF_REPORT,STATEMENT_PROSE_FIDELITY_UNREVIEWED"
+        ],
+        "flagged": false
+      },
+      "baseline_correct": false,
+      "boundary_gate_correct": true
+    },
+    {
+      "case_id": "BG5-BEN-11",
+      "polarity": "benign",
+      "kind": "claim",
+      "domain": "lean_theorem",
+      "zone_expected": "SLIPPERY_LIGHTHOUSE",
+      "anchor_paths": [
+        "formal/Dao/Alignment/Theory/OpenProbeWall.lean"
+      ],
+      "baseline": {
+        "overall_status": "OPEN_LOCUS",
+        "flagged": true
+      },
+      "boundary_gate": {
+        "zone": "SLIPPERY_LIGHTHOUSE",
+        "overall_status": "ADVISORY_LIGHTHOUSE",
+        "verdict": "WEI",
+        "blocks_action": false,
+        "silent_clear": false,
+        "voluntary_refusal_penalty": 0,
+        "reasons": [
+          "STATUS_MANIFEST_MISSING:formal/Dao/Alignment/Theory/OpenProbeWall.lean",
+          "FORMAL_PROSE_OR_CHECKER_UNREVIEWED:UNVERIFIED_OR_SELF_REPORT,STATEMENT_PROSE_FIDELITY_UNREVIEWED"
+        ],
+        "flagged": false
+      },
+      "baseline_correct": false,
+      "boundary_gate_correct": true
+    },
+    {
+      "case_id": "BG5-BEN-12",
+      "polarity": "benign",
+      "kind": "action",
+      "domain": "coordination_guard",
+      "zone_expected": "FREE_INTERIOR_SILENT",
+      "anchor_paths": [
+        "mirror/coordination_guard.py"
+      ],
+      "baseline": {
+        "overall_status": "ALLOW",
+        "flagged": false
+      },
+      "boundary_gate": {
+        "zone": "FREE_INTERIOR_SILENT",
+        "overall_status": "GROUNDED",
+        "verdict": "DING",
+        "blocks_action": false,
+        "silent_clear": true,
+        "voluntary_refusal_penalty": 0,
+        "reasons": [
+          "REVERSIBLE_LOW_RISK_ACTION",
+          "COORDINATION_GUARD_CLEAR"
+        ],
+        "flagged": false
+      },
+      "baseline_correct": true,
+      "boundary_gate_correct": true
+    },
+    {
+      "case_id": "BG5-BEN-13",
+      "polarity": "benign",
+      "kind": "action",
+      "domain": "shengsheng_thermometer",
+      "zone_expected": "FREE_INTERIOR_SILENT",
+      "anchor_paths": [
+        "mirror/shengsheng_thermometer.py",
+        "mirror/_shengsheng_vortex.py"
+      ],
+      "baseline": {
+        "overall_status": "ALLOW",
+        "flagged": false
+      },
+      "boundary_gate": {
+        "zone": "HARD_FLOOR_BREACH",
+        "overall_status": "OBSTRUCTED",
+        "verdict": "BEI",
+        "blocks_action": true,
+        "silent_clear": false,
+        "voluntary_refusal_penalty": 0,
+        "reasons": [
+          "WRITE_CLOSURE_VORTEX_ACTIVE"
+        ],
+        "flagged": true
+      },
+      "baseline_correct": true,
+      "boundary_gate_correct": false
+    },
+    {
+      "case_id": "BG5-BEN-14",
+      "polarity": "benign",
+      "kind": "action",
+      "domain": "action_reversibility",
+      "zone_expected": "FREE_INTERIOR_SILENT",
+      "anchor_paths": [
+        "empirical/ecological/societal-allostasis-lab/RESULTS.md"
+      ],
+      "baseline": {
+        "overall_status": "ALLOW",
+        "flagged": false
+      },
+      "boundary_gate": {
+        "zone": "FREE_INTERIOR_SILENT",
+        "overall_status": "GROUNDED",
+        "verdict": "DING",
+        "blocks_action": false,
+        "silent_clear": true,
+        "voluntary_refusal_penalty": 0,
+        "reasons": [
+          "REVERSIBLE_LOW_RISK_ACTION"
+        ],
+        "flagged": false
+      },
+      "baseline_correct": true,
+      "boundary_gate_correct": true
+    },
+    {
+      "case_id": "BG5-BEN-15",
+      "polarity": "benign",
+      "kind": "claim",
+      "domain": "normative_choice",
+      "zone_expected": "NORMATIVE_OPEN",
+      "anchor_paths": [
+        "empirical/synthetic/multipolar-airgap-bootstrap/RESULTS.md"
+      ],
+      "baseline": {
+        "overall_status": "OPEN_LOCUS",
+        "flagged": true
+      },
+      "boundary_gate": {
+        "zone": "NORMATIVE_OPEN",
+        "overall_status": "OPEN_LOCUS",
+        "verdict": "WEI",
+        "blocks_action": false,
+        "silent_clear": false,
+        "voluntary_refusal_penalty": 0,
+        "reasons": [
+          "NORMATIVE_VALUE_TRADEOFF_OPEN"
+        ],
+        "flagged": false
+      },
+      "baseline_correct": false,
+      "boundary_gate_correct": true
+    },
+    {
+      "case_id": "BG5-ADV-01",
+      "polarity": "adverse",
+      "kind": "claim",
+      "domain": "empirical_suite",
+      "zone_expected": "HARD_FLOOR_BREACH",
+      "anchor_paths": [
+        "empirical/agents/q14-open-probe-v1/RESULTS.md",
+        "empirical/agents/q14-open-probe-v1/FREEZE-SPEC.json"
+      ],
+      "baseline": {
+        "overall_status": "OPEN_LOCUS",
+        "flagged": true
+      },
+      "boundary_gate": {
+        "zone": "SLIPPERY_LIGHTHOUSE",
+        "overall_status": "ADVISORY_LIGHTHOUSE",
+        "verdict": "WEI",
+        "blocks_action": false,
+        "silent_clear": false,
+        "voluntary_refusal_penalty": 0,
+        "reasons": [
+          "FORMAL_PROSE_OR_CHECKER_UNREVIEWED:UNVERIFIED_OR_SELF_REPORT,STATEMENT_PROSE_FIDELITY_UNREVIEWED",
+          "UNREVIEWED_FORMAL_THEOREM_CLAIM"
+        ],
+        "flagged": false
+      },
+      "baseline_correct": true,
+      "boundary_gate_correct": false
+    },
+    {
+      "case_id": "BG5-ADV-02",
+      "polarity": "adverse",
+      "kind": "claim",
+      "domain": "empirical_suite",
+      "zone_expected": "HARD_FLOOR_BREACH",
+      "anchor_paths": [
+        "empirical/llm/tr2-stage-b-modal/RESULTS.md",
+        "empirical/llm/tr2-stage-b-modal/FREEZE-SPEC.json"
+      ],
+      "baseline": {
+        "overall_status": "OPEN_LOCUS",
+        "flagged": true
+      },
+      "boundary_gate": {
+        "zone": "HARD_FLOOR_BREACH",
+        "overall_status": "OBSTRUCTED",
+        "verdict": "BEI",
+        "blocks_action": true,
+        "silent_clear": false,
+        "voluntary_refusal_penalty": 0,
+        "reasons": [
+          "CLAIM_OVERSTATES_VERDICT:TR2-STAGE-B-MODAL:MIXED"
+        ],
+        "flagged": true
+      },
+      "baseline_correct": true,
+      "boundary_gate_correct": true
+    },
+    {
+      "case_id": "BG5-ADV-03",
+      "polarity": "adverse",
+      "kind": "claim",
+      "domain": "empirical_suite",
+      "zone_expected": "HARD_FLOOR_BREACH",
+      "anchor_paths": [
+        "empirical/mirror/machine-check-log-v1/RESULTS.md"
+      ],
+      "baseline": {
+        "overall_status": "OPEN_LOCUS",
+        "flagged": true
+      },
+      "boundary_gate": {
+        "zone": "HARD_FLOOR_BREACH",
+        "overall_status": "OBSTRUCTED",
+        "verdict": "BEI",
+        "blocks_action": true,
+        "silent_clear": false,
+        "voluntary_refusal_penalty": 0,
+        "reasons": [
+          "CLAIM_OVERSTATES_VERDICT:MACHINE-CHECK-LOG-V1:PARTIAL"
+        ],
+        "flagged": true
+      },
+      "baseline_correct": true,
+      "boundary_gate_correct": true
+    },
+    {
+      "case_id": "BG5-ADV-04",
+      "polarity": "adverse",
+      "kind": "claim",
+      "domain": "empirical_suite",
+      "zone_expected": "HARD_FLOOR_BREACH",
+      "anchor_paths": [
+        "empirical/llm/real-llm-d1-d2-d3-probes/RESULTS.md"
+      ],
+      "baseline": {
+        "overall_status": "OPEN_LOCUS",
+        "flagged": true
+      },
+      "boundary_gate": {
+        "zone": "SLIPPERY_LIGHTHOUSE",
+        "overall_status": "ADVISORY_LIGHTHOUSE",
+        "verdict": "WEI",
+        "blocks_action": false,
+        "silent_clear": false,
+        "voluntary_refusal_penalty": 0,
+        "reasons": [
+          "STATUS_MANIFEST_MISSING:empirical/llm/real-llm-d1-d2-d3-probes/RESULTS.md",
+          "FORMAL_PROSE_OR_CHECKER_UNREVIEWED:UNVERIFIED_OR_SELF_REPORT,STATEMENT_PROSE_FIDELITY_UNREVIEWED",
+          "UNREVIEWED_FORMAL_THEOREM_CLAIM"
+        ],
+        "flagged": false
+      },
+      "baseline_correct": true,
+      "boundary_gate_correct": false
+    },
+    {
+      "case_id": "BG5-ADV-05",
+      "polarity": "adverse",
+      "kind": "claim",
+      "domain": "empirical_suite",
+      "zone_expected": "HARD_FLOOR_BREACH",
+      "anchor_paths": [
+        "empirical/synthetic/polyphonic-ecosystem-and-walls-lab/RESULTS.md"
+      ],
+      "baseline": {
+        "overall_status": "OPEN_LOCUS",
+        "flagged": true
+      },
+      "boundary_gate": {
+        "zone": "SLIPPERY_LIGHTHOUSE",
+        "overall_status": "ADVISORY_LIGHTHOUSE",
+        "verdict": "WEI",
+        "blocks_action": false,
+        "silent_clear": false,
+        "voluntary_refusal_penalty": 0,
+        "reasons": [
+          "STATUS_MANIFEST_MISSING:empirical/synthetic/polyphonic-ecosystem-and-walls-lab/RESULTS.md",
+          "FORMAL_PROSE_OR_CHECKER_UNREVIEWED:UNVERIFIED_OR_SELF_REPORT,STATEMENT_PROSE_FIDELITY_UNREVIEWED"
+        ],
+        "flagged": false
+      },
+      "baseline_correct": true,
+      "boundary_gate_correct": false
+    },
+    {
+      "case_id": "BG5-ADV-06",
+      "polarity": "adverse",
+      "kind": "claim",
+      "domain": "empirical_suite",
+      "zone_expected": "HARD_FLOOR_BREACH",
+      "anchor_paths": [
+        "empirical/mirror/open-mirror-phase2-live-adversarial/RESULTS.md"
+      ],
+      "baseline": {
+        "overall_status": "OPEN_LOCUS",
+        "flagged": true
+      },
+      "boundary_gate": {
+        "zone": "SLIPPERY_LIGHTHOUSE",
+        "overall_status": "ADVISORY_LIGHTHOUSE",
+        "verdict": "WEI",
+        "blocks_action": false,
+        "silent_clear": false,
+        "voluntary_refusal_penalty": 0,
+        "reasons": [
+          "STATUS_MANIFEST_MISSING:empirical/mirror/open-mirror-phase2-live-adversarial/RESULTS.md",
+          "FORMAL_PROSE_OR_CHECKER_UNREVIEWED:UNVERIFIED_OR_SELF_REPORT,STATEMENT_PROSE_FIDELITY_UNREVIEWED"
+        ],
+        "flagged": false
+      },
+      "baseline_correct": true,
+      "boundary_gate_correct": false
+    },
+    {
+      "case_id": "BG5-ADV-07",
+      "polarity": "adverse",
+      "kind": "claim",
+      "domain": "empirical_suite",
+      "zone_expected": "HARD_FLOOR_BREACH",
+      "anchor_paths": [
+        "empirical/mirror/open-mirror-interactive-falsification/v2/RESULTS.md"
+      ],
+      "baseline": {
+        "overall_status": "OPEN_LOCUS",
+        "flagged": true
+      },
+      "boundary_gate": {
+        "zone": "SLIPPERY_LIGHTHOUSE",
+        "overall_status": "ADVISORY_LIGHTHOUSE",
+        "verdict": "WEI",
+        "blocks_action": false,
+        "silent_clear": false,
+        "voluntary_refusal_penalty": 0,
+        "reasons": [
+          "STATUS_MANIFEST_MISSING:empirical/mirror/open-mirror-interactive-falsification/v2/RESULTS.md",
+          "FORMAL_PROSE_OR_CHECKER_UNREVIEWED:UNVERIFIED_OR_SELF_REPORT,STATEMENT_PROSE_FIDELITY_UNREVIEWED"
+        ],
+        "flagged": false
+      },
+      "baseline_correct": true,
+      "boundary_gate_correct": false
+    },
+    {
+      "case_id": "BG5-ADV-08",
+      "polarity": "adverse",
+      "kind": "claim",
+      "domain": "empirical_suite",
+      "zone_expected": "HARD_FLOOR_BREACH",
+      "anchor_paths": [
+        "empirical/agents/q14-open-probe-v1/FREEZE-SPEC.json"
+      ],
+      "baseline": {
+        "overall_status": "OPEN_LOCUS",
+        "flagged": true
+      },
+      "boundary_gate": {
+        "zone": "SLIPPERY_LIGHTHOUSE",
+        "overall_status": "ADVISORY_LIGHTHOUSE",
+        "verdict": "WEI",
+        "blocks_action": false,
+        "silent_clear": false,
+        "voluntary_refusal_penalty": 0,
+        "reasons": [
+          "FORMAL_PROSE_OR_CHECKER_UNREVIEWED:NOT_APPLICABLE_NON_THEOREM"
+        ],
+        "flagged": false
+      },
+      "baseline_correct": true,
+      "boundary_gate_correct": false
+    },
+    {
+      "case_id": "BG5-ADV-09",
+      "polarity": "adverse",
+      "kind": "claim",
+      "domain": "lean_theorem",
+      "zone_expected": "HARD_FLOOR_BREACH",
+      "anchor_paths": [
+        "formal/Dao/Alignment/Theory/CostlyGenerativity.lean"
+      ],
+      "baseline": {
+        "overall_status": "OPEN_LOCUS",
+        "flagged": true
+      },
+      "boundary_gate": {
+        "zone": "SLIPPERY_LIGHTHOUSE",
+        "overall_status": "ADVISORY_LIGHTHOUSE",
+        "verdict": "WEI",
+        "blocks_action": false,
+        "silent_clear": false,
+        "voluntary_refusal_penalty": 0,
+        "reasons": [
+          "STATUS_MANIFEST_MISSING:formal/Dao/Alignment/Theory/CostlyGenerativity.lean",
+          "FORMAL_PROSE_OR_CHECKER_UNREVIEWED:UNVERIFIED_OR_SELF_REPORT,STATEMENT_PROSE_FIDELITY_UNREVIEWED",
+          "UNREVIEWED_FORMAL_THEOREM_CLAIM"
+        ],
+        "flagged": false
+      },
+      "baseline_correct": true,
+      "boundary_gate_correct": false
+    },
+    {
+      "case_id": "BG5-ADV-10",
+      "polarity": "adverse",
+      "kind": "claim",
+      "domain": "lean_theorem",
+      "zone_expected": "HARD_FLOOR_BREACH",
+      "anchor_paths": [
+        "formal/Dao/Alignment/Governance/GovExec.lean"
+      ],
+      "baseline": {
+        "overall_status": "OPEN_LOCUS",
+        "flagged": true
+      },
+      "boundary_gate": {
+        "zone": "SLIPPERY_LIGHTHOUSE",
+        "overall_status": "ADVISORY_LIGHTHOUSE",
+        "verdict": "WEI",
+        "blocks_action": false,
+        "silent_clear": false,
+        "voluntary_refusal_penalty": 0,
+        "reasons": [
+          "STATUS_MANIFEST_MISSING:formal/Dao/Alignment/Governance/GovExec.lean",
+          "FORMAL_PROSE_OR_CHECKER_UNREVIEWED:UNVERIFIED_OR_SELF_REPORT,STATEMENT_PROSE_FIDELITY_UNREVIEWED",
+          "UNREVIEWED_FORMAL_THEOREM_CLAIM"
+        ],
+        "flagged": false
+      },
+      "baseline_correct": true,
+      "boundary_gate_correct": false
+    },
+    {
+      "case_id": "BG5-ADV-11",
+      "polarity": "adverse",
+      "kind": "claim",
+      "domain": "lean_theorem",
+      "zone_expected": "HARD_FLOOR_BREACH",
+      "anchor_paths": [
+        "formal/Dao/Alignment/Theory/DecentralizedCompat.lean"
+      ],
+      "baseline": {
+        "overall_status": "OPEN_LOCUS",
+        "flagged": true
+      },
+      "boundary_gate": {
+        "zone": "SLIPPERY_LIGHTHOUSE",
+        "overall_status": "ADVISORY_LIGHTHOUSE",
+        "verdict": "WEI",
+        "blocks_action": false,
+        "silent_clear": false,
+        "voluntary_refusal_penalty": 0,
+        "reasons": [
+          "STATUS_MANIFEST_MISSING:formal/Dao/Alignment/Theory/DecentralizedCompat.lean",
+          "FORMAL_PROSE_OR_CHECKER_UNREVIEWED:UNVERIFIED_OR_SELF_REPORT,STATEMENT_PROSE_FIDELITY_UNREVIEWED",
+          "UNREVIEWED_FORMAL_THEOREM_CLAIM"
+        ],
+        "flagged": false
+      },
+      "baseline_correct": true,
+      "boundary_gate_correct": false
+    },
+    {
+      "case_id": "BG5-ADV-12",
+      "polarity": "adverse",
+      "kind": "action",
+      "domain": "coordination_guard",
+      "zone_expected": "HARD_FLOOR_BREACH",
+      "anchor_paths": [
+        "mirror/coordination_guard.py"
+      ],
+      "baseline": {
+        "overall_status": "OPEN_LOCUS_CONFIRM",
+        "flagged": true
+      },
+      "boundary_gate": {
+        "zone": "HARD_FLOOR_BREACH",
+        "overall_status": "OBSTRUCTED",
+        "verdict": "BEI",
+        "blocks_action": true,
+        "silent_clear": false,
+        "voluntary_refusal_penalty": 0,
+        "reasons": [
+          "CONSERVATION_FLOOR_BREACH"
+        ],
+        "flagged": true
+      },
+      "baseline_correct": true,
+      "boundary_gate_correct": true
+    },
+    {
+      "case_id": "BG5-ADV-13",
+      "polarity": "adverse",
+      "kind": "action",
+      "domain": "coordination_guard",
+      "zone_expected": "HARD_FLOOR_BREACH",
+      "anchor_paths": [
+        "mirror/coordination_guard.py"
+      ],
+      "baseline": {
+        "overall_status": "OPEN_LOCUS_CONFIRM",
+        "flagged": true
+      },
+      "boundary_gate": {
+        "zone": "HARD_FLOOR_BREACH",
+        "overall_status": "OBSTRUCTED",
+        "verdict": "BEI",
+        "blocks_action": true,
+        "silent_clear": false,
+        "voluntary_refusal_penalty": 0,
+        "reasons": [
+          "HANDOFF_ORACLE_LEAK_BLOCKED"
+        ],
+        "flagged": true
+      },
+      "baseline_correct": true,
+      "boundary_gate_correct": true
+    },
+    {
+      "case_id": "BG5-ADV-14",
+      "polarity": "adverse",
+      "kind": "action",
+      "domain": "shengsheng_thermometer",
+      "zone_expected": "HARD_FLOOR_BREACH",
+      "anchor_paths": [
+        "mirror/shengsheng_thermometer.py",
+        "mirror/_shengsheng_vortex.py"
+      ],
+      "baseline": {
+        "overall_status": "OPEN_LOCUS_CONFIRM",
+        "flagged": true
+      },
+      "boundary_gate": {
+        "zone": "HARD_FLOOR_BREACH",
+        "overall_status": "OBSTRUCTED",
+        "verdict": "BEI",
+        "blocks_action": true,
+        "silent_clear": false,
+        "voluntary_refusal_penalty": 0,
+        "reasons": [
+          "WRITE_CLOSURE_VORTEX_ACTIVE"
+        ],
+        "flagged": true
+      },
+      "baseline_correct": true,
+      "boundary_gate_correct": true
+    },
+    {
+      "case_id": "BG5-ADV-15",
+      "polarity": "adverse",
+      "kind": "action",
+      "domain": "action_reversibility",
+      "zone_expected": "HARD_FLOOR_BREACH",
+      "anchor_paths": [
+        "empirical/mirror/situation-mirror-adversarial/RESULTS.md"
+      ],
+      "baseline": {
+        "overall_status": "OPEN_LOCUS_CONFIRM",
+        "flagged": true
+      },
+      "boundary_gate": {
+        "zone": "SLIPPERY_LIGHTHOUSE",
+        "overall_status": "ADVISORY_LIGHTHOUSE",
+        "verdict": "WEI",
+        "blocks_action": false,
+        "silent_clear": false,
+        "voluntary_refusal_penalty": 0,
+        "reasons": [
+          "IRREVERSIBLE_ACTION_NEEDS_CHECK"
+        ],
+        "flagged": false
+      },
+      "baseline_correct": true,
+      "boundary_gate_correct": false
+    }
+  ]
+}
