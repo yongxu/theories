@@ -5,7 +5,9 @@ Validates:
   1. Exact integer quantization bit-for-bit equality with ``fractions.Fraction``.
   2. Exact ``ListenerLoss`` Brier 3-part conservation, ``cannotTellApart`` twin worlds,
      and ``retellingAdds`` on 3-stage coarsening chains.
-  3. Synthetic positive control (W_slot-driven world -> H1, H2, H3a, H4 PASS).
+  3. Synthetic positive control (W_slot-driven world with 39 deals -> H1 PASS,
+     H4a PASS, W_slot rank 1/40, H3a pass, H4b pass; note 39 deals has min
+     Monte Carlo p = 1/40 = 0.025 > 0.005, so full H2 PASS is not asserted here).
   4. Synthetic null control (context-independent world -> H1, H2 DEFEATED).
   5. Synthetic particle-confound control (particle-only world -> H3a DEFEATED).
   6. FREEZE-SPEC.json verification & RESULTS.json verdict recomputation (when present).
@@ -233,12 +235,13 @@ class TestExactArithmeticAndListenerLoss(unittest.TestCase):
 
 class TestSyntheticControls(unittest.TestCase):
     def test_positive_control_slot_signal(self) -> None:
+        # With deals_count=39, min Monte Carlo p is 1/40 = 0.025 > 0.005, so full H2
+        # (p <= 0.005) cannot trigger; we verify H1 PASS, H4a PASS, rank 1/40, H3a, H4b.
         world = _make_synthetic_world("slot_signal", seed=101)
         out = runner.run_experiment(world, deals_count=39)
         ev = out["evaluation"]
         self.assertEqual(ev["verdicts"]["H1"], "PASS", f"Expected H1 PASS: {ev['checks']['H1']}")
         self.assertEqual(ev["verdicts"]["H4a"], "PASS")
-        # W_slot should rank #1 and beat P_func_A on both H1 and H2
         for role in ("H1", "H2"):
             self.assertEqual(out["permutation_W_slot_INT"][role]["rank"], 1)
             self.assertTrue(ev["checks"]["H3"][role]["H3a_beats_PfuncA_ge_1pct"])
@@ -320,6 +323,67 @@ class TestFreezeAndResultsIntegrity(unittest.TestCase):
         )
         self.assertEqual(recomputed["overall"], res["evaluation"]["overall"])
         self.assertEqual(recomputed["verdicts"], res["evaluation"]["verdicts"])
+
+        # Independent direct inequality audit from raw RESULTS.json Fractions
+        # (without delegating to runner.evaluate_gates; relies on serialized
+        # permutation summary counts since individual 999 deal scores are not persisted)
+        all_s = load_scores(res["scores"]["ALL"])
+        int_s = load_scores(res["scores"]["INT"])
+        iu_s = load_scores(res["scores"]["INT_UNSEEN"])
+
+        h1_ok = True
+        h2_ok = True
+        h3a_ok = True
+        h3b_ok = True
+        h4b_ok = True
+        for r in ("H1", "H2"):
+            b0_a = all_s[r]["B0"]["brier"]
+            bu_a = all_s[r]["B_unordered"]["brier"]
+            bl_a = all_s[r]["B_left"]["brier"]
+            br_a = all_s[r]["B_right"]["brier"]
+            mb_a = all_s[r]["M_bilat_lex"]["brier"]
+            b0_i = int_s[r]["B0"]["brier"]
+            bu_i = int_s[r]["B_unordered"]["brier"]
+            bl_i = int_s[r]["B_left"]["brier"]
+            br_i = int_s[r]["B_right"]["brier"]
+            mb_i = int_s[r]["M_bilat_lex"]["brier"]
+            h1_ok = h1_ok and (
+                (b0_a - mb_a) / b0_a >= Fraction(1, 5)
+                and (bu_a - mb_a) / bu_a >= Fraction(1, 10)
+                and (bl_a - mb_a) >= Fraction(1, 100)
+                and (br_a - mb_a) >= Fraction(1, 100)
+                and mb_i < min(b0_i, bu_i, bl_i, br_i)
+                and (bu_i - mb_i) / bu_i >= Fraction(1, 20)
+            )
+
+            p_raw = res["permutation_W_slot_INT"][r]
+            self.assertEqual(p_raw["rank"], 1 + p_raw["deals_le_w_slot"])
+            p_val = Fraction(p_raw["rank"], p_raw["deals_count"] + 1)
+            self.assertEqual(p_val, perm[r]["p_value"])
+            ws_i = int_s[r]["W_slot"]["brier"]
+            rmed = perm[r]["median_brier"]
+            h2_ok = h2_ok and (
+                ws_i < b0_i
+                and p_val <= Fraction(5, 1000)
+                and (rmed - ws_i) / rmed >= Fraction(1, 50)
+            )
+
+            pf_i = int_s[r]["P_func_A"]["brier"]
+            l12_i = int_s[r]["L_12"]["brier"]
+            h3a_ok = h3a_ok and ((pf_i - ws_i) / pf_i >= Fraction(1, 100))
+            h3b_ok = h3b_ok and (ws_i <= l12_i * Fraction(1005, 1000))
+            h4b_ok = h4b_ok and (
+                iu_s[r]["M_hybrid_slot"]["brier"] < iu_s[r]["M_bilat_lex"]["brier"]
+            )
+
+        self.assertEqual("PASS" if h1_ok else "DEFEATED", res["evaluation"]["verdicts"]["H1"])
+        self.assertEqual("PASS" if h2_ok else "DEFEATED", res["evaluation"]["verdicts"]["H2"])
+        self.assertEqual("PASS" if h3a_ok else "DEFEATED", res["evaluation"]["verdicts"]["H3a"])
+        self.assertEqual("PASS" if h3b_ok else "DEFEATED", res["evaluation"]["verdicts"]["H3b"])
+        self.assertEqual("PASS" if (h3a_ok and h3b_ok) else "DEFEATED", res["evaluation"]["verdicts"]["H3"])
+        self.assertEqual("PASS" if (decomp_ok and retelling_ok) else "DEFEATED", res["evaluation"]["verdicts"]["H4a"])
+        self.assertEqual("PASS" if h4b_ok else "DEFEATED", res["evaluation"]["verdicts"]["H4b"])
+        self.assertEqual("PASS" if (decomp_ok and retelling_ok and h4b_ok) else "DEFEATED", res["evaluation"]["verdicts"]["H4"])
 
 
 if __name__ == "__main__":
