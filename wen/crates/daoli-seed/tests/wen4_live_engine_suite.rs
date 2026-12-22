@@ -2299,7 +2299,7 @@ fn preview_keeps_program_fuel_separate_from_quantum_and_rejects_bad_inputs() {
     let limit = call_engine(&mut eng, 13, &empty);
     assert_eq!(limit.str("error_code"), Some("E-EXEC-PREVIEW-LIMIT"));
     assert!(limit.get("state").is_none());
-    let meta = include_str!("../../../wen4-meta/停机升格可靠.wen4");
+    let meta = include_str!("../../../history/wen4-archive/wen4-meta/停机升格可靠.wen4");
     let view = call_engine(&mut eng, 10, &V::object(&[("text", V::from(meta))]));
     assert_eq!(view.list("turing_execs")[0].str("kind"), Some("step_countdown"));
     let result = call_engine(&mut eng, 13, &V::object(&[

@@ -494,7 +494,7 @@ function runFiveGenresAndTimeTravelChecks(html, kangxiSpec, fidelityLedger) {
   assert.equal(two.sa.guitu_declarations.length, 2);
   assert.deepEqual(two.sa.guitu_bridges.map((b) => b.stub), ['平滑下降']);
   assert.doesNotMatch(two.note, /overshootInstabilityWall/);
-  const mixed = readFileSync(path.join(WEN_DIR, 'wen4-li/文理混并.wen4'), 'utf8');
+  const mixed = readFileSync(path.join(WEN_DIR, 'history/wen4-archive/wen4-li/文理混并.wen4'), 'utf8');
   const ville = evaluateDeterministicWen4(mixed).source_analysis;
   assert.ok(ville.theorem_names.length > 0);
   assert.equal(ville.guitu_declarations[0].host_theorem,

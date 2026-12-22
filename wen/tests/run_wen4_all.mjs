@@ -5,9 +5,10 @@
  * Usage:
  *   node --no-maglev wen/tests/run_wen4_all.mjs
  *
- * Phase C-2/C-3 archival: retired (C) `daoli-wen4-exec`, `wen4-kernel/`, `wen4-compiler/`
- * (Phase C-2) and `daoli-wen4-elab`, `daoli-wen-port` (Phase C-3) were archived into
- * `wen/history/wen4-archive/` and their gates removed from this runner.
+ * Phase C-2/C-3/C-4 archival: retired (C) `daoli-wen4-exec`, `wen4-kernel/`, `wen4-compiler/`
+ * (Phase C-2), `daoli-wen4-elab`, `daoli-wen-port` (Phase C-3), and `wen4-li/`, `wen4-meta/`,
+ * `wen4-seed-spec/` (Phase C-4) were archived into `wen/history/wen4-archive/` and their gates
+ * removed from this runner.
  *
  * Per change, run only the gates for what you touched (AGENTS.md rule 6):
  *   node --no-maglev wen/tests/run_wen4_all.mjs --list
@@ -86,11 +87,6 @@ const steps = [
     name: "wen4-algebra-yu-corpus-gate",
     cmd: py,
     args: ["-B", "-O", "wen/tests/wen4_algebra_yu_corpus/verify_wen4_algebra_yu_corpus.py"],
-  },
-  {
-    name: "wen4-m3-port-gate",
-    cmd: py,
-    args: ["-B", "-O", "wen/wen4-li/verify_wen4_port.py"],
   },
   {
     name: "cargo-test-wen4-workspace",
@@ -237,6 +233,11 @@ const steps = [
     args: ["--no-maglev", "wen/tests/test_wen4_workbench.mjs"],
   },
   {
+    name: "unified-workbench",
+    cmd: nodeBin,
+    args: ["--no-maglev", "wen/tests/test_unified_workbench.mjs"],
+  },
+  {
     name: "wen4-split-witness-drift-ladder",
     cmd: nodeBin,
     args: ["--test", "wen/tests/test_split_witness_workbench.mjs"],
@@ -379,7 +380,7 @@ const t0All = Date.now();
 console.log(
   onlyGiven
     ? `=== Wen 4.0 selected gates: ${selected.length} of ${steps.length} (not a full run) ===`
-    : `=== Wen 4.0 Full-Stack Acceptance Suite (withLegacyWen4Elab=${withLegacyWen4Elab}) ===`
+    : `=== Wen 4.0 Full-Stack Acceptance Suite (${steps.length} gates) ===`
 );
 
 for (const step of selected) {

@@ -31,6 +31,16 @@ Pre-move snapshot: `refs/salvage/wen4-c3-pre-archive-20261222` (`350d561c16cdaab
 | [`crates/daoli-wen4-elab/`](crates/daoli-wen4-elab/Cargo.toml) | Legacy `.wen4` proof elaborator (all 84 typed examples and source preserved intact) | [`../../crates/daoli-wen4-goal/`](../../crates/daoli-wen4-goal/src/lib.rs) + native `daoli-wen-*` / `daoli-wen-m0` |
 | [`crates/daoli-wen-port/`](crates/daoli-wen-port/Cargo.toml) | Measuring instrument porting `daoli-wen4-elab` declarations into native `daoli-wen-li` units (`daoli-wen-port-ledger` oracle retired from `wen/spec/gate_oracles.json`) | Frozen ledger baselines remain in `wen/spec/native_port_ledger.json` & `wen/spec/statement_fidelity_ledger.json` |
 
+## Phase C-4 Archive (`refs/salvage/wen4-c4-m3-archive-20261222`)
+
+Pre-move snapshot: `refs/salvage/wen4-c4-m3-archive-20261222` (`ad84de7ab41e4a4c6ea7ea3ed9420604fd3f68db`). All three Wen 4.0 M3 pure-bracketless `.wen4` directories (`15` modules, `155` certificates where only `2/155 = 1.29%` checked the written sentence in [`statement_fidelity_ledger.json`](../../spec/statement_fidelity_ledger.json)) were moved intact via `git mv` into `wen/history/wen4-archive/`, reducing active `.wen4` modules from `56` to `41` (`30` `wen4_corpus` + `10` `wen4_algebra_yu_corpus` + `1` `lib/理数基库.wen4`), verified by [`../../tests/verify_m6_zero_western_gate.py`](../../tests/verify_m6_zero_western_gate.py). The `wen4-m3-port-gate` step was removed from [`../../tests/run_wen4_all.mjs`](../../tests/run_wen4_all.mjs) and replaced on the live runner by `unified-workbench`.
+
+| Retired Archive Directory | Historical Role & Honest Debt (`statement_fidelity_ledger.json`) | Active Replacement / Note |
+|---|---|---|
+| [`wen4-li/`](wen4-li/verify_wen4_port.py) | `6` M3 four-law `.wen4` modules (`72` certificates, `1/72` checked written sentence) + `verify_wen4_port.py` (relative paths updated to run in place under archive) | [`../../wen-native/`](../../wen-native/00_c0_bootstrap.wenz) (`30` pure units, `539` pure laws) + `.gwen` authoring surface (`daoli-wen-skin`) |
+| [`wen4-meta/`](wen4-meta/层次代数.wen4) | `6` Wall-4 `理二 > 理一` `.wen4` modules (`60` certificates, `1/60` checked written sentence) | Retained as archived regression fixtures for `daoli-wen4-goal` (`wen4_goal_corpus.rs`) and `daoli-seed` (`wen4_live_engine_suite.rs`) |
+| [`wen4-seed-spec/`](wen4-seed-spec/种机五律.wen4) | `3` Seed/Precond/FullGlyphDelta `.wen4` spec modules (`23` certificates, `0/23` checked written sentence) | [`../../crates/daoli-seed/`](../../crates/daoli-seed/Cargo.toml) (Mirror Lock B) + `daoli-wen-m0` / `daoli-wen-native-wasm` |
+
 ## Retained Anchors Outside Archive
 
 - `wen/crates/daoli-kernel/` & `wen/web/dist/daoli_kernel_wasm.wasm` (frozen v1 dual-referee anchor, SHA-256 `18a4c3069ffa82d00deefe88ed85138b49f8c9f5ffc797e6b2a3345950dd7cd9`)

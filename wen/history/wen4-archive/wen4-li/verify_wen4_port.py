@@ -406,9 +406,10 @@ def segment_and_audit_file(path: Path, is_meta: bool, grammar: dict) -> dict:
 
 def main() -> int:
     li_dir = Path(__file__).resolve().parent
-    wen_dir = li_dir.parent
-    meta_dir = wen_dir / "wen4-meta"
-    seed_spec_dir = wen_dir / "wen4-seed-spec"
+    archive_dir = li_dir.parent
+    wen_dir = archive_dir.parent.parent
+    meta_dir = archive_dir / "wen4-meta"
+    seed_spec_dir = archive_dir / "wen4-seed-spec"
     spec_dir = wen_dir / "spec"
 
     canon = json.loads((spec_dir / "wen4_canon_05.json").read_text(encoding="utf-8"))

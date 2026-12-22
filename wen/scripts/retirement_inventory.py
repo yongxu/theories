@@ -87,9 +87,6 @@ MAX_TEXT_BYTES = 8 * 1024 * 1024
 FAMILY_DIRS: tuple[tuple[str, str], ...] = (
     ("corpus", "wen/tests/wen4_corpus"),
     ("corpus", "wen/tests/wen4_algebra_yu_corpus"),
-    ("wen4-tree", "wen/wen4-li"),
-    ("wen4-tree", "wen/wen4-meta"),
-    ("seed-engine", "wen/wen4-seed-spec"),
     ("library", "wen/lib"),
     ("library", "wen/wen-core"),
     ("library", "wen/wen-native"),
@@ -119,8 +116,6 @@ FILE_DIRS: tuple[tuple[str, str, tuple[str, ...]], ...] = (
 VERIFIER_GLOB_DIRS: tuple[str, ...] = (
     "wen/tests/wen4_corpus",
     "wen/tests/wen4_algebra_yu_corpus",
-    "wen/wen4-li",
-    "wen/wen4-meta",
     "wen/bridges",
 )
 NON_DISTINCTIVE_BASENAMES: frozenset[str] = frozenset(

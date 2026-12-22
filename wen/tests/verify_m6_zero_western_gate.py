@@ -5,18 +5,20 @@ Safe under `PYTHONDONTWRITEBYTECODE=1 python3 -B -O` (zero bare `assert` stateme
 Verifies:
 1. All 8 legacy bracketed Wen 3.0 directories are retired out of active `wen/` into
    `wen/history/wen3-archive/`, all 3 retired `(C)` Phase C-2 Wen 4.0 directories
-   (`daoli-wen4-exec`, `wen4-kernel`, `wen4-compiler`) are retired out of active `wen/`
+   (`daoli-wen4-exec`, `wen4-kernel`, `wen4-compiler`) and all 3 retired Phase C-4 M3
+   directories (`wen4-li`, `wen4-meta`, `wen4-seed-spec`) are retired out of active `wen/`
    into `wen/history/wen4-archive/`, and active `wen/` (excluding `wen/history/` and
    the frozen `wen/examples/` v1 regression fixtures) contains 0 `.wen` files.
-2. All 56 active `.wen4` files (`30` corpus + `10` `wen4_algebra_yu_corpus` + `1` `lib/` +
-   `6` wen4-li + `6` wen4-meta + `3` wen4-seed-spec) satisfy strict `wen4_grammar_v1`
-   hygiene: 0 Western brackets/ASCII, 0 retired tokens (`称/迭/略/谬/并证/本身` and
-   standalone `化` outside `细化`), 0 fixed-bit compression leftovers, 0 host paths.
+2. All 41 active `.wen4` files (`30` corpus + `10` `wen4_algebra_yu_corpus` + `1` `lib/`)
+   satisfy strict `wen4_grammar_v1` hygiene: 0 Western brackets/ASCII, 0 retired tokens
+   (`称/迭/略/谬/并证/本身` and standalone `化` outside `细化`), 0 fixed-bit compression
+   leftovers, 0 host paths.
 3. Repository root preserves the clean `v1.0` layout (tracked root entries strictly within
    `ALLOWED_ROOT_ENTRIES`, including `.ignore`-isolated root `history/` with `history/.ignore`
    present), `formal/scripts/check_architecture.py` exits 0, and the pre-retirement salvage
-   anchors (`refs/salvage/wen3-pre-retirement-20261210` and
-   `refs/salvage/wen4-c2-pre-retirement-20261218`, or pinned reachable commits / `archive/v1-final`
+   anchors (`refs/salvage/wen3-pre-retirement-20261210`,
+   `refs/salvage/wen4-c2-pre-retirement-20261218`, and
+   `refs/salvage/wen4-c4-m3-archive-20261222`, or pinned reachable commits / `archive/v1-final`
    on fresh clones) exist in git.
 4. Backward-compatible anchors `wen/web/dist/daoli_kernel_wasm.wasm` and
    `wen/web/living_workbench.mjs` remain intact.
@@ -53,7 +55,13 @@ RETIRED_WEN4_C2_ACTIVE_PATHS = {
     "wen4-compiler": Path("wen4-compiler"),
 }
 
-ACTIVE_WEN4_EXPECTED_COUNT = 56
+RETIRED_WEN4_C4_DIRS = (
+    "wen4-li",
+    "wen4-meta",
+    "wen4-seed-spec",
+)
+
+ACTIVE_WEN4_EXPECTED_COUNT = 41
 
 ALLOWED_ROOT_ENTRIES = frozenset({
     ".git",
@@ -90,6 +98,8 @@ SALVAGE_REF = "refs/salvage/wen3-pre-retirement-20261210"
 PINNED_SALVAGE_COMMIT = "8c6e27cf6973db348758fc740d953d92642cb5aa"
 WEN4_C2_SALVAGE_REF = "refs/salvage/wen4-c2-pre-retirement-20261218"
 WEN4_C2_PINNED_SALVAGE_COMMIT = "f4a48a235a026d51d921385d2369c63ab60a0db6"
+WEN4_C4_SALVAGE_REF = "refs/salvage/wen4-c4-m3-archive-20261222"
+WEN4_C4_PINNED_SALVAGE_COMMIT = "ad84de7ab41e4a4c6ea7ea3ed9420604fd3f68db"
 ARCHIVE_FALLBACK_TAG = "archive/v1-final"
 
 
@@ -244,6 +254,11 @@ def main() -> int:
         require(not (wen_dir / active_rel).exists(), f"Retired Phase C-2 directory still active: wen/{active_rel}")
         require((wen4_archive_dir / dname).is_dir(), f"Retired Phase C-2 directory missing from archive: {dname}")
 
+    # 2c. Verify all 3 retired Phase C-4 M3 dirs retired into wen/history/wen4-archive/
+    for dname in RETIRED_WEN4_C4_DIRS:
+        require(not (wen_dir / dname).exists(), f"Retired Phase C-4 directory still active: wen/{dname}")
+        require((wen4_archive_dir / dname).is_dir(), f"Retired Phase C-4 directory missing from archive: {dname}")
+
     # 3. Verify 0 stray `.wen` files in active `wen/` (excluding `wen/history/` and frozen `wen/examples/`)
     stray_wen: list[str] = []
     frozen_example_wen = 0
@@ -259,7 +274,7 @@ def main() -> int:
         stray_wen.append(str(p.relative_to(repo_root)))
     require(not stray_wen, f"Stray legacy .wen files in active wen/: {stray_wen}")
 
-    # 4. Verify all 56 active `.wen4` files pass strict zero-Western/zero-retired/zero-bitgolf hygiene
+    # 4. Verify all 41 active `.wen4` files pass strict zero-Western/zero-retired/zero-bitgolf hygiene
     grammar = json.loads((wen_dir / "spec" / "wen4_grammar_v1.json").read_text(encoding="utf-8"))
     allowed_punct = set(grammar["allowed_punctuation"])
     forbidden_western = tuple(grammar["forbidden_western_tokens"]) + FORBIDDEN_EXTRA_TOKENS
@@ -286,6 +301,9 @@ def main() -> int:
     c2_anchor_kind, c2_salvage_sha = resolve_salvage_anchor(
         repo_root, WEN4_C2_SALVAGE_REF, WEN4_C2_PINNED_SALVAGE_COMMIT
     )
+    c4_anchor_kind, c4_salvage_sha = resolve_salvage_anchor(
+        repo_root, WEN4_C4_SALVAGE_REF, WEN4_C4_PINNED_SALVAGE_COMMIT
+    )
 
     # 6. Verify backward-compatible anchors remain intact
     kernel_v1 = wen_dir / "web" / "dist" / "daoli_kernel_wasm.wasm"
@@ -310,6 +328,7 @@ def main() -> int:
         "[PASS] verify_m6_zero_western_gate.py | "
         f"retired_wen3_dirs=8/8 (salvage={anchor_kind}:{salvage_sha[:12]}) | "
         f"retired_wen4_c2_dirs=3/3 (salvage={c2_anchor_kind}:{c2_salvage_sha[:12]}) | "
+        f"retired_wen4_c4_dirs=3/3 (salvage={c4_anchor_kind}:{c4_salvage_sha[:12]}) | "
         f"active_stray_wen=0 (frozen_v1_examples={frozen_example_wen}) | "
         f"active_wen4={ACTIVE_WEN4_EXPECTED_COUNT}/{ACTIVE_WEN4_EXPECTED_COUNT} "
         f"(lines={total_lines} chars={total_chars}) | "

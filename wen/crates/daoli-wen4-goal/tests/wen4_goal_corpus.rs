@@ -438,7 +438,7 @@ fn m3_all_15_pure_bracketless_modules_decode_dgoal_v2() {
     let mut budget = KernelBudget::default();
 
     for dir in dirs {
-        let p = wen_root().join(dir);
+        let p = wen_root().join("history").join("wen4-archive").join(dir);
         let mut entries: Vec<PathBuf> = std::fs::read_dir(&p)
             .unwrap()
             .filter_map(|e| e.ok().map(|x| x.path()))
@@ -562,7 +562,14 @@ fn blocker1_concrete_false_goals_lower_to_non_tautology_and_m3_tamper_changes_dg
     );
 
     // G-ATK-1 on M3 module (`wen4-li/文理子蕴.wen4`): mutating any word in goal changes DGOAL; mutating proof does not!
-    let m3_src = std::fs::read_to_string(wen_root().join("wen4-li").join("文理子蕴.wen4")).unwrap();
+    let m3_src = std::fs::read_to_string(
+        wen_root()
+            .join("history")
+            .join("wen4-archive")
+            .join("wen4-li")
+            .join("文理子蕴.wen4"),
+    )
+    .unwrap();
     let m3_mut_goal = m3_src.replace("宏子连贯当且仅当子蕴无裂", "宏子连贯当且仅当子蕴有裂");
     assert_ne!(m3_src, m3_mut_goal);
     let orig_rep = decode_wen4_module(&m3_src).unwrap();
