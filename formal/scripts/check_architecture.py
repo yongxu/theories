@@ -324,6 +324,8 @@ def render_policy_spec(layers: dict) -> str:
         raise ValueError("expected a [policy] table")
     if not isinstance(policy.get("prefix_tiers", {}), dict):
         raise ValueError("expected a [policy.prefix_tiers] table")
+    if not isinstance(policy.get("require_explicit_spine", False), bool):
+        raise ValueError("expected a boolean require_explicit_spine in [policy]")
     lines = ["private def policy : PolicySpec := {"]
     for lean_key, toml_key in (
         ("zeroAxiomPrefixes", "zero_axiom_prefixes"),
@@ -521,6 +523,27 @@ def check_parity_and_barrels(
     kernel, spine, meta = "Dao.Core.Kernel", "Dao.Core.Spine", "Dao.Core.Meta"
     tiers = policy.get("prefix_tiers", {})
     tier_prefixes = list(tiers)
+    if policy.get("require_explicit_spine", False):
+        for mod, rel_path in sorted(disk_rank_mods.items()):
+            matched = match_prefix(mod, tier_prefixes)
+            tier = tiers.get(matched) if matched is not None else None
+            if tier not in ("spine", "extension", "quarantined"):
+                errors.append(
+                    f"{rel_path}:1: module '{mod}' has unclassified or invalid prefix_tiers entry "
+                    f"{tier!r} in formal/layers.toml"
+                )
+            elif tier == "spine" and tiers.get(mod) != "spine":
+                errors.append(
+                    f"{rel_path}:1: module '{mod}' inherited 'spine' from prefix '{matched}'; "
+                    "add an explicit exact-module 'spine' entry or classify it as 'extension' "
+                    "in formal/layers.toml [policy.prefix_tiers]"
+                )
+        for key, val in sorted(tiers.items()):
+            if val == "spine" and key not in disk_rank_mods:
+                errors.append(
+                    f"formal/layers.toml:1: exact 'spine' entry '{key}' in [policy.prefix_tiers] "
+                    "does not match an existing rank module on disk"
+                )
     kernel_modules = {mod for mod in disk_rank_mods if mod.startswith(kernel + ".")} | {kernel}
     spine_modules = {meta}
     for mod in sorted(rank_zero - {BARREL_BY_RANK[0]}):

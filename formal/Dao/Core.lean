@@ -1,5 +1,6 @@
 import Dao.Core.Spine
 import Dao.Core.Communication.Completion
+import Dao.Core.Structure.Vocabulary
 import Dao.Core.Models.LandedCatch
 import Dao.Core.Models.LivingUnit
 import Dao.Core.Models.LosableUnit

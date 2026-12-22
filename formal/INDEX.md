@@ -11,7 +11,7 @@
 
 - Total `.lean` files under `formal/Dao/`: `286`
 - Axiom tiers: `192` strict `#[]`, `0` legacy `.injEq` exempt, `84` Mathlib 3-ax, `1` quarantined strict `#[]`
-- Lifecycle tiers: `102` `spine`, `175` `extension`, `1` `quarantined`, `8` `tooling`
+- Lifecycle tiers: `101` `spine`, `176` `extension`, `1` `quarantined`, `8` `tooling`
 - Status headers (`STATUS YYYY-MM-DD`): `10` `retracted`, `6` `narrowed`
 - External pins: `10` `nanoda-v1`, `15` `nanoda-v2`, `5` `nanoda-v3`, `19` `bridge-pinned`
 - Declaration-level contracts (`[[declaration_contracts]]`): `50`
@@ -110,7 +110,7 @@
 | [`Dao.Core.Structure.SymmetryComposition`](Dao/Core/Structure/SymmetryComposition.lean) | R0 Core | Structure | 0-ax strict `#[]` | — | spine | — |
 | [`Dao.Core.Structure.TransformDynamicsBridge`](Dao/Core/Structure/TransformDynamicsBridge.lean) | R0 Core | Structure | 0-ax strict `#[]` | — | spine | — |
 | [`Dao.Core.Structure.UnifiedDynamicsBus`](Dao/Core/Structure/UnifiedDynamicsBus.lean) | R0 Core | Structure | 0-ax strict `#[]` | — | spine | `nanoda-v3` |
-| [`Dao.Core.Structure.Vocabulary`](Dao/Core/Structure/Vocabulary.lean) | R0 Core | Structure | 0-ax strict `#[]` | — | spine | — |
+| [`Dao.Core.Structure.Vocabulary`](Dao/Core/Structure/Vocabulary.lean) | R0 Core | Structure | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Core.Structure.ZiOperator`](Dao/Core/Structure/ZiOperator.lean) | R0 Core | Structure | 0-ax strict `#[]` | — | spine | `bridge-pinned` |
 | [`Dao.Core.WenSemantics.CoreKernelMeta`](Dao/Core/WenSemantics/CoreKernelMeta.lean) | R0 Core | WenSemantics | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Core.WenSemantics.DifferentialRing`](Dao/Core/WenSemantics/DifferentialRing.lean) | R0 Core | WenSemantics | 0-ax strict `#[]` | — | extension | — |

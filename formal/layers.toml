@@ -21,14 +21,96 @@ exclude_zero_axiom = ["Dao.Core.Meta"]
 # and DaoAlignment globs, imported only by DaoQuarantined / Dao.Test.Axioms.
 quarantined_modules = ["Dao.Alignment.OssCommitSplitBridge"]
 optional_targets = []
+# Require every 'spine' module (including barrels and Dao.Core.Kernel.*) to appear as an
+# exact key in [policy.prefix_tiers] rather than silently inheriting 'spine' from a prefix.
+require_explicit_spine = true
 
 [policy.prefix_tiers]
+# Dao.Core.Kernel barrel + all 19 kernel leaves (check_architecture.py requires every
+# Dao.Core.Kernel.* module to be 'spine' and reachable from Dao.Core.Kernel; explicit
+# exact-module entries below prevent silent prefix-inherited spine additions).
 "Dao.Core.Kernel" = "spine"
-"Dao.Core.Dissipation" = "spine"
-"Dao.Core.Structure" = "spine"
-"Dao.Core.Communication" = "spine"
+"Dao.Core.Kernel.Arithmetic" = "spine"
+"Dao.Core.Kernel.BeliefFilter" = "spine"
+"Dao.Core.Kernel.Boundaries" = "spine"
+"Dao.Core.Kernel.ChoiceExamples" = "spine"
+"Dao.Core.Kernel.CommonReading" = "spine"
+"Dao.Core.Kernel.Continuation" = "spine"
+# Direct kernel dual of Continuation.Same for finite texts (alikeIffReplaceable, agreeIff,
+# Settled): zero-axiom, imported by SharedSigns and Vocabulary (note: check_architecture.py
+# enforces that every Dao.Core.Kernel.* leaf is 'spine').
+"Dao.Core.Kernel.Expression" = "spine"
+"Dao.Core.Kernel.FiniteLog" = "spine"
+"Dao.Core.Kernel.FiniteReading" = "spine"
+"Dao.Core.Kernel.FiniteResponse" = "spine"
+"Dao.Core.Kernel.Fixpoint" = "spine"
+"Dao.Core.Kernel.Guarantee" = "spine"
+"Dao.Core.Kernel.Handoff" = "spine"
+"Dao.Core.Kernel.JointKernel" = "spine"
+"Dao.Core.Kernel.Observation" = "spine"
+"Dao.Core.Kernel.Openness" = "spine"
+"Dao.Core.Kernel.ResponseDiagnosis" = "spine"
+"Dao.Core.Kernel.Unfolding" = "spine"
+"Dao.Core.Kernel.Unit" = "spine"
+# Explicit exact-module 'spine' lists below for Dissipation, Structure, and Communication
+# preserve pre-existing spine status verbatim (not individually re-audited here; see
+# docs/design/formal-spine-review/SPINE-AUDIT-2026-12-22.zh.md for older demotion candidates).
+"Dao.Core.Dissipation" = "extension"
+"Dao.Core.Dissipation.Deadlines" = "spine"
+"Dao.Core.Dissipation.MarginTransfer" = "spine"
+"Dao.Core.Dissipation.OrderedScale" = "spine"
+"Dao.Core.Dissipation.QuasiMetric" = "spine"
+"Dao.Core.Dissipation.ReservePool" = "spine"
+"Dao.Core.Dissipation.StorageEscape" = "spine"
+"Dao.Core.Dissipation.TimeEnvelope" = "spine"
+"Dao.Core.Structure" = "extension"
+"Dao.Core.Structure.Carrier" = "spine"
+"Dao.Core.Structure.CausalCompression" = "spine"
+"Dao.Core.Structure.CausalPoset" = "spine"
+"Dao.Core.Structure.ChoiceScope" = "spine"
+"Dao.Core.Structure.CoupledWeb" = "spine"
+"Dao.Core.Structure.CoveringAndGluing" = "spine"
+"Dao.Core.Structure.DynamicWriteGraph" = "spine"
+"Dao.Core.Structure.GluingObstruction" = "spine"
+"Dao.Core.Structure.GroupFactorization" = "spine"
+"Dao.Core.Structure.HeytingCoproduct" = "spine"
+"Dao.Core.Structure.HorizonAtlas" = "spine"
+"Dao.Core.Structure.JointChoice" = "spine"
+"Dao.Core.Structure.MacroUnit" = "spine"
+"Dao.Core.Structure.OpenCarrierDynamics" = "spine"
+"Dao.Core.Structure.OpenRevision" = "spine"
+"Dao.Core.Structure.OrderAndCycles" = "spine"
+"Dao.Core.Structure.RecursiveUnit" = "spine"
+"Dao.Core.Structure.SelfReferenceBoundary" = "spine"
+"Dao.Core.Structure.SpineBus" = "spine"
+"Dao.Core.Structure.SurgicalIntervention" = "spine"
+"Dao.Core.Structure.SymmetryComposition" = "spine"
+"Dao.Core.Structure.TransformDynamicsBridge" = "spine"
+"Dao.Core.Structure.UnifiedDynamicsBus" = "spine"
+# Language-domain companion to SelfReferenceBoundary (independently proves root-grounded
+# agreement under Continuation.Same rather than equality) with zero downstream Lean consumers;
+# lives in Dao.Core rather than Dao.Core.Spine.
+"Dao.Core.Structure.Vocabulary" = "extension"
+"Dao.Core.Structure.ZiOperator" = "spine"
+"Dao.Core.Communication" = "extension"
+"Dao.Core.Communication.AdaptiveSerialSync" = "spine"
 # Legacy entry also exports the pool model. Its general theory lives in Segments.
 "Dao.Core.Communication.Completion" = "extension"
+"Dao.Core.Communication.CrossModelResourceControl" = "spine"
+"Dao.Core.Communication.CrossModelTransfer" = "spine"
+"Dao.Core.Communication.LocalDependence" = "spine"
+"Dao.Core.Communication.LocalRegeneration" = "spine"
+"Dao.Core.Communication.NondetSerialSync" = "spine"
+"Dao.Core.Communication.OperatorGenesis" = "spine"
+"Dao.Core.Communication.ProbeCycle" = "spine"
+"Dao.Core.Communication.RepairEvidence" = "spine"
+"Dao.Core.Communication.Segments" = "spine"
+"Dao.Core.Communication.SerialStream" = "spine"
+# Substantive spine entry: restores archived Becoming.SharedCodes on Unfolding.Reach/Invariant
+# and refines Q13 via falsifier thirdSignSettles (with evenSplitStays/talkIsEvenHanded).
+# Sole direct non-barrel importer is MultiAgentCoSelection (extension; used transitively by
+# RelativeAlignmentArchitecture).
+"Dao.Core.Communication.SharedSigns" = "spine"
 "Dao.Core.Spine" = "spine"
 "Dao.Core.Models" = "extension"
 "Dao.Core.Number" = "extension"
@@ -55,7 +137,10 @@ optional_targets = []
 "Dao.Analysis.Decision.BeliefSynthesis" = "spine"
 "Dao.Analysis.Decision.SequentialDetection" = "spine"
 "Dao.Analysis" = "extension"
-"Dao.Learning.Discrete" = "spine"
+# Pre-existing spine status preserved verbatim below for Learning.Discrete, Alignment.Quantitative,
+# and Alignment.Bridges (directory prefixes default to 'extension' so new modules opt in explicitly).
+"Dao.Learning.Discrete" = "extension"
+"Dao.Learning.Discrete.RelationalGenesis" = "spine"
 "Dao.Learning.Neural" = "extension"
 "Dao.Learning" = "extension"
 "Dao.Alignment.Theory" = "extension"
@@ -79,8 +164,14 @@ optional_targets = []
 "Dao.Alignment.Runtime.VerdictWasmModule" = "spine"
 "Dao.Alignment.Runtime.ExtractorRefinement" = "spine"
 "Dao.Alignment.Evidence" = "extension"
-"Dao.Alignment.Quantitative" = "spine"
-"Dao.Alignment.Bridges" = "spine"
+"Dao.Alignment.Quantitative" = "extension"
+"Dao.Alignment.Quantitative.CoGovernance" = "spine"
+"Dao.Alignment.Quantitative.ContactHistory" = "spine"
+"Dao.Alignment.Quantitative.ContextualProgress" = "spine"
+"Dao.Alignment.Quantitative.ProjectedReport" = "spine"
+"Dao.Alignment.Quantitative.ReflectiveAgency" = "spine"
+"Dao.Alignment.Bridges" = "extension"
+"Dao.Alignment.Bridges.Mechanistic" = "spine"
 "Dao.Alignment" = "spine"
 "Dao.Alignment.OssCommitSplitBridge" = "quarantined"
 

@@ -13,6 +13,7 @@ import os
 import subprocess
 import sys
 import tempfile
+import tomllib
 import unittest
 from pathlib import Path
 
@@ -22,6 +23,7 @@ sys.path.insert(0, str(HERE))
 
 import check_anchor_registry as car  # noqa: E402
 import check_architecture as arch  # noqa: E402
+import sync_formal_docs as sfd  # noqa: E402
 
 
 def _make_minimal_repo(root: Path) -> None:
@@ -269,6 +271,73 @@ class AxiomAuditNegativeTests(unittest.TestCase):
         errs = arch.check_repo(self.root, check_index=False)
         self.assertTrue(any("prefix_tiers must classify 'Dao.Core.Kernel.Base' as 'spine'" in e for e in errs), errs)
 
+    def test_require_explicit_spine_rejects_prefix_inheritance(self) -> None:
+        path = self.root / "formal/layers.toml"
+        source = path.read_text(encoding="utf-8")
+        enabled = source.replace("optional_targets = []", "optional_targets = []\nrequire_explicit_spine = true")
+        path.write_text(enabled, encoding="utf-8")
+        errs = arch.check_repo(self.root, check_index=False)
+        self.assertTrue(
+            any("module 'Dao.Core.Kernel.Base' inherited 'spine' from prefix 'Dao.Core'" in e for e in errs),
+            errs,
+        )
+        self.assertTrue(
+            any("module 'Dao.Alignment.Theory.Sub' inherited 'spine' from prefix 'Dao.Alignment.Theory'" in e for e in errs),
+            errs,
+        )
+        self.assertTrue(
+            any("module 'Dao.Analysis' has unclassified or invalid prefix_tiers entry None" in e for e in errs),
+            errs,
+        )
+        self.assertTrue(
+            any("exact 'spine' entry 'Dao.Alignment.Theory' in [policy.prefix_tiers] does not match" in e for e in errs),
+            errs,
+        )
+        explicit = enabled.replace(
+            '"Dao.Alignment.Theory" = "spine"',
+            '"Dao.Core.Kernel" = "spine"\n'
+            '"Dao.Core.Kernel.Base" = "spine"\n'
+            '"Dao.Core.Spine" = "spine"\n'
+            '"Dao.Core.Leaf" = "spine"\n'
+            '"Dao.Analysis" = "extension"\n'
+            '"Dao.Learning" = "extension"\n'
+            '"Dao.Alignment" = "extension"\n'
+            '"Dao.Alignment.Theory" = "extension"\n'
+            '"Dao.Alignment.Theory.Sub" = "spine"',
+        )
+        path.write_text(explicit, encoding="utf-8")
+        errs_ok = arch.check_repo(self.root, check_index=False)
+        self.assertEqual(errs_ok, [], "\n".join(errs_ok))
+
+        # Stale spine key for a non-existent module is rejected.
+        stale = explicit.replace(
+            '"Dao.Alignment.Theory.Sub" = "spine"',
+            '"Dao.Alignment.Theory.Sub" = "spine"\n"Dao.Core.Ghost" = "spine"',
+        )
+        path.write_text(stale, encoding="utf-8")
+        errs_stale = arch.check_repo(self.root, check_index=False)
+        self.assertTrue(
+            any("exact 'spine' entry 'Dao.Core.Ghost'" in e for e in errs_stale),
+            errs_stale,
+        )
+
+    def test_unmatched_zero_axiom_module_defaults_to_extension_in_index(self) -> None:
+        path = self.root / "formal/layers.toml"
+        source = path.read_text(encoding="utf-8")
+        # Remove the Dao.Alignment.Theory tier entry so Dao.Alignment.Theory.Sub is unmatched.
+        unmatched = source.replace('"Dao.Alignment.Theory" = "spine"\n', "")
+        path.write_text(unmatched, encoding="utf-8")
+        index_md = sfd.generate_index(self.root)
+        self.assertIn(
+            "| [`Dao.Alignment.Theory.Sub`](Dao/Alignment/Theory/Sub.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |",
+            index_md,
+        )
+
+    def test_live_layers_toml_enables_require_explicit_spine(self) -> None:
+        with (FORMAL_DIR / "layers.toml").open("rb") as f:
+            live = tomllib.load(f)
+        self.assertIs(live.get("policy", {}).get("require_explicit_spine"), True)
+
     def test_spine_uses_rank_zero_and_only_the_exact_meta_exception(self) -> None:
         path = self.root / "formal/layers.toml"
         source = path.read_text(encoding="utf-8")
@@ -408,6 +477,7 @@ class AxiomAuditNegativeTests(unittest.TestCase):
             ("policy = false", "[policy]"),
             ("[[policy]]", "[policy]"),
             ("[policy]\nprefix_tiers = false", "[policy.prefix_tiers]"),
+            ('[policy]\nrequire_explicit_spine = "yes"', "require_explicit_spine"),
             ("[policy]\nzero_axiom_prefixes = 7", "zero_axiom_prefixes"),
             ("[policy]\n[declaration_contracts]", "declaration_contracts"),
             ("[policy]\n[[declaration_contracts]]\nmax_axioms = []", "missing name in [[declaration_contracts]]"),

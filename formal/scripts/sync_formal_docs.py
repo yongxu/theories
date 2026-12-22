@@ -260,7 +260,7 @@ def generate_index(repo_root: Path) -> str:
             ):
                 ax_tier = "0-ax legacy `.injEq`" if mod_name in legacy_exempt else "0-ax strict `#[]`"
                 tier_key = _match_prefix(mod_name, list(prefix_tiers.keys())) or ""
-                life_tier = prefix_tiers.get(tier_key, "spine")
+                life_tier = prefix_tiers.get(tier_key, "extension")
             else:
                 ax_tier = "Mathlib 3-ax"
                 tier_key = _match_prefix(mod_name, list(prefix_tiers.keys())) or ""
