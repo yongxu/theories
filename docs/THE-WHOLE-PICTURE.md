@@ -59,7 +59,7 @@ The [experiment register](../empirical/TESTS.md) counts each test under one outc
 ### What We Explicitly STOP Doing
 
 1. **No `MIR-RRI-7` or extra free-prose semantic layers** (Track 2B `b=0, c=1` shows no gain).
-2. **No new synthetic `Q14` modules**, and no `genesis-seam-a-v2`.
+2. **No new synthetic `Q14` Lean modules** (synthetic experiments may continue; Ren, 2026-12-23), and no `genesis-seam-a-v2`.
 3. **No `L5` external commit `v7`**.
 4. **No human cognitive trial leg or real human institution leg** (`pilot_runs_ledger.jsonl` = **`0 B`**; machine logs explicitly do **not** measure human comprehension).
 
