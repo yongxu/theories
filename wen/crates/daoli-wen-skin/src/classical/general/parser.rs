@@ -14,6 +14,7 @@ use alloc::format;
 use alloc::string::String;
 use alloc::vec;
 use alloc::vec::Vec;
+use core::cell::RefCell;
 
 use daoli_wen_ti::Reach;
 
@@ -38,6 +39,12 @@ pub struct ParseError {
 impl ParseError {
     pub fn new(code: &'static str, pos: usize, msg: impl Into<String>) -> Self {
         Self { code, pos, msg: msg.into() }
+    }
+
+    /// The text was not shown to have no reading: it has several, or was not read to
+    /// the end. Such a failure must never be taken for "this pattern does not match".
+    fn leaves_reading_open(&self) -> bool {
+        matches!(self.code, "E-GEN-AMBIGUOUS" | "E-GEN-DEPTH")
     }
 }
 
@@ -357,7 +364,9 @@ pub fn parse_statement(
 ) -> R<Stmt> {
     let toks = lex_general(src, notations.extra_symbols())
         .map_err(|e| ParseError::new("E-GEN-LEX", base_offset + e.pos, e.msg))?;
+    let shared = Shared::default();
     let mut p = Parser {
+        shared: &shared,
         src,
         base_offset,
         toks: &toks,
@@ -423,90 +432,21 @@ fn token_lit(tok: &GenTok) -> Option<&str> {
     }
 }
 
-fn collect_idents(t: &GenTerm, out: &mut BTreeSet<String>) {
-    match t {
-        GenTerm::Ident(s) => {
-            out.insert(s.clone());
-        }
-        GenTerm::App { head, args } => {
-            collect_idents(head, out);
-            for a in args {
-                collect_idents(a, out);
-            }
-        }
-        GenTerm::Arrow { doms, cod } => {
-            for d in doms {
-                collect_idents(d, out);
-            }
-            collect_idents(cod, out);
-        }
-        GenTerm::Forall { binders, body } | GenTerm::Fun { binders, body } => {
-            for b in binders {
-                collect_idents(&b.ty, out);
-            }
-            collect_idents(body, out);
-        }
-        GenTerm::Let { ty, val, body, .. } => {
-            collect_idents(ty, out);
-            collect_idents(val, out);
-            collect_idents(body, out);
-        }
-        GenTerm::Match { scrutinee, motive, arms } => {
-            collect_idents(scrutinee, out);
-            collect_idents(motive, out);
-            for a in arms {
-                collect_idents(&a.body, out);
-            }
-        }
-        GenTerm::Fix { ty, body, .. } => {
-            collect_idents(ty, out);
-            collect_idents(body, out);
-        }
-        GenTerm::InferType(e) | GenTerm::InferCtx(e) => collect_idents(e, out),
-        GenTerm::EqChain { start, steps } => {
-            collect_idents(start, out);
-            for st in steps {
-                collect_idents(&st.rhs, out);
-                match &st.justification {
-                    EqJustification::DefEq => {}
-                    EqJustification::Proof(pf) | EqJustification::SymProof(pf) => {
-                        collect_idents(pf, out);
-                    }
-                    EqJustification::Rewrite { eq, .. } => {
-                        collect_idents(eq, out);
-                    }
-                }
-            }
-        }
-        GenTerm::RuleCall { args, .. } => {
-            for a in args {
-                collect_idents(a, out);
-            }
-        }
-        GenTerm::Unpack { scrutinee, body, .. } => {
-            collect_idents(scrutinee, out);
-            collect_idents(body, out);
-        }
-        GenTerm::Construct(elems) => {
-            for e in elems {
-                collect_idents(e, out);
-            }
-        }
-        GenTerm::Rewrite { eq, body, .. } => {
-            collect_idents(eq, out);
-            collect_idents(body, out);
-        }
-        GenTerm::Prop
-        | GenTerm::Type(_)
-        | GenTerm::Sort(_)
-        | GenTerm::Slot(_)
-        | GenTerm::Inst { .. }
-        | GenTerm::Hole
-        | GenTerm::Refl => {}
-    }
+/// Most ways one template may cut one sentence before the parser gives up, saying so.
+const MAX_CUTS: usize = 1024;
+
+/// What the parsers of one statement and of its parts know together.
+#[derive(Default)]
+struct Shared {
+    /// Names this statement is declaring, usable in its own text.
+    declaring: RefCell<BTreeSet<String>>,
+    /// How each blank `toks[start..end]` reads; `None` if it has no reading. Every cut of
+    /// every pattern meets the same blanks again, so each is read once.
+    blanks: RefCell<BTreeMap<(usize, usize), R<Option<GenTerm>>>>,
 }
 
 struct Parser<'a> {
+    shared: &'a Shared,
     src: &'a str,
     base_offset: usize,
     toks: &'a [GenToken],
@@ -526,6 +466,36 @@ impl<'a> Parser<'a> {
 
     fn err<T>(&self, code: &'static str, msg: impl Into<String>) -> R<T> {
         Err(ParseError::new(code, self.pos(), msg))
+    }
+
+    /// Refuse a word of a registered 句曰 pattern that nobody has declared as a name.
+    /// Reading it as one would make up readings that the text does not have, and a
+    /// variable of that name would lose to the pattern without a word.
+    fn refuse_pattern_word(&self, word: &str, pos: usize) -> R<()> {
+        let in_pattern = || {
+            self.notations.mixfix_templates().iter().any(|t| {
+                t.parts.iter().any(|p| matches!(p, MixfixPart::Lit(l) if l == word))
+            })
+        };
+        if !self.known_words.contains(word)
+            && !self.shared.declaring.borrow().contains(word)
+            && in_pattern()
+        {
+            return Err(ParseError::new(
+                "E-GEN-PATTERN-WORD",
+                pos,
+                format!("「{word}」是句式里的词，未另行定义，不能当作名字；若此处要用这个句式，请加括号"),
+            ));
+        }
+        Ok(())
+    }
+
+    /// The name of a variable.
+    fn bind_ident(&mut self, what: &str) -> R<String> {
+        let pos = self.pos();
+        let name = self.expect_ident(what)?;
+        self.refuse_pattern_word(&name, pos)?;
+        Ok(name)
     }
 
     fn enter(&mut self) -> R<()> {
@@ -944,8 +914,7 @@ impl<'a> Parser<'a> {
                     if Self::is_non_binder_ident(s) {
                         break;
                     }
-                    let name = s.clone();
-                    self.i += 1;
+                    let name = self.bind_ident("参数名")?;
                     out.push(GenBinder { name, ty: GenTerm::Hole, implicit: false });
                 }
                 break;
@@ -973,7 +942,7 @@ impl<'a> Parser<'a> {
                 self.i += 1;
                 out.extend(self.parse_binder_group_inner(GenTok::RBracket, false)?);
             } else if matches!(self.peek(), Some(GenTok::Ident(s)) if !Self::is_non_binder_ident(s)) {
-                let name = self.expect_ident("参数名")?;
+                let name = self.bind_ident("参数名")?;
                 out.push(GenBinder { name, ty: GenTerm::Hole, implicit: false });
             } else {
                 break;
@@ -1025,7 +994,7 @@ impl<'a> Parser<'a> {
         let mut names = Vec::new();
         let mut seen = BTreeSet::new();
         while matches!(self.peek(), Some(GenTok::Ident(_))) {
-            let name = self.expect_ident("参数名")?;
+            let name = self.bind_ident("参数名")?;
             if name != "_" && !seen.insert(name.clone()) {
                 return self.err(
                     "E-GEN-SYNTAX",
@@ -1053,6 +1022,7 @@ impl<'a> Parser<'a> {
 
     fn parse_ind(&mut self, reach: Reach, body_kind: BodyKind) -> R<Stmt> {
         let name = self.parse_dual_name()?;
+        self.shared.declaring.borrow_mut().extend([name.zh.clone(), name.en.clone()]);
         let rec_name = if self.eat_ident("归") || self.eat_ident("rec") {
             self.parse_dual_name()?
         } else {
@@ -1564,7 +1534,7 @@ impl<'a> Parser<'a> {
             return Ok(GenTerm::Fun { binders, body: Box::new(body) });
         }
         if self.eat_ident("let") || self.eat_ident("置") {
-            let name = self.expect_ident("局部变量名")?;
+            let name = self.bind_ident("局部变量名")?;
             self.expect(&GenTok::Colon, "`:`")?;
             let ty = self.parse_expr_until_ident_or(&["为"], &[GenTok::Assign])?;
             if !self.eat(&GenTok::Assign) && !self.eat_ident("为") {
@@ -1584,7 +1554,7 @@ impl<'a> Parser<'a> {
         }
         if self.eat_ident("驻") || self.eat_ident("fix") {
             self.expect(&GenTok::LParen, "`(`")?;
-            let name = self.expect_ident("不动点名")?;
+            let name = self.bind_ident("不动点名")?;
             self.expect(&GenTok::Colon, "`:`")?;
             let ty = self.parse_expr_until(&[GenTok::RParen])?;
             self.expect(&GenTok::RParen, "`)`")?;
@@ -1637,7 +1607,7 @@ impl<'a> Parser<'a> {
             self.expect(&GenTok::LParen, "`(`")?;
             let mut binders = Vec::new();
             while !self.at(&GenTok::RParen) {
-                binders.push(self.expect_ident("拆解绑定名")?);
+                binders.push(self.bind_ident("拆解绑定名")?);
                 if !self.eat(&GenTok::Comma) && !self.eat(&GenTok::Pause) {
                     // allow space-separated binders too
                 }
@@ -1690,21 +1660,14 @@ impl<'a> Parser<'a> {
                 ));
             }
             if mixfix_matches.len() == 1 {
-                let (pat_str, term, tmpl_lits) = mixfix_matches.into_iter().next().unwrap();
-                // Rule A1 cross-check: does the non-mixfix parser ALSO parse the exact same span
-                // without merely misreading this template's own unregistered literal keywords as
-                // unbound identifiers?
+                let (pat_str, term) = mixfix_matches.into_iter().next().unwrap();
+                // Rule A1 cross-check: does the non-mixfix parser ALSO read this exact span?
                 let saved = self.i;
                 let alt = self.parse_arrow_expr(stops, stop_idents, stop_syms);
-                let alt_full = alt.ok().filter(|_| self.i == span_end);
+                let alt_end = self.i;
                 self.i = saved;
-                if let Some(alt_term) = alt_full {
-                    let mut alt_idents = BTreeSet::new();
-                    collect_idents(&alt_term, &mut alt_idents);
-                    let only_spurious_lit = tmpl_lits
-                        .iter()
-                        .any(|lit| alt_idents.contains(lit) && !self.known_words.contains(lit));
-                    if !only_spurious_lit {
+                match alt {
+                    Ok(_) if alt_end == span_end => {
                         return Err(ParseError::new(
                             "E-GEN-AMBIGUOUS",
                             self.pos(),
@@ -1714,6 +1677,11 @@ impl<'a> Parser<'a> {
                             ),
                         ));
                     }
+                    // Too deep to finish: nobody knows whether there is a plain reading.
+                    Err(e) if e.code == "E-GEN-DEPTH" => return Err(e),
+                    // Several plain readings, but only if they reach the end of the sentence.
+                    Err(e) if e.leaves_reading_open() && alt_end == span_end => return Err(e),
+                    _ => {}
                 }
                 self.i = span_end;
                 return Ok(term);
@@ -1738,6 +1706,7 @@ impl<'a> Parser<'a> {
             return self.err("E-GEN-SYNTAX", format!("{label} 后缺少表达式"));
         }
         let mut sub = Parser {
+            shared: self.shared,
             src: self.src,
             base_offset: self.base_offset,
             toks: &self.toks[..end],
@@ -1812,64 +1781,84 @@ impl<'a> Parser<'a> {
         j
     }
 
-    /// Try matching EVERY registered mixfix template against `self.toks[start..end]`.
-    fn match_all_mixfix(&self, start: usize, end: usize) -> R<Vec<(String, GenTerm, Vec<String>)>> {
+    /// Read `self.toks[start..end]` by EVERY registered mixfix template, cutting it in every
+    /// way the template allows. Two ways that can both be read are two readings.
+    fn match_all_mixfix(&self, start: usize, end: usize) -> R<Vec<(String, GenTerm)>> {
         let mut found = Vec::new();
         for tmpl in self.notations.mixfix_templates() {
             let mut bindings = Vec::new();
             self.match_mixfix_parts(&tmpl.parts, 0, start, end, &mut Vec::new(), &mut bindings);
-            if bindings.len() >= 2 {
+            if bindings.len() > MAX_CUTS {
                 return Err(ParseError::new(
-                    "E-GEN-AMBIGUOUS",
+                    "E-GEN-DEPTH",
                     self.base_offset + self.toks[start].start,
-                    format!("规则 A1 拒收句式内部歧义：句式「{}」对同一句存在多种切分", tmpl.raw_pattern),
+                    format!("句式「{}」对同一句的切分过多，未能逐一读完", tmpl.raw_pattern),
                 ));
             }
-            if let Some(spans) = bindings.into_iter().next() {
-                let mut env = BTreeMap::new();
-                let mut ok = true;
-                for (slot_name, s0, s1) in spans {
-                    if s0 >= s1 {
-                        ok = false;
-                        break;
-                    }
-                    let mut sub = Parser {
-                        src: self.src,
-                        base_offset: self.base_offset,
-                        toks: &self.toks[..s1],
-                        i: s0,
-                        notations: self.notations,
-                        prec: self.prec,
-                        known_words: self.known_words,
-                        active_univs: self.active_univs.clone(),
-                        depth: self.depth + 1,
-                        allow_slots: self.allow_slots,
-                    };
-                    match sub.parse_expr_bounded(&[], &[], &[]) {
-                        Ok(t) if sub.i == s1 => {
-                            env.insert(slot_name, t);
-                        }
-                        _ => {
-                            ok = false;
-                            break;
-                        }
-                    }
+            let before = found.len();
+            for spans in bindings {
+                let Some(env) = self.read_blanks(spans)? else { continue };
+                if env.len() == tmpl.slots.len() {
+                    found.push((tmpl.raw_pattern.clone(), instantiate_template(&tmpl.body, &env)));
                 }
-                if ok && env.len() == tmpl.slots.len() {
-                    let expanded = instantiate_template(&tmpl.body, &env);
-                    let lits: Vec<String> = tmpl
-                        .parts
-                        .iter()
-                        .filter_map(|p| match p {
-                            MixfixPart::Lit(s) => Some(s.clone()),
-                            MixfixPart::Hole(_) => None,
-                        })
-                        .collect();
-                    found.push((tmpl.raw_pattern.clone(), expanded, lits));
+                if found.len() - before >= 2 {
+                    return Err(ParseError::new(
+                        "E-GEN-AMBIGUOUS",
+                        self.base_offset + self.toks[start].start,
+                        format!("规则 A1 拒收句式内部歧义：句式「{}」对同一句存在多种切分", tmpl.raw_pattern),
+                    ));
                 }
             }
         }
         Ok(found)
+    }
+
+    /// Read each blank of one cut. `None` if some blank has no reading at all, whatever
+    /// the others are: then this cut is not a reading of the sentence.
+    fn read_blanks(&self, spans: Vec<(String, usize, usize)>) -> R<Option<BTreeMap<String, GenTerm>>> {
+        let mut env = BTreeMap::new();
+        let mut open = None;
+        for (slot_name, s0, s1) in spans {
+            match self.read_blank(s0, s1) {
+                Ok(Some(t)) => {
+                    env.insert(slot_name, t);
+                }
+                Ok(None) => return Ok(None),
+                Err(e) => open = open.or(Some(e)),
+            }
+        }
+        open.map_or(Ok(Some(env)), Err)
+    }
+
+    /// Read `toks[start..end]` to its end. A blank with several readings, or one too deep to
+    /// finish reading, is an error and not `None`: another pattern must not win by default.
+    fn read_blank(&self, start: usize, end: usize) -> R<Option<GenTerm>> {
+        if start >= end {
+            return Ok(None);
+        }
+        if let Some(known) = self.shared.blanks.borrow().get(&(start, end)) {
+            return known.clone();
+        }
+        let mut sub = Parser {
+            shared: self.shared,
+            src: self.src,
+            base_offset: self.base_offset,
+            toks: &self.toks[..end],
+            i: start,
+            notations: self.notations,
+            prec: self.prec,
+            known_words: self.known_words,
+            active_univs: self.active_univs.clone(),
+            depth: self.depth + 1,
+            allow_slots: self.allow_slots,
+        };
+        let read = match sub.parse_expr_bounded(&[], &[], &[]) {
+            Ok(t) if sub.i == end => Ok(Some(t)),
+            Err(e) if e.leaves_reading_open() => Err(e),
+            _ => Ok(None),
+        };
+        self.shared.blanks.borrow_mut().insert((start, end), read.clone());
+        read
     }
 
     fn match_mixfix_parts(
@@ -1881,7 +1870,7 @@ impl<'a> Parser<'a> {
         acc: &mut Vec<(String, usize, usize)>,
         out: &mut Vec<Vec<(String, usize, usize)>>,
     ) {
-        if out.len() >= 2 {
+        if out.len() > MAX_CUTS {
             return;
         }
         if pidx == parts.len() {
@@ -1920,7 +1909,7 @@ impl<'a> Parser<'a> {
                             acc.push((slot.clone(), cur, j));
                             self.match_mixfix_parts(parts, pidx + 2, j + 1, end, acc, out);
                             acc.pop();
-                            if out.len() >= 2 {
+                            if out.len() > MAX_CUTS {
                                 return;
                             }
                         }
@@ -2299,7 +2288,7 @@ impl<'a> Parser<'a> {
                             let mut binders = Vec::new();
                             if self.eat(&GenTok::LParen) {
                                 while !self.at(&GenTok::RParen) {
-                                    binders.push(self.expect_ident("分支变量名")?);
+                                    binders.push(self.bind_ident("分支变量名")?);
                                     self.eat(&GenTok::Comma);
                                     self.eat(&GenTok::Pause);
                                 }
@@ -2317,6 +2306,7 @@ impl<'a> Parser<'a> {
                         })
                     }
                     _ => {
+                        self.refuse_pattern_word(&word, pos)?;
                         // Rule A1 lexical ambiguity check on unspaced Han runs (G6).
                         check_han_segmentation_ambiguity(
                             &word,

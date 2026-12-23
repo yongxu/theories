@@ -1593,3 +1593,224 @@ fn regression_meta_corpus_gwen_files_pure_li_and_dual_edition() {
         }
     }
 }
+
+// ============================================================================
+// 句式之内的歧义：不得悄悄选一种读法
+// ============================================================================
+
+const NESTED_FORMS: &str = r#"
+篇 NF 「句式相套」 「NestedForms」。
+句曰 「倍 〔a〕」 := 数乘 2 〔a〕。
+句曰 「〔a〕 并 〔b〕」 := 数加 〔a〕 〔b〕。
+句曰 「〔a〕 添一」 := 数继 〔a〕。
+句曰 「若 〔a〕 则 〔b〕」 := 数加 〔b〕 (数乘 3 〔a〕)。
+句曰 「若 〔a〕 则 〔b〕 否则 〔c〕」 := 数加 〔a〕 (数加 (数乘 3 〔b〕) (数乘 4 〔c〕))。
+定义 原样|same (n : 数) : 数 := n。
+"#;
+
+fn nested_forms_session() -> GeneralSession {
+    let mut sess = GeneralSession::with_bootstrap().unwrap();
+    sess.compile(NESTED_FORMS).expect("the patterns alone are fine");
+    sess
+}
+
+#[test]
+fn nested_pattern_ambiguity_is_refused_not_resolved() {
+    // `倍 倍 余 并 补` can be 倍(倍(余 并 补)), 倍((倍 余) 并 补) or (倍 倍 余) 并 补.
+    // It used to compile as the last of these, because an ambiguity inside the blank of
+    // `倍 〔a〕` was taken to mean that `倍 〔a〕` did not match at all.
+    let ask = |body: &str| {
+        nested_forms_session().compile(&format!(
+            "续篇 NF2 「一问」 「Ask」。\n定义 甲|jia (余 : 数) (补 : 数) : 数 := {body}。\n"
+        ))
+    };
+    assert_eq!(ask("倍 余 并 补").unwrap_err().code, "E-GEN-AMBIGUOUS");
+    assert_eq!(ask("倍 倍 余 并 补").unwrap_err().code, "E-GEN-AMBIGUOUS");
+    // Parentheses still settle it, each way.
+    for body in ["倍 (倍 (余 并 补))", "倍 ((倍 余) 并 补)", "(倍 (倍 余)) 并 补"] {
+        ask(body).unwrap_or_else(|e| panic!("{body}: {e:?}"));
+    }
+
+    // The same fault with patterns in English words.
+    let en = r#"
+篇 NFE 「英文句式」 「NestedEnglish」。
+句曰 「double 〔a〕」 := 数乘 2 〔a〕。
+句曰 「〔a〕 plus 〔b〕」 := 数加 〔a〕 〔b〕。
+定义 甲|jia (l : 数) (a : 数) : 数 := double double l plus a。
+"#;
+    assert_eq!(compile_document(en).unwrap_err().code, "E-GEN-AMBIGUOUS");
+}
+
+#[test]
+fn pattern_against_ambiguous_plain_reading() {
+    let doc = |pattern: &str, body: &str| {
+        compile_document(&format!(
+            r#"
+篇 NP 「句式与算式」 「PatternOrPlain」。
+记法 中缀 〔a〕 ⊕ 〔b〕 := 数加 〔a〕 〔b〕。
+记法 中缀 〔a〕 ⊗ 〔b〕 := 数乘 〔a〕 〔b〕。
+句曰 「{pattern}」 := 数加 〔a〕 〔b〕。
+定义 甲|jia (x : 数) (y : 数) (z : 数) : 数 := {body}。
+"#
+        ))
+    };
+    // Every word of this pattern already means something, and the plain reading does not
+    // settle ⊕ against ⊗. Refuse; do not let the pattern win by default.
+    assert_eq!(doc("数继 〔a〕 ⊗ 〔b〕", "数继 x ⊕ y ⊗ z").unwrap_err().code, "E-GEN-AMBIGUOUS");
+    // Here the plain reading is ambiguous only if 合 and 与 are taken for names, which they
+    // are not. The pattern is the one reading.
+    doc("合 〔a〕 与 〔b〕", "合 x ⊕ y 与 y ⊗ z").expect("one reading");
+}
+
+#[test]
+fn pattern_words_are_not_names() {
+    // One reading: 否则 belongs to the longer pattern. Read as a name inside the blank of
+    // the shorter one, it would seem to leave ⊕ and ⊗ in one unordered chain.
+    let shared = r#"
+篇 PW1 「同头句式」 「SharedWords」。
+记法 中缀 〔a〕 ⊕ 〔b〕 := 数加 〔a〕 〔b〕。
+记法 中缀 〔a〕 ⊗ 〔b〕 := 数乘 〔a〕 〔b〕。
+句曰 「若 〔a〕 则 〔b〕」 := 数加 〔a〕 〔b〕。
+句曰 「若 〔a〕 则 〔b〕 否则 〔c〕」 := 数加 〔a〕 (数加 〔b〕 〔c〕)。
+定义 甲|jia (x : 数) (y : 数) (z : 数) : 数 := 若 x 则 x ⊕ y 否则 y ⊗ z。
+"#;
+    compile_document(shared).unwrap_or_else(|e| panic!("one reading: {e:?}"));
+
+    // A variable named like a pattern word: `倍 x` would be both the pattern and the
+    // variable applied to x, and the pattern used to win.
+    let variable = r#"
+篇 PW2 「变量同名」 「VariableNamedAsPattern」。
+句曰 「倍 〔a〕」 := 数乘 2 〔a〕。
+定义 甲|jia (倍 : 数 → 数) (x : 数) : 数 := 倍 x。
+"#;
+    assert_eq!(compile_document(variable).unwrap_err().code, "E-GEN-PATTERN-WORD");
+    // A declared word is a name, so there are two readings.
+    let declared = r#"
+篇 PW3 「词与句式同名」 「WordNamedAsPattern」。
+定义 倍|bei (n : 数) : 数 := 数继 n。
+句曰 「倍 〔a〕」 := 数乘 2 〔a〕。
+定义 甲|jia (x : 数) : 数 := 倍 x。
+"#;
+    assert_eq!(compile_document(declared).unwrap_err().code, "E-GEN-AMBIGUOUS");
+}
+
+#[test]
+fn pattern_cuts_are_judged_by_what_can_be_read() {
+    let doc = |patterns: &str, body: &str| {
+        compile_document(&format!(
+            "篇 PC 「切分」 「PatternCuts」。\n\
+             记法 中缀 〔a〕 ⊕ 〔b〕 := 数加 〔a〕 〔b〕。\n\
+             记法 中缀 〔a〕 ⊗ 〔b〕 := 数乘 〔a〕 〔b〕。\n{patterns}\
+             定义 甲|jia (x : 数) (y : 数) (z : 数) (w : 数) : 数 := {body}。\n"
+        ))
+    };
+    // Cut at 合, the left part has two readings but the right part, `z 终`, has none.
+    doc(
+        "句曰 「倍 〔a〕」 := 数乘 2 〔a〕。\n句曰 「〔a〕 并 〔b〕」 := 数加 〔a〕 〔b〕。\n\
+         句曰 「〔a〕 合 〔b〕」 := 数加 〔b〕 〔a〕。\n\
+         句曰 「倍 〔a〕 并 〔b〕 合 〔c〕 终」 := 数加 〔a〕 (数加 〔b〕 〔c〕)。\n",
+        "倍 x 并 y 合 z 终",
+    )
+    .expect("one reading");
+    // The plain chain stops at the comma, so its missing order does not matter.
+    doc("句曰 「〔a〕 ⊗ 〔b〕， 〔c〕」 := 数加 〔a〕 (数加 〔b〕 〔c〕)。\n", "x ⊕ y ⊗ z， w")
+        .expect("one reading");
+    // Long sentences are read in reasonable time whether or not they have a reading.
+    let chain = "句曰 「倍 〔a〕」 := 数乘 2 〔a〕。\n句曰 「〔a〕 并 〔b〕」 := 数加 〔a〕 〔b〕。\n";
+    assert!(doc(chain, &format!("x ⊕ 倍 y{}", " 并 z".repeat(30))).is_err());
+    let if_else = "句曰 「若 〔a〕 则 〔b〕 否则 〔c〕」 := 数加 〔a〕 (数加 〔b〕 〔c〕)。\n";
+    doc(if_else, &format!("{}w", "若 x 则 y 否则 ".repeat(12))).expect("one reading");
+}
+
+#[test]
+fn a_type_may_be_named_by_a_pattern_word() {
+    let doc = r#"
+篇 TW 「型与句式同名」 「TypeNamedByPatternWord」。
+句曰 「树 〔a〕」 := 数继 〔a〕。
+立型 树|tree : 型 | 叶|leaf : 树 | 枝|br (l : 树) (r : 树) : 树。
+"#;
+    compile_document(doc).unwrap_or_else(|e| panic!("{e:?}"));
+}
+
+/// Every way to build a sentence with `ops` of the patterns of `NESTED_FORMS` (the two
+/// 若 patterns only if `with_if`), as (sentence without parentheses, the same meaning spelled
+/// out without patterns, number of names used). The parser is not used here. Only patterns:
+/// operators, `→` and application next to a pattern are not covered.
+fn every_nested_sentence(ops: usize, with_if: bool, first: usize) -> Vec<(String, String, usize)> {
+    if ops == 0 {
+        let name = ["甲", "乙", "丙", "丁", "戊"][first];
+        return vec![(name.to_string(), name.to_string(), first + 1)];
+    }
+    let part = |n: usize, at: usize| every_nested_sentence(n, with_if, at);
+    let mut out = Vec::new();
+    for (s, m, next) in part(ops - 1, first) {
+        out.push((format!("倍 {s}"), format!("(数乘 2 {m})"), next));
+        out.push((format!("{s} 添一"), format!("(数继 {m})"), next));
+    }
+    for i in 0..ops {
+        for (s1, m1, p1) in part(i, first) {
+            for (s2, m2, p2) in part(ops - 1 - i, p1) {
+                out.push((format!("{s1} 并 {s2}"), format!("(数加 {m1} {m2})"), p2));
+                if with_if {
+                    out.push((format!("若 {s1} 则 {s2}"), format!("(数加 {m2} (数乘 3 {m1}))"), p2));
+                }
+            }
+            for j in 0..(if with_if { ops - i } else { 0 }) {
+                for (s2, m2, p2) in part(j, p1) {
+                    for (s3, m3, p3) in part(ops - 1 - i - j, p2) {
+                        out.push((
+                            format!("若 {s1} 则 {s2} 否则 {s3}"),
+                            format!("(数加 {m1} (数加 (数乘 3 {m2}) (数乘 4 {m3})))"),
+                            p3,
+                        ));
+                    }
+                }
+            }
+        }
+    }
+    out
+}
+
+#[test]
+fn nested_patterns_accepted_exactly_when_there_is_one_reading() {
+    use std::collections::BTreeMap;
+    let mut readings: BTreeMap<String, Vec<String>> = BTreeMap::new();
+    let sizes = [(1, true), (2, true), (3, false)];
+    for (s, m, _) in sizes.iter().flat_map(|&(n, w)| every_nested_sentence(n, w, 0)) {
+        readings.entry(s).or_default().push(m);
+    }
+    // Sentences built twice, with 若 allowed and without, are the same reading.
+    readings.values_mut().for_each(|ms| {
+        ms.sort();
+        ms.dedup();
+    });
+    let define = |i: usize, body: &str| {
+        format!("定义 义{i}|m{i} (甲 : 数) (乙 : 数) (丙 : 数) (丁 : 数) (戊 : 数) : 数 := {body}。\n")
+    };
+    let mut sess = nested_forms_session();
+    let head = "续篇 ONE 「各有一读」 「OneReading」。\n";
+    let (mut one, mut many) = (0, 0);
+    let (mut as_sentences, mut spelled_out) = (String::from(head), String::from(head));
+    for (i, (s, meanings)) in readings.iter().enumerate() {
+        if let [meaning] = &meanings[..] {
+            one += 1;
+            as_sentences += &define(i, s);
+            spelled_out += &define(i, meaning);
+        } else {
+            many += 1;
+            let e = sess
+                .compile(&format!("续篇 MANY 「多读」 「ManyReadings」。\n{}", define(i, s)))
+                .err()
+                .unwrap_or_else(|| panic!("`{s}` has {} readings", meanings.len()));
+            assert_eq!(e.code, "E-GEN-AMBIGUOUS", "`{s}`: {e:?}");
+        }
+    }
+    let accepted = sess.compile(&as_sentences).unwrap_or_else(|e| {
+        let line = as_sentences.get(..e.pos).map_or(0, |s| s.matches('\n').count());
+        panic!("one reading, yet refused: {:?}\n{e:?}", as_sentences.lines().nth(line))
+    });
+    let expected = nested_forms_session().compile(&spelled_out).unwrap();
+    assert_eq!(accepted.chapters[0].face, expected.chapters[0].face, "a sentence was misread");
+    println!("{one} sentences with one reading, {many} with more");
+    assert!(one >= 20 && many >= 20, "both kinds must be tried: {one} with one, {many} with more");
+}
