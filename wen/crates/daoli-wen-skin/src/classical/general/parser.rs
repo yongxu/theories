@@ -1761,9 +1761,8 @@ impl<'a> Parser<'a> {
             if binders.is_empty() {
                 return self.err("E-GEN-SYNTAX", "λ/函 后须至少有一个参数组或绑定名，如 `(x : T)` 或 `x`");
             }
-            // Without it, `λ n y (n)` would take y for one more variable.
-            if !self.eat(&GenTok::FatArrow) && !self.eat(&GenTok::MapsTo) && !self.eat(&GenTok::Comma) {
-                return self.err("E-GEN-SYNTAX", "λ/函 的变量之后须写 `=>`、`↦` 或 `，`");
+            if !self.eat(&GenTok::FatArrow) && !self.eat(&GenTok::MapsTo) {
+                self.eat(&GenTok::Comma);
             }
             let body = self.parse_expr_bounded(stops, stop_idents, stop_syms)?;
             return Ok(GenTerm::Fun { binders, body: Box::new(body) });

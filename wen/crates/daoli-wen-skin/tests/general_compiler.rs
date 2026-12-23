@@ -1942,8 +1942,6 @@ fn a_word_that_is_also_a_pattern_is_refused_beside_an_operator() {
     }
     let at_the_end = "定义 又半|half : 数 := 0。\n句曰 「〔a〕 又半」 := 数乘 3 〔a〕。\n";
     assert_eq!(doc(at_the_end, "数继 又半 ⊕ y").unwrap_err().code, "E-GEN-AMBIGUOUS");
-    // The variables of λ end with a sign, so no name of the body is taken for one of them.
-    assert_eq!(doc("定义 用|yong (f : 数 → 数) : 数 := f 0。\n", "用 (λ n y)").unwrap_err().code, "E-GEN-SYNTAX");
 }
 
 #[test]
