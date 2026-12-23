@@ -130,7 +130,7 @@ No locked file (`PROTOCOL.md`, `env_substrate.py`, `agents.py`, `run_experiment.
 
 ## 6. Corrections made after the results (2026-12-23, second read-only review)
 
-These corrections were written after the held-out results were known. Nothing was rerun, no locked or raw file changed, and every frozen verdict stands. The wording of §5 is kept as the earlier record; where it differs, this section holds.
+These corrections were written after the held-out results were known. Nothing was rerun, no locked or raw file changed, and every frozen verdict stands. The wording of §1 and §5 is kept as the earlier record; where it differs, this section holds. In particular, §1 and §5 call a rival's ruin count "fewer"; item 1 applies to each of those.
 
 1. **"`Arm_Full` suffered the most ruin events" is not a detectable difference.** The counts are right (`389` against `366`, `372`, `376`, `384`). Per-seed two-sided sign tests on [`results/heldout_rows.json`](results/heldout_rows.json), not pre-registered, give (`Arm_Full` more / fewer / tied): `AdditivePenalty` `14/8/8`, `p = 0.29`; `AdditiveSaturating` `14/14/2`, `p = 1.0`; `Passive` `14/11/5`, `p = 0.69`; `RandomProbe` `17/12/1`, `p = 0.46`. What stands is that no hazard-avoidance advantage was shown. That `Arm_Full` is worse was not shown either.
 2. **"100% accounted for by the `C0` artifact" said too much.** The mean `C0` gaps are larger than the mean main gaps, which is enough to block the hazard-avoidance reading. They do not show where the main gaps came from: across the `30` seeds the `C0` gap and the main gap correlate only `0.17` (`AdditivePenalty`), `-0.13` (`AdditiveSaturating`) and `0.09` (`RandomProbe`), and shock losses per run were not stored.

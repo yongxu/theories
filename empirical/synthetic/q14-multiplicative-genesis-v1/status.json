@@ -15,11 +15,11 @@
   "external_private_files": [],
   "freeze_spec_path": "empirical/synthetic/q14-multiplicative-genesis-v1/FREEZE-SPEC.json",
   "freeze_spec_sha256": "ff5884d663c6ab41b7ef8a224809943870dd4f91429bf9ffa65760edc59a24da",
-  "manifest_sha256": "98a356ba2338a1af31f0ba0254c5790a2e8c1da3710dda985cd850fc3f104749",
+  "manifest_sha256": "c53342c7136817bf538946444a92bda476876d8094f9b80dfed0e838a9019927",
   "overall_verdict": "MIXED",
   "quarantined": false,
   "results_path": "empirical/synthetic/q14-multiplicative-genesis-v1/RESULTS.md",
-  "results_sha256": "aeb7a06955c97ac8e76082f4e10045ef466158f1d874eb5bacb47ef6be4f5fe6",
+  "results_sha256": "7fbac79324a886142e69c46792c542a2a1ce31e444eadb42e8f5e0935f81b244",
   "schema": "empirical-verdict-manifest/v1",
   "standing": "author-built"
 }
