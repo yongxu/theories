@@ -1,0 +1,26 @@
+{
+  "declared_caveats": [
+    "Provenance-frozen (pre-2008 routine LTEE assay protocols), NOT epistemic-timeline prospective (Ara-3 Cit+ was published in Blount et al. 2008 PNAS)",
+    "Frozen primary decision rule returned SUPPLY_LIMITED (mapped to INCONCLUSIVE in empirical-verdict-manifest/v1): 3/4 strict supply gates failed (S1 clone-level QOld, S2 per-clone replay denominators, S3 >=3 mixed strata with >=5 discordant pairs each); within-generation stratification was NOT relaxed across generations",
+    "S1 FAIL: Wiser et al. (2013) Concatenated.LTEE.data.all.csv (Dryad doi:10.5061/dryad.0hc2m, exact MD5 verified) is population-level only (0 clone IDs; 1 QOld value per Ara-3 generation); Grant et al. (2021) cell-size archive covers only 0K/2K/10K/50K (0 overlap with 20k-31.5k)",
+    "S2 FAIL: Blount et al. (2012) Supplementary Tables 11-12 list 270 Cit- replay clones and 13 parent clones yielding 19 Cit+ mutants, without per-clone replay trial denominators (0/26 joined 20k-31.5k clones)",
+    "S3 FAIL: Intersecting 270 replay clones with 61 curated Ara-3 .gd genomes yields 4 within-generation mixed strata (20k: 2 pairs, 27k: 2 pairs, 30.5k: 1 pair, 31.5k: 4 pairs; 9 pairs across 12 clones; 0/4 strata reach >=5 discordant pairs)",
+    "S4 PASS: Leon et al. (2018) PLOS Genetics S1 Dataset (31 strains, 180 ara + 210 cit post-2008 engineered knock-in rows) audited and excluded from QOld",
+    "Diagnostic arm (non-evidential for G4 closure): unweighted task-agnostic whole-genome .gd refinement qNew (0 gene-name selection) fails to significantly separate within generation (LOO acc 1/3 vs 1/6, exact McNemar b=2 c=0 p=1/4, exact 108-perm p=4/9, exact 54-perm distance margin p=11/27, negative margin at 31.5k); note an unweighted global metric over ~70 mostly hitchhiking mutations does not prove potentiation is unreadable without cheating",
+    "Negative controls & H3: NC1 11 non-Cit+ populations clean (0/88 splits); NC3 caught cross-population Gen-0 leakage at 10k (raw gap 2/13 > 1/8; 15k raw gap 3/25 <= 1/8 missed, bal gap 1/2 > 1/8) but did NOT test a QOld-hidden Reading-B trap (section 3.4 #2) because Wiser 2013 population-level OBS_QOLD already hit 1/1 (McNemar p=1/1) across all 4 generations; within-Ara-3 pre-20k H3 is structurally one-class vacuous (0/7 positive)",
+    "Post-freeze review erratum (2026-12-23, RESULTS.md section 5): the unexecuted else branch of run_ltee_route_a.py (lines 1044-1065) omits H1 Ker(QOld) colliding-pair checks and binomial rate-difference tests specified in PROTOCOL.md; S1-S3 failed so this branch never ran and RESULTS.json is unaffected, but run_ltee_route_a.py must not be reused verbatim on future clone-level data",
+    "q14_positive_half_closed = false; zero .lean files; freeze commit d90837619009d48dcb13fa0b0c742f85c712a15e precedes single-shot evaluation with 158/158 locked files verified"
+  ],
+  "erratum_path": null,
+  "experiment_id": "Q14-LTEE-CITPLUS-PROSPECTIVE-V1",
+  "external_private_files": [],
+  "freeze_spec_path": "empirical/external/q14-ltee-citplus-prospective-v1/FREEZE-SPEC.json",
+  "freeze_spec_sha256": "eab4fed5a93b28a778977e736ec36ac3f0c6830319291df454fe54d01e94f035",
+  "manifest_sha256": "44da3fe09a4533307638f7d9db8b33b9071f1a20993034e1bbe4a30c42ad3eb3",
+  "overall_verdict": "INCONCLUSIVE",
+  "quarantined": false,
+  "results_path": "empirical/external/q14-ltee-citplus-prospective-v1/RESULTS.md",
+  "results_sha256": "717d604003bac46d0801b7ec0299e194b137eaeb725fe58eea95cc26e26e1c4e",
+  "schema": "empirical-verdict-manifest/v1",
+  "standing": "external-world"
+}

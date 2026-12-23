@@ -1,0 +1,117 @@
+{
+  "schema": "t16-discovery-case/v1",
+  "case_id": "L1_LIBREOFFICE_TDF_FORK_2010",
+  "role": "DISCOVERY_CALIBRATION_ONLY",
+  "scoring_weight": "0/1",
+  "entity_slug": "openoffice",
+  "parent_cik_or_id": "CIK:0001341439",
+  "domains": [
+    "openoffice.org",
+    "libreoffice.org",
+    "documentfoundation.org"
+  ],
+  "t0_utc": "2010-09-28T00:00:00Z",
+  "trigger_id": "TRIG-5",
+  "calibration_role": "Calibrates B2a/B2b/B2c (irrevocable OSI open-source codebase + independent Ubuntu 11.04 Beta 1 distribution rail on 2011-03-31 + interim Freies Office Deutschland legal bridge preceding Berlin incorporation on 2012-02-17), restricted endowment (50000 EUR) vs operating-donation support accounting, and R3 dual-path continuation accounting (retaining Apache OpenOffice 3.4 continuation under ASF on 2012-10-18). Parent Oracle independent divisions are quarantined via conglomerate_sensitivity layer.",
+  "exante_block_b": {
+    "B1a_no_open_bulk_export": 0,
+    "B1b_workflow_contract_lock": 0,
+    "B1c_notice_days": null,
+    "B2a_has_runnable_alt": 1,
+    "B2b_irrevocable_open_spec": 1,
+    "B2c_independent_dist_rail": 1,
+    "B3a_institutional_recourse": 0,
+    "B3b_internal_feedback_revocable": 1,
+    "B3c_cohort_rev_share": null
+  },
+  "exante_rivals": {
+    "R1a_high_conc": 0,
+    "R1b_fin_pressure": 1,
+    "R2a_subsidy_unwind": 0,
+    "R2b_infra_cost_shock": 0,
+    "R2c_lifecycle_mature": 1
+  },
+  "observed_outcomes": {
+    "R_e": -1,
+    "C2_recourse_delta": 1,
+    "A5_local_health_pass": null,
+    "C4_return_channel_evidence": [
+      "UNMAPPED_YET_INTERNAL_BLACKBOX"
+    ]
+  },
+  "archive_sources": [
+    {
+      "path": "archive/v1-final:sources/market-generativity/libreoffice-formation/2010-09-28-launch.html",
+      "sha256": "504944b79a3cb7fd2df45161f2034a8627233577d0d1707f742b1c003909b99a",
+      "kind": "unaltered-html",
+      "anchor_note": "TDF launch announcement (2010-09-28): Steering Committee, beta version available without waiting for OpenOffice.org trademark transfer."
+    },
+    {
+      "path": "archive/v1-final:sources/market-generativity/libreoffice-formation/2011-01-25-first-stable.html",
+      "sha256": "3c3a84e4d311db06c28516cb659b4de6af9f49e1b2dd6be941f7693787d9ffc5",
+      "kind": "unaltered-html",
+      "anchor_note": "LibreOffice 3.3 first stable release (2011-01-25): independent development/release process and packaging cleanup (75 to 11GB reported)."
+    },
+    {
+      "path": "archive/v1-final:sources/market-generativity/libreoffice-formation/2011-02-25-endowment.html",
+      "sha256": "753b8ddeae8279cd5cb8da63c85eee5e924bea44d720c1ac8ef6f81ffe1ec3ab",
+      "kind": "unaltered-html",
+      "anchor_note": "TDF fundraising statement (2011-02-25): 50000 EUR raised in eight days; explicitly separates frozen endowment capital from ongoing running-cost donations."
+    },
+    {
+      "path": "archive/v1-final:sources/market-generativity/libreoffice-formation/2011-03-22-continued-release.html",
+      "sha256": "59617d7cb1aefb29b7204e65fa98358a6d9bff71b6f646530bb08b7b959d15f3",
+      "kind": "unaltered-html",
+      "anchor_note": "LibreOffice 3.3.2 release (2011-03-22): outlines planned allocation of additional donations to operating expenses and infrastructure costs."
+    },
+    {
+      "path": "archive/v1-final:sources/market-generativity/libreoffice-formation/2011-03-31-ubuntu-beta.html",
+      "sha256": "450e528c0d5dfa9d2217af65eaea54aa6bb630fdcbc57f063b876557bf2b1311",
+      "kind": "unaltered-html",
+      "anchor_note": "Independent third-party distribution statement: Ubuntu 11.04 Beta 1 (2011-03-31) adopts LibreOffice 3.3.2 as default office package."
+    },
+    {
+      "path": "archive/v1-final:sources/market-generativity/libreoffice-formation/2012-02-20-incorporation.html",
+      "sha256": "68bac83fbee628eb9dce51bd600b13e72562c9b2e3104770fc36022efe525c74",
+      "kind": "unaltered-html",
+      "anchor_note": "TDF incorporation announcement (2012-02-20): officially incorporated in Berlin on 2012-02-17, documenting Freies Office Deutschland as interim legal entity during transition."
+    },
+    {
+      "path": "archive/v1-final:sources/market-generativity/libreoffice-formation/2012-10-apache-continuation.html",
+      "sha256": "48b85c0608701a560cfa3e48bf83e4be59e488c6ee54abbbe9d6cf53faa6bb69",
+      "kind": "unaltered-html",
+      "anchor_note": "Apache Software Foundation announcement (2012-10-18): Oracle submitted OpenOffice codebase to ASF Incubator in June 2011, Apache OpenOffice 3.4 shipped May 2012 after replacing incompatibly-licensed libraries, and graduated to Top-Level Project."
+    },
+    {
+      "path": "archive/v1-final:sources/market-generativity/libreoffice-formation/manifest.json",
+      "sha256": "1a8ecb6a7b754d700cf577ceb2ea058c8f55016141f05e232a4685b959856c24",
+      "kind": "archive-manifest",
+      "anchor_note": "Original 2026-10-08 retrieval manifest for seven primary HTML statements."
+    },
+    {
+      "path": "archive/v1-final:sources/market-generativity/libreoffice-formation/README.md",
+      "sha256": "0fc2949897365be5c44c5896ecf6e594ff554086e64ce21e9e90839e3889134c",
+      "kind": "archive-readme",
+      "anchor_note": "Scope and authorship caveats for the libreoffice-formation pack."
+    },
+    {
+      "path": "archive/v1-final:experiments/market-generativity/formation-correspondence/libreoffice-source-checks.json",
+      "sha256": "45374596b090db2ee52af3a0ad0c5ba96fb6d8e012dbc30776ce74c6e1a20063",
+      "kind": "archive-source-checks",
+      "anchor_note": "Verified text-anchor receipt for the 7 primary libreoffice-formation statements."
+    },
+    {
+      "path": "archive/v1-final:_process/research/2026-10-05-generative-foundation-review/foundation-assessment/MARKET-INTERNET-DEGENERATION.md",
+      "sha256": "75fee116ec006410ab9f97667b32efecbbb795d56b5ef8f0493ea24bb7ed75e0",
+      "kind": "archive-assessment",
+      "anchor_note": "Sections 41-46 (lines 610-673): formed independent continuation, interim association bridge, restricted endowment vs operating funds, and Apache OpenOffice dual-continuation retention."
+    }
+  ],
+  "boundaries_and_retractions": [
+    "No ex-ante degeneration verdict on Oracle (MID-2026-10 section 44): this archive case does NOT assert that all Oracle-era OpenOffice activity satisfied a full degeneration diagnosis, nor does it calibrate beta, x, or C of the formal rational model.",
+    "Dual-path continuation retained (MID-2026-10 section 45): Apache OpenOffice 3.4 continuation under ASF (submitted June 2011, TLP 2012-10-18) and its library-replacement reconstruction costs are explicitly retained; narrative is NOT a single-winner fork story.",
+    "Ex-ante temporal discipline on B3a: B3a_institutional_recourse is coded 0 at t0 - 1d (prior to TDF incorporation and Ubuntu's 2011-03-31 default adoption) to avoid hindsight backfilling, with C2_recourse_delta = +1 reflecting post-t0 establishment of both TDF (Berlin) and ASF Top-Level Project governance plus Ubuntu distribution.",
+    "Upstream channel honesty: 2012-10-apache-continuation.html records Oracle's June 2011 submission to ASF without citing LibreOffice as the stated cause; hence C4_return_channel_evidence = UNMAPPED_YET_INTERNAL_BLACKBOX.",
+    "Support non-fungibility: 50000 EUR frozen endowment capital is NOT interchangeable with ongoing operating stock; no full periodic financial ledger or universal fork success rate is claimed. B1c_notice_days, B3c_cohort_rev_share, and A5_local_health_pass are null."
+  ]
+}

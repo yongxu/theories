@@ -1,0 +1,421 @@
+{
+  "raw_source_sha256": {
+    "rosters/sec_2018q1_sub.tsv": "329d23d92b3494fe264bc69aec420b7cd0c08f89f535d8cbac7295023af81802",
+    "rosters/sec_RevContract_CY2017.json": "fbeffe6af35107effbb2d704f68d88296bb49b21097d973db474fde8a1f0e2ef",
+    "rosters/sec_Revenues_CY2017.json": "fb9f5f9cb9c3bd811a422ffeb34281039db885d258b849b07b55f678d98d2a5d",
+    "rosters/sec_SalesRevenueNet_CY2017.json": "b8f1a6a0ab4d5856b7d945987fea3ddb441e37d5d92b7690593f4d6c616b5551",
+    "rosters/sec_SalesRevenueServicesNet_CY2017.json": "ff125b63895bb74904a47af0b1c97da8175cb4b9b33c53edc6c110b1149c162f",
+    "rosters/sec_company_tickers.json": "dca35486356ab85d160655debfe2faa970ac58af25afd4ec4d53571d1b94289e",
+    "rosters/sec_ifrs_Revenue_CY2017.json": "9b13a311f953e1ba3bb0c46b46ba59ab5122ff60822e801e81f1b5a9042a2c8b",
+    "rosters/so2017_20171201_raw.html": "5144468650244365adc908cc36cb6fd41686a4966b50fa914982b25a78dee891",
+    "rosters/so2017_cdx.json": "aa7054f0ad5f94cec4abb9782f3c32f787c06afec118df2ea830568f7e5f54d4"
+  },
+  "roster_cutoff_utc": "2017-12-31T23:59:59Z",
+  "s1a_stackoverflow_2017": [
+    {
+      "cik": "0000789019",
+      "conglomerate_sensitivity": false,
+      "slug": "microsoft",
+      "so2017_items": [
+        "Windows Desktop",
+        "Microsoft Azure",
+        "SQL Server",
+        ".NET Core",
+        "Xamarin",
+        "SharePoint",
+        "Windows Phone"
+      ]
+    },
+    {
+      "cik": "0001652044",
+      "conglomerate_sensitivity": true,
+      "slug": "alphabet",
+      "so2017_items": [
+        "Android",
+        "AngularJS",
+        "Firebase"
+      ]
+    },
+    {
+      "cik": "0001018724",
+      "conglomerate_sensitivity": false,
+      "slug": "amazon",
+      "so2017_items": [
+        "Amazon Web Services (AWS)"
+      ]
+    },
+    {
+      "cik": "0000320193",
+      "conglomerate_sensitivity": false,
+      "slug": "apple",
+      "so2017_items": [
+        "Mac OS",
+        "iOS"
+      ]
+    },
+    {
+      "cik": "0001341439",
+      "conglomerate_sensitivity": true,
+      "slug": "oracle",
+      "so2017_items": [
+        "MySQL",
+        "Oracle"
+      ]
+    },
+    {
+      "cik": "PRIVATE_AUTOMATTIC",
+      "conglomerate_sensitivity": false,
+      "slug": "automattic",
+      "so2017_items": [
+        "WordPress"
+      ]
+    },
+    {
+      "cik": "0001108524",
+      "conglomerate_sensitivity": false,
+      "slug": "salesforce",
+      "so2017_items": [
+        "Salesforce"
+      ]
+    },
+    {
+      "cik": "0001441816",
+      "conglomerate_sensitivity": false,
+      "slug": "mongodb",
+      "so2017_items": [
+        "MongoDB"
+      ]
+    },
+    {
+      "cik": "PRIVATE_REDIS_LTD",
+      "conglomerate_sensitivity": false,
+      "slug": "redis",
+      "so2017_items": [
+        "Redis"
+      ]
+    },
+    {
+      "cik": "0001326801",
+      "conglomerate_sensitivity": false,
+      "slug": "meta",
+      "so2017_items": [
+        "React"
+      ]
+    }
+  ],
+  "s1b_sec_sic7370_7372_top25": [
+    {
+      "cik": "0001652044",
+      "cy2017_rev_usd": 110855000000,
+      "entity_name": "ALPHABET INC.",
+      "sic": 7370,
+      "source_frame": "sec_Revenues_CY2017.json"
+    },
+    {
+      "cik": "0000789019",
+      "cy2017_rev_usd": 96571000000,
+      "entity_name": "MICROSOFT CORPORATION",
+      "sic": 7372,
+      "source_frame": "sec_RevContract_CY2017.json"
+    },
+    {
+      "cik": "0001326801",
+      "cy2017_rev_usd": 40653000000,
+      "entity_name": "Meta Platforms, Inc.",
+      "sic": 7370,
+      "source_frame": "sec_Revenues_CY2017.json"
+    },
+    {
+      "cik": "0001341439",
+      "cy2017_rev_usd": 39383000000,
+      "entity_name": "Oracle Corporation",
+      "sic": 7372,
+      "source_frame": "sec_Revenues_CY2017.json"
+    },
+    {
+      "cik": "0001000184",
+      "cy2017_rev_usd": 28205000000,
+      "entity_name": "SAP SE",
+      "sic": 7372,
+      "source_frame": "sec_ifrs_Revenue_CY2017.json"
+    },
+    {
+      "cik": "0001329099",
+      "cy2017_rev_usd": 13034000000,
+      "entity_name": "Baidu, Inc.",
+      "sic": 7370,
+      "source_frame": "sec_SalesRevenueNet_CY2017.json"
+    },
+    {
+      "cik": "0001108524",
+      "cy2017_rev_usd": 10540000000,
+      "entity_name": "Salesforce, Inc.",
+      "sic": 7372,
+      "source_frame": "sec_RevContract_CY2017.json"
+    },
+    {
+      "cik": "0001124610",
+      "cy2017_rev_usd": 8336000000,
+      "entity_name": "VMWARE LLC",
+      "sic": 7372,
+      "source_frame": "sec_RevContract_CY2017.json"
+    },
+    {
+      "cik": "0000796343",
+      "cy2017_rev_usd": 7301505000,
+      "entity_name": "ADOBE INC.",
+      "sic": 7372,
+      "source_frame": "sec_Revenues_CY2017.json"
+    },
+    {
+      "cik": "0000718877",
+      "cy2017_rev_usd": 7017000000,
+      "entity_name": "ACTIVISION BLIZZARD, INC.",
+      "sic": 7372,
+      "source_frame": "sec_Revenues_CY2017.json"
+    },
+    {
+      "cik": "0000896878",
+      "cy2017_rev_usd": 5196000000,
+      "entity_name": "INTUIT INC.",
+      "sic": 7372,
+      "source_frame": "sec_Revenues_CY2017.json"
+    },
+    {
+      "cik": "0000712515",
+      "cy2017_rev_usd": 5150000000,
+      "entity_name": "ELECTRONIC ARTS INC.",
+      "sic": 7372,
+      "source_frame": "sec_Revenues_CY2017.json"
+    },
+    {
+      "cik": "0000356028",
+      "cy2017_rev_usd": 4235000000,
+      "entity_name": "CA, INC.",
+      "sic": 7372,
+      "source_frame": "sec_Revenues_CY2017.json"
+    },
+    {
+      "cik": "0001598014",
+      "cy2017_rev_usd": 3599700000,
+      "entity_name": "IHS\u00a0MARKIT LTD.",
+      "sic": 7370,
+      "source_frame": "sec_Revenues_CY2017.json"
+    },
+    {
+      "cik": "0001597033",
+      "cy2017_rev_usd": 3598484000,
+      "entity_name": "Sabre Corporation",
+      "sic": 7370,
+      "source_frame": "sec_Revenues_CY2017.json"
+    },
+    {
+      "cik": "0001556148",
+      "cy2017_rev_usd": 3128200000,
+      "entity_name": "INFOR, INC.",
+      "sic": 7372,
+      "source_frame": "sec_SalesRevenueServicesNet_CY2017.json"
+    },
+    {
+      "cik": "0001087423",
+      "cy2017_rev_usd": 2920461000,
+      "entity_name": "RED HAT INC",
+      "sic": 7370,
+      "source_frame": "sec_Revenues_CY2017.json"
+    },
+    {
+      "cik": "0000877890",
+      "cy2017_rev_usd": 2824686000,
+      "entity_name": "CITRIX SYSTEMS INC",
+      "sic": 7372,
+      "source_frame": "sec_SalesRevenueNet_CY2017.json"
+    },
+    {
+      "cik": "0000883241",
+      "cy2017_rev_usd": 2724880000,
+      "entity_name": "SYNOPSYS, INC",
+      "sic": 7372,
+      "source_frame": "sec_Revenues_CY2017.json"
+    },
+    {
+      "cik": "0000849399",
+      "cy2017_rev_usd": 2559000000,
+      "entity_name": "Gen Digital Inc.",
+      "sic": 7372,
+      "source_frame": "sec_RevContract_CY2017.json"
+    },
+    {
+      "cik": "0001418091",
+      "cy2017_rev_usd": 2443299000,
+      "entity_name": "Twitter, Inc.",
+      "sic": 7370,
+      "source_frame": "sec_Revenues_CY2017.json"
+    },
+    {
+      "cik": "0001512673",
+      "cy2017_rev_usd": 2214253000,
+      "entity_name": "BLOCK, INC.",
+      "sic": 7372,
+      "source_frame": "sec_Revenues_CY2017.json"
+    },
+    {
+      "cik": "0000769397",
+      "cy2017_rev_usd": 2056600000,
+      "entity_name": "AUTODESK, INC.",
+      "sic": 7372,
+      "source_frame": "sec_SalesRevenueNet_CY2017.json"
+    },
+    {
+      "cik": "0000813672",
+      "cy2017_rev_usd": 1943032000,
+      "entity_name": "CADENCE DESIGN SYSTEMS, INC.",
+      "sic": 7372,
+      "source_frame": "sec_SalesRevenueNet_CY2017.json"
+    },
+    {
+      "cik": "0001002517",
+      "cy2017_rev_usd": 1939362000,
+      "entity_name": "NUANCE COMMUNICATIONS, INC.",
+      "sic": 7372,
+      "source_frame": "sec_SalesRevenueNet_CY2017.json"
+    }
+  ],
+  "s3_sec_two_sided_marketplaces_top15": [
+    {
+      "cik": "0000320193",
+      "conglomerate_sensitivity": false,
+      "cy2017_rev_usd": 229234000000,
+      "entity_name": "Apple Inc.",
+      "marketplace_surface": "App Store (iOS/macOS)",
+      "sic": 3571,
+      "slug": "apple"
+    },
+    {
+      "cik": "0001018724",
+      "conglomerate_sensitivity": false,
+      "cy2017_rev_usd": 177866000000,
+      "entity_name": "AMAZON.COM, INC.",
+      "marketplace_surface": "Amazon Marketplace / Twitch",
+      "sic": 5961,
+      "slug": "amazon"
+    },
+    {
+      "cik": "0001652044",
+      "conglomerate_sensitivity": true,
+      "cy2017_rev_usd": 110855000000,
+      "entity_name": "ALPHABET INC.",
+      "marketplace_surface": "Google Play / YouTube Partner Program",
+      "sic": 7370,
+      "slug": "alphabet"
+    },
+    {
+      "cik": "0001577552",
+      "conglomerate_sensitivity": false,
+      "cy2017_rev_usd": 39898000000,
+      "entity_name": "Alibaba Group Holding Limited",
+      "marketplace_surface": "Taobao / Tmall / AliExpress",
+      "sic": 0,
+      "slug": "alibaba"
+    },
+    {
+      "cik": "0001633917",
+      "conglomerate_sensitivity": false,
+      "cy2017_rev_usd": 13094000000,
+      "entity_name": "PayPal Holdings, Inc.",
+      "marketplace_surface": "PayPal Merchant Commerce Platform",
+      "sic": 7389,
+      "slug": "paypal"
+    },
+    {
+      "cik": "0001075531",
+      "conglomerate_sensitivity": false,
+      "cy2017_rev_usd": 12681082000,
+      "entity_name": "Booking Holdings Inc.",
+      "marketplace_surface": "Booking.com / Priceline Marketplace",
+      "sic": 7389,
+      "slug": "booking"
+    },
+    {
+      "cik": "0001324424",
+      "conglomerate_sensitivity": false,
+      "cy2017_rev_usd": 10060000000,
+      "entity_name": "Expedia Group, Inc.",
+      "marketplace_surface": "Expedia / Vrbo Marketplace",
+      "sic": 4700,
+      "slug": "expedia"
+    },
+    {
+      "cik": "0001065088",
+      "conglomerate_sensitivity": false,
+      "cy2017_rev_usd": 9927000000,
+      "entity_name": "eBay Inc.",
+      "marketplace_surface": "eBay Marketplace",
+      "sic": 7389,
+      "slug": "ebay"
+    },
+    {
+      "cik": "0000891103",
+      "conglomerate_sensitivity": false,
+      "cy2017_rev_usd": 3307239000,
+      "entity_name": "MATCH GROUP, INC.",
+      "marketplace_surface": "Match / Tinder Marketplace",
+      "sic": 5990,
+      "slug": "match_group"
+    },
+    {
+      "cik": "0001099590",
+      "conglomerate_sensitivity": false,
+      "cy2017_rev_usd": 1398095000,
+      "entity_name": "MercadoLibre, Inc.",
+      "marketplace_surface": "MercadoLibre Marketplace",
+      "sic": 7389,
+      "slug": "mercadolibre"
+    },
+    {
+      "cik": "0001617640",
+      "conglomerate_sensitivity": false,
+      "cy2017_rev_usd": 1076794000,
+      "entity_name": "ZILLOW GROUP, INC.",
+      "marketplace_surface": "Zillow Real-Estate Marketplace",
+      "sic": 7389,
+      "slug": "zillow"
+    },
+    {
+      "cik": "0001345016",
+      "conglomerate_sensitivity": false,
+      "cy2017_rev_usd": 850847000,
+      "entity_name": "YELP INC",
+      "marketplace_surface": "Yelp Local Business Platform",
+      "sic": 7200,
+      "slug": "yelp"
+    },
+    {
+      "cik": "0001594109",
+      "conglomerate_sensitivity": false,
+      "cy2017_rev_usd": 683067000,
+      "entity_name": "GRUBHUB INC.",
+      "marketplace_surface": "Grubhub Delivery Marketplace",
+      "sic": 7389,
+      "slug": "grubhub"
+    },
+    {
+      "cik": "0001594805",
+      "conglomerate_sensitivity": false,
+      "cy2017_rev_usd": 673304000,
+      "entity_name": "Shopify Inc.",
+      "marketplace_surface": "Shopify App Store / Merchant Platform",
+      "sic": 7372,
+      "slug": "shopify"
+    },
+    {
+      "cik": "0001370637",
+      "conglomerate_sensitivity": false,
+      "cy2017_rev_usd": 441231000,
+      "entity_name": "ETSY, INC.",
+      "marketplace_surface": "Etsy Creator Marketplace",
+      "sic": 7389,
+      "slug": "etsy"
+    }
+  ],
+  "schema": "t16-deterministic-roster-s1-s3/v1"
+}

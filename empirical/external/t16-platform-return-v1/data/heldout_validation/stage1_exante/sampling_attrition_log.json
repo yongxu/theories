@@ -1,0 +1,48 @@
+{
+  "distinct_primary_parents": 23,
+  "notes": [
+    "S1 roster_entities_total=26 is the deterministic deduplicated union of SO2017 single-commercial stewards (10) and SEC CY2017 SIC 7370/7372 top commercial API platforms (minus S2/S3 priority overlaps); Step 1D Option A symmetric re-audit of the 3 excluded public-SEC candidates (VMware 2023-12-11, SAP 2018-04-10, Microsoft Bing API 2023-02) confirmed 0/3 had verbatim <= t0 primary announcement bytes across SEC EDGAR (8-K/6-K Ex 99.1), official GitHub docs (MicrosoftDocs/bing-docs), and Wayback retries (503/timeout/bot-interstitial); details in rosters/s1_s3_option_a_audit.json.",
+    "S2 eliminated 2026-license outcome-conditioned filtering bias by scanning BOTH Part 1 (983 non-OSI/NOASSERTION/AGPL org repos -> 796 with root license files -> 195 flagged -> 25 commercial tightening candidates) AND Part 2 (all 2,748 remaining currently-OSI org repos -> 2,681 with root license files scanned with 0 REST errors, 100% of top 1,800 >= 7,635-star repos and 890/939 of 5,000-7,634-star tail, 49 tail repos skipped by 5 transient GraphQL timeouts, 18 without root license files -> 66 flagged -> 2 genuine commercial tightening shocks: fingerprintjs/fingerprintjs MIT->BSL-1.1 2023-07-26 and apex/up MIT->commercial-subscription 2020-10-07; plus 1 non-commercial transitive dependency shift future-architect/vuls GPL-3.0->AGPL-3.0). Both Part 2 commercial tightenings failed the deterministic <= 2017-12-31 Wayback >= 5,000 stars cutoff (Valve/fingerprintjs2 had 4,302 stars on 2017-11-06; apex/up had 4,057 stars on 2017-12-27; future-architect/vuls also had 4,581 stars on 2017-10-02). Combined S2 accounting: 3,477 scanned -> 27 matched -> 15 excluded below 2017-12-31 5,000-star proof -> 2 HashiCorp sibling deduped (vault, consul) -> 10 admitted primary S2 events (rosters/s2_license_commits_scan_osi_part2.json).",
+    "TRIG-3 scope sub-counts across the 10 admitted primary S2 events: non-OSI / source-available = 7 (S2_MONGODB_SSPL_2018, S2_COCKROACHDB_BSL_2019, S2_SENTRY_BSL_2019, S2_ELASTIC_SSPL_2021, S2_AKKA_BSL_2022, S2_HASHICORP_TERRAFORM_BSL_2023, S2_REDIS_RSAL_SSPL_2024) vs permissive-OSI-to-AGPL-3.0 = 3 (S2_GRAFANA_AGPL_2021, S2_MINIO_AGPL_2021, S2_TELEPORT_AGPL_2023); AGPL-3.0 events are retained per Step 1D with both sub-counts explicitly reported for sensitivity transparency.",
+    "S3 roster_entities_total=15 is top 15 SEC CY2017 two-sided digital app stores/marketplaces; Step 1D Option A symmetric re-audit of the 3 excluded public-SEC candidates (Shopify Checkout/Pricing, Zillow Bridge API, Yelp Fusion API) confirmed 0/3 had verbatim <= t0 primary announcement bytes (Shopify 2023-02-15 6-K Ex 99.1 is 22 days post-t0 and lacks quantitative rate/checkout.liquid terms; Zillow 2021-08-03 Wayback snapshot predates deprecation; Yelp Fusion GitHub has no pricing notice and Wayback returned 403/503); details in rosters/s1_s3_option_a_audit.json.",
+    "2 conglomerate_sensitivity events (Alphabet Google Play Billing 2020, Oracle Java SE Subscription 2018) are archived in events_index.json with conglomerate_sensitivity=true and strictly excluded from primary N. Stage 1 sample is now locked after Step 1D regardless of G0_OBS(i)."
+  ],
+  "roster_cutoff_utc": "2017-12-31T23:59:59Z",
+  "schema": "t16-sampling-attrition-log/v1",
+  "strata": {
+    "S1": {
+      "admitted_primary_events": 11,
+      "candidate_announcements_scanned": 19,
+      "excluded_730d_dedup": 0,
+      "excluded_conglomerate_sensitivity": 2,
+      "excluded_discovery_quarantine": 0,
+      "excluded_unverifiable_source": 3,
+      "exogenous_openings_logged": 0,
+      "roster_entities_total": 26,
+      "tightening_shocks_matched": 16
+    },
+    "S2": {
+      "admitted_primary_events": 10,
+      "candidate_announcements_scanned": 3477,
+      "excluded_730d_dedup": 2,
+      "excluded_conglomerate_sensitivity": 0,
+      "excluded_discovery_quarantine": 0,
+      "excluded_unverifiable_source": 15,
+      "exogenous_openings_logged": 21,
+      "roster_entities_total": 3731,
+      "tightening_shocks_matched": 27
+    },
+    "S3": {
+      "admitted_primary_events": 6,
+      "candidate_announcements_scanned": 11,
+      "excluded_730d_dedup": 0,
+      "excluded_conglomerate_sensitivity": 0,
+      "excluded_discovery_quarantine": 0,
+      "excluded_unverifiable_source": 3,
+      "exogenous_openings_logged": 0,
+      "roster_entities_total": 15,
+      "tightening_shocks_matched": 9
+    }
+  },
+  "total_admitted_primary_events": 27
+}

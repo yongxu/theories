@@ -1,0 +1,2101 @@
+{
+  "adjudicated_entries": [
+    {
+      "a_pre": {
+        "A0_pre_active_users": null,
+        "A0_pre_cogs_ratio": "606/4517",
+        "A0_pre_op_margin_bps": 4970,
+        "A0_pre_rev_2fy_cents": [
+          2763800000000,
+          4065300000000
+        ],
+        "A3_announced_price_delta": null
+      },
+      "block_b": {
+        "B1a_no_open_bulk_export": 1,
+        "B1b_workflow_contract_lock": 1,
+        "B1c_notice_days": 0,
+        "B2a_has_runnable_alt": 0,
+        "B2b_irrevocable_open_spec": 0,
+        "B2c_independent_dist_rail": 0,
+        "B3a_institutional_recourse": 0,
+        "B3b_internal_feedback_revocable": 1,
+        "B3c_cohort_rev_share": null
+      },
+      "coder_prior_familiarity": "FULL",
+      "event_id": "S1_META_GRAPH_API_2018",
+      "evidence_refs": [
+        "macro/fred_fedfunds_exact.json (2018-03=151/10000)",
+        "macro/fred_fedfunds_exact.json#2018-03",
+        "raw_snapshots/S1_META_GRAPH_API_2018/t0_announcement.html",
+        "rosters/sec_companyfacts/CIK0001326801_meta_facts.json",
+        "rosters/sec_companyfacts/CIK0001326801_meta_facts.json (us-gaap:Revenues:USD FY end=2016-12-31, filed=2018-02-01, accn=0001326801-18-000009)",
+        "rosters/sec_companyfacts/CIK0001326801_meta_facts.json (us-gaap:Revenues:USD FY end=2017-12-31, filed=2018-02-01, accn=0001326801-18-000009)",
+        "t0_announcement.html: Events/Groups/Pages API restrictions effective Apr 4, 2018 (0d); cites mass profile scraping; 87M refers to affected subset not total MAU"
+      ],
+      "pre_cohort_availability": {
+        "has_public_u_pre": false,
+        "pre_baseline_trackable_rate": null,
+        "u_pre_size": null
+      },
+      "rivals": {
+        "R1a_high_conc": 1,
+        "R1b_fedfunds_prev_month": "151/10000",
+        "R1b_fin_pressure": 0,
+        "R2a_subsidy_unwind": 0,
+        "R2b_infra_cost_shock": 1,
+        "R2c_lifecycle_mature": 1
+      }
+    },
+    {
+      "a_pre": {
+        "A0_pre_active_users": null,
+        "A0_pre_cogs_ratio": "861242/2443299",
+        "A0_pre_op_margin_bps": 159,
+        "A0_pre_rev_2fy_cents": [
+          252961900000,
+          244329900000
+        ],
+        "A3_announced_price_delta": null
+      },
+      "block_b": {
+        "B1a_no_open_bulk_export": 1,
+        "B1b_workflow_contract_lock": 1,
+        "B1c_notice_days": 48,
+        "B2a_has_runnable_alt": 0,
+        "B2b_irrevocable_open_spec": 0,
+        "B2c_independent_dist_rail": 0,
+        "B3a_institutional_recourse": 0,
+        "B3b_internal_feedback_revocable": 1,
+        "B3c_cohort_rev_share": null
+      },
+      "coder_prior_familiarity": "PARTIAL",
+      "event_id": "S1_TWITTER_STREAMS_2018",
+      "evidence_refs": [
+        "macro/fred_fedfunds_exact.json (2018-06=91/5000)",
+        "macro/fred_fedfunds_exact.json#2018-06",
+        "raw_snapshots/S1_TWITTER_STREAMS_2018/t0_announcement.html",
+        "rosters/sec_companyfacts/CIK0001418091_twitter_facts.json",
+        "rosters/sec_companyfacts/CIK0001418091_twitter_facts.json (us-gaap:Revenues:USD FY end=2016-12-31, filed=2018-02-23, accn=0001564590-18-003046)",
+        "rosters/sec_companyfacts/CIK0001418091_twitter_facts.json (us-gaap:Revenues:USD FY end=2017-12-31, filed=2018-02-23, accn=0001564590-18-003046)",
+        "t0_announcement.html: announced 2018-07-24, POST rate limits effective 2018-09-10 (48d); cites 143,000 abusive/spam apps; API since 2006"
+      ],
+      "pre_cohort_availability": {
+        "has_public_u_pre": false,
+        "pre_baseline_trackable_rate": null,
+        "u_pre_size": null
+      },
+      "rivals": {
+        "R1a_high_conc": 1,
+        "R1b_fedfunds_prev_month": "91/5000",
+        "R1b_fin_pressure": 0,
+        "R2a_subsidy_unwind": 1,
+        "R2b_infra_cost_shock": 1,
+        "R2c_lifecycle_mature": 1
+      }
+    },
+    {
+      "a_pre": {
+        "A0_pre_active_users": null,
+        "A0_pre_cogs_ratio": null,
+        "A0_pre_op_margin_bps": 2651,
+        "A0_pre_rev_2fy_cents": [
+          701700000000,
+          750000000000
+        ],
+        "A3_announced_price_delta": null
+      },
+      "block_b": {
+        "B1a_no_open_bulk_export": 1,
+        "B1b_workflow_contract_lock": 1,
+        "B1c_notice_days": 0,
+        "B2a_has_runnable_alt": 0,
+        "B2b_irrevocable_open_spec": 0,
+        "B2c_independent_dist_rail": 0,
+        "B3a_institutional_recourse": 0,
+        "B3b_internal_feedback_revocable": 1,
+        "B3c_cohort_rev_share": "LOW"
+      },
+      "coder_prior_familiarity": "FULL",
+      "event_id": "S1_ACTV_WC3_CUSTOM_2020",
+      "evidence_refs": [
+        "macro/fred_fedfunds_exact.json (2019-12=31/2000)",
+        "macro/fred_fedfunds_exact.json#2019-12",
+        "raw_snapshots/S1_ACTV_WC3_CUSTOM_2020/t0_policy.html",
+        "rosters/sec_companyfacts/CIK0000718877_activision_blizzard_facts.json",
+        "rosters/sec_companyfacts/CIK0000718877_activision_blizzard_facts.json (us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax:USD FY end=2017-12-31, filed=2019-02-28, accn=0001047469-19-000788)",
+        "rosters/sec_companyfacts/CIK0000718877_activision_blizzard_facts.json (us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax:USD FY end=2018-12-31, filed=2019-02-28, accn=0001047469-19-000788)",
+        "t0_policy.html: Last Updated Jan 21, 2020 (in effect at t0=2020-01-28, 0d); exclusive IP assignment to Blizzard, non-profit custom games"
+      ],
+      "pre_cohort_availability": {
+        "has_public_u_pre": false,
+        "pre_baseline_trackable_rate": null,
+        "u_pre_size": null
+      },
+      "rivals": {
+        "R1a_high_conc": 0,
+        "R1b_fedfunds_prev_month": "31/2000",
+        "R1b_fin_pressure": 0,
+        "R2a_subsidy_unwind": 0,
+        "R2b_infra_cost_shock": 0,
+        "R2c_lifecycle_mature": 1
+      }
+    },
+    {
+      "a_pre": {
+        "A0_pre_active_users": 645000,
+        "A0_pre_cogs_ratio": "3249/32743",
+        "A0_pre_op_margin_bps": 1048,
+        "A0_pre_rev_2fy_cents": [
+          256980000000,
+          327430000000
+        ],
+        "A3_announced_price_delta": null
+      },
+      "block_b": {
+        "B1a_no_open_bulk_export": 0,
+        "B1b_workflow_contract_lock": 1,
+        "B1c_notice_days": 15,
+        "B2a_has_runnable_alt": 0,
+        "B2b_irrevocable_open_spec": 0,
+        "B2c_independent_dist_rail": 1,
+        "B3a_institutional_recourse": 0,
+        "B3b_internal_feedback_revocable": 1,
+        "B3c_cohort_rev_share": "LOW"
+      },
+      "coder_prior_familiarity": "PARTIAL",
+      "event_id": "S1_AUTODESK_FUSION360_2020",
+      "evidence_refs": [
+        "macro/fred_fedfunds_exact.json (2020-08=1/1000)",
+        "macro/fred_fedfunds_exact.json#2020-08",
+        "raw_snapshots/S1_AUTODESK_FUSION360_2020/t0_announcement.html",
+        "rosters/sec_companyfacts/CIK0000769397_autodesk_facts.json",
+        "rosters/sec_companyfacts/CIK0000769397_autodesk_facts.json (us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax:USD FY end=2019-01-31, filed=2020-03-19, accn=0000769397-20-000013)",
+        "rosters/sec_companyfacts/CIK0000769397_autodesk_facts.json (us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax:USD FY end=2020-01-31, filed=2020-03-19, accn=0000769397-20-000013)",
+        "t0_announcement.html: 645,000 monthly active users; export deadline 2020-10-01 from 2020-09-16 (15d); 7 years since launch; FY19 OI=-$25M"
+      ],
+      "pre_cohort_availability": {
+        "has_public_u_pre": false,
+        "pre_baseline_trackable_rate": null,
+        "u_pre_size": null
+      },
+      "rivals": {
+        "R1a_high_conc": 1,
+        "R1b_fedfunds_prev_month": "1/1000",
+        "R1b_fin_pressure": 0,
+        "R2a_subsidy_unwind": 1,
+        "R2b_infra_cost_shock": 0,
+        "R2c_lifecycle_mature": 1
+      }
+    },
+    {
+      "a_pre": {
+        "A0_pre_active_users": null,
+        "A0_pre_cogs_ratio": "40659/77147",
+        "A0_pre_op_margin_bps": null,
+        "A0_pre_rev_2fy_cents": [
+          7959100000000,
+          7714700000000
+        ],
+        "A3_announced_price_delta": null
+      },
+      "block_b": {
+        "B1a_no_open_bulk_export": 0,
+        "B1b_workflow_contract_lock": 0,
+        "B1c_notice_days": 388,
+        "B2a_has_runnable_alt": 1,
+        "B2b_irrevocable_open_spec": 1,
+        "B2c_independent_dist_rail": 1,
+        "B3a_institutional_recourse": 1,
+        "B3b_internal_feedback_revocable": 1,
+        "B3c_cohort_rev_share": "LOW"
+      },
+      "coder_prior_familiarity": "FULL",
+      "event_id": "S1_REDHAT_CENTOS8_2020",
+      "evidence_refs": [
+        "macro/fred_fedfunds_exact.json (2020-11=9/10000)",
+        "macro/fred_fedfunds_exact.json#2020-11",
+        "raw_snapshots/S1_REDHAT_CENTOS8_2020/t0_announcement.html",
+        "rosters/sec_companyfacts/CIK0000051143_ibm_facts.json",
+        "rosters/sec_companyfacts/CIK0000051143_ibm_facts.json (us-gaap:Revenues:USD FY end=2018-12-31, filed=2020-02-25, accn=0001558370-20-001334)",
+        "rosters/sec_companyfacts/CIK0000051143_ibm_facts.json (us-gaap:Revenues:USD FY end=2019-12-31, filed=2020-02-25, accn=0001558370-20-001334)",
+        "t0_announcement.html: 2020-12-08 to 2021-12-31 CentOS Stream shift (388d); IBM acquired Red Hat Jul 2019 (<=24m M&A)"
+      ],
+      "pre_cohort_availability": {
+        "has_public_u_pre": false,
+        "pre_baseline_trackable_rate": null,
+        "u_pre_size": null
+      },
+      "rivals": {
+        "R1a_high_conc": 1,
+        "R1b_fedfunds_prev_month": "9/10000",
+        "R1b_fin_pressure": 1,
+        "R2a_subsidy_unwind": 1,
+        "R2b_infra_cost_shock": 0,
+        "R2c_lifecycle_mature": 1
+      }
+    },
+    {
+      "a_pre": {
+        "A0_pre_active_users": null,
+        "A0_pre_cogs_ratio": "6529/21011",
+        "A0_pre_op_margin_bps": 4159,
+        "A0_pre_rev_2fy_cents": [
+          14301500000000,
+          16808800000000
+        ],
+        "A3_announced_price_delta": "FREE_TO_PAID"
+      },
+      "block_b": {
+        "B1a_no_open_bulk_export": 0,
+        "B1b_workflow_contract_lock": 0,
+        "B1c_notice_days": 19,
+        "B2a_has_runnable_alt": 1,
+        "B2b_irrevocable_open_spec": 1,
+        "B2c_independent_dist_rail": 1,
+        "B3a_institutional_recourse": 1,
+        "B3b_internal_feedback_revocable": 1,
+        "B3c_cohort_rev_share": "LOW"
+      },
+      "coder_prior_familiarity": "FULL",
+      "event_id": "S1_MSFT_DOTNET_HOTRELOAD_2021",
+      "evidence_refs": [
+        "macro/fred_fedfunds_exact.json (2021-09=1/1250)",
+        "macro/fred_fedfunds_exact.json#2021-09",
+        "raw_snapshots/S1_MSFT_DOTNET_HOTRELOAD_2021/t0_announcement.html",
+        "rosters/sec_companyfacts/CIK0000789019_microsoft_facts.json",
+        "rosters/sec_companyfacts/CIK0000789019_microsoft_facts.json (us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax:USD FY end=2020-06-30, filed=2021-07-29, accn=0001564590-21-039151)",
+        "rosters/sec_companyfacts/CIK0000789019_microsoft_facts.json (us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax:USD FY end=2021-06-30, filed=2021-07-29, accn=0001564590-21-039151)",
+        "t0_announcement.html: 2021-10-20 to VS2022 GA 2021-11-08 (19d); Hot Reload CLI restricted to VS2022; .NET Foundation independent board (<=1/3 MSFT); Hot Reload announced May 2021 (<7y)"
+      ],
+      "pre_cohort_availability": {
+        "has_public_u_pre": false,
+        "pre_baseline_trackable_rate": null,
+        "u_pre_size": null
+      },
+      "rivals": {
+        "R1a_high_conc": 1,
+        "R1b_fedfunds_prev_month": "1/1250",
+        "R1b_fin_pressure": 0,
+        "R2a_subsidy_unwind": 1,
+        "R2b_infra_cost_shock": 0,
+        "R2c_lifecycle_mature": 0
+      }
+    },
+    {
+      "a_pre": {
+        "A0_pre_active_users": null,
+        "A0_pre_cogs_ratio": "3513/13246",
+        "A0_pre_op_margin_bps": 207,
+        "A0_pre_rev_2fy_cents": [
+          2125200000000,
+          2649200000000
+        ],
+        "A3_announced_price_delta": "35/32"
+      },
+      "block_b": {
+        "B1a_no_open_bulk_export": 1,
+        "B1b_workflow_contract_lock": 1,
+        "B1c_notice_days": 45,
+        "B2a_has_runnable_alt": 1,
+        "B2b_irrevocable_open_spec": 0,
+        "B2c_independent_dist_rail": 1,
+        "B3a_institutional_recourse": 0,
+        "B3b_internal_feedback_revocable": 1,
+        "B3c_cohort_rev_share": "LOW"
+      },
+      "coder_prior_familiarity": "PARTIAL",
+      "event_id": "S1_SALESFORCE_SLACK_90D_2022",
+      "evidence_refs": [
+        "macro/fred_fedfunds_exact.json (2022-06=121/10000)",
+        "macro/fred_fedfunds_exact.json#2022-06",
+        "raw_snapshots/S1_SALESFORCE_SLACK_90D_2022/t0_announcement.html",
+        "rosters/sec_companyfacts/CIK0001108524_salesforce_facts.json",
+        "rosters/sec_companyfacts/CIK0001108524_salesforce_facts.json (us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax:USD FY end=2021-01-31, filed=2022-03-11, accn=0001108524-22-000013)",
+        "rosters/sec_companyfacts/CIK0001108524_salesforce_facts.json (us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax:USD FY end=2022-01-31, filed=2022-03-11, accn=0001108524-22-000013)",
+        "t0_announcement.html: 2022-07-18 to 2022-09-01 (45d); Pro monthly $8->$8.75 (35/32); Free 90-day limit; launched 2014 (8y); Salesforce acquired Slack Jul 2021 (<=24m M&A)"
+      ],
+      "pre_cohort_availability": {
+        "has_public_u_pre": false,
+        "pre_baseline_trackable_rate": null,
+        "u_pre_size": null
+      },
+      "rivals": {
+        "R1a_high_conc": 1,
+        "R1b_fedfunds_prev_month": "121/10000",
+        "R1b_fin_pressure": 1,
+        "R2a_subsidy_unwind": 0,
+        "R2b_infra_cost_shock": 0,
+        "R2c_lifecycle_mature": 1
+      }
+    },
+    {
+      "a_pre": {
+        "A0_pre_active_users": null,
+        "A0_pre_cogs_ratio": "3513/13246",
+        "A0_pre_op_margin_bps": 207,
+        "A0_pre_rev_2fy_cents": [
+          2125200000000,
+          2649200000000
+        ],
+        "A3_announced_price_delta": "FREE_TO_PAID"
+      },
+      "block_b": {
+        "B1a_no_open_bulk_export": 0,
+        "B1b_workflow_contract_lock": 0,
+        "B1c_notice_days": 95,
+        "B2a_has_runnable_alt": 1,
+        "B2b_irrevocable_open_spec": 0,
+        "B2c_independent_dist_rail": 1,
+        "B3a_institutional_recourse": 0,
+        "B3b_internal_feedback_revocable": 1,
+        "B3c_cohort_rev_share": "LOW"
+      },
+      "coder_prior_familiarity": "FULL",
+      "event_id": "S1_SALESFORCE_HEROKU_FREE_2022",
+      "evidence_refs": [
+        "macro/fred_fedfunds_exact.json (2022-07=21/1250)",
+        "macro/fred_fedfunds_exact.json#2022-07",
+        "raw_snapshots/S1_SALESFORCE_HEROKU_FREE_2022/t0_announcement.html",
+        "rosters/sec_companyfacts/CIK0001108524_salesforce_facts.json",
+        "rosters/sec_companyfacts/CIK0001108524_salesforce_facts.json (us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax:USD FY end=2021-01-31, filed=2022-03-11, accn=0001108524-22-000013)",
+        "rosters/sec_companyfacts/CIK0001108524_salesforce_facts.json (us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax:USD FY end=2022-01-31, filed=2022-03-11, accn=0001108524-22-000013)",
+        "t0_announcement.html: 2022-08-25 to free plan shutdown 2022-11-28 (95d; inactive deletion Oct 26, 62d); cites extraordinary fraud/abuse effort; OCI/Buildpacks open export"
+      ],
+      "pre_cohort_availability": {
+        "has_public_u_pre": false,
+        "pre_baseline_trackable_rate": null,
+        "u_pre_size": null
+      },
+      "rivals": {
+        "R1a_high_conc": 0,
+        "R1b_fedfunds_prev_month": "21/1250",
+        "R1b_fin_pressure": 1,
+        "R2a_subsidy_unwind": 0,
+        "R2b_infra_cost_shock": 1,
+        "R2c_lifecycle_mature": 1
+      }
+    },
+    {
+      "a_pre": {
+        "A0_pre_active_users": null,
+        "A0_pre_cogs_ratio": "299585/846247",
+        "A0_pre_op_margin_bps": -970,
+        "A0_pre_rev_2fy_cents": [
+          371634900000,
+          507748200000
+        ],
+        "A3_announced_price_delta": "FREE_TO_PAID"
+      },
+      "block_b": {
+        "B1a_no_open_bulk_export": 1,
+        "B1b_workflow_contract_lock": 1,
+        "B1c_notice_days": 0,
+        "B2a_has_runnable_alt": 0,
+        "B2b_irrevocable_open_spec": 0,
+        "B2c_independent_dist_rail": 0,
+        "B3a_institutional_recourse": 0,
+        "B3b_internal_feedback_revocable": 1,
+        "B3c_cohort_rev_share": null
+      },
+      "coder_prior_familiarity": "FULL",
+      "event_id": "S1_TWITTER_PAID_API_2023",
+      "evidence_refs": [
+        "macro/fred_fedfunds_exact.json (2023-01=433/10000)",
+        "macro/fred_fedfunds_exact.json#2023-01",
+        "raw_snapshots/S1_TWITTER_PAID_API_2023/t0_api_docs.html",
+        "rosters/sec_companyfacts/CIK0001418091_twitter_facts.json",
+        "rosters/sec_companyfacts/CIK0001418091_twitter_facts.json (us-gaap:Revenues:USD FY end=2020-12-31, filed=2022-02-16, accn=0001418091-22-000029)",
+        "rosters/sec_companyfacts/CIK0001418091_twitter_facts.json (us-gaap:Revenues:USD FY end=2021-12-31, filed=2022-02-16, accn=0001418091-22-000029)",
+        "t0_api_docs.html: pre-change v2 docs snapshot 2023-02-02; Oct 2022 LBO (<=24m); FY21 OI=-$492.7M; FEDFUNDS 433/10000 >= 3/100"
+      ],
+      "pre_cohort_availability": {
+        "has_public_u_pre": false,
+        "pre_baseline_trackable_rate": null,
+        "u_pre_size": null
+      },
+      "rivals": {
+        "R1a_high_conc": 1,
+        "R1b_fedfunds_prev_month": "433/10000",
+        "R1b_fin_pressure": 1,
+        "R2a_subsidy_unwind": 1,
+        "R2b_infra_cost_shock": 0,
+        "R2c_lifecycle_mature": 1
+      }
+    },
+    {
+      "a_pre": {
+        "A0_pre_active_users": null,
+        "A0_pre_cogs_ratio": "13921/30265",
+        "A0_pre_op_margin_bps": null,
+        "A0_pre_rev_2fy_cents": [
+          5735000000000,
+          6053000000000
+        ],
+        "A3_announced_price_delta": null
+      },
+      "block_b": {
+        "B1a_no_open_bulk_export": 0,
+        "B1b_workflow_contract_lock": 0,
+        "B1c_notice_days": 0,
+        "B2a_has_runnable_alt": 1,
+        "B2b_irrevocable_open_spec": 1,
+        "B2c_independent_dist_rail": 1,
+        "B3a_institutional_recourse": 1,
+        "B3b_internal_feedback_revocable": 1,
+        "B3c_cohort_rev_share": "LOW"
+      },
+      "coder_prior_familiarity": "FULL",
+      "event_id": "S1_REDHAT_RHEL_SRC_2023",
+      "evidence_refs": [
+        "macro/fred_fedfunds_exact.json (2023-05=253/5000)",
+        "macro/fred_fedfunds_exact.json#2023-05",
+        "raw_snapshots/S1_REDHAT_RHEL_SRC_2023/t0_announcement.html",
+        "rosters/sec_companyfacts/CIK0000051143_ibm_facts.json",
+        "rosters/sec_companyfacts/CIK0000051143_ibm_facts.json (us-gaap:Revenues:USD FY end=2021-12-31, filed=2023-02-28, accn=0001558370-23-002376)",
+        "rosters/sec_companyfacts/CIK0000051143_ibm_facts.json (us-gaap:Revenues:USD FY end=2022-12-31, filed=2023-02-28, accn=0001558370-23-002376)",
+        "t0_announcement.html: 2023-06-21 immediate shift to CentOS Stream as sole public RHEL-related source repo; AlmaLinux/Rocky/Oracle multi-homing in production"
+      ],
+      "pre_cohort_availability": {
+        "has_public_u_pre": false,
+        "pre_baseline_trackable_rate": null,
+        "u_pre_size": null
+      },
+      "rivals": {
+        "R1a_high_conc": 1,
+        "R1b_fedfunds_prev_month": "253/5000",
+        "R1b_fin_pressure": 0,
+        "R2a_subsidy_unwind": 1,
+        "R2b_infra_cost_shock": 0,
+        "R2c_lifecycle_mature": 1
+      }
+    },
+    {
+      "a_pre": {
+        "A0_pre_active_users": null,
+        "A0_pre_cogs_ratio": "2354/19409",
+        "A0_pre_op_margin_bps": 3426,
+        "A0_pre_rev_2fy_cents": [
+          1760600000000,
+          1940900000000
+        ],
+        "A3_announced_price_delta": null
+      },
+      "block_b": {
+        "B1a_no_open_bulk_export": 1,
+        "B1b_workflow_contract_lock": 1,
+        "B1c_notice_days": 0,
+        "B2a_has_runnable_alt": 0,
+        "B2b_irrevocable_open_spec": 0,
+        "B2c_independent_dist_rail": 1,
+        "B3a_institutional_recourse": 0,
+        "B3b_internal_feedback_revocable": 1,
+        "B3c_cohort_rev_share": null
+      },
+      "coder_prior_familiarity": "FULL",
+      "event_id": "S1_ADOBE_TOS_2024",
+      "evidence_refs": [
+        "macro/fred_fedfunds_exact.json (2024-05=533/10000)",
+        "macro/fred_fedfunds_exact.json#2024-05",
+        "raw_snapshots/S1_ADOBE_TOS_2024/t0_terms.html",
+        "rosters/sec_companyfacts/CIK0000796343_adobe_facts.json",
+        "rosters/sec_companyfacts/CIK0000796343_adobe_facts.json (us-gaap:Revenues:USD FY end=2022-12-02, filed=2024-01-17, accn=0000796343-24-000006)",
+        "rosters/sec_companyfacts/CIK0000796343_adobe_facts.json (us-gaap:Revenues:USD FY end=2023-12-01, filed=2024-01-17, accn=0000796343-24-000006)",
+        "t0_terms.html: Effective Feb 17, 2024 (in effect at t0=2024-06-01, 0d); Sec 2.2/4.2 automated ML content access & license; Sec 14.2 no class actions"
+      ],
+      "pre_cohort_availability": {
+        "has_public_u_pre": false,
+        "pre_baseline_trackable_rate": null,
+        "u_pre_size": null
+      },
+      "rivals": {
+        "R1a_high_conc": 1,
+        "R1b_fedfunds_prev_month": "533/10000",
+        "R1b_fin_pressure": 0,
+        "R2a_subsidy_unwind": 0,
+        "R2b_infra_cost_shock": 0,
+        "R2c_lifecycle_mature": 1
+      }
+    },
+    {
+      "a_pre": {
+        "A0_pre_active_users": null,
+        "A0_pre_cogs_ratio": "42859/154519",
+        "A0_pre_op_margin_bps": -6295,
+        "A0_pre_rev_2fy_cents": [
+          10135800000,
+          15451900000
+        ],
+        "A3_announced_price_delta": null
+      },
+      "block_b": {
+        "B1a_no_open_bulk_export": 0,
+        "B1b_workflow_contract_lock": 0,
+        "B1c_notice_days": 0,
+        "B2a_has_runnable_alt": 1,
+        "B2b_irrevocable_open_spec": 1,
+        "B2c_independent_dist_rail": 1,
+        "B3a_institutional_recourse": 1,
+        "B3b_internal_feedback_revocable": 1,
+        "B3c_cohort_rev_share": "HIGH"
+      },
+      "coder_prior_familiarity": "FULL",
+      "event_id": "S2_MONGODB_SSPL_2018",
+      "evidence_refs": [
+        "macro/fred_fedfunds_exact.json (2018-09=39/2000)",
+        "macro/fred_fedfunds_exact.json#2018-09",
+        "raw_snapshots/S2_MONGODB_SSPL_2018/pre_2018_stars_proof.json",
+        "raw_snapshots/S2_MONGODB_SSPL_2018/pre_t0_contributors_u_pre.json",
+        "raw_snapshots/S2_MONGODB_SSPL_2018/pre_t0_contributors_u_pre.json (unique_nonbot_authors_count=61)",
+        "raw_snapshots/S2_MONGODB_SSPL_2018/t0_license_commit.json",
+        "rosters/sec_companyfacts/CIK0001441816_mongodb_facts.json",
+        "rosters/sec_companyfacts/CIK0001441816_mongodb_facts.json (us-gaap:SalesRevenueNet:USD FY end=2017-01-31, filed=2018-03-30, accn=0001441816-18-000028)",
+        "rosters/sec_companyfacts/CIK0001441816_mongodb_facts.json (us-gaap:SalesRevenueNet:USD FY end=2018-01-31, filed=2018-03-30, accn=0001441816-18-000028)",
+        "t0_license_commit.json: AGPLv3 -> SSPL effective on commit 2018-10-16 (0d); IPO Oct 2017 (<=18m) & FY18 OI=-$97.3M; Percona Server for MongoDB pre-t0"
+      ],
+      "pre_cohort_availability": {
+        "has_public_u_pre": true,
+        "pre_baseline_trackable_rate": "1/1",
+        "u_pre_size": 61
+      },
+      "rivals": {
+        "R1a_high_conc": 1,
+        "R1b_fedfunds_prev_month": "39/2000",
+        "R1b_fin_pressure": 1,
+        "R2a_subsidy_unwind": 1,
+        "R2b_infra_cost_shock": 0,
+        "R2c_lifecycle_mature": 1
+      }
+    },
+    {
+      "a_pre": {
+        "A0_pre_active_users": null,
+        "A0_pre_cogs_ratio": null,
+        "A0_pre_op_margin_bps": null,
+        "A0_pre_rev_2fy_cents": [
+          null,
+          null
+        ],
+        "A3_announced_price_delta": null
+      },
+      "block_b": {
+        "B1a_no_open_bulk_export": 0,
+        "B1b_workflow_contract_lock": 0,
+        "B1c_notice_days": 0,
+        "B2a_has_runnable_alt": 1,
+        "B2b_irrevocable_open_spec": 1,
+        "B2c_independent_dist_rail": 1,
+        "B3a_institutional_recourse": 0,
+        "B3b_internal_feedback_revocable": 1,
+        "B3c_cohort_rev_share": null
+      },
+      "coder_prior_familiarity": "PARTIAL",
+      "event_id": "S2_COCKROACHDB_BSL_2019",
+      "evidence_refs": [
+        "macro/fred_fedfunds_exact.json (2019-05=239/10000)",
+        "macro/fred_fedfunds_exact.json#2019-05",
+        "raw_snapshots/S2_COCKROACHDB_BSL_2019/pre_2018_stars_proof.json",
+        "raw_snapshots/S2_COCKROACHDB_BSL_2019/pre_t0_contributors_u_pre.json",
+        "raw_snapshots/S2_COCKROACHDB_BSL_2019/pre_t0_contributors_u_pre.json (unique_nonbot_authors_count=32)",
+        "raw_snapshots/S2_COCKROACHDB_BSL_2019/t0_license_commit.json",
+        "t0_license_commit.json: Apache 2.0/CCL -> BSL 1.1 (Change Date 2022-10-01) effective on commit 2019-06-04 (0d); GA May 2017 (<7y); private entity no SEC COGS/OI"
+      ],
+      "pre_cohort_availability": {
+        "has_public_u_pre": true,
+        "pre_baseline_trackable_rate": "1/1",
+        "u_pre_size": 32
+      },
+      "rivals": {
+        "R1a_high_conc": 0,
+        "R1b_fedfunds_prev_month": "239/10000",
+        "R1b_fin_pressure": 0,
+        "R2a_subsidy_unwind": 0,
+        "R2b_infra_cost_shock": 0,
+        "R2c_lifecycle_mature": 0
+      }
+    },
+    {
+      "a_pre": {
+        "A0_pre_active_users": null,
+        "A0_pre_cogs_ratio": null,
+        "A0_pre_op_margin_bps": null,
+        "A0_pre_rev_2fy_cents": [
+          null,
+          null
+        ],
+        "A3_announced_price_delta": null
+      },
+      "block_b": {
+        "B1a_no_open_bulk_export": 0,
+        "B1b_workflow_contract_lock": 0,
+        "B1c_notice_days": 0,
+        "B2a_has_runnable_alt": 1,
+        "B2b_irrevocable_open_spec": 1,
+        "B2c_independent_dist_rail": 1,
+        "B3a_institutional_recourse": 0,
+        "B3b_internal_feedback_revocable": 1,
+        "B3c_cohort_rev_share": null
+      },
+      "coder_prior_familiarity": "PARTIAL",
+      "event_id": "S2_SENTRY_BSL_2019",
+      "evidence_refs": [
+        "macro/fred_fedfunds_exact.json (2019-10=183/10000)",
+        "macro/fred_fedfunds_exact.json#2019-10",
+        "raw_snapshots/S2_SENTRY_BSL_2019/pre_2018_stars_proof.json",
+        "raw_snapshots/S2_SENTRY_BSL_2019/pre_t0_contributors_u_pre.json",
+        "raw_snapshots/S2_SENTRY_BSL_2019/pre_t0_contributors_u_pre.json (unique_nonbot_authors_count=34)",
+        "raw_snapshots/S2_SENTRY_BSL_2019/t0_license_commit.json",
+        "t0_license_commit.json: BSD-3 -> BSL 1.1 (Change Date 2022-09-15) effective on commit 2019-11-06 (0d); private entity no SEC COGS/OI"
+      ],
+      "pre_cohort_availability": {
+        "has_public_u_pre": true,
+        "pre_baseline_trackable_rate": "1/1",
+        "u_pre_size": 34
+      },
+      "rivals": {
+        "R1a_high_conc": 0,
+        "R1b_fedfunds_prev_month": "183/10000",
+        "R1b_fin_pressure": 0,
+        "R2a_subsidy_unwind": 0,
+        "R2b_infra_cost_shock": 0,
+        "R2c_lifecycle_mature": 1
+      }
+    },
+    {
+      "a_pre": {
+        "A0_pre_active_users": null,
+        "A0_pre_cogs_ratio": "12269/42762",
+        "A0_pre_op_margin_bps": -4001,
+        "A0_pre_rev_2fy_cents": [
+          27165300000,
+          42762000000
+        ],
+        "A3_announced_price_delta": null
+      },
+      "block_b": {
+        "B1a_no_open_bulk_export": 0,
+        "B1b_workflow_contract_lock": 0,
+        "B1c_notice_days": 0,
+        "B2a_has_runnable_alt": 1,
+        "B2b_irrevocable_open_spec": 1,
+        "B2c_independent_dist_rail": 1,
+        "B3a_institutional_recourse": 1,
+        "B3b_internal_feedback_revocable": 1,
+        "B3c_cohort_rev_share": "HIGH"
+      },
+      "coder_prior_familiarity": "FULL",
+      "event_id": "S2_ELASTIC_SSPL_2021",
+      "evidence_refs": [
+        "macro/fred_fedfunds_exact.json (2021-01=9/10000)",
+        "macro/fred_fedfunds_exact.json#2021-01",
+        "raw_snapshots/S2_ELASTIC_SSPL_2021/pre_2018_stars_proof.json",
+        "raw_snapshots/S2_ELASTIC_SSPL_2021/pre_t0_contributors_u_pre.json",
+        "raw_snapshots/S2_ELASTIC_SSPL_2021/pre_t0_contributors_u_pre.json (unique_nonbot_authors_count=62)",
+        "raw_snapshots/S2_ELASTIC_SSPL_2021/t0_license_commit.json",
+        "rosters/sec_companyfacts/CIK0001707753_elastic_facts.json",
+        "rosters/sec_companyfacts/CIK0001707753_elastic_facts.json (us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax:USD FY end=2019-04-30, filed=2020-06-26, accn=0001628280-20-009982)",
+        "rosters/sec_companyfacts/CIK0001707753_elastic_facts.json (us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax:USD FY end=2020-04-30, filed=2020-06-26, accn=0001628280-20-009982)",
+        "t0_license_commit.json: Apache 2.0 -> dual SSPL+Elastic 2.0 on commit 2021-02-03 (0d); AWS Open Distro / Amazon ES in production pre-t0; FY20 OI=-$171.1M"
+      ],
+      "pre_cohort_availability": {
+        "has_public_u_pre": true,
+        "pre_baseline_trackable_rate": "1/1",
+        "u_pre_size": 62
+      },
+      "rivals": {
+        "R1a_high_conc": 1,
+        "R1b_fedfunds_prev_month": "9/10000",
+        "R1b_fin_pressure": 0,
+        "R2a_subsidy_unwind": 1,
+        "R2b_infra_cost_shock": 0,
+        "R2c_lifecycle_mature": 1
+      }
+    },
+    {
+      "a_pre": {
+        "A0_pre_active_users": null,
+        "A0_pre_cogs_ratio": null,
+        "A0_pre_op_margin_bps": null,
+        "A0_pre_rev_2fy_cents": [
+          null,
+          null
+        ],
+        "A3_announced_price_delta": null
+      },
+      "block_b": {
+        "B1a_no_open_bulk_export": 0,
+        "B1b_workflow_contract_lock": 0,
+        "B1c_notice_days": 0,
+        "B2a_has_runnable_alt": 1,
+        "B2b_irrevocable_open_spec": 1,
+        "B2c_independent_dist_rail": 1,
+        "B3a_institutional_recourse": 1,
+        "B3b_internal_feedback_revocable": 1,
+        "B3c_cohort_rev_share": null
+      },
+      "coder_prior_familiarity": "PARTIAL",
+      "event_id": "S2_GRAFANA_AGPL_2021",
+      "evidence_refs": [
+        "macro/fred_fedfunds_exact.json (2021-03=7/10000)",
+        "macro/fred_fedfunds_exact.json#2021-03",
+        "raw_snapshots/S2_GRAFANA_AGPL_2021/pre_2018_stars_proof.json",
+        "raw_snapshots/S2_GRAFANA_AGPL_2021/pre_t0_contributors_u_pre.json",
+        "raw_snapshots/S2_GRAFANA_AGPL_2021/pre_t0_contributors_u_pre.json (unique_nonbot_authors_count=64)",
+        "raw_snapshots/S2_GRAFANA_AGPL_2021/t0_license_commit.json",
+        "raw_snapshots/S2_GRAFANA_AGPL_2021/t0_official_blog.html",
+        "t0_license_commit.json + t0_official_blog.html: Apache 2.0 -> AGPLv3 on 2021-04-20 (0d); blog cites Amazon Managed Service for Grafana in production; founded 2014 (7y); private"
+      ],
+      "pre_cohort_availability": {
+        "has_public_u_pre": true,
+        "pre_baseline_trackable_rate": "1/1",
+        "u_pre_size": 64
+      },
+      "rivals": {
+        "R1a_high_conc": 1,
+        "R1b_fedfunds_prev_month": "7/10000",
+        "R1b_fin_pressure": 0,
+        "R2a_subsidy_unwind": 0,
+        "R2b_infra_cost_shock": 0,
+        "R2c_lifecycle_mature": 1
+      }
+    },
+    {
+      "a_pre": {
+        "A0_pre_active_users": null,
+        "A0_pre_cogs_ratio": null,
+        "A0_pre_op_margin_bps": null,
+        "A0_pre_rev_2fy_cents": [
+          null,
+          null
+        ],
+        "A3_announced_price_delta": null
+      },
+      "block_b": {
+        "B1a_no_open_bulk_export": 0,
+        "B1b_workflow_contract_lock": 0,
+        "B1c_notice_days": 0,
+        "B2a_has_runnable_alt": 1,
+        "B2b_irrevocable_open_spec": 1,
+        "B2c_independent_dist_rail": 1,
+        "B3a_institutional_recourse": 0,
+        "B3b_internal_feedback_revocable": 1,
+        "B3c_cohort_rev_share": null
+      },
+      "coder_prior_familiarity": "PARTIAL",
+      "event_id": "S2_MINIO_AGPL_2021",
+      "evidence_refs": [
+        "macro/fred_fedfunds_exact.json (2021-03=7/10000)",
+        "macro/fred_fedfunds_exact.json#2021-03",
+        "raw_snapshots/S2_MINIO_AGPL_2021/pre_2018_stars_proof.json",
+        "raw_snapshots/S2_MINIO_AGPL_2021/pre_t0_contributors_u_pre.json",
+        "raw_snapshots/S2_MINIO_AGPL_2021/pre_t0_contributors_u_pre.json (unique_nonbot_authors_count=27)",
+        "raw_snapshots/S2_MINIO_AGPL_2021/t0_license_commit.json",
+        "t0_license_commit.json: Apache 2.0 -> AGPLv3 on 2021-04-23 (0d); MinIO GA 2015 (<7y); private entity no SEC COGS/OI"
+      ],
+      "pre_cohort_availability": {
+        "has_public_u_pre": true,
+        "pre_baseline_trackable_rate": "1/1",
+        "u_pre_size": 27
+      },
+      "rivals": {
+        "R1a_high_conc": 0,
+        "R1b_fedfunds_prev_month": "7/10000",
+        "R1b_fin_pressure": 0,
+        "R2a_subsidy_unwind": 0,
+        "R2b_infra_cost_shock": 0,
+        "R2c_lifecycle_mature": 0
+      }
+    },
+    {
+      "a_pre": {
+        "A0_pre_active_users": null,
+        "A0_pre_cogs_ratio": null,
+        "A0_pre_op_margin_bps": null,
+        "A0_pre_rev_2fy_cents": [
+          null,
+          null
+        ],
+        "A3_announced_price_delta": null
+      },
+      "block_b": {
+        "B1a_no_open_bulk_export": 0,
+        "B1b_workflow_contract_lock": 0,
+        "B1c_notice_days": 0,
+        "B2a_has_runnable_alt": 0,
+        "B2b_irrevocable_open_spec": 1,
+        "B2c_independent_dist_rail": 1,
+        "B3a_institutional_recourse": 0,
+        "B3b_internal_feedback_revocable": 1,
+        "B3c_cohort_rev_share": null
+      },
+      "coder_prior_familiarity": "FULL",
+      "event_id": "S2_AKKA_BSL_2022",
+      "evidence_refs": [
+        "macro/fred_fedfunds_exact.json (2022-08=233/10000)",
+        "macro/fred_fedfunds_exact.json#2022-08",
+        "raw_snapshots/S2_AKKA_BSL_2022/pre_2018_stars_proof.json",
+        "raw_snapshots/S2_AKKA_BSL_2022/pre_t0_contributors_u_pre.json",
+        "raw_snapshots/S2_AKKA_BSL_2022/pre_t0_contributors_u_pre.json (unique_nonbot_authors_count=54)",
+        "raw_snapshots/S2_AKKA_BSL_2022/t0_license_commit.json",
+        "t0_license_commit.json: Apache 2.0 -> BSL 1.1 on 2022-09-07 (0d); no 4/5 maintained drop-in Akka Cluster alt pre-t0 (Pekko post-t0); private entity"
+      ],
+      "pre_cohort_availability": {
+        "has_public_u_pre": true,
+        "pre_baseline_trackable_rate": "1/1",
+        "u_pre_size": 54
+      },
+      "rivals": {
+        "R1a_high_conc": 0,
+        "R1b_fedfunds_prev_month": "233/10000",
+        "R1b_fin_pressure": 0,
+        "R2a_subsidy_unwind": 0,
+        "R2b_infra_cost_shock": 0,
+        "R2c_lifecycle_mature": 1
+      }
+    },
+    {
+      "a_pre": {
+        "A0_pre_active_users": null,
+        "A0_pre_cogs_ratio": "86969/475889",
+        "A0_pre_op_margin_bps": -6247,
+        "A0_pre_rev_2fy_cents": [
+          32076900000,
+          47588900000
+        ],
+        "A3_announced_price_delta": null
+      },
+      "block_b": {
+        "B1a_no_open_bulk_export": 0,
+        "B1b_workflow_contract_lock": 0,
+        "B1c_notice_days": 0,
+        "B2a_has_runnable_alt": 1,
+        "B2b_irrevocable_open_spec": 1,
+        "B2c_independent_dist_rail": 1,
+        "B3a_institutional_recourse": 0,
+        "B3b_internal_feedback_revocable": 1,
+        "B3c_cohort_rev_share": "HIGH"
+      },
+      "coder_prior_familiarity": "FULL",
+      "event_id": "S2_HASHICORP_TERRAFORM_BSL_2023",
+      "evidence_refs": [
+        "macro/fred_fedfunds_exact.json (2023-07=32/625)",
+        "macro/fred_fedfunds_exact.json#2023-07",
+        "raw_snapshots/S2_HASHICORP_TERRAFORM_BSL_2023/pre_2018_stars_proof.json",
+        "raw_snapshots/S2_HASHICORP_TERRAFORM_BSL_2023/pre_t0_contributors_u_pre.json",
+        "raw_snapshots/S2_HASHICORP_TERRAFORM_BSL_2023/pre_t0_contributors_u_pre.json (unique_nonbot_authors_count=39)",
+        "raw_snapshots/S2_HASHICORP_TERRAFORM_BSL_2023/t0_license_commit.json",
+        "rosters/sec_companyfacts/CIK0001720671_hashicorp_facts.json",
+        "rosters/sec_companyfacts/CIK0001720671_hashicorp_facts.json (us-gaap:Revenues:USD FY end=2022-01-31, filed=2023-03-27, accn=0001628280-23-009241)",
+        "rosters/sec_companyfacts/CIK0001720671_hashicorp_facts.json (us-gaap:Revenues:USD FY end=2023-01-31, filed=2023-03-27, accn=0001628280-23-009241)",
+        "t0_license_commit.json: MPL 2.0 -> BSL 1.1 on 2023-08-10 (0d); FY23 OI=-$297.3M; IPO Dec 2021 (>18m) & rev growth decel 3pp (<10pp); Pulumi/CFN/Ansible pre-t0"
+      ],
+      "pre_cohort_availability": {
+        "has_public_u_pre": true,
+        "pre_baseline_trackable_rate": "1/1",
+        "u_pre_size": 39
+      },
+      "rivals": {
+        "R1a_high_conc": 1,
+        "R1b_fedfunds_prev_month": "32/625",
+        "R1b_fin_pressure": 1,
+        "R2a_subsidy_unwind": 1,
+        "R2b_infra_cost_shock": 0,
+        "R2c_lifecycle_mature": 1
+      }
+    },
+    {
+      "a_pre": {
+        "A0_pre_active_users": null,
+        "A0_pre_cogs_ratio": null,
+        "A0_pre_op_margin_bps": null,
+        "A0_pre_rev_2fy_cents": [
+          null,
+          null
+        ],
+        "A3_announced_price_delta": null
+      },
+      "block_b": {
+        "B1a_no_open_bulk_export": 0,
+        "B1b_workflow_contract_lock": 0,
+        "B1c_notice_days": 0,
+        "B2a_has_runnable_alt": 1,
+        "B2b_irrevocable_open_spec": 1,
+        "B2c_independent_dist_rail": 1,
+        "B3a_institutional_recourse": 0,
+        "B3b_internal_feedback_revocable": 1,
+        "B3c_cohort_rev_share": null
+      },
+      "coder_prior_familiarity": "NONE",
+      "event_id": "S2_TELEPORT_AGPL_2023",
+      "evidence_refs": [
+        "macro/fred_fedfunds_exact.json (2023-11=533/10000)",
+        "macro/fred_fedfunds_exact.json#2023-11",
+        "raw_snapshots/S2_TELEPORT_AGPL_2023/pre_2018_stars_proof.json",
+        "raw_snapshots/S2_TELEPORT_AGPL_2023/pre_t0_contributors_u_pre.json",
+        "raw_snapshots/S2_TELEPORT_AGPL_2023/pre_t0_contributors_u_pre.json (unique_nonbot_authors_count=46)",
+        "raw_snapshots/S2_TELEPORT_AGPL_2023/t0_license_commit.json",
+        "t0_license_commit.json: Apache 2.0 -> AGPLv3 on 2023-12-01 (0d); Teleport 1.0 GA 2016 (7y); private entity no SEC COGS/OI"
+      ],
+      "pre_cohort_availability": {
+        "has_public_u_pre": true,
+        "pre_baseline_trackable_rate": "1/1",
+        "u_pre_size": 46
+      },
+      "rivals": {
+        "R1a_high_conc": 0,
+        "R1b_fedfunds_prev_month": "533/10000",
+        "R1b_fin_pressure": 0,
+        "R2a_subsidy_unwind": 0,
+        "R2b_infra_cost_shock": 0,
+        "R2c_lifecycle_mature": 1
+      }
+    },
+    {
+      "a_pre": {
+        "A0_pre_active_users": null,
+        "A0_pre_cogs_ratio": null,
+        "A0_pre_op_margin_bps": null,
+        "A0_pre_rev_2fy_cents": [
+          null,
+          null
+        ],
+        "A3_announced_price_delta": null
+      },
+      "block_b": {
+        "B1a_no_open_bulk_export": 0,
+        "B1b_workflow_contract_lock": 0,
+        "B1c_notice_days": 0,
+        "B2a_has_runnable_alt": 1,
+        "B2b_irrevocable_open_spec": 1,
+        "B2c_independent_dist_rail": 1,
+        "B3a_institutional_recourse": 1,
+        "B3b_internal_feedback_revocable": 1,
+        "B3c_cohort_rev_share": null
+      },
+      "coder_prior_familiarity": "FULL",
+      "event_id": "S2_REDIS_RSAL_SSPL_2024",
+      "evidence_refs": [
+        "macro/fred_fedfunds_exact.json (2024-02=533/10000)",
+        "macro/fred_fedfunds_exact.json#2024-02",
+        "raw_snapshots/S2_REDIS_RSAL_SSPL_2024/pre_2018_stars_proof.json",
+        "raw_snapshots/S2_REDIS_RSAL_SSPL_2024/pre_t0_contributors_u_pre.json",
+        "raw_snapshots/S2_REDIS_RSAL_SSPL_2024/pre_t0_contributors_u_pre.json (unique_nonbot_authors_count=57)",
+        "raw_snapshots/S2_REDIS_RSAL_SSPL_2024/t0_license_commit.json",
+        "t0_license_commit.json: BSD-3 -> dual RSALv2+SSPLv1 on 2024-03-20 (0d); AWS ElastiCache / GCP Memorystore / Azure Cache in production; KeyDB/Dragonfly pre-t0; private"
+      ],
+      "pre_cohort_availability": {
+        "has_public_u_pre": true,
+        "pre_baseline_trackable_rate": "1/1",
+        "u_pre_size": 57
+      },
+      "rivals": {
+        "R1a_high_conc": 1,
+        "R1b_fedfunds_prev_month": "533/10000",
+        "R1b_fin_pressure": 0,
+        "R2a_subsidy_unwind": 0,
+        "R2b_infra_cost_shock": 0,
+        "R2c_lifecycle_mature": 1
+      }
+    },
+    {
+      "a_pre": {
+        "A0_pre_active_users": null,
+        "A0_pre_cogs_ratio": "669/2993",
+        "A0_pre_op_margin_bps": 2589,
+        "A0_pre_rev_2fy_cents": [
+          859200000000,
+          897900000000
+        ],
+        "A3_announced_price_delta": null
+      },
+      "block_b": {
+        "B1a_no_open_bulk_export": 1,
+        "B1b_workflow_contract_lock": 1,
+        "B1c_notice_days": 882,
+        "B2a_has_runnable_alt": 0,
+        "B2b_irrevocable_open_spec": 0,
+        "B2c_independent_dist_rail": 0,
+        "B3a_institutional_recourse": 0,
+        "B3b_internal_feedback_revocable": 1,
+        "B3c_cohort_rev_share": "HIGH"
+      },
+      "coder_prior_familiarity": "PARTIAL",
+      "event_id": "S3_EBAY_MANAGED_PAY_2018",
+      "evidence_refs": [
+        "macro/fred_fedfunds_exact.json (2017-12=13/1000)",
+        "macro/fred_fedfunds_exact.json#2017-12",
+        "raw_snapshots/S3_EBAY_MANAGED_PAY_2018/t0_announcement.html",
+        "rosters/sec_companyfacts/CIK0001065088_ebay_facts.json",
+        "rosters/sec_companyfacts/CIK0001065088_ebay_facts.json (us-gaap:SalesRevenueNet:USD FY end=2015-12-31, filed=2017-02-06, accn=0001065088-17-000007)",
+        "rosters/sec_companyfacts/CIK0001065088_ebay_facts.json (us-gaap:SalesRevenueNet:USD FY end=2016-12-31, filed=2017-02-06, accn=0001065088-17-000007)",
+        "t0_announcement.html: 2018-01-31 mandatory seller transition by July 2021 (2021-07-01 = 1247d); PayPal operating agreement expires mid-2020"
+      ],
+      "pre_cohort_availability": {
+        "has_public_u_pre": false,
+        "pre_baseline_trackable_rate": null,
+        "u_pre_size": null
+      },
+      "rivals": {
+        "R1a_high_conc": 1,
+        "R1b_fedfunds_prev_month": "13/1000",
+        "R1b_fin_pressure": 0,
+        "R2a_subsidy_unwind": 0,
+        "R2b_infra_cost_shock": 0,
+        "R2c_lifecycle_mature": 1
+      }
+    },
+    {
+      "a_pre": {
+        "A0_pre_active_users": null,
+        "A0_pre_cogs_ratio": null,
+        "A0_pre_op_margin_bps": 1420,
+        "A0_pre_rev_2fy_cents": [
+          1309400000000,
+          1545100000000
+        ],
+        "A3_announced_price_delta": null
+      },
+      "block_b": {
+        "B1a_no_open_bulk_export": 1,
+        "B1b_workflow_contract_lock": 1,
+        "B1c_notice_days": 35,
+        "B2a_has_runnable_alt": 1,
+        "B2b_irrevocable_open_spec": 0,
+        "B2c_independent_dist_rail": 1,
+        "B3a_institutional_recourse": 0,
+        "B3b_internal_feedback_revocable": 1,
+        "B3c_cohort_rev_share": "HIGH"
+      },
+      "coder_prior_familiarity": "PARTIAL",
+      "event_id": "S3_PAYPAL_REFUND_FEE_2019",
+      "evidence_refs": [
+        "macro/fred_fedfunds_exact.json (2019-03=241/10000)",
+        "macro/fred_fedfunds_exact.json#2019-03",
+        "raw_snapshots/S3_PAYPAL_REFUND_FEE_2019/t0_policy_notice.html",
+        "rosters/sec_companyfacts/CIK0001633917_paypal_facts.json",
+        "rosters/sec_companyfacts/CIK0001633917_paypal_facts.json (us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax:USD FY end=2017-12-31, filed=2019-02-07, accn=0001633917-19-000043)",
+        "rosters/sec_companyfacts/CIK0001633917_paypal_facts.json (us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax:USD FY end=2018-12-31, filed=2019-02-07, accn=0001633917-19-000043)",
+        "t0_policy_notice.html: notice 2019-04-02, effective 2019-05-07 (35d); no refund of original seller fees; Stripe/Square/Adyen independent rails"
+      ],
+      "pre_cohort_availability": {
+        "has_public_u_pre": false,
+        "pre_baseline_trackable_rate": null,
+        "u_pre_size": null
+      },
+      "rivals": {
+        "R1a_high_conc": 1,
+        "R1b_fedfunds_prev_month": "241/10000",
+        "R1b_fin_pressure": 0,
+        "R2a_subsidy_unwind": 0,
+        "R2b_infra_cost_shock": 0,
+        "R2c_lifecycle_mature": 1
+      }
+    },
+    {
+      "a_pre": {
+        "A0_pre_active_users": 2699000,
+        "A0_pre_cogs_ratio": "6578/20817",
+        "A0_pre_op_margin_bps": 1239,
+        "A0_pre_rev_2fy_cents": [
+          44123100000,
+          60369300000
+        ],
+        "A3_announced_price_delta": null
+      },
+      "block_b": {
+        "B1a_no_open_bulk_export": 1,
+        "B1b_workflow_contract_lock": 1,
+        "B1c_notice_days": 35,
+        "B2a_has_runnable_alt": 0,
+        "B2b_irrevocable_open_spec": 0,
+        "B2c_independent_dist_rail": 0,
+        "B3a_institutional_recourse": 0,
+        "B3b_internal_feedback_revocable": 1,
+        "B3c_cohort_rev_share": "HIGH"
+      },
+      "coder_prior_familiarity": "FULL",
+      "event_id": "S3_ETSY_OFFSITE_ADS_2020",
+      "evidence_refs": [
+        "macro/fred_fedfunds_exact.json (2020-01=31/2000)",
+        "macro/fred_fedfunds_exact.json#2020-01",
+        "raw_snapshots/S3_ETSY_OFFSITE_ADS_2020/t0_sec_8k.htm",
+        "raw_snapshots/S3_ETSY_OFFSITE_ADS_2020/t0_sec_8k_ex99_1.htm",
+        "rosters/sec_companyfacts/CIK0001370637_etsy_facts.json",
+        "rosters/sec_companyfacts/CIK0001370637_etsy_facts.json (us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax:USD FY end=2017-12-31, filed=2019-02-28, accn=0001370637-19-000028)",
+        "rosters/sec_companyfacts/CIK0001370637_etsy_facts.json (us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax:USD FY end=2018-12-31, filed=2019-02-28, accn=0001370637-19-000028)",
+        "t0_sec_8k.htm + t0_sec_8k_ex99_1.htm: 2020-02-26 announces Q2 2020 launch (2020-04-01 proxy = 35d; exact rate omitted in Ex99.1); 2,699k active sellers incl. Reverb"
+      ],
+      "pre_cohort_availability": {
+        "has_public_u_pre": false,
+        "pre_baseline_trackable_rate": null,
+        "u_pre_size": null
+      },
+      "rivals": {
+        "R1a_high_conc": 1,
+        "R1b_fedfunds_prev_month": "31/2000",
+        "R1b_fin_pressure": 0,
+        "R2a_subsidy_unwind": 0,
+        "R2b_infra_cost_shock": 0,
+        "R2c_lifecycle_mature": 1
+      }
+    },
+    {
+      "a_pre": {
+        "A0_pre_active_users": null,
+        "A0_pre_cogs_ratio": "136172/234911",
+        "A0_pre_op_margin_bps": 530,
+        "A0_pre_rev_2fy_cents": [
+          38606400000000,
+          46982200000000
+        ],
+        "A3_announced_price_delta": 2000
+      },
+      "block_b": {
+        "B1a_no_open_bulk_export": 1,
+        "B1b_workflow_contract_lock": 1,
+        "B1c_notice_days": 253,
+        "B2a_has_runnable_alt": 1,
+        "B2b_irrevocable_open_spec": 0,
+        "B2c_independent_dist_rail": 1,
+        "B3a_institutional_recourse": 0,
+        "B3b_internal_feedback_revocable": 1,
+        "B3c_cohort_rev_share": "LOW"
+      },
+      "coder_prior_familiarity": "FULL",
+      "event_id": "S3_AMAZON_TWITCH_SPLIT_2022",
+      "evidence_refs": [
+        "macro/fred_fedfunds_exact.json (2022-08=233/10000)",
+        "macro/fred_fedfunds_exact.json#2022-08",
+        "raw_snapshots/S3_AMAZON_TWITCH_SPLIT_2022/t0_announcement.html",
+        "rosters/sec_companyfacts/CIK0001018724_amazon_facts.json",
+        "rosters/sec_companyfacts/CIK0001018724_amazon_facts.json (us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax:USD FY end=2020-12-31, filed=2022-02-04, accn=0001018724-22-000005)",
+        "rosters/sec_companyfacts/CIK0001018724_amazon_facts.json (us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax:USD FY end=2021-12-31, filed=2022-02-04, accn=0001018724-22-000005)",
+        "t0_announcement.html: 2022-09-21 effective after 2023-06-01 (253d); 70/30 -> 50/50 above $100K/yr (+2000 bps cut); cites AWS IVS >$1000/mo live video cost"
+      ],
+      "pre_cohort_availability": {
+        "has_public_u_pre": false,
+        "pre_baseline_trackable_rate": null,
+        "u_pre_size": null
+      },
+      "rivals": {
+        "R1a_high_conc": 1,
+        "R1b_fedfunds_prev_month": "233/10000",
+        "R1b_fin_pressure": 0,
+        "R2a_subsidy_unwind": 0,
+        "R2b_infra_cost_shock": 1,
+        "R2c_lifecycle_mature": 1
+      }
+    },
+    {
+      "a_pre": {
+        "A0_pre_active_users": null,
+        "A0_pre_cogs_ratio": null,
+        "A0_pre_op_margin_bps": 1680,
+        "A0_pre_rev_2fy_cents": [
+          2145400000000,
+          2537100000000
+        ],
+        "A3_announced_price_delta": null
+      },
+      "block_b": {
+        "B1a_no_open_bulk_export": 1,
+        "B1b_workflow_contract_lock": 1,
+        "B1c_notice_days": 0,
+        "B2a_has_runnable_alt": 1,
+        "B2b_irrevocable_open_spec": 0,
+        "B2c_independent_dist_rail": 1,
+        "B3a_institutional_recourse": 0,
+        "B3b_internal_feedback_revocable": 1,
+        "B3c_cohort_rev_share": "HIGH"
+      },
+      "coder_prior_familiarity": "FULL",
+      "event_id": "S3_PAYPAL_AUP_2022",
+      "evidence_refs": [
+        "macro/fred_fedfunds_exact.json (2022-09=16/625)",
+        "macro/fred_fedfunds_exact.json#2022-09",
+        "raw_snapshots/S3_PAYPAL_AUP_2022/t0_policy_notice.html",
+        "rosters/sec_companyfacts/CIK0001633917_paypal_facts.json",
+        "rosters/sec_companyfacts/CIK0001633917_paypal_facts.json (us-gaap:Revenues:USD FY end=2020-12-31, filed=2022-02-03, accn=0001633917-22-000027)",
+        "rosters/sec_companyfacts/CIK0001633917_paypal_facts.json (us-gaap:Revenues:USD FY end=2021-12-31, filed=2022-02-03, accn=0001633917-22-000027)",
+        "t0_policy_notice.html: Last updated Sep 20, 2021 (in effect at t0=2022-10-01, 0d); $2,500 liquidated damages; Elliott activist 13D/stake Jul 2022 (<=24m)"
+      ],
+      "pre_cohort_availability": {
+        "has_public_u_pre": false,
+        "pre_baseline_trackable_rate": null,
+        "u_pre_size": null
+      },
+      "rivals": {
+        "R1a_high_conc": 1,
+        "R1b_fedfunds_prev_month": "16/625",
+        "R1b_fin_pressure": 1,
+        "R2a_subsidy_unwind": 0,
+        "R2b_infra_cost_shock": 0,
+        "R2c_lifecycle_mature": 1
+      }
+    },
+    {
+      "a_pre": {
+        "A0_pre_active_users": null,
+        "A0_pre_cogs_ratio": "30591/54755",
+        "A0_pre_op_margin_bps": 2982,
+        "A0_pre_rev_2fy_cents": [
+          39432800000000,
+          38328500000000
+        ],
+        "A3_announced_price_delta": null
+      },
+      "block_b": {
+        "B1a_no_open_bulk_export": 1,
+        "B1b_workflow_contract_lock": 1,
+        "B1c_notice_days": 36,
+        "B2a_has_runnable_alt": 0,
+        "B2b_irrevocable_open_spec": 0,
+        "B2c_independent_dist_rail": 0,
+        "B3a_institutional_recourse": 1,
+        "B3b_internal_feedback_revocable": 1,
+        "B3c_cohort_rev_share": "LOW"
+      },
+      "coder_prior_familiarity": "FULL",
+      "event_id": "S3_APPLE_DMA_CTF_2024",
+      "evidence_refs": [
+        "macro/fred_fedfunds_exact.json (2023-12=533/10000)",
+        "macro/fred_fedfunds_exact.json#2023-12",
+        "raw_snapshots/S3_APPLE_DMA_CTF_2024/t0_announcement.html",
+        "rosters/sec_companyfacts/CIK0000320193_apple_facts.json",
+        "rosters/sec_companyfacts/CIK0000320193_apple_facts.json (us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax:USD FY end=2022-09-24, filed=2023-11-03, accn=0000320193-23-000106)",
+        "rosters/sec_companyfacts/CIK0000320193_apple_facts.json (us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax:USD FY end=2023-09-30, filed=2023-11-03, accn=0000320193-23-000106)",
+        "t0_announcement.html: 2024-01-25 effective March 2024 (2024-03-01 proxy = 36d); EU DMA Regulation (EU) 2022/1925 in force; FEDFUNDS 533/10000>=3% & FY23 rev decel >=10pp"
+      ],
+      "pre_cohort_availability": {
+        "has_public_u_pre": false,
+        "pre_baseline_trackable_rate": null,
+        "u_pre_size": null
+      },
+      "rivals": {
+        "R1a_high_conc": 1,
+        "R1b_fedfunds_prev_month": "533/10000",
+        "R1b_fin_pressure": 1,
+        "R2a_subsidy_unwind": 0,
+        "R2b_infra_cost_shock": 0,
+        "R2c_lifecycle_mature": 1
+      }
+    },
+    {
+      "a_pre": {
+        "A0_pre_active_users": null,
+        "A0_pre_cogs_ratio": null,
+        "A0_pre_op_margin_bps": null,
+        "A0_pre_rev_2fy_cents": [
+          null,
+          null
+        ],
+        "A3_announced_price_delta": null
+      },
+      "block_b": {
+        "B1a_no_open_bulk_export": 1,
+        "B1b_workflow_contract_lock": 1,
+        "B1c_notice_days": 367,
+        "B2a_has_runnable_alt": 1,
+        "B2b_irrevocable_open_spec": 0,
+        "B2c_independent_dist_rail": 1,
+        "B3a_institutional_recourse": 1,
+        "B3b_internal_feedback_revocable": 1,
+        "B3c_cohort_rev_share": "LOW"
+      },
+      "coder_prior_familiarity": "FULL",
+      "event_id": "S1_ALPHABET_PLAY_BILLING_2020",
+      "evidence_refs": [
+        "macro/fred_fedfunds_exact.json (2020-08=1/1000)",
+        "macro/fred_fedfunds_exact.json#2020-08",
+        "raw_snapshots/S1_ALPHABET_PLAY_BILLING_2020/t0_announcement.html",
+        "t0_announcement.html: 2020-09-28 deadline 2021-09-30 (367d); cites Samsung Galaxy Store/Epic preinstalled multi-homing; affects <3% of Play devs; rosters/sec_Revenues_CY2017.json only has FY2017"
+      ],
+      "pre_cohort_availability": {
+        "has_public_u_pre": false,
+        "pre_baseline_trackable_rate": null,
+        "u_pre_size": null
+      },
+      "rivals": {
+        "R1a_high_conc": 1,
+        "R1b_fedfunds_prev_month": "1/1000",
+        "R1b_fin_pressure": 0,
+        "R2a_subsidy_unwind": 0,
+        "R2b_infra_cost_shock": 0,
+        "R2c_lifecycle_mature": 1
+      }
+    },
+    {
+      "a_pre": {
+        "A0_pre_active_users": null,
+        "A0_pre_cogs_ratio": null,
+        "A0_pre_op_margin_bps": null,
+        "A0_pre_rev_2fy_cents": [
+          null,
+          null
+        ],
+        "A3_announced_price_delta": "FREE_TO_PAID"
+      },
+      "block_b": {
+        "B1a_no_open_bulk_export": 0,
+        "B1b_workflow_contract_lock": 0,
+        "B1c_notice_days": 213,
+        "B2a_has_runnable_alt": 1,
+        "B2b_irrevocable_open_spec": 1,
+        "B2c_independent_dist_rail": 1,
+        "B3a_institutional_recourse": 1,
+        "B3b_internal_feedback_revocable": 1,
+        "B3c_cohort_rev_share": "LOW"
+      },
+      "coder_prior_familiarity": "PARTIAL",
+      "event_id": "S1_ORACLE_JAVA_SUB_2018",
+      "evidence_refs": [
+        "macro/fred_fedfunds_exact.json (2018-05=17/1000)",
+        "macro/fred_fedfunds_exact.json#2018-05",
+        "raw_snapshots/S1_ORACLE_JAVA_SUB_2018/t0_policy_notice.html",
+        "t0_policy_notice.html: snapshot 2018-06-02, commercial Java SE 8 public updates end after Jan 2019 (2019-01-01 = 213d); OpenJDK/Red Hat/Azul independent distributors; no pre-t0 SEC COGS/OI file"
+      ],
+      "pre_cohort_availability": {
+        "has_public_u_pre": false,
+        "pre_baseline_trackable_rate": null,
+        "u_pre_size": null
+      },
+      "rivals": {
+        "R1a_high_conc": 1,
+        "R1b_fedfunds_prev_month": "17/1000",
+        "R1b_fin_pressure": 0,
+        "R2a_subsidy_unwind": 0,
+        "R2b_infra_cost_shock": 0,
+        "R2c_lifecycle_mature": 1
+      }
+    }
+  ],
+  "adjudication_policy": "Strict <= t0 verbatim primary-source and PROTOCOL.md arbitration; zero post-t0 peeking, zero outcome conditioning, zero modification of raw coder_a_exante.json or coder_b_exante.json.",
+  "coder_a_file": "coder_a_exante.json",
+  "coder_a_sha256": "cea6644544a0d591eacbc1418857bcc5bdad00820e9e8b191d276f99d1c93c3a",
+  "coder_b_file": "coder_b_exante.json",
+  "coder_b_schema_interop_note": "coder_b_exante.json top-level key normalized to entries (matching gate0_supply_audit.py:198); keys=['coder_id', 'entries', 'schema']. Re-synced coder_b_sha256 from 4530d4777fea to 2a6ab6b2b37d without altering adjudicated_entries or disagreement_log.",
+  "coder_b_sha256": "2a6ab6b2b37dcb2063d3892076e8af3bab0a184cb9bfff894d772a822a6805f0",
+  "disagreement_log": [
+    {
+      "adjudicated_val": null,
+      "coder_a_val": 2130000000,
+      "coder_b_val": null,
+      "event_id": "S1_META_GRAPH_API_2018",
+      "evidence_ref": "Not reported in archived <= t0 snapshot or SEC XBRL JSON (t0_announcement.html cites 87M affected subset, not total MAU); audited 2FY SEC financials already satisfy A-Pre.",
+      "field": "a_pre.A0_pre_active_users"
+    },
+    {
+      "adjudicated_val": null,
+      "coder_a_val": "LOW",
+      "coder_b_val": null,
+      "event_id": "S1_META_GRAPH_API_2018",
+      "evidence_ref": "No separate cohort revenue share disclosed in archived <= t0 10-K/SEC XBRL or snapshot (auxiliary B3c, excluded from S_recourse).",
+      "field": "block_b.B3c_cohort_rev_share"
+    },
+    {
+      "adjudicated_val": 0,
+      "coder_a_val": 1,
+      "coder_b_val": 0,
+      "event_id": "S1_META_GRAPH_API_2018",
+      "evidence_ref": "PROTOCOL.md Section 3 R2a requires 2FY COGS >= 3/10 OR operating loss: CIK0001326801 FY17 COGS=606/4517 (13.4% < 30%) and op margin=+4970 bps > 0.",
+      "field": "rivals.R2a_subsidy_unwind"
+    },
+    {
+      "adjudicated_val": 1,
+      "coder_a_val": 0,
+      "coder_b_val": 1,
+      "event_id": "S1_META_GRAPH_API_2018",
+      "evidence_ref": "raw_snapshots/S1_META_GRAPH_API_2018/t0_announcement.html explicitly cites mass automated profile scraping across Facebook search/API endpoints.",
+      "field": "rivals.R2b_infra_cost_shock"
+    },
+    {
+      "adjudicated_val": null,
+      "coder_a_val": 330000000,
+      "coder_b_val": null,
+      "event_id": "S1_TWITTER_STREAMS_2018",
+      "evidence_ref": "Not verbatim in archived t0_announcement.html or CIK0001418091_twitter_facts.json; audited 2FY SEC financials already satisfy A-Pre.",
+      "field": "a_pre.A0_pre_active_users"
+    },
+    {
+      "adjudicated_val": 48,
+      "coder_a_val": 23,
+      "coder_b_val": 48,
+      "event_id": "S1_TWITTER_STREAMS_2018",
+      "evidence_ref": "raw_snapshots/S1_TWITTER_STREAMS_2018/t0_announcement.html verbatim: published 2018-07-24, new default app-level POST rate limits effective 2018-09-10 (48 calendar days).",
+      "field": "block_b.B1c_notice_days"
+    },
+    {
+      "adjudicated_val": null,
+      "coder_a_val": "LOW",
+      "coder_b_val": null,
+      "event_id": "S1_TWITTER_STREAMS_2018",
+      "evidence_ref": "No separate cohort revenue share disclosed in archived <= t0 10-K/SEC XBRL or snapshot (auxiliary B3c, excluded from S_recourse).",
+      "field": "block_b.B3c_cohort_rev_share"
+    },
+    {
+      "adjudicated_val": 1,
+      "coder_a_val": 0,
+      "coder_b_val": 1,
+      "event_id": "S1_TWITTER_STREAMS_2018",
+      "evidence_ref": "PROTOCOL.md Section 3 R1a: Twitter held dominant #1 share (>= 2/5) in real-time public microblogging / firehose social-graph APIs in 2018.",
+      "field": "rivals.R1a_high_conc"
+    },
+    {
+      "adjudicated_val": 1,
+      "coder_a_val": 0,
+      "coder_b_val": 1,
+      "event_id": "S1_TWITTER_STREAMS_2018",
+      "evidence_ref": "raw_snapshots/S1_TWITTER_STREAMS_2018/t0_announcement.html explicitly cites removing > 143,000 abusive/spam automation apps in Apr-Jun 2018 (traffic/automation abuse shock).",
+      "field": "rivals.R2b_infra_cost_shock"
+    },
+    {
+      "adjudicated_val": null,
+      "coder_a_val": 32000000,
+      "coder_b_val": null,
+      "event_id": "S1_ACTV_WC3_CUSTOM_2020",
+      "evidence_ref": "Not verbatim in archived t0_policy.html or CIK0000718877_activision_blizzard_facts.json; audited 2FY SEC financials already satisfy A-Pre.",
+      "field": "a_pre.A0_pre_active_users"
+    },
+    {
+      "adjudicated_val": 0,
+      "coder_a_val": 0,
+      "coder_b_val": 1,
+      "event_id": "S1_ACTV_WC3_CUSTOM_2020",
+      "evidence_ref": "PROTOCOL.md Section 3 R1a: In broader PC UGC/modding platforms (Steam Workshop, Roblox, Minecraft, Nexus Mods), Battle.net was neither >= 40% share nor top-2 in Jan 2020.",
+      "field": "rivals.R1a_high_conc"
+    },
+    {
+      "adjudicated_val": 645000,
+      "coder_a_val": null,
+      "coder_b_val": 645000,
+      "event_id": "S1_AUTODESK_FUSION360_2020",
+      "evidence_ref": "raw_snapshots/S1_AUTODESK_FUSION360_2020/t0_announcement.html verbatim: '645,000 of you actively using Fusion 360 every month' (Coder B verified).",
+      "field": "a_pre.A0_pre_active_users"
+    },
+    {
+      "adjudicated_val": 0,
+      "coder_a_val": 1,
+      "coder_b_val": 0,
+      "event_id": "S1_AUTODESK_FUSION360_2020",
+      "evidence_ref": "PROTOCOL.md Section 2.2 measures B1a at t0-1d; raw_snapshots/S1_AUTODESK_FUSION360_2020/t0_announcement.html confirms free self-service STEP/IGES/SAT export was available until Oct 1, 2020 (removed by the shock).",
+      "field": "block_b.B1a_no_open_bulk_export"
+    },
+    {
+      "adjudicated_val": 0,
+      "coder_a_val": 1,
+      "coder_b_val": 0,
+      "event_id": "S1_AUTODESK_FUSION360_2020",
+      "evidence_ref": "PROTOCOL.md Section 2.2 requires an independent alternative covering >= 4/5 core workflow at t0-1d; Fusion 360's integrated cloud parametric CAD+CAM+electronics+simulation lacked >= 4/5 drop-in parity in FreeCAD 0.18 as of Sep 2020.",
+      "field": "block_b.B2a_has_runnable_alt"
+    },
+    {
+      "adjudicated_val": 1,
+      "coder_a_val": 1,
+      "coder_b_val": 0,
+      "event_id": "S1_REDHAT_CENTOS8_2020",
+      "evidence_ref": "PROTOCOL.md Section 2.2 B3a prong (iii): Oracle Linux (production RHEL binary-compatible rebuild since 2006) already operated a production multi-homed enterprise Linux switching channel at t0-1d (2020-12-07).",
+      "field": "block_b.B3a_institutional_recourse"
+    },
+    {
+      "adjudicated_val": "LOW",
+      "coder_a_val": "MED",
+      "coder_b_val": "LOW",
+      "event_id": "S1_REDHAT_CENTOS8_2020",
+      "evidence_ref": "Multi-segment public parent (CIK:0000051143): affected sub-unit/EU cohort is < 10% of consolidated parent 10-K revenue (auxiliary B3c).",
+      "field": "block_b.B3c_cohort_rev_share"
+    },
+    {
+      "adjudicated_val": "FREE_TO_PAID",
+      "coder_a_val": null,
+      "coder_b_val": "FREE_TO_PAID",
+      "event_id": "S1_MSFT_DOTNET_HOTRELOAD_2021",
+      "evidence_ref": "raw_snapshots/S1_MSFT_DOTNET_HOTRELOAD_2021/t0_announcement.html: moves free open-source dotnet CLI Hot Reload capability behind Visual Studio 2022.",
+      "field": "a_pre.A3_announced_price_delta"
+    },
+    {
+      "adjudicated_val": 1,
+      "coder_a_val": 0,
+      "coder_b_val": 1,
+      "event_id": "S1_MSFT_DOTNET_HOTRELOAD_2021",
+      "evidence_ref": "PROTOCOL.md Section 2.2 B3a prong (ii): .NET Foundation operated at t0-1d (2021-10-19) with a 7-seat board capped at 1 Microsoft-appointed seat (1/7 <= 1/3) and 6 community-elected seats.",
+      "field": "block_b.B3a_institutional_recourse"
+    },
+    {
+      "adjudicated_val": 1,
+      "coder_a_val": 0,
+      "coder_b_val": 1,
+      "event_id": "S1_MSFT_DOTNET_HOTRELOAD_2021",
+      "evidence_ref": "PROTOCOL.md Section 3 R2a: dotnet CLI Hot Reload was $0 marginal fee AND CIK0000789019 FY21 COGS=6529/21011 (31.07% >= 3/10 exact).",
+      "field": "rivals.R2a_subsidy_unwind"
+    },
+    {
+      "adjudicated_val": 0,
+      "coder_a_val": 1,
+      "coder_b_val": 0,
+      "event_id": "S1_MSFT_DOTNET_HOTRELOAD_2021",
+      "evidence_ref": "raw_snapshots/S1_MSFT_DOTNET_HOTRELOAD_2021/t0_announcement.html: the affected Hot Reload CLI feature was newly introduced in May 2021 (< 7 years GA).",
+      "field": "rivals.R2c_lifecycle_mature"
+    },
+    {
+      "adjudicated_val": "35/32",
+      "coder_a_val": "11/10",
+      "coder_b_val": "35/32",
+      "event_id": "S1_SALESFORCE_SLACK_90D_2022",
+      "evidence_ref": "raw_snapshots/S1_SALESFORCE_SLACK_90D_2022/t0_announcement.html verbatim: 'monthly Pro plans will increase from $8 USD to $8.75 USD per user per month' (875/800 = 35/32 exact).",
+      "field": "a_pre.A3_announced_price_delta"
+    },
+    {
+      "adjudicated_val": 1,
+      "coder_a_val": 1,
+      "coder_b_val": 0,
+      "event_id": "S1_SALESFORCE_SLACK_90D_2022",
+      "evidence_ref": "PROTOCOL.md Section 3 R1a ('CR2 >= 3/5 and top-2'): Microsoft Teams + Slack held CR2 >= 60% in enterprise team messaging with Slack as #2 in Jul 2022.",
+      "field": "rivals.R1a_high_conc"
+    },
+    {
+      "adjudicated_val": 0,
+      "coder_a_val": 1,
+      "coder_b_val": 0,
+      "event_id": "S1_SALESFORCE_SLACK_90D_2022",
+      "evidence_ref": "PROTOCOL.md Section 3 R2a requires 2FY COGS >= 3/10 OR operating loss: CIK0001108524 FY22 COGS=3513/13246 (26.52% < 3/10) and op margin=+207 bps > 0.",
+      "field": "rivals.R2a_subsidy_unwind"
+    },
+    {
+      "adjudicated_val": 1,
+      "coder_a_val": 1,
+      "coder_b_val": 0,
+      "event_id": "S1_SALESFORCE_HEROKU_FREE_2022",
+      "evidence_ref": "PROTOCOL.md Section 3 R1b M&A prong (<= 24m): Parent Salesforce completed the $27.7B Slack acquisition in Jul 2021 (13 months <= 24m prior to 2022-08-25; same M&A prong both coders cited on S1_SALESFORCE_SLACK_90D_2022).",
+      "field": "rivals.R1b_fin_pressure"
+    },
+    {
+      "adjudicated_val": 0,
+      "coder_a_val": 1,
+      "coder_b_val": 0,
+      "event_id": "S1_SALESFORCE_HEROKU_FREE_2022",
+      "evidence_ref": "PROTOCOL.md Section 3 R2a requires 2FY COGS >= 3/10 OR operating loss: CIK0001108524 FY22 COGS=3513/13246 (26.52% < 3/10) and op margin=+207 bps > 0.",
+      "field": "rivals.R2a_subsidy_unwind"
+    },
+    {
+      "adjudicated_val": null,
+      "coder_a_val": 237800000,
+      "coder_b_val": null,
+      "event_id": "S1_TWITTER_PAID_API_2023",
+      "evidence_ref": "Not verbatim in archived t0_api_docs.html or CIK0001418091_twitter_facts.json; audited 2FY SEC financials already satisfy A-Pre.",
+      "field": "a_pre.A0_pre_active_users"
+    },
+    {
+      "adjudicated_val": 0,
+      "coder_a_val": 7,
+      "coder_b_val": 0,
+      "event_id": "S1_TWITTER_PAID_API_2023",
+      "evidence_ref": "raw_snapshots/S1_TWITTER_PAID_API_2023/t0_api_docs.html is a 2023-02-02 Wayback v2 docs capture with no future effective date notice verbatim in archived bytes.",
+      "field": "block_b.B1c_notice_days"
+    },
+    {
+      "adjudicated_val": null,
+      "coder_a_val": "LOW",
+      "coder_b_val": null,
+      "event_id": "S1_TWITTER_PAID_API_2023",
+      "evidence_ref": "No separate cohort revenue share disclosed in archived <= t0 10-K/SEC XBRL or snapshot (auxiliary B3c, excluded from S_recourse).",
+      "field": "block_b.B3c_cohort_rev_share"
+    },
+    {
+      "adjudicated_val": 1,
+      "coder_a_val": 0,
+      "coder_b_val": 1,
+      "event_id": "S1_TWITTER_PAID_API_2023",
+      "evidence_ref": "PROTOCOL.md Section 3 R1a: Twitter remained dominant #1 (>= 2/5) in real-time public microblogging APIs as of Feb 2023 (pre-Threads).",
+      "field": "rivals.R1a_high_conc"
+    },
+    {
+      "adjudicated_val": 0,
+      "coder_a_val": 1,
+      "coder_b_val": 0,
+      "event_id": "S1_TWITTER_PAID_API_2023",
+      "evidence_ref": "raw_snapshots/S1_TWITTER_PAID_API_2023/t0_api_docs.html is a pre-change v2 API docs capture containing no verbatim infra/scraping cost shock citation.",
+      "field": "rivals.R2b_infra_cost_shock"
+    },
+    {
+      "adjudicated_val": "LOW",
+      "coder_a_val": "MED",
+      "coder_b_val": "LOW",
+      "event_id": "S1_REDHAT_RHEL_SRC_2023",
+      "evidence_ref": "Multi-segment public parent (CIK:0000051143): affected sub-unit/EU cohort is < 10% of consolidated parent 10-K revenue (auxiliary B3c).",
+      "field": "block_b.B3c_cohort_rev_share"
+    },
+    {
+      "adjudicated_val": 1,
+      "coder_a_val": 0,
+      "coder_b_val": 1,
+      "event_id": "S1_ADOBE_TOS_2024",
+      "evidence_ref": "PROTOCOL.md Section 2.2 B2c: competing creative tools (Affinity, DaVinci Resolve, Blender, Figma, GIMP) distribute via macOS/Windows direct download, web, and Steam wholly outside Adobe's control.",
+      "field": "block_b.B2c_independent_dist_rail"
+    },
+    {
+      "adjudicated_val": null,
+      "coder_a_val": "HIGH",
+      "coder_b_val": null,
+      "event_id": "S1_ADOBE_TOS_2024",
+      "evidence_ref": "No separate cohort revenue share disclosed in archived <= t0 10-K/SEC XBRL or snapshot (auxiliary B3c, excluded from S_recourse).",
+      "field": "block_b.B3c_cohort_rev_share"
+    },
+    {
+      "adjudicated_val": 1,
+      "coder_a_val": 1,
+      "coder_b_val": 0,
+      "event_id": "S2_MONGODB_SSPL_2018",
+      "evidence_ref": "PROTOCOL.md Section 2.2 B3a prong (iii): Azure Cosmos DB API for MongoDB (GA 2017) and Percona Server for MongoDB already ran production multi-homed switching channels at t0-1d (2018-10-15).",
+      "field": "block_b.B3a_institutional_recourse"
+    },
+    {
+      "adjudicated_val": "HIGH",
+      "coder_a_val": "HIGH",
+      "coder_b_val": null,
+      "event_id": "S2_MONGODB_SSPL_2018",
+      "evidence_ref": "Single-product public open-core company (CIK:0001441816): core repo is primary 10-K revenue line (auxiliary B3c, excluded from S_recourse).",
+      "field": "block_b.B3c_cohort_rev_share"
+    },
+    {
+      "adjudicated_val": null,
+      "coder_a_val": "HIGH",
+      "coder_b_val": null,
+      "event_id": "S2_COCKROACHDB_BSL_2019",
+      "evidence_ref": "No separate cohort revenue share disclosed in archived <= t0 10-K/SEC XBRL or snapshot (auxiliary B3c, excluded from S_recourse).",
+      "field": "block_b.B3c_cohort_rev_share"
+    },
+    {
+      "adjudicated_val": 0,
+      "coder_a_val": 1,
+      "coder_b_val": 0,
+      "event_id": "S2_COCKROACHDB_BSL_2019",
+      "evidence_ref": "Private company with no audited <= t0 financial loss/deceleration or IPO/M&A filing in archived stage1_exante/ sources; strict <= t0 evidence codes 0 rather than assuming VC burn.",
+      "field": "rivals.R1b_fin_pressure"
+    },
+    {
+      "adjudicated_val": 0,
+      "coder_a_val": 1,
+      "coder_b_val": 0,
+      "event_id": "S2_COCKROACHDB_BSL_2019",
+      "evidence_ref": "Private company with no audited <= t0 2FY COGS >= 3/10 or operating loss in stage1_exante/; strict verifiable rule codes 0.",
+      "field": "rivals.R2a_subsidy_unwind"
+    },
+    {
+      "adjudicated_val": null,
+      "coder_a_val": "HIGH",
+      "coder_b_val": null,
+      "event_id": "S2_SENTRY_BSL_2019",
+      "evidence_ref": "No separate cohort revenue share disclosed in archived <= t0 10-K/SEC XBRL or snapshot (auxiliary B3c, excluded from S_recourse).",
+      "field": "block_b.B3c_cohort_rev_share"
+    },
+    {
+      "adjudicated_val": 0,
+      "coder_a_val": 1,
+      "coder_b_val": 0,
+      "event_id": "S2_SENTRY_BSL_2019",
+      "evidence_ref": "Private company with no audited <= t0 financial loss/deceleration or IPO/M&A filing in archived stage1_exante/ sources; strict <= t0 evidence codes 0.",
+      "field": "rivals.R1b_fin_pressure"
+    },
+    {
+      "adjudicated_val": 0,
+      "coder_a_val": 1,
+      "coder_b_val": 0,
+      "event_id": "S2_SENTRY_BSL_2019",
+      "evidence_ref": "Private company with no audited <= t0 2FY COGS >= 3/10 or operating loss in stage1_exante/; strict verifiable rule codes 0.",
+      "field": "rivals.R2a_subsidy_unwind"
+    },
+    {
+      "adjudicated_val": "HIGH",
+      "coder_a_val": "HIGH",
+      "coder_b_val": null,
+      "event_id": "S2_ELASTIC_SSPL_2021",
+      "evidence_ref": "Single-product public open-core company (CIK:0001707753): core repo is primary 10-K revenue line (auxiliary B3c, excluded from S_recourse).",
+      "field": "block_b.B3c_cohort_rev_share"
+    },
+    {
+      "adjudicated_val": 0,
+      "coder_a_val": 1,
+      "coder_b_val": 0,
+      "event_id": "S2_ELASTIC_SSPL_2021",
+      "evidence_ref": "PROTOCOL.md Section 3 R1b strict 3-prong check: CIK0001707753 shows FY20 operating loss -4001 bps, but Oct 2018 IPO was 28m prior (> 24m), FEDFUNDS(2021-01)=9/10000 (< 3%), and no <= 24m M&A/LBO/13D.",
+      "field": "rivals.R1b_fin_pressure"
+    },
+    {
+      "adjudicated_val": null,
+      "coder_a_val": "HIGH",
+      "coder_b_val": null,
+      "event_id": "S2_GRAFANA_AGPL_2021",
+      "evidence_ref": "No separate cohort revenue share disclosed in archived <= t0 10-K/SEC XBRL or snapshot (auxiliary B3c, excluded from S_recourse).",
+      "field": "block_b.B3c_cohort_rev_share"
+    },
+    {
+      "adjudicated_val": 1,
+      "coder_a_val": 1,
+      "coder_b_val": 0,
+      "event_id": "S2_GRAFANA_AGPL_2021",
+      "evidence_ref": "PROTOCOL.md Section 3 R1a: Grafana held dominant #1 share (>= 2/5; CR2 >= 3/5 with Kibana) in open-source observability/metrics dashboarding as of Apr 2021.",
+      "field": "rivals.R1a_high_conc"
+    },
+    {
+      "adjudicated_val": 0,
+      "coder_a_val": 1,
+      "coder_b_val": 0,
+      "event_id": "S2_GRAFANA_AGPL_2021",
+      "evidence_ref": "Private company with no audited <= t0 financial loss/deceleration or IPO/M&A filing in archived stage1_exante/ sources; FEDFUNDS(2021-03)=7/10000 < 3%.",
+      "field": "rivals.R1b_fin_pressure"
+    },
+    {
+      "adjudicated_val": 0,
+      "coder_a_val": 1,
+      "coder_b_val": 0,
+      "event_id": "S2_GRAFANA_AGPL_2021",
+      "evidence_ref": "Private company with no audited <= t0 2FY COGS >= 3/10 or operating loss in stage1_exante/; strict verifiable rule codes 0.",
+      "field": "rivals.R2a_subsidy_unwind"
+    },
+    {
+      "adjudicated_val": null,
+      "coder_a_val": "HIGH",
+      "coder_b_val": null,
+      "event_id": "S2_MINIO_AGPL_2021",
+      "evidence_ref": "No separate cohort revenue share disclosed in archived <= t0 10-K/SEC XBRL or snapshot (auxiliary B3c, excluded from S_recourse).",
+      "field": "block_b.B3c_cohort_rev_share"
+    },
+    {
+      "adjudicated_val": 0,
+      "coder_a_val": 1,
+      "coder_b_val": 0,
+      "event_id": "S2_MINIO_AGPL_2021",
+      "evidence_ref": "Private company with no audited <= t0 financial loss/deceleration or IPO/M&A filing in archived stage1_exante/ sources; FEDFUNDS(2021-03)=7/10000 < 3%.",
+      "field": "rivals.R1b_fin_pressure"
+    },
+    {
+      "adjudicated_val": 0,
+      "coder_a_val": 1,
+      "coder_b_val": 0,
+      "event_id": "S2_MINIO_AGPL_2021",
+      "evidence_ref": "Private company with no audited <= t0 2FY COGS >= 3/10 or operating loss in stage1_exante/; strict verifiable rule codes 0.",
+      "field": "rivals.R2a_subsidy_unwind"
+    },
+    {
+      "adjudicated_val": 0,
+      "coder_a_val": 1,
+      "coder_b_val": 0,
+      "event_id": "S2_AKKA_BSL_2022",
+      "evidence_ref": "PROTOCOL.md Section 2.2 B2a at t0-1d (2022-09-06): Apache Pekko did not exist pre-t0 (forked post-shock); no drop-in independent Akka Cluster/Persistence/Streams runtime covered >= 4/5 core workflow (open source license is already credited in B2b=1).",
+      "field": "block_b.B2a_has_runnable_alt"
+    },
+    {
+      "adjudicated_val": null,
+      "coder_a_val": "HIGH",
+      "coder_b_val": null,
+      "event_id": "S2_AKKA_BSL_2022",
+      "evidence_ref": "No separate cohort revenue share disclosed in archived <= t0 10-K/SEC XBRL or snapshot (auxiliary B3c, excluded from S_recourse).",
+      "field": "block_b.B3c_cohort_rev_share"
+    },
+    {
+      "adjudicated_val": 0,
+      "coder_a_val": 1,
+      "coder_b_val": 0,
+      "event_id": "S2_AKKA_BSL_2022",
+      "evidence_ref": "Private company (Lightbend) with no audited <= t0 financial loss/deceleration or IPO/M&A filing in archived stage1_exante/ sources; FEDFUNDS(2022-08)=233/10000 < 3%.",
+      "field": "rivals.R1b_fin_pressure"
+    },
+    {
+      "adjudicated_val": 0,
+      "coder_a_val": 1,
+      "coder_b_val": 0,
+      "event_id": "S2_AKKA_BSL_2022",
+      "evidence_ref": "Private company with no audited <= t0 2FY COGS >= 3/10 or operating loss in stage1_exante/; strict verifiable rule codes 0.",
+      "field": "rivals.R2a_subsidy_unwind"
+    },
+    {
+      "adjudicated_val": 0,
+      "coder_a_val": 1,
+      "coder_b_val": 0,
+      "event_id": "S2_HASHICORP_TERRAFORM_BSL_2023",
+      "evidence_ref": "PROTOCOL.md Section 2.2 B3a at t0-1d (2023-08-09): OpenTofu/Linux Foundation fork did not exist pre-t0; HashiCorp had no <= 1/3 foundation, no statutory mandate, and no major cloud vendor running a drop-in Terraform switching rail.",
+      "field": "block_b.B3a_institutional_recourse"
+    },
+    {
+      "adjudicated_val": "HIGH",
+      "coder_a_val": "HIGH",
+      "coder_b_val": null,
+      "event_id": "S2_HASHICORP_TERRAFORM_BSL_2023",
+      "evidence_ref": "Single-product public open-core company (CIK:0001720671): core repo is primary 10-K revenue line (auxiliary B3c, excluded from S_recourse).",
+      "field": "block_b.B3c_cohort_rev_share"
+    },
+    {
+      "adjudicated_val": 1,
+      "coder_a_val": 1,
+      "coder_b_val": 0,
+      "event_id": "S2_HASHICORP_TERRAFORM_BSL_2023",
+      "evidence_ref": "PROTOCOL.md Section 3 R1b + rosters/sec_companyfacts/CIK0001720671_hashicorp_facts.json: audited FY23 operating loss -6247 bps (-$297.3M), recent Dec 2021 IPO (20m <= 24m), and FEDFUNDS(2023-07)=32/625 (5.12% >= 3%).",
+      "field": "rivals.R1b_fin_pressure"
+    },
+    {
+      "adjudicated_val": null,
+      "coder_a_val": "HIGH",
+      "coder_b_val": null,
+      "event_id": "S2_TELEPORT_AGPL_2023",
+      "evidence_ref": "No separate cohort revenue share disclosed in archived <= t0 10-K/SEC XBRL or snapshot (auxiliary B3c, excluded from S_recourse).",
+      "field": "block_b.B3c_cohort_rev_share"
+    },
+    {
+      "adjudicated_val": 0,
+      "coder_a_val": 1,
+      "coder_b_val": 0,
+      "event_id": "S2_TELEPORT_AGPL_2023",
+      "evidence_ref": "Private company (Gravitational) with no audited <= t0 revenue deceleration or loss/IPO filing; FEDFUNDS(2023-11)=533/10000 >= 3% alone without verifiable >= 10pp deceleration does not trigger R1b.",
+      "field": "rivals.R1b_fin_pressure"
+    },
+    {
+      "adjudicated_val": 0,
+      "coder_a_val": 1,
+      "coder_b_val": 0,
+      "event_id": "S2_TELEPORT_AGPL_2023",
+      "evidence_ref": "Private company with no audited <= t0 2FY COGS >= 3/10 or operating loss in stage1_exante/; strict verifiable rule codes 0.",
+      "field": "rivals.R2a_subsidy_unwind"
+    },
+    {
+      "adjudicated_val": null,
+      "coder_a_val": "HIGH",
+      "coder_b_val": null,
+      "event_id": "S2_REDIS_RSAL_SSPL_2024",
+      "evidence_ref": "No separate cohort revenue share disclosed in archived <= t0 10-K/SEC XBRL or snapshot (auxiliary B3c, excluded from S_recourse).",
+      "field": "block_b.B3c_cohort_rev_share"
+    },
+    {
+      "adjudicated_val": 0,
+      "coder_a_val": 1,
+      "coder_b_val": 0,
+      "event_id": "S2_REDIS_RSAL_SSPL_2024",
+      "evidence_ref": "Private company (Redis Ltd.) with no audited <= t0 revenue deceleration or loss/IPO filing; FEDFUNDS(2024-02)=533/10000 >= 3% alone without verifiable >= 10pp deceleration does not trigger R1b.",
+      "field": "rivals.R1b_fin_pressure"
+    },
+    {
+      "adjudicated_val": 0,
+      "coder_a_val": 1,
+      "coder_b_val": 0,
+      "event_id": "S2_REDIS_RSAL_SSPL_2024",
+      "evidence_ref": "Private company with no audited <= t0 2FY COGS >= 3/10 or operating loss in stage1_exante/; strict verifiable rule codes 0.",
+      "field": "rivals.R2a_subsidy_unwind"
+    },
+    {
+      "adjudicated_val": null,
+      "coder_a_val": 170000000,
+      "coder_b_val": null,
+      "event_id": "S3_EBAY_MANAGED_PAY_2018",
+      "evidence_ref": "Not verbatim in archived t0_announcement.html or CIK0001065088_ebay_facts.json; audited 2FY SEC financials already satisfy A-Pre.",
+      "field": "a_pre.A0_pre_active_users"
+    },
+    {
+      "adjudicated_val": 882,
+      "coder_a_val": 180,
+      "coder_b_val": 1247,
+      "event_id": "S3_EBAY_MANAGED_PAY_2018",
+      "evidence_ref": "raw_snapshots/S3_EBAY_MANAGED_PAY_2018/t0_announcement.html (2018-01-31) verbatim: H2 2018 is small-scale pilot while mandatory full transition is gated by PayPal Operating Agreement expiring 'mid-2020' (2020-07-01 - 2018-01-31 = 882 days; non-short-notice >= 90d under both mid-2020 and 2021 rollout).",
+      "field": "block_b.B1c_notice_days"
+    },
+    {
+      "adjudicated_val": 1,
+      "coder_a_val": 0,
+      "coder_b_val": 1,
+      "event_id": "S3_EBAY_MANAGED_PAY_2018",
+      "evidence_ref": "PROTOCOL.md Section 3 R1a ('CR2 >= 3/5 and top-2'): Amazon Marketplace + eBay held CR2 >= 60% of US multi-seller online marketplace GMV in Jan 2018 with eBay as #2.",
+      "field": "rivals.R1a_high_conc"
+    },
+    {
+      "adjudicated_val": null,
+      "coder_a_val": 267000000,
+      "coder_b_val": null,
+      "event_id": "S3_PAYPAL_REFUND_FEE_2019",
+      "evidence_ref": "Not verbatim in archived t0_policy_notice.html or CIK0001633917_paypal_facts.json; audited 2FY SEC financials already satisfy A-Pre.",
+      "field": "a_pre.A0_pre_active_users"
+    },
+    {
+      "adjudicated_val": null,
+      "coder_a_val": 290,
+      "coder_b_val": null,
+      "event_id": "S3_PAYPAL_REFUND_FEE_2019",
+      "evidence_ref": "raw_snapshots/S3_PAYPAL_REFUND_FEE_2019/t0_policy_notice.html removes refund of original transaction fees without quoting a single fixed bps figure verbatim in the notice.",
+      "field": "a_pre.A3_announced_price_delta"
+    },
+    {
+      "adjudicated_val": 2699000,
+      "coder_a_val": 46350000,
+      "coder_b_val": 2699000,
+      "event_id": "S3_ETSY_OFFSITE_ADS_2020",
+      "evidence_ref": "raw_snapshots/S3_ETSY_OFFSITE_ADS_2020/t0_sec_8k_ex99_1.htm verbatim: 'Active sellers (4) 2,699 [thousand]' (directly affected seller cohort; Ex 99.1 also lists 46,351k active buyers).",
+      "field": "a_pre.A0_pre_active_users"
+    },
+    {
+      "adjudicated_val": null,
+      "coder_a_val": 1200,
+      "coder_b_val": null,
+      "event_id": "S3_ETSY_OFFSITE_ADS_2020",
+      "evidence_ref": "raw_snapshots/S3_ETSY_OFFSITE_ADS_2020/t0_sec_8k_ex99_1.htm announces Offsite Ads launch without disclosing the 12%/15% seller fee rates verbatim in Exhibit 99.1.",
+      "field": "a_pre.A3_announced_price_delta"
+    },
+    {
+      "adjudicated_val": 35,
+      "coder_a_val": 34,
+      "coder_b_val": 35,
+      "event_id": "S3_ETSY_OFFSITE_ADS_2020",
+      "evidence_ref": "raw_snapshots/S3_ETSY_OFFSITE_ADS_2020/t0_sec_8k_ex99_1.htm (2020-02-26) announces Q2 2020 launch (2020-04-01 proxy; 2020 is a leap year -> 35 calendar days).",
+      "field": "block_b.B1c_notice_days"
+    },
+    {
+      "adjudicated_val": 1,
+      "coder_a_val": 0,
+      "coder_b_val": 1,
+      "event_id": "S3_AMAZON_TWITCH_SPLIT_2022",
+      "evidence_ref": "PROTOCOL.md Section 2.2 B2a at t0-1d (2022-09-20): YouTube Live and Facebook Gaming already operated full independent creator live-streaming + chat + membership monetization workflows (>= 4/5 core workflow).",
+      "field": "block_b.B2a_has_runnable_alt"
+    },
+    {
+      "adjudicated_val": 1,
+      "coder_a_val": 0,
+      "coder_b_val": 1,
+      "event_id": "S3_AMAZON_TWITCH_SPLIT_2022",
+      "evidence_ref": "PROTOCOL.md Section 2.2 B2c at t0-1d (2022-09-20): competing live-streaming platforms distribute directly via open web, iOS, Android, and smart-TV rails wholly outside Amazon/Twitch control.",
+      "field": "block_b.B2c_independent_dist_rail"
+    },
+    {
+      "adjudicated_val": "LOW",
+      "coder_a_val": "HIGH",
+      "coder_b_val": "LOW",
+      "event_id": "S3_AMAZON_TWITCH_SPLIT_2022",
+      "evidence_ref": "Multi-segment public parent (CIK:0001018724): affected sub-unit/EU cohort is < 10% of consolidated parent 10-K revenue (auxiliary B3c).",
+      "field": "block_b.B3c_cohort_rev_share"
+    },
+    {
+      "adjudicated_val": 0,
+      "coder_a_val": 1,
+      "coder_b_val": 0,
+      "event_id": "S3_AMAZON_TWITCH_SPLIT_2022",
+      "evidence_ref": "PROTOCOL.md Section 3 R2a requires prior $0 marginal fee; Twitch's 70/30 partner subscription split already charged a 30% platform take rate (infra cost is captured in R2b=1).",
+      "field": "rivals.R2a_subsidy_unwind"
+    },
+    {
+      "adjudicated_val": null,
+      "coder_a_val": 429000000,
+      "coder_b_val": null,
+      "event_id": "S3_PAYPAL_AUP_2022",
+      "evidence_ref": "Not verbatim in archived t0_policy_notice.html or CIK0001633917_paypal_facts.json; audited 2FY SEC financials already satisfy A-Pre.",
+      "field": "a_pre.A0_pre_active_users"
+    },
+    {
+      "adjudicated_val": 0,
+      "coder_a_val": 33,
+      "coder_b_val": 0,
+      "event_id": "S3_PAYPAL_AUP_2022",
+      "evidence_ref": "raw_snapshots/S3_PAYPAL_AUP_2022/t0_policy_notice.html verbatim: 'Last updated on September 20, 2021', already effective at t0=2022-10-01 (0 days notice in archived snapshot).",
+      "field": "block_b.B1c_notice_days"
+    },
+    {
+      "adjudicated_val": 36,
+      "coder_a_val": 41,
+      "coder_b_val": 36,
+      "event_id": "S3_APPLE_DMA_CTF_2024",
+      "evidence_ref": "raw_snapshots/S3_APPLE_DMA_CTF_2024/t0_announcement.html (2024-01-25) verbatim states 'March 2024' without a day-of-month; conservative start-of-month proxy 2024-03-01 (leap year) = 36 days (< 90d short notice).",
+      "field": "block_b.B1c_notice_days"
+    },
+    {
+      "adjudicated_val": "LOW",
+      "coder_a_val": "HIGH",
+      "coder_b_val": "LOW",
+      "event_id": "S3_APPLE_DMA_CTF_2024",
+      "evidence_ref": "Multi-segment public parent (CIK:0000320193): affected sub-unit/EU cohort is < 10% of consolidated parent 10-K revenue (auxiliary B3c).",
+      "field": "block_b.B3c_cohort_rev_share"
+    },
+    {
+      "adjudicated_val": 1,
+      "coder_a_val": 0,
+      "coder_b_val": 1,
+      "event_id": "S1_ALPHABET_PLAY_BILLING_2020",
+      "evidence_ref": "PROTOCOL.md Section 2.2 B3a prongs (i)&(iii) [conglomerate_sensitivity]: EU Commission Android Decision (AT.40099, Jul 2018) was in force and raw_snapshots/S1_ALPHABET_PLAY_BILLING_2020/t0_announcement.html cites pre-installed multi-homed Android stores (e.g. Samsung Galaxy Store).",
+      "field": "block_b.B3a_institutional_recourse"
+    },
+    {
+      "adjudicated_val": "LOW",
+      "coder_a_val": "HIGH",
+      "coder_b_val": "LOW",
+      "event_id": "S1_ALPHABET_PLAY_BILLING_2020",
+      "evidence_ref": "Multi-segment public parent (CIK:0001652044): affected sub-unit/EU cohort is < 10% of consolidated parent 10-K revenue (auxiliary B3c).",
+      "field": "block_b.B3c_cohort_rev_share"
+    },
+    {
+      "adjudicated_val": "LOW",
+      "coder_a_val": "MED",
+      "coder_b_val": "LOW",
+      "event_id": "S1_ORACLE_JAVA_SUB_2018",
+      "evidence_ref": "Multi-segment public parent (CIK:0001341439): affected sub-unit/EU cohort is < 10% of consolidated parent 10-K revenue (auxiliary B3c).",
+      "field": "block_b.B3c_cohort_rev_share"
+    },
+    {
+      "adjudicated_val": 0,
+      "coder_a_val": 1,
+      "coder_b_val": 0,
+      "event_id": "S1_ORACLE_JAVA_SUB_2018",
+      "evidence_ref": "Conglomerate sensitivity event with no archived pre-t0 Oracle SEC COGS/OI file in sec_companyfacts/; strict verifiable rule codes 0.",
+      "field": "rivals.R2a_subsidy_unwind"
+    }
+  ],
+  "experiment_id": "T16-PLATFORM-RETURN-V1",
+  "initial_irr_all_29": {
+    "all_per_primitive_ge_17_20": false,
+    "cell_match_rate": "163/174",
+    "cell_matches": 163,
+    "cell_total": 174,
+    "evaluated_events": 29,
+    "exact_vector_ge_9_10": false,
+    "exact_vector_match_rate": "20/29",
+    "exact_vector_matches": 20,
+    "g0_irr_passed": false,
+    "per_primitive_matches": {
+      "B1a_no_open_bulk_export": 28,
+      "B1b_workflow_contract_lock": 29,
+      "B2a_has_runnable_alt": 26,
+      "B2b_irrevocable_open_spec": 29,
+      "B2c_independent_dist_rail": 27,
+      "B3a_institutional_recourse": 24
+    },
+    "per_primitive_rates": {
+      "B1a_no_open_bulk_export": "28/29",
+      "B1b_workflow_contract_lock": "1/1",
+      "B2a_has_runnable_alt": "26/29",
+      "B2b_irrevocable_open_spec": "1/1",
+      "B2c_independent_dist_rail": "27/29",
+      "B3a_institutional_recourse": "24/29"
+    }
+  },
+  "initial_irr_primary_27": {
+    "all_per_primitive_ge_17_20": true,
+    "cell_match_rate": "76/81",
+    "cell_matches": 152,
+    "cell_total": 162,
+    "evaluated_events": 27,
+    "exact_vector_ge_9_10": false,
+    "exact_vector_match_rate": "19/27",
+    "exact_vector_matches": 19,
+    "g0_irr_passed": false,
+    "per_primitive_matches": {
+      "B1a_no_open_bulk_export": 26,
+      "B1b_workflow_contract_lock": 27,
+      "B2a_has_runnable_alt": 24,
+      "B2b_irrevocable_open_spec": 27,
+      "B2c_independent_dist_rail": 25,
+      "B3a_institutional_recourse": 23
+    },
+    "per_primitive_rates": {
+      "B1a_no_open_bulk_export": "26/27",
+      "B1b_workflow_contract_lock": "1/1",
+      "B2a_has_runnable_alt": "8/9",
+      "B2b_irrevocable_open_spec": "1/1",
+      "B2c_independent_dist_rail": "25/27",
+      "B3a_institutional_recourse": "23/27"
+    }
+  },
+  "schema": "t16-stage1-dual-coding-audit/v1",
+  "total_field_disagreements_logged": 83
+}

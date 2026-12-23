@@ -16,6 +16,8 @@
 
 ### 1. `rB` 配额过渡精确阈值与排外代价
 
+下表的前提是**每一轮都放新人进来**。模型本身也允许暂停进人：那样从库存 `1` 出发也能走到名额 `5`，所以这些数字不是任何做法都绕不过去的下限。
+
 | 过渡权力 | 最低初始库存 | 已证定理 |
 |---|---:|---|
 | 直接 `1 -> 5` 且不再改 | **49**（48 必崩） | `directFiveExactThreshold`, `directFiveCollapsesBelow49`, `directFiveWitness48And49` |
@@ -23,11 +25,11 @@
 | 可逆试探并回退 `1`（名额 `≥ 1`） | **4**（3 必崩） | `reversibleFirstThreeStepsCollapseBelow4`, `reversiblePulseSufficient4` |
 
 - **可逆构造**：9 轮脉冲周期（`armedPulseCycle`：已武装 `2` 后按 `2, 1×8` 轮换并在第 9 轮末重武装）保持人口结构并净增 `+4` 库存；第 0 轮武装 `2` 后重复 11 轮及第 12 轮前 8 步攒至 `51`，第 108 轮末切换至 `5`（达 `52`），第 116 轮达 `steadyStateRB 5 4` 且全程库存为正。
-- **排外代价与 `独 ⊭`**：`pulseCycleExcludesTwoEntrants` 与 `twelveCyclesExcludeTwentyFour` 机核每 9 轮只放进 `34` 名未受教者（固定名额 `1` 为 `36`），即每周期排斥 **2 人**（108 轮共排斥 **24 人**）。`valueReversalKeepsIsOughtOpen` 给出同一动力学下的目标反转：按「抵达名额 `5`」排序，可逆周期严格优于固定 `1`；按「接纳未受教者」排序，固定 `1` 严格优于可逆周期。
+- **排外代价与 `独 ⊭`**：`pulseCycleExcludesTwoEntrants` 与 `twelveCyclesExcludeTwentyFour` 机核每 9 轮只放进 `34` 名未受教者（固定名额 `1` 为 `36`），即每周期排斥 **2 人**（108 轮共排斥 **24 人**）。这只是攒库存那一段的代价：到了名额 `5`，每轮不再有未受教者进来，而固定名额 `1` 每轮进 `4` 名未受教者。所以差额在第 116 轮是 `40`，此后每轮再添 `4`，一直加下去（两种稳态每轮的总进人数都是 `5`）。`valueReversalKeepsIsOughtOpen` 给出同一动力学下的目标反转：按「抵达名额 `5`」排序，可逆周期严格优于固定 `1`；按「接纳未受教者」排序，固定 `1` 严格优于可逆周期。
 
-### 2. 同信息、同预算、同视野的三态对称比较
+### 2. 同一处境、同一视野下的三态比较（能力为预设）
 
-在 `RegimeScenario` 中三态共享同一 `sharedInfo`、`budget`、`horizon`、`shockWindow` 与需求参数，`allThreeModesCanStrictlyWin` 给出三组显式见证：
+在 `RegimeScenario` 中三态共享同一 `horizon`、`shockWindow` 与需求参数。`sharedInfo` 与 `budget` 只是标注，不进入成本，所以这里没有比较「同信息、同预算」；三态的能力和开销都是预设的。`allThreeModesCanStrictlyWin` 给出三组显式见证：
 
 - 冲击需求高（`10 > 5`）时，带日落条款的临时扩权 `expand` 严格胜出；
 - 需求适中（`5`）时，分散固定规则 `maintain` 严格胜出；
@@ -50,16 +52,16 @@
 
 ## 三、受控精确有理数实验
 
-目录 [t1-15-constrained-authority-v1](../../empirical/synthetic/t1-15-constrained-authority-v1/RESULTS.md)（协议见 [PROTOCOL.md](../../empirical/synthetic/t1-15-constrained-authority-v1/PROTOCOL.md)）仅使用 `int` 与 `fractions.Fraction`，零浮点、零裸 `assert`，`standing = "author-built-controlled"`，`FREEZE-SPEC.json` 仅锁定实验目录内 3 个文件：
+目录 [t1-15-constrained-authority-v1](../../empirical/synthetic/t1-15-constrained-authority-v1/RESULTS.md)（协议见 [PROTOCOL.md](../../empirical/synthetic/t1-15-constrained-authority-v1/PROTOCOL.md)）仅使用 `int` 与 `fractions.Fraction`，零浮点、零裸 `assert`，`standing = "author-built-controlled"`，`FREEZE-SPEC.json` 仅锁定实验目录内 3 个文件。总判为 **`MIXED`**，先读 [ERRATUM.md](../../empirical/synthetic/t1-15-constrained-authority-v1/ERRATUM.md)：协议、代码与结果在同一次提交落地，H3、H5 的写法又在有了结果之后改过。
 
 - **H1**：复算 `48/49`、穷举 `1024` 种单调 5 步前缀在库存 `10` 全军覆没（`11` 可行）、穷举 `500` 种前 4 步试探在库存 `3` 全军覆没（`4` 可行），并记录 `2` 人/9 轮与 `24` 人/108 轮排外账本。
 - **H2**：在 `13 × 7 = 91` 个同约束需求格上验证 `expand_sunset`、`maintain`、`contract` 各有非空严格胜出区域。
-- **H3**：在均匀、偏态、双峰三组先验下，特权信息差均严格为正，拉平信号后精确归零（`0/1`）；同一 `(worlds, prior, sig_fine, loss_matrix)` 博弈内将无协调组的可行动作限制为 `(0, 1)` 后保留严格正余量。
+- **H3（只是恒等核对，不作判定）**：拉平信号后的零差，是同一个函数用同样的参数算了两次；余量为正，是因为「无协调组」四个动作里只给了两个。这里只有一个决策者，说明不了协调有没有用。
 - **H4**：按 `recall_cost ∈ {0, 4, 12, 24, 48}` 与 `post ∈ 0..24` 给出精确回本阈值 `recall_cost / 7`，并定位超期失败区与短视野陷阱区。
-- **H5**：对照基线——日落延迟（`slip`）达阈值后临时扩权反转输给 `maintain`；将 `recall_cost` 作为等价减损额度补给 `maintain` 后，视成本高低出现清晰胜负翻转。
+- **H5**：对照基线——按最初协议列出的延迟（最长 `12` 轮）只到打平（`160 = 160`），当时却报成了「输」，**原预测未按原文达成**；首版程序另跑了协议没列的 `16` 轮，确实落败（`184 > 160`）；转折点 `13` 轮是看过结果后补的。另外，将 `recall_cost` 作为等价减损额度补给 `maintain` 后，视成本高低出现清晰胜负翻转。
 
 ## 四、诚实边界（未解与不夸大）
 
 - **作者自建（`author-built-controlled`）**：全部结论仅刻画所写离散动力学内的逻辑蕴含，不构成现实制度参数校准（`验 ⊭` / `NEVER_CERTIFIED_BY_FINITE_LOGS`）。
-- **价值未定（`独 ⊭`）**：定理能算出「从 `4` 升到 `5` 每 9 轮少进 `2` 人」，却不能替后来者决定这份排外代价是否值得支付，也未追踪被拒之门外者的去向。
+- **价值未定（`独 ⊭`）**：定理能算出「从 `1` 升到 `5`，攒库存时每 9 轮少进 `2` 个未受教者，到位后每轮少进 `4` 个」，却不能替后来者决定这份排外代价是否值得支付，也未追踪被拒之门外者的去向。
 - **仍待外部经验**：真实组织中的监督拖累、召回阻力、隐蔽信息差与退出成本，尚待独立外部观测检验。

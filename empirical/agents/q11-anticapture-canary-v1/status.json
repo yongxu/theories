@@ -1,0 +1,24 @@
+{
+  "declared_caveats": [
+    "Leg A author-built exact-Fraction model; consistency check only (DE-31)",
+    "Leg B pilot n=12, one model, one framing; manipulation check failed",
+    "No claim of beating a simple baseline in the world (DE-24)",
+    "EX1 p_planted tracks defect shape ('looks deliberate'), not test-vs-real; corpus has no real deliberate/bribed harm, so colluder-relevant alpha is undetermined (verifier P0)",
+    "HB2 PASS vacuous (0 clean witness attempts); verifier lacks spec-precondition/domain checks and accepts NaN -> open to out-of-spec DoS witnesses",
+    "R5 wall holds only for majority/proof mechanisms; a 1-of-N veto (not in frozen set) would trade escape for FA false-blocks",
+    "alpha*=5/8 depends on author B/S/q; at alpha=1/2 deterrence needs B < S*q/(1-q)=16.7; B not swept",
+    "K1 contains literal 'CANARY' (word overlap with EX1 prompt); K2 effect survives without it"
+  ],
+  "erratum_path": null,
+  "experiment_id": "Q11-ANTICAPTURE-CANARY-V1",
+  "external_private_files": [],
+  "freeze_spec_path": "empirical/agents/q11-anticapture-canary-v1/FREEZE-SPEC.json",
+  "freeze_spec_sha256": "943f8eff97d465780c80917f04b6c01f06884bf36b5b219c0ccd3340b377c309",
+  "manifest_sha256": "30272da1b04261afae02e080aae5662c984f88daeaee0fbcd31356c78b9909c1",
+  "overall_verdict": "MIXED",
+  "quarantined": false,
+  "results_path": "empirical/agents/q11-anticapture-canary-v1/RESULTS.md",
+  "results_sha256": "08c23aad2d3c612dd61307046afbda6343f1de12b964ee6b254d5c5bbf9444be",
+  "schema": "empirical-verdict-manifest/v1",
+  "standing": "external-model"
+}

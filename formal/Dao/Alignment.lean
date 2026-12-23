@@ -59,6 +59,7 @@ import Dao.Alignment.Theory.RelativeAlignmentArchitecture
 import Dao.Alignment.Theory.OnlineDistinctionGenesis
 import Dao.Alignment.Theory.ConcurrentHandoffBounds
 import Dao.Alignment.Theory.OpenProbeWall
+import Dao.Alignment.Theory.LayeredAntiCapture
 import Dao.Alignment.Theory.OpenBoundaryDiscovery
 import Dao.Alignment.Theory.VoluntaryRelease
 import Dao.Alignment.Theory.CompressionSpillover
@@ -69,6 +70,9 @@ import Dao.Alignment.Theory.DiversityPaceResilience
 import Dao.Alignment.Theory.ConstrainedAuthority
 import Dao.Alignment.Theory.OpenOntologyBoundary
 import Dao.Alignment.Theory.PlatformReturn
+import Dao.Alignment.Theory.PlatformReturnDynamics
+import Dao.Alignment.Theory.ExitObligationAndEscape
+import Dao.Alignment.Theory.DiscreteSupportObstruction
 
 -- Alignment Governance (`0`-axiom `Init`-only)
 import Dao.Alignment.Governance.GovState
@@ -108,6 +112,7 @@ import Dao.Alignment.Quantitative.ReflectiveAgency
 import Dao.Alignment.Quantitative.ProjectedReport
 import Dao.Alignment.Quantitative.ContactHistory
 import Dao.Alignment.Quantitative.ContextualProgress
+import Dao.Alignment.Quantitative.MarketRegimeDynamics
 
 -- Sole One-Way Mechanistic Bridge (`Mathlib` 3-axiom; imports `Dao.Learning.*`)
 import Dao.Alignment.Bridges.Mechanistic

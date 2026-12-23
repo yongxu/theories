@@ -1,5 +1,7 @@
 # T1-15 + N1-06 Controlled Exact-Rational Results
 
+> **Corrected on 2026-12-23: read [`ERRATUM.md`](ERRATUM.md) first.** H3 is an identity check and H5 was not met as first written; the overall verdict is `MIXED`. The table below prints what the program computed.
+
 - **Experiment ID**: `T1-15-CONSTRAINED-AUTHORITY-V1`
 - **Standing**: `author-built-controlled` (deterministic exact-rational study; NOT external-world evidence)
 - **Overall Verdict**: `PASS`

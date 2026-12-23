@@ -3,7 +3,7 @@
 > **定位（2026-12-23）**：本文件是本仓库 **透明从零（blank-slate / random-init / zero-altruism）Genesis 研究地基** 的唯一正本总账，旨在对抗切仓失忆税（[`DE-32`](../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md)）与怀旧滤镜（[`DE-09`](../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md)）。
 > **双边界纪律**：`NEVER_CERTIFIED_BY_FINITE_LOGS`（`验 ⊭`，有限观测不认证永久安全） · `PARAM_INDEP_UNDECIDABLE`（`独 ⊭`，动力学不逻辑蕴含规范应当）。
 > **主干接口**：[`docs/LOOP.md`](../LOOP.md)（`L5` / `L6` / `L10` / `L11`） · [`THEWAY.md`](../../THEWAY.md) · [`dead-ends-and-retractions.zh.md`](../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md)
-> **汇合与审阅说明（2026-12-23）**：本文件涉及的三项零公理 Lean 模块、预注册实验 `genesis-seam-a-v1` 及勘误 [`ERRATUM.md`](../../empirical/synthetic/genesis-seam-a-v1/ERRATUM.md) **均已合入本地 `main`**，并经 **Claude Opus (`high`)** 与 **Codex Astra (`gpt-6.3-astra/high`)** 独立只读审阅后完成收窄。[`docs/LOOP.md`](../LOOP.md) `L11` 停机线继续生效（**不再新增合成 `Q14` 模块**）；本文件不杜撰任何未执行的实验数字。
+> **汇合与审阅说明（2026-12-23）**：本文件涉及的三项零公理 Lean 模块、预注册实验 `genesis-seam-a-v1` 及勘误 [`ERRATUM.md`](../../empirical/synthetic/genesis-seam-a-v1/ERRATUM.md) **均已合入本地 `main`**，并经 **Claude Opus (`high`)** 与 **Codex Astra (`gpt-6.3-astra/high`)** 独立只读审阅后完成收窄。[`docs/LOOP.md`](../LOOP.md) `L11` 的 `Q14` 正半边仍为 `open`；本文件不杜撰任何未执行的实验数字。
 
 ---
 
@@ -136,6 +136,6 @@ CS1 的合成试验里，一旦宿主有能力辨认回报来源，原先顺带�
 
 ### 5.2 什么仍然保持 `open`（绝不夸大）
 
-1. **真实开放世界里无预设原语/环境的自主区分与关切生成（`docs/LOOP.md` `L11` `Q14` 正半边仍为 `open`，停机线继续生效）**：以上所有实验和 Lean 模块的输入空间、信道大小、探测动作类型、回报/成本结构或环境切换规则，仍由研究者在模型外部给定。`genesis-seam-a-v1` 仅是有界适应/资源试验，**不重开 `Q14`**，也**不启动 `v2`**。没有证明在无菜单、无预设电路与无预设观测原语的开放世界里，智能体能自主发明全新区分并维持它。
+1. **真实开放世界里无预设原语/环境的自主区分与关切生成（`docs/LOOP.md` `L11` `Q14` 正半边仍为 `open`）**：以上所有实验和 Lean 模块的输入空间、信道大小、探测动作类型、回报/成本结构或环境切换规则，仍由研究者在模型外部给定。`genesis-seam-a-v1` 仅是有界适应/资源试验，**没有回答 `Q14`**。没有证明在无菜单、无预设电路与无预设观测原语的开放世界里，智能体能自主发明全新区分并维持它。
 2. **预训练大模型的「形成 vs 检索」分离**：透明从零系统的结论**不能**直接充当当代前沿预训练 LLM 内部机制的实证（`D1` 混杂指令服从，`EMP1-E2c` 混杂双重惩罚，`L8 B5` 双模型 `INCONCLUSIVE`，`L11` 外部模型 `K1/K2/K3` 大多被击穿或未定）。
 3. **现实人机协作中的「已认出反证能否在期限前改变行动」**：`L5` 外部提交分裂在 `v6` 因 `SUPPLY_LIMITED` 停工；`L10` 的人类理解腿与 `L11` 的真实人类制度腿均为**不做（out of scope）**；`reversible-undo-audit-v1` 的历史回滚失败供给亦为 `SUPPLY_LIMITED`。形式定理与沙盒核验仍无法代替真实组织里承受代价的一方在来得及之前改弦更张。

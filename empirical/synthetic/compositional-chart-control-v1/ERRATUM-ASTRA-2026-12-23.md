@@ -48,7 +48,28 @@
 
 ## 3. Unchanged Verdicts & Open Boundaries
 
-- `quadtank-closed-loop-v1`: **`KILLED`** (hard stop honored; Stages B/C/D remain locked; zero `v2` retuning; `DE-15` confirmed; `DE-31: external-standard-physics-sim`, `standing: author-built`).
+- `quadtank-closed-loop-v1`: **`KILLED`** (zero `v2` retuning; this line also said "hard stop honored; Stages B/C/D remain locked", which is withdrawn, see §4; `DE-15` confirmed; `DE-31: external-standard-physics-sim`, `standing: author-built`).
 - `compositional-chart-control-v1`: **`MIXED`** (zero `v2` retuning; zero held-out rerun; `DE-31: external-standard-physics-sim`, `standing: author-built`).
 - `docs/LOOP.md` `L11` / `Q14` positive half remains **`open`**.
 - `formal/INDEX.md` at `c2cc2db3de` already reports **`88` `nanoda-v3`** (not stale `89`); zero forbidden Lean axioms or tokens.
+
+---
+
+## 4. Addendum from a second review (2026-12-23): two undisclosed departures from the plan
+
+The frozen files and both recorded verdicts stay as they are. `status.json` now points to this erratum.
+
+### 4.1 The rule for `KILL` was looser here than in the study before it
+
+- **Earlier rule** (Stage 0 plan and `quadtank-closed-loop-v1/stats.py`): against a strong rival or `C1a`/`C2a`, the result is a kill if either co-primary difference is negative, or if both p-values are at least `0.05`. A pass needs `p < 0.01` on both metrics.
+- **Rule used here** (`stats.py`, `PROTOCOL.md`): against a rival, a kill needs *both* differences to be zero or negative (a failed stationary gate or a truncation also kills). A pass needs only the smaller of the two p-values below `0.01`, with neither difference negative.
+- **Timing:** the quadruple-tank `KILLED` verdict was committed at 12:28 (`a07c06ca33`). The protocol with the looser rule was committed at 13:25 (`3e0110cdea`), before its own held-out run. Nothing in the package said that the rule had changed.
+- **Effect:** against `R7_EquivariantR6+` and `C2a_StructWriteBlock`, survival is higher by `0.167`, `M_viab` is lower by `0.0072`, and the p-values are `0.0625` and `0.0938`. Both clauses of the earlier rule are met. **Under the earlier rule this result is a `KILL`.** `MIXED` is correct only under the rule frozen for this study.
+
+### 4.2 The plan's limit on Lean modules was exceeded
+
+- The Stage 0 plan allowed at most one small Lean module before a Gate 2 `PASS`, and none after a `KILL`. It planned the CSTR trial only after a `PASS` on the quadruple tank.
+- `CoupledEndogenousRevision.lean` (`a5b58f72de`) used that one place. `GaugeAndCompositionalAtlas.lean` and `SwitchedContractionViability.lean` followed in `a84d208c2a`, with no `PASS` on either study. The authors described these two as unconditional mathematics, separate from the locked Stages B–D; they still exceed the limit of one module. The CSTR trial also ran without one.
+- The plan itself was headed "awaiting Ren's review". No record of its approval, or of a decision to depart from it, was found in the files or commit messages read.
+- The theorems are to be judged by what they state. Neither module is evidence that the controller works.
+- Neither study establishes that the structural operator helps. On the quadruple tank it did not beat its yoked control. Here it was ahead of that control on both metrics, but the adjusted p-values (`0.1055` and `0.0256`) miss the `0.01` bar.

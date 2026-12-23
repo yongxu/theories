@@ -1,0 +1,1619 @@
+{
+ "elapsed_seconds": 56.6,
+ "experiment_id": "Q14-PROSPECTIVE-QOLD-OPEN-SUBSTRATE-V1",
+ "git_at_run": {
+  "head": "07796b8ea2d283bbc9929972a394eff84bbfca83",
+  "locked_files_clean_in_git": true
+ },
+ "result": {
+  "gs_mixed_worlds": [],
+  "heldout_runs": [
+   {
+    "qold_t_obs": [
+     1.0,
+     2.406913306e-65,
+     7.888609052e-31,
+     6.469742813e-132
+    ],
+    "seed": 500000,
+    "substrate": "gray_scott",
+    "world": "W1",
+    "y": 0
+   },
+   {
+    "qold_t_obs": [
+     1.0,
+     3.837711265e-66,
+     7.888609052e-31,
+     1.234012595e-133
+    ],
+    "seed": 500001,
+    "substrate": "gray_scott",
+    "world": "W1",
+    "y": 0
+   },
+   {
+    "qold_t_obs": [
+     1.0,
+     9.089732193e-66,
+     7.888609052e-31,
+     9.632370654e-133
+    ],
+    "seed": 500002,
+    "substrate": "gray_scott",
+    "world": "W1",
+    "y": 0
+   },
+   {
+    "qold_t_obs": [
+     1.0,
+     3.588011766e-66,
+     7.888609052e-31,
+     1.6888111e-133
+    ],
+    "seed": 500003,
+    "substrate": "gray_scott",
+    "world": "W1",
+    "y": 0
+   },
+   {
+    "qold_t_obs": [
+     1.0,
+     1.581392993e-65,
+     7.888609052e-31,
+     2.772069676e-132
+    ],
+    "seed": 500004,
+    "substrate": "gray_scott",
+    "world": "W1",
+    "y": 0
+   },
+   {
+    "qold_t_obs": [
+     1.0,
+     3.237564254e-66,
+     7.888609052e-31,
+     1.102988004e-133
+    ],
+    "seed": 500005,
+    "substrate": "gray_scott",
+    "world": "W1",
+    "y": 0
+   },
+   {
+    "qold_t_obs": [
+     1.0,
+     7.385608519e-66,
+     7.888609052e-31,
+     5.550766941e-133
+    ],
+    "seed": 500006,
+    "substrate": "gray_scott",
+    "world": "W1",
+    "y": 0
+   },
+   {
+    "qold_t_obs": [
+     1.0,
+     4.583030293e-66,
+     7.888609052e-31,
+     3.078238989e-133
+    ],
+    "seed": 500007,
+    "substrate": "gray_scott",
+    "world": "W1",
+    "y": 0
+   },
+   {
+    "qold_t_obs": [
+     1.0,
+     7.495764146e-65,
+     7.888609052e-31,
+     7.326173989e-131
+    ],
+    "seed": 500008,
+    "substrate": "gray_scott",
+    "world": "W1",
+    "y": 0
+   },
+   {
+    "qold_t_obs": [
+     1.0,
+     4.98526635e-66,
+     7.888609052e-31,
+     3.169273751e-133
+    ],
+    "seed": 500009,
+    "substrate": "gray_scott",
+    "world": "W1",
+    "y": 0
+   },
+   {
+    "qold_t_obs": [
+     1.0,
+     9.622404236e-66,
+     7.888609052e-31,
+     1.088708533e-132
+    ],
+    "seed": 500010,
+    "substrate": "gray_scott",
+    "world": "W1",
+    "y": 0
+   },
+   {
+    "qold_t_obs": [
+     1.0,
+     6.026707717e-66,
+     7.888609052e-31,
+     1.690499099e-133
+    ],
+    "seed": 500011,
+    "substrate": "gray_scott",
+    "world": "W1",
+    "y": 0
+   },
+   {
+    "qold_t_obs": [
+     1.0,
+     6.874065657e-66,
+     7.888609052e-31,
+     3.295454628e-133
+    ],
+    "seed": 500012,
+    "substrate": "gray_scott",
+    "world": "W1",
+    "y": 0
+   },
+   {
+    "qold_t_obs": [
+     1.0,
+     4.525689548e-66,
+     7.888609052e-31,
+     1.984757743e-133
+    ],
+    "seed": 500013,
+    "substrate": "gray_scott",
+    "world": "W1",
+    "y": 0
+   },
+   {
+    "qold_t_obs": [
+     1.0,
+     1.682454187e-65,
+     7.888609052e-31,
+     2.958124779e-132
+    ],
+    "seed": 500014,
+    "substrate": "gray_scott",
+    "world": "W1",
+    "y": 0
+   },
+   {
+    "qold_t_obs": [
+     1.0,
+     3.311477517e-65,
+     7.888609052e-31,
+     1.57190585e-131
+    ],
+    "seed": 500015,
+    "substrate": "gray_scott",
+    "world": "W1",
+    "y": 0
+   },
+   {
+    "qold_t_obs": [
+     1.0,
+     6.015541882e-66,
+     7.888609052e-31,
+     5.661251323e-133
+    ],
+    "seed": 500016,
+    "substrate": "gray_scott",
+    "world": "W1",
+    "y": 0
+   },
+   {
+    "qold_t_obs": [
+     1.0,
+     1.195969083e-65,
+     7.888609052e-31,
+     9.015780566e-133
+    ],
+    "seed": 500017,
+    "substrate": "gray_scott",
+    "world": "W1",
+    "y": 0
+   },
+   {
+    "qold_t_obs": [
+     1.0,
+     6.333253511e-66,
+     7.888609052e-31,
+     6.606913971e-133
+    ],
+    "seed": 500018,
+    "substrate": "gray_scott",
+    "world": "W1",
+    "y": 0
+   },
+   {
+    "qold_t_obs": [
+     1.0,
+     1.13077499e-65,
+     7.888609052e-31,
+     1.97200684e-132
+    ],
+    "seed": 500019,
+    "substrate": "gray_scott",
+    "world": "W1",
+    "y": 0
+   },
+   {
+    "qold_t_obs": [
+     1.0,
+     1.182999803e-65,
+     7.888609052e-31,
+     1.285810322e-132
+    ],
+    "seed": 500020,
+    "substrate": "gray_scott",
+    "world": "W1",
+    "y": 0
+   },
+   {
+    "qold_t_obs": [
+     1.0,
+     2.64321371e-66,
+     7.888609052e-31,
+     7.609514122e-134
+    ],
+    "seed": 500021,
+    "substrate": "gray_scott",
+    "world": "W1",
+    "y": 0
+   },
+   {
+    "qold_t_obs": [
+     1.0,
+     7.528383644e-66,
+     7.888609052e-31,
+     6.691920693e-133
+    ],
+    "seed": 500022,
+    "substrate": "gray_scott",
+    "world": "W1",
+    "y": 0
+   },
+   {
+    "qold_t_obs": [
+     1.0,
+     6.33950801e-66,
+     7.888609052e-31,
+     4.958209075e-133
+    ],
+    "seed": 500023,
+    "substrate": "gray_scott",
+    "world": "W1",
+    "y": 0
+   },
+   {
+    "qold_t_obs": [
+     0.9999994577,
+     4.451404538e-19,
+     1.713099507e-16,
+     7.802888205e-39
+    ],
+    "seed": 501000,
+    "substrate": "gray_scott",
+    "world": "W2",
+    "y": 0
+   },
+   {
+    "qold_t_obs": [
+     0.3767302239,
+     0.2022076196,
+     0.001451716488,
+     0.0003470465395
+    ],
+    "seed": 501001,
+    "substrate": "gray_scott",
+    "world": "W2",
+    "y": 1
+   },
+   {
+    "qold_t_obs": [
+     0.3561436287,
+     0.2174781417,
+     0.002527538984,
+     0.001042837619
+    ],
+    "seed": 501002,
+    "substrate": "gray_scott",
+    "world": "W2",
+    "y": 1
+   },
+   {
+    "qold_t_obs": [
+     0.3436198567,
+     0.2516138305,
+     0.008056848283,
+     0.00216552618
+    ],
+    "seed": 501003,
+    "substrate": "gray_scott",
+    "world": "W2",
+    "y": 1
+   },
+   {
+    "qold_t_obs": [
+     0.3516378458,
+     0.2162270931,
+     0.0004617150917,
+     0.0002646876357
+    ],
+    "seed": 501004,
+    "substrate": "gray_scott",
+    "world": "W2",
+    "y": 1
+   },
+   {
+    "qold_t_obs": [
+     0.3437469646,
+     0.2242750662,
+     0.002340440435,
+     0.001143160004
+    ],
+    "seed": 501005,
+    "substrate": "gray_scott",
+    "world": "W2",
+    "y": 1
+   },
+   {
+    "qold_t_obs": [
+     0.5140758057,
+     0.1674216541,
+     0.02136959465,
+     0.006899175712
+    ],
+    "seed": 501006,
+    "substrate": "gray_scott",
+    "world": "W2",
+    "y": 1
+   },
+   {
+    "qold_t_obs": [
+     0.3624454651,
+     0.2117369169,
+     0.0007024775376,
+     0.0002390087193
+    ],
+    "seed": 501007,
+    "substrate": "gray_scott",
+    "world": "W2",
+    "y": 1
+   },
+   {
+    "qold_t_obs": [
+     0.5531591332,
+     0.1465542193,
+     0.02396478309,
+     0.00685661964
+    ],
+    "seed": 501008,
+    "substrate": "gray_scott",
+    "world": "W2",
+    "y": 1
+   },
+   {
+    "qold_t_obs": [
+     0.3418180869,
+     0.2205415168,
+     0.0001622146643,
+     0.0001121857087
+    ],
+    "seed": 501009,
+    "substrate": "gray_scott",
+    "world": "W2",
+    "y": 0
+   },
+   {
+    "qold_t_obs": [
+     0.4241146652,
+     0.1949529407,
+     0.002390201719,
+     0.0009166025828
+    ],
+    "seed": 501010,
+    "substrate": "gray_scott",
+    "world": "W2",
+    "y": 1
+   },
+   {
+    "qold_t_obs": [
+     0.3485776775,
+     0.2366727495,
+     0.001382191665,
+     0.0004454460616
+    ],
+    "seed": 501011,
+    "substrate": "gray_scott",
+    "world": "W2",
+    "y": 1
+   },
+   {
+    "qold_t_obs": [
+     0.3543206222,
+     0.2128470958,
+     0.001505790171,
+     0.0004789767408
+    ],
+    "seed": 501012,
+    "substrate": "gray_scott",
+    "world": "W2",
+    "y": 1
+   },
+   {
+    "qold_t_obs": [
+     0.3762879316,
+     0.2105469672,
+     0.001666765462,
+     0.0005020950198
+    ],
+    "seed": 501013,
+    "substrate": "gray_scott",
+    "world": "W2",
+    "y": 1
+   },
+   {
+    "qold_t_obs": [
+     0.3542234961,
+     0.221681082,
+     0.003623650933,
+     0.001326301035
+    ],
+    "seed": 501014,
+    "substrate": "gray_scott",
+    "world": "W2",
+    "y": 1
+   },
+   {
+    "qold_t_obs": [
+     0.364281851,
+     0.2144408074,
+     0.0008183411287,
+     0.0001691819862
+    ],
+    "seed": 501015,
+    "substrate": "gray_scott",
+    "world": "W2",
+    "y": 1
+   },
+   {
+    "qold_t_obs": [
+     0.3204743332,
+     0.2315000128,
+     0.001056592472,
+     0.0005233779588
+    ],
+    "seed": 501016,
+    "substrate": "gray_scott",
+    "world": "W2",
+    "y": 1
+   },
+   {
+    "qold_t_obs": [
+     0.3700533514,
+     0.2167317905,
+     0.001476338418,
+     0.000584167284
+    ],
+    "seed": 501017,
+    "substrate": "gray_scott",
+    "world": "W2",
+    "y": 1
+   },
+   {
+    "qold_t_obs": [
+     0.5289702632,
+     0.1669445615,
+     0.06511593219,
+     0.01564893365
+    ],
+    "seed": 501018,
+    "substrate": "gray_scott",
+    "world": "W2",
+    "y": 1
+   },
+   {
+    "qold_t_obs": [
+     0.3736687059,
+     0.2278551551,
+     0.018065867,
+     0.007727872435
+    ],
+    "seed": 501019,
+    "substrate": "gray_scott",
+    "world": "W2",
+    "y": 1
+   },
+   {
+    "qold_t_obs": [
+     0.3572540639,
+     0.2109658438,
+     0.0008297158259,
+     0.0003204734407
+    ],
+    "seed": 501020,
+    "substrate": "gray_scott",
+    "world": "W2",
+    "y": 1
+   },
+   {
+    "qold_t_obs": [
+     0.4486582931,
+     0.1874853732,
+     0.03924017736,
+     0.009387027552
+    ],
+    "seed": 501021,
+    "substrate": "gray_scott",
+    "world": "W2",
+    "y": 1
+   },
+   {
+    "qold_t_obs": [
+     0.3899348251,
+     0.2129958092,
+     0.008211444987,
+     0.003601526276
+    ],
+    "seed": 501022,
+    "substrate": "gray_scott",
+    "world": "W2",
+    "y": 1
+   },
+   {
+    "qold_t_obs": [
+     0.362364188,
+     0.2167464444,
+     0.001880833748,
+     0.0007409441249
+    ],
+    "seed": 501023,
+    "substrate": "gray_scott",
+    "world": "W2",
+    "y": 1
+   },
+   {
+    "qold_t_obs": [
+     1.0,
+     9.649570432e-55,
+     2.480597768e-31,
+     5.989206588e-111
+    ],
+    "seed": 502000,
+    "substrate": "gray_scott",
+    "world": "W3",
+    "y": 0
+   },
+   {
+    "qold_t_obs": [
+     1.0,
+     7.581289218e-55,
+     5.171763877e-31,
+     3.127376063e-111
+    ],
+    "seed": 502001,
+    "substrate": "gray_scott",
+    "world": "W3",
+    "y": 0
+   },
+   {
+    "qold_t_obs": [
+     1.0,
+     1.087448084e-54,
+     3.787662224e-31,
+     1.376729132e-110
+    ],
+    "seed": 502002,
+    "substrate": "gray_scott",
+    "world": "W3",
+    "y": 0
+   },
+   {
+    "qold_t_obs": [
+     1.0,
+     9.547379523e-55,
+     2.573042406e-31,
+     9.128501803e-111
+    ],
+    "seed": 502003,
+    "substrate": "gray_scott",
+    "world": "W3",
+    "y": 0
+   },
+   {
+    "qold_t_obs": [
+     1.0,
+     1.37229806e-54,
+     1.666571379e-31,
+     2.256685315e-110
+    ],
+    "seed": 502004,
+    "substrate": "gray_scott",
+    "world": "W3",
+    "y": 0
+   },
+   {
+    "qold_t_obs": [
+     1.0,
+     8.727258244e-55,
+     3.081487911e-31,
+     5.235991869e-111
+    ],
+    "seed": 502005,
+    "substrate": "gray_scott",
+    "world": "W3",
+    "y": 0
+   },
+   {
+    "qold_t_obs": [
+     1.0,
+     1.12864319e-54,
+     3.702921306e-31,
+     2.147592329e-110
+    ],
+    "seed": 502006,
+    "substrate": "gray_scott",
+    "world": "W3",
+    "y": 0
+   },
+   {
+    "qold_t_obs": [
+     1.0,
+     9.949942554e-55,
+     2.457486609e-31,
+     1.281412513e-110
+    ],
+    "seed": 502007,
+    "substrate": "gray_scott",
+    "world": "W3",
+    "y": 0
+   },
+   {
+    "qold_t_obs": [
+     1.0,
+     1.069801812e-54,
+     3.081487911e-31,
+     1.087000478e-110
+    ],
+    "seed": 502008,
+    "substrate": "gray_scott",
+    "world": "W3",
+    "y": 0
+   },
+   {
+    "qold_t_obs": [
+     1.0,
+     1.066963018e-54,
+     3.928897087e-31,
+     1.691991923e-110
+    ],
+    "seed": 502009,
+    "substrate": "gray_scott",
+    "world": "W3",
+    "y": 0
+   },
+   {
+    "qold_t_obs": [
+     1.0,
+     1.011368598e-54,
+     3.928897087e-31,
+     1.374528888e-110
+    ],
+    "seed": 502010,
+    "substrate": "gray_scott",
+    "world": "W3",
+    "y": 0
+   },
+   {
+    "qold_t_obs": [
+     1.0,
+     9.238063931e-55,
+     1.972152263e-31,
+     5.422747398e-111
+    ],
+    "seed": 502011,
+    "substrate": "gray_scott",
+    "world": "W3",
+    "y": 0
+   },
+   {
+    "qold_t_obs": [
+     1.0,
+     1.032076508e-54,
+     3.815909196e-31,
+     1.146081003e-110
+    ],
+    "seed": 502012,
+    "substrate": "gray_scott",
+    "world": "W3",
+    "y": 0
+   },
+   {
+    "qold_t_obs": [
+     1.0,
+     1.155106963e-54,
+     3.702921306e-31,
+     1.768835751e-110
+    ],
+    "seed": 502013,
+    "substrate": "gray_scott",
+    "world": "W3",
+    "y": 0
+   },
+   {
+    "qold_t_obs": [
+     1.0,
+     8.369626816e-55,
+     2.688598202e-31,
+     7.464519158e-111
+    ],
+    "seed": 502014,
+    "substrate": "gray_scott",
+    "world": "W3",
+    "y": 0
+   },
+   {
+    "qold_t_obs": [
+     1.0,
+     1.335287934e-54,
+     1.972152263e-31,
+     1.638004242e-110
+    ],
+    "seed": 502015,
+    "substrate": "gray_scott",
+    "world": "W3",
+    "y": 0
+   },
+   {
+    "qold_t_obs": [
+     1.0,
+     1.119591065e-54,
+     3.815909196e-31,
+     1.409630126e-110
+    ],
+    "seed": 502016,
+    "substrate": "gray_scott",
+    "world": "W3",
+    "y": 0
+   },
+   {
+    "qold_t_obs": [
+     1.0,
+     9.863777694e-55,
+     1.972152263e-31,
+     1.507561353e-110
+    ],
+    "seed": 502017,
+    "substrate": "gray_scott",
+    "world": "W3",
+    "y": 0
+   },
+   {
+    "qold_t_obs": [
+     1.0,
+     1.04481434e-54,
+     2.596153565e-31,
+     8.253391443e-111
+    ],
+    "seed": 502018,
+    "substrate": "gray_scott",
+    "world": "W3",
+    "y": 0
+   },
+   {
+    "qold_t_obs": [
+     1.0,
+     1.017193116e-54,
+     4.437342592e-31,
+     1.707120376e-110
+    ],
+    "seed": 502019,
+    "substrate": "gray_scott",
+    "world": "W3",
+    "y": 0
+   },
+   {
+    "qold_t_obs": [
+     1.0,
+     1.341255046e-54,
+     7.755077909e-32,
+     1.934402187e-110
+    ],
+    "seed": 502020,
+    "substrate": "gray_scott",
+    "world": "W3",
+    "y": 0
+   },
+   {
+    "qold_t_obs": [
+     1.0,
+     9.296896188e-55,
+     2.503708928e-31,
+     1.046944636e-110
+    ],
+    "seed": 502021,
+    "substrate": "gray_scott",
+    "world": "W3",
+    "y": 0
+   },
+   {
+    "qold_t_obs": [
+     1.0,
+     1.026401533e-54,
+     3.702921306e-31,
+     6.659405517e-111
+    ],
+    "seed": 502022,
+    "substrate": "gray_scott",
+    "world": "W3",
+    "y": 0
+   },
+   {
+    "qold_t_obs": [
+     1.0,
+     1.008745001e-54,
+     3.081487911e-31,
+     1.03340428e-110
+    ],
+    "seed": 502023,
+    "substrate": "gray_scott",
+    "world": "W3",
+    "y": 0
+   },
+   {
+    "qold_t_obs": [
+     0.9999999375,
+     1.63136442e-31,
+     8.39519894e-19,
+     6.51353274e-64
+    ],
+    "seed": 503000,
+    "substrate": "gray_scott",
+    "world": "W4",
+    "y": 0
+   },
+   {
+    "qold_t_obs": [
+     0.9999999287,
+     3.460315682e-31,
+     1.250583264e-18,
+     3.627882745e-63
+    ],
+    "seed": 503001,
+    "substrate": "gray_scott",
+    "world": "W4",
+    "y": 0
+   },
+   {
+    "qold_t_obs": [
+     0.9999999353,
+     1.882370752e-31,
+     9.273055322e-19,
+     7.346584931e-64
+    ],
+    "seed": 503002,
+    "substrate": "gray_scott",
+    "world": "W4",
+    "y": 0
+   },
+   {
+    "qold_t_obs": [
+     0.9999999295,
+     3.510143496e-31,
+     1.239173114e-18,
+     3.106738612e-63
+    ],
+    "seed": 503003,
+    "substrate": "gray_scott",
+    "world": "W4",
+    "y": 0
+   },
+   {
+    "qold_t_obs": [
+     0.9999999365,
+     2.367600448e-31,
+     9.577276251e-19,
+     1.960835299e-63
+    ],
+    "seed": 503004,
+    "substrate": "gray_scott",
+    "world": "W4",
+    "y": 0
+   },
+   {
+    "qold_t_obs": [
+     0.9999999229,
+     4.694783688e-31,
+     1.48986159e-18,
+     6.252577558e-63
+    ],
+    "seed": 503005,
+    "substrate": "gray_scott",
+    "world": "W4",
+    "y": 0
+   },
+   {
+    "qold_t_obs": [
+     0.9999999341,
+     2.135184987e-31,
+     9.793884905e-19,
+     1.435194921e-63
+    ],
+    "seed": 503006,
+    "substrate": "gray_scott",
+    "world": "W4",
+    "y": 0
+   },
+   {
+    "qold_t_obs": [
+     0.9999999255,
+     4.334265432e-31,
+     1.479758179e-18,
+     4.785409287e-63
+    ],
+    "seed": 503007,
+    "substrate": "gray_scott",
+    "world": "W4",
+    "y": 0
+   },
+   {
+    "qold_t_obs": [
+     0.9999999312,
+     3.084661292e-31,
+     1.117041759e-18,
+     2.069264502e-63
+    ],
+    "seed": 503008,
+    "substrate": "gray_scott",
+    "world": "W4",
+    "y": 0
+   },
+   {
+    "qold_t_obs": [
+     0.9999999378,
+     1.628529634e-31,
+     8.610421716e-19,
+     6.937767442e-64
+    ],
+    "seed": 503009,
+    "substrate": "gray_scott",
+    "world": "W4",
+    "y": 0
+   },
+   {
+    "qold_t_obs": [
+     0.9999999377,
+     1.598698359e-31,
+     8.900046194e-19,
+     5.373575302e-64
+    ],
+    "seed": 503010,
+    "substrate": "gray_scott",
+    "world": "W4",
+    "y": 0
+   },
+   {
+    "qold_t_obs": [
+     0.9999999302,
+     2.986136756e-31,
+     1.143220881e-18,
+     2.39791371e-63
+    ],
+    "seed": 503011,
+    "substrate": "gray_scott",
+    "world": "W4",
+    "y": 0
+   },
+   {
+    "qold_t_obs": [
+     0.9999999301,
+     2.775319373e-31,
+     1.095535838e-18,
+     1.665003346e-63
+    ],
+    "seed": 503012,
+    "substrate": "gray_scott",
+    "world": "W4",
+    "y": 0
+   },
+   {
+    "qold_t_obs": [
+     0.9999999323,
+     2.010394014e-31,
+     1.045756087e-18,
+     1.334547084e-63
+    ],
+    "seed": 503013,
+    "substrate": "gray_scott",
+    "world": "W4",
+    "y": 0
+   },
+   {
+    "qold_t_obs": [
+     0.9999999328,
+     2.195998389e-31,
+     1.001327546e-18,
+     1.261701113e-63
+    ],
+    "seed": 503014,
+    "substrate": "gray_scott",
+    "world": "W4",
+    "y": 0
+   },
+   {
+    "qold_t_obs": [
+     0.9999999365,
+     1.781152285e-31,
+     9.162194437e-19,
+     5.670407129e-64
+    ],
+    "seed": 503015,
+    "substrate": "gray_scott",
+    "world": "W4",
+    "y": 0
+   },
+   {
+    "qold_t_obs": [
+     0.9999999367,
+     1.733062404e-31,
+     8.338469989e-19,
+     6.094260684e-64
+    ],
+    "seed": 503016,
+    "substrate": "gray_scott",
+    "world": "W4",
+    "y": 0
+   },
+   {
+    "qold_t_obs": [
+     0.9999999296,
+     3.052145675e-31,
+     1.179420308e-18,
+     2.365724828e-63
+    ],
+    "seed": 503017,
+    "substrate": "gray_scott",
+    "world": "W4",
+    "y": 0
+   },
+   {
+    "qold_t_obs": [
+     0.999999929,
+     2.900928883e-31,
+     1.225768821e-18,
+     2.217342135e-63
+    ],
+    "seed": 503018,
+    "substrate": "gray_scott",
+    "world": "W4",
+    "y": 0
+   },
+   {
+    "qold_t_obs": [
+     0.9999999352,
+     2.115576392e-31,
+     9.560459332e-19,
+     9.460377831e-64
+    ],
+    "seed": 503019,
+    "substrate": "gray_scott",
+    "world": "W4",
+    "y": 0
+   },
+   {
+    "qold_t_obs": [
+     0.999999935,
+     2.129794284e-31,
+     1.01435118e-18,
+     1.180957177e-63
+    ],
+    "seed": 503020,
+    "substrate": "gray_scott",
+    "world": "W4",
+    "y": 0
+   },
+   {
+    "qold_t_obs": [
+     0.9999999362,
+     1.892077269e-31,
+     8.652861921e-19,
+     8.106761513e-64
+    ],
+    "seed": 503021,
+    "substrate": "gray_scott",
+    "world": "W4",
+    "y": 0
+   },
+   {
+    "qold_t_obs": [
+     0.9999999366,
+     1.751671702e-31,
+     8.827265482e-19,
+     8.31349599e-64
+    ],
+    "seed": 503022,
+    "substrate": "gray_scott",
+    "world": "W4",
+    "y": 0
+   },
+   {
+    "qold_t_obs": [
+     0.9999999322,
+     2.206130977e-31,
+     1.049701934e-18,
+     8.665150862e-64
+    ],
+    "seed": 503023,
+    "substrate": "gray_scott",
+    "world": "W4",
+    "y": 0
+   },
+   {
+    "qold_t_obs": [
+     5e-324,
+     5e-324,
+     0.0,
+     0.0
+    ],
+    "seed": 950000,
+    "substrate": "allee_control",
+    "world": "NC",
+    "y": 0
+   },
+   {
+    "qold_t_obs": [
+     1.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    "seed": 950001,
+    "substrate": "allee_control",
+    "world": "NC",
+    "y": 1
+   },
+   {
+    "qold_t_obs": [
+     1.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    "seed": 950002,
+    "substrate": "allee_control",
+    "world": "NC",
+    "y": 1
+   },
+   {
+    "qold_t_obs": [
+     1.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    "seed": 950003,
+    "substrate": "allee_control",
+    "world": "NC",
+    "y": 1
+   },
+   {
+    "qold_t_obs": [
+     5e-324,
+     5e-324,
+     0.0,
+     0.0
+    ],
+    "seed": 950004,
+    "substrate": "allee_control",
+    "world": "NC",
+    "y": 0
+   },
+   {
+    "qold_t_obs": [
+     1.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    "seed": 950005,
+    "substrate": "allee_control",
+    "world": "NC",
+    "y": 1
+   },
+   {
+    "qold_t_obs": [
+     1.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    "seed": 950006,
+    "substrate": "allee_control",
+    "world": "NC",
+    "y": 1
+   },
+   {
+    "qold_t_obs": [
+     1.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    "seed": 950007,
+    "substrate": "allee_control",
+    "world": "NC",
+    "y": 1
+   },
+   {
+    "qold_t_obs": [
+     1.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    "seed": 950008,
+    "substrate": "allee_control",
+    "world": "NC",
+    "y": 1
+   },
+   {
+    "qold_t_obs": [
+     1.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    "seed": 950009,
+    "substrate": "allee_control",
+    "world": "NC",
+    "y": 1
+   },
+   {
+    "qold_t_obs": [
+     1.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    "seed": 950010,
+    "substrate": "allee_control",
+    "world": "NC",
+    "y": 1
+   },
+   {
+    "qold_t_obs": [
+     1.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    "seed": 950011,
+    "substrate": "allee_control",
+    "world": "NC",
+    "y": 1
+   },
+   {
+    "qold_t_obs": [
+     1.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    "seed": 950012,
+    "substrate": "allee_control",
+    "world": "NC",
+    "y": 1
+   },
+   {
+    "qold_t_obs": [
+     5e-324,
+     5e-324,
+     0.0,
+     0.0
+    ],
+    "seed": 950013,
+    "substrate": "allee_control",
+    "world": "NC",
+    "y": 0
+   },
+   {
+    "qold_t_obs": [
+     1.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    "seed": 950014,
+    "substrate": "allee_control",
+    "world": "NC",
+    "y": 1
+   },
+   {
+    "qold_t_obs": [
+     1.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    "seed": 950015,
+    "substrate": "allee_control",
+    "world": "NC",
+    "y": 1
+   },
+   {
+    "qold_t_obs": [
+     5e-324,
+     5e-324,
+     0.0,
+     0.0
+    ],
+    "seed": 950016,
+    "substrate": "allee_control",
+    "world": "NC",
+    "y": 0
+   },
+   {
+    "qold_t_obs": [
+     1.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    "seed": 950017,
+    "substrate": "allee_control",
+    "world": "NC",
+    "y": 1
+   },
+   {
+    "qold_t_obs": [
+     1.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    "seed": 950018,
+    "substrate": "allee_control",
+    "world": "NC",
+    "y": 1
+   },
+   {
+    "qold_t_obs": [
+     1.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    "seed": 950019,
+    "substrate": "allee_control",
+    "world": "NC",
+    "y": 1
+   },
+   {
+    "qold_t_obs": [
+     1.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    "seed": 950020,
+    "substrate": "allee_control",
+    "world": "NC",
+    "y": 1
+   },
+   {
+    "qold_t_obs": [
+     1.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    "seed": 950021,
+    "substrate": "allee_control",
+    "world": "NC",
+    "y": 1
+   },
+   {
+    "qold_t_obs": [
+     1.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    "seed": 950022,
+    "substrate": "allee_control",
+    "world": "NC",
+    "y": 1
+   },
+   {
+    "qold_t_obs": [
+     1.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    "seed": 950023,
+    "substrate": "allee_control",
+    "world": "NC",
+    "y": 1
+   }
+  ],
+  "nc": {
+   "heldout_viable": 20,
+   "mixed_by_training": true,
+   "n_heldout": 24,
+   "n_train": 24,
+   "train_viable": 21
+  },
+  "nc_H3": {
+   "pass": true,
+   "spec4_minus_maj_at_h3_time": "0/1"
+  },
+  "nc_checks": {
+   "baseline_end": {
+    "H1_supply": false,
+    "H2_raw_beats_fixed": false,
+    "acc": {
+     "MAJ": "5/6",
+     "QOLD4": "1/1",
+     "QOLD_BIN": "1/1",
+     "RAND4": "5/6",
+     "RANDSPEC4": "5/6",
+     "SPEC4": "5/6",
+     "SPEC_FULL": "5/6"
+    },
+    "mcnemar_spec4_vs_qold4": {
+     "b_spec4_only": 0,
+     "c_qold4_only": 4,
+     "p_one_sided": "1/1"
+    },
+    "mcnemar_spec4_vs_qold_bin": {
+     "b_spec4_only": 0,
+     "c_qold_bin_only": 4,
+     "p_one_sided": "1/1"
+    },
+    "n_held": 24,
+    "n_viable": 20,
+    "outside_baseline_support": "1/24",
+    "qold_bin_collisions": 46,
+    "qold_bin_split_pairs": 0,
+    "split_fraction": "0/1"
+   },
+   "t_obs": {
+    "H1_supply": false,
+    "H2_raw_beats_fixed": false,
+    "acc": {
+     "MAJ": "5/6",
+     "QOLD4": "1/1",
+     "QOLD_BIN": "1/1",
+     "RAND4": "1/1",
+     "RANDSPEC4": "5/6",
+     "SPEC4": "5/6",
+     "SPEC_FULL": "5/6"
+    },
+    "mcnemar_spec4_vs_qold4": {
+     "b_spec4_only": 0,
+     "c_qold4_only": 4,
+     "p_one_sided": "1/1"
+    },
+    "mcnemar_spec4_vs_qold_bin": {
+     "b_spec4_only": 0,
+     "c_qold_bin_only": 4,
+     "p_one_sided": "1/1"
+    },
+    "n_held": 24,
+    "n_viable": 20,
+    "outside_baseline_support": "1/6",
+    "qold_bin_collisions": 196,
+    "qold_bin_split_pairs": 0,
+    "split_fraction": "0/1"
+   }
+  },
+  "nc_full_criterion_pass": false,
+  "nc_g4_false_alarm": false,
+  "nc_g4_false_alarm_times": [],
+  "nc_profile": {
+   "0": {
+    "MAJ": "5/6",
+    "QOLD4": "7/8",
+    "QOLD_BIN": "5/6",
+    "RAND4": "19/24",
+    "RANDSPEC4": "5/6",
+    "SPEC4": "5/6",
+    "SPEC_FULL": "5/6"
+   },
+   "1500": {
+    "MAJ": "5/6",
+    "QOLD4": "1/1",
+    "QOLD_BIN": "1/1",
+    "RAND4": "1/1",
+    "RANDSPEC4": "5/6",
+    "SPEC4": "5/6",
+    "SPEC_FULL": "5/6"
+   },
+   "300": {
+    "MAJ": "5/6",
+    "QOLD4": "1/1",
+    "QOLD_BIN": "1/1",
+    "RAND4": "5/6",
+    "RANDSPEC4": "5/6",
+    "SPEC4": "5/6",
+    "SPEC_FULL": "5/6"
+   },
+   "3000": {
+    "MAJ": "5/6",
+    "QOLD4": "1/1",
+    "QOLD_BIN": "1/1",
+    "RAND4": "1/1",
+    "RANDSPEC4": "5/6",
+    "SPEC4": "5/6",
+    "SPEC_FULL": "5/6"
+   },
+   "750": {
+    "MAJ": "5/6",
+    "QOLD4": "1/1",
+    "QOLD_BIN": "1/1",
+    "RAND4": "1/1",
+    "RANDSPEC4": "5/6",
+    "SPEC4": "5/6",
+    "SPEC_FULL": "5/6"
+   }
+  },
+  "verdict": "SUPPLY_LIMITED",
+  "worlds": [
+   {
+    "F": 0.0367,
+    "heldout_viable": 0,
+    "k": 0.0649,
+    "mixed_by_training": false,
+    "n_heldout": 24,
+    "n_train": 24,
+    "train_viable": 0,
+    "world": "W1"
+   },
+   {
+    "F": 0.026,
+    "heldout_viable": 22,
+    "k": 0.051,
+    "mixed_by_training": false,
+    "n_heldout": 24,
+    "n_train": 24,
+    "train_viable": 23,
+    "world": "W2"
+   },
+   {
+    "F": 0.022,
+    "heldout_viable": 0,
+    "k": 0.061,
+    "mixed_by_training": false,
+    "n_heldout": 24,
+    "n_train": 24,
+    "train_viable": 0,
+    "world": "W3"
+   },
+   {
+    "F": 0.014,
+    "heldout_viable": 0,
+    "k": 0.047,
+    "mixed_by_training": false,
+    "n_heldout": 24,
+    "n_train": 24,
+    "train_viable": 0,
+    "world": "W4"
+   }
+  ]
+ },
+ "spec_sha256": "02bfb631da1b7f7f6fab8b41a7f570f92468a636bfdb91331306b4cc6df84681",
+ "standing": "author-built"
+}

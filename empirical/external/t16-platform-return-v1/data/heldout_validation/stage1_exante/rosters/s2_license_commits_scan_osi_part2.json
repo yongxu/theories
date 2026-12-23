@@ -1,0 +1,1619 @@
+{
+  "errors": 0,
+  "flagged": [
+    {
+      "commits": [
+        {
+          "date": "2019-05-28T14:17:22Z",
+          "file": "LICENSE",
+          "msg": "Facebook sync (May 2019) + relicense (#838)",
+          "sha": "a8118acbc516b0263dde610862c806400cc48bf5"
+        }
+      ],
+      "n_commits": 1,
+      "repo": "facebookresearch/faiss"
+    },
+    {
+      "commits": [
+        {
+          "date": "2020-08-05T07:44:42Z",
+          "file": "LICENSE",
+          "msg": "Change license of all GPLv3 files to MPL-2.0",
+          "sha": "aa0ec40102d837ead2bb8f001ff7a5a47b9d8e6d"
+        },
+        {
+          "date": "2018-03-24T09:33:24Z",
+          "file": "LICENSE",
+          "msg": "Add license notice to all files",
+          "sha": "675601657282e1620720c8dc1517b60dc21c48da"
+        }
+      ],
+      "n_commits": 2,
+      "repo": "ocrmypdf/OCRmyPDF"
+    },
+    {
+      "commits": [
+        {
+          "date": "2024-05-26T09:29:27Z",
+          "file": "LICENSE",
+          "msg": "license: fix formatting and remove year in licenses (#6451)",
+          "sha": "3a6fdc05681841c30fe4e27b63924c7908ea4634"
+        },
+        {
+          "date": "2023-01-27T15:05:48Z",
+          "file": "LICENSE",
+          "msg": "chore: update year in LICENSE files (#5402)",
+          "sha": "a18b3645f3b206eaa63200707422a4deaea984e8"
+        },
+        {
+          "date": "2022-01-27T21:36:21Z",
+          "file": "LICENSE",
+          "msg": "chore: update year in LICENSE files (#4429)",
+          "sha": "986b88b3f1617085f292f294fde30e75bb39f9fb"
+        },
+        {
+          "date": "2021-03-30T19:45:13Z",
+          "file": "LICENSE",
+          "msg": "chore: update years in all licenses (#3665)",
+          "sha": "8fc49dc522841101c25dbe7ffe222b64a896b5ab"
+        },
+        {
+          "date": "2019-01-07T07:25:55Z",
+          "file": "LICENSE",
+          "msg": "Bump version to 0.1.14. (#836)",
+          "sha": "961aae41c4074ee3ccab09648e870cfa8592724c"
+        },
+        {
+          "date": "2018-03-10T04:07:09Z",
+          "file": "LICENSE",
+          "msg": "Relicense Tokio exclusively under the MIT license. (#215)",
+          "sha": "4d514b7eb3a3bb6173b6f2c66dda7851e79739b4"
+        }
+      ],
+      "n_commits": 6,
+      "repo": "tokio-rs/tokio"
+    },
+    {
+      "commits": [
+        {
+          "date": "2019-07-30T14:48:23Z",
+          "file": "LICENSE",
+          "msg": "Relicense fairseq under MIT license (#786)",
+          "sha": "e75cff5f2c1d62f12dc911e0bf420025eb1a4e33"
+        }
+      ],
+      "n_commits": 1,
+      "repo": "facebookresearch/fairseq"
+    },
+    {
+      "commits": [
+        {
+          "date": "2022-09-21T06:24:25Z",
+          "file": "LICENSE",
+          "msg": "chore: upgrade GPL to v3",
+          "sha": "fe2f54fcf671aaf92cac9dd99cb981164321f803"
+        },
+        {
+          "date": "2021-12-06T10:15:17Z",
+          "file": "LICENSE",
+          "msg": "chore: \u5347\u7ea7 License \u5230 GPLv3",
+          "sha": "6b4bc1bdb5f6485f9ec063af6285dd12d26d720c"
+        },
+        {
+          "date": "2021-12-06T09:45:54Z",
+          "file": "LICENSE",
+          "msg": "chore: change license",
+          "sha": "c92d36391f58f8ad2c72c111e9ab541a799b41f8"
+        }
+      ],
+      "n_commits": 3,
+      "repo": "jumpserver/jumpserver"
+    },
+    {
+      "commits": [
+        {
+          "date": "2019-04-16T21:40:15Z",
+          "file": "LICENSE",
+          "msg": "Change license from MIT to Apache 2.0.",
+          "sha": "743b84aeaa905dcb0bd044d683b037a237e3ea76"
+        }
+      ],
+      "n_commits": 1,
+      "repo": "authelia/authelia"
+    },
+    {
+      "commits": [
+        {
+          "date": "2024-01-01T02:51:24Z",
+          "file": "LICENSE",
+          "msg": "Switch to 2013-2024. v6.0.109",
+          "sha": "2a2da2253f7ef2e617a6ef364787df053f364b33"
+        },
+        {
+          "date": "2023-01-01T00:56:20Z",
+          "file": "LICENSE",
+          "msg": "SRS5: Update license date to 2023. v5.0.123",
+          "sha": "c46ef81ff284322cb9a934478f7ae15ab8b9f16b"
+        },
+        {
+          "date": "2022-06-20T11:22:25Z",
+          "file": "LICENSE",
+          "msg": "Update date from 2021 to 2022.",
+          "sha": "d117145b9576292060387c18e0502c47a987d158"
+        },
+        {
+          "date": "2022-06-17T09:39:42Z",
+          "file": "LICENSE",
+          "msg": "Refine licence as main LICENSE and DUAL.",
+          "sha": "06e868054551acaf5e7b4e141643f650f5225a40"
+        },
+        {
+          "date": "2022-01-13T10:40:22Z",
+          "file": "LICENSE",
+          "msg": "Switch LICENSE from MIT to **MIT or MulanPSL-2.0**. v5.0.21",
+          "sha": "d5c86dc5fa2d804c9286d90c2ddd82abf71d325c"
+        },
+        {
+          "date": "2021-07-08T06:30:47Z",
+          "file": "LICENSE",
+          "msg": "Refine AUTHORS.txt to AUTHORS.md, etc. 5.0.8 (#2464)",
+          "sha": "c8a1e0f3da05fbf8b515a7295e8b2cca2913e20a"
+        },
+        {
+          "date": "2021-05-31T05:42:20Z",
+          "file": "LICENSE",
+          "msg": "SquashSRS4: Use SPDX-License-Identifier: MIT. 5.0.3",
+          "sha": "15901cacee174766ea0fa5b04ead65a1cf2e3daf"
+        },
+        {
+          "date": "2021-04-16T01:29:43Z",
+          "file": "LICENSE",
+          "msg": "SquashSRS4: Happy 2021",
+          "sha": "8b74c7cb89e1338675ef52ee8c7a2fe9d287b17f"
+        },
+        {
+          "date": "2019-12-30T02:10:35Z",
+          "file": "LICENSE",
+          "msg": "Happy 2020",
+          "sha": "d783a12f89f6bd89647d2ea01e76db7c66924246"
+        },
+        {
+          "date": "2019-01-01T13:37:28Z",
+          "file": "LICENSE",
+          "msg": "Change to 2019",
+          "sha": "b2d1d84634f7965652bdfe54bf49695c431c8de2"
+        }
+      ],
+      "n_commits": 10,
+      "repo": "ossrs/srs"
+    },
+    {
+      "commits": [
+        {
+          "date": "2023-07-26T13:58:28Z",
+          "file": "LICENSE",
+          "msg": "Switch the license to Business Source License 1.1",
+          "sha": "572fd98f9e4f27b4e854137ea0d53231b3b4eb6e"
+        },
+        {
+          "date": "2023-01-31T13:03:33Z",
+          "file": "LICENSE",
+          "msg": "Update the license year (#868)",
+          "sha": "c7707db67443ae22d20a927470ad724113fa2bdc"
+        },
+        {
+          "date": "2022-02-21T05:14:47Z",
+          "file": "LICENSE",
+          "msg": "Update the year in the license",
+          "sha": "03a18a6aa7f91cf6c5cb6c8b07aad272f3b59503"
+        },
+        {
+          "date": "2021-02-04T06:46:57Z",
+          "file": "LICENSE",
+          "msg": "Update the license year",
+          "sha": "32d5f298beba578a4749a11a7fbbe996499631b2"
+        },
+        {
+          "date": "2020-10-15T13:02:32Z",
+          "file": "LICENSE",
+          "msg": "Add package.json info, a license and issue templates",
+          "sha": "7f7e6c1f69a987fc0adc46e735c698aeb2aaae63"
+        },
+        {
+          "date": "2020-10-14T00:55:04Z",
+          "file": "LICENSE",
+          "msg": "Remove everything to start version 3 from scratch",
+          "sha": "38ff93d85652ff36c8ae121fe95804dea3ee69ad"
+        },
+        {
+          "date": "2020-09-18T14:54:02Z",
+          "file": "LICENSE",
+          "msg": "Update copyrights to FingerprintJS, Inc (#552)",
+          "sha": "0e989e74523e9158a4915b19f79a418b1117c279"
+        },
+        {
+          "date": "2020-09-14T22:56:50Z",
+          "file": "LICENSE",
+          "msg": "Bump version, set the new repository name",
+          "sha": "4d83d68b8b9c3dfb5b2c5eb8a29455f26a509f7a"
+        },
+        {
+          "date": "2018-08-20T15:33:16Z",
+          "file": "LICENSE",
+          "msg": "Update LICENSE",
+          "sha": "49341e3b73e41614004da055fa0d16a694b2a7f4"
+        }
+      ],
+      "n_commits": 9,
+      "repo": "fingerprintjs/fingerprintjs"
+    },
+    {
+      "commits": [
+        {
+          "date": "2022-04-02T09:46:57Z",
+          "file": "LICENSE",
+          "msg": "[Docs] Change License from MIT to Apache-2.0 (#4701)",
+          "sha": "8a5ba7cfc47b039611ff76181dc08aec8faf2caf"
+        },
+        {
+          "date": "2020-05-30T14:54:11Z",
+          "file": "LICENSE",
+          "msg": "[misc] Add a script to add copyright notices (#1031)",
+          "sha": "69643e19b6e65af1681af35b7abd822998f0b4c2"
+        },
+        {
+          "date": "2019-10-23T00:46:00Z",
+          "file": "LICENSE",
+          "msg": "Update LICENSE",
+          "sha": "6bec6254aadbd7c9e3072cf483b07f073b26c1a8"
+        },
+        {
+          "date": "2018-11-19T21:31:52Z",
+          "file": "LICENSE",
+          "msg": "Update LICENSE",
+          "sha": "88fa251e67ee3968bfbaaa9328e8feb65d27e85e"
+        },
+        {
+          "date": "2018-11-04T00:45:03Z",
+          "file": "LICENSE",
+          "msg": "Update LICENSE",
+          "sha": "99e2bfe10f8354a84b02c1e3ae7aee3a83236927"
+        },
+        {
+          "date": "2018-01-21T15:53:07Z",
+          "file": "LICENSE",
+          "msg": "update license",
+          "sha": "89f58da77c93bba8a6e5b2542dd2e8bfcf6f4e42"
+        }
+      ],
+      "n_commits": 6,
+      "repo": "taichi-dev/taichi"
+    },
+    {
+      "commits": [
+        {
+          "date": "2023-12-05T05:57:34Z",
+          "file": "LICENSE",
+          "msg": "Change license to GPL",
+          "sha": "975556127e1aae2dd91d2d02e18bda9c2ed10b15"
+        },
+        {
+          "date": "2023-09-05T05:33:38Z",
+          "file": "LICENSE",
+          "msg": "Init for V2",
+          "sha": "0ab30171bcf390d6c3d18c1972f309aa3753331a"
+        },
+        {
+          "date": "2020-05-15T07:27:36Z",
+          "file": "LICENSE",
+          "msg": "Update LICENSE",
+          "sha": "76b9582b98d5a6ed82e10cbf410eacc677da63e2"
+        }
+      ],
+      "n_commits": 3,
+      "repo": "Wox-launcher/Wox"
+    },
+    {
+      "commits": [
+        {
+          "date": "2024-01-19T20:59:13Z",
+          "file": "LICENSE",
+          "msg": "Update files for new development 2.4.2.dev",
+          "sha": "d5a28aea9542ee8e04e35dacecc031e4dcae02a0"
+        },
+        {
+          "date": "2024-01-19T20:59:12Z",
+          "file": "LICENSE",
+          "msg": "Release 2.4.1",
+          "sha": "720b68f59facb98781e096747864262df6cc8a3a"
+        },
+        {
+          "date": "2023-12-06T19:25:11Z",
+          "file": "LICENSE",
+          "msg": "update license year",
+          "sha": "f4270108a49c5dcdfd5d5e412e4a168f66864086"
+        },
+        {
+          "date": "2023-12-04T16:38:10Z",
+          "file": "LICENSE",
+          "msg": "Fix version value and update all templates",
+          "sha": "db83dbf264b60fa33317a3dbab07f7e4ae029992"
+        },
+        {
+          "date": "2023-11-27T23:39:37Z",
+          "file": "LICENSE",
+          "msg": "Update LICENSE",
+          "sha": "f1d5ddaec185decbc2bb8bd80ed654079d5d2ab9"
+        },
+        {
+          "date": "2023-11-13T19:14:36Z",
+          "file": "LICENSE",
+          "msg": "Remove non-ASCII characters from license content",
+          "sha": "74e1011418ac9e984aa984ff0eaa3d0579cd46df"
+        },
+        {
+          "date": "2023-11-08T18:26:29Z",
+          "file": "LICENSE",
+          "msg": "Update LICENSE text",
+          "sha": "ed929d2c81638ef2ae391f0ce368a7e96516c395"
+        },
+        {
+          "date": "2023-10-16T16:20:13Z",
+          "file": "LICENSE",
+          "msg": "Release 2.4.0",
+          "sha": "d488f5fe0c934b92d4029a6b41e092a1f0878a0a"
+        },
+        {
+          "date": "2023-10-16T16:20:13Z",
+          "file": "LICENSE",
+          "msg": "Release 2.4.0",
+          "sha": "5a2b888c371bd0c8dcae3abe1403e89020c6d6ca"
+        },
+        {
+          "date": "2023-08-10T20:53:17Z",
+          "file": "LICENSE",
+          "msg": "Updating the license from MPL to Business Source License",
+          "sha": "731e9cb6c48df71d8c3f8d2b929dd35875250d2d"
+        }
+      ],
+      "n_commits": 10,
+      "repo": "hashicorp/vagrant"
+    },
+    {
+      "commits": [
+        {
+          "date": "2018-06-06T01:50:06Z",
+          "file": "LICENSE",
+          "msg": "build: move devkit repo back to angular-cli",
+          "sha": "44086c60ff1d6c26d30850bef125120f6c498ac1"
+        }
+      ],
+      "n_commits": 1,
+      "repo": "angular/angular-cli"
+    },
+    {
+      "commits": [
+        {
+          "date": "2021-02-05T17:28:12Z",
+          "file": "LICENSE",
+          "msg": "license: Move copyright notice from LICENSE to NOTICE.",
+          "sha": "6ea11b003b24ff9d480215ff276093eae484f2ee"
+        },
+        {
+          "date": "2018-10-02T19:04:44Z",
+          "file": "LICENSE",
+          "msg": "license: Move license application notice from LICENSE to NOTICE.",
+          "sha": "bd08339a6e5db3c2bf39c05813422183ade7d4f6"
+        },
+        {
+          "date": "2018-10-02T19:04:44Z",
+          "file": "LICENSE",
+          "msg": "license: Update copyright dates to include 2018.",
+          "sha": "d01bf73821833fa9c1a9348c261e8ea4c6d4e0dc"
+        },
+        {
+          "date": "2018-10-02T19:04:44Z",
+          "file": "LICENSE",
+          "msg": "license: Add appendix back to the text of the Apache 2.0 license.",
+          "sha": "2970549378cbd092f216197c14cdf383bf021399"
+        }
+      ],
+      "n_commits": 4,
+      "repo": "zulip/zulip"
+    },
+    {
+      "commits": [
+        {
+          "date": "2023-03-01T16:43:41Z",
+          "file": "LICENSE",
+          "msg": "Remove appendix from LICENSE",
+          "sha": "62724b3be23930adb4d52c57777d2050282d40db"
+        },
+        {
+          "date": "2018-05-22T20:52:41Z",
+          "file": "LICENSE",
+          "msg": "Relicense under Apache 2.0",
+          "sha": "dcef859872d13618b02ca06b5c47345211d61fee"
+        },
+        {
+          "date": "2018-03-21T19:43:21Z",
+          "file": "LICENSE",
+          "msg": "Update the copyright end date to 2018. (#1068)",
+          "sha": "a23b10a9bf26df7bd737b9884b73e0fbc6558c03"
+        }
+      ],
+      "n_commits": 3,
+      "repo": "pulumi/pulumi"
+    },
+    {
+      "commits": [
+        {
+          "date": "2020-01-22T19:48:38Z",
+          "file": "LICENSE",
+          "msg": "Change license to GPLv3",
+          "sha": "c8fb84cd1e0f48f98e36a30bf4977d79893240a7"
+        }
+      ],
+      "n_commits": 1,
+      "repo": "navidrome/navidrome"
+    },
+    {
+      "commits": [
+        {
+          "date": "2019-01-04T10:36:40Z",
+          "file": "LICENSE",
+          "msg": "Relicense under MIT and remove patents grant (#1967)",
+          "sha": "585af35c3a8c31fefb64bc884d4001faa96544d3"
+        }
+      ],
+      "n_commits": 1,
+      "repo": "facebookarchive/draft-js"
+    },
+    {
+      "commits": [
+        {
+          "date": "2024-01-02T15:45:55Z",
+          "file": "LICENSE.txt",
+          "msg": "Update copyright headers",
+          "sha": "b1eec784df2954442ba76bf0429617bbf5c48220"
+        },
+        {
+          "date": "2023-01-02T16:53:41Z",
+          "file": "LICENSE.txt",
+          "msg": "Update copyright headers",
+          "sha": "ed16b547f92ddd9ac527d062ce31784b893480a5"
+        },
+        {
+          "date": "2022-01-06T19:46:03Z",
+          "file": "LICENSE.txt",
+          "msg": "Update License to 2022",
+          "sha": "92745bf2dc551494bbea196255648818c3120df9"
+        },
+        {
+          "date": "2021-01-04T00:47:36Z",
+          "file": "LICENSE.txt",
+          "msg": "Update Headers for 2021",
+          "sha": "453a0c8461ed8f6c6e57beb2b4990331714473ef"
+        },
+        {
+          "date": "2020-12-03T12:27:15Z",
+          "file": "LICENSE.txt",
+          "msg": "Change license copy obtain link from http to https",
+          "sha": "e847685d8f50ab1f1464a8d79a14433443e79c18"
+        },
+        {
+          "date": "2019-12-28T17:30:00Z",
+          "file": "LICENSE.txt",
+          "msg": "change copywrite date to 2020 [ci skip]",
+          "sha": "d14badc4dd21fd598a2c4d1ce37eab0c27ff8b94"
+        },
+        {
+          "date": "2019-01-01T17:30:11Z",
+          "file": "LICENSE.txt",
+          "msg": "Update license for 2019",
+          "sha": "1e0faa826a79156a7aad6376a5028b140d4f9760"
+        },
+        {
+          "date": "2018-01-03T23:54:14Z",
+          "file": "LICENSE.txt",
+          "msg": "Update copyright for 2018",
+          "sha": "16b549c21f059bb736e13684428616d72dd9df4c"
+        }
+      ],
+      "n_commits": 8,
+      "repo": "jhipster/generator-jhipster"
+    },
+    {
+      "commits": [
+        {
+          "date": "2018-09-02T17:34:32Z",
+          "file": "LICENSE",
+          "msg": "more readable",
+          "sha": "877e7b7977d1e3af4ab527ef9772e9a36ae953e5"
+        },
+        {
+          "date": "2018-09-02T17:32:33Z",
+          "file": "LICENSE",
+          "msg": "change license to MIT!",
+          "sha": "d4a674e47d4c04705c474dabfea32050cb9e3976"
+        }
+      ],
+      "n_commits": 2,
+      "repo": "vulhub/vulhub"
+    },
+    {
+      "commits": [
+        {
+          "date": "2024-01-23T16:10:10Z",
+          "file": "LICENSE",
+          "msg": "Rebrand back to 37signals",
+          "sha": "df4e9161ff5ee69aa20f0bf1fd0d096f63fdc7f7"
+        },
+        {
+          "date": "2022-12-14T01:37:52Z",
+          "file": "LICENSE",
+          "msg": "rebrand from Basecamp back to 37signals",
+          "sha": "ff2b7c016670fcc8c7560424199b1167b8923c3b"
+        },
+        {
+          "date": "2020-03-09T22:33:38Z",
+          "file": "LICENSE",
+          "msg": "Trix 1.2.3",
+          "sha": "ba6f5199300038a0fcab2d59d517fe4616189f73"
+        },
+        {
+          "date": "2019-03-04T21:12:41Z",
+          "file": "LICENSE",
+          "msg": "Trix 1.1.0",
+          "sha": "e058b72e3d926b137c9dedb1b1a29e8e5b58cef3"
+        },
+        {
+          "date": "2018-03-02T22:55:06Z",
+          "file": "LICENSE",
+          "msg": "Trix 0.11.2",
+          "sha": "ea437d57fa86cff76cb6e338e17a781d7b7e876b"
+        }
+      ],
+      "n_commits": 5,
+      "repo": "basecamp/trix"
+    },
+    {
+      "commits": [
+        {
+          "date": "2018-08-21T18:57:46Z",
+          "file": "LICENSE",
+          "msg": "change license to GPLv3",
+          "sha": "8c030609630003666f8937dfa979711141e337ad"
+        }
+      ],
+      "n_commits": 1,
+      "repo": "InstaPy/InstaPy"
+    },
+    {
+      "commits": [
+        {
+          "date": "2023-09-18T19:27:34Z",
+          "file": "LICENSE.md",
+          "msg": "Updates license",
+          "sha": "0a696d1c82e98ff2ea7a817ccee3e77811162aa0"
+        },
+        {
+          "date": "2018-01-10T18:35:29Z",
+          "file": "LICENSE.md",
+          "msg": "Change licenses to 2018",
+          "sha": "d06c10f8a0f21e86d66f50bcefe25861ef7e0b19"
+        }
+      ],
+      "n_commits": 2,
+      "repo": "Shopify/draggable"
+    },
+    {
+      "commits": [
+        {
+          "date": "2019-08-14T23:41:01Z",
+          "file": "LICENSE",
+          "msg": "Relicense to Apache2",
+          "sha": "445b308a45e2b44b9cc855e61aff7a4d22c867a6"
+        }
+      ],
+      "n_commits": 1,
+      "repo": "NVIDIA/nvidia-docker"
+    },
+    {
+      "commits": [
+        {
+          "date": "2023-07-30T07:25:28Z",
+          "file": "LICENSE",
+          "msg": "change license",
+          "sha": "1fb2327cede6455f985cc87eef53031302f2d982"
+        },
+        {
+          "date": "2019-03-06T07:34:07Z",
+          "file": "LICENSE",
+          "msg": "License \u66f4\u65b0",
+          "sha": "d1d990a01ebf500578579ba6c3fe93842406462b"
+        },
+        {
+          "date": "2019-02-11T05:53:09Z",
+          "file": "LICENSE",
+          "msg": ":art: \u5728\u63a8\u8fdb https \u666e\u53ca\u4e0a\u5c3d\u4e00\u4efd\u529b",
+          "sha": "b267cc65118ed2d7690193262285772202129caf"
+        }
+      ],
+      "n_commits": 3,
+      "repo": "baomidou/mybatis-plus"
+    },
+    {
+      "commits": [
+        {
+          "date": "2024-06-28T11:46:58Z",
+          "file": "LICENSES",
+          "msg": "LICENSES/README: expand text to summarize state for binaries and libs",
+          "sha": "bd7236912f373e0a06a1b0395000ec67d96767af"
+        },
+        {
+          "date": "2024-04-08T08:14:50Z",
+          "file": "LICENSES",
+          "msg": "tree-wide: drop several remaining license headers",
+          "sha": "6952ebae3b9ca5ddc212e6f24bba1258cd57d6d3"
+        },
+        {
+          "date": "2023-07-08T22:33:53Z",
+          "file": "LICENSES",
+          "msg": "LICENSES/README.md: fix syntax",
+          "sha": "49ddb4757b197b303309b0dcdfc5f858f4b8e168"
+        },
+        {
+          "date": "2023-05-09T06:11:10Z",
+          "file": "LICENSES",
+          "msg": "Rewrite check-includes.pl in python",
+          "sha": "c4a090d60e09cd85a56ff91c46ca0f7b22dcd1a8"
+        },
+        {
+          "date": "2022-10-26T06:39:34Z",
+          "file": "LICENSES",
+          "msg": "network: change license of examples to MIT-0",
+          "sha": "3fe96b6c327f5d75e983e9449a1d1c57174fb19b"
+        },
+        {
+          "date": "2022-10-26T06:39:34Z",
+          "file": "LICENSES",
+          "msg": "systemd-sysv-install: change license to MIT-0",
+          "sha": "58b415ae615108cd3b06b5c9d059799b2d44a487"
+        },
+        {
+          "date": "2022-10-26T06:39:34Z",
+          "file": "LICENSES",
+          "msg": "man: change license of examples to MIT-0",
+          "sha": "1fe6d37ea53483c13d945c8db6350795c79f9326"
+        },
+        {
+          "date": "2022-10-26T06:39:34Z",
+          "file": "LICENSES",
+          "msg": "licenses: add a copy of MIT-0",
+          "sha": "b484bb5f9d6dc2d7e4f1177b65d43598839c8cff"
+        },
+        {
+          "date": "2022-01-12T15:05:59Z",
+          "file": "LICENSES",
+          "msg": "network: license all config files as CC0",
+          "sha": "418e1f2892290bbbf58cd8ceb87ab6a07f32fe3e"
+        },
+        {
+          "date": "2021-10-18T07:43:18Z",
+          "file": "LICENSES",
+          "msg": "licensing: add a license file for the fonts we carry",
+          "sha": "2b91378992a6ddbc4fd87a37f5f171e035ce12c3"
+        }
+      ],
+      "n_commits": 10,
+      "repo": "systemd/systemd"
+    },
+    {
+      "commits": [
+        {
+          "date": "2021-09-03T22:20:28Z",
+          "file": "LICENSE",
+          "msg": "Evergreen LICENSE/copyright (#1946)",
+          "sha": "65c03d485d8aeda477672f5cabd1fe7b859d8cdb"
+        },
+        {
+          "date": "2021-01-15T05:57:26Z",
+          "file": "LICENSE",
+          "msg": "chore: update copyright for 2021 (#1766)",
+          "sha": "8ac05f8b141b6f5cb4449c62ad67a34115490ac8"
+        },
+        {
+          "date": "2020-09-10T03:14:04Z",
+          "file": "LICENSE",
+          "msg": "chore: update licenses, graphiql 2 as seperate rfc (#1662)",
+          "sha": "fa5fe7e6f16767d74f3807ae09816733867ebf08"
+        },
+        {
+          "date": "2019-06-18T14:57:00Z",
+          "file": "LICENSE",
+          "msg": "Change copyright to GraphQL Contributors, License to MIT",
+          "sha": "803ef5a3307fb75451086109379c51a6111b7128"
+        },
+        {
+          "date": "2019-06-06T03:27:02Z",
+          "file": "LICENSE",
+          "msg": "Tweak flowconfig and flow typings for flow-bin 0.100",
+          "sha": "7d311034c131fb234c463ac8bd74a4f6a0594fe4"
+        },
+        {
+          "date": "2018-09-07T21:20:58Z",
+          "file": "LICENSE",
+          "msg": "Change License to MIT",
+          "sha": "272e2371fc7715217739efd7817ce6343cb4fbec"
+        }
+      ],
+      "n_commits": 6,
+      "repo": "graphql/graphiql"
+    },
+    {
+      "commits": [
+        {
+          "date": "2023-08-15T21:39:45Z",
+          "file": "LICENSE-MIT",
+          "msg": "Add copyright holders to the MIT license file",
+          "sha": "0ef626177cf9fac4e891f5f72afb5ab0e11a762a"
+        },
+        {
+          "date": "2023-08-15T21:39:45Z",
+          "file": "LICENSE-MIT",
+          "msg": "Dual-license",
+          "sha": "3c3e9401a36c323ce27d7eeecd7a77a9143ee086"
+        }
+      ],
+      "n_commits": 2,
+      "repo": "PyO3/pyo3"
+    },
+    {
+      "commits": [
+        {
+          "date": "2018-05-31T16:31:20Z",
+          "file": "LICENSE",
+          "msg": "Change license to MIT",
+          "sha": "8b882ac1dfc49a94b33312d59e4d0badd19272d6"
+        }
+      ],
+      "n_commits": 1,
+      "repo": "meta/infer"
+    },
+    {
+      "commits": [
+        {
+          "date": "2021-03-01T05:54:46Z",
+          "file": "LICENSE",
+          "msg": "switch license to CC0-1.0",
+          "sha": "49e81149dfc4cfd1caf624408a0dcca61e7d86aa"
+        },
+        {
+          "date": "2019-08-23T03:17:15Z",
+          "file": "LICENSE",
+          "msg": "Rewrite program in Rust",
+          "sha": "143c396c7107fdf810eced44cda37b5337b256ca"
+        }
+      ],
+      "n_commits": 2,
+      "repo": "Y2Z/monolith"
+    },
+    {
+      "commits": [
+        {
+          "date": "2019-11-17T17:08:34Z",
+          "file": "LICENSE",
+          "msg": "Change license from LGPL 2.1 to MIT",
+          "sha": "86bb4f93565246abfeee6eae168202c24dcf3e1c"
+        }
+      ],
+      "n_commits": 1,
+      "repo": "PHPOffice/PhpSpreadsheet"
+    },
+    {
+      "commits": [
+        {
+          "date": "2022-01-04T23:07:19Z",
+          "file": "LICENSE",
+          "msg": "license: change company name to Meta Platforms",
+          "sha": "76bd924b1169dae9cb9f5371845ab44ea1f836bf"
+        },
+        {
+          "date": "2021-08-31T20:27:29Z",
+          "file": "LICENSE",
+          "msg": "relicense as MIT",
+          "sha": "bca70f0bfaa2da0de4603ddecf042763f794ee79"
+        },
+        {
+          "date": "2021-08-26T02:29:49Z",
+          "file": "LICENSE",
+          "msg": "move LICENSE into root on GitHub",
+          "sha": "d5bd9785e1ff56e2f36cd395b4fff3467c1030e3"
+        },
+        {
+          "date": "2021-06-24T17:45:29Z",
+          "file": "LICENSE",
+          "msg": "Re-sync with internal repository (#918)",
+          "sha": "3198fc73317d00464427399f6aad8beb8ddc0961"
+        }
+      ],
+      "n_commits": 4,
+      "repo": "meta/watchman"
+    },
+    {
+      "commits": [
+        {
+          "date": "2021-05-20T21:09:27Z",
+          "file": "LICENSE-MIT",
+          "msg": "Updated years in copyrigths",
+          "sha": "31b97ea3b278bf7ebecee6a1484eb867caf97efa"
+        },
+        {
+          "date": "2020-02-20T11:06:44Z",
+          "file": "LICENSE-MIT",
+          "msg": "Add Copyright claim, where missing",
+          "sha": "2323343a589a1a6c409571dc7849e396fac7fb68"
+        },
+        {
+          "date": "2018-10-06T16:43:08Z",
+          "file": "LICENSE-MIT",
+          "msg": "Relicense clippy",
+          "sha": "ca437e81a730e2b449b50e00f3bb7f3d381f327d"
+        }
+      ],
+      "n_commits": 3,
+      "repo": "rust-lang/rust-clippy"
+    },
+    {
+      "commits": [
+        {
+          "date": "2020-08-26T16:25:36Z",
+          "file": "LICENSE",
+          "msg": "Change license text to LGPL-2.1",
+          "sha": "8ee230bca7b8ff4322789149e60866246bc4dd48"
+        }
+      ],
+      "n_commits": 1,
+      "repo": "sshuttle/sshuttle"
+    },
+    {
+      "commits": [
+        {
+          "date": "2020-03-25T14:57:33Z",
+          "file": "LICENSE",
+          "msg": "Migrate book domain to Feldroy and other small fixes",
+          "sha": "83f28a592c2a1270dc5413a243719a8485e31c9b"
+        },
+        {
+          "date": "2018-03-08T12:56:15Z",
+          "file": "LICENSE",
+          "msg": "Group environment variables by the corresponding directories (#1295)",
+          "sha": "3f8aa26d0f27de28c0b65c7fef91f6dff973a475"
+        },
+        {
+          "date": "2018-01-15T20:33:51Z",
+          "file": "LICENSE",
+          "msg": "Removed expiramental elastic beanstalk support and bumped official Django version to 1.11.9",
+          "sha": "793a46ba45229cf26c67d760c4b1df767a9e0f12"
+        }
+      ],
+      "n_commits": 3,
+      "repo": "cookiecutter/cookiecutter-django"
+    },
+    {
+      "commits": [
+        {
+          "date": "2021-09-03T22:15:45Z",
+          "file": "LICENSE",
+          "msg": "Evergreen LICENSE/Copyright (#282)",
+          "sha": "6cbe82e1fd9609dd6e1b2b8374fbf37a3e403c49"
+        },
+        {
+          "date": "2021-06-02T21:26:13Z",
+          "file": "LICENSE",
+          "msg": "Fix copyright attribution (#254)",
+          "sha": "4e8f261657690184b877b7cfccd14dbf9c69a5eb"
+        },
+        {
+          "date": "2019-11-07T23:22:58Z",
+          "file": "LICENSE",
+          "msg": "Update copyright to GraphQL Foundation (#209)",
+          "sha": "d7dd895f88d60fceeff5ccf13876ce8b91e24767"
+        },
+        {
+          "date": "2019-03-21T00:01:11Z",
+          "file": "LICENSE",
+          "msg": "Relicense as MIT",
+          "sha": "aac6a9dd166eb3972654179d171696822bf97778"
+        }
+      ],
+      "n_commits": 4,
+      "repo": "graphql/dataloader"
+    },
+    {
+      "commits": [
+        {
+          "date": "2023-04-06T09:44:16Z",
+          "file": "LICENSE.md",
+          "msg": "Standarize the copyright notice in all source files",
+          "sha": "f92b9339ee7c3cad719c2b7814273a7a0e606511"
+        },
+        {
+          "date": "2022-11-16T05:47:29Z",
+          "file": "LICENSE.md",
+          "msg": "Updated corporate branding in IGListKit source files",
+          "sha": "a1b9c2ddb3fee9dd09d14ae2f54e54cb27a9ae84"
+        },
+        {
+          "date": "2018-11-01T17:58:46Z",
+          "file": "LICENSE.md",
+          "msg": "Update MIT license language (#1272)",
+          "sha": "8d8a632b679b0a684e17bec2b81171da62893a9b"
+        },
+        {
+          "date": "2018-05-01T21:50:56Z",
+          "file": "LICENSE.md",
+          "msg": "Relicense to MIT",
+          "sha": "000bc3691909f50649a5dfb098a5f2102c86385b"
+        }
+      ],
+      "n_commits": 4,
+      "repo": "Instagram/IGListKit"
+    },
+    {
+      "commits": [
+        {
+          "date": "2018-10-07T16:47:06Z",
+          "file": "LICENSE",
+          "msg": "Change license to MIT",
+          "sha": "5ff9217d74532068a6f662225f09031af2b95b69"
+        }
+      ],
+      "n_commits": 1,
+      "repo": "GoogleChrome/workbox"
+    },
+    {
+      "commits": [
+        {
+          "date": "2021-01-03T06:43:53Z",
+          "file": "LICENSE",
+          "msg": "chore: update copyrights to extend to 2021 (#12314)",
+          "sha": "da04df9cc56cbb1f7854660808bf067009ba55fc"
+        },
+        {
+          "date": "2018-07-30T09:37:34Z",
+          "file": "LICENSE",
+          "msg": "Change license to Apache-2.0 (#428)",
+          "sha": "a9fcba5bdf8a5d4a2e47f4e766b0b3cbbafd58da"
+        },
+        {
+          "date": "2018-06-14T11:58:08Z",
+          "file": "LICENSE",
+          "msg": "Update LICENSE and convert to markdown (#102)",
+          "sha": "77f69067dcd1a687702c314a9cc69d3a3090d175"
+        },
+        {
+          "date": "2018-06-13T10:27:39Z",
+          "file": "LICENSE",
+          "msg": "Beta License (#96)",
+          "sha": "c96511ad802e089846bc2bb919b399d059d1003e"
+        },
+        {
+          "date": "2018-05-30T09:18:52Z",
+          "file": "LICENSE",
+          "msg": "Initial external release: repository skelaton",
+          "sha": "2db0565cd23a4d828dbc415b6b7ecd7cd4382057"
+        }
+      ],
+      "n_commits": 5,
+      "repo": "aws/aws-cdk"
+    },
+    {
+      "commits": [
+        {
+          "date": "2019-11-05T15:21:12Z",
+          "file": "LICENSE.txt",
+          "msg": "[PIO-209] Upgrade Elasticsearch to 6.8 for pre-built binary distribution (#516)",
+          "sha": "9ed7d84898dd29738f5a61e77f8f66c54e04249e"
+        },
+        {
+          "date": "2018-10-27T20:17:57Z",
+          "file": "LICENSE.txt",
+          "msg": "Fix LICENSE",
+          "sha": "0faf78ae1432aad23c3a0adeb2b5cbdf0080a735"
+        },
+        {
+          "date": "2018-10-27T19:55:18Z",
+          "file": "LICENSE.txt",
+          "msg": "Fix LICENSE",
+          "sha": "74b304d55a095d58c02adb809b35eb6cf0689aaa"
+        },
+        {
+          "date": "2018-10-13T06:19:26Z",
+          "file": "LICENSE.txt",
+          "msg": "[PIO-31] Move from spray to akka-http (#474)",
+          "sha": "f762bee0d10155d2425bfdae0dbe3ce663f30da4"
+        },
+        {
+          "date": "2018-10-07T14:55:32Z",
+          "file": "LICENSE.txt",
+          "msg": "Merge branch 'updateDeps' of https://github.com/goldstar/predictionio into develop",
+          "sha": "17eb04645e62fcaebbcbcf4a51a4dff2122089bb"
+        },
+        {
+          "date": "2018-10-04T06:17:48Z",
+          "file": "LICENSE.txt",
+          "msg": "[PIO-179] HBase version bumped and configurable",
+          "sha": "0193c8b1672b9afbd92b1de7becfc0aef0f2de31"
+        },
+        {
+          "date": "2018-09-29T23:46:09Z",
+          "file": "LICENSE.txt",
+          "msg": "Fix LICENSE.txt",
+          "sha": "9d608703b02c3e169146b9832d51e9e38bfc2a02"
+        },
+        {
+          "date": "2018-09-28T19:10:49Z",
+          "file": "LICENSE.txt",
+          "msg": "Merge branch 'develop' into updateDeps",
+          "sha": "f049783124ecbcae8312a5caf865d88538c0d36e"
+        },
+        {
+          "date": "2018-09-28T14:35:20Z",
+          "file": "LICENSE.txt",
+          "msg": "[PIO-170] Upgrade sbt to 1.2.3",
+          "sha": "d4ae9e8718d526b664dd8e4776950b51106e1af2"
+        },
+        {
+          "date": "2018-09-21T21:08:17Z",
+          "file": "LICENSE.txt",
+          "msg": "Fix LICENSE.txt",
+          "sha": "37616a002ca372846af3f34df634bdd9904967e8"
+        }
+      ],
+      "n_commits": 10,
+      "repo": "apache/predictionio"
+    },
+    {
+      "commits": [
+        {
+          "date": "2021-12-26T00:08:38Z",
+          "file": "LICENSE",
+          "msg": "GPLv3 (#1351)",
+          "sha": "bb4a1ca6c2373bbbd1d6053a6511eab10b6be134"
+        },
+        {
+          "date": "2019-09-09T12:12:17Z",
+          "file": "LICENSE",
+          "msg": "Change GPL v3 to AGPL v3 because of aquasecurity/trivy dependency (#897)",
+          "sha": "3ffed18e027f8bdfe657f9783c3d61bb25e0193e"
+        },
+        {
+          "date": "2018-07-17T06:10:36Z",
+          "file": "LICENSE",
+          "msg": "change copyright (#677)",
+          "sha": "330edb3bceebb6d541504446e2bb4009558f61d8"
+        }
+      ],
+      "n_commits": 3,
+      "repo": "future-architect/vuls"
+    },
+    {
+      "commits": [
+        {
+          "date": "2021-07-28T07:18:53Z",
+          "file": "LICENSE.md",
+          "msg": "update license end date",
+          "sha": "feb7032df3a2d0a610090628d75dc0676874ccb7"
+        },
+        {
+          "date": "2021-04-14T08:46:36Z",
+          "file": "LICENSE.md",
+          "msg": "change LICENSE to LICENSE.md",
+          "sha": "d7a4503fed3765e47aa4aebe606db402b987172e"
+        }
+      ],
+      "n_commits": 2,
+      "repo": "aspnetboilerplate/aspnetboilerplate"
+    },
+    {
+      "commits": [
+        {
+          "date": "2018-01-06T22:59:44Z",
+          "file": "LICENSE",
+          "msg": "Change License Year",
+          "sha": "636a59e264ec229bdfe44ea350d89f394b21ff97"
+        }
+      ],
+      "n_commits": 1,
+      "repo": "oh-my-fish/oh-my-fish"
+    },
+    {
+      "commits": [
+        {
+          "date": "2023-06-05T19:31:47Z",
+          "file": "LICENSE",
+          "msg": "Relicense from LGPL3 + exceptions to Mozilla Public License version 2.0",
+          "sha": "da31917f4f443df751871ee359f7562cf6d77bde"
+        }
+      ],
+      "n_commits": 1,
+      "repo": "zeromq/libzmq"
+    },
+    {
+      "commits": [
+        {
+          "date": "2022-06-26T03:15:05Z",
+          "file": "LICENSE",
+          "msg": "upgrade to ESM modules",
+          "sha": "23b984545636f759cb8a4824e8d0b30c0f8ee8c9"
+        },
+        {
+          "date": "2021-01-16T21:06:22Z",
+          "file": "LICENSE",
+          "msg": "pass api url into jobs from env",
+          "sha": "10f4f56654d27df0d0f9a30f371a6ae15ca35539"
+        },
+        {
+          "date": "2020-01-20T01:40:56Z",
+          "file": "LICENSE",
+          "msg": "update license date",
+          "sha": "ccbf1fabd3fe41088cc206ed9b71f7257d1bca83"
+        },
+        {
+          "date": "2019-01-08T04:44:18Z",
+          "file": "LICENSE",
+          "msg": "update eslint + update license + fixed broken company info route",
+          "sha": "f3a0496d4a46675b18f95fef9f369fe72f131a1c"
+        },
+        {
+          "date": "2018-03-26T16:37:51Z",
+          "file": "LICENSE",
+          "msg": "Relicense as Apache 2.0",
+          "sha": "b0febec962ad3d8ea7fbd414bf2547a7677c6b53"
+        },
+        {
+          "date": "2018-03-06T02:04:51Z",
+          "file": "LICENSE",
+          "msg": "update license year",
+          "sha": "a258003feb3ffcc4277e0c768b2c4eec12312870"
+        }
+      ],
+      "n_commits": 6,
+      "repo": "r-spacex/SpaceX-API"
+    },
+    {
+      "commits": [
+        {
+          "date": "2021-03-22T21:14:59Z",
+          "file": "LICENSE.md",
+          "msg": "chore: Update wording around licenses (#892)",
+          "sha": "bbf218ab5e8f379312d922763ce4c87dd66f4a69"
+        },
+        {
+          "date": "2021-02-08T10:37:00Z",
+          "file": "LICENSE.md",
+          "msg": "chore: Update README links (#868)",
+          "sha": "4edd5335d6b2937f4aa40910ad0c5b139302fe7b"
+        },
+        {
+          "date": "2021-01-23T16:16:45Z",
+          "file": "LICENSE.md",
+          "msg": "chore: Update licensing wording (#859)",
+          "sha": "adb39e290389deb5f1d6ace1aa9d7f605f4c9321"
+        },
+        {
+          "date": "2020-08-29T21:44:54Z",
+          "file": "LICENSE.md",
+          "msg": "chore: Use dual-licensing (#570)",
+          "sha": "889e52170ef44aa92cfd8e74b177a41f838b841b"
+        }
+      ],
+      "n_commits": 4,
+      "repo": "reacherhq/check-if-email-exists"
+    },
+    {
+      "commits": [
+        {
+          "date": "2019-01-16T19:20:16Z",
+          "file": "LICENSE",
+          "msg": "Relicense ParlAI from BSD+Patents to MIT (#1359)",
+          "sha": "d80573384feb589f4246bba39e6c2ec85cefb97b"
+        }
+      ],
+      "n_commits": 1,
+      "repo": "facebookresearch/ParlAI"
+    },
+    {
+      "commits": [
+        {
+          "date": "2019-10-08T14:02:26Z",
+          "file": "COPYING",
+          "msg": "docs: update COPYING",
+          "sha": "0043c4937b76fb5434cae6776f3e5607d76b3933"
+        },
+        {
+          "date": "2018-09-20T18:47:10Z",
+          "file": "COPYING",
+          "msg": "Change license to Apache 2.0 (#419)",
+          "sha": "2352b96d6b1b08fd9529cb991c40ada9cd696601"
+        },
+        {
+          "date": "2018-06-18T16:44:07Z",
+          "file": "COPYING",
+          "msg": "edit Falco license info so that GitHub recognizes it (#380)",
+          "sha": "81dcee23a98a5a1ebb6be9cff056fc88f32ed704"
+        }
+      ],
+      "n_commits": 3,
+      "repo": "falcosecurity/falco"
+    },
+    {
+      "commits": [
+        {
+          "date": "2018-06-12T10:32:19Z",
+          "file": "LICENSE",
+          "msg": "Relicense under GPLv3.",
+          "sha": "a07fb1b1d2f3b900de34205a31caf0490d210eed"
+        }
+      ],
+      "n_commits": 1,
+      "repo": "sensepost/objection"
+    },
+    {
+      "commits": [
+        {
+          "date": "2022-10-20T17:56:58Z",
+          "file": "LICENSE",
+          "msg": "Change LICENSE + update and clean several parts of repo (#1459)",
+          "sha": "7442dde2fa2a96ee885aae56388d7c7cb4ad3ddc"
+        },
+        {
+          "date": "2022-06-25T06:59:23Z",
+          "file": "LICENSE",
+          "msg": "Audit and fix inject",
+          "sha": "2b9e657b8a8085524b6be0c6a4bcbe3c33c6486f"
+        },
+        {
+          "date": "2020-07-23T20:51:58Z",
+          "file": "LICENSE",
+          "msg": "some organization and devops",
+          "sha": "39b5ae6ca58d40f009995de739e697aa1a967ada"
+        },
+        {
+          "date": "2020-03-21T05:33:16Z",
+          "file": "LICENSE",
+          "msg": "making some progress",
+          "sha": "aa7a1a0966692a319d9a6e0a8a9612bf3a33c0d6"
+        }
+      ],
+      "n_commits": 4,
+      "repo": "BetterDiscord/BetterDiscord"
+    },
+    {
+      "commits": [
+        {
+          "date": "2020-11-18T11:32:36Z",
+          "file": "LICENSE",
+          "msg": "update LICENSE to MIT",
+          "sha": "99b2a4d16d2d06b2ea2a77a4a12db17ebfdeb7b3"
+        },
+        {
+          "date": "2020-10-07T10:16:15Z",
+          "file": "LICENSE",
+          "msg": "change LICENSE, commercial use requires a subscription",
+          "sha": "9770c5062e3a39563d183f84ce51cec52bf683ec"
+        },
+        {
+          "date": "2018-03-15T18:26:35Z",
+          "file": "LICENSE",
+          "msg": "Initial commit",
+          "sha": "6d27f34c95c7eeba660d54a8ff7c6e48c69f6769"
+        }
+      ],
+      "n_commits": 3,
+      "repo": "apex/up"
+    },
+    {
+      "commits": [
+        {
+          "date": "2020-11-26T18:50:20Z",
+          "file": "LICENSE",
+          "msg": "Relicense under the GPL",
+          "sha": "73d39cdc55da7f54284086c36ea618b92ca08e74"
+        }
+      ],
+      "n_commits": 1,
+      "repo": "AntennaPod/AntennaPod"
+    },
+    {
+      "commits": [
+        {
+          "date": "2018-01-10T17:52:31Z",
+          "file": "LICENSE",
+          "msg": "Change LICENSE to GNU GPL-3 #1049",
+          "sha": "2696de6c2142cb01fdf4e7896e06a9a7d4ad5a2c"
+        }
+      ],
+      "n_commits": 1,
+      "repo": "PapirusDevelopmentTeam/papirus-icon-theme"
+    },
+    {
+      "commits": [
+        {
+          "date": "2019-06-20T00:02:45Z",
+          "file": "LICENSE",
+          "msg": "relicense to GPLv2",
+          "sha": "47f41ab44f97ff805f8953c4336c77442194f4c2"
+        }
+      ],
+      "n_commits": 1,
+      "repo": "meta/sapling"
+    },
+    {
+      "commits": [
+        {
+          "date": "2019-05-02T12:32:40Z",
+          "file": "LICENSE",
+          "msg": "switch license to MIT",
+          "sha": "a2204a9d2e714cf352811f91de22f4e04aec38de"
+        },
+        {
+          "date": "2018-01-01T21:50:21Z",
+          "file": "LICENSE",
+          "msg": "update README, add license",
+          "sha": "5da9d0926ad916dd8d815258e7e004466b06eac3"
+        }
+      ],
+      "n_commits": 2,
+      "repo": "sveltejs/sapper"
+    },
+    {
+      "commits": [
+        {
+          "date": "2020-01-17T17:35:14Z",
+          "file": "LICENSE",
+          "msg": "relicense under Apache 2.0",
+          "sha": "303f619ac75e5ab0e916d0977b70fb906649916b"
+        }
+      ],
+      "n_commits": 1,
+      "repo": "scala/scala3"
+    },
+    {
+      "commits": [
+        {
+          "date": "2021-12-28T18:22:25Z",
+          "file": "LICENSE",
+          "msg": "Update copyright headers from Facebook to Meta",
+          "sha": "1f78158bda4837c8c14c0d9418e5d5728a43c9f9"
+        },
+        {
+          "date": "2018-06-25T20:49:35Z",
+          "file": "LICENSE",
+          "msg": "Switch license to MIT",
+          "sha": "e289dfd10a8fbc6f25da4e305ce53f290411fad5"
+        }
+      ],
+      "n_commits": 2,
+      "repo": "meta/redex"
+    },
+    {
+      "commits": [
+        {
+          "date": "2019-06-10T21:05:45Z",
+          "file": "LICENSE",
+          "msg": "Switch LICENSE to MIT + remove license headers in source files (#515)",
+          "sha": "08eaf230f8fc0b15d702a5ef63df2a449db81d3c"
+        },
+        {
+          "date": "2018-02-19T13:39:44Z",
+          "file": "LICENSE",
+          "msg": "Update copyright dates",
+          "sha": "77cb627c455142ff3b068f68f26335325a1cc007"
+        }
+      ],
+      "n_commits": 2,
+      "repo": "graphql/express-graphql"
+    },
+    {
+      "commits": [
+        {
+          "date": "2018-10-03T14:06:43Z",
+          "file": "LICENSE",
+          "msg": "Revert LICENSE to Apache 2.0",
+          "sha": "625b33839a8e2771da4a05dc8bfdabf018a38090"
+        },
+        {
+          "date": "2018-09-27T21:09:36Z",
+          "file": "LICENSE",
+          "msg": "Update LICENSE",
+          "sha": "7953a730161f0c454309d973c13d47ac9a9ee58a"
+        }
+      ],
+      "n_commits": 2,
+      "repo": "KhronosGroup/MoltenVK"
+    },
+    {
+      "commits": [
+        {
+          "date": "2024-01-29T01:23:35Z",
+          "file": "LICENSE-MIT",
+          "msg": "Relicense to MIT OR Apache-2.0 (#2115)",
+          "sha": "6e7bd158d4aa7f5ca1a8941402502bb5edee5b6e"
+        }
+      ],
+      "n_commits": 1,
+      "repo": "image-rs/image"
+    },
+    {
+      "commits": [
+        {
+          "date": "2019-11-18T03:46:29Z",
+          "file": "LICENSE",
+          "msg": "Change license to Apache 2.0 and update contributors list (#352)",
+          "sha": "22586f4dba501db90494b2355f83a4f8c95c2263"
+        }
+      ],
+      "n_commits": 1,
+      "repo": "gorgonia/gorgonia"
+    },
+    {
+      "commits": [
+        {
+          "date": "2018-10-20T18:07:41Z",
+          "file": "LICENSE",
+          "msg": "Change license: MIT -> MPL 2.0",
+          "sha": "4cd35be8ce7236d7a474dbcae8bdafea5212a620"
+        }
+      ],
+      "n_commits": 1,
+      "repo": "terraform-linters/tflint"
+    },
+    {
+      "commits": [
+        {
+          "date": "2018-06-09T15:23:28Z",
+          "file": "LICENSE-MIT",
+          "msg": "Move to dual license, see #847",
+          "sha": "09e7fdbe0104028a966973b9da3c2e5aaadd160c"
+        }
+      ],
+      "n_commits": 1,
+      "repo": "gfx-rs/gfx"
+    },
+    {
+      "commits": [
+        {
+          "date": "2018-06-13T22:41:49Z",
+          "file": "LICENSE",
+          "msg": "working on getting back to Apache 2.0",
+          "sha": "72a8ddaf0146d7246e66ce97c5369a8a942b8d33"
+        }
+      ],
+      "n_commits": 1,
+      "repo": "cvxpy/cvxpy"
+    },
+    {
+      "commits": [
+        {
+          "date": "2021-07-22T15:50:40Z",
+          "file": "License.txt",
+          "msg": "Change license from MIT to GPL v2",
+          "sha": "3f137474139d3721c3b8dd0b264bb76ceba36004"
+        }
+      ],
+      "n_commits": 1,
+      "repo": "mpvnet-player/mpv.net"
+    },
+    {
+      "commits": [
+        {
+          "date": "2019-05-17T18:40:14Z",
+          "file": "LICENSE",
+          "msg": "Change license to MIT",
+          "sha": "774e6b7e471651082d0260b691cc7da6dedcebea"
+        }
+      ],
+      "n_commits": 1,
+      "repo": "meta/PathPicker"
+    },
+    {
+      "commits": [
+        {
+          "date": "2020-08-01T17:06:28Z",
+          "file": "LICENSE-MIT",
+          "msg": "license: fix up MIT license so it's an exact match",
+          "sha": "f3cb3a2eb8991cdfa131abcb429f13903911db1f"
+        },
+        {
+          "date": "2019-12-31T06:36:56Z",
+          "file": "LICENSE-MIT",
+          "msg": "copyright: update copyright dates for 2020 (#14328)",
+          "sha": "4af630308619afb40b1de89d1f7bac0f57b70a38"
+        },
+        {
+          "date": "2019-01-01T08:44:28Z",
+          "file": "LICENSE-MIT",
+          "msg": "copyright: update license headers for 2013-2019 copyright.",
+          "sha": "6f50cd52ed2bd8673d358fca8bd3d5ba62d916fb"
+        },
+        {
+          "date": "2018-10-26T07:49:35Z",
+          "file": "LICENSE-MIT",
+          "msg": "license: add copyright to MIT license and SPDX in README (#9645)",
+          "sha": "ad405085ce1ce7d41680cfb1f69ba14878ffe99d"
+        },
+        {
+          "date": "2018-10-17T21:42:06Z",
+          "file": "LICENSE-MIT",
+          "msg": "relicense: update COPYRIGHT, LICENSE-*, README, CONTRIBUTING, and NOTICE",
+          "sha": "1e1ea54bada54ae783198823c7f8fe0430ac41cb"
+        }
+      ],
+      "n_commits": 5,
+      "repo": "spack/spack"
+    },
+    {
+      "commits": [
+        {
+          "date": "2020-01-14T18:36:57Z",
+          "file": "LICENSE.md",
+          "msg": "Change license to MIT",
+          "sha": "e32ccb149d99d28e79f742267c5378b398e4d542"
+        },
+        {
+          "date": "2018-10-18T20:53:38Z",
+          "file": "LICENSE.md",
+          "msg": "Renamed license file.",
+          "sha": "be2985897851adca3e941d8c07c28512e24ee4a1"
+        }
+      ],
+      "n_commits": 2,
+      "repo": "php-webdriver/php-webdriver"
+    }
+  ],
+  "gql_errors": 5,
+  "keyword_flagged_repos": 66,
+  "part2_commercial_tightening_candidates": [
+    {
+      "disposition": "excluded_below_2017_5k_stars_cutoff",
+      "historical_2017_slug": "Valve/fingerprintjs2",
+      "license_change": "MIT -> BSL-1.1",
+      "repo": "fingerprintjs/fingerprintjs",
+      "t0_commit_date": "2023-07-26",
+      "t0_commit_sha": "572fd98f9e",
+      "wayback_pre2018_stars": 4302,
+      "wayback_pre2018_timestamp": "20171106160155"
+    },
+    {
+      "disposition": "excluded_below_2017_5k_stars_cutoff",
+      "historical_2017_slug": "apex/up",
+      "license_change": "MIT -> non-commercial / Up Pro subscription required",
+      "repo": "apex/up",
+      "t0_commit_date": "2020-10-07",
+      "t0_commit_sha": "9770c5062e",
+      "wayback_pre2018_stars": 4057,
+      "wayback_pre2018_timestamp": "20171227232811"
+    }
+  ],
+  "part2_noncommercial_dependency_agpl_note": {
+    "commit_date": "2019-09-09",
+    "commit_sha": "3ffed18e02",
+    "disposition": "excluded_noncommercial_dependency_and_below_2017_5k_stars_cutoff",
+    "license_change": "GPL-3.0 -> AGPL-3.0 (due to aquasecurity/trivy transitive dependency)",
+    "repo": "future-architect/vuls",
+    "wayback_pre2018_stars": 4581,
+    "wayback_pre2018_timestamp": "20171002061544"
+  },
+  "rate_limited": 0,
+  "repos_with_root_license_file": 2681,
+  "repos_with_window_license_commits": 1359,
+  "repos_without_root_license_file": 18,
+  "scanned_osi_repos_total": 2748,
+  "schema": "t16-s2-osi-part2-scan/v1",
+  "tail_5000_to_7634_stars_coverage": "890/939",
+  "tail_gql_missed_repos_count": 49,
+  "top_1800_ge_7635_stars_coverage": "1791/1791"
+}

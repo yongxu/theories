@@ -1,0 +1,123 @@
+{
+  "schema": "t16-discovery-case/v1",
+  "case_id": "L1_REDDIT_APOLLO_NARWHAL_2023",
+  "role": "DISCOVERY_CALIBRATION_ONLY",
+  "scoring_weight": "0/1",
+  "entity_slug": "reddit",
+  "parent_cik_or_id": "CIK:0001713445",
+  "domains": [
+    "reddit.com",
+    "redditinc.com",
+    "apolloapp.io"
+  ],
+  "t0_utc": "2023-05-31T00:00:00Z",
+  "trigger_id": "TRIG-1",
+  "calibration_role": "Calibrates TRIG-1 (free-to-paid high-volume third-party API pricing at 6/25 USD per 1000 calls effective 2023-07-01), B1b_workflow_contract_lock (inherited prepaid annual subscription obligations on Apollo colliding with 30-day notice), C3 cohort divergence (Apollo termination on 2023-06-30 vs Narwhal monthly-only adaptation on 2023-10-09 retaining API access dependence and shortening commitment horizon), and C4 upstream channel accounting.",
+  "exante_block_b": {
+    "B1a_no_open_bulk_export": 1,
+    "B1b_workflow_contract_lock": 1,
+    "B1c_notice_days": 30,
+    "B2a_has_runnable_alt": 0,
+    "B2b_irrevocable_open_spec": 0,
+    "B2c_independent_dist_rail": 0,
+    "B3a_institutional_recourse": 0,
+    "B3b_internal_feedback_revocable": 1,
+    "B3c_cohort_rev_share": null
+  },
+  "exante_rivals": {
+    "R1a_high_conc": 1,
+    "R1b_fin_pressure": 1,
+    "R2a_subsidy_unwind": 1,
+    "R2b_infra_cost_shock": 1,
+    "R2c_lifecycle_mature": 1
+  },
+  "observed_outcomes": {
+    "R_e": 0,
+    "C2_recourse_delta": 0,
+    "A5_local_health_pass": null,
+    "C4_return_channel_evidence": [
+      "UNMAPPED_YET_INTERNAL_BLACKBOX"
+    ]
+  },
+  "archive_sources": [
+    {
+      "path": "archive/v1-final:sources/market-generativity/api-transition/2023-06-08-apollo-plan.web.txt",
+      "sha256": "72e0df3e39c2cffbd12c0ba6aa069c7e723a56c38195e431b435329e54d85d94",
+      "kind": "web-reader-text",
+      "anchor_note": "Apollo 2023-06-08 closure notice: 6/25 USD per 1000 API calls, 30-day notice to 2023-07-01, inherited prepaid annual subscriptions and estimated refund obligation."
+    },
+    {
+      "path": "archive/v1-final:sources/market-generativity/api-transition/2023-06-08-narwhal-unfinished.web.txt",
+      "sha256": "6fb9daaef750d7d2ee989ef64344af4e270adbe6dda363e01883afc3a9a05dd2",
+      "kind": "web-reader-text",
+      "anchor_note": "Narwhal 2023-06-08 update: transition and subscription rewrite unfinished before 2023-07-01 deadline; requesting extended transition."
+    },
+    {
+      "path": "archive/v1-final:sources/market-generativity/api-transition/2023-06-15-reddit-facts.html",
+      "sha256": "317dd143aba165f5cdffd06161b5c5bae3a6469bd6894ac722570c74ec5d76ca",
+      "kind": "unaltered-html",
+      "anchor_note": "Reddit official apifacts (2023-06-15, updated 2023-06-30): 6/25 USD per 1000 calls effective 2023-07-01, infrastructure/opportunity-cost rationale, accessibility/mod exemptions, and listing Narwhal continuation."
+    },
+    {
+      "path": "archive/v1-final:sources/market-generativity/api-transition/2023-06-27-narwhal-bridge.web.txt",
+      "sha256": "b10d071cd787eb2141e6c77e714a56a00c62b50bd1e742ba5805c446dc3987c7",
+      "kind": "web-reader-text",
+      "anchor_note": "Narwhal 2023-06-27 bridge plan: continuing past 2023-07-01 while finalizing usage and subscription terms over subsequent months."
+    },
+    {
+      "path": "archive/v1-final:sources/market-generativity/api-transition/2023-09-27-narwhal-release.web.txt",
+      "sha256": "3c2d1ddd0c78c65e9e4d29c5ceb12d609497d629bb6fa076835dd967c5eb31f9",
+      "kind": "web-reader-text",
+      "anchor_note": "Narwhal 2 release post (2023-09-27): new version shipped with subscriptions to follow."
+    },
+    {
+      "path": "archive/v1-final:sources/market-generativity/api-transition/2023-10-09-narwhal-pricing.web.txt",
+      "sha256": "894bf245aa6cc9597eb55a53035c3f215cf195c674c08269c78f57d98681fa03",
+      "kind": "web-reader-text",
+      "anchor_note": "Narwhal finalized pricing (2023-10-09): 399/100 USD per month only, explicitly declining annual plans due to concern over future Reddit API price increases."
+    },
+    {
+      "path": "archive/v1-final:sources/market-generativity/api-transition/apollo-homepage.html",
+      "sha256": "3880df742d6d38674f9ae78798bbd5e7f0140a63ea89aeacabe9109a3725111f",
+      "kind": "unaltered-html",
+      "anchor_note": "Apollo homepage recording shutdown on 2023-06-30."
+    },
+    {
+      "path": "archive/v1-final:sources/market-generativity/api-transition/post-dates.web.txt",
+      "sha256": "227edc303202444bfb1ee88b72f8dadcbe5ec02947be3539374b59389b36ba78",
+      "kind": "web-search-text",
+      "anchor_note": "Dated publication verification for the four Narwhal developer posts."
+    },
+    {
+      "path": "archive/v1-final:sources/market-generativity/api-transition/manifest.json",
+      "sha256": "4a6090f630c67758c1cbe9f50e2b34a36b3117d4c426eec89142689ec9f486d1",
+      "kind": "archive-manifest",
+      "anchor_note": "Original 2026-10-08 retrieval manifest and representation scope notes."
+    },
+    {
+      "path": "archive/v1-final:sources/market-generativity/api-transition/README.md",
+      "sha256": "39e935ff5c9d4ee9f0f06949a57f9965e630f287a0f327cb487f895fd7835697",
+      "kind": "archive-readme",
+      "anchor_note": "Scope and non-contemporaneous retrieval caveats for the api-transition pack."
+    },
+    {
+      "path": "archive/v1-final:experiments/market-generativity/formation-correspondence/api-transition-source-checks.json",
+      "sha256": "cbf044e7780ca06c013baf2d88e2f21dff780b35a61a35183f5aee763fbd249f",
+      "kind": "archive-source-checks",
+      "anchor_note": "Verified text-anchor receipt for the 7 primary api-transition statements."
+    },
+    {
+      "path": "archive/v1-final:_process/research/2026-10-05-generative-foundation-review/foundation-assessment/MARKET-INTERNET-DEGENERATION.md",
+      "sha256": "75fee116ec006410ab9f97667b32efecbbb795d56b5ef8f0493ea24bb7ed75e0",
+      "kind": "archive-assessment",
+      "anchor_note": "Sections 3, 9, and 47-52 (including SEC S-1/A revenue context: 6667/10 M USD in 2022 to 804/1 M USD in 2023, CIK 0001713445, and return-direction gap at lines 723 and 739)."
+    }
+  ],
+  "boundaries_and_retractions": [
+    "Retracted weak target (MID-2026-10 sections 3 and 9): co-occurrence of platform revenue growth (6667/10 M USD in 2022 to 8040/10 M USD in 2023) and third-party client closure is NOT a novel finding beyond standard externality/private-return separation; revenue does not identify profit or causal effect of API policy.",
+    "Non-contemporaneous snapshot caveat: five developer posts are web-reader text retrievals from 2026-10-08 rather than immutable contemporaneous HTML snapshots; private negotiations, transition contracts, and full cost audits are unverified.",
+    "Divergent cohort limit: Narwhal's continuation refutes universal-exit narratives, while its monthly-only pricing and retained API dependence refute claims that operational survival equals escape from platform access control.",
+    "Explicit return-direction gap (MID-2026-10 lines 723 and 739): archived materials trace downward transmission from platform pricing risk into client commitment horizon, NOT the return path from downstream exit/adaptation back into platform rule maintenance or revision (hence C4_return_channel_evidence = UNMAPPED_YET_INTERNAL_BLACKBOX).",
+    "A5_local_health_pass is null (UNSCORABLE_A5) because archive/v1-final retains S-1/A annual revenue context but not audited 6m/12m A4 active-user delta pairs."
+  ]
+}

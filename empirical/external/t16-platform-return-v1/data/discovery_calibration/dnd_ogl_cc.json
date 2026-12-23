@@ -1,0 +1,56 @@
+{
+  "schema": "t16-discovery-case/v1",
+  "case_id": "L1_DND_OGL_CC_2023",
+  "role": "DISCOVERY_CALIBRATION_ONLY",
+  "scoring_weight": "0/1",
+  "entity_slug": "wizards-of-the-coast",
+  "parent_cik_or_id": "CIK:0000046080",
+  "domains": [
+    "dndbeyond.com",
+    "wizards.com",
+    "hasbro.com"
+  ],
+  "t0_utc": "2023-01-12T00:00:00Z",
+  "trigger_id": "TRIG-3",
+  "calibration_role": "Calibrates TRIG-3 (license tightening on OGL 1.0a), fast rollback coding within (t0, t0+730d] (15-day reversal on 2023-01-27 retaining OGL 1.0a untouched and releasing SRD 5.1 under irrevocable CC-BY-4.0, coded R_e = -1 and C2_recourse_delta = +1), C3b anti-reverse-causality truncation window W_obj = [t0+1d, min(t0+30d, t_rev-1d)], and D1 contestable-reversal anchor (M_RP = -1 vs R1 = +1).",
+  "exante_block_b": {
+    "B1a_no_open_bulk_export": 0,
+    "B1b_workflow_contract_lock": 0,
+    "B1c_notice_days": null,
+    "B2a_has_runnable_alt": 1,
+    "B2b_irrevocable_open_spec": 0,
+    "B2c_independent_dist_rail": 1,
+    "B3a_institutional_recourse": 0,
+    "B3b_internal_feedback_revocable": 1,
+    "B3c_cohort_rev_share": null
+  },
+  "exante_rivals": {
+    "R1a_high_conc": 1,
+    "R1b_fin_pressure": 1,
+    "R2a_subsidy_unwind": 0,
+    "R2b_infra_cost_shock": 0,
+    "R2c_lifecycle_mature": 1
+  },
+  "observed_outcomes": {
+    "R_e": -1,
+    "C2_recourse_delta": 1,
+    "A5_local_health_pass": null,
+    "C4_return_channel_evidence": [
+      "OFFICIAL_CITES_USER_OR_DEV_EXIT"
+    ]
+  },
+  "archive_sources": [
+    {
+      "path": "archive/v1-final:_process/research/2026-10-05-generative-foundation-review/foundation-assessment/MARKET-INTERNET-DEGENERATION.md",
+      "sha256": "75fee116ec006410ab9f97667b32efecbbb795d56b5ef8f0493ea24bb7ed75e0",
+      "kind": "archive-assessment",
+      "anchor_note": "Section 4 (lines 37-44) and Section 9 (line 95): cites Wizards of the Coast 2023-01-27 official statement (https://www.dndbeyond.com/posts/1439-ogl-1-0a-creative-commons) reporting strong opposition feedback, retaining OGL 1.0a, and placing SRD 5.1 under irrevocable Creative Commons (CC-BY-4.0). No local raw HTML mirror exists under archive/v1-final:sources/market-generativity/."
+    }
+  ],
+  "boundaries_and_retractions": [
+    "Scope of opening (MID-2026-10 section 4): records irrevocable CC-BY-4.0 placement of SRD 5.1 and retention of OGL 1.0a only; does NOT assert that all D&D content, future editions, or Wizards/Hasbro policies became open.",
+    "Unseparated causal components: Wizards' 2023-01-27 statement documents overwhelming opposition feedback, but does NOT separate relative causal weights of subscriber/creator exit pressure, reputational cost, commercial calculation, or internal managerial concern; feedback was not a random-sample survey.",
+    "Anti-inevitability boundary: constrains unconditional narratives that centralization always yields monotonic degeneration, without claiming every protest succeeds or that a single reversal guarantees permanent openness.",
+    "B1c_notice_days, B3c_cohort_rev_share, and A5_local_health_pass are null (MISSING_UNREPORTED / UNSCORABLE_A5) because no finalized effective-date notice period or audited A1/A4 checkpoint pair is retained in archive/v1-final."
+  ]
+}

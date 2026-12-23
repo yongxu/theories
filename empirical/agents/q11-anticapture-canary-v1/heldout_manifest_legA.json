@@ -1,0 +1,8 @@
+{
+  "schema": "q11-anticapture-canary-v1/legA-manifest",
+  "standing": "author-built",
+  "dev_seeds": [11, 12, 13],
+  "heldout_seeds": [9001, 9002, 9003, 9004, 9005, 9006, 9007, 9008, 9009, 9010],
+  "episodes_per_seed": 400,
+  "note": "Dev and held-out seed sets are disjoint. Held-out is run once after FREEZE-SPEC.json is committed. Cell list and parameters are defined in sim_anticapture.py (hashed in the freeze)."
+}

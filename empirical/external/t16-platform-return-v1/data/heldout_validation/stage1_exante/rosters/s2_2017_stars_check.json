@@ -1,0 +1,177 @@
+[
+  {
+    "repo": "elastic/elasticsearch",
+    "wb_ts": "20171212160606",
+    "stars_2017": 27269,
+    "pass_5k_2017": true,
+    "wb_url": "https://web.archive.org/web/20171212160606id_/https://github.com/elastic/elasticsearch"
+  },
+  {
+    "repo": "grafana/grafana",
+    "wb_ts": "20171218204436",
+    "stars_2017": 19355,
+    "pass_5k_2017": true,
+    "wb_url": "https://web.archive.org/web/20171218204436id_/https://github.com/grafana/grafana"
+  },
+  {
+    "repo": "redis/redis",
+    "wb_ts": "20171205185426",
+    "stars_2017": 26500,
+    "pass_5k_2017": true,
+    "wb_url": "https://web.archive.org/web/20171205185426id_/https://github.com/antirez/redis"
+  },
+  {
+    "repo": "minio/minio",
+    "wb_ts": "20170901024528",
+    "stars_2017": 8100,
+    "pass_5k_2017": true,
+    "wb_url": "https://web.archive.org/web/20170901024528id_/https://github.com/minio/minio"
+  },
+  {
+    "repo": "hashicorp/terraform",
+    "wb_ts": "20170623155508",
+    "stars_2017": 8709,
+    "pass_5k_2017": true,
+    "wb_url": "https://web.archive.org/web/20170623155508id_/https://github.com/hashicorp/terraform"
+  },
+  {
+    "repo": "hashicorp/vault",
+    "wb_ts": "20170104083042",
+    "stars_2017": 5940,
+    "pass_5k_2017": true,
+    "wb_url": "https://web.archive.org/web/20170104083042id_/https://github.com/hashicorp/vault"
+  },
+  {
+    "repo": "hashicorp/consul",
+    "wb_ts": "20170813013042",
+    "stars_2017": 9887,
+    "pass_5k_2017": true,
+    "wb_url": "https://web.archive.org/web/20170813013042id_/https://github.com/hashicorp/consul"
+  },
+  {
+    "repo": "getsentry/sentry",
+    "wb_ts": "20171204141156",
+    "stars_2017": 14735,
+    "pass_5k_2017": true,
+    "wb_url": "https://web.archive.org/web/20171204141156id_/https://github.com/getsentry/sentry"
+  },
+  {
+    "repo": "mongodb/mongo",
+    "wb_ts": "20170729084451",
+    "stars_2017": 11937,
+    "pass_5k_2017": true,
+    "wb_url": "https://web.archive.org/web/20170729084451id_/https://github.com/mongodb/mongo"
+  },
+  {
+    "repo": "cockroachdb/cockroach",
+    "wb_ts": "20171011231320",
+    "stars_2017": 11240,
+    "pass_5k_2017": true,
+    "wb_url": "https://web.archive.org/web/20171011231320id_/https://github.com/cockroachdb/cockroach"
+  },
+  {
+    "repo": "directus/directus",
+    "wb_ts": "20170504130807",
+    "stars_2017": 1953,
+    "pass_5k_2017": false,
+    "wb_url": "https://web.archive.org/web/20170504130807id_/https://github.com/directus/directus"
+  },
+  {
+    "repo": "zerotier/ZeroTierOne",
+    "wb_ts": "20171118161002",
+    "stars_2017": 1842,
+    "pass_5k_2017": false,
+    "wb_url": "https://web.archive.org/web/20171118161002id_/https://github.com/zerotier/ZeroTierOne"
+  },
+  {
+    "repo": "emqx/emqx",
+    "wb_ts": null,
+    "stars_2017": null,
+    "pass_5k_2017": false,
+    "wb_url": null
+  },
+  {
+    "repo": "arangodb/arangodb",
+    "wb_ts": "20170516140017",
+    "stars_2017": 3679,
+    "pass_5k_2017": false,
+    "wb_url": "https://web.archive.org/web/20170516140017id_/https://github.com/arangodb/arangodb"
+  },
+  {
+    "repo": "sourcegraph/sourcegraph-public-snapshot",
+    "wb_ts": null,
+    "stars_2017": null,
+    "pass_5k_2017": false,
+    "wb_url": null
+  },
+  {
+    "repo": "Graylog2/graylog2-server",
+    "wb_ts": "20171206131558",
+    "stars_2017": 3891,
+    "pass_5k_2017": false,
+    "wb_url": "https://web.archive.org/web/20171206131558id_/https://github.com/Graylog2/graylog2-server"
+  },
+  {
+    "repo": "timescale/timescaledb",
+    "wb_ts": "20171128232930",
+    "stars_2017": 3211,
+    "pass_5k_2017": false,
+    "wb_url": "https://web.archive.org/web/20171128232930id_/https://github.com/timescale/timescaledb"
+  },
+  {
+    "repo": "gravitational/teleport",
+    "wb_ts": "20171230003155",
+    "stars_2017": 5477,
+    "pass_5k_2017": true,
+    "wb_url": "https://web.archive.org/web/20171230003155id_/https://github.com/gravitational/teleport"
+  },
+  {
+    "repo": "renovatebot/renovate",
+    "wb_ts": null,
+    "stars_2017": null,
+    "pass_5k_2017": false,
+    "wb_url": null
+  },
+  {
+    "repo": "outline/outline",
+    "wb_ts": null,
+    "stars_2017": null,
+    "pass_5k_2017": false,
+    "wb_url": null
+  },
+  {
+    "repo": "nmap/nmap",
+    "wb_ts": "20171224084751",
+    "stars_2017": 1741,
+    "pass_5k_2017": false,
+    "wb_url": "https://web.archive.org/web/20171224084751id_/https://github.com/nmap/nmap"
+  },
+  {
+    "repo": "zabbix/zabbix",
+    "wb_ts": null,
+    "stars_2017": null,
+    "pass_5k_2017": false,
+    "wb_url": null
+  },
+  {
+    "repo": "mattermost/mattermost",
+    "wb_ts": "20171012090151",
+    "stars_2017": 11126,
+    "pass_5k_2017": true,
+    "wb_url": "https://web.archive.org/web/20171012090151id_/https://github.com/mattermost/mattermost-server"
+  },
+  {
+    "repo": "akka/akka",
+    "wb_ts": null,
+    "stars_2017": null,
+    "pass_5k_2017": false,
+    "wb_url": null
+  },
+  {
+    "repo": "neo4j/neo4j",
+    "wb_ts": null,
+    "stars_2017": null,
+    "pass_5k_2017": false,
+    "wb_url": null
+  }
+]

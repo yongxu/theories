@@ -1,8 +1,8 @@
 # 线 B 阶段 0 冻结规格：单箭头 `F` 三列供给审计与 Option-A 可行性探路
 
-> **状态**：**Stage 0 规格草案（待 Ren 审阅确认；`0` 行新 Lean、`0` 行 Gate-1/2 实现代码）**。  
+> **状态（2026-12-23 更新）**：第一至五节是当初的规格草案，原文保留。此后跑了两项实验：四容水箱 **`KILLED`**，CSTR **`MIXED`**（按本页原定的判死规则应为 `KILL`，见第七节）。另写了三个 Lean 模块，超出本页定下的「`PASS` 之前最多一个」。这份规格当初标为「待 Ren 审阅确认」；在读过的文件和提交说明里，没有找到规格本身获批的记录，也没有找到批准上述改动的记录。  
 > **工作树 / 基线**：独立分支 `neon/line-b-stage0-1223`（派生自本地 `main` `391a6991d4`；零触碰共享 `main`、其它工作树及顺序公共文件）。  
-> **纪律锁**：严格遵循 [`AGENTS.md`](../../AGENTS.md)（反主客二元默认吸引子、反字面教条化）、[`ORIGINAL-QUESTIONS-AUDIT.zh.md`](../ORIGINAL-QUESTIONS-AUDIT.zh.md)（`T1-14` 全景对齐定位、`T1-18` 去市场/代币隐喻，全部改用物理/因果条件变化表述）、[`dead-ends-and-retractions.zh.md`](../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md)（`DE-01..DE-40`）与 [`LOOP.md`](../LOOP.md)（`L11` 停机线原封不动：**即使 Gate 2 `PASS`，`L11` / `Q14` 正半边仍为 `open`**）。  
+> **纪律锁**：严格遵循 [`AGENTS.md`](../../AGENTS.md)（反主客二元默认吸引子、反字面教条化）、[`ORIGINAL-QUESTIONS-AUDIT.zh.md`](../ORIGINAL-QUESTIONS-AUDIT.zh.md)（`T1-14` 全景对齐定位、`T1-18` 去市场/代币隐喻，全部改用物理/因果条件变化表述）、[`dead-ends-and-retractions.zh.md`](../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md)（`DE-01..DE-40`）与 [`LOOP.md`](../LOOP.md)（**即使 Gate 2 `PASS`，`L11` / `Q14` 正半边仍为 `open`**）。  
 > **范围诚实声明**：按 `AGENTS.md` 双向自检，本规格将 $\Sigma_t = (w_t, x_t)$ 明确标为**单系统局域切面建模（local-slice modeling cut）**，不凭修辞自称终极非二元本体；多主体不对称共选（`Q10`）与承载者回返（`Q5`）留待后续独立阶段。
 
 ---
@@ -133,7 +133,7 @@
 
 - **冻结提交（盲测前）**：`8396a5eb4a`（`FREEZE-SPEC.json` 零浮点字面量、`6/6` SHA-256 核验通过、零现役代码锁）。
 - **单次盲测结果**：[`empirical/synthetic/quadtank-closed-loop-v1/RESULTS.md`](../../empirical/synthetic/quadtank-closed-loop-v1/RESULTS.md)（`N_heldout=120`，`90` 非平稳 + `30` 平稳，`284.54s` 纯 Mac CPU，`DE-31` 标签 `external-standard-physics-sim`）。
-- **自动判决**：**`KILL`** —— 严格执行硬互锁：**零 `v2` 调参、零重跑留出集、Formal Stages B / C / D 保持锁定未写 Lean**；仅保留纯结构/负向边界的 Stage A 模块 [`CoupledEndogenousRevision.lean`](../../formal/Dao/Core/Structure/CoupledEndogenousRevision.lean)（`#[]`、`55` 项顶层声明 / 含编译器辅助声明共 `170` 项，零公理）。
+- **自动判决**：**`KILL`**：零 `v2` 调参、零重跑留出集。当时只有纯结构/负向边界的 Stage A 模块 [`CoupledEndogenousRevision.lean`](../../formal/Dao/Core/Structure/CoupledEndogenousRevision.lean)（`#[]`、`55` 项顶层声明 / 含编译器辅助声明共 `170` 项，零公理）。
 - **核心发现（诚实拆分正负）**：
   - **存活的因果信号**：`M_Loop` 取全部 12 臂最高 `M_viab`（`0.5469`）与 `pc1_reversal`（`73.3%`），在双主指标上同时以 `p<0.01` 击败 `R6_VFF_CUSUM_RLS`、`R2_AdaptiveKalman`、`R4_PersistenceDiurnal`；在 `M_viab` 上显著击败 `C1a_MetaYoked`（`p=0.0005`）与 `C2a_MetaWriteBlock`（`p=0.000014`），并阻止了 `C2c_SelfMonitorOff` 在平稳对照上的误改崩盘（`100.0%` vs `70.0%`）。同时提供了清晰的 `DE-15` 实证反例：`R2_AdaptiveKalman` 拥有全臂最低 `MSE_h=4.228`，存续率却仅 `24.4%`（`M_viab=0.4085`）。
   - **判定 `KILL` 的真实败因**：(1) 结构算子 $\mathcal{S}$ 未胜过随机符号搭档复位对照 `C1b_StructYoked`（`55.6%` vs `54.4%`，`p_McN=0.5000`、`p_Wilc=0.6403`）；(2) `de19_reencode` 崩盘（`16.7% < 40.0%`）；(3) `C2c_SelfMonitorOff` 非平稳存活率高于 `M_Loop`（`62.2%` vs `55.6%`，代价为平稳对照跌至 `70.0%`）；(4) 跨分层 `ICC=0.017–0.448` 拉低有效集群样本量 `N_eff=6.44–60.56`。
@@ -144,6 +144,13 @@
 
 ## 七、后续攻关收口：P0 预检、无条件数学定理与 `compositional-chart-control-v1` 盲测（2026-12-23）
 
+> **先读：这一节有两处偏离了第四节的原计划，当时没有说明。**
+>
+> 1. **判死规则放宽了。** 原规则是：对任一强基线或 `C1a/C2`，只要有一项主指标落后，或两项 `p` 都 `≥ 0.05`，就判 `KILL`。CSTR 的协议改成两项主指标都不占优才判死，`PASS` 也从两项都要 `p < 0.01` 改成只要一项，且两项都不落后。四容水箱的 `KILLED` 在 12:28 提交，新协议在 13:25 提交。对 `R7` 与 `C2a`，存活率高 `0.167`，`M_viab` 低 `0.0072`，`p` 为 `0.0625` 与 `0.0938`：**按原规则，这个结果是 `KILL`**。`MIXED` 只在新规则下成立。
+> 2. **Lean 模块超出了约定。** 原计划在 `PASS` 之前最多写一个模块，判死后不写；CSTR 也要等四容水箱 `PASS` 才做。实际两项都没有 `PASS`，却又做了 CSTR，并加了下面两个模块（`a84d208c2a`）。在读过的文件和提交说明里没有找到批准的记录。定理本身按它们各自说了什么来看，不能当作控制器有效的根据。
+>
+> 细目见[勘误第 4 节](../../empirical/synthetic/compositional-chart-control-v1/ERRATUM-ASTRA-2026-12-23.md)。
+
 1. **P0 数值预检（零改仓库）**：Henson & Seborg (1997) 双输入非等温放热 CSTR（`dt=0.15` min，`n=2, m=2`）一次性全过三门：`σ_min(L_Sylv)=0.2116`（`α=1`）/ `0.4437`（`α=5`，远高于 `0.15`）、标称 `6.7%` vs 神谕 `100.0%`、平面 RLS `13.3%`（`τ_trip < τ_RLS`）。
 2. **新增两份无条件形式模块（零触碰 `spine` 文件、`0 sorry`）**：
    - [`GaugeAndCompositionalAtlas.lean`](../../formal/Dao/Core/Structure/GaugeAndCompositionalAtlas.lean)（Rank-0 `#[]`，`105` 声明零公理、`INJEQ_COUNT=0`）：规范/动力学共轭不可辨识墙 `Wall W1`（`gaugePlantConfoundingObsTraceEq`）、平凡稳定子唯一图册（`uniqueChartIffTrivialStabilizer`）、分解式组合图册严格胜过平面单体库（`compositionalAtlasStrictlyBeatsFlatBank`）。
@@ -151,5 +158,5 @@
 3. **全新盲测 [`compositional-chart-control-v1/RESULTS.md`](../../empirical/synthetic/compositional-chart-control-v1/RESULTS.md)（冻结提交 `3e0110cdea`，`N_heldout=135`，零泄漏、零截断、`DE-31: external-standard-physics-sim`）**：
    - **自动判决：`MIXED`**（`status.json`: `author-built`、`MIXED`，`5/5` 锁核验通过；`G5` 平稳 `96.7% ≥ 95%`、`total_yoked_truncations = 0`）。
    - **独立 Astra 审阅勘误（必读，不改冻结包）**：[`ERRATUM-ASTRA-2026-12-23.md`](../../empirical/synthetic/compositional-chart-control-v1/ERRATUM-ASTRA-2026-12-23.md)（`cx -m astra` 会话 `01a2a1c5-eca5-7493-9827-09dd7047d848`）：撤回「`9` 次零样本图册命中」作为已证实零样本组合计数、指出 30 局配对臂实为 15 对互为供体（非 30 独立区组，`ICC=0` 由单例区组强制给出）、指出 `C1b` Holm 校正后 p 值均 `> 0.01`（`0.1055`/`0.0256`）且 `C1a` 使用正态近似、并收窄 `SwitchedContractionViability.lean` 中 Sylvester 条件数与 `0.15` 常数比较的宣称范围。两项盲测原始判决 **`KILLED`** 与 **`MIXED`** 维持不变。
-   - `zero_shot_composition`（`n=30`，`R4=0.0%`、`Oracle=100.0%`）：`M_CompLoop` 存活 **`40.0%`（`12/30`；条件 Phase-3 `12/18 = 66.7%`；`9` 次零神谕零样本图册命中）**——显著击败 `R8_FlatMultiModel_IMM`（`10.0%`, `9v0`, `p_McN=0.00195`, `p_Wilc=6.53e-5`）、`C1a_MetaYoked`（`0.0%`, `12v0`, `p_McN=0.000244`）、`C1b_StructYoked`（`20.0%`, `7v1`, `p_McN=0.0352`, `p_Wilc=0.00854`）；较升级版 `R7_EquivariantR6+` / `C2a_StructWriteBlock`（`23.3%`, `7/30`, 条件 Phase-3 `35.0%`）存活率近乎翻倍（`6v1`, `p_McN=0.0625`），但因 `n=30` 未达 `0.01` 且 Phase 1–2 早死 2 局拉低 `M_viab`（`-0.0072`），诚实记为 **`MIXED`**，**零 `v2` 调参、零重跑留出集**。
+   - `zero_shot_composition`（`n=30`，`R4=0.0%`、`Oracle=100.0%`）：`M_CompLoop` 存活 **`40.0%`（`12/30`；条件 Phase-3 `12/18 = 66.7%`；原写的「`9` 次零样本图册命中」已撤回）**——显著击败 `R8_FlatMultiModel_IMM`（`10.0%`, `9v0`, `p_McN=0.00195`, `p_Wilc=6.53e-5`）、`C1a_MetaYoked`（`0.0%`, `12v0`, `p_McN=0.000244`）、`C1b_StructYoked`（`20.0%`, `7v1`, `p_McN=0.0352`, `p_Wilc=0.00854`）；较升级版 `R7_EquivariantR6+` / `C2a_StructWriteBlock`（`23.3%`, `7/30`, 条件 Phase-3 `35.0%`）存活率近乎翻倍（`6v1`, `p_McN=0.0625`），但因 `n=30` 未达 `0.01` 且 Phase 1–2 早死 2 局拉低 `M_viab`（`-0.0072`），诚实记为 **`MIXED`**，**零 `v2` 调参、零重跑留出集**。
    - **冷审 P1 保留注记（`0 P0 | 6 P1`，冻结包未改）**：(a) `R8` 未做 `nom_d2 < 4.5` 入库检查且召回阈值略异于 `S1`（不影响单体库无法表示未见 `(Φ_1, Ψ_1)` 的结构限制）；(b) `arms.py:534` 预烧入初值 `0.015` 在 `t=24` 被在线 `_finalize_sigma_0()` 覆写；(c) 若干注释滞后（`ZSC_HORIZON=420`、`glr_k=3.2`、Frobenius `0.70`、`bad_streak>=2`）；(d) `cstrVsQuadTankConditioningRatio` 引用的是 P0 门限 `0.15`（非实测 `0.2116`）；(e) 本轮仅在单一合成 ODE（`external-standard-physics-sim`）完成，`L11` / `Q14` 正半边仍为 `open`。

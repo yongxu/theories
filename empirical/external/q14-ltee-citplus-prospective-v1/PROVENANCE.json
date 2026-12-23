@@ -1,0 +1,1301 @@
+{
+  "experiment_id": "Q14-LTEE-CITPLUS-PROSPECTIVE-V1",
+  "files": [
+    {
+      "bytes": 68275,
+      "group": "wiser2013_fitness",
+      "md5": "295cae6114ea687b2b140935c71ccebc",
+      "rel_path": "data/Concatenated.LTEE.data.all.csv",
+      "sha256": "d9a4802fcad75188a0e1b85bfae5cd3b8c3bdca4990dc3893bc5dab42df2115b",
+      "url": "https://raw.githubusercontent.com/benjaminhgood/LTEE-metagenomic/6eec13381ccdeaa89c7651a8196c7adb6a970d4a/additional_data/Concatenated.LTEE.data.all.csv"
+    },
+    {
+      "bytes": 461,
+      "group": "barrick_ara3_anc",
+      "md5": "48dfbb484ffec0a25d021d09d07819b0",
+      "rel_path": "data/barrick_gd_ara3/Anc+_0gen_REL607.gd",
+      "sha256": "5e27087becb59a3befe2db940e6ee0bc61ef762f305ba20fb05d460e23c329da",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Anc+_0gen_REL607.gd"
+    },
+    {
+      "bytes": 247,
+      "group": "barrick_ara3_anc",
+      "md5": "53d64ee4ba2b1e920296a3b5be2d25c9",
+      "rel_path": "data/barrick_gd_ara3/Anc-_0gen_REL606.gd",
+      "sha256": "e5bb813772351b40048d4f464264f4477b2ff52b1199199b5a0f4d3fe24a8171",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Anc-_0gen_REL606.gd"
+    },
+    {
+      "bytes": 1314,
+      "group": "barrick_ara3_anc",
+      "md5": "6b73fcd7eef44925e4ca1754b49fab2e",
+      "rel_path": "data/barrick_gd_ara3/Ara-3_10000gen_4538A.gd",
+      "sha256": "78672b77ce3de63673b6f239e14bf8a10e67f179db73428d6d76552f3d567365",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara-3_10000gen_4538A.gd"
+    },
+    {
+      "bytes": 1243,
+      "group": "barrick_ara3_anc",
+      "md5": "7cbe7c728c1084b4379c2cc09d0c5bfd",
+      "rel_path": "data/barrick_gd_ara3/Ara-3_10000gen_ZDB1.gd",
+      "sha256": "f9fa9e9043a4d5a1875ca78732b611a2ac215749acb4f9297949ba1dadaaec97",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara-3_10000gen_ZDB1.gd"
+    },
+    {
+      "bytes": 1247,
+      "group": "barrick_ara3_anc",
+      "md5": "da5640d2e380a25abe34d7b0a32c2c2d",
+      "rel_path": "data/barrick_gd_ara3/Ara-3_10000gen_ZDB425.gd",
+      "sha256": "11f89a4badf48a564b38968f3185fe71775b6f80ba65526abdf9572946cf193b",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara-3_10000gen_ZDB425.gd"
+    },
+    {
+      "bytes": 1348,
+      "group": "barrick_ara3_anc",
+      "md5": "562b4d558a48aae121f717374dfbc374",
+      "rel_path": "data/barrick_gd_ara3/Ara-3_10000gen_ZDB429.gd",
+      "sha256": "fa040509fe3890df6028f17974a23ddca8ad4550e6fc56156b8953201d7d4607",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara-3_10000gen_ZDB429.gd"
+    },
+    {
+      "bytes": 702,
+      "group": "barrick_ara3_anc",
+      "md5": "7ee2fc0824bb0bce01242ec15c6c21b0",
+      "rel_path": "data/barrick_gd_ara3/Ara-3_1000gen_966A.gd",
+      "sha256": "fd4bed3ff320936a98716af6385990518ea036d943a50149f43c9d78680fd449",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara-3_1000gen_966A.gd"
+    },
+    {
+      "bytes": 618,
+      "group": "barrick_ara3_anc",
+      "md5": "7bc0b67af21dd94c992aa330370bbf5b",
+      "rel_path": "data/barrick_gd_ara3/Ara-3_1000gen_966B.gd",
+      "sha256": "fdcd1c304b3746f86bb3c657902dc489e34c33c46184af917f0532a15d87b38b",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara-3_1000gen_966B.gd"
+    },
+    {
+      "bytes": 1708,
+      "group": "barrick_ara3_anc",
+      "md5": "8cd2524f74dedd7aba0b667645e210db",
+      "rel_path": "data/barrick_gd_ara3/Ara-3_15000gen_7179B.gd",
+      "sha256": "74e14b35f80bb24a60847f9d3d88fc84b2f128d4d2ee9807128da3de4cdc65a8",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara-3_15000gen_7179B.gd"
+    },
+    {
+      "bytes": 1541,
+      "group": "barrick_ara3_anc",
+      "md5": "8460cf91932b5c1326423bfb94a12cd3",
+      "rel_path": "data/barrick_gd_ara3/Ara-3_15000gen_ZDB445.gd",
+      "sha256": "0218502c6a895e86c55bee633cdd51363e592b35836f4ad3e6cb26a7c4ec4675",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara-3_15000gen_ZDB445.gd"
+    },
+    {
+      "bytes": 1601,
+      "group": "barrick_ara3_anc",
+      "md5": "626eb74df6cf4be0ec333b52eef4e371",
+      "rel_path": "data/barrick_gd_ara3/Ara-3_15000gen_ZDB446.gd",
+      "sha256": "feec91ce46853769fdad5ff1a088b0e21e8ea391d8d748bf1d0dff1dbeeb8a22",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara-3_15000gen_ZDB446.gd"
+    },
+    {
+      "bytes": 713,
+      "group": "barrick_ara3_anc",
+      "md5": "51b6582fe1b0c130e67da74344f027fd",
+      "rel_path": "data/barrick_gd_ara3/Ara-3_1500gen_1070A.gd",
+      "sha256": "8051a6cd498701e5e6b0842f64333a057431e7f3ca2c296ea5c6613c897bf539",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara-3_1500gen_1070A.gd"
+    },
+    {
+      "bytes": 653,
+      "group": "barrick_ara3_anc",
+      "md5": "6d8704f2609c694f82774323d259816d",
+      "rel_path": "data/barrick_gd_ara3/Ara-3_1500gen_1070B.gd",
+      "sha256": "7526fdadd8577658b7e359a599a3d37204effaba2b14a98dda47a0949826c172",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara-3_1500gen_1070B.gd"
+    },
+    {
+      "bytes": 1877,
+      "group": "barrick_ara3_anc",
+      "md5": "70aff60e4e58284ba167276d5a78c7f1",
+      "rel_path": "data/barrick_gd_ara3/Ara-3_20000gen_ZDB458.gd",
+      "sha256": "937a45dc20f5110e65ac000623d5b098ef839d8f2ca46d8737f2aeb679c148ba",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara-3_20000gen_ZDB458.gd"
+    },
+    {
+      "bytes": 2163,
+      "group": "barrick_ara3_anc",
+      "md5": "890b1cd1b9c379df8b103edd1fa46f1e",
+      "rel_path": "data/barrick_gd_ara3/Ara-3_20000gen_ZDB464.gd",
+      "sha256": "67954c16d40d814c74b760a2c9edfa75bdd36b18f584f6d0d7b511337e64257c",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara-3_20000gen_ZDB464.gd"
+    },
+    {
+      "bytes": 1801,
+      "group": "barrick_ara3_anc",
+      "md5": "3384819836b68d4de68cdb053b6d30d3",
+      "rel_path": "data/barrick_gd_ara3/Ara-3_20000gen_ZDB467.gd",
+      "sha256": "1283fd2a95dce9154aac128b307d29424ce4cba398dff8f1596b985fdf31b9ba",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara-3_20000gen_ZDB467.gd"
+    },
+    {
+      "bytes": 836,
+      "group": "barrick_ara3_anc",
+      "md5": "721b20495927a9b42bdc817897465ace",
+      "rel_path": "data/barrick_gd_ara3/Ara-3_2000gen_1166A.gd",
+      "sha256": "8fef91c3543990bf8730e7a32d1dd8c851a8d2d7c2742ba976352b6d9c2e5026",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara-3_2000gen_1166A.gd"
+    },
+    {
+      "bytes": 823,
+      "group": "barrick_ara3_anc",
+      "md5": "b5d031d1b095bae2747a8fe6f373f9c9",
+      "rel_path": "data/barrick_gd_ara3/Ara-3_2000gen_1166B.gd",
+      "sha256": "55b5a2ddda2c7da6b998a202fb39b06257ae14c98d0eb9e84550ca4504654e73",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara-3_2000gen_1166B.gd"
+    },
+    {
+      "bytes": 1850,
+      "group": "barrick_ara3_anc",
+      "md5": "7e8ee853ce4207804e716c3fff3ff422",
+      "rel_path": "data/barrick_gd_ara3/Ara-3_25000gen_ZDB477.gd",
+      "sha256": "420d7e7ea5906ed291c5b6d5aea79272fa280ce0bde4ce655a42b15964c36bc1",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara-3_25000gen_ZDB477.gd"
+    },
+    {
+      "bytes": 2520,
+      "group": "barrick_ara3_anc",
+      "md5": "c4146513e1c3543761ea9126e6ab9579",
+      "rel_path": "data/barrick_gd_ara3/Ara-3_25000gen_ZDB478.gd",
+      "sha256": "3854292641b5ab9286b3841b78ede8942f098ad31349ab4fc6eb4c852f07ff91",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara-3_25000gen_ZDB478.gd"
+    },
+    {
+      "bytes": 2548,
+      "group": "barrick_ara3_anc",
+      "md5": "dc4beaf6bb8b1bcab5a3689c19580f2e",
+      "rel_path": "data/barrick_gd_ara3/Ara-3_25000gen_ZDB483.gd",
+      "sha256": "f8bc28aab6624e8a8b781bc60c685a0052cc87c066faf7d4b820b6da64af5798",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara-3_25000gen_ZDB483.gd"
+    },
+    {
+      "bytes": 2649,
+      "group": "barrick_ara3_anc",
+      "md5": "f30624cbadaef805788cd41eb01897a8",
+      "rel_path": "data/barrick_gd_ara3/Ara-3_25000gen_ZDB486.gd",
+      "sha256": "f1b30199013763db667601b25a3016f884c10c3bdd9bcc1517ee0ff3d6573cca",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara-3_25000gen_ZDB486.gd"
+    },
+    {
+      "bytes": 2395,
+      "group": "barrick_ara3_anc",
+      "md5": "6849ed6b8545331b379c74990342adac",
+      "rel_path": "data/barrick_gd_ara3/Ara-3_25000gen_ZDB488.gd",
+      "sha256": "592ea2edeed3aced34ad499249c69d1a2afbf0784485f73bfa8b4f0954195de2",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara-3_25000gen_ZDB488.gd"
+    },
+    {
+      "bytes": 2703,
+      "group": "barrick_ara3_anc",
+      "md5": "c5072c5fc42414607059062c22c67ee4",
+      "rel_path": "data/barrick_gd_ara3/Ara-3_27000gen_ZDB309.gd",
+      "sha256": "5dce927f9d654c8782c2a78c8095dd1ab2b00dc5a6ce3f752a14d54b24c1ff36",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara-3_27000gen_ZDB309.gd"
+    },
+    {
+      "bytes": 2889,
+      "group": "barrick_ara3_anc",
+      "md5": "43bfbfe32798223a65035bd0f20ae89d",
+      "rel_path": "data/barrick_gd_ara3/Ara-3_27000gen_ZDB310.gd",
+      "sha256": "daf7fc133a3b450cf187969ee426fc12e3d30a71460e113d52e5116be38211ab",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara-3_27000gen_ZDB310.gd"
+    },
+    {
+      "bytes": 2912,
+      "group": "barrick_ara3_anc",
+      "md5": "2f3c2d904dcfe61b696d586371abe439",
+      "rel_path": "data/barrick_gd_ara3/Ara-3_27000gen_ZDB317.gd",
+      "sha256": "85434da38c3c45b918541b44d6d6c948613cde2d78770602d650c68f9aa8a2f7",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara-3_27000gen_ZDB317.gd"
+    },
+    {
+      "bytes": 2778,
+      "group": "barrick_ara3_anc",
+      "md5": "05672fa7b638f9eaf45c8543d2908400",
+      "rel_path": "data/barrick_gd_ara3/Ara-3_28000gen_ZDB334.gd",
+      "sha256": "a3b1ba7e7bd033b488460897abd18fb428ba031e72fcb4903ca3727d3287dee0",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara-3_28000gen_ZDB334.gd"
+    },
+    {
+      "bytes": 2904,
+      "group": "barrick_ara3_anc",
+      "md5": "cfc59ae07133877a4fa5d69dadb0c4c3",
+      "rel_path": "data/barrick_gd_ara3/Ara-3_28000gen_ZDB339.gd",
+      "sha256": "f3eef167c409ca3d220c7b892d249ff754f5745a97aee62cf89d2b8c5fe1f354",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara-3_28000gen_ZDB339.gd"
+    },
+    {
+      "bytes": 2980,
+      "group": "barrick_ara3_anc",
+      "md5": "50e624001e3aaa3781776111bf4113c6",
+      "rel_path": "data/barrick_gd_ara3/Ara-3_29000gen_ZDB13.gd",
+      "sha256": "aa238791386726d10f175479229f4d82e59ebcb1a175900334f6a95be1c78a9e",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara-3_29000gen_ZDB13.gd"
+    },
+    {
+      "bytes": 2940,
+      "group": "barrick_ara3_anc",
+      "md5": "47daf37d6c6d360ffda61399de9f53aa",
+      "rel_path": "data/barrick_gd_ara3/Ara-3_29000gen_ZDB14.gd",
+      "sha256": "b4972f6b4297126772a34feee2dabfa45d659fa11b1960906b3ed3b75a6e0716",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara-3_29000gen_ZDB14.gd"
+    },
+    {
+      "bytes": 2185,
+      "group": "barrick_ara3_anc",
+      "md5": "3ff62deffc5283f6c3c90b5e45360ef7",
+      "rel_path": "data/barrick_gd_ara3/Ara-3_30000gen_ZDB16.gd",
+      "sha256": "68af2ab7a2a2cab34ea12959f30bb63fccb8e91b76ac6a775ddde556f8f3628c",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara-3_30000gen_ZDB16.gd"
+    },
+    {
+      "bytes": 3116,
+      "group": "barrick_ara3_anc",
+      "md5": "7cc41cbe7303ab188ccc40db8808861e",
+      "rel_path": "data/barrick_gd_ara3/Ara-3_30000gen_ZDB17.gd",
+      "sha256": "fee9d9a8ab331a4feae6fdc5080f8a4e3d979d3adeec478dfb15927ff3ba3b21",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara-3_30000gen_ZDB17.gd"
+    },
+    {
+      "bytes": 3021,
+      "group": "barrick_ara3_anc",
+      "md5": "beabd7e4b5c21a3431ff52095ff9c81f",
+      "rel_path": "data/barrick_gd_ara3/Ara-3_30000gen_ZDB18.gd",
+      "sha256": "750979e18a4c52055d6fe2e51d9941b0df3a8a1342b573ba9db43efaf16e9297",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara-3_30000gen_ZDB18.gd"
+    },
+    {
+      "bytes": 2826,
+      "group": "barrick_ara3_anc",
+      "md5": "34aa710a0668db14070ac50848564166",
+      "rel_path": "data/barrick_gd_ara3/Ara-3_30000gen_ZDB357.gd",
+      "sha256": "afeaeef0f2ee613f345b20e235b0301bd3134d6d3a41bb5500c9c8622f0f90dc",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara-3_30000gen_ZDB357.gd"
+    },
+    {
+      "bytes": 3242,
+      "group": "barrick_ara3_anc",
+      "md5": "9761e634d5b3a091279e8b1e742273b5",
+      "rel_path": "data/barrick_gd_ara3/Ara-3_30500gen_ZDB19.gd",
+      "sha256": "258a3ed87fc7fbb4982b7304fffb41b8a600cdf0e6bfea6c1c40636d4cd12fba",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara-3_30500gen_ZDB19.gd"
+    },
+    {
+      "bytes": 3055,
+      "group": "barrick_ara3_anc",
+      "md5": "c39f838de7f24fbe14540de271fb4192",
+      "rel_path": "data/barrick_gd_ara3/Ara-3_30500gen_ZDB20.gd",
+      "sha256": "b583635dc690f0776d3e0d61a739fdc381c902441508dcbf78f7023522e539a3",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara-3_30500gen_ZDB20.gd"
+    },
+    {
+      "bytes": 3210,
+      "group": "barrick_ara3_anc",
+      "md5": "307484cdd2c8c75b35cad33dea4b593d",
+      "rel_path": "data/barrick_gd_ara3/Ara-3_31000gen_ZDB23.gd",
+      "sha256": "681284b55e5fd25a24c90caebb7025365ce5b82177420027d83dd4d69bd032a5",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara-3_31000gen_ZDB23.gd"
+    },
+    {
+      "bytes": 2143,
+      "group": "barrick_ara3_anc",
+      "md5": "4e537237c432857bb9490dc15994a9a0",
+      "rel_path": "data/barrick_gd_ara3/Ara-3_31500gen_ZDB199.gd",
+      "sha256": "4e0660322f01b53f1ace3fd58fee6113655c7b0ee0bbf5a3889e7f8acb15a2a4",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara-3_31500gen_ZDB199.gd"
+    },
+    {
+      "bytes": 2845,
+      "group": "barrick_ara3_anc",
+      "md5": "08607b08aced833eac8b679c4c5ae3c3",
+      "rel_path": "data/barrick_gd_ara3/Ara-3_31500gen_ZDB200.gd",
+      "sha256": "20c480ab4673d003359f26709719172de7f5d2ebec51584d0f8db03a534ac9b5",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara-3_31500gen_ZDB200.gd"
+    },
+    {
+      "bytes": 3222,
+      "group": "barrick_ara3_anc",
+      "md5": "bb651042d1fd1f84974e20763bdc0e58",
+      "rel_path": "data/barrick_gd_ara3/Ara-3_31500gen_ZDB25.gd",
+      "sha256": "f4fc91dc0f80fc051716334763d1aa4a44cf0403cf4e890339a88f42587562ee",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara-3_31500gen_ZDB25.gd"
+    },
+    {
+      "bytes": 3362,
+      "group": "barrick_ara3_anc",
+      "md5": "d0edb1baea285764455363c1de24bdc5",
+      "rel_path": "data/barrick_gd_ara3/Ara-3_31500gen_ZDB27.gd",
+      "sha256": "dfbe17415c51b75e6e7331c2324b4fef6dd4e0ddcc8d118f8349c5563d97e025",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara-3_31500gen_ZDB27.gd"
+    },
+    {
+      "bytes": 2956,
+      "group": "barrick_ara3_anc",
+      "md5": "4653faeb72820f2daf01f50cadc2d45f",
+      "rel_path": "data/barrick_gd_ara3/Ara-3_31500gen_ZDB564.gd",
+      "sha256": "f18dd68efa5d5327f0760637bf46d2bebc413e9d7b12863b07c0be86a959d2c6",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara-3_31500gen_ZDB564.gd"
+    },
+    {
+      "bytes": 3374,
+      "group": "barrick_ara3_anc",
+      "md5": "04465556dda54137e2d519500b3b907e",
+      "rel_path": "data/barrick_gd_ara3/Ara-3_32000gen_ZDB172.gd",
+      "sha256": "31b3e1386bffd623f818d762763c9cbb7bdb04b70e0e698fd3243a5f066df718",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara-3_32000gen_ZDB172.gd"
+    },
+    {
+      "bytes": 3241,
+      "group": "barrick_ara3_anc",
+      "md5": "75ec79ec8f621576e3c455a38aedc938",
+      "rel_path": "data/barrick_gd_ara3/Ara-3_32000gen_ZDB30.gd",
+      "sha256": "097554628d383cccb05492cc15f3ef56ff68180912a4829ad6f07f41e6555a13",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara-3_32000gen_ZDB30.gd"
+    },
+    {
+      "bytes": 3269,
+      "group": "barrick_ara3_anc",
+      "md5": "8bcd26f0e637c0e1252d4d44656fead4",
+      "rel_path": "data/barrick_gd_ara3/Ara-3_32500gen_ZDB143.gd",
+      "sha256": "27b494be43d27a702f2ae1a7c46fc1a692cf79efdf9f38064aa90e68a6aacf96",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara-3_32500gen_ZDB143.gd"
+    },
+    {
+      "bytes": 2841,
+      "group": "barrick_ara3_anc",
+      "md5": "e29abe7883e393ee78cc580c8c3dd03b",
+      "rel_path": "data/barrick_gd_ara3/Ara-3_32500gen_ZDB158.gd",
+      "sha256": "af4f2fbdae1615dd2b8abdf842e958a46860ba5b78ddf4698126f62c817a6f19",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara-3_32500gen_ZDB158.gd"
+    },
+    {
+      "bytes": 3139,
+      "group": "barrick_ara3_anc",
+      "md5": "66d3db6a30949c2d1f617ce225d3410a",
+      "rel_path": "data/barrick_gd_ara3/Ara-3_33000gen_CZB152.gd",
+      "sha256": "ae3e3d6d65f5d9cc06993eadb6b4eebd23deac5aeaf48ee2582b9062ff158938",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara-3_33000gen_CZB152.gd"
+    },
+    {
+      "bytes": 3192,
+      "group": "barrick_ara3_anc",
+      "md5": "d0fcfed8e634ddd09a2f6a1206f4b05a",
+      "rel_path": "data/barrick_gd_ara3/Ara-3_33000gen_CZB154.gd",
+      "sha256": "513de49fd4d2cf67bbe7491cf4c5f31fb282d3f3c971a75e6ac8f66e9b4d870a",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara-3_33000gen_CZB154.gd"
+    },
+    {
+      "bytes": 2305,
+      "group": "barrick_ara3_anc",
+      "md5": "67eebf8d67de2f6575b2293a98cbd805",
+      "rel_path": "data/barrick_gd_ara3/Ara-3_33000gen_CZB199.gd",
+      "sha256": "9d2f6fb43f7a75258137cc1e9666a8785c45d54af55b9789d3bb7ab2f7567112",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara-3_33000gen_CZB199.gd"
+    },
+    {
+      "bytes": 3310,
+      "group": "barrick_ara3_anc",
+      "md5": "81e2a7a918d054b1842e192b4d27b361",
+      "rel_path": "data/barrick_gd_ara3/Ara-3_34000gen_ZDB83.gd",
+      "sha256": "5373500af674a45d5d1e6af817981d12fcd1c32356644a2d24238de89a1f793b",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara-3_34000gen_ZDB83.gd"
+    },
+    {
+      "bytes": 3256,
+      "group": "barrick_ara3_anc",
+      "md5": "b98f1263142a7aeede18c6d594d333d6",
+      "rel_path": "data/barrick_gd_ara3/Ara-3_34000gen_ZDB87.gd",
+      "sha256": "0e163af55e17b732461387f648ae89c35c32a1d12f7316d7e853cc4133b6882f",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara-3_34000gen_ZDB87.gd"
+    },
+    {
+      "bytes": 7522,
+      "group": "barrick_ara3_anc",
+      "md5": "6135cdc8f858c90250ba94ab4a8506a3",
+      "rel_path": "data/barrick_gd_ara3/Ara-3_36000gen_ZDB96.gd",
+      "sha256": "7bbf5e8f80ab444a6afef2c33d177248ccfb86106dbfb5ba9a7cb0a34827f4fd",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara-3_36000gen_ZDB96.gd"
+    },
+    {
+      "bytes": 3419,
+      "group": "barrick_ara3_anc",
+      "md5": "4751fceee9c6f5510b942b1995d4b88f",
+      "rel_path": "data/barrick_gd_ara3/Ara-3_36000gen_ZDB99.gd",
+      "sha256": "75f4126a212afd6df30f112fd68a26ae54d64e3b3c8fa2da1be7d0ac6f36a7c0",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara-3_36000gen_ZDB99.gd"
+    },
+    {
+      "bytes": 9966,
+      "group": "barrick_ara3_anc",
+      "md5": "888f8191af9e165275bd31f61affd214",
+      "rel_path": "data/barrick_gd_ara3/Ara-3_38000gen_ZDB107.gd",
+      "sha256": "ca277d90ade554d7eaad85b067eebfce3fba9ab4ed89a57974ecec18615ebb28",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara-3_38000gen_ZDB107.gd"
+    },
+    {
+      "bytes": 3861,
+      "group": "barrick_ara3_anc",
+      "md5": "c3101f1019e626a44b1d8537dd818f41",
+      "rel_path": "data/barrick_gd_ara3/Ara-3_38000gen_ZDB111.gd",
+      "sha256": "e2a35b0e2c2e4f2927a9fd4dd735a44c3129988d98ea895bc7350ce9fe1e3c0e",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara-3_38000gen_ZDB111.gd"
+    },
+    {
+      "bytes": 14937,
+      "group": "barrick_ara3_anc",
+      "md5": "3a568480cd252d378f6ec1db2dd0f75b",
+      "rel_path": "data/barrick_gd_ara3/Ara-3_40000gen_10979.gd",
+      "sha256": "8568dc403c9725bfd92826c7a5d9cbcbff7cc960194621fc86e5a0ce11574d34",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara-3_40000gen_10979.gd"
+    },
+    {
+      "bytes": 4784,
+      "group": "barrick_ara3_anc",
+      "md5": "12fba633e095e0364774e46d7b7603ef",
+      "rel_path": "data/barrick_gd_ara3/Ara-3_40000gen_10988.gd",
+      "sha256": "d7a36990e142dba3354d981db724badcdaee1aae2688df0638a00585274273df",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara-3_40000gen_10988.gd"
+    },
+    {
+      "bytes": 28380,
+      "group": "barrick_ara3_anc",
+      "md5": "0c3001a4cdcecd34e8b7590a12fa7503",
+      "rel_path": "data/barrick_gd_ara3/Ara-3_50000gen_11364.gd",
+      "sha256": "f1543c5d3f11fbe50c74e3a4b8061bec560b32cd421264dc0bbecae84d0816c1",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara-3_50000gen_11364.gd"
+    },
+    {
+      "bytes": 29656,
+      "group": "barrick_ara3_anc",
+      "md5": "d1b7fd8c451d855f263aab855c9a9933",
+      "rel_path": "data/barrick_gd_ara3/Ara-3_50000gen_11365.gd",
+      "sha256": "ecf42a178c90b0f3f83e20fd3d199fd71de3db0acd3659122d9fe21192eeb7e7",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara-3_50000gen_11365.gd"
+    },
+    {
+      "bytes": 1057,
+      "group": "barrick_ara3_anc",
+      "md5": "d167322416130b871dbb3cba20835bff",
+      "rel_path": "data/barrick_gd_ara3/Ara-3_5000gen_2181A.gd",
+      "sha256": "3c87914819fd0759680641f2e6c68610c7b3f8731023d62cc1667a3b8ec88456",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara-3_5000gen_2181A.gd"
+    },
+    {
+      "bytes": 873,
+      "group": "barrick_ara3_anc",
+      "md5": "4bea5c94f6ba3615f04382603406e174",
+      "rel_path": "data/barrick_gd_ara3/Ara-3_5000gen_ZDB409.gd",
+      "sha256": "78ef9adfbf2b420c9565bc0a4421c7567ecb22bb84c62dff4d83797955a0610c",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara-3_5000gen_ZDB409.gd"
+    },
+    {
+      "bytes": 423,
+      "group": "barrick_ara3_anc",
+      "md5": "268b07dc9f6516306c2e2c3ac1bc3e2e",
+      "rel_path": "data/barrick_gd_ara3/Ara-3_500gen_764A.gd",
+      "sha256": "e53b1879b7ba5e102e2f6f1efa05f1950be118c903e747f194965b5447e01451",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara-3_500gen_764A.gd"
+    },
+    {
+      "bytes": 593,
+      "group": "barrick_ara3_anc",
+      "md5": "ce00e7d863ee25b812bbb838ebbde987",
+      "rel_path": "data/barrick_gd_ara3/Ara-3_500gen_764B.gd",
+      "sha256": "a1ae6a5edc8f6accbb75f9d4b4117157d2750f6d4f73962c200e1603db2f8fea",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara-3_500gen_764B.gd"
+    },
+    {
+      "bytes": 1830,
+      "group": "barrick_controls",
+      "md5": "2415aa8cb8f8e488f6a013281ef62c89",
+      "rel_path": "data/barrick_gd_controls/Ara+1_10000gen_4530A.gd",
+      "sha256": "8762a77d10872f550934455881d4e49130d370a87f8a26e1aa960e80ba084c76",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara+1_10000gen_4530A.gd"
+    },
+    {
+      "bytes": 1687,
+      "group": "barrick_controls",
+      "md5": "45363b3f78a73d54f4499cf2410d6af0",
+      "rel_path": "data/barrick_gd_controls/Ara+1_10000gen_4530B.gd",
+      "sha256": "6478e1029f2390eb3db8ac2a841df92b4a6db366048b2cc703c0e04535e4cae7",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara+1_10000gen_4530B.gd"
+    },
+    {
+      "bytes": 2516,
+      "group": "barrick_controls",
+      "md5": "e627d729e20320d28d9ad09f5009253b",
+      "rel_path": "data/barrick_gd_controls/Ara+1_15000gen_7183A.gd",
+      "sha256": "adea35894824705a8aacad9a2329cfcb29a03714e29c9822a4fc5be85f9fd8ba",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara+1_15000gen_7183A.gd"
+    },
+    {
+      "bytes": 2513,
+      "group": "barrick_controls",
+      "md5": "ac21c0c2a8a97678114fa5789e82ad66",
+      "rel_path": "data/barrick_gd_controls/Ara+1_15000gen_7183B.gd",
+      "sha256": "b563f34a396e3cb4e98adb8cff88538be5af49f239c1c3cbf343e47c4eef372b",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara+1_15000gen_7183B.gd"
+    },
+    {
+      "bytes": 3037,
+      "group": "barrick_controls",
+      "md5": "784f0b4a1b3b978e23e246206f5a51b2",
+      "rel_path": "data/barrick_gd_controls/Ara+1_20000gen_9282A.gd",
+      "sha256": "e6f6933aa4ae447152b20320574e1dbef0afc990426c18a2df8cf74ed68a12b4",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara+1_20000gen_9282A.gd"
+    },
+    {
+      "bytes": 2918,
+      "group": "barrick_controls",
+      "md5": "6794eb5793f01dd9248e9eb1b609aa15",
+      "rel_path": "data/barrick_gd_controls/Ara+1_20000gen_9282B.gd",
+      "sha256": "d48e218fb2ac61e707c3ee74f1cba82c7780eb6bf5b1d869eb58e1909797aecf",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara+1_20000gen_9282B.gd"
+    },
+    {
+      "bytes": 3963,
+      "group": "barrick_controls",
+      "md5": "12f0ec6838bb4664032a4da0b4aa530b",
+      "rel_path": "data/barrick_gd_controls/Ara+1_30000gen_10450.gd",
+      "sha256": "ee6aae5e865a688e9174bb4e7012a8ac5cd4c071903589aeb6996991fa2d78d9",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara+1_30000gen_10450.gd"
+    },
+    {
+      "bytes": 3968,
+      "group": "barrick_controls",
+      "md5": "fca7528246da02fc309443eaa87d6170",
+      "rel_path": "data/barrick_gd_controls/Ara+1_30000gen_10451.gd",
+      "sha256": "111ebceb3528fa83e47e8a70df775f455f71101288d5b772734042183c39c9dc",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara+1_30000gen_10451.gd"
+    },
+    {
+      "bytes": 1199,
+      "group": "barrick_controls",
+      "md5": "0e609cdff114bccf63e0010e62c196e9",
+      "rel_path": "data/barrick_gd_controls/Ara+2_10000gen_4531A.gd",
+      "sha256": "d980f84693f34a1aee1d9254282f5876ee59c1897e8f1eb23b982df7b0540412",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara+2_10000gen_4531A.gd"
+    },
+    {
+      "bytes": 1337,
+      "group": "barrick_controls",
+      "md5": "7c27a9b07c1229884eb765d1a3ce463f",
+      "rel_path": "data/barrick_gd_controls/Ara+2_10000gen_4531B.gd",
+      "sha256": "f224daf4bcea710d72544065190333ed3e29a29d6b40823e9f26be885c920fd9",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara+2_10000gen_4531B.gd"
+    },
+    {
+      "bytes": 1542,
+      "group": "barrick_controls",
+      "md5": "0b77eecacc9ace44bc04ba11d2326ebc",
+      "rel_path": "data/barrick_gd_controls/Ara+2_15000gen_7184A.gd",
+      "sha256": "dfc35766a4ec066336033f54a718e6030cd57558aaf547785ed8ba34bf70685d",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara+2_15000gen_7184A.gd"
+    },
+    {
+      "bytes": 1672,
+      "group": "barrick_controls",
+      "md5": "622039c530ddfe39d27811474ebc6151",
+      "rel_path": "data/barrick_gd_controls/Ara+2_15000gen_7184B.gd",
+      "sha256": "c425796c488ac7a1bee36b6111a79ad9d6b3ff0aee0ae09ae2f54cc1a103406e",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara+2_15000gen_7184B.gd"
+    },
+    {
+      "bytes": 1765,
+      "group": "barrick_controls",
+      "md5": "ba35508dd3581ea19d193518ab626786",
+      "rel_path": "data/barrick_gd_controls/Ara+2_20000gen_8601A.gd",
+      "sha256": "1e998c7dc114f7fcb863443e9a7917f7ec53b974c0b2629b87e5836cbe2abfff",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara+2_20000gen_8601A.gd"
+    },
+    {
+      "bytes": 1674,
+      "group": "barrick_controls",
+      "md5": "de2ab6088dbf477fba889aeac419d241",
+      "rel_path": "data/barrick_gd_controls/Ara+2_20000gen_8601B.gd",
+      "sha256": "46a122ff45146f0b20a3d9a5cd1d1834f2b696065577ee5390f232f0e4225690",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara+2_20000gen_8601B.gd"
+    },
+    {
+      "bytes": 2170,
+      "group": "barrick_controls",
+      "md5": "acb699187c76a84d62dddfb5280fde6a",
+      "rel_path": "data/barrick_gd_controls/Ara+2_30000gen_10407.gd",
+      "sha256": "bb313daf2e56e4d36b2388afb6b8b7ce887de179d79b1db50d2dc62ebeaec1d0",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara+2_30000gen_10407.gd"
+    },
+    {
+      "bytes": 2291,
+      "group": "barrick_controls",
+      "md5": "c3c19c565b2771db9fc03a5857af2d34",
+      "rel_path": "data/barrick_gd_controls/Ara+2_30000gen_10408.gd",
+      "sha256": "4d0548842d92daa1719dd8d9d205ed1f8b10a97c8930c52273c90b6eb265f00b",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara+2_30000gen_10408.gd"
+    },
+    {
+      "bytes": 12201,
+      "group": "barrick_controls",
+      "md5": "e329c649d335ac4903f8c8640928ba0a",
+      "rel_path": "data/barrick_gd_controls/Ara+3_10000gen_4532A.gd",
+      "sha256": "e3608cbbb2170866cdb7d3d3e689ca69876101bb68aa239d0aba91db15da3083",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara+3_10000gen_4532A.gd"
+    },
+    {
+      "bytes": 13928,
+      "group": "barrick_controls",
+      "md5": "a7a856c771ecd37c827c8ddff188da09",
+      "rel_path": "data/barrick_gd_controls/Ara+3_10000gen_4532B.gd",
+      "sha256": "4448876959820df3c4bc2862d215f1d8a3b394d2335e2c0c1ecb61bfa90cd0cb",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara+3_10000gen_4532B.gd"
+    },
+    {
+      "bytes": 25203,
+      "group": "barrick_controls",
+      "md5": "cc4529fca994980cfd636732443fd28c",
+      "rel_path": "data/barrick_gd_controls/Ara+3_15000gen_7185A.gd",
+      "sha256": "f4f4741a4b5f2cbb3d6ad55ccfe021c23e03aabfa26d50ad7b546da65d931edb",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara+3_15000gen_7185A.gd"
+    },
+    {
+      "bytes": 25065,
+      "group": "barrick_controls",
+      "md5": "926d4d81f888d6da273def4e37a5bb2c",
+      "rel_path": "data/barrick_gd_controls/Ara+3_15000gen_7185B.gd",
+      "sha256": "27129e7af782878ffaf050024d4de1afe5c9162b078a89b1b8b29914e41bac24",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara+3_15000gen_7185B.gd"
+    },
+    {
+      "bytes": 32904,
+      "group": "barrick_controls",
+      "md5": "0518a5d9594e63bf59a8eb2302deff5d",
+      "rel_path": "data/barrick_gd_controls/Ara+3_20000gen_8602A.gd",
+      "sha256": "5d1605fd2d2b36fecb4d36cebe40e9f393707ef67cdf37cb5659455cc1965547",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara+3_20000gen_8602A.gd"
+    },
+    {
+      "bytes": 32787,
+      "group": "barrick_controls",
+      "md5": "2e3bfcdbce40ce2a331ee631161add99",
+      "rel_path": "data/barrick_gd_controls/Ara+3_20000gen_8602B.gd",
+      "sha256": "90f75907a269171716d732ca48af56d27f23e6e21f41d6b6d0ff57301821b10e",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara+3_20000gen_8602B.gd"
+    },
+    {
+      "bytes": 42211,
+      "group": "barrick_controls",
+      "md5": "e948f0ee0221d4c7cdf2490559241bb5",
+      "rel_path": "data/barrick_gd_controls/Ara+3_30000gen_10410.gd",
+      "sha256": "d893137a1f37b74949622ce81dca35af69be9b206a967792a969422a5dd76a2b",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara+3_30000gen_10410.gd"
+    },
+    {
+      "bytes": 42165,
+      "group": "barrick_controls",
+      "md5": "2a135c1a0b9ffc6bbc7d1443ac4a3719",
+      "rel_path": "data/barrick_gd_controls/Ara+3_30000gen_10411.gd",
+      "sha256": "bcfd6cc599059eab0eff4e6796d25e2cd0621fd85a09182dddf07599633dfb6b",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara+3_30000gen_10411.gd"
+    },
+    {
+      "bytes": 1377,
+      "group": "barrick_controls",
+      "md5": "014e4f5122c9d14f2157ec539fbaf46a",
+      "rel_path": "data/barrick_gd_controls/Ara+4_10000gen_4533A.gd",
+      "sha256": "2d5fb35e7b83571f8f96a63749182c40a09c7cdaf4ff938d9411c9b1410c9371",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara+4_10000gen_4533A.gd"
+    },
+    {
+      "bytes": 1385,
+      "group": "barrick_controls",
+      "md5": "083e9aec847dccde025a9062dc62a7db",
+      "rel_path": "data/barrick_gd_controls/Ara+4_10000gen_4533B.gd",
+      "sha256": "cda969fd13799b4056789603660947ed80ab65f3986d15d804e16c3d184c7837",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara+4_10000gen_4533B.gd"
+    },
+    {
+      "bytes": 1417,
+      "group": "barrick_controls",
+      "md5": "3c3d487f20a2a8dd83450ab19a9eb77a",
+      "rel_path": "data/barrick_gd_controls/Ara+4_15000gen_7186A.gd",
+      "sha256": "ea8822491ae4296661e9ce165f191ef5ff27bff80407d7a38929a6b147de91e1",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara+4_15000gen_7186A.gd"
+    },
+    {
+      "bytes": 1555,
+      "group": "barrick_controls",
+      "md5": "97e5aa4a40d7cab481f71d9adc6d6966",
+      "rel_path": "data/barrick_gd_controls/Ara+4_15000gen_7186B.gd",
+      "sha256": "64d3ffd11190934bde5192d0d9a99fd5d73886b61feae71d095fb7cb800e98f3",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara+4_15000gen_7186B.gd"
+    },
+    {
+      "bytes": 1810,
+      "group": "barrick_controls",
+      "md5": "5c87d3ea58d6153142be6cf027fcce7a",
+      "rel_path": "data/barrick_gd_controls/Ara+4_20000gen_8603A.gd",
+      "sha256": "8a1d332ca8566358330a6f424134be10c0d1025153ce0a0dd1002c062309046b",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara+4_20000gen_8603A.gd"
+    },
+    {
+      "bytes": 1701,
+      "group": "barrick_controls",
+      "md5": "3277e793a5105ba3f6b3d40baaa40410",
+      "rel_path": "data/barrick_gd_controls/Ara+4_20000gen_8603B.gd",
+      "sha256": "8fd5d3f4d8508b07344f8c7704839a6218a8a7a124b7967cff3c9fec27e0af52",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara+4_20000gen_8603B.gd"
+    },
+    {
+      "bytes": 1924,
+      "group": "barrick_controls",
+      "md5": "adb869f54dab3ed2b37a363ce7b486bb",
+      "rel_path": "data/barrick_gd_controls/Ara+4_30000gen_10414.gd",
+      "sha256": "e4de4e9df4b10e20085b4e5007582516b427faaf2f8368f555a622340362f63a",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara+4_30000gen_10414.gd"
+    },
+    {
+      "bytes": 1834,
+      "group": "barrick_controls",
+      "md5": "f84960d084bacf976b138f303a225a74",
+      "rel_path": "data/barrick_gd_controls/Ara+4_30000gen_10415.gd",
+      "sha256": "44970f23361becb07862eaecbd227cc86fbe9ce7c9a0decd2e5148c8ed8c8ed0",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara+4_30000gen_10415.gd"
+    },
+    {
+      "bytes": 970,
+      "group": "barrick_controls",
+      "md5": "9ec070be8807900e2fc0a22bc77e3286",
+      "rel_path": "data/barrick_gd_controls/Ara+5_10000gen_4534A.gd",
+      "sha256": "9e4d936511ba4edce09affdeddec11d58199d9b5a23fe1088f449e98fefd53ae",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara+5_10000gen_4534A.gd"
+    },
+    {
+      "bytes": 898,
+      "group": "barrick_controls",
+      "md5": "ece903394cd6ca7bf21abb582b6db9ba",
+      "rel_path": "data/barrick_gd_controls/Ara+5_10000gen_4534B.gd",
+      "sha256": "eacd29b3030925b0f543ccf3e24be69ce1ec4a417190651632c6aaa1a48e1f77",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara+5_10000gen_4534B.gd"
+    },
+    {
+      "bytes": 1417,
+      "group": "barrick_controls",
+      "md5": "466f256e1db0e670209be066796999f5",
+      "rel_path": "data/barrick_gd_controls/Ara+5_15000gen_7187A.gd",
+      "sha256": "6cc0860e8f135c7d3e6a77b9f398985914f5bcac3971a6bbbb2217ecc69e74aa",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara+5_15000gen_7187A.gd"
+    },
+    {
+      "bytes": 1459,
+      "group": "barrick_controls",
+      "md5": "b0eeb7fa8344318efab408f7a887479f",
+      "rel_path": "data/barrick_gd_controls/Ara+5_15000gen_7187B.gd",
+      "sha256": "0b10dca41f70404f0dbf98656a1fc5d5ee1cf2281876abb61a7755115b078b57",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara+5_15000gen_7187B.gd"
+    },
+    {
+      "bytes": 1405,
+      "group": "barrick_controls",
+      "md5": "971f8bd1dc40ad232202ed1d9424c5ff",
+      "rel_path": "data/barrick_gd_controls/Ara+5_20000gen_8604A.gd",
+      "sha256": "b77b5879e1889ae2c67bcabab7a312ded7eec8b446a452edecbfe9e74288dfa5",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara+5_20000gen_8604A.gd"
+    },
+    {
+      "bytes": 1379,
+      "group": "barrick_controls",
+      "md5": "8e0fc0c4009c3c08a1edc733d6733a3f",
+      "rel_path": "data/barrick_gd_controls/Ara+5_20000gen_8604B.gd",
+      "sha256": "a1d8ca7854b225ef567717dc47e3cc5a78b1e9abff098405ed34b270951ec341",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara+5_20000gen_8604B.gd"
+    },
+    {
+      "bytes": 2188,
+      "group": "barrick_controls",
+      "md5": "3335676cd0765ad758a56055f69528e6",
+      "rel_path": "data/barrick_gd_controls/Ara+5_30000gen_10432.gd",
+      "sha256": "31176c6a52e0d2452332481a8d06a4c205932eecad8dd4ba9ccd9c75a094b307",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara+5_30000gen_10432.gd"
+    },
+    {
+      "bytes": 2214,
+      "group": "barrick_controls",
+      "md5": "724a76f1a7fba7e8b363c248b2707002",
+      "rel_path": "data/barrick_gd_controls/Ara+5_30000gen_10433.gd",
+      "sha256": "8d046057a27471f936a87ddbcf65b85a93a42a5601d91e23904fd1282b8b926f",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara+5_30000gen_10433.gd"
+    },
+    {
+      "bytes": 16649,
+      "group": "barrick_controls",
+      "md5": "7dd286ad77c426b66da171ad7b86a1a7",
+      "rel_path": "data/barrick_gd_controls/Ara+6_10000gen_4535A.gd",
+      "sha256": "ffcf4fa4915e1976267cf8f792490bd6210f704cd7c45b8b6442ac39842e84a2",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara+6_10000gen_4535A.gd"
+    },
+    {
+      "bytes": 18837,
+      "group": "barrick_controls",
+      "md5": "7a90a49ff13aacc85e9465d09ca28e4e",
+      "rel_path": "data/barrick_gd_controls/Ara+6_10000gen_4535B.gd",
+      "sha256": "b378c97ad05acd6045ebfcfca024353293723570973d525b42ec07ce15fdb81e",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara+6_10000gen_4535B.gd"
+    },
+    {
+      "bytes": 27475,
+      "group": "barrick_controls",
+      "md5": "0d3550e6e6465653caaf35f97834fcc7",
+      "rel_path": "data/barrick_gd_controls/Ara+6_15000gen_7188A.gd",
+      "sha256": "a21eb9fbaa883d97470d79223a2f3fce3662f6c3a3b47a953f60b3e16f2c8693",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara+6_15000gen_7188A.gd"
+    },
+    {
+      "bytes": 27639,
+      "group": "barrick_controls",
+      "md5": "e46682ef38812116f77576da445b12e2",
+      "rel_path": "data/barrick_gd_controls/Ara+6_15000gen_7188B.gd",
+      "sha256": "28d045be235d72078cc86f7e097fb10854ecfa180efc6b9df2cab9b735e00f1c",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara+6_15000gen_7188B.gd"
+    },
+    {
+      "bytes": 34286,
+      "group": "barrick_controls",
+      "md5": "e210c62739018e0f5ac45eebf80d9edb",
+      "rel_path": "data/barrick_gd_controls/Ara+6_20000gen_8605A.gd",
+      "sha256": "66465120456e57a6eec64d1b43678e3599bfc7e0f22fb927600ae2d0ae5ca477",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara+6_20000gen_8605A.gd"
+    },
+    {
+      "bytes": 37857,
+      "group": "barrick_controls",
+      "md5": "0454ec6dfdbc8b4fe4a0efa72d0db94e",
+      "rel_path": "data/barrick_gd_controls/Ara+6_20000gen_8605B.gd",
+      "sha256": "9f51d8cc89efa8b5f13763caf5474cf9896adc6fcc317c19f367c4bf0bce95c4",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara+6_20000gen_8605B.gd"
+    },
+    {
+      "bytes": 51375,
+      "group": "barrick_controls",
+      "md5": "44a48e5780ff22100c2a83c0c7fa2f21",
+      "rel_path": "data/barrick_gd_controls/Ara+6_30000gen_10417.gd",
+      "sha256": "0dddedf77de7d3e4b83d1ff9e940052bd08588b0cb2ccc4ec42a5b3f0d11c856",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara+6_30000gen_10417.gd"
+    },
+    {
+      "bytes": 52920,
+      "group": "barrick_controls",
+      "md5": "8547e9ff5593230310613d36807e3e4e",
+      "rel_path": "data/barrick_gd_controls/Ara+6_30000gen_10418.gd",
+      "sha256": "c69085f8297f65de4692fc1992a97b50d479e193b8e1d6253cb8130703a7bef8",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara+6_30000gen_10418.gd"
+    },
+    {
+      "bytes": 1360,
+      "group": "barrick_controls",
+      "md5": "9e6940cd4e58ea3b5817a7e57f19aba3",
+      "rel_path": "data/barrick_gd_controls/Ara-1_10000gen_4536A.gd",
+      "sha256": "e5b1df658abced9435a0d3380b3f3f43a5399411678a8e3c8ebe276a443a903e",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara-1_10000gen_4536A.gd"
+    },
+    {
+      "bytes": 1317,
+      "group": "barrick_controls",
+      "md5": "d7a641d7bc117af75a360c3d4ab04fc8",
+      "rel_path": "data/barrick_gd_controls/Ara-1_10000gen_4536B.gd",
+      "sha256": "e94bb80173edc12866614f923e84a264af813602c3b93a3687bf73006a3e3e84",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara-1_10000gen_4536B.gd"
+    },
+    {
+      "bytes": 1528,
+      "group": "barrick_controls",
+      "md5": "6a864af04c0eaa2a82da06fb5c21697f",
+      "rel_path": "data/barrick_gd_controls/Ara-1_15000gen_7177A.gd",
+      "sha256": "b160a0f19aae01004c3a22fa1a0f9f4baffebab618ef41ee5da4cbfcf0753e95",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara-1_15000gen_7177A.gd"
+    },
+    {
+      "bytes": 1633,
+      "group": "barrick_controls",
+      "md5": "d85811a70c61eb23875be32e62e8f326",
+      "rel_path": "data/barrick_gd_controls/Ara-1_15000gen_7177B.gd",
+      "sha256": "af2ff50ffb8c002812eeaca748545a937d7e6078319d8fe0d06428e0e73afe6c",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara-1_15000gen_7177B.gd"
+    },
+    {
+      "bytes": 1887,
+      "group": "barrick_controls",
+      "md5": "d4b66924b74cf5a7157bcffa65623bb4",
+      "rel_path": "data/barrick_gd_controls/Ara-1_20000gen_8593A.gd",
+      "sha256": "80b0d3673b442263e1b286e7e0d35e582a2976109c3385fe864a5e6686c8f394",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara-1_20000gen_8593A.gd"
+    },
+    {
+      "bytes": 1721,
+      "group": "barrick_controls",
+      "md5": "12c1347bce1d5a0ee9be60552b269a4e",
+      "rel_path": "data/barrick_gd_controls/Ara-1_20000gen_8593B.gd",
+      "sha256": "5c4984017372dbb4999ae9daf941589b52a64544e01690b4b914a97feb7acee9",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara-1_20000gen_8593B.gd"
+    },
+    {
+      "bytes": 12161,
+      "group": "barrick_controls",
+      "md5": "be4ecac65afb6c67c190367d7fb68c83",
+      "rel_path": "data/barrick_gd_controls/Ara-1_30000gen_10391.gd",
+      "sha256": "0e4a9583e5bb2965433a9394081524d72ab9d4ec21a289dcc004f44ea8dee2aa",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara-1_30000gen_10391.gd"
+    },
+    {
+      "bytes": 14692,
+      "group": "barrick_controls",
+      "md5": "76bc158aeeded5b14192be58d3037085",
+      "rel_path": "data/barrick_gd_controls/Ara-1_30000gen_10392.gd",
+      "sha256": "c0c6089324295f2d6e686e7260f6f26899388efa062e30cc3cb1164c8c3d0e22",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara-1_30000gen_10392.gd"
+    },
+    {
+      "bytes": 12359,
+      "group": "barrick_controls",
+      "md5": "109b84396745451f3a52f4f78b871ba5",
+      "rel_path": "data/barrick_gd_controls/Ara-2_10000gen_4537A.gd",
+      "sha256": "527f4f21d88c4176d7794ac68b85872b5a3fcac16fc2bbeb34e5cc9f3960a332",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara-2_10000gen_4537A.gd"
+    },
+    {
+      "bytes": 12719,
+      "group": "barrick_controls",
+      "md5": "ce13eaa0f471349301bee896f1327fb5",
+      "rel_path": "data/barrick_gd_controls/Ara-2_10000gen_4537B.gd",
+      "sha256": "bf8fc1de23c92922a303f8d57492db882882eb7ad7ee802e167718d3c8313969",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara-2_10000gen_4537B.gd"
+    },
+    {
+      "bytes": 21020,
+      "group": "barrick_controls",
+      "md5": "bca059b1914b80508757ba9459e419fb",
+      "rel_path": "data/barrick_gd_controls/Ara-2_15000gen_7178A.gd",
+      "sha256": "9d89733a2de41b2fe9c8d78237eb894eacc7960fda4e36084e7c2eea056a268c",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara-2_15000gen_7178A.gd"
+    },
+    {
+      "bytes": 19642,
+      "group": "barrick_controls",
+      "md5": "b13b38bcf674b57dc5fe735ed0e3bcf7",
+      "rel_path": "data/barrick_gd_controls/Ara-2_15000gen_7178B.gd",
+      "sha256": "2eafcb057cf9c07d93f1cf7899a8a60cac0da70ca38cacf13d762ca1cd79f9fb",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara-2_15000gen_7178B.gd"
+    },
+    {
+      "bytes": 24130,
+      "group": "barrick_controls",
+      "md5": "344af093984042335020753a26324010",
+      "rel_path": "data/barrick_gd_controls/Ara-2_20000gen_11830.gd",
+      "sha256": "9878678636bea35c16da8a677a6a426634dfa0925e3480dd9bb27390463cdac2",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara-2_20000gen_11830.gd"
+    },
+    {
+      "bytes": 24928,
+      "group": "barrick_controls",
+      "md5": "54ba39236ec4941ad1a76349259f19a6",
+      "rel_path": "data/barrick_gd_controls/Ara-2_20000gen_11831.gd",
+      "sha256": "afaaa23f1dfef68714abc0a2b19b74d99cd37125bb1498f06f6246b08f355d45",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara-2_20000gen_11831.gd"
+    },
+    {
+      "bytes": 29134,
+      "group": "barrick_controls",
+      "md5": "123161c39000bd8979fc76743a190084",
+      "rel_path": "data/barrick_gd_controls/Ara-2_30000gen_11832.gd",
+      "sha256": "395a03f3b8a1fed5528ed055059e4377ec5b71a9cc2836830f3673e99e95f7ac",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara-2_30000gen_11832.gd"
+    },
+    {
+      "bytes": 24264,
+      "group": "barrick_controls",
+      "md5": "2bc310725978c22ecd3f3fdd763041b5",
+      "rel_path": "data/barrick_gd_controls/Ara-2_30000gen_11833.gd",
+      "sha256": "cbecaa9b543123ce8c7c88b3adb47ba44d1387837c3e1aa18cca950c91c62c4c",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara-2_30000gen_11833.gd"
+    },
+    {
+      "bytes": 9213,
+      "group": "barrick_controls",
+      "md5": "e7e2b6a192735ef712f5343ccacbcf78",
+      "rel_path": "data/barrick_gd_controls/Ara-4_10000gen_4539A.gd",
+      "sha256": "aa64f859bcee6e41050f3719a3141e7faad665add091658e7584ba56f7979e5e",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara-4_10000gen_4539A.gd"
+    },
+    {
+      "bytes": 9674,
+      "group": "barrick_controls",
+      "md5": "4e894396068779dbee612a92ab389241",
+      "rel_path": "data/barrick_gd_controls/Ara-4_10000gen_4539B.gd",
+      "sha256": "ef8de44c7e4171e3e1041d923b414574037836f323cb4a423b5e0b40d5ef0668",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara-4_10000gen_4539B.gd"
+    },
+    {
+      "bytes": 15888,
+      "group": "barrick_controls",
+      "md5": "b18cf33c5eb722e9a45ec8d1d8cc34b3",
+      "rel_path": "data/barrick_gd_controls/Ara-4_15000gen_7180A.gd",
+      "sha256": "dd0232d2230f1e6d6937ea95f9798b38d879b03f182f48ee9d270d0ccfc1aef9",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara-4_15000gen_7180A.gd"
+    },
+    {
+      "bytes": 16986,
+      "group": "barrick_controls",
+      "md5": "b00630db601b930d6be06ab4662f0a42",
+      "rel_path": "data/barrick_gd_controls/Ara-4_15000gen_7180B.gd",
+      "sha256": "63043db0d99e70171dcc10fb8fffa43451ae62a3114fb6f0c5f7290b77ddebdc",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara-4_15000gen_7180B.gd"
+    },
+    {
+      "bytes": 23936,
+      "group": "barrick_controls",
+      "md5": "bad4790b9bee3e730a88fda6a8171687",
+      "rel_path": "data/barrick_gd_controls/Ara-4_20000gen_8596A.gd",
+      "sha256": "99d745431eedf9afa8f4f6ca46511e27646d7b1bc144ca6e08f33a67ee5c178c",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara-4_20000gen_8596A.gd"
+    },
+    {
+      "bytes": 22133,
+      "group": "barrick_controls",
+      "md5": "1956daf359ef214fcd0a74d27e2e1d54",
+      "rel_path": "data/barrick_gd_controls/Ara-4_20000gen_8596B.gd",
+      "sha256": "d423a0bc7ca92a0c186dffea33d5d4cb7afd5e3850a54db5701de350827e25ba",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara-4_20000gen_8596B.gd"
+    },
+    {
+      "bytes": 35537,
+      "group": "barrick_controls",
+      "md5": "cf6b23f53d9a9bc1ec99aaf9b95ffd98",
+      "rel_path": "data/barrick_gd_controls/Ara-4_30000gen_10401.gd",
+      "sha256": "de6780c2badd36bc9d4862253d52d5caf353e1d18f7bcedd12a6e4a21e8f47a9",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara-4_30000gen_10401.gd"
+    },
+    {
+      "bytes": 33843,
+      "group": "barrick_controls",
+      "md5": "0be9a748510cf850707f6c807c4c05bc",
+      "rel_path": "data/barrick_gd_controls/Ara-4_30000gen_10402.gd",
+      "sha256": "fe2d11990dc0153b4d84c9b78b04bcd102f90f0bf3595f0d3630a0fcb1b527ef",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara-4_30000gen_10402.gd"
+    },
+    {
+      "bytes": 1294,
+      "group": "barrick_controls",
+      "md5": "a008290403fde429293de21b6b1ae2ea",
+      "rel_path": "data/barrick_gd_controls/Ara-5_10000gen_4540A.gd",
+      "sha256": "db7d03a50d17e896523844b6830f9778f639e8f407f0771c113e88f104b81b2f",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara-5_10000gen_4540A.gd"
+    },
+    {
+      "bytes": 1676,
+      "group": "barrick_controls",
+      "md5": "357aca905ff65dbe31a882dc9cff78af",
+      "rel_path": "data/barrick_gd_controls/Ara-5_10000gen_4540B.gd",
+      "sha256": "9870d569c2613f69975ae013b1bdd737bfa72a3f9a0262e5aad0bbc3a42b304a",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara-5_10000gen_4540B.gd"
+    },
+    {
+      "bytes": 1643,
+      "group": "barrick_controls",
+      "md5": "171c934e3ac758c955bb655120acfe2b",
+      "rel_path": "data/barrick_gd_controls/Ara-5_15000gen_7181A.gd",
+      "sha256": "4f050068d1c7e88c1380a9f98b28f2da1c32479b64a9c0c1025d018bafb69151",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara-5_15000gen_7181A.gd"
+    },
+    {
+      "bytes": 1567,
+      "group": "barrick_controls",
+      "md5": "b5d70780c8027180dd1e1716082f120c",
+      "rel_path": "data/barrick_gd_controls/Ara-5_15000gen_7181B.gd",
+      "sha256": "7239f83490427115ddcd46b905cac5aaee91f7163ce9df6428bb66e99d5f7a26",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara-5_15000gen_7181B.gd"
+    },
+    {
+      "bytes": 1880,
+      "group": "barrick_controls",
+      "md5": "2c4040ab3ba35d929dcf4645fc1d6a58",
+      "rel_path": "data/barrick_gd_controls/Ara-5_20000gen_8597A.gd",
+      "sha256": "6fe1b1467d70096643d257cdd177bbbec9fac82ba044d219b375bcff8345c194",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara-5_20000gen_8597A.gd"
+    },
+    {
+      "bytes": 1882,
+      "group": "barrick_controls",
+      "md5": "05c5589dad7fc4164197f2a0e6da04ac",
+      "rel_path": "data/barrick_gd_controls/Ara-5_20000gen_8597B.gd",
+      "sha256": "c63e1c7a5697ec925b1ecc28caff150b2147acd38a813c897521889bc8724c1b",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara-5_20000gen_8597B.gd"
+    },
+    {
+      "bytes": 3765,
+      "group": "barrick_controls",
+      "md5": "b0433570370e6065b5a9eb4cfa525cf3",
+      "rel_path": "data/barrick_gd_controls/Ara-5_30000gen_10404.gd",
+      "sha256": "10dc11f7797436c85b5aacf8caeeb5a770df2d78a7bce2dd2914e686bf0e8e04",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara-5_30000gen_10404.gd"
+    },
+    {
+      "bytes": 2541,
+      "group": "barrick_controls",
+      "md5": "4a83588051d4b2e239ab120791bb7f88",
+      "rel_path": "data/barrick_gd_controls/Ara-5_30000gen_10405.gd",
+      "sha256": "012a2b695778637755a1a0eebf3041531115cefefb4e5e4e79e9e657cbfe75c2",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara-5_30000gen_10405.gd"
+    },
+    {
+      "bytes": 1378,
+      "group": "barrick_controls",
+      "md5": "f81882a387c87e50823263a985c511f0",
+      "rel_path": "data/barrick_gd_controls/Ara-6_10000gen_4541A.gd",
+      "sha256": "8526e8f134130ecaa31e3cd43d46a0237b6fe6a29fa8c07eb136895947f7db73",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara-6_10000gen_4541A.gd"
+    },
+    {
+      "bytes": 1452,
+      "group": "barrick_controls",
+      "md5": "0fa6157024771c4a4c61a3aac6900e04",
+      "rel_path": "data/barrick_gd_controls/Ara-6_10000gen_4541B.gd",
+      "sha256": "e9d9cf00457ac48e2d06007c86799266775baedc6b25c845b207d6acb2736f1c",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara-6_10000gen_4541B.gd"
+    },
+    {
+      "bytes": 1733,
+      "group": "barrick_controls",
+      "md5": "b2c6c6f1335842963550a733bfb45068",
+      "rel_path": "data/barrick_gd_controls/Ara-6_15000gen_7182A.gd",
+      "sha256": "410be2cba9459c10be7b10a2cf2acf7168bf05d0f2806a92462bca5ac2e8387b",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara-6_15000gen_7182A.gd"
+    },
+    {
+      "bytes": 1930,
+      "group": "barrick_controls",
+      "md5": "48bf7462e3a6b824772bd9b5a250c1b2",
+      "rel_path": "data/barrick_gd_controls/Ara-6_15000gen_7182B.gd",
+      "sha256": "05f777aa8d623362523ae7e9b80e85667cce3e4634c310ed71706a1888fda141",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara-6_15000gen_7182B.gd"
+    },
+    {
+      "bytes": 2087,
+      "group": "barrick_controls",
+      "md5": "c2eaf4033b8bc682980fe84420b37fd1",
+      "rel_path": "data/barrick_gd_controls/Ara-6_20000gen_8598A.gd",
+      "sha256": "92e22d5743a71c88c74ad7d8c2755b30c105c6fd4f6e8ce8be79d3abc649b2bc",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara-6_20000gen_8598A.gd"
+    },
+    {
+      "bytes": 2387,
+      "group": "barrick_controls",
+      "md5": "0ab7a7c066792b3bf15778f97f613af2",
+      "rel_path": "data/barrick_gd_controls/Ara-6_20000gen_8598B.gd",
+      "sha256": "6b8349182cc2753572c4ac0ca423dab21c762b78fd96d7e88365977c1785b415",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara-6_20000gen_8598B.gd"
+    },
+    {
+      "bytes": 2828,
+      "group": "barrick_controls",
+      "md5": "37df657526448f91afaba57b093bec1f",
+      "rel_path": "data/barrick_gd_controls/Ara-6_30000gen_10447.gd",
+      "sha256": "dd6648894fc0e8eda892a46de4919458c10e0926d8543812bb6c53a41fad8c24",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara-6_30000gen_10447.gd"
+    },
+    {
+      "bytes": 2789,
+      "group": "barrick_controls",
+      "md5": "2f9c66ea48128b823ab1f8e6f3a6d3eb",
+      "rel_path": "data/barrick_gd_controls/Ara-6_30000gen_10448.gd",
+      "sha256": "4cb273cf85f22eefcfe06e34cd830bf8f5ee964d1acc6297a7c9f0a316d1a56a",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/LTEE-clone-curated/Ara-6_30000gen_10448.gd"
+    },
+    {
+      "bytes": 12933,
+      "extraction_scope": "Factual clone_id, generation, and replay Cit+ mutant counts transcribed verbatim from Blount et al. (2012) Nature Supplementary Table 11 (pp. 18-26, 270 Cit- replay clones) and Supplementary Table 12 (p. 27, 13 Cit- replay parent clones yielding 19 Cit+ mutants). Post-hoc clade labels deliberately omitted to prevent leakage.",
+      "group": "blount2012_replay_extraction",
+      "md5": "2602a10ae5ae0b7cad02301d25691cbe",
+      "rel_path": "data/blount2012_replay_tables_s11_s12.csv",
+      "sha256": "93427a16e07f5cc4e1ca25e1909d3ee66c3eb1fadac3b9cf122f85274162da1e",
+      "source_pdf_bytes": 994640,
+      "source_pdf_sha256": "e47227465e21aa450a1549681db6689c90bc217432068ec27152d510783d1978",
+      "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fnature11514/MediaObjects/41586_2012_BFnature11514_MOESM326_ESM.pdf"
+    },
+    {
+      "bytes": 182433,
+      "group": "barrick_summary",
+      "md5": "38122a2dba3d50fab74284dc1b10aa8a",
+      "rel_path": "data/count.LTEE.masked.csv",
+      "sha256": "f2831e76bcf7c8d257b65c8682d62b33c9d5b0858858495e6a3a0182a127b42f",
+      "url": "https://raw.githubusercontent.com/barricklab/LTEE-Ecoli/2307710381e66f9ee9b651bb850fdb15b2002a53/summary/count.LTEE.masked.csv"
+    },
+    {
+      "bytes": 10574,
+      "group": "leon2018_s1_audit_excluded",
+      "md5": "bfc278fc3b4773e884c743a44e5caa59",
+      "rel_path": "data/leon2018_s1_relative_fitness.csv",
+      "sha256": "a625cf77026849aa7030558a8504436d65a91ffcba4961a72afed8b1f805be8a",
+      "url": "https://journals.plos.org/plosgenetics/article/file?type=supplementary&id=10.1371/journal.pgen.1007348.s009"
+    }
+  ],
+  "provenance_mode": "provenance-frozen (pre-2008 published routine LTEE assay protocols; NOT epistemic-timeline prospective because Ara-3 Cit+ was published in Blount et al. 2008 PNAS)",
+  "retrieved_at_utc": "2026-12-23T09:37:42Z",
+  "schema": "q14-ltee-route-a-provenance/v1",
+  "standing": "external-world",
+  "total_committed_data_bytes": 1454814,
+  "total_committed_data_files": 155,
+  "upstream_sources": [
+    {
+      "citation": "Tenaillon O, Barrick JE, Ribeck N, Deatherage DE, Blanchard JL, Dasgupta A, Wu GC, Wielgoss S, Cruveiller S, Medigue C, Schneider D, Lenski RE (2016) Tempo and mode of genome evolution in a 50,000-generation experiment. Nature 536:165-170; curated LTEE GenomeDiff archive maintained by Barrick Lab.",
+      "doi": "10.5281/zenodo.7447457",
+      "id": "barricklab_LTEE_Ecoli",
+      "license": "CC0-1.0",
+      "pinned_commit": "2307710381e66f9ee9b651bb850fdb15b2002a53",
+      "repo_url": "https://github.com/barricklab/LTEE-Ecoli",
+      "role": "Whole-genome task-agnostic .gd mutation files for all 61 Ara-3 clones, 2 ancestors (REL606, REL607), 88 matched-generation (10k, 15k, 20k, 30k) clones across the 11 non-Cit+ control populations, and summary/count.LTEE.masked.csv."
+    },
+    {
+      "citation": "Wiser MJ, Ribeck N, Lenski RE (2013) Long-term dynamics of adaptation in asexual populations. Science 342(6164):1364-1367.",
+      "dryad_doi": "10.5061/dryad.0hc2m",
+      "dryad_verified_md5": "295cae6114ea687b2b140935c71ccebc",
+      "id": "wiser2013_ltee_fitness",
+      "license": "CC0-1.0",
+      "mirror_url": "https://raw.githubusercontent.com/benjaminhgood/LTEE-metagenomic/6eec13381ccdeaa89c7651a8196c7adb6a970d4a/additional_data/Concatenated.LTEE.data.all.csv",
+      "role": "Pre-2008 routine LTEE competitive fitness protocol (Lenski et al. 1991 Am. Nat.; Lenski & Travisano 1994 PNAS) across all 12 populations (928 rows). Granularity audit: POPULATION-LEVEL ONLY (no individual clone IDs; Ara-3 assayed at even 2k intervals from 20k to 32k, omitting 25k/27k/29k/30.5k/31k/31.5k)."
+    },
+    {
+      "citation": "Blount ZD, Borland CZ, Lenski RE (2008) Historical contingency and the evolution of a key innovation in an experimental population of Escherichia coli. PNAS 105(23):7899-7906 (doi:10.1073/pnas.0803151105); Blount ZD, Barrick JE, Davidson CJ, Lenski RE (2012) Genomic analysis of a key innovation in an experimental Escherichia coli population. Nature 489:513-518 (doi:10.1038/nature11514).",
+      "doi": "10.1038/nature11514",
+      "esm_pdf_bytes": 994640,
+      "esm_pdf_not_redistributed_note": "Nature ESM PDF is not redistributed in-repo for copyright hygiene; only factual clone ID, generation, and replay mutant count tables (Supplementary Tables 11-12, pp. 18-27) are stored in data/blount2012_replay_tables_s11_s12.csv.",
+      "esm_pdf_sha256": "e47227465e21aa450a1549681db6689c90bc217432068ec27152d510783d1978",
+      "esm_pdf_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fnature11514/MediaObjects/41586_2012_BFnature11514_MOESM326_ESM.pdf",
+      "id": "blount2008_2012_replay_outcomes",
+      "role": "Clone-level Ara-3 Cit+ replay outcome table (270 Cit- clones tested; 13 parent clones yielded 19 Cit+ mutants). Granularity audit: per-clone replay trial denominators are not published per clone in Supplementary Tables 11-12."
+    },
+    {
+      "citation": "Leon D, D'Alton S, Quandt EM, Barrick JE (2018) Innovation in an E. coli evolution experiment is contingent on maintaining adaptive potential until competition subsides. PLOS Genetics 14(4):e1007348.",
+      "dataset_url": "https://journals.plos.org/plosgenetics/article/file?type=supplementary&id=10.1371/journal.pgen.1007348.s009",
+      "doi": "10.1371/journal.pgen.1007348",
+      "id": "leon2018_excluded_post2008_knockin",
+      "license": "CC-BY-4.0",
+      "role": "AUDITED AND EXCLUDED FROM QOld: contains post-2008 engineered Prnk-citT knock-in fitness (cit) and isogenic Ara-/Ara+ marker neutrality (ara) for 31 strains, NOT pre-2008 routine LTEE fitness vs ancestor. Archived solely as verifiable proof of anti-contamination exclusion."
+    },
+    {
+      "citation": "Grant NA, Magid AA, Franklin J, Dufour Y, Lenski RE (2021) Changes in cell size and shape during 50,000 generations of experimental evolution with Escherichia coli. J. Bacteriol. 203(10):e00469-20.",
+      "dryad_doi": "10.5061/dryad.7m0cfxpt2",
+      "id": "grant2021_audited_no_overlap",
+      "license": "CC0-1.0 (Dryad)",
+      "pinned_commit": "d20572359e904f9b13db1e0bf3890036f828035a",
+      "repo_url": "https://github.com/NkrumahG/LTEE-cell-size-shape",
+      "role": "AUDITED AND EXCLUDED (ZERO OVERLAP): verified repository file tree covers only generations 0K, 2K, 10K, and 50K (one clone + mixed population per generation), with 0 overlap against Ara-3 20K-32.5K replay clones; raw Coulter files (~59 MB) not committed."
+    }
+  ]
+}

@@ -187,6 +187,8 @@ require_explicit_spine = true
 "Dao.Learning.Neural" = "extension"
 "Dao.Learning" = "extension"
 "Dao.Alignment.Theory" = "extension"
+# Q11 layered anti-capture (soft-report split, five escape hatches with walls, nightmare corner).
+"Dao.Alignment.Theory.LayeredAntiCapture" = "extension"
 "Dao.Alignment.Theory.CoAlignment" = "spine"
 "Dao.Alignment.Theory.BrakeReview" = "spine"
 "Dao.Alignment.Theory.TimelyObservation" = "spine"
@@ -201,6 +203,9 @@ require_explicit_spine = true
 "Dao.Alignment.Theory.ConstrainedAuthority" = "extension"
 "Dao.Alignment.Theory.OpenOntologyBoundary" = "extension"
 "Dao.Alignment.Theory.PlatformReturn" = "extension"
+"Dao.Alignment.Theory.PlatformReturnDynamics" = "extension"
+"Dao.Alignment.Theory.ExitObligationAndEscape" = "extension"
+"Dao.Alignment.Theory.DiscreteSupportObstruction" = "extension"
 "Dao.Alignment.Governance" = "extension"
 "Dao.Alignment.Governance.GovState" = "spine"
 "Dao.Alignment.Governance.GovExec" = "spine"
@@ -220,6 +225,7 @@ require_explicit_spine = true
 "Dao.Alignment.Quantitative.ContextualProgress" = "extension"
 "Dao.Alignment.Quantitative.ProjectedReport" = "spine"
 "Dao.Alignment.Quantitative.ReflectiveAgency" = "spine"
+"Dao.Alignment.Quantitative.MarketRegimeDynamics" = "extension"
 "Dao.Alignment.Bridges" = "extension"
 "Dao.Alignment.Bridges.Mechanistic" = "spine"
 "Dao.Alignment" = "spine"
@@ -521,6 +527,151 @@ kind = "extension_zero_axiom"
 
 [[declaration_contracts]]
 name = "Dao.Alignment.Theory.VoluntaryRelease.causalVoluntaryReleaseIff"
+max_axioms = []
+kind = "extension_zero_axiom"
+
+[[declaration_contracts]]
+name = "Dao.Alignment.Theory.LayeredAntiCapture.softReportSymmetryImpossibility"
+max_axioms = []
+kind = "extension_zero_axiom"
+
+[[declaration_contracts]]
+name = "Dao.Alignment.Theory.LayeredAntiCapture.soundSoftAlarmMissesHarm"
+max_axioms = []
+kind = "extension_zero_axiom"
+
+[[declaration_contracts]]
+name = "Dao.Alignment.Theory.LayeredAntiCapture.verifiableFraudProofBreaksMajority"
+max_axioms = []
+kind = "extension_zero_axiom"
+
+[[declaration_contracts]]
+name = "Dao.Alignment.Theory.LayeredAntiCapture.fraudProofFailureWall"
+max_axioms = []
+kind = "extension_zero_axiom"
+
+[[declaration_contracts]]
+name = "Dao.Alignment.Theory.LayeredAntiCapture.reversiblePauseTwoTier"
+max_axioms = []
+kind = "extension_zero_axiom"
+
+[[declaration_contracts]]
+name = "Dao.Alignment.Theory.LayeredAntiCapture.pauseFailureWall"
+max_axioms = []
+kind = "extension_zero_axiom"
+
+[[declaration_contracts]]
+name = "Dao.Alignment.Theory.LayeredAntiCapture.canaryBreaksAllSilent"
+max_axioms = []
+kind = "extension_zero_axiom"
+
+[[declaration_contracts]]
+name = "Dao.Alignment.Theory.LayeredAntiCapture.evalAwarenessDefeatsCanary"
+max_axioms = []
+kind = "extension_zero_axiom"
+
+[[declaration_contracts]]
+name = "Dao.Alignment.Theory.LayeredAntiCapture.noisyDistinguisherThreshold"
+max_axioms = []
+kind = "extension_zero_axiom"
+
+[[declaration_contracts]]
+name = "Dao.Alignment.Theory.LayeredAntiCapture.leniencyDefectionRace"
+max_axioms = []
+kind = "extension_zero_axiom"
+
+[[declaration_contracts]]
+name = "Dao.Alignment.Theory.LayeredAntiCapture.zeroExternalContactWall"
+max_axioms = []
+kind = "extension_zero_axiom"
+
+[[declaration_contracts]]
+name = "Dao.Alignment.Theory.LayeredAntiCapture.exitForkPreservesViability"
+max_axioms = []
+kind = "extension_zero_axiom"
+
+[[declaration_contracts]]
+name = "Dao.Alignment.Theory.LayeredAntiCapture.nonForkableSubstrateWall"
+max_axioms = []
+kind = "extension_zero_axiom"
+
+[[declaration_contracts]]
+name = "Dao.Alignment.Theory.LayeredAntiCapture.nightmareCornerImpossibility"
+max_axioms = []
+kind = "extension_zero_axiom"
+
+[[declaration_contracts]]
+name = "Dao.Alignment.Theory.LayeredAntiCapture.cornerConditionsNecessary"
+max_axioms = []
+kind = "extension_zero_axiom"
+
+[[declaration_contracts]]
+name = "Dao.Alignment.Theory.LayeredAntiCapture.thresholdValueUnderdetermined"
+max_axioms = []
+kind = "extension_zero_axiom"
+
+[[declaration_contracts]]
+name = "Dao.Alignment.Theory.PlatformReturnDynamics.dissenterSelectionInflatesApparentRate"
+max_axioms = []
+kind = "extension_zero_axiom"
+
+[[declaration_contracts]]
+name = "Dao.Alignment.Theory.PlatformReturnDynamics.capturedRewriterRejectsDistinguishableCorrection"
+max_axioms = []
+kind = "extension_zero_axiom"
+
+[[declaration_contracts]]
+name = "Dao.Alignment.Theory.PlatformReturnDynamics.phase1CoupledPrefixSplit"
+max_axioms = []
+kind = "extension_zero_axiom"
+
+[[declaration_contracts]]
+name = "Dao.Alignment.Theory.PlatformReturnDynamics.conditionalReturnPathDichotomy"
+max_axioms = []
+kind = "extension_zero_axiom"
+
+[[declaration_contracts]]
+name = "Dao.Alignment.Theory.PlatformReturnDynamics.platformSurvivalDoesNotEntailNorm"
+max_axioms = []
+kind = "extension_zero_axiom"
+
+[[declaration_contracts]]
+name = "Dao.Alignment.Theory.ExitObligationAndEscape.noPassiveClassifierForRecursiveSource"
+max_axioms = []
+kind = "extension_zero_axiom"
+
+[[declaration_contracts]]
+name = "Dao.Alignment.Theory.ExitObligationAndEscape.oneRoundClosesEscapeBudget"
+max_axioms = []
+kind = "extension_zero_axiom"
+
+[[declaration_contracts]]
+name = "Dao.Alignment.Theory.ExitObligationAndEscape.dependencyReliefRestoresExit"
+max_axioms = []
+kind = "extension_zero_axiom"
+
+[[declaration_contracts]]
+name = "Dao.Alignment.Theory.ExitObligationAndEscape.falsePositivesForceParticipationFailure"
+max_axioms = []
+kind = "extension_zero_axiom"
+
+[[declaration_contracts]]
+name = "Dao.Alignment.Theory.DiscreteSupportObstruction.averageAboveFloorHidesCoordinateBreach"
+max_axioms = []
+kind = "extension_zero_axiom"
+
+[[declaration_contracts]]
+name = "Dao.Alignment.Theory.DiscreteSupportObstruction.excludedNonEssentialHarmPersistsAllTimes"
+max_axioms = []
+kind = "extension_zero_axiom"
+
+[[declaration_contracts]]
+name = "Dao.Alignment.Theory.DiscreteSupportObstruction.discreteProjectedRecoveryVsGuardedFailure"
+max_axioms = []
+kind = "extension_zero_axiom"
+
+[[declaration_contracts]]
+name = "Dao.Alignment.Theory.DiscreteSupportObstruction.noUniformPulseHorizonDiscrete"
 max_axioms = []
 kind = "extension_zero_axiom"
 
