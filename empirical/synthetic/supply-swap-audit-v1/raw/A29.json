@@ -1,0 +1,741 @@
+{
+ "block": "A29",
+ "ratio": "1.25",
+ "seeds": [
+  630001,
+  630002,
+  630003,
+  630004,
+  630005,
+  630006,
+  630007,
+  630008,
+  630009,
+  630010,
+  630011,
+  630012,
+  630013,
+  630014,
+  630015
+ ],
+ "freeze_sha256": "1fdf7a2c02967b500b4a27a5fae2db696cba7b84b1e9a471a28148bcb7a7c2cb",
+ "python": "3.11.2",
+ "seconds": 18.7,
+ "rows": [
+  {
+   "seed": 630001,
+   "every_best_grouping": [],
+   "tied": false,
+   "best_groupings_at_equal_size": 2,
+   "mixed_best_groupings_at_equal_size": 0,
+   "restarts_at_floor": 73,
+   "first_restart_at_floor": 2,
+   "effort": {
+    "6": {
+     "at_floor": true,
+     "unseen": 1.0,
+     "unseen_weighted_by_hits": 1.0,
+     "train": 1.0,
+     "groupings": [
+      {
+       "kind": "A",
+       "at_floor": true,
+       "hits": 1,
+       "unseen": 1.0,
+       "train": 1.0,
+       "second_step_best": 1,
+       "second_step_settled": true,
+       "unseen_objects_with_tied_message": 0.0
+      }
+     ]
+    },
+    "300": {
+     "at_floor": true,
+     "unseen": 1.0,
+     "unseen_weighted_by_hits": 1.0,
+     "train": 1.0,
+     "groupings": [
+      {
+       "kind": "A",
+       "at_floor": true,
+       "hits": 73,
+       "unseen": 1.0,
+       "train": 1.0,
+       "second_step_best": 1,
+       "second_step_settled": true,
+       "unseen_objects_with_tied_message": 0.0
+      }
+     ]
+    }
+   }
+  },
+  {
+   "seed": 630002,
+   "every_best_grouping": [],
+   "tied": false,
+   "best_groupings_at_equal_size": 2,
+   "mixed_best_groupings_at_equal_size": 0,
+   "restarts_at_floor": 63,
+   "first_restart_at_floor": 4,
+   "effort": {
+    "6": {
+     "at_floor": true,
+     "unseen": 1.0,
+     "unseen_weighted_by_hits": 1.0,
+     "train": 1.0,
+     "groupings": [
+      {
+       "kind": "A",
+       "at_floor": true,
+       "hits": 1,
+       "unseen": 1.0,
+       "train": 1.0,
+       "second_step_best": 1,
+       "second_step_settled": true,
+       "unseen_objects_with_tied_message": 0.0
+      }
+     ]
+    },
+    "300": {
+     "at_floor": true,
+     "unseen": 1.0,
+     "unseen_weighted_by_hits": 1.0,
+     "train": 1.0,
+     "groupings": [
+      {
+       "kind": "A",
+       "at_floor": true,
+       "hits": 63,
+       "unseen": 1.0,
+       "train": 1.0,
+       "second_step_best": 1,
+       "second_step_settled": true,
+       "unseen_objects_with_tied_message": 0.0
+      }
+     ]
+    }
+   }
+  },
+  {
+   "seed": 630003,
+   "every_best_grouping": [],
+   "tied": false,
+   "best_groupings_at_equal_size": 2,
+   "mixed_best_groupings_at_equal_size": 0,
+   "restarts_at_floor": 51,
+   "first_restart_at_floor": 6,
+   "effort": {
+    "6": {
+     "at_floor": true,
+     "unseen": 1.0,
+     "unseen_weighted_by_hits": 1.0,
+     "train": 1.0,
+     "groupings": [
+      {
+       "kind": "A",
+       "at_floor": true,
+       "hits": 1,
+       "unseen": 1.0,
+       "train": 1.0,
+       "second_step_best": 1,
+       "second_step_settled": true,
+       "unseen_objects_with_tied_message": 0.0
+      }
+     ]
+    },
+    "300": {
+     "at_floor": true,
+     "unseen": 1.0,
+     "unseen_weighted_by_hits": 1.0,
+     "train": 1.0,
+     "groupings": [
+      {
+       "kind": "A",
+       "at_floor": true,
+       "hits": 51,
+       "unseen": 1.0,
+       "train": 1.0,
+       "second_step_best": 1,
+       "second_step_settled": true,
+       "unseen_objects_with_tied_message": 0.0
+      }
+     ]
+    }
+   }
+  },
+  {
+   "seed": 630004,
+   "every_best_grouping": [],
+   "tied": false,
+   "best_groupings_at_equal_size": 2,
+   "mixed_best_groupings_at_equal_size": 0,
+   "restarts_at_floor": 66,
+   "first_restart_at_floor": 2,
+   "effort": {
+    "6": {
+     "at_floor": true,
+     "unseen": 1.0,
+     "unseen_weighted_by_hits": 1.0,
+     "train": 1.0,
+     "groupings": [
+      {
+       "kind": "A",
+       "at_floor": true,
+       "hits": 1,
+       "unseen": 1.0,
+       "train": 1.0,
+       "second_step_best": 1,
+       "second_step_settled": true,
+       "unseen_objects_with_tied_message": 0.0
+      }
+     ]
+    },
+    "300": {
+     "at_floor": true,
+     "unseen": 1.0,
+     "unseen_weighted_by_hits": 1.0,
+     "train": 1.0,
+     "groupings": [
+      {
+       "kind": "A",
+       "at_floor": true,
+       "hits": 66,
+       "unseen": 1.0,
+       "train": 1.0,
+       "second_step_best": 1,
+       "second_step_settled": true,
+       "unseen_objects_with_tied_message": 0.0
+      }
+     ]
+    }
+   }
+  },
+  {
+   "seed": 630005,
+   "every_best_grouping": [],
+   "tied": true,
+   "best_groupings_at_equal_size": 9,
+   "mixed_best_groupings_at_equal_size": 7,
+   "restarts_at_floor": 37,
+   "first_restart_at_floor": 4,
+   "effort": {
+    "6": {
+     "at_floor": true,
+     "unseen": 0.8888888888888888,
+     "unseen_weighted_by_hits": 0.8888888888888888,
+     "train": 1.0,
+     "groupings": [
+      {
+       "kind": "A",
+       "at_floor": true,
+       "hits": 1,
+       "unseen": 0.8888888888888888,
+       "train": 1.0,
+       "second_step_best": 1,
+       "second_step_settled": true,
+       "unseen_objects_with_tied_message": 0.0
+      }
+     ]
+    },
+    "300": {
+     "at_floor": true,
+     "unseen": 0.8888888888888888,
+     "unseen_weighted_by_hits": 0.8888888888888888,
+     "train": 1.0,
+     "groupings": [
+      {
+       "kind": "A",
+       "at_floor": true,
+       "hits": 37,
+       "unseen": 0.8888888888888888,
+       "train": 1.0,
+       "second_step_best": 1,
+       "second_step_settled": true,
+       "unseen_objects_with_tied_message": 0.0
+      }
+     ]
+    }
+   }
+  },
+  {
+   "seed": 630006,
+   "every_best_grouping": [],
+   "tied": false,
+   "best_groupings_at_equal_size": 2,
+   "mixed_best_groupings_at_equal_size": 0,
+   "restarts_at_floor": 54,
+   "first_restart_at_floor": 1,
+   "effort": {
+    "6": {
+     "at_floor": true,
+     "unseen": 1.0,
+     "unseen_weighted_by_hits": 1.0,
+     "train": 1.0,
+     "groupings": [
+      {
+       "kind": "A",
+       "at_floor": true,
+       "hits": 2,
+       "unseen": 1.0,
+       "train": 1.0,
+       "second_step_best": 1,
+       "second_step_settled": true,
+       "unseen_objects_with_tied_message": 0.0
+      }
+     ]
+    },
+    "300": {
+     "at_floor": true,
+     "unseen": 1.0,
+     "unseen_weighted_by_hits": 1.0,
+     "train": 1.0,
+     "groupings": [
+      {
+       "kind": "A",
+       "at_floor": true,
+       "hits": 54,
+       "unseen": 1.0,
+       "train": 1.0,
+       "second_step_best": 1,
+       "second_step_settled": true,
+       "unseen_objects_with_tied_message": 0.0
+      }
+     ]
+    }
+   }
+  },
+  {
+   "seed": 630007,
+   "every_best_grouping": [],
+   "tied": true,
+   "best_groupings_at_equal_size": 9,
+   "mixed_best_groupings_at_equal_size": 7,
+   "restarts_at_floor": 34,
+   "first_restart_at_floor": 4,
+   "effort": {
+    "6": {
+     "at_floor": true,
+     "unseen": 0.8888888888888888,
+     "unseen_weighted_by_hits": 0.8888888888888888,
+     "train": 1.0,
+     "groupings": [
+      {
+       "kind": "A",
+       "at_floor": true,
+       "hits": 2,
+       "unseen": 0.8888888888888888,
+       "train": 1.0,
+       "second_step_best": 2,
+       "second_step_settled": true,
+       "unseen_objects_with_tied_message": 0.0
+      }
+     ]
+    },
+    "300": {
+     "at_floor": true,
+     "unseen": 0.8888888888888888,
+     "unseen_weighted_by_hits": 0.8888888888888888,
+     "train": 1.0,
+     "groupings": [
+      {
+       "kind": "A",
+       "at_floor": true,
+       "hits": 34,
+       "unseen": 0.8888888888888888,
+       "train": 1.0,
+       "second_step_best": 2,
+       "second_step_settled": true,
+       "unseen_objects_with_tied_message": 0.0
+      }
+     ]
+    }
+   }
+  },
+  {
+   "seed": 630008,
+   "every_best_grouping": [],
+   "tied": true,
+   "best_groupings_at_equal_size": 18,
+   "mixed_best_groupings_at_equal_size": 16,
+   "restarts_at_floor": 54,
+   "first_restart_at_floor": 21,
+   "effort": {
+    "6": {
+     "at_floor": false,
+     "unseen": 0.3333333333333333,
+     "unseen_weighted_by_hits": 0.3333333333333333,
+     "train": 0.9375,
+     "groupings": [
+      {
+       "kind": "missed",
+       "at_floor": false,
+       "hits": 1,
+       "unseen": 0.3333333333333333,
+       "train": 0.9375,
+       "second_step_best": 1,
+       "second_step_settled": true,
+       "unseen_objects_with_tied_message": 0.0
+      }
+     ]
+    },
+    "300": {
+     "at_floor": true,
+     "unseen": 1.0,
+     "unseen_weighted_by_hits": 1.0,
+     "train": 1.0,
+     "groupings": [
+      {
+       "kind": "A",
+       "at_floor": true,
+       "hits": 54,
+       "unseen": 1.0,
+       "train": 1.0,
+       "second_step_best": 1,
+       "second_step_settled": true,
+       "unseen_objects_with_tied_message": 0.0
+      }
+     ]
+    }
+   }
+  },
+  {
+   "seed": 630009,
+   "every_best_grouping": [],
+   "tied": true,
+   "best_groupings_at_equal_size": 9,
+   "mixed_best_groupings_at_equal_size": 7,
+   "restarts_at_floor": 47,
+   "first_restart_at_floor": 7,
+   "effort": {
+    "6": {
+     "at_floor": false,
+     "unseen": 0.2777777777777778,
+     "unseen_weighted_by_hits": 0.2777777777777778,
+     "train": 1.0,
+     "groupings": [
+      {
+       "kind": "missed",
+       "at_floor": false,
+       "hits": 1,
+       "unseen": 0.2222222222222222,
+       "train": 1.0,
+       "second_step_best": 2,
+       "second_step_settled": true,
+       "unseen_objects_with_tied_message": 0.0
+      },
+      {
+       "kind": "missed",
+       "at_floor": false,
+       "hits": 1,
+       "unseen": 0.3333333333333333,
+       "train": 1.0,
+       "second_step_best": 1,
+       "second_step_settled": false,
+       "unseen_objects_with_tied_message": 0.0
+      }
+     ]
+    },
+    "300": {
+     "at_floor": true,
+     "unseen": 1.0,
+     "unseen_weighted_by_hits": 1.0,
+     "train": 1.0,
+     "groupings": [
+      {
+       "kind": "A",
+       "at_floor": true,
+       "hits": 47,
+       "unseen": 1.0,
+       "train": 1.0,
+       "second_step_best": 1,
+       "second_step_settled": true,
+       "unseen_objects_with_tied_message": 0.0
+      }
+     ]
+    }
+   }
+  },
+  {
+   "seed": 630010,
+   "every_best_grouping": [],
+   "tied": false,
+   "best_groupings_at_equal_size": 2,
+   "mixed_best_groupings_at_equal_size": 0,
+   "restarts_at_floor": 78,
+   "first_restart_at_floor": 3,
+   "effort": {
+    "6": {
+     "at_floor": true,
+     "unseen": 1.0,
+     "unseen_weighted_by_hits": 1.0,
+     "train": 1.0,
+     "groupings": [
+      {
+       "kind": "A",
+       "at_floor": true,
+       "hits": 1,
+       "unseen": 1.0,
+       "train": 1.0,
+       "second_step_best": 1,
+       "second_step_settled": true,
+       "unseen_objects_with_tied_message": 0.0
+      }
+     ]
+    },
+    "300": {
+     "at_floor": true,
+     "unseen": 1.0,
+     "unseen_weighted_by_hits": 1.0,
+     "train": 1.0,
+     "groupings": [
+      {
+       "kind": "A",
+       "at_floor": true,
+       "hits": 78,
+       "unseen": 1.0,
+       "train": 1.0,
+       "second_step_best": 1,
+       "second_step_settled": true,
+       "unseen_objects_with_tied_message": 0.0
+      }
+     ]
+    }
+   }
+  },
+  {
+   "seed": 630011,
+   "every_best_grouping": [],
+   "tied": false,
+   "best_groupings_at_equal_size": 2,
+   "mixed_best_groupings_at_equal_size": 0,
+   "restarts_at_floor": 72,
+   "first_restart_at_floor": 1,
+   "effort": {
+    "6": {
+     "at_floor": true,
+     "unseen": 1.0,
+     "unseen_weighted_by_hits": 1.0,
+     "train": 1.0,
+     "groupings": [
+      {
+       "kind": "A",
+       "at_floor": true,
+       "hits": 3,
+       "unseen": 1.0,
+       "train": 1.0,
+       "second_step_best": 1,
+       "second_step_settled": true,
+       "unseen_objects_with_tied_message": 0.0
+      }
+     ]
+    },
+    "300": {
+     "at_floor": true,
+     "unseen": 1.0,
+     "unseen_weighted_by_hits": 1.0,
+     "train": 1.0,
+     "groupings": [
+      {
+       "kind": "A",
+       "at_floor": true,
+       "hits": 72,
+       "unseen": 1.0,
+       "train": 1.0,
+       "second_step_best": 1,
+       "second_step_settled": true,
+       "unseen_objects_with_tied_message": 0.0
+      }
+     ]
+    }
+   }
+  },
+  {
+   "seed": 630012,
+   "every_best_grouping": [],
+   "tied": true,
+   "best_groupings_at_equal_size": 37,
+   "mixed_best_groupings_at_equal_size": 35,
+   "restarts_at_floor": 33,
+   "first_restart_at_floor": 3,
+   "effort": {
+    "6": {
+     "at_floor": true,
+     "unseen": 1.0,
+     "unseen_weighted_by_hits": 1.0,
+     "train": 1.0,
+     "groupings": [
+      {
+       "kind": "A",
+       "at_floor": true,
+       "hits": 1,
+       "unseen": 1.0,
+       "train": 1.0,
+       "second_step_best": 1,
+       "second_step_settled": true,
+       "unseen_objects_with_tied_message": 0.0
+      }
+     ]
+    },
+    "300": {
+     "at_floor": true,
+     "unseen": 1.0,
+     "unseen_weighted_by_hits": 1.0,
+     "train": 1.0,
+     "groupings": [
+      {
+       "kind": "A",
+       "at_floor": true,
+       "hits": 33,
+       "unseen": 1.0,
+       "train": 1.0,
+       "second_step_best": 1,
+       "second_step_settled": true,
+       "unseen_objects_with_tied_message": 0.0
+      }
+     ]
+    }
+   }
+  },
+  {
+   "seed": 630013,
+   "every_best_grouping": [],
+   "tied": true,
+   "best_groupings_at_equal_size": 9,
+   "mixed_best_groupings_at_equal_size": 7,
+   "restarts_at_floor": 56,
+   "first_restart_at_floor": 2,
+   "effort": {
+    "6": {
+     "at_floor": true,
+     "unseen": 1.0,
+     "unseen_weighted_by_hits": 1.0,
+     "train": 1.0,
+     "groupings": [
+      {
+       "kind": "A",
+       "at_floor": true,
+       "hits": 2,
+       "unseen": 1.0,
+       "train": 1.0,
+       "second_step_best": 1,
+       "second_step_settled": true,
+       "unseen_objects_with_tied_message": 0.0
+      }
+     ]
+    },
+    "300": {
+     "at_floor": true,
+     "unseen": 1.0,
+     "unseen_weighted_by_hits": 1.0,
+     "train": 1.0,
+     "groupings": [
+      {
+       "kind": "A",
+       "at_floor": true,
+       "hits": 56,
+       "unseen": 1.0,
+       "train": 1.0,
+       "second_step_best": 1,
+       "second_step_settled": true,
+       "unseen_objects_with_tied_message": 0.0
+      }
+     ]
+    }
+   }
+  },
+  {
+   "seed": 630014,
+   "every_best_grouping": [],
+   "tied": true,
+   "best_groupings_at_equal_size": 9,
+   "mixed_best_groupings_at_equal_size": 7,
+   "restarts_at_floor": 40,
+   "first_restart_at_floor": 3,
+   "effort": {
+    "6": {
+     "at_floor": true,
+     "unseen": 0.8888888888888888,
+     "unseen_weighted_by_hits": 0.8888888888888888,
+     "train": 1.0,
+     "groupings": [
+      {
+       "kind": "A",
+       "at_floor": true,
+       "hits": 1,
+       "unseen": 0.8888888888888888,
+       "train": 1.0,
+       "second_step_best": 2,
+       "second_step_settled": true,
+       "unseen_objects_with_tied_message": 0.0
+      }
+     ]
+    },
+    "300": {
+     "at_floor": true,
+     "unseen": 0.8888888888888888,
+     "unseen_weighted_by_hits": 0.888888888888889,
+     "train": 1.0,
+     "groupings": [
+      {
+       "kind": "A",
+       "at_floor": true,
+       "hits": 40,
+       "unseen": 0.8888888888888888,
+       "train": 1.0,
+       "second_step_best": 2,
+       "second_step_settled": true,
+       "unseen_objects_with_tied_message": 0.0
+      }
+     ]
+    }
+   }
+  },
+  {
+   "seed": 630015,
+   "every_best_grouping": [],
+   "tied": true,
+   "best_groupings_at_equal_size": 17,
+   "mixed_best_groupings_at_equal_size": 15,
+   "restarts_at_floor": 47,
+   "first_restart_at_floor": 2,
+   "effort": {
+    "6": {
+     "at_floor": true,
+     "unseen": 1.0,
+     "unseen_weighted_by_hits": 1.0,
+     "train": 1.0,
+     "groupings": [
+      {
+       "kind": "A",
+       "at_floor": true,
+       "hits": 1,
+       "unseen": 1.0,
+       "train": 1.0,
+       "second_step_best": 1,
+       "second_step_settled": true,
+       "unseen_objects_with_tied_message": 0.0
+      }
+     ]
+    },
+    "300": {
+     "at_floor": true,
+     "unseen": 1.0,
+     "unseen_weighted_by_hits": 1.0,
+     "train": 1.0,
+     "groupings": [
+      {
+       "kind": "A",
+       "at_floor": true,
+       "hits": 47,
+       "unseen": 1.0,
+       "train": 1.0,
+       "second_step_best": 1,
+       "second_step_settled": true,
+       "unseen_objects_with_tied_message": 0.0
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

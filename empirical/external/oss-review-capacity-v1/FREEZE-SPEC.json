@@ -1,0 +1,31 @@
+{
+  "schema": "open-mirror-freeze-locks/v1",
+  "experiment_id": "OSS-REVIEW-CAPACITY-V1",
+  "registration_kind": "second look at a saved public snapshot, partly blind (PROTOCOL.md section 2); not a forecast",
+  "note": "Written before the analysis was run on the saved files. run_analysis.py --real stops if any file below differs.",
+  "locked_sha256": {
+    "empirical/external/oss-review-capacity-v1/PROTOCOL.md": "dbc8820ae2d9cad3890f12360047a617992588c486ebc4fd2675c978c8d7199c",
+    "empirical/external/oss-review-capacity-v1/power.py": "eb9e0cda77e7ea4a678dcebe37258592b813f515615249155ca5e392f80009d3",
+    "empirical/external/oss-review-capacity-v1/run_analysis.py": "45e808f08e46dd0ab50451d0212cc86cc54933318d9d2adf133602c416352024",
+    "empirical/external/oss-review-capacity-v1/structure_check.py": "388480b6b7c282e0cef72fecb05cc017199f0a9d380d3a91e12cf39a913d0860",
+    "empirical/external/oss-review-capacity-v1/test_analysis.py": "86ae135724c0046bd6118bf07b302c22ad7f74e84c87caba32b2462b8bb35d72"
+  },
+  "input_sha256": {
+    "empirical/human/q5-bearer-return-v1/data/github_raw/ansible__ansible.json": "c2a40c8f3f4f1444befd9e1e13e7ff5084761d49ed738bb04af2b7a3ca819f88",
+    "empirical/human/q5-bearer-return-v1/data/github_raw/curl__curl.json": "49a0b213e818609f86a18c2b2099fc71f9c57e72a0bcc07c0a3af66cfd53963e",
+    "empirical/human/q5-bearer-return-v1/data/github_raw/django__django.json": "d7d664ae6ec13c21b60ae610dcca5d50990d40b4e50410553a7be8cd0e52751a",
+    "empirical/human/q5-bearer-return-v1/data/github_raw/fastapi__fastapi.json": "b599744ea716a8dcfb53a450b45d9b94b644e88d3835887fd46bb282e87daaee",
+    "empirical/human/q5-bearer-return-v1/data/github_raw/golang__go.json": "858baa5ec1c6b371bd53536dd775c64d862572947e76b1a353ebc120b3d1f2d1",
+    "empirical/human/q5-bearer-return-v1/data/github_raw/home-assistant__core.json": "bed65bbbfaa895e7632829cf784672b2f22a6026713783ca1303ce987550059f",
+    "empirical/human/q5-bearer-return-v1/data/github_raw/kubernetes__kubernetes.json": "49f02359f85ac3d7c5ec95b5029dc3c478a5bb53650d1feff5366e00b54978e8",
+    "empirical/human/q5-bearer-return-v1/data/github_raw/microsoft__vscode.json": "2ad868067bc635cbfb5082bb3790a2748b69005e927c76c20d2d92ee2b856e30",
+    "empirical/human/q5-bearer-return-v1/data/github_raw/numpy__numpy.json": "719bd1402f9a38ec9ce0fb0239eb0dfb21a4ca1c5b79fa0ca5a9fc625f58d6fa",
+    "empirical/human/q5-bearer-return-v1/data/github_raw/pandas-dev__pandas.json": "43b6674c9970d787d6e3f74b8065a5c721681135dcaf3e731cc0b68d5e2dca39",
+    "empirical/human/q5-bearer-return-v1/data/github_raw/python__cpython.json": "9abc92797ee867a5ea8c793cd43d2397f3f27591abcaa472922a625a66c39e05",
+    "empirical/human/q5-bearer-return-v1/data/github_raw/pytorch__pytorch.json": "0bffcc6c74efa6480add49ae5a6375196f28c6e956ab9285a18995c13667ca3a",
+    "empirical/human/q5-bearer-return-v1/data/github_raw/react__react.json": "8d0b2caeb607c4aed9f6ca6120d277ef97a027503ae92a2d0abf34c66e8fe8a6",
+    "empirical/human/q5-bearer-return-v1/data/github_raw/rust-lang__rust.json": "0e48883fb2a3617323cb68f6b420b92bd72bc3cd1752a08968c67587333dd951",
+    "empirical/human/q5-bearer-return-v1/data/github_raw/scikit-learn__scikit-learn.json": "aff52dd45bc5f94434f15d5385aeaad0ceca0f9a95b83cef7880fce48c39d3a6",
+    "empirical/human/q5-bearer-return-v1/data/github_raw/vercel__next_js.json": "6209f6e638b7177d87949e389162834040b25d9c62539b89c8b2d2b4ae9fa64d"
+  }
+}

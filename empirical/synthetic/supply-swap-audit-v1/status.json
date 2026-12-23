@@ -1,0 +1,26 @@
+{
+  "declared_caveats": [
+    "overall_verdict MIXED was set by the coordinator at landing, because the repository allows only a fixed list of words. The frozen rule gives labels, not a pass or a fail. Part A label: tie_breaker. Part B labels: follows (louder part) and settled_neither (equal loudness).",
+    "Author-built learner and worlds. The result corrects the telling of WM3 and is not evidence about people, animals or trained language models.",
+    "The high score in untied worlds was expected from the argument in PROTOCOL.md 1b and 1c. The new information is the tied worlds, the search counts and Part B.",
+    "The share of tied worlds (55 of 120) is a property of the training-set generator.",
+    "The second-step search is not proved to reach the lowest loss: 187 of 1001 mixed groupings did not settle. All four frozen readings of tied worlds stay below the bar.",
+    "That the communication game did not shape the split was settled by reading the code, not by this run.",
+    "The Part A label holds at 300 restarts. At WM3's own 6 restarts the gap was needed in untied worlds too: 1.000 with it, 0.531 without it, on the same 30 worlds (read after the results).",
+    "Part B, equal loudness: 'settled' refers to the label. In 18 of 40 worlds the two dice reached different second groupings at 300 restarts; 13 of these count as settled (counted after the results)."
+  ],
+  "erratum_path": null,
+  "experiment_id": "SUPPLY-SWAP-AUDIT-V1",
+  "external_private_files": [],
+  "freeze_spec_path": "empirical/synthetic/supply-swap-audit-v1/FREEZE-SPEC.json",
+  "freeze_spec_sha256": "1fdf7a2c02967b500b4a27a5fae2db696cba7b84b1e9a471a28148bcb7a7c2cb",
+  "manifest_sha256": "5fd29bc200b50b189c40c4b4c814eea1d32596616f34a8a08acac8c1847e90e8",
+  "overall_verdict": "MIXED",
+  "quarantined": false,
+  "results_path": "empirical/synthetic/supply-swap-audit-v1/RESULTS.md",
+  "results_sha256": "8f50d1d293bd66c319b985b842b9f614ef5af3a772f1569e86efaf6364c9777e",
+  "schema": "empirical-verdict-manifest/v1",
+  "standing": "author-built",
+  "summary_path": "empirical/synthetic/supply-swap-audit-v1/RESULTS.json",
+  "summary_sha256": "27935f0946c24f41c6e23cd07a4bd4b67d3bc6c5dbccdf9e720ad59a7ebe3f3c"
+}

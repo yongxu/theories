@@ -1,0 +1,25 @@
+{
+  "declared_caveats": [
+    "Frozen rule returned UNCLEAR: M1 mean 0.507 (90% interval 0.417 to 0.597, p = 0.90, 13 projects); typical ratio 0.88 (0.31 to 2.45), upper end not below 2",
+    "Time from opening to merging of accepted items; includes the author's own time and automated tests; it is not reviewer time",
+    "Cannot answer the original question about reviewers; no statement about AI as a cause",
+    "Second look at a saved public snapshot, only partly blind (PROTOCOL.md section 2); not a forecast",
+    "Not decisive: M4b UP (+5.6 points, p = 0.033); M3 NOT UP (+5.2, p = 0.055) but UP with bots and drafts put back (+6.1, p = 0.030); M2 and M2b UNCLEAR",
+    "After the result was known, outside the plan, deciding nothing: without FastAPI, M2 rises 6.3 points (p = 0.002) and M2b 8.7 (p = 0.001); a rank test on the same 13 projects gives p = 0.048 for the share undecided after 30 days, so the earlier finding (p = 0.020) is not contradicted",
+    "First freeze 0351559b68 was changed after a check by a separate AI agent and refrozen at 41839f146c; the refrozen version was checked again before the single run"
+  ],
+  "erratum_path": null,
+  "experiment_id": "OSS-REVIEW-CAPACITY-V1",
+  "external_private_files": [],
+  "freeze_spec_path": "empirical/external/oss-review-capacity-v1/FREEZE-SPEC.json",
+  "freeze_spec_sha256": "d904cc45dfbce4d8bf012190051acc8cf3b15a0dcd3a623af4635058905cbb3a",
+  "manifest_sha256": "e6130a6a97aa8088d0065e4a0847ed470a4230a635abff59f99e51bdbb95a9ab",
+  "overall_verdict": "INCONCLUSIVE",
+  "quarantined": false,
+  "results_path": "empirical/external/oss-review-capacity-v1/RESULTS.md",
+  "results_sha256": "eae9c08d5da29bd5e4dd7b302f5d1ca5b42ba84e487f845ad4b3b3de7190d820",
+  "schema": "empirical-verdict-manifest/v1",
+  "standing": "external-world",
+  "summary_path": "empirical/external/oss-review-capacity-v1/results/results.json",
+  "summary_sha256": "3807be7d8f106d35c8e65d542d14929dc1073224590acbb29d5e950396458927"
+}
