@@ -1,0 +1,37 @@
+{
+  "schema": "external-data-provenance/v1",
+  "experiment_id": "N1-03-DIVERSITY-PACE-V1",
+  "source_kind": "retrospective_public_ecosystem_snapshot",
+  "repo_local_readonly_input": "empirical/external/dep-cut-resilience-v1/data/snapshot.json",
+  "source_git_commit": "2ccea2f3fb8eb0b1735c0fd4cfb50ee8e8521ee3",
+  "source_snapshot_sha256": "04ea90b89289a41fb6f76032555ebadf59ded82d2e36851b768983dbf91011ef",
+  "upstream_cache_manifest": {
+    "cache_files": 2324,
+    "cache_tree_sha256": "ca256d96aae2d08a4659698ae2c501499fcb8ac3212f425c221370ef2c77f9f9"
+  },
+  "upstream_public_apis": [
+    "https://crates.io/api/v1/crates",
+    "https://api.deps.dev/v3/systems/cargo/packages",
+    "https://api.osv.dev/v1/querybatch",
+    "https://api.osv.dev/v1/vulns"
+  ],
+  "snapshot_window": {
+    "T": "2024-01-01T00:00:00Z",
+    "window_days": 730,
+    "censor": "2026-12-01T00:00:00Z",
+    "collected_started_utc": "2026-12-21T15:30:17.717027+00:00",
+    "collected_finished_utc": "2026-12-21T15:46:07.724569+00:00"
+  },
+  "collection_counts": {
+    "n_roots": 60,
+    "n_advisory_groups_in_window": 32,
+    "n_osv_records_fetched": 354,
+    "n_exposure_events": 47,
+    "n_http_requests": 1659
+  },
+  "limitations": [
+    "Retrospective secondary analysis on an existing public snapshot already present in the repository (not prospective blind preregistration).",
+    "Cargo resolution is a timestamped replay without historical lockfiles; upstream patch publication can clear multiple dependents at the same instant.",
+    "No independent cognitive/governance update-rate time series exists in snapshot.json; only prior-year release count (activity_prior_365d) is available as a crude pace proxy."
+  ]
+}

@@ -1,0 +1,539 @@
+{
+  "advisory_group_summaries": [
+    {
+      "affected_packages": [
+        "rustls"
+      ],
+      "distinct_lags": 1,
+      "group_id": "CVE-2024-11738",
+      "informational": false,
+      "max_lag_days": "13567/50000",
+      "max_lag_days_dec": "0.271340",
+      "min_lag_days": "13567/50000",
+      "min_lag_days_dec": "0.271340",
+      "n_distinct_roots": 5,
+      "n_events": 5,
+      "roots": [
+        "hyper-rustls",
+        "quinn-proto",
+        "rustls",
+        "tokio-rustls",
+        "ureq"
+      ],
+      "spread_days": "0/1",
+      "spread_days_dec": "0.000000"
+    },
+    {
+      "affected_packages": [
+        "rustls"
+      ],
+      "distinct_lags": 3,
+      "group_id": "CVE-2024-32650",
+      "informational": false,
+      "max_lag_days": "140709/1000000",
+      "max_lag_days_dec": "0.140709",
+      "min_lag_days": "68353/500000",
+      "min_lag_days_dec": "0.136706",
+      "n_distinct_roots": 5,
+      "n_events": 5,
+      "roots": [
+        "hyper-rustls",
+        "quinn-proto",
+        "rustls",
+        "tokio-rustls",
+        "ureq"
+      ],
+      "spread_days": "4003/1000000",
+      "spread_days_dec": "0.004003"
+    },
+    {
+      "affected_packages": [
+        "curve25519-dalek"
+      ],
+      "distinct_lags": 1,
+      "group_id": "CVE-2024-58262",
+      "informational": false,
+      "max_lag_days": "305961/1000000",
+      "max_lag_days_dec": "0.305961",
+      "min_lag_days": "305961/1000000",
+      "min_lag_days_dec": "0.305961",
+      "n_distinct_roots": 1,
+      "n_events": 1,
+      "roots": [
+        "curve25519-dalek"
+      ],
+      "spread_days": "0/1",
+      "spread_days_dec": "0.000000"
+    },
+    {
+      "affected_packages": [
+        "shlex"
+      ],
+      "distinct_lags": 1,
+      "group_id": "CVE-2024-58266",
+      "informational": false,
+      "max_lag_days": "179731/250000",
+      "max_lag_days_dec": "0.718924",
+      "min_lag_days": "179731/250000",
+      "min_lag_days_dec": "0.718924",
+      "n_distinct_roots": 1,
+      "n_events": 1,
+      "roots": [
+        "bindgen"
+      ],
+      "spread_days": "0/1",
+      "spread_days_dec": "0.000000"
+    },
+    {
+      "affected_packages": [
+        "openssl"
+      ],
+      "distinct_lags": 1,
+      "group_id": "CVE-2025-24898",
+      "informational": false,
+      "max_lag_days": "63351/250000",
+      "max_lag_days_dec": "0.253404",
+      "min_lag_days": "63351/250000",
+      "min_lag_days_dec": "0.253404",
+      "n_distinct_roots": 5,
+      "n_events": 5,
+      "roots": [
+        "hyper-tls",
+        "native-tls",
+        "openssl",
+        "reqwest",
+        "tokio-native-tls"
+      ],
+      "spread_days": "0/1",
+      "spread_days_dec": "0.000000"
+    },
+    {
+      "affected_packages": [
+        "zip"
+      ],
+      "distinct_lags": 1,
+      "group_id": "CVE-2025-29787",
+      "informational": false,
+      "max_lag_days": "230507/1000000",
+      "max_lag_days_dec": "0.230507",
+      "min_lag_days": "230507/1000000",
+      "min_lag_days_dec": "0.230507",
+      "n_distinct_roots": 1,
+      "n_events": 1,
+      "roots": [
+        "zip"
+      ],
+      "spread_days": "0/1",
+      "spread_days_dec": "0.000000"
+    },
+    {
+      "affected_packages": [
+        "tracing-subscriber"
+      ],
+      "distinct_lags": 1,
+      "group_id": "CVE-2025-58160",
+      "informational": false,
+      "max_lag_days": "74737/250000",
+      "max_lag_days_dec": "0.298948",
+      "min_lag_days": "74737/250000",
+      "min_lag_days_dec": "0.298948",
+      "n_distinct_roots": 2,
+      "n_events": 2,
+      "roots": [
+        "tracing-opentelemetry",
+        "tracing-subscriber"
+      ],
+      "spread_days": "0/1",
+      "spread_days_dec": "0.000000"
+    },
+    {
+      "affected_packages": [
+        "openssl"
+      ],
+      "distinct_lags": 1,
+      "group_id": "GHSA-4fcv-w3qc-ppgg",
+      "informational": false,
+      "max_lag_days": "18339/500000",
+      "max_lag_days_dec": "0.036678",
+      "min_lag_days": "18339/500000",
+      "min_lag_days_dec": "0.036678",
+      "n_distinct_roots": 5,
+      "n_events": 5,
+      "roots": [
+        "hyper-tls",
+        "native-tls",
+        "openssl",
+        "reqwest",
+        "tokio-native-tls"
+      ],
+      "spread_days": "0/1",
+      "spread_days_dec": "0.000000"
+    },
+    {
+      "affected_packages": [
+        "h2"
+      ],
+      "distinct_lags": 2,
+      "group_id": "GHSA-8r5v-vm4m-4g25",
+      "informational": false,
+      "max_lag_days": "332033/1000000",
+      "max_lag_days_dec": "0.332033",
+      "min_lag_days": "41327/125000",
+      "min_lag_days_dec": "0.330616",
+      "n_distinct_roots": 4,
+      "n_events": 4,
+      "roots": [
+        "axum",
+        "h2",
+        "reqwest",
+        "tonic"
+      ],
+      "spread_days": "1417/1000000",
+      "spread_days_dec": "0.001417"
+    },
+    {
+      "affected_packages": [
+        "openssl"
+      ],
+      "distinct_lags": 1,
+      "group_id": "GHSA-q445-7m23-qrmw",
+      "informational": false,
+      "max_lag_days": "93381/500000",
+      "max_lag_days_dec": "0.186762",
+      "min_lag_days": "93381/500000",
+      "min_lag_days_dec": "0.186762",
+      "n_distinct_roots": 5,
+      "n_events": 5,
+      "roots": [
+        "hyper-tls",
+        "native-tls",
+        "openssl",
+        "reqwest",
+        "tokio-native-tls"
+      ],
+      "spread_days": "0/1",
+      "spread_days_dec": "0.000000"
+    },
+    {
+      "affected_packages": [
+        "h2"
+      ],
+      "distinct_lags": 2,
+      "group_id": "GHSA-q6cp-qfwq-4gcv",
+      "informational": false,
+      "max_lag_days": "257459/1000000",
+      "max_lag_days_dec": "0.257459",
+      "min_lag_days": "126349/500000",
+      "min_lag_days_dec": "0.252698",
+      "n_distinct_roots": 3,
+      "n_events": 3,
+      "roots": [
+        "h2",
+        "reqwest",
+        "tonic"
+      ],
+      "spread_days": "4761/1000000",
+      "spread_days_dec": "0.004761"
+    },
+    {
+      "affected_packages": [
+        "hashbrown"
+      ],
+      "distinct_lags": 1,
+      "group_id": "GHSA-wwq9-3cpr-mm53",
+      "informational": false,
+      "max_lag_days": "24277083/1000000",
+      "max_lag_days_dec": "24.277083",
+      "min_lag_days": "24277083/1000000",
+      "min_lag_days_dec": "24.277083",
+      "n_distinct_roots": 6,
+      "n_events": 6,
+      "roots": [
+        "h2",
+        "num_enum",
+        "reqwest",
+        "tonic",
+        "wit-bindgen",
+        "zip"
+      ],
+      "spread_days": "0/1",
+      "spread_days_dec": "0.000000"
+    },
+    {
+      "affected_packages": [
+        "paste"
+      ],
+      "distinct_lags": 2,
+      "group_id": "RUSTSEC-2024-0436",
+      "informational": true,
+      "max_lag_days": "1569/2",
+      "max_lag_days_dec": "784.500000",
+      "min_lag_days": "155259783/1000000",
+      "min_lag_days_dec": "155.259783",
+      "n_distinct_roots": 4,
+      "n_events": 4,
+      "roots": [
+        "hyper-rustls",
+        "image",
+        "rustls",
+        "tokio-rustls"
+      ],
+      "spread_days": "629240217/1000000",
+      "spread_days_dec": "629.240217"
+    }
+  ],
+  "counts": {
+    "n_advisory_groups_in_window": 32,
+    "n_affected_packages": 9,
+    "n_censored_events": 1,
+    "n_events": 47,
+    "n_hit_groups": 13,
+    "n_hit_roots": 21,
+    "n_informational_events": 4,
+    "n_multi_root_groups": 10,
+    "n_near_zero_spread_groups": 12,
+    "n_noninfo_multi_root_groups": 9,
+    "n_noninfo_multi_within_retraction_threshold": 9,
+    "n_rigid_into_affected_events": 0,
+    "n_roots": 60,
+    "n_shared_dependency_events": 44,
+    "n_zero_spread_groups": 9
+  },
+  "experiment_id": "N1-03-DIVERSITY-PACE-V1",
+  "gates": {
+    "G0_data_adequacy": "PASS",
+    "G1_shared_dep_collapse_descriptive": "DESCRIPTIVE_SUPPORT",
+    "G2_pace_coupling_verdict": "RETRACTED",
+    "G2a_activity_vs_exposure_days_beats_B2": "DEFEATED",
+    "G2b_activity_vs_within_group_excess_lag": "DEFEATED",
+    "G3_n1_04_update_rate_separation": "SUPPLY_LIMITED"
+  },
+  "overall_verdict": "DEFEATED",
+  "pace_coupling_retracted": true,
+  "pace_proxy_tests": {
+    "activity_mean_hit_roots": "169/21",
+    "activity_mean_hit_roots_dec": "8.047619",
+    "activity_mean_unhit_roots": "220/39",
+    "activity_mean_unhit_roots_dec": "5.641026",
+    "activity_vs_Y2_event_count": {
+      "cov": "2844/1",
+      "degenerate": false,
+      "hits": 299,
+      "n": 60,
+      "p_value": "100/667",
+      "p_value_dec": "0.149925",
+      "permutations": 2000,
+      "seed": 20261223,
+      "sign": 1,
+      "signed_rho_sq": "112338/3213287",
+      "signed_rho_sq_dec": "0.034960",
+      "var_x": "17864/1",
+      "var_y": "12951/1"
+    },
+    "activity_vs_Y_exposure_days": {
+      "cov": "12897/4",
+      "degenerate": false,
+      "hits": 205,
+      "n": 60,
+      "p_value": "206/2001",
+      "p_value_dec": "0.102949",
+      "permutations": 2000,
+      "seed": 20261223,
+      "sign": 1,
+      "signed_rho_sq": "55444203/1243048576",
+      "signed_rho_sq_dec": "0.044603",
+      "var_x": "17864/1",
+      "var_y": "13047/1"
+    },
+    "activity_vs_within_group_excess_lag_all": {
+      "cov": "2173/4",
+      "degenerate": false,
+      "hits": 923,
+      "n": 44,
+      "p_value": "308/667",
+      "p_value_dec": "0.461769",
+      "permutations": 2000,
+      "seed": 20261223,
+      "sign": 1,
+      "signed_rho_sq": "4721929/360896976",
+      "signed_rho_sq_dec": "0.013084",
+      "var_x": "7029/1",
+      "var_y": "3209/1"
+    },
+    "activity_vs_within_group_excess_lag_noninfo": {
+      "cov": "1357/2",
+      "degenerate": false,
+      "hits": 456,
+      "n": 40,
+      "p_value": "457/2001",
+      "p_value_dec": "0.228386",
+      "permutations": 2000,
+      "seed": 20261223,
+      "sign": 1,
+      "signed_rho_sq": "1841449/49254612",
+      "signed_rho_sq_dec": "0.037386",
+      "var_x": "5269/1",
+      "var_y": "2337/1"
+    }
+  },
+  "registration_kind": "retrospective secondary analysis on existing public snapshot (not prospective)",
+  "rival_baselines": {
+    "R1_nominal_count": {
+      "B1_direct_vs_Y": {
+        "cov": "14213/4",
+        "degenerate": false,
+        "n": 60,
+        "sign": 1,
+        "signed_rho_sq": "202009369/3725179440",
+        "signed_rho_sq_dec": "0.054228",
+        "var_x": "17845/1",
+        "var_y": "13047/1"
+      },
+      "B2_transitive_vs_Y": {
+        "cov": "5303/1",
+        "degenerate": false,
+        "n": 60,
+        "sign": 1,
+        "signed_rho_sq": "56243618/467852373",
+        "signed_rho_sq_dec": "0.120217",
+        "var_x": "35859/2",
+        "var_y": "13047/1"
+      },
+      "B3_max_fanout_vs_Y": {
+        "cov": "20579/4",
+        "degenerate": false,
+        "n": 60,
+        "sign": 1,
+        "signed_rho_sq": "423495241/3706287384",
+        "signed_rho_sq_dec": "0.114264",
+        "var_x": "35509/2",
+        "var_y": "13047/1"
+      },
+      "hit_roots": 21,
+      "nominal_roots": 60
+    },
+    "R2_shared_dep_only": {
+      "affected_packages": 9,
+      "effective_collapse_ratio": "3/7",
+      "effective_collapse_ratio_dec": "0.428571",
+      "package_summaries": [
+        {
+          "n_distinct_roots": 5,
+          "n_events": 15,
+          "n_groups": 3,
+          "package": "openssl",
+          "roots": [
+            "hyper-tls",
+            "native-tls",
+            "openssl",
+            "reqwest",
+            "tokio-native-tls"
+          ]
+        },
+        {
+          "n_distinct_roots": 5,
+          "n_events": 10,
+          "n_groups": 2,
+          "package": "rustls",
+          "roots": [
+            "hyper-rustls",
+            "quinn-proto",
+            "rustls",
+            "tokio-rustls",
+            "ureq"
+          ]
+        },
+        {
+          "n_distinct_roots": 4,
+          "n_events": 7,
+          "n_groups": 2,
+          "package": "h2",
+          "roots": [
+            "axum",
+            "h2",
+            "reqwest",
+            "tonic"
+          ]
+        },
+        {
+          "n_distinct_roots": 6,
+          "n_events": 6,
+          "n_groups": 1,
+          "package": "hashbrown",
+          "roots": [
+            "h2",
+            "num_enum",
+            "reqwest",
+            "tonic",
+            "wit-bindgen",
+            "zip"
+          ]
+        },
+        {
+          "n_distinct_roots": 4,
+          "n_events": 4,
+          "n_groups": 1,
+          "package": "paste",
+          "roots": [
+            "hyper-rustls",
+            "image",
+            "rustls",
+            "tokio-rustls"
+          ]
+        },
+        {
+          "n_distinct_roots": 2,
+          "n_events": 2,
+          "n_groups": 1,
+          "package": "tracing-subscriber",
+          "roots": [
+            "tracing-opentelemetry",
+            "tracing-subscriber"
+          ]
+        },
+        {
+          "n_distinct_roots": 1,
+          "n_events": 1,
+          "n_groups": 1,
+          "package": "curve25519-dalek",
+          "roots": [
+            "curve25519-dalek"
+          ]
+        },
+        {
+          "n_distinct_roots": 1,
+          "n_events": 1,
+          "n_groups": 1,
+          "package": "shlex",
+          "roots": [
+            "bindgen"
+          ]
+        },
+        {
+          "n_distinct_roots": 1,
+          "n_events": 1,
+          "n_groups": 1,
+          "package": "zip",
+          "roots": [
+            "zip"
+          ]
+        }
+      ],
+      "shared_event_fraction": "44/47",
+      "shared_event_fraction_dec": "0.936170"
+    },
+    "R3_fix_latency_only": {
+      "explains_all_noninfo_multi_within_threshold": true,
+      "near_zero_spread_threshold_days": "1/100",
+      "noninfo_multi_max_spread_days": "4761/1000000",
+      "noninfo_multi_max_spread_days_dec": "0.004761",
+      "retraction_spread_threshold_days": "1/10",
+      "zero_spread_group_fraction": "9/13",
+      "zero_spread_group_fraction_dec": "0.692308"
+    }
+  },
+  "schema": "n1-03-diversity-pace-results/v1",
+  "source_git_commit": "2ccea2f3fb8eb0b1735c0fd4cfb50ee8e8521ee3",
+  "source_snapshot_sha256": "04ea90b89289a41fb6f76032555ebadf59ded82d2e36851b768983dbf91011ef",
+  "standing": "external-world"
+}
