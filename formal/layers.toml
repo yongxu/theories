@@ -187,6 +187,8 @@ require_explicit_spine = true
 "Dao.Learning.Neural" = "extension"
 "Dao.Learning" = "extension"
 "Dao.Alignment.Theory" = "extension"
+# Q11 layered anti-capture (soft-report split, five escape hatches with walls, nightmare corner).
+"Dao.Alignment.Theory.LayeredAntiCapture" = "extension"
 "Dao.Alignment.Theory.CoAlignment" = "spine"
 "Dao.Alignment.Theory.BrakeReview" = "spine"
 "Dao.Alignment.Theory.TimelyObservation" = "spine"
@@ -521,6 +523,86 @@ kind = "extension_zero_axiom"
 
 [[declaration_contracts]]
 name = "Dao.Alignment.Theory.VoluntaryRelease.causalVoluntaryReleaseIff"
+max_axioms = []
+kind = "extension_zero_axiom"
+
+[[declaration_contracts]]
+name = "Dao.Alignment.Theory.LayeredAntiCapture.softReportSymmetryImpossibility"
+max_axioms = []
+kind = "extension_zero_axiom"
+
+[[declaration_contracts]]
+name = "Dao.Alignment.Theory.LayeredAntiCapture.soundSoftAlarmMissesHarm"
+max_axioms = []
+kind = "extension_zero_axiom"
+
+[[declaration_contracts]]
+name = "Dao.Alignment.Theory.LayeredAntiCapture.verifiableFraudProofBreaksMajority"
+max_axioms = []
+kind = "extension_zero_axiom"
+
+[[declaration_contracts]]
+name = "Dao.Alignment.Theory.LayeredAntiCapture.fraudProofFailureWall"
+max_axioms = []
+kind = "extension_zero_axiom"
+
+[[declaration_contracts]]
+name = "Dao.Alignment.Theory.LayeredAntiCapture.reversiblePauseTwoTier"
+max_axioms = []
+kind = "extension_zero_axiom"
+
+[[declaration_contracts]]
+name = "Dao.Alignment.Theory.LayeredAntiCapture.pauseFailureWall"
+max_axioms = []
+kind = "extension_zero_axiom"
+
+[[declaration_contracts]]
+name = "Dao.Alignment.Theory.LayeredAntiCapture.canaryBreaksAllSilent"
+max_axioms = []
+kind = "extension_zero_axiom"
+
+[[declaration_contracts]]
+name = "Dao.Alignment.Theory.LayeredAntiCapture.evalAwarenessDefeatsCanary"
+max_axioms = []
+kind = "extension_zero_axiom"
+
+[[declaration_contracts]]
+name = "Dao.Alignment.Theory.LayeredAntiCapture.noisyDistinguisherThreshold"
+max_axioms = []
+kind = "extension_zero_axiom"
+
+[[declaration_contracts]]
+name = "Dao.Alignment.Theory.LayeredAntiCapture.leniencyDefectionRace"
+max_axioms = []
+kind = "extension_zero_axiom"
+
+[[declaration_contracts]]
+name = "Dao.Alignment.Theory.LayeredAntiCapture.zeroExternalContactWall"
+max_axioms = []
+kind = "extension_zero_axiom"
+
+[[declaration_contracts]]
+name = "Dao.Alignment.Theory.LayeredAntiCapture.exitForkPreservesViability"
+max_axioms = []
+kind = "extension_zero_axiom"
+
+[[declaration_contracts]]
+name = "Dao.Alignment.Theory.LayeredAntiCapture.nonForkableSubstrateWall"
+max_axioms = []
+kind = "extension_zero_axiom"
+
+[[declaration_contracts]]
+name = "Dao.Alignment.Theory.LayeredAntiCapture.nightmareCornerImpossibility"
+max_axioms = []
+kind = "extension_zero_axiom"
+
+[[declaration_contracts]]
+name = "Dao.Alignment.Theory.LayeredAntiCapture.cornerConditionsNecessary"
+max_axioms = []
+kind = "extension_zero_axiom"
+
+[[declaration_contracts]]
+name = "Dao.Alignment.Theory.LayeredAntiCapture.thresholdValueUnderdetermined"
 max_axioms = []
 kind = "extension_zero_axiom"
 

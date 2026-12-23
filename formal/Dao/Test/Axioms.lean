@@ -129,7 +129,23 @@ private def policy : PolicySpec := {
     { name := `Dao.Alignment.Theory.VoluntaryRelease.prematureReleaseCollapsesUnshifted, maxAxioms := #[] },
     { name := `Dao.Alignment.Theory.VoluntaryRelease.timelyReleaseSucceedsBothRegimes, maxAxioms := #[] },
     { name := `Dao.Alignment.Theory.VoluntaryRelease.threeClockCausalReleaseImpossibility, maxAxioms := #[] },
-    { name := `Dao.Alignment.Theory.VoluntaryRelease.causalVoluntaryReleaseIff, maxAxioms := #[] }
+    { name := `Dao.Alignment.Theory.VoluntaryRelease.causalVoluntaryReleaseIff, maxAxioms := #[] },
+    { name := `Dao.Alignment.Theory.LayeredAntiCapture.softReportSymmetryImpossibility, maxAxioms := #[] },
+    { name := `Dao.Alignment.Theory.LayeredAntiCapture.soundSoftAlarmMissesHarm, maxAxioms := #[] },
+    { name := `Dao.Alignment.Theory.LayeredAntiCapture.verifiableFraudProofBreaksMajority, maxAxioms := #[] },
+    { name := `Dao.Alignment.Theory.LayeredAntiCapture.fraudProofFailureWall, maxAxioms := #[] },
+    { name := `Dao.Alignment.Theory.LayeredAntiCapture.reversiblePauseTwoTier, maxAxioms := #[] },
+    { name := `Dao.Alignment.Theory.LayeredAntiCapture.pauseFailureWall, maxAxioms := #[] },
+    { name := `Dao.Alignment.Theory.LayeredAntiCapture.canaryBreaksAllSilent, maxAxioms := #[] },
+    { name := `Dao.Alignment.Theory.LayeredAntiCapture.evalAwarenessDefeatsCanary, maxAxioms := #[] },
+    { name := `Dao.Alignment.Theory.LayeredAntiCapture.noisyDistinguisherThreshold, maxAxioms := #[] },
+    { name := `Dao.Alignment.Theory.LayeredAntiCapture.leniencyDefectionRace, maxAxioms := #[] },
+    { name := `Dao.Alignment.Theory.LayeredAntiCapture.zeroExternalContactWall, maxAxioms := #[] },
+    { name := `Dao.Alignment.Theory.LayeredAntiCapture.exitForkPreservesViability, maxAxioms := #[] },
+    { name := `Dao.Alignment.Theory.LayeredAntiCapture.nonForkableSubstrateWall, maxAxioms := #[] },
+    { name := `Dao.Alignment.Theory.LayeredAntiCapture.nightmareCornerImpossibility, maxAxioms := #[] },
+    { name := `Dao.Alignment.Theory.LayeredAntiCapture.cornerConditionsNecessary, maxAxioms := #[] },
+    { name := `Dao.Alignment.Theory.LayeredAntiCapture.thresholdValueUnderdetermined, maxAxioms := #[] }
   ]
 }
 
