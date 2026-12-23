@@ -86,6 +86,8 @@ import Dao.Alignment.Runtime.ExtractorRefinement
 import Dao.Alignment.Runtime.VerdictWasmScalars
 import Dao.Alignment.Runtime.VerdictWasmCuts
 import Dao.Alignment.Runtime.VerdictWasmModule
+import Dao.Alignment.Runtime.GovExecWasmCore
+import Dao.Alignment.Runtime.GovExecWasmModule
 import Dao.Alignment.Runtime.VerdictAdapters
 
 -- Alignment Empirical Evidence Bridges (`0`-axiom `Init`-only, Tier 2 Extension)

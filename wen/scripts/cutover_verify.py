@@ -2611,16 +2611,18 @@ def check_general_bridges_ledger(root: Path) -> dict[str, Any]:
     }
 
 
-def check_verified_verdict_wasm(
+def _check_verified_wasm_manifest(
     root: Path,
     *,
+    manifest_rel: str,
+    expected_schema: str,
+    emit_script_rel: str,
     require_built_wasm: bool = False,
 ) -> dict[str, Any]:
-    """Always validate wen/spec/verified_verdict_wasm_manifest.json structure and its referenced
-    Lean source(s) statically (never a silent no-op). When daoli_verified_verdict.wasm exists on
-    disk, verify its exact byte length, WASM magic, and SHA-256; when absent, record an explicit
-    warning (`binary_not_built_locally`) or hard FAIL if `require_built_wasm=True`."""
-    manifest_rel = "wen/spec/verified_verdict_wasm_manifest.json"
+    """Always validate a Lean-emitted WASM manifest structure and its referenced Lean source(s)
+    statically (never a silent no-op). When the built `.wasm` exists on disk, verify its exact
+    byte length, WASM magic, and SHA-256; when absent, record an explicit warning
+    (`binary_not_built_locally`) or hard FAIL if `require_built_wasm=True`."""
     mp = root / manifest_rel
     if not mp.is_file():
         return {"ok": False, "error": f"missing {manifest_rel}"}
@@ -2632,7 +2634,7 @@ def check_verified_verdict_wasm(
         return {"ok": False, "error": f"{manifest_rel} root must be a JSON object"}
 
     errors: list[str] = []
-    if manifest.get("schema") != "daoli-verified-verdict-wasm-manifest/v1":
+    if manifest.get("schema") != expected_schema:
         errors.append(f"unexpected schema: {manifest.get('schema')!r}")
     for key in ("module_name", "lean_module", "lean_export", "dist_relpath"):
         val = manifest.get(key)
@@ -2709,7 +2711,7 @@ def check_verified_verdict_wasm(
             "lean_sources_checked": lean_sources_checked,
             "warning": "binary_not_built_locally" if not require_built_wasm else "",
             "errors": errors,
-            "hint": f"emit with python3 -B -O wen/scripts/emit_verified_verdict_wasm.py --out {dist_rel}",
+            "hint": f"emit with python3 -B -O {emit_script_rel} --out {dist_rel}",
         }
 
     try:
@@ -2735,8 +2737,44 @@ def check_verified_verdict_wasm(
         "lean_source_sha256": lean_source_sha256,
         "lean_sources_checked": lean_sources_checked,
         "errors": errors,
-        "hint": "" if not errors else f"{dist_rel} differs from {manifest_rel}; see wen/scripts/emit_verified_verdict_wasm.py",
+        "hint": "" if not errors else f"{dist_rel} differs from {manifest_rel}; see {emit_script_rel}",
     }
+
+
+def check_verified_verdict_wasm(
+    root: Path,
+    *,
+    require_built_wasm: bool = False,
+) -> dict[str, Any]:
+    """Always validate wen/spec/verified_verdict_wasm_manifest.json structure and its referenced
+    Lean source(s) statically (never a silent no-op). When daoli_verified_verdict.wasm exists on
+    disk, verify its exact byte length, WASM magic, and SHA-256; when absent, record an explicit
+    warning (`binary_not_built_locally`) or hard FAIL if `require_built_wasm=True`."""
+    return _check_verified_wasm_manifest(
+        root,
+        manifest_rel="wen/spec/verified_verdict_wasm_manifest.json",
+        expected_schema="daoli-verified-verdict-wasm-manifest/v1",
+        emit_script_rel="wen/scripts/emit_verified_verdict_wasm.py",
+        require_built_wasm=require_built_wasm,
+    )
+
+
+def check_verified_gov_exec_wasm(
+    root: Path,
+    *,
+    require_built_wasm: bool = False,
+) -> dict[str, Any]:
+    """Always validate wen/spec/verified_gov_exec_wasm_manifest.json structure and its referenced
+    Lean source(s) statically (never a silent no-op). When daoli_verified_gov_exec.wasm exists on
+    disk, verify its exact byte length, WASM magic, and SHA-256; when absent, record an explicit
+    warning (`binary_not_built_locally`) or hard FAIL if `require_built_wasm=True`."""
+    return _check_verified_wasm_manifest(
+        root,
+        manifest_rel="wen/spec/verified_gov_exec_wasm_manifest.json",
+        expected_schema="daoli-verified-gov-exec-wasm-manifest/v1",
+        emit_script_rel="wen/scripts/emit_verified_gov_exec_wasm.py",
+        require_built_wasm=require_built_wasm,
+    )
 
 
 LIVE_CODE_FREEZE_PREFIXES: tuple[str, ...] = (
@@ -3458,7 +3496,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--require-built-wasm",
         action="store_true",
-        help="Require daoli_verified_verdict.wasm to exist on disk and match verified_verdict_wasm_manifest.json (hard FAIL if missing; used in CI).",
+        help="Require Lean-emitted WASM binaries (daoli_verified_verdict.wasm and daoli_verified_gov_exec.wasm) to exist on disk and match their manifests (hard FAIL if missing; used in CI).",
     )
     args = parser.parse_args(argv)
     root = args.root.resolve()
@@ -3514,6 +3552,9 @@ def main(argv: list[str] | None = None) -> int:
     gates["wen_bridges_ledger"] = check_bridges_ledger(root)
     gates["wen_general_bridges_ledger"] = check_general_bridges_ledger(root)
     gates["verified_verdict_wasm"] = check_verified_verdict_wasm(
+        root, require_built_wasm=bool(args.require_built_wasm)
+    )
+    gates["verified_gov_exec_wasm"] = check_verified_gov_exec_wasm(
         root, require_built_wasm=bool(args.require_built_wasm)
     )
 
@@ -3772,6 +3813,9 @@ def main(argv: list[str] | None = None) -> int:
     vw_warn = gates.get("verified_verdict_wasm", {}).get("warning")
     if vw_warn:
         warnings.append(f"verified_verdict_wasm: {vw_warn}")
+    gw_warn = gates.get("verified_gov_exec_wasm", {}).get("warning")
+    if gw_warn:
+        warnings.append(f"verified_gov_exec_wasm: {gw_warn}")
     report = {
         "overall_ok": len(failed) == 0,
         "root": str(root),

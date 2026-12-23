@@ -38,6 +38,11 @@ jobs:
           EXACT_LEAN: "0"
           PYTHONDONTWRITEBYTECODE: "1"
         run: python3 -B -O formal/scripts/verify_sitop_wire_parity.py
+      - name: Check nanoda_bin v3 receipt integrity against current tree
+        env:
+          EXACT_LEAN: "0"
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: python3 -B -O empirical/mirror/nanoda-receipts-v3/generate_receipts.py --check
 
   wen-native-general:
     name: Native General Wen Stack (Cargo, Native WASM, Workbench & Guards)
@@ -116,14 +121,17 @@ jobs:
             Dao.Alignment.Theory.MultiSeasonRegen \
             Dao.Alignment.Theory.TimelyObservation \
             Dao.Alignment.Theory.VortexAndRepair \
-            Dao.Alignment.Runtime.VerdictWasmModule
+            Dao.Alignment.Runtime.VerdictWasmModule \
+            Dao.Alignment.Runtime.GovExecWasmModule
       - name: Verify 61 General .gwen <-> Dao bridges against fresh Cargo export
         run: python3 -B -O wen/bridges/general/verify_general_bridges.py --check --require-fresh --formal-dir formal
       - name: Verify 36-case Lean <-> Rust XingUnifiedMeta shared-vector parity
         run: python3 -B -O wen/scripts/check_xing_lean_rust_parity.py
-      - name: Emit & verify Lean-compiled daoli_verified_verdict.wasm with --require-built-wasm
+      - name: Emit & verify Lean-compiled daoli_verified_verdict.wasm and daoli_verified_gov_exec.wasm with --require-built-wasm
         run: |
           python3 -B -O wen/scripts/emit_verified_verdict_wasm.py --out wen/web/dist/daoli_verified_verdict.wasm
+          python3 -B -O wen/scripts/emit_verified_gov_exec_wasm.py --out wen/web/dist/daoli_verified_gov_exec.wasm
+          python3 -B -O wen/scripts/verify_verified_gov_exec_wasm.py
           python3 -B -O wen/scripts/cutover_verify.py --static-only --require-built-wasm
 
   formal-core-isolated:
@@ -279,3 +287,44 @@ jobs:
       - name: Run standalone clean-root layout, links, codename & secrets gate
         if: ${{ !cancelled() }}
         run: python3 -B -O wen/scripts/cutover_verify.py --static-only
+
+  full-release-verify:
+    name: Full Server Release Suite (workflow_dispatch only)
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      EXACT_LEAN: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "23.11.0"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+      - name: Install elan (toolchain from formal/lean-toolchain)
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/v4.1.2/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Full Lean build and test suite
+        working-directory: formal
+        run: |
+          lake exe cache get || true
+          ./lakew build
+          ./lakew test
+      - name: Emit Lean-compiled WASM binaries for release verification
+        run: |
+          python3 -B -O wen/scripts/emit_verified_verdict_wasm.py --out wen/web/dist/daoli_verified_verdict.wasm
+          python3 -B -O wen/scripts/emit_verified_gov_exec_wasm.py --out wen/web/dist/daoli_verified_gov_exec.wasm
+          python3 -B -O wen/scripts/verify_verified_gov_exec_wasm.py
+      - name: Run full Wen4 verification suite
+        run: node --no-maglev wen/tests/run_wen4_all.mjs
+      - name: Run full cutover verification with Lean and Cargo
+        run: python3 -B -O wen/scripts/cutover_verify.py --with-lean --with-cargo --require-built-wasm

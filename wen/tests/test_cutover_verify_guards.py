@@ -419,6 +419,60 @@ class TestCutoverVerifyGuards(unittest.TestCase):
             wasm_file.write_bytes(b"\x00asm\x01\x00\x00\x01")
             self.assertFalse(CV.check_verified_verdict_wasm(root, require_built_wasm=True)["ok"])
 
+    def test_guard5_verified_gov_exec_wasm_non_silent_and_require_flag(self) -> None:
+        # Static manifest check passes (and matches built binary if present on disk)
+        res_local = CV.check_verified_gov_exec_wasm(REPO_ROOT, require_built_wasm=False)
+        self.assertTrue(res_local["ok"], res_local)
+        self.assertTrue(res_local["manifest_valid"])
+        if not res_local["binary_present"]:
+            self.assertEqual(res_local["warning"], "binary_not_built_locally")
+            res_req = CV.check_verified_gov_exec_wasm(REPO_ROOT, require_built_wasm=True)
+            self.assertFalse(res_req["ok"])
+            self.assertTrue(any("binary_not_built_locally" in e for e in res_req["errors"]))
+        else:
+            res_req = CV.check_verified_gov_exec_wasm(REPO_ROOT, require_built_wasm=True)
+            self.assertTrue(res_req["ok"], res_req)
+            self.assertEqual(
+                res_req["sha256"],
+                "dd4411ea6e7faee33e1943b2bdca305a1e578c9c84092b4c764ef9c2c4f4a3e2",
+            )
+
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            mp = root / "wen" / "spec" / "verified_gov_exec_wasm_manifest.json"
+            mp.parent.mkdir(parents=True, exist_ok=True)
+            manifest = {
+                "schema": "daoli-verified-gov-exec-wasm-manifest/v1",
+                "module_name": "daoli_verified_gov_exec",
+                "lean_module": "Dao.Alignment.Runtime.GovExecWasmModule",
+                "lean_export": "verifiedGovExecWasmBytes",
+                "dist_relpath": "wen/web/dist/daoli_verified_gov_exec.wasm",
+                "bytes": 8,
+                "sha256": _sha256_bytes(b"\x00asm\x01\x00\x00\x00"),
+                "zero_imports": True,
+                "zero_floats": True,
+                "webassembly_validate": True,
+                "exports": [{"name": "memory", "kind": "memory"}],
+                "abi": {"version": "1"},
+                "theorem_anchors": ["Dao.Alignment.Runtime.GovExecWasmModule.verifiedGovExecWasmBytes"],
+            }
+            mp.write_text(json.dumps(manifest), encoding="utf-8")
+            self.assertFalse(CV.check_verified_gov_exec_wasm(root, require_built_wasm=False)["ok"])
+
+            lean_file = root / "formal" / "Dao" / "Alignment" / "Runtime" / "GovExecWasmModule.lean"
+            lean_file.parent.mkdir(parents=True, exist_ok=True)
+            lean_file.write_text("def verifiedGovExecWasmBytes := []\n", encoding="utf-8")
+            self.assertTrue(CV.check_verified_gov_exec_wasm(root, require_built_wasm=False)["ok"])
+            self.assertFalse(CV.check_verified_gov_exec_wasm(root, require_built_wasm=True)["ok"])
+
+            wasm_file = root / "wen" / "web" / "dist" / "daoli_verified_gov_exec.wasm"
+            wasm_file.parent.mkdir(parents=True, exist_ok=True)
+            wasm_file.write_bytes(b"\x00asm\x01\x00\x00\x00")
+            self.assertTrue(CV.check_verified_gov_exec_wasm(root, require_built_wasm=True)["ok"])
+
+            wasm_file.write_bytes(b"\x00asm\x01\x00\x00\x01")
+            self.assertFalse(CV.check_verified_gov_exec_wasm(root, require_built_wasm=True)["ok"])
+
     # ---- Guard 6: host_path_privacy_guard (Disease 3) ----
 
     def test_guard6_host_path_privacy_passes_real_repo_and_fails_on_leak(self) -> None:
