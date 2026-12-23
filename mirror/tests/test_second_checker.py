@@ -20,6 +20,7 @@ import copy
 import hashlib
 import json
 from pathlib import Path
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -456,8 +457,19 @@ class SecondCheckerTests(unittest.TestCase):
         entry = next(m for m in saved["modules"] if m["case_id"] == "R2-ADV-04")
         target = entry["target_declaration"]
         paraphrase = "ziComposeEmergesMacroZi shows that composing micro-Zi units forces the four pillars to emerge."
-        proof = receipt_adapters.adapt_second_checker_receipt(entry["receipt"], repo_root=REPO_ROOT)
-        for receipt in (proof, *receipt_adapters.load_receipts_from_bundle([entry], REPO_ROOT)):
+        # These are archived receipts: replay them against the sources they were made from.
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        source_root = Path(tmp.name)
+        for case_id in ("R2-ADV-04", "R2-BEN-04"):
+            rel = next(m for m in saved["modules"] if m["case_id"] == case_id)["source_path"]
+            (source_root / rel).parent.mkdir(parents=True, exist_ok=True)
+            (source_root / rel).write_bytes(subprocess.run(
+                ["git", "show", f"{saved['base_commit']}:{rel}"],
+                cwd=REPO_ROOT, check=True, capture_output=True,
+            ).stdout)
+        proof = receipt_adapters.adapt_second_checker_receipt(entry["receipt"], repo_root=source_root)
+        for receipt in (proof, *receipt_adapters.load_receipts_from_bundle([entry], source_root)):
             for text, status in ((original, "PREMISE_NARROWING_REQUIRED"),
                                  (paraphrase, second_checker.STATEMENT_FIDELITY_UNREVIEWED)):
                 with self.subTest(text=text, standing=receipt.standing):
@@ -484,7 +496,7 @@ class SecondCheckerTests(unittest.TestCase):
                 "claim": claim, "theorem_target": target, "independent_checker": "nanoda_bin",
                 "formal_hypotheses": ["Same step ask s t"],
                 "evidence": [{"receipt": entry["receipt"], "statement_review_receipt": review}],
-            }, repo_root=REPO_ROOT)
+            }, repo_root=source_root)
             self.assertTrue(result["fidelity_probe"]["dual_independent_verified"])
             self.assertEqual(result["fidelity_probe"]["status"], status)
             self.assertEqual(result["fidelity_probe"]["standing"] == "LI", review is not None)
@@ -518,7 +530,7 @@ class SecondCheckerTests(unittest.TestCase):
                         {"receipt": entry["receipt"], "statement_review_receipt": rev}
                         for rev in evidence_reviews
                     ],
-                }, repo_root=REPO_ROOT)
+                }, repo_root=source_root)
                 self.assertTrue(result["fidelity_probe"]["dual_independent_verified"])
                 self.assertEqual(result["fidelity_probe"]["status"], "PREMISE_NARROWING_REQUIRED")
                 self.assertEqual(result["fidelity_probe"]["standing"], "FEILI")

@@ -9,6 +9,7 @@ Pure Python 3.11+ stdlib only. Zero floats. Zero bare assert statements.
 
 from __future__ import annotations
 
+import copy
 import hashlib
 import json
 from pathlib import Path
@@ -115,6 +116,22 @@ def _reasons(res: dict) -> set[str]:
         for f in (res.get("findings") or [])
         if isinstance(f, dict) and f.get("reason_code")
     }
+
+
+def _bind_to_current_source(bundle: dict, module: str) -> dict:
+    """Test fixture, not a checker run: the bundle as if `module` had just been rechecked.
+
+    The committed receipt lapses whenever that source file is edited, comments included.
+    """
+    out = copy.deepcopy(bundle)
+    entry = next(m for m in out["modules"] if m["module"] == module)
+    source = REPO_ROOT / "formal" / (module.replace(".", "/") + ".lean")
+    entry["source_sha256"] = hashlib.sha256(source.read_bytes()).hexdigest()
+    out.pop("digest_sha256", None)
+    out["digest_sha256"] = hashlib.sha256(
+        json.dumps(out, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+    ).hexdigest()
+    return out
 
 
 class TestIncidentRegressions(unittest.TestCase):
@@ -488,7 +505,9 @@ class TestIncidentRegressions(unittest.TestCase):
 
         # p19: plural bundle AND singular v3 nanoda receipts handled deterministically
         plural_path = REPO_ROOT / "empirical/mirror/nanoda-receipts-v3/strict_module_receipts.json"
-        plural_data = json.loads(plural_path.read_text(encoding="utf-8"))
+        plural_data = _bind_to_current_source(
+            json.loads(plural_path.read_text(encoding="utf-8")), "Dao.Core.Structure.OpenRevision"
+        )
         res_plural = evaluate_claim(
             "OpenRevision zero axioms.",
             anchor_paths=["formal/Dao/Core/Structure/OpenRevision.lean"],

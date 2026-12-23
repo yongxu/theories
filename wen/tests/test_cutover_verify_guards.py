@@ -295,9 +295,11 @@ class TestCutoverVerifyGuards(unittest.TestCase):
     def test_guard3_passes_on_real_repo_tests_ledgers(self) -> None:
         res = CV.check_tests_ledger_integrity(REPO_ROOT)
         self.assertTrue(res["ok"], res)
-        self.assertEqual(res["en_lead_total"], 282)
-        self.assertEqual(res["zh_lead_total"], 282)
-        self.assertEqual(res["zh_scored_rows"], 225)
+        # The check itself compares each total with the parsed rows, so no count is fixed here:
+        # a fixed one goes stale with every new trial.
+        self.assertGreater(res["en_lead_total"], 0)
+        self.assertEqual(res["zh_lead_total"], res["en_lead_total"])
+        self.assertGreater(res["zh_scored_rows"], 0)
 
     def test_guard3_rejects_duplicate_anchor_and_wrong_count(self) -> None:
         with tempfile.TemporaryDirectory() as td:

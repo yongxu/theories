@@ -74,6 +74,22 @@ MIGRATED_EXPERIMENTS: tuple[tuple[str, int], ...] = (
 )
 
 
+def _bind_to_current_source(bundle: dict, module: str) -> dict:
+    """Test fixture, not a checker run: the bundle as if `module` had just been rechecked.
+
+    The committed receipt lapses whenever that source file is edited, comments included.
+    """
+    out = copy.deepcopy(bundle)
+    entry = next(m for m in out["modules"] if m["module"] == module)
+    source = REPO_ROOT / "formal" / (module.replace(".", "/") + ".lean")
+    entry["source_sha256"] = hashlib.sha256(source.read_bytes()).hexdigest()
+    out.pop("digest_sha256", None)
+    out["digest_sha256"] = hashlib.sha256(
+        json.dumps(out, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+    ).hexdigest()
+    return out
+
+
 class TestFreezeDecouplingAndUnifiedStack(unittest.TestCase):
     def test_zero_floats_and_zero_bare_asserts_in_touched_modules(self) -> None:
         paths = (
@@ -288,7 +304,21 @@ class TestFreezeDecouplingAndUnifiedStack(unittest.TestCase):
         self.assertEqual(real_bundle["schema"], NANODA_V3_BUNDLE_SCHEMA)
         self.assertNotIn("schema", real_bundle["modules"][0])
 
-        # Validate specific target in real plural bundle against real on-disk OpenRevision.lean
+        # The committed receipt is accepted only while the source it covers is unchanged.
+        module = "Dao.Core.Structure.OpenRevision"
+        committed_entry = next(m for m in real_bundle["modules"] if m["module"] == module)
+        committed = validate_nanoda_v3_receipt(
+            real_bundle, repo_root=REPO_ROOT, expected_target=f"{module}.openRevisionNonCapture"
+        )
+        real_bundle = _bind_to_current_source(real_bundle, module)
+        current_entry = next(m for m in real_bundle["modules"] if m["module"] == module)
+        if committed_entry["source_sha256"] == current_entry["source_sha256"]:
+            self.assertEqual(committed["verdict"], "WEI")
+        else:
+            self.assertEqual(committed["verdict"], "BEI")
+            self.assertEqual(committed["reason_code"], "SOURCE_SHA256_MISMATCH")
+
+        # Validate specific target in a plural bundle bound to the on-disk OpenRevision.lean
         v_target = validate_nanoda_v3_receipt(
             real_bundle,
             repo_root=REPO_ROOT,
@@ -324,11 +354,15 @@ class TestFreezeDecouplingAndUnifiedStack(unittest.TestCase):
         self.assertEqual(v_all["validated_modules"], ["Dao.Core.Structure.OpenRevision"])
 
         # Claim evaluation with plural bundle path -> DIGEST_CONSISTENT / WEI (never DING)
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        current_bundle_path = Path(tmp.name) / "strict_module_receipts.json"
+        current_bundle_path.write_text(json.dumps(real_bundle), encoding="utf-8")
         claim_plural = evaluate_claim(
             "OpenRevision.openRevisionNonCapture has zero axioms.",
             anchor_paths=["formal/Dao/Core/Structure/OpenRevision.lean"],
             formal_declaration="Dao.Core.Structure.OpenRevision.openRevisionNonCapture",
-            formal_receipt=str(real_bundle_path),
+            formal_receipt=str(current_bundle_path),
             repo_root=REPO_ROOT,
         )
         self.assertEqual(claim_plural["verdict"], "WEI")
@@ -514,6 +548,7 @@ class TestFreezeDecouplingAndUnifiedStack(unittest.TestCase):
                         "--no-external-side-effects",
                         "--os-sandbox",
                         "auto",
+                        "--allow-unsandboxed",  # CI runs on Linux, which has no Seatbelt
                         "--json",
                     ]
                 )
@@ -535,6 +570,7 @@ class TestFreezeDecouplingAndUnifiedStack(unittest.TestCase):
                             "undo_sh": "rm -f tmp.txt",
                             "no_external_side_effects": True,
                             "os_sandbox": "auto",
+                            "allow_unsandboxed": True,
                         },
                     },
                 }

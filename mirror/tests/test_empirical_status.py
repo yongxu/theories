@@ -54,9 +54,19 @@ class TestEmpiricalStatus(unittest.TestCase):
             self.assertEqual(float_calls, [], str(path))
 
     def test_all_committed_status_manifests_verify(self) -> None:
-        # Explicit allowlist for non-v1 companion audit schemas (strictly fail-closed for anything else).
+        # Explicit allowlist of manifests not in the v1 schema (strictly fail-closed for anything
+        # else). Their recorded digests are still checked below. None: no schema field.
+        audit = "empirical-audit-status/v1"
         non_v1_allowlist = {
-            "empirical/mirror/reversible-undo-audit-v1/status.json": "empirical-audit-status/v1",
+            "empirical/external/t1-09-open-ontology-supply-v1/status.json": audit,
+            "empirical/mirror/projection-loss-audit-v1/status.json": audit,
+            "empirical/mirror/reversible-undo-audit-v1/status.json": audit,
+            "empirical/synthetic/compression-frontiers-v1/status.json": None,
+            "empirical/synthetic/n1-05-race-exit-v1/status.json": audit,
+            "empirical/synthetic/self-keeping-census-v1/status.json": None,
+            "empirical/synthetic/signal-channel-emergence-v1/status.json": None,
+            "empirical/synthetic/signal-origin-census-v1/status.json": None,
+            "empirical/synthetic/t1-15-constrained-authority-v1/status.json": audit,
         }
         status_files = sorted((REPO_ROOT / "empirical").rglob("status.json"))
         self.assertGreaterEqual(len(status_files), 25)
@@ -69,6 +79,16 @@ class TestEmpiricalStatus(unittest.TestCase):
                     non_v1_allowlist[rel],
                     f"{rel}: unexpected non-v1 schema",
                 )
+                for key, digest in payload.items():
+                    if not key.endswith("_sha256"):
+                        continue
+                    name = key.removesuffix("_sha256")
+                    named = payload.get(f"{name}_path")
+                    if named is None and name == "freeze_spec":
+                        named = (sp.parent / "FREEZE-SPEC.json").relative_to(REPO_ROOT).as_posix()
+                    self.assertIsNotNone(named, f"{rel}: {key} names no file")
+                    actual = hashlib.sha256((REPO_ROOT / named).read_bytes()).hexdigest()
+                    self.assertEqual(actual, digest, f"{rel}: {key} does not match {named}")
                 continue
             res = es.verify_status_manifest(sp, REPO_ROOT)
             self.assertTrue(res.valid, f"{res.status_path}: {res.reason_code} — {res.detail}")

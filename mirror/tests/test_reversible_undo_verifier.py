@@ -730,6 +730,7 @@ class TestReversibleUndoVerifier(unittest.TestCase):
                     "--no-external-side-effects",
                     "--os-sandbox",
                     "auto",
+                    "--allow-unsandboxed",  # CI runs on Linux, which has no Seatbelt
                     "--receipt-out",
                     str(receipt_path),
                     "--json",

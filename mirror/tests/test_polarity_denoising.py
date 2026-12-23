@@ -31,10 +31,10 @@ from mirror import (
     cli,
     wen_sitop_bridge,
 )
+from mirror.action_gate import check_action  # frozen module; mirror no longer exports it
 from mirror.mcp_server import handle_rpc_request
 from mirror import (
     analyze_exchange,
-    check_action,
     classify_numeric_spans,
     format_compact_card,
     format_reflection_text,

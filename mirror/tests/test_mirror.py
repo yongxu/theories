@@ -439,7 +439,10 @@ class CliMcpAndWebUiTests(unittest.TestCase):
                 for extra, verdict in (
                     ({}, "BEI"),
                     ({"reversible": "true"}, "BEI"),
-                    ({"reversible": True}, "DING"),
+                    # Deleting needs a confirmation even when the caller says it can be undone.
+                    ({"reversible": True}, "BEI"),
+                    ({"reversible": True, "user_confirmed": True}, "DING"),
+                    ({"reversible": "true", "user_confirmed": True}, "BEI"),
                     ({"user_confirmed": "false"}, "BEI"),
                     ({"user_confirmed": True}, "BEI"),  # irreversible needs both oracle and confirmation
                     ({"user_confirmed": True, "has_independent_oracle": True}, "DING"),

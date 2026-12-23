@@ -452,6 +452,7 @@ class TestTransportParity(unittest.TestCase):
                     "--no-external-side-effects",
                     "--os-sandbox",
                     "auto",
+                    "--allow-unsandboxed",  # CI runs on Linux, which has no Seatbelt
                     "--json",
                 ]
             )
@@ -465,6 +466,7 @@ class TestTransportParity(unittest.TestCase):
                     "undo_sh": "rm -f scratch.txt",
                     "no_external_side_effects": True,
                     "os_sandbox": "auto",
+                    "allow_unsandboxed": True,
                 },
             )
             self.assertEqual(cli_res["verdict"], "VERIFIED_REVERSIBLE")

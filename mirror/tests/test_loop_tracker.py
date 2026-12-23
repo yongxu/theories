@@ -15,13 +15,13 @@ from mirror import (
     action_gate,
     analyze_exchange,
     cards,
-    check_action,
     detectors,
     format_compact_card,
     format_reflection_text,
     loop_tracker,
     mirror_core,
 )
+from mirror.action_gate import check_action  # frozen module; mirror no longer exports it
 from mirror.loop_tracker import CoLearningSessionTracker
 from mirror.mcp_server import handle_rpc_request
 

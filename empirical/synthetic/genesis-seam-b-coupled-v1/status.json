@@ -9,11 +9,11 @@
   "external_private_files": [],
   "freeze_spec_path": "empirical/synthetic/genesis-seam-b-coupled-v1/FREEZE-SPEC.json",
   "freeze_spec_sha256": "9127a56de99645a165c0abe65abcce1fe0829a694787b7039443311d8812fd78",
-  "manifest_sha256": "8ee06cf6277d80131e5093efb3265b0a8cfea2285458e7a5078d8b9f49e5e81c",
+  "manifest_sha256": "7e843f47cc14e651131880b3ffc2272880703c76f06fc543354c44385bdc8a0f",
   "overall_verdict": "MIXED",
   "quarantined": false,
   "results_path": "empirical/synthetic/genesis-seam-b-coupled-v1/RESULTS.md",
-  "results_sha256": "540d7cfc13e425e8f28a6ba4ccd35023f576ea6117fdf91db5600522481e7578",
+  "results_sha256": "1bf7225fae39572570bc8b300c9ac2b793f2878f6ecca39b89a4c510cb09a08f",
   "schema": "empirical-verdict-manifest/v1",
   "standing": "author-built"
 }

@@ -8,9 +8,12 @@ from __future__ import annotations
 
 import ast
 import copy
+import hashlib
 import json
 from pathlib import Path
+import subprocess
 import sys
+import tempfile
 import unittest
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -21,7 +24,6 @@ from mirror.second_checker import (  # noqa: E402
     PROOF_OBJECT_DUAL_KERNEL_VERIFIED,
     STATEMENT_FIDELITY_UNREVIEWED,
     compute_receipt_digest,
-    sha256_file,
     verify_second_checker_receipt,
 )
 
@@ -68,6 +70,12 @@ def _load_bundle_strict() -> dict[str, object]:
     if not isinstance(data, dict):
         raise ValueError("Receipt bundle root must be a JSON object")
     return data
+
+
+def _source_at(commit: str, rel: str) -> bytes:
+    return subprocess.run(
+        ["git", "show", f"{commit}:{rel}"], cwd=REPO_ROOT, check=True, capture_output=True
+    ).stdout
 
 
 def _is_strict_int(val: object) -> bool:
@@ -123,20 +131,27 @@ class AlignmentBoundaryReceiptsTest(unittest.TestCase):
         self.assertEqual(summary["total_elapsed_ms"], elapsed_sum)
 
     def test_all_fifteen_receipts_strict_zero_axiom_and_digest_valid(self) -> None:
+        # An archived run: each receipt is checked against the source it was made from, at the
+        # bundle's base_commit. Whether it still covers today's source is a separate question,
+        # which sync_formal_docs.py answers in formal/INDEX.md.
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        source_root = Path(tmp.name)
         modules = self.bundle["modules"]
         for entry in modules:
             mod_name = entry["module"]
             expected_source_rel = "formal/" + "/".join(mod_name.split(".")) + ".lean"
-            disk_source = REPO_ROOT / expected_source_rel
             with self.subTest(module=mod_name):
-                self.assertTrue(disk_source.is_file(), f"Missing source file {disk_source}")
-                disk_sha = sha256_file(disk_source)
+                source = _source_at(self.bundle["base_commit"], expected_source_rel)
+                (source_root / expected_source_rel).parent.mkdir(parents=True, exist_ok=True)
+                (source_root / expected_source_rel).write_bytes(source)
+                source_sha = hashlib.sha256(source).hexdigest()
 
                 self.assertEqual(entry["status"], PROOF_OBJECT_DUAL_KERNEL_VERIFIED)
                 self.assertIs(entry["verification_valid"], True)
                 self.assertEqual(entry["verification_error_code"], "OK")
                 self.assertEqual(entry["source_path"], expected_source_rel)
-                self.assertEqual(entry["source_sha256"], disk_sha)
+                self.assertEqual(entry["source_sha256"], source_sha)
                 self.assertIsNone(entry["target_declaration"])
                 self.assertIsNone(entry["target_statement_info"])
                 self.assertTrue(_is_strict_int(entry["elapsed_ms"]))
@@ -149,7 +164,7 @@ class AlignmentBoundaryReceiptsTest(unittest.TestCase):
                 self.assertEqual(receipt["exporter"], "lean4export")
                 self.assertEqual(receipt["target"], mod_name)
                 self.assertEqual(receipt["source_path"], expected_source_rel)
-                self.assertEqual(receipt["source_sha256"], disk_sha)
+                self.assertEqual(receipt["source_sha256"], source_sha)
                 self.assertEqual(receipt["permitted_axioms"], [])
                 self.assertEqual(receipt["axioms_observed"], [])
                 self.assertEqual(receipt["sorry_count"], 0)
@@ -168,9 +183,9 @@ class AlignmentBoundaryReceiptsTest(unittest.TestCase):
 
                 ver = verify_second_checker_receipt(
                     receipt,
-                    repo_root=REPO_ROOT,
+                    repo_root=source_root,
                     expected_target=mod_name,
-                    expected_source_sha256=disk_sha,
+                    expected_source_sha256=source_sha,
                     require_zero_axioms=True,
                 )
                 self.assertTrue(ver.valid, ver.note)

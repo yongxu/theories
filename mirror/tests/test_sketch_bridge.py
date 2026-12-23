@@ -30,13 +30,13 @@ from mirror import (
     SketchProposal,
     analyze_action_footprint,
     analyze_exchange,
-    check_action,
     evaluate_mechanism_compatibility,
     extract_clause_footprint,
     has_unnegated_destructive_footprint,
     is_negated_quoted_mention,
     verify_sketch_proposals,
 )
+from mirror.action_gate import check_action  # frozen module; mirror no longer exports it
 from mirror.mcp_server import handle_rpc_request
 
 
