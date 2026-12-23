@@ -20,6 +20,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2  # check_headers.py compares its list with the previous commit
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
@@ -27,7 +29,9 @@ jobs:
         env:
           EXACT_LEAN: "0"
           PYTHONDONTWRITEBYTECODE: "1"
-        run: python3 -B -O formal/scripts/check_architecture.py
+        run: |
+          python3 -B -O formal/scripts/check_architecture.py
+          python3 -B -O formal/scripts/test_check_headers.py
       - name: Check formal/INDEX.md & front-door auto-count SSOT sync
         env:
           EXACT_LEAN: "0"

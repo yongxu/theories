@@ -5,7 +5,7 @@
 
 [中文](KERNEL.zh.md) · [Home](../README.md) · [Panorama](README.md) · **Formal Kernel** · [Formal Spine Map](../formal/README.md) · [Auto Module Index](../formal/INDEX.md) · [Alignment Ledger](LOOP.md) · [History](../history/README.md) · [Tests](../empirical/TESTS.md)
 
-> This is a self-contained, 10-chapter mathematical monograph along a Lean 4–verified **conditional** formal spine: starting from a single pool's water gauge, it moves through fixed points, the canonical morphism bus, belief filtering and deadlines, cross-scale recursive closure, multi-agent gluing obstructions, the exact–approximate–stochastic morphism tower, and open revision as conservative extension, then finishes with alignment instantiations, classical mathematical counterparts, and honest boundaries. It is **not** a theory of everything and does **not** claim to solve real-world alignment; every theorem holds only under explicitly stated premises whose fit to reality must be checked independently (`验 ⊭`, `独 ⊭`). See the [module and axiom index](../formal/INDEX.md) and [build instructions](../formal/README.md).
+> This is a self-contained, 10-chapter mathematical monograph along a Lean 4–verified **conditional** formal spine: starting from a single pool's water gauge, it moves through fixed points, the one operator and what a choice adds to it, the maps that carry its regions back from one system to another, belief filtering and deadlines, cross-scale recursive closure, multi-agent gluing obstructions, the exact–approximate–stochastic morphism tower, and open revision as conservative extension, then finishes with alignment instantiations, classical mathematical counterparts, and honest boundaries. It is **not** a theory of everything and does **not** claim to solve real-world alignment; every theorem holds only under explicitly stated premises whose fit to reality must be checked independently (`验 ⊭`, `独 ⊭`). See the [module and axiom index](../formal/INDEX.md) and [build instructions](../formal/README.md).
 
 ---
 
@@ -72,7 +72,7 @@ To prove the pool stays wet, you need not list every tomorrow. Find a region con
 - Setting `F K x = G x ∧ Box R K x` (where `R` forgets action labels), `gfpStepViability` and `kernelIffGfp` yield `ViabilityKernel P G`: every finite trace, including the empty trace, ends inside `G`. Dead states may satisfy it; to require progress, fold `CanStep` into the guard as in Chapter 1.
 - If `g T` lies in `Lfp (Box R)`, [`lfpBoxNonrecurrent`](../formal/Dao/Core/Kernel/Fixpoint.lean) rules out recurrence where for every `N ≥ T`, `g N` reaches some later term along `R` (even under double negation of each existence claim). Applying this to consumption requires specifying what counts as a decrease ([Chapter 6](#ch6-larger-units)).
 
-**One closure operator: `BestSound`.** Given a relation `R` to preserve and an allowed region `T`, [`BestSound R T`](../formal/Dao/Core/Kernel/Fixpoint.lean) is the largest region inside `T` closed under `R`. Six central objects are instances:
+**One closure operator: `BestSound`.** Given a relation `R` to preserve and an allowed region `T`, [`BestSound R T`](../formal/Dao/Core/Kernel/Fixpoint.lean) is the largest region inside `T` closed under `R`. Six central objects are instances. The four that concern one unit are a single theorem, `oneOperator`, in [Chapter 4](#ch4-one-operator):
 
 | Relation preserved | Allowed region | Result |
 |---|---|---|
@@ -85,12 +85,44 @@ To prove the pool stays wet, you need not list every tomorrow. Find a region con
 
 The last row treats a pair of states as one point: `sameIffBestSound` reduces agreement after every finite continuation to maintaining current agreement under synchronous steps. In [vote handoff](../formal/Dao/Alignment/Governance/VoteHandoff.lean), receiving one vote from A or B leaves the tally below two; adding B's vote reaches the threshold in one history and duplicates a vote in the other.
 
-**Axiom and isolation checks.** The [driver](../formal/Dao/Test/Axioms.lean) calls the [shared audit](../formal/Dao/Test/Audit.lean) by module of origin. The strict tiers in [layers.toml](../formal/layers.toml) require an empty axiom set `#[]`, with no exemption for generated `.injEq` declarations. The [isolated build](../formal/core-isolated/lakefile.toml) separately verifies zero Mathlib dependency. Second-kernel `nanoda_bin` receipts — [v1](../empirical/mirror/nanoda-receipts-v1/README.md) (`10/10`, `41,449` checked decls), [v2](../empirical/mirror/nanoda-receipts-v2/README.md) (`15/15`, `8,771` decls, `perm=[]`; `24` unique Dao modules across v1+v2), [v3](../empirical/mirror/nanoda-receipts-v3/README.md) (five more core modules, bound to everything they import; the rest of the strict tier has not been run), and the separate [Wen/`GeneralCorpus` fourth-kernel receipt](../wen/bridges/general/nanoda_fourth_kernel_receipt.json) (`4/4`, `16,991` checked decls; `GeneralCorpus` covers `12,934/25,176` owned decls in `wencone_theorem_roots` mode) — verify proof-object soundness only for the listed modules and snapshots; human readers still must verify that the formal statement asks the intended question.
+**Axiom and isolation checks.** The [driver](../formal/Dao/Test/Axioms.lean) calls the [shared audit](../formal/Dao/Test/Audit.lean) by module of origin. The strict tiers in [layers.toml](../formal/layers.toml) require an empty axiom set `#[]`, with no exemption for generated `.injEq` declarations. The [isolated build](../formal/core-isolated/lakefile.toml) separately verifies zero Mathlib dependency. Second-kernel `nanoda_bin` receipts — [v1](../empirical/mirror/nanoda-receipts-v1/README.md) (`10/10`, `41,449` checked decls), [v2](../empirical/mirror/nanoda-receipts-v2/README.md) (`15/15`, `8,771` decls, `perm=[]`; `24` unique Dao modules across v1+v2), [v3](../empirical/mirror/nanoda-receipts-v3/README.md) (the strict tier module by module, each bound to everything it imports; see the [index](../formal/INDEX.md#summary) for present coverage), and the separate [Wen/`GeneralCorpus` fourth-kernel receipt](../wen/bridges/general/nanoda_fourth_kernel_receipt.json) (`4/4`, `16,991` checked decls; `GeneralCorpus` covers `12,934/25,176` owned decls in `wencone_theorem_roots` mode) — verify proof-object soundness only for the listed modules and snapshots; human readers still must verify that the formal statement asks the intended question.
 
 ---
 
 <a id="ch4-one-operator"></a>
-## 4. The Canonical Morphism Bus
+## 4. One Operator
+
+A unit is a process, a window, and a guard. Four of the questions one can ask of it are one question: **within the guard, what is the largest region closed under a given relation?** [`oneOperator`](../formal/Dao/Core/Kernel/OneOperator.lean) states them as a single theorem.
+
+- Take "one step": where does the guard last? This gives `ViabilityKernel`.
+- Take "same reading", inside that region: where can a reader tell that it lasts? This gives `KnowsAlways`.
+- Take both: where does the guard last through any mix of steps and swaps between states that look the same? This gives `JointKernel`. It asks more than being able to tell at every later step ([Chapter 5](#ch5-knowing-keeping-acting)).
+- Take both, among the states that can still step: this gives the `body` of the unit.
+
+The four differ in general. In the pool of [Chapter 1](#ch1-one-unit), `lull` never runs dry, yet it reads like `ebb`, which can. Someone watching the gauge cannot tell, so lasting is not knowing. `sixSeparates` separates knowing from `JointKernel`. A state that keeps the guard and cannot step may lie in `JointKernel`, and never in the `body`.
+
+<a id="with-a-choice"></a>
+**What if someone chooses?** Nobody chooses in those four questions: the guard must hold whatever action is taken. Now let someone who sees only the present reading pick the action, and let the world pick the outcome. [`CanKeep`](../formal/Dao/Core/Kernel/OneOperator.lean) is the largest region where the reading is always enough to choose safely. At each reading met in the region, the guard must hold at every state with that reading, and one and the same action must be available at all of them, with every outcome staying in the region. "Always" therefore covers whatever any look-alike might do next, not only the path actually taken. This is again a greatest fixed point, with "there is an action" added to each step.
+
+Merge all actions into one and nothing is left to choose. [`bodyIffNoChoice`](../formal/Dao/Core/Kernel/OneOperator.lean) proves that `CanKeep` is then exactly the `body`. The body is the same question asked where there is no choice.
+
+Four small examples show where the notions come apart:
+
+| Example | What it shows |
+|---|---|
+| `choiceMatters` | One action keeps the guard and the other loses it. A chooser can keep it from a state outside the `body` |
+| `seeingMatters` | Two places each have a safe action, but opposite ones. Someone who cannot tell the places apart cannot tell which one is safe |
+| `keptWithoutKnowing` | In the first of those places, someone who always repeats the right action does keep the guard. The reading still does not show that it is right, so the place is outside `CanKeep` |
+| `safeWithoutChoice` | Every move is safe, yet two states with the same reading share no available action. Both are in the `body`, and neither is in `CanKeep`: no single action can be relied on |
+
+The last example is why passing from the `body` to a choice needs a premise: for each reading that occurs in the body, one and the same action must be available at every state with that reading. That premise is exact (`bodyInCanKeepIff`).
+
+**What this operator does not say.** It does not say that the guard is lost outside `CanKeep`; `keptWithoutKnowing` is a case where it is not. The chooser here has no memory and acts on the present reading alone. Someone who remembers may do better; see belief filtering in [Chapter 5](#ch5-knowing-keeping-acting). `CanKeep` says that a good action exists and does not say how to find it. Whether several units make one ([Chapter 6](#ch6-larger-units)) and whether a vocabulary can be complete ([Chapter 5](#ch5-knowing-keeping-acting)) are not instances of it. They have premises of their own.
+
+<a id="morphism-bus"></a>
+### Maps that carry a region back from one system to another
+
+A `DynHom` maps one system into another so that a state is safe in the first whenever its image is safe in the second.
 
 Previously, processes, units, belief filtering, carrier expansions, modular interventions, and several notions of reachability lived in separate interfaces. [`UnifiedDynamicsBus`](../formal/Dao/Core/Structure/UnifiedDynamicsBus.lean) and the strict zero-axiom [`SpineBus`](../formal/Dao/Core/Structure/SpineBus.lean) connect processes, units, belief filtering, carrier expansions, and modular interventions through `DynSys`/`DynHom`. The connection is partial: write isolation, fiber lifting, and most of the reachability equivalences below are stated outside `DynSys`, and no theorem here transfers write isolation along a `DynHom`.
 
@@ -273,9 +305,12 @@ The contribution here is constructive zero-axiom organization (`#[]` in the core
 |---|---|
 | `DynSys`, `DynHom`, `withJumps`, `Continuation.Same` | Coalgebra and bisimulation / observational refinement |
 | `ExactHorizon`, `realizedQuotientExistsIff`, `StochDynHom 0` | Kemeny–Snell Markov-kernel lumpability and exact quotients |
-| `ViabilityKernel`, `JointKernel`, `Triple.body`, `BestSound` | Aubin viability kernels and Tarski greatest fixed points |
+| `BestSound`, `Gfp` | Tarski greatest fixed points |
+| `ViabilityKernel`, `JointKernel`, `Triple.body` | Invariance kernels: **every** trajectory stays in the guard. For the last two a trajectory may also jump between states with the same reading, and for the body the guard includes being able to step. Despite its name, the first is not Aubin's viability kernel |
+| `CanKeep` when the reading separates all states (`canKeepSeeingAll`); `CompatCore.Viable` | The robust, or guaranteed, viability kernel: at each step some action exists **all** of whose outcomes stay in the kernel. With one outcome per action this is Aubin's viability kernel. With several, Aubin's kernel asks only that **some** successor stay, as `CompatCore.Avoidable` does |
+| `CanKeep` in general | A safety game played on readings, where an action is allowed only if every state with that reading can take it. Winning it is enough to win the safety game under partial observation, and not necessary |
 | `acyclicOverlapGlues`, `cycleGluesIffHolonomyFixpoint`, `HorizonAtlas` | Freuder (1982) tree-structured CSP and Čech 0-cochains / discrete holonomy |
-| `InformationGap`, `zeroErrorDominanceEquiv`, `asymmetricVisibilityIntersectionWitness` | Blackwell (1953) comparison (deterministic zero-error analogue here) and Witsenhausen (1976) confusability graphs / non-classical information patterns |
+| `InformationGap`, `zeroErrorDominanceEquiv`, `asymmetricVisibilityIntersectionWitness` | Blackwell (1953) comparison (`zeroErrorDominanceEquiv` is a deterministic zero-error analogue; `InformationGap` is probabilistic; the finite theorem itself is `Blackwell.dominatesIff`) and Witsenhausen (1976) confusability graphs / non-classical information patterns |
 | `StochDynHom.comp`, `StochChain.fold`, `tvDistDpi` | Dobrushin contraction and total-variation data processing (TV DPI) |
 | `Openness.claimsGap`, `SelfReferenceBoundary.noTotalSelfTruthPredicate` | Cantor / Lawvere / Tarski diagonalization |
 | `ocapNoPullProcess`, `AirGapCut`, `ModularWriteIsolated` | Object-capability noninterference, taint monotonicity, and directed cutsets |

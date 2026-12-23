@@ -1,0 +1,35 @@
+[
+ {
+  "old_rule": 0,
+  "common_course": 2045464,
+  "common_course_but_no_present_rule": 4102,
+  "eligible": 3112960,
+  "free_one": 239634,
+  "needs": 1067496,
+  "needs_and_failing_run_leaves_old_path": 301910,
+  "of_these_no_free_rescue": 52280,
+  "one_unvarying_doing": 1426672
+ },
+ {
+  "old_rule": 1,
+  "common_course": 2300080,
+  "common_course_but_no_present_rule": 4540,
+  "eligible": 3112960,
+  "free_one": 71380,
+  "needs": 812880,
+  "needs_and_failing_run_leaves_old_path": 117486,
+  "of_these_no_free_rescue": 46106,
+  "one_unvarying_doing": 2009020
+ },
+ {
+  "old_rule": 2,
+  "common_course": 2236434,
+  "common_course_but_no_present_rule": 5316,
+  "eligible": 3112960,
+  "free_one": 91947,
+  "needs": 876526,
+  "needs_and_failing_run_leaves_old_path": 151026,
+  "of_these_no_free_rescue": 49193,
+  "one_unvarying_doing": 1808736
+ }
+]

@@ -13,6 +13,7 @@ import Dao.Core.Communication.CrossModelResourceControl
 import Dao.Core.Communication.Completion
 import Dao.Core.Communication.ProjectionAudit
 import Dao.Core.Communication.SignalDecoderDuality
+import Dao.Core.Communication.SignalOrigin
 import Dao.Core.Communication.TotalCostPhaseMap
 import Dao.Core.Communication.TribalCutAlignment
 import Dao.Core.Communication.TwoSpeedCompression
@@ -48,13 +49,18 @@ import Dao.Core.Extensions.ImpermanentBecoming
 import Dao.Core.Extensions.IntersubjectiveField
 
 /-!
-# Canonical `Dao.Core` Nucleus Barrel (`0`-Axiom `Init`-Only)
+# Core
 
-Re-exports Rank 0 `Dao.Core` across its 8 sub-namespaces (`Kernel`, `Dissipation`,
-`Structure`, `Communication`, `Models`, `Number`, `WenSemantics`, `Extensions`) plus
-top-level `Dao.Core.Meta` (sole `Lean`-importing Core module).
+Everything here is proved without axioms and without Mathlib. Start with `Dao.Core.Kernel`, which
+holds the unit and the operator. `Dao.Core.Spine` adds what other results are built on. The rest
+of this file imports the extensions:
 
-Usage rule: zero `def` or `theorem` in `Dao.Core` references `Dao.Core.Meta`;
-axiom purity, `.injEq` closure, and `@[pillar]`/`@[refines]`/`@[analogous_to]`
-are verified directly by `Dao.Test.Axioms`.
+* `Structure` and `Communication`: further ways units combine, change and exchange signs;
+* `Models`: small concrete worlds that show the definitions at work;
+* `Number`: how counting, order and arithmetic arise from steps and readings;
+* `WenSemantics`: the language 文 and the metatheory of its checker;
+* `Extensions`: applications that need several of the above.
+
+`Dao.Core.Meta` provides the attributes used to index theorems. It is the only Core module that
+imports `Lean`, and `Dao.Test.Axioms` checks that no other declaration depends on it.
 -/
