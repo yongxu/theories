@@ -1,17 +1,19 @@
 # 压缩、信号—解码器对偶与通信架构的涌现：形式边界、演化可达性与架构同构
 
-> **状态（2026-12-23 · Stage 1 完成，待 Stage 2 Lean 实编核验）：** 整合分支 `feat/signal-channel-emergence-1223`（基线 `main` = `8178c35bf459e5c4290abc46737fcad1bbb22b0c`；审计后模拟器提交 `e77ae36b19` + `63b5fa0f3b`；预注册冻结提交 `7b2ea59e54d6b210a53fae686801c994b2159995`，`FREEZE-SPEC.json` SHA-256 = `1a9483642c573602a6732edc0dce416cb41814be733b4183d70eb1364edde95d`；单次结果提交 `50e0ffb7c7b05c23b5a1cca42059433006fd0828`）。
-> **标签说明：** `[Model-Proved 0-ax]` = Lean 4 严格零公理目标（`#[]`，**Stage 2 待实编核验**）；`[Model-Proved Mathlib]` = 标准三公理 `[propext, Classical.choice, Quot.sound]` 且零 `sorryAx`（**Stage 2 待实编核验**）；`[Author-Built Synthetic]` = 作者自建纯标准库合成模拟（**不构成**外部生物学、演化或硅片现实的实证验证）；`[FACT]` = 已确立生物物理/体系结构常识或文献摘要；`[MEMORY-UNVERIFIED]` = 依赖模型记忆、进入定稿前须回查原始论文的文献细节；`[OPEN]` = 尚未解决的经验/理论问题。
+> **状态（2026-12-23 · Stage 1 + Stage 2 完成）：** 整合分支 `feat/signal-channel-emergence-1223`（基线 `main` = `8178c35bf459e5c4290abc46737fcad1bbb22b0c`；审计后模拟器提交 `467f75d341`/`7ff444e500` ← `e77ae36b19`/`63b5fa0f3b`；预注册冻结提交 `7b2ea59e54d6b210a53fae686801c994b2159995`，`FREEZE-SPEC.json` SHA-256 = `1a9483642c573602a6732edc0dce416cb41814be733b4183d70eb1364edde95d`；单次结果提交 `50e0ffb7c7b05c23b5a1cca42059433006fd0828`；Core 实编核验落地 `3c064d1d7d` ← `edbbb04143`；Analysis 实编核验落地 `4c8fc52e62` ← `4d728284c8edce7c0bdb47c85c281d53a287b571`）。
+> **标签说明：** `[Model-Proved 0-ax]` = Lean 4 严格零公理（`#[]`，全量无过滤 `Lean.collectAxioms` 核验）；`[Model-Proved Mathlib]` = 标准三公理 `[propext, Classical.choice, Quot.sound]` 且零 `sorryAx`（全量无过滤核验）；`[Author-Built Synthetic]` = 作者自建纯标准库合成模拟（**不构成**外部生物学、演化或硅片现实的实证验证）；`[FACT]` = 已确立生物物理/体系结构常识或文献摘要；`[MEMORY-UNVERIFIED]` = 依赖模型记忆、进入定稿前须回查原始论文的文献细节；`[OPEN]` = 尚未解决的经验/理论问题。
 > **认识边界：** 有限日志永不认证一般真实世界（`验 ⊭` / `NEVER_CERTIFIED_BY_FINITE_LOGS`）；给定动力学或能量预算下的最优解不蕴含应当采用哪套价值权重、谁的损失算失败或什么是「进步」（`独 ⊭` / `NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS`）。
 
-> [!IMPORTANT]
-> **`PENDING_STAGE2_LEAN_VERIFICATION`（Stage 2 占位块 · 尚未运行 `./lakew` / `Dao.Test.Axioms`）：**
-> 本阶段按硬约束**未执行任何 Lean 编译或重型构建**。下列占位字段将于 Stage 2 串行构建核验后如实回填：
-> - `core_formal_sha`: `<PENDING_STAGE2_LEAN_VERIFICATION>`（当前待编来源：`swarm/core-formal` `#64`，`formal/Dao/Core/Communication/SignalDecoderDuality.lean`，2204 行）
-> - `variational_math_sha`: `<PENDING_STAGE2_LEAN_VERIFICATION>`（当前待编来源：`swarm/variational-math` `#65`，`formal/Dao/Analysis/Decision/SignalStructureVariational.lean`，2004 行）
-> - `lakew_build_exit_status`: `<PENDING_STAGE2_LEAN_VERIFICATION>`
-> - `dao_test_axioms_sweep_count`: `<PENDING_STAGE2_LEAN_VERIFICATION>`（目标：Core 模块全常量 `#[]`，Analysis 模块仅 `[propext, Classical.choice, Quot.sound]` 且零 `sorryAx`）
-> - `barrel_wiring_and_check_architecture`: `<PENDING_STAGE2_LEAN_VERIFICATION>`（`formal/Dao/Core.lean`、`formal/Dao/Analysis.lean` 接线及 `check_architecture.py` 结果）
+> [!NOTE]
+> **Stage 2 Lean 实编与公理扫描核验回填（已完成 · 字节级一致落地）：**
+> 两座扩展模块已以字节级一致方式落入 `feat/signal-channel-emergence-1223` 并接入桶文件（`formal/Dao/Core.lean`、`formal/Dao/Analysis.lean`）与自动同步索引（`sync_formal_docs.py --write`），未修改 `formal/layers.toml`、`formal/Dao/Core/Spine.lean`、`docs/LOOP.md` 或任何既有冻结清单：
+> - **`core_formal_sha`**: `edbbb04143`（`swarm/core-formal` → 本分支 `3c064d1d7d`；`formal/Dao/Core/Communication/SignalDecoderDuality.lean`，`2204` 行，`65` 公开声明）
+> - **`core_lakew_build_exit_status`**: `0`（`cd formal/core-isolated && ../lakew build Dao.Core.Communication.SignalDecoderDuality`，`Build completed successfully (15 jobs).`，`18s`，0 error）
+> - **`core_axiom_sweep`**: `CHECKED_DECLS_ALL=362`, `NON_EMPTY_AXIOMS=0`（全量无过滤 `Lean.collectAxioms`，严格 `#[]`：零 `propext`/`Classical.choice`/`Quot.sound`/`funext`/`sorryAx`/`Lean.ofReduceBool`）
+> - **`variational_math_sha`**: `4d728284c8edce7c0bdb47c85c281d53a287b571`（`swarm/variational-math` → 本分支 `4c8fc52e62`；`formal/Dao/Analysis/Decision/SignalStructureVariational.lean`，`2061` 行，`71` 公开类声明）
+> - **`variational_lakew_build_exit_status`**: `0`（`cd formal && ./lakew build Dao.Analysis.Decision.SignalStructureVariational`，`Build completed successfully (3341 jobs).`，`110s`，0 error；根因修复：以 `abbrev SeqPath Z n := Fin n → Z` 替换递归 `instance instFintypeSeqPath` 消除类型类循环）
+> - **`variational_axiom_sweep`**: `CHECKED_DECLS_ALL=180`, `PUBLIC_LIKE_DECLS=71`, `USED_AXIOMS=[Quot.sound, Classical.choice, propext]`, `DISALLOWED_COUNT=0`（零 `sorryAx`、零 `Lean.ofReduceBool`、零 `ANALYSIS_FORBIDDEN_DOMAIN_TERMS` 原始行命中）
+> - **`barrel_wiring_and_check_architecture`**: 已接入 `formal/Dao/Core.lean` 与 `formal/Dao/Analysis.lean`，并运行 `sync_formal_docs.py --write` 与 `check_architecture.py`；**未在本机运行**全量 `./lakew build` / `./lakew test` / `Dao.Test.Axioms` 全仓门禁（按本机验证规模约定留待服务器发布前跑）。
 
 ---
 
@@ -50,11 +52,11 @@
 
 ---
 
-## 二、形式化定理地图与诚实适用边界（待 Stage 2 实编核验）
+## 二、形式化定理地图与诚实适用边界（Stage 2 已单模块实编核验）
 
-> **说明：** 以下两座扩展模块已按 `formal/layers.toml` 的 `extension` 规则完成 Phase 3 缺陷修复（`#64`、`#65`），但本阶段未执行 `./lakew`；所有定理状态均标为 **`PENDING_STAGE2_LEAN_VERIFICATION`**，且未修改 `Dao.Core.Spine`、`layers.toml` 或 `Axioms.lean`。
+> **说明：** 以下两座扩展模块已按 `formal/layers.toml` 的 `extension` 规则完成 Phase 3 缺陷修复（`#64`、`#65`）并在各自隔离工作树通过单模块 `./lakew build` 与全量无过滤 `Lean.collectAxioms` 扫描（`#73`、`#84`），以字节级一致方式落入本分支并接入桶文件；未修改 `Dao.Core.Spine`、`layers.toml` 或 `Axioms.lean`。全量 `./lakew test` / `Dao.Test.Axioms` 全仓门禁留待服务器发布前运行。
 
-### 2.1 Core 模块：`SignalDecoderDuality.lean`（目标 `#[]`，`#64`）
+### 2.1 Core 模块：[SignalDecoderDuality.lean](../../formal/Dao/Core/Communication/SignalDecoderDuality.lean)（`#[]` 零公理，`362/362`，`#73`）
 
 | 主题 | 代表定理/构造 | 数学含义 | 诚实边界与收紧记录 |
 | --- | --- | --- | --- |
@@ -64,12 +66,12 @@
 | 共享总线串扰 vs 空间隔离复用 | `broadcastModularSystem`、`broadcastReuseBreaksModularIsolation`；`localIsolatedSystem`、`localIsolatedMultiStepIsolated`、`wireVecOfList`、`spatialIsolationReusesTinyAlphabet` | 共享总线中两接收端均读取同一信号 `sys false s.1`，证明无法在单步输出 $(a, b)$（$a \neq b$）；空间隔离版本直接绑到 `Fin n` 载体与严格局部函数 `sys i (s i)`，证明跨所有步数 $t : \mathbb N$ 的多步写隔离，并用 2 符号 `[false, true]` 一步实现全部 $2^n$ 个联合策略 | P0-2 / P1-1 修复前曾存在「硬编码相邻位翻转」和「载体 `Idx` 与 `n` 脱钩」缺陷，现已修正（待实编核验） |
 | 非单调可行前沿与失败壁 | `archLive`、`stageTransitionExpandsViableFrontier`、`crossedFrontierConcreteWitness`、`wiringUpkeepStarvesLeanNiche`、`specializedWireSeveringWall` | 以「储备存活 **且** `t0 + latency < deadline`」定义联合存活 `archLive`，给出具体非空见证（`archBroadcast = ⟨2,0,10,1,0⟩`, `archWired = ⟨2,4,1,5,0⟩`, `envLean = ⟨2,1,20⟩`, `envComplex = ⟨6,1,5⟩`）反驳任何总标量排序；`wiringUpkeepStarvesLeanNiche` 给出贫瘠生态位有限步饿死；`specializedWireSeveringWall` 直接从图断开 `¬ WriteReach G' (i,false) (i,true)` 导出 `FiberSplit` 与 `Response.conflict` | P0-1 修复前仅用储备函数导致 `cost(a)` 总序存在、交叉前提为空（触发 `DE-03/DE-06`）；P1-3 修复前常量读出未绑定到断边。现已绑定（待实编核验）；且成本关系本身仍是显式前提，非从微结构导出 |
 
-### 2.2 Analysis 模块：`SignalStructureVariational.lean`（目标 Mathlib 三公理、`#65`）
+### 2.2 Analysis 模块：[SignalStructureVariational.lean](../../formal/Dao/Analysis/Decision/SignalStructureVariational.lean)（Mathlib 三公理，`180/180`，`#84`）
 
 | 主题 | 代表定理/构造 | 数学含义 | 诚实边界与适用范围 |
 | --- | --- | --- | --- |
 | 分裂阈值与自由能桥 | `splitFreeEnergy`、`splitFreeEnergySubEqSplitLoss`、`splitPaysIff`、`overheadBlocksSmallSplits` | 把对称分裂损失 `splitLoss` 直接等同于软分配自由能差 $F(+\varepsilon, -\varepsilon) - F(0)$；证明 $(\exists \varepsilon,\, \mathrm{splitLoss}(\varepsilon) < \mathrm{splitLoss}(0)) \iff 2\beta \operatorname{Var} > 1$；证明任何固定开销 $c_0 > 0$ 都会阻断所有小幅分裂（并配大幅分裂反例） | 仅刻画固定一维坐标上的对称分裂；**未解释新感官坐标本身从何而来** |
-| 信息账本与固定参考错配 | `readerLossSplit`、`embeddedBound`、`independentDecoderBound`、`oneTimePadCountermodel`、`averageMisreadingConservation`、`fixedRefMismatchLaw`、`fixedRefGibbsGap`、`fixedRefPotentialGapBound`、`amortizedTaskFamilyRateSplit` | 把损失拆成 $H(Z)-I(Z;D)-I(Z;M\mid D)+\mathrm{misread}$；证明单次贝叶斯混合物下的平均误读等于 $I(\Theta; Z^n)$；用 `RateDistortion.rateSplit` 刻画固定参考错配与三项摊销 | **重要 `Real.log 0 = 0` 作用域说明：** `readerLossSplit`、`amortizedTaskFamilyRateSplit`、`xorCoupledObj` 在数学库的总化对数下作为代数恒等式成立，但解释为真实期望对数损失/KL 时必须满足显式绝对连续性（支持集）假设。`averageMisreadingConservation` 仅陈述贝叶斯预测遗憾与互信息相等，不越界宣称一般「结构 vs 惊讶」优化律 |
+| 信息账本与固定参考错配 | `readerLossSplit`、`embeddedBound`、`independentDecoderBound`、`oneTimePadCountermodel`、`averageMisreadingConservation`、`fixedRefMismatchLaw`、`fixedRefGibbsGap`、`fixedRefPotentialGapBound`、`amortizedTaskFamilyRateSplit` | 把损失拆成 $H(Z)-I(Z;D)-I(Z;M\mid D)+\mathrm{misread}$；证明单次贝叶斯混合物下的平均误读等于 $I(\Theta; Z^n)$（`abbrev SeqPath Z n := Fin n → Z`）；用 `RateDistortion.rateSplit` 刻画固定参考错配与三项摊销 | **重要 `Real.log 0 = 0` 作用域说明：** `readerLossSplit`、`amortizedTaskFamilyRateSplit`、`xorCoupledObj` 在数学库的总化对数下作为代数恒等式成立，但解释为真实期望对数损失/KL 时必须满足显式绝对连续性（支持集）假设。`averageMisreadingConservation` 仅陈述贝叶斯预测遗憾与互信息相等，不越界宣称一般「结构 vs 惊讶」优化律 |
 | 无用自洽均衡（XOR 反例） | `xorReaderAdmissible`、`xorCoupledObj`、`xorUselessEquilibrium` | 独立均匀 $W, \Theta$、$T = W \oplus \Theta$：双方输出均匀噪声 + 预测 $1/2$ 构成**逐坐标最优**均衡（$J = 1$ bit），但协同解为 $J = \lambda + \gamma$（$\lambda+\gamma<1$ 时严格更优） | 已按 P1 意见统一 `xorReaderAdmissible`（逐记录 `AbsCont`）域，消除「单边全支持 vs 协同狄拉克」的不对称比较 |
 | 扩散 vs 定向传播与死线窗 | `diffTimeLtIff`、`dirTimeLtIff`、`deadlineWindowClassificationLt`、`diffVsDirTrichotomy` | 给出 $L^2/D$ 与 $L/v + \tau_0$ 的精确交叉长度与四类死线窗口分类 | 严格使用 `<` 以对齐 Core `CutAt` 与 Python 模拟器（保留闭窗口版本并显式区分） |
 | 通道分裂容量上限（`#33` 精确限定） | `splitCap`、`marginalRate`、`netSplitCap`、`netSplitCapUniqueOpt`、`netSplitCapOptCeilingBounds`、`netSplitCapOptAntiCw` | 对 $d > 0$ 个**共享总功率 $P$ 的独立单位带宽并行信道**（每带噪声 $N_0$），容量 $(d/2)\log(1 + P/(dN_0))$ 严格凹增并趋于宽带上限 $P/(2N_0)$；只要存在每信道维护费 $c_w > 0$，存在唯一有限最优值 $d^* > 0$，且 $d^*$ 随 $c_w$ 严格递减 | **`#33` 单位带宽限定：** 若只是切分*固定总带宽 $W$*，$W \log_2(1 + P/(N_0 W))$ 严格守恒，**不存在**递减收益！此外 $d^* : \mathbb R$ 为连续松弛，可能 $< 1$，不能直接等同于整数 FDM 频带数 |
@@ -234,4 +236,4 @@
 2. **仍敞开的核心缺口：**
    - **新坐标生成仍未解：** `splitPaysIff` 假设编码器已有可分裂的连续坐标空间；新感官维度与新概念最初从何生成仍属 `[OPEN]`（对齐 `Q14` 正半边）。
    - **外部真实数据检验仍缺位：** 本次实验全部是 `author-built-synthetic`（`external_empirical_validation = false`）。真正面向外部的检验方向包括：预注册需求测度后分析 *C. elegans* 多层连接组（单胺容积层 vs 有线突触层的目标需求共享度），以及用独立外部 NoC 模拟器（如 BookSim 2）复核硬件反转边界。
-   - **Stage 2 Lean 实编核验尚待完成：** 在外部重负载释放后，须对 `SignalDecoderDuality.lean` 与 `SignalStructureVariational.lean` 执行桶接线、`./lakew build`、`Dao.Test.Axioms` 全量无过滤公理扫描及 `check_architecture.py`，并回填本文顶部占位块。
+   - **Stage 2 单模块 Lean 核验已完成，全仓门禁待服务器发布前跑：** `SignalDecoderDuality.lean`（`#[]`, `362/362`）与 `SignalStructureVariational.lean`（Mathlib 3-ax, `180/180`）均已通过隔离单模块 `./lakew build`、全量无过滤 `Lean.collectAxioms` 扫描并接入桶文件；全量 `./lakew build && ./lakew test`、`Dao.Test.Axioms` 全仓门禁与 `cutover_verify.py --with-lean --with-cargo` 留待整体发布前在服务器上运行。

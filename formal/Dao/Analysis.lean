@@ -65,6 +65,7 @@ import Dao.Analysis.Decision.DelayedQuestion
 import Dao.Analysis.Decision.Blackwell
 import Dao.Analysis.Decision.ProbeControl
 import Dao.Analysis.Decision.ReadBudget
+import Dao.Analysis.Decision.SignalStructureVariational
 import Dao.Analysis.Decision.UnifiedCommunicationCost
 
 /-!
