@@ -14,7 +14,7 @@
 - Axiom tiers: `209` strict `#[]`, `0` legacy `.injEq` exempt, `88` Mathlib 3-ax, `12` quarantined strict `#[]`
 - Lifecycle tiers: `89` `spine`, `209` `extension`, `12` `quarantined`, `8` `tooling`
 - Status headers (`STATUS YYYY-MM-DD`): `10` `retracted`, `6` `narrowed`
-- External pins: `10` `nanoda-v1`, `15` `nanoda-v2`, `2` `nanoda-v3`, `19` `bridge-pinned`
+- External pins: `10` `nanoda-v1`, `15` `nanoda-v2`, `85` `nanoda-v3`, `19` `bridge-pinned`
 - Declaration-level contracts (`[[declaration_contracts]]`): `88`
 
 ## Quarantined Evidence (Tier 3)
@@ -51,26 +51,26 @@ that the header does not name one yet.
 
 | Module | Title | Main theorem | Axiom Tier | Contracts | Lifecycle | Pin Tags |
 |---|---|---|---|---|---|---|
-| [`Dao.Core.Kernel.Arithmetic`](Dao/Core/Kernel/Arithmetic.lean) | Constructive `0`-Axiom `Init`-Only Arithmetic & List Toolkit | — | 0-ax strict `#[]` | — | spine | `nanoda-v3-stale`, `bridge-pinned` |
-| [`Dao.Core.Kernel.BeliefFilter`](Dao/Core/Kernel/BeliefFilter.lean) | Choice-Free Belief Filtering, History-Lossless Criterion, Coarsest Probe & Irreversible Deadlines | — | 0-ax strict `#[]` | — | spine | `nanoda-v2`, `nanoda-v3-stale` |
-| [`Dao.Core.Kernel.Boundaries`](Dao/Core/Kernel/Boundaries.lean) | Dual Non-Entailment Boundaries | — | 0-ax strict `#[]` | 2× `spine_api` | spine | `nanoda-v1`, `nanoda-v2`, `nanoda-v3-stale`, `bridge-pinned` |
-| [`Dao.Core.Kernel.ChoiceExamples`](Dao/Core/Kernel/ChoiceExamples.lean) | Which new choices do complete examples justify? | — | 0-ax strict `#[]` | — | spine | `nanoda-v3-stale` |
-| [`Dao.Core.Kernel.CommonReading`](Dao/Core/Kernel/CommonReading.lean) | What can be read independently from either of two records? | — | 0-ax strict `#[]` | — | spine | `nanoda-v3-stale` |
-| [`Dao.Core.Kernel.Continuation`](Dao/Core/Kernel/Continuation.lean) | Which distinctions survive a change of questions or operations? | — | 0-ax strict `#[]` | 1× `spine_api` | spine | `nanoda-v1`, `nanoda-v3-stale`, `bridge-pinned` |
-| [`Dao.Core.Kernel.Expression`](Dao/Core/Kernel/Expression.lean) | When are two expressions one? | — | 0-ax strict `#[]` | — | spine | `nanoda-v3-stale` |
-| [`Dao.Core.Kernel.FiniteLog`](Dao/Core/Kernel/FiniteLog.lean) | The Finite-Log Boundary, Stated Once With Its Range | — | 0-ax strict `#[]` | 2× `spine_api` | spine | `nanoda-v2`, `nanoda-v3-stale`, `bridge-pinned` |
-| [`Dao.Core.Kernel.FiniteReading`](Dao/Core/Kernel/FiniteReading.lean) | Reading a Boolean answer from a finite list of cases | — | 0-ax strict `#[]` | — | spine | `nanoda-v3-stale` |
-| [`Dao.Core.Kernel.FiniteResponse`](Dao/Core/Kernel/FiniteResponse.lean) | Choosing one action on the evidence available | — | 0-ax strict `#[]` | 2× `spine_api` | spine | `nanoda-v3-stale` |
-| [`Dao.Core.Kernel.Fixpoint`](Dao/Core/Kernel/Fixpoint.lean) | Impredicative Fixed Points & Viability Kernels | — | 0-ax strict `#[]` | 2× `spine_api` | spine | `nanoda-v3-stale`, `bridge-pinned` |
-| [`Dao.Core.Kernel.Guarantee`](Dao/Core/Kernel/Guarantee.lean) | When can another system deliver every positive guarantee? | — | 0-ax strict `#[]` | 1× `spine_api` | spine | `nanoda-v3-stale` |
-| [`Dao.Core.Kernel.Handoff`](Dao/Core/Kernel/Handoff.lean) | Transfer on the evidence left by actual moves | — | 0-ax strict `#[]` | — | spine | `nanoda-v3-stale` |
-| [`Dao.Core.Kernel.JointKernel`](Dao/Core/Kernel/JointKernel.lean) | Kernels of a Process Read Through a Window | — | 0-ax strict `#[]` | 1× `spine_api` | spine | `nanoda-v1`, `nanoda-v3-stale`, `bridge-pinned` |
-| [`Dao.Core.Kernel.Observation`](Dao/Core/Kernel/Observation.lean) | Modal Observation, Indistinguishability Bus, Hidden-Stock Floors & Write-Graph Cuts | — | 0-ax strict `#[]` | 1× `spine_api` | spine | `nanoda-v1`, `nanoda-v3-stale`, `bridge-pinned` |
-| [`Dao.Core.Kernel.OneOperator`](Dao/Core/Kernel/OneOperator.lean) | One operator, starting from one unit | `oneOperator`, `bodyIffNoChoice` | 0-ax strict `#[]` | — | spine | — |
-| [`Dao.Core.Kernel.Openness`](Dao/Core/Kernel/Openness.lean) | Open Diagonalization, Constructive Unfolding & Non-Sealing | — | 0-ax strict `#[]` | 2× `spine_api` | spine | `nanoda-v3-stale`, `bridge-pinned` |
-| [`Dao.Core.Kernel.ResponseDiagnosis`](Dao/Core/Kernel/ResponseDiagnosis.lean) | What could change a failed decision? | — | 0-ax strict `#[]` | 5× `spine_api` | spine | `nanoda-v3-stale` |
-| [`Dao.Core.Kernel.Unfolding`](Dao/Core/Kernel/Unfolding.lean) | Processes, Traces & Projections | — | 0-ax strict `#[]` | 1× `spine_api` | spine | `nanoda-v3-stale`, `bridge-pinned` |
-| [`Dao.Core.Kernel.Unit`](Dao/Core/Kernel/Unit.lean) | A Unit as a Triple with an Inhabited Body | — | 0-ax strict `#[]` | 1× `spine_api` | spine | `nanoda-v3-stale`, `bridge-pinned` |
+| [`Dao.Core.Kernel.Arithmetic`](Dao/Core/Kernel/Arithmetic.lean) | Constructive `0`-Axiom `Init`-Only Arithmetic & List Toolkit | — | 0-ax strict `#[]` | — | spine | `nanoda-v3`, `bridge-pinned` |
+| [`Dao.Core.Kernel.BeliefFilter`](Dao/Core/Kernel/BeliefFilter.lean) | Choice-Free Belief Filtering, History-Lossless Criterion, Coarsest Probe & Irreversible Deadlines | — | 0-ax strict `#[]` | — | spine | `nanoda-v2`, `nanoda-v3` |
+| [`Dao.Core.Kernel.Boundaries`](Dao/Core/Kernel/Boundaries.lean) | Dual Non-Entailment Boundaries | — | 0-ax strict `#[]` | 2× `spine_api` | spine | `nanoda-v1`, `nanoda-v2`, `nanoda-v3`, `bridge-pinned` |
+| [`Dao.Core.Kernel.ChoiceExamples`](Dao/Core/Kernel/ChoiceExamples.lean) | Which new choices do complete examples justify? | — | 0-ax strict `#[]` | — | spine | `nanoda-v3` |
+| [`Dao.Core.Kernel.CommonReading`](Dao/Core/Kernel/CommonReading.lean) | What can be read independently from either of two records? | — | 0-ax strict `#[]` | — | spine | `nanoda-v3` |
+| [`Dao.Core.Kernel.Continuation`](Dao/Core/Kernel/Continuation.lean) | Which distinctions survive a change of questions or operations? | — | 0-ax strict `#[]` | 1× `spine_api` | spine | `nanoda-v1`, `nanoda-v3`, `bridge-pinned` |
+| [`Dao.Core.Kernel.Expression`](Dao/Core/Kernel/Expression.lean) | When are two expressions one? | — | 0-ax strict `#[]` | — | spine | `nanoda-v3` |
+| [`Dao.Core.Kernel.FiniteLog`](Dao/Core/Kernel/FiniteLog.lean) | The Finite-Log Boundary, Stated Once With Its Range | — | 0-ax strict `#[]` | 2× `spine_api` | spine | `nanoda-v2`, `nanoda-v3`, `bridge-pinned` |
+| [`Dao.Core.Kernel.FiniteReading`](Dao/Core/Kernel/FiniteReading.lean) | Reading a Boolean answer from a finite list of cases | — | 0-ax strict `#[]` | — | spine | `nanoda-v3` |
+| [`Dao.Core.Kernel.FiniteResponse`](Dao/Core/Kernel/FiniteResponse.lean) | Choosing one action on the evidence available | — | 0-ax strict `#[]` | 2× `spine_api` | spine | `nanoda-v3` |
+| [`Dao.Core.Kernel.Fixpoint`](Dao/Core/Kernel/Fixpoint.lean) | Impredicative Fixed Points & Viability Kernels | — | 0-ax strict `#[]` | 2× `spine_api` | spine | `nanoda-v3`, `bridge-pinned` |
+| [`Dao.Core.Kernel.Guarantee`](Dao/Core/Kernel/Guarantee.lean) | When can another system deliver every positive guarantee? | — | 0-ax strict `#[]` | 1× `spine_api` | spine | `nanoda-v3` |
+| [`Dao.Core.Kernel.Handoff`](Dao/Core/Kernel/Handoff.lean) | Transfer on the evidence left by actual moves | — | 0-ax strict `#[]` | — | spine | `nanoda-v3` |
+| [`Dao.Core.Kernel.JointKernel`](Dao/Core/Kernel/JointKernel.lean) | Kernels of a Process Read Through a Window | — | 0-ax strict `#[]` | 1× `spine_api` | spine | `nanoda-v1`, `nanoda-v3`, `bridge-pinned` |
+| [`Dao.Core.Kernel.Observation`](Dao/Core/Kernel/Observation.lean) | Modal Observation, Indistinguishability Bus, Hidden-Stock Floors & Write-Graph Cuts | — | 0-ax strict `#[]` | 1× `spine_api` | spine | `nanoda-v1`, `nanoda-v3`, `bridge-pinned` |
+| [`Dao.Core.Kernel.OneOperator`](Dao/Core/Kernel/OneOperator.lean) | One operator, starting from one unit | `oneOperator`, `bodyIffNoChoice` | 0-ax strict `#[]` | — | spine | `nanoda-v3` |
+| [`Dao.Core.Kernel.Openness`](Dao/Core/Kernel/Openness.lean) | Open Diagonalization, Constructive Unfolding & Non-Sealing | — | 0-ax strict `#[]` | 2× `spine_api` | spine | `nanoda-v3`, `bridge-pinned` |
+| [`Dao.Core.Kernel.ResponseDiagnosis`](Dao/Core/Kernel/ResponseDiagnosis.lean) | What could change a failed decision? | — | 0-ax strict `#[]` | 5× `spine_api` | spine | `nanoda-v3` |
+| [`Dao.Core.Kernel.Unfolding`](Dao/Core/Kernel/Unfolding.lean) | Processes, Traces & Projections | — | 0-ax strict `#[]` | 1× `spine_api` | spine | `nanoda-v3`, `bridge-pinned` |
+| [`Dao.Core.Kernel.Unit`](Dao/Core/Kernel/Unit.lean) | A Unit as a Triple with an Inhabited Body | — | 0-ax strict `#[]` | 1× `spine_api` | spine | `nanoda-v3`, `bridge-pinned` |
 
 ### R0 Core · top level
 
@@ -82,20 +82,20 @@ that the header does not name one yet.
 
 | Module | Title | Main theorem | Axiom Tier | Contracts | Lifecycle | Pin Tags |
 |---|---|---|---|---|---|---|
-| [`Dao.Core.Communication.AdaptiveSerialSync`](Dao/Core/Communication/AdaptiveSerialSync.lean) | Adaptive Multi-Turn Interactive Dialogue Sync | — | 0-ax strict `#[]` | — | spine | `nanoda-v3-stale` |
+| [`Dao.Core.Communication.AdaptiveSerialSync`](Dao/Core/Communication/AdaptiveSerialSync.lean) | Adaptive Multi-Turn Interactive Dialogue Sync | — | 0-ax strict `#[]` | — | spine | `nanoda-v3` |
 | [`Dao.Core.Communication.Completion`](Dao/Core/Communication/Completion.lean) | 水池的一周期 | — | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Core.Communication.CrossModelResourceControl`](Dao/Core/Communication/CrossModelResourceControl.lean) | Cross-Model Resource/Time Dominance & Pre-Outcome Control-Policy Transport | — | 0-ax strict `#[]` | — | extension | — |
-| [`Dao.Core.Communication.CrossModelTransfer`](Dao/Core/Communication/CrossModelTransfer.lean) | Cross-Model Claim Transfer, Lossy Face Seals & Non-Vacuous Resets | — | 0-ax strict `#[]` | — | spine | `nanoda-v3-stale` |
+| [`Dao.Core.Communication.CrossModelTransfer`](Dao/Core/Communication/CrossModelTransfer.lean) | Cross-Model Claim Transfer, Lossy Face Seals & Non-Vacuous Resets | — | 0-ax strict `#[]` | — | spine | `nanoda-v3` |
 | [`Dao.Core.Communication.LocalDependence`](Dao/Core/Communication/LocalDependence.lean) | Which independent inputs must remain distinguishable? | — | 0-ax strict `#[]` | — | spine | `nanoda-v3` |
-| [`Dao.Core.Communication.LocalRegeneration`](Dao/Core/Communication/LocalRegeneration.lean) | Local regeneration on the integer line | — | 0-ax strict `#[]` | — | spine | `nanoda-v3-stale` |
-| [`Dao.Core.Communication.NondetSerialSync`](Dao/Core/Communication/NondetSerialSync.lean) | Nondeterministic, Noisy, and Deadline-Bounded 1D Serial Sync | — | 0-ax strict `#[]` | — | spine | `nanoda-v3-stale` |
-| [`Dao.Core.Communication.OperatorGenesis`](Dao/Core/Communication/OperatorGenesis.lean) | Probes From a Given Word, Macros & Coordinate Focusing | — | 0-ax strict `#[]` | — | spine | `nanoda-v3-stale` |
-| [`Dao.Core.Communication.ProbeCycle`](Dao/Core/Communication/ProbeCycle.lean) | What does a probe leave behind? | — | 0-ax strict `#[]` | — | spine | `nanoda-v3-stale` |
+| [`Dao.Core.Communication.LocalRegeneration`](Dao/Core/Communication/LocalRegeneration.lean) | Local regeneration on the integer line | — | 0-ax strict `#[]` | — | spine | `nanoda-v3` |
+| [`Dao.Core.Communication.NondetSerialSync`](Dao/Core/Communication/NondetSerialSync.lean) | Nondeterministic, Noisy, and Deadline-Bounded 1D Serial Sync | — | 0-ax strict `#[]` | — | spine | `nanoda-v3` |
+| [`Dao.Core.Communication.OperatorGenesis`](Dao/Core/Communication/OperatorGenesis.lean) | Probes From a Given Word, Macros & Coordinate Focusing | — | 0-ax strict `#[]` | — | spine | `nanoda-v3` |
+| [`Dao.Core.Communication.ProbeCycle`](Dao/Core/Communication/ProbeCycle.lean) | What does a probe leave behind? | — | 0-ax strict `#[]` | — | spine | `nanoda-v3` |
 | [`Dao.Core.Communication.ProjectionAudit`](Dao/Core/Communication/ProjectionAudit.lean) | Dao.Core.Communication.ProjectionAudit — Dual-Projection Loss, Discourse Seams & Attribution | — | 0-ax strict `#[]` | — | extension | — |
-| [`Dao.Core.Communication.RepairEvidence`](Dao/Core/Communication/RepairEvidence.lean) | What needs to travel between two readers? | — | 0-ax strict `#[]` | — | spine | `nanoda-v3-stale` |
-| [`Dao.Core.Communication.Segments`](Dao/Core/Communication/Segments.lean) | 成：以一段已走完的底层迹为一步 | — | 0-ax strict `#[]` | — | spine | `nanoda-v3-stale` |
-| [`Dao.Core.Communication.SerialStream`](Dao/Core/Communication/SerialStream.lean) | Context-Keyed Serial Streams, Contractive Sync, and Non-Tree Crossing | — | 0-ax strict `#[]` | — | spine | `nanoda-v3-stale` |
-| [`Dao.Core.Communication.SharedSigns`](Dao/Core/Communication/SharedSigns.lean) | How does a sign become shared, and what is lost when it does? | — | 0-ax strict `#[]` | — | spine | `nanoda-v3-stale` |
+| [`Dao.Core.Communication.RepairEvidence`](Dao/Core/Communication/RepairEvidence.lean) | What needs to travel between two readers? | — | 0-ax strict `#[]` | — | spine | `nanoda-v3` |
+| [`Dao.Core.Communication.Segments`](Dao/Core/Communication/Segments.lean) | 成：以一段已走完的底层迹为一步 | — | 0-ax strict `#[]` | — | spine | `nanoda-v3` |
+| [`Dao.Core.Communication.SerialStream`](Dao/Core/Communication/SerialStream.lean) | Context-Keyed Serial Streams, Contractive Sync, and Non-Tree Crossing | — | 0-ax strict `#[]` | — | spine | `nanoda-v3` |
+| [`Dao.Core.Communication.SharedSigns`](Dao/Core/Communication/SharedSigns.lean) | How does a sign become shared, and what is lost when it does? | — | 0-ax strict `#[]` | — | spine | `nanoda-v3` |
 | [`Dao.Core.Communication.SignalDecoderDuality`](Dao/Core/Communication/SignalDecoderDuality.lean) | Signals and Decoders: Symbol Counts, Reconfiguration, Wires & Deadlines | — | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Core.Communication.SignalOrigin`](Dao/Core/Communication/SignalOrigin.lean) | How a body's own difference can come to work as a signal | `bothIff`, `firstResponsePlace`, `searchStops` | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Core.Communication.TotalCostPhaseMap`](Dao/Core/Communication/TotalCostPhaseMap.lean) | Total-Cost Phase Map for Multi-Speaker Communication | — | 0-ax strict `#[]` | — | extension | — |
@@ -106,13 +106,13 @@ that the header does not name one yet.
 
 | Module | Title | Main theorem | Axiom Tier | Contracts | Lifecycle | Pin Tags |
 |---|---|---|---|---|---|---|
-| [`Dao.Core.Dissipation.Deadlines`](Dao/Core/Dissipation/Deadlines.lean) | Competing-Clock Deadlines & Point of No Return | — | 0-ax strict `#[]` | — | spine | `nanoda-v3-stale`, `bridge-pinned` |
-| [`Dao.Core.Dissipation.MarginTransfer`](Dao/Core/Dissipation/MarginTransfer.lean) | Margin Transfer Between Two Worlds With the Same Reading | — | 0-ax strict `#[]` | — | spine | `nanoda-v3-stale` |
-| [`Dao.Core.Dissipation.OrderedScale`](Dao/Core/Dissipation/OrderedScale.lean) | Ordered Scales & Discrete Dissipative Open Systems | — | 0-ax strict `#[]` | — | spine | `nanoda-v3-stale`, `bridge-pinned` |
-| [`Dao.Core.Dissipation.QuasiMetric`](Dao/Core/Dissipation/QuasiMetric.lean) | Ordered-Scale Quasi-Metrics, DPI & Lax Simulations | — | 0-ax strict `#[]` | — | spine | `nanoda-v3-stale` |
-| [`Dao.Core.Dissipation.ReservePool`](Dao/Core/Dissipation/ReservePool.lean) | Separable Linear Gluing & Reserve Drain, Together or in Turn | — | 0-ax strict `#[]` | — | spine | `nanoda-v3-stale` |
-| [`Dao.Core.Dissipation.StorageEscape`](Dao/Core/Dissipation/StorageEscape.lean) | — | — | 0-ax strict `#[]` | — | spine | `nanoda-v3-stale` |
-| [`Dao.Core.Dissipation.TimeEnvelope`](Dao/Core/Dissipation/TimeEnvelope.lean) | 过程的逐时包络 | — | 0-ax strict `#[]` | — | spine | `nanoda-v3-stale` |
+| [`Dao.Core.Dissipation.Deadlines`](Dao/Core/Dissipation/Deadlines.lean) | Competing-Clock Deadlines & Point of No Return | — | 0-ax strict `#[]` | — | spine | `nanoda-v3`, `bridge-pinned` |
+| [`Dao.Core.Dissipation.MarginTransfer`](Dao/Core/Dissipation/MarginTransfer.lean) | Margin Transfer Between Two Worlds With the Same Reading | — | 0-ax strict `#[]` | — | spine | `nanoda-v3` |
+| [`Dao.Core.Dissipation.OrderedScale`](Dao/Core/Dissipation/OrderedScale.lean) | Ordered Scales & Discrete Dissipative Open Systems | — | 0-ax strict `#[]` | — | spine | `nanoda-v3`, `bridge-pinned` |
+| [`Dao.Core.Dissipation.QuasiMetric`](Dao/Core/Dissipation/QuasiMetric.lean) | Ordered-Scale Quasi-Metrics, DPI & Lax Simulations | — | 0-ax strict `#[]` | — | spine | `nanoda-v3` |
+| [`Dao.Core.Dissipation.ReservePool`](Dao/Core/Dissipation/ReservePool.lean) | Separable Linear Gluing & Reserve Drain, Together or in Turn | — | 0-ax strict `#[]` | — | spine | `nanoda-v3` |
+| [`Dao.Core.Dissipation.StorageEscape`](Dao/Core/Dissipation/StorageEscape.lean) | — | — | 0-ax strict `#[]` | — | spine | `nanoda-v3` |
+| [`Dao.Core.Dissipation.TimeEnvelope`](Dao/Core/Dissipation/TimeEnvelope.lean) | 过程的逐时包络 | — | 0-ax strict `#[]` | — | spine | `nanoda-v3` |
 
 ### R0 Core · Extensions
 
@@ -152,34 +152,34 @@ that the header does not name one yet.
 | Module | Title | Main theorem | Axiom Tier | Contracts | Lifecycle | Pin Tags |
 |---|---|---|---|---|---|---|
 | [`Dao.Core.Structure.Carrier`](Dao/Core/Structure/Carrier.lean) | Carriers, strata and strict quotation | — | 0-ax strict `#[]` | — | spine | `nanoda-v3`, `bridge-pinned` |
-| [`Dao.Core.Structure.CausalCompression`](Dao/Core/Structure/CausalCompression.lean) | Causal Compression, Minimal Quotients & Open Codebook Limits | — | 0-ax strict `#[]` | — | spine | `nanoda-v3-stale`, `bridge-pinned` |
+| [`Dao.Core.Structure.CausalCompression`](Dao/Core/Structure/CausalCompression.lean) | Causal Compression, Minimal Quotients & Open Codebook Limits | — | 0-ax strict `#[]` | — | spine | `nanoda-v3`, `bridge-pinned` |
 | [`Dao.Core.Structure.CausalPoset`](Dao/Core/Structure/CausalPoset.lean) | Async Causal Event Nets (`先`/`隔`) & Simultaneous Feedback (`互饲`) | — | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Core.Structure.ChoiceAfterExtension`](Dao/Core/Structure/ChoiceAfterExtension.lean) | After a system is extended, is the reading still enough to choose by? | `keptAfterExtension`, `keptWhateverIsAddedIff`, `lookalikeTakesTheChoice` | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Core.Structure.ChoiceScope`](Dao/Core/Structure/ChoiceScope.lean) | Which distinctions can be dropped at a handoff? | — | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Core.Structure.CoupledEndogenousRevision`](Dao/Core/Structure/CoupledEndogenousRevision.lean) | Coupled Endogenous Revision | — | 0-ax strict `#[]` | — | extension | — |
-| [`Dao.Core.Structure.CoupledWeb`](Dao/Core/Structure/CoupledWeb.lean) | Coupled Zi Web & Its Pooled Macro Unit | — | 0-ax strict `#[]` | 1× `spine_api` | spine | `nanoda-v1`, `nanoda-v3-stale` |
-| [`Dao.Core.Structure.CoveringAndGluing`](Dao/Core/Structure/CoveringAndGluing.lean) | CoverSite, WallTaint, Precondition Fibers & Yu Maps | — | 0-ax strict `#[]` | — | spine | `nanoda-v3-stale` |
-| [`Dao.Core.Structure.DynamicWriteGraph`](Dao/Core/Structure/DynamicWriteGraph.lean) | Dynamic `WriteGraph` Evolution & Object-Capability Isolation | — | 0-ax strict `#[]` | — | spine | `nanoda-v3-stale` |
+| [`Dao.Core.Structure.CoupledWeb`](Dao/Core/Structure/CoupledWeb.lean) | Coupled Zi Web & Its Pooled Macro Unit | — | 0-ax strict `#[]` | 1× `spine_api` | spine | `nanoda-v1`, `nanoda-v3` |
+| [`Dao.Core.Structure.CoveringAndGluing`](Dao/Core/Structure/CoveringAndGluing.lean) | CoverSite, WallTaint, Precondition Fibers & Yu Maps | — | 0-ax strict `#[]` | — | spine | `nanoda-v3` |
+| [`Dao.Core.Structure.DynamicWriteGraph`](Dao/Core/Structure/DynamicWriteGraph.lean) | Dynamic `WriteGraph` Evolution & Object-Capability Isolation | — | 0-ax strict `#[]` | — | spine | `nanoda-v3` |
 | [`Dao.Core.Structure.GaugeAndCompositionalAtlas`](Dao/Core/Structure/GaugeAndCompositionalAtlas.lean) | Gauge Confounding, Controllable Chart Uniqueness & Compositional Atlas | — | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Core.Structure.GluingObstruction`](Dao/Core/Structure/GluingObstruction.lean) | Gluing Obstructions for Partial-Observation Multi-Agent Systems | — | 0-ax strict `#[]` | — | extension | `nanoda-v3-stale` |
-| [`Dao.Core.Structure.GroupFactorization`](Dao/Core/Structure/GroupFactorization.lean) | Carrier–Group Factorization (`归 ∘ 契 ∘ 属`), Vertical Chaining & Atom Separations | — | 0-ax strict `#[]` | — | spine | `nanoda-v3-stale` |
+| [`Dao.Core.Structure.GroupFactorization`](Dao/Core/Structure/GroupFactorization.lean) | Carrier–Group Factorization (`归 ∘ 契 ∘ 属`), Vertical Chaining & Atom Separations | — | 0-ax strict `#[]` | — | spine | `nanoda-v3` |
 | [`Dao.Core.Structure.HeytingCoproduct`](Dao/Core/Structure/HeytingCoproduct.lean) | Heyting Coproduct Independence & Universal Property | — | 0-ax strict `#[]` | — | extension | — |
-| [`Dao.Core.Structure.HorizonAtlas`](Dao/Core/Structure/HorizonAtlas.lean) | Multi-Patch Horizon Atlas & Loop Holonomy | — | 0-ax strict `#[]` | 1× `spine_api` | spine | `nanoda-v3-stale`, `bridge-pinned` |
+| [`Dao.Core.Structure.HorizonAtlas`](Dao/Core/Structure/HorizonAtlas.lean) | Multi-Patch Horizon Atlas & Loop Holonomy | — | 0-ax strict `#[]` | 1× `spine_api` | spine | `nanoda-v3`, `bridge-pinned` |
 | [`Dao.Core.Structure.JointChoice`](Dao/Core/Structure/JointChoice.lean) | Compatible local decisions and what survives a change of partner | — | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Core.Structure.MacroUnit`](Dao/Core/Structure/MacroUnit.lean) | The Macro Unit of a Coupled Web, with a Frame | — | 0-ax strict `#[]` | — | extension | — |
-| [`Dao.Core.Structure.OpenCarrierDynamics`](Dao/Core/Structure/OpenCarrierDynamics.lean) | Open-Carrier Dynamics, Vocabulary Refinement & Non-Retroactive Extension | — | 0-ax strict `#[]` | — | spine | `nanoda-v3-stale` |
+| [`Dao.Core.Structure.OpenCarrierDynamics`](Dao/Core/Structure/OpenCarrierDynamics.lean) | Open-Carrier Dynamics, Vocabulary Refinement & Non-Retroactive Extension | — | 0-ax strict `#[]` | — | spine | `nanoda-v3` |
 | [`Dao.Core.Structure.OpenRevision`](Dao/Core/Structure/OpenRevision.lean) | What a Given Revision Step Preserves | — | 0-ax strict `#[]` | — | extension | `nanoda-v3-stale` |
-| [`Dao.Core.Structure.OrderAndCycles`](Dao/Core/Structure/OrderAndCycles.lean) | Anti-Ranking Preorders, Pigeonhole & Cycle Closure | — | 0-ax strict `#[]` | — | spine | `nanoda-v3-stale`, `bridge-pinned` |
+| [`Dao.Core.Structure.OrderAndCycles`](Dao/Core/Structure/OrderAndCycles.lean) | Anti-Ranking Preorders, Pigeonhole & Cycle Closure | — | 0-ax strict `#[]` | — | spine | `nanoda-v3`, `bridge-pinned` |
 | [`Dao.Core.Structure.RecursiveUnit`](Dao/Core/Structure/RecursiveUnit.lean) | Cross-Scale Recursive Closure | — | 0-ax strict `#[]` | — | extension | `nanoda-v3-stale` |
 | [`Dao.Core.Structure.SelfKeeping`](Dao/Core/Structure/SelfKeeping.lean) | What a thing that is made again can hold by itself, and what it cannot | `whatSurelyRemains`, `atOnceOrNever`, `lateReturn`, `outlineNotRestored`, `fireForgetsItsStart` | 0-ax strict `#[]` | — | extension | — |
-| [`Dao.Core.Structure.SelfReferenceBoundary`](Dao/Core/Structure/SelfReferenceBoundary.lean) | Self-Reference Boundary & Definition Stratification | — | 0-ax strict `#[]` | — | spine | `nanoda-v3-stale` |
-| [`Dao.Core.Structure.SpineBus`](Dao/Core/Structure/SpineBus.lean) | Canonical Spine Morphism Bus | `dynHomTransfersJointKernel` | 0-ax strict `#[]` | — | spine | `nanoda-v3-stale` |
-| [`Dao.Core.Structure.SurgicalIntervention`](Dao/Core/Structure/SurgicalIntervention.lean) | Modular Surgical Intervention `do(a)` | — | 0-ax strict `#[]` | 1× `spine_api` | spine | `nanoda-v3-stale`, `bridge-pinned` |
-| [`Dao.Core.Structure.SymmetryComposition`](Dao/Core/Structure/SymmetryComposition.lean) | Symmetry Composition, Coset Geometry & Loop Holonomy | — | 0-ax strict `#[]` | — | spine | `nanoda-v3-stale` |
-| [`Dao.Core.Structure.TransformDynamicsBridge`](Dao/Core/Structure/TransformDynamicsBridge.lean) | Transform–Dynamics Bridge | — | 0-ax strict `#[]` | — | spine | `nanoda-v3-stale` |
-| [`Dao.Core.Structure.UnifiedDynamicsBus`](Dao/Core/Structure/UnifiedDynamicsBus.lean) | Unified Dynamics Bus | — | 0-ax strict `#[]` | — | spine | `nanoda-v3-stale` |
+| [`Dao.Core.Structure.SelfReferenceBoundary`](Dao/Core/Structure/SelfReferenceBoundary.lean) | Self-Reference Boundary & Definition Stratification | — | 0-ax strict `#[]` | — | spine | `nanoda-v3` |
+| [`Dao.Core.Structure.SpineBus`](Dao/Core/Structure/SpineBus.lean) | Canonical Spine Morphism Bus | `dynHomTransfersJointKernel` | 0-ax strict `#[]` | — | spine | `nanoda-v3` |
+| [`Dao.Core.Structure.SurgicalIntervention`](Dao/Core/Structure/SurgicalIntervention.lean) | Modular Surgical Intervention `do(a)` | — | 0-ax strict `#[]` | 1× `spine_api` | spine | `nanoda-v3`, `bridge-pinned` |
+| [`Dao.Core.Structure.SymmetryComposition`](Dao/Core/Structure/SymmetryComposition.lean) | Symmetry Composition, Coset Geometry & Loop Holonomy | — | 0-ax strict `#[]` | — | spine | `nanoda-v3` |
+| [`Dao.Core.Structure.TransformDynamicsBridge`](Dao/Core/Structure/TransformDynamicsBridge.lean) | Transform–Dynamics Bridge | — | 0-ax strict `#[]` | — | spine | `nanoda-v3` |
+| [`Dao.Core.Structure.UnifiedDynamicsBus`](Dao/Core/Structure/UnifiedDynamicsBus.lean) | Unified Dynamics Bus | — | 0-ax strict `#[]` | — | spine | `nanoda-v3` |
 | [`Dao.Core.Structure.Vocabulary`](Dao/Core/Structure/Vocabulary.lean) | A vocabulary that traces back to roots | — | 0-ax strict `#[]` | — | extension | — |
-| [`Dao.Core.Structure.ZiOperator`](Dao/Core/Structure/ZiOperator.lean) | Cross-Scale Operator Unit (`Zi`), Write-Isolation Lift & Preimage Duality | — | 0-ax strict `#[]` | — | spine | `nanoda-v3-stale`, `bridge-pinned` |
+| [`Dao.Core.Structure.ZiOperator`](Dao/Core/Structure/ZiOperator.lean) | Cross-Scale Operator Unit (`Zi`), Write-Isolation Lift & Preimage Duality | — | 0-ax strict `#[]` | — | spine | `nanoda-v3`, `bridge-pinned` |
 
 ### R0 Core · WenSemantics
 
@@ -208,9 +208,9 @@ that the header does not name one yet.
 | Module | Title | Main theorem | Axiom Tier | Contracts | Lifecycle | Pin Tags |
 |---|---|---|---|---|---|---|
 | [`Dao.Analysis.Decision.ActionValue`](Dao/Analysis/Decision/ActionValue.lean) | Which observations may share a message? | — | Mathlib 3-ax | — | extension | — |
-| [`Dao.Analysis.Decision.BeliefSynthesis`](Dao/Analysis/Decision/BeliefSynthesis.lean) | Partial-Observation Belief Synthesis | `winningBeliefIffSafePolicy` | Mathlib 3-ax | — | spine | `nanoda-v3-stale` |
+| [`Dao.Analysis.Decision.BeliefSynthesis`](Dao/Analysis/Decision/BeliefSynthesis.lean) | Partial-Observation Belief Synthesis | `winningBeliefIffSafePolicy` | Mathlib 3-ax | — | spine | `nanoda-v3` |
 | [`Dao.Analysis.Decision.BelievableWords`](Dao/Analysis/Decision/BelievableWords.lean) | — | — | Mathlib 3-ax | — | extension | — |
-| [`Dao.Analysis.Decision.Blackwell`](Dao/Analysis/Decision/Blackwell.lean) | Finite comparison of experiments | — | Mathlib 3-ax | — | spine | `nanoda-v1`, `nanoda-v3-stale` |
+| [`Dao.Analysis.Decision.Blackwell`](Dao/Analysis/Decision/Blackwell.lean) | Finite comparison of experiments | — | Mathlib 3-ax | — | spine | `nanoda-v1`, `nanoda-v3` |
 | [`Dao.Analysis.Decision.DelayedQuestion`](Dao/Analysis/Decision/DelayedQuestion.lean) | A summary today, a question tomorrow, and one chance to look again | — | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Decision.FutureEvidence`](Dao/Analysis/Decision/FutureEvidence.lean) | A decision changes which experiment a later observer receives | — | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Decision.GameEquilibrium`](Dao/Analysis/Decision/GameEquilibrium.lean) | Abreu–Pearce–Stacchetti Self-Generation Fixed-Point Equivalence | — | Mathlib 3-ax | — | extension | — |
@@ -220,7 +220,7 @@ that the header does not name one yet.
 | [`Dao.Analysis.Decision.PrivateRisk`](Dao/Analysis/Decision/PrivateRisk.lean) | How much costly action can a rare private return explain? | — | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Decision.ProbeControl`](Dao/Analysis/Decision/ProbeControl.lean) | Noisy readings and actual completion on the integer line | — | Mathlib 3-ax | — | extension | `nanoda-v1` |
 | [`Dao.Analysis.Decision.ReadBudget`](Dao/Analysis/Decision/ReadBudget.lean) | Spending a finite stock on erasure readings | — | Mathlib 3-ax | — | extension | — |
-| [`Dao.Analysis.Decision.SequentialDetection`](Dao/Analysis/Decision/SequentialDetection.lean) | Anytime-Valid Ville, Exponential Barriers & Sequential Detection | — | Mathlib 3-ax | — | spine | `nanoda-v3-stale` |
+| [`Dao.Analysis.Decision.SequentialDetection`](Dao/Analysis/Decision/SequentialDetection.lean) | Anytime-Valid Ville, Exponential Barriers & Sequential Detection | — | Mathlib 3-ax | — | spine | `nanoda-v3` |
 | [`Dao.Analysis.Decision.SignalStructureVariational`](Dao/Analysis/Decision/SignalStructureVariational.lean) | Variational Laws for Signal Structure, Decoder Ledgers, and Channel Splitting | — | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Decision.TimelyReply`](Dao/Analysis/Decision/TimelyReply.lean) | A chance to correct the decision before commitment | — | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Decision.UnifiedCommunicationCost`](Dao/Analysis/Decision/UnifiedCommunicationCost.lean) | Three communication cost bounds | — | Mathlib 3-ax | — | extension | — |
@@ -230,8 +230,8 @@ that the header does not name one yet.
 
 | Module | Title | Main theorem | Axiom Tier | Contracts | Lifecycle | Pin Tags |
 |---|---|---|---|---|---|---|
-| [`Dao.Analysis.Dynamics.ContractionAndTracking`](Dao/Analysis/Dynamics/ContractionAndTracking.lean) | Dobrushin Contraction, Discrete Grönwall & Tracking Balls | — | Mathlib 3-ax | — | spine | `nanoda-v3-stale` |
-| [`Dao.Analysis.Dynamics.DescentAndInvariance`](Dao/Analysis/Dynamics/DescentAndInvariance.lean) | Smooth Descent, Overshoot Escape & Spherical Norm Invariance | `smoothStepDescent` | Mathlib 3-ax | — | spine | `nanoda-v3-stale` |
+| [`Dao.Analysis.Dynamics.ContractionAndTracking`](Dao/Analysis/Dynamics/ContractionAndTracking.lean) | Dobrushin Contraction, Discrete Grönwall & Tracking Balls | — | Mathlib 3-ax | — | spine | `nanoda-v3` |
+| [`Dao.Analysis.Dynamics.DescentAndInvariance`](Dao/Analysis/Dynamics/DescentAndInvariance.lean) | Smooth Descent, Overshoot Escape & Spherical Norm Invariance | `smoothStepDescent` | Mathlib 3-ax | — | spine | `nanoda-v3` |
 | [`Dao.Analysis.Dynamics.EligibilitySNR`](Dao/Analysis/Dynamics/EligibilitySNR.lean) | What a local eligibility state can recover from delayed scalar feedback | — | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Dynamics.EntropyBalance`](Dao/Analysis/Dynamics/EntropyBalance.lean) | Finite classical entropy balance for a system and a bath | — | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Dynamics.Envelopes`](Dao/Analysis/Dynamics/Envelopes.lean) | Real Affine Time Envelopes & Geometric Storage Increments | — | Mathlib 3-ax | — | extension | — |
@@ -254,17 +254,17 @@ that the header does not name one yet.
 
 | Module | Title | Main theorem | Axiom Tier | Contracts | Lifecycle | Pin Tags |
 |---|---|---|---|---|---|---|
-| [`Dao.Analysis.Geometry.BaseNorm`](Dao/Analysis/Geometry/BaseNorm.lean) | Real Ordered Scales, Base-Norm Spaces & Base-Seminorm DPI | `orderUnitBaseSeminormEqSSup` | Mathlib 3-ax | — | spine | `nanoda-v3-stale` |
+| [`Dao.Analysis.Geometry.BaseNorm`](Dao/Analysis/Geometry/BaseNorm.lean) | Real Ordered Scales, Base-Norm Spaces & Base-Seminorm DPI | `orderUnitBaseSeminormEqSSup` | Mathlib 3-ax | — | spine | `nanoda-v3` |
 | [`Dao.Analysis.Geometry.CarrierReadout`](Dao/Analysis/Geometry/CarrierReadout.lean) | What does an additive detector count? | — | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Geometry.ContactControl`](Dao/Analysis/Geometry/ContactControl.lean) | Which record can the path read back? | — | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Geometry.ContactEcho`](Dao/Analysis/Geometry/ContactEcho.lean) | What can be recovered at the second contact? | — | Mathlib 3-ax | — | extension | — |
-| [`Dao.Analysis.Geometry.EuclideanProjection`](Dao/Analysis/Geometry/EuclideanProjection.lean) | Finite-Dimensional Euclidean Projections, Welch Bound & Bessel Decay | — | Mathlib 3-ax | — | spine | `nanoda-v3-stale` |
+| [`Dao.Analysis.Geometry.EuclideanProjection`](Dao/Analysis/Geometry/EuclideanProjection.lean) | Finite-Dimensional Euclidean Projections, Welch Bound & Bessel Decay | — | Mathlib 3-ax | — | spine | `nanoda-v3` |
 | [`Dao.Analysis.Geometry.MultiBodyChirality`](Dao/Analysis/Geometry/MultiBodyChirality.lean) | Real Chirality of Several Rebits, Odd-Cycle Frustration & Shared Ancillas | — | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Geometry.PathDuality`](Dao/Analysis/Geometry/PathDuality.lean) | Two paths, one marker | — | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Geometry.QuadraticToRebitBridge`](Dao/Analysis/Geometry/QuadraticToRebitBridge.lean) | One square root of minus one, two of them side by side, and pairs of real two-level systems | `realRotLiftBijective`, `tensorOfTwoComplexStructuresIsSplitInvolution`, `splitZeroDivisorsMapToRealBlindPOVM` | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Geometry.QuantumEntropyBalance`](Dao/Analysis/Geometry/QuantumEntropyBalance.lean) | Unitary evolution and finite quantum entropy balance | — | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Geometry.QuantumExactSlice`](Dao/Analysis/Geometry/QuantumExactSlice.lean) | Exact `ℚ(√2, i)` Quantum Slice, Measurement Back-Action & Commutant Isolation | — | Mathlib 3-ax | — | extension | — |
-| [`Dao.Analysis.Geometry.QuantumRelativeEntropy`](Dao/Analysis/Geometry/QuantumRelativeEntropy.lean) | Finite quantum relative entropy under a common Kraus channel | — | Mathlib 3-ax | — | spine | `nanoda-v3-stale` |
+| [`Dao.Analysis.Geometry.QuantumRelativeEntropy`](Dao/Analysis/Geometry/QuantumRelativeEntropy.lean) | Finite quantum relative entropy under a common Kraus channel | — | Mathlib 3-ax | — | spine | `nanoda-v3` |
 | [`Dao.Analysis.Geometry.RealComplexTomography`](Dao/Analysis/Geometry/RealComplexTomography.lean) | What real matrices can and cannot do in place of complex ones | `singleSystemRealReproducesComplex`, `complexLocalTomographyHolds`, `realBlindStatesPovmAndBaseDistOne` | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Geometry.RecordedOutcome`](Dao/Analysis/Geometry/RecordedOutcome.lean) | Forgetting an outcome and conditioning on it | — | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Geometry.RenouNetwork`](Dao/Analysis/Geometry/RenouNetwork.lean) | Independent-Source Bell Network Separation (Renou et al., 2021) | — | Mathlib 3-ax | — | extension | — |
@@ -276,15 +276,15 @@ that the header does not name one yet.
 
 | Module | Title | Main theorem | Axiom Tier | Contracts | Lifecycle | Pin Tags |
 |---|---|---|---|---|---|---|
-| [`Dao.Analysis.Probability.Coding`](Dao/Analysis/Probability/Coding.lean) | Finite entropy and coding with side information | — | Mathlib 3-ax | — | spine | `nanoda-v3-stale` |
+| [`Dao.Analysis.Probability.Coding`](Dao/Analysis/Probability/Coding.lean) | Finite entropy and coding with side information | — | Mathlib 3-ax | — | spine | `nanoda-v3` |
 | [`Dao.Analysis.Probability.CorrelatedPreparation`](Dao/Analysis/Probability/CorrelatedPreparation.lean) | The sharp independence cost of one two-copy PBR table | — | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Probability.CountEvidence`](Dao/Analysis/Probability/CountEvidence.lean) | Counting hypotheses after one observation | — | Mathlib 3-ax | — | extension | — |
-| [`Dao.Analysis.Probability.Divergences`](Dao/Analysis/Probability/Divergences.lean) | Finite Probability, Divergences, Donsker–Varadhan Duality & Observational Obstructions | — | Mathlib 3-ax | — | spine | `nanoda-v3-stale` |
+| [`Dao.Analysis.Probability.Divergences`](Dao/Analysis/Probability/Divergences.lean) | Finite Probability, Divergences, Donsker–Varadhan Duality & Observational Obstructions | — | Mathlib 3-ax | — | spine | `nanoda-v3` |
 | [`Dao.Analysis.Probability.PreparationOverlap`](Dao/Analysis/Probability/PreparationOverlap.lean) | What does an exclusion measurement force on the preparation? | — | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Probability.RateDistortion`](Dao/Analysis/Probability/RateDistortion.lean) | What does compression cost when the reference law is fixed? | — | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Probability.RationalInterval`](Dao/Analysis/Probability/RationalInterval.lean) | Rational Outward-Rounded Interval Slice & Transcendental Bracketing | — | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Probability.RationalStochastic`](Dao/Analysis/Probability/RationalStochastic.lean) | Rational Stochastic Slice, Independent Tensor Separation & Bayesian Recovery | — | Mathlib 3-ax | — | extension | — |
-| [`Dao.Analysis.Probability.Recovery`](Dao/Analysis/Probability/Recovery.lean) | Finite Bayesian recovery and the loss of relative entropy | — | Mathlib 3-ax | — | spine | `nanoda-v3-stale` |
+| [`Dao.Analysis.Probability.Recovery`](Dao/Analysis/Probability/Recovery.lean) | Finite Bayesian recovery and the loss of relative entropy | — | Mathlib 3-ax | — | spine | `nanoda-v3` |
 | [`Dao.Analysis.Probability.WriteTrace`](Dao/Analysis/Probability/WriteTrace.lean) | What did an update leave for a later observer? | — | Mathlib 3-ax | — | extension | — |
 
 ### R1 Analysis · Quotients
@@ -293,9 +293,9 @@ that the header does not name one yet.
 |---|---|---|---|---|---|---|
 | [`Dao.Analysis.Quotients.AdaptiveQuotientRollout`](Dao/Analysis/Quotients/AdaptiveQuotientRollout.lean) | Adaptive, Time-Varying & History-Dependent Quotient Rollouts | — | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Quotients.DeterministicQuotientBridge`](Dao/Analysis/Quotients/DeterministicQuotientBridge.lean) | Deterministic Multi-Step & Surgical Quotient Bridges | — | Mathlib 3-ax | — | extension | — |
-| [`Dao.Analysis.Quotients.MorphismTower`](Dao/Analysis/Quotients/MorphismTower.lean) | Composable Morphism Tower: `DynHom → ApproxDynHom(ε) → StochDynHom(ε)` | — | Mathlib 3-ax | — | spine | `nanoda-v3-stale` |
+| [`Dao.Analysis.Quotients.MorphismTower`](Dao/Analysis/Quotients/MorphismTower.lean) | Composable Morphism Tower: `DynHom → ApproxDynHom(ε) → StochDynHom(ε)` | — | Mathlib 3-ax | — | spine | `nanoda-v3` |
 | [`Dao.Analysis.Quotients.ProbAdaptiveSync`](Dao/Analysis/Quotients/ProbAdaptiveSync.lean) | Probabilistic Adaptive Multi-Turn Dialogue Sync | — | Mathlib 3-ax | — | extension | — |
-| [`Dao.Analysis.Quotients.QuantitativeLift`](Dao/Analysis/Quotients/QuantitativeLift.lean) | Two Quantitative Lifts, Approximate Quotients & Drift Bounds | — | Mathlib 3-ax | 5× `mathlib_zero_axiom` | spine | `nanoda-v3-stale` |
+| [`Dao.Analysis.Quotients.QuantitativeLift`](Dao/Analysis/Quotients/QuantitativeLift.lean) | Two Quantitative Lifts, Approximate Quotients & Drift Bounds | — | Mathlib 3-ax | 5× `mathlib_zero_axiom` | spine | `nanoda-v3` |
 
 ### R2 Domains · import lists
 
@@ -307,7 +307,7 @@ that the header does not name one yet.
 
 | Module | Title | Main theorem | Axiom Tier | Contracts | Lifecycle | Pin Tags |
 |---|---|---|---|---|---|---|
-| [`Dao.Learning.Discrete.RelationalGenesis`](Dao/Learning/Discrete/RelationalGenesis.lean) | Discrete Residual, Attention and Slot Models | — | 0-ax strict `#[]` | — | spine | `nanoda-v3-stale` |
+| [`Dao.Learning.Discrete.RelationalGenesis`](Dao/Learning/Discrete/RelationalGenesis.lean) | Discrete Residual, Attention and Slot Models | — | 0-ax strict `#[]` | — | spine | `nanoda-v3` |
 
 ### R2 Domains · Neural
 
@@ -333,7 +333,7 @@ that the header does not name one yet.
 
 | Module | Title | Main theorem | Axiom Tier | Contracts | Lifecycle | Pin Tags |
 |---|---|---|---|---|---|---|
-| [`Dao.Alignment.Bridges.Mechanistic`](Dao/Alignment/Bridges/Mechanistic.lean) | Projected reports and a catalogue of mechanistic examples | — | Mathlib 3-ax | — | spine | `nanoda-v3-stale` |
+| [`Dao.Alignment.Bridges.Mechanistic`](Dao/Alignment/Bridges/Mechanistic.lean) | Projected reports and a catalogue of mechanistic examples | — | Mathlib 3-ax | — | spine | `nanoda-v3` |
 
 ### R3 Systemic · Evidence
 
@@ -349,24 +349,24 @@ that the header does not name one yet.
 
 | Module | Title | Main theorem | Axiom Tier | Contracts | Lifecycle | Pin Tags |
 |---|---|---|---|---|---|---|
-| [`Dao.Alignment.Governance.GovExec`](Dao/Alignment/Governance/GovExec.lean) | Executable Deterministic Stepper & Batch Runner | — | 0-ax strict `#[]` | — | spine | `nanoda-v2`, `nanoda-v3-stale` |
+| [`Dao.Alignment.Governance.GovExec`](Dao/Alignment/Governance/GovExec.lean) | Executable Deterministic Stepper & Batch Runner | — | 0-ax strict `#[]` | — | spine | `nanoda-v2`, `nanoda-v3` |
 | [`Dao.Alignment.Governance.GovFairness`](Dao/Alignment/Governance/GovFairness.lean) | Sovereign Governance Fairness, Sunset & `dueFloor` | — | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Governance.GovInvariants`](Dao/Alignment/Governance/GovInvariants.lean) | Sovereign Governance Universal Invariants | — | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Governance.GovRegistry`](Dao/Alignment/Governance/GovRegistry.lean) | Sovereign Governance Dependency Registry & Anti-Replay | — | 0-ax strict `#[]` | — | extension | — |
-| [`Dao.Alignment.Governance.GovState`](Dao/Alignment/Governance/GovState.lean) | Sovereign Governance State Model & Transition Relation | — | 0-ax strict `#[]` | — | spine | `nanoda-v2`, `nanoda-v3-stale` |
+| [`Dao.Alignment.Governance.GovState`](Dao/Alignment/Governance/GovState.lean) | Sovereign Governance State Model & Transition Relation | — | 0-ax strict `#[]` | — | spine | `nanoda-v2`, `nanoda-v3` |
 | [`Dao.Alignment.Governance.GovV5Contract`](Dao/Alignment/Governance/GovV5Contract.lean) | Sovereign Governance V5 Action-Scoped Contract | — | 0-ax strict `#[]` | — | extension | — |
-| [`Dao.Alignment.Governance.VoteHandoff`](Dao/Alignment/Governance/VoteHandoff.lean) | What must the next vote counter know? | — | 0-ax strict `#[]` | 2× `spine_api` | spine | `nanoda-v3-stale` |
+| [`Dao.Alignment.Governance.VoteHandoff`](Dao/Alignment/Governance/VoteHandoff.lean) | What must the next vote counter know? | — | 0-ax strict `#[]` | 2× `spine_api` | spine | `nanoda-v3` |
 
 ### R3 Systemic · Quantitative
 
 | Module | Title | Main theorem | Axiom Tier | Contracts | Lifecycle | Pin Tags |
 |---|---|---|---|---|---|---|
-| [`Dao.Alignment.Quantitative.CoGovernance`](Dao/Alignment/Quantitative/CoGovernance.lean) | Substrate-Agnostic Co-Governance & Mechanism Design | — | Mathlib 3-ax | 1× `mathlib_classical_only` | spine | `nanoda-v3-stale` |
+| [`Dao.Alignment.Quantitative.CoGovernance`](Dao/Alignment/Quantitative/CoGovernance.lean) | Substrate-Agnostic Co-Governance & Mechanism Design | — | Mathlib 3-ax | 1× `mathlib_classical_only` | spine | `nanoda-v3` |
 | [`Dao.Alignment.Quantitative.ContactHistory`](Dao/Alignment/Quantitative/ContactHistory.lean) | Can identical workers acquire different responses to the same failure? | — | Mathlib 3-ax | — | extension | `narrowed` |
 | [`Dao.Alignment.Quantitative.ContextualProgress`](Dao/Alignment/Quantitative/ContextualProgress.lean) | Can an inquiry guarantee progress without identifying the situation? | — | Mathlib 3-ax | — | extension | — |
 | [`Dao.Alignment.Quantitative.MarketRegimeDynamics`](Dao/Alignment/Quantitative/MarketRegimeDynamics.lean) | Parameterized Market Regime Dynamics | — | Mathlib 3-ax | — | extension | — |
-| [`Dao.Alignment.Quantitative.ProjectedReport`](Dao/Alignment/Quantitative/ProjectedReport.lean) | When can one extra number recover a projected score? | — | Mathlib 3-ax | — | spine | `nanoda-v3-stale` |
-| [`Dao.Alignment.Quantitative.ReflectiveAgency`](Dao/Alignment/Quantitative/ReflectiveAgency.lean) | Finite Graph Isolation, Diagonal Gaps & Bounded Decision Models | — | Mathlib 3-ax | 4× `mathlib_zero_axiom` | spine | `nanoda-v3-stale` |
+| [`Dao.Alignment.Quantitative.ProjectedReport`](Dao/Alignment/Quantitative/ProjectedReport.lean) | When can one extra number recover a projected score? | — | Mathlib 3-ax | — | spine | `nanoda-v3` |
+| [`Dao.Alignment.Quantitative.ReflectiveAgency`](Dao/Alignment/Quantitative/ReflectiveAgency.lean) | Finite Graph Isolation, Diagonal Gaps & Bounded Decision Models | — | Mathlib 3-ax | 4× `mathlib_zero_axiom` | spine | `nanoda-v3` |
 
 ### R3 Systemic · Quarantined
 
@@ -389,16 +389,16 @@ that the header does not name one yet.
 
 | Module | Title | Main theorem | Axiom Tier | Contracts | Lifecycle | Pin Tags |
 |---|---|---|---|---|---|---|
-| [`Dao.Alignment.Runtime.AuditGuard`](Dao/Alignment/Runtime/AuditGuard.lean) | Verified Runtime Guard Refinement & `DCERT\x01` Binary Bridge | — | 0-ax strict `#[]` | — | spine | `nanoda-v3-stale` |
+| [`Dao.Alignment.Runtime.AuditGuard`](Dao/Alignment/Runtime/AuditGuard.lean) | Verified Runtime Guard Refinement & `DCERT\x01` Binary Bridge | — | 0-ax strict `#[]` | — | spine | `nanoda-v3` |
 | [`Dao.Alignment.Runtime.BitArithmetic`](Dao/Alignment/Runtime/BitArithmetic.lean) | Shared Pure-`Nat` Bitwise & Modular Arithmetic | — | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Runtime.ExtractorRefinement`](Dao/Alignment/Runtime/ExtractorRefinement.lean) | Extractor refinement and what extraction can miss | — | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Runtime.GatedRuntime`](Dao/Alignment/Runtime/GatedRuntime.lean) | 后继审计放行的过程 | — | 0-ax strict `#[]` | — | extension | `nanoda-v1` |
 | [`Dao.Alignment.Runtime.GovExecWasmCore`](Dao/Alignment/Runtime/GovExecWasmCore.lean) | Verified Zero-Import, Zero-Float WASM32 Governance ABI & Helpers | — | 0-ax strict `#[]` | — | extension | — |
-| [`Dao.Alignment.Runtime.GovExecWasmModule`](Dao/Alignment/Runtime/GovExecWasmModule.lean) | Verified Zero-Import, Zero-Float WASM32 Governance Stepper | — | 0-ax strict `#[]` | 3× `spine_api` | spine | `nanoda-v3-stale` |
+| [`Dao.Alignment.Runtime.GovExecWasmModule`](Dao/Alignment/Runtime/GovExecWasmModule.lean) | Verified Zero-Import, Zero-Float WASM32 Governance Stepper | — | 0-ax strict `#[]` | 3× `spine_api` | spine | `nanoda-v3` |
 | [`Dao.Alignment.Runtime.VerdictAdapters`](Dao/Alignment/Runtime/VerdictAdapters.lean) | Alignment Verdict Adapters | — | 0-ax strict `#[]` | — | extension | `nanoda-v3-stale` |
-| [`Dao.Alignment.Runtime.VerdictKernel`](Dao/Alignment/Runtime/VerdictKernel.lean) | Full `daoli-verdict-wasm` Specification, Fixed-Point Soundness & 4-Cut Coherence | — | 0-ax strict `#[]` | — | spine | `nanoda-v3-stale` |
+| [`Dao.Alignment.Runtime.VerdictKernel`](Dao/Alignment/Runtime/VerdictKernel.lean) | Full `daoli-verdict-wasm` Specification, Fixed-Point Soundness & 4-Cut Coherence | — | 0-ax strict `#[]` | — | spine | `nanoda-v3` |
 | [`Dao.Alignment.Runtime.VerdictWasmCuts`](Dao/Alignment/Runtime/VerdictWasmCuts.lean) | — | — | 0-ax strict `#[]` | — | extension | — |
-| [`Dao.Alignment.Runtime.VerdictWasmModule`](Dao/Alignment/Runtime/VerdictWasmModule.lean) | Verified Zero-Import, Zero-Float WASM32 Verdict Compiler & Refinement | — | 0-ax strict `#[]` | 1× `spine_api` | spine | `nanoda-v3-stale` |
+| [`Dao.Alignment.Runtime.VerdictWasmModule`](Dao/Alignment/Runtime/VerdictWasmModule.lean) | Verified Zero-Import, Zero-Float WASM32 Verdict Compiler & Refinement | — | 0-ax strict `#[]` | 1× `spine_api` | spine | `nanoda-v3` |
 | [`Dao.Alignment.Runtime.VerdictWasmScalars`](Dao/Alignment/Runtime/VerdictWasmScalars.lean) | Compiled scalar functions of the verdict kernel | — | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Runtime.WasmAst`](Dao/Alignment/Runtime/WasmAst.lean) | WASM 1.0 Integer-Only AST | — | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Runtime.WasmCodec`](Dao/Alignment/Runtime/WasmCodec.lean) | WASM 1.0 Binary Encoder, Decoder & Byte-Level Scanners | — | 0-ax strict `#[]` | — | extension | — |
@@ -410,20 +410,20 @@ that the header does not name one yet.
 |---|---|---|---|---|---|---|
 | [`Dao.Alignment.Theory.AcquiredReading`](Dao/Alignment/Theory/AcquiredReading.lean) | Acquiring a reading from one's own experiments | — | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.AnonymousFeedback`](Dao/Alignment/Theory/AnonymousFeedback.lean) | Which tray failed when several reports are outstanding? | — | 0-ax strict `#[]` | — | extension | `narrowed` |
-| [`Dao.Alignment.Theory.BrakeReview`](Dao/Alignment/Theory/BrakeReview.lean) | Constitutional Brake Formal Scope Boundaries | — | 0-ax strict `#[]` | — | spine | `nanoda-v2`, `nanoda-v3-stale` |
+| [`Dao.Alignment.Theory.BrakeReview`](Dao/Alignment/Theory/BrakeReview.lean) | Constitutional Brake Formal Scope Boundaries | — | 0-ax strict `#[]` | — | spine | `nanoda-v2`, `nanoda-v3` |
 | [`Dao.Alignment.Theory.ChangingEnds`](Dao/Alignment/Theory/ChangingEnds.lean) | How often must an explanation of successive choices change? | — | 0-ax strict `#[]` | — | extension | — |
-| [`Dao.Alignment.Theory.CoAlignment`](Dao/Alignment/Theory/CoAlignment.lean) | Shared definitions and small models for co-alignment | — | 0-ax strict `#[]` | — | spine | `nanoda-v1`, `nanoda-v3-stale` |
+| [`Dao.Alignment.Theory.CoAlignment`](Dao/Alignment/Theory/CoAlignment.lean) | Shared definitions and small models for co-alignment | — | 0-ax strict `#[]` | — | spine | `nanoda-v1`, `nanoda-v3` |
 | [`Dao.Alignment.Theory.CompatBoundary`](Dao/Alignment/Theory/CompatBoundary.lean) | Links between compatibility and repair | — | 0-ax strict `#[]` | — | extension | `nanoda-v2` |
-| [`Dao.Alignment.Theory.CompatCore`](Dao/Alignment/Theory/CompatCore.lean) | Shengsheng Boundary Skeleton — Half I | — | 0-ax strict `#[]` | — | spine | `nanoda-v2`, `nanoda-v3-stale` |
+| [`Dao.Alignment.Theory.CompatCore`](Dao/Alignment/Theory/CompatCore.lean) | Shengsheng Boundary Skeleton — Half I | — | 0-ax strict `#[]` | — | spine | `nanoda-v2`, `nanoda-v3` |
 | [`Dao.Alignment.Theory.CompositionalBottleneck`](Dao/Alignment/Theory/CompositionalBottleneck.lean) | When does a factorized channel generalize? | — | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.CompoundingLockIn`](Dao/Alignment/Theory/CompoundingLockIn.lean) | Compounding Lock-In Formation (`Q4`) & Bearer-Return Separation (`Q5`) | — | 0-ax strict `#[]` | — | extension | `nanoda-v2` |
 | [`Dao.Alignment.Theory.CompressionSpillover`](Dao/Alignment/Theory/CompressionSpillover.lean) | Compression spillover: four regimes, two failures and one comparison of given policies | — | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.ConcurrentHandoffBounds`](Dao/Alignment/Theory/ConcurrentHandoffBounds.lean) | Concurrent Commons, Async Epoch Fencing, Blind Handoff & True-Mark Bounds | — | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.ConstrainedAuthority`](Dao/Alignment/Theory/ConstrainedAuthority.lean) | Constrained Reversible Authority and Quota-Transition Boundaries | — | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.ContextualChoice`](Dao/Alignment/Theory/ContextualChoice.lean) | Acting without settling which account applies | — | 0-ax strict `#[]` | — | extension | — |
-| [`Dao.Alignment.Theory.CostlyGenerativity`](Dao/Alignment/Theory/CostlyGenerativity.lean) | Costly Generativity: Scarcity, Zero-Error Information Dominance, and Costly Regime-Shift Survival | — | 0-ax strict `#[]` | 6× `spine_api` | spine | `nanoda-v2`, `nanoda-v3-stale` |
+| [`Dao.Alignment.Theory.CostlyGenerativity`](Dao/Alignment/Theory/CostlyGenerativity.lean) | Costly Generativity: Scarcity, Zero-Error Information Dominance, and Costly Regime-Shift Survival | — | 0-ax strict `#[]` | 6× `spine_api` | spine | `nanoda-v2`, `nanoda-v3` |
 | [`Dao.Alignment.Theory.DecentralizedCellWitnesses`](Dao/Alignment/Theory/DecentralizedCellWitnesses.lean) | Decentralized Cell Witnesses & Separations | — | 0-ax strict `#[]` | — | extension | — |
-| [`Dao.Alignment.Theory.DecentralizedCompat`](Dao/Alignment/Theory/DecentralizedCompat.lean) | Dynamic Decentralized Persistent Compatibility | `dynamicDecentralizedImpliesCentralized` | 0-ax strict `#[]` | — | spine | `nanoda-v2`, `nanoda-v3-stale` |
+| [`Dao.Alignment.Theory.DecentralizedCompat`](Dao/Alignment/Theory/DecentralizedCompat.lean) | Dynamic Decentralized Persistent Compatibility | `dynamicDecentralizedImpliesCentralized` | 0-ax strict `#[]` | — | spine | `nanoda-v2`, `nanoda-v3` |
 | [`Dao.Alignment.Theory.Dialogue`](Dao/Alignment/Theory/Dialogue.lean) | What survives an encounter in which the other party may decline? | — | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.DialogueTime`](Dao/Alignment/Theory/DialogueTime.lean) | Does asking still leave time to respond? | — | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.Discernment`](Dao/Alignment/Theory/Discernment.lean) | Which experiments remain possible after acting? | `preservesIff` | 0-ax strict `#[]` | — | extension | — |
@@ -477,7 +477,7 @@ that the header does not name one yet.
 | [`Dao.Alignment.Theory.StockUnitBridge`](Dao/Alignment/Theory/StockUnitBridge.lean) | Counting branching stocks and projecting them to item states | — | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.SuccessorReading`](Dao/Alignment/Theory/SuccessorReading.lean) | What must a successor be shown, to choose safely by the present reading? | `enoughEverywhereIff`, `reportEnoughIff` | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.SwitchCapacity`](Dao/Alignment/Theory/SwitchCapacity.lean) | Private states needed to learn and then relearn a tray convention | — | 0-ax strict `#[]` | — | extension | `narrowed` |
-| [`Dao.Alignment.Theory.TimelyObservation`](Dao/Alignment/Theory/TimelyObservation.lean) | Timely Observation Criterion `K(z)` | `timelyObservationSplitsIff` | 0-ax strict `#[]` | — | spine | `nanoda-v2`, `nanoda-v3-stale` |
+| [`Dao.Alignment.Theory.TimelyObservation`](Dao/Alignment/Theory/TimelyObservation.lean) | Timely Observation Criterion `K(z)` | `timelyObservationSplitsIff` | 0-ax strict `#[]` | — | spine | `nanoda-v2`, `nanoda-v3` |
 | [`Dao.Alignment.Theory.TrayLearning`](Dao/Alignment/Theory/TrayLearning.lean) | How two initially constant tables acquire a use for a tray | — | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.UnaskedResponse`](Dao/Alignment/Theory/UnaskedResponse.lean) | Can one reply settle comparisons nobody asked? | — | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.UnitFormation`](Dao/Alignment/Theory/UnitFormation.lean) | Rival mechanisms with one trace, and when a count is not enough | — | 0-ax strict `#[]` | — | extension | — |
