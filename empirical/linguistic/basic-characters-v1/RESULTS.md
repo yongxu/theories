@@ -1,6 +1,6 @@
 # 基本字第二轮：结果
 
-协议、词、问卷、预测和算分程序在提交 `a4f92dc95c` 里冻结，之后没有改。答卷在 `answers/`，算分输出在 [RESULTS.json](RESULTS.json)，用 `python3 -B score.py` 重算。
+协议、词、问卷、预测和算分程序在作答之前单独提交（「freeze words, questions, predictions and lines before anyone answers」），之后没有改。答卷在 `answers/`，算分输出在 [RESULTS.json](RESULTS.json)，用 `python3 -B score.py` 重算。
 
 **判定：`MIXED`。** 「一个字在它的常用词里多半说同一种变化」没有整体通过：九个字里过线的是失、复、传、起四个。「再问那是哪一类东西，就分得开」五个字都通过。
 
