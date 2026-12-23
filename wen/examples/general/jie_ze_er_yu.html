@@ -12,8 +12,8 @@ main{max-width:52rem;margin:0 auto;padding:3rem 1.25rem 5rem}h1{font-size:2.2rem
 p{margin:.5rem 0}.src{color:var(--dim);margin-bottom:1.5rem}code{font:15px/1.75 "PingFang SC","Noto Sans CJK SC",sans-serif}
 .wen{display:block;background:var(--wen);padding:.6rem .85rem;border-radius:4px;overflow-wrap:anywhere}
 dl{display:grid;grid-template-columns:max-content 1fr;gap:.2rem 1.5rem;margin:1rem 0 1.5rem}dt,dd{margin:0}dd{color:var(--dim)}
-.row{display:grid;grid-template-columns:7rem 1fr;gap:1rem;padding:1rem 0;border-top:1px solid var(--line)}
-.mark b{display:block}.q{color:var(--dim);font-size:.95rem}.yuan b{color:var(--yuan)}.tian b{color:var(--tian)}.mei b{color:var(--mei)}
+.row{display:grid;grid-template-columns:9rem 1fr;gap:1.25rem;padding:1rem 0;border-top:1px solid var(--line)}
+.mark b{display:block}.q{display:block;color:var(--dim);font-size:.9rem;line-height:1.6}.yuan b{color:var(--yuan)}.tian b{color:var(--tian)}.mei b{color:var(--mei)}
 details{margin-top:.35rem}summary{cursor:pointer;color:var(--dim);font-size:.95rem}summary:focus-visible{outline:2px solid var(--yuan)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:2rem;border-top:1px solid var(--line);padding-top:1rem}.ans{font-weight:700;font-size:1.15rem}
 .ask{display:grid;grid-template-columns:2rem 1fr;border-top:1px solid var(--line);padding:.75rem 0}.n{font-weight:700}li{margin:.3rem 0}ul{padding-left:1.2rem}.foot{color:var(--dim);font-size:.9rem;margin-top:3rem}a{color:inherit}
@@ -23,39 +23,40 @@ details{margin-top:.35rem}summary{cursor:pointer;color:var(--dim);font-size:.95r
 <body><main>
 <h1>竭泽而渔</h1>
 <p class="src">「竭泽而渔，岂不获得？而明年无鱼。」<br>《吕氏春秋·义赏》，雍季答晋文公</p>
-<p>下面带底色的每一行都是《文》，也就是程序核对的那几行，不是翻译。请先直接读，读不懂再点开「用平常话说」。左边写着这一行从哪里来。</p>
+<p>下面带底色的每一行都是《文》，也就是程序核对的那几行，不是翻译。请先直接读，读不懂再点开「用平常话说」。每行都标着：原文说的，我们添的，还是原文没说的。</p>
+<p><code>凡 (某鱼 : 鱼)</code> 读作「每一条鱼，叫它某鱼」。<code>存在 (某鱼 : 鱼)</code> 读作「有一条鱼，叫它某鱼」。不同行里的「某鱼」不必是同一条。</p>
 
 <h2>处境</h2>
 <dl>
-<dt><code>在泽 今年 某鱼</code></dt><dd>某鱼今年在这片泽里</dd>
+<dt><code>在泽 今年 某鱼</code></dt><dd>今年捕鱼的时候，某鱼在这片泽里。换成「明年」，就是明年在</dd>
 <dt><code>捕走 某鱼</code></dt><dd>某鱼今年被捕走</dd>
-<dt><code>外来 某鱼</code></dt><dd>某鱼是后来从外面进来的</dd>
-<dt><code>出自 某鱼 老鱼</code></dt><dd>某鱼就是老鱼，或是它的后代</dd>
+<dt><code>外来 某鱼</code></dt><dd>某鱼是后来从外面进来的，或是这样的鱼的后代</dd>
+<dt><code>出自 某鱼 旧鱼</code></dt><dd>某鱼就是旧鱼，或是它的后代</dd>
 </dl>
-<div class="row yuan"><div class="mark"><b>原文</b><span class="q">竭泽而渔</span></div><div><code class="wen">凡 (某鱼 : 鱼)， 若 在泽 今年 某鱼 则 捕走 某鱼</code>
-<details><summary>用平常话说</summary><p>今年在泽里的鱼，每一条都被捕走了。把「竭」读成「一条不剩」，是我们的读法。</p></details></div></div>
+<div class="row yuan"><div class="mark"><b>原文</b><span class="q">竭泽而渔<br>竭泽是排干泽水；读成「鱼一条不剩」，是我们的读法</span></div><div><code class="wen">凡 (某鱼 : 鱼)， 若 在泽 今年 某鱼 则 捕走 某鱼</code>
+<details><summary>用平常话说</summary><p>捕鱼时在泽里的鱼，每一条都被捕走了。</p></details></div></div>
 <div class="row yuan"><div class="mark"><b>原文</b><span class="q">岂不获得</span></div><div><code class="wen">存在 (某鱼 : 鱼)， 捕走 某鱼</code>
 <details><summary>用平常话说</summary><p>今年确实捕到了鱼。</p></details></div></div>
-<div class="row tian"><div class="mark"><b>添</b></div><div><code class="wen">凡 (某鱼 : 鱼)， 若 在泽 明年 某鱼 则 (外来 某鱼 或 (存在 (老鱼 : 鱼)， 在泽 今年 老鱼 且 ((没有 (捕走 老鱼)) 且 出自 某鱼 老鱼)))</code>
-<details><summary>用平常话说</summary><p>明年泽里若有鱼，这条鱼总有来处：或是从外面来的，或是出自今年没捕走的鱼。原文没有写出这一句，但少了它，今年捕尽和明年无鱼就连不上。</p></details></div></div>
-<div class="row mei"><div class="mark"><b>没说</b></div><div><code class="wen">存在 (某鱼 : 鱼)， 外来 某鱼</code>
+<div class="row tian"><div class="mark"><b>添</b></div><div><code class="wen">凡 (某鱼 : 鱼)， 若 在泽 明年 某鱼 则 (外来 某鱼 或 (存在 (旧鱼 : 鱼)， 在泽 今年 旧鱼 且 ((没有 捕走 旧鱼) 且 出自 某鱼 旧鱼)))</code>
+<details><summary>用平常话说</summary><p>明年泽里若有鱼，这条鱼总有来处：或是从外面来的，或是出自今年没捕走的鱼。原文没有写出这一句，但少了它，今年捕尽和明年无鱼就连不上，这一点也核对过。它同时假定：被捕走的鱼没有留下能孵出来的卵。</p></details></div></div>
+<div class="row mei"><div class="mark"><b>没说</b><span class="q">有，还是没有？</span></div><div><code class="wen">存在 (某鱼 : 鱼)， 外来 某鱼</code>
 <details><summary>用平常话说</summary><p>有没有鱼从外面来？比如涨水时从河里游进来，或有人放养。原文没有说。</p></details></div></div>
 
 <h2>明年有没有鱼？</h2>
 <p>答案要看原文没说的那一行。</p>
 <div class="two">
-<div><h3>若没有鱼从外面来</h3><p class="ans">明年一定没有鱼。</p><code class="wen">没有 (存在 (某鱼 : 鱼)， 在泽 明年 某鱼)</code><p>原文「而明年无鱼」正是这一句。单凭上面几行还推不出它，要再知道一件没有说出口的事：没有鱼从外面来。</p></div>
-<div><h3>若有鱼从外面来</h3><p class="ans">定不了。</p><p>来的鱼可能活到明年，也可能没活到。两种处境都合上面写下的各行，答案却相反，程序各核对了一个：<br>甲鱼捕走，乙鱼从外面来，明年还在。<br>甲鱼捕走，乙鱼从外面来，没活到明年。</p></div>
+<div><h3>若没有鱼从外面来</h3><p class="ans">明年一定没有鱼。</p><code class="wen">没有 (存在 (某鱼 : 鱼)， 在泽 明年 某鱼)</code><p>原文「而明年无鱼」正是这一句。单凭标着「原文」和「添」的三行，还推不出它，要再知道一件没有说出口的事：</p><code class="wen">没有 (存在 (某鱼 : 鱼)， 外来 某鱼)</code></div>
+<div><h3>若有鱼从外面来</h3><p class="ans">定不了。</p><p>来的鱼可能活到明年，也可能没活到。两种处境都合标着「原文」和「添」的三行，答案却相反，程序各核对了一个：<br>甲鱼捕走，乙鱼从外面来，明年还在。<br>甲鱼捕走，乙鱼从外面来，没活到明年。</p></div>
 </div>
 
 <h2>改一行，答案怎么变？</h2>
-<p>每题先猜，再点开。除了题里说的改动，其余各行不变。</p>
+<p>每题先猜，再点开。除了题里说的改动，标着「原文」和「添」的各行不变。</p>
 <div class="ask"><p class="n">一</p><div><p>明年有人在泽里见到了一条鱼。能推出什么？</p>
-<details><summary>猜好了，看答案</summary><p class="ans">必有鱼从外面来。</p><p>今年的鱼已经捕尽，明年的鱼就只剩一个来处。</p><code class="wen">存在 (某鱼 : 鱼)， 外来 某鱼</code></details></div></div>
+<details><summary>猜好了，看答案</summary><p class="ans">必有鱼从外面来。</p><p>今年的鱼已经捕尽，明年的鱼就只剩一个来处。</p></details></div></div>
 <div class="ask"><p class="n">二</p><div><p>删去「岂不获得」那一行，也没有鱼从外面来。</p>
 <details><summary>猜好了，看答案</summary><p class="ans">不变，明年一定没有鱼。</p><p>这一行说的是今年的好处。推「明年无鱼」用不着它。</p></details></div></div>
-<div class="ask"><p class="n">三</p><div><p>不捕尽，今年留下一条，也没有鱼从外面来。明年有没有鱼？</p>
-<details><summary>猜好了，看答案</summary><p class="ans">定不了。</p><p>没有哪一行说留下的鱼能活到明年，或能生出小鱼。想推出「明年有鱼」，还得再添一行。程序核对了两个处境：甲鱼捕走、乙鱼留下，一个里乙鱼明年还在，一个里不在。</p><code class="wen">存在 (某鱼 : 鱼)， 在泽 今年 某鱼 且 (没有 (捕走 某鱼))</code></details></div></div>
+<div class="ask"><p class="n">三</p><div><p>没有捕尽，今年至少留下一条，也没有鱼从外面来。明年有没有鱼？第一行改成：</p><code class="wen">存在 (某鱼 : 鱼)， 在泽 今年 某鱼 且 (没有 捕走 某鱼)</code>
+<details><summary>猜好了，看答案</summary><p class="ans">定不了。</p><p>没有哪一行说留下的鱼能活到明年，或能生出小鱼。想推出「明年有鱼」，还得再添一行。程序核对了两个处境：甲鱼捕走、乙鱼留下，一个里乙鱼明年还在，一个里不在。</p></details></div></div>
 
 <h2>这一页没有说明的</h2>
 <ul>
