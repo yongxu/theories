@@ -4,7 +4,11 @@
 - **Standing**: **`external-world`** (`pre-analysis registration on retrospective public data`, NOT prospective)
 - **Gate 0 Verdict**: **`SUPPLY_LIMITED`** (hard stop per [`PROTOCOL.md`](PROTOCOL.md) §§4.3, 5.2)
 - **Overall Verdict (`status.json`)**: **`INCONCLUSIVE`** (`stage2_executed = false`)
-- **Stage 2 Execution**: **ZERO** post-`t0` outcome snapshots were fetched, coded, or scored (`FREEZE-SPEC.json` intentionally NOT created; Stage 2 remains untouched).
+- **Stage 2 Execution**: **ZERO** Stage 2 outcome snapshots were fetched, coded, or scored (`FREEZE-SPEC.json` intentionally NOT created). **Post-`t0` exposure disclosure**: while Stage 2 was never run, frozen Stage 1 artifacts contain incidental post-`t0` exposure (e.g., `rosters/sec_companyfacts/CIK0001370637_etsy_facts.json:580-589` includes FY2020 revenue filed in 2021 past Etsy's `2020-02-26` `t0`, and `stage1_dual_coding_audit.json:1784` mentions a subsequent fork), so strict zero post-`t0` exposure is **not** claimed.
+- **Known Stage 1 Enrollment Deviations (Preserved Verbatim in Frozen Record)**:
+  - `PayPal` (`events_index.json:823-824`): admitted as Oct 2022 `TRIG-5`, though `stage1_dual_coding_audit.json:1220` identifies a Sep 2021 policy already in force.
+  - `Etsy` (`TRIG-2`): lacks the quantitative evidence required by `PROTOCOL.md:57,60` (`stage1_dual_coding_audit.json:1936`).
+  - Neither deviation was retroactively edited after freeze; both reinforce halting at Gate 0 rather than running Stage 2.
 - **Failed Hard Gates & Root Causes (3 of 5)**:
   1. **`G0_OBS_i_A_Pre` (`FAIL`: `20/27 = 74.07% < 3/4`)** — 7 privately held S2 open-core vendors have no audited `<= t0` SEC financials or verbatim `<= t0` active-user baseline in primary public sources.
   2. **`G0_DIFF` (`FAIL`: `D1 = 3 < 4`, `D3 = 5 < 6`)** — after stripping unverified assumptions under strict `<= t0` primary-source adjudication, `D1 ∪ D2 = 12` (`D1 = 3`, `D2 = 9`), `D_R1_disagree = 19`, `D3_disagree = 24`, `D3 = 5`.
@@ -77,7 +81,7 @@ Across all 27 primary events, the induced 3-regime classification was 100% invar
 
 ## 4. Layer 1 Discovery Quarantine (`weight = 0/1`)
 
-All 4 archive discovery cases (`L1_REDDIT_APOLLO_NARWHAL_2023`, `L1_DND_OGL_CC_2023`, `L1_GOOGLE_ADTECH_UPR_2019`, `L1_LIBREOFFICE_TDF_FORK_2010`) are isolated in [`data/discovery_calibration/manifest.json`](data/discovery_calibration/manifest.json) and verified by [`results/discovery_calibration_report.json`](results/discovery_calibration_report.json) (`21` entity slugs, `22` parent CIKs/IDs, `13` domains, `22` archive SHA-256 digests; `parameters_exported_to_layer2 = {}`; zero overlap with all `29` Stage 1 events).
+All 4 archive discovery cases (`L1_REDDIT_APOLLO_NARWHAL_2023`, `L1_DND_OGL_CC_2023`, `L1_GOOGLE_ADTECH_UPR_2019`, `L1_LIBREOFFICE_TDF_FORK_2010`) are isolated in [`data/discovery_calibration/manifest.json`](data/discovery_calibration/manifest.json) and verified by [`results/discovery_calibration_report.json`](results/discovery_calibration_report.json) (`21` entity slugs, `22` parent CIKs/IDs, `13` domains, `22` archive SHA-256 digests; `parameters_exported_to_layer2 = {}`; zero overlap across the **`27` primary events** — note the `2` excluded conglomerate-sensitivity events, Alphabet and Oracle, overlap explicitly per `events_index.json:851-858,875-882`).
 
 ---
 

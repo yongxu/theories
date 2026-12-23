@@ -2,7 +2,7 @@
 
 本文件说明 Route 3 条目 **T1-16**（平台规则收紧、局部监控盲区与返回路径）的形式侧补完，对应零公理 Lean 模块 [PlatformReturn.lean](../../formal/Dao/Alignment/Theory/PlatformReturn.lean)（`Dao.Alignment.Theory.PlatformReturn`）。
 
-> **衔接说明：** 外部回顾性实证线 [`T16-PLATFORM-RETURN-V1`](../../empirical/external/t16-platform-return-v1/RESULTS.md)（整合设计见 [`T16-PLATFORM-RETURN-INTEGRATION.zh.md`](T16-PLATFORM-RETURN-INTEGRATION.zh.md)）已按协议止于 Gate 0 **`SUPPLY_LIMITED`**（未过硬闸门：`G0_DIFF`、`G0_OBS_i_A_Pre`、`G0_IRR`；Stage 2 结局数据未抓取、未评分）。本模块 `PlatformReturn.lean` 与整合线的 `PlatformReturnDynamics.lean` 等 4 个扩展模块零重名、正交互补。
+> **衔接说明：** 外部回顾性实证线 [`T16-PLATFORM-RETURN-V1`](../../empirical/external/t16-platform-return-v1/RESULTS.md)（整合设计见 [`T16-PLATFORM-RETURN-INTEGRATION.zh.md`](T16-PLATFORM-RETURN-INTEGRATION.zh.md)）已按协议止于 Gate 0 **`SUPPLY_LIMITED`**（未过硬闸门：`G0_DIFF`、`G0_OBS_i_A_Pre`、`G0_IRR`；Stage 2 结局数据未抓取、未评分，但冻结的 Stage 1 记录含少量偶然 `post-t0` 暴露与两处入样偏离，详见 `RESULTS.md`）。本模块 `PlatformReturn.lean` 与整合线的 `PlatformReturnDynamics.lean` 等 4 个扩展模块零重名、正交互补。
 
 ## 1. 问题来源与已撤回的弱靶子
 
@@ -29,5 +29,5 @@
 - **本机最小核验：**
   - `(cd formal && ./lakew build Dao.Alignment.Theory.PlatformReturn)`
   - 通过 `./lakew env lean --stdin` 对模块全部 30 条顶层定理核验 `#print axioms`，均报告 `does not depend on any axioms`（`#[]`）。
-  - `python3 -B -O formal/scripts/check_architecture.py` 仅报预期内的 `disk-to-barrel lock`（因公共桶文件 `formal/Dao/Alignment.lean` 留待汇合时统一接入，本线禁止修改），零命名/分层/禁词违例。
-- **明确未运行 / 不属本模块：** 未运行全量 `./lakew build`、`./lakew test`、`run_wen4_all.mjs` 或实证脚本；未修改 `formal/Dao/Alignment.lean`、`formal/layers.toml`、`formal/INDEX.md`、`docs/design/README.md`、`docs/LOOP.md`、`empirical/TESTS.{zh.,}md` 等公共索引文件（留待汇合时统一接入）。
+  - `python3 -B -O formal/scripts/check_architecture.py` 在合入 `formal/Dao/Alignment.lean` 与 `formal/layers.toml` 后通过（exit `0`）。
+- **明确未运行 / 不属本模块：** 未运行全量 `./lakew build`、`./lakew test`、`run_wen4_all.mjs` 或 `T16-PLATFORM-RETURN-V1` 的 Stage 2 实证评分；`docs/LOOP.md` 与 `empirical/TESTS.{zh.,}md` 未改动。
