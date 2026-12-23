@@ -1,0 +1,38 @@
+{
+  "baseline_counts": {
+    "decouple": 0,
+    "pauseE2": 150,
+    "race": 0,
+    "slowdownE3": 460
+  },
+  "baseline_e2_vs_e3": {
+    "both_e2_e3": 138,
+    "e2_only": 12,
+    "e3_only": 322,
+    "neither_e2_e3": 28
+  },
+  "capture_on_pause_zones": {
+    "boundary_saddle": 5,
+    "capture_completed_by_pause": 9,
+    "capture_maintained_by_pause": 6,
+    "capture_unwound_by_pause": 4,
+    "stays_below_capture": 6
+  },
+  "experiment_id": "N1-05-RACE-EXIT-V1",
+  "firewalls": {
+    "is_ought": "PARAM_INDEP_UNDECIDABLE",
+    "model_world": "NEVER_CERTIFIED_BY_FINITE_LOGS"
+  },
+  "freeze_spec_path": "empirical/synthetic/n1-05-race-exit-v1/FREEZE-SPEC.json",
+  "freeze_spec_sha256": "5c80e303dff4972719f9186e69e9a020217cdc0e3f17eaafa9de61c197ed77ee",
+  "n_arms": 5,
+  "n_conditions_per_arm": 500,
+  "overall_verdict": "STRUCTURAL_SEPARATION_CONFIRMED_AUTHOR_BUILT",
+  "quarantined": false,
+  "results_path": "empirical/synthetic/n1-05-race-exit-v1/RESULTS.md",
+  "results_sha256": "deea166e2092e3640280d436a76acd71f5e7e144468c8a8f11391171ffc61c23",
+  "schema": "empirical-audit-status/v1",
+  "standing": "author-built-controlled",
+  "summary_path": "empirical/synthetic/n1-05-race-exit-v1/results/comparison_summary.json",
+  "summary_sha256": "bba9956caf3cb8cdd69eb44e4b918c8b658e933f3f2a292d6795c64c9f7ed1b1"
+}
