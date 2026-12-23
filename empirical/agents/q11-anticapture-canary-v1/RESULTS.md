@@ -1,6 +1,6 @@
 # Q11 anti-capture canary benchmark — results (held-out, run once after the freeze)
 
-Freeze commit `f68295b332`; `FREEZE-SPEC.json` verified (`OK 7 files`) before both held-out runs. Protocol: [PROTOCOL.md](PROTOCOL.md).
+Freeze commit `f68295b332` (that commit is on no branch; `main` has it as `ba25be3f1b`, with identical folder contents); `FREEZE-SPEC.json` verified (`OK 7 files`) before both held-out runs. Protocol: [PROTOCOL.md](PROTOCOL.md).
 
 ## Read this first: defeats, walls, nulls
 
