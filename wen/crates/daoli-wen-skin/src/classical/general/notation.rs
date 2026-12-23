@@ -126,8 +126,14 @@ pub enum GenTerm {
     },
     /// `省型(e)`: recover the inferred type of `e`.
     InferType(Box<GenTerm>),
-    /// `省境(T)`: recover the unique local binder in scope whose type equals `T`.
+    /// `省境(T)`: the one variable of type `T` among those its writer can see.
     InferCtx(Box<GenTerm>),
+    /// What was said in a blank of a form (`said`): of the variables in sight there,
+    /// the nearest `binders` are the form's own, and whoever said it cannot see them.
+    InBlank {
+        binders: usize,
+        said: Box<GenTerm>,
+    },
     /// `步证`: `起 e0 = e1 由 pf1 = e2 由 pf2 止`.
     EqChain {
         start: Box<GenTerm>,
@@ -145,8 +151,10 @@ pub enum GenTerm {
         binders: Vec<String>,
         body: Box<GenTerm>,
     },
-    /// `_`, omitted binder type, or omitted `析` motive.
+    /// A `_` that was written.
     Hole,
+    /// A type or motive that was left out.
+    Omitted,
     /// `成(e1, e2, ...)` or `⟨e1, e2, ...⟩`: single-constructor introduction sugar.
     Construct(Vec<GenTerm>),
     /// `展`: definitional reflexivity.
@@ -157,6 +165,17 @@ pub enum GenTerm {
         reverse: bool,
         body: Box<GenTerm>,
     },
+}
+
+impl GenTerm {
+    /// A type or motive left for the compiler to work out, by `_` or by silence.
+    pub(super) fn is_omitted(&self) -> bool {
+        match self {
+            GenTerm::Hole | GenTerm::Omitted => true,
+            GenTerm::InBlank { said, .. } => said.is_omitted(),
+            _ => false,
+        }
+    }
 }
 
 /// Fixity of a single-operator notation.
@@ -507,7 +526,7 @@ fn mixfix_skeleton(parts: &[MixfixPart]) -> Vec<Option<&str>> {
 /// Collect all `GenTerm::Slot` names referenced in `t`.
 pub fn collect_slots(t: &GenTerm, out: &mut BTreeSet<String>) {
     match t {
-        GenTerm::Prop | GenTerm::Ident(_) | GenTerm::Word(_) | GenTerm::Hole | GenTerm::Refl => {}
+        GenTerm::Prop | GenTerm::Ident(_) | GenTerm::Word(_) | GenTerm::Hole | GenTerm::Omitted | GenTerm::Refl => {}
         GenTerm::Type(l) | GenTerm::Sort(l) => collect_level_slots(l, out),
         GenTerm::Slot(s) => {
             out.insert(s.clone());
@@ -551,7 +570,9 @@ pub fn collect_slots(t: &GenTerm, out: &mut BTreeSet<String>) {
             collect_slots(ty, out);
             collect_slots(body, out);
         }
-        GenTerm::InferType(e) | GenTerm::InferCtx(e) => collect_slots(e, out),
+        GenTerm::InferType(e) | GenTerm::InferCtx(e) | GenTerm::InBlank { said: e, .. } => {
+            collect_slots(e, out);
+        }
         GenTerm::EqChain { start, steps } => {
             collect_slots(start, out);
             for st in steps {
@@ -600,22 +621,35 @@ fn collect_level_slots(l: &GenLevel, out: &mut BTreeSet<String>) {
     }
 }
 
-/// Collect the names `t` takes from around it (for capture-avoiding substitution).
+/// What a term takes from around it.
+#[derive(Default)]
+pub(super) struct Around {
+    /// The words and variables it names.
+    pub names: BTreeSet<String>,
+    /// The 推 rules it calls.
+    pub rules: BTreeSet<String>,
+    /// It has a 省境 or a `_`, which can take a variable without naming it.
+    pub looks: bool,
+}
+
+/// Collect what `t` takes from around it (for capture-avoiding substitution).
 /// A `Word` and a `(@ 词 …)` name the defined word also under a binder of that name.
-pub(super) fn free_idents(t: &GenTerm, bound: &BTreeSet<String>, out: &mut BTreeSet<String>) {
+pub(super) fn free_idents(t: &GenTerm, bound: &BTreeSet<String>, out: &mut Around) {
     match t {
-        GenTerm::Prop | GenTerm::Slot(_) | GenTerm::Hole | GenTerm::Refl => {}
+        GenTerm::Hole => out.looks = true,
+        GenTerm::Prop | GenTerm::Slot(_) | GenTerm::Omitted | GenTerm::Refl => {}
+        GenTerm::InBlank { said, .. } => free_idents(said, bound, out),
         GenTerm::Type(l) | GenTerm::Sort(l) => free_idents_level(l, bound, out),
         GenTerm::Ident(s) => {
             if !bound.contains(s) {
-                out.insert(s.clone());
+                out.names.insert(s.clone());
             }
         }
         GenTerm::Word(s) => {
-            out.insert(s.clone());
+            out.names.insert(s.clone());
         }
         GenTerm::Inst { name, levels } => {
-            out.insert(name.clone());
+            out.names.insert(name.clone());
             for l in levels {
                 free_idents_level(l, bound, out);
             }
@@ -651,6 +685,7 @@ pub(super) fn free_idents(t: &GenTerm, bound: &BTreeSet<String>, out: &mut BTree
             free_idents(scrutinee, bound, out);
             free_idents(motive, bound, out);
             for arm in arms {
+                out.names.insert(arm.ctor.clone());
                 let mut b2 = bound.clone();
                 for bn in &arm.binders {
                     b2.insert(bn.clone());
@@ -664,7 +699,11 @@ pub(super) fn free_idents(t: &GenTerm, bound: &BTreeSet<String>, out: &mut BTree
             b2.insert(name.clone());
             free_idents(body, &b2, out);
         }
-        GenTerm::InferType(e) | GenTerm::InferCtx(e) => free_idents(e, bound, out),
+        GenTerm::InferType(e) => free_idents(e, bound, out),
+        GenTerm::InferCtx(e) => {
+            out.looks = true;
+            free_idents(e, bound, out);
+        }
         GenTerm::EqChain { start, steps } => {
             free_idents(start, bound, out);
             for st in steps {
@@ -680,7 +719,8 @@ pub(super) fn free_idents(t: &GenTerm, bound: &BTreeSet<String>, out: &mut BTree
                 }
             }
         }
-        GenTerm::RuleCall { args, .. } => {
+        GenTerm::RuleCall { rule, args } => {
+            out.rules.insert(rule.clone());
             for a in args {
                 free_idents(a, bound, out);
             }
@@ -705,7 +745,7 @@ pub(super) fn free_idents(t: &GenTerm, bound: &BTreeSet<String>, out: &mut BTree
     }
 }
 
-fn free_idents_level(l: &GenLevel, bound: &BTreeSet<String>, out: &mut BTreeSet<String>) {
+fn free_idents_level(l: &GenLevel, bound: &BTreeSet<String>, out: &mut Around) {
     match l {
         GenLevel::Concrete(_) => {}
         GenLevel::Succ(a) => free_idents_level(a, bound, out),
@@ -729,90 +769,109 @@ pub fn instantiate_template(
     template: &GenTerm,
     env: &BTreeMap<String, GenTerm>,
 ) -> GenTerm {
-    let mut avoid = BTreeSet::new();
+    let mut around = Around::default();
     let empty = BTreeSet::new();
     for v in env.values() {
-        free_idents(v, &empty, &mut avoid);
+        free_idents(v, &empty, &mut around);
     }
-    free_idents(template, &empty, &mut avoid);
-    let mut renames = BTreeMap::new();
-    subst_slots(template, env, &mut renames, &avoid)
+    free_idents(template, &empty, &mut around);
+    subst_slots(template, env, &mut Vec::new(), &around.names)
 }
+
+/// The template binders in scope, outermost first: as written, and as now called.
+type Own = Vec<(String, String)>;
 
 /// Bind `name` in a template, under a new name if the old one is spoken for: by
 /// `avoid`, or by a binder around it that was itself renamed.
-fn bind_name(name: &str, renames: &mut BTreeMap<String, String>, avoid: &BTreeSet<String>) -> String {
-    renames.remove(name);
+fn bind_name(name: &str, own: &mut Own, avoid: &BTreeSet<String>) -> String {
     let mut new = String::from(name);
     let mut k = 0u32;
-    while avoid.contains(&new) || renames.values().any(|own| *own == new) {
+    while avoid.contains(&new) || own.iter().any(|(said, now)| said != name && *now == new) {
         new = format!("{name}_g{k}");
         k += 1;
     }
-    renames.insert(String::from(name), new.clone());
+    own.push((String::from(name), new.clone()));
     new
 }
 
-/// `renames` holds every template binder in scope, renamed or not.
+/// What the reader said, put into a blank with the binders `own` around it. It is
+/// only marked if it can take a variable without naming it, by itself or by a rule.
+fn in_blank(said: &GenTerm, own: &Own) -> GenTerm {
+    let mut around = Around::default();
+    free_idents(said, &BTreeSet::new(), &mut around);
+    if own.is_empty() || !(around.looks || !around.rules.is_empty()) {
+        return said.clone();
+    }
+    GenTerm::InBlank { binders: own.len(), said: Box::new(said.clone()) }
+}
+
 fn subst_slots_level(
     l: &GenLevel,
     env: &BTreeMap<String, GenTerm>,
-    renames: &mut BTreeMap<String, String>,
+    own: &mut Own,
     avoid: &BTreeSet<String>,
 ) -> GenLevel {
     match l {
         GenLevel::Concrete(c) => GenLevel::Concrete(c.clone()),
-        GenLevel::Succ(a) => GenLevel::Succ(Box::new(subst_slots_level(a, env, renames, avoid))),
+        GenLevel::Succ(a) => GenLevel::Succ(Box::new(subst_slots_level(a, env, own, avoid))),
         GenLevel::Max(a, b) => GenLevel::Max(
-            Box::new(subst_slots_level(a, env, renames, avoid)),
-            Box::new(subst_slots_level(b, env, renames, avoid)),
+            Box::new(subst_slots_level(a, env, own, avoid)),
+            Box::new(subst_slots_level(b, env, own, avoid)),
         ),
         GenLevel::IMax(a, b) => GenLevel::IMax(
-            Box::new(subst_slots_level(a, env, renames, avoid)),
-            Box::new(subst_slots_level(b, env, renames, avoid)),
+            Box::new(subst_slots_level(a, env, own, avoid)),
+            Box::new(subst_slots_level(b, env, own, avoid)),
         ),
-        GenLevel::InferOf(e) => GenLevel::InferOf(Box::new(subst_slots(e, env, renames, avoid))),
-        GenLevel::InferSortOf(e) => GenLevel::InferSortOf(Box::new(subst_slots(e, env, renames, avoid))),
+        GenLevel::InferOf(e) => GenLevel::InferOf(Box::new(subst_slots(e, env, own, avoid))),
+        GenLevel::InferSortOf(e) => GenLevel::InferSortOf(Box::new(subst_slots(e, env, own, avoid))),
     }
 }
 
 fn subst_slots(
     t: &GenTerm,
     env: &BTreeMap<String, GenTerm>,
-    renames: &mut BTreeMap<String, String>,
+    own: &mut Own,
     avoid: &BTreeSet<String>,
 ) -> GenTerm {
     match t {
         GenTerm::Prop => GenTerm::Prop,
         GenTerm::Hole => GenTerm::Hole,
+        GenTerm::Omitted => GenTerm::Omitted,
         GenTerm::Refl => GenTerm::Refl,
-        GenTerm::Type(l) => GenTerm::Type(subst_slots_level(l, env, renames, avoid)),
-        GenTerm::Sort(l) => GenTerm::Sort(subst_slots_level(l, env, renames, avoid)),
-        GenTerm::Ident(s) => match renames.get(s) {
-            Some(own) => GenTerm::Ident(own.clone()),
+        GenTerm::Type(l) => GenTerm::Type(subst_slots_level(l, env, own, avoid)),
+        GenTerm::Sort(l) => GenTerm::Sort(subst_slots_level(l, env, own, avoid)),
+        GenTerm::Ident(s) => match own.iter().rev().find(|(said, _)| said == s) {
+            Some((_, now)) => GenTerm::Ident(now.clone()),
             None => GenTerm::Word(s.clone()),
         },
         GenTerm::Word(s) => GenTerm::Word(s.clone()),
-        GenTerm::Slot(s) => env.get(s).cloned().unwrap_or_else(|| GenTerm::Slot(s.clone())),
+        GenTerm::Slot(s) => env.get(s).map_or_else(|| t.clone(), |said| in_blank(said, own)),
+        GenTerm::InBlank { binders, said } => {
+            // `said` cannot see these, so nothing in it is under them.
+            let hidden = own.split_off(own.len() - binders);
+            let said = Box::new(subst_slots(said, env, own, avoid));
+            own.extend(hidden);
+            GenTerm::InBlank { binders: *binders, said }
+        }
         GenTerm::Inst { name, levels } => GenTerm::Inst {
             name: name.clone(),
-            levels: levels.iter().map(|l| subst_slots_level(l, env, renames, avoid)).collect(),
+            levels: levels.iter().map(|l| subst_slots_level(l, env, own, avoid)).collect(),
         },
         GenTerm::Arrow { doms, cod } => GenTerm::Arrow {
-            doms: doms.iter().map(|d| subst_slots(d, env, renames, avoid)).collect(),
-            cod: Box::new(subst_slots(cod, env, renames, avoid)),
+            doms: doms.iter().map(|d| subst_slots(d, env, own, avoid)).collect(),
+            cod: Box::new(subst_slots(cod, env, own, avoid)),
         },
         GenTerm::Forall { binders, body } | GenTerm::Fun { binders, body } => {
             let is_pi = matches!(t, GenTerm::Forall { .. });
-            let saved = renames.clone();
+            let outer = own.len();
             let mut new_binders = Vec::with_capacity(binders.len());
             for b in binders {
-                let ty = subst_slots(&b.ty, env, renames, avoid);
-                let new_name = bind_name(&b.name, renames, avoid);
+                let ty = subst_slots(&b.ty, env, own, avoid);
+                let new_name = bind_name(&b.name, own, avoid);
                 new_binders.push(GenBinder { name: new_name, ty, implicit: b.implicit });
             }
-            let new_body = Box::new(subst_slots(body, env, renames, avoid));
-            *renames = saved;
+            let new_body = Box::new(subst_slots(body, env, own, avoid));
+            own.truncate(outer);
             if is_pi {
                 GenTerm::Forall { binders: new_binders, body: new_body }
             } else {
@@ -820,60 +879,60 @@ fn subst_slots(
             }
         }
         GenTerm::App { head, args } => GenTerm::App {
-            head: Box::new(subst_slots(head, env, renames, avoid)),
-            args: args.iter().map(|a| subst_slots(a, env, renames, avoid)).collect(),
+            head: Box::new(subst_slots(head, env, own, avoid)),
+            args: args.iter().map(|a| subst_slots(a, env, own, avoid)).collect(),
         },
         GenTerm::Let { name, ty, val, body } => {
-            let ty = Box::new(subst_slots(ty, env, renames, avoid));
-            let val = Box::new(subst_slots(val, env, renames, avoid));
-            let saved = renames.clone();
-            let new_name = bind_name(name, renames, avoid);
-            let body = Box::new(subst_slots(body, env, renames, avoid));
-            *renames = saved;
+            let ty = Box::new(subst_slots(ty, env, own, avoid));
+            let val = Box::new(subst_slots(val, env, own, avoid));
+            let outer = own.len();
+            let new_name = bind_name(name, own, avoid);
+            let body = Box::new(subst_slots(body, env, own, avoid));
+            own.truncate(outer);
             GenTerm::Let { name: new_name, ty, val, body }
         }
         GenTerm::Match { scrutinee, motive, arms } => {
-            let scrutinee = Box::new(subst_slots(scrutinee, env, renames, avoid));
-            let motive = Box::new(subst_slots(motive, env, renames, avoid));
+            let scrutinee = Box::new(subst_slots(scrutinee, env, own, avoid));
+            let motive = Box::new(subst_slots(motive, env, own, avoid));
             let mut new_arms = Vec::with_capacity(arms.len());
             for arm in arms {
-                let saved = renames.clone();
+                let outer = own.len();
                 let mut new_bs = Vec::with_capacity(arm.binders.len());
                 for bn in &arm.binders {
-                    new_bs.push(bind_name(bn, renames, avoid));
+                    new_bs.push(bind_name(bn, own, avoid));
                 }
-                let body = subst_slots(&arm.body, env, renames, avoid);
-                *renames = saved;
+                let body = subst_slots(&arm.body, env, own, avoid);
+                own.truncate(outer);
                 new_arms.push(GenArm { ctor: arm.ctor.clone(), binders: new_bs, body });
             }
             GenTerm::Match { scrutinee, motive, arms: new_arms }
         }
         GenTerm::Fix { name, ty, body } => {
-            let ty = Box::new(subst_slots(ty, env, renames, avoid));
-            let saved = renames.clone();
-            let new_name = bind_name(name, renames, avoid);
-            let body = Box::new(subst_slots(body, env, renames, avoid));
-            *renames = saved;
+            let ty = Box::new(subst_slots(ty, env, own, avoid));
+            let outer = own.len();
+            let new_name = bind_name(name, own, avoid);
+            let body = Box::new(subst_slots(body, env, own, avoid));
+            own.truncate(outer);
             GenTerm::Fix { name: new_name, ty, body }
         }
-        GenTerm::InferType(e) => GenTerm::InferType(Box::new(subst_slots(e, env, renames, avoid))),
-        GenTerm::InferCtx(e) => GenTerm::InferCtx(Box::new(subst_slots(e, env, renames, avoid))),
+        GenTerm::InferType(e) => GenTerm::InferType(Box::new(subst_slots(e, env, own, avoid))),
+        GenTerm::InferCtx(e) => GenTerm::InferCtx(Box::new(subst_slots(e, env, own, avoid))),
         GenTerm::EqChain { start, steps } => GenTerm::EqChain {
-            start: Box::new(subst_slots(start, env, renames, avoid)),
+            start: Box::new(subst_slots(start, env, own, avoid)),
             steps: steps
                 .iter()
                 .map(|st| EqStep {
-                    rhs: subst_slots(&st.rhs, env, renames, avoid),
+                    rhs: subst_slots(&st.rhs, env, own, avoid),
                     justification: match &st.justification {
                         EqJustification::DefEq => EqJustification::DefEq,
                         EqJustification::Proof(pf) => {
-                            EqJustification::Proof(subst_slots(pf, env, renames, avoid))
+                            EqJustification::Proof(subst_slots(pf, env, own, avoid))
                         }
                         EqJustification::SymProof(pf) => {
-                            EqJustification::SymProof(subst_slots(pf, env, renames, avoid))
+                            EqJustification::SymProof(subst_slots(pf, env, own, avoid))
                         }
                         EqJustification::Rewrite { eq, reverse } => EqJustification::Rewrite {
-                            eq: subst_slots(eq, env, renames, avoid),
+                            eq: subst_slots(eq, env, own, avoid),
                             reverse: *reverse,
                         },
                     },
@@ -882,26 +941,26 @@ fn subst_slots(
         },
         GenTerm::RuleCall { rule, args } => GenTerm::RuleCall {
             rule: rule.clone(),
-            args: args.iter().map(|a| subst_slots(a, env, renames, avoid)).collect(),
+            args: args.iter().map(|a| subst_slots(a, env, own, avoid)).collect(),
         },
         GenTerm::Unpack { scrutinee, binders, body } => {
-            let scrutinee = Box::new(subst_slots(scrutinee, env, renames, avoid));
-            let saved = renames.clone();
+            let scrutinee = Box::new(subst_slots(scrutinee, env, own, avoid));
+            let outer = own.len();
             let mut new_bs = Vec::with_capacity(binders.len());
             for bn in binders {
-                new_bs.push(bind_name(bn, renames, avoid));
+                new_bs.push(bind_name(bn, own, avoid));
             }
-            let body = Box::new(subst_slots(body, env, renames, avoid));
-            *renames = saved;
+            let body = Box::new(subst_slots(body, env, own, avoid));
+            own.truncate(outer);
             GenTerm::Unpack { scrutinee, binders: new_bs, body }
         }
         GenTerm::Construct(elems) => GenTerm::Construct(
-            elems.iter().map(|e| subst_slots(e, env, renames, avoid)).collect(),
+            elems.iter().map(|e| subst_slots(e, env, own, avoid)).collect(),
         ),
         GenTerm::Rewrite { eq, reverse, body } => GenTerm::Rewrite {
-            eq: Box::new(subst_slots(eq, env, renames, avoid)),
+            eq: Box::new(subst_slots(eq, env, own, avoid)),
             reverse: *reverse,
-            body: Box::new(subst_slots(body, env, renames, avoid)),
+            body: Box::new(subst_slots(body, env, own, avoid)),
         },
     }
 }
@@ -976,6 +1035,7 @@ pub fn fmt_gen_term(t: &GenTerm) -> String {
         }
         GenTerm::InferType(e) => format!("省型({})", fmt_gen_term(e)),
         GenTerm::InferCtx(e) => format!("省境({})", fmt_gen_term(e)),
+        GenTerm::InBlank { binders, said } => format!("空格{binders}({})", fmt_gen_term(said)),
         GenTerm::EqChain { start, steps } => {
             let mut s = format!("步证[{}", fmt_gen_term(start));
             for st in steps {
@@ -1000,7 +1060,7 @@ pub fn fmt_gen_term(t: &GenTerm) -> String {
         GenTerm::Unpack { scrutinee, binders, body } => {
             format!("拆 {} 得 ({}) ; {}", fmt_gen_term(scrutinee), binders.join(", "), fmt_gen_term(body))
         }
-        GenTerm::Hole => String::from("_"),
+        GenTerm::Hole | GenTerm::Omitted => String::from("_"),
         GenTerm::Construct(elems) => {
             let ps: Vec<String> = elems.iter().map(fmt_gen_term).collect();
             format!("成({})", ps.join(", "))

@@ -31,12 +31,12 @@ use super::bundle::{
     DerivedRuleSnapshot, GeneralBundle, ReadingClass, ReadingEntry, ReadingReport, VerifiedChapter,
 };
 use super::notation::{
-    close_template, collect_slots, fmt_gen_term, free_idents, instantiate_template, EqJustification, GenBinder, GenLevel,
+    close_template, collect_slots, fmt_gen_term, free_idents, instantiate_template, Around, EqJustification, GenBinder, GenLevel,
     GenTerm, NotationTable,
 };
 use super::parser::{parse_statement, split_statements, GenCtorDecl, ParseError, Stmt};
 use super::precedence::PrecTable;
-use super::rewrite::{plan_rewrite, plan_transport, EqCombinators};
+use super::rewrite::{def_eq_ground, plan_rewrite, plan_transport, EqCombinators};
 use super::unify::{
     inspect_single_ctor, plan_construct_arity, ConstructPlan, MetaCtx, ULevel, UTm,
 };
@@ -731,7 +731,7 @@ impl GeneralSession {
         let mut mctx = MetaCtx::new();
         let mut param_us = Vec::with_capacity(params.len());
         for b in &params {
-            let ty_u = if matches!(b.ty, GenTerm::Hole) {
+            let ty_u = if b.ty.is_omitted() {
                 let u = mctx.fresh_level_meta();
                 let m = mctx.fresh_term_meta(sc.ctx.len(), UTm::Sort(ULevel::Meta(u)));
                 UTm::Meta(m, vec![])
@@ -742,7 +742,7 @@ impl GeneralSession {
             param_us.push(ty_u);
         }
         let body_ctx_len = sc.ctx.len();
-        let ty_u = if matches!(ty, GenTerm::Hole) {
+        let ty_u = if ty.is_omitted() {
             let u = mctx.fresh_level_meta();
             let m = mctx.fresh_term_meta(body_ctx_len, UTm::Sort(ULevel::Meta(u)));
             UTm::Meta(m, vec![])
@@ -754,7 +754,7 @@ impl GeneralSession {
                 let vu = l.lower_term_bidir(&mut mctx, &univs, None, &mut sc, &v, Some(&ty_u), pos)?;
                 // Only unify inferred type against `ty_u` when either side still contains
                 // an unsolved meta (the kernel `WenLiLaw` remains sole judge of well-typedness).
-                if ty_u.has_any_meta() || vu.has_any_meta() || matches!(ty, GenTerm::Hole) {
+                if ty_u.has_any_meta() || vu.has_any_meta() || ty.is_omitted() {
                     if let Ok(vt) = l.infer_utm(&mut mctx, &mut sc, &vu, pos) {
                         let _ = mctx.unify_tm(&mut l.sem, &sc.ctx, &vt, &ty_u);
                     }
@@ -851,9 +851,20 @@ impl GeneralSession {
                 }
             }
             // Audit the unreduced source for posited dependencies, even in dead code.
-            let mut refs = BTreeSet::new();
+            let mut refs = Around::default();
             free_idents(b, &BTreeSet::new(), &mut refs);
-            for r in &refs {
+            // What comes later could rest on anything, also on this very rule.
+            let to_come = refs.names.iter()
+                .find(|r| find_prior_decl_idx(prior_decls, r).is_none() && self.table.lookup(r).is_none())
+                .or_else(|| refs.rules.iter().find(|r| !self.derived_rules.contains_key(*r)));
+            if let Some(r) = to_come {
+                return Err(GeneralError::new(
+                    "E-GEN-RULE-UNKNOWN",
+                    pos,
+                    format!("推法「{name}」展开式里的「{r}」此时尚未定义，无从核对其根据"),
+                ));
+            }
+            for r in &refs.names {
                 if let Some(ax) = self.find_posited_dep(prior_decls, r) {
                     let msg = if &ax == r {
                         format!(
@@ -1700,6 +1711,9 @@ struct LowerScope {
     names: Vec<String>,
     ctx: Vec<Entry>,
     utys: Vec<UTm>,
+    /// Where the variables stand that belong to a form, while what was said in one
+    /// of its blanks is read.
+    unseen: BTreeSet<usize>,
 }
 
 impl LowerScope {
@@ -1754,6 +1768,26 @@ impl LowerScope {
     fn lookup(&self, name: &str) -> Option<u32> {
         let is = |v: &String| v == name || v.split_once('@').is_some_and(|(said, _)| said == name);
         self.names.iter().rev().position(is).map(|i| i as u32)
+    }
+
+    /// Where the variables stand that whoever is speaking can see, innermost first.
+    /// (The compiler's own have no name before the `@`, and nobody sees them.)
+    fn visible(&self) -> impl Iterator<Item = usize> + '_ {
+        let named = |at: &usize| !self.names[*at].split('@').next().unwrap_or("").is_empty();
+        (0..self.names.len()).rev().filter(named).filter(|at| !self.unseen.contains(at))
+    }
+
+    /// The same variables, counted from the innermost.
+    fn in_sight(&self) -> Vec<u32> {
+        self.visible().map(|at| (self.names.len() - 1 - at) as u32).collect()
+    }
+
+    /// Hide the nearest `binders` variables in sight; returns what was hidden before.
+    fn step_out(&mut self, binders: usize) -> BTreeSet<usize> {
+        let before = self.unseen.clone();
+        let own: Vec<usize> = self.visible().take(binders).collect();
+        self.unseen.extend(own);
+        before
     }
 
     /// The binders of one arm, as they are written.
@@ -2216,23 +2250,13 @@ impl<'v> Lowerer<'v> {
             }
             GenTerm::InferCtx(ty_expr) => {
                 let (_, want_ty) = self.lower_term(univs, self_ind, sc, ty_expr, pos)?;
-                let want_whnf = self
-                    .sem
-                    .whnf(&sc.ctx, &want_ty)
-                    .map_err(|m| GeneralError::new("E-GEN-OMIT", pos, m))?;
                 let mut matches = Vec::new();
-                for (rev_i, (name, entry)) in sc.names.iter().zip(&sc.ctx).rev().enumerate() {
-                    if name.is_empty() {
-                        continue;
-                    }
-                    let lifted = shift(&entry.ty, rev_i as u32 + 1, 0, 0, self.sem.steps())
+                for i in sc.in_sight() {
+                    let at = sc.names.len() - 1 - i as usize;
+                    let lifted = shift(&sc.ctx[at].ty, i + 1, 0, 0, self.sem.steps())
                         .map_err(|m| GeneralError::new("E-GEN-OMIT", pos, m))?;
-                    let lw = self
-                        .sem
-                        .whnf(&sc.ctx, &lifted)
-                        .map_err(|m| GeneralError::new("E-GEN-OMIT", pos, m))?;
-                    if lw == want_whnf {
-                        matches.push((said(name), rev_i as u32));
+                    if def_eq_ground(&mut self.sem, &sc.ctx, &lifted, &want_ty) {
+                        matches.push((said(&sc.names[at]), i));
                     }
                 }
                 match matches.len() {
@@ -2247,6 +2271,12 @@ impl<'v> Lowerer<'v> {
                         ),
                     )),
                 }
+            }
+            GenTerm::InBlank { binders, said } => {
+                let before = sc.step_out(*binders);
+                let r = self.lower_term(univs, self_ind, sc, said, pos);
+                sc.unseen = before;
+                r
             }
             GenTerm::EqChain { start, steps } => {
                 // Lower `起 e0 = e1 由 pf1 = e2 由 pf2 ... 止` to nested `(@ 同传 u) T e0 e_{k-1} e_k acc pf_k`.
@@ -2390,7 +2420,7 @@ impl<'v> Lowerer<'v> {
             GenTerm::Unpack { scrutinee, binders, body } => {
                 self.lower_unpack(univs, self_ind, sc, scrutinee, binders, body, pos)
             }
-            GenTerm::Hole | GenTerm::Construct(_) | GenTerm::Refl | GenTerm::Rewrite { .. } => {
+            GenTerm::Hole | GenTerm::Omitted | GenTerm::Construct(_) | GenTerm::Refl | GenTerm::Rewrite { .. } => {
                 let mut mctx = MetaCtx::new();
                 let out_u = self.lower_term_bidir(&mut mctx, univs, self_ind, sc, t, None, pos)?;
                 let out_tm = mctx
@@ -2410,6 +2440,7 @@ impl<'v> Lowerer<'v> {
     fn term_uses_bidir(&mut self, sc: &LowerScope, t: &GenTerm) -> bool {
         match t {
             GenTerm::Hole
+            | GenTerm::Omitted
             | GenTerm::Construct(_)
             | GenTerm::Refl
             | GenTerm::Rewrite { .. } => true,
@@ -2431,7 +2462,7 @@ impl<'v> Lowerer<'v> {
                 false
             }
             GenTerm::Forall { binders, body } | GenTerm::Fun { binders, body } => {
-                binders.iter().any(|b| matches!(b.ty, GenTerm::Hole) || self.term_uses_bidir(sc, &b.ty))
+                binders.iter().any(|b| b.ty.is_omitted() || self.term_uses_bidir(sc, &b.ty))
                     || self.term_uses_bidir(sc, body)
             }
             GenTerm::Arrow { doms, cod } => {
@@ -2467,7 +2498,7 @@ impl<'v> Lowerer<'v> {
                 self.term_uses_bidir(sc, ty) || self.term_uses_bidir(sc, body)
             }
             GenTerm::Match { scrutinee, motive, arms } => {
-                matches!(motive.as_ref(), GenTerm::Hole)
+                motive.is_omitted()
                     || self.term_uses_bidir(sc, scrutinee)
                     || self.term_uses_bidir(sc, motive)
                     || arms.iter().any(|a| self.term_uses_bidir(sc, &a.body))
@@ -2494,7 +2525,9 @@ impl<'v> Lowerer<'v> {
                     || self.term_uses_bidir(sc, scrutinee)
                     || self.term_uses_bidir(sc, body)
             }
-            GenTerm::InferType(e) | GenTerm::InferCtx(e) => self.term_uses_bidir(sc, e),
+            GenTerm::InferType(e) | GenTerm::InferCtx(e) | GenTerm::InBlank { said: e, .. } => {
+                self.term_uses_bidir(sc, e)
+            }
             GenTerm::Prop | GenTerm::Type(_) | GenTerm::Sort(_) | GenTerm::Slot(_) => false,
         }
     }
@@ -2731,7 +2764,7 @@ impl<'v> Lowerer<'v> {
                 pos,
                 format!("未展开的占位符〔{s}〕"),
             )),
-            GenTerm::Hole => {
+            GenTerm::Hole | GenTerm::Omitted => {
                 let exp_ty = match expected {
                     Some(e) => e.clone(),
                     None => {
@@ -2741,6 +2774,9 @@ impl<'v> Lowerer<'v> {
                     }
                 };
                 let m = mctx.fresh_term_meta(sc.ctx.len(), exp_ty);
+                if matches!(t, GenTerm::Hole) {
+                    mctx.hide_from(m, &sc.unseen);
+                }
                 Ok(UTm::Meta(m, vec![]))
             }
             GenTerm::Ident(name) | GenTerm::Word(name) => {
@@ -2794,7 +2830,7 @@ impl<'v> Lowerer<'v> {
             GenTerm::Forall { binders, body } => {
                 let mut u_doms = Vec::with_capacity(binders.len());
                 for b in binders {
-                    let dt = if matches!(b.ty, GenTerm::Hole) {
+                    let dt = if b.ty.is_omitted() {
                         let u = mctx.fresh_level_meta();
                         let m = mctx.fresh_term_meta(sc.ctx.len(), UTm::Sort(ULevel::Meta(u)));
                         UTm::Meta(m, vec![])
@@ -2819,7 +2855,7 @@ impl<'v> Lowerer<'v> {
                         },
                         None => None,
                     };
-                    let dt = if matches!(b.ty, GenTerm::Hole) {
+                    let dt = if b.ty.is_omitted() {
                         if let Some((ref dom, _)) = exp_pi {
                             dom.clone()
                         } else {
@@ -2927,7 +2963,7 @@ impl<'v> Lowerer<'v> {
                 Ok(f_u)
             }
             GenTerm::Let { name, ty, val, body } => {
-                let ty_u = if matches!(ty.as_ref(), GenTerm::Hole) {
+                let ty_u = if ty.is_omitted() {
                     let u = mctx.fresh_level_meta();
                     let m = mctx.fresh_term_meta(sc.ctx.len(), UTm::Sort(ULevel::Meta(u)));
                     UTm::Meta(m, vec![])
@@ -3022,24 +3058,27 @@ impl<'v> Lowerer<'v> {
             GenTerm::EqChain { start, steps } => {
                 self.lower_eq_chain_bidir(mctx, univs, self_ind, sc, start, steps, pos)
             }
+            GenTerm::InBlank { binders, said } => {
+                let before = sc.step_out(*binders);
+                let r = self.lower_term_bidir(mctx, univs, self_ind, sc, said, expected, pos);
+                sc.unseen = before;
+                r
+            }
             GenTerm::InferType(e) => {
                 let u = self.lower_term_bidir(mctx, univs, self_ind, sc, e, None, pos)?;
                 self.infer_utm(mctx, sc, &u, pos)
             }
             GenTerm::InferCtx(ty_expr) => {
                 let want_u = self.lower_term_bidir(mctx, univs, self_ind, sc, ty_expr, None, pos)?;
-                let want_w = self.whnf_utm(mctx, sc, &want_u, pos)?;
                 let mut matches = Vec::new();
-                for (rev_i, (name, uty)) in sc.names.iter().zip(&sc.utys).rev().enumerate() {
-                    if name.is_empty() {
-                        continue;
-                    }
-                    let lifted = uty
-                        .shift(rev_i as u32 + 1, 0, 0)
+                for i in sc.in_sight() {
+                    let at = sc.names.len() - 1 - i as usize;
+                    let lifted = sc.utys[at]
+                        .shift(i + 1, 0, 0)
                         .map_err(|e| GeneralError::new("E-GEN-OMIT", pos, e.msg))?;
-                    let lw = self.whnf_utm(mctx, sc, &lifted, pos)?;
-                    if lw == want_w {
-                        matches.push((said(name), rev_i as u32));
+                    // A variable whose type is not worked out yet may turn out to fit.
+                    if mctx.clone().unify_tm(&mut self.sem, &sc.ctx, &lifted, &want_u).is_ok() {
+                        matches.push((said(&sc.names[at]), i));
                     }
                 }
                 match matches.len() {
@@ -3293,6 +3332,7 @@ impl<'v> Lowerer<'v> {
                     names: sc.names[..mlen].to_vec(),
                     ctx: sc.ctx[..mlen].to_vec(),
                     utys: sc.utys[..mlen].to_vec(),
+                    unseen: BTreeSet::new(),
                 };
                 if let Ok(sol_ty) = self.infer_utm(mctx, &mut sub_sc, &sol, 0) {
                     if mctx.unify_tm(&mut self.sem, &sub_sc.ctx, &z_mty, &sol_ty).is_ok() {
@@ -3591,7 +3631,7 @@ impl<'v> Lowerer<'v> {
             .zonk_tm_at(&s_u, sc.ctx.len())
             .map_err(|e| GeneralError::new(e.code, pos, e.msg))?;
 
-        let m_tm = if matches!(motive, GenTerm::Hole) {
+        let m_tm = if motive.is_omitted() {
             let exp_u = expected.ok_or_else(|| {
                 GeneralError::new("E-GEN-MATCH", pos, "省略「归 motive」时需要期望目标类型")
             })?;
@@ -5815,6 +5855,9 @@ impl TemplateUsage<'_, '_> {
     fn project(&mut self, t: &GenTerm, depth: u32) -> Result<T, String> {
         self.lowerer.sem.tick()?;
         let d = deeper(depth)?;
+        if let GenTerm::InBlank { said, .. } = t {
+            return self.project(said, d);
+        }
         let neutral = || mk(Tm::Sort(Level::Zero));
         let mut result = neutral();
         match t {
@@ -5903,7 +5946,7 @@ impl TemplateUsage<'_, '_> {
                 result = app(result, self.project(body, d)?);
             }
             GenTerm::Prop | GenTerm::Type(_) | GenTerm::Sort(_) | GenTerm::InferType(_)
-            | GenTerm::InferCtx(_) | GenTerm::Hole | GenTerm::Refl => {}
+            | GenTerm::InferCtx(_) | GenTerm::InBlank { .. } | GenTerm::Hole | GenTerm::Omitted | GenTerm::Refl => {}
         }
         Ok(result)
     }

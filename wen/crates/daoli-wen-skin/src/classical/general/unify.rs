@@ -683,6 +683,8 @@ struct TermMetaEntry {
     ctx_len: usize,
     expected_ty: UTm,
     solution: Option<UTm>,
+    /// Where the variables stand that the solution may not use.
+    unseen: BTreeSet<usize>,
 }
 
 /// Elaborator-side metavariable context.
@@ -710,8 +712,16 @@ impl MetaCtx {
     /// `ctx_len` with expected type `expected_ty`.
     pub fn fresh_term_meta(&mut self, ctx_len: usize, expected_ty: UTm) -> TermMeta {
         let id = self.term_metas.len() as u32;
-        self.term_metas.push(TermMetaEntry { ctx_len, expected_ty, solution: None });
+        self.term_metas.push(TermMetaEntry { ctx_len, expected_ty, solution: None, unseen: BTreeSet::new() });
         TermMeta(id)
+    }
+
+    /// Whoever wrote `m` cannot see the variables that stand at `unseen`.
+    pub fn hide_from(&mut self, m: TermMeta, unseen: &BTreeSet<usize>) {
+        if let Some(entry) = self.term_metas.get_mut(m.0 as usize) {
+            let len = entry.ctx_len;
+            entry.unseen.extend(unseen.iter().filter(|at| **at < len));
+        }
     }
 
     pub fn term_meta_count(&self) -> usize {
@@ -740,6 +750,17 @@ impl MetaCtx {
                 "occurs check failed: ?{} occurs in its own solution",
                 m.0
             )));
+        }
+        if !entry.unseen.is_empty() {
+            let (unseen, len) = (entry.unseen.clone(), entry.ctx_len);
+            for at in &unseen {
+                unshift_checked_utm(&z, 1, (len - 1 - at) as u32, 0, m)?;
+            }
+            let (mut inside, mut levels) = (BTreeSet::new(), BTreeSet::new());
+            z.collect_metas(&mut inside, &mut levels);
+            for part in inside {
+                self.hide_from(part, &unseen);
+            }
         }
         self.term_metas[m.0 as usize].solution = Some(z);
         Ok(())
@@ -1072,14 +1093,16 @@ impl MetaCtx {
         let mut structural = self.clone();
         let mut ctx_struct = ctx.clone();
         let mut unf_struct = *unfolds;
-        if structural
+        let mismatch = match structural
             .try_unify_structural(sem, &mut ctx_struct, &l, &r, d, &mut unf_struct, max_unfolds)
-            .is_ok()
         {
-            *self = structural;
-            *unfolds = unf_struct;
-            return Ok(());
-        }
+            Ok(()) => {
+                *self = structural;
+                *unfolds = unf_struct;
+                return Ok(());
+            }
+            Err(e) => e,
+        };
 
         // Try one transparent WHNF step on lhs or rhs (never unfolding `Hidden`/`Opaque`).
         if *unfolds < max_unfolds {
@@ -1093,9 +1116,9 @@ impl MetaCtx {
             }
         }
 
-        // Re-run structural unification to report the precise error code
+        // Nothing left to unfold, or no more steps: the structural mismatch is the precise error
         // (e.g. `E-GEN-OCCURS`, `E-GEN-SCOPE`, `E-GEN-AMBIGUOUS`, or `E-GEN-UNIFY`).
-        self.try_unify_structural(sem, ctx, &l, &r, d, unfolds, max_unfolds)
+        Err(mismatch)
     }
 
     #[allow(clippy::too_many_arguments)]

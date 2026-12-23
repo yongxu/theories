@@ -1946,7 +1946,7 @@ pub const GENERAL_PARSER_RESERVED_KEYWORDS: &[&str] = &[
     // Level & term keywords
     "凡", "存在", "函", "置", "为", "驻", "拆", "得", "理境", "型", "界",
     "省型", "省境", "省阶", "省型阶", "零", "升", "大", "极大", "推", "析",
-    "展", "换", "逆换",
+    "展", "换", "逆换", "逆", "成",
 ];
 
 /// Return every distinct Han keyword (plus `.wenz` alias `令`) from the real

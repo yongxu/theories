@@ -579,7 +579,7 @@ fn unfold_one_wave(sem: &mut Sem, ctx: &[Entry], t: &T, rec_d: u32) -> Result<(T
 
 /// Check definitional equality between two meta-free terms using `MetaCtx::unify_tm`
 /// (which uses `Sem` strictly on `Shown` defs and bounded unfolding).
-fn def_eq_ground(sem: &mut Sem, ctx: &[Entry], a: &T, b: &T) -> bool {
+pub(super) fn def_eq_ground(sem: &mut Sem, ctx: &[Entry], a: &T, b: &T) -> bool {
     if **a == **b {
         return true;
     }

@@ -133,7 +133,8 @@ fn is_symbolic_char(c: char) -> bool {
 /// Tokenize `src` into [`GenToken`]s.
 ///
 /// `extra_symbols` may carry multi-character symbolic operators already declared
-/// by the author so longest-match recognizes them cleanly.
+/// by the author so longest-match recognizes them cleanly. Only signs count: a
+/// declared word never takes the start of a longer one, nor a sign of the language.
 pub fn lex_general(src: &str, extra_symbols: &BTreeSet<String>) -> Result<Vec<GenToken>, LexError> {
     let mut out = Vec::new();
     let bytes = src.as_bytes();
@@ -271,7 +272,7 @@ pub fn lex_general(src: &str, extra_symbols: &BTreeSet<String>) -> Result<Vec<Ge
         for sym in extra_symbols {
             if !sym.is_empty()
                 && rest.starts_with(sym.as_str())
-                && !sym.chars().all(is_ident_continue)
+                && sym.chars().all(is_symbolic_char)
                 && matched_extra.map_or(true, |m| sym.len() > m.len())
             {
                 matched_extra = Some(sym.as_str());
