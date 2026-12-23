@@ -22,10 +22,14 @@ import Mathlib.Tactic
 # Real Ordered Scales, Base-Norm Spaces & Base-Seminorm DPI (`Dao.Analysis.Geometry.BaseNorm`)
 
 Proved inside this model:
-- `realOrderedScale` and Core ordered-scale bridge lemmas.
-- `BaseNormSpace`, `State`, `PositiveUnitMap`, and `baseSeminormDpi` (migrated from `@[refines]`
-  to `@[analogous_to dpiScaleComp]` because its proof does not invoke `dpiScaleComp`).
-- Finite simplex `ℓ¹` base-norm instantiation (`simplexWeightForm`).
+**Main theorem.** `orderUnitBaseSeminormEqSSup`: take a real vector space with a given generating
+convex cone and a trace that is nonnegative on it. The base seminorm of `x` is the supremum of
+`|2 * e x - trace x|` over linear functionals `e` with `0 ≤ e ≤ trace` on the cone.
+
+- `baseSeminormDpi`: positive trace-preserving linear maps do not increase the base seminorm.
+- `strictPosNotImpliesSeparated`: a strictly positive trace does not make it a norm.
+- `simplexBaseSeminormEqL1`: on the finite simplex it is the `ℓ¹` norm.
+- `realOrderedScale` and lemmas that link it to the ordered scales of Core.
 
 External assumptions & scope (DE-30):
 - Split from the former `Operational.lean` (§§1–3); Willems dissipativity and Euclidean projection

@@ -11,6 +11,7 @@ import Dao.Core.Structure.SpineBus
 import Dao.Core.Structure.RecursiveUnit
 import Dao.Core.Structure.GluingObstruction
 import Dao.Core.Structure.OpenRevision
+import Dao.Core.Structure.ChoiceAfterExtension
 import Dao.Alignment.Theory.CompatBoundary
 import Dao.Alignment.Theory.CostlyGenerativity
 import Dao.Analysis.Quotients.MorphismTower
@@ -18,7 +19,7 @@ import Dao.Analysis.Quotients.MorphismTower
 /-!
 # Spine Sharpness Matrix (`Dao.Test.SpineSharpness`)
 
-For 56 rows across 16 flagship modules (12 `spine` and 4 `extension` in `formal/layers.toml`),
+For 57 rows across 17 flagship modules (12 `spine` and 5 `extension` in `formal/layers.toml`),
 this file puts a flagship theorem next to the evidence we have about its premises. The relation
 differs from row to row, so the table names it:
 
@@ -44,6 +45,7 @@ The centre comes first: the unit and the operator. Rows 01 to 51 follow by modul
 | 54 | `canKeepOfBody` | `Kernel.OneOperator` | drop `shared`: `safeWithoutChoice` | none |
 | 55 | `chooseOpSeeingAll` | `Kernel.OneOperator` | contrast for `sees` `seeingMatters`: through a coarser window nobody can tell which action is good, though each place has one; stated on `CanKeep`, not on one step | none |
 | 56 | `Triple.outerExactIff` | `Kernel.Unit` | contrast `exactDespiteHiddenStop`: the exact reading survives although `CanStep` differs inside one reading, so progress is needed only where the outer kernel accepts | none |
+| 57 | `keptAfterExtension` | `Structure.ChoiceAfterExtension` | drop `apart`: `lookalikeTakesTheChoice`; drop `tells`: `seeingMatters`, where nothing is added and only the window gets coarser. `ext` and `guard` are not tested | none |
 | 01 | `agreeRefutesClosedCert` | `Kernel.Observation` | contrast `wideningPairBreaksAgree`: where the property itself is closed, the pair is not related | none |
 | 02 | `realizedQuotientExistsIff` | `Kernel.Observation` | iff side, fiber-agreement: `dropFiberAgreeNoReducedQuotientWitness` (inline) has neither side | none |
 | 03 | `lockedStays` | `Kernel.Observation` | drop `Raises`, `ReadsShare`, `upper`: `dropRaisesBreaksLockWitness`, `dropReadsShareBreaksLockWitness`, `dropUpperBreaksLockWitness` (inline) | none |
@@ -71,12 +73,12 @@ The centre comes first: the unit and the operator. Rows 01 to 51 follow by modul
 | 24 | `modularWriteIsolatedIffAirGapPreserves` | `Structure.SpineBus` | contrast for `hPassiveId`: without it `ModularWriteIsolated` does not give `ZiWriteIsolated` (`modularWriteIsolatedNotZiWithoutPassivePres`); the witness does not mention the air-gap side | none |
 | 25 | `macroScaleUnitKernelIff` / `macroScaleUnitBodyIff` | `Structure.RecursiveUnit` | drop H1 to H4, each refuting the kernel equivalence: `dropExactHorizonCountermodel`, `dropPooledBudgetCountermodel`, `dropLocalStepsGlueCountermodel`, `dropMacroLedgerCoherenceCountermodel`; instance `threeLevelNestedScaleClosure`; contrast `microPooledBudgetFails`: H2 fails at its lower level, so the equivalences apply there only at the upper one | none |
 | 26 | `acyclicOverlapGlues` (tree section) | `Structure.GluingObstruction` | drop parent-before-child (on a bare parent map), `hSerial`, `hRoot`: `droppingParentLtBreaksTreeConclusion`, `droppingSerialExtBreaksGluing`, `droppingRootNonemptyBreaksGluing` | none |
-| 26 | `acyclicOverlapGluesGlobal` (global section) | `Structure.GluingObstruction` | drop the field `SupportedOnTree.off` only: `xorFin3DropsOnlyOff`; contrast `droppingAcyclicityBreaksGluing`: a tree section exists and a global one does not | none |
+| 26 | `acyclicOverlapGluesGlobal` (global section) | `Structure.GluingObstruction` | drop the field `SupportedOnTree.off` only: `xorFin3DropsOnlyOff`; contrast `treeSectionWithoutGlobalSection`: a tree section exists and a global one does not | none |
 | 27 | `cycleGluesIffHolonomyFixpoint` | `Structure.GluingObstruction` | contrast (no premises) `holonomyFixpointWithoutDomainStayInsufficient`: the domain-stay conjunct on the right side cannot be left out | none |
 | 28 | `threePartyXorCycleObstruction` | `Structure.GluingObstruction` | self-contained witness | none |
 | 29 | `asymmetricVisibilityIntersectionWitness` | `Structure.GluingObstruction` | self-contained witness | none |
-| 30 | `minimalBitRestoresGluingIff` | `Structure.GluingObstruction` | corollary, not a countermodel: `restoringBitMustBeNonconstant` | none |
-| 31 | `openRevisionPreservesContestability` / `openRevisionComp` | `Structure.OpenRevision` | drop `NoEscape`, `VocabStep`, agreement on primitives in the cone, and two rules of the write trace, each refuting one conjunct of the first flagship: `dropNoEscapeBreaksRevision`, `dropVocabRefinementHidesSplit`, `dropDepConeSilentlyRebinds`, `dropOcapNoPullCapturesAnchor`, `dropOcapDeputyCapturesAnchor`; instance `movingWriteGraphStep` (only the write graph moves); nothing is dropped from `openRevisionComp` | none |
+| 30 | `oneBitRepairsTableIff` | `Structure.GluingObstruction` | corollary, not a countermodel: `restoringBitMustBeNonconstant` | none |
+| 31 | `openRevisionPreserves` / `openRevisionComp` | `Structure.OpenRevision` | drop `NoEscape`, `VocabStep`, agreement on primitives in the cone, and two rules of the write trace, each refuting one conjunct of the first flagship: `dropNoEscapeBreaksRevision`, `dropVocabRefinementHidesSplit`, `dropDepConeSilentlyRebinds`, `dropOcapNoPullCapturesAnchor`, `dropOcapDeputyCapturesAnchor`; instance `movingWriteGraphStep` (only the write graph moves); nothing is dropped from `openRevisionComp` | none |
 | 32 | `openRevisionDiagonalOpenness` | `Structure.OpenRevision` | drop `hChase`: `dropChaseAllowsStationaryChainWitness` (inline) | none |
 | 33 | `persistentCompatReductions` | `Theory.CompatBoundary` | contrast `requiredTraceRefutesWhileWithdrawViable`: the first clause is about empty rights and fails for a non-empty `R`; `hFallback` is not tested | none |
 | 34 | `requiredTraceRefutesCompatibility` | `Theory.CompatBoundary` | contrast `requiredTraceRefutesWhileWithdrawViable`: an incompatible cell can still be `obsViable` | none |
@@ -480,6 +482,19 @@ theorem row56Flagship :
   @Dao.Core.Kernel.Unit.Triple.outerExactIff
 
 def row56Contrast := @Dao.Core.Models.LosableUnit.exactDespiteHiddenStop
+
+open Dao.Core.Structure.ChoiceAfterExtension in
+theorem row57Flagship :
+    ∀ {S₁ : Type u} {S₂ : Type v} {A₁ : Type w} {A₂ : Type x} {O₁ : Type y} {O₂ : Type z}
+    {T₁ : Triple S₁ A₁ O₁} {T₂ : Triple S₂ A₂ O₂} {state : S₁ → S₂} {act : A₁ → A₂}
+    (ext : Extends state act T₁.proc T₂.proc)
+    (guard : ∀ s, T₁.guard s → T₂.guard (state s))
+    (tells : StillTells state T₁ T₂.window) (apart : Apart state T₁ T₂.window)
+    {s : S₁} (h : CanKeep T₁ s), CanKeep T₂ (state s) :=
+  @Dao.Core.Structure.ChoiceAfterExtension.keptAfterExtension
+
+def row57Sharpness := @Dao.Core.Structure.ChoiceAfterExtension.lookalikeTakesTheChoice
+def row57SharpnessWindow := @Dao.Core.Kernel.OneOperator.seeingMatters
 
 end
 
@@ -937,7 +952,7 @@ theorem row26FlagshipGlobal :
   @Dao.Core.Structure.GluingObstruction.acyclicOverlapGluesGlobal
 
 def row26GlobalSharpnessOff := @Dao.Core.Structure.GluingObstruction.xorFin3DropsOnlyOff
-def row26ContrastTreeOnly := @Dao.Core.Structure.GluingObstruction.droppingAcyclicityBreaksGluing
+def row26ContrastTreeOnly := @Dao.Core.Structure.GluingObstruction.treeSectionWithoutGlobalSection
 
 theorem row27Flagship :
     ∀ {m : Nat} {V : Type v}
@@ -962,7 +977,7 @@ theorem row30Flagship :
       ∀ z, CorrectAt states menu ok (fun s => (see s, bit s)) z (f z)) ↔
       ∀ b : Obstruction states menu ok, b.Irreducible → ¬ b.Split see →
         (∃ s, s ∈ b.rows ∧ bit s = false) ∧ (∃ t, t ∈ b.rows ∧ bit t = true) :=
-  @Dao.Core.Structure.GluingObstruction.minimalBitRestoresGluingIff
+  @Dao.Core.Structure.GluingObstruction.oneBitRepairsTableIff
 
 def row30Corollary := @Dao.Core.Structure.GluingObstruction.restoringBitMustBeNonconstant
 
@@ -1012,7 +1027,7 @@ theorem row31Flagship :
       Nonempty (AirGapCut st₂.writeCfg.graph st₂.writeCfg.policyWrite anchor)) ∧
     (∀ g : S₁ → Prop, Says Iff st₁.qTable g →
       ∃ a₂ : S₂, ∀ x₁ : S₁, st₂.qTable a₂ (r.exp.emb x₁) ↔ g x₁) :=
-  @Dao.Core.Structure.OpenRevision.openRevisionPreservesContestability
+  @Dao.Core.Structure.OpenRevision.openRevisionPreserves
 
 def row31Comp :
     ∀ {S₁ : Type u₁} {S₂ : Type u₂} {S₃ : Type u₃} {A : Type w}
@@ -1473,7 +1488,7 @@ run_cmd do
   let mine := (← getEnv).constants.foldStage2 (fun acc n _ => acc.push n) #[]
   let hasPrefix (pre : String) (n : Name) : Bool :=
     n.components.any fun part => pre.isPrefixOf part.toString
-  for k in [1:57] do
+  for k in [1:58] do
     let pre := s!"row{if k < 10 then "0" else ""}{k}"
     unless mine.any (hasPrefix pre) do
       throwError "SpineSharpness: no binding found for {pre}"

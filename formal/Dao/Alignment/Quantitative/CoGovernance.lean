@@ -27,18 +27,21 @@ Rank 3 over `Dao.Core`, `Dao.Analysis`, and `Dao.Alignment.Theory.CoAlignment`.
 
 1. Private-monitoring observational fiber-split wall (`privateMonitoringFiberSplitWall`)
    refining `Dao.Core.Kernel.Observation.agreeRefutesClosedCert`, and its lift through the `观盲 ⇄ 开维`
-   mother lemma (`privateMonitoringOpensEndogenousDimension`, conditional on a decidable
+   mother lemma (`privateMonitoringOpensDimension`, conditional on a decidable
    `IsCollusiveDist` probe over all of `FinDist (Bool × Bool)`, which stays `unmapped_yet`
-   constructively; `monitoredRegimeGenesisWitness`, unconditional on the two-regime family):
-   a private relational probe is an endogenously opened monitoring dimension;
+   constructively; `monitoredRegimeOpensWitness`, unconditional on the two-regime family):
+   given a probe that decides collusion, adding its reading to the public one separates the two
+   laws. The probe is supplied: a hypothesis in the first, the regime index itself in the second;
 2. Exact Byzantine fault-tolerant quorum band characterization (`byzantineQuorumBandIff`);
-3. Skin-in-the-game rotating APS coalition equilibrium (`skinInTheGameRotatingApsEquilibrium`)
-   refining `Dao.Analysis.Decision.GameEquilibrium.memSelfGenIffPpe`;
+3. Self-generated values are exactly the values of one-period coalition equilibria
+   (`Dao.Analysis.Decision.GameEquilibrium.memSelfGenIffPpe`), stated beside a separate inequality:
+   a gain at most `probDetect * stake` leaves no net gain (`coalitionPpeIffAndEscrowBound`).
+   The stake does not enter the game, and no rotation is modelled;
 4. VCG coalition bribery collapse and discrete Myerson–Satterthwaite bilateral trade deficit
    (`vcgBriberyCollapseAndMyersonSatterthwaiteDeficit`);
-5. Algebraic `(2, 4)` degree-1 Lagrange interpolation over `ℝ`, sunset-bounded constitutional
-   brake preservation, and `验 ⊭` / `独 ⊭` co-governance boundaries
-   (`ucThresholdRevocationAndCoGovBoundaries`);
+5. Two distinct points on a line over `ℝ` recover its value at `0`, and one point away from `0`
+   does not. The same statement also lists a brake result and two general boundary laws (`验 ⊭`,
+   `独 ⊭`); nothing links them (`linearShareReconstructionThreshold`);
 6. Static payoff comparisons at fixed population shares under well-mixed and assortative
    matching (`wellMixedCostlyPunisherCollapse`, `assortativeAirGapSelfDefenseBootstrap`,
    `winnerTakeAllBootstrapBreak`; no replicator dynamics or population trajectories). A later
@@ -172,24 +175,24 @@ noncomputable def privateMonitoringSplit (probe : FinDist (Bool × Bool) → Boo
     privateMonitoringFiberSplitWall.2.2.2.2.1
 
 open Dao.Core.Kernel.Openness in
-/-- **Private Monitoring Opens an Endogenous Dimension (`privateMonitoringOpensEndogenousDimension`,
-P1 ⇄ P4, refines `Dao.Core.Kernel.Openness.endogenousGenesisOfAgreeWitness`):** given any decidable probe
-sound for `IsCollusiveDist`, endogenous genesis on the public-coarsening stage breaks
-`SealingConstraint` and separates `collusiveJointDist` from `honestJointDist` — the private
-relational probe *is* the opened monitoring dimension. -/
-@[pillar P4 construction, analogous_to Dao.Core.Kernel.Openness.endogenousGenesisOfAgreeWitness]
-theorem privateMonitoringOpensEndogenousDimension (probe : FinDist (Bool × Bool) → Bool)
+/-- **A Given Probe Separates the Two Laws (`privateMonitoringOpensDimension`,
+P1 ⇄ P4, refines `Dao.Core.Kernel.Openness.openByProbeOfAgreeWitness`):** given any decidable
+probe sound for `IsCollusiveDist`, adding its reading to the public-coarsening stage breaks
+`SealingConstraint` and separates `collusiveJointDist` from `honestJointDist`. The new reading is
+the given probe; how such a probe could arise is not addressed. -/
+@[pillar P4 construction, analogous_to Dao.Core.Kernel.Openness.openByProbeOfAgreeWitness]
+theorem privateMonitoringOpensDimension (probe : FinDist (Bool × Bool) → Bool)
     (probeSound : ∀ μ, probe μ = true ↔ IsCollusiveDist μ) :
     ¬ SealingConstraint
-      (endogenousSigmaGenesis (privateMonitoringSplit probe probeSound) (fun _ => true) rfl).base ∧
-    (endogenousSigmaStage privateMonitoringStage (fun _ => true)).obs
-        ((endogenousSigmaGenesis (privateMonitoringSplit probe probeSound)
+      (openByProbe (privateMonitoringSplit probe probeSound) (fun _ => true) rfl).base ∧
+    (probeStage privateMonitoringStage (fun _ => true)).obs
+        ((openByProbe (privateMonitoringSplit probe probeSound)
           (fun _ => true) rfl).embedState collusiveJointDist) ≠
-      (endogenousSigmaStage privateMonitoringStage (fun _ => true)).obs
-        ((endogenousSigmaGenesis (privateMonitoringSplit probe probeSound)
+      (probeStage privateMonitoringStage (fun _ => true)).obs
+        ((openByProbe (privateMonitoringSplit probe probeSound)
           (fun _ => true) rfl).embedState honestJointDist) :=
-  ⟨endogenousGenesisBreaksSealing (privateMonitoringSplit probe probeSound) _ _,
-   endogenousGenesisSeparatesSplit (privateMonitoringSplit probe probeSound) _ _⟩
+  ⟨openByProbeBreaksSealing (privateMonitoringSplit probe probeSound) _ _,
+   openByProbeSeparatesSplit (privateMonitoringSplit probe probeSound) _ _⟩
 
 /-- The two monitored regimes: `true` runs `collusiveJointDist`, `false` runs `honestJointDist`. -/
 noncomputable def monitoredRegimeLaw : Bool → FinDist (Bool × Bool)
@@ -219,17 +222,17 @@ noncomputable def monitoredRegimeSplit :
     privateMonitoringFiberSplitWall.2.2.2.2.1
 
 open Dao.Core.Kernel.Openness in
-/-- **Monitored-Regime Genesis Witness (`monitoredRegimeGenesisWitness`):** with no probe
-hypothesis, endogenous genesis on the two-regime public-coarsening stage breaks `SealingConstraint`
-and separates the collusive regime from the honest one. -/
-theorem monitoredRegimeGenesisWitness :
-    ¬ SealingConstraint (endogenousSigmaGenesis monitoredRegimeSplit (fun _ => true) rfl).base ∧
-    (endogenousSigmaStage monitoredRegimeStage (fun _ => true)).obs
-        ((endogenousSigmaGenesis monitoredRegimeSplit (fun _ => true) rfl).embedState true) ≠
-      (endogenousSigmaStage monitoredRegimeStage (fun _ => true)).obs
-        ((endogenousSigmaGenesis monitoredRegimeSplit (fun _ => true) rfl).embedState false) :=
-  ⟨endogenousGenesisBreaksSealing monitoredRegimeSplit _ _,
-   endogenousGenesisSeparatesSplit monitoredRegimeSplit _ _⟩
+/-- **The Regime Index Used as a Probe (`monitoredRegimeOpensWitness`):** the regime index
+itself serves as the probe. Adding it to the two-regime public-coarsening stage breaks
+`SealingConstraint` and separates the collusive regime from the honest one. -/
+theorem monitoredRegimeOpensWitness :
+    ¬ SealingConstraint (openByProbe monitoredRegimeSplit (fun _ => true) rfl).base ∧
+    (probeStage monitoredRegimeStage (fun _ => true)).obs
+        ((openByProbe monitoredRegimeSplit (fun _ => true) rfl).embedState true) ≠
+      (probeStage monitoredRegimeStage (fun _ => true)).obs
+        ((openByProbe monitoredRegimeSplit (fun _ => true) rfl).embedState false) :=
+  ⟨openByProbeBreaksSealing monitoredRegimeSplit _ _,
+   openByProbeSeparatesSplit monitoredRegimeSplit _ _⟩
 
 /-! ## 2. Exact Byzantine Quorum Band -/
 
@@ -246,18 +249,17 @@ theorem byzantineQuorumBandIff (n f : ℕ) :
     refine ⟨n - f, ?_, le_rfl⟩
     omega
 
-/-! ## 3. Skin-in-the-Game Rotating APS Coalition Equilibrium -/
+/-! ## 3. One-period coalition equilibria, and a separate escrow inequality -/
 
-/-- **Skin-in-the-Game Rotating APS Equilibrium (`skinInTheGameRotatingApsEquilibrium`,
+/-- **Self-Generated Values, and a Separate Escrow Inequality (`coalitionPpeIffAndEscrowBound`,
 P3 construction, refines `Dao.Analysis.Decision.GameEquilibrium.memSelfGenIffPpe`):**
 1. Over any public-monitoring governance game `G : PublicSystem n A Y`, `v₀ ∈ SelfGenSet G k`
    holds if and only if `v₀` is realized as the initial return vector of a one-period `k`-strong
    coalition Public Perfect Equilibrium `(σ, V)` (direct refinement of `memSelfGenIffPpe`);
-2. Adding an escrow stake `stake` forfeited with detection probability `probDetect ∈ (0, 1]`
-   yields non-positive net collusion payoff `devGain - probDetect * stake ≤ 0` whenever
-   `devGain ≤ probDetect * stake` (strictly negative on strict slack). -/
+2. For any real numbers with `devGain ≤ probDetect * stake`, `devGain - probDetect * stake ≤ 0`.
+   The stake does not enter the game `G`, and no rotation is modelled. -/
 @[pillar P3 construction, refines Dao.Analysis.Decision.GameEquilibrium.memSelfGenIffPpe]
-theorem skinInTheGameRotatingApsEquilibrium
+theorem coalitionPpeIffAndEscrowBound
     {n : ℕ} {A : Fin n → Type} {Y : Type}
     [∀ i, Fintype (A i)] [∀ i, Nonempty (A i)] [Fintype Y]
     (G : PublicSystem n A Y) (k : ℕ+) (v₀ : BoxVec n G.bound)
@@ -381,7 +383,7 @@ theorem vcgBriberyCollapseAndMyersonSatterthwaiteDeficit :
     rw [sumFin6 M.pS, sumFin6 M.pB]
     linarith
 
-/-! ## 5. `(2, 4)` Threshold Revocation & Co-Governance Boundaries -/
+/-! ## 5. Reconstruction from two linear shares, a brake result and two boundary laws -/
 
 /-- Shamir linear secret-sharing evaluator `P(x) = secret + slope * x` (algebraic model over `ℝ`). -/
 def shamirEval (secret slope x : ℝ) : ℝ :=
@@ -391,8 +393,9 @@ def shamirEval (secret slope x : ℝ) : ℝ :=
 noncomputable def shamirReconstruct (x₁ y₁ x₂ y₂ : ℝ) : ℝ :=
   (x₂ * y₁ - x₁ * y₂) / (x₂ - x₁)
 
-/-- **Algebraic 2-of-`n` Linear Interpolation & Sunset-Brake Co-Governance Boundaries
-(`ucThresholdRevocationAndCoGovBoundaries`, P2 construction):**
+/-- **Reconstruction from Two Linear Shares, Beside a Brake Result and Two Boundary Laws
+(`linearShareReconstructionThreshold`, P2 construction).** Independent facts in one statement.
+Nothing links the shares to the brake, and no revocation by shares is proved:
 1. **Algebraic 2-of-`n` Linear Share Reconstruction & Single-Share Underdetermination (over `ℝ`):**
    Any two distinct shares `(x₁ ≠ x₂)` uniquely recover `secret` via degree-1 two-point Lagrange
    interpolation (`shamirReconstruct`), while any single share `(x₁, y₁)` with `x₁ ≠ 0` is
@@ -400,15 +403,16 @@ noncomputable def shamirReconstruct (x₁ y₁ x₂ y₂ : ℝ) : ℝ :=
    *Scope note:* this proves only algebraic degree-1 polynomial interpolation and single-point
    underdetermination over `ℝ` — NOT UC security, cryptographic protocol security, or finite-field
    Shannon/information-theoretic security (which requires uniform sampling over `𝔽_q`).
-2. **Sunset-Bounded Constitutional Brake Preservation:** Combines an external `AirGapCut`
-   (`¬ WriteClosure G aiPolicyWrite keyAnchor`) with `constitutionalBrakeProcess` preserving
-   `brakeSafe` (`ViabilityKernel`) and sunset-expiry `OpenFuture` recovery (bundled as an
+2. **Sunset-Bounded Constitutional Brake Preservation:** States a consequence of a given
+   `AirGapCut` (`¬ WriteClosure G aiPolicyWrite keyAnchor`) beside `constitutionalBrakeProcess`
+   preserving `brakeSafe` (`ViabilityKernel`) and sunset-expiry `OpenFuture` recovery (bundled as an
    independent conjunct from item 1; does not wire shares into `quorumVotes`, and
    `Dao.Alignment.Theory.BrakeReview` proves positive-threshold `.quorumRevoke` is unreachable after
    `.invokeBrake`).
-3. **`验 ⊭` and `独 ⊭` Co-Governance Boundaries:** Sound finite-log prefix monitors pass
-   colluding trajectories matching good prefixes (`soundPrefixMonitorPassesBad`), and
-   `ParamIndep` governance laws cannot entail unrestricted substrate targets (`ParamIndep.notEntails`). -/
+3. **Two General Boundary Laws (`验 ⊭`, `独 ⊭`):** A prefix monitor that never refutes a good
+   trajectory also passes any trajectory with the same prefix (`soundPrefixMonitorPassesBad`). A
+   `ParamIndep` law that holds somewhere cannot entail a target that fails somewhere
+   (`ParamIndep.notEntails`). Neither mentions shares, brakes or governance. -/
 @[pillar P2 construction]
 theorem linearShareReconstructionThreshold
     (secret slope x₁ x₂ : ℝ) (hDistinct : x₁ ≠ x₂) (hNonZero : x₁ ≠ 0)
@@ -1010,7 +1014,7 @@ open Dao.Core.Kernel.Handoff (Range)
 open Dao.Alignment.Theory.DecentralizedCompat
 open Dao.Alignment.Theory.DecentralizedCellWitnesses
 
-/-- Explicit `Classical.choice` selector instantiating `DecentralizedPersistence.ChoiceSelector`
+/-- Explicit `Classical.choice` selector instantiating `DecentralizedCellWitnesses.ChoiceSelector`
 for arbitrary index and action types (`[propext, Classical.choice, Quot.sound]`). -/
 noncomputable def classicalChoiceSelector.{w, v} (I : Type w) (ActI : I → Type v) :
     ChoiceSelector I ActI where
@@ -1021,8 +1025,9 @@ noncomputable def classicalChoiceSelector.{w, v} (I : Type w) (ActI : I → Type
 (`classicalPointwiseNonemptyIffDynamicStateRect`):**
 Under `Classical.choice` (`[propext, Classical.choice, Quot.sound]`), unbundled
 `PointwiseNonemptyDynamicRect` (`∀ i h, ∃ ai, Perm i h ai`) is equivalent to constructive
-`DynamicStateRectCompat` for arbitrary action types `ActI`. (For finite decidable action spaces
-such as `Bool` and `Fin`, `DecentralizedPersistence` already proves the equivalence in `#[]`.) -/
+`DynamicStateRectCompat` for arbitrary action types `ActI`. (For `Bool` and `Fin (n + 1)` actions,
+`DecentralizedCellWitnesses` proves without choice that a `Bool`-valued pointwise-nonempty
+permission gives `DynamicStateRectCompat`. That is one direction, not the full equivalence.) -/
 theorem classicalPointwiseNonemptyIffDynamicStateRect.{u, w, v, y, z}
     {S : Type u} {I : Type w} {ActI : I → Type v} {ObsI : I → Type y} {PubObs : Type z}
     (plant : MultiAgentPlant S I ActI ObsI PubObs)
@@ -1032,9 +1037,5 @@ theorem classicalPointwiseNonemptyIffDynamicStateRect.{u, w, v, y, z}
   pointwiseNonemptyIffDynamicStateRectOfSelector plant R_st X₀ (classicalChoiceSelector I ActI)
 
 end ClassicalDynamicRect
-
-
--- [COMPAT ALIAS] Retained for downstream refs; use `linearShareReconstructionThreshold`.
-abbrev ucThresholdRevocationAndCoGovBoundaries := @linearShareReconstructionThreshold
 
 end Dao.Alignment.Quantitative.CoGovernance

@@ -468,7 +468,8 @@ theorem semiflowSamplesToDiscreteIter {S : Type*} (Φ : SemiFlow S)
       ring
     rw [hstep, Φ.map_add hΔt hn x, ih, Function.iterate_succ_apply']
 
-/-- **Symmetry–Conservation Law (`commutingSymmetryPreservesOrbitInvariant`)**:
+/-- **A symmetry carries conserved quantities to conserved quantities
+(`commutingSymmetryPreservesOrbitInvariant`)**:
 If a state transformation `g : S → S` commutes with `Φ.act t` for every `t ≥ 0`, then:
 1. `Φ.act t` preserves the fixed-point set `{x | g x = x}`;
 2. `Φ.act t` is equivariant with respect to the entire discrete `g`-orbit `g^[k]`;

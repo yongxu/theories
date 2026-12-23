@@ -60,7 +60,7 @@ $$\mathfrak{W} = \Big(\,\underbrace{(W, \text{Act}, R_{\text{world}}, D)}_{\text
 
 ### 2.3 `CoverSite` vs `ScopedCharts` 与 `Continuation.Same` `[已证]` + `[构造/规范]`
 - **统一路由判据 `ProperlyNested`（[`SerialStream.lean#L241-L264`](../../../formal/Dao/Core/Communication/SerialStream.lean#L241-L264)）：**  
-  - 交错跨度（如 `互文`、`秦时明月汉时关` `(0,2)/(1,3)`）违反 `ProperlyNested`（`crossingSpansNotProperlyNested`），强行压平入栈必生 `FiberSplit`（`flatteningCrossingCreatesFiberSplit`），故必须路由至离散站点 **`CoverSite`** 做无序层粘合（`globalGlueIffCompatCocone`），并明确区分**「指定截面相容」「全局解释存在」「全部合法解释对当前任务同答」**三件事（[`15 §5.5`](15-deep-review-astra.zh.md#L749-L760)）。
+  - 交错跨度（如 `互文`、`秦时明月汉时关` `(0,2)/(1,3)`）违反 `ProperlyNested`（`crossingSpansNotProperlyNested`），不能按嵌套栈处理（`constantMapMergesPositions` 只说常映射分不出位置，没有证明压平入栈必生 `FiberSplit`），故设计上路由至离散站点 **`CoverSite`** 做无序层粘合（`globalGlueIffCompatCocone`），并明确区分**「指定截面相容」「全局解释存在」「全部合法解释对当前任务同答」**三件事（[`15 §5.5`](15-deep-review-astra.zh.md#L749-L760)）。
   - 严格嵌套且处可逆推演模态时，退化为认识层 **`ScopedCharts`**（`outerFramesPreserved`、`pushPopRollbackExact` 要求 `ScopedState S S` 或单射恢复截面 `restore(mkFrame(s)) = s`）。
 - **有损封口 `lossyFaceSeal` 的双层保真门槛：**  
   `lossyFaceSeal` 是作用于退栈边界的观察商投影：除当前步无 `FiberSplit`（`exactSealIffNoFiberSplit`）外，还必须按 [`Continuation.lean`](../../../formal/Dao/Core/Kernel/Continuation.lean#L26-L79) 满足**后续同答 `exactSummaryIffSame`**（防 `swap` 反例！）以及**摘要自更新封闭性** $q(s)=q(t) \implies q(f(s,a))=q(f(t,a))$（若要在摘要上直接继续演算）。
@@ -72,7 +72,7 @@ $$\mathfrak{W} = \Big(\,\underbrace{(W, \text{Act}, R_{\text{world}}, D)}_{\text
   `Synced ↔ ResetsOn`——1D 串行流通过**非单射商压缩**把异构内部状态重置到公共读出纤维（满射/对合步进永不同步 `surjectiveStreamNeverSyncs`）；其阴影是隐藏维上的 **`Response.conflict`**（`surfaceSyncAllowsDecisionConflict`）。须注意：不同解释给出不同推荐动作（如 `{等待, 停止}` vs `{继续, 停止}`）只要仍存共同可行动作 `停止` 即不属行动冲突，真正冲突是**不存在依赖可见观察的统一规则 `Response.Shared`**。决前探针 `preCutProbeRestoresShared` 仅对已登记维度有效（`SLICE3-BLIND-V1` `DEFEATED / STOP`）。
 - **自反演化即 $(\tau_\pi, \mathcal{C}_{\text{site}}, D_{\text{active}})$ 的四项合法改写：**
   1. **`解字`（Un-coarsening）：** 仅当有记录在案的有损压扁历史时，展开还原更细划分 $\tau_{(\text{token},\text{slice})}$（`decompressionRestoresLostDistinction`）；无记录诚实报 `未`。
-  2. **`开维`（Local Fiber Splitting + Site & Continuation Re-check）：** 当旧切片全盲（`allOldSlicesFailOnNovelSplit`）时，**探针 `probe : S → Bool` 只能来自外部现实碰撞或标 `闻` 人工提议并过预注册留出检验（同域未凝上限 3，防 `DE-14`）**——绝不可从旧系统内无中生有（`[不可自动化的外部边界]`）。拿到 `probe` 后，仅在碰撞等价类上生长 `ULift Bool` 相依纤维（`Openness.endogenousSigmaGenesis`），用 `CoverStageExpansion` 三票重验 `CoverSite`，**并依 [`Continuation.extensionIff`](../../../formal/Dao/Core/Kernel/Continuation.lean#L101-L105) 对所有既有摘要重检「新问题与新操作是否破坏原有 `Same` 同答关系」**（[`15 §5.6`](15-deep-review-astra.zh.md#L841-L852)）。
+  2. **`开维`（Local Fiber Splitting + Site & Continuation Re-check）：** 当旧切片全盲（`allOldSlicesFailOnNovelSplit`）时，**探针 `probe : S → Bool` 只能来自外部现实碰撞或标 `闻` 人工提议并过预注册留出检验（同域未凝上限 3，防 `DE-14`）**——绝不可从旧系统内无中生有（`[不可自动化的外部边界]`）。拿到 `probe` 后，仅在碰撞等价类上生长 `ULift Bool` 相依纤维（`Openness.openByProbe`），用 `CoverStageExpansion` 三票重验 `CoverSite`，**并依 [`Continuation.extensionIff`](../../../formal/Dao/Core/Kernel/Continuation.lean#L101-L105) 对所有既有摘要重检「新问题与新操作是否破坏原有 `Same` 同答关系」**（[`15 §5.6`](15-deep-review-astra.zh.md#L841-L852)）。
   3. **`凝结`（Causal Quotient Coalescence）：** 纯管因果等价商上的**独立重复杠杆压缩**（`EarnsCoalescence` + DAG 子项去重 + `c_drift > 0` + 跨独立情境），与 `开维` 破盲严格拆开记账。
   4. **`退`（Monotonic Chronicle Retirement）：** 只增纪年撤出被证伪覆盖与 `UseDecl`，保留纯 `理` 定理不撤、发出 Post-Cut Impact Notice，并永久保留反例防跨会话复活（`DE-18`）。
 

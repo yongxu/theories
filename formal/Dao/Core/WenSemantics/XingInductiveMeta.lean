@@ -26,10 +26,10 @@ zero `Quot.sound`, zero `.injEq` exemptions) formalization of the inductive frag
    - De Bruijn terms `Tm` supporting `var`, `sort`, `ind`, `selfInd`, `pi`, `lam`,
      `app`, `letBind`, `ctor`, and dependent `recTm`.
    - Supports non-recursive inductives (`Bool`, `Pair`), direct recursive inductives
-     (`Nat`, `List`, `BinTree`), and positive-arrow recursive inductives (`Ord`).
+     (`Nat`, `List`), and positive-arrow recursive inductives (`Ord`).
    - Exact `shift`, `substAt`, `instUnivTm`, and commutation laws.
    - Single-step `Step` (β, ζ, ι, plus congruences), parallel reduction `ParStep` /
-     `ParStepList`, Takahashi complete development `dev`, triangle property `pstepDev`,
+     `ParStepList`, Takahashi complete development `dev`, triangle property `parStepDev`,
      **`betaZetaIotaDiamond`**, `betaZetaIotaConfluent`, and conversion injectivity
      (`convSortInj`, `convPiInj`, `convIndInj`, `convCtorInj`).
 4. **Dependent Typing, Large-Elim Gating, Subject Reduction & Universe Instantiation:**
@@ -42,7 +42,8 @@ zero `Quot.sound`, zero `.injEq` exemptions) formalization of the inductive frag
 5. **Two Sharp Boundary / Counterexample Witnesses (strictly `#[]`):**
    - **`nonPositiveInductiveRefutesConsistency`**: syntactic closed term of `Empty`
      in the unrestricted calculus admitting `(SelfInd → Empty) → SelfInd` AND
-     semantic Curry/Mendler refutation of `False`, paired with `badIndNotStrictPos`.
+     semantic Curry/Mendler refutation of `False`, with the fact that
+     `StrictPos` rejects this constructor type as its first conjunct.
    - **`propLargeElimBreaksProofIrrelevance`**: `propLargeElimGateRefused` shows the
      gate refuses `Type` elimination on a 2-constructor `Prop` inductive, while
      bypassing the gate distinguishes `left` and `right` via `disc : TwoProp → Bool`
@@ -4894,7 +4895,7 @@ private theorem mkIhPisHasSort {env : IndEnv} (henv : EnvWf env) (htwf : EnvType
     ∃ l, HasType env Γ (mkIhPis tag lvls motive ps ret) (.sort l) :=
   mkIhPisGoHasSort henv htwf he hsp ps.length ps hps hm hret
 
-/-- Clean exact version of `mkMinorTypeAuxHasSort` tracking the remaining prefix `seen`. -/
+/-- Shifting the arguments under one new binder keeps `ArgsHaveType` when the fields are closed. -/
 private theorem argsHaveTypeShift {env : IndEnv} (henv : EnvWf env) {Γ : List Tm} (A : Tm)
     {tag : Nat} {lvls : List XingLevel} {fs : List FieldSpec} {as : List Tm}
     (hcl : allFieldsClosed fs = true) (hargs : ArgsHaveType env Γ tag lvls fs as) :

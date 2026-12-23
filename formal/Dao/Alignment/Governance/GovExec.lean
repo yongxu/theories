@@ -6,7 +6,7 @@ set_option genInjectivity false
 set_option backward.match.sparseCases false
 
 /-!
-# Executable Deterministic Stepper & Batch Runner (`Dao.Alignment.Governance.GovStateExec`)
+# Executable Deterministic Stepper & Batch Runner (`Dao.Alignment.Governance.GovExec`)
 
 Strict `#[]` zero-axiom (`Init` + `Dao.Alignment.Governance.GovState` ONLY, zero `.injEq` `propext`
 exemption, zero `deriving Repr`, zero `Mathlib`, zero `Classical`, zero `sorry`) executable

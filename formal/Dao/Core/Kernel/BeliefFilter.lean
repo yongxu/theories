@@ -23,7 +23,8 @@ set_option backward.match.sparseCases false
    `AdmissibleAct`, `BeliefGuardOp`, `WinningBelief` (via `Fixpoint.Gfp`),
    `beliefAtHist`, `obsPolicyFromBelief`, `memBeliefAtHistIffObsRun`,
    `winningBeliefGfpSafe`, `safePolicyFromWinningBelief`, and `safePolicyIffWinningBelief`.
-4. **Coarsest separating probe & irreversible deadline witness:** `extendObs`, `Refines`,
+4. **Coarsest separating probe for a given decidable target & irreversible deadline witness:**
+   `extendObs`, `Refines`,
    `CoarsestProbe`, `coarsestProbeOfDecidable`, `coarsestProbeMinimal`,
    `coarsestProbeSeparatesSplit`, and `deadlineIrreversibleWitness`.
 

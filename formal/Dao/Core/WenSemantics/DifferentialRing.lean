@@ -21,9 +21,9 @@ Rank-0 `Init`-only, strictly `#[]`-axiom formalization of the `导` (algebraic d
    Proves with `0` axioms (`@[pillar P2 construction]`) that dual-number execution computes the
    exact pair `(eval e, eval (symDeriv e))` and commutes with substitution via the chain rule.
 4. **Domain-Guarded Calculus (`GuardedDiffExpr`, `DiffDomainValid`, `diffDomainGuardBlocksZeroLn`):**
-   Separates ring-total `导` from inverse/logarithmic expressions (`inv`, `ln`) guarded by explicit
-   positivity/nonzero predicates, proving (`@[pillar P1 obstruction]`) that blind differentiation
-   through `ln 0` violates `DiffDomainValid` and refutes unguarded certification.
+   Expressions with `inv` and `ln`, and a validity judgment that asks for a nonzero or positive
+   argument. If zero does not count as positive, `ln` of an argument with value zero is not valid.
+   No derivative is defined on these expressions.
 -/
 
 namespace Dao.Core.WenSemantics.DifferentialRing
@@ -383,8 +383,8 @@ inductive DiffDomainValid {R : Type u} (isNz isPos : R → Prop) (val : GuardedD
       DiffDomainValid isNz isPos val (.ln a)
 
 /-- **Domain Guard Obstruction (`diffDomainGuardBlocksZeroLn`, P1 obstruction, `0` axioms):**
-any logarithmic expression whose argument evaluates to a non-positive value (in particular `0`)
-is unconditionally rejected by `DiffDomainValid`, blocking unguarded symbolic rules like `d/dx ln 0`. -/
+if zero does not satisfy `isPos`, then `ln arg` is not `DiffDomainValid` when `arg` has value zero.
+Other non-positive values and derivatives are not treated here. -/
 @[pillar P1 obstruction]
 theorem diffDomainGuardBlocksZeroLn {R : Type u} (rc : CommRingData R)
     (isNz isPos : R → Prop) (val : GuardedDiffExpr R → R)
@@ -408,8 +408,7 @@ theorem diffDomainGuardBlocksZeroInv {R : Type u} (rc : CommRingData R)
   | inv _ hNz =>
     exact hNotNzZero (Eq.ndrec hNz hArgZero)
 
-/-- Concrete `Bool` domain witness on `Nat`-signed discrete pairs: strictly positive `Nat` predicate
-(`0 < n`) rejecting `0` constructively without axioms. -/
+/-- Zero is not a positive natural number. -/
 theorem natPosRejectsZero : ¬ (0 < (0 : Nat)) :=
   Nat.lt_irrefl 0
 

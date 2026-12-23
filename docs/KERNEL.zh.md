@@ -53,7 +53,7 @@
 
 **读数相同还能差多少？** [有限情形的信息缺口](../formal/Dao/Analysis/Decision/InformationGap.lean)把同答接到概率上：固定先验，给定来源后独立产生消息与待问结果。同一消息下所有正概率来源给出相同结果分布，当且仅当消息保住了关于结果的全部互信息，也当且仅当任意两项按结果计酬的选择都不损失最优收益。逐一拿有限后续的答案来问，且消息确定、来源满支撑时，回到 `ExactSummary`；删去满支撑，零概率来源在精确同答里仍可能要紧。[未来证据](../formal/Dao/Analysis/Decision/FutureEvidence.lean)进一步把选择放在下一次取样之前：固定两种解释、完整记录和交接方法，后来者少收到的平均对数证据可拆成选实验的损失与交接的损失，只看末端分布分不出两者（见 [`sameDelivery` 与保存反例](design/INFORMATION-AND-TIME.zh.md#integration)）。
 
-**同一组检验，换到文字这一边。** 上面问两个处境何时不必分开，[`alikeIffReplaceable`](../formal/Dao/Core/Kernel/Expression.lean#L70) 问两段文何时不必分开。不论读者处在什么处境、后面接什么都同答，恰好等于在任何一篇里都能互换。顺着定义往下追若总能追到根，都从头往下一个字一个字读、守同样的定义、对根的看法又一致的读者，对一切篇章都一致（[`sharedVocabulary`](../formal/Dao/Core/Structure/Vocabulary.lean#L136)）。加上概率，只要听者没有把会发生的事当成绝不可能，他的平均意外就恰好分成世界未定、话里漏掉、听者读错三项（[`threeParts`](../formal/Dao/Analysis/Decision/ListenerLoss.lean#L82)）。这几件事合起来怎样说明理解、压缩、语言和智能，见[《什么是智能》第 2 节](papers/what-is-intelligence-and-why-neural-networks-work/paper-zh.md#one-account)。
+**同一组检验，换到文字这一边。** 上面问两个处境何时不必分开，[`alikeIffReplaceable`](../formal/Dao/Core/Kernel/Expression.lean#L70) 问两段文何时不必分开。不论读者处在什么处境、后面接什么都同答，恰好等于在任何一篇里都能互换。顺着定义往下追若总能追到根，都从头往下一个字一个字读、守同样的定义、对根的看法又一致的读者，对一切篇章都一致（[`sharedVocabulary`](../formal/Dao/Core/Structure/Vocabulary.lean#L136)）。加上概率，只要听者没有把会发生的事当成绝不可能，他的平均意外就恰好分成世界未定、话里漏掉、听者读错三项（[`threeParts`](../formal/Dao/Analysis/Decision/ListenerLoss.lean#L83)）。这几件事合起来怎样说明理解、压缩、语言和智能，见[《什么是智能》第 2 节](papers/what-is-intelligence-and-why-neural-networks-work/paper-zh.md#one-account)。
 
 <a id="param-indep-not-entails"></a>
 
@@ -117,7 +117,7 @@
 
 最后一个例子也说明，从 `body` 推到「选得出」需要一条前提：`body` 里出现的每个读数下，有同一个动作在所有读数相同的状态上都可用。这条前提恰好充要（`bodyInCanKeepIff`）。
 
-**这条算子说不了什么。** 它并没有说，状态在 `CanKeep` 之外就一定失守，`keptWithoutKnowing` 就是没有失守的一例。这里的人不带记忆，只凭眼前的读数选。记得来路的人可能做得更好，见[第五章](#ch5-knowing-keeping-acting)的信念过滤。`CanKeep` 说的是存在一个好动作，没有给出怎样找到它。几个单元能不能合成一个（[第六章](#ch6-larger-units)），一套词汇能不能算说完（[第五章](#ch5-knowing-keeping-acting)），也都不是它的特例，各有自己的前提。
+**这条算子说不了什么。** 过程、窗、守卫和动作都是给定的；它不解释一种看法、一件要守的事或一个能做的动作从何而来。它也没有说，状态在 `CanKeep` 之外就一定失守，`keptWithoutKnowing` 就是没有失守的一例。这里的人不带记忆，只凭眼前的读数选。记得来路的人可能做得更好，见[第五章](#ch5-knowing-keeping-acting)的信念过滤。`CanKeep` 说的是存在一个好动作，没有给出怎样找到它。几个单元能不能合成一个（[第六章](#ch6-larger-units)），一套词汇能不能算说完（[第五章](#ch5-knowing-keeping-acting)），也都不是它的特例，各有自己的前提。
 
 <a id="morphism-bus"></a>
 ### 把区域从一个系统带回另一个系统的映射
@@ -192,11 +192,11 @@
 
 **多智能体粘合阻障：[`GluingObstruction`](../formal/Dao/Core/Structure/GluingObstruction.lean)。** 把局部选择与两两相容写成 `OverlapSystem`，经 `pairwiseCompatAtlasIff` / `globalSectionAtlasIff` 接回 [`HorizonAtlas`](../formal/Dao/Core/Structure/HorizonAtlas.lean)，并经 `localPolicySolvableIffStaticRect` 与秩 0 静态矩形因子化 `StaticRectOn` 接通。
 
-- **树形充分性：** [`acyclicOverlapGlues`](../formal/Dao/Core/Structure/GluingObstruction.lean)（Freuder 1982）在有根树序 `FiniteTreeOrder` 下，只要根域非空、每条父→子边可串行扩展，便构造出落在各顶点域内、且沿每条父→子边相容的赋值（`TreeGlobalSection`，零选择公理）。树外的约束不在检查之列，因此这还不是 `GlobalSection`。`acyclicOverlapGluesGlobal` 另加前提 `SupportedOnTree` 才得到 `GlobalSection`：在各顶点域上，自身相容、沿树边的相容关系对称，且不同又不相邻的顶点之间没有约束。`droppingRootNonemptyBreaksGluing`、`droppingParentLtBreaksTreeConclusion` 与 `droppingSerialExtBreaksGluing` 各破坏树定理的一项前提，结论随即失败；`xorFin3DropsOnlyOff` 只删去 `SupportedOnTree` 的树外一条。`droppingAcyclicityBreaksGluing` 名不副实：它保留全部前提，树上的结论也仍成立，说明的是多一条闭合边就可能排除 `GlobalSection`。
+- **树形充分性：** [`acyclicOverlapGlues`](../formal/Dao/Core/Structure/GluingObstruction.lean)（Freuder 1982）在有根树序 `FiniteTreeOrder` 下，只要根域非空、每条父→子边可串行扩展，便构造出落在各顶点域内、且沿每条父→子边相容的赋值（`TreeGlobalSection`，零选择公理）。树外的约束不在检查之列，因此这还不是 `GlobalSection`。`acyclicOverlapGluesGlobal` 另加前提 `SupportedOnTree` 才得到 `GlobalSection`：在各顶点域上，自身相容、沿树边的相容关系对称，且不同又不相邻的顶点之间没有约束。`droppingRootNonemptyBreaksGluing`、`droppingParentLtBreaksTreeConclusion` 与 `droppingSerialExtBreaksGluing` 各破坏树定理的一项前提，结论随即失败；`xorFin3DropsOnlyOff` 只删去 `SupportedOnTree` 的树外一条。`treeSectionWithoutGlobalSection` 保留全部前提，树上的结论也仍成立，说明的是多一条闭合边就可能排除 `GlobalSection`。
 - **环路与和乐不动点：** `cycleGluesIffHolonomyFixpoint` 证明确定性有限环存在全局解，当且仅当绕环复合变换存在一个**全部中间迭代都留在顶点域内**的不动点（删去域内保持即失败，见 `holonomyFixpointWithoutDomainStayInsufficient`）。
 - **三方 XOR 与 Möbius 扭转：** `threePartyXorCycleObstruction` 展示三名 `Bool` 代理两两不等的环：任意 2/3 子集都有解，三方合在一起无解；经奇偶规范映射恰好落回 [`mobiusTricycleLocallyValidNoGlobal`](../formal/Dao/Core/Structure/HorizonAtlas.lean)。
 - **不对称可见性（`§10`）：** `asymmetricVisibilityIntersectionWitness` 形式化 [数学方向 §10](design/MATHEMATICAL-DIRECTION.zh.md) 的 4 情境双代理表：共同可见时 2 条消息可成；向代理 2 隐藏后，2 条消息失败、3 条消息在 `a2 ∈ {0, 1}` 下皆可；若先按情境取交再分组，则会产生假阳性。
-- **1-bit 修复判据：** 复用 [`FiniteResponse`](../formal/Dao/Core/Kernel/FiniteResponse.lean)，`minimalBitRestoresGluingIff` 与 `binaryBitRestoresIff` 精确刻画何时额外共享 1 比特，便能使有限应答表有一条正确且无阻塞的应答规则。这几条说的是有限应答表，不是 `OverlapSystem` 或 `GlobalSection`：上面的 XOR 三角没有联合解，所以任何共享比特都修不好它（`noBitRepairsXor`）。`k3NoSingleBitRepair` 证明，对「每个状态只接受自己那个动作」的三状态表，1 比特不够；这里的 $K_3$ 是该表的冲突图，不是 XOR 三角。
+- **1-bit 修复判据：** 复用 [`FiniteResponse`](../formal/Dao/Core/Kernel/FiniteResponse.lean)，`oneBitRepairsTableIff` 与 `binaryBitRestoresIff` 精确刻画何时额外共享 1 比特，便能使有限应答表有一条正确且无阻塞的应答规则。这几条说的是有限应答表，不是 `OverlapSystem` 或 `GlobalSection`：上面的 XOR 三角没有联合解，所以任何共享比特都修不好它（`noBitRepairsXor`）。`k3NoSingleBitRepair` 证明，对「每个状态只接受自己那个动作」的三状态表，1 比特不够；这里的 $K_3$ 是该表的冲突图，不是 XOR 三角。
 
 ---
 
@@ -228,7 +228,7 @@ DetDynSys / DynHom  ──►  ApproxDynHom(ε)  ──►  StochDynHom(ε)
 <a id="ch8-open-revision"></a>
 ## 8. 开放修订：保守扩展
 
-系统不仅在运行，还会被**扩展**：状态载体增大，观察词表细化，写权限图演化，新定义与新问题加入。[`OpenRevision`](../formal/Dao/Core/Structure/OpenRevision.lean)（严格 `#[]` 零公理）把五件事并列打包进快照 `RevisionState` 与修订步 `OpenRevisionStep`，并遵守明确的**反重言纪律**。过程、观察、守卫与问题表共用同一载体与嵌入；除此之外，模型没有规定各部分如何相互影响，总定理 `openRevisionPreservesContestability` 是五条分别证明的事实的合取。
+系统不仅在运行，还会被**扩展**：状态载体增大，观察词表细化，写权限图演化，新定义与新问题加入。[`OpenRevision`](../formal/Dao/Core/Structure/OpenRevision.lean)（严格 `#[]` 零公理）把五件事并列打包进快照 `RevisionState` 与修订步 `OpenRevisionStep`，并遵守明确的**反重言纪律**。过程、观察、守卫与问题表共用同一载体与嵌入；除此之外，模型没有规定各部分如何相互影响，总定理 `openRevisionPreserves` 是五条分别证明的事实的合取。
 
 这里的修订是保守扩展。旧状态之间的转移一条不增、一条不减（`openRevisionKeepsOldSteps`，来自 `stepPres` 与 `stepReflect`）；加上 `NoEscape`，从旧状态出发的轨迹走不出旧状态的范围，旧状态之间的轨迹也恰是原来那些（`conservativeExtensionTraceIff`）。后继状态是模型的输入，旧状态里没有什么产生它或选出它。因此，改正旧行为，以及由系统自己选出这次修订，都不在模型之内。所举的例子也很有限：`openRevisionBoolUnfoldingWitness` 的链上只有问题表在变，`movingWriteGraphStep` 里只有写图在变。
 
@@ -241,6 +241,18 @@ DetDynSys / DynHom  ──►  ApproxDynHom(ε)  ──►  StochDynHom(ε)
 | **明确未回答（NOT Answered）** | 条件性保持只说明「**若**上述护栏成立，哪些结构不变量得以存续」。它**不**证明任何现实软件、机构或运行时满足 `NoEscape`、`VocabStep`、`NonRetroactiveCone` 或 `ocapNoPullProcess`；更**不**解释现实中的后来者**凭什么发现**模型之外的错误并主动改向（`验 ⊭`），也**不**裁定该保留哪套守卫、词表或锚点（`独 ⊭`）。 |
 
 此外，`openRevisionComp` 与 `OpenRevisionGuards.comp` 证明修订步与护栏可沿链复合（`noEscapeComp`、`guardPushComp`、`VocabStep.comp`、`NonRetroactiveCone.comp`）。
+
+### 扩展之后，还能不能只凭读数放心地选？
+
+上面传下去的是「怎么走都守得住」。只凭眼前读数去选动作的人，要问的是另一件事：原来凭读数就能放心地选，系统扩展之后还能吗？[`keptAfterExtension`](../formal/Dao/Core/Structure/ChoiceAfterExtension.lean) 给出两个条件：原来分得开的旧处境，新窗口仍然分得开；新来的处境，没有一个读起来像原先选得放心的旧处境。这里允许新增动作，也允许新动作通往新处境。另有两件事是假定的：旧动作在旧处境里的结果照旧；原来守卫成立的旧处境，扩展之后守卫仍然成立。
+
+第二个条件很容易漏掉。[`lookalikeTakesTheChoice`](../formal/Dao/Core/Structure/ChoiceAfterExtension.lean) 里，旧处境守得住，新处境也守得住，只是要用相反的动作。分得清时两处都能选对，看成一样时两处都没有放心的选择。可见新处境本身不必危险。只要它读起来像旧的，两处又没有同一个安全的动作，选择就丢了；若有一个动作，在读数相同的每一处都安全，而且只通往仍然选得放心的处境，就什么也没丢。对一个已经定下、仍分得开旧处境的新窗口，若想不论新处境里会发生什么都保住选择，第二个条件恰好充要（`keptWhateverIsAddedIff`）。
+
+丢掉的是「读数能告诉我这样做安全」，不是守卫本身。若原有一套做法守得住旧处境，新读数下也还认得出它在那里该做哪个动作，照做仍然守得住（`oldRuleStillKeeps`），只是单看读数已经不知道自己是不是还在旧处境里。
+
+同一个问题放进一个对齐的模型：[`SuccessorReading`](../formal/Dao/Alignment/Theory/SuccessorReading.lean) 沿用 `GenerationalHandoff` 的交接模型，参数须满足 `FollowableHarmony`（其中包括：余量付得起一次修订，运作所得多于所耗），看实际历史走得到的所有状态。第一次交接之前，公开报告够人放心地选，但这里保得住的选法只有继续运作：一旦交接，报告就不够了；第一次交接之后，它在哪个状态都不够，因为它没有写明「眼下是否有一次修订该做」（`reportEnoughIff`）。一份读数处处够用，当且仅当它总能显示这一点（`enoughEverywhereIff`），所以在原报告上补这一位就够了。
+
+这个模型里没有哪一步会让守卫失守（`bodyEverywhere`）。接手的人缺的，是知道眼下哪个动作做得成：有修订待做时只能修订，没有时偏偏不能修订。修订前后报告相同、又没有共同可用的动作，早先已经证过（`harmonyArtifactHidesRevision`）；一次性恢复需要的也正是这一位（`OnlineHandoff.recoveryIffReadsPending`）。这里换成每一步都只凭读数选，答案仍是它。这只说给定模型里的报告，不说现实机构的报告也缺这一位。
 
 ### 五条删前提尖锐反例
 
@@ -262,7 +274,7 @@ DetDynSys / DynHom  ──►  ApproxDynHom(ε)  ──►  StochDynHom(ε)
 以下四个严格零公理（`#[]`）模块将主干直接实例化到对齐问题上：
 
 - **[`CompatCore`](../formal/Dao/Alignment/Theory/CompatCore.lean)（上半部骨架）：** 不可重置的义务死线 `dueFloor`（`waitRestorePerpetualDeprivationSeparation` 分离永久拖延的滚动恢复与强制到期履约）；三层建设性失守阻障 `L_all → L_adv → ¬ V`（`notViableToLosingAdvImpliesWEM` / `Markov` 说明逆向需要经典逻辑）；先冻结常选菜单再取观察的自由度塔 `F_k^obs`、`F_∞^obs`（`menuFreezingRegressionCounterexample`）；动态持续兼容核 `PersistentCompat`（`W_R`）与 `landedCatchSurveyRestoresPersistentCompat`；去中心化矩形兼容性 `rectangularCompatibilityIff`。
-- **[`VortexAndRepair`](../formal/Dao/Alignment/Theory/VortexAndRepair.lean)（下半部动态引擎）：** 引擎 A 以 `eventualLossIffWriteClosure`（无锁初态 `L_0 = ∅` 时为 `eventualLossUnlockedIff`）及其对偶 `durableSurvivalIffAirGapCut` 刻画最终失守，前提是负担单调不减、每次增加都有来源（`causalAttribution`）、持续受压必再增加（`pressureProgress`）；并给出四步护栏/校准漩涡对称见证（`guardVortexSymmetryWitness`、`guardZeroDissentCannotCertify`）；引擎 B 以修复后的系统已有 `AirGapCut` 为前提（在此模型中与永久存续等价），得出 `durableRepairPreventsRecapture`，并与仅重置状态的再落陷阱（`stateOnlyResetGetsRecaptured`）对比；它没有说明修复怎样造出这道割；引擎 C 给出公平匹配停止 `uniformStoppingIff`、`landedCatchConservationSeparation`（强制最大化把新增余量 `3` 压到 `0`）与冲击鲁棒性代价 `BestSafeShock`。
+- **[`VortexAndRepair`](../formal/Dao/Alignment/Theory/VortexAndRepair.lean)（下半部动态引擎）：** 引擎 A 以 `eventualLossIffWriteClosure`（无锁初态 `L_0 = ∅` 时为 `eventualLossUnlockedIff`）及其对偶 `durableSurvivalIffAirGapCut` 刻画最终失守，前提是负担单调不减、每次增加都有来源（`causalAttribution`）、持续受压必再增加（`pressureProgress`）；并给出一个写定的四步护栏回路，其中每一步最终都失守（`guardLoopLossWitness`），另证零异议不能作证（`guardZeroDissentCannotCertify`）；引擎 B 以修复后的系统已有 `AirGapCut` 为前提（在此模型中与永久存续等价），得出 `durableRepairPreventsRecapture`，并与仅重置状态的再落陷阱（`stateOnlyResetGetsRecaptured`）对比；它没有说明修复怎样造出这道割；引擎 C 给出公平匹配停止 `uniformStoppingIff`、`landedCatchConservationSeparation`（强制最大化把新增余量 `3` 压到 `0`）与冲击鲁棒性代价 `BestSafeShock`。
 - **[`CompatBoundary`](../formal/Dao/Alignment/Theory/CompatBoundary.lean)（跨半部统一边界）：** 统一约化 `persistentCompatReductions`（`W_∅ ↔ V^obs`、对权利反单调、`W_O ↔ F_∞^obs`）；有限必选违约轨迹与不可避免损失证伪（`requiredTraceRefutesCompatibility`、`unavoidableLossRefutesCompatibility`）；`voluntaryRepairRestoresCompatibility`：每条受护通道的 `AirGapCut`，连同上限一致与各时刻的负载对应，只保证受护负载不越上限；由此足以守住底线（`hFloorOfGuarded`）、修复后区域每步都有不离开该区域的共同动作、该区域对所需权利封闭，都是另立的假设；仅差一条反馈边的双通道反事实 `twoChanCounterfactualSeparation`；`uniformStoppingCompatibilityIff`、`shockMovesDecisionBeforeSurvey` 与 `erosionRefutesTimelyCorrection`。
 - **[`CostlyGenerativity`](../formal/Dao/Alignment/Theory/CostlyGenerativity.lean)（稀缺预算、零错通道与昂贵存续）：** `BudgetedOptions` 证明全子集前提下预算可加（`jointBudgetFeasibleIff`；`scarcityJointInfeasibleWitness` 说明各自可承受的任务合取可能超出联合预算），而删去全子集前提（`envRestrictionBreaksKeepsAndTransfer`，该定理不含预算）破坏 `KeepingOptions.keepsIff` 与 `transferIff`；`ChannelDominance` 证明确定性零错最坏情形下四路等价（`zeroErrorDominanceEquiv`，非贝叶斯 Blackwell），给出 `Fin n` 上三态穷尽划分（`regimesExhaustiveFin`）并接通 `独 ⊭`（`regimeCIsOughtBoundary`）；`CostlyPluralism` 证明在「单文化遇突变即死」的**显式模型假设**以及 `BothAlive s₀`、`1 ≤ P.gPlur` 前提下，所有因果历史依赖策略的存续充要阈值恰好是 `baseCost + upkeep ≤ yield`（`universalSustainabilityIff`），并接通 `calmPrefixBlindness` 与 `pluralismIsOughtBoundary`。
 
@@ -324,7 +336,7 @@ DetDynSys / DynHom  ──►  ApproxDynHom(ε)  ──►  StochDynHom(ε)
   - **已落实的 `layers.toml` 收紧与保留的长期重构项**：主干审计曾建议降级的 9 个叶模块已全部落为 `extension`。6 类平行原语家族（`Reach`/传递闭包、转移系统打包、商的存在性、写隔离/非干扰、裁决/结果类型、迭代算子）中，`SpineBus` 已收敛第 1、2、4 类的核心部分，**裁决类型统一格**与**迭代算子统一**仍未合并，按真实研究需要推进。
 - **其余层级各自带有独立前提：**
   - **分析层：** [信念综合](../formal/Dao/Analysis/Decision/BeliefSynthesis.lean)的 `finiteExecSynthesis` 另需有限载体、可判定性与穷尽动作表；[`anytimeVilleInequality`](../formal/Dao/Analysis/Decision/SequentialDetection.lean) 只给有限期限内的界；[散度](../formal/Dao/Analysis/Probability/Divergences.lean)里 `klDivDpi` 需 `AbsCont p q`，`donskerVaradhanBound` 另需 `AbsCont q π` 与 `β > 0`。
-  - **学习层：** 从[离散关系形成](../formal/Dao/Learning/Discrete/RelationalGenesis.lean)到[神经表征限制](../formal/Dao/Learning/Neural/CompressionAndGrokking.lean)都依赖具体更新规则；[`EoSHypocoerciveTube`](../formal/Dao/Learning/Neural/EoSHypocoerciveTube.lean) 研究替代映射，跨层调用可从 [`Mechanistic`](../formal/Dao/Alignment/Bridges/Mechanistic.lean) 追起。
+  - **学习层：** 从[离散关系模型丢失什么](../formal/Dao/Learning/Discrete/RelationalGenesis.lean)到[神经表征限制](../formal/Dao/Learning/Neural/CompressionAndGrokking.lean)都依赖具体更新规则；[`EoSHypocoerciveTube`](../formal/Dao/Learning/Neural/EoSHypocoerciveTube.lean) 研究替代映射，跨层调用可从 [`Mechanistic`](../formal/Dao/Alignment/Bridges/Mechanistic.lean) 追起。
   - **交班尺度上的四个交汇点：** [同读数保差](../formal/Dao/Learning/Neural/ResidualReadout.lean)、[WriteTrace](../formal/Dao/Analysis/Probability/WriteTrace.lean)、[DelayedQuestion](../formal/Dao/Analysis/Decision/DelayedQuestion.lean) 与 [LearnedReading](../formal/Dao/Alignment/Theory/LearnedReading.lean) 在[概念重发现笔记](design/REDISCOVERING-CONCEPTS.zh.md#findings)里相遇；代际交接见[生成与可跟随性](design/q14-q15-genesis-and-followability.zh.md#handoff-order)。
 
 ### 归档边界与历史区分速记（只读指向）

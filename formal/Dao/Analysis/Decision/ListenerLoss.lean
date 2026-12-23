@@ -12,8 +12,9 @@ surprise at what does follow, in nats.
 * forgotten: what the source settled and the message left out, which is `InformationGap.gap`;
 * misread: how far the listener's expectation is from what the message really says.
 
-The last part shows in the record of messages and what followed them, and more of that record can
-remove it. The first two do not come apart there: `sameRecordSameSum` and `cannotTellApart`. So a
+The last part can be read from the joint distribution of messages and what followed them. That a
+longer record lets the listener remove it is not proved here. The first two parts cannot be told
+apart from that distribution: `sameRecordSameSum` and `cannotTellApart`. So a
 listener who has only the messages and what followed cannot find out whether the world was open or
 the words were poor. That takes another look at the source, or someone who kept the difference.
 

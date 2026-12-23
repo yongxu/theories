@@ -30,8 +30,10 @@ matching `docs/design/wen-unification/WEN-CORE-SPEC-V1.zh.md`:
    whereas capture-avoiding `substAt` preserves the type of the exact same β-redex.
 
 **Scope note:** This formalizes the simply-typed Level-0 λ/let core with constants and 4-bit wall
-taint. Full dependent `Xing` (`Pi`/`Ind`/`Rec`/`SelfInd`/universe polymorphism) subject reduction
-remains an explicit open item recorded in `WEN-CORE-SPEC-V1.zh.md`.
+taint. Subject reduction for the dependent calculus with `Pi`, `Ind`, `Rec` and universe levels is
+`uXingSubjectReduction` in `XingUnifiedMeta`, for a well-formed signature, environment and context.
+That model is narrower than Rust `Xing`: its inductives have no parameters or indices, and its
+conversion has no η.
 -/
 
 namespace Dao.Core.WenSemantics.CoreKernelMeta

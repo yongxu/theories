@@ -8,6 +8,14 @@ set_option genInjectivity false
 A total deterministic step and a reading at each state. Two possible states
 are compared after a common history. A policy may branch on every new reading.
 The whole record counts, including readings before a later merger of states.
+
+**Main theorem.** `preservesIff`: suppose equality of readings is decidable. The following are
+equivalent. (1) No action makes two distinguishable states indistinguishable while they still read
+alike. (2) For every finite list of distinguishable pairs and after every action sequence, one
+further sequence gives different records on every pair in the list.
+`blindByIffAdaptive`: within the same budget, adaptive policies separate no more pairs than fixed
+sequences. `incompatible`: in a small example, either of two alternatives can be told from silence,
+but no single policy tells both.
 -/
 
 namespace Dao.Alignment.Discernment

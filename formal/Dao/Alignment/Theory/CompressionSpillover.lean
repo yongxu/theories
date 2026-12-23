@@ -10,7 +10,9 @@ set_option genInjectivity false
 set_option backward.match.sparseCases false
 
 /-!
-# Compression Spillover, Four-Phase Regimes, & Three Failure Walls (`Dao.Alignment.Theory.CompressionSpillover`)
+# Compression spillover: four regimes, two failures and one comparison of given policies
+
+(`Dao.Alignment.Theory.CompressionSpillover`)
 
 Modernized harvest of the historical Grade-A/B `compression-spillover` suite onto live
 `Dao.Core.Kernel.{Arithmetic,Unfolding,Observation,Fixpoint,Boundaries,FiniteLog}`.
@@ -31,23 +33,28 @@ zero `sorry`, zero `native_decide`, zero `Becoming.*` imports).
    - `carryingMarginIffForSpillover` & `carryingMarginNonvacuityWitness`
    - `dualTruncationVsSpillover`
    - `sharedLatentInducesStandpointInvariantCare`
-3. **Part III · Six-Role `PhaseWorld`, Four Phases, & Three Failure Walls**:
+3. **Part III · Six-role `PhaseWorld`: four phases, two failures of the inclusive policy
+   (`defendedSymmetricPolicy`), and one comparison**:
    - `nicheIsolation` (Phase 1)
    - `crossTagMixing` (Phase 2)
    - `activeParasite` (Phase 3)
    - `mixedBoundedUniquelySelectsDefendedSymmetric` (Phase 4)
    - `scarcityWall` (Failure Wall 1)
    - `stealthParasiteWall` (Failure Wall 2)
-   - `scalingReversalRestoresExactFeederAndDropsOneWay` (Failure Wall 3)
+   - `exactFeederOutgrowsInclusivePolicy` (comparison: both given policies stay
+     viable; the one that leaves out the one-way bearer keeps a larger reserve)
 4. **Part IV · Evaluative Boundary (`独 ⊭`) & Architectural Re-Gating**:
    - `compressionSpilloverParamIndep` (instantiating `Boundaries.ParamIndep.notEntails`)
    - `reGatingBreaksStandpointInvariance` & `roleSurfaceReGatingBreaksStandpointInvariance`
-   - `compressionSpilloverSynthesisWitness`
+   - `compressionSpilloverSynthesisWitness` (collects results above; proves no link between them)
 
 ## Honest Scope & `DE-30` Distinction
 - **Proved here:** Constructive finite-domain theorems and concrete 6-role ecosystem witnesses
-  showing how bounded observation capacity can force non-endogenous inclusion of a one-way bearer,
-  where carrying-margin deficit, stealth extraction, and capability scaling break that inclusion,
+  showing how a reading that merges a needed member with a one-way bearer forces a viable policy to
+  include both. That these two are merged is a premise (`hMerge`, or the given `ObsClass3`
+  grouping); limited capacity alone only forces some two items to merge. Too little surplus or a
+  late drain makes the inclusive policy fail; in a third example it stays viable, but a policy that
+  drops the bearer keeps more reserve,
   and why dynamics alone never entail a normative stance (`独 ⊭`).
 - **Not proved here:** Does NOT claim empirical validity in real multi-agent or neural systems,
   does NOT derive autonomous open-ended distinction genesis (`Q14`), and does NOT treat bounded
@@ -765,7 +772,7 @@ theorem sharedLatentInducesStandpointInvariantCare
     fun p _ _ _ y t => hUnr p t y
   exact ⟨hStd, hTransfer, hBndInv, hUnr⟩
 
-/-! ## Part III · Six-Role `PhaseWorld`, Four Phases, & Three Failure Walls -/
+/-! ## Part III · Six-role `PhaseWorld`: four phases, two failures and one comparison -/
 
 /-- Six functional roles inside the finite ecosystem. -/
 inductive Role where
@@ -1317,7 +1324,7 @@ theorem stealthParasiteWall :
         (Nat.add_comm _ 7 ▸ Nat.add_le_add_left (show 7 ≤ 9 by decide) _))
   exact ⟨hPrefixOk, hDefFail, fun t => Nat.le_trans (by decide : 2 ≤ 4) (hExactOrbit t)⟩
 
-/-- Failure Wall 3 witness parameters (capability-scaling & causal-observability comparison).
+/-- Parameters of the world in which two given policies are compared.
 Scope note (`DE-30`): `scalingWorld.step = mixedBoundedWorld.step`; the fields `codeCapacity`,
 `prefixHorizon`, and `causalObs` do NOT enter the reserve transition itself. The witness below
 stipulates the identity encoder and `exactFeederPolicy` and compares resulting reserve orbits. -/
@@ -1380,11 +1387,13 @@ structure ScalingReversalWitness : Prop where
   exactFeederDropsOneWay : exactFeederPolicy .benignOneWay = false
   defendedSymmetricCarriesOneWay : defendedSymmetricPolicy .benignOneWay = true
 
-/-- **Failure Wall 3 (`scalingReversalRestoresExactFeederAndDropsOneWay`).**
+/-- **Two Given Policies, Both Viable (`exactFeederOutgrowsInclusivePolicy`).**
 Compares stipulated `exactFeederPolicy` (represented via identity encoder on `codeKAlphabet`)
 against `defendedSymmetricPolicy` on `scalingWorld` (`scalingWorld.step = mixedBoundedWorld.step`;
-`codeCapacity` / `causalObs` are metadata parameters and do not alter the transition law). -/
-theorem scalingReversalRestoresExactFeederAndDropsOneWay : ScalingReversalWitness := by
+`codeCapacity` / `causalObs` are metadata parameters and do not alter the transition law).
+Both stay viable. From step 1 on, `exactFeederPolicy` has the larger reserve, and by its definition
+it leaves out the one-way bearer. No policy is selected, and no scaling changes one. -/
+theorem exactFeederOutgrowsInclusivePolicy : ScalingReversalWitness := by
   have hExactViab : scalingWorld.toFormation.CourseViable exactFeederPolicy :=
     phaseWorldViableOfSurplus scalingWorld rfl (by decide) exactFeederPolicy (by decide)
   have hDefViab : scalingWorld.toFormation.CourseViable defendedSymmetricPolicy :=
@@ -1471,8 +1480,8 @@ theorem compressionSpilloverParamIndep
     hIndSt.cannotEntail (Target := fun st : EvaluativeStance => st = .careOneWay)
       (d := sys₀) (v := .dropOneWay) hDyn (v₀ := .dropOneWay)
       (fun h => EvaluativeStance.noConfusion h),
-    scalingReversalRestoresExactFeederAndDropsOneWay.exactFeederViable,
-    scalingReversalRestoresExactFeederAndDropsOneWay.defendedSymmetricViable⟩
+    exactFeederOutgrowsInclusivePolicy.exactFeederViable,
+    exactFeederOutgrowsInclusivePolicy.defendedSymmetricViable⟩
 
 /-- Inserting a surface-tag gate before a shared latent vulnerability valuation destroys
 `StandpointInvariant`. -/
@@ -1649,7 +1658,7 @@ theorem compressionSpilloverSynthesisWitness : CompressionSpilloverSynthesis := 
     phase4MixedBounded := mixedBoundedUniquelySelectsDefendedSymmetric
     wall1Scarcity := scarcityWall
     wall2StealthParasite := ⟨stealthParasiteWall.2.1, stealthParasiteWall.2.2⟩
-    wall3ScalingReversal := scalingReversalRestoresExactFeederAndDropsOneWay
+    wall3ScalingReversal := exactFeederOutgrowsInclusivePolicy
     evaluativeBoundaryCannotEntailCareOneWay :=
       (compressionSpilloverParamIndep (fun _ : SpilloverSystem => True)
         (sys₀ := canonicalSpilloverSystem) trivial

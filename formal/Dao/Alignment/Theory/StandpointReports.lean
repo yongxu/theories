@@ -8,8 +8,8 @@ set_option autoImplicit false
 
 Each participant's answers must travel together. A blank imposes no
 constraint. Reports fill blanks arbitrarily, without attributing the filler
-to the person. The first result recovers Becoming.StandpointReports'
-colouring criterion with arbitrary report labels. Then we distinguish
+to the person. The first result is a colouring
+criterion with arbitrary report labels. Then we distinguish
 keeping today's grouping from changing it while preserving every answer.
 
 In the two-report case, the input for UnaskedResponse is a complete list

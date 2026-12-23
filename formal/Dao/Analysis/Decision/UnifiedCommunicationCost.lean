@@ -4,10 +4,10 @@ import Dao.Analysis.Decision.BelievableWords
 import Dao.Analysis.Decision.InformationGap
 
 /-!
-# Unified Communication Cost Bounds (`Dao.Analysis.Decision.UnifiedCommunicationCost`)
+# Three communication cost bounds (`Dao.Analysis.Decision.UnifiedCommunicationCost`)
 
-Joins four quantitative decision/coding modules into three unified communication-cost theorems
-plus sharp boundary lemmas:
+Puts results of four modules side by side in three theorems, with one example. The parts of each
+theorem are separate statements; no single law covers them, whatever the module name suggests:
 
 1. `compositionalExactChannelLossBound`: combines `ListenerLoss.threeParts`,
    `InformationGap.gapZeroIffSame`, `LearningCost.totalLoss`, and
@@ -19,16 +19,17 @@ plus sharp boundary lemmas:
 2. `strategicConflictTotalLossFloor`: combines `ListenerLoss.threeParts`,
    `ListenerLoss.misreadNonneg`, `BelievableWords.believableIff`,
    `BelievableWords.contentionSilences`, and `BelievableWords.fewWordsLeaveAGap`. At the exact
-   Crawford-Sobel word cap (`g * N * (N - 1) < d` and `¬ g * (N + 1) * N < d`), every `N`-word
-   channel pays at least `undecided + (mutualInfo - Real.log N) + misread`, giving a strictly
-   positive irreducible floor above `undecided` whenever `Real.log N < mutualInfo` (even at zero
-   misreading).
-3. `compositionalVsUnstructuredLearningSeparation`: compares `k * Real.log (2 * R)` against the
-   uniform unstructured table prior bound `R ^ k * Real.log 2` (from `2 ^ (R ^ k)` binary tables),
-   proving strict exponential separation whenever `(R ≥ 2 ∧ k ≥ 3) ∨ (R ≥ 3 ∧ k ≥ 2)`. Includes
-   the sharp boundary lemma `outsideSpellingClassExceedsBound`, proving that when the speaker's
-   true rule lies outside the listener's spelling class and every spelled rule errs by at least a
-   positive rate, cumulative misreading grows linearly and eventually exceeds any fixed bound.
+   Crawford-Sobel word cap (`g * N * (N - 1) < d` and `¬ g * (N + 1) * N < d`), `N` words are
+   believable and `N + 1` are not. Separately, and whatever the conflict, every `N`-word channel
+   pays at least `undecided + (mutualInfo - Real.log N) + misread`, giving a strictly
+   positive irreducible floor above `undecided` whenever `Real.log N < mutualInfo` and the listener
+   rules out nothing possible (even at zero misreading).
+3. `compositionalVsUnstructuredLearningSeparation`: compares the number `k * Real.log (2 * R)` with
+   `R ^ k * Real.log 2`, the cost of a uniform prior over `2 ^ (R ^ k)` binary tables. The first is
+   strictly smaller whenever `(R ≥ 2 ∧ k ≥ 3) ∨ (R ≥ 3 ∧ k ≥ 2)`. Includes
+   one example, `outsideSpellingClassExceedsBound`: the speaker always says `true`, and every rule
+   in the listener's class gives `true` the same probability `ε` with `0 < ε < 1`. Then cumulative
+   misreading is `n * (-Real.log ε)` and eventually exceeds any fixed bound.
 
 Standard Mathlib axioms only (`[propext, Classical.choice, Quot.sound]`), zero `sorry`.
 -/
@@ -208,12 +209,13 @@ private theorem mulLtPowOfGeTwo (R k : ℕ) (hRk : (2 ≤ R ∧ 3 ≤ k) ∨ (3 
           _ = R ^ (1 + 1) := by ring
 
 /-- **Theorem 3 (`compositionalVsUnstructuredLearningSeparation`):**
-Compares the compositional spelling bound `k * Real.log (2 * R)` against the uniform unstructured
-binary-table learning cost `-Real.log ((2 ^ (R ^ k))⁻¹) = R ^ k * Real.log 2`:
-1. Exact unstructured uniform table prior cost equals `(R : ℝ) ^ k * Real.log 2`;
-2. Strict exponential cardinality separation `(2 * R) ^ k < 2 ^ (R ^ k)` and strict learning-cost
-   separation `k * Real.log (2 * R) < (R : ℝ) ^ k * Real.log 2` for all `(R ≥ 2 ∧ k ≥ 3)` or
-   `(R ≥ 3 ∧ k ≥ 2)`. -/
+Compares two expressions. No learner appears in the statement, and no lower bound on what learning
+an unstructured table must cost is proved.
+1. Under the uniform prior on `2 ^ (R ^ k)` tables, minus the log of each weight is
+   `(R : ℝ) ^ k * Real.log 2`.
+2. If `(R ≥ 2 ∧ k ≥ 3)` or `(R ≥ 3 ∧ k ≥ 2)`, then `(2 * R) ^ k < 2 ^ (R ^ k)` and
+   `k * Real.log (2 * R) < (R : ℝ) ^ k * Real.log 2`. The left side of the last inequality has the
+   form of the spelling bound in Theorem 1 for spellings of length `k`. -/
 theorem compositionalVsUnstructuredLearningSeparation (R k : ℕ)
     (hRk : (2 ≤ R ∧ 3 ≤ k) ∨ (3 ≤ R ∧ 2 ≤ k)) :
     let tableCount := 2 ^ (R ^ k)
@@ -245,9 +247,9 @@ theorem compositionalVsUnstructuredLearningSeparation (R k : ℕ)
     exact hLog
   exact ⟨hUnif, hCard, hLogSep⟩
 
-/-- **Sharp boundary lemma (`outsideSpellingClassExceedsBound`):**
-Shows why membership of the speaker's true rule in the listener's spelling class is strictly
-load-bearing in `LearningCost.shortRulesCostLittle`.
+/-- **One example outside the class (`outsideSpellingClassExceedsBound`):**
+Here the speaker's rule is not in the listener's class, and the bound of
+`LearningCost.shortRulesCostLittle` fails.
 
 Suppose the speaker follows the deterministic rule `S_true _ = diracDist true` over `Bool`, while
 every rule `S i` in the listener's finite spelling class predicts `true` with probability `ε`

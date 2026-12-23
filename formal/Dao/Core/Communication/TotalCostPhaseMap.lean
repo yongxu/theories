@@ -25,15 +25,18 @@ passed off as general results):
    strictly beats `pureCompositional` when drift, shifts, and novel queries vanish.
 2. `combinatorialNoveltyBeatsFlatQuotient`: when root+rule+depth cost falls below combinatorial
    table cardinality `m^k`, `pureCompositional` strictly beats both `opaqueNiche` and
-   `flatQuotient` on learning + grounding burden; linked structurally to
-   `Vocabulary.tracesToRoots`, `Vocabulary.sharedVocabulary`, and
-   `CausalCompression.alphaRepresentationInvariance`.
+   `flatQuotient` on learning + grounding burden. Separate theorems restate
+   `Vocabulary.tracesToRoots` with `Vocabulary.sharedVocabulary`, and
+   `CausalCompression.alphaRepresentationInvariance` (`compositionalRelabellingPreserves`); they do
+   not enter the cost comparison.
 3. `driftAndShiftFlipToCompositional`: exact joint `driftSteps + shiftSteps` iff phase boundary
    generalizing the single-parameter drift threshold via `coalescenceLeverageThresholdIff`.
-4. `strategicConflictForcesDistortionFloor`: `probe < 2 * bias` induces a strictly positive
-   distortion floor, `Observation.FiberSplit`, refutation of closed fiber certificates, and loss
-   of `IsCausalQuotient`; `2 * bias ≤ probe` removes the collapse and restores `CausalEquiv`.
-5. `twoSpeedDominatesBothInMixedRegime`: exact mixed-regime conditions under which
+4. `strategicConflictForcesDistortionFloor`: the message map is defined to be constant when
+   `probe < 2 * bias` and faithful otherwise, and distortion is defined as `2 * bias - probe`.
+   What follows from each case is proved: `Observation.FiberSplit` and loss of `IsCausalQuotient`
+   in the first, `CausalEquiv` in the second. No sender who chooses messages is modelled.
+5. `twoSpeedDominatesBothInMixedRegime`: sufficient mixed-regime conditions (one is that
+   `pureCompositional` already beats `opaqueNiche`) under which
    `twoSpeedHybrid` strictly beats both `opaqueNiche` and `pureCompositional`.
 6. `twoSpeedLosesWhenMaintenanceExceedsSavings`: sharp countertheorem characterizing when small
    core traffic, zero wire savings, or high cache maintenance makes `pureCompositional` strictly
@@ -330,10 +333,10 @@ theorem combinatorialNoveltyUnitWeights (p : RegimeParams) (w : CostWeights)
     exact hCard
   · rw [hRoot]; exact hOp
 
-/-- Structural grounding link: connects compositional vocabulary soundness
-(`Vocabulary.tracesToRoots`, `Vocabulary.sharedVocabulary`) and representation invariance
-(`CausalCompression.alphaRepresentationInvariance`) to compositional communication. -/
-theorem compositionalGroundsAndInvariance
+/-- In a grounded vocabulary every word has a spelling in roots, and two readers who respect the
+definitions and agree on the roots agree on every text
+(`Vocabulary.tracesToRoots`, `Vocabulary.sharedVocabulary`). Costs are not involved. -/
+theorem compositionalGroundsAndSharedReading
     {W : Type u} {S : Type v} {C : Type w}
     {define : W → Option (List W)}
     (grounded : Dao.Core.Structure.SelfReferenceBoundary.WellFoundedDef (uses define))
@@ -409,7 +412,7 @@ theorem driftAndShiftFlipToCompositional (p : RegimeParams) (w : CostWeights)
     exact Nat.add_lt_add_of_lt_of_le hLt
       (Nat.mul_le_mul_left (p.driftSteps + p.shiftSteps) (Nat.le_of_lt hRepair))
 
-/-! ## 6. Theorem 4: Strategic Conflict Forces Distortion Floor & `FiberSplit` -/
+/-! ## 6. Theorem 4: What a Message Map Defined as Constant Loses -/
 
 /-- Strategic channel message map: collapses to a constant pooled signal when `probe < 2 * bias`,
 and separates states faithfully when `2 * bias ≤ probe`. -/
@@ -436,6 +439,8 @@ def strategicSystem (bias probe : Nat) :
   compressedStepCost _ := 1
 
 /-- **Theorem 4 (`strategicConflictForcesDistortionFloor`, `0` axioms):**
+By definition `strategicMsg` is constant when `probe < 2 * bias` and faithful otherwise, and the
+distortion is `2 * bias - probe`. The theorem draws out what each case implies.
 1. When `probe < 2 * bias`:
    - `0 < strategicDistortion bias probe` (strict positive distortion floor in every architecture);
    - `strategicMsg bias probe` exhibits `Observation.FiberSplit` on `fun s => s = true`;

@@ -15,7 +15,8 @@ Proved inside this model:
   Lyapunov functionals (`§1`).
 - Central-flow cone projection and mode-selection LCP equivalence (`multiEosLcpIffNnlMinimizer`,
   `multiEosLcpIffConeProjection`), SPD existence/uniqueness (`multiEosLcpExistsUniqueOfSpd`), and
-  suppressed-mode linear extinction (`multiEosSuppressedModeExtinction`) (`§2`).
+  a one-step bound for a suppressed mode (`multiEosSuppressedModeExtinction`): its sharpness drops
+  by at least `η * Δ_j / 2` while the coupling deviation is at most `Δ_j` (`§2`).
 
 External assumptions & scope (DE-30):
 - Split from the former `MultiEigenvalueEoS.lean` (3,313 LOC, Decision 3 = A).

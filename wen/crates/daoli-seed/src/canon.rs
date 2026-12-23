@@ -563,7 +563,7 @@ pub fn dao_anchor_for_glyph(glyph: &str) -> &'static str {
         "喻" | "施喻" | "立喻曰" => "Dao.Core.Structure.CoveringAndGluing.YuLaxFunctor",
         "所" => "Dao.Core.WenSemantics.FocusCombinators.suoAdjointPatientImageIff",
         "者" => "Dao.Core.WenSemantics.FocusCombinators.zheCompressFiberUniversal",
-        "使" | "令" => "Dao.Core.WenSemantics.FocusCombinators.causativeLiftPreservesIsolation",
+        "使" | "令" => "Dao.Core.WenSemantics.FocusCombinators.causativeLiftOnIsolatedSystem",
         "以" | "于" => "Dao.Core.WenSemantics.FocusCombinators.yiBindMediatorRestoresComp",
         "其" => "Dao.Core.WenSemantics.FocusCombinators.resolveFocus",
         _ => "Dao.Core.OpenSymbol",

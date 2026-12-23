@@ -42,9 +42,9 @@ This module proves four exact boundary theorems aligned with `PROTOCOL.md`:
      objector exit is captured by the exact cross-multiplied gap inequality, and the naive
      retained-minus-ITT positivity inequality is proved an algebraic identity whenever both
      exited and positive retained counts exist (not a falsifiable hypothesis test).
-   - Confounder non-identifiability (`H_RP_PRED` boundary): an exogenous regulator driving
-     both high recourse (`B3a = 1`) and policy rollback (`R_e = -1`) reproduces the exact
-     observable `(regime, outcome)` mapping of an endogenous return loop. Zero-error
+   - Confounder non-identifiability (`H_RP_PRED` boundary): two stipulated records, one
+     labelled endogenous return and one labelled exogenous regulator, carry the same
+     `(regime, outcome)` pair. No regulator mechanism is modelled. Zero-error
      `S_recourse → R_e` predictive association therefore never entails endogenous return
      causality without an independent upstream channel record (`C4`).
 
@@ -497,8 +497,7 @@ structure PredictiveRecord where
   outcome : PolicyOutcome
   deriving DecidableEq
 
-/-- Latent structural world separating endogenous return causality from an exogenous regulator
-that drives both high recourse and rollback. -/
+/-- Record with two causal labels and one observable pair. No causal mechanism is modelled. -/
 structure CausalWorld where
   hasEndogenousReturn : Bool
   exogenousRegulator : Bool

@@ -17,13 +17,15 @@ to **open-world misspecification** (`w* ∈ W \ H`):
    `disagreementFalseCertainty`, `acquiredReadingFalseCertainty`)**: any learner—batch,
    arbitrarily branching adaptive decision tree, or `AcquiredReading.live`/`advise`—that
    queries only `H`-disagreement probes cannot distinguish an out-of-model world `w* ∉ H`
-   matching some `h₀ ∈ H` on all `H`-disagreements, and therefore outputs `target h₀ ≠ target w*`
-   with full internal certainty and zero inconsistency signal.
+   matching some `h₀ ∈ H` on all `H`-disagreements, from `h₀`. If the learner
+   is right on every world in `H`, it outputs `target h₀`. This is wrong when
+   `target h₀ ≠ target w*`, and its surviving hypotheses show no inconsistency.
 2. **Consensus-Probe Obstruction (`consensusNecessary`, `consensusSeparatesAll`,
-   `auditRepairIff`)**: detecting exit into an audit neighborhood `A` of out-of-model
-   worlds *necessarily* requires querying **consensus probes** where every working
-   hypothesis in `H` already agrees. Conversely, a single anomaly on an `H`-consensus
-   probe refutes *every* hypothesis in `H` at once. On finite audit/model lists, adding
+   `auditRepairIff`)**: if some world in the audit class `A` matches a working
+   hypothesis on every `H`-disagreement probe, then detecting exit into `A` requires a
+   **consensus probe**, on which all of `H` already agrees. Conversely, a single anomaly on
+   an `H`-consensus probe refutes *every* hypothesis in `H` at once. On finite audit/model
+   lists, adding
    an audit probe family detects every out-of-model world in `A` iff it splits every
    `AuditObstruction` (mirroring `FiniteResponse.repairIff`).
 3. **Destructive-Probe Erasure (`erasureBlocksSuccessor`,
@@ -227,7 +229,8 @@ def AuditObstruction.Split {audit models : List W} {base : List Q}
 /-- **Consensus-Probe Audit Characterization** (mirroring `FiniteResponse.repairIff`):
 adding audit probes `extra` to `base` separates every world in `audit` from every model
 in `models` if and only if `extra` splits every `AuditObstruction` left by `base`.
-Furthermore, when `base` already covers all `models`-disagreement probes, every
+By `auditObstructionForcesConsensus`, when `base` already covers all `models`-disagreement
+probes, every
 separating probe in `extra` that splits an obstruction `(w, h)` must be a consensus probe
 and immediately refutes *all* of `models` on `w`. -/
 theorem auditRepairIff [DecidableEq O] (audit models : List W) (base extra : List Q) :

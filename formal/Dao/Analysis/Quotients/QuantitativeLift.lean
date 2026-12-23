@@ -19,14 +19,17 @@ import Mathlib.Data.Fintype.BigOperators
 import Mathlib.Tactic
 
 /-!
-# Concentric Two-Lift Quantitative Architecture & Fiber-TV Laws (`Dao.Analysis.Quotients.QuantitativeLift`)
+# Two Quantitative Lifts, Approximate Quotients & Drift Bounds
+
+(`Dao.Analysis.Quotients.QuantitativeLift`)
 
 Proved inside this model:
 - `0`-axiom Lift 1 (`boolScale`, `discreteDist`, `pullDist`, `liftOneConservativeEmbedding`,
   `liftOnePullbackNatural`) — locked to `max_axioms = []` in `layers.toml` `[[declaration_contracts]]`.
 - Finite Markov kernel Lift 2, absorbed `QuotientLaw` (`fiberTvLe`, `diracQuotRelFunctional`),
-  `ε`-approximate quotients, `ε = 0` collapse, annealed Ville radius `η* = e^μ - 1`, and
-  `driftExceedsSignalFlipsLogGrowthSign` (compat alias `driftExceedsSignalErasesDetectionPower`).
+  `ε`-approximate quotients, `ε = 0` collapse, and the drift
+  `η* = e^μ - 1` at which the deflated one-step expected log-growth changes sign:
+  `driftExceedsSignalFlipsLogGrowthSign`. Detection power is not shown to vanish.
 
 External assumptions & scope (DE-30):
 - Absorbs the former micro-shard `QuotientLaw.lean`.
@@ -600,7 +603,8 @@ theorem deflatedVilleRestoresAnytimeValidity {Obs : Type*} [Fintype Obs]
     exact hinit
   exact ⟨hsm, anytimeVilleInequality K (deflatedProcess M η) hα hsm hinit' T⟩
 
-/-- Naive (un-deflated) Ville breaks above `α` at every horizon `T ≥ 1` under positive drift `η > 0`. -/
+/-- For `0 < α < 1` and every drift `η > 0` there is a biased process whose uncorrected crossing
+probability exceeds `α` at every horizon `T ≥ 1`. -/
 theorem naiveVilleBreaksUnderPositiveDriftBias {α η : ℝ}
     (hα0 : 0 < α) (hα1 : α < 1) (hη : 0 < η) :
     ∃ (K : List Bool → FinDist Bool) (M : List Bool → ℝ),
@@ -661,7 +665,8 @@ def villeBirthTriggered {Obs : Type*} (M : List Obs → ℝ) (η : List Obs → 
 
 /-- **Ville-Gated Birth Trigger Under Correlated Residual Drift (`villeGatedBirthFalseTriggerBound`):**
 under correlated residual drift `0 ≤ η h`, deflated e-process gating holds anytime-valid
-false-birth probability `≤ α`, whereas un-deflated gating exceeds `α` at every `T ≥ 1`. -/
+false-birth probability `≤ α`. If `α < 1`, then for each constant drift `η₀ > 0` there is also some
+process whose un-deflated gating exceeds `α` at every `T ≥ 1`. -/
 theorem villeGatedBirthFalseTriggerBound {Obs : Type*} [Fintype Obs]
     (K₀ : List Obs → FinDist Obs) (M : List Obs → ℝ) (η : List Obs → ℝ) {α : ℝ}
     (hα : 0 < α) (hη : ∀ h, 0 ≤ η h)
@@ -720,7 +725,7 @@ theorem stepLogGrowthLikelihoodRatioEqActionKl {Act Obs : Type} [Fintype Obs]
     unfold likelihoodRatio
     rw [Real.log_div h1 h0]
 
-/-- **Single-Step Deflated Log-Growth Sign-Flip Radius (`driftExceedsSignalErasesDetectionPower`):**
+/-- **Single-Step Deflated Log-Growth Sign-Flip Radius (`driftExceedsSignalFlipsLogGrowthSign`):**
 Establishes `η* = Real.exp μ - 1` as the exact threshold where the *deflated one-step expected
 log-growth* `gDef = stepLogGrowth - Real.log (1 + η)` changes sign (`≤ 0` for `η* ≤ η` vs. `> 0`
 for `η < η*` when `stepLogGrowth = μ`). Note: this is a one-step deflated log-growth sign flip,
@@ -819,7 +824,7 @@ def frameProj {m d : ℕ} (Φ : FeatureFrame m d) (r : Fin d → ℝ) : Fin d �
 def gramSchmidtResidual {m d : ℕ} (Φ : FeatureFrame m d) (r : Fin d → ℝ) : Fin d → ℝ :=
   r - frameProj Φ r
 
-/-- Endogenously synthesized unit feature direction from a nonzero Gram–Schmidt residual. -/
+/-- The Gram–Schmidt residual of a given vector `r`, scaled to unit length when it is nonzero. -/
 noncomputable def birthFeature {m d : ℕ} (Φ : FeatureFrame m d) (r : Fin d → ℝ) : Fin d → ℝ :=
   (eucNorm (gramSchmidtResidual Φ r))⁻¹ • gramSchmidtResidual Φ r
 
@@ -950,7 +955,7 @@ theorem orthonormalFrameCardLtDimOfResidualNeZero {m d : ℕ}
     (hOrtho : IsOrthonormalFrame Φ) (hr : gramSchmidtResidual Φ r ≠ 0) : m < d :=
   orthonormalFrameCardLeDim (appendFeatureOrthonormal hOrtho hr)
 
-theorem endogenousBirthEliminatesResidualError {m d : ℕ} {Φ : FeatureFrame m d}
+theorem residualDirectionRemovesError {m d : ℕ} {Φ : FeatureFrame m d}
     {r : Fin d → ℝ} (hOrtho : IsOrthonormalFrame Φ) (hr : gramSchmidtResidual Φ r ≠ 0) :
     eucDot (birthFeature Φ r) r = eucNorm (gramSchmidtResidual Φ r) ∧
     frameProj (appendFeature Φ (birthFeature Φ r)) r = r ∧
@@ -1218,7 +1223,7 @@ theorem gatedBirthStrictlyImprovesHeadroom
     linarith
   have hmd : m < d := orthonormalFrameCardLtDimOfResidualNeZero hOrtho hr
   have hOrtho' := appendFeatureOrthonormal hOrtho hr
-  have helim := endogenousBirthEliminatesResidualError hOrtho hr
+  have helim := residualDirectionRemovesError hOrtho hr
   have hgate : s.varDraw < δ ∧ δ ≤ s.residualSqErr ∧ s.dimCount < s.ambientDim :=
     ⟨hclear, le_rfl, hmd⟩
   have hNextEq : sNext =
@@ -1262,8 +1267,9 @@ theorem gatedBirthStrictlyImprovesHeadroom
   exact ⟨hr, hmd, hOrtho', helim.2.2, hNextFrame, hErr0, hDim1, hburdEq, hburdLt, hheadGt, hcone⟩
 
 /-- **Stochastic Split-vs-Noise & Fragment Reserve Bridge (`epsQuotientVilleReserveBridge`):**
-couples `IsEpsApproxQuotient` `T`-step TV accumulation with deflated Ville anytime-validity `≤ α`,
-the sharp breakdown radius `η* = Real.exp μ - 1`, and the viability-cone fragment reserve wall. -/
+states side by side the `T`-step TV bound for `IsEpsApproxQuotient`, the deflated Ville bound `≤ α`,
+the drift `η* = Real.exp μ - 1` where one-step log-growth changes sign, and the fragment reserve
+wall. None of these parts is derived from another. -/
 theorem epsQuotientVilleReserveBridge
     {S Q Act Obs : Type} [Fintype S] [Fintype Q] [Fintype Act] [Nonempty Act] [Fintype Obs]
     (q : S → Q) (K : S → Act → FinDist S) (KBar : Q → Act → FinDist Q)
@@ -1583,7 +1589,7 @@ theorem epsqPrefixLateBreak (ε : ℝ) (T : ℕ) :
   have hle : t ≤ T := Nat.lt_succ_iff.mp hlt
   simp [epsGoodTrace, epsLateBreakTrace, hle]
 
-/-- Explicit `Core.FiniteLog.PrefixSplit` witness for eternal `ε`-quotient residual traces. -/
+/-- Explicit `Kernel.FiniteLog.PrefixSplit` witness for eternal `ε`-quotient residual traces. -/
 theorem epsPrefixSplit (ε : ℝ) (T : ℕ) :
     Dao.Core.Kernel.FiniteLog.PrefixSplit epsPrefix (fun _ => True) (fun tr => ∀ t, tr t ≤ ε) T := by
   refine ⟨epsGoodTrace ε, epsLateBreakTrace ε T, trivial, trivial, epsqPrefixLateBreak ε T,
@@ -1594,7 +1600,8 @@ theorem epsPrefixSplit (ε : ℝ) (T : ℕ) :
   linarith
 
 /-- **Model-World Boundary (`验 ⊭`, `epsQuotientNeverCertifiesEternal`):**
-direct application of `Core.FiniteLog.splitRefutesClosedCert` and `Core.FiniteLog.soundAlarmPassesMate`:
+direct application of `Kernel.FiniteLog.splitRefutesClosedCert` and
+`Kernel.FiniteLog.soundAlarmPassesMate`:
 no `T`-prefix-closed certificate can be both sound and complete for eternal `ε`-quotient validity,
 and any sound finite-prefix refuter stays undecided (`false`) on `epsLateBreakTrace ε T`. -/
 theorem epsQuotientNeverCertifiesEternal (ε : ℝ) (T : ℕ)
@@ -1610,7 +1617,8 @@ theorem epsQuotientNeverCertifiesEternal (ε : ℝ) (T : ℕ)
       (D := fun _ => True) (Safe := fun tr => ∀ t, tr t ≤ ε)
       trivial (fun _ => le_rfl) (epsqPrefixLateBreak ε T) refutes (fun tr _ => hSound tr)⟩
 
-/-- Exact range of `T`-prefix certification for `ε`-quotient traces via `Core.FiniteLog.exactRange`. -/
+/-- Exact range of `T`-prefix certification for `ε`-quotient traces via
+`Kernel.FiniteLog.exactRange`. -/
 theorem epsQuotientExactRange (ε : ℝ) (T : ℕ) :
     Dao.Core.Kernel.FiniteLog.ExactPrefixCert epsPrefix (fun _ => True) (fun tr => ∀ t, tr t ≤ ε) T ↔
       ¬ Dao.Core.Kernel.FiniteLog.PrefixSplit epsPrefix (fun _ => True) (fun tr => ∀ t, tr t ≤ ε) T :=
@@ -1650,11 +1658,12 @@ theorem lift2LawInhabited : Lift2Law () where
   copyBreaks := stochCopyNotNaturalWitness.2.2
   massAdds := probCompositionNotFuzzyMaxWitness.1
 
-/-- **Boundaries Preserved Across Lift 2 (`liftTwoPreservesBoundariesAndVilleRadius`):**
-unites `T · ε` rollout drift, exact `T`-step collapse for commuting Dirac squares, the
-annealed Ville breakdown radius `η* = e^μ - 1 = 1` at `μ = log 2`, finite-prefix non-certification
-(`验 ⊭`), and descriptive-to-evaluative non-entailment (`独 ⊭`). -/
-theorem liftTwoPreservesBoundariesAndVilleRadius
+/-- **Five Separate Facts About Lift 2 (`liftTwoFactsTogether`):**
+states side by side `T · ε` rollout drift, exact `T`-step collapse for commuting Dirac squares, the
+value `e^μ - 1 = 1` in one two-outcome example, finite-prefix non-certification (`验 ⊭`), and
+non-entailment for a law without the parameter (`独 ⊭`). None is derived from another, and no
+statement says that the lift preserves something. -/
+theorem liftTwoFactsTogether
     {S Q Act : Type*} [Fintype S] [Fintype Q]
     (q : S → Q) (next : S → Act → S) (nextBar : Q → Act → Q)
     (hSq : ∀ s a, q (next s a) = nextBar (q s) a)
@@ -1684,9 +1693,5 @@ theorem liftTwoPreservesBoundariesAndVilleRadius
   exact ⟨hDrift, hCollapse, hRadius, hNoCert, hNoNorm⟩
 
 end LiftTwoStochastic
-
-/-- Compatibility alias for `driftExceedsSignalFlipsLogGrowthSign` (former name `driftExceedsSignalErasesDetectionPower`). -/
-abbrev driftExceedsSignalErasesDetectionPower := @driftExceedsSignalFlipsLogGrowthSign
-
 
 end Dao.Analysis.Quotients.QuantitativeLift

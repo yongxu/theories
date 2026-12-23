@@ -1443,7 +1443,7 @@ pub fn calibrate_intersubjective_mirror(
     } else if remaining_blind_dims.is_empty() {
         (
             IntersubjectiveRegime::JointMirrorRestored,
-            "Dao.Core.Extensions.IntersubjectiveField.intersubjectiveJointMirrorRestoresSharedBase",
+            "Dao.Core.Extensions.IntersubjectiveField.joinedListSeparatesBothMerges",
             all_solo_blind,
             "互镜无盲，覆验环贯。",
         )

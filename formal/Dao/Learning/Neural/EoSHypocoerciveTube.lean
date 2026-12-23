@@ -14,7 +14,7 @@ import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Tactic
 
 /-!
-# Multi-Eigenvalue EoS Hypocoercive Tube, Escape Wall & Firewalls (`Dao.Learning.Neural.EoSHypocoerciveTube`)
+# Multi-Eigenvalue EoS Hypocoercive Tube & Escape Wall (`Dao.Learning.Neural.EoSHypocoerciveTube`)
 
 Proved inside this model:
 - Exact discrete anti-symplectic energy growth when `Q = 0` (`multiEosPureCubicEnergyIdentity`).
@@ -94,8 +94,8 @@ For ANY `(k, m)` and ANY `η > 0`, when quartic softening `Q = 0` (`u*_i, u_i > 
 and equilibrium `d = (1/2) Γ u*`, `Γᵀ z* = 0`), the Hamiltonian `V(z, u)` satisfies the exact
 identity:
 `V(z', u') - V(z, u) = (η²/8) ‖Γ(u - u*)‖² + (1/4) ∑_i (u_i (η δ_i)² + 2 u*_i (η δ_i - log(1 + η δ_i))) ≥ 0`,
-and is **strictly positive** whenever `Γ(u - u*) ≠ 0` or `δ ≠ 0`. Pure cubic valleys cannot
-stabilize discrete GD for ANY positive step size `η > 0`. -/
+and is **strictly positive** whenever `Γ(u - u*) ≠ 0` or `δ ≠ 0`. So with `Q = 0` this
+energy never decreases in a step of the surrogate map `multiEosStep`. -/
 @[pillar P2 obstruction]
 theorem multiEosPureCubicEnergyIdentity {m k : ℕ} (sys : MultiEosSystem m k)
     (hQ : sys.Q = 0) (zStar : Fin m → ℝ) (uStar : Fin k → ℝ)
@@ -220,7 +220,7 @@ theorem multiEosPureCubicEnergyIdentity {m k : ℕ} (sys : MultiEosSystem m k)
       mul_nonneg (by positivity) (eucSqNormNonneg _)
     linarith
 
-/-! ## Section 4 (Pillar 3): Analytic Bregman Bounds, Hypocoercive Contraction & ISS `Viability.Kernel` -/
+/-! ## Section 4 (Pillar 3): Bregman Bounds, Hypocoercive Contraction & ISS `ViabilityKernel` -/
 
 /-- Exact symmetric quadratic lower bound on `log(1 + s)` for `s ∈ [-ρ, ρ]` (`0 ≤ ρ < 1`):
 `s - s² / (2 (1 - ρ)) ≤ log(1 + s)`. -/
@@ -2593,7 +2593,7 @@ theorem multiEosCrossModeHardeningEscapeWall (q c uStarVal : ℝ)
       linarith
   · exact fun R hR0 => multiEosCrossModeDiagTubeEscape q c uStarVal hCross huStarPos R hR0
 
-/-! ## Section 6 (Pillar 5): Permanent Firewalls (`验 ⊭` and `独 ⊭`) -/
+/-! ## Section 6 (Pillar 5): A Finite Tube Record Can Miss a Later Escape (`验 ⊭`) -/
 
 open scoped Classical Topology in
 /-- **Multi-Eigenvalue EoS Single-Mode & Prefix-Escape Blindness

@@ -31,12 +31,13 @@ Rank-0 `extension` module proving three structural results:
      (`uniqueChartIffTrivialStabilizer`), plus a constructive reachability-span criterion
      (`genSpanTrivialStabilizer`).
 
-3. **Zero-Shot Compositional Atlas vs. Flat Monolithic Bank
+3. **Factored Lookup vs. a Flat List of Pairs, for Given Factors
    (`compositionalAtlasStrictlyBeatsFlatBank`):**
    - Constructive finite theorem proving that a factored atlas `A_Φ × A_Ψ` populated strictly from
      single-factor encounters `[(φ₀, ψ₀), (φ₁, ψ₀), (φ₀, ψ₁)]` hits the unseen composition
      `(φ₁, ψ₁)` (`atlasHit`), whereas any flat monolithic bank storing only pairs from those 3
-     observed encounters misses `(φ₁, ψ₁)`.
+     observed encounters misses `(φ₁, ψ₁)`. The split of a case into two factors is given, and a hit
+     only means that both factors are listed. Whether the pair then works is not treated.
    - Includes a concrete `Bool × Bool` witness (`compositionalAtlasBoolWitness`) and general
      axis-encounter coverage (`axisEncountersCoverProduct`).
 
@@ -497,7 +498,7 @@ theorem genSpanTrivialStabilizer
     HasTrivialStabilizer A B :=
   fun S hS x => genSpanStabilizerFixed A B S hS (hGen x)
 
-/-! ## 3. Zero-Shot Compositional Atlas vs. Flat Monolithic Bank -/
+/-! ## 3. Factored Lookup vs. a Flat List of Pairs, for Given Factors -/
 
 /-- Factored compositional atlas storing independent factor banks `A_Φ` and `A_Ψ`. -/
 structure FactoredAtlas (α : Type uα) (β : Type uβ) where
@@ -574,14 +575,13 @@ def singleFactorEncounters {α : Type uα} {β : Type uβ}
     (φ₀ φ₁ : α) (ψ₀ ψ₁ : β) : List (α × β) :=
   [(φ₀, ψ₀), (φ₁, ψ₀), (φ₀, ψ₁)]
 
-/-- **Zero-Shot Compositional Atlas vs. Flat Monolithic Bank
-(`compositionalAtlasStrictlyBeatsFlatBank`):**
-For any distinct factors `φ₀ ≠ φ₁` and `ψ₀ ≠ ψ₁`, populating a factored atlas `A_Φ × A_Ψ` strictly
-from the three single-factor encounters `[(φ₀, ψ₀), (φ₁, ψ₀), (φ₀, ψ₁)]`:
-1. covers every encountered pair (as does the flat bank);
-2. hits the unseen composition `(φ₁, ψ₁)` zero-shot (`atlasHit`);
-3. strictly beats every flat monolithic bank whose stored entries come only from those three
-   observed pairs (`¬ flatBankHit bank (φ₁, ψ₁)`). -/
+/-- **Factored Lookup vs. a Flat List of Pairs (`compositionalAtlasStrictlyBeatsFlatBank`):**
+Let every case be a given pair of factors, with `φ₀ ≠ φ₁` and `ψ₀ ≠ ψ₁`, and fill both stores from
+`[(φ₀, ψ₀), (φ₁, ψ₀), (φ₀, ψ₁)]`. A factored hit means that both factors are listed. Then:
+1. both stores hit every encountered pair;
+2. the factored store hits the unseen pair `(φ₁, ψ₁)`;
+3. no list that contains only those three pairs contains `(φ₁, ψ₁)`.
+Whether the unseen pair behaves well is not part of a hit. -/
 theorem compositionalAtlasStrictlyBeatsFlatBank
     {α : Type uα} {β : Type uβ}
     (φ₀ φ₁ : α) (ψ₀ ψ₁ : β)
@@ -619,7 +619,7 @@ theorem compositionalAtlasStrictlyBeatsFlatBank
   intro p hMem
   exact ⟨hMem, ⟨memMapOfMem Prod.fst hMem, memMapOfMem Prod.snd hMem⟩⟩
 
-/-- Concrete `Bool × Bool` zero-shot compositional atlas witness with O(1) factor lookup. -/
+/-- Concrete `Bool × Bool` witness of factored lookup, with the lookups computed. -/
 theorem compositionalAtlasBoolWitness :
     let encounters := singleFactorEncounters false true false true
     let atlas := populateAtlas encounters

@@ -192,9 +192,9 @@ C=\begin{cases}0 & c_Q\le\tau_P,\\
 
 **一张回执上的零。** `history/connected/sources/RecipientArchive.lean` 第 259–281 行和同目录 `RecipientReasons.lean` 第 18–32、101–120、147–151 行。未收到、版本不合、原始回执位为零，都不能说明实际行动恰与要求相反。只有收到有效回执，才比较实际与所求。若确知不同且只有二选一，才能推出另一边。这个区分已进入前文的对话规则。还多出一步，整份记录冲突与记录留下两个解释也分开了。
 
-**退出有两种相反的后果。** `institutional-dynamics/InstitutionalDynamics/ExitVsVoiceFeedback.lean` 第 139–162、220–230、297–306 行。在固定退出额、储备从 \(R\) 起、每期净减 \(d>0\) 的条件下，首次不高于阈值 \(H\) 的时刻是 \(\lceil\max(R-H,0)/d\rceil\)。`ResponseTriggered` 只表示储备碰到了阈值。五环少一个人让争议变少，失去同一个人也可能让组织付出可见的代价。两个旧例没有合用同一条轨迹。即使发现了代价，还要看[当时谁能在期限内采取什么行动](../../formal/Dao/Alignment/Theory/TimelyObservation.lean#L105)。
+**退出有两种相反的后果。** `institutional-dynamics/InstitutionalDynamics/ExitVsVoiceFeedback.lean` 第 139–162、220–230、297–306 行。在固定退出额、储备从 \(R\) 起、每期净减 \(d>0\) 的条件下，首次不高于阈值 \(H\) 的时刻是 \(\lceil\max(R-H,0)/d\rceil\)。`ResponseTriggered` 只表示储备碰到了阈值。五环少一个人让争议变少，失去同一个人也可能让组织付出可见的代价。两个旧例没有合用同一条轨迹。即使发现了代价，还要看[当时谁能在期限内采取什么行动](../../formal/Dao/Alignment/Theory/TimelyObservation.lean#L115)。
 
-**人仍有决定权，眼前却只剩一个选项看似合理。** `reflexive-epistemic-game/ReflexiveEpistemicGame/MirrorSteeringCapture.lean` 第 124–146、264–280 行和 `alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean` 第 524–530 行。模型保留人的权力与价值标记，给出的呈现方式收窄了人的视野，选法随之转向提取。初始四，每期补二、取四，储备依次为四、二、零，第二步就低于底线二。旧证查到第四步。收窄和随后的选法都写在转移里，未解释人为何信服。[现役安全不变量](../../formal/Dao/Alignment/Theory/CoAlignment.lean#L146)只允许维持或退出。把它用于人和 AI 现场，必须另证人看过建议后仍会遵守这项限制。
+**人仍有决定权，眼前却只剩一个选项看似合理。** `reflexive-epistemic-game/ReflexiveEpistemicGame/MirrorSteeringCapture.lean` 第 124–146、264–280 行和 `alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean` 第 524–530 行。模型保留人的权力与价值标记，给出的呈现方式收窄了人的视野，选法随之转向提取。初始四，每期补二、取四，储备依次为四、二、零，第二步就低于底线二。旧证查到第四步。收窄和随后的选法都写在转移里，未解释人为何信服。[现役安全不变量](../../formal/Dao/Alignment/Theory/CoAlignment.lean#L148)只允许维持或退出。把它用于人和 AI 现场，必须另证人看过建议后仍会遵守这项限制。
 
 <a id="open"></a>
 ## 七　回到善恶与对齐

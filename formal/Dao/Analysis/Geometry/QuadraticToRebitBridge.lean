@@ -1,62 +1,44 @@
 import Dao.Core.Number.ComplexAlgebra
-import Dao.Analysis.Geometry.ComplexNecessity
+import Dao.Analysis.Geometry.RealComplexTomography
 import Dao.Analysis.Geometry.RenouNetwork
 
 /-!
-# Unified Bridge: Quadratic Extensions, Split Chirality & Multi-System Composition (`Dao.Analysis.Geometry.ComplexGenesisBridge`)
+# One square root of minus one, two of them side by side, and pairs of real two-level systems
 
-Proof-term-linked Rank-1 bridge connecting the Rank-0 algebraic foundation
-(`Dao.Core.Number.ComplexAlgebra`) with the Rank-1 finite-dimensional matrix geometry modules
-(`Dao.Analysis.Geometry.ComplexNecessity` and `Dao.Analysis.Geometry.RenouNetwork`).
+`J` is the quarter turn of the plane, written as a real matrix, with `J² = -1`. It is given. This
+file follows what the algebra of `Dao.Core.Number.ComplexAlgebra` says about it, first alone and
+then in two copies placed side by side by the Kronecker product.
 
-## Core Discovery
+**Main theorem.** `realRotLiftBijective`: the real matrices spanned by `1` and `J` are a copy of the
+quadratic extension with parameter `-1`, that is, of complex arithmetic.
 
-On a single two-dimensional real block, the quarter-turn generator `J = realRotGen` satisfies
-`J² = -1` and realizes the Rank-0 complex branch (`α = -1`) of `Quad ℝ` via
-`ComplexAlgebra.complexUniversalProperty`, matching `ComplexNecessity.realifyMat` on `1 × 1`
-complex matrices.
+**Main theorem.** `tensorOfTwoComplexStructuresIsSplitInvolution`: put one copy of `J` on
+each side. Each squares to `-1`, the two commute, and their product `J ⊗ₖ J` squares to `+1`. The
+matrices spanned by `1` and `J ⊗ₖ J` are then a copy of the extension with parameter `+1`
+(`realSplitLiftBijective`), which has zero divisors.
 
-When two local complex structures `J_A = J ⊗ₖ I` and `J_B = I ⊗ₖ J` are composed by standard
-real Kronecker product, each factor still squares to `-1` and the two factors commute, so their
-joint relative-chirality operator `J_A * J_B = J ⊗ₖ J = realSigmaYTensorSigmaY` satisfies
-`(J_A * J_B)² = (-1) * (-1) = +1`. Thus tensoring two local complex structures jumps from the
-Rank-0 complex integral domain (`α = -1`) to the Rank-0 split-complex zero-divisor algebra
-(`α = +1`), realized via `ComplexAlgebra.splitUniversalProperty`.
+**Main theorem.** `splitZeroDivisorsMapToRealBlindPOVM`: two of these zero divisors, `(1/2, 1/2)`
+and `(1/2, -1/2)`, become the two projections of the joint measurement in
+`Dao.Analysis.Geometry.RealComplexTomography`. The two states it tells apart are the `+1` and `-1`
+sectors of `J ⊗ₖ J` (`blindStatesAreRelativeChiralitySectors`).
 
-Under this canonical lift, the scaled Rank-0 null-cone zero-divisor factors `(1/2, 1/2)` and
-`(1/2, -1/2)` from `ComplexAlgebra.splitHasNullConeZeroDivisors` map identically to the global
-two-rebit orthogonal idempotent projectors `realBlindPOVMPlus` and `realBlindPOVMMinus`, whose
-trace-normalized states `realBlindStatePlus` and `realBlindStateMinus` are the `+1` and `-1`
-eigen-sectors of `J ⊗ₖ J` (product-blind yet globally separated with `baseDist = 1`).
-Over `ℂ`, a shared global `i` yields `(i I) ⊗ₖ (i I) = -I`, collapsing the relative chirality
-freedom; complex local tomography holds and `RenouNetwork.renouComplexStrictlyBeatsEveryRealNetwork`
-holds across all finite-dimensional real independent-source network models.
+**Also here.** If both sides share one complex `i`, the product is just `-1`
+(`complexSharedICollapsesRelativeChirality`). `quadraticAndNetworkFactsTogether` places these facts
+beside the result on networks of `Dao.Analysis.Geometry.RenouNetwork`. It is a list, not a further
+result.
 
-## Honest Scope, Assumptions & Boundaries (`DE-30`)
+**Assumes.** Finite matrices, and pairs of systems formed by the usual tensor product.
 
-- **Finite-dimensional matrix models only:** All matrix results live on finite index types over
-  `ℝ` and `ℂ`; no infinite-dimensional Hilbert spaces, C*-algebras, or field theories are claimed.
-- **Standard tensor-product composition premise:** The two-rebit blindness, split-complex jump,
-  and Renou network separation all rely on the standard Kronecker-product composition rule.
-  Alternative real formulations with modified composition rules (e.g., Barrios Hita et al., 2025,
-  arXiv:2503.17307) change the premise and are not ruled out here.
-- **Single-system sufficiency preserved:** On a single system, `realRotGen` reproduces complex
-  arithmetic via `complexUniversalProperty`, matching `singleSystemRealReproducesComplex`.
-- **No new physics claim:** Connects standard algebraic facts (quadratic extensions, split-complex
-  idempotents, real/complex local tomography, Renou et al. 2021) by explicit Lean proof terms.
-- **Tier:** `Horizon` mathematical substrate (`Dao.Analysis.Geometry`, Rank 1), domain-free and
-  carrying no downstream normative or empirical claim.
-- **Axioms:** Standard Mathlib axioms `[propext, Classical.choice, Quot.sound]` only; zero
-  `sorry`, zero custom `axiom`.
+**Does not show.** Where `J` comes from, or anything about nature. The facts are standard algebra.
 -/
 
-namespace Dao.Analysis.Geometry.ComplexGenesisBridge
+namespace Dao.Analysis.Geometry.QuadraticToRebitBridge
 
 open scoped Matrix Kronecker
 open Dao.Core.WenSemantics.DifferentialRing
 open Dao.Core.Number.ComplexAlgebra
 open Dao.Analysis.Geometry.BaseNorm
-open Dao.Analysis.Geometry.ComplexNecessity
+open Dao.Analysis.Geometry.RealComplexTomography
 open Dao.Analysis.Geometry.RenouNetwork
 
 noncomputable section
@@ -253,7 +235,7 @@ theorem realRotLiftBijective : Function.Bijective realRotLift.toFun := by
     refine ⟨⟨a, b⟩, Subtype.ext ?_⟩
     rw [realRotLiftEval, hx]
 
-/-- **§1c:** The universal-property lift agrees identically with `ComplexNecessity.realifyMat`
+/-- **§1c:** The universal-property lift agrees identically with `RealComplexTomography.realifyMat`
 on `1 × 1` complex matrices. -/
 theorem realRotLiftMatchesRealifyMat (z : Quad ℝ) (a b : Fin 2) :
     (realRotLift.toFun z).val a b =
@@ -601,7 +583,7 @@ theorem blindStatesAreRelativeChiralitySectors :
     simp only [Matrix.smul_apply, Matrix.sub_apply, Matrix.neg_apply, smul_eq_mul]
     ring
 
-/-! ## §4. Shared Global `i` Collapses Relative Chirality & Unified Synthesis -/
+/-! ## §4. Shared Global `i` Collapses Relative Chirality & the Facts Together -/
 
 /-- **§4a:** Over `ℂ`, sharing a global imaginary unit `i` yields `(i I) ⊗ₖ (i I) = -I`,
 collapsing the two-factor relative chirality into a trivial global sign. -/
@@ -612,12 +594,14 @@ theorem complexSharedICollapsesRelativeChirality :
   rw [Matrix.smul_kronecker, Matrix.kronecker_smul, smul_smul, Complex.I_mul_I,
     Matrix.one_kronecker_one, neg_one_smul]
 
-/-- **Flagship Unified Synthesis:** proof-term-linked synthesis from Rank-0 quadratic algebra
-(`ComplexAlgebra`) through single-system real simulation (`ComplexNecessity`), the split-complex
-relative-chirality jump (`α = -1 ⊗ -1 → +1`), null-cone orthogonal idempotents matching
-`realBlindPOVMPlus`/`Minus`, global complex collapse, local tomography, and the Renou et al. (2021)
-independent-source network separation (`RenouNetwork`). -/
-theorem route2ToRoute3UnifiedSynthesis :
+/-- **The facts of this file in one conjunction.** The parts are proved
+separately. They run from quadratic algebra (`ComplexAlgebra`) through the real simulation of one
+system (`RealComplexTomography`), the product of two copies of `J` squaring to `+1`, the orthogonal
+projections `realBlindPOVMPlus` and `realBlindPOVMMinus`, the shared `i` over `ℂ`, and local
+tomography, to the network separation of Renou et al. (2021) (`RenouNetwork`). That the zero
+divisors become these projections is `splitZeroDivisorsMapToRealBlindPOVM`, not part of this
+list. -/
+theorem quadraticAndNetworkFactsTogether :
     -- (a) Rank-0 sign uniqueness over classical ℝ
     (¬ IsDomain (quadCommRing realOrderedRingData.ring realOrderedRingData.ring.zero) ∧
      ¬ IsDomain (quadCommRing realOrderedRingData.ring realOrderedRingData.ring.one) ∧
@@ -689,4 +673,4 @@ theorem route2ToRoute3UnifiedSynthesis :
 
 end
 
-end Dao.Analysis.Geometry.ComplexGenesisBridge
+end Dao.Analysis.Geometry.QuadraticToRebitBridge

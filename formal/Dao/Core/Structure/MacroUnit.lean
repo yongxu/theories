@@ -8,9 +8,9 @@ set_option genInjectivity false
 /-!
 # The Macro Unit of a Coupled Web, with a Frame (`Dao.Core.Structure.MacroUnit`)
 
-`ScaleUnit.CoupledZiWeb` has no field that ties its atlas to its moves: `toMacroZi` steps when a
+`CoupledWeb.CoupledZiWeb` has no field that ties its atlas to its moves: `toMacroZi` steps when a
 move is allowed and the atlas has *some* global section, a statement that mentions neither the
-state nor the move. So the atlas cannot select moves, and `ScaleUnit.ziComposeEmergesMacroZi` can
+state nor the move. So the atlas cannot select moves, and `CoupledWeb.ziComposeEmergesMacroZi` can
 hold on a web where no exact process on readings exists (`gatedComposesWithoutLift`: the available
 moves are not constant on the fibres of the horizon). A `FramedWeb` is a `CoupledZiWeb` together
 with one more datum, `frame s a : Claim → AtlasVal`, the section that the move `(s, a)` writes. On
@@ -21,8 +21,8 @@ Three premises, each a property of the framed web:
   being above the pooled floor are the same. Its first two fields are, exactly, `FiberLift` of the
   glued process through the horizon (`exactHorizonIffFiberLift`).
 - P2 `PooledBudget`: at each offered move pooled draw is at most pooled supply. Floor invariance
-  follows from the existing `ScaleUnit.coupledZiWebMacroRetentive` and
-  `ScaleUnit.ziRetentiveReplenishPreservesFloor`; nothing is re-proved.
+  follows from the existing `CoupledWeb.coupledZiWebMacroRetentive` and
+  `ZiOperator.ziRetentiveReplenishPreservesFloor`; nothing is re-proved.
 - P3 `LocalStepsGlue`: admissibility is local to a patch, moves glue over the atlas, and above the
   floor every patch has an admitted move, the moves agreeing where patches overlap. Under its two
   structural fields the third is equivalent to one-step progress (`localMovesAgreeIffCanStep`);
@@ -40,7 +40,7 @@ window, a guard that is not constant and an inhabited body (`exchangeNontrivial`
 only after pooling and the atlas removes a move that `toMacroZi` takes below the floor
 (`exchangeAtlasPrunes`).
 
-What is not claimed. The macro object is a process with a floor predicate, not a `ScaleUnit.Zi`
+What is not claimed. The macro object is a process with a floor predicate, not a `ZiOperator.Zi`
 on readings; there is no ledger on the quotient. P4 is not a premise and channels are not used;
 nothing here says "emergence". Progress is not derived from the sites' own `step` relations
 (`CoupledZiWeb` gives only "allowed ⇒ each site steps"). The fields `floor` of P1 and `atlasLocal`
@@ -275,8 +275,8 @@ theorem ExactHorizon.fiberLift {W : FramedWeb Idx MicroS MicroOut JointS MacroOu
   (exactHorizonIffFiberLift W).mp ⟨hP1.offer, hP1.next⟩
 
 /-- Under P2, every step of the glued process from a state above the floor ends above the floor.
-The proof is `ScaleUnit.ziRetentiveReplenishPreservesFloor` on `W.toMacroZi`, which is retentive
-by `ScaleUnit.coupledZiWebMacroRetentive`. -/
+The proof is `ZiOperator.ziRetentiveReplenishPreservesFloor` on `W.toMacroZi`, which is retentive
+by `CoupledWeb.coupledZiWebMacroRetentive`. -/
 theorem gluedFloorInvariant (hP2 : PooledBudget W) : Invariant (gluedProcess W) (AboveFloor W) :=
   fun s a _ hStep hFloor =>
     ziRetentiveReplenishPreservesFloor W.toMacroZi W.cancellative
@@ -420,7 +420,7 @@ theorem webFloorKernel
 
 end Theorem
 
-/-! ## 5. How `ScaleUnit.ziComposeEmergesMacroZi` relates -/
+/-! ## 5. How `CoupledWeb.ziComposeEmergesMacroZi` relates -/
 
 section Existing
 
@@ -437,7 +437,7 @@ theorem siteUpperAtScale {S : Type z} {O : Type z} {A : Type w} {C CV : Type x}
       t.le (t.add (U.storage m') (U.draw m a)) (t.add (U.storage m) (U.supply m a)))
     hSync (U.dissipativeUpper m a m' hStep)
 
-/-- The site ledgers of a web over the steps of `W.toMacroZi`, as a `Persistence.Network` on
+/-- The site ledgers of a web over the steps of `W.toMacroZi`, as an `OrderedScale.Network` on
 `W.scale` (the upper law of each site). -/
 def siteNetwork
     (W : CoupledZiWeb Idx MicroS MicroOut JointS MacroOut Act Chan ChanVal Patch Claim AtlasVal V) :
@@ -459,7 +459,7 @@ def siteNetwork
       (siteUpperAtScale (W.microUnits i) W.scale (W.scaleSync i)
         (W.siteStepConsistent i hi s a hStep.1 hStep.2.1))
 
-/-- The ledger of `W.toMacroZi` is `Persistence.Network.pooled` of the site network: one step
+/-- The ledger of `W.toMacroZi` is `OrderedScale.Network.pooled` of the site network: one step
 relation, and pooled storage, supply and draw are its storage and rates. -/
 theorem macroLedgerIsPooled
     (W : CoupledZiWeb Idx MicroS MicroOut JointS MacroOut Act Chan ChanVal Patch Claim AtlasVal V) :
@@ -514,7 +514,7 @@ theorem macroZiBasinDescends
 
 end Existing
 
-/-- `ScaleUnit.stageOneWeb` with every move allowed only where the hidden second coordinate is
+/-- `CoupledWeb.stageOneWeb` with every move allowed only where the hidden second coordinate is
 `true`. -/
 def gatedWeb : CoupledZiWeb Bool Bool Bool (Bool × Bool) Bool Bool Nat Bool Unit Unit Bool Nat :=
   { stageOneWeb with
@@ -522,7 +522,7 @@ def gatedWeb : CoupledZiWeb Bool Bool Bool (Bool × Bool) Bool Bool Nat Bool Uni
     siteStepConsistent := fun i hi s a _ hGlue =>
       stageOneWeb.siteStepConsistent i hi s a True.intro hGlue }
 
-/-- On `gatedWeb`, `ScaleUnit.ziComposeEmergesMacroZi` applies (its conclusion is stated here at
+/-- On `gatedWeb`, `CoupledWeb.ziComposeEmergesMacroZi` applies (its conclusion is stated here at
 every initial state above the floor), while `W.toMacroZi` has no exact process on readings and the
 allowed moves are not constant on the fibres of the horizon: `(false, true)` and `(false, false)`
 have one reading and only the first allows a move. -/
@@ -852,7 +852,7 @@ theorem steeredWebRefutesWithoutOffer :
        (hK true (Reach.ofStep (a := true)
          ⟨(false, true), (true, false), rfl, ⟨⟨rfl, fun _ => True.intro⟩, rfl⟩, rfl⟩)).1.2⟩
 
-/-- `ScaleUnit.brokenPillarOneWeb` with the constant frame. -/
+/-- `CoupledWeb.brokenPillarOneWeb` with the constant frame. -/
 def tornWeb : FramedWeb Bool Bool Bool (Bool × Bool) Bool Unit Unit Unit Unit Unit Bool Nat :=
   ⟨brokenPillarOneWeb, fun _ _ _ => true⟩
 
@@ -953,8 +953,8 @@ def freeUnit (S : Type) (A : Type) : Zi S S A Unit Unit Nat where
   guardFloor := fun _ _ => Nat.le_refl 1
   dissipativeUpper := fun _ _ _ _ => Nat.le_refl 2
 
-/-- Three `freeUnit` sites whose joint move is a section of `ScaleUnit.mobiusAtlas`, framed by the
-move itself; every move is allowed and the joint state does not change. -/
+/-- Three `freeUnit` sites whose joint move is a section of `HorizonAtlas.mobiusAtlas`, framed by
+the move itself; every move is allowed and the joint state does not change. -/
 def twistedRingWeb :
     FramedWeb TriPatch Bool Bool Bool Bool (TriClaim → Bool) Unit Unit TriPatch TriClaim Bool
       Nat where

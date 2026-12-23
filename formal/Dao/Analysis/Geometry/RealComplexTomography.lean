@@ -4,77 +4,37 @@ import Mathlib.Algebra.Quaternion
 import Mathlib.Data.Sym.Card
 
 /-!
-# Real Simulation, Local Tomography Dimension Tri-chotomy & Complex Necessity (`Dao.Analysis.Geometry.ComplexNecessity`)
+# What real matrices can and cannot do in place of complex ones
 
-Distilled from the archived `CausalSpaceProjection/ComplexNecessity.lean` into the live
-Rank-1 geometry layer (`Dao.Analysis.Geometry`). Reuses live
-`Dao.Analysis.Geometry.BaseNorm` (`BaseNormSpace`, `State`, `baseDist`, `IsOrderUnitInterval`,
-`absTwoMulIntervalSubTraceLeBaseSeminorm` — live `BaseNorm` models effects directly as linear
-functionals satisfying `IsOrderUnitInterval` rather than a separate `Effect` wrapper struct) and
-`Dao.Analysis.Geometry.QuantumRelativeEntropy` (`DensityState`, `KrausChannel`).
+A complex system can be written with real matrices of twice the size. This file shows how far that
+goes for finite matrices. One system alone loses nothing. For two systems put together by the usual
+tensor product, local measurements fix a complex state but not a real one.
 
-## Proved Inside This Model
+**Main theorem.** `singleSystemRealReproducesComplex`: every number `Re Tr(E U ρ Uᴴ)` of a finite
+complex system is given exactly by the real matrices of twice the size.
 
-1. **2D real rotation generator & doubled-space real simulation (§1):**
-   - `realRotGen` (`!![0, -1; 1, 0]`) satisfies `realRotGen_skew`, `realRotGen_sq` (`J² = -1`),
-     and `realRotGen_no_real_eigenvalue`.
-   - `realRot2D` satisfies `realRot2D_orthogonal` and `realRot2D_add`;
-     `complexGeneratorObservableBijection` gives `Mᴴ = -M ↔ Matrix.IsHermitian (Complex.I • M)`.
-   - `realQuantumBaseNormSpace` instantiates `BaseNormSpace (RealSymMat n)`.
-   - `realifyMat` embeds every complex matrix on `n` into a doubled real matrix on `n × Fin 2`
-     preserving multiplication, adjoint (`conjTranspose ↦ transpose`), identity, subtraction,
-     positive semidefiniteness, normalized states (`realifyState`), valid POVM effects
-     (`realifyEffect_valid`), and orthogonal unitaries (`realifyUnitary_orthogonal`).
-   - Flagship `singleSystemRealReproducesComplex` (and `singleSystemRealProbabilityBounds`):
-     every finite-dimensional complex experiment on `n` is reproduced identically by a doubled
-     real system on `n × Fin 2`.
-2. **Single-source Bell CHSH real attainment (§2):**
-   - `realBellPhiPlus` (valid pure real two-rebit state) together with real symmetric involutions
-     `realChshA₀`, `realChshA₁`, `realChshB₀`, `realChshB₁` attains the exact Tsirelson value
-     `2 * Real.sqrt 2` (`singleSourceChshRealAttainsTsirelson`).
-3. **Local tomography dimension tri-chotomy & complex local tomography (§3):**
-   - Exact real vector-space dimensions `finrank_realSymMat` (`d(d+1)/2`),
-     `finrank_complexHermMat` (`d²`), and `finrank_quatHermMat` (`d(2d-1)`), via explicit
-     `ℝ`-linear coordinate equivalences (`realSymCoordinates`, `complexHermCoordinates`,
-     `quatHermCoordinates`) on `RealSymMat`, `HermMat`, and `QuatHermMat`.
-   - For all `dA ≥ 2`, `dB ≥ 2`: `realSymDim_strict_excess`, `complexHermDim_exact_product`,
-     `quatHermDim_strict_deficit`, and flagship `complexUniqueLocalTomographyDim`.
-   - `complexLocalTomographyHolds` and `complexLocalTomographyHoldsEffects`: product Hermitian
-     observables (and already bounded product quantum effects) separate all composite complex
-     Hermitian operators.
-4. **Two-rebit real product-measurement blindness vs global separation (§4):**
-   - `realSigmaYTensorSigmaY := realRotGen ⊗ₖ realRotGen` defines valid two-rebit real states
-     `realBlindStatePlus` and `realBlindStateMinus` (`realBlindStatesValid`).
-   - `realBlindStatesProductBlind`: identical trace expectations on every real product observable
-     `A ⊗ₖ B` with symmetric `A, B`.
-   - `realBlindStatesGlobalSeparation`, `realBlindStatesNe`, and flagship
-     `realBlindStatesPovmAndBaseDistOne`: a valid global real binary POVM yields probabilities
-     `1` vs `0` and exact `baseDist = 1` in live `realQuantumBaseNormSpace (Fin 2 × Fin 2)`.
+**Main theorem.** `complexLocalTomographyHolds`: two Hermitian matrices on a pair of complex systems
+are equal if all products of local Hermitian observables give the same values on both.
 
-## External Assumptions & Honest Scope (`DE-30`)
+**Main theorem.** `realBlindStatesPovmAndBaseDistOne`: two states of a pair of real two-level
+systems are told apart with certainty by one joint measurement, while no product of local symmetric
+observables tells them apart (`realBlindStatesProductBlind`).
 
-- **Finite-dimensional matrix models only:** All results concern finite matrix algebras over
-  `ℝ`, `ℂ`, and `ℍ` (with all three Hermitian/symmetric dimensions established as genuine
-  `Module.finrank ℝ` theorems: `finrank_realSymMat`, `finrank_complexHermMat`, and
-  `finrank_quatHermMat`; no infinite-dimensional Hilbert spaces, C*-algebras, or field theories).
-- **Composition-rule dependence:** `complexUniqueLocalTomographyDim` and
-  `realBlindStatesProductBlind` rely on the standard tensor-product composition rule
-  (`M_m ⊗ M_n`, symmetric/Hermitian subspaces on the product carrier) and local-tomography
-  identifiability. The doubled real simulation (`singleSystemRealReproducesComplex`) already
-  reproduces every *single-system* complex experiment identically, and `realBlindStatesPovmAndBaseDistOne`
-  shows that real quantum theory distinguishes those states *globally*. Thus this does **not**
-  claim complex numbers are necessary for single-system experiments, nor does it rule out
-  non-tensorial or nonlocal real formulations (such as rebit simulation with an auxiliary flag).
-- **No new physics claim:** Standard mathematical facts (Stueckelberg/Hardy/Renou-style
-  finite-dimensional separation between real and complex local tomography and real CHSH
-  attainment), not empirical tests of nature.
-- **Tier:** `Horizon` mathematical substrate (`Dao.Analysis.Geometry`, Rank 1), domain-free
-  and not downstream normative or empirical evidence.
-- **Axioms:** Standard Mathlib axioms `[propext, Classical.choice, Quot.sound]` only; zero
-  `sorry`, zero custom `axiom`.
+**Also here.** The dimensions of the symmetric or Hermitian matrices over the reals, the complex
+numbers and the quaternions (`finrank_realSymMat`, `finrank_complexHermMat`, `finrank_quatHermMat`),
+and how each behaves for a pair of systems of size at least two: the real dimension exceeds the
+product, the complex one equals it, the quaternionic one falls short
+(`complexUniqueLocalTomographyDim`). A real state and real observables also reach the value `2 √2`
+in the CHSH test (`singleSourceChshRealAttainsTsirelson`).
+
+**Assumes.** Finite matrices, and pairs of systems formed by the usual tensor product. Rules that
+combine real systems in another way are not covered.
+
+**Does not show.** That nature needs complex numbers. The file compares matrix models and reports no
+experiment. The results are standard mathematics.
 -/
 
-namespace Dao.Analysis.Geometry.ComplexNecessity
+namespace Dao.Analysis.Geometry.RealComplexTomography
 
 open scoped Matrix Kronecker BigOperators ComplexOrder MatrixOrder Quaternion
 open Dao.Analysis.Geometry.BaseNorm
@@ -437,7 +397,7 @@ theorem singleSourceChshRealAttainsTsirelson :
   field_simp [hne]
   nlinarith [hsq2]
 
-/-! ## 3. Local Tomography Dimension Tri-chotomy & Complex Local Tomography -/
+/-! ## 3. Local Tomography Dimensions over `ℝ`, `ℂ` and `ℍ` & Complex Local Tomography -/
 
 /-- The conjugate-transpose-fixed real subspace of complex matrices. -/
 def hermSubmodule (n : Type*) : Submodule ℝ (Matrix n n ℂ) where
@@ -697,9 +657,9 @@ theorem quatHermDim_strict_deficit (dA dB : ℕ) (hA : 2 ≤ dA) (hB : 2 ≤ dB)
   ring_nf
   omega
 
-/-- **Flagship Local Tomography Dimension Tri-chotomy:** among the three associative normed
-division algebras (`ℝ`, `ℂ`, `ℍ`), only `ℂ` satisfies exact product dimension
-`dim(AB) = dim(A) * dim(B)` for all `dA ≥ 2`, `dB ≥ 2`. -/
+/-- **Local tomography dimensions compared:** for `dA ≥ 2` and `dB ≥ 2`, the dimension formula of
+the composite is larger than the product over `ℝ`, equal to it over `ℂ`, and smaller over `ℍ`.
+Three given formulas are compared; no wider class of theories is split into three cases. -/
 theorem complexUniqueLocalTomographyDim (dA dB : ℕ) (hA : 2 ≤ dA) (hB : 2 ≤ dB) :
     realSymDim dA * realSymDim dB < realSymDim (dA * dB) ∧
     complexHermDim (dA * dB) = complexHermDim dA * complexHermDim dB ∧
@@ -1104,4 +1064,4 @@ theorem realBlindStatesPovmAndBaseDistOne :
 
 end
 
-end Dao.Analysis.Geometry.ComplexNecessity
+end Dao.Analysis.Geometry.RealComplexTomography

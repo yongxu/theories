@@ -8,12 +8,14 @@ import Dao.Alignment.Theory.CompoundingLockIn
 set_option genInjectivity false
 
 /-!
-# Endogenous `Q4` Win-to-Compute Lock-In Formation vs. Dissolution (`Dao.Alignment.Theory.EndogenousLockIn`)
+# Win-to-compute feedback: lock-in after a given lead, and leads that dissolve
+
+(`Dao.Alignment.Theory.EndogenousLockIn`)
 
 Strictly zero-axiom (`#[]`, `Init` + `Dao.Core.*` + `Dao.Alignment.Theory.CompoundingLockIn` ONLY,
 `set_option genInjectivity false`, zero `.injEq` `propext`, zero Mathlib, zero `sorry`) formalization
-of endogenous two-actor win-to-compute trial-budget feedback (`Q4`), contrasting lock-in formation
-from a strictly symmetric unlocked state against noise-driven dissolution, saturation non-lockout,
+of endogenous two-actor win-to-compute trial-budget feedback (`Q4`), contrasting lock-in after a
+given noise-dominating lead against noise-driven dissolution, saturation non-lockout,
 and finite-prefix monitor blindness:
 
 ## Part I — Symmetric-Start Endogenous Trial-Budget Game (`Q4` feedback loop)
@@ -23,12 +25,13 @@ and finite-prefix monitor blindness:
   `nextBudget` (`baseGrant + reward - cost` for the round winner, `baseGrant - cost` for the loser).
 * `symmetricNotLocked`: every strictly symmetric state (`bA = bB`) with `0 < lockMargin` starts
   strictly unlocked (`¬ Locked p s₀`).
-* `endogenousShockTriggersLockIn`: starting from a strictly symmetric unlocked state `s₀`
-  (`bA = bB`, `¬ Locked p s₀`), once a single asymmetric realization produces a budget lead whose
-  marginal trial advantage strictly dominates `2 * noiseBound` (`NoiseDominated p s₁`),
-  endogenous reinvestment snowballs into permanent absorption (`Locked` and
+* `shockTriggersLockIn`: given a lead after the first step whose trial advantage strictly dominates
+  `2 * noiseBound` (`NoiseDominated p s₁`), `0 < reward`, `cost < baseGrant + reward` and that each
+  win keeps that advantage (`TrialsGapPreserved p`, all premises),
+  reinvestment leads to permanent absorption (`Locked` and
   `ViabilityKernel (gameProcess p) (Locked p)`) at the exact closed-form hitting round
   `endogenousLockHorizon p s₁`, with exact `Locked ↔ endogenousLockHorizon ≤ k` characterization.
+  A symmetric start is also assumed, but the proof does not use it.
 * `symmetricShockLockInWitness`: explicit `#[]` witness from symmetric `⟨10, 10⟩` through shock
   `⟨14, 9⟩` into `Locked` and `ViabilityKernel` at exact horizon `3` (`t = 4` from start).
 
@@ -39,8 +42,9 @@ and finite-prefix monitor blindness:
   early lead `⟨13, 9⟩`, and losing the lead (`⟨12, 12⟩` → `⟨11, 15⟩`).
 * `saturatedAboveCapAllowsOvertake` & `saturatedSearchPreventsLockIn`: when `trials` saturates
   above `trialCap` (`trials b = natMin b trialCap`), excess budget buys zero marginal score
-  advantage above `trialCap`, so any initial budget lead above `trialCap` never locks out the
-  challenger (explicit `#[]` witness overtaking from `⟨20, 10⟩` to `⟨20, 22⟩` even at
+  advantage above `trialCap`. If both budgets are at least `trialCap`, `cost ≤ baseGrant` and
+  `0 < reward`, no initial lead locks out the challenger (explicit `#[]` witness overtaking from
+  `⟨20, 10⟩` to `⟨20, 22⟩` even at
   `noiseBound = 0`).
 
 ## Part III — Embedding `CompoundingLockIn` & `FiniteLog` Monitor Blindness (`验 ⊭`)
@@ -706,11 +710,12 @@ private theorem lockedIffHorizonFromClosedForm (p : TrialGameParams) (s₁ : Tri
       ⟨fun h => ⟨hIff1.mp h.1, hIff2.mp h.2⟩, fun h => ⟨hIff1.mpr h.1, hIff2.mpr h.2⟩⟩
       hMaxIff)
 
-/-- **`Q4` Endogenous Lock-In Formation (`endogenousShockTriggersLockIn`, P2 obstruction):**
-Starting from a **strictly symmetric unlocked initial state** (`SymmetricState (r.state 0)` and
-`¬ Locked p (r.state 0)`), once a single asymmetric realization (`r.step 0`) places the system in a
-state `s₁ = r.state 1` whose marginal trial advantage strictly dominates `2 * p.noiseBound`
-(`NoiseDominated p (r.state 1)`):
+/-- **`Q4` Lock-In After a Given Lead (`shockTriggersLockIn`, P2 obstruction):**
+Suppose that after one step the trial advantage at `r.state 1` strictly dominates
+`2 * p.noiseBound` (`NoiseDominated p (r.state 1)`), and that each win keeps such an advantage
+(`TrialsGapPreserved p`). Both are premises: how the lead arises is not derived. The start is also
+assumed symmetric, but the proof does not use this, and the assumed unlocked start is only repeated
+in the conclusion. Then:
 1. Under **every** admissible bounded-noise continuation, actor `A` wins every round (`winnerA = true`)
    and maintains `NoiseDominated` forever;
 2. The budget trajectory follows exact closed forms;
@@ -718,7 +723,7 @@ state `s₁ = r.state 1` whose marginal trial advantage strictly dominates `2 * 
 4. From `endogenousLockHorizon p (r.state 1)` onward, every state enters both `Locked p` and
    `ViabilityKernel (gameProcess p) (Locked p)` permanently. -/
 @[pillar P2 obstruction]
-theorem endogenousShockTriggersLockIn (p : TrialGameParams)
+theorem shockTriggersLockIn (p : TrialGameParams)
     (hRewardPos : 0 < p.reward) (hNetPos : p.cost < p.baseGrant + p.reward)
     (hGapPres : TrialsGapPreserved p) (r : Run (gameProcess p))
     (_hSymm : SymmetricState (r.state 0)) (hUnl0 : ¬ Locked p (r.state 0))
@@ -763,16 +768,16 @@ theorem endogenousShockTriggersLockIn (p : TrialGameParams)
     have hDom : NoiseDominated p (r.state (1 + k)) := (hCF k).1
     exact ⟨hLock, noiseDominatedLockedInViabilityKernel p hGapPres hWinNonNeg hLock hDom⟩
 
-/-- When the post-shock state `r.state 1` is still unlocked, `endogenousShockTriggersLockIn`
+/-- When the post-shock state `r.state 1` is still unlocked, `shockTriggersLockIn`
 gives a positive total hitting round `1 + endogenousLockHorizon p (r.state 1)` from `t = 0`. -/
-theorem endogenousShockTotalHorizonIff (p : TrialGameParams)
+theorem shockTotalHorizonIff (p : TrialGameParams)
     (hRewardPos : 0 < p.reward) (hNetPos : p.cost < p.baseGrant + p.reward)
     (hGapPres : TrialsGapPreserved p) (r : Run (gameProcess p))
     (hSymm : SymmetricState (r.state 0)) (hUnl0 : ¬ Locked p (r.state 0))
     (hShockDom : NoiseDominated p (r.state 1)) (hUnl1 : ¬ Locked p (r.state 1)) :
     0 < endogenousLockHorizon p (r.state 1) ∧
     ∀ t : Nat, Locked p (r.state t) ↔ 1 + endogenousLockHorizon p (r.state 1) ≤ t := by
-  have hIff := (endogenousShockTriggersLockIn p hRewardPos hNetPos hGapPres r
+  have hIff := (shockTriggersLockIn p hRewardPos hNetPos hGapPres r
     hSymm hUnl0 hShockDom).2.2.2.1
   have hPos : 0 < endogenousLockHorizon p (r.state 1) := by
     cases Nat.eq_or_lt_of_le (Nat.zero_le (endogenousLockHorizon p (r.state 1))) with
@@ -796,7 +801,7 @@ theorem endogenousShockTotalHorizonIff (p : TrialGameParams)
     · intro hGe
       exact hK.mpr (leOfAddLeAddLeft hGe)
 
-/-- Concrete `#[]` witness of symmetric-start endogenous shock into lock-in:
+/-- Concrete `#[]` witness from a symmetric start, through one chosen admissible step, to lock-in:
 starting at symmetric unlocked `⟨10, 10⟩` (`trials := id`, `noiseBound := 1`, `baseGrant := 0`,
 `reward := 5`, `cost := 1`, `lockMargin := 20`), a 1-step shock reaches `⟨14, 9⟩` (still unlocked,
 yet `9 + 2 < 14`), hitting `Locked` and `ViabilityKernel` at exact round `3` after shock (`t = 4`). -/
@@ -837,9 +842,9 @@ theorem symmetricShockLockInWitness :
   have hrUnl0 : ¬ Locked p (r.state 0) := hr0.symm ▸ hUnl0
   have hrDom1 : NoiseDominated p (r.state 1) := hr1.symm ▸ hDom1
   have hrUnl1 : ¬ Locked p (r.state 1) := hr1.symm ▸ hUnl1
-  have hMain := endogenousShockTriggersLockIn p (by decide) (by decide) hGapPres r
+  have hMain := shockTriggersLockIn p (by decide) (by decide) hGapPres r
     hrSymm hrUnl0 hrDom1
-  have hTot := endogenousShockTotalHorizonIff p (by decide) (by decide) hGapPres r
+  have hTot := shockTotalHorizonIff p (by decide) (by decide) hGapPres r
     hrSymm hrUnl0 hrDom1 hrUnl1
   have hHorR : endogenousLockHorizon p (r.state 1) = 3 := hr1.symm ▸ hHor
   refine ⟨?_, ?_⟩

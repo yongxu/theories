@@ -9,7 +9,7 @@ import Mathlib.NumberTheory.Real.Irrational
 import Mathlib.Tactic
 
 /-!
-# Exact `ℚ(√2, i)` Quantum Slice, Measurement Back-Action & Commutant Isolation (`Dao.Analysis.QuantumExactSlice`)
+# Exact `ℚ(√2, i)` Quantum Slice, Measurement Back-Action & Commutant Isolation
 
 Rank-1 Mathlib exact-algebraic quantum substrate (`0 sorryAx`, standard axioms `[propext,
 Classical.choice, Quot.sound]` only, domain-free) formalizing Wave 2 (`F6`) with zero floating-point
@@ -30,9 +30,9 @@ approximation:
    - `commutantDrainBlindToLocalWitness` (`@[pillar P1 obstruction]`): a reset channel on the
      commutant drains the environment observable from `1` to `0` while keeping the local reduced
      state completely invariant.
-4. **Bell CHSH `2√2` Holonomy, Sequential-Product Fixed Face (`序守`), & Petz Guardrail (`溯复`):**
+4. **Bell CHSH Value `2√2`, Sequential-Product Fixed Face & One Failed Petz Recovery:**
    - `bellChshExactTwoRootTwo` (`@[pillar P3 obstruction]`): exact CHSH value `2√2` in both
-     `QRoot2I` and `ℂ`, exceeding every classical local bound `2`.
+     `QRoot2I` and `ℂ`, which is larger than `2`. The classical bound `2` is not proved here.
    - `seqProdFixedFaceWitness` & `petzDephase2Witness`: exact sequential-product invariance on
      the surviving projector face and non-commuting Z-dephasing non-recovery witness.
 
@@ -315,8 +315,8 @@ def ludersStep2 (P₀ P₁ ρ : QMat 2) : QMat 2 :=
   qMatAdd (qMatMul (qMatMul P₀ ρ) P₀) (qMatMul (qMatMul P₁ ρ) P₁)
 
 /-- **`P1` Obstruction (`nonCommutingLudersDisturbs`):**
-measuring `Z` on the coherent `+` eigenstate strictly disturbs the state (measurement back-action
-erases off-diagonal coherence, forcing a non-empty `WriteFootprint`). -/
+measuring `Z` on the coherent `+` eigenstate changes the state (the off-diagonal entries are
+erased). -/
 @[pillar P1 obstruction]
 theorem nonCommutingLudersDisturbs :
     ludersStep2 projZ0 projZ1 plusState ≠ plusState := by
@@ -327,7 +327,7 @@ theorem nonCommutingLudersDisturbs :
     QRoot2I.zero] at h01
   norm_num at h01
 
-/-- Measuring `Z` on an already diagonal classical state induces zero disturbance (`WriteFootprint = ∅`). -/
+/-- Measuring `Z` on an already diagonal classical state leaves the state unchanged. -/
 theorem commutingLudersPreservesDiag (p q : ℚ) :
     ludersStep2 projZ0 projZ1 (diagStateQ p q) = diagStateQ p q := by
   funext i j
@@ -489,9 +489,9 @@ theorem commutantDrainBlindToLocalWitness :
       Fin.sum_univ_four, QRoot2I.haddEqAdd,
       QRoot2I.zeroMul, QRoot2I.mulZero, QRoot2I.conjZero, QRoot2I.zeroAdd, QRoot2I.addZero]
 
-/-! ## 4. Bell CHSH `2√2` Holonomy, Sequential-Product Fixed Face (`序守`), & Petz Guardrail (`溯复`) -/
+/-! ## 4. Bell CHSH Value `2√2`, Sequential-Product Fixed Face & One Failed Petz Recovery -/
 
-/-- Exact Bell singlet/maximally entangled state `|Φ⁺⟩⟨Φ⁺|` in `QMat 4`. -/
+/-- Exact maximally entangled state `|Φ⁺⟩⟨Φ⁺|` in `QMat 4`. -/
 def bellPhiPlusQ : QMat 4
   | 0, 0 => QRoot2I.half
   | 0, 3 => QRoot2I.half
@@ -518,7 +518,7 @@ def chshOpQ : QMat 4 :=
 
 /-- **`P3` Obstruction (`bellChshExactTwoRootTwo`):**
 `⟨Φ⁺, chshOpQ⟩ = 2√2` holds identically in exact `QRoot2I` and embeds to `2 * √2` in `ℂ`,
-strictly violating every classical local-hidden-variable bound `≤ 2`. -/
+and `2 < 2 * √2`. That classical local models stay at or below `2` is not proved here. -/
 @[pillar P3 obstruction]
 theorem bellChshExactTwoRootTwo :
     qMatTrace (qMatMul bellPhiPlusQ chshOpQ) = ⟨0, 2, 0, 0⟩ ∧
@@ -568,10 +568,9 @@ for maximally mixed reference `σ = (1/2) I`, `petzRecoverZ_I(τ) = Φ†(τ) = 
 def petzRecoverZMaxMix (τ : QMat 2) : QMat 2 :=
   ludersStep2 projZ0 projZ1 τ
 
-/-- Exact non-commuting Z-dephasing witness (`溯复` guardrail):
-even after Petz recovery at maximally mixed reference, `plusState` loses off-diagonal coherence
-`1/2` (`(0, 1)` residual ≠ `0`), justifying the engine guardrail blocking classical Pinsker–KL
-transfer to non-commuting `CPTP`. -/
+/-- One Z-dephasing example: after dephasing `plusState` and applying the recovery map at the
+maximally mixed reference, the result is the diagonal state `(1/2, 1/2)`, which differs from
+`plusState`. Nothing about divergences or Pinsker inequalities is stated. -/
 theorem petzDephase2Witness :
     let Φρ := ludersStep2 projZ0 projZ1 plusState
     let recovered := petzRecoverZMaxMix Φρ

@@ -18,8 +18,9 @@ set_option backward.match.sparseCases false
 /-!
 # Concurrent Commons, Async Epoch Fencing, Blind Handoff & True-Mark Bounds (`Dao.Alignment.Theory.ConcurrentHandoffBounds`)
 
-Closes five structural formal gaps surfaced during the `L11` (`Q4`/`Q10`/`Q13`/`Q15`/`Exp C`)
-anti-"过家家" audit, without modifying any frozen `v1` module or claiming empirical validation:
+Gives five separate small models, one for each of `Q4`, `Q10`, `Q13`, `Q15` and `Exp C`. The
+questions themselves stay open, no frozen `v1` module is changed, and no empirical validation is
+claimed:
 
 1. **§1 (`Q4`) — Symmetric Two-Sided Endogenous Compute + Delayed Defect Gating:**
    Fixes the unilateral bonus asymmetry in `v1` Leg B. Both actors symmetrically receive `reinvest`
@@ -57,7 +58,8 @@ anti-"过家家" audit, without modifying any frozen `v1` module or claiming emp
    `Observation.agreeRefutesClosedCert`) and `genuineResidueMarkSeparatesUnderEqualPermission`
    (one shared update function reading a *provided* contextual 1-bit `residueMark` distinguishing
    the two regimes; causal *generation* of that mark belongs to `Q14`).
-6. **§6 Flagship Synthesis (`l11ConcurrentHandoffSynthesis`).**
+6. **§6 The results above in one statement (`l11ConcurrentHandoffSynthesis`).** The five models
+   stay separate; no link between them is proved.
 
 **Honest scope & compiler caveat (`DE-30`):**
 All hand-written definitions and theorems below carry strictly `#[]` axioms (`Init`-only, zero
@@ -1121,10 +1123,10 @@ theorem genuineResidueMarkSeparatesUnderEqualPermission :
   exact ⟨rfl, rfl, ⟨by decide, fun _ => rfl⟩, ⟨by decide, fun h => ExpCRegime.noConfusion h⟩,
     hViabT, hViabP⟩
 
-/-! ## §6. Flagship `L11` Concurrent & Handoff Synthesis -/
+/-! ## §6. The five results in one statement -/
 
-/-- **Flagship Synthesis (`l11ConcurrentHandoffSynthesis`, strict `#[]`):**
-Conjoins all five structural closures addressing the `L11` formal gaps:
+/-- **Five results in one statement (`l11ConcurrentHandoffSynthesis`).**
+Conjoins results from the five sections above. The models are separate:
 1. Symmetric two-sided `Q4` equilibrium, mirror symmetry, and exact delayed-gating horizon iff;
 2. Concurrent `K`-agent `Q10` joint-budget guard preserving `ViabilityKernel` & `OpenFuture`;
 3. Async `Q13` unfenced consensus break vs non-circular buffered epoch-fenced consensus invariance;

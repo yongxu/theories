@@ -29,7 +29,7 @@
 | **3** | `attentionZoomInVsZoomOutDuality` | `P4` 构造 | — |
 | **4** | `compressionPreservesExactFocusAtUnitCost` · `compiledTwoSliceWitness` · `pigeonholeForcesLossyCompression` | `P2` 构造 / `P1` 阻障 | `Composition.natPigeonholeBounded` |
 | **5** | `cachedCompressionInducesAutomatedInattention` · `missingDimsCountLowerBound` · `compressionAttentionCapacityWall` | `P1` / `P2` 阻障 | `Observation.agreeRefutesClosedCert` |
-| **6** | `decompressionRestoresLostDistinction` · `tokenDriftDecompressionWitness` · `allOldSlicesFailOnNovelSplit` · `novelDriftRequiresEndogenousGenesis` · `novelDriftRefutesOldSlices` | `P1` / `P4` 构造 | `Openness.endogenousSigmaGenesis` |
+| **6** | `decompressionRestoresLostDistinction` · `tokenDriftDecompressionWitness` · `allOldSlicesFailOnNovelSplit` · `novelSplitOpenedByProbe` · `novelDriftRefutesOldSlices` | `P1` / `P4` 构造 | `Openness.openByProbe` |
 | **7** | `Boundaries.soundPrefixMonitorPassesBad` · `budgetCapacitySelectionNeutrality` | `P1` 阻障（`验 ⊭` / `独 ⊭`） | `Boundaries.soundPrefixMonitorPassesBad` · `ParamIndep.notEntails` |
 
 ---

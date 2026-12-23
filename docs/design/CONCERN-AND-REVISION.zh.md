@@ -60,13 +60,13 @@
 <a id="recovery"></a>
 ### 可以丢掉旧计数，不能丢掉哪件事？
 
-沿用[代际交接的模型](../../formal/Dao/Alignment/Theory/GenerationalHandoff.lean#L488)。一轮有交接、修订、运营补给。修订时能照公开的真实模式调整，修订权保持开放，待修时已留足修订费，运营净收益为正。要恢复到策略合用、没有待修事项、储备足够再接一轮，且本次恢复期间不另换代。允许从头补给，有时间做完。
+沿用[代际交接的模型](../../formal/Dao/Alignment/Theory/GenerationalHandoff.lean#L490)。一轮有交接、修订、运营补给。修订时能照公开的真实模式调整，修订权保持开放，待修时已留足修订费，运营净收益为正。要恢复到策略合用、没有待修事项、储备足够再接一轮，且本次恢复期间不另换代。允许从头补给，有时间做完。
 
 **[充要条件](../../formal/Dao/Alignment/Theory/OnlineHandoff.lean#L253)是凭交来的材料能判明「还欠不欠这一次修订」。** 在满足模型不变量的任意一批经历中，若每种可见记录都能配一串统一有效的动作，看它是否以修订开始，就知道这一位。待修时别无合法第一步，已修时再修不合法，什么都不用做就已就绪也只可能是不欠。反过来，知道这一位，欠就先修，不欠就直接补给。无须读余额、继承旧计数或复原整段历史。这里的「修订」动作本身仍会读取公开模式。
 
-一份[公开交接物](../../formal/Dao/Alignment/Theory/GenerationalHandoff.lean#L964)可能在修前修后逐项相同。若两份记录恰好夹着一次已完成的合法动作，[看代数有没有增加](../../formal/Dao/Alignment/Theory/OnlineHandoff.lean#L215)就够。只有交接会增代，交接后待修。[即使知道恰好漏了一份中间记录](../../formal/Dao/Alignment/Theory/OnlineHandoff.lean#L273)，也可能无从判断。从同一就绪状态出发，一边先运营再交接，另一边先交接再修订。交接采用相同模式，冲击都为零。两边都完成了两步，代数都增加了一。两边起点的公开记录相同，终点的公开记录也相同。前者必须先修，后者已修，照前者的办法就会选出不合法的第一步。
+一份[公开交接物](../../formal/Dao/Alignment/Theory/GenerationalHandoff.lean#L966)可能在修前修后逐项相同。若两份记录恰好夹着一次已完成的合法动作，[看代数有没有增加](../../formal/Dao/Alignment/Theory/OnlineHandoff.lean#L215)就够。只有交接会增代，交接后待修。[即使知道恰好漏了一份中间记录](../../formal/Dao/Alignment/Theory/OnlineHandoff.lean#L273)，也可能无从判断。从同一就绪状态出发，一边先运营再交接，另一边先交接再修订。交接采用相同模式，冲击都为零。两边都完成了两步，代数都增加了一。两边起点的公开记录相同，终点的公开记录也相同。前者必须先修，后者已修，照前者的办法就会选出不合法的第一步。
 
-[原证](../../formal/Dao/Alignment/Theory/GenerationalHandoff.lean#L1004)已能走完每份给定的有限交接表。现在[明写同一套应答](../../formal/Dao/Alignment/Theory/OnlineHandoff.lean#L35)，接长请求不会改变已经做过的动作。每次冲击、滞后与修订的总耗费不超过预留余量，下一次在上一次应答完成以后才来。若每轮固定运营 n 次，要从任意就绪状态应付任意长的有限请求，轮轮回到就绪，[恰好需要每步净增量乘 n 至少补足整份余量](../../formal/Dao/Alignment/Theory/OnlineHandoff.lean#L134)。必要性只用一次最重的容许冲击。按[原例](../../formal/Dao/Alignment/Theory/GenerationalHandoff.lean#L1417)，从 14 经冲击到 12，修订后到 10，运营两次从 10 到 12 再到 14。只做一次还活得下去，却接不了下一轮。若查证另花一格且在 10 时支付，已会跌破底线。模型没有替人付这笔钱。
+[原证](../../formal/Dao/Alignment/Theory/GenerationalHandoff.lean#L1006)已能走完每份给定的有限交接表。现在[明写同一套应答](../../formal/Dao/Alignment/Theory/OnlineHandoff.lean#L35)，接长请求不会改变已经做过的动作。每次冲击、滞后与修订的总耗费不超过预留余量，下一次在上一次应答完成以后才来。若每轮固定运营 n 次，要从任意就绪状态应付任意长的有限请求，轮轮回到就绪，[恰好需要每步净增量乘 n 至少补足整份余量](../../formal/Dao/Alignment/Theory/OnlineHandoff.lean#L134)。必要性只用一次最重的容许冲击。按[原例](../../formal/Dao/Alignment/Theory/GenerationalHandoff.lean#L1419)，从 14 经冲击到 12，修订后到 10，运营两次从 10 到 12 再到 14。只做一次还活得下去，却接不了下一轮。若查证另花一格且在 10 时支付，已会跌破底线。模型没有替人付这笔钱。
 
 **这还没有解释新目的怎样接连生出。** 每轮都报同一模式，冲击为零，以上保证全成立。我们能说明一个新任务为何值得做。为了保住下一次改判的机会，才发现有理由在覆盖前留一句旧话，或另查一次大家都同意的预报。要保护这个机会的愿望仍是我们带进去的。若把「改变一切」连同永久取消所有后来者的改判途径也算进去，就不能同时保证他们永远改得动。
 
@@ -74,7 +74,7 @@
 
 ## 律、愿与正当性
 
-[独不推义](../../formal/Dao/Core/Kernel/Boundaries.lean#L136)固定处境、替换评价参数。当律有成立实例且对换参封闭时，它能推出一个只谈评价参数的命题，当且仅当该命题对所有容许取向成立。目标也依赖处境时，[反例须落在同一处境](../../formal/Dao/Core/Kernel/Boundaries.lean#L219)。这条逻辑界限容许我们继续研究愿在因果中怎样形成。
+[独不推义](../../formal/Dao/Core/Kernel/Boundaries.lean#L136)固定处境、替换评价参数。当律有成立实例且对换参封闭时，它能推出一个只谈评价参数的命题，当且仅当该命题对所有容许取向成立。目标也依赖处境时，[反例须落在同一处境](../../formal/Dao/Core/Kernel/Boundaries.lean#L220)。这条逻辑界限容许我们继续研究愿在因果中怎样形成。
 
 把「一段经历后可能形成哪些取向」「谁还有能力表达取向」「谁的取舍应当算数」分开。第一问要从能走到的经历求出相容关系，第二问要追到信息、负担与行动，第三问要说出我们愿意承担的[立场](../../THEWAY.md#zh-original)。即便只剩一种实际取向，也可能是学习、操纵或筛选的结果。偏好怎样生成、照此做会怎样、还值不值得遵从，互相影响，各需根据。
 
@@ -171,7 +171,7 @@ example : (reauthorize (replay session [b, a]) false).isSome = false := rfl
 
 还要往前、往后各看一次。
 
-- **在乙开口以前。** [同一份异议](../../formal/Dao/Alignment/Theory/VortexAndRepair.lean#L1089)在渠道负担过重时读作零，解除相应阻碍后才显现。[另一过程的改约证明](../../formal/Dao/Alignment/Governance/GovV5Contract.lean#L1762)把同意作为输入。谁能给出或拒绝这份同意尚待落实。这两个模型和收票入口没有自动接通。
+- **在乙开口以前。** [同一份异议](../../formal/Dao/Alignment/Theory/VortexAndRepair.lean#L1096)在渠道负担过重时读作零，解除相应阻碍后才显现。[另一过程的改约证明](../../formal/Dao/Alignment/Governance/GovV5Contract.lean#L1762)把同意作为输入。谁能给出或拒绝这份同意尚待落实。这两个模型和收票入口没有自动接通。
 - **在乙撤回以后。** [旧研究的 18 步反例](../../history/explorations/direction-review-20261216/withdrawal/README.zh.md#L30)里，危险仍在、采用较贵的试探，初储 33 时，撤掉乙的独立影响使第四人无力完成纠正。初储 38 时才两全。差额来自行动后果。眼前的改判生效，下一人的余地仍可能缩小。数字只属于那项构造。
 
 <a id="together"></a>
@@ -325,11 +325,11 @@ python3 -B wen/bridges/recheck_citations.py --excerpts
 | 按标签在同一份源码里找唯一全名或点分后缀 | 5 处仍在原行，19 处要换行，3 处未定 | `Boundaries.lean`、`Instantiates`、`独 ⊭` 不能单独指明原声明 |
 | 回到旧目录和原行，再按两版模块内的名字查 | 27 处旧行都在原声明开头。新版 5 处起始行未变，22 处改行，其中 1 处连声明头文字也改变 | 路径和命名空间均有变化。核对声明头不涵盖结构体字段、定义体、证明和语义 |
 
-独立读者按上下文和 Git 原件逐项定位，结果与最后一行一致。读者也辨明了三处含糊的标签。第 95 和 199 行都指 [`ParamIndep.notEntails`](../../formal/Dao/Core/Kernel/Boundaries.lean#L163)，新版沿用 174 会读到另一条命题的说明。第 172 行的 `Instantiates` 指 [`twoLakeFishery`](../../formal/Dao/Core/Models/Witnesses.lean#L140)。用封存的版本解释旧行号，是这轮知道原文性质后才采用的办法。
+独立读者按上下文和 Git 原件逐项定位，结果与最后一行一致。读者也辨明了三处含糊的标签。第 95 和 199 行都指 [`ParamIndep.notEntails`](../../formal/Dao/Core/Kernel/Boundaries.lean#L164)，新版沿用 174 会读到另一条命题的说明。第 172 行的 `Instantiates` 指 [`twoLakeFishery`](../../formal/Dao/Core/Models/Witnesses.lean#L141)。用封存的版本解释旧行号，是这轮知道原文性质后才采用的办法。
 
 #### Q11 旧命题能否原样交给新定理？
 
-[并排看第四项](http://127.0.0.1:8787/citations.html?line=108)。旧式量化所有外部谓词，逐项列出受保护的锚点、写入限制等。[现定理](../../formal/Dao/Alignment/Theory/CoAlignment.lean#L176)的第四项只说受保护的点不在策略写闭包内。直接代入旧类型会失败。
+[并排看第四项](http://127.0.0.1:8787/citations.html?line=108)。旧式量化所有外部谓词，逐项列出受保护的锚点、写入限制等。[现定理](../../formal/Dao/Alignment/Theory/CoAlignment.lean#L179)的第四项只说受保护的点不在策略写闭包内。直接代入旧类型会失败。
 
 [Lean 消费端](../../wen/proofs/MirrorReplay.lean#L9)用现行类型重述当年那句话。旧第四项等价于「锚点受保护」与「受保护的点不在写闭包内」同时成立。前一项恰好可从原前提 `cut.anchorIn` 取出。若省掉它，哪怕只有一个节点，让保护区为空，后一项仍成立，锚点就失去了保护。这是两项条件分离的反例，不能满足完整的 `AirGapCut` 前提。
 
@@ -338,11 +338,11 @@ python3 -B wen/bridges/recheck_citations.py --excerpts
 <a id="quorum-correction"></a>
 #### Q10 表决撤销的勘误
 
-独立审阅在[冻结原文第 100 行（今第 101 行）](../ORIGINAL-QUESTIONS-AUDIT.zh.md#L101)发现另一处需要改口。它引用一段行号，**不在以上 27 处之内**。原文最后说，任意给定且票数已达标的初态仍可表决撤销。旧版 `formal/Dao/Alignment/CoAlignment.lean` 第 457–468 行与[新版第 456–467 行](../../formal/Dao/Alignment/Theory/CoAlignment.lean#L456)都另有一个要求。
+独立审阅在[冻结原文第 100 行（今第 101 行）](../ORIGINAL-QUESTIONS-AUDIT.zh.md#L101)发现另一处需要改口。它引用一段行号，**不在以上 27 处之内**。原文最后说，任意给定且票数已达标的初态仍可表决撤销。旧版 `formal/Dao/Alignment/CoAlignment.lean` 第 457–468 行与[新版第 456–467 行](../../formal/Dao/Alignment/Theory/CoAlignment.lean#L462)都另有一个要求。
 
 **对任意初态，下一步允许表决撤销，当且仅当票数达标且钥匙在 AI 可写范围之外的标志为真。** [证明与反例](../../wen/proofs/MirrorReplay.lean#L53)取一票、门槛一票，刹车开着，只改这个标志就改变答案。它是模型里的布尔字段，未从真实写入权限推导出来。这里有两句仍应保留。
 
-- 限于 [`brakeSafe` 初态](../../formal/Dao/Alignment/Theory/CoAlignment.lean#L483)，钥匙条件已给定，此时票数够就能做这一步。
+- 限于 [`brakeSafe` 初态](../../formal/Dao/Alignment/Theory/CoAlignment.lean#L489)，钥匙条件已给定，此时票数够就能做这一步。
 - 限于[正门槛并确实执行了启用](../../formal/Dao/Alignment/Theory/BrakeReview.lean#L64)之后，票数已经清零，原过程内没有增加票数的步骤，故表决撤销仍不可达。初态能任选和从某一步能够到达，给出的机会不同。
 
 [自己先改一句](http://127.0.0.1:8787/revision.html?example=brake)，或[直接看反例](http://127.0.0.1:8787/use.html?example=brake)。前表只取安全初态，后表补入钥匙标志为假的两行。四种读数由 Lean 按上述充要条件算出。旧清单的同真行仍在，原句却被另一行推翻。把钥匙条件补到句子里，再交给只能看到票数的人，句子已经成立，他还是无法判断眼下能否照办。此处的可见列由演示指定。要改变他的选择，得给他可核实的权限信息，或另有根据说明自己一直处在安全初态。

@@ -27,7 +27,7 @@ All proofs are `Init` + `Dao.Core.*` only, with strictly `#[]` axioms.
 1. `irreversibleBleachingFailsAfterShift` (+ `compiledTokenBleachedFailsAfterShift` & `bleachedShiftCountermodel`):
    once a shift splits a fiber of the bleached handle, no handle-only certificate or decoder succeeds and
    no internal provenance unpack exists.
-2. `twoSpeedSweetSpotBeatsPureFastAndPureSlow` (+ `twoSpeedSweetSpotMultiEpoch`, `lowPenaltyPrefersPureFast`):
+2. `twoSpeedSweetSpotBeatsPureFastAndPureSlow` (+ `lowPenaltyPrefersPureFast`):
    exact subtraction-free `Nat` sweet-spot inequalities (bridged to `CausalCompression.EarnsCoalescence`)
    under which two-speed strictly beats both pure fast and pure slow.
 3. `maskedDriftDefeatsReactiveUnpack` (+ `maskedDriftCountermodel`):
@@ -38,10 +38,11 @@ All proofs are `Init` + `Dao.Core.*` only, with strictly `#[]` axioms.
    exact safety (`ViabilityKernel` / `Gfp` iff `p ≤ M`) and per-window cost sandwich
    (`cUnpack < p * (cSlow - cFast)`); when `M * (cSlow - cFast) ≤ cUnpack`, no period `p ≤ M` is
    both safe and cheaper than pure slow.
-5. `provenanceUnpackEnablesLocalRepair` (+ `opaqueFullTableRepairTouchesAll`, `groundedHandleHasRootSpelling`):
-   using `Vocabulary.repairStaysLocal` and `Vocabulary.tracesToRoots`, repairing a drifted root `r`
-   preserves every handle whose dependency cone `RestsOn` excludes `r`, strictly saving repair work
-   whenever any handle is unaffected.
+5. `rootChangeKeepsIndependentHandles` (+ `opaqueFullTableRepairTouchesAll`, `groundedHandleHasRootSpelling`):
+   given a root `r` such that every other root is unchanged, every handle whose dependency cone
+   `RestsOn` excludes `r` keeps its meaning (from `Vocabulary.repairStaysLocal`). How `r` is found,
+   and any unpacking, are not modelled. Separately, a filter that
+   skips at least one listed handle touches fewer handles than a full repair.
 
 **External assumptions & scope (`DE-30`):**
 Discrete step costs, worst-case masked-drain rates, and exact slow-backbone audits are modeled
@@ -148,8 +149,8 @@ theorem irreversibleBleachingFailsAfterShift
 
 /-- Direct bridge from `AttentionAndCompression.CompiledToken` drift to bleached-handle failure:
 when a constituent slice `d ∈ C.dims` drifts inside a compiled token, the token stays blind,
-every token-closed certificate and frozen decoder fails, and unpacking `(C.token, FDrift.slice d)`
-is required to re-separate the states. -/
+every token-closed certificate and frozen decoder fails, and the pair `(C.token, FDrift.slice d)`
+separates the two states. -/
 theorem compiledTokenBleachedFailsAfterShift
     {S : Type u} {I : Type v} {Obs : Type w} {Code : Type z}
     (C : CompiledToken S I Obs Code)
@@ -636,7 +637,7 @@ theorem auditWindowExistsIff
     exact ⟨M, hMPos, Nat.le_refl M,
       (twoSpeedBeatsPureSlowIff (cUnpack := sys.cUnpack) (L := M) hLe).mpr hGain⟩
 
-/-! ## 6. Theorem 5: Provenance Unpack Enables Local DAG Repair -/
+/-! ## 6. Theorem 5: Handles That Do Not Rest on the Changed Root Keep Their Meaning -/
 
 /-- Number of handles in `handles` touched by a repair filter `touched : W → Bool`. -/
 def repairTouchCount {W : Type u} (touched : W → Bool) : List W → Nat
@@ -693,16 +694,17 @@ theorem groundedHandleHasRootSpelling {W : Type u} {S : Type v}
     ∃ spelling : List W, Spells S define h spelling :=
   tracesToRoots (S := S) (grounded.apply h)
 
-/-- **Provenance Unpack Enables Local Repair (`0` axioms):**
-leveraging `Vocabulary.repairStaysLocal`, when a proactive unpack identifies a single drifted
-root `r` in a grounded provenance DAG `define`:
+/-- **A Change at One Root Leaves Other Handles Alone (`rootChangeKeepsIndependentHandles`):**
+in a grounded definition graph `define`, let `old` and `new` both follow `define` and agree on every
+root other than `r`. The root `r` and this agreement are given; no unpacking and no way of finding
+`r` is modelled. Then, by `Vocabulary.repairStaysLocal`:
 1. every handle `h` whose dependency cone `RestsOn define h` excludes `r` keeps its exact
    continuation meaning `Same old ask (old s h) (new s h)` across all states `s`;
-2. for any handle table `handles : List W` and any sound cone filter `touched : W → Bool`
-   (`touched h = true → RestsOn define h r`), local repair touches at most `handles.length` handles;
-3. whenever at least one handle `h ∈ handles` is untouched (`touched h = false`), local repair
-   strictly beats opaque full-table repair (`repairTouchCount touched handles < repairTouchCount (fun _ => true) handles`). -/
-theorem provenanceUnpackEnablesLocalRepair
+2. for any list `handles : List W` and any filter `touched : W → Bool` (not tied to `RestsOn`), the
+   filtered count is at most the count of the full list;
+3. whenever at least one handle `h ∈ handles` is untouched (`touched h = false`), the filtered count
+   is strictly smaller than the count of the full list. -/
+theorem rootChangeKeepsIndependentHandles
     {W : Type u} {S : Type v} {C : Type w}
     {define : W → Option (List W)} (grounded : WellFoundedDef (uses define))
     {old new : S → W → S} {ask : C → S → Prop}

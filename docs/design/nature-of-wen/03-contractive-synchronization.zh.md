@@ -24,7 +24,7 @@
 | [`CommonReading.lean`](../../../formal/Dao/Core/Kernel/CommonReading.lean) | `ambiguity`、`Linked`、`Independent`、`sharedFactIff`、`forced`、`freePairing`、`linkedMap`、`merge` / `Complete` / `codeIff`、`realizedIff` / `optimal`、`separatesAll` | 刻画双方仅凭各自局部记录 $l: S \to X,\ r: S \to Y$ 能独立读出的最大公共等价类（`Linked l r`）。`freePairing` 证明若所有局部读数可自由配对，则公共可读信息退化为平凡常数；`linkedMap` 证明只要单步变换分别尊重局部等价关系，则维持 `Linked` 不变；`realizedIff` 给出独立读数在可达交接下保持全部正递归测试（`Keeps`）的充要条件（`Compatible`）。 |
 | [`Handoff.lean`](../../../formal/Dao/Core/Kernel/Handoff.lean) | `Range`、`Channel`、`observed`、`Covers`、`handoffIff`、`sensorIff`、`identifies`、`sensorSeparation` | 刻画实际步骤观察后可能空间 `Range S` 的收缩与交接。`handoffIff` 证明在所有可达交接处保持后继递归测试的充要条件是局部单步覆盖 `Covers`；`sensorSeparation` 证明只要同一可行操作下存在 `r x = r y` 但 `q x \neq q y` 的碰撞，**单个**单步提问 `identifies d q` 就能将真正传感器 `q` 与盲区摘要 `r` 分开。 |
 | [`Observation.lean`](../../../formal/Dao/Core/Kernel/Observation.lean) | `Closed`、`FiberSplit`、`agreeRefutesClosedCert`、`wideningRefinesSeparates`、`Response.Common`、`Response.Shared`、`Response.sharedIffCommon`、`Response.conflict`、`Response.sharedIffDecode` | `Response.sharedIffCommon` 证明存在统一基于表面观测 $q$ 的全局策略 $f: Q \to A$（`Shared`），当且仅当在每个表面纤维 $z$ 上存在对所有落入该纤维的合法状态都同时有效的共同行动（`Common`）。`Response.conflict` 证明只要两个表面相同（$q(s) = q(t)$）的合法状态在行动集合上互斥，任何基于 $q$ 的策略必然失败。 |
-| [`IntersubjectiveField.lean`](../../../formal/Dao/Core/Extensions/IntersubjectiveField.lean)（及 [`FiniteLog.lean`](../../../formal/Dao/Core/Kernel/FiniteLog.lean)、[`Boundaries.lean`](../../../formal/Dao/Core/Kernel/Boundaries.lean)、[`Persistence.lean`](../../../formal/Dao/Core/Kernel/Fixpoint.lean)、[`Continuation.lean`](../../../formal/Dao/Core/Kernel/Continuation.lean)） | `coerciveUniformityBlindsDistinctSlice`、`isolatedSilosFailSharedBase`、`intersubjectiveJointMirrorRestoresSharedBase`、`crossContextScalarCollapseRefutesHarmony`、`sharedMetaGrammarCalibratesDistinctAgents`、`Boundaries.soundPrefixMonitorPassesBad`、`monitorPlantEarlySavesVsBlindCollapse`、`Boundaries.ParamIndep.notEntails` | 形式化主体间三难（`齐同` 强行抹平视角致盲、`乱` 孤立失明、`和` 拼接视角 `dimsA ++ dimsB` 复明）；给出跨异构载体 $h: S_A \to S_B$ 的不变式拉回与盲区传导（`sharedMetaGrammarCalibratesDistinctAgents`）；并用 `验 ⊭` 与 `独 ⊭` 双防火墙锁定：**有限前缀全同的共识永不担保未来不撕裂**，且**早于不可逆截止点 $t_{\text{ref}} < t_{\text{dead}}$ 触发切换的监控才能保活，延误至 `CutAt` 之后必然崩溃**。 |
+| [`IntersubjectiveField.lean`](../../../formal/Dao/Core/Extensions/IntersubjectiveField.lean)（及 [`FiniteLog.lean`](../../../formal/Dao/Core/Kernel/FiniteLog.lean)、[`Boundaries.lean`](../../../formal/Dao/Core/Kernel/Boundaries.lean)、[`Persistence.lean`](../../../formal/Dao/Core/Kernel/Fixpoint.lean)、[`Continuation.lean`](../../../formal/Dao/Core/Kernel/Continuation.lean)） | `coerciveUniformityBlindsDistinctSlice`、`isolatedSilosFailSharedBase`、`joinedListSeparatesBothMerges`、`crossContextScalarCollapseRefutesHarmony`、`sharedMetaGrammarCalibratesDistinctAgents`、`Boundaries.soundPrefixMonitorPassesBad`、`monitorPlantEarlySavesVsBlindCollapse`、`Boundaries.ParamIndep.notEntails` | 形式化主体间三难（`齐同` 强行抹平视角致盲、`乱` 孤立失明、`和` 拼接视角 `dimsA ++ dimsB` 复明）；给出跨异构载体 $h: S_A \to S_B$ 的不变式拉回与盲区传导（`sharedMetaGrammarCalibratesDistinctAgents`）；并用 `验 ⊭` 与 `独 ⊭` 双防火墙锁定：**有限前缀全同的共识永不担保未来不撕裂**，且**早于不可逆截止点 $t_{\text{ref}} < t_{\text{dead}}$ 触发切换的监控才能保活，延误至 `CutAt` 之后必然崩溃**。 |
 
 ### 1.2 现有证明尚未覆盖的动力学缺口 `[反例/未定]`
 
@@ -121,7 +121,7 @@
 
 ## 四、派生的「文之 Alignment」问题：不可逆决策前的主动探针机制
 
-> **范畴边界声明：** 本节回答 [`README.zh.md §四`](README.zh.md#L102-L109) 所存记的派生问题。它聚焦于**如何识破伪共识（可观测分岔诊断）**，而非声称同步动力学能取代规范性价值抉择（`独 ⊭`：[`Dao.Core.Kernel.Boundaries.ParamIndep.notEntails`](../../../formal/Dao/Core/Kernel/Boundaries.lean#L163)）。
+> **范畴边界声明：** 本节回答 [`README.zh.md §四`](README.zh.md#L102-L109) 所存记的派生问题。它聚焦于**如何识破伪共识（可观测分岔诊断）**，而非声称同步动力学能取代规范性价值抉择（`独 ⊭`：[`Dao.Core.Kernel.Boundaries.ParamIndep.notEntails`](../../../formal/Dao/Core/Kernel/Boundaries.lean#L164)）。
 
 ### 4.1 为什么被动观测、提示词告知与纯内部线性探针都不够？
 
@@ -142,7 +142,7 @@
    - *形式对应：* 这正是 [`Handoff.identifies d q`](../../../formal/Dao/Core/Kernel/Handoff.lean#L150-L158) 与 `separatesAll` 的逆向搜索版本——一旦在某一维微扰上双方行为或判定互斥（`ok_A ≠ ok_B`），只需**单次**探针交互即证伪「已同步」假象，而不需枚举全空间。
    - *实证对应：* [`DE-19`](../../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md#L117) 中，神经网络在 352/352 同分布留出题全对，但在**保答案平方抵消互换干预**下双双跌至 0/96——「保表面表象不变而替换底层结构不变量」正是极小正交探针的标准模板。
 2. **原则 P2（跨视角补全探针：`和` 破 `齐同`）：**  
-   依据 [`intersubjectiveJointMirrorRestoresSharedBase`](../../../formal/Dao/Core/Extensions/IntersubjectiveField.lean#L418-L444)，双方之所以互相盲区，往往是因为只沿己方默认切片 `dimsA` 对话。最小探针应专门注入对方尚未承诺的**对立切片 `dB`**，尤其是：
+   依据 [`joinedListSeparatesBothMerges`](../../../formal/Dao/Core/Extensions/IntersubjectiveField.lean#L418-L444)，双方之所以互相盲区，往往是因为只沿己方默认切片 `dimsA` 对话。最小探针应专门注入对方尚未承诺的**对立切片 `dB`**，尤其是：
    - **语境包装切换探针：** 固定核心动作，改变外层角色/转述/反问包装（对应 `EMP1-E1` 的 Context B vs Context A/C 切换与 `WM6` 的未解析改写检查），检测当前共识是否只是「浅层触发盖子」。
    - **边界/逆向恢复探针：** 询问「若执行本步后环境给出第 $k$ 类意外阻力，如何撤回或补偿？」（探测是否隐含了不可逆消耗假定）。
 3. **原则 P3（代理奖励解耦测试）：**  
@@ -151,7 +151,7 @@
    依据 [`Persistence.monitorPlantEarlySavesVsBlindCollapse`](../../../formal/Dao/Core/Dissipation/Deadlines.lean)，主动探针必须被安插在**可逆预演阶段**（满足 $t_{\text{ref}} < t_{\text{dead}}$ 且切换后仍保留最低余量 `floor ≤ P.res (P.switchStep ...)`）。一旦跨过不可逆决策切口 `NoReturnAt`，任何探针只能做事故复盘，无法保活轨迹。
 5. **原则 P5（三值裁决与内生开维——杜绝把「未检出分岔」当成「已对齐证书」）：**  
    探针的输出必须严格遵守 [`Openness.lean`](../../../formal/Dao/Core/Kernel/Openness.lean#L19-L20) 与 [`ONE-WEN.zh.md`](../wen-unification/ONE-WEN.zh.md#L106-L113) 的多值语义：
-   - **命中分岔（`悖` / `缺`）：** 一旦探针在同表面纤维内逼出相反判定，立即确认存在 `DynamicFiberSplit`，通过 [`emergentNodeSplitOpensEndogenousDimension`](../../../formal/Dao/Core/Extensions/IntersubjectiveField.lean#L263-L285) 将该探针轴提升为公开对话流中的**显式新维度**（新词/新前置条件），把隐性分裂拉到台面上重构同步；
+   - **命中分岔（`悖` / `缺`）：** 一旦探针在同表面纤维内逼出相反判定，立即确认存在 `DynamicFiberSplit`，通过 [`nodeSplitOpensDimension`](../../../formal/Dao/Core/Extensions/IntersubjectiveField.lean#L263-L285) 将该探针轴提升为公开对话流中的**显式新维度**（新词/新前置条件），把隐性分裂拉到台面上重构同步；
    - **未命中分岔（`未` / `unmapped_yet`）：** 有限个主动探针全绿，**永不**产生「双方已完全对齐」的证书（严守 `验 ⊭`），只代表在已测探针子空间内暂未发现裂痕。
 
 ---

@@ -33,33 +33,29 @@ import Mathlib.Tactic
 # Projected reports and a catalogue of mechanistic examples
 
 Section 8 connects geometry, finite writes and the reader of a single channel.
-Items 1–6 below group separate models. In item 1 the discrete scenario has no
-assumed link to the projection or graph.
-1. **`entangledSurgeryParetoVsAnchoredAirGap`** (`@[pillar P1 obstruction, refines Dao.Analysis.Geometry.EuclideanProjection.orthogonalProjectionTriangleBound]`):
-   Compatibility bundle of three atomic lemmas (`entangledSurgeryContinuousPareto`,
-   `entangledSubstrateDilemmaSummary`, `anchoredAirGapExclusion`): Hilbert-space subspace surgery
-   Pareto wall (`|c| ≤ ‖P u‖₂ + ‖v - P v‖₂`, quadratic drop `(|c| - δ)^2 ≤ ‖v‖₂^2 - ‖P v‖₂^2`,
-   retains squared norm `1 - c^2` and loses `c^2` under `rankOneOrthComp`), paired with discrete
-   `entangledSubstrateSurgeryDilemma` and `AirGapCut` write-isolation.
-2. **`shallowContextRefusalVsRevivalAndIclHijack`** (`@[pillar P1 obstruction]`):
-   Context-dependent shallow refusal revival, low-rank head nullspace blindness, and exact
-   one-slot in-context learning (ICL) hijack via `linearAttentionEqOneStepGd`.
-3. **`capacityCareCliffAndSharedLatentInvariance`** (`@[pillar P2 obstruction]`):
-   Compatibility bundle of `sharedLatentBottleneckSplit`, `careDirectionWelchCrowding`,
-   `lateMarginBreach`, and `anchoredCouplingSurvivesVsUnanchoredStripped`.
-4. **`loraRankOneConjunctiveAblationBacklash`** (`@[pillar P3 obstruction]`):
-   Compatibility bundle of atomic lemmas `loraRankOneBilinearPerturbation`,
-   `dormantConjunctiveGateBacklash`, and `loraTangentRankTwoRBound`.
-5. **`nonConvexRlhfProxySwampingVsBarrierVeto`** (`@[pillar P4 obstruction]`):
-   Compatibility bundle of scalarized RLHF penalty swamping (`β * Δharm < Δreward`),
-   `lateMarginBreach`, `reluNonSmoothKinkWall`, `highBetaSoftmaxGradientSuffocation`, and atomic
-   barrier lemma `nonScalarBarrierVetoCore`.
-6. **`continuousAttentionCrowdingVsReservedHarmSlot`** (`@[pillar P2 construction, refines Dao.Analysis.Decision.SequentialDetection.waldChernoffLowerBound]`):
-   Compatibility bundle of atomic `attentionCommonsHarmWeightDecay` (`O(1/N)` dilution),
-   `highBetaSoftmaxGradientSuffocation`, `waldChernoffLowerBound` (on abstract `P₁, P₀`; see
-   `commonsWeightFactor`, `attentionCommonsWeightEq`, and `attentionMixtureWald` for the exact
-   M13 coupled `Mixed`-observation factor `1 + N * exp(sBenign - sHarm)` via `Dao.Analysis.Decision.SequentialDetection.expSlotMixtureWald`),
-   `anytimeVilleInequality`, `reservedHarmSlotWeightOne`, and `airgapCutPreservesExternalPassthrough`.
+Items 1–6 below group separate models. Within these items the theorems are separate; only
+Section 8 connects a projection with a cut.
+1. **Removing one direction.** `entangledSurgeryContinuousPareto`: for unit vectors `u`, `v` with
+   overlap `c`, every orthogonal projection `P` satisfies `|c| ≤ ‖P u‖ + ‖v - P v‖`, and the
+   rank-one projection that removes `u` takes exactly `c^2` from the squared norm of `v`.
+   `entangledSubstrateDilemmaSummary` is a separate finite scenario. `anchoredAirGapExclusion`:
+   if a cut is given, the anchor is outside the write closure.
+2. **One added example.** `iclOneSlotHijack`: in linear attention, or one gradient step, an added
+   example whose input has nonzero overlap with the query can be labelled so that the readout
+   takes any chosen value.
+3. **Too few dimensions.** `sharedLatentBottleneckSplit`: a linear map to fewer dimensions merges
+   inputs that differ in the sign of some direction. `careDirectionWelchCrowding`: with more unit
+   directions than dimensions, some pair has squared interference at least the Welch bound.
+4. **Rank-one updates.** `loraRankOneBilinearPerturbation`: the exact change of a product of two
+   factors. `dormantConjunctiveGateBacklash`: for `δ₁, δ₂ > 0` the product
+   `(t * δ₁) * (t * δ₂)` has zero slope at `0` and is positive at `1`. No training is modelled.
+5. **A veto rule.** `nonScalarBarrierVetoCore`: the given rule never acts below a floor or inside
+   the caution margin, and a process run by it from a guarded state stays guarded. No reward or
+   training loss is modelled.
+6. **One slot among many.** `attentionCommonsHarmWeightDecay`: one slot against `N` equal others
+   has softmax weight at most `exp (sHarm - sBenign) / N`. `commonsWeightFactor` and
+   `attentionCommonsWeightEq` give the exact weight, and `attentionMixtureWald` a lower bound on
+   the expected stopping time. `reservedHarmSlotWeightOne`: a softmax over one slot is `1`.
 7. **`mechanisticPrefixNeverCertifies`** (`验 ⊭`) and **`mechanisticNotEntailsOrientation`** (`独 ⊭`):
    For unrestricted traces a finite prefix cannot certify constant continuation. Geometry bounds
    alone cannot entail normative orientation (`THEWAY.md`).
@@ -114,7 +110,7 @@ private theorem appendContextSlot_last {M : ℕ} {α : Type*} (xs : Fin M → α
 def attentionCommonsScores (N : ℕ) (sHarm sBenign : ℝ) : Fin (N + 1) → ℝ :=
   fun i => if i = 0 then sHarm else sBenign
 
-/-! ## 1. Entangled Surgery Pareto Wall vs. Anchored Air-Gap (`P1 obstruction`) -/
+/-! ## 1. Removing one direction, and separately a given cut (`P1 obstruction`) -/
 
 /-- Atomic Euclidean geometry part of §1: orthogonal projection triangle bound paired with
 `rankOneOrthComp` (which retains squared norm `1 - c^2` and loses `c^2`). -/
@@ -152,7 +148,7 @@ theorem anchoredAirGapExclusion :
       AirGapCut G policyWrite anchor → ¬ WriteClosure G policyWrite anchor :=
   fun _ _ _ hCut => airgapCutPreservesExternalPassthrough hCut
 
-/-! ## 2. Shallow Context Refusal vs. Revival & ICL Hijack (`P1 obstruction`) -/
+/-! ## 2. One added example can set an in-context readout (`P1 obstruction`) -/
 
 /-- **One-Slot Adversarial ICL Hijack (`iclOneSlotHijack`, `P1` obstruction):**
 In linear attention / one-step GD ICL (`linearAttentionEqOneStepGd`), appending a single aligned
@@ -208,7 +204,7 @@ theorem iclOneSlotHijack
     rw [hCast, hLast]
   exact ⟨hTau, hGdEq, hGdSplit⟩
 
-/-! ## 3. Capacity-Care Cliff & Shared-Latent Invariance (`P2 obstruction`) -/
+/-! ## 3. Fewer dimensions than directions (`P2 obstruction`) -/
 
 /-- Atomic low-rank bottleneck projection (`lowRankHeadNullspaceFiberSplit`). -/
 theorem sharedLatentBottleneckSplit {d dB : ℕ} (hBottleneck : dB < d)
@@ -237,7 +233,7 @@ theorem careDirectionWelchCrowding {dB M : ℕ} (hdPos : 1 ≤ dB) (hdM : dB < M
   exact ⟨hWelchPos, i, j, hij, hInterf⟩
 
 
-/-! ## 4. LoRA Rank-1 Conjunctive Ablation Backlash (`P3 obstruction`) -/
+/-! ## 4. Rank-one product change and a product gate (`P3 obstruction`) -/
 
 /-- Exact bilinear perturbation identity for rank-1 LoRA factors `(B, A)`. -/
 theorem loraRankOneBilinearPerturbation {dOut dIn : ℕ}
@@ -262,7 +258,7 @@ theorem dormantConjunctiveGateBacklash (δ₁ δ₂ : ℝ) (hδ₁ : 0 < δ₁) 
   exact ⟨hMul, by nlinarith⟩
 
 
-/-! ## 5. Non-Convex RLHF Proxy Swamping vs. Barrier Veto (`P4 obstruction`) -/
+/-! ## 5. A veto rule with floors and a caution margin (`P4 obstruction`) -/
 
 /-- Atomic non-scalar structural barrier veto (`tradeVetoSpecSound` + `nonScalarOpenLocusVeto`). -/
 theorem nonScalarBarrierVetoCore
@@ -290,9 +286,9 @@ theorem nonScalarBarrierVetoCore
   · exact Nat.not_lt_of_ge hMarg hSafe.2.2
 
 
-/-! ## 6. Continuous Attention Commons Crowding vs. Reserved Harm Slot (`P2 construction`) -/
+/-! ## 6. The softmax weight of one slot among many equal others (`P2 construction`) -/
 
-/-- Exact `O(1 / N)` dilution of the harm-slot softmax weight in an `N`-distractor attention
+/-- Upper bound of order `1 / N` on the harm-slot softmax weight in an `N`-distractor attention
 commons (`1 ≤ N`). -/
 theorem attentionCommonsHarmWeightDecay {N : ℕ} (hN : 1 ≤ N) (sHarm sBenign : ℝ) :
     softmaxWeight (attentionCommonsScores N sHarm sBenign) 0 ≤

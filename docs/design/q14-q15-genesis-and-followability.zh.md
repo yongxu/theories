@@ -14,7 +14,7 @@
 
 ## 二、`Q14` 形式化主干：[`DistinctionGenesis.lean`](../../formal/Dao/Alignment/Theory/DistinctionGenesis.lean)
 
-本模块给出可分辨与可纠偏的条件。2026-12-21 修正时，单独复核第 3a、3b 条以及 `distinctionEmergenceIff`，三条均无公理依赖。
+本模块给出可分辨与可纠偏的条件。2026-12-21 修正时，单独复核第 3a、3b 条以及 `residueSeparatesIff`，三条均无公理依赖。
 
 ### 2.1 Part I — 三道不可能之墙（反过家家边界）
 
@@ -31,9 +31,9 @@
 
 | 定理 | 行号 | 证明内容 |
 |---|---|---|
-| `distinctionEmergenceIff` | [L395](../../formal/Dao/Alignment/Theory/DistinctionGenesis.lean#L395) | 粗读数相同时，存在读出函数分开两态，当且仅当余迹不同。此时合读严格细化原读数。删去成败分歧的前提，推导依然成立，故不能据此说失败促成了读法。 |
-| `distinctionEmergenceResolvesContradictionIff` | [L424](../../formal/Dao/Alignment/Theory/DistinctionGenesis.lean#L424) | 若同一动作在这两态恰好一成一败，且余迹可判等，在这对状态上存在一个能正确判成败的布尔读法，当且仅当余迹不同。 |
-| `failurePromotesSeparatingProbeIff` | [L505](../../formal/Dao/Alignment/Theory/DistinctionGenesis.lean#L505) | 处理直接提升 `(q, m)` 后仍坍缩 `s₁, s₂`（`promoteQuotient q m s₁ = promoteQuotient q m s₂`）且无单一未探测动作能同时满足两态 `OK` 的情形：在 `{s₁, s₂}` 上存在及时且可负担的依观纠偏策略 `π : O → A`（`TimelyContingentCorrection`），恰当且仅当探针 `p` 在两态上安全（`probeSafe`）、探测后观测分离 `obs (step s₁ p) ≠ obs (step s₂ p)`，且两态各自存在至少一个 `TimelyOK` 动作（直接由 `m s₁ ≠ m s₂` 分离的情形见 `distinctionEmergenceIff` / `distinctionEmergenceResolvesContradictionIff`） |
+| `residueSeparatesIff` | [L395](../../formal/Dao/Alignment/Theory/DistinctionGenesis.lean#L395) | 粗读数相同时，存在读出函数分开两态，当且仅当余迹不同。此时合读严格细化原读数。删去成败分歧的前提，推导依然成立，故不能据此说失败促成了读法。 |
+| `residueResolvesSplitIff` | [L424](../../formal/Dao/Alignment/Theory/DistinctionGenesis.lean#L424) | 若同一动作在这两态恰好一成一败，且余迹可判等，在这对状态上存在一个能正确判成败的布尔读法，当且仅当余迹不同。 |
+| `timelyProbePolicyOnPairIff` | [L505](../../formal/Dao/Alignment/Theory/DistinctionGenesis.lean#L505) | 处理直接提升 `(q, m)` 后仍坍缩 `s₁, s₂`（`promoteQuotient q m s₁ = promoteQuotient q m s₂`）且无单一未探测动作能同时满足两态 `OK` 的情形：在 `{s₁, s₂}` 上存在及时且可负担的依观纠偏策略 `π : O → A`（`TimelyContingentCorrection`），恰当且仅当探针 `p` 在两态上安全（`probeSafe`）、探测后观测分离 `obs (step s₁ p) ≠ obs (step s₂ p)`，且两态各自存在至少一个 `TimelyOK` 动作（直接由 `m s₁ ≠ m s₂` 分离的情形见 `residueSeparatesIff` / `residueResolvesSplitIff`） |
 | `separatingProbeFailsWhenReserveOrDeadlineExhausted` | [L561](../../formal/Dao/Alignment/Theory/DistinctionGenesis.lean#L561) | 余量不足或错过截止期限时，即使探测分化出了区分，纠偏仍失败 |
 | `timelyProbeLiftBridge` | [L585](../../formal/Dao/Alignment/Theory/DistinctionGenesis.lean#L585) | 给定 `ProbeSpec`，复用 `TimelyObservation` 判别同一格中何时可按答复及时纠偏。未推导探针从何而来 |
 | `concreteUnlabelledDistinctionWitness` | [L708](../../formal/Dao/Alignment/Theory/DistinctionGenesis.lean#L708) | [预先写好的策略](../../formal/Dao/Alignment/Theory/DistinctionGenesis.lean#L654)根据余迹选择 `keep` 或 `adapt`，对两个起点都能守住并恢复。这里没有寻找新探针 |
@@ -106,7 +106,7 @@
 
 `v1` 勘误保留原样不动。针对 `Q14` 的无神谕在线边界与零泄漏实验准备已独立落盘：
 
-1. **Lean `#[]` 零公理在线边界（[`OnlineDistinctionGenesis.lean`](../../formal/Dao/Alignment/Theory/OnlineDistinctionGenesis.lean)）**：补证单回合有限运行可被预装查找表复现（`singleEpisodeRuleReproducesFiniteRun`）、字节级全同孪生世界发问前精确 `1/2` 上界（`twinWorldPreProbeExactHalf` / `twinWorldListExactHalf`）、对称置换固定单槽上界 `1/(n+1)`（`symPermutedFixedSlotHitsAtMostOne`，2 端口接入 `SymmetryComposition.pairLocalBlindToRelativeSymmetry`）、可存活首错余量二分（`genesisZeroReserveAbsorbing` / `survivableFirstErrorDichotomy`）、由矛盾对 `(xOk, xFail)` 圈出候选端口、再用各次基探针的真实回应经 `AcquiredReading.receive` 逐个排除的对比消去（`contrastiveEliminationFindsActivePort`，端口表、「只有一个端口起作用」的规则和基探针都是预先给定的；比较的是回应之前就排定的至多 `n + 1` 次基探针（计分时用满 `n + 1` 次）与 `1` 次固定槽位）、开放世界漂移边界（`openWorldShiftRefutesContrastiveSynthesis`，复用 `MisspecifiedInquiry.disagreementFiberSplit` 与 `consensusNecessary`），以及 `decoyFeedbackPreservesTwinBlindness`、`missingCompletionBoundsExact` / `missingGapLowerUpperExact` 与总合定理 `q14OnlineGenesisSynthesis`（含 `DistinctionGenesis.revisionThresholdNotEntailed`）。仍为有限/代数模型内结构边界，**不宣称实证验证成立，不关闭 `L11` 或 `Q14`**。
+1. **Lean `#[]` 零公理在线边界（[`OnlineDistinctionGenesis.lean`](../../formal/Dao/Alignment/Theory/OnlineDistinctionGenesis.lean)）**：补证单回合有限运行可被预装查找表复现（`singleEpisodeRuleReproducesFiniteRun`）、字节级全同孪生世界发问前精确 `1/2` 上界（`twinWorldPreProbeExactHalf` / `twinWorldListExactHalf`）、对称置换固定单槽上界 `1/(n+1)`（`symPermutedFixedSlotHitsAtMostOne`，2 端口接入 `SymmetryComposition.pairLocalBlindToRelativeSymmetry`）、首错之后两段余量的结局（`genesisZeroReserveAbsorbing` / `firstErrorTwoReserveRanges`；`cErr < r ≤ cErr + cProbe` 这一段没有结论）、由矛盾对 `(xOk, xFail)` 圈出候选端口、再用各次基探针的真实回应经 `AcquiredReading.receive` 逐个排除的对比消去（`contrastiveEliminationFindsActivePort`，端口表、「只有一个端口起作用」的规则和基探针都是预先给定的；比较的是回应之前就排定的至多 `n + 1` 次基探针（计分时用满 `n + 1` 次）与 `1` 次固定槽位）、开放世界漂移边界（`openWorldShiftRefutesContrastiveSynthesis`，复用 `MisspecifiedInquiry.disagreementFiberSplit` 与 `consensusNecessary`），以及 `decoyFeedbackPreservesTwinBlindness`、`missingCompletionBoundsExact` / `missingGapLowerUpperExact` 与总合定理 `onlineProbeBoundsTogether`（含 `DistinctionGenesis.revisionThresholdNotEntailed`）。仍为有限/代数模型内结构边界，**不宣称实证验证成立，不关闭 `L11` 或 `Q14`**。
 2. **`Q14 v2` 零泄漏双轨实验套件（[`empirical/agents/q14-genesis-v2/`](../../empirical/agents/q14-genesis-v2/README.md)）**：
    - 76 对孪生世界 + 16 个两条规则等价的控制，其中 Track B 的 8 个仍有歧义，四条公开观测容许 4 条单端口规则，它们在 `x_unseen` 上答案不一（168 世界；Track A `menu_selection`、Track B `open_probe_synthesis` 5 端口结构可学歧义且无规则/无菜单、每对恰好 3 个有效开放探针、Track B-Online `survivable_online` `3/3/3/3` `(ep1, ep2)` 2×2 独立平衡与显式公开 `RESERVE_INIT=3, PROBE_COST=1, ERROR_COST=3, reserve_final > 0`）；
    - Gate 0 信息论审计（[`gate0_audit_receipt.json`](../../empirical/agents/q14-genesis-v2/gate0_audit_receipt.json)）：Stage 1 孪生字节全同 `304/304 = 1/1`、Stage 2 `agreement_decoy`/`delayed_timeout` 真实分支路径全同 `608/608 = 1/1`、`0` 泄漏词、精确 `1/2` 预探针平衡、`C(4,2)` 端口对均衡 `2`×6；

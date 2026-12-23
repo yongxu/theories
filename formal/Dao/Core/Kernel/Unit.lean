@@ -128,7 +128,7 @@ theorem Triple.bodyIffOuter (T : Triple S A O) (g : O → Prop)
 
 end Core
 
-/-- The second half of `Persistence.kernelLargest` is `jointKernelLargest` at the identity
+/-- The second half of `Fixpoint.kernelLargest` is `jointKernelLargest` at the identity
 window. -/
 example {S : Type u} {A : Type v} (P : Process S A) (G K : S → Prop)
     (cert : ViabilityCert P G K) (s : S) (h : K s) : ViabilityKernel P G s :=

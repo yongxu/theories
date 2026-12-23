@@ -18,7 +18,7 @@
    - 最小双元便携闭包（`n=2` vs `n=1`）；
    - 有向头位复合的非交换性（`AB ≠ BA`，`S2` 非对称占 `24/30 = 80.00%`）；
    - “两极张成维度（`∨`）”与“共轭双相入 `Gfp`”同构造性否定 `非` 的本质分离；
-   - “矛盾 / 危机”等互克张力词借由 `endogenousSigmaGenesis` 触发的跨界冲突升维；
+   - “矛盾 / 危机”等互克张力词借由 `openByProbe` 触发的跨界冲突升维；
    - 词化黑箱封壳致盲（`blackBoxSealBlindsInternalDrift`）与粗糙域框护伴的混叠消歧边界（`asymmetricCompanionPreservesRecovery`）。
 3. **如何守住诚实边界？**
    预注册反偏误控制假说 `H6`（“95% 以上日常名词可线性拆解”）在 `CCD1` 上被如实 **`DEFEATED`**（`S1` 预注册反偏误配额中不可拆 `15/60 = 25.00%`，`S1–S4` 不可拆 `21/180 = 11.67%`），从经验与形式两面锁定 **只读透视铁壁**（`readonly_ui_lens_only = true`、`never_enters_kernel_or_solver = true`）与两条永恒防火墙 **`验 ⊭`**（`NEVER_CERTIFIED_BY_FINITE_LOGS`）和 **`独 ⊭`**（`NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS`）。

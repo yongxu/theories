@@ -399,7 +399,7 @@
       "Dao.Core.WenSemantics.FocusCombinators.resolveFocus",
       "Dao.Core.WenSemantics.FocusCombinators.suoAdjointPatientImageIff",
       "Dao.Core.WenSemantics.FocusCombinators.zheCompressFiberUniversal",
-      "Dao.Core.WenSemantics.FocusCombinators.causativeLiftPreservesIsolation",
+      "Dao.Core.WenSemantics.FocusCombinators.causativeLiftOnIsolatedSystem",
       "Dao.Core.WenSemantics.FocusCombinators.yiBindMediatorRestoresComp",
       "Wen4TraceSoundness.lowerCombDeterministic"
     ],

@@ -59,7 +59,7 @@
       "sense_id": "中@zhòng@H4",
       "dynamic_id": "D-ANAL-036",
       "fit": "partial_facet",
-      "note": "Ville 门控控制内生诞维之误触发率。"
+      "note": "Ville 门控控制开出新维时的误触发率。"
     },
     {
       "sense_id": "中@zhòng@H4",
@@ -467,7 +467,7 @@
       "sense_id": "全@quán@H4",
       "dynamic_id": "D-CORE-075",
       "fit": "exact_primitive",
-      "note": "有界燃料执步在纯 S1 中必为全执行(boundedFuelExecTotalInS1)。"
+      "note": "给定燃料时，有界执步恰有一个结果(fuelRunHasOneValue)；污点标记是陈述里选定的，不是由机器算出。"
     },
     {
       "sense_id": "公@gōng@H4",
@@ -695,7 +695,7 @@
       "sense_id": "剖@pōu@H4",
       "dynamic_id": "D-CORE-084",
       "fit": "partial_facet",
-      "note": "将分支库存树按操作等价剖分为四类商制度（operationSweepQuotientDichotomy）。"
+      "note": "将分支库存树按操作等价剖分为四类商制度（stockFourRegimeQuotients）。"
     },
     {
       "sense_id": "剪@jiǎn@H4#1",
@@ -1067,7 +1067,7 @@
       "sense_id": "商@shāng@H4",
       "dynamic_id": "D-CORE-012",
       "fit": "counter_regime",
-      "note": "密码学混沌下禁止有损商压缩（`cryptographicChaosForbidsQuotient`）。"
+      "note": "同一摘要的两态走一步后摘要不同，则此摘要上没有与该步相容的更新（`splitImageForbidsQuotient`）。"
     },
     {
       "sense_id": "商@shāng@H4",
@@ -1925,7 +1925,7 @@
       "sense_id": "循@xún@H4",
       "dynamic_id": "D-CORE-084",
       "fit": "partial_facet",
-      "note": "有向展开与四象限扫掠商（`operationSweepQuotientDichotomy`）依托有序迭代。"
+      "note": "有向展开与四象限扫掠商（`stockFourRegimeQuotients`）依托有序迭代。"
     },
     {
       "sense_id": "微@wēi@H4",
@@ -2405,7 +2405,7 @@
       "sense_id": "探@tàn@H4",
       "dynamic_id": "D-ALN-016",
       "fit": "partial_facet",
-      "note": "私有监控探测打开内生维度，改变共治平衡。"
+      "note": "给定的私有监控探测打开一个新维度，改变共治平衡。"
     },
     {
       "sense_id": "探@tàn@H4",
@@ -2573,7 +2573,7 @@
       "sense_id": "方@fāng@H4",
       "dynamic_id": "D-ANAL-036",
       "fit": "partial_facet",
-      "note": "正交特征标架（Gram–Schmidt）实现残差归零内生诞维。"
+      "note": "把残差添作新的正交方向（Gram–Schmidt），残差归零。"
     },
     {
       "sense_id": "施@shī@H1#1",
@@ -2711,7 +2711,7 @@
       "sense_id": "映@yìng@H4",
       "dynamic_id": "D-ALN-054",
       "fit": "partial_facet",
-      "note": "投影级库存收敛桥 `stockUnifiedConvergenceBridge` 依赖精确映射。"
+      "note": "投影级库存收敛桥 `stockProjectionBridge` 依赖精确映射。"
     },
     {
       "sense_id": "映@yìng@H4",
@@ -2921,7 +2921,7 @@
       "sense_id": "果@guǒ@H4",
       "dynamic_id": "D-ALN-054",
       "fit": "partial_facet",
-      "note": "对应库存投影收敛桥上之可观测输出终态（`stockUnifiedConvergenceBridge`）。"
+      "note": "对应库存投影收敛桥上之可观测输出终态（`stockProjectionBridge`）。"
     },
     {
       "sense_id": "枢@shū@H4",
@@ -3179,7 +3179,7 @@
       "sense_id": "正@zhèng@H4",
       "dynamic_id": "D-CORE-079",
       "fit": "counter_regime",
-      "note": "positiveFeedbackGainGtOneEscapes 之正反馈极性。"
+      "note": "doublingFeedbackEscapes 之正反馈极性。"
     },
     {
       "sense_id": "此@cǐ@H4",
@@ -3719,7 +3719,7 @@
       "sense_id": "生@shēng@H4",
       "dynamic_id": "D-CORE-081",
       "fit": "exact_primitive",
-      "note": "内生创生(endogenousDynamicsGenesisWitness)从观测分裂中生出新维。"
+      "note": "观测合并了两个状态，给定的历史探针把它们分开，由此开出一维（openByHistoryWitness）。"
     },
     {
       "sense_id": "用@yòng@H2",
@@ -3995,7 +3995,7 @@
       "sense_id": "破@pò@H4",
       "dynamic_id": "D-CORE-081",
       "fit": "partial_facet",
-      "note": "endogenousGenesisBreaksSealing 破除既有刚性封印。"
+      "note": "openByProbeBreaksSealing 破除既有刚性封印。"
     },
     {
       "sense_id": "硬@yìng@H4",
@@ -4055,7 +4055,7 @@
       "sense_id": "私@sī@H4",
       "dynamic_id": "D-ALN-016",
       "fit": "exact_primitive",
-      "note": "精确对应私有监控纤维分裂（`privateMonitoringOpensEndogenousDimension`）。"
+      "note": "精确对应私有监控纤维分裂（`privateMonitoringOpensDimension`）。"
     },
     {
       "sense_id": "种@zhǒng@H4",
@@ -4469,7 +4469,7 @@
       "sense_id": "维@wéi@H4",
       "dynamic_id": "D-ANAL-036",
       "fit": "exact_primitive",
-      "note": "正交标架内生诞维直接扩充有效特征维度。"
+      "note": "正交标架添一方向，直接扩充有效特征维度。"
     },
     {
       "sense_id": "维@wéi@H4",
@@ -4883,7 +4883,7 @@
       "sense_id": "补@bǔ@H4",
       "dynamic_id": "D-CORE-081",
       "fit": "partial_facet",
-      "note": "endogenousGenesisHealsSplit 愈合原有纤维观测歧义。"
+      "note": "openByProbeHealsSplit 愈合原有纤维观测歧义。"
     },
     {
       "sense_id": "表@biǎo@H1",
@@ -6167,7 +6167,7 @@
       "sense_id": "齐@qí@H4",
       "dynamic_id": "D-CORE-049",
       "fit": "partial_facet",
-      "note": "intersubjectiveJointMirrorRestoresSharedBase 对应共镜对齐。"
+      "note": "joinedListSeparatesBothMerges 对应共镜对齐。"
     },
     {
       "sense_id": "齐@qí@H4",

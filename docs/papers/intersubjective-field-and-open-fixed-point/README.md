@@ -23,8 +23,8 @@
 | :-: | :--- | :--- | :--- |
 | **1** | `nodeDeterminedByIncidentSlices` · `emergentGraphCoheresOfFiberRespecting` · `emergentNodeSplitRefutesClosedCert` · `mutualConstitutionWitness` | `P1` 构造与阻障 | `Observation.agreeRefutesClosedCert` |
 | **2** | `faithfulFieldImageGuidesViableAction` · `fieldImageNeverEqualsExhaustiveField` | `P2` 构造 / `P1` 阻障 | `Persistence.neutralPairGfpViability` · `Observation.agreeRefutesClosedCert` |
-| **3** | `coerciveUniformityBlindsDistinctSlice` · `isolatedSilosFailSharedBase` · `intersubjectiveJointMirrorRestoresSharedBase` · `intersubjectiveTrilemmaWitness` · `crossContextScalarCollapseRefutesHarmony` | `P1` / `P3` 构造与阻障 | `Observation.wideningRefinesSeparates` · `Composition.totalRefutesCrossedRelations` |
-| **4** | `sealedMapRefutedByDiagonalOpenness` · `OpenExtensionChain` · `openGenerativeRhythmInvariance` | `P4` 阻障与构造 | `Openness.gapUnsaid` · `Openness.endogenousSigmaGenesis` |
+| **3** | `coerciveUniformityBlindsDistinctSlice` · `isolatedSilosFailSharedBase` · `joinedListSeparatesBothMerges` · `singleAndJoinedListsWitness` · `crossContextScalarCollapseRefutesHarmony` | `P1` / `P3` 构造与阻障 | `Observation.wideningRefinesSeparates` · `Composition.totalRefutesCrossedRelations` |
+| **4** | `sealedMapRefutedByDiagonalOpenness` · `OpenExtensionChain` · `openGenerativeRhythmInvariance` | `P4` 阻障与构造 | `Openness.gapUnsaid` · `Openness.openByProbe` |
 | **5** | `sharedMetaGrammarCalibratesDistinctAgents` | `P1` 构造 | — |
 | **6** | `Boundaries.soundPrefixMonitorPassesBad` · `ParamIndep.notEntails` | `P1` 阻障（`验 ⊭` / `独 ⊭`） | `Boundaries.soundPrefixMonitorPassesBad` · `ParamIndep.notEntails` |
 

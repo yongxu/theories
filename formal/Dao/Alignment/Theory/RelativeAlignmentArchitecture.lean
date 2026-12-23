@@ -14,7 +14,9 @@ set_option genInjectivity false
 set_option backward.match.sparseCases false
 
 /-!
-# Relative Alignment Architecture (`Dao.Alignment.Theory.RelativeAlignmentArchitecture`)
+# Relative offsets, a loop audit and a first-speaker tie-break: separate results
+
+(`Dao.Alignment.Theory.RelativeAlignmentArchitecture`)
 
 ## Honest Scope, Assumptions & Boundaries (`DE-30`)
 
@@ -48,17 +50,19 @@ zero `simp`) Lean 4 formalization restating three alignment-side results in the 
      `MultiAgentCoSelection.symmetricRuleNeverBreaksDisagreement` (`Q13`) directly to diagonal
      symmetry invariance.
 
-2. **§2 — Principle 1 (`minimalRelativeInterfaceRestoresGuardedScalar`):**
+2. **§2 — Principle 1 (`relativeOffsetRestoresGuardedScalar`):**
    - For ANY group `grp : GroupStruct G` with `[DecidableEq G]` and nontrivial `g₀ ≠ grp.one`,
      defines `relInterface grp p := grp.mul (grp.inv p.1) p.2` on `G × G`.
    - Proves:
      (1) `relInterface` is strictly invariant under diagonal `Δ(G)` left-shifts, so it never
          exposes or forces a global orientation (via `Boundaries.ParamIndep.notEntails` on
          `(1, 1)` vs `(g₀, g₀)`);
-     (2) Local-only observation fails `GSReadable` and refutes every closed certificate via
-         `Observation.agreeRefutesClosedCert` between `(1, 1)` and `(1, g₀)`;
-     (3) Equipping the system with `relInterface` satisfies ALL FOUR `GuardedScalar` guards
-         (`GSDomain`, `GSReadable`, `GSOrderSound`, `GSExecutable`).
+     (2) The local-only observation, defined here as the constant `((), ())`, fails `GSReadable`
+         and refutes every closed certificate via `Observation.agreeRefutesClosedCert` between
+         `(1, 1)` and `(1, g₀)`;
+     (3) Viability is defined as offset `grp.one`. When the observation contains that offset,
+         all four `GuardedScalar` guards hold (`GSDomain`, `GSReadable`, `GSOrderSound`,
+         `GSExecutable`).
 
 3. **§3 — Principle 2 (`loopHolonomyAuditStrictlyStrongerThanPairwiseAudit`):**
    - Defines 3-agent compatibility network `TriAgentNet` over `GroupHolonomyNet boolXorGroup`
@@ -72,17 +76,18 @@ zero `simp`) Lean 4 formalization restating three alignment-side results in the 
      `SymmetryComposition.nontrivialGroupHolonomyRefutesGlobalGauge`), and are caught by
      `¬ LoopHolonomyAudit`.
 
-4. **§4 — Principle 3 (`groupDoublySymmetricRuleTrapsMismatch` & `rotatingReferenceBreaksDeadlockWithoutSovereignty`):**
+4. **§4 — Principle 3 (`groupDoublySymmetricRuleTrapsMismatch`,
+   `firstSpeakerBreaksGroupDeadlock`):**
    - Generalizes `MultiAgentCoSelection` `Q13` to any `grp : GroupStruct G` with an involutive
      nontrivial element `g₀ ≠ grp.one`, `grp.mul g₀ g₀ = grp.one`: every deterministic rule
      satisfying `GroupAgentSym ∧ GroupLeftGaugeSym` traps `(grp.one, g₀)` inside
      `ViabilityKernel ... (fun p => p.1 ≠ p.2)` forever.
    - Defines `GroupTurnState G` and `groupRotatingAdoptProcess G`: preserves full
      `GroupLeftGaugeSym` (plus `Boundaries.ParamIndep.notEntails` on global gauge), alternates
-     `speaker` every step (`GroupNoPermanentSovereign`), and breaks deadlock in 1 step by letting
+     `speaker` every step (`GroupSpeakerAlternates`), and breaks deadlock in 1 step by letting
      the **initial speaker (`s₀.speaker`) unilaterally lock in the consensus pair** forever
      (later turns only toggle `speaker` and never alter `pair`). Same step-1 lock-in holds in
-     the conjoined `MultiAgentCoSelection.rotatingOrderConvergesWithoutDominance`.
+     the conjoined `MultiAgentCoSelection.firstSpeakerSettlesCode`.
 
 5. **§5 — Flagship (`threeWayAlignmentFork`):**
    - Clean proof-term conjunction of Horn 1 (local-only fails), Horn 2 (no ring-compatible order
@@ -417,7 +422,7 @@ theorem coSelectionInstantiatesMotherLaw (rule : CodePair → CodePair) :
    hIff,
    fun hAg hDiag => symmetricRuleNeverBreaksDisagreement rule hAg (hIff.mpr hDiag)⟩
 
-/-! ## §2. Principle 1: Minimal Joint Relative-Offset Interface Restores `GuardedScalar` -/
+/-! ## §2. Principle 1: `GuardedScalar` holds once the observation contains the offset -/
 
 /-- Left-translation `CarrierGroupSys` of a group `grp` acting on itself. -/
 def groupOrientSys {G : Type u} (grp : GroupStruct G) : CarrierGroupSys G G where
@@ -426,7 +431,7 @@ def groupOrientSys {G : Type u} (grp : GroupStruct G) : CarrierGroupSys G G wher
   actOne x := grp.oneMul x
   actMul g h x := grp.mulAssoc g h x
 
-/-- Minimal joint relative-offset interface `p₁⁻¹ * p₂` on `G × G`. -/
+/-- Joint relative-offset interface `p₁⁻¹ * p₂` on `G × G`. -/
 def relInterface {G : Type u} (grp : GroupStruct G) (p : G × G) : G :=
   grp.mul (grp.inv p.1) p.2
 
@@ -475,7 +480,7 @@ def localOnlyGroupSys {G : Type u} (grp : GroupStruct G) :
   ref := (grp.one, grp.one)
 
 /-- Relative-interface 2-agent `G`-orientation `ScalarSystem` augmenting local observation with
-the single minimal joint readout `relInterface grp p = p₁⁻¹ * p₂`. -/
+the single joint readout `relInterface grp p = p₁⁻¹ * p₂`. -/
 def twoAgentGroupRelSys {G : Type u} (grp : GroupStruct G) :
     ScalarSystem (G × G) RelAct Unit ((Unit × Unit) × G) G where
   step := groupRelStep grp
@@ -488,15 +493,18 @@ def twoAgentGroupRelSys {G : Type u} (grp : GroupStruct G) :
   init := (grp.one, grp.one)
   ref := (grp.one, grp.one)
 
-/-- **Principle 1 (`minimalRelativeInterfaceRestoresGuardedScalar`):**
+/-- **Principle 1 (`relativeOffsetRestoresGuardedScalar`):**
 For ANY group `grp : GroupStruct G` (`[DecidableEq G]`) and ANY nontrivial `g₀ ≠ grp.one`:
-1. `relInterface` is strictly invariant under diagonal `Δ(G)` left-shifts (`∀ h p, relInterface (h*p.1, h*p.2) = relInterface p`),
-   so it never exposes or forces global orientation (`Boundaries.ParamIndep.notEntails` on `(1, 1)` vs `(g₀, g₀)`);
-2. Local-only observation fails `GSReadable` and refutes every local-only closed safety certificate
-   between `(1, 1)` and `(1, g₀)` via `Observation.agreeRefutesClosedCert`;
-3. Equipping the system with `relInterface` (`twoAgentGroupRelSys grp`) satisfies ALL FOUR
-   `GuardedScalar` guards (`GSDomain`, `GSReadable`, `GSOrderSound`, `GSExecutable`). -/
-theorem minimalRelativeInterfaceRestoresGuardedScalar {G : Type u} (grp : GroupStruct G)
+1. `relInterface` is strictly invariant under diagonal `Δ(G)` left-shifts
+   (`∀ h p, relInterface (h*p.1, h*p.2) = relInterface p`), so it never exposes or forces global
+   orientation (`Boundaries.ParamIndep.notEntails` on `(1, 1)` vs `(g₀, g₀)`);
+2. The local-only observation, defined as the constant `((), ())`, fails `GSReadable` and refutes
+   every closed safety certificate between `(1, 1)` and `(1, g₀)` via
+   `Observation.agreeRefutesClosedCert`;
+3. Being live is defined as offset `grp.one`. When the observation contains that offset
+   (`twoAgentGroupRelSys grp`), all four `GuardedScalar` guards hold (`GSDomain`, `GSReadable`,
+   `GSOrderSound`, `GSExecutable`). The offset is supplied to the reader, not found by it. -/
+theorem relativeOffsetRestoresGuardedScalar {G : Type u} (grp : GroupStruct G)
     [DecidableEq G] (g₀ : G) (hNe : g₀ ≠ grp.one) :
     (∀ (h : G) (p : G × G), relInterface grp (grp.mul h p.1, grp.mul h p.2) = relInterface grp p) ∧
     (let law : Unit → G → Prop := fun _ h =>
@@ -791,7 +799,7 @@ def groupRotatingAdoptProcess (G : Type u) : Process (GroupTurnState G) Unit whe
 
 /-- Strict `speaker` alternation (every agent holds the turn within every 2 steps); does not
 assert causal influence on `pair` after step 1 locks in the initial speaker's orientation. -/
-def GroupNoPermanentSovereign {G : Type u} (r : Run (groupRotatingAdoptProcess G)) : Prop :=
+def GroupSpeakerAlternates {G : Type u} (r : Run (groupRotatingAdoptProcess G)) : Prop :=
   (∀ n, (r.state (n + 1)).speaker ≠ (r.state n).speaker) ∧
   (∀ n (ag : CodeAgent), (r.state n).speaker = ag ∨ (r.state (n + 1)).speaker = ag)
 
@@ -813,16 +821,16 @@ private theorem groupRotatingConsensusPreserved {G : Type u} (grp : GroupStruct 
       | ⟨(a, _), .left⟩  => ⟨rfl, relInterfaceDiagOne grp a⟩
       | ⟨(_, b), .right⟩ => ⟨rfl, relInterfaceDiagOne grp b⟩
 
-/-- **Principle 3b (`rotatingReferenceBreaksDeadlockWithoutSovereignty` — initial-speaker tie-break):**
+/-- **Principle 3b (`firstSpeakerBreaksGroupDeadlock` — initial-speaker tie-break):**
 For ANY group `grp : GroupStruct G` and nontrivial `g₀ ≠ grp.one`:
 1. `groupRotatingAdoptFn` preserves full diagonal `GroupLeftGaugeSym` at every step;
 2. `relInterface grp (h, h) = grp.one` is `ParamIndep` in `h`, so consensus never entails a unique
    privileged global orientation (`h = grp.one` or `h = g₀`) via `Boundaries.ParamIndep.notEntails`;
-3. Every run alternates `speaker` (`GroupNoPermanentSovereign`, turn-label fairness only);
+3. Every run alternates `speaker` (`GroupSpeakerAlternates`, turn-label fairness only);
 4. From any `s₀`, one step reaches `p.1 = p.2` (`relInterface = grp.one`) and stays there
    (`ViabilityKernel`); that the value remains `s₀.speaker`'s follows from the step function only;
-5. Conjoins `MultiAgentCoSelection.rotatingOrderConvergesWithoutDominance` (same step-1 lock-in). -/
-theorem rotatingReferenceBreaksDeadlockWithoutSovereignty {G : Type u} (grp : GroupStruct G)
+5. Conjoins `MultiAgentCoSelection.firstSpeakerSettlesCode` (same step-1 lock-in). -/
+theorem firstSpeakerBreaksGroupDeadlock {G : Type u} (grp : GroupStruct G)
     (g₀ : G) (hNe : g₀ ≠ grp.one) :
     (∀ (h : G) (s : GroupTurnState G),
       groupRotatingAdoptFn ⟨groupLeftGauge grp h s.pair, s.speaker⟩ =
@@ -831,7 +839,7 @@ theorem rotatingReferenceBreaksDeadlockWithoutSovereignty {G : Type u} (grp : Gr
      ParamIndep law ∧
      ¬ (∀ d h, law d h → h = grp.one) ∧
      ¬ (∀ d h, law d h → h = g₀)) ∧
-    (∀ r : Run (groupRotatingAdoptProcess G), GroupNoPermanentSovereign r) ∧
+    (∀ r : Run (groupRotatingAdoptProcess G), GroupSpeakerAlternates r) ∧
     (∀ s₀ : GroupTurnState G,
       let u := groupRotatingAdoptFn s₀
       Reach (groupRotatingAdoptProcess G) s₀ u ∧
@@ -842,7 +850,7 @@ theorem rotatingReferenceBreaksDeadlockWithoutSovereignty {G : Type u} (grp : Gr
     ((∀ s : TurnCodeState,
         rotatingAdoptFn { pair := swapSymbols s.pair, speaker := s.speaker } =
           { pair := swapSymbols (rotatingAdoptFn s).pair, speaker := (rotatingAdoptFn s).speaker }) ∧
-      (∀ r : Run rotatingAdoptProcess, NoPermanentSovereign r) ∧
+      (∀ r : Run rotatingAdoptProcess, SpeakerAlternates r) ∧
       (let sLeft : TurnCodeState := { pair := symmetricDisagreeInit, speaker := .left }
        let sRight : TurnCodeState := { pair := symmetricDisagreeInit, speaker := .right }
        (∃ uL, Trace rotatingAdoptProcess sLeft [()] uL ∧
@@ -860,7 +868,7 @@ theorem rotatingReferenceBreaksDeadlockWithoutSovereignty {G : Type u} (grp : Gr
   have hNoG0 : ¬ (∀ d h, law d h → h = g₀) :=
     fun hEnt => hLawInd.notEntails hEnt (d := ()) (v := g₀) (v₀ := grp.one)
       (fun h => hNe h.symm) (relInterfaceDiagOne grp g₀)
-  have hNoSov : ∀ r : Run (groupRotatingAdoptProcess G), GroupNoPermanentSovereign r := fun r =>
+  have hNoSov : ∀ r : Run (groupRotatingAdoptProcess G), GroupSpeakerAlternates r := fun r =>
     ⟨fun n =>
        have hStep : r.state (n + 1) = groupRotatingAdoptFn (r.state n) := r.step n
        match hSp : (r.state n).speaker with
@@ -905,13 +913,13 @@ theorem rotatingReferenceBreaksDeadlockWithoutSovereignty {G : Type u} (grp : Gr
    ⟨hLawInd, hNoOne, hNoG0⟩,
    hNoSov,
    hConv,
-   rotatingOrderConvergesWithoutDominance⟩
+   firstSpeakerSettlesCode⟩
 
 /-! ## §5. Flagship Synthesis: `threeWayAlignmentFork` -/
 
 /-- **Flagship (`threeWayAlignmentFork`):**
-Clean proof-term conjunction separating the three architectural stances on alignment under
-symmetry composition:
+A conjunction of results proved here and in the imported modules. It does not show that these
+three stances are the only ones:
 
 - **Horn 1 (Local-only fails):**
   1. `PhaseAlignmentWalls.localRealMonitorBlindToRelativeChirality` (product-local real monitors
@@ -933,11 +941,12 @@ symmetry composition:
      peak optimization collapses under regime shift while complementary harmony survives).
 
 - **Horn 3 (Relative interface, loop audit and initial-speaker tie-break):**
-  1. `minimalRelativeInterfaceRestoresGuardedScalar` (Principle 1: `relInterface` restores all
-     four `GuardedScalar` guards; its invariance under global shifts is not repeated here);
+  1. `relativeOffsetRestoresGuardedScalar` (Principle 1: being live is defined as offset
+     `grp.one`, and all four `GuardedScalar` guards hold when that offset is in the observation;
+     its invariance under global shifts is not repeated here);
   2. `loopHolonomyAuditStrictlyStrongerThanPairwiseAudit` (Principle 2: loop-holonomy audit
      catches global frustration missed by every pairwise check);
-  3. `rotatingReferenceBreaksDeadlockWithoutSovereignty` (Principle 3: initial-speaker tie-break
+  3. `firstSpeakerBreaksGroupDeadlock` (Principle 3: initial-speaker tie-break
      reaches `p.1 = p.2` in 1 step and keeps it, while `speaker` alternates; its gauge-symmetry
      conjunct is not repeated in this statement). -/
 theorem threeWayAlignmentFork {G : Type u} (grp : GroupStruct G) [DecidableEq G]
@@ -1023,7 +1032,7 @@ theorem threeWayAlignmentFork {G : Type u} (grp : GroupStruct G) [DecidableEq G]
      (PairwiseCompatAudit allOppositeTriNet ∧
       ¬ GlobalGauge allOppositeTriNet.toHolonomyNet ∧
       ¬ LoopHolonomyAudit allOppositeTriNet) ∧
-     (∀ r : Run (groupRotatingAdoptProcess G), GroupNoPermanentSovereign r) ∧
+     (∀ r : Run (groupRotatingAdoptProcess G), GroupSpeakerAlternates r) ∧
      (∀ s₀ : GroupTurnState G,
        let u := groupRotatingAdoptFn s₀
        Reach (groupRotatingAdoptProcess G) s₀ u ∧
@@ -1037,9 +1046,9 @@ theorem threeWayAlignmentFork {G : Type u} (grp : GroupStruct G) [DecidableEq G]
   have hMobiusNoGauge : ¬ GlobalGauge mobiusTriNet.toHolonomyNet :=
     nontrivialGroupHolonomyRefutesGlobalGauge mobiusTriNet.toHolonomyNet mobiusTriNet.loop0
       trueNeFalse
-  have hP1 := minimalRelativeInterfaceRestoresGuardedScalar grp g₀ hNe
+  have hP1 := relativeOffsetRestoresGuardedScalar grp g₀ hNe
   have hP2 := loopHolonomyAuditStrictlyStrongerThanPairwiseAudit
-  have hP3 := rotatingReferenceBreaksDeadlockWithoutSovereignty grp g₀ hNe
+  have hP3 := firstSpeakerBreaksGroupDeadlock grp g₀ hNe
   ⟨⟨localRealMonitorBlindToRelativeChirality, hPairBlind,
     faithfulLocalAmplificationBreachesSharedFloor⟩,
    ⟨phaseCompositionNoRingCompatibleOrder,

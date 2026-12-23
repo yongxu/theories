@@ -5,9 +5,9 @@ Pure `Init`-only, strictly zero-axiom (`#[]`) formalization of the forward dual-
 structure (`World —πModel→ Full —πLang→ Verbal`) introduced in `T1-20` (`PRC3`).
 
 Scope and honest boundaries:
-- Captures *structural* loss when projecting from a shared formal source `Full` into a
-  compressed expression `Verbal`: verbal fiber splits, multi-step discourse seam leaks,
-  and unscoped contradictory turns (`转折`).
+- Gives small facts about predicates on a given `Full` and a map to `Verbal`: a wording that merges
+  two states with different answers; a state after one step that misses the premise of the next, so
+  the steps are not aligned; a turn (`转折`) whose two sides share one wording. No text is analysed.
 - Separates two distinct failure sources via `twoProjectionAttributionDichotomy`:
   a failed formal premise (including one hidden in `Ker(πLang)`) versus a `Ker(πModel)`
   empirical defeat where every formal premise holds yet reality fails.
@@ -93,7 +93,7 @@ def SeamLeak {Full : Type u} (s₁ s₂ : ReasoningStep Full) : Prop :=
   ∃ x : Full, s₁.post x ∧ ¬ s₂.pre x
 
 /-- Any seam leak directly refutes exact seam alignment between two sound steps. -/
-theorem seamLeakRefutesComposition {Full : Type u}
+theorem seamLeakRefutesAlignment {Full : Type u}
     (s₁ s₂ : ReasoningStep Full)
     (hLeak : SeamLeak s₁ s₂) :
     ¬ SeamAligned s₁ s₂ := by

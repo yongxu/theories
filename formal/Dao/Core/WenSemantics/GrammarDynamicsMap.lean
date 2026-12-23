@@ -33,7 +33,7 @@ single-character primitives (using `垣` for boundary instead of bootstrap keywo
    `ThematicMarker`, `RoleBinding`, `RoleFrame`, `roleBindSitOp`, `roleBindDynSys`,
    `roleBoundSitOpPreservesNarrowing`, and `missingRequiredRoleYieldsQue` (missing required slot
    yields `TriVerdict.openLocus` / `缺` and blocks admissibility, never silently defaulted).
-3. **Anaphora Resolution Bridge (`FocusCombinators.FocusStack` `临`/`其` → `TriVerdict`):**
+3. **Anaphora Resolution Bridge (`FocusStack` `临`/`其` → `TriVerdict`):**
    `FocusStack`, `AnaphoraResolutionBridge`, `ambiguousAnaphoraNeverGuesses`,
    `uniqueFocusResolvesCleanly`, and `missingFocusYieldsQue`.
 4. **Causative Intervention Dynamics (`使` / `SurgicalIntervention` → `DynSys`):**
@@ -49,7 +49,11 @@ single-character primitives (using `垣` for boundary instead of bootstrap keywo
    `pureLiClauseChainStaysPureLi`, `anyWenClauseQuarantinesSentence`,
    `clauseChainMonotoneStratum`, and `anyYuanClauseBreaksCleanLi`.
 
-**External assumptions & scope (`DE-30`):** Formalizes structural correspondences inside the
+**External assumptions & scope (`DE-30`):** The map from grammar families to glyphs, dynamics kinds
+and target names is a table written by hand. `grammarFamilyDynamicsCoverage` checks that the table
+is complete, that no two families share a glyph or a dynamics kind, and that target names are
+nonempty. It does not check that a family means its target. The module formalizes structural
+correspondences inside the
 Rank-0 `Dao.Core` model; does not assert that natural-language pragmatics (irony, metaphor,
 prosody) or unparsed external texts obey these algebraic laws.
 
@@ -725,7 +729,7 @@ theorem conflictingDuplicateRoleRejected {S : Type u} {Val : Type v}
   · intro σ hAd
     exact hNe (hAd.1.2.1 b₁ b₂ h1 h2 hMark)
 
-/-! ## 3. Anaphora Resolution Bridge (`FocusCombinators.FocusStack` `临`/`其` → `TriVerdict`) -/
+/-! ## 3. Anaphora Resolution Bridge (`FocusStack` `临`/`其` → `TriVerdict`) -/
 
 /-- Attention focus stack `临` backing zero-guessing anaphora resolution (`其`). -/
 abbrev FocusStack (Id : Type u) (Dom : Type v) := List (FocusEntry Id Dom)
@@ -882,7 +886,7 @@ at state `s`:
 1. The intervened next state differs strictly from the passive next state;
 2. The intervened trajectory reaches a distinct state from passive evolution in one step;
 3. Every non-downstream channel `j` (`¬ c.causalScope c.target j`) remains bit-identical to passive
-   evolution (reusing `FocusCombinators.causativeLiftPreservesIsolation`). -/
+   evolution (reusing `FocusCombinators.causativeLiftOnIsolatedSystem`). -/
 theorem interventionRedirectsTrajectory
     {S : Type u} {Idx : Type v} {Val : Idx → Type w} {Mech : Type z} {O : Type u'}
     (c : CausativeInterventionDynamics S Idx Val Mech O)
@@ -900,7 +904,7 @@ theorem interventionRedirectsTrajectory
     effectPred (c.model.channel c.target nextDo) ∧
     (∀ j : Idx, ¬ c.causalScope c.target j →
       c.model.channel j nextDo = c.model.channel j nextPass) := by
-  have ⟨hEff, hNonDown⟩ := causativeLiftPreservesIsolation c.model c.sys
+  have ⟨hEff, hNonDown⟩ := causativeLiftOnIsolatedSystem c.model c.sys
     c.causalScope c.interventions c.target c.liftMech effectPred c.isolated c.allowed hEnforces
   refine ⟨fun hEq => hDiff (congrArg (c.model.channel c.target) hEq),
     rfl, rfl, hEff s, fun j hOut => hNonDown j s hOut⟩

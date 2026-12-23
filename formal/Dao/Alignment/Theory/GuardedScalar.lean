@@ -111,8 +111,9 @@ structure GuardedScalar {S : Type u} {A : Type v} {Ctx : Type w} {O : Type x} {V
   executableOk : GSExecutable sys
 
 /-- **Necessary Condition (`orderSoundImpliesNestedProfiles`):**
-whenever `leV` is a `Composition.TotalPreorder`, `GSOrderSound` forces `Composition.NestedProfiles`
-on the domain subtype `{ s // sys.domain s }` via `Composition.totalSafeIffNested`. -/
+whenever `leV` is an `OrderAndCycles.TotalPreorder`, `GSOrderSound` forces
+`OrderAndCycles.NestedProfiles` on the domain subtype `{ s // sys.domain s }` via
+`OrderAndCycles.totalSafeIffNested`. -/
 theorem orderSoundImpliesNestedProfiles {S : Type u} {A : Type v} {Ctx : Type w}
     {O : Type x} {V : Type y}
     (sys : ScalarSystem S A Ctx O V) (P : TotalPreorder V) (hLe : sys.leV = P.le)
@@ -135,7 +136,7 @@ theorem orderSoundImpliesNestedProfiles {S : Type u} {A : Type v} {Ctx : Type w}
 under `GuardedScalar sys`, (1) every observation fibre over `domain` has a common `SafeStep` action
 (`Observation.Response.sharedIffCommon`), and (2) any finite-menu selector `π : O → A` (constructed
 zero-axiom without classical choice whenever `states` covers `domain` and `menu` covers actions,
-or supplied as a common selector) drives `sys.init` inside a live `Persistence.ViabilityKernel`
+or supplied as a common selector) drives `sys.init` inside a live `Fixpoint.ViabilityKernel`
 across ALL covered contexts `c : Ctx`. -/
 theorem guardedScalarGuidesSafePolicy {S : Type u} {A : Type v} {Ctx : Type w}
     {O : Type x} {V : Type y}
@@ -400,7 +401,7 @@ def dropOrderSoundSys : ScalarSystem OrdState OrdAct Unit OrdState Nat where
   ref := .good
 
 /-- **Independence 3 (`dropOrderSoundBreaksSafety`):**
-`GSDomain ∧ GSReadable ∧ GSExecutable` AND `Composition.NestedProfiles` all hold, ONLY
+`GSDomain ∧ GSReadable ∧ GSExecutable` AND `OrderAndCycles.NestedProfiles` all hold, ONLY
 `GSOrderSound` fails (`score bad = 2 > 1 = score good`), and choosing `.pickBad` passes `SafeStep`
 everywhere yet destroys survival. -/
 theorem dropOrderSoundBreaksSafety :

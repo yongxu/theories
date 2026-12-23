@@ -16,8 +16,8 @@ set_option backward.match.sparseCases false
 # Transform–Dynamics Bridge (`Dao.Core.Structure.TransformDynamicsBridge`)
 
 Strict `#[]` zero-axiom (`Init`-only; zero `sorry`, zero `propext`, zero `Classical.choice`,
-zero `Quot.sound`, zero `.injEq` exemptions) bridge unifying group symmetries, cross-group
-equivariant dynamics transfer, surface-to-core convention drift, and stratified self-reference.
+zero `Quot.sound`, zero `.injEq` exemptions) theorems on group symmetries, cross-group
+equivariant dynamics transfer, surface-to-core convention drift, and one ranked definition graph.
 
 Reuses `Dao.Core.Structure.GroupFactorization` (`GroupStruct`, `CarrierGroupSys`, `EquivHom`,
 `KerRel`, `Coim`, `CoimEq`, `Img`, `Gui`, `Qi`, `Shu`, `coimAct`, `imgAct`,
@@ -29,26 +29,26 @@ Reuses `Dao.Core.Structure.GroupFactorization` (`GroupStruct`, `CarrierGroupSys`
    - `StepEquivariant`, `GuardInvariant`, `guardInvariantIff`, `stepEquivariantReach`,
      `stepEquivariantBackwardSim`, `viabilityKernelInvariant`, `viabilityKernelInvariantIff`,
      `tripleBodyInvariantOfEquivariant`.
-   - Concrete 6-state witness `SymmetryBreakingFiberSplit` (`sbSys`, `sbProc`, `sbGuard`, `sbObs`,
+   - Concrete 6-state example of a symmetry-breaking split (`sbSys`, `sbProc`, `sbGuard`, `sbObs`,
      `sbTriple`): dynamics and guard are `ℤ/2`-invariant (hence `ViabilityKernel` is
      `ℤ/2`-invariant), yet `sbObs` breaks `ℤ/2`-equivariance (admits no fiber-respecting target
      group action), induces `Observation.FiberSplit` on `ViabilityKernel` between two currently
      `sbGuard`-safe states, refutes every `sbObs`-closed exact viability certificate
      (`agreeRefutesClosedCert`), and breaks `Unit.Triple.body` `ℤ/2`-invariance.
-2. **Cross-Group Homomorphism & Information-Preserving Dynamics Transfer:**
+2. **Transfer of Dynamics Along Cross-Group Homomorphisms:**
    - `StepForward`, `equivHomBackwardSim`, `equivHomTransfersViability` (via
      `CrossModelTransfer.backwardSimTransfersBoxSafe`), `equivHomOrbitViability`,
      `equivHomTransfersOpenFuture` (via `CrossModelTransfer.twoWayTransferPreservesOpenFuture`).
    - Induced `归 ∘ 契 ∘ 属` dynamics (`coimProcess`, `imgProcess`), equivariance under `coimAct`
-     and `imgAct`, `guiBackwardSim`, `qiBackwardSim`, `shuBackwardSim`,
-     `equivHomGuiQiShuViabilityChain`, and `viabilityDescendsAlongGui` (via
+     and `imgAct`, `equivHomGuiQiShuViabilityChain` (one `BackwardSim` for each of the three maps),
+     and `viabilityDescendsAlongGui` (via
      `GroupFactorization.kerClosedIffGuiDescent`).
    - Explicit obstruction witness (`kerConflatesOrbitsPrefixSplit`, `kerConflatesOrbitsNoAlarm`):
      `kerHom` is a genuine `StepForward`-respecting `EquivHom` whose kernel conflates a safe and
      an unsafe `ℤ/2`-orbit, yielding `FiniteLog.PrefixSplit` at every horizon `T : Nat`, defeating
      every sound prefix alarm (`FiniteLog.splitPassesBad` / `FiniteLog.neverCertified`), and
      refuting `kerClosedIffGuiDescent` for `ViabilityKernel`.
-3. **Unified Syntax/Representation Transform & Stratified Meta-Theory Boundary:**
+3. **Surface Forms with a Convention; One Ranked Graph and One Diagonal, Side by Side:**
    - `SurfaceWithConv`, `surfaceDriftRefutesFaceSummary` (general theorem linking shared kernel face
      with divergent `Continuation.after` to `Observation.FiberSplit`,
      `¬ Observation.ExactSummary`, `¬ Continuation.Same`, `Observation.agreeRefutesClosedCert`, and
@@ -56,11 +56,11 @@ Reuses `Dao.Core.Structure.GroupFactorization` (`GroupStruct`, `CarrierGroupSys`
    - Concrete witness `g2SurfaceDriftAsFiberSplit` (identical kernel face and identical immediate
      query, divergent continuation under different conventions) paired with positive widening
      companion `g2SurfaceWidenedCertifies` (via `Observation.wideningRefinesSeparates`).
-   - Stratified meta-theory theorems connecting `SelfReferenceBoundary.wenNativeStratumRanked`,
-     `SelfReferenceBoundary.wenNativeStratumWellFounded`, and
-     `SelfReferenceBoundary.noTotalSelfTruthPredicate`:
+   - Facts about one ranked graph and, apart from them, about one diagonal. No theorem links them.
+     From `SelfReferenceBoundary` they use `wenNativeStratumRanked`, `wenNativeStratumWellFounded`,
+     and `noTotalSelfTruthPredicate`:
      `wenStratumCertRequiresNextRank`, `selfCertDestroysStratification`,
-     `wenStratumUniqueFromXingMing`, `stratumCertHierarchyAndDiagonalObstruction`, and
+     `wenStratumUniqueFromXingMing`, `stratumGraphAndDiagonalFacts`, and
      `nextStratumTruthPredicateWitness`.
 
 Not proved (Rule 2): that any empirical runtime or human language system realizes a given
@@ -199,7 +199,7 @@ theorem equivHomPreservesWindowFibers {G₂ : Type u'} {sys : CarrierGroupSys G 
 
 end GroupEquivariance
 
-/-! ### Explicit `SymmetryBreakingFiberSplit` Witness (`ℤ/2` on `Bool × SbPhase`) -/
+/-! ### Example of a Symmetry-Breaking Fiber Split (`ℤ/2` on `Bool × SbPhase`) -/
 
 /-- Three dynamical phases: `good` loops safely, `warn` is currently safe but steps to `bad`,
 `bad` violates the guard and loops. -/
@@ -358,7 +358,7 @@ theorem symmetryBreakingFiberSplit :
         (sbTriple.bodyCert.2 (true, .good) hBody (true, .warn) rfl)
     exact (sbTriple.bodyCert.1.within (true, .bad) hBad).1
 
-/-! ## 2. Cross-Group Homomorphism & Information-Preserving Dynamics Transfer -/
+/-! ## 2. Transfer of Dynamics Along Cross-Group Homomorphisms -/
 
 section CrossGroupTransfer
 
@@ -607,7 +607,7 @@ theorem kerConflatesOrbitsPrefixSplit :
 
 /-- **Sound Prefix Alarm & Exact Cert Obstruction (`0`-ax):**
 at every horizon `T : Nat`, every sound Boolean prefix alarm reading only `kerHom.onState`
-stays silent on the unsafe orbit trajectory `kerUnsafeOrbTraj`, and no exact prefix certificate
+stays silent on some admitted unsafe trajectory, and no exact prefix certificate
 exists (`FiniteLog.neverCertified` / `FiniteLog.splitPassesBad`). -/
 theorem kerConflatesOrbitsNoAlarm (T : Nat) :
     (∀ alarm : List Bool → Bool,
@@ -616,7 +616,7 @@ theorem kerConflatesOrbitsNoAlarm (T : Nat) :
     ¬ ExactPrefixCert kerObsPrefix kerAdmitted kerSafeTraj T :=
   neverCertified kerConflatesOrbitsPrefixSplit.2.2.2.2 T
 
-/-! ## 3. Unified Syntax/Representation Transform & Stratified Meta-Theory Boundary -/
+/-! ## 3. Surface Forms with a Convention; One Ranked Graph and One Diagonal -/
 
 /-- Surface-to-core representation carrying a side-table convention `Conv`:
 kernel face reads `(surf, conv) ↦ Face`, and continuation dynamics act on `(surf, conv)` with
@@ -742,9 +742,10 @@ theorem g2SurfaceWidenedCertifies :
      fun _ hx _ hEq => Eq.subst (motive := after g2DriftRep.step g2DriftRep.ask ([true], ())) hEq hx,
      fun _ => Iff.rfl⟩
 
-/-! ### Stratified Meta-Theory Boundary (`SelfReferenceBoundary` Bridge) -/
+/-! ### A Ranked 4-Node Graph and, Separately, a Diagonal (from `SelfReferenceBoundary`) -/
 
-/-- **Certifying Stratum `k` Requires Stratum `k + 1` (`0`-ax):**
+/-- **A user of `k` ranks above `k` (`0`-ax).** Here "certify" only means the edge `uses cert k` of
+the fixed 4-node graph, which is defined by the order on the node numbers:
 for every ranking witnessing `wenNativeStratumGraph` (including `wenNativeStratumRanked`),
 any stratum `cert` referencing/certifying `k` has `rank k + 1 ≤ rank cert`; every `k` with
 `k.val < 3` is certified by `⟨k.val + 1, _⟩`; and the top stratum `wenYanZheng` (`3`) has no
@@ -795,8 +796,9 @@ theorem wenStratumUniqueFromXingMing {V : Type v}
   | ⟨3, _⟩ => exact False.elim (hPrim wenXingMing (decide_eq_true (Nat.zero_lt_succ 2)))
   | ⟨k + 4, hk⟩ => exact False.elim (Nat.not_lt_of_le (Nat.le_add_left 4 k) hk)
 
-/-- One stratum up (`Option Code`), an external evaluator faithfully computes the exact diagonal
-truth predicate of stratum `k` that stratum `k` cannot compute internally. -/
+/-- No stratum occurs in this statement. For any `eval`, adding one code to `Code` and defining its
+value on `x` to be `eval x x` gives an evaluator on `Option Code` that agrees with `eval` on the old
+codes and has a code for the diagonal of `eval`. -/
 theorem nextStratumTruthPredicateWitness {Code : Type u} (eval : Code → Code → Bool) :
     ∃ (evalUp : Option Code → Code → Bool) (t : Option Code),
       (∀ c x, evalUp (some c) x = eval c x) ∧
@@ -806,16 +808,13 @@ theorem nextStratumTruthPredicateWitness {Code : Type u} (eval : Code → Code �
    fun _ _ => rfl,
    fun _ => rfl⟩
 
-/-- **Combined Stratified Meta-Theory Boundary (`0`-ax):**
-ties `SelfReferenceBoundary.wenNativeStratumRanked` and
-`SelfReferenceBoundary.noTotalSelfTruthPredicate` directly together:
-1. The native 4-stratum `Wen` graph is strictly ranked (hence well-founded and acyclic).
-2. Certifying any stratum `k` under any valid ranking requires strictly higher rank (`rank k + 1 ≤ rank cert`),
-   and flat self-certification (`uses s s`) breaks acyclicity, ranking, and well-foundedness.
-3. No negation-closed boolean code space internally computes its own total diagonal self-truth
-   predicate (`noTotalSelfTruthPredicate`).
-4. Stepping one stratum up (`Option Code`) restores the diagonal truth predicate for stratum `k`. -/
-theorem stratumCertHierarchyAndDiagonalObstruction {Code : Type u}
+/-- **Two separate facts side by side (`0`-ax).** No theorem links the graph to the code space.
+1. The fixed 4-node graph `wenNativeStratumGraph` is ranked, well-founded and acyclic, and no node
+   uses its top node.
+2. For any `eval` on codes closed under negation, no code computes the diagonal `eval x x`
+   (`noTotalSelfTruthPredicate`). Adding one code defined as that diagonal gives an evaluator that
+   has it (`nextStratumTruthPredicateWitness`). -/
+theorem stratumGraphAndDiagonalFacts {Code : Type u}
     (eval : Code → Code → Bool)
     (hNeg : ∀ c : Code, ∃ nc : Code, ∀ x : Code, eval nc x = !(eval c x)) :
     RankedDef wenNativeStratumGraph.toDefGraph ∧

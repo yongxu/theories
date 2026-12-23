@@ -3895,7 +3895,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "全局覆盖、全执行/全函数或全称完备性（total / global / complete cover）。",
-          "source_hint": "Dao.Core.Structure.CoveringAndGluing.boundedFuelExecTotalInS1"
+          "source_hint": "Dao.Core.Structure.CoveringAndGluing.fuelRunHasOneValue"
         }
       ]
     },
@@ -4211,7 +4211,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "正向反馈/正号/正交与正则焦点（positive / orthogonal / canonical）。",
-          "source_hint": "Dao.Core.Structure.CausalPoset.positiveFeedbackGainGtOneEscapes"
+          "source_hint": "Dao.Core.Structure.CausalPoset.doublingFeedbackEscapes"
         },
         {
           "id": "正@zhēng@H1",
@@ -5133,7 +5133,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "信号放大、正向激励或增益抬升（amplify / excite / positive gain）。",
-          "source_hint": "Dao.Core.Structure.CausalPoset.positiveFeedbackGainGtOneEscapes"
+          "source_hint": "Dao.Core.Structure.CausalPoset.doublingFeedbackEscapes"
         }
       ]
     },
@@ -5665,7 +5665,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "分枝库存树与轨迹分裂节点（branching Stock tree / fork split）。",
-          "source_hint": "Dao.Core.Number.NumberGenesis.operationSweepQuotientDichotomy"
+          "source_hint": "Dao.Core.Number.NumberGenesis.stockFourRegimeQuotients"
         }
       ]
     },

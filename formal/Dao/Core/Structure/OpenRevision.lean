@@ -12,7 +12,7 @@ set_option genInjectivity false
 set_option backward.match.sparseCases false
 
 /-!
-# Open Self-Revising Dynamics (`Dao.Core.Structure.OpenRevision`)
+# What a Given Revision Step Preserves (`Dao.Core.Structure.OpenRevision`)
 
 Strict `#[]` zero-axiom (`Init` + `Dao.Core.*` only; zero `sorryAx`, zero `propext`, zero
 `Classical.choice`, zero `Quot.sound`, zero `.injEq` exemptions) Rank-0 model of simultaneous
@@ -26,10 +26,10 @@ open revision across five bundled components:
    (`SelfReferenceBoundary.DefGraph`, `DefSpec`, `OpenCarrierDynamics.DepCone`,
    `SatisfiesDefSpecOn`);
 5. Carrier-indexed internal question table (`Openness.Says`, `Openness.claimsGap`,
-   `Openness.Unfolds`, `Openness.neverReturns`).
+   `Openness.Unfolds`, `Openness.Unfolds.neverReturns`).
 
 Items 1, 2 and 5 share the carrier and the embedding `r.exp.emb`. Beyond that the model states no law
-linking the five, and `openRevisionPreservesContestability` is a conjunction of five separately proved
+linking the five, and `openRevisionPreserves` is a conjunction of five separately proved
 facts.
 
 ## What "Revision" Means Here
@@ -511,7 +511,7 @@ theorem openRevisionRetainsQuestionRow
 
 /-! ## 3. Bundled Flagship Preservation Theorem -/
 
-/-- **Conditional Preservation Under Open Revision (`openRevisionPreservesContestability`, `0`-ax):**
+/-- **Conditional Preservation Under Open Revision (`openRevisionPreserves`, `0`-ax):**
 Under the explicit non-tautological guards (`NoEscape`, `GuardPush`, `VocabStep`,
 `NonRetroactiveCone`, and operational `ocapNoPullProcess` discipline from a `DynWellFormed`,
 allocated, untainted `anchor` — with **zero** `AirGapCut` assumption on `st₂.writeCfg`), a single
@@ -525,7 +525,7 @@ allocated, untainted `anchor` — with **zero** `AirGapCut` assumption on `st₂
 
 **Honesty note (`DE-30`):** this theorem proves *conditional* survival given the guards; it does
 not prove that any external system satisfies them or discovers unmodeled mistakes (`验 ⊭`, `独 ⊭`). -/
-theorem openRevisionPreservesContestability
+theorem openRevisionPreserves
     {S₁ : Type u₁} {S₂ : Type u₂} {A : Type w}
     {O₁ : Type v₁} {O₂ : Type v₂}
     {V : Type uV} {ValW : Type uW} {Sym : Type uS} {ValD : Type uD}
@@ -904,7 +904,7 @@ theorem openRevisionBoolUnfoldingWitness :
           noPrimRebind := fun _ _ _ => rfl } }
   exact ⟨r, ⟨g⟩⟩
 
-/-! ## 6. Four Minimal Dropped-Premise Sharpness Countermodels -/
+/-! ## 6. Countermodels: Dropping One Premise at a Time -/
 
 private theorem g1Val1SatOnCone :
     SatisfiesDefSpecOn g1Spec (DepCone g1Graph.toDefGraph g1Query) g1Val1 := by

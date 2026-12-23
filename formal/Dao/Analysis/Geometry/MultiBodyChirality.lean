@@ -1,15 +1,17 @@
 import Dao.Core.Structure.SymmetryComposition
-import Dao.Analysis.Geometry.ComplexNecessity
+import Dao.Analysis.Geometry.RealComplexTomography
 import Dao.Analysis.Geometry.RenouNetwork
-import Dao.Analysis.Geometry.ComplexGenesisBridge
+import Dao.Analysis.Geometry.QuadraticToRebitBridge
 import Dao.Analysis.Geometry.ContactEcho
 
 /-!
-# Multi-Body Real Chirality, Odd-Cycle Frustration & Two-Way Exit (`Dao.Analysis.Geometry.MultiBodyChirality`)
+# Real Chirality of Several Rebits, Odd-Cycle Frustration & Shared Ancillas
+
+(`Dao.Analysis.Geometry.MultiBodyChirality`)
 
 Proof-term-linked Rank-1 extension connecting `Dao.Core.Structure.SymmetryComposition`,
-`Dao.Core.Structure.HorizonAtlas`, `Dao.Analysis.Geometry.ComplexNecessity`,
-`Dao.Analysis.Geometry.ComplexGenesisBridge`, `Dao.Analysis.Geometry.RenouNetwork`, and
+`Dao.Core.Structure.HorizonAtlas`, `Dao.Analysis.Geometry.RealComplexTomography`,
+`Dao.Analysis.Geometry.QuadraticToRebitBridge`, `Dao.Analysis.Geometry.RenouNetwork`, and
 `Dao.Analysis.Geometry.ContactEcho`.
 
 ## Main Results
@@ -49,22 +51,22 @@ Proof-term-linked Rank-1 extension connecting `Dao.Core.Structure.SymmetryCompos
      (`nRebitSectorsProductBlind`), global separation (`nRebitSectorsGloballySeparated`), and
      sector cardinality `2 ^ n`.
 
-4. **§4 Rank-1 Two-Way Exit Theorem (Shared `i` vs Shared-Rebit Ancilla):**
+4. **§4 Shared `i`, Shared-Rebit Ancilla, and Independent Sources:**
    - `sharedAncillaReproducesBipartiteComplex`: exact real reproduction of bipartite complex
      product observables and unitaries using a shared `Fin 2` ancilla.
    - `sharedAncillaCouplesBothSubsystems`:
      both subsystems' imaginary scalings map to the same `realRotGen` on the shared ancilla,
      contrasting with `RenouNetwork.renouComplexStrictlyBeatsEveryRealNetwork` when independent
      sources forbid cross-source ancilla sharing.
-   - `rank1TwoWayExitSynthesis`: combines Exit A (`complexSharedICollapsesRelativeChirality`),
-     Exit B (shared-rebit ancilla), and the Renou independent-source separation.
+   - `sharedIAncillaAndSourceFacts`: states side by side `complexSharedICollapsesRelativeChirality`,
+     the shared-rebit ancilla, and the Renou independent-source separation.
 
 5. **§5 Proof-Term Specializations into `SymmetryComposition`:**
-   - `rebitTransposeInstantiatesMotherLaw`: packages `ℤ₂` matrix transpose on `M₂(ℝ)` as a
+   - `oneSidedTransposeHiddenFromSymmetricParts`: packages `ℤ₂` matrix transpose on `M₂(ℝ)` as a
      `CarrierGroupSys` with symmetric-part invariant observation and invokes
      `SymmetryComposition.pairLocalBlindToRelativeSymmetry` on `realBlindStatePlus` vs
      `realBlindStateMinus`.
-   - `contactEchoInstantiatesMotherLaw`: packages `ℤ₂` flip on `Bool` and `FinDist Bool`
+   - `contactEchoFlipFacts`: packages `ℤ₂` flip on `Bool` and `FinDist Bool`
      (preserving `ContactEcho.bath`), relates `ContactEcho.first true` / `first false` via the
      async flip `(true, false)`, and re-exports `accounting` (marginals only), `recovered`, `erased`, `echoSplit`;
      note `symmetrizedBoolDist` is identically `fun _ => 1 / 2` (vacuous readout equality).
@@ -93,9 +95,9 @@ open Dao.Core.Structure.SymmetryComposition
 open Dao.Analysis.Probability.Divergences
 open Dao.Analysis.Probability.Coding
 open Dao.Analysis.Geometry.QuantumRelativeEntropy
-open Dao.Analysis.Geometry.ComplexNecessity
+open Dao.Analysis.Geometry.RealComplexTomography
 open Dao.Analysis.Geometry.RenouNetwork
-open Dao.Analysis.Geometry.ComplexGenesisBridge
+open Dao.Analysis.Geometry.QuadraticToRebitBridge
 open Dao.Analysis.Geometry.ContactEcho
 
 noncomputable section
@@ -1093,9 +1095,9 @@ theorem threeRebitFrustrationInstantiatesHolonomy :
         Dao.Core.Structure.GroupFactorization.boolXorGroup,
         boolXor, h0, h1, h2]
 
-/-! ## §4. Rank-1 Two-Way Exit Theorem (Shared `i` vs Shared-Rebit Ancilla) -/
+/-! ## §4. Shared `i`, Shared-Rebit Ancilla, and Independent Sources -/
 
-/-- **§4a (Exit B — Shared Ancilla Simulation):** bipartite complex product observables and
+/-- **§4a (Shared Ancilla Simulation):** bipartite complex product observables and
 product unitaries are reproduced identically in real matrix mechanics when both subsystems share
 a single `Fin 2` ancilla via `realifyMat`. -/
 theorem sharedAncillaReproducesBipartiteComplex
@@ -1151,15 +1153,16 @@ theorem sharedAncillaCouplesBothSubsystems :
     simp [realifyMat] at h00
   exact ⟨hEq, hEntry, hSq, hNe⟩
 
-/-- **§4c (Flagship Rank-1 Two-Way Exit Synthesis):**
-1. Exit A (shared global `i`): `(i I) ⊗ₖ (i I) = -I` collapses relative chirality and restores
-   local tomography (`complexLocalTomographyHolds`).
-2. Exit B (shared real `Fin 2` ancilla): `realifyMat` reproduces every bipartite complex
-   product experiment exactly, while coupling both subsystems to the same `realRotGen` block.
-3. Independent-source contrast: when independent sources forbid cross-source ancilla sharing,
-   complex networks strictly outperform every finite-dimensional real network
+/-- **§4c (Three facts side by side):**
+1. Shared global `i`: `(i I) ⊗ₖ (i I) = -I`, so relative chirality is only a global sign.
+   Complex local tomography is a separate theorem, `complexLocalTomographyHolds`.
+2. Shared real `Fin 2` ancilla: `realifyMat` reproduces every bipartite complex
+   product experiment exactly. For `1 × 1` matrices, `i` on the left and `i` on the right become the
+   same real matrix.
+3. Independent-source contrast: one complex network scores strictly higher than every
+   finite-dimensional real network in the model with independent sources
    (`RenouNetwork.renouComplexStrictlyBeatsEveryRealNetwork`). -/
-theorem rank1TwoWayExitSynthesis :
+theorem sharedIAncillaAndSourceFacts :
     ((Complex.I • (1 : Matrix (Fin 2) (Fin 2) ℂ)) ⊗ₖ
       (Complex.I • (1 : Matrix (Fin 2) (Fin 2) ℂ))) =
       -(1 : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ) ∧
@@ -1208,11 +1211,12 @@ theorem rebitTransposeLocalObsInv : LocalObsInv rebitTransposeSys rebitTranspose
   · rfl
   · simp [rebitTransposeSys, rebitTransposeObs, Matrix.transpose_transpose, add_comm]
 
-/-- **§5a (Track 1 → `SymmetryComposition`):** two-rebit relative chirality blindness between
-`realBlindStatePlus` and `realBlindStateMinus` instantiates
-`SymmetryComposition.pairLocalBlindToRelativeSymmetry` directly via the asynchronous `ℤ₂` flip
-`(true, false)` on `(realRotGen, realRotGen)`. -/
-theorem rebitTransposeInstantiatesMotherLaw :
+/-- **§5a (Transpose on One Side Is Hidden From Symmetric Parts):** transposing the first member of
+`(realRotGen, realRotGen)` leaves both symmetric parts unchanged, but changes the state built from
+the pair from `realBlindStatePlus` to `realBlindStateMinus`. So no test on the two symmetric parts
+decides whether the trace against `realSigmaYTensorSigmaY` is `1`. The equal readings come from
+`SymmetryComposition.pairLocalBlindToRelativeSymmetry`; this is one use of that theorem. -/
+theorem oneSidedTransposeHiddenFromSymmetricParts :
     let pairPlus : Matrix (Fin 2) (Fin 2) ℝ × Matrix (Fin 2) (Fin 2) ℝ :=
       (realRotGen, realRotGen)
     let pairMinus : Matrix (Fin 2) (Fin 2) ℝ × Matrix (Fin 2) (Fin 2) ℝ :=
@@ -1297,13 +1301,13 @@ theorem finDistFlipLocalObsInv : LocalObsInv finDistFlipSys symmetrizedBoolDist 
   cases g <;> cases b <;>
     simp [finDistFlipSys, symmetrizedBoolDist, pushMap, boolXor] <;> ring
 
-/-- **§5b (Track 2 → `SymmetryComposition`):** Relates `ContactEcho.first true` and `first false`
+/-- **§5b (Flip facts for `ContactEcho`):** Relates `ContactEcho.first true` and `first false`
 via the asynchronous `ℤ₂` flip `(true, false)` on `(diracDist false, bath)`, shows `bath` is a
 `finDistFlipSys` fixed point, and re-exports `accounting` (marginals only), `recovered`, `erased`,
 and `echoSplit`. **Vacuity caveat:** `symmetrizedBoolDist d b = (d.w b + d.w (!b)) / 2 = 1 / 2`
 identically (by `d.sumEqOne`), so the `LocalObsInv` and final `pairLocalBlindToRelativeSymmetry`
 equality conjuncts hold vacuously for a constant readout rather than from `ContactEcho.report`. -/
-theorem contactEchoInstantiatesMotherLaw :
+theorem contactEchoFlipFacts :
     LocalObsInv finDistFlipSys symmetrizedBoolDist ∧
     (∀ g : Bool, finDistFlipSys.act g bath = bath) ∧
     (prodDist (diracDist true) bath =

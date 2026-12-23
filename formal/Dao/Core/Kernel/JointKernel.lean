@@ -9,7 +9,7 @@ For a process `P`, a window `q : S → O` and a guard `G`, this module places fo
 states, `JointKernel P q G ⊆ ViabilityKernel P (KnowsAlways P q G) ⊆ KnowsAlways P q G ⊆
 ViabilityKernel P G`: the largest part of the guard closed under the steps and under the fibres of
 the window, the states whose reader knows persistence at every reachable moment, the states whose
-reader knows it now, and the states that persist. Each is the existing `Persistence.BestSound`
+reader knows it now, and the states that persist. Each is the existing `Fixpoint.BestSound`
 (`Gfp` of `guardBoxOp`) at the step relation, at the fibre relation, at their composites or at
 their union. It gives the exact condition under which the invariance kernel of every guard on
 readings is closed under the fibres (`ReachLift`), the exact condition under which `KnowsAlways`

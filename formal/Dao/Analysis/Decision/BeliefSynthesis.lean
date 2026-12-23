@@ -10,8 +10,13 @@ import Mathlib.Tactic
 # Partial-Observation Belief Synthesis (`Dao.Analysis.Decision.BeliefSynthesis`)
 
 Proved inside this model:
-- `ObsTransitionSystem`, anti-deadlock admissibility, and belief-state viability synthesis refining
-  `Dao.Core.Kernel.Fixpoint.kernelIffGfp`.
+**Main theorem.** `winningBeliefIffSafePolicy`: the transition system, the observation map and the
+guard are given. A set `B₀` of possible starting states lies in the greatest fixed point
+`WinningBelief G` iff some policy that chooses from the observation history alone keeps every
+compatible run inside the guard and never stuck.
+
+- `memFinWinningBeliefIff`: for finite types, a finite iteration computes the same sets.
+- `finiteExecSynthesis`: for finite types, a winning start gives an executable policy.
 
 External assumptions & scope (DE-30):
 - Split from the former `Synthesis.lean` (§5).
@@ -459,7 +464,7 @@ theorem winningBeliefIffJointKernel {X : Type u} {Act : Type v} {Obs : Type w}
 
 /-- **Bridge (`winningBeliefIffKnowsAlways`):**
 `B₀ ∈ WinningBelief G` iff there exists an observation-history policy `π` placing every
-initial belief state in `Core.JointKernel.KnowsAlways` through the history window. -/
+initial belief state in `Kernel.JointKernel.KnowsAlways` through the history window. -/
 theorem winningBeliefIffKnowsAlways {X : Type u} {Act : Type v} {Obs : Type w}
     (G : ObsTransitionSystem X Act Obs) (B₀ : Set X) :
     B₀ ∈ WinningBelief G ↔
@@ -483,7 +488,7 @@ theorem winningBeliefIffKnowsAlways {X : Type u} {Act : Type v} {Obs : Type w}
     exact ⟨hg, s'.1.2, hstep⟩
 
 /-- Every winning belief `B₀ ∈ WinningBelief G` yields a policy `π` where all four levels of
-`Core.JointKernel.fourLevels` hold at every `x₀ ∈ B₀`, `ViabilityKernel` is fiber-closed
+`Kernel.JointKernel.fourLevels` hold at every `x₀ ∈ B₀`, `ViabilityKernel` is fiber-closed
 (`jointKernelExactIff`), the observed-process kernel (`jointKernelIffObservedKernel`) holds for
 observable history invariants, and `closedLoopProcess G π` is viable (`ViabilityKernel`). -/
 theorem winningBeliefJointKernelBridge {X : Type u} {Act : Type v} {Obs : Type w}

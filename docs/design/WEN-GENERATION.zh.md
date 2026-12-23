@@ -63,7 +63,7 @@ fⁿ(x) = h(n) = h(D(数,s,0)) = D(X,f,h(0)) = D(X,f,x)。
 | 每个数都能生成一种合格的用法 | [展步守步](../../wen/examples/iteration.wenz#L28) |
 | 展开再取数不变，任何表示都给出同一个数 | [展后取回、步数唯一](../../wen/examples/iteration.wenz#L45) |
 
-等号管到任意输入处的结果。两份源文、两条证明、两次执行花费可以各不相同。`守步` 是显式前提，未从 `步式` 的类型自动推得。原生证明用到了[已有的数、归纳与等式](../../wen/wen-native/00_c0_bootstrap.wenz#L190)。这里给出「数恰能表示哪一族作用」，没有从空无发明自然数。与仓库[数的研究](number-from-li/README.zh.md)对读，那里从[初始展开](../../formal/Dao/Core/Number/NumberGenesis.lean#L396)给出往各处读的唯一折叠，这里反向问一族在各处相容的用法能读回什么。
+等号管到任意输入处的结果。两份源文、两条证明、两次执行花费可以各不相同。`守步` 是显式前提，未从 `步式` 的类型自动推得。原生证明用到了[已有的数、归纳与等式](../../wen/wen-native/00_c0_bootstrap.wenz#L190)。这里给出「数恰能表示哪一族作用」，没有从空无发明自然数。与仓库[数的研究](number-from-li/README.zh.md)对读，那里从[初始展开](../../formal/Dao/Core/Number/NumberGenesis.lean#L399)给出往各处读的唯一折叠，这里反向问一族在各处相容的用法能读回什么。
 
 ### 如果只给所有有限世界呢？〔纸面反例〕
 
@@ -305,7 +305,7 @@ F([x]) = F(L_x([空串])) = L_x(F([空串])) = [xw]。
 - 省独立规定。一个「守步还原」覆盖所有合格的起点、动作和换境。新来的实例能否沿用旧证，取决于能否交出对应的保步根据。这种节省有时比少写几个字更大。
 - 省需要区分的情形。只记刚好够答的东西，能减少后续推演要处理的分支。一旦新问题把它分开，回到原记录重新划分。
 
-若只关心书写代价，定义一次花 `d`，每次展开要 `l`，改为引用花 `r`，另有全部换境和核对代价 `a`，用 `q` 次要满足 `q(l−r) > d+a` 才真节省。字未必越少越好。一个人省掉的说明若转成十个读者的猜测，就得把读者一边也算进去。意思这一边不会因起名而变，前提是读者守着那条定义（[`namingKeepsMeaning`](../../formal/Dao/Core/Structure/Vocabulary.lean#L146)）。[原有宏展开证明](../../formal/Dao/Core/Communication/OperatorGenesis.lean#L212)给出重复宏与原串的最终状态一致。[另一条证明](../../formal/Dao/Core/WenSemantics/RehearsalAndMing.lean#L542)说明给定逐步相容时整段也相容。这几条都未替此处选择代价和观察者。
+若只关心书写代价，定义一次花 `d`，每次展开要 `l`，改为引用花 `r`，另有全部换境和核对代价 `a`，用 `q` 次要满足 `q(l−r) > d+a` 才真节省。字未必越少越好。一个人省掉的说明若转成十个读者的猜测，就得把读者一边也算进去。意思这一边不会因起名而变，前提是读者守着那条定义（[`namingKeepsMeaning`](../../formal/Dao/Core/Structure/Vocabulary.lean#L146)）。[原有宏展开证明](../../formal/Dao/Core/Communication/OperatorGenesis.lean#L219)给出重复宏与原串的最终状态一致。[另一条证明](../../formal/Dao/Core/WenSemantics/RehearsalAndMing.lean#L548)说明给定逐步相容时整段也相容。这几条都未替此处选择代价和观察者。
 
 ### 生长的三种来源
 

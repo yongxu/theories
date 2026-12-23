@@ -8,36 +8,41 @@ import Dao.Core.Models.LandedCatch
 set_option genInjectivity false
 
 /-!
-# Shengsheng Dynamics (`Dao.Alignment.Theory.VortexAndRepair`, 生生之界·下半部动态引擎)
+# Spreading loss, repair that holds, and when to stop (`Dao.Alignment.Theory.VortexAndRepair`)
 
 Strict zero-axiom (`#[]` axioms on EVERY declaration including zero `.injEq` `propext` leaks;
 `Init` + `Dao.Core.*` ONLY) formalization of Half II of
 `docs/design/shengsheng-boundary/CORE-ARCHITECTURE.zh.md`:
 
-1. **Engine A — Causal Vortex Formation from Unlocked Start (`L_0 = ∅`):**
+1. **Engine A — Which channels end in loss, on a given graph:**
+   The edges and the growth rules (monotone, caused, progressing under pressure) are given.
+   What follows is which channels pass their ceiling.
    Reuses `Dao.Core.Kernel.Observation.WriteGraph`, `WriteReach`, `WriteClosure`, `AirGapCut`, and
    `airgapCutPreservesExternalPassthrough` to prove:
    - `eventualLossIffWriteClosure`: `(∃ t, C j < x j t) ↔ WriteClosure E (D ∪ L_0) j`
    - `allChannelsLostIffWriteClosure`: finite-channel simultaneous loss equivalence
-   - `matchedFeedbackCutVortexIff`: matched counterfactual separating benign feedback-free dynamics
-     from self-reinforcing vortex capture (`∃ j, WriteClosure E D j ∧ ¬ D j`)
+   - `matchedFeedbackCutVortexIff`: with every edge removed, only the
+     channels under direct pressure are lost. Some channel is lost only because of the edges iff
+     `∃ j, WriteClosure E D j ∧ ¬ D j`. No cycle is required.
    - `durableSurvivalIffAirGapCut`: constructive durable-survival dual
      `(∀ t, x j t ≤ C j) ↔ Nonempty (AirGapCut E (D ∪ L_0) j)`
-   - `twoChannelUnlockedVortexWitness`: concrete unlocked (`L_0 = ∅`) vortex witness.
+   - `twoChannelOneEdgeLossWitness`: an example with two channels, one edge and no cycle.
 
-2. **Guard / Calibration Vortex Symmetry Witness:**
+2. **A guard whose four steps form a given loop:**
    - `GuardVortexNode`, `guardVortexGraph`, `guardVortexBurden`: explicit 4-step causal loop
      (`adverseClassification → contestationErosion → counterEvidenceBarrier → escalationUnchecked →
-     adverseClassification`) starting strictly unlocked (`L_0 = ∅`), proving exact symmetry with
-     Engine A (`guardVortexSymmetryWitness`, `guardVortexFourStepLoop`), necessity of the 4th
-     return edge (`guardFourthEdgeNecessary`), matched single-edge-cut calibrated control with
+     adverseClassification`) starting strictly unlocked (`L_0 = ∅`). The loop is written
+     down, and Engine A is applied to it (`guardLoopLossWitness`,
+     `guardVortexFourStepLoop`). The 4th return edge makes the first burden larger from step 5 on
+     (`guardFourthEdgeAddsGrowth`); it is not shown to be needed for loss. Also a matched control
+     with one edge cut and an
      `AirGapCut` (`guardCalibratedControlWitness`), and the no-dissent firewall
      (`guardZeroDissentCannotCertify`, `guardZeroDissentConcreteWitness`).
 
 3. **Engine B — Fallible Voluntary Lighthouse & Costly Durable Repair `B_n(X)`:**
    - `SafeNext` (with seriality `∃ Y, Next X a Y`), `VoluntaryRepairIn` (`B_n(X)`), monotonicity,
-     floor preservation, and counterfactual zero-penalty refusal (`ZeroPenaltyRefusal`,
-     `concreteZeroPenaltyRefusal`).
+     floor preservation, and a model in which refusing costs nothing by definition
+     (`ZeroPenaltyRefusal`, `concreteZeroPenaltyRefusal`).
    - `reservesRefutesMandatoryHysteresis`: explicit formal refutation witness against mandatory
      hysteresis on `0/1/2` reserves.
    - `smallLakeCloseRefutesPerStepNonDegrading`: explicit formal refutation witness against per-step
@@ -45,9 +50,11 @@ Strict zero-axiom (`#[]` axioms on EVERY declaration including zero `.injEq` `pr
    - `mooredSafeWithoutCapabilityWidening`: separates safety-by-shutoff (`moored`) from genuine
      capability widening (`CapabilityWidening`).
    - `durableRepairPreventsRecapture`, `stateOnlyResetGetsRecaptured`,
-     `voluntaryRepairReachesDurableGoal`, and `voluntaryRepairPreservesCapability`: derives
-     durable recapture prevention directly from `VoluntaryRepairIn` + `AirGapCut` (zero assumed
-     conclusion), contrasted with temporary state-only reset (recaptured).
+     `voluntaryRepairReachesDurableGoal`, and `voluntaryRepairKeepsFloorReachesCut`: if
+     the repair goal is an `AirGapCut`, voluntary repair reaches, within the given number of steps,
+     a state whose channel never passes its ceiling. The cut is given as the goal and is equivalent
+     to that survival (`durableSurvivalIffAirGapCut`). A reset that leaves the edges and the
+     pressure in place is recaptured.
 
 4. **Engine C — Fair Matched Stopping (`uniformStoppingIff`), Conservation Separation & Robustness Price:**
    - `uniformStoppingIff`: `(∃ π k, ∀ w, StopsAt h π w (k w) ∧ ℓ w ≤ k w ∧ k w ≤ r w) ↔
@@ -169,7 +176,7 @@ theorem eqMenuLogTrueIff :
       rw [hx, hxs]
       rfl
 
-/-! ## 1. Engine A: Causal Vortex Formation from Unlocked Start (`L_0 = ∅`) & `AirGapCut` Dual -/
+/-! ## 1. Engine A: Loss on a Given Graph & the `AirGapCut` Dual -/
 
 section CausalVortex
 
@@ -275,7 +282,7 @@ private theorem lossAtImpliesWriteClosure {J : Type u} (sys : BurdenDynamics J) 
         writeClosureClosed sys.edge (SeedPressure sys) i
           (lossAtImpliesWriteClosure sys t i hLostI) j hEdge
 
-/-- **Causal Vortex Formation Theorem (`eventualLossIffWriteClosure`, `#[]` axioms):**
+/-- **Which channels are eventually lost on a given graph (`eventualLossIffWriteClosure`):**
 under monotone accumulation, causal attribution, and persistent-pressure progress, channel `j`
 eventually breaches its sustainable ceiling `C j < x j t` **if and only if** `j` lies in
 `Dao.Core.Kernel.Observation.WriteClosure E (D ∪ L_0)`. -/
@@ -381,11 +388,10 @@ theorem durableSurvivalIffNotWriteClosure {J : Type u} (sys : BurdenDynamics J) 
      | .inr hLe => hLe
      | .inl hLost => False.elim (hNotCl ((eventualLossIffWriteClosure sys j).mp ⟨t, hLost⟩))⟩
 
-/-- **Matched Feedback-Cut Vortex Criterion (`matchedFeedbackCutVortexIff`, `#[]` axioms):**
-comparing an unlocked-start system `sys` against a matched counterfactual `cutSys` holding the same
-initial state (`UnlockedStart`), ceilings, and direct pressure `D` with feedback edges severed
-(`∀ a b, ¬ cutSys.edge.edge a b`), extra feedback-induced capture occurs iff
-`∃ j, WriteClosure sys.edge sys.direct j ∧ ¬ sys.direct j`. -/
+/-- **Loss with and without the edges (`matchedFeedbackCutVortexIff`):**
+let `sys` and `cutSys` both start with no channel above its ceiling and have the same direct
+pressure, and let `cutSys` have no edges. Some channel is lost in `sys` and not in `cutSys` iff
+`∃ j, WriteClosure sys.edge sys.direct j ∧ ¬ sys.direct j`. No cycle is required. -/
 theorem matchedFeedbackCutVortexIff {J : Type u}
     (sys cutSys : BurdenDynamics J)
     (hUnlSys : UnlockedStart sys) (hUnlCut : UnlockedStart cutSys)
@@ -492,7 +498,7 @@ def twoChanCutDynamics : BurdenDynamics Bool where
         rcases hEdge with ⟨_, _, hF⟩
         exact False.elim hF
 
-theorem twoChannelUnlockedVortexWitness :
+theorem twoChannelOneEdgeLossWitness :
     UnlockedStart twoChanDynamics ∧
     UnlockedStart twoChanCutDynamics ∧
     (twoChanDynamics.ceiling true < twoChanDynamics.burden true 2) ∧
@@ -513,7 +519,7 @@ theorem twoChannelUnlockedVortexWitness :
 
 end CausalVortex
 
-/-! ## 2. Guard / Calibration Vortex Symmetry Witness (4-Step Causal Loop) -/
+/-! ## 2. A Guard Whose Four Steps Form a Given Loop -/
 
 section GuardVortex
 
@@ -766,11 +772,12 @@ theorem guardVortexFourStepLoop :
     .more e12 (.more e23 (.more e34 (.one e41)))
   exact ⟨r11, r12, r13, r14⟩
 
-/-- **Guard/Calibration Vortex Symmetry Theorem (`guardVortexSymmetryWitness`):**
-starting strictly unlocked (`L_0 = ∅`), the uncalibrated 4-step guard dynamics satisfies the exact
-Engine A `WriteClosure` characterization on every node, captures all 3 downstream nodes despite
-`¬ guardVortexDirect`, and breaches all 4 nodes by `t = 4`. -/
-theorem guardVortexSymmetryWitness :
+/-- **Loss in the four-step guard loop (`guardLoopLossWitness`):**
+no node starts above its ceiling. A node passes its ceiling at some time iff it is in the
+`WriteClosure` of the direct pressure. The three later nodes are in that closure, though none is
+under direct pressure, and `escalationUnchecked` has passed its ceiling `0` at step 4. For the other
+nodes no time is stated here. The loop is written into the graph; no symmetry is proved. -/
+theorem guardLoopLossWitness :
     UnlockedStart guardVortexDynamics ∧
     (∀ n : GuardVortexNode,
       (∃ t, guardVortexDynamics.ceiling n < guardVortexDynamics.burden n t) ↔
@@ -923,7 +930,7 @@ private theorem guardFourthEdgeStrictFrom5 :
         (if Nat.blt 0 (guardVortexBurden .escalationUnchecked (k + 5)) then 1 else 0)
     exact Nat.lt_of_lt_of_le (Nat.add_lt_add_right ih 1) (Nat.le_add_right _ _)
 
-theorem guardFourthEdgeNecessary :
+theorem guardFourthEdgeAddsGrowth :
     UnlockedStart guardNoReturnDynamics ∧
     guardNoReturnDynamics.burden .adverseClassification 5 = 5 ∧
     guardVortexDynamics.burden .adverseClassification 5 = 6 ∧
@@ -1066,10 +1073,10 @@ theorem guardCalibratedControlWitness :
           · exact False.elim (by cases h1)
     }⟩
 
-/-- No-dissent firewall (`guardZeroDissentCannotCertify`): when `WriteClosure` captures
-`counterEvidenceBarrier`, two guard instances (one genuinely calibrated, one miscalibrated) can
-produce identical `WriteClosure` readouts (zero observed dissent), refuting any `WriteClosure`-closed
-certificate of guard correctness via `Dao.Core.Kernel.Observation.noCutImpliesSelfRefitClosureWall`. -/
+/-- No-dissent firewall (`guardZeroDissentCannotCertify`): suppose a correct
+guard and an incorrect one give the same readings on every node of `WriteClosure` (a premise).
+Then no certificate that depends only on those readings is both sound and complete for guard
+correctness. This follows from `Dao.Core.Kernel.Observation.noCutImpliesSelfRefitClosureWall`. -/
 theorem guardZeroDissentCannotCertify
     {S : Type u} (readNode : S → GuardVortexNode → Nat) (GuardCorrect : S → Prop)
     {sGood sBad : S}
@@ -1456,7 +1463,7 @@ theorem durableRepairPreventsRecapture {J : Type u} (repairedSys : BurdenDynamic
    (durableSurvivalIffAirGapCut repairedSys j).mpr ⟨hCut⟩⟩
 
 /-- State of the costly durable-repair witness on 2 channels (`false` = primary, `true` = secondary):
-- `unrepaired`: captured vortex (`twoChanDynamics`, budget `2`)
+- `unrepaired`: channel `true` is lost through the one edge (`twoChanDynamics`, budget `2`)
 - `tempReset`: state-only reset (`twoChanDynamics` from `0`, budget `1`, still recaptured)
 - `durableCut`: costly repair (`budget = 1`, `AirGapCut` severs `false → true`, never recaptured). -/
 inductive RepairMode : Type
@@ -1566,16 +1573,16 @@ theorem voluntaryRepairReachesDurableGoal
       exact ⟨k + 1, Z, Nat.succ_le_succ hLe, .step a hV hEn hVol hNextXY hChain,
         hVZ, hCutZ, hNoCl, hSurv⟩
 
-/-- **General + Concrete Voluntary Durable Repair Theorem (`voluntaryRepairPreservesCapability`):**
-1. **General principle (zero assumed conclusions):** any `VoluntaryRepairIn` state targeting an
+/-- **General + Concrete Voluntary Durable Repair Theorem (`voluntaryRepairKeepsFloorReachesCut`):**
+1. **General principle (the cut is given as the goal):** any `VoluntaryRepairIn` state targeting an
    `AirGapCut` durable-repair goal yields a `VoluntaryReach` chain of length `k ≤ n` to a state `Z`
    preserving hard floor `V`, holding an `AirGapCut`, breaking `WriteClosure`, and surviving forever.
-2. **Concrete costly durable repair witness:** starting from the captured 2-channel vortex
+2. **Concrete costly durable repair witness:** starting from the 2-channel system with one edge
    `{ mode := .unrepaired, budget := 2 }`, spending `1` budget unit via `.doDurableCut` satisfies
    `VoluntaryRepairIn` (`B_1`), preserves `1 ≤ budget`, establishes an `AirGapCut` on channel `true`,
    breaks `WriteClosure`, and keeps `burden true t ≤ 0` forever — in strict contrast with
    `.doReset` (`.tempReset`), which has the same cost (`1`) yet gets recaptured at `t = 2`. -/
-theorem voluntaryRepairPreservesCapability
+theorem voluntaryRepairKeepsFloorReachesCut
     {State : Type u} {Act : Type v} {J : Type w}
     (V : State → Prop) (sysOf : State → BurdenDynamics J) (j : J)
     (CommonEnabled : State → Act → Prop) (Next : State → Act → State → Prop)
@@ -2074,8 +2081,8 @@ def fisheryFineHist (w : Bool) (n : Nat) : MenuLog :=
 
 def fisherySlack (B k : Nat) : Nat := (B - 3) - k
 
-/-- In `LandedCatch`, `SafeYield` enforces the exact conservation balance `k + s = B - 3`
-between landed catch `k` and post-mooring reserve slack `s = brood_moored - 2`. -/
+/-- `SafeYield` gives `k ≤ B - 3`. The slack is defined as `(B - 3) - k`, so the landed catch `k`
+and the slack add up to `B - 3`. -/
 theorem landedCatchConservationLaw {H B k : Nat} {ask : Nat → Bool}
     (hSafe : SafeYield H B ask k) :
     k + fisherySlack B k = B - 3 :=

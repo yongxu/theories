@@ -14,12 +14,15 @@ import Mathlib.Data.Fin.VecNotation
 import Mathlib.Tactic
 
 /-!
-# Compression, Quotient Reorganization, Metastability & Grokking (`Dao.Learning.Neural.CompressionAndGrokking`)
+# Weight Decay, Parity Walls & Metastability (`Dao.Learning.Neural.CompressionAndGrokking`)
 
 Proved inside this model:
-- Three-phase decoupled weight-decay reorganization (`threePhaseQuotientReorganization`), `k`-XOR
-  zero linear correlation wall (`kXorZeroLinearGradientWall`), discrete metastability and leap-1
-  staircase (`bimodalSeparatrixAndLeapKStaircase`), signed cancellation vs stripping.
+- Weight decay with given gradients (`weightDecayThreeFactsGivenQuotient`,
+  `decayStripsUnusedKeepsMargin`): weights with zero gradient decay to zero, and a
+  component whose gradient stays at least `qMin` keeps its margin `qMin / lam`. No theorem
+  shows one run that first memorizes and later generalizes.
+- `k`-XOR zero linear correlation wall (`kXorZeroLinearGradientWall`), and discrete metastability, a
+  separatrix and leap-1 correlations (`bimodalSeparatrixAndLeapKStaircase`).
 - Absorbed `QuarticFlatness` (`quarticLoss`, `lossFlatnessObs`, `predictionReadoutEq`,
   `quarticFlatnessFiberSplitWall`) and `oodFlatnessFiberSplitWall`.
 - Finite-horizon separatrix prefix split `weightDecaySeparatrixPrefixSplit` (`验 ⊭`) and flatness
@@ -44,7 +47,7 @@ open Dao.Analysis.Probability.Divergences
 open Dao.Analysis.Dynamics.ContractionAndTracking
 open Dao.Analysis.Dynamics.MetastabilityAndFlux
 
-/-! ## 1. Decoupled Weight-Decay Dynamics & Three-Phase Quotient Reorganization -/
+/-! ## 1. Decoupled Weight-Decay Dynamics: Frozen, Decaying and Anchored Weights -/
 
 /-- Decoupled weight-decay step on `Fin d → ℝ`: `w_{t+1} = (1 - η * lam) • w + η • g`. -/
 def wdStep {d : ℕ} (η lam : ℝ) (w g : Fin d → ℝ) : Fin d → ℝ :=
@@ -93,19 +96,21 @@ theorem vecSqNormSmul {d : ℕ} (c : ℝ) (u : Fin d → ℝ) :
       = ∑ i : Fin d, c ^ 2 * (u i * u i) := Finset.sum_congr rfl fun i _ => by ring
     _ = c ^ 2 * ∑ i : Fin d, u i * u i := (Finset.mul_sum _ _ _).symm
 
-/-- **Three-Phase Quotient Reorganization (`threePhaseQuotientReorganization`):**
-1. **Phase I (Zero-WD Memorization Persistence & Quotient FiberSplit):** with `lam = 0` and
-   vanishing memorization residual gradient, `wdTraj η 0 wMem0 (fun _ => 0) t = wMem0` for all `t`;
-   meanwhile, any predictor matching only training observations exhibits `FiberSplit` on a distinct
-   symmetry-equivalent pair `(x₁, x₂)` where `q x₁ = q x₂` yet memorization disagrees.
-2. **Phase II (Variance/Rank Compression & Viability-Kernel Retention):** under `0 < η`, `0 < lam`,
-   `η * lam < 1`, any unanchored spurious block with zero gradient decays geometrically
+/-- **Three separate facts about weight decay and a given quotient
+(`weightDecayThreeFactsGivenQuotient`).** The facts concern different weight vectors and are not
+stages of one run. The split of `memPred` and the gradient bound `hg` are premises.
+1. **Zero decay (`lam = 0`) and zero gradient:** `wdTraj η 0 wMem0 (fun _ => 0) t = wMem0` for all
+   `t`. Apart from this, `memPred` splits a fiber of `q` by the premise `hSplitMem`, so it is not
+   `Closed` on the fibers. That a predictor fitted only to training data is of this kind is not
+   shown.
+2. **Positive decay, two weight vectors:** under `0 < η`, `0 < lam`, `η * lam < 1`, a vector with
+   zero gradient decays geometrically
    (`vecSqNorm (wdTraj η lam wSpur0 (fun _ => 0) t) = (1 - η * lam) ^ (2 * t) * vecSqNorm wSpur0 → 0`),
-   while any symmetry-anchored trajectory (`qMin ≤ vecDot u_q (g_sym t)`, `qMin / lam ≤ vecDot u_q wSym0`)
-   remains permanently inside the margin viability kernel `Dao.Core.Kernel.Fixpoint.ViabilityKernel`.
-3. **Phase III (Quotient Exactness `Closed`):** every predictor `x ↦ dec (q x)` factoring through
-   quotient `q : X → Q` is strictly `Closed (fun x y => q x = q y)` and immune to `FiberSplit`. -/
-theorem threePhaseQuotientReorganization {d : ℕ}
+   while a vector that starts with `qMin / lam ≤ vecDot u_q wSym0` and always has a gradient with
+   `qMin ≤ vecDot u_q (gSym t)` keeps the first bound at every step (`Fixpoint.ViabilityKernel`).
+3. **Predictors through `q`:** every predictor `x ↦ dec (q x)` is
+   `Closed (fun x y => q x = q y)` and has no `FiberSplit` over `q`. -/
+theorem weightDecayThreeFactsGivenQuotient {d : ℕ}
     {η lam qMin : ℝ} (hη : 0 < η) (hlam : 0 < lam) (hProd : η * lam < 1)
     (wMem0 wSpur0 wSym0 u_q : Fin d → ℝ)
     (hInit : qMin / lam ≤ vecDot u_q wSym0)
@@ -247,7 +252,7 @@ theorem kXorZeroLinearGradientWall {n : ℕ} (hn : 3 ≤ n) :
   have hLow := lowDegreeZeroCorrelation S hCard α
   exact ⟨hLow.2.1, hLow.2.2.1, hLow.2.2.2⟩
 
-/-! ## 3. Bimodal Separatrix, Discrete Metastability & Leap-1 Staircase Curriculum -/
+/-! ## 3. Bimodal Separatrix, Discrete Metastability & Leap-1 Staircase Correlations -/
 
 /-- Decoupled weight-decay parity mode map `r ↦ (1 - η * lam) * r + η * c * r ^ 2`. -/
 def parityModeStep (η lam c r : ℝ) : ℝ :=
@@ -267,11 +272,12 @@ refines `Dao.Analysis.Dynamics.MetastabilityAndFlux.metastableEscapeLowerBound`:
 2. **Bimodal Separatrix at `lam / c`:** under `0 < η`, `0 < lam`, `η * lam < 1`, `0 < c`,
    `parityModeStep η lam c` fixes `0`, contracts geometrically to `0` from `0 ≤ r₀ < lam / c`,
    and escapes past every threshold `M` from `lam / c < r₀`.
-3. **Sequential Leap-1 Staircase Curriculum:** for any nested chain `S : Fin (K + 1) → Finset (Fin n)`
+3. **Correlations of a Fixed Staircase:** for any nested chain `S : Fin (K + 1) → Finset (Fin n)`
    with `S j.succ = insert (idx j) (S j.castSucc)`, `idx j ∉ S j.castSucc`, and positive weights
    `c j > 0`, the staircase function `fStair x := ∑ j : Fin K, c j * walshParity (S j.succ) x`
    achieves exact positive conditional correlation `boolMean (fun x => fStair x * (walshParity (S j.castSucc) x * bitSign (x (idx j)))) = c j > 0`
-   at every stage `j`, avoiding the zero-gradient isolation trap. -/
+   at every stage `j`. The test function already contains the earlier parity.
+   No training on the staircase is modelled. -/
 @[pillar P4 construction, refines Dao.Analysis.Dynamics.MetastabilityAndFlux.metastableEscapeLowerBound]
 theorem bimodalSeparatrixAndLeapKStaircase
     {N aWell sSaddle : ℕ} (V : ℕ → ℝ) (hN : 0 < N) (haLe : aWell ≤ sSaddle) (hsLt : sSaddle < N)
@@ -470,9 +476,10 @@ theorem bimodalSeparatrixAndLeapKStaircase
   exact ⟨⟨fun β hβ => ⟨hFW.2.1 β hβ, hFW.2.2.1 β hβ⟩, hFW.2.2.2⟩,
     ⟨hFix0, hCollapse, hEscape⟩, hStair⟩
 
-/-! ## 4. Signed Cancellation Grokking vs Spurious Feature Stripping -/
+/-! ## 4. Decay of Unused Weights Beside an Anchored Margin -/
 
-/-- **Signed Cancellation Grokking vs Spurious Stripping (`signedCancellationGrokkingVsStripping`):**
+/-- **Unused weights decay and an anchored margin stays (`decayStripsUnusedKeepsMargin`).**
+No delayed generalization is stated. The gradient bound `hg` is a premise.
 Under decoupled weight decay `0 < η, 0 < lam, η * lam < 1`:
 1. Opposite-sign spurious memorization pairs cancel identically (`c • u + (-c) • u = 0`) on
    any shared projection, while unanchored spurious weights `wSpur0` with zero population gradient
@@ -481,8 +488,8 @@ Under decoupled weight decay `0 < η, 0 < lam, η * lam < 1`:
 2. Any symmetry-anchored shared circuit `wSym0` sustaining gradient `qMin ≤ vecDot u_q (gSym t)`
    preserves `qMin / lam ≤ vecDot u_q (wdTraj η lam wSym0 gSym t)` for all `t`, so any composite
    iterate `wSym t + wSpur t` with `|vecDot u_q (wSpur t)| ≤ δSlack < qMin / lam` retains strictly
-   positive generalizing margin `0 < qMin / lam - δSlack ≤ vecDot u_q (wSym t + wSpur t)`. -/
-theorem signedCancellationGrokkingVsStripping {d : ℕ}
+   positive margin along `u_q`: `0 < qMin / lam - δSlack ≤ vecDot u_q (wSym t + wSpur t)`. -/
+theorem decayStripsUnusedKeepsMargin {d : ℕ}
     {η lam qMin δSlack : ℝ} (hη : 0 < η) (hlam : 0 < lam) (hProd : η * lam < 1)
     (hSlack : δSlack < qMin / lam)
     (wSpur0 wSym0 u_q : Fin d → ℝ)

@@ -14,11 +14,20 @@ import Dao.Core.Structure.Carrier
 set_option genInjectivity false
 
 /-!
-# Endomorphic Coupled Zi Web & Macro-Unit Emergence (`Dao.Core.Structure.CoupledWeb`)
+# Coupled Zi Web & Its Pooled Macro Unit (`Dao.Core.Structure.CoupledWeb`)
 
-**Proved inside this model:** `CoupledZiWeb`, `ziComposeEmergesMacroZi`, two-stage vertical emergence `ziVerticalTwoStageIteration`, three pillar-breakdown countermodels, and downstream `Dao.Core.Kernel.Unit.ofZi` adapter.
+**Proved inside this model:** a `CoupledZiWeb` is given with its joint step, atlas, macro horizon,
+scale and strata. `toMacroZi` is defined from it by pooling the site ledgers. The theorem
+`ziComposeEmergesMacroZi` assumes that the horizon has a section and respects the joint step and the
+guard, that pooled draw is at most pooled supply at each allowed move, that the atlas has a global
+section, that the macro stratum is higher, and that the start is above the pooled floor. Then the
+pooled unit is retentive, its horizon carries a dynamics, and every path from the start stays in the
+guard. It does not say that a step exists. `ziVerticalTwoStageIteration` applies this twice to a
+given example. The file also has three countermodels and the `Dao.Core.Kernel.Unit.ofZi` adapter.
 
-**External assumptions & scope (`DE-30`):** Proves mutual independence of the three `toMacroZi` hypotheses on finite witnesses; does not claim biological self-organization.
+**External assumptions & scope (`DE-30`):** Three webs with finitely many sites each break one
+premise. In them, in turn, the horizon has no dynamics, no infinite run exists, and no start is
+viable. How a macro unit forms, or how its horizon and strata arise, is not treated.
 
 **Contract:** `#[]` strict `Init`-only | `Tier 1 Spine`
 -/
@@ -37,7 +46,7 @@ open Dao.Core.WenSemantics.SituationOperator
 
 universe u v w x y z q
 
-/-! ## 4. Endomorphic Multi-Scale Emergence (`微域 ↠ 中域 ↠ 宏域`) & 3 Pillar Countermodels -/
+/-! ## 4. Pooling a Coupled Web into a Macro `Zi` (`微域 ↠ 中域 ↠ 宏域`) & 3 Countermodels -/
 
 /-- **Endomorphic Coupled `Zi` Web (`CoupledZiWeb`):**
 Couples an indexed family of lower-scale `Zi` units `microUnits : Idx → Zi MicroS ... V` through
@@ -122,7 +131,7 @@ private theorem siteScaleLowerTransport {MicroS MicroOut : Type z} {Act : Type w
 
 /-- **Endomorphic Macro-`Zi` Constructor (`CoupledZiWeb.toMacroZi`):**
 Outputs a `Zi` of the **exact same `Zi` structure type** as its constituent `microUnits`,
-formalizing vertical `上下` `母 ↔ 子` self-similarity. -/
+so the construction can be applied again (`上下`, `母 ↔ 子`). This is a definition by pooling. -/
 def CoupledZiWeb.toMacroZi {Idx : Type u} {MicroS MicroOut : Type z}
     {JointS : Type v} {MacroOut : Type y} {Act : Type w}
     {Chan ChanVal : Type x}
@@ -174,10 +183,12 @@ theorem coupledZiWebMacroRetentive
         (W.siteRetentive i hi)
         (W.siteStepConsistent i hi s a hAllow hGlue))
 
-/-- **`ziComposeEmergesMacroZi` (`小「子」持续相合，复生大「子」`, P2 construction, `0` axioms):**
-When a coupled web of micro-`Zi` units satisfies `P1` (`闭蕴`), `P2` (`耗不逾补`), `P3` (`环贯`),
-and `P4` (`QuoteSeam.wellStratified` `microStratum < macroStratum`), `W.toMacroZi` emerges as a
-retentive, macro-coherent, coinductively viable (`ViableBasin`) `Zi` at `W.macroStratum`. -/
+/-- **`ziComposeEmergesMacroZi` (`小「子」持续相合，复生大「子」`, P2 construction):**
+Premises: the horizon has a section, respects the joint step and the guard (`P1`, `闭蕴`); pooled draw
+is at most pooled supply (`P2`, `耗不逾补`); the atlas has a global section (`P3`, `环贯`); the macro
+stratum is higher (`P4`); the start is above the pooled floor. Then `W.toMacroZi`, which is defined
+by pooling, is retentive and macro-coherent, and every path from the start stays in its guard
+(`ViableBasin`). A step need not exist. The strata conclusion restates `P4`. -/
 @[pillar P2 construction, analogous_to Dao.Core.Dissipation.OrderedScale.neutralPairGfpViability]
 theorem ziComposeEmergesMacroZi
     {Idx : Type u} {MicroS MicroOut : Type z}
@@ -357,7 +368,7 @@ theorem stageTwoChannelsWriteIsolated : ZiWriteIsolated stageTwoChannels := by
             | zero => rfl
             | succ _ => exact False.elim (hNotScope rfl)
 
-/-- Stage-2 coupling web (`stratum 1 ↠ stratum 2`): consumes two emergent `stageOneWeb.toMacroZi`
+/-- Stage-2 coupling web (`stratum 1 ↠ stratum 2`): consumes two pooled `stageOneWeb.toMacroZi`
 meso-`Zi` units directly as `microUnits`, cross-couples meso-unit 1's horizon `s.1.1` into
 meso-unit 2's action (`localAct true s a := bxorBool s.1.1 a`), and lifts surgical write isolation
 across all 4 micro-channels (`stageTwoChannels`). -/
@@ -385,13 +396,13 @@ def stageTwoWeb :
     cases idx <;> exact ⟨trivial, trivialTwoUnitAtlasGlues, rfl⟩
   siteRetentive := fun _ _ => coupledZiWebMacroRetentive stageOneWeb
 
-/-- **Cross-Coupled Two-Stage Self-Similar Emergence (`ziVerticalTwoStageIteration`, `0` axioms):**
+/-- **Pooling Twice on a Given Example (`ziVerticalTwoStageIteration`):**
 Applies `ziComposeEmergesMacroZi` twice in succession (`微域 [0] ↠ 中域 [1] ↠ 宏域 [2]`):
 1. Genuine cross-unit coupling holds (`stageOneWeb.jointNext (true, false) false = (true, true)` ≠
    `(true, false)` because unit 1 flips unit 2);
-2. Non-vacuous multi-channel `ZiWriteIsolated` holds at both emergent scales (`¬ causalScope 0 1`
+2. Non-vacuous multi-channel `ZiWriteIsolated` holds at both pooled scales (`¬ causalScope 0 1`
    at stratum 1 and `¬ causalScope 0 2` at stratum 2);
-3. Both emergent `Zi` units (`floor = 2` and `floor = 4`) satisfy `ZiMacroCoherent` and `ViableBasin`. -/
+3. Both pooled units (`floor = 2`, `floor = 4`) satisfy `ZiMacroCoherent` and `ViableBasin`. -/
 theorem ziVerticalTwoStageIteration :
     stageOneWeb.toMacroZi.stratum = 1 ∧
     stageTwoWeb.toMacroZi.stratum = 2 ∧
@@ -428,7 +439,7 @@ theorem ziVerticalTwoStageIteration :
     stageTwoChannelsWriteIsolated, hSep2,
     hStage1.2.2.1, hStage1.2.2.2, hStage2.2.2.1, hStage2.2.2.2⟩
 
-/-! ### 4.2 Three Concrete Pillar-Breakdown Countermodels Defeating Macro-`子` Emergence -/
+/-! ### 4.2 Three Webs, Each Breaking One Premise of the Macro-`子` Theorem -/
 
 private def dummyChannels (S : Type u) : ZiModularChannels S Unit Unit Unit where
   readChan _ _ := ()
@@ -477,10 +488,10 @@ def brokenPillarOneWeb :
   siteStepConsistent := fun _ _ _ _ _ _ => trivial
   siteRetentive := fun _ _ _ _ _ _ => Nat.le_refl 2
 
-/-- **Hypothesis-Independence Countermodel 1 (`P1 裂蕴` Prevents `DynamicXiang` on `brokenPillarOneWeb`, `0` axioms):**
-`brokenPillarOneWeb` satisfies pooled budget (`P2`), `GlobalSection` (`P3`), and stratum lift,
-showing that `DynamicXiang` / `ZiMacroCoherent` fails independently when `tornPairNext` tears
-`Prod.fst` preimages. -/
+/-- **Countermodel 1 (`P1 裂蕴`: no `ZiMacroCoherent` on `brokenPillarOneWeb`, `0` axioms):**
+`brokenPillarOneWeb` satisfies pooled budget (`P2`), `GlobalSection` (`P3`), and stratum lift, but
+`tornPairNext` tears `Prod.fst` preimages and `ZiMacroCoherent` fails. This is one web: these
+premises together do not give coherence. Full independence of the premises is not shown. -/
 theorem pillarOneSplitDefeatsMacroZi :
     (∀ s a, brokenPillarOneWeb.pooledDraw s a ≤ brokenPillarOneWeb.pooledSupply s a) ∧
     GlobalSection brokenPillarOneWeb.atlas ∧
@@ -540,11 +551,11 @@ def brokenPillarTwoWeb :
     rw [Nat.add_zero, hStep.2, subAddCancel hStep.1]
     exact Nat.le_refl n
 
-/-- **Hypothesis-Independence Countermodel 2 (`P2 竭` Halts Infinite Runs on `brokenPillarTwoWeb`, `0` axioms):**
+/-- **Countermodel 2 (`P2 竭`: no infinite run on `brokenPillarTwoWeb`, `0` axioms):**
 `brokenPillarTwoWeb` satisfies `ZiMacroCoherent` (`P1`), `GlobalSection` (`P3`), and stratum lift,
-showing that net deficit (`pooledSupply = 0 < 2`) independently halts every infinite trajectory
-in finite steps (note: invariant-only `ViableBasin` can still hold at finite states before exhaustion;
-liveness requires `CanStep` as in `Unit`/`JointKernel`). -/
+but its net deficit (`pooledSupply = 0 < 2`) leaves no infinite trajectory. This is one web, not
+full independence (note: invariant-only `ViableBasin` can still hold at finite states before
+exhaustion; liveness requires `CanStep` as in `Unit`/`JointKernel`). -/
 theorem pillarTwoDrainDefeatsMacroZi :
     ZiMacroCoherent brokenPillarTwoWeb.toMacroZi brokenPillarTwoWeb.jointNext
       brokenPillarTwoWeb.toMacroZi.guard ∧
@@ -593,7 +604,7 @@ def brokenPillarThreeWeb :
   siteStepConsistent := fun _ _ _ _ _ _ => trivial
   siteRetentive := fun _ _ _ _ _ _ => Nat.le_refl 2
 
-/-- **Hypothesis-Independence Countermodel 3 (`P3 环戾` Twist Holonomy Empties `GlobalSection` on `brokenPillarThreeWeb`, `0` axioms):**
+/-- **Countermodel 3 (`P3 环戾`: one web, `brokenPillarThreeWeb`, without a `GlobalSection`):**
 Every patch of `brokenPillarThreeWeb` is locally trivial, pairwise overlap-consistent, and pooled-budget
 neutral (`P2`), yet `mobiusTwistHolonomy` refutes `GlobalSection` (and thus `ViableBasin`, since
 `toMacroZi.guard` explicitly includes `GlobalSection W.atlas`) and forbids any flat context-free
@@ -618,7 +629,9 @@ theorem pillarThreeTwistDefeatsMacroZi :
 
 end Dao.Core.Structure.CoupledWeb
 
-/-! ## Downstream `Dao.Core.Kernel.Unit` adapter (`ofZi`, placed here to keep `Unit` independent of `ScaleUnit`) -/
+/-! ## Downstream `Dao.Core.Kernel.Unit` adapter (`ofZi`)
+
+Placed here so that `Kernel.Unit` need not import `ZiOperator`. -/
 
 namespace Dao.Core.Kernel.Unit
 
@@ -644,7 +657,7 @@ example (Z : Zi State Outer Act Chan ChanVal V) (s : State) :
     Z.ViableBasin s ↔ ViabilityKernel (ofZi Z).proc (ofZi Z).guard s :=
   kernelIffGfp.symm
 
-/-- The last clause of `ScaleUnit.yunSplitBreaksMacroZi` (a sound certificate on readings rejects
+/-- The last clause of `ZiOperator.yunSplitBreaksMacroZi` (a sound certificate on readings rejects
 a reading shared with a state outside the basin) is `knowsAlwaysLargest` at that reading. -/
 example (Z : Zi State Outer Act Chan ChanVal V) {b : Outer} {sSafe sDrained : State}
     (hSafeYun : YunPreimage Z.horizon b sSafe) (hDrainYun : YunPreimage Z.horizon b sDrained)
@@ -659,7 +672,7 @@ example (Z : Zi State Outer Act Chan ChanVal V) {b : Outer} {sSafe sDrained : St
         sSafe (Eq.subst (motive := cert) hSafeYun.symm hb)
         sDrained (hSafeYun.trans hDrainYun.symm)))
 
-/-- On `ScaleUnit.hiddenDrainDemoZi` the basin is inhabited (`hiddenDrainSplitsYunWitness`) and
+/-- On `ZiOperator.hiddenDrainDemoZi` the basin is inhabited (`hiddenDrainSplitsYunWitness`) and
 the joint kernel of the guard through the horizon is empty. -/
 example : ∀ s, ¬ JointKernel hiddenDrainDemoZi.toProcess hiddenDrainDemoZi.horizon
     hiddenDrainDemoZi.guard s :=

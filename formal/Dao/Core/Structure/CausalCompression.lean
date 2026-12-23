@@ -16,8 +16,9 @@ set_option genInjectivity false
 # Causal Compression, Minimal Quotients & Open Codebook Limits (`Dao.Core.Structure.CausalCompression`)
 
 Pure `0`-axiom (`Init` + `Dao.Core.*` only) mathematical core of causal compression,
-reusing `Dao.Core.{Arithmetic, Unfolding, Observation, Persistence, Composition, Openness,
-Boundaries, Carrier, SurgicalIntervention, OrderAndCycles}` without duplication:
+reusing `Dao.Core.Kernel.{Arithmetic, Unfolding, Observation, Fixpoint, Openness, Boundaries,
+Continuation}` and `Dao.Core.Structure.{Carrier, SurgicalIntervention, OrderAndCycles}` without
+duplication:
 
 1. **`CausalCompressionSystem` & `CompressionPoint`:**
    Bundles carrier, passive and surgical dynamics (`ModularSystem`, `doStep`, `passiveStep`),
@@ -26,32 +27,38 @@ Boundaries, Carrier, SurgicalIntervention, OrderAndCycles}` without duplication:
    constructive unfolding/section, causal & surgical closure, and reuse leverage accounting.
 2. **Coarsest Causal Quotient & Cross-Context Pareto Frontier (`minimalCausalQuotientUniversal`,
    `paretoFrontierNoGlobalCodebook`):**
-   - `CausalEquiv` via `Persistence.Gfp` bisimulation over `eval`, `passiveStep`, and admissible
+   - `CausalEquiv` via `Fixpoint.Gfp` bisimulation over `eval`, `passiveStep`, and admissible
      `doStep` interventions;
-   - Every causally closed quotient refines `CausalEquiv`, factors onto any realization of
-     `CausalEquiv`, and obeys the `Composition.cardLowerBoundOfPairwiseSep` minimality bound;
-   - Across crossed `P3` contexts (`Composition.totalRefutesCrossedRelations`), no global scalar
-     codebook dominates all contexts, leaving a non-trivial `Observation.Frontier`.
+   - Given a map `qMin` whose fibers are the classes of `CausalEquiv` (a premise): every causally
+     closed quotient refines it, factors onto it when that quotient has a section, and obeys the
+     `OrderAndCycles.cardLowerBoundOfPairwiseSep` size bound;
+   - If two codebooks `a`, `b` each miss the budget of a context where the other meets it, no total
+     order is safe (`OrderAndCycles.totalRefutesCrossedRelations`), neither of the two meets both
+     budgets, and both lie on `Observation.Frontier` of `{a, b}`. Other codebooks are not treated.
 3. **Metabolic Coalescence Leverage Threshold (`coalescenceLeverageThresholdIff`):**
    Exact subtraction-free `Nat` characterization of `c_def + k * c_ref + c_drift < k * c_inline`
    in terms of positive per-use gain `c_ref < c_inline` and minimal reuse count
    `(c_def + c_drift) / (c_inline - c_ref) + 1 ≤ k`.
 4. **Hierarchical `L0 -> L1 -> L2` Compression (`hierarchicalCompressionBeatsFlat`):**
-   Quantitative separation showing 2-level nested compression strictly beats every flat 1-level
-   codebook strategy (uncompressed `L0`, `L1`-only, or `L2`-only) on repeated hierarchical motifs.
+   If `cDef1 + b + r * cRef1 < r * b` and `cDef2 + r * cRef1 + m * cRef2 < m * (r * cRef1)`, the
+   cost of 2-level nested compression is below each of three flat costs (uncompressed `L0`,
+   `L1`-only, `L2`-only).
 5. **Constructive Alpha Representation Invariance (`alphaRepresentationInvariance`):**
    Using `SituationOperator.CarrierBijection` directly (zero Mathlib `Equiv`), simultaneous label
    bijections (`σS`, `σQ`, `σI`, `σO`) preserve causal fidelity, passive & surgical closure,
    `ModularWriteIsolated`, `CausalEquiv`, metabolic/MDL costs, and Pareto frontiers identically.
-6. **Four Sharp Anti-Counterexamples (Razors) & Open-World Limit (`noUltimateStaticCodebook`):**
+6. **Four Counterexamples (Razors) & a List of Limits (`noUltimateStaticCodebook`):**
    - `degenerateConstantNotFaithful`: collapsing to `Unit` destroys distinction (`FiberSplit`);
    - `coCauseCorrelationTornBySurgery`: `ConfoundedRoosterModel` passively closed, torn by `do(X ← true)`;
    - `zeroLeverageAliasNotOptimal`: alias with zero/negative net savings dominated by unfolding;
-   - `crossedContextNoSingleOptimalCodebook`: crossed `P3` contexts admit only a Pareto frontier;
-   - `noUltimateStaticCodebook`: combining `P1` pigeonhole (`natPigeonholeBounded`), `P4` Lawvere
-     diagonal (`gapUnsaid`, `Unfolds.neverReturns`), and `验 ⊭` (`soundPrefixMonitorPassesBad`),
-     no static finite codebook captures an open world — optimal compression is an immutable seed
-     paired with an open growing tree (`endogenousSigmaGenesis`).
+   - `crossedContextNoSingleOptimalCodebook`: one 2-by-2 cost table, no codebook fits both contexts;
+   - `noUltimateStaticCodebook`: seven separate facts in one conjunction. They are pigeonhole
+     collisions (`natPigeonholeBounded`), the diagonal gap (`gapUnsaid`), no complete family of
+     predicates, no finite stock for infinitely many pairwise distinct patterns,
+     `Unfolds.neverReturns`, blindness of a sound prefix monitor (`soundPrefixMonitorPassesBad`),
+     and a pair: the Boolean `unfolding` is an `Unfolds`, and every extension built by
+     `openByProbe` breaks sealing. It does not say which compression is optimal, and it
+     is not one claim about codebooks.
 
 All definitions and theorems are `Init`-only with strictly `#[]` axioms.
 Not proved (Rule 2 / `验 ⊭` / `独 ⊭`): whether any empirical system realizes a given
@@ -299,11 +306,11 @@ def ParetoBetter {Ctx : Type u} {CB : Type v}
 /-- **Mother Theorem 1b (`paretoFrontierNoGlobalCodebook`, P3 obstruction, `0` axioms):**
 Whenever two contexts `c₁, c₂` cross on two eligible codebooks `a, b` (`live c₁ a ∧ ¬ live c₁ b`
 and `live c₂ b ∧ ¬ live c₂ a`, i.e. `cost c x ≤ budget c`):
-1. By `Composition.totalRefutesCrossedRelations`, NO total scalar ranking `le` (or scalar score)
+1. By `OrderAndCycles.totalRefutesCrossedRelations`, no total ranking `le` (or scalar score)
    preserves feasibility across both contexts;
 2. With `cost c₁ a < cost c₁ b` and `cost c₂ b < cost c₂ a`, neither `a` nor `b` Pareto-dominates
-   the other, and on `{a, b}` both belong to `Observation.Frontier` — no single global codebook
-   simultaneously optimizes all contexts. -/
+   the other, and on `{a, b}` both belong to `Observation.Frontier`. Neither of these two codebooks
+   meets both budgets. Other codebooks are not treated. -/
 @[pillar P3 obstruction, refines Dao.Core.Structure.OrderAndCycles.totalRefutesCrossedRelations]
 theorem paretoFrontierNoGlobalCodebook {Ctx : Type u} {CB : Type v}
     (cost : Ctx → CB → Nat) (budget : Ctx → Nat)
@@ -420,9 +427,9 @@ theorem coalescenceLeverageThresholdIff (k cInline cDef cRef cDrift : Nat) :
         _ ≤ k * (cInline - cRef) := Nat.mul_le_mul_right (cInline - cRef) hkMin
     exact (hDiffEquiv (Nat.le_of_lt hLt)).mpr hGainLt
 
-/-! ## 4. Mother Theorem 3: Hierarchical `L0 -> L1 -> L2` Compression Beats Flat -/
+/-! ## 4. Mother Theorem 3: Two-Level `L0 -> L1 -> L2` Cost Against Three Flat Costs -/
 
-/-- The three exhaustive flat (at-most-1-level) codebook strategies over a 2-level workload
+/-- Three flat (at-most-1-level) codebook strategies over a 2-level workload
 (`m` outer occurrences, each expanding to `r` inner motifs, each of `b` `L0` primitives). -/
 inductive FlatCodebookKind where
   | uncompressedL0
@@ -445,8 +452,8 @@ def hierarchicalTwoLevelCost (b r m cDef1 cRef1 cDef2 cRef2 : Nat) : Nat :=
 /-- **Mother Theorem 3 (`hierarchicalCompressionBeatsFlat`, P2 construction, `0` axioms):**
 Whenever `L1` earns net reuse inside `L2` (`cDef1 + b + r * cRef1 < r * b`) and `L2` earns net
 reuse across the `m` top-level invocations (`cDef2 + r * cRef1 + m * cRef2 < m * (r * cRef1)`),
-2-level nested compression (`L0 -> L1 -> L2`) achieves strictly lower total cost than **every**
-flat 1-level codebook strategy (`uncompressedL0`, `flatL1Only`, `flatL2Only`). -/
+the cost formula of 2-level nesting (`L0 -> L1 -> L2`) is strictly below each of three flat cost
+formulas (`uncompressedL0`, `flatL1Only`, `flatL2Only`). Other codebooks are not treated. -/
 @[pillar P2 construction, analogous_to Dao.Core.Structure.CoupledWeb.ziComposeEmergesMacroZi (deferred)]
 theorem hierarchicalCompressionBeatsFlat (b r m cDef1 cRef1 cDef2 cRef2 : Nat)
     (hInner : cDef1 + b + r * cRef1 < r * b)
@@ -928,9 +935,9 @@ def crossedCost : Bool → Bool → Nat
   | true, true => 1
 
 /-- **Razor 4 (`crossedContextNoSingleOptimalCodebook`, `0` axioms):**
-Finite `P3` countermodel on two crossed contexts (`false, true : Bool`) and two codebooks:
-no total ranking is context-safe, neither codebook dominates the other, both lie on the Pareto
-`Frontier`, and no single codebook satisfies both contexts simultaneously. -/
+One cost table, `crossedCost`, with two contexts, two codebooks and budget `2`: no total ranking is
+context-safe, neither codebook dominates the other, both lie on the Pareto `Frontier`, and neither
+meets the budget in both contexts. -/
 theorem crossedContextNoSingleOptimalCodebook :
     (∀ le : Bool → Bool → Prop, (∀ x y, le x y ∨ le y x) →
       ¬ SafeOrder (fun c x => crossedCost c x ≤ 2) le) ∧
@@ -957,12 +964,12 @@ theorem crossedContextNoSingleOptimalCodebook :
   | false => exact absurd h1 (by decide)
   | true => exact absurd h0 (by decide)
 
-/-! ## 7. Mother Theorem 5: No Ultimate Static Codebook (`P1` + `P4` + `验 ⊭`) -/
+/-! ## 7. Limits of Fixed Codebooks: Seven Separate Facts (`P1`, `P4`, `验 ⊭`) -/
 
-/-- **Mother Theorem 5 (`noUltimateStaticCodebook`, P4 obstruction, `0` axioms):**
-Combining `P1` pigeonhole (`natPigeonholeBounded`), `P4` Lawvere diagonal
+/-- **Seven limits in one conjunction (`noUltimateStaticCodebook`, P4 obstruction):**
+collects separate facts from `P1` pigeonhole (`natPigeonholeBounded`), the `P4` diagonal
 (`gapUnsaid`, `claimsIncomplete`, `indexedStockUnheld`, `Unfolds.neverReturns`), and `验 ⊭`
-(`soundPrefixMonitorPassesBad`), no finite static codebook over an open world can avoid blindspots:
+(`soundPrefixMonitorPassesBad`). They are not combined into one claim about codebooks:
 1. **`P1` Pigeonhole Loss**: any finite codebook capacity `C < M` forces collisions `code i = code j`
    (`i < j < M`), splitting `fun k => k = i` and refuting every `code`-closed certificate;
 2. **`P4` Lawvere Diagonal & Open Unfolding**: for any static codebook `ψ : A → A → B` and
@@ -971,9 +978,9 @@ Combining `P1` pigeonhole (`natPigeonholeBounded`), `P4` Lawvere diagonal
    stage of an open unfolding `U` captures later stages (`Unfolds.neverReturns`);
 3. **`验 ⊭` Finite-Prefix Blindness**: any sound finite-prefix codebook certifier passes a trace
    `tDriftLater` that breaks after prefix `T`;
-4. **Open Growing Tree (`endogenousSigmaGenesis`, `unfoldingUnfolds`)**: optimal compression
-   over an open world can only be an immutable seed plus a non-sealing growing extension
-   (`¬ SealingConstraint`). -/
+4. **Two growing constructions (`openByProbe`, `unfoldingUnfolds`)**: the Boolean
+   `unfolding` is an `Unfolds`, and the extension built from a given split and flag is not sealed
+   (`¬ SealingConstraint`). Nothing is said about optimal compression. -/
 @[pillar P4 obstruction, refines Dao.Core.Kernel.Openness.gapUnsaid]
 -- [COMPAT INDEX / spliced_conjunction] Retained until Wen-Core spec migration.
 theorem noUltimateStaticCodebook :
@@ -1002,7 +1009,7 @@ theorem noUltimateStaticCodebook :
     (Unfolds Eq (fun b => !b) unfolding ∧
       ∀ {O : OntologyStage.{u}} (split : DynamicFiberSplit O)
         (inSplitClass : O.Obs → Bool) (hIn : inSplitClass (O.obs split.stateA) = true),
-        ¬ SealingConstraint (endogenousSigmaGenesis split inSplitClass hIn).base) := by
+        ¬ SealingConstraint (openByProbe split inSplitClass hIn).base) := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro C M hLt code hBound
     obtain ⟨i, j, hij, hj, hEq⟩ := natPigeonholeBounded C code
@@ -1022,18 +1029,18 @@ theorem noUltimateStaticCodebook :
   · intro _ _ prefixOf T _ tSafe tDriftLater hAgree hSafe monitor hSound
     exact soundPrefixMonitorPassesBad prefixOf T hAgree hSafe monitor hSound
   · exact ⟨unfoldingUnfolds, fun split inSplitClass hIn =>
-      endogenousGenesisBreaksSealing split inSplitClass hIn⟩
+      openByProbeBreaksSealing split inSplitClass hIn⟩
 
 
-/-- Clause 7 extracted from `noUltimateStaticCodebook`: open unfolding never returns
-and endogenous genesis breaks sealing constraints (`P4` construction, `#[]`). -/
-theorem endogenousGenesisOpenUnfolding :
+/-- Clause 7 of `noUltimateStaticCodebook`: the Boolean `unfolding` is an `Unfolds` for negation,
+and the extension built from a given split and flag breaks `SealingConstraint`. -/
+theorem openByProbeUnfolding :
     Unfolds Eq (fun b => !b) unfolding ∧
       ∀ {O : OntologyStage.{u}} (split : DynamicFiberSplit O)
         (inSplitClass : O.Obs → Bool) (hIn : inSplitClass (O.obs split.stateA) = true),
-        ¬ SealingConstraint (endogenousSigmaGenesis split inSplitClass hIn).base :=
+        ¬ SealingConstraint (openByProbe split inSplitClass hIn).base :=
   ⟨unfoldingUnfolds, fun split inSplitClass hIn =>
-    endogenousGenesisBreaksSealing split inSplitClass hIn⟩
+    openByProbeBreaksSealing split inSplitClass hIn⟩
 
 end Dao.Core.Structure.CausalCompression
 

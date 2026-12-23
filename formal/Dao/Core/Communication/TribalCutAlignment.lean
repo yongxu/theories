@@ -9,43 +9,47 @@ set_option autoImplicit false
 set_option genInjectivity false
 
 /-!
-# Zero-Shared-Dictionary Multi-Tribe Cut Alignment (`Dao.Core.Communication.TribalCutAlignment`)
+# When Two Partitions Translate Into Each Other (`Dao.Core.Communication.TribalCutAlignment`)
 
 `Dao.Core.Communication.SharedSigns` assumes a pre-aligned shared meaning type `M` common to all
-parties. This module removes that assumption: two tribes `A, B` inhabit a shared world `W` with
+parties. This module assumes one shared world and one shared outcome function instead. The
+translation result also assumes that both partitions realize the same `OpEquiv outcome`. The
+setting: two tribes `A, B` inhabit a shared world `W` with
 **independent local partitions** `qA : W → SigA`, `qB : W → SigB` (no shared dictionary, no
 pre-aligned meaning type, no naming oracle) and interact solely through a joint operational outcome
 function `outcome : W → ActA → ActB → Out`.
 
 Main results (strictly `#[]` zero-axiom `Init` + `Dao.Core.*` only, zero `.injEq`, zero `funext`):
 1. `operationalEquivCoarsestAlignedCut`:
-   Operational interaction aligns tribes *up to* `OpEquiv outcome`:
+   Which partitions decode the outcome, and when two of them translate into each other:
    - `CanDecodeOutcome outcome q ↔ ∀ w₁ w₂, q w₁ = q w₂ → OpEquiv outcome w₁ w₂` (section-backed);
    - any realization `qMin : W → QMin` of `OpEquiv outcome` is outcome-sound and factors **uniquely**
      through every outcome-sound local partition `q : W → Sig` admitting a section;
-   - two tribes whose local partitions each realize `OpEquiv outcome` acquire a **unique** mutual
-     translation `CarrierBijection SigA SigB` strictly from operational equivalence, with zero
-     pre-given dictionary.
+   - if the local partitions of two tribes each already realize `OpEquiv outcome` and have sections,
+     there is exactly one mutual translation `CarrierBijection SigA SigB` between them. How a tribe
+     comes to such a partition is not modelled.
 2. `automorphismRelabelingWall` (sharp obstruction):
    For any operational automorphism `σ : CarrierBijection W W` preserving `outcome` everywhere while
    moving a private predicate `Priv`, every adaptive two-tribe interaction protocol produces
    identical observations at `w` and `σ.toFun w` at every step `t : Nat` (finite or infinite
    horizon). Hence `Observation.FiberSplit` holds on operational history, no history-closed
    certificate is both sound and complete for `Priv` (`Observation.agreeRefutesClosedCert`), and
-   alignment holds strictly up to `Aut(W, outcome)`.
-3. `contactStripsAccidentalNicheCorrelation`:
+   interaction cannot tell a world from its image under such a `σ`.
+3. `separatingPairRefutesGivenFeature`:
    If an accidental feature `acc` agrees with causal feature `caus` across Tribe A's isolated niche
-   `WA`, then `acc` is niche-exact on `WA`. Contact with Tribe B's niche `WB` supplying a witness
+   `WA`, then `acc` is niche-exact on `WA`. Here `caus` is given and assumed exact on `WA ∪ WB`,
+   and the separating pair is given too. Contact with Tribe B's niche `WB` supplying a witness
    pair where `acc` merges two states separated by `outcome` yields an explicit
-   `Observation.FiberSplit` on `WA ∪ WB`, refuting `acc` and isolating any cut that stays exact
-   across `WA ∪ WB`.
+   `Observation.FiberSplit` on `WA ∪ WB`, so `acc` is not exact there. Only this one `acc` is
+   refuted, and nothing singles out `caus` among the cuts that stay exact.
 4. `writeIsolatedInterventionsFactorCuts`:
    On a product world `X × Y` equipped with a `ModularWriteIsolated` two-channel `ModularSystem`,
    commuting surgical updates `do₁, do₂` enable L-shaped anchor probing
    `{(x, y₀) | x ∈ xs} ∪ {(x₀, y) | y ∈ ys, y ≠ y₀}` of exact size `|xs| + |ys| - 1`
    (strictly below `|xs| * |ys|` for `2 ≤ |xs|, 2 ≤ |ys|`), which uniquely determines every
-   additive factored outcome table and recovers both orthogonal factor cuts without pre-given
-   meaning labels.
+   additive factored outcome table and shows whether two values of a factor
+   give the same outcome, whatever the value of the other factor. The two coordinates and the
+   additive form of the outcome are given.
 5. `adversarialStakesAndScrambledWorldWalls` (two sharp negative theorems):
    - `zeroSumStakesBlockCutAlignment`: in a parameterized zero-sum 2-state/2-signal signaling game
      (`uA s a + uB s a = K`, `K > 0`), every separating (truthful) signaling rule yields sender
@@ -322,7 +326,7 @@ EVERY adaptive two-tribe interaction protocol `proto` of ANY state space `P`:
 4. NO certificate closed under infinite operational agreement (`SameStream`) can be both sound and
    complete for `Priv` (`Observation.agreeRefutesClosedCert`), and no decoder from any finite
    transcript recovers `Priv` (`Observation.fiberSplitRefutesReadsOff`).
-Alignment via operational interaction is strictly up to `Aut(W, outcome)`. -/
+So interaction cannot tell a world from its image under such a `σ`. -/
 theorem automorphismRelabelingWall {P : Type q}
     (outcome : W → ActA → ActB → Out)
     (σ : CarrierBijection W W) (hAuto : IsOutcomeAuto outcome σ)
@@ -370,7 +374,7 @@ theorem autoRelabeledCutStillRealizes (outcome : W → ActA → ActB → Out)
 
 end AutomorphismWall
 
-/-! ## 3. Contact Strips Accidental Niche Correlation -/
+/-! ## 3. A Given Pair Shows That One Given Feature Is Not Exact -/
 
 section NicheContact
 
@@ -381,17 +385,17 @@ equivalent states. -/
 def NicheExact (outcome : W → ActA → ActB → Out) (D : W → Prop) (q : W → F) : Prop :=
   ∀ w₁ w₂, D w₁ → D w₂ → q w₁ = q w₂ → OpEquiv outcome w₁ w₂
 
-/-- **Theorem 3 (`contactStripsAccidentalNicheCorrelation`, `#[]`):**
+/-- **Theorem 3 (`separatingPairRefutesGivenFeature`, `#[]`):**
 Tribe A inhabits isolated niche `WA ⊆ W` where accidental feature `acc` agrees identically with
 causal feature `caus` (`∀ w, WA w → acc w = caus w`), and `caus` is exact on `WA ∪ WB`.
 When Tribe A contacts Tribe B on `WB ⊆ W` supplying a witness pair `w₁, w₂ ∈ WA ∪ WB` with
 `acc w₁ = acc w₂` yet separated by some joint action `(a₀, b₀)` (`outcome w₁ a₀ b₀ ≠ outcome w₂ a₀ b₀`):
-1. `acc` IS niche-exact on Tribe A's isolated niche `WA` (explaining why isolation never catches it);
+1. `acc` is niche-exact on Tribe A's isolated niche `WA`;
 2. Contact creates an explicit `Observation.FiberSplit` for `acc` on the subtype `{w // WA w ∨ WB w}`;
 3. No decoder over `acc` can read outcomes on `WA ∪ WB`, and `¬ NicheExact outcome (WA ∪ WB) acc`;
-4. `caus` remains `NicheExact` across `WA ∪ WB`, and **every** accidental code `qAcc` refuted by a
-   witness pair in `WA ∪ WB` is eliminated, isolating `caus` up to operational equivalence. -/
-theorem contactStripsAccidentalNicheCorrelation
+4. `caus` is `NicheExact` across `WA ∪ WB`; this is the premise `hCausExact`, returned unchanged.
+Only the given `acc` is refuted. No other feature is considered, and nothing singles out `caus`. -/
+theorem separatingPairRefutesGivenFeature
     (outcome : W → ActA → ActB → Out)
     (WA WB : W → Prop) (acc caus : W → F)
     (hAgreeNiche : ∀ w, WA w → acc w = caus w)
@@ -423,9 +427,9 @@ theorem contactStripsAccidentalNicheCorrelation
     hSep (hEx w₁ w₂ hMem₁ hMem₂ hAccMerge a₀ b₀)
   exact ⟨hAccNiche, hCausApart, hSplit, hNoDecode, hNotExact, hCausExact⟩
 
-/-- General elimination lemma: across union `U`, every candidate code `q` that collides on any
-pair separated by `outcome` is eliminated from `NicheExact outcome U`, whereas `caus` survives
-whenever `caus` reflects `OpEquiv` on `U`. -/
+/-- Suppose that on `U` states with different `caus` are never operationally equivalent, and that
+equality of `caus` values is decidable. Then every code `q` that is exact on `U` determines `caus`
+there. -/
 theorem unionViabilityEliminatesAccidentalCodes
     (outcome : W → ActA → ActB → Out)
     (U : W → Prop) (caus : W → F)
@@ -440,7 +444,7 @@ theorem unionViabilityEliminatesAccidentalCodes
 
 end NicheContact
 
-/-! ## 4. Write-Isolated Interventions & L-Shaped Factor Cut Recovery -/
+/-! ## 4. Write-Isolated Interventions & L-Shaped Probes of Given Factors -/
 
 section WriteIsolatedFactors
 
@@ -686,8 +690,8 @@ private theorem natAddLeftCancel : ∀ {k a b : Nat}, k + a = k + b → a = b
 private theorem natAddRightCancel {k a b : Nat} (h : a + k = b + k) : a = b :=
   natAddLeftCancel ((Nat.add_comm k a).trans (h.trans (Nat.add_comm b k)))
 
-/-- **Additive factored outcome table**: `t (x, y) = f x + g y` for unknown latent channel
-contributions `f : X → Nat`, `g : Y → Nat` (no pre-given labels). -/
+/-- **Additive factored outcome table**: there are `f : X → Nat` and `g : Y → Nat` with
+`t (x, y) = f x + g y`. The two coordinates `X` and `Y` are given. -/
 def IsAdditiveFactored (t : X × Y → Nat) : Prop :=
   ∃ (f : X → Nat) (g : Y → Nat), ∀ x y, t (x, y) = f x + g y
 
@@ -712,12 +716,11 @@ On a `ModularWriteIsolated` two-channel product world `X × Y` anchored at `(x�
    strictly smaller than the full table `|xs| * |ys|`.
 3. **Uniqueness from L-shaped probes**: any two additive factored outcome tables `t₁, t₂` agreeing
    on the L-shaped slice `{(x, y₀) | x ∈ xs} ∪ {(x₀, y) | y ∈ ys}` agree identically on ALL
-   unseen cross pairs `(x, y) ∈ xs × ys` (zero-shot transfer!).
-4. **Orthogonal factor cut recovery (anchor-independent)**: for any additive table `t = f + g`,
-   varying channel 1 (`doCh1`) with channel 2 fixed recovers the exact factor equivalence
-   `f x₁ = f x₂` identically for every anchor `y₀`, and varying channel 2 (`doCh2`) with channel 1
-   fixed recovers `g y₁ = g y₂` identically for every anchor `x₀` — with zero pre-given meaning
-   labels. -/
+   unseen cross pairs `(x, y) ∈ xs × ys`.
+4. **The anchor does not matter for a given additive table**: for given `f` and `g`, whether `x₁`
+   and `x₂` give the same sum `f x + g y` is the same for every `y`. Likewise, whether `y₁` and `y₂`
+   give the same sum is the same for every `x`. The coordinates and the functions `f`, `g` are
+   given; nothing is discovered. -/
 theorem writeIsolatedInterventionsFactorCuts
     (decEqY : ∀ a b : Y, Decidable (a = b))
     (xs : List X) (ys : List Y) (x₀ : X) (y₀ : Y)
@@ -765,8 +768,10 @@ theorem writeIsolatedInterventionsFactorCuts
       exact ⟨fun h => congrArg (f x₂ + ·) (natAddLeftCancel h),
              fun h => congrArg (f x₁ + ·) (natAddLeftCancel h)⟩
 
-/-- Constructive paired-outcome recovery: when `outcome (x, y) = (f x, g y)`, the L-shaped slice
-uniquely determines every unseen pair `(x, y)` and recovers both orthogonal cuts identically. -/
+/-- Paired outcomes: suppose a table `t` agrees with `(f x, g y)` on the L-shaped slice, and suppose
+that each entry of `t` pairs the first part of its row entry with the second part of its column
+entry. Then `t (x, y) = (f x, g y)` everywhere. That paired form is a premise. The last two parts
+say that pairs with one equal member are equal iff the other members are. -/
 theorem lShapeRecoversPairedFactors {Out₁ : Type z} {Out₂ : Type q}
     (f : X → Out₁) (g : Y → Out₂) (x₀ : X) (y₀ : Y) :
     (∀ t : X × Y → Out₁ × Out₂,

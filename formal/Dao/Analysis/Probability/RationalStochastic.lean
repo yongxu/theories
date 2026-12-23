@@ -7,11 +7,12 @@ import Mathlib.Data.Rat.Cast.Order
 import Mathlib.Tactic
 
 /-!
-# Rational Stochastic Slice, Independent Tensor Separation & Bayesian Recovery (`Dao.Analysis.RationalStochasticSlice`)
+# Rational Stochastic Slice, Independent Tensor Separation & Bayesian Recovery
 
 Rank-1 Mathlib stochastic substrate (`0 sorryAx`, standard axioms `[propext, Classical.choice,
 Quot.sound]` only, domain-free) formalizing the exact-rational finite stochastic slice (`F5`) and
-its soundness homomorphism into `Dao.Analysis.{Probability,Synthesis,QuantitativeLift}`:
+its soundness homomorphism into `Probability.Divergences`, `Decision.SequentialDetection` and
+`Quotients.QuantitativeLift`:
 
 1. **Strict Separation of Convex Mixing and Independent Tensor Products (`convexMixDist`,
    `marginalFst`, `marginalSnd`, `IsIndependentProduct`, `corrCoinJointDist`,
@@ -30,16 +31,15 @@ its soundness homomorphism into `Dao.Analysis.{Probability,Synthesis,Quantitativ
    commutation with real pushforwards, kernel composition, product laws, and total variation,
    bridges decidable `Bool` checkers for independence, `ε`-approximate quotients, and finite-state
    supermartingales into `QuantitativeLift.epsQuotientTStepTvBound` and
-   `Synthesis.anytimeVilleInequality`, and formalizes exact rational Bayesian inversion
+   `SequentialDetection.anytimeVilleInequality`, and formalizes exact rational Bayesian inversion
    (`ratBayesRecover`, the commutative diagonal specialization of Petz recovery) together with
    exact prior reconstruction and total-variation contraction.
 
 Boundary note: classical Bayesian inversion `ratBayesRecover` and classical total-variation /
 Pinsker–KL recovery inequalities belong strictly to the commutative diagonal layer. On the
-non-commutative quantum CPTP operator layer, naive classical Pinsker–KL recovery bounds fail
-(witnessed on a `2 × 2` Z-dephasing channel with residual violation `+0.022164`), so
-non-commutative recovery requires dedicated operator-layer bounds (such as Barnum–Knill or
-quantum `χ²₁`) rather than transferring classical Pinsker–KL inequalities.
+non-commutative quantum CPTP operator layer they must not be assumed: no theorem of this file covers
+that case. `Geometry.QuantumExactSlice.petzDephase2Witness` shows one `2 × 2` Z-dephasing channel
+where the recovered state differs from the original.
 -/
 
 namespace Dao.Analysis.Probability.RationalStochastic
@@ -484,7 +484,7 @@ def markovHistoryProcess {S : Type*} (V : S → ℝ) (s₀ : S) : List S → ℝ
 
 /-- **`F5` Supermartingale Checker Soundness (`ratSupermartingaleCheckSound`, P2 construction):**
 when `checkRatSupermartingale K V` returns `true`, `V` casts to a real nonnegative Markov
-supermartingale and induces a `Synthesis.IsNonnegSupermartingale` from every initial state `s₀`. -/
+supermartingale and induces a `SequentialDetection.IsNonnegSupermartingale` from every `s₀`. -/
 @[pillar P2 construction]
 theorem ratSupermartingaleCheckSound {S : Type*} [Fintype S]
     (K : RatFinKernel S S) (V : S → ℚ)

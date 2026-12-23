@@ -8,7 +8,9 @@ set_option genInjectivity false
 set_option backward.match.sparseCases false
 
 /-!
-# Open Ontology Boundary, Admissible Distinction Genesis & Awareness-of-Limits (`Dao.Alignment.Theory.OpenOntologyBoundary`)
+# Fixed menus, merged readings, and conditions on a claimed new distinction
+
+(`Dao.Alignment.Theory.OpenOntologyBoundary`)
 
 ## Honest Scope (`DE-30`)
 
@@ -20,7 +22,7 @@ slice for Route 3 item `T1-09`, with explicit boundary links to:
 - `T1-05` (dynamic doing boundary under carrier expansion: `noEscapeReflectsExpandedStep`,
   `escapedTransitionRefutesNoEscape`);
 - `T1-11` (observer awareness-of-limits / self-readout blindness:
-  `selfAuditCannotDetectOwnBlindness`, `awarenessLimitViaFiniteLog`).
+  `selfFlagSameOnMergedStates`, `awarenessLimitViaFiniteLog`).
 
 **What this module does not do (`docs/LOOP.md`, row `L11`):**
 - This module contains **zero** synthetic discrete toy `Q14` circuits, **zero** pre-fed menu
@@ -322,10 +324,10 @@ structure ObserverReadout (S : Type u) (QObs : Type v) where
 /-- **Self-Audit Blindness (`T1-11` negative boundary):**
 When an observer's own readout partition `o.obs` merges two states `s₁, s₂` that split on a
 newly relevant predicate `Novel` (`Novel s₁ ∧ ¬ Novel s₂`), the observer's internal flag
-`o.flag ∘ o.obs` returns the **exact same Boolean** on both states. Hence NO internal
-self-awareness check factoring solely through `o.obs` can alert on the novel split `s₁`
-while staying quiet on the merged state `s₂`. -/
-theorem selfAuditCannotDetectOwnBlindness
+`o.flag ∘ o.obs` returns the **exact same Boolean** on both states. The flag may still warn on
+both. Hence NO internal self-awareness check factoring solely through `o.obs` can alert on the
+novel split `s₁` while staying quiet on the merged state `s₂`. -/
+theorem selfFlagSameOnMergedStates
     {S : Type u} {QObs : Type v}
     (o : ObserverReadout S QObs) (Novel : S → Prop)
     (hSplit : FiberSplit o.obs Novel) :
@@ -371,12 +373,12 @@ theorem refinedReadoutRestoresDiscernment
     ∃ d : QRef → Prop, ∀ s, Safe s ↔ d (v.qNew s) :=
   (refinementResolvesSplitIff v Safe hStable).mp hNoSplit
 
-/-- **Bundled Synthesis (`T1-09` + `T1-05` + `T1-11` + `独 ⊭`):**
-Combines all four structural facts under one theorem without constructing any synthetic
+/-- **Four separate facts in one conjunction (`独 ⊭` is the fourth):**
+States them under one theorem without constructing any synthetic
 `Q14` toy circuit or claiming positive `Q14` closure:
 1. fixed finite menu blindness (`fixedFiniteMenuBlindToUnindexed`);
 2. dynamic carrier escape refutes `NoEscape` (`escapedTransitionRefutesNoEscape`);
-3. observer self-audit blindness (`selfAuditCannotDetectOwnBlindness`);
+3. observer self-audit blindness (`selfFlagSameOnMergedStates`);
 4. normative non-entailment of ontology adoption (`ontologyAdoptionNotEntailed`). -/
 theorem openOntologyBoundarySynthesis
     {S : Type u} {QObs : Type v} {S₁ : Type w} {S₂ : Type x} {A : Type y} {D : Type u}

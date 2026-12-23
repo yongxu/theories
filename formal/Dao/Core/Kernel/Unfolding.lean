@@ -3,7 +3,7 @@ import Dao.Core.Kernel.Arithmetic
 set_option genInjectivity false
 
 /-!
-# Relational Generative Unfolding (`Dao.Core.Kernel.Unfolding`, 一动)
+# Processes, Traces & Projections (`Dao.Core.Kernel.Unfolding`, 一动)
 
 Distilled from:
 - `GenerativeCore` (`26f6d0b99d`)

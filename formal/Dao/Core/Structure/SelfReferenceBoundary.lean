@@ -19,12 +19,12 @@ zero `.injEq` exemption, zero `sorry`) Rank-0 formalization of **Root Question Q
 
 ## Scope & Honesty (`DE-30`)
 
-This module proves structural dichotomies on **formal definition dependency graphs** (`DefGraph`,
+This module proves separate facts about **formal definition dependency graphs** (`DefGraph`,
 `FinDefGraph`) and **boolean self-evaluation code spaces** (`Code → Code → Bool`). It establishes
-precisely when grounded semantic determination holds, when circularity or undefined primitives
-are mathematically unavoidable, and why no code space internally computes its own diagonal truth
-predicate. It does **not** claim to formalize empirical natural-language semantics or explain how
-human readers *"get the point, eventually"* (Q14).
+that in a well-founded graph with given local equations the values of the primitives fix every other
+value, that a nonempty finite graph has an undefined primitive or a cycle, and that a code space
+closed under negation cannot compute its own diagonal. It does **not** claim to formalize empirical
+natural-language semantics or explain how human readers *"get the point, eventually"* (Q14).
 
 ## Contents
 

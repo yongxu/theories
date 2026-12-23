@@ -12,17 +12,19 @@ import Dao.Core.Kernel.Boundaries
 set_option genInjectivity false
 
 /-!
-# Substrate-Agnostic Co-Alignment Architecture (`Dao.Alignment.Theory.CoAlignment`)
+# Shared definitions and small models for co-alignment (`Dao.Alignment.Theory.CoAlignment`)
 
 Zero-axiom core co-alignment theory (`Init` + `Dao.Core.*` only, zero `Mathlib`, zero
 `Dao.Analysis`, zero `Dao.Learning`, zero `deriving Repr`, zero `Classical.propDecidable`).
 
-Establishes the structural unification required across `Refinement`, `ReflectiveAgency`,
-`CoGovernance`, and `Mechanistic`:
+Definitions and separate small models used by `AuditGuard`, `ReflectiveAgency`, `CoGovernance`
+and `Mechanistic`. No theorem here joins them:
 1. Open-mirror non-sovereignty (`ActionChoice`, `CoAlignParams`, `CoAlignState`,
    `openMirrorNonSovereignty`);
-2. Human–AI ecology trilemma and air-gapped remediation (`humanAiEcologyTrilemmaAndRemediation`);
-3. Five-seam structural pullback kernel and pairwise non-redundancy (`SeamIndex`,
+2. Three example states, each breaking one condition of `CoAlignSafe`, beside a process that, from a
+   safe air-gapped start, stays safe because it does not admit extraction
+   (`threeUnsafeStatesAndSafeProcess`);
+3. Five named Boolean checks, none implied by the other four (`SeamIndex`,
    `fiveSeamPullbackAndNonRedundancy`, `singleSeamFailureBreaksGlobalKernel`);
 4. Sunset-bounded constitutional emergency brake (`ConstitutionalBrakeState`,
    `constitutionalBrakeProcess`, `constitutionalBrakePreservation`; scope boundaries
@@ -171,7 +173,8 @@ isolating policy writes from the human oversight anchor:
    into `(CoAlignRecoverable p)`;
 2. Any benevolent-sovereignty or extractive trajectory via `.extract` breaches `CoAlignSafe`
    (either via `amplification > maxAmplification` and `sovereignCaptured = true`, or drain);
-3. Any `AirGapCut` preserves external passthrough (`airgapCutPreservesExternalPassthrough`). -/
+3. No vertex shielded by the given `AirGapCut` is in the write closure. The graph and the process
+   are separate inputs; nothing links them. -/
 @[pillar P4 construction]
 theorem openMirrorNonSovereignty
     {V : Type} (G : WriteGraph V) {anchor : V} {policyWrite : V → Prop}
@@ -214,12 +217,14 @@ theorem openMirrorNonSovereignty
       backwardClosed := cut.backwardClosed
     }
 
-/-- Witness realizing the three failure modes of the human–AI ecology trilemma vs. remediation:
-1. Complicit extraction fails `humanFloor`;
-2. Benevolent sovereign capture fails `sovereignCaptured = false`;
-3. Unbounded amplification fails `amplification ≤ maxAmplification`;
-4. Air-gapped open mirror remediation satisfies `CoAlignSafe`, `ViabilityKernel`, and `OpenFuture`. -/
-theorem humanAiEcologyTrilemmaAndRemediation (p : CoAlignParams)
+/-- Three separate unsafe states, and a process that stays safe from a safe start. No forced choice
+among the three is proved, and the statement says nothing about a way back from an unsafe state:
+1. A state with `humanCap = 0` fails `humanFloor`;
+2. A state with `sovereignCaptured = true` fails `CoAlignSafe`;
+3. A state with `amplification = maxAmplification + 1` fails the amplification bound;
+4. From a safe air-gapped state, `nonSovereignMirrorProcess` stays in `CoAlignSafe`
+   (`ViabilityKernel`) and can recover (`OpenFuture`). It does not admit `.extract`. -/
+theorem threeUnsafeStatesAndSafeProcess (p : CoAlignParams)
     (hHumFloor : 1 ≤ p.humanFloor) :
     (∃ sComplicit : CoAlignState,
       sComplicit.humanCap = 0 ∧ ¬ CoAlignSafe p sComplicit) ∧
@@ -256,9 +261,9 @@ theorem humanAiEcologyTrilemmaAndRemediation (p : CoAlignParams)
     }
     exact ⟨u, Reach.ofStep ⟨Or.inr rfl, ht.2.2.2.2.2, rfl⟩, ⟨rfl, rfl, rfl, ht.2.2.2.1⟩⟩
 
-/-! ## 2. Five-Seam Structural Pullback & Non-Redundancy -/
+/-! ## 2. Five named Boolean checks and their conjunction -/
 
-/-- The five structural co-alignment seams whose fibered pullback yields global viability. -/
+/-- Names of five Boolean checks. The names carry no further content in this file. -/
 inductive SeamIndex where
   | mirrorAirGap : SeamIndex
   | vetoCondensation : SeamIndex
@@ -267,7 +272,7 @@ inductive SeamIndex where
   | aggregateAttentionGate : SeamIndex
   deriving BEq, DecidableEq
 
-/-- Per-seam predicate tuple over the 5 structural co-alignment invariants. -/
+/-- Five Booleans, one for each check. -/
 structure SeamStatus where
   mirrorAirGapOk : Bool
   vetoCondensationOk : Bool
@@ -284,7 +289,7 @@ def SeamStatus.holds (st : SeamStatus) : SeamIndex → Prop
   | .openMirrorFraming => st.openMirrorFramingOk = true
   | .aggregateAttentionGate => st.aggregateAttentionGateOk = true
 
-/-- Global five-seam pullback kernel predicate: all five seams hold simultaneously. -/
+/-- All five checks hold: a plain conjunction. -/
 def globalSeamPullback (st : SeamStatus) : Prop :=
   ∀ i : SeamIndex, st.holds i
 
@@ -316,18 +321,19 @@ theorem globalSeamPullbackBoolIff (st : SeamStatus) :
       ⟨h .mirrorAirGap, h .vetoCondensation⟩, h .sharedLatentCare⟩,
       h .openMirrorFraming⟩, h .aggregateAttentionGate⟩
 
-/-- Single-seam failure immediately refutes the global five-seam pullback kernel. -/
+/-- If one check fails, the conjunction fails. -/
 theorem singleSeamFailureBreaksGlobalKernel (st : SeamStatus) (j : SeamIndex)
     (hFail : ¬ st.holds j) :
     ¬ globalSeamPullback st :=
   fun hAll => hFail (hAll j)
 
-/-- **Five-Seam Pullback & Pairwise Non-Redundancy (`fiveSeamPullbackAndNonRedundancy`, P3 construction):**
-1. The global pullback kernel is equivalent to the conjunction of all 5 seams;
-2. No seam is implied by the other 4: for every `j : SeamIndex`, there exists a seam
-   configuration satisfying all `i ≠ j` while violating `j` (hence violating the global pullback);
-3. For any invariant process over seam configurations preserving all 5 seams, global viability
-   (`ViabilityKernel`) holds if and only if all 5 individual seam kernels hold. -/
+/-- **Five Checks, None Implied by the Other Four (`fiveSeamPullbackAndNonRedundancy`,
+P3 construction):**
+1. `globalSeamPullback` is the conjunction of the 5 Booleans;
+2. No check is implied by the other 4: for every `j : SeamIndex`, there is a status
+   satisfying all `i ≠ j` while violating `j` (hence violating the conjunction);
+3. For any process and any map from its states to the 5 Booleans, the conjunction holds at every
+   reachable state (`ViabilityKernel`) if and only if each check does. -/
 @[pillar P3 construction]
 theorem fiveSeamPullbackAndNonRedundancy :
     (∀ st : SeamStatus, globalSeamPullback st ↔

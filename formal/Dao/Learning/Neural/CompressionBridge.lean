@@ -22,7 +22,7 @@ import Dao.Learning.Neural.SuperpositionAndLoRA
 Proved inside this model:
 - `ApproxCausalQuotient` and `ApproxWriteIsolated` parametric `ε`-tolerance families and `ε = 0` limits.
 - `weightDecayReadoutConvergesToGivenQuotient` (compat alias
-  `grokkingPhaseTransitionInstantiatesCausalQuotient`), `leapStaircaseInstantiatesHierarchicalCompression`,
+  `grokkingPhaseTransitionInstantiatesCausalQuotient`), `staircaseDepthAndCodebookCosts`,
   and `superpositionOverloadTradeoff`.
 - Merged `CausalReadout`: `readoutBisim`, `fiberReadoutBisim`, `readoutBisimZeroIff`,
   `fiberCausalEquivOfZero`, `fiberReadoutBisimOfTendsto`, `fiberCausalEquivOfTendsto`.
@@ -179,7 +179,7 @@ theorem approxWriteIsolatedZeroIffReal
 
 end ApproxWrite
 
-/-! ## 1. Grokking Phase Transition ↔ Minimal Causal Quotient -/
+/-! ## 1. Weight Decay Drives a Readout to a Given Quotient -/
 
 /-- Discrete quotient plant induced by a symmetry quotient `q : X → Q` with section `sec` and
 factored readout `dec : Q → Out` (admissible interventions preserve `q`-fibers). -/
@@ -223,21 +223,21 @@ private theorem absVecDotLeOfSqNormLe {d : ℕ} {B : ℝ} (hB : 0 ≤ B) (w v : 
     exact hCS.trans (mul_le_mul_of_nonneg_left hv (vecSqNormNonneg w))
   exact (sq_le_sq.mp hSq).trans_eq (abs_of_nonneg hRB)
 
-/-- **Bridge Theorem 1 (`grokkingPhaseTransitionInstantiatesCausalQuotient`, P1 construction):**
-One weight-decay trajectory `w_t = wdTraj η ℓ wSpur0 0 t` and predictor
+/-- **Bridge Theorem 1 (`weightDecayReadoutConvergesToGivenQuotient`, P1 construction):**
+Weight decay `w_t = wdTraj η ℓ wSpur0 0 t` at `ℓ = 0` and at `ℓ = lam` (two runs, not stages), and
 `pred ℓ t x = dec (q x) + vecDot w_t (phi x)` with `vecSqNorm (phi x) ≤ B²` over a **pre-given**
 quotient `q`, section `sec` (`q (sec k) = k`), and injective `dec`.
 *Scope note:* `C := quotientProjectionSystem q sec dec` constructs the `CausalCompressionSystem`
 directly from the pre-given `(q, sec, dec)` (`passiveStep := sec ∘ q`, `interventions :=`
 `q`-fiber-preserving maps, `eval := dec ∘ q`), rather than deriving `q` from `wdTraj`. Thus
-`IsCausalQuotient C q` holds by construction of `C`, while Phase II establishes genuine
+`IsCausalQuotient C q` holds by construction of `C`, while item 2 proves
 `ApproxCausalQuotient` convergence `ε_t = 2 √(vecSqNorm wSpur0) B (1 - η lam)^t → 0`.
-1. **Phase I (`ℓ = 0`, frozen trajectory):** `pred 0 t = pred 0 0`; the nonzero gap `hGap` induces
+1. **Run with `ℓ = 0` (frozen):** `pred 0 t = pred 0 0`; the nonzero gap `hGap` induces
    `FiberSplit q` and blocks `ApproxCausalQuotient` below `|vecDot wSpur0 (phi x₀) - vecDot wSpur0 (phi y₀)|`;
-2. **Phase II (`ℓ = lam > 0`, ε-bridge):** `pred lam t` is an `ApproxCausalQuotient` at
+2. **Run with `ℓ = lam > 0`:** `pred lam t` is an `ApproxCausalQuotient` at
    `ε_t → 0`, `pred lam t x → dec (q x)`, and the independent `wSym0` block stays in its
    `ViabilityKernel`;
-3. **Phase III (exact `ε = 0` limit):** `C.eval = dec ∘ q` satisfies `ApproxCausalQuotient C C.eval q 0`,
+3. **The given limit (`ε = 0`):** `C.eval = dec ∘ q` satisfies `ApproxCausalQuotient C C.eval q 0`,
    `IsCausalQuotient C q`, `minimalCausalQuotientUniversal`, and `ModularSurgicalQuotient`. -/
 @[pillar P1 construction, refines Dao.Core.Structure.CausalCompression.minimalCausalQuotientUniversal]
 theorem weightDecayReadoutConvergesToGivenQuotient {d : ℕ}
@@ -292,7 +292,7 @@ theorem weightDecayReadoutConvergesToGivenQuotient {d : ℕ}
     intro ℓ t x y hq
     rw [hPredEq, hPredEq, hq]
     ring
-  -- Phase I
+  -- the run with `ℓ = 0`
   have hFrozen : ∀ t : ℕ, pred 0 t = pred 0 0 := by
     intro t
     funext x
@@ -306,7 +306,7 @@ theorem weightDecayReadoutConvergesToGivenQuotient {d : ℕ}
     have h := hA.readoutApprox x₀ y₀ hq₀
     rw [hFiberDiff 0 t x₀ y₀ hq₀, mul_zero, sub_zero, one_pow, one_mul] at h
     exact absurd h (not_le.mpr hε)
-  -- Phase II
+  -- the run with `ℓ = lam`
   have hr0 : 0 ≤ 1 - η * lam := sub_nonneg.mpr hProd.le
   have hr1 : 1 - η * lam < 1 := sub_lt_self 1 (mul_pos hη hlam)
   have hPow : Tendsto (fun t : ℕ => (1 - η * lam) ^ t) atTop (𝓝 0) :=
@@ -344,9 +344,9 @@ theorem weightDecayReadoutConvergesToGivenQuotient {d : ℕ}
     intro ε hε
     obtain ⟨T, hT⟩ := eventually_atTop.mp (hεLim.eventually (gt_mem_nhds hε))
     exact ⟨T, fun t ht => (hApproxT t).mono (hT t ht).le⟩
-  have h3 := threePhaseQuotientReorganization hη hlam hProd wSpur0 wSpur0 wSym0 u_q
+  have h3 := weightDecayThreeFactsGivenQuotient hη hlam hProd wSpur0 wSpur0 wSym0 u_q
     hInit gSym hg q _ hSplitMem (fun _ => True)
-  -- Phase III: the exact quotient is the limit of the trajectory
+  -- the given quotient at `ε = 0`
   have hExact : ApproxCausalQuotient C C.eval q 0 :=
     approxCausalQuotientOfTendsto (fun t => pred lam t) C.eval εSeq hApproxT hεLim hPredLim
   have hIsQuot : IsCausalQuotient C q := (approxCausalQuotientZeroIff C q).mp hExact
@@ -363,12 +363,13 @@ theorem weightDecayReadoutConvergesToGivenQuotient {d : ℕ}
     ⟨hApproxT, hεLim, hPredLim, hEventually, h3.2.2.1.2.1, h3.2.2.1.2.2.2⟩,
     ⟨hExact, hIsQuot, hRealizes, hMin.1, hMin.2.2.1 sec hBack⟩⟩
 
-/-! ## 2. Leap-1 Staircase Curriculum ↔ Hierarchical `L0 -> L1 -> L2` Compression -/
+/-! ## 2. Leap-1 Staircase Correlations, and Two-Level Codebook Costs with the Same `K` -/
 
-/-- **Bridge Theorem 2 (`leapStaircaseInstantiatesHierarchicalCompression`, P4 construction):**
+/-- **Bridge Theorem 2 (`staircaseDepthAndCodebookCosts`, P4 construction):**
 The staircase depth `K` is the shared parameter. A nested chain `S₀ ⊂ S₁ ⊂ ⋯ ⊂ S_K` of `n ≥ 3`
 bits, one new bit per stage, is read as a 2-level workload whose `L1` motif (one leap-1 stage, `b`
-primitives) is reused `r = K` times inside the `L2` curriculum, invoked `m` times:
+primitives) is reused `r = K` times inside the `L2` motif, invoked `m` times. The costs are
+given numbers. The parity facts and the cost facts share only `K`:
 1. **Depth bookkeeping**: `|S_j| = |S₀| + j`, hence `K ≤ n`;
 2. **Flat wall at the staircase top**: every predictor of degree `< |S₀| + K` has zero correlation
    with, and MSE `≥ 1` against, the top parity `walshParity S_K` (`kXorZeroLinearGradientWall`);
@@ -377,10 +378,10 @@ primitives) is reused `r = K` times inside the `L2` curriculum, invoked `m` time
 4. **Exact depth threshold**: inner reuse pays (`cDef1 + b + K * cRef1 < K * b`) iff
    `cRef1 < b ∧ (cDef1 + b) / (b - cRef1) + 1 ≤ K` (`coalescenceLeverageThresholdIff`);
 5. **Cost separation at `r = K`**: under the depth threshold and the outer threshold
-   `(cDef2 + K cRef1) / (K cRef1 - cRef2) + 1 ≤ m`, nested `L0 -> L1 -> L2` compression strictly
-   beats every flat codebook (`hierarchicalCompressionBeatsFlat` with `r = K`). -/
+   `(cDef2 + K cRef1) / (K cRef1 - cRef2) + 1 ≤ m`, the nested `L0 -> L1 -> L2` cost is below three
+   fixed flat costs (`hierarchicalCompressionBeatsFlat` with `r = K`), not every flat codebook. -/
 @[pillar P4 construction, refines Dao.Core.Structure.CausalCompression.hierarchicalCompressionBeatsFlat]
-theorem leapStaircaseInstantiatesHierarchicalCompression
+theorem staircaseDepthAndCodebookCosts
     {N aWell sSaddle : ℕ} (V : ℕ → ℝ) (hN : 0 < N) (haLe : aWell ≤ sSaddle) (hsLt : sSaddle < N)
     (hMin : ∀ j : ℕ, j < N → V aWell ≤ V j)
     (hMax : ∀ k : ℕ, k < N → edgeBarrier V k ≤ edgeBarrier V sSaddle)
@@ -443,8 +444,9 @@ theorem leapStaircaseInstantiatesHierarchicalCompression
   exact ⟨hk.1, hk.2.2⟩
 
 /-- Unit-cost instance of Bridge Theorem 2: with one-unit definition/reference costs and a
-two-primitive leap-1 motif (`b = 2`: previous parity × new bit sign), nested compression beats
-every flat codebook exactly from staircase depth `K ≥ 4` on (and `m ≥ 2` invocations). -/
+two-primitive leap-1 motif (`b = 2`: previous parity × new bit sign), inner reuse pays exactly when
+`K ≥ 4`. If also `m ≥ 2`, nested compression costs less than each of the three flat strategies in
+`FlatCodebookKind`. -/
 theorem staircaseUnitCostDepthThreshold (K m : ℕ) :
     ((1 + 2 + K * 1 < K * 2) ↔ 4 ≤ K) ∧
     (4 ≤ K → 2 ≤ m → ∀ strat : FlatCodebookKind,

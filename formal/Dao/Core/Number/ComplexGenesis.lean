@@ -9,14 +9,18 @@ set_option genInjectivity false
 set_option backward.match.sparseCases false
 
 /-!
-# Operational Quarter-Turn Genesis of Complex Structure (`Dao.Core.Number.ComplexGenesis`)
+# Quarter-Turn Systems & Gaussian Integers (`Dao.Core.Number.ComplexGenesis`)
 
 ## Honest Scope, Assumptions & Boundaries (`DE-30`)
 
 This module gives a strictly `#[]`-axiom (`Init`-only, zero `propext`, zero `Classical.choice`,
 zero `Quot.sound`, zero `funext`, zero `.injEq`, zero `sorry`, zero `omega`, zero Mathlib) Lean 4
-formalization of how complex structure (`J² = -I`, `ℤ[i]`) emerges operationally from a four-beat
-quarter-turn signature together with a single unit step and origin observation ("从理生复数"):
+formalization of quarter-turn systems. The laws of §1 take as given a turn whose fourth power is the
+identity, a unit step that two turns reverse, and questions that see only the origin. On the
+carriers of §2, two states (axis-reduced ones, for `QuadStock`) are behaviorally equal exactly when
+their net displacements in `ℤ[i]` are equal, and there the squared turn acts as `-1`
+("从理生复数"). On `PhaseWalk` the fourth power of the turn is the identity only up to behavior.
+The turn is given; its origin is not explained:
 
 - **§1 (Four-Beat Operational System `PhaseSystem` & Derived `PhaseSameUnit`).**
   Defines `PhaseSystem (S I C)` with `origin`, `step`, `turn`, `ask`, `seedTag` (**no** separate
@@ -31,7 +35,9 @@ quarter-turn signature together with a single unit step and origin observation (
   strict `turnFour` together with tag-blind `stepWestSeedCancels` actually implies literal step
   equality `step i s = step seedTag s`, derives `sameUnitOfPhaseOpLaws` via an explicit `Lfp`
   relation `PhaseSyncGen` and `SoundFor.withinBest`, proves `derivedAxisSeparation` from an
-  origin-separating query plus `eastNorthNotCancel`, and exhibits `coordPhaseSysSatisfiesPhaseOpLaws`
+  origin-separating query plus the
+  premise that a west step does not cancel a north step, and exhibits
+  `coordPhaseSysSatisfiesPhaseOpLaws`
   on `Quad (Signed CanonicalStock)` for consistency.
 
 - **§2A (Coordinate-Free Heterogeneous Local-Cancellation Carrier `QuadStock TreeTag`).**
@@ -49,8 +55,8 @@ quarter-turn signature together with a single unit step and origin observation (
   `quadStockCoord : QuadStock TreeTag → Quad (Signed CanonicalStock)` via
   `StockInitiality.normalizeStock` and `signedDiff`, proves the reachable axis-reduced invariant
   `quadStockReachAxisReduced`, `isOriginQuadStockIffCoordZeroOfReduced`, `quadStockCoordStep`
-  (`step ↦ +1`), `quadStockCoordTurn` (`turn ↦ ×i`), and the flagship bidirectional emergence
-  theorem `quadStockBehEqIffCoordEq` (plus `quadStockBehEqIffCoordEqOfReach`). Derives
+  (`step ↦ +1`), `quadStockCoordTurn` (`turn ↦ ×i`), and, on axis-reduced states, the
+  equivalence `quadStockBehEqIffCoordEq` (plus `quadStockBehEqIffCoordEqOfReach`). Derives
   `quadStockSameUnit`, `quadStockCommutingAxes` (even literally equal for all raw `q`),
   `quadStockDerivedInversion` (on `AxisReduced` states), `quadStockQuarterTurnSquaredIsNeg`,
   `quadStockOrthogonalAxisSeparated`, and surjective `encodeQuadStock` with reachability and
@@ -68,8 +74,8 @@ quarter-turn signature together with a single unit step and origin observation (
   with intertwining, and `quadStockBehEqBridgeToPhaseWalk` proving that coordinate-free `quadStockSys`
   and `phaseWalkSys` generate the exact same `ℤ[i]` behavioral quotient.
 
-- **§3 (Four-Regime Operation-Sweep Dichotomy `phaseOperationSweepDichotomy`).**
-  All four regimes run on the *same* carrier `PhaseWalk TreeTag`:
+- **§3 (Four Example Regimes of Operations, `phaseFourRegimeQuotients`).**
+  All four run on the *same* carrier `PhaseWalk TreeTag`. That no other regime exists is not stated:
   1. **Drop `turn`** (`step` + `isOrigin` only): collapses on `StepReach` to 2 states
      `{origin, away}` (`stepOnlyCollapsesToTwoStates`).
   2. **Replace 4-cycle `turn` with 2-cycle `flip := turn2`** (`(a, b) ↦ (-a, -b)`): reachable
@@ -77,7 +83,7 @@ quarter-turn signature together with a single unit step and origin observation (
      (`flipRegimeStaysOneDimensional`), and via `ComplexAlgebra.noHalfInversionOnSigned` neither a
      scalar square root of `-1` nor an additive half-inversion `J² = -I` exists inside that 1D
      quotient (`flipRegimeAdmitsNoHalfInversion`; both `.1` and `.2` are bundled in
-     `phaseOperationSweepDichotomy`).
+     `phaseFourRegimeQuotients`).
   3. **Full 4-cycle `turn`** + `step` + `isOrigin`: full 2D Gaussian integer quotient `ℤ[i]`
      (`phaseWalkBehEqIffEvalEq`, `encodeCoord`).
   4. **Tag / order query breaks quotient**: `phaseTagQueryBreaksSameUnit` (single tag-reading
@@ -976,7 +982,7 @@ theorem phaseBehEqQsTranslate (z : Quad (Signed CanonicalStock))
       | .neg p => phaseBehEqTurn2 (hStepN (canonicalStockInitial.step p) (phaseBehEqTurn2 huv))
   hShift z.re (phaseBehEqTurn (hShift z.im (phaseBehEqTurn3 h)))
 
-/-- **Flagship Bidirectional Emergence Theorem (§2A):** on `AxisReduced` states of the
+/-- **Behavioral Equality Is Equal Displacement (§2A):** on `AxisReduced` states of the
 coordinate-free heterogeneous system `quadStockSys` (with pure structural emptiness observation),
 behavioral equivalence coincides *exactly* with equality of net displacement in `ℤ[i]`. -/
 theorem quadStockBehEqIffCoordEq {q₁ q₂ : QuadStock TreeTag}
@@ -1529,7 +1535,7 @@ theorem quadStockBehEqBridgeToPhaseWalk :
           (fun h => (evalWalkEncodeCoord (quadStockCoord q₁)).symm.trans (h.trans (evalWalkEncodeCoord (quadStockCoord q₂)))))
         (phaseWalkBehEqIffEvalEq (encodeCoord (quadStockCoord q₁)) (encodeCoord (quadStockCoord q₂))).symm)⟩
 
-/-! ## §3. Four-Regime Operation-Sweep Dichotomy on `PhaseWalk TreeTag` -/
+/-! ## §3. Four Example Regimes of Operations on `PhaseWalk TreeTag` -/
 
 /-! ### Regime 1: Drop `turn` (`step` + `isOrigin` only) → 2-State Collapse -/
 
@@ -1773,11 +1779,11 @@ theorem phaseOrderQueryBreaksCommutativity :
    (phaseWalkBehEqIffEvalEq ne1 ne2).mpr hEvalEq,
    fun hBeh => (phaseBehEqNow hBeh PUnit.unit).mp trivial⟩
 
-/-! ### Flagship Summary: Four-Regime Dichotomy on `PhaseWalk TreeTag` -/
+/-! ### Flagship Summary: Four Example Regimes on `PhaseWalk TreeTag` -/
 
-/-- **Flagship (§3):** Four-regime operation-sweep quotient dichotomy on the *same* carrier
-`PhaseWalk TreeTag`. -/
-theorem phaseOperationSweepDichotomy :
+/-- **Flagship (§3):** Four example regimes of operations on one carrier, `PhaseWalk TreeTag`: three
+quotients, then one where `PhaseSameUnit` and `PhaseBehEq` fail. Other regimes are not ruled out. -/
+theorem phaseFourRegimeQuotients :
     (∀ w₁ w₂, StepReach w₁ → StepReach w₂ →
       (StepOnlyBehEq w₁ w₂ ↔ (isOriginWalk w₁ ↔ isOriginWalk w₂))) ∧
     ((∀ w, PhaseReach flipPhaseSys w → (evalWalk w).im = Signed.zero) ∧

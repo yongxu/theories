@@ -7,7 +7,7 @@ import Mathlib.Data.Fintype.BigOperators
 import Mathlib.Tactic
 
 /-!
-# Probabilistic Adaptive Multi-Turn Dialogue Sync (`Dao.Analysis.ProbAdaptiveSync`)
+# Probabilistic Adaptive Multi-Turn Dialogue Sync (`Dao.Analysis.Quotients.ProbAdaptiveSync`)
 
 Rank-1 quantitative lift of `Dao.Core.Communication.AdaptiveSerialSync` into finite Markov distributions and
 kernels (`0 sorryAx`, standard Mathlib axioms `[propext, Classical.choice, Quot.sound]` only,
@@ -35,7 +35,8 @@ domain-free):
    Proves a Le Cam / total-variation separation ceiling: when two initial regime laws `μ₀, μ₁`
    induce report marginals within `δ = tvDist (reportMargin ch w μ₀) (reportMargin ch w μ₁)`,
    no single-step interactive response can separate report-mediated outcome probabilities by more
-   than `δ` (collapsing to `0` at `δ = 0`), and incompatible regimes cannot achieve average
+   than `δ` (collapsing to `0` at `δ = 0`). The state-level bound assumes that second-step success
+   depends only on the chosen action. Incompatible regimes cannot achieve average
    single-step interactive target probability above `(1 + δ) / 2` (collapsing to `1 / 2` at
    `δ = 0`), quantitatively lifting `Dao.Core.Communication.AdaptiveSerialSync.overlappingReportBlocksAdaptiveSync`.
 5. **Stochastic XOR Witness (`stochXorPeer`, `probAdaptiveBeatsBroadcastWitness`):**

@@ -23,7 +23,7 @@
 ### 1.2 神经网络与「文」的两道硬分叉（为何不能只靠 LLM 自己完成「文」的承诺）
 
 1. **漂移把合并的两种情形分开时，缓存压缩会自动失明（Automated Inattention）`[已证/仓库现有]`：**  
-   [`cachedCompressionInducesAutomatedInattention`](../../../formal/Dao/Core/Extensions/AttentionAndCompression.lean#L471) 证明：一旦预编译词元 `C.token` 把一组切片 `C.dims` 折叠固化，当真实世界在某条切片 `d ∈ C.dims` 上发生漂移（`FDrift.slice d s₁ ≠ FDrift.slice d s₂`）并劈开生死谓词 `Viable` 时，**只要漂移前观测一致，`C.token s₁ = C.token s₂` 必定成立**——一切依赖冻结解码器 `Code → Bool` 与 `C.token`-闭合证书的判断全部失效。  
+   [`cachedCompressionInducesAutomatedInattention`](../../../formal/Dao/Core/Extensions/AttentionAndCompression.lean#L475) 证明：一旦预编译词元 `C.token` 把一组切片 `C.dims` 折叠固化，当真实世界在某条切片 `d ∈ C.dims` 上发生漂移（`FDrift.slice d s₁ ≠ FDrift.slice d s₂`）并劈开生死谓词 `Viable` 时，**只要漂移前观测一致，`C.token s₁ = C.token s₂` 必定成立**——一切依赖冻结解码器 `Code → Bool` 与 `C.token`-闭合证书的判断全部失效。  
    在部署期权重冻结的 LLM 上，这一机制与 [`frozenSlowStateDriftWallVsEmbodiedCoBecoming`](../../../formal/Dao/Core/Extensions/AdaptiveHorizons.lean#L731) 叠加：哪怕快上下文调度 `sched` 每步做到窗内最优，一旦外部制度漂移越过慢权重容限，宿主储备必归零。`[构造/推演]` 换言之，**LLM 在推理期只能靠注意力重组已有切片（`解字 / decompressionRestoresLostDistinction`），却无法凭单次前向自身生出未曾见过的稳定慢算子（`开维`）。**
 2. **有损思维链（Lossy CoT）会直接在 1D 串行流内复现 `FiberSplit` `[已证/仓库现有]`：**  
    虽然 `externalizedScratchpadLiftsFixedDepth` 证明把中间状态外写回 1D 串行流可以绕过固定深度限制，但 [`lossyScratchpadRefutesRecurrence`](../../../formal/Dao/Core/Extensions/AdaptiveHorizons.lean#L1256) 紧接着封死了廉价乐观：**只要落盘到 1D 序列里的草稿摘要 `q : State → ScratchTok` 合并了两个在下一步转移下会分岔的状态（`q s₁ = q s₂` 但 `q (next s₁ a) ≠ q (next s₂ a)`），就构成 `FiberSplit q`，任何依赖该草稿的递推律都不存在。**  
@@ -55,7 +55,7 @@
    - **把「缺口显影」一等化：** 严格区分 `未`（未形式化/搜索未及）与 `缺`（**有核内反例见证的不可判性**）。当 `Γ` 对目标理只对上一部分时，若搜索能在当前境里构造出一对同在观察窗下、结论却一真一假的单元实例（正是 [`Observation.lean`](../../../formal/Dao/Core/Kernel/Observation.lean) 的 `FiberSplit` / `closedIffNotFiberSplit`），系统就输出带见证的 `缺`——**把隐藏分岔直接端到台面上，而不是选一个看似合理的默认绑定糊弄过去。**
 3. **活的拓扑聚焦与「验路—信念—期限」闭环 `[已证/仓库现有]` + `[构造/推演]`**  
    - **无括号零回指的中间路线（不退回过家家）：** 针对文言常见零回指与隐含主语，核外附表（[`ONE-WEN.zh.md`](../wen-unification/ONE-WEN.zh.md#L104,L128)）可按类型兼容与显著度给出候选，但**附表本身不被信任**——每个绑定都必须交回核做类型检查；若多个候选均通过类型检查（真歧义），绝不靠启发式硬选一个，而是如实报出并列候选项（或置为 `缺`），把裁决权交给透视图或外部交互。
-   - **从 `缺` 长出最粗一问（`验路`）：** 一旦捕获一对 `FiberSplit` 见证，[`endogenousGenesisOfAgreeWitness`](../../../formal/Dao/Core/Kernel/Openness.lean#L801) 与 [`cachedCompressionOpensEndogenousDimension`](../../../formal/Dao/Core/Extensions/AttentionAndCompression.lean#L826) `[0-axiom]` 表明：加上一个可判定探针即在核内生成开维阶段，把分裂愈合为新协调轴。对应的「说」不必全盘审问，只需输出**恰好能劈开该对实例的最粗是非问**（打上 `验` 墙，要求去现实测试）以及距不可逆动作的最晚期限（[`ONE-WEN.zh.md`](../wen-unification/ONE-WEN.zh.md#L184-L194)）。
+   - **从 `缺` 长出最粗一问（`验路`）：** 一旦捕获一对 `FiberSplit` 见证，[`openByProbeOfAgreeWitness`](../../../formal/Dao/Core/Kernel/Openness.lean#L801) 与 [`cachedCompressionOpensDimension`](../../../formal/Dao/Core/Extensions/AttentionAndCompression.lean#L831) `[0-axiom]` 表明：加上一个可判定探针即在核内生成开维阶段，把分裂愈合为新协调轴。对应的「说」不必全盘审问，只需输出**恰好能劈开该对实例的最粗是非问**（打上 `验` 墙，要求去现实测试）以及距不可逆动作的最晚期限（[`ONE-WEN.zh.md`](../wen-unification/ONE-WEN.zh.md#L184-L194)）。
 4. **表示无关双射皮肤与逐条内容桥（封死形式漂移） `[已证/仓库现有]`**  
    - [`BLUEPRINT.zh.md`](../wen-compression-tree/BLUEPRINT.zh.md) 的 `Wen-Core`（`539` 条纯 `S1` 定理导出 0 公理 Lean 4，通过 Rust + 零导入 WASM + Lean 4 三核门，经外置 [`skin_map.json`](../../../wen/wen-core/skin_map.json) 纯单语往返逐字节同一）已经证出：**真正承载推理的是 `3+1` μCIC 内核（`K0-SORT / K0-PI / K0-IND / K0-WALL`）与紧凑压缩点 DAG，字面词表只是可置换的双射句柄。**
    - 而在库与 `formal/Dao` 的连接处，[`wen/bridges/README.md`](../../../wen/bridges/README.md) 通过**不引用双方定理证明的逐项等价（`WenHypᵢ ↔ DaoHypᵢ`）+ Guard 传递闭包审计**，机械保证两边核验的是**同一句话**而非同名不同义。

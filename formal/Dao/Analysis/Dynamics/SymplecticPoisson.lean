@@ -18,7 +18,7 @@ Proved inside this module:
    - `PhaseSpace n := Fin n ⊕ Fin n → ℝ`, canonical skew-symmetric matrix
      `symplecticJ n := Matrix.J (Fin n) ℝ = fromBlocks 0 (-1) 1 0`, and bilinear form
      `omega2n u v := dotProduct u (symplecticJ n *ᵥ v)`.
-   - `omega2nSkew`, `omega2nNondegenerate`, `omega2nLinearLeft`, `omega2nLinearRight`, and
+   - `omega2nSkew`, `omega2nSelf`, `omega2nNondegenerate`, and
      `symplecticMatrixPreservesOmega` (connecting `Matrix.symplecticGroup (Fin n) ℝ` directly to
      preservation of `omega2n`).
 2. **Smooth Poisson Bracket & Genuine `C²` Jacobi Identity**:
@@ -49,11 +49,11 @@ Proved inside this module:
      `Matrix.symplecticGroup (Fin n) ℝ` preserving `omega2n` for all `t : ℝ`.
 5. **Non-Hamiltonian Damping Counterexample**:
    - `dampedOscillatorMatrix γ` for the damped 1D oscillator `q̇ = p`, `ṗ = -q - γ p`.
-   - `dampedFlowOmegaDecay`: for any `γ : ℝ` and any pair of trajectories solving
-     `u' = A *ᵥ u`, `v' = A *ᵥ v` (in particular under `matExpFlow (dampedOscillatorMatrix γ)`),
+   - `dampedFlowOmegaDecay`: for any `γ : ℝ` and any two trajectories of
+     `matExpFlow (dampedOscillatorMatrix γ)`,
      `omega2n (u t) (v t) = Real.exp (-γ * t) * omega2n (u 0) (v 0)` for all `t : ℝ`.
    - `nonHamiltonianDampingBreaksSymplectic`: for every `γ > 0`, the explicit damped flow on
-     `u₀ = Sum.elim ![1] ![0]`, `v₀ = Sum.elim ![0] ![1]` satisfies the exact decay law and
+     `u₀ = Sum.elim ![0] ![1]`, `v₀ = Sum.elim ![1] ![0]` satisfies the exact decay law and
      breaks symplectic preservation (`omega2n (u 1) (v 1) ≠ omega2n u₀ v₀`), while the matrix
      fails `IsHamiltonianMatrix`.
 

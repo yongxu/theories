@@ -480,7 +480,7 @@ theorem preOutcomeControlTransportTransfersStrategySafeReach
     obtain ⟨s', hStepM, hRel'⟩ := hPost x' hStepW
     exact ih s' hStepM (hInv x₀ b x' hStepW hDx₀) hRel'
 
-/-- Every `StrategyReach`-based open-future kernel yields `Persistence.OpenFuture`. -/
+/-- Every `StrategyReach`-based open-future kernel yields `Deadlines.OpenFuture`. -/
 theorem strategyOpenFutureToOpenFuture
     {P : Process S ActM} {Safe Recover : S → Prop} {s₀ : S}
     (hStratOpen : ViabilityKernel P (fun s => Safe s ∧ StrategyReach P Recover s) s₀) :

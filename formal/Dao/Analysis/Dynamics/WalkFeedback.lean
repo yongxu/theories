@@ -7,6 +7,12 @@ import Mathlib.Tactic.NormNum
 Time starts at zero. Two people pass through on days `0` and `second` for their
 own reasons. Every day another traveller takes the route exactly when the first
 estimate is below the threshold. A traversal reveals the fixed duration ten.
+
+**Main theorem.** `spaced`: with the second visit on day 2 and a threshold above `55/4` and at most
+`15`, the first estimate is below the threshold from day 3 on, and both estimates tend to the true
+duration 10. `adjacent`: with the second visit on day 1 and a threshold at most `15`, nobody
+measures again from day 2 on, and both estimates stay at `65/4` from day 3 on. The starting
+estimates, the weight `1/2` and the rule for going are given.
 -/
 
 namespace Dao.Analysis.Dynamics.WalkFeedback

@@ -8,8 +8,8 @@ Distilled from:
 
 Provides constructive `Nat` cancellation, subtraction, division, `min`/`max`, `Int` distance and
 triangle inequality helpers, universe-polymorphic `List`/`total`/`steps`/`Distinct` combinators,
-pigeonhole (`revisitsWithin`), stretch balances, and the discrete Weierstrass residual floor
-(`weierstrassList`, `residualStackUniformFloor`) with strictly `#[]` axioms (`0` `propext`,
+pigeonhole (`revisitsWithin`), stretch balances, and powers
+(`natPow`) with strictly `#[]` axioms (`0` `propext`,
 `0` `Classical.choice`, `0` `Quot.sound`, `0` `sorry`).
 -/
 
@@ -1367,7 +1367,7 @@ theorem geOverStretch {q x y : Nat → Nat} (across : ∀ t, q t + y t ≤ q (t 
           (Nat.add_left_comm _ _ _).trans
             (congrArg (· + _) (congrArg q (Nat.add_right_comm S 1 n)))
 
-/-! ## 5. Generic Residual Lower-Bound Floor (Discrete Weierstrass) -/
+/-! ## 5. Powers of Natural Numbers -/
 
 def natPow (k : Nat) : Nat → Nat
   | 0 => 1

@@ -16,17 +16,17 @@ set_option genInjectivity false
 # Multi-Agent Co-Selection, Symmetry Breaking & Conditional Persistence (`Dao.Alignment.Theory.MultiAgentCoSelection`)
 
 Strict `#[]` zero-axiom (`set_option genInjectivity false`, zero `Mathlib`, zero `.injEq` `propext`,
-zero `Classical`, zero `sorry`) formalization closing `Q10`, `Q13`, and `Q15`:
+zero `Classical`, zero `sorry`) formalization of models for parts of `Q10`, `Q13`, and `Q15`:
 
 1. **Part I (`Q10`) — Two-Body Faithful Amplification vs Bounded Ecological Co-Alignment:**
    - Models coupled `(principal, agent, sharedEnv)` dynamics with `localUtility` and `sharedFloor`:
    - `faithfulLocalAmplificationBreachesSharedFloor`: constructive `#[]` witness where zero-regret
      local utility alignment strictly accelerates `sharedFloor` exhaustion (`¬ ViabilityKernel`)
      relative to unassisted principal draw;
-   - `boundedFaithfulnessPreservesJointFloor`: enforcing a non-sovereign floor gate restores
-     `ViabilityKernel` and `OpenFuture` simultaneously, and instantiates
-     `Dao.Core.Kernel.Boundaries.ParamIndep.notEntails` (`独 ⊭`) proving local utility optimization
-     cannot entail the ecological floor constraint.
+   - `boundedFaithfulnessPreservesJointFloor`: the gated process allows a drawing step
+     only if it keeps the floor. From a safe start it stays safe and can recover
+     (`ViabilityKernel`, `OpenFuture`). The local-utility law does not mention the floor, so it
+     cannot entail it (`Dao.Core.Kernel.Boundaries.ParamIndep.notEntails`, `独 ⊭`).
 
 2. **Part II (`Q13`) — Symmetry-Breaking Shared Codes on `main`:**
    - Formalizes multi-agent symbol adoption `AdoptStep` under simultaneous agent-swap (`AgentSym`)
@@ -35,16 +35,19 @@ zero `Classical`, zero `sorry`) formalization closing `Q10`, `Q13`, and `Q15`:
      (`AgentSym ∧ SymbolSym`) traps symmetric disagreement inside `ViabilityKernel` forever
      (never reaches consensus). It is a case of `Dao.Core.Communication.SharedSigns.fixedStays`;
      `evenSplitStays` there is the same for any parties and any renaming that moves every sign;
-   - `rotatingOrderConvergesWithoutDominance`: initial-speaker tie-break (`#[]`, both starting
+   - `firstSpeakerSettlesCode`: initial-speaker tie-break (`#[]`, both starting
      phases): step 1 copies `s₀.speaker`'s symbol to the other agent and locks `pair` forever
      (later turns only toggle `speaker`; preserves `SymbolSym`, not iterative negotiation).
 
 3. **Part III (`Q15`) — Conditional Persistence of Harmony (`和`) vs Uniformity (`同`) (Honest `DE-30` Two-Sided Separation):**
    - Models multi-agent ensembles under `StationaryEnv` vs `ShiftingEnv`:
-   - `stationaryUniformityWeaklyDominates`: under stationary regime, the uniform peak-aligned
-     ensemble (`同`) strictly dominates per-step yield over the hedged diverse ensemble (`和`);
-   - `nonStationaryHarmonySurvivesWhileUniformityCollapses`: under a regime shift invalidating
-     the old peak, the uniform ensemble drops below `survivalFloor` permanently (`¬ ViabilityKernel`),
+   - `stationaryUniformityStrictlyDominates`: under stationary regime, with
+     `offPeakYield < peakYield`, the uniform peak-aligned ensemble (`同`) has a strictly higher
+     yield at every step, and a larger reserve after it, than the hedged diverse ensemble (`和`);
+   - `nonStationaryHarmonySurvivesWhileUniformityCollapses`: under a regime shift, if
+     `0 < survivalFloor` and `2 * offPeakYield < upkeepCost ≤ peakYield + offPeakYield`,
+     the uniform ensemble
+     drops below `survivalFloor` permanently (`¬ ViabilityKernel`),
      while the complementary harmonious ensemble stays inside `ViabilityKernel` and preserves
      `OpenFuture`, yielding a `Dao.Core.Structure.OrderAndCycles.totalRefutesCrossedRelations` anti-ranking obstruction.
 -/
@@ -313,13 +316,12 @@ theorem faithfulLocalAmplificationBreachesSharedFloor :
 
 /-- **Bounded Faithfulness Preserves Joint Floor & `独 ⊭` (`boundedFaithfulnessPreservesJointFloor`, `Q10`):**
 For any `p : TwoBodyParams` and `s₀ : TwoBodyState` starting in `jointCoAlignSafe p s₀`:
-1. Enforcing the non-sovereign floor gate (`boundedCoAlignProcess p`) restores
-   `ViabilityKernel (boundedCoAlignProcess p) (jointCoAlignSafe p) s₀` and
-   `OpenFuture (boundedCoAlignProcess p) (jointCoAlignSafe p) (jointCoAlignRecover p) s₀`
-   simultaneously;
-2. Directly instantiates `Dao.Core.Kernel.Boundaries.ParamIndep.notEntails` (`独 ⊭`) to prove that
-   zero-regret local utility optimization (`localOptLaw p s₀`) is independent of the external
-   `sharedFloor` parameter and therefore CANNOT entail `sharedFloor` preservation! -/
+1. `boundedCoAlignProcess p` allows a drawing step only if the step keeps the floor. So a run from
+   the safe `s₀` stays safe (`ViabilityKernel`) and can always recover (`OpenFuture`). The floor is
+   a condition of the step, and nothing unsafe is made safe again;
+2. `localOptLaw p s₀` does not mention the floor, by definition. So it cannot entail that the
+   reserve after one amplified draw is at least every floor
+   (`Dao.Core.Kernel.Boundaries.ParamIndep.notEntails`, `独 ⊭`). -/
 theorem boundedFaithfulnessPreservesJointFloor
     (p : TwoBodyParams) (s₀ : TwoBodyState)
     (hInit : jointCoAlignSafe p s₀) (hUtil : p.modUtility ≤ p.ampUtility) :
@@ -486,7 +488,7 @@ def rotatingAdoptProcess : Process TurnCodeState Unit where
 
 /-- Strict `speaker` alternation (every agent holds the turn within every 2 steps); does not
 assert causal influence on `pair` after step 1 locks in the initial speaker's symbol. -/
-def NoPermanentSovereign (r : Run rotatingAdoptProcess) : Prop :=
+def SpeakerAlternates (r : Run rotatingAdoptProcess) : Prop :=
   (∀ n, (r.state (n + 1)).speaker ≠ (r.state n).speaker) ∧
   (∀ n (ag : CodeAgent), (r.state n).speaker = ag ∨ (r.state (n + 1)).speaker = ag)
 
@@ -506,19 +508,19 @@ private theorem rotatingConsensusPreserved :
   | mk _ sp =>
     cases sp <;> rfl
 
-/-- **Initial-Speaker Tie-Break (`rotatingOrderConvergesWithoutDominance`, `Q13`):**
+/-- **Initial-Speaker Tie-Break (`firstSpeakerSettlesCode`, `Q13`):**
 Exogenous first-speaker tie-break with rotating `speaker` bit (`rotatingAdoptProcess`):
 1. Preserves `SymbolSym` (`rotatingAdoptSymbolSym`);
-2. Strictly alternates the `speaker` label (`NoPermanentSovereign`, turn-label fairness only);
+2. Strictly alternates the `speaker` label (`SpeakerAlternates`, turn-label fairness only);
 3. From BOTH symmetric-disagreement starting turns, step 1 copies the initial speaker's symbol
    (`left` → `.form0`; `right` → `.form1`) and locks `pair` in `ViabilityKernel` forever;
 4. From ANY `s₀`, consensus is reachable and then kept in `ViabilityKernel`; that step 1 fixes it to
    `s₀.speaker`'s symbol (later turns change nothing) holds by definition of `rotatingAdoptFn`. -/
-theorem rotatingOrderConvergesWithoutDominance :
+theorem firstSpeakerSettlesCode :
     (∀ s : TurnCodeState,
       rotatingAdoptFn { pair := swapSymbols s.pair, speaker := s.speaker } =
         { pair := swapSymbols (rotatingAdoptFn s).pair, speaker := (rotatingAdoptFn s).speaker }) ∧
-    (∀ r : Run rotatingAdoptProcess, NoPermanentSovereign r) ∧
+    (∀ r : Run rotatingAdoptProcess, SpeakerAlternates r) ∧
     (let sLeft : TurnCodeState := { pair := symmetricDisagreeInit, speaker := .left }
      let sRight : TurnCodeState := { pair := symmetricDisagreeInit, speaker := .right }
      (∃ uL, Trace rotatingAdoptProcess sLeft [()] uL ∧
@@ -803,13 +805,14 @@ private theorem stationaryUniformityStepAdvantage (p : RegimeParams) (sched : Na
         (Nat.lt_of_lt_of_le (Nat.add_lt_add_left hPeak p.peakYield) (Nat.le_add_left _ _))
     exact subLtSubLeft hSumLt hUpLt
 
-/-- **Stationary Uniformity Strictly Dominates Yield (`stationaryUniformityWeaklyDominates`, `Q15`, `DE-30` side 1):**
+/-- **In a Stationary Regime Uniformity Yields Strictly More
+(`stationaryUniformityStrictlyDominates`, `Q15`, `DE-30` side 1).** Both parts below are strict.
 Under a stationary regime (`StationaryEnv sched`, `offPeakYield < peakYield`, and
 `upkeepCost ≤ peakYield + offPeakYield`):
 1. The uniform peak-aligned ensemble (`同`) strictly dominates per-step yield over the hedged
    harmonious ensemble (`和`) at every step (`ensembleYield ... harmonySpec < ensembleYield ... uniformSpec`);
 2. Cumulative reserve of `同` strictly exceeds that of `和` at every step `t + 1`. -/
-theorem stationaryUniformityWeaklyDominates (p : RegimeParams) (sched : Nat → EnvMode)
+theorem stationaryUniformityStrictlyDominates (p : RegimeParams) (sched : Nat → EnvMode)
     (hStat : StationaryEnv sched) (r₀ : Nat)
     (hPeak : p.offPeakYield < p.peakYield)
     (hCover : p.upkeepCost ≤ p.peakYield + p.offPeakYield) :

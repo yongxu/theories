@@ -32,7 +32,8 @@ Formalizes:
 5. **Open Parent-Law Catalog, `CompareVerdict` & `epistemicClamp`:**
    `ParentLawStatus`, `SeedLawTag`, `ParentLawEntry`, `seedParentLawCatalog`, `CoLawWitness`,
    `CompareVerdict`, `CompareEvidence`, `epistemicClamp`, `trustBadgeClamp`, and soundness theorems
-   including `compareVerdictEquivFiberSplit` (`@[refines Dao.Core.Kernel.Observation.agreeRefutesClosedCert]`).
+   including `compareVerdictEquivFiberSplit`
+   (`@[analogous_to Dao.Core.Kernel.Observation.agreeRefutesClosedCert]`).
 6. **Isolated Wire Serialization (`namespace Wire`):**
    Exact `wenli_sitop_v1.json` / `parent_laws_v1.json` wire strings.
 
@@ -447,7 +448,7 @@ theorem shiftPreservesS1 {S : Type u} (op : SitOp S) (H : S → Prop)
 
 /-- Crossing outside a `LueGuard`'s scope across a surface-identical pair `(σ₀, σShift)` creates an
 observational `FiberSplit` on `op.admits H` and prevents any sound `proj`-factored `TriVerdict`
-from returning `.allow`, reopening `.openLocus` (`QueV`). -/
+from returning `.allow` at `proj σ₀`. The verdict there may be `.openLocus` or `.reject`. -/
 theorem lueGuardShiftReopensQue {S : Type u} {Obs : Type v}
     (op : SitOp S) (H : S → Prop) (proj : S → Obs)
     {g : LueGuard S} (hg : g ∈ op.gammaS2) {σ₀ σShift : S}
@@ -1223,8 +1224,8 @@ theorem epistemicClampFiberSplitSound {SA : Type u} {SB : Type v} {SL : Type w} 
             exact ⟨sw.2.1, sw.2.2.1, sw.2.2.2, ⟨sw.1.1, sw.1.2, sw.2.1, sw.2.2.1, sw.2.2.2⟩⟩
 
 /-- **Exact Equivalence with `Observation.FiberSplit` (`compareVerdictEquivFiberSplit`):**
-a `fiberSplitHomonym` verdict is produced by `epistemicClamp` iff `Observation.FiberSplit`
-holds on the shared surface projection `proj` and admissibility `A.admits H`. -/
+some evidence `ev` makes `epistemicClamp` return `fiberSplitHomonym` iff `Observation.FiberSplit`
+holds for `proj` and `A.admits H`. Other evidence for the same pair may give another verdict. -/
 @[analogous_to Dao.Core.Kernel.Observation.agreeRefutesClosedCert]
 theorem compareVerdictEquivFiberSplit {SA : Type u} {SB : Type v} {Obs : Type z}
     (π : CarrierBijection SA SB) (H : SA → Prop) (proj : SA → Obs)

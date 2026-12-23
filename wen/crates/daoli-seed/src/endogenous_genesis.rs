@@ -391,7 +391,7 @@ fn find_slice_val<'a>(slices: &'a [(String, String)], field: &str) -> &'a str {
 /// 2. Diverging traces with constituent slice drift stop at `DecompressLocalized`
 ///    (`decompressionRestoresLostDistinction`), avoiding spurious genesis.
 /// 3. Diverging traces where every old constituent slice agrees escalate to
-///    `EscalateEndogenousGenesis` (`novelDriftRequiresEndogenousGenesis`).
+///    `EscalateEndogenousGenesis` (`novelSplitOpenedByProbe`).
 pub fn run_drift_escalation_ladder(
     from_domain: &str,
     base_fields: &[String],
@@ -485,7 +485,7 @@ pub fn run_drift_escalation_ladder(
     let synth = synthesize_endogenous_stage_open(&witness, next_stage_index)?;
     Ok(DriftLadderReport {
         stage: DriftLadderStage::EscalateEndogenousGenesis,
-        lean_anchor: "Dao.Core.Extensions.AttentionAndCompression.novelDriftRequiresEndogenousGenesis",
+        lean_anchor: "Dao.Core.Extensions.AttentionAndCompression.novelSplitOpenedByProbe",
         compiled_lookup_cost: 1,
         decompressed_eval_cost: decompressed_cost,
         drifted_slices: Vec::new(),

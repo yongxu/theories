@@ -974,7 +974,7 @@ function runDriftEscalationLadderChecks(html, kangxiSpec) {
   assert.equal(r3.all_old_slices_blind, true);
   assert.ok(r3.synthesized_wen4.includes('立开维曰') && r3.synthesized_wen4.includes('截面恒保'));
   assert.ok(!r3.synthesized_wen4.includes('(') && !r3.synthesized_wen4.includes(')'));
-  assert.ok(r3.lean_anchor.includes('novelDriftRequiresEndogenousGenesis'));
+  assert.ok(r3.lean_anchor.includes('novelSplitOpenedByProbe'));
 
   // UI integration check on c13 (Stage 2 DECOMPRESS_LOCALIZED) and c24 (Stage 3 ESCALATE_ENDOGENOUS_GENESIS)
   const doc = createMockDocumentFromHtml(html);
@@ -1018,7 +1018,7 @@ function runIntersubjectiveMirrorChecks(html, kangxiSpec) {
   assert.equal(restored.strict_complementary_lift, true);
   assert.deepEqual(restored.remaining_blind_dims, []);
   assert.ok(!restored.synthesized_wen4.includes('(') && !restored.synthesized_wen4.includes(')'));
-  assert.ok(restored.lean_anchor.includes('intersubjectiveJointMirrorRestoresSharedBase'));
+  assert.ok(restored.lean_anchor.includes('joinedListSeparatesBothMerges'));
 
   // 2. Coercive uniformity blinds shared base
   const blind = evaluateIntersubjectiveMirror({

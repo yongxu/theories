@@ -1299,7 +1299,7 @@ def PointwiseNonemptyPerm (Perm : LocalPerm I ObsI ActI) : Prop :=
 Weakens `DynamicStateRectCompat` by requiring only `∀ i h, ∃ ai, Perm i h ai` instead of a
 bundled global `LocalPolicy` selector `pi`. Constructively follows from `DynamicStateRectCompat`,
 and coincides with `DynamicStateRectCompat` under any explicit `ChoiceSelector` (or in Rank-3
-`Dao.Alignment.CoGovernance` via `Classical.choice`). -/
+`Dao.Alignment.Quantitative.CoGovernance` via `Classical.choice`). -/
 def PointwiseNonemptyDynamicRect (plant : MultiAgentPlant S I ActI ObsI PubObs)
     (R_st : TrackedState S I ObsI PubObs → (∀ i, ActI i) → Prop)
     (X₀ : Range (TrackedState S I ObsI PubObs)) : Prop :=

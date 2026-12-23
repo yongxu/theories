@@ -198,7 +198,7 @@ $$
 
 让滑尺的 $1$ 与 $3$ 在 [IEEE 单精度、舍入到最近可表示值](https://docs.oracle.com/cd/E19059-01/stud.10/819-0499/ncg_math.html)的条件下各加 $2^{26}$。有效数字 24 位，从 $2^{26}$ 向上，相邻数相差 $2^{26-23}=8$。两个和都舍入为 $2^{26}$。连同写入量一起交出，下一班也拿不回那两格之差。只要用的是这个舍入后的结果，记录加数就不再足够。
 
-这也给我们重读[早先的智能论文第 4 节](../what-is-intelligence-and-why-neural-networks-work/paper-zh.md)一个理由。自然数链归零的[证明](../../../formal/Dao/Learning/Discrete/RelationalGenesis.lean#L560)要求每步 $2f(x)\le x$。有损变换 $f(x)=\min(x,1)$ 做一次就丢掉了很多区别，做多少次仍能分开零与正数。前置均方根归一化的[范数下界](../../../formal/Dao/Learning/Neural/ResidualAndNorm.lean#L274)也用到了各层写入量的范数上界之和小于初始范数。这些前提下的结论推不出「一切串联必然耗尽信号」，也推不出「添上残差与归一化便自然可训练」。
+这也给我们重读[早先的智能论文第 4 节](../what-is-intelligence-and-why-neural-networks-work/paper-zh.md)一个理由。自然数链归零的[证明](../../../formal/Dao/Learning/Discrete/RelationalGenesis.lean#L562)要求每步 $2f(x)\le x$。有损变换 $f(x)=\min(x,1)$ 做一次就丢掉了很多区别，做多少次仍能分开零与正数。前置均方根归一化的[范数下界](../../../formal/Dao/Learning/Neural/ResidualAndNorm.lean#L280)也用到了各层写入量的范数上界之和小于初始范数。这些前提下的结论推不出「一切串联必然耗尽信号」，也推不出「添上残差与归一化便自然可训练」。
 
 <a id="pt2"></a>
 ## 六　我们曾把哪一步说过了头？

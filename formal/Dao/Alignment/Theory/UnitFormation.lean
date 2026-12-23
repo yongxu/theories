@@ -17,12 +17,15 @@ set_option autoImplicit false
 set_option genInjectivity false
 
 /-!
-# Unit Formation & Rival-Mechanism Wall (`Dao.Alignment.Theory.UnitFormation`)
+# Rival mechanisms with one trace, and when a count is not enough
+
+(`Dao.Alignment.Theory.UnitFormation`)
 
 **Proved inside this model:**
 §1 anti-`过家家` rival-mechanism intervention wall and step-tagging projection wall;
-§2 unified `成一 → 失灵 → 破一升维` closed-loop lifecycle with probe-gated recovery protocol and
-unrecoverable/cost-breach witnesses. **Zero `NumberGenesis` import.**
+§2 worked cases on one item process: a count that is enough, an added state where it is not, a
+probe followed by a chosen recovery protocol, and cases where recovery fails. The added state is
+imposed from outside; no step of the process reaches it. **Zero `NumberGenesis` import.**
 
 **External assumptions & scope (`DE-30`):**
 Discrete finite-state process model; does not derive physical costs or empirical transition laws.
@@ -232,7 +235,7 @@ def taggedBlindPolicyProc {S : Type u} {A : Type v} (P : Process S A) (π : S �
 
 /-- **Step-Tagging Projection Wall (`stepTaggingPreservesBlindPolicy`):**
 directly applying `Unfolding.projectedTraceIff`, attaching step indices `Nat` preserves all
-projected traces AND leaves memoryless-policy `Persistence.ViabilityKernel` completely unchanged
+projected traces AND leaves memoryless-policy `Fixpoint.ViabilityKernel` completely unchanged
 when the policy cannot read the step index. -/
 theorem stepTaggingPreservesBlindPolicy {S : Type u} {A : Type v}
     (P : Process S A) (G : S → Prop) (π : S → A) (s : S) (k : Nat) :
@@ -309,7 +312,7 @@ theorem openingStepReadoutExpandsControl :
 
 end RivalMechanisms
 
-/-! ## §2. Unified `成一 → 失灵 → 破一升维` Closed-Loop Process -/
+/-! ## §2. One item process: a count that is enough, then not enough, and a given repair -/
 
 section UnitLifecycle
 
@@ -422,7 +425,7 @@ def safeInitialPolicy (q : Nat) : ItemAction :=
 /-- **Phase 1 (Safe Unitization — `phase1SafeUnitizationViable`):**
 under uniform maturity (`juvenile = 0`), `totalCount` is exact (`totalCount s = s.breeding`) and
 `safeInitialPolicy` reading ONLY `totalCount` keeps every `phase1Domain` state inside a live
-`Persistence.ViabilityKernel` (`CanStep` + `itemGuard` forever). -/
+`Fixpoint.ViabilityKernel` (`CanStep` + `itemGuard` forever). -/
 theorem phase1SafeUnitizationViable :
     (∀ s, phase1Domain s → totalCount s = s.breeding) ∧
     (∀ s, phase1Domain s →
@@ -605,7 +608,7 @@ exhibits ONE sufficient, externally selected recovery protocol (`.probe` followe
 `.recoverMature` / `.recoverMixed`) on `{stateHealthy, stateMixed}`: executing the costly physical
 `.probe` distinguishes the two states via `probeReadout`, satisfies
 `TimelyObservation.HandoffPostRecoverable` across `shiftedRange`, and lands both branches inside a
-live `Persistence.ViabilityKernel` (`itemGuard` + `CanStep` forever).
+live `Fixpoint.ViabilityKernel` (`itemGuard` + `CanStep` forever).
 
 Honest scope note: inside the wider `itemNext` action set, `.harvest` (on healthy) and `.conserve`
 (on mixed) remain unpenalized post-probe alternatives that skip `itemRecoveryCost` and `deadline - 1`;

@@ -312,7 +312,7 @@ theorem EdgeReach.lastStep {α : Type u} {R : α → α → Prop} {a b : α} :
     | .inl r' => .inr ⟨_, .one r, r'⟩
     | .inr ⟨y, p, r'⟩ => .inr ⟨y, .more r p, r'⟩
 
-/-- `Observation.WriteReach G` coincides with `Composition.EdgeReach G.edge` (`0` axioms). -/
+/-- `Observation.WriteReach G` coincides with `EdgeReach G.edge` (`0` axioms). -/
 theorem writeReachIffEdgeReach {V : Type u} (G : WriteGraph V) (a b : V) :
     WriteReach G a b ↔ EdgeReach G.edge a b := by
   constructor
@@ -325,7 +325,7 @@ theorem writeReachIffEdgeReach {V : Type u} (G : WriteGraph V) (a b : V) :
     | one hEdge => exact WriteReach.one hEdge
     | more hEdge _ ih => exact WriteReach.more hEdge ih
 
-/-- `Persistence.relClosure R` coincides with reflexive closure of `Composition.EdgeReach R`
+/-- `Fixpoint.relClosure R` coincides with reflexive closure of `EdgeReach R`
 (`0` axioms). -/
 theorem relClosureIffEqOrEdgeReach {α : Type u} (R : α → α → Prop) (x y : α) :
     relClosure R x y ↔ x = y ∨ EdgeReach R x y := by

@@ -21,7 +21,7 @@
 
 | 谱系 | 模块（全部为 Rank-1 `extension` · Mathlib 3-ax） | 行数 | Lean 内部/下游消费关系 | 仓库文档 / 论文 / 图谱引用 | 核心定理锚点 | 正式定性与处置 |
 |---|---|---:|---|---|---|---|
-| **A. 下游已桥接核心的几何/量子基底（3）** | [`Geometry.RenouNetwork`](../../../formal/Dao/Analysis/Geometry/RenouNetwork.lean) | 907 | **被下游桥模块导入**：[`ComplexGenesisBridge`](../../../formal/Dao/Analysis/Geometry/ComplexGenesisBridge.lean)（接 `Dao.Core.Number.ComplexAlgebra`）、[`MultiBodyChirality`](../../../formal/Dao/Analysis/Geometry/MultiBodyChirality.lean)（接 `Dao.Core.Structure.SymmetryComposition`） | `QUANTUM-AND-RECONTACT.zh.md`、`number-from-li/README.zh.md`、`docs/design/README.md`、`wen/atlas/laws.json`、anchor registry | `renouComplexNetworkAttainsSixSqrtTwo`、`renouComplexStrictlyBeatsEveryRealNetwork` | **永久保留独立基底**。依赖方向本就应为自底向上（纯 Mathlib 定理被桥模块导入核心），强行向上导入 `Dao.Core` 会制造循环依赖或颠倒层级。 |
+| **A. 下游已桥接核心的几何/量子基底（3）** | [`Geometry.RenouNetwork`](../../../formal/Dao/Analysis/Geometry/RenouNetwork.lean) | 907 | **被下游桥模块导入**：[`QuadraticToRebitBridge`](../../../formal/Dao/Analysis/Geometry/QuadraticToRebitBridge.lean)（接 `Dao.Core.Number.ComplexAlgebra`）、[`MultiBodyChirality`](../../../formal/Dao/Analysis/Geometry/MultiBodyChirality.lean)（接 `Dao.Core.Structure.SymmetryComposition`） | `QUANTUM-AND-RECONTACT.zh.md`、`number-from-li/README.zh.md`、`docs/design/README.md`、`wen/atlas/laws.json`、anchor registry | `renouComplexNetworkAttainsSixSqrtTwo`、`renouComplexStrictlyBeatsEveryRealNetwork` | **永久保留独立基底**。依赖方向本就应为自底向上（纯 Mathlib 定理被桥模块导入核心），强行向上导入 `Dao.Core` 会制造循环依赖或颠倒层级。 |
 | **A** | [`Geometry.SignalDimension`](../../../formal/Dao/Analysis/Geometry/SignalDimension.lean) | 299 | 被 `ReturnDimension` 导入 | `INFORMATION-AND-TIME.zh.md`、atlas、anchor registry | `Splits.bound`、`capacity`、`hiddenDimensions` | **永久保留独立基底**（经 `ReturnDimension → CarrierReadout` 间接地由核心连通模块消费）。 |
 | **A** | [`Geometry.ReturnDimension`](../../../formal/Dao/Analysis/Geometry/ReturnDimension.lean) | 203 | 导入 `SignalDimension`；**被下游桥模块导入**：[`CarrierReadout`](../../../formal/Dao/Analysis/Geometry/CarrierReadout.lean)（同导 `QuantumRelativeEntropy`，后者连通 `Dao.Core`） | `QUANTUM-AND-RECONTACT.zh.md`、atlas | `steeringOfRotations`、`dimension`、`quarterStable` | **永久保留独立基底**。与 `RenouNetwork` 同理，下游已通过 `CarrierReadout` 完成与核心连通层的对接。 |
 | **B. 连续经典/场论物理与辛力学扩展（5）** | [`Dynamics.SymmetryFlowBridge`](../../../formal/Dao/Analysis/Dynamics/SymmetryFlowBridge.lean) | 679 | 被 `LieAlgebraDynamics` 导入 | `STRUCTURES-AND-DYNAMICS-MAP.zh.md`、`wen/atlas/laws.json`、anchor registry | `equivariantProjectionDecouplesDynamics`、`rotationalNormConserved`、`dissipativeScalingBreaksNorm` | **保留独立 Rank-1 物理数学扩展**。连续群表示/流理论属实分析领域，不强接离散秩 0 核心；防火墙：仅限显式假设下成立，不借 `#[]` 声望。 |
@@ -42,7 +42,7 @@
 ### 1.3 反「过家家」裁定与不借声望防火墙
 
 1. **为什么严禁为了把 `17` 刷成 `0` 而强行接回 `Dao.Core.*`**：
-   - **A 组（3 个 `Geometry` 模块）本就不是孤岛**：它们是被核心连通桥模块（`ComplexGenesisBridge`、`MultiBodyChirality`、`CarrierReadout`）消费的**纯数学底层基底**。让基底反向导入 `Dao.Core` 会破坏单向分层。
+   - **A 组（3 个 `Geometry` 模块）本就不是孤岛**：它们是被核心连通桥模块（`QuadraticToRebitBridge`、`MultiBodyChirality`、`CarrierReadout`）消费的**纯数学底层基底**。让基底反向导入 `Dao.Core` 会破坏单向分层。
    - **B/C/D 组（14 个连续物理、实数定量学习与 Bellman/延迟决策模块）与秩 0 核心的数学语境天然正交**：秩 0 `Dao.Core` 是无选择公理、纯 `Init` 的离散关系/不动点骨架，而 B/C/D 组建立在实数微积分、李代数、辛几何、三角函数或实值概率界之上。为了消除「孤岛数」而强行塞入无实质推导作用的 `import Dao.Core.*` 桥壳，是典型的**假连接与刷表过家家**（直接违背 `AGENTS.md` 求真底线）。
 2. **三条不借声望防火墙（引用这些模块时必须遵守）**：
    - **公理与层级隔离**：全部 `17` 个模块均为 Rank-1 `extension`、Mathlib 标准三公理，严禁在文档、论文或汇报中将它们混同为 Rank-0 `#[]` 零公理或 `spine` 主干定理；

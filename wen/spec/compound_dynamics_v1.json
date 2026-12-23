@@ -122,7 +122,7 @@
       "id": "conflict_reprojection",
       "zh": "跨界冲突重投影（裂蕴逼出新维度）",
       "category": "compositional",
-      "formula_essence": "O.obs(s_A) = O.obs(s_B) ∧ live(s_A) ∧ ¬live(s_B) ⟹ OpenDimExtension(endogenousSigmaGenesis)",
+      "formula_essence": "O.obs(s_A) = O.obs(s_B) ∧ live(s_A) ∧ ¬live(s_B) ⟹ OpenDimExtension(openByProbe)",
       "mathematical_essence": "当两种本应水火不容的张力在同一个粗观察窗口下被强行压成同一表象（如既刺穿又护持、既危又机），其存活裂蕴逼出一次内生 Σ-坐标扩张，在更高维显式分清两极而无损其余稳态。",
       "lean_anchors": [
         "Dao.Core.Extensions.CompoundDynamics.conflictReprojectionSpawnsAxis",
@@ -278,7 +278,7 @@
       "finding_id": "RST-04",
       "zh_title": "体检四：「矛盾/危机」不是逻辑死路 ⊥，而是冲突重投影逼出的新坐标轴",
       "gap_revealed": "若在粗糙窗里遇到既正又反的双极冲突，朴素逻辑只能报「悖 (⊥)」并停机，无法解释自然语言为何能把「矛盾」「危机」凝结成稳定的高阶抽象名词。",
-      "formal_correction": "通过 Dao.Core.Kernel.Openness.endogenousSigmaGenesis 证明：只要双极冲突在粗窗同表象下撕裂了存活谓词，即可无伤未涉状态地内生抬升出一条全新正交坐标轴（OpenDimExtension）。",
+      "formal_correction": "通过 Dao.Core.Kernel.Openness.openByProbe 证明：只要双极冲突在粗窗同表象下撕裂了存活谓词，即可无伤未涉状态地内生抬升出一条全新正交坐标轴（OpenDimExtension）。",
       "lean_module": "Dao.Core.Extensions.CompoundDynamics",
       "lean_theorems": [
         "Dao.Core.Extensions.CompoundDynamics.conflictReprojectionSpawnsAxis",

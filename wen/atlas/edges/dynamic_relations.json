@@ -104,7 +104,7 @@
       "to": "D-CORE-054",
       "type": "analogous_to",
       "evidence": "lean_analogous",
-      "note": "Lean @[analogous_to Dao.Core.Kernel.Openness.endogenousGenesisOfAgreeWitness] in Dao.Alignment.Quantitative.CoGovernance."
+      "note": "Lean @[analogous_to Dao.Core.Kernel.Openness.openByProbeOfAgreeWitness] in Dao.Alignment.Quantitative.CoGovernance."
     },
     {
       "from": "D-ALN-017",
@@ -902,7 +902,7 @@
       "to": "D-CORE-054",
       "type": "refines",
       "evidence": "lean_refines",
-      "note": "Lean @[refines Dao.Core.Kernel.Openness.endogenousSigmaGenesis] in Dao.Core.Extensions.ImpermanentBecoming."
+      "note": "Lean @[refines Dao.Core.Kernel.Openness.openByProbe] in Dao.Core.Extensions.ImpermanentBecoming."
     },
     {
       "from": "D-CORE-008",
@@ -1308,7 +1308,7 @@
       "to": "D-CORE-054",
       "type": "refines",
       "evidence": "lean_refines",
-      "note": "Lean @[refines Dao.Core.Kernel.Openness.endogenousSigmaGenesis] in Dao.Core.Extensions.AttentionAndCompression."
+      "note": "Lean @[refines Dao.Core.Kernel.Openness.openByProbe] in Dao.Core.Extensions.AttentionAndCompression."
     },
     {
       "from": "D-CORE-023",
@@ -1483,7 +1483,7 @@
       "to": "D-CORE-054",
       "type": "refines",
       "evidence": "lean_refines",
-      "note": "Lean @[refines Dao.Core.Kernel.Openness.endogenousSigmaGenesis] in Dao.Core.Extensions.CompoundDynamics."
+      "note": "Lean @[refines Dao.Core.Kernel.Openness.openByProbe] in Dao.Core.Extensions.CompoundDynamics."
     },
     {
       "from": "D-CORE-034",
@@ -1637,7 +1637,7 @@
       "to": "D-CORE-054",
       "type": "analogous_to",
       "evidence": "lean_analogous",
-      "note": "Lean @[analogous_to Dao.Core.Kernel.Openness.endogenousSigmaGenesis] in Dao.Core.Extensions.IntersubjectiveField."
+      "note": "Lean @[analogous_to Dao.Core.Kernel.Openness.openByProbe] in Dao.Core.Extensions.IntersubjectiveField."
     },
     {
       "from": "D-CORE-051",
@@ -2029,7 +2029,7 @@
       "to": "D-ANAL-032",
       "type": "dual_of",
       "evidence": "math_dual",
-      "note": "Discrete integer small-gain uniform bound (smallGain) vs quadratic continuous-gain escape (positiveFeedbackGainGtOneEscapes)."
+      "note": "Discrete integer small-gain uniform bound (smallGain) vs quadratic continuous-gain escape (smallGainGtOneEscapes)."
     },
     {
       "from": "D-CORE-079",
@@ -2491,7 +2491,7 @@
       "to": "D-ANAL-038",
       "type": "lifts_to",
       "evidence": "lean_import",
-      "note": "ComplexGenesisBridge imports ComplexAlgebra: matrix quarter turns realize its universal properties."
+      "note": "QuadraticToRebitBridge imports ComplexAlgebra: matrix quarter turns realize its universal properties."
     },
     {
       "from": "D-CORE-094",
@@ -2554,7 +2554,7 @@
       "to": "D-ANAL-038",
       "type": "composes_with",
       "evidence": "lean_import",
-      "note": "ComplexNecessity imports QuantumRelativeEntropy for DensityState and MultiBodyChirality imports ContactEcho."
+      "note": "RealComplexTomography imports QuantumRelativeEntropy for DensityState and MultiBodyChirality imports ContactEcho."
     },
     {
       "from": "D-LRN-023",

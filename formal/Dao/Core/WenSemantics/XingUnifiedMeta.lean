@@ -30,8 +30,8 @@ matching `wen/crates/daoli-wen-li/src/check.rs` (`Ctx::bind` and `Ctx::define`):
    - `uConvSortInj`, `uConvPiInj`, `uConvIndInj`, `uConvCtorInj`
 6. **Unified Dependent Typing (`UHasType`), Preservation & Wall Gating:**
    - `uWeakening`, `uSubstPreservesTyping`, `uInstUnivPreservesTyping`
-   - `uWallTaintMonotonic` (plus `uWallTaintMonotonicPure` and `uWallLiPreserved`)
-   - `uHasTypeValidType` (regularity) and `uCtxConv` (context conversion)
+   - `uWallTaintMonotonic` (plus `uWallTaintMonotonicExec` and `uWallLiPreserved`)
+   - `uHasTypeValidType` (regularity), `uCtxConvBind` and `uCtxConvDefn` (context conversion)
    - `uXingSubjectReduction` (full `β + ζ + ι + δ_local + δ_const` preservation in one judgment)
    - `uLocalLetTransparencyWitness` (concrete derivation requiring local `let` unfolding in `UConv`,
      with explicit negative witness under syntactic-only `bind`)

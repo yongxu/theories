@@ -15,9 +15,8 @@ set_option genInjectivity false
 /-!
 # Impermanent Becoming, Complementary Cuts & Decoupled Drain (`Dao.Core.Extensions.ImpermanentBecoming`)
 
-Pure, domain-agnostic `0`-axiom (`Init`-only) capstone formalization unifying the four-part arc
-(`CompoundDynamics` → `AttentionAndCompression` → `IntersubjectiveField` → `ImpermanentBecoming`)
-across 6 theorem clusters:
+Pure, domain-agnostic `0`-axiom (`Init`-only) module that builds on
+`AttentionAndCompression` and `IntersubjectiveField`, with 6 separate groups of results:
 
 1. **Impermanence & Shifting Cuts (`道可道，非常道` / Temporary Factorization):**
    - `TimeSliceFamily`: epoch-indexed observational slice family `Nat → SliceFamily S I Obs`.
@@ -36,27 +35,31 @@ across 6 theorem clusters:
      mutual complementarity forbids joint sharpness and forces spread on post-measurement states.
    - `CompState` & `complementaryFourStateWitness`: concrete 4-state `0`-axiom witness verifying
      mutual complementarity, no joint sharpness, and sequential non-commutativity `P → P` vs `P → W → P`.
-3. **The Adaptive Impermanence Corridor (`恒僵` vs. `纯乱` vs. `生生不息`):**
+3. **Three Separate Cases (`恒僵` / `纯乱` / `生生不息`), With No Range Between Them Proved:**
    - `frozenWorldTrivialReflexSuffices`: in a totally static world,
      a fixed reflex sustains `Gfp` viability forever with zero need for adaptation.
-   - `pureChaosDestroysSlicePolicy`: under observation-blind chaotic
-     transitions, no `focusFiber`-respecting policy keeps `Safe` for even 1 step.
+   - `unsafeFiberRefutesSlicePolicy`: if the fiber of one state holds, for each action, a safe
+     state from which that action can leave `Safe`, no `focusFiber`-respecting policy keeps `Safe`
+     for 1 step at every safe state.
    - `chaoticFiberSplitRefutesCert`: an alias of `IntersubjectiveField.emergentNodeSplitRefutesClosedCert`
      (fiber splits in `Box` refute all `focusFiber`-closed certificates), kept for a paper's citations.
-   - `pureChaosWitness` & `livingImpermanenceCorridorWitness`:
-     concrete `0`-axiom witnesses isolating pure chaos vs. structured impermanence with compression
-     leverage (`t = 0`), drift blindness (`t = 1`), decompression recovery, and open genesis.
-4. **Co-Becoming vs. Fixation Lock-In (`随世共化` vs. `执念自锁`):**
+   - `pureChaosWitness` & `staleTokenFactsTogether`:
+     two finite examples. In the first, one slice hides which action is safe. The second lists facts
+     about one token: its cost at `t = 0`, what it misses at `t = 1`, and what adding a slice
+     restores. It ends with a separate fact, without the token: a given probe adds a coordinate.
+4. **A Rule That Never Reads the Other Part, and Rollouts That Come Apart:**
    - `fixationSelfSealingBlindCycle`:
      combining `Unread` (`unreadCourse`) and `Locked` (`lockedStays`) proves a self-sealed cycle
      stays locked forever while blinding every `(share, rule)`-only certificate to failing `B`.
-   - `coBecomingBreaksFixationLock`:
-     external feedback coupling breaks `Unread` (`readsBeyondOfApart`) and constructs an exact
-     widened certificate separating healthy and failing states.
+   - `apartRolloutsShowReadingBeyond`:
+     if two rollouts that start with the same local summary come apart, `Unread` fails
+     (`readsBeyondOfApart`). That they come apart, and that the rollout decides `Viable`, are
+     premises. Nothing is concluded about `Locked`.
    - `fixationVsCoBecomingWitness`: concrete `0`-axiom witness contrasting both regimes.
 5. **Decoupled Proliferation & Host-Substrate Drain (`癌` as Abstract Multi-Scale Case):**
    - `HostSubState`, `coupledFeedbackPreservesHostGfp`:
-     host-floor coupled dynamics preserve viability in `Gfp` indefinitely.
+     if no step takes the host from at or above its floor to below it, a state that starts at or
+     above the floor stays in `Gfp` indefinitely.
    - `decoupledProliferationExhaustsHostAndSelf`:
      monotone local `subMass` growth decoupled from `hostReserve` drains the host strictly to `0`
      at step `(run 0).hostReserve`, keeps it `0`, and destroys `SubViable`.
@@ -371,7 +374,7 @@ theorem complementaryFourStateWitness :
     rfl
   · exact ⟨.p0, .w1, .p1, rfl, Or.inr rfl, Or.inr rfl, rfl⟩
 
-/-! ## 3. The Adaptive Impermanence Corridor (`恒僵` vs. `纯乱` vs. `生生不息`) -/
+/-! ## 3. Three Separate Cases (`恒僵` / `纯乱` / `生生不息`) -/
 
 /-- Discrete deterministic orbit `t ↦ step^[t] s`. -/
 def iterStep {S : Type u} (step : S → S) (s : S) : Nat → S
@@ -404,12 +407,13 @@ theorem frozenWorldTrivialReflexSuffices {S : Type u}
     exact hx
   refine ⟨fun t => ⟨hIter t, (hIter t).symm ▸ hV0⟩, gfpGreatest hPost s₀ hV0⟩
 
-/-- **Pure Chaos Destroys Slice-Respecting Policies (`pureChaosDestroysSlicePolicy`, P1 obstruction, `0` axioms):**
-when every focal fiber `focusFiber F dims s` merges a `Safe` state whose transitions under any
-action `a` can jump straight into `¬ Safe`, no `focusFiber F dims`-respecting policy `π : S → Act`
-can guarantee 1-step safety across `Safe`. -/
+/-- **One Fiber Where Every Action Can Fail (`unsafeFiberRefutesSlicePolicy`):**
+if, for one state `s₀` and each action `a`, the fiber `focusFiber F dims s₀` contains a `Safe` state
+from which `a` can lead straight into `¬ Safe`, then no `focusFiber F dims`-respecting
+policy `π : S → Act` can guarantee 1-step safety across `Safe`. The premise is about the fiber of
+one state; the rest of the dynamics may be regular. -/
 @[pillar P1 obstruction]
-theorem pureChaosDestroysSlicePolicy
+theorem unsafeFiberRefutesSlicePolicy
     {S : Type u} {I : Type v} {Obs : Type w} {Act : Type z}
     (F : SliceFamily S I Obs) (dims : List I)
     (dyn : S → Act → S → Prop) (Safe : S → Prop) (s₀ : S)
@@ -463,7 +467,7 @@ theorem pureChaosWitness :
     | false =>
       subst hStep
       rfl
-  · refine pureChaosDestroysSlicePolicy twoAxisFamily [.ax0] chaosDyn Safe (true, true) fun a => ?_
+  · refine unsafeFiberRefutesSlicePolicy twoAxisFamily [.ax0] chaosDyn Safe (true, true) fun a => ?_
     cases a with
     | true =>
       refine ⟨(true, false), (false, false), ?_, rfl, rfl, fun h => Bool.noConfusion h⟩
@@ -475,16 +479,19 @@ theorem pureChaosWitness :
       exact ⟨(true, true), (false, true),
         focusFiber_refl twoAxisFamily [.ax0] (true, true), rfl, rfl, fun h => Bool.noConfusion h⟩
 
-/-- **Living Impermanence Corridor Witness (`livingImpermanenceCorridorWitness`, P4 construction, `0` axioms):**
-unifies all three phases on the **single compiled token `staleCompiledToken`** across `shiftingCutFamily`:
+/-- **Facts About One Token as the Slices Shift (`staleTokenFactsTogether`):**
+lists separate facts. All but the last are about the token `staleCompiledToken` under
+`shiftingCutFamily`. The last is about a stage on the same states that observes only the first bit,
+and it is given a separating probe. No range or corridor between two extremes is stated:
 (1) Coherent compression (`t = 0`): `staleCompiledToken` cuts cost strictly below online slice
     evaluation while closing `u.1 = true`;
 (2) Impermanent drift (`t = 1`): `staleCompiledToken` goes blind to shifted `(shiftingCutFamily 1).slice .ax1`;
-(3) Living renewal: decompressing `(staleCompiledToken.token, (shiftingCutFamily 1).slice .ax1)`
-    restores an exact `Closed` certificate, while for a novel split unseen by all coarse slices,
-    `novelDriftRequiresEndogenousGenesis` spawns a verified `OpenDimExtension` breaking sealing. -/
-@[pillar P4 construction, refines Dao.Core.Kernel.Openness.endogenousSigmaGenesis]
-theorem livingImpermanenceCorridorWitness :
+(3) Repair: reading `(staleCompiledToken.token, (shiftingCutFamily 1).slice .ax1)`
+    restores an exact `Closed` certificate. Separately, on the stage that observes only `u.1`, with
+    `u.2` as the given probe, `novelSplitOpenedByProbe` gives an `OpenDimExtension` that breaks
+    sealing. The new bit is `u.2`, which the slice `.ax1` at `t = 1` already reads. -/
+@[pillar P4 construction, refines Dao.Core.Kernel.Openness.openByProbe]
+theorem staleTokenFactsTogether :
     (compiledLookupCost 1 < onlineSliceEvalCost (fun _ : TwoAxis => 1) staleCompiledToken.dims) ∧
     Closed (fun x y => staleCompiledToken.token x = staleCompiledToken.token y)
       (fun u : Bool × Bool => u.1 = true) ∧
@@ -496,7 +503,7 @@ theorem livingImpermanenceCorridorWitness :
       (staleCompiledToken.token y, (shiftingCutFamily 1).slice .ax1 y))
       (fun u : Bool × Bool => u.2 = true) ∧
     ¬ SealingConstraint
-      (novelDriftRequiresEndogenousGenesis
+      (novelSplitOpenedByProbe
         (O := { State := Bool × Bool, Obs := Bool, Ctx := PUnit,
                 obs := fun p => p.1, live := fun _ p => p.2 = true })
         (DynamicFiberSplit.ofAgreeWitness PUnit.unit (fun p => p.2) (fun _ => Iff.rfl)
@@ -508,9 +515,9 @@ theorem livingImpermanenceCorridorWitness :
     shiftingCutLanguageWitness.2.1,
     shiftingCutLanguageWitness.2.2.2.2.1,
     tokenDriftDecompressionWitness.2.2, ?_⟩
-  exact (novelDriftRequiresEndogenousGenesis _ _ rfl).breaksSealing
+  exact (novelSplitOpenedByProbe _ _ rfl).breaksSealing
 
-/-! ## 4. Co-Becoming vs. Fixation Lock-In (`随世共化` vs. `执念自锁`) -/
+/-! ## 4. A Rule That Never Reads the Other Part, and Rollouts That Come Apart -/
 
 /-- **Fixation Self-Sealing Blind Cycle (`fixationSelfSealingBlindCycle`, P1 obstruction, `0` axioms):**
 when a two-level course `paced f h reads` satisfies `Unread f h` and starts in `Locked M favours h`:
@@ -560,17 +567,18 @@ def localRollout {A : Type u} {B : Type v} {R : Type w}
     (reads : Nat → Bool) (t : Nat) (c : (A × B) × R) : A × R :=
   ((paced f h reads c t).1.1, (paced f h reads c t).2)
 
-/-- **Co-Becoming Breaks Fixation Lock (`coBecomingBreaksFixationLock`, P1 construction, `0` axioms):**
+/-- **Rollouts That Come Apart Show That the Other Part Is Read
+(`apartRolloutsShowReadingBeyond`):**
 starting from two initial states `cGood := ((a, bGood), r)` and `cBad := ((a, bBad), r)` that
 agree on `t = 0` local summary `(a, r)` while splitting `Viable`:
 whenever `t`-step coupled dynamics pushes `localRollout` apart (`hApart`) and `Viable` factors
 through `localRollout f h reads t` via `dec`:
-(1) `¬ Unread f h` is forced (`readsBeyondOfApart`), proving world-feedback breaks blind lock-in;
+(1) `¬ Unread f h` follows (`readsBeyondOfApart`); nothing is said about `Locked`;
 (2) every coarse `t = 0` `(share, rule)`-closed cert fails to match `Viable`;
 (3) adjoining the `t`-step coupled rollout strictly distinguishes `cGood` from `cBad`;
 (4) `Viable` itself is `Closed` under the coupled rollout summary `((u.1.1, u.2), localRollout f h reads t u)`. -/
 @[pillar P1 construction, refines Dao.Core.Kernel.Observation.wideningRefinesSeparates]
-theorem coBecomingBreaksFixationLock
+theorem apartRolloutsShowReadingBeyond
     {A : Type u} {B : Type v} {R : Type w}
     {f : (A × B) → R → (A × B)} {h : (A × B) → R → R}
     (reads : Nat → Bool) {a : A} {bGood bBad : B} {r : R} (t : Nat)
@@ -629,9 +637,9 @@ private def coH : Bool × Bool → Bool → Bool
 
 /-- Concrete `0`-axiom witness contrasting a non-stationary self-sealing fixated cycle
 (`fixF (a, b) _ := (a + 1, b)`, `fixH _ r := r + 1`, monotonically growing while remaining `Unread`
-and `Locked`, forever blind to failing `bBad = false`) vs. a co-becoming rule (`coH` reading `B`)
+and `Locked`, forever blind to failing `bBad = false`) vs. a rule `coH` defined to copy `B`,
 whose `1`-step coupled rollout splits `((true, true), true)` from `((true, false), true)` and
-closes `u.1.2 = true` via `coBecomingBreaksFixationLock`. -/
+closes `u.1.2 = true` via `apartRolloutsShowReadingBeyond`. -/
 theorem fixationVsCoBecomingWitness :
     (∀ t : Nat,
       Locked Nat.le (fun r => 1 ≤ r) fixH (paced fixF fixH (fun _ => true) ((1, true), 1) t) ∧
@@ -666,7 +674,7 @@ theorem fixationVsCoBecomingWitness :
       localRollout coF coH (fun _ => true) 1 ((true, false), true) := by
     intro hEq
     exact Bool.noConfusion (congrArg Prod.snd hEq)
-  have hCo := coBecomingBreaksFixationLock
+  have hCo := apartRolloutsShowReadingBeyond
     (reads := fun _ => true) (t := 1)
     (a := true) (bGood := true) (bBad := false) (r := true)
     (Viable := fun u : (Bool × Bool) × Bool => u.1.2 = true)

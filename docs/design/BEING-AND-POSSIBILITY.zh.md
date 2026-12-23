@@ -309,7 +309,7 @@ n 户每次付 n、每轮各补 1 时，D 恰好为零。对一户把前 n 次�
 
 > 保留整行也很重要。若可由甲垫一格，或由乙垫一格，逐列取最小会错误地给出两人都零格。这项存在性结论没有给出一般情形下自动找齐所有行的算法，也没有解决任意私有历史的压缩。
 
-**原件**　[两户的反例](../../empirical/agents/concern-contrast/test_recurring_duty.py) · [共归纳](../../formal/Dao/Core/Kernel/Fixpoint.lean#L37) · [接替与可续性](../../formal/Dao/Alignment/Theory/Revision.lean#L188) · [局部策略和许可](../../formal/Dao/Alignment/Theory/DecentralizedCompat.lean#L758) · [过早使用全知视角](../../docs/design/REVISION-WINDOW.zh.md#together)
+**原件**　[两户的反例](../../empirical/agents/concern-contrast/test_recurring_duty.py) · [共归纳](../../formal/Dao/Core/Kernel/Fixpoint.lean#L37) · [接替与可续性](../../formal/Dao/Alignment/Theory/Revision.lean#L188) · [局部策略和许可](../../formal/Dao/Alignment/Theory/DecentralizedCompat.lean#L765) · [过早使用全知视角](../../docs/design/REVISION-WINDOW.zh.md#together)
 
 ## 12　让普通的存在不必为自己辩护
 

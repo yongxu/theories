@@ -21,8 +21,8 @@ monotonic epistemic wall lattice (`wen/crates/daoli-wen-ti/src/wall.rs`):
 3. **Dependent `Xing` Syntax (`XingTm`) & de Bruijn / Universe Algebra:**
    Covers `sort`, `var`, `const` (universe-polymorphic `Ext`/`ItemRef`), `pi`, `lam`, `app`,
    `letBind`, and `fix` (excluding `Ind`/`SelfInd`/`Ctor`/`Rec`, handled in sibling
-   `XingInductiveMeta.lean`). Proves `shiftZero`, `shiftAdd`, `shiftShift`, `substShiftLt`,
-   `substShiftGe`, `substShiftCancel`, `substComm`, `substCommZero`, `instUnivShift`,
+   `XingInductiveMeta.lean`). Proves `shiftZero`, `shiftAdd`, `shiftShift`, `shiftSubstLt`,
+   `shiftSubstGe`, `substShiftCancel`, `substComm`, `substCommZero`, `instUnivShift`,
    `instUnivSubst`, `instUnivId`, `instUnivComp`, and wall-invariance lemmas.
 4. **Reduction, Parallel Reduction, Church-Rosser & Conversion:**
    Context-free β/ζ/δ one-step reduction (`Step`), multi-step (`Steps`), Takahashi parallel

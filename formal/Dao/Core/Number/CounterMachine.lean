@@ -70,7 +70,7 @@ and `ModalFixpoint`, together with three honest program boundaries.
      `loopHasNoDecreasingRank`): builds a data-level total executor `runTotal : Config → Config`
      from `NumberArithmetic.ltAcc` (zero `Nat`).
 
-- **§5 (Post-Hoc `Nat` / `FiniteLog` / `CoproductAndCovering` Adapters — outside §§1–4).**
+- **§5 (Post-Hoc `Nat` / `FiniteLog` / `CoveringAndGluing` Adapters — outside §§1–4).**
   Isolates all `Nat` / `List` bridges: `countdownFiniteLogSplit` instantiates
   `FiniteLog.splitPassesBad` (with `Safe := Halts`, alarm `true` = certify non-halting), and
   `rankedMachinePromotesViaStepMachine` instantiates
@@ -2394,7 +2394,7 @@ theorem loopHasNoDecreasingRank {A : Type} (N : InitialUnfolding A) :
     loopProgramNotHalts N (mkReg2 N.zero N.zero)
       (rankedCounterMachineRunTotal N loopProgram rank hDec (.spin, mkReg2 N.zero N.zero)).2.2.2.1
 
-/-! ## §5. Post-Hoc `Nat` / `FiniteLog` / `CoproductAndCovering` Adapters (outside §§1–4) -/
+/-! ## §5. Post-Hoc `Nat` / `FiniteLog` / `CoveringAndGluing` Adapters (outside §§1–4) -/
 
 private theorem natLeToInitLe {a b : Nat} (h : a ≤ b) : natInitialUnfolding.le a b :=
   match h with

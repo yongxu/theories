@@ -12,7 +12,7 @@ import Mathlib.Data.Fintype.BigOperators
 import Mathlib.Tactic
 
 /-!
-# Finite Probability, Divergences, Donsker–Varadhan Duality & Observational Obstructions (`Dao.Analysis.Probability`)
+# Finite Probability, Divergences, Donsker–Varadhan Duality & Observational Obstructions
 
 Rank-1 Mathlib probability substrate over finite types:
 1. Finite probability laws (`FinDist`), Markov kernels (`FinKernel`), pushforwards (`pushMap`,
@@ -335,14 +335,14 @@ theorem tvDistPushKernelDobrushin {α β : Type*} [Fintype α] [Fintype β]
             ring
     exact le_of_mul_le_mul_left hBound hT
 
-/-- Embed a finite distribution `FinDist α` as a normalized state in `Operational.simplexBaseNormSpace α`. -/
+/-- Embed a finite distribution `FinDist α` as a normalized state in `simplexBaseNormSpace α`. -/
 def FinDist.toSimplexState {α : Type*} [Fintype α] (μ : FinDist α) :
     Dao.Analysis.Geometry.BaseNorm.State (Dao.Analysis.Geometry.BaseNorm.simplexBaseNormSpace α) where
   val := μ.w
   pos := μ.nonneg
   unitOne := μ.sumEqOne
 
-/-- `tvDist` on `FinDist α` equals the base-seminorm distance `baseDist` on `Operational.simplexBaseNormSpace α`. -/
+/-- `tvDist` on `FinDist α` equals `baseDist` on `simplexBaseNormSpace α`. -/
 theorem tvDistEqSimplexBaseDist {α : Type*} [Fintype α] (μ ν : FinDist α) :
     tvDist μ ν = (Dao.Analysis.Geometry.BaseNorm.simplexBaseNormSpace α).baseDist μ.w ν.w := by
   unfold tvDist Dao.Analysis.Geometry.BaseNorm.BaseNormSpace.baseDist
@@ -372,7 +372,8 @@ def pushKernelPositiveUnitMap {α β : Type*} [Fintype α] [Fintype β]
 
 /-- **Total Variation Data-Processing Inequality (`tvDistDpi`, P2 construction):**
 pushforward through any finite Markov kernel cannot increase total variation distance, derived
-directly from `Dao.Analysis.Geometry.BaseNorm.baseDistDpi` (`baseSeminormDpi` / `Core.Composition.IsScaleDPI`). -/
+directly from `Dao.Analysis.Geometry.BaseNorm.baseDistDpi` (see also `baseSeminormDpi` and
+`Dao.Core.Dissipation.QuasiMetric.IsScaleDPI`). -/
 @[pillar P2 construction, analogous_to Dao.Core.Dissipation.QuasiMetric.dpiScaleComp]
 theorem tvDistDpi {α β : Type*} [Fintype α] [Fintype β]
     (K : FinKernel α β) (μ ν : FinDist α) :
@@ -496,7 +497,7 @@ theorem tvDistIsScaleDpi (M : Dao.Core.Dissipation.OrderedScale.OrderedScale ℝ
   rw [hLe]
   exact tvDistDpi K μ ν
 
-/-- Over `Operational.realOrderedScale`, `IsScaleDPI` for `tvQuasiDist` is directly `Operational.baseDistDpi`. -/
+/-- Over `realOrderedScale`, `IsScaleDPI` for `tvQuasiDist` is directly `baseDistDpi`. -/
 theorem tvDistIsScaleDpiReal {α β : Type*} [Fintype α] [Fintype β] (K : FinKernel α β) :
     Dao.Core.Dissipation.QuasiMetric.IsScaleDPI
       (tvQuasiDist Dao.Analysis.Geometry.BaseNorm.realOrderedScale rfl rfl rfl α)
@@ -1546,7 +1547,7 @@ theorem zeroTvFiberSplitFloor :
       (u₁ := (true, true)) (u₂ := (true, false)) rfl rfl (by decide) cert hClosed).2.2
   exact ⟨hNonConst, hZeroTv, hExactHalf, hDiagFloor, hExpDiff, hReadout, hSplit, hNotClosed, hRefute⟩
 
-/-- Any `FiberSplit obs target` is a `Core.FiniteLog.PrefixSplit` at `prefixOf := fun _ => obs`
+/-- Any `FiberSplit obs target` is a `Kernel.FiniteLog.PrefixSplit` at `prefixOf := fun _ => obs`
 with unrestricted domain `D := fun _ => True`. -/
 theorem fiberSplitIffPrefixSplit {α Obs : Type*} (obs : α → Obs) (target : α → Prop) (T : ℕ) :
     FiberSplit obs target ↔
@@ -1555,7 +1556,7 @@ theorem fiberSplitIffPrefixSplit {α Obs : Type*} (obs : α → Obs) (target : �
    fun ⟨g, b, _, _, hEq, hg, hb⟩ => ⟨g, b, hEq, hg, hb⟩⟩
 
 /-- Connect any `FiberSplit obs target` (and hence `zeroTvReadoutSplitGeneral`) directly to
-`Core.FiniteLog.PrefixSplit`, `Core.Observation.Closed` refutation, and sound alarm silence. -/
+`Kernel.FiniteLog.PrefixSplit`, `Kernel.Observation.Closed` refutation, and sound alarm silence. -/
 theorem zeroTvReadoutSplitPrefixSplit {α Obs : Type*}
     (obs : α → Obs) (target : α → Prop) (hSplit : FiberSplit obs target) (T : ℕ) :
     Dao.Core.Kernel.FiniteLog.PrefixSplit (fun _ => obs) (fun _ => True) target T ∧
@@ -1575,7 +1576,8 @@ theorem zeroTvReadoutSplitPrefixSplit {α Obs : Type*}
   obtain ⟨b, _, hNot, hSilent⟩ := Dao.Core.Kernel.FiniteLog.splitPassesBad hp alarm hSound
   exact ⟨b, hNot, hSilent⟩
 
-/-- Direct bridge from `zeroTvFiberSplitFloor` to `Core.FiniteLog.PrefixSplit` and `Core.Observation.Closed`. -/
+/-- Direct bridge from `zeroTvFiberSplitFloor` to `Kernel.FiniteLog.PrefixSplit` and
+`Kernel.Observation.Closed`. -/
 theorem zeroTvFiberSplitFloorPrefixSplit (T : ℕ) :
     let obs : Bool × Bool → Bool := Prod.fst
     let target : Bool × Bool → Prop := fun x => x.1 = x.2

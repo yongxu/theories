@@ -7,10 +7,12 @@ import Dao.Core.Kernel.Boundaries
 set_option genInjectivity false
 
 /-!
-# Nature of Attention and Compression (`Dao.Core.Extensions.AttentionAndCompression`)
+# Attention as Reading Slices, Compression as a Cached Token
 
-Pure, domain-agnostic `0`-axiom (`Init`-only) formalization of the structural nature of
-attention, emergent focus, and operator compression across 7 theorem clusters:
+(`Dao.Core.Extensions.AttentionAndCompression`)
+
+Pure, domain-agnostic `0`-axiom (`Init`-only) facts about one model, in 7 groups: attention
+is a list of slices, focus is the set of states they leave together, compression is a cached token:
 
 1. **Attention & Focus as Orthogonal Slice Intersection:**
    - `sliceIntersectionMonotone`: adding slices monotonically narrows the residual focal fiber.
@@ -18,7 +20,7 @@ attention, emergent focus, and operator compression across 7 theorem clusters:
      focal sharpness.
    - `orthogonalSliceRefinesFocus` (`@[pillar P1 construction]`): an orthogonal slice that splits
      a currently merged pair strictly sharpens focus.
-   - `focusEmergesAtIntersection` (`@[pillar P1 construction, refines Dao.Core.Kernel.Observation.wideningRefinesSeparates]`):
+   - `focusEmergesAtIntersection` (`@[pillar P1 construction, analogous_to Dao.Core.Kernel.Observation.wideningRefinesSeparates]`):
      a sharp focal point `t = s` emerges at the intersection of slices whose joint kernel is
      trivial, strictly refining any single slice `i ∈ dims` that splits a target predicate.
    - `triSliceFocalEmergenceWitness`: finite `0`-axiom witness on `Bool × Bool × Bool` proving
@@ -32,11 +34,13 @@ attention, emergent focus, and operator compression across 7 theorem clusters:
    - `attentionZoomInVsZoomOutDuality` (`@[pillar P4 construction]`): intersection isolates overlap
      while excluding both poles of a `ConjugateAxisWitness`, whereas polar spanning holds both
      conjugate poles simultaneously.
-4. **Compression as Pre-Compiled Attention Trajectory & Metabolic Leverage:**
+4. **A Cached Token That Merges Exactly What Its Slices Merge, and Its Assumed Cost:**
    - `onlineSliceEvalCost` / `compiledLookupCost` & `compressionPreservesExactFocusAtUnitCost`
      (`@[pillar P2 construction]`): in the lossless `CompiledToken` regime (`Dims.length ≥ 2`),
-     compiled token lookup matches `focusFiber C.family C.dims` while strictly beating online
-     multi-slice evaluation cost; `compiledTwoSliceWitness` exhibits a non-vacuous `CompiledToken`.
+     compiled token lookup matches `focusFiber C.family C.dims` and costs less than online
+     multi-slice evaluation. A lookup costs one unit by definition, every slice is assumed to
+     cost at least that unit, and building the token is not counted.
+     `compiledTwoSliceWitness` exhibits a non-vacuous `CompiledToken`.
    - `pigeonholeForcesLossyCompression` (`@[pillar P1 obstruction, refines Dao.Core.Structure.OrderAndCycles.natPigeonholeBounded]`):
      for any `C < M`, every encoding `Nat → Nat` into `< C` collides on two indices `< M`.
 5. **The Fundamental Tradeoff (Automated Inattention & Bounded-Budget Necessity):**
@@ -47,16 +51,16 @@ attention, emergent focus, and operator compression across 7 theorem clusters:
      certificates and frozen decoders.
    - `compressionAttentionCapacityWall` (`@[pillar P2 obstruction]`) & `missingDimsCountLowerBound`:
      any online slice list of length `≤ B < N` omits at least `N - B` dimensions (`N - B ≤ countUncovered N dims`).
-6. **Three-Stage Cognitive Ladder (Habit → Decompression → Endogenous Dimension Genesis):**
+6. **Three Separate Cases (Token Alone, Token With One Slice, New Coordinate From a Given Probe):**
    - `decompressionRestoresLostDistinction` (`@[pillar P1 construction, refines Dao.Core.Kernel.Observation.wideningRefinesSeparates]`):
      when `Viable` factors via `(C.token u, FDrift.slice d u)` for drifted `d ∈ C.dims`,
      decompression explicitly constructs an exact `Closed` certificate, and `tokenDriftDecompressionWitness`
      exhibits an end-to-end `0`-axiom witness where bare `C.token` fails and unpacking `(C.token, FDrift.slice d)` succeeds.
-   - `allOldSlicesFailOnNovelSplit` & `novelDriftRequiresEndogenousGenesis` (`@[pillar P4 construction, refines Dao.Core.Kernel.Openness.endogenousSigmaGenesis]`):
+   - `allOldSlicesFailOnNovelSplit` & `novelSplitOpenedByProbe` (`@[pillar P4 construction, refines Dao.Core.Kernel.Openness.openByProbe]`):
      when a split occurs inside `focusFiber F dims s₁ s₂`, unpacking **any** subset `sub ⊆ dims`
-     still refutes all `focusFiber F sub`-closed certificates, while `endogenousSigmaGenesis`
+     still refutes all `focusFiber F sub`-closed certificates, while `openByProbe`
      constructs a verified `OpenDimExtension` given a separating probe.
-   - `cachedInattentionSplit` & `cachedCompressionOpensEndogenousDimension` (P4 construction, instance of `Dao.Core.Kernel.Openness.endogenousGenesisOfAgreeWitness`):
+   - `cachedInattentionSplit` & `cachedCompressionOpensDimension` (P4 construction, instance of `Dao.Core.Kernel.Openness.openByProbeOfAgreeWitness`):
      the cached-compression blindspot plus one decidable `Viable`-probe is an instance of the
      `观盲 ⇄ 开维` mother lemma on the token stage; `staleTokenGenesisWitness` is a finite witness.
 7. **Permanent Epistemic Firewall (`独 ⊭`):**
@@ -301,7 +305,7 @@ theorem attentionZoomInVsZoomOutDuality {S : Type u} (P Q : S → Prop)
    ⟨fun h => W.posNotQ h.2, fun h => W.negNotP h.1⟩,
    ⟨Or.inl W.posInP, Or.inr W.negInQ⟩⟩
 
-/-! ## 4. What Compression IS: Pre-Compiled Attention Trajectory & Metabolic Leverage -/
+/-! ## 4. A Cached Token That Merges Exactly What Its Slices Merge, and Its Assumed Cost -/
 
 /-- A compiled compression token: caches the multi-slice focal equivalence of `dims` into a
 single symbol map `token : S → Code` satisfying `token x = token y ↔ focusFiber family dims x y`. -/
@@ -674,7 +678,7 @@ theorem compressionAttentionCapacityWall (B N : Nat) (hBudget : B < N) (dims : L
   have hEq : i = j := nthEq_of_firstPos hiMem hjMem hSame
   exact Nat.ne_of_lt hij hEq
 
-/-! ## 6. Three-Stage Ladder: Habit → Decompression (`解字/探蕴`) → Endogenous Genesis (`开维`) -/
+/-! ## 6. Token Alone, Token With One Slice, New Coordinate From a Given Probe -/
 
 /-- **Decompression Restores Lost Distinction (`decompressionRestoresLostDistinction`, P1 construction, `0` axioms):**
 when a compiled token `C` suffers drift on a constituent slice `d ∈ C.dims` (`FDrift.slice d s₁ ≠ FDrift.slice d s₂`)
@@ -778,16 +782,17 @@ theorem allOldSlicesFailOnNovelSplit
   exact (agreeRefutesClosedCert (Agree := focusFiber F sub) (PropU := Viable)
     hSubAgree hV1 hnV2 cert hClosed).2.2
 
-/-- **Endogenous Dimension Genesis Resolves Novel Split (`novelDriftRequiresEndogenousGenesis`, P4 construction, `0` axioms):**
-given a stage `O` whose coarse observation `O.obs` fails to separate a `DynamicFiberSplit`,
-`Dao.Core.Kernel.Openness.endogenousSigmaGenesis` constructs a verified `OpenDimExtension` spawning a
-new orthogonal coordinate that resolves the blindspot without disturbing unrelated classes. -/
-@[pillar P4 construction, refines Dao.Core.Kernel.Openness.endogenousSigmaGenesis]
-def novelDriftRequiresEndogenousGenesis
+/-- **A Given Probe Opens a New Coordinate (`novelSplitOpenedByProbe`):**
+`split : DynamicFiberSplit O` is given. It contains two states that `O.obs` merges, and a probe that
+separates them. `Dao.Core.Kernel.Openness.openByProbe` turns it into an `OpenDimExtension` whose new
+coordinate, on the flagged observation classes, is the answer of that probe. How the probe is found
+is not modelled. -/
+@[pillar P4 construction, refines Dao.Core.Kernel.Openness.openByProbe]
+def novelSplitOpenedByProbe
     {O : OntologyStage.{u}} (split : DynamicFiberSplit O)
     (inSplitClass : O.Obs → Bool) (hFlag : inSplitClass (O.obs split.stateA) = true) :
-    OpenDimExtension O (endogenousSigmaStage O inSplitClass) :=
-  endogenousSigmaGenesis split inSplitClass hFlag
+    OpenDimExtension O (probeStage O inSplitClass) :=
+  openByProbe split inSplitClass hFlag
 
 /-- Even before spawning the new axis, every old-stage certificate closed under `O.obs` is
 provably refuted by `split`. -/
@@ -815,15 +820,15 @@ def cachedInattentionSplit {S : Type u} {I : Type v} {Obs : Type w} {Code : Type
   DynamicFiberSplit.ofAgreeWitness (O := obsLiveStage C.token Viable) PUnit.unit probe probeSound
     ((C.exactFactor s₁ s₂).mpr hPreAgree) hV1 hnV2
 
-/-- **Cached Compression Opens an Endogenous Dimension (`cachedCompressionOpensEndogenousDimension`, P1 ⇄ P4, `0` axioms):**
+/-- **A Given Probe Splits What the Cached Token Merges (`cachedCompressionOpensDimension`):**
 the blindspot of `cachedCompressionInducesAutomatedInattention`, given one decidable `Viable`-probe,
-is an instance of `Dao.Core.Kernel.Openness.endogenousGenesisOfAgreeWitness`:
+is an instance of `Dao.Core.Kernel.Openness.openByProbeOfAgreeWitness`:
 (1) the cache is blind (`C.token s₁ = C.token s₂`);
 (2) every `C.token`-closed certificate for `Viable` fails;
-(3) `endogenousSigmaGenesis` on the token stage breaks `SealingConstraint`;
+(3) `openByProbe` on the token stage breaks `SealingConstraint`;
 (4) the opened stage separates `s₁` from `s₂` — the new coordinate *is* the probe's verdict, with no
 pre-allocated drift slice. -/
-theorem cachedCompressionOpensEndogenousDimension
+theorem cachedCompressionOpensDimension
     {S : Type u} {I : Type v} {Obs : Type w} {Code : Type u}
     (C : CompiledToken S I Obs Code) (Viable : S → Prop)
     (probe : S → Bool) (probeSound : ∀ s : S, probe s = true ↔ Viable s)
@@ -833,18 +838,18 @@ theorem cachedCompressionOpensEndogenousDimension
     (∀ cert : S → Prop, Closed (fun x y => C.token x = C.token y) cert →
       ¬ ((∀ u, Viable u → cert u) ∧ (∀ u, cert u → Viable u))) ∧
     ¬ SealingConstraint
-      (endogenousSigmaGenesis
+      (openByProbe
         (cachedInattentionSplit C Viable probe probeSound hPreAgree hV1 hnV2)
         (fun _ => true) rfl).base ∧
-    (endogenousSigmaStage (obsLiveStage C.token Viable) (fun _ => true)).obs
-        ((endogenousSigmaGenesis
+    (probeStage (obsLiveStage C.token Viable) (fun _ => true)).obs
+        ((openByProbe
           (cachedInattentionSplit C Viable probe probeSound hPreAgree hV1 hnV2)
           (fun _ => true) rfl).embedState s₁) ≠
-      (endogenousSigmaStage (obsLiveStage C.token Viable) (fun _ => true)).obs
-        ((endogenousSigmaGenesis
+      (probeStage (obsLiveStage C.token Viable) (fun _ => true)).obs
+        ((openByProbe
           (cachedInattentionSplit C Viable probe probeSound hPreAgree hV1 hnV2)
           (fun _ => true) rfl).embedState s₂) :=
-  let h := endogenousGenesisOfAgreeWitness (O := obsLiveStage C.token Viable) PUnit.unit
+  let h := openByProbeOfAgreeWitness (O := obsLiveStage C.token Viable) PUnit.unit
     probe probeSound ((C.exactFactor s₁ s₂).mpr hPreAgree) hV1 hnV2 (fun _ => true) rfl
   ⟨(C.exactFactor s₁ s₂).mpr hPreAgree, h.1, h.2.1, h.2.2.1⟩
 
@@ -853,7 +858,7 @@ theorem cachedCompressionOpensEndogenousDimension
 dimension on the token stage. -/
 theorem staleTokenGenesisWitness :
     ¬ SealingConstraint
-      (endogenousSigmaGenesis
+      (openByProbe
         (cachedInattentionSplit staleCompiledToken (fun u : Bool × Bool => u.2 = true)
           (fun u => u.2) (fun _ => Iff.rfl) (s₁ := (true, true)) (s₂ := (true, false))
           (fun i hi => by
@@ -864,7 +869,7 @@ theorem staleTokenGenesisWitness :
               | tail _ hN => cases hN)
           rfl (fun h => Bool.noConfusion h))
         (fun _ => true) rfl).base :=
-  endogenousGenesisBreaksSealing _ _ _
+  openByProbeBreaksSealing _ _ _
 
 /-! ## 7. Permanent Epistemic Firewall (`独 ⊭`) -/
 

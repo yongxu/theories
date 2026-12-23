@@ -32,6 +32,12 @@ Reuses existing bridges rather than duplicating them:
   `UnifiedDynamicsBus.dynHomDropGuardPullbackFailsViability` /
   `dynHomDropStepForwardFailsViability`.
 
+**Main theorem.** `dynHomTransfersJointKernel`: let `f` be a `DynHom` from `D₁` to `D₂`. That is, it
+maps steps to steps and observations to observations, and the guard holds at a state of `D₁`
+whenever it holds at its image. The joint kernel of a system is the set of states from which every
+path of steps and of jumps between states with one observation stays in the guard. If the image of
+`s₀` lies in the joint kernel of `D₂`, then `s₀` lies in the joint kernel of `D₁`.
+
 ## What Is Proved Inside This Model
 
 1. **`Unit.Triple` embedding & `JointKernel` lifting:**
@@ -109,6 +115,11 @@ Reuses existing bridges rather than duplicating them:
      `writeReachIffEdgeReach`), `eqOrWriteReachIffDynSysReach` (the same `Eq ∨ WriteReach` as
      `Reach` on a `DynSys` built from `G.edge`), `depReachIffEdgeReach`, `depReachIffWriteReach`,
      and sharpness witness `writeReachNotReflexiveWitness`.
+
+6. **A three-level verdict order:** `CanonVerdict` with `allow ≤ openLocus ≤ obstruct`, its join
+   (`canonVerdictJoinLeast`), and maps into it from six existing verdict types (`ofTriVerdict`,
+   `ofMonitorVerdict`, `ofGluingOutcome`, `ofFiniteResponseReply`, `ofResponseDiagnosis`,
+   `ofFiniteReadingAnswer`). These do not mention `DynSys` or `DynHom`.
 
 ## What Is Not Stated on `DynSys` / `DynHom`
 

@@ -20,7 +20,7 @@
 | 主题 | 核心定理 | 结论边界 |
 | :--- | :--- | :--- |
 | **(a) 名义副本 vs. 有效故障多样性** | `effectiveDiversityLeNominal`、`sharedDepSimultaneousCollapse`、`distinctDepSurvivesSingleShock`、`singleShockDropsDiversityAtMostOne`、`monocultureVsDiverseWitness` | 100 个共享同一依赖的名义副本在单次冲击下同时归零；2 个不同依赖的副本在任意单次依赖冲击后必有幸存者。仅刻画单依赖冲击模型。 |
-| **(b) 建设性淘汰/周转 vs. 锁死** | `lockInCollapsesOnShock`、`constructiveTurnoverSavesFixedCapPortfolio`、`irreversibleTurnoverStrictlyBeatsHoarding` | 固定容量（`cap = 2`）下，锁死旧副本在同类冲击下全灭；**不可逆**淘汰一个旧副本腾出槽位引入异类，反而严格提升抗冲击存续力。 |
+| **(b) 建设性淘汰/周转 vs. 锁死** | `lockInCollapsesOnShock`、`constructiveTurnoverSavesFixedCapPortfolio`、`turnoverBeatsTwoSlotMonoculture` | 固定容量（`cap = 2`）下，锁死旧副本在同类冲击下全灭；**不可逆**淘汰一个旧副本腾出槽位引入异类，反而严格提升抗冲击存续力。 |
 | **(c) 步速差与未修订漂移** | `paceDriftFormula`、`paceGapStrictlyGrowsDrift`、`unboundedDriftOfPaceGap`、`boundedDriftWhenUpdateMatches`、`expOutpacesLinearUpdate` | 在初始非负漂移（`hInit : s0.modelUpdate ≤ s0.deployment`）且 `updateRate < deployRate` 时，漂移按 `t * (deployRate - updateRate)` 严格无界增长；`2^t` 最终超越任意线性更新 `u0 + r * t`。 |
 | **(d) N1-04 处境性反定理** | `recoveryRegimeClosesDrift`、`crisisAdaptationClosesDrift`、`slowdownClosesDrift`、`paceGapIsSituationalNotUniversal` | 从**同一**加速漂移状态出发，危机适应（抬高 `updateRate > deployRate`）**或**部署放慢（降低 `deployRate < updateRate`）均可在有限步内将漂移归零。慢更新**不是**普遍律。 |
 

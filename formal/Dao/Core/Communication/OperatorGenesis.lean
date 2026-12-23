@@ -4,30 +4,34 @@ import Dao.Core.Kernel.Continuation
 import Dao.Core.Communication.SerialStream
 
 /-!
-# No-Oracle Operator Genesis & High-Dimensional 1D Focusing (`Dao.Core.Communication.OperatorGenesis`)
+# Probes From a Given Word, Macros & Coordinate Focusing (`Dao.Core.Communication.OperatorGenesis`)
 
-Pure `0`-axiom `Init`-only Rank-0 nucleus formalizing the two deep-theory pillars of 「文」:
+Pure `0`-axiom `Init`-only Rank-0 module with facts on three topics. Despite the module name, how an
+operator or a probe first comes about is not modelled; words, readouts and tests are given:
 
-1. **No-Oracle Interaction-Induced Probe Genesis (`演化回来`):**
+1. **Probes Built From a Given Word and Existing Readings (`演化回来`):**
    - Finite action-word probes `wordProbe step obs w p` are constructed directly from
-     existing transitions and observations (zero hand-fed oracle `probe : S → Bool`).
+     existing transitions and observations. The word `w` and the readout `p` are given.
    - Equivalence theorem: `wordObs` indistinguishability across all finite words is identical
      to `Continuation.Same`, proving when exogenous sensing is strictly required
-     (`sameRefutesAllWordProbes`), and proving that any distinguishing word constructively
-     generates a separating probe driving `Openness.endogenousGenesisOfAgreeWitness`.
+     (`sameRefutesAllWordProbes`), and proving that a word that separates two
+     states gives a probe that separates them. `wordProbeOpensDimension` also assumes that
+     the probe decides the live predicate exactly at every state.
 2. **Macro Coalescence, Safety Recovery & Recursive Horizon Lift:**
    - Elevating a distinguishing word `w` into `MacroAlphabet A` preserves exact replay while
      cutting `k`-fold step count from `k * w.length` to `k`; zero-leverage aliases (`cInline ≤ cRef`)
      never earn `CausalCompression.EarnsCoalescence`.
-   - Concrete witnesses separate destructive unrecovered probes from safe recovery probes and
+   - Concrete witnesses compare a probe that ends in an unsafe state with one that then recovers
+     (the recovering probe still passes through the unsafe state), and
      demonstrate depth-`4` separation via depth-`2` macro promotion (`recursiveHorizonLiftWitness`).
 3. **High-Dimensional Multi-Agent 1D Focusing & Permutation Grounding (`高维聚焦与共识`):**
    - Constructive pigeonhole transcript lower bound (`serialTranscriptPigeonholeSplit`):
      `vocab.length ^ T < reps.length` forces `FiberSplit` for any `T`-token encoder.
    - `d`-dimensional heterogeneous coordinate focusing (`fullAnchorWordSynchronizesAllAxes` vs
      `omittedAxisPreservesOrthogonalSplit` refuting closed certs via `agreeRefutesClosedCert`).
-   - Pure `文 → 文` token-permutation symmetry wall (`ungroundedPermutationSymmetryWall`) broken
-     by a single external joint-outcome clash (`externalJointClashBreaksPermutationSymmetry`).
+   - Pure `文 → 文` token-permutation example on `Bool` (`ungroundedPermutationSymmetryWall`).
+     External checks on both `true` and `false` leave only the identity decoder
+     (`externalJointClashBreaksPermutationSymmetry`).
 -/
 
 set_option autoImplicit false
@@ -48,7 +52,7 @@ open Dao.Core.Communication.SerialStream
 
 universe u v w
 
-/-! ## §1. No-Oracle Interaction-Induced Probe Genesis -/
+/-! ## §1. Probes Built From a Given Word and Existing Readings -/
 
 /-- Terminal observation produced by rolling out finite action word `w` from state `s`. -/
 def wordObs {S : Type u} {A : Type v} {O : Type w}
@@ -87,9 +91,10 @@ theorem sameRefutesAllWordProbes {S : Type u} {A : Type v} {O : Type w}
       wordProbe step obs w p s₁ = wordProbe step obs w p s₂ :=
   fun w p => congrArg p ((sameIffAllWordObsEq step obs s₁ s₂).mp hSame w)
 
-/-- **Constructive No-Oracle Probe Synthesis (`probeOfDistinguishingWord`, `0` axioms):**
-any word `w` whose rollout separates `s₁` and `s₂` in `obs` constructively yields a boolean
-probe `(w, p)` without presupposing any external oracle `probe : S → Bool`. -/
+/-- **Probe From a Distinguishing Word (`probeOfDistinguishingWord`, `0` axioms):**
+given a word `w` whose rollout separates `s₁` and `s₂` in `obs`, and a Boolean equality test `eqO`
+on observations, some readout `p` makes `(w, p)` a Boolean probe that separates them. The word and
+the equality test are premises. -/
 theorem probeOfDistinguishingWord {S : Type u} {A : Type v} {O : Type w}
     (step : S → A → S) (obs : S → O) (eqO : O → O → Bool)
     (hEqO : ∀ x y : O, eqO x y = true ↔ x = y)
@@ -120,11 +125,13 @@ theorem wordProbeSepRefutesSame {S : Type u} {A : Type v} {O : Type w}
   rcases hSep with ⟨w, p, hNe⟩
   exact hNe (sameRefutesAllWordProbes step obs hSame w p)
 
-/-- **Interaction-Driven Endogenous Genesis (`wordProbeDrivesEndogenousGenesis`, `0` axioms):**
+/-- **A Word Test That Decides the Live Predicate Opens a Dimension (`wordProbeOpensDimension`):**
 when a live behavioral split coincides with a finite `wordProbe` test over `(step, O.obs, w, p)`,
-`Openness.endogenousGenesisOfAgreeWitness` fires without any hand-fed oracle: closed certificates
-fail, `SealingConstraint` breaks, `a` and `b` separate, and equal refined obs heal the split. -/
-theorem wordProbeDrivesEndogenousGenesis {O₁ : OntologyStage.{u}} {A : Type v}
+`Openness.openByProbeOfAgreeWitness` applies. The word `w`, the readout `p` and the exact
+agreement `hTest` of the test with `O.live` are premises.
+Closed certificates fail, `SealingConstraint` breaks, `a` and `b` separate, and equal refined
+observations heal the split. -/
+theorem wordProbeOpensDimension {O₁ : OntologyStage.{u}} {A : Type v}
     (step : O₁.State → A → O₁.State) (w : List A) (p : O₁.Obs → Bool)
     (ctx : O₁.Ctx)
     (hTest : ∀ s : O₁.State, wordProbe step O₁.obs w p s = true ↔ O₁.live ctx s)
@@ -134,29 +141,29 @@ theorem wordProbeDrivesEndogenousGenesis {O₁ : OntologyStage.{u}} {A : Type v}
     (∀ cert : O₁.State → Prop, Closed (fun x y => O₁.obs x = O₁.obs y) cert →
       ¬ ((∀ u, O₁.live ctx u → cert u) ∧ (∀ u, cert u → O₁.live ctx u))) ∧
     ¬ SealingConstraint
-      (endogenousSigmaGenesis
+      (openByProbe
         (DynamicFiberSplit.ofAgreeWitness ctx (wordProbe step O₁.obs w p) hTest hAgree hYes hNo)
         inSplitClass hIn).base ∧
-    (endogenousSigmaStage O₁ inSplitClass).obs
-        ((endogenousSigmaGenesis
+    (probeStage O₁ inSplitClass).obs
+        ((openByProbe
           (DynamicFiberSplit.ofAgreeWitness ctx (wordProbe step O₁.obs w p) hTest hAgree hYes hNo)
           inSplitClass hIn).embedState a) ≠
-      (endogenousSigmaStage O₁ inSplitClass).obs
-        ((endogenousSigmaGenesis
+      (probeStage O₁ inSplitClass).obs
+        ((openByProbe
           (DynamicFiberSplit.ofAgreeWitness ctx (wordProbe step O₁.obs w p) hTest hAgree hYes hNo)
           inSplitClass hIn).embedState b) ∧
     (∀ s₁ s₂ : O₁.State,
       inSplitClass (O₁.obs s₁) = true → inSplitClass (O₁.obs s₂) = true →
-      (endogenousSigmaStage O₁ inSplitClass).obs
-          ((endogenousSigmaGenesis
+      (probeStage O₁ inSplitClass).obs
+          ((openByProbe
             (DynamicFiberSplit.ofAgreeWitness ctx (wordProbe step O₁.obs w p) hTest hAgree hYes hNo)
             inSplitClass hIn).embedState s₁) =
-        (endogenousSigmaStage O₁ inSplitClass).obs
-          ((endogenousSigmaGenesis
+        (probeStage O₁ inSplitClass).obs
+          ((openByProbe
             (DynamicFiberSplit.ofAgreeWitness ctx (wordProbe step O₁.obs w p) hTest hAgree hYes hNo)
             inSplitClass hIn).embedState s₂) →
       (O₁.live ctx s₁ ↔ O₁.live ctx s₂)) :=
-  endogenousGenesisOfAgreeWitness ctx (wordProbe step O₁.obs w p) hTest hAgree hYes hNo
+  openByProbeOfAgreeWitness ctx (wordProbe step O₁.obs w p) hTest hAgree hYes hNo
     inSplitClass hIn
 
 /-! ## §2. Macro-Operator Coalescence, Safety Side-Condition & Horizon Lift -/
@@ -630,9 +637,8 @@ theorem ungroundedPermutationSymmetryWall :
   exact Bool.noConfusion hEq
 
 /-- **External Joint-Outcome Clash Breaks Permutation Symmetry (`0` axioms):**
-observing external joint outcome `(true == decB true) = true` rules out the twisted decoder
-`decB_twisted`, and checking both `true` and `false` forces `∀ x : Bool, decB x = x`
-(without assuming bijectivity). -/
+if the external joint outcome agrees with the decoder on both `true` and `false`, then
+`∀ x : Bool, decB x = x` (without assuming bijectivity). -/
 theorem externalJointClashBreaksPermutationSymmetry (decB : Bool → Bool)
     (hJointTrue : (true == decB true) = true)
     (hJointFalse : (false == decB false) = true) :

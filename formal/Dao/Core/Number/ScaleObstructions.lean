@@ -20,7 +20,9 @@ set_option backward.match.sparseCases false
 Strict `#[]` zero-axiom (`Init`-only) formalization of where numeric aggregation, ordered scales,
 Grothendieck groupification, and commensurable exchange rates collapse or erase essential
 distinctions. Reuses `Dao.Core.Kernel.Arithmetic`, `Dao.Core.Kernel.Observation`, `Dao.Core.Dissipation.OrderedScale`,
-`Dao.Core.Dissipation.QuasiMetric Dao.Core.Structure.OrderAndCycles Dao.Core.Dissipation.ReservePool`, `Dao.Core.Structure.GroupFactorization`, `Dao.Core.Structure.ZiOperator`, and
+`Dao.Core.Dissipation.QuasiMetric`, `Dao.Core.Structure.OrderAndCycles`,
+`Dao.Core.Dissipation.ReservePool`, `Dao.Core.Structure.GroupFactorization`,
+`Dao.Core.Structure.ZiOperator`, and
 `Dao.Core.Kernel.Boundaries` directly (no `Quot`, no `funext`, no `Classical.choice`, no `propext`,
 no `.injEq`, no `omega`, no `simp`).
 
@@ -39,10 +41,10 @@ no `.injEq`, no `omega`, no `simp`).
   2. **Grothendieck stabilization & universal group hom loss (§2):** Without forming a `Quot`
      type, the stabilization relation `grothEq` is an equivalence under `Interchange`; the canonical
      embedding `v ↦ (v, zero)` is injective iff `RightEqCancellative` (explicitly distinguished
-     from order-cancellation `Persistence.RightCancellative`); idempotents and scales with an
+     from order-cancellation `OrderedScale.RightCancellative`); idempotents and scales with an
      absorbing element collapse to `zero` in `grothEq` and are sent to `G.one` by every additive
      hom into any (not necessarily commutative) `GroupFactorization.GroupStruct`.
-  3. **Three-way separation of information-loss mechanisms (§3):** All routed through
+  3. **Three examples of information loss (§3):** All routed through
      `Observation.agreeRefutesClosedCert`: (a) non-cancellative algebraic groupification loss
      (`lv3SatScale`), (b) history-to-net-balance loss (`1 → 0 → 1` vs `1 → 2 → 1`, explicitly
      contrasted with the injectivity of `Int.ofNat`), and (c) shared-source sum loss (two
@@ -64,10 +66,10 @@ no `.injEq`, no `omega`, no `simp`).
 - **Assumed, not proved:** That any empirical resource ledger, pricing report, or preference
   system satisfies `CalibratedPreorder`, `ExactCalibration`, exact additivity, or honest listing
   of all request categories (`DE-30` boundary).
-- **Relation to existing theorems:** Order-cancellation (`Persistence.RightCancellative`) is kept
+- **Relation to existing theorems:** Order-cancellation (`OrderedScale.RightCancellative`) is kept
   distinct from equality-cancellation (`RightEqCancellative`). The brief bridge at the end of §4
-  connects directly to `Composition.totalSafeIffNested`,
-  `ScaleUnit.ziArchimedeanUniformStepExhausts`, and `ScaleUnit.zenoDyadicDrawInfiniteRunWitness`.
+  connects directly to `OrderAndCycles.totalSafeIffNested`,
+  `ZiOperator.ziArchimedeanUniformStepExhausts`, and `ZiOperator.zenoDyadicDrawInfiniteRunWitness`.
 -/
 
 namespace Dao.Core.Number.ScaleObstructions
@@ -94,7 +96,7 @@ def RightEqCancellative {V : Type u} (M : OrderedScale V) : Prop :=
 def OrderAntisymm {V : Type u} (M : OrderedScale V) : Prop :=
   ∀ a b : V, M.le a b → M.le b a → a = b
 
-/-- Order-cancellation (`Persistence.RightCancellative`) plus antisymmetry implies
+/-- Order-cancellation (`OrderedScale.RightCancellative`) plus antisymmetry implies
 equality-cancellation (`RightEqCancellative`). -/
 theorem rightEqCancelOfOrderCancel {V : Type u} (M : OrderedScale V)
     (hCancel : RightCancellative M) (hAnti : OrderAntisymm M) :
@@ -102,7 +104,7 @@ theorem rightEqCancelOfOrderCancel {V : Type u} (M : OrderedScale V)
   fun a b _ hEq =>
     hAnti a b (hCancel (M.leOfEq hEq)) (hCancel (M.leOfEq hEq.symm))
 
-/-- The right-translation orbit `0, 0+v, (0+v)+v, ...` defined via `Composition.iterMap`. -/
+/-- The right-translation orbit `0, 0+v, (0+v)+v, ...` defined via `QuasiMetric.iterMap`. -/
 def rightOrbit {V : Type u} (M : OrderedScale V) (v : V) (n : Nat) : V :=
   iterMap (fun x => M.add x v) n M.zero
 
@@ -466,7 +468,7 @@ theorem lv3SatScaleGroupHomTrivial {H : Type v} (G : GroupStruct H) (h : Lv3 →
   groupHomCollapsesAbsorbingToOne lv3SatScale G h hZero hAdd
     ⟨.t, fun x => by cases x <;> rfl⟩
 
-/-! ## 3. Strict Three-Way Separation of Information-Loss Mechanisms -/
+/-! ## 3. Three Examples of Information Loss -/
 
 /-- **Loss Mechanism 1 — Algebraic Groupification Loss (P1 obstruction, `0` axioms):**
 Every additive hom from `GroupFactorization.lv3SatScale` into any `GroupStruct` merges `.z` and
@@ -1105,8 +1107,8 @@ private theorem gapCostNested : NestedProfiles (keepsCost gapCost) := by
 /-- **Integer-Wallet Order vs Exact Price Gap (P2/P3 construction, `0` axioms):**
 `gapCost` has a 1-unit cross-difference (`1 = 0 + 1`), admits NO exact unified price decomposition
 `p(x) + b(c)`, yet STILL admits a safe total preorder on integer-unit wallets (via
-`Composition.totalSafeIffNested`). Doubling `gapCost` to half-units breaks every safe total order
-(via `Composition.totalRefutesCrossedRelations`). -/
+`OrderAndCycles.totalSafeIffNested`). Doubling `gapCost` to half-units breaks every safe total order
+(via `OrderAndCycles.totalRefutesCrossedRelations`). -/
 @[pillar P3 construction]
 theorem integerWalletOrderVsExactPriceGap :
     (gapCost false false + gapCost true true = gapCost false true + gapCost true false + 1) ∧
@@ -1141,7 +1143,7 @@ theorem integerWalletOrderVsExactPriceGap :
        (Nat.le_refl 1)
        (Nat.not_succ_le_self 2)⟩
 
-/-! ### Brief Cross-References to `Composition` and `ScaleUnit`
+/-! ### Brief Cross-References to `OrderAndCycles` and `ZiOperator`
 
 - Safe total preorders characterize nested contextual profiles exactly via
   `Dao.Core.Structure.OrderAndCycles.totalSafeIffNested` (used directly in `integerWalletOrderVsExactPriceGap`).

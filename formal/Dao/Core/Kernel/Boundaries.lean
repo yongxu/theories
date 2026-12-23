@@ -17,7 +17,7 @@ Unifies both foundational non-entailment boundaries directly as fiber specializa
    `agreeRefutesExactClassifier`, `prefixFactoredClosed`, `soundPrefixMonitorPassesBad`,
    `prefixMonitorRefutesClosedCert`, `prefixSplitNotBothRight`, `throughClosed`,
    `unselectedBeyondAgree`, and `extractorBlindspotWall`.
-2. **`IsOught` (`独 ⊭` — Universal Evaluative Independence):**
+2. **`IsOught` (`独 ⊭` — Laws That Do Not Depend on the Evaluative Parameter):**
    `ParamIndep`, `paramIndepIffClosed`, `paramIndepOfDynamics`, `ParamIndep.admitsRival`,
    `ParamIndep.notEntails`, `ParamIndep.notEntailsDep`,
    `ParamIndep.cannotEntail`, `ParamIndep.cannotEntailDep`, `paramIndepRefutesClosedCert`,
@@ -131,7 +131,7 @@ theorem extractorBlindspotWall {S : Type u} {Q : Type v} {Agree : S → S → Pr
       (fun s => cert (extract s))
       (fun x hx y hxy => Eq.subst (motive := cert) (hInv x y hxy) hx)⟩
 
-/-! ## 2. `IsOught` (`独 ⊭`): Universal Evaluative Independence -/
+/-! ## 2. `IsOught` (`独 ⊭`): Laws That Do Not Depend on the Evaluative Parameter -/
 
 /-- Parameter independence: `law : D → V → Prop` does not vary with the evaluative parameter `v : V`. -/
 def ParamIndep {D : Type u} {V : Type v} (law : D → V → Prop) : Prop :=
@@ -156,7 +156,8 @@ theorem ParamIndep.admitsRival {D : Type u} {V : Type v} {law : D → V → Prop
     law d v₀ ∧ ¬ Target v₀ :=
   ⟨ind d v v₀ holds, fails⟩
 
-/-- **Universal Is-Ought Parameter Firewall (P1 obstruction):**
+/-- **A Law Independent of a Parameter Excludes No Value of It (P1 obstruction):**
+the independence `ParamIndep law` is a premise, not something shown of every descriptive law. It is
 derived directly from `Observation.Closed.notEntails` via `paramIndepIffClosed`: if `law` is
 independent of `V`, entails `Target`, and `v₀` fails `Target`, then `law d v` holds nowhere. -/
 @[pillar P1 obstruction]

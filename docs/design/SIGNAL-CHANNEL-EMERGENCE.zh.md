@@ -40,9 +40,9 @@ Ren 在 2026-12-23 问：
 
 Ren 的话在较弱的意思上成立，而且能说得很具体。
 
-**要有两种事先备好的反应。** 一位只能在两种反应里挑一个。一位够用，当且仅当有两种反应合起来应付得了所有情形（[`oneBitSufficientIffTwoCover`](../../formal/Dao/Core/Communication/SignalDecoderDuality.lean#L261)）。若听者原来分不清一组互相冲突的情形，添一位便分清了，那么两种信号下的反应必不相同（[`oneBitShiftsComplexityToDecoder`](../../formal/Dao/Core/Communication/SignalDecoderDuality.lean#L311)）。三种情形若两两没有共同可用的反应，一位怎么编都不够（[`oneBitFailsThreeConflictClique`](../../formal/Dao/Core/Communication/SignalDecoderDuality.lean#L356)）。
+**要有两种事先备好的反应。** 一位只能在两种反应里挑一个。一位够用，当且仅当有两种反应合起来应付得了所有情形（[`oneBitSufficientIffTwoCover`](../../formal/Dao/Core/Communication/SignalDecoderDuality.lean#L264)）。若听者原来分不清一组互相冲突的情形，添一位便分清了，那么两种信号下的反应必不相同（[`oneBitShiftsComplexityToDecoder`](../../formal/Dao/Core/Communication/SignalDecoderDuality.lean#L314)）。三种情形若两两没有共同可用的反应，一位怎么编都不够（[`oneBitFailsThreeConflictClique`](../../formal/Dao/Core/Communication/SignalDecoderDuality.lean#L359)）。
 
-**知不知道自己处在哪种处境，差得很远。** 有 $m$ 种处境，每种各有自己的两个动作，互不相同。听者若知道处境，一位总是够的。若不知道，就要 $2m$ 个不同的信号（[`disjointPairs`](../../formal/Dao/Core/Communication/SignalDecoderDuality.lean#L583)）。
+**知不知道自己处在哪种处境，差得很远。** 有 $m$ 种处境，每种各有自己的两个动作，互不相同。听者若知道处境，一位总是够的。若不知道，就要 $2m$ 个不同的信号（[`disjointPairs`](../../formal/Dao/Core/Communication/SignalDecoderDuality.lean#L586)）。
 
 **缺的可以算出来。** 设听者手里的东西只来自对处境的了解，与眼前这件事没有别的牵连，要猜的事又只由眼前这件事决定，那么
 
@@ -50,7 +50,7 @@ Ren 的话在较弱的意思上成立，而且能说得很具体。
 
 （[`embeddedBound`](../../formal/Dao/Analysis/Decision/SignalStructureVariational.lean#L894)）。举个数：事情本来有 10 比特的不确定，消息只有一位，又要几乎不出错，听者手里关于处境的信息就至少约有 9 比特（9 减去剩下的那点损失）。事情本来的不确定若不超过一位，这条就不要求他事先知道什么。这是必要条件，不是充分条件。它也不说这个听者有多大、多复杂。
 
-**听者再复杂，也有替不了的时候。** 有 64 件互不相干的是非，事后才问其中一件。发信的人不知道会问哪件，听者就算有无限的算力，也得收到 64 位（[`queryCapacityIff`](../../formal/Dao/Core/Communication/SignalDecoderDuality.lean#L1307)）。发信的人若知道要问哪件，一位就够（[`pickOneBit`](../../formal/Dao/Core/Communication/SignalDecoderDuality.lean#L534)），这时挑选的工作挪到了发信的一边。谁知道处境，比谁更复杂要紧。
+**听者再复杂，也有替不了的时候。** 有 64 件互不相干的是非，事后才问其中一件。发信的人不知道会问哪件，听者就算有无限的算力，也得收到 64 位（[`queryCapacityIff`](../../formal/Dao/Core/Communication/SignalDecoderDuality.lean#L1310)）。发信的人若知道要问哪件，一位就够（[`pickOneBit`](../../formal/Dao/Core/Communication/SignalDecoderDuality.lean#L537)），这时挑选的工作挪到了发信的一边。谁知道处境，比谁更复杂要紧。
 
 由此有两处要留意。
 
@@ -61,7 +61,7 @@ Ren 的话在较弱的意思上成立，而且能说得很具体。
 
 **强度没有研究。**
 
-**时刻也能带消息。** 双方有共同的时钟，一个脉冲落在 $T$ 个时段中的哪一个，就能分出 $T$ 种消息（[`onePulseManySlots`](../../formal/Dao/Core/Communication/SignalDecoderDuality.lean#L816)）。所以数「一位」之前，得先说明时间算不算。没有共同时钟，这条用不上。
+**时刻也能带消息。** 双方有共同的时钟，一个脉冲落在 $T$ 个时段中的哪一个，就能分出 $T$ 种消息（[`onePulseManySlots`](../../formal/Dao/Core/Communication/SignalDecoderDuality.lean#L819)）。所以数「一位」之前，得先说明时间算不算。没有共同时钟，这条用不上。
 
 **一类分成两类，什么时候划算。** 沿着一条已经存在的轴，从中间对称地分成两个等重的点，当且仅当 $2\beta\operatorname{Var}>1$ 时，「误差加上分辨的代价」能变小（[`splitPaysIff`](../../formal/Dao/Analysis/Decision/SignalStructureVariational.lean#L392)）。$\operatorname{Var}$ 是这条轴上本来的差异，$\beta$ 是分辨得更细有多值钱。它只管等重、居中的分法。不等重时，门槛以下也可能划算：某件事只有百分之一的机会发生，$\beta=10$，$2\beta\operatorname{Var}\approx0.2$，给它单留一个小类仍比不分好。
 
@@ -167,12 +167,12 @@ Ren 在同一天接着说（节录，「merge」应是 emerge）：
 **专线划不划算，看三样。** 它们各有一条定理，没有哪条定理说三样必须凑齐。前两样里有一样就可能成为理由，第三样少不得。
 
 - **路远而时限短，扩散赶不上。** 扩散要的时间随距离的平方长，专线只随距离长，外加一笔起步的延迟（[`diffVsDirTrichotomy`](../../formal/Dao/Analysis/Decision/SignalStructureVariational.lean#L1412)）。近处反而是扩散快。
-- **各个接收者要听不同的话。** 用一个广播符号一步分清 $n$ 个接收者的全部 $2^n$ 种联合指令，就得有 $2^n$ 个符号（[`broadcastJointAlphabetExplosion`](../../formal/Dao/Core/Communication/SignalDecoderDuality.lean#L1776)）。各走各的线，两个符号就够（[`spatialIsolationReusesTinyAlphabet`](../../formal/Dao/Core/Communication/SignalDecoderDuality.lean#L1845)）。分几步发，广播也能用小词表换时间。接收者若各有不同的受体，同一个广播也能引出不同的动作。
-- **养得起。** 收入不够付线路的维护，有限步内就会见底，而省着过的广播还活着（[`wiringUpkeepStarvesLeanNiche`](../../formal/Dao/Core/Communication/SignalDecoderDuality.lean#L2098)，收入设为恒定）。
+- **各个接收者要听不同的话。** 用一个广播符号一步分清 $n$ 个接收者的全部 $2^n$ 种联合指令，就得有 $2^n$ 个符号（[`broadcastJointAlphabetExplosion`](../../formal/Dao/Core/Communication/SignalDecoderDuality.lean#L1779)）。各走各的线，两个符号就够（[`spatialIsolationReusesTinyAlphabet`](../../formal/Dao/Core/Communication/SignalDecoderDuality.lean#L1848)）。分几步发，广播也能用小词表换时间。接收者若各有不同的受体，同一个广播也能引出不同的动作。
+- **养得起。** 收入不够付线路的维护，有限步内就会见底，而省着过的广播还活着（[`wiringUpkeepStarvesLeanNiche`](../../formal/Dao/Core/Communication/SignalDecoderDuality.lean#L2101)，收入设为恒定）。
 
-**没有哪一种处处都好。** 有一个手挑数字的小例子：贫瘠而不急的地方，广播活、专线饿死。富足而急的地方，专线活、广播误了时限（[`crossedFrontierConcreteWitness`](../../formal/Dao/Core/Communication/SignalDecoderDuality.lean#L2056)）。这里没有谁要听不同的话，单凭时限和收入，专线就已经胜出。所以排不出一个在所有处境里都对的高下。
+**没有哪一种处处都好。** 有一个手挑数字的小例子：贫瘠而不急的地方，广播活、专线饿死。富足而急的地方，专线活、广播误了时限（[`crossedFrontierConcreteWitness`](../../formal/Dao/Core/Communication/SignalDecoderDuality.lean#L2059)）。这里没有谁要听不同的话，单凭时限和收入，专线就已经胜出。所以排不出一个在所有处境里都对的高下。
 
-**没有备份的专线怕断。** 一对一的线断了，那个接收者就再分不清两种指令。有两条不相交的路，断任何一条边都还通（[`specializedWireSeveringWall`](../../formal/Dao/Core/Communication/SignalDecoderDuality.lean#L2147)）。修不修得及，取决于假定的修复时间。
+**没有备份的专线怕断。** 一对一的线断了，那个接收者就再分不清两种指令。有两条不相交的路，断任何一条边都还通（[`specializedWireSeveringWall`](../../formal/Dao/Core/Communication/SignalDecoderDuality.lean#L2150)）。修不修得及，取决于假定的修复时间。
 
 **专有不等于连线。** 上面比的是连线与扩散。没有线，也可以靠受体只说给某一类听，见[第九节](#worm)。
 
@@ -282,9 +282,9 @@ Ren 在同一天接着说（节录，「merge」应是 emerge）：
 
 | 定理 | 容易读成 | 实际 |
 |---|---|---|
-| [`broadcastReuseBreaksModularIsolation`](../../formal/Dao/Core/Communication/SignalDecoderDuality.lean#L1755) | 广播做不到让两个接收者各做各的 | 模型规定两个接收者照抄同一个符号，不可能性来自这条规定 |
-| [`balancedOnTimeOutlives`](../../formal/Dao/Core/Communication/SignalDecoderDuality.lean#L1993) | 进一层，可行的范围就扩大 | 同一处境里，收支平衡又赶得及的活着，另一个不然。原名带有「扩展前沿」，已改 |
-| [`parallelWiresBeatSerialDeadline`](../../formal/Dao/Core/Communication/SignalDecoderDuality.lean#L1682) | 并行总比串行好 | 只比较离散时段与硬时限下能分辨多少消息 |
+| [`broadcastReuseBreaksModularIsolation`](../../formal/Dao/Core/Communication/SignalDecoderDuality.lean#L1758) | 广播做不到让两个接收者各做各的 | 模型规定两个接收者照抄同一个符号，不可能性来自这条规定 |
+| [`balancedOnTimeOutlives`](../../formal/Dao/Core/Communication/SignalDecoderDuality.lean#L1996) | 进一层，可行的范围就扩大 | 同一处境里，收支平衡又赶得及的活着，另一个不然。原名带有「扩展前沿」，已改 |
+| [`parallelWiresBeatSerialDeadline`](../../formal/Dao/Core/Communication/SignalDecoderDuality.lean#L1685) | 并行总比串行好 | 只比较离散时段与硬时限下能分辨多少消息 |
 | [`netSplitCapUniqueOpt`](../../formal/Dao/Analysis/Decision/SignalStructureVariational.lean#L1720) | 频道有一个最佳条数 | 各频道带宽固定、共享总功率、各付维护费时成立。最优值是实数，可能小于 1。只是切分固定的总带宽，没有这个递减 |
 | [`independentDecoderBound`](../../formal/Dao/Analysis/Decision/SignalStructureVariational.lean#L1006) | 听者手里的东西与处境无关，就帮不上忙 | 只说这时损失仍不低于「本来的不确定 − 消息最多能装的」。那些东西仍可能是读懂消息所必需的，第一节的钥匙就是例子 |
 

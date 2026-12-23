@@ -15,9 +15,9 @@ population persists under single-version hits, this module separates:
    `effectiveDiversity - 1` exposure classes per single-dependency shock.
 2. **Constructive death/turnover vs. lock-in**: under a fixed slot capacity,
    retaining all copies of one initial variant locks the portfolio into
-   collapse on the next shock hitting that class, whereas irreversible
-   retirement of an old variant frees capacity to introduce a distinct class
-   and restores survival.
+   collapse on the next shock hitting that class, whereas retiring
+   one old copy frees a slot for a distinct class and restores survival.
+   Nothing in the model makes the retirement irreversible.
 3. **Pace-vs-cognitive-update gap**: when starting from non-negative drift
    (`hInit : s0.modelUpdate ≤ s0.deployment`) and deployment outpaces
    model/cognitive update (`updateRate < deployRate`), unrevised drift grows
@@ -627,7 +627,7 @@ private def admitIfRoom {Variant : Type}
   else
     ⟨cap, fallback, hfb⟩
 
-/-- Constructive turnover: irreversibly retire an exposed variant `old` to
+/-- Constructive turnover: retire one copy of an exposed variant `old` to
 free a slot, then admit a replacement variant `next` (e.g., an unexposed class). -/
 def retireAndReplace {Variant : Type} [DecidableEq Variant]
     (p : BoundedPortfolio Variant) (old next : Variant) : BoundedPortfolio Variant :=
@@ -660,7 +660,7 @@ private theorem retirePairSlots {Variant : Type} [DecidableEq Variant] (old next
   have hlt : [old].length < 2 := Nat.succ_lt_succ (Nat.zero_lt_succ 0)
   rw [dif_pos hlt]
 
-/-- Under a tight capacity bound (`cap = 2`), irreversible retirement of one
+/-- Under a tight capacity bound (`cap = 2`), retiring one
 monoculture copy frees a slot for an unexposed class `next`, guaranteeing
 survival against a shock hitting the original class `old`. In contrast, keeping
 all old copies locked in collapses to zero survivors. -/
@@ -694,11 +694,9 @@ theorem constructiveTurnoverSavesFixedCapPortfolio {Variant Dep : Type}
     exact distinctDepSurvivesSingleShock [next, old] dep next old
       List.mem_cons_self (List.mem_cons_of_mem next List.mem_cons_self) diffDep hit
 
-/-- Irreversible retirement of an aging/monoculture copy can strictly improve
-resilience: a full 2-slot monoculture loses 100% of survivors under `hit = 0`,
-whereas irreversibly replacing one copy yields positive survivors for every
-single-dependency shock. -/
-theorem irreversibleTurnoverStrictlyBeatsHoarding :
+/-- One example: replacing one copy in a full two-slot monoculture `[0, 0]` raises the effective
+diversity from 1 to 2 and leaves strictly more survivors after the shock `hit = 0`. -/
+theorem turnoverBeatsTwoSlotMonoculture :
     let locked : BoundedPortfolio Nat := ⟨2, [0, 0], Nat.le_refl 2⟩
     let renewed : BoundedPortfolio Nat := retireAndReplace locked 0 1
     effectiveDiversity locked.slots id = 1 ∧

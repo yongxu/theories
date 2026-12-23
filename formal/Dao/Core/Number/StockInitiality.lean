@@ -60,7 +60,7 @@ carrier `Dao.Core.Number.NumberGenesis.Stock TreeTag` without presupposing any e
 
 **Zero `Nat` / `List` / `Fin` discipline (handwritten code vs compiler-generated):** All handwritten
 definitions, propositions, and proof implementations in this module avoid `Nat`, `List`, `Fin`, and
-`sizeOf`. Transitive imports (`Observation`, `Persistence`, and `NumberGenesis` §5) contain
+`sizeOf`. Transitive imports (`Observation`, `Fixpoint`, and `NumberGenesis` §5) contain
 `Nat`/`List` in unrelated sections outside this module's dependency cone. Note honestly that
 `genSizeOf` / `genSizeOfSpec` remain at Lean `v4.30.0-rc2` defaults (`true`), so compiler-generated
 `Nat`-valued `SizeOf` declarations exist for data inductives; `collectAxioms` does not exclude
@@ -342,7 +342,7 @@ theorem stockRecAccAdd {B : Type v} (t : B → B) (tag : TreeTag)
   (stockRecAccRemove t (stockAdd tag x) (stockAddNotEmpty tag x) b).trans
     (congrArg (fun w => t (stockRecAcc t w b)) (stockRemoveAdd tag x))
 
-/-- One-step operator for count-equivalence on `Stock TreeTag` via `Persistence.Lfp` (zero
+/-- One-step operator for count-equivalence on `Stock TreeTag` via `Fixpoint.Lfp` (zero
 `Nat`, zero index unification). -/
 def stockSameCountOp (K : Stock TreeTag × Stock TreeTag → Prop)
     (p : Stock TreeTag × Stock TreeTag) : Prop :=

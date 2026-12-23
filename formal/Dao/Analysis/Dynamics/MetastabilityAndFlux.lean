@@ -9,7 +9,15 @@ import Mathlib.Tactic
 # Discrete Metastable Escape & Flux Cauchy–Schwarz Floors (`Dao.Analysis.Dynamics.MetastabilityAndFlux`)
 
 Proved inside this model:
-- `FiniteChain` conductance and discrete metastable escape lower bounds (zero Itô axioms).
+**Main theorem.** `metastableEscapeLowerBound`: take a birth-death chain on `{0, ..., N}` with lazy
+Metropolis rates for a given potential, and let `ΔV` be the highest edge barrier minus the lowest
+value of the potential on `{0, ..., N - 1}`, with the lowest point at or before that barrier. The
+value at `N` itself may be lower and does not count. `birthDeathHitTime` is defined by
+a closed formula and solves the one-step equations for the time to reach `N`. From `0` it lies
+between `2 * exp (β * ΔV)` and `2 * N² * exp (β * ΔV)` for `β ≥ 0`.
+
+- `conductanceSurvivalLower`: started from the stationary weights restricted to a basin, a finite
+  chain is still inside after `T` steps with probability at least `1 - T * conductance`.
 - `fluxActivityCauchySchwarzFloor` (compat alias `turPositiveEntropyRateFloor`): algebraic
   Cauchy–Schwarz lower bound on edge-flux entropy-production proxy.
 - `linearSlackWindowSeparation` (compat alias `threeRazorDissipativeSeparation`): explicit
@@ -169,7 +177,8 @@ noncomputable def rightStepRate (V : ℕ → ℝ) (β : ℝ) (k : ℕ) : ℝ :=
 noncomputable def leftStepRate (V : ℕ → ℝ) (β : ℝ) (k : ℕ) : ℝ :=
   (1 / 2 : ℝ) * Real.exp (-β * (edgeBarrier V (k - 1) - V k))
 
-/-- Closed-form expected hitting time from state `m` to absorbing target `N`:
+/-- Closed formula for the time from state `m` to the target `N`. It solves the one-step equations
+(`metastableEscapeLowerBound`) but is not proved here to be an expected hitting time:
 `∑_{k=m}^{N-1} 2 exp(β max(V k, V (k+1))) * ∑_{j=0}^k exp(-β V j)`. -/
 noncomputable def birthDeathHitTime (N : ℕ) (V : ℕ → ℝ) (β : ℝ) (m : ℕ) : ℝ :=
   ∑ k ∈ Finset.Ico m N,
@@ -417,7 +426,7 @@ theorem metastableEscapeLowerBound {N aWell sSaddle : ℕ}
     exact tendsto_of_tendsto_of_tendsto_of_le_of_le' hLowLim hUpLim hLowEv hUpEv
   exact ⟨hPoisson, hLower, hUpper, hLimit⟩
 
-/-! ## 7. Continuous Non-Equilibrium Entropy-Rate Floor & Three-Razor Dissipative Separation -/
+/-! ## 7. A Cauchy–Schwarz Floor on Static Edge Fluxes & Linear Slack Conditions -/
 
 /-- Exact logarithmic thermodynamic-uncertainty inequality for strictly positive edge fluxes
 `a, b > 0`: `2 * (a - b) ^ 2 / (a + b) ≤ (a - b) * Real.log (a / b)`. -/
@@ -473,8 +482,8 @@ theorem turEdgeLogInequality {a b : ℝ} (ha : 0 < a) (hb : 0 < b) :
     linarith
   linarith
 
-/-- Finite oriented continuous-time Markov jump flux network with strictly positive forward and
-backward transition fluxes on each edge. -/
+/-- A finite list of edges, each with a strictly positive forward and backward number. There is no
+state space and no Markov process here. -/
 structure FluxNetwork (ι : Type*) [Fintype ι] where
   fwd : ι → ℝ
   bwd : ι → ℝ

@@ -110,6 +110,7 @@ require_explicit_spine = true
 "Dao.Core.Structure.Carrier" = "spine"
 "Dao.Core.Structure.CausalCompression" = "spine"
 "Dao.Core.Structure.CausalPoset" = "extension"
+"Dao.Core.Structure.ChoiceAfterExtension" = "extension"
 "Dao.Core.Structure.ChoiceScope" = "extension"
 "Dao.Core.Structure.CoupledWeb" = "spine"
 "Dao.Core.Structure.CoveringAndGluing" = "spine"
@@ -362,7 +363,7 @@ max_axioms = []
 kind = "spine_api"
 
 [[declaration_contracts]]
-name = "Dao.Core.Kernel.Openness.endogenousSigmaGenesis"
+name = "Dao.Core.Kernel.Openness.openByProbe"
 max_axioms = []
 kind = "spine_api"
 
@@ -492,7 +493,7 @@ max_axioms = []
 kind = "extension_zero_axiom"
 
 [[declaration_contracts]]
-name = "Dao.Alignment.Theory.OpenBoundaryDiscovery.interactiveDiscoveryPreservesBearerViability"
+name = "Dao.Alignment.Theory.OpenBoundaryDiscovery.liveProtestPreservesViability"
 max_axioms = []
 kind = "extension_zero_axiom"
 

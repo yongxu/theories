@@ -5282,7 +5282,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "策略欺骗/虚假申报（Strategic Deception / Misreporting）：利用私有监控盲区发送失实信号以套利。",
-          "source_hint": "Dao.Alignment.Quantitative.CoGovernance.privateMonitoringOpensEndogenousDimension"
+          "source_hint": "Dao.Alignment.Quantitative.CoGovernance.privateMonitoringOpensDimension"
         }
       ]
     },

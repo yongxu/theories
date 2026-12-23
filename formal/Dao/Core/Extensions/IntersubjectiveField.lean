@@ -9,11 +9,10 @@ import Dao.Core.Extensions.AttentionAndCompression
 set_option genInjectivity false
 
 /-!
-# Relational Field-Images, Intersubjective Calibration & Open Fixed Point (`Dao.Core.Extensions.IntersubjectiveField`)
+# Shared Readings, Joint Slices & Chains of Openings (`Dao.Core.Extensions.IntersubjectiveField`)
 
-Pure, domain-agnostic `0`-axiom (`Init`-only) formalization of 5 theorem clusters completing the
-relational worldview ("lines weave emergent focal nodes into a field-image, enabling viable action
-and intersubjective calibration around an open generative fixed point without coercing Being"):
+Pure, domain-agnostic `0`-axiom (`Init`-only) facts in 5 groups, most of them about
+states read through lists of slices. Each follows from its own premises:
 
 1. **Relational Mutual Constitution (`点由线生，线以点驻，共织成象`):**
    - `nodeDeterminedByIncidentSlices`: two states induce the same emergent focal node iff they agree
@@ -26,8 +25,8 @@ and intersubjective calibration around an open generative fixed point without co
      whenever two states in the same emergent node split `Box dyn Safe`, every node-closed cert fails.
    - `mutualConstitutionWitness`: finite `0`-axiom witness on `Bool × Bool` with a genuine
      non-identity state-flip transition `(true, false) ↦ (false, true)` invoking both theorems.
-   - `nodeImage`, `emergentNodeSplit` & `emergentNodeSplitOpensEndogenousDimension`
-     (instance of `Dao.Core.Kernel.Openness.endogenousGenesisOfAgreeWitness`):
+   - `nodeImage`, `emergentNodeSplit` & `nodeSplitOpensDimension`
+     (instance of `Dao.Core.Kernel.Openness.openByProbeOfAgreeWitness`):
      an emergent-node split plus one decidable `Box dyn Safe`-probe is an instance of the
      `观盲 ⇄ 开维` mother lemma on the node stage; `mutualNodeGenesisWitness` is a finite witness.
 2. **Field vs. Field-Image (`场` vs. `场的象`):**
@@ -36,25 +35,26 @@ and intersubjective calibration around an open generative fixed point without co
    - `fieldImageNeverEqualsExhaustiveField`:
      any split invisible to the field-image `img` refutes every `img`-closed certificate and forces
      every image-only policy `Img → Act` to act identically across the blindspot.
-3. **The Intersubjective Trilemma (`齐同` vs. `乱` vs. `和`):**
+3. **One List for All, Two Separate Lists, One Joined List:** three separate cases. That exactly one
+   of them must hold is not shown.
    - `coerciveUniformityBlindsDistinctSlice`:
      collapsing everyone to `dimsA` blinds the group to `SharedBase` splits, whereas adjoining the
      suppressed perspective `dB` strictly refines `focusFiber F dimsA` and separates `(s₁, s₂)`.
    - `isolatedSilosFailSharedBase`: disconnected silos each fail the
      shared viability predicate.
-   - `intersubjectiveJointMirrorRestoresSharedBase`:
+   - `joinedListSeparatesBothMerges`:
      composing distinct slice families (`dimsA ++ dimsB`) without erasing either refines both
-     perspectives and yields an exact `Closed` certificate for `SharedBase`.
-   - `intersubjectiveTrilemmaWitness`: finite `0`-axiom contrast across all three regimes.
+     perspectives. That the joint reading decides `SharedBase` is a premise.
+   - `singleAndJoinedListsWitness`: finite `0`-axiom contrast of the three cases.
    - `crossContextScalarCollapseRefutesHarmony`:
      crossed intersubjective demands cannot be faithfully flattened into a scalar total preorder.
-4. **The Open Generative Fixed Point (`开放生成不动点 / 北极星`):**
+4. **Chains of Given Openings:**
    - `sealedMapRefutedByDiagonalOpenness`:
      no static boolean map captures its own diagonal complement.
    - `OpenExtensionChain` & `openGenerativeRhythmInvariance`:
-     across any finite chain of endogenous dimension-opening steps, universal invariants and live
+     across any given finite chain of dimension-opening steps, universal invariants and live
      contexts are conservatively preserved while `¬ SealingConstraint` holds invariantly.
-5. **"Understanding How to Understand" Across Heterogeneous Agents:**
+5. **Pulling Certificates Back Along a Given Map Between Agents:**
    - `sharedMetaGrammarCalibratesDistinctAgents`: across distinct
      carriers `S_A, S_B` linked by a directional fiber-respecting bridge `h : S_A → S_B`, invariants
      pull back faithfully from `B` to `A` and blindspots on `A` diagnose blindspots on `B`.
@@ -252,13 +252,14 @@ def emergentNodeSplit {S : Type u} {I : Type v} {Obs : Type u}
   DynamicFiberSplit.ofAgreeWitness (O := obsLiveStage (nodeImage F dims) (Box dyn Safe))
     PUnit.unit probe probeSound (nodeImageEqOfFocusFiber F dims hMerge) hB1 hnB2
 
-/-- **Emergent Node Split Opens an Endogenous Dimension (`emergentNodeSplitOpensEndogenousDimension`, P1 ⇄ P4, `0` axioms):**
+/-- **A Given Probe Splits a Node of Merged States (`nodeSplitOpensDimension`):**
 the obstruction of `emergentNodeSplitRefutesClosedCert`, given one decidable probe for
-`Box dyn Safe`, is an instance of `Dao.Core.Kernel.Openness.endogenousGenesisOfAgreeWitness`:
+`Box dyn Safe`, is an instance of `Dao.Core.Kernel.Openness.openByProbeOfAgreeWitness`:
 (1) every node-closed certificate for `Box dyn Safe` fails;
-(2) `endogenousSigmaGenesis` on the node stage breaks `SealingConstraint`;
-(3) the opened stage separates `s₁` from `s₂`: the field grows a line the node did not carry. -/
-theorem emergentNodeSplitOpensEndogenousDimension {S : Type u} {I : Type v} {Obs : Type u}
+(2) `openByProbe` on the node stage breaks `SealingConstraint`;
+(3) the opened stage separates `s₁` from `s₂`: its new coordinate is the answer of the given
+probe. -/
+theorem nodeSplitOpensDimension {S : Type u} {I : Type v} {Obs : Type u}
     (F : SliceFamily S I Obs) (dims : List I) (dyn : S → S → Prop) (Safe : S → Prop)
     (probe : S → Bool) (probeSound : ∀ s : S, probe s = true ↔ Box dyn Safe s)
     {s₁ s₂ : S} (hMerge : focusFiber F dims s₁ s₂)
@@ -266,18 +267,18 @@ theorem emergentNodeSplitOpensEndogenousDimension {S : Type u} {I : Type v} {Obs
     (∀ cert : S → Prop, Closed (focusFiber F dims) cert →
       ¬ ((∀ u, Box dyn Safe u → cert u) ∧ (∀ u, cert u → Box dyn Safe u))) ∧
     ¬ SealingConstraint
-      (endogenousSigmaGenesis
+      (openByProbe
         (emergentNodeSplit F dims dyn Safe probe probeSound hMerge hB1 hnB2)
         (fun _ => true) rfl).base ∧
-    (endogenousSigmaStage (obsLiveStage (nodeImage F dims) (Box dyn Safe)) (fun _ => true)).obs
-        ((endogenousSigmaGenesis
+    (probeStage (obsLiveStage (nodeImage F dims) (Box dyn Safe)) (fun _ => true)).obs
+        ((openByProbe
           (emergentNodeSplit F dims dyn Safe probe probeSound hMerge hB1 hnB2)
           (fun _ => true) rfl).embedState s₁) ≠
-      (endogenousSigmaStage (obsLiveStage (nodeImage F dims) (Box dyn Safe)) (fun _ => true)).obs
-        ((endogenousSigmaGenesis
+      (probeStage (obsLiveStage (nodeImage F dims) (Box dyn Safe)) (fun _ => true)).obs
+        ((openByProbe
           (emergentNodeSplit F dims dyn Safe probe probeSound hMerge hB1 hnB2)
           (fun _ => true) rfl).embedState s₂) :=
-  let h := endogenousGenesisOfAgreeWitness
+  let h := openByProbeOfAgreeWitness
     (O := obsLiveStage (nodeImage F dims) (Box dyn Safe)) PUnit.unit
     probe probeSound (nodeImageEqOfFocusFiber F dims hMerge) hB1 hnB2 (fun _ => true) rfl
   ⟨emergentNodeSplitRefutesClosedCert F dims dyn Safe hMerge hB1 hnB2, h.2.1, h.2.2.1⟩
@@ -303,7 +304,7 @@ theorem mutualNodeGenesisWitness :
     ∃ split : DynamicFiberSplit
         (obsLiveStage (nodeImage twoAxisFamily [.ax0]) (Box mutualDyn mutualSafe)),
       split.stateA = (true, true) ∧ split.stateB = (true, false) ∧
-      ¬ SealingConstraint (endogenousSigmaGenesis split (fun _ => true) rfl).base := by
+      ¬ SealingConstraint (openByProbe split (fun _ => true) rfl).base := by
   have hMerge : focusFiber twoAxisFamily [.ax0] (true, true) (true, false) := by
     intro i hi
     cases hi with
@@ -312,7 +313,7 @@ theorem mutualNodeGenesisWitness :
   exact ⟨emergentNodeSplit twoAxisFamily [.ax0] mutualDyn mutualSafe mutualProbe mutualProbeSound
       hMerge ((mutualProbeSound (true, true)).mp rfl)
       (fun h => Bool.noConfusion ((mutualProbeSound (true, false)).mpr h)),
-    rfl, rfl, endogenousGenesisBreaksSealing _ _ _⟩
+    rfl, rfl, openByProbeBreaksSealing _ _ _⟩
 
 /-! ## 2. Field vs. Field-Image (`场` vs. `场的象`) -/
 
@@ -367,7 +368,7 @@ theorem fieldImageNeverEqualsExhaustiveField {S : Type u} {Act : Type v} {Img : 
       (PropU := Viable) hImgEq hV1 hnV2 cert hC).2.2,
    congrArg A.pol hImgEq⟩
 
-/-! ## 3. The Intersubjective Trilemma (`齐同` vs. `乱` vs. `和`) -/
+/-! ## 3. One List for All, Two Separate Lists, One Joined List -/
 
 /-- **Coercive Uniformity Blinds Distinct Perspective (`coerciveUniformityBlindsDistinctSlice`, `0` axioms):**
 enforcing `dimsA` universally while suppressing an orthogonal perspective `dB` that splits `(s₁, s₂)`
@@ -405,14 +406,16 @@ theorem isolatedSilosFailSharedBase {S : Type u} {I : Type v} {Obs : Type w}
    fun certB hB => (agreeRefutesClosedCert (Agree := focusFiber F dimsB) (PropU := SharedBase)
       hAgreeB hv1 hnv2 certB hB).2.2⟩
 
-/-- **Intersubjective Joint Mirror Restores Shared Base (`intersubjectiveJointMirrorRestoresSharedBase`, P3 construction, `0` axioms):**
+/-- **A Joined List Separates What Each List Merges
+(`joinedListSeparatesBothMerges`):**
 combining distinct slice lists `dimsA` and `dimsB` into `dimsA ++ dimsB` without erasing either
 perspective strictly refines both `focusFiber F dimsA` and `focusFiber F dimsB`; whenever
 `SharedBase` is invariant on joint fibers `focusFiber F (dimsA ++ dimsB)` while each silo alone
-merges a split `(u₁, u₂)` / `(v₁, v₂)`, the joint mirror yields an exact `Closed` certificate
-and separates both blindspots. -/
+merges a split `(u₁, u₂)` / `(v₁, v₂)`, the joint list separates both blindspots. The
+`Closed` certificate in the conclusion is the premise `hJointClosed` itself, so nothing is restored
+here. -/
 @[pillar P3 construction, refines Dao.Core.Kernel.Observation.wideningRefinesSeparates]
-theorem intersubjectiveJointMirrorRestoresSharedBase {S : Type u} {I : Type v} {Obs : Type w}
+theorem joinedListSeparatesBothMerges {S : Type u} {I : Type v} {Obs : Type w}
     (F : SliceFamily S I Obs) (dimsA dimsB : List I)
     (SharedBase : S → Prop)
     (hJointClosed : Closed (focusFiber F (dimsA ++ dimsB)) SharedBase)
@@ -442,7 +445,7 @@ theorem intersubjectiveJointMirrorRestoresSharedBase {S : Type u} {I : Type v} {
 
 /-- Concrete `0`-axiom witness separating `齐同` (coercive collapse to `dimsA = [.ax0]`), `乱`
 (isolated silos `[.ax0]` and `[.ax1]`), and `和` (joint mirror `[.ax0, .ax1]`) over `Bool × Bool`. -/
-theorem intersubjectiveTrilemmaWitness :
+theorem singleAndJoinedListsWitness :
     let SharedBase : Bool × Bool → Prop := fun p => p.1 = true ∧ p.2 = true
     (∀ certA : Bool × Bool → Prop, Closed (focusFiber twoAxisFamily [.ax0]) certA →
       ¬ ((∀ w, SharedBase w → certA w) ∧ (∀ w, certA w → SharedBase w))) ∧
@@ -481,7 +484,7 @@ theorem crossContextScalarCollapseRefutesHarmony {C : Type u} {S : Type v}
     ¬ (∀ x y, le x y → ∀ ctx, live ctx x → live ctx y) :=
   totalRefutesCrossedRelations live le hTotal hCA hCnB hDB hDnA
 
-/-! ## 4. The Open Generative Fixed Point (`开放生成不动点 / 北极星`) -/
+/-! ## 4. Chains of Given Openings -/
 
 /-- **Static Map Diagonal Refutation (`sealedMapRefutedByDiagonalOpenness`, P4 obstruction, `0` axioms):**
 any finite or static self-indexed map `vocab : S → S → Bool` fails to name its own diagonal
@@ -491,7 +494,7 @@ theorem sealedMapRefutedByDiagonalOpenness {S : Type u} (vocab : S → S → Boo
     ¬ Says (@Eq Bool) vocab (fun s => !(vocab s s)) :=
   gapUnsaid flipMoves vocab
 
-/-- Finite chain of constructive endogenous dimension-opening transitions (`开维`). -/
+/-- Finite chain of given dimension-opening steps. -/
 inductive OpenExtensionChain : OntologyStage.{u} → OntologyStage.{u} → Type (u + 1) where
   | single {O₁ O₂ : OntologyStage.{u}} (e : OpenDimExtension O₁ O₂) :
       OpenExtensionChain O₁ O₂
@@ -505,13 +508,13 @@ def OpenExtensionChain.collapse :
   | _, _, .step e rest => e.comp rest.collapse
 
 /-- **Open Generative Rhythm Invariance (`openGenerativeRhythmInvariance`, P4 construction, `0` axioms):**
-across **any** finite chain `ch : OpenExtensionChain O₀ Oₙ` of endogenous dimension-opening steps,
-two meta-invariants hold strictly between `O₀` and `Oₙ` (and thus at every prefix horizon along
-the chain, forming the true open "North Star" fixed point):
+across **any** finite chain `ch : OpenExtensionChain O₀ Oₙ` of dimension-opening steps,
+two facts hold between `O₀` and `Oₙ`. The chain is given, and each of its steps already carries what
+is needed for both:
 (1) **Conservative Preservation:** every universal structural invariant `P` and live context `O₀.live c`
     lifts losslessly between `O₀` and `Oₙ`;
 (2) **Persistent Non-Sealing Openness:** `¬ SealingConstraint ch.collapse.base` holds invariantly. -/
-@[pillar P4 construction, analogous_to Dao.Core.Kernel.Openness.endogenousSigmaGenesis]
+@[pillar P4 construction, analogous_to Dao.Core.Kernel.Openness.openByProbe]
 theorem openGenerativeRhythmInvariance {O₀ Oₙ : OntologyStage.{u}}
     (ch : OpenExtensionChain O₀ Oₙ) :
     (∀ P : O₀.State → Prop,
@@ -524,7 +527,7 @@ theorem openGenerativeRhythmInvariance {O₀ Oₙ : OntologyStage.{u}}
    fun c => ch.collapse.conservativeLiveLift c,
    ch.collapse.breaksSealing⟩
 
-/-! ## 5. "Understanding How to Understand" Across Heterogeneous Agents -/
+/-! ## 5. Pulling Certificates Back Along a Given Map Between Agents -/
 
 /-- **Shared Meta-Grammar Calibrates Distinct Agents (`sharedMetaGrammarCalibratesDistinctAgents`, P1 construction, `0` axioms):**
 for two heterogeneous agents on distinct state carriers `S_A` and `S_B` with distinct slice

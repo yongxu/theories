@@ -43,8 +43,8 @@ morphism tower with exact `ε = 0` recovery and sharp finite counterexamples.
    - `approxGuardMarginBound`: given macro trajectory guard probability `≥ δ`, micro trajectory
      guard probability (enforced via `f.guardPull` at every step `0..T`) is `≥ δ - T * ε`, and
      micro violation probability is `≤ (1 - δ) + T * ε`.
-   - `approxDeadlineShift`: for slack `η ≥ 0` and `T * ε ≤ η` (equivalently `T ≤ η / ε` when
-     `ε > 0`), guard retention stays `≥ δ - η` and violation stays `≤ (1 - δ) + η`.
+   - `approxDeadlineShift`: for `ε > 0`, slack `η` and horizon `T ≤ η / ε`
+     (so `T * ε ≤ η`), guard retention stays `≥ δ - η` and violation stays `≤ (1 - δ) + η`.
    - `guardMarginCrossingWitness` (`δ = 1/2, ε = 1/2, T = 1` attains `0 = δ - T * ε` and
      `1 = (1 - δ) + T * ε` exactly) and `guardDeadlineCrossedWitness` (`δ = 1, ε = 1/4, η = 1/2`:
      `T = 2` satisfies `T * ε = 1/2 ≤ η` with micro retention `9/16 ≥ 1/2`, whereas `T = 3` gives

@@ -18,9 +18,9 @@ import Mathlib.Tactic
 Proved inside this model:
 - Explicit Euclidean inner product `eucDot`, norm `eucNorm`, orthogonal projections, and
   `welchFrameLowerBound` / `orthogonalRecordCapacityLeDim`.
-- `algebraicWindowEqThreeOne` (compat alias `conditionalSpacetimeWindow3Plus1`): arithmetic
+- `algebraicWindowEqThreeOne`: arithmetic
   equivalence `(t = 1 ∧ d ≤ 3 ∧ 3 ≤ d) ↔ (d = 3 ∧ t = 1)` and Ehrenfest radial minimum at `d = 3`.
-- `besselBroadcastInnerProductDecay` (compat alias `broadcastRedundancyCoherenceDecay`): Euclidean
+- `besselEqualInnerProductDecay`: Euclidean
   Bessel bound and `1 / √K` decay over `Fin d → ℝ`.
 
 External assumptions & scope (DE-30):
@@ -491,7 +491,7 @@ theorem welchFrameLowerBound {M d : ℕ} (hd : 1 ≤ d) (hdM : d < M)
     linarith
   exact ⟨hGramGe, hOffDiag, hPair, hFloorPos⟩
 
-/-! ## 5. Conditional `(3+1)`D Spacetime Viability Window & Reverse Broadcast-Locality Bounds -/
+/-! ## 5. A Radial Potential by Dimension, an Arithmetic Window & Bessel Bounds -/
 
 /-- Classical/Kepler radial effective potential `A / (2 * r ^ 2) - B / r ^ (d - 2)` in `d`
 spatial dimensions (`d ≥ 3`, centrifugal barrier `A > 0`, coupling strength `B > 0`). -/
@@ -604,8 +604,7 @@ theorem ehrenfestRadialStabilityDichotomy
       linarith
     linarith
 
-/-- **Conditional `(3+1)`D Spacetime Viability Window (`conditionalSpacetimeWindow3Plus1`,
-P2 construction, `[conditional]`):**
+/-- **An Arithmetic Window and a Radial Minimum at `d = 3` (`algebraicWindowEqThreeOne`):**
 Proves the arithmetic equivalence `(t = 1 ∧ d ≤ 3 ∧ 3 ≤ d) ↔ (d = 3 ∧ t = 1)` and specializes
 `ehrenfestRadialStabilityDichotomy` to `d = 3` (which satisfies `Odd d ∧ 3 ≤ d`). The four
 motivating physical boundary criteria (hyperbolic Cauchy well-posedness `t = 1`, Ehrenfest
@@ -643,7 +642,7 @@ theorem orthogonalRecordCapacityLeDim {M d : ℕ} (hd : 1 ≤ d)
   rw [hOrth i j hij, zero_pow (by norm_num)] at hLB
   linarith
 
-/-- **Broadcast Redundancy Coherence Decay (`broadcastRedundancyCoherenceDecay`, P2 construction):**
+/-- **Bessel Bound for Equal Inner Products (`besselEqualInnerProductDecay`):**
 Finite-dimensional Euclidean Bessel inequality and Archimedean decay over `Fin d → ℝ` (no quantum
 channels, Hilbert-space operators, or commutators are formalized in the types):
 1. **Symmetric Orthogonal-Mode Bessel Bound:** If a unit vector `s : Fin d → ℝ` (`eucSqNorm s = 1`)
@@ -653,7 +652,7 @@ channels, Hilbert-space operators, or commutators are formalized in the types):
    `1 / Real.sqrt K < ε`;
 3. **Archimedean Vanishing:** If `∀ K ≥ 1, (K : ℝ) * x ^ 2 ≤ 1`, then `x = 0`. -/
 @[pillar P2 construction]
-theorem besselBroadcastInnerProductDecay :
+theorem besselEqualInnerProductDecay :
     (∀ {d K : ℕ} (s : Fin d → ℝ) (e : Fin K → Fin d → ℝ) (x : ℝ),
       eucSqNorm s = 1 →
       (∀ i j : Fin K, eucDot (e i) (e j) = if i = j then 1 else 0) →
@@ -757,13 +756,5 @@ theorem besselBroadcastInnerProductDecay :
       have hEq : 1 / x ^ 2 * x ^ 2 = 1 := by field_simp [hx]
       linarith
     linarith
-
-
-/-- Compatibility alias for `algebraicWindowEqThreeOne` (former name `conditionalSpacetimeWindow3Plus1`). -/
-abbrev conditionalSpacetimeWindow3Plus1 := @algebraicWindowEqThreeOne
-
-/-- Compatibility alias for `besselBroadcastInnerProductDecay` (former name `broadcastRedundancyCoherenceDecay`). -/
-abbrev broadcastRedundancyCoherenceDecay := @besselBroadcastInnerProductDecay
-
 
 end Dao.Analysis.Geometry.EuclideanProjection

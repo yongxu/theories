@@ -7,7 +7,7 @@ import Dao.Core.Dissipation.OrderedScale
 set_option genInjectivity false
 
 /-!
-# Separable Linear Gluing & Reserve Drain Dichotomy (`Dao.Core.Dissipation.ReservePool`)
+# Separable Linear Gluing & Reserve Drain, Together or in Turn (`Dao.Core.Dissipation.ReservePool`)
 
 **Proved inside this model:** `CommMonoid`, `AdditiveHom`, `LinearSystem`, `ReservePool`, `concurrentDrainBreachesFloor`, and `serialSchedulePreservesFloor`.
 
@@ -25,7 +25,7 @@ open Dao.Core.Dissipation.OrderedScale
 
 universe u v w z q v₂ w₂ x
 
-/-! ## 5. Separable Gluing & Concurrent-vs-Serial Reserve Drain Dichotomy -/
+/-! ## 5. Separable Gluing & Reserve Drain, Together or in Turn -/
 
 /-- Commutative monoid for separable linear constraints (`0` axioms). -/
 structure CommMonoid (A : Type u) where

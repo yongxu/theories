@@ -20,6 +20,7 @@ import Dao.Alignment.Theory.OneShotInquiry
 import Dao.Alignment.Theory.SignalResponse
 import Dao.Alignment.Theory.TrayLearning
 import Dao.Alignment.Theory.LearnedReading
+import Dao.Alignment.Theory.SuccessorReading
 import Dao.Alignment.Theory.SwitchCapacity
 import Dao.Alignment.Theory.LocalPairing
 import Dao.Alignment.Theory.PairReadout

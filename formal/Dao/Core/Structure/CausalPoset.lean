@@ -16,17 +16,21 @@ Rank-0 `Init`-only, strictly `0`-axiom (`[]`) core formalization for Wave 1 oper
      with length and concatenation (`causalChainLenAppend`, `causalChainImpliesPrec`),
      and `spacelikeNoCausalChain`.
    - Past-cone locality (`PastCone`, `ConeLocalReadout`, `spacelikeMutationPreservesReadout`),
-     Lorentzian proper-time reverse triangle inequality (`properTimeReverseTriangle`),
-     hidden-path refutation (`hiddenCausalPathRefutesSpacelike`),
+     two joined chains stay within any bound on all chains (`properTimeReverseTriangle`, a discrete
+     form of the reverse triangle inequality), the example `0 ≺ 1 ≺ 2` in which `0` and `2` are not
+     spacelike (`hiddenCausalPathRefutesSpacelike`),
      and disjoint-footprint commutativity (`spacelikeDisjointFootprintsCommute`).
-2. **Simultaneous Algebraic Feedback (`互饲`) & Small-Gain / Escape Dichotomy:**
-   - `IntGainFeedback` proving an explicit uniform loop bound under `n₁ * n₂ < d * d`
-     (`discreteSmallGainUniformBound`) purely constructively.
-   - `positiveFeedbackGainGtOneEscapes` exhibiting unbounded
-     escape above every finite threshold `R` when loop gain exceeds `1`.
-3. **Frame-Law Unification:**
-   - Links `FramedAction`, `ScaleUnit.ZiWriteIsolated`, and `SurgicalIntervention.ModularWriteIsolated`
-     (`ziChannelsOfFramedActions`, `ziWriteIsolatedOfFramedActions`, `frameLawEquivModularAndZi`).
+2. **Simultaneous Feedback (`互饲`): a Small-Gain Bound & One Doubling Sequence:**
+   - `discreteSmallGainUniformBound`: if `n₁ * n₂ < d * d` and the two coupled bounds of
+     `IntGainFeedback` hold, then `(d * d - n₁ * n₂) * u₁ ≤ d * (d * c₁ + n₁ * c₂)`.
+   - `doublingFeedbackEscapes`: the sequence `1, 2, 4, …` passes every bound `R`. This is
+     one example. No theorem here treats a general loop gain above `1`.
+3. **Write Frames:**
+   - `ziWriteIsolatedOfFramedActions`: framed actions whose write sets lie in the causal scope are
+     `ZiOperator.ZiWriteIsolated`.
+   - `frameLawEquivModularAndZi`: for a modular system whose passive step leaves every channel
+     unchanged, surgical steps leave channels outside the mask unchanged iff the system is both
+     `ZiWriteIsolated` and `SurgicalIntervention.ModularWriteIsolated`.
 
 All definitions and theorems are strictly `Init`-only with `#[]` axioms (zero `propext`,
 zero `Classical.choice`, zero `Quot.sound`, zero `deriving Repr`, zero wildcard arms).
@@ -131,7 +135,9 @@ def MaxChainBound {Evt : Type u} (net : CausalEventNet Evt) (x y : Evt) (bound :
   ∀ c : CausalChain net x y, c.len ≤ bound
 
 /-- **`P2` Construction (`properTimeReverseTriangle`):**
-discrete Lorentzian reverse triangle inequality `τ(x, w) + τ(w, y) ≤ τ_max(x, y)` (`0` axioms). -/
+if every chain from `x` to `y` has length at most `bound`, then a chain from `x` to `w` followed by
+a chain from `w` to `y` has total length at most `bound`. This is a discrete form of the reverse
+triangle inequality; a longest chain is not assumed or shown to exist. -/
 @[pillar P2 construction]
 theorem properTimeReverseTriangle {Evt : Type u} (net : CausalEventNet Evt)
     {x w y : Evt} {bound : Nat}
@@ -234,7 +240,7 @@ theorem spacelikeDisjointFootprintsCommute {Chan : Type v} {Val : Type w}
       have h4 : a₂.exec σ c = σ c := a₂.writesOnly σ c hw2
       exact (h1.trans h2).trans (h3.trans h4).symm
 
-/-! ## 2. Simultaneous Algebraic Feedback (`互饲`) & Small-Gain / Escape Dichotomy -/
+/-! ## 2. Simultaneous Algebraic Feedback (`互饲`): Small-Gain Bound & a Doubling Sequence -/
 
 /-- Two-channel simultaneous algebraic feedback (`互饲`) with rational-scaled integer bounds:
 `d * u₁ ≤ n₁ * u₂ + d * c₁` and `d * u₂ ≤ n₂ * u₁ + d * c₂` under small-gain `n₁ * n₂ < d * d`. -/
@@ -337,17 +343,17 @@ theorem expFeedbackStrictMonoIdx : ∀ t : Nat, t < expFeedbackState t
       exact hRight.trans (hLeft.trans hDist)
     exact Nat.le_trans (Nat.le_trans (Nat.succ_le_succ h1) h2) (Nat.le_of_eq hDouble)
 
-/-- **`P2` Obstruction (`positiveFeedbackGainGtOneEscapes`):**
-when algebraic feedback loop gain exceeds `1`, the closed-loop trajectory escapes above
-every finite threshold `R` (`0` axioms). -/
+/-- **`P2` Obstruction (`doublingFeedbackEscapes`):**
+the doubling sequence `expFeedbackState` (`1, 2, 4, …`) passes every bound `R`. It is one example
+of a loop with gain above `1`; other gains and the system `IntGainFeedback` are not treated. -/
 @[pillar P2 obstruction]
-theorem positiveFeedbackGainGtOneEscapes :
+theorem doublingFeedbackEscapes :
     ∀ R : Nat, ∃ t : Nat, R < expFeedbackState t :=
   fun R => ⟨R, expFeedbackStrictMonoIdx R⟩
 
-/-! ## 3. Frame-Law Unification (`FramedAction` ↔ `ZiWriteIsolated` ↔ `ModularWriteIsolated`) -/
+/-! ## 3. Write Frames (`FramedAction`, `ZiWriteIsolated`, `ModularWriteIsolated`) -/
 
-/-- View a channel-indexed family of `FramedAction`s as a `ScaleUnit.ZiModularChannels` interface
+/-- View a channel-indexed family of `FramedAction`s as a `ZiOperator.ZiModularChannels` interface
 acting on channel assignments `Chan → Val`. -/
 def ziChannelsOfFramedActions {Chan : Type v} {Val : Type w} {Act : Type u}
     (act : Chan → Act → FramedAction Chan Val)
@@ -358,7 +364,7 @@ def ziChannelsOfFramedActions {Chan : Type v} {Val : Type w} {Act : Type u}
   causalScope := CausalScope
   scopeRefl := hRefl
 
-/-- A channel-indexed `FramedAction` family is `ScaleUnit.ZiWriteIsolated` iff every action
+/-- A channel-indexed `FramedAction` family is `ZiOperator.ZiWriteIsolated` iff every action
 preserves channels outside `CausalScope` (`0` axioms). -/
 theorem framedActionsZiWriteIsolatedIff {Chan : Type v} {Val : Type w} {Act : Type u}
     (act : Chan → Act → FramedAction Chan Val)
@@ -369,7 +375,7 @@ theorem framedActionsZiWriteIsolatedIff {Chan : Type v} {Val : Type w} {Act : Ty
   Iff.rfl
 
 /-- Whenever every `(act c₁ a).writeMem` footprint lies inside `CausalScope c₁`,
-`FramedAction.writesOnly` directly induces `ScaleUnit.ZiWriteIsolated` (`0` axioms). -/
+`FramedAction.writesOnly` directly induces `ZiOperator.ZiWriteIsolated` (`0` axioms). -/
 theorem ziWriteIsolatedOfFramedActions {Chan : Type v} {Val : Type w} {Act : Type u}
     (act : Chan → Act → FramedAction Chan Val)
     (CausalScope : Chan → Chan → Prop) (hRefl : ∀ c, CausalScope c c)
@@ -382,8 +388,9 @@ theorem ziWriteIsolatedOfFramedActions {Chan : Type v} {Val : Type w} {Act : Typ
     | true => exact False.elim (hNot (hScope c₁ c₂ a h))
   exact (act c₁ a).writesOnly σ c₂ hw
 
-/-- Three-way frame-law equivalence (`0` axioms) linking `FramedAction`-style write-footprint
-preservation outside `writeMask`, `ScaleUnit.ZiWriteIsolated`, and
+/-- Write frames of a modular system. Premise `hPassiveId`: the passive step leaves every channel
+unchanged. Then "a surgical step with an admitted mechanism (`I₀`) leaves every channel outside
+`writeMask` unchanged" holds iff the system is both `ZiOperator.ZiWriteIsolated` and
 `SurgicalIntervention.ModularWriteIsolated`. -/
 theorem frameLawEquivModularAndZi
     {Chan : Type v} {Val : Type w} {Mech : Type u}

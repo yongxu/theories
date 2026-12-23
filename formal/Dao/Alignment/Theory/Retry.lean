@@ -14,6 +14,11 @@ the earlier comparison log, the pairs shown so far and NO outcome reports.
 A miss leaves the request pending. First ask for one service, then for
 a service in every window even when the arrival date is unknown.
 
+**Main theorem.** `deadlineIff`: Assume some fixed reading fits the log and there is at least one
+label. A plan can guarantee a service by the nth dispatch exactly when the log does not leave
+n + 1 labels in pairwise separate components. `everyWindowIff` gives the same condition for
+every window, whatever the arrival day.
+
 An unresolved comparison can cost a day. Each actual miss on such a pair
 joins two previously separate components on the hypothetical branch where
 the very same request is still outstanding.

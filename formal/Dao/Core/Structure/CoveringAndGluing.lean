@@ -12,7 +12,7 @@ set_option genInjectivity false
 set_option backward.match.sparseCases false
 
 /-!
-# Constructive CoverSite, WallTaint, Precondition Fibers & Yu Lax Functor (`Dao.Core.Structure.CoveringAndGluing`)
+# CoverSite, WallTaint, Precondition Fibers & Yu Maps (`Dao.Core.Structure.CoveringAndGluing`)
 
 **Proved inside this model:** Constructive `CoverSite` (explicit extension of `HorizonAtlas` carrying `chartOf`, `chartCovers`, and sheaf locality `localRespects`), `WallTaint`, `StepMachine`, `PrecondFiber`, `CompCompat`, `YuLaxFunctor`, cross-stage cover gluing, and primitive unifications.
 
@@ -46,8 +46,8 @@ structure CoverSite (Patch : Type u) (Point : Type v) (Val : Type w) where
   localRespects : ∀ (k : Patch) (s s' : Point → Val),
     (∀ x : Point, covers k x → s x = s' x) → localValid k s → localValid k s'
 
-/-- Underlying `HorizonAtlas` projection of a `CoverSite`, reusing `ScaleUnit.HorizonAtlas`
-and `ScaleUnit.TwistHolonomy` without duplicating gluing or holonomy proofs. -/
+/-- Underlying `HorizonAtlas` projection of a `CoverSite`, reusing `HorizonAtlas.HorizonAtlas`
+and `HorizonAtlas.TwistHolonomy` without duplicating gluing or holonomy proofs. -/
 def CoverSite.toHorizonAtlas {Patch : Type u} {Point : Type v} {Val : Type w}
     (C : CoverSite Patch Point Val) : HorizonAtlas Patch Point Val where
   covers := C.covers
@@ -101,7 +101,7 @@ theorem glueOfCompatCoconeUnique {Patch : Type u} {Point : Type v} {Val : Type w
 
 /-- **Universal Gluing Equivalence (`globalGlueIffCompatCocone`, P3 construction, `0` axioms):**
 A `CoverSite` admits a global glued section iff it admits a pairwise-agreeing `CompatCocone`,
-redirected directly to `ScaleUnit.HorizonAtlas.globalIffPairwiseAgree` via `toHorizonAtlas`. -/
+redirected directly to `HorizonAtlas.globalIffPairwiseAgree` via `toHorizonAtlas`. -/
 @[pillar P3 construction]
 theorem globalGlueIffCompatCocone {Patch : Type u} {Point : Type v} {Val : Type w}
     (C : CoverSite Patch Point Val) :
@@ -115,7 +115,7 @@ theorem globalGlueIffCompatCocone {Patch : Type u} {Point : Type v} {Val : Type 
        ⟨fun k => ⟨(cocone.sections k).sec, (cocone.sections k).valid⟩,
         cocone.overlapAgree⟩⟩
 
-/-- Canonical downward embedding of `ScaleUnit.HorizonAtlas` into `CoverSite`. -/
+/-- Canonical downward embedding of `HorizonAtlas` into `CoverSite`. -/
 def horizonAtlasToCoverSite {Patch : Type u} {Claim : Type v} {Val : Type w}
     (A : HorizonAtlas Patch Claim Val)
     (hLoc : AtlasLocal A)
@@ -128,7 +128,7 @@ def horizonAtlasToCoverSite {Patch : Type u} {Claim : Type v} {Val : Type w}
   localValid := A.admissible
   localRespects := hLoc
 
-/-- Exact downward absorption of `ScaleUnit.HorizonAtlas` global sections into `CoverSite.GlobalGlue`. -/
+/-- Exact downward absorption of `HorizonAtlas` global sections into `CoverSite.GlobalGlue`. -/
 theorem horizonAtlasGlobalIffCoverGlue {Patch : Type u} {Claim : Type v} {Val : Type w}
     (A : HorizonAtlas Patch Claim Val)
     (hLoc : AtlasLocal A)
@@ -144,7 +144,7 @@ abbrev CoverTwistHolonomy {Patch : Type u} {Point : Type v} {Val : Type w}
 
 /-- **Cover Twist Holonomy Refutes Global Gluing (`coverTwistHolonomyRefutesGlue`, P3 obstruction):**
 Any closed loop with fixed-point-free monodromy forbids `GlobalGlue C`
-(1-line redirect to `ScaleUnit.twistHolonomyRefutesGlobalSection`). -/
+(1-line redirect to `HorizonAtlas.twistHolonomyRefutesGlobalSection`). -/
 theorem coverTwistHolonomyRefutesGlue {Patch : Type u} {Point : Type v} {Val : Type w}
     {C : CoverSite Patch Point Val} (tw : CoverTwistHolonomy C) :
     ¬ GlobalGlue C :=
@@ -194,7 +194,8 @@ def WallTaint.toStratum (t : WallTaint) : Stratum :=
         | true => .s2
         | false => .s1
 
-/-- Discharge `hasEff` upon well-founded termination proof (`运 → 用`), preserving `S2/S3/U`. -/
+/-- Set `hasEff` to `false` and keep `S2/S3/U`. The definition asks for no termination proof; a
+caller who uses it for `运 → 用` must supply one. -/
 def WallTaint.dischargeEff (t : WallTaint) : WallTaint :=
   { hasS2 := t.hasS2, hasS3 := t.hasS3, hasU := t.hasU, hasEff := false }
 
@@ -276,8 +277,8 @@ theorem wallTaintLeJoinRight (a b : WallTaint) : WallTaint.le b (WallTaint.join 
    boolOrTrueRight a.hasU b.hasU, boolOrTrueRight a.hasEff b.hasEff⟩
 
 /-- **Partial Execution Firewall (`partialExecBlockedFromPureS1`, `0` axioms):**
-Any tainted state carrying `hasEff = true` (`运`) is strictly distinct from `WallTaint.pureS1`
-and cannot enter pure `理 [S1]` proofs without termination discharge. -/
+Any tainted state carrying `hasEff = true` (`运`) is distinct from `WallTaint.pureS1`.
+The statement is this inequality. It says nothing about which proofs may use the state. -/
 theorem partialExecBlockedFromPureS1 (t : WallTaint) (hEff : t.hasEff = true) :
     t ≠ WallTaint.pureS1 :=
   fun hEq => Bool.noConfusion (hEff.symm.trans (congrArg WallTaint.hasEff hEq))
@@ -361,10 +362,11 @@ theorem StepMachine.runFuelDeterministic {S : Type u} (M : StepMachine S)
   cases hEq
   rfl
 
-/-- **Safe Bridge A (`boundedFuelExecTotalInS1`, `0` axioms):**
-For any fixed concrete fuel `k`, `M.runFuel k` is a total deterministic `S1`-admissible
-function with pure taint `WallTaint.pureS1`. -/
-theorem boundedFuelExecTotalInS1 {S : Type u} (M : StepMachine S) (k : Nat) (s : S) :
+/-- **Safe Bridge A (`fuelRunHasOneValue`):**
+For any fixed fuel `k`, `M.runFuel k s` has exactly one value. The taint in the statement is chosen
+to be `WallTaint.pureS1`; it is not computed from `M`, so nothing is shown about the taint of a
+run. -/
+theorem fuelRunHasOneValue {S : Type u} (M : StepMachine S) (k : Nat) (s : S) :
     ∃ (out : Option S) (t : WallTaint),
       M.runFuel k s = out ∧
       t = WallTaint.pureS1 ∧
@@ -393,10 +395,10 @@ private theorem rankedHaltsWithin {S : Type u} (M : StepMachine S)
       match rankedHaltsWithin M rank hDec n s' hLeN with
       | ⟨final, hRun⟩ => exact ⟨final, hRun⟩
 
-/-- **Safe Bridge B (`rankedExecPromotesToTotal`, P2 construction, `0` axioms):**
-Any `StepMachine` equipped with a strictly decreasing `Nat` ranking function `rank` halts
-within `rank s` steps at a unique halted state `final` invariant across all larger fuels,
-legally discharging `hasEff = false` (`运 → 用`). -/
+/-- **Safe Bridge B (`rankedExecPromotesToTotal`, P2 construction):**
+Given a `Nat` rank that falls at every step, `M` halts from `s` within `rank s` steps, and every
+larger fuel gives the same halted state `final`. The last clause, that `dischargeEff` clears
+`hasEff`, holds for every taint by definition and does not use halting. -/
 @[pillar P2 construction]
 theorem rankedExecPromotesToTotal {S : Type u} (M : StepMachine S)
     (rank : S → Nat) (hDec : ∀ s s' : S, M.step s = some s' → rank s' < rank s)
@@ -453,7 +455,7 @@ structure PartialOp (I : Type u) (Δ : Type v) where
   pre : PrecondFiber I
   propose : (s : I) → pre.holds s → Δ
 
-/-- Operator refinement (`g_coarse ⇝ g_fine`): finer operator strictly narrows admissible domain. -/
+/-- Operator refinement (`g_coarse ⇝ g_fine`): the finer domain is contained in the coarser one. -/
 def RefinesOp {I : Type u} {Δ : Type v} (fine coarse : PartialOp I Δ) : Prop :=
   fine.pre.refines coarse.pre
 
@@ -493,17 +495,17 @@ theorem orthoDisjointRefutesDirectComp {I : Type u} {im₁ dom₂ : I → Prop}
     (hDisj : ∀ s : I, im₁ s → ¬ dom₂ s) (s : I) (hIn : im₁ s) : ¬ dom₂ s :=
   hDisj s hIn
 
-/-- **Explicit Bridge Morphism Restoration (`bridgeMorphismRestoresComp`, `0` axioms):**
-Across orthogonal domains, composition becomes valid only through an explicit bridge morphism
-`bridge` (`映`) projecting `im₁` into `dom₂`. -/
+/-- **A Given Bridge Sends `im₁` into `dom₂` (`bridgeMorphismRestoresComp`, `0` axioms):**
+the premise `hBridge` says that `bridge` (`映`) sends all of `im₁` into `dom₂`; this is that premise
+at one point `s`. It does not say that a bridge exists or that it is the only way. -/
 theorem bridgeMorphismRestoresComp {I : Type u} {im₁ dom₂ : I → Prop}
     (bridge : I → I) (hBridge : ∀ s : I, im₁ s → dom₂ (bridge s))
     (s : I) (hIn : im₁ s) : dom₂ (bridge s) :=
   hBridge s hIn
 
-/-- **Normative Orthogonality (`physicalCompatOrthogonalToNormative`, `0` axioms):**
-Physical/causal compatibility (`im₁ ⊆ dom₂`) is strictly independent of an orthogonal `S3`
-normative predicate (`独 ⊭ 义`): witnessed by a compatible physical state with negated norm. -/
+/-- **Compatibility Does Not Give a Norm (`physicalCompatOrthogonalToNormative`):**
+one example on `Bool` in which `im₁ ⊆ dom₂` holds and a norm fails at a compatible state. So
+compatibility does not entail every norm (`独 ⊭ 义`). The converse direction is not treated. -/
 theorem physicalCompatOrthogonalToNormative :
     ∃ (I : Type) (im₁ dom₂ norm : I → Prop) (s : I),
       (∀ x : I, im₁ x → dom₂ x) ∧ im₁ s ∧ dom₂ s ∧ ¬ norm s :=
@@ -511,7 +513,7 @@ theorem physicalCompatOrthogonalToNormative :
    fun _ h => h, rfl, rfl, fun h => Bool.noConfusion h⟩
 
 
-/-! ## 6. First-Class `喻` Lax Functor, Dual Ledger & Real-Time `喻逾其界` (`YuLaxFunctor`) -/
+/-! ## 6. `喻` as a Map with a Loss Ledger & Real-Time `喻逾其界` (`YuLaxFunctor`) -/
 
 /-- Explicit fidelity-loss dual ledger (`契` preserved vs `▼ 裂蕴` discarded) over dimension type `Dim`. -/
 structure YuDualLedger (Dim : Type u) where
@@ -519,8 +521,9 @@ structure YuDualLedger (Dim : Type u) where
   discarded : Dim → Prop
   disjoint : ∀ d : Dim, ¬ (preserved d ∧ discarded d)
 
-/-- First-class `喻` lax functor equipped with object/dimension maps, dual ledger, target preservation
-witness, and exact natural laxity slack (`量容`). -/
+/-- A `喻` map: a map on objects, a map on dimensions, a ledger of kept and lost dimensions, a proof
+that kept dimensions are kept in the target, and a free number `slack` (`量容`). Despite the name,
+there are no morphisms, no functor laws and no condition that relates `slack` to the maps. -/
 structure YuLaxFunctor (Src : Type u) (Tgt : Type v) (DimS : Type w) (DimT : Type z) where
   mapObj : Src → Tgt
   mapDim : DimS → DimT
@@ -529,10 +532,10 @@ structure YuLaxFunctor (Src : Type u) (Tgt : Type v) (DimS : Type w) (DimT : Typ
   preservedCommutes : ∀ d : DimS, ledger.preserved d → preservedInTarget (mapDim d)
   slack : Nat
 
-/-- Lax functor composition `F₂ ∘ F₁` (`yuCompose`):
+/-- Composition `F₂ ∘ F₁` of `喻` maps (`yuCompose`):
 - `preserved`: dimensions preserved by BOTH `F₁` and `F₂`
 - `discarded`: dimensions discarded by `F₁` OR mapped to a dimension discarded by `F₂` (monotonic loss)
-- `slack`: exact subadditive sum `F₁.slack + F₂.slack`. -/
+- `slack`: defined as the sum `F₁.slack + F₂.slack`. -/
 def yuCompose {S₁ S₂ S₃ : Type u} {D₁ D₂ D₃ : Type v}
     (F₁ : YuLaxFunctor S₁ S₂ D₁ D₂) (F₂ : YuLaxFunctor S₂ S₃ D₂ D₃) :
     YuLaxFunctor S₁ S₃ D₁ D₃ where
@@ -699,7 +702,7 @@ end StageOpenGluing
 
 /-! ## 8. Primitive Unification (`DynamicXiang` ↔ `GlobalActionQuotient`, `ZiWriteIsolated` ↔ `ModularWriteIsolated`) -/
 
-/-- `ScaleUnit.DynamicXiang` existence coincides with `SurgicalIntervention.GlobalActionQuotient`
+/-- `ZiOperator.DynamicXiang` existence coincides with `SurgicalIntervention.GlobalActionQuotient`
 (`0` axioms). -/
 theorem dynamicXiangIffGlobalActionQuotient {S : Type u} {Q : Type v} {Act : Type w}
     (proj : S → Q) (next : S → Act → S) :
@@ -711,7 +714,7 @@ theorem dynamicXiangIffGlobalActionQuotient {S : Type u} {Q : Type v} {Act : Typ
   · rintro ⟨reduced, hComm⟩
     exact ⟨⟨proj, next, reduced, hComm⟩, rfl, rfl⟩
 
-/-- Section-backed unification of `ScaleUnit.DynamicXiang`,
+/-- Section-backed unification of `ZiOperator.DynamicXiang`,
 `SurgicalIntervention.GlobalActionQuotient`, and `Observation.realizedQuotientExistsIff`
 (`0` axioms). -/
 theorem quotientExistsIffAll {S : Type u} {Q : Type v} {Act : Type w}
@@ -725,7 +728,7 @@ theorem quotientExistsIffAll {S : Type u} {Q : Type v} {Act : Type w}
    globalActionQuotientIffFiberConsistent next proj sectionMap hSection⟩
 
 /-- View a uniform-channel `SurgicalIntervention.ModularSystem` under an action-level
-intervention predicate `I₀ : Mech → Prop` as a `ScaleUnit.ZiModularChannels` interface. -/
+intervention predicate `I₀ : Mech → Prop` as a `ZiOperator.ZiModularChannels` interface. -/
 def ziChannelsOfModular {S : Type u} {Idx : Type v} {ChanVal : Type u₁} {Mech : Type z}
     (M : ModularSystem S Idx (fun _ => ChanVal) Mech)
     (sys : Idx → Mech) (CausalScope : Idx → Idx → Prop)
@@ -737,7 +740,7 @@ def ziChannelsOfModular {S : Type u} {Idx : Type v} {ChanVal : Type u₁} {Mech 
   scopeRefl := hRefl
 
 /-- Whenever passive evolution preserves channel readouts (`M.channel j (passiveStep M sys s) =
-M.channel j s`), `ScaleUnit.ZiWriteIsolated` on `ziChannelsOfModular` coincides with
+M.channel j s`), `ZiOperator.ZiWriteIsolated` on `ziChannelsOfModular` coincides with
 `SurgicalIntervention.ModularWriteIsolated` (`0` axioms). -/
 theorem ziWriteIsolatedIffModularWriteIsolated
     {S : Type u} {Idx : Type v} {ChanVal : Type u₁} {Mech : Type z}

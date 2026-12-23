@@ -128,7 +128,7 @@ Here are four proposals. Each calls for a separate check of whom it helps and wh
 This framework stays alive not by claiming completeness, but by posting two permanent firewalls against its own hubris:
 
 1. **Scope of finite records (验 ⊭).** If two admitted trajectories share the observed prefix and differ on safety, every alarm without false positives misses the unsafe one. Without such a split, an exact propositional certificate exists when safety is stable under double negation. See [FiniteLog.exactRange](../formal/Dao/Core/Kernel/FiniteLog.lean#L143). Identifying the admitted class in practice is a separate task. The runtime retains `NEVER_CERTIFIED_BY_FINITE_LOGS` as its audit policy.
-2. **Who chooses what to value? (独 ⊭)** [This argument](../formal/Dao/Core/Kernel/Boundaries.lean#L164) assumes that a law is independent of the value parameter. Take a case where the law holds and a value choice that rejects the proposed conclusion. Substituting that choice preserves the law while defeating the conclusion. We state our own commitments in [THEWAY.md](../THEWAY.md).
+2. **Who chooses what to value? (独 ⊭)** [This argument](../formal/Dao/Core/Kernel/Boundaries.lean#L165) assumes that a law is independent of the value parameter. Take a case where the law holds and a value choice that rejects the proposed conclusion. Substituting that choice preserves the law while defeating the conclusion. We state our own commitments in [THEWAY.md](../THEWAY.md).
 
 > **Keep the future open for diverse lives and those yet to come—humans and AI together—make visible who bears irreversible costs, and never purchase one metric's victory by locking the world shut.**
 

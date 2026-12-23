@@ -131,9 +131,9 @@
     {
       "id": "L16",
       "file": "formal/Dao/Core/Kernel/Openness.lean",
-      "symbol": "Dao.Core.Kernel.Openness.endogenousSigmaGenesis",
+      "symbol": "Dao.Core.Kernel.Openness.openByProbe",
       "kind": "def",
-      "line": 669,
+      "line": 672,
       "axioms": "Init-only (0 axioms)"
     },
     {
@@ -141,7 +141,7 @@
       "file": "formal/Dao/Core/Structure/ZiOperator.lean",
       "symbol": "Dao.Core.Structure.ZiOperator.ziCoherenceIffYunNoSplit",
       "kind": "theorem",
-      "line": 467,
+      "line": 468,
       "axioms": "Init-only (0 axioms)"
     },
     {
@@ -149,7 +149,7 @@
       "file": "formal/Dao/Core/WenSemantics/SituationOperator.lean",
       "symbol": "Dao.Core.WenSemantics.SituationOperator.situationNarrowComp",
       "kind": "theorem",
-      "line": 535,
+      "line": 536,
       "axioms": "Init-only (0 axioms)"
     }
   ],

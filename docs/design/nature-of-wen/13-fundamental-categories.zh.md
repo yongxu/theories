@@ -52,7 +52,7 @@
 ### 1.3 `SerialStream` 切分（[`SerialStream.lean`](../../../formal/Dao/Core/Communication/SerialStream.lean)）
 - **现有切分：** 四元组键控 `(Cover, w, Prior₀, Alt)`（[`ablationStep`](../../../formal/Dao/Core/Communication/SerialStream.lean#L52-L75)）；`ContractiveSync`（`Synced ↔ 联合商重置`，单射/双射步进永不同步）；`FalseConsensusAndCuts`（表面 `Prod.fst` 假共识 vs 决前探针 `preCutProbeRestoresShared` vs 吸收态 `irrevCutEscapesRollback`）；`CrossingVsStack`（`Span`、`ProperlyNested`、交叉 `(0,2)/(1,3)` 击穿栈嵌套并诱发 `FiberSplit`）；`ScopedCharts`（`ScopedState`、`ChartOp{inner, push, pop}`、`rollbackSeal` vs `lossyFaceSeal`）。
 - **审计结论：**
-  - **不可替代的定理锚点（`[Dao 已证]` `#[]` 公理）：** `irrevCutEscapesRollback` 证明了可逆试探栈与不可逆世界落刀不可合一；`crossingSpansNotProperlyNested` 与 `flatteningCrossingCreatesFiberSplit` 证明了树状栈无法覆盖交叉绑定；`lossySealCreatesFiberSplit` 证明了有损封口必生纤维分裂。
+  - **不可替代的定理锚点（`[Dao 已证]` `#[]` 公理）：** `irrevCutEscapesRollback` 证明了可逆试探栈与不可逆世界落刀不可合一；`crossingSpansNotProperlyNested` 证明了交叉跨度 `(0,2)` 与 `(1,3)` 不满足树状嵌套（`constantMapMergesPositions` 只说常映射分不出位置 0、2 与其余位置，与跨度无关）；`lossySealCreatesFiberSplit` 证明了有损封口必生纤维分裂。
   - **表层过载风险（[`review-opus §2.2`](review-opus.zh.md#L42-L50)、[`review-astra`](review-astra.zh.md#L562)）：** `ablationStep` 把 `cover, prior, alt` 写成 3 个 `xor` 比特，仅证了「步进依赖哪个键就得传哪个键」（`bareStreamExactIffKeyIndep`），并未证明受控表层语法必须把四元组逐句硬塞成 4 项样板。在我们的体系里，`(Cover, Prior₀, Alt)` 被还原为正交元范畴上的坐标投影，而非强加于所有算术表达式的语法税。
 
 ### 1.4 Wave 4 切分（[`NATIVE-WEN-BLUEPRINT.zh.md`](NATIVE-WEN-BLUEPRINT.zh.md)、[`review-astra.zh.md`](review-astra.zh.md)、[`review-opus.zh.md`](review-opus.zh.md)）
@@ -91,9 +91,9 @@
 
 | 不可合并边界 | 仓内定理 / 源码实证见证 | 若强行合并会发生什么致命故障 |
 |---|---|---|
-| **`C1 理式` ≠ `C4 设定` (`理 ≠ 验 ≠ 愿`)** | [`FiniteLog.exactRange`](../../../formal/Dao/Core/Kernel/FiniteLog.lean#L146) / [`Boundaries.agreeRefutesExactClassifier`](../../../formal/Dao/Core/Kernel/Boundaries.lean#L48)（`验 ⊭`）；[`ParamIndep.notEntails`](../../../formal/Dao/Core/Kernel/Boundaries.lean#L163)（`独 ⊭`） | 混淆「模型内 0 公理推演」与「开放未来成立 / 价值最优」，正是 [`ONE-WEN §3 L90`](../wen-unification/ONE-WEN.zh.md#L90) 误标墙及雪蟹 `S3-ADV-04` 漏放的根源 |
+| **`C1 理式` ≠ `C4 设定` (`理 ≠ 验 ≠ 愿`)** | [`FiniteLog.exactRange`](../../../formal/Dao/Core/Kernel/FiniteLog.lean#L146) / [`Boundaries.agreeRefutesExactClassifier`](../../../formal/Dao/Core/Kernel/Boundaries.lean#L48)（`验 ⊭`）；[`ParamIndep.notEntails`](../../../formal/Dao/Core/Kernel/Boundaries.lean#L164)（`独 ⊭`） | 混淆「模型内 0 公理推演」与「开放未来成立 / 价值最优」，正是 [`ONE-WEN §3 L90`](../wen-unification/ONE-WEN.zh.md#L90) 误标墙及雪蟹 `S3-ADV-04` 漏放的根源 |
 | **`C2 境域` ≠ `C5 世行` (`可逆推演 ≠ 不可逆落刀`)** | [`SerialStream.pushPopRollbackExact`](../../../formal/Dao/Core/Communication/SerialStream.lean#L347) vs [`irrevCutEscapesRollback`](../../../formal/Dao/Core/Communication/SerialStream.lean#L391)（`absorbingCutBlocksReturn`） | 在 `scope` 反事实推演中执行现实动作，或以为认识论回滚能恢复已枯竭的真实鱼群/雪蟹存量 |
-| **`C2 境域` ≠ `C3 观窗` (`语境 ≠ 观察窗`)** | [`Observation.closedIffNotFiberSplit`](../../../formal/Dao/Core/Kernel/Observation.lean#L117)、[`wideningRefinesSeparates`](../../../formal/Dao/Core/Kernel/Observation.lean#L287)、[`Boundaries.extractorBlindspotWall`](../../../formal/Dao/Core/Kernel/Boundaries.lean#L121) | 把「观察窗口太粗导致的不可分辨分裂（`缺`）」误判为「还没补充某个前提（`未`）」，且丢失 `Alt` 缺席对比信号（`B4`） |
+| **`C2 境域` ≠ `C3 观窗` (`语境 ≠ 观察窗`)** | [`Observation.closedIffNotFiberSplit`](../../../formal/Dao/Core/Kernel/Observation.lean#L119)、[`wideningRefinesSeparates`](../../../formal/Dao/Core/Kernel/Observation.lean#L289)、[`Boundaries.extractorBlindspotWall`](../../../formal/Dao/Core/Kernel/Boundaries.lean#L120) | 把「观察窗口太粗导致的不可分辨分裂（`缺`）」误判为「还没补充某个前提（`未`）」，且丢失 `Alt` 缺席对比信号（`B4`） |
 | **`C3 观窗` ≠ `C5 世行` (`观察商 ≠ 世界变更`)** | [`SerialStream.surfaceSyncAllowsDecisionConflict`](../../../formal/Dao/Core/Communication/SerialStream.lean#L202)、`samplingDeadlineInstance` | 混淆「此刻还能看见什么」与「在截止期限前是否已经执行不可逆提交」 |
 | **`C4 设定` ≠ `C6 外证` (`Posit ≠ Receipt`)** | [`mirror/thermometer.py#L113-L119`](../../../mirror/thermometer.py#L113-L119) & [`receipt_adapters.py#L414-L426`](../../../mirror/receipt_adapters.py#L414-L426)（Astra `P0-4` 实证） | 把「脚本可重跑且 `verified=true`（但极性为 `Refutes` 驳回雪蟹）」当成「前提为真」，跨命题误签 `EXACT_ON_DECLARED_CLASS`；或把桥被驳斥误标成定理 `缺` |
 | **`C1 理式` ≠ `C2 境域` (`核内演算 ≠ 表层图册`)** | [`KERNEL-0 §2.1`](../wen-unification/KERNEL-0.zh.md#L53)、[`NATIVE-WEN-BLUEPRINT` `M1-STOP-2`](NATIVE-WEN-BLUEPRINT.zh.md#L413) | 若把 `CoverSite` / `ScopedCharts` / `Prior₀` 塞进受信核，将重演 [`daoli-kernel-v2`](../../../wen/crates/daoli-kernel-v2/src/lib.rs) `9,084` 行膨胀与非均匀归纳漏洞（[`DE-29`](../../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md#L143)） |
@@ -133,7 +133,7 @@
 - **第一性原理统一（`[Dao 已证]` + `[构造/推演]`）：**  
   [`SerialStream.lean#L241-L264`](../../../formal/Dao/Core/Communication/SerialStream.lean#L241-L264) 已经给出了精确的数学分水岭——**`ProperlyNested a b`**（两跨度不交或严格真嵌套）：
   1. **`Scope` 不是独立于 `Cover` 的另一个宇宙，而是 `ChartAtlas` 在「跨度满足 `ProperlyNested` 且处于可逆推演模态（`Rehearsal`）」时的树状 LIFO 特化。** 在此特化下，`CoverSite` 的重叠粘合退化为 `pushPopRollbackExact`（保存外栈并在退出时精确还原）。
-  2. **一旦跨度违反 `ProperlyNested`（如交叉跨度 `(0,2)` 与 `(1,3)`，`crossingSpansNotProperlyNested`），强行压平为单个 `Scope` 必诱导 `FiberSplit`（`flatteningCrossingCreatesFiberSplit`）**；此时 `ChartAtlas` 机械路由至一般 **`CoverSite` 重叠图册**，要求显式给出 `CompatCocone` 粘合见证（否则输出 `缺` 或 `悖` 或 `?h_glue`）。
+  2. **一旦跨度违反 `ProperlyNested`（如交叉跨度 `(0,2)` 与 `(1,3)`，`crossingSpansNotProperlyNested`），就不能写成嵌套的单个 `Scope`**（若把所有位置并成一个值，位置之间的区别会丢失，见 `constantMapMergesPositions`；它没有证明任何压平都会如此）；此时 `ChartAtlas` 机械路由至一般 **`CoverSite` 重叠图册**，要求显式给出 `CompatCocone` 粘合见证（否则输出 `缺` 或 `悖` 或 `?h_glue`）。
   3. **把误焊进 `Scope` 的另外两件事剥回各自元范畴：**
      - `lossyFaceSeal`（只保留 `Prod.fst` 的有损封口）不是栈操作本身，而是退栈边界处施加的一次 **`C3 · 观窗` 商投影**（检查 `kept_preds` 封闭性，若撕裂即出 `lossySealCreatesFiberSplit` → `缺`）；
      - `cut`（世界变更）不是 `Scope` 的另一端，而是被 **`WIR-1` 硬性逐出 `Rehearsal` 模态之外的 `C5 · 世行` 动作**（`E_CUT_IN_SCOPE`）。
@@ -185,9 +185,9 @@
 
 ### 4.3 锚点 (c)：`秦时明月汉时关`（交叉绑定 / `互文`）
 
-- **仓内锚点（`[构造/推演]` + `[Dao 已证]`）：** [`02-scope-and-multiscale.zh.md#L131-L135`](02-scope-and-multiscale.zh.md#L131-L135)、[`SerialStream.lean#L235-L264`](../../../formal/Dao/Core/Communication/SerialStream.lean#L235-L264)（`Span`、`ProperlyNested`、`crossingSpansNotProperlyNested`、`flatteningCrossingCreatesFiberSplit`）。
+- **仓内锚点（`[构造/推演]` + `[Dao 已证]`）：** [`02-scope-and-multiscale.zh.md#L131-L135`](02-scope-and-multiscale.zh.md#L131-L135)、[`SerialStream.lean#L235-L264`](../../../formal/Dao/Core/Communication/SerialStream.lean#L235-L264)（`Span`、`ProperlyNested`、`crossingSpansNotProperlyNested`、`constantMapMergesPositions`）。
 - **六元体系拆解与通过验证：**
-  1. **为什么单树 `Scope` 必败：** 若按相邻字序强切成两棵互斥树 `[秦时 明月]` 与 `[汉时 关]`，语义退化为错误的字面拼凑；若把语义依赖写成交叉跨度 `(0, 2)`（`秦时—汉时`）与 `(1, 3)`（`明月—关`），`crossingSpansNotProperlyNested` 直接证伪了 `ProperlyNested`，而压平为单层统一作用域又会触发 `flatteningCrossingCreatesFiberSplit`（`C3` 爆发 `缺`）。
+  1. **为什么单树 `Scope` 必败：** 若按相邻字序强切成两棵互斥树 `[秦时 明月]` 与 `[汉时 关]`，语义退化为错误的字面拼凑；若把语义依赖写成交叉跨度 `(0, 2)`（`秦时—汉时`）与 `(1, 3)`（`明月—关`），`crossingSpansNotProperlyNested` 直接证伪了 `ProperlyNested`，而若压平时把所有位置并成一个值，就分不出哪些位置相关（`constantMapMergesPositions` 只证了这种常映射的情形）。
   2. **统一 `C2 境域`（`ChartAtlas`）的无缝路由：** 由于跨度不满足 `ProperlyNested`，`C2` **自动不走 LIFO `Scope` 栈**，而是切入一般 **`CoverSite` 交叠图册**：建立时间维片区 `U_time = [秦时, 汉时]` 与物象维片区 `U_obj = [明月, 关]`（或交叉跨度 `[0..2]` 与 `[1..3]` 的笛卡尔乘积重叠域），经 `CompatCocone` 粘合为直积语义 `(秦时 ⊕ 汉时) × (明月 ⊕ 关)`。
   3. **向 `C1` 与 `C3` 的干净降落：** 粘合结果通过 `Prelude-0` 的普通 `CoverSite` / `Prod` 归纳项进入 `C1`（`KERNEL-0` 零新增算子）；`C3` 按 `Glued / Ambiguous / Incompatible / Unknown` 返回相应见证，且 `C5 世行` 全程不介入。
 

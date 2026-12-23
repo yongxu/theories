@@ -24,11 +24,12 @@ Distilled from:
 - `Becoming.Witnesses` (`fd3b1e5c66`)
 
 Provides five constructive `0`-axiom (`#[]`) sharpness counter-witnesses instantiated directly
-from the core theorems in `Observation`, `Persistence`, and `Composition`:
+from core theorems of `Dao.Core.Kernel`, `Dao.Core.Dissipation` and `Dao.Core.Structure`:
 1. `twoLakeFishery`: `store`-proxy optimization drains `source` to `0` (`optimumEndsBeyond`)
    while `FiberSplit` refutes any `store`-only closed certificate (`agreeRefutesClosedCert`).
-2. `ungatedRebound`: `ClosedCapture.Locked` (`lockedStays`, `lockedNotBelow`) traps `(share, rule)`
-   once `3 ≤ share`, contrasted with early gated turnaround before `CutAt` deadline `3`.
+2. `ungatedRebound`: from share `3` with the rule on, `Observation.Locked` holds for every reading
+   schedule (`lockedStays`, `lockedNotBelow`). From share `1` with the rule off and all readings
+   `false`, the share stays below `3`.
 3. `sixUnitSeamLoopPlant`: concrete 6-unit `MonitorControlledPlant` (`monitorPlantEarlySavesVsBlindCollapse`)
    showing early reserve refutation at `t = 1` enters `ViabilityKernel` and `OpenFuture`, while any
    `obs`-blind sound monitor collapses to `res = 0` at `t = 3`.
@@ -201,10 +202,11 @@ theorem reboundEarlySafe :
     rw [h2]
     exact ⟨h1, rfl⟩
 
-/-- **Witness 2 (`ungatedRebound`, `0` axioms):**
-below the `CutAt (· < 3) 3` threshold, gated course `(1, false)` stays unlocked and bounded (`< 3`)
-for all `t`; once `3 ≤ share` with `rule = true`, `Locked` holds and `lockedStays` / `lockedNotBelow`
-seal both share (`≥ 3`) and rule (`= true`) for every `k : Nat` under any reading schedule. -/
+/-- **Witness 2 (`ungatedRebound`):**
+from `(1, false)` with every reading `false`, the course is not locked at the start and its share
+stays below `3` for all `t`. From `(3, true)`, under any reading schedule, `Locked` holds at every
+`k`, the share stays at least `3` and the rule stays `true`. `CutAt (· < 3) 3` is a separate
+clause. -/
 theorem ungatedRebound (reads : Nat → Bool) :
     CutAt (fun t => t < 3) 3 ∧
     (¬ Locked reboundM (fun g => g = true) reboundH (1, false) ∧
@@ -254,7 +256,7 @@ private theorem sixUnitRawObs : ∀ t : Nat, (rawDrainOrbit sixUnitPlant ⟨1, 6
   | _ + 1 => rfl
 
 /-- **Witness 3 (`sixUnitSeamLoopPlant`, `0` axioms):**
-instantiates `Persistence.monitorPlantEarlySavesVsBlindCollapse` on `sixUnitPlant` (`s₀ = ⟨1, 6⟩`,
+instantiates `Deadlines.monitorPlantEarlySavesVsBlindCollapse` on `sixUnitPlant` (`s₀ = ⟨1, 6⟩`,
 `floor = 1`, `tRef = 1`, `tDead = 3`):
 1. `stepViolationMonitor 1` refutes at `tRef = 1 < 3`, switching the closed-loop orbit into
    `ViabilityKernel` and `AG EF` `OpenFuture` with `1 ≤ res` forever.

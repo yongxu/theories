@@ -19,10 +19,12 @@ set_option autoImplicit false
 set_option genInjectivity false
 
 /-!
-# Projection-Level `Stock` Convergence Bridge (`Dao.Alignment.Theory.StockUnitBridge`)
+# Counting branching stocks and projecting them to item states
+
+(`Dao.Alignment.Theory.StockUnitBridge`)
 
 **Proved inside this model:**
-Projection-level convergence bridge from heterogeneous branching-tree `NumberGenesis.Stock`
+Projection from heterogeneous branching-tree `NumberGenesis.Stock`
 states to `UnitFormation.ItemState`.
 
 **External assumptions & scope (`DE-30`):**
@@ -51,7 +53,7 @@ open Dao.Alignment.Theory.DistinctionGenesis
 
 open Dao.Alignment.Theory.UnitFormation
 
-/-! ## §4. Projection-Level `Stock` Convergence Bridge (`NumberGenesis` + `UnitFormation`) -/
+/-! ## Projecting `Stock` states to item states (`NumberGenesis`, `UnitFormation`) -/
 
 section StockConvergence
 
@@ -146,9 +148,9 @@ def stMixed : StockItemState :=
 def stBarren : StockItemState :=
   { mature := .empty, juvenile := treeTwoBase, reserve := 4, deadline := 3, probed := false, alive := true }
 
-/-- **Projection-Level `Stock` Convergence Bridge (`stockUnifiedConvergenceBridge`):**
+/-- **Projection of `Stock` states to item states (`stockProjectionBridge`):**
 Connects `Dao.Core.Number.NumberGenesis` (`Stock TreeTag`, derived `SameUnit`, `stockToNJoin`) into
-`Dao.Alignment.UnitFormation` (Phases 1–4) via the projection `toItemState`:
+`Dao.Alignment.Theory.UnitFormation` (Phases 1–4) via the projection `toItemState`:
 1. Under `stockSys`, `LocalOpLaws` derives `SameUnit`; `treeThreeBalanced` and `treeThreeLeft` have
    genuinely distinct *unlabeled* branching shapes (`hasBothBranches` vs `¬ hasBothBranches`,
    `¬ sameUnlabeledShape`) yet are `BehEq` (`stockCount = 3`), and mature `StockItemState`s
@@ -165,7 +167,7 @@ Honest scope note: lifecycle transitions execute in `ItemState` after projection
 not as a lifted transition system on `StockItemState`. Algebraic/source obstructions in
 `Dao.Core.Number.ScaleObstructions` are independent results cross-referenced in the dossier rather than
 bundled here. -/
-theorem stockUnifiedConvergenceBridge :
+theorem stockProjectionBridge :
     -- (1) Derived unitization, genuine unlabeled-shape inequality, & Phase-1 projected viability
     NumberGenesis.LocalOpLaws NumberGenesis.stockSys NumberGenesis.stockIsEmpty ∧
     NumberGenesis.SameUnit NumberGenesis.stockSys ∧

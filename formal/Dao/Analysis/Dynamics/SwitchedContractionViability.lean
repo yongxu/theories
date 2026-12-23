@@ -34,11 +34,13 @@ Rank-1 Mathlib `extension` module (one-way import into Rank-0 `Dao.Core.*` +
      process (`K_old → K_new`, or arbitrary `Mode`) under either:
      - **Energy-drop handoff** (`dwell = 0`, `μ = 1`);
      - **Dwell-time handoff** (`dwell = D`, jump factor `μ ≥ 1`, contraction `0 ≤ ρ < 1`,
-       additive disturbance `δ ≥ 0`, with `μ * ρ ^ D * R + (1 - ρ ^ D) * (δ / (1 - ρ)) ≤ R`),
+       additive disturbance `δ ≥ 0`, with `δ / (1 - ρ) ≤ R` and
+       `μ * ρ ^ D * R + (1 - ρ ^ D) * (δ / (1 - ρ)) ≤ R`),
      directly instantiating `Dao.Core.Kernel.Fixpoint.ViabilityCert`, `ViabilityKernel`, and
      `Gfp (guardBoxOp (stepRel P) guard)`.
    - Includes a direct `ContractionAndTracking.eucNorm` corollary (`switchedTrackingBallViability`)
-     and a sharp fast-switching counterexample (`fastSwitchingRefutesViability`).
+     and one example without dwell time: if the state doubles at every
+     switch, it leaves every bound (`fastSwitchingRefutesViability`).
 
 ## Scope & Honesty (`DE-30`)
 
@@ -423,9 +425,9 @@ theorem switchedTrackingBallViability
   exact (switchedContractionViabilityCert P (fun _ x => eucNorm (x.1 - x.2))
     hρ0 hρ1 hμ1 hδ0 hR0 hRinf hDwell hStep).2 s hs
 
-/-- Sharpness counterexample: switching every step (`D = 0`) with jump factor `μ = 4` and in-mode
-contraction `ρ = 1/2` multiplies energy by `2` every step (`2 ^ n`), refuting `ViabilityKernel`
-for every finite guard radius `R` whenever initial energy is `1`. -/
+/-- Counterexample: the mode flips at every step and `x` doubles at every step. From `x = 1`, the
+state leaves every finite radius `R`, so `ViabilityKernel` fails. The factor `2` can be read as a
+jump by `4` times a contraction by `1/2`; the statement contains only the factor `2`. -/
 theorem fastSwitchingRefutesViability (R : ℝ) :
     let P : Process (SwitchedState Bool ℝ) Unit := {
       step := fun s _ s' => s'.mode = !s.mode ∧ s'.x = 2 * s.x ∧ s'.timer = 0

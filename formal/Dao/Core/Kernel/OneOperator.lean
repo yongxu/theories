@@ -24,8 +24,9 @@ out. `Dao.Core.Kernel.BeliefFilter` treats a reader who remembers.
 **Does not show.** That a guard is lost outside `CanKeep`. A fixed rule may happen to keep it, though
 the reading does not show that the rule is safe (`keptWithoutKnowing`). `CanKeep` says that a good
 action exists at each reading; it does not compute one. Nor does this file show that units compose,
-or that a vocabulary is final: neither is an instance of this operator. The mathematics is the
-standard theory of greatest fixed points, and no novelty is claimed.
+or that a vocabulary is final: neither is an instance of this operator. The process, the window, the
+guard and the actions are all given, and nothing here says how any of them came to be. The
+mathematics is the standard theory of greatest fixed points, and no novelty is claimed.
 -/
 
 namespace Dao.Core.Kernel.OneOperator

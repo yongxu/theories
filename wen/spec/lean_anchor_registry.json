@@ -467,7 +467,7 @@
       "resolution": "exact"
     },
     {
-      "anchor": "Dao.Alignment.Theory.CoAlignment.humanAiEcologyTrilemmaAndRemediation",
+      "anchor": "Dao.Alignment.Theory.CoAlignment.threeUnsafeStatesAndSafeProcess",
       "axiom_status": "sweep_covered_static",
       "axioms_registered": true,
       "consumers": [
@@ -476,7 +476,7 @@
       "kind": "theorem",
       "lean_file": "formal/Dao/Alignment/Theory/CoAlignment.lean",
       "lean_line": 222,
-      "lean_name": "Dao.Alignment.Theory.CoAlignment.humanAiEcologyTrilemmaAndRemediation",
+      "lean_name": "Dao.Alignment.Theory.CoAlignment.threeUnsafeStatesAndSafeProcess",
       "resolution": "exact"
     },
     {
@@ -2089,7 +2089,7 @@
       "resolution": "module"
     },
     {
-      "anchor": "Dao.Core.Extensions.AdaptiveHorizons.cryptographicChaosForbidsQuotient",
+      "anchor": "Dao.Core.Extensions.AdaptiveHorizons.splitImageForbidsQuotient",
       "axiom_status": "sweep_covered_static",
       "axioms_registered": true,
       "consumers": [
@@ -2098,7 +2098,7 @@
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Extensions/AdaptiveHorizons.lean",
       "lean_line": 334,
-      "lean_name": "Dao.Core.Extensions.AdaptiveHorizons.cryptographicChaosForbidsQuotient",
+      "lean_name": "Dao.Core.Extensions.AdaptiveHorizons.splitImageForbidsQuotient",
       "resolution": "exact"
     },
     {
@@ -2339,7 +2339,7 @@
       "resolution": "exact"
     },
     {
-      "anchor": "Dao.Core.Extensions.AttentionAndCompression.cachedCompressionOpensEndogenousDimension",
+      "anchor": "Dao.Core.Extensions.AttentionAndCompression.cachedCompressionOpensDimension",
       "axiom_status": "sweep_covered_static",
       "axioms_registered": true,
       "consumers": [
@@ -2348,7 +2348,7 @@
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Extensions/AttentionAndCompression.lean",
       "lean_line": 826,
-      "lean_name": "Dao.Core.Extensions.AttentionAndCompression.cachedCompressionOpensEndogenousDimension",
+      "lean_name": "Dao.Core.Extensions.AttentionAndCompression.cachedCompressionOpensDimension",
       "resolution": "exact"
     },
     {
@@ -2611,7 +2611,7 @@
       "resolution": "exact"
     },
     {
-      "anchor": "Dao.Core.Extensions.AttentionAndCompression.novelDriftRequiresEndogenousGenesis",
+      "anchor": "Dao.Core.Extensions.AttentionAndCompression.novelSplitOpenedByProbe",
       "axiom_status": "sweep_covered_static",
       "axioms_registered": true,
       "consumers": [
@@ -2625,7 +2625,7 @@
       "kind": "def",
       "lean_file": "formal/Dao/Core/Extensions/AttentionAndCompression.lean",
       "lean_line": 786,
-      "lean_name": "Dao.Core.Extensions.AttentionAndCompression.novelDriftRequiresEndogenousGenesis",
+      "lean_name": "Dao.Core.Extensions.AttentionAndCompression.novelSplitOpenedByProbe",
       "resolution": "exact"
     },
     {
@@ -3114,7 +3114,7 @@
       "resolution": "exact"
     },
     {
-      "anchor": "Dao.Core.Extensions.ImpermanentBecoming.livingImpermanenceCorridorWitness",
+      "anchor": "Dao.Core.Extensions.ImpermanentBecoming.staleTokenFactsTogether",
       "axiom_status": "sweep_covered_static",
       "axioms_registered": true,
       "consumers": [
@@ -3123,7 +3123,7 @@
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Extensions/ImpermanentBecoming.lean",
       "lean_line": 487,
-      "lean_name": "Dao.Core.Extensions.ImpermanentBecoming.livingImpermanenceCorridorWitness",
+      "lean_name": "Dao.Core.Extensions.ImpermanentBecoming.staleTokenFactsTogether",
       "resolution": "exact"
     },
     {
@@ -3295,7 +3295,7 @@
       "resolution": "exact"
     },
     {
-      "anchor": "Dao.Core.Extensions.IntersubjectiveField.intersubjectiveJointMirrorRestoresSharedBase",
+      "anchor": "Dao.Core.Extensions.IntersubjectiveField.joinedListSeparatesBothMerges",
       "axiom_status": "sweep_covered_static",
       "axioms_registered": true,
       "consumers": [
@@ -3309,11 +3309,11 @@
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Extensions/IntersubjectiveField.lean",
       "lean_line": 415,
-      "lean_name": "Dao.Core.Extensions.IntersubjectiveField.intersubjectiveJointMirrorRestoresSharedBase",
+      "lean_name": "Dao.Core.Extensions.IntersubjectiveField.joinedListSeparatesBothMerges",
       "resolution": "exact"
     },
     {
-      "anchor": "Dao.Core.Extensions.IntersubjectiveField.intersubjectiveTrilemmaWitness",
+      "anchor": "Dao.Core.Extensions.IntersubjectiveField.singleAndJoinedListsWitness",
       "axiom_status": "sweep_covered_static",
       "axioms_registered": true,
       "consumers": [
@@ -3322,7 +3322,7 @@
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Extensions/IntersubjectiveField.lean",
       "lean_line": 445,
-      "lean_name": "Dao.Core.Extensions.IntersubjectiveField.intersubjectiveTrilemmaWitness",
+      "lean_name": "Dao.Core.Extensions.IntersubjectiveField.singleAndJoinedListsWitness",
       "resolution": "exact"
     },
     {
@@ -4773,7 +4773,7 @@
       "resolution": "exact"
     },
     {
-      "anchor": "Dao.Core.Kernel.Openness.endogenousGenesisOfAgreeWitness",
+      "anchor": "Dao.Core.Kernel.Openness.openByProbeOfAgreeWitness",
       "axiom_status": "sweep_covered_static",
       "axioms_registered": true,
       "consumers": [
@@ -4782,11 +4782,11 @@
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Kernel/Openness.lean",
       "lean_line": 805,
-      "lean_name": "Dao.Core.Kernel.Openness.endogenousGenesisOfAgreeWitness",
+      "lean_name": "Dao.Core.Kernel.Openness.openByProbeOfAgreeWitness",
       "resolution": "exact"
     },
     {
-      "anchor": "Dao.Core.Kernel.Openness.endogenousGenesisSeparatesSplit",
+      "anchor": "Dao.Core.Kernel.Openness.openByProbeSeparatesSplit",
       "axiom_status": "sweep_covered_static",
       "axioms_registered": true,
       "consumers": [
@@ -4795,11 +4795,11 @@
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Kernel/Openness.lean",
       "lean_line": 756,
-      "lean_name": "Dao.Core.Kernel.Openness.endogenousGenesisSeparatesSplit",
+      "lean_name": "Dao.Core.Kernel.Openness.openByProbeSeparatesSplit",
       "resolution": "exact"
     },
     {
-      "anchor": "Dao.Core.Kernel.Openness.endogenousObsAtEq",
+      "anchor": "Dao.Core.Kernel.Openness.probeObsAtEq",
       "axiom_status": "sweep_covered_static",
       "axioms_registered": true,
       "consumers": [
@@ -4808,11 +4808,11 @@
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Kernel/Openness.lean",
       "lean_line": 630,
-      "lean_name": "Dao.Core.Kernel.Openness.endogenousObsAtEq",
+      "lean_name": "Dao.Core.Kernel.Openness.probeObsAtEq",
       "resolution": "exact"
     },
     {
-      "anchor": "Dao.Core.Kernel.Openness.endogenousSigmaGenesis",
+      "anchor": "Dao.Core.Kernel.Openness.openByProbe",
       "axiom_status": "sweep_covered_static",
       "axioms_registered": true,
       "consumers": [
@@ -4827,7 +4827,7 @@
       "kind": "def",
       "lean_file": "formal/Dao/Core/Kernel/Openness.lean",
       "lean_line": 669,
-      "lean_name": "Dao.Core.Kernel.Openness.endogenousSigmaGenesis",
+      "lean_name": "Dao.Core.Kernel.Openness.openByProbe",
       "resolution": "exact"
     },
     {
@@ -6625,7 +6625,7 @@
       "resolution": "exact"
     },
     {
-      "anchor": "Dao.Core.WenSemantics.FocusCombinators.causativeLiftPreservesIsolation",
+      "anchor": "Dao.Core.WenSemantics.FocusCombinators.causativeLiftOnIsolatedSystem",
       "axiom_status": "sweep_covered_static",
       "axioms_registered": true,
       "consumers": [
@@ -6636,7 +6636,7 @@
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/WenSemantics/FocusCombinators.lean",
       "lean_line": 876,
-      "lean_name": "Dao.Core.WenSemantics.FocusCombinators.causativeLiftPreservesIsolation",
+      "lean_name": "Dao.Core.WenSemantics.FocusCombinators.causativeLiftOnIsolatedSystem",
       "resolution": "exact"
     },
     {
@@ -6964,7 +6964,7 @@
       "resolution": "exact"
     },
     {
-      "anchor": "Dao.Learning.Discrete.RelationalGenesis.dissipativePressureForcesCompression",
+      "anchor": "Dao.Learning.Discrete.RelationalGenesis.boundedSlotsForceCollision",
       "axiom_status": "sweep_covered_static",
       "axioms_registered": true,
       "consumers": [
@@ -6975,7 +6975,7 @@
       "kind": "theorem",
       "lean_file": "formal/Dao/Learning/Discrete/RelationalGenesis.lean",
       "lean_line": 1011,
-      "lean_name": "Dao.Learning.Discrete.RelationalGenesis.dissipativePressureForcesCompression",
+      "lean_name": "Dao.Learning.Discrete.RelationalGenesis.boundedSlotsForceCollision",
       "resolution": "exact"
     },
     {
@@ -7245,7 +7245,7 @@
       "resolution": "exact"
     },
     {
-      "anchor": "Dao.Learning.Neural.CompressionAndGrokking.threePhaseQuotientReorganization",
+      "anchor": "Dao.Learning.Neural.CompressionAndGrokking.weightDecayThreeFactsGivenQuotient",
       "axiom_status": "sweep_covered_static",
       "axioms_registered": true,
       "consumers": [
@@ -7254,7 +7254,7 @@
       "kind": "theorem",
       "lean_file": "formal/Dao/Learning/Neural/CompressionAndGrokking.lean",
       "lean_line": 108,
-      "lean_name": "Dao.Learning.Neural.CompressionAndGrokking.threePhaseQuotientReorganization",
+      "lean_name": "Dao.Learning.Neural.CompressionAndGrokking.weightDecayThreeFactsGivenQuotient",
       "resolution": "exact"
     },
     {
@@ -7271,7 +7271,7 @@
       "resolution": "exact"
     },
     {
-      "anchor": "Dao.Learning.Neural.CompressionBridge.leapStaircaseInstantiatesHierarchicalCompression",
+      "anchor": "Dao.Learning.Neural.CompressionBridge.staircaseDepthAndCodebookCosts",
       "axiom_status": "sweep_covered_static",
       "axioms_registered": true,
       "consumers": [
@@ -7280,7 +7280,7 @@
       "kind": "theorem",
       "lean_file": "formal/Dao/Learning/Neural/CompressionBridge.lean",
       "lean_line": 383,
-      "lean_name": "Dao.Learning.Neural.CompressionBridge.leapStaircaseInstantiatesHierarchicalCompression",
+      "lean_name": "Dao.Learning.Neural.CompressionBridge.staircaseDepthAndCodebookCosts",
       "resolution": "exact"
     },
     {

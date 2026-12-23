@@ -13,10 +13,13 @@ set_option autoImplicit false
 set_option genInjectivity false
 
 /-!
-# Signal–Decoder Duality, Reconfigurability & Communication Topology (`Dao.Core.Communication.SignalDecoderDuality`)
+# Signals and Decoders: Symbol Counts, Reconfiguration, Wires & Deadlines
+
+(`Dao.Core.Communication.SignalDecoderDuality`)
 
 Strict `#[]` zero-axiom (`Init` + `Dao.Core.*` only, zero `propext`, zero `Classical.choice`,
-zero `Quot.sound`, zero `funext`, zero `sorry`) formalization of:
+zero `Quot.sound`, zero `funext`, zero `sorry`) formalization of the facts below. Despite the module
+name, no duality between signals and decoders is stated:
 
 1. **What one bit needs behind it, and two of the four who-knows-the-regime cases:**
    - `TwoCover`, `oneBitSufficientIffTwoCover`, `oneBitModeSwitchIffTwoDecoders`,

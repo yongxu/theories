@@ -19,18 +19,19 @@ import Mathlib.LinearAlgebra.Matrix.Trace
 import Mathlib.Tactic
 
 /-!
-# Head Nullspace, Welch Superposition, ReLU Kink & LoRA Rank Bounds (`Dao.Learning.SuperpositionAndLoRA`)
+# Head Nullspace, Superposition, ReLU Kink & LoRA Rank (`Dao.Learning.Neural.SuperpositionAndLoRA`)
 
 Rank 2 Mathlib-backed geometry of Transformer superposition, non-smooth activations, and low-rank
-LoRA adaptation over `Dao.Core.{Meta,Observation,Boundaries}` and `Dao.Analysis.{Operational,Dynamics}`:
+LoRA adaptation over `Dao.Core.Kernel` and `Dao.Analysis.{Geometry,Dynamics}`:
 
 1. **`lowRankHeadNullspaceFiberSplit`** (`@[pillar P1 obstruction, refines Dao.Core.Kernel.Observation.agreeRefutesClosedCert]`):
    For `dHead < dModel`, every linear head projection `W : (Fin dModel → ℝ) →ₗ[ℝ] (Fin dHead → ℝ)`
    admits a nontrivial kernel direction `v ≠ 0` (`W v = 0`, `0 < eucSqNorm v`), inducing
    shift invariance `W (x + c • v) = W x`, `FiberSplit W (fun x => x = v)`,
    `FiberSplit W (fun x => 0 < eucDot x v)`, and refuting every `W`-closed certificate and decoder.
-2. **`residualWelchFrameInterference`** (`@[pillar P1 obstruction, refines Dao.Analysis.Operational.welchFrameLowerBound]`):
-   Directly instantiates `Dao.Analysis.Operational.welchFrameLowerBound` for `1 ≤ d < M` unit
+2. **`residualWelchFrameInterference`** (refines
+   `Dao.Analysis.Geometry.EuclideanProjection.welchFrameLowerBound`):
+   Directly instantiates `welchFrameLowerBound` for `1 ≤ d < M` unit
    feature directions in a `d`-dimensional residual stream: Frobenius Gram trace `M^2 / d`,
    distinct-pair squared interference `≥ (M - d) / (d * (M - 1)) > 0`, and coherent dictionary
    interference bounds (`superpose` vs sparse zero-distractor recovery).

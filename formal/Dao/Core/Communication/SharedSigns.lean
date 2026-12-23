@@ -8,6 +8,7 @@ set_option genInjectivity false
 
 Each party has a sign for each meaning, and the meanings are the same for all. In one hearing, a
 hearer may take over the speaker's sign for a meaning it already knows. That is all talk does here.
+Where talk is said to reach everyone, the parties are given in one finite list.
 
 * `shareableIffInUse`: talk can make a sign everyone's exactly when someone already uses it.
 * `mergesIff`: taking over a sign merges two of the hearer's meanings exactly when the hearer

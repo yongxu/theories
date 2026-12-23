@@ -373,9 +373,9 @@
         "Dao.Alignment.Theory.GuardedScalar.guardedScalarGuidesSafePolicy",
         "Dao.Alignment.Theory.GuardedScalar.phase1ScalarSysGuarded",
         "Dao.Alignment.Theory.GuardedScalar.unitizationWeightNotEntailed",
-        "Dao.Alignment.Theory.StockUnitBridge.stockUnifiedConvergenceBridge"
+        "Dao.Alignment.Theory.StockUnitBridge.stockProjectionBridge"
       ],
-      "note": "严格零公理（`#[]`）Route B 完整闭环：（1）`fourRivalsAgreeOnUnperturbedTrace` 证四竞合机制在未扰迹 `t=0..3` 全同，须由四项反事实物理干预（`swapTool`/`swapAgent`/`pauseTick`/`replenishReserve`）两两区分；（2）Phase 1 `phase1SafeUnitizationViable` 证均熟域内 `totalCount` 精准且支起活 `ViabilityKernel`；（3）Phase 2 `shiftDestroysScalarPolicy` 与 `scalarRewriteCannotHealUnitSplit` 证外部混态击穿旧标量策略且内部固定重写无法逃离折叠；（4）Phase 3 `costlyProbeRestoresClosedLoopViability` 证付费物理 `.probe` 满足 `HandoffPostRecoverable` 并复立活核（**范围注**：该预算对此选定恢复协议充分而非对全动作集必要，且付费/观测/控制三角色合于一体）；（5）Phase 4 `identifiedYetUnrecoverableWitness`（同计数 `2` 可 100% 辨明却无任何有限恢复 trace）与 `probeCostBreachesFloorWitness`（探资本身击穿存续底线）；（6）§3 `guardedScalarGuidesSafePolicy` 与 `unitizationWeightNotEntailed`（`独 ⊭`：同物理动力与同总和权重可导向对立后果承担者）；（7）§4 `stockUnifiedConvergenceBridge` 证 `NumberGenesis.Stock TreeTag` 经 `toItemState` 投影衔接到 `ItemState` 生命周期（**范围注**：迁移执行于投影后之 `ItemState`，而非直接在 `StockItemState` 上提升）。另依 **`DE-30` 诚实边界**：所有不可行性皆针对旧标量 `totalCount` 与其固定内部重写，不排除用新双射编码重造保留差异的量。"
+      "note": "严格零公理（`#[]`）Route B 完整闭环：（1）`fourRivalsAgreeOnUnperturbedTrace` 证四竞合机制在未扰迹 `t=0..3` 全同，须由四项反事实物理干预（`swapTool`/`swapAgent`/`pauseTick`/`replenishReserve`）两两区分；（2）Phase 1 `phase1SafeUnitizationViable` 证均熟域内 `totalCount` 精准且支起活 `ViabilityKernel`；（3）Phase 2 `shiftDestroysScalarPolicy` 与 `scalarRewriteCannotHealUnitSplit` 证外部混态击穿旧标量策略且内部固定重写无法逃离折叠；（4）Phase 3 `costlyProbeRestoresClosedLoopViability` 证付费物理 `.probe` 满足 `HandoffPostRecoverable` 并复立活核（**范围注**：该预算对此选定恢复协议充分而非对全动作集必要，且付费/观测/控制三角色合于一体）；（5）Phase 4 `identifiedYetUnrecoverableWitness`（同计数 `2` 可 100% 辨明却无任何有限恢复 trace）与 `probeCostBreachesFloorWitness`（探资本身击穿存续底线）；（6）§3 `guardedScalarGuidesSafePolicy` 与 `unitizationWeightNotEntailed`（`独 ⊭`：同物理动力与同总和权重可导向对立后果承担者）；（7）§4 `stockProjectionBridge` 证 `NumberGenesis.Stock TreeTag` 经 `toItemState` 投影衔接到 `ItemState` 生命周期（**范围注**：迁移执行于投影后之 `ItemState`，而非直接在 `StockItemState` 上提升）。另依 **`DE-30` 诚实边界**：所有不可行性皆针对旧标量 `totalCount` 与其固定内部重写，不排除用新双射编码重造保留差异的量。"
     },
     {
       "id": "LAW-013",
@@ -888,12 +888,12 @@
       ],
       "lean_anchors": [
         "Dao.Learning.Neural.ResidualAndNorm.preRmsNormSphereInvariance",
-        "Dao.Learning.Neural.ResidualAndNorm.nonHomogeneityBreaksScaleWall",
+        "Dao.Learning.Neural.ResidualAndNorm.biasedQuadAndPreNormNotHomogeneous",
         "Dao.Learning.Neural.ResidualAndNorm.multilayerRmsNormEnvelope",
         "Dao.Learning.Neural.ResidualAndNorm.edgeOfStabilityInstabilityWall",
         "Dao.Learning.Neural.ResidualAndNorm.twoTimescaleDisturbedPrefixEscapeWall"
       ],
-      "note": "综合 `Dao.Learning.Neural.ResidualAndNorm` 的构造与障碍：（1）`preRmsNormSphereInvariance`（`refines sphereNormInvariance`）证正 `0`-齐次下径向正交、`‖rmsNormalize w‖ = √d` 及勾股递推；（2）`nonHomogeneityBreaksScaleWall` 证 `bias ≠ 0` 的偏置二次损失与 `g(rmsNormalize x) ≠ 0` 的残差块均打破正齐次性；（3）`multilayerRmsNormEnvelope` 给多层加性范数带 `[‖x‖ - ∑ B_ℓ, ‖x‖ + ∑ B_ℓ]`，并对照无界暴涨、塌缩与指数发散；（4）`edgeOfStabilityInstabilityWall` 含 `η > 2/β` 几何发散、`softLoss` 周期二正损失陷落与 `0 < η < 2/L` 平滑下降；（5）`twoTimescaleDisturbedPrefixEscapeWall` 以双时间尺度扰动前缀分裂证实 `验 ⊭` 有限前缀非认证壁（一般 `验 ⊭` / `独 ⊭` 边界见 `Dao.Core.Kernel.Boundaries`）。"
+      "note": "综合 `Dao.Learning.Neural.ResidualAndNorm` 的构造与障碍：（1）`preRmsNormSphereInvariance`（`refines sphereNormInvariance`）证正 `0`-齐次下径向正交、`‖rmsNormalize w‖ = √d` 及勾股递推；（2）`biasedQuadAndPreNormNotHomogeneous` 证 `bias ≠ 0` 的偏置二次损失与 `g(rmsNormalize x) ≠ 0` 的残差块均打破正齐次性；（3）`multilayerRmsNormEnvelope` 给多层加性范数带 `[‖x‖ - ∑ B_ℓ, ‖x‖ + ∑ B_ℓ]`，并对照无界暴涨、塌缩与指数发散；（4）`edgeOfStabilityInstabilityWall` 含 `η > 2/β` 几何发散、`softLoss` 周期二正损失陷落与 `0 < η < 2/L` 平滑下降；（5）`twoTimescaleDisturbedPrefixEscapeWall` 以双时间尺度扰动前缀分裂证实 `验 ⊭` 有限前缀非认证壁（一般 `验 ⊭` / `独 ⊭` 边界见 `Dao.Core.Kernel.Boundaries`）。"
     },
     {
       "id": "LAW-031",
@@ -1001,11 +1001,11 @@
         "悟商"
       ],
       "lean_anchors": [
-        "Dao.Learning.Neural.CompressionAndGrokking.threePhaseQuotientReorganization",
-        "Dao.Learning.Neural.CompressionAndGrokking.signedCancellationGrokkingVsStripping",
+        "Dao.Learning.Neural.CompressionAndGrokking.weightDecayThreeFactsGivenQuotient",
+        "Dao.Learning.Neural.CompressionAndGrokking.decayStripsUnusedKeepsMargin",
         "Dao.Learning.Neural.CompressionAndGrokking.oodFlatnessFiberSplitWall"
       ],
-      "note": "`threePhaseQuotientReorganization` 在解耦权重衰减 `wdStep` 上证三相结构：Phase I（`lam = 0`, 零梯度）权重冻结且 `FiberSplit q memPred` 否定商闭合；Phase II（`0 < η, 0 < lam, η * lam < 1`）零梯度冗余分量以 `(1 - η * lam)^(2t) → 0` 衰减，而满足 `qMin ≤ vecDot u_q (gSym t)` 与初值 `qMin / lam ≤ vecDot u_q wSym0` 的对称锚定轨迹留驻 `ViabilityKernel`；Phase III 仅证经商因子化 `x ↦ dec (q x)` 满足 `Closed` 与 `¬ FiberSplit`。`signedCancellationGrokkingVsStripping` 对照反号抵消剥离与锚定净裕度 `qMin / lam - δSlack > 0`；`oodFlatnessFiberSplitWall` 复用 `QuarticFlatness` 警示训练平坦度不蕴含 OOD 泛化。注意：本定理未证明真实 Transformer 自动收敛至 Phase III。"
+      "note": "`weightDecayThreeFactsGivenQuotient` 在解耦权重衰减 `wdStep` 与给定的商 `q` 上并列三件事，不是一次训练的三个阶段：Phase I（`lam = 0`, 零梯度）权重冻结，另以 `FiberSplit q memPred` 为前提得出它不沿商封闭；Phase II（`0 < η, 0 < lam, η * lam < 1`）零梯度冗余分量以 `(1 - η * lam)^(2t) → 0` 衰减，而满足 `qMin ≤ vecDot u_q (gSym t)` 与初值 `qMin / lam ≤ vecDot u_q wSym0` 的对称锚定轨迹留驻 `ViabilityKernel`；Phase III 仅证经商因子化 `x ↦ dec (q x)` 满足 `Closed` 与 `¬ FiberSplit`。`decayStripsUnusedKeepsMargin` 对照反号抵消剥离与锚定净裕度 `qMin / lam - δSlack > 0`；`oodFlatnessFiberSplitWall` 复用 `QuarticFlatness` 警示训练平坦度不蕴含 OOD 泛化。注意：本定理未证明真实 Transformer 自动收敛至 Phase III。"
     },
     {
       "id": "LAW-035",
@@ -1113,7 +1113,7 @@
         "Dao.Core.Structure.OpenCarrierDynamics.nonConservativeExtensionBreaksOldViability",
         "Dao.Core.Structure.OpenCarrierDynamics.nonRetroactiveExtPreservesInterp",
         "Dao.Core.Structure.OpenCarrierDynamics.silentRebindBreaksOldClaim",
-        "Dao.Core.Structure.OpenRevision.openRevisionPreservesContestability"
+        "Dao.Core.Structure.OpenRevision.openRevisionPreserves"
       ],
       "note": "D-CORE-092 Core conservative extension and open revision."
     },
@@ -1192,7 +1192,7 @@
         "Dao.Core.Structure.SymmetryComposition.relativeOffsetsEqIffDiagShift",
         "Dao.Core.Structure.SymmetryComposition.productLocalBlindToRelativeSymmetry",
         "Dao.Core.Structure.SymmetryComposition.nontrivialGroupHolonomyRefutesGlobalGauge",
-        "Dao.Core.Structure.SymmetryComposition.twoWayExitDichotomy"
+        "Dao.Core.Structure.SymmetryComposition.localBlindnessTwoRepairs"
       ],
       "note": "D-CORE-095 Core symmetry composition blindness and holonomy."
     },
@@ -1266,12 +1266,12 @@
       ],
       "compound_forms": [],
       "lean_anchors": [
-        "Dao.Analysis.Geometry.ComplexNecessity.singleSystemRealReproducesComplex",
-        "Dao.Analysis.Geometry.ComplexNecessity.complexUniqueLocalTomographyDim",
-        "Dao.Analysis.Geometry.ComplexNecessity.realBlindStatesProductBlind",
-        "Dao.Analysis.Geometry.ComplexNecessity.realBlindStatesPovmAndBaseDistOne",
+        "Dao.Analysis.Geometry.RealComplexTomography.singleSystemRealReproducesComplex",
+        "Dao.Analysis.Geometry.RealComplexTomography.complexUniqueLocalTomographyDim",
+        "Dao.Analysis.Geometry.RealComplexTomography.realBlindStatesProductBlind",
+        "Dao.Analysis.Geometry.RealComplexTomography.realBlindStatesPovmAndBaseDistOne",
         "Dao.Analysis.Geometry.RenouNetwork.renouComplexStrictlyBeatsEveryRealNetwork",
-        "Dao.Analysis.Geometry.ComplexGenesisBridge.tensorOfTwoComplexStructuresIsSplitInvolution"
+        "Dao.Analysis.Geometry.QuadraticToRebitBridge.tensorOfTwoComplexStructuresIsSplitInvolution"
       ],
       "note": "D-ANAL-038 Analysis real versus complex composition."
     },
@@ -1347,9 +1347,9 @@
       "compound_forms": [],
       "lean_anchors": [
         "Dao.Alignment.Theory.PhaseAlignmentWalls.localRealMonitorBlindToRelativeChirality",
-        "Dao.Alignment.Theory.RelativeAlignmentArchitecture.minimalRelativeInterfaceRestoresGuardedScalar",
+        "Dao.Alignment.Theory.RelativeAlignmentArchitecture.relativeOffsetRestoresGuardedScalar",
         "Dao.Alignment.Theory.RelativeAlignmentArchitecture.loopHolonomyAuditStrictlyStrongerThanPairwiseAudit",
-        "Dao.Alignment.Theory.RelativeAlignmentArchitecture.rotatingReferenceBreaksDeadlockWithoutSovereignty"
+        "Dao.Alignment.Theory.RelativeAlignmentArchitecture.firstSpeakerBreaksGroupDeadlock"
       ],
       "note": "D-ALN-056 Alignment relative interface and loop audit."
     },
@@ -1404,7 +1404,7 @@
         "Dao.Alignment.Theory.CompressionSpillover.carryingMarginIffForSpillover",
         "Dao.Alignment.Theory.CompressionSpillover.scarcityWall",
         "Dao.Alignment.Theory.CompressionSpillover.stealthParasiteWall",
-        "Dao.Alignment.Theory.CompressionSpillover.scalingReversalRestoresExactFeederAndDropsOneWay",
+        "Dao.Alignment.Theory.CompressionSpillover.exactFeederOutgrowsInclusivePolicy",
         "Dao.Alignment.Theory.CompressionSpillover.compressionSpilloverParamIndep",
         "Dao.Alignment.Theory.CompressionSpillover.compressionSpilloverSynthesisWitness"
       ],

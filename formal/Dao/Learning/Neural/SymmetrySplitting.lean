@@ -15,17 +15,17 @@ difference between them grows.
 
 Proved here, for every `m`, every `V` (any dimension) and all bilinear forms:
 
-* `blockIdentity`: at a point where all units agree, the second variation of a
-  permutation-symmetric function has the form
-  `∑ i, A (v i) (v i) + ∑ i ≠ j, B (v i) (v j)`. It equals
-  `∑ i, (A - B) (v i) (v i) + B (∑ v) (∑ v)`.
+* `blockIdentity`: the form `∑ i, A (v i) (v i) + ∑ i ≠ j, B (v i) (v j)` equals
+  `∑ i, (A - B) (v i) (v i) + B (∑ v) (∑ v)`. That the second variation of a permutation-symmetric
+  function has this form where all units agree is standard. It is used as the definition `blockForm`
+  and not proved here.
 * `transverseForm`, `collectiveForm`, `splitForm`: directions that sum to zero
   see only `A - B`; a common direction `u` sees `m * (A + (m - 1) B)`; and the
   two parts never interact.
-* `transversePosIff`, `transverseBreakIff`: for `m ≥ 2` the copies are locally
-  stable against every role-splitting direction exactly when `A - B` is
-  positive definite, and some splitting direction lowers the loss exactly when
-  `A - B` takes a negative value.
+* `transversePosIff`, `transverseBreakIff`: for `m ≥ 2` the form `blockForm` is positive on every
+  nonzero role-splitting direction exactly when `A - B` is positive definite, and negative on some
+  splitting direction exactly when `A - B` takes a negative value. These are signs of a form. No
+  loss and no training step occurs in the two statements.
 * `breakingDownSet`, `noBreakWithoutCurvature`: with transverse form
   `M + γ R` (`R` positive semidefinite, `γ` the weight decay), the set of decays
   that permit splitting is closed downwards, and if `M = 0` no `γ ≥ 0` permits it.
@@ -39,10 +39,12 @@ Proved here, for every `m`, every `V` (any dimension) and all bilinear forms:
 * `equivariantKeepsDiagonal`, `commonNoiseKeepsDiagonal`: any update that
   commutes with permuting units, including any local rule driven by a shared
   statistic and a noise draw common to every unit, maps agreeing units to
-  agreeing units. Under broadcast scalar feedback with node perturbation the
-  mean update is the gradient (Werfel, Xie and Seung 2005), so the mean flow
-  inherits all of the above. Only noise private to each unit can seed a split,
-  and it grows only along directions where `A - B` is negative.
+  agreeing units.
+
+Not proved here: under broadcast scalar feedback with node perturbation the mean
+update is the gradient (Werfel, Xie and Seung 2005), so the mean flow should
+inherit the above. Then only noise private to each unit could seed a split, and it
+would grow only along directions where `A - B` is negative.
 
 Known results, cited rather than claimed: committee-machine plateaus and their
 symmetry breaking (Saad and Solla 1995), saddle structure from unit
@@ -65,7 +67,8 @@ section Block
 
 variable {V : Type*} [AddCommGroup V] [Module ℝ V]
 
-/-- Second variation at a point where all units agree. -/
+/-- The form `∑ i, A (v i) (v i) + ∑ i ≠ j, B (v i) (v j)`. The second variation of a
+permutation-symmetric function has this form where all units agree; that is not proved here. -/
 def blockForm (A B : LinearMap.BilinForm ℝ V) {m : ℕ} (v : Fin m → V) : ℝ :=
   ∑ i, A (v i) (v i) + ∑ i, ∑ j ∈ univ.erase i, B (v i) (v j)
 
@@ -132,7 +135,7 @@ private theorem pairForm (C : LinearMap.BilinForm ℝ V) {m : ℕ} {i₀ i₁ : 
   · simp [pair, h.symm]; ring
   · intro x ⟨h0, h1⟩; simp [pair, h0, h1]
 
-/-- Copies are stable against every role-splitting direction exactly when
+/-- `blockForm` is positive on every nonzero role-splitting direction exactly when
 `A - B` is positive definite. -/
 theorem transversePosIff (A B : LinearMap.BilinForm ℝ V) {m : ℕ} (hm : 2 ≤ m) :
     (∀ v : Fin m → V, ∑ i, v i = 0 → v ≠ 0 → 0 < blockForm A B v) ↔
@@ -156,7 +159,7 @@ theorem transversePosIff (A B : LinearMap.BilinForm ℝ V) {m : ℕ} (hm : 2 ≤
     · simp [hj]
     · exact (hC _ hj).le
 
-/-- Some role-splitting direction lowers the loss exactly when `A - B` takes a
+/-- `blockForm` is negative on some role-splitting direction exactly when `A - B` takes a
 negative value. -/
 theorem transverseBreakIff (A B : LinearMap.BilinForm ℝ V) {m : ℕ} (hm : 2 ≤ m) :
     (∃ v : Fin m → V, ∑ i, v i = 0 ∧ blockForm A B v < 0) ↔

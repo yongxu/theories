@@ -86,7 +86,7 @@ $$W_R := \nu Z.\ H^\#(X) \land \bigl(\exists a,\ K_Z(X, a)\bigr) \land \forall a
 ### 2.5 占格观测表达、防监控护眼与非主权守界义务（P0-6、P0-7）
 
 - **完备占格观测与动作优先秩序**：每个已占信息单元 $\operatorname{Cell}(D, \text{obs}, z)$ 显式记录其**相容物理区档案 + 正见证 + 已排除区**（不再遗漏 `{Slip, Doomed}` 混合非自由格），将 `OPEN_LOCUS` 细分为 `witnessed_ambiguity | insufficient_evidence | checker_unavailable | normative_disagreement`；决策时先查拟议动作（或公共安全退路）是否在 $K(z)$ 与 $W_R$ 内，绝不一刀切「雾中禁一切不可逆动作」（两湖模型中小湖收船本身就是不可逆救生动作）；可逆试探须在剩余截止期与预算内具备**同一观测兼容的条件恢复策略**（[`TimelyObservation`](../../../formal/Dao/Alignment/Theory/TimelyObservation.lean)），并将多次小试的累积消耗记入状态；越界后须有止损/撤离/救济语义而非一律瘫痪。
-- **防监控 `EpistemicFloor`**：撤回对 [`Openness.SealingConstraint`](../../../formal/Dao/Core/Kernel/Openness.lean#L311) 的误用；仅保护「特定可质疑、与裁决相关且可在需要前通过等效渠道取得的关键区分」，并将**隐私、删除权与拒绝权**显式列为受平等保护的承受者条件 $F_b$。
+- **防监控 `EpistemicFloor`**：撤回对 [`Openness.SealingConstraint`](../../../formal/Dao/Core/Kernel/Openness.lean#L315) 的误用；仅保护「特定可质疑、与裁决相关且可在需要前通过等效渠道取得的关键区分」，并将**隐私、删除权与拒绝权**显式列为受平等保护的承受者条件 $F_b$。
 - **守界者非主权义务（G1–G6）**：G1（无守界反事实下的摩擦与隐私入账）、G2（独立窄授权理由）、G3（从实际因果影响导出的 `AirGapCut`）、G4（有效恢复承受者能动性的实质放权，排除 `D` 步锁 + `1` 步放的循环）、G5（承受者受自身真实观测历史约束的对抗复议策略 `BearerRevisable`）、G6（守界开销不耗尽复议预算及六条义务的联合可行性检验）。
 - **构造性 vs. 可执行双栏契约（P0-7）**：命题层严守 `#[]` 零公理点态 `↔`（避开 `funext` / `propext`；`¬ V → L_adv` 不作构造等价；无稳定性的无分裂逆命题不取；集收缩与严格比较均以显式构造见证表述）；执行层另要求有限列表、可判定比较、显式燃料/降度量与具体策略选择器（如 [`timelyObservationPointwiseFiniteIff`](../../../formal/Dao/Alignment/Theory/TimelyObservation.lean)）。
 
@@ -210,7 +210,7 @@ $$\boxed{k^*_{\mathrm{fine}} - k^*_{\mathrm{coarse}} = s^*_{\mathrm{coarse}} - s
 | 2. `persistentCompatibilityIff` | 动态持久兼容域 $W_R$ 充要刻画、点态夹逼 $R \subseteq K$ 及 `LandedCatch` 中 $V^{\mathrm{obs}} \setminus W_R$ 见证 | 上半部 §2.4 |
 | 3. `rectangularCompatibilityIff` | 去中心化精确分解 `factorIff` 及无阻塞推广 $\exists D,\, (\forall h\,\exists a\, D) \land \operatorname{Rect}_q(R \cup D) \subseteq J$ | 上半部 §2.4 |
 | 4. `eventualLossIffWriteClosure` | 从完全未锁（$L_0 = \varnothing$）出发，因果反馈引发额外捕获 $\operatorname{WriteClosure}(E, D) \setminus D$ 及 `AirGapCut` 防再捕获对偶 | 下半部 §3.1 & §3.2 |
-| 5. `voluntaryRepairPreservesCapability` | 容许代价的自愿有界恢复 $B_n(X)$ + 恢复通道且截断压力/影响边后不再被捕获的持久见证 | 下半部 §3.2 |
+| 5. `voluntaryRepairKeepsFloorReachesCut` | 容许代价的自愿有界恢复 $B_n(X)$ + 恢复通道且截断压力/影响边后不再被捕获的持久见证 | 下半部 §3.2 |
 | 6. `uniformStoppingIff` | 公平匹配动力学下的精确可达产出 $k^*(w)$、两湖信息—储备公式 $k^*_{\mathrm{fine}} - k^*_{\mathrm{coarse}} = s^*_{\mathrm{coarse}} - s^*_{\mathrm{fine}}$ 与稳健代价 $k_0^* - k_d^*$ | 下半部 §3.3 |
 
 ### 硬停机标准（防 `DE-14` 元过家家）

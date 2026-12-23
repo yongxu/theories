@@ -13,7 +13,10 @@ set_option genInjectivity false
 /-!
 # Bounded Rehearsal Sections & Ming Condensation (`Dao.Core.WenSemantics.RehearsalAndMing`)
 
-**Proved inside this model:** `ModeLedger`, `RehearsalFrame`, `AmbiguityPool`, `boundedPoolBind` (compat alias `ambBind`; non-associative at `cap=2`), `LinSection`, `StructMingCondensation`, `CalibratedMingCondensation`, and M1–M5 synthesis.
+**Proved inside this model:** `ModeLedger`, `RehearsalFrame`, `AmbiguityPool`,
+`boundedPoolBind` (compat alias `ambBind`; non-associative at `cap=2`), `LinSection`,
+`StructMingCondensation`, `CalibratedMingCondensation`, and M1–M5 as separate results, with
+examples.
 
 **External assumptions & scope (`DE-30`):** Finite capacity-clipped rehearsal inside a macro-`Zi`; `boundedPoolBind` is explicitly not a monad.
 
@@ -33,7 +36,7 @@ open Dao.Core.Structure.ZiOperator
 
 universe u v w x y z q
 
-/-! ## 5. Emergent `临` (`LinSection`) & `名` (`StructMingCondensation`) Inside a Macro-`子` (M1–M5) -/
+/-! ## 5. `临` (`LinSection`) & `名` (`StructMingCondensation`) as Records of Given Data (M1–M5) -/
 
 /-- Epistemic four-mode ledger over `SituationOperator.Stratum` (`理 [s1] · 验 [s2] · 愿 [s3] · 闻 [uStratum]`). -/
 structure ModeLedger where
@@ -186,7 +189,8 @@ def activeBranchSlots {α : Type u} : AmbiguityPool α → Nat
   | .ambiguityOverflow _ => 0
 
 /-- **`LinSection` (`临` — Sequential Running Section of a Host Macro-`子`):**
-Emerges strictly inside a `Nat`-scaled host `Zi` as a low-dissipation counterfactual sandbox. -/
+A record over a given `Nat`-scaled host `Zi`: a host state, its reading, an active horizon index,
+guards, frames, a mode ledger and candidates. All fields are supplied. -/
 structure LinSection {State : Type u} {Outer : Type y} {Act : Type w}
     {Chan : Type v} {ChanVal : Type x}
     (host : Zi State Outer Act Chan ChanVal Nat) (Cand : Type) where
@@ -227,7 +231,8 @@ private theorem uniformFrameUpkeepLeTotal {State : Type u} {Outer : Type y}
     exact Nat.add_le_add hHead hTail
 
 /-- **(M1a — `linHeadroomBoundsRehearsalDepth`, `0` axioms):**
-Derived directly from `P2` reserve headroom `storage - floor` with zero external finiteness axiom. -/
+If the section stays within the headroom `storage - floor` (`hWithin`) and every frame costs at
+least `frameUpkeep ≥ 1`, then the number of frames is at most that headroom. -/
 theorem linHeadroomBoundsRehearsalDepth
     {State : Type u} {Outer : Type y} {Act : Type w}
     {Chan : Type v} {ChanVal : Type x} {Cand : Type}
@@ -499,11 +504,12 @@ theorem ambiguityOverflowAbsorbingAndSound :
       | nil => exact TriVerdict.noConfusion hAllow
       | cons b rest => exact ⟨b :: rest, ⟨(fun h => nomatch h), rfl⟩⟩
 
-/-! ### 5.5 (M5) Emergent `名` Condensation Inside a Macro-`子` (`S1` Acyclic `契` vs `S2` `LueGuard`) -/
+/-! ### 5.5 (M5) Given `名` Codes: `S1` Bijection `契` and `S2` `LueGuard` -/
 
 /-- **`理` (`S1`) Structural `名` Condensation (`StructMingCondensation`):**
-A compact internal sub-`子` running on `Code` with strict DAG rank (`depRank < rank`), bijectively
-isomorphic (`契`, reusing `SituationOperator.CarrierBijection`) to a stable macro-`DynamicXiang`. -/
+A given `DynamicXiang` with quotient `Q`, a given bijection `Q ≃ Code` (`契`, reusing
+`SituationOperator.CarrierBijection`), given steps on `Code` that agree with the quotient steps, and
+two numbers with `depRank < rank`. The codes rename `Q`; they compress nothing further. -/
 structure StructMingCondensation (S : Type u) (Q : Type v) (Code : Type y) (Act : Type w) where
   stratum : Nat
   depRank : Nat
@@ -560,12 +566,12 @@ theorem structMingTracksMacroXiang {S : Type u} {Q : Type v} {Code : Type y} {Ac
       exact ih (M.macroXiang.microNext st a)
   exact ⟨hNe, hTrack s as⟩
 
-/-- **(M5b — `calibratedMingShiftReopensOpenLocusZeroS1Impact`, `0` axioms):**
-An `验` (`S2`) `CalibratedMingCondensation` is clamped to `.s2UntrustedSketch`; shifting outside
-`activeGuard.scope` across surface-identical `(σ₀, σShift)` triggers `FiberSplit` (`裂蕴`) and
-blocks `.allow` (`lueGuardShiftReopensQue`), while every `理` (`S1`) `StructMingCondensation`
-continues tracking losslessly with zero impact. -/
-theorem calibratedMingShiftReopensOpenLocusZeroS1Impact
+/-- **(M5b — `calibratedShiftBlocksAllow`, `0` axioms):**
+the badge of `sTwoMing` is `.s2UntrustedSketch`. If an admitted `σ₀` and a `σShift` outside
+`activeGuard.scope` have one code, there is a `FiberSplit` (`裂蕴`) and a sound verdict on codes is
+not `.allow` at that code. The last conjunct restates M5a for `sOneMing`,
+which shares no data with `sTwoMing`, so the effect of a shift on `sOneMing` is not tested. -/
+theorem calibratedShiftBlocksAllow
     {S : Type u} {Q : Type v} {Code : Type y} {Act : Type w}
     (sOneMing : StructMingCondensation S Q Code Act)
     (sTwoMing : CalibratedMingCondensation S Code)
@@ -592,10 +598,10 @@ theorem calibratedMingShiftReopensOpenLocusZeroS1Impact
   have hS1 := (structMingTracksMacroXiang sOneMing s as).2
   exact ⟨hClamp, hReopen.1, hReopen.2.2.1, hReopen.2.2.2.1, hS1⟩
 
-/-! ### 5.6 Master Inhabited Synthesis (`macroZiBoundedRehearsalSection`) -/
+/-! ### 5.6 Examples for M1–M4 and M5a (`macroZiBoundedRehearsalSection`) -/
 
 /-- Concrete inhabited host macro-`Zi` (`storage = 5`, `floor = 2`, `headroom = 3`, neutral supply)
-witnessing non-vacuous M1–M5 simultaneously (`0` axioms). -/
+on which the examples for M1–M3 run (`0` axioms). -/
 def inhabitedHostMacroZi : Zi (Bool × Nat) Bool Bool Unit Bool Nat where
   stratum := 1
   step := fun s a s' => 2 ≤ s.2 ∧ s' = (cond a (!s.1) s.1, s.2)
@@ -647,8 +653,8 @@ def inhabitedStructMing : StructMingCondensation (Bool × Bool) Bool Bool Bool w
   codeEquivariant := fun _ _ => rfl
 
 /-- **`macroZiBoundedRehearsalSection` (`大「子」内之「临 · 名」运行截面总成`, P4 construction, `0` axioms):**
-Jointly witnesses non-vacuous M1–M5 on `inhabitedHostMacroZi`, `inhabitedLinSection`, and
-`inhabitedStructMing`. -/
+Separate checks: M1–M3 on `inhabitedHostMacroZi` and `inhabitedLinSection`, M4 on one fixed pool,
+and M5a on `inhabitedStructMing`. M5b has no example here. -/
 @[pillar P4 construction]
 theorem macroZiBoundedRehearsalSection :
     inhabitedHostMacroZi.ViableBasin inhabitedLinSection.hostState ∧

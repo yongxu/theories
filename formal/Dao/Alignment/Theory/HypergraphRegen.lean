@@ -15,16 +15,17 @@ Generalizes `Dao.Alignment.Theory.Lineage` along three axes:
    masks `bad : F → V → Bool` is the greatest fixed point (`Gfp`) of surviving each fault
    and regenerating. This nests `Lfp` inside `Gfp` with zero axioms (`#[]`) and requires
    no finiteness assumption on `V` or `F`.
-2. **Subsumption & Shared-Cut Collapse**: unary `Lineage.SingleHit` is a strict special
-   case (singleton hyperedges + single-node fault masks). Conversely, when multiple
-   distinct routes share an unrebuildable conjunctive prerequisite `c`, a single fault
-   hitting `c` collapses every dependent route on subsequent faults—even though every
-   fault avoiding `c` is repaired in one step.
-3. **Capacity-Crowding Refutation**: `Lineage.SingleHit.residualIff` relies on free,
+2. **Subsumption & Shared-Cut Collapse**: unary `Lineage.SingleHit` is a special
+   case (singleton hyperedges + single-node fault masks). When several routes share an
+   unrebuildable conjunctive prerequisite `c`, a fault that hits `c`, followed by a fault that
+   hits every dependent route, removes `c` and all those routes. In the example `sharedH`,
+   every single-node fault that spares the shared part is repaired in one round, yet the system
+   does not persist under arbitrary single-node faults (`sharedHCollapses`).
+3. **Persistence under a capacity limit**: `Lineage.SingleHit.residualIff` relies on free,
    unbounded spawning where extra variants never displace existing ones. Under a finite
    carrying capacity (`cap = 2`) with competitive replacement, widening the available
    mask from a generative pair to include a higher-priority sterile variant *destroys*
-   persistence, refuting unconditional monotonicity.
+   persistence. This is a different process, so `residualIff` itself is not refuted.
 -/
 
 namespace Dao.Alignment.Theory.HypergraphRegen
@@ -342,7 +343,7 @@ theorem absentCutBlocksDependent {c y : V} (unreb : Unrebuildable H c)
 
 /-- **Shared-Cut Collapse Theorem**: if an unrebuildable cut `c` is killed by fault `f₀`,
 and every artifact in a route family `R` depends on `c` and is killed by a second fault `f₁`,
-then after `[f₀, f₁]` both `c` and the entire route family `R` are permanently eliminated
+then after `[f₀, f₁]` both `c` and the entire route family `R` are absent
 (even if `f₁` never hits `c`). -/
 theorem sharedCutCollapse {c : V} {R : V → Prop} (unreb : Unrebuildable H c)
     (deps : ∀ y, R y → DependsOn H c y)
@@ -471,7 +472,7 @@ theorem disjointHPersists : regenKernel disjointH singleBad (fun _ => True) := b
 
 end SharedCutContrast
 
-/-! ## 5. Capacity-Crowding Refutation of `Lineage.SingleHit.residualIff`
+/-! ## 5. With a capacity limit, more available types can end persistence
 
 `Lineage.SingleHit.residualIff` proves that under unbounded spawning, making more types
 available never reduces persistence. Here we define a finite-capacity competitive

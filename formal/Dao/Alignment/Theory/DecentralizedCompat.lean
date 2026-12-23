@@ -14,6 +14,13 @@ Multi-agent tracked histories, local-history measurable policies, dynamic decent
 compatibility `W_R^decent` vs centralized `W_R`, 3-way separation, dynamic `W_R^rect`, and
 cell-level hierarchy bridges.
 
+**Main theorem.** `dynamicDecentralizedImpliesCentralized`: suppose the public reading determines
+each agent's own reading, and all states of the starting cell share one public history and the same
+local histories. If one fixed policy per agent, using only its own history, keeps the plant safe
+with the required joint actions allowed, then central control from the public history does too.
+`centralizedAndStaticRectSeparateFromDynamicDecent`: in one finite plant with no required actions,
+central control works from a two-state starting cell, but no choice of local policies does.
+
 **External assumptions & scope (`DE-30`):**
 Finite/discrete tracked-history model without probabilistic mixing or continuous dynamics.
 
@@ -133,7 +140,7 @@ def DecentAfter (plant : MultiAgentPlant S I ActI ObsI PubObs)
     ts'.pubHist = pHist
 
 /-- Observation-next transition `DecentNext` under a local-history policy `pi`:
-matches the structure of `ShengshengSkeleton.ObsNext`. -/
+matches the structure of `CompatCore.ObsNext`. -/
 def DecentNext (plant : MultiAgentPlant S I ActI ObsI PubObs)
     (X : Range (TrackedState S I ObsI PubObs)) (pi : LocalPolicy I ObsI ActI)
     (Y : Range (TrackedState S I ObsI PubObs)) : Prop :=
@@ -527,7 +534,7 @@ def StaticRectStep0 : Prop :=
   ∃ a : ∀ _ : SepAgent, Bool,
     ∀ ts, sepStartCell.mem ts → ∀ t, sepPlant.step ts.cur a t → sepPlant.floor t
 
-/-- **Sharp Three-Way Separation (`centralizedAndStaticRectSeparateFromDynamicDecent`):**
+/-- **Separation in one finite plant (`centralizedAndStaticRectSeparateFromDynamicDecent`):**
 At `sepStartCell`:
 1. Centralized `CentralizedCompat sepPlant ∅ sepStartCell` (`W_R`) HOLDS;
 2. Step-0 static rectangular compatibility `StaticRectStep0` HOLDS;

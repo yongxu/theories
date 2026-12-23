@@ -371,7 +371,7 @@ class RepoTests(unittest.TestCase):
             "Dao.Core.Kernel.Observation.Closed",
             "Dao.Core.Kernel.Boundaries.soundPrefixMonitorPassesBad",
             "Dao.Core.Kernel.Observation.wideningRefinesSeparates",
-            "Dao.Core.Kernel.Openness.endogenousGenesisOfAgreeWitness",
+            "Dao.Core.Kernel.Openness.openByProbeOfAgreeWitness",
         ):
             self.assertEqual(self.index.resolve(fixed), ("exact", fixed))
 
@@ -382,12 +382,12 @@ class RepoTests(unittest.TestCase):
             shutil.copytree(REPO / "wen/proofs", root / "wen/proofs")
             spec = root / "wen/spec/anchors.json"
             spec.parent.mkdir(parents=True)
-            spec.write_text('{"lean_anchor": "Dao.Core.Kernel.Openness.endogenousSigmaGenesis"}', encoding="utf-8")
+            spec.write_text('{"lean_anchor": "Dao.Core.Kernel.Openness.openByProbe"}', encoding="utf-8")
             self.assertEqual(run(root)[0], 0)
-            spec.write_text('{"lean_anchor": "Dao.Core.Kernel.Openness.endogenousSigmaGenesiz"}', encoding="utf-8")
+            spec.write_text('{"lean_anchor": "Dao.Core.Kernel.Openness.openByProbez"}', encoding="utf-8")
             rc, out = run(root)
             self.assertEqual(rc, 1)
-            self.assertIn("UNRESOLVED Dao.Core.Kernel.Openness.endogenousSigmaGenesiz", out)
+            self.assertIn("UNRESOLVED Dao.Core.Kernel.Openness.openByProbez", out)
 
 
 if __name__ == "__main__":

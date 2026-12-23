@@ -30,8 +30,8 @@ LEAN_ANCHORS: dict[str, str] = {
     "diff_ring": "Dao.Core.WenSemantics.DifferentialRing.symDerivEqDualEval",
     "cyclic_gain": "Dao.Core.Structure.CausalPoset.discreteSmallGainUniformBound",
     "quantum_f6": "Dao.Analysis.Geometry.QuantumExactSlice.toComplexMatCommutator",
-    "drift_ladder": "Dao.Core.Extensions.AttentionAndCompression.novelDriftRequiresEndogenousGenesis",
-    "intersubjective": "Dao.Core.Extensions.IntersubjectiveField.intersubjectiveJointMirrorRestoresSharedBase",
+    "drift_ladder": "Dao.Core.Extensions.AttentionAndCompression.novelSplitOpenedByProbe",
+    "intersubjective": "Dao.Core.Extensions.IntersubjectiveField.joinedListSeparatesBothMerges",
 }
 
 _FORBIDDEN_BRACKETS = ("(", ")", "[", "]", "{", "}")

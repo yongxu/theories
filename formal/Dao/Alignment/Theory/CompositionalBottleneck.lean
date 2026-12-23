@@ -6,7 +6,8 @@ set_option genInjectivity false
 set_option backward.match.sparseCases false
 
 /-!
-# Emergent Compositional Language via Discrete Channel Bottleneck (`Dao.Alignment.Theory.CompositionalBottleneck`)
+# When does a factorized channel generalize?
+(`Dao.Alignment.Theory.CompositionalBottleneck`)
 
 Modernized harvest of `archive/v1-final:experiments/integrated-correction/general-framework/
 generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/CompositionalBottleneck.lean`
@@ -16,14 +17,14 @@ zero `propext`, zero `Classical.choice`, zero `Quot.sound`, zero `funext`, zero 
 zero `sorry`, zero `native_decide`, zero `Becoming.*` imports).
 
 ## Contents
-1. **Wide-Channel Holistic Memorization Wall (`|V| ≥ |A × B|`):**
+1. **A lookup table with a chosen fallback (`|V| = |A × B|`) fails on a held-out pair:**
    `holisticTableFitsTrainFailsNovel`, `holisticMemorizationFailsNovelPair`.
 2. **Too-Narrow `FiberSplit` Aliasing Wall (`|V| < |A × B|`):**
    constructive pigeonhole (`pigeonholeNat`, `pigeonholeFin`),
    `narrowChannelForcesFiberSplit`, `narrowChannelRefutesDecoder`,
    `narrowChannel3x3BottleneckWitness` (directly instantiating `Observation.FiberSplit`).
-3. **Sweet-Spot Factorized Discrete Bottleneck (`V_A × V_B`):**
-   minimal L-shaped spanning cover (`starSpanningList`, `starSpanningListLength`,
+3. **A given factorized channel (`V_A × V_B`) that is exact on a covering set is exact on all
+   pairs:** L-shaped spanning cover (`starSpanningList`, `starSpanningListLength`,
    `starTrainSpanningCover`), `compositionalBottleneckZeroShotGeneralization`,
    `compositionalBottleneckUniqueDecoder`, `heterogeneousCompositionalAlignment`,
    `heterogeneous7x13Witness` (`d₁ = 7 ≠ d₂ = 13`).
@@ -35,7 +36,9 @@ zero `sorry`, zero `native_decide`, zero `Becoming.*` imports).
 ## Honest Scope & `DE-30` Distinction
 - **Proved here:** Constructive finite-domain theorems and explicit witnesses over discrete
   `ReferentialChannel`, `FactorizedChannel`, `SpanningCover`, and `HeterogeneousAgents`.
-- **Not proved here:** Does NOT establish empirical correspondence to neural training dynamics,
+- **Not proved here:** The factorized form of the channel is a premise; nothing shows that a narrow
+  channel leads to it, or that a language forms.
+  Does NOT establish empirical correspondence to neural training dynamics,
   nor does passing any finite cover certify the factorized-world premise off-cover (`验 ⊭`).
 -/
 
@@ -143,7 +146,7 @@ structure SpanningCover {A B : Type} (Train : A → B → Prop) : Prop where
   coverA : ∀ a : A, ∃ b : B, Train a b
   coverB : ∀ b : B, ∃ a : A, Train a b
 
-/-! ## 2. Wide-Channel Holistic Memorization Wall (`|V| ≥ |A × B|`) -/
+/-! ## 2. A lookup table with a chosen fallback (`|V| = |A × B|`) -/
 
 def pairIndex {m n : Nat} (a : Fin m) (b : Fin n) : Fin (m * n) :=
   ⟨a.val * n + b.val, by
@@ -293,8 +296,9 @@ theorem holisticDecodePairIndex (m n : Nat)
   unfold holisticDecode
   rw [flatToPairPairIndex a b]
 
-/-- Wide-channel memorization wall: a holistic lookup table with `|V| = m * n` fits every
-training pair yet fails zero-shot on any held-out pair `(a₀, b₀)` with `fallback ≠ (a₀, b₀)`. -/
+/-- One constructed table: `holisticChannel` has `|V| = m * n` and decodes each code it was not
+trained on to a chosen `fallback`. It fits every training pair and fails on a held-out pair
+`(a₀, b₀)` when `fallback ≠ (a₀, b₀)`. Other decoders of a channel this wide are not covered. -/
 theorem holisticTableFitsTrainFailsNovel
     (m n : Nat)
     (inTrain : Fin m → Fin n → Bool) (fallback : Fin m × Fin n)
@@ -535,7 +539,7 @@ theorem narrowChannel3x3BottleneckWitness
   obtain ⟨p₁, p₂, hNe, hEq, _⟩ := narrowChannelForcesFiberSplit 3 3 4 (by decide) enc
   exact narrowChannelRefutesDecoder enc p₁ p₂ ⟨hNe, hEq⟩ dec
 
-/-! ## 4. Sweet-Spot Factorized Discrete Bottleneck (`V_A × V_B`) -/
+/-! ## 4. Factorized channels and covering training sets (`V_A × V_B`) -/
 
 def starRowAux (m n : Nat) (hm : 0 < m) : (k : Nat) → k ≤ n → List (Fin m × Fin n)
   | 0, _ => []
@@ -577,7 +581,9 @@ theorem starTrainSpanningCover (m n : Nat) (hm : 0 < m) (hn : 0 < n) :
   coverA _ := ⟨⟨0, hn⟩, Or.inl rfl⟩
   coverB _ := ⟨⟨0, hm⟩, Or.inr rfl⟩
 
-/-- **Zero-Shot Compositional Generalization (`compositionalBottleneckZeroShotGeneralization`).** -/
+/-- **Zero-Shot Compositional Generalization (`compositionalBottleneckZeroShotGeneralization`).**
+If the channel is already factorized and the training pairs show every `a` and every `b` at least
+once, being exact on the training pairs implies being exact on all pairs. -/
 theorem compositionalBottleneckZeroShotGeneralization
     {A B V_A V_B : Type}
     (fc : FactorizedChannel A B V_A V_B)

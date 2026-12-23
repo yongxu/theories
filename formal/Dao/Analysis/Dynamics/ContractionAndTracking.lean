@@ -218,12 +218,12 @@ theorem constDriftHistoryTarget (αFast βFeedback Δ : ℝ) (s₀ : DualTrackin
     push_cast
     ring
 
-/-- **Two-Timescale Decoupling & Frozen-Retention Dichotomy (`twoTimescaleDecouplingBound`):**
+/-- **Two-Timescale Decoupling Bound & a Frozen Example (`twoTimescaleDecouplingBound`):**
 1. Whenever weighted couplings satisfy `vFast * |αFast| + vSlow * (ε * |coupling|) ≤ q * vFast`
    and `vFast * |βFeedback| + vSlow * |lam| ≤ q * vSlow` with `0 ≤ q < 1`, any radius
    `R ≥ (vFast * bFast + vSlow * Δ) / (1 - q)` certifies a `ViabilityCert`, eternal
    `ViabilityKernel`, and `Gfp` viability for `dualTrackingEnergy vFast vSlow s ≤ R`.
-2. Conversely, when slow retention locks at `lam = 1` with `ε = 0`, any positive target drift
+2. As an example, when slow retention locks at `lam = 1` with `ε = 0`, any positive target drift
    `0 < Δ` drives `|w_t - wTarget_t|` past every finite radius `R` in finitely many steps,
    refuting `ViabilityKernel`. -/
 theorem twoTimescaleDecouplingBound :

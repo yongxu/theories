@@ -14,7 +14,7 @@
    - **纯偏正收窄不足：** `CCD1` 可组合核心（`S1 ∪ S3 ∪ S4`）中仅 **`20/104`（`19.23%`）** 属纯偏正限定，其余依赖同义互镜、两极张维、共轭双相循环、冲突升维、偏义护伴与过程凝结（`H2 PASS`）；
    - **`AB ≠ BA` 序敏不可交换性：** 可逆双音节对中 **`24/30`（`80.00%`）** 呈非对称语义/体貌/所指分化（覆盖基域-切面、过程-吸引子、干预-涌现与词化漂移四轴，`H3 PASS`）；
    - **极性张成（`∨`）与共轭双相（`Gfp`）异于逻辑否定 `非`：** 证明交集收窄（`∧`）与并集张成（`∨`）的格包含分离，以及单极耗竭 vs. 共轭双相常驻 `Gfp`（[`monopolarFlowExhaustsWhileConjugateCycles`](../../../formal/Dao/Core/Extensions/CompoundDynamics.lean#L282)）与“逻辑否定不生共轭回补步”（[`negationDoesNotSpawnConjugate`](../../../formal/Dao/Core/Extensions/CompoundDynamics.lean#L347)）；
-   - **互克冲突借域升维：** 将 `矛盾 / 危机` 等并存撕裂接入 `endogenousSigmaGenesis`，证明冲突重投影自动生成新坐标轴而不扰动无关稳态（[`conflictReprojectionSpawnsAxis`](../../../formal/Dao/Core/Extensions/CompoundDynamics.lean#L380)）；
+   - **互克冲突借域升维：** 将 `矛盾 / 危机` 等并存撕裂接入 `openByProbe`，说明若已有一个给定探针分开被合并的两态，便可把它的回答添作新坐标轴，而不扰动无关稳态（[`conflictReprojectionSpawnsAxis`](../../../formal/Dao/Core/Extensions/CompoundDynamics.lean#L380)）；
    - **黑箱致盲与非对称护伴的张力：** 证明词化封箱隐藏内部漂移且使 `unpack` 无法无损还原（[`blackBoxSealBlindsInternalDrift`](../../../formal/Dao/Core/Extensions/CompoundDynamics.lean#L440)），而更粗糙的伴生域框可在主槽同音混叠下与降质主信号联合精确恢复（[`asymmetricCompanionPreservesRecovery`](../../../formal/Dao/Core/Extensions/CompoundDynamics.lean#L505)）。
 
 最后，预注册反确认偏误控制假说 **`H6`**（“95% 以上现代双音节词可线性组合拆解”）在 `CCD1` 上被如实证伪（**`DEFEATED`**：`S1` 预注册反偏误配额中不可拆 `15/60 = 25.00%`，`S1–S4` 总不可拆 `21/180 = 11.67%`）。这一诚实败绩与形式致盲定理共同把双字动力学严格锁定在**只读透视铁壁（`readonly_ui_lens_only = true` · `never_enters_kernel_or_solver = true`）**之内，为 [`mirror/`](../../../mirror/README.md) 自然语言敞镜与《文 4.0》[`wen/`](../../../wen/README.md) 划清永不僭越的界线。
@@ -107,7 +107,7 @@ flowchart TB
 
 ### 4.1 体检一（`RST-01`）：从单窗盲区到双通道便携最小闭包（补足 `ScaleUnit` 的移植阈值）
 
-在旧叙事里，[`Observation.lean`](../../../formal/Dao/Core/Kernel/Observation.lean) 证明了单观察窗会产生商盲 [`FiberSplit`](../../../formal/Dao/Core/Kernel/Observation.lean#L105)，[`ZiOperator.lean`](../../../formal/Dao/Core/Structure/ZiOperator.lean) 证明了稳态 `子` 与不裂 `蕴` 等价（[`ziCoherenceIffYunNoSplit`](../../../formal/Dao/Core/Structure/ZiOperator.lean#L467)），[`SituationOperator.lean`](../../../formal/Dao/Core/WenSemantics/SituationOperator.lean) 证成了情境算子复合单调收窄（[`situationNarrowComp`](../../../formal/Dao/Core/WenSemantics/SituationOperator.lean#L535)）。但三者之间缺了一座桥：**为什么“一个敞算子”必须经过 $n=2$ 双元复合才能成为可移植的“名词之子”？**
+在旧叙事里，[`Observation.lean`](../../../formal/Dao/Core/Kernel/Observation.lean) 证明了单观察窗会产生商盲 [`FiberSplit`](../../../formal/Dao/Core/Kernel/Observation.lean#L105)，[`ZiOperator.lean`](../../../formal/Dao/Core/Structure/ZiOperator.lean) 证明了稳态 `子` 与不裂 `蕴` 等价（[`ziCoherenceIffYunNoSplit`](../../../formal/Dao/Core/Structure/ZiOperator.lean#L468)），[`SituationOperator.lean`](../../../formal/Dao/Core/WenSemantics/SituationOperator.lean) 证成了情境算子复合单调收窄（[`situationNarrowComp`](../../../formal/Dao/Core/WenSemantics/SituationOperator.lean#L536)）。但三者之间缺了一座桥：**为什么“一个敞算子”必须经过 $n=2$ 双元复合才能成为可移植的“名词之子”？**
 
 双字词（尤其是**同义互镜复指**如 `道路、思想、朋友` 与**偏正限定**如 `水杯、手机`）迫使我们补出了第 3.2 节的三条定理（`monadicShiftCollision`、`binaryKernelIntersectionSeparates`、`binaryMinimalityWitness`）：正是在 `Scale 1`（依赖句法槽的敞字）向 `Scale 2`（跨语境独立的 `子`）跃迁时，$n=2$ 的双重独立约束成了抗移境坍缩的最低门槛。
 
@@ -144,7 +144,7 @@ flowchart TB
 
 这暴露了一个结构洞察：当两个原先在同一粗糙观察窗里打架的状态无法平息时，强行不换窗只会导致震荡或假 `⊥`；正确的出路是**把冲突见证本身当成引信，内生出一条正交新轴**，把原本挤在一起的张力摊开到更高维纤维上去。
 
-结合主干同期刚合龙的 `开维` 核心定理 [`Dao.Core.Kernel.Openness.endogenousSigmaGenesis`](../../../formal/Dao/Core/Kernel/Openness.lean#L669)，我们在 [`Dao.Core.Extensions.CompoundDynamics`](../../../formal/Dao/Core/Extensions/CompoundDynamics.lean) 证成了：
+结合主干同期刚合龙的 `开维` 核心定理 [`Dao.Core.Kernel.Openness.openByProbe`](../../../formal/Dao/Core/Kernel/Openness.lean#L672)，我们在 [`Dao.Core.Extensions.CompoundDynamics`](../../../formal/Dao/Core/Extensions/CompoundDynamics.lean) 证成了：
 - [`conflictReprojectionSpawnsAxis`](../../../formal/Dao/Core/Extensions/CompoundDynamics.lean#L380) 与有限见证 [`conflictAxisWitness`](../../../formal/Dao/Core/Extensions/CompoundDynamics.lean#L419) `[模内已证]`：只要粗窗 `O.obs` 将矛盾双极（`poleSharp`, `poleShield`）混为同像而活性探针将二者切开，冲突重投影 `ConflictReprojection` 就自动诱导一个合法的 `OpenDimExtension`（满足保守嵌入 `sectionEq` 与打破封壳 `breaksSealing`），仅在冲突等价类上生长出新纤维坐标 `ULift Bool`，而让不相关的稳态载体 `unrelatedStable` 纹丝不动地留在 `PUnit` 上！
 
 ### 4.5 体检五（`RST-05`）：词化黑箱致盲 vs. 非对称粗糙域框的混叠消歧双面性

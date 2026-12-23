@@ -16,6 +16,12 @@ Let `Cell B q z s := B s ∧ q s = z` be the admissible states compatible with r
 `CommonOK B q OK z a := ∀ s, Cell B q z s → OK s a` be the common acceptable set
 `K(z) = ⋂_{s ∈ Cell(B, q, z)} OK(s)`.
 
+**Main theorem.** `timelyObservationSplitsIff`: The admissible states, the probe, the acceptable
+actions and the limits are given. The states with reading `z` form a finite list, and the menu
+keeps a common timely action for every report that has one. Then a timely policy exists exactly
+when the probe is safe on all these states, some total map from reports to actions exists, and
+the report splits every short group of states that has no common timely menu action.
+
 1. **Case 1 (`K(z)` nonempty — `commonActionEliminatesProbeNeed`):** whenever a common acceptable
    action exists across `Cell B q z`, a constant observation-independent policy already suffices
    without resolving hidden distinctions — even when `Cell B q z` exhibits a `FiniteLog.PrefixSplit`
@@ -33,6 +39,10 @@ Let `Cell B q z s := B s ∧ q s = z` be the admissible states compatible with r
 3. **Deadline & agency obstruction (`lateProbeRefutesCorrection`, `agencyShortfallRefutesCorrection`,
    `twoStateTimelyVsLateProbe`):** a probe that arrives too late (`deadline < delay + actionTime`)
    or exceeds bearer agency fails even when it separates every hidden state.
+4. **After the probe (`handoffPostCheckbIff`, `classifyHandoffObservedInconsistentRangeIff`):**
+   given lists covering the states, post-probe states and reports, and faithful Boolean tests,
+   the checker returns `true` exactly when `HandoffPostRecoverable` holds. An observed report is
+   classified `.inconsistent` exactly when no state can follow the probe with that report.
 
 Scope note: this characterizes feasibility within an explicitly supplied `(B, q, OK, deadline, agency)`
 specification; verifying whether reality belongs to `B` or meets latency bounds requires external

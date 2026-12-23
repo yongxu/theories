@@ -41,11 +41,13 @@ mode. Whether the system can afford to revise and replenish is a separate questi
      and `FollowableHarmony` (exposes premise fiber `F1`, bounded-lag revision port `F2`,
      open slack `slack ≥ lagCost + revCost` `F4`, and fair discrepancy sharing `F5`).
 2. **Part II — Three-Way Generational Handoff Separation:**
-   - `rigidDogmaCollapsesAfterShift`: exits `ViabilityKernel` permanently after regime shift.
+   - `rigidDogmaCollapsesAfterShift`: if `0 < floor` and `offPeakYield < upkeepCost`, the reserve
+     falls below the floor after the shift and stays there.
    - `opaqueSuccessFailsHandoffCoverage`: violates `Dao.Core.Kernel.Handoff.Covers` (and
      `Handoff.handoffIff` / `Handoff.sensorSeparation`), triggers `Observation.Response.conflict`
      and `FiniteLog.splitPassesBad` / `FiniteLog.splitRefutesExactCert`.
-   - `harmonyArtifactCoversMode`: the current public artifact determines the current mode.
+   - `harmonyArtifactCoversMode`: the current public artifact determines the current mode,
+     because it contains it (`premiseFiber`).
      `harmonyArtifactHidesRevision` exhibits two successive states with the same report
      and disjoint sets of enabled actions.
    - `harmonyOpenFuture`: the invariant, revision port and operating surplus yield safety

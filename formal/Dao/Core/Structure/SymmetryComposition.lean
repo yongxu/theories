@@ -13,7 +13,8 @@ set_option backward.match.sparseCases false
 # Symmetry Composition, Coset Geometry & Loop Holonomy (`Dao.Core.Structure.SymmetryComposition`)
 
 Collects general results on multi-site symmetry blindness, relative-offset cosets
-`G^N / Δ(G) ≅ G^{N-1}`, loop holonomy over `HorizonAtlas` and a two-way exit dichotomy. Blindness
+`G^N / Δ(G) ≅ G^{N-1}`, loop holonomy over `HorizonAtlas`, and two repairs of local blindness.
+Blindness
 and holonomy do not use the coset theorems (no other module does). `#[]`, `Init`-only, domain-free.
 
 1. **Group Laws & `ℤ₂` (`boolXorGroup`):**
@@ -38,8 +39,9 @@ and holonomy do not use the coset theorems (no other module does). `#[]`, `Init`
    `nontrivialGroupHolonomyRefutesGlobalGauge` (via `HorizonAtlas.twistHolonomyRefutesGlobalSection`),
    and `mobiusAtlasAsBoolXorHolonomyNet` (exact 3-cycle specialization linking `mobiusAtlas` to
    transitions `(false, false, true)`).
-5. **Abstract Two-Way Exit Dichotomy (`twoWayExitDichotomy`):**
-   From `LocalObsInv` and two configurations in the same local orbit splitting `P`:
+5. **Two Repairs of Local Blindness (`localBlindnessTwoRepairs`; other repairs are not excluded):**
+   Given `LocalObsInv`, two configurations in the same local orbit splitting `P`, and a readout
+   `relReadout` that already determines `P`:
    (a) no product-local `obs`-closed certificate is complete and sound on `SymVec X (n + 1)`;
    (b) Exit A (Quotiented Composition) admits a trivial exact certificate on the diagonal sector;
    (c) Exit B (Shared Reference Coupling) breaks product-local invariance and restores exact
@@ -742,9 +744,9 @@ theorem mobiusAtlasAsBoolXorHolonomyNet :
       (fun h => Bool.noConfusion (hHol.symm.trans h))
   exact ⟨hCov, hAdm, hGlob, hHol, hNoGauge, fun hs => hNoGauge (hGlob.mp hs)⟩
 
-/-! ## 5. Abstract Two-Way Exit Dichotomy -/
+/-! ## 5. Two Repairs of Local Blindness -/
 
-/-- **Two-Way Exit Dichotomy (`twoWayExitDichotomy`, `#[]` constructive):**
+/-- **Two repairs of local blindness (`localBlindnessTwoRepairs`; other repairs are not excluded):**
 given `LocalObsInv sys obs`, two configurations `xs₁, xs₂ : SymVec X (n + 1)` in the same local
 `G^{n+1}`-orbit splitting a predicate `P` (`P xs₁ ∧ ¬ P xs₂`), and a relative readout `relReadout`
 that determines `P`:
@@ -757,7 +759,7 @@ that determines `P`:
     `jointObs xs := (prodObsVec obs xs, relReadout xs)` breaks product-local invariance under
     asynchronous local actions, admits an exact `jointObs`-closed certificate for `P`, and
     strictly refines `prodObsVec obs` via `Observation.wideningRefinesSeparates`. -/
-theorem twoWayExitDichotomy {G : Type u} {X : Type v} {Obs : Type w} {R : Type z} {n : Nat}
+theorem localBlindnessTwoRepairs {G : Type u} {X : Type v} {Obs : Type w} {R : Type z} {n : Nat}
     (sys : CarrierGroupSys G X) (obs : X → Obs) (hInv : LocalObsInv sys obs)
     (P : SymVec X (n + 1) → Prop)
     (xs₁ xs₂ : SymVec X (n + 1)) (gShift : SymVec G (n + 1))
@@ -816,9 +818,10 @@ def groupSelfSys {G : Type u} (grp : GroupStruct G) : CarrierGroupSys G G where
   actOne := grp.oneMul
   actMul := grp.mulAssoc
 
-/-- Specialized Two-Way Exit Dichotomy on the group torsor `G^{n+1}` with diagonal predicate
-`relativeOffsets grp gs = SymVec.replicate grp.one n` and any nontrivial element `g₀ ≠ grp.one`. -/
-theorem groupTorsorExitDichotomy {G : Type u} {n : Nat}
+/-- The two repairs of `localBlindnessTwoRepairs` on the group torsor `G^{n+2}`, with the diagonal
+predicate `relativeOffsets grp gs = SymVec.replicate grp.one (n + 1)` and any nontrivial element
+`g₀ ≠ grp.one`. -/
+theorem groupTorsorTwoRepairs {G : Type u} {n : Nat}
     (grp : GroupStruct G) {g₀ : G} (hg₀ : g₀ ≠ grp.one) :
     let sys := groupSelfSys grp
     let obs := fun (_ : G) => ()
@@ -857,7 +860,7 @@ theorem groupTorsorExitDichotomy {G : Type u} {n : Nat}
         exact (congrArg (fun k => SymVec.cons k (SymVec.zipWith grp.mul as (SymVec.replicate grp.one _)))
           (grp.mulOne a)).trans (congrArg (SymVec.cons a) ih)
     exact (hMulOne gs₂).symm
-  exact twoWayExitDichotomy sys obs hInv P gs₁ gs₂ gs₂ hOrbit hYes hNo (relativeOffsets grp)
+  exact localBlindnessTwoRepairs sys obs hInv P gs₁ gs₂ gs₂ hOrbit hYes hNo (relativeOffsets grp)
     (fun _ _ hEq => ⟨fun h => hEq.symm.trans h, fun h => hEq.trans h⟩)
 
 end Dao.Core.Structure.SymmetryComposition

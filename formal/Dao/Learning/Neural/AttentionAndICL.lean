@@ -16,28 +16,31 @@ import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Tactic
 
 /-!
-# Attention Rank Collapse, Bigram Obstruction & In-Context Learning (`Dao.Learning.AttentionAndICL`)
+# Attention Mixing, Bigram Wall & In-Context Learning (`Dao.Learning.Neural.AttentionAndICL`)
 
 Rank 2 Mathlib-backed distillation of attention dynamics and in-context learning over
-`Dao.Core.{Meta,Observation,Boundaries}` and `Dao.Analysis.{Operational,Probability,Dynamics}`:
+`Dao.Core.Kernel.{Observation,Boundaries}` and `Dao.Analysis.{Geometry,Probability,Dynamics}`:
 
-1. **`softmaxDobrushinRankCollapse`** (`@[pillar P2 obstruction, refines Dao.Analysis.Dynamics.dobrushinContraction]`):
+1. **`fixedKernelPowerTvMixing`** (older name `softmaxDobrushinRankCollapse`):
    Any bounded-logit softmax Markov transition kernel admits a uniform positive entry lower bound
    `ε > 0`, giving Dobrushin contraction coefficient `ρ = 1 - N * ε < 1`. Iterating a fixed
    softmax kernel `K` contracts token-distribution total variation geometrically
-   (`tvDist ≤ ρ^n * tvDist₀ → 0`) via `Dao.Analysis.Dynamics.dobrushinContraction` (asymptotic
-   TV mixing; finite powers `K^n` may still remain full rank), whereas residual identity skip
-   preserves exact initial separation across arbitrary depth.
-2. **`singleLayerBigramWall`** (`@[pillar P3 obstruction, refines Dao.Core.Kernel.Observation.agreeRefutesClosedCert]`):
+   (`tvDist ≤ ρ^n * tvDist₀ → 0`) via `dobrushinContraction` (asymptotic
+   TV mixing; finite powers `K^n` may still remain full rank). Separately, if attention writes zero
+   on coordinate `0`, a residual stack keeps two inputs at least as far apart, at every depth, as
+   they were on that coordinate.
+2. **`positionBlindAttentionBigramWall`** (older name `singleLayerBigramWall`):
    Any **position-blind** softmax readout (`singleLayerPosBlindOut`) maps permutation-equivalent
    contexts `![a, b, c, b]` and `![c, b, a, b]` (`a ≠ c`) to identical outputs, inducing
    `FiberSplit` on contextual bigram continuation and refuting every position-blind closed
    certificate and decoder (obstruction due to missing positional information, not layer count
    alone).
 3. **`twoLayerInductionCopyHead`** (`@[pillar P3 construction]`):
-   Two-layer causal composition (Layer 1 attending to previous token `i - 1`, Layer 2 matching
-   query against shifted keys via one-hot `eucDot`) separates the contextual bigram witness and
-   converges to exact target copy (`CE → 0` as `β → +∞`).
+   Two attention layers whose scores are set by hand, not learned (Layer 1 attends to the previous
+   token `i - 1`, Layer 2 matches the query against shifted keys via one-hot `eucDot`). If exactly
+   one context position comes right after an occurrence of the last token, and position `0` does not
+   hold that token, then as `β → +∞` the output converges to the token at that one position, and
+   `CE → 0`.
 4. **`linearAttentionEqOneStepGd`** (`@[pillar P4 construction]`):
    Linear unnormalized attention readout `∑ i, y i * eucDot (x i) q` computes the exact inner
    product `eucDot (gdOneStepWeights x y 1) q` of one gradient-descent step on squared loss
@@ -50,6 +53,11 @@ Rank 2 Mathlib-backed distillation of attention dynamics and in-context learning
 6. **`inductionHeadPrefixBlindness` & `linearAttentionIclSignSymmetry`**:
    Causal two-layer induction-head prefix monitors miss late trigger tokens (`验 ⊭`), and
    one-step linear-attention GD dynamics are sign-symmetric under label negation (`独 ⊭`).
+7. **`singleWinnerAttentionGradBound` & `singleWinnerDiscreteGDWakeupWall`**:
+   If one slot leads all others by a margin `Δ`, and values, keys and the downstream gradient are
+   bounded, the key and query gradients are at most a constant times `β * exp (-β Δ)`. If the gap
+   shrinks at each step by at most `η * β * C * exp (-β Δ)`, closing it takes at least
+   `(exp (β Δ₀) - 1) / (η β² C)` steps. That gradient descent meets this rate is a premise.
 -/
 
 namespace Dao.Learning.Neural.AttentionAndICL
@@ -64,7 +72,7 @@ open Dao.Analysis.Probability.Divergences
 open Dao.Analysis.Dynamics.DescentAndInvariance
 open Dao.Analysis.Dynamics.ContractionAndTracking
 
-/-! ## 1. Softmax Distribution, Concentration & Dobrushin Rank Collapse -/
+/-! ## 1. Softmax Distribution, Concentration & Total-Variation Mixing -/
 
 /-- Continuous softmax weight `exp (z t) / ∑ s, exp (z s)` on `Fin T`. -/
 noncomputable def softmaxWeight {T : ℕ} (z : Fin T → ℝ) (t : Fin T) : ℝ :=
@@ -102,9 +110,9 @@ noncomputable def softmaxAttentionKernel {N : ℕ} (hN : 1 ≤ N)
     (logits : Fin N → Fin N → ℝ) : FinKernel (Fin N) (Fin N) :=
   fun i => softmaxFinDist hN (logits i)
 
-/-- Residual skip step lifting a base token vector `x` by `x + γ * attnOut` on `Fin d → ℝ`,
-paired with a preserved first-coordinate skip channel when `W_proj` keeps coordinate `0` invariant
-or `residualAnchorStep` pairs `(x, pushKernel K μ)` so separation persists. -/
+/-- Residual skip step: sends a token vector `x` to `x + γ • attn x` on `Fin d → ℝ`. If `attn`
+writes zero on a coordinate, the step leaves that coordinate as it is. That condition is not part
+of the definition. -/
 noncomputable def residualTokenStep {d : ℕ} (γ : ℝ) (attn : (Fin d → ℝ) → (Fin d → ℝ))
     (x : Fin d → ℝ) : Fin d → ℝ :=
   x + γ • attn x
@@ -154,7 +162,7 @@ theorem softmaxWeightLowerBound {N : ℕ} (hN : 1 ≤ N) {B : ℝ} (z : Fin N �
     field_simp [hNpos.ne', hExpBPos.ne']
   linarith
 
-/-- **Softmax Dobrushin TV Mixing (`softmaxDobrushinRankCollapse`, P2 obstruction):**
+/-- **Softmax Dobrushin TV Mixing (`fixedKernelPowerTvMixing`, P2 obstruction):**
 refines `Dao.Analysis.Dynamics.ContractionAndTracking.dobrushinContraction`:
 For any bounded-logit softmax attention matrix `K := softmaxAttentionKernel hN logits` on `Fin N`
 (`1 ≤ N`, `∀ i j, -B ≤ logits i j ≤ B`), setting `ε := Real.exp (-2 * B) / N` and
@@ -167,8 +175,8 @@ For any bounded-logit softmax attention matrix `K := softmaxAttentionKernel hN l
    *Scope note:* this proves geometric total-variation mixing / asymptotic rank-1 collapse as
    `n → ∞`, NOT finite-step rank deficiency (e.g., a positive matrix with diagonal `3/4` and
    off-diagonal `1/4` satisfies the bound while every finite power `K^n` remains full rank).
-3. Independently, a residual identity skip preserving an orthogonal token-identity coordinate
-   maintains constant separation across arbitrary depth `n`. -/
+3. Separately, if attention writes zero on coordinate `0` (`_hOrth`), then at every depth `n` the
+   distance between two residual trajectories is at least their initial gap on that coordinate. -/
 @[pillar P2 obstruction, refines Dao.Analysis.Dynamics.ContractionAndTracking.dobrushinContraction]
 theorem fixedKernelPowerTvMixing {N : ℕ} (hN : 1 ≤ N) {B : ℝ}
     (logits : Fin N → Fin N → ℝ) (hB : ∀ i j : Fin N, -B ≤ logits i j ∧ logits i j ≤ B) :
@@ -500,7 +508,7 @@ theorem highBetaSoftmaxGradientSuffocation {n : ℕ} (hn : 1 ≤ n) (i₀ : Fin 
         (Filter.eventually_atTop.mpr ⟨0, fun β hβ => hSensOff β hβ i hi⟩)
   exact ⟨hOff, hComp, hSensOff, hSensTarget, hDeriv, hTendZero⟩
 
-/-! ## 3. Single-Layer Bigram Obstruction vs Two-Layer Induction Copy Head -/
+/-! ## 3. Position-Blind Bigram Obstruction vs Two-Layer Induction Copy Head -/
 
 /-- One-hot basis vector on `Fin V`. -/
 def oneHotVec {V : ℕ} (a : Fin V) : Fin V → ℝ :=
@@ -785,7 +793,7 @@ def bigramCtx1 {V : ℕ} (a b c : Fin V) : Fin 4 → Fin V :=
 def bigramCtx2 {V : ℕ} (a b c : Fin V) : Fin 4 → Fin V :=
   ![c, b, a, b]
 
-/-- **Position-Blind Softmax Permutation Obstruction (`singleLayerBigramWall`, P3 obstruction):**
+/-- **Position-Blind Softmax Obstruction (`positionBlindAttentionBigramWall`, P3 obstruction):**
 refines `Dao.Core.Kernel.Observation.agreeRefutesClosedCert`:
 For any vocabulary size `V ≥ 3`, distinct tokens `a ≠ c`, query `b`, and ANY position-blind
 softmax parameters `(Q, K, Val)` of ANY embedding dimensions `d, d_v`:

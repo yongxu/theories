@@ -981,7 +981,7 @@
       ((@ 开维破封 u) O0 On ((@ 开维链合 u) ws O0 On ch)))))
 
 ; --- 4b. Endogenous Sigma-fiber genesis (Lean Openness §5-6: sigmaStage, sigmaOpenDimExtension,
-;        DynamicFiberSplit, endogenousSigmaGenesis), at universe 零 ---
+;        DynamicFiberSplit, openByProbe), at universe 零 ---
 
 ; The section (embedding) carried by an opening.
 (出 用 透 延嵌|ode_embed [u] (理) ([O1 : (@ 本阶 u)] [O2 : (@ 本阶 u)] [e : ((@ 开维延 u) O1 O2)]) : (箭 ((@ 阶态 u) O1) ((@ 阶态 u) O2)) :=
@@ -1046,7 +1046,7 @@
   (析 sp : (函 ([_ : (动裂 O)]) ((@ 阶态 零) O))
     [动裂立 (c p q a b e l n) => b]))
 
-; The Bool-indexed fiber (Lean `endogenousFiber`): a flagged class spawns a Bool coordinate, an
+; The Bool-indexed fiber (Lean `probeFiber`): a flagged class spawns a Bool coordinate, an
 ; unflagged one only the point; its default, its observation and its live predicate.
 (出 用 透 生纤|endogenous_fiber (理) ([b : 然否]) : (型 零) :=
   (析 b : (函 ([_ : 然否]) (型 零)) [真然 () => 然否] [假然 () => 一元]))
@@ -1060,13 +1060,13 @@
 (出 用 透 生活|endogenous_live_at (理) ([b : 然否]) : (箭 (生纤 b) 理境) :=
   (析 b : (函 ([c : 然否]) (箭 (生纤 c) 理境)) [真然 () => (函 ([x : 然否]) ((@ 同 1) 然否 x 真然))] [假然 () => (函 ([_x : 一元]) 真)]))
 
-; On a flagged class the new observation reads back the default (Lean `endogenousObsAtEq`).
+; On a flagged class the new observation reads back the default (Lean `probeObsAtEq`).
 (出 律 藏 生观默|endogenous_obs_at_eq (理) ([b : 然否] [hb : ((@ 同 1) 然否 b 真然)] [v : 然否]) :
   ((@ 同 1) 然否 (生观 b (生默 b v)) v) :=
   ((@ 同延 1) 然否 (函 ([c : 然否]) ((@ 同 1) 然否 (生观 c (生默 c v)) v)) 真然 b ((@ 同对 1) 然否 b 真然 hb) ((@ 同反 1) 然否 v)))
 
 ; The state-indexed coordinate generated from the class flag, its probe-valued default, its
-; observation and live predicate, and the stage they open (Lean `endogenousSigmaStage`).
+; observation and live predicate, and the stage they open (Lean `probeStage`).
 (出 用 透 生坐|endogenous_coord (理) ([O : (@ 本阶 零)] [isc : (箭 ((@ 阶观 零) O) 然否)] [s : ((@ 阶态 零) O)]) : (型 零) :=
   (生纤 (isc ((@ 阶察 零) O s))))
 
@@ -1110,7 +1110,7 @@
                 (生观默 (isc ((@ 阶察 零) O stateA)) hIn (probe stateA))
                 ((合右 (箭 ((@ 同 1) 然否 (probe stateA) 真然) ((@ 阶活 零) O splitCtx stateA)) (箭 ((@ 阶活 零) O splitCtx stateA) ((@ 同 1) 然否 (probe stateA) 真然)) (probeSound stateA)) liveA))))))))))
 
-; Lean `endogenousSigmaGenesis`: a dynamic fiber split whose shared class is flagged opens a
+; Lean `openByProbe`: a dynamic fiber split whose shared class is flagged opens a
 ; dimension onto the endogenous Sigma stage, the new coordinate being the probe's verdict.
 (出 用 透 生维延|endogenous_sigma_extension (理)
   ([O : (@ 本阶 零)] [split : (动裂 O)] [isc : (箭 ((@ 阶观 零) O) 然否)] [hIn : ((@ 同 1) 然否 (isc ((@ 阶察 零) O (裂甲 O split))) 真然)]) :
@@ -1125,7 +1125,7 @@
    hIn))
 
 ; The opened stage tells stateA from stateB on its own observation (Lean
-; `endogenousGenesisSeparatesSplit`).
+; `openByProbeSeparatesSplit`).
 (出 律 藏 生维分|endogenous_genesis_separates_split (理)
   ([O : (@ 本阶 零)] [split : (动裂 O)] [isc : (箭 ((@ 阶观 零) O) 然否)] [hIn : ((@ 同 1) 然否 (isc ((@ 阶察 零) O (裂甲 O split))) 真然)]) :
   (非 ((@ 同 1) ((@ 阶观 零) (生阶 O isc))

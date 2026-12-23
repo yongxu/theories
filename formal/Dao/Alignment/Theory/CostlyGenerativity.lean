@@ -41,7 +41,7 @@ preserving the dual non-entailment boundaries (`Dao.Core.Kernel.Boundaries`: `éª
      garbling; and `MinCapacity` is not claimed equal to graph chromatic number in general).
      Also proves `everyCodeTransfersIff`, exact specialization back to `KeepingOptions.Snapshots`
      (`snapshotsAnswersIffConfRefines`), and a non-chordal 4-cycle ($C_4$) strict dominance
-     witness (`cycleC4StrictDominance`) outside $P_{n+1}^k$.
+     witness (`cycleC4StrictDominance`). That $C_4$ is no $P_{n+1}^k$ is not proved here.
    - Proves pairwise disjointness (`regimesPairwiseDisjoint`), **exhaustiveness on every `Fin n`
      channel** (`regimesExhaustiveFin`), and non-vacuous inhabitation of all three capacity
      regimes: (A) forced interdependence (`regimeAWitness`), (B) equal-cost strict dominance
@@ -983,7 +983,7 @@ def nextC4 (v : Nat) : Nat :=
   | _ => 0
 
 /-- The 4 edges of the chordless 4-cycle `Câ‚„` (`0-1-2-3-0`), which cannot be represented as
-any path-power graph `P_{n+1}^k` (every `P_{n+1}^k` is chordal).
+any path-power graph `P_{n+1}^k` (every `P_{n+1}^k` is chordal; this is not proved here).
 On edge `e`, the two endpoints of `e` produce the same side-information symbol `0`, while
 other vertices are identified distinctly. -/
 def sideC4 (e : Fin 4) (x : Fin 4) : Nat :=

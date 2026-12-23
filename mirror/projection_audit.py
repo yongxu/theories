@@ -36,7 +36,7 @@ TWO_PROJECTION_DICHOTOMY_LEAN_ANCHOR = (
     "Dao.Core.Communication.ProjectionAudit.twoProjectionAttributionDichotomy"
 )
 SEAM_LEAK_LEAN_ANCHOR = (
-    "Dao.Core.Communication.ProjectionAudit.seamLeakRefutesComposition"
+    "Dao.Core.Communication.ProjectionAudit.seamLeakRefutesAlignment"
 )
 VERBAL_SPLIT_LEAN_ANCHOR = (
     "Dao.Core.Communication.ProjectionAudit.verbalFiberSplitRefutesCert"
@@ -459,7 +459,7 @@ def _evaluate_seams(
     """Syntactic precondition-name coverage check (`s2.pre_conditions ⊆ s1.post_conditions`).
 
     This does **not** prove logical non-entailment or construct an existential
-    `SeamLeak` witness in Lean; `seamLeakRefutesComposition` proves only
+    `SeamLeak` witness in Lean; `seamLeakRefutesAlignment` proves only
     `¬ SeamAligned s₁ s₂` once such a witness is supplied.
     """
     seams: list[dict[str, Any]] = []

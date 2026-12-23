@@ -30,7 +30,7 @@
 
 - **`[Model-Proved 0-ax]`** [TotalCostPhaseMap.lean](../../formal/Dao/Core/Communication/TotalCostPhaseMap.lean)（627 行，全常量 `#[]`）：
   - 核心分解与交叉：`totalEqNonRepairAddRepair`、`linearCrossoverIff`、`linearCrossoverBelow`、`stationaryNicheSelectsOpaque`；
-  - 组合新查询与接地不变性：`combinatorialNoveltyBeatsFlatQuotient`、`combinatorialNoveltyUnitWeights`、`compositionalGroundsAndInvariance`、`compositionalRelabellingPreserves`、`driftAndShiftFlipToCompositional`；
+  - 组合新查询与接地不变性：`combinatorialNoveltyBeatsFlatQuotient`、`combinatorialNoveltyUnitWeights`、`compositionalGroundsAndSharedReading`、`compositionalRelabellingPreserves`、`driftAndShiftFlipToCompositional`；
   - 战略冲突与双速混合：`strategicConflictForcesDistortionFloor`、`twoSpeedVsCompositionalIff`、`twoSpeedDominatesBothInMixedRegime`、`twoSpeedLosesWhenMaintenanceExceedsSavings`。
 - **`[Model-Proved Mathlib]`** [UnifiedCommunicationCost.lean](../../formal/Dao/Analysis/Decision/UnifiedCommunicationCost.lean)（302 行，仅标准三公理、零 `sorryAx`）：
   - `compositionalExactChannelLossBound`、`strategicConflictTotalLossFloor`、`contentionForcesFullInfoGap`、`compositionalVsUnstructuredLearningSeparation`、`outsideSpellingClassExceedsBound`。
@@ -59,7 +59,7 @@
 - **`[Model-Proved 0-ax]`** [TribalCutAlignment.lean](../../formal/Dao/Core/Communication/TribalCutAlignment.lean)（983 行，全常量 `#[]`）：
   - 操作等价与最粗对齐切分：`opEquivRefl`、`opEquivSymm`、`opEquivTrans`、`exactSummaryIffOutcomeSound`、`canDecodeOutcomeIffSound`、`mergedPairBlocksJointWin`、`operationalEquivCoarsestAlignedCut`、`alignedCutsCarryOperationalDecode`；
   - 自同构墙：`opEquivProtoStateEq`、`opEquivProtoObsEq`、`opEquivProtoHistoryEq`、`automorphismRelabelingWall`、`autoRelabeledCutStillRealizes`；
-  - 跨生态位接触剔除偶然相关：`contactStripsAccidentalNicheCorrelation`、`unionViabilityEliminatesAccidentalCodes`；
+  - 跨生态位接触给出一对反例时，否定给定的特征 `acc`（不涉及其他特征）：`separatingPairRefutesGivenFeature`、`unionViabilityEliminatesAccidentalCodes`；
   - 写隔离与 L 型探针复杂度：`productModularWriteIsolated`、`doChCommute`、`filterNeLengthSucc`、`memFilterNe`、`lShapeProbesLength`、`lShapeStrictlyBeatsFullTable`、`additiveParallelogram`、`writeIsolatedInterventionsFactorCuts`、`lShapeRecoversPairedFactors`；
   - 零和与乱序死墙：`zeroSumConservation`、`zeroSumStakesBlockCutAlignment`、`scrambledWorldBlocksFactorDiscovery`、`adversarialStakesAndScrambledWorldWalls`。
 
@@ -88,7 +88,7 @@
   - 经济盈亏夹心：`twoSpeedBeatsPureSlowIff`、`twoSpeedBeatsSlowIffEarnsCoalescence`、`twoSpeedBeatsPureFastIff`、`twoSpeedSweetSpotBeatsPureFastAndPureSlow`、`lowPenaltyPrefersPureFast`、`shortDwellPrefersPureSlow`；
   - 隐蔽耗散击溃反应式解包：`rawDrainOrbitMasked`、`maskedDriftDefeatsReactiveUnpack`、`maskedDriftCountermodel`；
   - 周期审计充要条件与窗口：`auditSafeIff`、`auditPeriodSandwichIff`、`shortDeadlineForcesPureSlow`、`auditWindowExistsIff`；
-  - 溯源 DAG 局部修复：`repairTouchCountLeLength`、`repairTouchCountLtLengthOfClean`、`opaqueFullTableRepairTouchesAll`、`groundedHandleHasRootSpelling`、`provenanceUnpackEnablesLocalRepair`。
+  - 溯源 DAG 局部修复：`repairTouchCountLeLength`、`repairTouchCountLtLengthOfClean`、`opaqueFullTableRepairTouchesAll`、`groundedHandleHasRootSpelling`、`rootChangeKeepsIndependentHandles`。
 
 ### 独立审阅（`#13`）界定的诚实边界
 

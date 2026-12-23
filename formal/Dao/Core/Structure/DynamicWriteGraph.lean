@@ -7,7 +7,8 @@ set_option genInjectivity false
 /-!
 # Dynamic `WriteGraph` Evolution & Object-Capability Isolation (`Dao.Core.Structure.DynamicWriteGraph`)
 
-Strict `#[]` zero-axiom (`Init` + `Dao.Core.{Unfolding,Observation,Persistence}` ONLY, zero `.injEq`
+Strict `#[]` zero-axiom (`Init` + `Dao.Core.Kernel.{Unfolding,Observation,Fixpoint}` ONLY,
+zero `.injEq`
 `propext` exemption, zero `Mathlib`, zero `Classical`, zero `funext`, zero `sorry`) formalization of
 dynamic write-graph evolution under self-modification:
 

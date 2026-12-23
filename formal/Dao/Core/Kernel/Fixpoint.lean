@@ -297,7 +297,7 @@ theorem kernelCert {S : Type u} {A : Type v} (P : Process S A) (guard : S → Pr
    fun _ _ _ step kept t reach => kept t (Reach.trans (Reach.ofStep step) reach)⟩
 
 /-- Process reachability (`Unfolding.Reach`) coincides with relational closure of
-`Unfolding.stepRel` (`Persistence.relClosure`, `0` axioms). -/
+`Unfolding.stepRel` (`Fixpoint.relClosure`, `0` axioms). -/
 theorem reachIffRelClosureStep {S : Type u} {A : Type v} (P : Process S A) (s t : S) :
     Reach P s t ↔ relClosure (stepRel P) s t :=
   ⟨fun hReach _ hCl hs => (closedIffProcessInvariant.mp hCl).reach hReach hs,

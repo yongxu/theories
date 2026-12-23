@@ -4,9 +4,9 @@ import Mathlib.Data.Fintype.BigOperators
 import Mathlib.Tactic
 
 /-!
-# Adaptive, Time-Varying & History-Dependent Quotient Rollouts (`Dao.Analysis.AdaptiveQuotientRollout`)
+# Adaptive, Time-Varying & History-Dependent Quotient Rollouts
 
-Rank-1 extension of `Dao.Analysis.QuantitativeLift` and `Dao.Analysis.RationalStochasticSlice`
+Rank-1 extension of `Quotients.QuantitativeLift` and `Probability.RationalStochastic`
 closing Class 5 (`T * ε` finite stochastic rollout bounds) from fixed repeated actions `a` to
 time-varying open-loop sequences, deterministic/stochastic Markov feedback policies, and
 history-dependent adaptive macro policies (`0 sorryAx`, standard Mathlib axioms only):
@@ -30,7 +30,7 @@ history-dependent adaptive macro policies (`0 sorryAx`, standard Mathlib axioms 
    policy `Prod.snd` produces `TV = 1/2` on the uniform fiber mix against every macro policy
    `Bool → Bool` and `TV = 1` on a fiber point mass (even though `1 * 0 = 0`).
 5. **Computable `F5` Rational Bridge (`ratEpsQuotientAdaptiveCheckSound`):**
-   Bridges `checkRatEpsQuotient q K KBar ε = true` from `RationalStochasticSlice` into all
+   Bridges `checkRatEpsQuotient q K KBar ε = true` from `RationalStochastic` into all
    open-loop, Markov feedback, and history-dependent adaptive rollout bounds.
 -/
 

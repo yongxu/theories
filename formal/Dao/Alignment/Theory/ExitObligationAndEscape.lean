@@ -23,7 +23,8 @@ Upgrades `RecursiveSelection.lean`, eliminating all hardcoded `3/8/1/2` constant
   (`PrefixSplit` + `streamPrefixEqOfAgree`) to prove that at every horizon `T`, no passive
   `T`-prefix decoder or sound alarm can separate endogenous `.activity` return from exogenous
   `.substitute` maintenance, whereas `interventionSeparatesRecursiveSource` proves active
-  severance (`cut = true`) separates the two sources in one step.
+  severance (`cut = true`) separates the two sources in one step. By definition the cut removes
+  only the `.activity` return.
 * `delayedEscapeBudgetIff`, `oneRoundClosesEscapeBudget`, `uniformDelayedEscapeIff`, and
   `intervalUncertaintyClosesUniformEscape`: exact budget thresholds for delayed escape and
   interval-uncertain escape, proving that a single unforced round or a 1-unit state uncertainty
@@ -47,9 +48,9 @@ Upgrades the parameterized section of `CorrectionCommitment.lean`:
 * `internalTransfersDoNotDeter` (pure `#[]` `Int` algebra via `Dao.Core.Kernel.Arithmetic`)
   and `lostCustodyRestoresHarmfulIncentive`: collusive custody cancels internal confiscations
   and destroys deterrence.
-* `falsePositivesBreakParticipation` and `falsePositivesForceParticipationFailure`: excessive
-  false-positive penalties wipe out compliant payoff alongside non-compliant payoff, breaking
-  participation for every deterring stake.
+* `falsePositivesBreakParticipation` and `falsePositivesForceParticipationFailure`: if
+  `compliantPayoff * (badHits - goodHits) ≤ goodHits * gain` and `0 < goodHits < badHits`, every
+  deterring stake leaves both compliance and non-compliance worse than abstaining.
 
 ## Scope boundary (`DE-30`)
 * **Proved here:** conditional discrete theorems over explicit parameterized states and laws.

@@ -848,8 +848,9 @@ structure ZheCarrier (X : Type u) (P : X → Prop) where
 
 /-- **Universal Property & Anti-Monotone Refinement of `者` (`zheCompressFiberUniversal`, `0` axioms):**
 1. Canonical projection `c ↦ c.val` surjects onto `{ x : X | P x }`;
-2. Every map out of `ZheCarrier X P` agrees pointwise with a dependent witness on `P` (zero `funext`);
-3. Adding `P` to any base `PrecondFiber X` strictly refines `base` (`base.and P ⊑ base`). -/
+2. A map `f` out of `ZheCarrier X P` agrees with a given dependent `g` on every carrier element iff
+   it agrees with `g` at every `x` with a proof of `P x`;
+3. Adding `P` to any base `PrecondFiber X` refines it (`base.and P ⊑ base`), not always strictly. -/
 theorem zheCompressFiberUniversal {X : Type u} {Y : Type v}
     (base : PrecondFiber X) (P : X → Prop)
     (f : ZheCarrier X P → Y) (g : (x : X) → P x → Y) :
@@ -869,11 +870,13 @@ def causativeLiftDo {S : Type u} {Idx : Type v} {Val : Idx → Type w} {Mech : T
     (M : ModularSystem S Idx Val Mech) (sys : Idx → Mech) (target : Idx) (liftMech : Mech) : S → S :=
   doStep M sys target liftMech
 
-/-- **`使`/`令` Preserves Modular Write-Isolation (`causativeLiftPreservesIsolation`, `0` axioms):**
-Lifting a static predicate `effectPred` into a surgical intervention on `target` establishes
-`effectPred` on `target` while leaving every non-downstream channel `j` (`¬ CausalScope target j`)
-bit-identical to passive evolution. -/
-theorem causativeLiftPreservesIsolation {S : Type u} {Idx : Type v} {Val : Idx → Type w} {Mech : Type z}
+/-- **`使`/`令` on a Write-Isolated System (`causativeLiftOnIsolatedSystem`, `0` axioms):**
+Premises: the mechanism `liftMech` is admitted (`hInI`), it enforces `effectPred` on `target`
+(`hEnforces`), and the system is write-isolated (`hIso`). Then `effectPred` holds on `target` after
+the lift, which is `hEnforces` itself, and every channel `j` outside its scope
+(`¬ CausalScope target j`) reads as it does under passive evolution. -/
+theorem causativeLiftOnIsolatedSystem
+    {S : Type u} {Idx : Type v} {Val : Idx → Type w} {Mech : Type z}
     (M : ModularSystem S Idx Val Mech) (sys : Idx → Mech)
     (CausalScope : Idx → Idx → Prop) (I : Idx → Mech → Prop)
     (target : Idx) (liftMech : Mech) (effectPred : Val target → Prop)
@@ -886,8 +889,8 @@ theorem causativeLiftPreservesIsolation {S : Type u} {Idx : Type v} {Val : Idx �
   ⟨hEnforces, fun j s hOut => hIso.2 target liftMech j s hInI hOut⟩
 
 /-- **`以`/`于` Mediator Binding & Carrier Anchor Restoration (`yiBindMediatorRestoresComp`, `0` axioms):**
-When `CompCompat I im₁ dom₂` reports `.missingMediator med hLift`, binding instrument `med` (`以`)
-restores admissibility into `dom₂`, and preserves any invariant carrier anchor `于`. -/
+Given a map `med` (`以`) that sends `im₁` into `dom₂` (`hLift`) and keeps `anchor` (`于`) fixed on
+`im₁` (`hAnchor`), both hold at any single `s` in `im₁`. -/
 theorem yiBindMediatorRestoresComp {I : Type u} {Anchor : Type v}
     {im₁ dom₂ : I → Prop}
     (med : I → I) (hLift : ∀ s : I, im₁ s → dom₂ (med s))

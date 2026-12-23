@@ -35,7 +35,7 @@
 git show archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/AwakeningPhaseTransition.lean | sed -n '194,208p;234,239p;261,272p'
 ```
 
-再看现役的[四种机制](../../formal/Dao/Alignment/Theory/UnitFormation.lean#L130)。不干预时都是先行两次，再歇两次。它们分别看自己的计数、器具磨损、外部时钟和剩余储备。在第二步后[只补充储备](../../formal/Dao/Alignment/Theory/UnitFormation.lean#L204)，只有最后一种重新行动。这个干预终于辨出了一个区别。**在这四种解释里，储备的变化有没有回来改变下一步？** 它还没有分辨这件事对谁有何感受。一个纯机械的限位器也能过这一关。
+再看现役的[四种机制](../../formal/Dao/Alignment/Theory/UnitFormation.lean#L133)。不干预时都是先行两次，再歇两次。它们分别看自己的计数、器具磨损、外部时钟和剩余储备。在第二步后[只补充储备](../../formal/Dao/Alignment/Theory/UnitFormation.lean#L207)，只有最后一种重新行动。这个干预终于辨出了一个区别。**在这四种解释里，储备的变化有没有回来改变下一步？** 它还没有分辨这件事对谁有何感受。一个纯机械的限位器也能过这一关。
 
 <a id="attempt"></a>
 ## 二　直接定义一次，看看哪里失败
@@ -102,8 +102,8 @@ git show archive/v1-final:experiments/integrated-correction/general-framework/ge
 
 仓库有两条不同的证明。
 
-- [同一记录能否判准](../../formal/Dao/Core/Extensions/AdaptiveHorizons.lean#L804)。先给定一个要判的性质。存在精确判定，当且仅当每组记录相同的容许情形对该性质都同答。这里的「存在」没有额外许诺人能及时算出来。
-- [功能规律是否约束内部参数](../../formal/Dao/Core/Extensions/AdaptiveHorizons.lean#L839)。若保持功能一侧不变，可以任意替换内部参数而规律仍成立，且规律确有实例，就不能靠这条规律排除某个使目标为假的取值。[原例](../../formal/Dao/Core/Extensions/AdaptiveHorizons.lean#L858)允许一个数旁边的布尔位自由翻转。
+- [同一记录能否判准](../../formal/Dao/Core/Extensions/AdaptiveHorizons.lean#L815)。先给定一个要判的性质。存在精确判定，当且仅当每组记录相同的容许情形对该性质都同答。这里的「存在」没有额外许诺人能及时算出来。
+- [功能规律是否约束内部参数](../../formal/Dao/Core/Extensions/AdaptiveHorizons.lean#L851)。若保持功能一侧不变，可以任意替换内部参数而规律仍成立，且规律确有实例，就不能靠这条规律排除某个使目标为假的取值。[原例](../../formal/Dao/Core/Extensions/AdaptiveHorizons.lean#L870)允许一个数旁边的布尔位自由翻转。
 
 第二条的前提是这一轮最需要追问的事。**现实里有没有这样自由翻转的一位？** 原例没有回答。若一种新理论能从具体过程里推出此前任意指定的关系，那条独立性前提就得重查。若只是在原模型上补一句「凡有此反应就有体验」，需要解释的判断仍藏在补上的这句话里。
 
@@ -138,9 +138,9 @@ git show archive/v1-final:experiments/integrated-correction/general-framework/ge
 
 | 问什么 | 在每一种合用编号下都成立的充要条件 |
 |---|---|
-| [两处一定同值](../../formal/Dao/Core/Number/ScaleObstructions.lean#L1205) | `a ≼ b` 且 `b ≼ a` |
-| [两项之和一定不超过另两项](../../formal/Dao/Core/Number/ScaleObstructions.lean#L1258)，即 `f(a)+f(b) ≤ f(c)+f(d)` | 能一一配对。或 `a ≼ c, b ≼ d`，或 `a ≼ d, b ≼ c` |
-| [从高到低的两次变化，第一次降幅一定不小于第二次](../../formal/Dao/Core/Number/ScaleObstructions.lean#L1284) | 第一次的高处不低于第二次，低处不高于第二次。还有一种例外，第二次被迫同值，降幅恒为零 |
+| [两处一定同值](../../formal/Dao/Core/Number/ScaleObstructions.lean#L1207) | `a ≼ b` 且 `b ≼ a` |
+| [两项之和一定不超过另两项](../../formal/Dao/Core/Number/ScaleObstructions.lean#L1260)，即 `f(a)+f(b) ≤ f(c)+f(d)` | 能一一配对。或 `a ≼ c, b ≼ d`，或 `a ≼ d, b ≼ c` |
+| [从高到低的两次变化，第一次降幅一定不小于第二次](../../formal/Dao/Core/Number/ScaleObstructions.lean#L1286) | 第一次的高处不低于第二次，低处不高于第二次。还有一种例外，第二次被迫同值，降幅恒为零 |
 
 第三行用到两次都不增。先把减法改成 `f(第二高)+f(第一低) ≤ f(第一高)+f(第二低)`，再按第二行配对。是「不小于」，说「更多」还得排掉相等。
 
@@ -220,4 +220,4 @@ git show archive/v1-final:experiments/integrated-correction/general-framework/ge
 
 ---
 
-[有限例子的复算](../../empirical/synthetic/shared-horizons/test_comparisons.py)覆盖配乐选择、三处约定的编号、两次变化与时机、两岛排法、换名与更换决定者。另对四个有标号的位置穷举 355 种预序和每种的 256 个四元组，未加严格记号，只取保持次序的 0、1 编号，复核配对判断。普遍结论以[形式证明](../../formal/Dao/Core/Number/ScaleObstructions.lean#L1152)为准。没有把合成例子当作人的体验数据。
+[有限例子的复算](../../empirical/synthetic/shared-horizons/test_comparisons.py)覆盖配乐选择、三处约定的编号、两次变化与时机、两岛排法、换名与更换决定者。另对四个有标号的位置穷举 355 种预序和每种的 256 个四元组，未加严格记号，只取保持次序的 0、1 编号，复核配对判断。普遍结论以[形式证明](../../formal/Dao/Core/Number/ScaleObstructions.lean#L1154)为准。没有把合成例子当作人的体验数据。

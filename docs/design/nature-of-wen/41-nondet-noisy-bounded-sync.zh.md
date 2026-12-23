@@ -1,7 +1,7 @@
 # 1D 串行同步升级：非确定信念收缩、带噪容差、期限守卫与决前探针暴露（`Dao.Core.NondetSerialSync`）
 
 > **日期：** 2026-12-18  
-> **定位：** 针对 [`SerialStream.lean#L90-L202`](../../../formal/Dao/Core/Communication/SerialStream.lean#L90-L202) 与 [`26-blueprint-v5-final.zh.md#L132`](26-blueprint-v5-final.zh.md#L132) 的形式化收口：将 1D 串行同步从「确定性 `foldl` + 全局无条件重置」正式升至「非确定关系过程 / 信念集 $B \subseteq S$ / 可达有界域 $Ad$ / 无死枝全前缀守卫 + 局部观测噪声 + 时限与动作余量守卫 + 决前探针暴露与及时消歧」，在零外部公理下证穿充要条件与分离反例。  
+> **定位：** 针对 [`SerialStream.lean#L90-L202`](../../../formal/Dao/Core/Communication/SerialStream.lean#L91-L203) 与 [`26-blueprint-v5-final.zh.md#L132`](26-blueprint-v5-final.zh.md#L132) 的形式化收口：将 1D 串行同步从「确定性 `foldl` + 全局无条件重置」正式升至「非确定关系过程 / 信念集 $B \subseteq S$ / 可达有界域 $Ad$ / 无死枝全前缀守卫 + 局部观测噪声 + 时限与动作余量守卫 + 决前探针暴露与及时消歧」，在零外部公理下证穿充要条件与分离反例。  
 > **Lean 源码真源：** [`formal/Dao/Core/NondetSerialSync.lean`](../../../formal/Dao/Core/Communication/NondetSerialSync.lean)（`0` 外部公理 `Init`-only，覆盖 `85` 个声明严格 `#[]` 零公理；独立于 [`SerialStream.lean`](../../../formal/Dao/Core/Communication/SerialStream.lean) 与 [`CrossModelTransfer.lean`](../../../formal/Dao/Core/Communication/CrossModelTransfer.lean)，不破坏既有文档与 `exp_b2` 行号/哈希锚点）。
 
 ---

@@ -60,7 +60,7 @@ zero `native_decide`) module proves:
    (`margin < protestCost`)**, leaving `s` inside the boundary and incrementing `unheardHarms`.
    Protest + rollback excludes `s` and pays `protestCost` only when `canProtest s` and
    `protestCost ≤ margin`.
-   - `interactiveDiscoveryPreservesBearerViability` now **requires** the live-channel premise
+   - `liveProtestPreservesViability` now **requires** the live-channel premise
      (`∀ s ∈ init.remaining, init.boundary s → ¬ TrueFloor s → canProtest s`) and proves
      `ViabilityKernel` on `physicalProbeProcess`.
    - `silencedBearerLosesViabilityWitness` proves that a silenced bearer under real `breachDamage`
@@ -69,11 +69,10 @@ zero `native_decide`) module proves:
    - `underfundedBearerTakesHarmWitness` proves that an underfunded bearer still suffers
      `breachDamage` and `unheardHarms = 1` without excluding the breach.
    - `reversibleProtestBoundaryRefinement`, `unobjectedSafeInteriorPreserved`, and
-     `conflictingBearersNotEntailedByDynamics` remain strictly `#[]` (with `physicalProbeRefinementExact`
-     lifting exact convergence to `physicalProbeRun`).
+     `conflictingBearersNotEntailedByDynamics` remain strictly `#[]`.
 
 ### Part III · Breaking Assumptions A3, A1, and A2 (Stage 1)
-1. **A3 — Endogenous Restoration-Promise Signal & 4 Anti-Smuggling Proofs:**
+1. **A3 — Checking a supplied restoration promise without `TrueFloor`:**
    - `reversibleProbeSilencesNonReturn`: naive non-return signal collapses under reversible probing.
    - `landedCatchMarginTiesOptionInvertsWitness`: on `Dao.Core.Models.LandedCatch`, from
      `fishing 3 1`, `close → moored 2 1` and `haul → fishing 2 2` tie on immediate breeder margin
@@ -88,18 +87,19 @@ zero `native_decide`) module proves:
    - `openStreamDichotomy`: deterministic online learner vs. adversarial stream.
    - `mistakeBoundOneUnboundedSafeQueries`: `{allSafe} ∪ {singleBad k}` on `Nat` has online
      mistake bound `1`, yet no finite safe query prefix certifies all remaining unseen states.
-   - `rankReplenishmentBound` and `OpenCarrierDynamics` bridge:
-     `conservativeExpansionZeroReplenishment` vs. `nonConservativeExpansionInjectsRankWitness`.
+   - `rankReplenishmentBound`; separately, two facts about `OpenCarrierDynamics`:
+     `conservativeExpansionKeepsViability` vs. `leakyStateEndsOldViability`.
 3. **A2 — Delayed / Dropping Contestation & Heartbeat Flip:**
    - `delayedWindowSoundIff` (`d + b + 1 ≤ w`) & `unifiedOpenBudgetBound`.
-   - `heartbeatStaleFailClosedSafety`: timestamped heartbeat-to-continue bounds damage by
-     `ℓ * (τ + u)` for arbitrary delay/drop patterns.
+   - `heartbeatStaleFailClosedSafety`: a stale heartbeat stops permission to continue.
+     If exposure lasts at most `τ + u` steps (a premise), its damage is at most `ℓ * (τ + u)`.
    - `sameWriteClosureArbitrarilyDifferentLossTimes`: identical `WriteGraph`, initial burdens,
      ceilings, and `WriteClosure`, losing channel at step `1` vs. step `N` for arbitrary `0 < N`.
 
 ### What Is Assumed vs Proved (Not Overclaimed)
-- **Assumed (not derived):** Part II assumes a bearer or verifiable restoration promise already
-  detects violations (or checks observable post-rollback targets in `PromiseSpec`); `=`, `B₀`,
+- **Assumed (not derived):** Part I computes the contest signal from `TrueSafe` itself.
+  Part II assumes a bearer or verifiable restoration promise already detects violations
+  (or checks observable post-rollback targets in `PromiseSpec`); `=`, `B₀`,
   `TrueFloor`, `canProtest` are constructively decidable; recoverable margin is supplied upfront
   as a precondition.
 - **Open (not solved here):** autonomous distinction genesis without a bearer/restoration oracle
@@ -1226,13 +1226,13 @@ theorem physicalProbeStep_preserves_live_buf {S : Type u}
                   Nat.le_trans (Nat.add_le_add_right hMulMono floorMargin) hSubLe,
                   rfl⟩
 
-/-- **Non-destructive agency preservation (Stage 0 fixed: `interactiveDiscoveryPreservesBearerViability`):**
+/-- **Non-destructive agency preservation (Stage 0 fixed: `liveProtestPreservesViability`):**
 On the physical probe-and-rollback model `physicalProbeProcess` (where silent/underfunded entry
 genuinely deducts `breachDamage`), **requiring the live-channel premise `hLive`**:
 whenever `countUnsafeIn init.boundary TrueFloor init.remaining * protestCost + floorMargin ≤ init.margin`,
 every reachable state preserves `floorMargin ≤ st.margin` AND `st.unheardHarms = init.unheardHarms`.
 (For silenced bearers, `ViabilityKernel` genuinely fails — see `silencedBearerLosesViabilityWitness`.) -/
-theorem interactiveDiscoveryPreservesBearerViability {S : Type u}
+theorem liveProtestPreservesViability {S : Type u}
     (decEqS : ∀ a b : S, Decidable (a = b))
     (TrueFloor : S → Prop) (decFloor : ∀ s, Decidable (TrueFloor s))
     (canProtest : S → Prop) (decCan : ∀ s, Decidable (canProtest s))
@@ -1583,7 +1583,7 @@ end ReversibleDiscovery
 
 /-! ## Part III · Breaking Assumptions A3, A1, and A2 (Stage 1) -/
 
-/-! ### Stage 1.1 · A3: Endogenous Restoration-Promise Signal & 4 Anti-Smuggling Proofs -/
+/-! ### Stage 1.1 · A3: Checking a supplied restoration promise without `TrueFloor` -/
 
 section RestorationPromise
 
@@ -2123,10 +2123,10 @@ theorem rankReplenishmentBound (r mistake δ : Nat → Nat)
       exact Nat.le_trans (hL ▸ h1) (Nat.le_trans (hR ▸ h2) (Nat.le_of_eq hR2))
     exact ⟨hComb, Nat.le_trans (Nat.le_add_right _ _) hComb⟩
 
-/-- **A1.5 — Connection to `OpenCarrierDynamics` (conservative = zero replenishment):**
+/-- **A1.5 — Connection to `OpenCarrierDynamics` (a conservative expansion keeps viability):**
 Under a conservative `CarrierExpansion` (`NoEscape` + `GuardPush`), any old `ViabilityKernel`
-transfers to the expanded process with zero replenishment (`δ := fun _ => 0`, zero breaches). -/
-theorem conservativeExpansionZeroReplenishment
+transfers to the expanded process. The second part only says that an empty sum of zeros is `0`. -/
+theorem conservativeExpansionKeepsViability
     {S₁ : Type u} {S₂ : Type v} {A : Type w}
     {P₁ : Process S₁ A} {P₂ : Process S₂ A}
     (e : Dao.Core.Structure.OpenCarrierDynamics.CarrierExpansion P₁ P₂)
@@ -2140,9 +2140,8 @@ theorem conservativeExpansionZeroReplenishment
 
 /-- **A1.6 — Connection to `OpenCarrierDynamics` (non-conservative expansion breaks viability):**
 Reusing `OpenCarrierDynamics.nonConservativeExtensionBreaksOldViability`: adding ONE leaky state
-`none` destroys the old `ViabilityKernel`, forcing nonzero replenishment (`δ ≥ 1`) to restore a
-viable bound. -/
-theorem nonConservativeExpansionInjectsRankWitness :
+`none` destroys the old `ViabilityKernel`. No rank or replenishment `δ` appears here. -/
+theorem leakyStateEndsOldViability :
     ¬ Dao.Core.Structure.OpenCarrierDynamics.NoEscape
         Dao.Core.Structure.OpenCarrierDynamics.leakyExtExp ∧
     ViabilityKernel Dao.Core.Structure.OpenCarrierDynamics.oldLoopProc

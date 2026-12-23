@@ -10,13 +10,13 @@ set_option genInjectivity false
 
 Minimal `0`-axiom `Init`-only formalization of structural separations for serial
 operator-stream dynamics and cross-model / staged correspondence:
-1. Context-keyed transition steps `(cover, prior, alt)` are non-collapsible onto bare word streams.
+1. A context-keyed step matches a key-free step on all words exactly when it ignores its key.
 2. Contractive synchronization (`Synced`) is equivalent to a joint non-injective task-quotient
    reset (`ResetsOn`), whereas surjective/bijective operator streams (`toggleStep`) never reset or sync.
 3. Surface synchronization on a coarse quotient permits latent `Response.conflict` until an
    orthogonal pre-cut probe restores `Response.Shared`, while an absorbing post-cut state blocks return.
-4. Crossing spans `(0, 2)` and `(1, 3)` refute proper LIFO nesting (`ProperlyNested`), and
-   flattening them to a single flat scope induces `FiberSplit`.
+4. Crossing spans `(0, 2)` and `(1, 3)` are not properly nested (`ProperlyNested`). Separately, a
+   constant map on positions cannot tell positions 0 and 2 from the others.
 5. Cross-model correspondence (`CrossModelCorrespondence`): non-alternating `BackwardStepCover`
    transfers `ViabilityKernel` (`□ Safe`), `ForwardStepWitness` transfers `Reach`, their combination
    transfers `OpenFuture`, and concrete witnesses refute alternating `Guarantee.Simulation` for
@@ -24,9 +24,10 @@ operator-stream dynamics and cross-model / staged correspondence:
 6. Boundary seals (`LossyFaceSealSameTimed`): `SameTimed` preserves positive tests (`holds`,
    `Gfp`/`Lfp`), cross-space seals transfer guarantees under `Simulation`, and a `TimedState`
    counterexample shows Rule 1 (`face (embed z) = z`) alone fails bidirectional `SameTimed`.
-7. Dimension-expanding stage migration (`ReflexiveEvolutionMigrate`): `StageMigration` preserves
-   projection `ViabilityKernel` safety and prevents silent `false → true` obligation discharge,
-   while resolving a prior `FiberSplit` via an explicit `regen` coordinate.
+7. Dimension-expanding stage migration (`ReflexiveEvolutionMigrate`): a `StageMigration` is assumed
+   to cover steps and never to turn an obligation from `false` to `true` silently. Given
+   that, `ViabilityKernel` safety carries over. In the example the new `regen` coordinate is by
+   definition a copy of the hidden bit, so it resolves the `FiberSplit`.
 -/
 
 namespace Dao.Core.Communication.SerialStream
@@ -267,8 +268,9 @@ theorem crossingSpansNotProperlyNested : ¬ ProperlyNested spanA spanB := by
   · exact Nat.not_succ_le_zero 0 (Nat.le_of_succ_le_succ (Nat.le_of_succ_le_succ h))
   · exact Nat.not_succ_le_zero 0 h
 
-/-- Flattening the 4 crossing positions into a single uniform scope induces `FiberSplit`. -/
-theorem flatteningCrossingCreatesFiberSplit :
+/-- A constant map on positions cannot tell positions 0 and 2 from the others. The spans themselves
+are not used, and nothing is flattened or crossed. -/
+theorem constantMapMergesPositions :
     FiberSplit (fun (_ : Nat) => ()) (fun i : Nat => i = 0 ∨ i = 2) := by
   refine ⟨0, 1, rfl, .inl rfl, ?_⟩
   intro h

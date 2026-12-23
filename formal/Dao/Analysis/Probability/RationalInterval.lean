@@ -10,15 +10,16 @@ import Mathlib.Data.Rat.Cast.Order
 import Mathlib.Tactic
 
 /-!
-# Rational Outward-Rounded Interval Slice & Transcendental Bracketing (`Dao.Analysis.RationalIntervalSlice`)
+# Rational Outward-Rounded Interval Slice & Transcendental Bracketing
 
 Rank-1 Mathlib domain-free substrate (`0 sorryAx`, standard axioms `[propext, Classical.choice,
 Quot.sound]` only) formalizing the exact-rational `F7` interval arithmetic and transcendental
-bracketing slice and its soundness homomorphism into `ℝ`, `Dao.Analysis.Probability.klDiv`, and
-`Dao.Analysis.QuantitativeLift` (`Real.exp μ - 1`):
+bracketing slice and its soundness homomorphism into `ℝ`,
+`Dao.Analysis.Probability.Divergences.klDiv`, and
+`Dao.Analysis.Quotients.QuantitativeLift` (`Real.exp μ - 1`):
 
 1. **Rational Intervals & Outward Dyadic Rounding (`RatInterval`, `outwardRoundDyadic`,
-   `outwardRoundDyadicSound`, `outwardRoundDyadicWidth`):**
+   `outwardRoundDyadicSound`, `outwardRoundDyadicWidthLt`):**
    Exact rational intervals `[lo, hi]` with outward-rounded dyadic truncation `2^p` preserving
    containment unconditionally while bounding rounding inflation by `2 / 2^p`.
 2. **Interval Arithmetic & Decidable Order (`intervalAddSound`, `intervalNegSound`,

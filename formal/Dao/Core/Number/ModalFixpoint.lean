@@ -52,7 +52,7 @@ Four explicit boundaries govern this formalization:
   No handwritten declaration in this file mentions `Nat`, `List`, or `Fin`. Kleene approximants
   (§3) are parameterized over an arbitrary constructive Lawvere object `N : InitialUnfolding A`
   from `Dao.Core.Number.NumberGenesis`. **Explicit transitive `List` exception:** the compatibility
-  theorem `nuGuardBoxEqViabilityKernel` (§2) invokes `Persistence.ViabilityKernel` /
+  theorem `nuGuardBoxEqViabilityKernel` (§2) invokes `Fixpoint.ViabilityKernel` /
   `kernelIffGfp`, which reference `Unfolding.Reach` and hence `Unfolding.Trace` indexed by
   `List Action`; the independent modal semantics in §1 and §3 do not depend on `Trace`. Moreover,
   `genSizeOf` / `genSizeOfSpec` remain at Lean `v4.30.0-rc2` defaults (`true`), so
@@ -182,7 +182,7 @@ theorem updateShadow {S : Type u} {Var : Type z} {eqV : Var → Var → Bool}
   | false => exact Iff.rfl
   | true => exact Iff.rfl
 
-/-- Denotational semantics of `MuFormula` via `Persistence.Lfp` and `Persistence.Gfp`. -/
+/-- Denotational semantics of `MuFormula` via `Fixpoint.Lfp` and `Fixpoint.Gfp`. -/
 def evalMu {S : Type u} {Act : Type v} {Atom : Type w} {Var : Type z}
     (P : Process S Act) (atomVal : Atom → S → Prop) (eqV : Var → Var → Bool)
     (env : Env S Var) : MuFormula Act Atom Var → S → Prop
@@ -236,7 +236,7 @@ theorem evalMuOpMono {S : Type u} {Act : Type v} {Atom : Type w} {Var : Type z}
     MonotoneOp (fun X => evalMu P atomVal eqV (updateEnv eqV env x X) φ) :=
   fun _ _ hSub s h => evalMuMono P atomVal eqV φ (updateMono eqV (envLERefl env) x hSub) s h
 
-/-- Fixed-point unfolding for `μx. φ` via `Persistence.lfpFixed`. -/
+/-- Fixed-point unfolding for `μx. φ` via `Fixpoint.lfpFixed`. -/
 theorem evalMuUnfoldLfp {S : Type u} {Act : Type v} {Atom : Type w} {Var : Type z}
     (P : Process S Act) (atomVal : Atom → S → Prop) (eqV : Var → Var → Bool)
     (env : Env S Var) (x : Var) (φ : MuFormula Act Atom Var) (s : S) :
@@ -244,7 +244,7 @@ theorem evalMuUnfoldLfp {S : Type u} {Act : Type v} {Atom : Type w} {Var : Type 
       evalMu P atomVal eqV (updateEnv eqV env x (evalMu P atomVal eqV env (.lfp x φ))) φ s :=
   lfpFixed (evalMuOpMono P atomVal eqV env x φ) s
 
-/-- Fixed-point unfolding for `νx. φ` via `Persistence.gfpFixed`. -/
+/-- Fixed-point unfolding for `νx. φ` via `Fixpoint.gfpFixed`. -/
 theorem evalMuUnfoldGfp {S : Type u} {Act : Type v} {Atom : Type w} {Var : Type z}
     (P : Process S Act) (atomVal : Atom → S → Prop) (eqV : Var → Var → Bool)
     (env : Env S Var) (x : Var) (φ : MuFormula Act Atom Var) (s : S) :
@@ -643,9 +643,9 @@ theorem nestedShadowingFormulaWitness :
            witnessClosedInvariant nestedBuchiFormula
             (fun v => match v with | .varX => rfl | .varY => rfl) ρ σ s⟩
 
-/-! ## §2. Bridge with `Persistence`, `Guarantee`, and Constructive Duality -/
+/-! ## §2. Bridge with `Fixpoint`, `Guarantee`, and Constructive Duality -/
 
-/-- `⟦νX. G ∧ [step] X⟧` coincides with `Persistence.ViabilityKernel` on single-action processes. -/
+/-- `⟦νX. G ∧ [step] X⟧` coincides with `Fixpoint.ViabilityKernel` on single-action processes. -/
 theorem nuGuardBoxEqViabilityKernel {S : Type u} {Atom : Type w} {Var : Type z}
     (P : Process S Unit) (atomVal : Atom → S → Prop)
     (eqV : Var → Var → Bool) (hEq : ReflectsEq eqV)

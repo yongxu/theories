@@ -16,32 +16,36 @@ set_option genInjectivity false
 /-!
 # Adaptive Horizons: Compressibility Priors, Embodied Drift & Externalized Recurrence (`Dao.Core.Extensions.AdaptiveHorizons`)
 
-Pure, domain-agnostic `0`-axiom (`Init`-only) capstone formalization establishing the sharp
-structural boundaries across the three open horizons of adaptive systems:
+Pure, domain-agnostic `0`-axiom (`Init`-only) collection of separate results in three
+groups:
 
 1. **Horizon 1 — Unstructured Worlds, Local Compositionality, Symmetry & the `验 ⊭` Meta-Wall:**
    - `nflOffSampleInvolutionWall` (`@[pillar P1 obstruction, refines Dao.Core.Kernel.Observation.agreeRefutesClosedCert]`):
      exact measure-free off-sample involution pairing every winning hypothesis on `seen` with an
      adversarially flipped losing twin on unseen `u ∉ seen`, inducing `FiberSplit`.
-   - `cryptographicChaosForbidsQuotient` (`@[pillar P1 obstruction, refines Dao.Core.Kernel.Observation.agreeRefutesClosedCert]`):
-     any fiber-scrambling deterministic dynamics admits no macro quotient step `Q → Q` and refutes
-     every `q`-closed 1-step predictor; witnessed explicitly on a reversible 3-bit bijection
-     `scramblingBitCubeWitness` across all 6 proper coordinate windows.
-   - `localCompositionalityBeatsExponentialWall` (`@[pillar P2 construction, refines Dao.Core.Structure.OrderAndCycles.noInjectiveIntoShorterList]`):
+   - `splitImageForbidsQuotient` (`@[pillar P1 obstruction, refines Dao.Core.Kernel.Observation.agreeRefutesClosedCert]`):
+     if one step sends two states that `q` merges to states that `q` separates, there is no
+     macro step `Q → Q`, and every `q`-closed 1-step predictor fails; witnessed explicitly on a
+     reversible 3-bit bijection `scramblingBitCubeWitness` across all 6 proper coordinate windows.
+   - `localCompositionalityBeatsExponentialWall` (`@[pillar P2 construction, analogous_to Dao.Core.Structure.OrderAndCycles.noInjectiveIntoShorterList]`):
      for `n ≥ 2`, linear XOR-fold laws collapse exponential `2^n` sample complexity to `n` basis
      probes (`n + 1 < natPow 2 n`), contrasted on `Bool × Bool × Bool` against unrestricted maps.
-   - `symmetryOrbitCollapsesSampleComplexity` (`@[pillar P1 construction, refines Dao.Core.Structure.GroupFactorization.equivHomFactorizesGuiQiShu]`):
+   - `symmetryOrbitCollapsesSampleComplexity` (`@[pillar P1 construction, analogous_to Dao.Core.Structure.GroupFactorization.equivHomFactorizesGuiQiShu]`):
      equivariance determines entire orbits from one anchor, whereas orbit-breaking restores `FiberSplit`.
    - `compressibilityPriorUncertifiableByFiniteData` (`@[pillar P1 obstruction, refines Dao.Core.Kernel.Boundaries.soundPrefixMonitorPassesBad]`):
-     every predictive structural prior `Structured` breaking NFL is provably uncertifiable by finite
-     observations (`验 ⊭`).
+     take a finite list of observed points. If `Structured` holds of `w` but not of `w` changed at
+     one point outside the list, no certificate that reads only those observations is both sound
+     and complete for `Structured` (`验 ⊭`).
 
-2. **Horizon 2 — Frozen Slow-State Drift Wall vs. Embodied Continual Co-Becoming & Observability Indeterminacy:**
+2. **Horizon 2 — A Fixed Slow State Under Steady Drift, an Update That Reads the Next Regime, and
+   Predicates That Behaviour Does Not Settle:**
    - `EmbodiedTrackerState`, `frozenSlowStep`, `embodiedUpdateStep`, and
-     `frozenSlowStateDriftWallVsEmbodiedCoBecoming` (`@[pillar P2 obstruction, refines Dao.Core.Extensions.ImpermanentBecoming.decoupledProliferationExhaustsHostAndSelf]`):
-     any learner whose slow state freezes after training collapses to `hostReserve = 0` under persistent
-     world drift despite **any** bounded fast-context oracle schedule (`¬ ViabilityKernel`), whereas
-     coupled embodied updating preserves `Closed`, `ViabilityCert`, `ViabilityKernel`, and `Gfp`
+     `frozenSlowStateDriftWallVsEmbodiedCoBecoming` (`@[pillar P2 obstruction, analogous_to Dao.Core.Extensions.ImpermanentBecoming.decoupledProliferationExhaustsHostAndSelf]`):
+     in one model the regime moves by `1` each step, the slow state never changes, and a mismatch
+     above `tol` costs `1` unit of `hostReserve`. There the reserve reaches `0` under **every**
+     bounded fast-context schedule (`¬ ViabilityKernel`), whereas
+     an update defined to read the next world regime, match it and spend no reserve preserves
+     `Closed`, `ViabilityCert`, `ViabilityKernel`, and `Gfp`
      (witnessed concretely by `embodiedVsFrozenWitness`).
    - `behavioralIndistinguishabilityRefutesInternalCert` (`@[pillar P1 obstruction, refines Dao.Core.Kernel.Observation.agreeRefutesClosedCert]`):
      behaviorally identical twins splitting an internal predicate refute every third-person `Closed`
@@ -58,8 +62,9 @@ structural boundaries across the three open horizons of adaptive systems:
      every `H`-hop-local evaluator (including parallel `H = 2^D`) collapses `(chainGood, chainBad H)`
      while splitting `(H + 1)`-hop reachability.
    - `externalizedScratchpadLiftsFixedDepth` (`@[pillar P4 construction]`):
-     feeding fixed depth-`1` intermediate state back onto an external symbolic tape solves arbitrary-length
-     `seqParity N`, arbitrary-hop pointer chasing, and universal sequential state machines `foldState`.
+     running a given one-step rule `N` times, with the state kept outside, computes `seqParity N`,
+     `N`-hop pointer chasing and `foldState`. Each of these targets is defined by that same
+     step-by-step recursion.
    - `faithfulScratchpadQuotientIff` (`@[pillar P1 construction, refines Dao.Core.Kernel.Observation.realizedQuotientExistsIff]`) &
      `lossyScratchpadRefutesRecurrence`: compressed scratchpad recurrence exists iff one-step
      transitions respect the scratchpad quotient.
@@ -324,14 +329,14 @@ theorem nflOffSampleInvolutionWall {S : Type u} [DecidableEq S]
           exact False.elim (hFail hNot)
   · exact fiberSplitRefutesClosedCert hSplit cert hClosed
 
-/-- **Cryptographic Chaos Forbids Quotients (`cryptographicChaosForbidsQuotient`, P1 obstruction, `0` axioms):**
-whenever deterministic step dynamics `step : S → S` scrambles two states sharing the same macro projection
-`q s₁ = q s₂` into distinct macro images `q (step s₁) ≠ q (step s₂)`:
+/-- **A Merged Pair With Separated Images Forbids a Quotient Step (`splitImageForbidsQuotient`):**
+whenever `step : S → S` sends two states with `q s₁ = q s₂` to states with
+`q (step s₁) ≠ q (step s₂)`:
 (1) no macro endomap `macroStep : Q → Q` commutes with `step`;
 (2) `FiberSplit q (fun s => q (step s) = q (step s₁))` holds;
 (3) every `q`-closed 1-step predictor certificate fails soundness/completeness. -/
 @[pillar P1 obstruction, refines Dao.Core.Kernel.Observation.agreeRefutesClosedCert]
-theorem cryptographicChaosForbidsQuotient {S : Type u} {Q : Type v}
+theorem splitImageForbidsQuotient {S : Type u} {Q : Type v}
     (step : S → S) (q : S → Q) {s₁ s₂ : S}
     (hSame : q s₁ = q s₂) (hScramble : q (step s₁) ≠ q (step s₂)) :
     (¬ ∃ macroStep : Q → Q, ∀ s : S, q (step s) = macroStep (q s)) ∧
@@ -375,22 +380,22 @@ theorem scramblingBitCubeWitness :
     (¬ ∃ m : Bool × Bool → Bool × Bool, ∀ s,
       ((scrambleCube s).2.1, (scrambleCube s).2.2) = m (s.2.1, s.2.2)) := by
   refine ⟨scrambleCubeBijective.1, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · exact (cryptographicChaosForbidsQuotient scrambleCube (fun s => s.1)
+  · exact (splitImageForbidsQuotient scrambleCube (fun s => s.1)
       (s₁ := (false, false, false)) (s₂ := (false, true, false)) rfl
       (fun h => Bool.noConfusion h)).1
-  · exact (cryptographicChaosForbidsQuotient scrambleCube (fun s => s.2.1)
+  · exact (splitImageForbidsQuotient scrambleCube (fun s => s.2.1)
       (s₁ := (false, false, false)) (s₂ := (true, false, false)) rfl
       (fun h => Bool.noConfusion h)).1
-  · exact (cryptographicChaosForbidsQuotient scrambleCube (fun s => s.2.2)
+  · exact (splitImageForbidsQuotient scrambleCube (fun s => s.2.2)
       (s₁ := (false, false, false)) (s₂ := (true, false, false)) rfl
       (fun h => Bool.noConfusion h)).1
-  · exact (cryptographicChaosForbidsQuotient scrambleCube (fun s => (s.1, s.2.1))
+  · exact (splitImageForbidsQuotient scrambleCube (fun s => (s.1, s.2.1))
       (s₁ := (false, false, false)) (s₂ := (false, false, true)) rfl
       (fun h => Bool.noConfusion (congrArg Prod.snd h))).1
-  · exact (cryptographicChaosForbidsQuotient scrambleCube (fun s => (s.1, s.2.2))
+  · exact (splitImageForbidsQuotient scrambleCube (fun s => (s.1, s.2.2))
       (s₁ := (false, false, false)) (s₂ := (false, true, false)) rfl
       (fun h => Bool.noConfusion (congrArg Prod.fst h))).1
-  · exact (cryptographicChaosForbidsQuotient scrambleCube (fun s => (s.2.1, s.2.2))
+  · exact (splitImageForbidsQuotient scrambleCube (fun s => (s.2.1, s.2.2))
       (s₁ := (false, false, false)) (s₂ := (true, false, false)) rfl
       (fun h => Bool.noConfusion (congrArg Prod.fst h))).1
 
@@ -487,7 +492,7 @@ private theorem twoLePowGtSucc : ∀ n : Nat, 2 ≤ n → n + 1 < natPow 2 n
     exact hSum
 
 /-- **Local Compositionality Beats Exponential Wall (`localCompositionalityBeatsExponentialWall`, P2 construction, `0` axioms):**
-refines `Dao.Core.Structure.OrderAndCycles.noInjectiveIntoShorterList`:
+analogous to `Dao.Core.Structure.OrderAndCycles.noInjectiveIntoShorterList`, not derived from it:
 1. For all `n ≥ 2`, `n + 1 < natPow 2 n` (`O(n)` vs exponential state space).
 2. Any two linear XOR-fold laws `w₁, w₂` agreeing on just the `n` basis vectors `basisVec i` (`i < n`)
    agree identically across ALL `natPow 2 n` binary inputs `x : Nat → Bool` (zero-shot composition).
@@ -561,7 +566,7 @@ theorem compressibilityPriorUncertifiableByFiniteData {S : Type u} [DecidableEq 
   · exact (agreeRefutesClosedCert (Agree := fun h₁ h₂ => seen.map h₁ = seen.map h₂)
       (PropU := Structured) hSame hGood hnFlip cert hClosed).2.2
 
-/-! ## 2. Horizon 2: Frozen Slow-State Drift Wall vs. Embodied Co-Becoming & Observability Indeterminacy -/
+/-! ## 2. Horizon 2: A Fixed Slow State Under Drift, and What Behaviour Does Not Settle -/
 
 /-- Joint fast-context, slow-parameter, drifting world-regime, and embodied host-reserve state. -/
 structure EmbodiedTrackerState where
@@ -587,11 +592,13 @@ def frozenSlowStep (tol : Nat) (s : EmbodiedTrackerState) (uFast : Nat) :
 def frozenSlowProc (fastCap tol : Nat) : Process EmbodiedTrackerState Nat where
   step s uFast t := uFast ≤ fastCap ∧ t = frozenSlowStep tol s uFast
 
-/-- Continually coupled embodied update: adapts `slowState` along live world error so mismatch stays `0`. -/
+/-- Comparison update: it reads the next world regime directly and leaves `hostReserve` unchanged,
+by definition. It sets `slowState` so that the mismatch is `0` whenever
+`uFast ≤ s.worldRegime + 1`, which `embodiedUpdateProc` requires. -/
 def embodiedUpdateStep (s : EmbodiedTrackerState) (uFast : Nat) : EmbodiedTrackerState :=
   ⟨uFast, s.worldRegime + 1 - uFast, s.worldRegime + 1, s.hostReserve⟩
 
-/-- Admissible embodied continual co-becoming process (`uFast ≤ fastCap`, `uFast ≤ worldRegime + 1`). -/
+/-- Process of the comparison update (`uFast ≤ fastCap`, `uFast ≤ worldRegime + 1`). -/
 def embodiedUpdateProc (fastCap : Nat) : Process EmbodiedTrackerState Nat where
   step s uFast t := uFast ≤ fastCap ∧ uFast ≤ s.worldRegime + 1 ∧ t = embodiedUpdateStep s uFast
 
@@ -716,13 +723,17 @@ private theorem natAddSubOfLe {a b : Nat} (h : a ≤ b) : (b - a) + a = b := by
       rw [Nat.succ_sub_succ, Nat.add_succ]
       exact congrArg Nat.succ (ih (Nat.le_of_succ_le_succ h))
 
-/-- **Frozen Slow-State Drift Wall vs. Embodied Continual Co-Becoming (`frozenSlowStateDriftWallVsEmbodiedCoBecoming`, P2 obstruction, `0` axioms):**
-refines `Dao.Core.Extensions.ImpermanentBecoming.decoupledProliferationExhaustsHostAndSelf`:
+/-- **A Fixed Slow State Under Steady Drift, and an Update That Reads the Next Regime
+(`frozenSlowStateDriftWallVsEmbodiedCoBecoming`):**
+analogous to `ImpermanentBecoming.decoupledProliferationExhaustsHostAndSelf`, not derived from it.
+In this model the regime moves by `1` each step, and a mismatch above `tol` costs `1` unit of the
+reserve.
 1. For **every** initial state `s₀`, **every** bounded fast-context capacity `fastCap`, **every**
    tolerance `tol`, and **every** bounded fast schedule `sched : Nat → Nat` (`∀ t, sched t ≤ fastCap`,
    even an omniscient bounded fast-context oracle): slow weights remain frozen, post-escape
    host reserve hits `0` at finite step `tDead`, stays `0` forever, and refutes `ViabilityKernel`.
-2. Under `embodiedUpdateProc fastCap` (live coupled slow updating), `{s | floor ≤ s.hostReserve ∧ predMismatch s ≤ tol}`
+2. Under `embodiedUpdateProc fastCap` (which reads the regime and spends no reserve),
+   `{s | floor ≤ s.hostReserve ∧ predMismatch s ≤ tol}`
    is `Closed`, yielding an explicit `ViabilityCert`, `ViabilityKernel`, and `Gfp`. -/
 @[pillar P2 obstruction, analogous_to Dao.Core.Extensions.ImpermanentBecoming.decoupledProliferationExhaustsHostAndSelf]
 theorem frozenSlowStateDriftWallVsEmbodiedCoBecoming
@@ -777,7 +788,7 @@ theorem frozenSlowStateDriftWallVsEmbodiedCoBecoming
     exact ⟨hVK, (kernelIffGfp.mp hVK)⟩
 
 /-- Concrete `0`-axiom witness on `fastCap = 1, tol = 0, floor = 1`: starting from `⟨0, 0, 0, 2⟩`,
-even the optimal fast oracle (`fun t => t % 2` or `fun _ => 1`) exhausts frozen `hostReserve` to `0` at
+the fast schedule `fun _ => 1` exhausts frozen `hostReserve` to `0` at
 `tDead = 2 + ...` refuting `ViabilityKernel`, whereas `embodiedUpdateProc 1` stays in `Gfp` forever. -/
 theorem embodiedVsFrozenWitness :
     let s₀ : EmbodiedTrackerState := ⟨0, 0, 0, 2⟩
@@ -829,7 +840,8 @@ theorem behavioralIndistinguishabilityRefutesInternalCert
   have hWall := extractorBlindspotWall extract hInv hObsEq hYes hnNo
   exact ⟨hWall.1, fun qCert => (hWall.2 qCert).2.2⟩
 
-/-- **Functional Laws Never Entail Internal Phenomenal Target Without Bridge Postulate (`functionalLawNotEntailsInternalPred`, P1 obstruction, `0` axioms):**
+/-- **Functional Laws Never Entail a Non-Universal Internal Predicate Without Bridge Postulate
+(`functionalLawNotEntailsInternalPred`, P1 obstruction, `0` axioms):**
 refines `Dao.Core.Kernel.Boundaries.ParamIndep.notEntails`: any `ParamIndep` functional law `funcLaw : Func → Internal → Prop`
 never entails a non-universal `InternalPred : Internal → Prop` and adds zero bridge strength to any
 strictly weaker premise. -/
@@ -851,8 +863,8 @@ theorem functionalLawNotEntailsInternalPred
    fun _ hImp ⟨q, hPrem, hNot⟩ => hNot (hImp q hPrem (hIndep f p q hHolds))⟩
 
 /-- Concrete model-theoretic independence witness pairing behavioral twin indeterminacy, `ParamIndep`
-non-entailment, and `Dao.Core.Kernel.Boundaries.independentNecessaryCountermodel` (proving cleanly that
-an explicit bridge postulate coupling `Func` and `Internal` restores entailment without dualism). -/
+non-entailment, and `Dao.Core.Kernel.Boundaries.independentNecessaryCountermodel` (in that
+countermodel the added law is the target predicate itself, so it entails the target trivially). -/
 theorem behavioralTwinIndepWitness :
     let extObs : Nat × Bool → Nat := Prod.fst
     let InternalPred : Nat × Bool → Prop := fun p => p.2 = true
@@ -1176,13 +1188,15 @@ def foldState {State : Type u} {Tok : Type v}
   | 0 => s₀
   | t + 1 => δ (foldState δ s₀ toks t) (toks t)
 
-/-- **Externalized Symbolic Scratchpad Lifts Fixed Depth (`externalizedScratchpadLiftsFixedDepth`, P4 construction, `0` axioms):**
+/-- **Repeating a Given Step With Its State Kept Outside
+(`externalizedScratchpadLiftsFixedDepth`):**
 1. The fixed depth-`1` DAG `oneStepXorDag` (which fails standalone for every `N ≥ 3` by
    `boundedDepthDagParityWall`) computes `seqParity x N` **exactly for ALL `N : Nat`** when run as an
    autoregressive externalized scratchpad (`scratchpadDagRun`), giving exact `Closed` & `¬ FiberSplit`.
 2. Running the `1`-hop step `fun t s => t s` as an externalized scratchpad computes `followHops table s₀ K`
    for **ALL `K : Nat`**, cleanly separating `chainGood` from `chainBad H` at `K = H + 1`.
-3. For any `(State, Tok, δ)`, `T` externalized scratchpad turns realize `foldState δ s₀ toks T`. -/
+3. For any `(State, Tok, δ)`, `scratchpadStateRun δ s₀ toks T = foldState δ s₀ toks T`. The two are
+   the same recursion under two names, so this part adds nothing. -/
 @[pillar P4 construction]
 theorem externalizedScratchpadLiftsFixedDepth :
     (∀ (x : Nat → Bool) (N : Nat),

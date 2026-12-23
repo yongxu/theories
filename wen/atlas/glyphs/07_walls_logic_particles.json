@@ -5264,7 +5264,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "输出/可观测后果（Outcome / Output）：轨迹运行后产生并接受判定的终态或返回值。",
-          "source_hint": "Dao.Alignment.Theory.StockUnitBridge.stockUnifiedConvergenceBridge"
+          "source_hint": "Dao.Alignment.Theory.StockUnitBridge.stockProjectionBridge"
         }
       ]
     },

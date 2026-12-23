@@ -21,7 +21,7 @@ reading, chooses a probe or learns a policy on its own remains open.
 See `AGENTS.md #generation`, `FUTURES.md:161`, `STOPPING.md`, `DE-30`.
 1. **Part I:** `coarseRewriteCannotEscapeCollapse`, `lumpedInterventionCannotSeparate`,
    `externalStopBitReproducesOutcome`, `externalStopBitDefeatsTraceCertification`.
-2. **Part II:** `distinctionEmergenceIff`, `failurePromotesSeparatingProbeIff`, and `#[]` witnesses
+2. **Part II:** `residueSeparatesIff`, `timelyProbePolicyOnPairIff`, and `#[]` witnesses
    `concreteUnlabelledDistinctionWitness`, `concreteTraceErasedStaysBlind`,
    `concreteRefinedDistinctionStillFailsUnderNewShift`.
 3. **Part III:** `revisionThresholdNotEntailed` (`独 ⊭` via `Boundaries.ParamIndep.notEntails`). -/
@@ -386,13 +386,13 @@ end PartOneWalls
 
 section PartTwoEmergence
 
-/-- **Separation by an available residue (`distinctionEmergenceIff`):**
+/-- **Separation by an available residue (`residueSeparatesIff`):**
 Given equal coarse readings, no disagreement about an action or its outcome is needed.
 1. Some readout `f : Q × M → R` separates `s₁` and `s₂` **iff** the unlabelled residue
    separates them (`m s₁ ≠ m s₂`).
 2. In this case the paired reading `promoteQuotient q m` strictly refines `q`.
 This is an existence result for readouts. It gives no process for learning one. -/
-theorem distinctionEmergenceIff
+theorem residueSeparatesIff
     {S : Type u} {Q : Type v} {M : Type w}
     (q : S → Q) (m : S → M)
     {s₁ s₂ : S} (hq : q s₁ = q s₂) :
@@ -421,7 +421,7 @@ When `m` has decidable equality `eqM : M → M → Bool` and `q s₁ = q s₂` w
 2. On the pair `{s₁, s₂}`, a promoted readout `clf : Q × M → Bool` matching `contOk · a` on both
    `s₁` and `s₂` exists **iff** `m s₁ ≠ m s₂`, directly witnessing `wideningRefinesSeparates`
    on `{s₁, s₂}` (using `Subtype { s : S // s = s₁ ∨ s = s₂ }`). -/
-theorem distinctionEmergenceResolvesContradictionIff
+theorem residueResolvesSplitIff
     {S : Type u} {Q : Type v} {M : Type w} {A : Type x}
     (q : S → Q) (m : S → M) (contOk : S → A → Bool)
     (eqM : M → M → Bool) (hEqM : ∀ x y, eqM x y = true ↔ x = y)
@@ -494,7 +494,7 @@ theorem distinctionEmergenceResolvesContradictionIff
       (fun _ _ hEq => promoteQuotientFactors q m hEq)
       hq hOk₁ hNotOk₂ ⟨certWide, hWideClosed, hWideExact⟩
 
-/-- **Active Probe Lift (`failurePromotesSeparatingProbeIff`):**
+/-- **Active Probe Lift (`timelyProbePolicyOnPairIff`):**
 When immediate `(q, m)` still collapses `s₁` and `s₂` (`promoteQuotient q m s₁ = promoteQuotient q m s₂`)
 and no single unprobed action satisfies `OK` on both (`∀ a, OK s₁ a → OK s₂ a → False`),
 an intervening probe `p : P` with post-probe observable `e.probeOut s = obs (step s p)` creates
@@ -502,7 +502,7 @@ a timely, affordable contingent corrective policy `π : O → A` over `{s₁, s�
 1. `e.probeSafe` holds at `s₁` and `s₂`,
 2. the probe separates them: `obs (step s₁ p) ≠ obs (step s₂ p)`, and
 3. each state admits at least one timely, affordable corrective action (`TimelyOK OK e`). -/
-theorem failurePromotesSeparatingProbeIff
+theorem timelyProbePolicyOnPairIff
     {S : Type u} {Q : Type v} {M : Type w} {P : Type y} {A : Type x} {O : Type z}
     (q : S → Q) (m : S → M) (step : S → P → S) (obs : S → O)
     (eqO : O → O → Bool) (hEqO : ∀ x y, eqO x y = true ↔ x = y)

@@ -8,14 +8,16 @@ set_option genInjectivity false
 set_option backward.match.sparseCases false
 
 /-!
-# Operational Emergence of Zero & Observation Boundaries (`Dao.Core.Number.ZeroBoundary`)
+# Zero from Given Merge and Drain Laws & Observation Boundaries (`Dao.Core.Number.ZeroBoundary`)
 
 ## Honest Scope, Assumptions & Boundaries (`DE-30`)
 
 This module gives a strictly `#[]`-axiom (`Init`-only, zero `propext`, zero `Classical.choice`,
-zero `Quot.sound`, zero `funext`) Lean 4 formalization of how zero (`0`) emerges from local
-neutral, idempotent, and drain interactions without pre-supplying a distinguished `empty` field,
-how zero shifts with observation boundaries, and how it bridges back to `Dao.Core.Number.NumberGenesis`.
+zero `Quot.sound`, zero `funext`) Lean 4 formalization of zero without a given `empty`
+field. If a merge is associative, cancellative and respects behavior, a drain terminates, stability
+is decidable, and drain-stable states are idempotent under the merge, then the drain reaches a zero.
+The module also shows how zero shifts with observation boundaries, and how it bridges back to
+`Dao.Core.Number.NumberGenesis`.
 
 - **§1 (Zero-Free Operational Signature & Decomposed Zero Qualities).**
   Defines `PreZeroSystem W I C` with `addAct`, `drainAct`, and `ask` only (no `empty` field).
@@ -28,7 +30,7 @@ how zero shifts with observation boundaries, and how it bridges back to `Dao.Cor
   Includes `boundaryZeroUniqueUpToBehEq` (`z₁ ~ merge z₁ z₂ ~ z₂`), explicitly documented as a
   basic unit uniqueness lemma rather than the origin proof.
 
-- **§2 (Operational Generation of Zero from Local Interaction).**
+- **§2 (Constructing a Zero from Given Merge and Drain Laws).**
   Under `MergeCongruent`, associativity (mod `PreBehEq`), and left/right cancellation (mod
   `PreBehEq`):
   - `neutralOfCancellativeIdempotent`: any idempotent `e ⋆ e ~ e` is globally two-sided neutral;
@@ -74,7 +76,7 @@ how zero shifts with observation boundaries, and how it bridges back to `Dao.Cor
 
 **Zero `Nat` / `List` / `Fin` discipline (handwritten code vs compiler-generated):** All handwritten
 definitions, propositions, and proof implementations in this module avoid `Nat`, `List`, and `Fin`
-(transitive imports `Observation`, `Persistence`, and `NumberGenesis` §5 contain them in unrelated
+(transitive imports `Observation`, `Fixpoint`, and `NumberGenesis` §5 contain them in unrelated
 sections). Note honestly that `genSizeOf` / `genSizeOfSpec` remain at Lean `v4.30.0-rc2` defaults
 (`true`), so compiler-generated `Nat`-valued `SizeOf` declarations exist for data inductives in
 this module; `collectAxioms` does not exclude those.
@@ -130,7 +132,7 @@ def syncPreStep {W : Type u} {I : Type v} {C : Type w}
     (P : PreZeroSystem W I C) (p q : W × W) : Prop :=
   ∃ op : UnitOp I, q = (P.applyOp op p.1, P.applyOp op p.2)
 
-/-- Zero-`List` coinductive behavioral equivalence via `Persistence.BestSound`. -/
+/-- Zero-`List` coinductive behavioral equivalence via `Fixpoint.BestSound`. -/
 def PreBehEq {W : Type u} {I : Type v} {C : Type w}
     (P : PreZeroSystem W I C) (x y : W) : Prop :=
   BestSound (syncPreStep P) (fun p => ContextEq P.ask p.1 p.2) (x, y)

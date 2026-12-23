@@ -15,11 +15,13 @@ set_option genInjectivity false
 set_option backward.match.sparseCases false
 
 /-!
-# Online Distinction Genesis, Symmetry Bounds & `Q14 v2` Protocol (`Dao.Alignment.Theory.OnlineDistinctionGenesis`)
+# Limits before probing, and finding the active port with given probes
+
+(`Dao.Alignment.Theory.OnlineDistinctionGenesis`)
 
 Extends `DistinctionGenesis`, `SymmetryComposition`, `AcquiredReading`, and `MisspecifiedInquiry`
-with finite/algebraic identifiability walls, margin dichotomies, contrastive elimination over
-given ports, and exact missing-observation bounds:
+with finite/algebraic identifiability walls, two reserve ranges after a first error, contrastive
+elimination over given ports, and exact missing-observation bounds:
 
 1. **§1 Single-Episode Identifiability Wall & Twin-World Pre-Probe Exact `1/2` Ceiling:**
    `lookupRule`, `singleEpisodeRuleReproducesFiniteRun`, `singleEpisodeUnseenDisagreement`,
@@ -28,10 +30,11 @@ given ports, and exact missing-observation bounds:
    `countSlotHits`, `symPermutedFixedSlotHitsAtMostOne`, and `twoPortFixedSlotLinksSymmetry`
    (linking the 2-port case to `SymmetryComposition.pairLocalBlindToRelativeSymmetry` and
    `SymmetryComposition.boolXorGroup`).
-3. **§3 Survivable First-Error Margin Dichotomy:**
+3. **§3 First error: loss when `r ≤ cErr`, recovery when `cErr + cProbe < r` (the range
+   between is not covered):**
    `reserveGatedStep`, `reserveGatedProcess`, `genesisZeroReserveAbsorbing` (plus raw
    `DistinctionGenesis.genesisStep` witness `rawGenesisStepMarkedKeepZero`), and
-   `survivableFirstErrorDichotomy` on `SurvivableState` / `survivableProcess`.
+   `firstErrorTwoReserveRanges` on `SurvivableState` / `survivableProcess`.
 4. **§4 Contrastive Elimination over Given Ports with Given Basis Probes:**
    `symVecGet`, `PortWorld`, `blindInitPolicy`, `basisVec`, `contrastiveDiffPorts`,
    `portReadingTable` (using `AcquiredReading.Table`, `AcquiredReading.receive`,
@@ -39,9 +42,10 @@ given ports, and exact missing-observation bounds:
    in `≤ n + 1` steps and scoring `n + 1` out of `n + 1` on episode 2+), and
    `openWorldShiftRefutesContrastiveSynthesis` (`DE-30` boundary instantiating both
    `MisspecifiedInquiry.disagreementFiberSplit` and `MisspecifiedInquiry.consensusNecessary`).
-5. **§5 `Q14 v2` Four-Stage Protocol & Exact Missing-Observation Bounds:**
+5. **§5 Uninformative feedback and exact missing-observation bounds:**
    `decoyFeedbackPreservesTwinBlindness`, `missingCompletionBoundsExact`,
-   `missingGapLowerUpperExact`, and flagship `q14OnlineGenesisSynthesis` (linking §§1–5 plus
+   `missingGapLowerUpperExact`, and `onlineProbeBoundsTogether`
+   (a conjunction of results from §§1–5 and
    `DistinctionGenesis.revisionThresholdNotEntailed`, `独 ⊭`).
 
 **Honest scope & compiler caveat (`DE-30`):**
@@ -402,7 +406,7 @@ theorem twoPortFixedSlotLinksSymmetry (slot : Fin 2) :
 
 end SymmetryUpperBound
 
-/-! ## §3 Survivable First-Error Margin Dichotomy (extending `DistinctionGenesis.genesisStep`) -/
+/-! ## §3 First error: loss or recovery by reserve (extending `DistinctionGenesis.genesisStep`) -/
 
 section MarginDichotomy
 
@@ -503,14 +507,15 @@ def survivableRecover (s : SurvivableState) : Prop := 0 < s.reserve ∧ s.recove
 def survivableAdaptedPolicy (s : SurvivableState) : SurvivableAct :=
   if s.probed then .adaptedAct else .probe
 
-/-- **Survivable First-Error Margin Dichotomy (`survivableFirstErrorDichotomy`):**
+/-- **First Error, Two Reserve Ranges (`firstErrorTwoReserveRanges`):**
 starting from `s₀ := ⟨r, false, false⟩` and taking an initial blind error `.blindAct` to reach `s₁`:
 1. **Cliff regime (`r ≤ cErr`):** `s₁.reserve = 0` (`¬ 0 < s₁.reserve`), and NO subsequent action
-   sequence can ever restore `0 < reserve` (irreversible absorbing cliff).
+   sequence can ever restore `0 < reserve` (`survivableStep` freezes at reserve `0` by definition).
 2. **Survivable regime (`cErr + cProbe < r`):** the learner survives the blind first error
    (`0 < r - cErr`), can afford a subsequent probe (`0 < r - cErr - cProbe`), and the closed-loop
-   policy `survivableAdaptedPolicy` establishes BOTH `ViabilityKernel` and `OpenFuture` at `s₁`. -/
-theorem survivableFirstErrorDichotomy (r cErr cProbe gRec : Nat) :
+   policy `survivableAdaptedPolicy` establishes BOTH `ViabilityKernel` and `OpenFuture` at `s₁`.
+Nothing is stated for the range `cErr < r ≤ cErr + cProbe`, so this is not a full dichotomy. -/
+theorem firstErrorTwoReserveRanges (r cErr cProbe gRec : Nat) :
     let s₀ : SurvivableState := ⟨r, false, false⟩
     let s₁ : SurvivableState := survivableStep cErr cProbe gRec s₀ .blindAct
     (r ≤ cErr →
@@ -1012,7 +1017,7 @@ theorem openWorldShiftRefutesContrastiveSynthesis (n : Nat) :
 
 end ContrastiveAcquisition
 
-/-! ## §5 `Q14 v2` Four-Stage Protocol & Exact Missing-Observation Bounds -/
+/-! ## §5 Uninformative feedback and exact missing-observation bounds -/
 
 section Q14ProtocolAndBounds
 
@@ -1114,8 +1119,9 @@ theorem missingGapLowerUpperExact (sA fA mA sB fB mB : Nat) :
   · dsimp only [gapNum, high]
     rw [Nat.add_zero]
 
-/-- **Flagship `Q14 v2` Online Distinction Genesis Synthesis (`q14OnlineGenesisSynthesis`):**
-unifies all five structural pillars plus `DistinctionGenesis.revisionThresholdNotEntailed` (`独 ⊭`):
+/-- **Separate bounds stated together (`onlineProbeBoundsTogether`):**
+joins results of §§1–5 and `DistinctionGenesis.revisionThresholdNotEntailed` (`独 ⊭`). The ports
+and probes are given, and no new distinction is formed:
 1. Twin-world pre-probe exact `1/2` ceiling (`1` out of `2`);
 2. Symmetry-permuted fixed-slot exact `1` out of `n + 1` ceiling;
 3. Irreversible zero-reserve absorbing cliff (`genesisZeroReserveAbsorbing`);
@@ -1124,7 +1130,7 @@ unifies all five structural pillars plus `DistinctionGenesis.revisionThresholdNo
    its open-world `DE-30` boundary (`openWorldShiftRefutesContrastiveSynthesis`);
 5. Decoy-feedback blindness, exact missing-observation completion bounds, and `独 ⊭` value boundary
    (`revisionThresholdNotEntailed`). -/
-theorem q14OnlineGenesisSynthesis
+theorem onlineProbeBoundsTogether
     {W : Type u} {Prompt : Type v} {Reply : Type w}
     (n : Nat) (hn : 1 ≤ n) (c s f m : Nat)
     (prompt : W → Prompt) (reply : W → Reply) (label : W → Bool)

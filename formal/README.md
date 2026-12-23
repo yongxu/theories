@@ -4,6 +4,8 @@
 
 For example, take a pool whose gauge reads steady, waning or empty, with the guard "not dry". From one waning state the pool can only refill; from another it can drain. In the first it lasts, but the gauge cannot tell you so ([LosableUnit](Dao/Core/Models/LosableUnit.lean)).
 
+**What is given.** The process, the window, the guard and the actions are put in by hand. The centre says what follows from them. It does not say how a way of seeing, a thing to keep, or a way to act came to be, and that question is largely open here. Three files take a small step towards it, each from premises of its own: [SignalOrigin](Dao/Core/Communication/SignalOrigin.lean), [TrayLearning](Dao/Alignment/Theory/TrayLearning.lean) and [SymmetrySplitting](Dao/Learning/Neural/SymmetrySplitting.lean).
+
 [Mathematical guide](../docs/KERNEL.md) ([中文](../docs/KERNEL.zh.md)) · [Using the proofs](../docs/SDK.md) · [Every module and its main theorem](INDEX.md) · [Alignment claims](../docs/LOOP.md) · [Empirical record](../empirical/TESTS.md)
 
 ## The centre
@@ -46,7 +48,7 @@ A rank may import the ones above it and never the ones below. Alignment reaches 
 |---|---|---|
 | 0 · [Core](Dao/Core.lean) | What follows from steps, readings and guards alone? Start with the centre above | none, except in `Dao.Core.Meta`, which only defines attributes and which no other Core declaration may use |
 | 1 · [Analysis](Dao/Analysis.lean) | How much is lost, with what probability, at what cost? Start with [Divergences](Dao/Analysis/Probability/Divergences.lean) or [belief synthesis](Dao/Analysis/Decision/BeliefSynthesis.lean) | standard, through Mathlib |
-| 2 · [Learning](Dao/Learning.lean) | How does a distinction form, and where does a representation fail? Start with [relational genesis](Dao/Learning/Discrete/RelationalGenesis.lean) or [compression](Dao/Learning/Neural/CompressionAndGrokking.lean) | none in `Discrete`, standard in `Neural` |
+| 2 · [Learning](Dao/Learning.lean) | What can a given representation or learning rule do, and where does it fail? Start with [how identical units come apart](Dao/Learning/Neural/SymmetrySplitting.lean) or [compression](Dao/Learning/Neural/CompressionAndGrokking.lean) | none in `Discrete`, standard in `Neural` |
 | 3 · [Alignment](Dao/Alignment.lean) | Who can still act, and what must a successor know? Start with [voting](Dao/Alignment/Governance/VoteHandoff.lean) or [generational handoff](Dao/Alignment/Theory/GenerationalHandoff.lean) | none in `Theory`, `Governance`, `Runtime` and `Evidence`; standard in `Quantitative` and `Bridges` |
 
 "Standard" means at most `propext`, `Classical.choice` and `Quot.sound`. [`Dao.Test.Axioms`](Dao/Test/Axioms.lean) checks the axioms of every declaration outside `Dao.Test` and `Dao.Tools`. [The index](INDEX.md) gives the exact standing of each module, including what an independent kernel has checked. There Alignment is called Systemic, *spine* marks what other results build on, and *extension* marks the rest.
@@ -59,11 +61,13 @@ A rank may import the ones above it and never the ones below. Alignment reaches 
 | | [`sameIffBestSound`](Dao/Core/Kernel/Continuation.lean) | "No later question separates these two states" is again the operator, applied to pairs of states |
 | **Composition** | [`ziComposeEmergesMacroZi`](Dao/Core/Structure/CoupledWeb.lean) | Premises under which units with a reserve form a larger one: among them, that they agree as a whole, that supply covers their draw, and that the joint reading settles its own next reading. It shows that the larger unit keeps its reserve at every step it takes, not that it can always take one |
 | | [`cycleGluesIffHolonomyFixpoint`](Dao/Core/Structure/GluingObstruction.lean) | Around a loop where each step fixes the next value, local agreement extends to the whole exactly when some value returns to itself and stays allowed all the way round |
-| **Revision** | [`openRevisionPreservesContestability`](Dao/Core/Structure/OpenRevision.lean) | Premises under which a revision keeps earlier distinctions, answerable questions, definitions and viability |
+| **Revision** | [`openRevisionPreserves`](Dao/Core/Structure/OpenRevision.lean) | Premises under which a revision keeps earlier distinctions, answerable questions, definitions and viability |
+| | [`keptAfterExtension`](Dao/Core/Structure/ChoiceAfterExtension.lean) | After a system is extended, the present reading is still enough to choose safely where it was before, if the guard still holds where it held, old situations are still told apart and no new one reads like them. Without the second condition the choice can be lost though the old situation and its look-alike could each be kept by someone who saw which it was (`lookalikeTakesTheChoice`) |
 | | [`gapUnsaid`](Dao/Core/Kernel/Openness.lean) | If answers can always be changed, a vocabulary whose questions range over itself leaves some reading unsaid |
 | **Boundaries** | [`splitPassesBad`](Dao/Core/Kernel/FiniteLog.lean) | If a safe and an unsafe future share the same record so far, an alarm that never sounds falsely stays silent on the unsafe one |
 | | [`ParamIndep.notEntailsDep`](Dao/Core/Kernel/Boundaries.lean) | If a law holds and does not depend on values, it cannot imply a goal that fails under other values at the same dynamics |
 | **Applications** | [`sameAfterMail`](Dao/Alignment/Governance/VoteHandoff.lean) | What is enough to tell a successor before more votes arrive: the tally, and which of the later senders have voted |
+| | [`reportEnoughIff`](Dao/Alignment/Theory/SuccessorReading.lean) | In a handoff model whose parameters satisfy `FollowableHarmony`, for a successor who sees only the present reading: the public report is enough to choose safely before the first handoff, by going on operating, and at no state after it. A reading is always enough exactly when it shows whether a revision is due (`enoughEverywhereIff`) |
 | | [`causalVoluntaryReleaseIff`](Dao/Alignment/Theory/VoluntaryRelease.lean) | In a two-regime model, exactly when noticing late still leaves enough reserve to let go |
 
 [Using the proofs](../docs/SDK.md#guarantees) has a longer table with the exact conditions.

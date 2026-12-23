@@ -66,7 +66,7 @@
    - **（M2 反事实压栈与卫生律）** `enterRehearsal` 压入 `RehearsalFrame`，`rollbackRehearsal` 弹栈恢复状态并保存宿主的 `ViableBasin`；同时 `linRollbackPreservesViabilityAndForkHygiene` 强制执行跨四壁的 `forkJoinLedger` 单调上升——**假言分支触及的 `闻` 或 `愿` 污染在退栈后绝不能洗白成纯 `理`（`IsCleanS1Ledger`）**。
    - **（M3 临时透镜 vs 永久移境）** `linTemporaryLensVsPermanentShift` 精确区分两类作用域边界：`enterTemporaryLens`（`以`）在 `exitTemporaryLens` 后完整恢复外层 `activeHorizon` 与 `S2` `LueGuard` 的 `intact = true`；而 `shiftWorldHorizon`（`移境`）永久将跨出旧视域的 `LueGuard` 标为 `intact = false`（不压回退栈）。
    - **（M4 歧义溢出失败关闭）** `AmbiguityPool` 的 `ambBind` 在候选分支超出容量 `cap` 时吸收为 `.ambiguityOverflow`，`adjudicateAmbiguity` 失败关闭至 `.openLocus`（`缺`），永不误放行 `.allow`（`ambiguityOverflowAbsorbingAndSound`）。
-   - **（M5 `名` 凝结）** `StructMingCondensation` 把无环秩（`depRank < rank`）的稳定 `DynamicXiang` 双向同构（`CarrierBijection`）压缩为紧凑内部句柄 `Code`（`structMingTracksMacroXiang`），而 `CalibratedMingCondensation` 在视域漂移时只重开 `S2` 缺口、对 `S1` 零冲击（`calibratedMingShiftReopensOpenLocusZeroS1Impact`）。
+   - **（M5 `名` 凝结）** `StructMingCondensation` 把无环秩（`depRank < rank`）的稳定 `DynamicXiang` 双向同构（`CarrierBijection`）压缩为紧凑内部句柄 `Code`（`structMingTracksMacroXiang`），而 `CalibratedMingCondensation` 在视域漂移时，若视域内外两个状态编码相同，则可靠的判定在该编码上不能给 `allow`（`calibratedShiftBlocksAllow`；其中 `S1` 与 `S2` 两份数据互不相干，没有检验漂移对 `S1` 的影响）。
 
 3. **多片图册与层论粘合（[`ScaleUnit.lean`](../../../formal/Dao/Core/Structure/CoupledWeb.lean) §3、[`CoproductAndCovering.lean`](../../../formal/Dao/Core/Structure/CoveringAndGluing.lean) §2）：**
    - `HorizonAtlas` / `CoverSite` 定义了片 `Patch`、点/命题 `Claim/Point`、覆盖关系 `covers` 及局部容许性 `admissible / localValid`。

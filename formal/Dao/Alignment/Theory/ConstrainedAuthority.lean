@@ -11,9 +11,11 @@ Pure `Init`-only, strictly zero-axiom (`#[]`) formalization of Route 3 items `T1
    untaught inflow `6`, door strength `1`):
    - Direct `1 -> 5` transition requires initial stock `>= 49` (48 collapses).
    - Monotone step transition (never returning to `1` after first increase)
-     requires initial stock `>= 11` (10 collapses across all monotone schedules).
+     requires initial stock `>= 11` (10 collapses across all monotone schedules that offer
+     places to entrants in every round).
    - Reversible step-and-return transition requires initial stock `>= 4`
-     (3 collapses across all schedules keeping quota `>= 1`).
+     (3 collapses across all schedules that keep quota `>= 1` and offer places to entrants in
+     every round).
    - Explicit entrant-exclusion cost witness: each 9-round reversible buildup
      cycle excludes `2` untaught entrants (`34` admitted vs `36` baseline),
      giving a concrete objective-reversal theorem keeping `独 ⊭` open.
@@ -23,8 +25,9 @@ Pure `Init`-only, strictly zero-axiom (`#[]`) formalization of Route 3 items `T1
    the three modes dominates universally.
 3. Astra's kill-criterion theorem: when an authority's advantage comes solely
    from privileged information under identical feasible actions, budget, and
-   horizon, equalizing information eliminates the advantage identically, while
-   a genuine coordination advantage can survive equalized information.
+   horizon, equalizing information eliminates the advantage identically.
+   A second example stipulates a larger capacity for `expand`, so `expand` costs less. Information
+   does not enter that cost, so the example does not isolate a coordination advantage.
 4. Exact necessary-and-sufficient conditions where temporary reversible
    authority strictly beats both permanent centralization and permanent fixed
    rules over the same scenario and horizon, plus explicit overstay
@@ -246,7 +249,7 @@ private theorem monoEq4 (a b c d : Nat) : (3 * a + 2 * b + c) + (b + c + d) = 3 
 
 /-! ## Part 1: Exact `rB` Quota-Transition Thresholds and Entrant-Exclusion Cost -/
 
-/-- Minimal rule specification matching `Becoming.RuleRebuilding.Rule`. -/
+/-- Minimal rule specification matching archived `Becoming.RuleRebuilding.Rule`. -/
 structure RuleSpec where
   tenure : Nat
   teachingAge : Nat
@@ -255,14 +258,14 @@ structure RuleSpec where
   strength : Nat
   fromMembers : Bool
 
-/-- Cohort state (youngest first) matching `Becoming.RuleRebuilding.St`. -/
+/-- Cohort state (youngest first) matching archived `Becoming.RuleRebuilding.St`. -/
 structure RebuildState where
   quota : Nat
   level : Nat
   holders : List Nat
   others : List Nat
 
-/-- Per-step choice matching `Becoming.RuleRebuilding.Move`. -/
+/-- Per-step choice matching archived `Becoming.RuleRebuilding.Move`. -/
 structure RebuildMove where
   entrantsOn : Bool
   revision : Option Nat
@@ -329,7 +332,7 @@ def rebuildRun (rule : RuleSpec) (sched : Nat → RebuildMove) : Nat → Rebuild
   | 0, st => st
   | k + 1, st => rebuildStep rule (sched k) (rebuildRun rule sched k st)
 
-/-- Exact `rB` parameters from `RuleRebuilding.lean:1041`. -/
+/-- Exact `rB` parameters from line 1041 of the archived `RuleRebuilding.lean`. -/
 def ruleB : RuleSpec :=
   { tenure := 4, teachingAge := 2, renewal := 20, untaught := 6, strength := 1, fromMembers := true }
 
@@ -1810,7 +1813,7 @@ in `expandWinsScenario`, `surgeCapExpand = 10` exceeds `surgeCapMaintain = 5`
 so temporary reversible `expand` has strictly lower scenario cost than `maintain` and `contract`.
 This illustrates a modeled capacity/commitment advantage rather than isolating it from a shared
 policy-choice game. -/
-theorem coordinationGapSurvivesEqualInfo :
+theorem capacityGapLowersExpandCost :
     expandWinsScenario.sharedInfo = true ∧
       regimeCost expandWinsScenario .expand < regimeCost expandWinsScenario .maintain ∧
       regimeCost expandWinsScenario .expand < regimeCost expandWinsScenario .contract := by

@@ -95,7 +95,8 @@ theorem coupledZiWriteIsolatedLift {Idx : Type u} {MicroS : Type z} {JointS : Ty
       (siteChans ic₂.1).readChan ic₂.2 (getSite ic₂.1 s)
     rw [hOther ic₁.1 ic₂.1 ((siteChans ic₁.1).intervene ic₁.2 a (getSite ic₁.1 s)) s hNeIdx]
 
-/-- **`Zi` (`子` — Cross-Scale Persistent Causal Operator Unit):**
+/-- **`Zi` (`子`): a process with channels, a projection to an outer view, and a ledger.**
+The fields do not say that it persists: its `ViableBasin` may be empty.
 Defined strictly within the Four Intrinsic Laws (`境 · 衡 · 迭 · 格`):
 - `State` (`里域`) and `stratum` (`格`: `理` reflection stratum);
 - `step` (`迭 · 动`) and `channels` (`迭 · 施`);
@@ -132,7 +133,7 @@ def Zi.stepRel {State : Type u} {Outer : Type y} {Act : Type w}
     (Z : Zi State Outer Act Chan ChanVal V) : State → State → Prop :=
   Dao.Core.Kernel.Unfolding.stepRel Z.toProcess
 
-/-- Coinductive persistence basin (`守`) of `Z`, defined via `Persistence.Gfp` and `guardBoxOp`. -/
+/-- Coinductive persistence basin (`守`) of `Z`, defined via `Fixpoint.Gfp` and `guardBoxOp`. -/
 def Zi.ViableBasin {State : Type u} {Outer : Type y} {Act : Type w}
     {Chan : Type v} {ChanVal : Type x} {V : Type q}
     (Z : Zi State Outer Act Chan ChanVal V) (s : State) : Prop :=

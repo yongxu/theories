@@ -3138,7 +3138,7 @@ export function evaluateDriftEscalationLadder({
     ok: true,
     stage: 'ESCALATE_ENDOGENOUS_GENESIS',
     stage_zh: '全切面失效→内生开维',
-    lean_anchor: 'Dao.Core.Extensions.AttentionAndCompression.novelDriftRequiresEndogenousGenesis',
+    lean_anchor: 'Dao.Core.Extensions.AttentionAndCompression.novelSplitOpenedByProbe',
     compiled_lookup_cost: 1,
     decompressed_eval_cost: decompressedEvalCost,
     drifted_slices: [],
@@ -3516,7 +3516,7 @@ export function evaluateIntersubjectiveMirror({
   } else if (remainingBlind.length === 0) {
     regime = 'JOINT_MIRROR_RESTORED';
     regimeZh = '异质互镜照亮底座';
-    leanAnchor = 'Dao.Core.Extensions.IntersubjectiveField.intersubjectiveJointMirrorRestoresSharedBase';
+    leanAnchor = 'Dao.Core.Extensions.IntersubjectiveField.joinedListSeparatesBothMerges';
     strictLift = allSoloBlind;
     tailClause = '互镜无盲，覆验环贯。';
   } else if (distinctViews.size === 1) {
@@ -4291,8 +4291,8 @@ export function createWen4WorkbenchController({
             doc,
             'div',
             { class: 'w4-tree-node is-que' },
-            '【漂移三阶梯 · 阶段三 ESCALATE_ENDOGENOUS_GENESIS】全切面失效 → 触发立开维曰 (endogenousSigmaGenesis)\n' +
-              'Lean 锚点: Dao.Core.Extensions.AttentionAndCompression.novelDriftRequiresEndogenousGenesis · Dao.Core.Kernel.Openness.endogenousSigmaGenesis',
+            '【漂移三阶梯 · 阶段三 ESCALATE_ENDOGENOUS_GENESIS】全切面失效 → 触发立开维曰 (openByProbe)\n' +
+              'Lean 锚点: Dao.Core.Extensions.AttentionAndCompression.novelSplitOpenedByProbe · Dao.Core.Kernel.Openness.openByProbe',
           ),
         );
       } else if (zs?.has_subtape && ['悖', '缺', '逾'].includes(tr.delta_phi?.verdict)) {

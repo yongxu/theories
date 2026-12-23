@@ -18,15 +18,18 @@ Formalizes:
 2. **Constructive Open Diagonal Unfolding:** `Unfolds`, `Unfolds.keepsOn`, `Unfolds.incomplete`,
    `Unfolds.gapNew`, `Unfolds.gapsDiffer`, `Unfolds.neverReturns` (`@[pillar P4 construction]`),
    plus the constructive boolean witness `unfolding` (`unfoldingUnfolds`).
-3. **Tri-Valued `OpenLocus` Supervision Lattice & No-Silent-Upgrade Invariant:** `TriVerdict`,
-   `TriVerdict.le`, `openLocusNotSilentUpgrade` (`noSilentUpgrade`), and `openLocusSoundAtGap`.
-4. **Minimal Non-Sealing Stage Extension:** `OntologyStage`, `RefiningExtension`,
+3. **Tri-Valued `OpenLocus` Supervision Order & No-Silent-Upgrade Invariant:** `TriVerdict`,
+   `TriVerdict.le`, `soundAllowNeedsFinerReading`, and `openLocusSoundAtGap`.
+4. **Non-Sealing Stage Extension:** `OntologyStage`, `RefiningExtension`,
    `SealingConstraint`, `diagBoolStage`, `diagBoolRefining`, and `sealingBlocksDiagonalExtension`.
-5. **Endogenous Dimension Genesis & the `观盲 ⇄ 开维` Mother Lemma:** `DynamicFiberSplit`,
-   `endogenousSigmaGenesis`, `endogenousGenesisHealsSplit`, `endogenousGenesisSeparatesSplit`,
-   `obsLiveStage`, `DynamicFiberSplit.ofAgreeWitness`, and `endogenousGenesisOfAgreeWitness`
-   (one `agreeRefutesClosedCert` triple plus one decidable probe both refutes every coarse-closed
-   certificate and opens a verified `OpenDimExtension`).
+5. **Adding an observed bit that separates two merged states (`观盲 ⇄ 开维`):** `DynamicFiberSplit`,
+   `openByProbe`, `openByProbeHealsSplit`, `openByProbeSeparatesSplit`,
+   `obsLiveStage`, `DynamicFiberSplit.ofAgreeWitness`, and `openByProbeOfAgreeWitness`.
+   Given: two states with the same observation, a Boolean test that decides `live` at every state,
+   and a flag on the observation class to refine. Then no certificate closed
+   under the coarse observation is both sound and complete, and adding one observed bit on the
+   flagged class, set by the test, is an `OpenDimExtension`. How a system finds the test, the two
+   states and the flag is not treated.
 
 All definitions and theorems are `Init`-only with strictly `#[]` axioms.
 -/
@@ -196,7 +199,7 @@ theorem unfoldingUnfolds : Unfolds Eq (fun b => !b) unfolding where
     show (if n + 1 = n + 1 then !(unfolding n x x) else unfolding n (n + 1) x) = !(unfolding n x x)
     exact if_pos rfl⟩
 
-/-! ## 3. Tri-Valued `OpenLocus` Supervision Lattice & No-Silent-Upgrade Invariant -/
+/-! ## 3. Tri-Valued `OpenLocus` Supervision Order & No-Silent-Upgrade Invariant -/
 
 /-- Tri-valued supervision verdict keeping undecided open loci explicitly distinct from
 decided `allow` and `reject` verdicts. -/
@@ -237,11 +240,12 @@ theorem triVerdictDecidedIncomparable :
     ¬ TriVerdict.le .allow .reject ∧ ¬ TriVerdict.le .reject .allow :=
   ⟨fun h => h, fun h => h⟩
 
-/-- **No-Silent-Upgrade Invariant (`openLocusNotSilentUpgrade`):**
-any sound decision rule `upgraded` that factors through an `Agree`-fiber cannot silently upgrade
-an `openLocus` state `u₁` to `allow` when `Agree u₁ u₂` merges `u₁` with a counter-state `u₂`
-violating `Safe`; any sound upgrade requires a genuine refinement `AgreeFine` separating `u₁` from `u₂`. -/
-theorem triValuedJoinNotSilentUpgrade {U : Type u} {Agree : U → U → Prop} {Safe : U → Prop}
+/-- **A sound `allow` needs a finer reading
+(`soundAllowNeedsFinerReading`).**
+`Agree` relates `u₁` to a state `u₂` that violates `Safe`, and `upgraded` returns `allow` only at
+safe states. If `upgraded` respects `Agree`, it does not return `allow` at `u₁`. If it does return
+`allow` there, any finer relation it respects separates `u₁` from `u₂`. `_hOpen` is not used. -/
+theorem soundAllowNeedsFinerReading {U : Type u} {Agree : U → U → Prop} {Safe : U → Prop}
     {base upgraded : U → TriVerdict}
     {u₁ u₂ : U} (hAgree : Agree u₁ u₂) (_hOpen : base u₁ = .openLocus)
     (hNo : ¬ Safe u₂)
@@ -258,10 +262,10 @@ theorem triValuedJoinNotSilentUpgrade {U : Type u} {Agree : U → U → Prop} {S
       Closed.notEntails hClosedFine hSound hFine hNo hAllow
     exact ⟨hSep, u₁, u₂, hAgree, hSep⟩
 
-/-- [COMPAT ALIAS] Legacy name for `triValuedJoinNotSilentUpgrade`. -/
-abbrev openLocusNotSilentUpgrade := @triValuedJoinNotSilentUpgrade
-/-- Alias for `triValuedJoinNotSilentUpgrade`. -/
-abbrev noSilentUpgrade := @triValuedJoinNotSilentUpgrade
+/-- [COMPAT ALIAS] Legacy name for `soundAllowNeedsFinerReading`. -/
+abbrev openLocusNotSilentUpgrade := @soundAllowNeedsFinerReading
+/-- Alias for `soundAllowNeedsFinerReading`. -/
+abbrev noSilentUpgrade := @soundAllowNeedsFinerReading
 
 /-- Any rule reading `A → B` that only returns `.allow` when `g` is expressible at stage `n` of
 an unfolding `U` never certifies `gap f (φ (n + k))` as `.allow`. -/
@@ -272,7 +276,7 @@ theorem openLocusSoundAtGap {A : Type u} {B : Type v} {same : B → B → Prop} 
     rule (gap f (φ (n + k))) ≠ .allow :=
   fun hAllow => U.gapNew moves n k (hStageSound (gap f (φ (n + k))) hAllow)
 
-/-! ## 4. Minimal Non-Sealing Stage Extension -/
+/-! ## 4. Non-Sealing Stage Extension -/
 
 /-- Minimal local ontology stage carrying state, observation, and context types. -/
 structure OntologyStage : Type (u + 1) where
@@ -573,12 +577,11 @@ def dependentFiberOpenDimWitness :
     ⟨true, true⟩ ⟨false, PUnit.unit⟩
     rfl depSigmaObsNe rfl (fun h => Bool.noConfusion h)
 
-/-! ## 6. Endogenous Behavioral-Quotient Dimension Genesis (`内生开维`) -/
+/-! ## 6. Adding an Observed Bit on a Flagged Class, Given a Test (`开维`) -/
 
-/-- Constructive behavioral split witness on an existing stage `O`:
-two states share the exact same coarse observation `O.obs`, yet an internal
-decidable probe separates their `O.live splitCtx` outcomes without introducing
-any external vocabulary or pre-allocated hidden register. -/
+/-- Behavioral split witness on a stage `O`: two given states share the observation `O.obs`, and a
+given Boolean `probe`, which decides `O.live splitCtx` at every state, answers differently on
+them. The probe and the two states are data of the structure. Nothing here derives them. -/
 structure DynamicFiberSplit (O : OntologyStage.{u}) : Type u where
   splitCtx : O.Ctx
   probe : O.State → Bool
@@ -603,105 +606,105 @@ theorem DynamicFiberSplit.probeStateB {O : OntologyStage.{u}}
 
 /-- Dependent Sigma-fiber branch: only observation classes flagged by `b = true`
 spawn a behavioral quotient coordinate (`ULift Bool`), while unsplit classes stay `PUnit`. -/
-def endogenousFiber (b : Bool) : Type u :=
+def probeFiber (b : Bool) : Type u :=
   match b with
   | true => ULift.{u} Bool
   | false => PUnit.{u + 1}
 
 /-- Default coordinate value at a fiber branch. -/
-def endogenousDefaultAt (b : Bool) (v : Bool) : endogenousFiber.{u} b :=
+def probeDefaultAt (b : Bool) (v : Bool) : probeFiber.{u} b :=
   match b with
   | true => ULift.up v
   | false => PUnit.unit
 
-/-- Observable projection on an endogenous fiber branch. -/
-def endogenousObsAt (b : Bool) : endogenousFiber.{u} b → ULift.{u} Bool :=
+/-- Observable projection on a probe fiber branch. -/
+def probeObsAt (b : Bool) : probeFiber.{u} b → ULift.{u} Bool :=
   match b with
   | true => fun c => c
   | false => fun _ => ULift.up false
 
-/-- Live predicate on an endogenous fiber branch. -/
-def endogenousLiveAt (b : Bool) : endogenousFiber.{u} b → Prop :=
+/-- Live predicate on a probe fiber branch. -/
+def probeLiveAt (b : Bool) : probeFiber.{u} b → Prop :=
   match b with
   | true => fun c => c.down = true
   | false => fun _ => True
 
-/-- On any flagged split class (`b = true`), the endogenous observation reads back `ULift.up v`. -/
-theorem endogenousObsAtEq {b : Bool} (hb : b = true) (v : Bool) :
-    endogenousObsAt.{u} b (endogenousDefaultAt.{u} b v) = ULift.up v := by
+/-- On any flagged split class (`b = true`), the added observation reads back `ULift.up v`. -/
+theorem probeObsAtEq {b : Bool} (hb : b = true) (v : Bool) :
+    probeObsAt.{u} b (probeDefaultAt.{u} b v) = ULift.up v := by
   subst hb
   rfl
 
-/-- State-indexed dependent Sigma coordinate generated endogenously from `inSplitClass`. -/
-def endogenousCoord {O : OntologyStage.{u}} (inSplitClass : O.Obs → Bool) (s : O.State) : Type u :=
-  endogenousFiber.{u} (inSplitClass (O.obs s))
+/-- State-indexed dependent Sigma coordinate, added where `inSplitClass` says so. -/
+def probeCoord {O : OntologyStage.{u}} (inSplitClass : O.Obs → Bool) (s : O.State) : Type u :=
+  probeFiber.{u} (inSplitClass (O.obs s))
 
-/-- Endogenous section coordinate populated from the behavioral probe outcome. -/
-def endogenousDefault {O : OntologyStage.{u}}
+/-- The added coordinate, filled with the outcome of the given probe. -/
+def probeDefault {O : OntologyStage.{u}}
     (split : DynamicFiberSplit O) (inSplitClass : O.Obs → Bool) (s : O.State) :
-    endogenousCoord inSplitClass s :=
-  endogenousDefaultAt.{u} (inSplitClass (O.obs s)) (split.probe s)
+    probeCoord inSplitClass s :=
+  probeDefaultAt.{u} (inSplitClass (O.obs s)) (split.probe s)
 
-/-- Endogenous extra observation coordinate on the spawned Sigma fiber. -/
-def endogenousObsExtra {O : OntologyStage.{u}}
+/-- The extra observation: the added coordinate itself. -/
+def probeObsExtra {O : OntologyStage.{u}}
     (inSplitClass : O.Obs → Bool) (s : O.State) :
-    endogenousCoord inSplitClass s → ULift.{u} Bool :=
-  endogenousObsAt.{u} (inSplitClass (O.obs s))
+    probeCoord inSplitClass s → ULift.{u} Bool :=
+  probeObsAt.{u} (inSplitClass (O.obs s))
 
-/-- Endogenous extra live predicate on the spawned Sigma fiber. -/
-def endogenousLiveExtra {O : OntologyStage.{u}}
+/-- The extra live predicate on the added coordinate. -/
+def probeLiveExtra {O : OntologyStage.{u}}
     (inSplitClass : O.Obs → Bool) (s : O.State) :
-    endogenousCoord inSplitClass s → Prop :=
-  endogenousLiveAt.{u} (inSplitClass (O.obs s))
+    probeCoord inSplitClass s → Prop :=
+  probeLiveAt.{u} (inSplitClass (O.obs s))
 
-/-- Stage obtained by attaching the endogenous behavioral-quotient Sigma fiber to `O`. -/
-def endogenousSigmaStage (O : OntologyStage.{u}) (inSplitClass : O.Obs → Bool) :
+/-- Stage obtained by attaching the probe's coordinate to `O`. -/
+def probeStage (O : OntologyStage.{u}) (inSplitClass : O.Obs → Bool) :
     OntologyStage.{u} :=
-  sigmaStage O (endogenousCoord inSplitClass) (ULift.{u} Bool)
-    (endogenousObsExtra inSplitClass) (endogenousLiveExtra inSplitClass)
+  sigmaStage O (probeCoord inSplitClass) (ULift.{u} Bool)
+    (probeObsExtra inSplitClass) (probeLiveExtra inSplitClass)
 
-/-- **Endogenous Sigma-Fiber Dimension Genesis (`endogenousSigmaGenesis`, P4 construction):**
-any `DynamicFiberSplit O` whose shared coarse class `O.obs split.stateA` is flagged by
-`inSplitClass` automatically induces a verified `OpenDimExtension` (`开维`) onto
-`endogenousSigmaStage O inSplitClass`, satisfying conservative embedding (`sectionEq`) and
-non-vacuous blindspot breaking without any pre-existing external dimension label. -/
+/-- **Extension by a supplied test (`openByProbe`, P4 construction):**
+given a `DynamicFiberSplit O` and a flag `inSplitClass` that is true on the shared observation
+`O.obs split.stateA`, the stage `probeStage O inSplitClass` is an `OpenDimExtension` of
+`O`. It adds one observed bit on the flagged classes. The section sets this bit to the answer of
+`split.probe`, so the new distinction is the one the given probe already made. -/
 @[pillar P4 construction, analogous_to gapUnsaid]
-def endogenousSigmaGenesis {O : OntologyStage.{u}}
+def openByProbe {O : OntologyStage.{u}}
     (split : DynamicFiberSplit O)
     (inSplitClass : O.Obs → Bool)
     (hIn : inSplitClass (O.obs split.stateA) = true) :
-    OpenDimExtension O (endogenousSigmaStage O inSplitClass) :=
+    OpenDimExtension O (probeStage O inSplitClass) :=
   sigmaOpenDimExtension O
-    (endogenousCoord inSplitClass)
+    (probeCoord inSplitClass)
     (ULift.{u} Bool)
-    (endogenousObsExtra inSplitClass)
-    (endogenousLiveExtra inSplitClass)
-    (endogenousDefault split inSplitClass)
+    (probeObsExtra inSplitClass)
+    (probeLiveExtra inSplitClass)
+    (probeDefault split inSplitClass)
     split.splitCtx
-    ⟨split.stateA, endogenousDefault split inSplitClass split.stateA⟩
-    ⟨split.stateB, endogenousDefault split inSplitClass split.stateB⟩
+    ⟨split.stateA, probeDefault split inSplitClass split.stateA⟩
+    ⟨split.stateB, probeDefault split inSplitClass split.stateB⟩
     split.obsEq
     (by
       intro hPair
       have hSnd :
-          endogenousObsExtra inSplitClass split.stateA
-            (endogenousDefault split inSplitClass split.stateA) =
-          endogenousObsExtra inSplitClass split.stateB
-            (endogenousDefault split inSplitClass split.stateB) :=
+          probeObsExtra inSplitClass split.stateA
+            (probeDefault split inSplitClass split.stateA) =
+          probeObsExtra inSplitClass split.stateB
+            (probeDefault split inSplitClass split.stateB) :=
         congrArg Prod.snd hPair
       have hInB : inSplitClass (O.obs split.stateB) = true :=
         split.obsEq ▸ hIn
       have hA :
-          endogenousObsExtra inSplitClass split.stateA
-            (endogenousDefault split inSplitClass split.stateA) =
+          probeObsExtra inSplitClass split.stateA
+            (probeDefault split inSplitClass split.stateA) =
           ULift.up true :=
-        (endogenousObsAtEq hIn (split.probe split.stateA)).trans
+        (probeObsAtEq hIn (split.probe split.stateA)).trans
           (congrArg ULift.up split.probeStateA)
       have hB :
-          endogenousObsExtra inSplitClass split.stateB
-            (endogenousDefault split inSplitClass split.stateB) =
+          probeObsExtra inSplitClass split.stateB
+            (probeDefault split inSplitClass split.stateB) =
           ULift.up false :=
-        (endogenousObsAtEq hInB (split.probe split.stateB)).trans
+        (probeObsAtEq hInB (split.probe split.stateB)).trans
           (congrArg ULift.up split.probeStateB)
       have hEq : (true : Bool) = false :=
         congrArg ULift.down (hA.symm.trans (hSnd.trans hB))
@@ -709,18 +712,18 @@ def endogenousSigmaGenesis {O : OntologyStage.{u}}
     split.liveA
     split.notLiveB
 
-/-- Every `endogenousSigmaGenesis` step breaks `SealingConstraint`. -/
-theorem endogenousGenesisBreaksSealing {O : OntologyStage.{u}}
+/-- Every `openByProbe` step breaks `SealingConstraint`. -/
+theorem openByProbeBreaksSealing {O : OntologyStage.{u}}
     (split : DynamicFiberSplit O)
     (inSplitClass : O.Obs → Bool)
     (hIn : inSplitClass (O.obs split.stateA) = true) :
-    ¬ SealingConstraint (endogenousSigmaGenesis split inSplitClass hIn).base :=
-  (endogenousSigmaGenesis split inSplitClass hIn).breaksSealing
+    ¬ SealingConstraint (openByProbe split inSplitClass hIn).base :=
+  (openByProbe split inSplitClass hIn).breaksSealing
 
-/-- **Split Healing Theorem (`endogenousGenesisHealsSplit`):**
-within the flagged coarse class, equal observations in `endogenousSigmaStage` force equal
+/-- **Split Healing Theorem (`openByProbeHealsSplit`):**
+within the flagged coarse class, equal observations in `probeStage` force equal
 `O.live split.splitCtx` verdicts, closing the behavioral split. -/
-theorem endogenousGenesisHealsSplit {O : OntologyStage.{u}}
+theorem openByProbeHealsSplit {O : OntologyStage.{u}}
     (split : DynamicFiberSplit O)
     (inSplitClass : O.Obs → Bool)
     (hIn : inSplitClass (O.obs split.stateA) = true)
@@ -728,41 +731,41 @@ theorem endogenousGenesisHealsSplit {O : OntologyStage.{u}}
     (h₁ : inSplitClass (O.obs s₁) = true)
     (h₂ : inSplitClass (O.obs s₂) = true)
     (hObs2 :
-      (endogenousSigmaStage O inSplitClass).obs
-          ((endogenousSigmaGenesis split inSplitClass hIn).embedState s₁) =
-      (endogenousSigmaStage O inSplitClass).obs
-          ((endogenousSigmaGenesis split inSplitClass hIn).embedState s₂)) :
+      (probeStage O inSplitClass).obs
+          ((openByProbe split inSplitClass hIn).embedState s₁) =
+      (probeStage O inSplitClass).obs
+          ((openByProbe split inSplitClass hIn).embedState s₂)) :
     O.live split.splitCtx s₁ ↔ O.live split.splitCtx s₂ := by
   have hSnd :
-      endogenousObsExtra inSplitClass s₁ (endogenousDefault split inSplitClass s₁) =
-      endogenousObsExtra inSplitClass s₂ (endogenousDefault split inSplitClass s₂) :=
+      probeObsExtra inSplitClass s₁ (probeDefault split inSplitClass s₁) =
+      probeObsExtra inSplitClass s₂ (probeDefault split inSplitClass s₂) :=
     congrArg Prod.snd hObs2
   have h1Eq :
-      endogenousObsExtra inSplitClass s₁ (endogenousDefault split inSplitClass s₁) =
+      probeObsExtra inSplitClass s₁ (probeDefault split inSplitClass s₁) =
       ULift.up (split.probe s₁) :=
-    endogenousObsAtEq h₁ (split.probe s₁)
+    probeObsAtEq h₁ (split.probe s₁)
   have h2Eq :
-      endogenousObsExtra inSplitClass s₂ (endogenousDefault split inSplitClass s₂) =
+      probeObsExtra inSplitClass s₂ (probeDefault split inSplitClass s₂) =
       ULift.up (split.probe s₂) :=
-    endogenousObsAtEq h₂ (split.probe s₂)
+    probeObsAtEq h₂ (split.probe s₂)
   have hProbeEq : split.probe s₁ = split.probe s₂ :=
     congrArg ULift.down (h1Eq.symm.trans (hSnd.trans h2Eq))
   exact ⟨fun hl => (split.probeSound s₂).mp (hProbeEq ▸ (split.probeSound s₁).mpr hl),
          fun hr => (split.probeSound s₁).mp (hProbeEq.symm ▸ (split.probeSound s₂).mpr hr)⟩
 
-/-- **Genesis Separates the Split (`endogenousGenesisSeparatesSplit`):** the stage opened by
-`endogenousSigmaGenesis` tells `split.stateA` from `split.stateB` on its own observation —
+/-- **The Added Bit Separates the Split (`openByProbeSeparatesSplit`):** the stage opened by
+`openByProbe` tells `split.stateA` from `split.stateB` on its own observation —
 the pair that `O.obs` merged is no longer merged. -/
-theorem endogenousGenesisSeparatesSplit {O : OntologyStage.{u}}
+theorem openByProbeSeparatesSplit {O : OntologyStage.{u}}
     (split : DynamicFiberSplit O)
     (inSplitClass : O.Obs → Bool)
     (hIn : inSplitClass (O.obs split.stateA) = true) :
-    (endogenousSigmaStage O inSplitClass).obs
-        ((endogenousSigmaGenesis split inSplitClass hIn).embedState split.stateA) ≠
-      (endogenousSigmaStage O inSplitClass).obs
-        ((endogenousSigmaGenesis split inSplitClass hIn).embedState split.stateB) :=
+    (probeStage O inSplitClass).obs
+        ((openByProbe split inSplitClass hIn).embedState split.stateA) ≠
+      (probeStage O inSplitClass).obs
+        ((openByProbe split inSplitClass hIn).embedState split.stateB) :=
   fun hEq => split.notLiveB
-    ((endogenousGenesisHealsSplit split inSplitClass hIn hIn
+    ((openByProbeHealsSplit split inSplitClass hIn hIn
       ((congrArg inSplitClass split.obsEq).symm.trans hIn) hEq).mp split.liveA)
 
 /-! ### Mother lemma `观盲 ⇄ 开维` -/
@@ -795,14 +798,14 @@ def DynamicFiberSplit.ofAgreeWitness {O : OntologyStage.{u}} (ctx : O.Ctx)
   liveA := hYes
   notLiveB := hNo
 
-/-- **Mother Lemma (`endogenousGenesisOfAgreeWitness`, P1 obstruction ⇄ P4 construction, `0` axioms):**
+/-- **Mother Lemma (`openByProbeOfAgreeWitness`, P1 obstruction ⇄ P4 construction, `0` axioms):**
 from one `agreeRefutesClosedCert` triple at `(O.obs, O.live ctx)` and one decidable sound probe,
 on any coarse class `inSplitClass` containing the merged pair:
 (1) every `O.obs`-closed certificate for `O.live ctx` fails (the blindspot, `观盲`);
-(2) `endogenousSigmaGenesis` on `DynamicFiberSplit.ofAgreeWitness` breaks `SealingConstraint`;
+(2) `openByProbe` on `DynamicFiberSplit.ofAgreeWitness` breaks `SealingConstraint`;
 (3) the opened stage separates `a` from `b` (`开维`);
 (4) on the flagged class, equal new observations force equal `O.live ctx` verdicts (the split heals). -/
-theorem endogenousGenesisOfAgreeWitness {O : OntologyStage.{u}} (ctx : O.Ctx)
+theorem openByProbeOfAgreeWitness {O : OntologyStage.{u}} (ctx : O.Ctx)
     (probe : O.State → Bool) (probeSound : ∀ s : O.State, probe s = true ↔ O.live ctx s)
     {a b : O.State} (hAgree : O.obs a = O.obs b)
     (hYes : O.live ctx a) (hNo : ¬ O.live ctx b)
@@ -810,36 +813,36 @@ theorem endogenousGenesisOfAgreeWitness {O : OntologyStage.{u}} (ctx : O.Ctx)
     (∀ cert : O.State → Prop, Closed (fun x y => O.obs x = O.obs y) cert →
       ¬ ((∀ u, O.live ctx u → cert u) ∧ (∀ u, cert u → O.live ctx u))) ∧
     ¬ SealingConstraint
-      (endogenousSigmaGenesis
+      (openByProbe
         (DynamicFiberSplit.ofAgreeWitness ctx probe probeSound hAgree hYes hNo)
         inSplitClass hIn).base ∧
-    (endogenousSigmaStage O inSplitClass).obs
-        ((endogenousSigmaGenesis
+    (probeStage O inSplitClass).obs
+        ((openByProbe
           (DynamicFiberSplit.ofAgreeWitness ctx probe probeSound hAgree hYes hNo)
           inSplitClass hIn).embedState a) ≠
-      (endogenousSigmaStage O inSplitClass).obs
-        ((endogenousSigmaGenesis
+      (probeStage O inSplitClass).obs
+        ((openByProbe
           (DynamicFiberSplit.ofAgreeWitness ctx probe probeSound hAgree hYes hNo)
           inSplitClass hIn).embedState b) ∧
     (∀ s₁ s₂ : O.State,
       inSplitClass (O.obs s₁) = true → inSplitClass (O.obs s₂) = true →
-      (endogenousSigmaStage O inSplitClass).obs
-          ((endogenousSigmaGenesis
+      (probeStage O inSplitClass).obs
+          ((openByProbe
             (DynamicFiberSplit.ofAgreeWitness ctx probe probeSound hAgree hYes hNo)
             inSplitClass hIn).embedState s₁) =
-        (endogenousSigmaStage O inSplitClass).obs
-          ((endogenousSigmaGenesis
+        (probeStage O inSplitClass).obs
+          ((openByProbe
             (DynamicFiberSplit.ofAgreeWitness ctx probe probeSound hAgree hYes hNo)
             inSplitClass hIn).embedState s₂) →
       (O.live ctx s₁ ↔ O.live ctx s₂)) :=
   ⟨fun cert hClosed =>
      (agreeRefutesClosedCert (Agree := fun x y => O.obs x = O.obs y) (PropU := O.live ctx)
        hAgree hYes hNo cert hClosed).2.2,
-   endogenousGenesisBreaksSealing
+   openByProbeBreaksSealing
      (DynamicFiberSplit.ofAgreeWitness ctx probe probeSound hAgree hYes hNo) inSplitClass hIn,
-   endogenousGenesisSeparatesSplit
+   openByProbeSeparatesSplit
      (DynamicFiberSplit.ofAgreeWitness ctx probe probeSound hAgree hYes hNo) inSplitClass hIn,
-   fun _ _ h₁ h₂ hObs2 => endogenousGenesisHealsSplit
+   fun _ _ h₁ h₂ hObs2 => openByProbeHealsSplit
      (DynamicFiberSplit.ofAgreeWitness ctx probe probeSound hAgree hYes hNo)
      inSplitClass hIn h₁ h₂ hObs2⟩
 
@@ -864,10 +867,12 @@ def historySplitToDynamicSplit {O : OntologyStage.{u}} {Act : Type v}
     hObs ((hLive stateA).mp hSafeA)
     (fun hl => Bool.noConfusion (hSafeB.symm.trans ((hLive stateB).mpr hl)))
 
-/-- **Dynamical History-Quotient Genesis (`endogenousHistoryGenesis`):**
-derives a verified `OpenDimExtension` directly from a dynamical transition `step`, action
-history `hist`, and two coarse-merged states whose rollout outcomes diverge. -/
-def endogenousHistoryGenesis {O : OntologyStage.{u}} {Act : Type v}
+/-- **Extension from a given history test (`openByHistory`):**
+given a transition `step`, an action word `hist`, a Boolean test `safe` whose value after `hist`
+decides `O.live splitCtx` at every state, two states with one observation on which it differs, and
+a flag that is true on that observation, builds an `OpenDimExtension`. The word, the test, the two
+states and the flag are supplied. -/
+def openByHistory {O : OntologyStage.{u}} {Act : Type v}
     (step : O.State → Act → O.State)
     (hist : List Act)
     (safe : O.State → Bool)
@@ -879,15 +884,15 @@ def endogenousHistoryGenesis {O : OntologyStage.{u}} {Act : Type v}
     (hSafeB : safe (runActionTrace step hist stateB) = false)
     (inSplitClass : O.Obs → Bool)
     (hIn : inSplitClass (O.obs stateA) = true) :
-    OpenDimExtension O (endogenousSigmaStage O inSplitClass) :=
-  endogenousSigmaGenesis
+    OpenDimExtension O (probeStage O inSplitClass) :=
+  openByProbe
     (historySplitToDynamicSplit step hist safe splitCtx hLive stateA stateB hObs hSafeA hSafeB)
     inSplitClass
     hIn
 
-/-- Sequential composition of two endogenous `OpenDimExtension` transitions preserves the
-conservative section and breaks `SealingConstraint`. -/
-def endogenousGenesisChainComp {O₁ : OntologyStage.{u}} {O₂ : OntologyStage.{v}}
+/-- The composite of any two `OpenDimExtension`s keeps the conservative section and breaks
+`SealingConstraint`. -/
+def openDimExtensionComp {O₁ : OntologyStage.{u}} {O₂ : OntologyStage.{v}}
     {O₃ : OntologyStage.{w}} (e₁₂ : OpenDimExtension O₁ O₂)
     (e₂₃ : OpenDimExtension O₂ O₃) :
     { e : OpenDimExtension O₁ O₃ // ¬ SealingConstraint e.base } :=
@@ -925,13 +930,13 @@ private def endoDemoSplitClass : Bool → Bool
   | false => true
   | true => false
 
-/-- Finite `0`-axiom dynamical witness of `endogenousHistoryGenesis`: `blindLive` and
-`blindFail` share coarse obs `false` and separate along a 1-step rollout, spawning
-`ULift Bool` only on the `false` class while `separateSafe` remains `PUnit`. -/
-def endogenousDynamicsGenesisWitness :
+/-- Finite example of `openByHistory`: `blindLive` and `blindFail` share the observation
+`false`. The step is the identity, so the given test `endoDemoSafe` alone separates them. The
+extension adds `ULift Bool` on the `false` class only, and `separateSafe` keeps `PUnit`. -/
+def openByHistoryWitness :
     OpenDimExtension endoDemoStage
-      (endogenousSigmaStage endoDemoStage endoDemoSplitClass) :=
-  @endogenousHistoryGenesis endoDemoStage Unit
+      (probeStage endoDemoStage endoDemoSplitClass) :=
+  @openByHistory endoDemoStage Unit
     endoDemoStep [()] endoDemoSafe ()
     (fun _ => Iff.rfl)
     EndoDemoState.blindLive EndoDemoState.blindFail rfl rfl rfl

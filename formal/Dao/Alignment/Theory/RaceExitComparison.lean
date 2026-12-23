@@ -19,14 +19,14 @@ addressing Route 3 item N1-05:
    explicit refusal to merge `E2` and `E3` (`2026-10-03-v4-direction-cooperation.md`).
 3. **Deterrence / lid-pressure threshold** `q ≥ G / (G + L)` (cross-multiplied over `Nat`)
    and escalation as `G` grows: every fixed detection rate `q < 1` and fixed penalty `L`
-   fails once `G` exceeds `qNum * L`. Includes the companion trust-threshold wall when
-   `T > R`.
+   fails for some gain `G` (the proof uses `qNum * L + 1`). Includes the companion
+   trust-threshold wall when `T > R` and `P > S`.
 4. **Capture-on-pause counterexample and invariant quadrants** (modeled after the
    recursive-capture dynamics `ẋ = κ x(1-x)(ar-c)`, `ṙ = ε(bx-dr)` with `R_cap = ab/(cd) > 1`):
-   freezing share `x_p > 1 / R_cap` under ordinary rule-making (`b_p = b`) moves an initially
-   un-captured rule state (`a * r₀ < c * scale`) strictly into the forward-invariant
-   capture quadrant `Q_H`, whereas insulated rule-making (`b_p = 0`) breaks rule support,
-   and pausing below threshold (`x_p < 1 / R_cap`) unwinds rule support into `Q_L`.
+   both quadrants are forward-invariant. In one numerical example, one midpoint step with the
+   share frozen above `1 / R_cap` moves an un-captured state into the capture quadrant `Q_H`.
+   From the same start with insulated rules (`b_p = 0`) it does not. A second example starts
+   below the threshold and moves into `Q_L`.
 
 ## Honest scope boundaries
 
@@ -603,7 +603,9 @@ def pauseRelaxStep (p : CaptureParams) (bPause : Nat) (s s' : CaptureState) : Pr
   s'.x = s.x ∧ 2 * p.d * s'.r = p.d * s.r + bPause * s.x
 
 /-- Exact equilibrium criterion for an ordinary pause: the resting rule support
-`r_eq = b * x_p / d` favors capture (`a * r_eq > c * scale`) iff `x_p > 1 / R_cap`. -/
+`r_eq = b * x_p / d` favors capture (`a * r_eq > c * scale`) iff `x_p > 1 / R_cap`.
+The statement is only this inequality, rearranged. It does not show that a pause reaches
+this rest point. -/
 theorem ordinaryPauseEquilibriumFavorsCaptureIff (p : CaptureParams) (xPause : Nat) :
     p.c * p.d * p.scale < p.a * (p.b * xPause) ↔
       p.c * p.d * p.scale < p.a * p.b * xPause := by

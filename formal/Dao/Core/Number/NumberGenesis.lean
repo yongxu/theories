@@ -14,13 +14,16 @@ set_option genInjectivity false
 set_option backward.match.sparseCases false
 
 /-!
-# Operational Genesis of Counting & Number Structure (`Dao.Core.Number.NumberGenesis`)
+# Counting from Given Add and Remove Laws (`Dao.Core.Number.NumberGenesis`)
 
 ## Honest Scope, Assumptions & Boundaries (`DE-30`)
 
 This module gives a strictly `#[]`-axiom (`Init`-only, zero `propext`, zero `Classical.choice`,
-zero `Quot.sound`, zero `funext`) Lean 4 formalization of how counting and number structures
-emerge from local operational laws rather than being presupposed as `Nat`:
+zero `Quot.sound`, zero `funext`) Lean 4 formalization of counting without `Nat`. Given are
+operations that add and remove, with the laws that removing undoes adding, that the empty state
+stays empty and differs from any added state, and that questions see only emptiness. Then all units
+are interchangeable (§1), and given an `InitialUnfolding` the reachable states are numbered up to
+behavior (§3):
 
 - **§1 (Operational Behavioral Equivalence & Derived `SameUnit`).**
   Defines `UnitSystem`, zero-`List` coinductive behavioral equivalence `BehEq` via
@@ -44,7 +47,7 @@ emerge from local operational laws rather than being presupposed as `Nat`:
      data-level `fold : ... → A → B` in `Type u` requires a computable predecessor `predOpt` with
      accessibility `Acc`.
   Also develops lean arithmetic (`add`, `one`, `mul`, `le`), `toOrderedScale`,
-  `toOrderedScaleInterchange` (via `Persistence.OrderedScale.interchangeIffCommAssoc`),
+  `toOrderedScaleInterchange` (via `OrderedScale.interchangeIffCommAssoc`),
   `toOrderedScaleRightCancellative` (kept strictly distinct from equality-cancellation
   `addEqRightCancel`), `leAntisymm`, `additiveHomEqMulOne`, and `endoCompEqMul`.
 
@@ -54,13 +57,13 @@ emerge from local operational laws rather than being presupposed as `Nat`:
   `reachAllCoveredByIterAdd` (covering states reachable under *both* `addAct` and `removeAct`),
   operation compatibility `iterAddCompat`, and `independentMergeInducesAdd`.
 
-- **§4 (Branching-Tree Witness `Stock Tag` & Operation-Sweep Dichotomy).**
+- **§4 (Branching-Tree Witness `Stock Tag` & Four Example Regimes of Operations).**
   Constructs a zero-`Nat`, zero-`List` heterogeneous binary tree `Stock Tag` with three genuinely
   distinct insertion rules (`leftAttach`, `rightAttach`, `rootRebalance`—the third creating both
   non-empty left and right subtrees). Proves `stockHeterogeneousShapesDiffer`,
   `stockSatisfiesLocalOpLaws` (deriving `SameUnit` from §1 and connecting `stockJoin` to §3),
-  `stockBranchQueryBreaksSameUnit`, the four-regime `operationSweepQuotientDichotomy` on the
-  same carrier (2-state collapse, mod-2 collapse vs full count restored by `remove`, 3-state
+  `stockBranchQueryBreaksSameUnit`, four example regimes (`stockFourRegimeQuotients`) on the
+  same carrier (2-state collapse, mod-2 collapse vs `remove` telling `0` from `2`, 3-state
   truncated `{0, 1, ≥2}`, and unbounded counting), and `sharedSourceBreaksMergeAdditivity`
   (applying `Dao.Core.Kernel.Observation.agreeRefutesClosedCert` to the `(1, 1)` count-only fiber split).
 
@@ -122,7 +125,7 @@ def syncUnitStep {S : Type u} {I : Type v} {C : Type w}
     (U : UnitSystem S I C) (p q : S × S) : Prop :=
   ∃ op : UnitOp I, q = (U.applyOp op p.1, U.applyOp op p.2)
 
-/-- Zero-`List` coinductive behavioral equivalence via `Persistence.BestSound`. -/
+/-- Zero-`List` coinductive behavioral equivalence via `Fixpoint.BestSound`. -/
 def BehEq {S : Type u} {I : Type v} {C : Type w}
     (U : UnitSystem S I C) (s t : S) : Prop :=
   BestSound (syncUnitStep U) (fun p => ContextEq U.ask p.1 p.2) (s, t)
@@ -757,7 +760,7 @@ theorem leAntisymm {A : Type u} (N : InitialUnfolding A) {x y : A}
     have hkZero : k₁ = N.zero := (N.addEqZero k₁ k₂ (N.addEqLeftCancel hSum)).1
     (N.addZeroRight x).symm.trans ((congrArg (N.add x) hkZero.symm).trans hk₁)
 
-/-- Canonical `Persistence.OrderedScale` induced by any `InitialUnfolding`. -/
+/-- Canonical `OrderedScale` induced by any `InitialUnfolding`. -/
 def toOrderedScale {A : Type u} (N : InitialUnfolding A) : OrderedScale A where
   zero := N.zero
   add := N.add
@@ -768,7 +771,7 @@ def toOrderedScale {A : Type u} (N : InitialUnfolding A) : OrderedScale A where
   addZero := N.addZeroRight
   addLeAdd := fun h₁ h₂ => N.addLeAdd h₁ h₂
 
-/-- Four-term interchange via `Persistence.OrderedScale.interchangeIffCommAssoc`. -/
+/-- Four-term interchange via `OrderedScale.interchangeIffCommAssoc`. -/
 theorem toOrderedScaleInterchange {A : Type u} (N : InitialUnfolding A) :
     Interchange N.toOrderedScale :=
   (OrderedScale.interchangeIffCommAssoc N.toOrderedScale).mpr ⟨N.addComm, N.addAssoc⟩
@@ -1079,7 +1082,7 @@ theorem independentMergeInducesAdd {N : Type u} {S : Type u} {I : Type v} {C : T
                 (iterAddAddReach U init i₀ m) (iterAddAddReach U init i₀ n))
               (behEqAdd ih i₀))
 
-/-! ## §4. Heterogeneous Branching-Tree Witness (`Stock Tag`) & Operation-Sweep Dichotomy -/
+/-! ## §4. Heterogeneous Branching-Tree Witness (`Stock Tag`) & Four Example Regimes -/
 
 /-- Zero-`Nat`, zero-`List` heterogeneous branching-tree carrier. -/
 inductive Stock (Tag : Type u) : Type u where
@@ -1331,7 +1334,7 @@ theorem stockBranchQueryBreaksSameUnit :
       (addReachAdd (U := U) .leftAttach (addReachEmpty U))
     (behEqNow h1 PUnit.unit).mp trivial
 
-/-! ### Operation-Sweep Quotient Dichotomy on `Stock TreeTag` -/
+/-! ### Quotients under Four Example Regimes on `Stock TreeTag` -/
 
 /-- Synchronous add-only step (no `removeAct`). -/
 def syncAddOnlyStep {S : Type u} {I : Type v}
@@ -1677,9 +1680,9 @@ theorem addOnlyThresholdCollapsesToTruncated (x y : Stock TreeTag) :
          (stockCapTwoAdd t u).trans ((congrArg capTwoSucc huv).trans (stockCapTwoAdd t v).symm))
        h⟩
 
-/-- **Flagship (§4):** Four-regime operation-sweep quotient dichotomy on the *same* carrier
-`Stock TreeTag`. -/
-theorem operationSweepQuotientDichotomy {N : Type} (init : InitialUnfolding N) :
+/-- **Flagship (§4):** Quotients under four example regimes of operations on the *same* carrier
+`Stock TreeTag`. The four are examples; that they exhaust the regimes is not stated. -/
+theorem stockFourRegimeQuotients {N : Type} (init : InitialUnfolding N) :
     (∀ x y : Stock TreeTag,
       AddOnlyBehEq stockAdd (fun (_ : PUnit) s => stockIsEmpty s) x y ↔
         (stockIsEmpty x ↔ stockIsEmpty y)) ∧

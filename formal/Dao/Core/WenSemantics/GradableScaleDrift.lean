@@ -6,7 +6,7 @@ set_option genInjectivity false
 set_option backward.match.sparseCases false
 
 /-!
-# Gradable Predicates & Continuous Threshold Drift (`Dao.Core.WenSemantics.GradableScaleDrift`, 度/阈/移/顺)
+# Gradable Predicates & Finite Threshold Drift (`Dao.Core.WenSemantics.GradableScaleDrift`, 度/阈/移/顺)
 
 Strict Rank-0 `Init`-only (`#[]` zero axioms, zero `sorry`/`admit`/`axiom`/`native_decide`/
 `unsafe`/`.injEq`/`deriving Repr`) formalization of lossless tracking for gradable/vague
@@ -32,7 +32,8 @@ predicates and threshold drift over preordered additive scales (`OrderedScale`):
    - `nonMonotoneThresholdSelfContradiction`: explicit witness on `natOrderedScale` violating `顺`.
    - `uncalibratedDriftInvalidatesOldClaim`: explicit witness where uncalibrated threshold drift
      turns an earlier `定` verdict into `缺` (`BandGray`) and `悖` (`BandBelow`) while state `x`
-     remains unchanged, proving `highCovariant` is strictly necessary.
+     remains unchanged. Both new bands fail `highCovariant`, so `driftPreservesValidity` does not
+     apply to them.
 
 All definitions and theorems are pure camelCase/PascalCase, `Init`-only, with strictly `#[]` axioms.
 -/
@@ -416,7 +417,7 @@ theorem bandEvalPreservesOrder {V : Type u} {M : OrderedScale V} {leB : V → V 
     rw [hYding]
     trivial
 
-/-! ## 4. Scale Morphisms & Continuous Threshold Drift Traces (`移`) -/
+/-! ## 4. Scale Morphisms & Finite Threshold Drift Traces (`移`) -/
 
 /-- Order-preserving morphism between ordered scales (`a ≤₁ b → toFun a ≤₂ toFun b`). -/
 structure ScaleHom {V₁ : Type u} {V₂ : Type v}

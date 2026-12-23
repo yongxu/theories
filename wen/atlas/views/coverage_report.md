@@ -2,11 +2,11 @@
 
 ## Summary
 
-- Leaf Lean modules covered: **301/301**
+- Leaf Lean modules covered: **303/303**
 - Includes **12** quarantined modules retained for audit. Coverage checks public names. A retracted claim cannot support a general conclusion, and a narrowed claim applies only within its source header’s stated scope.
 - Import-only modules outside the leaf count: `Dao.Core.Kernel`, `Dao.Core.Spine`
 - Dynamics catalog entries: **229** (mapped: **220**, `unmapped_yet`: **9**)
-- Lean anchors verified: **2059/2059**
+- Lean anchors verified: **2073/2073**
 - Glyphs: **514** | Senses: **2110** | Compounds: **165** | Specimens: **20**
 - L3 Laws: **51** (`law_formula` 46, `wall_law` 2, `instance_binding` 3) | L4 Lowering Contracts: **6** (`L4_machine_refinement` 5, `L4_meta_index` 1)
 - Edges: intra **2154**, inter **1095**, sense→dynamic **1088**, dynamic_relations **382** (isolated dynamics: **0**)
@@ -168,6 +168,7 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 | `Dao.Alignment.Theory.SilentAudit` | Alignment | `zero` | `D-ALN-001` | 4 |
 | `Dao.Alignment.Theory.StandpointReports` | Alignment | `mathlib` | `D-ALN-003` | 19 |
 | `Dao.Alignment.Theory.StockUnitBridge` | Alignment | `zero` | `D-ALN-054`, `D-XMOD-011` | 29 |
+| `Dao.Alignment.Theory.SuccessorReading` | Alignment | `zero` | `D-ALN-018` | 5 |
 | `Dao.Alignment.Theory.SwitchCapacity` **narrowed** | Alignment | `zero` | `D-ALN-002` | 3 |
 | `Dao.Alignment.Theory.TimelyObservation` | Alignment | `zero` | `D-ALN-001` | 4 |
 | `Dao.Alignment.Theory.TrayLearning` | Alignment | `zero` | `D-ALN-002` | 3 |
@@ -214,16 +215,16 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 | `Dao.Analysis.Dynamics.WalkFeedback` | Analysis | `mathlib` | `D-ANAL-017` | 5 |
 | `Dao.Analysis.Geometry.BaseNorm` | Analysis | `mathlib` | `D-ANAL-015`, `D-ANAL-016`, `D-ANAL-031`, `D-ANAL-032`, `D-XMOD-005` | 16 |
 | `Dao.Analysis.Geometry.CarrierReadout` | Analysis | `mathlib` | `D-ANAL-022` | 3 |
-| `Dao.Analysis.Geometry.ComplexGenesisBridge` | Analysis | `mathlib` | `D-ANAL-038` | 3 |
-| `Dao.Analysis.Geometry.ComplexNecessity` | Analysis | `mathlib` | `D-ANAL-038` | 3 |
 | `Dao.Analysis.Geometry.ContactControl` | Analysis | `mathlib` | `D-ANAL-022` | 3 |
 | `Dao.Analysis.Geometry.ContactEcho` | Analysis | `mathlib` | `D-ANAL-022` | 3 |
 | `Dao.Analysis.Geometry.EuclideanProjection` | Analysis | `mathlib` | `D-ANAL-031` | 3 |
 | `Dao.Analysis.Geometry.MultiBodyChirality` | Analysis | `mathlib` | `D-ANAL-038` | 3 |
 | `Dao.Analysis.Geometry.PathDuality` | Analysis | `mathlib` | `D-ANAL-022` | 3 |
+| `Dao.Analysis.Geometry.QuadraticToRebitBridge` | Analysis | `mathlib` | `D-ANAL-038` | 3 |
 | `Dao.Analysis.Geometry.QuantumEntropyBalance` | Analysis | `mathlib` | `D-ANAL-022` | 3 |
 | `Dao.Analysis.Geometry.QuantumExactSlice` | Analysis | `mathlib` | `D-ANAL-013`, `D-ANAL-022` | 5 |
 | `Dao.Analysis.Geometry.QuantumRelativeEntropy` | Analysis | `mathlib` | `D-ANAL-022` | 3 |
+| `Dao.Analysis.Geometry.RealComplexTomography` | Analysis | `mathlib` | `D-ANAL-038` | 3 |
 | `Dao.Analysis.Geometry.RecordedOutcome` | Analysis | `mathlib` | `D-ANAL-022` | 3 |
 | `Dao.Analysis.Geometry.RenouNetwork` | Analysis | `mathlib` | `D-ANAL-038` | 3 |
 | `Dao.Analysis.Geometry.ReturnDimension` | Analysis | `mathlib` | `D-ANAL-011` | 3 |
@@ -312,6 +313,7 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 | `Dao.Core.Structure.Carrier` | Core | `zero` | `D-CORE-056` | 9 |
 | `Dao.Core.Structure.CausalCompression` | Core | `zero` | `D-CORE-023`, `D-XMOD-002` | 11 |
 | `Dao.Core.Structure.CausalPoset` | Core | `zero` | `D-CORE-009`, `D-CORE-078`, `D-CORE-079`, `D-XMOD-006` | 39 |
+| `Dao.Core.Structure.ChoiceAfterExtension` | Core | `zero` | `D-CORE-092` | 3 |
 | `Dao.Core.Structure.ChoiceScope` | Core | `zero` | `D-CORE-002` | 5 |
 | `Dao.Core.Structure.CoupledEndogenousRevision` | Core | `zero` | `D-CORE-092` | 3 |
 | `Dao.Core.Structure.CoupledWeb` | Core | `zero` | `D-CORE-045` | 5 |

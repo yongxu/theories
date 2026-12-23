@@ -8,17 +8,17 @@ import Dao.Core.WenSemantics.SituationOperator
 set_option genInjectivity false
 
 /-!
-# Binary Context-Portability & Compound Dynamics (`Dao.Core.Extensions.CompoundDynamics`)
+# One Projection, Two Projections & Ordered Pairs (`Dao.Core.Extensions.CompoundDynamics`)
 
-Pure, domain-agnostic `0`-axiom (`Init`-only) formalization of five structural principles
-governing two-component composite carriers across shifted contexts:
+Pure, domain-agnostic `0`-axiom (`Init`-only) facts about two-component carriers, in five
+separate groups:
 
-1. **Minimal Binary Context-Portability (`n = 2`):**
+1. **One Lossy Projection, and Two That Together Separate:**
    - `monadicShiftCollision` (`@[pillar P1 obstruction]`): a single lossy projection with a
-     non-trivial fiber cannot support a context-invariant decoder across shifted contexts.
+     non-trivial fiber has no decoder for a target that differs on two states it merges.
    - `binaryKernelIntersectionSeparates` (`@[pillar P1 construction]`): pairing two projections
-     `(p₁, p₂)` whose kernels have trivial intersection uniquely separates every state across
-     arbitrary context shifts.
+     `(p₁, p₂)` whose kernels have trivial intersection separates every two states (that the pair
+     is jointly injective is the premise).
    - `binaryMinimalityWitness`: concrete `0`-axiom finite witness on a 4-state carrier proving
      every 1-bit channel collides (pigeonhole) while an orthogonal 2-bit pair recovers every state.
 2. **Non-Commutative Headed Fibered Composition (`AB ≠ BA`):**
@@ -27,15 +27,15 @@ governing two-component composite carriers across shifted contexts:
    - `headedCompositionSeparatesSwap` (`@[pillar P3 construction]`): concrete witnesses across
      three structural asymmetry axes (`baseSlice`, `processAttractor`, `interventionEmergence`).
 3. **Conjugate Polarity Spanning vs. Narrowing & Constructive Negation:**
-   - `narrowingAndSpanningDuality` (`@[pillar P4 construction]`): limit-like fiber intersection
-     shrinks inside existing predicates, whereas two-pole spanning expands to a strictly larger
-     carrier hull when predicates separate.
+   - `narrowingAndSpanningDuality` (`@[pillar P4 construction]`): the conjunction of two predicates
+     implies each, and each implies their disjunction; both are strict when each predicate has
+     a state outside the other.
    - `monopolarFlowExhaustsWhileConjugateCycles` (`@[pillar P2 construction]`): one-sided positive
-     drain exhausts in finite steps, while a balanced conjugate two-phase pair sustains `Gfp`
-     viability indefinitely (and logical negation alone induces no constructive return step).
-4. **Cross-Domain Conflict Re-Projection & Endogenous Axis Genesis:**
+     drain exhausts in finite steps, while a two-phase step defined to refill what it drains
+     stays in `Gfp` indefinitely (and logical negation alone induces no constructive return step).
+4. **A Merged Conflict Split by a Given Probe:**
    - `conflictReprojectionSpawnsAxis` (`@[pillar P4 construction]`): lifting a coexistence conflict
-     merged under a coarse projection via `Dao.Core.Kernel.Openness.endogenousSigmaGenesis` produces a
+     merged under a coarse projection via `Dao.Core.Kernel.Openness.openByProbe` produces a
      verified `OpenDimExtension` without altering unrelated states.
 5. **Composite Black-Boxing & Asymmetric Redundancy Margin:**
    - `blackBoxSealBlindsInternalDrift` (`@[pillar P1 obstruction]`): opaque quotient sealing of
@@ -56,17 +56,17 @@ open Dao.Core.Kernel.Openness
 
 universe u v w
 
-/-! ## 1. Minimal Binary Context-Portability (`n = 2`) -/
+/-! ## 1. One Lossy Projection, and Two That Together Separate -/
 
-/-- A context-free readout problem: states `S` are compressed via a portable encoding
-`encode : S → Code` intended to determine `target : S → Val` across shifted contexts. -/
+/-- A readout problem: states `S` are compressed via an encoding `encode : S → Code` intended to
+determine `target : S → Val`. No context appears in it. -/
 structure ShiftReadout (S : Type u) (Code : Type v) (Val : Type w) where
   encode : S → Code
   target : S → Val
 
 /-- **Monadic Shift Collision (`monadicShiftCollision`, P1 obstruction, `0` axioms):**
 any lossy encoding `encode` merging two states `s₁, s₂` that split `target` refutes every
-context-free decoder `decode : Code → Val` and every `encode`-closed certificate. -/
+decoder `decode : Code → Val` and every `encode`-closed certificate. -/
 @[pillar P1 obstruction, refines Dao.Core.Kernel.Observation.agreeRefutesClosedCert]
 theorem monadicShiftCollision {S : Type u} {Code : Type v} {Val : Type w}
     (R : ShiftReadout S Code Val) {s₁ s₂ : S}
@@ -128,7 +128,7 @@ def quadDecode : Bool × Bool → QuadState
   | (true, false) => .q10
   | (true, true) => .q11
 
-/-- **Minimal Binary Portability Witness (`binaryMinimalityWitness`, `0` axioms):**
+/-- **Two Binary Channels Recover Four States, One Does Not (`binaryMinimalityWitness`):**
 on a 4-state carrier (`QuadState`), every single `Bool`-valued channel merges two distinct states
 and fails faithful reconstruction, whereas the 2-channel pair `(quadChanA, quadChanB)` admits an
 exact left inverse `quadDecode` even though each individual channel collapses 2-element fibers. -/
@@ -363,7 +363,7 @@ theorem negationDoesNotSpawnConjugate :
     rcases hEntails deadNegSystem hDead with ⟨_, hFalse, _⟩
     exact hFalse
 
-/-! ## 4. Cross-Domain Conflict Re-Projection & Endogenous Axis Genesis -/
+/-! ## 4. A Merged Conflict Split by a Given Probe -/
 
 /-- A cross-domain conflict pair merged under a coarse stage `O`: `conflictA` and `conflictB`
 share the same coarse observation `O.obs`, yet split `O.live conflictCtx` under a decidable probe. -/
@@ -373,14 +373,14 @@ structure ConflictReprojection (O : OntologyStage.{u}) : Type u where
   flagged : inConflictClass (O.obs split.stateA) = true
 
 /-- **Conflict Re-Projection Spawns Axis (`conflictReprojectionSpawnsAxis`, P4 construction, `0` axioms):**
-lifting a `ConflictReprojection` through `Dao.Core.Kernel.Openness.endogenousSigmaGenesis` generates a
+lifting a `ConflictReprojection` through `Dao.Core.Kernel.Openness.openByProbe` generates a
 verified `OpenDimExtension` that separates the conflict pair on a newly spawned coordinate while
 conservatively preserving all existing invariants on `O`. -/
-@[pillar P4 construction, refines Dao.Core.Kernel.Openness.endogenousSigmaGenesis]
+@[pillar P4 construction, refines Dao.Core.Kernel.Openness.openByProbe]
 def conflictReprojectionSpawnsAxis {O : OntologyStage.{u}}
     (cr : ConflictReprojection O) :
-    OpenDimExtension O (endogenousSigmaStage O cr.inConflictClass) :=
-  endogenousSigmaGenesis cr.split cr.inConflictClass cr.flagged
+    OpenDimExtension O (probeStage O cr.inConflictClass) :=
+  openByProbe cr.split cr.inConflictClass cr.flagged
 
 /-- Finite `0`-axiom witness of conflict re-projection spawning a new axis without disturbing
 unrelated states (`true` stays `PUnit` while the merged conflict class `false` spawns `ULift Bool`). -/
@@ -418,7 +418,7 @@ private def conflictSplit : DynamicFiberSplit conflictStage :=
 
 def conflictAxisWitness :
     OpenDimExtension conflictStage
-      (endogenousSigmaStage conflictStage conflictFlagClass) :=
+      (probeStage conflictStage conflictFlagClass) :=
   conflictReprojectionSpawnsAxis
     { split := conflictSplit
       inConflictClass := conflictFlagClass

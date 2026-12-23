@@ -10,7 +10,9 @@ import Dao.Core.Meta
 import Dao.Core.Structure.OrderAndCycles
 
 /-!
-# Relational Genesis: `0`-Axiom Discrete Architecture & Firewalls (`Dao.Learning.Discrete.RelationalGenesis`)
+# Discrete Residual, Attention and Slot Models (`Dao.Learning.Discrete.RelationalGenesis`)
+
+All update rules, projections, keys and slot limits are given. Nothing here is learned or formed.
 
 Proved inside this model:
 - `0`-axiom (`Init` + `Dao.Core.*` only, zero Mathlib, `set_option genInjectivity false` -> strict `#[]`)
@@ -18,7 +20,7 @@ Proved inside this model:
   - `pureChainDrainsVsResidualBusPreserves` & `unboundedResidualExplosionWall` (plus pre-norm residual viability)
   - `fixedTopologyFiberSplitVsDynamicGluing` & `singleHeadCrossedObstructionVsMultihead`
   - `linearTransportBlindToParityVsExpandCut`
-  - `dissipativePressureForcesCompression`
+  - `boundedSlotsForceCollision`
   - `entangledSubstrateSurgeryDilemma` & `anchoredCouplingSurvivesVsUnanchoredStripped`
   - `coopStatePrefixSwitchEscape` (`验 ⊭`) & `sharedSubstrateCouplingIsOughtBoundary` (`独 ⊭`)
 - Includes `intLipResidualShiftFloor` (transplanted from `Dao.Core.Kernel.Arithmetic` §5 in Wave 2A).
@@ -28,7 +30,7 @@ External assumptions & scope (DE-30):
   of the 10 atomic theorems above (which cover all 12 conjuncts verbatim:
   1. `pureChainDrainsVsResidualBusPreserves`, 2–3. `unboundedResidualExplosionWall`,
   4. `fixedTopologyFiberSplitVsDynamicGluing`, 5. `singleHeadCrossedObstructionVsMultihead`,
-  6–7. `linearTransportBlindToParityVsExpandCut`, 8. `dissipativePressureForcesCompression`,
+  6–7. `linearTransportBlindToParityVsExpandCut`, 8. `boundedSlotsForceCollision`,
   9. `entangledSubstrateSurgeryDilemma`, 10. `anchoredCouplingSurvivesVsUnanchoredStripped`,
   11. `coopStatePrefixSwitchEscape`, 12. `sharedSubstrateCouplingIsOughtBoundary`).
   The original declaration remains preserved at `refs/salvage/pre-lean-refactor-20261220`.
@@ -772,7 +774,8 @@ private theorem lookupKeyOneZerosAppend (v : Nat) :
 /-- **`P3` Dynamic Context-Dependent Gluing vs. Static-Topology `FiberSplit`
 (`fixedTopologyFiberSplitVsDynamicGluing`):**
 static positional projection induces `FiberSplit` for every `pos`, refuting decoders and
-`Closed` certs, while `dynAttnProj` eliminates `FiberSplit`. -/
+`Closed` certs, while `dynAttnProj` has no `FiberSplit`. The second half holds by definition,
+because `contextTarget` is a condition on the same key lookup that `dynAttnProj` returns. -/
 @[pillar P3 obstruction, refines Dao.Core.Kernel.Observation.agreeRefutesClosedCert]
 theorem fixedTopologyFiberSplitVsDynamicGluing :
     (∀ pos : Nat,
@@ -983,7 +986,7 @@ theorem linearTransportBlindToParityVsExpandCut :
     · rcases p with ⟨a, b⟩
       cases a <;> cases b <;> rfl
 
-/-! ## §4. `P1 × P2` Metabolic Compression, Surgery Dilemma & Coupled Survival -/
+/-! ## §4. `P1 × P2` Bounded Slots, Surgery Dilemma & Coupled Survival -/
 
 /-- Metabolic capacity pruning `DiscreteDissipative` component preserving `{x | x ≤ C}`. -/
 def substrateCapDiss (C : Nat) : DiscreteDissipative Nat natOrderedScale Nat Unit Bool where
@@ -1003,12 +1006,13 @@ def substrateCapDiss (C : Nat) : DiscreteDissipative Nat natOrderedScale Nat Uni
       rw [subAddCancel hPos, Nat.add_zero]
       exact Nat.le_refl used
 
-/-- **`P1 × P2` Metabolic Dissipation Forces Compression
-(`dissipativePressureForcesCompression`):**
-`substrateCapDiss` keeps `{x | x ≤ C}` viable (`neutralPairGfpViability`), while `0 < C < M`
-forces slot collisions (`natPigeonholeBounded`) and `FiberSplit`. -/
+/-- **More items than slots forces a collision (`boundedSlotsForceCollision`):**
+if `M` items are put into slots numbered below `C < M`, two items share a slot
+(`natPigeonholeBounded`), so the slot number cannot tell them apart. The slot bound is a premise. It
+does not come from dissipation. The first conjunct, that `substrateCapDiss` keeps `{x | x ≤ C}`
+viable (`neutralPairGfpViability`), is a separate fact. -/
 @[pillar P1 obstruction, refines Dao.Core.Structure.OrderAndCycles.natPigeonholeBounded]
-theorem dissipativePressureForcesCompression
+theorem boundedSlotsForceCollision
     (C M : Nat) (hC : 0 < C) (hLt : C < M) :
     (Closed ((substrateCapDiss C).allowedStepRel (fun _ _ => True))
         ((substrateCapDiss C).sublevel C) ∧
@@ -1296,7 +1300,7 @@ theorem anchoredCouplingSurvivesVsUnanchoredStripped
     have hK := hCert.kernel hs₀
     exact ⟨hK, kernelIffGfp.mp hK⟩
 
-/-! ## §5. Permanent Firewalls (`验 ⊭` & `独 ⊭`) -/
+/-! ## §5. What a Finite Prefix and the Dynamics Alone Leave Open (`验 ⊭` & `独 ⊭`) -/
 
 /-- Step operator toggling between anchored coupled dynamics and unanchored partner decay. -/
 def coopModeStep (floorB floorP : Nat) (s : CoopState) (coupled : Bool) : CoopState :=

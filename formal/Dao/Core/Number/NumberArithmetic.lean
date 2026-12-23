@@ -44,7 +44,7 @@ on `StockInitiality` or any concrete carrier:
 **Zero `Nat` / `List` / `Fin` / `sizeOf` discipline (handwritten code vs transitive/generated):**
 All handwritten definitions, propositions, and proof implementations in this module contain zero
 `Nat`, `List`, `Fin`, or `sizeOf` references. Note honestly that (a) *imported* modules
-(`Dao.Core.Meta`, ``, and `Dao.Core.Number.NumberGenesis` §5) transitively reference
+(`Dao.Core.Meta` and `Dao.Core.Number.NumberGenesis` §5) transitively reference
 `Nat`/`List` in their own unrelated sections, and (b) `genSizeOf` / `genSizeOfSpec` remain at Lean
 `v4.30.0-rc2` defaults (`true`), so compiler-generated `Nat`-valued `SizeOf` declarations exist
 for any data inductives; `collectAxioms` does not exclude those.

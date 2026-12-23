@@ -185,7 +185,7 @@
 | 二、界 | 现役 [`reserveMarginViableIff`](../../formal/Dao/Core/Dissipation/Deadlines.lean#L90) 管单次扣减，[`tracePairedLe`](../../formal/Dao/Core/Dissipation/OrderedScale.lean#L270) 管一路的收支 | 前一条要底线为正，开头不低于底线。后一条只是不等式，只给出「超了必破」。「记全了账，刚好用完还守得住」是由收支相等直接算得的，不是所引定理的原话 |
 | 二、推到一群 | 归档 `Flow.Dissipative.opens`（关不住门）与 `Flow.taking_draws_in`（要从圈外流入），见[旧书第二章](../../history/pieces/foundations-and-logic/theories/becoming/chapters/02-MAP.md#r-no-finite-part-bears-taking)。例外见[同章](../../history/pieces/foundations-and-logic/theories/becoming/chapters/02-MAP.md#r-continuing-self-fed-from-beyond) `Halving.never_rests` | 收支相符，关起门时每次取用至少净失一个单位。「流入」一条还要求每步的往来只涉及有限多处 |
 | 二、圈内的回路 | 归档 `loop_in_time_within_capacity`，在 `WhatLasts.lean` | 每个成员每步都从自己所需的那一处取一点，那一处收支相符，存量不超过上限。它从「转了那么久」推出「有回路」，没有反过来说有回路就能一直转 |
-| 三、理与界 | 现役 [`Response.conflict`](../../formal/Dao/Core/Kernel/Observation.lean#L821)、[`sharedIffCommon`](../../formal/Dao/Core/Kernel/Observation.lean#L814)；来路的作用见 [`historyDropBreaksSafetyWitness`](../../formal/Dao/Core/Kernel/BeliefFilter.lean#L532) | 规矩是由所见定做法。两两都有共同做法，不保证全体有 |
+| 三、理与界 | 现役 [`Response.conflict`](../../formal/Dao/Core/Kernel/Observation.lean#L821)、[`sharedIffCommon`](../../formal/Dao/Core/Kernel/Observation.lean#L814)；来路的作用见 [`historyDropBreaksSafetyWitness`](../../formal/Dao/Core/Kernel/BeliefFilter.lean#L533) | 规矩是由所见定做法。两两都有共同做法，不保证全体有 |
 | 三、推到将来 | 现役 [`splitPassesBad`](../../formal/Dao/Core/Kernel/FiniteLog.lean#L99)、[`exactRange`](../../formal/Dao/Core/Kernel/FiniteLog.lean#L146) | 分岔是前提，不是推论。只说到那一刻为止没响，以后再响来不来得及，是另一问。充要的那一半，要求「安全」对双重否定稳定 |
 | 三、靠多样延续 | 现役 [`Lineage.lean`](../../formal/Dao/Alignment/Theory/Lineage.lean#L281) 的 `SingleHit.finiteIff`，导读见[《雷落下以前》](UNFORESEEN.zh.md) | 每拍只打掉一种。起初至少有两种，各自都能一直生出别的种类。类型表有限且给定，后代不争资源 |
 | 三条相遇 | 现役 [`causalVoluntaryReleaseIff`](../../formal/Dao/Alignment/Theory/VoluntaryRelease.lean#L528) | 只有变与未变两种情形，变化从开头就在，松手不可撤回，转身是一次付清的代价。过早松手的耗损是设定的，该文件自己写明，这不是独立推出的发现 |
@@ -197,11 +197,11 @@
 | 越成功，越消耗所凭 | 逐步相减，直接算得，没有另写成多步的定理。定额取用、有门槛再生的多季情形，见现役 [`multiSeasonSustainabilityIff`](../../formal/Dao/Alignment/Theory/MultiSeasonRegen.lean#L459)、[`overharvestCollapseHorizon`](../../formal/Dao/Alignment/Theory/MultiSeasonRegen.lean#L390) | 每个都从同一处净取同样一份。净取的总量有没有越过补给，净取会不会随成功增长，补给跟不跟得上，都要到现场查 |
 | 一种已经证过的情形 | 归档 `selected_draw_ends`、`shared_condition_at_horizon`、`own_condition_at_horizon`、`renewed_without_gating`，见[旧书第四章](../../history/pieces/foundations-and-logic/theories/becoming/chapters/04-LIFE.md#r-what-lasts-in-full) | 只有「如此则会压到坎下」这一个方向。「后代更多」是前提，定理没有比较两类各取多少。过坎以前，两类一直同在。外来者那一条，只有一个两成员的小例子，里面没有世代 |
 | 雪蟹 | [前提被拒的记录](../../empirical/ecological/ebs-snow-crab-v1/PREMISE-REJECTION.md)，红牌 `DE-35` | 减少约 14 亿磅，捕捞约 1.24 亿磅 |
-| 多样与整齐 | 现役 [`stationaryUniformityWeaklyDominates`](../../formal/Dao/Alignment/Theory/MultiAgentCoSelection.lean#L812)、[`nonStationaryHarmonySurvivesWhileUniformityCollapses`](../../formal/Dao/Alignment/Theory/MultiAgentCoSelection.lean#L882) | 两种环境、两个成员的模型。整齐的那群起初恰好押对。反过来的那条只给出充分条件 |
+| 多样与整齐 | 现役 [`stationaryUniformityStrictlyDominates`](../../formal/Dao/Alignment/Theory/MultiAgentCoSelection.lean#L815)、[`nonStationaryHarmonySurvivesWhileUniformityCollapses`](../../formal/Dao/Alignment/Theory/MultiAgentCoSelection.lean#L885) | 两种环境、两个成员的模型。整齐的那群起初恰好押对。反过来的那条只给出充分条件 |
 | 单向的依靠 | 旧读本 `archive/v1-final:theories/becoming/daoli/THE-MAP-OF-WISDOM.zh.md` 第 5 节，渔民与贻贝床 | 一个造出来的例子 |
 | 余量预测失败 | 红牌 `DE-20`，见[登记簿](../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md) | 113 个鱼类种群，四项全败 |
-| 谈论自己的表 | 现役 [`claimsGap`](../../formal/Dao/Core/Kernel/Openness.lean#L93) | 问题与条目用同一套编号。只作类比，不支持「生命的界无穷多」 |
-| 取舍推不出来 | 现役 [`ParamIndep.notEntails`](../../formal/Dao/Core/Kernel/Boundaries.lean#L163)，立场见 [THEWAY](../../THEWAY.md#shengsheng) | 所用的律不涉及价值 |
+| 谈论自己的表 | 现役 [`claimsGap`](../../formal/Dao/Core/Kernel/Openness.lean#L96) | 问题与条目用同一套编号。只作类比，不支持「生命的界无穷多」 |
+| 取舍推不出来 | 现役 [`ParamIndep.notEntails`](../../formal/Dao/Core/Kernel/Boundaries.lean#L164)，立场见 [THEWAY](../../THEWAY.md#shengsheng) | 所用的律不涉及价值 |
 | 烛火与自建的储备 | [旧书第四章](../../history/pieces/foundations-and-logic/theories/becoming/chapters/04-LIFE.md#r-the-stock-buys-time-where-the-rebuild-draws-on-it) | 一族小模型 |
 
 细胞凋亡、鲑鱼、树荫、冬眠的熊、种子、冻存的胚胎、水熊虫、急救、蓝藻与酵母是常识性的例子，没有在这里检验。涨水与井是为说明而设的。

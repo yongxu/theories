@@ -31,7 +31,9 @@ Rank-0 `extension` module addressing four structural gaps left open by
    (`ObservedConsequenceSplit`, `endogenousIndistinguishability`):**
    - Replaces `Openness.DynamicFiberSplit`'s `probe : State → Bool` / `probeSound` oracle with
      an executable interaction word `word : List Act` whose post-interaction observations diverge,
-     and shows how any such word induces a sound `DynamicFiberSplit` without an external oracle.
+     and shows how any such word induces a sound `DynamicFiberSplit` for the property "same
+     observation after `word` as `stateA`". The word and the two worlds are supplied; how a
+     system finds them is not treated.
    - Connects `ObsTraceEq` to `Continuation.Same` and proves that trace-indistinguishable worlds
      induce identical local revision trajectories and observation traces at every step `n`.
 4. **Self-sealing hazard (`coupledSkipIff`, `flipRequiresConsequenceObservation`,
@@ -376,9 +378,10 @@ def ObservedConsequenceSplit.toOntologyStage
     sys.obs (split.word.foldl sys.worldStep w) =
     sys.obs (split.word.foldl sys.worldStep split.stateA)
 
-/-- Oracle-free bridge: under `DecidableEq Obs`, an `ObservedConsequenceSplit` constructs a
-`DynamicFiberSplit` whose `probe` is literally computed by executing `split.word` and comparing
-`sys.obs` against the post-interaction observation of `split.stateA`. -/
+/-- Bridge from a given word: under `DecidableEq Obs`, an `ObservedConsequenceSplit` constructs a
+`DynamicFiberSplit` whose `probe` runs `split.word` and compares `sys.obs` with the result from
+`split.stateA`. `live` is defined as this same comparison, so the probe decides it by
+construction. -/
 def ObservedConsequenceSplit.toDynamicFiberSplit
     {World : Type u} {Local : Type u} {Act : Type u} {Obs : Type u}
     {sys : CoupledEndogenousSystem World Local Act Obs}

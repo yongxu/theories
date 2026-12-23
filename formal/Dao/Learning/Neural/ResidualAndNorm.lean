@@ -16,29 +16,35 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Tactic
 
 /-!
-# Residual Streams, Pre-RMSNorm, AdamW Equilibrium & Edge of Stability (`Dao.Learning.ResidualAndNorm`)
+# Residual Streams, RMSNorm, AdamW & Edge of Stability (`Dao.Learning.Neural.ResidualAndNorm`)
 
 Rank-2 Mathlib domain module (`0 sorryAx`, standard axioms `[propext, Classical.choice, Quot.sound]`)
 distilling residual stream normalization, optimizer spherical equilibria, edge-of-stability walls,
 and two-timescale plasticity bounds directly onto `Dao.Core` and `Dao.Analysis`:
 
-1. `preRmsNormSphereInvariance` (`@[pillar P2 construction, refines Dao.Analysis.Dynamics.sphereNormInvariance]`):
+1. `preRmsNormSphereInvariance` (refines
+   `Dao.Analysis.Dynamics.DescentAndInvariance.sphereNormInvariance`):
    positive `0`-homogeneity of `rmsNormalize`, exact `√d` sphere projection (`0 < d, x ≠ 0`),
    and radial orthogonality `eucDot g w = 0` via `zeroHomogeneousScaleInvariant`.
-2. `nonHomogeneityBreaksScaleWall` (`@[pillar P2 obstruction]`):
-   biased / non-`0`-homogeneous objectives (`bias ≠ 0`) and Pre-RMSNorm residual blocks break
-   positive homogeneity and radial orthogonality (`eucDot g w ≠ 0`), refuting scale invariance.
+2. `biasedQuadAndPreNormNotHomogeneous` (`@[pillar P2 obstruction]`):
+   for `bias ≠ 0`, `biasedQuadObj` is not scale invariant, and its gradient is not orthogonal to `w`
+   at one point. The proof never uses `bias ≠ 0`, so the bias is not shown to be the cause. A
+   Pre-RMSNorm residual block whose branch is nonzero at some `x ≠ 0` is not positively homogeneous
+   of any degree `L > 0` at that `x`.
 3. `multilayerRmsNormEnvelope`:
    multi-layer Pre-RMSNorm residual stack additive norm band vs. unbounded step / exponential
    unnormalized blowup / contractive collapse.
-4. `adamwSphericalEquilibrium` (compatibility alias for `Dao.Analysis.Dynamics.sphereNormInvariance`):
+4. `adamwSphericalEquilibrium` (compatibility alias for
+   `Dao.Analysis.Dynamics.DescentAndInvariance.sphereNormInvariance`):
    unique spherical radius equilibrium `sStar` and angular step `√(η * lam * (2 - η * lam))` vs.
    zero-damping (`lam = 0`) norm inflation.
-5. `edgeOfStabilityInstabilityWall` (`@[pillar P2 obstruction, refines Dao.Analysis.Dynamics.overshootInstabilityWall]`):
+5. `edgeOfStabilityInstabilityWall` (refines
+   `Dao.Analysis.Dynamics.DescentAndInvariance.overshootInstabilityWall`):
    instantiates `overshootInstabilityWall` (`η > 2 / β` geometric divergence on `quadObj`),
-   non-homogeneous period-2 limit cycle above `2 / a` trapping strictly positive loss, and
+   an exact period-2 orbit from one chosen start when `2 / η < a`, with constant positive loss, and
    smooth descent regime `0 < η < 2 / L` via `smoothStepDescent`.
-6. `twoTimescaleRetentionTube` (compatibility alias for `Dao.Analysis.Dynamics.twoTimescaleDecouplingBound`):
+6. `twoTimescaleRetentionTube` (compatibility alias for
+   `Dao.Analysis.Dynamics.ContractionAndTracking.twoTimescaleDecouplingBound`):
    fast/slow plasticity tracking vs. frozen-retention drift escape, paired with
    `twoTimescaleDisturbedPrefixEscapeWall` (`验 ⊭`, via `Dao.Core.Kernel.FiniteLog`).
 -/
@@ -91,14 +97,14 @@ noncomputable def biasedQuadObj (bias : ℝ) (w : Fin 1 → ℝ) : ℝ :=
 def biasedQuadGrad (bias : ℝ) (w : Fin 1 → ℝ) : Fin 1 → ℝ :=
   fun _ => w 0 + bias
 
-/-- **`P2` Non-Homogeneity Breaks Scale Invariance (`nonHomogeneityBreaksScaleWall`):**
-1. For any `bias ≠ 0`, `biasedQuadObj bias` breaks positive `0`-homogeneity and has nonzero
-   radial inner product `eucDot (biasedQuadGrad bias w) w ≠ 0` at `w := ![|bias| + 1]`,
-   refuting radial orthogonality and scale invariance.
+/-- **`P2` Non-Homogeneity Breaks Scale Invariance (`biasedQuadAndPreNormNotHomogeneous`):**
+1. At `w := ![|bias| + 1]`, `biasedQuadObj bias` is not positively `0`-homogeneous and the radial
+   inner product `eucDot (biasedQuadGrad bias w) w` is not zero. The premise `_hBias` is unused:
+   this holds for `bias = 0` too, so the bias is not shown to be the cause.
 2. Any Pre-RMSNorm residual block `preRmsNormBlock g` with `x ≠ 0` and `g (rmsNormalize x) ≠ 0`
    breaks positive `L`-homogeneity for every `L > 0`. -/
 @[pillar P2 obstruction]
-theorem nonHomogeneityBreaksScaleWall {bias : ℝ} (_hBias : bias ≠ 0) :
+theorem biasedQuadAndPreNormNotHomogeneous {bias : ℝ} (_hBias : bias ≠ 0) :
     (let w : Fin 1 → ℝ := fun _ => |bias| + 1
      ¬ (∀ c : ℝ, 0 < c → biasedQuadObj bias (c • w) = biasedQuadObj bias w) ∧
      HasDerivAt (fun c : ℝ => biasedQuadObj bias (c • w))
@@ -413,7 +419,7 @@ theorem adamwSphericalEquilibrium {d : ℕ} (η lam : ℝ) (w g : Fin d → ℝ)
       (η * c / Real.sqrt sStarNorm = Real.sqrt κ)) :=
   sphereNormInvariance η lam w g hOrth
 
-/-! ## §4. Edge-of-Stability Instability Wall, Period-2 Limit Cycle & Smooth Descent -/
+/-! ## §4. Edge-of-Stability Instability Wall, a Period-2 Orbit & Smooth Descent -/
 
 /-- Non-homogeneous softening potential `softLoss a c x = (a / 2) * log (1 + (x - c)^2)`. -/
 noncomputable def softLoss (a c x : ℝ) : ℝ :=
@@ -552,7 +558,7 @@ theorem edgeOfStabilityInstabilityWall :
     have hCoeff : 0 < η * (1 - L * η / 2) := mul_pos hη (by linarith)
     exact ⟨hCoeff, (smoothStepDescent hDiff hSmooth).2.1 η⟩
 
-/-! ## §5. Two-Timescale Retention Tube & Permanent Firewalls (`验 ⊭`, `独 ⊭`) -/
+/-! ## §5. Two-Timescale Retention Tube & a Late Escape That Prefixes Miss (`验 ⊭`) -/
 
 /-- **Two-Timescale Plasticity Retention Tube (`twoTimescaleRetentionTube`):**
 1-line compatibility alias for `Dao.Analysis.Dynamics.ContractionAndTracking.twoTimescaleDecouplingBound`. -/

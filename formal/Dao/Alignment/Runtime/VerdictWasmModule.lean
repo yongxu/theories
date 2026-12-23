@@ -16,13 +16,13 @@ set_option genInjectivity false
 /-!
 # Verified Zero-Import, Zero-Float WASM32 Verdict Compiler & Refinement (`Dao.Alignment.Runtime.VerdictWasmModule`)
 
-Strict `#[]` zero-axiom (`Init` + `Dao.Core.*` + `Dao.Alignment.{Refinement,VerdictKernel,WasmCore}`
+Strict `#[]` zero-axiom (`Init` + `Dao.Core.*` + the imported `Dao.Alignment.Runtime.*`
 ONLY; zero `Mathlib`, zero `Dao.Analysis`, zero `IO`, zero `UInt64`, zero `deriving`, zero
 `omega`/`simp`, zero `sorry`/`axiom`) verified compiler from `Dao.Alignment.Runtime.VerdictKernel` to
-executable zero-import, zero-float WASM 1.0 bytecode (`WasmCore.encodeModule`):
+executable zero-import, zero-float WASM 1.0 bytecode (`WasmCodec.encodeModule`):
 
 1. **All 17 Scalar Kernel Functions (`dominant_target_idx` .. `bitmap_airgap_ok`)**: compiled to
-   `WasmCore.WFunc`s inside `verifiedVerdictWasmModule` with exact universal refinement theorems
+   `WasmAst.WFunc`s inside `verifiedVerdictWasmModule` with exact universal refinement theorems
    for ALL `u64` inputs (`< 2^64`).
 2. **Wire Cert & `eval_cut_bitmask` Fixed-Point Solver**: compiled over linear memory (`1` page =
    `65536` bytes) with exact universal refinement (`verifiedVerdictWasm_refines_evalCutBitmask`).

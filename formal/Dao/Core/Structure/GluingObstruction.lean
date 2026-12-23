@@ -32,16 +32,16 @@ set_option backward.match.sparseCases false
    messages; hiding the message from agent 2 rules out 2 messages and allows 3 messages under both
    `a2 = 0` and `a2 = 1`; intersecting agent 2's per-situation allowed sets before grouping yields
    a false positive).
-6. `minimalBitRestoresGluingIff` (plus `binaryBitRestoresIff` and `k3NoSingleBitRepair`): exact
+6. `oneBitRepairsTableIff` (plus `binaryBitRestoresIff` and `k3NoSingleBitRepair`): exact
    characterization of when adding one shared 1-bit signal (`Bool`) gives a finite response table
    `(states, menu, ok)` a correct non-blocking response rule, reusing `FiniteResponse.repairIff`,
-   `FiniteResponse.supplementIff`, `FiniteResponse.yesNoIff`, and `FiniteReading.extraIff`. Despite
-   the name, these are not statements about `OverlapSystem` or `GlobalSection`; the XOR triangle of
+   `FiniteResponse.supplementIff`, `FiniteResponse.yesNoIff`, and `FiniteReading.extraIff`.
+   These are not statements about `OverlapSystem` or `GlobalSection`; the XOR triangle of
    item 4 is not repaired by any bit (`noBitRepairsXor`).
 7. Countermodels. For `acyclicOverlapGlues`: `droppingSerialExtBreaksGluing`,
    `droppingRootNonemptyBreaksGluing`, and `droppingParentLtBreaksTreeConclusion` each drop one
    premise and refute its tree conclusion. For `acyclicOverlapGluesGlobal`: `xorFin3DropsOnlyOff`
-   drops only the off-tree clause of `SupportedOnTree`. `droppingAcyclicityBreaksGluing` drops no
+   drops only the off-tree clause of `SupportedOnTree`. `treeSectionWithoutGlobalSection` drops no
    premise of `acyclicOverlapGlues`: every hypothesis and the tree conclusion hold there, and only
    the stronger `GlobalSection` fails. For `cycleGluesIffHolonomyFixpoint`:
    `holonomyFixpointWithoutDomainStayInsufficient` drops domain-staying on intermediate iterates.
@@ -208,7 +208,7 @@ If an overlap system on `Fin n` admits a rooted parent-before-child tree orderin
 nonempty root domain and serial pairwise extension along every parent→child tree edge, then an
 assignment compatible along the tree edges (`TreeGlobalSection`) exists constructively (zero
 `Classical.choice`). Acyclicity is a property of `T`, not of `S`: `S` may carry further constraints
-off the tree, and `GlobalSection S` can still fail (`droppingAcyclicityBreaksGluing`). See
+off the tree, and `GlobalSection S` can still fail (`treeSectionWithoutGlobalSection`). See
 `acyclicOverlapGluesGlobal` for the version that concludes `GlobalSection S`. -/
 theorem acyclicOverlapGlues {n : Nat} {V : Type v}
     (S : OverlapSystem (Fin n) V) (T : FiniteTreeOrder n)
@@ -672,7 +672,7 @@ theorem asymmetricVisibilityIntersectionWitness :
     rintro ⟨a2, ⟨act1, hJ, hY⟩, ⟨act2, hB, hD⟩⟩
     cases a2 <;> cases act1 <;> cases act2 <;> first | exact hJ | exact hY | exact hB | exact hD
 
-/-! ## 6. Minimal 1-Bit Signals for Finite Response Tables (`minimalBitRestoresGluingIff`)
+/-! ## 6. One Added Bit for Finite Response Tables (`oneBitRepairsTableIff`)
 
 These results are about a finite response table `(states, menu, ok)`, not about `OverlapSystem`. -/
 
@@ -694,14 +694,14 @@ theorem obstructionSplitBoolIff {S : Type u} {A : Type v}
     refine ⟨s, ms, t, mt, fun heq => ?_⟩
     exact Bool.noConfusion (hs.symm.trans (heq.trans ht))
 
-/-- **1-Bit Signal and Non-Blocking Response Rules (`minimalBitRestoresGluingIff`):**
+/-- **1-Bit Signal and Non-Blocking Response Rules (`oneBitRepairsTableIff`):**
 Given a finite response table `(states, menu, ok)` with base observation `see : S → E`,
 adding a single shared 1-bit signal `bit : S → Bool` admits a correct non-blocking response rule
 `f : E × Bool → Option A` **iff** `bit` takes both values (`false` and `true`) on every irreducible
 obstruction left unsplit by `see`. Connects `FiniteResponse.repairIff` and
 `FiniteResponse.supplementIff`. No `OverlapSystem` occurs: the statement does not say when a bit
 restores a `GlobalSection`. -/
-theorem minimalBitRestoresGluingIff {S : Type u} {A : Type v} {E : Type w}
+theorem oneBitRepairsTableIff {S : Type u} {A : Type v} {E : Type w}
     (states : List S) (menu : List A) (ok : S → A → Prop)
     (see : S → E) (bit : S → Bool)
     [DecidableEq E] [∀ s a, Decidable (ok s a)] :
@@ -741,7 +741,7 @@ theorem restoringBitMustBeNonconstant {S : Type u} {A : Type v} {E : Type w}
     have hHid : ¬ c.Split see :=
       c.notSplit (z := z) (fun s ms => hSame s (hSub s ms))
     obtain ⟨⟨s, ms, hs⟩, ⟨t, mt, ht⟩⟩ :=
-      (minimalBitRestoresGluingIff states menu ok see bit).mp hRestored c hIrr hHid
+      (oneBitRepairsTableIff states menu ok see bit).mp hRestored c hIrr hHid
     exact ⟨⟨s, c.listed s ms, hs⟩, ⟨t, c.listed t mt, ht⟩⟩
 
 /-- **Binary 1-Bit Restoration (`binaryBitRestoresIff`):**
@@ -883,13 +883,13 @@ def xorFin3 : OverlapSystem (Fin 3) Bool where
     | 0, 1 | 1, 0 | 1, 2 | 2, 1 | 2, 0 | 0, 2 => a ≠ b
     | _, _ => True
 
-/-- **Tree section without global section (`droppingAcyclicityBreaksGluing`):**
+/-- **Tree section without global section (`treeSectionWithoutGlobalSection`):**
 On `xorFin3` with tree order `pathTree3`, every hypothesis of `acyclicOverlapGlues` holds (root
 nonempty, every edge serially extendable) and so does its conclusion `TreeGlobalSection`, yet the
-constraint between `2` and `0`, which is off the tree, rules out `GlobalSection`. Despite the name,
-no premise of `acyclicOverlapGlues` is dropped here: what is refuted is the stronger conclusion
+constraint between `2` and `0`, which is off the tree, rules out `GlobalSection`.
+No premise of `acyclicOverlapGlues` is dropped here: what is refuted is the stronger conclusion
 `GlobalSection`. For the premise that restores it, see `xorFin3DropsOnlyOff`. -/
-theorem droppingAcyclicityBreaksGluing :
+theorem treeSectionWithoutGlobalSection :
     (∃ x₀, xorFin3.dom ⟨0, pathTree3.pos⟩ x₀) ∧
     (∀ (j : Nat) (hj0 : 0 < j) (hjn : j < 3) (x : Bool),
       xorFin3.dom ⟨pathTree3.parent j hj0 hjn, Nat.lt_trans (pathTree3.parentLt j hj0 hjn) hjn⟩ x →
@@ -950,8 +950,8 @@ theorem xorFin3DropsOnlyOff :
     (¬ ∀ i j x y, i ≠ j → ¬ TreeEdge pathTree3 i j → ¬ TreeEdge pathTree3 j i →
       xorFin3.dom i x → xorFin3.dom j y → xorFin3.compat i j x y) ∧
     ¬ GlobalSection xorFin3 := by
-  refine ⟨droppingAcyclicityBreaksGluing.1, droppingAcyclicityBreaksGluing.2.1, ?_, ?_, ?_,
-    droppingAcyclicityBreaksGluing.2.2.2⟩
+  refine ⟨treeSectionWithoutGlobalSection.1, treeSectionWithoutGlobalSection.2.1, ?_, ?_, ?_,
+    treeSectionWithoutGlobalSection.2.2.2⟩
   · exact finThreeCases (fun _ _ => trivial) (fun _ _ => trivial) (fun _ _ => trivial)
   · intro i j x y _ _ _
     exact finThreeCases (P := fun i => ∀ j, xorFin3.compat i j x y → xorFin3.compat j i y x)

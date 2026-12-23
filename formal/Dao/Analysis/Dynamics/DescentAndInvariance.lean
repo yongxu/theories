@@ -19,8 +19,16 @@ import Mathlib.Tactic
 # Smooth Descent, Overshoot Escape & Spherical Norm Invariance (`Dao.Analysis.Dynamics.DescentAndInvariance`)
 
 Proved inside this model:
-- `L`-smooth quadratic upper bound, deterministic/noisy gradient descent steps, overshoot
-  instability wall, and spherical / zero-homogeneous norm invariance.
+**Main theorem.** `smoothStepDescent`: let `f` have gradient `g`, with `g` `L`-Lipschitz. The step
+`w - η • g w` changes `f` by at most `-η * (1 - L * η / 2) * ‖g w‖²`. For `0 ≤ L` and noise with
+mean zero and second moment at most `σ²`, the mean change is at most that plus
+`(L * η² / 2) * σ²`.
+
+- `overshootInstabilityWall`: on the quadratic `(β / 2) * w²` with `0 < β`, steps with `η > 2 / β`
+  diverge from the start `w = 1`.
+- `zeroHomogeneousScaleInvariant`: a function that depends only on the direction of `w` has a
+  gradient orthogonal to `w`. `sphereNormInvariance`: how the norm of `w` moves under steps
+  orthogonal to `w`, with and without weight decay.
 - Merged `OvershootEscape`: `overshootNormBallEscape` and `overshootInstabilityNotViable` via
   `Dynamics.Envelopes.geometricUniformIncrement` and `Core.Dissipation.StorageEscape`.
 
@@ -452,8 +460,8 @@ under radial orthogonality `eucDot g w = 0`:
 2. Zero-damping (`lam = 0`) strict norm inflation whenever `η ≠ 0` and `g ≠ 0`.
 3. Fixed-radius spherical equilibrium for `0 < η, 0 < lam, η * lam < 1, 0 < gTilde`:
    `sStar := η * gTilde / √(η * lam * (2 - η * lam))` is the unique positive fixed point of
-   `s ↦ (1 - η * lam)² * s + η² * gTilde² / s`, strictly attracting from both below and above, with
-   universal angular step `η * gTilde / sStar = √(η * lam * (2 - η * lam))`.
+   `s ↦ (1 - η * lam)² * s + η² * gTilde² / s`. One step increases `s` below `sStar` and decreases
+   it above `sStar`. The angular step is `η * gTilde / sStar = √(η * lam * (2 - η * lam))`.
 4. Constant-norm tangential update (`‖u‖₂ = c > 0`, `eucDot u w = 0`) contracts globally at rate
    `(1 - η * lam)²` to `sStarNorm = η² * c² / (η * lam * (2 - η * lam))`. -/
 theorem sphereNormInvariance {d : ℕ} (η lam : ℝ) (w g : Fin d → ℝ)

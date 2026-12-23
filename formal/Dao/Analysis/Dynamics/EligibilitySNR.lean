@@ -31,9 +31,9 @@ Proved here, for every horizon `K`, every delay profile `p` and every filter `h`
 * `decayingTraceBound`: any filter whose magnitude does not increase with lag
   (a leaky integrator, or any passive decaying memory) recovers at most
   `1 / (τ + 1)` of the attainable signal for an exact delay `τ`.
-* `geometricTraceOptimum`: the stationary one-state trace `h k = γ ^ k` has
-  efficiency `x ^ τ * (1 - x)` with `x = γ ^ 2`. It is at most
-  `τ ^ τ / (τ + 1) ^ (τ + 1)`, attained at `x = τ / (τ + 1)`.
+* `geometricTraceOptimum`, `geometricTraceAttained`: for `x` in `[0, 1]`, `x ^ τ * (1 - x)` is at
+  most `τ ^ τ / (τ + 1) ^ (τ + 1)`, attained at `x = τ / (τ + 1)`. That this expression, with
+  `x = γ ^ 2`, is the efficiency of the stationary trace `h k = γ ^ k` is not proved here.
 * `forgettingCurvature`: at a minimum of task A with Hessian `Sᵀ S`, any
   velocity `v` that lowers task B's loss at rate `⟪g, v⟫` raises A's loss with
   curvature at least `⟪g, v⟫ ^ 2 / ‖S u‖ ^ 2` when `g = Sᵀ S u`.
@@ -241,7 +241,7 @@ theorem decayingTraceBound {K : ℕ} (h : Fin K → ℝ) (τ : Fin K)
     _ ≤ ∑ i, h i ^ 2 :=
         Finset.sum_le_sum_of_subset_of_nonneg hsub fun i _ _ => sq_nonneg _
 
-/-- Weighted AM–GM in the form needed for the stationary geometric trace:
+/-- Weighted AM–GM for one expression in `x`; no trace appears in the statement:
 `x ^ τ * (1 - x) ≤ τ ^ τ / (τ + 1) ^ (τ + 1)` on `[0, 1]`. -/
 theorem geometricTraceOptimum (τ : ℕ) {x : ℝ} (h0 : 0 ≤ x) (h1 : x ≤ 1) :
     ((τ : ℝ) + 1) ^ (τ + 1) * (x ^ τ * (1 - x)) ≤ (τ : ℝ) ^ τ := by
@@ -287,7 +287,8 @@ theorem geometricTraceOptimum (τ : ℕ) {x : ℝ} (h0 : 0 ≤ x) (h1 : x ≤ 1)
         mul_le_mul_of_nonneg_left hkey hτpow
     _ = (τ : ℝ) ^ τ := mul_one _
 
-/-- The stationary geometric trace attains the AM–GM bound at `x = τ / (τ + 1)`. -/
+/-- The expression `x ^ τ * (1 - x)` attains the bound of `geometricTraceOptimum` at
+`x = τ / (τ + 1)`. That a stationary trace has this value is not stated here. -/
 theorem geometricTraceAttained (τ : ℕ) :
     ((τ : ℝ) + 1) ^ (τ + 1) *
       (((τ : ℝ) / (τ + 1)) ^ τ * (1 - (τ : ℝ) / (τ + 1))) = (τ : ℝ) ^ τ := by

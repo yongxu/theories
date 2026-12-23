@@ -14,7 +14,7 @@
 本文基于 Lean 4 零逻辑公理核心新模块 [`Dao.Core.Extensions.IntersubjectiveField`](../../../formal/Dao/Core/Extensions/IntersubjectiveField.lean)，给出这座“北极星”的完整非二元形式化建构，并严明划定“可证之元场（`元`）”与“自由之行向（`道`）”之间的永久边界：
 1. **点线互织成象（`[模内已证 · Rank-0 0-ax]`）：** 在非二元「文」的上下文里，节点由所经切面共同唯一决定（`nodeDeterminedByIncidentSlices`）；当动力学沿纤维传输且安全性质对节点封闭时，涌现边可从任一代表元真实抬升、`Box dyn Safe` 对涌现节点封闭并与 `Box (inducedEdge F dims dyn) Safe` 逐点一致（`emergentGraphCoheresOfFiberRespecting`）；反之，节点内的任意 `Box` 分裂即证伪一切节点封闭证书（`emergentNodeSplitRefutesClosedCert`、`mutualConstitutionWitness`）。
 2. **借「象」见「场」而不以图代地（`[模内已证 · Rank-0 0-ax]`）：** 只要存在包含在可行域 `Viable` 内、且在象导策略步进 `s ↦ A.step s (A.pol (A.img s))` 下封闭的稳态盆 `K`，该“场的象”便导引闭环轨迹永远留在存续核 `Gfp` 之中（`faithfulFieldImageGuidesViableAction`）；同时，任何有损之「象」永不等同于穷尽之「场」，只要 `A.img` 合并了一对撕裂 `Viable` 的状态，一切封闭于「象」的证书与仅读「象」的策略必集体致盲（`fieldImageNeverEqualsExhaustiveField`）。
-3. **主体间性三难：超越「齐同」与「乱」，抵达「和」（`[模内已证 · Rank-0 0-ax]`）：** 强迫全员归于单一窄视角 `dimsA` 会致盲他方视角 `dB` 可见的裂纹，而重新并入 `dB` 立即恢复区分（`coerciveUniformityBlindsDistinctSlice`）；各执一端的孤岛同样各自无法认证共同底座（`isolatedSilosFailSharedBase`）；交叉生存约束永不可无损压扁为单标量全序（`crossContextScalarCollapseRefutesHarmony`）。唯有让不同切面在不相互吞并的前提下拼接互镜（`dimsA ++ dimsB`），方能同时修复双方盲区、守住共同底座（`intersubjectiveJointMirrorRestoresSharedBase`、`intersubjectiveTrilemmaWitness`）。
+3. **主体间性三难：超越「齐同」与「乱」，抵达「和」（`[模内已证 · Rank-0 0-ax]`）：** 强迫全员归于单一窄视角 `dimsA` 会致盲他方视角 `dB` 可见的裂纹，而重新并入 `dB` 立即恢复区分（`coerciveUniformityBlindsDistinctSlice`）；各执一端的孤岛同样各自无法认证共同底座（`isolatedSilosFailSharedBase`）；交叉生存约束永不可无损压扁为单标量全序（`crossContextScalarCollapseRefutesHarmony`）。把两份切面表拼接起来（`dimsA ++ dimsB`），便细化双方视角，并分开各自合并的那一对。共同底座能由拼接后的表读出，在一般情形里是前提（`joinedListSeparatesBothMerges`），在两比特例子里已核对（`singleAndJoinedListsWitness`）。
 4. **开放生成不动点与跨载体方向性校准（`[模内已证 · Rank-0 0-ax]`）：** 任何静态写死的“内容完备全图”必在对角线上留出不可言说的盲缝（`sealedMapRefutedByDiagonalOpenness`）；真正恒常的北极星，是跨越任意有限次“开维”扩展链 `OpenExtensionChain` 依然严格保持不变的**开放生成节律本身**——既保守无损保存早先一切结构全称律与活性上下文，又永不自我封死（`openGenerativeRhythmInvariance`）。在此节律之上，不同状态载体与切片空间的异质主体借方向性保纤维桥接 $h : S_A \to S_B$ 将 $B$ 的节点不变律无损拉回 $A$，并以 $A$ 的内部分裂诊断 $B$ 的盲区（`sharedMetaGrammarCalibratesDistinctAgents`）。
 5. **元场照亮，道须人行（`[模内已证 · Rank-0 0-ax]` + `【立】`）：** 有限历史共识永不担保未来不裂（`Boundaries.soundPrefixMonitorPassesBad`）；描写元场如何运作的规律，永不逻辑推出或强迫生命“应当如何存在（`be`）”（`ParamIndep.notEntails`）。规律照亮整片海域，自由立向向生生敞开的“道”，完整归还 [`THEWAY.md`](../../../THEWAY.md)。
 
@@ -32,7 +32,7 @@
 ```mermaid
 flowchart TB
   WEN["一 · 文之互织（Dao.Core.Extensions.IntersubjectiveField · §2）<br/>线交成点（nodeDeterminedByIncidentSlices）· 点以线驻<br/>→ 涌现图一致性与节点分裂（emergentGraphCoheresOfFiberRespecting）"] -->|"点线共织，显形而不等同大地"| XIANG["二 · 场的象与可行行动（§3）<br/>faithfulFieldImageGuidesViableAction（Gfp 存续）<br/>fieldImageNeverEqualsExhaustiveField（图≠地之铁壁）"]
-  XIANG -->|"单象皆盲 · 齐同亦盲 · 乱则共枯"| HE["三 · 主体间性互镜之「和」（§4 & §5）<br/>intersubjectiveJointMirrorRestoresSharedBase（dimsA ++ dimsB）<br/>sharedMetaGrammarCalibratesDistinctAgents（跨载体拉回与诊断）"]
+  XIANG -->|"单象皆盲 · 齐同亦盲 · 乱则共枯"| HE["三 · 主体间性互镜之「和」（§4 & §5）<br/>joinedListSeparatesBothMerges（dimsA ++ dimsB）<br/>sharedMetaGrammarCalibratesDistinctAgents（跨载体拉回与诊断）"]
   HE -->|"任何静态全图皆在 P4 对角线破格"| STAR["四 · 开放生成不动点「北极星」（元 · §5）<br/>OpenExtensionChain & openGenerativeRhythmInvariance<br/>（保守保真一切既有真理 × 永不封死 ¬ SealingConstraint）"]
   STAR -.->|"照亮地形而不替代立心（验 ⊭ · 独 ⊭，§7）"| DAO["五 · 自由之「道」（THEWAY.md · 【立】）<br/>看清自锁与生生之后，生命自由选择向未来与他者敞开地去 be"]
 ```
@@ -41,7 +41,7 @@ flowchart TB
 
 ## 2. 「文」之互织：点由线生，线以点驻，共织成象
 
-在 [`Dao.Core.Extensions.AttentionAndCompression`](../../../formal/Dao/Core/Extensions/AttentionAndCompression.lean) 中，我们已经确立了切面簇 [`SliceFamily`](../../../formal/Dao/Core/Extensions/AttentionAndCompression.lean#L83) $F : I \to S \to \mathrm{Obs}$ 与焦点纤维 [`focusFiber`](../../../formal/Dao/Core/Extensions/AttentionAndCompression.lean#L88) $\mathrm{focusFiber}_F(\mathrm{dims}, s, t)$。现在把底层动态转化关系 $\mathrm{dyn} : S \to S \to \mathrm{Prop}$ 放进同一个关系网络里，定义由当前节点等价类所诱导的涌现边关系 [`inducedEdge`](../../../formal/Dao/Core/Extensions/IntersubjectiveField.lean#L91)：
+在 [`Dao.Core.Extensions.AttentionAndCompression`](../../../formal/Dao/Core/Extensions/AttentionAndCompression.lean) 中，我们已经确立了切面簇 [`SliceFamily`](../../../formal/Dao/Core/Extensions/AttentionAndCompression.lean#L87) $F : I \to S \to \mathrm{Obs}$ 与焦点纤维 [`focusFiber`](../../../formal/Dao/Core/Extensions/AttentionAndCompression.lean#L92) $\mathrm{focusFiber}_F(\mathrm{dims}, s, t)$。现在把底层动态转化关系 $\mathrm{dyn} : S \to S \to \mathrm{Prop}$ 放进同一个关系网络里，定义由当前节点等价类所诱导的涌现边关系 [`inducedEdge`](../../../formal/Dao/Core/Extensions/IntersubjectiveField.lean#L91)：
 
 $$\mathrm{inducedEdge}_F(\mathrm{dims}, \mathrm{dyn}, s, t) \;\Longleftrightarrow\; \exists s', t' \in S,\; \mathrm{focusFiber}_F(\mathrm{dims}, s, s') \land \mathrm{focusFiber}_F(\mathrm{dims}, t, t') \land \mathrm{dyn}(s', t').$$
 
@@ -59,12 +59,12 @@ $$\mathrm{inducedEdge}_F(\mathrm{dims}, \mathrm{dyn}, s, t) \;\Longleftrightarro
 
 ## 3. 借「象」见「场」：指引活的行动，却永不把「象」误认为「场」
 
-有了点线织出的「象」，有限存在者终于得以“看见场”并展开闭环行动。我们将一个**靠「场的象」导引行动的系统**形式化为 [`FieldImageAction`](../../../formal/Dao/Core/Extensions/IntersubjectiveField.lean#L320)：包含底层世界单步演化 `step : S → Act → S`、面向有限观察者的压缩象投射 `img : S → Img`，以及仅基于「象」做决断的策略 `pol : Img → Act`，闭环轨迹记为 [`guidedIter`](../../../formal/Dao/Core/Extensions/IntersubjectiveField.lean#L326)。
+有了点线织出的「象」，有限存在者终于得以“看见场”并展开闭环行动。我们将一个**靠「场的象」导引行动的系统**形式化为 [`FieldImageAction`](../../../formal/Dao/Core/Extensions/IntersubjectiveField.lean#L321)：包含底层世界单步演化 `step : S → Act → S`、面向有限观察者的压缩象投射 `img : S → Img`，以及仅基于「象」做决断的策略 `pol : Img → Act`，闭环轨迹记为 [`guidedIter`](../../../formal/Dao/Core/Extensions/IntersubjectiveField.lean#L327)。
 
 这里并立着两条互为表里的基石定理 `[模内已证 · Rank-0 0-ax]`：
-1. **正面定理 · 象导闭环稳态盆足以护航永续行动（[`faithfulFieldImageGuidesViableAction`](../../../formal/Dao/Core/Extensions/IntersubjectiveField.lean#L336)）：**
+1. **正面定理 · 象导闭环稳态盆足以护航永续行动（[`faithfulFieldImageGuidesViableAction`](../../../formal/Dao/Core/Extensions/IntersubjectiveField.lean#L337)）：**
    存在者不需要拥有“直读全宇宙底层细节”的上帝视角。只要存在一个包含在可行域 `Viable` 之内、且在象导策略步进 `s ↦ A.step s (A.pol (A.img s))` 下封闭的稳态盆 `K`，则盆中一切状态都稳居最大不动点存续核 `Gfp` 之内，沿任意有限与无限步 `guidedIter A t s` 永保 `Viable`。
-2. **反面铁壁 · 「象」永不等同于穷尽之「场」（[`fieldImageNeverEqualsExhaustiveField`](../../../formal/Dao/Core/Extensions/IntersubjectiveField.lean#L359)）：**
+2. **反面铁壁 · 「象」永不等同于穷尽之「场」（[`fieldImageNeverEqualsExhaustiveField`](../../../formal/Dao/Core/Extensions/IntersubjectiveField.lean#L360)）：**
    无论一幅「场的象」此前多么顺手，一旦底层世界出现一对在 `A.img` 上完全重合、却在 `Viable` 上生死分叉的状态 $(s_1, s_2)$，则不仅所有封闭于 `img` 的安全证书全部失效，而且**一切仅读「象」的策略 `pol` 在 $s_1$ 与 $s_2$ 上被迫发出完全相同的动作（`A.pol (A.img s₁) = A.pol (A.img s₂)`）**——带着瞎眼把系统推入深渊。
 
 **看见「象」的力量，与承认「象」不是「场」本身，缺一不可。**
@@ -77,11 +77,11 @@ $$\mathrm{inducedEdge}_F(\mathrm{dims}, \mathrm{dyn}, s, t) \;\Longleftrightarro
 
 | 认知与组织体制 | 形式特征 | 定理见证 | 宿命结局 |
 | :--- | :--- | :--- | :--- |
-| **一 · 强迫「齐同」** | 霸权式强制全体仅看单一视角 `dimsA`（甚至强压交叉价值为单标量全序 `le`） | [`coerciveUniformityBlindsDistinctSlice`](../../../formal/Dao/Core/Extensions/IntersubjectiveField.lean#L377)<br>[`crossContextScalarCollapseRefutesHarmony`](../../../formal/Dao/Core/Extensions/IntersubjectiveField.lean#L476) | 抹杀只有他方切面 `dB` 才看得见的底座裂口；若重接 `dB :: dimsA` 立即恢复精化并劈开盲区 |
-| **二 · 孤岛之「乱」** | 主体 $A$ 仅看 `dimsA`、主体 $B$ 仅看 `dimsB`，互不连通校准 | [`isolatedSilosFailSharedBase`](../../../formal/Dao/Core/Extensions/IntersubjectiveField.lean#L394) | 各自持有局部自洽的碎片之象，却**双方单独都无法认证**共同依赖的 `SharedBase` |
-| **三 · 互镜之「和」** | 不擦除各自切面特征，拼接互镜成 `dimsA ++ dimsB` | [`intersubjectiveJointMirrorRestoresSharedBase`](../../../formal/Dao/Core/Extensions/IntersubjectiveField.lean#L415)<br>[`intersubjectiveTrilemmaWitness`](../../../formal/Dao/Core/Extensions/IntersubjectiveField.lean#L445) | 联合纤维严格精化双方各自视域，同时拆穿两侧单独看不见的盲区，在异质共在之中重构精确的共享底座证书 |
+| **一 · 强迫「齐同」** | 霸权式强制全体仅看单一视角 `dimsA`（甚至强压交叉价值为单标量全序 `le`） | [`coerciveUniformityBlindsDistinctSlice`](../../../formal/Dao/Core/Extensions/IntersubjectiveField.lean#L378)<br>[`crossContextScalarCollapseRefutesHarmony`](../../../formal/Dao/Core/Extensions/IntersubjectiveField.lean#L479) | 抹杀只有他方切面 `dB` 才看得见的底座裂口；若重接 `dB :: dimsA` 立即恢复精化并劈开盲区 |
+| **二 · 孤岛之「乱」** | 主体 $A$ 仅看 `dimsA`、主体 $B$ 仅看 `dimsB`，互不连通校准 | [`isolatedSilosFailSharedBase`](../../../formal/Dao/Core/Extensions/IntersubjectiveField.lean#L395) | 各自持有局部自洽的碎片之象，却**双方单独都无法认证**共同依赖的 `SharedBase` |
+| **三 · 互镜之「和」** | 不擦除各自切面特征，拼接互镜成 `dimsA ++ dimsB` | [`joinedListSeparatesBothMerges`](../../../formal/Dao/Core/Extensions/IntersubjectiveField.lean#L418)<br>[`singleAndJoinedListsWitness`](../../../formal/Dao/Core/Extensions/IntersubjectiveField.lean#L448) | 联合纤维严格精化双方各自视域，并分开两侧各自合并的那一对；共享底座的精确证书在一般情形里是前提，在两比特例子里已核对 |
 
-**哪些差别需要写进共同记录，取决于接手者能做什么。** 设人群中只有执行惩罚的合作者 P 和背叛者 D，处罚强度高于合作成本。先记录占比，后公布执行成本。接手者若只能二选一，要在每个正成本下保住最优个人收益，在有限的候选占比中就[必须能分清每两个不同占比](../../../formal/Dao/Alignment/Quantitative/CoGovernance.lean#L782)。保持人群不变，若允许他另选只合作不惩罚的 C，[一律选 C 就够了](../../../formal/Dao/Alignment/Quantitative/CoGovernance.lean#L812) `[模内已证 · Mathlib 3-ax]`。复核 P 和 D 的收益差仍须区分原来的处境。若只能保留自己或改用眼前同伴的做法，[相遇时可选哪两项](../../../history/explorations/direction-review-20261216/WHAT-MUST-SURVIVE-2026-12-12.zh.md#encounter-choice)又会改变记录的要求。
+**哪些差别需要写进共同记录，取决于接手者能做什么。** 设人群中只有执行惩罚的合作者 P 和背叛者 D，处罚强度高于合作成本。先记录占比，后公布执行成本。接手者若只能二选一，要在每个正成本下保住最优个人收益，在有限的候选占比中就[必须能分清每两个不同占比](../../../formal/Dao/Alignment/Quantitative/CoGovernance.lean#L786)。保持人群不变，若允许他另选只合作不惩罚的 C，[一律选 C 就够了](../../../formal/Dao/Alignment/Quantitative/CoGovernance.lean#L816) `[模内已证 · Mathlib 3-ax]`。复核 P 和 D 的收益差仍须区分原来的处境。若只能保留自己或改用眼前同伴的做法，[相遇时可选哪两项](../../../history/explorations/direction-review-20261216/WHAT-MUST-SURVIVE-2026-12-12.zh.md#encounter-choice)又会改变记录的要求。
 
 [预注册模拟 MAB1](../../../empirical/synthetic/multipolar-airgap-bootstrap/PROTOCOL.md#L15)另有具体的行动规则。混合惩罚组起初就有 30 名 C，个体[抽取模仿对象，偶有变异](../../../empirical/synthetic/multipolar-airgap-bootstrap/run_bootstrap_phase_lab.py#L152)。在 [80 对留出种子](../../../empirical/synthetic/multipolar-airgap-bootstrap/RESULTS.md#L12)上，该组每次都在前 25 轮至少一次出现 $C/(C+P)$ 高于初值。混合惩罚组与分群隔离组的守方平均末占比分别为 0.0031 和 0.9944。末占比至少 70% 且储量为正的分别有 0/80 和 80/80，验证滞后组和赢家通吃组也都为 0/80 `[实测 · 合成]`。这些结果涉及多项制度差异，不能单凭这组比较识别改变一项权限的效果。
 
@@ -92,15 +92,15 @@ $$\mathrm{inducedEdge}_F(\mathrm{dims}, \mathrm{dyn}, s, t) \;\Longleftrightarro
 到这里，一个核心问题随之浮现：**如果世界本身和具体的「象」都在不断流变，究竟什么是那个“不变的 Full Picture / 不动点 / 北极星”？**
 
 零公理证明给出了极锋利的双向裁决 `[模内已证 · Rank-0 0-ax]`：
-1. **静态内容全图绝不可能是北极星（[`sealedMapRefutedByDiagonalOpenness`](../../../formal/Dao/Core/Extensions/IntersubjectiveField.lean#L490)）：**
-   借由 Lawvere 对角线（[`Dao.Core.Kernel.Openness.gapUnsaid`](../../../formal/Dao/Core/Kernel/Openness.lean#L62)），任何封闭固定的词表或象图 `vocab : S → S → Bool` 必定漏掉自己的对角翻转 `!(vocab s s)`——**把北极星写死成一张“终极内容清单”，在数学上注定当场破产。**
-2. **真正的不动点，是“保守延拓 × 永不封死”的开放生成节律本身（[`OpenExtensionChain`](../../../formal/Dao/Core/Extensions/IntersubjectiveField.lean#L495) & [`openGenerativeRhythmInvariance`](../../../formal/Dao/Core/Extensions/IntersubjectiveField.lean#L515)）：**
-   设任意一串任意长度的有限“开维”进化链 `ch : OpenExtensionChain O₀ Oₙ`（对应旧象被盲区刺穿后不断长出新正交轴的过程）。定理 [`openGenerativeRhythmInvariance`](../../../formal/Dao/Core/Extensions/IntersubjectiveField.lean#L515) 证明，在 $O_0$ 与 $O_n$ 之间（从而在沿链任意前缀地平线上），下面**两条最高元不变性**恒常成立：
+1. **静态内容全图绝不可能是北极星（[`sealedMapRefutedByDiagonalOpenness`](../../../formal/Dao/Core/Extensions/IntersubjectiveField.lean#L493)）：**
+   借由 Lawvere 对角线（[`Dao.Core.Kernel.Openness.gapUnsaid`](../../../formal/Dao/Core/Kernel/Openness.lean#L65)），任何封闭固定的词表或象图 `vocab : S → S → Bool` 必定漏掉自己的对角翻转 `!(vocab s s)`——**把北极星写死成一张“终极内容清单”，在数学上注定当场破产。**
+2. **真正的不动点，是“保守延拓 × 永不封死”的开放生成节律本身（[`OpenExtensionChain`](../../../formal/Dao/Core/Extensions/IntersubjectiveField.lean#L498) & [`openGenerativeRhythmInvariance`](../../../formal/Dao/Core/Extensions/IntersubjectiveField.lean#L518)）：**
+   设任意一串任意长度的有限“开维”进化链 `ch : OpenExtensionChain O₀ Oₙ`（对应旧象被盲区刺穿后不断长出新正交轴的过程）。定理 [`openGenerativeRhythmInvariance`](../../../formal/Dao/Core/Extensions/IntersubjectiveField.lean#L518) 证明，在 $O_0$ 与 $O_n$ 之间（从而在沿链任意前缀地平线上），下面**两条最高元不变性**恒常成立：
    - **保守保真不变性：** 早先阶段 $O_0$ 的一切全称结构真律 `P` 与全部活体上下文 `O₀.live c`，跨过全部后续扩展阶段 $O_n$ 依然严格双向等价保存——**演进不靠撕毁已证真实，而是在保留全部既有真象之上向外打开新维**；
    - **永不封死不变性（`¬ SealingConstraint`）：** 每一代演化出来的复合扩展永远保持敞开，绝不自封为隔绝新分裂的铁壳。
-3. **跨异质主体的方向性元校准（[`sharedMetaGrammarCalibratesDistinctAgents`](../../../formal/Dao/Core/Extensions/IntersubjectiveField.lean#L538)）：**
+3. **跨异质主体的方向性元校准（[`sharedMetaGrammarCalibratesDistinctAgents`](../../../formal/Dao/Core/Extensions/IntersubjectiveField.lean#L541)）：**
    为什么围绕着这颗北极星，连使用完全不同载体类型 $S_A \neq S_B$、完全不同观察切片体系 $I_A \neq I_B$ 的异质存在者（例如人与大语言模型、古典汉语与形式数学、科学家与社会组织），都能共享同一片主体间性大地？
-   定理 [`sharedMetaGrammarCalibratesDistinctAgents`](../../../formal/Dao/Core/Extensions/IntersubjectiveField.lean#L538) 证明：只要从 $A$ 到 $B$ 建立了方向性的保纤维映射桥 $h : S_A \to S_B$（即保留“同点归同一纤维”的元理解语法），那么：
+   定理 [`sharedMetaGrammarCalibratesDistinctAgents`](../../../formal/Dao/Core/Extensions/IntersubjectiveField.lean#L541) 证明：只要从 $A$ 到 $B$ 建立了方向性的保纤维映射桥 $h : S_A \to S_B$（即保留“同点归同一纤维”的元理解语法），那么：
    - **规律无损拉回：** $B$ 的任何节点封闭律 `SafeB` 无损拉回为 $A$ 的节点封闭律 `fun x => SafeB (h x)`；
    - **单向盲区诊断（双向桥接即双向互照）：** 只要 $A$ 在自己的节点内发现一条裂纹 $(x, y)$（同归 $A$ 纤维却撕裂 `SafeB ∘ h`），$B$ 的对应像 $(h(x), h(y))$ 就**必然**同样陷入 $B$ 的视域盲区，当场证伪 $B$ 自以为完整的证书；当 $A$ 与 $B$ 各自向对方架起此类桥接时，双向互校由此成立。**这就是“共同的认知基础”——无需拥有相同的感官或词典，只需共享同一套辨识点线、查问盲区、接续开维的元理解规律。**
 
@@ -124,7 +124,7 @@ $$\mathrm{inducedEdge}_F(\mathrm{dims}, \mathrm{dyn}, s, t) \;\Longleftrightarro
 
 1. **有限共识永不封神（`验 ⊭`，[`Dao.Core.Kernel.Boundaries.soundPrefixMonitorPassesBad`](../../../formal/Dao/Core/Kernel/Boundaries.lean#L68)）：**
    即使全体主体在过去 $T$ 步里达成百分之百的一致并安全运转，仅读有限历史前缀的监控器仍必然放行在第 $T+1$ 步才裂开的危险轨迹（`NEVER_CERTIFIED_BY_FINITE_LOGS`）。北极星永远不能被篡改为“历史已经证明我们绝对安全”的免死金牌。
-2. **场之象照亮如何 `be`，却绝不强迫生命如此去 `be`（`独 ⊭`，[`Dao.Core.Kernel.Boundaries.ParamIndep.notEntails`](../../../formal/Dao/Core/Kernel/Boundaries.lean#L163)）：**
+2. **场之象照亮如何 `be`，却绝不强迫生命如此去 `be`（`独 ⊭`，[`Dao.Core.Kernel.Boundaries.ParamIndep.notEntails`](../../../formal/Dao/Core/Kernel/Boundaries.lean#L164)）：**
    一切关于`元`的定理（`metaLaw d v`）——无论点线如何织象、齐同如何致盲、互镜如何保底、开放节律如何不绝——都只负责**把“各条路通向何处、谁在付出不可逆代价”照亮在所有主体眼前**。一旦某个法则对价值立场参数 $V$ 保持不变，而世上存在另一种不愿珍视“后来者与他者敞开未来”的立场 $v_0$，形式逻辑便**永不能**把该规律强押成道德必然律（`NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS`）。
 3. **「道」正是人在看清整幅开放场之后，自由作出的向〔生〕回应（`【立】`）：**
    在这个意义上，“北极星”与“道”恰恰在活的实践里圆满合龙——

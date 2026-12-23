@@ -27,7 +27,7 @@ Proved inside this model:
      `range f` as `S`-invariant submodules.
 2. **Matrix Exponential One-Parameter Group Flows**:
    - `matExpFlow A t = NormedSpace.exp (t • A)` for `A : Matrix n n ℝ`, with `matExpFlowZero`,
-     `matExpFlowAdd`, `matExpFlowNeg`, and bridge instances `matExpGroupFlow` / `matExpSemiFlow`
+     `matExpFlowAdd`, `matExpFlowNegMul`, and bridge instances `matExpGroupFlow` / `matExpSemiFlow`
      reusing `SymmetryFlowBridge.GroupFlow` and `SymmetryFlowBridge.SemiFlow`.
    - `hasDerivAtMatExpFlow` / `hasDerivAtMatExpFlowRight` (under `Matrix.Norms.Operator`) and
      norm-independent entrywise/trajectory derivatives `hasDerivAtMatExpFlowEntry` and

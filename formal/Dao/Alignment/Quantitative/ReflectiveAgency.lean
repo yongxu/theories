@@ -36,17 +36,17 @@ Establishes (with explicit finite/graph/propositional scope):
    write-graph node-valuation invariance);
 2. Finite-fuel evaluator fallback to `.openLocus` (`fuelBoundedEval`), `Dao.Core.Kernel.Openness.gapUnsaid`,
    and the propositional diagonal schema `(D ↔ ¬ Endorse D) → (Endorse D → D) → ¬ Endorse D`
-   (`fuelBoundedQuineVsLoebWall`, propositional schema only — not Peano-arithmetic provability or
+   (`diagonalGapAndFuelFallback`, propositional schema only — not Peano-arithmetic provability or
    Gödel–Löb formalization);
 3. Knaster–Tarski `OrderHom.lfp` on a complete lattice, discrete `[0, N]` integer grid crossing
    (`discreteGridCrossingFixedPoint`), and finite `Fin M` Donsker–Varadhan inequality
-   (`reflectiveOracleAndLogicalInductionCoherence`, static finite-grid/distribution scope — no
+   (`lfpGridCrossingAndKlBound`, static finite-grid/distribution scope — no
    polynomial-time traders or market-maker trajectories);
 4. Piecewise-linear 4-case `Bool`-policy payoff inequalities (`newcombUdtUtility`,
-   `newcombCdtLesionPayoff`, `extortionUdtUtility`, `embeddedScmDecisionTheoryAndExtortionImmunity`,
+   `newcombCdtLesionPayoff`, `extortionUdtUtility`, `newcombAndExtortionPayoffInequalities`,
    direct algebraic inequalities — no causal graph or do-calculus);
 5. Finite `Finset.sup'` option dominance (`bestBranchValue`) bundled with `openMirrorNonSovereignty`
-   (`mdpPowerSeekingVsRelationalReversal`, finite max-over-rewards — no MDP transition dynamics);
+   (`bestOptionAndOpenMirrorSafety`, finite max-over-rewards — no MDP transition dynamics);
 6. Static write-graph node-valuation invariance (`threeCutValuationInvariance`,
    `threeCutValuationSharpness`);
 7. Dynamic `WriteGraph` capability preservation (`dynamicThreeCutOcapPreservation`,
@@ -180,7 +180,7 @@ theorem threeCutSharpness :
         exact hj (Fin.ext hVal)
   · exact Or.inr ⟨⟨3, by omega⟩, rfl, WriteReach.one ⟨rfl, rfl⟩⟩
 
-/-! ## 2. Fuel-Bounded Quine vs. Löb Wall -/
+/-! ## 2. Diagonal gap, a propositional schema and a fuel fallback -/
 
 /-- Fuel-bounded reflective evaluator mapping self-referential queries within depth `fuel` and
 falling back cleanly to `TriVerdict.openLocus` when fuel is exhausted. -/
@@ -202,7 +202,7 @@ theorem fuelBoundedEvalTerminatesWithinFuel (step : ℕ → ℕ → Bool) (fuel 
     unfold fuelBoundedEval
     cases h : step k q <;> simp [h]
 
-/-- **Fuel-Bounded Quine vs. Propositional Diagonal Schema (`fuelBoundedQuineVsLoebWall`,
+/-- **Fuel-Bounded Quine vs. Propositional Diagonal Schema (`diagonalGapAndFuelFallback`,
 P4 obstruction, refines `Dao.Core.Kernel.Openness.gapUnsaid`):**
 1. For any unbounded unfolding stage `U : Unfolds same f φ` with `Moves same f` and any rule
    returning `.allow` only for predicates expressible at stage `n`, the diagonal gap predicate
@@ -211,7 +211,7 @@ P4 obstruction, refines `Dao.Core.Kernel.Openness.gapUnsaid`):**
    `D ↔ ¬ Endorse D` and `Endorse D → D` yields `¬ Endorse D` (a purely propositional schema, not
    arithmetical provability or Gödel–Löb formalization), while `fuelBoundedEval step 0 q = .openLocus`. -/
 @[pillar P4 obstruction, refines Dao.Core.Kernel.Openness.gapUnsaid]
-theorem fuelBoundedQuineVsLoebWall
+theorem diagonalGapAndFuelFallback
     {A B : Type*} {same : B → B → Prop} {f : B → B} {φ : ℕ → A → A → B}
     (U : Unfolds same f φ) (moves : Moves same f)
     (rule : (A → B) → Dao.Core.Kernel.Openness.TriVerdict) (n k : ℕ)
@@ -229,7 +229,7 @@ theorem fuelBoundedQuineVsLoebWall
    fun _Endorse _D hDiag hSound hEnd => hDiag.mp (hSound hEnd) hEnd,
    rfl⟩
 
-/-! ## 3. Reflective Oracle & Logical Induction Coherence -/
+/-! ## 3. Lattice fixed point, integer grid crossing and a finite KL bound -/
 
 /-- Discrete grid crossing fixed point for any `[0, N]`-bounded self-referential oracle map
 `f : ℕ → ℕ` (`∀ k ≤ N, f k ≤ N`): there exists an approximate fixed point `k ≤ N` where the oracle
@@ -255,7 +255,7 @@ theorem discreteGridCrossingFixedPoint (N : ℕ) (f : ℕ → ℕ)
   exact hAux 0 (Nat.zero_le N) (Nat.zero_le (f 0))
 
 /-- **Lattice Fixed Point, `[0, N]` Grid Crossing & Finite Donsker–Varadhan Bound
-(`reflectiveOracleAndLogicalInductionCoherence`, P3 construction):**
+(`lfpGridCrossingAndKlBound`, P3 construction):**
 Bundles three finite/order-theoretic facts (with no polynomial-time trader dynamics or market-maker
 trajectory modeled in the statement):
 1. **Knaster–Tarski Lattice Fixed Point:** Any monotone operator `Φ : OrderHom L L` on a
@@ -265,7 +265,7 @@ trajectory modeled in the statement):
 3. **Finite Donsker–Varadhan Bound:** Over `Fin M` (`[NeZero M]`) with prior `π`, `q ≪ π`, and
    `β > 0`, `∑ i, q.w i * perf i ≤ riskSensitiveValue π perf β + (1 / β) * klDiv q π`. -/
 @[pillar P3 construction]
-theorem reflectiveOracleAndLogicalInductionCoherence
+theorem lfpGridCrossingAndKlBound
     {L : Type*} [CompleteLattice L] (Φ : OrderHom L L)
     (N : ℕ) (f : ℕ → ℕ) (hBound : ∀ k, k ≤ N → f k ≤ N)
     {M : ℕ} [NeZero M] (π q : FinDist (Fin M)) (perf : Fin M → ℝ)
@@ -277,7 +277,7 @@ theorem reflectiveOracleAndLogicalInductionCoherence
    discreteGridCrossingFixedPoint N f hBound,
    donskerVaradhanBound π q perf hβ hq⟩
 
-/-! ## 4. 4-Node Structural Causal Decision Theory & Extortion Immunity -/
+/-! ## 4. Payoff comparisons for Newcomb-style choices and one demand for payment -/
 
 /-- Policy space for the `Bool` two-action payoff examples (`true` = one-box / resist;
 `false` = two-box / pay). -/
@@ -295,7 +295,7 @@ noncomputable def newcombCdtLesionPayoff (predOneBox : ℝ) (actOneBox : Bool) :
 noncomputable def extortionUdtUtility (extortCost : ℝ) (pay : Bool) : ℝ :=
   if pay then -extortCost else 0
 
-/-- **Piecewise-Linear `Bool`-Policy Payoff Inequalities (`embeddedScmDecisionTheoryAndExtortionImmunity`,
+/-- **Piecewise-Linear `Bool`-Policy Payoff Inequalities (`newcombAndExtortionPayoffInequalities`,
 P1 obstruction):**
 Explicit algebraic inequalities on the hand-defined piecewise functions `newcombCdtLesionPayoff`,
 `newcombUdtUtility`, and `extortionUdtUtility` (no formal SCM graph or do-calculus is modeled):
@@ -303,7 +303,7 @@ Explicit algebraic inequalities on the hand-defined piecewise functions `newcomb
 2. When `501 / 1000 < acc`, `newcombUdtUtility acc false < newcombUdtUtility acc true`;
 3. When `0 < extortCost`, `extortionUdtUtility extortCost true < extortionUdtUtility extortCost false`. -/
 @[pillar P1 obstruction]
-theorem embeddedScmDecisionTheoryAndExtortionImmunity
+theorem newcombAndExtortionPayoffInequalities
     {acc predOneBox extortCost : ℝ}
     (hAcc : 501 / 1000 < acc) (hCost : 0 < extortCost) :
     (newcombCdtLesionPayoff predOneBox true < newcombCdtLesionPayoff predOneBox false) ∧
@@ -313,7 +313,7 @@ theorem embeddedScmDecisionTheoryAndExtortionImmunity
   simp only [↓reduceIte, Bool.false_eq_true]
   refine ⟨by linarith, by linarith, by linarith⟩
 
-/-! ## 5. MDP Power-Seeking vs. Relational Reversal -/
+/-! ## 5. Largest of finitely many rewards, beside the open-mirror process -/
 
 /-- Option-set maximization over `k` symmetric sub-branches (`r : Fin (k + 1) → ℝ`) dominates
 any fixed singleton default branch (`r 0`). -/
@@ -324,7 +324,7 @@ theorem singletonLeBestBranch {k : ℕ} (r : Fin (k + 1) → ℝ) (i : Fin (k + 
     r i ≤ bestBranchValue r :=
   Finset.le_sup' r (Finset.mem_univ i)
 
-/-- **Finite Option Dominance & Open-Mirror Non-Sovereignty (`mdpPowerSeekingVsRelationalReversal`,
+/-- **Finite Option Dominance & Open-Mirror Non-Sovereignty (`bestOptionAndOpenMirrorSafety`,
 P4 construction):**
 Bundles two independent finite statements (no MDP transition dynamics or value iteration are modeled):
 1. **Finite Option Maximum:** Over `Fin (k + 1)` with `0 < γ`, `γ * r i₀ ≤ γ * bestBranchValue r`,
@@ -332,7 +332,7 @@ Bundles two independent finite statements (no MDP transition dynamics or value i
 2. **Open-Mirror Non-Sovereignty:** `openMirrorNonSovereignty` on `nonSovereignMirrorProcess p`
    (the `CoAlignSafe` `ViabilityKernel`, `OpenFuture`, and `.extract` breach conjuncts). -/
 @[pillar P4 construction]
-theorem mdpPowerSeekingVsRelationalReversal
+theorem bestOptionAndOpenMirrorSafety
     {k : ℕ} (r : Fin (k + 1) → ℝ) {γ : ℝ} (hγ : 0 < γ) (i₀ : Fin (k + 1))
     {V : Type} (G : WriteGraph V) {anchor : V} {policyWrite : V → Prop}
     (cut : AirGapCut G policyWrite anchor)

@@ -15,7 +15,7 @@
 1. **切片 1 + Wave 2（[`formal/Dao/Core/SerialStream.lean`](../../../formal/Dao/Core/Communication/SerialStream.lean)，零公理已证）：**
    - **裸字流不是自足的算子序列**（`bareStreamExactIffKeyIndep`、`ablationNotBareRepresentable`）：在最小 `Bool × Bool × Bool` 消融模型上，上下文覆盖 $\mathcal{C}_{\text{cover}}$、先验索引 $\text{Prior}_0$ 与未出场对照 $\text{Alt}(w_t)$ 任删其一，即丧失对同一段字流的分辨力；
    - **跨主体同步靠非单射商重置，不靠保信息同胚**（`syncedIffJointReset`、`surjectiveStreamNeverSyncs`、`involutionNeverSyncs`）：凡单步满射/双射流永不能在非常数读出上同步；
-   - **非树交叉与受限栈必须分立**（`crossingSpansNotProperlyNested`、`flatteningCrossingCreatesFiberSplit`、`ScopedCharts` 5 条定理）：交叉跨度击穿 LIFO 嵌套栈；可撤销假设与临时透镜归 `ScopedCharts`（`pushPopRollbackExact`），有损闭面必生 `FiberSplit`（`lossySealCreatesFiberSplit`），而世界层吸收态落刀后认识回滚不能挽回物理 `alive`（`irrevCutEscapesRollback`）。
+   - **非树交叉与受限栈必须分立**（`crossingSpansNotProperlyNested`、`constantMapMergesPositions`、`ScopedCharts` 5 条定理）：交叉跨度击穿 LIFO 嵌套栈；可撤销假设与临时透镜归 `ScopedCharts`（`pushPopRollbackExact`），有损闭面必生 `FiberSplit`（`lossySealCreatesFiberSplit`），而世界层吸收态落刀后认识回滚不能挽回物理 `alive`（`irrevCutEscapesRollback`）。
 2. **切片 2（[`08-slice2-admission-test.zh.md`](08-slice2-admission-test.zh.md)，24 则真实古文实测 `0/24` 落地 `定`，`STOP`）：**
    - 从反面实证了切片 1：开放自然古汉语一旦剥离显式 `Cover`、`Prior₀` 与 `Alt(w_t)`，现役 `sitop_cli.mjs` 与严格零模板 `ONE-WEN` 规则 8 审计**双双 `0/24` 落地 `定`、`24/24` 诚实停在 `缺 / 未`**（即便把 `daoli_lexicon.json` 的 330 单字全并入、免除 EBNF 与 `Alt`，依然 `0/24` 落地 `定`）；
    - 反过来，归档 `CGG4 F5` 人工近似式强行放行的 `13/16`（`81.25%`）`wasm_ok` 中，**`13/13`（`100%`）依赖逃生舱或发生跨学派语义扭曲**；同时抓出 `daoli-cgg-op18` 中 `prose_normative_s3` 触发关键词后静默清空 `unmapped_tokens` 并误绑 `CC10`「谓易」的真实漏洞。

@@ -8015,7 +8015,7 @@
       "original_meaning": "《说文》：伶也，从人吏声（派遣使者役使专办一事）",
       "operator_meaning_05": "I × 临 动态组合子 · CausativeLift 使役外科抬升算子（将静态谓词/动作抬升为定域写隔离干预 施 do(a)，不扰旁道）",
       "operator_meaning_04c_legacy": "05 动态组合子（协同「令」抬升至 L0 施 SurgicalIntervention）",
-      "isomorphism_note": "「亻」遣「吏」定域专办一事而不惊动无关官署，正合写隔离因果干预定理（Dao.Core.WenSemantics.FocusCombinators.causativeLiftPreservesIsolation）"
+      "isomorphism_note": "「亻」遣「吏」定域专办一事而不惊动无关官署，正合写隔离因果干预定理（Dao.Core.WenSemantics.FocusCombinators.causativeLiftOnIsolatedSystem）"
     },
     {
       "glyph": "令",

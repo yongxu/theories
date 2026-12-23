@@ -10,12 +10,14 @@ set_option genInjectivity false
 /-!
 # Full `daoli-verdict-wasm` Specification, Fixed-Point Soundness & 4-Cut Coherence (`Dao.Alignment.Runtime.VerdictKernel`)
 
-Strict `#[]` zero-axiom (`Init` + `Dao.Core.*` + `Dao.Alignment.Runtime.AuditGuard` ONLY; zero `.injEq`
-`propext` exemptions, zero `deriving`, zero `Mathlib`, zero `UInt64`, zero `omega`/`simp`, zero
-`Classical.choice`) formalization of the entire `wen/crates/daoli-verdict-wasm/` kernel:
+Strict `#[]` zero-axiom (`Init` + `Dao.Core.*` + `Dao.Alignment.Runtime.AuditGuard` +
+`Dao.Alignment.Runtime.BitArithmetic` ONLY; zero `.injEq` `propext` exemptions, zero
+`deriving`, zero `Mathlib`, zero `UInt64`, zero `omega`/`simp`, zero `Classical.choice`)
+formalization of the entire `wen/crates/daoli-verdict-wasm/` kernel:
 
-1. **Pure `Nat` 64-Bit Bitwise Algebra**: `bitSetAt`, `bitSet`, `bitOrN`, `bitOr64`, and structural
-   lemmas establishing exact bit-level semantics and idempotence (`bitSet_idempotent_of_true`).
+1. **Pure `Nat` 64-Bit Bitwise Algebra**, imported from `Runtime.BitArithmetic`: `bitSetAt`,
+   `bitSet`, `bitOrN`, `bitOr64`, and lemmas on single bits and idempotence
+   (`bitSetIdempotentOfTrue`).
 2. **All 17 Scalar Kernel Functions (`verdict.rs` IDs `1..17`)**: exact bit-for-bit specification of
    `dominantTargetIdx` (`求主靶`), `dominantEffectIdx` (`求主效`), `initialVerdict` (`核初判`),
    `evalAirgapCut` (`核隔界切`), `clauseHitMask` (`核单条命中掩`), `clauseRefutedMask` (`核单条排斥掩`),
@@ -25,7 +27,8 @@ Strict `#[]` zero-axiom (`Init` + `Dao.Core.*` + `Dao.Alignment.Runtime.AuditGua
    `edgeDoesNotCross` (`核单边不越`), `bitmapAirgapOk` (`核位图隔界`), and `callScalarById`.
 3. **Algebraic & Mechanism Soundness**: `combineVerdictCode_refines_combineVerdict`,
    `clauseHitRefutedDisjoint` (no clause simultaneously witnesses and refutes any mechanism `0..3`),
-   `actionMode_never_grounded`, `hardObstruction_forces_obstructed`, `evalProposalAbstain_sound`.
+   `actionMode_never_grounded`, `hardObstruction_forces_obstructed`,
+   `evalProposalAbstain_le_1`, `evalProposalAbstain_unknown_failClosed`.
 4. **`evalCutBitmask` Fixed-Point Solver & Exact `AirGapCut` IFF (`lib.rs`)**: proves termination to
    true forward/backward fixed point within `edges.length + 1` iterations, exact bit-membership
    equivalence to `WriteClosure` / `WriteReach`, three-way parity
@@ -283,7 +286,7 @@ def callScalarById (fnId : Nat) (args : List Nat) : Option Nat :=
 
 /-! ## 3. Algebraic, Refinement & Mechanism Disjointness Theorems -/
 
-/-- Maps integer verdict code (`0/1/2`) to `Refinement.StepVerdict`. -/
+/-- Maps integer verdict code (`0/1/2`) to `AuditGuard.StepVerdict`. -/
 def verdictCodeToStepVerdict : Nat → StepVerdict
   | 0 => .allow
   | 1 => .openLocus
@@ -347,7 +350,7 @@ theorem combineVerdictCode_eq_zero_iff (a b : Nat) :
 private theorem succ3NotLe2 {k : Nat} (h : k + 3 ≤ 2) : False := by
   exact Nat.not_lt_zero k (Nat.lt_of_succ_lt_succ (Nat.lt_of_succ_lt_succ (Nat.lt_of_succ_lt_succ (Nat.lt_succ_of_le h))))
 
-/-- Exact refinement from scalar `combineVerdictCode` to `Refinement.combineVerdict` on `{0,1,2}`. -/
+/-- Refinement from scalar `combineVerdictCode` to `AuditGuard.combineVerdict` on `{0,1,2}`. -/
 theorem combineVerdictCode_refines_combineVerdict {a b : Nat} (ha : a ≤ 2) (hb : b ≤ 2) :
     verdictCodeToStepVerdict (combineVerdictCode a b) =
       AuditGuard.combineVerdict (verdictCodeToStepVerdict a) (verdictCodeToStepVerdict b) := by

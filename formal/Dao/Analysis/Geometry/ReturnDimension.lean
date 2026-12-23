@@ -10,6 +10,8 @@ A device acts linearly on a local direction. The receiver may have kept a refere
 We compare the receiver's acceptance of a uniform mixture of operations that erases
 every direction with acceptance of a fresh replacement. Stability of that comparison
 and sufficient contrast select dimension three under explicit control assumptions.
+Sufficient contrast means `8 * (reset acceptance + ε) < 3 * pass acceptance`. The control needed
+(`Steering`) depends on whether the dimension is even, odd or one. Both are premises.
 
 Adapted from Ren and AI collaborators, propagation/carriers, ReturnTest, DirectionDeck,
 ProperControls and QuarterRate. The conclusion concerns the directions acted on.

@@ -7,7 +7,7 @@ set_option autoImplicit false
 /-!
 # How far can mutual uncertainty propagate?
 
-Recovering the common sight question from SeeingTheWay.MindAndContext.
+The question is when a group shares common sight of a fact.
 Here P.step s i t means that participant i cannot rule out t at s.
 These are comparisons of possible situations, not actions or elapsed time.
 The general results allow directed comparisons and arbitrary groups. The

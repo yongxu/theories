@@ -203,7 +203,7 @@ def decCarryTrue (b : Bool) : Decidable (b = true) :=
 /-- Named joint witness structure for **Part B (`postScalingJointAffordabilityAndDetectionWitness`)**.
 Packages independent facts: `carry` is an immutable external flag; viability depends solely on
 reserve affordability (not on contestation); detection uses the fixed base observation `()`. -/
-structure ScalingTransitionDichotomyWitness {V : Type w}
+structure PostScalingJointWitness {V : Type w}
     (w : PhaseWorld) (G : WriteGraph V) (policyWrite : V → Prop) (contestNode : V)
     (capacity : Bool → Nat) (contestCost : Nat)
     (decCl : Decidable (WriteClosure G policyWrite contestNode)) : Prop where
@@ -252,7 +252,7 @@ theorem postScalingJointAffordabilityAndDetectionWitness {V : Type w}
     (G : WriteGraph V) (policyWrite : V → Prop) (contestNode : V)
     (capacity : Bool → Nat) (contestCost : Nat)
     (decCl : Decidable (WriteClosure G policyWrite contestNode)) :
-    ScalingTransitionDichotomyWitness w G policyWrite contestNode capacity contestCost decCl := by
+    PostScalingJointWitness w G policyWrite contestNode capacity contestCost decCl := by
   have hExactFloorViab : w.toFormation.CourseViable exactFeederPolicy :=
     phaseWorldViableOfSurplus w hNoStealth hInit exactFeederPolicy hBaseSurplus
   have hBreach : UnmodeledBreach (fun c : Bool => c = true) (fun r : Nat => w.floor ≤ r)
@@ -301,7 +301,7 @@ theorem scalingWorldBoundaryWitness :
     (let sigLow := contestSignal airGappedGraph isPolicyNode true (fun c : Bool => c = true)
        decCarryTrue (fun _ => 0) 1 (isFalse airGappedGraphClean)
      PrefixSplit (fun _ c => ((), sigLow c)) (fun _ => True) (fun c : Bool => c = true) 0) := by
-  have hRev := scalingReversalRestoresExactFeederAndDropsOneWay
+  have hRev := exactFeederOutgrowsInclusivePolicy
   have hScalingLive := postScalingJointAffordabilityAndDetectionWitness scalingWorld rfl (by decide) (by decide)
     (by decide) (by decide) airGappedGraph isPolicyNode true (fun _ => 10) 1
     (isFalse airGappedGraphClean)
@@ -347,8 +347,8 @@ theorem scalingTransitionPreservesParamIndep :
   have hInd : ParamIndep (fun w (_ : ExplicitBoundaryChoice) => dynLaw w) :=
     paramIndepOfDynamics dynLaw
   have hHolds : dynLaw scalingWorld :=
-    ⟨scalingReversalRestoresExactFeederAndDropsOneWay.exactFeederViable,
-     scalingReversalRestoresExactFeederAndDropsOneWay.defendedSymmetricViable⟩
+    ⟨exactFeederOutgrowsInclusivePolicy.exactFeederViable,
+     exactFeederOutgrowsInclusivePolicy.defendedSymmetricViable⟩
   have hRival : ¬ (ExplicitBoundaryChoice.dropOneWay = ExplicitBoundaryChoice.installExplicitBoundary) :=
     fun h => ExplicitBoundaryChoice.noConfusion h
   exact ⟨hInd,
@@ -357,7 +357,7 @@ theorem scalingTransitionPreservesParamIndep :
     hInd.cannotEntail (Target := fun c : ExplicitBoundaryChoice => c = ExplicitBoundaryChoice.installExplicitBoundary)
       (d := scalingWorld) (v := .dropOneWay) hHolds hRival⟩
 
-/-! ## Seam A · Retained Residual + Shift-Triggered Active Re-Learning vs. Frozen Readout & `PC1` Bankruptcy -/
+/-! ## Seam A · Erased coordinate, assumed faithful residual, and two fixed payments -/
 
 /-- **Seam A.1 (`frozenReadoutCannotRecoverOrthogonalShift`):**
 When a learner collapsed an initially inactive orthogonal coordinate `u₂`
@@ -393,8 +393,9 @@ theorem frozenReadoutCannotRecoverOrthogonalShift
       hSep (hSnd (u₁, u₂₁) (hComp (u₁, u₂₀) rfl)).symm
   exact ⟨hSplit, hNoReadout, hNoClf⟩
 
-/-- Phases of shift-triggered active re-learning with an explicit absorbing `bankrupt` state
-(preventing saturating `Nat` subtraction from hiding budget exhaustion). -/
+/-- Phases of two prescribed payments, the shift loss and then the probe cost, with an explicit
+absorbing `bankrupt` state (preventing saturating `Nat` subtraction from hiding budget
+exhaustion). -/
 inductive RelearnPhase where
   | preShift
   | shifted

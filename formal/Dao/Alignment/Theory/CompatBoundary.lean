@@ -12,19 +12,19 @@ import Dao.Alignment.Theory.CompoundingLockIn
 set_option genInjectivity false
 
 /-!
-# Shengsheng Boundary Unified Core (`Dao.Alignment.Theory.CompatBoundary`)
+# Links between compatibility and repair (`Dao.Alignment.Theory.CompatBoundary`)
 
 Strict `#[]` zero-axiom (`Init` + `Dao.Core.*` + zero-axiom `Dao.Alignment.*` ONLY, zero `Mathlib`,
 zero direct `Lean` imports, zero `.injEq` `propext` exemption, zero classical choice) cross-half theorems
-bridging `ShengshengSkeleton` (Half I: `H_b^due`, `L_all → L_adv → ¬ V`, `F_k^obs`, `W_R`, `Rect_q`)
-and `ShengshengDynamics` (Half II: `BurdenDynamics` / `WriteClosure` / `AirGapCut`, `B_n`,
+bridging `CompatCore` (Half I: `H_b^due`, `L_all → L_adv → ¬ V`, `F_k^obs`, `W_R`, `Rect_q`)
+and `VortexAndRepair` (Half II: `BurdenDynamics` / `WriteClosure` / `AirGapCut`, `B_n`,
 `uniformStoppingIff`, `BestSafeShock`):
 
 1. **`persistentCompatReductions`**: `W_∅ ↔ V^obs`, rights antitone `R₁ ⊆ R₂ → W_{R₂} → W_{R₁}`,
    and `W_O ↔ F_∞^obs` under ordinary-enabled fallback.
 2. **`notWriteClosureIffNonemptyAirGapCut` & `ChannelBridge`**: zero-axiom promotion of `upstreamCut`,
-   explicit extensional `RangeEq` transport between `Handoff.observed` and `ShengshengSkeleton.ObsNext`,
-   and physical burden adapter into `ShengshengDynamics.BurdenDynamics`.
+   explicit extensional `RangeEq` transport between `Handoff.observed` and `CompatCore.ObsNext`,
+   and physical burden adapter into `VortexAndRepair.BurdenDynamics`.
 3. **`requiredTraceRefutesCompatibility` & `unavoidableLossRefutesCompatibility`**: finite required-`R`
    breach traces (`V^obs \ W_R` via `withdraw`) and conjunctive `(¬ V^obs ∧ ¬ W_R)` obstructions
    via both physical `LosingAdv` contagion and observation-level `ObsLosingAdv` on `Range S`.
@@ -988,7 +988,7 @@ theorem twoChanCounterfactualSeparation :
     twoChanNotCompatWhenUnrepairedOrSham true twoChanStartCell ⟨twoChanStartState, rfl, rfl, Or.inl rfl⟩
   have hNotWF : ¬ PersistentCompat (twoChanBoundarySys false) twoChanObsChannel twoChanRights twoChanStartCell :=
     twoChanNotCompatWhenUnrepairedOrSham false twoChanStartCell ⟨twoChanStartState, rfl, rfl, Or.inr rfl⟩
-  -- Derive `G t ⊆ W_R` internally across ALL `t` via `ShengshengDynamics.twoChanCutDynamics` `AirGapCut`
+  -- Derive `G t ⊆ W_R` for all `t` from the `AirGapCut` of `VortexAndRepair.twoChanCutDynamics`
   -- Realize BOTH channels of `twoChanCutDynamics`: source `loadI = t` (`false`) and sink `loadJ = 0` (`true`).
   let G : Nat → Range TwoChanState → Prop := fun t Y =>
     ∀ s, Y.mem s →
@@ -996,7 +996,7 @@ theorem twoChanCounterfactualSeparation :
       s.loadI = twoChanCutDynamics.burden false t ∧
       s.loadJ = twoChanCutDynamics.burden true t
   have hCutSeed : Nonempty (AirGapCut twoChanCutDynamics.edge (SeedPressure twoChanCutDynamics) true) := by
-    obtain ⟨hCut⟩ := twoChannelUnlockedVortexWitness.2.2.2.2.2
+    obtain ⟨hCut⟩ := twoChannelOneEdgeLossWitness.2.2.2.2.2
     exact ⟨{
       shielded := hCut.shielded
       anchorIn := hCut.anchorIn
@@ -1935,7 +1935,7 @@ private theorem stopBoundarySysFloorTransport {W : Type u} {Obs : Type v}
   exact hP.1 s hs
 
 /-- **P0-6 (`shockMovesDecisionBeforeSurvey`):**
-Maps `ShengshengDynamics.BestSafeShock` (`B ∈ {4, 7}`, `H = 4`, `surveyAt 1`, `d = 0` vs `d = 1`)
+Maps `VortexAndRepair.BestSafeShock` (`B ∈ {4, 7}`, `H = 4`, `surveyAt 1`, `d = 0` vs `d = 1`)
 through the `W_{R_ℓ}` adapter (`stopBoundarySys`, `stopChannel`, `stopRights`, `stopStartCell`),
 deriving `d = 0` compatibility directly via `landedCatchStoppingCompatibilityIff`:
 - At `d = 0`, `W_{R_{(1,4)}}(X₀)` holds (`fisherySafeLimit = [1, 4]`);

@@ -41,7 +41,7 @@
 
 - `equalInfoEliminatesAdvantage`：当权威与分散规则面对同一世界列表、代价函数、可行策略族与观测信号（`∀ w, sigAuth w = sigDec w`）时，二者最优损失恒相等，优势精确归零。
 - `privilegedInfoGapVanishesWhenEqualized`：细信号 `id` 相对粗信号有 `10` 的损失差；第三合取项为同策略具体 `rfl` 核验，一般性结论由 `equalInfoEliminatesAdvantage` 证明。
-- `coordinationGapSurvivesEqualInfo`：在元数据 `sharedInfo = true` 的 `expandWinsScenario` 中，`surgeCapExpand = 10` 高于 `surgeCapMaintain = 5`（注：`sharedInfo` 与 `budget` 为元数据，不约束 `regimeCost`），用于示意预设容量差下的场景成本优势，而非在同一策略博弈内隔离协调效应。
+- `capacityGapLowersExpandCost`：在元数据 `sharedInfo = true` 的 `expandWinsScenario` 中，`surgeCapExpand = 10` 高于 `surgeCapMaintain = 5`（注：`sharedInfo` 与 `budget` 为元数据，不约束 `regimeCost`），用于示意预设容量差下的场景成本优势，而非在同一策略博弈内隔离协调效应。
 
 ### 4. 临时可逆权威胜出充要条件与超期失败见证
 

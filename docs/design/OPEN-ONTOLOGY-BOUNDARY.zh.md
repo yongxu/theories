@@ -24,7 +24,7 @@
    - `admissibleWitnessRefutesMenuReduction` 与 `noPreFedSeparatingFeature` 证明四项条件同时排除固定菜单约简；**但本模块不构造任何玩具实例冒充满足 `nonAuthorGenerator`**。
    - `ontologyAdoptionNotEntailed`（`独 ⊭`）：经 `Boundaries.ParamIndep.cannotEntail` 证出动力学本身推不出是否应采纳新区分。
 4. **自知局限衔接（`T1-11`）**
-   - `selfAuditCannotDetectOwnBlindness` / `noExactSelfAwarenessAlarm`：若观察者自身读出 `o.obs` 在新相关谓词 `Novel` 上分裂，任何仅经 `o.obs` 分解的内部自省标志必在分裂对上返回相同布尔值，无法精确报警。
+   - `selfFlagSameOnMergedStates` / `noExactSelfAwarenessAlarm`：若观察者自身读出 `o.obs` 在新相关谓词 `Novel` 上分裂，任何仅经 `o.obs` 分解的内部自省标志必在分裂对上返回相同布尔值，无法精确报警。
    - `awarenessLimitViaFiniteLog` / `refinedReadoutRestoresDiscernment`：将有限前缀自省盲区接回 `FiniteLog.splitPassesBad`，并说明恢复辨识需外生/细化读出（复用 `OpenCarrierDynamics.refinementResolvesSplitIff`）。
    - `openOntologyBoundarySynthesis`：联合打包 `T1-09` 菜单盲区、`T1-05` 越界逃逸、`T1-11` 自省盲区与 `独 ⊭` 四项事实。
 

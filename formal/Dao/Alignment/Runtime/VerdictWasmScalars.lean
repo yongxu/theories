@@ -12,26 +12,21 @@ set_option autoImplicit false
 set_option genInjectivity false
 
 /-!
-# Verified Zero-Import, Zero-Float WASM32 Verdict Compiler & Refinement (`Dao.Alignment.Runtime.VerdictWasmModule`)
+# Compiled scalar functions of the verdict kernel (`Dao.Alignment.Runtime.VerdictWasmScalars`)
 
-Strict `#[]` zero-axiom (`Init` + `Dao.Core.*` + `Dao.Alignment.{Refinement,VerdictKernel,WasmCore}`
-ONLY; zero `Mathlib`, zero `Dao.Analysis`, zero `IO`, zero `UInt64`, zero `deriving`, zero
-`omega`/`simp`, zero `sorry`/`axiom`) verified compiler from `Dao.Alignment.Runtime.VerdictKernel` to
-executable zero-import, zero-float WASM 1.0 bytecode (`WasmCore.encodeModule`):
+First of three modules on compiling `Dao.Alignment.Runtime.VerdictKernel` to WASM. It works in the
+execution model of `WasmSemantics`. This module contains:
 
-1. **All 17 Scalar Kernel Functions (`dominant_target_idx` .. `bitmap_airgap_ok`)**: compiled to
-   `WasmCore.WFunc`s inside `verifiedVerdictWasmModule` with exact universal refinement theorems
-   for ALL `u64` inputs (`< 2^64`).
-2. **Wire Cert & `eval_cut_bitmask` Fixed-Point Solver**: compiled over linear memory (`1` page =
-   `65536` bytes) with exact universal refinement (`verifiedVerdictWasm_refines_evalCutBitmask`).
-3. **Full `eval_verdict_bin` Multi-Clause + S2 Proposal + 4-Cut Pipeline**: compiled over flat
-   8-byte-aligned linear-memory buffers with fail-closed `clauses.length > 50` overflow
-   (`verifiedVerdictWasm_overflow_fails_closed`), universal refinement
-   (`verifiedVerdictWasm_refines_evalVerdict`), and End-to-End Bytecode -> `AirGapCut` corollaries
-   (`verifiedVerdictWasmGroundedImpliesAllFourAirgapCuts`,
-    `verifiedVerdictWasmHardCombinedBrokenForcesObstructed`).
-4. **Bytecode Export & Structural Guarantees**: `verifiedVerdictWasmBytes` with zero-import,
-   zero-float, and structural `decodeModule` roundtrip theorems.
+1. Step lemmas for the instructions used, such as constants, local variables and conditionals.
+2. The WASM bodies of the 17 scalar functions, from `dominant_target_idx` to `bitmap_airgap_ok`.
+   For inputs in the stated ranges, the `exec...Body` theorems show that running a body returns
+   the value given by the specification in `VerdictKernel`.
+3. A counting loop (`wasmForLoop`, `execWasmForLoop`), the predicates that describe data in linear
+   memory, and address bounds used by the next module.
+
+The memory functions `check_wire_cert`, `eval_cut_bitmask` and `add_unique_edge` are compiled in
+`VerdictWasmCuts`. The full pipeline, the emitted module and its refinement theorems are in
+`VerdictWasmModule`.
 -/
 
 namespace Dao.Alignment.Runtime.VerdictWasmScalars
@@ -2171,7 +2166,7 @@ theorem execBitmapAirgapOkBody (mod : WModule) (fuel : Nat) (pm sh am cl : Nat)
   exact execIfElseNormalValI64 mod fuel (natEq (bitAnd64 sh am) 0) [] ls mem [.i64Const 0] s2 0 _
     (execI64Const mod fuel 0 _ u64ModPos) hStep2
 
-/-! ## 3. Linear-Memory Predicates, Loops, `check_wire_cert`, & `eval_cut_bitmask` -/
+/-! ## 3. Linear-Memory Predicates, Loops, & Address Bounds -/
 
 /-! ### 3.1 Additional `i32` / `i64` / Control-Flow / Memory Step Lemmas -/
 
@@ -3188,7 +3183,7 @@ theorem storeU64LEMemory {m : WMem} {addr val : Nat}
   · exact memPreservesRangeOfStore hStore (Or.inr (Nat.le_refl addr))
   · exact memPreservesRangeOfStore hStore (Or.inl (Nat.le_refl (addr + 8)))
 
-/-! ### 3.4 `check_wire_cert` (`fnIdx 17`) Compilation & Memory Refinement -/
+/-! ### 3.4 Address bounds used to compile `check_wire_cert` -/
 
 theorem ltU32OfLePage {n : Nat} (h : n ≤ memPageBytes) : n < u32Mod :=
   Nat.lt_of_le_of_lt h ((@natBltTrueIff 65536 4294967296).mp rfl)

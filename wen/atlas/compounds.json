@@ -2782,9 +2782,9 @@
         "Dao.Alignment.Theory.GuardedScalar.guardedScalarGuidesSafePolicy",
         "Dao.Alignment.Theory.GuardedScalar.dropOrderSoundBreaksSafety",
         "Dao.Alignment.Theory.GuardedScalar.unitizationWeightNotEntailed",
-        "Dao.Alignment.Theory.StockUnitBridge.stockUnifiedConvergenceBridge"
+        "Dao.Alignment.Theory.StockUnitBridge.stockProjectionBridge"
       ],
-      "note": "对应 UnitFormation 受守卫标量桥：GuardedScalar 具备四项守卫方能引导安全策略（guardedScalarGuidesSafePolicy），缺其一即破安全（如 dropOrderSoundBreaksSafety）；承载权重取舍不被动力学蕴涵（unitizationWeightNotEntailed），stockUnifiedConvergenceBridge 汇合库存投影与从理生数。"
+      "note": "对应 UnitFormation 受守卫标量桥：GuardedScalar 具备四项守卫方能引导安全策略（guardedScalarGuidesSafePolicy），缺其一即破安全（如 dropOrderSoundBreaksSafety）；承载权重取舍不被动力学蕴涵（unitizationWeightNotEntailed），stockProjectionBridge 汇合库存投影与从理生数。"
     },
     {
       "id": "SPEC-18",
@@ -2860,12 +2860,12 @@
         "D-LRN-005"
       ],
       "lean_anchors": [
-        "Dao.Learning.Neural.CompressionAndGrokking.threePhaseQuotientReorganization",
+        "Dao.Learning.Neural.CompressionAndGrokking.weightDecayThreeFactsGivenQuotient",
         "Dao.Learning.Neural.CompressionAndGrokking.kXorZeroLinearGradientWall",
         "Dao.Learning.Neural.EoSHypocoerciveTube.multiEosIssStabilityTubeViability",
         "Dao.Learning.Neural.EoSHypocoerciveTube.multiEosCrossModeHardeningEscapeWall"
       ],
-      "note": "对应 CompressionAndGrokking 与 MultiEigenvalueEoS：三相商重构揭示由记忆经压缩转向顿悟泛化之机制（threePhaseQuotientReorganization），k-XOR 奇偶任务在初始点存在零线性梯度壁（kXorZeroLinearGradientWall）；多特征值稳边管给出 ISS 存续条件（multiEosIssStabilityTubeViability），而跨模态硬化失稳可触发逃逸（multiEosCrossModeHardeningEscapeWall）。"
+      "note": "对应 CompressionAndGrokking 与 MultiEigenvalueEoS：weightDecayThreeFactsGivenQuotient 在给定的商映射下并列三件事：零衰减零梯度时权重不变；有衰减时零梯度分量衰减，而受持续驱动的分量保住下界；经商解码的预测在同类上恒定。它没有说明训练怎样由记忆转向泛化，k-XOR 奇偶任务在初始点存在零线性梯度壁（kXorZeroLinearGradientWall）；多特征值稳边管给出 ISS 存续条件（multiEosIssStabilityTubeViability），而跨模态硬化失稳可触发逃逸（multiEosCrossModeHardeningEscapeWall）。"
     },
     {
       "id": "SPEC-20",
