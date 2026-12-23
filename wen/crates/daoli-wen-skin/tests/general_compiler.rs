@@ -1567,6 +1567,11 @@ fn regression_meta_corpus_gwen_files_pure_li_and_dual_edition() {
             1,
             include_str!("../../../examples/general/canon_04_alignment_shengsheng.gwen"),
         ),
+        (
+            "shi_intervention.gwen",
+            1,
+            include_str!("../../../examples/general/shi_intervention.gwen"),
+        ),
     ];
 
     for (name, expected_chapters, src) in cases {

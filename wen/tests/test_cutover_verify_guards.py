@@ -357,7 +357,7 @@ class TestCutoverVerifyGuards(unittest.TestCase):
     def test_guard5_general_bridges_ledger_real_and_tampered(self) -> None:
         res_real = CV.check_general_bridges_ledger(REPO_ROOT)
         self.assertTrue(res_real["ok"], res_real)
-        self.assertGreaterEqual(res_real["bridges"], 61)
+        self.assertGreaterEqual(res_real["bridges"], 63)
         self.assertGreaterEqual(res_real["bridge_files"], 18)
         self.assertGreaterEqual(res_real["dao_sources_checked"], 48)
 

@@ -54,7 +54,7 @@ class VerifySeedTests(unittest.TestCase):
                 "core_isolated_zero_axiom",
                 "formal_architecture",
                 "wen_bridges_30",
-                "wen_general_bridges_61",
+                "wen_general_bridges_63",
                 "governance_3way_parity",
                 "verdict_kernel_parity",
                 "verified_gov_exec_wasm",
@@ -93,7 +93,7 @@ class VerifySeedTests(unittest.TestCase):
                 "core_isolated_zero_axiom",
                 "formal_architecture",
                 "wen_bridges_30",
-                "wen_general_bridges_61",
+                "wen_general_bridges_63",
                 "governance_3way_parity",
                 "verdict_kernel_parity",
                 "verified_gov_exec_wasm",
@@ -165,7 +165,7 @@ class VerifySeedTests(unittest.TestCase):
         items = json.loads(proc.stdout)
         self.assertEqual(len(items), 12)
         names = [item["name"] for item in items]
-        self.assertIn("wen_general_bridges_61", names)
+        self.assertIn("wen_general_bridges_63", names)
         self.assertIn("verified_gov_exec_wasm", names)
         self.assertEqual(items[-1]["name"], "nanoda_second_checker")
         self.assertTrue(items[-1]["optional"])

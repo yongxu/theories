@@ -243,7 +243,7 @@
         "name": "Dao.Core.Kernel.BeliefFilter.coarsestProbeSeparatesSplit",
         "source_sha256": "0251239181558b780acbb5906e87e0cc2ed96eaf3eb102741d3cf447bef52bed"
       },
-      "export_sha256": "98e5eddd44f3680f95ac953c3809bf4998a523f0882cd90aa411936acf26fdd8",
+      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -430,7 +430,7 @@
         "name": "Dao.Core.Kernel.BeliefFilter.historyLosslessIff",
         "source_sha256": "0251239181558b780acbb5906e87e0cc2ed96eaf3eb102741d3cf447bef52bed"
       },
-      "export_sha256": "98e5eddd44f3680f95ac953c3809bf4998a523f0882cd90aa411936acf26fdd8",
+      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -647,7 +647,7 @@
         "name": "Dao.Core.Kernel.BeliefFilter.beliefForwardPostSubIffPre",
         "source_sha256": "0251239181558b780acbb5906e87e0cc2ed96eaf3eb102741d3cf447bef52bed"
       },
-      "export_sha256": "98e5eddd44f3680f95ac953c3809bf4998a523f0882cd90aa411936acf26fdd8",
+      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -933,7 +933,7 @@
         "name": "Dao.Alignment.Theory.MultiSeasonRegen.singleSeasonLogSplitsMultiSeasonFate",
         "source_sha256": "4430f96edb0b9024d78111a1c8ec2169a08499b5770dd0e58f4548dc083761df"
       },
-      "export_sha256": "98e5eddd44f3680f95ac953c3809bf4998a523f0882cd90aa411936acf26fdd8",
+      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
       "guard": {
         "bidirectional_dao_from_wen_checked": false,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -1268,7 +1268,7 @@
         "name": "Dao.Alignment.Theory.BrakeReview.belowQuorumStays",
         "source_sha256": "0a87edee99971d7c63f3db071b29142e63ed049805d20a587ec1002a381e25c4"
       },
-      "export_sha256": "98e5eddd44f3680f95ac953c3809bf4998a523f0882cd90aa411936acf26fdd8",
+      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -1650,7 +1650,7 @@
         "name": "Dao.Alignment.Theory.CompatCore.dueFloorForcesDischargeByDeadline",
         "source_sha256": "14c38566fd7f6ab0199d49276c385ec55713874c06b1a90d7332a30ba4f37b41"
       },
-      "export_sha256": "98e5eddd44f3680f95ac953c3809bf4998a523f0882cd90aa411936acf26fdd8",
+      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -2026,7 +2026,7 @@
         "name": "Dao.Alignment.Theory.TimelyObservation.lateProbeRefutesCorrection",
         "source_sha256": "27b5f12deeb3d1890731f6e86065867b0be96bc5e2979201f6f5052ed863a4b7"
       },
-      "export_sha256": "98e5eddd44f3680f95ac953c3809bf4998a523f0882cd90aa411936acf26fdd8",
+      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -2316,7 +2316,7 @@
         "name": "Dao.Alignment.Theory.CompatCore.rectangularConflictRefutesCompat",
         "source_sha256": "14c38566fd7f6ab0199d49276c385ec55713874c06b1a90d7332a30ba4f37b41"
       },
-      "export_sha256": "98e5eddd44f3680f95ac953c3809bf4998a523f0882cd90aa411936acf26fdd8",
+      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -2725,7 +2725,7 @@
         "name": "Dao.Core.Communication.AdaptiveSerialSync.adaptiveSyncIffJointNonVacReset",
         "source_sha256": "6901cab29f2bc41418921094b31b3a90226a34ed1eeeac4c5698cab6cde34404"
       },
-      "export_sha256": "98e5eddd44f3680f95ac953c3809bf4998a523f0882cd90aa411936acf26fdd8",
+      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -2943,7 +2943,7 @@
         "name": "Dao.Core.Communication.SerialStream.bareStreamExactIffKeyIndep",
         "source_sha256": "14a03a0d18cca0169961666e3bb9180af527e60e9d06e302638098cf4d5967e7"
       },
-      "export_sha256": "98e5eddd44f3680f95ac953c3809bf4998a523f0882cd90aa411936acf26fdd8",
+      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -3285,7 +3285,7 @@
         "name": "Dao.Core.Communication.LocalDependence.oneChangeIff",
         "source_sha256": "ba984cd4e5116f7d217cbcaadc5188f4a360ee6bb1cd5cb6f246053a0693de78"
       },
-      "export_sha256": "98e5eddd44f3680f95ac953c3809bf4998a523f0882cd90aa411936acf26fdd8",
+      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -3584,7 +3584,7 @@
         "name": "Dao.Core.Communication.OperatorGenesis.probeOfDistinguishingWord",
         "source_sha256": "8f51e6d8b4e3a12973af480d2d4dcef52c3bbd2669556b666aaaed18b26d9028"
       },
-      "export_sha256": "98e5eddd44f3680f95ac953c3809bf4998a523f0882cd90aa411936acf26fdd8",
+      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -3841,7 +3841,7 @@
         "name": "Dao.Core.Communication.OperatorGenesis.sameIffAllWordObsEq",
         "source_sha256": "8f51e6d8b4e3a12973af480d2d4dcef52c3bbd2669556b666aaaed18b26d9028"
       },
-      "export_sha256": "98e5eddd44f3680f95ac953c3809bf4998a523f0882cd90aa411936acf26fdd8",
+      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -4239,7 +4239,7 @@
         "name": "Dao.Core.Communication.LocalDependence.sufficientIff",
         "source_sha256": "ba984cd4e5116f7d217cbcaadc5188f4a360ee6bb1cd5cb6f246053a0693de78"
       },
-      "export_sha256": "98e5eddd44f3680f95ac953c3809bf4998a523f0882cd90aa411936acf26fdd8",
+      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -4548,7 +4548,7 @@
         "name": "Dao.Core.Communication.SerialStream.syncedIffJointReset",
         "source_sha256": "14a03a0d18cca0169961666e3bb9180af527e60e9d06e302638098cf4d5967e7"
       },
-      "export_sha256": "98e5eddd44f3680f95ac953c3809bf4998a523f0882cd90aa411936acf26fdd8",
+      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -4867,7 +4867,7 @@
         "name": "Dao.Core.Dissipation.ReservePool.concurrentDrainBreachesFloor",
         "source_sha256": "928a2d234934c0563b42c11d010d50bf5f639647509d133241439589e60236f8"
       },
-      "export_sha256": "98e5eddd44f3680f95ac953c3809bf4998a523f0882cd90aa411936acf26fdd8",
+      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -5104,7 +5104,7 @@
         "name": "Dao.Core.Dissipation.Deadlines.CutAt.iffLt",
         "source_sha256": "bef5d907b4311fd2ef09ce9f86fa88bf8e7651b646713ad483b732ed29d48054"
       },
-      "export_sha256": "98e5eddd44f3680f95ac953c3809bf4998a523f0882cd90aa411936acf26fdd8",
+      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -5348,7 +5348,7 @@
         "name": "Dao.Core.Dissipation.Deadlines.CutAt.unique",
         "source_sha256": "bef5d907b4311fd2ef09ce9f86fa88bf8e7651b646713ad483b732ed29d48054"
       },
-      "export_sha256": "98e5eddd44f3680f95ac953c3809bf4998a523f0882cd90aa411936acf26fdd8",
+      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -5697,7 +5697,7 @@
         "name": "Dao.Core.Dissipation.StorageEscape.detUniformIncrementNotViable",
         "source_sha256": "c94515bbeeb4681a87b852cfcc434173996bc674f30accd0b3f733f14426b411"
       },
-      "export_sha256": "98e5eddd44f3680f95ac953c3809bf4998a523f0882cd90aa411936acf26fdd8",
+      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -5949,7 +5949,7 @@
         "name": "Dao.Core.Dissipation.Deadlines.lateMarginBreach",
         "source_sha256": "bef5d907b4311fd2ef09ce9f86fa88bf8e7651b646713ad483b732ed29d48054"
       },
-      "export_sha256": "98e5eddd44f3680f95ac953c3809bf4998a523f0882cd90aa411936acf26fdd8",
+      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -6248,7 +6248,7 @@
         "name": "Dao.Core.Dissipation.Deadlines.NoReturnAt.recoverableIff",
         "source_sha256": "bef5d907b4311fd2ef09ce9f86fa88bf8e7651b646713ad483b732ed29d48054"
       },
-      "export_sha256": "98e5eddd44f3680f95ac953c3809bf4998a523f0882cd90aa411936acf26fdd8",
+      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -6450,7 +6450,7 @@
         "name": "Dao.Core.Kernel.Observation.agreeRefutesClosedCert",
         "source_sha256": "7ea2487a894e92a06af3ac35daca848e2e09aa940affc960e3609df8b82cc20a"
       },
-      "export_sha256": "98e5eddd44f3680f95ac953c3809bf4998a523f0882cd90aa411936acf26fdd8",
+      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -6638,7 +6638,7 @@
         "name": "Dao.Core.Kernel.Openness.gapUnsaid",
         "source_sha256": "bf453ae3939df007ad190b70361c67a1205800d38eebfb88fd26ee3fbda4accd"
       },
-      "export_sha256": "98e5eddd44f3680f95ac953c3809bf4998a523f0882cd90aa411936acf26fdd8",
+      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -6790,7 +6790,7 @@
         "name": "Dao.Core.Kernel.Fixpoint.gfpFixed",
         "source_sha256": "5acb30ce837522a2a509ff1546ddee772e242a7619f6c20148f7b5882dad2344"
       },
-      "export_sha256": "98e5eddd44f3680f95ac953c3809bf4998a523f0882cd90aa411936acf26fdd8",
+      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -6989,7 +6989,7 @@
         "name": "Dao.Core.Kernel.Boundaries.ParamIndep.notEntails",
         "source_sha256": "27194fdc2b13651891ab6265ce773483bcc4b225dd5b3125a87ec18c2c7d5ec7"
       },
-      "export_sha256": "98e5eddd44f3680f95ac953c3809bf4998a523f0882cd90aa411936acf26fdd8",
+      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -7174,7 +7174,7 @@
         "name": "Dao.Core.Kernel.Boundaries.prefixFactoredClosed",
         "source_sha256": "27194fdc2b13651891ab6265ce773483bcc4b225dd5b3125a87ec18c2c7d5ec7"
       },
-      "export_sha256": "98e5eddd44f3680f95ac953c3809bf4998a523f0882cd90aa411936acf26fdd8",
+      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -7437,7 +7437,7 @@
         "name": "Dao.Core.Kernel.Unfolding.projectionExactIff",
         "source_sha256": "6c740289011c2562ccfa4c05cf60d599a4bf8f8967604bca71d185bffc8fa841"
       },
-      "export_sha256": "98e5eddd44f3680f95ac953c3809bf4998a523f0882cd90aa411936acf26fdd8",
+      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -7696,7 +7696,7 @@
         "name": "Dao.Core.Kernel.Boundaries.soundPrefixMonitorPassesBad",
         "source_sha256": "27194fdc2b13651891ab6265ce773483bcc4b225dd5b3125a87ec18c2c7d5ec7"
       },
-      "export_sha256": "98e5eddd44f3680f95ac953c3809bf4998a523f0882cd90aa411936acf26fdd8",
+      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -7893,7 +7893,7 @@
         "name": "Dao.Core.Structure.SurgicalIntervention.globalActionQuotientIffFiberConsistent",
         "source_sha256": "870c057ed876dc6347936667f1931246040389a936fb08338bad1d57a8581463"
       },
-      "export_sha256": "98e5eddd44f3680f95ac953c3809bf4998a523f0882cd90aa411936acf26fdd8",
+      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -8091,7 +8091,7 @@
         "name": "Dao.Core.Structure.HorizonAtlas.HorizonAtlas.globalIffPairwiseAgree",
         "source_sha256": "2ae08532df977c4b6552505c812c7909984eccbc928b9904390ccf91c48dc6c6"
       },
-      "export_sha256": "98e5eddd44f3680f95ac953c3809bf4998a523f0882cd90aa411936acf26fdd8",
+      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -8284,7 +8284,7 @@
         "name": "Dao.Core.Structure.SelfReferenceBoundary.noTotalSelfTruthPredicate",
         "source_sha256": "614090948621304cdb45ffcfb796641684e9171550b3ddd4de4699d8bee03add"
       },
-      "export_sha256": "98e5eddd44f3680f95ac953c3809bf4998a523f0882cd90aa411936acf26fdd8",
+      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -8463,7 +8463,7 @@
         "name": "Dao.Core.Structure.SurgicalIntervention.passiveClosedIffFiberFunctional",
         "source_sha256": "870c057ed876dc6347936667f1931246040389a936fb08338bad1d57a8581463"
       },
-      "export_sha256": "98e5eddd44f3680f95ac953c3809bf4998a523f0882cd90aa411936acf26fdd8",
+      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -8681,7 +8681,7 @@
         "name": "Dao.Core.Structure.OrderAndCycles.totalRefutesCrossedRelations",
         "source_sha256": "49ca40727dbfeb404f7088ae1818f58b85dca68a76fa78fee2fd9fb815e56748"
       },
-      "export_sha256": "98e5eddd44f3680f95ac953c3809bf4998a523f0882cd90aa411936acf26fdd8",
+      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -8839,7 +8839,7 @@
         "name": "Dao.Core.Structure.OrderAndCycles.totalSafeIffNested",
         "source_sha256": "49ca40727dbfeb404f7088ae1818f58b85dca68a76fa78fee2fd9fb815e56748"
       },
-      "export_sha256": "98e5eddd44f3680f95ac953c3809bf4998a523f0882cd90aa411936acf26fdd8",
+      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -8982,7 +8982,7 @@
         "name": "Dao.Core.Dissipation.OrderedScale.natOrderedScaleInterchange",
         "source_sha256": "d2bca7cfacca2c14a0897bc640b5d4ac43e68c61b0b81bde29f4e74a86db4f6b"
       },
-      "export_sha256": "98e5eddd44f3680f95ac953c3809bf4998a523f0882cd90aa411936acf26fdd8",
+      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -9178,7 +9178,7 @@
         "name": "Dao.Core.Dissipation.OrderedScale.natOrderedScaleRightCancellative",
         "source_sha256": "d2bca7cfacca2c14a0897bc640b5d4ac43e68c61b0b81bde29f4e74a86db4f6b"
       },
-      "export_sha256": "98e5eddd44f3680f95ac953c3809bf4998a523f0882cd90aa411936acf26fdd8",
+      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -9395,7 +9395,7 @@
         "name": "Dao.Core.Kernel.Observation.agreeRefutesClosedCert",
         "source_sha256": "7ea2487a894e92a06af3ac35daca848e2e09aa940affc960e3609df8b82cc20a"
       },
-      "export_sha256": "98e5eddd44f3680f95ac953c3809bf4998a523f0882cd90aa411936acf26fdd8",
+      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
       "guard": {
         "bidirectional_dao_from_wen_checked": false,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -9521,7 +9521,7 @@
         "name": "Dao.Core.Kernel.Fixpoint.gfpFixed",
         "source_sha256": "5acb30ce837522a2a509ff1546ddee772e242a7619f6c20148f7b5882dad2344"
       },
-      "export_sha256": "98e5eddd44f3680f95ac953c3809bf4998a523f0882cd90aa411936acf26fdd8",
+      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
       "guard": {
         "bidirectional_dao_from_wen_checked": false,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -9739,7 +9739,7 @@
         "name": "Dao.Core.Kernel.Openness.gapUnsaid",
         "source_sha256": "bf453ae3939df007ad190b70361c67a1205800d38eebfb88fd26ee3fbda4accd"
       },
-      "export_sha256": "98e5eddd44f3680f95ac953c3809bf4998a523f0882cd90aa411936acf26fdd8",
+      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -10028,7 +10028,7 @@
         "name": "Dao.Core.Structure.OrderAndCycles.totalRefutesCrossedRelations",
         "source_sha256": "49ca40727dbfeb404f7088ae1818f58b85dca68a76fa78fee2fd9fb815e56748"
       },
-      "export_sha256": "98e5eddd44f3680f95ac953c3809bf4998a523f0882cd90aa411936acf26fdd8",
+      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -10253,7 +10253,7 @@
         "name": "Dao.Core.Structure.TransformDynamicsBridge.viabilityKernelInvariant",
         "source_sha256": "c72c279537b096ffc1f1952e15a1438fc949f91617b0242c8e0fd1e784afb27f"
       },
-      "export_sha256": "98e5eddd44f3680f95ac953c3809bf4998a523f0882cd90aa411936acf26fdd8",
+      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
       "guard": {
         "bidirectional_dao_from_wen_checked": false,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -10549,7 +10549,7 @@
         "name": "Dao.Core.Kernel.FiniteLog.soundAlarmPassesMate",
         "source_sha256": "4b46d169785ffa381bfbb0a84559b1ab5ba15477e945332c95bbf9d45319f40f"
       },
-      "export_sha256": "98e5eddd44f3680f95ac953c3809bf4998a523f0882cd90aa411936acf26fdd8",
+      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -10843,7 +10843,7 @@
         "name": "Dao.Core.Kernel.FiniteLog.splitPassesBad",
         "source_sha256": "4b46d169785ffa381bfbb0a84559b1ab5ba15477e945332c95bbf9d45319f40f"
       },
-      "export_sha256": "98e5eddd44f3680f95ac953c3809bf4998a523f0882cd90aa411936acf26fdd8",
+      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -11085,7 +11085,7 @@
         "name": "Dao.Core.Kernel.FiniteLog.splitRefutesExactCert",
         "source_sha256": "4b46d169785ffa381bfbb0a84559b1ab5ba15477e945332c95bbf9d45319f40f"
       },
-      "export_sha256": "98e5eddd44f3680f95ac953c3809bf4998a523f0882cd90aa411936acf26fdd8",
+      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -11313,7 +11313,7 @@
         "name": "Dao.Core.WenSemantics.XingDependentMeta.imaxSuccRight",
         "source_sha256": "8c79168c252dfdd50da414c9bf25abc301fbbbd3dc644095cdd31d720f33ea98"
       },
-      "export_sha256": "98e5eddd44f3680f95ac953c3809bf4998a523f0882cd90aa411936acf26fdd8",
+      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -11528,7 +11528,7 @@
         "name": "Dao.Core.WenSemantics.XingDependentMeta.imaxZeroRight",
         "source_sha256": "8c79168c252dfdd50da414c9bf25abc301fbbbd3dc644095cdd31d720f33ea98"
       },
-      "export_sha256": "98e5eddd44f3680f95ac953c3809bf4998a523f0882cd90aa411936acf26fdd8",
+      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -11794,7 +11794,7 @@
         "name": "Dao.Core.WenSemantics.XingDependentMeta.instLevelEval",
         "source_sha256": "8c79168c252dfdd50da414c9bf25abc301fbbbd3dc644095cdd31d720f33ea98"
       },
-      "export_sha256": "98e5eddd44f3680f95ac953c3809bf4998a523f0882cd90aa411936acf26fdd8",
+      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -11989,7 +11989,7 @@
         "name": "Dao.Core.WenSemantics.XingDependentMeta.instLevelId",
         "source_sha256": "8c79168c252dfdd50da414c9bf25abc301fbbbd3dc644095cdd31d720f33ea98"
       },
-      "export_sha256": "98e5eddd44f3680f95ac953c3809bf4998a523f0882cd90aa411936acf26fdd8",
+      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -12234,7 +12234,7 @@
         "name": "Dao.Core.WenSemantics.GradableScaleDrift.bandAboveMonotoneCoherent",
         "source_sha256": "5ba66b038323b0cc671c4cad48feb3e35a177eb6e59920ebeb4678b047c67bc7"
       },
-      "export_sha256": "98e5eddd44f3680f95ac953c3809bf4998a523f0882cd90aa411936acf26fdd8",
+      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
       "guard": {
         "bidirectional_dao_from_wen_checked": false,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -12467,7 +12467,7 @@
         "name": "Dao.Core.WenSemantics.GradableScaleDrift.bandBelowAntitone",
         "source_sha256": "5ba66b038323b0cc671c4cad48feb3e35a177eb6e59920ebeb4678b047c67bc7"
       },
-      "export_sha256": "98e5eddd44f3680f95ac953c3809bf4998a523f0882cd90aa411936acf26fdd8",
+      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
       "guard": {
         "bidirectional_dao_from_wen_checked": false,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -12629,7 +12629,7 @@
         "name": "Dao.Core.Structure.UnifiedDynamicsBus.monoidReachRefl",
         "source_sha256": "7cdcaf7b5f95b0d61bfbf2261a45f6ee7b302dc6d22b07a3abc74e2b36aa8abb"
       },
-      "export_sha256": "98e5eddd44f3680f95ac953c3809bf4998a523f0882cd90aa411936acf26fdd8",
+      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -12821,7 +12821,7 @@
         "name": "Dao.Core.Structure.UnifiedDynamicsBus.monoidReachTrans",
         "source_sha256": "7cdcaf7b5f95b0d61bfbf2261a45f6ee7b302dc6d22b07a3abc74e2b36aa8abb"
       },
-      "export_sha256": "98e5eddd44f3680f95ac953c3809bf4998a523f0882cd90aa411936acf26fdd8",
+      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -13128,7 +13128,7 @@
         "name": "Dao.Alignment.Theory.VortexAndRepair.durableSurvivalIffAirGapCut",
         "source_sha256": "cce0ecac1b425aed2b53450b88ac1e0278d1db2eeae62abfaa757587879870a8"
       },
-      "export_sha256": "98e5eddd44f3680f95ac953c3809bf4998a523f0882cd90aa411936acf26fdd8",
+      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -13435,7 +13435,7 @@
         "name": "Dao.Alignment.Theory.VortexAndRepair.eventualLossIffWriteClosure",
         "source_sha256": "cce0ecac1b425aed2b53450b88ac1e0278d1db2eeae62abfaa757587879870a8"
       },
-      "export_sha256": "98e5eddd44f3680f95ac953c3809bf4998a523f0882cd90aa411936acf26fdd8",
+      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -13681,7 +13681,7 @@
         "name": "Dao.Alignment.Theory.CompatCore.freeForeverIffAllDepths",
         "source_sha256": "14c38566fd7f6ab0199d49276c385ec55713874c06b1a90d7332a30ba4f37b41"
       },
-      "export_sha256": "98e5eddd44f3680f95ac953c3809bf4998a523f0882cd90aa411936acf26fdd8",
+      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -13900,7 +13900,7 @@
         "name": "Dao.Alignment.Theory.CompatBoundary.notWriteClosureIffNonemptyAirGapCut",
         "source_sha256": "701266ecdc7614be309b317243c81beb854f5fa9cd854e1afdeb5dab0d0bb7be"
       },
-      "export_sha256": "98e5eddd44f3680f95ac953c3809bf4998a523f0882cd90aa411936acf26fdd8",
+      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -14112,7 +14112,7 @@
         "name": "Dao.Alignment.Theory.CompatBoundary.persistentCompatEmptyRightsIffObsViable",
         "source_sha256": "701266ecdc7614be309b317243c81beb854f5fa9cd854e1afdeb5dab0d0bb7be"
       },
-      "export_sha256": "98e5eddd44f3680f95ac953c3809bf4998a523f0882cd90aa411936acf26fdd8",
+      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -14304,7 +14304,7 @@
         "name": "Dao.Alignment.Theory.CompatCore.persistentCompatibilityIff",
         "source_sha256": "14c38566fd7f6ab0199d49276c385ec55713874c06b1a90d7332a30ba4f37b41"
       },
-      "export_sha256": "98e5eddd44f3680f95ac953c3809bf4998a523f0882cd90aa411936acf26fdd8",
+      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -14531,7 +14531,7 @@
         "name": "Dao.Alignment.Theory.CompatBoundary.persistentCompatReductions",
         "source_sha256": "701266ecdc7614be309b317243c81beb854f5fa9cd854e1afdeb5dab0d0bb7be"
       },
-      "export_sha256": "98e5eddd44f3680f95ac953c3809bf4998a523f0882cd90aa411936acf26fdd8",
+      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -14728,7 +14728,7 @@
         "name": "Dao.Alignment.Theory.CompatBoundary.persistentCompatRightsAntitone",
         "source_sha256": "701266ecdc7614be309b317243c81beb854f5fa9cd854e1afdeb5dab0d0bb7be"
       },
-      "export_sha256": "98e5eddd44f3680f95ac953c3809bf4998a523f0882cd90aa411936acf26fdd8",
+      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -14935,7 +14935,7 @@
         "name": "Dao.Alignment.Theory.CompatCore.persistentCompatSubsetObsViable",
         "source_sha256": "14c38566fd7f6ab0199d49276c385ec55713874c06b1a90d7332a30ba4f37b41"
       },
-      "export_sha256": "98e5eddd44f3680f95ac953c3809bf4998a523f0882cd90aa411936acf26fdd8",
+      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -14957,6 +14957,731 @@
         "name_en": "sb_persistent_compat_subset_obs_viable",
         "name_zh": "持相蕴察活",
         "unit": "DAO-CANON-05-SHENGSHENG-BOUNDARY"
+      }
+    },
+    {
+      "axioms": [
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShiIntervention.ShiPassiveNotEntailsBridge.conclusionGlue"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShiIntervention.ShiPassiveNotEntailsBridge.eqIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShiIntervention.ShiPassiveNotEntailsBridge.andIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShiIntervention.ShiPassiveNotEntailsBridge.notIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShiIntervention.ShiPassiveNotEntailsBridge.existsIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShiIntervention.ShiPassiveNotEntailsBridge.bLeftInv"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShiIntervention.ShiPassiveNotEntailsBridge.cLeftInv"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShiIntervention.ShiPassiveNotEntailsBridge.sLeftInv"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShiIntervention.ShiPassiveNotEntailsBridge.windowTo"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShiIntervention.ShiPassiveNotEntailsBridge.doTo"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShiIntervention.ShiPassiveNotEntailsBridge.letTo"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShiIntervention.ShiPassiveNotEntailsBridge.letClosedGeneralIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShiIntervention.ShiPassiveNotEntailsBridge.isolatedIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShiIntervention.ShiPassiveNotEntailsBridge.splitGeneralIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShiIntervention.ShiPassiveNotEntailsBridge.closedIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShiIntervention.ShiPassiveNotEntailsBridge.quotientIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.eqSymm"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.eqTrans"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.eqCongrArg"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.eqCongr2"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.eqSubst"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShiIntervention.ShiPassiveNotEntailsBridge.andIn"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShiIntervention.ShiPassiveNotEntailsBridge.andL"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShiIntervention.ShiPassiveNotEntailsBridge.andR"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShiIntervention.ShiPassiveNotEntailsBridge.exOut"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShiIntervention.ShiPassiveNotEntailsBridge.exIn"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShiIntervention.ShiPassiveNotEntailsBridge.notIn"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShiIntervention.ShiPassiveNotEntailsBridge.notOut"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShiIntervention.ShiPassiveNotEntailsBridge.bRightInv"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShiIntervention.ShiPassiveNotEntailsBridge.bToInj"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShiIntervention.ShiPassiveNotEntailsBridge.bFromInj"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShiIntervention.ShiPassiveNotEntailsBridge.cRightInv"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShiIntervention.ShiPassiveNotEntailsBridge.sRightInv"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShiIntervention.ShiPassiveNotEntailsBridge.windowFrom"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShiIntervention.ShiPassiveNotEntailsBridge.letFrom"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShiIntervention.ShiPassiveNotEntailsBridge.doFrom"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShiIntervention.ShiPassiveNotEntailsBridge.readTo"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShiIntervention.ShiPassiveNotEntailsBridge.readFrom"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShiIntervention.ShiPassiveNotEntailsBridge.windowDoTo"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShiIntervention.ShiPassiveNotEntailsBridge.windowDoFrom"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShiIntervention.ShiPassiveNotEntailsBridge.allowTo"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShiIntervention.ShiPassiveNotEntailsBridge.allowFrom"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShiIntervention.ShiPassiveNotEntailsBridge.windowEqTo"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShiIntervention.ShiPassiveNotEntailsBridge.windowEqFrom"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShiIntervention.ShiPassiveNotEntailsBridge.crowIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShiIntervention.ShiPassiveNotEntailsBridge.letClosedIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShiIntervention.ShiPassiveNotEntailsBridge.splitIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShiIntervention.ShiPassiveNotEntailsBridge.wenFromDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShiIntervention.ShiPassiveNotEntailsBridge.wenStatementIsExport"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShiIntervention.ShiPassiveNotEntailsBridge.daoStatementIsDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShiIntervention.ShiPassiveNotEntailsBridge.daoFromWen"
+        }
+      ],
+      "bridge_theorems": {
+        "1_data_bridges": [
+          {
+            "lean_or_dao": "Eq",
+            "theorem": "WenBridges.General.ShiIntervention.ShiPassiveNotEntailsBridge.eqIff",
+            "wen": "WenCone.shi_passive_not_entails.DaoliKernelV2Export.Eq"
+          },
+          {
+            "lean_or_dao": "And",
+            "theorem": "WenBridges.General.ShiIntervention.ShiPassiveNotEntailsBridge.andIff",
+            "wen": "WenCone.shi_passive_not_entails.DaoliKernelV2Export.And"
+          },
+          {
+            "lean_or_dao": "Not",
+            "theorem": "WenBridges.General.ShiIntervention.ShiPassiveNotEntailsBridge.notIff",
+            "wen": "WenCone.shi_passive_not_entails.DaoliKernelV2Export.Not"
+          },
+          {
+            "lean_or_dao": "Exists",
+            "theorem": "WenBridges.General.ShiIntervention.ShiPassiveNotEntailsBridge.existsIff",
+            "wen": "WenCone.shi_passive_not_entails.DaoliKernelV2Export.Exists"
+          },
+          {
+            "lean_or_dao": "Bool",
+            "theorem": "WenBridges.General.ShiIntervention.ShiPassiveNotEntailsBridge.bLeftInv",
+            "wen": "WenCone.shi_passive_not_entails.DaoliKernelV2Export.Bool"
+          },
+          {
+            "lean_or_dao": "Dao.Core.Structure.SurgicalIntervention.RoosterChan",
+            "theorem": "WenBridges.General.ShiIntervention.ShiPassiveNotEntailsBridge.cLeftInv",
+            "wen": "WenCone.shi_passive_not_entails.DaoliKernelV2Export.ShiChan"
+          },
+          {
+            "lean_or_dao": "Prod",
+            "theorem": "WenBridges.General.ShiIntervention.ShiPassiveNotEntailsBridge.sLeftInv",
+            "wen": "WenCone.shi_passive_not_entails.DaoliKernelV2Export.ShiScene"
+          },
+          {
+            "lean_or_dao": "Dao.Core.Structure.SurgicalIntervention.roosterWindow",
+            "theorem": "WenBridges.General.ShiIntervention.ShiPassiveNotEntailsBridge.windowTo",
+            "wen": "WenCone.shi_passive_not_entails.DaoliKernelV2Export.shi_window"
+          },
+          {
+            "lean_or_dao": "Dao.Core.Structure.SurgicalIntervention.doStep",
+            "theorem": "WenBridges.General.ShiIntervention.ShiPassiveNotEntailsBridge.doTo",
+            "wen": "WenCone.shi_passive_not_entails.DaoliKernelV2Export.shi_do"
+          },
+          {
+            "lean_or_dao": "Dao.Core.Structure.SurgicalIntervention.passiveStep",
+            "theorem": "WenBridges.General.ShiIntervention.ShiPassiveNotEntailsBridge.letTo",
+            "wen": "WenCone.shi_passive_not_entails.DaoliKernelV2Export.shi_let"
+          },
+          {
+            "lean_or_dao": "Dao.Core.Structure.SurgicalIntervention.PassiveClosed",
+            "theorem": "WenBridges.General.ShiIntervention.ShiPassiveNotEntailsBridge.letClosedGeneralIff",
+            "wen": "WenCone.shi_passive_not_entails.DaoliKernelV2Export.shi_let_closed"
+          },
+          {
+            "lean_or_dao": "Dao.Core.Structure.SurgicalIntervention.ModularWriteIsolated",
+            "theorem": "WenBridges.General.ShiIntervention.ShiPassiveNotEntailsBridge.isolatedIff",
+            "wen": "WenCone.shi_passive_not_entails.DaoliKernelV2Export.shi_isolated"
+          },
+          {
+            "lean_or_dao": "Dao.Core.Kernel.Observation.FiberSplit",
+            "theorem": "WenBridges.General.ShiIntervention.ShiPassiveNotEntailsBridge.splitGeneralIff",
+            "wen": "WenCone.shi_passive_not_entails.DaoliKernelV2Export.shi_split"
+          },
+          {
+            "lean_or_dao": "Dao.Core.Structure.SurgicalIntervention.SurgicalFiberClosure",
+            "theorem": "WenBridges.General.ShiIntervention.ShiPassiveNotEntailsBridge.closedIff",
+            "wen": "WenCone.shi_passive_not_entails.DaoliKernelV2Export.shi_closed"
+          },
+          {
+            "lean_or_dao": "Dao.Core.Structure.SurgicalIntervention.ModularSurgicalQuotient",
+            "theorem": "WenBridges.General.ShiIntervention.ShiPassiveNotEntailsBridge.quotientIff",
+            "wen": "WenCone.shi_passive_not_entails.DaoliKernelV2Export.shi_quotient"
+          }
+        ],
+        "1_helpers": [
+          "WenBridges.General.eqSymm",
+          "WenBridges.General.eqTrans",
+          "WenBridges.General.eqCongrArg",
+          "WenBridges.General.eqCongr2",
+          "WenBridges.General.eqSubst",
+          "WenBridges.General.ShiIntervention.ShiPassiveNotEntailsBridge.andIn",
+          "WenBridges.General.ShiIntervention.ShiPassiveNotEntailsBridge.andL",
+          "WenBridges.General.ShiIntervention.ShiPassiveNotEntailsBridge.andR",
+          "WenBridges.General.ShiIntervention.ShiPassiveNotEntailsBridge.exOut",
+          "WenBridges.General.ShiIntervention.ShiPassiveNotEntailsBridge.exIn",
+          "WenBridges.General.ShiIntervention.ShiPassiveNotEntailsBridge.notIn",
+          "WenBridges.General.ShiIntervention.ShiPassiveNotEntailsBridge.notOut",
+          "WenBridges.General.ShiIntervention.ShiPassiveNotEntailsBridge.bRightInv",
+          "WenBridges.General.ShiIntervention.ShiPassiveNotEntailsBridge.bToInj",
+          "WenBridges.General.ShiIntervention.ShiPassiveNotEntailsBridge.bFromInj",
+          "WenBridges.General.ShiIntervention.ShiPassiveNotEntailsBridge.cRightInv",
+          "WenBridges.General.ShiIntervention.ShiPassiveNotEntailsBridge.sRightInv",
+          "WenBridges.General.ShiIntervention.ShiPassiveNotEntailsBridge.windowFrom",
+          "WenBridges.General.ShiIntervention.ShiPassiveNotEntailsBridge.letFrom",
+          "WenBridges.General.ShiIntervention.ShiPassiveNotEntailsBridge.doFrom",
+          "WenBridges.General.ShiIntervention.ShiPassiveNotEntailsBridge.readTo",
+          "WenBridges.General.ShiIntervention.ShiPassiveNotEntailsBridge.readFrom",
+          "WenBridges.General.ShiIntervention.ShiPassiveNotEntailsBridge.windowDoTo",
+          "WenBridges.General.ShiIntervention.ShiPassiveNotEntailsBridge.windowDoFrom",
+          "WenBridges.General.ShiIntervention.ShiPassiveNotEntailsBridge.allowTo",
+          "WenBridges.General.ShiIntervention.ShiPassiveNotEntailsBridge.allowFrom",
+          "WenBridges.General.ShiIntervention.ShiPassiveNotEntailsBridge.windowEqTo",
+          "WenBridges.General.ShiIntervention.ShiPassiveNotEntailsBridge.windowEqFrom",
+          "WenBridges.General.ShiIntervention.ShiPassiveNotEntailsBridge.crowIff",
+          "WenBridges.General.ShiIntervention.ShiPassiveNotEntailsBridge.letClosedIff",
+          "WenBridges.General.ShiIntervention.ShiPassiveNotEntailsBridge.splitIff"
+        ],
+        "2_wen_statement": "WenBridges.General.ShiIntervention.ShiPassiveNotEntailsBridge.WenStatement",
+        "2_wen_statement_is_the_export": "WenBridges.General.ShiIntervention.ShiPassiveNotEntailsBridge.wenStatementIsExport",
+        "3_dao_statement": "WenBridges.General.ShiIntervention.ShiPassiveNotEntailsBridge.DaoStatement",
+        "3_dao_statement_is_dao": "WenBridges.General.ShiIntervention.ShiPassiveNotEntailsBridge.daoStatementIsDao",
+        "4_conclusion_glue": "WenBridges.General.ShiIntervention.ShiPassiveNotEntailsBridge.conclusionGlue",
+        "4_premise_glue": [],
+        "4_substitution": [],
+        "5_transports": {
+          "dao_from_wen": "WenBridges.General.ShiIntervention.ShiPassiveNotEntailsBridge.daoFromWen",
+          "wen_from_dao": "WenBridges.General.ShiIntervention.ShiPassiveNotEntailsBridge.wenFromDao"
+        }
+      },
+      "correspondence": {
+        "direction": "both",
+        "grade": "c",
+        "relation": "instance",
+        "specialised": "nothing: a closed statement about the same three-channel rooster model; scenes and channels go through explicit bijections, mechanisms are matched pointwise. shi_let_closed states PassiveClosed as equal windows stepping to equal windows; letClosedGeneralIff proves the two equivalent for every system and window. At this model only (general in the shi_quotient_exists_iff bridge): shi_do, shi_let, shi_isolated, shi_closed, shi_quotient",
+        "substitution": []
+      },
+      "dao": {
+        "file": "formal/Dao/Core/Structure/SurgicalIntervention.lean",
+        "name": "Dao.Core.Structure.SurgicalIntervention.passiveClosedNotEntailsSurgicalQuotient",
+        "source_sha256": "870c057ed876dc6347936667f1931246040389a936fb08338bad1d57a8581463"
+      },
+      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
+      "guard": {
+        "bidirectional_dao_from_wen_checked": true,
+        "conclusion_glue_uses_dao_conclusion": true,
+        "conclusion_glue_wen_premises_used": [],
+        "entries_match_both_telescopes": true,
+        "glue_reaches_no_outside_theorem": true,
+        "glue_types_match_substitution_and_entries": true,
+        "outside_theorems_reached_only_through_the_statements_vocabulary": [
+          "Dao.Core.Structure.SurgicalIntervention.ConfoundedRoosterModel._proof_1",
+          "Dao.Core.Structure.SurgicalIntervention.ConfoundedRoosterModel._proof_2",
+          "Eq.symm",
+          "WenCone.shi_passive_not_entails.DaoliKernelV2Export.false_elim_prop",
+          "WenCone.shi_passive_not_entails.DaoliKernelV2Export.shi_scene_override_eq",
+          "WenCone.shi_passive_not_entails.DaoliKernelV2Export.shi_scene_override_ne"
+        ],
+        "statements_match_theorem_types": true,
+        "transport_states_wen_statement_and_uses_dao_theorem": true
+      },
+      "id": "shi_passive_not_entails",
+      "print_axioms_clean": 10,
+      "source": "wen/bridges/general/ShiInterventionBridge.lean",
+      "status": "verified (grade c, instance; direction both)",
+      "wen": {
+        "exported_as": "WenCone.shi_passive_not_entails.DaoliKernelV2Export.shi_passive_not_entails",
+        "file": "wen/examples/general/shi_intervention.gwen",
+        "name_en": "shi_passive_not_entails",
+        "name_zh": "自续未必承使",
+        "unit": "DAO-SHI-INTERVENTION"
+      }
+    },
+    {
+      "axioms": [
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShiIntervention.ShiQuotientExistsIffBridge.hBackGlue"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShiIntervention.ShiQuotientExistsIffBridge.conclusionGlue"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShiIntervention.ShiQuotientExistsIffBridge.sigmaS"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShiIntervention.ShiQuotientExistsIffBridge.sigmaQ"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShiIntervention.ShiQuotientExistsIffBridge.sigmaIdx"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShiIntervention.ShiQuotientExistsIffBridge.sigmaVal"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShiIntervention.ShiQuotientExistsIffBridge.sigmaMech"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShiIntervention.ShiQuotientExistsIffBridge.sigmaq"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShiIntervention.ShiQuotientExistsIffBridge.sigmaSection"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShiIntervention.ShiQuotientExistsIffBridge.sigmaM"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShiIntervention.ShiQuotientExistsIffBridge.sigmaSys"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShiIntervention.ShiQuotientExistsIffBridge.sigmaScope"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShiIntervention.ShiQuotientExistsIffBridge.sigmaI"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShiIntervention.ShiQuotientExistsIffBridge.eqIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShiIntervention.ShiQuotientExistsIffBridge.andIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShiIntervention.ShiQuotientExistsIffBridge.notIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShiIntervention.ShiQuotientExistsIffBridge.existsIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShiIntervention.ShiQuotientExistsIffBridge.sysLeftInv"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShiIntervention.ShiQuotientExistsIffBridge.shiIsDoStep"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShiIntervention.ShiQuotientExistsIffBridge.renIsPassiveStep"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShiIntervention.ShiQuotientExistsIffBridge.isolatedIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShiIntervention.ShiQuotientExistsIffBridge.closedIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShiIntervention.ShiQuotientExistsIffBridge.quotientIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.eqSubst"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShiIntervention.ShiQuotientExistsIffBridge.andIn"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShiIntervention.ShiQuotientExistsIffBridge.andL"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShiIntervention.ShiQuotientExistsIffBridge.andR"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShiIntervention.ShiQuotientExistsIffBridge.exOut"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShiIntervention.ShiQuotientExistsIffBridge.exIn"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShiIntervention.ShiQuotientExistsIffBridge.notIn"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShiIntervention.ShiQuotientExistsIffBridge.notOut"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShiIntervention.ShiQuotientExistsIffBridge.sysToDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShiIntervention.ShiQuotientExistsIffBridge.sysFromDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShiIntervention.ShiQuotientExistsIffBridge.sysRightInv"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShiIntervention.ShiQuotientExistsIffBridge.wenFromDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShiIntervention.ShiQuotientExistsIffBridge.wenStatementIsExport"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShiIntervention.ShiQuotientExistsIffBridge.daoStatementIsDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ShiIntervention.ShiQuotientExistsIffBridge.daoFromWen"
+        }
+      ],
+      "bridge_theorems": {
+        "1_data_bridges": [
+          {
+            "lean_or_dao": "Eq",
+            "theorem": "WenBridges.General.ShiIntervention.ShiQuotientExistsIffBridge.eqIff",
+            "wen": "WenCone.shi_quotient_exists_iff.DaoliKernelV2Export.Eq"
+          },
+          {
+            "lean_or_dao": "And",
+            "theorem": "WenBridges.General.ShiIntervention.ShiQuotientExistsIffBridge.andIff",
+            "wen": "WenCone.shi_quotient_exists_iff.DaoliKernelV2Export.And"
+          },
+          {
+            "lean_or_dao": "Not",
+            "theorem": "WenBridges.General.ShiIntervention.ShiQuotientExistsIffBridge.notIff",
+            "wen": "WenCone.shi_quotient_exists_iff.DaoliKernelV2Export.Not"
+          },
+          {
+            "lean_or_dao": "Exists",
+            "theorem": "WenBridges.General.ShiIntervention.ShiQuotientExistsIffBridge.existsIff",
+            "wen": "WenCone.shi_quotient_exists_iff.DaoliKernelV2Export.Exists"
+          },
+          {
+            "lean_or_dao": "Dao.Core.Structure.SurgicalIntervention.ModularSystem",
+            "theorem": "WenBridges.General.ShiIntervention.ShiQuotientExistsIffBridge.sysLeftInv",
+            "wen": "WenCone.shi_quotient_exists_iff.DaoliKernelV2Export.ShiSystem"
+          },
+          {
+            "lean_or_dao": "Dao.Core.Structure.SurgicalIntervention.doStep",
+            "theorem": "WenBridges.General.ShiIntervention.ShiQuotientExistsIffBridge.shiIsDoStep",
+            "wen": "WenCone.shi_quotient_exists_iff.DaoliKernelV2Export.shi_do"
+          },
+          {
+            "lean_or_dao": "Dao.Core.Structure.SurgicalIntervention.passiveStep",
+            "theorem": "WenBridges.General.ShiIntervention.ShiQuotientExistsIffBridge.renIsPassiveStep",
+            "wen": "WenCone.shi_quotient_exists_iff.DaoliKernelV2Export.shi_let"
+          },
+          {
+            "lean_or_dao": "Dao.Core.Structure.SurgicalIntervention.ModularWriteIsolated",
+            "theorem": "WenBridges.General.ShiIntervention.ShiQuotientExistsIffBridge.isolatedIff",
+            "wen": "WenCone.shi_quotient_exists_iff.DaoliKernelV2Export.shi_isolated"
+          },
+          {
+            "lean_or_dao": "Dao.Core.Structure.SurgicalIntervention.SurgicalFiberClosure",
+            "theorem": "WenBridges.General.ShiIntervention.ShiQuotientExistsIffBridge.closedIff",
+            "wen": "WenCone.shi_quotient_exists_iff.DaoliKernelV2Export.shi_closed"
+          },
+          {
+            "lean_or_dao": "Dao.Core.Structure.SurgicalIntervention.ModularSurgicalQuotient",
+            "theorem": "WenBridges.General.ShiIntervention.ShiQuotientExistsIffBridge.quotientIff",
+            "wen": "WenCone.shi_quotient_exists_iff.DaoliKernelV2Export.shi_quotient"
+          }
+        ],
+        "1_helpers": [
+          "WenBridges.General.eqSubst",
+          "WenBridges.General.ShiIntervention.ShiQuotientExistsIffBridge.andIn",
+          "WenBridges.General.ShiIntervention.ShiQuotientExistsIffBridge.andL",
+          "WenBridges.General.ShiIntervention.ShiQuotientExistsIffBridge.andR",
+          "WenBridges.General.ShiIntervention.ShiQuotientExistsIffBridge.exOut",
+          "WenBridges.General.ShiIntervention.ShiQuotientExistsIffBridge.exIn",
+          "WenBridges.General.ShiIntervention.ShiQuotientExistsIffBridge.notIn",
+          "WenBridges.General.ShiIntervention.ShiQuotientExistsIffBridge.notOut",
+          "WenBridges.General.ShiIntervention.ShiQuotientExistsIffBridge.sysToDao",
+          "WenBridges.General.ShiIntervention.ShiQuotientExistsIffBridge.sysFromDao",
+          "WenBridges.General.ShiIntervention.ShiQuotientExistsIffBridge.sysRightInv"
+        ],
+        "2_wen_statement": "WenBridges.General.ShiIntervention.ShiQuotientExistsIffBridge.WenStatement",
+        "2_wen_statement_is_the_export": "WenBridges.General.ShiIntervention.ShiQuotientExistsIffBridge.wenStatementIsExport",
+        "3_dao_statement": "WenBridges.General.ShiIntervention.ShiQuotientExistsIffBridge.DaoStatement",
+        "3_dao_statement_is_dao": "WenBridges.General.ShiIntervention.ShiQuotientExistsIffBridge.daoStatementIsDao",
+        "4_conclusion_glue": "WenBridges.General.ShiIntervention.ShiQuotientExistsIffBridge.conclusionGlue",
+        "4_premise_glue": [
+          "WenBridges.General.ShiIntervention.ShiQuotientExistsIffBridge.hBackGlue"
+        ],
+        "4_substitution": [
+          "WenBridges.General.ShiIntervention.ShiQuotientExistsIffBridge.sigmaS",
+          "WenBridges.General.ShiIntervention.ShiQuotientExistsIffBridge.sigmaQ",
+          "WenBridges.General.ShiIntervention.ShiQuotientExistsIffBridge.sigmaIdx",
+          "WenBridges.General.ShiIntervention.ShiQuotientExistsIffBridge.sigmaVal",
+          "WenBridges.General.ShiIntervention.ShiQuotientExistsIffBridge.sigmaMech",
+          "WenBridges.General.ShiIntervention.ShiQuotientExistsIffBridge.sigmaq",
+          "WenBridges.General.ShiIntervention.ShiQuotientExistsIffBridge.sigmaSection",
+          "WenBridges.General.ShiIntervention.ShiQuotientExistsIffBridge.sigmaM",
+          "WenBridges.General.ShiIntervention.ShiQuotientExistsIffBridge.sigmaSys",
+          "WenBridges.General.ShiIntervention.ShiQuotientExistsIffBridge.sigmaScope",
+          "WenBridges.General.ShiIntervention.ShiQuotientExistsIffBridge.sigmaI"
+        ],
+        "5_transports": {
+          "dao_from_wen": "WenBridges.General.ShiIntervention.ShiQuotientExistsIffBridge.daoFromWen",
+          "wen_from_dao": "WenBridges.General.ShiIntervention.ShiQuotientExistsIffBridge.wenFromDao"
+        }
+      },
+      "correspondence": {
+        "direction": "both",
+        "grade": "c",
+        "relation": "instance",
+        "specialised": "nothing: all five universes and every carrier are general on both sides; ShiSystem and ModularSystem are in bijection field by field",
+        "substitution": [
+          {
+            "dao_binder": "S",
+            "dao_index": 0,
+            "substitution": "WenBridges.General.ShiIntervention.ShiQuotientExistsIffBridge.sigmaS",
+            "term": "S"
+          },
+          {
+            "dao_binder": "Q",
+            "dao_index": 1,
+            "substitution": "WenBridges.General.ShiIntervention.ShiQuotientExistsIffBridge.sigmaQ",
+            "term": "Q"
+          },
+          {
+            "dao_binder": "Idx",
+            "dao_index": 2,
+            "substitution": "WenBridges.General.ShiIntervention.ShiQuotientExistsIffBridge.sigmaIdx",
+            "term": "Idx"
+          },
+          {
+            "dao_binder": "Val",
+            "dao_index": 3,
+            "substitution": "WenBridges.General.ShiIntervention.ShiQuotientExistsIffBridge.sigmaVal",
+            "term": "Val"
+          },
+          {
+            "dao_binder": "Mech",
+            "dao_index": 4,
+            "substitution": "WenBridges.General.ShiIntervention.ShiQuotientExistsIffBridge.sigmaMech",
+            "term": "Mech"
+          },
+          {
+            "dao_binder": "q",
+            "dao_index": 5,
+            "substitution": "WenBridges.General.ShiIntervention.ShiQuotientExistsIffBridge.sigmaq",
+            "term": "win"
+          },
+          {
+            "dao_binder": "sectionMap",
+            "dao_index": 6,
+            "substitution": "WenBridges.General.ShiIntervention.ShiQuotientExistsIffBridge.sigmaSection",
+            "term": "sec"
+          },
+          {
+            "dao_binder": "M",
+            "dao_index": 8,
+            "substitution": "WenBridges.General.ShiIntervention.ShiQuotientExistsIffBridge.sigmaM",
+            "term": "sysToDao M"
+          },
+          {
+            "dao_binder": "sys",
+            "dao_index": 9,
+            "substitution": "WenBridges.General.ShiIntervention.ShiQuotientExistsIffBridge.sigmaSys",
+            "term": "sys"
+          },
+          {
+            "dao_binder": "CausalScope",
+            "dao_index": 10,
+            "substitution": "WenBridges.General.ShiIntervention.ShiQuotientExistsIffBridge.sigmaScope",
+            "term": "scope"
+          },
+          {
+            "dao_binder": "I",
+            "dao_index": 11,
+            "substitution": "WenBridges.General.ShiIntervention.ShiQuotientExistsIffBridge.sigmaI",
+            "term": "allow"
+          }
+        ]
+      },
+      "dao": {
+        "file": "formal/Dao/Core/Structure/SurgicalIntervention.lean",
+        "name": "Dao.Core.Structure.SurgicalIntervention.surgicalQuotientExistsIff",
+        "source_sha256": "870c057ed876dc6347936667f1931246040389a936fb08338bad1d57a8581463"
+      },
+      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
+      "guard": {
+        "bidirectional_dao_from_wen_checked": true,
+        "conclusion_glue_uses_dao_conclusion": true,
+        "conclusion_glue_wen_premises_used": [
+          "#7"
+        ],
+        "entries_match_both_telescopes": true,
+        "glue_reaches_no_outside_theorem": true,
+        "glue_types_match_substitution_and_entries": true,
+        "outside_theorems_reached_only_through_the_statements_vocabulary": [],
+        "statements_match_theorem_types": true,
+        "transport_states_wen_statement_and_uses_dao_theorem": true
+      },
+      "id": "shi_quotient_exists_iff",
+      "print_axioms_clean": 10,
+      "source": "wen/bridges/general/ShiInterventionBridge.lean",
+      "status": "verified (grade c, instance; direction both)",
+      "wen": {
+        "exported_as": "WenCone.shi_quotient_exists_iff.DaoliKernelV2Export.shi_quotient_exists_iff",
+        "file": "wen/examples/general/shi_intervention.gwen",
+        "name_en": "shi_quotient_exists_iff",
+        "name_zh": "承使当且仅当",
+        "unit": "DAO-SHI-INTERVENTION"
       }
     }
   ],
@@ -15012,10 +15737,10 @@
   },
   "dao_toolchain": "leanprover/lean4:v4.30.0-rc2",
   "export": {
-    "cones": 457,
+    "cones": 471,
     "path": "wen/bridges/general/export/GeneralCorpus.lean",
     "regenerate": "cargo run --quiet --manifest-path wen/Cargo.toml -p daoli-wen-referee --example export_general_bridges",
-    "sha256": "98e5eddd44f3680f95ac953c3809bf4998a523f0882cd90aa411936acf26fdd8"
+    "sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2"
   },
   "note": "written by wen/bridges/general/verify_general_bridges.py",
   "schema": "wen-general-bridges-ledger/v1"

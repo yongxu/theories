@@ -6,7 +6,7 @@
 //   1. 名/载体：体、境、窗、垣（不占 `界`）
 //   2. 动/收窄：动、流、轨
 //   3. 格/角色：以、自、至（`于` 仅作 `句曰` 模板虚词）
-//   4. 使/干预：使
+//   4. 使/干预：替步（只在一态上改写一步；「使」的正式定义在 shi_intervention.gwen）
 //   5. 名物化/切片：所、者
 //   6. 条件/语境：延
 //   7. 时体/视界：限、余、竭
@@ -101,8 +101,9 @@
 定义 以|iwp_via 设阶 u v (X : Type u) (Y : Type v) (tool : X → Y) (x : X) : Y := tool x。
 定义 至|iwp_to 设阶 u (X : Type u) (dst : X) : X := dst。
 
-// 第 4 族（使/因果干预）：在指定目标态覆写转移
-定义 使|iwp_intervene
+// 第 4 族（使/因果干预）：替步，只在指定的一态上改写这一步。
+// 「使」另有所指（换掉一处的机制，别处的机制不动，再走一步），见 shi_intervention.gwen。
+定义 替步|iwp_intervene
   (step : 数 → 数) (target : 数) (override : 数) (s : 数) : 数 :=
   析 (数判同 s target) 归 (λ (_ : 然否) => 数) {
     | 真然 () => override
@@ -322,12 +323,12 @@
           (hInv ((@ 轨 u) X step ((@ 者值 u) X P z) k) hPk))
       n。
 
-// 4. 使改轨见证：自然稳态恒为 0（守恒），`使` 干预在 0 处改往 1 后 1 步破旧衡
+// 4. 替步改轨见证：自然稳态恒为 0（守恒），`替步` 在 0 处改往 1 后 1 步破旧衡
 定义 稳步|iwp_const_zero (_s : 数) : 数 := 0。
 定义 零衡|iwp_is_zero (s : 数) : 理境 := s = 0。
-定义 改步|iwp_intervened_step : 数 → 数 := 使 稳步 0 1。
+定义 改步|iwp_intervened_step : 数 → 数 := 替步 稳步 0 1。
 
-律曰 使改轨见证|iwp_causative_redirects_traj :
+律曰 替步改轨见证|iwp_causative_redirects_traj :
   (@ 衡 0) 数 稳步 零衡 ∧
   ((@ 括 0) 数 稳步 零衡 0 ∧
    ((@ 轨 0) 数 改步 0 1 = 1 ∧

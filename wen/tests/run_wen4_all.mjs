@@ -373,7 +373,7 @@ const steps = [
     extraEnv: { RUSTFLAGS: "-D warnings", CARGO_BUILD_JOBS: "2" },
   },
   {
-    // General .gwen <-> Dao bridges (61 bridges across 18 files, 48 Dao sources).
+    // General .gwen <-> Dao bridges (63 bridges across 19 files).
     name: "general_bridges",
     cmd: py,
     args: ["-B", "-O", "wen/bridges/general/verify_general_bridges.py", "--check", "--require-fresh"],

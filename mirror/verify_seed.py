@@ -1,7 +1,7 @@
 """Single-entrypoint offline verification harness for the Seeing the Way seed.
 
 Runs the deterministic offline verification checks across the zero-axiom Lean core,
-architecture firewall, 30 classical + 61 general cross-kernel bridges, 3-way
+architecture firewall, 30 classical + 63 general cross-kernel bridges, 3-way
 governance parity, Dual-WASM verdict kernel & verified gov-exec WASM parity, Q2
 native definition graph audit, Open Mirror unit tests, EX9 offline replay, static
 repository integrity gates, and optional live independent second-kernel checking
@@ -32,7 +32,7 @@ SEED_VERIFY_SCHEMA = "seeing-the-way-seed-verify/v1"
 
 SCOPE_BOUNDARY_NOTE = (
     "DE-30 / L4 / 验 ⊭ scope boundary: machine-checked scope covers the zero-axiom "
-    "Lean core (formal/core-isolated), import-rank firewall, 30 classical + 61 general "
+    "Lean core (formal/core-isolated), import-rank firewall, 30 classical + 63 general "
     "cross-kernel Wen↔Dao bridges, live Dual-WASM / 3-way Lean-Rust-Python differential "
     "parity, verified gov-exec WASM checks, deterministic offline audits, and optional "
     "independent nanoda_bin proof-term checking. "
@@ -66,8 +66,8 @@ DEFAULT_CHECK_SPECS: tuple[SeedCheckSpec, ...] = (
         description="Verify 30/30 cross-kernel Wen↔Dao Lean bridges (verify_bridges.py)",
     ),
     SeedCheckSpec(
-        name="wen_general_bridges_61",
-        description="Verify 61/61 general .gwen↔Dao bridges (verify_general_bridges.py)",
+        name="wen_general_bridges_63",
+        description="Verify 63/63 general .gwen↔Dao bridges (verify_general_bridges.py)",
     ),
     SeedCheckSpec(
         name="governance_3way_parity",
@@ -120,7 +120,7 @@ SEED_PROFILES: dict[str, tuple[str, ...]] = {
         "core_isolated_zero_axiom",
         "formal_architecture",
         "wen_bridges_30",
-        "wen_general_bridges_61",
+        "wen_general_bridges_63",
         "governance_3way_parity",
         "verdict_kernel_parity",
         "verified_gov_exec_wasm",
@@ -462,8 +462,8 @@ def _default_runners(repo_root: Path) -> dict[str, Callable[[], dict[str, Any]]]
             repo_root,
             repo_root,
         ),
-        "wen_general_bridges_61": lambda: _run_subprocess_check(
-            "wen_general_bridges_61",
+        "wen_general_bridges_63": lambda: _run_subprocess_check(
+            "wen_general_bridges_63",
             [py, "-B", "-O", "wen/bridges/general/verify_general_bridges.py", "--check", "--formal-dir", "formal"],
             repo_root,
             repo_root,

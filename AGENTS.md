@@ -120,7 +120,7 @@
 | 日常改动 | 只跑所改模块的编译或类型检查、受影响的测试及相应的文档或格式检查。Lean 在 `formal/` 下用 [`./lakew build Dao.<Module>`](formal/README.md#worktree-dependencies)（触及零公理或层序时加验 `Dao.Test.Axioms` 与 [`check_architecture.py`](formal/scripts/check_architecture.py)），新工作树按需复用依赖。改动 Rust 时聚焦对应 crate 或测试文件。改动 Python 时用 `python3 -B -m unittest discover -s <目录> -p "test_*.py"` 聚焦 `mirror/tests`、`wen/tests` 或对应实证离线校验。《文》单项从仓库根运行 `node --no-maglev wen/tests/run_wen4_all.mjs --only <gate>`。 |
 | 多线汇合 | 编译或类型检查一次，跑各线聚焦检验的并集。 |
 | 每次合入 `main` 前 | 从仓库根运行 `python3 -B -O wen/scripts/cutover_verify.py --static-only`，检查根目录、链接、隐私和架构等。 |
-| 整体发布之前 | 在服务器上跑一次全量，不在本机跑。包括 `formal/` 下的 `./lakew build && ./lakew test`、完整的 [`run_wen4_all.mjs`](wen/tests/run_wen4_all.mjs) 和 [`cutover_verify.py`](wen/scripts/cutover_verify.py) 的 `--with-lean --with-cargo` 检验（现已涵盖 30 条古典 + 61 条一般 Wen→Dao 桥核验与 36 例 Lean↔Rust Xing 共享向量对齐）。此后只重跑失败项和聚焦检验。 |
+| 整体发布之前 | 在服务器上跑一次全量，不在本机跑。包括 `formal/` 下的 `./lakew build && ./lakew test`、完整的 [`run_wen4_all.mjs`](wen/tests/run_wen4_all.mjs) 和 [`cutover_verify.py`](wen/scripts/cutover_verify.py) 的 `--with-lean --with-cargo` 检验（现已涵盖 30 条古典 + 63 条一般 Wen→Dao 桥核验与 36 例 Lean↔Rust Xing 共享向量对齐）。此后只重跑失败项和聚焦检验。 |
 
 汇报写明实际跑过的检查、结果和未覆盖范围，方便下一位接手者判断哪些证据可以复用。聚焦检验通过只说明覆盖的部分，日常改动注明全量未跑，留到发布前在服务器上跑。
 

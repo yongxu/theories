@@ -44,6 +44,7 @@ const CORPUS_FILES: &[&str] = &[
     "canon_04_alignment_shengsheng.gwen",
     "finite_log_readable.gwen",
     "canon_05_shengsheng_boundary.gwen",
+    "shi_intervention.gwen",
 ];
 
 fn wen_root() -> &'static Path {

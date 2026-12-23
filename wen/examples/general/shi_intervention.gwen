@@ -1,0 +1,353 @@
+// 「使」：把一处的机制换掉，别处的机制不动，再走一步。
+// 对应 Dao.Core.Structure.SurgicalIntervention 的 doStep。纯「理」壁，零公设。
+// 先立「使」与「任」，再证何时一份摘要承得住「使」，末了用鸡鸣说明：窗能自续，不等于承得住「使」。
+
+篇 DAO-SHI-INTERVENTION 「使·换一处之机而不易他处之机」 「DaoShiIntervention」。
+
+引 通用记法。
+
+// ============================================================
+// 一、机构：诸处的读数、各自的机制、一步怎样走、怎样只换一处
+// ============================================================
+
+立型 机构|ShiSystem 归 机构归|ShiSystem.rec 设阶 u v w z
+  (S : Type u) (Idx : Type v) (Val : Idx → Type w) (Mech : Type z) :
+  Type (大 u (大 v (大 w z)))
+  | 构 机构立|ShiSystem.mk
+      (channel : ∀ (i : Idx), S → Val i)
+      (mech : Idx → Mech)
+      (stepOf : (Idx → Mech) → S → S)
+      (override : (Idx → Mech) → Idx → Mech → (Idx → Mech))
+      (overrideEq : ∀ (sys : Idx → Mech) (i : Idx) (m : Mech), override sys i m i = m)
+      (overrideNe : ∀ (sys : Idx → Mech) (i : Idx) (m : Mech) (j : Idx),
+        ¬ (j = i) → override sys i m j = sys j) :
+      (@ 机构 u v w z) S Idx Val Mech。
+
+定义 读处|shi_channel 设阶 u v w z
+  {S : Type u} {Idx : Type v} {Val : Idx → Type w} {Mech : Type z}
+  (M : (@ 机构 u v w z) S Idx Val Mech) : ∀ (i : Idx), S → Val i :=
+  析 M 归 (λ (_ : (@ 机构 u v w z) S Idx Val Mech) => ∀ (i : Idx), S → Val i) {
+    | 机构立 (c _m _s _o _e _n) => c
+  }。
+
+定义 本机|shi_mech 设阶 u v w z
+  {S : Type u} {Idx : Type v} {Val : Idx → Type w} {Mech : Type z}
+  (M : (@ 机构 u v w z) S Idx Val Mech) : Idx → Mech :=
+  析 M 归 (λ (_ : (@ 机构 u v w z) S Idx Val Mech) => Idx → Mech) {
+    | 机构立 (_c m _s _o _e _n) => m
+  }。
+
+定义 行步|shi_step_of 设阶 u v w z
+  {S : Type u} {Idx : Type v} {Val : Idx → Type w} {Mech : Type z}
+  (M : (@ 机构 u v w z) S Idx Val Mech) : (Idx → Mech) → S → S :=
+  析 M 归 (λ (_ : (@ 机构 u v w z) S Idx Val Mech) => (Idx → Mech) → S → S) {
+    | 机构立 (_c _m s _o _e _n) => s
+  }。
+
+定义 换机|shi_override 设阶 u v w z
+  {S : Type u} {Idx : Type v} {Val : Idx → Type w} {Mech : Type z}
+  (M : (@ 机构 u v w z) S Idx Val Mech) : (Idx → Mech) → Idx → Mech → (Idx → Mech) :=
+  析 M 归 (λ (_ : (@ 机构 u v w z) S Idx Val Mech) =>
+      (Idx → Mech) → Idx → Mech → (Idx → Mech)) {
+    | 机构立 (_c _m _s o _e _n) => o
+  }。
+
+// ============================================================
+// 二、使与任
+// ============================================================
+
+// 每一句都写明说的是哪个系统：M 是机构，sys 是各处此刻照着行的机制。
+// sys 未必是 M 自带的那一套（本机）。如「使 晨机构 随晨 鸡 鸣 s」：
+// 在晨机构里，各处照「随晨」行，把鸡换成「鸣」，再走一步。
+
+// 使：把第 i 处的机制换成 m，再走一步。
+定义 使|shi_do 设阶 u v w z
+  {S : Type u} {Idx : Type v} {Val : Idx → Type w} {Mech : Type z}
+  (M : (@ 机构 u v w z) S Idx Val Mech) (sys : Idx → Mech) (i : Idx) (m : Mech) (s : S) : S :=
+  行步 M (换机 M sys i m) s。
+
+// 任：什么也不换，任其自行一步。
+定义 任|shi_let 设阶 u v w z
+  {S : Type u} {Idx : Type v} {Val : Idx → Type w} {Mech : Type z}
+  (M : (@ 机构 u v w z) S Idx Val Mech) (sys : Idx → Mech) (s : S) : S :=
+  行步 M sys s。
+
+// 不及旁：每一处都及于自身；凡准许的「使」所不及之处，读数与「任」时相同。
+定义 不及旁|shi_isolated 设阶 u v w z
+  {S : Type u} {Idx : Type v} {Val : Idx → Type w} {Mech : Type z}
+  (M : (@ 机构 u v w z) S Idx Val Mech) (sys : Idx → Mech)
+  (scope : Idx → Idx → 理境) (allow : Idx → Mech → 理境) : 理境 :=
+  (∀ (i : Idx), scope i i) ∧
+  (∀ (i : Idx) (m : Mech) (j : Idx) (s : S), allow i m → ¬ (scope i j) →
+    读处 M j (使 M sys i m s) = 读处 M j (任 M sys s))。
+
+// 使后同窗：窗里看来相同的两态，经过准许的「使」，仍然看来相同。
+定义 使后同窗|shi_closed 设阶 u q v w z
+  {S : Type u} {Q : Type q} {Idx : Type v} {Val : Idx → Type w} {Mech : Type z}
+  (win : S → Q) (M : (@ 机构 u v w z) S Idx Val Mech)
+  (sys : Idx → Mech) (allow : Idx → Mech → 理境) : 理境 :=
+  ∀ (i : Idx) (m : Mech), allow i m → ∀ (s : S) (t : S),
+    win s = win t → win (使 M sys i m s) = win (使 M sys i m t)。
+
+// 承使：对准许的「使」，只凭窗中所见，便能算出「使」后所见，且不及旁。
+定义 承使|shi_quotient 设阶 u q v w z
+  {S : Type u} {Q : Type q} {Idx : Type v} {Val : Idx → Type w} {Mech : Type z}
+  (win : S → Q) (M : (@ 机构 u v w z) S Idx Val Mech) (sys : Idx → Mech)
+  (scope : Idx → Idx → 理境) (allow : Idx → Mech → 理境) : 理境 :=
+  (∃ (red : Q → Idx → Mech → Q), ∀ (i : Idx) (m : Mech), allow i m → ∀ (s : S),
+    win (使 M sys i m s) = red (win s) i m) ∧
+  不及旁 M sys scope allow。
+
+// 任后同窗：窗里看来相同的两态，任其自行之后仍然看来相同。
+定义 任后同窗|shi_let_closed 设阶 u q v w z
+  {S : Type u} {Q : Type q} {Idx : Type v} {Val : Idx → Type w} {Mech : Type z}
+  (win : S → Q) (M : (@ 机构 u v w z) S Idx Val Mech) (sys : Idx → Mech) : 理境 :=
+  ∀ (s : S) (t : S), win s = win t → win (任 M sys s) = win (任 M sys t)。
+
+// 同窗异果：有两态窗里看来相同，某事在其中一态成立，在另一态不成立。
+定义 同窗异果|shi_split 设阶 u q {S : Type u} {Q : Type q} (win : S → Q) (P : S → 理境) : 理境 :=
+  ∃ (a : S) (b : S), win a = win b ∧ P a ∧ ¬ (P b)。
+
+// ============================================================
+// 三、一份摘要何时承得住「使」（对应 surgicalQuotientExistsIff）
+// ============================================================
+
+// 前提是窗里每个值都举得出一个代表态（sec）。
+律曰 承使当且仅当|shi_quotient_exists_iff 设阶 u q v w z
+  (S : Type u) (Q : Type q) (Idx : Type v) (Val : Idx → Type w) (Mech : Type z)
+  (win : S → Q) (sec : Q → S) (hBack : ∀ (k : Q), win (sec k) = k)
+  (M : (@ 机构 u v w z) S Idx Val Mech) (sys : Idx → Mech)
+  (scope : Idx → Idx → 理境) (allow : Idx → Mech → 理境) :
+  承使 win M sys scope allow ↔
+    (使后同窗 win M sys allow ∧ 不及旁 M sys scope allow)
+  证 :=
+    成(
+      函 h =>
+        拆 h 得 (hRed, hIso);
+        成(
+          函 i m hi s t hq =>
+            拆 hRed 得 (red, hComm);
+            起 win (使 M sys i m s)
+             = red (win s) i m 由 hComm i m hi s
+             = red (win t) i m 由 换 hq
+             = win (使 M sys i m t) 由 逆换 (hComm i m hi t)
+            止,
+          hIso),
+      函 h =>
+        拆 h 得 (hClos, hIso);
+        成(
+          成(
+            函 k i m => win (使 M sys i m (sec k)),
+            函 i m hi s => hClos i m hi s (sec (win s)) ((@ 同对 (升 q)) Q (win (sec (win s))) (win s) (hBack (win s)))),
+          hIso))。
+
+// ============================================================
+// 四、鸡鸣与天明：窗能自续，不等于承得住「使」
+//    （对应 passiveClosedNotEntailsSurgicalQuotient 的公鸡模型）
+//    晨光带动鸡鸣与天明，鸡鸣不带动别处：这样的接法是我们设定的，
+//    以下各律只说这个模型，不是关于真鸡真天的发现。
+// ============================================================
+
+立型 三处|ShiChan 归 三处归|ShiChan.rec : Type 0
+  | 构 晨|ShiChan.dawn : 三处
+  | 构 鸡|ShiChan.rooster : 三处
+  | 构 天|ShiChan.day : 三处。
+
+立型 晨景|ShiScene 归 晨景归|ShiScene.rec : Type 0
+  | 构 景立|ShiScene.mk (z : 然否) (x : 然否) (y : 然否) : 晨景。
+
+定义 景读|shi_scene_read (i : 三处) (s : 晨景) : 然否 :=
+  析 s 归 (λ (_ : 晨景) => 然否) {
+    | 景立 (z x y) => 析 i 归 (λ (_ : 三处) => 然否) {
+        | 晨 () => z
+        | 鸡 () => x
+        | 天 () => y
+      }
+  }。
+
+定义 景换|shi_scene_override (sys : 三处 → (晨景 → 然否)) (i : 三处) (m : 晨景 → 然否) (j : 三处) :
+  晨景 → 然否 :=
+  析 i 归 (λ (_ : 三处) => 晨景 → 然否) {
+    | 晨 () => 析 j 归 (λ (_ : 三处) => 晨景 → 然否) {
+        | 晨 () => m
+        | 鸡 () => sys 鸡
+        | 天 () => sys 天
+      }
+    | 鸡 () => 析 j 归 (λ (_ : 三处) => 晨景 → 然否) {
+        | 晨 () => sys 晨
+        | 鸡 () => m
+        | 天 () => sys 天
+      }
+    | 天 () => 析 j 归 (λ (_ : 三处) => 晨景 → 然否) {
+        | 晨 () => sys 晨
+        | 鸡 () => sys 鸡
+        | 天 () => m
+      }
+  }。
+
+律曰 景换中|shi_scene_override_eq (sys : 三处 → (晨景 → 然否)) (i : 三处) (m : 晨景 → 然否) :
+  景换 sys i m i = m
+  证 := 析 i 归 (λ (k : 三处) => 景换 sys k m k = m) {
+    | 晨 () => 展
+    | 鸡 () => 展
+    | 天 () => 展
+  }。
+
+律曰 景换外|shi_scene_override_ne (sys : 三处 → (晨景 → 然否)) (i : 三处) (m : 晨景 → 然否) (j : 三处) :
+  ¬ (j = i) → 景换 sys i m j = sys j
+  证 := 析 i 归 (λ (k : 三处) => ¬ (j = k) → 景换 sys k m j = sys j) {
+    | 晨 () => 析 j 归 (λ (l : 三处) => ¬ (l = 晨) → 景换 sys 晨 m l = sys l) {
+        | 晨 () => λ (h : ¬ (晨 = 晨)) => 空消命 (景换 sys 晨 m 晨 = sys 晨) (h 展)
+        | 鸡 () => λ (_ : ¬ (鸡 = 晨)) => 展
+        | 天 () => λ (_ : ¬ (天 = 晨)) => 展
+      }
+    | 鸡 () => 析 j 归 (λ (l : 三处) => ¬ (l = 鸡) → 景换 sys 鸡 m l = sys l) {
+        | 晨 () => λ (_ : ¬ (晨 = 鸡)) => 展
+        | 鸡 () => λ (h : ¬ (鸡 = 鸡)) => 空消命 (景换 sys 鸡 m 鸡 = sys 鸡) (h 展)
+        | 天 () => λ (_ : ¬ (天 = 鸡)) => 展
+      }
+    | 天 () => 析 j 归 (λ (l : 三处) => ¬ (l = 天) → 景换 sys 天 m l = sys l) {
+        | 晨 () => λ (_ : ¬ (晨 = 天)) => 展
+        | 鸡 () => λ (_ : ¬ (鸡 = 天)) => 展
+        | 天 () => λ (h : ¬ (天 = 天)) => 空消命 (景换 sys 天 m 天 = sys 天) (h 展)
+      }
+  }。
+
+// 三处各自的机制都只看晨光。
+定义 随晨|shi_follow_dawn (_i : 三处) (s : 晨景) : 然否 := 景读 晨 s。
+
+定义 晨机构|shi_dawn_system : 机构 晨景 三处 (λ (_ : 三处) => 然否) (晨景 → 然否) :=
+  (@ 机构立 0 0 0 0) 晨景 三处 (λ (_ : 三处) => 然否) (晨景 → 然否)
+    景读 随晨
+    (λ (sys : 三处 → (晨景 → 然否)) (s : 晨景) => 景立 (sys 晨 s) (sys 鸡 s) (sys 天 s))
+    景换 景换中 景换外。
+
+// 鸣：不管晨光如何，一律出声。
+定义 鸣|shi_crow (_s : 晨景) : 然否 := 真然。
+
+// 闻鸡知明：不论起初如何，任其自行一步之后，鸡与天必一致。
+律曰 闻鸡知明|shi_rooster_predicts_day (s : 晨景) :
+  景读 鸡 (任 晨机构 随晨 s) = 景读 天 (任 晨机构 随晨 s)
+  证 := 展。
+
+// 鸡果然鸣了。
+律曰 使鸡鸣则鸡鸣|shi_crowing_takes_effect (s : 晨景) :
+  景读 鸡 (使 晨机构 随晨 鸡 鸣 s) = 真然
+  证 := 展。
+
+// 亮与鸣同是「一律为真」，只是说晨光时换个名。
+定义 亮|shi_shine (_s : 晨景) : 然否 := 真然。
+
+// 当步之内，天读的是旧晨光。所以使鸡鸣、使晨亮，天都与「任」时相同：
+// 只比这一步的天，分不出「使」的是鸡还是晨。
+律曰 使鸡鸣当步天同任|shi_crowing_same_step (s : 晨景) :
+  景读 天 (使 晨机构 随晨 鸡 鸣 s) = 景读 天 (任 晨机构 随晨 s)
+  证 := 展。
+
+律曰 使晨亮当步天同任|shi_shining_same_step (s : 晨景) :
+  景读 天 (使 晨机构 随晨 晨 亮 s) = 景读 天 (任 晨机构 随晨 s)
+  证 := 展。
+
+// 再任其自行一步，就分出来了。
+// 使鸡鸣，再任：天与从未「使」过一样。
+律曰 使鸡鸣再任天同任|shi_crowing_next_step (s : 晨景) :
+  景读 天 (任 晨机构 随晨 (使 晨机构 随晨 鸡 鸣 s)) = 景读 天 (任 晨机构 随晨 (任 晨机构 随晨 s))
+  证 := 展。
+
+// 使鸡鸣，再任：天未必明。
+律曰 使鸡鸣再任未必天明|shi_crowing_need_not_bring_day :
+  ¬ (∀ (s : 晨景), 景读 天 (任 晨机构 随晨 (使 晨机构 随晨 鸡 鸣 s)) = 真然)
+  证 := 函 h => 真异假 ((@ 同对 1) 然否 假然 真然 (h (景立 假然 假然 假然)))。
+
+// 使晨亮，再任：天必明。
+律曰 使晨亮再任则天明|shi_shining_brings_day (s : 晨景) :
+  景读 天 (任 晨机构 随晨 (使 晨机构 随晨 晨 亮 s)) = 真然
+  证 := 展。
+
+// 任过一步必有的「鸡与天一致」，换成「使鸡鸣」就未必有。
+律曰 使鸡鸣则鸡天可异|shi_crowing_breaks_agreement :
+  ¬ (∀ (s : 晨景), 景读 鸡 (使 晨机构 随晨 鸡 鸣 s) = 景读 天 (使 晨机构 随晨 鸡 鸣 s))
+  证 := 函 h => 真异假 (h (景立 假然 假然 假然))。
+
+// ------------------------------------------------------------
+// 同声窗：只看鸡与天是否一致。
+// ------------------------------------------------------------
+
+定义 同声|shi_window (s : 晨景) : 然否 :=
+  析 s 归 (λ (_ : 晨景) => 然否) {
+    | 景立 (_z x y) => 析 x 归 (λ (_ : 然否) => 然否) {
+        | 真然 () => y
+        | 假然 () => 析 y 归 (λ (_ : 然否) => 然否) {
+            | 真然 () => 假然
+            | 假然 () => 真然
+          }
+      }
+  }。
+
+// 只及自身：把所及的范围取到最小，每一处只算及于它自己。这是我们取的范围；
+// 准许的「使」当步果然不出此范围，见「鸣不及旁」。
+定义 只及自身|shi_self_scope (i : 三处) (j : 三处) : 理境 := i = j。
+
+// 令鸡鸣：准许的「使」只有一种，换的是鸡，换成一律出声。
+定义 令鸡鸣|shi_allow_crow (i : 三处) (m : 晨景 → 然否) : 理境 :=
+  i = 鸡 ∧ (∀ (s : 晨景), m s = 真然)。
+
+// 两态在窗里看来相同，使鸡鸣之后，窗里却不同。
+律曰 使鸡鸣则窗分|shi_crow_splits :
+  ¬ (使后同窗 同声 晨机构 随晨 令鸡鸣)
+  证 := 函 h =>
+    真异假 (h 鸡 鸣 成(展, 函 _ => 展)
+      (景立 真然 真然 真然) (景立 假然 假然 假然) 展)。
+
+律曰 鸣不及旁|shi_crow_isolated :
+  不及旁 晨机构 随晨 只及自身 令鸡鸣
+  证 :=
+    成(
+      函 i => 展,
+      函 i m j s ha hn =>
+        拆 ha 得 (hi, _);
+        (@ 同延 1) 三处
+          (λ (k : 三处) => ¬ (k = j) → 景读 j (使 晨机构 随晨 k m s) = 景读 j (任 晨机构 随晨 s))
+          鸡 i ((@ 同对 1) 三处 i 鸡 hi)
+          (析 j 归 (λ (l : 三处) => ¬ (鸡 = l) → 景读 l (使 晨机构 随晨 鸡 m s) = 景读 l (任 晨机构 随晨 s)) {
+            | 晨 () => λ (_ : ¬ (鸡 = 晨)) => 展
+            | 鸡 () => λ (k : ¬ (鸡 = 鸡)) =>
+                空消命 (景读 鸡 (使 晨机构 随晨 鸡 m s) = 景读 鸡 (任 晨机构 随晨 s)) (k 展)
+            | 天 () => λ (_ : ¬ (鸡 = 天)) => 展
+          })
+          hn)。
+
+// 自续未必承使：任其自行时，窗中所见足以定出下一步窗中所见；「使」也不及旁；
+// 这扇窗却承不住「使鸡鸣」。（任过一步，此窗恒为真，所以自续在这里来得很容易。）
+律曰 自续未必承使|shi_passive_not_entails :
+  任后同窗 同声 晨机构 随晨 ∧
+  不及旁 晨机构 随晨 只及自身 令鸡鸣 ∧
+  同窗异果 同声 (λ (s : 晨景) => 同声 (使 晨机构 随晨 鸡 鸣 s) = 真然) ∧
+  ¬ (使后同窗 同声 晨机构 随晨 令鸡鸣) ∧
+  ¬ (承使 同声 晨机构 随晨 只及自身 令鸡鸣)
+  证 :=
+    成(
+      函 s t _ =>
+        析 s 归 (λ (a : 晨景) => 同声 (任 晨机构 随晨 a) = 同声 (任 晨机构 随晨 t)) {
+          | 景立 (z x y) => 析 t 归 (λ (b : 晨景) => 同声 (任 晨机构 随晨 (景立 z x y)) = 同声 (任 晨机构 随晨 b)) {
+              | 景立 (z2 x2 y2) =>
+                析 z 归 (λ (c : 然否) => 同声 (景立 c c c) = 同声 (景立 z2 z2 z2)) {
+                  | 真然 () => 析 z2 归 (λ (d : 然否) => 同声 (景立 真然 真然 真然) = 同声 (景立 d d d)) {
+                      | 真然 () => 展 | 假然 () => 展 }
+                  | 假然 () => 析 z2 归 (λ (d : 然否) => 同声 (景立 假然 假然 假然) = 同声 (景立 d d d)) {
+                      | 真然 () => 展 | 假然 () => 展 }
+                }
+            }
+        },
+      鸣不及旁,
+      成(景立 真然 真然 真然, 景立 假然 假然 假然, 展, 展,
+        函 h => 真异假 ((@ 同对 1) 然否 假然 真然 h)),
+      使鸡鸣则窗分,
+      函 h =>
+        拆 h 得 (hRed, _);
+        拆 hRed 得 (red, hComm);
+        真异假
+          ((@ 同传 1) 然否 真然 (red 真然 鸡 鸣) 假然
+            (hComm 鸡 鸣 成(展, 函 _ => 展) (景立 真然 真然 真然))
+            ((@ 同对 1) 然否 假然 (red 真然 鸡 鸣)
+              (hComm 鸡 鸣 成(展, 函 _ => 展) (景立 假然 假然 假然)))))。

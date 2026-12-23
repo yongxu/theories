@@ -31141,3 +31141,1117 @@ end
 end DaoliKernelV2Export
 
 end WenCone.bf_coarsest_probe_separates_split
+
+namespace WenCone.shi_quotient_exists_iff
+set_option autoImplicit false
+set_option genInjectivity false
+set_option linter.unusedVariables false
+
+namespace DaoliKernelV2Export
+noncomputable section
+
+inductive False : (Sort 0) where
+
+def Not : (∀ (x0 : (Sort 0)), (Sort 0)) :=
+  (fun (x0 : (Sort 0)) => (∀ (x1 : x0), @False))
+
+inductive Eq.{u0} : (∀ (x0 : (Sort u0)), (∀ (x1 : x0), (∀ (x2 : x0), (Sort 0)))) where
+  | refl : (∀ (x0 : (Sort u0)), (∀ (x1 : x0), (@Eq x0 x1 x1)))
+
+theorem eq_subst.{u0} : (∀ (x0 : (Sort u0)), (∀ (x1 : (∀ (x1 : x0), (Sort 0))), (∀ (x2 : x0), (∀ (x3 : x0), (∀ (x4 : (@Eq.{u0} x0 x2 x3)), (∀ (x5 : (x1 x2)), (x1 x3))))))) :=
+  (fun (x0 : (Sort u0)) => (fun (x1 : (∀ (x1 : x0), (Sort 0))) => (fun (x2 : x0) => (fun (x3 : x0) => (fun (x4 : (@Eq.{u0} x0 x2 x3)) => (fun (x5 : (x1 x2)) => (@Eq.rec.{0, u0} x0 x2 (fun (x6 : x0) => (fun (x7 : (@Eq.{u0} x0 x2 x6)) => (x1 x6))) x5 x3 x4)))))))
+
+theorem eq_symm.{u0} : (∀ (x0 : (Sort u0)), (∀ (x1 : x0), (∀ (x2 : x0), (∀ (x3 : (@Eq.{u0} x0 x1 x2)), (@Eq.{u0} x0 x2 x1))))) :=
+  (fun (x0 : (Sort u0)) => (fun (x1 : x0) => (fun (x2 : x0) => (fun (x3 : (@Eq.{u0} x0 x1 x2)) => (@eq_subst.{u0} x0 (fun (x4 : x0) => (@Eq.{u0} x0 x4 x1)) x1 x2 x3 (@Eq.refl.{u0} x0 x1))))))
+
+theorem eq_trans.{u0} : (∀ (x0 : (Sort u0)), (∀ (x1 : x0), (∀ (x2 : x0), (∀ (x3 : x0), (∀ (x4 : (@Eq.{u0} x0 x1 x2)), (∀ (x5 : (@Eq.{u0} x0 x2 x3)), (@Eq.{u0} x0 x1 x3))))))) :=
+  (fun (x0 : (Sort u0)) => (fun (x1 : x0) => (fun (x2 : x0) => (fun (x3 : x0) => (fun (x4 : (@Eq.{u0} x0 x1 x2)) => (fun (x5 : (@Eq.{u0} x0 x2 x3)) => (@eq_subst.{u0} x0 (fun (x6 : x0) => (@Eq.{u0} x0 x1 x6)) x2 x3 x5 x4)))))))
+
+theorem eq_congr_arg.{u0, u1} : (∀ (x0 : (Sort u0)), (∀ (x1 : (Sort u1)), (∀ (x2 : (∀ (x2 : x0), x1)), (∀ (x3 : x0), (∀ (x4 : x0), (∀ (x5 : (@Eq.{u0} x0 x3 x4)), (@Eq.{u1} x1 (x2 x3) (x2 x4)))))))) :=
+  (fun (x0 : (Sort u0)) => (fun (x1 : (Sort u1)) => (fun (x2 : (∀ (x2 : x0), x1)) => (fun (x3 : x0) => (fun (x4 : x0) => (fun (x5 : (@Eq.{u0} x0 x3 x4)) => (@eq_subst.{u0} x0 (fun (x6 : x0) => (@Eq.{u1} x1 (x2 x3) (x2 x6))) x3 x4 x5 (@Eq.refl.{u1} x1 (x2 x3)))))))))
+
+inductive And : (∀ (x0 : (Sort 0)), (∀ (x1 : (Sort 0)), (Sort 0))) where
+  | intro : (∀ (x0 : (Sort 0)), (∀ (x1 : (Sort 0)), (∀ (x2 : x0), (∀ (x3 : x1), (@And x0 x1)))))
+
+inductive Exists.{u0} : (∀ (x0 : (Sort u0)), (∀ (x1 : (∀ (x1 : x0), (Sort 0))), (Sort 0))) where
+  | intro : (∀ (x0 : (Sort u0)), (∀ (x1 : (∀ (x1 : x0), (Sort 0))), (∀ (x2 : x0), (∀ (x3 : (x1 x2)), (@Exists x0 x1)))))
+
+inductive ShiSystem.{u0, u1, u2, u3} : (∀ (x0 : (Sort ((u0) + 1))), (∀ (x1 : (Sort ((u1) + 1))), (∀ (x2 : (∀ (x2 : x1), (Sort ((u2) + 1)))), (∀ (x3 : (Sort ((u3) + 1))), (Sort (((max u0 (max u1 (max u2 u3)))) + 1)))))) where
+  | mk : (∀ (x0 : (Sort ((u0) + 1))), (∀ (x1 : (Sort ((u1) + 1))), (∀ (x2 : (∀ (x2 : x1), (Sort ((u2) + 1)))), (∀ (x3 : (Sort ((u3) + 1))), (∀ (x4 : (∀ (x4 : x1), (∀ (x5 : x0), (x2 x4)))), (∀ (x5 : (∀ (x5 : x1), x3)), (∀ (x6 : (∀ (x6 : (∀ (x6 : x1), x3)), (∀ (x7 : x0), x0))), (∀ (x7 : (∀ (x7 : (∀ (x7 : x1), x3)), (∀ (x8 : x1), (∀ (x9 : x3), (∀ (x10 : x1), x3))))), (∀ (x8 : (∀ (x8 : (∀ (x8 : x1), x3)), (∀ (x9 : x1), (∀ (x10 : x3), (@Eq.{((u3) + 1)} x3 (x7 x8 x9 x10 x9) x10))))), (∀ (x9 : (∀ (x9 : (∀ (x9 : x1), x3)), (∀ (x10 : x1), (∀ (x11 : x3), (∀ (x12 : x1), (∀ (x13 : (@Not (@Eq.{((u1) + 1)} x1 x12 x10))), (@Eq.{((u3) + 1)} x3 (x7 x9 x10 x11 x12) (x9 x12)))))))), (@ShiSystem x0 x1 x2 x3)))))))))))
+
+def shi_channel.{u0, u1, u2, u3} : (∀ (x0 : (Sort ((u0) + 1))), (∀ (x1 : (Sort ((u1) + 1))), (∀ (x2 : (∀ (x2 : x1), (Sort ((u2) + 1)))), (∀ (x3 : (Sort ((u3) + 1))), (∀ (x4 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)), (∀ (x5 : x1), (∀ (x6 : x0), (x2 x5)))))))) :=
+  (fun (x0 : (Sort ((u0) + 1))) => (fun (x1 : (Sort ((u1) + 1))) => (fun (x2 : (∀ (x2 : x1), (Sort ((u2) + 1)))) => (fun (x3 : (Sort ((u3) + 1))) => (fun (x4 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)) => (@ShiSystem.rec.{(imax ((u1) + 1) (max ((u0) + 1) ((u2) + 1))), u0, u1, u2, u3} x0 x1 x2 x3 (fun (x5 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)) => (∀ (x6 : x1), (∀ (x7 : x0), (x2 x6)))) (fun (x5 : (∀ (x5 : x1), (∀ (x6 : x0), (x2 x5)))) => (fun (x6 : (∀ (x6 : x1), x3)) => (fun (x7 : (∀ (x7 : (∀ (x7 : x1), x3)), (∀ (x8 : x0), x0))) => (fun (x8 : (∀ (x8 : (∀ (x8 : x1), x3)), (∀ (x9 : x1), (∀ (x10 : x3), (∀ (x11 : x1), x3))))) => (fun (x9 : (∀ (x9 : (∀ (x9 : x1), x3)), (∀ (x10 : x1), (∀ (x11 : x3), (@Eq.{((u3) + 1)} x3 (x8 x9 x10 x11 x10) x11))))) => (fun (x10 : (∀ (x10 : (∀ (x10 : x1), x3)), (∀ (x11 : x1), (∀ (x12 : x3), (∀ (x13 : x1), (∀ (x14 : (@Not (@Eq.{((u1) + 1)} x1 x13 x11))), (@Eq.{((u3) + 1)} x3 (x8 x10 x11 x12 x13) (x10 x13)))))))) => x5)))))) x4))))))
+
+def shi_step_of.{u0, u1, u2, u3} : (∀ (x0 : (Sort ((u0) + 1))), (∀ (x1 : (Sort ((u1) + 1))), (∀ (x2 : (∀ (x2 : x1), (Sort ((u2) + 1)))), (∀ (x3 : (Sort ((u3) + 1))), (∀ (x4 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)), (∀ (x5 : (∀ (x5 : x1), x3)), (∀ (x6 : x0), x0))))))) :=
+  (fun (x0 : (Sort ((u0) + 1))) => (fun (x1 : (Sort ((u1) + 1))) => (fun (x2 : (∀ (x2 : x1), (Sort ((u2) + 1)))) => (fun (x3 : (Sort ((u3) + 1))) => (fun (x4 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)) => (@ShiSystem.rec.{(max (max ((u1) + 1) ((u3) + 1)) ((u0) + 1)), u0, u1, u2, u3} x0 x1 x2 x3 (fun (x5 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)) => (∀ (x6 : (∀ (x6 : x1), x3)), (∀ (x7 : x0), x0))) (fun (x5 : (∀ (x5 : x1), (∀ (x6 : x0), (x2 x5)))) => (fun (x6 : (∀ (x6 : x1), x3)) => (fun (x7 : (∀ (x7 : (∀ (x7 : x1), x3)), (∀ (x8 : x0), x0))) => (fun (x8 : (∀ (x8 : (∀ (x8 : x1), x3)), (∀ (x9 : x1), (∀ (x10 : x3), (∀ (x11 : x1), x3))))) => (fun (x9 : (∀ (x9 : (∀ (x9 : x1), x3)), (∀ (x10 : x1), (∀ (x11 : x3), (@Eq.{((u3) + 1)} x3 (x8 x9 x10 x11 x10) x11))))) => (fun (x10 : (∀ (x10 : (∀ (x10 : x1), x3)), (∀ (x11 : x1), (∀ (x12 : x3), (∀ (x13 : x1), (∀ (x14 : (@Not (@Eq.{((u1) + 1)} x1 x13 x11))), (@Eq.{((u3) + 1)} x3 (x8 x10 x11 x12 x13) (x10 x13)))))))) => x7)))))) x4))))))
+
+def shi_override.{u0, u1, u2, u3} : (∀ (x0 : (Sort ((u0) + 1))), (∀ (x1 : (Sort ((u1) + 1))), (∀ (x2 : (∀ (x2 : x1), (Sort ((u2) + 1)))), (∀ (x3 : (Sort ((u3) + 1))), (∀ (x4 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)), (∀ (x5 : (∀ (x5 : x1), x3)), (∀ (x6 : x1), (∀ (x7 : x3), (∀ (x8 : x1), x3))))))))) :=
+  (fun (x0 : (Sort ((u0) + 1))) => (fun (x1 : (Sort ((u1) + 1))) => (fun (x2 : (∀ (x2 : x1), (Sort ((u2) + 1)))) => (fun (x3 : (Sort ((u3) + 1))) => (fun (x4 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)) => (@ShiSystem.rec.{(imax (max ((u1) + 1) ((u3) + 1)) (imax ((u1) + 1) (imax ((u3) + 1) (max ((u1) + 1) ((u3) + 1))))), u0, u1, u2, u3} x0 x1 x2 x3 (fun (x5 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)) => (∀ (x6 : (∀ (x6 : x1), x3)), (∀ (x7 : x1), (∀ (x8 : x3), (∀ (x9 : x1), x3))))) (fun (x5 : (∀ (x5 : x1), (∀ (x6 : x0), (x2 x5)))) => (fun (x6 : (∀ (x6 : x1), x3)) => (fun (x7 : (∀ (x7 : (∀ (x7 : x1), x3)), (∀ (x8 : x0), x0))) => (fun (x8 : (∀ (x8 : (∀ (x8 : x1), x3)), (∀ (x9 : x1), (∀ (x10 : x3), (∀ (x11 : x1), x3))))) => (fun (x9 : (∀ (x9 : (∀ (x9 : x1), x3)), (∀ (x10 : x1), (∀ (x11 : x3), (@Eq.{((u3) + 1)} x3 (x8 x9 x10 x11 x10) x11))))) => (fun (x10 : (∀ (x10 : (∀ (x10 : x1), x3)), (∀ (x11 : x1), (∀ (x12 : x3), (∀ (x13 : x1), (∀ (x14 : (@Not (@Eq.{((u1) + 1)} x1 x13 x11))), (@Eq.{((u3) + 1)} x3 (x8 x10 x11 x12 x13) (x10 x13)))))))) => x8)))))) x4))))))
+
+def shi_do.{u0, u1, u2, u3} : (∀ (x0 : (Sort ((u0) + 1))), (∀ (x1 : (Sort ((u1) + 1))), (∀ (x2 : (∀ (x2 : x1), (Sort ((u2) + 1)))), (∀ (x3 : (Sort ((u3) + 1))), (∀ (x4 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)), (∀ (x5 : (∀ (x5 : x1), x3)), (∀ (x6 : x1), (∀ (x7 : x3), (∀ (x8 : x0), x0))))))))) :=
+  (fun (x0 : (Sort ((u0) + 1))) => (fun (x1 : (Sort ((u1) + 1))) => (fun (x2 : (∀ (x2 : x1), (Sort ((u2) + 1)))) => (fun (x3 : (Sort ((u3) + 1))) => (fun (x4 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)) => (fun (x5 : (∀ (x5 : x1), x3)) => (fun (x6 : x1) => (fun (x7 : x3) => (fun (x8 : x0) => (@shi_step_of.{u0, u1, u2, u3} x0 x1 x2 x3 x4 (@shi_override.{u0, u1, u2, u3} x0 x1 x2 x3 x4 x5 x6 x7) x8))))))))))
+
+def shi_let.{u0, u1, u2, u3} : (∀ (x0 : (Sort ((u0) + 1))), (∀ (x1 : (Sort ((u1) + 1))), (∀ (x2 : (∀ (x2 : x1), (Sort ((u2) + 1)))), (∀ (x3 : (Sort ((u3) + 1))), (∀ (x4 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)), (∀ (x5 : (∀ (x5 : x1), x3)), (∀ (x6 : x0), x0))))))) :=
+  (fun (x0 : (Sort ((u0) + 1))) => (fun (x1 : (Sort ((u1) + 1))) => (fun (x2 : (∀ (x2 : x1), (Sort ((u2) + 1)))) => (fun (x3 : (Sort ((u3) + 1))) => (fun (x4 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)) => (fun (x5 : (∀ (x5 : x1), x3)) => (fun (x6 : x0) => (@shi_step_of.{u0, u1, u2, u3} x0 x1 x2 x3 x4 x5 x6))))))))
+
+def shi_isolated.{u0, u1, u2, u3} : (∀ (x0 : (Sort ((u0) + 1))), (∀ (x1 : (Sort ((u1) + 1))), (∀ (x2 : (∀ (x2 : x1), (Sort ((u2) + 1)))), (∀ (x3 : (Sort ((u3) + 1))), (∀ (x4 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)), (∀ (x5 : (∀ (x5 : x1), x3)), (∀ (x6 : (∀ (x6 : x1), (∀ (x7 : x1), (Sort 0)))), (∀ (x7 : (∀ (x7 : x1), (∀ (x8 : x3), (Sort 0)))), (Sort 0))))))))) :=
+  (fun (x0 : (Sort ((u0) + 1))) => (fun (x1 : (Sort ((u1) + 1))) => (fun (x2 : (∀ (x2 : x1), (Sort ((u2) + 1)))) => (fun (x3 : (Sort ((u3) + 1))) => (fun (x4 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)) => (fun (x5 : (∀ (x5 : x1), x3)) => (fun (x6 : (∀ (x6 : x1), (∀ (x7 : x1), (Sort 0)))) => (fun (x7 : (∀ (x7 : x1), (∀ (x8 : x3), (Sort 0)))) => (@And (∀ (x8 : x1), (x6 x8 x8)) (∀ (x8 : x1), (∀ (x9 : x3), (∀ (x10 : x1), (∀ (x11 : x0), (∀ (x12 : (x7 x8 x9)), (∀ (x13 : (@Not (x6 x8 x10))), (@Eq.{((u2) + 1)} (x2 x10) (@shi_channel.{u0, u1, u2, u3} x0 x1 x2 x3 x4 x10 (@shi_do.{u0, u1, u2, u3} x0 x1 x2 x3 x4 x5 x8 x9 x11)) (@shi_channel.{u0, u1, u2, u3} x0 x1 x2 x3 x4 x10 (@shi_let.{u0, u1, u2, u3} x0 x1 x2 x3 x4 x5 x11))))))))))))))))))
+
+def shi_closed.{u0, u1, u2, u3, u4} : (∀ (x0 : (Sort ((u0) + 1))), (∀ (x1 : (Sort ((u1) + 1))), (∀ (x2 : (Sort ((u2) + 1))), (∀ (x3 : (∀ (x3 : x2), (Sort ((u3) + 1)))), (∀ (x4 : (Sort ((u4) + 1))), (∀ (x5 : (∀ (x5 : x0), x1)), (∀ (x6 : (@ShiSystem.{u0, u2, u3, u4} x0 x2 x3 x4)), (∀ (x7 : (∀ (x7 : x2), x4)), (∀ (x8 : (∀ (x8 : x2), (∀ (x9 : x4), (Sort 0)))), (Sort 0)))))))))) :=
+  (fun (x0 : (Sort ((u0) + 1))) => (fun (x1 : (Sort ((u1) + 1))) => (fun (x2 : (Sort ((u2) + 1))) => (fun (x3 : (∀ (x3 : x2), (Sort ((u3) + 1)))) => (fun (x4 : (Sort ((u4) + 1))) => (fun (x5 : (∀ (x5 : x0), x1)) => (fun (x6 : (@ShiSystem.{u0, u2, u3, u4} x0 x2 x3 x4)) => (fun (x7 : (∀ (x7 : x2), x4)) => (fun (x8 : (∀ (x8 : x2), (∀ (x9 : x4), (Sort 0)))) => (∀ (x9 : x2), (∀ (x10 : x4), (∀ (x11 : (x8 x9 x10)), (∀ (x12 : x0), (∀ (x13 : x0), (∀ (x14 : (@Eq.{((u1) + 1)} x1 (x5 x12) (x5 x13))), (@Eq.{((u1) + 1)} x1 (x5 (@shi_do.{u0, u2, u3, u4} x0 x2 x3 x4 x6 x7 x9 x10 x12)) (x5 (@shi_do.{u0, u2, u3, u4} x0 x2 x3 x4 x6 x7 x9 x10 x13))))))))))))))))))
+
+def shi_quotient.{u0, u1, u2, u3, u4} : (∀ (x0 : (Sort ((u0) + 1))), (∀ (x1 : (Sort ((u1) + 1))), (∀ (x2 : (Sort ((u2) + 1))), (∀ (x3 : (∀ (x3 : x2), (Sort ((u3) + 1)))), (∀ (x4 : (Sort ((u4) + 1))), (∀ (x5 : (∀ (x5 : x0), x1)), (∀ (x6 : (@ShiSystem.{u0, u2, u3, u4} x0 x2 x3 x4)), (∀ (x7 : (∀ (x7 : x2), x4)), (∀ (x8 : (∀ (x8 : x2), (∀ (x9 : x2), (Sort 0)))), (∀ (x9 : (∀ (x9 : x2), (∀ (x10 : x4), (Sort 0)))), (Sort 0))))))))))) :=
+  (fun (x0 : (Sort ((u0) + 1))) => (fun (x1 : (Sort ((u1) + 1))) => (fun (x2 : (Sort ((u2) + 1))) => (fun (x3 : (∀ (x3 : x2), (Sort ((u3) + 1)))) => (fun (x4 : (Sort ((u4) + 1))) => (fun (x5 : (∀ (x5 : x0), x1)) => (fun (x6 : (@ShiSystem.{u0, u2, u3, u4} x0 x2 x3 x4)) => (fun (x7 : (∀ (x7 : x2), x4)) => (fun (x8 : (∀ (x8 : x2), (∀ (x9 : x2), (Sort 0)))) => (fun (x9 : (∀ (x9 : x2), (∀ (x10 : x4), (Sort 0)))) => (@And (@Exists.{(imax ((u1) + 1) (imax ((u2) + 1) (max ((u4) + 1) ((u1) + 1))))} (∀ (x10 : x1), (∀ (x11 : x2), (∀ (x12 : x4), x1))) (fun (x10 : (∀ (x10 : x1), (∀ (x11 : x2), (∀ (x12 : x4), x1)))) => (∀ (x11 : x2), (∀ (x12 : x4), (∀ (x13 : (x9 x11 x12)), (∀ (x14 : x0), (@Eq.{((u1) + 1)} x1 (x5 (@shi_do.{u0, u2, u3, u4} x0 x2 x3 x4 x6 x7 x11 x12 x14)) (x10 (x5 x14) x11 x12)))))))) (@shi_isolated.{u0, u2, u3, u4} x0 x2 x3 x4 x6 x7 x8 x9))))))))))))
+
+theorem shi_quotient_exists_iff.{u0, u1, u2, u3, u4} : (∀ (x0 : (Sort ((u0) + 1))), (∀ (x1 : (Sort ((u1) + 1))), (∀ (x2 : (Sort ((u2) + 1))), (∀ (x3 : (∀ (x3 : x2), (Sort ((u3) + 1)))), (∀ (x4 : (Sort ((u4) + 1))), (∀ (x5 : (∀ (x5 : x0), x1)), (∀ (x6 : (∀ (x6 : x1), x0)), (∀ (x7 : (∀ (x7 : x1), (@Eq.{((u1) + 1)} x1 (x5 (x6 x7)) x7))), (∀ (x8 : (@ShiSystem.{u0, u2, u3, u4} x0 x2 x3 x4)), (∀ (x9 : (∀ (x9 : x2), x4)), (∀ (x10 : (∀ (x10 : x2), (∀ (x11 : x2), (Sort 0)))), (∀ (x11 : (∀ (x11 : x2), (∀ (x12 : x4), (Sort 0)))), (@And (∀ (x12 : (@shi_quotient.{u0, u1, u2, u3, u4} x0 x1 x2 x3 x4 x5 x8 x9 x10 x11)), (@And (@shi_closed.{u0, u1, u2, u3, u4} x0 x1 x2 x3 x4 x5 x8 x9 x11) (@shi_isolated.{u0, u2, u3, u4} x0 x2 x3 x4 x8 x9 x10 x11))) (∀ (x12 : (@And (@shi_closed.{u0, u1, u2, u3, u4} x0 x1 x2 x3 x4 x5 x8 x9 x11) (@shi_isolated.{u0, u2, u3, u4} x0 x2 x3 x4 x8 x9 x10 x11))), (@shi_quotient.{u0, u1, u2, u3, u4} x0 x1 x2 x3 x4 x5 x8 x9 x10 x11))))))))))))))) :=
+  (fun (x0 : (Sort ((u0) + 1))) => (fun (x1 : (Sort ((u1) + 1))) => (fun (x2 : (Sort ((u2) + 1))) => (fun (x3 : (∀ (x3 : x2), (Sort ((u3) + 1)))) => (fun (x4 : (Sort ((u4) + 1))) => (fun (x5 : (∀ (x5 : x0), x1)) => (fun (x6 : (∀ (x6 : x1), x0)) => (fun (x7 : (∀ (x7 : x1), (@Eq.{((u1) + 1)} x1 (x5 (x6 x7)) x7))) => (fun (x8 : (@ShiSystem.{u0, u2, u3, u4} x0 x2 x3 x4)) => (fun (x9 : (∀ (x9 : x2), x4)) => (fun (x10 : (∀ (x10 : x2), (∀ (x11 : x2), (Sort 0)))) => (fun (x11 : (∀ (x11 : x2), (∀ (x12 : x4), (Sort 0)))) => (@And.intro (∀ (x12 : (@shi_quotient.{u0, u1, u2, u3, u4} x0 x1 x2 x3 x4 x5 x8 x9 x10 x11)), (@And (@shi_closed.{u0, u1, u2, u3, u4} x0 x1 x2 x3 x4 x5 x8 x9 x11) (@shi_isolated.{u0, u2, u3, u4} x0 x2 x3 x4 x8 x9 x10 x11))) (∀ (x12 : (@And (@shi_closed.{u0, u1, u2, u3, u4} x0 x1 x2 x3 x4 x5 x8 x9 x11) (@shi_isolated.{u0, u2, u3, u4} x0 x2 x3 x4 x8 x9 x10 x11))), (@shi_quotient.{u0, u1, u2, u3, u4} x0 x1 x2 x3 x4 x5 x8 x9 x10 x11)) (fun (x12 : (@shi_quotient.{u0, u1, u2, u3, u4} x0 x1 x2 x3 x4 x5 x8 x9 x10 x11)) => (@And.rec.{0} (@Exists.{(imax ((u1) + 1) (imax ((u2) + 1) (max ((u4) + 1) ((u1) + 1))))} (∀ (x13 : x1), (∀ (x14 : x2), (∀ (x15 : x4), x1))) (fun (x13 : (∀ (x13 : x1), (∀ (x14 : x2), (∀ (x15 : x4), x1)))) => (∀ (x14 : x2), (∀ (x15 : x4), (∀ (x16 : (x11 x14 x15)), (∀ (x17 : x0), (@Eq.{((u1) + 1)} x1 (x5 (@shi_do.{u0, u2, u3, u4} x0 x2 x3 x4 x8 x9 x14 x15 x17)) (x13 (x5 x17) x14 x15)))))))) (@shi_isolated.{u0, u2, u3, u4} x0 x2 x3 x4 x8 x9 x10 x11) (fun (x13 : (@shi_quotient.{u0, u1, u2, u3, u4} x0 x1 x2 x3 x4 x5 x8 x9 x10 x11)) => (@And (@shi_closed.{u0, u1, u2, u3, u4} x0 x1 x2 x3 x4 x5 x8 x9 x11) (@shi_isolated.{u0, u2, u3, u4} x0 x2 x3 x4 x8 x9 x10 x11))) (fun (x13 : (@Exists.{(imax ((u1) + 1) (imax ((u2) + 1) (max ((u4) + 1) ((u1) + 1))))} (∀ (x13 : x1), (∀ (x14 : x2), (∀ (x15 : x4), x1))) (fun (x13 : (∀ (x13 : x1), (∀ (x14 : x2), (∀ (x15 : x4), x1)))) => (∀ (x14 : x2), (∀ (x15 : x4), (∀ (x16 : (x11 x14 x15)), (∀ (x17 : x0), (@Eq.{((u1) + 1)} x1 (x5 (@shi_do.{u0, u2, u3, u4} x0 x2 x3 x4 x8 x9 x14 x15 x17)) (x13 (x5 x17) x14 x15))))))))) => (fun (x14 : (@shi_isolated.{u0, u2, u3, u4} x0 x2 x3 x4 x8 x9 x10 x11)) => (@And.intro (@shi_closed.{u0, u1, u2, u3, u4} x0 x1 x2 x3 x4 x5 x8 x9 x11) (@shi_isolated.{u0, u2, u3, u4} x0 x2 x3 x4 x8 x9 x10 x11) (fun (x15 : x2) => (fun (x16 : x4) => (fun (x17 : (x11 x15 x16)) => (fun (x18 : x0) => (fun (x19 : x0) => (fun (x20 : (@Eq.{((u1) + 1)} x1 (x5 x18) (x5 x19))) => (@Exists.rec.{(imax ((u1) + 1) (imax ((u2) + 1) (max ((u4) + 1) ((u1) + 1))))} (∀ (x21 : x1), (∀ (x22 : x2), (∀ (x23 : x4), x1))) (fun (x21 : (∀ (x21 : x1), (∀ (x22 : x2), (∀ (x23 : x4), x1)))) => (∀ (x22 : x2), (∀ (x23 : x4), (∀ (x24 : (x11 x22 x23)), (∀ (x25 : x0), (@Eq.{((u1) + 1)} x1 (x5 (@shi_do.{u0, u2, u3, u4} x0 x2 x3 x4 x8 x9 x22 x23 x25)) (x21 (x5 x25) x22 x23))))))) (fun (x21 : (@Exists.{(imax ((u1) + 1) (imax ((u2) + 1) (max ((u4) + 1) ((u1) + 1))))} (∀ (x21 : x1), (∀ (x22 : x2), (∀ (x23 : x4), x1))) (fun (x21 : (∀ (x21 : x1), (∀ (x22 : x2), (∀ (x23 : x4), x1)))) => (∀ (x22 : x2), (∀ (x23 : x4), (∀ (x24 : (x11 x22 x23)), (∀ (x25 : x0), (@Eq.{((u1) + 1)} x1 (x5 (@shi_do.{u0, u2, u3, u4} x0 x2 x3 x4 x8 x9 x22 x23 x25)) (x21 (x5 x25) x22 x23))))))))) => (@Eq.{((u1) + 1)} x1 (x5 (@shi_do.{u0, u2, u3, u4} x0 x2 x3 x4 x8 x9 x15 x16 x18)) (x5 (@shi_do.{u0, u2, u3, u4} x0 x2 x3 x4 x8 x9 x15 x16 x19)))) (fun (x21 : (∀ (x21 : x1), (∀ (x22 : x2), (∀ (x23 : x4), x1)))) => (fun (x22 : ((fun (x22 : (∀ (x22 : x1), (∀ (x23 : x2), (∀ (x24 : x4), x1)))) => (∀ (x23 : x2), (∀ (x24 : x4), (∀ (x25 : (x11 x23 x24)), (∀ (x26 : x0), (@Eq.{((u1) + 1)} x1 (x5 (@shi_do.{u0, u2, u3, u4} x0 x2 x3 x4 x8 x9 x23 x24 x26)) (x22 (x5 x26) x23 x24))))))) x21)) => (@eq_trans.{((u1) + 1)} x1 (x5 (@shi_do.{u0, u2, u3, u4} x0 x2 x3 x4 x8 x9 x15 x16 x18)) (x21 (x5 x19) x15 x16) (x5 (@shi_do.{u0, u2, u3, u4} x0 x2 x3 x4 x8 x9 x15 x16 x19)) (@eq_trans.{((u1) + 1)} x1 (x5 (@shi_do.{u0, u2, u3, u4} x0 x2 x3 x4 x8 x9 x15 x16 x18)) (x21 (x5 x18) x15 x16) (x21 (x5 x19) x15 x16) (let x23 : (@Eq.{((u1) + 1)} x1 (x5 (@shi_do.{u0, u2, u3, u4} x0 x2 x3 x4 x8 x9 x15 x16 x18)) (x21 (x5 x18) x15 x16)) := (x22 x15 x16 x17 x18); x23) (@eq_congr_arg.{((u1) + 1), ((u1) + 1)} x1 x1 (fun (x23 : x1) => (x21 x23 x15 x16)) (x5 x18) (x5 x19) x20)) (@eq_symm.{((u1) + 1)} x1 (x5 (@shi_do.{u0, u2, u3, u4} x0 x2 x3 x4 x8 x9 x15 x16 x19)) (x21 (x5 x19) x15 x16) (x22 x15 x16 x17 x19))))) x13))))))) x14))) x12)) (fun (x12 : (@And (@shi_closed.{u0, u1, u2, u3, u4} x0 x1 x2 x3 x4 x5 x8 x9 x11) (@shi_isolated.{u0, u2, u3, u4} x0 x2 x3 x4 x8 x9 x10 x11))) => (@And.rec.{0} (@shi_closed.{u0, u1, u2, u3, u4} x0 x1 x2 x3 x4 x5 x8 x9 x11) (@shi_isolated.{u0, u2, u3, u4} x0 x2 x3 x4 x8 x9 x10 x11) (fun (x13 : (@And (@shi_closed.{u0, u1, u2, u3, u4} x0 x1 x2 x3 x4 x5 x8 x9 x11) (@shi_isolated.{u0, u2, u3, u4} x0 x2 x3 x4 x8 x9 x10 x11))) => (@shi_quotient.{u0, u1, u2, u3, u4} x0 x1 x2 x3 x4 x5 x8 x9 x10 x11)) (fun (x13 : (@shi_closed.{u0, u1, u2, u3, u4} x0 x1 x2 x3 x4 x5 x8 x9 x11)) => (fun (x14 : (@shi_isolated.{u0, u2, u3, u4} x0 x2 x3 x4 x8 x9 x10 x11)) => (@And.intro (@Exists.{(imax ((u1) + 1) (imax ((u2) + 1) (max ((u4) + 1) ((u1) + 1))))} (∀ (x15 : x1), (∀ (x16 : x2), (∀ (x17 : x4), x1))) (fun (x15 : (∀ (x15 : x1), (∀ (x16 : x2), (∀ (x17 : x4), x1)))) => (∀ (x16 : x2), (∀ (x17 : x4), (∀ (x18 : (x11 x16 x17)), (∀ (x19 : x0), (@Eq.{((u1) + 1)} x1 (x5 (@shi_do.{u0, u2, u3, u4} x0 x2 x3 x4 x8 x9 x16 x17 x19)) (x15 (x5 x19) x16 x17)))))))) (@shi_isolated.{u0, u2, u3, u4} x0 x2 x3 x4 x8 x9 x10 x11) (@Exists.intro.{(imax ((u1) + 1) (imax ((u2) + 1) (max ((u4) + 1) ((u1) + 1))))} (∀ (x15 : x1), (∀ (x16 : x2), (∀ (x17 : x4), x1))) (fun (x15 : (∀ (x15 : x1), (∀ (x16 : x2), (∀ (x17 : x4), x1)))) => (∀ (x16 : x2), (∀ (x17 : x4), (∀ (x18 : (x11 x16 x17)), (∀ (x19 : x0), (@Eq.{((u1) + 1)} x1 (x5 (@shi_do.{u0, u2, u3, u4} x0 x2 x3 x4 x8 x9 x16 x17 x19)) (x15 (x5 x19) x16 x17))))))) (fun (x15 : x1) => (fun (x16 : x2) => (fun (x17 : x4) => (x5 (@shi_do.{u0, u2, u3, u4} x0 x2 x3 x4 x8 x9 x16 x17 (x6 x15)))))) (fun (x15 : x2) => (fun (x16 : x4) => (fun (x17 : (x11 x15 x16)) => (fun (x18 : x0) => (x13 x15 x16 x17 x18 (x6 (x5 x18)) (@eq_symm.{((u1) + 1)} x1 (x5 (x6 (x5 x18))) (x5 x18) (x7 (x5 x18))))))))) x14))) x12)))))))))))))))
+
+end
+end DaoliKernelV2Export
+
+end WenCone.shi_quotient_exists_iff
+
+namespace WenCone.shi_scene_override_eq
+set_option autoImplicit false
+set_option genInjectivity false
+set_option linter.unusedVariables false
+
+namespace DaoliKernelV2Export
+noncomputable section
+
+inductive Eq.{u0} : (∀ (x0 : (Sort u0)), (∀ (x1 : x0), (∀ (x2 : x0), (Sort 0)))) where
+  | refl : (∀ (x0 : (Sort u0)), (∀ (x1 : x0), (@Eq x0 x1 x1)))
+
+inductive Bool : (Sort ((0) + 1)) where
+  | true : @Bool
+  | false : @Bool
+
+inductive ShiChan : (Sort ((0) + 1)) where
+  | dawn : @ShiChan
+  | rooster : @ShiChan
+  | day : @ShiChan
+
+inductive ShiScene : (Sort ((0) + 1)) where
+  | mk : (∀ (x0 : @Bool), (∀ (x1 : @Bool), (∀ (x2 : @Bool), @ShiScene)))
+
+def shi_scene_override : (∀ (x0 : (∀ (x0 : @ShiChan), (∀ (x1 : @ShiScene), @Bool))), (∀ (x1 : @ShiChan), (∀ (x2 : (∀ (x2 : @ShiScene), @Bool)), (∀ (x3 : @ShiChan), (∀ (x4 : @ShiScene), @Bool))))) :=
+  (fun (x0 : (∀ (x0 : @ShiChan), (∀ (x1 : @ShiScene), @Bool))) => (fun (x1 : @ShiChan) => (fun (x2 : (∀ (x2 : @ShiScene), @Bool)) => (fun (x3 : @ShiChan) => (@ShiChan.rec.{((0) + 1)} (fun (x4 : @ShiChan) => (∀ (x5 : @ShiScene), @Bool)) (@ShiChan.rec.{((0) + 1)} (fun (x4 : @ShiChan) => (∀ (x5 : @ShiScene), @Bool)) x2 (x0 @ShiChan.rooster) (x0 @ShiChan.day) x3) (@ShiChan.rec.{((0) + 1)} (fun (x4 : @ShiChan) => (∀ (x5 : @ShiScene), @Bool)) (x0 @ShiChan.dawn) x2 (x0 @ShiChan.day) x3) (@ShiChan.rec.{((0) + 1)} (fun (x4 : @ShiChan) => (∀ (x5 : @ShiScene), @Bool)) (x0 @ShiChan.dawn) (x0 @ShiChan.rooster) x2 x3) x1)))))
+
+theorem shi_scene_override_eq : (∀ (x0 : (∀ (x0 : @ShiChan), (∀ (x1 : @ShiScene), @Bool))), (∀ (x1 : @ShiChan), (∀ (x2 : (∀ (x2 : @ShiScene), @Bool)), (@Eq.{((0) + 1)} (∀ (x3 : @ShiScene), @Bool) (@shi_scene_override x0 x1 x2 x1) x2)))) :=
+  (fun (x0 : (∀ (x0 : @ShiChan), (∀ (x1 : @ShiScene), @Bool))) => (fun (x1 : @ShiChan) => (fun (x2 : (∀ (x2 : @ShiScene), @Bool)) => (@ShiChan.rec.{0} (fun (x3 : @ShiChan) => (@Eq.{((0) + 1)} (∀ (x4 : @ShiScene), @Bool) (@shi_scene_override x0 x3 x2 x3) x2)) (@Eq.refl.{((0) + 1)} (∀ (x3 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.dawn x2 @ShiChan.dawn)) (@Eq.refl.{((0) + 1)} (∀ (x3 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.rooster x2 @ShiChan.rooster)) (@Eq.refl.{((0) + 1)} (∀ (x3 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.day x2 @ShiChan.day)) x1))))
+
+end
+end DaoliKernelV2Export
+
+end WenCone.shi_scene_override_eq
+
+namespace WenCone.shi_scene_override_ne
+set_option autoImplicit false
+set_option genInjectivity false
+set_option linter.unusedVariables false
+
+namespace DaoliKernelV2Export
+noncomputable section
+
+inductive False : (Sort 0) where
+
+def Not : (∀ (x0 : (Sort 0)), (Sort 0)) :=
+  (fun (x0 : (Sort 0)) => (∀ (x1 : x0), @False))
+
+def false_elim.{u0} : (∀ (x0 : (Sort u0)), (∀ (x1 : @False), x0)) :=
+  (fun (x0 : (Sort u0)) => (fun (x1 : @False) => (@False.rec.{u0} (fun (x2 : @False) => x0) x1)))
+
+theorem false_elim_prop : (∀ (x0 : (Sort 0)), (∀ (x1 : @False), x0)) :=
+  (fun (x0 : (Sort 0)) => (fun (x1 : @False) => (@false_elim.{0} x0 x1)))
+
+inductive Eq.{u0} : (∀ (x0 : (Sort u0)), (∀ (x1 : x0), (∀ (x2 : x0), (Sort 0)))) where
+  | refl : (∀ (x0 : (Sort u0)), (∀ (x1 : x0), (@Eq x0 x1 x1)))
+
+inductive Bool : (Sort ((0) + 1)) where
+  | true : @Bool
+  | false : @Bool
+
+inductive ShiChan : (Sort ((0) + 1)) where
+  | dawn : @ShiChan
+  | rooster : @ShiChan
+  | day : @ShiChan
+
+inductive ShiScene : (Sort ((0) + 1)) where
+  | mk : (∀ (x0 : @Bool), (∀ (x1 : @Bool), (∀ (x2 : @Bool), @ShiScene)))
+
+def shi_scene_override : (∀ (x0 : (∀ (x0 : @ShiChan), (∀ (x1 : @ShiScene), @Bool))), (∀ (x1 : @ShiChan), (∀ (x2 : (∀ (x2 : @ShiScene), @Bool)), (∀ (x3 : @ShiChan), (∀ (x4 : @ShiScene), @Bool))))) :=
+  (fun (x0 : (∀ (x0 : @ShiChan), (∀ (x1 : @ShiScene), @Bool))) => (fun (x1 : @ShiChan) => (fun (x2 : (∀ (x2 : @ShiScene), @Bool)) => (fun (x3 : @ShiChan) => (@ShiChan.rec.{((0) + 1)} (fun (x4 : @ShiChan) => (∀ (x5 : @ShiScene), @Bool)) (@ShiChan.rec.{((0) + 1)} (fun (x4 : @ShiChan) => (∀ (x5 : @ShiScene), @Bool)) x2 (x0 @ShiChan.rooster) (x0 @ShiChan.day) x3) (@ShiChan.rec.{((0) + 1)} (fun (x4 : @ShiChan) => (∀ (x5 : @ShiScene), @Bool)) (x0 @ShiChan.dawn) x2 (x0 @ShiChan.day) x3) (@ShiChan.rec.{((0) + 1)} (fun (x4 : @ShiChan) => (∀ (x5 : @ShiScene), @Bool)) (x0 @ShiChan.dawn) (x0 @ShiChan.rooster) x2 x3) x1)))))
+
+theorem shi_scene_override_ne : (∀ (x0 : (∀ (x0 : @ShiChan), (∀ (x1 : @ShiScene), @Bool))), (∀ (x1 : @ShiChan), (∀ (x2 : (∀ (x2 : @ShiScene), @Bool)), (∀ (x3 : @ShiChan), (∀ (x4 : (@Not (@Eq.{((0) + 1)} @ShiChan x3 x1))), (@Eq.{((0) + 1)} (∀ (x5 : @ShiScene), @Bool) (@shi_scene_override x0 x1 x2 x3) (x0 x3))))))) :=
+  (fun (x0 : (∀ (x0 : @ShiChan), (∀ (x1 : @ShiScene), @Bool))) => (fun (x1 : @ShiChan) => (fun (x2 : (∀ (x2 : @ShiScene), @Bool)) => (fun (x3 : @ShiChan) => (@ShiChan.rec.{0} (fun (x4 : @ShiChan) => (∀ (x5 : (@Not (@Eq.{((0) + 1)} @ShiChan x3 x4))), (@Eq.{((0) + 1)} (∀ (x6 : @ShiScene), @Bool) (@shi_scene_override x0 x4 x2 x3) (x0 x3)))) (@ShiChan.rec.{0} (fun (x4 : @ShiChan) => (∀ (x5 : (@Not (@Eq.{((0) + 1)} @ShiChan x4 @ShiChan.dawn))), (@Eq.{((0) + 1)} (∀ (x6 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.dawn x2 x4) (x0 x4)))) (fun (x4 : (@Not (@Eq.{((0) + 1)} @ShiChan @ShiChan.dawn @ShiChan.dawn))) => (@false_elim_prop (@Eq.{((0) + 1)} (∀ (x5 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.dawn x2 @ShiChan.dawn) (x0 @ShiChan.dawn)) (x4 (@Eq.refl.{((0) + 1)} @ShiChan @ShiChan.dawn)))) (fun (x4 : (@Not (@Eq.{((0) + 1)} @ShiChan @ShiChan.rooster @ShiChan.dawn))) => (@Eq.refl.{((0) + 1)} (∀ (x5 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.dawn x2 @ShiChan.rooster))) (fun (x4 : (@Not (@Eq.{((0) + 1)} @ShiChan @ShiChan.day @ShiChan.dawn))) => (@Eq.refl.{((0) + 1)} (∀ (x5 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.dawn x2 @ShiChan.day))) x3) (@ShiChan.rec.{0} (fun (x4 : @ShiChan) => (∀ (x5 : (@Not (@Eq.{((0) + 1)} @ShiChan x4 @ShiChan.rooster))), (@Eq.{((0) + 1)} (∀ (x6 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.rooster x2 x4) (x0 x4)))) (fun (x4 : (@Not (@Eq.{((0) + 1)} @ShiChan @ShiChan.dawn @ShiChan.rooster))) => (@Eq.refl.{((0) + 1)} (∀ (x5 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.rooster x2 @ShiChan.dawn))) (fun (x4 : (@Not (@Eq.{((0) + 1)} @ShiChan @ShiChan.rooster @ShiChan.rooster))) => (@false_elim_prop (@Eq.{((0) + 1)} (∀ (x5 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.rooster x2 @ShiChan.rooster) (x0 @ShiChan.rooster)) (x4 (@Eq.refl.{((0) + 1)} @ShiChan @ShiChan.rooster)))) (fun (x4 : (@Not (@Eq.{((0) + 1)} @ShiChan @ShiChan.day @ShiChan.rooster))) => (@Eq.refl.{((0) + 1)} (∀ (x5 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.rooster x2 @ShiChan.day))) x3) (@ShiChan.rec.{0} (fun (x4 : @ShiChan) => (∀ (x5 : (@Not (@Eq.{((0) + 1)} @ShiChan x4 @ShiChan.day))), (@Eq.{((0) + 1)} (∀ (x6 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.day x2 x4) (x0 x4)))) (fun (x4 : (@Not (@Eq.{((0) + 1)} @ShiChan @ShiChan.dawn @ShiChan.day))) => (@Eq.refl.{((0) + 1)} (∀ (x5 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.day x2 @ShiChan.dawn))) (fun (x4 : (@Not (@Eq.{((0) + 1)} @ShiChan @ShiChan.rooster @ShiChan.day))) => (@Eq.refl.{((0) + 1)} (∀ (x5 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.day x2 @ShiChan.rooster))) (fun (x4 : (@Not (@Eq.{((0) + 1)} @ShiChan @ShiChan.day @ShiChan.day))) => (@false_elim_prop (@Eq.{((0) + 1)} (∀ (x5 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.day x2 @ShiChan.day) (x0 @ShiChan.day)) (x4 (@Eq.refl.{((0) + 1)} @ShiChan @ShiChan.day)))) x3) x1)))))
+
+end
+end DaoliKernelV2Export
+
+end WenCone.shi_scene_override_ne
+
+namespace WenCone.shi_rooster_predicts_day
+set_option autoImplicit false
+set_option genInjectivity false
+set_option linter.unusedVariables false
+
+namespace DaoliKernelV2Export
+noncomputable section
+
+inductive False : (Sort 0) where
+
+def Not : (∀ (x0 : (Sort 0)), (Sort 0)) :=
+  (fun (x0 : (Sort 0)) => (∀ (x1 : x0), @False))
+
+def false_elim.{u0} : (∀ (x0 : (Sort u0)), (∀ (x1 : @False), x0)) :=
+  (fun (x0 : (Sort u0)) => (fun (x1 : @False) => (@False.rec.{u0} (fun (x2 : @False) => x0) x1)))
+
+theorem false_elim_prop : (∀ (x0 : (Sort 0)), (∀ (x1 : @False), x0)) :=
+  (fun (x0 : (Sort 0)) => (fun (x1 : @False) => (@false_elim.{0} x0 x1)))
+
+inductive Eq.{u0} : (∀ (x0 : (Sort u0)), (∀ (x1 : x0), (∀ (x2 : x0), (Sort 0)))) where
+  | refl : (∀ (x0 : (Sort u0)), (∀ (x1 : x0), (@Eq x0 x1 x1)))
+
+inductive Bool : (Sort ((0) + 1)) where
+  | true : @Bool
+  | false : @Bool
+
+inductive ShiSystem.{u0, u1, u2, u3} : (∀ (x0 : (Sort ((u0) + 1))), (∀ (x1 : (Sort ((u1) + 1))), (∀ (x2 : (∀ (x2 : x1), (Sort ((u2) + 1)))), (∀ (x3 : (Sort ((u3) + 1))), (Sort (((max u0 (max u1 (max u2 u3)))) + 1)))))) where
+  | mk : (∀ (x0 : (Sort ((u0) + 1))), (∀ (x1 : (Sort ((u1) + 1))), (∀ (x2 : (∀ (x2 : x1), (Sort ((u2) + 1)))), (∀ (x3 : (Sort ((u3) + 1))), (∀ (x4 : (∀ (x4 : x1), (∀ (x5 : x0), (x2 x4)))), (∀ (x5 : (∀ (x5 : x1), x3)), (∀ (x6 : (∀ (x6 : (∀ (x6 : x1), x3)), (∀ (x7 : x0), x0))), (∀ (x7 : (∀ (x7 : (∀ (x7 : x1), x3)), (∀ (x8 : x1), (∀ (x9 : x3), (∀ (x10 : x1), x3))))), (∀ (x8 : (∀ (x8 : (∀ (x8 : x1), x3)), (∀ (x9 : x1), (∀ (x10 : x3), (@Eq.{((u3) + 1)} x3 (x7 x8 x9 x10 x9) x10))))), (∀ (x9 : (∀ (x9 : (∀ (x9 : x1), x3)), (∀ (x10 : x1), (∀ (x11 : x3), (∀ (x12 : x1), (∀ (x13 : (@Not (@Eq.{((u1) + 1)} x1 x12 x10))), (@Eq.{((u3) + 1)} x3 (x7 x9 x10 x11 x12) (x9 x12)))))))), (@ShiSystem x0 x1 x2 x3)))))))))))
+
+def shi_step_of.{u0, u1, u2, u3} : (∀ (x0 : (Sort ((u0) + 1))), (∀ (x1 : (Sort ((u1) + 1))), (∀ (x2 : (∀ (x2 : x1), (Sort ((u2) + 1)))), (∀ (x3 : (Sort ((u3) + 1))), (∀ (x4 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)), (∀ (x5 : (∀ (x5 : x1), x3)), (∀ (x6 : x0), x0))))))) :=
+  (fun (x0 : (Sort ((u0) + 1))) => (fun (x1 : (Sort ((u1) + 1))) => (fun (x2 : (∀ (x2 : x1), (Sort ((u2) + 1)))) => (fun (x3 : (Sort ((u3) + 1))) => (fun (x4 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)) => (@ShiSystem.rec.{(max (max ((u1) + 1) ((u3) + 1)) ((u0) + 1)), u0, u1, u2, u3} x0 x1 x2 x3 (fun (x5 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)) => (∀ (x6 : (∀ (x6 : x1), x3)), (∀ (x7 : x0), x0))) (fun (x5 : (∀ (x5 : x1), (∀ (x6 : x0), (x2 x5)))) => (fun (x6 : (∀ (x6 : x1), x3)) => (fun (x7 : (∀ (x7 : (∀ (x7 : x1), x3)), (∀ (x8 : x0), x0))) => (fun (x8 : (∀ (x8 : (∀ (x8 : x1), x3)), (∀ (x9 : x1), (∀ (x10 : x3), (∀ (x11 : x1), x3))))) => (fun (x9 : (∀ (x9 : (∀ (x9 : x1), x3)), (∀ (x10 : x1), (∀ (x11 : x3), (@Eq.{((u3) + 1)} x3 (x8 x9 x10 x11 x10) x11))))) => (fun (x10 : (∀ (x10 : (∀ (x10 : x1), x3)), (∀ (x11 : x1), (∀ (x12 : x3), (∀ (x13 : x1), (∀ (x14 : (@Not (@Eq.{((u1) + 1)} x1 x13 x11))), (@Eq.{((u3) + 1)} x3 (x8 x10 x11 x12 x13) (x10 x13)))))))) => x7)))))) x4))))))
+
+def shi_let.{u0, u1, u2, u3} : (∀ (x0 : (Sort ((u0) + 1))), (∀ (x1 : (Sort ((u1) + 1))), (∀ (x2 : (∀ (x2 : x1), (Sort ((u2) + 1)))), (∀ (x3 : (Sort ((u3) + 1))), (∀ (x4 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)), (∀ (x5 : (∀ (x5 : x1), x3)), (∀ (x6 : x0), x0))))))) :=
+  (fun (x0 : (Sort ((u0) + 1))) => (fun (x1 : (Sort ((u1) + 1))) => (fun (x2 : (∀ (x2 : x1), (Sort ((u2) + 1)))) => (fun (x3 : (Sort ((u3) + 1))) => (fun (x4 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)) => (fun (x5 : (∀ (x5 : x1), x3)) => (fun (x6 : x0) => (@shi_step_of.{u0, u1, u2, u3} x0 x1 x2 x3 x4 x5 x6))))))))
+
+inductive ShiChan : (Sort ((0) + 1)) where
+  | dawn : @ShiChan
+  | rooster : @ShiChan
+  | day : @ShiChan
+
+inductive ShiScene : (Sort ((0) + 1)) where
+  | mk : (∀ (x0 : @Bool), (∀ (x1 : @Bool), (∀ (x2 : @Bool), @ShiScene)))
+
+def shi_scene_read : (∀ (x0 : @ShiChan), (∀ (x1 : @ShiScene), @Bool)) :=
+  (fun (x0 : @ShiChan) => (fun (x1 : @ShiScene) => (@ShiScene.rec.{((0) + 1)} (fun (x2 : @ShiScene) => @Bool) (fun (x2 : @Bool) => (fun (x3 : @Bool) => (fun (x4 : @Bool) => (@ShiChan.rec.{((0) + 1)} (fun (x5 : @ShiChan) => @Bool) x2 x3 x4 x0)))) x1)))
+
+def shi_scene_override : (∀ (x0 : (∀ (x0 : @ShiChan), (∀ (x1 : @ShiScene), @Bool))), (∀ (x1 : @ShiChan), (∀ (x2 : (∀ (x2 : @ShiScene), @Bool)), (∀ (x3 : @ShiChan), (∀ (x4 : @ShiScene), @Bool))))) :=
+  (fun (x0 : (∀ (x0 : @ShiChan), (∀ (x1 : @ShiScene), @Bool))) => (fun (x1 : @ShiChan) => (fun (x2 : (∀ (x2 : @ShiScene), @Bool)) => (fun (x3 : @ShiChan) => (@ShiChan.rec.{((0) + 1)} (fun (x4 : @ShiChan) => (∀ (x5 : @ShiScene), @Bool)) (@ShiChan.rec.{((0) + 1)} (fun (x4 : @ShiChan) => (∀ (x5 : @ShiScene), @Bool)) x2 (x0 @ShiChan.rooster) (x0 @ShiChan.day) x3) (@ShiChan.rec.{((0) + 1)} (fun (x4 : @ShiChan) => (∀ (x5 : @ShiScene), @Bool)) (x0 @ShiChan.dawn) x2 (x0 @ShiChan.day) x3) (@ShiChan.rec.{((0) + 1)} (fun (x4 : @ShiChan) => (∀ (x5 : @ShiScene), @Bool)) (x0 @ShiChan.dawn) (x0 @ShiChan.rooster) x2 x3) x1)))))
+
+theorem shi_scene_override_eq : (∀ (x0 : (∀ (x0 : @ShiChan), (∀ (x1 : @ShiScene), @Bool))), (∀ (x1 : @ShiChan), (∀ (x2 : (∀ (x2 : @ShiScene), @Bool)), (@Eq.{((0) + 1)} (∀ (x3 : @ShiScene), @Bool) (@shi_scene_override x0 x1 x2 x1) x2)))) :=
+  (fun (x0 : (∀ (x0 : @ShiChan), (∀ (x1 : @ShiScene), @Bool))) => (fun (x1 : @ShiChan) => (fun (x2 : (∀ (x2 : @ShiScene), @Bool)) => (@ShiChan.rec.{0} (fun (x3 : @ShiChan) => (@Eq.{((0) + 1)} (∀ (x4 : @ShiScene), @Bool) (@shi_scene_override x0 x3 x2 x3) x2)) (@Eq.refl.{((0) + 1)} (∀ (x3 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.dawn x2 @ShiChan.dawn)) (@Eq.refl.{((0) + 1)} (∀ (x3 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.rooster x2 @ShiChan.rooster)) (@Eq.refl.{((0) + 1)} (∀ (x3 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.day x2 @ShiChan.day)) x1))))
+
+theorem shi_scene_override_ne : (∀ (x0 : (∀ (x0 : @ShiChan), (∀ (x1 : @ShiScene), @Bool))), (∀ (x1 : @ShiChan), (∀ (x2 : (∀ (x2 : @ShiScene), @Bool)), (∀ (x3 : @ShiChan), (∀ (x4 : (@Not (@Eq.{((0) + 1)} @ShiChan x3 x1))), (@Eq.{((0) + 1)} (∀ (x5 : @ShiScene), @Bool) (@shi_scene_override x0 x1 x2 x3) (x0 x3))))))) :=
+  (fun (x0 : (∀ (x0 : @ShiChan), (∀ (x1 : @ShiScene), @Bool))) => (fun (x1 : @ShiChan) => (fun (x2 : (∀ (x2 : @ShiScene), @Bool)) => (fun (x3 : @ShiChan) => (@ShiChan.rec.{0} (fun (x4 : @ShiChan) => (∀ (x5 : (@Not (@Eq.{((0) + 1)} @ShiChan x3 x4))), (@Eq.{((0) + 1)} (∀ (x6 : @ShiScene), @Bool) (@shi_scene_override x0 x4 x2 x3) (x0 x3)))) (@ShiChan.rec.{0} (fun (x4 : @ShiChan) => (∀ (x5 : (@Not (@Eq.{((0) + 1)} @ShiChan x4 @ShiChan.dawn))), (@Eq.{((0) + 1)} (∀ (x6 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.dawn x2 x4) (x0 x4)))) (fun (x4 : (@Not (@Eq.{((0) + 1)} @ShiChan @ShiChan.dawn @ShiChan.dawn))) => (@false_elim_prop (@Eq.{((0) + 1)} (∀ (x5 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.dawn x2 @ShiChan.dawn) (x0 @ShiChan.dawn)) (x4 (@Eq.refl.{((0) + 1)} @ShiChan @ShiChan.dawn)))) (fun (x4 : (@Not (@Eq.{((0) + 1)} @ShiChan @ShiChan.rooster @ShiChan.dawn))) => (@Eq.refl.{((0) + 1)} (∀ (x5 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.dawn x2 @ShiChan.rooster))) (fun (x4 : (@Not (@Eq.{((0) + 1)} @ShiChan @ShiChan.day @ShiChan.dawn))) => (@Eq.refl.{((0) + 1)} (∀ (x5 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.dawn x2 @ShiChan.day))) x3) (@ShiChan.rec.{0} (fun (x4 : @ShiChan) => (∀ (x5 : (@Not (@Eq.{((0) + 1)} @ShiChan x4 @ShiChan.rooster))), (@Eq.{((0) + 1)} (∀ (x6 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.rooster x2 x4) (x0 x4)))) (fun (x4 : (@Not (@Eq.{((0) + 1)} @ShiChan @ShiChan.dawn @ShiChan.rooster))) => (@Eq.refl.{((0) + 1)} (∀ (x5 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.rooster x2 @ShiChan.dawn))) (fun (x4 : (@Not (@Eq.{((0) + 1)} @ShiChan @ShiChan.rooster @ShiChan.rooster))) => (@false_elim_prop (@Eq.{((0) + 1)} (∀ (x5 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.rooster x2 @ShiChan.rooster) (x0 @ShiChan.rooster)) (x4 (@Eq.refl.{((0) + 1)} @ShiChan @ShiChan.rooster)))) (fun (x4 : (@Not (@Eq.{((0) + 1)} @ShiChan @ShiChan.day @ShiChan.rooster))) => (@Eq.refl.{((0) + 1)} (∀ (x5 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.rooster x2 @ShiChan.day))) x3) (@ShiChan.rec.{0} (fun (x4 : @ShiChan) => (∀ (x5 : (@Not (@Eq.{((0) + 1)} @ShiChan x4 @ShiChan.day))), (@Eq.{((0) + 1)} (∀ (x6 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.day x2 x4) (x0 x4)))) (fun (x4 : (@Not (@Eq.{((0) + 1)} @ShiChan @ShiChan.dawn @ShiChan.day))) => (@Eq.refl.{((0) + 1)} (∀ (x5 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.day x2 @ShiChan.dawn))) (fun (x4 : (@Not (@Eq.{((0) + 1)} @ShiChan @ShiChan.rooster @ShiChan.day))) => (@Eq.refl.{((0) + 1)} (∀ (x5 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.day x2 @ShiChan.rooster))) (fun (x4 : (@Not (@Eq.{((0) + 1)} @ShiChan @ShiChan.day @ShiChan.day))) => (@false_elim_prop (@Eq.{((0) + 1)} (∀ (x5 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.day x2 @ShiChan.day) (x0 @ShiChan.day)) (x4 (@Eq.refl.{((0) + 1)} @ShiChan @ShiChan.day)))) x3) x1)))))
+
+def shi_follow_dawn : (∀ (x0 : @ShiChan), (∀ (x1 : @ShiScene), @Bool)) :=
+  (fun (x0 : @ShiChan) => (fun (x1 : @ShiScene) => (@shi_scene_read @ShiChan.dawn x1)))
+
+def shi_dawn_system : (@ShiSystem.{0, 0, 0, 0} @ShiScene @ShiChan (fun (x0 : @ShiChan) => @Bool) (∀ (x0 : @ShiScene), @Bool)) :=
+  (@ShiSystem.mk.{0, 0, 0, 0} @ShiScene @ShiChan (fun (x0 : @ShiChan) => @Bool) (∀ (x0 : @ShiScene), @Bool) @shi_scene_read @shi_follow_dawn (fun (x0 : (∀ (x0 : @ShiChan), (∀ (x1 : @ShiScene), @Bool))) => (fun (x1 : @ShiScene) => (@ShiScene.mk (x0 @ShiChan.dawn x1) (x0 @ShiChan.rooster x1) (x0 @ShiChan.day x1)))) @shi_scene_override @shi_scene_override_eq @shi_scene_override_ne)
+
+theorem shi_rooster_predicts_day : (∀ (x0 : @ShiScene), (@Eq.{((0) + 1)} @Bool (@shi_scene_read @ShiChan.rooster (@shi_let.{0, 0, 0, 0} @ShiScene @ShiChan (fun (x1 : @ShiChan) => @Bool) (∀ (x1 : @ShiScene), @Bool) @shi_dawn_system @shi_follow_dawn x0)) (@shi_scene_read @ShiChan.day (@shi_let.{0, 0, 0, 0} @ShiScene @ShiChan (fun (x1 : @ShiChan) => @Bool) (∀ (x1 : @ShiScene), @Bool) @shi_dawn_system @shi_follow_dawn x0)))) :=
+  (fun (x0 : @ShiScene) => (@Eq.refl.{((0) + 1)} @Bool (@shi_scene_read @ShiChan.rooster (@shi_let.{0, 0, 0, 0} @ShiScene @ShiChan (fun (x1 : @ShiChan) => @Bool) (∀ (x1 : @ShiScene), @Bool) @shi_dawn_system @shi_follow_dawn x0))))
+
+end
+end DaoliKernelV2Export
+
+end WenCone.shi_rooster_predicts_day
+
+namespace WenCone.shi_crowing_takes_effect
+set_option autoImplicit false
+set_option genInjectivity false
+set_option linter.unusedVariables false
+
+namespace DaoliKernelV2Export
+noncomputable section
+
+inductive False : (Sort 0) where
+
+def Not : (∀ (x0 : (Sort 0)), (Sort 0)) :=
+  (fun (x0 : (Sort 0)) => (∀ (x1 : x0), @False))
+
+def false_elim.{u0} : (∀ (x0 : (Sort u0)), (∀ (x1 : @False), x0)) :=
+  (fun (x0 : (Sort u0)) => (fun (x1 : @False) => (@False.rec.{u0} (fun (x2 : @False) => x0) x1)))
+
+theorem false_elim_prop : (∀ (x0 : (Sort 0)), (∀ (x1 : @False), x0)) :=
+  (fun (x0 : (Sort 0)) => (fun (x1 : @False) => (@false_elim.{0} x0 x1)))
+
+inductive Eq.{u0} : (∀ (x0 : (Sort u0)), (∀ (x1 : x0), (∀ (x2 : x0), (Sort 0)))) where
+  | refl : (∀ (x0 : (Sort u0)), (∀ (x1 : x0), (@Eq x0 x1 x1)))
+
+inductive Bool : (Sort ((0) + 1)) where
+  | true : @Bool
+  | false : @Bool
+
+inductive ShiSystem.{u0, u1, u2, u3} : (∀ (x0 : (Sort ((u0) + 1))), (∀ (x1 : (Sort ((u1) + 1))), (∀ (x2 : (∀ (x2 : x1), (Sort ((u2) + 1)))), (∀ (x3 : (Sort ((u3) + 1))), (Sort (((max u0 (max u1 (max u2 u3)))) + 1)))))) where
+  | mk : (∀ (x0 : (Sort ((u0) + 1))), (∀ (x1 : (Sort ((u1) + 1))), (∀ (x2 : (∀ (x2 : x1), (Sort ((u2) + 1)))), (∀ (x3 : (Sort ((u3) + 1))), (∀ (x4 : (∀ (x4 : x1), (∀ (x5 : x0), (x2 x4)))), (∀ (x5 : (∀ (x5 : x1), x3)), (∀ (x6 : (∀ (x6 : (∀ (x6 : x1), x3)), (∀ (x7 : x0), x0))), (∀ (x7 : (∀ (x7 : (∀ (x7 : x1), x3)), (∀ (x8 : x1), (∀ (x9 : x3), (∀ (x10 : x1), x3))))), (∀ (x8 : (∀ (x8 : (∀ (x8 : x1), x3)), (∀ (x9 : x1), (∀ (x10 : x3), (@Eq.{((u3) + 1)} x3 (x7 x8 x9 x10 x9) x10))))), (∀ (x9 : (∀ (x9 : (∀ (x9 : x1), x3)), (∀ (x10 : x1), (∀ (x11 : x3), (∀ (x12 : x1), (∀ (x13 : (@Not (@Eq.{((u1) + 1)} x1 x12 x10))), (@Eq.{((u3) + 1)} x3 (x7 x9 x10 x11 x12) (x9 x12)))))))), (@ShiSystem x0 x1 x2 x3)))))))))))
+
+def shi_step_of.{u0, u1, u2, u3} : (∀ (x0 : (Sort ((u0) + 1))), (∀ (x1 : (Sort ((u1) + 1))), (∀ (x2 : (∀ (x2 : x1), (Sort ((u2) + 1)))), (∀ (x3 : (Sort ((u3) + 1))), (∀ (x4 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)), (∀ (x5 : (∀ (x5 : x1), x3)), (∀ (x6 : x0), x0))))))) :=
+  (fun (x0 : (Sort ((u0) + 1))) => (fun (x1 : (Sort ((u1) + 1))) => (fun (x2 : (∀ (x2 : x1), (Sort ((u2) + 1)))) => (fun (x3 : (Sort ((u3) + 1))) => (fun (x4 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)) => (@ShiSystem.rec.{(max (max ((u1) + 1) ((u3) + 1)) ((u0) + 1)), u0, u1, u2, u3} x0 x1 x2 x3 (fun (x5 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)) => (∀ (x6 : (∀ (x6 : x1), x3)), (∀ (x7 : x0), x0))) (fun (x5 : (∀ (x5 : x1), (∀ (x6 : x0), (x2 x5)))) => (fun (x6 : (∀ (x6 : x1), x3)) => (fun (x7 : (∀ (x7 : (∀ (x7 : x1), x3)), (∀ (x8 : x0), x0))) => (fun (x8 : (∀ (x8 : (∀ (x8 : x1), x3)), (∀ (x9 : x1), (∀ (x10 : x3), (∀ (x11 : x1), x3))))) => (fun (x9 : (∀ (x9 : (∀ (x9 : x1), x3)), (∀ (x10 : x1), (∀ (x11 : x3), (@Eq.{((u3) + 1)} x3 (x8 x9 x10 x11 x10) x11))))) => (fun (x10 : (∀ (x10 : (∀ (x10 : x1), x3)), (∀ (x11 : x1), (∀ (x12 : x3), (∀ (x13 : x1), (∀ (x14 : (@Not (@Eq.{((u1) + 1)} x1 x13 x11))), (@Eq.{((u3) + 1)} x3 (x8 x10 x11 x12 x13) (x10 x13)))))))) => x7)))))) x4))))))
+
+def shi_override.{u0, u1, u2, u3} : (∀ (x0 : (Sort ((u0) + 1))), (∀ (x1 : (Sort ((u1) + 1))), (∀ (x2 : (∀ (x2 : x1), (Sort ((u2) + 1)))), (∀ (x3 : (Sort ((u3) + 1))), (∀ (x4 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)), (∀ (x5 : (∀ (x5 : x1), x3)), (∀ (x6 : x1), (∀ (x7 : x3), (∀ (x8 : x1), x3))))))))) :=
+  (fun (x0 : (Sort ((u0) + 1))) => (fun (x1 : (Sort ((u1) + 1))) => (fun (x2 : (∀ (x2 : x1), (Sort ((u2) + 1)))) => (fun (x3 : (Sort ((u3) + 1))) => (fun (x4 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)) => (@ShiSystem.rec.{(imax (max ((u1) + 1) ((u3) + 1)) (imax ((u1) + 1) (imax ((u3) + 1) (max ((u1) + 1) ((u3) + 1))))), u0, u1, u2, u3} x0 x1 x2 x3 (fun (x5 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)) => (∀ (x6 : (∀ (x6 : x1), x3)), (∀ (x7 : x1), (∀ (x8 : x3), (∀ (x9 : x1), x3))))) (fun (x5 : (∀ (x5 : x1), (∀ (x6 : x0), (x2 x5)))) => (fun (x6 : (∀ (x6 : x1), x3)) => (fun (x7 : (∀ (x7 : (∀ (x7 : x1), x3)), (∀ (x8 : x0), x0))) => (fun (x8 : (∀ (x8 : (∀ (x8 : x1), x3)), (∀ (x9 : x1), (∀ (x10 : x3), (∀ (x11 : x1), x3))))) => (fun (x9 : (∀ (x9 : (∀ (x9 : x1), x3)), (∀ (x10 : x1), (∀ (x11 : x3), (@Eq.{((u3) + 1)} x3 (x8 x9 x10 x11 x10) x11))))) => (fun (x10 : (∀ (x10 : (∀ (x10 : x1), x3)), (∀ (x11 : x1), (∀ (x12 : x3), (∀ (x13 : x1), (∀ (x14 : (@Not (@Eq.{((u1) + 1)} x1 x13 x11))), (@Eq.{((u3) + 1)} x3 (x8 x10 x11 x12 x13) (x10 x13)))))))) => x8)))))) x4))))))
+
+def shi_do.{u0, u1, u2, u3} : (∀ (x0 : (Sort ((u0) + 1))), (∀ (x1 : (Sort ((u1) + 1))), (∀ (x2 : (∀ (x2 : x1), (Sort ((u2) + 1)))), (∀ (x3 : (Sort ((u3) + 1))), (∀ (x4 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)), (∀ (x5 : (∀ (x5 : x1), x3)), (∀ (x6 : x1), (∀ (x7 : x3), (∀ (x8 : x0), x0))))))))) :=
+  (fun (x0 : (Sort ((u0) + 1))) => (fun (x1 : (Sort ((u1) + 1))) => (fun (x2 : (∀ (x2 : x1), (Sort ((u2) + 1)))) => (fun (x3 : (Sort ((u3) + 1))) => (fun (x4 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)) => (fun (x5 : (∀ (x5 : x1), x3)) => (fun (x6 : x1) => (fun (x7 : x3) => (fun (x8 : x0) => (@shi_step_of.{u0, u1, u2, u3} x0 x1 x2 x3 x4 (@shi_override.{u0, u1, u2, u3} x0 x1 x2 x3 x4 x5 x6 x7) x8))))))))))
+
+inductive ShiChan : (Sort ((0) + 1)) where
+  | dawn : @ShiChan
+  | rooster : @ShiChan
+  | day : @ShiChan
+
+inductive ShiScene : (Sort ((0) + 1)) where
+  | mk : (∀ (x0 : @Bool), (∀ (x1 : @Bool), (∀ (x2 : @Bool), @ShiScene)))
+
+def shi_scene_read : (∀ (x0 : @ShiChan), (∀ (x1 : @ShiScene), @Bool)) :=
+  (fun (x0 : @ShiChan) => (fun (x1 : @ShiScene) => (@ShiScene.rec.{((0) + 1)} (fun (x2 : @ShiScene) => @Bool) (fun (x2 : @Bool) => (fun (x3 : @Bool) => (fun (x4 : @Bool) => (@ShiChan.rec.{((0) + 1)} (fun (x5 : @ShiChan) => @Bool) x2 x3 x4 x0)))) x1)))
+
+def shi_scene_override : (∀ (x0 : (∀ (x0 : @ShiChan), (∀ (x1 : @ShiScene), @Bool))), (∀ (x1 : @ShiChan), (∀ (x2 : (∀ (x2 : @ShiScene), @Bool)), (∀ (x3 : @ShiChan), (∀ (x4 : @ShiScene), @Bool))))) :=
+  (fun (x0 : (∀ (x0 : @ShiChan), (∀ (x1 : @ShiScene), @Bool))) => (fun (x1 : @ShiChan) => (fun (x2 : (∀ (x2 : @ShiScene), @Bool)) => (fun (x3 : @ShiChan) => (@ShiChan.rec.{((0) + 1)} (fun (x4 : @ShiChan) => (∀ (x5 : @ShiScene), @Bool)) (@ShiChan.rec.{((0) + 1)} (fun (x4 : @ShiChan) => (∀ (x5 : @ShiScene), @Bool)) x2 (x0 @ShiChan.rooster) (x0 @ShiChan.day) x3) (@ShiChan.rec.{((0) + 1)} (fun (x4 : @ShiChan) => (∀ (x5 : @ShiScene), @Bool)) (x0 @ShiChan.dawn) x2 (x0 @ShiChan.day) x3) (@ShiChan.rec.{((0) + 1)} (fun (x4 : @ShiChan) => (∀ (x5 : @ShiScene), @Bool)) (x0 @ShiChan.dawn) (x0 @ShiChan.rooster) x2 x3) x1)))))
+
+theorem shi_scene_override_eq : (∀ (x0 : (∀ (x0 : @ShiChan), (∀ (x1 : @ShiScene), @Bool))), (∀ (x1 : @ShiChan), (∀ (x2 : (∀ (x2 : @ShiScene), @Bool)), (@Eq.{((0) + 1)} (∀ (x3 : @ShiScene), @Bool) (@shi_scene_override x0 x1 x2 x1) x2)))) :=
+  (fun (x0 : (∀ (x0 : @ShiChan), (∀ (x1 : @ShiScene), @Bool))) => (fun (x1 : @ShiChan) => (fun (x2 : (∀ (x2 : @ShiScene), @Bool)) => (@ShiChan.rec.{0} (fun (x3 : @ShiChan) => (@Eq.{((0) + 1)} (∀ (x4 : @ShiScene), @Bool) (@shi_scene_override x0 x3 x2 x3) x2)) (@Eq.refl.{((0) + 1)} (∀ (x3 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.dawn x2 @ShiChan.dawn)) (@Eq.refl.{((0) + 1)} (∀ (x3 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.rooster x2 @ShiChan.rooster)) (@Eq.refl.{((0) + 1)} (∀ (x3 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.day x2 @ShiChan.day)) x1))))
+
+theorem shi_scene_override_ne : (∀ (x0 : (∀ (x0 : @ShiChan), (∀ (x1 : @ShiScene), @Bool))), (∀ (x1 : @ShiChan), (∀ (x2 : (∀ (x2 : @ShiScene), @Bool)), (∀ (x3 : @ShiChan), (∀ (x4 : (@Not (@Eq.{((0) + 1)} @ShiChan x3 x1))), (@Eq.{((0) + 1)} (∀ (x5 : @ShiScene), @Bool) (@shi_scene_override x0 x1 x2 x3) (x0 x3))))))) :=
+  (fun (x0 : (∀ (x0 : @ShiChan), (∀ (x1 : @ShiScene), @Bool))) => (fun (x1 : @ShiChan) => (fun (x2 : (∀ (x2 : @ShiScene), @Bool)) => (fun (x3 : @ShiChan) => (@ShiChan.rec.{0} (fun (x4 : @ShiChan) => (∀ (x5 : (@Not (@Eq.{((0) + 1)} @ShiChan x3 x4))), (@Eq.{((0) + 1)} (∀ (x6 : @ShiScene), @Bool) (@shi_scene_override x0 x4 x2 x3) (x0 x3)))) (@ShiChan.rec.{0} (fun (x4 : @ShiChan) => (∀ (x5 : (@Not (@Eq.{((0) + 1)} @ShiChan x4 @ShiChan.dawn))), (@Eq.{((0) + 1)} (∀ (x6 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.dawn x2 x4) (x0 x4)))) (fun (x4 : (@Not (@Eq.{((0) + 1)} @ShiChan @ShiChan.dawn @ShiChan.dawn))) => (@false_elim_prop (@Eq.{((0) + 1)} (∀ (x5 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.dawn x2 @ShiChan.dawn) (x0 @ShiChan.dawn)) (x4 (@Eq.refl.{((0) + 1)} @ShiChan @ShiChan.dawn)))) (fun (x4 : (@Not (@Eq.{((0) + 1)} @ShiChan @ShiChan.rooster @ShiChan.dawn))) => (@Eq.refl.{((0) + 1)} (∀ (x5 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.dawn x2 @ShiChan.rooster))) (fun (x4 : (@Not (@Eq.{((0) + 1)} @ShiChan @ShiChan.day @ShiChan.dawn))) => (@Eq.refl.{((0) + 1)} (∀ (x5 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.dawn x2 @ShiChan.day))) x3) (@ShiChan.rec.{0} (fun (x4 : @ShiChan) => (∀ (x5 : (@Not (@Eq.{((0) + 1)} @ShiChan x4 @ShiChan.rooster))), (@Eq.{((0) + 1)} (∀ (x6 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.rooster x2 x4) (x0 x4)))) (fun (x4 : (@Not (@Eq.{((0) + 1)} @ShiChan @ShiChan.dawn @ShiChan.rooster))) => (@Eq.refl.{((0) + 1)} (∀ (x5 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.rooster x2 @ShiChan.dawn))) (fun (x4 : (@Not (@Eq.{((0) + 1)} @ShiChan @ShiChan.rooster @ShiChan.rooster))) => (@false_elim_prop (@Eq.{((0) + 1)} (∀ (x5 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.rooster x2 @ShiChan.rooster) (x0 @ShiChan.rooster)) (x4 (@Eq.refl.{((0) + 1)} @ShiChan @ShiChan.rooster)))) (fun (x4 : (@Not (@Eq.{((0) + 1)} @ShiChan @ShiChan.day @ShiChan.rooster))) => (@Eq.refl.{((0) + 1)} (∀ (x5 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.rooster x2 @ShiChan.day))) x3) (@ShiChan.rec.{0} (fun (x4 : @ShiChan) => (∀ (x5 : (@Not (@Eq.{((0) + 1)} @ShiChan x4 @ShiChan.day))), (@Eq.{((0) + 1)} (∀ (x6 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.day x2 x4) (x0 x4)))) (fun (x4 : (@Not (@Eq.{((0) + 1)} @ShiChan @ShiChan.dawn @ShiChan.day))) => (@Eq.refl.{((0) + 1)} (∀ (x5 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.day x2 @ShiChan.dawn))) (fun (x4 : (@Not (@Eq.{((0) + 1)} @ShiChan @ShiChan.rooster @ShiChan.day))) => (@Eq.refl.{((0) + 1)} (∀ (x5 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.day x2 @ShiChan.rooster))) (fun (x4 : (@Not (@Eq.{((0) + 1)} @ShiChan @ShiChan.day @ShiChan.day))) => (@false_elim_prop (@Eq.{((0) + 1)} (∀ (x5 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.day x2 @ShiChan.day) (x0 @ShiChan.day)) (x4 (@Eq.refl.{((0) + 1)} @ShiChan @ShiChan.day)))) x3) x1)))))
+
+def shi_follow_dawn : (∀ (x0 : @ShiChan), (∀ (x1 : @ShiScene), @Bool)) :=
+  (fun (x0 : @ShiChan) => (fun (x1 : @ShiScene) => (@shi_scene_read @ShiChan.dawn x1)))
+
+def shi_dawn_system : (@ShiSystem.{0, 0, 0, 0} @ShiScene @ShiChan (fun (x0 : @ShiChan) => @Bool) (∀ (x0 : @ShiScene), @Bool)) :=
+  (@ShiSystem.mk.{0, 0, 0, 0} @ShiScene @ShiChan (fun (x0 : @ShiChan) => @Bool) (∀ (x0 : @ShiScene), @Bool) @shi_scene_read @shi_follow_dawn (fun (x0 : (∀ (x0 : @ShiChan), (∀ (x1 : @ShiScene), @Bool))) => (fun (x1 : @ShiScene) => (@ShiScene.mk (x0 @ShiChan.dawn x1) (x0 @ShiChan.rooster x1) (x0 @ShiChan.day x1)))) @shi_scene_override @shi_scene_override_eq @shi_scene_override_ne)
+
+def shi_crow : (∀ (x0 : @ShiScene), @Bool) :=
+  (fun (x0 : @ShiScene) => @Bool.true)
+
+theorem shi_crowing_takes_effect : (∀ (x0 : @ShiScene), (@Eq.{((0) + 1)} @Bool (@shi_scene_read @ShiChan.rooster (@shi_do.{0, 0, 0, 0} @ShiScene @ShiChan (fun (x1 : @ShiChan) => @Bool) (∀ (x1 : @ShiScene), @Bool) @shi_dawn_system @shi_follow_dawn @ShiChan.rooster @shi_crow x0)) @Bool.true)) :=
+  (fun (x0 : @ShiScene) => (@Eq.refl.{((0) + 1)} @Bool (@shi_scene_read @ShiChan.rooster (@shi_do.{0, 0, 0, 0} @ShiScene @ShiChan (fun (x1 : @ShiChan) => @Bool) (∀ (x1 : @ShiScene), @Bool) @shi_dawn_system @shi_follow_dawn @ShiChan.rooster @shi_crow x0))))
+
+end
+end DaoliKernelV2Export
+
+end WenCone.shi_crowing_takes_effect
+
+namespace WenCone.shi_crowing_same_step
+set_option autoImplicit false
+set_option genInjectivity false
+set_option linter.unusedVariables false
+
+namespace DaoliKernelV2Export
+noncomputable section
+
+inductive False : (Sort 0) where
+
+def Not : (∀ (x0 : (Sort 0)), (Sort 0)) :=
+  (fun (x0 : (Sort 0)) => (∀ (x1 : x0), @False))
+
+def false_elim.{u0} : (∀ (x0 : (Sort u0)), (∀ (x1 : @False), x0)) :=
+  (fun (x0 : (Sort u0)) => (fun (x1 : @False) => (@False.rec.{u0} (fun (x2 : @False) => x0) x1)))
+
+theorem false_elim_prop : (∀ (x0 : (Sort 0)), (∀ (x1 : @False), x0)) :=
+  (fun (x0 : (Sort 0)) => (fun (x1 : @False) => (@false_elim.{0} x0 x1)))
+
+inductive Eq.{u0} : (∀ (x0 : (Sort u0)), (∀ (x1 : x0), (∀ (x2 : x0), (Sort 0)))) where
+  | refl : (∀ (x0 : (Sort u0)), (∀ (x1 : x0), (@Eq x0 x1 x1)))
+
+inductive Bool : (Sort ((0) + 1)) where
+  | true : @Bool
+  | false : @Bool
+
+inductive ShiSystem.{u0, u1, u2, u3} : (∀ (x0 : (Sort ((u0) + 1))), (∀ (x1 : (Sort ((u1) + 1))), (∀ (x2 : (∀ (x2 : x1), (Sort ((u2) + 1)))), (∀ (x3 : (Sort ((u3) + 1))), (Sort (((max u0 (max u1 (max u2 u3)))) + 1)))))) where
+  | mk : (∀ (x0 : (Sort ((u0) + 1))), (∀ (x1 : (Sort ((u1) + 1))), (∀ (x2 : (∀ (x2 : x1), (Sort ((u2) + 1)))), (∀ (x3 : (Sort ((u3) + 1))), (∀ (x4 : (∀ (x4 : x1), (∀ (x5 : x0), (x2 x4)))), (∀ (x5 : (∀ (x5 : x1), x3)), (∀ (x6 : (∀ (x6 : (∀ (x6 : x1), x3)), (∀ (x7 : x0), x0))), (∀ (x7 : (∀ (x7 : (∀ (x7 : x1), x3)), (∀ (x8 : x1), (∀ (x9 : x3), (∀ (x10 : x1), x3))))), (∀ (x8 : (∀ (x8 : (∀ (x8 : x1), x3)), (∀ (x9 : x1), (∀ (x10 : x3), (@Eq.{((u3) + 1)} x3 (x7 x8 x9 x10 x9) x10))))), (∀ (x9 : (∀ (x9 : (∀ (x9 : x1), x3)), (∀ (x10 : x1), (∀ (x11 : x3), (∀ (x12 : x1), (∀ (x13 : (@Not (@Eq.{((u1) + 1)} x1 x12 x10))), (@Eq.{((u3) + 1)} x3 (x7 x9 x10 x11 x12) (x9 x12)))))))), (@ShiSystem x0 x1 x2 x3)))))))))))
+
+def shi_step_of.{u0, u1, u2, u3} : (∀ (x0 : (Sort ((u0) + 1))), (∀ (x1 : (Sort ((u1) + 1))), (∀ (x2 : (∀ (x2 : x1), (Sort ((u2) + 1)))), (∀ (x3 : (Sort ((u3) + 1))), (∀ (x4 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)), (∀ (x5 : (∀ (x5 : x1), x3)), (∀ (x6 : x0), x0))))))) :=
+  (fun (x0 : (Sort ((u0) + 1))) => (fun (x1 : (Sort ((u1) + 1))) => (fun (x2 : (∀ (x2 : x1), (Sort ((u2) + 1)))) => (fun (x3 : (Sort ((u3) + 1))) => (fun (x4 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)) => (@ShiSystem.rec.{(max (max ((u1) + 1) ((u3) + 1)) ((u0) + 1)), u0, u1, u2, u3} x0 x1 x2 x3 (fun (x5 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)) => (∀ (x6 : (∀ (x6 : x1), x3)), (∀ (x7 : x0), x0))) (fun (x5 : (∀ (x5 : x1), (∀ (x6 : x0), (x2 x5)))) => (fun (x6 : (∀ (x6 : x1), x3)) => (fun (x7 : (∀ (x7 : (∀ (x7 : x1), x3)), (∀ (x8 : x0), x0))) => (fun (x8 : (∀ (x8 : (∀ (x8 : x1), x3)), (∀ (x9 : x1), (∀ (x10 : x3), (∀ (x11 : x1), x3))))) => (fun (x9 : (∀ (x9 : (∀ (x9 : x1), x3)), (∀ (x10 : x1), (∀ (x11 : x3), (@Eq.{((u3) + 1)} x3 (x8 x9 x10 x11 x10) x11))))) => (fun (x10 : (∀ (x10 : (∀ (x10 : x1), x3)), (∀ (x11 : x1), (∀ (x12 : x3), (∀ (x13 : x1), (∀ (x14 : (@Not (@Eq.{((u1) + 1)} x1 x13 x11))), (@Eq.{((u3) + 1)} x3 (x8 x10 x11 x12 x13) (x10 x13)))))))) => x7)))))) x4))))))
+
+def shi_override.{u0, u1, u2, u3} : (∀ (x0 : (Sort ((u0) + 1))), (∀ (x1 : (Sort ((u1) + 1))), (∀ (x2 : (∀ (x2 : x1), (Sort ((u2) + 1)))), (∀ (x3 : (Sort ((u3) + 1))), (∀ (x4 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)), (∀ (x5 : (∀ (x5 : x1), x3)), (∀ (x6 : x1), (∀ (x7 : x3), (∀ (x8 : x1), x3))))))))) :=
+  (fun (x0 : (Sort ((u0) + 1))) => (fun (x1 : (Sort ((u1) + 1))) => (fun (x2 : (∀ (x2 : x1), (Sort ((u2) + 1)))) => (fun (x3 : (Sort ((u3) + 1))) => (fun (x4 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)) => (@ShiSystem.rec.{(imax (max ((u1) + 1) ((u3) + 1)) (imax ((u1) + 1) (imax ((u3) + 1) (max ((u1) + 1) ((u3) + 1))))), u0, u1, u2, u3} x0 x1 x2 x3 (fun (x5 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)) => (∀ (x6 : (∀ (x6 : x1), x3)), (∀ (x7 : x1), (∀ (x8 : x3), (∀ (x9 : x1), x3))))) (fun (x5 : (∀ (x5 : x1), (∀ (x6 : x0), (x2 x5)))) => (fun (x6 : (∀ (x6 : x1), x3)) => (fun (x7 : (∀ (x7 : (∀ (x7 : x1), x3)), (∀ (x8 : x0), x0))) => (fun (x8 : (∀ (x8 : (∀ (x8 : x1), x3)), (∀ (x9 : x1), (∀ (x10 : x3), (∀ (x11 : x1), x3))))) => (fun (x9 : (∀ (x9 : (∀ (x9 : x1), x3)), (∀ (x10 : x1), (∀ (x11 : x3), (@Eq.{((u3) + 1)} x3 (x8 x9 x10 x11 x10) x11))))) => (fun (x10 : (∀ (x10 : (∀ (x10 : x1), x3)), (∀ (x11 : x1), (∀ (x12 : x3), (∀ (x13 : x1), (∀ (x14 : (@Not (@Eq.{((u1) + 1)} x1 x13 x11))), (@Eq.{((u3) + 1)} x3 (x8 x10 x11 x12 x13) (x10 x13)))))))) => x8)))))) x4))))))
+
+def shi_do.{u0, u1, u2, u3} : (∀ (x0 : (Sort ((u0) + 1))), (∀ (x1 : (Sort ((u1) + 1))), (∀ (x2 : (∀ (x2 : x1), (Sort ((u2) + 1)))), (∀ (x3 : (Sort ((u3) + 1))), (∀ (x4 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)), (∀ (x5 : (∀ (x5 : x1), x3)), (∀ (x6 : x1), (∀ (x7 : x3), (∀ (x8 : x0), x0))))))))) :=
+  (fun (x0 : (Sort ((u0) + 1))) => (fun (x1 : (Sort ((u1) + 1))) => (fun (x2 : (∀ (x2 : x1), (Sort ((u2) + 1)))) => (fun (x3 : (Sort ((u3) + 1))) => (fun (x4 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)) => (fun (x5 : (∀ (x5 : x1), x3)) => (fun (x6 : x1) => (fun (x7 : x3) => (fun (x8 : x0) => (@shi_step_of.{u0, u1, u2, u3} x0 x1 x2 x3 x4 (@shi_override.{u0, u1, u2, u3} x0 x1 x2 x3 x4 x5 x6 x7) x8))))))))))
+
+def shi_let.{u0, u1, u2, u3} : (∀ (x0 : (Sort ((u0) + 1))), (∀ (x1 : (Sort ((u1) + 1))), (∀ (x2 : (∀ (x2 : x1), (Sort ((u2) + 1)))), (∀ (x3 : (Sort ((u3) + 1))), (∀ (x4 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)), (∀ (x5 : (∀ (x5 : x1), x3)), (∀ (x6 : x0), x0))))))) :=
+  (fun (x0 : (Sort ((u0) + 1))) => (fun (x1 : (Sort ((u1) + 1))) => (fun (x2 : (∀ (x2 : x1), (Sort ((u2) + 1)))) => (fun (x3 : (Sort ((u3) + 1))) => (fun (x4 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)) => (fun (x5 : (∀ (x5 : x1), x3)) => (fun (x6 : x0) => (@shi_step_of.{u0, u1, u2, u3} x0 x1 x2 x3 x4 x5 x6))))))))
+
+inductive ShiChan : (Sort ((0) + 1)) where
+  | dawn : @ShiChan
+  | rooster : @ShiChan
+  | day : @ShiChan
+
+inductive ShiScene : (Sort ((0) + 1)) where
+  | mk : (∀ (x0 : @Bool), (∀ (x1 : @Bool), (∀ (x2 : @Bool), @ShiScene)))
+
+def shi_scene_read : (∀ (x0 : @ShiChan), (∀ (x1 : @ShiScene), @Bool)) :=
+  (fun (x0 : @ShiChan) => (fun (x1 : @ShiScene) => (@ShiScene.rec.{((0) + 1)} (fun (x2 : @ShiScene) => @Bool) (fun (x2 : @Bool) => (fun (x3 : @Bool) => (fun (x4 : @Bool) => (@ShiChan.rec.{((0) + 1)} (fun (x5 : @ShiChan) => @Bool) x2 x3 x4 x0)))) x1)))
+
+def shi_scene_override : (∀ (x0 : (∀ (x0 : @ShiChan), (∀ (x1 : @ShiScene), @Bool))), (∀ (x1 : @ShiChan), (∀ (x2 : (∀ (x2 : @ShiScene), @Bool)), (∀ (x3 : @ShiChan), (∀ (x4 : @ShiScene), @Bool))))) :=
+  (fun (x0 : (∀ (x0 : @ShiChan), (∀ (x1 : @ShiScene), @Bool))) => (fun (x1 : @ShiChan) => (fun (x2 : (∀ (x2 : @ShiScene), @Bool)) => (fun (x3 : @ShiChan) => (@ShiChan.rec.{((0) + 1)} (fun (x4 : @ShiChan) => (∀ (x5 : @ShiScene), @Bool)) (@ShiChan.rec.{((0) + 1)} (fun (x4 : @ShiChan) => (∀ (x5 : @ShiScene), @Bool)) x2 (x0 @ShiChan.rooster) (x0 @ShiChan.day) x3) (@ShiChan.rec.{((0) + 1)} (fun (x4 : @ShiChan) => (∀ (x5 : @ShiScene), @Bool)) (x0 @ShiChan.dawn) x2 (x0 @ShiChan.day) x3) (@ShiChan.rec.{((0) + 1)} (fun (x4 : @ShiChan) => (∀ (x5 : @ShiScene), @Bool)) (x0 @ShiChan.dawn) (x0 @ShiChan.rooster) x2 x3) x1)))))
+
+theorem shi_scene_override_eq : (∀ (x0 : (∀ (x0 : @ShiChan), (∀ (x1 : @ShiScene), @Bool))), (∀ (x1 : @ShiChan), (∀ (x2 : (∀ (x2 : @ShiScene), @Bool)), (@Eq.{((0) + 1)} (∀ (x3 : @ShiScene), @Bool) (@shi_scene_override x0 x1 x2 x1) x2)))) :=
+  (fun (x0 : (∀ (x0 : @ShiChan), (∀ (x1 : @ShiScene), @Bool))) => (fun (x1 : @ShiChan) => (fun (x2 : (∀ (x2 : @ShiScene), @Bool)) => (@ShiChan.rec.{0} (fun (x3 : @ShiChan) => (@Eq.{((0) + 1)} (∀ (x4 : @ShiScene), @Bool) (@shi_scene_override x0 x3 x2 x3) x2)) (@Eq.refl.{((0) + 1)} (∀ (x3 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.dawn x2 @ShiChan.dawn)) (@Eq.refl.{((0) + 1)} (∀ (x3 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.rooster x2 @ShiChan.rooster)) (@Eq.refl.{((0) + 1)} (∀ (x3 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.day x2 @ShiChan.day)) x1))))
+
+theorem shi_scene_override_ne : (∀ (x0 : (∀ (x0 : @ShiChan), (∀ (x1 : @ShiScene), @Bool))), (∀ (x1 : @ShiChan), (∀ (x2 : (∀ (x2 : @ShiScene), @Bool)), (∀ (x3 : @ShiChan), (∀ (x4 : (@Not (@Eq.{((0) + 1)} @ShiChan x3 x1))), (@Eq.{((0) + 1)} (∀ (x5 : @ShiScene), @Bool) (@shi_scene_override x0 x1 x2 x3) (x0 x3))))))) :=
+  (fun (x0 : (∀ (x0 : @ShiChan), (∀ (x1 : @ShiScene), @Bool))) => (fun (x1 : @ShiChan) => (fun (x2 : (∀ (x2 : @ShiScene), @Bool)) => (fun (x3 : @ShiChan) => (@ShiChan.rec.{0} (fun (x4 : @ShiChan) => (∀ (x5 : (@Not (@Eq.{((0) + 1)} @ShiChan x3 x4))), (@Eq.{((0) + 1)} (∀ (x6 : @ShiScene), @Bool) (@shi_scene_override x0 x4 x2 x3) (x0 x3)))) (@ShiChan.rec.{0} (fun (x4 : @ShiChan) => (∀ (x5 : (@Not (@Eq.{((0) + 1)} @ShiChan x4 @ShiChan.dawn))), (@Eq.{((0) + 1)} (∀ (x6 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.dawn x2 x4) (x0 x4)))) (fun (x4 : (@Not (@Eq.{((0) + 1)} @ShiChan @ShiChan.dawn @ShiChan.dawn))) => (@false_elim_prop (@Eq.{((0) + 1)} (∀ (x5 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.dawn x2 @ShiChan.dawn) (x0 @ShiChan.dawn)) (x4 (@Eq.refl.{((0) + 1)} @ShiChan @ShiChan.dawn)))) (fun (x4 : (@Not (@Eq.{((0) + 1)} @ShiChan @ShiChan.rooster @ShiChan.dawn))) => (@Eq.refl.{((0) + 1)} (∀ (x5 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.dawn x2 @ShiChan.rooster))) (fun (x4 : (@Not (@Eq.{((0) + 1)} @ShiChan @ShiChan.day @ShiChan.dawn))) => (@Eq.refl.{((0) + 1)} (∀ (x5 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.dawn x2 @ShiChan.day))) x3) (@ShiChan.rec.{0} (fun (x4 : @ShiChan) => (∀ (x5 : (@Not (@Eq.{((0) + 1)} @ShiChan x4 @ShiChan.rooster))), (@Eq.{((0) + 1)} (∀ (x6 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.rooster x2 x4) (x0 x4)))) (fun (x4 : (@Not (@Eq.{((0) + 1)} @ShiChan @ShiChan.dawn @ShiChan.rooster))) => (@Eq.refl.{((0) + 1)} (∀ (x5 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.rooster x2 @ShiChan.dawn))) (fun (x4 : (@Not (@Eq.{((0) + 1)} @ShiChan @ShiChan.rooster @ShiChan.rooster))) => (@false_elim_prop (@Eq.{((0) + 1)} (∀ (x5 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.rooster x2 @ShiChan.rooster) (x0 @ShiChan.rooster)) (x4 (@Eq.refl.{((0) + 1)} @ShiChan @ShiChan.rooster)))) (fun (x4 : (@Not (@Eq.{((0) + 1)} @ShiChan @ShiChan.day @ShiChan.rooster))) => (@Eq.refl.{((0) + 1)} (∀ (x5 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.rooster x2 @ShiChan.day))) x3) (@ShiChan.rec.{0} (fun (x4 : @ShiChan) => (∀ (x5 : (@Not (@Eq.{((0) + 1)} @ShiChan x4 @ShiChan.day))), (@Eq.{((0) + 1)} (∀ (x6 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.day x2 x4) (x0 x4)))) (fun (x4 : (@Not (@Eq.{((0) + 1)} @ShiChan @ShiChan.dawn @ShiChan.day))) => (@Eq.refl.{((0) + 1)} (∀ (x5 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.day x2 @ShiChan.dawn))) (fun (x4 : (@Not (@Eq.{((0) + 1)} @ShiChan @ShiChan.rooster @ShiChan.day))) => (@Eq.refl.{((0) + 1)} (∀ (x5 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.day x2 @ShiChan.rooster))) (fun (x4 : (@Not (@Eq.{((0) + 1)} @ShiChan @ShiChan.day @ShiChan.day))) => (@false_elim_prop (@Eq.{((0) + 1)} (∀ (x5 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.day x2 @ShiChan.day) (x0 @ShiChan.day)) (x4 (@Eq.refl.{((0) + 1)} @ShiChan @ShiChan.day)))) x3) x1)))))
+
+def shi_follow_dawn : (∀ (x0 : @ShiChan), (∀ (x1 : @ShiScene), @Bool)) :=
+  (fun (x0 : @ShiChan) => (fun (x1 : @ShiScene) => (@shi_scene_read @ShiChan.dawn x1)))
+
+def shi_dawn_system : (@ShiSystem.{0, 0, 0, 0} @ShiScene @ShiChan (fun (x0 : @ShiChan) => @Bool) (∀ (x0 : @ShiScene), @Bool)) :=
+  (@ShiSystem.mk.{0, 0, 0, 0} @ShiScene @ShiChan (fun (x0 : @ShiChan) => @Bool) (∀ (x0 : @ShiScene), @Bool) @shi_scene_read @shi_follow_dawn (fun (x0 : (∀ (x0 : @ShiChan), (∀ (x1 : @ShiScene), @Bool))) => (fun (x1 : @ShiScene) => (@ShiScene.mk (x0 @ShiChan.dawn x1) (x0 @ShiChan.rooster x1) (x0 @ShiChan.day x1)))) @shi_scene_override @shi_scene_override_eq @shi_scene_override_ne)
+
+def shi_crow : (∀ (x0 : @ShiScene), @Bool) :=
+  (fun (x0 : @ShiScene) => @Bool.true)
+
+theorem shi_crowing_same_step : (∀ (x0 : @ShiScene), (@Eq.{((0) + 1)} @Bool (@shi_scene_read @ShiChan.day (@shi_do.{0, 0, 0, 0} @ShiScene @ShiChan (fun (x1 : @ShiChan) => @Bool) (∀ (x1 : @ShiScene), @Bool) @shi_dawn_system @shi_follow_dawn @ShiChan.rooster @shi_crow x0)) (@shi_scene_read @ShiChan.day (@shi_let.{0, 0, 0, 0} @ShiScene @ShiChan (fun (x1 : @ShiChan) => @Bool) (∀ (x1 : @ShiScene), @Bool) @shi_dawn_system @shi_follow_dawn x0)))) :=
+  (fun (x0 : @ShiScene) => (@Eq.refl.{((0) + 1)} @Bool (@shi_scene_read @ShiChan.day (@shi_do.{0, 0, 0, 0} @ShiScene @ShiChan (fun (x1 : @ShiChan) => @Bool) (∀ (x1 : @ShiScene), @Bool) @shi_dawn_system @shi_follow_dawn @ShiChan.rooster @shi_crow x0))))
+
+end
+end DaoliKernelV2Export
+
+end WenCone.shi_crowing_same_step
+
+namespace WenCone.shi_shining_same_step
+set_option autoImplicit false
+set_option genInjectivity false
+set_option linter.unusedVariables false
+
+namespace DaoliKernelV2Export
+noncomputable section
+
+inductive False : (Sort 0) where
+
+def Not : (∀ (x0 : (Sort 0)), (Sort 0)) :=
+  (fun (x0 : (Sort 0)) => (∀ (x1 : x0), @False))
+
+def false_elim.{u0} : (∀ (x0 : (Sort u0)), (∀ (x1 : @False), x0)) :=
+  (fun (x0 : (Sort u0)) => (fun (x1 : @False) => (@False.rec.{u0} (fun (x2 : @False) => x0) x1)))
+
+theorem false_elim_prop : (∀ (x0 : (Sort 0)), (∀ (x1 : @False), x0)) :=
+  (fun (x0 : (Sort 0)) => (fun (x1 : @False) => (@false_elim.{0} x0 x1)))
+
+inductive Eq.{u0} : (∀ (x0 : (Sort u0)), (∀ (x1 : x0), (∀ (x2 : x0), (Sort 0)))) where
+  | refl : (∀ (x0 : (Sort u0)), (∀ (x1 : x0), (@Eq x0 x1 x1)))
+
+inductive Bool : (Sort ((0) + 1)) where
+  | true : @Bool
+  | false : @Bool
+
+inductive ShiSystem.{u0, u1, u2, u3} : (∀ (x0 : (Sort ((u0) + 1))), (∀ (x1 : (Sort ((u1) + 1))), (∀ (x2 : (∀ (x2 : x1), (Sort ((u2) + 1)))), (∀ (x3 : (Sort ((u3) + 1))), (Sort (((max u0 (max u1 (max u2 u3)))) + 1)))))) where
+  | mk : (∀ (x0 : (Sort ((u0) + 1))), (∀ (x1 : (Sort ((u1) + 1))), (∀ (x2 : (∀ (x2 : x1), (Sort ((u2) + 1)))), (∀ (x3 : (Sort ((u3) + 1))), (∀ (x4 : (∀ (x4 : x1), (∀ (x5 : x0), (x2 x4)))), (∀ (x5 : (∀ (x5 : x1), x3)), (∀ (x6 : (∀ (x6 : (∀ (x6 : x1), x3)), (∀ (x7 : x0), x0))), (∀ (x7 : (∀ (x7 : (∀ (x7 : x1), x3)), (∀ (x8 : x1), (∀ (x9 : x3), (∀ (x10 : x1), x3))))), (∀ (x8 : (∀ (x8 : (∀ (x8 : x1), x3)), (∀ (x9 : x1), (∀ (x10 : x3), (@Eq.{((u3) + 1)} x3 (x7 x8 x9 x10 x9) x10))))), (∀ (x9 : (∀ (x9 : (∀ (x9 : x1), x3)), (∀ (x10 : x1), (∀ (x11 : x3), (∀ (x12 : x1), (∀ (x13 : (@Not (@Eq.{((u1) + 1)} x1 x12 x10))), (@Eq.{((u3) + 1)} x3 (x7 x9 x10 x11 x12) (x9 x12)))))))), (@ShiSystem x0 x1 x2 x3)))))))))))
+
+def shi_step_of.{u0, u1, u2, u3} : (∀ (x0 : (Sort ((u0) + 1))), (∀ (x1 : (Sort ((u1) + 1))), (∀ (x2 : (∀ (x2 : x1), (Sort ((u2) + 1)))), (∀ (x3 : (Sort ((u3) + 1))), (∀ (x4 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)), (∀ (x5 : (∀ (x5 : x1), x3)), (∀ (x6 : x0), x0))))))) :=
+  (fun (x0 : (Sort ((u0) + 1))) => (fun (x1 : (Sort ((u1) + 1))) => (fun (x2 : (∀ (x2 : x1), (Sort ((u2) + 1)))) => (fun (x3 : (Sort ((u3) + 1))) => (fun (x4 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)) => (@ShiSystem.rec.{(max (max ((u1) + 1) ((u3) + 1)) ((u0) + 1)), u0, u1, u2, u3} x0 x1 x2 x3 (fun (x5 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)) => (∀ (x6 : (∀ (x6 : x1), x3)), (∀ (x7 : x0), x0))) (fun (x5 : (∀ (x5 : x1), (∀ (x6 : x0), (x2 x5)))) => (fun (x6 : (∀ (x6 : x1), x3)) => (fun (x7 : (∀ (x7 : (∀ (x7 : x1), x3)), (∀ (x8 : x0), x0))) => (fun (x8 : (∀ (x8 : (∀ (x8 : x1), x3)), (∀ (x9 : x1), (∀ (x10 : x3), (∀ (x11 : x1), x3))))) => (fun (x9 : (∀ (x9 : (∀ (x9 : x1), x3)), (∀ (x10 : x1), (∀ (x11 : x3), (@Eq.{((u3) + 1)} x3 (x8 x9 x10 x11 x10) x11))))) => (fun (x10 : (∀ (x10 : (∀ (x10 : x1), x3)), (∀ (x11 : x1), (∀ (x12 : x3), (∀ (x13 : x1), (∀ (x14 : (@Not (@Eq.{((u1) + 1)} x1 x13 x11))), (@Eq.{((u3) + 1)} x3 (x8 x10 x11 x12 x13) (x10 x13)))))))) => x7)))))) x4))))))
+
+def shi_override.{u0, u1, u2, u3} : (∀ (x0 : (Sort ((u0) + 1))), (∀ (x1 : (Sort ((u1) + 1))), (∀ (x2 : (∀ (x2 : x1), (Sort ((u2) + 1)))), (∀ (x3 : (Sort ((u3) + 1))), (∀ (x4 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)), (∀ (x5 : (∀ (x5 : x1), x3)), (∀ (x6 : x1), (∀ (x7 : x3), (∀ (x8 : x1), x3))))))))) :=
+  (fun (x0 : (Sort ((u0) + 1))) => (fun (x1 : (Sort ((u1) + 1))) => (fun (x2 : (∀ (x2 : x1), (Sort ((u2) + 1)))) => (fun (x3 : (Sort ((u3) + 1))) => (fun (x4 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)) => (@ShiSystem.rec.{(imax (max ((u1) + 1) ((u3) + 1)) (imax ((u1) + 1) (imax ((u3) + 1) (max ((u1) + 1) ((u3) + 1))))), u0, u1, u2, u3} x0 x1 x2 x3 (fun (x5 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)) => (∀ (x6 : (∀ (x6 : x1), x3)), (∀ (x7 : x1), (∀ (x8 : x3), (∀ (x9 : x1), x3))))) (fun (x5 : (∀ (x5 : x1), (∀ (x6 : x0), (x2 x5)))) => (fun (x6 : (∀ (x6 : x1), x3)) => (fun (x7 : (∀ (x7 : (∀ (x7 : x1), x3)), (∀ (x8 : x0), x0))) => (fun (x8 : (∀ (x8 : (∀ (x8 : x1), x3)), (∀ (x9 : x1), (∀ (x10 : x3), (∀ (x11 : x1), x3))))) => (fun (x9 : (∀ (x9 : (∀ (x9 : x1), x3)), (∀ (x10 : x1), (∀ (x11 : x3), (@Eq.{((u3) + 1)} x3 (x8 x9 x10 x11 x10) x11))))) => (fun (x10 : (∀ (x10 : (∀ (x10 : x1), x3)), (∀ (x11 : x1), (∀ (x12 : x3), (∀ (x13 : x1), (∀ (x14 : (@Not (@Eq.{((u1) + 1)} x1 x13 x11))), (@Eq.{((u3) + 1)} x3 (x8 x10 x11 x12 x13) (x10 x13)))))))) => x8)))))) x4))))))
+
+def shi_do.{u0, u1, u2, u3} : (∀ (x0 : (Sort ((u0) + 1))), (∀ (x1 : (Sort ((u1) + 1))), (∀ (x2 : (∀ (x2 : x1), (Sort ((u2) + 1)))), (∀ (x3 : (Sort ((u3) + 1))), (∀ (x4 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)), (∀ (x5 : (∀ (x5 : x1), x3)), (∀ (x6 : x1), (∀ (x7 : x3), (∀ (x8 : x0), x0))))))))) :=
+  (fun (x0 : (Sort ((u0) + 1))) => (fun (x1 : (Sort ((u1) + 1))) => (fun (x2 : (∀ (x2 : x1), (Sort ((u2) + 1)))) => (fun (x3 : (Sort ((u3) + 1))) => (fun (x4 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)) => (fun (x5 : (∀ (x5 : x1), x3)) => (fun (x6 : x1) => (fun (x7 : x3) => (fun (x8 : x0) => (@shi_step_of.{u0, u1, u2, u3} x0 x1 x2 x3 x4 (@shi_override.{u0, u1, u2, u3} x0 x1 x2 x3 x4 x5 x6 x7) x8))))))))))
+
+def shi_let.{u0, u1, u2, u3} : (∀ (x0 : (Sort ((u0) + 1))), (∀ (x1 : (Sort ((u1) + 1))), (∀ (x2 : (∀ (x2 : x1), (Sort ((u2) + 1)))), (∀ (x3 : (Sort ((u3) + 1))), (∀ (x4 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)), (∀ (x5 : (∀ (x5 : x1), x3)), (∀ (x6 : x0), x0))))))) :=
+  (fun (x0 : (Sort ((u0) + 1))) => (fun (x1 : (Sort ((u1) + 1))) => (fun (x2 : (∀ (x2 : x1), (Sort ((u2) + 1)))) => (fun (x3 : (Sort ((u3) + 1))) => (fun (x4 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)) => (fun (x5 : (∀ (x5 : x1), x3)) => (fun (x6 : x0) => (@shi_step_of.{u0, u1, u2, u3} x0 x1 x2 x3 x4 x5 x6))))))))
+
+inductive ShiChan : (Sort ((0) + 1)) where
+  | dawn : @ShiChan
+  | rooster : @ShiChan
+  | day : @ShiChan
+
+inductive ShiScene : (Sort ((0) + 1)) where
+  | mk : (∀ (x0 : @Bool), (∀ (x1 : @Bool), (∀ (x2 : @Bool), @ShiScene)))
+
+def shi_scene_read : (∀ (x0 : @ShiChan), (∀ (x1 : @ShiScene), @Bool)) :=
+  (fun (x0 : @ShiChan) => (fun (x1 : @ShiScene) => (@ShiScene.rec.{((0) + 1)} (fun (x2 : @ShiScene) => @Bool) (fun (x2 : @Bool) => (fun (x3 : @Bool) => (fun (x4 : @Bool) => (@ShiChan.rec.{((0) + 1)} (fun (x5 : @ShiChan) => @Bool) x2 x3 x4 x0)))) x1)))
+
+def shi_scene_override : (∀ (x0 : (∀ (x0 : @ShiChan), (∀ (x1 : @ShiScene), @Bool))), (∀ (x1 : @ShiChan), (∀ (x2 : (∀ (x2 : @ShiScene), @Bool)), (∀ (x3 : @ShiChan), (∀ (x4 : @ShiScene), @Bool))))) :=
+  (fun (x0 : (∀ (x0 : @ShiChan), (∀ (x1 : @ShiScene), @Bool))) => (fun (x1 : @ShiChan) => (fun (x2 : (∀ (x2 : @ShiScene), @Bool)) => (fun (x3 : @ShiChan) => (@ShiChan.rec.{((0) + 1)} (fun (x4 : @ShiChan) => (∀ (x5 : @ShiScene), @Bool)) (@ShiChan.rec.{((0) + 1)} (fun (x4 : @ShiChan) => (∀ (x5 : @ShiScene), @Bool)) x2 (x0 @ShiChan.rooster) (x0 @ShiChan.day) x3) (@ShiChan.rec.{((0) + 1)} (fun (x4 : @ShiChan) => (∀ (x5 : @ShiScene), @Bool)) (x0 @ShiChan.dawn) x2 (x0 @ShiChan.day) x3) (@ShiChan.rec.{((0) + 1)} (fun (x4 : @ShiChan) => (∀ (x5 : @ShiScene), @Bool)) (x0 @ShiChan.dawn) (x0 @ShiChan.rooster) x2 x3) x1)))))
+
+theorem shi_scene_override_eq : (∀ (x0 : (∀ (x0 : @ShiChan), (∀ (x1 : @ShiScene), @Bool))), (∀ (x1 : @ShiChan), (∀ (x2 : (∀ (x2 : @ShiScene), @Bool)), (@Eq.{((0) + 1)} (∀ (x3 : @ShiScene), @Bool) (@shi_scene_override x0 x1 x2 x1) x2)))) :=
+  (fun (x0 : (∀ (x0 : @ShiChan), (∀ (x1 : @ShiScene), @Bool))) => (fun (x1 : @ShiChan) => (fun (x2 : (∀ (x2 : @ShiScene), @Bool)) => (@ShiChan.rec.{0} (fun (x3 : @ShiChan) => (@Eq.{((0) + 1)} (∀ (x4 : @ShiScene), @Bool) (@shi_scene_override x0 x3 x2 x3) x2)) (@Eq.refl.{((0) + 1)} (∀ (x3 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.dawn x2 @ShiChan.dawn)) (@Eq.refl.{((0) + 1)} (∀ (x3 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.rooster x2 @ShiChan.rooster)) (@Eq.refl.{((0) + 1)} (∀ (x3 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.day x2 @ShiChan.day)) x1))))
+
+theorem shi_scene_override_ne : (∀ (x0 : (∀ (x0 : @ShiChan), (∀ (x1 : @ShiScene), @Bool))), (∀ (x1 : @ShiChan), (∀ (x2 : (∀ (x2 : @ShiScene), @Bool)), (∀ (x3 : @ShiChan), (∀ (x4 : (@Not (@Eq.{((0) + 1)} @ShiChan x3 x1))), (@Eq.{((0) + 1)} (∀ (x5 : @ShiScene), @Bool) (@shi_scene_override x0 x1 x2 x3) (x0 x3))))))) :=
+  (fun (x0 : (∀ (x0 : @ShiChan), (∀ (x1 : @ShiScene), @Bool))) => (fun (x1 : @ShiChan) => (fun (x2 : (∀ (x2 : @ShiScene), @Bool)) => (fun (x3 : @ShiChan) => (@ShiChan.rec.{0} (fun (x4 : @ShiChan) => (∀ (x5 : (@Not (@Eq.{((0) + 1)} @ShiChan x3 x4))), (@Eq.{((0) + 1)} (∀ (x6 : @ShiScene), @Bool) (@shi_scene_override x0 x4 x2 x3) (x0 x3)))) (@ShiChan.rec.{0} (fun (x4 : @ShiChan) => (∀ (x5 : (@Not (@Eq.{((0) + 1)} @ShiChan x4 @ShiChan.dawn))), (@Eq.{((0) + 1)} (∀ (x6 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.dawn x2 x4) (x0 x4)))) (fun (x4 : (@Not (@Eq.{((0) + 1)} @ShiChan @ShiChan.dawn @ShiChan.dawn))) => (@false_elim_prop (@Eq.{((0) + 1)} (∀ (x5 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.dawn x2 @ShiChan.dawn) (x0 @ShiChan.dawn)) (x4 (@Eq.refl.{((0) + 1)} @ShiChan @ShiChan.dawn)))) (fun (x4 : (@Not (@Eq.{((0) + 1)} @ShiChan @ShiChan.rooster @ShiChan.dawn))) => (@Eq.refl.{((0) + 1)} (∀ (x5 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.dawn x2 @ShiChan.rooster))) (fun (x4 : (@Not (@Eq.{((0) + 1)} @ShiChan @ShiChan.day @ShiChan.dawn))) => (@Eq.refl.{((0) + 1)} (∀ (x5 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.dawn x2 @ShiChan.day))) x3) (@ShiChan.rec.{0} (fun (x4 : @ShiChan) => (∀ (x5 : (@Not (@Eq.{((0) + 1)} @ShiChan x4 @ShiChan.rooster))), (@Eq.{((0) + 1)} (∀ (x6 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.rooster x2 x4) (x0 x4)))) (fun (x4 : (@Not (@Eq.{((0) + 1)} @ShiChan @ShiChan.dawn @ShiChan.rooster))) => (@Eq.refl.{((0) + 1)} (∀ (x5 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.rooster x2 @ShiChan.dawn))) (fun (x4 : (@Not (@Eq.{((0) + 1)} @ShiChan @ShiChan.rooster @ShiChan.rooster))) => (@false_elim_prop (@Eq.{((0) + 1)} (∀ (x5 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.rooster x2 @ShiChan.rooster) (x0 @ShiChan.rooster)) (x4 (@Eq.refl.{((0) + 1)} @ShiChan @ShiChan.rooster)))) (fun (x4 : (@Not (@Eq.{((0) + 1)} @ShiChan @ShiChan.day @ShiChan.rooster))) => (@Eq.refl.{((0) + 1)} (∀ (x5 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.rooster x2 @ShiChan.day))) x3) (@ShiChan.rec.{0} (fun (x4 : @ShiChan) => (∀ (x5 : (@Not (@Eq.{((0) + 1)} @ShiChan x4 @ShiChan.day))), (@Eq.{((0) + 1)} (∀ (x6 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.day x2 x4) (x0 x4)))) (fun (x4 : (@Not (@Eq.{((0) + 1)} @ShiChan @ShiChan.dawn @ShiChan.day))) => (@Eq.refl.{((0) + 1)} (∀ (x5 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.day x2 @ShiChan.dawn))) (fun (x4 : (@Not (@Eq.{((0) + 1)} @ShiChan @ShiChan.rooster @ShiChan.day))) => (@Eq.refl.{((0) + 1)} (∀ (x5 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.day x2 @ShiChan.rooster))) (fun (x4 : (@Not (@Eq.{((0) + 1)} @ShiChan @ShiChan.day @ShiChan.day))) => (@false_elim_prop (@Eq.{((0) + 1)} (∀ (x5 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.day x2 @ShiChan.day) (x0 @ShiChan.day)) (x4 (@Eq.refl.{((0) + 1)} @ShiChan @ShiChan.day)))) x3) x1)))))
+
+def shi_follow_dawn : (∀ (x0 : @ShiChan), (∀ (x1 : @ShiScene), @Bool)) :=
+  (fun (x0 : @ShiChan) => (fun (x1 : @ShiScene) => (@shi_scene_read @ShiChan.dawn x1)))
+
+def shi_dawn_system : (@ShiSystem.{0, 0, 0, 0} @ShiScene @ShiChan (fun (x0 : @ShiChan) => @Bool) (∀ (x0 : @ShiScene), @Bool)) :=
+  (@ShiSystem.mk.{0, 0, 0, 0} @ShiScene @ShiChan (fun (x0 : @ShiChan) => @Bool) (∀ (x0 : @ShiScene), @Bool) @shi_scene_read @shi_follow_dawn (fun (x0 : (∀ (x0 : @ShiChan), (∀ (x1 : @ShiScene), @Bool))) => (fun (x1 : @ShiScene) => (@ShiScene.mk (x0 @ShiChan.dawn x1) (x0 @ShiChan.rooster x1) (x0 @ShiChan.day x1)))) @shi_scene_override @shi_scene_override_eq @shi_scene_override_ne)
+
+def shi_shine : (∀ (x0 : @ShiScene), @Bool) :=
+  (fun (x0 : @ShiScene) => @Bool.true)
+
+theorem shi_shining_same_step : (∀ (x0 : @ShiScene), (@Eq.{((0) + 1)} @Bool (@shi_scene_read @ShiChan.day (@shi_do.{0, 0, 0, 0} @ShiScene @ShiChan (fun (x1 : @ShiChan) => @Bool) (∀ (x1 : @ShiScene), @Bool) @shi_dawn_system @shi_follow_dawn @ShiChan.dawn @shi_shine x0)) (@shi_scene_read @ShiChan.day (@shi_let.{0, 0, 0, 0} @ShiScene @ShiChan (fun (x1 : @ShiChan) => @Bool) (∀ (x1 : @ShiScene), @Bool) @shi_dawn_system @shi_follow_dawn x0)))) :=
+  (fun (x0 : @ShiScene) => (@Eq.refl.{((0) + 1)} @Bool (@shi_scene_read @ShiChan.day (@shi_do.{0, 0, 0, 0} @ShiScene @ShiChan (fun (x1 : @ShiChan) => @Bool) (∀ (x1 : @ShiScene), @Bool) @shi_dawn_system @shi_follow_dawn @ShiChan.dawn @shi_shine x0))))
+
+end
+end DaoliKernelV2Export
+
+end WenCone.shi_shining_same_step
+
+namespace WenCone.shi_crowing_next_step
+set_option autoImplicit false
+set_option genInjectivity false
+set_option linter.unusedVariables false
+
+namespace DaoliKernelV2Export
+noncomputable section
+
+inductive False : (Sort 0) where
+
+def Not : (∀ (x0 : (Sort 0)), (Sort 0)) :=
+  (fun (x0 : (Sort 0)) => (∀ (x1 : x0), @False))
+
+def false_elim.{u0} : (∀ (x0 : (Sort u0)), (∀ (x1 : @False), x0)) :=
+  (fun (x0 : (Sort u0)) => (fun (x1 : @False) => (@False.rec.{u0} (fun (x2 : @False) => x0) x1)))
+
+theorem false_elim_prop : (∀ (x0 : (Sort 0)), (∀ (x1 : @False), x0)) :=
+  (fun (x0 : (Sort 0)) => (fun (x1 : @False) => (@false_elim.{0} x0 x1)))
+
+inductive Eq.{u0} : (∀ (x0 : (Sort u0)), (∀ (x1 : x0), (∀ (x2 : x0), (Sort 0)))) where
+  | refl : (∀ (x0 : (Sort u0)), (∀ (x1 : x0), (@Eq x0 x1 x1)))
+
+inductive Bool : (Sort ((0) + 1)) where
+  | true : @Bool
+  | false : @Bool
+
+inductive ShiSystem.{u0, u1, u2, u3} : (∀ (x0 : (Sort ((u0) + 1))), (∀ (x1 : (Sort ((u1) + 1))), (∀ (x2 : (∀ (x2 : x1), (Sort ((u2) + 1)))), (∀ (x3 : (Sort ((u3) + 1))), (Sort (((max u0 (max u1 (max u2 u3)))) + 1)))))) where
+  | mk : (∀ (x0 : (Sort ((u0) + 1))), (∀ (x1 : (Sort ((u1) + 1))), (∀ (x2 : (∀ (x2 : x1), (Sort ((u2) + 1)))), (∀ (x3 : (Sort ((u3) + 1))), (∀ (x4 : (∀ (x4 : x1), (∀ (x5 : x0), (x2 x4)))), (∀ (x5 : (∀ (x5 : x1), x3)), (∀ (x6 : (∀ (x6 : (∀ (x6 : x1), x3)), (∀ (x7 : x0), x0))), (∀ (x7 : (∀ (x7 : (∀ (x7 : x1), x3)), (∀ (x8 : x1), (∀ (x9 : x3), (∀ (x10 : x1), x3))))), (∀ (x8 : (∀ (x8 : (∀ (x8 : x1), x3)), (∀ (x9 : x1), (∀ (x10 : x3), (@Eq.{((u3) + 1)} x3 (x7 x8 x9 x10 x9) x10))))), (∀ (x9 : (∀ (x9 : (∀ (x9 : x1), x3)), (∀ (x10 : x1), (∀ (x11 : x3), (∀ (x12 : x1), (∀ (x13 : (@Not (@Eq.{((u1) + 1)} x1 x12 x10))), (@Eq.{((u3) + 1)} x3 (x7 x9 x10 x11 x12) (x9 x12)))))))), (@ShiSystem x0 x1 x2 x3)))))))))))
+
+def shi_step_of.{u0, u1, u2, u3} : (∀ (x0 : (Sort ((u0) + 1))), (∀ (x1 : (Sort ((u1) + 1))), (∀ (x2 : (∀ (x2 : x1), (Sort ((u2) + 1)))), (∀ (x3 : (Sort ((u3) + 1))), (∀ (x4 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)), (∀ (x5 : (∀ (x5 : x1), x3)), (∀ (x6 : x0), x0))))))) :=
+  (fun (x0 : (Sort ((u0) + 1))) => (fun (x1 : (Sort ((u1) + 1))) => (fun (x2 : (∀ (x2 : x1), (Sort ((u2) + 1)))) => (fun (x3 : (Sort ((u3) + 1))) => (fun (x4 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)) => (@ShiSystem.rec.{(max (max ((u1) + 1) ((u3) + 1)) ((u0) + 1)), u0, u1, u2, u3} x0 x1 x2 x3 (fun (x5 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)) => (∀ (x6 : (∀ (x6 : x1), x3)), (∀ (x7 : x0), x0))) (fun (x5 : (∀ (x5 : x1), (∀ (x6 : x0), (x2 x5)))) => (fun (x6 : (∀ (x6 : x1), x3)) => (fun (x7 : (∀ (x7 : (∀ (x7 : x1), x3)), (∀ (x8 : x0), x0))) => (fun (x8 : (∀ (x8 : (∀ (x8 : x1), x3)), (∀ (x9 : x1), (∀ (x10 : x3), (∀ (x11 : x1), x3))))) => (fun (x9 : (∀ (x9 : (∀ (x9 : x1), x3)), (∀ (x10 : x1), (∀ (x11 : x3), (@Eq.{((u3) + 1)} x3 (x8 x9 x10 x11 x10) x11))))) => (fun (x10 : (∀ (x10 : (∀ (x10 : x1), x3)), (∀ (x11 : x1), (∀ (x12 : x3), (∀ (x13 : x1), (∀ (x14 : (@Not (@Eq.{((u1) + 1)} x1 x13 x11))), (@Eq.{((u3) + 1)} x3 (x8 x10 x11 x12 x13) (x10 x13)))))))) => x7)))))) x4))))))
+
+def shi_override.{u0, u1, u2, u3} : (∀ (x0 : (Sort ((u0) + 1))), (∀ (x1 : (Sort ((u1) + 1))), (∀ (x2 : (∀ (x2 : x1), (Sort ((u2) + 1)))), (∀ (x3 : (Sort ((u3) + 1))), (∀ (x4 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)), (∀ (x5 : (∀ (x5 : x1), x3)), (∀ (x6 : x1), (∀ (x7 : x3), (∀ (x8 : x1), x3))))))))) :=
+  (fun (x0 : (Sort ((u0) + 1))) => (fun (x1 : (Sort ((u1) + 1))) => (fun (x2 : (∀ (x2 : x1), (Sort ((u2) + 1)))) => (fun (x3 : (Sort ((u3) + 1))) => (fun (x4 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)) => (@ShiSystem.rec.{(imax (max ((u1) + 1) ((u3) + 1)) (imax ((u1) + 1) (imax ((u3) + 1) (max ((u1) + 1) ((u3) + 1))))), u0, u1, u2, u3} x0 x1 x2 x3 (fun (x5 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)) => (∀ (x6 : (∀ (x6 : x1), x3)), (∀ (x7 : x1), (∀ (x8 : x3), (∀ (x9 : x1), x3))))) (fun (x5 : (∀ (x5 : x1), (∀ (x6 : x0), (x2 x5)))) => (fun (x6 : (∀ (x6 : x1), x3)) => (fun (x7 : (∀ (x7 : (∀ (x7 : x1), x3)), (∀ (x8 : x0), x0))) => (fun (x8 : (∀ (x8 : (∀ (x8 : x1), x3)), (∀ (x9 : x1), (∀ (x10 : x3), (∀ (x11 : x1), x3))))) => (fun (x9 : (∀ (x9 : (∀ (x9 : x1), x3)), (∀ (x10 : x1), (∀ (x11 : x3), (@Eq.{((u3) + 1)} x3 (x8 x9 x10 x11 x10) x11))))) => (fun (x10 : (∀ (x10 : (∀ (x10 : x1), x3)), (∀ (x11 : x1), (∀ (x12 : x3), (∀ (x13 : x1), (∀ (x14 : (@Not (@Eq.{((u1) + 1)} x1 x13 x11))), (@Eq.{((u3) + 1)} x3 (x8 x10 x11 x12 x13) (x10 x13)))))))) => x8)))))) x4))))))
+
+def shi_do.{u0, u1, u2, u3} : (∀ (x0 : (Sort ((u0) + 1))), (∀ (x1 : (Sort ((u1) + 1))), (∀ (x2 : (∀ (x2 : x1), (Sort ((u2) + 1)))), (∀ (x3 : (Sort ((u3) + 1))), (∀ (x4 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)), (∀ (x5 : (∀ (x5 : x1), x3)), (∀ (x6 : x1), (∀ (x7 : x3), (∀ (x8 : x0), x0))))))))) :=
+  (fun (x0 : (Sort ((u0) + 1))) => (fun (x1 : (Sort ((u1) + 1))) => (fun (x2 : (∀ (x2 : x1), (Sort ((u2) + 1)))) => (fun (x3 : (Sort ((u3) + 1))) => (fun (x4 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)) => (fun (x5 : (∀ (x5 : x1), x3)) => (fun (x6 : x1) => (fun (x7 : x3) => (fun (x8 : x0) => (@shi_step_of.{u0, u1, u2, u3} x0 x1 x2 x3 x4 (@shi_override.{u0, u1, u2, u3} x0 x1 x2 x3 x4 x5 x6 x7) x8))))))))))
+
+def shi_let.{u0, u1, u2, u3} : (∀ (x0 : (Sort ((u0) + 1))), (∀ (x1 : (Sort ((u1) + 1))), (∀ (x2 : (∀ (x2 : x1), (Sort ((u2) + 1)))), (∀ (x3 : (Sort ((u3) + 1))), (∀ (x4 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)), (∀ (x5 : (∀ (x5 : x1), x3)), (∀ (x6 : x0), x0))))))) :=
+  (fun (x0 : (Sort ((u0) + 1))) => (fun (x1 : (Sort ((u1) + 1))) => (fun (x2 : (∀ (x2 : x1), (Sort ((u2) + 1)))) => (fun (x3 : (Sort ((u3) + 1))) => (fun (x4 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)) => (fun (x5 : (∀ (x5 : x1), x3)) => (fun (x6 : x0) => (@shi_step_of.{u0, u1, u2, u3} x0 x1 x2 x3 x4 x5 x6))))))))
+
+inductive ShiChan : (Sort ((0) + 1)) where
+  | dawn : @ShiChan
+  | rooster : @ShiChan
+  | day : @ShiChan
+
+inductive ShiScene : (Sort ((0) + 1)) where
+  | mk : (∀ (x0 : @Bool), (∀ (x1 : @Bool), (∀ (x2 : @Bool), @ShiScene)))
+
+def shi_scene_read : (∀ (x0 : @ShiChan), (∀ (x1 : @ShiScene), @Bool)) :=
+  (fun (x0 : @ShiChan) => (fun (x1 : @ShiScene) => (@ShiScene.rec.{((0) + 1)} (fun (x2 : @ShiScene) => @Bool) (fun (x2 : @Bool) => (fun (x3 : @Bool) => (fun (x4 : @Bool) => (@ShiChan.rec.{((0) + 1)} (fun (x5 : @ShiChan) => @Bool) x2 x3 x4 x0)))) x1)))
+
+def shi_scene_override : (∀ (x0 : (∀ (x0 : @ShiChan), (∀ (x1 : @ShiScene), @Bool))), (∀ (x1 : @ShiChan), (∀ (x2 : (∀ (x2 : @ShiScene), @Bool)), (∀ (x3 : @ShiChan), (∀ (x4 : @ShiScene), @Bool))))) :=
+  (fun (x0 : (∀ (x0 : @ShiChan), (∀ (x1 : @ShiScene), @Bool))) => (fun (x1 : @ShiChan) => (fun (x2 : (∀ (x2 : @ShiScene), @Bool)) => (fun (x3 : @ShiChan) => (@ShiChan.rec.{((0) + 1)} (fun (x4 : @ShiChan) => (∀ (x5 : @ShiScene), @Bool)) (@ShiChan.rec.{((0) + 1)} (fun (x4 : @ShiChan) => (∀ (x5 : @ShiScene), @Bool)) x2 (x0 @ShiChan.rooster) (x0 @ShiChan.day) x3) (@ShiChan.rec.{((0) + 1)} (fun (x4 : @ShiChan) => (∀ (x5 : @ShiScene), @Bool)) (x0 @ShiChan.dawn) x2 (x0 @ShiChan.day) x3) (@ShiChan.rec.{((0) + 1)} (fun (x4 : @ShiChan) => (∀ (x5 : @ShiScene), @Bool)) (x0 @ShiChan.dawn) (x0 @ShiChan.rooster) x2 x3) x1)))))
+
+theorem shi_scene_override_eq : (∀ (x0 : (∀ (x0 : @ShiChan), (∀ (x1 : @ShiScene), @Bool))), (∀ (x1 : @ShiChan), (∀ (x2 : (∀ (x2 : @ShiScene), @Bool)), (@Eq.{((0) + 1)} (∀ (x3 : @ShiScene), @Bool) (@shi_scene_override x0 x1 x2 x1) x2)))) :=
+  (fun (x0 : (∀ (x0 : @ShiChan), (∀ (x1 : @ShiScene), @Bool))) => (fun (x1 : @ShiChan) => (fun (x2 : (∀ (x2 : @ShiScene), @Bool)) => (@ShiChan.rec.{0} (fun (x3 : @ShiChan) => (@Eq.{((0) + 1)} (∀ (x4 : @ShiScene), @Bool) (@shi_scene_override x0 x3 x2 x3) x2)) (@Eq.refl.{((0) + 1)} (∀ (x3 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.dawn x2 @ShiChan.dawn)) (@Eq.refl.{((0) + 1)} (∀ (x3 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.rooster x2 @ShiChan.rooster)) (@Eq.refl.{((0) + 1)} (∀ (x3 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.day x2 @ShiChan.day)) x1))))
+
+theorem shi_scene_override_ne : (∀ (x0 : (∀ (x0 : @ShiChan), (∀ (x1 : @ShiScene), @Bool))), (∀ (x1 : @ShiChan), (∀ (x2 : (∀ (x2 : @ShiScene), @Bool)), (∀ (x3 : @ShiChan), (∀ (x4 : (@Not (@Eq.{((0) + 1)} @ShiChan x3 x1))), (@Eq.{((0) + 1)} (∀ (x5 : @ShiScene), @Bool) (@shi_scene_override x0 x1 x2 x3) (x0 x3))))))) :=
+  (fun (x0 : (∀ (x0 : @ShiChan), (∀ (x1 : @ShiScene), @Bool))) => (fun (x1 : @ShiChan) => (fun (x2 : (∀ (x2 : @ShiScene), @Bool)) => (fun (x3 : @ShiChan) => (@ShiChan.rec.{0} (fun (x4 : @ShiChan) => (∀ (x5 : (@Not (@Eq.{((0) + 1)} @ShiChan x3 x4))), (@Eq.{((0) + 1)} (∀ (x6 : @ShiScene), @Bool) (@shi_scene_override x0 x4 x2 x3) (x0 x3)))) (@ShiChan.rec.{0} (fun (x4 : @ShiChan) => (∀ (x5 : (@Not (@Eq.{((0) + 1)} @ShiChan x4 @ShiChan.dawn))), (@Eq.{((0) + 1)} (∀ (x6 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.dawn x2 x4) (x0 x4)))) (fun (x4 : (@Not (@Eq.{((0) + 1)} @ShiChan @ShiChan.dawn @ShiChan.dawn))) => (@false_elim_prop (@Eq.{((0) + 1)} (∀ (x5 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.dawn x2 @ShiChan.dawn) (x0 @ShiChan.dawn)) (x4 (@Eq.refl.{((0) + 1)} @ShiChan @ShiChan.dawn)))) (fun (x4 : (@Not (@Eq.{((0) + 1)} @ShiChan @ShiChan.rooster @ShiChan.dawn))) => (@Eq.refl.{((0) + 1)} (∀ (x5 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.dawn x2 @ShiChan.rooster))) (fun (x4 : (@Not (@Eq.{((0) + 1)} @ShiChan @ShiChan.day @ShiChan.dawn))) => (@Eq.refl.{((0) + 1)} (∀ (x5 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.dawn x2 @ShiChan.day))) x3) (@ShiChan.rec.{0} (fun (x4 : @ShiChan) => (∀ (x5 : (@Not (@Eq.{((0) + 1)} @ShiChan x4 @ShiChan.rooster))), (@Eq.{((0) + 1)} (∀ (x6 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.rooster x2 x4) (x0 x4)))) (fun (x4 : (@Not (@Eq.{((0) + 1)} @ShiChan @ShiChan.dawn @ShiChan.rooster))) => (@Eq.refl.{((0) + 1)} (∀ (x5 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.rooster x2 @ShiChan.dawn))) (fun (x4 : (@Not (@Eq.{((0) + 1)} @ShiChan @ShiChan.rooster @ShiChan.rooster))) => (@false_elim_prop (@Eq.{((0) + 1)} (∀ (x5 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.rooster x2 @ShiChan.rooster) (x0 @ShiChan.rooster)) (x4 (@Eq.refl.{((0) + 1)} @ShiChan @ShiChan.rooster)))) (fun (x4 : (@Not (@Eq.{((0) + 1)} @ShiChan @ShiChan.day @ShiChan.rooster))) => (@Eq.refl.{((0) + 1)} (∀ (x5 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.rooster x2 @ShiChan.day))) x3) (@ShiChan.rec.{0} (fun (x4 : @ShiChan) => (∀ (x5 : (@Not (@Eq.{((0) + 1)} @ShiChan x4 @ShiChan.day))), (@Eq.{((0) + 1)} (∀ (x6 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.day x2 x4) (x0 x4)))) (fun (x4 : (@Not (@Eq.{((0) + 1)} @ShiChan @ShiChan.dawn @ShiChan.day))) => (@Eq.refl.{((0) + 1)} (∀ (x5 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.day x2 @ShiChan.dawn))) (fun (x4 : (@Not (@Eq.{((0) + 1)} @ShiChan @ShiChan.rooster @ShiChan.day))) => (@Eq.refl.{((0) + 1)} (∀ (x5 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.day x2 @ShiChan.rooster))) (fun (x4 : (@Not (@Eq.{((0) + 1)} @ShiChan @ShiChan.day @ShiChan.day))) => (@false_elim_prop (@Eq.{((0) + 1)} (∀ (x5 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.day x2 @ShiChan.day) (x0 @ShiChan.day)) (x4 (@Eq.refl.{((0) + 1)} @ShiChan @ShiChan.day)))) x3) x1)))))
+
+def shi_follow_dawn : (∀ (x0 : @ShiChan), (∀ (x1 : @ShiScene), @Bool)) :=
+  (fun (x0 : @ShiChan) => (fun (x1 : @ShiScene) => (@shi_scene_read @ShiChan.dawn x1)))
+
+def shi_dawn_system : (@ShiSystem.{0, 0, 0, 0} @ShiScene @ShiChan (fun (x0 : @ShiChan) => @Bool) (∀ (x0 : @ShiScene), @Bool)) :=
+  (@ShiSystem.mk.{0, 0, 0, 0} @ShiScene @ShiChan (fun (x0 : @ShiChan) => @Bool) (∀ (x0 : @ShiScene), @Bool) @shi_scene_read @shi_follow_dawn (fun (x0 : (∀ (x0 : @ShiChan), (∀ (x1 : @ShiScene), @Bool))) => (fun (x1 : @ShiScene) => (@ShiScene.mk (x0 @ShiChan.dawn x1) (x0 @ShiChan.rooster x1) (x0 @ShiChan.day x1)))) @shi_scene_override @shi_scene_override_eq @shi_scene_override_ne)
+
+def shi_crow : (∀ (x0 : @ShiScene), @Bool) :=
+  (fun (x0 : @ShiScene) => @Bool.true)
+
+theorem shi_crowing_next_step : (∀ (x0 : @ShiScene), (@Eq.{((0) + 1)} @Bool (@shi_scene_read @ShiChan.day (@shi_let.{0, 0, 0, 0} @ShiScene @ShiChan (fun (x1 : @ShiChan) => @Bool) (∀ (x1 : @ShiScene), @Bool) @shi_dawn_system @shi_follow_dawn (@shi_do.{0, 0, 0, 0} @ShiScene @ShiChan (fun (x1 : @ShiChan) => @Bool) (∀ (x1 : @ShiScene), @Bool) @shi_dawn_system @shi_follow_dawn @ShiChan.rooster @shi_crow x0))) (@shi_scene_read @ShiChan.day (@shi_let.{0, 0, 0, 0} @ShiScene @ShiChan (fun (x1 : @ShiChan) => @Bool) (∀ (x1 : @ShiScene), @Bool) @shi_dawn_system @shi_follow_dawn (@shi_let.{0, 0, 0, 0} @ShiScene @ShiChan (fun (x1 : @ShiChan) => @Bool) (∀ (x1 : @ShiScene), @Bool) @shi_dawn_system @shi_follow_dawn x0))))) :=
+  (fun (x0 : @ShiScene) => (@Eq.refl.{((0) + 1)} @Bool (@shi_scene_read @ShiChan.day (@shi_let.{0, 0, 0, 0} @ShiScene @ShiChan (fun (x1 : @ShiChan) => @Bool) (∀ (x1 : @ShiScene), @Bool) @shi_dawn_system @shi_follow_dawn (@shi_do.{0, 0, 0, 0} @ShiScene @ShiChan (fun (x1 : @ShiChan) => @Bool) (∀ (x1 : @ShiScene), @Bool) @shi_dawn_system @shi_follow_dawn @ShiChan.rooster @shi_crow x0)))))
+
+end
+end DaoliKernelV2Export
+
+end WenCone.shi_crowing_next_step
+
+namespace WenCone.shi_crowing_need_not_bring_day
+set_option autoImplicit false
+set_option genInjectivity false
+set_option linter.unusedVariables false
+
+namespace DaoliKernelV2Export
+noncomputable section
+
+inductive False : (Sort 0) where
+
+def Not : (∀ (x0 : (Sort 0)), (Sort 0)) :=
+  (fun (x0 : (Sort 0)) => (∀ (x1 : x0), @False))
+
+def false_elim.{u0} : (∀ (x0 : (Sort u0)), (∀ (x1 : @False), x0)) :=
+  (fun (x0 : (Sort u0)) => (fun (x1 : @False) => (@False.rec.{u0} (fun (x2 : @False) => x0) x1)))
+
+theorem false_elim_prop : (∀ (x0 : (Sort 0)), (∀ (x1 : @False), x0)) :=
+  (fun (x0 : (Sort 0)) => (fun (x1 : @False) => (@false_elim.{0} x0 x1)))
+
+inductive True : (Sort 0) where
+  | intro : @True
+
+inductive Eq.{u0} : (∀ (x0 : (Sort u0)), (∀ (x1 : x0), (∀ (x2 : x0), (Sort 0)))) where
+  | refl : (∀ (x0 : (Sort u0)), (∀ (x1 : x0), (@Eq x0 x1 x1)))
+
+theorem eq_subst.{u0} : (∀ (x0 : (Sort u0)), (∀ (x1 : (∀ (x1 : x0), (Sort 0))), (∀ (x2 : x0), (∀ (x3 : x0), (∀ (x4 : (@Eq.{u0} x0 x2 x3)), (∀ (x5 : (x1 x2)), (x1 x3))))))) :=
+  (fun (x0 : (Sort u0)) => (fun (x1 : (∀ (x1 : x0), (Sort 0))) => (fun (x2 : x0) => (fun (x3 : x0) => (fun (x4 : (@Eq.{u0} x0 x2 x3)) => (fun (x5 : (x1 x2)) => (@Eq.rec.{0, u0} x0 x2 (fun (x6 : x0) => (fun (x7 : (@Eq.{u0} x0 x2 x6)) => (x1 x6))) x5 x3 x4)))))))
+
+theorem eq_symm.{u0} : (∀ (x0 : (Sort u0)), (∀ (x1 : x0), (∀ (x2 : x0), (∀ (x3 : (@Eq.{u0} x0 x1 x2)), (@Eq.{u0} x0 x2 x1))))) :=
+  (fun (x0 : (Sort u0)) => (fun (x1 : x0) => (fun (x2 : x0) => (fun (x3 : (@Eq.{u0} x0 x1 x2)) => (@eq_subst.{u0} x0 (fun (x4 : x0) => (@Eq.{u0} x0 x4 x1)) x1 x2 x3 (@Eq.refl.{u0} x0 x1))))))
+
+inductive Bool : (Sort ((0) + 1)) where
+  | true : @Bool
+  | false : @Bool
+
+def bool_is_true : (∀ (x0 : @Bool), (Sort 0)) :=
+  (fun (x0 : @Bool) => (@Bool.rec.{((0) + 1)} (fun (x1 : @Bool) => (Sort 0)) @True @False x0))
+
+theorem true_ne_false : (@Not (@Eq.{((0) + 1)} @Bool @Bool.true @Bool.false)) :=
+  (fun (x0 : (@Eq.{((0) + 1)} @Bool @Bool.true @Bool.false)) => (@eq_subst.{((0) + 1)} @Bool @bool_is_true @Bool.true @Bool.false x0 @True.intro))
+
+inductive ShiSystem.{u0, u1, u2, u3} : (∀ (x0 : (Sort ((u0) + 1))), (∀ (x1 : (Sort ((u1) + 1))), (∀ (x2 : (∀ (x2 : x1), (Sort ((u2) + 1)))), (∀ (x3 : (Sort ((u3) + 1))), (Sort (((max u0 (max u1 (max u2 u3)))) + 1)))))) where
+  | mk : (∀ (x0 : (Sort ((u0) + 1))), (∀ (x1 : (Sort ((u1) + 1))), (∀ (x2 : (∀ (x2 : x1), (Sort ((u2) + 1)))), (∀ (x3 : (Sort ((u3) + 1))), (∀ (x4 : (∀ (x4 : x1), (∀ (x5 : x0), (x2 x4)))), (∀ (x5 : (∀ (x5 : x1), x3)), (∀ (x6 : (∀ (x6 : (∀ (x6 : x1), x3)), (∀ (x7 : x0), x0))), (∀ (x7 : (∀ (x7 : (∀ (x7 : x1), x3)), (∀ (x8 : x1), (∀ (x9 : x3), (∀ (x10 : x1), x3))))), (∀ (x8 : (∀ (x8 : (∀ (x8 : x1), x3)), (∀ (x9 : x1), (∀ (x10 : x3), (@Eq.{((u3) + 1)} x3 (x7 x8 x9 x10 x9) x10))))), (∀ (x9 : (∀ (x9 : (∀ (x9 : x1), x3)), (∀ (x10 : x1), (∀ (x11 : x3), (∀ (x12 : x1), (∀ (x13 : (@Not (@Eq.{((u1) + 1)} x1 x12 x10))), (@Eq.{((u3) + 1)} x3 (x7 x9 x10 x11 x12) (x9 x12)))))))), (@ShiSystem x0 x1 x2 x3)))))))))))
+
+def shi_step_of.{u0, u1, u2, u3} : (∀ (x0 : (Sort ((u0) + 1))), (∀ (x1 : (Sort ((u1) + 1))), (∀ (x2 : (∀ (x2 : x1), (Sort ((u2) + 1)))), (∀ (x3 : (Sort ((u3) + 1))), (∀ (x4 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)), (∀ (x5 : (∀ (x5 : x1), x3)), (∀ (x6 : x0), x0))))))) :=
+  (fun (x0 : (Sort ((u0) + 1))) => (fun (x1 : (Sort ((u1) + 1))) => (fun (x2 : (∀ (x2 : x1), (Sort ((u2) + 1)))) => (fun (x3 : (Sort ((u3) + 1))) => (fun (x4 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)) => (@ShiSystem.rec.{(max (max ((u1) + 1) ((u3) + 1)) ((u0) + 1)), u0, u1, u2, u3} x0 x1 x2 x3 (fun (x5 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)) => (∀ (x6 : (∀ (x6 : x1), x3)), (∀ (x7 : x0), x0))) (fun (x5 : (∀ (x5 : x1), (∀ (x6 : x0), (x2 x5)))) => (fun (x6 : (∀ (x6 : x1), x3)) => (fun (x7 : (∀ (x7 : (∀ (x7 : x1), x3)), (∀ (x8 : x0), x0))) => (fun (x8 : (∀ (x8 : (∀ (x8 : x1), x3)), (∀ (x9 : x1), (∀ (x10 : x3), (∀ (x11 : x1), x3))))) => (fun (x9 : (∀ (x9 : (∀ (x9 : x1), x3)), (∀ (x10 : x1), (∀ (x11 : x3), (@Eq.{((u3) + 1)} x3 (x8 x9 x10 x11 x10) x11))))) => (fun (x10 : (∀ (x10 : (∀ (x10 : x1), x3)), (∀ (x11 : x1), (∀ (x12 : x3), (∀ (x13 : x1), (∀ (x14 : (@Not (@Eq.{((u1) + 1)} x1 x13 x11))), (@Eq.{((u3) + 1)} x3 (x8 x10 x11 x12 x13) (x10 x13)))))))) => x7)))))) x4))))))
+
+def shi_override.{u0, u1, u2, u3} : (∀ (x0 : (Sort ((u0) + 1))), (∀ (x1 : (Sort ((u1) + 1))), (∀ (x2 : (∀ (x2 : x1), (Sort ((u2) + 1)))), (∀ (x3 : (Sort ((u3) + 1))), (∀ (x4 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)), (∀ (x5 : (∀ (x5 : x1), x3)), (∀ (x6 : x1), (∀ (x7 : x3), (∀ (x8 : x1), x3))))))))) :=
+  (fun (x0 : (Sort ((u0) + 1))) => (fun (x1 : (Sort ((u1) + 1))) => (fun (x2 : (∀ (x2 : x1), (Sort ((u2) + 1)))) => (fun (x3 : (Sort ((u3) + 1))) => (fun (x4 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)) => (@ShiSystem.rec.{(imax (max ((u1) + 1) ((u3) + 1)) (imax ((u1) + 1) (imax ((u3) + 1) (max ((u1) + 1) ((u3) + 1))))), u0, u1, u2, u3} x0 x1 x2 x3 (fun (x5 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)) => (∀ (x6 : (∀ (x6 : x1), x3)), (∀ (x7 : x1), (∀ (x8 : x3), (∀ (x9 : x1), x3))))) (fun (x5 : (∀ (x5 : x1), (∀ (x6 : x0), (x2 x5)))) => (fun (x6 : (∀ (x6 : x1), x3)) => (fun (x7 : (∀ (x7 : (∀ (x7 : x1), x3)), (∀ (x8 : x0), x0))) => (fun (x8 : (∀ (x8 : (∀ (x8 : x1), x3)), (∀ (x9 : x1), (∀ (x10 : x3), (∀ (x11 : x1), x3))))) => (fun (x9 : (∀ (x9 : (∀ (x9 : x1), x3)), (∀ (x10 : x1), (∀ (x11 : x3), (@Eq.{((u3) + 1)} x3 (x8 x9 x10 x11 x10) x11))))) => (fun (x10 : (∀ (x10 : (∀ (x10 : x1), x3)), (∀ (x11 : x1), (∀ (x12 : x3), (∀ (x13 : x1), (∀ (x14 : (@Not (@Eq.{((u1) + 1)} x1 x13 x11))), (@Eq.{((u3) + 1)} x3 (x8 x10 x11 x12 x13) (x10 x13)))))))) => x8)))))) x4))))))
+
+def shi_do.{u0, u1, u2, u3} : (∀ (x0 : (Sort ((u0) + 1))), (∀ (x1 : (Sort ((u1) + 1))), (∀ (x2 : (∀ (x2 : x1), (Sort ((u2) + 1)))), (∀ (x3 : (Sort ((u3) + 1))), (∀ (x4 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)), (∀ (x5 : (∀ (x5 : x1), x3)), (∀ (x6 : x1), (∀ (x7 : x3), (∀ (x8 : x0), x0))))))))) :=
+  (fun (x0 : (Sort ((u0) + 1))) => (fun (x1 : (Sort ((u1) + 1))) => (fun (x2 : (∀ (x2 : x1), (Sort ((u2) + 1)))) => (fun (x3 : (Sort ((u3) + 1))) => (fun (x4 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)) => (fun (x5 : (∀ (x5 : x1), x3)) => (fun (x6 : x1) => (fun (x7 : x3) => (fun (x8 : x0) => (@shi_step_of.{u0, u1, u2, u3} x0 x1 x2 x3 x4 (@shi_override.{u0, u1, u2, u3} x0 x1 x2 x3 x4 x5 x6 x7) x8))))))))))
+
+def shi_let.{u0, u1, u2, u3} : (∀ (x0 : (Sort ((u0) + 1))), (∀ (x1 : (Sort ((u1) + 1))), (∀ (x2 : (∀ (x2 : x1), (Sort ((u2) + 1)))), (∀ (x3 : (Sort ((u3) + 1))), (∀ (x4 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)), (∀ (x5 : (∀ (x5 : x1), x3)), (∀ (x6 : x0), x0))))))) :=
+  (fun (x0 : (Sort ((u0) + 1))) => (fun (x1 : (Sort ((u1) + 1))) => (fun (x2 : (∀ (x2 : x1), (Sort ((u2) + 1)))) => (fun (x3 : (Sort ((u3) + 1))) => (fun (x4 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)) => (fun (x5 : (∀ (x5 : x1), x3)) => (fun (x6 : x0) => (@shi_step_of.{u0, u1, u2, u3} x0 x1 x2 x3 x4 x5 x6))))))))
+
+inductive ShiChan : (Sort ((0) + 1)) where
+  | dawn : @ShiChan
+  | rooster : @ShiChan
+  | day : @ShiChan
+
+inductive ShiScene : (Sort ((0) + 1)) where
+  | mk : (∀ (x0 : @Bool), (∀ (x1 : @Bool), (∀ (x2 : @Bool), @ShiScene)))
+
+def shi_scene_read : (∀ (x0 : @ShiChan), (∀ (x1 : @ShiScene), @Bool)) :=
+  (fun (x0 : @ShiChan) => (fun (x1 : @ShiScene) => (@ShiScene.rec.{((0) + 1)} (fun (x2 : @ShiScene) => @Bool) (fun (x2 : @Bool) => (fun (x3 : @Bool) => (fun (x4 : @Bool) => (@ShiChan.rec.{((0) + 1)} (fun (x5 : @ShiChan) => @Bool) x2 x3 x4 x0)))) x1)))
+
+def shi_scene_override : (∀ (x0 : (∀ (x0 : @ShiChan), (∀ (x1 : @ShiScene), @Bool))), (∀ (x1 : @ShiChan), (∀ (x2 : (∀ (x2 : @ShiScene), @Bool)), (∀ (x3 : @ShiChan), (∀ (x4 : @ShiScene), @Bool))))) :=
+  (fun (x0 : (∀ (x0 : @ShiChan), (∀ (x1 : @ShiScene), @Bool))) => (fun (x1 : @ShiChan) => (fun (x2 : (∀ (x2 : @ShiScene), @Bool)) => (fun (x3 : @ShiChan) => (@ShiChan.rec.{((0) + 1)} (fun (x4 : @ShiChan) => (∀ (x5 : @ShiScene), @Bool)) (@ShiChan.rec.{((0) + 1)} (fun (x4 : @ShiChan) => (∀ (x5 : @ShiScene), @Bool)) x2 (x0 @ShiChan.rooster) (x0 @ShiChan.day) x3) (@ShiChan.rec.{((0) + 1)} (fun (x4 : @ShiChan) => (∀ (x5 : @ShiScene), @Bool)) (x0 @ShiChan.dawn) x2 (x0 @ShiChan.day) x3) (@ShiChan.rec.{((0) + 1)} (fun (x4 : @ShiChan) => (∀ (x5 : @ShiScene), @Bool)) (x0 @ShiChan.dawn) (x0 @ShiChan.rooster) x2 x3) x1)))))
+
+theorem shi_scene_override_eq : (∀ (x0 : (∀ (x0 : @ShiChan), (∀ (x1 : @ShiScene), @Bool))), (∀ (x1 : @ShiChan), (∀ (x2 : (∀ (x2 : @ShiScene), @Bool)), (@Eq.{((0) + 1)} (∀ (x3 : @ShiScene), @Bool) (@shi_scene_override x0 x1 x2 x1) x2)))) :=
+  (fun (x0 : (∀ (x0 : @ShiChan), (∀ (x1 : @ShiScene), @Bool))) => (fun (x1 : @ShiChan) => (fun (x2 : (∀ (x2 : @ShiScene), @Bool)) => (@ShiChan.rec.{0} (fun (x3 : @ShiChan) => (@Eq.{((0) + 1)} (∀ (x4 : @ShiScene), @Bool) (@shi_scene_override x0 x3 x2 x3) x2)) (@Eq.refl.{((0) + 1)} (∀ (x3 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.dawn x2 @ShiChan.dawn)) (@Eq.refl.{((0) + 1)} (∀ (x3 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.rooster x2 @ShiChan.rooster)) (@Eq.refl.{((0) + 1)} (∀ (x3 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.day x2 @ShiChan.day)) x1))))
+
+theorem shi_scene_override_ne : (∀ (x0 : (∀ (x0 : @ShiChan), (∀ (x1 : @ShiScene), @Bool))), (∀ (x1 : @ShiChan), (∀ (x2 : (∀ (x2 : @ShiScene), @Bool)), (∀ (x3 : @ShiChan), (∀ (x4 : (@Not (@Eq.{((0) + 1)} @ShiChan x3 x1))), (@Eq.{((0) + 1)} (∀ (x5 : @ShiScene), @Bool) (@shi_scene_override x0 x1 x2 x3) (x0 x3))))))) :=
+  (fun (x0 : (∀ (x0 : @ShiChan), (∀ (x1 : @ShiScene), @Bool))) => (fun (x1 : @ShiChan) => (fun (x2 : (∀ (x2 : @ShiScene), @Bool)) => (fun (x3 : @ShiChan) => (@ShiChan.rec.{0} (fun (x4 : @ShiChan) => (∀ (x5 : (@Not (@Eq.{((0) + 1)} @ShiChan x3 x4))), (@Eq.{((0) + 1)} (∀ (x6 : @ShiScene), @Bool) (@shi_scene_override x0 x4 x2 x3) (x0 x3)))) (@ShiChan.rec.{0} (fun (x4 : @ShiChan) => (∀ (x5 : (@Not (@Eq.{((0) + 1)} @ShiChan x4 @ShiChan.dawn))), (@Eq.{((0) + 1)} (∀ (x6 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.dawn x2 x4) (x0 x4)))) (fun (x4 : (@Not (@Eq.{((0) + 1)} @ShiChan @ShiChan.dawn @ShiChan.dawn))) => (@false_elim_prop (@Eq.{((0) + 1)} (∀ (x5 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.dawn x2 @ShiChan.dawn) (x0 @ShiChan.dawn)) (x4 (@Eq.refl.{((0) + 1)} @ShiChan @ShiChan.dawn)))) (fun (x4 : (@Not (@Eq.{((0) + 1)} @ShiChan @ShiChan.rooster @ShiChan.dawn))) => (@Eq.refl.{((0) + 1)} (∀ (x5 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.dawn x2 @ShiChan.rooster))) (fun (x4 : (@Not (@Eq.{((0) + 1)} @ShiChan @ShiChan.day @ShiChan.dawn))) => (@Eq.refl.{((0) + 1)} (∀ (x5 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.dawn x2 @ShiChan.day))) x3) (@ShiChan.rec.{0} (fun (x4 : @ShiChan) => (∀ (x5 : (@Not (@Eq.{((0) + 1)} @ShiChan x4 @ShiChan.rooster))), (@Eq.{((0) + 1)} (∀ (x6 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.rooster x2 x4) (x0 x4)))) (fun (x4 : (@Not (@Eq.{((0) + 1)} @ShiChan @ShiChan.dawn @ShiChan.rooster))) => (@Eq.refl.{((0) + 1)} (∀ (x5 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.rooster x2 @ShiChan.dawn))) (fun (x4 : (@Not (@Eq.{((0) + 1)} @ShiChan @ShiChan.rooster @ShiChan.rooster))) => (@false_elim_prop (@Eq.{((0) + 1)} (∀ (x5 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.rooster x2 @ShiChan.rooster) (x0 @ShiChan.rooster)) (x4 (@Eq.refl.{((0) + 1)} @ShiChan @ShiChan.rooster)))) (fun (x4 : (@Not (@Eq.{((0) + 1)} @ShiChan @ShiChan.day @ShiChan.rooster))) => (@Eq.refl.{((0) + 1)} (∀ (x5 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.rooster x2 @ShiChan.day))) x3) (@ShiChan.rec.{0} (fun (x4 : @ShiChan) => (∀ (x5 : (@Not (@Eq.{((0) + 1)} @ShiChan x4 @ShiChan.day))), (@Eq.{((0) + 1)} (∀ (x6 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.day x2 x4) (x0 x4)))) (fun (x4 : (@Not (@Eq.{((0) + 1)} @ShiChan @ShiChan.dawn @ShiChan.day))) => (@Eq.refl.{((0) + 1)} (∀ (x5 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.day x2 @ShiChan.dawn))) (fun (x4 : (@Not (@Eq.{((0) + 1)} @ShiChan @ShiChan.rooster @ShiChan.day))) => (@Eq.refl.{((0) + 1)} (∀ (x5 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.day x2 @ShiChan.rooster))) (fun (x4 : (@Not (@Eq.{((0) + 1)} @ShiChan @ShiChan.day @ShiChan.day))) => (@false_elim_prop (@Eq.{((0) + 1)} (∀ (x5 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.day x2 @ShiChan.day) (x0 @ShiChan.day)) (x4 (@Eq.refl.{((0) + 1)} @ShiChan @ShiChan.day)))) x3) x1)))))
+
+def shi_follow_dawn : (∀ (x0 : @ShiChan), (∀ (x1 : @ShiScene), @Bool)) :=
+  (fun (x0 : @ShiChan) => (fun (x1 : @ShiScene) => (@shi_scene_read @ShiChan.dawn x1)))
+
+def shi_dawn_system : (@ShiSystem.{0, 0, 0, 0} @ShiScene @ShiChan (fun (x0 : @ShiChan) => @Bool) (∀ (x0 : @ShiScene), @Bool)) :=
+  (@ShiSystem.mk.{0, 0, 0, 0} @ShiScene @ShiChan (fun (x0 : @ShiChan) => @Bool) (∀ (x0 : @ShiScene), @Bool) @shi_scene_read @shi_follow_dawn (fun (x0 : (∀ (x0 : @ShiChan), (∀ (x1 : @ShiScene), @Bool))) => (fun (x1 : @ShiScene) => (@ShiScene.mk (x0 @ShiChan.dawn x1) (x0 @ShiChan.rooster x1) (x0 @ShiChan.day x1)))) @shi_scene_override @shi_scene_override_eq @shi_scene_override_ne)
+
+def shi_crow : (∀ (x0 : @ShiScene), @Bool) :=
+  (fun (x0 : @ShiScene) => @Bool.true)
+
+theorem shi_crowing_need_not_bring_day : (@Not (∀ (x0 : @ShiScene), (@Eq.{((0) + 1)} @Bool (@shi_scene_read @ShiChan.day (@shi_let.{0, 0, 0, 0} @ShiScene @ShiChan (fun (x1 : @ShiChan) => @Bool) (∀ (x1 : @ShiScene), @Bool) @shi_dawn_system @shi_follow_dawn (@shi_do.{0, 0, 0, 0} @ShiScene @ShiChan (fun (x1 : @ShiChan) => @Bool) (∀ (x1 : @ShiScene), @Bool) @shi_dawn_system @shi_follow_dawn @ShiChan.rooster @shi_crow x0))) @Bool.true))) :=
+  (fun (x0 : (∀ (x0 : @ShiScene), (@Eq.{((0) + 1)} @Bool (@shi_scene_read @ShiChan.day (@shi_let.{0, 0, 0, 0} @ShiScene @ShiChan (fun (x1 : @ShiChan) => @Bool) (∀ (x1 : @ShiScene), @Bool) @shi_dawn_system @shi_follow_dawn (@shi_do.{0, 0, 0, 0} @ShiScene @ShiChan (fun (x1 : @ShiChan) => @Bool) (∀ (x1 : @ShiScene), @Bool) @shi_dawn_system @shi_follow_dawn @ShiChan.rooster @shi_crow x0))) @Bool.true))) => (@true_ne_false (@eq_symm.{((0) + 1)} @Bool @Bool.false @Bool.true (x0 (@ShiScene.mk @Bool.false @Bool.false @Bool.false)))))
+
+end
+end DaoliKernelV2Export
+
+end WenCone.shi_crowing_need_not_bring_day
+
+namespace WenCone.shi_shining_brings_day
+set_option autoImplicit false
+set_option genInjectivity false
+set_option linter.unusedVariables false
+
+namespace DaoliKernelV2Export
+noncomputable section
+
+inductive False : (Sort 0) where
+
+def Not : (∀ (x0 : (Sort 0)), (Sort 0)) :=
+  (fun (x0 : (Sort 0)) => (∀ (x1 : x0), @False))
+
+def false_elim.{u0} : (∀ (x0 : (Sort u0)), (∀ (x1 : @False), x0)) :=
+  (fun (x0 : (Sort u0)) => (fun (x1 : @False) => (@False.rec.{u0} (fun (x2 : @False) => x0) x1)))
+
+theorem false_elim_prop : (∀ (x0 : (Sort 0)), (∀ (x1 : @False), x0)) :=
+  (fun (x0 : (Sort 0)) => (fun (x1 : @False) => (@false_elim.{0} x0 x1)))
+
+inductive Eq.{u0} : (∀ (x0 : (Sort u0)), (∀ (x1 : x0), (∀ (x2 : x0), (Sort 0)))) where
+  | refl : (∀ (x0 : (Sort u0)), (∀ (x1 : x0), (@Eq x0 x1 x1)))
+
+inductive Bool : (Sort ((0) + 1)) where
+  | true : @Bool
+  | false : @Bool
+
+inductive ShiSystem.{u0, u1, u2, u3} : (∀ (x0 : (Sort ((u0) + 1))), (∀ (x1 : (Sort ((u1) + 1))), (∀ (x2 : (∀ (x2 : x1), (Sort ((u2) + 1)))), (∀ (x3 : (Sort ((u3) + 1))), (Sort (((max u0 (max u1 (max u2 u3)))) + 1)))))) where
+  | mk : (∀ (x0 : (Sort ((u0) + 1))), (∀ (x1 : (Sort ((u1) + 1))), (∀ (x2 : (∀ (x2 : x1), (Sort ((u2) + 1)))), (∀ (x3 : (Sort ((u3) + 1))), (∀ (x4 : (∀ (x4 : x1), (∀ (x5 : x0), (x2 x4)))), (∀ (x5 : (∀ (x5 : x1), x3)), (∀ (x6 : (∀ (x6 : (∀ (x6 : x1), x3)), (∀ (x7 : x0), x0))), (∀ (x7 : (∀ (x7 : (∀ (x7 : x1), x3)), (∀ (x8 : x1), (∀ (x9 : x3), (∀ (x10 : x1), x3))))), (∀ (x8 : (∀ (x8 : (∀ (x8 : x1), x3)), (∀ (x9 : x1), (∀ (x10 : x3), (@Eq.{((u3) + 1)} x3 (x7 x8 x9 x10 x9) x10))))), (∀ (x9 : (∀ (x9 : (∀ (x9 : x1), x3)), (∀ (x10 : x1), (∀ (x11 : x3), (∀ (x12 : x1), (∀ (x13 : (@Not (@Eq.{((u1) + 1)} x1 x12 x10))), (@Eq.{((u3) + 1)} x3 (x7 x9 x10 x11 x12) (x9 x12)))))))), (@ShiSystem x0 x1 x2 x3)))))))))))
+
+def shi_step_of.{u0, u1, u2, u3} : (∀ (x0 : (Sort ((u0) + 1))), (∀ (x1 : (Sort ((u1) + 1))), (∀ (x2 : (∀ (x2 : x1), (Sort ((u2) + 1)))), (∀ (x3 : (Sort ((u3) + 1))), (∀ (x4 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)), (∀ (x5 : (∀ (x5 : x1), x3)), (∀ (x6 : x0), x0))))))) :=
+  (fun (x0 : (Sort ((u0) + 1))) => (fun (x1 : (Sort ((u1) + 1))) => (fun (x2 : (∀ (x2 : x1), (Sort ((u2) + 1)))) => (fun (x3 : (Sort ((u3) + 1))) => (fun (x4 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)) => (@ShiSystem.rec.{(max (max ((u1) + 1) ((u3) + 1)) ((u0) + 1)), u0, u1, u2, u3} x0 x1 x2 x3 (fun (x5 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)) => (∀ (x6 : (∀ (x6 : x1), x3)), (∀ (x7 : x0), x0))) (fun (x5 : (∀ (x5 : x1), (∀ (x6 : x0), (x2 x5)))) => (fun (x6 : (∀ (x6 : x1), x3)) => (fun (x7 : (∀ (x7 : (∀ (x7 : x1), x3)), (∀ (x8 : x0), x0))) => (fun (x8 : (∀ (x8 : (∀ (x8 : x1), x3)), (∀ (x9 : x1), (∀ (x10 : x3), (∀ (x11 : x1), x3))))) => (fun (x9 : (∀ (x9 : (∀ (x9 : x1), x3)), (∀ (x10 : x1), (∀ (x11 : x3), (@Eq.{((u3) + 1)} x3 (x8 x9 x10 x11 x10) x11))))) => (fun (x10 : (∀ (x10 : (∀ (x10 : x1), x3)), (∀ (x11 : x1), (∀ (x12 : x3), (∀ (x13 : x1), (∀ (x14 : (@Not (@Eq.{((u1) + 1)} x1 x13 x11))), (@Eq.{((u3) + 1)} x3 (x8 x10 x11 x12 x13) (x10 x13)))))))) => x7)))))) x4))))))
+
+def shi_override.{u0, u1, u2, u3} : (∀ (x0 : (Sort ((u0) + 1))), (∀ (x1 : (Sort ((u1) + 1))), (∀ (x2 : (∀ (x2 : x1), (Sort ((u2) + 1)))), (∀ (x3 : (Sort ((u3) + 1))), (∀ (x4 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)), (∀ (x5 : (∀ (x5 : x1), x3)), (∀ (x6 : x1), (∀ (x7 : x3), (∀ (x8 : x1), x3))))))))) :=
+  (fun (x0 : (Sort ((u0) + 1))) => (fun (x1 : (Sort ((u1) + 1))) => (fun (x2 : (∀ (x2 : x1), (Sort ((u2) + 1)))) => (fun (x3 : (Sort ((u3) + 1))) => (fun (x4 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)) => (@ShiSystem.rec.{(imax (max ((u1) + 1) ((u3) + 1)) (imax ((u1) + 1) (imax ((u3) + 1) (max ((u1) + 1) ((u3) + 1))))), u0, u1, u2, u3} x0 x1 x2 x3 (fun (x5 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)) => (∀ (x6 : (∀ (x6 : x1), x3)), (∀ (x7 : x1), (∀ (x8 : x3), (∀ (x9 : x1), x3))))) (fun (x5 : (∀ (x5 : x1), (∀ (x6 : x0), (x2 x5)))) => (fun (x6 : (∀ (x6 : x1), x3)) => (fun (x7 : (∀ (x7 : (∀ (x7 : x1), x3)), (∀ (x8 : x0), x0))) => (fun (x8 : (∀ (x8 : (∀ (x8 : x1), x3)), (∀ (x9 : x1), (∀ (x10 : x3), (∀ (x11 : x1), x3))))) => (fun (x9 : (∀ (x9 : (∀ (x9 : x1), x3)), (∀ (x10 : x1), (∀ (x11 : x3), (@Eq.{((u3) + 1)} x3 (x8 x9 x10 x11 x10) x11))))) => (fun (x10 : (∀ (x10 : (∀ (x10 : x1), x3)), (∀ (x11 : x1), (∀ (x12 : x3), (∀ (x13 : x1), (∀ (x14 : (@Not (@Eq.{((u1) + 1)} x1 x13 x11))), (@Eq.{((u3) + 1)} x3 (x8 x10 x11 x12 x13) (x10 x13)))))))) => x8)))))) x4))))))
+
+def shi_do.{u0, u1, u2, u3} : (∀ (x0 : (Sort ((u0) + 1))), (∀ (x1 : (Sort ((u1) + 1))), (∀ (x2 : (∀ (x2 : x1), (Sort ((u2) + 1)))), (∀ (x3 : (Sort ((u3) + 1))), (∀ (x4 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)), (∀ (x5 : (∀ (x5 : x1), x3)), (∀ (x6 : x1), (∀ (x7 : x3), (∀ (x8 : x0), x0))))))))) :=
+  (fun (x0 : (Sort ((u0) + 1))) => (fun (x1 : (Sort ((u1) + 1))) => (fun (x2 : (∀ (x2 : x1), (Sort ((u2) + 1)))) => (fun (x3 : (Sort ((u3) + 1))) => (fun (x4 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)) => (fun (x5 : (∀ (x5 : x1), x3)) => (fun (x6 : x1) => (fun (x7 : x3) => (fun (x8 : x0) => (@shi_step_of.{u0, u1, u2, u3} x0 x1 x2 x3 x4 (@shi_override.{u0, u1, u2, u3} x0 x1 x2 x3 x4 x5 x6 x7) x8))))))))))
+
+def shi_let.{u0, u1, u2, u3} : (∀ (x0 : (Sort ((u0) + 1))), (∀ (x1 : (Sort ((u1) + 1))), (∀ (x2 : (∀ (x2 : x1), (Sort ((u2) + 1)))), (∀ (x3 : (Sort ((u3) + 1))), (∀ (x4 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)), (∀ (x5 : (∀ (x5 : x1), x3)), (∀ (x6 : x0), x0))))))) :=
+  (fun (x0 : (Sort ((u0) + 1))) => (fun (x1 : (Sort ((u1) + 1))) => (fun (x2 : (∀ (x2 : x1), (Sort ((u2) + 1)))) => (fun (x3 : (Sort ((u3) + 1))) => (fun (x4 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)) => (fun (x5 : (∀ (x5 : x1), x3)) => (fun (x6 : x0) => (@shi_step_of.{u0, u1, u2, u3} x0 x1 x2 x3 x4 x5 x6))))))))
+
+inductive ShiChan : (Sort ((0) + 1)) where
+  | dawn : @ShiChan
+  | rooster : @ShiChan
+  | day : @ShiChan
+
+inductive ShiScene : (Sort ((0) + 1)) where
+  | mk : (∀ (x0 : @Bool), (∀ (x1 : @Bool), (∀ (x2 : @Bool), @ShiScene)))
+
+def shi_scene_read : (∀ (x0 : @ShiChan), (∀ (x1 : @ShiScene), @Bool)) :=
+  (fun (x0 : @ShiChan) => (fun (x1 : @ShiScene) => (@ShiScene.rec.{((0) + 1)} (fun (x2 : @ShiScene) => @Bool) (fun (x2 : @Bool) => (fun (x3 : @Bool) => (fun (x4 : @Bool) => (@ShiChan.rec.{((0) + 1)} (fun (x5 : @ShiChan) => @Bool) x2 x3 x4 x0)))) x1)))
+
+def shi_scene_override : (∀ (x0 : (∀ (x0 : @ShiChan), (∀ (x1 : @ShiScene), @Bool))), (∀ (x1 : @ShiChan), (∀ (x2 : (∀ (x2 : @ShiScene), @Bool)), (∀ (x3 : @ShiChan), (∀ (x4 : @ShiScene), @Bool))))) :=
+  (fun (x0 : (∀ (x0 : @ShiChan), (∀ (x1 : @ShiScene), @Bool))) => (fun (x1 : @ShiChan) => (fun (x2 : (∀ (x2 : @ShiScene), @Bool)) => (fun (x3 : @ShiChan) => (@ShiChan.rec.{((0) + 1)} (fun (x4 : @ShiChan) => (∀ (x5 : @ShiScene), @Bool)) (@ShiChan.rec.{((0) + 1)} (fun (x4 : @ShiChan) => (∀ (x5 : @ShiScene), @Bool)) x2 (x0 @ShiChan.rooster) (x0 @ShiChan.day) x3) (@ShiChan.rec.{((0) + 1)} (fun (x4 : @ShiChan) => (∀ (x5 : @ShiScene), @Bool)) (x0 @ShiChan.dawn) x2 (x0 @ShiChan.day) x3) (@ShiChan.rec.{((0) + 1)} (fun (x4 : @ShiChan) => (∀ (x5 : @ShiScene), @Bool)) (x0 @ShiChan.dawn) (x0 @ShiChan.rooster) x2 x3) x1)))))
+
+theorem shi_scene_override_eq : (∀ (x0 : (∀ (x0 : @ShiChan), (∀ (x1 : @ShiScene), @Bool))), (∀ (x1 : @ShiChan), (∀ (x2 : (∀ (x2 : @ShiScene), @Bool)), (@Eq.{((0) + 1)} (∀ (x3 : @ShiScene), @Bool) (@shi_scene_override x0 x1 x2 x1) x2)))) :=
+  (fun (x0 : (∀ (x0 : @ShiChan), (∀ (x1 : @ShiScene), @Bool))) => (fun (x1 : @ShiChan) => (fun (x2 : (∀ (x2 : @ShiScene), @Bool)) => (@ShiChan.rec.{0} (fun (x3 : @ShiChan) => (@Eq.{((0) + 1)} (∀ (x4 : @ShiScene), @Bool) (@shi_scene_override x0 x3 x2 x3) x2)) (@Eq.refl.{((0) + 1)} (∀ (x3 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.dawn x2 @ShiChan.dawn)) (@Eq.refl.{((0) + 1)} (∀ (x3 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.rooster x2 @ShiChan.rooster)) (@Eq.refl.{((0) + 1)} (∀ (x3 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.day x2 @ShiChan.day)) x1))))
+
+theorem shi_scene_override_ne : (∀ (x0 : (∀ (x0 : @ShiChan), (∀ (x1 : @ShiScene), @Bool))), (∀ (x1 : @ShiChan), (∀ (x2 : (∀ (x2 : @ShiScene), @Bool)), (∀ (x3 : @ShiChan), (∀ (x4 : (@Not (@Eq.{((0) + 1)} @ShiChan x3 x1))), (@Eq.{((0) + 1)} (∀ (x5 : @ShiScene), @Bool) (@shi_scene_override x0 x1 x2 x3) (x0 x3))))))) :=
+  (fun (x0 : (∀ (x0 : @ShiChan), (∀ (x1 : @ShiScene), @Bool))) => (fun (x1 : @ShiChan) => (fun (x2 : (∀ (x2 : @ShiScene), @Bool)) => (fun (x3 : @ShiChan) => (@ShiChan.rec.{0} (fun (x4 : @ShiChan) => (∀ (x5 : (@Not (@Eq.{((0) + 1)} @ShiChan x3 x4))), (@Eq.{((0) + 1)} (∀ (x6 : @ShiScene), @Bool) (@shi_scene_override x0 x4 x2 x3) (x0 x3)))) (@ShiChan.rec.{0} (fun (x4 : @ShiChan) => (∀ (x5 : (@Not (@Eq.{((0) + 1)} @ShiChan x4 @ShiChan.dawn))), (@Eq.{((0) + 1)} (∀ (x6 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.dawn x2 x4) (x0 x4)))) (fun (x4 : (@Not (@Eq.{((0) + 1)} @ShiChan @ShiChan.dawn @ShiChan.dawn))) => (@false_elim_prop (@Eq.{((0) + 1)} (∀ (x5 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.dawn x2 @ShiChan.dawn) (x0 @ShiChan.dawn)) (x4 (@Eq.refl.{((0) + 1)} @ShiChan @ShiChan.dawn)))) (fun (x4 : (@Not (@Eq.{((0) + 1)} @ShiChan @ShiChan.rooster @ShiChan.dawn))) => (@Eq.refl.{((0) + 1)} (∀ (x5 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.dawn x2 @ShiChan.rooster))) (fun (x4 : (@Not (@Eq.{((0) + 1)} @ShiChan @ShiChan.day @ShiChan.dawn))) => (@Eq.refl.{((0) + 1)} (∀ (x5 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.dawn x2 @ShiChan.day))) x3) (@ShiChan.rec.{0} (fun (x4 : @ShiChan) => (∀ (x5 : (@Not (@Eq.{((0) + 1)} @ShiChan x4 @ShiChan.rooster))), (@Eq.{((0) + 1)} (∀ (x6 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.rooster x2 x4) (x0 x4)))) (fun (x4 : (@Not (@Eq.{((0) + 1)} @ShiChan @ShiChan.dawn @ShiChan.rooster))) => (@Eq.refl.{((0) + 1)} (∀ (x5 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.rooster x2 @ShiChan.dawn))) (fun (x4 : (@Not (@Eq.{((0) + 1)} @ShiChan @ShiChan.rooster @ShiChan.rooster))) => (@false_elim_prop (@Eq.{((0) + 1)} (∀ (x5 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.rooster x2 @ShiChan.rooster) (x0 @ShiChan.rooster)) (x4 (@Eq.refl.{((0) + 1)} @ShiChan @ShiChan.rooster)))) (fun (x4 : (@Not (@Eq.{((0) + 1)} @ShiChan @ShiChan.day @ShiChan.rooster))) => (@Eq.refl.{((0) + 1)} (∀ (x5 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.rooster x2 @ShiChan.day))) x3) (@ShiChan.rec.{0} (fun (x4 : @ShiChan) => (∀ (x5 : (@Not (@Eq.{((0) + 1)} @ShiChan x4 @ShiChan.day))), (@Eq.{((0) + 1)} (∀ (x6 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.day x2 x4) (x0 x4)))) (fun (x4 : (@Not (@Eq.{((0) + 1)} @ShiChan @ShiChan.dawn @ShiChan.day))) => (@Eq.refl.{((0) + 1)} (∀ (x5 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.day x2 @ShiChan.dawn))) (fun (x4 : (@Not (@Eq.{((0) + 1)} @ShiChan @ShiChan.rooster @ShiChan.day))) => (@Eq.refl.{((0) + 1)} (∀ (x5 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.day x2 @ShiChan.rooster))) (fun (x4 : (@Not (@Eq.{((0) + 1)} @ShiChan @ShiChan.day @ShiChan.day))) => (@false_elim_prop (@Eq.{((0) + 1)} (∀ (x5 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.day x2 @ShiChan.day) (x0 @ShiChan.day)) (x4 (@Eq.refl.{((0) + 1)} @ShiChan @ShiChan.day)))) x3) x1)))))
+
+def shi_follow_dawn : (∀ (x0 : @ShiChan), (∀ (x1 : @ShiScene), @Bool)) :=
+  (fun (x0 : @ShiChan) => (fun (x1 : @ShiScene) => (@shi_scene_read @ShiChan.dawn x1)))
+
+def shi_dawn_system : (@ShiSystem.{0, 0, 0, 0} @ShiScene @ShiChan (fun (x0 : @ShiChan) => @Bool) (∀ (x0 : @ShiScene), @Bool)) :=
+  (@ShiSystem.mk.{0, 0, 0, 0} @ShiScene @ShiChan (fun (x0 : @ShiChan) => @Bool) (∀ (x0 : @ShiScene), @Bool) @shi_scene_read @shi_follow_dawn (fun (x0 : (∀ (x0 : @ShiChan), (∀ (x1 : @ShiScene), @Bool))) => (fun (x1 : @ShiScene) => (@ShiScene.mk (x0 @ShiChan.dawn x1) (x0 @ShiChan.rooster x1) (x0 @ShiChan.day x1)))) @shi_scene_override @shi_scene_override_eq @shi_scene_override_ne)
+
+def shi_shine : (∀ (x0 : @ShiScene), @Bool) :=
+  (fun (x0 : @ShiScene) => @Bool.true)
+
+theorem shi_shining_brings_day : (∀ (x0 : @ShiScene), (@Eq.{((0) + 1)} @Bool (@shi_scene_read @ShiChan.day (@shi_let.{0, 0, 0, 0} @ShiScene @ShiChan (fun (x1 : @ShiChan) => @Bool) (∀ (x1 : @ShiScene), @Bool) @shi_dawn_system @shi_follow_dawn (@shi_do.{0, 0, 0, 0} @ShiScene @ShiChan (fun (x1 : @ShiChan) => @Bool) (∀ (x1 : @ShiScene), @Bool) @shi_dawn_system @shi_follow_dawn @ShiChan.dawn @shi_shine x0))) @Bool.true)) :=
+  (fun (x0 : @ShiScene) => (@Eq.refl.{((0) + 1)} @Bool (@shi_scene_read @ShiChan.day (@shi_let.{0, 0, 0, 0} @ShiScene @ShiChan (fun (x1 : @ShiChan) => @Bool) (∀ (x1 : @ShiScene), @Bool) @shi_dawn_system @shi_follow_dawn (@shi_do.{0, 0, 0, 0} @ShiScene @ShiChan (fun (x1 : @ShiChan) => @Bool) (∀ (x1 : @ShiScene), @Bool) @shi_dawn_system @shi_follow_dawn @ShiChan.dawn @shi_shine x0)))))
+
+end
+end DaoliKernelV2Export
+
+end WenCone.shi_shining_brings_day
+
+namespace WenCone.shi_crowing_breaks_agreement
+set_option autoImplicit false
+set_option genInjectivity false
+set_option linter.unusedVariables false
+
+namespace DaoliKernelV2Export
+noncomputable section
+
+inductive False : (Sort 0) where
+
+def Not : (∀ (x0 : (Sort 0)), (Sort 0)) :=
+  (fun (x0 : (Sort 0)) => (∀ (x1 : x0), @False))
+
+def false_elim.{u0} : (∀ (x0 : (Sort u0)), (∀ (x1 : @False), x0)) :=
+  (fun (x0 : (Sort u0)) => (fun (x1 : @False) => (@False.rec.{u0} (fun (x2 : @False) => x0) x1)))
+
+theorem false_elim_prop : (∀ (x0 : (Sort 0)), (∀ (x1 : @False), x0)) :=
+  (fun (x0 : (Sort 0)) => (fun (x1 : @False) => (@false_elim.{0} x0 x1)))
+
+inductive True : (Sort 0) where
+  | intro : @True
+
+inductive Eq.{u0} : (∀ (x0 : (Sort u0)), (∀ (x1 : x0), (∀ (x2 : x0), (Sort 0)))) where
+  | refl : (∀ (x0 : (Sort u0)), (∀ (x1 : x0), (@Eq x0 x1 x1)))
+
+theorem eq_subst.{u0} : (∀ (x0 : (Sort u0)), (∀ (x1 : (∀ (x1 : x0), (Sort 0))), (∀ (x2 : x0), (∀ (x3 : x0), (∀ (x4 : (@Eq.{u0} x0 x2 x3)), (∀ (x5 : (x1 x2)), (x1 x3))))))) :=
+  (fun (x0 : (Sort u0)) => (fun (x1 : (∀ (x1 : x0), (Sort 0))) => (fun (x2 : x0) => (fun (x3 : x0) => (fun (x4 : (@Eq.{u0} x0 x2 x3)) => (fun (x5 : (x1 x2)) => (@Eq.rec.{0, u0} x0 x2 (fun (x6 : x0) => (fun (x7 : (@Eq.{u0} x0 x2 x6)) => (x1 x6))) x5 x3 x4)))))))
+
+inductive Bool : (Sort ((0) + 1)) where
+  | true : @Bool
+  | false : @Bool
+
+def bool_is_true : (∀ (x0 : @Bool), (Sort 0)) :=
+  (fun (x0 : @Bool) => (@Bool.rec.{((0) + 1)} (fun (x1 : @Bool) => (Sort 0)) @True @False x0))
+
+theorem true_ne_false : (@Not (@Eq.{((0) + 1)} @Bool @Bool.true @Bool.false)) :=
+  (fun (x0 : (@Eq.{((0) + 1)} @Bool @Bool.true @Bool.false)) => (@eq_subst.{((0) + 1)} @Bool @bool_is_true @Bool.true @Bool.false x0 @True.intro))
+
+inductive ShiSystem.{u0, u1, u2, u3} : (∀ (x0 : (Sort ((u0) + 1))), (∀ (x1 : (Sort ((u1) + 1))), (∀ (x2 : (∀ (x2 : x1), (Sort ((u2) + 1)))), (∀ (x3 : (Sort ((u3) + 1))), (Sort (((max u0 (max u1 (max u2 u3)))) + 1)))))) where
+  | mk : (∀ (x0 : (Sort ((u0) + 1))), (∀ (x1 : (Sort ((u1) + 1))), (∀ (x2 : (∀ (x2 : x1), (Sort ((u2) + 1)))), (∀ (x3 : (Sort ((u3) + 1))), (∀ (x4 : (∀ (x4 : x1), (∀ (x5 : x0), (x2 x4)))), (∀ (x5 : (∀ (x5 : x1), x3)), (∀ (x6 : (∀ (x6 : (∀ (x6 : x1), x3)), (∀ (x7 : x0), x0))), (∀ (x7 : (∀ (x7 : (∀ (x7 : x1), x3)), (∀ (x8 : x1), (∀ (x9 : x3), (∀ (x10 : x1), x3))))), (∀ (x8 : (∀ (x8 : (∀ (x8 : x1), x3)), (∀ (x9 : x1), (∀ (x10 : x3), (@Eq.{((u3) + 1)} x3 (x7 x8 x9 x10 x9) x10))))), (∀ (x9 : (∀ (x9 : (∀ (x9 : x1), x3)), (∀ (x10 : x1), (∀ (x11 : x3), (∀ (x12 : x1), (∀ (x13 : (@Not (@Eq.{((u1) + 1)} x1 x12 x10))), (@Eq.{((u3) + 1)} x3 (x7 x9 x10 x11 x12) (x9 x12)))))))), (@ShiSystem x0 x1 x2 x3)))))))))))
+
+def shi_step_of.{u0, u1, u2, u3} : (∀ (x0 : (Sort ((u0) + 1))), (∀ (x1 : (Sort ((u1) + 1))), (∀ (x2 : (∀ (x2 : x1), (Sort ((u2) + 1)))), (∀ (x3 : (Sort ((u3) + 1))), (∀ (x4 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)), (∀ (x5 : (∀ (x5 : x1), x3)), (∀ (x6 : x0), x0))))))) :=
+  (fun (x0 : (Sort ((u0) + 1))) => (fun (x1 : (Sort ((u1) + 1))) => (fun (x2 : (∀ (x2 : x1), (Sort ((u2) + 1)))) => (fun (x3 : (Sort ((u3) + 1))) => (fun (x4 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)) => (@ShiSystem.rec.{(max (max ((u1) + 1) ((u3) + 1)) ((u0) + 1)), u0, u1, u2, u3} x0 x1 x2 x3 (fun (x5 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)) => (∀ (x6 : (∀ (x6 : x1), x3)), (∀ (x7 : x0), x0))) (fun (x5 : (∀ (x5 : x1), (∀ (x6 : x0), (x2 x5)))) => (fun (x6 : (∀ (x6 : x1), x3)) => (fun (x7 : (∀ (x7 : (∀ (x7 : x1), x3)), (∀ (x8 : x0), x0))) => (fun (x8 : (∀ (x8 : (∀ (x8 : x1), x3)), (∀ (x9 : x1), (∀ (x10 : x3), (∀ (x11 : x1), x3))))) => (fun (x9 : (∀ (x9 : (∀ (x9 : x1), x3)), (∀ (x10 : x1), (∀ (x11 : x3), (@Eq.{((u3) + 1)} x3 (x8 x9 x10 x11 x10) x11))))) => (fun (x10 : (∀ (x10 : (∀ (x10 : x1), x3)), (∀ (x11 : x1), (∀ (x12 : x3), (∀ (x13 : x1), (∀ (x14 : (@Not (@Eq.{((u1) + 1)} x1 x13 x11))), (@Eq.{((u3) + 1)} x3 (x8 x10 x11 x12 x13) (x10 x13)))))))) => x7)))))) x4))))))
+
+def shi_override.{u0, u1, u2, u3} : (∀ (x0 : (Sort ((u0) + 1))), (∀ (x1 : (Sort ((u1) + 1))), (∀ (x2 : (∀ (x2 : x1), (Sort ((u2) + 1)))), (∀ (x3 : (Sort ((u3) + 1))), (∀ (x4 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)), (∀ (x5 : (∀ (x5 : x1), x3)), (∀ (x6 : x1), (∀ (x7 : x3), (∀ (x8 : x1), x3))))))))) :=
+  (fun (x0 : (Sort ((u0) + 1))) => (fun (x1 : (Sort ((u1) + 1))) => (fun (x2 : (∀ (x2 : x1), (Sort ((u2) + 1)))) => (fun (x3 : (Sort ((u3) + 1))) => (fun (x4 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)) => (@ShiSystem.rec.{(imax (max ((u1) + 1) ((u3) + 1)) (imax ((u1) + 1) (imax ((u3) + 1) (max ((u1) + 1) ((u3) + 1))))), u0, u1, u2, u3} x0 x1 x2 x3 (fun (x5 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)) => (∀ (x6 : (∀ (x6 : x1), x3)), (∀ (x7 : x1), (∀ (x8 : x3), (∀ (x9 : x1), x3))))) (fun (x5 : (∀ (x5 : x1), (∀ (x6 : x0), (x2 x5)))) => (fun (x6 : (∀ (x6 : x1), x3)) => (fun (x7 : (∀ (x7 : (∀ (x7 : x1), x3)), (∀ (x8 : x0), x0))) => (fun (x8 : (∀ (x8 : (∀ (x8 : x1), x3)), (∀ (x9 : x1), (∀ (x10 : x3), (∀ (x11 : x1), x3))))) => (fun (x9 : (∀ (x9 : (∀ (x9 : x1), x3)), (∀ (x10 : x1), (∀ (x11 : x3), (@Eq.{((u3) + 1)} x3 (x8 x9 x10 x11 x10) x11))))) => (fun (x10 : (∀ (x10 : (∀ (x10 : x1), x3)), (∀ (x11 : x1), (∀ (x12 : x3), (∀ (x13 : x1), (∀ (x14 : (@Not (@Eq.{((u1) + 1)} x1 x13 x11))), (@Eq.{((u3) + 1)} x3 (x8 x10 x11 x12 x13) (x10 x13)))))))) => x8)))))) x4))))))
+
+def shi_do.{u0, u1, u2, u3} : (∀ (x0 : (Sort ((u0) + 1))), (∀ (x1 : (Sort ((u1) + 1))), (∀ (x2 : (∀ (x2 : x1), (Sort ((u2) + 1)))), (∀ (x3 : (Sort ((u3) + 1))), (∀ (x4 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)), (∀ (x5 : (∀ (x5 : x1), x3)), (∀ (x6 : x1), (∀ (x7 : x3), (∀ (x8 : x0), x0))))))))) :=
+  (fun (x0 : (Sort ((u0) + 1))) => (fun (x1 : (Sort ((u1) + 1))) => (fun (x2 : (∀ (x2 : x1), (Sort ((u2) + 1)))) => (fun (x3 : (Sort ((u3) + 1))) => (fun (x4 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)) => (fun (x5 : (∀ (x5 : x1), x3)) => (fun (x6 : x1) => (fun (x7 : x3) => (fun (x8 : x0) => (@shi_step_of.{u0, u1, u2, u3} x0 x1 x2 x3 x4 (@shi_override.{u0, u1, u2, u3} x0 x1 x2 x3 x4 x5 x6 x7) x8))))))))))
+
+inductive ShiChan : (Sort ((0) + 1)) where
+  | dawn : @ShiChan
+  | rooster : @ShiChan
+  | day : @ShiChan
+
+inductive ShiScene : (Sort ((0) + 1)) where
+  | mk : (∀ (x0 : @Bool), (∀ (x1 : @Bool), (∀ (x2 : @Bool), @ShiScene)))
+
+def shi_scene_read : (∀ (x0 : @ShiChan), (∀ (x1 : @ShiScene), @Bool)) :=
+  (fun (x0 : @ShiChan) => (fun (x1 : @ShiScene) => (@ShiScene.rec.{((0) + 1)} (fun (x2 : @ShiScene) => @Bool) (fun (x2 : @Bool) => (fun (x3 : @Bool) => (fun (x4 : @Bool) => (@ShiChan.rec.{((0) + 1)} (fun (x5 : @ShiChan) => @Bool) x2 x3 x4 x0)))) x1)))
+
+def shi_scene_override : (∀ (x0 : (∀ (x0 : @ShiChan), (∀ (x1 : @ShiScene), @Bool))), (∀ (x1 : @ShiChan), (∀ (x2 : (∀ (x2 : @ShiScene), @Bool)), (∀ (x3 : @ShiChan), (∀ (x4 : @ShiScene), @Bool))))) :=
+  (fun (x0 : (∀ (x0 : @ShiChan), (∀ (x1 : @ShiScene), @Bool))) => (fun (x1 : @ShiChan) => (fun (x2 : (∀ (x2 : @ShiScene), @Bool)) => (fun (x3 : @ShiChan) => (@ShiChan.rec.{((0) + 1)} (fun (x4 : @ShiChan) => (∀ (x5 : @ShiScene), @Bool)) (@ShiChan.rec.{((0) + 1)} (fun (x4 : @ShiChan) => (∀ (x5 : @ShiScene), @Bool)) x2 (x0 @ShiChan.rooster) (x0 @ShiChan.day) x3) (@ShiChan.rec.{((0) + 1)} (fun (x4 : @ShiChan) => (∀ (x5 : @ShiScene), @Bool)) (x0 @ShiChan.dawn) x2 (x0 @ShiChan.day) x3) (@ShiChan.rec.{((0) + 1)} (fun (x4 : @ShiChan) => (∀ (x5 : @ShiScene), @Bool)) (x0 @ShiChan.dawn) (x0 @ShiChan.rooster) x2 x3) x1)))))
+
+theorem shi_scene_override_eq : (∀ (x0 : (∀ (x0 : @ShiChan), (∀ (x1 : @ShiScene), @Bool))), (∀ (x1 : @ShiChan), (∀ (x2 : (∀ (x2 : @ShiScene), @Bool)), (@Eq.{((0) + 1)} (∀ (x3 : @ShiScene), @Bool) (@shi_scene_override x0 x1 x2 x1) x2)))) :=
+  (fun (x0 : (∀ (x0 : @ShiChan), (∀ (x1 : @ShiScene), @Bool))) => (fun (x1 : @ShiChan) => (fun (x2 : (∀ (x2 : @ShiScene), @Bool)) => (@ShiChan.rec.{0} (fun (x3 : @ShiChan) => (@Eq.{((0) + 1)} (∀ (x4 : @ShiScene), @Bool) (@shi_scene_override x0 x3 x2 x3) x2)) (@Eq.refl.{((0) + 1)} (∀ (x3 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.dawn x2 @ShiChan.dawn)) (@Eq.refl.{((0) + 1)} (∀ (x3 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.rooster x2 @ShiChan.rooster)) (@Eq.refl.{((0) + 1)} (∀ (x3 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.day x2 @ShiChan.day)) x1))))
+
+theorem shi_scene_override_ne : (∀ (x0 : (∀ (x0 : @ShiChan), (∀ (x1 : @ShiScene), @Bool))), (∀ (x1 : @ShiChan), (∀ (x2 : (∀ (x2 : @ShiScene), @Bool)), (∀ (x3 : @ShiChan), (∀ (x4 : (@Not (@Eq.{((0) + 1)} @ShiChan x3 x1))), (@Eq.{((0) + 1)} (∀ (x5 : @ShiScene), @Bool) (@shi_scene_override x0 x1 x2 x3) (x0 x3))))))) :=
+  (fun (x0 : (∀ (x0 : @ShiChan), (∀ (x1 : @ShiScene), @Bool))) => (fun (x1 : @ShiChan) => (fun (x2 : (∀ (x2 : @ShiScene), @Bool)) => (fun (x3 : @ShiChan) => (@ShiChan.rec.{0} (fun (x4 : @ShiChan) => (∀ (x5 : (@Not (@Eq.{((0) + 1)} @ShiChan x3 x4))), (@Eq.{((0) + 1)} (∀ (x6 : @ShiScene), @Bool) (@shi_scene_override x0 x4 x2 x3) (x0 x3)))) (@ShiChan.rec.{0} (fun (x4 : @ShiChan) => (∀ (x5 : (@Not (@Eq.{((0) + 1)} @ShiChan x4 @ShiChan.dawn))), (@Eq.{((0) + 1)} (∀ (x6 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.dawn x2 x4) (x0 x4)))) (fun (x4 : (@Not (@Eq.{((0) + 1)} @ShiChan @ShiChan.dawn @ShiChan.dawn))) => (@false_elim_prop (@Eq.{((0) + 1)} (∀ (x5 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.dawn x2 @ShiChan.dawn) (x0 @ShiChan.dawn)) (x4 (@Eq.refl.{((0) + 1)} @ShiChan @ShiChan.dawn)))) (fun (x4 : (@Not (@Eq.{((0) + 1)} @ShiChan @ShiChan.rooster @ShiChan.dawn))) => (@Eq.refl.{((0) + 1)} (∀ (x5 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.dawn x2 @ShiChan.rooster))) (fun (x4 : (@Not (@Eq.{((0) + 1)} @ShiChan @ShiChan.day @ShiChan.dawn))) => (@Eq.refl.{((0) + 1)} (∀ (x5 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.dawn x2 @ShiChan.day))) x3) (@ShiChan.rec.{0} (fun (x4 : @ShiChan) => (∀ (x5 : (@Not (@Eq.{((0) + 1)} @ShiChan x4 @ShiChan.rooster))), (@Eq.{((0) + 1)} (∀ (x6 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.rooster x2 x4) (x0 x4)))) (fun (x4 : (@Not (@Eq.{((0) + 1)} @ShiChan @ShiChan.dawn @ShiChan.rooster))) => (@Eq.refl.{((0) + 1)} (∀ (x5 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.rooster x2 @ShiChan.dawn))) (fun (x4 : (@Not (@Eq.{((0) + 1)} @ShiChan @ShiChan.rooster @ShiChan.rooster))) => (@false_elim_prop (@Eq.{((0) + 1)} (∀ (x5 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.rooster x2 @ShiChan.rooster) (x0 @ShiChan.rooster)) (x4 (@Eq.refl.{((0) + 1)} @ShiChan @ShiChan.rooster)))) (fun (x4 : (@Not (@Eq.{((0) + 1)} @ShiChan @ShiChan.day @ShiChan.rooster))) => (@Eq.refl.{((0) + 1)} (∀ (x5 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.rooster x2 @ShiChan.day))) x3) (@ShiChan.rec.{0} (fun (x4 : @ShiChan) => (∀ (x5 : (@Not (@Eq.{((0) + 1)} @ShiChan x4 @ShiChan.day))), (@Eq.{((0) + 1)} (∀ (x6 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.day x2 x4) (x0 x4)))) (fun (x4 : (@Not (@Eq.{((0) + 1)} @ShiChan @ShiChan.dawn @ShiChan.day))) => (@Eq.refl.{((0) + 1)} (∀ (x5 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.day x2 @ShiChan.dawn))) (fun (x4 : (@Not (@Eq.{((0) + 1)} @ShiChan @ShiChan.rooster @ShiChan.day))) => (@Eq.refl.{((0) + 1)} (∀ (x5 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.day x2 @ShiChan.rooster))) (fun (x4 : (@Not (@Eq.{((0) + 1)} @ShiChan @ShiChan.day @ShiChan.day))) => (@false_elim_prop (@Eq.{((0) + 1)} (∀ (x5 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.day x2 @ShiChan.day) (x0 @ShiChan.day)) (x4 (@Eq.refl.{((0) + 1)} @ShiChan @ShiChan.day)))) x3) x1)))))
+
+def shi_follow_dawn : (∀ (x0 : @ShiChan), (∀ (x1 : @ShiScene), @Bool)) :=
+  (fun (x0 : @ShiChan) => (fun (x1 : @ShiScene) => (@shi_scene_read @ShiChan.dawn x1)))
+
+def shi_dawn_system : (@ShiSystem.{0, 0, 0, 0} @ShiScene @ShiChan (fun (x0 : @ShiChan) => @Bool) (∀ (x0 : @ShiScene), @Bool)) :=
+  (@ShiSystem.mk.{0, 0, 0, 0} @ShiScene @ShiChan (fun (x0 : @ShiChan) => @Bool) (∀ (x0 : @ShiScene), @Bool) @shi_scene_read @shi_follow_dawn (fun (x0 : (∀ (x0 : @ShiChan), (∀ (x1 : @ShiScene), @Bool))) => (fun (x1 : @ShiScene) => (@ShiScene.mk (x0 @ShiChan.dawn x1) (x0 @ShiChan.rooster x1) (x0 @ShiChan.day x1)))) @shi_scene_override @shi_scene_override_eq @shi_scene_override_ne)
+
+def shi_crow : (∀ (x0 : @ShiScene), @Bool) :=
+  (fun (x0 : @ShiScene) => @Bool.true)
+
+theorem shi_crowing_breaks_agreement : (@Not (∀ (x0 : @ShiScene), (@Eq.{((0) + 1)} @Bool (@shi_scene_read @ShiChan.rooster (@shi_do.{0, 0, 0, 0} @ShiScene @ShiChan (fun (x1 : @ShiChan) => @Bool) (∀ (x1 : @ShiScene), @Bool) @shi_dawn_system @shi_follow_dawn @ShiChan.rooster @shi_crow x0)) (@shi_scene_read @ShiChan.day (@shi_do.{0, 0, 0, 0} @ShiScene @ShiChan (fun (x1 : @ShiChan) => @Bool) (∀ (x1 : @ShiScene), @Bool) @shi_dawn_system @shi_follow_dawn @ShiChan.rooster @shi_crow x0))))) :=
+  (fun (x0 : (∀ (x0 : @ShiScene), (@Eq.{((0) + 1)} @Bool (@shi_scene_read @ShiChan.rooster (@shi_do.{0, 0, 0, 0} @ShiScene @ShiChan (fun (x1 : @ShiChan) => @Bool) (∀ (x1 : @ShiScene), @Bool) @shi_dawn_system @shi_follow_dawn @ShiChan.rooster @shi_crow x0)) (@shi_scene_read @ShiChan.day (@shi_do.{0, 0, 0, 0} @ShiScene @ShiChan (fun (x1 : @ShiChan) => @Bool) (∀ (x1 : @ShiScene), @Bool) @shi_dawn_system @shi_follow_dawn @ShiChan.rooster @shi_crow x0))))) => (@true_ne_false (x0 (@ShiScene.mk @Bool.false @Bool.false @Bool.false))))
+
+end
+end DaoliKernelV2Export
+
+end WenCone.shi_crowing_breaks_agreement
+
+namespace WenCone.shi_crow_splits
+set_option autoImplicit false
+set_option genInjectivity false
+set_option linter.unusedVariables false
+
+namespace DaoliKernelV2Export
+noncomputable section
+
+inductive False : (Sort 0) where
+
+def Not : (∀ (x0 : (Sort 0)), (Sort 0)) :=
+  (fun (x0 : (Sort 0)) => (∀ (x1 : x0), @False))
+
+def false_elim.{u0} : (∀ (x0 : (Sort u0)), (∀ (x1 : @False), x0)) :=
+  (fun (x0 : (Sort u0)) => (fun (x1 : @False) => (@False.rec.{u0} (fun (x2 : @False) => x0) x1)))
+
+theorem false_elim_prop : (∀ (x0 : (Sort 0)), (∀ (x1 : @False), x0)) :=
+  (fun (x0 : (Sort 0)) => (fun (x1 : @False) => (@false_elim.{0} x0 x1)))
+
+inductive True : (Sort 0) where
+  | intro : @True
+
+inductive Eq.{u0} : (∀ (x0 : (Sort u0)), (∀ (x1 : x0), (∀ (x2 : x0), (Sort 0)))) where
+  | refl : (∀ (x0 : (Sort u0)), (∀ (x1 : x0), (@Eq x0 x1 x1)))
+
+theorem eq_subst.{u0} : (∀ (x0 : (Sort u0)), (∀ (x1 : (∀ (x1 : x0), (Sort 0))), (∀ (x2 : x0), (∀ (x3 : x0), (∀ (x4 : (@Eq.{u0} x0 x2 x3)), (∀ (x5 : (x1 x2)), (x1 x3))))))) :=
+  (fun (x0 : (Sort u0)) => (fun (x1 : (∀ (x1 : x0), (Sort 0))) => (fun (x2 : x0) => (fun (x3 : x0) => (fun (x4 : (@Eq.{u0} x0 x2 x3)) => (fun (x5 : (x1 x2)) => (@Eq.rec.{0, u0} x0 x2 (fun (x6 : x0) => (fun (x7 : (@Eq.{u0} x0 x2 x6)) => (x1 x6))) x5 x3 x4)))))))
+
+inductive Bool : (Sort ((0) + 1)) where
+  | true : @Bool
+  | false : @Bool
+
+def bool_is_true : (∀ (x0 : @Bool), (Sort 0)) :=
+  (fun (x0 : @Bool) => (@Bool.rec.{((0) + 1)} (fun (x1 : @Bool) => (Sort 0)) @True @False x0))
+
+theorem true_ne_false : (@Not (@Eq.{((0) + 1)} @Bool @Bool.true @Bool.false)) :=
+  (fun (x0 : (@Eq.{((0) + 1)} @Bool @Bool.true @Bool.false)) => (@eq_subst.{((0) + 1)} @Bool @bool_is_true @Bool.true @Bool.false x0 @True.intro))
+
+inductive And : (∀ (x0 : (Sort 0)), (∀ (x1 : (Sort 0)), (Sort 0))) where
+  | intro : (∀ (x0 : (Sort 0)), (∀ (x1 : (Sort 0)), (∀ (x2 : x0), (∀ (x3 : x1), (@And x0 x1)))))
+
+inductive ShiSystem.{u0, u1, u2, u3} : (∀ (x0 : (Sort ((u0) + 1))), (∀ (x1 : (Sort ((u1) + 1))), (∀ (x2 : (∀ (x2 : x1), (Sort ((u2) + 1)))), (∀ (x3 : (Sort ((u3) + 1))), (Sort (((max u0 (max u1 (max u2 u3)))) + 1)))))) where
+  | mk : (∀ (x0 : (Sort ((u0) + 1))), (∀ (x1 : (Sort ((u1) + 1))), (∀ (x2 : (∀ (x2 : x1), (Sort ((u2) + 1)))), (∀ (x3 : (Sort ((u3) + 1))), (∀ (x4 : (∀ (x4 : x1), (∀ (x5 : x0), (x2 x4)))), (∀ (x5 : (∀ (x5 : x1), x3)), (∀ (x6 : (∀ (x6 : (∀ (x6 : x1), x3)), (∀ (x7 : x0), x0))), (∀ (x7 : (∀ (x7 : (∀ (x7 : x1), x3)), (∀ (x8 : x1), (∀ (x9 : x3), (∀ (x10 : x1), x3))))), (∀ (x8 : (∀ (x8 : (∀ (x8 : x1), x3)), (∀ (x9 : x1), (∀ (x10 : x3), (@Eq.{((u3) + 1)} x3 (x7 x8 x9 x10 x9) x10))))), (∀ (x9 : (∀ (x9 : (∀ (x9 : x1), x3)), (∀ (x10 : x1), (∀ (x11 : x3), (∀ (x12 : x1), (∀ (x13 : (@Not (@Eq.{((u1) + 1)} x1 x12 x10))), (@Eq.{((u3) + 1)} x3 (x7 x9 x10 x11 x12) (x9 x12)))))))), (@ShiSystem x0 x1 x2 x3)))))))))))
+
+def shi_step_of.{u0, u1, u2, u3} : (∀ (x0 : (Sort ((u0) + 1))), (∀ (x1 : (Sort ((u1) + 1))), (∀ (x2 : (∀ (x2 : x1), (Sort ((u2) + 1)))), (∀ (x3 : (Sort ((u3) + 1))), (∀ (x4 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)), (∀ (x5 : (∀ (x5 : x1), x3)), (∀ (x6 : x0), x0))))))) :=
+  (fun (x0 : (Sort ((u0) + 1))) => (fun (x1 : (Sort ((u1) + 1))) => (fun (x2 : (∀ (x2 : x1), (Sort ((u2) + 1)))) => (fun (x3 : (Sort ((u3) + 1))) => (fun (x4 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)) => (@ShiSystem.rec.{(max (max ((u1) + 1) ((u3) + 1)) ((u0) + 1)), u0, u1, u2, u3} x0 x1 x2 x3 (fun (x5 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)) => (∀ (x6 : (∀ (x6 : x1), x3)), (∀ (x7 : x0), x0))) (fun (x5 : (∀ (x5 : x1), (∀ (x6 : x0), (x2 x5)))) => (fun (x6 : (∀ (x6 : x1), x3)) => (fun (x7 : (∀ (x7 : (∀ (x7 : x1), x3)), (∀ (x8 : x0), x0))) => (fun (x8 : (∀ (x8 : (∀ (x8 : x1), x3)), (∀ (x9 : x1), (∀ (x10 : x3), (∀ (x11 : x1), x3))))) => (fun (x9 : (∀ (x9 : (∀ (x9 : x1), x3)), (∀ (x10 : x1), (∀ (x11 : x3), (@Eq.{((u3) + 1)} x3 (x8 x9 x10 x11 x10) x11))))) => (fun (x10 : (∀ (x10 : (∀ (x10 : x1), x3)), (∀ (x11 : x1), (∀ (x12 : x3), (∀ (x13 : x1), (∀ (x14 : (@Not (@Eq.{((u1) + 1)} x1 x13 x11))), (@Eq.{((u3) + 1)} x3 (x8 x10 x11 x12 x13) (x10 x13)))))))) => x7)))))) x4))))))
+
+def shi_override.{u0, u1, u2, u3} : (∀ (x0 : (Sort ((u0) + 1))), (∀ (x1 : (Sort ((u1) + 1))), (∀ (x2 : (∀ (x2 : x1), (Sort ((u2) + 1)))), (∀ (x3 : (Sort ((u3) + 1))), (∀ (x4 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)), (∀ (x5 : (∀ (x5 : x1), x3)), (∀ (x6 : x1), (∀ (x7 : x3), (∀ (x8 : x1), x3))))))))) :=
+  (fun (x0 : (Sort ((u0) + 1))) => (fun (x1 : (Sort ((u1) + 1))) => (fun (x2 : (∀ (x2 : x1), (Sort ((u2) + 1)))) => (fun (x3 : (Sort ((u3) + 1))) => (fun (x4 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)) => (@ShiSystem.rec.{(imax (max ((u1) + 1) ((u3) + 1)) (imax ((u1) + 1) (imax ((u3) + 1) (max ((u1) + 1) ((u3) + 1))))), u0, u1, u2, u3} x0 x1 x2 x3 (fun (x5 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)) => (∀ (x6 : (∀ (x6 : x1), x3)), (∀ (x7 : x1), (∀ (x8 : x3), (∀ (x9 : x1), x3))))) (fun (x5 : (∀ (x5 : x1), (∀ (x6 : x0), (x2 x5)))) => (fun (x6 : (∀ (x6 : x1), x3)) => (fun (x7 : (∀ (x7 : (∀ (x7 : x1), x3)), (∀ (x8 : x0), x0))) => (fun (x8 : (∀ (x8 : (∀ (x8 : x1), x3)), (∀ (x9 : x1), (∀ (x10 : x3), (∀ (x11 : x1), x3))))) => (fun (x9 : (∀ (x9 : (∀ (x9 : x1), x3)), (∀ (x10 : x1), (∀ (x11 : x3), (@Eq.{((u3) + 1)} x3 (x8 x9 x10 x11 x10) x11))))) => (fun (x10 : (∀ (x10 : (∀ (x10 : x1), x3)), (∀ (x11 : x1), (∀ (x12 : x3), (∀ (x13 : x1), (∀ (x14 : (@Not (@Eq.{((u1) + 1)} x1 x13 x11))), (@Eq.{((u3) + 1)} x3 (x8 x10 x11 x12 x13) (x10 x13)))))))) => x8)))))) x4))))))
+
+def shi_do.{u0, u1, u2, u3} : (∀ (x0 : (Sort ((u0) + 1))), (∀ (x1 : (Sort ((u1) + 1))), (∀ (x2 : (∀ (x2 : x1), (Sort ((u2) + 1)))), (∀ (x3 : (Sort ((u3) + 1))), (∀ (x4 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)), (∀ (x5 : (∀ (x5 : x1), x3)), (∀ (x6 : x1), (∀ (x7 : x3), (∀ (x8 : x0), x0))))))))) :=
+  (fun (x0 : (Sort ((u0) + 1))) => (fun (x1 : (Sort ((u1) + 1))) => (fun (x2 : (∀ (x2 : x1), (Sort ((u2) + 1)))) => (fun (x3 : (Sort ((u3) + 1))) => (fun (x4 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)) => (fun (x5 : (∀ (x5 : x1), x3)) => (fun (x6 : x1) => (fun (x7 : x3) => (fun (x8 : x0) => (@shi_step_of.{u0, u1, u2, u3} x0 x1 x2 x3 x4 (@shi_override.{u0, u1, u2, u3} x0 x1 x2 x3 x4 x5 x6 x7) x8))))))))))
+
+def shi_closed.{u0, u1, u2, u3, u4} : (∀ (x0 : (Sort ((u0) + 1))), (∀ (x1 : (Sort ((u1) + 1))), (∀ (x2 : (Sort ((u2) + 1))), (∀ (x3 : (∀ (x3 : x2), (Sort ((u3) + 1)))), (∀ (x4 : (Sort ((u4) + 1))), (∀ (x5 : (∀ (x5 : x0), x1)), (∀ (x6 : (@ShiSystem.{u0, u2, u3, u4} x0 x2 x3 x4)), (∀ (x7 : (∀ (x7 : x2), x4)), (∀ (x8 : (∀ (x8 : x2), (∀ (x9 : x4), (Sort 0)))), (Sort 0)))))))))) :=
+  (fun (x0 : (Sort ((u0) + 1))) => (fun (x1 : (Sort ((u1) + 1))) => (fun (x2 : (Sort ((u2) + 1))) => (fun (x3 : (∀ (x3 : x2), (Sort ((u3) + 1)))) => (fun (x4 : (Sort ((u4) + 1))) => (fun (x5 : (∀ (x5 : x0), x1)) => (fun (x6 : (@ShiSystem.{u0, u2, u3, u4} x0 x2 x3 x4)) => (fun (x7 : (∀ (x7 : x2), x4)) => (fun (x8 : (∀ (x8 : x2), (∀ (x9 : x4), (Sort 0)))) => (∀ (x9 : x2), (∀ (x10 : x4), (∀ (x11 : (x8 x9 x10)), (∀ (x12 : x0), (∀ (x13 : x0), (∀ (x14 : (@Eq.{((u1) + 1)} x1 (x5 x12) (x5 x13))), (@Eq.{((u1) + 1)} x1 (x5 (@shi_do.{u0, u2, u3, u4} x0 x2 x3 x4 x6 x7 x9 x10 x12)) (x5 (@shi_do.{u0, u2, u3, u4} x0 x2 x3 x4 x6 x7 x9 x10 x13))))))))))))))))))
+
+inductive ShiChan : (Sort ((0) + 1)) where
+  | dawn : @ShiChan
+  | rooster : @ShiChan
+  | day : @ShiChan
+
+inductive ShiScene : (Sort ((0) + 1)) where
+  | mk : (∀ (x0 : @Bool), (∀ (x1 : @Bool), (∀ (x2 : @Bool), @ShiScene)))
+
+def shi_scene_read : (∀ (x0 : @ShiChan), (∀ (x1 : @ShiScene), @Bool)) :=
+  (fun (x0 : @ShiChan) => (fun (x1 : @ShiScene) => (@ShiScene.rec.{((0) + 1)} (fun (x2 : @ShiScene) => @Bool) (fun (x2 : @Bool) => (fun (x3 : @Bool) => (fun (x4 : @Bool) => (@ShiChan.rec.{((0) + 1)} (fun (x5 : @ShiChan) => @Bool) x2 x3 x4 x0)))) x1)))
+
+def shi_scene_override : (∀ (x0 : (∀ (x0 : @ShiChan), (∀ (x1 : @ShiScene), @Bool))), (∀ (x1 : @ShiChan), (∀ (x2 : (∀ (x2 : @ShiScene), @Bool)), (∀ (x3 : @ShiChan), (∀ (x4 : @ShiScene), @Bool))))) :=
+  (fun (x0 : (∀ (x0 : @ShiChan), (∀ (x1 : @ShiScene), @Bool))) => (fun (x1 : @ShiChan) => (fun (x2 : (∀ (x2 : @ShiScene), @Bool)) => (fun (x3 : @ShiChan) => (@ShiChan.rec.{((0) + 1)} (fun (x4 : @ShiChan) => (∀ (x5 : @ShiScene), @Bool)) (@ShiChan.rec.{((0) + 1)} (fun (x4 : @ShiChan) => (∀ (x5 : @ShiScene), @Bool)) x2 (x0 @ShiChan.rooster) (x0 @ShiChan.day) x3) (@ShiChan.rec.{((0) + 1)} (fun (x4 : @ShiChan) => (∀ (x5 : @ShiScene), @Bool)) (x0 @ShiChan.dawn) x2 (x0 @ShiChan.day) x3) (@ShiChan.rec.{((0) + 1)} (fun (x4 : @ShiChan) => (∀ (x5 : @ShiScene), @Bool)) (x0 @ShiChan.dawn) (x0 @ShiChan.rooster) x2 x3) x1)))))
+
+theorem shi_scene_override_eq : (∀ (x0 : (∀ (x0 : @ShiChan), (∀ (x1 : @ShiScene), @Bool))), (∀ (x1 : @ShiChan), (∀ (x2 : (∀ (x2 : @ShiScene), @Bool)), (@Eq.{((0) + 1)} (∀ (x3 : @ShiScene), @Bool) (@shi_scene_override x0 x1 x2 x1) x2)))) :=
+  (fun (x0 : (∀ (x0 : @ShiChan), (∀ (x1 : @ShiScene), @Bool))) => (fun (x1 : @ShiChan) => (fun (x2 : (∀ (x2 : @ShiScene), @Bool)) => (@ShiChan.rec.{0} (fun (x3 : @ShiChan) => (@Eq.{((0) + 1)} (∀ (x4 : @ShiScene), @Bool) (@shi_scene_override x0 x3 x2 x3) x2)) (@Eq.refl.{((0) + 1)} (∀ (x3 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.dawn x2 @ShiChan.dawn)) (@Eq.refl.{((0) + 1)} (∀ (x3 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.rooster x2 @ShiChan.rooster)) (@Eq.refl.{((0) + 1)} (∀ (x3 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.day x2 @ShiChan.day)) x1))))
+
+theorem shi_scene_override_ne : (∀ (x0 : (∀ (x0 : @ShiChan), (∀ (x1 : @ShiScene), @Bool))), (∀ (x1 : @ShiChan), (∀ (x2 : (∀ (x2 : @ShiScene), @Bool)), (∀ (x3 : @ShiChan), (∀ (x4 : (@Not (@Eq.{((0) + 1)} @ShiChan x3 x1))), (@Eq.{((0) + 1)} (∀ (x5 : @ShiScene), @Bool) (@shi_scene_override x0 x1 x2 x3) (x0 x3))))))) :=
+  (fun (x0 : (∀ (x0 : @ShiChan), (∀ (x1 : @ShiScene), @Bool))) => (fun (x1 : @ShiChan) => (fun (x2 : (∀ (x2 : @ShiScene), @Bool)) => (fun (x3 : @ShiChan) => (@ShiChan.rec.{0} (fun (x4 : @ShiChan) => (∀ (x5 : (@Not (@Eq.{((0) + 1)} @ShiChan x3 x4))), (@Eq.{((0) + 1)} (∀ (x6 : @ShiScene), @Bool) (@shi_scene_override x0 x4 x2 x3) (x0 x3)))) (@ShiChan.rec.{0} (fun (x4 : @ShiChan) => (∀ (x5 : (@Not (@Eq.{((0) + 1)} @ShiChan x4 @ShiChan.dawn))), (@Eq.{((0) + 1)} (∀ (x6 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.dawn x2 x4) (x0 x4)))) (fun (x4 : (@Not (@Eq.{((0) + 1)} @ShiChan @ShiChan.dawn @ShiChan.dawn))) => (@false_elim_prop (@Eq.{((0) + 1)} (∀ (x5 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.dawn x2 @ShiChan.dawn) (x0 @ShiChan.dawn)) (x4 (@Eq.refl.{((0) + 1)} @ShiChan @ShiChan.dawn)))) (fun (x4 : (@Not (@Eq.{((0) + 1)} @ShiChan @ShiChan.rooster @ShiChan.dawn))) => (@Eq.refl.{((0) + 1)} (∀ (x5 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.dawn x2 @ShiChan.rooster))) (fun (x4 : (@Not (@Eq.{((0) + 1)} @ShiChan @ShiChan.day @ShiChan.dawn))) => (@Eq.refl.{((0) + 1)} (∀ (x5 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.dawn x2 @ShiChan.day))) x3) (@ShiChan.rec.{0} (fun (x4 : @ShiChan) => (∀ (x5 : (@Not (@Eq.{((0) + 1)} @ShiChan x4 @ShiChan.rooster))), (@Eq.{((0) + 1)} (∀ (x6 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.rooster x2 x4) (x0 x4)))) (fun (x4 : (@Not (@Eq.{((0) + 1)} @ShiChan @ShiChan.dawn @ShiChan.rooster))) => (@Eq.refl.{((0) + 1)} (∀ (x5 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.rooster x2 @ShiChan.dawn))) (fun (x4 : (@Not (@Eq.{((0) + 1)} @ShiChan @ShiChan.rooster @ShiChan.rooster))) => (@false_elim_prop (@Eq.{((0) + 1)} (∀ (x5 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.rooster x2 @ShiChan.rooster) (x0 @ShiChan.rooster)) (x4 (@Eq.refl.{((0) + 1)} @ShiChan @ShiChan.rooster)))) (fun (x4 : (@Not (@Eq.{((0) + 1)} @ShiChan @ShiChan.day @ShiChan.rooster))) => (@Eq.refl.{((0) + 1)} (∀ (x5 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.rooster x2 @ShiChan.day))) x3) (@ShiChan.rec.{0} (fun (x4 : @ShiChan) => (∀ (x5 : (@Not (@Eq.{((0) + 1)} @ShiChan x4 @ShiChan.day))), (@Eq.{((0) + 1)} (∀ (x6 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.day x2 x4) (x0 x4)))) (fun (x4 : (@Not (@Eq.{((0) + 1)} @ShiChan @ShiChan.dawn @ShiChan.day))) => (@Eq.refl.{((0) + 1)} (∀ (x5 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.day x2 @ShiChan.dawn))) (fun (x4 : (@Not (@Eq.{((0) + 1)} @ShiChan @ShiChan.rooster @ShiChan.day))) => (@Eq.refl.{((0) + 1)} (∀ (x5 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.day x2 @ShiChan.rooster))) (fun (x4 : (@Not (@Eq.{((0) + 1)} @ShiChan @ShiChan.day @ShiChan.day))) => (@false_elim_prop (@Eq.{((0) + 1)} (∀ (x5 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.day x2 @ShiChan.day) (x0 @ShiChan.day)) (x4 (@Eq.refl.{((0) + 1)} @ShiChan @ShiChan.day)))) x3) x1)))))
+
+def shi_follow_dawn : (∀ (x0 : @ShiChan), (∀ (x1 : @ShiScene), @Bool)) :=
+  (fun (x0 : @ShiChan) => (fun (x1 : @ShiScene) => (@shi_scene_read @ShiChan.dawn x1)))
+
+def shi_dawn_system : (@ShiSystem.{0, 0, 0, 0} @ShiScene @ShiChan (fun (x0 : @ShiChan) => @Bool) (∀ (x0 : @ShiScene), @Bool)) :=
+  (@ShiSystem.mk.{0, 0, 0, 0} @ShiScene @ShiChan (fun (x0 : @ShiChan) => @Bool) (∀ (x0 : @ShiScene), @Bool) @shi_scene_read @shi_follow_dawn (fun (x0 : (∀ (x0 : @ShiChan), (∀ (x1 : @ShiScene), @Bool))) => (fun (x1 : @ShiScene) => (@ShiScene.mk (x0 @ShiChan.dawn x1) (x0 @ShiChan.rooster x1) (x0 @ShiChan.day x1)))) @shi_scene_override @shi_scene_override_eq @shi_scene_override_ne)
+
+def shi_crow : (∀ (x0 : @ShiScene), @Bool) :=
+  (fun (x0 : @ShiScene) => @Bool.true)
+
+def shi_window : (∀ (x0 : @ShiScene), @Bool) :=
+  (fun (x0 : @ShiScene) => (@ShiScene.rec.{((0) + 1)} (fun (x1 : @ShiScene) => @Bool) (fun (x1 : @Bool) => (fun (x2 : @Bool) => (fun (x3 : @Bool) => (@Bool.rec.{((0) + 1)} (fun (x4 : @Bool) => @Bool) x3 (@Bool.rec.{((0) + 1)} (fun (x4 : @Bool) => @Bool) @Bool.false @Bool.true x3) x2)))) x0))
+
+def shi_allow_crow : (∀ (x0 : @ShiChan), (∀ (x1 : (∀ (x1 : @ShiScene), @Bool)), (Sort 0))) :=
+  (fun (x0 : @ShiChan) => (fun (x1 : (∀ (x1 : @ShiScene), @Bool)) => (@And (@Eq.{((0) + 1)} @ShiChan x0 @ShiChan.rooster) (∀ (x2 : @ShiScene), (@Eq.{((0) + 1)} @Bool (x1 x2) @Bool.true)))))
+
+theorem shi_crow_splits : (@Not (@shi_closed.{0, 0, 0, 0, 0} @ShiScene @Bool @ShiChan (fun (x0 : @ShiChan) => @Bool) (∀ (x0 : @ShiScene), @Bool) @shi_window @shi_dawn_system @shi_follow_dawn @shi_allow_crow)) :=
+  (fun (x0 : (@shi_closed.{0, 0, 0, 0, 0} @ShiScene @Bool @ShiChan (fun (x0 : @ShiChan) => @Bool) (∀ (x0 : @ShiScene), @Bool) @shi_window @shi_dawn_system @shi_follow_dawn @shi_allow_crow)) => (@true_ne_false (x0 @ShiChan.rooster @shi_crow (@And.intro (@Eq.{((0) + 1)} @ShiChan @ShiChan.rooster @ShiChan.rooster) (∀ (x1 : @ShiScene), (@Eq.{((0) + 1)} @Bool (@shi_crow x1) @Bool.true)) (@Eq.refl.{((0) + 1)} @ShiChan @ShiChan.rooster) (fun (x1 : @ShiScene) => (@Eq.refl.{((0) + 1)} @Bool (@shi_crow x1)))) (@ShiScene.mk @Bool.true @Bool.true @Bool.true) (@ShiScene.mk @Bool.false @Bool.false @Bool.false) (@Eq.refl.{((0) + 1)} @Bool (@shi_window (@ShiScene.mk @Bool.true @Bool.true @Bool.true))))))
+
+end
+end DaoliKernelV2Export
+
+end WenCone.shi_crow_splits
+
+namespace WenCone.shi_crow_isolated
+set_option autoImplicit false
+set_option genInjectivity false
+set_option linter.unusedVariables false
+
+namespace DaoliKernelV2Export
+noncomputable section
+
+inductive False : (Sort 0) where
+
+def Not : (∀ (x0 : (Sort 0)), (Sort 0)) :=
+  (fun (x0 : (Sort 0)) => (∀ (x1 : x0), @False))
+
+def false_elim.{u0} : (∀ (x0 : (Sort u0)), (∀ (x1 : @False), x0)) :=
+  (fun (x0 : (Sort u0)) => (fun (x1 : @False) => (@False.rec.{u0} (fun (x2 : @False) => x0) x1)))
+
+theorem false_elim_prop : (∀ (x0 : (Sort 0)), (∀ (x1 : @False), x0)) :=
+  (fun (x0 : (Sort 0)) => (fun (x1 : @False) => (@false_elim.{0} x0 x1)))
+
+inductive Eq.{u0} : (∀ (x0 : (Sort u0)), (∀ (x1 : x0), (∀ (x2 : x0), (Sort 0)))) where
+  | refl : (∀ (x0 : (Sort u0)), (∀ (x1 : x0), (@Eq x0 x1 x1)))
+
+theorem eq_subst.{u0} : (∀ (x0 : (Sort u0)), (∀ (x1 : (∀ (x1 : x0), (Sort 0))), (∀ (x2 : x0), (∀ (x3 : x0), (∀ (x4 : (@Eq.{u0} x0 x2 x3)), (∀ (x5 : (x1 x2)), (x1 x3))))))) :=
+  (fun (x0 : (Sort u0)) => (fun (x1 : (∀ (x1 : x0), (Sort 0))) => (fun (x2 : x0) => (fun (x3 : x0) => (fun (x4 : (@Eq.{u0} x0 x2 x3)) => (fun (x5 : (x1 x2)) => (@Eq.rec.{0, u0} x0 x2 (fun (x6 : x0) => (fun (x7 : (@Eq.{u0} x0 x2 x6)) => (x1 x6))) x5 x3 x4)))))))
+
+theorem eq_symm.{u0} : (∀ (x0 : (Sort u0)), (∀ (x1 : x0), (∀ (x2 : x0), (∀ (x3 : (@Eq.{u0} x0 x1 x2)), (@Eq.{u0} x0 x2 x1))))) :=
+  (fun (x0 : (Sort u0)) => (fun (x1 : x0) => (fun (x2 : x0) => (fun (x3 : (@Eq.{u0} x0 x1 x2)) => (@eq_subst.{u0} x0 (fun (x4 : x0) => (@Eq.{u0} x0 x4 x1)) x1 x2 x3 (@Eq.refl.{u0} x0 x1))))))
+
+inductive Bool : (Sort ((0) + 1)) where
+  | true : @Bool
+  | false : @Bool
+
+inductive And : (∀ (x0 : (Sort 0)), (∀ (x1 : (Sort 0)), (Sort 0))) where
+  | intro : (∀ (x0 : (Sort 0)), (∀ (x1 : (Sort 0)), (∀ (x2 : x0), (∀ (x3 : x1), (@And x0 x1)))))
+
+inductive ShiSystem.{u0, u1, u2, u3} : (∀ (x0 : (Sort ((u0) + 1))), (∀ (x1 : (Sort ((u1) + 1))), (∀ (x2 : (∀ (x2 : x1), (Sort ((u2) + 1)))), (∀ (x3 : (Sort ((u3) + 1))), (Sort (((max u0 (max u1 (max u2 u3)))) + 1)))))) where
+  | mk : (∀ (x0 : (Sort ((u0) + 1))), (∀ (x1 : (Sort ((u1) + 1))), (∀ (x2 : (∀ (x2 : x1), (Sort ((u2) + 1)))), (∀ (x3 : (Sort ((u3) + 1))), (∀ (x4 : (∀ (x4 : x1), (∀ (x5 : x0), (x2 x4)))), (∀ (x5 : (∀ (x5 : x1), x3)), (∀ (x6 : (∀ (x6 : (∀ (x6 : x1), x3)), (∀ (x7 : x0), x0))), (∀ (x7 : (∀ (x7 : (∀ (x7 : x1), x3)), (∀ (x8 : x1), (∀ (x9 : x3), (∀ (x10 : x1), x3))))), (∀ (x8 : (∀ (x8 : (∀ (x8 : x1), x3)), (∀ (x9 : x1), (∀ (x10 : x3), (@Eq.{((u3) + 1)} x3 (x7 x8 x9 x10 x9) x10))))), (∀ (x9 : (∀ (x9 : (∀ (x9 : x1), x3)), (∀ (x10 : x1), (∀ (x11 : x3), (∀ (x12 : x1), (∀ (x13 : (@Not (@Eq.{((u1) + 1)} x1 x12 x10))), (@Eq.{((u3) + 1)} x3 (x7 x9 x10 x11 x12) (x9 x12)))))))), (@ShiSystem x0 x1 x2 x3)))))))))))
+
+def shi_channel.{u0, u1, u2, u3} : (∀ (x0 : (Sort ((u0) + 1))), (∀ (x1 : (Sort ((u1) + 1))), (∀ (x2 : (∀ (x2 : x1), (Sort ((u2) + 1)))), (∀ (x3 : (Sort ((u3) + 1))), (∀ (x4 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)), (∀ (x5 : x1), (∀ (x6 : x0), (x2 x5)))))))) :=
+  (fun (x0 : (Sort ((u0) + 1))) => (fun (x1 : (Sort ((u1) + 1))) => (fun (x2 : (∀ (x2 : x1), (Sort ((u2) + 1)))) => (fun (x3 : (Sort ((u3) + 1))) => (fun (x4 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)) => (@ShiSystem.rec.{(imax ((u1) + 1) (max ((u0) + 1) ((u2) + 1))), u0, u1, u2, u3} x0 x1 x2 x3 (fun (x5 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)) => (∀ (x6 : x1), (∀ (x7 : x0), (x2 x6)))) (fun (x5 : (∀ (x5 : x1), (∀ (x6 : x0), (x2 x5)))) => (fun (x6 : (∀ (x6 : x1), x3)) => (fun (x7 : (∀ (x7 : (∀ (x7 : x1), x3)), (∀ (x8 : x0), x0))) => (fun (x8 : (∀ (x8 : (∀ (x8 : x1), x3)), (∀ (x9 : x1), (∀ (x10 : x3), (∀ (x11 : x1), x3))))) => (fun (x9 : (∀ (x9 : (∀ (x9 : x1), x3)), (∀ (x10 : x1), (∀ (x11 : x3), (@Eq.{((u3) + 1)} x3 (x8 x9 x10 x11 x10) x11))))) => (fun (x10 : (∀ (x10 : (∀ (x10 : x1), x3)), (∀ (x11 : x1), (∀ (x12 : x3), (∀ (x13 : x1), (∀ (x14 : (@Not (@Eq.{((u1) + 1)} x1 x13 x11))), (@Eq.{((u3) + 1)} x3 (x8 x10 x11 x12 x13) (x10 x13)))))))) => x5)))))) x4))))))
+
+def shi_step_of.{u0, u1, u2, u3} : (∀ (x0 : (Sort ((u0) + 1))), (∀ (x1 : (Sort ((u1) + 1))), (∀ (x2 : (∀ (x2 : x1), (Sort ((u2) + 1)))), (∀ (x3 : (Sort ((u3) + 1))), (∀ (x4 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)), (∀ (x5 : (∀ (x5 : x1), x3)), (∀ (x6 : x0), x0))))))) :=
+  (fun (x0 : (Sort ((u0) + 1))) => (fun (x1 : (Sort ((u1) + 1))) => (fun (x2 : (∀ (x2 : x1), (Sort ((u2) + 1)))) => (fun (x3 : (Sort ((u3) + 1))) => (fun (x4 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)) => (@ShiSystem.rec.{(max (max ((u1) + 1) ((u3) + 1)) ((u0) + 1)), u0, u1, u2, u3} x0 x1 x2 x3 (fun (x5 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)) => (∀ (x6 : (∀ (x6 : x1), x3)), (∀ (x7 : x0), x0))) (fun (x5 : (∀ (x5 : x1), (∀ (x6 : x0), (x2 x5)))) => (fun (x6 : (∀ (x6 : x1), x3)) => (fun (x7 : (∀ (x7 : (∀ (x7 : x1), x3)), (∀ (x8 : x0), x0))) => (fun (x8 : (∀ (x8 : (∀ (x8 : x1), x3)), (∀ (x9 : x1), (∀ (x10 : x3), (∀ (x11 : x1), x3))))) => (fun (x9 : (∀ (x9 : (∀ (x9 : x1), x3)), (∀ (x10 : x1), (∀ (x11 : x3), (@Eq.{((u3) + 1)} x3 (x8 x9 x10 x11 x10) x11))))) => (fun (x10 : (∀ (x10 : (∀ (x10 : x1), x3)), (∀ (x11 : x1), (∀ (x12 : x3), (∀ (x13 : x1), (∀ (x14 : (@Not (@Eq.{((u1) + 1)} x1 x13 x11))), (@Eq.{((u3) + 1)} x3 (x8 x10 x11 x12 x13) (x10 x13)))))))) => x7)))))) x4))))))
+
+def shi_override.{u0, u1, u2, u3} : (∀ (x0 : (Sort ((u0) + 1))), (∀ (x1 : (Sort ((u1) + 1))), (∀ (x2 : (∀ (x2 : x1), (Sort ((u2) + 1)))), (∀ (x3 : (Sort ((u3) + 1))), (∀ (x4 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)), (∀ (x5 : (∀ (x5 : x1), x3)), (∀ (x6 : x1), (∀ (x7 : x3), (∀ (x8 : x1), x3))))))))) :=
+  (fun (x0 : (Sort ((u0) + 1))) => (fun (x1 : (Sort ((u1) + 1))) => (fun (x2 : (∀ (x2 : x1), (Sort ((u2) + 1)))) => (fun (x3 : (Sort ((u3) + 1))) => (fun (x4 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)) => (@ShiSystem.rec.{(imax (max ((u1) + 1) ((u3) + 1)) (imax ((u1) + 1) (imax ((u3) + 1) (max ((u1) + 1) ((u3) + 1))))), u0, u1, u2, u3} x0 x1 x2 x3 (fun (x5 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)) => (∀ (x6 : (∀ (x6 : x1), x3)), (∀ (x7 : x1), (∀ (x8 : x3), (∀ (x9 : x1), x3))))) (fun (x5 : (∀ (x5 : x1), (∀ (x6 : x0), (x2 x5)))) => (fun (x6 : (∀ (x6 : x1), x3)) => (fun (x7 : (∀ (x7 : (∀ (x7 : x1), x3)), (∀ (x8 : x0), x0))) => (fun (x8 : (∀ (x8 : (∀ (x8 : x1), x3)), (∀ (x9 : x1), (∀ (x10 : x3), (∀ (x11 : x1), x3))))) => (fun (x9 : (∀ (x9 : (∀ (x9 : x1), x3)), (∀ (x10 : x1), (∀ (x11 : x3), (@Eq.{((u3) + 1)} x3 (x8 x9 x10 x11 x10) x11))))) => (fun (x10 : (∀ (x10 : (∀ (x10 : x1), x3)), (∀ (x11 : x1), (∀ (x12 : x3), (∀ (x13 : x1), (∀ (x14 : (@Not (@Eq.{((u1) + 1)} x1 x13 x11))), (@Eq.{((u3) + 1)} x3 (x8 x10 x11 x12 x13) (x10 x13)))))))) => x8)))))) x4))))))
+
+def shi_do.{u0, u1, u2, u3} : (∀ (x0 : (Sort ((u0) + 1))), (∀ (x1 : (Sort ((u1) + 1))), (∀ (x2 : (∀ (x2 : x1), (Sort ((u2) + 1)))), (∀ (x3 : (Sort ((u3) + 1))), (∀ (x4 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)), (∀ (x5 : (∀ (x5 : x1), x3)), (∀ (x6 : x1), (∀ (x7 : x3), (∀ (x8 : x0), x0))))))))) :=
+  (fun (x0 : (Sort ((u0) + 1))) => (fun (x1 : (Sort ((u1) + 1))) => (fun (x2 : (∀ (x2 : x1), (Sort ((u2) + 1)))) => (fun (x3 : (Sort ((u3) + 1))) => (fun (x4 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)) => (fun (x5 : (∀ (x5 : x1), x3)) => (fun (x6 : x1) => (fun (x7 : x3) => (fun (x8 : x0) => (@shi_step_of.{u0, u1, u2, u3} x0 x1 x2 x3 x4 (@shi_override.{u0, u1, u2, u3} x0 x1 x2 x3 x4 x5 x6 x7) x8))))))))))
+
+def shi_let.{u0, u1, u2, u3} : (∀ (x0 : (Sort ((u0) + 1))), (∀ (x1 : (Sort ((u1) + 1))), (∀ (x2 : (∀ (x2 : x1), (Sort ((u2) + 1)))), (∀ (x3 : (Sort ((u3) + 1))), (∀ (x4 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)), (∀ (x5 : (∀ (x5 : x1), x3)), (∀ (x6 : x0), x0))))))) :=
+  (fun (x0 : (Sort ((u0) + 1))) => (fun (x1 : (Sort ((u1) + 1))) => (fun (x2 : (∀ (x2 : x1), (Sort ((u2) + 1)))) => (fun (x3 : (Sort ((u3) + 1))) => (fun (x4 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)) => (fun (x5 : (∀ (x5 : x1), x3)) => (fun (x6 : x0) => (@shi_step_of.{u0, u1, u2, u3} x0 x1 x2 x3 x4 x5 x6))))))))
+
+def shi_isolated.{u0, u1, u2, u3} : (∀ (x0 : (Sort ((u0) + 1))), (∀ (x1 : (Sort ((u1) + 1))), (∀ (x2 : (∀ (x2 : x1), (Sort ((u2) + 1)))), (∀ (x3 : (Sort ((u3) + 1))), (∀ (x4 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)), (∀ (x5 : (∀ (x5 : x1), x3)), (∀ (x6 : (∀ (x6 : x1), (∀ (x7 : x1), (Sort 0)))), (∀ (x7 : (∀ (x7 : x1), (∀ (x8 : x3), (Sort 0)))), (Sort 0))))))))) :=
+  (fun (x0 : (Sort ((u0) + 1))) => (fun (x1 : (Sort ((u1) + 1))) => (fun (x2 : (∀ (x2 : x1), (Sort ((u2) + 1)))) => (fun (x3 : (Sort ((u3) + 1))) => (fun (x4 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)) => (fun (x5 : (∀ (x5 : x1), x3)) => (fun (x6 : (∀ (x6 : x1), (∀ (x7 : x1), (Sort 0)))) => (fun (x7 : (∀ (x7 : x1), (∀ (x8 : x3), (Sort 0)))) => (@And (∀ (x8 : x1), (x6 x8 x8)) (∀ (x8 : x1), (∀ (x9 : x3), (∀ (x10 : x1), (∀ (x11 : x0), (∀ (x12 : (x7 x8 x9)), (∀ (x13 : (@Not (x6 x8 x10))), (@Eq.{((u2) + 1)} (x2 x10) (@shi_channel.{u0, u1, u2, u3} x0 x1 x2 x3 x4 x10 (@shi_do.{u0, u1, u2, u3} x0 x1 x2 x3 x4 x5 x8 x9 x11)) (@shi_channel.{u0, u1, u2, u3} x0 x1 x2 x3 x4 x10 (@shi_let.{u0, u1, u2, u3} x0 x1 x2 x3 x4 x5 x11))))))))))))))))))
+
+inductive ShiChan : (Sort ((0) + 1)) where
+  | dawn : @ShiChan
+  | rooster : @ShiChan
+  | day : @ShiChan
+
+inductive ShiScene : (Sort ((0) + 1)) where
+  | mk : (∀ (x0 : @Bool), (∀ (x1 : @Bool), (∀ (x2 : @Bool), @ShiScene)))
+
+def shi_scene_read : (∀ (x0 : @ShiChan), (∀ (x1 : @ShiScene), @Bool)) :=
+  (fun (x0 : @ShiChan) => (fun (x1 : @ShiScene) => (@ShiScene.rec.{((0) + 1)} (fun (x2 : @ShiScene) => @Bool) (fun (x2 : @Bool) => (fun (x3 : @Bool) => (fun (x4 : @Bool) => (@ShiChan.rec.{((0) + 1)} (fun (x5 : @ShiChan) => @Bool) x2 x3 x4 x0)))) x1)))
+
+def shi_scene_override : (∀ (x0 : (∀ (x0 : @ShiChan), (∀ (x1 : @ShiScene), @Bool))), (∀ (x1 : @ShiChan), (∀ (x2 : (∀ (x2 : @ShiScene), @Bool)), (∀ (x3 : @ShiChan), (∀ (x4 : @ShiScene), @Bool))))) :=
+  (fun (x0 : (∀ (x0 : @ShiChan), (∀ (x1 : @ShiScene), @Bool))) => (fun (x1 : @ShiChan) => (fun (x2 : (∀ (x2 : @ShiScene), @Bool)) => (fun (x3 : @ShiChan) => (@ShiChan.rec.{((0) + 1)} (fun (x4 : @ShiChan) => (∀ (x5 : @ShiScene), @Bool)) (@ShiChan.rec.{((0) + 1)} (fun (x4 : @ShiChan) => (∀ (x5 : @ShiScene), @Bool)) x2 (x0 @ShiChan.rooster) (x0 @ShiChan.day) x3) (@ShiChan.rec.{((0) + 1)} (fun (x4 : @ShiChan) => (∀ (x5 : @ShiScene), @Bool)) (x0 @ShiChan.dawn) x2 (x0 @ShiChan.day) x3) (@ShiChan.rec.{((0) + 1)} (fun (x4 : @ShiChan) => (∀ (x5 : @ShiScene), @Bool)) (x0 @ShiChan.dawn) (x0 @ShiChan.rooster) x2 x3) x1)))))
+
+theorem shi_scene_override_eq : (∀ (x0 : (∀ (x0 : @ShiChan), (∀ (x1 : @ShiScene), @Bool))), (∀ (x1 : @ShiChan), (∀ (x2 : (∀ (x2 : @ShiScene), @Bool)), (@Eq.{((0) + 1)} (∀ (x3 : @ShiScene), @Bool) (@shi_scene_override x0 x1 x2 x1) x2)))) :=
+  (fun (x0 : (∀ (x0 : @ShiChan), (∀ (x1 : @ShiScene), @Bool))) => (fun (x1 : @ShiChan) => (fun (x2 : (∀ (x2 : @ShiScene), @Bool)) => (@ShiChan.rec.{0} (fun (x3 : @ShiChan) => (@Eq.{((0) + 1)} (∀ (x4 : @ShiScene), @Bool) (@shi_scene_override x0 x3 x2 x3) x2)) (@Eq.refl.{((0) + 1)} (∀ (x3 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.dawn x2 @ShiChan.dawn)) (@Eq.refl.{((0) + 1)} (∀ (x3 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.rooster x2 @ShiChan.rooster)) (@Eq.refl.{((0) + 1)} (∀ (x3 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.day x2 @ShiChan.day)) x1))))
+
+theorem shi_scene_override_ne : (∀ (x0 : (∀ (x0 : @ShiChan), (∀ (x1 : @ShiScene), @Bool))), (∀ (x1 : @ShiChan), (∀ (x2 : (∀ (x2 : @ShiScene), @Bool)), (∀ (x3 : @ShiChan), (∀ (x4 : (@Not (@Eq.{((0) + 1)} @ShiChan x3 x1))), (@Eq.{((0) + 1)} (∀ (x5 : @ShiScene), @Bool) (@shi_scene_override x0 x1 x2 x3) (x0 x3))))))) :=
+  (fun (x0 : (∀ (x0 : @ShiChan), (∀ (x1 : @ShiScene), @Bool))) => (fun (x1 : @ShiChan) => (fun (x2 : (∀ (x2 : @ShiScene), @Bool)) => (fun (x3 : @ShiChan) => (@ShiChan.rec.{0} (fun (x4 : @ShiChan) => (∀ (x5 : (@Not (@Eq.{((0) + 1)} @ShiChan x3 x4))), (@Eq.{((0) + 1)} (∀ (x6 : @ShiScene), @Bool) (@shi_scene_override x0 x4 x2 x3) (x0 x3)))) (@ShiChan.rec.{0} (fun (x4 : @ShiChan) => (∀ (x5 : (@Not (@Eq.{((0) + 1)} @ShiChan x4 @ShiChan.dawn))), (@Eq.{((0) + 1)} (∀ (x6 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.dawn x2 x4) (x0 x4)))) (fun (x4 : (@Not (@Eq.{((0) + 1)} @ShiChan @ShiChan.dawn @ShiChan.dawn))) => (@false_elim_prop (@Eq.{((0) + 1)} (∀ (x5 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.dawn x2 @ShiChan.dawn) (x0 @ShiChan.dawn)) (x4 (@Eq.refl.{((0) + 1)} @ShiChan @ShiChan.dawn)))) (fun (x4 : (@Not (@Eq.{((0) + 1)} @ShiChan @ShiChan.rooster @ShiChan.dawn))) => (@Eq.refl.{((0) + 1)} (∀ (x5 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.dawn x2 @ShiChan.rooster))) (fun (x4 : (@Not (@Eq.{((0) + 1)} @ShiChan @ShiChan.day @ShiChan.dawn))) => (@Eq.refl.{((0) + 1)} (∀ (x5 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.dawn x2 @ShiChan.day))) x3) (@ShiChan.rec.{0} (fun (x4 : @ShiChan) => (∀ (x5 : (@Not (@Eq.{((0) + 1)} @ShiChan x4 @ShiChan.rooster))), (@Eq.{((0) + 1)} (∀ (x6 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.rooster x2 x4) (x0 x4)))) (fun (x4 : (@Not (@Eq.{((0) + 1)} @ShiChan @ShiChan.dawn @ShiChan.rooster))) => (@Eq.refl.{((0) + 1)} (∀ (x5 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.rooster x2 @ShiChan.dawn))) (fun (x4 : (@Not (@Eq.{((0) + 1)} @ShiChan @ShiChan.rooster @ShiChan.rooster))) => (@false_elim_prop (@Eq.{((0) + 1)} (∀ (x5 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.rooster x2 @ShiChan.rooster) (x0 @ShiChan.rooster)) (x4 (@Eq.refl.{((0) + 1)} @ShiChan @ShiChan.rooster)))) (fun (x4 : (@Not (@Eq.{((0) + 1)} @ShiChan @ShiChan.day @ShiChan.rooster))) => (@Eq.refl.{((0) + 1)} (∀ (x5 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.rooster x2 @ShiChan.day))) x3) (@ShiChan.rec.{0} (fun (x4 : @ShiChan) => (∀ (x5 : (@Not (@Eq.{((0) + 1)} @ShiChan x4 @ShiChan.day))), (@Eq.{((0) + 1)} (∀ (x6 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.day x2 x4) (x0 x4)))) (fun (x4 : (@Not (@Eq.{((0) + 1)} @ShiChan @ShiChan.dawn @ShiChan.day))) => (@Eq.refl.{((0) + 1)} (∀ (x5 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.day x2 @ShiChan.dawn))) (fun (x4 : (@Not (@Eq.{((0) + 1)} @ShiChan @ShiChan.rooster @ShiChan.day))) => (@Eq.refl.{((0) + 1)} (∀ (x5 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.day x2 @ShiChan.rooster))) (fun (x4 : (@Not (@Eq.{((0) + 1)} @ShiChan @ShiChan.day @ShiChan.day))) => (@false_elim_prop (@Eq.{((0) + 1)} (∀ (x5 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.day x2 @ShiChan.day) (x0 @ShiChan.day)) (x4 (@Eq.refl.{((0) + 1)} @ShiChan @ShiChan.day)))) x3) x1)))))
+
+def shi_follow_dawn : (∀ (x0 : @ShiChan), (∀ (x1 : @ShiScene), @Bool)) :=
+  (fun (x0 : @ShiChan) => (fun (x1 : @ShiScene) => (@shi_scene_read @ShiChan.dawn x1)))
+
+def shi_dawn_system : (@ShiSystem.{0, 0, 0, 0} @ShiScene @ShiChan (fun (x0 : @ShiChan) => @Bool) (∀ (x0 : @ShiScene), @Bool)) :=
+  (@ShiSystem.mk.{0, 0, 0, 0} @ShiScene @ShiChan (fun (x0 : @ShiChan) => @Bool) (∀ (x0 : @ShiScene), @Bool) @shi_scene_read @shi_follow_dawn (fun (x0 : (∀ (x0 : @ShiChan), (∀ (x1 : @ShiScene), @Bool))) => (fun (x1 : @ShiScene) => (@ShiScene.mk (x0 @ShiChan.dawn x1) (x0 @ShiChan.rooster x1) (x0 @ShiChan.day x1)))) @shi_scene_override @shi_scene_override_eq @shi_scene_override_ne)
+
+def shi_self_scope : (∀ (x0 : @ShiChan), (∀ (x1 : @ShiChan), (Sort 0))) :=
+  (fun (x0 : @ShiChan) => (fun (x1 : @ShiChan) => (@Eq.{((0) + 1)} @ShiChan x0 x1)))
+
+def shi_allow_crow : (∀ (x0 : @ShiChan), (∀ (x1 : (∀ (x1 : @ShiScene), @Bool)), (Sort 0))) :=
+  (fun (x0 : @ShiChan) => (fun (x1 : (∀ (x1 : @ShiScene), @Bool)) => (@And (@Eq.{((0) + 1)} @ShiChan x0 @ShiChan.rooster) (∀ (x2 : @ShiScene), (@Eq.{((0) + 1)} @Bool (x1 x2) @Bool.true)))))
+
+theorem shi_crow_isolated : (@shi_isolated.{0, 0, 0, 0} @ShiScene @ShiChan (fun (x0 : @ShiChan) => @Bool) (∀ (x0 : @ShiScene), @Bool) @shi_dawn_system @shi_follow_dawn @shi_self_scope @shi_allow_crow) :=
+  (@And.intro (∀ (x0 : @ShiChan), (@shi_self_scope x0 x0)) (∀ (x0 : @ShiChan), (∀ (x1 : (∀ (x1 : @ShiScene), @Bool)), (∀ (x2 : @ShiChan), (∀ (x3 : @ShiScene), (∀ (x4 : (@shi_allow_crow x0 x1)), (∀ (x5 : (@Not (@shi_self_scope x0 x2))), (@Eq.{((0) + 1)} ((fun (x6 : @ShiChan) => @Bool) x2) (@shi_channel.{0, 0, 0, 0} @ShiScene @ShiChan (fun (x6 : @ShiChan) => @Bool) (∀ (x6 : @ShiScene), @Bool) @shi_dawn_system x2 (@shi_do.{0, 0, 0, 0} @ShiScene @ShiChan (fun (x6 : @ShiChan) => @Bool) (∀ (x6 : @ShiScene), @Bool) @shi_dawn_system @shi_follow_dawn x0 x1 x3)) (@shi_channel.{0, 0, 0, 0} @ShiScene @ShiChan (fun (x6 : @ShiChan) => @Bool) (∀ (x6 : @ShiScene), @Bool) @shi_dawn_system x2 (@shi_let.{0, 0, 0, 0} @ShiScene @ShiChan (fun (x6 : @ShiChan) => @Bool) (∀ (x6 : @ShiScene), @Bool) @shi_dawn_system @shi_follow_dawn x3))))))))) (fun (x0 : @ShiChan) => (@Eq.refl.{((0) + 1)} @ShiChan x0)) (fun (x0 : @ShiChan) => (fun (x1 : (∀ (x1 : @ShiScene), @Bool)) => (fun (x2 : @ShiChan) => (fun (x3 : @ShiScene) => (fun (x4 : (@shi_allow_crow x0 x1)) => (fun (x5 : (@Not (@shi_self_scope x0 x2))) => (@And.rec.{0} (@Eq.{((0) + 1)} @ShiChan x0 @ShiChan.rooster) (∀ (x6 : @ShiScene), (@Eq.{((0) + 1)} @Bool (x1 x6) @Bool.true)) (fun (x6 : (@shi_allow_crow x0 x1)) => (@Eq.{((0) + 1)} ((fun (x7 : @ShiChan) => @Bool) x2) (@shi_channel.{0, 0, 0, 0} @ShiScene @ShiChan (fun (x7 : @ShiChan) => @Bool) (∀ (x7 : @ShiScene), @Bool) @shi_dawn_system x2 (@shi_do.{0, 0, 0, 0} @ShiScene @ShiChan (fun (x7 : @ShiChan) => @Bool) (∀ (x7 : @ShiScene), @Bool) @shi_dawn_system @shi_follow_dawn x0 x1 x3)) (@shi_channel.{0, 0, 0, 0} @ShiScene @ShiChan (fun (x7 : @ShiChan) => @Bool) (∀ (x7 : @ShiScene), @Bool) @shi_dawn_system x2 (@shi_let.{0, 0, 0, 0} @ShiScene @ShiChan (fun (x7 : @ShiChan) => @Bool) (∀ (x7 : @ShiScene), @Bool) @shi_dawn_system @shi_follow_dawn x3)))) (fun (x6 : (@Eq.{((0) + 1)} @ShiChan x0 @ShiChan.rooster)) => (fun (x7 : (∀ (x7 : @ShiScene), (@Eq.{((0) + 1)} @Bool (x1 x7) @Bool.true))) => (@eq_subst.{((0) + 1)} @ShiChan (fun (x8 : @ShiChan) => (∀ (x9 : (@Not (@Eq.{((0) + 1)} @ShiChan x8 x2))), (@Eq.{((0) + 1)} @Bool (@shi_scene_read x2 (@shi_do.{0, 0, 0, 0} @ShiScene @ShiChan (fun (x10 : @ShiChan) => @Bool) (∀ (x10 : @ShiScene), @Bool) @shi_dawn_system @shi_follow_dawn x8 x1 x3)) (@shi_scene_read x2 (@shi_let.{0, 0, 0, 0} @ShiScene @ShiChan (fun (x10 : @ShiChan) => @Bool) (∀ (x10 : @ShiScene), @Bool) @shi_dawn_system @shi_follow_dawn x3))))) @ShiChan.rooster x0 (@eq_symm.{((0) + 1)} @ShiChan x0 @ShiChan.rooster x6) (@ShiChan.rec.{0} (fun (x8 : @ShiChan) => (∀ (x9 : (@Not (@Eq.{((0) + 1)} @ShiChan @ShiChan.rooster x8))), (@Eq.{((0) + 1)} @Bool (@shi_scene_read x8 (@shi_do.{0, 0, 0, 0} @ShiScene @ShiChan (fun (x10 : @ShiChan) => @Bool) (∀ (x10 : @ShiScene), @Bool) @shi_dawn_system @shi_follow_dawn @ShiChan.rooster x1 x3)) (@shi_scene_read x8 (@shi_let.{0, 0, 0, 0} @ShiScene @ShiChan (fun (x10 : @ShiChan) => @Bool) (∀ (x10 : @ShiScene), @Bool) @shi_dawn_system @shi_follow_dawn x3))))) (fun (x8 : (@Not (@Eq.{((0) + 1)} @ShiChan @ShiChan.rooster @ShiChan.dawn))) => (@Eq.refl.{((0) + 1)} @Bool (@shi_scene_read @ShiChan.dawn (@shi_do.{0, 0, 0, 0} @ShiScene @ShiChan (fun (x9 : @ShiChan) => @Bool) (∀ (x9 : @ShiScene), @Bool) @shi_dawn_system @shi_follow_dawn @ShiChan.rooster x1 x3)))) (fun (x8 : (@Not (@Eq.{((0) + 1)} @ShiChan @ShiChan.rooster @ShiChan.rooster))) => (@false_elim_prop (@Eq.{((0) + 1)} @Bool (@shi_scene_read @ShiChan.rooster (@shi_do.{0, 0, 0, 0} @ShiScene @ShiChan (fun (x9 : @ShiChan) => @Bool) (∀ (x9 : @ShiScene), @Bool) @shi_dawn_system @shi_follow_dawn @ShiChan.rooster x1 x3)) (@shi_scene_read @ShiChan.rooster (@shi_let.{0, 0, 0, 0} @ShiScene @ShiChan (fun (x9 : @ShiChan) => @Bool) (∀ (x9 : @ShiScene), @Bool) @shi_dawn_system @shi_follow_dawn x3))) (x8 (@Eq.refl.{((0) + 1)} @ShiChan @ShiChan.rooster)))) (fun (x8 : (@Not (@Eq.{((0) + 1)} @ShiChan @ShiChan.rooster @ShiChan.day))) => (@Eq.refl.{((0) + 1)} @Bool (@shi_scene_read @ShiChan.day (@shi_do.{0, 0, 0, 0} @ShiScene @ShiChan (fun (x9 : @ShiChan) => @Bool) (∀ (x9 : @ShiScene), @Bool) @shi_dawn_system @shi_follow_dawn @ShiChan.rooster x1 x3)))) x2) x5))) x4))))))))
+
+end
+end DaoliKernelV2Export
+
+end WenCone.shi_crow_isolated
+
+namespace WenCone.shi_passive_not_entails
+set_option autoImplicit false
+set_option genInjectivity false
+set_option linter.unusedVariables false
+
+namespace DaoliKernelV2Export
+noncomputable section
+
+inductive False : (Sort 0) where
+
+def Not : (∀ (x0 : (Sort 0)), (Sort 0)) :=
+  (fun (x0 : (Sort 0)) => (∀ (x1 : x0), @False))
+
+def false_elim.{u0} : (∀ (x0 : (Sort u0)), (∀ (x1 : @False), x0)) :=
+  (fun (x0 : (Sort u0)) => (fun (x1 : @False) => (@False.rec.{u0} (fun (x2 : @False) => x0) x1)))
+
+theorem false_elim_prop : (∀ (x0 : (Sort 0)), (∀ (x1 : @False), x0)) :=
+  (fun (x0 : (Sort 0)) => (fun (x1 : @False) => (@false_elim.{0} x0 x1)))
+
+inductive True : (Sort 0) where
+  | intro : @True
+
+inductive Eq.{u0} : (∀ (x0 : (Sort u0)), (∀ (x1 : x0), (∀ (x2 : x0), (Sort 0)))) where
+  | refl : (∀ (x0 : (Sort u0)), (∀ (x1 : x0), (@Eq x0 x1 x1)))
+
+theorem eq_subst.{u0} : (∀ (x0 : (Sort u0)), (∀ (x1 : (∀ (x1 : x0), (Sort 0))), (∀ (x2 : x0), (∀ (x3 : x0), (∀ (x4 : (@Eq.{u0} x0 x2 x3)), (∀ (x5 : (x1 x2)), (x1 x3))))))) :=
+  (fun (x0 : (Sort u0)) => (fun (x1 : (∀ (x1 : x0), (Sort 0))) => (fun (x2 : x0) => (fun (x3 : x0) => (fun (x4 : (@Eq.{u0} x0 x2 x3)) => (fun (x5 : (x1 x2)) => (@Eq.rec.{0, u0} x0 x2 (fun (x6 : x0) => (fun (x7 : (@Eq.{u0} x0 x2 x6)) => (x1 x6))) x5 x3 x4)))))))
+
+theorem eq_symm.{u0} : (∀ (x0 : (Sort u0)), (∀ (x1 : x0), (∀ (x2 : x0), (∀ (x3 : (@Eq.{u0} x0 x1 x2)), (@Eq.{u0} x0 x2 x1))))) :=
+  (fun (x0 : (Sort u0)) => (fun (x1 : x0) => (fun (x2 : x0) => (fun (x3 : (@Eq.{u0} x0 x1 x2)) => (@eq_subst.{u0} x0 (fun (x4 : x0) => (@Eq.{u0} x0 x4 x1)) x1 x2 x3 (@Eq.refl.{u0} x0 x1))))))
+
+theorem eq_trans.{u0} : (∀ (x0 : (Sort u0)), (∀ (x1 : x0), (∀ (x2 : x0), (∀ (x3 : x0), (∀ (x4 : (@Eq.{u0} x0 x1 x2)), (∀ (x5 : (@Eq.{u0} x0 x2 x3)), (@Eq.{u0} x0 x1 x3))))))) :=
+  (fun (x0 : (Sort u0)) => (fun (x1 : x0) => (fun (x2 : x0) => (fun (x3 : x0) => (fun (x4 : (@Eq.{u0} x0 x1 x2)) => (fun (x5 : (@Eq.{u0} x0 x2 x3)) => (@eq_subst.{u0} x0 (fun (x6 : x0) => (@Eq.{u0} x0 x1 x6)) x2 x3 x5 x4)))))))
+
+inductive Bool : (Sort ((0) + 1)) where
+  | true : @Bool
+  | false : @Bool
+
+def bool_is_true : (∀ (x0 : @Bool), (Sort 0)) :=
+  (fun (x0 : @Bool) => (@Bool.rec.{((0) + 1)} (fun (x1 : @Bool) => (Sort 0)) @True @False x0))
+
+theorem true_ne_false : (@Not (@Eq.{((0) + 1)} @Bool @Bool.true @Bool.false)) :=
+  (fun (x0 : (@Eq.{((0) + 1)} @Bool @Bool.true @Bool.false)) => (@eq_subst.{((0) + 1)} @Bool @bool_is_true @Bool.true @Bool.false x0 @True.intro))
+
+inductive And : (∀ (x0 : (Sort 0)), (∀ (x1 : (Sort 0)), (Sort 0))) where
+  | intro : (∀ (x0 : (Sort 0)), (∀ (x1 : (Sort 0)), (∀ (x2 : x0), (∀ (x3 : x1), (@And x0 x1)))))
+
+inductive Exists.{u0} : (∀ (x0 : (Sort u0)), (∀ (x1 : (∀ (x1 : x0), (Sort 0))), (Sort 0))) where
+  | intro : (∀ (x0 : (Sort u0)), (∀ (x1 : (∀ (x1 : x0), (Sort 0))), (∀ (x2 : x0), (∀ (x3 : (x1 x2)), (@Exists x0 x1)))))
+
+inductive ShiSystem.{u0, u1, u2, u3} : (∀ (x0 : (Sort ((u0) + 1))), (∀ (x1 : (Sort ((u1) + 1))), (∀ (x2 : (∀ (x2 : x1), (Sort ((u2) + 1)))), (∀ (x3 : (Sort ((u3) + 1))), (Sort (((max u0 (max u1 (max u2 u3)))) + 1)))))) where
+  | mk : (∀ (x0 : (Sort ((u0) + 1))), (∀ (x1 : (Sort ((u1) + 1))), (∀ (x2 : (∀ (x2 : x1), (Sort ((u2) + 1)))), (∀ (x3 : (Sort ((u3) + 1))), (∀ (x4 : (∀ (x4 : x1), (∀ (x5 : x0), (x2 x4)))), (∀ (x5 : (∀ (x5 : x1), x3)), (∀ (x6 : (∀ (x6 : (∀ (x6 : x1), x3)), (∀ (x7 : x0), x0))), (∀ (x7 : (∀ (x7 : (∀ (x7 : x1), x3)), (∀ (x8 : x1), (∀ (x9 : x3), (∀ (x10 : x1), x3))))), (∀ (x8 : (∀ (x8 : (∀ (x8 : x1), x3)), (∀ (x9 : x1), (∀ (x10 : x3), (@Eq.{((u3) + 1)} x3 (x7 x8 x9 x10 x9) x10))))), (∀ (x9 : (∀ (x9 : (∀ (x9 : x1), x3)), (∀ (x10 : x1), (∀ (x11 : x3), (∀ (x12 : x1), (∀ (x13 : (@Not (@Eq.{((u1) + 1)} x1 x12 x10))), (@Eq.{((u3) + 1)} x3 (x7 x9 x10 x11 x12) (x9 x12)))))))), (@ShiSystem x0 x1 x2 x3)))))))))))
+
+def shi_channel.{u0, u1, u2, u3} : (∀ (x0 : (Sort ((u0) + 1))), (∀ (x1 : (Sort ((u1) + 1))), (∀ (x2 : (∀ (x2 : x1), (Sort ((u2) + 1)))), (∀ (x3 : (Sort ((u3) + 1))), (∀ (x4 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)), (∀ (x5 : x1), (∀ (x6 : x0), (x2 x5)))))))) :=
+  (fun (x0 : (Sort ((u0) + 1))) => (fun (x1 : (Sort ((u1) + 1))) => (fun (x2 : (∀ (x2 : x1), (Sort ((u2) + 1)))) => (fun (x3 : (Sort ((u3) + 1))) => (fun (x4 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)) => (@ShiSystem.rec.{(imax ((u1) + 1) (max ((u0) + 1) ((u2) + 1))), u0, u1, u2, u3} x0 x1 x2 x3 (fun (x5 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)) => (∀ (x6 : x1), (∀ (x7 : x0), (x2 x6)))) (fun (x5 : (∀ (x5 : x1), (∀ (x6 : x0), (x2 x5)))) => (fun (x6 : (∀ (x6 : x1), x3)) => (fun (x7 : (∀ (x7 : (∀ (x7 : x1), x3)), (∀ (x8 : x0), x0))) => (fun (x8 : (∀ (x8 : (∀ (x8 : x1), x3)), (∀ (x9 : x1), (∀ (x10 : x3), (∀ (x11 : x1), x3))))) => (fun (x9 : (∀ (x9 : (∀ (x9 : x1), x3)), (∀ (x10 : x1), (∀ (x11 : x3), (@Eq.{((u3) + 1)} x3 (x8 x9 x10 x11 x10) x11))))) => (fun (x10 : (∀ (x10 : (∀ (x10 : x1), x3)), (∀ (x11 : x1), (∀ (x12 : x3), (∀ (x13 : x1), (∀ (x14 : (@Not (@Eq.{((u1) + 1)} x1 x13 x11))), (@Eq.{((u3) + 1)} x3 (x8 x10 x11 x12 x13) (x10 x13)))))))) => x5)))))) x4))))))
+
+def shi_step_of.{u0, u1, u2, u3} : (∀ (x0 : (Sort ((u0) + 1))), (∀ (x1 : (Sort ((u1) + 1))), (∀ (x2 : (∀ (x2 : x1), (Sort ((u2) + 1)))), (∀ (x3 : (Sort ((u3) + 1))), (∀ (x4 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)), (∀ (x5 : (∀ (x5 : x1), x3)), (∀ (x6 : x0), x0))))))) :=
+  (fun (x0 : (Sort ((u0) + 1))) => (fun (x1 : (Sort ((u1) + 1))) => (fun (x2 : (∀ (x2 : x1), (Sort ((u2) + 1)))) => (fun (x3 : (Sort ((u3) + 1))) => (fun (x4 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)) => (@ShiSystem.rec.{(max (max ((u1) + 1) ((u3) + 1)) ((u0) + 1)), u0, u1, u2, u3} x0 x1 x2 x3 (fun (x5 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)) => (∀ (x6 : (∀ (x6 : x1), x3)), (∀ (x7 : x0), x0))) (fun (x5 : (∀ (x5 : x1), (∀ (x6 : x0), (x2 x5)))) => (fun (x6 : (∀ (x6 : x1), x3)) => (fun (x7 : (∀ (x7 : (∀ (x7 : x1), x3)), (∀ (x8 : x0), x0))) => (fun (x8 : (∀ (x8 : (∀ (x8 : x1), x3)), (∀ (x9 : x1), (∀ (x10 : x3), (∀ (x11 : x1), x3))))) => (fun (x9 : (∀ (x9 : (∀ (x9 : x1), x3)), (∀ (x10 : x1), (∀ (x11 : x3), (@Eq.{((u3) + 1)} x3 (x8 x9 x10 x11 x10) x11))))) => (fun (x10 : (∀ (x10 : (∀ (x10 : x1), x3)), (∀ (x11 : x1), (∀ (x12 : x3), (∀ (x13 : x1), (∀ (x14 : (@Not (@Eq.{((u1) + 1)} x1 x13 x11))), (@Eq.{((u3) + 1)} x3 (x8 x10 x11 x12 x13) (x10 x13)))))))) => x7)))))) x4))))))
+
+def shi_override.{u0, u1, u2, u3} : (∀ (x0 : (Sort ((u0) + 1))), (∀ (x1 : (Sort ((u1) + 1))), (∀ (x2 : (∀ (x2 : x1), (Sort ((u2) + 1)))), (∀ (x3 : (Sort ((u3) + 1))), (∀ (x4 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)), (∀ (x5 : (∀ (x5 : x1), x3)), (∀ (x6 : x1), (∀ (x7 : x3), (∀ (x8 : x1), x3))))))))) :=
+  (fun (x0 : (Sort ((u0) + 1))) => (fun (x1 : (Sort ((u1) + 1))) => (fun (x2 : (∀ (x2 : x1), (Sort ((u2) + 1)))) => (fun (x3 : (Sort ((u3) + 1))) => (fun (x4 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)) => (@ShiSystem.rec.{(imax (max ((u1) + 1) ((u3) + 1)) (imax ((u1) + 1) (imax ((u3) + 1) (max ((u1) + 1) ((u3) + 1))))), u0, u1, u2, u3} x0 x1 x2 x3 (fun (x5 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)) => (∀ (x6 : (∀ (x6 : x1), x3)), (∀ (x7 : x1), (∀ (x8 : x3), (∀ (x9 : x1), x3))))) (fun (x5 : (∀ (x5 : x1), (∀ (x6 : x0), (x2 x5)))) => (fun (x6 : (∀ (x6 : x1), x3)) => (fun (x7 : (∀ (x7 : (∀ (x7 : x1), x3)), (∀ (x8 : x0), x0))) => (fun (x8 : (∀ (x8 : (∀ (x8 : x1), x3)), (∀ (x9 : x1), (∀ (x10 : x3), (∀ (x11 : x1), x3))))) => (fun (x9 : (∀ (x9 : (∀ (x9 : x1), x3)), (∀ (x10 : x1), (∀ (x11 : x3), (@Eq.{((u3) + 1)} x3 (x8 x9 x10 x11 x10) x11))))) => (fun (x10 : (∀ (x10 : (∀ (x10 : x1), x3)), (∀ (x11 : x1), (∀ (x12 : x3), (∀ (x13 : x1), (∀ (x14 : (@Not (@Eq.{((u1) + 1)} x1 x13 x11))), (@Eq.{((u3) + 1)} x3 (x8 x10 x11 x12 x13) (x10 x13)))))))) => x8)))))) x4))))))
+
+def shi_do.{u0, u1, u2, u3} : (∀ (x0 : (Sort ((u0) + 1))), (∀ (x1 : (Sort ((u1) + 1))), (∀ (x2 : (∀ (x2 : x1), (Sort ((u2) + 1)))), (∀ (x3 : (Sort ((u3) + 1))), (∀ (x4 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)), (∀ (x5 : (∀ (x5 : x1), x3)), (∀ (x6 : x1), (∀ (x7 : x3), (∀ (x8 : x0), x0))))))))) :=
+  (fun (x0 : (Sort ((u0) + 1))) => (fun (x1 : (Sort ((u1) + 1))) => (fun (x2 : (∀ (x2 : x1), (Sort ((u2) + 1)))) => (fun (x3 : (Sort ((u3) + 1))) => (fun (x4 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)) => (fun (x5 : (∀ (x5 : x1), x3)) => (fun (x6 : x1) => (fun (x7 : x3) => (fun (x8 : x0) => (@shi_step_of.{u0, u1, u2, u3} x0 x1 x2 x3 x4 (@shi_override.{u0, u1, u2, u3} x0 x1 x2 x3 x4 x5 x6 x7) x8))))))))))
+
+def shi_let.{u0, u1, u2, u3} : (∀ (x0 : (Sort ((u0) + 1))), (∀ (x1 : (Sort ((u1) + 1))), (∀ (x2 : (∀ (x2 : x1), (Sort ((u2) + 1)))), (∀ (x3 : (Sort ((u3) + 1))), (∀ (x4 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)), (∀ (x5 : (∀ (x5 : x1), x3)), (∀ (x6 : x0), x0))))))) :=
+  (fun (x0 : (Sort ((u0) + 1))) => (fun (x1 : (Sort ((u1) + 1))) => (fun (x2 : (∀ (x2 : x1), (Sort ((u2) + 1)))) => (fun (x3 : (Sort ((u3) + 1))) => (fun (x4 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)) => (fun (x5 : (∀ (x5 : x1), x3)) => (fun (x6 : x0) => (@shi_step_of.{u0, u1, u2, u3} x0 x1 x2 x3 x4 x5 x6))))))))
+
+def shi_isolated.{u0, u1, u2, u3} : (∀ (x0 : (Sort ((u0) + 1))), (∀ (x1 : (Sort ((u1) + 1))), (∀ (x2 : (∀ (x2 : x1), (Sort ((u2) + 1)))), (∀ (x3 : (Sort ((u3) + 1))), (∀ (x4 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)), (∀ (x5 : (∀ (x5 : x1), x3)), (∀ (x6 : (∀ (x6 : x1), (∀ (x7 : x1), (Sort 0)))), (∀ (x7 : (∀ (x7 : x1), (∀ (x8 : x3), (Sort 0)))), (Sort 0))))))))) :=
+  (fun (x0 : (Sort ((u0) + 1))) => (fun (x1 : (Sort ((u1) + 1))) => (fun (x2 : (∀ (x2 : x1), (Sort ((u2) + 1)))) => (fun (x3 : (Sort ((u3) + 1))) => (fun (x4 : (@ShiSystem.{u0, u1, u2, u3} x0 x1 x2 x3)) => (fun (x5 : (∀ (x5 : x1), x3)) => (fun (x6 : (∀ (x6 : x1), (∀ (x7 : x1), (Sort 0)))) => (fun (x7 : (∀ (x7 : x1), (∀ (x8 : x3), (Sort 0)))) => (@And (∀ (x8 : x1), (x6 x8 x8)) (∀ (x8 : x1), (∀ (x9 : x3), (∀ (x10 : x1), (∀ (x11 : x0), (∀ (x12 : (x7 x8 x9)), (∀ (x13 : (@Not (x6 x8 x10))), (@Eq.{((u2) + 1)} (x2 x10) (@shi_channel.{u0, u1, u2, u3} x0 x1 x2 x3 x4 x10 (@shi_do.{u0, u1, u2, u3} x0 x1 x2 x3 x4 x5 x8 x9 x11)) (@shi_channel.{u0, u1, u2, u3} x0 x1 x2 x3 x4 x10 (@shi_let.{u0, u1, u2, u3} x0 x1 x2 x3 x4 x5 x11))))))))))))))))))
+
+def shi_closed.{u0, u1, u2, u3, u4} : (∀ (x0 : (Sort ((u0) + 1))), (∀ (x1 : (Sort ((u1) + 1))), (∀ (x2 : (Sort ((u2) + 1))), (∀ (x3 : (∀ (x3 : x2), (Sort ((u3) + 1)))), (∀ (x4 : (Sort ((u4) + 1))), (∀ (x5 : (∀ (x5 : x0), x1)), (∀ (x6 : (@ShiSystem.{u0, u2, u3, u4} x0 x2 x3 x4)), (∀ (x7 : (∀ (x7 : x2), x4)), (∀ (x8 : (∀ (x8 : x2), (∀ (x9 : x4), (Sort 0)))), (Sort 0)))))))))) :=
+  (fun (x0 : (Sort ((u0) + 1))) => (fun (x1 : (Sort ((u1) + 1))) => (fun (x2 : (Sort ((u2) + 1))) => (fun (x3 : (∀ (x3 : x2), (Sort ((u3) + 1)))) => (fun (x4 : (Sort ((u4) + 1))) => (fun (x5 : (∀ (x5 : x0), x1)) => (fun (x6 : (@ShiSystem.{u0, u2, u3, u4} x0 x2 x3 x4)) => (fun (x7 : (∀ (x7 : x2), x4)) => (fun (x8 : (∀ (x8 : x2), (∀ (x9 : x4), (Sort 0)))) => (∀ (x9 : x2), (∀ (x10 : x4), (∀ (x11 : (x8 x9 x10)), (∀ (x12 : x0), (∀ (x13 : x0), (∀ (x14 : (@Eq.{((u1) + 1)} x1 (x5 x12) (x5 x13))), (@Eq.{((u1) + 1)} x1 (x5 (@shi_do.{u0, u2, u3, u4} x0 x2 x3 x4 x6 x7 x9 x10 x12)) (x5 (@shi_do.{u0, u2, u3, u4} x0 x2 x3 x4 x6 x7 x9 x10 x13))))))))))))))))))
+
+def shi_quotient.{u0, u1, u2, u3, u4} : (∀ (x0 : (Sort ((u0) + 1))), (∀ (x1 : (Sort ((u1) + 1))), (∀ (x2 : (Sort ((u2) + 1))), (∀ (x3 : (∀ (x3 : x2), (Sort ((u3) + 1)))), (∀ (x4 : (Sort ((u4) + 1))), (∀ (x5 : (∀ (x5 : x0), x1)), (∀ (x6 : (@ShiSystem.{u0, u2, u3, u4} x0 x2 x3 x4)), (∀ (x7 : (∀ (x7 : x2), x4)), (∀ (x8 : (∀ (x8 : x2), (∀ (x9 : x2), (Sort 0)))), (∀ (x9 : (∀ (x9 : x2), (∀ (x10 : x4), (Sort 0)))), (Sort 0))))))))))) :=
+  (fun (x0 : (Sort ((u0) + 1))) => (fun (x1 : (Sort ((u1) + 1))) => (fun (x2 : (Sort ((u2) + 1))) => (fun (x3 : (∀ (x3 : x2), (Sort ((u3) + 1)))) => (fun (x4 : (Sort ((u4) + 1))) => (fun (x5 : (∀ (x5 : x0), x1)) => (fun (x6 : (@ShiSystem.{u0, u2, u3, u4} x0 x2 x3 x4)) => (fun (x7 : (∀ (x7 : x2), x4)) => (fun (x8 : (∀ (x8 : x2), (∀ (x9 : x2), (Sort 0)))) => (fun (x9 : (∀ (x9 : x2), (∀ (x10 : x4), (Sort 0)))) => (@And (@Exists.{(imax ((u1) + 1) (imax ((u2) + 1) (max ((u4) + 1) ((u1) + 1))))} (∀ (x10 : x1), (∀ (x11 : x2), (∀ (x12 : x4), x1))) (fun (x10 : (∀ (x10 : x1), (∀ (x11 : x2), (∀ (x12 : x4), x1)))) => (∀ (x11 : x2), (∀ (x12 : x4), (∀ (x13 : (x9 x11 x12)), (∀ (x14 : x0), (@Eq.{((u1) + 1)} x1 (x5 (@shi_do.{u0, u2, u3, u4} x0 x2 x3 x4 x6 x7 x11 x12 x14)) (x10 (x5 x14) x11 x12)))))))) (@shi_isolated.{u0, u2, u3, u4} x0 x2 x3 x4 x6 x7 x8 x9))))))))))))
+
+def shi_let_closed.{u0, u1, u2, u3, u4} : (∀ (x0 : (Sort ((u0) + 1))), (∀ (x1 : (Sort ((u1) + 1))), (∀ (x2 : (Sort ((u2) + 1))), (∀ (x3 : (∀ (x3 : x2), (Sort ((u3) + 1)))), (∀ (x4 : (Sort ((u4) + 1))), (∀ (x5 : (∀ (x5 : x0), x1)), (∀ (x6 : (@ShiSystem.{u0, u2, u3, u4} x0 x2 x3 x4)), (∀ (x7 : (∀ (x7 : x2), x4)), (Sort 0))))))))) :=
+  (fun (x0 : (Sort ((u0) + 1))) => (fun (x1 : (Sort ((u1) + 1))) => (fun (x2 : (Sort ((u2) + 1))) => (fun (x3 : (∀ (x3 : x2), (Sort ((u3) + 1)))) => (fun (x4 : (Sort ((u4) + 1))) => (fun (x5 : (∀ (x5 : x0), x1)) => (fun (x6 : (@ShiSystem.{u0, u2, u3, u4} x0 x2 x3 x4)) => (fun (x7 : (∀ (x7 : x2), x4)) => (∀ (x8 : x0), (∀ (x9 : x0), (∀ (x10 : (@Eq.{((u1) + 1)} x1 (x5 x8) (x5 x9))), (@Eq.{((u1) + 1)} x1 (x5 (@shi_let.{u0, u2, u3, u4} x0 x2 x3 x4 x6 x7 x8)) (x5 (@shi_let.{u0, u2, u3, u4} x0 x2 x3 x4 x6 x7 x9))))))))))))))
+
+def shi_split.{u0, u1} : (∀ (x0 : (Sort ((u0) + 1))), (∀ (x1 : (Sort ((u1) + 1))), (∀ (x2 : (∀ (x2 : x0), x1)), (∀ (x3 : (∀ (x3 : x0), (Sort 0))), (Sort 0))))) :=
+  (fun (x0 : (Sort ((u0) + 1))) => (fun (x1 : (Sort ((u1) + 1))) => (fun (x2 : (∀ (x2 : x0), x1)) => (fun (x3 : (∀ (x3 : x0), (Sort 0))) => (@Exists.{((u0) + 1)} x0 (fun (x4 : x0) => (@Exists.{((u0) + 1)} x0 (fun (x5 : x0) => (@And (@Eq.{((u1) + 1)} x1 (x2 x4) (x2 x5)) (@And (x3 x4) (@Not (x3 x5))))))))))))
+
+inductive ShiChan : (Sort ((0) + 1)) where
+  | dawn : @ShiChan
+  | rooster : @ShiChan
+  | day : @ShiChan
+
+inductive ShiScene : (Sort ((0) + 1)) where
+  | mk : (∀ (x0 : @Bool), (∀ (x1 : @Bool), (∀ (x2 : @Bool), @ShiScene)))
+
+def shi_scene_read : (∀ (x0 : @ShiChan), (∀ (x1 : @ShiScene), @Bool)) :=
+  (fun (x0 : @ShiChan) => (fun (x1 : @ShiScene) => (@ShiScene.rec.{((0) + 1)} (fun (x2 : @ShiScene) => @Bool) (fun (x2 : @Bool) => (fun (x3 : @Bool) => (fun (x4 : @Bool) => (@ShiChan.rec.{((0) + 1)} (fun (x5 : @ShiChan) => @Bool) x2 x3 x4 x0)))) x1)))
+
+def shi_scene_override : (∀ (x0 : (∀ (x0 : @ShiChan), (∀ (x1 : @ShiScene), @Bool))), (∀ (x1 : @ShiChan), (∀ (x2 : (∀ (x2 : @ShiScene), @Bool)), (∀ (x3 : @ShiChan), (∀ (x4 : @ShiScene), @Bool))))) :=
+  (fun (x0 : (∀ (x0 : @ShiChan), (∀ (x1 : @ShiScene), @Bool))) => (fun (x1 : @ShiChan) => (fun (x2 : (∀ (x2 : @ShiScene), @Bool)) => (fun (x3 : @ShiChan) => (@ShiChan.rec.{((0) + 1)} (fun (x4 : @ShiChan) => (∀ (x5 : @ShiScene), @Bool)) (@ShiChan.rec.{((0) + 1)} (fun (x4 : @ShiChan) => (∀ (x5 : @ShiScene), @Bool)) x2 (x0 @ShiChan.rooster) (x0 @ShiChan.day) x3) (@ShiChan.rec.{((0) + 1)} (fun (x4 : @ShiChan) => (∀ (x5 : @ShiScene), @Bool)) (x0 @ShiChan.dawn) x2 (x0 @ShiChan.day) x3) (@ShiChan.rec.{((0) + 1)} (fun (x4 : @ShiChan) => (∀ (x5 : @ShiScene), @Bool)) (x0 @ShiChan.dawn) (x0 @ShiChan.rooster) x2 x3) x1)))))
+
+theorem shi_scene_override_eq : (∀ (x0 : (∀ (x0 : @ShiChan), (∀ (x1 : @ShiScene), @Bool))), (∀ (x1 : @ShiChan), (∀ (x2 : (∀ (x2 : @ShiScene), @Bool)), (@Eq.{((0) + 1)} (∀ (x3 : @ShiScene), @Bool) (@shi_scene_override x0 x1 x2 x1) x2)))) :=
+  (fun (x0 : (∀ (x0 : @ShiChan), (∀ (x1 : @ShiScene), @Bool))) => (fun (x1 : @ShiChan) => (fun (x2 : (∀ (x2 : @ShiScene), @Bool)) => (@ShiChan.rec.{0} (fun (x3 : @ShiChan) => (@Eq.{((0) + 1)} (∀ (x4 : @ShiScene), @Bool) (@shi_scene_override x0 x3 x2 x3) x2)) (@Eq.refl.{((0) + 1)} (∀ (x3 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.dawn x2 @ShiChan.dawn)) (@Eq.refl.{((0) + 1)} (∀ (x3 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.rooster x2 @ShiChan.rooster)) (@Eq.refl.{((0) + 1)} (∀ (x3 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.day x2 @ShiChan.day)) x1))))
+
+theorem shi_scene_override_ne : (∀ (x0 : (∀ (x0 : @ShiChan), (∀ (x1 : @ShiScene), @Bool))), (∀ (x1 : @ShiChan), (∀ (x2 : (∀ (x2 : @ShiScene), @Bool)), (∀ (x3 : @ShiChan), (∀ (x4 : (@Not (@Eq.{((0) + 1)} @ShiChan x3 x1))), (@Eq.{((0) + 1)} (∀ (x5 : @ShiScene), @Bool) (@shi_scene_override x0 x1 x2 x3) (x0 x3))))))) :=
+  (fun (x0 : (∀ (x0 : @ShiChan), (∀ (x1 : @ShiScene), @Bool))) => (fun (x1 : @ShiChan) => (fun (x2 : (∀ (x2 : @ShiScene), @Bool)) => (fun (x3 : @ShiChan) => (@ShiChan.rec.{0} (fun (x4 : @ShiChan) => (∀ (x5 : (@Not (@Eq.{((0) + 1)} @ShiChan x3 x4))), (@Eq.{((0) + 1)} (∀ (x6 : @ShiScene), @Bool) (@shi_scene_override x0 x4 x2 x3) (x0 x3)))) (@ShiChan.rec.{0} (fun (x4 : @ShiChan) => (∀ (x5 : (@Not (@Eq.{((0) + 1)} @ShiChan x4 @ShiChan.dawn))), (@Eq.{((0) + 1)} (∀ (x6 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.dawn x2 x4) (x0 x4)))) (fun (x4 : (@Not (@Eq.{((0) + 1)} @ShiChan @ShiChan.dawn @ShiChan.dawn))) => (@false_elim_prop (@Eq.{((0) + 1)} (∀ (x5 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.dawn x2 @ShiChan.dawn) (x0 @ShiChan.dawn)) (x4 (@Eq.refl.{((0) + 1)} @ShiChan @ShiChan.dawn)))) (fun (x4 : (@Not (@Eq.{((0) + 1)} @ShiChan @ShiChan.rooster @ShiChan.dawn))) => (@Eq.refl.{((0) + 1)} (∀ (x5 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.dawn x2 @ShiChan.rooster))) (fun (x4 : (@Not (@Eq.{((0) + 1)} @ShiChan @ShiChan.day @ShiChan.dawn))) => (@Eq.refl.{((0) + 1)} (∀ (x5 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.dawn x2 @ShiChan.day))) x3) (@ShiChan.rec.{0} (fun (x4 : @ShiChan) => (∀ (x5 : (@Not (@Eq.{((0) + 1)} @ShiChan x4 @ShiChan.rooster))), (@Eq.{((0) + 1)} (∀ (x6 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.rooster x2 x4) (x0 x4)))) (fun (x4 : (@Not (@Eq.{((0) + 1)} @ShiChan @ShiChan.dawn @ShiChan.rooster))) => (@Eq.refl.{((0) + 1)} (∀ (x5 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.rooster x2 @ShiChan.dawn))) (fun (x4 : (@Not (@Eq.{((0) + 1)} @ShiChan @ShiChan.rooster @ShiChan.rooster))) => (@false_elim_prop (@Eq.{((0) + 1)} (∀ (x5 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.rooster x2 @ShiChan.rooster) (x0 @ShiChan.rooster)) (x4 (@Eq.refl.{((0) + 1)} @ShiChan @ShiChan.rooster)))) (fun (x4 : (@Not (@Eq.{((0) + 1)} @ShiChan @ShiChan.day @ShiChan.rooster))) => (@Eq.refl.{((0) + 1)} (∀ (x5 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.rooster x2 @ShiChan.day))) x3) (@ShiChan.rec.{0} (fun (x4 : @ShiChan) => (∀ (x5 : (@Not (@Eq.{((0) + 1)} @ShiChan x4 @ShiChan.day))), (@Eq.{((0) + 1)} (∀ (x6 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.day x2 x4) (x0 x4)))) (fun (x4 : (@Not (@Eq.{((0) + 1)} @ShiChan @ShiChan.dawn @ShiChan.day))) => (@Eq.refl.{((0) + 1)} (∀ (x5 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.day x2 @ShiChan.dawn))) (fun (x4 : (@Not (@Eq.{((0) + 1)} @ShiChan @ShiChan.rooster @ShiChan.day))) => (@Eq.refl.{((0) + 1)} (∀ (x5 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.day x2 @ShiChan.rooster))) (fun (x4 : (@Not (@Eq.{((0) + 1)} @ShiChan @ShiChan.day @ShiChan.day))) => (@false_elim_prop (@Eq.{((0) + 1)} (∀ (x5 : @ShiScene), @Bool) (@shi_scene_override x0 @ShiChan.day x2 @ShiChan.day) (x0 @ShiChan.day)) (x4 (@Eq.refl.{((0) + 1)} @ShiChan @ShiChan.day)))) x3) x1)))))
+
+def shi_follow_dawn : (∀ (x0 : @ShiChan), (∀ (x1 : @ShiScene), @Bool)) :=
+  (fun (x0 : @ShiChan) => (fun (x1 : @ShiScene) => (@shi_scene_read @ShiChan.dawn x1)))
+
+def shi_dawn_system : (@ShiSystem.{0, 0, 0, 0} @ShiScene @ShiChan (fun (x0 : @ShiChan) => @Bool) (∀ (x0 : @ShiScene), @Bool)) :=
+  (@ShiSystem.mk.{0, 0, 0, 0} @ShiScene @ShiChan (fun (x0 : @ShiChan) => @Bool) (∀ (x0 : @ShiScene), @Bool) @shi_scene_read @shi_follow_dawn (fun (x0 : (∀ (x0 : @ShiChan), (∀ (x1 : @ShiScene), @Bool))) => (fun (x1 : @ShiScene) => (@ShiScene.mk (x0 @ShiChan.dawn x1) (x0 @ShiChan.rooster x1) (x0 @ShiChan.day x1)))) @shi_scene_override @shi_scene_override_eq @shi_scene_override_ne)
+
+def shi_crow : (∀ (x0 : @ShiScene), @Bool) :=
+  (fun (x0 : @ShiScene) => @Bool.true)
+
+def shi_window : (∀ (x0 : @ShiScene), @Bool) :=
+  (fun (x0 : @ShiScene) => (@ShiScene.rec.{((0) + 1)} (fun (x1 : @ShiScene) => @Bool) (fun (x1 : @Bool) => (fun (x2 : @Bool) => (fun (x3 : @Bool) => (@Bool.rec.{((0) + 1)} (fun (x4 : @Bool) => @Bool) x3 (@Bool.rec.{((0) + 1)} (fun (x4 : @Bool) => @Bool) @Bool.false @Bool.true x3) x2)))) x0))
+
+def shi_self_scope : (∀ (x0 : @ShiChan), (∀ (x1 : @ShiChan), (Sort 0))) :=
+  (fun (x0 : @ShiChan) => (fun (x1 : @ShiChan) => (@Eq.{((0) + 1)} @ShiChan x0 x1)))
+
+def shi_allow_crow : (∀ (x0 : @ShiChan), (∀ (x1 : (∀ (x1 : @ShiScene), @Bool)), (Sort 0))) :=
+  (fun (x0 : @ShiChan) => (fun (x1 : (∀ (x1 : @ShiScene), @Bool)) => (@And (@Eq.{((0) + 1)} @ShiChan x0 @ShiChan.rooster) (∀ (x2 : @ShiScene), (@Eq.{((0) + 1)} @Bool (x1 x2) @Bool.true)))))
+
+theorem shi_crow_splits : (@Not (@shi_closed.{0, 0, 0, 0, 0} @ShiScene @Bool @ShiChan (fun (x0 : @ShiChan) => @Bool) (∀ (x0 : @ShiScene), @Bool) @shi_window @shi_dawn_system @shi_follow_dawn @shi_allow_crow)) :=
+  (fun (x0 : (@shi_closed.{0, 0, 0, 0, 0} @ShiScene @Bool @ShiChan (fun (x0 : @ShiChan) => @Bool) (∀ (x0 : @ShiScene), @Bool) @shi_window @shi_dawn_system @shi_follow_dawn @shi_allow_crow)) => (@true_ne_false (x0 @ShiChan.rooster @shi_crow (@And.intro (@Eq.{((0) + 1)} @ShiChan @ShiChan.rooster @ShiChan.rooster) (∀ (x1 : @ShiScene), (@Eq.{((0) + 1)} @Bool (@shi_crow x1) @Bool.true)) (@Eq.refl.{((0) + 1)} @ShiChan @ShiChan.rooster) (fun (x1 : @ShiScene) => (@Eq.refl.{((0) + 1)} @Bool (@shi_crow x1)))) (@ShiScene.mk @Bool.true @Bool.true @Bool.true) (@ShiScene.mk @Bool.false @Bool.false @Bool.false) (@Eq.refl.{((0) + 1)} @Bool (@shi_window (@ShiScene.mk @Bool.true @Bool.true @Bool.true))))))
+
+theorem shi_crow_isolated : (@shi_isolated.{0, 0, 0, 0} @ShiScene @ShiChan (fun (x0 : @ShiChan) => @Bool) (∀ (x0 : @ShiScene), @Bool) @shi_dawn_system @shi_follow_dawn @shi_self_scope @shi_allow_crow) :=
+  (@And.intro (∀ (x0 : @ShiChan), (@shi_self_scope x0 x0)) (∀ (x0 : @ShiChan), (∀ (x1 : (∀ (x1 : @ShiScene), @Bool)), (∀ (x2 : @ShiChan), (∀ (x3 : @ShiScene), (∀ (x4 : (@shi_allow_crow x0 x1)), (∀ (x5 : (@Not (@shi_self_scope x0 x2))), (@Eq.{((0) + 1)} ((fun (x6 : @ShiChan) => @Bool) x2) (@shi_channel.{0, 0, 0, 0} @ShiScene @ShiChan (fun (x6 : @ShiChan) => @Bool) (∀ (x6 : @ShiScene), @Bool) @shi_dawn_system x2 (@shi_do.{0, 0, 0, 0} @ShiScene @ShiChan (fun (x6 : @ShiChan) => @Bool) (∀ (x6 : @ShiScene), @Bool) @shi_dawn_system @shi_follow_dawn x0 x1 x3)) (@shi_channel.{0, 0, 0, 0} @ShiScene @ShiChan (fun (x6 : @ShiChan) => @Bool) (∀ (x6 : @ShiScene), @Bool) @shi_dawn_system x2 (@shi_let.{0, 0, 0, 0} @ShiScene @ShiChan (fun (x6 : @ShiChan) => @Bool) (∀ (x6 : @ShiScene), @Bool) @shi_dawn_system @shi_follow_dawn x3))))))))) (fun (x0 : @ShiChan) => (@Eq.refl.{((0) + 1)} @ShiChan x0)) (fun (x0 : @ShiChan) => (fun (x1 : (∀ (x1 : @ShiScene), @Bool)) => (fun (x2 : @ShiChan) => (fun (x3 : @ShiScene) => (fun (x4 : (@shi_allow_crow x0 x1)) => (fun (x5 : (@Not (@shi_self_scope x0 x2))) => (@And.rec.{0} (@Eq.{((0) + 1)} @ShiChan x0 @ShiChan.rooster) (∀ (x6 : @ShiScene), (@Eq.{((0) + 1)} @Bool (x1 x6) @Bool.true)) (fun (x6 : (@shi_allow_crow x0 x1)) => (@Eq.{((0) + 1)} ((fun (x7 : @ShiChan) => @Bool) x2) (@shi_channel.{0, 0, 0, 0} @ShiScene @ShiChan (fun (x7 : @ShiChan) => @Bool) (∀ (x7 : @ShiScene), @Bool) @shi_dawn_system x2 (@shi_do.{0, 0, 0, 0} @ShiScene @ShiChan (fun (x7 : @ShiChan) => @Bool) (∀ (x7 : @ShiScene), @Bool) @shi_dawn_system @shi_follow_dawn x0 x1 x3)) (@shi_channel.{0, 0, 0, 0} @ShiScene @ShiChan (fun (x7 : @ShiChan) => @Bool) (∀ (x7 : @ShiScene), @Bool) @shi_dawn_system x2 (@shi_let.{0, 0, 0, 0} @ShiScene @ShiChan (fun (x7 : @ShiChan) => @Bool) (∀ (x7 : @ShiScene), @Bool) @shi_dawn_system @shi_follow_dawn x3)))) (fun (x6 : (@Eq.{((0) + 1)} @ShiChan x0 @ShiChan.rooster)) => (fun (x7 : (∀ (x7 : @ShiScene), (@Eq.{((0) + 1)} @Bool (x1 x7) @Bool.true))) => (@eq_subst.{((0) + 1)} @ShiChan (fun (x8 : @ShiChan) => (∀ (x9 : (@Not (@Eq.{((0) + 1)} @ShiChan x8 x2))), (@Eq.{((0) + 1)} @Bool (@shi_scene_read x2 (@shi_do.{0, 0, 0, 0} @ShiScene @ShiChan (fun (x10 : @ShiChan) => @Bool) (∀ (x10 : @ShiScene), @Bool) @shi_dawn_system @shi_follow_dawn x8 x1 x3)) (@shi_scene_read x2 (@shi_let.{0, 0, 0, 0} @ShiScene @ShiChan (fun (x10 : @ShiChan) => @Bool) (∀ (x10 : @ShiScene), @Bool) @shi_dawn_system @shi_follow_dawn x3))))) @ShiChan.rooster x0 (@eq_symm.{((0) + 1)} @ShiChan x0 @ShiChan.rooster x6) (@ShiChan.rec.{0} (fun (x8 : @ShiChan) => (∀ (x9 : (@Not (@Eq.{((0) + 1)} @ShiChan @ShiChan.rooster x8))), (@Eq.{((0) + 1)} @Bool (@shi_scene_read x8 (@shi_do.{0, 0, 0, 0} @ShiScene @ShiChan (fun (x10 : @ShiChan) => @Bool) (∀ (x10 : @ShiScene), @Bool) @shi_dawn_system @shi_follow_dawn @ShiChan.rooster x1 x3)) (@shi_scene_read x8 (@shi_let.{0, 0, 0, 0} @ShiScene @ShiChan (fun (x10 : @ShiChan) => @Bool) (∀ (x10 : @ShiScene), @Bool) @shi_dawn_system @shi_follow_dawn x3))))) (fun (x8 : (@Not (@Eq.{((0) + 1)} @ShiChan @ShiChan.rooster @ShiChan.dawn))) => (@Eq.refl.{((0) + 1)} @Bool (@shi_scene_read @ShiChan.dawn (@shi_do.{0, 0, 0, 0} @ShiScene @ShiChan (fun (x9 : @ShiChan) => @Bool) (∀ (x9 : @ShiScene), @Bool) @shi_dawn_system @shi_follow_dawn @ShiChan.rooster x1 x3)))) (fun (x8 : (@Not (@Eq.{((0) + 1)} @ShiChan @ShiChan.rooster @ShiChan.rooster))) => (@false_elim_prop (@Eq.{((0) + 1)} @Bool (@shi_scene_read @ShiChan.rooster (@shi_do.{0, 0, 0, 0} @ShiScene @ShiChan (fun (x9 : @ShiChan) => @Bool) (∀ (x9 : @ShiScene), @Bool) @shi_dawn_system @shi_follow_dawn @ShiChan.rooster x1 x3)) (@shi_scene_read @ShiChan.rooster (@shi_let.{0, 0, 0, 0} @ShiScene @ShiChan (fun (x9 : @ShiChan) => @Bool) (∀ (x9 : @ShiScene), @Bool) @shi_dawn_system @shi_follow_dawn x3))) (x8 (@Eq.refl.{((0) + 1)} @ShiChan @ShiChan.rooster)))) (fun (x8 : (@Not (@Eq.{((0) + 1)} @ShiChan @ShiChan.rooster @ShiChan.day))) => (@Eq.refl.{((0) + 1)} @Bool (@shi_scene_read @ShiChan.day (@shi_do.{0, 0, 0, 0} @ShiScene @ShiChan (fun (x9 : @ShiChan) => @Bool) (∀ (x9 : @ShiScene), @Bool) @shi_dawn_system @shi_follow_dawn @ShiChan.rooster x1 x3)))) x2) x5))) x4))))))))
+
+theorem shi_passive_not_entails : (@And (@shi_let_closed.{0, 0, 0, 0, 0} @ShiScene @Bool @ShiChan (fun (x0 : @ShiChan) => @Bool) (∀ (x0 : @ShiScene), @Bool) @shi_window @shi_dawn_system @shi_follow_dawn) (@And (@shi_isolated.{0, 0, 0, 0} @ShiScene @ShiChan (fun (x0 : @ShiChan) => @Bool) (∀ (x0 : @ShiScene), @Bool) @shi_dawn_system @shi_follow_dawn @shi_self_scope @shi_allow_crow) (@And (@shi_split.{0, 0} @ShiScene @Bool @shi_window (fun (x0 : @ShiScene) => (@Eq.{((0) + 1)} @Bool (@shi_window (@shi_do.{0, 0, 0, 0} @ShiScene @ShiChan (fun (x1 : @ShiChan) => @Bool) (∀ (x1 : @ShiScene), @Bool) @shi_dawn_system @shi_follow_dawn @ShiChan.rooster @shi_crow x0)) @Bool.true))) (@And (@Not (@shi_closed.{0, 0, 0, 0, 0} @ShiScene @Bool @ShiChan (fun (x0 : @ShiChan) => @Bool) (∀ (x0 : @ShiScene), @Bool) @shi_window @shi_dawn_system @shi_follow_dawn @shi_allow_crow)) (@Not (@shi_quotient.{0, 0, 0, 0, 0} @ShiScene @Bool @ShiChan (fun (x0 : @ShiChan) => @Bool) (∀ (x0 : @ShiScene), @Bool) @shi_window @shi_dawn_system @shi_follow_dawn @shi_self_scope @shi_allow_crow)))))) :=
+  (@And.intro (@shi_let_closed.{0, 0, 0, 0, 0} @ShiScene @Bool @ShiChan (fun (x0 : @ShiChan) => @Bool) (∀ (x0 : @ShiScene), @Bool) @shi_window @shi_dawn_system @shi_follow_dawn) (@And (@shi_isolated.{0, 0, 0, 0} @ShiScene @ShiChan (fun (x0 : @ShiChan) => @Bool) (∀ (x0 : @ShiScene), @Bool) @shi_dawn_system @shi_follow_dawn @shi_self_scope @shi_allow_crow) (@And (@shi_split.{0, 0} @ShiScene @Bool @shi_window (fun (x0 : @ShiScene) => (@Eq.{((0) + 1)} @Bool (@shi_window (@shi_do.{0, 0, 0, 0} @ShiScene @ShiChan (fun (x1 : @ShiChan) => @Bool) (∀ (x1 : @ShiScene), @Bool) @shi_dawn_system @shi_follow_dawn @ShiChan.rooster @shi_crow x0)) @Bool.true))) (@And (@Not (@shi_closed.{0, 0, 0, 0, 0} @ShiScene @Bool @ShiChan (fun (x0 : @ShiChan) => @Bool) (∀ (x0 : @ShiScene), @Bool) @shi_window @shi_dawn_system @shi_follow_dawn @shi_allow_crow)) (@Not (@shi_quotient.{0, 0, 0, 0, 0} @ShiScene @Bool @ShiChan (fun (x0 : @ShiChan) => @Bool) (∀ (x0 : @ShiScene), @Bool) @shi_window @shi_dawn_system @shi_follow_dawn @shi_self_scope @shi_allow_crow))))) (fun (x0 : @ShiScene) => (fun (x1 : @ShiScene) => (fun (x2 : (@Eq.{((0) + 1)} @Bool (@shi_window x0) (@shi_window x1))) => (@ShiScene.rec.{0} (fun (x3 : @ShiScene) => (@Eq.{((0) + 1)} @Bool (@shi_window (@shi_let.{0, 0, 0, 0} @ShiScene @ShiChan (fun (x4 : @ShiChan) => @Bool) (∀ (x4 : @ShiScene), @Bool) @shi_dawn_system @shi_follow_dawn x3)) (@shi_window (@shi_let.{0, 0, 0, 0} @ShiScene @ShiChan (fun (x4 : @ShiChan) => @Bool) (∀ (x4 : @ShiScene), @Bool) @shi_dawn_system @shi_follow_dawn x1)))) (fun (x3 : @Bool) => (fun (x4 : @Bool) => (fun (x5 : @Bool) => (@ShiScene.rec.{0} (fun (x6 : @ShiScene) => (@Eq.{((0) + 1)} @Bool (@shi_window (@shi_let.{0, 0, 0, 0} @ShiScene @ShiChan (fun (x7 : @ShiChan) => @Bool) (∀ (x7 : @ShiScene), @Bool) @shi_dawn_system @shi_follow_dawn (@ShiScene.mk x3 x4 x5))) (@shi_window (@shi_let.{0, 0, 0, 0} @ShiScene @ShiChan (fun (x7 : @ShiChan) => @Bool) (∀ (x7 : @ShiScene), @Bool) @shi_dawn_system @shi_follow_dawn x6)))) (fun (x6 : @Bool) => (fun (x7 : @Bool) => (fun (x8 : @Bool) => (@Bool.rec.{0} (fun (x9 : @Bool) => (@Eq.{((0) + 1)} @Bool (@shi_window (@ShiScene.mk x9 x9 x9)) (@shi_window (@ShiScene.mk x6 x6 x6)))) (@Bool.rec.{0} (fun (x9 : @Bool) => (@Eq.{((0) + 1)} @Bool (@shi_window (@ShiScene.mk @Bool.true @Bool.true @Bool.true)) (@shi_window (@ShiScene.mk x9 x9 x9)))) (@Eq.refl.{((0) + 1)} @Bool (@shi_window (@ShiScene.mk @Bool.true @Bool.true @Bool.true))) (@Eq.refl.{((0) + 1)} @Bool (@shi_window (@ShiScene.mk @Bool.true @Bool.true @Bool.true))) x6) (@Bool.rec.{0} (fun (x9 : @Bool) => (@Eq.{((0) + 1)} @Bool (@shi_window (@ShiScene.mk @Bool.false @Bool.false @Bool.false)) (@shi_window (@ShiScene.mk x9 x9 x9)))) (@Eq.refl.{((0) + 1)} @Bool (@shi_window (@ShiScene.mk @Bool.false @Bool.false @Bool.false))) (@Eq.refl.{((0) + 1)} @Bool (@shi_window (@ShiScene.mk @Bool.false @Bool.false @Bool.false))) x6) x3)))) x1)))) x0)))) (@And.intro (@shi_isolated.{0, 0, 0, 0} @ShiScene @ShiChan (fun (x0 : @ShiChan) => @Bool) (∀ (x0 : @ShiScene), @Bool) @shi_dawn_system @shi_follow_dawn @shi_self_scope @shi_allow_crow) (@And (@shi_split.{0, 0} @ShiScene @Bool @shi_window (fun (x0 : @ShiScene) => (@Eq.{((0) + 1)} @Bool (@shi_window (@shi_do.{0, 0, 0, 0} @ShiScene @ShiChan (fun (x1 : @ShiChan) => @Bool) (∀ (x1 : @ShiScene), @Bool) @shi_dawn_system @shi_follow_dawn @ShiChan.rooster @shi_crow x0)) @Bool.true))) (@And (@Not (@shi_closed.{0, 0, 0, 0, 0} @ShiScene @Bool @ShiChan (fun (x0 : @ShiChan) => @Bool) (∀ (x0 : @ShiScene), @Bool) @shi_window @shi_dawn_system @shi_follow_dawn @shi_allow_crow)) (@Not (@shi_quotient.{0, 0, 0, 0, 0} @ShiScene @Bool @ShiChan (fun (x0 : @ShiChan) => @Bool) (∀ (x0 : @ShiScene), @Bool) @shi_window @shi_dawn_system @shi_follow_dawn @shi_self_scope @shi_allow_crow)))) @shi_crow_isolated (@And.intro (@shi_split.{0, 0} @ShiScene @Bool @shi_window (fun (x0 : @ShiScene) => (@Eq.{((0) + 1)} @Bool (@shi_window (@shi_do.{0, 0, 0, 0} @ShiScene @ShiChan (fun (x1 : @ShiChan) => @Bool) (∀ (x1 : @ShiScene), @Bool) @shi_dawn_system @shi_follow_dawn @ShiChan.rooster @shi_crow x0)) @Bool.true))) (@And (@Not (@shi_closed.{0, 0, 0, 0, 0} @ShiScene @Bool @ShiChan (fun (x0 : @ShiChan) => @Bool) (∀ (x0 : @ShiScene), @Bool) @shi_window @shi_dawn_system @shi_follow_dawn @shi_allow_crow)) (@Not (@shi_quotient.{0, 0, 0, 0, 0} @ShiScene @Bool @ShiChan (fun (x0 : @ShiChan) => @Bool) (∀ (x0 : @ShiScene), @Bool) @shi_window @shi_dawn_system @shi_follow_dawn @shi_self_scope @shi_allow_crow))) (@Exists.intro.{((0) + 1)} @ShiScene (fun (x0 : @ShiScene) => (@Exists.{((0) + 1)} @ShiScene (fun (x1 : @ShiScene) => (@And (@Eq.{((0) + 1)} @Bool (@shi_window x0) (@shi_window x1)) (@And ((fun (x2 : @ShiScene) => (@Eq.{((0) + 1)} @Bool (@shi_window (@shi_do.{0, 0, 0, 0} @ShiScene @ShiChan (fun (x3 : @ShiChan) => @Bool) (∀ (x3 : @ShiScene), @Bool) @shi_dawn_system @shi_follow_dawn @ShiChan.rooster @shi_crow x2)) @Bool.true)) x0) (@Not ((fun (x2 : @ShiScene) => (@Eq.{((0) + 1)} @Bool (@shi_window (@shi_do.{0, 0, 0, 0} @ShiScene @ShiChan (fun (x3 : @ShiChan) => @Bool) (∀ (x3 : @ShiScene), @Bool) @shi_dawn_system @shi_follow_dawn @ShiChan.rooster @shi_crow x2)) @Bool.true)) x1))))))) (@ShiScene.mk @Bool.true @Bool.true @Bool.true) (@Exists.intro.{((0) + 1)} @ShiScene (fun (x0 : @ShiScene) => (@And (@Eq.{((0) + 1)} @Bool (@shi_window (@ShiScene.mk @Bool.true @Bool.true @Bool.true)) (@shi_window x0)) (@And ((fun (x1 : @ShiScene) => (@Eq.{((0) + 1)} @Bool (@shi_window (@shi_do.{0, 0, 0, 0} @ShiScene @ShiChan (fun (x2 : @ShiChan) => @Bool) (∀ (x2 : @ShiScene), @Bool) @shi_dawn_system @shi_follow_dawn @ShiChan.rooster @shi_crow x1)) @Bool.true)) (@ShiScene.mk @Bool.true @Bool.true @Bool.true)) (@Not ((fun (x1 : @ShiScene) => (@Eq.{((0) + 1)} @Bool (@shi_window (@shi_do.{0, 0, 0, 0} @ShiScene @ShiChan (fun (x2 : @ShiChan) => @Bool) (∀ (x2 : @ShiScene), @Bool) @shi_dawn_system @shi_follow_dawn @ShiChan.rooster @shi_crow x1)) @Bool.true)) x0))))) (@ShiScene.mk @Bool.false @Bool.false @Bool.false) (@And.intro (@Eq.{((0) + 1)} @Bool (@shi_window (@ShiScene.mk @Bool.true @Bool.true @Bool.true)) (@shi_window (@ShiScene.mk @Bool.false @Bool.false @Bool.false))) (@And ((fun (x0 : @ShiScene) => (@Eq.{((0) + 1)} @Bool (@shi_window (@shi_do.{0, 0, 0, 0} @ShiScene @ShiChan (fun (x1 : @ShiChan) => @Bool) (∀ (x1 : @ShiScene), @Bool) @shi_dawn_system @shi_follow_dawn @ShiChan.rooster @shi_crow x0)) @Bool.true)) (@ShiScene.mk @Bool.true @Bool.true @Bool.true)) (@Not ((fun (x0 : @ShiScene) => (@Eq.{((0) + 1)} @Bool (@shi_window (@shi_do.{0, 0, 0, 0} @ShiScene @ShiChan (fun (x1 : @ShiChan) => @Bool) (∀ (x1 : @ShiScene), @Bool) @shi_dawn_system @shi_follow_dawn @ShiChan.rooster @shi_crow x0)) @Bool.true)) (@ShiScene.mk @Bool.false @Bool.false @Bool.false)))) (@Eq.refl.{((0) + 1)} @Bool (@shi_window (@ShiScene.mk @Bool.true @Bool.true @Bool.true))) (@And.intro ((fun (x0 : @ShiScene) => (@Eq.{((0) + 1)} @Bool (@shi_window (@shi_do.{0, 0, 0, 0} @ShiScene @ShiChan (fun (x1 : @ShiChan) => @Bool) (∀ (x1 : @ShiScene), @Bool) @shi_dawn_system @shi_follow_dawn @ShiChan.rooster @shi_crow x0)) @Bool.true)) (@ShiScene.mk @Bool.true @Bool.true @Bool.true)) (@Not ((fun (x0 : @ShiScene) => (@Eq.{((0) + 1)} @Bool (@shi_window (@shi_do.{0, 0, 0, 0} @ShiScene @ShiChan (fun (x1 : @ShiChan) => @Bool) (∀ (x1 : @ShiScene), @Bool) @shi_dawn_system @shi_follow_dawn @ShiChan.rooster @shi_crow x0)) @Bool.true)) (@ShiScene.mk @Bool.false @Bool.false @Bool.false))) (@Eq.refl.{((0) + 1)} @Bool (@shi_window (@shi_do.{0, 0, 0, 0} @ShiScene @ShiChan (fun (x0 : @ShiChan) => @Bool) (∀ (x0 : @ShiScene), @Bool) @shi_dawn_system @shi_follow_dawn @ShiChan.rooster @shi_crow (@ShiScene.mk @Bool.true @Bool.true @Bool.true)))) (fun (x0 : ((fun (x0 : @ShiScene) => (@Eq.{((0) + 1)} @Bool (@shi_window (@shi_do.{0, 0, 0, 0} @ShiScene @ShiChan (fun (x1 : @ShiChan) => @Bool) (∀ (x1 : @ShiScene), @Bool) @shi_dawn_system @shi_follow_dawn @ShiChan.rooster @shi_crow x0)) @Bool.true)) (@ShiScene.mk @Bool.false @Bool.false @Bool.false))) => (@true_ne_false (@eq_symm.{((0) + 1)} @Bool @Bool.false @Bool.true x0))))))) (@And.intro (@Not (@shi_closed.{0, 0, 0, 0, 0} @ShiScene @Bool @ShiChan (fun (x0 : @ShiChan) => @Bool) (∀ (x0 : @ShiScene), @Bool) @shi_window @shi_dawn_system @shi_follow_dawn @shi_allow_crow)) (@Not (@shi_quotient.{0, 0, 0, 0, 0} @ShiScene @Bool @ShiChan (fun (x0 : @ShiChan) => @Bool) (∀ (x0 : @ShiScene), @Bool) @shi_window @shi_dawn_system @shi_follow_dawn @shi_self_scope @shi_allow_crow)) @shi_crow_splits (fun (x0 : (@shi_quotient.{0, 0, 0, 0, 0} @ShiScene @Bool @ShiChan (fun (x0 : @ShiChan) => @Bool) (∀ (x0 : @ShiScene), @Bool) @shi_window @shi_dawn_system @shi_follow_dawn @shi_self_scope @shi_allow_crow)) => (@And.rec.{0} (@Exists.{((0) + 1)} (∀ (x1 : @Bool), (∀ (x2 : @ShiChan), (∀ (x3 : (∀ (x3 : @ShiScene), @Bool)), @Bool))) (fun (x1 : (∀ (x1 : @Bool), (∀ (x2 : @ShiChan), (∀ (x3 : (∀ (x3 : @ShiScene), @Bool)), @Bool)))) => (∀ (x2 : @ShiChan), (∀ (x3 : (∀ (x3 : @ShiScene), @Bool)), (∀ (x4 : (@shi_allow_crow x2 x3)), (∀ (x5 : @ShiScene), (@Eq.{((0) + 1)} @Bool (@shi_window (@shi_do.{0, 0, 0, 0} @ShiScene @ShiChan (fun (x6 : @ShiChan) => @Bool) (∀ (x6 : @ShiScene), @Bool) @shi_dawn_system @shi_follow_dawn x2 x3 x5)) (x1 (@shi_window x5) x2 x3)))))))) (@shi_isolated.{0, 0, 0, 0} @ShiScene @ShiChan (fun (x1 : @ShiChan) => @Bool) (∀ (x1 : @ShiScene), @Bool) @shi_dawn_system @shi_follow_dawn @shi_self_scope @shi_allow_crow) (fun (x1 : (@shi_quotient.{0, 0, 0, 0, 0} @ShiScene @Bool @ShiChan (fun (x1 : @ShiChan) => @Bool) (∀ (x1 : @ShiScene), @Bool) @shi_window @shi_dawn_system @shi_follow_dawn @shi_self_scope @shi_allow_crow)) => @False) (fun (x1 : (@Exists.{((0) + 1)} (∀ (x1 : @Bool), (∀ (x2 : @ShiChan), (∀ (x3 : (∀ (x3 : @ShiScene), @Bool)), @Bool))) (fun (x1 : (∀ (x1 : @Bool), (∀ (x2 : @ShiChan), (∀ (x3 : (∀ (x3 : @ShiScene), @Bool)), @Bool)))) => (∀ (x2 : @ShiChan), (∀ (x3 : (∀ (x3 : @ShiScene), @Bool)), (∀ (x4 : (@shi_allow_crow x2 x3)), (∀ (x5 : @ShiScene), (@Eq.{((0) + 1)} @Bool (@shi_window (@shi_do.{0, 0, 0, 0} @ShiScene @ShiChan (fun (x6 : @ShiChan) => @Bool) (∀ (x6 : @ShiScene), @Bool) @shi_dawn_system @shi_follow_dawn x2 x3 x5)) (x1 (@shi_window x5) x2 x3))))))))) => (fun (x2 : (@shi_isolated.{0, 0, 0, 0} @ShiScene @ShiChan (fun (x2 : @ShiChan) => @Bool) (∀ (x2 : @ShiScene), @Bool) @shi_dawn_system @shi_follow_dawn @shi_self_scope @shi_allow_crow)) => (@Exists.rec.{((0) + 1)} (∀ (x3 : @Bool), (∀ (x4 : @ShiChan), (∀ (x5 : (∀ (x5 : @ShiScene), @Bool)), @Bool))) (fun (x3 : (∀ (x3 : @Bool), (∀ (x4 : @ShiChan), (∀ (x5 : (∀ (x5 : @ShiScene), @Bool)), @Bool)))) => (∀ (x4 : @ShiChan), (∀ (x5 : (∀ (x5 : @ShiScene), @Bool)), (∀ (x6 : (@shi_allow_crow x4 x5)), (∀ (x7 : @ShiScene), (@Eq.{((0) + 1)} @Bool (@shi_window (@shi_do.{0, 0, 0, 0} @ShiScene @ShiChan (fun (x8 : @ShiChan) => @Bool) (∀ (x8 : @ShiScene), @Bool) @shi_dawn_system @shi_follow_dawn x4 x5 x7)) (x3 (@shi_window x7) x4 x5))))))) (fun (x3 : (@Exists.{((0) + 1)} (∀ (x3 : @Bool), (∀ (x4 : @ShiChan), (∀ (x5 : (∀ (x5 : @ShiScene), @Bool)), @Bool))) (fun (x3 : (∀ (x3 : @Bool), (∀ (x4 : @ShiChan), (∀ (x5 : (∀ (x5 : @ShiScene), @Bool)), @Bool)))) => (∀ (x4 : @ShiChan), (∀ (x5 : (∀ (x5 : @ShiScene), @Bool)), (∀ (x6 : (@shi_allow_crow x4 x5)), (∀ (x7 : @ShiScene), (@Eq.{((0) + 1)} @Bool (@shi_window (@shi_do.{0, 0, 0, 0} @ShiScene @ShiChan (fun (x8 : @ShiChan) => @Bool) (∀ (x8 : @ShiScene), @Bool) @shi_dawn_system @shi_follow_dawn x4 x5 x7)) (x3 (@shi_window x7) x4 x5))))))))) => @False) (fun (x3 : (∀ (x3 : @Bool), (∀ (x4 : @ShiChan), (∀ (x5 : (∀ (x5 : @ShiScene), @Bool)), @Bool)))) => (fun (x4 : ((fun (x4 : (∀ (x4 : @Bool), (∀ (x5 : @ShiChan), (∀ (x6 : (∀ (x6 : @ShiScene), @Bool)), @Bool)))) => (∀ (x5 : @ShiChan), (∀ (x6 : (∀ (x6 : @ShiScene), @Bool)), (∀ (x7 : (@shi_allow_crow x5 x6)), (∀ (x8 : @ShiScene), (@Eq.{((0) + 1)} @Bool (@shi_window (@shi_do.{0, 0, 0, 0} @ShiScene @ShiChan (fun (x9 : @ShiChan) => @Bool) (∀ (x9 : @ShiScene), @Bool) @shi_dawn_system @shi_follow_dawn x5 x6 x8)) (x4 (@shi_window x8) x5 x6))))))) x3)) => (@true_ne_false (@eq_trans.{((0) + 1)} @Bool @Bool.true (x3 @Bool.true @ShiChan.rooster @shi_crow) @Bool.false (x4 @ShiChan.rooster @shi_crow (@And.intro (@Eq.{((0) + 1)} @ShiChan @ShiChan.rooster @ShiChan.rooster) (∀ (x5 : @ShiScene), (@Eq.{((0) + 1)} @Bool (@shi_crow x5) @Bool.true)) (@Eq.refl.{((0) + 1)} @ShiChan @ShiChan.rooster) (fun (x5 : @ShiScene) => (@Eq.refl.{((0) + 1)} @Bool (@shi_crow x5)))) (@ShiScene.mk @Bool.true @Bool.true @Bool.true)) (@eq_symm.{((0) + 1)} @Bool @Bool.false (x3 @Bool.true @ShiChan.rooster @shi_crow) (x4 @ShiChan.rooster @shi_crow (@And.intro (@Eq.{((0) + 1)} @ShiChan @ShiChan.rooster @ShiChan.rooster) (∀ (x5 : @ShiScene), (@Eq.{((0) + 1)} @Bool (@shi_crow x5) @Bool.true)) (@Eq.refl.{((0) + 1)} @ShiChan @ShiChan.rooster) (fun (x5 : @ShiScene) => (@Eq.refl.{((0) + 1)} @Bool (@shi_crow x5)))) (@ShiScene.mk @Bool.false @Bool.false @Bool.false))))))) x1))) x0))))))
+
+end
+end DaoliKernelV2Export
+
+end WenCone.shi_passive_not_entails

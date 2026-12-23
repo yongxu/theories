@@ -6,7 +6,7 @@ Pure Python 3.11+ standard library only; safe under ``python3 -B -O``
 
 Default mode runs with ``EXACT_LEAN=0`` (no ``lake``/``lean`` subprocesses).
 Pass ``--with-lean`` to additionally run ``lake build`` inside ``formal/`` plus
-full Wen→Dao bridge verification (30 classic bridges + 61 general ``.gwen`` bridges).
+full Wen→Dao bridge verification (30 classic bridges + 63 general ``.gwen`` bridges).
 Pass ``--with-lean --with-cargo`` to additionally enforce fresh Cargo exports for
 both bridge suites and run the 36-case Lean↔Rust Xing parity check
 (``wen/scripts/check_xing_lean_rust_parity.py``).
@@ -2512,7 +2512,7 @@ def check_bridges_ledger(root: Path) -> dict[str, Any]:
 
 def check_general_bridges_ledger(root: Path) -> dict[str, Any]:
     """Static verification of wen/bridges/general/general_bridges_ledger.json (no cargo, no lean):
-    all 61+ bridges across 18+ files, export sha256, all 48+ Dao source sha256s, every bridge .lean
+    all 63+ bridges across 19+ files, export sha256, all 48+ Dao source sha256s, every bridge .lean
     and referenced .gwen file on disk, and zero dirty axioms."""
     ledger_rel = "wen/bridges/general/general_bridges_ledger.json"
     rerun = "rerun python3 -B -O wen/bridges/general/verify_general_bridges.py --check --require-fresh"
@@ -2592,10 +2592,10 @@ def check_general_bridges_ledger(root: Path) -> dict[str, Any]:
         elif now != sha:
             failures.append(f"{rel} moved: its sha256 differs from {ledger_rel}")
 
-    if len(bridges) < 61:
-        failures.append(f"expected >= 61 general bridges, got {len(bridges)}")
-    if len(bridge_sources) < 18:
-        failures.append(f"expected >= 18 general bridge .lean files, got {len(bridge_sources)}")
+    if len(bridges) < 63:
+        failures.append(f"expected >= 63 general bridges, got {len(bridges)}")
+    if len(bridge_sources) < 19:
+        failures.append(f"expected >= 19 general bridge .lean files, got {len(bridge_sources)}")
     if len(dao_map) < 48:
         failures.append(f"expected >= 48 Dao sources in general ledger, got {len(dao_map)}")
 
@@ -3481,7 +3481,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--with-lean",
         action="store_true",
-        help="Additionally run `lake build` inside formal/ plus full Wen->Dao bridge verification (30 classic + 61 general .gwen bridges; uses --no-regen unless --with-cargo is also set).",
+        help="Additionally run `lake build` inside formal/ plus full Wen->Dao bridge verification (30 classic + 63 general .gwen bridges; uses --no-regen unless --with-cargo is also set).",
     )
     parser.add_argument(
         "--with-cargo",
@@ -3740,7 +3740,7 @@ def main(argv: list[str] | None = None) -> int:
                 ok, rc, tail, kind="classic", min_bridges=30
             )
 
-        # Full general .gwen->Dao bridges verification (61 bridges across 18 files)
+        # Full general .gwen->Dao bridges verification (63 bridges across 19 files)
         general_bridges_script = root / "wen" / "bridges" / "general" / "verify_general_bridges.py"
         if not formal_ok:
             gates["wen_general_bridges_verify"] = {
@@ -3770,7 +3770,7 @@ def main(argv: list[str] | None = None) -> int:
                 timeout_s=900,
             )
             gates["wen_general_bridges_verify"] = validate_bridge_verify_output(
-                ok, rc, tail, kind="general", min_bridges=61
+                ok, rc, tail, kind="general", min_bridges=63
             )
 
         # 36-case Lean<->Rust Xing shared-vector parity check (requires both Lean and Cargo)

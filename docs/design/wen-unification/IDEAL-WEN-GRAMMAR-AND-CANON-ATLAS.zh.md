@@ -48,7 +48,7 @@
 | 词义辨析 / 扩域分化 | `辨`（`.bian`，`U+8FA8`） | `辨` | `辨` | 避开 `析`（`U+6790`，`match`） |
 | 载体 | `体`（`companionGlyphs`） | `载` | `体`（纯 `.gwen` 可用） | 避开 `.wenz` 关键字 `Kw::Ti`（`体`） |
 | 承受 / 锚点格位 | `于`（`ThematicMarker`） | `受` | `于` 仅出现在 `句曰` 字面模板中 | 避开 `parser.rs` 保留字 `于`（`parse_fill_back` / `can_start_arg`） |
-| 使役干预 | `使`（主字）/ `令`（伴字） | `使` | `使` | 避开 `.wenz` 输入别名 `令`（`Kw::Let`） |
+| 使役干预 | `使`（主字）/ `令`（伴字） | `使` | `使`（定义在 [`shi_intervention.gwen`](../../../wen/examples/general/shi_intervention.gwen)；导言里只改写一态的旧定义已更名 `替步`） | 避开 `.wenz` 输入别名 `令`（`Kw::Let`） |
 | 条件引导 | `若`（`.ruo`，`U+82E5`） | `倘` | `若` 仅出现在 `句曰` 模板中（未使用 `倘`） | 避开 `.wenz` 关键字 `若`（`Kw::Let`） |
 
 ### 1.3 全 43 个可运行无碰撞单字原语一览（`SingleCharGrammarRegistry::canonical()`）
@@ -131,6 +131,20 @@
 
 > **符号约定**：`已桥接` = 在 [`general_bridges_ledger.json`](../../../wen/bridges/general/general_bridges_ledger.json) 中通过 `GeneralGuard.run` 零公理校验；`待桥接` = 已同时存在纯 `理` `.gwen` 证明与 `Dao` Lean 定理，尚未写入 `wen/bridges/general/` 跨核胶水层；`语料自证` = 作为导言/组合/教学演示在 `.gwen` 内部完整证成。
 
+### 4.0 「使」：[`shi_intervention.gwen`](../../../wen/examples/general/shi_intervention.gwen)（`DAO-SHI-INTERVENTION`）
+
+`使` 把一处的机制换掉，别处的机制不动，再走一步，对应 Lean 的 `doStep`；`任` 什么也不换，只走一步，对应 `passiveStep`。
+
+| `字`（`zh\|en`） | 说什么 | 对应 `Dao` 定理与桥接状态 |
+|---|---|---|
+| `承使当且仅当\|shi_quotient_exists_iff` | 窗里每个值都举得出一个代表态时：对准许的那些 `使`，一份摘要承得住，当且仅当看来相同的两态 `使` 后仍相同，且不及旁 | [`SurgicalIntervention.lean`](../../../formal/Dao/Core/Structure/SurgicalIntervention.lean) `surgicalQuotientExistsIff`（已桥接，双向） |
+| `自续未必承使\|shi_passive_not_entails` | 在鸡鸣模型里，只看鸡与天是否一致（`同声`）：任其自行时，窗中所见足以自续；`使鸡鸣` 当步也不及旁；这扇窗仍承不住 `使鸡鸣` | 同上 `passiveClosedNotEntailsSurgicalQuotient`（已桥接，双向） |
+| `使鸡鸣再任天同任`、`使鸡鸣再任未必天明`、`使晨亮再任则天明` | 使鸡鸣，再任一步，天与从未使过一样；使晨亮，再任一步，天必明 | 语料自证 |
+
+这一反例先已写在 [`canon/03`](../../../wen/examples/general/canon/03_structure_canon.gwen) 的 `雄鸡混杂被动闭斥手术商`，那里另立一套鸡的模型、把 `使鸡鸣` 直接写成一个函数；本篇改用通用的 `使` 说同一个 Lean 定理。晨光带动鸡鸣与天明，是我们给模型设定的接法；这些律只说这个模型。只看当步，`使鸡鸣` 与 `使晨亮` 都不改天；单看天，要再走一步才分得出是哪一种 `使`。
+
+桥：[`ShiInterventionBridge.lean`](../../../wen/bridges/general/ShiInterventionBridge.lean)。每一句都写明说的是哪个系统：「使 晨机构 随晨 鸡 鸣 s」是在晨机构里，各处照「随晨」行，把鸡换成「鸣」，再走一步。
+
 ### 4.1 导言谱：[`ideal_wen_prelude.gwen`](../../../wen/examples/general/ideal_wen_prelude.gwen)（`DAO-IDEAL-WEN-PRELUDE` / `DaoIdealWenPrelude`，`c05dc0e7`）
 
 - 校验：`stratum=0` · `wall_bits=0`（纯 `理`）· `dual_edition_verified=true` · `face_hex=e86622eb3b0653d5...` · `root_hex=b4c21b06ec7f1c34...` · `notations_after=9` · `prec_edges=4` · `derived_rules=["推守动保境"]` · 复合 `字`：`守动|iwp_guard_narrow`、`移垣|iwp_moving_boundary`。
@@ -141,7 +155,7 @@
 | `动合保境\|iwp_narrow_comp_preserves_ctx` | 两个保境情境收窄算子 | 复合算子仍保境（`守动` 之基） | — | [`SituationOperator.lean`](../../../formal/Dao/Core/WenSemantics/SituationOperator.lean)（待桥接） |
 | `所像保等变\|iwp_suo_image_equivariant` | 等变映射与源态动作 | `所` 像随作用等变保持 | — | [`GrammarDynamicsMap.lean`](../../../formal/Dao/Core/WenSemantics/GrammarDynamicsMap.lean) `suoImageRespectsDynHom`（待桥接） |
 | `者切片保闭\|iwp_zhe_slice_closed` | 子载体切片与封闭步进 | 切片在步进下保持封闭 | `扩载破旧衡\|iwp_expansion_breaks_old_inv` | [`GrammarDynamicsMap.lean`](../../../formal/Dao/Core/WenSemantics/GrammarDynamicsMap.lean) `zheSliceRestrictedUnderExpansion`（待桥接） |
-| `使改轨见证\|iwp_causative_redirects_traj` | 显式受动 vs 外科干预模型 | 具体轨迹分岔见证 | 同篇内构造对比 | 语料自证。这里的 `使` 只改写某一态的下一步；`interventionRedirectsTrajectory` 说的是换掉一处机制（`doStep`），不是同一句 |
+| `替步改轨见证\|iwp_causative_redirects_traj`（原名 `使改轨见证`） | 只在一态上改写一步 | 具体轨迹分岔见证 | 同篇内构造对比 | 语料自证。`interventionRedirectsTrajectory` 说的是换掉一处机制（`doStep`），即 §4.0 的 `使`，与这一条不是同一句 |
 | `其歧归缺\|iwp_ambiguous_anaphora_que` | 焦点栈存在 `(depth, weight)` 平票 | 解析结果为 `缺`，绝不猜测 | 同篇平票见证 | [`GrammarDynamicsMap.lean`](../../../formal/Dao/Core/WenSemantics/GrammarDynamicsMap.lean) `ambiguousAnaphoraNeverGuesses`（待桥接） |
 | `其独归定\|iwp_unique_anaphora_ding` | 焦点栈有唯一最高优先候选 | 解析结果为 `定` | `其歧归缺` | [`GrammarDynamicsMap.lean`](../../../formal/Dao/Core/WenSemantics/GrammarDynamicsMap.lean) `uniqueFocusResolvesCleanly`（待桥接） |
 | `扩载破旧衡\|iwp_expansion_breaks_old_inv` | 非保守扩域引入漏边 | 旧不变量被显式击穿 | 本条即反例见证 | [`GrammarDynamicsMap.lean`](../../../formal/Dao/Core/WenSemantics/GrammarDynamicsMap.lean) `expansionSplitsOldZheSliceWitness`（待桥接） |
