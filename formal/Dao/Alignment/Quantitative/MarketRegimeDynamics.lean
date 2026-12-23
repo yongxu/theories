@@ -17,16 +17,16 @@ admissibility hypothesis and repairing the critical-noise quantifier:
   `margin = 0` while `1 - α - β = -1 < 0`, breaking `LowBox` invariance.)
 - **Archived evolution law (`shareStep`):** `x' = clip_[0,1](x + η x(1-x) f(q-θ))`
   with derived growth bound `gMax := 1 + η f (1 - θ) > 1`.
-- **Family A (`RegimeBoundary`):** `exact_floor_boundary`, `exact_robust_floor_boundary`,
-  `exact_low_certificate_boundary`, `LowBox` invariance, and `dual_regime_coexistence`.
+- **Family A (`RegimeBoundary`):** `exactFloorBoundary`, `exactRobustFloorBoundary`,
+  `exactLowCertificateBoundary`, `LowBox` invariance, and `dualRegimeCoexistence`.
 - **Family B (`PartialRegimeTransition`):** finite recovery for `0 ≤ margin` (incl. `margin = 0`)
   and sharp fragility with repaired quantifier
   `∀ ε > 0, ∃ e, 0 < e ∧ e < ε ∧ e ≤ p.ePhysMax ∧ ...`.
-- **Family C (`cover_exact_iff`):** exact necessary-and-sufficient support cover strictly
+- **Family C (`coverExactIff`):** exact necessary-and-sufficient support cover strictly
   scoped to worst-case zero renewal share `x ≡ 0` (conservative bound for `x ≥ 0`).
 - **Family D (`FiniteSupportObstruction`):** derived-`gMax` obstruction for arbitrary
   time-varying schedules (no external stock injection or direct entry at `x = 0`),
-  `projected_recovery_and_actual_failure` (`∃ k ≤ N`), and `no_uniform_pulse_duration`.
+  `projected_recovery_and_actual_failure` (`∃ k ≤ N`), and `noUniformPulseDuration`.
 
 Infinite-horizon real-valued limit convergence (`Filter.Tendsto`) stays delegated to
 Rank 1 `Dao.Analysis.Dynamics.*`. No empirical applicability claim is encoded here.
@@ -100,20 +100,20 @@ def orbit (p : AdmissibleMarketParams) (e : ℚ) (s : OperatingState) : ℕ → 
   | 0 => s
   | n + 1 => step p e (orbit p e s n)
 
-theorem clip01_bounds (z : ℚ) : 0 ≤ clip01 z ∧ clip01 z ≤ 1 := by
+theorem clip01Bounds (z : ℚ) : 0 ≤ clip01 z ∧ clip01 z ≤ 1 := by
   constructor <;> (unfold clip01; simp only [min_def, max_def]; split_ifs <;> linarith)
 
-theorem clip01_ge_iff {z c : ℚ} (hc0 : 0 < c) (hc1 : c ≤ 1) : c ≤ clip01 z ↔ c ≤ z := by
+theorem clip01GeIff {z c : ℚ} (hc0 : 0 < c) (hc1 : c ≤ 1) : c ≤ clip01 z ↔ c ≤ z := by
   unfold clip01; simp only [min_def, max_def]
   constructor <;> intro h <;> split_ifs at h ⊢ <;> linarith
 
-theorem clip01_ge {z c : ℚ} (hc1 : c ≤ 1) (hz : c ≤ z) : c ≤ clip01 z := by
+theorem clip01Ge {z c : ℚ} (hc1 : c ≤ 1) (hz : c ≤ z) : c ≤ clip01 z := by
   unfold clip01; simp only [min_def, max_def]; split_ifs <;> linarith
 
-theorem clip01_le {z u : ℚ} (hu : 0 ≤ u) (hzu : z ≤ u) : clip01 z ≤ u := by
+theorem clip01Le {z u : ℚ} (hu : 0 ≤ u) (hzu : z ≤ u) : clip01 z ≤ u := by
   unfold clip01; simp only [min_def, max_def]; split_ifs <;> linarith
 
-theorem clip01_eq_self {z : ℚ} (h0 : 0 ≤ z) (h1 : z ≤ 1) : clip01 z = z := by
+theorem clip01EqSelf {z : ℚ} (h0 : 0 ≤ z) (h1 : z ≤ 1) : clip01 z = z := by
   unfold clip01; simp only [min_def, max_def]; split_ifs <;> linarith
 
 theorem gMax_gt_one (p : AdmissibleMarketParams) : 1 < p.gMax := by
@@ -125,7 +125,7 @@ theorem gMax_pos (p : AdmissibleMarketParams) : 0 < p.gMax := lt_trans zero_lt_o
 theorem shareStep_upper_gMax (p : AdmissibleMarketParams) {x q : ℚ}
     (hx0 : 0 ≤ x) (hx1 : x ≤ 1) (hq1 : q ≤ 1) :
     shareStep x p.η p.f q p.θ ≤ p.gMax * x := by
-  apply clip01_le (mul_nonneg (gMax_pos p).le hx0)
+  apply clip01Le (mul_nonneg (gMax_pos p).le hx0)
   have h1 : p.f * (q - p.θ) ≤ p.f * (1 - p.θ) := mul_le_mul_of_nonneg_left (by linarith) p.hf.le
   have hft : 0 ≤ p.f * (1 - p.θ) := mul_nonneg p.hf.le (by linarith [p.hθ1])
   have h2 : (1 - x) * (p.f * (q - p.θ)) ≤ p.f * (1 - p.θ) := by nlinarith
@@ -158,11 +158,11 @@ theorem influenceStep_bounds (p : AdmissibleMarketParams) {w x : ℚ}
   · linarith [mul_le_mul_of_nonneg_left hw1 hμc,
       mul_le_mul_of_nonneg_left (by linarith : 1 - x ≤ 1) hμl]
 
-theorem step_physical (p : AdmissibleMarketParams) (e : ℚ) {s : OperatingState}
+theorem stepPhysical (p : AdmissibleMarketParams) (e : ℚ) {s : OperatingState}
     (hs : physical s) : physical (step p e s) := by
   rcases hs with ⟨hx0, hx1, _, _, hw0, hw1⟩
-  have hsh := clip01_bounds (s.1 + p.η * s.1 * (1 - s.1) * (p.f * (s.2.1 - p.θ)))
-  have hqu := clip01_bounds ((1 - p.α - p.β * s.2.2) * s.2.1 + p.α - e)
+  have hsh := clip01Bounds (s.1 + p.η * s.1 * (1 - s.1) * (p.f * (s.2.1 - p.θ)))
+  have hqu := clip01Bounds ((1 - p.α - p.β * s.2.2) * s.2.1 + p.α - e)
   have hμc : 0 ≤ 1 - p.μ := by linarith [p.hμ1]
   have hμl : 0 ≤ p.μ * p.lam := mul_nonneg p.hμ.le p.hlam.le
   refine ⟨hsh.1, hsh.2, hqu.1, hqu.2, ?_, ?_⟩
@@ -173,10 +173,10 @@ theorem step_physical (p : AdmissibleMarketParams) (e : ℚ) {s : OperatingState
       mul_le_mul_of_nonneg_left (by linarith : 1 - s.1 ≤ 1) hμl,
       mul_le_mul_of_nonneg_left p.hlam1 p.hμ.le]
 
-theorem orbit_physical (p : AdmissibleMarketParams) (e : ℚ) {s : OperatingState}
+theorem orbitPhysical (p : AdmissibleMarketParams) (e : ℚ) {s : OperatingState}
     (hs : physical s) : ∀ n, physical (orbit p e s n)
   | 0 => hs
-  | n + 1 => step_physical p e (orbit_physical p e hs n)
+  | n + 1 => stepPhysical p e (orbitPhysical p e hs n)
 
 theorem quality_preserves_floor (p : AdmissibleMarketParams) {q w qb wb e ε : ℚ}
     (hq : qb ≤ q) (hqb0 : 0 ≤ qb) (hqb1 : qb ≤ 1)
@@ -185,7 +185,7 @@ theorem quality_preserves_floor (p : AdmissibleMarketParams) {q w qb wb e ε : �
   have hcoef : 0 ≤ 1 - p.α - p.β * w := by nlinarith [p.hαβ, p.hβ]
   have hqmul := mul_le_mul_of_nonneg_left hq hcoef
   have hwmul := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hw p.hβ) hqb0
-  exact ⟨clip01_ge hqb1 (by linarith), (clip01_bounds _).2⟩
+  exact ⟨clip01Ge hqb1 (by linarith), (clip01Bounds _).2⟩
 
 /-! ## 2. Family A: Exact Regime Boundaries & Dual-Regime Coexistence -/
 
@@ -201,11 +201,11 @@ def FloorProtected (p : AdmissibleMarketParams) : Prop :=
   ∀ q w : ℚ, p.θ ≤ q → q ≤ 1 → 0 ≤ w → w ≤ p.lam → p.θ ≤ qualityStep q p.α p.β w 0
 
 /-- Exact floor boundary: `FloorProtected p ↔ 0 ≤ p.margin`. -/
-theorem exact_floor_boundary (p : AdmissibleMarketParams) :
+theorem exactFloorBoundary (p : AdmissibleMarketParams) :
     FloorProtected p ↔ 0 ≤ p.margin := by
   constructor
   · intro h
-    have hz := (clip01_ge_iff p.hθ p.hθ1.le).mp (h p.θ p.lam le_rfl p.hθ1.le p.hlam.le le_rfl)
+    have hz := (clip01GeIff p.hθ p.hθ1.le).mp (h p.θ p.lam le_rfl p.hθ1.le p.hlam.le le_rfl)
     unfold AdmissibleMarketParams.margin; linarith
   · intro hm q w hq _ _ hw
     exact (quality_preserves_floor p hq p.hθ.le p.hθ1.le hw (le_trans hw p.hlam1) (le_refl 0)
@@ -216,11 +216,11 @@ def RobustFloorProtected (p : AdmissibleMarketParams) (ε : ℚ) : Prop :=
     p.θ ≤ qualityStep q p.α p.β w e
 
 /-- Exact robust floor boundary: `RobustFloorProtected p ε ↔ ε ≤ p.margin`. -/
-theorem exact_robust_floor_boundary (p : AdmissibleMarketParams) (ε : ℚ) (hε : 0 ≤ ε) :
+theorem exactRobustFloorBoundary (p : AdmissibleMarketParams) (ε : ℚ) (hε : 0 ≤ ε) :
     RobustFloorProtected p ε ↔ ε ≤ p.margin := by
   constructor
   · intro h
-    have hz := (clip01_ge_iff p.hθ p.hθ1.le).mp
+    have hz := (clip01GeIff p.hθ p.hθ1.le).mp
       (h p.θ p.lam ε le_rfl p.hθ1.le p.hlam.le le_rfl hε le_rfl)
     unfold AdmissibleMarketParams.margin; linarith
   · intro hm q w e hq _ _ hw _ heps
@@ -245,7 +245,7 @@ private theorem margin_neg_ratio (p : AdmissibleMarketParams) (hm : p.margin < 0
   exact ⟨hβpos, div_pos hneed hbt, (div_lt_iff₀ hbt).mpr (by linarith)⟩
 
 /-- Exact low-certificate boundary: `(∃ x q w, LowCertificate p x q w) ↔ p.margin < 0`. -/
-theorem exact_low_certificate_boundary (p : AdmissibleMarketParams) :
+theorem exactLowCertificateBoundary (p : AdmissibleMarketParams) :
     (∃ x q w, LowCertificate p x q w) ↔ p.margin < 0 := by
   constructor
   · rintro ⟨x, q, w, hx0, _, hq0, hqt, _, _, hwlx, hbal⟩
@@ -280,7 +280,7 @@ theorem exact_low_certificate_boundary (p : AdmissibleMarketParams) :
 def LowBox (lam xd qd wd : ℚ) (s : OperatingState) : Prop :=
   0 ≤ s.1 ∧ s.1 ≤ xd ∧ 0 ≤ s.2.1 ∧ s.2.1 ≤ qd ∧ wd ≤ s.2.2 ∧ s.2.2 ≤ lam
 
-theorem low_box_all_times (p : AdmissibleMarketParams) {xd qd wd : ℚ}
+theorem lowBoxAllTimes (p : AdmissibleMarketParams) {xd qd wd : ℚ}
     (hc : LowCertificate p xd qd wd) {s : OperatingState}
     (hs : LowBox p.lam xd qd wd s) : ∀ n, LowBox p.lam xd qd wd (orbit p 0 s n) := by
   intro n; induction n with
@@ -290,12 +290,12 @@ theorem low_box_all_times (p : AdmissibleMarketParams) {xd qd wd : ℚ}
     rcases ih with ⟨hx0, hxd, _, hqd, hwd, hwl⟩
     have hx1 : (orbit p 0 s n).1 ≤ 1 := le_trans hxd hxd1.le
     have hsh_hi : shareStep (orbit p 0 s n).1 p.η p.f (orbit p 0 s n).2.1 p.θ ≤ (orbit p 0 s n).1 := by
-      apply clip01_le hx0
+      apply clip01Le hx0
       have h1 := mul_nonneg (mul_nonneg p.hη.le hx0) (by linarith : 0 ≤ 1 - (orbit p 0 s n).1)
       have h2 := mul_nonpos_of_nonneg_of_nonpos p.hf.le (by linarith : (orbit p 0 s n).2.1 - p.θ ≤ 0)
       linarith [mul_nonpos_of_nonneg_of_nonpos h1 h2]
     have hq_hi : qualityStep (orbit p 0 s n).2.1 p.α p.β (orbit p 0 s n).2.2 0 ≤ qd := by
-      apply clip01_le hqd0
+      apply clip01Le hqd0
       have hcoef : 0 ≤ 1 - p.α - p.β * (orbit p 0 s n).2.2 := by
         nlinarith [p.hαβ, p.hβ, le_trans hwl p.hlam1]
       have hqm := mul_le_mul_of_nonneg_left hqd hcoef
@@ -307,7 +307,7 @@ theorem low_box_all_times (p : AdmissibleMarketParams) {xd qd wd : ℚ}
         (mul_le_mul_of_nonneg_left (by linarith [hxd] : 1 - xd ≤ 1 - (orbit p 0 s n).1) p.hlam.le)
       linarith [mul_le_mul_of_nonneg_left hwd (by linarith [p.hμ1] : 0 ≤ 1 - p.μ),
         mul_le_mul_of_nonneg_left htarget p.hμ.le]
-    exact ⟨(clip01_bounds _).1, le_trans hsh_hi hxd, (clip01_bounds _).1, hq_hi, hinf_lo,
+    exact ⟨(clip01Bounds _).1, le_trans hsh_hi hxd, (clip01Bounds _).1, hq_hi, hinf_lo,
       (influenceStep_bounds p (le_trans hwd0 hwd) hwl hx0 hx1).2⟩
 
 /-- High protected invariant box `[xHi, 1] × [θ, 1] × [0, wHi]`. -/
@@ -316,13 +316,13 @@ def HighBox (p : AdmissibleMarketParams) (xHi wHi : ℚ) (s : OperatingState) : 
 
 /-- **Dual-regime coexistence:** whenever `margin < 0`, a positive-width invariant `LowBox`
 (`q < θ`) and a disjoint positive-width invariant `HighBox` (`θ ≤ q`) coexist under `p`. -/
-theorem dual_regime_coexistence (p : AdmissibleMarketParams) (hm : p.margin < 0) :
+theorem dualRegimeCoexistence (p : AdmissibleMarketParams) (hm : p.margin < 0) :
     ∃ xd qd wd xHi wHi, LowCertificate p xd qd wd ∧ 0 < xHi ∧ xHi < 1 ∧ 0 < wHi ∧
       (∀ s, LowBox p.lam xd qd wd s → ∀ n,
         LowBox p.lam xd qd wd (orbit p 0 s n) ∧ (orbit p 0 s n).2.1 < p.θ) ∧
       (∀ s, HighBox p xHi wHi s → ∀ n,
         HighBox p xHi wHi (orbit p 0 s n) ∧ p.θ ≤ (orbit p 0 s n).2.1) := by
-  obtain ⟨xd, qd, wd, hc⟩ := (exact_low_certificate_boundary p).mpr hm
+  obtain ⟨xd, qd, wd, hc⟩ := (exactLowCertificateBoundary p).mpr hm
   obtain ⟨hβpos, ht0, htl⟩ := margin_neg_ratio p hm
   let t := p.α * (1 - p.θ) / (p.β * p.θ)
   let wHi := t / 2
@@ -342,7 +342,7 @@ theorem dual_regime_coexistence (p : AdmissibleMarketParams) (hm : p.margin < 0)
     linarith
   refine ⟨xd, qd, wd, xHi, wHi, hc, hxHi0, hxHi1, hwHi0, ?_, ?_⟩
   · intro s hs n
-    have hb := low_box_all_times p hc hs n
+    have hb := lowBoxAllTimes p hc hs n
     exact ⟨hb, lt_of_le_of_lt hb.2.2.2.1 hc.2.2.2.1⟩
   · intro s hs n
     have hall : HighBox p xHi wHi (orbit p 0 s n) := by
@@ -354,7 +354,7 @@ theorem dual_regime_coexistence (p : AdmissibleMarketParams) (hm : p.margin < 0)
             (p.f * ((orbit p 0 s n).2.1 - p.θ)) :=
           mul_nonneg (mul_nonneg (mul_nonneg p.hη.le hp.1) (by linarith [hp.2.1]))
             (mul_nonneg p.hf.le (by linarith))
-        refine ⟨step_physical p 0 hp, clip01_ge hxHi1.le (by linarith),
+        refine ⟨stepPhysical p 0 hp, clip01Ge hxHi1.le (by linarith),
           (quality_preserves_floor p hq p.hθ.le p.hθ1.le hw
             (le_trans hw (le_trans hwHi_l.le p.hlam1)) (le_refl 0) (by linarith)).1, ?_⟩
         change (1 - p.μ) * (orbit p 0 s n).2.2 + p.μ * p.lam * (1 - (orbit p 0 s n).1) ≤ wHi
@@ -404,7 +404,7 @@ theorem critical_finite_landing (p : AdmissibleMarketParams) (hm : 0 ≤ p.margi
     intro n; induction n with
     | zero => exact hws
     | succ n ih =>
-      have hp := orbit_physical p 0 hs n
+      have hp := orbitPhysical p 0 hs n
       exact (influenceStep_bounds p hp.2.2.2.2.1 ih hp.1 hp.2.1).2
   -- 1. Quality lower bound via contraction factor `ρq ∈ [0, 1)`.
   let ρq := 1 - p.α - p.β * p.lam
@@ -414,7 +414,7 @@ theorem critical_finite_landing (p : AdmissibleMarketParams) (hm : 0 ≤ p.margi
     intro n; induction n with
     | zero => simp [orbit, hs.2.2.1]
     | succ n ih =>
-      have hp := orbit_physical p 0 hs n
+      have hp := orbitPhysical p 0 hs n
       have hcoef : ρq ≤ 1 - p.α - p.β * (orbit p 0 s n).2.2 := by
         dsimp [ρq]; nlinarith [p.hβ, hw_lam n]
       have h1 : ρq * (p.θ * (1 - ρq ^ n)) ≤
@@ -422,29 +422,29 @@ theorem critical_finite_landing (p : AdmissibleMarketParams) (hm : 0 ≤ p.margi
         le_trans (mul_le_mul_of_nonneg_left ih hρ0) (mul_le_mul_of_nonneg_right hcoef hp.2.2.1)
       have hm' : p.θ * (1 - ρq) ≤ p.α := by
         unfold AdmissibleMarketParams.margin at hm; dsimp [ρq]; linarith
-      apply clip01_ge (by nlinarith [p.hθ, p.hθ1, pow_nonneg hρ0 (n + 1)])
+      apply clip01Ge (by nlinarith [p.hθ, p.hθ1, pow_nonneg hρ0 (n + 1)])
       rw [pow_succ]; linarith
   -- 2. Share stays strictly positive and bounded below by `a := x_K / 2` for all `n ≥ K`.
   have hx_pos : ∀ n, 0 < (orbit p 0 s n).1 := by
     intro n; induction n with
     | zero => exact hx
-    | succ n ih => exact shareStep_pos p ih (orbit_physical p 0 hs n).2.1 (orbit_physical p 0 hs n).2.2.1
+    | succ n ih => exact shareStep_pos p ih (orbitPhysical p 0 hs n).2.1 (orbitPhysical p 0 hs n).2.2.1
   have h1ρ : 0 < 1 - ρq := sub_pos.mpr hρ1
   obtain ⟨K, hK⟩ := exists_pow_lt_of_lt_one (by linarith : 0 < (1 - ρq) / 2) hρ1
   let a := (orbit p 0 s K).1 / 2
   have ha0 : 0 < a := by dsimp [a]; linarith [hx_pos K]
-  have ha1 : a ≤ 1 / 2 := by dsimp [a]; linarith [(orbit_physical p 0 hs K).2.1]
+  have ha1 : a ≤ 1 / 2 := by dsimp [a]; linarith [(orbitPhysical p 0 hs K).2.1]
   have hshare_lb : ∀ m, (orbit p 0 s K).1 * (1 - ρq ^ K * (1 - ρq ^ m) / (1 - ρq)) ≤
       (orbit p 0 s (K + m)).1 := by
     intro m; induction m with
     | zero => simp
     | succ m ih =>
-      have hp := orbit_physical p 0 hs (K + m)
+      have hp := orbitPhysical p 0 hs (K + m)
       have hqm := hq_lb (K + m)
       have hpow_le : ρq ^ (K + m) ≤ 1 := pow_le_one₀ hρ0 hρ1.le
       have hstep_x : (1 - ρq ^ (K + m)) * (orbit p 0 s (K + m)).1 ≤ (orbit p 0 s (K + m + 1)).1 := by
         have hpow_nn : 0 ≤ ρq ^ (K + m) := pow_nonneg hρ0 (K + m)
-        apply clip01_ge (by nlinarith [hp.1, hp.2.1, hpow_nn])
+        apply clip01Ge (by nlinarith [hp.1, hp.2.1, hpow_nn])
         have h1 : -p.θ * ρq ^ (K + m) ≤ (orbit p 0 s (K + m)).2.1 - p.θ := by linarith
         have h2 : -p.f * p.θ * ρq ^ (K + m) ≤ p.f * ((orbit p 0 s (K + m)).2.1 - p.θ) := by
           linarith [mul_le_mul_of_nonneg_left h1 p.hf.le]
@@ -535,16 +535,16 @@ theorem critical_finite_landing (p : AdmissibleMarketParams) (hm : 0 ≤ p.margi
       dsimp [T, W]; ring
     dsimp [gq]; linarith
   obtain ⟨N2, hN2_ge, hq_N2⟩ := eventual_floor (fun n => (orbit p 0 s n).2.1) T gq N1 hgq0
-    (fun n => (orbit_physical p 0 hs n).2.2.2.1)
+    (fun n => (orbitPhysical p 0 hs n).2.2.2.1)
     (fun n hn hqt => by
       right
-      have hp := orbit_physical p 0 hs n; have hwn := hw_N1 n hn
+      have hp := orbitPhysical p 0 hs n; have hwn := hw_N1 n hn
       have hα1T : p.α * (1 - T) ≤ 1 - T := by
         have := mul_le_mul_of_nonneg_right (by linarith [p.hαβ, p.hβ] : p.α ≤ 1) (by linarith : 0 ≤ 1 - T)
         linarith
       have hle1 : (orbit p 0 s n).2.1 + gq ≤ 1 := by
         linarith [hm_T, hα1T, mul_nonneg (mul_nonneg p.hβ hW0) hT0]
-      apply clip01_ge hle1
+      apply clip01Ge hle1
       have h1 := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hwn p.hβ) hT0
       have h2 := mul_le_mul_of_nonneg_left (by linarith : 0 ≤ T - (orbit p 0 s n).2.1)
         (by linarith [p.hα, mul_nonneg p.hβ hp.2.2.2.2.1] : 0 ≤ p.α + p.β * (orbit p 0 s n).2.2)
@@ -556,9 +556,9 @@ theorem critical_finite_landing (p : AdmissibleMarketParams) (hm : 0 ≤ p.margi
   let gx := p.η * a * p.f * Δ / 8
   have hgx0 : 0 < gx := div_pos (mul_pos (mul_pos (mul_pos p.hη ha0) p.hf) hΔ0) (by norm_num)
   obtain ⟨N3, _, hx_N3⟩ := eventual_floor (fun n => (orbit p 0 s n).1) (7 / 8 : ℚ) gx N2
-    hgx0 (fun n => (orbit_physical p 0 hs n).2.1)
+    hgx0 (fun n => (orbitPhysical p 0 hs n).2.1)
     (fun n hn hxt => by
-      have hp := orbit_physical p 0 hs n
+      have hp := orbitPhysical p 0 hs n
       have hxa := hx_ge_a n (by omega)
       have hqΔ : Δ ≤ (orbit p 0 s n).2.1 - p.θ := by linarith [hq_N2 n hn]
       have hraw : (orbit p 0 s n).1 + gx ≤
@@ -580,14 +580,14 @@ theorem critical_finite_landing (p : AdmissibleMarketParams) (hm : 0 ≤ p.margi
       · right; linarith
       · right; linarith)
     (fun n hn hxt => by
-      have hp := orbit_physical p 0 hs n
+      have hp := orbitPhysical p 0 hs n
       have hpos : 0 ≤ p.η * (orbit p 0 s n).1 * (1 - (orbit p 0 s n).1) *
           (p.f * ((orbit p 0 s n).2.1 - p.θ)) :=
         mul_nonneg (mul_nonneg (mul_nonneg p.hη.le hp.1) (by linarith [hp.2.1]))
           (mul_nonneg p.hf.le (by linarith [hq_N2 n hn]))
-      exact clip01_ge (by norm_num) (by linarith))
+      exact clip01Ge (by norm_num) (by linarith))
   obtain ⟨j2, hj2⟩ := exists_pow_lt_of_lt_one (by norm_num : (0 : ℚ) < 1 / 8) hρw1
-  refine ⟨N3 + j2, orbit_physical p 0 hs _, by linarith [hx_N3 (N3 + j2) (by omega)],
+  refine ⟨N3 + j2, orbitPhysical p 0 hs _, by linarith [hx_N3 (N3 + j2) (by omega)],
     by linarith [hq_N2 (N3 + j2) (by omega)], ?_⟩
   nlinarith [hinf_decay N3 (7 / 8) (by norm_num) hx_N3 j2, p.hlam]
 
@@ -610,12 +610,12 @@ theorem critical_noise_fixed (p : AdmissibleMarketParams) (hm : p.margin = 0)
     fun hl => by have : (3 / 4 : ℚ) ≤ x := hl.2.1; linarith⟩
   unfold step noiseBalance
   have hsh : shareStep x p.η p.f p.θ p.θ = x := by
-    unfold shareStep; simp [clip01_eq_self hx0.le (by linarith : x ≤ 1)]
+    unfold shareStep; simp [clip01EqSelf hx0.le (by linarith : x ≤ 1)]
   have hqu : qualityStep p.θ p.α p.β (p.lam * (1 - x)) e = p.θ := by
     unfold qualityStep
     have hraw : (1 - p.α - p.β * (p.lam * (1 - x))) * p.θ + p.α - e = p.θ := by
       unfold AdmissibleMarketParams.margin at hm; nlinarith
-    rw [hraw, clip01_eq_self p.hθ.le p.hθ1.le]
+    rw [hraw, clip01EqSelf p.hθ.le p.hθ1.le]
   have hinf : influenceStep (p.lam * (1 - x)) p.μ p.lam x = p.lam * (1 - x) := by
     unfold influenceStep; ring
   exact Prod.ext hsh (Prod.ext hqu hinf)
@@ -640,18 +640,18 @@ theorem arbitrarily_small_error_blocks_universal_landing
     he0, lt_of_le_of_lt (min_le_left (ε / 2) p.ePhysMax) (by linarith),
     he1, hc.1, hc.2.1, fun n => by rw [hconst n]; exact hc.2.2.2⟩
 
-/-! ## 4. Family C: Exact Zero-Share Support Cover (`cover_exact_iff`) -/
+/-! ## 4. Family C: Exact Zero-Share Support Cover (`coverExactIff`) -/
 
 /-- Worst-case (`x ≡ 0`) support cover required to stay at or above `L` for `n` steps. -/
 def cover (p : AdmissibleMarketParams) (κ : ℚ) : ℕ → ℚ
   | 0 => p.L
   | n + 1 => (cover p κ n + p.d + κ) / (1 - p.δ)
 
-theorem cover_floor (p : AdmissibleMarketParams) (κ : ℚ) (hκ : 0 ≤ κ) :
+theorem coverFloor (p : AdmissibleMarketParams) (κ : ℚ) (hκ : 0 ≤ κ) :
     ∀ n, p.L ≤ cover p κ n
   | 0 => le_rfl
   | n + 1 => by
-    have ih := cover_floor p κ hκ n
+    have ih := coverFloor p κ hκ n
     unfold cover; rw [le_div_iff₀ (sub_pos.mpr p.hδ1)]; nlinarith [p.hδ, p.hL, p.hd]
 
 def worstSupport (p : AdmissibleMarketParams) (κ stock : ℚ) : ℚ :=
@@ -662,12 +662,12 @@ def lastsAtFloor (p : AdmissibleMarketParams) (κ : ℚ) : ℕ → ℚ → Prop
   | n + 1, stock => p.L ≤ stock ∧ lastsAtFloor p κ n (worstSupport p κ stock)
 
 /-- **Exact support cover (strictly scoped to worst-case zero share `x ≡ 0`).** -/
-theorem cover_exact_iff (p : AdmissibleMarketParams) (κ : ℚ) (hκ : 0 ≤ κ)
+theorem coverExactIff (p : AdmissibleMarketParams) (κ : ℚ) (hκ : 0 ≤ κ)
     (n : ℕ) (stock : ℚ) : lastsAtFloor p κ n stock ↔ cover p κ n ≤ stock := by
   induction n generalizing stock with
   | zero => rfl
   | succ n ih =>
-    have hcf := cover_floor p κ hκ n
+    have hcf := coverFloor p κ hκ n
     have hpos : 0 < cover p κ n := lt_of_lt_of_le p.hL hcf
     have h1δ : 0 < 1 - p.δ := sub_pos.mpr p.hδ1
     unfold lastsAtFloor worstSupport supportStep cover; rw [ih]
@@ -681,7 +681,7 @@ theorem cover_exact_iff (p : AdmissibleMarketParams) (κ : ℚ) (hκ : 0 ≤ κ)
       exact ⟨by nlinarith [p.hδ, p.hL, p.hd], le_trans (by linarith) (le_max_right 0 _)⟩
 
 /-- Conservative **sufficient** cover bound for general nonnegative share `x_t ≥ 0`. -/
-theorem cover_sufficient_nonneg_share (p : AdmissibleMarketParams) (κ : ℚ) (_hκ : 0 ≤ κ)
+theorem coverSufficientNonnegShare (p : AdmissibleMarketParams) (κ : ℚ) (_hκ : 0 ≤ κ)
     (xs shocks stock : ℕ → ℚ) (hxs : ∀ t, 0 ≤ xs t) (hsh : ∀ t, shocks t ≤ κ)
     (hrec : ∀ t, stock (t + 1) = supportStep (stock t) p.δ p.r p.d (xs t) (shocks t))
     (N : ℕ) (hi : cover p κ N ≤ stock 0) :
@@ -750,7 +750,7 @@ private theorem coupledRun_share_upper (p : AdmissibleMarketParams) (βs es shoc
       (coupledRun p βs es shocks s₀ n).op.1 ≤ 1 ∧ (coupledRun p βs es shocks s₀ n).op.2.1 ≤ 1 := by
     intro n; cases n with
     | zero => exact ⟨hx0, hx1, hq1⟩
-    | succ n => exact ⟨(clip01_bounds _).1, (clip01_bounds _).2, (clip01_bounds _).2⟩
+    | succ n => exact ⟨(clip01Bounds _).1, (clip01Bounds _).2, (clip01Bounds _).2⟩
   intro n; induction n with
   | zero => simp [coupledRun]
   | succ n ih =>
@@ -779,7 +779,7 @@ private theorem guardedRun_sound (p : AdmissibleMarketParams) (βs es shocks : �
         if htn : t ≤ n then hhall t htn else by rw [show t = n + 1 by omega]; exact hr.2⟩
 
 /-- **Finite-support obstruction (derived `gMax`, arbitrary time-varying schedules).** -/
-theorem every_finite_stock_has_obstructed_positive_seeds
+theorem everyFiniteStockHasObstructedPositiveSeeds
     (p : AdmissibleMarketParams) {xc stock₀ : ℚ}
     (hxc0 : 0 < xc) (hxc1 : xc ≤ 1) (hΔ : 0 < p.netDrain xc) (hL0 : p.L ≤ stock₀) :
     ∃ N, 0 < N ∧ 0 < seedLimit p xc N ∧
@@ -839,7 +839,7 @@ theorem projected_recovery_and_actual_failure
       (∃ N k, k ≤ N ∧
         guardedRun p (fun _ => p.β) (fun _ => 0) (fun _ => 0) ⟨s, stock₀⟩ k = none) := by
   have hcut := lowShareCutoff_props p
-  obtain ⟨N, _, hpos, hfail⟩ := every_finite_stock_has_obstructed_positive_seeds
+  obtain ⟨N, _, hpos, hfail⟩ := everyFiniteStockHasObstructedPositiveSeeds
     p hcut.1 (by linarith [hcut.2.1]) hcut.2.2 hL0
   let s : OperatingState := (seedLimit p p.lowShareCutoff N, 1, 0)
   have hlim := seedLimit_props p hcut.1 N
@@ -849,7 +849,7 @@ theorem projected_recovery_and_actual_failure
   exact ⟨s, hp, hpos, p.hlam.le, critical_finite_landing p hm hp p.hlam.le hpos, N, k, hk, hnone⟩
 
 /-- **No uniform pulse duration:** for every `N`, some positive-seed state has not landed by `N`. -/
-theorem no_uniform_pulse_duration (p : AdmissibleMarketParams) (N : ℕ) :
+theorem noUniformPulseDuration (p : AdmissibleMarketParams) (N : ℕ) :
     ∃ s : OperatingState, physical s ∧ 0 < s.1 ∧ ¬ Landing p (orbit p 0 s N) := by
   have hlim := seedLimit_props p (by norm_num : (0 : ℚ) < 1 / 2) N
   let s : OperatingState := (seedLimit p (1 / 2) N, 1, 1)
