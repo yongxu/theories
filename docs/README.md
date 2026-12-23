@@ -27,7 +27,7 @@
 
 | # | 原问 · Original Question | 目前守得住的最强回答 · Strongest Defensible Answer | 仍存活的对手解释 · Surviving Rival | 什么观察会让我们改口 · What Would Change Our Mind |
 |---:|---|---|---|---|
-| 1 | 只从差异、变化与关系出发，什么是不可再约的生成核？ | 零公理核证明一组**带前提**的律（纤维与 `Closed` 几何、`Gfp` 存续、`BestSound` 统一核、对角缺口）；四柱是索引这些定理的方式。纯关系本身什么也不禁止，资源耗竭须另加数量前提。 | 四分法反映的是我们的建模选择与库的书写历史；另一组原语可能同样好地索引这些结果。 | 出现一类不能归入四柱的阻碍；或一个更简单的原语把两柱真正折成一条定理；或另一种索引用更少前提推出更多。 |
+| 1 | 只从差异、变化与关系出发，什么是不可再约的生成核？ | 零公理核证明一组**带前提**的律（纤维与 `Closed` 几何、`Gfp` 存续、`BestSound` 统一核、对角缺口）；四柱是索引这些定理的方式。一个单元在哪里守得住、读的人在哪里能断定、它的「身」（`body`）在哪里，出自[同一条算子](../formal/Dao/Core/Kernel/OneOperator.lean)；阻碍、组合与开放各有自己的前提，不由它得出。纯关系本身什么也不禁止，资源耗竭须另加数量前提。 | 四分法反映的是我们的建模选择与库的书写历史；另一组原语可能同样好地索引这些结果。 | 出现一类不能归入四柱的阻碍；或一个更简单的原语把两柱真正折成一条定理；或另一种索引用更少前提推出更多。 |
 | 2 | 开放接口组合与压缩的数学极限在哪里？ | 不放大间距的步骤复合后仍不放大；微观可投影、宏观可提升时双尺度轨迹严格一致；这些在 Lean 与 Rust 中实现。 | 这些多是数据处理不等式与互模拟的已知结论换了说法；压缩树可能不比标准编码多出预测力。 | 压缩树在留出的真实语料上给出标准编码给不出的预测，并经受检验；反之若不胜基线，就降为记号。2026-12-22 先试了其中一小部分，只问单个字的分类。它没有过事先定的线（[结果](../empirical/linguistic/shared-roots-code-v1/RESULTS.md)），就读古文而言，这些分类现在只算记号。整棵压缩树还没有试过。 |
 | 3 | 因果结构与多观测者如何约束量子与时空？ | 已知定理（相对熵单调、Palatini 变分、III 型因子）在各自前提下机检复现。 | 四柱对物理的读法只是注解，没有增加物理内容。 | 由框架推出一条与标准量子力学或广义相对论不同、可检验的预测；或发现这一读法误述了已知物理。 |
 | 4 | 生命如何维系再生条件，一维余裕为何失效？ | 在受测生态数据上，冻结预测暴露出不同层面的模型失配，败绩完整保留（`MQ3` `0/4`、`UE31b` 败给更少变量类、`EV19-v2` `H1` 拒评 & `H2` 败绩、`EBS-SNOW-CRAB-V1` 闭湾前设拒用及 Phase 2 `K1` `DEFEATED`）。这不等于从实证推出了 `FiniteLog` 的分裂前提；分裂是否存在须逐案辨认。 | 失败来自数据质量、模型设定或所选系统，而非标量余裕的普遍脆弱；多维指标或更好的单一指标也许可行。 | 一个标量余裕在多个独立生态系统上、于样本外稳定预测再生；或多维指标同样失败，说明问题不在维数。 |
@@ -38,7 +38,7 @@
 
 ### 冷启动读者 5 分钟导览 · Cold-Start 5-Minute Reading Path
 
-1. **先走 10 分钟活入口或查账本边界**：打开 [`还来得及吗？`](LIVING-SEED.zh.md#is-it-still-timely) 跑通 10 分钟实据温度计，或打开 [`docs/LOOP.md`](LOOP.md)，3 分钟看清哪些核验已落地、哪些真实难题仍敞开。
+1. **先读全局一页纸，再动手**：[`THE-WHOLE-PICTURE.zh.md`](THE-WHOLE-PICTURE.zh.md) 说清什么站得住、什么败了。然后打开 [`还来得及吗？`](LIVING-SEED.zh.md#is-it-still-timely) 跑通 10 分钟实据温度计，或打开 [`docs/LOOP.md`](LOOP.md)，3 分钟看清哪些核验已落地、哪些真实难题仍敞开。
 2. **看清形式主干的中心，再看它的两道边界**：先读 [`formal/README.md`](../formal/README.md) 开头五句话和 [`OneOperator.lean`](../formal/Dao/Core/Kernel/OneOperator.lean)（一个过程、一扇窗、一道守卫，同一条算子），再读 [`formal/Dao/Core/Kernel/FiniteLog.lean`](../formal/Dao/Core/Kernel/FiniteLog.lean)（模世之界 `验 ⊭`）与 [`THEWAY.md`](../THEWAY.md) / [`formal/Dao/Core/Kernel/Boundaries.lean`](../formal/Dao/Core/Kernel/Boundaries.lean)（律义之界 `独 ⊭`）。
 3. **带记忆进入全景，避开已知红牌**：用 `python3 -B -O history/query.py --red-cards --limit 10` 或 [`dead-ends-and-retractions.zh.md`](../history/archaeology/ledgers/dead-ends-and-retractions.zh.md) 扫过 <!-- auto:de_range -->DE-01..DE-40<!-- /auto:de_range --> 永久禁区，再用 `python3 -B -O history/query.py <关键词>` 检索历史组件与退休声明（`RET-*`）。
 
