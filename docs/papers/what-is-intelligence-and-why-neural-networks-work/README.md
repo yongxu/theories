@@ -4,7 +4,7 @@
 
 **系列定位（Paper 5）**　前四篇论文提出智能的关系解释。这里结合 [`Dao.Core`](../../../formal/Dao/Core.lean)、[`AdaptiveHorizons`](../../../formal/Dao/Core/Extensions/AdaptiveHorizons.lean)、[`Dao.Analysis`](../../../formal/Dao/Analysis.lean) 和 [`Dao.Learning`](../../../formal/Dao/Learning.lean)，追问有限的读法何时够用，怎样保留往后可能需要的差别。[第 2 节](paper-zh.md#one-account)是全仓对理解、压缩、语言和智能的合述，别处只链接到这里。第 4 节给出条件、构造和反例，第 5 节比较生物与人工系统，第 6 节对照 [`empirical/TESTS.md`](../../../empirical/TESTS.md)。
 
-2026-12-22 · [Ren 与 AI 协作者](../../COMMONS.md) · [修订缘由](../../design/REDISCOVERING-CONCEPTS.zh.md#first) · [PT2 复核](../../../empirical/synthetic/pt2-revisit/README.zh.md)
+2026-12-24 · [Ren 与 AI 协作者](../../COMMONS.md) · [修订缘由](../../design/REDISCOVERING-CONCEPTS.zh.md#first) · [PT2 复核](../../../empirical/synthetic/pt2-revisit/README.zh.md)
 
 [Section 2](paper-en.md#one-account) is the repository's joint account of understanding, compression, language and intelligence; other pages link to it. The revision separates a residual update’s effect on two states from a reader’s ability to tell them apart and an action’s dependence on that difference. It also distinguishes the induction head’s limiting cross-entropy from the measures used in training studies.
 
