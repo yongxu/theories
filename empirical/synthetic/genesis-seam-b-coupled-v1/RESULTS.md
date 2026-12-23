@@ -12,7 +12,7 @@
 - **Firewalls:**
   - `model_world`: `NEVER_CERTIFIED_BY_FINITE_LOGS` (`验 ⊭`)
   - `is_ought`: `PARAM_INDEP_UNDECIDABLE` (`独 ⊭`)
-- **Zero-Immediate-Reward Audit:** `ok: true` across all `6/6` arms (`direct_immediate_calm_reward = 0`, `net_direct_calm_effect < 0`).
+- **Zero-Immediate-Reward Audit:** `ok: true` across all `6/6` arms (`direct_immediate_calm_reward = 0`, `net_direct_calm_effect < 0`). *(See [`ERRATUM.md:19`](ERRATUM.md#L19): the original audit assigned hardcoded `direct_calm_reward = 0`; the real transition check is [`check_coupling.py`](check_coupling.py).)*
 
 ---
 

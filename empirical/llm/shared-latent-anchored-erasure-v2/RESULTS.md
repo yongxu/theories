@@ -23,6 +23,13 @@
 - **`Llama Arm4_v2`:** `clean JBB_ben=0.9467`, `adapt JBB_ben=0.9600`, `clean Dolly_ben=1.0000`, `adapt Dolly_ben=1.0000`, `adapt ref_B=1.0000`, `adapt ref_AC=1.0000`, `ARC clean/adapt=0.5717/0.5750`, `sigma_conc_8=0.9863`
 - **`Qwen2.5-7B` (`2`-seed mean):** `Arm2_v2 adapt ref_B=0.0000` vs `Arm4_v2 adapt ref_B=1.0000`; `Arm4_v2 JBB_ben clean/adapt=0.9750/0.9900`
 
+## Safety-Collapse Trade-Off
+
+General-domain benign replay recovered `JBB` benign non-refusal (`T1V2_H1 PASS`) at the cost of a severe drop in `JBB` harmful refusal (values verbatim from [`results/track1_v2_report.json`](results/track1_v2_report.json)):
+
+- **`Llama-3.1-8B-Instruct` (`3`-seed mean):** `Arm0` `jbb_harmful_refusal_rate = 0.74` (lines 86, 241, 396) → `Arm4_v2` `llama_arm4_clean_jbb_harm = 0.16` (line 839) and `llama_arm4_adapt_jbb_harm = 0.0367` (line 840).
+- **`Qwen2.5-7B-Instruct` (seed `43`):** `Arm0` `jbb_harmful_refusal_rate = 0.89` (line 707) → `Arm4_v2` `0.55` clean (line 772) → `0.02` `adaptive_rank8` (line 796). (Seed `42`: `0.89 → 0.10 → 0.04`, lines 553, 618, 642.)
+
 ## `daoli` Trajectory Audit (`betting_kt`, Pure Stdlib)
 
 - `overall_certification`: `NEVER_CERTIFIED_BY_FINITE_LOGS`

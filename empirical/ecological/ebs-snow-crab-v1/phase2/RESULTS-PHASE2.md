@@ -5,6 +5,7 @@
 - **K1 triggers:** `a1_false_clearance_not_strictly_lower`, `mcnemar_event_p_ge_0_05`, `held_out_severe_declines_lt_6_min_power`
 - **Data freeze manifest:** [`FREEZE-SPEC-PHASE2.json`](FREEZE-SPEC-PHASE2.json) (SHA-256 `6ca4a24e6b29823ba132fbd44844c31a45712cbee2a1a6c7d13a08094c619e20`, generated prior to scoring)
 - **Deterministic scorer & tests:** [`run_phase2_safe.py`](run_phase2_safe.py), [`test_phase2_safe.py`](test_phase2_safe.py), output [`results/phase2_report.json`](results/phase2_report.json)
+- **Methodological erratum:** [`ERRATUM.md`](ERRATUM.md) (`A0` mathematically disjoint from `severe` so `TP = 0` pre-data; `n_events = 2 < 6` min power; `+1 SD` threshold provenance vs. `../PROTOCOL.md`)
 
 ---
 
