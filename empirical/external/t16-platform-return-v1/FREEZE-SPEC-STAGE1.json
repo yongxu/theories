@@ -1,6 +1,6 @@
 {
   "experiment_id": "T16-PLATFORM-RETURN-V1",
-  "frozen_utc": "2026-12-23T08:38:30+00:00",
+  "frozen_utc": "2026-12-23T09:17:20+00:00",
   "locked_files_sha256": {
     "empirical/external/t16-platform-return-v1/PROTOCOL.md": "8a6854c03967da6aed437f2df9df7f7908430169e2075ca2e85f1aa3f1a122a1",
     "empirical/external/t16-platform-return-v1/data/discovery_calibration/dnd_ogl_cc.json": "85edff3f2a04ebe0004f89bc91feb2619f38c2db5458233aca1839a2e911127a",

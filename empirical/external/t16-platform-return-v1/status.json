@@ -1,20 +1,31 @@
 {
-  "schema": "empirical-audit-status/v1",
+  "declared_caveats": [
+    "Gate 0 SUPPLY_LIMITED hard stop; zero Stage 2 outcome scoring executed (failed hard gates: G0_DIFF [D1=3<4, D3=5<6], G0_OBS_i_A_Pre [20/27<3/4], G0_IRR [exact 6-bit vector 19/27<9/10; cell matrix 152/162, 6/6 primitives >=17/20]).",
+    "Pre-analysis registration on retrospective public data (not prospective); Stage 1 locked in FREEZE-SPEC-STAGE1.json and FREEZE-SPEC.json intentionally not created.",
+    "Layer 1 Discovery calibration cases (4 archived cases) strictly quarantined at weight=0/1 with zero parameters exported to Layer 2.",
+    "Conditional Lean 4 theorems and offline rational engines are strictly decoupled and borrow zero empirical prestige from this SUPPLY_LIMITED halt (DE-14/DE-31)."
+  ],
+  "distinct_primary_parents": 23,
+  "erratum_path": null,
   "experiment_id": "T16-PLATFORM-RETURN-V1",
-  "overall_verdict": "INCONCLUSIVE",
-  "gate0_verdict": "SUPPLY_LIMITED",
+  "external_private_files": [],
   "failed_hard_gates": [
     "G0_DIFF",
     "G0_OBS_i_A_Pre",
     "G0_IRR"
   ],
-  "stage2_executed": false,
-  "n_primary_events": 27,
-  "distinct_primary_parents": 23,
-  "summary_path": "empirical/external/t16-platform-return-v1/results/gate0_supply_audit.json",
-  "summary_sha256": "38f6295fd722bbd3befa766936a155a90f76a540c522d8684ccfb0e1f70dd94e",
   "freeze_spec_path": "empirical/external/t16-platform-return-v1/FREEZE-SPEC-STAGE1.json",
-  "freeze_spec_sha256": "eaaa173c1b61b50c2a0768ae0322d2d419ae913ddab968c0168aef9ec0800431",
+  "freeze_spec_sha256": "a153d833d35bee291363283fee497defe0c162436f109aaef7711444366d3119",
+  "gate0_verdict": "SUPPLY_LIMITED",
+  "manifest_sha256": "67daf3341fe1c8e2356a5451fbe1b9533aa8b131b587019d987177acc841f800",
+  "n_primary_events": 27,
+  "overall_verdict": "INCONCLUSIVE",
+  "quarantined": false,
+  "results_path": "empirical/external/t16-platform-return-v1/RESULTS.md",
+  "results_sha256": "1aff2421346ef08b0bf356f92eb557b38b23aaa96fbbe1a2447b698fd8fa4744",
+  "schema": "empirical-verdict-manifest/v1",
+  "stage2_executed": false,
   "standing": "external-world",
-  "quarantined": false
+  "summary_path": "empirical/external/t16-platform-return-v1/results/gate0_supply_audit.json",
+  "summary_sha256": "38f6295fd722bbd3befa766936a155a90f76a540c522d8684ccfb0e1f70dd94e"
 }
