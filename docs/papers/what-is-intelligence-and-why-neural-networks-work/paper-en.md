@@ -91,7 +91,7 @@ The trial above is given. How a reader comes to think of it is among the unknown
 
 ### 2.6 What we do not know
 
-- Where the first questions, the roots and the dividing lines come from when nobody sets them for us. No theorem here shows how a reader comes to see that something should change, what it should try, or how it revises its merges, signs and ways of combining in time.
+- Where the first questions, the roots and the dividing lines come from when nobody sets them for us. Only the lowest step is clear. In a system that merely goes on or does not, what has to be told apart is fixed by whether the old way gets through; the first usable roots are its own states, which vary anyway; and there is a condition on where a first change can go ([signal page, in Chinese](../../design/SIGNAL-CHANNEL-EMERGENCE.zh.md#origin)). There, getting through decides what matters. When people read a text, they choose the question. The two share a form, and how one leads to the other is open. No theorem here shows how a reader comes to see that something should change, what it should try, or how it revises its merges, signs and ways of combining in time.
 - How a hearer knows which thing a speaker is talking about, and how people come to divide things up alike. Section 2.2 takes the situations, the questions and the things to speak of as the same for everyone, and each hearing already says which thing it is about. It shows that some run of hearings leads to shared signs, not that people will follow one.
 - What makes people count each other's losses as their own. In §2.4 the share $d$ is given.
 - Sentences whose two halves depend on each other. Only texts read one sign after another are covered. The wider case is [argued on paper](../../design/WEN-COMPOSITION.zh.md).
