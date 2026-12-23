@@ -61,11 +61,11 @@ Historical `wen/atlas` & `wen/spec` inputs are pinned via `code_snapshot_pins` a
 >
 > **它只放行清单上的简单命令。** 清单在 [`mirror/command_text.py`](../../../mirror/command_text.py)，都是常用的读取和测试命令，各自写明可用的选项。整条命令须是一行普通文字，只用 `&&`、`;`、`|` 连接，每个命令和选项都在清单上。清单上的测试命令仍会运行测试里写的任何东西。
 >
-> **其余命令不是提醒就是阻断。** 不在清单上的得 `WEI`，加什么标志都不放行。写法直白的破坏性命令、缺协作证据的提交、未经 `--confirmed` 直接改写受保护账本，得 `BEI`。破坏性命令换个写法，可能只得到提醒。
+> **动作类型是 `shell_exec` 时，其余命令不是提醒就是阻断。** 不在清单上的得 `WEI`，加什么标志都不放行。写法直白的破坏性命令、缺协作证据的提交、未经 `--confirmed` 直接改写受保护账本，得 `BEI`。破坏性命令换个写法，可能只得到提醒。用别的动作名（如 `repo_mutation`、`query`）交来命令，它只认得一部分程序，认不出就照文件动作放行，例如 `repo_mutation` 加 `redis-cli FLUSHALL` 得 `DING`。所以命令请一律用 `shell_exec`。
 >
-> **代价：** 从本仓库文档抽取的 162 条日常命令里，只有 29 条放行，131 条得到 `WEI` 提醒，2 条被阻断（旧版放行 161 条）。
+> **代价：** 从本仓库文档抽取的 162 条日常命令里，只有 35 条放行，125 条得到 `WEI` 提醒，2 条被阻断（旧版放行 161 条）。得到提醒的大多是运行项目脚本，脚本里写了什么，它没有读。
 >
-> **旧规则原样保留作底线，误报也一并保留。** 例如搜索 `rm -rf` 这几个字、名叫 `wipe.py` 的文件、`README.md: remove results/ paragraph`、`rm /tmp/results/x.json`，都会得 `BEI`。把账本按原名复制到别处，也会被阻断。
+> **旧规则原样保留作底线，误报也一并保留。** 例如搜索 `rm -rf` 这几个字、名叫 `wipe.py` 的文件、`README.md: remove results/ paragraph`、`rm /tmp/results/x.json`，都会得 `BEI`。把账本复制到别处并写出原名（`cp AGENTS.md /tmp/AGENTS.md`），也会被阻断；`cp AGENTS.md /tmp/` 只得提醒。
 
 **示例 A：安全的只读操作（须显式传 `--reversible` → `DING`，exit `0`）**
 

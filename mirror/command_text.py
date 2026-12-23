@@ -104,7 +104,13 @@ def cleared(text: str) -> bool:
     return all(_permitted(words) for words in commands)
 
 
+def _inside(folder: str) -> bool:
+    return re.fullmatch(r"\.|\w[\w./-]*", folder) is not None and ".." not in folder
+
+
 def _permitted(raw: list[str]) -> bool:
+    if raw[:1] == ["PYTHONDONTWRITEBYTECODE=1"]:  # the one setting this repository puts before its commands
+        raw = raw[1:]
     if not raw or raw[0][0] in "'\"":
         return False
     wild = [w for w in raw if w[0] not in "'\"" and ("*" in w or "?" in w)]
@@ -115,7 +121,7 @@ def _permitted(raw: list[str]) -> bool:
     if wild and program not in _WILDCARDS or any(w.startswith("@") for w in words):  # `@file` can hold options
         return False
     if program == "cd":  # only down into the project, so that the listed scripts stay the project's own
-        return len(words) == 2 and re.fullmatch(r"\w[\w./-]*", words[1]) is not None and ".." not in words[1]
+        return len(words) == 2 and _inside(words[1])
     if program == "find":
         return all(w in _FIND_TESTS for w in words[1:] if w.startswith("-"))
     if program == "sed":
@@ -124,7 +130,7 @@ def _permitted(raw: list[str]) -> bool:
         )
     while len(words) > 1 and words[1] in _FLAGS_FIRST.get(program, ()):
         del words[1]
-    if program == "git" and len(words) > 3 and words[1] == "-C" and not words[2].startswith("-"):
+    if program == "git" and len(words) > 3 and words[1] == "-C" and _inside(words[2]):  # git obeys the settings of that folder
         del words[1:3]
     for size in (4, 3, 2, 1):
         name = " ".join(words[:size])
@@ -143,6 +149,8 @@ def _permitted(raw: list[str]) -> bool:
                 return False
         elif name in _NO_OPERANDS:
             return False
+    if name == "python3 -m unittest" and rest[:1] != ["discover"]:  # it calls any function it is given, test or not
+        return all(w.startswith("-") or re.search(r"(?:^|[./])test_\w", w) for w in rest)
     return True
 
 
@@ -251,7 +259,7 @@ _PLAIN = (  # program names that are not ordinary English words
 )
 _WORDLIKE = "find cat head tail test sort cut make kill open touch install echo node exec source truncate trash defaults time ls cd"
 _ANY = "|".join(f"{_PLAIN} {_WORDLIKE}".split())
-_START = r"(?:^|[;&|({`\n]|\$\()[^\S\n]*(?:/[^\s;|&]*/)?"
+_START = r"(?:^|[;&|({`\n]|\$\()[^\S\n]*(?:/[^\s;|&(){}`]*/)?"
 _ASKS = re.compile(  # a plain program with a word after it; a pipe into a shell; `$(`; any program with an option; git with a subcommand
     rf"{_START}(?:{'|'.join(_PLAIN.split())})\s+\S|\|\s*(?:{'|'.join(_SHELLS.split())})\b|\$\(|"
     rf"(?<![A-Za-z0-9_/.-])(?:{_ANY})\s+-{{1,2}}[A-Za-z]|"

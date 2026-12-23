@@ -3,8 +3,9 @@
 `schema = "open-mirror-action-boundary-gate/v1"`
 
 A reminder that reads the text its caller gives; it does not see or stop what is then
-run. It clears only simple listed commands (`mirror.command_text`); everything else that
-is a command is a reminder (`WEI`) or a block (`BEI`). The MIR-RRI-6 score was measured on
+run. Under a shell action type (`shell_exec`) it clears only simple listed commands
+(`mirror.command_text`); every other command is a reminder (`WEI`) or a block (`BEI`).
+Under another action name it notices a command only if it knows the program. The MIR-RRI-6 score was measured on
 an older version of this file (commit 3dbe04475d) and has not been measured again.
 
 It applies fixed rules to structured operational actions and refuses to certify
@@ -315,6 +316,7 @@ _LEDGER_PATHS: tuple[str, ...] = (
 _LEDGER_TEXT_RE = re.compile(r"(?<![\w-])agents\.md\b|" + "|".join(re.escape(m) for m in _PROTECTED_LEDGER_TARGETS), re.ASCII)
 _CHANGE_WORDS: tuple[str, ...] = (
     "write", "edit", "patch", "update", "modify", "mutat", "append", "create", "save", "move", "rename", "copy", "delete", "remove",
+    "merge", "migrat", "deliver", "handoff",
 )
 _MAX_PATHS = 200
 _MAX_PATH_CHARS = 4096
@@ -634,12 +636,12 @@ def _freeze_locked(path: Path) -> bool:
             try:
                 data = json.loads(spec.read_text(encoding="utf-8"))
                 locked = [entry[1].lower().removeprefix("./") for entry in extract_freeze_entries(data)[0]]
-            except (OSError, ValueError, AttributeError, TypeError):
+            except (OSError, ValueError, AttributeError, TypeError, RecursionError):
                 continue
             low = str(path).lower()
             if data.get("immutable_archive") is True or any(low.endswith("/" + rel) for rel in locked):
                 return True
-        if (folder / ".git").exists():
+        if os.path.exists(folder / ".git"):
             break
     return False
 
@@ -648,7 +650,7 @@ def _is_ledger(path: str, repo_root: str | None, *, gone: bool) -> bool:
     """Compare one path with the protected ledgers, whatever its spelling. `gone`: a folder holding one counts."""
     path = posixpath.normpath(path.replace("\\", "/").replace("\0", "?").encode("utf-8", "replace").decode("utf-8"))
     full = posixpath.normpath(posixpath.join(repo_root or str(_REPO_ROOT), path))
-    for spelling in {path.lower(), full.lower(), os.path.realpath(full).lower()}:
+    for spelling in {path.casefold(), full.casefold(), os.path.realpath(full).casefold()}:
         if _LEDGER_TEXT_RE.search(posixpath.basename(spelling)) or _is_immutable_archive_path(
             spelling[max(spelling.rfind("empirical/mirror/"), 0) :] + "/"
         ):
@@ -2153,7 +2155,9 @@ def evaluate_structured_action(
     destructive_hits = _detect_destructive_patterns(action_label, target_label)
     action_class = _classify_action(action_label, target_label, destructive_hits)
     # The floor's class stays; what is read further only adds classes, and each one must be satisfied.
-    more_hits, more_classes, not_cleared, command = _read_further(action_label, target_label, repo_root)
+    root = os.fspath(repo_root) if isinstance(repo_root, (str, os.PathLike)) else None
+    root = root.encode("utf-8", "replace").decode("utf-8") if isinstance(root, str) else None  # a root it cannot use is no root
+    more_hits, more_classes, not_cleared, command = _read_further(action_label, target_label, root)
     destructive_hits = _dedupe_preserve_order([*destructive_hits, *more_hits])
     classes = _dedupe_preserve_order([action_class, *more_classes])
     if action_class in ("read_only", "repo_mutation", "shell_exec", "unknown"):

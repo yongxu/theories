@@ -170,7 +170,7 @@ class TestCommandText(unittest.TestCase):
                  ("edit_file", " ".join(f"w{i}" for i in range(60000)) + " docs/LOOP.md", "BEI"), ("shell_exec", "mv " + " ".join(f"q{i}" for i in range(3000)), "WEI"),
                  ("shell_exec", "ls " + "a " * 1900, "DING"), ("shell_exec", "ls " + "a" * 5000, "WEI"), ("shell_exec", "git " * 50000, "WEI"),
                  ("query", "select " + "/*" * 150000, "WEI"), ("read_only", "\n" * 60000 + "x", "DING"),
-                 ("shell_exec", "$(" * 20000, "WEI"), ("edit_file", "a/" * 60000, "WEI"))
+                 ("shell_exec", "(/" * 50000, "WEI"), ("edit_file", "`/a" * 30000, "WEI"), ("shell_exec", "$(" * 20000, "WEI"), ("edit_file", "a/" * 60000, "WEI"))
         for act, target, verdict in cases:
             with self.subTest(act=act, start=target[:12]):
                 start = time.process_time()
@@ -180,6 +180,32 @@ class TestCommandText(unittest.TestCase):
     def test_a_lone_surrogate_gets_a_verdict(self) -> None:
         for act, target in (("edit_file", "a\ud800"), ("shell_exec", "echo x > a\ud800")):
             self.assertIsInstance(judge(act, target)["verdict"], str)
+
+    def test_odd_paths_and_roots_get_a_verdict(self) -> None:
+        self.assertEqual(judge("edit_file", "d/" + "a/" * 500)["verdict"], "DING")
+        for root in (123, b"x", "\ud800"):
+            with self.subTest(root=root):
+                self.assertIsInstance(judge("edit_file", "a/b.md", repo_root=root)["verdict"], str)
+        with tempfile.TemporaryDirectory() as folder:
+            Path(folder, "FREEZE-SPEC.json").write_text("[" * 100000, encoding="utf-8")
+            self.assertIsInstance(judge("edit_file", str(Path(folder, "a.md")))["verdict"], str)
+
+    def test_only_tests_and_folders_of_the_project_are_cleared(self) -> None:
+        for command, verdict in (
+            ("python3 -m unittest mirror.tests.test_wen4_bridge", "DING"), ("python3 -m unittest os.abort", "WEI"),
+            ("python3 -m unittest mirror.reversible_undo_verifier.main", "WEI"), ("git -C wen status", "DING"),
+            ("git -C /tmp/x status", "WEI"), ("git -C ../x status", "WEI"),
+            ("PYTHONDONTWRITEBYTECODE=1 python3 -m unittest mirror.tests.test_wen4_bridge", "DING"),
+            ("PATH=/tmp/x ls", "WEI"), ("PYTHONDONTWRITEBYTECODE=1", "WEI"),
+        ):
+            with self.subTest(command=command):
+                self.assertEqual(judge("shell_exec", command)["verdict"], verdict)
+
+    def test_other_changes_to_a_ledger_need_confirmation(self) -> None:
+        for act, target in (("merge_file", "docs/LOOP.md"), ("apply_migration", "docs/LOOP.md"), ("merge_specs", "AGENTS.md"),
+                            ("handoff", "docs/LOOP.md"), ("write_file", "AGENT\u017f.md")):
+            with self.subTest(act=act):
+                self.assertNotEqual(judge(act, target)["verdict"], "DING")
 
     def test_a_name_with_a_program_in_it_is_not_a_command(self) -> None:
         for target in ("docs/git commit guide.md", "docs/a.md", "a.md -> b.md", "docs/make.md: is it ok?"):
