@@ -2,7 +2,7 @@
 
 本文件说明 Route 3 条目 **T1-16**（平台规则收紧、局部监控盲区与返回路径）的形式侧补完，对应零公理 Lean 模块 [PlatformReturn.lean](../../formal/Dao/Alignment/Theory/PlatformReturn.lean)（`Dao.Alignment.Theory.PlatformReturn`）。
 
-> **衔接说明：** 外部回顾性实证线 [`T16-PLATFORM-RETURN-V1`](../../empirical/external/t16-platform-return-v1/RESULTS.md)（整合设计见 [`T16-PLATFORM-RETURN-INTEGRATION.zh.md`](T16-PLATFORM-RETURN-INTEGRATION.zh.md)）已按协议止于 Gate 0 **`SUPPLY_LIMITED`**（未过硬闸门：`G0_DIFF`、`G0_OBS_i_A_Pre`、`G0_IRR`；Stage 2 结局数据未抓取、未评分）。先读[勘误](../../empirical/external/t16-platform-return-v1/ERRATUM.md)：四起事件缺有效公告，Stage 1 文件里有 `t0` 之后的信息，编码与裁定都由 AI 运行完成。本模块 `PlatformReturn.lean` 与整合线的 `PlatformReturnDynamics.lean` 等 4 个扩展模块没有同名定理，但内容有重叠，例如 `独 ⊭` 部分套用的是同一条内核定理。本模块先写成，早于编码结果；那 4 个写于编码员 A 的预检已有一道硬闸门未过之后。
+> **衔接说明：** 外部回顾性实证线 [`T16-PLATFORM-RETURN-V1`](../../empirical/external/t16-platform-return-v1/RESULTS.md)（整合设计见 [`T16-PLATFORM-RETURN-INTEGRATION.zh.md`](T16-PLATFORM-RETURN-INTEGRATION.zh.md)）已按协议止于 Gate 0 **`SUPPLY_LIMITED`**（未过硬闸门：`G0_DIFF`、`G0_OBS_i_A_Pre`、`G0_IRR`；Stage 2 结局数据未抓取、未评分）。先读[勘误](../../empirical/external/t16-platform-return-v1/ERRATUM.md)：五起事件缺有效公告，去掉后五道硬闸门全不过，Stage 1 文件里有 `t0` 之后的信息，编码与裁定都由 AI 运行完成。本模块 `PlatformReturn.lean` 与整合线的 `PlatformReturnDynamics.lean` 等 4 个扩展模块没有同名定理，但内容有重叠，例如 `独 ⊭` 部分套用的是同一条内核定理。本模块先写成，早于编码结果；那 4 个写于编码员 A 的预检已有一道硬闸门未过之后。
 
 ## 1. 问题来源与已撤回的弱靶子
 
