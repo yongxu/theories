@@ -4,11 +4,16 @@ import Mathlib.Tactic
 # Parameterized Market Regime Dynamics (`Dao.Alignment.Quantitative.MarketRegimeDynamics`)
 
 Rank 3 `extension` module (standard Mathlib axioms only, zero `sorry` / `axiom`).
-Unifies and fully parameterizes the archived rational market dynamics
+Parameterizes much of the archived rational market dynamics
 (`archive/v1-final:experiments/market-generativity/formal/{MarketGenerativity,
 RegimeBoundary,RegimeAttraction,RegimeTransition,PartialRegimeTransition,
-FiniteSupportObstruction,MarketInstances}.lean`) while restoring every original
-admissibility hypothesis and repairing the critical-noise quantifier:
+FiniteSupportObstruction,MarketInstances}.lean`), restoring the original parameter
+constraints and repairing the critical-noise quantifier.
+
+**Not carried over:** the archived `same_stock_can_support_high_seed` (the same stock can support a
+high seed for all time). This module has no high-share survival theorem, and `0 < r` alone would not
+give one: with `δ = r = 1/10`, `L = 5` and a constant full share `x = 1`, the stock tends to `1`.
+
 
 - **Admissibility (`AdmissibleMarketParams`):** restores all original constraints
   `0 < α, lam, θ, η, f, μ, δ, r, d, L`, `0 ≤ β`, `θ < 1`, `δ < 1`, `α + β ≤ 1`,
@@ -19,8 +24,9 @@ admissibility hypothesis and repairing the critical-noise quantifier:
   with derived growth bound `gMax := 1 + η f (1 - θ) > 1`.
 - **Family A (`RegimeBoundary`):** `exactFloorBoundary`, `exactRobustFloorBoundary`,
   `exactLowCertificateBoundary`, `LowBox` invariance, and `dualRegimeCoexistence`.
-- **Family B (`PartialRegimeTransition`):** finite recovery for `0 ≤ margin` (incl. `margin = 0`)
-  and sharp fragility with repaired quantifier
+- **Family B (`PartialRegimeTransition`):** the operating state lands in finite time for
+  `0 ≤ margin` (incl. `margin = 0`), ignoring the support stock, which may already be below its
+  floor by then; and sharp fragility with repaired quantifier
   `∀ ε > 0, ∃ e, 0 < e ∧ e < ε ∧ e ≤ p.ePhysMax ∧ ...`.
 - **Family C (`coverExactIff`):** exact necessary-and-sufficient support cover strictly
   scoped to worst-case zero renewal share `x ≡ 0` (conservative bound for `x ≥ 0`).
@@ -831,7 +837,8 @@ theorem everyFiniteStockHasObstructedPositiveSeeds
         push_cast; linarith [ih (by omega)]
     linarith [hdrain N le_rfl, hall N le_rfl]
 
-/-- **Projected recovery vs actual failure (`∃ k ≤ N`) on the very same positive state.** -/
+/-- **Projected landing vs guarded failure (`∃ k ≤ N`) on the very same positive state.**
+The projected orbit follows the operating state only and ignores the support stock. -/
 theorem projected_recovery_and_actual_failure
     (p : AdmissibleMarketParams) (hm : 0 ≤ p.margin) {stock₀ : ℚ} (hL0 : p.L ≤ stock₀) :
     ∃ s : OperatingState, physical s ∧ 0 < s.1 ∧ s.2.2 ≤ p.lam ∧

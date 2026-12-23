@@ -10,9 +10,9 @@
 
 ## Summary
 
-- Total `.lean` files under `formal/Dao/`: `315`
-- Axiom tiers: `206` strict `#[]`, `0` legacy `.injEq` exempt, `88` Mathlib 3-ax, `12` quarantined strict `#[]`
-- Lifecycle tiers: `89` `spine`, `206` `extension`, `12` `quarantined`, `8` `tooling`
+- Total `.lean` files under `formal/Dao/`: `316`
+- Axiom tiers: `207` strict `#[]`, `0` legacy `.injEq` exempt, `88` Mathlib 3-ax, `12` quarantined strict `#[]`
+- Lifecycle tiers: `89` `spine`, `207` `extension`, `12` `quarantined`, `8` `tooling`
 - Status headers (`STATUS YYYY-MM-DD`): `10` `retracted`, `6` `narrowed`
 - External pins: `10` `nanoda-v1`, `15` `nanoda-v2`, `88` `nanoda-v3`, `19` `bridge-pinned`
 - Declaration-level contracts (`[[declaration_contracts]]`): `88`
@@ -170,6 +170,7 @@ that the header does not name one yet.
 | [`Dao.Core.Structure.OpenRevision`](Dao/Core/Structure/OpenRevision.lean) | Open Self-Revising Dynamics | — | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Core.Structure.OrderAndCycles`](Dao/Core/Structure/OrderAndCycles.lean) | Anti-Ranking Preorders, Pigeonhole & Cycle Closure | — | 0-ax strict `#[]` | — | spine | `nanoda-v3`, `bridge-pinned` |
 | [`Dao.Core.Structure.RecursiveUnit`](Dao/Core/Structure/RecursiveUnit.lean) | Cross-Scale Recursive Closure | — | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
+| [`Dao.Core.Structure.SelfKeeping`](Dao/Core/Structure/SelfKeeping.lean) | What a thing that is made again can hold by itself, and what it cannot | `whatSurelyRemains`, `atOnceOrNever`, `lateReturn`, `outlineNotRestored`, `fireForgetsItsStart` | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Core.Structure.SelfReferenceBoundary`](Dao/Core/Structure/SelfReferenceBoundary.lean) | Self-Reference Boundary & Definition Stratification | — | 0-ax strict `#[]` | — | spine | `nanoda-v3` |
 | [`Dao.Core.Structure.SpineBus`](Dao/Core/Structure/SpineBus.lean) | Canonical Spine Morphism Bus | — | 0-ax strict `#[]` | — | spine | `nanoda-v3` |
 | [`Dao.Core.Structure.SurgicalIntervention`](Dao/Core/Structure/SurgicalIntervention.lean) | Modular Surgical Intervention `do(a)` | — | 0-ax strict `#[]` | 1× `spine_api` | spine | `nanoda-v3`, `bridge-pinned` |
@@ -459,7 +460,7 @@ that the header does not name one yet.
 | [`Dao.Alignment.Theory.Perspective`](Dao/Alignment/Theory/Perspective.lean) | Predicting agreement, bringing it about, and recovering a position | — | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.PhaseAlignmentWalls`](Dao/Alignment/Theory/PhaseAlignmentWalls.lean) | Phase Interference & Two-Agent Relative Chirality Walls | — | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.PlatformReturn`](Dao/Alignment/Theory/PlatformReturn.lean) | Platform Return-Channel Boundaries | — | 0-ax strict `#[]` | — | extension | — |
-| [`Dao.Alignment.Theory.PlatformReturnDynamics`](Dao/Alignment/Theory/PlatformReturnDynamics.lean) | Endogenous Platform Return-Path Dynamics | — | 0-ax strict `#[]` | 5× `extension_zero_axiom` | extension | — |
+| [`Dao.Alignment.Theory.PlatformReturnDynamics`](Dao/Alignment/Theory/PlatformReturnDynamics.lean) | Conditional Platform Return-Path Dynamics | — | 0-ax strict `#[]` | 5× `extension_zero_axiom` | extension | — |
 | [`Dao.Alignment.Theory.RaceExitComparison`](Dao/Alignment/Theory/RaceExitComparison.lean) | Race Exit Comparison, E2/E3 Non-Equivalence, Deterrence Scaling, and Capture-on-Pause | — | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.RecoveryTime`](Dao/Alignment/Theory/RecoveryTime.lean) | Before the first shock, and between two shocks | — | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.RelativeAlignmentArchitecture`](Dao/Alignment/Theory/RelativeAlignmentArchitecture.lean) | Relative Alignment Architecture | — | 0-ax strict `#[]` | — | extension | — |

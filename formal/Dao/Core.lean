@@ -9,6 +9,7 @@ import Dao.Core.Structure.JointChoice
 import Dao.Core.Structure.MacroUnit
 import Dao.Core.Structure.OpenRevision
 import Dao.Core.Structure.RecursiveUnit
+import Dao.Core.Structure.SelfKeeping
 import Dao.Core.Communication.CrossModelResourceControl
 import Dao.Core.Communication.Completion
 import Dao.Core.Communication.ProjectionAudit
