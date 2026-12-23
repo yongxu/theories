@@ -313,6 +313,10 @@
           "uniqueItems": true,
           "items": { "type": "string", "minLength": 1 },
           "description": "The exact public declarations this word points at, inside the modules of its dynamics."
+        },
+        "coined": {
+          "const": true,
+          "description": "This form, or this meaning of it, was made here to name a dynamic. Its match with that dynamic is no evidence about Chinese."
         }
       }
     },

@@ -159,7 +159,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "遍历、经历、先后经过诸境与诸事（如《诗》《礼记》「历览」）。",
           "source_hint": "先秦文献「歷」"
         },
@@ -251,7 +251,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "连词「与、以及」，将并列项联属为共同语境。",
           "source_hint": "《尚书》《左传》",
           "excludes": "非时序先后之「而后」。"
@@ -306,7 +306,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "舒展、陈布、审视铺开（如《周礼》《诗经》「展如之人」「展布」）。",
           "source_hint": "先秦礼乐与诗文"
         },
@@ -425,7 +425,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "行走、运转、运行并实施（如《左传》《论语》「行之」「天行健」之运行义）。",
           "source_hint": "先秦典籍",
           "excludes": "运行之轨迹不自动等同于规范意义上之善行。"
@@ -439,7 +439,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "使动义：推行、施行、令某规约或算子生效（如「行其政」「行之有度」）。",
           "source_hint": "先秦经史",
           "excludes": "使动施行为外部干预，区别于对象自行运转。"
@@ -535,7 +535,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "传递、转授、自一端递交至另一端（如《论语》「传不习乎」，《左传》递命）。",
           "source_hint": "先秦典籍",
           "excludes": "传递通道若无前像覆盖则生信息失真。"
@@ -681,7 +681,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "自身渐转、形态与性质之转化（如《庄子》「化而为鸟」，《荀子》「化性」之转机）。",
           "source_hint": "先秦诸子",
           "excludes": "自化不同于外力使动之改化。"
@@ -723,7 +723,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "跨载体变换、态射、编译规约或表征转换（transform / morphism）。",
           "source_hint": "wen-op-v0 `化` / 近现代数学与工程"
         }
@@ -805,7 +805,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "交易 / 替换：以甲易乙、双方交换位置或物器（如《孟子》「以羊易之」）。",
           "source_hint": "《孟子》《周易·系辞》「交易而退」",
           "excludes": "交易为双端置换操作，不等同单端自发变易。"
@@ -860,7 +860,7 @@
             "yi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "空间或时间跨度久远、长久持续（如「长久」「长短」）。",
           "source_hint": "先秦典籍",
           "excludes": "短期截断观测不可直推长程持久。"
@@ -969,7 +969,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "绕轴旋转、循环回绕（如轮转周行）。",
           "source_hint": "先秦至汉文献",
           "excludes": "读 zhuàn 重闭环周转，不等同单向阶段迁移。"
@@ -1116,7 +1116,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "动力映射 / 转移算子（transition `T : X -> X`）。",
           "source_hint": "wen4_canon_05 L0-11 / 近现代动力系统"
         }
@@ -1375,7 +1375,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "农事收成与生态休养之完整年度周期（如「岁收」「每岁」）。",
           "source_hint": "《诗经》《礼记》《孟子》",
           "excludes": "单岁记录无从判定跨岁补给是否仍存。"
@@ -1442,7 +1442,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "使动「续之」：主动续接中断之线索、供给或任务交接（resume / splice）。",
           "source_hint": "先秦史传",
           "excludes": "属主动干预操作，区别于过程自然延续。"
@@ -1496,7 +1496,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "自断、中断、路径或联系断开（如「断绝」「中断」）。",
           "source_hint": "先秦经子",
           "excludes": "自然断裂不同于主动手术切断。"
@@ -1577,7 +1577,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "相接、接连、连属（如《庄子》「连环」、《礼记》「连帅」）。",
           "source_hint": "先秦经子",
           "excludes": "仅指拓扑相连，不保证传递等价或无损传输。"
@@ -1591,7 +1591,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "使动「连之」：主动耦合、联结两个原本独立之子系统。",
           "source_hint": "先秦史传",
           "excludes": "联结后可能引入耦合损耗与故障传播。"
@@ -1643,7 +1643,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "流动、推移、演进流逝（如《论语》「逝者如斯夫」与「流变」「流移」）。",
           "source_hint": "先秦经子",
           "excludes": "水流隐喻过程演化，不等于可逆周期。"
@@ -1725,7 +1725,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "所造之作品、制度或作为结果（名物化，如「述而不作」之「作」）。",
           "source_hint": "先秦经子",
           "excludes": "名物化结果不可与施动过程混槽。"
@@ -1791,7 +1791,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "停止、完毕、罢了（如《论语》「死而后已」、《左传》「不可已」）。",
           "source_hint": "先秦经史",
           "excludes": "兼含「已止」动词与「已然」时间副词，需分槽。"
@@ -1805,7 +1805,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "已经、既已（完成态时间副词，如「已往」「已然」）。",
           "source_hint": "先秦经子",
           "excludes": "只标记事件落于当前观测之前缀，不蕴含未来可复现。"
@@ -1858,7 +1858,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "开始、初起、起点（如《老子》「无名天地之始」、《大学》「知所先后」之始端）。",
           "source_hint": "先秦经子",
           "excludes": "需辨明是轨迹初态 `s0` 还是宇宙生成论本体。"
@@ -1872,7 +1872,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "使动「始之」：发起、开启一项过程或制度。",
           "source_hint": "先秦史传",
           "excludes": "主动发起与自然起始不可混同。"
@@ -1938,7 +1938,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "终了、竟毕、直至终局（如《易》「原始要终」、《论语》「善始善终」）。",
           "source_hint": "先秦经子",
           "excludes": "有限步终结不同于永久存续（GFP）。"
@@ -2003,7 +2003,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "物之极头、两端、开端（如「端绪」「发端」「执其两端」）。",
           "source_hint": "先秦经子",
           "excludes": "空间/序列端点不同于德性「端正」。"
@@ -2070,7 +2070,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "末端、末段、余尾（如《易》「狐濡其尾」、《左传》「首尾」）。",
           "source_hint": "先秦经史",
           "excludes": "尾段是前缀之外的剩余部分，非终结算子本身。"
@@ -2136,7 +2136,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "在先、居前、先序（如《大学》「知所先后，则近道矣」）。",
           "source_hint": "先秦经子",
           "excludes": "时间居先不自动蕴含因果决定（post hoc fallacy）。"
@@ -2150,7 +2150,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "使动/意动「先之」：置于首要、提前执行或优先排序。",
           "source_hint": "先秦史传",
           "excludes": "属优先级调度决策，区别于被动时间偏序。"
@@ -2202,7 +2202,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "（「後」）在后、后继、后果（如《大学》「知所先后」、《老子》「后其身」）。",
           "source_hint": "先秦经子",
           "excludes": "勿与「后土/王后」之君主名号混用。"
@@ -2268,7 +2268,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "长久、持久、经久不衰（如《易》「恒久」、《老子》「长生久视」）。",
           "source_hint": "先秦经子",
           "excludes": "经验长久不等同于数学上的无限期存续（GFP）。"
@@ -2320,7 +2320,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "短暂、权且、一时（如《左传》「暂遇」、《荀子》「暂而久」）。",
           "source_hint": "先秦史子",
           "excludes": "暂态有效不可外推为长期不变式。"
@@ -2424,7 +2424,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "清晨、提前、未晚（如《易》「早辨」、《史记》「早自为计」）。",
           "source_hint": "先秦秦汉典籍",
           "excludes": "提前不等于急躁（快），重在相对截止时刻之余量。"
@@ -2476,7 +2476,7 @@
             "none"
           ],
           "stratum": "S2",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "畅意、痛快、称心（如《孟子》「然后快于心」）。",
           "source_hint": "先秦经子",
           "excludes": "先秦「快」多指心理畅适，勿误读为现代物理速率。"
@@ -2490,7 +2490,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "迅疾、快速、锋利（汉唐以降引申为速度高，如「快马」「快刀」）。",
           "source_hint": "汉魏唐宋文献"
         },
@@ -2555,7 +2555,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "缓慢、从容、速率低下（唐宋以降常用义，如「慢行」「轻拢慢捻」）。",
           "source_hint": "唐宋文学/史料"
         },
@@ -2674,7 +2674,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "使动「还之」：归还、偿付、恢复原归属（restore / reimburse）。",
           "source_hint": "先秦史传",
           "excludes": "主动归还操作须校验资源是否尚可复原。"
@@ -2701,7 +2701,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "仍然、尚且、更兼（中古以后由「還」虚化出读 hái 之副词，如「犹/还」）。",
           "source_hint": "六朝唐宋白话/禅录",
           "excludes": "读 hái 为副词标记未消尽/附加，不可与归还动词 huán 混同。"
@@ -2740,7 +2740,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "旋绕、曲折、返回（如《诗经》「回遹」、先秦「回转」「回环」）。",
           "source_hint": "先秦经子",
           "excludes": "先秦「回」常带「邪曲」贬义，需与中性闭环分清。"
@@ -2792,7 +2792,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "逆行、违背、反向推求（如《易》「知来者逆」、《左传》「逆命」）。",
           "source_hint": "先秦经史",
           "excludes": "政治伦理「叛逆」（S2）不同于时间/映射反演（S1）。"
@@ -2858,7 +2858,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "顺势、依序、顺行（如《易》「顺以动」、《老子》「顺之」）。",
           "source_hint": "先秦经子",
           "excludes": "顺应既有动力学约束不等同于放弃纠偏。"
@@ -2925,7 +2925,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "前行、推进、晋升（如《易》「与时偕进」、《论语》「进退出处」）。",
           "source_hint": "先秦经子",
           "excludes": "前推不自动保证朝着安全核或有益方向。"
@@ -2939,7 +2939,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "使动「进之」：引荐、呈献、推进他者或方案（promote / submit）。",
           "source_hint": "先秦史传"
         },
@@ -2991,7 +2991,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "更换、改革、轮替（如《左传》「更立」、《荀子》「更易」）。",
           "source_hint": "先秦经史",
           "excludes": "读 gēng 为替换更新，区别于程度副词 gèng。"
@@ -3031,7 +3031,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "更加、愈发、再一次（读 gèng 之递进/重复副词，如汉赋及唐宋散文常用）。",
           "source_hint": "秦汉以降典籍",
           "excludes": "读 gèng 表强度/次序递增，绝不可混同为规则更换 gēng。"
@@ -3098,7 +3098,7 @@
             "none"
           ],
           "stratum": "S2",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "统帅、将领、率军指挥者（读 jiàng，如《孙子》「将者，智信仁勇严」）。",
           "source_hint": "先秦兵法/史传",
           "excludes": "读 jiàng 为制度角色/控制主体，区别于未来时标记 jiāng。"
@@ -3152,7 +3152,7 @@
             "none"
           ],
           "stratum": "S2",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "朝见、朝廷、面向（读 cháo，如《左传》「朝觐」、《孟子》「百川朝海」）。",
           "source_hint": "先秦经史",
           "excludes": "兼含物理/向量朝向与政治朝廷制度（S2）。"
@@ -3220,7 +3220,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "使动「兴之」：兴办、振兴、激活（initiate / revive）。",
           "source_hint": "先秦史传"
         },
@@ -3233,7 +3233,7 @@
             "none"
           ],
           "stratum": "S2",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "兴致、情趣、诗学「比兴」之触发兴感（读 xìng）。",
           "source_hint": "汉唐诗话/文学批评",
           "excludes": "读 xìng 属审美心理范畴（S2），非系统增长或发动。"
@@ -3391,7 +3391,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "生存、鲜活、保有生机（如《孟子》「不可活」、《庄子》「活人」）。",
           "source_hint": "先秦经子",
           "excludes": "暂时尚活不等于拥有长期闭环存续核。"
@@ -3405,7 +3405,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "使动「活之」：救活、保全生机、激活（revive / keep alive）。",
           "source_hint": "先秦史传"
         },
@@ -3471,7 +3471,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "使动「灭之」：扑灭、抹除、消除（extinguish / erase）。",
           "source_hint": "先秦史传"
         },
@@ -3538,7 +3538,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "附着、落定、穿戴着落（读 zhuó，如「附着」「着力」「着落」）。",
           "source_hint": "先秦秦汉典籍",
           "excludes": "读 zhuó 表空间/因果附着，区别于口语生效 zháo。"
@@ -3566,7 +3566,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "触及、燃起、命中、入睡（读 zháo，如「着火」「着地」「不着边际」）。",
           "source_hint": "唐宋以降口语/文献",
           "excludes": "读 zháo 表状态触发达成，不同于持久附着 zhuó。"
@@ -3620,7 +3620,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "徙地移处、位序变更（迁都、迁官、见不善则迁）。",
           "source_hint": "《尚书》《论语》《左传》"
         },
@@ -3633,7 +3633,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "使之转移、迁徙他处（使动用法）。",
           "source_hint": "《史记》《左传》",
           "excludes": "区分主动迁移与外部强制迁移"
@@ -3698,7 +3698,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "易物、改易器用或名位（与「易」近义而更偏双向手易）。",
           "source_hint": "《国语》《史记》"
         },
@@ -3764,7 +3764,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "衰废、废替（无替厥服、不敢废替）。",
           "source_hint": "《尚书》《诗经》"
         },
@@ -3777,7 +3777,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "顶替、更代，以新者接续旧者职任。",
           "source_hint": "汉唐律令与史传"
         },
@@ -3830,7 +3830,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "相交、会合、往来互易（天地交、币交、交替）。",
           "source_hint": "《周易》《左传》《孟子》"
         },
@@ -3843,7 +3843,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "移交、交付官物或文书（交割、交代）。",
           "source_hint": "汉唐律令 / 史书"
         },
@@ -3909,7 +3909,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "付与职权、传授技艺或凭证（授时、授命、授受不亲）。",
           "source_hint": "《尚书》《礼记》《孟子》"
         },
@@ -3975,7 +3975,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "遵循、依循次序而行（循序渐进、循理、循名责实）。",
           "source_hint": "《荀子》《韩非子》《礼记》"
         },
@@ -3988,7 +3988,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "循环周流、按周期巡行（如汉代官制「循行」、历法循环）。",
           "source_hint": "《汉书》《史记》"
         },
@@ -4054,7 +4054,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "更迭、依次相传（递相为用、四时递迁）。",
           "source_hint": "《左传》《庄子》《礼记》"
         },
@@ -4067,7 +4067,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "驿站逐程递送文书与物证。",
           "source_hint": "汉唐驿传制度"
         },
@@ -4119,7 +4119,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "跳越、非连续升迁（或跃在渊、鱼跃于渊）。",
           "source_hint": "《周易》《诗经》"
         },
@@ -4186,7 +4186,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "浸渍、濡染（如《诗经·氓》「渐车帷裳」）。",
           "source_hint": "《诗经》《荀子》"
         },
@@ -4200,7 +4200,7 @@
             "nominalize"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "逐步缓进、积微成著（渐卦「山上有木，渐」；防微杜渐）。",
           "source_hint": "《周易》《韩非子》"
         },
@@ -4252,7 +4252,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "屡次急促、突发而至（骤雨、不可骤得）。",
           "source_hint": "《老子》《左传》《国语》"
         },
@@ -4303,7 +4303,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "阻滞不通、积留不行（气血滞、货财滞、留滞）。",
           "source_hint": "《左传》《管子》《史记》"
         },
@@ -4370,7 +4370,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "滞留、保留、留存余地（留之、留有余）。",
           "source_hint": "《左传》《史记》《论语》"
         },
@@ -4435,7 +4435,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "停歇、衰止、稍息后可再启（歇绝、无歇）。",
           "source_hint": "《诗经》《庄子》《史记》"
         },

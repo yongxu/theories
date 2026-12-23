@@ -116,7 +116,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "两处或两事件相隔无因果通路（Spacelike / disjoint footprints 状态谓词）。",
           "source_hint": "《礼记》及先秦地理/空间隔绝用法；wen4_canon_05 W1-02"
         },
@@ -195,7 +195,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "截断、截取：在连续流或长列中切出一段并阻断后续连带。",
           "source_hint": "《诗经·商颂》「截彼淮浦」；先秦划界截留"
         },
@@ -235,7 +235,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "使动义：令连续进程止于截面、阻断延绵波及（如「截流」「截其后」）。",
           "source_hint": "先秦兵法与史传"
         }
@@ -326,7 +326,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "间或、间断、间隔：沿时序非连续、带空隙地出现。",
           "source_hint": "《论语》「禹，吾无间然矣」；先秦「间日」"
         }
@@ -364,7 +364,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "疆界、分界、限域：区隔此域与彼域的边界。",
           "source_hint": "《孟子》「域民不以封疆之界」"
         },
@@ -497,7 +497,7 @@
             "nominalize"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "名物化：所覆盖之图册、贴片集合或外覆层（CoverSite 集合载体）。",
           "source_hint": "《礼记》与《文4》覆"
         }
@@ -677,7 +677,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "乖戾、违戾：各部相抵而不相容，强合必生扭曲。",
           "source_hint": "《左传》及战国策「乖戾」"
         },
@@ -742,7 +742,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "贯通、贯穿：前后相衔、处处相洽而成统一脉络。",
           "source_hint": "《荀子》「贯之以一」"
         },
@@ -755,7 +755,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "贯之（使动）：把散落局部贴片穿缀粘合为全局截面。",
           "source_hint": "《论语·里仁》「吾道一以贯之」作动词义之结构抽取"
         },
@@ -833,7 +833,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "通之（使动）：主动疏通阻隔、架设跨模型或跨通道桥接（ChannelBridge）。",
           "source_hint": "《史记》「通使」；《周易》「引而伸之，通而变之」"
         },
@@ -977,7 +977,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "断绝、隔绝：两节点间已无任何可达路径之态（Severed）。",
           "source_hint": "《庄子·秋水》「绝迹」；《论语》「绝粮」"
         },
@@ -1057,7 +1057,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "放开、释放、放行：撤除限制使未来分支重归可达。",
           "source_hint": "《左传》「放之」；《庄子》"
         },
@@ -1097,7 +1097,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "使动义：令受缚状态恢复自由演化或纵逸失控（如「放舟」「放心」）。",
           "source_hint": "先秦诸子"
         }
@@ -1189,7 +1189,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "使动义：使束缚松解、令悬置义务得以解除归零（如「释缚」「释疑」）。",
           "source_hint": "先秦史传"
         }
@@ -1227,7 +1227,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "供给、饲喂：以持续外部或内部输出供养下游承载者。",
           "source_hint": "先秦至汉代农牧供养用法"
         },
@@ -1291,7 +1291,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "安稳、稳固：扰动下仍维持存续边界不崩之态。",
           "source_hint": "汉以前罕见，主要承自「安/定」关系义之稳定化抽取"
         },
@@ -1304,7 +1304,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "稳之（使动）：施加阻尼或守卫使动力学收敛回稳定盆地。",
           "source_hint": "使动用法「稳其局/稳住」之算子义"
         },
@@ -1435,7 +1435,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "系联、关系耦合：两体或两变量互有关联但未必锁死。",
           "source_hint": "《易·系辞》「系辞焉以断其吉凶」",
           "excludes": "读 xì；切勿与读 jì 的「捆缚锁定」混为一谈。"
@@ -1475,7 +1475,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "缚住、系结、锁定（jì）：以绳索强行固定对象自由度。",
           "source_hint": "《礼记》及古汉语「系马」「系狱」",
           "excludes": "硬锁自由度之物理操作，与关系耦合（xì）分属不同槽位与读音。"
@@ -1569,7 +1569,7 @@
             "nominalize"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "名物化：所结成之纽结、盟约节点或终止快照（knot / binding node）。",
           "source_hint": "先秦典籍"
         }
@@ -1609,7 +1609,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "分解、解除、析解：循肌理拆解复合体而不伤要害（如庖丁解牛）。",
           "source_hint": "《庄子·养生主》「解牛」；《老子》「解其纷」"
         },
@@ -1688,7 +1688,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "使动义：令纠结/耦合系统逐层松解归于可分（如「解纷」「解构」）。",
           "source_hint": "《庄子·养生主》引申"
         }
@@ -1832,7 +1832,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "棋局、局促、限域：定规下的一盘完整博弈或受限空间。",
           "source_hint": "《诗经·小雅》「不敢不局」；先秦博弈「局」"
         },
@@ -1964,7 +1964,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "枢纽、道枢：居中应接两方变动的最小不失活支点。",
           "source_hint": "《庄子·齐物论》「枢始得其环中，以应无穷」"
         },
@@ -2029,7 +2029,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "开启、通开、辟出新路（如《老子》「天门开阖」、《易》「开物成务」）。",
           "source_hint": "先秦经子"
         },
@@ -2094,7 +2094,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "分开、离散、脱离耦合（如《庄子》「离形去知」、《易·离》兼「丽」附义）。",
           "source_hint": "先秦典籍",
           "excludes": "《易·离》卦亦保留「丽（附着）」古义，勿与分离义混同。"
@@ -2108,7 +2108,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "使动义：拆分、隔离原本粘连的模块或关系（如「离间」「离其党」）。",
           "source_hint": "先秦史传"
         },
@@ -2160,7 +2160,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "缝缀、弥合、粘接局部裂口（如《诗经》「可以缝裳」）。",
           "source_hint": "先秦诗文"
         },
@@ -2186,7 +2186,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "缝隙、接缝、两界相交而不全重合之处（如《礼记》《庄子》隙缝义）。",
           "source_hint": "先秦汉初引申"
         },
@@ -2239,7 +2239,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "割裂、切开、划出切面（如《诗经》「如切如磋」）。",
           "source_hint": "先秦典籍"
         },
@@ -2265,7 +2265,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "切近、切合、中肯紧贴（如《史记》《汉书》「切直」「切中」）。",
           "source_hint": "先秦汉初典籍"
         },
@@ -2318,7 +2318,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "横向、东西向、与纵列正交排布（如《诗经》「衡门」、战国「合纵连横」）。",
           "source_hint": "先秦典籍"
         },
@@ -2385,7 +2385,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "弯曲、不直、偏折（如《荀子》「木受绳则直，金就砺则利」、亦指局部偏见「曲学」）。",
           "source_hint": "先秦典籍"
         },
@@ -2398,7 +2398,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "使动义：屈弯、扭曲原有直线路径或法则（如「曲之」「曲意」）。",
           "source_hint": "先秦诸子"
         },
@@ -2465,7 +2465,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "弯折、转折、折中裁断（如《论语》「片言可以折狱」、《史记》折衷）。",
           "source_hint": "先秦汉初典籍"
         },
@@ -2491,7 +2491,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "自然断折、耗损亏折（如「折本」「枝折」口语分读）。",
           "source_hint": "先秦至近世分读",
           "excludes": "与 zhé「折中/弯折」同形异音，特指不可逆折损断裂。"
@@ -2532,7 +2532,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "收拢、卷缩、席卷（如《诗经》「我心匪席，不可卷也」）。",
           "source_hint": "先秦诗文"
         },
@@ -2558,7 +2558,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "书卷、案卷、可追溯复查之分册载体（scroll / dossier / volume）。",
           "source_hint": "汉唐典籍与档案制度",
           "excludes": "与 juǎn「收卷动作」异音异槽。"
@@ -2598,7 +2598,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "舒展、舒缓、展开（如《庄子》《楚辞》「舒卷」）。",
           "source_hint": "先秦诗文与诸子"
         },
@@ -2663,7 +2663,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "张开、拉紧、扩张（如《礼记》「一张一弛，文武之道」、《老子》「将欲歙之，必固张之」）。",
           "source_hint": "先秦经子",
           "excludes": "只张不弛必致脆断或耗竭。"
@@ -2729,7 +2729,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "松弛、放松、解除禁令或束缚（如《礼记》「一张一弛」、《左传》「弛刑」）。",
           "source_hint": "先秦典籍"
         },
@@ -2795,7 +2795,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "紧密、急迫、束缚牢密（如先秦汉初「紧要」「紧束」之渐成）。",
           "source_hint": "先秦汉初典籍"
         },
@@ -2808,7 +2808,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "使动义：收紧边界、压减余隙或加密控制。",
           "source_hint": "先秦汉初引申"
         },
@@ -2861,7 +2861,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "宽松、不紧密、留有间隙（如汉前「疏松」「宽松」义脉）。",
           "source_hint": "先秦汉初引申"
         },
@@ -2912,7 +2912,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "坚硬、刚强、不容通融（中古以降由「坚」「刚」分化常用）。",
           "source_hint": "汉唐以降文献"
         },
@@ -2963,7 +2963,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "柔软、可屈挠、温和可调节（中古以降常用）。",
           "source_hint": "汉唐以降文献"
         },
@@ -3015,7 +3015,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "宽广、宽容、弛限（如《诗经》「宽兮绰兮」、《左传》「宽以济猛」）。",
           "source_hint": "先秦典籍"
         },
@@ -3028,7 +3028,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "使动义：放宽边界、扩大容忍区间（如「宽其限」「宽其刑」）。",
           "source_hint": "先秦史传"
         },
@@ -3079,7 +3079,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "狭窄、局促、回旋空间狭小（中古以降常用）。",
           "source_hint": "汉唐以降文献"
         },
@@ -3131,7 +3131,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "厚度大、积蓄丰厚、敦厚（如《庄子》「水之积也不厚」、《易》「厚德载物」）。",
           "source_hint": "先秦典籍",
           "excludes": "《易》「厚德」含 S3 修养义，此处重 S1 承载厚度。"
@@ -3185,7 +3185,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "浅薄、稀薄、单薄（如《诗经》「如履薄冰」；另兼迫近义）。",
           "source_hint": "先秦典籍"
         },
@@ -3236,7 +3236,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "深度大、幽远、难测底（如《诗经》「就其深矣」、《易》「精义入神」外之「深浅」）。",
           "source_hint": "先秦典籍"
         },
@@ -3287,7 +3287,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "水位浅、近表层、涉猎未深（如《诗经》「就其浅矣」、《庄子》）。",
           "source_hint": "先秦典籍"
         },
@@ -3339,7 +3339,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "遥远、长远、疏离（如《论语》「人无远虑，必有近忧」、《老子》「大曰逝，逝曰远」）。",
           "source_hint": "先秦典籍"
         },
@@ -3352,7 +3352,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "使动义：令之远离、推开距离（如「远佞人」「敬鬼神而远之」）。",
           "source_hint": "《论语》"
         },
@@ -3404,7 +3404,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "距离近、切近、近期（如《论语》「必有近忧」、《孟子》「道在迩」近义）。",
           "source_hint": "先秦典籍"
         },
@@ -3417,7 +3417,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "使动义：亲近、拉近距离以建立直接通道（如「近之」「近者悦」）。",
           "source_hint": "先秦典籍"
         },
@@ -3468,7 +3468,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "高度大、居上位、高阶（如《老子》「高下相倾」、《孟子》「登高」）。",
           "source_hint": "先秦典籍"
         },
@@ -3519,7 +3519,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "位置低下、程度微薄、低阶（如战国秦汉「低昂」「高低」）。",
           "source_hint": "先秦汉初典籍"
         },
@@ -3584,7 +3584,7 @@
             "ming_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "名动义：上行、升至、达于上位（如「上堂」「上书」）。",
           "source_hint": "先秦典籍"
         },
@@ -3635,7 +3635,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "下方、下层、下位、之后（如《易·损》「损下益上」、《老子》「高下相倾」）。",
           "source_hint": "先秦典籍"
         },
@@ -3648,7 +3648,7 @@
             "ming_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "名动义：下行、降落、落至底层（如「下山」「下达」）。",
           "source_hint": "先秦典籍"
         },
@@ -3699,7 +3699,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "左侧方位、并列两支之一侧（如《礼记》《左传》左右方位与官位）。",
           "source_hint": "先秦典籍"
         },
@@ -3750,7 +3750,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "右侧方位、与「左」相对之另一侧（如先秦礼制尊右或尊左随时代而易）。",
           "source_hint": "先秦典籍"
         },
@@ -3801,7 +3801,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "前方、先行、此前（兼空间前与时间前，需借语境辨明先后参照）。",
           "source_hint": "先秦典籍",
           "excludes": "汉语「前」兼空间前方与既往时间（前日），建模须消歧。"
@@ -3815,7 +3815,7 @@
             "ming_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "名动义：前进、推进至下一状态（如《论语》《孟子》「前」进义）。",
           "source_hint": "先秦典籍"
         },
@@ -3867,7 +3867,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "完备、全局、无损（如《庄子》「全生」、《孙子》「全军为上」）。",
           "source_hint": "先秦典籍"
         },
@@ -3880,7 +3880,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "使动义：保全、令整体免于残缺或分裂（如「全其生」「全其天」）。",
           "source_hint": "《庄子》"
         },
@@ -3931,7 +3931,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "二分之一、非完满、局部半截（如《易》《礼记》「半」、《庄子》「日取其半」）。",
           "source_hint": "先秦典籍"
         },
@@ -3985,7 +3985,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "单一、孤立、无偶、简单（如《诗经》「单」单薄、《礼记》「单」）。",
           "source_hint": "先秦典籍"
         },
@@ -4064,7 +4064,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "成双、成对、双倍（如《诗经》《左传》「双」配对义）。",
           "source_hint": "先秦典籍"
         },
@@ -4115,7 +4115,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "成对、配偶、偶数、对偶（如《庄子》「丧其耦」、《易》「阳卦奇，阴卦偶」）。",
           "source_hint": "先秦典籍"
         },
@@ -4128,7 +4128,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "偶然、偶尔、非必然遇合（如《史记》《汉书》「偶然」）。",
           "source_hint": "先秦汉初引申",
           "excludes": "同音同期不同槽：偶然（概率低频）异于对偶/偶数。"
@@ -4182,7 +4182,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "直、端正、正当、标准（如《论语》「正名」、《易》「中正」）。",
           "source_hint": "先秦典籍",
           "excludes": "伦理政治「正」含 S3 规范预设，建模须析出 S1 几何/代数义。"
@@ -4196,7 +4196,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "使动义：校正、归正偏差（如「正其衣冠」「正之」）。",
           "source_hint": "先秦典籍"
         },
@@ -4262,7 +4262,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "反转、返回、相反（如《老子》「反者道之动」、《论语》「举一隅不以三隅反」）。",
           "source_hint": "先秦典籍",
           "excludes": "「反」兼回归（return）与逆反（opposite/refute），须显式分槽。"
@@ -4276,7 +4276,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "使动义：推翻、反驳、使之逆转（如「反其道而行之」）。",
           "source_hint": "先秦诸子"
         },
@@ -4328,7 +4328,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "两极关系对照中之隐伏、收敛、背光、负向一侧（随参照系与「阳」互换定义，无固定本质）。",
           "source_hint": "《老子》「负阴而抱阳」、《诗经》",
           "excludes": "严禁解释为不可改变之实体本性或性别/道德等级。"
@@ -4410,7 +4410,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "两极关系对照中之显露、发散、向光、正向一侧（离「阴」即无所谓「阳」，非孤立本质）。",
           "source_hint": "《老子》「负阴而抱阳」、《诗经》",
           "excludes": "严禁解释为不可改变之实体本性或道德优劣。"
@@ -4491,7 +4491,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "坚硬、刚猛、强直不屈（如《老子》「坚强者死之徒」、《易》「刚柔相摩」）。",
           "source_hint": "先秦典籍"
         },
@@ -4557,7 +4557,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "柔韧、和顺、可曲而不折（如《老子》「柔弱胜刚强」、《易》「刚柔相摩」）。",
           "source_hint": "先秦典籍"
         },
@@ -4570,7 +4570,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "使动义：柔化、缓和对抗使之可协（如「柔远人」）。",
           "source_hint": "《尚书》《礼记》"
         },
@@ -4622,7 +4622,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "安静、不动、均衡静止（如《老子》「致虚极，守静笃」、《庄子》「静而明」）。",
           "source_hint": "先秦典籍",
           "excludes": "静止可能只是净变化暂零，或反馈锁死，非必然安全。"
@@ -4689,7 +4689,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "牵引、羁绊、连带拉扯（如《易·小畜》「牵复」、《左传》「牵牛以蹊人之田」）。",
           "source_hint": "先秦典籍"
         },
@@ -4741,7 +4741,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "导引、拉长、援引触发（如《论语》「譬如引」、先秦「引水」「引之」）。",
           "source_hint": "先秦典籍"
         },
@@ -4793,7 +4793,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "险阻、受阻、难以通达（如《诗经》「道阻且长」、《左传》）。",
           "source_hint": "先秦典籍"
         },
@@ -4806,7 +4806,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "使动义：拦截、阻遏来流或推进（如「阻之」「阻其进」）。",
           "source_hint": "先秦史传"
         },
@@ -4858,7 +4858,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "抗拒、拒绝、抵制（如《论语》「其不可者拒之」、《孟子》「拒杨墨」）。",
           "source_hint": "先秦典籍"
         },
@@ -4910,7 +4910,7 @@
             "ming_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "名动义：防备、堤防、事先防范失序（如《礼记》「礼之所防」、《易》「防微杜渐」）。",
           "source_hint": "先秦典籍"
         },
@@ -4961,7 +4961,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "遮挡、拦挡、屏蔽阻截（中古以降常用）。",
           "source_hint": "汉唐以降文献"
         },
@@ -5013,7 +5013,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "收拢、收回、收获、收敛（如《老子》「将欲歙之」近义、《左传》收兵）。",
           "source_hint": "先秦典籍"
         },
@@ -5066,7 +5066,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "抑制、按捺、减缓过盛势头（如《礼记》「抑」、《史记》「抑强扶弱」）。",
           "source_hint": "先秦汉初典籍"
         },
@@ -5118,7 +5118,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "举起、显扬、激扬、扩大（如《诗经》「抑扬」对举义脉、《礼记》「扬善」）。",
           "source_hint": "先秦典籍"
         },
@@ -5170,7 +5170,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "剪除、剪灭、裁剪：沿边界裁去支路或多余部分。",
           "source_hint": "《诗经·召南》「勿剪勿伐」；先秦「剪除」"
         },
@@ -5262,7 +5262,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "剖分、剖判：将混合整体一分为二或多份以定边界。",
           "source_hint": "《庄子·天下》「判天地之美」同类构词；先秦剖符"
         },
@@ -5327,7 +5327,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "析理、辨析：顺事物固有脉络拆解分别。",
           "source_hint": "《庄子·天下》「析万物之理」"
         },
@@ -5341,7 +5341,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "离散、析分：使聚众或复合体拆解分离（如「析居」「析为二」）。",
           "source_hint": "《尚书·尧典》「厥民析」"
         },
@@ -5475,7 +5475,7 @@
             "nominalize"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "附着、贴合：将薄片或局部覆盖紧附于基底表面。",
           "source_hint": "唐宋以降「粘贴」「贴附」用法"
         },
@@ -5541,7 +5541,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "黏稠、滞重不易分离之物理性质。",
           "source_hint": "先秦至汉代「黏土」「黏液」"
         },
@@ -5623,7 +5623,7 @@
             "nominalize"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "分叉、交叉（chā）：单径裂为多支或两径交会。",
           "source_hint": "先秦至汉代歧路分叉用法"
         },
@@ -5832,7 +5832,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "罗网、编网：纵横交结成片的多边关系结构。",
           "source_hint": "《老子》「天网恢恢」（喻义需别 S3）；先秦渔猎结网"
         },
@@ -5911,7 +5911,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "经脉、脉络：分枝贯通而输运流势之通道。",
           "source_hint": "《黄帝内经》；先秦「地脉/水脉」"
         },

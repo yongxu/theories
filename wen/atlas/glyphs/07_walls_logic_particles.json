@@ -36,7 +36,7 @@
             "nominalize"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "命题/陈辞（Proposition / Statement）：墨辩中「以辞抒意」，承载可判然否之表述。",
           "source_hint": "《墨经·小取》「以辞抒意」、《荀子》辞合"
         },
@@ -180,7 +180,7 @@
             "nominalize"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "考验/征验（Check / Corroborate）：以实效和迹象核对先前言说是否相符。",
           "source_hint": "《荀子》《韩非子》参验、符验",
           "excludes": "先秦征验靠实际后果对比，不等于穷尽所有未来轨迹。"
@@ -247,7 +247,7 @@
             "nominalize"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "质证/见证（Witness）：拿出当事者可对质的证据与亲历见证。",
           "source_hint": "《论语》「其父攘羊，而子证之」、《墨经》征证",
           "excludes": "个体见证不自动等价于一般全称定理。"
@@ -275,7 +275,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "形式证明/机器可核推导（Formal Proof）：在明示前提下逐步闭合的零公理/受控推导。",
           "source_hint": "Dao.Core.Kernel.Boundaries; Dao.Core.Kernel.Guarantee",
           "excludes": "形式证明核验前提→结论，不担保前提本身合乎现实。"
@@ -315,7 +315,7 @@
             "ming_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "含义/义指（Meaning / Sense）：符号或言辞所指称之关系内容（与「名」「辞」相配）。",
           "source_hint": "《墨经》《礼记》名义、义理",
           "excludes": "仅指语义内容，不带规范伦理强制力。"
@@ -409,7 +409,7 @@
             "yi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "单独/独立（Independent）：某变量可自由变动而不破坏既有动力学约束。",
           "source_hint": "《老子》独立而不改、《荀子》独立"
         },
@@ -487,7 +487,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "尚未（Not Yet）：截止当下仍未发生或未决，不排除后续实现。",
           "source_hint": "《论语》《墨经》「未之有也」「未可定然否」",
           "excludes": "不可把「尚未发生/尚未测得」直接折叠为「永不可能」。"
@@ -540,7 +540,7 @@
             "nominalize"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "缺漏/空位（Gap / Missing Premise）：条件尚不全备，如实留白不妄补。",
           "source_hint": "《礼记》《荀子》缺略、阙如"
         },
@@ -593,7 +593,7 @@
             "nominalize"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "陈述/转述（Report / Describe）：如实沿已有记录表达出来。",
           "source_hint": "《论语》「述而不作」",
           "excludes": "「述」常伴随压缩与投影，可能漏掉不可见差异。"
@@ -714,7 +714,7 @@
             "nominalize"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "称引/名谓（Quote / Name）：以下层表述为对象加以命名或引用。",
           "source_hint": "《荀子》《礼记》称谓、称引",
           "excludes": "引用必须严格分层（v < n），防止自指成环。"
@@ -728,7 +728,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "相称/匹配（Matches / Commensurate）：彼此分量、结构或条件恰好相当。",
           "source_hint": "《礼记》《荀子》「称其德」「相称」",
           "excludes": "读 chèn 为匹配谓词，与读 chēng 之引用动作异音异槽。"
@@ -964,7 +964,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "存在/持有（∃ / Inhabited）：论域中至少存在一个满足条件的见证，或状态中持有某项。",
           "source_hint": "《墨经》「有以」、《庄子》有无",
           "excludes": "构造性语境下须给出具体见证，不可仅凭双重否定冒充已构造。"
@@ -1016,7 +1016,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "不存在/匮缺（¬∃ / Absent）：论域中没有任何实例满足所述性质。",
           "source_hint": "《墨经》《老子》",
           "excludes": "有限样本零命中只得「未见/缺」，不得据此断「无」。"
@@ -1068,7 +1068,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "判断否定/不是（¬ / ≠）：否定命题成立或否定两项同一。",
           "source_hint": "《墨经》是非、《庄子》非彼无我",
           "excludes": "直觉/构造逻辑下 ¬¬p 不自动等价于 p（「不可非」弱于「然」）。"
@@ -1120,7 +1120,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "谓词/动作否定（NOT）：否定具体性质或阻止动作发生。",
           "source_hint": "《墨经》《老子》",
           "excludes": "区分「不然」（¬p）与「未然」（not yet）。"
@@ -1159,7 +1159,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "肯定/如此（True / Affirmed）：命题在当前前提下成立（定然否之正支）。",
           "source_hint": "《墨经》《荀子》「定然否」"
         },
@@ -1172,7 +1172,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "然而/转折承接（However / Yet）：引出限制条件或反例情形。",
           "source_hint": "先秦散文「然则」「然而」"
         }
@@ -1211,7 +1211,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "否定/不然（False / Refuted）：断言不成立之负支。",
           "source_hint": "《墨经》《荀子》「未可定然否」"
         },
@@ -1263,7 +1263,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "条件前件（If / Assuming）：显式引入局部条件或可切换隐变量前提。",
           "source_hint": "《墨经》《荀子》若…则…",
           "excludes": "「若」标条件位置，不自动断言前提为真。"
@@ -1315,7 +1315,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "推出/蕴涵后件（Then / →）：由前提推出对应结论。",
           "source_hint": "《墨经》「若…则…」; wen_op_v0.json IMPLIES",
           "excludes": "须分清S1形式蕴涵、S2经验规律关联与Fa条件法则。"
@@ -1341,7 +1341,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "恰好/恰当（Just / Precisely）：不多不少的贴合与精确刻画。",
           "source_hint": "魏晋唐宋诗文「恰似」「恰好」"
         },
@@ -1394,7 +1394,7 @@
             "nominalize"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "推演/推出（Entails / Derives）：从已知前提出发严密导出结论。",
           "source_hint": "《墨经·小取》「推也者，以其所不取之同于其所取者予之也」",
           "excludes": "区分严格逻辑推出（`entails`）与外推类比。"
@@ -1446,7 +1446,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "并列合取（AND / ∧）：两项条件同时成立。",
           "source_hint": "《墨经》; wen_op_v0.json AND"
         }
@@ -1484,7 +1484,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "顺承/序合连接（Seq-AND）：先完成前态而转入后态，保有时序关联。",
           "source_hint": "slot_fiber_atlas.json er.join_seq_conj; wen_op_v0.json AND"
         },
@@ -1536,7 +1536,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "析取/不定（OR / ∨ / Some）：给出至少一支成立，或指代不定的某个员。",
           "source_hint": "《墨经》「或也者，不尽也」; wen_op_v0.json OR",
           "excludes": "构造性语境中析取须提供支路证据。"
@@ -1812,7 +1812,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "屡次/常复（Frequently / □◇）：在序列展开中反复出现，未必步步皆然。",
           "source_hint": "《诗经》《论语》屡空、屡见"
         },
@@ -1864,7 +1864,7 @@
             "yi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "同一/同前缀（Same / Equiv）：在当前观察映射下取值相同；未必底层本体无别。",
           "source_hint": "《墨经》四同（重、体、合、类）、《论语》和而不同",
           "excludes": "「同前缀/同观察」可能掩盖底层安全与危险的分裂。"
@@ -2100,7 +2100,7 @@
             "nominalize"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "恒常不变量（Dynamic Invariant, S1）：在明示动力学域内每步皆保持之封闭性质。",
           "source_hint": "《老子》知常曰明; slot_fiber_atlas.json chang.noun_invariant_s1",
           "excludes": "勿与S2经验频率或S3伦理纲常混同。"
@@ -2183,7 +2183,7 @@
             "yi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "匹配/当下/当此境（When / Match, S1）：在特定时间或处境位点上正相值。",
           "source_hint": "《墨经》「当也者，是也」; slot_fiber_atlas.json dang.cond_when_horizon",
           "excludes": "不含规范「应当」义。"
@@ -2224,7 +2224,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "当且仅当（↔ / IFF）：现代逻辑双条件等价连词，精确刻画双向蕴涵。",
           "source_hint": "wen_op_v0.json IFF_CONNECTIVE",
           "excludes": "仅在 `当且仅当` 复合语境下映射为 ↔，孤立裸 `当` 须保留 `MetaFork/缺`。"
@@ -2278,7 +2278,7 @@
             "yi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "结构适配（Structural Fit, S1）：手段或构型与当前约束条件相契合。",
           "source_hint": "《易》《荀子》「因地制宜」; daoli_lexicon.json structural_fit",
           "excludes": "离开目标与约束，孤立「宜」滑入S3规范空话。"
@@ -2358,7 +2358,7 @@
             "nominalize"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "趋向/显式偏好前提（Preference Tendency / Val Antecedent）：条件语句中显式写明的目标方向。",
           "source_hint": "daoli_lexicon.json agent_preference_tendency",
           "excludes": "只作为显式条件前件（「既欲V，为A勿为B」），不作为动力学自生结论。"
@@ -2437,7 +2437,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "唯独/仅只（Only / Exclusively）：排他性限定条件或唯一观测通道。",
           "source_hint": "《论语》「唯仁者」; wen_op_v0.json COARSE_OBSERVE (唯见)"
         },
@@ -2488,7 +2488,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "已然/既然（Already / Given Prior State）：前序步骤已落定，构成后继展开之既成起点。",
           "source_hint": "《论语》既庶、《左传》既克; wen_op_v0.json SEQ_STEP_JOIN"
         }
@@ -2528,7 +2528,7 @@
             "nominalize"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "作/施为/成为（Enact / Become）：发起转移或标示状态转化为目标态。",
           "source_hint": "《论语》「为之」; slot_fiber_atlas.json wei.target_become"
         },
@@ -2541,7 +2541,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "为了/替/因为（For / Because）：标示行动的受益承担者、目的指向或原因归属。",
           "source_hint": "《孟子》「为长者折枝」、《庄子》「为是不用」",
           "excludes": "读 wèi 引入目的与受益方，易与S3价值目的相混；读 wéi 则仅表动作或转化。"
@@ -2606,7 +2606,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "领属/属性投影（FieldProjection）：连接主属与成分，标示局部截面或字段投影。",
           "source_hint": "slot_fiber_atlas.json zhi.proj_field; daoli_lexicon.json genitive"
         },
@@ -2658,7 +2658,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "施事/子类型名词化（ZheSlice, {x | P(x)}）：取满足谓词之承载者切片。",
           "source_hint": "slot_fiber_atlas.json zhe.nom_slice; wen_op_v0.json CARRIER"
         },
@@ -2709,7 +2709,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "受事像集名词化（SuoImage, image(V)）：置于谓词前指「被V之物/所及之域」。",
           "source_hint": "slot_fiber_atlas.json suo.nom_image"
         }
@@ -2747,7 +2747,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "凭据/工具/依据（Means / Basis）：显式标出推导或干预所依赖的前提、通道或手段。",
           "source_hint": "slot_fiber_atlas.json yi.bearer_instrument; daoli_lexicon.json means",
           "excludes": "区分S1构造性依据与S2有限经验依据（empirical_basis）。"
@@ -2786,7 +2786,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "域/处所/基准（In / At / Relative To）：显式指明断言或比较所处之局部语境。",
           "source_hint": "slot_fiber_atlas.json yu.loc_context"
         },
@@ -4828,7 +4828,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "显著/明著（「形则著，著则明」）：清晰浮现、可供公众察看之显性状态。",
           "source_hint": "《礼记·中庸》《国语》"
         },
@@ -4920,7 +4920,7 @@
             "nominalize"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "假设/姑且设为（Assume / Suppose）：显式标出推理所借之临时前提。",
           "source_hint": "《墨经》《荀子》设问/设使",
           "excludes": "「设」仅引入待检前提，不自动赋予其真实性。"
@@ -4999,7 +4999,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "事例/成例（Example / Case）：具体可检之个案；一反例可推翻全称，有限正例不足以证全称。",
           "source_hint": "《礼记》《荀子》比类成例"
         },
@@ -5064,7 +5064,7 @@
             "ming_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "凭借/条件起因（Relying on / Because）：先秦关系性依附条件（《庄子》「因是」），重处境依赖而非神秘宿命。",
           "source_hint": "《墨经》《庄子·齐物论》「因是」",
           "excludes": "先秦「因」非跨世业报，亦不等同现代干预性因果图。"
@@ -5144,7 +5144,7 @@
             "nominalize"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "经由/出自（From / Via）：指出某结论或结果从何起点、循哪条途径演化而来。",
           "source_hint": "《论语》「谁能出不由户」；《孟子》「由是观之」"
         },
@@ -5221,7 +5221,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "结果/效验（Outcome / Consequence）：行动或条件展开后实际落地之状态（兼副词「果然」）。",
           "source_hint": "《左传》《庄子》「果如其言」"
         },
@@ -5300,7 +5300,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "于是/方才（Only then）：条件满足或经过某阶段后方才得以发生。",
           "source_hint": "《尚书》《史记》「然后乃可」"
         },
@@ -5364,7 +5364,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "所以/成因（Therefore / Cause）：《墨经》「故，所得而后成也」，标示前件成因或推论承接。",
           "source_hint": "《墨经·经上》「故，所得而后成也」"
         },
@@ -5377,7 +5377,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "旧的/过往态（Old / Stale）：与当下新态相对之既有旧态（如「温故」「故态」）。",
           "source_hint": "《论语·为政》「温故而知新」"
         },
@@ -5441,7 +5441,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "虽然/即使（Although / Even if）：让步标示，承认前件成立却拒绝推出惯常结论。",
           "source_hint": "《论语》《孟子》「虽……然……」"
         },
@@ -5492,7 +5492,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "依然/尚且（Still / Yet）：标示状态在变迁、扰动或耗损之后仍保持未失。",
           "source_hint": "《论语》「犹之与人也」；《左传》「犹在」"
         },
@@ -5556,7 +5556,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "尚且/还（Still / As yet）：标记尚未终止、仍具可逆窗口或余量（「尚可」「尚未」）。",
           "source_hint": "《论语》《史记》「尚可」「尚余」"
         },
@@ -5621,7 +5621,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "也/同样（Also / Likewise）：标示另一处境或分支受同一法则或局限约束。",
           "source_hint": "《论语》「不亦说乎」；《孟子》「亦若是」"
         },
@@ -5672,7 +5672,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "当即/立即（Immediately）：零延迟紧接响应，无等待或缓冲窗口。",
           "source_hint": "《史记》「即行」「即时」"
         },
@@ -5685,7 +5685,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "即是/等于（Namely / Is）：定义性指认；未经证明不可轻作「即」。",
           "source_hint": "先秦两汉释义「A即B也」"
         },

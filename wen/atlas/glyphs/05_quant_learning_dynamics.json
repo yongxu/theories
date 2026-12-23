@@ -381,7 +381,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "比率、法率、通量率：两量相对变化或迁移比例。",
           "source_hint": "《九章算术》「今有术/衰分/率」"
         },
@@ -510,7 +510,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "相距、步距：两地或两物间之隔开幅度。",
           "source_hint": "先秦至汉代空间距离用法"
         },
@@ -561,7 +561,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "退缩、敛缩：幅度或距离沿演化自行趋小之性质。",
           "source_hint": "《礼记》《荀子》"
         },
@@ -574,7 +574,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "缩之（使动）：主动收紧状态空间或缩减表征规模。",
           "source_hint": "使动「缩其地/缩减」算子义"
         },
@@ -850,7 +850,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "幽微、细微：粗尺度下不可见却可引发相变之微小差异。",
           "source_hint": "《荀子》「微则察」；《礼记》「莫显乎微」"
         },
@@ -915,7 +915,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "巨大、大尺度、宏观总量。",
           "source_hint": "《孟子》「巨室」；先秦数量比较"
         },
@@ -967,7 +967,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "下降、衰减、减损：数值或等级沿步下行。",
           "source_hint": "《书经》《礼记》升降用法"
         },
@@ -980,7 +980,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "降之（使动）：主动压低尺度、削减维数或投影至低层。",
           "source_hint": "使动「降级/降维」用法"
         },
@@ -1044,7 +1044,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "上升、增长：数值或位置沿序向上推进。",
           "source_hint": "《易·升卦》「君子以顺德，积小以高大」"
         },
@@ -1057,7 +1057,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "升之（使动）：主动把粗模型或基础法则提升至更丰富层次。",
           "source_hint": "Dao.Analysis.Quotients.QuantitativeLift.liftOneConservativeEmbedding"
         },
@@ -1122,7 +1122,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "重叠、积叠：一层复加一层之累积复合。",
           "source_hint": "汉唐诗文「层叠」用法"
         },
@@ -1173,7 +1173,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "压制、挤压：施加约束强行压低波动或空间体积。",
           "source_hint": "汉魏「压镇/压迫」用法"
         },
@@ -1224,7 +1224,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "耦对、互耦：双体并立且相互牵制或配合。",
           "source_hint": "《论语·微子》「长沮、桀溺耦而耕」"
         },
@@ -1341,7 +1341,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "耗散、消散、离散：能量、信号或裕度随步流失扩散。",
           "source_hint": "《礼记》《庄子》「聚则成形，散则为风」"
         },
@@ -1367,7 +1367,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "松散、散漫（sǎn）：未被束缚、未成紧耦合整体之状态。",
           "source_hint": "《庄子》「散木」"
         },
@@ -1419,7 +1419,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "聚集、聚合：分散之众归入同一域或同一类。",
           "source_hint": "《易·系辞》「方以类聚」"
         },
@@ -1432,7 +1432,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "聚之（使动）：主动归并等价类或收缩样本为代表。",
           "source_hint": "使动「聚众/聚之」用法"
         },
@@ -1483,7 +1483,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "喧噪、杂扰：掩蔽有效信令之多余声动。",
           "source_hint": "《左传》《史记》「噪」"
         },
@@ -1534,7 +1534,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "焦灼、聚注一点：能量或关切高度集中于狭域。",
           "source_hint": "《礼记》《楚辞》"
         },
@@ -1585,7 +1585,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "维系、纲维：牵连整体而不致瓦解之结构张力绳。",
           "source_hint": "《管子·牧民》「四维」在古义已兼制度支柱"
         },
@@ -1652,7 +1652,7 @@
             "yi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "尺度、体量或作用域之宏大，与「小」相对（macro scale / coarse level）。",
           "source_hint": "《庄子·逍遥游》大小之辩"
         },
@@ -1718,7 +1718,7 @@
             "yi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "微细尺度与局部扰动（small perturbation / lower scale），与「大」对举。",
           "source_hint": "《老子》「天下难事必作于易，天下大事必作于细」"
         },
@@ -1783,7 +1783,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "众、屡、基数多（plural / multi-agent / multi-mode），与「少」对偶。",
           "source_hint": "《孙子兵法》「多算胜，少算不胜」"
         },
@@ -1836,7 +1836,7 @@
             "yi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "数量寡、资源稀、样本不足（few / scarce / minority），与「多」对偶。",
           "source_hint": "《孟子》「寡助之至」；《孙子》「少算不胜」"
         },
@@ -1902,7 +1902,7 @@
             "yi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "重量小、权重低、负荷轻，与「重」对举。",
           "source_hint": "《吕氏春秋》权衡轻重"
         },
@@ -1968,7 +1968,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "步调迟缓、延缓缓冲、松弛压力，与「急」对偶。",
           "source_hint": "《孟子》「民事不可缓也」"
         },
@@ -2019,7 +2019,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "迅捷猛烈、情势紧迫（urgent / rapid），与「缓」对举。",
           "source_hint": "《孙子兵法》「其疾如风」；《战国策》告急"
         },
@@ -2070,7 +2070,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "细密纯净、分辨精准（fine / refined），与「粗」对举。",
           "source_hint": "《管子》精择；《墨经》明辨"
         },
@@ -2135,7 +2135,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "概略不细、粗大简括（coarse / rough），与「精」对举。",
           "source_hint": "《荀子》《庄子》粗精之辨"
         },
@@ -2200,7 +2200,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "紧密无间、排布稠密、周密无漏（dense / tight），与「疏」对举。",
           "source_hint": "《周易·系辞》「几事不密则害成」"
         },
@@ -2252,7 +2252,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "稀疏、间隔大、不稠密；亦作疏导（sparse / clear），与「密」对举。",
           "source_hint": "《老子》「天网恢恢，疏而不失」"
         },
@@ -2317,7 +2317,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "匀称、等量、无偏颇分配（even / equal share）。",
           "source_hint": "《论语》「不患寡而患不均」（政治规范混用边界）"
         },
@@ -2383,7 +2383,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "平坦、持平、平衡无偏斜（flat / level / balanced），与「陡」「斜」对举。",
           "source_hint": "《礼记》平权衡；《尚书》平章"
         },
@@ -2499,7 +2499,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "不曲折、直贯而行（straight / direct），亦指直接观测无中介。",
           "source_hint": "《墨经》「直，参也」"
         },
@@ -2564,7 +2564,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "倾侧、不正、偏离水平或垂线（slanted / oblique）。",
           "source_hint": "《史记》《楚辞》斜倚倾侧"
         },
@@ -2615,7 +2615,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "方形、正交直隅、方向与方法（square / orthogonal / direction / method）。",
           "source_hint": "《墨经》「方，柱隅四讙也」；《孟子》规矩方圆"
         },
@@ -2680,7 +2680,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "圆形、一中同长、周转闭合（circle / cyclic symmetry），与「方」对举。",
           "source_hint": "《墨经》「圜，一中同长也」"
         },
@@ -2745,7 +2745,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "至端、顶点、边界极限处（utmost bound / pole）。",
           "source_hint": "《庄子》《周礼》四极、建极"
         },
@@ -2810,7 +2810,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "适逢、相当、抵价相等（meet / match / equivalent price）。",
           "source_hint": "《史记》《汉书》直/值钱相当"
         },
@@ -2876,7 +2876,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "考实、查验、核对名实（通「覈」：audit / verify）。",
           "source_hint": "《汉书》「综核名实」承先秦法名传统"
         },
@@ -2992,7 +2992,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "法式、轨范、可照依复刻之规型（template / pattern）。",
           "source_hint": "《法言》「模不模，范不范」承先秦范型义"
         },
@@ -3057,7 +3057,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "次序、等差品级、有条理排列（order / grade）。",
           "source_hint": "《尚书·皋陶谟》「天秩有礼」"
         },
@@ -3123,7 +3123,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "居中、在范围内、不偏不倚之平衡位（center / balanced / within）。",
           "source_hint": "《论语》《管子》执中、折中"
         },
@@ -3136,7 +3136,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "命中、契合、触发、击中目标（zhòng：hit / trigger / match）。",
           "source_hint": "《周礼》《孟子》中鹄、中规中矩"
         },
@@ -3334,7 +3334,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "教导、规训、释明：借示范或规则约束矫正后续行动。",
           "source_hint": "《尚书》《左传》「训民/训辞」"
         },
@@ -3400,7 +3400,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "演练、锤炼、精练：经反复删汰操习而趋于熟练精简。",
           "source_hint": "《战国策》《史记》「精练/简练」"
         },
@@ -3477,7 +3477,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "记存、追忆：将已历经验留存于内在状态以供后用。",
           "source_hint": "先秦「意/记」承接至汉乐府「忆」"
         },
@@ -3555,7 +3555,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "遗忘、失记、疏忽：不再保持先前已有之信息或约束。",
           "source_hint": "《诗经》《论语》「忘忧/忘其身」"
         },
@@ -3633,7 +3633,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "泛溢、广泛、不限于局部狭域之扩展覆盖。",
           "source_hint": "《庄子》《孟子》「氾/泛滥」；先秦「泛舟」"
         },
@@ -3780,7 +3780,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "阶梯、次第等级：按顺序离散递升之层次。",
           "source_hint": "《庄子》《墨子》云梯、梯阶"
         },
@@ -3833,7 +3833,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "谱牒、籍录、图谱：按关系次第登记索引之表册。",
           "source_hint": "《史记》系表承衍至汉晋「谱录」",
           "excludes": "索引记录表册不同于线性算子特征值集合。"
@@ -3912,7 +3912,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "波涌、波及：局部扰动向邻域连续传递。",
           "source_hint": "《庄子》《楚辞》波澜、波及"
         },
@@ -3990,7 +3990,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "振抖、震荡、往复摆动：受外激引起之动摇。",
           "source_hint": "《诗经》「振振」；《礼记》「振河海而不泄」"
         },
@@ -4070,7 +4070,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "旋转、周旋、回返：绕中枢持续回转之运动。",
           "source_hint": "《庄子》《左传》「周旋」「旋返」"
         },

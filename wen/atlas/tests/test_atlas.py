@@ -163,7 +163,6 @@ class AtlasRepoTest(unittest.TestCase):
                 str(TOOL),
                 "validate",
                 "--strict-topology",
-                "--require-full-4layer",
                 "--json",
             ],
             capture_output=True,
@@ -204,13 +203,14 @@ class AtlasRepoTest(unittest.TestCase):
             st["arch_layers"],
             {
                 "L1_primitive": 117,
-                "L2_combinator": 55,
+                "L2_combinator": 53,
                 "L3_law": 51,
                 "L4_contract": 6,
-                "unrepresented": 0,
+                "unrepresented": 2,
             },
         )
-        self.assertEqual(st["unrepresented_dynamics"], 0)
+        # Every L2 entry rests on a name made for it, not on a word Chinese already had.
+        self.assertEqual(st["named_only_dynamics"], st["arch_layers"]["L2_combinator"])
         self.assertEqual(st["arch_layers"]["L1_primitive"], st["exact_primitive_dynamics"])
         self.assertEqual(st["arch_layers"]["unrepresented"], st["unrepresented_dynamics"])
 
@@ -229,7 +229,6 @@ class AtlasRepoTest(unittest.TestCase):
             ATLAS_ROOT,
             FORMAL_DAO,
             strict_topology=True,
-            require_full_4layer=True,
         )
         self.assertTrue(res["ok"], msg=res["errors"])
         cov1 = atlas_tool.render_coverage_report(res)
@@ -681,7 +680,10 @@ class AtlasValidationGatesTest(unittest.TestCase):
                 },
             ]
             _write_json(atlas / "glyphs" / "01_unfolding_time.json", shard)
-            _write_json(atlas / "edges" / "sense_to_dynamic.json", {"schema_version": "wen-atlas-s2d-v1", "mappings": []})
+            _write_json(atlas / "edges" / "sense_to_dynamic.json", {"schema_version": "wen-atlas-s2d-v1", "mappings": [
+                {"sense_id": sid, "dynamic_id": "D-CORE-001", "fit": "partial_facet", "note": "Fixture."}
+                for sid in ("分@fēn@H1#1", "分@fēn@H1#2")
+            ]})
             res = atlas_tool.validate_atlas(atlas, formal)
             self.assertFalse(res["ok"])
             self.assertTrue(any("Unresolved RED collision" in e for e in res["errors"]))
@@ -705,6 +707,13 @@ class AtlasValidationGatesTest(unittest.TestCase):
             res2 = atlas_tool.validate_atlas(atlas, formal)
             self.assertTrue(res2["ok"], msg=res2["errors"])
             self.assertEqual(res2["stats"]["pairs_red"], 1)
+
+    def test_rejects_mapped_status_without_a_mapping(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            atlas, formal = _make_mini_fixture(Path(td))
+            _write_json(atlas / "edges" / "sense_to_dynamic.json", {"schema_version": "wen-atlas-s2d-v1", "mappings": []})
+            res = atlas_tool.validate_atlas(atlas, formal)
+            self.assertTrue(any("marked mapped but no mapping names it" in e for e in res["errors"]))
 
     def test_rejects_undocumented_yellow_cross_era_pair(self) -> None:
         with tempfile.TemporaryDirectory() as td:
@@ -1038,6 +1047,7 @@ class AtlasValidationGatesTest(unittest.TestCase):
                             "parts": ["分@fēn@H1"],
                             "meaning": "Exact combinator test.",
                             "dynamic_ids": ["D-CORE-002"],
+                            "lean_anchors": ["Dao.Core.Mini2.ok2"],
                         }
                     ],
                     "specimens": [],
@@ -1049,6 +1059,19 @@ class AtlasValidationGatesTest(unittest.TestCase):
             self.assertEqual(st["exact_primitive_dynamics"], 1)
             self.assertEqual(st["exact_combinator_dynamics"], 1)
             self.assertEqual(st["combined_exact_dynamics"], 2)
+            self.assertEqual(st["named_only_dynamics"], 0)
+
+            # An exact word must name its declaration, unless the form was made for the dynamic.
+            cobj = json.loads((atlas / "compounds.json").read_text(encoding="utf-8"))
+            del cobj["compounds"][0]["lean_anchors"]
+            _write_json(atlas / "compounds.json", cobj)
+            bare = atlas_tool.validate_atlas(atlas, formal)
+            self.assertTrue(any("needs lean_anchors" in e for e in bare["errors"]))
+            cobj["compounds"][0]["coined"] = True
+            _write_json(atlas / "compounds.json", cobj)
+            named = atlas_tool.validate_atlas(atlas, formal)
+            self.assertTrue(named["ok"], msg=named["errors"])
+            self.assertEqual(named["stats"]["named_only_dynamics"], 1)
 
             # Invalid fit rejected
             cobj = json.loads((atlas / "compounds.json").read_text(encoding="utf-8"))
@@ -1530,7 +1553,6 @@ class Phase4ArchitectureTest(unittest.TestCase):
             ATLAS_ROOT,
             FORMAL_DAO,
             strict_topology=True,
-            require_full_4layer=True,
         )
         self.assertTrue(res["ok"], msg=res["errors"])
         html_out = atlas_tool.render_html_explorer(res)

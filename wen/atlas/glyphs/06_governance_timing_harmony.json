@@ -36,7 +36,7 @@
             "nominalize"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "记录/采录：把轨迹前缀写入有限日志，形成后续警报与裁决的可读输入。",
           "source_hint": "《礼记》《荀子》录事、采录",
           "excludes": "不等同于完整真值历史；有限录总有未录之未来分支。"
@@ -102,7 +102,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "示警/戒备：依眼前征象发出风险提示，唤起及时干预。",
           "source_hint": "《左传》《周礼》警戒",
           "excludes": "警报本身不保证无妄报亦不保证无漏报。"
@@ -169,7 +169,7 @@
             "yi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "妄断/误报（False Alarm）：在安全轨迹上无据发警或妄加断言。",
           "source_hint": "《墨经》《韩非子》妄说、妄言",
           "excludes": "先秦「妄」亦含伦理斥责，映射至S1时仅取「无据误判」义。"
@@ -236,7 +236,7 @@
             "nominalize"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "遗漏/失察（False Negative / Missed Bad）：危险轨迹经同前缀未被告警截获。",
           "source_hint": "《尚书》《韩非子》疏漏、遗漏",
           "excludes": "与「妄」同受前缀分裂限制，不能在分裂处同时归零。"
@@ -303,7 +303,7 @@
             "nominalize"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "试探/探查：在分支未明时主动付出探测步，消解「缺」位。",
           "source_hint": "《论语》探汤、《庄子》探珠",
           "excludes": "主动探查必付代价或改变可达处境，非零扰动全知偷看。"
@@ -370,7 +370,7 @@
             "ming_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "限期/到期节点（Sunset Tick）：预定必须复核或解除锁定的离散步。",
           "source_hint": "《礼记》《战国策》期约、后期",
           "excludes": "到期解除靠时钟推进至期，不靠正门槛下的撤回投票。"
@@ -449,7 +449,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "界限/上限：不可逾越或必须守住的状态/时步边界。",
           "source_hint": "《孟子》《荀子》限隔、有限"
         },
@@ -514,7 +514,7 @@
             "nominalize"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "锁闭/阻绝：通过门槛或结构约束封堵退出路径。",
           "source_hint": "《庄子》《楚辞》链锁意象",
           "excludes": "区分可凭到期解开的暂时锁与永久吸锁。"
@@ -636,7 +636,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "退让/退役：主动撤出或让前一步骤功成身退、不留悬空占用。",
           "source_hint": "《老子》功遂身退、《论语》退思"
         },
@@ -715,7 +715,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "时节/节律（CycleSegment）：连续演化切分为有序节拍与阶段。",
           "source_hint": "《礼记》节气、《易》节卦",
           "excludes": "与图论「节点」及凭据「符节」不同槽位角色。"
@@ -730,7 +730,7 @@
             "nominalize"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "节制/度限：在消耗与采伐上设限以防透支。",
           "source_hint": "《荀子》节用、《礼记》节欲",
           "excludes": "偏重动力学限流节耗，非宋明伦理贞节。"
@@ -798,7 +798,7 @@
             "nominalize"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "权衡/权变：在常经不足覆盖时随境移称、暂行平衡调整。",
           "source_hint": "《孟子》「权，然后知轻重」、《公羊传》反经合道为权",
           "excludes": "先秦「权」为动态平衡操作，尚非现代「绝对权力」或「天然权利」。"
@@ -894,7 +894,7 @@
             "yi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "言实相符/可验守约（Accords / Scoped Commitment）：陈述与实际轨迹一致，凭据可对。",
           "source_hint": "《墨经》《荀子》「信者，言合于行」",
           "excludes": "先秦「信」须可核验，不等同于免检宗教信仰。"
@@ -1056,7 +1056,7 @@
             "nominalize"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "和而不同/可从之和（FollowableHarmony）：保有差异与交接覆盖的多体协调，区别于同质刚性一致。",
           "source_hint": "《论语》和而不同、《国语》史伯「和实生物，同则不继」",
           "excludes": "不可塌缩为「同」（消灭差异的刚性一致）。"
@@ -1151,7 +1151,7 @@
             "nominalize"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "调和/调适：通过微调耦合关系消除失衡过冲。",
           "source_hint": "《礼记》《吕氏春秋》调和阴阳、调适"
         },
@@ -1230,7 +1230,7 @@
             "nominalize"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "因果响应/承应（Causal Response）：系统在扰动或信号到达后发生的耦合反应。",
           "source_hint": "《庄子》《荀子》「物感而应」「如响之应声」",
           "excludes": "仅陈述事实上如何响应，不含规范「应该」义。"
@@ -1284,7 +1284,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "响应函数/条件回应策略（response / policy）：给定输入与处境后的显式反应算子。",
           "source_hint": "daoli_lexicon.json causal_response"
         }
@@ -1323,7 +1323,7 @@
             "nominalize"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "治序/治理（Order / Govern）：确立边界规则与反馈通路，使多体演化免于溃决。",
           "source_hint": "《孟子》治水、《荀子》治乱"
         },
@@ -1388,7 +1388,7 @@
             "nominalize"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "持守/守卫（Guard Invariant）：在所有可达分支上保住闭集不变量与防线。",
           "source_hint": "《老子》守柔、《孟子》守约",
           "excludes": "偏重守规则/边界，而非主动补给修复。"
@@ -1454,7 +1454,7 @@
             "nominalize"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "护持/保全（Protect）：拦截破坏作用、留存审计痕迹与未来可达空间。",
           "source_hint": "《礼记》《汉书》护卫、保护",
           "excludes": "「护」不自动等于「永远冻结现状」；须区别护活体与锁死演变。"
@@ -1521,7 +1521,7 @@
             "nominalize"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "禁绝/阻断（Prohibit / Veto）：将有害转移从容许行动集合中排除。",
           "source_hint": "《周礼》《韩非子》禁令、禁忌"
         },
@@ -1587,7 +1587,7 @@
             "nominalize"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "选择/共选（Select / Co-Selection）：在候选集合内依据明示目标择取行动。",
           "source_hint": "《论语》择善、《庄子》择术",
           "excludes": "仅指挑选行动本身，价值准绳来自外部Val而非动力学自带。"
@@ -1653,7 +1653,7 @@
             "nominalize"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "决断/裁定（Decide / Verdict）：结束犹豫，将分支判归然、否或待定。",
           "source_hint": "《易·夬》《荀子》决疑、决狱"
         },
@@ -1721,7 +1721,7 @@
             "nominalize"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "劣/不利/损害（Bad / Adverse Outcome）：相对明示处境与存续条件的负向后果。",
           "source_hint": "《孟子》《韩非子》利恶、害恶",
           "excludes": "S1仅标明示目标下的损败，不等同绝对道德邪恶。"
@@ -1803,7 +1803,7 @@
             "yi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "良/合宜/有利（Well-formed / Favorable）：在明示存续条件或契约下达成正向结果。",
           "source_hint": "《诗经》《墨子》交好、利好",
           "excludes": "须指明相对哪个目标/承者为好；离开目标则无绝对之好。"
@@ -1873,7 +1873,7 @@
             "nominalize"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "不易/受阻（Hard / Obstructed）：在有限步与资源内难以达成或穷尽。",
           "source_hint": "《庄子》「吾见其难为」、《墨经》「尽有穷无难」"
         },
@@ -1887,7 +1887,7 @@
             "nominalize"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "诘难/发难/危难（Objection / Crisis）：对论断提出反例诘问，或系统遭遇危厄。",
           "source_hint": "《墨经》难辞、《左传》赴难",
           "excludes": "读 nàn 为名词性危难或动词性驳诘，与形容词性 nán 不同。"
@@ -1941,7 +1941,7 @@
             "nominalize"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "处置/安处（Handle / Reside）：在既定境况下作出应对与安顿。",
           "source_hint": "《庄子》处物、《论语》处仁"
         },
@@ -1955,7 +1955,7 @@
             "ming_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "处所/位点（Locus / Site）：关系网或展开中的特定局部位置。",
           "source_hint": "《诗经》《荀子》居处、处所",
           "excludes": "读 chù 为名词性位点，勿与动词性处置混读。"
@@ -2008,7 +2008,7 @@
             "nominalize"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "承接/承载（Bear / Carry Forward）：跨步维持约束、接手未完之任务与凭证。",
           "source_hint": "《周易》承载、《左传》继承"
         },
@@ -2073,7 +2073,7 @@
             "nominalize"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "举证/显举（Exhibit / Witness）：显式构造反例见证或将隐蔽项提至视野中。",
           "source_hint": "《论语》举一隅、《墨经》举拟"
         },
@@ -2138,7 +2138,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "众声异器而各从其节之和谐结构（yuè：FollowableHarmony）。",
           "source_hint": "《礼记·乐记》「乐者为同」；Dao.Alignment.Theory.GenerationalHandoff",
           "excludes": "非个体快乐总和或标量效用最大化。"
@@ -2220,7 +2220,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "顾视、反观过往轨迹前缀（look back / retrospective check）。",
           "source_hint": "《诗经》《左传》回顾、顾盼"
         },
@@ -2286,7 +2286,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "群体、共同体、多主体并行网络（community / collective / multi-agent）。",
           "source_hint": "《荀子·王制》「人能群，彼不能群」；《论语》「群而不党」"
         },
@@ -2352,7 +2352,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "并持、兼容、同时满足多项约束（jointly / simultaneously / compatible）。",
           "source_hint": "《墨经》「体，分于兼也」"
         },
@@ -2417,7 +2417,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "公共、共享、公开可见（public / common / shared scope），与「私」对举。",
           "source_hint": "《礼记·礼运》「大道之行也，天下为公」（含规范混用）"
         },
@@ -2482,7 +2482,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "局部、个体独属、非公开之私有范围（local / private / non-public），与「公」对举。",
           "source_hint": "《诗经》《礼记》私田、私属"
         },
@@ -2548,7 +2548,7 @@
             "ming_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "主持者、决策主体、主导端（principal / host / sovereign），与「客」对举。",
           "source_hint": "《韩非子》《孟子》人主、宾主"
         },
@@ -2613,7 +2613,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "宾客、外来者、相对「主」之外侧方（guest / outsider / external party）。",
           "source_hint": "《孙子》主客之势；《礼记》宾客"
         },
@@ -2664,7 +2664,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "近指「此处/此事/当前状态」（this / here / current locus），与「彼」对举。",
           "source_hint": "《庄子·齐物论》「彼亦一是非，此亦一是非」"
         },
@@ -2715,7 +2715,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "远指「彼处/彼方/另一解释或轨迹」（that / the other），与「此」对举。",
           "source_hint": "《庄子·齐物论》「物无非彼，物无非是」"
         },
@@ -2766,7 +2766,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "自身、反身主体（self / oneself），与「人/他」对举。",
           "source_hint": "《论语》「己所不欲，勿施于人」；《孟子》反求诸己"
         },
@@ -2831,7 +2831,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "其余之物、他人、别一主体（other / another），与「己」对举。",
           "source_hint": "《诗经》「他人有心，予忖度之」"
         },
@@ -2883,7 +2883,7 @@
             "ming_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "教导者、效法之范例、师承源（teacher / model to imitate）。",
           "source_hint": "《论语》「三人行，必有我师焉」；《荀子·劝学》"
         },
@@ -2949,7 +2949,7 @@
             "yi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "平等协作伙伴、直谅多闻之友（peer / ally），与「敌/背」相对。",
           "source_hint": "《论语》「益者三友」"
         },
@@ -3069,7 +3069,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "损伤、危害、妨害存续条件（harm / injury），与「利」对举。",
           "source_hint": "《墨经》「害，所得而恶也」；《周易》害成"
         },
@@ -3136,7 +3136,7 @@
             "yi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "获胜、克敌、达成赢核/优势策略（win / winning kernel），与「负」对举。",
           "source_hint": "《孙子兵法》「胜兵先胜而后求战」"
         },
@@ -3149,7 +3149,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "堪受、耐受、足以承载（capable of bearing / sustainable load）。",
           "source_hint": "《论语》「质胜文则野」（兼）；《孟子》「胜任」"
         },
@@ -3200,7 +3200,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "败北、失利、负于对抗（lose / defeat）；亦指背负亏欠。",
           "source_hint": "《战国策》《史记》胜负；《孟子》负戴"
         },
@@ -3251,7 +3251,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "攻打、主动击破防线（attack / assault），与「守」对举。",
           "source_hint": "《孙子兵法》「攻其无备」"
         },
@@ -3302,7 +3302,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "救助、补救、在不可挽回前介入止损（rescue / remedy）。",
           "source_hint": "《孟子》「救民于水火」；《左传》救灾"
         },
@@ -3353,7 +3353,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "整修、修补缺损、修订法度（repair / mend / revise）。",
           "source_hint": "《荀子》修治；《礼记》修其教"
         },
@@ -3418,7 +3418,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "废止、撤除、停用不再成立之制或约（abolish / repeal），与「立」对举。",
           "source_hint": "《孟子》《礼记》兴灭继绝、废置"
         },
@@ -3470,7 +3470,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "确立、创立、设立法则或准则（establish / enact），与「废」对举。",
           "source_hint": "《礼记》《荀子》立法、立极、立言"
         },
@@ -3535,7 +3535,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "改动、更改、纠偏更易（modify / change / amend）。",
           "source_hint": "《论语》「过则勿惮改」"
         },
@@ -3586,7 +3586,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "删节、裁除冗余条文（excise / prune / delete）。",
           "source_hint": "《史记》孔子删《诗》《书》"
         },
@@ -3639,7 +3639,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "确定、审定、安定秩序（settle / determine / stabilize）。",
           "source_hint": "《论语》《礼记》定分、定计"
         },
@@ -3704,7 +3704,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "分辨、判定真伪/可否（distinguish / decide / classify）。",
           "source_hint": "《周礼》「以八成判邦治」"
         },
@@ -3769,7 +3769,7 @@
             "nominalize"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "裁度、裁断、依准绳取舍定局（adjudicate / regulate / trim）。",
           "source_hint": "《庄子》《周易》「后以财（裁）成天地之道」"
         },
@@ -3820,7 +3820,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "以异例对照辩驳、反驳、揭示不相纯处（refute / counter-argue）。",
           "source_hint": "《论衡》《战国策》驳难"
         },
@@ -3884,7 +3884,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "屏退、驱逐、拒之于外（expel / dismiss / reject）。",
           "source_hint": "《左传》《史记》斥逐、摒斥"
         },
@@ -3935,7 +3935,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "排挤、推斥、排除异己（push out / exclude）。",
           "source_hint": "《战国策》《史记》排难解纷、排挤"
         },
@@ -4001,7 +4001,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "舍弃、放弃、松手放行（shě：discard / relinquish / give up）。",
           "source_hint": "《孟子》「舍鱼而取熊掌」；《论语》「舍之则藏」"
         },
@@ -4067,7 +4067,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "安宁、静寂无扰（quiescent / calm / stable）。",
           "source_hint": "《老子》「侯王得一以为天下贞……天无以清将恐裂……地无以宁」"
         },
@@ -4133,7 +4133,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "委任、授权、承担职能（assign / delegate / bear load）。",
           "source_hint": "《孟子》「天将降大任于是人也」"
         },
@@ -4226,7 +4226,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "枢要、关键、必要条件（yào：essential / necessary condition）。",
           "source_hint": "《韩非子》「治之要」；《老子》要妙"
         },
@@ -4279,7 +4279,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "并列连词（and/with）或授与、结盟（grant / ally）。",
           "source_hint": "《墨经》《论语》并列连词与授受动词"
         },
@@ -4292,7 +4292,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "参与、干预、参预政事（yù：participate / attend / have a say）。",
           "source_hint": "《论语》「吾不与祭，如不祭」"
         },
@@ -4344,7 +4344,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "承载、托举、承载者（carrier / substrate / bear）：「原承载者离去，所知仍可能接续」。",
           "source_hint": "《周易》「厚德载物」；《荀子》「水则载舟」"
         },
@@ -4437,7 +4437,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "占据、据有、占领（zhàn：occupy / hold / seize）。",
           "source_hint": "《史记》占田、占籍"
         },
@@ -4489,7 +4489,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "背离、违反、背约（turn away / violate / betray），与「向」「从」对举。",
           "source_hint": "《左传》《孟子》倍（背）约、背道"
         },
@@ -4555,7 +4555,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "坚强、力度大、约束强（strong / robust），与「弱」对举。",
           "source_hint": "《老子》《荀子》强弱相倾"
         },
@@ -4621,7 +4621,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "倾倒、仆跌、塌陷失立（collapse / fall over）。",
           "source_hint": "《史记》《汉书》颠倒、仆倒"
         },
@@ -4635,7 +4635,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "颠倒、逆向、倒转次序（dào：invert / reverse / upside-down）。",
           "source_hint": "《庄子》「倒置之民」"
         },
@@ -4688,7 +4688,7 @@
             "ming_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "契约、盟券、可合验之约定（contract / pact / tally）。",
           "source_hint": "《周礼》书契；《老子》「执左契而不责于人」"
         },
@@ -4754,7 +4754,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "跟从、依循规则、自愿可从（follow / comply / admissible），与「违」对举。",
           "source_hint": "《论语》「从心所欲不逾矩」；《左传》顺从"
         },
@@ -4819,7 +4819,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "违背、违抗、偏离约定（violate / contravene / deviate），与「从」对举。",
           "source_hint": "《尚书》违命；《论语》「无违」"
         },
@@ -4871,7 +4871,7 @@
             "nominalize"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "对弈/策略交锋：多方依共同规则互相预设并回应彼此行动。",
           "source_hint": "《孟子·告子上》「弈秋，通国之善弈者也」",
           "excludes": "对弈需双方互视对方选择；不可缩并为单主体静态最优化。"
@@ -4937,7 +4937,7 @@
             "nominalize"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "结盟/立约（Form Coalition）：多方以明示条款与互信担保约束联合行动。",
           "source_hint": "《左传》诸侯会盟、《周礼·司盟》",
           "excludes": "联盟稳定性须凭激励与退出成本检验，不等同于口头宣誓。"
@@ -5017,7 +5017,7 @@
             "nominalize"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "惩罚/课罚（Punish）：机制中对偏离规则者施加可预见之负向后果。",
           "source_hint": "《荀子》《韩非子》赏罚分明"
         },
@@ -5096,7 +5096,7 @@
             "nominalize"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "奖赏/激励（Reward）：以显式正向报酬引导合作或兑现贡献。",
           "source_hint": "《墨子》《韩非子》信赏必罚"
         },
@@ -5175,7 +5175,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "引导/利诱（Induce）：通过局部报酬或信息释放使对方偏向特定动作。",
           "source_hint": "《孙子兵法》「利而诱之」"
         },
@@ -5318,7 +5318,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "欺罔/失实表述（Deceive）：使受众依错误报告形成误判。",
           "source_hint": "《论语·子罕》「吾谁欺，欺天乎」"
         },
@@ -5383,7 +5383,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "诈伪/假报（Feint / Fabricate）：在对抗局势中主动释放相反或虚构信号。",
           "source_hint": "《孙子兵法·军争》「兵以诈立」"
         },
@@ -5447,7 +5447,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "隐瞒/遮留（Withhold / Mask）：在呈报或交接中有意省去关键记录或异动。",
           "source_hint": "唐宋文书与公案「隐瞒/欺瞒」"
         },
@@ -5512,7 +5512,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "私取/窃夺（Covert Appropriation）：未经授权与记录而暗自转移资源或权柄。",
           "source_hint": "《庄子·胠箧》「窃钩者诛，窃国者为诸侯」"
         },
@@ -5578,7 +5578,7 @@
             "nominalize"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "报告/通知（Report / Inform）：向他方显式传递内部状态或观察所得。",
           "source_hint": "《论语》《左传》告之以实"
         },
@@ -5669,7 +5669,7 @@
             "nominalize"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "申诉/陈诉（Appeal / Dispute）：承受后果者向裁决方提交异议与实据。",
           "source_hint": "《礼记》《左传》诉冤申理"
         },

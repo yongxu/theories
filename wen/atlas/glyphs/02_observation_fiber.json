@@ -36,7 +36,7 @@
             "ming_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "可摹拟推演之卦象、形貌与法象（如《易·系辞》「象也者，像也」、《韩非子·解老》）。",
           "source_hint": "《周易·系辞》《老子》《韩非子》",
           "excludes": "卦象/模型是局部投影，非底层全态本身。"
@@ -132,7 +132,7 @@
             "ming_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "审察端详（如《诗经》「相鼠有皮」），引申为导引辅佐（如「相礼」「相邦」）。",
           "source_hint": "《诗经》《左传》《论语》",
           "excludes": "H1 之「相」为动作审察与辅政职分，非佛典表相亦非热力学相。"
@@ -160,7 +160,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "相态、相空间、相变（phase / phase transition）。",
           "source_hint": "近现代物理/动力系统借译 phase",
           "excludes": "借译自西文 phase，与佛典 `lakṣaṇa` 及先秦审察毫无直接谱系连续。"
@@ -242,7 +242,7 @@
             "none"
           ],
           "stratum": "S2",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "宗庙宫门前之高台阙观（象魏），用于悬法示众与登高远望。",
           "source_hint": "《礼记》《左传》",
           "excludes": "读 guàn 指建筑/景物载体，非观测算子。"
@@ -359,7 +359,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "疆界、国境、所辖范围与适用界域（如《左传》《礼记》「入境问禁」；先秦亦作「竟」）。",
           "source_hint": "先秦经史（原常作「竟」）",
           "excludes": "界域内成立之结论越境即可能失效。"
@@ -427,7 +427,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "剖分、分辨、区分异同（如《荀子》「明分使群」之分工分辨、《庄子》分合）。",
           "source_hint": "先秦诸子"
         },
@@ -453,7 +453,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "按处境与分工动态划定之份量、配额、职分与位份（如《庄子》《管子》「分度」「守分」）。",
           "source_hint": "先秦诸子",
           "excludes": "属可协商可检视的动态配额，非永恒不可改之等级本体。"
@@ -640,7 +640,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "诵读、解读篇章与句读（亦兼读音 dòu 之停顿句读）。",
           "source_hint": "先秦汉初典籍",
           "excludes": "若读者自带先入框架，则「读出」可能只是投射而非原文之理。"
@@ -720,7 +720,7 @@
             "yi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "视觉或认知蔽塞而无从分辨（如《老子》「五色令人目盲」、《荀子》）。",
           "source_hint": "先秦典籍"
         },
@@ -771,7 +771,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "自身彰明可见、著称于外（如《易》「显诸仁」、《中庸》「莫显乎微」）。",
           "source_hint": "先秦典籍",
           "excludes": "显露者未必是决定成败的全部条件。"
@@ -837,7 +837,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "潜伏未现、非当前视域所能直见（如《中庸》「莫见乎隐」、《礼记》）。",
           "source_hint": "先秦典籍",
           "excludes": "隐而未见绝不等于不存在或无因果力。"
@@ -918,7 +918,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "隐匿、收而不露（如《易·系辞》「藏诸用」、《老子》「藏」之隐蔽纤维作用）。",
           "source_hint": "先秦经子",
           "excludes": "读 cáng 指隐匿动作/不可观化，不同于存放之库房或如来藏。"
@@ -998,7 +998,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "光明映现、烛照幽微（如《庄子》「照之于天」）。",
           "source_hint": "先秦诸子"
         },
@@ -1025,7 +1025,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "照射/探测照亮、镜像对照与引用核对（illuminate / cross-check）。",
           "source_hint": "近现代光学/工程"
         }
@@ -1065,7 +1065,7 @@
             "yi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "界限清楚、辨析分明（如《老子》「知常曰明」、《墨子》「明故」）。",
           "source_hint": "先秦诸子",
           "excludes": "自以为「明」仍须接受分裂见证检验。"
@@ -1185,7 +1185,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "区别、离异、各立类别（如《论语》「君子小人」之别、《墨子》「别」）。",
           "source_hint": "先秦典籍"
         },
@@ -1279,7 +1279,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "等价类、数据类型、类别（equivalence class / type / class）。",
           "source_hint": "近现代逻辑/计算机科学"
         }
@@ -1359,7 +1359,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "数理规律、定理、可形式核验之结构关系（principle / theorem / structure）。",
           "source_hint": "近现代科学借译"
         }
@@ -1397,7 +1397,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "返归本源、归宿、归类归属（如《老子》「复归于无极」、《论语》「天下归仁」）。",
           "source_hint": "先秦典籍",
           "excludes": "「归」往某处可能是被动收敛，亦可能是强制并归。"
@@ -1449,7 +1449,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "互映、映照、彼此对照而显出轮廓。",
           "source_hint": "先秦两汉诗文"
         },
@@ -1500,7 +1500,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "往事留下的痕迹与形迹（如《庄子》「夫六经，先王之陈迹也」，区分迹与所以迹）。",
           "source_hint": "《庄子·天运》《老子》",
           "excludes": "陈迹非生成它的全部过程与动机。"
@@ -1580,7 +1580,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "名动「表之」：标出、显明、立表测影（display / index）。",
           "source_hint": "先秦经史"
         },
@@ -1644,7 +1644,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "（「裏」）内层、里层、内部隐态（如「表里」「裏外」）。",
           "source_hint": "先秦经子",
           "excludes": "勿与居邑单位/里程「里」混同。"
@@ -1791,7 +1791,7 @@
             "none"
           ],
           "stratum": "S2",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "意动/使动「外之」：疏远、排斥在界域之外（如《庄子》「外天下」「外生」）。",
           "source_hint": "先秦经子"
         },
@@ -1856,7 +1856,7 @@
             "none"
           ],
           "stratum": "S2",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "真实、不虚伪、确证（汉唐以降兼含法律/经验核实之「真伪」与佛典「真如」）。",
           "source_hint": "汉唐史书/注疏",
           "excludes": "佛典「真如/真谛」属 S3，须与世俗核实区分。"
@@ -1990,7 +1990,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "实情、实在、名实相副之「实」（如《墨子》《公孙龙子》「名实」、《荀子》「实事」）。",
           "source_hint": "先秦经子",
           "excludes": "先秦「实」指可被核对的对象/实绩，非近代形上实体。"
@@ -2056,7 +2056,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "空缺、虚位、不实（如《礼记》「虚位」、《孙子》「避实而击虚」）。",
           "source_hint": "先秦经子",
           "excludes": "「虚位/虚实」属结构空缺与兵势分布，非绝对「无」。"
@@ -2122,7 +2122,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "人为、人工修治与习得（如《荀子·性恶》「可学而能、可事而成之在人者，谓之伪」）。",
           "source_hint": "《荀子》《礼记》",
           "excludes": "严防以现代「虚伪/伪造」贬义误读荀子中性「人为」。"
@@ -2188,7 +2188,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "感应、触动、受外物刺激而回应（如《易·咸》「感而遂通」）。",
           "source_hint": "先秦经子",
           "excludes": "感应仅代表信号耦合，不等于已经辨识或证知。"
@@ -2269,7 +2269,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "辨识、识别、认识（读 shí，如《老子》「不知而知」之识与「识真伪」）。",
           "source_hint": "先秦经子",
           "excludes": "辨识依赖观测通道分辨率，可能受纤维分裂蒙蔽。"
@@ -2336,7 +2336,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "知道、知晓、认知（如《论语》「知之为知之」、《墨经》「知，接也」）。",
           "source_hint": "先秦经子",
           "excludes": "须辨明「无误知情」（KnowsAlways）与主观确信。"
@@ -2350,7 +2350,7 @@
             "none"
           ],
           "stratum": "S2",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "古通「智」，才智、判断力（读 zhì，如《论语》「知者不惑」）。",
           "source_hint": "先秦经子",
           "excludes": "读 zhì 属能力/德性评价（S2），非命题知情算子 zhī。"
@@ -2403,7 +2403,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "觉察、醒悟、发觉（如《诗经》「尚寐无觉」、《孟子》「先觉」）。",
           "source_hint": "先秦经子",
           "excludes": "先秦多指警醒察知异常，非佛典终极菩提。"
@@ -2431,7 +2431,7 @@
             "none"
           ],
           "stratum": "S2",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "睡眠、一觉（读 jiào，由「醒」反义引申之唐宋以降常用名词，如「睡觉」）。",
           "source_hint": "唐宋以降口语/文献",
           "excludes": "读 jiào 指睡眠时段，与警醒觉察 jué 意义截然相反。"
@@ -2483,7 +2483,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "醒悟、明白、领会（如《史记》《汉书》常见，先秦多作「觉/寤」）。",
           "source_hint": "先秦秦汉典籍"
         },
@@ -2550,7 +2550,7 @@
             "ming_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "名称、名号、能指标签（如《公孙龙子》「白马非马」、《墨经》「以名举实」）。",
           "source_hint": "先秦名家/墨家",
           "excludes": "名只是指称符号，名变不等于实变（亦勿以名代实）。"
@@ -2564,7 +2564,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "名动「名之」：命名、立标、贴标签（naming / labeling）。",
           "source_hint": "先秦经子"
         },
@@ -2643,7 +2643,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "言语、陈述、命题句子（如《庄子》「得意而忘言」、《论语》「听其言而观其行」）。",
           "source_hint": "先秦经子",
           "excludes": "言辞陈述须与实际记录/行为对照，防「言行分裂」。"
@@ -2697,7 +2697,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "解说、阐述、学说（读 shuō，如《墨经》「说，所以明也」、《荀子》「说故」）。",
           "source_hint": "先秦经子",
           "excludes": "解说须给出根据，区别于游说劝诱 shuì。"
@@ -2711,7 +2711,7 @@
             "none"
           ],
           "stratum": "S2",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "游说、劝说、说服使从（读 shuì，如《战国策》「说秦王」、《韩非子》「说难」）。",
           "source_hint": "先秦纵横家/史传",
           "excludes": "读 shuì 属策略性劝服干预（S2），非无偏解说 shuō。"
@@ -2776,7 +2776,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "照鉴、以铜镜映物、引申为历史鉴戒（如《庄子》「至人之用心若镜」）。",
           "source_hint": "先秦秦汉典籍",
           "excludes": "「以镜为鉴」重在照出而不强加裁断。"
@@ -2842,7 +2842,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "细察、详知、辨核（如《墨子》「审知」、《中庸》「审问之」、《吕氏春秋》「审分」）。",
           "source_hint": "先秦经子",
           "excludes": "审察重在核对根据，不直接赋予主权裁决权。"
@@ -2908,7 +2908,7 @@
             "none"
           ],
           "stratum": "S2",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "学宫、校舍、军营部校（读 xiào，如《孟子》「庠序学校」、《史记》「校尉」）。",
           "source_hint": "先秦秦汉典籍",
           "excludes": "读 xiào 指组织机构/官衔，非校验动作 jiào。"
@@ -2922,7 +2922,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "比对、较量、校核（读 jiào，如《论语》「犯而不校」、《汉书》「校雠」）。",
           "source_hint": "先秦秦汉典籍",
           "excludes": "读 jiào 侧对照复核纠误，不可混为学宫 xiào。"
@@ -2974,7 +2974,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "考察、稽核、验证（如《尚书》「三载考绩」、《左传》「考其行」）。",
           "source_hint": "先秦经史",
           "excludes": "考核指标若被反过来优化即产生代理漂移。"
@@ -3040,7 +3040,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "比较、比照、比方（如《论语》「君子周而不比」对举中的比较义及《诗》「比兴」）。",
           "source_hint": "先秦经子",
           "excludes": "比喻相似不构成等价证明。"
@@ -3106,7 +3106,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "比拟、摹拟、揣度（如《易·系辞》「拟之而后言」）。",
           "source_hint": "先秦经子",
           "excludes": "摹拟只是近似构造，须另证保持哪些关系。"
@@ -3158,7 +3158,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "测量、测度、推测（如《易》「阴阳不测」、《周礼》「测土深」）。",
           "source_hint": "先秦经子",
           "excludes": "测量必然伴随观测噪声与有限分辨率。"
@@ -3210,7 +3210,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "推算、筹算、计较胜负（如《孙子》「多算胜，少算不胜」）。",
           "source_hint": "先秦兵法/数学"
         },
@@ -3275,7 +3275,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "总计、会计、谋划策计（如《孙子》「计篇」、《周礼》「上计」）。",
           "source_hint": "先秦兵法/史传",
           "excludes": "兼含客观汇总核算与博弈策略设计，需分清。"
@@ -3423,7 +3423,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "单数、奇数、余零（读 jī，如《易》「阳卦奇，阴卦偶」、《周礼》「奇袤」）。",
           "source_hint": "先秦经子",
           "excludes": "读 jī 为奇偶/零头，区别于稀罕奇异 qí。"
@@ -3437,7 +3437,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "异于常规、出奇、奇计（读 qí，如《孙子》「以正合，以奇胜」、《老子》「以奇用兵」）。",
           "source_hint": "先秦经子",
           "excludes": "奇异异常（qí）需与算术奇数（jī）严分。"
@@ -3451,7 +3451,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "奇异、奇点、异常值（singularity / anomaly / outlier）。",
           "source_hint": "近现代数学/统计"
         },
@@ -3504,7 +3504,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "差异、差等、差错（读 chā，如《易》「差之毫厘」、《礼记》「差等」）。",
           "source_hint": "先秦经子",
           "excludes": "客观差额 chā 不同于价值评价「较差」chà。"
@@ -3518,7 +3518,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "参差不齐、长短交错（读 cī，如《诗经》「参差荇菜」）。",
           "source_hint": "先秦诗骚"
         },
@@ -3531,7 +3531,7 @@
             "none"
           ],
           "stratum": "S2",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "欠缺、略逊、相差无几（读 chà，中古以降口语评价义）。",
           "source_hint": "宋元以降口语/文献",
           "excludes": "读 chà 带口语欠佳评价（S2），非精确差值 chā。"
@@ -3598,7 +3598,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "参差、错落不齐（读 cēn，仅见于「参差」连绵词，如《诗经》「参差荇菜」）。",
           "source_hint": "先秦诗骚",
           "excludes": "读 cēn 专指错落不齐，区别于参验/参与 cān。"
@@ -3612,7 +3612,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "参数、参考、参与方（parameter / reference / participant）。",
           "source_hint": "近现代数学/CS/AI"
         }
@@ -3665,7 +3665,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "摹画、抄录、书写成卷（写经、传写）。",
           "source_hint": "汉唐典籍 / 敦煌文献"
         },
@@ -3717,7 +3717,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "复命、答报、呈报实情（报命、无报、报之以琼琚）。",
           "source_hint": "《左传》《诗经》《战国策》"
         },
@@ -3849,7 +3849,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "蒙蔽、偏执一曲而不见全貌（《荀子·解蔽》「凡人之患，蔽于一曲而暗于大理」）。",
           "source_hint": "《荀子》《论语》《左传》",
           "excludes": "注意物理覆盖与认知盲点两义不可混淆"
@@ -3915,7 +3915,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "掩盖、封闭、趁人不备掩袭（掩其不善、掩耳）。",
           "source_hint": "《礼记》《左传》《吕氏春秋》"
         },
@@ -3969,7 +3969,7 @@
             "ming_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "敷抹覆盖、涂改擦覆（涂炭、涂鸦、道路之涂）。",
           "source_hint": "《尚书》《论语》《礼记》"
         },
@@ -4036,7 +4036,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "抹杀、涂去痕迹（唐以前常作「摩/擖」，引申为拭除）。",
           "source_hint": "汉魏六朝诗文 / 史传"
         },
@@ -4116,7 +4116,7 @@
             "ming_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "树立标志、表识界限、题署纲目（表标、标准、标榜）。",
           "source_hint": "《汉书》《庄子》《史记》"
         },
@@ -4183,7 +4183,7 @@
             "ming_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "舟船下锚泊定，防风浪漂失（汉唐宋舟运器物）。",
           "source_hint": "唐宋史传与游记"
         },
@@ -4237,7 +4237,7 @@
             "nominalize"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "志录、铭记、文书记载（礼记、史记、识记）。",
           "source_hint": "《礼记》《荀子》《左传》"
         },
@@ -4250,7 +4250,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "公文簿册、记室档案（亦指印记、符记）。",
           "source_hint": "汉唐官制 / 史书"
         },
@@ -4316,7 +4316,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "倚仗、占据险要、凭籍而立（据险、据于德）。",
           "source_hint": "《论语》《左传》《史记》",
           "excludes": "区分物理/权力占据与认知证据"
@@ -4330,7 +4330,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "断狱、勘验之案据与凭据（左证、文据）。",
           "source_hint": "汉唐律疏 / 史传"
         },
@@ -4382,7 +4382,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "依仗、倚靠而行（凭几、凭河、无所凭）。",
           "source_hint": "《论语》《左传》《周易》"
         },
@@ -4395,7 +4395,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "官府勘合之凭据、信票（凭据、文凭）。",
           "source_hint": "汉唐宋公文制度"
         },
@@ -4447,7 +4447,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "剖分对验之信物、合契吻合（符节、若合符节）。",
           "source_hint": "《周礼》《孟子》《史记》",
           "excludes": "绝非画符施法之神秘符箓"
@@ -4513,7 +4513,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "通观、总览、巡视全局（一览、博览、览物）。",
           "source_hint": "《离骚》《史记》《荀子》"
         },
@@ -4565,7 +4565,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "窃视、由窄缝局部观察（管窥蠡测、窥间）。",
           "source_hint": "《庄子》《左传》《史记》"
         },
@@ -4617,7 +4617,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "察看、审视、按某标准看待（视其所以、视之如伤）。",
           "source_hint": "《论语》《孟子》《礼记》"
         },
@@ -4682,7 +4682,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "通达、贯透、洞穿幽隐（透彻、穿透）。",
           "source_hint": "汉魏六朝诗文 / 《后汉书》"
         },

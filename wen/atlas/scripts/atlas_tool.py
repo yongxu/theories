@@ -1009,6 +1009,10 @@ def validate_atlas(
         if isinstance(did, str):
             s2d_by_dynamic[did].append(m)
 
+    for sid, s in senses_by_id.items():
+        if s["status"] == "mapped" and sid not in s2d_by_sense:
+            errors.append(f"sense '{sid}' is marked mapped but no mapping names it; use candidate")
+
     # 5b. Validate components.json
     components = _validate_components(data["components_data"], glyphs, errors)
 
@@ -1035,10 +1039,14 @@ def validate_atlas(
             _check_keys(
                 c,
                 {"form", "kind", "parts", "meaning", "dynamic_ids"},
-                {"form", "kind", "fit", "parts", "meaning", "contrast_with", "dynamic_ids", "lean_anchors"},
+                {"form", "kind", "fit", "parts", "meaning", "contrast_with", "dynamic_ids", "lean_anchors", "coined"},
                 ctx,
                 errors,
             )
+            if "coined" in c and c["coined"] is not True:
+                errors.append(f"{ctx}: 'coined' must be true or left out")
+            if c.get("fit") == "exact_combinator" and not c.get("coined") and "lean_anchors" not in c:
+                errors.append(f"{ctx} ({c.get('form')}): exact_combinator on a word needs lean_anchors")
             if not _nonempty_str(c.get("form")):
                 errors.append(f"{ctx}: empty form")
             if c.get("kind") not in COMPOUND_KINDS:
@@ -1496,6 +1504,11 @@ def validate_atlas(
         for did in c.get("dynamic_ids", [])
         if did in dynamics_by_id
     }
+    named_only_dynamics = exact_compound_dynamics - exact_sense_dynamics - {
+        did for c in compounds_list
+        if c.get("fit") == "exact_combinator" and not c.get("coined")
+        for did in c.get("dynamic_ids", [])
+    }
     combined_exact_dynamics = exact_sense_dynamics | exact_compound_dynamics
     non_wasm_dynamics = {did for did in dynamics_by_id if did not in WASM_BINARY_DYNAMICS}
     combined_exact_non_wasm = combined_exact_dynamics & non_wasm_dynamics
@@ -1544,6 +1557,8 @@ def validate_atlas(
         "non_wasm_dynamics": len(non_wasm_dynamics),
         "exact_primitive_dynamics": len(exact_sense_dynamics),
         "exact_combinator_dynamics": len(exact_compound_dynamics),
+        "named_only_dynamics": len(named_only_dynamics),
+        "coined_compounds": sum(bool(c.get("coined")) for c in compounds_list),
         "combined_exact_dynamics": len(combined_exact_dynamics),
         "combined_exact_non_wasm": len(combined_exact_non_wasm),
         "dynamic_relations": len(valid_dynrels),
@@ -1660,6 +1675,9 @@ def render_coverage_report(res: dict[str, Any]) -> str:
         f"- L3 Laws: **{st['laws']}** ({laws_kind_str}) | L4 Lowering Contracts: **{st['lowering_contracts']}** ({l4_layer_str})",
         f"- Edges: intra **{st['intra_edges']}**, inter **{st['inter_edges']}**, sense→dynamic **{st['sense_to_dynamic']}**, dynamic_relations **{st['dynamic_relations']}** (isolated dynamics: **{st['isolated_dynamics']}**)",
         f"- **L1+L2 Lexical Precision**: **{st['combined_exact_dynamics']}/{st['dynamics']}** total (**{st['combined_exact_non_wasm']}/{st['non_wasm_dynamics']}** non-Wasm) — `exact_primitive` dynamics: **{st['exact_primitive_dynamics']}**, `exact_combinator` dynamics: **{st['exact_combinator_dynamics']}**",
+        f"- Of the {st['compounds']} compounds, **{st['coined_compounds']}** are names made here for a dynamic. "
+        f"**{st['named_only_dynamics']}** dynamics have an exact match only through such a name, "
+        "which is no evidence that Chinese already says it.",
         "",
         "## 4-Layer Architectural Coverage (`L1–L4` Disjoint)",
         "",
@@ -3174,7 +3192,7 @@ table.data-table tr:last-child td {{ border-bottom: none; }}
       ).join("");
       const fitBadge = c.fit ? `<span class="badge ${{c.fit === "exact_combinator" ? "zero" : (c.fit === "counter_regime" ? "red" : "yellow")}}">${{esc(c.fit)}}</span>` : "";
       return `<div class="atlas-card">
-        <h3><span>${{esc(c.form)}}</span><span>${{fitBadge}}<span class="badge">${{esc(c.kind)}}</span></span></h3>
+        <h3><span>${{esc(c.form)}}</span><span>${{fitBadge}}${{c.coined ? '<span class="badge">自造名</span>' : ""}}<span class="badge">${{esc(c.kind)}}</span></span></h3>
         <div>${{esc(c.meaning)}}</div>
         ${{c.contrast_with ? `<div class="meta-line" style="margin:4px 0 6px">对照：${{esc(c.contrast_with)}}</div>` : ""}}
         <div style="margin-top:6px">${{partChips}}</div>

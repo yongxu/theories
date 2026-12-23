@@ -6,11 +6,12 @@
 - Includes **12** quarantined modules retained for audit. Coverage checks public names. A retracted claim cannot support a general conclusion, and a narrowed claim applies only within its source header’s stated scope.
 - Import-only modules outside the leaf count: `Dao.Core.Kernel`, `Dao.Core.Spine`
 - Dynamics catalog entries: **229** (mapped: **220**, `unmapped_yet`: **9**)
-- Lean anchors verified: **2228/2228**
+- Lean anchors verified: **2249/2249**
 - Glyphs: **621** | Senses: **2335** | Compounds: **213** | Specimens: **20**
 - L3 Laws: **51** (`law_formula` 46, `wall_law` 2, `instance_binding` 3) | L4 Lowering Contracts: **6** (`L4_machine_refinement` 5, `L4_meta_index` 1)
 - Edges: intra **2273**, inter **1278**, sense→dynamic **1155**, dynamic_relations **382** (isolated dynamics: **0**)
-- **L1+L2 Lexical Precision**: **172/229** total (**172/224** non-Wasm) — `exact_primitive` dynamics: **117**, `exact_combinator` dynamics: **89**
+- **L1+L2 Lexical Precision**: **170/229** total (**170/224** non-Wasm) — `exact_primitive` dynamics: **117**, `exact_combinator` dynamics: **81**
+- Of the 213 compounds, **116** are names made here for a dynamic. **53** dynamics have an exact match only through such a name, which is no evidence that Chinese already says it.
 
 ## 4-Layer Architectural Coverage (`L1–L4` Disjoint)
 
@@ -19,10 +20,10 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 | Layer | Dynamics | Share |
 |---|---:|---:|
 | `L1_primitive` | 117 | 51.1% |
-| `L2_combinator` | 55 | 24.0% |
+| `L2_combinator` | 53 | 23.1% |
 | `L3_law` | 51 | 22.3% |
 | `L4_contract` | 6 | 2.6% |
-| `unrepresented` | 0 | 0.0% |
+| `unrepresented` | 2 | 0.9% |
 
 ## Dynamic Relations Graph (`dynamic_relations.json`)
 

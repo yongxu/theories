@@ -36,7 +36,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "储蓄之资粮备用（兼及汉前「储贰」副君备用义）。",
           "source_hint": "先秦汉初典籍"
         },
@@ -62,7 +62,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "使动/动词义：积储备用、令有储备（如《荀子》《汉书》「储蓄」「储待」）。",
           "source_hint": "先秦汉初典籍"
         }
@@ -101,7 +101,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "由微至著、跨步累加（如《易》「积善之家」、《荀子》「积土成山」）。",
           "source_hint": "先秦经子",
           "excludes": "线性积聚与复利几何增长在越界速度上迥异。"
@@ -128,7 +128,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "使动义：把分散微弱之物聚积起来使之成厚（如「积羽沉舟」「积粟」）。",
           "source_hint": "先秦诸子"
         }
@@ -168,7 +168,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "消耗、折损、渐至虚竭（如《礼记》《汉书》「耗费」「虚耗」）。",
           "source_hint": "先秦汉初典籍"
         },
@@ -194,7 +194,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "使动义：损耗、耗竭某载体之储量（如「耗财」「耗民力」）。",
           "source_hint": "先秦汉初典籍"
         }
@@ -260,7 +260,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "使动义：削减、损抑一方存量以移作他用（如《易·损》「损下益上」）。",
           "source_hint": "《周易·损》"
         }
@@ -326,7 +326,7 @@
             "ming_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "名动对应义：用以填补缺损之补料、补益之材（与动词「补」互为名动转用）。",
           "source_hint": "先秦汉初典籍"
         }
@@ -364,7 +364,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "资粮、凭借、赖以成事之基础条件（如《易》「万物资始」、《老子》「善人者不善人之师，不善人者善人之资」）。",
           "source_hint": "先秦经子"
         },
@@ -456,7 +456,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "使动义：使承载者得其调养而生息恢复（如「养民」「养浩然之气」）。",
           "source_hint": "《孟子》"
         }
@@ -546,7 +546,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "俟候条件成熟、亦含对待交接（如《论语》「待贾而沽」、《庄子》「有所待」）。",
           "source_hint": "先秦典籍",
           "excludes": "「待」依赖外缘输入，未必必然抵达。"
@@ -573,7 +573,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "使动/延缓义：令进程暂候、以礼遇或条件承接后继（如「待之以礼」「待其变」）。",
           "source_hint": "先秦典籍"
         }
@@ -611,7 +611,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "尽头、下限与致止之境（如《诗》《礼》「伊于胡底」）。",
           "source_hint": "先秦典籍"
         },
@@ -663,7 +663,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "有余、盈余、缓冲余地（如《老子》「损有余而补不足」、《庄子》「恢恢乎其于游刃必有余地」）。",
           "source_hint": "先秦诸子",
           "excludes": "显性盈余可能正是由挪用隐性裕度换来。"
@@ -742,7 +742,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "使动义：击破、攻破原有屏障或边界（如《左传》「破其军」）。",
           "source_hint": "《左传》"
         }
@@ -780,7 +780,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "自身枯竭、储备耗尽（如《左传》「一鼓作气，再而衰，三而竭」、《庄子》「泉涸」）。",
           "source_hint": "先秦经史",
           "excludes": "枯竭之后即便停止索取亦未必自然复生。"
@@ -847,7 +847,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "缺损、月盈则亏之净减（如《易》「鬼神害盈而福谦」「日中则昃，月盈则食」、《老子》「损」）。",
           "source_hint": "先秦典籍"
         },
@@ -873,7 +873,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "使动义：亏欠、损害、使原本完满之数产生缺口（如「亏体辱亲」「亏其本」）。",
           "source_hint": "先秦汉初典籍"
         }
@@ -912,7 +912,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "增添、增益、补益（如《易·益》「损上益下」、《老子》「损之而益」）。",
           "source_hint": "《周易》《老子》《论语》",
           "excludes": "「损下益上」之表层增益可隐匿宿主亏损。"
@@ -939,7 +939,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "使动义：增益、加益于对象（如《易·益》「损上益下」、《孟子》「益其所不能」）。",
           "source_hint": "《周易》《孟子》"
         }
@@ -977,7 +977,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "真实境遇稳固、免于倾覆危亡（如《易》「安而不忘危」、《老子》「安以久动之徐生」）。",
           "source_hint": "先秦经子",
           "excludes": "主观无警觉绝不证明实际处于存续核内。"
@@ -1005,7 +1005,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "使动义：安抚、稳固、使动荡之物归于安定（如《论语》「修己以安人」）。",
           "source_hint": "先秦经史",
           "excludes": "使动安定属外加干预，不同于自然稳态。"
@@ -1086,7 +1086,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "使动义：使之陷于危殆（如《庄子》「危之」、《战国策》「危社稷」）。",
           "source_hint": "先秦诸子"
         },
@@ -1099,7 +1099,7 @@
             "yi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "意动义：以之为危、警惕其接近边界（如《礼记》「危之」慎戒义）。",
           "source_hint": "先秦礼书"
         }
@@ -1137,7 +1137,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "存续、留存、未曾消亡（如《易》「存亡」、《孟子》「操则存」）。",
           "source_hint": "先秦经子",
           "excludes": "某一时刻尚「存」不保证仍在最大存续核（viability kernel）内。"
@@ -1204,7 +1204,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "丧失、消亡、破灭（如《易》「存亡」、《论语》「死生有命」外之国亡）。",
           "source_hint": "先秦经史",
           "excludes": "不可挽回之亡须在事前早收线上防范。"
@@ -1231,7 +1231,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "使动义：灭亡、令既有结构丧失存续（如《左传》「亡其国」）。",
           "source_hint": "《左传》"
         }
@@ -1350,7 +1350,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "停息、歇息（如《易》「自强不息」），以及滋长繁息（如《左传》「生息」）。",
           "source_hint": "先秦典籍",
           "excludes": "同字兼「停歇」与「滋生」两面，须靠语境分辨。"
@@ -1390,7 +1390,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "使动义：止息、平息扰动，或休养滋息令人口/资源复长（如「息兵」「息民」）。",
           "source_hint": "先秦史传"
         }
@@ -1428,7 +1428,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "自然滋生、生成、繁衍（如《易》「生生之谓易」、《老子》「道生一」）。",
           "source_hint": "先秦经子"
         },
@@ -1441,7 +1441,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "使动义：产生、催生、保全活命（如「生之」「生而不有」）。",
           "source_hint": "先秦典籍",
           "excludes": "促生与放任自生在因果责任与扰动上不同。"
@@ -1522,7 +1522,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "完备、成就、定型（如《老子》「功成身退」、《庄子》「成心」警示定型偏见）。",
           "source_hint": "先秦经子",
           "excludes": "「成」亦可能固化成闭塞之「成心/成例」。"
@@ -1549,7 +1549,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "使动义：成就、完成、使之定型成立（如《论语》「成人之美」）。",
           "source_hint": "《论语》《礼记》"
         }
@@ -1615,7 +1615,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "使动/动作义：容纳、容许并保留余地（如《庄子》「容万物」、《老子》「容乃公」）。",
           "source_hint": "先秦诸子"
         }
@@ -1654,7 +1654,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "秤量校平、权衡轻重（如《庄子》「衡」平器、《孟子》「权然后知轻重」）。",
           "source_hint": "先秦诸子",
           "excludes": "静态秤衡平准不保证动态扰动下不失稳过冲。"
@@ -1694,7 +1694,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "使动/动作义：使之平衡、以准尺权衡配平（如《周礼》「衡平」）。",
           "source_hint": "先秦礼书"
         }
@@ -1733,7 +1733,7 @@
             "nominalize"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "索取、汲取、取用（如《老子》「将欲取之」、《孟子》「非其有而取之」）。",
           "source_hint": "先秦诸子",
           "excludes": "只记取入不记源端减耗，易遮蔽宿主枯竭。"
@@ -1747,7 +1747,7 @@
             "nominalize"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "名物化：所取之物、取舍中之「取」项（如「取于民者」）。",
           "source_hint": "先秦经史"
         },
@@ -1798,7 +1798,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "赋予、给予、转让（如《论语》「予欲无言」外之授受义；亦假借为第一人称「我」）。",
           "source_hint": "先秦典籍",
           "excludes": "注意古书中「予」兼第一人称代词，此处专记授予动词义。"
@@ -1865,7 +1865,7 @@
             "nominalize"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "获得、达成、得以（如《论语》「患得之」、《孟子》「舍生而取义」外之得失核算）。",
           "source_hint": "先秦典籍",
           "excludes": "单看当下之「得」易忽视伴随的隐性损耗或失去。"
@@ -1879,7 +1879,7 @@
             "nominalize"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "名物化：所得、收益、收获（如「得失」「利得」）。",
           "source_hint": "先秦诸子"
         },
@@ -1945,7 +1945,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "丧失、遗失、失误（如《老子》「失道而后德」、《孟子》「得之有命」外之失算）。",
           "source_hint": "先秦典籍"
         },
@@ -1958,7 +1958,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "使动义：令对方失守或丧失原有条件（如「失其民」「失其所」）。",
           "source_hint": "先秦史传"
         },
@@ -2024,7 +2024,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "增加、增添、累加（如《孟子》「增益其所不能」、《墨子》「增其利」）。",
           "source_hint": "先秦诸子"
         },
@@ -2037,7 +2037,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "使动义：人为提高规模、投入或供给率（如「增兵」「增税」）。",
           "source_hint": "先秦史传"
         },
@@ -2089,7 +2089,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "减少、缩减、降减（如《老子》「损」之减义、《史记》「减省」）。",
           "source_hint": "先秦汉初典籍"
         },
@@ -2102,7 +2102,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "使动义：主动削减开支、取量或负荷（如「减赋」「减耗」）。",
           "source_hint": "先秦汉初典籍"
         },
@@ -2154,7 +2154,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "充满、充盈、满格（如《老子》「持而盈之，不如其已」、《易》「月盈则食」）。",
           "source_hint": "先秦典籍",
           "excludes": "满盈本身易触发耗竭反转或溢出，非永久安全态。"
@@ -2168,7 +2168,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "使动义：充实填满、使储量达至上界（如「盈其庭」「盈科而后进」）。",
           "source_hint": "先秦经子"
         },
@@ -2220,7 +2220,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "充塞至极、无复余地（如《尚书》「满招损」、《礼记》「欲不可满」）。",
           "source_hint": "先秦典籍"
         },
@@ -2233,7 +2233,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "使动义：填满、占满全部可用容量（如「满其量」）。",
           "source_hint": "先秦汉初典籍"
         },
@@ -2299,7 +2299,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "满出、外泄、漫溢（如《礼记》「水溢」、《老子》「溢」戒）。",
           "source_hint": "先秦典籍"
         },
@@ -2312,7 +2312,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "使动义：任其满溢越界或溢出既定范围（如「溢美」「溢流」引申）。",
           "source_hint": "先秦汉初典籍"
         },
@@ -2364,7 +2364,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "枯萎、干涸、丧失再生力（如《庄子》「形如槁木」、《荀子》「枯荣」）。",
           "source_hint": "先秦诸子"
         },
@@ -2377,7 +2377,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "使动义：令资源或生机失养而干枯（如「枯其泽」）。",
           "source_hint": "先秦汉初典籍"
         },
@@ -2429,7 +2429,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "草木繁盛滋长、生机蓬勃（如《尔雅》「木谓之华，草谓之荣」、《庄子》「荣辱」外之「枯荣」）。",
           "source_hint": "先秦典籍"
         },
@@ -2442,7 +2442,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "使动义：滋养促成其茂盛再生（如「荣其本」）。",
           "source_hint": "先秦汉初典籍"
         },
@@ -2508,7 +2508,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "盛装、容纳承载于有界容器之中（如《礼记》《左传》盛物）。",
           "source_hint": "先秦典籍"
         },
@@ -2521,7 +2521,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "承载容器/缓冲槽位之装入（contain / load into bounded buffer）。",
           "source_hint": "近现代工程与并发模型"
         },
@@ -2549,7 +2549,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "使动义：壮大、推高系统规模或势能（如「盛其声势」「盛其军」）。",
           "source_hint": "先秦史传"
         },
@@ -2602,7 +2602,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "种子、亲本、再生核心，以及品类（如《孟子》「种」、《管子》留种）。",
           "source_hint": "先秦典籍",
           "excludes": "毁尽种源则单季丰收亦断绝来季再生。"
@@ -2629,7 +2629,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "播种、栽种、播入再生单元（如《诗经》「艺之荏菽」类农事义，《孟子》「种粟」）。",
           "source_hint": "先秦农事与诸子"
         },
@@ -2642,7 +2642,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "向载体注入初始种子或诱导状态（seed / plant / initialize viable stock）。",
           "source_hint": "近现代系统工程"
         }
@@ -2682,7 +2682,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "供给、补给、充足不匮（如《荀子》《汉书》「给足」「供给」「自给」）。",
           "source_hint": "先秦汉初典籍"
         },
@@ -2695,7 +2695,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "使动义：调配资源使下游得以持续供应（如「给其食」「给军需」）。",
           "source_hint": "先秦汉初史传"
         },
@@ -2760,7 +2760,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "强取、剥夺、抢占（如《孟子》「无夺其时」、《论语》「匹夫不可夺志」）。",
           "source_hint": "先秦诸子"
         },
@@ -2840,7 +2840,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "使动义：掏空、抽空储备（如「空国而出」「空其库」）。",
           "source_hint": "先秦史传"
         },
@@ -2867,7 +2867,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "空隙、空闲、尚未被占满之缓冲余地（与「满」相对，留白裕度）。",
           "source_hint": "先秦汉初引申至中古分读",
           "excludes": "kòng 表正裕度/余量，与 kōng「枯空无物」语义极性相反。"
@@ -2921,7 +2921,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "逐层累积、递增叠加（如《老子》「九层之台，起于累土」、《荀子》）。",
           "source_hint": "先秦诸子"
         },
@@ -2948,7 +2948,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "疲乏、损耗、受累负担（如《庄子》「劳形累心」、《孟子》「无累」）。",
           "source_hint": "先秦诸子",
           "excludes": "与 lěi「累积」同形异音；过度累积正可转为 lèi 损耗负担。"
@@ -3002,7 +3002,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "下降、衰落、坠落（如《诗经》「桑之未落」、《屈原》「草木摇落」）。",
           "source_hint": "先秦诗文"
         },
@@ -3028,7 +3028,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "中古以降异读：遗漏、丢下、落在后头（如「落下」「漏落」）。",
           "source_hint": "唐宋以降文献",
           "excludes": "与 luò「坠落」同形异音，指账目/观测中的漏项。"
@@ -3069,7 +3069,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "穷尽、耗完、抵达尽头（如《庄子》「指穷于为薪」近义、《孟子》「尽信书」）。",
           "source_hint": "先秦典籍"
         },
@@ -3082,7 +3082,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "使动义：悉数用尽、完全耗干（如「尽其材」「尽其用」）。",
           "source_hint": "先秦诸子"
         },
@@ -3108,7 +3108,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "副词异读：尽力、尽先、尽量（至上界允许范围之内）。",
           "source_hint": "汉唐以降文献",
           "excludes": "与 jìn「耗尽」异音异槽，不表存量归零。"
@@ -3149,7 +3149,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "丧失、失去根本、覆灭（如《庄子》「吾丧我」外之「丧邦」「丧其耦」）。",
           "source_hint": "先秦典籍"
         },
@@ -3162,7 +3162,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "使动义：断送、令核心存续归于毁灭（如「一言而丧邦」）。",
           "source_hint": "《论语》"
         },
@@ -3228,7 +3228,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "积蓄、蓄养、留存备用（如《孟子》「苟为不畜，终身不得」、《易》「大畜」「小畜」）。",
           "source_hint": "先秦经子"
         },
@@ -3241,7 +3241,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "使动义：节制当下取用，蓄积未来复返之池（如「蓄势」「蓄德」）。",
           "source_hint": "先秦诸子"
         },
@@ -3292,7 +3292,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "还债、抵补损失、满足所需（偿债、偿其所失）。",
           "source_hint": "《左传》《史记》《韩非子》"
         },
@@ -3358,7 +3358,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "借用、倚助、暂取他处资财（借力、假借）。",
           "source_hint": "《左传》《战国策》《史记》"
         },
@@ -3411,7 +3411,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "无偿馈赠、临别赠言（赠之以勺药、赠言）。",
           "source_hint": "《诗经》《左传》《荀子》"
         },
@@ -3464,7 +3464,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "器空、资财耗尽而缺（孝子不匮、民财匮）。",
           "source_hint": "《诗经》《国语》《左传》"
         },
@@ -3516,7 +3516,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "缺乏、困乏、无以供应（不乏、乏用、困乏）。",
           "source_hint": "《左传》《论语》《礼记》"
         },
@@ -3569,7 +3569,7 @@
             "yi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "土地肥腴、茂盛丰饶（沃土、沃野千里、其叶沃若）。",
           "source_hint": "《诗经》《国语》《史记》"
         },
@@ -3621,7 +3621,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "土地贫瘠不毛、人力凋敝（瘠土、肥瘠）。",
           "source_hint": "《国语》《管子》《孟子》"
         },
@@ -3674,7 +3674,7 @@
             "shi_dong"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "滋长、益多、滋育补养（滋蔓、树德务滋）。",
           "source_hint": "《左传》《尚书》《国语》"
         },
@@ -3726,7 +3726,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "浸润、滋泽、补益（润万物者莫润乎水、润色）。",
           "source_hint": "《周易》《论语》《礼记》"
         },
@@ -3792,7 +3792,7 @@
             "none"
           ],
           "stratum": "S1",
-          "status": "mapped",
+          "status": "candidate",
           "gloss": "衰萎、枯落（《诗经·谷风》「无木不萎」；《礼记》「哲人其萎」）。",
           "source_hint": "《诗经》《礼记》"
         },

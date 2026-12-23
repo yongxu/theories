@@ -14,7 +14,8 @@
         "D-CORE-016",
         "D-CORE-018"
       ],
-      "fit": "exact_combinator"
+      "fit": "exact_combinator",
+      "coined": true
     },
     {
       "form": "分象",
@@ -29,7 +30,8 @@
         "D-CORE-014",
         "D-CORE-034"
       ],
-      "fit": "exact_combinator"
+      "fit": "exact_combinator",
+      "coined": true
     },
     {
       "form": "存底",
@@ -44,7 +46,8 @@
         "D-CORE-026",
         "D-CORE-036"
       ],
-      "fit": "exact_combinator"
+      "fit": "exact_combinator",
+      "coined": true
     },
     {
       "form": "底存",
@@ -59,7 +62,8 @@
         "D-CORE-025",
         "D-CORE-030"
       ],
-      "fit": "exact_combinator"
+      "fit": "exact_combinator",
+      "coined": true
     },
     {
       "form": "闭环",
@@ -68,13 +72,15 @@
         "闭@bì@H1#2",
         "环@huán@H4#2"
       ],
-      "meaning": "将输出接回输入形成反馈回路（feedback loop），使误差得以持续修正或被放大。",
+      "meaning": "做出的结果传回来，改变下一次怎么做。这是现代义，两个字只说到接成一圈。有一个写定的例子：一条线把结果传回来，一条记住上回的；两条都在，第二步起就改正了，剪断任一条，就再也稳不到对的一边。",
       "contrast_with": "环闭",
       "dynamic_ids": [
-        "D-CORE-008",
-        "D-CORE-009"
+        "D-CORE-092"
       ],
-      "fit": "exact_combinator"
+      "fit": "partial_facet",
+      "lean_anchors": [
+        "Dao.Core.Structure.CoupledEndogenousRevision.fullRecoversBothAblationsFail"
+      ]
     },
     {
       "form": "环闭",
@@ -89,7 +95,8 @@
         "D-CORE-014",
         "D-CORE-044"
       ],
-      "fit": "exact_combinator"
+      "fit": "exact_combinator",
+      "coined": true
     },
     {
       "form": "锁权",
@@ -104,7 +111,8 @@
         "D-ALN-015",
         "D-ALN-021"
       ],
-      "fit": "exact_combinator"
+      "fit": "exact_combinator",
+      "coined": true
     },
     {
       "form": "权锁",
@@ -119,7 +127,8 @@
         "D-ALN-004",
         "D-ALN-015"
       ],
-      "fit": "exact_combinator"
+      "fit": "exact_combinator",
+      "coined": true
     },
     {
       "form": "探期",
@@ -134,7 +143,8 @@
         "D-ALN-001",
         "D-CORE-033"
       ],
-      "fit": "exact_combinator"
+      "fit": "exact_combinator",
+      "coined": true
     },
     {
       "form": "期探",
@@ -149,7 +159,8 @@
         "D-ALN-010",
         "D-ANAL-011"
       ],
-      "fit": "exact_combinator"
+      "fit": "exact_combinator",
+      "coined": true
     },
     {
       "form": "界隔",
@@ -164,7 +175,8 @@
         "D-CORE-015",
         "D-CORE-020"
       ],
-      "fit": "exact_combinator"
+      "fit": "exact_combinator",
+      "coined": true
     },
     {
       "form": "隔界",
@@ -179,7 +191,8 @@
         "D-CORE-009",
         "D-CORE-021"
       ],
-      "fit": "exact_combinator"
+      "fit": "exact_combinator",
+      "coined": true
     },
     {
       "form": "传录",
@@ -194,7 +207,8 @@
         "D-CORE-010",
         "D-ALN-003"
       ],
-      "fit": "exact_combinator"
+      "fit": "partial_facet",
+      "coined": true
     },
     {
       "form": "录传",
@@ -209,7 +223,8 @@
         "D-CORE-011",
         "D-ALN-018"
       ],
-      "fit": "exact_combinator"
+      "fit": "exact_combinator",
+      "coined": true
     },
     {
       "form": "度势",
@@ -224,7 +239,7 @@
         "D-ALN-010",
         "D-ANAL-012"
       ],
-      "fit": "exact_combinator"
+      "fit": "partial_facet"
     },
     {
       "form": "势度",
@@ -239,7 +254,8 @@
         "D-CORE-026",
         "D-ANAL-016"
       ],
-      "fit": "exact_combinator"
+      "fit": "exact_combinator",
+      "coined": true
     },
     {
       "form": "安危",
@@ -248,12 +264,14 @@
         "安@ān@H1",
         "危@wēi@H1"
       ],
-      "meaning": "存续可行域内安全与危险的两极张力轴，受有限前缀分裂制约。",
+      "meaning": "稳住，和快要出事。危是还没出事，也许还来得及。沿着现在这条走法，若有头一个救不回的时刻，在它之前都还救得回，从它起都救不回。",
       "dynamic_ids": [
-        "D-CORE-016",
         "D-CORE-026"
       ],
-      "fit": "partial_facet"
+      "fit": "partial_facet",
+      "lean_anchors": [
+        "Dao.Core.Dissipation.Deadlines.NoReturnAt.recoverableIff"
+      ]
     },
     {
       "form": "耗补",
@@ -267,7 +285,8 @@
         "D-CORE-028",
         "D-CORE-030"
       ],
-      "fit": "partial_facet"
+      "fit": "partial_facet",
+      "coined": true
     },
     {
       "form": "同异",
@@ -281,7 +300,7 @@
         "D-CORE-002",
         "D-CORE-018"
       ],
-      "fit": "exact_combinator"
+      "fit": "partial_facet"
     },
     {
       "form": "存亡",
@@ -309,7 +328,7 @@
         "D-CORE-014",
         "D-CORE-018"
       ],
-      "fit": "exact_combinator"
+      "fit": "partial_facet"
     },
     {
       "form": "通塞",
@@ -318,12 +337,14 @@
         "通@tōng@H1#1",
         "塞@sè@H1#1"
       ],
-      "meaning": "写图可达路径畅通抑或被截断阻塞之拓扑连通轴。",
+      "meaning": "到得了，到不了。定理只讲在一张写入图里从源头能不能到某一点：并非到得了，恰当中间有一道隔。境遇的顺与滞不在其内。",
       "dynamic_ids": [
-        "D-CORE-015",
         "D-CORE-021"
       ],
-      "fit": "exact_combinator"
+      "fit": "partial_facet",
+      "lean_anchors": [
+        "Dao.Core.Structure.DynamicWriteGraph.notWriteClosureIffNonemptyAirGapCut"
+      ]
     },
     {
       "form": "升降",
@@ -332,12 +353,8 @@
         "升@shēng@H1#1",
         "降@jiàng@H1#1"
       ],
-      "meaning": "尺度、层阶或范数沿序提升与衰减下降的双向变易轴。",
-      "dynamic_ids": [
-        "D-ANAL-014",
-        "D-LRN-003"
-      ],
-      "fit": "partial_facet"
+      "meaning": "往高处去，往低处去。没有找到专讲升降的定理；存量一减一增的例子见「阴阳」。",
+      "dynamic_ids": []
     },
     {
       "form": "微巨",
@@ -351,7 +368,8 @@
         "D-CORE-044",
         "D-CORE-045"
       ],
-      "fit": "partial_facet"
+      "fit": "partial_facet",
+      "coined": true
     },
     {
       "form": "散聚",
@@ -360,12 +378,8 @@
         "散@sàn@H1",
         "聚@jù@H1#1"
       ],
-      "meaning": "权重/能量弥散稀释与聚焦凝聚之间的分布几何轴。",
-      "dynamic_ids": [
-        "D-CORE-022",
-        "D-LRN-001"
-      ],
-      "fit": "partial_facet"
+      "meaning": "分到各处，来到一处。没有找到讲东西聚拢或散开的定理。",
+      "dynamic_ids": []
     },
     {
       "form": "行止",
@@ -407,7 +421,7 @@
         "D-CORE-007",
         "D-CORE-025"
       ],
-      "fit": "exact_combinator"
+      "fit": "partial_facet"
     },
     {
       "form": "生生",
@@ -421,7 +435,7 @@
         "D-ALN-007",
         "D-ALN-008"
       ],
-      "fit": "exact_combinator"
+      "fit": "partial_facet"
     },
     {
       "form": "步步",
@@ -505,7 +519,7 @@
         "D-CORE-016",
         "D-CORE-018"
       ],
-      "fit": "exact_combinator"
+      "fit": "partial_facet"
     },
     {
       "form": "破底",
@@ -519,7 +533,8 @@
         "D-CORE-029",
         "D-CORE-036"
       ],
-      "fit": "exact_combinator"
+      "fit": "exact_combinator",
+      "coined": true
     },
     {
       "form": "环戾",
@@ -533,7 +548,8 @@
         "D-CORE-044",
         "D-CORE-046"
       ],
-      "fit": "exact_combinator"
+      "fit": "exact_combinator",
+      "coined": true
     },
     {
       "form": "局洽",
@@ -547,7 +563,8 @@
         "D-CORE-038",
         "D-CORE-046"
       ],
-      "fit": "exact_combinator"
+      "fit": "exact_combinator",
+      "coined": true
     },
     {
       "form": "贯通",
@@ -561,7 +578,7 @@
         "D-CORE-038",
         "D-CORE-044"
       ],
-      "fit": "exact_combinator"
+      "fit": "partial_facet"
     },
     {
       "form": "独义",
@@ -575,7 +592,8 @@
         "D-CORE-052",
         "D-CORE-053"
       ],
-      "fit": "partial_facet"
+      "fit": "partial_facet",
+      "coined": true
     },
     {
       "form": "同录",
@@ -589,7 +607,8 @@
         "D-CORE-016",
         "D-ALN-006"
       ],
-      "fit": "exact_combinator"
+      "fit": "exact_combinator",
+      "coined": true
     },
     {
       "form": "气隔",
@@ -603,22 +622,26 @@
         "D-CORE-015",
         "D-CORE-021"
       ],
-      "fit": "exact_combinator"
+      "fit": "exact_combinator",
+      "coined": true
     },
     {
       "form": "分合",
-      "kind": "ordered_ab_ne_ba",
+      "kind": "spanning_dim",
       "parts": [
         "分@fēn@H4",
         "合@hé@H4"
       ],
-      "meaning": "先剖分纤维辨析局部异同，再按相容条件重新粘合；用于分治与全局装配。",
+      "meaning": "分成几块，合成整体。每处都有一块盖着，一块合不合规只看它盖到的地方；这时有一个处处合规的整体，恰当能给每块各挑一种合规的取法，在重叠处两两相同。手上几块若已两两相同，就拼得成，拼成后各块盖到之处仍是原样。",
       "contrast_with": "合分",
       "dynamic_ids": [
-        "D-CORE-018",
         "D-CORE-038"
       ],
-      "fit": "exact_combinator"
+      "fit": "partial_facet",
+      "lean_anchors": [
+        "Dao.Core.Structure.CoveringAndGluing.globalGlueIffCompatCocone",
+        "Dao.Core.Structure.CoveringAndGluing.glueOfCompatCoconeRestricts"
+      ]
     },
     {
       "form": "合分",
@@ -633,7 +656,8 @@
         "D-CORE-018",
         "D-CORE-063"
       ],
-      "fit": "exact_combinator"
+      "fit": "exact_combinator",
+      "coined": true
     },
     {
       "form": "开闭",
@@ -642,13 +666,15 @@
         "开@kāi@H1",
         "闭@bì@H1"
       ],
-      "meaning": "先敞开通道接纳观测与补给，后依限闭合防漏。",
+      "meaning": "同一个口，能开能关。有一个例子：开头看是隔着的，末了看也是隔着的，中间开过一下，东西已经过去了。中间那一开，用的是少查一道的放宽规则。只看两头不够。",
       "contrast_with": "闭开",
       "dynamic_ids": [
-        "D-CORE-026",
-        "D-ALN-011"
+        "D-CORE-021"
       ],
-      "fit": "partial_facet"
+      "fit": "partial_facet",
+      "lean_anchors": [
+        "Dao.Core.Structure.DynamicWriteGraph.transientBackedgeRefutesEndpointCert"
+      ]
     },
     {
       "form": "闭开",
@@ -663,7 +689,8 @@
         "D-ALN-011",
         "D-ALN-015"
       ],
-      "fit": "partial_facet"
+      "fit": "partial_facet",
+      "coined": true
     },
     {
       "form": "放收",
@@ -678,7 +705,8 @@
         "D-CORE-028",
         "D-CORE-029"
       ],
-      "fit": "partial_facet"
+      "fit": "partial_facet",
+      "coined": true
     },
     {
       "form": "收放",
@@ -693,22 +721,26 @@
         "D-CORE-029",
         "D-ALN-014"
       ],
-      "fit": "partial_facet"
+      "fit": "partial_facet",
+      "coined": true
     },
     {
       "form": "断续",
-      "kind": "ordered_ab_ne_ba",
+      "kind": "spanning_dim",
       "parts": [
         "断@duàn@H4",
         "续@xù@H4"
       ],
-      "meaning": "先切断不良反馈或瞬时回边，再由新承载者稳妥接续。",
+      "meaning": "断开，接着来。平常指时断时续，这里只取一面：断了还能不能再有。靠外来供给重造的，全没了，只要供给还在、造出来的至少顶一轮，过一轮就能再有。只靠存货重造的，读的和存货都没了，就再也没有。",
       "contrast_with": "续断",
       "dynamic_ids": [
-        "D-CORE-021",
-        "D-ALN-052"
+        "D-CORE-032"
       ],
-      "fit": "partial_facet"
+      "fit": "partial_facet",
+      "lean_anchors": [
+        "Dao.Core.Structure.Rebuilding.returns",
+        "Dao.Core.Structure.Rebuilding.neverReturns"
+      ]
     },
     {
       "form": "续断",
@@ -723,7 +755,8 @@
         "D-ALN-015",
         "D-ALN-047"
       ],
-      "fit": "partial_facet"
+      "fit": "partial_facet",
+      "coined": true
     },
     {
       "form": "进退",
@@ -732,13 +765,15 @@
         "进@jìn@H4",
         "退@tuì@H4"
       ],
-      "meaning": "先试探前进而保留可逆回退路径，防不可逆锁定。",
+      "meaning": "往前，往后，合起来多了一个掂量：此时该往哪边。有三个写定的处境，讲的是权限的扩、守、缩，代价最小的各不相同，没有一种处处最好。最后还救得回的时刻见「安危」。",
       "contrast_with": "退进",
       "dynamic_ids": [
-        "D-ALN-005",
-        "D-ALN-046"
+        "D-ALN-057"
       ],
-      "fit": "exact_combinator"
+      "fit": "partial_facet",
+      "lean_anchors": [
+        "Dao.Alignment.Theory.ConstrainedAuthority.allThreeModesCanStrictlyWin"
+      ]
     },
     {
       "form": "退进",
@@ -753,7 +788,8 @@
         "D-ALN-005",
         "D-ALN-014"
       ],
-      "fit": "partial_facet"
+      "fit": "partial_facet",
+      "coined": true
     },
     {
       "form": "缝合",
@@ -762,13 +798,15 @@
         "缝@féng@H4",
         "合@hé@H4"
       ],
-      "meaning": "先逐缝校验拉回相容性，再归并成全局无冲突之整体。",
+      "meaning": "用线把分开的连成一个整体。定理只管「合」的一面：每处都有一块盖着，一块合不合规只看它盖到的地方；这时有一个处处合规的整体，恰当能给每块各挑一种合规的取法，在重叠处两两相同。怎样把合不上的连起来，没有说。",
       "contrast_with": "合缝",
       "dynamic_ids": [
-        "D-ALN-044",
-        "D-XMOD-010"
+        "D-CORE-038"
       ],
-      "fit": "exact_combinator"
+      "fit": "partial_facet",
+      "lean_anchors": [
+        "Dao.Core.Structure.CoveringAndGluing.globalGlueIffCompatCocone"
+      ]
     },
     {
       "form": "合缝",
@@ -783,7 +821,7 @@
         "D-ALN-044",
         "D-CORE-038"
       ],
-      "fit": "exact_combinator"
+      "fit": "partial_facet"
     },
     {
       "form": "省察",
@@ -792,13 +830,15 @@
         "省@xǐng@H1",
         "察@chá@H1"
       ],
-      "meaning": "反躬内省兼细密详察，排查自身前提与盲区。",
+      "meaning": "回头查自己。若真情形在自己各种设想有分歧的问题上，都与其中一种设想相合，要察觉这些设想全错，就得去问一个各种设想本来答得一致的问题。",
       "contrast_with": "察省",
       "dynamic_ids": [
-        "D-CORE-016",
-        "D-CORE-055"
+        "D-ALN-002"
       ],
-      "fit": "exact_combinator"
+      "fit": "partial_facet",
+      "lean_anchors": [
+        "Dao.Alignment.Theory.MisspecifiedInquiry.consensusNecessary"
+      ]
     },
     {
       "form": "察省",
@@ -813,37 +853,42 @@
         "D-CORE-002",
         "D-CORE-018"
       ],
-      "fit": "exact_combinator"
+      "fit": "exact_combinator",
+      "coined": true
     },
     {
       "form": "论辩",
-      "kind": "ordered_ab_ne_ba",
+      "kind": "idiom_pair",
       "parts": [
         "论@lùn@H4",
         "辩@biàn@H4"
       ],
-      "meaning": "先立形式论断推演结构，再以反例交互辩难检视脆弱点。",
+      "meaning": "立论与诘难。只对得上诘难的一面：在列得尽的例子里，要么举出一对看着一样而答案相反的，要么给出一个总能答对的读法。没有讲两人相争。与「辩论」大意相同，字序不说明先后。",
       "contrast_with": "辩论",
       "dynamic_ids": [
-        "D-CORE-057",
-        "D-CORE-058"
+        "D-CORE-062"
       ],
-      "fit": "structural_analogy"
+      "fit": "partial_facet",
+      "lean_anchors": [
+        "Dao.Core.Kernel.FiniteReading.solve"
+      ]
     },
     {
       "form": "辩论",
-      "kind": "ordered_ab_ne_ba",
+      "kind": "idiom_pair",
       "parts": [
         "辩@biàn@H4",
         "论@lùn@H4"
       ],
-      "meaning": "先由反例分裂挑出分歧，再回溯论证前提与适用范围。",
+      "meaning": "见「论辩」。两字对调，大意不变，字序不说明先后。",
       "contrast_with": "论辩",
       "dynamic_ids": [
-        "D-CORE-057",
-        "D-XMOD-008"
+        "D-CORE-062"
       ],
-      "fit": "partial_facet"
+      "fit": "partial_facet",
+      "lean_anchors": [
+        "Dao.Core.Kernel.FiniteReading.solve"
+      ]
     },
     {
       "form": "盈亏",
@@ -866,12 +911,15 @@
         "增@zēng@H4",
         "减@jiǎn@H4"
       ],
-      "meaning": "刻画单步转移之正负增量方向。",
+      "meaning": "添上，去掉。这里减到零为止，不出负数。先增后减同样多，必回原数。先减后增，原来够减就回得来。来回不对称，是因为减到零就停。",
       "dynamic_ids": [
-        "D-CORE-026",
-        "D-ANAL-023"
+        "D-CORE-088"
       ],
-      "fit": "partial_facet"
+      "fit": "partial_facet",
+      "lean_anchors": [
+        "Dao.Core.Number.NumberArithmetic.addSubCancel",
+        "Dao.Core.Number.NumberArithmetic.subAddCancelOfLe"
+      ]
     },
     {
       "form": "真假",
@@ -894,12 +942,14 @@
         "实@shí@H4",
         "虚@xū@H4"
       ],
-      "meaning": "实在见证支撑与未填实空缺/假设之对照维度。",
+      "meaning": "里面有，里面空。若只许往里添、只问空不空，两堆东西分不开，恰当同为空，或同为不空。",
       "dynamic_ids": [
-        "D-CORE-016",
-        "D-XMOD-008"
+        "D-CORE-084"
       ],
-      "fit": "partial_facet"
+      "fit": "partial_facet",
+      "lean_anchors": [
+        "Dao.Core.Number.NumberGenesis.addOnlyCollapsesToTwoStates"
+      ]
     },
     {
       "form": "表里",
@@ -936,12 +986,8 @@
         "正@zhèng@H4",
         "反@fǎn@H4"
       ],
-      "meaning": "正向断言/正反馈与反向反例/负反馈之对称轴。",
-      "dynamic_ids": [
-        "D-CORE-079",
-        "D-ALN-053"
-      ],
-      "fit": "partial_facet"
+      "meaning": "同一件事的两个朝向或两面。没有找到对应的定理。字里没有正反馈、负反馈的意思。",
+      "dynamic_ids": []
     },
     {
       "form": "顺逆",
@@ -950,12 +996,8 @@
         "顺@shùn@H4",
         "逆@nì@H4"
       ],
-      "meaning": "前向演化顺序与逆向反演/阻滞之方向维。",
-      "dynamic_ids": [
-        "D-CORE-069",
-        "D-CORE-070"
-      ],
-      "fit": "partial_facet"
+      "meaning": "随着去，迎着去。没有找到对应的定理。",
+      "dynamic_ids": []
     },
     {
       "form": "从违",
@@ -978,11 +1020,14 @@
         "阴@yīn@H1",
         "阳@yáng@H1"
       ],
-      "meaning": "先秦关系极性对偶（背明/向明，严禁回灌汉宋实体化五行叙事）。",
+      "meaning": "背光与向光，借来说相替的两面。有一个写定的例子：只耗不补，若干步内归零；一步耗一步补，存量一直不低于底线。例子不能证明阴阳就是这样。",
       "dynamic_ids": [
-        "D-CORE-079"
+        "D-CORE-034"
       ],
-      "fit": "structural_analogy"
+      "fit": "structural_analogy",
+      "lean_anchors": [
+        "Dao.Core.Extensions.CompoundDynamics.monopolarFlowExhaustsWhileConjugateCycles"
+      ]
     },
     {
       "form": "刚柔",
@@ -991,12 +1036,15 @@
         "刚@gāng@H4",
         "柔@róu@H4"
       ],
-      "meaning": "硬约束屏障与柔性缓冲余量之设计张力维。",
+      "meaning": "不肯改，肯改。在一个给定的模型里，两头各有吃亏的时候。处境变了、入不敷出，不肯改的必跌破底线，再也回不来。处境一直不变、收入够付，肯改的一方每步都落后，落后的正是为能改而累计多付的那份。",
       "dynamic_ids": [
-        "D-CORE-026",
-        "D-ALN-041"
+        "D-ALN-018"
       ],
-      "fit": "partial_facet"
+      "fit": "partial_facet",
+      "lean_anchors": [
+        "Dao.Alignment.Theory.GenerationalHandoff.rigidDogmaCollapsesAfterShift",
+        "Dao.Alignment.Theory.GenerationalHandoff.followableTaxLosesStationaryRace"
+      ]
     },
     {
       "form": "公私",
@@ -1047,12 +1095,8 @@
         "体@tǐ@H4",
         "用@yòng@H4"
       ],
-      "meaning": "系统本体构造与可观测运行功用之操作对偶（须区别魏晋宋明 S3 本体论）。",
-      "dynamic_ids": [
-        "D-CORE-052",
-        "D-CORE-054"
-      ],
-      "fit": "structural_analogy"
+      "meaning": "东西本身，和它派上的用处。没有找到讲体怎样见于用的定理。须与魏晋宋明的体用之学分开。",
+      "dynamic_ids": []
     },
     {
       "form": "生死",
@@ -1061,12 +1105,14 @@
         "生@shēng@H4",
         "死@sǐ@H4"
       ],
-      "meaning": "新生招募补充与不可逆终结死态之生命周期两极。",
+      "meaning": "活着，和不再活。两头不对等：一类东西若每种造法都要先用到这一类里的东西，别的东西变旧、损耗也变不出这一类，那么全没了就永远没有。说的是一类，不是一个个体。",
       "dynamic_ids": [
-        "D-CORE-028",
-        "D-CORE-065"
+        "D-CORE-032"
       ],
-      "fit": "partial_facet"
+      "fit": "partial_facet",
+      "lean_anchors": [
+        "Dao.Core.Structure.Upkeep.World.goneForGood"
+      ]
     },
     {
       "form": "动止",
@@ -1089,12 +1135,14 @@
         "轻@qīng@H4",
         "重@zhòng@H4"
       ],
-      "meaning": "权衡轻重与微重扰动之相对权重轴。",
+      "meaning": "同一个比较的两头。拿两样按份数的东西来比：样样比得出，比较能传递，两边同添一样结果不变，第二样越多越重，又有至少一份甲恰好抵几份乙。那么这个比较恰好就是各按一个分量加起来再比。只证到两样。",
       "dynamic_ids": [
-        "D-ANAL-015",
-        "D-LRN-001"
+        "D-CORE-085"
       ],
-      "fit": "partial_facet"
+      "fit": "partial_facet",
+      "lean_anchors": [
+        "Dao.Core.Number.ScaleObstructions.calibratedTradeLinearIff"
+      ]
     },
     {
       "form": "五缝",
@@ -1108,7 +1156,8 @@
         "D-ALN-044",
         "D-XMOD-010"
       ],
-      "fit": "exact_combinator"
+      "fit": "exact_combinator",
+      "coined": true
     },
     {
       "form": "泵钟",
@@ -1122,7 +1171,8 @@
         "D-ALN-046",
         "D-ALN-047"
       ],
-      "fit": "exact_combinator"
+      "fit": "exact_combinator",
+      "coined": true
     },
     {
       "form": "距缩",
@@ -1136,7 +1186,8 @@
         "D-XMOD-005",
         "D-ANAL-015"
       ],
-      "fit": "exact_combinator"
+      "fit": "exact_combinator",
+      "coined": true
     },
     {
       "form": "权均",
@@ -1150,7 +1201,8 @@
         "D-XMOD-007",
         "D-ALN-042"
       ],
-      "fit": "exact_combinator"
+      "fit": "exact_combinator",
+      "coined": true
     },
     {
       "form": "早收",
@@ -1164,7 +1216,8 @@
         "D-CORE-028",
         "D-CORE-029"
       ],
-      "fit": "exact_combinator"
+      "fit": "partial_facet",
+      "coined": true
     },
     {
       "form": "识辨",
@@ -1178,7 +1231,8 @@
         "D-CORE-016",
         "D-CORE-017"
       ],
-      "fit": "exact_combinator"
+      "fit": "partial_facet",
+      "coined": true
     },
     {
       "form": "载录",
@@ -1192,7 +1246,7 @@
         "D-ALN-018",
         "D-CORE-016"
       ],
-      "fit": "exact_combinator"
+      "fit": "partial_facet"
     },
     {
       "form": "自指",
@@ -1206,7 +1260,7 @@
         "D-CORE-055",
         "D-CORE-056"
       ],
-      "fit": "exact_combinator"
+      "fit": "partial_facet"
     },
     {
       "form": "续约",
@@ -1219,7 +1273,8 @@
       "meaning": "按所有有限动作序列之未来同答归并出的最小忠实摘要（Continuation equivalence）。",
       "dynamic_ids": [
         "D-CORE-002"
-      ]
+      ],
+      "coined": true
     },
     {
       "form": "时限",
@@ -1232,7 +1287,8 @@
       "meaning": "以时刻为索引的单调上界包络守卫（TimeEnvelope）。",
       "dynamic_ids": [
         "D-CORE-003"
-      ]
+      ],
+      "coined": true
     },
     {
       "form": "顺同",
@@ -1245,7 +1301,8 @@
       "meaning": "无公理非确定串行同步与前缀守卫（NondetSerialSync）。",
       "dynamic_ids": [
         "D-CORE-005"
-      ]
+      ],
+      "coined": true
     },
     {
       "form": "探叉",
@@ -1258,7 +1315,8 @@
       "meaning": "有界深度自适应对话分支探测与交接迁移（AdaptiveSerialSync）。",
       "dynamic_ids": [
         "D-CORE-006"
-      ]
+      ],
+      "coined": true
     },
     {
       "form": "切变",
@@ -1271,7 +1329,8 @@
       "meaning": "无常演化下切面语言迁移与非对易扰动切（ImpermanentBecoming）。",
       "dynamic_ids": [
         "D-CORE-007"
-      ]
+      ],
+      "coined": true
     },
     {
       "form": "耦耗",
@@ -1284,7 +1343,8 @@
       "meaning": "宿主与子系统耦合失衡、去耦增生反噬宿主存续。",
       "dynamic_ids": [
         "D-CORE-008"
-      ]
+      ],
+      "coined": true
     },
     {
       "form": "禁商",
@@ -1297,7 +1357,8 @@
       "meaning": "有限前瞻与不可压缩混淆墙禁止有损商塌缩（AdaptiveHorizons）。",
       "dynamic_ids": [
         "D-CORE-012"
-      ]
+      ],
+      "coined": true
     },
     {
       "form": "局合",
@@ -1310,7 +1371,8 @@
       "meaning": "局部组合性与对称轨道塌缩以破指数搜索壁。",
       "dynamic_ids": [
         "D-CORE-013"
-      ]
+      ],
+      "coined": true
     },
     {
       "form": "写切",
@@ -1323,7 +1385,8 @@
       "meaning": "静态写图可达性与最小气隙切面闭合界。",
       "dynamic_ids": [
         "D-CORE-015"
-      ]
+      ],
+      "coined": true
     },
     {
       "form": "共览",
@@ -1336,7 +1399,8 @@
       "meaning": "双异码记录之共读歧义、独立配对与共享事实（CommonReading）。",
       "dynamic_ids": [
         "D-CORE-017"
-      ]
+      ],
+      "coined": true
     },
     {
       "form": "连核",
@@ -1350,7 +1414,8 @@
       "dynamic_ids": [
         "D-CORE-018",
         "D-CORE-083"
-      ]
+      ],
+      "coined": true
     },
     {
       "form": "单变",
@@ -1363,7 +1428,8 @@
       "meaning": "积域局部依赖与单点变更灵敏度充要判据（LocalDependence）。",
       "dynamic_ids": [
         "D-CORE-019"
-      ]
+      ],
+      "coined": true
     },
     {
       "form": "写隔",
@@ -1376,7 +1442,8 @@
       "meaning": "手术式干预写隔离与无外生根保障（SurgicalIntervention）。",
       "dynamic_ids": [
         "D-CORE-020"
-      ]
+      ],
+      "coined": true
     },
     {
       "form": "焦聚",
@@ -1389,7 +1456,8 @@
       "meaning": "注意切片聚焦纤维、单调交与压缩聚焦（AttentionAndCompression）。",
       "dynamic_ids": [
         "D-CORE-022"
-      ]
+      ],
+      "coined": true
     },
     {
       "form": "局补",
@@ -1402,7 +1470,8 @@
       "meaning": "局部种子再生与单点删除修复之精确支集判据（LocalRegeneration）。",
       "dynamic_ids": [
         "D-CORE-032"
-      ]
+      ],
+      "coined": true
     },
     {
       "form": "探息",
@@ -1415,7 +1484,8 @@
       "meaning": "反相间隔脉冲激发之可重复探针读取周期（ProbeCycle）。",
       "dynamic_ids": [
         "D-CORE-033"
-      ]
+      ],
+      "coined": true
     },
     {
       "form": "群解",
@@ -1428,7 +1498,8 @@
       "meaning": "构造性群律、商因子分解与值纤维分层见证（GroupFactorization）。",
       "dynamic_ids": [
         "D-CORE-039"
-      ]
+      ],
+      "coined": true
     },
     {
       "form": "单核",
@@ -1441,7 +1512,8 @@
       "meaning": "最小单元三元组（过程、窗口、守卫）与子核刻画（Unit）。",
       "dynamic_ids": [
         "D-CORE-041"
-      ]
+      ],
+      "coined": true
     },
     {
       "form": "活枢",
@@ -1454,7 +1526,8 @@
       "meaning": "活单元体活性与站间池化转移守恒律（LivingUnit）。",
       "dynamic_ids": [
         "D-CORE-042"
-      ]
+      ],
+      "coined": true
     },
     {
       "form": "失枢",
@@ -1467,7 +1540,8 @@
       "meaning": "可失子核单元与盲隙池泄露（整体核查不可见）。",
       "dynamic_ids": [
         "D-CORE-043"
-      ]
+      ],
+      "coined": true
     },
     {
       "form": "度枢",
@@ -1480,7 +1554,8 @@
       "meaning": "跨尺度单元与模块化写隔离提升（ScaleUnit）。",
       "dynamic_ids": [
         "D-CORE-045"
-      ]
+      ],
+      "coined": true
     },
     {
       "form": "互迁",
@@ -1493,7 +1568,8 @@
       "meaning": "跨模型逆向模拟安全拉回与前向迁移（CrossModelTransfer）。",
       "dynamic_ids": [
         "D-CORE-047"
-      ]
+      ],
+      "coined": true
     },
     {
       "form": "迁度",
@@ -1506,7 +1582,8 @@
       "meaning": "跨模型时序资源包络与策略可达性分离（CrossModelResourceControl）。",
       "dynamic_ids": [
         "D-CORE-048"
-      ]
+      ],
+      "coined": true
     },
     {
       "form": "互镜",
@@ -1519,7 +1596,8 @@
       "meaning": "主体间场域镜像、破强齐盲视与共镜修复（IntersubjectiveField）。",
       "dynamic_ids": [
         "D-CORE-049"
-      ]
+      ],
+      "coined": true
     },
     {
       "form": "谐界",
@@ -1532,7 +1610,8 @@
       "meaning": "开放延拓链与有限共识永不证永恒之界限。",
       "dynamic_ids": [
         "D-CORE-050"
-      ]
+      ],
+      "coined": true
     },
     {
       "form": "数底",
@@ -1545,7 +1624,8 @@
       "meaning": "零公理初等算术基础与残差堆叠直通下界（Arithmetic）。",
       "dynamic_ids": [
         "D-CORE-051"
-      ]
+      ],
+      "coined": true
     },
     {
       "form": "限移",
@@ -1558,7 +1638,8 @@
       "meaning": "S1 层级移位保阶、略守卫传输与认识夹紧分裂（SituationOperator）。",
       "dynamic_ids": [
         "D-CORE-057"
-      ]
+      ],
+      "coined": true
     },
     {
       "form": "闭限",
@@ -1571,7 +1652,8 @@
       "meaning": "等价类纤维闭合谓词永不可蕴含被遮蔽细差。",
       "dynamic_ids": [
         "D-CORE-060"
-      ]
+      ],
+      "coined": true
     },
     {
       "form": "迹界",
@@ -1584,7 +1666,8 @@
       "meaning": "步归纳局部不变式搬运至可达迹窗口（Unfolding）。",
       "dynamic_ids": [
         "D-CORE-070"
-      ]
+      ],
+      "coined": true
     },
     {
       "form": "交齐",
@@ -1597,7 +1680,8 @@
       "meaning": "置换不变交换幺半群总量与线性支集交换律（Composition）。",
       "dynamic_ids": [
         "D-CORE-071"
-      ]
+      ],
+      "coined": true
     },
     {
       "form": "全商闭",
@@ -1611,7 +1695,8 @@
       "meaning": "全局动作商与被动观测闭合之分离：函数纤维推不出手术商。",
       "dynamic_ids": [
         "D-CORE-073"
-      ]
+      ],
+      "coined": true
     },
     {
       "form": "衡限",
@@ -1624,7 +1709,8 @@
       "meaning": "有限仿射与几何级数包络传播上界（AffineEnvelope）。",
       "dynamic_ids": [
         "D-ANAL-001"
-      ]
+      ],
+      "coined": true
     },
     {
       "form": "积逸",
@@ -1637,7 +1723,8 @@
       "meaning": "几何一致增量逃逸发散定理（GeometricIncrement）。",
       "dynamic_ids": [
         "D-ANAL-002"
-      ]
+      ],
+      "coined": true
     },
     {
       "form": "骤振逸",
@@ -1651,7 +1738,8 @@
       "meaning": "过冲失稳与步长增益过大引发之范数球逃逸（OvershootEscape）。",
       "dynamic_ids": [
         "D-ANAL-003"
-      ]
+      ],
+      "coined": true
     },
     {
       "form": "商重差",
@@ -1665,7 +1753,8 @@
       "meaning": "多步商展开沿关系泛函之全变差误差传播（QuotientRollout）。",
       "dynamic_ids": [
         "D-ANAL-005"
-      ]
+      ],
+      "coined": true
     },
     {
       "form": "施商",
@@ -1678,7 +1767,8 @@
       "meaning": "零狄拉克误差与半全变差阈值之手术式商等价判据（SurgicalQuotient）。",
       "dynamic_ids": [
         "D-ANAL-006"
-      ]
+      ],
+      "coined": true
     },
     {
       "form": "顺商重",
@@ -1692,7 +1782,8 @@
       "meaning": "自适应动作序列上定量提升全变差商展开界。",
       "dynamic_ids": [
         "D-ANAL-007"
-      ]
+      ],
+      "coined": true
     },
     {
       "form": "噪混",
@@ -1705,7 +1796,8 @@
       "meaning": "布莱克威尔实验信息支配与加噪混淆等价（Blackwell）。",
       "dynamic_ids": [
         "D-ANAL-009"
-      ]
+      ],
+      "coined": true
     },
     {
       "form": "偏界",
@@ -1718,7 +1810,8 @@
       "meaning": "观测索引动作价值评分、最优选择与后悔界（ActionValue）。",
       "dynamic_ids": [
         "D-ANAL-010"
-      ]
+      ],
+      "coined": true
     },
     {
       "form": "忆探",
@@ -1731,7 +1824,8 @@
       "meaning": "含历史记忆通道上的固定探针调度与迁移（ProbeControl）。",
       "dynamic_ids": [
         "D-ANAL-011"
-      ]
+      ],
+      "coined": true
     },
     {
       "form": "资览",
@@ -1744,7 +1838,8 @@
       "meaning": "序贯猜估与独立付费读取之精确读取优势预算（ReadBudget）。",
       "dynamic_ids": [
         "D-ANAL-012"
-      ]
+      ],
+      "coined": true
     },
     {
       "form": "散局",
@@ -1757,7 +1852,8 @@
       "meaning": "交换子外泄耗散导致纤维分裂与局证缺失（CommutantDrain）。",
       "dynamic_ids": [
         "D-ANAL-013"
-      ]
+      ],
+      "coined": true
     },
     {
       "form": "递测",
@@ -1770,7 +1866,8 @@
       "meaning": "构造性综合中的序贯期望测试与公观转移系统（Synthesis）。",
       "dynamic_ids": [
         "D-ANAL-018"
-      ]
+      ],
+      "coined": true
     },
     {
       "form": "率同",
@@ -1783,7 +1880,8 @@
       "meaning": "随机对等信道与马尔可夫核概率自适应同步（ProbAdaptiveSync）。",
       "dynamic_ids": [
         "D-ANAL-019"
-      ]
+      ],
+      "coined": true
     },
     {
       "form": "中限",
@@ -1796,7 +1894,8 @@
       "meaning": "非负上鞅与随时有效 Ville 停时财富不等式。",
       "dynamic_ids": [
         "D-ANAL-027"
-      ]
+      ],
+      "coined": true
     },
     {
       "form": "探链",
@@ -1809,7 +1908,8 @@
       "meaning": "Wald–Chernoff 序贯检出下界与自适应 KL 链式法则。",
       "dynamic_ids": [
         "D-ANAL-028"
-      ]
+      ],
+      "coined": true
     },
     {
       "form": "缓急限",
@@ -1823,7 +1923,8 @@
       "meaning": "离散 Grönwall 锋利包络、双时间尺度解耦与热力学下限。",
       "dynamic_ids": [
         "D-ANAL-034"
-      ]
+      ],
+      "coined": true
     },
     {
       "form": "约升",
@@ -1836,7 +1937,8 @@
       "meaning": "ε-近似马尔可夫商及漂移折算 Ville 随时有效性恢复。",
       "dynamic_ids": [
         "D-ANAL-035"
-      ]
+      ],
+      "coined": true
     },
     {
       "form": "因览",
@@ -1849,7 +1951,8 @@
       "meaning": "因果读出双模拟刻画与零差距纤维等价（CausalReadout）。",
       "dynamic_ids": [
         "D-LRN-002"
-      ]
+      ],
+      "coined": true
     },
     {
       "form": "平分",
@@ -1862,7 +1965,8 @@
       "meaning": "四次平坦度族 Hessian 迹匹配与预测纤维等价（QuarticFlatness）。",
       "dynamic_ids": [
         "D-LRN-006"
-      ]
+      ],
+      "coined": true
     },
     {
       "form": "焦忆",
@@ -1875,7 +1979,8 @@
       "meaning": "零公理注意力上下文交叉态与历史可达关系发生（RelationalGenesis）。",
       "dynamic_ids": [
         "D-LRN-007"
-      ]
+      ],
+      "coined": true
     },
     {
       "form": "脉通",
@@ -1888,7 +1993,8 @@
       "meaning": "残差总线保通与纯链耗散之对照及协同干预。",
       "dynamic_ids": [
         "D-LRN-008"
-      ]
+      ],
+      "coined": true
     },
     {
       "form": "旋衡",
@@ -1901,7 +2007,8 @@
       "meaning": "Pre-RMSNorm 球面旋不变性与非齐次破尺度壁（ResidualAndNorm）。",
       "dynamic_ids": [
         "D-LRN-009"
-      ]
+      ],
+      "coined": true
     },
     {
       "form": "览余",
@@ -1914,7 +2021,8 @@
       "meaning": "手术式读出裕度界保障写隔离与商保持（SurgicalReadout）。",
       "dynamic_ids": [
         "D-LRN-011"
-      ]
+      ],
+      "coined": true
     },
     {
       "form": "极值",
@@ -1927,7 +2035,8 @@
       "meaning": "LCP 线性互补、锥投影与 NNLS 最小二乘在 SPD 下等价。",
       "dynamic_ids": [
         "D-LRN-015"
-      ]
+      ],
+      "coined": true
     },
     {
       "form": "多萎忘",
@@ -1941,7 +2050,8 @@
       "meaning": "跨模态硬化逃逸壁、被抑模态熄灭与双侧 Bregman 界。",
       "dynamic_ids": [
         "D-LRN-017"
-      ]
+      ],
+      "coined": true
     },
     {
       "form": "密疏界",
@@ -1955,7 +2065,8 @@
       "meaning": "相干字典干涉 Welch/Bessel 界与非光滑 ReLU 折点壁。",
       "dynamic_ids": [
         "D-LRN-018"
-      ]
+      ],
+      "coined": true
     },
     {
       "form": "悟商",
@@ -1968,7 +2079,8 @@
       "meaning": "三相商重构、符号相消顿悟与分布外平坦度纤维分裂。",
       "dynamic_ids": [
         "D-LRN-020"
-      ]
+      ],
+      "coined": true
     },
     {
       "form": "奇偶梯",
@@ -1981,7 +2093,8 @@
       "meaning": "k-XOR 奇偶任务零线性梯度壁与有限前缀不可证。",
       "dynamic_ids": [
         "D-LRN-021"
-      ]
+      ],
+      "coined": true
     },
     {
       "form": "辨移",
@@ -1994,7 +2107,8 @@
       "meaning": "区别发生：粗塌缩 vs 及时探针提升及新迁移下残差失效。",
       "dynamic_ids": [
         "D-ALN-002"
-      ]
+      ],
+      "coined": true
     },
     {
       "form": "内锁",
@@ -2007,7 +2121,8 @@
       "meaning": "重复试错中之不可逆内生锁定与可逆永不锁对照。",
       "dynamic_ids": [
         "D-ALN-005"
-      ]
+      ],
+      "coined": true
     },
     {
       "form": "早截",
@@ -2020,7 +2135,8 @@
       "meaning": "储备与修复底线上的最优安全早停及勘查鲁棒代价。",
       "dynamic_ids": [
         "D-ALN-010"
-      ]
+      ],
+      "coined": true
     },
     {
       "form": "生界",
@@ -2033,7 +2149,8 @@
       "meaning": "上游截断、持续相容权利单调性与气隙切刻画（ShengshengBoundary）。",
       "dynamic_ids": [
         "D-ALN-011"
-      ]
+      ],
+      "coined": true
     },
     {
       "form": "漏饲",
@@ -2046,7 +2163,8 @@
       "meaning": "双通道适配器侵蚀证伪及时纠偏（ShengshengBoundary）。",
       "dynamic_ids": [
         "D-ALN-012"
-      ]
+      ],
+      "coined": true
     },
     {
       "form": "非权镜",
@@ -2061,7 +2179,8 @@
       "dynamic_ids": [
         "D-ALN-013",
         "D-ALN-043"
-      ]
+      ],
+      "coined": true
     },
     {
       "form": "群续",
@@ -2074,7 +2193,8 @@
       "meaning": "多主体去中心化存续与静态初始矩形之分离。",
       "dynamic_ids": [
         "D-ALN-017"
-      ]
+      ],
+      "coined": true
     },
     {
       "form": "全录察",
@@ -2088,7 +2208,8 @@
       "meaning": "门控运行时安全性等价与非确定单后继审计缺口。",
       "dynamic_ids": [
         "D-ALN-019"
-      ]
+      ],
+      "coined": true
     },
     {
       "form": "治裁",
@@ -2101,7 +2222,8 @@
       "meaning": "治理规约与可执行单步转移等价（GovExec.govStepExecIff）。",
       "dynamic_ids": [
         "D-ALN-023"
-      ]
+      ],
+      "coined": true
     },
     {
       "form": "裁核",
@@ -2114,7 +2236,8 @@
       "meaning": "零公理位图裁决核判定切守卫、条款与提案。",
       "dynamic_ids": [
         "D-ALN-026"
-      ]
+      ],
+      "coined": true
     },
     {
       "form": "机警",
@@ -2127,7 +2250,8 @@
       "meaning": "机制桥单通道读出、潜门反冲与前缀非证。",
       "dynamic_ids": [
         "D-ALN-035"
-      ]
+      ],
+      "coined": true
     },
     {
       "form": "异验",
@@ -2140,7 +2264,8 @@
       "meaning": "冻结 TR2 臂运行上的有限日志前缀分裂实例化。",
       "dynamic_ids": [
         "D-ALN-036"
-      ]
+      ],
+      "coined": true
     },
     {
       "form": "害异",
@@ -2153,7 +2278,8 @@
       "meaning": "实害行样本上的及时观测分裂桥实例化。",
       "dynamic_ids": [
         "D-ALN-037"
-      ]
+      ],
+      "coined": true
     },
     {
       "form": "妄异",
@@ -2166,7 +2292,8 @@
       "meaning": "开源提交前缀分裂桥实例化（注：受 DE-30 隔离）。",
       "dynamic_ids": [
         "D-ALN-038"
-      ]
+      ],
+      "coined": true
     },
     {
       "form": "槽攻",
@@ -2179,7 +2306,8 @@
       "meaning": "浅层上下文槽拒答复苏与潜瓶颈共享劫持。",
       "dynamic_ids": [
         "D-ALN-039"
-      ]
+      ],
+      "coined": true
     },
     {
       "form": "秩背",
@@ -2192,7 +2320,8 @@
       "meaning": "Rank-1 LoRA 双线性扰动、潜门反冲与纠缠手术权衡。",
       "dynamic_ids": [
         "D-ALN-040"
-      ]
+      ],
+      "coined": true
     },
     {
       "form": "排禁",
@@ -2205,7 +2334,8 @@
       "meaning": "非标量屏障否决抗衡非凸 RLHF 标量代理淹没。",
       "dynamic_ids": [
         "D-ALN-041"
-      ]
+      ],
+      "coined": true
     },
     {
       "form": "限期",
@@ -2218,7 +2348,8 @@
       "meaning": "防内部泵钟与非人行动调用预算守恒上界。",
       "dynamic_ids": [
         "D-ALN-046"
-      ]
+      ],
+      "coined": true
     },
     {
       "form": "单成",
@@ -2231,7 +2362,8 @@
       "meaning": "单元形成生命周期：四 rival 机制反事实壁与安全一阶标量桥。",
       "dynamic_ids": [
         "D-ALN-054"
-      ]
+      ],
+      "coined": true
     },
     {
       "form": "验界",
@@ -2244,7 +2376,8 @@
       "meaning": "验 ⊭ 有限日志总界母律：跨核与实证的前缀分裂不可证。",
       "dynamic_ids": [
         "D-XMOD-008"
-      ]
+      ],
+      "coined": true
     },
     {
       "form": "律界",
@@ -2257,7 +2390,8 @@
       "meaning": "独 ⊭ 律义独立总界母律：动力学不蕴涵规范取舍。",
       "dynamic_ids": [
         "D-XMOD-009"
-      ]
+      ],
+      "coined": true
     },
     {
       "form": "理生数",
@@ -2271,7 +2405,8 @@
       "meaning": "从理生数、尺度阻障与受守卫单位形成跨层母律。",
       "dynamic_ids": [
         "D-XMOD-011"
-      ]
+      ],
+      "coined": true
     },
     {
       "form": "进步",
@@ -2360,7 +2495,7 @@
     },
     {
       "form": "共生",
-      "kind": "ordered_ab_ne_ba",
+      "kind": "idiom_pair",
       "parts": [
         "共@gòng@H1",
         "生@shēng@H1"
@@ -2372,8 +2507,7 @@
       "fit": "partial_facet",
       "lean_anchors": [
         "Dao.Core.Structure.MutualMaking.eachMakesTheOther"
-      ],
-      "contrast_with": "生共"
+      ]
     },
     {
       "form": "创造",
@@ -2403,25 +2537,23 @@
     },
     {
       "form": "几何",
-      "kind": "ordered_ab_ne_ba",
+      "kind": "idiom_pair",
       "parts": [
         "几@jǐ@H1",
         "何@hé@H1"
       ],
       "meaning": "本是「多少」，后来译作 geometry。没找到对应的定理。库里的距离见「距离」。",
-      "dynamic_ids": [],
-      "contrast_with": "何几"
+      "dynamic_ids": []
     },
     {
       "form": "图形",
-      "kind": "ordered_ab_ne_ba",
+      "kind": "idiom_pair",
       "parts": [
         "图@tú@H1",
         "形@xíng@H1"
       ],
       "meaning": "画下来的轮廓。没找到对应的定理。",
-      "dynamic_ids": [],
-      "contrast_with": "形图"
+      "dynamic_ids": []
     },
     {
       "form": "形象",
@@ -2494,59 +2626,49 @@
     },
     {
       "form": "标位",
-      "kind": "ordered_ab_ne_ba",
+      "kind": "idiom_pair",
       "parts": [
         "标@biāo@H1",
         "位@wèi@H1"
       ],
       "meaning": "把所在的位置标出来。没找到对应的定理。",
-      "dynamic_ids": [],
-      "contrast_with": "位标"
+      "dynamic_ids": []
     },
     {
       "form": "失序",
-      "kind": "ordered_ab_ne_ba",
+      "kind": "idiom_pair",
       "parts": [
         "失@shī@H1",
         "序@xù@H4"
       ],
-      "meaning": "甲在这种处境行、那种处境不行，乙正相反，就排不出一个处处可靠的总名次。说的是排不成，不是乱了。",
-      "dynamic_ids": [
-        "D-CORE-035"
-      ],
-      "fit": "partial_facet",
-      "lean_anchors": [
-        "Dao.Core.Structure.OrderAndCycles.totalRefutesCrossedRelations"
-      ],
-      "contrast_with": "序失"
+      "meaning": "原来有次序，后来乱了。没有找到对应的定理。OrderAndCycles.totalRefutesCrossedRelations 说的是有些比较从来排不成一条次序，那不是失序。",
+      "dynamic_ids": []
     },
     {
       "form": "思绪",
-      "kind": "ordered_ab_ne_ba",
+      "kind": "idiom_pair",
       "parts": [
         "思@sī@H1",
         "绪@xù@H1"
       ],
       "meaning": "想到的那个头，还没理清。没找到对应的定理。",
-      "dynamic_ids": [],
-      "contrast_with": "绪思"
+      "dynamic_ids": []
     },
     {
       "form": "相似",
-      "kind": "ordered_ab_ne_ba",
+      "kind": "idiom_pair",
       "parts": [
         "相@xiāng@H1",
         "似@sì@H1"
       ],
-      "meaning": "两句话算一样，恰当放进任何更长的话里都能互换。这比平常的「相似」严得多。",
+      "meaning": "彼此像，不必全同。例子里相差不过一就算近，相等也算：零近一，一近二，零却不近二，所以「近」不保证能一路传下去。同一个例子里，两边读数会各自抖动一格，要求全等总办不到，容许差一就办得到。",
       "dynamic_ids": [
-        "D-CORE-002"
+        "D-CORE-005"
       ],
       "fit": "partial_facet",
       "lean_anchors": [
-        "Dao.Core.Kernel.Expression.alikeIffReplaceable"
-      ],
-      "contrast_with": "似相"
+        "Dao.Core.Communication.NondetSerialSync.toleranceSyncWithoutExactResetWitness"
+      ]
     },
     {
       "form": "思维",
@@ -2581,7 +2703,7 @@
         "思@sī@H1",
         "索@suǒ@H1"
       ],
-      "meaning": "不安稳就换下一个办法，安稳就留下。单子里要有一个能一步安顿下来的，途中每次试都活得过去，那么不安稳的次数有上限。",
+      "meaning": "不安稳就换下一个办法，安稳就留下。单子里要有一个能一步安顿下来的，途中每次试都活得过去，那么不安稳的次数有上限。这是真去试，不是在心里找。",
       "dynamic_ids": [
         "D-CORE-018"
       ],
@@ -2612,7 +2734,7 @@
     },
     {
       "form": "历史",
-      "kind": "ordered_ab_ne_ba",
+      "kind": "idiom_pair",
       "parts": [
         "历@lì@H1",
         "史@shǐ@H1"
@@ -2624,8 +2746,7 @@
       "fit": "partial_facet",
       "lean_anchors": [
         "Dao.Core.Kernel.BeliefFilter.historyLosslessIff"
-      ],
-      "contrast_with": "史历"
+      ]
     },
     {
       "form": "沿延",
@@ -2660,13 +2781,13 @@
         "养@yǎng@H1",
         "育@yù@H1"
       ],
-      "meaning": "一种部件能时时都在，恰当有一组活动能自己续上自己，又造得出它，还至少撑得过一轮。",
+      "meaning": "供着养大。只对得上「养」的一面：靠外面供给才续得上的，供给一断，只撑到现有最久的那个用完。供到什么时候可以撒手，没有找到定理。",
       "dynamic_ids": [
         "D-CORE-032"
       ],
       "fit": "partial_facet",
       "lean_anchors": [
-        "Dao.Core.Structure.Renewal.keepsOnIff"
+        "Dao.Core.Structure.Rebuilding.supplyHorizon"
       ]
     },
     {
@@ -2676,8 +2797,14 @@
         "教@jiào@H1",
         "导@dǎo@H1"
       ],
-      "meaning": "示范并带路。示范保证得了什么见「教」，带路没有对应。",
-      "dynamic_ids": []
+      "meaning": "示范并带路。示范保证得了什么见「教」。带路只对得上一面：外面一直有个记号分得出两种处境，那么两种都应付得了，恰当每一种单独都应付得了。教到什么地步可以撒手，没有找到定理。",
+      "dynamic_ids": [
+        "D-CORE-018"
+      ],
+      "fit": "partial_facet",
+      "lean_anchors": [
+        "Dao.Core.Communication.SignalOrigin.cueIff"
+      ]
     },
     {
       "form": "利益",
@@ -2733,14 +2860,13 @@
     },
     {
       "form": "长寿",
-      "kind": "ordered_ab_ne_ba",
+      "kind": "idiom_pair",
       "parts": [
         "长@cháng@H1",
         "寿@shòu@H1"
       ],
       "meaning": "活得久。能撑几轮是给定的数，见「寿」。要一直在，靠的是不断重造，见「持」。",
-      "dynamic_ids": [],
-      "contrast_with": "寿长"
+      "dynamic_ids": []
     },
     {
       "form": "美满",
@@ -2826,20 +2952,19 @@
     },
     {
       "form": "反馈",
-      "kind": "ordered_ab_ne_ba",
+      "kind": "idiom_pair",
       "parts": [
         "反@fǎn@H1",
         "馈@kuì@H4"
       ],
-      "meaning": "输出又回到输入。一圈的增益乘起来小于一，结果就有事先说得出的上界。",
+      "meaning": "两个量各受对方限制，又各有一个固定的余量；绕一圈的增益乘起来小于一，第一个量就有事先说得出的上界。结果送回来再改下一步，这层先后没有说，见「闭环」。",
       "dynamic_ids": [
         "D-CORE-079"
       ],
       "fit": "partial_facet",
       "lean_anchors": [
         "Dao.Core.Structure.CausalPoset.discreteSmallGainUniformBound"
-      ],
-      "contrast_with": "馈反"
+      ]
     },
     {
       "form": "意见",
