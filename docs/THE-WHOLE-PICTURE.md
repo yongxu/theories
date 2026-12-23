@@ -42,7 +42,7 @@ Lean checks every step of a proof, yet cannot tell when we quietly switched ques
 
 ## 3. What Was Honestly Defeated, Withdrawn, or Stopped
 
-The [experiment register](../empirical/TESTS.md) counts each test under one outcome (**<!-- auto:empirical_total -->294<!-- /auto:empirical_total -->** entries: <!-- auto:empirical_failed -->33<!-- /auto:empirical_failed --> failed, <!-- auto:empirical_mixed -->133<!-- /auto:empirical_mixed --> mixed, <!-- auto:empirical_passed -->47<!-- /auto:empirical_passed --> passed, plus refused/undecided/unrun/no-prediction items). Note: `256` of `293` entries have no named thesis (`43/47` Passed are standalone/unnamed suites), and same-commit `FREEZE-SPEC.json` files prove hash integrity rather than temporal pre-registration. A thesis can have different outcomes under different conditions. The following examples explain what changed our conclusions:
+The [experiment register](../empirical/TESTS.md) counts each test under one outcome (**<!-- auto:empirical_total -->295<!-- /auto:empirical_total -->** entries: <!-- auto:empirical_failed -->33<!-- /auto:empirical_failed --> failed, <!-- auto:empirical_mixed -->133<!-- /auto:empirical_mixed --> mixed, <!-- auto:empirical_passed -->47<!-- /auto:empirical_passed --> passed, plus refused/undecided/unrun/no-prediction items). Note: `256` of `293` entries have no named thesis (`43/47` Passed are standalone/unnamed suites), and same-commit `FREEZE-SPEC.json` files prove hash integrity rather than temporal pre-registration. A thesis can have different outcomes under different conditions. The following examples explain what changed our conclusions:
 
 | Item | Verdict & Exact Numbers | What It Taught Us / Disposition |
 |---|---|---|
