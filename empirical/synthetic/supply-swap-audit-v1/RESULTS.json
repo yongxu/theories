@@ -1,0 +1,252 @@
+{
+  "suite": "supply-swap-audit-v1",
+  "provenance": "author-built-synthetic",
+  "freeze_sha256": "1fdf7a2c02967b500b4a27a5fae2db696cba7b84b1e9a471a28148bcb7a7c2cb",
+  "part_a": {
+    "worlds_at_equal_size": 120,
+    "untied": {
+      "worlds": 65,
+      "mean_unseen_300": 0.982051282051282,
+      "interval_300": [
+        0.9547008547008545,
+        1.0
+      ],
+      "against_bar": "above",
+      "mean_unseen_300_weighted_by_hits": 0.982051282051282,
+      "interval_300_weighted_by_hits": [
+        0.9547008547008545,
+        1.0
+      ],
+      "mean_unseen_every_best_grouping": 1.0,
+      "interval_every_best_grouping": [
+        1.0,
+        1.0
+      ],
+      "mean_unseen_settled_only": 1.0,
+      "interval_settled_only": [
+        1.0,
+        1.0
+      ],
+      "worlds_settled_only": 65,
+      "four_readings": [
+        "above",
+        "above",
+        "above",
+        "above"
+      ],
+      "mean_unseen_6": 0.5092592592592592,
+      "gain_300_over_6": 0.4727920227920229,
+      "gain_interval": [
+        0.40227920227920233,
+        0.5390313390313393
+      ],
+      "search_effort_matters": true,
+      "imperfect_300": 2,
+      "imperfect_from_search": 2,
+      "mean_unseen_by_kind": {
+        "A": 1.0,
+        "B": 1.0,
+        "mixed": null,
+        "missed": 0.3968253968253968
+      },
+      "count_by_kind": {
+        "A": 47,
+        "B": 43,
+        "mixed": 0,
+        "missed": 7
+      },
+      "every_best_grouping_mean_by_kind": {
+        "A": 1.0,
+        "B": 1.0,
+        "mixed": null
+      },
+      "mixed_groupings_scored": 0,
+      "mixed_groupings_not_settled": 0,
+      "mixed_mean_settled_only": null,
+      "mean_lowest_grouping": 0.9803418803418803,
+      "mean_highest_grouping": 0.9846153846153847
+    },
+    "tied": {
+      "worlds": 55,
+      "mean_unseen_300": 0.6418743467219898,
+      "interval_300": [
+        0.58970198376259,
+        0.6934872170478232
+      ],
+      "against_bar": "below",
+      "mean_unseen_300_weighted_by_hits": 0.6904305038889974,
+      "interval_300_weighted_by_hits": [
+        0.6354990800472925,
+        0.7448951436158983
+      ],
+      "mean_unseen_every_best_grouping": 0.5103713576342076,
+      "interval_every_best_grouping": [
+        0.4728304205626338,
+        0.5451345751046113
+      ],
+      "mean_unseen_settled_only": 0.5259316393235293,
+      "interval_settled_only": [
+        0.4888388799603512,
+        0.5611312242896073
+      ],
+      "worlds_settled_only": 55,
+      "four_readings": [
+        "below",
+        "below",
+        "below",
+        "below"
+      ],
+      "mean_unseen_6": 0.43417508417508394,
+      "gain_300_over_6": 0.20769926254690554,
+      "gain_interval": [
+        0.12858525126201892,
+        0.28552505939627165
+      ],
+      "search_effort_matters": true,
+      "imperfect_300": 53,
+      "imperfect_from_search": 0,
+      "mean_unseen_by_kind": {
+        "A": 0.9439300411522633,
+        "B": 0.935763888888889,
+        "mixed": 0.386828703703704,
+        "missed": null
+      },
+      "count_by_kind": {
+        "A": 36,
+        "B": 32,
+        "mixed": 180,
+        "missed": 0
+      },
+      "every_best_grouping_mean_by_kind": {
+        "A": 0.9511784511784507,
+        "B": 0.939393939393939,
+        "mixed": 0.34108075065867177
+      },
+      "mixed_groupings_scored": 1001,
+      "mixed_groupings_not_settled": 187,
+      "mixed_mean_settled_only": 0.3469305418169051,
+      "mean_lowest_grouping": 0.41802749719416366,
+      "mean_highest_grouping": 0.9255331088664418
+    },
+    "reading": {
+      "key": "tie_breaker",
+      "say": "The gap was needed only as a tie-breaker, in worlds whose input leaves several equally good first groupings."
+    },
+    "share_tied": 0.4583333333333333,
+    "overall_mean_decides_nothing": 0.8261368533586898,
+    "search": {
+      "original": {
+        "worlds": 60,
+        "mean_share_of_restarts_at_floor": 0.7335555555555554,
+        "found_within_6": 60,
+        "found_within_60": 60,
+        "found_within_300": 60
+      },
+      "1.25": {
+        "worlds": 60,
+        "mean_share_of_restarts_at_floor": 0.1912777777777777,
+        "found_within_6": 44,
+        "found_within_60": 60,
+        "found_within_300": 60
+      },
+      "equal_first_60_worlds": {
+        "worlds": 60,
+        "mean_share_of_restarts_at_floor": 0.032,
+        "found_within_6": 10,
+        "found_within_60": 40,
+        "found_within_300": 60
+      },
+      "equal_untied": {
+        "worlds": 65,
+        "mean_share_of_restarts_at_floor": 0.021794871794871804,
+        "found_within_6": 7,
+        "found_within_60": 36,
+        "found_within_300": 63
+      },
+      "equal_tied": {
+        "worlds": 55,
+        "mean_share_of_restarts_at_floor": 0.04515151515151517,
+        "found_within_6": 15,
+        "found_within_60": 47,
+        "found_within_300": 55
+      }
+    },
+    "gap_made_search_easier": true,
+    "other_ratios_mean_unseen_300": {
+      "original": 0.976543209876543,
+      "1.25": 0.976543209876543
+    },
+    "fresh_worlds_archived_episode": 0.9759259259259259,
+    "fresh_worlds_ok": true,
+    "shuffled_control": 0.020370370370370372,
+    "void": false
+  },
+  "part_b": {
+    "worlds": 40,
+    "6": {
+      "louder_part": {
+        "worlds_following_both_ways": 23,
+        "verdict": "mixed",
+        "failures_by_kind": {
+          "search": 18,
+          "another grouping fits as well or better": 1
+        },
+        "largest_kinds": [
+          "search"
+        ],
+        "say": "Mixed. The worlds that did not follow are sorted below. Only the third kind says that sight favours something other than the louder part."
+      },
+      "equal_loudness": {
+        "counts": {
+          "settled": 36,
+          "search": 4,
+          "open": 0
+        },
+        "changes_between_b_and_c": 0,
+        "changes_involving_neither": 4,
+        "settled_labels": {
+          "b": 0,
+          "c": 0,
+          "neither": 36
+        },
+        "settled_on_the_cheaper_true_part": 0,
+        "first_symbol_not_a": 1,
+        "key": "settled_neither",
+        "say": "The dice change little, but in most worlds the second symbol follows neither part. No clean second split formed."
+      }
+    },
+    "300": {
+      "louder_part": {
+        "worlds_following_both_ways": 37,
+        "verdict": "follows",
+        "failures_by_kind": {
+          "another grouping fits as well or better": 2,
+          "search": 1
+        },
+        "largest_kinds": [
+          "another grouping fits as well or better"
+        ],
+        "say": "What the learner sees decides its second split, once one part stands out even by 1.25."
+      },
+      "equal_loudness": {
+        "counts": {
+          "settled": 35,
+          "search": 5,
+          "open": 0
+        },
+        "changes_between_b_and_c": 1,
+        "changes_involving_neither": 4,
+        "settled_labels": {
+          "b": 3,
+          "c": 4,
+          "neither": 28
+        },
+        "settled_on_the_cheaper_true_part": 7,
+        "first_symbol_not_a": 0,
+        "key": "settled_neither",
+        "say": "The dice change little, but in most worlds the second symbol follows neither part. No clean second split formed."
+      }
+    },
+    "decides": "the 300-restart entry; the 6-restart entry only shows WM3's own effort"
+  }
+}
