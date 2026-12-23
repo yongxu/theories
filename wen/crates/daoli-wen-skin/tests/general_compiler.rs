@@ -1911,6 +1911,9 @@ fn a_pattern_with_one_place_for_the_operator_is_accepted() {
     for (prop, body, spelled) in [
         // Between two words of the pattern there is no other way to divide.
         (false, "自 x ⊕ y 至 z 止步", "数加 (数加 x y) z"),
+        // After → the reading begins anew, so a pattern can stand there.
+        (true, "P → 若 Q 则 R", "P → (Q → R)"),
+        (true, "x = y → P → 若 Q 则 R", "x = y → P → (Q → R)"),
         // Arguments bind tightest, beside a pattern as beside an operator.
         (false, "倍 f x", "数乘 2 (f x)"),
         (true, "f x 不及 f y", "不逾 (f x) (f y)"),
@@ -1940,21 +1943,31 @@ fn a_word_that_is_also_a_pattern_is_refused_beside_an_operator() {
     for body in ["倍 y", "x ⊕ 倍 y", "~ 倍 y", "倍 y ⊕ x", "x ⊕ (x ⊕ 倍 y)"] {
         assert_eq!(doc(both, body).unwrap_err().code, "E-GEN-AMBIGUOUS", "`{body}`");
     }
+    // The pattern may hold operators, as its own words or in a blank, or begin where the
+    // blank of a longer one ends.
+    let holds = "句曰 「~ 〔a〕 ⊕ 〔b〕」 := 数乘 〔a〕 〔b〕。\n";
+    for body in ["~ x ⊕ y", "y ⊕ ~ x ⊕ y", "y ⊕ (y ⊕ ~ x ⊕ y)"] {
+        assert_eq!(doc(&format!("定读 ⊕ 左结合。\n{holds}"), body).unwrap_err().code, "E-GEN-AMBIGUOUS", "`{body}`");
+    }
+    let around = "定读 ⊕ 左结合。\n定义 起头|qt (n : 数) : 数 := n。\n定义 收尾|sw : 数 := 0。\n句曰 「起头 〔a〕 收尾」 := 数继 〔a〕。\n";
+    assert_eq!(doc(around, "x ⊕ 起头 y ⊕ 数继 收尾").unwrap_err().code, "E-GEN-AMBIGUOUS");
+    let longer = "句曰 「倍 〔a〕」 := 数乘 2 〔a〕。\n句曰 「〔a〕 ⊕ 倍 〔b〕」 := 数乘 〔a〕 〔b〕。\n";
+    let e = doc(longer, "x ⊕ 倍 y").unwrap_err();
+    assert_eq!(e.code, "E-GEN-AMBIGUOUS");
+    assert!(e.msg.contains("「x ⊕ (倍 y)」"), "{}", e.msg);
     let at_the_end = "定义 又半|half : 数 := 0。\n句曰 「〔a〕 又半」 := 数乘 3 〔a〕。\n";
     assert_eq!(doc(at_the_end, "数继 又半 ⊕ y").unwrap_err().code, "E-GEN-AMBIGUOUS");
 }
 
 #[test]
-fn a_long_chain_beside_a_pattern_is_refused_soon_and_for_the_right_reason() {
+fn a_long_chain_beside_a_pattern_is_refused_for_the_right_reason() {
     let chain = vec!["x"; 80].join(" ⊕ ");
-    let started = std::time::Instant::now();
     for (prop, body) in [
         (false, format!("倍 {chain}")),
         (false, format!("{chain} 又半")),
         (true, format!("{chain} 不及 {chain}")),
     ] {
-        let sess = beside(prop, &body).unwrap_err();
-        assert_eq!(sess.code, "E-GEN-AMBIGUOUS", "{}", sess.msg);
+        let e = beside(prop, &body).unwrap_err();
+        assert_eq!(e.code, "E-GEN-AMBIGUOUS", "{}", e.msg);
     }
-    println!("{:?}", started.elapsed());
 }

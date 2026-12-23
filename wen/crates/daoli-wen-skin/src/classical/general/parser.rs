@@ -2066,14 +2066,19 @@ impl<'a> Parser<'a> {
                 }
                 _ if depth > 0 => {}
                 GenTok::Forall | GenTok::Exists | GenTok::Lambda => break,
-                GenTok::Ident(w) if opens_form(w) && !self.is_pattern_word(w) => break,
-                GenTok::Arrow => found.push(j),
-                GenTok::Sym(s) | GenTok::Ident(s) if self.is_operator(s) => found.push(j),
+                GenTok::Ident(w) if opens_form(w) => break,
+                _ if self.is_sign(j) => found.push(j),
                 _ => {}
             }
             j += 1;
         }
         found
+    }
+
+    /// Is the token at `at` `→` or a declared operator?
+    fn is_sign(&self, at: usize) -> bool {
+        let tok = &self.toks[at].tok;
+        *tok == GenTok::Arrow || token_lit(tok).is_some_and(|word| self.is_operator(word))
     }
 
     /// Does `(x : A) →`, `{x : A} →` or the same with `↦` or `=>` start at `at`?
@@ -2097,30 +2102,30 @@ impl<'a> Parser<'a> {
     /// readings: `倍 x + y` is `倍 (x + y)` or `(倍 x) + y`. Refuse, and write out two.
     fn refuse_split_at_operator(&self, start: usize, end: usize, pattern: &str, blanks: &[Blank]) -> R<()> {
         // The sign nearest to the words of the pattern first: what is left there is short.
-        let (mut signs, mut later) = (Vec::new(), Vec::new());
+        // The words of the pattern can be signs too: 「〔a〕 + 倍 〔b〕」 is also `a + (倍 b)`.
+        let mut signs = Vec::new();
+        let mut from = start;
         for (_, s, e) in blanks {
-            if *s == start {
-                signs.extend(self.outer_signs(*s, *e).into_iter().rev());
-            } else {
-                later.extend(self.outer_signs(*s, *e));
-            }
+            signs.extend((from..*s).filter(|&j| self.is_sign(j)));
+            let inside = self.outer_signs(*s, *e);
+            if *s == start { signs.extend(inside.into_iter().rev()) } else { signs.extend(inside) }
+            from = *e;
         }
-        signs.append(&mut later);
+        signs.extend((from..end).filter(|&j| self.is_sign(j)));
         let mut too_deep = None;
         for at in signs {
             let word = token_lit(&self.toks[at].tok).unwrap_or_default();
-            let fits = if at == start {
-                self.notations.get_prefix(word).is_some()
+            // A prefix or postfix sign takes one item, so the rest must be one: a pattern.
+            let divided = if at == start {
+                self.notations.get_prefix(word).map_or(Ok(false), |_| self.has_pattern(at + 1, end))
             } else if at + 1 == end {
-                self.notations.get_postfix(word).is_some()
+                self.notations.get_postfix(word).map_or(Ok(false), |_| self.has_pattern(start, at))
+            } else if self.toks[at].tok == GenTok::Arrow || self.notations.has_infix(word) {
+                self.can_be_read(start, at).and_then(|left| Ok(left && self.can_be_read(at + 1, end)?))
             } else {
-                self.toks[at].tok == GenTok::Arrow || self.notations.has_infix(word)
+                Ok(false)
             };
-            if !fits {
-                continue;
-            }
-            let reads = |s: usize, e: usize| if s == e { Ok(true) } else { self.can_be_read(s, e) };
-            match reads(start, at).and_then(|left| Ok(left && reads(at + 1, end)?)) {
+            match divided {
                 Ok(true) => return Err(self.two_readings(start, end, pattern, blanks, at)),
                 Ok(false) => {}
                 Err(e) => too_deep = too_deep.or(Some(e)),
@@ -2159,28 +2164,46 @@ impl<'a> Parser<'a> {
         )
     }
 
-    /// `toks[start..end]` was read without patterns. If a part between two operators can
-    /// also be read by a pattern, there are two readings: where 倍 is a defined word as well,
-    /// `x + 倍 y` is `x + (倍 y)` by the word or by 「倍 〔a〕」.
+    /// `toks[start..end]` was read without patterns, except after its first `→`, where the
+    /// reading began anew. If a part of it can also be read by a pattern, there are two
+    /// readings: where 倍 is a defined word as well, `x + 倍 y` is `x + (倍 y)` by the word or
+    /// by 「倍 〔a〕」. The part may itself contain operators.
     fn refuse_pattern_as_operand(&self, start: usize, end: usize) -> R<()> {
-        let mut from = start;
-        for to in self.outer_signs(start, end).into_iter().chain([end]) {
-            let has_word = self.toks[from..to].iter().any(|t| token_lit(&t.tok).is_some_and(|w| self.is_pattern_word(w)));
-            if has_word {
-                if let Some((pattern, ..)) = self.match_all_mixfix(from, to)?.first() {
-                    return Err(ParseError::new(
-                        "E-GEN-AMBIGUOUS",
-                        self.base_offset + self.toks[from].start,
-                        format!(
-                            "规则 A1 拒收：「{}」既可按句式「{pattern}」解析，又可按已有的词解析，请换一个词",
-                            self.slice_text(from, to)
-                        ),
-                    ));
+        if !self.toks[start..end].iter().any(|t| token_lit(&t.tok).is_some_and(|w| self.is_pattern_word(w))) {
+            return Ok(());
+        }
+        let mut signs = self.outer_signs(start, end);
+        let first_arrow = signs.iter().position(|&at| self.toks[at].tok == GenTok::Arrow);
+        let stop = first_arrow.map_or(end, |n| signs[n]);
+        signs.truncate(first_arrow.unwrap_or(signs.len()));
+        // A part stands between two signs, or at an end. It may begin or end with a sign.
+        let after_sign = |at: &usize| *at == start || signs.contains(&(at - 1));
+        let before_sign = |at: &usize| *at == stop || signs.contains(at);
+        for from in (start..stop).filter(after_sign) {
+            for to in (from + 1..=stop).filter(before_sign) {
+                // The whole was tried before it was read without patterns.
+                if (from, to) == (start, end) || !self.has_pattern(from, to)? {
+                    continue;
                 }
+                return Err(ParseError::new(
+                    "E-GEN-AMBIGUOUS",
+                    self.base_offset + self.toks[from].start,
+                    format!(
+                        "规则 A1 拒收：「{}」既可按句式解析，又可按已有的词和算符解析，请加括号或换一个词",
+                        self.slice_text(from, to)
+                    ),
+                ));
             }
-            from = to + 1;
         }
         Ok(())
+    }
+
+    /// Whether some pattern reads `toks[start..end]` as a whole, in one way or several.
+    fn has_pattern(&self, start: usize, end: usize) -> R<bool> {
+        match self.match_all_mixfix(start, end) {
+            Err(e) if e.code == "E-GEN-DEPTH" => Err(e),
+            found => Ok(!matches!(found, Ok(f) if f.is_empty())),
+        }
     }
 
     /// Whether `toks[start..end]` has a reading. Several readings are also some.
