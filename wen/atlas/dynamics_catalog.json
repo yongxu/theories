@@ -1,6 +1,6 @@
 {
   "schema_version": "wen-atlas-dynamics-v1",
-  "total_leaf_modules": 301,
+  "total_leaf_modules": 302,
   "modules": [
     "Dao.Alignment.Bridges.Mechanistic",
     "Dao.Alignment.Evidence.OssCommitSplitV5Bridge",
@@ -302,7 +302,8 @@
     "Dao.Analysis.Decision.SignalStructureVariational",
     "Dao.Analysis.Decision.UnifiedCommunicationCost",
     "Dao.Analysis.Dynamics.SwitchedContractionViability",
-    "Dao.Core.Communication.SignalOrigin"
+    "Dao.Core.Communication.SignalOrigin",
+    "Dao.Core.Structure.SelfKeeping"
   ],
   "module_caveats": {
     "Dao.Alignment.Quarantined.OssCommitSplitBridge": [
@@ -1080,15 +1081,26 @@
       "rank": "Core",
       "family": "03_dissipation_viability",
       "title": "局部再生与单点修复",
-      "summary": "Oscillating seed pairs where deleting one event alters readability; exact support criterion for local repair.",
+      "summary": "Oscillating seed pairs where deleting one event alters readability; exact support criterion for local repair. When parts only help one another and may be lost in any order, what surely remains of a state is its largest part that can make all of itself, and one part taken out of a settled body comes back exactly when the rest can make it at once. For any rule, a later return passes through something the intact body does not make, or through a further loss. When places are alike and more never leads to less, a finite pattern widened or worn by a shift never returns to itself; one example in which parts use up food returns. How such a thing first arises is not shown.",
       "modules": [
-        "Dao.Core.Communication.LocalRegeneration"
+        "Dao.Core.Communication.LocalRegeneration",
+        "Dao.Core.Structure.SelfKeeping"
       ],
       "lean_anchors": [
         "Dao.Core.Communication.LocalRegeneration.Gap",
         "Dao.Core.Communication.LocalRegeneration.centralSplit",
         "Dao.Core.Communication.LocalRegeneration.repairReadableIff",
-        "Dao.Core.Communication.LocalRegeneration.repairIffSupport"
+        "Dao.Core.Communication.LocalRegeneration.repairIffSupport",
+        "Dao.Core.Structure.SelfKeeping.whatSurelyRemains",
+        "Dao.Core.Structure.SelfKeeping.surelyHealsIff",
+        "Dao.Core.Structure.SelfKeeping.atOnceOrNever",
+        "Dao.Core.Structure.SelfKeeping.lateReturn",
+        "Dao.Core.Structure.SelfKeeping.mendsInAnyOrder",
+        "Dao.Core.Structure.SelfKeeping.alarmAlone",
+        "Dao.Core.Structure.SelfKeeping.onePartStarts",
+        "Dao.Core.Structure.SelfKeeping.outlineNotRestored",
+        "Dao.Core.Structure.SelfKeeping.wornNotRestored",
+        "Dao.Core.Structure.SelfKeeping.fireForgetsItsStart"
       ],
       "pillar": "P2",
       "wall": "none",

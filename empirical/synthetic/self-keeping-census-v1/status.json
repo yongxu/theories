@@ -1,0 +1,19 @@
+{
+  "suite": "self-keeping-census-v1",
+  "status": "COMPLETED_SINGLE_SHOT",
+  "provenance": "author-built-synthetic",
+  "hypotheses_passed": 4,
+  "hypotheses_total": 8,
+  "code_checks_among_passed": [
+    "P1",
+    "P2"
+  ],
+  "failed": [
+    "P3",
+    "P4",
+    "P6",
+    "P8"
+  ],
+  "post_hoc_tuning": false,
+  "external_empirical_validation": false
+}
