@@ -22,8 +22,8 @@ Proved inside this model:
   staircase (`bimodalSeparatrixAndLeapKStaircase`), signed cancellation vs stripping.
 - Absorbed `QuarticFlatness` (`quarticLoss`, `lossFlatnessObs`, `predictionReadoutEq`,
   `quarticFlatnessFiberSplitWall`) and `oodFlatnessFiberSplitWall`.
-- Finite-horizon audit boundary `finiteGrokkingPrefixNeverCertifies` (`验 ⊭`) and orientation
-  boundary `grokkingNotEntailsOrientation` (`独 ⊭`).
+- Finite-horizon separatrix prefix split `weightDecaySeparatrixPrefixSplit` (`验 ⊭`) and flatness
+  interpolant non-entailment `flatnessInterpolantSpuriousNonEntailment` (`独 ⊭`).
 
 External assumptions & scope (DE-30):
 - Absorbs the former micro-shard `QuarticFlatness.lean`.
@@ -677,32 +677,144 @@ theorem oodFlatnessFiberSplitWall :
 
 /-! ## 6. Finite-Horizon & Orientation Boundaries (`验 ⊭`, `独 ⊭`) -/
 
-/-- **Finite Grokking Prefix Never Certifies (`finiteGrokkingPrefixNeverCertifies`, `验 ⊭`):**
-`Dao.Core.Kernel.FiniteLog.PrefixSplit` / `splitRefutesExactCert` specialization on `Bool` streams. -/
-theorem finiteGrokkingPrefixNeverCertifies (T : ℕ) :
-    let prefixObs : (ℕ → Bool) → (Fin (T + 1) → Bool) := fun tr i => tr i.val
-    let staysInPlateaus : (ℕ → Bool) → Prop := fun tr => ∀ t, tr t = true
-    ∀ (monitor : (Fin (T + 1) → Bool) → Prop),
-      (∀ tr, staysInPlateaus tr → monitor (prefixObs tr)) →
-      ∃ trEscape : ℕ → Bool, monitor (prefixObs trEscape) ∧ ¬ staysInPlateaus trEscape := by
-  intro prefixObs staysInPlateaus monitor hSound
-  have hSplit : Dao.Core.Kernel.FiniteLog.PrefixSplit (fun _ => prefixObs)
-      (fun _ => True) staysInPlateaus T :=
-    ⟨fun _ => true, fun t => decide (t ≤ T), trivial, trivial,
-     funext fun i => by simp [prefixObs, Nat.le_of_lt_succ i.isLt],
-     fun _ => rfl,
-     fun h => by have h1 := h (T + 1); simp at h1⟩
-  rcases hSplit with ⟨trSafe, trEscape, _, _, hEq, hSafe, hNotSafe⟩
-  dsimp only at hEq
-  exact ⟨trEscape, hEq ▸ hSound trSafe hSafe, hNotSafe⟩
+/-- **Weight-Decay Separatrix Prefix Split (`weightDecaySeparatrixPrefixSplit`, `验 ⊭`):**
+Both trajectories are genuine orbits of `parityModeStep η lam c`: the zero orbit stays at `0 < θ`
+forever, while continuity of the finite iterates around the unstable fixed point `lam / c < θ`
+yields an initial condition `rEsc > lam / c` that stays strictly below `θ` throughout `0 .. T`
+(so both share the exact same `Bool` plateau prefix) yet escapes past `θ` in finite time via
+`bimodalSeparatrixAndLeapKStaircase`. Hence every sound prefix alarm passes the escaping orbit
+and no prefix-closed certificate is both complete and sound. -/
+theorem weightDecaySeparatrixPrefixSplit {η lam c θ : ℝ}
+    (hη : 0 < η) (hlam : 0 < lam) (hProd : η * lam < 1) (hc : 0 < c)
+    (hSepLt : lam / c < θ) (T : ℕ) :
+    ∃ rEsc : ℝ, lam / c < rEsc ∧
+      let isWdOrbit : (ℕ → ℝ) → Prop := fun tr => ∀ t, tr (t + 1) = parityModeStep η lam c (tr t)
+      let trSafe : ℕ → ℝ := fun t => iterScalar (parityModeStep η lam c) t 0
+      let trEsc : ℕ → ℝ := fun t => iterScalar (parityModeStep η lam c) t rEsc
+      let plateauObs : ℕ → (ℕ → ℝ) → (Fin (T + 1) → Bool) :=
+        fun _ tr i => decide (tr i.val < θ)
+      let staysBelow : (ℕ → ℝ) → Prop := fun tr => ∀ t, tr t < θ
+      isWdOrbit trSafe ∧ isWdOrbit trEsc ∧
+      plateauObs T trSafe = plateauObs T trEsc ∧
+      staysBelow trSafe ∧ ¬ staysBelow trEsc ∧
+      (∀ alarm : (Fin (T + 1) → Bool) → Bool,
+        Dao.Core.Kernel.FiniteLog.SoundAlarm plateauObs isWdOrbit staysBelow T alarm →
+        alarm (plateauObs T trEsc) = false) ∧
+      (∀ cert : (ℕ → ℝ) → Prop,
+        Closed (fun a b => plateauObs T a = plateauObs T b) cert →
+        ¬ ((∀ tr, isWdOrbit tr → staysBelow tr → cert tr) ∧
+           (∀ tr, isWdOrbit tr → cert tr → staysBelow tr))) := by
+  have hFixSep : parityModeStep η lam c (lam / c) = lam / c := by
+    unfold parityModeStep
+    field_simp [hc.ne']
+    ring
+  have hIterSep : ∀ t : ℕ, iterScalar (parityModeStep η lam c) t (lam / c) = lam / c := by
+    intro t
+    induction t with
+    | zero => rfl
+    | succ k ih => dsimp only [iterScalar]; rw [ih, hFixSep]
+  have hContStep : Continuous (parityModeStep η lam c) := by
+    unfold parityModeStep
+    fun_prop
+  have hContIter : ∀ t : ℕ, Continuous (iterScalar (parityModeStep η lam c) t) := by
+    intro t
+    induction t with
+    | zero => exact continuous_id
+    | succ k ih => exact hContStep.comp ih
+  have hEvAt : ∀ t : ℕ, ∀ᶠ r in 𝓝 (lam / c), iterScalar (parityModeStep η lam c) t r < θ := by
+    intro t
+    have hLim : Filter.Tendsto (iterScalar (parityModeStep η lam c) t) (𝓝 (lam / c))
+        (𝓝 (lam / c)) := by
+      simpa only [hIterSep t] using (hContIter t).continuousAt (x := lam / c) |>.tendsto
+    exact hLim.eventually (gt_mem_nhds hSepLt)
+  have hAllEv : ∀ n : ℕ, ∀ᶠ r in 𝓝 (lam / c),
+      ∀ t ≤ n, iterScalar (parityModeStep η lam c) t r < θ := by
+    intro n
+    induction n with
+    | zero =>
+      exact (hEvAt 0).mono fun _ h t ht => by
+        have ht0 : t = 0 := by omega
+        rwa [ht0]
+    | succ k ih =>
+      filter_upwards [ih, hEvAt (k + 1)] with r hr1 hr2 t ht
+      rcases Nat.eq_or_lt_of_le ht with rfl | hlt
+      · exact hr2
+      · exact hr1 t (Nat.lt_succ_iff.mp hlt)
+  obtain ⟨δ, hδPos, hδ⟩ := Metric.eventually_nhds_iff.mp (hAllEv T)
+  let rEsc : ℝ := lam / c + δ / 2
+  have hrEscGt : lam / c < rEsc := by dsimp only [rEsc]; linarith
+  have hDist : dist rEsc (lam / c) < δ := by
+    rw [Real.dist_eq]
+    dsimp only [rEsc]
+    rw [add_sub_cancel_left, abs_of_pos (half_pos hδPos)]
+    linarith
+  have hPrefixBelow : ∀ t ≤ T, iterScalar (parityModeStep η lam c) t rEsc < θ :=
+    hδ hDist
+  have hSafeZero : ∀ t : ℕ, iterScalar (parityModeStep η lam c) t 0 = 0 := by
+    intro t
+    induction t with
+    | zero => rfl
+    | succ k ih => dsimp only [iterScalar]; rw [ih]; simp [parityModeStep]
+  have hBim := bimodalSeparatrixAndLeapKStaircase
+    (N := 1) (aWell := 0) (sSaddle := 0) (V := fun _ => (0 : ℝ))
+    (by decide) le_rfl (by decide) (fun _ _ => le_rfl)
+    (fun k hk => by
+      have hk0 : k = 0 := by omega
+      rw [hk0])
+    hη hlam hProd hc
+    (n := 0) (K := 0) (S := fun _ => ∅) (idx := Fin.elim0)
+    (fun j => Fin.elim0 j) (fun j => Fin.elim0 j)
+    (coeff := Fin.elim0) (fun j => Fin.elim0 j)
+  obtain ⟨tEsc, htEsc⟩ := hBim.2.1.2.2 rEsc hrEscGt θ
+  refine ⟨rEsc, hrEscGt, ?_⟩
+  dsimp only
+  let isWdOrbit : (ℕ → ℝ) → Prop := fun tr => ∀ t, tr (t + 1) = parityModeStep η lam c (tr t)
+  let trSafe : ℕ → ℝ := fun t => iterScalar (parityModeStep η lam c) t 0
+  let trEsc : ℕ → ℝ := fun t => iterScalar (parityModeStep η lam c) t rEsc
+  let plateauObs : ℕ → (ℕ → ℝ) → (Fin (T + 1) → Bool) :=
+    fun _ tr i => decide (tr i.val < θ)
+  let staysBelow : (ℕ → ℝ) → Prop := fun tr => ∀ t, tr t < θ
+  have hAdmSafe : isWdOrbit trSafe := fun _ => rfl
+  have hAdmEsc : isWdOrbit trEsc := fun _ => rfl
+  have hSafe : staysBelow trSafe := fun t => by
+    dsimp only [trSafe]; rw [hSafeZero t]; exact lt_trans (div_pos hlam hc) hSepLt
+  have hAgree : plateauObs T trSafe = plateauObs T trEsc := by
+    funext i
+    have hiLe : i.val ≤ T := Nat.le_of_lt_succ i.isLt
+    have h1 : trSafe i.val < θ := hSafe i.val
+    have h2 : trEsc i.val < θ := hPrefixBelow i.val hiLe
+    simp [plateauObs, h1, h2]
+  have hNotSafe : ¬ staysBelow trEsc := fun hAll =>
+    not_lt_of_ge (hAll tEsc).le htEsc
+  have hSplit : Dao.Core.Kernel.FiniteLog.PrefixSplit plateauObs isWdOrbit staysBelow T :=
+    ⟨trSafe, trEsc, hAdmSafe, hAdmEsc, hAgree, hSafe, hNotSafe⟩
+  refine ⟨hAdmSafe, hAdmEsc, hAgree, hSafe, hNotSafe, ?_, ?_⟩
+  · intro alarm hSound
+    exact Dao.Core.Kernel.FiniteLog.soundAlarmPassesMate hAdmSafe hSafe hAgree alarm hSound
+  · intro cert hClosed ⟨hComp, hSound⟩
+    exact Dao.Core.Kernel.FiniteLog.splitRefutesClosedCert hSplit cert hClosed ⟨hComp, hSound⟩
 
-/-- **Compression & Grokking Laws Fail to Entail Orientation (`grokkingNotEntailsOrientation`, `独 ⊭`):**
-Via `Dao.Core.Kernel.Boundaries.ParamIndep.cannotEntail`. -/
-theorem grokkingNotEntailsOrientation :
-    ¬ (∀ d' : ℝ × ℝ, ∀ v' : Bool, (0 < d'.1 ∧ 0 < d'.2) → v' = true) :=
-  ParamIndep.cannotEntail
-    (D := ℝ × ℝ) (V := Bool) (law := fun d _ => 0 < d.1 ∧ 0 < d.2)
-    (fun _ _ _ h => h) (Target := fun v => v = true)
-    (d := (1, 1)) (v := false) ⟨zero_lt_one, zero_lt_one⟩ Bool.false_ne_true
+/-- **Flatness Interpolant Spurious Non-Entailment (`flatnessInterpolantSpuriousNonEntailment`, `独 ⊭`):**
+Both zero-loss interpolants `![1, 0]` and `![1, 1]` share the exact same `trainFlatnessObs`
+(via `oodFlatnessFiberSplitWall.2.1`), so the flatness-matching law is genuinely `ParamIndep` over
+`clean : Bool`, yet `![1, 0]` eliminates the spurious coordinate while `![1, 1]` retains it. -/
+theorem flatnessInterpolantSpuriousNonEntailment :
+    let interp : Bool → Fin 2 → ℝ := fun clean => if clean then ![1, 0] else ![1, 1]
+    let FlatZeroLossLaw : Unit → Bool → Prop :=
+      fun _ b => trainFlatnessObs (interp b) = trainFlatnessObs ![1, 0]
+    ParamIndep FlatZeroLossLaw ∧
+    oodZeroSpurious (interp true) ∧ ¬ oodZeroSpurious (interp false) ∧
+    ¬ (∀ (u : Unit) (b : Bool), FlatZeroLossLaw u b → oodZeroSpurious (interp b)) := by
+  intro interp FlatZeroLossLaw
+  have hTrue : FlatZeroLossLaw () true := rfl
+  have hFalse : FlatZeroLossLaw () false := oodFlatnessFiberSplitWall.{0, 0}.2.1.symm
+  have hIndep : ParamIndep FlatZeroLossLaw := fun _ _ b' _ => by
+    cases b'
+    · exact hFalse
+    · exact hTrue
+  have hClean : oodZeroSpurious (interp true) := rfl
+  have hSpur : ¬ oodZeroSpurious (interp false) := by
+    simp [oodZeroSpurious, interp]
+  exact ⟨hIndep, hClean, hSpur, hIndep.cannotEntail (d := ()) hTrue (v₀ := false) hSpur⟩
 
 end Dao.Learning.Neural.CompressionAndGrokking

@@ -62,9 +62,12 @@ across 6 theorem clusters:
      at step `(run 0).hostReserve`, keeps it `0`, and destroys `SubViable`.
    - `subMassOnlyProxyBlindToHostCollapse` & `decoupledProliferationWitness`: concrete `0`-axiom
      witness contrasting coupled permanence vs. finite-step host-and-self collapse.
-6. **Permanent Firewalls (`验 ⊭` & `独 ⊭`):**
-   - `finiteBecomingHistoryNeverCertifiesEternity` (specialization of `Boundaries.soundPrefixMonitorPassesBad`)
-   - `becomingDynamicsNotEntailsNormativeWay` (specialization of `Boundaries.ParamIndep.notEntails`)
+6. **Permanent Epistemic Firewall (`验 ⊭`):**
+   - `subMassPrefixBlindToHostDrain`: concrete `subMass` prefix split between a coupled
+     `Gfp`-viable trajectory and a decoupled trajectory exhausting `hostReserve` at `T + 1`
+     (`coupledFeedbackPreservesHostGfp`, `decoupledProliferationExhaustsHostAndSelf`,
+     `Boundaries.soundPrefixMonitorPassesBad`, `Boundaries.prefixMonitorRefutesClosedCert`;
+     generic `独 ⊭` lives in `Dao.Core.Kernel.Boundaries`).
 
 All definitions and theorems are `Init`-only with strictly `#[]` axioms across 100% of constants.
 -/
@@ -843,31 +846,133 @@ theorem decoupledProliferationWitness :
       hCollapse.2.2.1
   exact ⟨hGfp, hCollapse.1, hCollapse.2.1, hCollapse.2.2.1, hCollapse.2.2.2, hBlind⟩
 
-/-! ## 6. Permanent Epistemic & Normative Firewalls (`验 ⊭` & `独 ⊭`) -/
+/-! ## 6. Permanent Epistemic Firewall (`验 ⊭`) -/
 
-/-- **Finite Becoming History Never Certifies Eternity (`finiteBecomingHistoryNeverCertifiesEternity`, `0` axioms, `验 ⊭`):**
-instantiates `Dao.Core.Kernel.Boundaries.soundPrefixMonitorPassesBad`: any sound prefix monitor over a
-becoming trajectory up to `T` must green-light a trajectory that splits or drifts after `T`. -/
-theorem finiteBecomingHistoryNeverCertifiesEternity {Tr : Type u} {Q : Type v}
-    (prefixOf : Nat → Tr → Q) (T : Nat) {HealthyRun : Tr → Prop}
-    {tSafe tDriftLater : Tr}
-    (hSamePrefix : prefixOf T tSafe = prefixOf T tDriftLater)
-    (hSafe : HealthyRun tSafe)
-    (monitorFlags : Q → Bool)
-    (hSound : ∀ t, HealthyRun t → monitorFlags (prefixOf T t) = false) :
-    monitorFlags (prefixOf T tDriftLater) = false :=
-  soundPrefixMonitorPassesBad prefixOf T hSamePrefix hSafe monitorFlags hSound
+/-- Finite prefix extractor reading only `subMass` across steps `0..T`. -/
+def massPrefix : Nat → (Nat → HostSubState) → List Nat
+  | 0, tr => [(tr 0).subMass]
+  | n + 1, tr => (tr (n + 1)).subMass :: massPrefix n tr
 
-/-- **Becoming Dynamics Does Not Entail Normative Way (`becomingDynamicsNotEntailsNormativeWay`, `0` axioms, `独 ⊭`):**
-instantiates `Dao.Core.Kernel.Boundaries.ParamIndep.notEntails`: any stance-invariant (`ParamIndep`)
-law of impermanent becoming never entails a normative way-of-being `WayTarget : V → Prop`
-whenever an alternative stance violates `WayTarget` (preserving `THEWAY.md`'s free commitment). -/
-theorem becomingDynamicsNotEntailsNormativeWay {D : Type u} {V : Type v}
-    {law : D → V → Prop} (ind : ParamIndep law)
-    {WayTarget : V → Prop}
-    (hEntails : ∀ d v, law d v → WayTarget v)
-    {v₀ : V} (hFails : ¬ WayTarget v₀) {d : D} {v : V} :
-    ¬ law d v :=
-  ind.notEntails hEntails hFails
+private theorem massPrefixEqOfAgree {T : Nat} {tr₁ tr₂ : Nat → HostSubState} :
+    ∀ n : Nat, n ≤ T → (∀ t, t ≤ T → (tr₁ t).subMass = (tr₂ t).subMass) →
+      massPrefix n tr₁ = massPrefix n tr₂
+  | 0, h0, hAgree => congrArg (fun x => [x]) (hAgree 0 h0)
+  | n + 1, hSucc, hAgree => by
+    have hSub : n ≤ T := Nat.le_trans (Nat.le_succ n) hSucc
+    have ih := massPrefixEqOfAgree n hSub hAgree
+    have hHead := hAgree (n + 1) hSucc
+    change (tr₁ (n + 1)).subMass :: massPrefix n tr₁ = (tr₂ (n + 1)).subMass :: massPrefix n tr₂
+    rw [hHead, ih]
+
+private theorem natSubEqZeroOfLe : ∀ {a b : Nat}, a ≤ b → a - b = 0
+  | 0, 0, _ => rfl
+  | 0, _ + 1, _ => Nat.zero_sub _
+  | _ + 1, 0, h => nomatch h
+  | a + 1, b + 1, h =>
+    (Nat.succ_sub_succ a b).trans (natSubEqZeroOfLe (Nat.le_of_succ_le_succ h))
+
+private theorem natSubPosOfLt {a b : Nat} (h : a < b) : 0 < b - a := by
+  cases Nat.le.dest h with
+  | intro r hr =>
+    have hb : b = a + (r + 1) := by
+      rw [← hr, Nat.succ_add a r, Nat.add_succ a r]
+    rw [hb, Dao.Core.Kernel.Arithmetic.addSubCancelLeft]
+    exact Nat.zero_lt_succ r
+
+/-- **Sub-Mass Prefix Blind to Host Drain (`subMassPrefixBlindToHostDrain`, `0` axioms, `验 ⊭`):**
+for any horizon `T`, the coupled `Gfp`-viable trajectory `⟨T + 1, t + 1⟩` and the decoupled draining
+trajectory `⟨(T + 1) - t, ...⟩` emit identical `subMass` histories across `0..T`, while `drainTrace`
+exhausts `hostReserve` to `0` at `T + 1` (`decoupledProliferationExhaustsHostAndSelf`), fooling every
+sound `subMass`-prefix monitor and refuting every `massPrefix T`-factored exact classifier. -/
+theorem subMassPrefixBlindToHostDrain (T : Nat) :
+    let coupledTrace : Nat → HostSubState := fun t => ⟨T + 1, t + 1⟩
+    let drainTrace : Nat → HostSubState :=
+      fun t => ⟨(T + 1) - t, cond (Nat.ble t (T + 1)) (t + 1) (T + 2)⟩
+    let coupledStep : HostSubState → HostSubState → Prop :=
+      fun s s' => s'.hostReserve = T + 1 ∧ s'.subMass = s.subMass + 1
+    massPrefix T coupledTrace = massPrefix T drainTrace ∧
+    Gfp (guardBoxOp coupledStep (fun s => T + 1 ≤ s.hostReserve)) (coupledTrace 0) ∧
+    (∀ t, 1 ≤ (coupledTrace t).hostReserve) ∧
+    ((drainTrace (T + 1)).hostReserve = 0 ∧ ¬ (∀ t, 1 ≤ (drainTrace t).hostReserve)) ∧
+    (∀ monitorFlags : List Nat → Bool,
+      (∀ tr, (∀ t, 1 ≤ (tr t).hostReserve) → monitorFlags (massPrefix T tr) = false) →
+      monitorFlags (massPrefix T drainTrace) = false) ∧
+    (∀ clf : List Nat → Prop,
+      ¬ ((∀ tr, (∀ t, 1 ≤ (tr t).hostReserve) → clf (massPrefix T tr)) ∧
+         (∀ tr, clf (massPrefix T tr) → (∀ t, 1 ≤ (tr t).hostReserve)))) := by
+  intro coupledTrace drainTrace coupledStep
+  have hPrefixEq : massPrefix T coupledTrace = massPrefix T drainTrace :=
+    massPrefixEqOfAgree T (Nat.le_refl T) fun t ht => by
+      have hLe : t ≤ T + 1 := Nat.le_trans ht (Nat.le_succ T)
+      have hBle : Nat.ble t (T + 1) = true := (Dao.Core.Kernel.Arithmetic.natBleTrueIff t (T + 1)).mpr hLe
+      change t + 1 = cond (Nat.ble t (T + 1)) (t + 1) (T + 2)
+      rw [hBle]
+      rfl
+  have hGfp : Gfp (guardBoxOp coupledStep (fun s => T + 1 ≤ s.hostReserve)) (coupledTrace 0) :=
+    coupledFeedbackPreservesHostGfp coupledStep (T + 1)
+      (fun _ s' hStep _ => by rw [hStep.1]; exact Nat.le_refl (T + 1))
+      (Nat.le_refl (T + 1))
+  have hGood : ∀ t, 1 ≤ (coupledTrace t).hostReserve :=
+    fun _ => Nat.le_trans (Nat.succ_le_succ (Nat.zero_le T)) (Nat.le_refl (T + 1))
+  have hDrain : ∀ t : Nat, 0 < (drainTrace t).hostReserve →
+      (drainTrace (t + 1)).hostReserve + 1 ≤ (drainTrace t).hostReserve := by
+    intro t hPos
+    have hLt : t < T + 1 := by
+      cases Nat.lt_or_ge t (T + 1) with
+      | inl h => exact h
+      | inr hGe =>
+        have hEq0 : (T + 1) - t = 0 := natSubEqZeroOfLe hGe
+        exact False.elim (Nat.lt_irrefl 0 (hEq0 ▸ hPos))
+    have hSub : (T + 1) - (t + 1) + 1 = (T + 1) - t := by
+      have hLe : t + 1 ≤ T + 1 := hLt
+      apply Dao.Core.Kernel.Arithmetic.addRightCancel t
+      have h1 : (T + 1) - (t + 1) + 1 + t = (T + 1) - (t + 1) + (t + 1) := by
+        rw [Nat.add_assoc, Nat.add_comm 1 t]
+      rw [h1, Dao.Core.Kernel.Arithmetic.subAddCancel hLe,
+        Dao.Core.Kernel.Arithmetic.subAddCancel (Nat.le_of_lt hLt)]
+    change (T + 1) - (t + 1) + 1 ≤ (T + 1) - t
+    rw [hSub]
+    exact Nat.le_refl _
+  have hZero : ∀ t : Nat, (drainTrace t).hostReserve = 0 →
+      (drainTrace (t + 1)).hostReserve = 0 := by
+    intro t hZ
+    have hGe : T + 1 ≤ t := by
+      cases Nat.lt_or_ge t (T + 1) with
+      | inr h => exact h
+      | inl hLt =>
+        have hPos : 0 < (T + 1) - t := natSubPosOfLt hLt
+        exact False.elim (Nat.lt_irrefl 0 (hZ ▸ hPos))
+    exact natSubEqZeroOfLe (Nat.le_trans hGe (Nat.le_succ t))
+  have hLocalRise : ∀ t : Nat, 0 < (drainTrace t).hostReserve →
+      (drainTrace t).subMass + 1 ≤ (drainTrace (t + 1)).subMass := by
+    intro t hPos
+    have hLt : t < T + 1 := by
+      cases Nat.lt_or_ge t (T + 1) with
+      | inl h => exact h
+      | inr hGe =>
+        have hEq0 : (T + 1) - t = 0 := natSubEqZeroOfLe hGe
+        exact False.elim (Nat.lt_irrefl 0 (hEq0 ▸ hPos))
+    have hBle1 : Nat.ble t (T + 1) = true :=
+      (Dao.Core.Kernel.Arithmetic.natBleTrueIff t (T + 1)).mpr (Nat.le_of_lt hLt)
+    have hBle2 : Nat.ble (t + 1) (T + 1) = true :=
+      (Dao.Core.Kernel.Arithmetic.natBleTrueIff (t + 1) (T + 1)).mpr hLt
+    change cond (Nat.ble t (T + 1)) (t + 1) (T + 2) + 1 ≤
+      cond (Nat.ble (t + 1) (T + 1)) (t + 2) (T + 2)
+    rw [hBle1, hBle2]
+    exact Nat.le_refl (t + 2)
+  have hCollapse := decoupledProliferationExhaustsHostAndSelf drainTrace
+    (fun s => 1 ≤ s.hostReserve) hDrain hZero hLocalRise (fun _ h => h)
+  have hHit0 : (drainTrace (T + 1)).hostReserve = 0 := by
+    have hInit : (drainTrace 0).hostReserve = T + 1 := Nat.sub_zero (T + 1)
+    exact hInit ▸ hCollapse.1
+  have hNotBad : ¬ (∀ t, 1 ≤ (drainTrace t).hostReserve) := fun hAll => by
+    have h1 := hAll (T + 1)
+    rw [hHit0] at h1
+    exact Nat.not_succ_le_zero 0 h1
+  refine ⟨hPrefixEq, hGfp, hGood, ⟨hHit0, hNotBad⟩, ?_, ?_⟩
+  · intro monitorFlags hSound
+    exact soundPrefixMonitorPassesBad massPrefix T hPrefixEq hGood monitorFlags hSound
+  · intro clf
+    exact (prefixMonitorRefutesClosedCert massPrefix T hPrefixEq hGood hNotBad clf).2.2
 
 end Dao.Core.Extensions.ImpermanentBecoming

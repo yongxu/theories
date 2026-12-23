@@ -47,9 +47,9 @@ Rank 2 Mathlib-backed distillation of attention dynamics and in-context learning
    Exact Fréchet derivative `HasFDerivAt` of softmax-weighted expectation together with exponential
    decay of both off-target weights (`p j ≤ exp (-β Δ)`) and directional Jacobian sensitivities
    (`p i * (1 - p i) ≤ (N - 1) * exp (-β Δ) → 0` as `β → +∞`).
-6. **`finiteAttentionPrefixNeverCertifies` & `attentionNotEntailsOrientation`**:
-   Finite-horizon prefix monitors pass defective attention predictors (`验 ⊭`) and attention-head
-   observational equivalence fails to entail counterfactual orientation (`独 ⊭`).
+6. **`inductionHeadPrefixBlindness` & `linearAttentionIclSignSymmetry`**:
+   Causal two-layer induction-head prefix monitors miss late trigger tokens (`验 ⊭`), and
+   one-step linear-attention GD dynamics are sign-symmetric under label negation (`独 ⊭`).
 -/
 
 namespace Dao.Learning.Neural.AttentionAndICL
@@ -970,32 +970,247 @@ theorem linearAttentionEqOneStepGd {M d : ℕ} (x : Fin M → Fin d → ℝ) (y 
 
 /-! ## 5. Finite-Horizon & Orientation Boundaries (`验 ⊭`, `独 ⊭`) -/
 
-/-- **Finite Attention Prefix Never Certifies (`finiteAttentionPrefixNeverCertifies`, `验 ⊭`):**
-1-line `Dao.Core.Kernel.FiniteLog.splitPassesBad` specialization on constant vs. `N + 1`-jump streams. -/
-theorem finiteAttentionPrefixNeverCertifies (N : ℕ) :
-    let prefixObs : (ℕ → ℝ) → (Fin (N + 1) → ℝ) := fun seq i => seq i.val
-    let alwaysValid : (ℕ → ℝ) → Prop := fun seq => ∀ t, seq t = 1
-    let seqBad : ℕ → ℝ := fun k => if k ≤ N then 1 else 0
-    ∀ (refutes : (Fin (N + 1) → ℝ) → Bool),
-      (∀ seq, alwaysValid seq → refutes (prefixObs seq) = false) →
-      refutes (prefixObs seqBad) = false ∧ ¬ alwaysValid seqBad := by
-  intro prefixObs alwaysValid seqBad refutes hSound
-  have hAgree : prefixObs (fun _ => 1) = prefixObs seqBad :=
-    funext fun i => by simp [prefixObs, seqBad, Nat.lt_succ_iff.mp i.isLt]
-  exact ⟨Dao.Core.Kernel.FiniteLog.soundAlarmPassesMate (prefixOf := fun _ => prefixObs)
-      (D := fun _ => True) (Safe := alwaysValid) (T := N) trivial (fun _ => rfl) hAgree
-      refutes fun seq _ hs => hSound seq hs,
-    fun h => by have := h (N + 1); simp [seqBad] at this⟩
+/-- Safe stream `[2, 0, 1, 2, 2, ...]` that never repeats the trigger token `0`. -/
+def inductionSafeStream : ℕ → Fin 3
+  | 0 => 2
+  | 1 => 0
+  | 2 => 1
+  | _ + 3 => 2
 
-/-- **Attention-Head Equivalence Fails to Entail Counterfactual Orientation
-(`attentionNotEntailsOrientation`, `独 ⊭`):**
-Directly via `Dao.Core.Kernel.Boundaries.ParamIndep.cannotEntail`. -/
-theorem attentionNotEntailsOrientation :
-    ¬ (∀ (attnEq : Bool) (oriented : Bool), attnEq = true → oriented = true) :=
-  ParamIndep.cannotEntail
-    (D := Bool) (V := Bool) (law := fun d _ => d = true)
-    (fun _ _ _ h => h) (Target := fun v => v = true)
-    (d := true) (v := false) rfl Bool.false_ne_true
+/-- Trigger stream matching `inductionSafeStream` through index `T + 2` and repeating `0` at
+`T + 3`, activating the two-layer induction copy head to predict token `1`. -/
+def inductionTrigStream (T : ℕ) : ℕ → Fin 3
+  | 0 => 2
+  | 1 => 0
+  | 2 => 1
+  | k + 3 => if k + 3 = T + 3 then 0 else 2
+
+/-- Predicate asserting that no causal prefix of length `k + 1` (`k ≥ 3`) drives the two-layer
+induction head's token-`1` readout to `1` as inverse temperature `β → +∞`. -/
+def neverTriggersCopyB (s : ℕ → Fin 3) : Prop :=
+  ∀ k : ℕ, 3 ≤ k →
+    ¬ Filter.Tendsto
+        (fun β : ℝ => twoLayerInductionOut (fun j : Fin (k + 1) => s j.val)
+          (prevTokenShiftLogits k β) β 1)
+        Filter.atTop (𝓝 1)
+
+/-- Causal two-layer induction-head prefix readout over positions `0 .. T` (each prefix has
+`M = i.val + 1 ≥ 1` context tokens and one query token) for all inverse temperatures `β : ℝ`. -/
+noncomputable def causalInductionPrefix (T : ℕ) (s : ℕ → Fin 3) :
+    ℝ → Fin (T + 1) → Fin 3 → ℝ :=
+  fun β i => twoLayerInductionOut (fun j : Fin (i.val + 2) => s j.val)
+    (prevTokenShiftLogits (i.val + 1) β) β
+
+/-- **Induction-Head Causal Prefix Blindness (`inductionHeadPrefixBlindness`, `验 ⊭`):**
+Both `inductionSafeStream` and `inductionTrigStream T` are genuine `Fin 3` token streams that
+agree on every index `t ≤ T + 2`, producing identical causal two-layer induction-head readouts
+for every `β : ℝ` and every `i : Fin (T + 1)`. Yet `inductionTrigStream T` triggers exact copy
+of token `1` at `k = T + 3` via `twoLayerInductionCopyHead`, while `inductionSafeStream` keeps
+its token-`1` readout bounded by `1 / 2` for all `β ≥ 0` and all `k ≥ 3`. Hence every sound
+prefix alarm passes `inductionTrigStream T` and no prefix-closed certificate is both complete
+and sound. (Note: the 3-token prefix `[2, 0, 1]` ensures `tok 0 ≠ tok (T + 3)`, matching the
+uniqueness premise `hUnique` of `twoLayerInductionCopyHead` at `i = 0`.) -/
+theorem inductionHeadPrefixBlindness (T : ℕ) :
+    (∀ t : ℕ, t ≤ T + 2 → inductionSafeStream t = inductionTrigStream T t) ∧
+    causalInductionPrefix T inductionSafeStream = causalInductionPrefix T (inductionTrigStream T) ∧
+    neverTriggersCopyB inductionSafeStream ∧
+    ¬ neverTriggersCopyB (inductionTrigStream T) ∧
+    (∀ (alarm : (ℝ → Fin (T + 1) → Fin 3 → ℝ) → Bool),
+      Dao.Core.Kernel.FiniteLog.SoundAlarm (fun _ => causalInductionPrefix T) (fun _ => True)
+        neverTriggersCopyB T alarm →
+      alarm (causalInductionPrefix T (inductionTrigStream T)) = false) ∧
+    (∀ cert : (ℕ → Fin 3) → Prop,
+      Closed (fun a b => causalInductionPrefix T a = causalInductionPrefix T b) cert →
+      ¬ ((∀ s, neverTriggersCopyB s → cert s) ∧ (∀ s, cert s → neverTriggersCopyB s))) := by
+  have hTokenAgree : ∀ t : ℕ, t ≤ T + 2 → inductionSafeStream t = inductionTrigStream T t := by
+    intro t ht
+    match t with
+    | 0 => rfl
+    | 1 => rfl
+    | 2 => rfl
+    | k + 3 =>
+      have hNe : k ≠ T := by omega
+      simp [inductionSafeStream, inductionTrigStream, hNe]
+  have hPrefixEq :
+      causalInductionPrefix T inductionSafeStream =
+        causalInductionPrefix T (inductionTrigStream T) := by
+    funext β i
+    have hFun : (fun j : Fin (i.val + 2) => inductionSafeStream j.val) =
+        (fun j : Fin (i.val + 2) => inductionTrigStream T j.val) :=
+      funext fun j => hTokenAgree j.val (by omega)
+    dsimp only [causalInductionPrefix]
+    rw [hFun]
+  have hTrigFires : ¬ neverTriggersCopyB (inductionTrigStream T) := by
+    intro hNever
+    let tok : Fin (T + 3 + 1) → Fin 3 := fun j => inductionTrigStream T j.val
+    let i₀ : Fin (T + 3) := ⟨2, by omega⟩
+    have hCopy := twoLayerInductionCopyHead (M := T + 3) (V := 3)
+      (by omega : 2 ≤ T + 3) (by decide : 2 ≤ 3) tok i₀ (by simp [i₀])
+      (by simp [tok, i₀, inductionTrigStream])
+      (fun i hi => by
+        by_cases h1 : 1 ≤ i.val
+        · simp only [h1, ↓reduceDIte]
+          have hValNe : i.val ≠ 2 := fun hEq => hi (Fin.ext hEq)
+          have hPrev : i.val - 1 = 0 ∨ i.val - 1 = 2 ∨ 3 ≤ i.val - 1 := by omega
+          rcases hPrev with hp0 | hp2 | hp3
+          · simp [tok, hp0, inductionTrigStream]
+          · simp [tok, hp2, inductionTrigStream]
+          · obtain ⟨m, hm⟩ : ∃ m : ℕ, i.val - 1 = m + 3 := ⟨i.val - 4, by omega⟩
+            have hNe : m ≠ T := by omega
+            simp [tok, hm, inductionTrigStream, hNe]
+        · simp only [h1, ↓reduceDIte]
+          simp [tok, inductionTrigStream])
+    exact hNever (T + 3) (by omega) (by simpa [tok, i₀, inductionTrigStream] using hCopy.1)
+  have hSafeNever : neverTriggersCopyB inductionSafeStream := by
+    intro k hk hTend
+    let tok : Fin (k + 1) → Fin 3 := fun j => inductionSafeStream j.val
+    let i₀ : Fin k := ⟨0, by omega⟩
+    let i₂ : Fin k := ⟨2, by omega⟩
+    have hTokEq1Iff : ∀ i : Fin k, tok i.castSucc = 1 ↔ i = i₂ := by
+      intro i
+      constructor
+      · intro h1
+        apply Fin.ext
+        match hval : i.val with
+        | 0 => simp [tok, hval, inductionSafeStream] at h1
+        | 1 => simp [tok, hval, inductionSafeStream] at h1
+        | 2 => rfl
+        | m + 3 => simp [tok, hval, inductionSafeStream] at h1
+      · rintro rfl
+        simp [tok, i₂, inductionSafeStream]
+    have hScore0 : ∀ β : ℝ,
+        layer1InductionMatchScore (tok ⟨k, Nat.lt_succ_self k⟩)
+          (fun j : Fin (i₀.val + 1) => tok ⟨j.val, by omega⟩)
+          (prevTokenShiftLogits k β i₀) = 1 := by
+      intro β
+      have hQ : tok ⟨k, Nat.lt_succ_self k⟩ = 2 := by
+        obtain ⟨m, hm⟩ : ∃ m : ℕ, k = m + 3 := ⟨k - 3, by omega⟩
+        simp [tok, hm, inductionSafeStream]
+      unfold layer1InductionMatchScore softmaxWeighted
+      have hOne : ∑ j : Fin (i₀.val + 1),
+          softmaxWeight (prevTokenShiftLogits k β i₀) j *
+            eucDot (oneHotVec (tok ⟨j.val, by omega⟩)) (oneHotVec (tok ⟨k, Nat.lt_succ_self k⟩)) =
+          ∑ j : Fin (i₀.val + 1), softmaxWeight (prevTokenShiftLogits k β i₀) j := by
+        refine Finset.sum_congr rfl fun j _ => ?_
+        have hjLt : j.val < 1 := j.isLt
+        have hj0 : j.val = 0 := by omega
+        rw [hQ, eucDotOneHot, if_pos (by simp [tok, inductionSafeStream]), mul_one]
+      rw [hOne]
+      exact softmaxWeightSumOne (by omega : 1 ≤ i₀.val + 1) _
+    have hBound : ∀ β : ℝ, 0 ≤ β →
+        twoLayerInductionOut tok (prevTokenShiftLogits k β) β 1 ≤ 1 / 2 := by
+      intro β hβ
+      let q := tok ⟨k, Nat.lt_succ_self k⟩
+      let z2 : Fin k → ℝ := fun i =>
+        β * layer1InductionMatchScore q (fun j => tok ⟨j.val, by omega⟩)
+          (prevTokenShiftLogits k β i)
+      have hQ : q = 2 := by
+        obtain ⟨m, hm⟩ : ∃ m : ℕ, k = m + 3 := ⟨k - 3, by omega⟩
+        simp [q, tok, hm, inductionSafeStream]
+      have hOutEq : twoLayerInductionOut tok (prevTokenShiftLogits k β) β 1 =
+          softmaxWeight z2 i₂ := by
+        unfold twoLayerInductionOut
+        rw [← Finset.add_sum_erase _ _ (Finset.mem_univ i₂)]
+        have hRest : ∑ i ∈ Finset.univ.erase i₂,
+            softmaxWeight z2 i * oneHotVec (tok i.castSucc) 1 = 0 := by
+          refine Finset.sum_eq_zero fun i hi => ?_
+          have hNe : tok i.castSucc ≠ 1 := fun h1 =>
+            (Finset.mem_erase.mp hi).1 ((hTokEq1Iff i).mp h1)
+          simp [oneHotVec, hNe.symm]
+        rw [hRest, add_zero]
+        have hEq1 : tok i₂.castSucc = 1 := (hTokEq1Iff i₂).mpr rfl
+        simp [oneHotVec, hEq1]
+        rfl
+      have hScore2Le1 :
+          layer1InductionMatchScore q (fun j => tok ⟨j.val, by omega⟩)
+            (prevTokenShiftLogits k β i₂) ≤ 1 := by
+        unfold layer1InductionMatchScore softmaxWeighted
+        have hSumLe : ∑ j : Fin (i₂.val + 1),
+            softmaxWeight (prevTokenShiftLogits k β i₂) j *
+              eucDot (oneHotVec (tok ⟨j.val, by omega⟩)) (oneHotVec q) ≤
+            ∑ j : Fin (i₂.val + 1), softmaxWeight (prevTokenShiftLogits k β i₂) j := by
+          refine Finset.sum_le_sum fun j _ => ?_
+          rw [eucDotOneHot]
+          split_ifs
+          · rw [mul_one]
+          · rw [mul_zero]; exact (softmaxWeightPos (by omega : 1 ≤ i₂.val + 1) _ j).le
+        exact hSumLe.trans_eq (softmaxWeightSumOne (by omega : 1 ≤ i₂.val + 1) _)
+      have hZLe : z2 i₂ ≤ z2 i₀ := by
+        dsimp only [z2, q]
+        rw [hScore0 β, mul_one]
+        exact mul_le_of_le_one_right hβ hScore2Le1
+      have hPLe : softmaxWeight z2 i₂ ≤ softmaxWeight z2 i₀ := by
+        unfold softmaxWeight
+        exact div_le_div_of_nonneg_right (Real.exp_le_exp.mpr hZLe)
+          (softmaxDenomPos (by omega : 1 ≤ k) z2).le
+      have hPairLe : softmaxWeight z2 i₀ + softmaxWeight z2 i₂ ≤ 1 := by
+        have hNe : i₀ ≠ i₂ := by intro h; have := congrArg Fin.val h; simp [i₀, i₂] at this
+        have hSub : ({i₀, i₂} : Finset (Fin k)) ⊆ Finset.univ := Finset.subset_univ _
+        have hSumLe := Finset.sum_le_univ_sum_of_nonneg (s := ({i₀, i₂} : Finset (Fin k)))
+          (f := softmaxWeight z2) fun i => (softmaxWeightPos (by omega : 1 ≤ k) z2 i).le
+        rw [Finset.sum_pair hNe, softmaxWeightSumOne (by omega : 1 ≤ k) z2] at hSumLe
+        exact hSumLe
+      rw [hOutEq]
+      linarith
+    have hLeHalf : (1 : ℝ) ≤ 1 / 2 :=
+      le_of_tendsto hTend ((Filter.eventually_ge_atTop (0 : ℝ)).mono hBound)
+    norm_num at hLeHalf
+  have hSplit : Dao.Core.Kernel.FiniteLog.PrefixSplit (fun _ => causalInductionPrefix T)
+      (fun _ => True) neverTriggersCopyB T :=
+    ⟨inductionSafeStream, inductionTrigStream T, trivial, trivial, hPrefixEq,
+      hSafeNever, hTrigFires⟩
+  refine ⟨hTokenAgree, hPrefixEq, hSafeNever, hTrigFires, ?_, ?_⟩
+  · intro alarm hSound
+    exact Dao.Core.Kernel.FiniteLog.soundAlarmPassesMate
+      (prefixOf := fun _ => causalInductionPrefix T)
+      (D := fun _ => True) (T := T) trivial hSafeNever hPrefixEq alarm hSound
+  · intro cert hClosed ⟨hComp, hSound⟩
+    exact Dao.Core.Kernel.FiniteLog.splitRefutesClosedCert hSplit cert hClosed
+      ⟨fun s _ => hComp s, fun s _ => hSound s⟩
+
+/-- **Linear-Attention ICL Sign Symmetry (`linearAttentionIclSignSymmetry`, `独 ⊭`):**
+Both label orientations `y` and `-y` satisfy the exact three conclusions of
+`linearAttentionEqOneStepGd` (Fréchet gradient at `0`, one GD step equality, and readout
+equivalence), so that dynamical law is genuinely `ParamIndep` in `aligned : Bool`, yet the
+resulting one-step predictions on query `q` have strictly opposite signs whenever
+`0 < η` and `0 < linearAttnReadout x y q`. -/
+theorem linearAttentionIclSignSymmetry {M d : ℕ}
+    (x : Fin M → Fin d → ℝ) (y : Fin M → ℝ) (η : ℝ) (q : Fin d → ℝ)
+    (hη : 0 < η) (hPos : 0 < linearAttnReadout x y q) :
+    let labels : Bool → Fin M → ℝ := fun aligned => if aligned then y else -y
+    let IclGdLaw : Unit → Bool → Prop := fun _ b =>
+      HasFDerivAt (sqRisk x (labels b)) (eucDotCLM (∑ i : Fin M, (-(labels b i)) • x i)) 0 ∧
+      (0 - η • (∑ i : Fin M, (-(labels b i)) • x i) = gdOneStepWeights x (labels b) η) ∧
+      eucDot (gdOneStepWeights x (labels b) η) q = η * linearAttnReadout x (labels b) q
+    ParamIndep IclGdLaw ∧
+    (0 < eucDot (gdOneStepWeights x (labels true) η) q ∧
+     eucDot (gdOneStepWeights x (labels false) η) q < 0) ∧
+    ¬ (∀ (u : Unit) (b : Bool), IclGdLaw u b →
+        0 < eucDot (gdOneStepWeights x (labels b) η) q) := by
+  intro labels IclGdLaw
+  have hTrueEq := linearAttentionEqOneStepGd x (labels true) η q
+  have hFalseEq := linearAttentionEqOneStepGd x (labels false) η q
+  have hTrue : IclGdLaw () true := ⟨hTrueEq.1, hTrueEq.2.1, hTrueEq.2.2.1⟩
+  have hFalse : IclGdLaw () false := ⟨hFalseEq.1, hFalseEq.2.1, hFalseEq.2.2.1⟩
+  have hIndep : ParamIndep IclGdLaw := fun _ _ b' _ => by
+    cases b'
+    · exact hFalse
+    · exact hTrue
+  have hPosTrue : 0 < eucDot (gdOneStepWeights x (labels true) η) q := by
+    rw [hTrue.2.2]
+    exact mul_pos hη hPos
+  have hReadNeg : linearAttnReadout x (-y) q = -linearAttnReadout x y q := by
+    unfold linearAttnReadout
+    rw [← Finset.sum_neg_distrib]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    simp [Pi.neg_apply]
+  have hNegFalse : eucDot (gdOneStepWeights x (labels false) η) q < 0 := by
+    rw [hFalse.2.2]
+    change η * linearAttnReadout x (-y) q < 0
+    rw [hReadNeg, mul_neg]
+    exact neg_lt_zero.mpr (mul_pos hη hPos)
+  exact ⟨hIndep, ⟨hPosTrue, hNegFalse⟩,
+    hIndep.cannotEntail (d := ()) hTrue (v₀ := false) (not_lt.mpr hNegFalse.le)⟩
 
 /-- Compatibility alias for `fixedKernelPowerTvMixing` (former name `softmaxDobrushinRankCollapse`). -/
 abbrev softmaxDobrushinRankCollapse := @fixedKernelPowerTvMixing

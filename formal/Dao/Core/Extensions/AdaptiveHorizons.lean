@@ -64,9 +64,7 @@ structural boundaries across the three open horizons of adaptive systems:
      `lossyScratchpadRefutesRecurrence`: compressed scratchpad recurrence exists iff one-step
      transitions respect the scratchpad quotient.
 
-4. **Permanent Firewalls (`验 ⊭` & `独 ⊭`):**
-   - `finiteAdaptiveHistoryNeverCertifies` (`@[pillar P1 obstruction, refines Dao.Core.Kernel.Boundaries.soundPrefixMonitorPassesBad]`)
-   - `adaptiveArchitectureNotEntailsNormativeWay` (`@[pillar P1 obstruction, refines Dao.Core.Kernel.Boundaries.ParamIndep.notEntails]`)
+Generic permanent firewalls (`验 ⊭` & `独 ⊭`) live directly in `Dao.Core.Kernel.Boundaries`.
 
 All definitions and theorems are `Init`-only with strictly `#[]` axioms across 100% of constants.
 -/
@@ -1260,31 +1258,5 @@ theorem lossyScratchpadRefutesRecurrence {State : Type u} {ScratchTok : Type v} 
   ⟨fun ⟨reduced, hComm⟩ =>
      hSplitNext ((hComm s₁ a).trans ((congrArg (fun k => reduced k a) hMerge).trans (hComm s₂ a).symm)),
    ⟨s₁, s₂, hMerge, rfl, fun h => hSplitNext h.symm⟩⟩
-
-/-! ## 4. Permanent Firewalls (`验 ⊭` & `独 ⊭`) -/
-
-/-- **Finite Adaptive History Never Certifies Eternity (`finiteAdaptiveHistoryNeverCertifies`, P1 obstruction, `0` axioms, `验 ⊭`):**
-instantiates `Dao.Core.Kernel.Boundaries.soundPrefixMonitorPassesBad`. -/
-@[pillar P1 obstruction, refines Dao.Core.Kernel.Boundaries.soundPrefixMonitorPassesBad]
-theorem finiteAdaptiveHistoryNeverCertifies {Tr : Type u} {Q : Type v}
-    (prefixOf : Nat → Tr → Q) (T : Nat) {HealthySys : Tr → Prop}
-    {tGood tDriftLater : Tr}
-    (hSamePrefix : prefixOf T tGood = prefixOf T tDriftLater)
-    (hGood : HealthySys tGood)
-    (monitorFlags : Q → Bool)
-    (hSound : ∀ t, HealthySys t → monitorFlags (prefixOf T t) = false) :
-    monitorFlags (prefixOf T tDriftLater) = false :=
-  soundPrefixMonitorPassesBad prefixOf T hSamePrefix hGood monitorFlags hSound
-
-/-- **Adaptive Architecture Does Not Entail Normative Way (`adaptiveArchitectureNotEntailsNormativeWay`, P1 obstruction, `0` axioms, `独 ⊭`):**
-instantiates `Dao.Core.Kernel.Boundaries.ParamIndep.notEntails`. -/
-@[pillar P1 obstruction, refines Dao.Core.Kernel.Boundaries.ParamIndep.notEntails]
-theorem adaptiveArchitectureNotEntailsNormativeWay {D : Type u} {V : Type v}
-    {law : D → V → Prop} (ind : ParamIndep law)
-    {WayTarget : V → Prop}
-    (hEntails : ∀ d v, law d v → WayTarget v)
-    {v₀ : V} (hFails : ¬ WayTarget v₀) {d : D} {v : V} :
-    ¬ law d v :=
-  ind.notEntails hEntails hFails
 
 end Dao.Core.Extensions.AdaptiveHorizons

@@ -14,7 +14,7 @@
 - Axiom tiers: `189` strict `#[]`, `0` legacy `.injEq` exempt, `84` Mathlib 3-ax, `12` quarantined strict `#[]`
 - Lifecycle tiers: `88` `spine`, `186` `extension`, `12` `quarantined`, `8` `tooling`
 - Status headers (`STATUS YYYY-MM-DD`): `10` `retracted`, `6` `narrowed`
-- External pins: `10` `nanoda-v1`, `15` `nanoda-v2`, `89` `nanoda-v3`, `19` `bridge-pinned`
+- External pins: `10` `nanoda-v1`, `15` `nanoda-v2`, `88` `nanoda-v3`, `19` `bridge-pinned`
 - Declaration-level contracts (`[[declaration_contracts]]`): `59`
 
 ## Quarantined Evidence (Tier 3)
@@ -215,7 +215,7 @@
 | [`Dao.Learning.Neural.SuperpositionAndLoRA`](Dao/Learning/Neural/SuperpositionAndLoRA.lean) | R2 Domains | Neural | Mathlib 3-ax | — | extension | — |
 | [`Dao.Learning.Neural.SymmetrySplitting`](Dao/Learning/Neural/SymmetrySplitting.lean) | R2 Domains | Neural | Mathlib 3-ax | — | extension | — |
 | [`Dao.Alignment`](Dao/Alignment.lean) | R3 Systemic | (barrel) | Mathlib 3-ax | — | spine | — |
-| [`Dao.Alignment.Bridges.Mechanistic`](Dao/Alignment/Bridges/Mechanistic.lean) | R3 Systemic | Bridges | Mathlib 3-ax | — | spine | `nanoda-v3` |
+| [`Dao.Alignment.Bridges.Mechanistic`](Dao/Alignment/Bridges/Mechanistic.lean) | R3 Systemic | Bridges | Mathlib 3-ax | — | spine | `nanoda-v3-stale` |
 | [`Dao.Alignment.Evidence.OssCommitSplitV5Bridge`](Dao/Alignment/Evidence/OssCommitSplitV5Bridge.lean) | R3 Systemic | Evidence | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Evidence.OssCommitSplitV6Bridge`](Dao/Alignment/Evidence/OssCommitSplitV6Bridge.lean) | R3 Systemic | Evidence | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Evidence.RealHarmSplitBridge`](Dao/Alignment/Evidence/RealHarmSplitBridge.lean) | R3 Systemic | Evidence | 0-ax strict `#[]` | — | extension | — |

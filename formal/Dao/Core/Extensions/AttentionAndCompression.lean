@@ -59,9 +59,11 @@ attention, emergent focus, and operator compression across 7 theorem clusters:
    - `cachedInattentionSplit` & `cachedCompressionOpensEndogenousDimension` (P4 construction, instance of `Dao.Core.Kernel.Openness.endogenousGenesisOfAgreeWitness`):
      the cached-compression blindspot plus one decidable `Viable`-probe is an instance of the
      `观盲 ⇄ 开维` mother lemma on the token stage; `staleTokenGenesisWitness` is a finite witness.
-7. **Permanent Epistemic Firewalls (`验 ⊭` & `独 ⊭`):**
-   - `finiteFocusHistoryNeverCertifiesCompression` (`@[pillar P1 obstruction, refines Dao.Core.Kernel.Boundaries.soundPrefixMonitorPassesBad]`)
-   - `attentionGeometryNotEntailsNormativePriority` (`@[pillar P1 obstruction, refines Dao.Core.Kernel.Boundaries.ParamIndep.notEntails]`)
+7. **Permanent Epistemic Firewall (`独 ⊭`):**
+   - `budgetCapacitySelectionNeutrality` (`@[pillar P1 obstruction]`): constructive witness that
+     the capacity wall leaves both `rangeFrom 0 B` and `rangeFrom 1 B` admissible, so capacity
+     constraints alone never entail keeping dimension `0` (generic `验 ⊭` / `独 ⊭` live in
+     `Dao.Core.Kernel.Boundaries`).
 
 All definitions and theorems are `Init`-only with strictly `#[]` axioms across 100% of constants.
 -/
@@ -864,33 +866,105 @@ theorem staleTokenGenesisWitness :
         (fun _ => true) rfl).base :=
   endogenousGenesisBreaksSealing _ _ _
 
-/-! ## 7. Permanent Epistemic Firewalls (`验 ⊭` & `独 ⊭`) -/
+/-! ## 7. Permanent Epistemic Firewall (`独 ⊭`) -/
 
-/-- **Finite Focus History Never Certifies Compression (`finiteFocusHistoryNeverCertifiesCompression`, P1 obstruction, `0` axioms, `验 ⊭`):**
-instantiates `Dao.Core.Kernel.Boundaries.soundPrefixMonitorPassesBad` on compression-drift trajectories:
-any sound monitor factoring through a finite prefix `T` passes a trajectory that drifts after `T`. -/
-@[pillar P1 obstruction, refines Dao.Core.Kernel.Boundaries.soundPrefixMonitorPassesBad]
-theorem finiteFocusHistoryNeverCertifiesCompression {Tr : Type u} {Q : Type v}
-    (prefixOf : Nat → Tr → Q) (T : Nat) {DriftFree : Tr → Prop}
-    {tSafe tDriftLater : Tr}
-    (hSamePrefix : prefixOf T tSafe = prefixOf T tDriftLater)
-    (hSafe : DriftFree tSafe)
-    (monitorFlags : Q → Bool)
-    (hSound : ∀ t, DriftFree t → monitorFlags (prefixOf T t) = false) :
-    monitorFlags (prefixOf T tDriftLater) = false :=
-  soundPrefixMonitorPassesBad prefixOf T hSamePrefix hSafe monitorFlags hSound
+/-- Constructive `Init`-only range `[start, start + n)` (`0` axioms, no `List.range`). -/
+def rangeFrom (start : Nat) : Nat → List Nat
+  | 0 => []
+  | n + 1 => start :: rangeFrom (start + 1) n
 
-/-- **Attention Geometry Does Not Entail Normative Priority (`attentionGeometryNotEntailsNormativePriority`, P1 obstruction, `0` axioms, `独 ⊭`):**
-instantiates `Dao.Core.Kernel.Boundaries.ParamIndep.notEntails`: any descriptive law `law d v` of focus
-and compression that is invariant across priority parameters `V` cannot entail a normative target
-`PriorityTarget : V → Prop` whenever any counter-priority `v₀` violates `PriorityTarget`. -/
-@[pillar P1 obstruction, refines Dao.Core.Kernel.Boundaries.ParamIndep.notEntails]
-theorem attentionGeometryNotEntailsNormativePriority {D : Type u} {V : Type v}
-    {law : D → V → Prop} (ind : ParamIndep law)
-    {PriorityTarget : V → Prop}
-    (hEntails : ∀ d v, law d v → PriorityTarget v)
-    {v₀ : V} (hFails : ¬ PriorityTarget v₀) {d : D} {v : V} :
-    ¬ law d v :=
-  ind.notEntails hEntails hFails
+private theorem rangeFromLength (start : Nat) : ∀ n : Nat, (rangeFrom start n).length = n
+  | 0 => rfl
+  | n + 1 => congrArg Nat.succ (rangeFromLength (start + 1) n)
+
+private theorem rangeFromMemIff :
+    ∀ (n start d : Nat), d ∈ rangeFrom start n ↔ start ≤ d ∧ d < start + n
+  | 0, start, d => by
+    constructor
+    · intro h; cases h
+    · intro ⟨hLo, hHi⟩
+      exact False.elim (Nat.not_lt_of_ge hLo (by rw [Nat.add_zero] at hHi; exact hHi))
+  | n + 1, start, d => by
+    constructor
+    · intro h
+      cases h with
+      | head =>
+        exact ⟨Nat.le_refl start, Nat.lt_of_lt_of_le (Nat.lt_succ_self start)
+          (Nat.add_le_add_left (Nat.succ_le_succ (Nat.zero_le n)) start)⟩
+      | tail _ hTail =>
+        have ⟨hLo, hHi⟩ := (rangeFromMemIff n (start + 1) d).mp hTail
+        have hEq : (start + 1) + n = start + (n + 1) := by
+          rw [Nat.add_assoc, Nat.add_comm 1 n]
+        exact ⟨Nat.le_trans (Nat.le_succ start) hLo, hEq ▸ hHi⟩
+    · intro ⟨hLo, hHi⟩
+      cases Nat.eq_or_lt_of_le hLo with
+      | inl hEq =>
+        rw [← hEq]
+        exact List.mem_cons_self ..
+      | inr hLt =>
+        have hEq : start + (n + 1) = (start + 1) + n := by
+          rw [Nat.add_assoc, Nat.add_comm n 1]
+        have hTail : d ∈ rangeFrom (start + 1) n :=
+          (rangeFromMemIff n (start + 1) d).mpr ⟨hLt, hEq ▸ hHi⟩
+        exact List.mem_cons_of_mem start hTail
+
+/-- **Budget Capacity Selection Neutrality (`budgetCapacitySelectionNeutrality`, P1 obstruction, `0` axioms, `独 ⊭`):**
+given any budget `1 ≤ B < N`, both `rangeFrom 0 B` and `rangeFrom 1 B` satisfy every capacity-wall
+constraint (`length ≤ B`, all dims `< N`, `N - B ≤ countUncovered N`, and incomplete coverage), so the
+capacity law is genuinely `ParamIndep` over `keepZero : Bool` and never entails keeping dim `0`. -/
+@[pillar P1 obstruction]
+theorem budgetCapacitySelectionNeutrality (B N : Nat) (hBPos : 1 ≤ B) (hBudget : B < N) :
+    let chosen : Bool → List Nat := fun keepZero => cond keepZero (rangeFrom 0 B) (rangeFrom 1 B)
+    let CapacityLaw : Unit → Bool → Prop := fun _ keepZero =>
+      (chosen keepZero).length ≤ B ∧
+      (∀ d, d ∈ chosen keepZero → d < N) ∧
+      N - B ≤ countUncovered N (chosen keepZero) ∧
+      ¬ (∀ i, i < N → i ∈ chosen keepZero)
+    ParamIndep CapacityLaw ∧
+    CapacityLaw () true ∧
+    CapacityLaw () false ∧
+    (0 ∈ chosen true) ∧
+    (0 ∉ chosen false) ∧
+    ¬ (∀ d v, CapacityLaw d v → 0 ∈ chosen v) := by
+  intro chosen CapacityLaw
+  have hLenTrue : (chosen true).length ≤ B := by
+    change (rangeFrom 0 B).length ≤ B
+    rw [rangeFromLength 0 B]
+    exact Nat.le_refl B
+  have hLenFalse : (chosen false).length ≤ B := by
+    change (rangeFrom 1 B).length ≤ B
+    rw [rangeFromLength 1 B]
+    exact Nat.le_refl B
+  have hBoundTrue : ∀ d, d ∈ chosen true → d < N := by
+    intro d hd
+    have h := (rangeFromMemIff B 0 d).mp hd
+    rw [Nat.zero_add] at h
+    exact Nat.lt_trans h.2 hBudget
+  have hBoundFalse : ∀ d, d ∈ chosen false → d < N := by
+    intro d hd
+    have h := (rangeFromMemIff B 1 d).mp hd
+    have hLe : 1 + B ≤ N := by
+      rw [Nat.add_comm 1 B]
+      exact hBudget
+    exact Nat.lt_of_lt_of_le h.2 hLe
+  have hTrue : CapacityLaw () true :=
+    ⟨hLenTrue, hBoundTrue,
+     missingDimsCountLowerBound B N (chosen true) hLenTrue,
+     compressionAttentionCapacityWall B N hBudget (chosen true) hLenTrue⟩
+  have hFalse : CapacityLaw () false :=
+    ⟨hLenFalse, hBoundFalse,
+     missingDimsCountLowerBound B N (chosen false) hLenFalse,
+     compressionAttentionCapacityWall B N hBudget (chosen false) hLenFalse⟩
+  have hInd : ParamIndep CapacityLaw := by
+    intro _ v v' _
+    cases v' with
+    | true => exact hTrue
+    | false => exact hFalse
+  have hHasZero : 0 ∈ chosen true :=
+    (rangeFromMemIff B 0 0).mpr ⟨Nat.le_refl 0, by rw [Nat.zero_add]; exact hBPos⟩
+  have hNoZero : 0 ∉ chosen false := fun h =>
+    Nat.not_succ_le_zero 0 ((rangeFromMemIff B 1 0).mp h).1
+  exact ⟨hInd, hTrue, hFalse, hHasZero, hNoZero,
+    hInd.cannotEntail (Target := fun v => 0 ∈ chosen v) (d := ()) hTrue hNoZero⟩
 
 end Dao.Core.Extensions.AttentionAndCompression
