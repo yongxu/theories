@@ -28,7 +28,7 @@
 | **模世之界（`验 ⊭`）** | [`FiniteLog.lean`](../../formal/Dao/Core/Kernel/FiniteLog.lean)（`splitPassesBad`、`exactRange`） | 两条容许轨迹前缀相同而后分岔为一安一危时，只看该前缀且零误报的警报必漏危险（`NEVER_CERTIFIED_BY_FINITE_LOGS`）。 |
 | **律义之界（`独 ⊭`）** | [`Boundaries.lean`](../../formal/Dao/Core/Kernel/Boundaries.lean) | 同一套动力学与互斥价值取向都相容时，动力学本身逻辑上推不出「应当」选哪一种（`PARAM_INDEP_UNDECIDABLE`）。 |
 
-**本轮 Path-A 纪律**：零新增合成玩具实验、零新增 `.lean` 文件、[`docs/LOOP.md`](../LOOP.md) 的 `L11` 停机线原封不动。
+**本轮 Path-A 纪律**：零新增合成玩具实验、零新增 `.lean` 文件、不改 [`docs/LOOP.md`](../LOOP.md) 的 `L11` 行。
 
 ---
 
@@ -113,7 +113,7 @@
 | :--- | :--- | :--- |
 | **Era 1（2026-12-12–16）· Astra 6.3 Desktop** | `gpt-6.3-astra`：`52` 桌面线程消耗约 `7.75B–7.76B` tokens（注：不同口径快照计全工作树为 `316` 或 `319` 线程 / `~8.64B`）；`aabafd31cf..36e7c10268` 30 小时内影子 `.lean` **`+2,762`**（`513→3,275`，含 `a8d13fe604` 尾注 `3,278`），同期 `formal/`/`wen/`/`mirror/` **0 行改动**（`DE-14`）。[`FUTURES.md`](../../history/explorations/direction-review-20261216/organizing-action/FUTURES.md) 种子提交 `3241b78e44`..`b1f00351b0`。 | **切仓失忆（`DE-32`）**：`49,176→986` 文件却留 `1,050` 反向引用；记忆摘要冻在 Dec 11。`FUTURES.md:153` 原文警示 *「how the first draft ever makes a distinction worth testing **to the writer**」* 在 [`DistinctionGenesis.lean`](../../formal/Dao/Alignment/Theory/DistinctionGenesis.lean) 中仍开放。 |
 | **Dec 17–21 过渡期 · 范围精确核对** | `8f7f4186cf`（Dec 17 22:22）仅改 `AGENTS.md` **2 行**，暂停**外部 Codex/Astra 只读审阅**（因额度），**并非**暂停全部 Codex 活动。本地 `~/.codex/sessions/2026/12/{19..21}` 在不同过滤口径下实存 `724`（行首 `cwd` 匹配 `/theories`：`7+35+682`）至 `763`（全文含 `/Users/ren/theories`：`8+43+712` / 共 `914` 文件）个 JSONL 会话（含 Dec 20/21 `vscode` 桌面线程）。 | **关键 SHA 纠偏**：`b13d8d6a67`（Dec 21 20:54）**新增** 6 个 Lean 文件；**`b086b024d2`**（Dec 21 22:23）标注 `12` 个文件（`7 RETRACTED / 5 NARROWED`），**`3266dcb0d6`**（22:25）补齐其余 `4` 个（`3 RETRACTED / 1 NARROWED`），合称 `DE-40` **`10/6`**（原账本 `DE-40` 简写仅点出 `b086b024d2`）。`737726b9f5` 撤回 `Q14 v1` 零泄漏声称（`DE-37`）。 |
-| **Era 2 · Antigravity Q14 / Open-Probe / 解除暂停** | `cca877c4d1` → `737726b9f5`（v1 撤回）→ `fb993bf45d`（v2 Gate 0）→ `8ff1d77915`（`416` 轮盲测，`K1`/`K3` 判杀）→ `c4cc194dee`（`OpenProbeWall` + [`q14-open-probe-v1`](../../empirical/agents/q14-open-probe-v1/RESULTS.md)）→ `ec8467e617`（收窄 + 停机线）→ `d8a3412638`（解除审阅暂停）。 | `q14-open-probe-v1` 确定性 `32/32` 依赖人工预给 **`240` 条候选电路**，对照弃权 `0/8`；外部模型 `gpt-4o-mini 2/8`、`deepseek 0/8`。`ec8467e617` 落下停机线：**不再新增合成 `Q14` 模块。** |
+| **Era 2 · Antigravity Q14 / Open-Probe / 解除暂停** | `cca877c4d1` → `737726b9f5`（v1 撤回）→ `fb993bf45d`（v2 Gate 0）→ `8ff1d77915`（`416` 轮盲测，`K1`/`K3` 判杀）→ `c4cc194dee`（`OpenProbeWall` + [`q14-open-probe-v1`](../../empirical/agents/q14-open-probe-v1/RESULTS.md)）→ `ec8467e617`（收窄 + 停机线）→ `d8a3412638`（解除审阅暂停）。 | `q14-open-probe-v1` 确定性 `32/32` 依赖人工预给 **`240` 条候选电路**，对照弃权 `0/8`；外部模型 `gpt-4o-mini 2/8`、`deepseek 0/8`。`ec8467e617` 当时写下「不再新增合成 `Q14` 模块」的停机线；Ren 已于 2026-12-23 把停机线整体删去。 |
 | **Dec 21–22 · 含 Ren 直接对话谱系的时间窗** | `554e19c4dc..6001fb0dbe`（左开右闭 **`214`** 提交；含首提交 `554e19c4dc^..6001fb0dbe` 为 **`215`** 提交，首父与全量一致；该窗口内含其它无关提交如 `48bdb41225`）+ `b441d55d96`（`23` 文件、`+244/-77`）。 | 回收「非二元信号–环境互塑」「不盲目堆补丁」「严分前提与涌现」。 |
 
 ### 红牌禁区速查（[`dead-ends-and-retractions.zh.md`](../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md) `DE-01..DE-40`）
@@ -128,7 +128,7 @@
 | 切仓失忆与孤立并发 | `DE-32..DE-33` | 归档必留清单与保护引用；方向目标须经 Ren 白话审阅，禁无预算孤立冲刺。 |
 | 切仓后败绩与玩具收口 | `DE-34..DE-40` | `nanoda_bin` ≠ 散文保真；`L5 v2` 隔离；`DE-40`（`b086b024d2`+`3266dcb0d6`）10 撤回禁入 `spine`。 |
 
-**显式冻结与不动清单**：`docs/LOOP.md` `L11` 停机线（不新增合成 `Q14` 的 Lean 模块；合成实验可以继续，Ren 2026-12-23 裁定）· `genesis-seam-a-v2`（不启动）· `L5 v7`（停于 `v6`）· `MIR-RRI-7` 与额外 Track 2B 散文层（不叠加）· 人类认知与真实制度腿（`不做`，`0 B`）· `EX2 v3` / `eval_awareness_v3` GPU（`0` 跑次）· 全部冻结 `FREEZE-SPEC*.json` · 红牌 `DE-01..DE-40`。
+**显式冻结与不动清单**：`L5 v7`（停于 `v6`）· `MIR-RRI-7` 与额外 Track 2B 散文层（不叠加）· 人类认知与真实制度腿（`不做`，`0 B`）· `EX2 v3` / `eval_awareness_v3` GPU（`0` 跑次）· 全部冻结 `FREEZE-SPEC*.json` · 红牌 `DE-01..DE-40`。
 
 ---
 
@@ -146,7 +146,7 @@
 | :--- | :---: | :--- |
 | **1. 延续与变化** | **`open`**（负向拒用 `MQ3`/`Q6`/`UE31b`；另存窄正向 **`EV18 H2`** `0.238361 vs 0.405443`，附标定期与同提交冻结限定） | 预注册盲测多季/生态数据集：事前命名的多维状态在崩溃时点预测上胜过持久性、一维余裕与常数策略。 |
 | **2. 误与偏离** | **`open`**（外部 `AD1` 败于 `B5c`、`EMP1-E3 0/5`、`dep-cut` 败于 `B2_transitive`） | 事前（非事后 CVE/事故）基准：零标签访问下在召回与良性 `F_block` 上同时胜过同任务来源/快照/裸审阅基线（`L5 v7`/`MIR-RRI-7` 已停）。 |
-| **3. 学习与信号–可能** | **`open`**（`L8 B5` 未决；`Q14` 所测外部假设 `K1/K2/K3` 在完整观测轨道判杀，Gemini 缺失另记） | 白板/可验证历史学习系统：无人工菜单/电路/排程，在域切换中胜过同预算随机探测、微偏与常数停止位（不新增合成 `Q14` 的 Lean 模块，不启动 `seam-a-v2`）。 |
+| **3. 学习与信号–可能** | **`open`**（`L8 B5` 未决；`Q14` 所测外部假设 `K1/K2/K3` 在完整观测轨道判杀，Gemini 缺失另记） | 白板/可验证历史学习系统：无人工菜单/电路/排程，在域切换中胜过同预算随机探测、微偏与常数停止位。 |
 | **4. 辨认 / `理`** | **`open`**（`CGG4`、`shared-roots`、`COMPOSITIONAL-DISAMBIGUATION` 均败于简单/无监督基线） | 未参与建表的外部语料或换写/OOD 干预盲测：所提商结构胜过无监督聚类、虚词与标准表征基线。 |
 | **5. 多层 / 组合** | **`open`**（`CCI_quad`、`EV19 H2`、`L11 B3` 均败或零） | 独立于危机日选定集的多体制数据：复合/和声指标胜过同任务等权分散、两两核对与加法基线。 |
 | **6. 共行 / `文` / `敞镜`** | **外部优胜 `open`**（`B1` 仅 `1/3`、`B2_v2` 测中间件未胜改版提示词、`Q5` Leg A(ii) 败、Undo 历史 `SUPPLY_LIMITED`）；**人类腿 `不做`** | (a) `DE-30` 工程侧：把 Rust `daoli_verdict_wasm`、宿主机与 NL 抽取精化接入 `VerdictKernel`；(b) 独立内部工程成果单列如下，**不计入外部优胜**。 |

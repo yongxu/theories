@@ -53,15 +53,17 @@
 | **`MIR-RRI-1..5` 与 `MIR-HW-1-AI`** | `MIR-RRI-1/2/3`、`MIR-RRI-5-BOUNDARY`、`MIR-RRI-5-STATUS-MANIFEST` 全部 **`DEFEATED`**；`MIR-RRI-4-EMPIRICAL` 误拦 `12/12→2/12` 但召回同降（`p=309/1024`）；`MIR-HW-1-AI` **`WITHDRAW`**（AI 评审全在天花板打平，不代表人类）。 | 冻结基线 Defects 原样留档；旧 `boundary_gate.py` 由 `mirror boundary-check` fail-closed 包裹。 |
 | **`MIR-RRI-6`（Track 2B）** | 总判 **`MIXED`**（`RRI-6A INCONCLUSIVE`、`RRI-6B INCONCLUSIVE`、`RRI-6C PASS`）。**Track 2B 纯自由散文优越性 `WITHDRAW` / 不获支持**：剔除结构化摘要 `p12` 与超预算 `p18` 后，**14 对完整覆盖纯散文上 `b=0, c=1, p=1/1, F_block 5/14 vs 4/14`**。全 28 对的 `10` 个独胜全来自结构化动作（`7`）、摘要/引用（`2`）与 `plain` 超 48K 预算（`1`）。 | 真正立得住的增益来自**确定性结构化层**（`action_boundary_gate.py`、SHA-256 摘要、`mirror cite`），而不是在 `claude -p` 上再叠语义审阅层。 |
 | **`Q14` 区分生成外部模型腿** | `K1/K2/K3` 在 `deepseek` 与 `gpt-4o-mini` 上 **`KILLED`**（`gemini` `581` 不可解析，`K2 KILLED`）；盲测队列 `416` 轮同样击穿 `K1`、`Track B` 控制门与 `K3`；`q14-open-probe-v1` 依赖人工预设 `240` 条候选电路且弃权 `0/8`；`B3` 环检查在 v1/v2 均为 **`NULL`**。 | 预训练大模型上难以分离「新生成」与「检索/提示捷径」；正半边保持 `open`。 |
-| **`genesis-seam-a-v1` 收窄** | 总判 **`MIXED`（`3 PASS / 2 DEFEATED`）**：`H1` 败（`13/20, p=0.131588`），`H3` 败（`12/20, p=0.251722`）。按 [`GENESIS-FOUNDATION.zh.md`](design/GENESIS-FOUNDATION.zh.md) 所引 [`ERRATUM.md`](../empirical/synthetic/genesis-seam-a-v1/ERRATUM.md)，**撤回**「残差保留驱动恢复」与「`B3` 探测中途破产」两项归因（新种子 `7001–7020` 探索性复查：不用残差仅靠完整 `x`+探测存活 `16/20`，保留残差不做探测仅 `2/20`；`B3` 全 `20/20` 在破产前 `≥113` 步完成探测）。`H2` 属禁看输入下限（`2.443`），`H4` 属确定性算术（`min_reserve > 82`）。 | **不启动 `genesis-seam-a-v2`。** 收窄为：禁看新方向不能恢复，有完整输入与 `48` 次付费探测者大多能恢复，QBC 未胜随机 `B1`。 |
+| **`genesis-seam-a-v1` 收窄** | 总判 **`MIXED`（`3 PASS / 2 DEFEATED`）**：`H1` 败（`13/20, p=0.131588`），`H3` 败（`12/20, p=0.251722`）。按 [`GENESIS-FOUNDATION.zh.md`](design/GENESIS-FOUNDATION.zh.md) 所引 [`ERRATUM.md`](../empirical/synthetic/genesis-seam-a-v1/ERRATUM.md)，**撤回**「残差保留驱动恢复」与「`B3` 探测中途破产」两项归因（新种子 `7001–7020` 探索性复查：不用残差仅靠完整 `x`+探测存活 `16/20`，保留残差不做探测仅 `2/20`；`B3` 全 `20/20` 在破产前 `≥113` 步完成探测）。`H2` 属禁看输入下限（`2.443`），`H4` 属确定性算术（`min_reserve > 82`）。 | 收窄为：禁看新方向不能恢复，有完整输入与 `48` 次付费探测者大多能恢复，QBC 未胜随机 `B1`。 |
 | **红牌隔离栅栏 <!-- auto:de_range -->DE-01..DE-40<!-- /auto:de_range -->** | 见 [`dead-ends-and-retractions.zh.md`](../history/archaeology/ledgers/dead-ends-and-retractions.zh.md)（如 `DE-02` 伪统一、`DE-03` 预设收益、`DE-09` `by decide` 玩具、`DE-16` 微偏 `51:49`、`DE-37` 题面捷径、`DE-38` 标签神谕、`DE-40` `10 RETRACTED + 6 NARROWED`、`de-novo-veto v1` 8 缺陷），另含生态 `Q6` `EBS-SNOW-CRAB-V1`（Phase 2 `K1 DEFEATED`）与古文两项语言测试 `DEFEATED`。 | 严禁以怀旧或修辞复活红牌强结论；`check_architecture.py` 硬拦截 `RETRACTED` 进入 `spine`。 |
 
-### 我们明确不再做哪些事
+### 几条路现在停在哪里
 
-1. **不再叠加 `MIR-RRI-7` 或复杂自由散文语义层**（Track 2B `b=0, c=1` 已明确不支持）。
-2. **不再新增合成 `Q14` 的 Lean 模块**（合成实验可以继续，Ren 2026-12-23 裁定），也不启动 `genesis-seam-a-v2`。
-3. **不再做 `L5` 外部提交 `v7`**。
-4. **不做人类认知试验腿与真实人类制度腿**（`pilot_runs_ledger.jsonl` = **`0 B`**，机器日志明确标注**不测人类理解**）。
+这里写的是已有的结果和 Ren 已作的决定，不是按类别立的禁令。有了新的根据，就可以重新判断。
+
+1. **自由散文语义层没有测出增益**（Track 2B `b=0, c=1`），目前没有理由再叠一层。
+2. **`Q14` 正半边仍然敞开**。作者自建的合成研究单凭自身回答不了它；`genesis-seam-a-v1` 也没有显示主动挑选探测胜过随机探测。
+3. **`L5` 外部提交停在 `v6`**（Ren 的决定）。
+4. **人类认知试验与真实人类制度这两条腿目前不做**（Ren 的决定；`pilot_runs_ledger.jsonl` = **`0 B`**，机器日志明确标注**不测人类理解**）。
 
 ---
 

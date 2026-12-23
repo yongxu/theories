@@ -10,7 +10,7 @@ set_option backward.match.sparseCases false
 /-!
 # Open Ontology Boundary, Admissible Distinction Genesis & Awareness-of-Limits (`Dao.Alignment.Theory.OpenOntologyBoundary`)
 
-## Honest Scope & `L11` Stop-Line (`DE-30`)
+## Honest Scope (`DE-30`)
 
 This strictly `#[]`-axiom (`Init` + `Dao.Core.{Kernel.{Observation,FiniteLog,Boundaries},
 Structure.OpenCarrierDynamics}` ONLY; zero Mathlib, zero `Lean`, zero `propext`, zero
@@ -22,7 +22,7 @@ slice for Route 3 item `T1-09`, with explicit boundary links to:
 - `T1-11` (observer awareness-of-limits / self-readout blindness:
   `selfAuditCannotDetectOwnBlindness`, `awarenessLimitViaFiniteLog`).
 
-**Strict `docs/LOOP.md` `L11` stop-line:**
+**What this module does not do (`docs/LOOP.md`, row `L11`):**
 - This module contains **zero** synthetic discrete toy `Q14` circuits, **zero** pre-fed menu
   or oracle-probe constructions, and **zero** claim to close the positive half of `Q14`.
 - It proves why any fixed finite menu / feature quotient cannot resolve an unindexed novel

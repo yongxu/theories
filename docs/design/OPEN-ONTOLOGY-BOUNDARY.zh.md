@@ -1,7 +1,7 @@
 # 开放本体边界、可采信区分生成准入与认知限度（`T1-09` / `T1-05` / `T1-11`）
 
-> **定位与 `L11` 停机线**：本文收口路线 3 的 `T1-09`（源起 `archive/v1-final:sources/15-codex-theory-conversations/2026-10-29-formations-that-read.md:L7-L17` 与 `archive/v1-final:sources/15-codex-theory-conversations/2026-12-03-complete-north-star-situational-awareness-and-morphology.md:L7-L15`），并给出与 `T1-05`（动态行动边界）和 `T1-11`（自知局限）的形式衔接。
-> **严格遵守 `docs/LOOP.md` `L11` 停机线**：**零**新增离散玩具 `Q14` 模块、**零**预置菜单或神谕探测电路、**零**宣称闭合 `Q14` 正半边。`Q14` 正半边仍保持 **`open`**。
+> **定位**：本文收口路线 3 的 `T1-09`（源起 `archive/v1-final:sources/15-codex-theory-conversations/2026-10-29-formations-that-read.md:L7-L17` 与 `archive/v1-final:sources/15-codex-theory-conversations/2026-12-03-complete-north-star-situational-awareness-and-morphology.md:L7-L15`），并给出与 `T1-05`（动态行动边界）和 `T1-11`（自知局限）的形式衔接。
+> **本文没有做什么**：没有新增离散玩具 `Q14` 模块，没有预置菜单或神谕探测电路，也不宣称闭合 `Q14` 正半边。`Q14` 正半边仍保持 **`open`**。
 
 ## 1. 现役落点
 

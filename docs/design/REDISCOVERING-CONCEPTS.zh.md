@@ -151,7 +151,7 @@ $$
 - **归一化 × 残差（`Exp 3A`，8 维正交干扰子空间，$L\in\{4,8,12\}$，10 种子）**：接续并清理 `pt2-revisit` 的流形外探针问题。在 $L=12$、第一阶段主任务准确率打平（`0.9692` vs `0.9701`）时，冻结主干后的流形内因果遮蔽准确率上 `PreNorm_Residual` 胜过无归一化 `Unconstrained_ResNet`（`0.8430` vs `0.7994`，`+4.36 pp`，`10/10` 种子全胜，Wilcoxon $p=0.000977$，主任务附带翻转仅 `0.0069` vs `0.0052`，**`F3A2 SUPPORTED`**），亦胜过 `PostNorm_Residual`（`0.7519`，`+9.11 pp`，`F3A1 PRENORM_BETTER`）；无残差 `Plain_NormMLP` 将 8 维干扰彻底抹平（`R²_mlp = -0.0043`，遮蔽 `0.4989`，`plain_erasure CONFIRMED`）；全部架构 `DE-22` `readable_not_controllable = False`。
 - **注意力饱和与「静默遗忘」（`AttentionAndICL` §6 + `Exp 3B`）**：在已有 softmax 饱和理论（非新数学）上，[AttentionAndICL](../../formal/Dao/Learning/Neural/AttentionAndICL.lean) 的 `singleWinnerAttentionGradBound`、`singleWinnerWakeupStepBound` 与 `singleWinnerDiscreteGDWakeupWall` 在**单胜者主导**前提下给出离散梯度下降唤醒步数下界 $e^{\beta\Delta_T}\ge e^{\beta\Delta_0}-T\eta\beta^2 C_n$。但端到端 2 层因果 Transformer 实证（`Exp 3B`，两阶段，Phase B 含 0% 稀有规则，10 种子）对「纯路由静默遗忘」**诚实判负（`silent_forgetting DEFEATED`）**：第 1800 步时稀有规则准确率由 `0.9990` 跌至 `0.0008`（`DE-17: 4/5111/0/5`），因果移植 Phase A 注意力权重仅拉回至 `0.0035`（`+0.0027`，$p=0.0328$；中段第 600 步峰值仅 `+0.1184`，`B2_temp` 拉回 `6.98%`），说明端到端训练中下游 `W_V`/MLP 覆盖已将旧回路一并抹除，而非单纯「信息完好却未被注意」。
 
-> **总检视（不扩壳停机线）。** 上述重建表明：把原问放回连续、有噪声的真实数学与训练网络后，既有立得住的边界（`Exp 3A` 的 Pre-Norm×残差保留与 `Exp 2` 的横向失稳阈值 $\gamma_c$），也有必须当场收回的过强设想（`Exp 1` 持续反转不胜 L2、`Exp 2` 分化不自动抗干扰、`Exp 3B` 端到端遗忘并非纯路由饥饿）。
+> **总检视。** 上述重建表明：把原问放回连续、有噪声的真实数学与训练网络后，既有立得住的边界（`Exp 3A` 的 Pre-Norm×残差保留与 `Exp 2` 的横向失稳阈值 $\gamma_c$），也有必须当场收回的过强设想（`Exp 1` 持续反转不胜 L2、`Exp 2` 分化不自动抗干扰、`Exp 3B` 端到端遗忘并非纯路由饥饿）。
 
 <a id="closure"></a>
 ## 阶段收口与保留线索（2026-12-21）
