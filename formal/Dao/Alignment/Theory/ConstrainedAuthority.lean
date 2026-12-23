@@ -17,7 +17,7 @@ Pure `Init`-only, strictly zero-axiom (`#[]`) formalization of Route 3 items `T1
    - Explicit entrant-exclusion cost witness: each 9-round reversible buildup
      cycle excludes `2` untaught entrants (`34` admitted vs `36` baseline),
      giving a concrete objective-reversal theorem keeping `独 ⊭` open.
-2. Symmetric same-information, same-budget, same-horizon comparison across
+2. Comparison over the same scenario and horizon, with stipulated capacities, across
    `expand` (temporary constrained authority with sunset/recall), `maintain`
    (decentralized fixed rule), and `contract` (authority shrinkage): none of
    the three modes dominates universally.
@@ -27,7 +27,7 @@ Pure `Init`-only, strictly zero-axiom (`#[]`) formalization of Route 3 items `T1
    a genuine coordination advantage can survive equalized information.
 4. Exact necessary-and-sufficient conditions where temporary reversible
    authority strictly beats both permanent centralization and permanent fixed
-   rules under equal information, budget, and horizon, plus explicit overstay
+   rules over the same scenario and horizon, plus explicit overstay
    (failed-sunset) and `rB` witnesses.
 
 Scope boundary: all models here are transparent author-built discrete systems.
@@ -1730,8 +1730,9 @@ def maintainWinsScenario : RegimeScenario :=
 def contractWinsScenario : RegimeScenario :=
   { expandWinsScenario with shockDemand := 2, steadyDemand := 2 }
 
-/-- All three authority modes strictly win under equal info, budget, and horizon
-when the underlying crisis/steady demand changes. No mode dominates universally. -/
+/-- Each of the three authority modes strictly wins somewhere as crisis/steady demand
+changes, over the same horizon and with stipulated capacities (`sharedInfo` and
+`budget` do not enter `regimeCost`). No mode dominates universally. -/
 theorem allThreeModesCanStrictlyWin :
     (regimeCost expandWinsScenario .expand < regimeCost expandWinsScenario .maintain ∧
       regimeCost expandWinsScenario .expand < regimeCost expandWinsScenario .contract) ∧

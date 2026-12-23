@@ -36,4 +36,4 @@
 - **共同遗漏天花板（Astra ceiling）**：若 `π_model` 与 `π_lang` **同时**遗漏某个真实世界变量，前向双投影看不到任何内部损失，也**不能**自动发现该变量缺失；只有在经验对抗失败后才能落入 `KER_PI_MODEL_DEFEAT_NO_TWIN`（或具备孪生见证时落入 `KER_PI_MODEL_FIBER_COLLAPSE`）。
 - **自由散文边界**：`mirror/boundary_gate.py` 的 Track 2B 撤回与 `DE-34` 保持不变；本模块要求显式结构化输入，不宣称能直接审计未结构化的自然语言。
 - **既有切仓遗留缺口**：`wen/bridge/test_frontdoor_and_monitor.py` 依赖切仓前归档的 `daoli.wasm_client`（`wen/bridge/wasm_backend.py:12`），现役 `main` 无法直接运行该旧测试；本次对 `online_monitor.py` 的改动已用 `py_compile` 与 AST 常量检查单独核验。
-- **账本克制**：本轮不改动 `docs/LOOP.md`与任何冻结模块，也不把 `author-built` 受控夹具结果登记为外部现实突破。
+- **账本克制**：本轮不改动 `docs/LOOP.md` 与任何冻结模块，也不把 `author-built` 受控夹具结果登记为外部现实突破。

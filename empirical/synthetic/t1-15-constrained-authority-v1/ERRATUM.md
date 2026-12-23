@@ -10,7 +10,7 @@
 
 ## 1. The protocol was rewritten after results existed
 
-The first commit (`49104a88a5`, 13:30) contained the protocol, the code, the hash lock and the results together. Nothing in git shows the predictions existing before the results. Commit `f7fd7e3914` (14:27) then changed H3 and H5 inside the section headed "Pre-Registered Hypotheses and Rival Baselines", re-hashed the lock and kept every `PASS`. Neither fact was stated in this folder.
+The first commit (`49104a88a5`, 13:30) contained the protocol, the code, the hash lock and the results together. Nothing in git shows the predictions existing before the results. Commit `f7fd7e3914` (14:27) then changed H3 and H5 inside the section headed "Pre-Registered Hypotheses and Rival Baselines", re-hashed the lock and kept every `PASS`. Its commit message says it answers an outside review's findings. This folder stated neither the single commit nor the rewrite.
 
 So "pre-registered" should be read as "specified", and `FREEZE-SPEC.json` as a hash lock on the current files, not as evidence that the predictions came first. The first wording was:
 
@@ -19,7 +19,9 @@ So "pre-registered" should be read as "specified", and `FREEZE-SPEC.json` as a h
 
 ## 2. H5: not met as first written
 
-On the first sweep, the longest delay (`12`) gives a tie, `160 = 160`. Temporary authority loses nowhere in it. Delays `13` and `16`, and the split into "tie" and "strict loss", were added afterwards. The first strict loss, at delay `13` (`167 > 160`), is correct arithmetic and a later addition.
+The first protocol listed delays up to `12`. At `12` the costs tie, `160 = 160`, so temporary authority loses at none of the listed delays. The first program nevertheless reported `12` as the delay where it loses, because it counted a tie as a loss. It also ran delay `16`, which the protocol did not list, and there temporary authority does lose (`184 > 160`). So a loss was already in the first results, but not where the protocol or `RESULTS.md` placed it.
+
+Commit `f7fd7e3914` then added delay `13` (`167 > 160`), separated ties from losses, and put `13` and `16` into the protocol's list. The second half of H5, the budget-matched credit, is met as written.
 
 **Corrected verdict:** `NOT_MET_AS_FIRST_WRITTEN`.
 
