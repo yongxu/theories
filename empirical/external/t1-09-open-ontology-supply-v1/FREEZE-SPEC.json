@@ -4,7 +4,7 @@
   "note": "Locks ONLY experiment-local Gate-0 supply audit files; never locks formal/, mirror/, wen/.",
   "locked_sha256": {
     "empirical/external/t1-09-open-ontology-supply-v1/PROTOCOL.md": "8d97fcab3af6667295770a821aed245ea70d5905710105553124d9d17ae0a8e4",
-    "empirical/external/t1-09-open-ontology-supply-v1/audit_matrix.json": "8977ec989092895f2bac042ef57257b54e5871407b8f58436187ba5894d83e08",
+    "empirical/external/t1-09-open-ontology-supply-v1/audit_matrix.json": "4f56b56f9f06f502e0328df5e96720babd6b79e7929624725769f913825a4cb2",
     "empirical/external/t1-09-open-ontology-supply-v1/run_supply_audit.py": "93029cc68fdc753ce16c21526f5ceec89444988a3d8e064049c0aae1ca320dc7"
   }
 }

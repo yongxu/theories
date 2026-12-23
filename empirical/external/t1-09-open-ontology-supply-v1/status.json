@@ -16,7 +16,7 @@
   "freeze_spec_path": "empirical/external/t1-09-open-ontology-supply-v1/FREEZE-SPEC.json",
   "freeze_files_verified": 3,
   "summary_path": "empirical/external/t1-09-open-ontology-supply-v1/results/supply_audit_summary.json",
-  "summary_sha256": "c4a2cec5b76abefc42d2cfda405058d9f078139fb89417c3b405349e815e58aa",
+  "summary_sha256": "aaa54365985a1abb412dcf3eabe0b7b4f4244605589911d494c86fe1832d0009",
   "results_path": "empirical/external/t1-09-open-ontology-supply-v1/RESULTS.md",
   "quarantined": false
 }
