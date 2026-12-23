@@ -64,6 +64,7 @@ import Dao.Analysis.Decision.DelayedQuestion
 import Dao.Analysis.Decision.Blackwell
 import Dao.Analysis.Decision.ProbeControl
 import Dao.Analysis.Decision.ReadBudget
+import Dao.Analysis.Decision.UnifiedCommunicationCost
 
 /-!
 # Domain-Free Mathlib Substrate Barrel (`Dao.Analysis`, Rank 1)
