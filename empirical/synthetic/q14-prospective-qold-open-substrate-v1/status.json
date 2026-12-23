@@ -1,0 +1,26 @@
+{
+  "experiment_id": "Q14-PROSPECTIVE-QOLD-OPEN-SUBSTRATE-V1",
+  "suite": "q14-prospective-qold-open-substrate-v1",
+  "status": "COMPLETED_SINGLE_SHOT",
+  "standing": "author-built",
+  "verdict": "SUPPLY_LIMITED",
+  "freeze_commit": "07796b8ea2d283bbc9929972a394eff84bbfca83",
+  "freeze_spec_sha256": "02bfb631da1b7f7f6fab8b41a7f570f92468a636bfdb91331306b4cc6df84681",
+  "gs_mixed_worlds": 0,
+  "gs_worlds_total": 4,
+  "gs_world_viable_counts_train_heldout": {"W1": "0/24,0/24", "W2": "23/24,22/24", "W3": "0/24,0/24", "W4": "0/24,0/24"},
+  "nc_mixed": true,
+  "nc_g4_false_alarm": false,
+  "nc_exercised_reading_B": false,
+  "post_hoc_design_flaws": [
+    "SPEC4 omits spatial means, so it is not a refinement of QOld",
+    "H3 measured with SPEC4 alone misses pre-existing information visible to QOld (control: QOLD4 7/8 vs MAJ 5/6 at t=0)"
+  ],
+  "post_hoc_tuning": false,
+  "runtime_seconds_wall": 56.6,
+  "runtime_target_met": false,
+  "q14_positive_half_closed": false,
+  "l11_stop_line_preserved": true,
+  "lean_files_added": 0,
+  "external_empirical_validation": false
+}
