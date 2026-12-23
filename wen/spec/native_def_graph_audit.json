@@ -1043,7 +1043,7 @@
       "formal/Dao/Alignment/Theory/CompatBoundary.lean": "701266ecdc7614be309b317243c81beb854f5fa9cd854e1afdeb5dab0d0bb7be",
       "formal/Dao/Alignment/Theory/CompatCore.lean": "14c38566fd7f6ab0199d49276c385ec55713874c06b1a90d7332a30ba4f37b41",
       "formal/Dao/Alignment/Theory/CompositionalBottleneck.lean": "917b2f9012d27dde2c00fb21d063a4d3ce2a33fa1582c726e42ad6bc496a6b83",
-      "formal/Dao/Alignment/Theory/CompoundingLockIn.lean": "366efe41d6b9846237cb8d18c70387c7fe262f8fd04144a22647496001721ef0",
+      "formal/Dao/Alignment/Theory/CompoundingLockIn.lean": "b4e6937a56570aa53ec22d81fdd0d376532f509e5e4f0783b1843af19bbbbc35",
       "formal/Dao/Alignment/Theory/CompressionSpillover.lean": "4abe75489e30c48eefe8c56588707d358f5400417937596ed913646539a0b5a4",
       "formal/Dao/Alignment/Theory/ConcurrentHandoffBounds.lean": "359095749ffdade04ecbf3771e3840668a57b93a5da96c7498a1897983b56524",
       "formal/Dao/Alignment/Theory/ConstrainedAuthority.lean": "61e475f0f3baf36330537b5a05e8307a5386b48635b32bc57f52cba8282e2c8d",

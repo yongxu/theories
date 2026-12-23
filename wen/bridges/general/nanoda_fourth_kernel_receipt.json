@@ -77,23 +77,24 @@
     {
       "target": "GeneralCorpus",
       "source_path": "wen/bridges/general/export/GeneralCorpus.lean",
-      "source_sha256": "df69e1125ffee9a1ea25f59a9567d45e0d29e5719de449d72afeee91a6a5a336",
+      "source_sha256": "98e5eddd44f3680f95ac953c3809bf4998a523f0882cd90aa411936acf26fdd8",
       "export_mode": "wencone_theorem_roots",
       "export_roots_count": 457,
       "owned_declarations_count": 25176,
       "exported_declaration_blocks": 12934,
       "checked_declarations_count": 12934,
-      "export_bytes": 19583716,
-      "export_sha256": "9c8fba104059daacedbc752959a05fcb97a9c3cb7d7b22d646512c954801c77b",
+      "export_bytes": 19558402,
+      "export_sha256": "a9baeb2a83aa3c9f52f44b9a333f57c6934414986ea44af5c72efc3539f5b5bf",
       "permitted_axioms": [],
       "axioms_observed": [],
       "sorry_count": 0,
       "returncode": 0,
-      "elapsed_ms": 40905,
+      "elapsed_ms": 4801,
       "stdout_summary": "Checked 12934 declarations with no errors",
-      "entry_digest_sha256": "21e1c981b38e91fb223e96307e21cb6d61707b3397facb661f41d176709ea2ca"
+      "entry_digest_sha256": "f8714da23cb720f98b5027cc1bb2f48ade9a95c2284caa5f6e7641ccf4d9e776",
+      "checked_at_utc": "2026-12-23T19:35:45Z"
     }
   ],
   "statement_fidelity_note": "nanoda_bin independently verifies proof-object type-checking soundness and strict zero-axiom closure (permitted_axioms=[], unpermitted_axiom_hard_error=true) over the lean4export v3.1.0 NDJSON declaration cones ONLY. It does NOT establish prose-to-statement fidelity, empirical validity, or cross-language AST equivalence (which are audited separately by check_xing_lean_rust_parity.py and statement review).",
-  "receipt_digest_sha256": "6ddad0535d27a7d79cf1d6c30b04d708e485197404926707f3e184f2def9b26a"
+  "receipt_digest_sha256": "6709b4e3c42351724ddfc29a38e87527a7fa503e8c9f210768a590986db6d1e2"
 }

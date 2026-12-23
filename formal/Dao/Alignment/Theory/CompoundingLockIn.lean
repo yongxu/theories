@@ -156,8 +156,10 @@ structure CompoundingState where
 def Wins (s : CompoundingState) : Prop :=
   s.counterCap < s.leadCompute
 
-/-- Irreversibility lock-in threshold: the leader's compute exceeds counter-capacity by at least
-`p.lockMargin`. Note that starting unlocked (`¬ Locked p s₀`) is explicit and testable. -/
+/-- Lock-in threshold: the leader's compute exceeds counter-capacity by at least `p.lockMargin`.
+This describes one state; it does not say that the state lasts. `EndogenousLockIn.lateGateStillReverts`
+gives conditions under which a lead past this threshold falls back below it. Note that starting
+unlocked (`¬ Locked p s₀`) is explicit and testable. -/
 def Locked (p : CompoundingParams) (s : CompoundingState) : Prop :=
   s.counterCap + p.lockMargin ≤ s.leadCompute
 
@@ -322,7 +324,7 @@ theorem compoundingDefectVisibleSucc (p : CompoundingParams) (defectSched : Nat 
 Starting from `¬ Locked p s₀` with an initial reversible edge `Wins s₀`, even when a defect is
 publicly visible from round `0` onward (`s₀.defectVisible = true` and
 `∀ t, defectSched (t + 1) = true`), as long as reinvestment stays coupled to win-share with
-`p.counterStep < p.reinvest`, the trajectory STILL crosses into irreversible lock-in at
+`p.counterStep < p.reinvest`, the trajectory STILL crosses the lock-in threshold at
 `lockInHorizon p s₀` and remains locked forever while displaying the defect at every round. -/
 theorem defectVisibleStillLocks (p : CompoundingParams) (defectSched : Nat → Bool)
     (s₀ : CompoundingState) (hUnlocked : ¬ Locked p s₀) (hEdge : Wins s₀)
