@@ -1,0 +1,134 @@
+{
+  "experiment_id": "Q14-PROSPECTIVE-QOLD-OPEN-SUBSTRATE-V1",
+  "freeze_note": "Frozen before any held-out trajectory was generated. The only simulation runs before this freeze were (a) a timing/finiteness check on engineering seed 999999 (one Gray-Scott run at F=0.03,k=0.06 and one Allee run, 1000 steps; only elapsed time and an all-finite flag were printed) and (b) unit tests on tiny configurations with seeds >= 7000000. No outcome, QOld value or observer score from any frozen configuration was seen before this freeze.",
+  "locked_files": {
+    "PROTOCOL.md": {
+      "bytes": 10400,
+      "sha256": "9abcb282614cbd7fe76764727fd6ee0dc8f4377de09dc70608533cfcdac04c2a"
+    },
+    "prospective_eval.py": {
+      "bytes": 23175,
+      "sha256": "929351f35d1aa1fe7db921f859466b62f75e97eb98577db5cdb356c193b31074"
+    },
+    "substrate.py": {
+      "bytes": 4554,
+      "sha256": "3f1910a2506fe9dfe3a5b526ec7daf79088ef65183fc24cf329e26e30c52cccc"
+    }
+  },
+  "schema_version": 1,
+  "spec": {
+    "allee_control": {
+      "D": 0.2,
+      "a": 0.45,
+      "amp_range": [
+        0.05,
+        0.35
+      ],
+      "dt": 1.0,
+      "mean_range": [
+        0.25,
+        0.55
+      ],
+      "model": "1D periodic bistable (Allee/Nagumo) reaction-diffusion, deterministic, random smooth initial field",
+      "n_modes": 12
+    },
+    "gray_scott": {
+      "Du": 0.2,
+      "Dv": 0.1,
+      "dt": 1.0,
+      "init_noise": 0.01,
+      "init_width": 6,
+      "model": "1D periodic Gray-Scott, explicit Euler, Pearson (1993) grid scaling",
+      "noise_every": 10,
+      "noise_sigma": 0.02,
+      "worlds": [
+        {
+          "F": 0.0367,
+          "k": 0.0649,
+          "name": "W1"
+        },
+        {
+          "F": 0.026,
+          "k": 0.051,
+          "name": "W2"
+        },
+        {
+          "F": 0.022,
+          "k": 0.061,
+          "name": "W3"
+        },
+        {
+          "F": 0.014,
+          "k": 0.047,
+          "name": "W4"
+        }
+      ],
+      "worlds_source": "Recalled from memory of Pearson (1993) Science 261:189 classes and the Munafo xmorphia catalogue (replicating / chaotic region of the (F,k) plane); NOT re-checked against the papers in this session and never adjusted after seeing any trajectory of this implementation."
+    },
+    "labels": {
+      "gs_viable_mean_v_gt": 0.001,
+      "nc_viable_mean_u_gt": 0.5
+    },
+    "n_cells": 48,
+    "observers": {
+      "knn_k": 5,
+      "list": {
+        "MAJ": "training-majority constant (tie -> 0)",
+        "QOLD4": "5-NN on z-scored QOld (4 dims)",
+        "QOLD_BIN": "exact quotient lookup: majority training label in the same QOld tertile cell at time t, fallback MAJ",
+        "RAND4": "5-NN on 4 seeded Gaussian random projections of the raw (u,v) field (96 -> 4 dims), matched-capacity random-feature rival",
+        "RANDSPEC4": "5-NN on 4 seeded Gaussian random projections of the full log spectrum (24 -> 4 dims), matched-input random-feature rival",
+        "SPEC4": "PRIMARY adaptive raw-field observer: 5-NN on log10 mean power of v in 4 dyadic wavenumber bands [1],[2,3],[4..7],[8..n/2] (4 dims)",
+        "SPEC_FULL": "5-NN on log10 power of v at every wavenumber 1..n/2 (24 dims), secondary"
+      },
+      "log_eps": 1e-12,
+      "rand_dim": 4,
+      "rand_feature_seed": 424242,
+      "spec_bands": 4
+    },
+    "qold_definition": "QOld(u,v) = (spatial mean of u, spatial mean of v, population variance of u, population variance of v) at one snapshot. Quotient QOLD_BIN = per-coordinate tertile bins whose cut points are fitted, per condition, on TRAINING runs' snapshots at baseline_times only (no labels, no later times, no held-out runs).",
+    "schedule": {
+      "baseline_times": [
+        0,
+        100,
+        200,
+        300
+      ],
+      "h3_time": 0,
+      "nc_false_alarm_times": [
+        300,
+        1500
+      ],
+      "profile_times": [
+        0,
+        300,
+        750,
+        1500,
+        3000
+      ],
+      "t_end": 6000,
+      "t_obs": 1500
+    },
+    "seeds": {
+      "engineering_seed_timing_only": 999999,
+      "gs_heldout_base": 500000,
+      "gs_train_base": 100000,
+      "n_heldout": 24,
+      "n_train": 24,
+      "nc_heldout_base": 950000,
+      "nc_train_base": 900000,
+      "unit_test_seed_base": 7000000
+    },
+    "thresholds": {
+      "h1_min_minority_fraction": "1/8",
+      "h1_min_split_fraction": "1/10",
+      "h1_min_split_pairs": 5,
+      "h2_alpha": "1/20",
+      "h3_max_gap_over_majority": "1/8",
+      "mixed_min_minority_train": 3
+    },
+    "verdict_rule": "SUPPLY_LIMITED if no Gray-Scott world is mixed by training labels or pooled H1 fails at t_obs; else DEFEATED if pooled H2 fails at t_obs; else PASS if GS H3 passes AND the Allee control is mixed AND the control does not pass the full criterion (H1 and H2 at some nc_false_alarm_time, and H3); else MIXED. Under every verdict q14_positive_half_closed = false (author-built generator fails T1-09 G3)."
+  },
+  "spec_sha256": "02bfb631da1b7f7f6fab8b41a7f570f92468a636bfdb91331306b4cc6df84681",
+  "standing": "author-built"
+}
