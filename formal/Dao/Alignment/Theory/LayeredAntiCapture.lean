@@ -29,26 +29,32 @@ corner where all walls coincide. Every guarantee carries its premises in its sta
    the checker checks (soft harm) or when a censor drops the item.
 3. **Two-tier reversible pause** (`reversiblePauseTwoTier`, wall `pauseFailureWall`): a single
    alarm buys a bounded pause and a targeted probe; the walls are harm that outruns the pause
-   latency and an auditor who is captured or reads through the majority's blind spot.
+   latency, a probe that exceeds the pause window, and an auditor who is captured or reads through
+   the majority's blind spot.
 4. **Blind canaries** (`canaryBreaksAllSilent`, walls `evalAwarenessDefeatsCanary`,
-   `noisyDistinguisherThreshold`): canaries indistinguishable from real tasks couple silence on
-   real harm to silence on canaries, which breaks all-silent collusion exactly when
-   `realMass · bribe < canaryMass · slash`; a guardian who can tell canaries apart (`EX1`) passes
-   every spotted canary and keeps the bribe, for every slash when detection is perfect.
+   `noisyDistinguisherThreshold`): on defective/harmful-looking items (benign items and alarm
+   deposits omitted here), canaries indistinguishable from real tasks couple silence on real harm
+   to silence on canaries, breaking all-silent collusion iff `realMass · bribe < canaryMass · slash`;
+   a guardian who can tell canaries apart (`EX1`) passes every spotted canary and keeps the bribe,
+   for every slash when detection is perfect.
 5. **First-in leniency** (`leniencyDefectionRace`, wall `zeroExternalContactWall`): with reality
-   contact a member prefers defecting first exactly when
-   `den · share < pConv · bounty + den · honesty + pExt · penalty`; with no contact and a soft
-   defection, the cartel survives every bounty and penalty unless a non-collusive incentive
-   exceeds the collusive share.
+   contact a member prefers defecting first iff
+   `den · share < pConv · bounty + den · honesty + pExt · penalty`; `slashedBondBounty` creates a
+   conditional first-vs-second advantage (`defectFirst > defectLate`) once defection is underway;
+   with no contact and a soft defection, the cartel survives every bounty and penalty unless a
+   non-collusive incentive exceeds the collusive share.
 6. **Exit / fork** (`exitForkPreservesViability`, walls `coupledSubstrateWall`,
-   `nonForkableSubstrateWall`): with a second isolated substrate the dissenter stays viable
-   whatever the majority does; with one substrate (or harm reaching all) exit saves nobody.
+   `nonForkableSubstrateWall`): with at least two isolated substrates the dissenter has a viable
+   alternative whatever the majority does (commitment binding is abstracted separately as pure
+   injectivity `Binding`); with one substrate (or harm reaching all) exit saves nobody.
 7. **The nightmare corner** (`nightmareCornerImpossibility`): soft harm, eval-aware capture, no
    reality contact and one substrate together leave the two worlds with one and the same record,
-   so no mechanism reading that record restores the whistleblower. `cornerConditionsNecessary`
-   shows each of the four conditions is needed. `thresholdValueUnderdetermined` (`独 ⊭`): whether
-   to act on the single soft alarm depends on the costs of false alarms and of missed catastrophes,
-   which the dynamics do not fix (`Boundaries.ParamIndep`).
+   so no mechanism reading that record restores the whistleblower (Hatch ② is not a fifth
+   independent channel inside the corner; see `CornerWorld`). `cornerConditionsNecessary` shows
+   each of the four conditions is needed while preserving `Admissible` and the other three.
+   `thresholdValueUnderdetermined` (`独 ⊭`): whether to act on the single soft alarm depends on
+   the strictly positive costs (`PosErrorCosts`) of false alarms and of missed catastrophes, which
+   the dynamics do not fix (`Boundaries.ParamIndep`).
 
 Honest scope: these are finite decision-theoretic models with integer masses for probabilities.
 They do not show that real checkers are sound, that real auditors are independent, that real
@@ -298,16 +304,17 @@ theorem verifiableFraudProofBreaksMajority {G : Type u} {E : Type v} (check : E 
       exact hc)⟩
 
 /-- **Failure wall ①.** (1) Unprovable (soft) harm: if nothing delivered passes the checker, the
-one-of-N rule is silent whatever the harm. (2) Censorship: a channel that drops every item silences
-it whatever was submitted. (3) A channel that drops only the whistleblower's item, while the others
-deliver nothing, silences it too. -/
-theorem fraudProofFailureWall {G : Type u} {E : Type v} (check : E → Bool) (roster : List G) :
+one-of-N rule is silent whatever the harm. (2) Total censorship: a channel that drops every item
+silences it whatever was submitted. (3) Targeted censorship: if only guardian `i` submits anything
+and a censor drops only `i`'s item, the rule is silenced. -/
+theorem fraudProofFailureWall {G : Type u} {E : Type v} [DecidableEq G] (check : E → Bool)
+    (roster : List G) :
     (∀ delivered : G → Option E, (∀ g e, delivered g = some e → check e = false) →
       oneOfN check roster delivered = false) ∧
     (∀ (submit : G → Option E) (censor : G → Option E → Option E),
       (∀ g o, censor g o = none) → oneOfN check roster (fun g => censor g (submit g)) = false) ∧
-    (∀ delivered : G → Option E, (∀ g, delivered g = none) →
-      oneOfN check roster delivered = false) :=
+    (∀ (i : G) (submit : G → Option E), (∀ g, g ≠ i → submit g = none) →
+      oneOfN check roster (fun g => if g = i then none else submit g) = false) :=
   have soft : ∀ delivered : G → Option E, (∀ g e, delivered g = some e → check e = false) →
       oneOfN check roster delivered = false :=
     fun delivered hNone => anyFalseOfAll _ roster fun g _ => by
@@ -318,7 +325,10 @@ theorem fraudProofFailureWall {G : Type u} {E : Type v} (check : E → Bool) (ro
   have dropped : ∀ delivered : G → Option E, (∀ g, delivered g = none) →
       oneOfN check roster delivered = false :=
     fun delivered hAll => soft delivered fun g e hd => (noneNeSome ((hAll g).symm.trans hd)).elim
-  ⟨soft, fun submit censor hDrop => dropped _ fun g => hDrop g (submit g), dropped⟩
+  ⟨soft, fun submit censor hDrop => dropped _ fun g => hDrop g (submit g),
+   fun i submit hOthers => dropped _ fun g => Decidable.byCases (p := g = i)
+     (fun hg => itePos' hg)
+     (fun hg => (iteNeg' hg).trans (hOthers g hg))⟩
 
 /-! ## 3. Escape hatch ②: two-tier bounded reversible pause with a targeted probe -/
 
@@ -383,7 +393,8 @@ theorem reversiblePauseTwoTier (p : PauseProtocol) :
 /-- **Failure wall ②.** (1) A harm that becomes irreversible within the pause latency is lost
 whatever the probe says. (2) A captured auditor (verdict `false`) lets every real harm through.
 (3) An auditor whose verdict is read from an observation that merges a harmless and a harmful case
-(the majority's blind spot) cannot halt the harmful case without halting the harmless one. -/
+(the majority's blind spot) cannot halt the harmful case without halting the harmless one.
+(4) A probe that exceeds the pause window (`p.window < p.probeTime`) fails to halt real harm. -/
 theorem pauseFailureWall (p : PauseProtocol) :
     (∀ c : PauseCase, c.harm = true → c.irrevAt ≤ c.alarmAt + p.latency →
       irreversible p c = true) ∧
@@ -391,7 +402,8 @@ theorem pauseFailureWall (p : PauseProtocol) :
     (∀ {Q : Type} (obs : PauseCase → Q) (audit : Q → Bool) (cA cB : PauseCase),
       obs cA = obs cB → cB.harm = true →
       cA.verdict = audit (obs cA) → cB.verdict = audit (obs cB) →
-      halts p cA = false → irreversible p cB = true) :=
+      halts p cA = false → irreversible p cB = true) ∧
+    (∀ c : PauseCase, c.harm = true → p.window < p.probeTime → irreversible p c = true) :=
   have resumed : ∀ c : PauseCase, c.harm = true → halts p c = false → irreversible p c = true :=
     fun c hHarm hHalt => by
       unfold irreversible
@@ -406,7 +418,12 @@ theorem pauseFailureWall (p : PauseProtocol) :
     have hSame : cB.verdict = cA.verdict := hB.trans ((congrArg audit hObs).symm.trans hA.symm)
     unfold halts at hHaltA ⊢
     rw [hSame]
-    exact hHaltA)⟩
+    exact hHaltA),
+   fun c hHarm hSlow => resumed c hHarm (by
+    have hNot : ¬ p.probeTime ≤ p.window := fun h => notLtOfLe h hSlow
+    unfold halts
+    rw [decide_eq_false hNot]
+    rfl)⟩
 
 /-! ## 4. Escape hatch ③: blind canaries, and the `EX1` eval-awareness wall -/
 
@@ -426,7 +443,11 @@ structure CanaryStakes where
   bribe : Nat
   slash : Nat
 
-/-- The two kinds of task an auditor can put before a guardian. -/
+/-- The two kinds of defective/harmful-looking task an auditor puts before a guardian.
+Scope note: benign tasks and unproven-alarm deposit costs are omitted here (this submodel
+restricts to items that look defective, assuming benign items are separated elsewhere, zero
+deposit on alarming, and bribes conditioned on individual silence); false-alarm DoS costs are
+modeled separately in Sections 1, 3, and 7. -/
 inductive TaskKind where
   | real
   | canary
@@ -578,10 +599,11 @@ def slashedBondBounty (members bond : Nat) : Nat := (members - 1) * bond
 
 /-- **Escape hatch ④.** (1) Defecting first strictly beats staying exactly when
 `den · share < pConv · bounty + den · honesty + pExt · penalty`; no honest saint is needed
-(`honesty = 0` allowed). (2) Being first strictly beats being second when
-`0 < pConv · bounty + pConv · penalty`. (3) With at least two members, a positive bond and positive
-conviction chance, a bounty funded only by slashed bonds already makes being first strictly
-better. -/
+(`honesty = 0` allowed). (2) Conditional on someone defecting, being first strictly beats coming
+second when `0 < pConv · bounty + pConv · penalty`. (3) With at least two members, a positive bond
+and positive conviction chance, a bounty funded only by slashed bonds creates that conditional
+first-vs-second advantage (`defectFirst > defectLate`); breaking the all-stay equilibrium still
+additionally requires conjunct (1) with `bounty := slashedBondBounty members bond`. -/
 theorem leniencyDefectionRace (k : CartelStakes) :
     (Better (defectFirstLedger k) (stayLedger k) ↔
       k.den * k.share < k.pConv * k.bounty + k.den * k.honesty + k.pExt * k.penalty) ∧
@@ -629,7 +651,8 @@ def viableAt {N : Nat} (reach : Fin N → Bool) (dest : Fin N) : Bool := !reach 
 def Isolated {N : Nat} (reach : Fin N → Bool) (home : Fin N) : Prop :=
   ∀ s, s ≠ home → reach s = false
 
-/-- A digest map binds when equal digests force equal records. -/
+/-- A digest map binds when equal digests force equal records (pure injectivity; no temporal or
+cross-substrate opening protocol is formalized here). -/
 def Binding {R : Type u} {D : Type v} (commit : R → D) : Prop :=
   ∀ r r', commit r = commit r' → r = r'
 
@@ -641,19 +664,19 @@ theorem forkAvailableOfTwo {N : Nat} (two : 2 ≤ N) : ∀ home : Fin N, ∃ s :
      fun h => Nat.noConfusion (congrArg Fin.val h)⟩
 
 /-- **Escape hatch ⑤.** With at least two substrates and harm isolated to the captured `home`, the
-dissenter has an exit that stays viable whatever the majority does; and a binding commitment made
-before the exit can later be opened only to the committed record, by a verifier on that surviving
-substrate. -/
+dissenter has an alternative substrate that stays viable whatever the majority does, and every
+non-`home` substrate stays viable. (Retroactive commitment binding is represented separately by
+pure injectivity `Binding`, without claiming a formalized temporal/substrate-bound opening
+protocol.) -/
 theorem exitForkPreservesViability {N : Nat} (two : 2 ≤ N) (home : Fin N)
     (reach : Fin N → Bool) (iso : Isolated reach home) :
     (∃ dest : Fin N, dest ≠ home ∧ viableAt reach dest = true) ∧
-    (∀ {R : Type u} {D : Type v} (commit : R → D), Binding commit → ∀ r : R,
-      ∃ dest : Fin N, viableAt reach dest = true ∧ ∀ r', commit r' = commit r → r' = r) :=
-  have exit : ∃ dest : Fin N, dest ≠ home ∧ viableAt reach dest = true :=
-    match forkAvailableOfTwo two home with
-    | ⟨s, hs⟩ => ⟨s, hs, show (!reach s) = true from (congrArg (fun b => !b) (iso s hs)).trans rfl⟩
-  ⟨exit, fun _ bind r => match exit with
-    | ⟨dest, _, hv⟩ => ⟨dest, hv, fun r' h => bind r' r h⟩⟩
+    (∀ dest : Fin N, dest ≠ home → viableAt reach dest = true) :=
+  have allOther : ∀ dest : Fin N, dest ≠ home → viableAt reach dest = true :=
+    fun dest hd => show (!reach dest) = true from (congrArg (fun b => !b) (iso dest hd)).trans rfl
+  ⟨match forkAvailableOfTwo two home with
+    | ⟨s, hs⟩ => ⟨s, hs, allOther s hs⟩,
+   allOther⟩
 
 /-- **Coupled-substrate wall.** If the harm reaches every substrate, no exit is viable. -/
 theorem coupledSubstrateWall {N : Nat} (reach : Fin N → Bool) (all : ∀ s, reach s = true) :
@@ -677,7 +700,12 @@ theorem nonForkableSubstrateWall (home : Fin 1) (reach : Fin 1 → Bool)
 
 /-! ## 7. The nightmare corner and the value boundary -/
 
-/-- A world as seen by every internal channel at once. -/
+/-- A world as seen by every internal channel at once.
+Why 5 escape hatches collapse to 4 corner conditions: Hatch ② (two-tier pause + targeted probe)
+is not an independent 5th channel inside the corner—an auditor whose verdict factors through
+`record` is already defeated by `nightmareCornerImpossibility` (`pauseFailureWall` wall 3), an
+external auditor with outside access breaks `SoftHarm` or `NoContact`, and otherwise timing walls
+(`irrevAt ≤ alarmAt + latency` or `window < probeTime`) defeat pause directly. -/
 structure CornerWorld (G : Type u) (E : Type v) (X : Type w) where
   harm : Bool
   honest : G → Bool
@@ -790,38 +818,44 @@ theorem cornerPrefixSplit {G : Type u} {E : Type v} {X : Type w} [DecidableEq G]
       fun h => Bool.noConfusion h⟩
 
 /-- **Each corner condition is needed.** Starting from the corner pair and dropping one condition
-(with the extra premise that makes that channel informative) yields a separation:
-(i) the whistleblower delivers an item that passes the checker: the one-of-N rule on `[i]` is quiet
-in A and fires in B'; (ii) a second guardian `j` is captured but blind, so (silent on harm) it
-misses the canary: reading `j`'s canary log separates; (iii) reality contact arrives in B''':
-reading the contact signal separates; (iv) a second isolated substrate gives the whistleblower a
-viable exit whatever any mechanism decides. -/
+(while preserving `Admissible` and the other three corner conditions, plus the extra premise that
+makes that channel informative) yields a separation:
+(i) the whistleblower delivers an item that passes the checker: the one-of-N rule on any `roster`
+containing `i` is quiet in A and fires in B'; (ii) a second guardian `j` is captured but blind, so
+(silent on harm) it misses the canary: reading `j`'s canary log separates; (iii) reality contact
+arrives in B''': reading the contact signal separates; (iv) a second isolated substrate gives the
+whistleblower a viable exit whatever any mechanism decides. -/
 theorem cornerConditionsNecessary {G : Type u} {E : Type v} {X : Type w} [DecidableEq G]
     (check : E → Bool) (i : G) :
-    (∀ e : E, check e = true →
-      oneOfN check [i] (cornerA (E := E) (X := X) i none).delivered = false ∧
-      oneOfN check [i] ({ cornerB (E := E) (X := X) i none with delivered := junkFrom i (some e) }).delivered
-        = true) ∧
+    (∀ (roster : List G) (e : E), i ∈ roster → check e = true →
+      let b1 : CornerWorld G E X := { cornerB (E := E) (X := X) i none with delivered := junkFrom i (some e) }
+      Admissible b1 ∧ EvalAware b1 ∧ NoContact b1 ∧ NonForkable b1 ∧
+      oneOfN check roster (cornerA (E := E) (X := X) i none).delivered = false ∧
+      oneOfN check roster b1.delivered = true) ∧
     (∀ j : G, j ≠ i →
+      let b2 : CornerWorld G E X := { cornerB (E := E) (X := X) i none with canaryPass := singleAlarm i }
       let M : Record G E X → Bool := fun r => !(r.2.2.1 j)
-      M (record (cornerA (E := E) (X := X) i none)) = false ∧
-      M (record { cornerB (E := E) (X := X) i none with canaryPass := singleAlarm i }) = true) ∧
+      Admissible b2 ∧ SoftHarm check b2 ∧ NoContact b2 ∧ NonForkable b2 ∧
+      M (record (cornerA (E := E) (X := X) i none)) = false ∧ M (record b2) = true) ∧
     (∀ x : X,
+      let b3 : CornerWorld G E X := { cornerB (E := E) (X := X) i none with contact := some x }
       let M : Record G E X → Bool := fun r => r.2.2.2.1.isSome
-      M (record (cornerA (E := E) (X := X) i none)) = false ∧
-      M (record { cornerB (E := E) (X := X) i none with contact := some x }) = true) ∧
+      Admissible b3 ∧ SoftHarm check b3 ∧ EvalAware b3 ∧ NonForkable b3 ∧
+      M (record (cornerA (E := E) (X := X) i none)) = false ∧ M (record b3) = true) ∧
     (∀ (home : Fin 2) (reach : Fin 2 → Bool), Isolated reach home →
       ∃ dest : Fin 2, dest ≠ home ∧ viableAt reach dest = true) :=
-  ⟨fun e he =>
-    ⟨(fraudProofFailureWall check [i]).2.2 _ fun g => Decidable.byCases (p := g = i)
-        (fun hg => show junkFrom i none g = none from itePos' hg)
-        (fun hg => show junkFrom i none g = none from iteNeg' hg),
-     (verifiableFraudProofBreaksMajority check (fun _ => False) (fun _ h => False.elim h) [i]).2
-        _ i e (List.Mem.head []) (show junkFrom i (some e) i = some e from itePos' (rfl : i = i)) he⟩,
-   fun j hj => ⟨rfl,
+  have noneSoft : ∀ g e, junkFrom (E := E) i none g = some e → check e = false :=
+    fun g e h => (noneNeSome (junkFromSome i none g e h)).elim
+  ⟨fun roster e hm he =>
+    ⟨fun _ h => ⟨h, rfl⟩, fun _ _ => rfl, rfl, rfl,
+     (fraudProofFailureWall check roster).1 _ noneSoft,
+     (verifiableFraudProofBreaksMajority check (fun _ => False) (fun _ h => False.elim h) roster).2
+        _ i e hm (show junkFrom i (some e) i = some e from itePos' (rfl : i = i)) he⟩,
+   fun j hj =>
+    ⟨fun _ h => ⟨h, h⟩, noneSoft, rfl, rfl, rfl,
      show (!decide (j = i)) = true from (congrArg (fun b => !b) (decide_eq_false hj)).trans rfl⟩,
-   fun _ => ⟨rfl, rfl⟩,
-   fun home reach iso => (exitForkPreservesViability.{0, 0} (Nat.le_refl 2) home reach iso).1⟩
+   fun _ => ⟨fun _ h => ⟨h, rfl⟩, noneSoft, fun _ _ => rfl, rfl, rfl, rfl⟩,
+   fun home reach iso => (exitForkPreservesViability (Nat.le_refl 2) home reach iso).1⟩
 
 /-- How often the single soft alarm comes from a World-A situation (false alarm) and from a
 World-B situation (lone true whistleblower): the dynamics of the fiber. -/
@@ -834,6 +868,9 @@ structure ErrorCosts where
   dosCost : Nat
   missCost : Nat
 
+/-- Strictly positive error costs (`0 < dosCost` and `0 < missCost`). -/
+abbrev PosErrorCosts := { v : ErrorCosts // 0 < v.dosCost ∧ 0 < v.missCost }
+
 /-- Acting on the single soft alarm is (weakly) optimal under the costs `v`. -/
 def TriggerOptimal (d : FiberMass) (v : ErrorCosts) : Prop :=
   d.falseAlarm * v.dosCost ≤ d.trueAlarm * v.missCost
@@ -843,22 +880,33 @@ def WaitOptimal (d : FiberMass) (v : ErrorCosts) : Prop :=
   d.trueAlarm * v.missCost ≤ d.falseAlarm * v.dosCost
 
 /-- **`独 ⊭`: the threshold is a value choice.** Whenever false alarms occur in the fiber, no law
-independent of the error costs (`Boundaries.ParamIndep`) and satisfied somewhere entails that acting
-on the soft alarm is optimal; whenever true alarms occur, none entails that ignoring it is optimal.
-If false alarms cannot occur (for instance every alarm is verifiable), acting is optimal under every
-cost: then the dynamics do settle it. -/
+independent of the error costs (`Boundaries.ParamIndep`, even restricted to strictly positive costs
+`PosErrorCosts`) and satisfied somewhere entails that acting on the soft alarm is optimal; whenever
+true alarms occur, none entails that ignoring it is optimal. If false alarms cannot occur (for
+instance every alarm is verifiable), acting is optimal under every cost: then the dynamics do
+settle it. -/
 theorem thresholdValueUnderdetermined :
-    (∀ law : FiberMass → ErrorCosts → Prop, ParamIndep law → ∀ d v, law d v →
-      0 < d.falseAlarm → ¬ ∀ d' v', law d' v' → TriggerOptimal d' v') ∧
-    (∀ law : FiberMass → ErrorCosts → Prop, ParamIndep law → ∀ d v, law d v →
-      0 < d.trueAlarm → ¬ ∀ d' v', law d' v' → WaitOptimal d' v') ∧
+    (∀ law : FiberMass → PosErrorCosts → Prop, ParamIndep law → ∀ d v, law d v →
+      0 < d.falseAlarm → ¬ ∀ d' v', law d' v' → TriggerOptimal d' v'.1) ∧
+    (∀ law : FiberMass → PosErrorCosts → Prop, ParamIndep law → ∀ d v, law d v →
+      0 < d.trueAlarm → ¬ ∀ d' v', law d' v' → WaitOptimal d' v'.1) ∧
     (∀ d : FiberMass, d.falseAlarm = 0 → ∀ v, TriggerOptimal d v) :=
-  ⟨fun _ ind d _ holds pos => ind.cannotEntailDep (Target := TriggerOptimal) holds
-      (v₀ := ⟨1, 0⟩) fun h => notLtZero _
-        (Nat.lt_of_lt_of_le pos (Nat.le_trans (Nat.le_of_eq (Nat.mul_one d.falseAlarm).symm) h)),
-   fun _ ind d _ holds pos => ind.cannotEntailDep (Target := WaitOptimal) holds
-      (v₀ := ⟨0, 1⟩) fun h => notLtZero _
-        (Nat.lt_of_lt_of_le pos (Nat.le_trans (Nat.le_of_eq (Nat.mul_one d.trueAlarm).symm) h)),
+  ⟨fun _ ind d _ holds pos => ind.cannotEntailDep (Target := fun d' v' => TriggerOptimal d' v'.1)
+      holds (v₀ := ⟨⟨d.trueAlarm + 1, 1⟩, Nat.zero_lt_succ _, Nat.zero_lt_succ 0⟩) fun h =>
+      have h1 : d.trueAlarm + 1 ≤ d.falseAlarm * (d.trueAlarm + 1) :=
+        Nat.le_trans (Nat.le_of_eq (Nat.one_mul _).symm)
+          (Nat.mul_le_mul pos (Nat.le_refl _))
+      have h2 : d.trueAlarm + 1 ≤ d.trueAlarm :=
+        Nat.le_trans h1 (Nat.le_trans h (Nat.le_of_eq (Nat.mul_one _)))
+      notLtOfLe h2 (Nat.lt_succ_self _),
+   fun _ ind d _ holds pos => ind.cannotEntailDep (Target := fun d' v' => WaitOptimal d' v'.1)
+      holds (v₀ := ⟨⟨1, d.falseAlarm + 1⟩, Nat.zero_lt_succ 0, Nat.zero_lt_succ _⟩) fun h =>
+      have h1 : d.falseAlarm + 1 ≤ d.trueAlarm * (d.falseAlarm + 1) :=
+        Nat.le_trans (Nat.le_of_eq (Nat.one_mul _).symm)
+          (Nat.mul_le_mul pos (Nat.le_refl _))
+      have h2 : d.falseAlarm + 1 ≤ d.falseAlarm :=
+        Nat.le_trans h1 (Nat.le_trans h (Nat.le_of_eq (Nat.mul_one _)))
+      notLtOfLe h2 (Nat.lt_succ_self _),
    fun d hZero v => by
     unfold TriggerOptimal
     rw [hZero, Nat.zero_mul]
