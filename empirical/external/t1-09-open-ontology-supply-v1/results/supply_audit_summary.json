@@ -1,0 +1,282 @@
+{
+  "candidates": [
+    {
+      "all_four_gates_pass": false,
+      "category": "biological_ecological_adaptation",
+      "fail_count": 1,
+      "gate_status": {
+        "G1_no_pre_fed_menu": "PASS",
+        "G2_verifiable_pre_distinction_history": "PASS",
+        "G3_non_author_generator": "PASS",
+        "G4_separation_from_fixed_feature_selection": "FAIL"
+      },
+      "id": "CAND-01",
+      "missing_observable": "Frozen pre-innovation observer readout QOld and automated baseline-separation suite over Ara-3 replay clones vs. non-Cit+ matched controls.",
+      "name": "Lenski E. coli LTEE (Ara-3 Cit+ aerobic citrate innovation)",
+      "pass_count": 3,
+      "pass_fraction": "3/4",
+      "references": [
+        "https://doi.org/10.1073/pnas.0803151105",
+        "https://doi.org/10.1038/nature11514",
+        "https://github.com/barricklab/LTEE-Ecoli",
+        "https://github.com/benjaminhgood/LTEE-metagenomic",
+        "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA294072",
+        "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA595472"
+      ],
+      "unverifiable_yet_count": 0
+    },
+    {
+      "all_four_gates_pass": false,
+      "category": "oss_schema_api_taxonomy",
+      "fail_count": 2,
+      "gate_status": {
+        "G1_no_pre_fed_menu": "FAIL",
+        "G2_verifiable_pre_distinction_history": "PASS",
+        "G3_non_author_generator": "PASS",
+        "G4_separation_from_fixed_feature_selection": "FAIL"
+      },
+      "id": "CAND-02",
+      "missing_observable": "Non-human adaptive generator operating without committee-authored schema proposals.",
+      "name": "Schema.org versioned vocabulary releases",
+      "pass_count": 2,
+      "pass_fraction": "1/2",
+      "references": [
+        "https://github.com/schemaorg/schemaorg",
+        "https://github.com/schemaorg/schemaorg/blob/main/versions.json",
+        "https://github.com/schemaorg/schemaorg/tree/main/data/releases/",
+        "https://schema.org/docs/releases.html"
+      ],
+      "unverifiable_yet_count": 0
+    },
+    {
+      "all_four_gates_pass": false,
+      "category": "oss_schema_api_taxonomy",
+      "fail_count": 2,
+      "gate_status": {
+        "G1_no_pre_fed_menu": "FAIL",
+        "G2_verifiable_pre_distinction_history": "PASS",
+        "G3_non_author_generator": "PASS",
+        "G4_separation_from_fixed_feature_selection": "FAIL"
+      },
+      "id": "CAND-03",
+      "missing_observable": "Autonomous distinction generator independent of human biocuration.",
+      "name": "Gene Ontology (go-ontology) historical releases",
+      "pass_count": 2,
+      "pass_fraction": "1/2",
+      "references": [
+        "https://github.com/geneontology/go-ontology",
+        "https://github.com/geneontology/go-ontology/releases",
+        "https://doi.org/10.5281/zenodo.10536401",
+        "https://geneontology.org/docs/go-archive/"
+      ],
+      "unverifiable_yet_count": 0
+    },
+    {
+      "all_four_gates_pass": false,
+      "category": "oss_schema_api_taxonomy",
+      "fail_count": 2,
+      "gate_status": {
+        "G1_no_pre_fed_menu": "FAIL",
+        "G2_verifiable_pre_distinction_history": "PASS",
+        "G3_non_author_generator": "PASS",
+        "G4_separation_from_fixed_feature_selection": "FAIL"
+      },
+      "id": "CAND-04",
+      "missing_observable": "Autonomous non-human distinction formation without human SIG authoring.",
+      "name": "OpenTelemetry Semantic Conventions schema evolution",
+      "pass_count": 2,
+      "pass_fraction": "1/2",
+      "references": [
+        "https://github.com/open-telemetry/semantic-conventions/releases"
+      ],
+      "unverifiable_yet_count": 0
+    },
+    {
+      "all_four_gates_pass": false,
+      "category": "oss_schema_api_taxonomy",
+      "fail_count": 2,
+      "gate_status": {
+        "G1_no_pre_fed_menu": "FAIL",
+        "G2_verifiable_pre_distinction_history": "PASS",
+        "G3_non_author_generator": "PASS",
+        "G4_separation_from_fixed_feature_selection": "FAIL"
+      },
+      "id": "CAND-05",
+      "missing_observable": "Non-human adaptive generator separated from human-curated weakness categories.",
+      "name": "MITRE CWE historical releases archive",
+      "pass_count": 2,
+      "pass_fraction": "1/2",
+      "references": [
+        "https://cwe.mitre.org/data/published/index.html",
+        "https://cwe.mitre.org/documents/index.html",
+        "https://cwe.mitre.org/"
+      ],
+      "unverifiable_yet_count": 0
+    },
+    {
+      "all_four_gates_pass": false,
+      "category": "open_endedness_alife_benchmark",
+      "fail_count": 2,
+      "gate_status": {
+        "G1_no_pre_fed_menu": "FAIL",
+        "G2_verifiable_pre_distinction_history": "PASS",
+        "G3_non_author_generator": "PASS",
+        "G4_separation_from_fixed_feature_selection": "FAIL"
+      },
+      "id": "CAND-06",
+      "missing_observable": "Open-ended environment without an author-enumerated logic-function reward table, paired with a locked QOld collapse witness.",
+      "name": "Avida digital evolution platform (Lenski, Ofria et al. 2003)",
+      "pass_count": 2,
+      "pass_fraction": "1/2",
+      "references": [
+        "https://github.com/devosoft/avida",
+        "https://avida-ed.msu.edu/"
+      ],
+      "unverifiable_yet_count": 0
+    },
+    {
+      "all_four_gates_pass": false,
+      "category": "open_endedness_alife_benchmark",
+      "fail_count": 2,
+      "gate_status": {
+        "G1_no_pre_fed_menu": "FAIL",
+        "G2_verifiable_pre_distinction_history": "PASS",
+        "G3_non_author_generator": "PASS",
+        "G4_separation_from_fixed_feature_selection": "FAIL"
+      },
+      "id": "CAND-07",
+      "missing_observable": "Distinction emergence outside a fixed parameterized environment encoding with a locked baseline failure test.",
+      "name": "Enhanced POET (Wang et al. 2020)",
+      "pass_count": 2,
+      "pass_fraction": "1/2",
+      "references": [
+        "https://arxiv.org/abs/2003.08536",
+        "https://arxiv.org/abs/1901.01753",
+        "https://github.com/uber-research/poet"
+      ],
+      "unverifiable_yet_count": 0
+    },
+    {
+      "all_four_gates_pass": false,
+      "category": "open_endedness_alife_benchmark",
+      "fail_count": 1,
+      "gate_status": {
+        "G1_no_pre_fed_menu": "PASS",
+        "G2_verifiable_pre_distinction_history": "UNVERIFIABLE_YET",
+        "G3_non_author_generator": "PASS",
+        "G4_separation_from_fixed_feature_selection": "FAIL"
+      },
+      "id": "CAND-08",
+      "missing_observable": "Publicly frozen longitudinal trajectory bundle pairing a locked pre-emergence readout QOld with a non-retrofitted fixed-feature baseline separation test.",
+      "name": "Flow-Lenia continuous cellular automata (Plantec et al.)",
+      "pass_count": 2,
+      "pass_fraction": "1/2",
+      "references": [
+        "https://arxiv.org/abs/2212.07906",
+        "https://arxiv.org/abs/2506.08569",
+        "https://github.com/erwanplantec/FlowLenia",
+        "https://github.com/flowersteam/Exploring-Flow-Lenia-Universes",
+        "https://doi.org/10.1162/ARTL_a_00210"
+      ],
+      "unverifiable_yet_count": 1
+    },
+    {
+      "all_four_gates_pass": false,
+      "category": "open_endedness_alife_benchmark",
+      "fail_count": 2,
+      "gate_status": {
+        "G1_no_pre_fed_menu": "FAIL",
+        "G2_verifiable_pre_distinction_history": "UNVERIFIABLE_YET",
+        "G3_non_author_generator": "PASS",
+        "G4_separation_from_fixed_feature_selection": "FAIL"
+      },
+      "id": "CAND-09",
+      "missing_observable": "Substrate free of pretrained LLM concept menus and standardized pre-distinction collapse logs.",
+      "name": "Voyager embodied Minecraft LLM agent (Wang et al. 2023)",
+      "pass_count": 1,
+      "pass_fraction": "1/4",
+      "references": [
+        "https://arxiv.org/abs/2305.16291",
+        "https://github.com/MineDojo/Voyager"
+      ],
+      "unverifiable_yet_count": 1
+    },
+    {
+      "all_four_gates_pass": false,
+      "category": "open_endedness_alife_benchmark",
+      "fail_count": 2,
+      "gate_status": {
+        "G1_no_pre_fed_menu": "FAIL",
+        "G2_verifiable_pre_distinction_history": "UNVERIFIABLE_YET",
+        "G3_non_author_generator": "PASS",
+        "G4_separation_from_fixed_feature_selection": "FAIL"
+      },
+      "id": "CAND-10",
+      "missing_observable": "Distinction emergence without foundation-model human-interestingness priors and with a locked QOld collapse witness.",
+      "name": "OMNI-EPIC open-ended environment generator (Faldor et al. 2024)",
+      "pass_count": 1,
+      "pass_fraction": "1/4",
+      "references": [
+        "https://arxiv.org/abs/2405.15568",
+        "https://github.com/maxencefaldor/omni-epic"
+      ],
+      "unverifiable_yet_count": 1
+    }
+  ],
+  "category_counts": {
+    "biological_ecological_adaptation": 1,
+    "open_endedness_alife_benchmark": 5,
+    "oss_schema_api_taxonomy": 4
+  },
+  "closest_candidate_ids": [
+    "CAND-01"
+  ],
+  "closest_pass_count": 3,
+  "experiment_id": "T1-09-OPEN-ONTOLOGY-SUPPLY-V1",
+  "gate_pass_fractions": {
+    "G1_no_pre_fed_menu": "1/5",
+    "G2_verifiable_pre_distinction_history": "7/10",
+    "G3_non_author_generator": "1/1",
+    "G4_separation_from_fixed_feature_selection": "0/1"
+  },
+  "gate_totals": {
+    "G1_no_pre_fed_menu": {
+      "FAIL": 8,
+      "PASS": 2,
+      "UNVERIFIABLE_YET": 0
+    },
+    "G2_verifiable_pre_distinction_history": {
+      "FAIL": 0,
+      "PASS": 7,
+      "UNVERIFIABLE_YET": 3
+    },
+    "G3_non_author_generator": {
+      "FAIL": 0,
+      "PASS": 10,
+      "UNVERIFIABLE_YET": 0
+    },
+    "G4_separation_from_fixed_feature_selection": {
+      "FAIL": 10,
+      "PASS": 0,
+      "UNVERIFIABLE_YET": 0
+    }
+  },
+  "l11_stop_line_preserved": true,
+  "missing_observable_to_reopen_q14": {
+    "required_components": [
+      "Preregistered observer readout QOld frozen BEFORE the novel distinction emerges (timestamped/versioned).",
+      "Matched pair of real trajectories/clones/states colliding under QOld prior to innovation while diverging in continuation outcome afterward.",
+      "Independent non-author physical, biological, or unparameterized artificial-life substrate with no pre-supplied candidate menu or pretrained LLM ontology.",
+      "Automated, non-retrofitted separation witness demonstrating that all fixed-feature selectors restricted to QOld / pre-innovation schema fail to separate the pair without post-hoc feature leakage."
+    ],
+    "summary": "A frozen, publicly archived, non-author dataset from a system without a pre-enumerated concept/reward menu that pairs a preregistered pre-distinction observer readout QOld with a matched post-innovation split pair and a locked fixed-feature baseline separation test."
+  },
+  "passing_all_four_count": 0,
+  "passing_all_four_fraction": "0/1",
+  "passing_all_four_ids": [],
+  "q14_positive_half_closed": false,
+  "schema": "t1-09-open-ontology-supply-summary/v1",
+  "standing": "external-world",
+  "supply_verdict": "SUPPLY_LIMITED",
+  "total_candidates": 10
+}

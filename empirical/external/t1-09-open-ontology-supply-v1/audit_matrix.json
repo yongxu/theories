@@ -1,0 +1,255 @@
+{
+  "schema": "t1-09-open-ontology-supply-matrix/v1",
+  "experiment_id": "T1-09-OPEN-ONTOLOGY-SUPPLY-V1",
+  "standing": "external-world",
+  "l11_stop_line": "No synthetic discrete toy Q14 modules, no pre-fed menu/oracle circuits, no positive Q14 closure claim.",
+  "gates": [
+    "G1_no_pre_fed_menu",
+    "G2_verifiable_pre_distinction_history",
+    "G3_non_author_generator",
+    "G4_separation_from_fixed_feature_selection"
+  ],
+  "missing_observable_to_reopen_q14": {
+    "summary": "A frozen, publicly archived, non-author dataset from a system without a pre-enumerated concept/reward menu that pairs a preregistered pre-distinction observer readout QOld with a matched post-innovation split pair and a locked fixed-feature baseline separation test.",
+    "required_components": [
+      "Preregistered observer readout QOld frozen BEFORE the novel distinction emerges (timestamped/versioned).",
+      "Matched pair of real trajectories/clones/states colliding under QOld prior to innovation while diverging in continuation outcome afterward.",
+      "Independent non-author physical, biological, or unparameterized artificial-life substrate with no pre-supplied candidate menu or pretrained LLM ontology.",
+      "Automated, non-retrofitted separation witness demonstrating that all fixed-feature selectors restricted to QOld / pre-innovation schema fail to separate the pair without post-hoc feature leakage."
+    ]
+  },
+  "candidates": [
+    {
+      "id": "CAND-01",
+      "category": "biological_ecological_adaptation",
+      "name": "Lenski E. coli LTEE (Ara-3 Cit+ aerobic citrate innovation)",
+      "references": [
+        "https://doi.org/10.1073/pnas.0803151105",
+        "https://doi.org/10.1038/nature11514",
+        "https://github.com/barricklab/LTEE-Ecoli",
+        "https://github.com/benjaminhgood/LTEE-metagenomic",
+        "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA294072",
+        "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA595472"
+      ],
+      "gate_status": {
+        "G1_no_pre_fed_menu": "PASS",
+        "G2_verifiable_pre_distinction_history": "PASS",
+        "G3_non_author_generator": "PASS",
+        "G4_separation_from_fixed_feature_selection": "FAIL"
+      },
+      "gate_notes": {
+        "G1_no_pre_fed_menu": "Real bacterial evolution in DM25 medium; no human-authored candidate menu enumerating the rnk-citT promoter capture innovation.",
+        "G2_verifiable_pre_distinction_history": "Frozen clone archive and time-resolved metagenomic sequencing span generations before and after the Ara-3 Cit+ emergence (~31,500 generations in Blount et al. 2008).",
+        "G3_non_author_generator": "Independent experimental bacterial populations maintained by the Lenski/Barrick labs, unrelated to repo/evaluator authors.",
+        "G4_separation_from_fixed_feature_selection": "Existing public genomic archives do not package a preregistered pre-innovation observer readout QOld paired with a non-retrofitted fixed-feature baseline collapse test and held-out negative controls."
+      },
+      "missing_observable": "Frozen pre-innovation observer readout QOld and automated baseline-separation suite over Ara-3 replay clones vs. non-Cit+ matched controls."
+    },
+    {
+      "id": "CAND-02",
+      "category": "oss_schema_api_taxonomy",
+      "name": "Schema.org versioned vocabulary releases",
+      "references": [
+        "https://github.com/schemaorg/schemaorg",
+        "https://github.com/schemaorg/schemaorg/blob/main/versions.json",
+        "https://github.com/schemaorg/schemaorg/tree/main/data/releases/",
+        "https://schema.org/docs/releases.html"
+      ],
+      "gate_status": {
+        "G1_no_pre_fed_menu": "FAIL",
+        "G2_verifiable_pre_distinction_history": "PASS",
+        "G3_non_author_generator": "PASS",
+        "G4_separation_from_fixed_feature_selection": "FAIL"
+      },
+      "gate_notes": {
+        "G1_no_pre_fed_menu": "New types and properties are explicitly proposed, debated, and authored by human standards committees via GitHub issues and pull requests.",
+        "G2_verifiable_pre_distinction_history": "Complete versioned JSON-LD/Turtle/N-Triples release archives and versions.json metadata preserve historical schemas.",
+        "G3_non_author_generator": "External open standards community independent of repo/evaluator authors.",
+        "G4_separation_from_fixed_feature_selection": "Records human ontology curation rather than autonomous distinction genesis separated from fixed-feature selection."
+      },
+      "missing_observable": "Non-human adaptive generator operating without committee-authored schema proposals."
+    },
+    {
+      "id": "CAND-03",
+      "category": "oss_schema_api_taxonomy",
+      "name": "Gene Ontology (go-ontology) historical releases",
+      "references": [
+        "https://github.com/geneontology/go-ontology",
+        "https://github.com/geneontology/go-ontology/releases",
+        "https://doi.org/10.5281/zenodo.10536401",
+        "https://geneontology.org/docs/go-archive/"
+      ],
+      "gate_status": {
+        "G1_no_pre_fed_menu": "FAIL",
+        "G2_verifiable_pre_distinction_history": "PASS",
+        "G3_non_author_generator": "PASS",
+        "G4_separation_from_fixed_feature_selection": "FAIL"
+      },
+      "gate_notes": {
+        "G1_no_pre_fed_menu": "Ontology terms are manually curated and merged by human biocurators summarizing published biological literature.",
+        "G2_verifiable_pre_distinction_history": "Timestamped OBO/OWL/JSON releases and Zenodo/legacy archives preserve ontology history back to 2004.",
+        "G3_non_author_generator": "External scientific consortium independent of repo/evaluator authors.",
+        "G4_separation_from_fixed_feature_selection": "Measures scientific taxonomy curation rather than an autonomous learner inventing unindexed distinctions."
+      },
+      "missing_observable": "Autonomous distinction generator independent of human biocuration."
+    },
+    {
+      "id": "CAND-04",
+      "category": "oss_schema_api_taxonomy",
+      "name": "OpenTelemetry Semantic Conventions schema evolution",
+      "references": [
+        "https://github.com/open-telemetry/semantic-conventions/releases"
+      ],
+      "gate_status": {
+        "G1_no_pre_fed_menu": "FAIL",
+        "G2_verifiable_pre_distinction_history": "PASS",
+        "G3_non_author_generator": "PASS",
+        "G4_separation_from_fixed_feature_selection": "FAIL"
+      },
+      "gate_notes": {
+        "G1_no_pre_fed_menu": "Human special-interest groups author telemetry attribute names, schema definitions, and rename/migration specs.",
+        "G2_verifiable_pre_distinction_history": "Versioned release artifacts and schema evolution URLs (opentelemetry.io/schemas/X.Y.Z) preserve pre-change schemas.",
+        "G3_non_author_generator": "External CNCF open-source project independent of repo/evaluator authors.",
+        "G4_separation_from_fixed_feature_selection": "Human-authored schema engineering; does not isolate autonomous distinction genesis."
+      },
+      "missing_observable": "Autonomous non-human distinction formation without human SIG authoring."
+    },
+    {
+      "id": "CAND-05",
+      "category": "oss_schema_api_taxonomy",
+      "name": "MITRE CWE historical releases archive",
+      "references": [
+        "https://cwe.mitre.org/data/published/index.html",
+        "https://cwe.mitre.org/documents/index.html",
+        "https://cwe.mitre.org/"
+      ],
+      "gate_status": {
+        "G1_no_pre_fed_menu": "FAIL",
+        "G2_verifiable_pre_distinction_history": "PASS",
+        "G3_non_author_generator": "PASS",
+        "G4_separation_from_fixed_feature_selection": "FAIL"
+      },
+      "gate_notes": {
+        "G1_no_pre_fed_menu": "Weakness categories, hierarchies, and views are defined and updated by human security analysts and committees.",
+        "G2_verifiable_pre_distinction_history": "Published historical XML/XSD releases and difference reports archive pre-revision taxonomy states.",
+        "G3_non_author_generator": "External MITRE/community body independent of repo/evaluator authors.",
+        "G4_separation_from_fixed_feature_selection": "Reflects human security taxonomy maintenance rather than autonomous distinction genesis."
+      },
+      "missing_observable": "Non-human adaptive generator separated from human-curated weakness categories."
+    },
+    {
+      "id": "CAND-06",
+      "category": "open_endedness_alife_benchmark",
+      "name": "Avida digital evolution platform (Lenski, Ofria et al. 2003)",
+      "references": [
+        "https://github.com/devosoft/avida",
+        "https://avida-ed.msu.edu/"
+      ],
+      "gate_status": {
+        "G1_no_pre_fed_menu": "FAIL",
+        "G2_verifiable_pre_distinction_history": "PASS",
+        "G3_non_author_generator": "PASS",
+        "G4_separation_from_fixed_feature_selection": "FAIL"
+      },
+      "gate_notes": {
+        "G1_no_pre_fed_menu": "Standard setup pre-specifies the author-chosen table of Boolean logic functions rewarded by the environment.",
+        "G2_verifiable_pre_distinction_history": "Supports complete digital ancestry and fossil records spanning before and after trait emergence.",
+        "G3_non_author_generator": "External artificial-life research group (devosoft / MSU / Caltech).",
+        "G4_separation_from_fixed_feature_selection": "Standard benchmarks select over predefined Boolean tasks rather than unindexed distinctions."
+      },
+      "missing_observable": "Open-ended environment without an author-enumerated logic-function reward table, paired with a locked QOld collapse witness."
+    },
+    {
+      "id": "CAND-07",
+      "category": "open_endedness_alife_benchmark",
+      "name": "Enhanced POET (Wang et al. 2020)",
+      "references": [
+        "https://arxiv.org/abs/2003.08536",
+        "https://arxiv.org/abs/1901.01753",
+        "https://github.com/uber-research/poet"
+      ],
+      "gate_status": {
+        "G1_no_pre_fed_menu": "FAIL",
+        "G2_verifiable_pre_distinction_history": "PASS",
+        "G3_non_author_generator": "PASS",
+        "G4_separation_from_fixed_feature_selection": "FAIL"
+      },
+      "gate_notes": {
+        "G1_no_pre_fed_menu": "Environment invention operates over a fixed author-defined parameterized terrain and obstacle vector encoding.",
+        "G2_verifiable_pre_distinction_history": "Logs generated environment-agent pairs and transfer trajectories over optimization history.",
+        "G3_non_author_generator": "External Uber AI Labs research repository independent of repo/evaluator authors.",
+        "G4_separation_from_fixed_feature_selection": "Progression remains inside the fixed terrain parameterization; no proof of unindexed distinction outside that menu."
+      },
+      "missing_observable": "Distinction emergence outside a fixed parameterized environment encoding with a locked baseline failure test."
+    },
+    {
+      "id": "CAND-08",
+      "category": "open_endedness_alife_benchmark",
+      "name": "Flow-Lenia continuous cellular automata (Plantec et al.)",
+      "references": [
+        "https://arxiv.org/abs/2212.07906",
+        "https://arxiv.org/abs/2506.08569",
+        "https://github.com/erwanplantec/FlowLenia",
+        "https://github.com/flowersteam/Exploring-Flow-Lenia-Universes",
+        "https://doi.org/10.1162/ARTL_a_00210"
+      ],
+      "gate_status": {
+        "G1_no_pre_fed_menu": "PASS",
+        "G2_verifiable_pre_distinction_history": "UNVERIFIABLE_YET",
+        "G3_non_author_generator": "PASS",
+        "G4_separation_from_fixed_feature_selection": "FAIL"
+      },
+      "gate_notes": {
+        "G1_no_pre_fed_menu": "Continuous mass-conservative field dynamics with localized parameters do not pre-enumerate a discrete menu of target species or distinctions.",
+        "G2_verifiable_pre_distinction_history": "Simulation code permits full logging, but no frozen public pre-innovation/post-innovation trajectory archive with a locked QOld readout is published as a standard benchmark dataset.",
+        "G3_non_author_generator": "External Inria / Flowers Lab research group independent of repo/evaluator authors.",
+        "G4_separation_from_fixed_feature_selection": "Novelty and evolutionary activity evaluations rely on post-hoc descriptor embeddings rather than a preregistered fixed-feature impossibility witness."
+      },
+      "missing_observable": "Publicly frozen longitudinal trajectory bundle pairing a locked pre-emergence readout QOld with a non-retrofitted fixed-feature baseline separation test."
+    },
+    {
+      "id": "CAND-09",
+      "category": "open_endedness_alife_benchmark",
+      "name": "Voyager embodied Minecraft LLM agent (Wang et al. 2023)",
+      "references": [
+        "https://arxiv.org/abs/2305.16291",
+        "https://github.com/MineDojo/Voyager"
+      ],
+      "gate_status": {
+        "G1_no_pre_fed_menu": "FAIL",
+        "G2_verifiable_pre_distinction_history": "UNVERIFIABLE_YET",
+        "G3_non_author_generator": "PASS",
+        "G4_separation_from_fixed_feature_selection": "FAIL"
+      },
+      "gate_notes": {
+        "G1_no_pre_fed_menu": "Pretrained LLM backbone and Minecraft API/tech-tree affordances supply rich human-authored concept menus and task vocabularies in advance.",
+        "G2_verifiable_pre_distinction_history": "Skill library snapshots exist, but no locked pre-distinction readout twin verifying prior indistinguishability is standardized.",
+        "G3_non_author_generator": "External MineDojo research team independent of repo/evaluator authors.",
+        "G4_separation_from_fixed_feature_selection": "Cannot separate genuinely novel distinction genesis from retrieval/composition of pretrained LLM and game-API concepts."
+      },
+      "missing_observable": "Substrate free of pretrained LLM concept menus and standardized pre-distinction collapse logs."
+    },
+    {
+      "id": "CAND-10",
+      "category": "open_endedness_alife_benchmark",
+      "name": "OMNI-EPIC open-ended environment generator (Faldor et al. 2024)",
+      "references": [
+        "https://arxiv.org/abs/2405.15568",
+        "https://github.com/maxencefaldor/omni-epic"
+      ],
+      "gate_status": {
+        "G1_no_pre_fed_menu": "FAIL",
+        "G2_verifiable_pre_distinction_history": "UNVERIFIABLE_YET",
+        "G3_non_author_generator": "PASS",
+        "G4_separation_from_fixed_feature_selection": "FAIL"
+      },
+      "gate_notes": {
+        "G1_no_pre_fed_menu": "Uses foundation models representing human notions of interestingness and code generation to author new environments and reward functions.",
+        "G2_verifiable_pre_distinction_history": "No frozen longitudinal pre-distinction/post-distinction readout collision archive comparable to AdmissibleGenesisWitness.",
+        "G3_non_author_generator": "External research team independent of repo/evaluator authors.",
+        "G4_separation_from_fixed_feature_selection": "Does not separate unindexed distinction genesis from pretrained foundation-model priors over human-authored concepts."
+      },
+      "missing_observable": "Distinction emergence without foundation-model human-interestingness priors and with a locked QOld collapse witness."
+    }
+  ]
+}

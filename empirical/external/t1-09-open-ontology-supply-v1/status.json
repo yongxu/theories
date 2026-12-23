@@ -1,0 +1,22 @@
+{
+  "schema": "empirical-audit-status/v1",
+  "experiment_id": "T1-09-OPEN-ONTOLOGY-SUPPLY-V1",
+  "standing": "external-world",
+  "supply_verdict": "SUPPLY_LIMITED",
+  "overall_verdict": "SUPPLY_LIMITED",
+  "total_candidates": 10,
+  "passing_all_four_count": 0,
+  "passing_all_four_fraction": "0/1",
+  "closest_candidate_ids": [
+    "CAND-01"
+  ],
+  "closest_pass_count": 3,
+  "l11_stop_line_preserved": true,
+  "q14_positive_half_closed": false,
+  "freeze_spec_path": "empirical/external/t1-09-open-ontology-supply-v1/FREEZE-SPEC.json",
+  "freeze_files_verified": 3,
+  "summary_path": "empirical/external/t1-09-open-ontology-supply-v1/results/supply_audit_summary.json",
+  "summary_sha256": "c4a2cec5b76abefc42d2cfda405058d9f078139fb89417c3b405349e815e58aa",
+  "results_path": "empirical/external/t1-09-open-ontology-supply-v1/RESULTS.md",
+  "quarantined": false
+}
