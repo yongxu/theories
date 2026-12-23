@@ -8,36 +8,41 @@ set_option backward.match.sparseCases false
 # What a thing that is made again can hold by itself, and what it cannot
 
 A state says which kinds, or which kinds at which places, are present. `F S` says what can be made
-when `S` is there. In a run any parts may be lost at any moment, in any order and with any delay; a
-lost part is there again only if it can be made. Nothing is marked as the body, its edge or its
+when `S` is there. In a run a part that is present and can be made now is still there next; a part
+that cannot be made now may be lost or stay, in any order; a part that is absent and can be made may
+appear now, later or never. Nothing is marked as the body, its edge or its
 repair.
 
 **Main theorem.** `whatSurelyRemains`: when parts only help, there is a largest part of `S` that
 holds itself up. Every run from `S` keeps it, and some run from `S` ends exactly at it.
 
-**Main theorem.** `atOnceOrNever`: when parts only help, a part taken out of a settled body can come
-back exactly when what is left can already make it. So nothing starts because of the loss.
+**Main theorem.** `atOnceOrNever`: let `K` make nothing outside itself. When parts only help, one
+part taken out of `K` can come back exactly when what is left can already make it. So nothing starts
+because of the loss.
 
-**Main theorem.** `lateReturn`: for any making rule, if a part that cannot come back at once does
-come back later, then on the way something was made from the damaged body that the intact body does
-not make, or the part itself was made after further loss.
+**Main theorem.** `lateReturn`: let `K` make nothing outside itself, under any making rule. If a part
+taken out of `K` cannot be made at once and is there again later, then on the way something was made
+that `K` neither has nor makes, or the part itself was made while another part was missing too.
 
 **Main theorem.** `outlineNotRestored`: in an ordered world where more never leads to less and all
 places are alike, take a pattern that repeats up to a shift. A state that contains the pattern and a
-shifted copy of it never becomes a copy of the pattern, unless the two copies were the same.
+shifted copy of it never fits inside one copy again, unless the two copies were the same.
 
 **Main theorem.** `fireForgetsItsStart`: once parts use something up, this can fail. Every solid
 block becomes the same moving pair, whatever its length.
 
-**Assumes.** Finitely many kinds where a list `all` is given; one fixed making rule. In the
+**Assumes.** Finitely many kinds where a list `all` is given; one fixed making rule; making keeps up
+with loss, since a part that can be made at the moment is not lost at that moment. In the
 outline theorem a size that shifts do not change and that grows strictly with the state. In the fire
-example food is used up where a part stands and is back one step later; that return is written in.
+example food is used up where a part stands and is back one step later, and fire spreads one way only; both
+are written in.
 
 **Does not show.** How any such thing arose. The kinds, the making rule, the supply and the first
 accident are all given. A state says only present or absent, so thinning out, amounts and a wall
-made by the thing are outside it. `lateReturn` says what must occur if a repair is started by a
-loss, not how such a rule comes to be, and `alarmAlone` shows that a response to loss need not
-repair. The largest part that holds itself up is a list of kinds, not an individual: two bodies of
+made by the thing are outside it. `lateReturn` does not say that the new thing leads to the missing
+part, nor how such a rule comes to be, and it is silent on a part that its own absence lets be made
+at once; `alarmAlone` shows that a response to loss need not repair. The unbounded line is not built
+as a `World` here; only finitely many places are. The largest part that holds itself up is a list of kinds, not an individual: two bodies of
 the same make are not told apart. The facts used are close to known ones on order-preserving
 systems, siphons and autocatalytic sets, and no novelty is claimed.
 -/
@@ -78,7 +83,7 @@ theorem runTrans {F : (V → Bool) → V → Bool} {S T U : V → Bool}
   | here => exact h
   | next _ t ih => exact Run.next ih t
 
-/-- What holds itself up is never lost, whatever the order of losses. -/
+/-- When parts only help, what holds itself up is never lost, whatever the order of losses. -/
 theorem kept {F : (V → Bool) → V → Bool} (hF : Helps F) {U S T : V → Bool}
     (hU : Sub U (F U)) (hS : Sub U S) (r : Run F S T) : Sub U T := by
   induction r with
@@ -114,7 +119,8 @@ theorem orRight {a b : Bool} (h : b = true) : (a || b) = true := by
 theorem worstTurn (F : (V → Bool) → V → Bool) (S : V → Bool) : Turn F S (worst F S) :=
   ⟨fun _ h k => andBoth h k, fun _ h => Or.inl (andLeft h)⟩
 
-/-- A state outlasts every order of losses exactly when it can make all of itself. -/
+/-- When parts only help, a state outlasts every order of losses exactly when it can make all of
+itself. -/
 theorem lastsIff {F : (V → Bool) → V → Bool} (hF : Helps F) (K : V → Bool) :
     (∀ T, Run F K T → Sub K T) ↔ Sub K (F K) :=
   ⟨fun h z hz => andRight (h _ (Run.next Run.here (worstTurn F K)) z hz),
@@ -359,8 +365,8 @@ theorem neverBack {F : (V → Bool) → V → Bool} (hF : Helps F) {K D gone : V
           | true => exact Bool.noConfusion ((h z hg).symm.trans made)
           | false => exact rest z (hK z (hF _ _ hDK z made)) hg
 
-/-- When parts only help, a single part `x` taken out of `K` can come back exactly when what is left
-can make it now. -/
+/-- Let parts only help and let `K` make nothing outside itself. A single part `x` taken out of `K`
+can come back exactly when what is left can make it now. -/
 theorem atOnceOrNever {F : (V → Bool) → V → Bool} (hF : Helps F) {K D : V → Bool} {x : V}
     (hK : Sub (F K) K) (hDK : Sub D K) (hx : D x = false)
     (rest : ∀ z, K z = true → D z = true ∨ z = x) :
@@ -394,66 +400,78 @@ theorem atOnceOrNever {F : (V → Bool) → V → Bool} (hF : Helps F) {K D : V 
 theorem alreadyAtWork {F : (V → Bool) → V → Bool} (hF : Helps F) {K D : V → Bool} {x : V}
     (hDK : Sub D K) (h : F D x = true) : F K x = true := hF _ _ hDK x h
 
-/-- For any making rule. The part `x` is taken out of `K`, cannot be made from what is left, and is
-there again later. Then from some state `S` inside the damaged body something was made that the
-intact body does not make, or `x` itself was made when yet another part was missing. -/
+/-- For any making rule and a `K` that makes nothing outside itself. The part `x` is taken out of `K`,
+cannot be made from what is left, and is there again at `T`. Then the run to `T` has a moment, from
+`S` to `S'`, at which a part `y` was made: either `K` neither has nor makes `y`, or `y` is `x` and
+yet another part was missing. -/
 theorem lateReturn {F : (V → Bool) → V → Bool} {all : List V} (hall : ∀ z, z ∈ all)
     (same : ∀ S T, (∀ z, S z = T z) → ∀ z, F S z = F T z) {K D : V → Bool} {x : V}
     (hK : Sub (F K) K) (hx : D x = false) (rest : ∀ z, K z = true → D z = true ∨ z = x)
     (notNow : F D x = false) {T : V → Bool} (r : Run F D T) (back : T x = true) :
-    ∃ S y, Run F D S ∧ Sub S D ∧ F S y = true ∧
+    ∃ S S' y, (Run F D S ∧ Turn F S S' ∧ Run F S' T) ∧ Sub S D ∧
+      (S y = false ∧ F S y = true ∧ S' y = true) ∧
       ((K y = false ∧ F K y = false) ∨ (y = x ∧ ∃ z, D z = true ∧ S z = false)) := by
-  have exit : Sub T D ∨ ∃ S y, Run F D S ∧ Sub S D ∧ F S y = true ∧ D y = false := by
+  have exit : Sub T D ∨ ∃ S S' y, (Run F D S ∧ Turn F S S' ∧ Run F S' T) ∧ Sub S D ∧
+      (S y = false ∧ F S y = true ∧ S' y = true) ∧ D y = false := by
     clear back
     induction r with
     | here => exact Or.inl (subRefl D)
     | @next A A' q t ih =>
         cases ih with
-        | inr h => exact Or.inr h
+        | inr h =>
+            cases h with
+            | intro S h => cases h with
+              | intro S' h => cases h with
+                | intro y h =>
+                    exact Or.inr ⟨S, S', y, ⟨h.1.1, h.1.2.1, Run.next h.1.2.2 t⟩, h.2⟩
         | inl h =>
             cases subOrMissing hall A' D with
             | inl k => exact Or.inl k
             | inr k =>
                 cases k with
                 | intro y hy =>
-                    refine Or.inr ⟨A, y, q, h, ?_, hy.2⟩
+                    have absent : A y = false := by
+                      cases ha : A y with
+                      | false => rfl
+                      | true => exact Bool.noConfusion (hy.2.symm.trans (h y ha))
+                    refine Or.inr ⟨A, A', y, ⟨q, t, Run.here⟩, h, ⟨absent, ?_, hy.1⟩, hy.2⟩
                     cases t.2 y hy.1 with
-                    | inl a => exact Bool.noConfusion (hy.2.symm.trans (h y a))
+                    | inl a => exact Bool.noConfusion (absent.symm.trans a)
                     | inr m => exact m
   cases exit with
   | inl h => exact Bool.noConfusion (hx.symm.trans (h x back))
   | inr h =>
-      cases h with
-      | intro S h =>
-          cases h with
-          | intro y h =>
-              refine ⟨S, y, h.1, h.2.1, h.2.2.1, ?_⟩
-              cases hky : K y with
-              | false =>
-                  refine Or.inl ⟨rfl, ?_⟩
-                  cases hf : F K y with
-                  | false => rfl
-                  | true => exact Bool.noConfusion (hky.symm.trans (hK y hf))
-              | true =>
-                  cases rest y hky with
-                  | inl d => exact Bool.noConfusion (h.2.2.2.symm.trans d)
-                  | inr e =>
-                      refine Or.inr ⟨e, ?_⟩
-                      cases subOrMissing hall D S with
-                      | inr m => exact m
-                      | inl m =>
-                          have eq : ∀ z, S z = D z := fun z => by
-                            cases hd : D z with
-                            | true => exact m z hd
-                            | false =>
-                                cases hs : S z with
-                                | false => rfl
-                                | true => exact Bool.noConfusion (hd.symm.trans (h.2.1 z hs))
-                          have made := h.2.2.1
-                          rw [e, same S D eq x, notNow] at made
-                          exact Bool.noConfusion made
+    cases h with
+    | intro S h => cases h with
+      | intro S' h => cases h with
+        | intro y h =>
+          refine ⟨S, S', y, h.1, h.2.1, h.2.2.1, ?_⟩
+          cases hky : K y with
+          | false =>
+              refine Or.inl ⟨rfl, ?_⟩
+              cases hf : F K y with
+              | false => rfl
+              | true => exact Bool.noConfusion (hky.symm.trans (hK y hf))
+          | true =>
+              cases rest y hky with
+              | inl d => exact Bool.noConfusion (h.2.2.2.symm.trans d)
+              | inr e =>
+                  refine Or.inr ⟨e, ?_⟩
+                  cases subOrMissing hall D S with
+                  | inr m => exact m
+                  | inl m =>
+                      have eq : ∀ z, S z = D z := fun z => by
+                        cases hd : D z with
+                        | true => exact m z hd
+                        | false =>
+                            cases hs : S z with
+                            | false => rfl
+                            | true => exact Bool.noConfusion (hd.symm.trans (h.2.1 z hs))
+                      have made := h.2.2.1.2.1
+                      rw [e, same S D eq x, notNow] at made
+                      exact Bool.noConfusion made
 
-/-- Three kinds for the smallest example of a repair that a loss starts. -/
+/-- Three kinds for a small example of a repair that a loss starts. -/
 inductive Kind
   | part
   | alarm
@@ -663,8 +681,10 @@ theorem World.sizeAgain (w : World X) {x : X} {p : Nat}
 
 /-- Let the size of `x` repeat every `p + 1` steps, as it does when `x` is still, or moves or blinks
 and comes back up to a shift. Let `y` contain `x` and its shifted copy `g x`. If `y` ever lies inside
-a shifted copy `h x`, then `x` and `g x` were the same all along. On an unbounded line that cannot be
-for a finite pattern and a shift that moves: its first part has moved. -/
+a shifted copy `h x`, then `x` and `g x` were the same all along. The two shifts are taken
+to commute (`swap`). On an unbounded line a finite pattern is never its own shift, since its first
+part has moved; that reading, with the number of places that differ from the background as the size,
+is made by hand and not built here. On a ring the two can be the same. -/
 theorem outlineNotRestored (w : World X) {x y : X} {g h : X → X} (sg : w.Shift g)
     (sh : w.Shift h) (swap : w.le (g (h x)) (h (g x))) (p : Nat)
     (again : ∀ i, w.size (w.after (i + (p + 1)) x) = w.size (w.after i x))
@@ -709,8 +729,9 @@ theorem wornNotRestored (w : World X) {x y : X} {g h : X → X} (sg : w.Shift g)
     (by rw [turnedAfter]; exact back)
   exact ⟨r.2, r.1⟩
 
-/-- Every finite set of kinds, or of kinds at places, with a law in which parts only help is such a
-world. -/
+/-- Every finite set of kinds, or of kinds at finitely many places such as a ring, with a law in
+which parts only help is such a world. The shifts are for the user to give. An unbounded line is not
+covered by this instance. -/
 def helpingWorld (F : (V → Bool) → V → Bool) (hF : Helps F) (all : List V)
     (hall : ∀ z, z ∈ all) : World (V → Bool) where
   le := Sub
