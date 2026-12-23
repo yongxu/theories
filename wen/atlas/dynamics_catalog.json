@@ -1,6 +1,6 @@
 {
   "schema_version": "wen-atlas-dynamics-v1",
-  "total_leaf_modules": 304,
+  "total_leaf_modules": 310,
   "modules": [
     "Dao.Alignment.Bridges.Mechanistic",
     "Dao.Alignment.Evidence.OssCommitSplitV5Bridge",
@@ -305,7 +305,13 @@
     "Dao.Analysis.Decision.UnifiedCommunicationCost",
     "Dao.Analysis.Dynamics.SwitchedContractionViability",
     "Dao.Core.Communication.SignalOrigin",
-    "Dao.Core.Structure.SelfKeeping"
+    "Dao.Core.Structure.SelfKeeping",
+    "Dao.Core.Structure.GoingOn",
+    "Dao.Core.Structure.Upkeep",
+    "Dao.Core.Structure.Renewal",
+    "Dao.Core.Structure.MutualMaking",
+    "Dao.Core.Structure.RunningDown",
+    "Dao.Core.Structure.Rebuilding"
   ],
   "module_caveats": {
     "Dao.Alignment.Quarantined.OssCommitSplitBridge": [
@@ -1083,10 +1089,16 @@
       "rank": "Core",
       "family": "03_dissipation_viability",
       "title": "局部再生与单点修复",
-      "summary": "Oscillating seed pairs where deleting one event alters readability; exact support criterion for local repair. With finitely many kinds, when parts only help one another and those that cannot be made at the moment may be lost in any order, what surely remains of a state is its largest part that can make all of itself. From a body that makes nothing outside itself, one part taken out can come back exactly when the rest can make it at once. For any rule, if a part that cannot be made at once is there again later, then on the way something was made that the intact body neither has nor makes, or the part was made while another was missing too. When places are alike and more never leads to less, a lasting pattern joined with a shifted copy of itself, or cut down to what the two share, never returns to itself unless the shift leaves it unchanged; in one example in which parts use up food it returns. How such a thing first arises is not shown.",
+      "summary": "Oscillating seed pairs where deleting one event alters readability; exact support criterion for local repair. With finitely many kinds, when parts only help one another and those that cannot be made at the moment may be lost in any order, what surely remains of a state is its largest part that can make all of itself. From a body that makes nothing outside itself, one part taken out can come back exactly when the rest can make it at once. For any rule, if a part that cannot be made at once is there again later, then on the way something was made that the intact body neither has nor makes, or the part was made while another was missing too. When places are alike and more never leads to less, a lasting pattern joined with a shifted copy of itself, or cut down to what the two share, never returns to itself unless the shift leaves it unchanged; in one example in which parts use up food it returns. How such a thing first arises is not shown. With finitely many kinds of part that wear out and stocks that run out, and the acts given, acts of a chosen sort can be done again and again for ever, from some state, exactly when some group of acts gives back all it takes and forms its own supporters. With the kinds and stocks put on two sides, if neither side can go on being made alone, then whenever one is made again and again, both are, each by acts that lean on the other; where a side can go on alone, something of it can be made without this, and leaning on each other is not enough by itself.",
       "modules": [
         "Dao.Core.Communication.LocalRegeneration",
-        "Dao.Core.Structure.SelfKeeping"
+        "Dao.Core.Structure.SelfKeeping",
+        "Dao.Core.Structure.GoingOn",
+        "Dao.Core.Structure.Upkeep",
+        "Dao.Core.Structure.Renewal",
+        "Dao.Core.Structure.MutualMaking",
+        "Dao.Core.Structure.RunningDown",
+        "Dao.Core.Structure.Rebuilding"
       ],
       "lean_anchors": [
         "Dao.Core.Communication.LocalRegeneration.Gap",
@@ -1102,7 +1114,30 @@
         "Dao.Core.Structure.SelfKeeping.onePartStarts",
         "Dao.Core.Structure.SelfKeeping.outlineNotRestored",
         "Dao.Core.Structure.SelfKeeping.wornNotRestored",
-        "Dao.Core.Structure.SelfKeeping.fireForgetsItsStart"
+        "Dao.Core.Structure.SelfKeeping.fireForgetsItsStart",
+        "Dao.Core.Structure.GoingOn.Doing.goesOnIff",
+        "Dao.Core.Structure.GoingOn.Doing.comesWithIff",
+        "Dao.Core.Structure.GoingOn.Doing.hasADate",
+        "Dao.Core.Structure.Upkeep.World.drawsIn",
+        "Dao.Core.Structure.Upkeep.World.drawsFromOutside",
+        "Dao.Core.Structure.Upkeep.World.closedStops",
+        "Dao.Core.Structure.Upkeep.World.goneForGood",
+        "Dao.Core.Structure.Renewal.goesOnIffRenews",
+        "Dao.Core.Structure.Renewal.keepsOnIff",
+        "Dao.Core.Structure.Renewal.stayingIsRemaking",
+        "Dao.Core.Structure.Renewal.lastTurn",
+        "Dao.Core.Structure.MutualMaking.needsOtherIff",
+        "Dao.Core.Structure.MutualMaking.eachMakesTheOther",
+        "Dao.Core.Structure.MutualMaking.theOtherIsMade",
+        "Dao.Core.Structure.MutualMaking.cutOffStops",
+        "Dao.Core.Structure.MutualMaking.cutOffEnds",
+        "Dao.Core.Structure.MutualMaking.wildFlowersAlone",
+        "Dao.Core.Structure.MutualMaking.meadowEnds",
+        "Dao.Core.Structure.RunningDown.paysOrRunsDown",
+        "Dao.Core.Structure.RunningDown.boundedOrForEver",
+        "Dao.Core.Structure.Rebuilding.storeHorizon",
+        "Dao.Core.Structure.Rebuilding.supplyHorizon",
+        "Dao.Core.Structure.Rebuilding.neverReturns"
       ],
       "pillar": "P2",
       "wall": "none",

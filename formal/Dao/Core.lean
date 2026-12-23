@@ -5,11 +5,16 @@ import Dao.Core.Structure.ChoiceScope
 import Dao.Core.Structure.CoupledEndogenousRevision
 import Dao.Core.Structure.GaugeAndCompositionalAtlas
 import Dao.Core.Structure.GluingObstruction
+import Dao.Core.Structure.GoingOn
 import Dao.Core.Structure.HeytingCoproduct
 import Dao.Core.Structure.JointChoice
 import Dao.Core.Structure.MacroUnit
+import Dao.Core.Structure.MutualMaking
 import Dao.Core.Structure.OpenRevision
+import Dao.Core.Structure.Rebuilding
 import Dao.Core.Structure.RecursiveUnit
+import Dao.Core.Structure.Renewal
+import Dao.Core.Structure.RunningDown
 import Dao.Core.Structure.SelfKeeping
 import Dao.Core.Communication.CrossModelResourceControl
 import Dao.Core.Communication.Completion
@@ -19,6 +24,7 @@ import Dao.Core.Communication.SignalOrigin
 import Dao.Core.Communication.TotalCostPhaseMap
 import Dao.Core.Communication.TribalCutAlignment
 import Dao.Core.Communication.TwoSpeedCompression
+import Dao.Core.Structure.Upkeep
 import Dao.Core.Structure.Vocabulary
 import Dao.Core.Models.LandedCatch
 import Dao.Core.Models.LivingUnit

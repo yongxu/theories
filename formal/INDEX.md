@@ -10,9 +10,9 @@
 
 ## Summary
 
-- Total `.lean` files under `formal/Dao/`: `318`
-- Axiom tiers: `209` strict `#[]`, `0` legacy `.injEq` exempt, `88` Mathlib 3-ax, `12` quarantined strict `#[]`
-- Lifecycle tiers: `89` `spine`, `209` `extension`, `12` `quarantined`, `8` `tooling`
+- Total `.lean` files under `formal/Dao/`: `324`
+- Axiom tiers: `215` strict `#[]`, `0` legacy `.injEq` exempt, `88` Mathlib 3-ax, `12` quarantined strict `#[]`
+- Lifecycle tiers: `89` `spine`, `215` `extension`, `12` `quarantined`, `8` `tooling`
 - Status headers (`STATUS YYYY-MM-DD`): `10` `retracted`, `6` `narrowed`
 - External pins: `10` `nanoda-v1`, `15` `nanoda-v2`, `85` `nanoda-v3`, `19` `bridge-pinned`
 - Declaration-level contracts (`[[declaration_contracts]]`): `88`
@@ -162,15 +162,20 @@ that the header does not name one yet.
 | [`Dao.Core.Structure.DynamicWriteGraph`](Dao/Core/Structure/DynamicWriteGraph.lean) | Dynamic `WriteGraph` Evolution & Object-Capability Isolation | — | 0-ax strict `#[]` | — | spine | `nanoda-v3` |
 | [`Dao.Core.Structure.GaugeAndCompositionalAtlas`](Dao/Core/Structure/GaugeAndCompositionalAtlas.lean) | Gauge Confounding, Controllable Chart Uniqueness & Compositional Atlas | — | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Core.Structure.GluingObstruction`](Dao/Core/Structure/GluingObstruction.lean) | Gluing Obstructions for Partial-Observation Multi-Agent Systems | — | 0-ax strict `#[]` | — | extension | `nanoda-v3-stale` |
+| [`Dao.Core.Structure.GoingOn`](Dao/Core/Structure/GoingOn.lean) | What can go on for ever comes back to no less than it had | `goesOnIff`, `comesWithIff`, `hasADate` | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Core.Structure.GroupFactorization`](Dao/Core/Structure/GroupFactorization.lean) | Carrier–Group Factorization (`归 ∘ 契 ∘ 属`), Vertical Chaining & Atom Separations | — | 0-ax strict `#[]` | — | spine | `nanoda-v3` |
 | [`Dao.Core.Structure.HeytingCoproduct`](Dao/Core/Structure/HeytingCoproduct.lean) | Heyting Coproduct Independence & Universal Property | — | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Core.Structure.HorizonAtlas`](Dao/Core/Structure/HorizonAtlas.lean) | Multi-Patch Horizon Atlas & Loop Holonomy | — | 0-ax strict `#[]` | 1× `spine_api` | spine | `nanoda-v3`, `bridge-pinned` |
 | [`Dao.Core.Structure.JointChoice`](Dao/Core/Structure/JointChoice.lean) | Compatible local decisions and what survives a change of partner | — | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Core.Structure.MacroUnit`](Dao/Core/Structure/MacroUnit.lean) | The Macro Unit of a Coupled Web, with a Frame | — | 0-ax strict `#[]` | — | extension | — |
+| [`Dao.Core.Structure.MutualMaking`](Dao/Core/Structure/MutualMaking.lean) | When a thing and its surroundings make each other | `needsOtherIff`, `theOtherIsMade`, `cutOffStops` | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Core.Structure.OpenCarrierDynamics`](Dao/Core/Structure/OpenCarrierDynamics.lean) | Open-Carrier Dynamics, Vocabulary Refinement & Non-Retroactive Extension | — | 0-ax strict `#[]` | — | spine | `nanoda-v3` |
 | [`Dao.Core.Structure.OpenRevision`](Dao/Core/Structure/OpenRevision.lean) | What a Given Revision Step Preserves | — | 0-ax strict `#[]` | — | extension | `nanoda-v3-stale` |
 | [`Dao.Core.Structure.OrderAndCycles`](Dao/Core/Structure/OrderAndCycles.lean) | Anti-Ranking Preorders, Pigeonhole & Cycle Closure | — | 0-ax strict `#[]` | — | spine | `nanoda-v3`, `bridge-pinned` |
+| [`Dao.Core.Structure.Rebuilding`](Dao/Core/Structure/Rebuilding.lean) | What a store is worth depends on where the reader is rebuilt from | `storeHorizon`, `supplyHorizon`, `neverReturns` | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Core.Structure.RecursiveUnit`](Dao/Core/Structure/RecursiveUnit.lean) | Cross-Scale Recursive Closure | — | 0-ax strict `#[]` | — | extension | `nanoda-v3-stale` |
+| [`Dao.Core.Structure.Renewal`](Dao/Core/Structure/Renewal.lean) | When a whole whose parts wear out can keep making its parts | `goesOnIffRenews`, `keepsOnIff`, `lastTurn` | 0-ax strict `#[]` | — | extension | — |
+| [`Dao.Core.Structure.RunningDown`](Dao/Core/Structure/RunningDown.lean) | Either it can be paid for, or something runs down | `paysOrRunsDown`, `boundedOrForEver` | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Core.Structure.SelfKeeping`](Dao/Core/Structure/SelfKeeping.lean) | What a thing that is made again can hold by itself, and what it cannot | `whatSurelyRemains`, `atOnceOrNever`, `lateReturn`, `outlineNotRestored`, `fireForgetsItsStart` | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Core.Structure.SelfReferenceBoundary`](Dao/Core/Structure/SelfReferenceBoundary.lean) | Self-Reference Boundary & Definition Stratification | — | 0-ax strict `#[]` | — | spine | `nanoda-v3` |
 | [`Dao.Core.Structure.SpineBus`](Dao/Core/Structure/SpineBus.lean) | Canonical Spine Morphism Bus | `dynHomTransfersJointKernel` | 0-ax strict `#[]` | — | spine | `nanoda-v3` |
@@ -178,6 +183,7 @@ that the header does not name one yet.
 | [`Dao.Core.Structure.SymmetryComposition`](Dao/Core/Structure/SymmetryComposition.lean) | Symmetry Composition, Coset Geometry & Loop Holonomy | — | 0-ax strict `#[]` | — | spine | `nanoda-v3` |
 | [`Dao.Core.Structure.TransformDynamicsBridge`](Dao/Core/Structure/TransformDynamicsBridge.lean) | Transform–Dynamics Bridge | — | 0-ax strict `#[]` | — | spine | `nanoda-v3` |
 | [`Dao.Core.Structure.UnifiedDynamicsBus`](Dao/Core/Structure/UnifiedDynamicsBus.lean) | Unified Dynamics Bus | — | 0-ax strict `#[]` | — | spine | `nanoda-v3` |
+| [`Dao.Core.Structure.Upkeep`](Dao/Core/Structure/Upkeep.lean) | What is used up must be brought again | `drawsIn`, `drawsFromOutside`, `goneForGood` | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Core.Structure.Vocabulary`](Dao/Core/Structure/Vocabulary.lean) | A vocabulary that traces back to roots | — | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Core.Structure.ZiOperator`](Dao/Core/Structure/ZiOperator.lean) | Cross-Scale Operator Unit (`Zi`), Write-Isolation Lift & Preimage Duality | — | 0-ax strict `#[]` | — | spine | `nanoda-v3`, `bridge-pinned` |
 
