@@ -23,6 +23,13 @@ use super::precedence::{Assoc, PrecTable};
 
 /// Render an admitted [`VerifiedChapter`] into readable general Wen text using
 /// its saved active notations, precedence rules, and implicit parameter masks.
+///
+/// The text is for reading. Where the signs in it are in force (`=` `∧` `↔` `+` are printed
+/// even if the chapter took up no notation for them), compiling it again gives the same
+/// sentence, except where an omitted `{x : T}` cannot be found again from what is left
+/// (`(@ 尽) 数 = (@ 尽) 数` prints `尽 = 尽`, which is refused), and in a 立型 that omits its own
+/// parameters: there the 构 and their uses are not printed as they must be written. A type
+/// written under another name (`(@ 同 1) 别 b b`) is read back under the one it stands for.
 pub fn render_chapter_readable(
     chapter: &VerifiedChapter,
     notations: &NotationTable,
@@ -115,6 +122,7 @@ fn render_decl_readable_inner(
     prec: &PrecTable,
     implicits: Option<&BTreeMap<String, Vec<bool>>>,
 ) -> String {
+    let prec = &ranks(notations, prec);
     let mut out = String::new();
     if d.reach == Reach::In {
         out.push_str("内 ");
@@ -211,8 +219,11 @@ fn render_decl_readable_inner(
 
 /// Render a [`Term`] into readable general Wen syntax, matching active simple
 /// author-defined infix/prefix/postfix/mixfix notations when unambiguous.
+///
+/// It is not told which parameters are omitted, and takes every argument for one a reader
+/// writes. Where `{x : T}` may occur, use [`render_term_readable_with_implicits`].
 pub fn render_term_readable(t: &Term, notations: &NotationTable, prec: &PrecTable) -> String {
-    render_term_prec(t, notations, prec, ParentCtx::Bp(0), None)
+    render_term_prec(t, notations, &ranks(notations, prec), ParentCtx::Bp(0), None)
 }
 
 /// Render a [`Term`] into readable general Wen syntax, hiding implicit
@@ -223,14 +234,41 @@ pub fn render_term_readable_with_implicits(
     prec: &PrecTable,
     implicits: &BTreeMap<String, Vec<bool>>,
 ) -> String {
-    render_term_prec(t, notations, prec, ParentCtx::Bp(0), Some(implicits))
+    render_term_prec(t, notations, &ranks(notations, prec), ParentCtx::Bp(0), Some(implicits))
 }
 
+/// Where a term stands: how tightly a term without a sign of its own must hold together
+/// there (`Bp`), or which infix sign it is an operand of.
 #[derive(Clone, Copy)]
 enum ParentCtx<'a> {
     Bp(u8),
-    InfixLeft { parent_op: &'a str },
-    InfixRight { parent_op: &'a str },
+    Operand { of: &'a str, is_left: bool },
+}
+
+/// The rank of every infix sentence. Between two signs only 定读 decides, not rank.
+const INFIX: u8 = 45;
+/// The rank of an arrow. Whatever is looser (∀, ∃, 置, 拆, a phrase) runs on to the end.
+const ARROW: u8 = 20;
+/// The rank of a phrase: its last blank takes in everything up to the end.
+const PHRASE: u8 = 0;
+
+/// The ranks to print by. `=` `∧` `↔` `+` are printed as signs even where the chapter has not
+/// taken them up; such a sign ranks as in 通用记法. What the author ranked is not overruled:
+/// a line that clashes with it is refused.
+fn ranks(notations: &NotationTable, prec: &PrecTable) -> PrecTable {
+    let mut out = prec.clone();
+    let taken_up = |s: &str| notations.has_infix(s);
+    for (tighter, looser) in [("+", "="), ("=", "∧"), ("∧", "↔")] {
+        if !(taken_up(tighter) && taken_up(looser)) {
+            let _ = out.declare_tighter(tighter, looser);
+        }
+    }
+    for (sign, side) in [("+", Assoc::Left), ("∧", Assoc::Right)] {
+        if !taken_up(sign) {
+            let _ = out.declare_assoc(sign, side);
+        }
+    }
+    out
 }
 
 fn needs_parens_in_infix(prec: &PrecTable, child_op: &str, parent_op: &str, is_left: bool) -> bool {
@@ -242,25 +280,17 @@ fn needs_parens_in_infix(prec: &PrecTable, child_op: &str, parent_op: &str, is_l
     }
 }
 
-fn wrap_for_ctx(
-    s: String,
-    ctx: ParentCtx<'_>,
-    prec: &PrecTable,
-    op_sym: Option<&str>,
-    self_bp: u8,
-) -> String {
-    let need = match ctx {
-        ParentCtx::Bp(parent_bp) => parent_bp > self_bp,
-        ParentCtx::InfixLeft { parent_op } => match op_sym {
-            Some(sym) => needs_parens_in_infix(prec, sym, parent_op, true),
-            None => self_bp <= 45,
-        },
-        ParentCtx::InfixRight { parent_op } => match op_sym {
-            Some(sym) => needs_parens_in_infix(prec, sym, parent_op, false),
-            None => self_bp <= 45,
-        },
+fn wrap_for_ctx(s: String, ctx: ParentCtx<'_>, prec: &PrecTable, op_sym: Option<&str>, self_bp: u8) -> String {
+    let need = match (ctx, op_sym) {
+        (ParentCtx::Bp(parent_bp), _) => parent_bp > self_bp,
+        (ParentCtx::Operand { of, is_left }, Some(sym)) => needs_parens_in_infix(prec, sym, of, is_left),
+        (ParentCtx::Operand { .. }, None) => self_bp <= INFIX,
     };
-    if need { format!("({s})") } else { s }
+    if need {
+        format!("({s})")
+    } else {
+        s
+    }
 }
 
 fn render_level(l: &LevelAst) -> String {
@@ -362,7 +392,7 @@ fn match_author_postfix<'a>(notations: &'a NotationTable, hname: &str) -> Option
 fn match_author_mixfix<'a>(
     notations: &'a NotationTable,
     hname: &str,
-    term_args: &[Term],
+    term_args: &[&Term],
 ) -> Option<(&'a MixfixTemplate, BTreeMap<&'a str, usize>)> {
     let mut found: Option<(&'a MixfixTemplate, BTreeMap<&'a str, usize>)> = None;
     for tmpl in notations.mixfix_templates() {
@@ -485,7 +515,7 @@ fn try_render_unpack(
     }
     let s = format!(
         "拆 {} 得 ({}, {}); {}",
-        render_term_prec(&args[4], notations, prec, ParentCtx::Bp(0), implicits),
+        render_term_prec(&args[4], notations, prec, ParentCtx::Bp(ARROW + 1), implicits),
         b0,
         b1,
         render_term_prec(body, notations, prec, ParentCtx::Bp(0), implicits)
@@ -507,22 +537,19 @@ fn render_term_prec(
         Term::Prop => String::from("理境"),
         Term::Type(l) => format!("Type {}", render_level(l)),
         Term::Sort(l) => format!("界 {}", render_level(l)),
+        // A bare word whose first parameter is omitted would be read with that
+        // parameter filled in, so it has to say `(@ f)`.
+        Term::Ident(_) | Term::Inst { .. } if omitted_after(t, 0, implicits) => explicit_head(t),
         Term::Ident(s) => s.clone(),
-        Term::Inst { name, levels } => {
-            if levels.is_empty() {
-                name.clone()
-            } else {
-                let ls: Vec<String> = levels.iter().map(render_level).collect();
-                format!("(@ {} {})", name, ls.join(" "))
-            }
-        }
+        Term::Inst { name, levels } if levels.is_empty() => name.clone(),
+        Term::Inst { .. } => explicit_head(t),
         Term::Arrow { doms, cod } => {
             let mut parts: Vec<String> = doms
                 .iter()
-                .map(|d| render_term_prec(d, notations, prec, ParentCtx::Bp(25), implicits))
+                .map(|d| render_term_prec(d, notations, prec, ParentCtx::Bp(ARROW + 1), implicits))
                 .collect();
             parts.push(render_term_prec(cod, notations, prec, ParentCtx::Bp(15), implicits));
-            wrap_for_ctx(parts.join(" → "), ctx, prec, None, 20)
+            wrap_for_ctx(parts.join(" → "), ctx, prec, None, ARROW)
         }
         Term::Forall { binders, body } => {
             let bs: Vec<String> = binders
@@ -593,13 +620,20 @@ fn render_term_prec(
                 .collect();
             let s = format!(
                 "析 {} 归 ({}) {{ {} }}",
-                render_term_prec(scrutinee, notations, prec, ParentCtx::Bp(0), implicits),
+                render_term_prec(scrutinee, notations, prec, ParentCtx::Bp(ARROW + 1), implicits),
                 render_term_prec(motive, notations, prec, ParentCtx::Bp(0), implicits),
                 as_.join(" ")
             );
             wrap_for_ctx(s, ctx, prec, None, 80)
         }
         Term::App { head, args } => {
+            // Arguments that stop just before an omitted one can only come from `(@ f)`:
+            // `f a` would be read as going on past it.
+            if omitted_after(head, args.len(), implicits) {
+                let mut parts = alloc::vec![explicit_head(head)];
+                parts.extend(args.iter().map(|a| render_term_prec(a, notations, prec, ParentCtx::Bp(90), implicits)));
+                return wrap_for_ctx(parts.join(" "), ctx, prec, None, 85);
+            }
             // Recognize non-dependent `有归`/`合归` eliminations back into `拆 s 得 (a, b); body`.
             if let Some(unpacked) = try_render_unpack(head, args, notations, prec, ctx, implicits) {
                 return unpacked;
@@ -631,60 +665,28 @@ fn render_term_prec(
                             if d1.len() == 1 && d2.len() == 1 && d1[0] == **c2 && d2[0] == **c1 {
                                 let s = format!(
                                     "{} ↔ {}",
-                                    render_term_prec(&d1[0], notations, prec, ParentCtx::Bp(28), implicits),
-                                    render_term_prec(c1, notations, prec, ParentCtx::Bp(28), implicits)
+                                    render_term_prec(&d1[0], notations, prec, ParentCtx::Operand { of: "↔", is_left: true }, implicits),
+                                    render_term_prec(c1, notations, prec, ParentCtx::Operand { of: "↔", is_left: false }, implicits)
                                 );
-                                return wrap_for_ctx(s, ctx, prec, Some("↔"), 25);
+                                return wrap_for_ctx(s, ctx, prec, Some("↔"), INFIX);
                             }
                         }
                         let s = format!(
                             "{} ∧ {}",
-                            render_term_prec(&args[0], notations, prec, ParentCtx::Bp(35), implicits),
-                            render_term_prec(&args[1], notations, prec, ParentCtx::Bp(30), implicits)
+                            render_term_prec(&args[0], notations, prec, ParentCtx::Operand { of: "∧", is_left: true }, implicits),
+                            render_term_prec(&args[1], notations, prec, ParentCtx::Operand { of: "∧", is_left: false }, implicits)
                         );
-                        return wrap_for_ctx(s, ctx, prec, Some("∧"), 30);
+                        return wrap_for_ctx(s, ctx, prec, Some("∧"), INFIX);
                     }
-                    // Recognize arithmetic `数加 a b` -> `a + b`, `数乘 a b` -> `a × b`.
+                    // Recognize arithmetic `数加 a b` -> `a + b`. (`×` is read only where a chapter
+                    // declares it, and is then printed as the author's notation below.)
                     if hname == "数加" || hname == "Nat.add" {
                         let s = format!(
                             "{} + {}",
-                            render_term_prec(&args[0], notations, prec, ParentCtx::Bp(50), implicits),
-                            render_term_prec(&args[1], notations, prec, ParentCtx::Bp(51), implicits)
+                            render_term_prec(&args[0], notations, prec, ParentCtx::Operand { of: "+", is_left: true }, implicits),
+                            render_term_prec(&args[1], notations, prec, ParentCtx::Operand { of: "+", is_left: false }, implicits)
                         );
-                        return wrap_for_ctx(s, ctx, prec, Some("+"), 50);
-                    }
-                    if hname == "数乘" || hname == "Nat.mul" {
-                        let s = format!(
-                            "{} × {}",
-                            render_term_prec(&args[0], notations, prec, ParentCtx::Bp(60), implicits),
-                            render_term_prec(&args[1], notations, prec, ParentCtx::Bp(61), implicits)
-                        );
-                        return wrap_for_ctx(s, ctx, prec, Some("×"), 60);
-                    }
-                }
-                // Match author-defined simple binary infix notation (`〔a〕 op 〔b〕 := f 〔a〕 〔b〕`),
-                // preserving explicit universe levels (only matching bare idents or empty-level Inst).
-                if let Some(hname) = ident_head_name(head) {
-                    if let Some(sym) = match_author_infix(notations, hname) {
-                        let s = format!(
-                            "{} {} {}",
-                            render_term_prec(
-                                &args[0],
-                                notations,
-                                prec,
-                                ParentCtx::InfixLeft { parent_op: sym },
-                                implicits,
-                            ),
-                            sym,
-                            render_term_prec(
-                                &args[1],
-                                notations,
-                                prec,
-                                ParentCtx::InfixRight { parent_op: sym },
-                                implicits,
-                            )
-                        );
-                        return wrap_for_ctx(s, ctx, prec, Some(sym), 45);
+                        return wrap_for_ctx(s, ctx, prec, Some("+"), INFIX);
                     }
                 }
             }
@@ -694,14 +696,14 @@ fn render_term_prec(
                     if hname == "同" || hname == "Eq" {
                         let s = format!(
                             "{} = {}",
-                            render_term_prec(&args[1], notations, prec, ParentCtx::Bp(41), implicits),
-                            render_term_prec(&args[2], notations, prec, ParentCtx::Bp(41), implicits)
+                            render_term_prec(&args[1], notations, prec, ParentCtx::Operand { of: "=", is_left: true }, implicits),
+                            render_term_prec(&args[2], notations, prec, ParentCtx::Operand { of: "=", is_left: false }, implicits)
                         );
-                        return wrap_for_ctx(s, ctx, prec, Some("="), 40);
+                        return wrap_for_ctx(s, ctx, prec, Some("="), INFIX);
                     }
                 }
             }
-            // Recognize negation `非 P` -> `¬P` and simple author prefix/postfix notations.
+            // Recognize negation `非 P` -> `¬P`.
             if args.len() == 1 {
                 if let Some(hname) = head_name(head) {
                     if hname == "非" || hname == "Not" {
@@ -712,64 +714,81 @@ fn render_term_prec(
                         return wrap_for_ctx(s, ctx, prec, None, 70);
                     }
                 }
-                if let Some(hname) = ident_head_name(head) {
-                    if let Some(sym) = match_author_prefix(notations, hname) {
+            }
+            // The author's notations. `〔a〕 op 〔b〕 := f 〔a〕 〔b〕` names the arguments a
+            // reader writes, so it is matched against those, not against omitted ones.
+            // Explicit universe levels are kept where nothing is omitted: such a head has no notation.
+            let imp_mask = implicits.and_then(|m| head_name(head).and_then(|n| m.get(n)));
+            let shown: Vec<&Term> = args
+                .iter()
+                .enumerate()
+                .filter(|(i, _)| imp_mask.and_then(|m| m.get(*i)) != Some(&true))
+                .map(|(_, a)| a)
+                .collect();
+            let author_head = if imp_mask.is_some() { head_name(head) } else { ident_head_name(head) };
+            if let Some(hname) = author_head {
+                if let [a, b] = shown[..] {
+                    if let Some(sym) = match_author_infix(notations, hname) {
+                        let left = ParentCtx::Operand { of: sym, is_left: true };
+                        let right = ParentCtx::Operand { of: sym, is_left: false };
                         let s = format!(
-                            "{} {}",
+                            "{} {} {}",
+                            render_term_prec(a, notations, prec, left, implicits),
                             sym,
-                            render_term_prec(&args[0], notations, prec, ParentCtx::Bp(75), implicits)
+                            render_term_prec(b, notations, prec, right, implicits)
                         );
+                        return wrap_for_ctx(s, ctx, prec, Some(sym), INFIX);
+                    }
+                }
+                if let [a] = shown[..] {
+                    if let Some(sym) = match_author_prefix(notations, hname) {
+                        let s = format!("{} {}", sym, render_term_prec(a, notations, prec, ParentCtx::Bp(75), implicits));
                         return wrap_for_ctx(s, ctx, prec, None, 70);
                     }
                     if let Some(sym) = match_author_postfix(notations, hname) {
-                        let s = format!(
-                            "{} {}",
-                            render_term_prec(&args[0], notations, prec, ParentCtx::Bp(82), implicits),
-                            sym
-                        );
+                        // It takes only the one word before it: `f x ♭` is `f (x ♭)`.
+                        let s = format!("{} {}", render_term_prec(a, notations, prec, ParentCtx::Bp(90), implicits), sym);
                         return wrap_for_ctx(s, ctx, prec, None, 80);
                     }
                 }
-            }
-            // Match unambiguous simple author `句曰` mixfix templates (`body = f slot...`).
-            if let Some(hname) = ident_head_name(head) {
-                if let Some((tmpl, slot_map)) = match_author_mixfix(notations, hname, args) {
+                // Unambiguous simple `句曰` templates (`body = f slot...`).
+                if let Some((tmpl, slot_map)) = match_author_mixfix(notations, hname, &shown) {
+                    // A blank between two words of the phrase ends where the next word is found,
+                    // so nothing in it may run on past that word or hold the same sign. A blank at
+                    // either end takes a word with its arguments: beside a sign, even a postfix,
+                    // the sentence would have two readings.
+                    let has_sign = tmpl.parts.iter().any(|p| match p {
+                        MixfixPart::Lit(l) => {
+                            l == "→"
+                                || notations.get_infix(l).is_some()
+                                || notations.get_prefix(l).is_some()
+                                || notations.get_postfix(l).is_some()
+                        }
+                        MixfixPart::Hole(_) => false,
+                    });
                     let mut parts = Vec::with_capacity(tmpl.parts.len());
                     for (idx, part) in tmpl.parts.iter().enumerate() {
                         match part {
                             MixfixPart::Lit(lit) => parts.push(lit.clone()),
                             MixfixPart::Hole(slot_name) => {
-                                let arg_idx = slot_map[slot_name.as_str()];
-                                let inner_bp = if idx > 0 && idx + 1 < tmpl.parts.len() {
-                                    0
-                                } else {
-                                    75
-                                };
-                                parts.push(render_term_prec(
-                                    &args[arg_idx],
-                                    notations,
-                                    prec,
-                                    ParentCtx::Bp(inner_bp),
-                                    implicits,
-                                ));
+                                let arg = shown[slot_map[slot_name.as_str()]];
+                                let inside = idx > 0 && idx + 1 < tmpl.parts.len();
+                                let inner_bp = if has_sign { 90 } else if inside { ARROW + 1 } else { 81 };
+                                parts.push(render_term_prec(arg, notations, prec, ParentCtx::Bp(inner_bp), implicits));
                             }
                         }
                     }
-                    return wrap_for_ctx(parts.join(" "), ctx, prec, None, 45);
+                    return wrap_for_ctx(parts.join(" "), ctx, prec, None, PHRASE);
                 }
             }
             // General application (suppress explicit `(@ name u...)` and omit implicit args).
-            let imp_mask = implicits.and_then(|m| head_name(head).and_then(|n| m.get(n)));
             let mut parts = Vec::with_capacity(1 + args.len());
             if let (Some(_), Some(hname)) = (imp_mask, head_name(head)) {
                 parts.push(String::from(hname));
             } else {
                 parts.push(render_term_prec(head, notations, prec, ParentCtx::Bp(85), implicits));
             }
-            for (i, a) in args.iter().enumerate() {
-                if imp_mask.and_then(|m| m.get(i)) == Some(&true) {
-                    continue;
-                }
+            for a in shown {
                 parts.push(render_term_prec(a, notations, prec, ParentCtx::Bp(90), implicits));
             }
             if imp_mask.is_some() && parts.len() == 1 {
@@ -778,6 +797,22 @@ fn render_term_prec(
                 wrap_for_ctx(parts.join(" "), ctx, prec, None, 85)
             }
         }
+    }
+}
+
+/// Would a reader fill in an omitted parameter right after the first `n` arguments of `head`?
+fn omitted_after(head: &Term, n: usize, implicits: Option<&BTreeMap<String, Vec<bool>>>) -> bool {
+    implicits.and_then(|m| m.get(head_name(head)?)).and_then(|mask| mask.get(n)) == Some(&true)
+}
+
+/// The word with every parameter said outright: `(@ f)`, or `(@ f u …)` with its levels.
+fn explicit_head(t: &Term) -> String {
+    match t {
+        Term::Inst { name, levels } if !levels.is_empty() => {
+            let ls: Vec<String> = levels.iter().map(render_level).collect();
+            format!("(@ {name} {})", ls.join(" "))
+        }
+        _ => format!("(@ {})", head_name(t).unwrap_or_default()),
     }
 }
 

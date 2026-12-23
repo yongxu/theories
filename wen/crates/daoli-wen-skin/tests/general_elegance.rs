@@ -501,6 +501,130 @@ fn printer_hides_implicit_headers_and_call_site_args() {
     assert_eq!(s, "无误纵同首 hg hSafe hEq hSound");
 }
 
+/// Print the chapter, compile the printed text, and require the same kernel root.
+fn reads_back_the_same(body: &str) -> String {
+    let mut sess = GeneralSession::with_bootstrap().unwrap();
+    let bundle = sess.compile(&format!("篇 T-PRINT 「印」 「TPrint」。\n引 通用记法。\n{body}\n")).unwrap();
+    let text = render_chapter_readable(&bundle.chapters[0], sess.notations(), sess.prec()).unwrap();
+    // The printed text does not repeat the notations in force, so put them back.
+    let lines: Vec<&str> = text.split("\n\n").collect();
+    let said = |l: &&str| ["记法", "定读", "句曰"].iter().any(|k| l.trim_start().starts_with(k));
+    let notations: Vec<&str> = body.lines().filter(said).collect();
+    let mut again = format!("篇 T-PRINT 「印」 「TPrint」。\n引 通用记法。\n{}\n", lines[1]);
+    again.push_str(&notations.join("\n"));
+    again.push('\n');
+    again.push_str(&lines[2..].join("\n\n"));
+    let back = GeneralSession::with_bootstrap().unwrap().compile(&again).unwrap_or_else(|e| panic!("{e}\n{again}"));
+    assert_eq!(back.chapters[0].root_hex, bundle.chapters[0].root_hex, "{again}");
+    text
+}
+
+/// A notation names the arguments a reader writes. Counting the omitted ones as well once
+/// printed `首 n = 首 n` as `数 ⊕ n = 数 ⊕ n`, which is another sentence.
+#[test]
+fn printed_notations_count_only_the_arguments_a_reader_writes() {
+    let fst = "定义 首|fst_of {A : Type 0} (x : A) (_y : A) : A := x。";
+    let plus = "记法 中缀 〔a〕 ⊕ 〔b〕 := 首 〔a〕 〔b〕。\n定读 ⊕ 先于 =。";
+    // Said with one argument, the word is no sum.
+    let text = reads_back_the_same(&format!("{fst}\n{plus}\n定义 说|say_it (n : 数) : 理境 := 首 n = 首 n。"));
+    assert!(text.contains("首 n = 首 n") && !text.contains('⊕'), "{text}");
+    // Said with both, it is.
+    let text = reads_back_the_same(&format!("{fst}\n{plus}\n定义 说|say_it (n : 数) : 理境 := n ⊕ 0 = n。"));
+    assert!(text.contains("n ⊕ 0 = n"), "{text}");
+    // Before, behind, and around; with a level left open, and with two omitted parameters.
+    let mid = "定义 中|mid 设阶 u {A : Type u} (x : A) {B : Type 0} (_y : B) : A := x。";
+    let text = reads_back_the_same(&format!(
+        "{mid}\n记法 中缀 〔a〕 ⊖ 〔b〕 := 中 〔b〕 〔a〕。\n句曰 「取 〔x〕 舍 〔y〕」 := 中 〔x〕 〔y〕。\n定义 说|say_it (n : 数) : 理境 := (中 n 0) = n。"
+    ));
+    assert!(text.contains("取 n 舍 0"), "{text}");
+    let one = "定义 一|one {A : Type 0} (x : A) : A := x。";
+    for (fixity, printed) in [("记法 前缀 ♯ 〔a〕 := 一 〔a〕。", "♯ n = n"), ("记法 后缀 〔a〕 ♭ := 一 〔a〕。", "n ♭ = n")] {
+        let text = reads_back_the_same(&format!("{one}\n{fixity}\n定义 说|say_it (n : 数) : 理境 := 一 n = n。"));
+        assert!(text.contains(printed), "{text}");
+    }
+}
+
+/// Parentheses stand wherever the grammar would otherwise read another sentence, or none.
+/// Each line was printed without them once (found by reading random sentences back).
+#[test]
+fn printed_parentheses_keep_the_sentence() {
+    let words = "定义 蕴|imp_p (P : 理境) (Q : 理境) : 理境 := P → Q。
+定义 兼|both_p (P : 理境) (Q : 理境) : 理境 := Q ∧ P。
+定义 复|rep_p (P : 理境) : 理境 := P ∧ P。
+定义 择|pick_p (P : 理境) (Q : 理境) : 理境 := P → Q。
+定义 越过|over_p (b : 数) (x : 数) : 理境 := b = x。
+定义 三择|pick_three (P : 理境) (Q : 理境) (S : 理境) : 理境 := P → Q → S。
+定义 恒|same_p (P : 理境) : 理境 := P。
+定义 设定|set_p (P : 理境) (Q : 理境) : 理境 := P → Q。
+记法 中缀 〔a〕 ⇒ 〔b〕 := 蕴 〔a〕 〔b〕。
+记法 中缀 〔a〕 ⊗ 〔b〕 := 兼 〔a〕 〔b〕。
+记法 后缀 〔a〕 ♭ := 复 〔a〕。
+句曰 「取 〔x〕 归 〔y〕」 := 择 〔x〕 〔y〕。
+句曰 「〔x〕 越 〔b〕」 := 越过 〔b〕 〔x〕。
+句曰 「取 〔x〕 归 〔y〕 余 〔z〕」 := 三择 〔x〕 〔y〕 〔z〕。
+句曰 「设 〔x〕 ∧ 〔y〕」 := 设定 〔x〕 〔y〕。
+定读 ∧ 先于 ⇒。";
+    let sentences = [
+        // The author ranked ∧ above ⇒; between ∧ and ⊗ nothing was said.
+        ("合 (蕴 P Q) P", "(P ⇒ Q) ∧ P"),
+        ("蕴 P (合 P Q)", "P ⇒ P ∧ Q"),
+        ("合 (兼 P Q) P", "(P ⊗ Q) ∧ P"),
+        // A phrase takes in everything to its end, an arrow too.
+        ("(择 P Q) → P", "(取 P 归 Q) → P"),
+        ("P → (越过 a b)", "P → (b 越 a)"),
+        // Nothing inside a phrase runs on past the word that comes next in it.
+        ("恒 (择 (∃ (x : 数), x = a) Q)", "恒 (取 (∃ (x0 : 数), x0 = a) 归 Q)"),
+        ("三择 P (∀ (x : 数), 择 (x = a) Q) P", "取 P 归 (∀ (x0 : 数), 取 x0 = a 归 Q) 余 P"),
+        ("设定 (P ∧ Q) P", "设 (P ∧ Q) ∧ P"),
+        ("择 P (复 Q)", "取 P 归 (Q ♭)"),
+        // A postfix takes only the one word before it.
+        ("复 (越过 a (数加 a b))", "((a + b) 越 a) ♭"),
+        ("复 (兼 P Q)", "(P ⊗ Q) ♭"),
+        ("复 (R a)", "(R a) ♭"),
+        // `×` is no sign until a chapter makes it one.
+        ("数乘 a b = a", "数乘 a b = a"),
+    ];
+    let mut body = String::from(words);
+    for (i, (said, _)) in sentences.iter().enumerate() {
+        body += &format!("\n定义 说{i}|say_{i} (P : 理境) (Q : 理境) (R : 数 → 理境) (a : 数) (b : 数) : 理境 := {said}。");
+    }
+    // 拆 stops at the first 得 it meets.
+    body += "\n律曰 二拆|unpack_twice (P : 理境) (Q : 理境) (h : (P ∧ Q) ∧ P) : P 证 := 拆 (拆 h 得 (x, y); x) 得 (u, v); u。";
+    let text = reads_back_the_same(&body);
+    assert!(text.contains("拆 (拆 h 得"), "{text}");
+    for (said, printed) in sentences {
+        assert!(text.contains(&format!("\n  {printed}。")), "{said} should print {printed}: {text}");
+    }
+}
+
+/// A sign the chapter has not taken up is still printed, and ranked as usual.
+#[test]
+fn printed_signs_rank_as_usual_where_the_chapter_ranked_none() {
+    let some = "记法 中缀 〔a〕 = 〔b〕 := (@ 同 省阶(〔a〕)) 省型(〔a〕) 〔a〕 〔b〕。\n记法 中缀 〔P〕 ∧ 〔Q〕 := 合 〔P〕 〔Q〕。\n定读 = 先于 ∧。\n";
+    for taken_up in ["", some] {
+        let mut sess = GeneralSession::with_bootstrap().unwrap();
+        let bundle = sess.compile(&format!("篇 T-BARE 「无记法」 「TBare」。\n{taken_up}定义 说|say_it (a : 数) (b : 数) (P : 理境) : 理境 := 合 ((@ 同 1) 数 (数加 (数加 a b) (数加 b a)) b) P。\n")).unwrap();
+        let text = render_chapter_readable(&bundle.chapters[0], sess.notations(), sess.prec()).unwrap();
+        assert!(text.contains("a + b + (b + a) = b ∧ P"), "{text}");
+    }
+}
+
+/// `(@ f)` stops where `f` would go on to fill in an omitted parameter, and is printed so.
+#[test]
+fn printed_words_keep_the_mark_that_nothing_is_filled_in() {
+    let text = reads_back_the_same(
+        "定义 甬|yong (k : 数) {m : 数} (l : 数) : 数 := 数加 k (数加 m l)。
+记法 中缀 〔a〕 ⊕ 〔b〕 := 甬 〔a〕 〔b〕。
+定义 首|fst_of 设阶 u {A : Type u} (x : A) (_y : A) : A := x。
+定义 收|take (_h : ∀ (m : 数) (l : 数), 数) : 数 := 0。
+定义 纳|take_fst (_h : ∀ (A : Type 0) (x : A) (y : A), A) : 数 := 0。
+定义 整|whole : 数 := 纳 ((@ 首 0))。
+定义 半|half : 数 := 收 ((@ 甬) 1)。",
+    );
+    assert!(text.contains("纳 (@ 首 0)"), "{text}");
+    assert!(text.contains("收 ((@ 甬) 1)"), "{text}");
+}
+
 #[test]
 fn bundle_import_order_sensitivity_and_surface_hash_domain_separation() {
     let base = compile_document(

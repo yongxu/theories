@@ -38,7 +38,7 @@ use daoli_wen_dong::verdict::{attest_que, is_falsum};
 use daoli_wen_dong::{ItemAt, Pool, Shape, Tm};
 use daoli_wen_li::Level;
 use daoli_wen_skin::classical::general::{
-    certify_oracle_candidate, render_term_readable, run_oracle_and_certify, CertifiedVerdict,
+    certify_oracle_candidate, render_term_readable_with_implicits, run_oracle_and_certify, CertifiedVerdict,
     ExactRat, FiniteExhaustiveOracle, GeneralSession, GradableDriftTracker, GradableVerdict,
     OracleCandidate, OracleQuery, ScaleObservation, ThresholdBand,
 };
@@ -263,11 +263,12 @@ fn find_readable_decl(session: &GeneralSession, at: ItemAt) -> Option<(String, V
                 if &d.name.zh == target_zh {
                     let notations = session.notations();
                     let prec = session.prec();
-                    let concl = render_term_readable(&d.ty, notations, prec);
+                    let implicits = session.implicits();
+                    let concl = render_term_readable_with_implicits(&d.ty, notations, prec, implicits);
                     let params = d
                         .params
                         .iter()
-                        .map(|b| (b.name.clone(), render_term_readable(&b.ty, notations, prec)))
+                        .map(|b| (b.name.clone(), render_term_readable_with_implicits(&b.ty, notations, prec, implicits)))
                         .collect();
                     return Some((concl, params));
                 }
