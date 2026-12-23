@@ -36,6 +36,10 @@ from .action_boundary_gate import (
     reject_prose_certification,
     validate_action_payload_keys,
 )
+from .attention_aggregation import (
+    evaluate_attention_payload,
+    format_attention_report,
+)
 from .claim_check import (
     evaluate_claim,
     generate_citation,
@@ -624,6 +628,50 @@ MCP_TOOLS: tuple[dict[str, Any], ...] = (
             "required": ["workspace"],
         },
     },
+    {
+        "name": "mirror_aggregate_attention",
+        "description": (
+            "Read-only deterministic multi-channel attention aggregation & omission disclosure audit "
+            "(open-mirror-attention-aggregation/v1, P25/P26). Pure int/Fraction (zero floats), "
+            "caller-declared structured channel records only (DE-30; free_prose_semantic_audit=false). "
+            "Checks slow-harm reserved slot, explicit omission disclosure, sender-blind pull port, "
+            "cross-channel small-gain quota, and Wall C4 receiver refusal (验⊭/独⊭)."
+        ),
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "mode": {
+                    "type": "string",
+                    "enum": ["audit", "aggregate"],
+                    "default": "audit",
+                    "description": "audit (verify caller-supplied presented_item_ids) or aggregate (build & audit view).",
+                },
+                "submissions": {
+                    "type": "array",
+                    "items": {"type": "object"},
+                    "description": "Concurrent structured channel submissions [{channel_id, items, ...}].",
+                },
+                "policy": {
+                    "type": "object",
+                    "description": "Receiver quota policy {budget_total, small_gain_cap, min_slow_harm_slots?, serialized_quota_enabled?, current_epoch?, receiver_uptake?, per_channel_max_share?}.",
+                },
+                "blind_pull_port": {
+                    "type": "object",
+                    "description": "Optional sender-blind independent receiver pull port {port_id, enabled, sender_blind, channel_ids_reachable}.",
+                },
+                "presented_item_ids": {
+                    "type": "array",
+                    "items": {"type": "string"},
+                    "description": "Presented item IDs (required when mode='audit').",
+                },
+                "omission_disclosure": {
+                    "type": "object",
+                    "description": "Optional explicit omission residual ledger {disclosed_omitted_count, explicitly_declared?, disclosed_omitted_by_kind?, disclosed_omitted_ids?}.",
+                },
+            },
+            "required": ["submissions", "policy"],
+        },
+    },
 )
 
 
@@ -1111,6 +1159,10 @@ def _call_tool(name: str, arguments: dict[str, Any]) -> dict[str, Any]:
             allow_unsandboxed=raw_allow_unsandboxed,
         )
         return _tool_result(format_undo_verification_card(receipt), receipt)
+
+    if name == "mirror_aggregate_attention":
+        res = evaluate_attention_payload(arguments)
+        return _tool_result(format_attention_report(res), res)
 
     raise KeyError(f"Unknown tool {name!r}")
 

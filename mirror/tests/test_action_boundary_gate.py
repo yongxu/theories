@@ -784,11 +784,12 @@ class TestActionBoundaryCliAndMcp(unittest.TestCase):
         resp_list = mcp_server.handle_rpc_request({"jsonrpc": "2.0", "id": 1, "method": "tools/list"})
         self.assertIsNotNone(resp_list)
         names = [tool["name"] for tool in resp_list["result"]["tools"]]
-        self.assertEqual(len(names), 14)
+        self.assertEqual(len(names), 15)
         self.assertIn("mirror_action_boundary", names)
         self.assertIn("mirror_collab_lighthouse", names)
         self.assertIn("mirror_cite", names)
         self.assertIn("mirror_verify_undo", names)
+        self.assertIn("mirror_aggregate_attention", names)
 
         resp_nonbool = mcp_server.handle_rpc_request(
             {
