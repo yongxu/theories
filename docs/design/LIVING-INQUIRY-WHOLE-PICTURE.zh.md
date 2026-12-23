@@ -157,7 +157,7 @@
 
 ### 顺带记录的账本卫生后续项（超本轮范围，未修改）
 
-1. [`empirical/TESTS.zh.md`](../../empirical/TESTS.zh.md)：`GENESIS-SEAM-A-V1` 与 `GENESIS-SEAM-B-COUPLED-V1` 被逐字重复粘贴进 8 张结果表（L43–44、83–84、219–220、231–232、243–244、258–259、271/273、327–328），后续需单独清理为各自一条 `有通过，有未通过`。
+1. [`empirical/TESTS.zh.md`](../../empirical/TESTS.zh.md)：`GENESIS-SEAM-A-V1` 与 `GENESIS-SEAM-B-COUPLED-V1` 的重复行已于提交 `cd8346cb0d` 清理完毕，现各保留一条于 L81–82。
 2. [`docs/THE-WHOLE-PICTURE.zh.md`](../THE-WHOLE-PICTURE.zh.md) 第 45 行：仍记 `280` 项（`46` 通过、`128` 混合），较 [`TESTS.zh.md`](../../empirical/TESTS.zh.md) / [`TESTS.md`](../../empirical/TESTS.md) 第 9 行滞后 2 项（现为 `282`：`47` 通过、`129` 混合）。
 
 ---
