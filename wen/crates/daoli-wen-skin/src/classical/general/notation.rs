@@ -82,6 +82,9 @@ pub enum GenTerm {
     Type(GenLevel),
     Sort(GenLevel),
     Ident(String),
+    /// A word written by a numeral, by a phrase (记法, 句曰) or by a 推 rule. It is
+    /// always the defined word, whatever a binder around it is called.
+    Word(String),
     /// Placeholder slot inside a notation/mixfix template body.
     Slot(String),
     /// `(@ name l...)`.
@@ -278,6 +281,7 @@ impl NotationTable {
 
     /// Register a prefix, infix, or postfix notation.
     pub fn add_op(&mut self, note: OpNotation) -> Result<(), NotationError> {
+        let note = OpNotation { body: close_template(&note.body), ..note };
         if note.symbol.is_empty() {
             return Err(NotationError::new("E-GEN-NOTE", "记法符号不能为空"));
         }
@@ -377,6 +381,7 @@ impl NotationTable {
 
     /// Register a general mixfix sentence template (`句曰`).
     pub fn add_mixfix(&mut self, tmpl: MixfixTemplate) -> Result<(), NotationError> {
+        let tmpl = MixfixTemplate { body: close_template(&tmpl.body), ..tmpl };
         if tmpl.slots.is_empty() {
             return Err(NotationError::new(
                 "E-GEN-NOTE",
@@ -502,7 +507,7 @@ fn mixfix_skeleton(parts: &[MixfixPart]) -> Vec<Option<&str>> {
 /// Collect all `GenTerm::Slot` names referenced in `t`.
 pub fn collect_slots(t: &GenTerm, out: &mut BTreeSet<String>) {
     match t {
-        GenTerm::Prop | GenTerm::Ident(_) | GenTerm::Hole | GenTerm::Refl => {}
+        GenTerm::Prop | GenTerm::Ident(_) | GenTerm::Word(_) | GenTerm::Hole | GenTerm::Refl => {}
         GenTerm::Type(l) | GenTerm::Sort(l) => collect_level_slots(l, out),
         GenTerm::Slot(s) => {
             out.insert(s.clone());
@@ -595,7 +600,8 @@ fn collect_level_slots(l: &GenLevel, out: &mut BTreeSet<String>) {
     }
 }
 
-/// Collect all free identifier names in `t` (for capture-avoiding substitution).
+/// Collect the names `t` takes from around it (for capture-avoiding substitution).
+/// A `Word` and a `(@ 词 …)` name the defined word also under a binder of that name.
 pub(super) fn free_idents(t: &GenTerm, bound: &BTreeSet<String>, out: &mut BTreeSet<String>) {
     match t {
         GenTerm::Prop | GenTerm::Slot(_) | GenTerm::Hole | GenTerm::Refl => {}
@@ -605,10 +611,11 @@ pub(super) fn free_idents(t: &GenTerm, bound: &BTreeSet<String>, out: &mut BTree
                 out.insert(s.clone());
             }
         }
+        GenTerm::Word(s) => {
+            out.insert(s.clone());
+        }
         GenTerm::Inst { name, levels } => {
-            if !bound.contains(name) {
-                out.insert(name.clone());
-            }
+            out.insert(name.clone());
             for l in levels {
                 free_idents_level(l, bound, out);
             }
@@ -710,18 +717,14 @@ fn free_idents_level(l: &GenLevel, bound: &BTreeSet<String>, out: &mut BTreeSet<
     }
 }
 
-fn fresh_name(base: &str, avoid: &BTreeSet<String>) -> String {
-    let mut k = 0u32;
-    loop {
-        let cand = format!("{base}_g{k}");
-        if !avoid.contains(&cand) {
-            return cand;
-        }
-        k += 1;
-    }
+/// Settle a template by itself: its own words become [`GenTerm::Word`], and a
+/// binder that shares a name with one of them is renamed.
+pub(super) fn close_template(template: &GenTerm) -> GenTerm {
+    instantiate_template(template, &BTreeMap::new())
 }
 
-/// Capture-avoiding instantiation of `GenTerm::Slot(k)` using `env`.
+/// Capture-avoiding instantiation of `GenTerm::Slot(k)` using `env`. What the
+/// template says outside its own binders stays its author's, never the reader's.
 pub fn instantiate_template(
     template: &GenTerm,
     env: &BTreeMap<String, GenTerm>,
@@ -733,14 +736,29 @@ pub fn instantiate_template(
     }
     free_idents(template, &empty, &mut avoid);
     let mut renames = BTreeMap::new();
-    subst_slots(template, env, &mut renames, &mut avoid)
+    subst_slots(template, env, &mut renames, &avoid)
 }
 
+/// Bind `name` in a template, under a new name if the old one is spoken for: by
+/// `avoid`, or by a binder around it that was itself renamed.
+fn bind_name(name: &str, renames: &mut BTreeMap<String, String>, avoid: &BTreeSet<String>) -> String {
+    renames.remove(name);
+    let mut new = String::from(name);
+    let mut k = 0u32;
+    while avoid.contains(&new) || renames.values().any(|own| *own == new) {
+        new = format!("{name}_g{k}");
+        k += 1;
+    }
+    renames.insert(String::from(name), new.clone());
+    new
+}
+
+/// `renames` holds every template binder in scope, renamed or not.
 fn subst_slots_level(
     l: &GenLevel,
     env: &BTreeMap<String, GenTerm>,
     renames: &mut BTreeMap<String, String>,
-    avoid: &mut BTreeSet<String>,
+    avoid: &BTreeSet<String>,
 ) -> GenLevel {
     match l {
         GenLevel::Concrete(c) => GenLevel::Concrete(c.clone()),
@@ -762,7 +780,7 @@ fn subst_slots(
     t: &GenTerm,
     env: &BTreeMap<String, GenTerm>,
     renames: &mut BTreeMap<String, String>,
-    avoid: &mut BTreeSet<String>,
+    avoid: &BTreeSet<String>,
 ) -> GenTerm {
     match t {
         GenTerm::Prop => GenTerm::Prop,
@@ -770,10 +788,14 @@ fn subst_slots(
         GenTerm::Refl => GenTerm::Refl,
         GenTerm::Type(l) => GenTerm::Type(subst_slots_level(l, env, renames, avoid)),
         GenTerm::Sort(l) => GenTerm::Sort(subst_slots_level(l, env, renames, avoid)),
-        GenTerm::Ident(s) => GenTerm::Ident(renames.get(s).cloned().unwrap_or_else(|| s.clone())),
+        GenTerm::Ident(s) => match renames.get(s) {
+            Some(own) => GenTerm::Ident(own.clone()),
+            None => GenTerm::Word(s.clone()),
+        },
+        GenTerm::Word(s) => GenTerm::Word(s.clone()),
         GenTerm::Slot(s) => env.get(s).cloned().unwrap_or_else(|| GenTerm::Slot(s.clone())),
         GenTerm::Inst { name, levels } => GenTerm::Inst {
-            name: renames.get(name).cloned().unwrap_or_else(|| name.clone()),
+            name: name.clone(),
             levels: levels.iter().map(|l| subst_slots_level(l, env, renames, avoid)).collect(),
         },
         GenTerm::Arrow { doms, cod } => GenTerm::Arrow {
@@ -786,16 +808,7 @@ fn subst_slots(
             let mut new_binders = Vec::with_capacity(binders.len());
             for b in binders {
                 let ty = subst_slots(&b.ty, env, renames, avoid);
-                let new_name = if avoid.contains(&b.name) {
-                    let f = fresh_name(&b.name, avoid);
-                    avoid.insert(f.clone());
-                    renames.insert(b.name.clone(), f.clone());
-                    f
-                } else {
-                    avoid.insert(b.name.clone());
-                    renames.remove(&b.name);
-                    b.name.clone()
-                };
+                let new_name = bind_name(&b.name, renames, avoid);
                 new_binders.push(GenBinder { name: new_name, ty, implicit: b.implicit });
             }
             let new_body = Box::new(subst_slots(body, env, renames, avoid));
@@ -814,16 +827,7 @@ fn subst_slots(
             let ty = Box::new(subst_slots(ty, env, renames, avoid));
             let val = Box::new(subst_slots(val, env, renames, avoid));
             let saved = renames.clone();
-            let new_name = if avoid.contains(name) {
-                let f = fresh_name(name, avoid);
-                avoid.insert(f.clone());
-                renames.insert(name.clone(), f.clone());
-                f
-            } else {
-                avoid.insert(name.clone());
-                renames.remove(name);
-                name.clone()
-            };
+            let new_name = bind_name(name, renames, avoid);
             let body = Box::new(subst_slots(body, env, renames, avoid));
             *renames = saved;
             GenTerm::Let { name: new_name, ty, val, body }
@@ -836,17 +840,7 @@ fn subst_slots(
                 let saved = renames.clone();
                 let mut new_bs = Vec::with_capacity(arm.binders.len());
                 for bn in &arm.binders {
-                    let nb = if avoid.contains(bn) {
-                        let f = fresh_name(bn, avoid);
-                        avoid.insert(f.clone());
-                        renames.insert(bn.clone(), f.clone());
-                        f
-                    } else {
-                        avoid.insert(bn.clone());
-                        renames.remove(bn);
-                        bn.clone()
-                    };
-                    new_bs.push(nb);
+                    new_bs.push(bind_name(bn, renames, avoid));
                 }
                 let body = subst_slots(&arm.body, env, renames, avoid);
                 *renames = saved;
@@ -857,16 +851,7 @@ fn subst_slots(
         GenTerm::Fix { name, ty, body } => {
             let ty = Box::new(subst_slots(ty, env, renames, avoid));
             let saved = renames.clone();
-            let new_name = if avoid.contains(name) {
-                let f = fresh_name(name, avoid);
-                avoid.insert(f.clone());
-                renames.insert(name.clone(), f.clone());
-                f
-            } else {
-                avoid.insert(name.clone());
-                renames.remove(name);
-                name.clone()
-            };
+            let new_name = bind_name(name, renames, avoid);
             let body = Box::new(subst_slots(body, env, renames, avoid));
             *renames = saved;
             GenTerm::Fix { name: new_name, ty, body }
@@ -904,17 +889,7 @@ fn subst_slots(
             let saved = renames.clone();
             let mut new_bs = Vec::with_capacity(binders.len());
             for bn in binders {
-                let nb = if avoid.contains(bn) {
-                    let f = fresh_name(bn, avoid);
-                    avoid.insert(f.clone());
-                    renames.insert(bn.clone(), f.clone());
-                    f
-                } else {
-                    avoid.insert(bn.clone());
-                    renames.remove(bn);
-                    bn.clone()
-                };
-                new_bs.push(nb);
+                new_bs.push(bind_name(bn, renames, avoid));
             }
             let body = Box::new(subst_slots(body, env, renames, avoid));
             *renames = saved;
@@ -962,7 +937,7 @@ pub fn fmt_gen_term(t: &GenTerm) -> String {
         GenTerm::Prop => String::from("Prop"),
         GenTerm::Type(l) => format!("(Type {})", fmt_gen_level(l)),
         GenTerm::Sort(l) => format!("(Sort {})", fmt_gen_level(l)),
-        GenTerm::Ident(s) => s.clone(),
+        GenTerm::Ident(s) | GenTerm::Word(s) => s.clone(),
         GenTerm::Slot(s) => format!("〔{s}〕"),
         GenTerm::Inst { name, levels } => {
             let ls: Vec<String> = levels.iter().map(fmt_gen_level).collect();

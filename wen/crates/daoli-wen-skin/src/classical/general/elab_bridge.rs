@@ -16,7 +16,7 @@ use daoli_wen_li::level::level_is_always_zero;
 use daoli_wen_li::{Level, WenLiLaw, Xing};
 use daoli_wen_ti::{Body, FaceId, Fuel, ItemIdx, Law, Reach, Role, RootId, Store, StoreView};
 
-use crate::ast::{Arm, Binder, BodyKind, CtorAst, DeclAst, DualName, LevelAst, Term, UnitAst, WallTag};
+use crate::ast::{Arm, Binder, BodyKind, CtorAst, DeclAst, DualName, LevelAst, Term, UnitAst, WallTag, said, written};
 use crate::classical::complete::level_to_ast;
 use crate::elab::{admit_source, admit_unit, elaborate_unit};
 use crate::engine::{Entry, ItemSem, Sem, SemBody};
@@ -31,7 +31,7 @@ use super::bundle::{
     DerivedRuleSnapshot, GeneralBundle, ReadingClass, ReadingEntry, ReadingReport, VerifiedChapter,
 };
 use super::notation::{
-    collect_slots, fmt_gen_term, free_idents, instantiate_template, EqJustification, GenBinder, GenLevel,
+    close_template, collect_slots, fmt_gen_term, free_idents, instantiate_template, EqJustification, GenBinder, GenLevel,
     GenTerm, NotationTable,
 };
 use super::parser::{parse_statement, split_statements, GenCtorDecl, ParseError, Stmt};
@@ -634,8 +634,8 @@ impl GeneralSession {
         let mut param_tms = Vec::with_capacity(params.len());
         for b in &params {
             let (ty_ast, ty_tm) = l.lower_term(&univs, None, &mut sc, &b.ty, pos)?;
-            sc.push(&b.name, ty_tm.clone());
-            ast_params.push(Binder { name: b.name.clone(), ty: ty_ast });
+            let name = sc.push(&b.name, ty_tm.clone());
+            ast_params.push(Binder { name, ty: ty_ast });
             param_tms.push(ty_tm);
         }
         let (arity_ast, arity_rest_tm) = l.lower_term(&univs, None, &mut sc, &arity, pos)?;
@@ -658,8 +658,8 @@ impl GeneralSession {
             let mut fields = Vec::with_capacity(c.fields.len());
             for f in &c.fields {
                 let (fty_ast, fty_tm) = l.lower_term(&univs, Some(&name), &mut sc2, &f.ty, pos)?;
-                sc2.push(&f.name, fty_tm);
-                fields.push(Binder { name: f.name.clone(), ty: fty_ast });
+                let name = sc2.push(&f.name, fty_tm);
+                fields.push(Binder { name, ty: fty_ast });
             }
             let (ret_ast, _) = l.lower_term(&univs, Some(&name), &mut sc2, &c.ret, pos)?;
             ast_ctors.push(CtorAst { name: c.name.clone(), fields, ret: ret_ast });
@@ -704,8 +704,8 @@ impl GeneralSession {
             let mut ast_params = Vec::with_capacity(params.len());
             for b in &params {
                 let (ty_ast, ty_tm) = l.lower_term(&univs, None, &mut sc, &b.ty, pos)?;
-                sc.push(&b.name, ty_tm);
-                ast_params.push(Binder { name: b.name.clone(), ty: ty_ast });
+                let name = sc.push(&b.name, ty_tm);
+                ast_params.push(Binder { name, ty: ty_ast });
             }
             let (ty_ast, _) = l.lower_term(&univs, None, &mut sc, &ty, pos)?;
             let val_ast = match value {
@@ -730,7 +730,6 @@ impl GeneralSession {
         // Bidirectional meta-assisted lowering (single-declaration `MetaCtx`).
         let mut mctx = MetaCtx::new();
         let mut param_us = Vec::with_capacity(params.len());
-        let mut param_names = Vec::with_capacity(params.len());
         for b in &params {
             let ty_u = if matches!(b.ty, GenTerm::Hole) {
                 let u = mctx.fresh_level_meta();
@@ -741,7 +740,6 @@ impl GeneralSession {
             };
             sc.push_u(&b.name, ty_u.clone());
             param_us.push(ty_u);
-            param_names.push(b.name.clone());
         }
         let body_ctx_len = sc.ctx.len();
         let ty_u = if matches!(ty, GenTerm::Hole) {
@@ -768,25 +766,23 @@ impl GeneralSession {
 
         // Zonk strictly at declaration boundary — fail closed on ANY unsolved meta!
         let mut ast_params = Vec::with_capacity(param_us.len());
-        let mut zonk_names: Vec<String> = Vec::with_capacity(param_us.len());
-        for (idx, (pname, pu)) in param_names.iter().zip(&param_us).enumerate() {
+        for (idx, pu) in param_us.iter().enumerate() {
             let pt = mctx
                 .zonk_tm_at(pu, idx)
                 .map_err(|e| GeneralError::new(e.code, pos, e.msg))?;
-            let pa = l.tm_to_ast(&pt, &zonk_names, &univs, pos)?;
-            zonk_names.push(pname.clone());
-            ast_params.push(Binder { name: pname.clone(), ty: pa });
+            let pa = l.tm_to_ast(&pt, &sc.names[..idx], &univs, pos)?;
+            ast_params.push(Binder { name: sc.names[idx].clone(), ty: pa });
         }
         let ty_tm = mctx
             .zonk_tm_at(&ty_u, body_ctx_len)
             .map_err(|e| GeneralError::new(e.code, pos, e.msg))?;
-        let ty_ast = l.tm_to_ast(&ty_tm, &zonk_names, &univs, pos)?;
+        let ty_ast = l.tm_to_ast(&ty_tm, &sc.names, &univs, pos)?;
         let val_ast = match val_u {
             Some(vu) => {
                 let vtm = mctx
                     .zonk_tm_at(&vu, body_ctx_len)
                     .map_err(|e| GeneralError::new(e.code, pos, e.msg))?;
-                Some(l.tm_to_ast(&vtm, &zonk_names, &univs, pos)?)
+                Some(l.tm_to_ast(&vtm, &sc.names, &univs, pos)?)
             }
             None => None,
         };
@@ -900,7 +896,7 @@ impl GeneralSession {
 
         self.derived_rules.insert(
             name.clone(),
-            DerivedRule { name, theorem, params, body, theorem_univs, hypothesis_count },
+            DerivedRule { name, theorem, params, body: body.as_ref().map(close_template), theorem_univs, hypothesis_count },
         );
         Ok(())
     }
@@ -1219,8 +1215,8 @@ impl GeneralSession {
         let mut ast_params = Vec::with_capacity(params.len());
         for b in params {
             let (ty_ast, ty_tm) = l.lower_term(univs, None, &mut sc, &b.ty, pos)?;
-            sc.push(&b.name, ty_tm);
-            ast_params.push(Binder { name: b.name.clone(), ty: ty_ast });
+            let name = sc.push(&b.name, ty_tm);
+            ast_params.push(Binder { name, ty: ty_ast });
         }
 
         let mut lowered: Vec<(String, Term, Term, LevelAst)> = Vec::with_capacity(groupings.len());
@@ -1326,7 +1322,7 @@ impl GeneralSession {
             reach: Reach::In,
             role: Role::Lv,
             body: BodyKind::Hidden,
-            name: DualName::new("__问读核", "__ask_probe"),
+            name: DualName::new("@问读核", "@ask_probe"),
             rec_name: None,
             univs: univs.to_vec(),
             walls: vec![WallTag::Li],
@@ -1381,21 +1377,19 @@ impl GeneralSession {
         if !extra_params.is_empty() {
             for b in &extra_params {
                 let (ty_ast, ty_tm) = l.lower_term(&univs, None, &mut sc, &b.ty, pos)?;
-                sc.push(&b.name, ty_tm);
-                ast_params.push(Binder { name: b.name.clone(), ty: ty_ast });
+                let name = sc.push(&b.name, ty_tm);
+                ast_params.push(Binder { name, ty: ty_ast });
             }
         } else {
             // Auto-extract parameters from `orig_name`'s declared signature!
             let orig_sig = l.resolve_item_sig(&orig_name, pos)?;
             let mut cur = orig_sig;
-            let mut k = 0usize;
             while let Tm::Pi(dom, cod) = &*cur {
-                let pname = format!("fb_x{k}");
+                let pname = own_var(&sc.names);
                 let dom_ast = l.tm_to_ast(dom, &sc.names, &univs, pos)?;
-                sc.push(&pname, dom.clone());
+                sc.enter(&pname, dom.clone(), None);
                 ast_params.push(Binder { name: pname, ty: dom_ast });
                 cur = cod.clone();
-                k += 1;
             }
         }
 
@@ -1411,9 +1405,8 @@ impl GeneralSession {
 
         let mut orig_call_args = Vec::with_capacity(ast_params.len());
         let mut orig_call_tms = Vec::with_capacity(ast_params.len());
-        for p in &ast_params {
-            let g_ident = GenTerm::Ident(p.name.clone());
-            let (p_ast, p_tm) = l.lower_term(&univs, None, &mut sc, &g_ident, pos)?;
+        for i in (0..ast_params.len() as u32).rev() {
+            let (p_ast, p_tm) = (sc.at(i), mk(Tm::Var(i)));
             arg_asts.push(p_ast.clone());
             arg_tms.push(p_tm.clone());
             orig_call_args.push(p_ast);
@@ -1443,15 +1436,11 @@ impl GeneralSession {
             Term::App { head: Box::new(orig_head_ast), args: orig_call_args }
         };
 
-        let gen_head_tm = if gen_univs > 0 {
-            let gen_tg = l.resolve(&gen_name).ok_or_else(|| {
-                GeneralError::new("E-GEN-FILLBACK", pos, format!("未找到声明「{}」", gen_name))
-            })?;
-            let ls = (0..gen_univs).map(|i| Level::Param(i as u16)).collect();
-            l.build_target(&gen_name, gen_tg, Some(ls), pos)?
-        } else {
-            l.lower_ident(&univs, None, &sc, &gen_name, pos)?
-        };
+        let gen_tg = l.resolve(&gen_name).ok_or_else(|| {
+            GeneralError::new("E-GEN-FILLBACK", pos, format!("未找到声明「{}」", gen_name))
+        })?;
+        let ls = (0..gen_univs).map(|i| Level::Param(i as u16)).collect();
+        let gen_head_tm = l.build_target(&gen_name, gen_tg, Some(ls), pos)?;
         let lhs_tm = apps(gen_head_tm, &arg_tms);
         let ret_ty_tm = l
             .sem
@@ -1707,35 +1696,49 @@ fn check_hypotheses_used(
 
 #[derive(Clone, Default)]
 struct LowerScope {
+    /// Each variable as it is written into the unit (see [`written`]).
     names: Vec<String>,
     ctx: Vec<Entry>,
     utys: Vec<UTm>,
 }
 
 impl LowerScope {
-    fn push(&mut self, name: &str, ty: T) {
-        self.names.push(String::from(name));
+    /// Bind a variable under the very name it is written with.
+    fn enter(&mut self, var: &str, ty: T, val: Option<T>) {
+        self.names.push(String::from(var));
         self.utys.push(UTm::from_tm(&ty));
-        self.ctx.push(Entry { ty, val: None });
+        self.ctx.push(Entry { ty, val });
+    }
+
+    /// Bind what the reader calls `name`; returns how it is written.
+    fn push(&mut self, name: &str, ty: T) -> String {
+        let var = self.var(name);
+        self.enter(&var, ty, None);
+        var
+    }
+
+    /// The reader's `name`, bound here, as it is written; `""` stays nameless.
+    fn var(&self, name: &str) -> String {
+        if name.is_empty() { String::new() } else { written(name, self.names.len()) }
     }
 
     fn push_u(&mut self, name: &str, ty_u: UTm) {
         let fallback_ty = ty_u.to_tm().unwrap_or_else(|_| mk(Tm::Sort(Level::Zero)));
-        self.names.push(String::from(name));
+        self.names.push(self.var(name));
         self.utys.push(ty_u);
         self.ctx.push(Entry { ty: fallback_ty, val: None });
     }
 
-    fn push_let(&mut self, name: &str, ty: T, val: T) {
-        self.names.push(String::from(name));
-        self.utys.push(UTm::from_tm(&ty));
-        self.ctx.push(Entry { ty, val: Some(val) });
+    fn push_let(&mut self, name: &str, ty: T, val: T) -> String {
+        let var = self.var(name);
+        self.enter(&var, ty, Some(val));
+        var
     }
 
     fn push_let_u(&mut self, name: &str, ty_u: UTm, val_u: UTm) {
         let fallback_ty = ty_u.to_tm().unwrap_or_else(|_| mk(Tm::Sort(Level::Zero)));
         let fallback_val = val_u.to_tm().ok();
-        self.names.push(String::from(name));
+        self.names.push(self.var(name));
         self.utys.push(ty_u);
         self.ctx.push(Entry { ty: fallback_ty, val: fallback_val });
     }
@@ -1747,8 +1750,29 @@ impl LowerScope {
         self.ctx.truncate(k);
     }
 
+    /// The innermost variable the reader calls `name`.
     fn lookup(&self, name: &str) -> Option<u32> {
-        self.names.iter().rev().position(|n| n == name).map(|i| i as u32)
+        let is = |v: &String| v == name || v.split_once('@').is_some_and(|(said, _)| said == name);
+        self.names.iter().rev().position(is).map(|i| i as u32)
+    }
+
+    /// The binders of one arm, as they are written.
+    fn vars(&self, binders: &[String]) -> Vec<String> {
+        binders.iter().zip(self.names.len()..).map(|(b, k)| written(b, k)).collect()
+    }
+
+    /// How variable `i` is written.
+    fn at(&self, i: u32) -> Term {
+        Term::Ident(self.names[self.names.len() - 1 - i as usize].clone())
+    }
+
+    /// The word `t` says, and the binder it stands for, if it stands for one.
+    fn word<'t>(&self, t: &'t GenTerm) -> Option<(&'t str, Option<u32>)> {
+        match t {
+            GenTerm::Ident(name) => Some((name, self.lookup(name))),
+            GenTerm::Word(name) => Some((name, None)),
+            _ => None,
+        }
     }
 }
 
@@ -1803,7 +1827,7 @@ impl<'v> Lowerer<'v> {
         let mut ptys = Vec::with_capacity(decl.params.len());
         for b in &decl.params {
             let x = self.ast_to_tm(&decl.univs, None, &mut sc, &b.ty)?;
-            sc.push(&b.name, x.clone());
+            sc.enter(&b.name, x.clone(), None);
             ptys.push(x);
         }
         let mut names = ItemNames {
@@ -1811,7 +1835,7 @@ impl<'v> Lowerer<'v> {
             rec: decl.rec_name.clone(),
             ctors: Vec::new(),
             univs: decl.univs.clone(),
-            params: decl.params.iter().map(|b| b.name.clone()).collect(),
+            params: decl.params.iter().map(|b| said(&b.name)).collect(),
         };
         if let Some(rec) = &decl.rec_name {
             let rest = self.ast_to_tm(&decl.univs, None, &mut sc, &decl.ty)?;
@@ -1827,14 +1851,14 @@ impl<'v> Lowerer<'v> {
                 let mut ftys = Vec::with_capacity(c.fields.len());
                 for f in &c.fields {
                     let x = self.ast_to_tm(&decl.univs, Some(&decl.name), &mut sc2, &f.ty)?;
-                    sc2.push(&f.name, x.clone());
+                    sc2.enter(&f.name, x.clone(), None);
                     ftys.push(x);
                 }
                 let ret = self.ast_to_tm(&decl.univs, Some(&decl.name), &mut sc2, &c.ret)?;
                 ctor_tys.push(wrap_pi(&ptys, wrap_pi(&ftys, ret)));
                 names.ctors.push(CtorNames {
                     name: c.name.clone(),
-                    fields: c.fields.iter().map(|f| f.name.clone()).collect(),
+                    fields: c.fields.iter().map(|f| said(&f.name)).collect(),
                 });
             }
             let tag = (self.table.inductive_count() + self.local_inductives) as u16;
@@ -2041,17 +2065,7 @@ impl<'v> Lowerer<'v> {
         }))
     }
 
-    fn lower_ident(
-        &mut self,
-        _univs: &[String],
-        self_ind: Option<&DualName>,
-        sc: &LowerScope,
-        name: &str,
-        pos: usize,
-    ) -> R<T> {
-        if let Some(i) = sc.lookup(name) {
-            return Ok(mk(Tm::Var(i)));
-        }
+    fn lower_word(&mut self, self_ind: Option<&DualName>, name: &str, pos: usize) -> R<T> {
         if self_ind.is_some_and(|s| s.is(name)) {
             return Ok(mk(Tm::SelfInd));
         }
@@ -2079,10 +2093,10 @@ impl<'v> Lowerer<'v> {
                 let (la, lv) = self.lower_level(univs, self_ind, sc, l, pos)?;
                 Ok((Term::Sort(la), mk(Tm::Sort(lv))))
             }
-            GenTerm::Ident(name) => {
-                let tm = self.lower_ident(univs, self_ind, sc, name, pos)?;
-                Ok((Term::Ident(name.clone()), tm))
-            }
+            GenTerm::Ident(name) | GenTerm::Word(name) => match sc.word(t) {
+                Some((_, Some(i))) => Ok((sc.at(i), mk(Tm::Var(i)))),
+                _ => Ok((Term::Ident(name.clone()), self.lower_word(self_ind, name, pos)?)),
+            },
             GenTerm::Slot(s) => Err(GeneralError::new(
                 "E-GEN-SYNTAX",
                 pos,
@@ -2125,8 +2139,8 @@ impl<'v> Lowerer<'v> {
                 let mut tm_ds = Vec::with_capacity(binders.len());
                 for b in binders {
                     let (ta, tt) = self.lower_term(univs, self_ind, sc, &b.ty, pos)?;
-                    sc.push(&b.name, tt.clone());
-                    ast_bs.push(Binder { name: b.name.clone(), ty: ta });
+                    let name = sc.push(&b.name, tt.clone());
+                    ast_bs.push(Binder { name, ty: ta });
                     tm_ds.push(tt);
                 }
                 let res = self.lower_term(univs, self_ind, sc, body, pos);
@@ -2139,7 +2153,7 @@ impl<'v> Lowerer<'v> {
                 }
             }
             GenTerm::App { head, args } => {
-                if let GenTerm::Ident(name) = head.as_ref() {
+                if let Some((name, None)) = sc.word(head) {
                     if let Some(res) = self.try_lower_eq_sugar(univs, self_ind, sc, name, args, pos)? {
                         return Ok(res);
                     }
@@ -2156,13 +2170,13 @@ impl<'v> Lowerer<'v> {
             GenTerm::Let { name, ty, val, body } => {
                 let (ta, tt) = self.lower_term(univs, self_ind, sc, ty, pos)?;
                 let (va, vt) = self.lower_term(univs, self_ind, sc, val, pos)?;
-                sc.push_let(name, tt.clone(), vt.clone());
+                let name = sc.push_let(name, tt.clone(), vt.clone());
                 let res = self.lower_term(univs, self_ind, sc, body, pos);
                 sc.pop(1);
                 let (ba, bt) = res?;
                 Ok((
                     Term::Let {
-                        name: name.clone(),
+                        name,
                         ty: Box::new(ta),
                         val: Box::new(va),
                         body: Box::new(ba),
@@ -2172,12 +2186,12 @@ impl<'v> Lowerer<'v> {
             }
             GenTerm::Fix { name, ty, body } => {
                 let (ta, tt) = self.lower_term(univs, self_ind, sc, ty, pos)?;
-                sc.push(name, tt.clone());
+                let name = sc.push(name, tt.clone());
                 let res = self.lower_term(univs, self_ind, sc, body, pos);
                 sc.pop(1);
                 let (ba, bt) = res?;
                 Ok((
-                    Term::Fix { name: name.clone(), ty: Box::new(ta), body: Box::new(ba) },
+                    Term::Fix { name, ty: Box::new(ta), body: Box::new(ba) },
                     mk(Tm::Fix(tt, bt)),
                 ))
             }
@@ -2218,14 +2232,11 @@ impl<'v> Lowerer<'v> {
                         .whnf(&sc.ctx, &lifted)
                         .map_err(|m| GeneralError::new("E-GEN-OMIT", pos, m))?;
                     if lw == want_whnf {
-                        matches.push((name.clone(), rev_i as u32));
+                        matches.push((said(name), rev_i as u32));
                     }
                 }
                 match matches.len() {
-                    1 => {
-                        let (name, idx) = matches.pop().unwrap();
-                        Ok((Term::Ident(name), mk(Tm::Var(idx))))
-                    }
+                    1 => Ok((sc.at(matches[0].1), mk(Tm::Var(matches[0].1)))),
                     0 => Err(GeneralError::new("E-GEN-OMIT", pos, "省境：上下文中无此类型的绑定变量")),
                     _ => Err(GeneralError::new(
                         "E-GEN-AMBIGUOUS",
@@ -2289,11 +2300,12 @@ impl<'v> Lowerer<'v> {
                                 }),
                                 args: vec![ty_ast.clone(), e0_ast.clone(), rhs_ast.clone()],
                             };
+                            let step0 = own_var(&sc.names);
                             let checked_pf_ast = Term::Let {
-                                name: String::from("_步零"),
+                                name: step0.clone(),
                                 ty: Box::new(step0_eq_ty_ast),
                                 val: Box::new(pf_ast),
-                                body: Box::new(Term::Ident(String::from("_步零"))),
+                                body: Box::new(Term::Ident(step0)),
                             };
                             let eq_head_tm = self.build_target(
                                 "同",
@@ -2366,7 +2378,7 @@ impl<'v> Lowerer<'v> {
                     self.lower_term(univs, self_ind, sc, &expanded, pos)
                 } else {
                     // Direct application of the backing kernel theorem.
-                    let head = GenTerm::Ident(def.theorem.clone());
+                    let head = GenTerm::Word(def.theorem.clone());
                     let call = if args.is_empty() {
                         head
                     } else {
@@ -2401,10 +2413,10 @@ impl<'v> Lowerer<'v> {
             | GenTerm::Construct(_)
             | GenTerm::Refl
             | GenTerm::Rewrite { .. } => true,
-            GenTerm::Ident(name) => {
-                if sc.lookup(name).is_some() {
+            GenTerm::Ident(_) | GenTerm::Word(_) => {
+                let Some((name, None)) = sc.word(t) else {
                     return false;
-                }
+                };
                 if let Some(tg) = self.resolve(name) {
                     return self.resolve_implicit_mask(name, tg).is_some();
                 }
@@ -2426,27 +2438,21 @@ impl<'v> Lowerer<'v> {
                 doms.iter().any(|d| self.term_uses_bidir(sc, d)) || self.term_uses_bidir(sc, cod)
             }
             GenTerm::App { head, args } => {
-                if let GenTerm::Ident(name) = head.as_ref() {
-                    if sc.lookup(name).is_none() {
-                        if let Some(tg) = self.resolve(name) {
-                            if self.resolve_implicit_mask(name, tg).is_some() {
-                                return true;
-                            }
-                            // Only treat bare universe-polymorphic heads as bidir when
-                            // NOT intercepted by the legacy `eq_sugar_target` fast path.
-                            let is_eq_sugar = matches!(
-                                (name.as_str(), args.len()),
-                                ("同反", 1) | ("同对", 1) | ("同传", 2) | ("同映", 2) | ("同延", 3)
-                            ) && self
-                                .eq_sugar_target(
-                                    sc,
-                                    name,
-                                    if name == "同映" { 2 } else { 1 },
-                                )
-                                .is_some();
-                            if !is_eq_sugar && self.target_univ_count(tg).unwrap_or(0) > 0 {
-                                return true;
-                            }
+                if let Some((name, None)) = sc.word(head) {
+                    if let Some(tg) = self.resolve(name) {
+                        if self.resolve_implicit_mask(name, tg).is_some() {
+                            return true;
+                        }
+                        // Only treat bare universe-polymorphic heads as bidir when
+                        // NOT intercepted by the legacy `eq_sugar_target` fast path.
+                        let is_eq_sugar = matches!(
+                            (name, args.len()),
+                            ("同反", 1) | ("同对", 1) | ("同传", 2) | ("同映", 2) | ("同延", 3)
+                        ) && self
+                            .eq_sugar_target(name, if name == "同映" { 2 } else { 1 })
+                            .is_some();
+                        if !is_eq_sugar && self.target_univ_count(tg).unwrap_or(0) > 0 {
+                            return true;
                         }
                     }
                 }
@@ -2737,8 +2743,8 @@ impl<'v> Lowerer<'v> {
                 let m = mctx.fresh_term_meta(sc.ctx.len(), exp_ty);
                 Ok(UTm::Meta(m, vec![]))
             }
-            GenTerm::Ident(name) => {
-                if let Some(i) = sc.lookup(name) {
+            GenTerm::Ident(name) | GenTerm::Word(name) => {
+                if let Some((_, Some(i))) = sc.word(t) {
                     return Ok(UTm::Var(i));
                 }
                 if self_ind.is_some_and(|s| s.is(name)) {
@@ -2837,18 +2843,16 @@ impl<'v> Lowerer<'v> {
                 Ok(wrap_lam_u(&u_doms, res?))
             }
             GenTerm::App { head, args } => {
-                if let GenTerm::Ident(name) = head.as_ref() {
-                    if sc.lookup(name).is_none() {
-                        if let Some(eq_u) =
-                            self.try_lower_eq_sugar_bidir(mctx, univs, self_ind, sc, name, args, pos)?
-                        {
-                            return Ok(eq_u);
-                        }
-                        if let Some(tg) = self.resolve(name) {
-                            return self.apply_head_bidir(
-                                mctx, univs, self_ind, sc, name, tg, None, args, expected, pos,
-                            );
-                        }
+                if let Some((name, None)) = sc.word(head) {
+                    if let Some(eq_u) =
+                        self.try_lower_eq_sugar_bidir(mctx, univs, self_ind, sc, name, args, pos)?
+                    {
+                        return Ok(eq_u);
+                    }
+                    if let Some(tg) = self.resolve(name) {
+                        return self.apply_head_bidir(
+                            mctx, univs, self_ind, sc, name, tg, None, args, expected, pos,
+                        );
                     }
                 } else if let GenTerm::Inst { name, levels } = head.as_ref() {
                     if !self_ind.is_some_and(|s| s.is(name)) {
@@ -3035,7 +3039,7 @@ impl<'v> Lowerer<'v> {
                         .map_err(|e| GeneralError::new("E-GEN-OMIT", pos, e.msg))?;
                     let lw = self.whnf_utm(mctx, sc, &lifted, pos)?;
                     if lw == want_w {
-                        matches.push((name.clone(), rev_i as u32));
+                        matches.push((said(name), rev_i as u32));
                     }
                 }
                 match matches.len() {
@@ -3070,7 +3074,7 @@ impl<'v> Lowerer<'v> {
                     let expanded = instantiate_template(body, &env);
                     self.lower_term_bidir(mctx, univs, self_ind, sc, &expanded, expected, pos)
                 } else {
-                    let head = GenTerm::Ident(def.theorem.clone());
+                    let head = GenTerm::Word(def.theorem.clone());
                     let call = if args.is_empty() {
                         head
                     } else {
@@ -3119,7 +3123,7 @@ impl<'v> Lowerer<'v> {
     ) -> R<Option<UTm>> {
         match (name, args) {
             ("同反", [e]) => {
-                let Some(tg) = self.eq_sugar_target(sc, "同反", 1) else {
+                let Some(tg) = self.eq_sugar_target("同反", 1) else {
                     return Ok(None);
                 };
                 let e_u = self.lower_term_bidir(mctx, univs, self_ind, sc, e, None, pos)?;
@@ -3128,7 +3132,7 @@ impl<'v> Lowerer<'v> {
                 Ok(Some(UTm::apps(Self::build_head_utm(tg, vec![u_lv]), &[ty_u, e_u])))
             }
             ("同对", [h]) => {
-                let Some(tg) = self.eq_sugar_target(sc, "同对", 1) else {
+                let Some(tg) = self.eq_sugar_target("同对", 1) else {
                     return Ok(None);
                 };
                 let h_u = self.lower_term_bidir(mctx, univs, self_ind, sc, h, None, pos)?;
@@ -3139,7 +3143,7 @@ impl<'v> Lowerer<'v> {
                 )))
             }
             ("同传", [h1, h2]) => {
-                let Some(tg) = self.eq_sugar_target(sc, "同传", 1) else {
+                let Some(tg) = self.eq_sugar_target("同传", 1) else {
                     return Ok(None);
                 };
                 let h1_u = self.lower_term_bidir(mctx, univs, self_ind, sc, h1, None, pos)?;
@@ -3152,7 +3156,7 @@ impl<'v> Lowerer<'v> {
                 )))
             }
             ("同映", [f, h]) => {
-                let Some(tg) = self.eq_sugar_target(sc, "同映", 2) else {
+                let Some(tg) = self.eq_sugar_target("同映", 2) else {
                     return Ok(None);
                 };
                 let f_u = self.lower_term_bidir(mctx, univs, self_ind, sc, f, None, pos)?;
@@ -3185,7 +3189,7 @@ impl<'v> Lowerer<'v> {
                 )))
             }
             ("同延", [pred, h, pa]) => {
-                let Some(tg) = self.eq_sugar_target(sc, "同延", 1) else {
+                let Some(tg) = self.eq_sugar_target("同延", 1) else {
                     return Ok(None);
                 };
                 let pred_u = self.lower_term_bidir(mctx, univs, self_ind, sc, pred, None, pos)?;
@@ -3657,8 +3661,9 @@ impl<'v> Lowerer<'v> {
             };
             let arm = &arms[*orig_idx];
             let cs = &info.ctors[ci];
+            let vars = sc.vars(&arm.binders);
             let doms = self.push_match_arm_binders(
-                sc, g, ci as u16, &ls, &params_tm, &m_tm, cs, p, &arm.binders, pos,
+                sc, g, ci as u16, &ls, &params_tm, &m_tm, cs, p, &vars, pos,
             )?;
             let arm_exp = self.compute_arm_expected(&m_tm, g, ci as u16, &ls, &params_tm, cs, doms.len(), sc, pos);
             let res = self.lower_term_bidir(mctx, univs, self_ind, sc, &arm.body, arm_exp.as_ref(), pos);
@@ -3801,15 +3806,11 @@ impl<'v> Lowerer<'v> {
                 Ok(UTm::from_tm(&apps(mk(Tm::Rec(info.gref, rec_ls)), &all)))
             }
             ConstructPlan::RightNested => {
-                let mut avoid = sc.names.clone();
-                for b in binders {
-                    avoid.push(b.clone());
-                }
-                let tmp_name = fresh_local_ident(&avoid);
                 let dom0 = info.field_tys[0].clone();
                 let dom1 = info.field_tys[1].clone();
                 sc.push(&binders[0], dom0.clone());
-                sc.push(&tmp_name, dom1.clone());
+                let tmp_name = own_var(&sc.names);
+                sc.enter(&tmp_name, dom1.clone(), None);
                 let next_scrut = GenTerm::Ident(tmp_name.clone());
                 let inner_exp = expected.and_then(|e| e.shift(2, 0, 0).ok());
                 let res = self.lower_unpack_bidir(
@@ -4006,9 +4007,9 @@ impl<'v> Lowerer<'v> {
         Ok(UTm::from_tm(&acc_tm.unwrap()))
     }
 
-    /// Match an unshadowed bootstrap equality combinator living in the same unit as `同`.
-    fn eq_sugar_target(&mut self, sc: &LowerScope, name: &str, expected_univs: usize) -> Option<LocalTarget> {
-        if sc.lookup(name).is_some() || self.local_names.contains_key(name) {
+    /// Match a bootstrap equality combinator living in the same unit as `同`.
+    fn eq_sugar_target(&mut self, name: &str, expected_univs: usize) -> Option<LocalTarget> {
+        if self.local_names.contains_key(name) {
             return None;
         }
         let eq_face = match self.resolve("同")? {
@@ -4095,7 +4096,7 @@ impl<'v> Lowerer<'v> {
     ) -> R<Option<(Term, T)>> {
         match (name, args) {
             ("同反", [e]) => {
-                let Some(tg) = self.eq_sugar_target(sc, "同反", 1) else {
+                let Some(tg) = self.eq_sugar_target("同反", 1) else {
                     return Ok(None);
                 };
                 let (e_ast, e_tm) = self.lower_term(univs, self_ind, sc, e, pos)?;
@@ -4123,7 +4124,7 @@ impl<'v> Lowerer<'v> {
                 )))
             }
             ("同对", [h]) => {
-                let Some(tg) = self.eq_sugar_target(sc, "同对", 1) else {
+                let Some(tg) = self.eq_sugar_target("同对", 1) else {
                     return Ok(None);
                 };
                 let (h_ast, h_tm) = self.lower_term(univs, self_ind, sc, h, pos)?;
@@ -4146,7 +4147,7 @@ impl<'v> Lowerer<'v> {
                 )))
             }
             ("同传", [h1, h2]) => {
-                let Some(tg) = self.eq_sugar_target(sc, "同传", 1) else {
+                let Some(tg) = self.eq_sugar_target("同传", 1) else {
                     return Ok(None);
                 };
                 let (h1_ast, h1_tm) = self.lower_term(univs, self_ind, sc, h1, pos)?;
@@ -4172,7 +4173,7 @@ impl<'v> Lowerer<'v> {
                 )))
             }
             ("同映", [f, h]) => {
-                let Some(tg) = self.eq_sugar_target(sc, "同映", 2) else {
+                let Some(tg) = self.eq_sugar_target("同映", 2) else {
                     return Ok(None);
                 };
                 let (f_ast, f_tm) = self.lower_term(univs, self_ind, sc, f, pos)?;
@@ -4225,7 +4226,7 @@ impl<'v> Lowerer<'v> {
                 )))
             }
             ("同延", [pred, h, pa]) => {
-                let Some(tg) = self.eq_sugar_target(sc, "同延", 1) else {
+                let Some(tg) = self.eq_sugar_target("同延", 1) else {
                     return Ok(None);
                 };
                 let (pred_ast, pred_tm) = self.lower_term(univs, self_ind, sc, pred, pos)?;
@@ -4329,15 +4330,14 @@ impl<'v> Lowerer<'v> {
             cur = crate::tm::inst(b, pa, self.sem.steps())
                 .map_err(|e| GeneralError::new("E-GEN-UNPACK", pos, e))?;
         }
-        let b0_name = binders[0].clone();
+        let b0_name = sc.var(&binders[0]);
         let (b1_name, inner_res) = if binders.len() == 2 {
-            let b1_n = binders[1].clone();
             let cw0 = self.sem.whnf(&sc.ctx, &cur).map_err(|e| GeneralError::new("E-GEN-UNPACK", pos, e))?;
             let Tm::Pi(dom0, b0) = &*cw0 else {
                 return Err(GeneralError::new("E-GEN-UNPACK", pos, "拆解构造子缺少首字段"));
             };
             let dom0 = dom0.clone();
-            sc.push(&b0_name, dom0.clone());
+            sc.enter(&b0_name, dom0.clone(), None);
             let cw1 = self.sem.whnf(&sc.ctx, b0).map_err(|e| {
                 sc.pop(1);
                 GeneralError::new("E-GEN-UNPACK", pos, e)
@@ -4347,7 +4347,7 @@ impl<'v> Lowerer<'v> {
                 return Err(GeneralError::new("E-GEN-UNPACK", pos, "拆解构造子缺少次字段"));
             };
             let dom1 = dom1.clone();
-            sc.push(&b1_n, dom1.clone());
+            let b1_n = sc.push(&binders[1], dom1.clone());
             let r = self.lower_term(univs, self_ind, sc, body, pos);
             let b_ty_res = r.and_then(|(ba, bt)| {
                 let bty = self
@@ -4360,18 +4360,12 @@ impl<'v> Lowerer<'v> {
             sc.pop(2);
             (b1_n, b_ty_res)
         } else {
-            let mut avoid = sc.names.clone();
-            avoid.push(b0_name.clone());
-            for b in &binders[1..] {
-                avoid.push(b.clone());
-            }
-            let tmp_name = fresh_local_ident(&avoid);
             let cw0 = self.sem.whnf(&sc.ctx, &cur).map_err(|e| GeneralError::new("E-GEN-UNPACK", pos, e))?;
             let Tm::Pi(dom0, b0) = &*cw0 else {
                 return Err(GeneralError::new("E-GEN-UNPACK", pos, "拆解构造子缺少首字段"));
             };
             let dom0 = dom0.clone();
-            sc.push(&b0_name, dom0.clone());
+            sc.enter(&b0_name, dom0.clone(), None);
             let cw1 = self.sem.whnf(&sc.ctx, b0).map_err(|e| {
                 sc.pop(1);
                 GeneralError::new("E-GEN-UNPACK", pos, e)
@@ -4381,7 +4375,8 @@ impl<'v> Lowerer<'v> {
                 return Err(GeneralError::new("E-GEN-UNPACK", pos, "拆解构造子缺少次字段"));
             };
             let dom1 = dom1.clone();
-            sc.push(&tmp_name, dom1.clone());
+            let tmp_name = own_var(&sc.names);
+            sc.enter(&tmp_name, dom1.clone(), None);
             let next_scrut = GenTerm::Ident(tmp_name.clone());
             let r = self.lower_unpack(univs, self_ind, sc, &next_scrut, &binders[1..], body, pos);
             let b_ty_res = r.and_then(|(ba, bt)| {
@@ -4406,7 +4401,7 @@ impl<'v> Lowerer<'v> {
                 pos,
                 format!(
                     "拆解结果的结论类型依赖于被拆出的内部变量 ({} / {})，请改用显式「析 … 归」给出依赖动机",
-                    b0_name, b1_name
+                    said(&b0_name), said(&b1_name)
                 ),
             ));
         }
@@ -4416,7 +4411,7 @@ impl<'v> Lowerer<'v> {
         let outer_ty_ast = self.tm_to_ast(&outer_ty, &sc.names, univs, pos)?;
 
         let motive_ast = Term::Fun {
-            binders: vec![Binder { name: String::from("_"), ty: sty_ast }],
+            binders: vec![Binder { name: String::new(), ty: sty_ast }],
             body: Box::new(outer_ty_ast),
         };
         let m_tm = mk(Tm::Lam(sty.clone(), shift(&outer_ty, 1, 0, 0, self.sem.steps())
@@ -4454,7 +4449,10 @@ impl<'v> Lowerer<'v> {
             Term::Prop => Ok(mk(Tm::Sort(Level::Zero))),
             Term::Type(l) => Ok(mk(Tm::Sort(Level::succ(self.eval_level_ast(univs, l, 0)?)))),
             Term::Sort(l) => Ok(mk(Tm::Sort(self.eval_level_ast(univs, l, 0)?))),
-            Term::Ident(n) => self.lower_ident(univs, self_ind, sc, n, 0),
+            Term::Ident(n) => match sc.names.iter().rev().position(|v| v == n) {
+                Some(i) => Ok(mk(Tm::Var(i as u32))),
+                None => self.lower_word(self_ind, n, 0),
+            },
             Term::Inst { name, levels } => {
                 if self_ind.is_some_and(|s| s.is(name)) {
                     return Ok(mk(Tm::SelfInd));
@@ -4484,7 +4482,7 @@ impl<'v> Lowerer<'v> {
                 let mut ds = Vec::with_capacity(binders.len());
                 for b in binders {
                     let dt = self.ast_to_tm(univs, self_ind, sc, &b.ty)?;
-                    sc.push(&b.name, dt.clone());
+                    sc.enter(&b.name, dt.clone(), None);
                     ds.push(dt);
                 }
                 let b = self.ast_to_tm(univs, self_ind, sc, body);
@@ -4502,14 +4500,14 @@ impl<'v> Lowerer<'v> {
             Term::Let { name, ty, val, body } => {
                 let tt = self.ast_to_tm(univs, self_ind, sc, ty)?;
                 let vt = self.ast_to_tm(univs, self_ind, sc, val)?;
-                sc.push_let(name, tt.clone(), vt.clone());
+                sc.enter(name, tt.clone(), Some(vt.clone()));
                 let bt = self.ast_to_tm(univs, self_ind, sc, body);
                 sc.pop(1);
                 Ok(mk(Tm::Let(tt, vt, bt?)))
             }
             Term::Fix { name, ty, body } => {
                 let tt = self.ast_to_tm(univs, self_ind, sc, ty)?;
-                sc.push(name, tt.clone());
+                sc.enter(name, tt.clone(), None);
                 let bt = self.ast_to_tm(univs, self_ind, sc, body);
                 sc.pop(1);
                 Ok(mk(Tm::Fix(tt, bt?)))
@@ -4571,14 +4569,15 @@ impl<'v> Lowerer<'v> {
             };
             let arm = &arms[*orig_idx];
             let cs = &info.ctors[ci];
-            let doms = self.push_match_arm_binders(sc, g, ci as u16, &ls, &params_tm, m_tm, cs, p, &arm.binders, pos)?;
+            let vars = sc.vars(&arm.binders);
+            let doms = self.push_match_arm_binders(sc, g, ci as u16, &ls, &params_tm, m_tm, cs, p, &vars, pos)?;
             let res = self.lower_term(univs, self_ind, sc, &arm.body, pos);
             sc.pop(doms.len());
             let (ba, bt) = res?;
             minors[ci] = Some(wrap_lam(&doms, bt));
             ast_arms.push(Arm {
                 ctor: arm.ctor.clone(),
-                binders: arm.binders.clone(),
+                binders: vars,
                 body: ba,
             });
         }
@@ -4780,7 +4779,7 @@ impl<'v> Lowerer<'v> {
                 return Err(GeneralError::new("E-GEN-MATCH", pos, "构造子字段缺失"));
             };
             doms.push(a.clone());
-            sc.push(&binders[f], a.clone());
+            sc.enter(&binders[f], a.clone(), None);
             cur = b.clone();
         }
         for (r, &(j, k)) in cs.rec.iter().enumerate() {
@@ -4801,7 +4800,7 @@ impl<'v> Lowerer<'v> {
             }
             let ih = wrap_pi(&bdoms, app(target, fb));
             doms.push(ih.clone());
-            sc.push(&binders[nf + r], ih);
+            sc.enter(&binders[nf + r], ih, None);
         }
         Ok(doms)
     }
@@ -4896,7 +4895,7 @@ impl<'v> Lowerer<'v> {
                 let dom = self.tm_to_ast_d(a, names, univs, d, steps, pos)?;
                 let dep = has_var(b, 0, 0, steps).map_err(|m| GeneralError::new("E-GEN-OMIT", pos, m))?;
                 if dep {
-                    let bn = fresh_local_ident(names);
+                    let bn = own_var(names);
                     names.push(bn.clone());
                     let body = self.tm_to_ast_d(b, names, univs, d, steps, pos);
                     names.pop();
@@ -4910,7 +4909,7 @@ impl<'v> Lowerer<'v> {
             }
             Tm::Lam(a, b) => {
                 let dom = self.tm_to_ast_d(a, names, univs, d, steps, pos)?;
-                let bn = fresh_local_ident(names);
+                let bn = own_var(names);
                 names.push(bn.clone());
                 let body = self.tm_to_ast_d(b, names, univs, d, steps, pos);
                 names.pop();
@@ -4919,7 +4918,7 @@ impl<'v> Lowerer<'v> {
             Tm::Let(a, v, b) => {
                 let ty = self.tm_to_ast_d(a, names, univs, d, steps, pos)?;
                 let val = self.tm_to_ast_d(v, names, univs, d, steps, pos)?;
-                let bn = fresh_local_ident(names);
+                let bn = own_var(names);
                 names.push(bn.clone());
                 let body = self.tm_to_ast_d(b, names, univs, d, steps, pos);
                 names.pop();
@@ -4927,7 +4926,7 @@ impl<'v> Lowerer<'v> {
             }
             Tm::Fix(a, b) => {
                 let ty = self.tm_to_ast_d(a, names, univs, d, steps, pos)?;
-                let bn = fresh_local_ident(names);
+                let bn = own_var(names);
                 names.push(bn.clone());
                 let body = self.tm_to_ast_d(b, names, univs, d, steps, pos);
                 names.pop();
@@ -4937,15 +4936,10 @@ impl<'v> Lowerer<'v> {
     }
 }
 
-fn fresh_local_ident(names: &[String]) -> String {
-    let mut k = 0u32;
-    loop {
-        let cand = format!("_x{k}");
-        if !names.iter().any(|n| n == &cand) {
-            return cand;
-        }
-        k += 1;
-    }
+/// A variable the compiler itself binds under `names`, as it is written. (What
+/// it declares for a check of its own likewise starts with `@`.)
+fn own_var(names: &[String]) -> String {
+    written("", names.len())
 }
 
 pub(crate) fn hex_32(bytes: &[u8; 32]) -> String {
@@ -4963,7 +4957,7 @@ pub(crate) fn fmt_ast_term(t: &Term) -> String {
         Term::Prop => String::from("Prop"),
         Term::Type(l) => format!("(Type {:?})", l),
         Term::Sort(l) => format!("(Sort {:?})", l),
-        Term::Ident(s) => s.clone(),
+        Term::Ident(s) => said(s),
         Term::Inst { name, levels } => format!("(@ {} {:?})", name, levels),
         Term::Arrow { doms, cod } => {
             let mut ps: Vec<String> = doms.iter().map(fmt_ast_term).collect();
@@ -4971,11 +4965,11 @@ pub(crate) fn fmt_ast_term(t: &Term) -> String {
             format!("({})", ps.join(" → "))
         }
         Term::Forall { binders, body } => {
-            let bs: Vec<String> = binders.iter().map(|b| format!("({}:{})", b.name, fmt_ast_term(&b.ty))).collect();
+            let bs: Vec<String> = binders.iter().map(|b| format!("({}:{})", said(&b.name), fmt_ast_term(&b.ty))).collect();
             format!("(∀ {}, {})", bs.join(" "), fmt_ast_term(body))
         }
         Term::Fun { binders, body } => {
-            let bs: Vec<String> = binders.iter().map(|b| format!("({}:{})", b.name, fmt_ast_term(&b.ty))).collect();
+            let bs: Vec<String> = binders.iter().map(|b| format!("({}:{})", said(&b.name), fmt_ast_term(&b.ty))).collect();
             format!("(λ {} => {})", bs.join(" "), fmt_ast_term(body))
         }
         Term::App { head, args } => {
@@ -4984,7 +4978,7 @@ pub(crate) fn fmt_ast_term(t: &Term) -> String {
             format!("({})", ps.join(" "))
         }
         Term::Let { name, ty, val, body } => {
-            format!("(let {}:{} := {} in {})", name, fmt_ast_term(ty), fmt_ast_term(val), fmt_ast_term(body))
+            format!("(let {}:{} := {} in {})", said(name), fmt_ast_term(ty), fmt_ast_term(val), fmt_ast_term(body))
         }
         Term::Match { scrutinee, .. } => format!("(match {} ...)", fmt_ast_term(scrutinee)),
         Term::Fix { name, .. } => format!("(fix {} ...)", name),
@@ -5060,14 +5054,12 @@ pub(crate) fn probe_definition_equivalence(
     let mut sc = LowerScope::default();
     let mut params = Vec::new();
     let mut cur = sig_a;
-    let mut k = 0usize;
     while let Tm::Pi(dom, cod) = &*cur {
-        let pname = format!("cmp_x{k}");
+        let pname = own_var(&sc.names);
         let dom_ast = l.tm_to_ast(dom, &sc.names, &univs, 0)?;
-        sc.push(&pname, dom.clone());
+        sc.enter(&pname, dom.clone(), None);
         params.push(Binder { name: pname, ty: dom_ast });
         cur = cod.clone();
-        k += 1;
     }
 
     let head_a = if univ_a > 0 {
@@ -5176,7 +5168,7 @@ pub(crate) fn probe_definition_equivalence(
                 reach: Reach::In,
                 role: Role::Lv,
                 body: BodyKind::Hidden,
-                name: DualName::new("__辨同核", "__cmp_prop_probe"),
+                name: DualName::new("@辨同核", "@cmp_prop_probe"),
                 rec_name: None,
                 univs: univs.clone(),
                 walls: vec![WallTag::Li],
@@ -5831,8 +5823,9 @@ impl TemplateUsage<'_, '_> {
                     .ok_or_else(|| format!("undeclared slot {s}"))?;
                 result = mk(Tm::Var((self.bound.len() + i) as u32));
             }
-            GenTerm::Ident(name) | GenTerm::Inst { name, .. } => {
-                if let Some(i) = self.bound.iter().rev().position(|n| n == name) {
+            GenTerm::Ident(name) | GenTerm::Word(name) | GenTerm::Inst { name, .. } => {
+                let own = self.bound.iter().rev().position(|n| n == name);
+                if let (GenTerm::Ident(_), Some(i)) = (t, own) {
                     result = mk(Tm::Var(i as u32));
                 } else if self.theorem.is(name) {
                     result = mk(Tm::Var((self.bound.len() + self.params.len()) as u32));
@@ -5854,6 +5847,7 @@ impl TemplateUsage<'_, '_> {
                 result = self.project(head, d)?;
                 let mut mask = match &**head {
                     GenTerm::Ident(n) if !self.bound.contains(n) => self.lowerer.implicits.get(n).cloned(),
+                    GenTerm::Word(n) => self.lowerer.implicits.get(n).cloned(),
                     _ => None,
                 }.unwrap_or_default().into_iter().peekable();
                 for arg in args {

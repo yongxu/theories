@@ -2333,10 +2333,10 @@ impl<'a> Parser<'a> {
                     );
                 }
                 self.i += 1;
-                let mut t = GenTerm::Ident(String::from("数零"));
+                let mut t = GenTerm::Word(String::from("数零"));
                 for _ in 0..n {
                     t = GenTerm::App {
-                        head: Box::new(GenTerm::Ident(String::from("数继"))),
+                        head: Box::new(GenTerm::Word(String::from("数继"))),
                         args: vec![t],
                     };
                 }

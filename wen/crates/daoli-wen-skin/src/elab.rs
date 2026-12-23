@@ -29,7 +29,7 @@ use daoli_wen_ti::{
     Receipt, Store, StoreView, Wall, Yun,
 };
 
-use crate::ast::{BodyKind, DeclAst, DualName, LevelAst, Term, UnitAst};
+use crate::ast::{BodyKind, DeclAst, DualName, LevelAst, Term, UnitAst, said};
 use crate::engine::{Entry, ItemSem, SemBody, Sem};
 use crate::error::SkinError;
 use crate::keywords::Skin;
@@ -516,7 +516,7 @@ impl<'v, 't> UnitElab<'v, 't> {
             rec: decl.rec_name.clone(),
             ctors: Vec::new(),
             univs: decl.univs.clone(),
-            params: decl.params.iter().map(|b| b.name.clone()).collect(),
+            params: decl.params.iter().map(|b| said(&b.name)).collect(),
         };
         if let Some(rec) = &decl.rec_name {
             if decl.body == BodyKind::Posited {
@@ -537,7 +537,7 @@ impl<'v, 't> UnitElab<'v, 't> {
                 }
                 let ret = self.term(&dci, &mut sc2, &c.ret, 0)?;
                 ctor_tys.push(wrap_pi(&ptys, wrap_pi(&ftys, ret)));
-                names.ctors.push(CtorNames { name: c.name.clone(), fields: c.fields.iter().map(|f| f.name.clone()).collect() });
+                names.ctors.push(CtorNames { name: c.name.clone(), fields: c.fields.iter().map(|f| said(&f.name)).collect() });
             }
             let tag = self
                 .table

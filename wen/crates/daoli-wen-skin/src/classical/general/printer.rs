@@ -300,7 +300,7 @@ fn match_author_infix<'a>(notations: &'a NotationTable, hname: &str) -> Option<&
     let mut found: Option<&'a str> = None;
     for op in notations.infix_ops() {
         if let GenTerm::App { head, args } = &op.body {
-            if let GenTerm::Ident(body_h) = &**head {
+            if let GenTerm::Word(body_h) = &**head {
                 if body_h == hname && args.len() == 2 {
                     if let (GenTerm::Slot(s0), GenTerm::Slot(s1)) = (&args[0], &args[1]) {
                         if s0 == &op.slots[0] && s1 == &op.slots[1] {
@@ -321,7 +321,7 @@ fn match_author_prefix<'a>(notations: &'a NotationTable, hname: &str) -> Option<
     let mut found: Option<&'a str> = None;
     for op in notations.prefix_ops() {
         if let GenTerm::App { head, args } = &op.body {
-            if let GenTerm::Ident(body_h) = &**head {
+            if let GenTerm::Word(body_h) = &**head {
                 if body_h == hname && args.len() == 1 {
                     if let GenTerm::Slot(s0) = &args[0] {
                         if s0 == &op.slots[0] {
@@ -342,7 +342,7 @@ fn match_author_postfix<'a>(notations: &'a NotationTable, hname: &str) -> Option
     let mut found: Option<&'a str> = None;
     for op in notations.postfix_ops() {
         if let GenTerm::App { head, args } = &op.body {
-            if let GenTerm::Ident(body_h) = &**head {
+            if let GenTerm::Word(body_h) = &**head {
                 if body_h == hname && args.len() == 1 {
                     if let GenTerm::Slot(s0) = &args[0] {
                         if s0 == &op.slots[0] {
@@ -369,7 +369,7 @@ fn match_author_mixfix<'a>(
         let GenTerm::App { head, args: body_args } = &tmpl.body else {
             continue;
         };
-        let GenTerm::Ident(body_h) = &**head else {
+        let GenTerm::Word(body_h) = &**head else {
             continue;
         };
         if body_h != hname || body_args.len() != term_args.len() {

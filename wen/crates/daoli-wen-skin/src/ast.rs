@@ -1,6 +1,7 @@
 //! The surface syntax tree, independent of the skin it was read in.
 
 use alloc::boxed::Box;
+use alloc::format;
 use alloc::string::String;
 use alloc::vec::Vec;
 
@@ -158,4 +159,21 @@ pub struct UnitAst {
     pub en_label: String,
     pub stratum: Option<u16>,
     pub decls: Vec<DeclAst>,
+}
+
+/// How the general layer writes a variable bound at `depth`: `n@3`, or `@3` for
+/// one the compiler binds itself. A word cannot contain `@`, and variables in
+/// scope differ in depth, so what is written is never read as a word or as
+/// another variable, whatever the reader named them.
+pub fn written(name: &str, depth: usize) -> String {
+    format!("{name}@{depth}")
+}
+
+/// A variable's name as a reader knows it.
+pub fn said(var: &str) -> String {
+    match var.split_once('@') {
+        Some(("", depth)) => format!("_x{depth}"),
+        Some((name, _)) => String::from(name),
+        None => String::from(var),
+    }
 }
