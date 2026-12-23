@@ -116,6 +116,7 @@
 | :--- | :---: | :--- |
 | [**让道理自己表达道理**](design/REASON-IN-USE.zh.md) | 中文 | [补一行，换一个条件](design/REASON-IN-USE.zh.md#try)。同一份文件交给网页、Mirror 和 Lean 重放，追到下一次选择 |
 | [**汉字与文言的组合地图**](design/CHINESE-COMPOSITION.zh.md) | 中文 | 从《采薇》的两个「莫」读到两次问答，再[回看《文》的拓扑变换](design/WEN-COMPOSITION.zh.md)。含可重放的反例 |
+| [**什么可以合成一个，什么时候必须分开？**](design/COMPRESSION-AND-CHARACTERS.zh.md) | 中文 | 压缩这条线以前做过什么，数学答得了哪些，汉字的分与合又说明什么。含撤回的测试与还没读到的材料 |
 | [**《文》怎样从已有的理生出新字？**](design/WEN-GENERATION.zh.md) | 中文 | 同一对次数如何因接法而成加、乘、幂。拿掉所有自定名，重放[原生证明](../wen/examples/iteration.wenz)。再问什么样的名本身能作算子 |
 | [**让《文》自己选一问**](design/WEN-INDUCTION.zh.md) | 中文 | [藏一条约定试试](../wen/examples/induction/README.zh.md)。从匿名答复学出哪些位置共用，拿排练的字去写转接线。第八问怎样推翻七问后的唯一解释？ |
 | [**从少数字生出整门《文》**](design/WEN-FROM-FEW.zh.md) | 中文 | 怎样从「取」推得「同」？[藏一堆票试六问](design/WEN-FROM-FEW.zh.md#try)，再看合字如何带着条件回到下一次推演 |
