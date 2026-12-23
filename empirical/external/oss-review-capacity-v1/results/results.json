@@ -1,0 +1,3785 @@
+{
+ "data": "saved GitHub files",
+ "freeze_spec_sha256": "d904cc45dfbce4d8bf012190051acc8cf3b15a0dcd3a623af4635058905cbb3a",
+ "measured": "What was measured is the time from opening to merging of accepted items. It includes the author's own time and automated tests. It is not reviewer time.",
+ "label_before_checks": "UNCLEAR",
+ "failed_checks": [],
+ "label": "UNCLEAR",
+ "reading_row": "unclear",
+ "what_we_say": [
+  "Undecided. Whether the time from opening to merging of accepted items changed is unclear. M2 to M4b are described and do not decide.",
+  "What was measured is the time from opening to merging of accepted items. It includes the author's own time and automated tests. It is not reviewer time."
+ ],
+ "M1": {
+  "summary": {
+   "projects": 13,
+   "above": 7,
+   "below": 6,
+   "equal": 0,
+   "mean": {
+    "exact": "7620759207010457/15039032571763200",
+    "value": 0.5067320102304285
+   },
+   "p": {
+    "exact": "3699/4096",
+    "value": 0.903076171875
+   },
+   "interval90": [
+    0.4165585068730874,
+    0.5969055135877696
+   ]
+  },
+  "by_project": {
+   "ansible/ansible": {
+    "exact": "3443/6480",
+    "value": 0.5313271604938271
+   },
+   "django/django": {
+    "exact": "7/12",
+    "value": 0.5833333333333334
+   },
+   "fastapi/fastapi": {
+    "exact": "41/714",
+    "value": 0.05742296918767507
+   },
+   "home-assistant/core": {
+    "exact": "1138/2975",
+    "value": 0.38252100840336134
+   },
+   "kubernetes/kubernetes": {
+    "exact": "3571/6656",
+    "value": 0.5365084134615384
+   },
+   "microsoft/vscode": {
+    "exact": "377/792",
+    "value": 0.476010101010101
+   },
+   "numpy/numpy": {
+    "exact": "1402/2205",
+    "value": 0.635827664399093
+   },
+   "pandas-dev/pandas": {
+    "exact": "55/72",
+    "value": 0.7638888888888888
+   },
+   "python/cpython": {
+    "exact": "15051/36992",
+    "value": 0.4068717560553633
+   },
+   "react/react": {
+    "exact": "1961/2610",
+    "value": 0.7513409961685824
+   },
+   "rust-lang/rust": {
+    "exact": "37011/62720",
+    "value": 0.5900988520408164
+   },
+   "scikit-learn/scikit-learn": {
+    "exact": "8809/22610",
+    "value": 0.38960636886333483
+   },
+   "vercel/next.js": {
+    "exact": "14/29",
+    "value": 0.4827586206896552
+   }
+  },
+  "typical_ratio_by_project": {
+   "ansible/ansible": 1.481219930148065,
+   "django/django": 1.7618884236430286,
+   "fastapi/fastapi": 0.0025102875225527736,
+   "home-assistant/core": 0.4890270665691297,
+   "kubernetes/kubernetes": 1.2268446314464652,
+   "microsoft/vscode": 0.8069028667049271,
+   "numpy/numpy": 2.563524590163932,
+   "pandas-dev/pandas": 5.6433697906001585,
+   "python/cpython": 0.4186605782822164,
+   "react/react": 21.026809651474508,
+   "rust-lang/rust": 1.5190545759288037,
+   "scikit-learn/scikit-learn": 0.39512048255312954,
+   "vercel/next.js": 0.7608961908984925
+  },
+  "typical_ratio": 0.8780740602507564,
+  "typical_ratio_interval90": [
+   0.3146809276134211,
+   2.450145489060028
+  ],
+  "projects_with_too_few_merged_items": {}
+ },
+ "M1_checks": {
+  "C1 bots and drafts put back": {
+   "summary": {
+    "projects": 13,
+    "above": 7,
+    "below": 6,
+    "equal": 0,
+    "mean": {
+     "exact": "6365423513177353327/12798216718570483200",
+     "value": 0.49736800471123366
+    },
+    "p": {
+     "exact": "123/128",
+     "value": 0.9609375
+    },
+    "interval90": [
+     0.41394465263651575,
+     0.5807913567859515
+    ]
+   },
+   "by_project": {
+    "ansible/ansible": {
+     "exact": "3443/6480",
+     "value": 0.5313271604938271
+    },
+    "django/django": {
+     "exact": "7/12",
+     "value": 0.5833333333333334
+    },
+    "fastapi/fastapi": {
+     "exact": "61/897",
+     "value": 0.06800445930880714
+    },
+    "home-assistant/core": {
+     "exact": "71/180",
+     "value": 0.39444444444444443
+    },
+    "kubernetes/kubernetes": {
+     "exact": "3571/6656",
+     "value": 0.5365084134615384
+    },
+    "microsoft/vscode": {
+     "exact": "911/1872",
+     "value": 0.48664529914529914
+    },
+    "numpy/numpy": {
+     "exact": "16609/30240",
+     "value": 0.549239417989418
+    },
+    "pandas-dev/pandas": {
+     "exact": "47117/63936",
+     "value": 0.736940065065065
+    },
+    "python/cpython": {
+     "exact": "30691/76296",
+     "value": 0.4022622417951138
+    },
+    "react/react": {
+     "exact": "929/1300",
+     "value": 0.7146153846153847
+    },
+    "rust-lang/rust": {
+     "exact": "37011/62720",
+     "value": 0.5900988520408164
+    },
+    "scikit-learn/scikit-learn": {
+     "exact": "8809/22610",
+     "value": 0.38960636886333483
+    },
+    "vercel/next.js": {
+     "exact": "14/29",
+     "value": 0.4827586206896552
+    }
+   },
+   "too_few": {}
+  },
+  "C2 only Monday to Friday counted in the wait": {
+   "summary": {
+    "projects": 13,
+    "above": 8,
+    "below": 5,
+    "equal": 0,
+    "mean": {
+     "exact": "60074743547281891/115299249716851200",
+     "value": 0.521033256459273
+    },
+    "p": {
+     "exact": "89/128",
+     "value": 0.6953125
+    },
+    "interval90": [
+     0.4301690623779543,
+     0.6118974505405916
+    ]
+   },
+   "by_project": {
+    "ansible/ansible": {
+     "exact": "559/1080",
+     "value": 0.5175925925925926
+    },
+    "django/django": {
+     "exact": "61/100",
+     "value": 0.61
+    },
+    "fastapi/fastapi": {
+     "exact": "121/1428",
+     "value": 0.08473389355742297
+    },
+    "home-assistant/core": {
+     "exact": "651/1700",
+     "value": 0.38294117647058823
+    },
+    "kubernetes/kubernetes": {
+     "exact": "3571/6656",
+     "value": 0.5365084134615384
+    },
+    "microsoft/vscode": {
+     "exact": "761/1584",
+     "value": 0.48042929292929293
+    },
+    "numpy/numpy": {
+     "exact": "11303/17640",
+     "value": 0.6407596371882086
+    },
+    "pandas-dev/pandas": {
+     "exact": "455/552",
+     "value": 0.8242753623188406
+    },
+    "python/cpython": {
+     "exact": "15099/36992",
+     "value": 0.4081693339100346
+    },
+    "react/react": {
+     "exact": "1927/2610",
+     "value": 0.7383141762452107
+    },
+    "rust-lang/rust": {
+     "exact": "3757/6272",
+     "value": 0.5990114795918368
+    },
+    "scikit-learn/scikit-learn": {
+     "exact": "916/2261",
+     "value": 0.40513047324192836
+    },
+    "vercel/next.js": {
+     "exact": "443/812",
+     "value": 0.5455665024630542
+    }
+   },
+   "too_few": {}
+  },
+  "C3 only items opened Monday to Friday": {
+   "summary": {
+    "projects": 13,
+    "above": 8,
+    "below": 5,
+    "equal": 0,
+    "mean": {
+     "exact": "762226401418457/1497392853465600",
+     "value": 0.5090356880322642
+    },
+    "p": {
+     "exact": "7/8",
+     "value": 0.875
+    },
+    "interval90": [
+     0.41596985923671703,
+     0.6021015168278113
+    ]
+   },
+   "by_project": {
+    "ansible/ansible": {
+     "exact": "1027/2016",
+     "value": 0.5094246031746031
+    },
+    "django/django": {
+     "exact": "1849/3312",
+     "value": 0.5582729468599034
+    },
+    "fastapi/fastapi": {
+     "exact": "1/17",
+     "value": 0.058823529411764705
+    },
+    "home-assistant/core": {
+     "exact": "1138/2975",
+     "value": 0.38252100840336134
+    },
+    "kubernetes/kubernetes": {
+     "exact": "3571/6656",
+     "value": 0.5365084134615384
+    },
+    "microsoft/vscode": {
+     "exact": "377/792",
+     "value": 0.476010101010101
+    },
+    "numpy/numpy": {
+     "exact": "9029/14212",
+     "value": 0.6353081902617507
+    },
+    "pandas-dev/pandas": {
+     "exact": "1619/2070",
+     "value": 0.7821256038647343
+    },
+    "python/cpython": {
+     "exact": "15051/36992",
+     "value": 0.4068717560553633
+    },
+    "react/react": {
+     "exact": "6827/8624",
+     "value": 0.7916280148423006
+    },
+    "rust-lang/rust": {
+     "exact": "37011/62720",
+     "value": 0.5900988520408164
+    },
+    "scikit-learn/scikit-learn": {
+     "exact": "13303/34452",
+     "value": 0.38613142923487753
+    },
+    "vercel/next.js": {
+     "exact": "11989/23800",
+     "value": 0.5037394957983193
+    }
+   },
+   "too_few": {}
+  },
+  "C5 follow-up of 90 days": {
+   "summary": {
+    "projects": 12,
+    "above": 7,
+    "below": 5,
+    "equal": 0,
+    "mean": {
+     "exact": "26739928596005237/49489985647694592",
+     "value": 0.5403098878702316
+    },
+    "p": {
+     "exact": "645/2048",
+     "value": 0.31494140625
+    },
+    "interval90": [
+     0.4717486426784261,
+     0.6088711330620371
+    ]
+   },
+   "by_project": {
+    "ansible/ansible": {
+     "exact": "3443/6480",
+     "value": 0.5313271604938271
+    },
+    "django/django": {
+     "exact": "289/480",
+     "value": 0.6020833333333333
+    },
+    "home-assistant/core": {
+     "exact": "1053/2890",
+     "value": 0.3643598615916955
+    },
+    "kubernetes/kubernetes": {
+     "exact": "9881/19136",
+     "value": 0.5163566053511706
+    },
+    "microsoft/vscode": {
+     "exact": "1481/3080",
+     "value": 0.48084415584415585
+    },
+    "numpy/numpy": {
+     "exact": "5513/8526",
+     "value": 0.6466103682852451
+    },
+    "pandas-dev/pandas": {
+     "exact": "55/72",
+     "value": 0.7638888888888888
+    },
+    "python/cpython": {
+     "exact": "26687/65472",
+     "value": 0.4076093597262952
+    },
+    "react/react": {
+     "exact": "1961/2610",
+     "value": 0.7513409961685824
+    },
+    "rust-lang/rust": {
+     "exact": "34771/60480",
+     "value": 0.5749173280423281
+    },
+    "scikit-learn/scikit-learn": {
+     "exact": "4271/10640",
+     "value": 0.4014097744360902
+    },
+    "vercel/next.js": {
+     "exact": "167/377",
+     "value": 0.44297082228116713
+    }
+   },
+   "too_few": {
+    "fastapi/fastapi": {
+     "2021": 6,
+     "2022": 12,
+     "2026": 17
+    }
+   }
+  }
+ },
+ "M1_leave_one_out_means": {
+  "ansible/ansible": {
+   "exact": "778454899300913/1542464879155200",
+   "value": 0.5046824143751453
+  },
+  "django/django": {
+   "exact": "6945930822380057/13882183912396800",
+   "value": 0.5003485666385198
+  },
+  "fastapi/fastapi": {
+   "exact": "7554329522088857/13882183912396800",
+   "value": 0.5441744303173246
+  },
+  "home-assistant/core": {
+   "exact": "1435648058251909/2776436782479360",
+   "value": 0.5170829270493508
+  },
+  "kubernetes/kubernetes": {
+   "exact": "269234621852257/533930150476800",
+   "value": 0.5042506432945026
+  },
+  "microsoft/vscode": {
+   "exact": "642735232710187/1262016719308800",
+   "value": 0.5092921693321224
+  },
+  "numpy/numpy": {
+   "exact": "6885202825862297/13882183912396800",
+   "value": 0.49597403904970644
+  },
+  "pandas-dev/pandas": {
+   "exact": "6737055369994457/13882183912396800",
+   "value": 0.48530227034222345
+  },
+  "python/cpython": {
+   "exact": "420592362440221/816599053670400",
+   "value": 0.5150536980783506
+  },
+  "react/react": {
+   "exact": "6751571382865817/13882183912396800",
+   "value": 0.48634792806891564
+  },
+  "rust-lang/rust": {
+   "exact": "6938104141133387/13882183912396800",
+   "value": 0.4997847734128962
+  },
+  "scikit-learn/scikit-learn": {
+   "exact": "377370715868963/730641258547200",
+   "value": 0.5164924803443529
+  },
+  "vercel/next.js": {
+   "exact": "7062280543868057/13882183912396800",
+   "value": 0.5087297926921596
+  }
+ },
+ "control_2022_against_2021": {
+  "summary": {
+   "projects": 13,
+   "above": 7,
+   "below": 6,
+   "equal": 0,
+   "mean": {
+    "exact": "3455282448377/6575910868800",
+    "value": 0.5254454504197887
+   },
+   "p": {
+    "exact": "589/1024",
+    "value": 0.5751953125
+   },
+   "interval90": [
+    0.44537889696645594,
+    0.6055120038731215
+   ]
+  },
+  "by_project": {
+   "ansible/ansible": {
+    "exact": "76/243",
+    "value": 0.31275720164609055
+   },
+   "django/django": {
+    "exact": "47/75",
+    "value": 0.6266666666666667
+   },
+   "fastapi/fastapi": {
+    "exact": "79/168",
+    "value": 0.47023809523809523
+   },
+   "home-assistant/core": {
+    "exact": "361/595",
+    "value": 0.6067226890756302
+   },
+   "kubernetes/kubernetes": {
+    "exact": "519/832",
+    "value": 0.6237980769230769
+   },
+   "microsoft/vscode": {
+    "exact": "377/1296",
+    "value": 0.2908950617283951
+   },
+   "numpy/numpy": {
+    "exact": "523/1050",
+    "value": 0.4980952380952381
+   },
+   "pandas-dev/pandas": {
+    "exact": "19/24",
+    "value": 0.7916666666666666
+   },
+   "python/cpython": {
+    "exact": "349/544",
+    "value": 0.6415441176470589
+   },
+   "react/react": {
+    "exact": "497/696",
+    "value": 0.7140804597701149
+   },
+   "rust-lang/rust": {
+    "exact": "41/140",
+    "value": 0.29285714285714287
+   },
+   "scikit-learn/scikit-learn": {
+    "exact": "639/1190",
+    "value": 0.5369747899159664
+   },
+   "vercel/next.js": {
+    "exact": "357/841",
+    "value": 0.4244946492271106
+   }
+  }
+ },
+ "compared_with_2025_working_days": {
+  "summary": {
+   "projects": 12,
+   "above": 9,
+   "below": 3,
+   "equal": 0,
+   "mean": {
+    "exact": "58552578274753/101082487025520",
+    "value": 0.5792554180030256
+   },
+   "p": {
+    "exact": "119/1024",
+    "value": 0.1162109375
+   },
+   "interval90": [
+    0.49602300828611273,
+    0.6624878277199384
+   ]
+  },
+  "by_project": {
+   "ansible/ansible": {
+    "exact": "125/217",
+    "value": 0.576036866359447
+   },
+   "django/django": {
+    "exact": "37/112",
+    "value": 0.33035714285714285
+   },
+   "fastapi/fastapi": {
+    "exact": "70/221",
+    "value": 0.3167420814479638
+   },
+   "kubernetes/kubernetes": {
+    "exact": "111/208",
+    "value": 0.5336538461538461
+   },
+   "microsoft/vscode": {
+    "exact": "541/638",
+    "value": 0.8479623824451411
+   },
+   "numpy/numpy": {
+    "exact": "221/380",
+    "value": 0.5815789473684211
+   },
+   "pandas-dev/pandas": {
+    "exact": "185/253",
+    "value": 0.7312252964426877
+   },
+   "python/cpython": {
+    "exact": "751/1360",
+    "value": 0.5522058823529412
+   },
+   "react/react": {
+    "exact": "41/56",
+    "value": 0.7321428571428571
+   },
+   "rust-lang/rust": {
+    "exact": "177/266",
+    "value": 0.6654135338345865
+   },
+   "scikit-learn/scikit-learn": {
+    "exact": "91/207",
+    "value": 0.4396135265700483
+   },
+   "vercel/next.js": {
+    "exact": "505/784",
+    "value": 0.6441326530612245
+   }
+  },
+  "too_few": {
+   "home-assistant/core": {
+    "2025": 4,
+    "2026": 35
+   }
+  }
+ },
+ "M1_first_30_days_only": {
+  "summary": {
+   "projects": 12,
+   "above": 6,
+   "below": 6,
+   "equal": 0,
+   "mean": {
+    "exact": "224348328272053/422500420742400",
+    "value": 0.5310014316147603
+   },
+   "p": {
+    "exact": "897/2048",
+    "value": 0.43798828125
+   },
+   "interval90": [
+    0.46160085722811517,
+    0.6004020060014055
+   ]
+  },
+  "by_project": {
+   "ansible/ansible": {
+    "exact": "821/1566",
+    "value": 0.5242656449553001
+   },
+   "django/django": {
+    "exact": "281/456",
+    "value": 0.6162280701754386
+   },
+   "home-assistant/core": {
+    "exact": "1907/5445",
+    "value": 0.3502295684113866
+   },
+   "kubernetes/kubernetes": {
+    "exact": "10841/25056",
+    "value": 0.43267081736909324
+   },
+   "microsoft/vscode": {
+    "exact": "1481/3080",
+    "value": 0.48084415584415585
+   },
+   "numpy/numpy": {
+    "exact": "717/1120",
+    "value": 0.6401785714285714
+   },
+   "pandas-dev/pandas": {
+    "exact": "9787/12852",
+    "value": 0.7615157173980703
+   },
+   "python/cpython": {
+    "exact": "25489/59334",
+    "value": 0.42958506084201303
+   },
+   "react/react": {
+    "exact": "1787/2436",
+    "value": 0.7335796387520526
+   },
+   "rust-lang/rust": {
+    "exact": "29297/52800",
+    "value": 0.5548674242424242
+   },
+   "scikit-learn/scikit-learn": {
+    "exact": "1829/4896",
+    "value": 0.3735702614379085
+   },
+   "vercel/next.js": {
+    "exact": "1283/2704",
+    "value": 0.4744822485207101
+   }
+  },
+  "too_few": {
+   "fastapi/fastapi": {
+    "2021": 3,
+    "2022": 4,
+    "2026": 17
+   }
+  }
+ },
+ "shares": {
+  "M2": {
+   "label": "UNCLEAR",
+   "label_before_guards": "NOT UP",
+   "summary": {
+    "projects": 13,
+    "above": 11,
+    "below": 2,
+    "equal": 0,
+    "mean": {
+     "exact": "80541392011/3247223419440",
+     "value": 0.024803156915174554
+    },
+    "p": {
+     "exact": "2577/4096",
+     "value": 0.629150390625
+    },
+    "interval90": [
+     -0.04902078213775955,
+     0.09862709596810866
+    ]
+   },
+   "by_project": {
+    "ansible/ansible": {
+     "exact": "3/40",
+     "value": 0.075
+    },
+    "django/django": {
+     "exact": "61/2960",
+     "value": 0.02060810810810811
+    },
+    "fastapi/fastapi": {
+     "exact": "-947/2204",
+     "value": -0.4296733212341198
+    },
+    "home-assistant/core": {
+     "exact": "-227/20720",
+     "value": -0.010955598455598455
+    },
+    "kubernetes/kubernetes": {
+     "exact": "25/234",
+     "value": 0.10683760683760683
+    },
+    "microsoft/vscode": {
+     "exact": "5123/25080",
+     "value": 0.20426634768740032
+    },
+    "numpy/numpy": {
+     "exact": "15/152",
+     "value": 0.09868421052631579
+    },
+    "pandas-dev/pandas": {
+     "exact": "1/3120",
+     "value": 0.0003205128205128205
+    },
+    "python/cpython": {
+     "exact": "155/11856",
+     "value": 0.013073549257759784
+    },
+    "react/react": {
+     "exact": "223/1989",
+     "value": 0.11211664152840624
+    },
+    "rust-lang/rust": {
+     "exact": "431/115440",
+     "value": 0.0037335412335412336
+    },
+    "scikit-learn/scikit-learn": {
+     "exact": "61/1482",
+     "value": 0.04116059379217274
+    },
+    "vercel/next.js": {
+     "exact": "1227/14060",
+     "value": 0.08726884779516358
+    }
+   },
+   "too_few": {},
+   "with_bots_and_drafts": {
+    "label": "UNCLEAR",
+    "label_before_guards": "NOT UP",
+    "summary": {
+     "projects": 13,
+     "above": 9,
+     "below": 3,
+     "equal": 1,
+     "mean": {
+      "exact": "21/1040",
+      "value": 0.020192307692307693
+     },
+     "p": {
+      "exact": "369/512",
+      "value": 0.720703125
+     },
+     "interval90": [
+      -0.049363116296673795,
+      0.08974773168128918
+     ]
+    },
+    "by_project": {
+     "ansible/ansible": {
+      "exact": "3/40",
+      "value": 0.075
+     },
+     "django/django": {
+      "exact": "1/16",
+      "value": 0.0625
+     },
+     "fastapi/fastapi": {
+      "exact": "-33/80",
+      "value": -0.4125
+     },
+     "home-assistant/core": {
+      "exact": "-1/80",
+      "value": -0.0125
+     },
+     "kubernetes/kubernetes": {
+      "exact": "9/80",
+      "value": 0.1125
+     },
+     "microsoft/vscode": {
+      "exact": "3/20",
+      "value": 0.15
+     },
+     "numpy/numpy": {
+      "exact": "1/10",
+      "value": 0.1
+     },
+     "pandas-dev/pandas": {
+      "exact": "0",
+      "value": 0.0
+     },
+     "python/cpython": {
+      "exact": "1/80",
+      "value": 0.0125
+     },
+     "react/react": {
+      "exact": "3/80",
+      "value": 0.0375
+     },
+     "rust-lang/rust": {
+      "exact": "-1/80",
+      "value": -0.0125
+     },
+     "scikit-learn/scikit-learn": {
+      "exact": "1/40",
+      "value": 0.025
+     },
+     "vercel/next.js": {
+      "exact": "1/8",
+      "value": 0.125
+     }
+    },
+    "too_few": {}
+   }
+  },
+  "M2b": {
+   "label": "UNCLEAR",
+   "label_before_guards": "UNCLEAR",
+   "summary": {
+    "projects": 13,
+    "above": 11,
+    "below": 2,
+    "equal": 0,
+    "mean": {
+     "exact": "2588111520993/79154540104640",
+     "value": 0.03269694344217769
+    },
+    "p": {
+     "exact": "2777/4096",
+     "value": 0.677978515625
+    },
+    "interval90": [
+     -0.0706279131085776,
+     0.13602179999293298
+    ]
+   },
+   "by_project": {
+    "ansible/ansible": {
+     "exact": "533/7104",
+     "value": 0.07502815315315316
+    },
+    "django/django": {
+     "exact": "94/1581",
+     "value": 0.05945604048070841
+    },
+    "fastapi/fastapi": {
+     "exact": "-108/175",
+     "value": -0.6171428571428571
+    },
+    "home-assistant/core": {
+     "exact": "-11/840",
+     "value": -0.013095238095238096
+    },
+    "kubernetes/kubernetes": {
+     "exact": "34/279",
+     "value": 0.12186379928315412
+    },
+    "microsoft/vscode": {
+     "exact": "251/1110",
+     "value": 0.22612612612612612
+    },
+    "numpy/numpy": {
+     "exact": "99/775",
+     "value": 0.12774193548387097
+    },
+    "pandas-dev/pandas": {
+     "exact": "13/888",
+     "value": 0.01463963963963964
+    },
+    "python/cpython": {
+     "exact": "169/24605",
+     "value": 0.0068685226579963425
+    },
+    "react/react": {
+     "exact": "2293/10626",
+     "value": 0.2157914549218897
+    },
+    "rust-lang/rust": {
+     "exact": "1043/72732",
+     "value": 0.014340317879337844
+    },
+    "scikit-learn/scikit-learn": {
+     "exact": "173/1656",
+     "value": 0.10446859903381643
+    },
+    "vercel/next.js": {
+     "exact": "1747/19635",
+     "value": 0.0889737713267125
+    }
+   },
+   "too_few": {},
+   "with_bots_and_drafts": {
+    "label": "UNCLEAR",
+    "label_before_guards": "UNCLEAR",
+    "summary": {
+     "projects": 13,
+     "above": 11,
+     "below": 2,
+     "equal": 0,
+     "mean": {
+      "exact": "1572395636796437/46305405961214400",
+      "value": 0.033957064065337904
+     },
+     "p": {
+      "exact": "2665/4096",
+      "value": 0.650634765625
+     },
+     "interval90": [
+      -0.06421620925927993,
+      0.13213033738995572
+     ]
+    },
+    "by_project": {
+     "ansible/ansible": {
+      "exact": "533/7104",
+      "value": 0.07502815315315316
+     },
+     "django/django": {
+      "exact": "1693/13702",
+      "value": 0.12355860458327252
+     },
+     "fastapi/fastapi": {
+      "exact": "-13/22",
+      "value": -0.5909090909090909
+     },
+     "home-assistant/core": {
+      "exact": "-35/2664",
+      "value": -0.013138138138138139
+     },
+     "kubernetes/kubernetes": {
+      "exact": "5537/39072",
+      "value": 0.14171273546273547
+     },
+     "microsoft/vscode": {
+      "exact": "4349/23902",
+      "value": 0.18195130114634758
+     },
+     "numpy/numpy": {
+      "exact": "133/1056",
+      "value": 0.1259469696969697
+     },
+     "pandas-dev/pandas": {
+      "exact": "937/70300",
+      "value": 0.013328591749644382
+     },
+     "python/cpython": {
+      "exact": "107/12654",
+      "value": 0.00845582424529793
+     },
+     "react/react": {
+      "exact": "1313/8602",
+      "value": 0.15263892118112066
+     },
+     "rust-lang/rust": {
+      "exact": "3/37468",
+      "value": 8.006832497064162e-05
+     },
+     "scikit-learn/scikit-learn": {
+      "exact": "1399/15318",
+      "value": 0.09133046089567828
+     },
+     "vercel/next.js": {
+      "exact": "911/6930",
+      "value": 0.13145743145743147
+     }
+    },
+    "too_few": {}
+   }
+  },
+  "M3": {
+   "label": "NOT UP",
+   "label_before_guards": "NOT UP",
+   "summary": {
+    "projects": 13,
+    "above": 9,
+    "below": 3,
+    "equal": 1,
+    "mean": {
+     "exact": "47780684947/927778119840",
+     "value": 0.051500120476262165
+    },
+    "p": {
+     "exact": "113/2048",
+     "value": 0.05517578125
+    },
+    "interval90": [
+     0.00841575127661432,
+     0.09458448967591002
+    ]
+   },
+   "by_project": {
+    "ansible/ansible": {
+     "exact": "0",
+     "value": 0.0
+    },
+    "django/django": {
+     "exact": "399/2960",
+     "value": 0.1347972972972973
+    },
+    "fastapi/fastapi": {
+     "exact": "10391/72732",
+     "value": 0.14286696364736293
+    },
+    "home-assistant/core": {
+     "exact": "-151/2960",
+     "value": -0.05101351351351351
+    },
+    "kubernetes/kubernetes": {
+     "exact": "11/468",
+     "value": 0.023504273504273504
+    },
+    "microsoft/vscode": {
+     "exact": "499/50160",
+     "value": 0.009948165869218501
+    },
+    "numpy/numpy": {
+     "exact": "83/3040",
+     "value": 0.02730263157894737
+    },
+    "pandas-dev/pandas": {
+     "exact": "523/3120",
+     "value": 0.16762820512820512
+    },
+    "python/cpython": {
+     "exact": "-49/760",
+     "value": -0.06447368421052632
+    },
+    "react/react": {
+     "exact": "77/2652",
+     "value": 0.029034690799396683
+    },
+    "rust-lang/rust": {
+     "exact": "2199/19240",
+     "value": 0.11429313929313929
+    },
+    "scikit-learn/scikit-learn": {
+     "exact": "275/1482",
+     "value": 0.18556005398110662
+    },
+    "vercel/next.js": {
+     "exact": "-2809/56240",
+     "value": -0.04994665718349929
+    }
+   },
+   "too_few": {},
+   "with_bots_and_drafts": {
+    "label": "UP",
+    "label_before_guards": "UP",
+    "summary": {
+     "projects": 13,
+     "above": 9,
+     "below": 3,
+     "equal": 1,
+     "mean": {
+      "exact": "191/3120",
+      "value": 0.061217948717948716
+     },
+     "p": {
+      "exact": "31/1024",
+      "value": 0.0302734375
+     },
+     "interval90": [
+      0.018727403715901425,
+      0.10370849371999602
+     ]
+    },
+    "by_project": {
+     "ansible/ansible": {
+      "exact": "0",
+      "value": 0.0
+     },
+     "django/django": {
+      "exact": "11/80",
+      "value": 0.1375
+     },
+     "fastapi/fastapi": {
+      "exact": "29/240",
+      "value": 0.12083333333333333
+     },
+     "home-assistant/core": {
+      "exact": "-3/80",
+      "value": -0.0375
+     },
+     "kubernetes/kubernetes": {
+      "exact": "3/80",
+      "value": 0.0375
+     },
+     "microsoft/vscode": {
+      "exact": "1/20",
+      "value": 0.05
+     },
+     "numpy/numpy": {
+      "exact": "1/40",
+      "value": 0.025
+     },
+     "pandas-dev/pandas": {
+      "exact": "13/80",
+      "value": 0.1625
+     },
+     "python/cpython": {
+      "exact": "-1/20",
+      "value": -0.05
+     },
+     "react/react": {
+      "exact": "9/80",
+      "value": 0.1125
+     },
+     "rust-lang/rust": {
+      "exact": "1/8",
+      "value": 0.125
+     },
+     "scikit-learn/scikit-learn": {
+      "exact": "3/16",
+      "value": 0.1875
+     },
+     "vercel/next.js": {
+      "exact": "-3/40",
+      "value": -0.075
+     }
+    },
+    "too_few": {}
+   }
+  },
+  "M4": {
+   "label": "NOT UP",
+   "label_before_guards": "NOT UP",
+   "summary": {
+    "projects": 13,
+    "above": 7,
+    "below": 5,
+    "equal": 1,
+    "mean": {
+     "exact": "17916919/940951440",
+     "value": 0.019041279112129314
+    },
+    "p": {
+     "exact": "243/2048",
+     "value": 0.11865234375
+    },
+    "interval90": [
+     -0.002010113139856839,
+     0.04009267136411547
+    ]
+   },
+   "by_project": {
+    "ansible/ansible": {
+     "exact": "-1/80",
+     "value": -0.0125
+    },
+    "django/django": {
+     "exact": "123/2960",
+     "value": 0.04155405405405405
+    },
+    "fastapi/fastapi": {
+     "exact": "-13/1254",
+     "value": -0.01036682615629984
+    },
+    "home-assistant/core": {
+     "exact": "-1/80",
+     "value": -0.0125
+    },
+    "kubernetes/kubernetes": {
+     "exact": "-1/39",
+     "value": -0.02564102564102564
+    },
+    "microsoft/vscode": {
+     "exact": "1/33",
+     "value": 0.030303030303030304
+    },
+    "numpy/numpy": {
+     "exact": "15/304",
+     "value": 0.049342105263157895
+    },
+    "pandas-dev/pandas": {
+     "exact": "2/39",
+     "value": 0.05128205128205128
+    },
+    "python/cpython": {
+     "exact": "-1/80",
+     "value": -0.0125
+    },
+    "react/react": {
+     "exact": "7/468",
+     "value": 0.014957264957264958
+    },
+    "rust-lang/rust": {
+     "exact": "0",
+     "value": 0.0
+    },
+    "scikit-learn/scikit-learn": {
+     "exact": "5/38",
+     "value": 0.13157894736842105
+    },
+    "vercel/next.js": {
+     "exact": "3/1480",
+     "value": 0.002027027027027027
+    }
+   },
+   "too_few": {},
+   "with_bots_and_drafts": {
+    "label": "NOT UP",
+    "label_before_guards": "NOT UP",
+    "summary": {
+     "projects": 13,
+     "above": 8,
+     "below": 3,
+     "equal": 2,
+     "mean": {
+      "exact": "5/208",
+      "value": 0.02403846153846154
+     },
+     "p": {
+      "exact": "17/256",
+      "value": 0.06640625
+     },
+     "interval90": [
+      0.0015557392521073944,
+      0.04652118382481568
+     ]
+    },
+    "by_project": {
+     "ansible/ansible": {
+      "exact": "-1/80",
+      "value": -0.0125
+     },
+     "django/django": {
+      "exact": "3/80",
+      "value": 0.0375
+     },
+     "fastapi/fastapi": {
+      "exact": "-3/80",
+      "value": -0.0375
+     },
+     "home-assistant/core": {
+      "exact": "3/80",
+      "value": 0.0375
+     },
+     "kubernetes/kubernetes": {
+      "exact": "0",
+      "value": 0.0
+     },
+     "microsoft/vscode": {
+      "exact": "1/40",
+      "value": 0.025
+     },
+     "numpy/numpy": {
+      "exact": "3/80",
+      "value": 0.0375
+     },
+     "pandas-dev/pandas": {
+      "exact": "1/20",
+      "value": 0.05
+     },
+     "python/cpython": {
+      "exact": "-1/80",
+      "value": -0.0125
+     },
+     "react/react": {
+      "exact": "1/80",
+      "value": 0.0125
+     },
+     "rust-lang/rust": {
+      "exact": "0",
+      "value": 0.0
+     },
+     "scikit-learn/scikit-learn": {
+      "exact": "3/20",
+      "value": 0.15
+     },
+     "vercel/next.js": {
+      "exact": "1/40",
+      "value": 0.025
+     }
+    },
+    "too_few": {}
+   }
+  },
+  "M4b": {
+   "label": "UP",
+   "label_before_guards": "UP",
+   "summary": {
+    "projects": 13,
+    "above": 9,
+    "below": 3,
+    "equal": 1,
+    "mean": {
+     "exact": "28294869154213/505149883213248",
+     "value": 0.05601281935220873
+    },
+    "p": {
+     "exact": "17/512",
+     "value": 0.033203125
+    },
+    "interval90": [
+     0.013253416089383845,
+     0.09877222261503363
+    ]
+   },
+   "by_project": {
+    "ansible/ansible": {
+     "exact": "-3/70",
+     "value": -0.04285714285714286
+    },
+    "django/django": {
+     "exact": "20/429",
+     "value": 0.046620046620046623
+    },
+    "fastapi/fastapi": {
+     "exact": "675/7084",
+     "value": 0.09528514963297571
+    },
+    "home-assistant/core": {
+     "exact": "-1/74",
+     "value": -0.013513513513513514
+    },
+    "kubernetes/kubernetes": {
+     "exact": "-1/33",
+     "value": -0.030303030303030304
+    },
+    "microsoft/vscode": {
+     "exact": "1/31",
+     "value": 0.03225806451612903
+    },
+    "numpy/numpy": {
+     "exact": "77/1728",
+     "value": 0.04456018518518518
+    },
+    "pandas-dev/pandas": {
+     "exact": "242/1209",
+     "value": 0.2001654259718776
+    },
+    "python/cpython": {
+     "exact": "37/2964",
+     "value": 0.012483130904183536
+    },
+    "react/react": {
+     "exact": "5957/29580",
+     "value": 0.20138607167004732
+    },
+    "rust-lang/rust": {
+     "exact": "0",
+     "value": 0.0
+    },
+    "scikit-learn/scikit-learn": {
+     "exact": "199/1102",
+     "value": 0.18058076225045372
+    },
+    "vercel/next.js": {
+     "exact": "1/666",
+     "value": 0.0015015015015015015
+    }
+   },
+   "too_few": {},
+   "with_bots_and_drafts": {
+    "label": "UP",
+    "label_before_guards": "UP",
+    "summary": {
+     "projects": 13,
+     "above": 11,
+     "below": 1,
+     "equal": 1,
+     "mean": {
+      "exact": "7881693416479/118731810156960",
+      "value": 0.06638232337281501
+     },
+     "p": {
+      "exact": "5/1024",
+      "value": 0.0048828125
+     },
+     "interval90": [
+      0.02607029274721455,
+      0.10669435399841547
+     ]
+    },
+    "by_project": {
+     "ansible/ansible": {
+      "exact": "-3/70",
+      "value": -0.04285714285714286
+     },
+     "django/django": {
+      "exact": "19/462",
+      "value": 0.04112554112554113
+     },
+     "fastapi/fastapi": {
+      "exact": "901/24679",
+      "value": 0.03650877264070668
+     },
+     "home-assistant/core": {
+      "exact": "1837/36556",
+      "value": 0.0502516686727213
+     },
+     "kubernetes/kubernetes": {
+      "exact": "0",
+      "value": 0.0
+     },
+     "microsoft/vscode": {
+      "exact": "5/117",
+      "value": 0.042735042735042736
+     },
+     "numpy/numpy": {
+      "exact": "37/1224",
+      "value": 0.03022875816993464
+     },
+     "pandas-dev/pandas": {
+      "exact": "31/160",
+      "value": 0.19375
+     },
+     "python/cpython": {
+      "exact": "37/2964",
+      "value": 0.012483130904183536
+     },
+     "react/react": {
+      "exact": "1459/7140",
+      "value": 0.20434173669467787
+     },
+     "rust-lang/rust": {
+      "exact": "2/31",
+      "value": 0.06451612903225806
+     },
+     "scikit-learn/scikit-learn": {
+      "exact": "59/285",
+      "value": 0.20701754385964913
+     },
+     "vercel/next.js": {
+      "exact": "11/481",
+      "value": 0.02286902286902287
+     }
+    },
+    "too_few": {}
+   }
+  },
+  "undecided_30_days_already_known": {
+   "label": "UNCLEAR",
+   "label_before_guards": "UNCLEAR",
+   "summary": {
+    "projects": 13,
+    "above": 10,
+    "below": 3,
+    "equal": 0,
+    "mean": {
+     "exact": "1429718567/35105118048",
+     "value": 0.04072678419839279
+    },
+    "p": {
+     "exact": "2299/4096",
+     "value": 0.561279296875
+    },
+    "interval90": [
+     -0.06204365479510596,
+     0.14349722319189154
+    ]
+   },
+   "by_project": {
+    "ansible/ansible": {
+     "exact": "3/40",
+     "value": 0.075
+    },
+    "django/django": {
+     "exact": "153/2960",
+     "value": 0.05168918918918919
+    },
+    "fastapi/fastapi": {
+     "exact": "-43423/72732",
+     "value": -0.597027443216191
+    },
+    "home-assistant/core": {
+     "exact": "-87/10360",
+     "value": -0.008397683397683398
+    },
+    "kubernetes/kubernetes": {
+     "exact": "73/468",
+     "value": 0.15598290598290598
+    },
+    "microsoft/vscode": {
+     "exact": "1961/8360",
+     "value": 0.23456937799043062
+    },
+    "numpy/numpy": {
+     "exact": "101/608",
+     "value": 0.16611842105263158
+    },
+    "pandas-dev/pandas": {
+     "exact": "241/3120",
+     "value": 0.07724358974358975
+    },
+    "python/cpython": {
+     "exact": "-2267/59280",
+     "value": -0.03824224021592443
+    },
+    "react/react": {
+     "exact": "308/1989",
+     "value": 0.15485168426344897
+    },
+    "rust-lang/rust": {
+     "exact": "757/23088",
+     "value": 0.03278759528759529
+    },
+    "scikit-learn/scikit-learn": {
+     "exact": "46/247",
+     "value": 0.1862348178137652
+    },
+    "vercel/next.js": {
+     "exact": "2173/56240",
+     "value": 0.03863798008534851
+    }
+   },
+   "too_few": {},
+   "with_bots_and_drafts": {
+    "label": "UNCLEAR",
+    "label_before_guards": "UNCLEAR",
+    "summary": {
+     "projects": 13,
+     "above": 11,
+     "below": 2,
+     "equal": 0,
+     "mean": {
+      "exact": "29/780",
+      "value": 0.03717948717948718
+     },
+     "p": {
+      "exact": "165/256",
+      "value": 0.64453125
+     },
+     "interval90": [
+      -0.06710810653277038,
+      0.14146708089174473
+     ]
+    },
+    "by_project": {
+     "ansible/ansible": {
+      "exact": "3/40",
+      "value": 0.075
+     },
+     "django/django": {
+      "exact": "7/80",
+      "value": 0.0875
+     },
+     "fastapi/fastapi": {
+      "exact": "-151/240",
+      "value": -0.6291666666666667
+     },
+     "home-assistant/core": {
+      "exact": "3/80",
+      "value": 0.0375
+     },
+     "kubernetes/kubernetes": {
+      "exact": "7/40",
+      "value": 0.175
+     },
+     "microsoft/vscode": {
+      "exact": "7/40",
+      "value": 0.175
+     },
+     "numpy/numpy": {
+      "exact": "3/20",
+      "value": 0.15
+     },
+     "pandas-dev/pandas": {
+      "exact": "3/40",
+      "value": 0.075
+     },
+     "python/cpython": {
+      "exact": "-3/80",
+      "value": -0.0375
+     },
+     "react/react": {
+      "exact": "3/40",
+      "value": 0.075
+     },
+     "rust-lang/rust": {
+      "exact": "1/80",
+      "value": 0.0125
+     },
+     "scikit-learn/scikit-learn": {
+      "exact": "3/16",
+      "value": 0.1875
+     },
+     "vercel/next.js": {
+      "exact": "1/10",
+      "value": 0.1
+     }
+    },
+    "too_few": {}
+   }
+  }
+ },
+ "link_to_growth": {
+  "correlations": {
+   "yearly growth": -0.3901098901098901,
+   "June growth": -0.554945054945055,
+   "yearly growth, M1 from C2": -0.2967032967032967,
+   "yearly growth, M1 from C3": -0.36813186813186816
+  },
+  "bar": 0.56,
+  "yearly_growth": {
+   "ansible/ansible": {
+    "exact": "97528/143745",
+    "value": 0.6784792514522244
+   },
+   "django/django": {
+    "exact": "20659/12850",
+    "value": 1.607704280155642
+   },
+   "fastapi/fastapi": {
+    "exact": "125268/39095",
+    "value": 3.2041949098350173
+   },
+   "home-assistant/core": {
+    "exact": "280612/116705",
+    "value": 2.4044556788483784
+   },
+   "kubernetes/kubernetes": {
+    "exact": "73/60",
+    "value": 1.2166666666666666
+   },
+   "microsoft/vscode": {
+    "exact": "1021343/166775",
+    "value": 6.12407734972268
+   },
+   "numpy/numpy": {
+    "exact": "26791/14375",
+    "value": 1.8637217391304348
+   },
+   "pandas-dev/pandas": {
+    "exact": "367847/264740",
+    "value": 1.3894651356047443
+   },
+   "python/cpython": {
+    "exact": "207539/99561",
+    "value": 2.0845411355852193
+   },
+   "react/react": {
+    "exact": "171477/90860",
+    "value": 1.8872661237068016
+   },
+   "rust-lang/rust": {
+    "exact": "930093/566195",
+    "value": 1.6427079009881755
+   },
+   "scikit-learn/scikit-learn": {
+    "exact": "31025/26474",
+    "value": 1.1719045100853667
+   },
+   "vercel/next.js": {
+    "exact": "717809/227010",
+    "value": 3.162014889211929
+   }
+  },
+  "june_growth": {
+   "ansible/ansible": {
+    "exact": "232/345",
+    "value": 0.672463768115942
+   },
+   "django/django": {
+    "exact": "336/163",
+    "value": 2.061349693251534
+   },
+   "fastapi/fastapi": {
+    "exact": "322/71",
+    "value": 4.535211267605634
+   },
+   "home-assistant/core": {
+    "exact": "3422/1423",
+    "value": 2.404778636683064
+   },
+   "kubernetes/kubernetes": {
+    "exact": "559/519",
+    "value": 1.0770712909441233
+   },
+   "microsoft/vscode": {
+    "exact": "1971/568",
+    "value": 3.4700704225352115
+   },
+   "numpy/numpy": {
+    "exact": "221/149",
+    "value": 1.483221476510067
+   },
+   "pandas-dev/pandas": {
+    "exact": "560/663",
+    "value": 0.8446455505279035
+   },
+   "python/cpython": {
+    "exact": "1577/616",
+    "value": 2.560064935064935
+   },
+   "react/react": {
+    "exact": "364/193",
+    "value": 1.8860103626943006
+   },
+   "rust-lang/rust": {
+    "exact": "2124/1333",
+    "value": 1.593398349587397
+   },
+   "scikit-learn/scikit-learn": {
+    "exact": "416/387",
+    "value": 1.074935400516796
+   },
+   "vercel/next.js": {
+    "exact": "682/299",
+    "value": 2.280936454849498
+   }
+  },
+  "bar_met": false
+ },
+ "projects": {
+  "ansible/ansible": {
+   "2021": {
+    "items": 40,
+    "left_out_bot_or_missing_author": 0,
+    "left_out_draft": 0,
+    "kept": 40,
+    "kept_opened_on_working_days": 39,
+    "merged_within_168_days": 27,
+    "median_days_from_opening_to_merging": 1.8877546296296297,
+    "split_after_days": {
+     "7": {
+      "merged": 23,
+      "closed_unmerged": 5,
+      "undecided": 12
+     },
+     "30": {
+      "merged": 27,
+      "closed_unmerged": 7,
+      "undecided": 6
+     },
+     "90": {
+      "merged": 27,
+      "closed_unmerged": 8,
+      "undecided": 5
+     },
+     "168": {
+      "merged": 27,
+      "closed_unmerged": 8,
+      "undecided": 5
+     }
+    }
+   },
+   "2022": {
+    "items": 40,
+    "left_out_bot_or_missing_author": 0,
+    "left_out_draft": 0,
+    "kept": 40,
+    "kept_opened_on_working_days": 39,
+    "merged_within_168_days": 36,
+    "median_days_from_opening_to_merging": 0.46736689814814814,
+    "split_after_days": {
+     "7": {
+      "merged": 35,
+      "closed_unmerged": 3,
+      "undecided": 2
+     },
+     "30": {
+      "merged": 35,
+      "closed_unmerged": 3,
+      "undecided": 2
+     },
+     "90": {
+      "merged": 36,
+      "closed_unmerged": 3,
+      "undecided": 1
+     },
+     "168": {
+      "merged": 36,
+      "closed_unmerged": 3,
+      "undecided": 1
+     }
+    }
+   },
+   "2024": {
+    "items": 40,
+    "left_out_bot_or_missing_author": 0,
+    "left_out_draft": 3,
+    "kept": 37,
+    "kept_opened_on_working_days": 34,
+    "merged_within_168_days": 29,
+    "median_days_from_opening_to_merging": 1.6265509259259259,
+    "split_after_days": {
+     "7": {
+      "merged": 21,
+      "closed_unmerged": 6,
+      "undecided": 10
+     },
+     "30": {
+      "merged": 25,
+      "closed_unmerged": 6,
+      "undecided": 6
+     },
+     "90": {
+      "merged": 29,
+      "closed_unmerged": 7,
+      "undecided": 1
+     },
+     "168": {
+      "merged": 29,
+      "closed_unmerged": 7,
+      "undecided": 1
+     }
+    }
+   },
+   "2025": {
+    "items": 40,
+    "left_out_bot_or_missing_author": 0,
+    "left_out_draft": 4,
+    "kept": 36,
+    "kept_opened_on_working_days": 36,
+    "merged_within_168_days": 31,
+    "median_days_from_opening_to_merging": 0.31528935185185186,
+    "split_after_days": {
+     "7": {
+      "merged": 23,
+      "closed_unmerged": 3,
+      "undecided": 10
+     },
+     "30": {
+      "merged": 26,
+      "closed_unmerged": 3,
+      "undecided": 7
+     },
+     "90": {
+      "merged": 29,
+      "closed_unmerged": 3,
+      "undecided": 4
+     },
+     "168": {
+      "merged": 31,
+      "closed_unmerged": 3,
+      "undecided": 2
+     }
+    }
+   },
+   "2026": {
+    "items": 40,
+    "left_out_bot_or_missing_author": 0,
+    "left_out_draft": 0,
+    "kept": 40,
+    "kept_opened_on_working_days": 38,
+    "merged_within_168_days": 30,
+    "median_days_from_opening_to_merging": 0.8736226851851852,
+    "split_after_days": {
+     "7": {
+      "merged": 26,
+      "closed_unmerged": 4,
+      "undecided": 10
+     },
+     "30": {
+      "merged": 29,
+      "closed_unmerged": 4,
+      "undecided": 7
+     },
+     "90": {
+      "merged": 30,
+      "closed_unmerged": 4,
+      "undecided": 6
+     },
+     "168": {
+      "merged": 30,
+      "closed_unmerged": 7,
+      "undecided": 3
+     }
+    }
+   }
+  },
+  "django/django": {
+   "2021": {
+    "items": 40,
+    "left_out_bot_or_missing_author": 0,
+    "left_out_draft": 0,
+    "kept": 40,
+    "kept_opened_on_working_days": 30,
+    "merged_within_168_days": 30,
+    "median_days_from_opening_to_merging": 0.425775462962963,
+    "split_after_days": {
+     "7": {
+      "merged": 27,
+      "closed_unmerged": 6,
+      "undecided": 7
+     },
+     "30": {
+      "merged": 28,
+      "closed_unmerged": 6,
+      "undecided": 6
+     },
+     "90": {
+      "merged": 30,
+      "closed_unmerged": 6,
+      "undecided": 4
+     },
+     "168": {
+      "merged": 30,
+      "closed_unmerged": 6,
+      "undecided": 4
+     }
+    }
+   },
+   "2022": {
+    "items": 40,
+    "left_out_bot_or_missing_author": 0,
+    "left_out_draft": 0,
+    "kept": 40,
+    "kept_opened_on_working_days": 36,
+    "merged_within_168_days": 30,
+    "median_days_from_opening_to_merging": 0.8494328703703704,
+    "split_after_days": {
+     "7": {
+      "merged": 24,
+      "closed_unmerged": 7,
+      "undecided": 9
+     },
+     "30": {
+      "merged": 27,
+      "closed_unmerged": 8,
+      "undecided": 5
+     },
+     "90": {
+      "merged": 28,
+      "closed_unmerged": 9,
+      "undecided": 3
+     },
+     "168": {
+      "merged": 30,
+      "closed_unmerged": 9,
+      "undecided": 1
+     }
+    }
+   },
+   "2024": {
+    "items": 40,
+    "left_out_bot_or_missing_author": 0,
+    "left_out_draft": 0,
+    "kept": 40,
+    "kept_opened_on_working_days": 11,
+    "merged_within_168_days": 19,
+    "median_days_from_opening_to_merging": 10.042210648148147,
+    "split_after_days": {
+     "7": {
+      "merged": 6,
+      "closed_unmerged": 7,
+      "undecided": 27
+     },
+     "30": {
+      "merged": 12,
+      "closed_unmerged": 7,
+      "undecided": 21
+     },
+     "90": {
+      "merged": 15,
+      "closed_unmerged": 8,
+      "undecided": 17
+     },
+     "168": {
+      "merged": 19,
+      "closed_unmerged": 8,
+      "undecided": 13
+     }
+    }
+   },
+   "2025": {
+    "items": 40,
+    "left_out_bot_or_missing_author": 0,
+    "left_out_draft": 2,
+    "kept": 38,
+    "kept_opened_on_working_days": 30,
+    "merged_within_168_days": 26,
+    "median_days_from_opening_to_merging": 4.29353587962963,
+    "split_after_days": {
+     "7": {
+      "merged": 19,
+      "closed_unmerged": 6,
+      "undecided": 13
+     },
+     "30": {
+      "merged": 23,
+      "closed_unmerged": 6,
+      "undecided": 9
+     },
+     "90": {
+      "merged": 25,
+      "closed_unmerged": 7,
+      "undecided": 6
+     },
+     "168": {
+      "merged": 26,
+      "closed_unmerged": 8,
+      "undecided": 4
+     }
+    }
+   },
+   "2026": {
+    "items": 40,
+    "left_out_bot_or_missing_author": 0,
+    "left_out_draft": 3,
+    "kept": 37,
+    "kept_opened_on_working_days": 30,
+    "merged_within_168_days": 20,
+    "median_days_from_opening_to_merging": 1.2228472222222222,
+    "split_after_days": {
+     "7": {
+      "merged": 17,
+      "closed_unmerged": 11,
+      "undecided": 9
+     },
+     "30": {
+      "merged": 19,
+      "closed_unmerged": 11,
+      "undecided": 7
+     },
+     "90": {
+      "merged": 20,
+      "closed_unmerged": 13,
+      "undecided": 4
+     },
+     "168": {
+      "merged": 20,
+      "closed_unmerged": 13,
+      "undecided": 4
+     }
+    }
+   }
+  },
+  "fastapi/fastapi": {
+   "2021": {
+    "items": 30,
+    "left_out_bot_or_missing_author": 1,
+    "left_out_draft": 0,
+    "kept": 29,
+    "kept_opened_on_working_days": 25,
+    "merged_within_168_days": 12,
+    "median_days_from_opening_to_merging": 81.8024074074074,
+    "split_after_days": {
+     "7": {
+      "merged": 3,
+      "closed_unmerged": 7,
+      "undecided": 19
+     },
+     "30": {
+      "merged": 3,
+      "closed_unmerged": 8,
+      "undecided": 18
+     },
+     "90": {
+      "merged": 6,
+      "closed_unmerged": 8,
+      "undecided": 15
+     },
+     "168": {
+      "merged": 12,
+      "closed_unmerged": 9,
+      "undecided": 8
+     }
+    }
+   },
+   "2022": {
+    "items": 40,
+    "left_out_bot_or_missing_author": 2,
+    "left_out_draft": 0,
+    "kept": 38,
+    "kept_opened_on_working_days": 32,
+    "merged_within_168_days": 14,
+    "median_days_from_opening_to_merging": 68.8597511574074,
+    "split_after_days": {
+     "7": {
+      "merged": 1,
+      "closed_unmerged": 3,
+      "undecided": 34
+     },
+     "30": {
+      "merged": 4,
+      "closed_unmerged": 3,
+      "undecided": 31
+     },
+     "90": {
+      "merged": 12,
+      "closed_unmerged": 13,
+      "undecided": 13
+     },
+     "168": {
+      "merged": 14,
+      "closed_unmerged": 13,
+      "undecided": 11
+     }
+    }
+   },
+   "2024": {
+    "items": 40,
+    "left_out_bot_or_missing_author": 2,
+    "left_out_draft": 2,
+    "kept": 36,
+    "kept_opened_on_working_days": 29,
+    "merged_within_168_days": 17,
+    "median_days_from_opening_to_merging": 1.2553819444444445,
+    "split_after_days": {
+     "7": {
+      "merged": 14,
+      "closed_unmerged": 4,
+      "undecided": 18
+     },
+     "30": {
+      "merged": 15,
+      "closed_unmerged": 6,
+      "undecided": 15
+     },
+     "90": {
+      "merged": 17,
+      "closed_unmerged": 13,
+      "undecided": 6
+     },
+     "168": {
+      "merged": 17,
+      "closed_unmerged": 17,
+      "undecided": 2
+     }
+    }
+   },
+   "2025": {
+    "items": 40,
+    "left_out_bot_or_missing_author": 5,
+    "left_out_draft": 1,
+    "kept": 34,
+    "kept_opened_on_working_days": 26,
+    "merged_within_168_days": 20,
+    "median_days_from_opening_to_merging": 4.084866898148148,
+    "split_after_days": {
+     "7": {
+      "merged": 14,
+      "closed_unmerged": 7,
+      "undecided": 13
+     },
+     "30": {
+      "merged": 18,
+      "closed_unmerged": 7,
+      "undecided": 9
+     },
+     "90": {
+      "merged": 19,
+      "closed_unmerged": 9,
+      "undecided": 6
+     },
+     "168": {
+      "merged": 20,
+      "closed_unmerged": 9,
+      "undecided": 5
+     }
+    }
+   },
+   "2026": {
+    "items": 40,
+    "left_out_bot_or_missing_author": 6,
+    "left_out_draft": 1,
+    "kept": 33,
+    "kept_opened_on_working_days": 28,
+    "merged_within_168_days": 17,
+    "median_days_from_opening_to_merging": 0.16899305555555555,
+    "split_after_days": {
+     "7": {
+      "merged": 16,
+      "closed_unmerged": 10,
+      "undecided": 7
+     },
+     "30": {
+      "merged": 17,
+      "closed_unmerged": 12,
+      "undecided": 4
+     },
+     "90": {
+      "merged": 17,
+      "closed_unmerged": 16,
+      "undecided": 0
+     },
+     "168": {
+      "merged": 17,
+      "closed_unmerged": 16,
+      "undecided": 0
+     }
+    }
+   }
+  },
+  "home-assistant/core": {
+   "2021": {
+    "items": 40,
+    "left_out_bot_or_missing_author": 0,
+    "left_out_draft": 0,
+    "kept": 40,
+    "kept_opened_on_working_days": 40,
+    "merged_within_168_days": 35,
+    "median_days_from_opening_to_merging": 0.09940972222222222,
+    "split_after_days": {
+     "7": {
+      "merged": 34,
+      "closed_unmerged": 3,
+      "undecided": 3
+     },
+     "30": {
+      "merged": 35,
+      "closed_unmerged": 3,
+      "undecided": 2
+     },
+     "90": {
+      "merged": 35,
+      "closed_unmerged": 4,
+      "undecided": 1
+     },
+     "168": {
+      "merged": 35,
+      "closed_unmerged": 5,
+      "undecided": 0
+     }
+    }
+   },
+   "2022": {
+    "items": 40,
+    "left_out_bot_or_missing_author": 1,
+    "left_out_draft": 2,
+    "kept": 37,
+    "kept_opened_on_working_days": 37,
+    "merged_within_168_days": 34,
+    "median_days_from_opening_to_merging": 0.25428819444444445,
+    "split_after_days": {
+     "7": {
+      "merged": 28,
+      "closed_unmerged": 1,
+      "undecided": 8
+     },
+     "30": {
+      "merged": 33,
+      "closed_unmerged": 1,
+      "undecided": 3
+     },
+     "90": {
+      "merged": 34,
+      "closed_unmerged": 1,
+      "undecided": 2
+     },
+     "168": {
+      "merged": 34,
+      "closed_unmerged": 1,
+      "undecided": 2
+     }
+    }
+   },
+   "2024": {
+    "items": 40,
+    "left_out_bot_or_missing_author": 0,
+    "left_out_draft": 4,
+    "kept": 36,
+    "kept_opened_on_working_days": 0,
+    "merged_within_168_days": 34,
+    "median_days_from_opening_to_merging": 0.5768634259259259,
+    "split_after_days": {
+     "7": {
+      "merged": 26,
+      "closed_unmerged": 1,
+      "undecided": 9
+     },
+     "30": {
+      "merged": 31,
+      "closed_unmerged": 1,
+      "undecided": 4
+     },
+     "90": {
+      "merged": 34,
+      "closed_unmerged": 1,
+      "undecided": 1
+     },
+     "168": {
+      "merged": 34,
+      "closed_unmerged": 1,
+      "undecided": 1
+     }
+    }
+   },
+   "2025": {
+    "items": 40,
+    "left_out_bot_or_missing_author": 0,
+    "left_out_draft": 3,
+    "kept": 37,
+    "kept_opened_on_working_days": 4,
+    "merged_within_168_days": 33,
+    "median_days_from_opening_to_merging": 0.5497222222222222,
+    "split_after_days": {
+     "7": {
+      "merged": 28,
+      "closed_unmerged": 3,
+      "undecided": 6
+     },
+     "30": {
+      "merged": 33,
+      "closed_unmerged": 3,
+      "undecided": 1
+     },
+     "90": {
+      "merged": 33,
+      "closed_unmerged": 3,
+      "undecided": 1
+     },
+     "168": {
+      "merged": 33,
+      "closed_unmerged": 4,
+      "undecided": 0
+     }
+    }
+   },
+   "2026": {
+    "items": 40,
+    "left_out_bot_or_missing_author": 1,
+    "left_out_draft": 4,
+    "kept": 35,
+    "kept_opened_on_working_days": 35,
+    "merged_within_168_days": 35,
+    "median_days_from_opening_to_merging": 0.08896990740740741,
+    "split_after_days": {
+     "7": {
+      "merged": 33,
+      "closed_unmerged": 0,
+      "undecided": 2
+     },
+     "30": {
+      "merged": 33,
+      "closed_unmerged": 0,
+      "undecided": 2
+     },
+     "90": {
+      "merged": 34,
+      "closed_unmerged": 0,
+      "undecided": 1
+     },
+     "168": {
+      "merged": 35,
+      "closed_unmerged": 0,
+      "undecided": 0
+     }
+    }
+   }
+  },
+  "kubernetes/kubernetes": {
+   "2021": {
+    "items": 40,
+    "left_out_bot_or_missing_author": 0,
+    "left_out_draft": 1,
+    "kept": 39,
+    "kept_opened_on_working_days": 39,
+    "merged_within_168_days": 32,
+    "median_days_from_opening_to_merging": 3.457847222222222,
+    "split_after_days": {
+     "7": {
+      "merged": 25,
+      "closed_unmerged": 3,
+      "undecided": 11
+     },
+     "30": {
+      "merged": 29,
+      "closed_unmerged": 3,
+      "undecided": 7
+     },
+     "90": {
+      "merged": 32,
+      "closed_unmerged": 3,
+      "undecided": 4
+     },
+     "168": {
+      "merged": 32,
+      "closed_unmerged": 5,
+      "undecided": 2
+     }
+    }
+   },
+   "2022": {
+    "items": 40,
+    "left_out_bot_or_missing_author": 0,
+    "left_out_draft": 1,
+    "kept": 39,
+    "kept_opened_on_working_days": 39,
+    "merged_within_168_days": 26,
+    "median_days_from_opening_to_merging": 7.109282407407408,
+    "split_after_days": {
+     "7": {
+      "merged": 12,
+      "closed_unmerged": 6,
+      "undecided": 21
+     },
+     "30": {
+      "merged": 24,
+      "closed_unmerged": 6,
+      "undecided": 9
+     },
+     "90": {
+      "merged": 26,
+      "closed_unmerged": 8,
+      "undecided": 5
+     },
+     "168": {
+      "merged": 26,
+      "closed_unmerged": 10,
+      "undecided": 3
+     }
+    }
+   },
+   "2024": {
+    "items": 40,
+    "left_out_bot_or_missing_author": 0,
+    "left_out_draft": 0,
+    "kept": 40,
+    "kept_opened_on_working_days": 24,
+    "merged_within_168_days": 22,
+    "median_days_from_opening_to_merging": 1.5154976851851851,
+    "split_after_days": {
+     "7": {
+      "merged": 15,
+      "closed_unmerged": 5,
+      "undecided": 20
+     },
+     "30": {
+      "merged": 18,
+      "closed_unmerged": 6,
+      "undecided": 16
+     },
+     "90": {
+      "merged": 21,
+      "closed_unmerged": 8,
+      "undecided": 11
+     },
+     "168": {
+      "merged": 22,
+      "closed_unmerged": 13,
+      "undecided": 5
+     }
+    }
+   },
+   "2025": {
+    "items": 40,
+    "left_out_bot_or_missing_author": 0,
+    "left_out_draft": 1,
+    "kept": 39,
+    "kept_opened_on_working_days": 37,
+    "merged_within_168_days": 27,
+    "median_days_from_opening_to_merging": 1.996701388888889,
+    "split_after_days": {
+     "7": {
+      "merged": 15,
+      "closed_unmerged": 5,
+      "undecided": 19
+     },
+     "30": {
+      "merged": 20,
+      "closed_unmerged": 7,
+      "undecided": 12
+     },
+     "90": {
+      "merged": 26,
+      "closed_unmerged": 8,
+      "undecided": 5
+     },
+     "168": {
+      "merged": 27,
+      "closed_unmerged": 11,
+      "undecided": 1
+     }
+    }
+   },
+   "2026": {
+    "items": 40,
+    "left_out_bot_or_missing_author": 0,
+    "left_out_draft": 4,
+    "kept": 36,
+    "kept_opened_on_working_days": 36,
+    "merged_within_168_days": 24,
+    "median_days_from_opening_to_merging": 6.118391203703704,
+    "split_after_days": {
+     "7": {
+      "merged": 13,
+      "closed_unmerged": 5,
+      "undecided": 18
+     },
+     "30": {
+      "merged": 18,
+      "closed_unmerged": 5,
+      "undecided": 13
+     },
+     "90": {
+      "merged": 23,
+      "closed_unmerged": 5,
+      "undecided": 8
+     },
+     "168": {
+      "merged": 24,
+      "closed_unmerged": 5,
+      "undecided": 7
+     }
+    }
+   }
+  },
+  "microsoft/vscode": {
+   "2021": {
+    "items": 40,
+    "left_out_bot_or_missing_author": 0,
+    "left_out_draft": 0,
+    "kept": 40,
+    "kept_opened_on_working_days": 40,
+    "merged_within_168_days": 36,
+    "median_days_from_opening_to_merging": 0.2847222222222222,
+    "split_after_days": {
+     "7": {
+      "merged": 32,
+      "closed_unmerged": 3,
+      "undecided": 5
+     },
+     "30": {
+      "merged": 35,
+      "closed_unmerged": 3,
+      "undecided": 2
+     },
+     "90": {
+      "merged": 35,
+      "closed_unmerged": 3,
+      "undecided": 2
+     },
+     "168": {
+      "merged": 36,
+      "closed_unmerged": 3,
+      "undecided": 1
+     }
+    }
+   },
+   "2022": {
+    "items": 40,
+    "left_out_bot_or_missing_author": 0,
+    "left_out_draft": 2,
+    "kept": 38,
+    "kept_opened_on_working_days": 38,
+    "merged_within_168_days": 36,
+    "median_days_from_opening_to_merging": 0.03681712962962963,
+    "split_after_days": {
+     "7": {
+      "merged": 35,
+      "closed_unmerged": 1,
+      "undecided": 2
+     },
+     "30": {
+      "merged": 36,
+      "closed_unmerged": 1,
+      "undecided": 1
+     },
+     "90": {
+      "merged": 36,
+      "closed_unmerged": 1,
+      "undecided": 1
+     },
+     "168": {
+      "merged": 36,
+      "closed_unmerged": 1,
+      "undecided": 1
+     }
+    }
+   },
+   "2024": {
+    "items": 40,
+    "left_out_bot_or_missing_author": 0,
+    "left_out_draft": 1,
+    "kept": 39,
+    "kept_opened_on_working_days": 35,
+    "merged_within_168_days": 34,
+    "median_days_from_opening_to_merging": 0.01675347222222222,
+    "split_after_days": {
+     "7": {
+      "merged": 34,
+      "closed_unmerged": 3,
+      "undecided": 2
+     },
+     "30": {
+      "merged": 34,
+      "closed_unmerged": 3,
+      "undecided": 2
+     },
+     "90": {
+      "merged": 34,
+      "closed_unmerged": 3,
+      "undecided": 2
+     },
+     "168": {
+      "merged": 34,
+      "closed_unmerged": 3,
+      "undecided": 2
+     }
+    }
+   },
+   "2025": {
+    "items": 40,
+    "left_out_bot_or_missing_author": 1,
+    "left_out_draft": 2,
+    "kept": 37,
+    "kept_opened_on_working_days": 31,
+    "merged_within_168_days": 32,
+    "median_days_from_opening_to_merging": 0.013304398148148149,
+    "split_after_days": {
+     "7": {
+      "merged": 32,
+      "closed_unmerged": 2,
+      "undecided": 3
+     },
+     "30": {
+      "merged": 32,
+      "closed_unmerged": 2,
+      "undecided": 3
+     },
+     "90": {
+      "merged": 32,
+      "closed_unmerged": 2,
+      "undecided": 3
+     },
+     "168": {
+      "merged": 32,
+      "closed_unmerged": 3,
+      "undecided": 2
+     }
+    }
+   },
+   "2026": {
+    "items": 40,
+    "left_out_bot_or_missing_author": 6,
+    "left_out_draft": 1,
+    "kept": 33,
+    "kept_opened_on_working_days": 33,
+    "merged_within_168_days": 22,
+    "median_days_from_opening_to_merging": 0.050416666666666665,
+    "split_after_days": {
+     "7": {
+      "merged": 21,
+      "closed_unmerged": 2,
+      "undecided": 10
+     },
+     "30": {
+      "merged": 22,
+      "closed_unmerged": 2,
+      "undecided": 9
+     },
+     "90": {
+      "merged": 22,
+      "closed_unmerged": 3,
+      "undecided": 8
+     },
+     "168": {
+      "merged": 22,
+      "closed_unmerged": 3,
+      "undecided": 8
+     }
+    }
+   }
+  },
+  "numpy/numpy": {
+   "2021": {
+    "items": 40,
+    "left_out_bot_or_missing_author": 2,
+    "left_out_draft": 0,
+    "kept": 38,
+    "kept_opened_on_working_days": 30,
+    "merged_within_168_days": 30,
+    "median_days_from_opening_to_merging": 0.273431712962963,
+    "split_after_days": {
+     "7": {
+      "merged": 26,
+      "closed_unmerged": 6,
+      "undecided": 6
+     },
+     "30": {
+      "merged": 28,
+      "closed_unmerged": 6,
+      "undecided": 4
+     },
+     "90": {
+      "merged": 29,
+      "closed_unmerged": 7,
+      "undecided": 2
+     },
+     "168": {
+      "merged": 30,
+      "closed_unmerged": 7,
+      "undecided": 1
+     }
+    }
+   },
+   "2022": {
+    "items": 40,
+    "left_out_bot_or_missing_author": 0,
+    "left_out_draft": 0,
+    "kept": 40,
+    "kept_opened_on_working_days": 38,
+    "merged_within_168_days": 35,
+    "median_days_from_opening_to_merging": 0.2983564814814815,
+    "split_after_days": {
+     "7": {
+      "merged": 33,
+      "closed_unmerged": 4,
+      "undecided": 3
+     },
+     "30": {
+      "merged": 35,
+      "closed_unmerged": 5,
+      "undecided": 0
+     },
+     "90": {
+      "merged": 35,
+      "closed_unmerged": 5,
+      "undecided": 0
+     },
+     "168": {
+      "merged": 35,
+      "closed_unmerged": 5,
+      "undecided": 0
+     }
+    }
+   },
+   "2024": {
+    "items": 40,
+    "left_out_bot_or_missing_author": 2,
+    "left_out_draft": 0,
+    "kept": 38,
+    "kept_opened_on_working_days": 30,
+    "merged_within_168_days": 30,
+    "median_days_from_opening_to_merging": 0.6608622685185185,
+    "split_after_days": {
+     "7": {
+      "merged": 26,
+      "closed_unmerged": 5,
+      "undecided": 7
+     },
+     "30": {
+      "merged": 30,
+      "closed_unmerged": 6,
+      "undecided": 2
+     },
+     "90": {
+      "merged": 30,
+      "closed_unmerged": 6,
+      "undecided": 2
+     },
+     "168": {
+      "merged": 30,
+      "closed_unmerged": 6,
+      "undecided": 2
+     }
+    }
+   },
+   "2025": {
+    "items": 40,
+    "left_out_bot_or_missing_author": 3,
+    "left_out_draft": 1,
+    "kept": 36,
+    "kept_opened_on_working_days": 25,
+    "merged_within_168_days": 30,
+    "median_days_from_opening_to_merging": 0.5867361111111111,
+    "split_after_days": {
+     "7": {
+      "merged": 25,
+      "closed_unmerged": 3,
+      "undecided": 8
+     },
+     "30": {
+      "merged": 26,
+      "closed_unmerged": 4,
+      "undecided": 6
+     },
+     "90": {
+      "merged": 29,
+      "closed_unmerged": 4,
+      "undecided": 3
+     },
+     "168": {
+      "merged": 30,
+      "closed_unmerged": 4,
+      "undecided": 2
+     }
+    }
+   },
+   "2026": {
+    "items": 40,
+    "left_out_bot_or_missing_author": 6,
+    "left_out_draft": 2,
+    "kept": 32,
+    "kept_opened_on_working_days": 27,
+    "merged_within_168_days": 21,
+    "median_days_from_opening_to_merging": 0.7244907407407407,
+    "split_after_days": {
+     "7": {
+      "merged": 17,
+      "closed_unmerged": 5,
+      "undecided": 10
+     },
+     "30": {
+      "merged": 20,
+      "closed_unmerged": 5,
+      "undecided": 7
+     },
+     "90": {
+      "merged": 21,
+      "closed_unmerged": 7,
+      "undecided": 4
+     },
+     "168": {
+      "merged": 21,
+      "closed_unmerged": 7,
+      "undecided": 4
+     }
+    }
+   }
+  },
+  "pandas-dev/pandas": {
+   "2021": {
+    "items": 40,
+    "left_out_bot_or_missing_author": 0,
+    "left_out_draft": 0,
+    "kept": 40,
+    "kept_opened_on_working_days": 40,
+    "merged_within_168_days": 36,
+    "median_days_from_opening_to_merging": 0.18984375,
+    "split_after_days": {
+     "7": {
+      "merged": 34,
+      "closed_unmerged": 3,
+      "undecided": 3
+     },
+     "30": {
+      "merged": 36,
+      "closed_unmerged": 3,
+      "undecided": 1
+     },
+     "90": {
+      "merged": 36,
+      "closed_unmerged": 3,
+      "undecided": 1
+     },
+     "168": {
+      "merged": 36,
+      "closed_unmerged": 3,
+      "undecided": 1
+     }
+    }
+   },
+   "2022": {
+    "items": 40,
+    "left_out_bot_or_missing_author": 1,
+    "left_out_draft": 0,
+    "kept": 39,
+    "kept_opened_on_working_days": 22,
+    "merged_within_168_days": 36,
+    "median_days_from_opening_to_merging": 1.5548726851851853,
+    "split_after_days": {
+     "7": {
+      "merged": 32,
+      "closed_unmerged": 0,
+      "undecided": 7
+     },
+     "30": {
+      "merged": 34,
+      "closed_unmerged": 0,
+      "undecided": 5
+     },
+     "90": {
+      "merged": 36,
+      "closed_unmerged": 2,
+      "undecided": 1
+     },
+     "168": {
+      "merged": 36,
+      "closed_unmerged": 2,
+      "undecided": 1
+     }
+    }
+   },
+   "2024": {
+    "items": 40,
+    "left_out_bot_or_missing_author": 1,
+    "left_out_draft": 0,
+    "kept": 39,
+    "kept_opened_on_working_days": 15,
+    "merged_within_168_days": 32,
+    "median_days_from_opening_to_merging": 0.6786921296296297,
+    "split_after_days": {
+     "7": {
+      "merged": 31,
+      "closed_unmerged": 2,
+      "undecided": 6
+     },
+     "30": {
+      "merged": 31,
+      "closed_unmerged": 5,
+      "undecided": 3
+     },
+     "90": {
+      "merged": 32,
+      "closed_unmerged": 6,
+      "undecided": 1
+     },
+     "168": {
+      "merged": 32,
+      "closed_unmerged": 7,
+      "undecided": 0
+     }
+    }
+   },
+   "2025": {
+    "items": 40,
+    "left_out_bot_or_missing_author": 1,
+    "left_out_draft": 1,
+    "kept": 38,
+    "kept_opened_on_working_days": 34,
+    "merged_within_168_days": 23,
+    "median_days_from_opening_to_merging": 0.576412037037037,
+    "split_after_days": {
+     "7": {
+      "merged": 18,
+      "closed_unmerged": 7,
+      "undecided": 13
+     },
+     "30": {
+      "merged": 20,
+      "closed_unmerged": 9,
+      "undecided": 9
+     },
+     "90": {
+      "merged": 22,
+      "closed_unmerged": 13,
+      "undecided": 3
+     },
+     "168": {
+      "merged": 23,
+      "closed_unmerged": 14,
+      "undecided": 1
+     }
+    }
+   },
+   "2026": {
+    "items": 40,
+    "left_out_bot_or_missing_author": 1,
+    "left_out_draft": 0,
+    "kept": 39,
+    "kept_opened_on_working_days": 39,
+    "merged_within_168_days": 23,
+    "median_days_from_opening_to_merging": 3.7779861111111113,
+    "split_after_days": {
+     "7": {
+      "merged": 15,
+      "closed_unmerged": 8,
+      "undecided": 16
+     },
+     "30": {
+      "merged": 21,
+      "closed_unmerged": 12,
+      "undecided": 6
+     },
+     "90": {
+      "merged": 23,
+      "closed_unmerged": 15,
+      "undecided": 1
+     },
+     "168": {
+      "merged": 23,
+      "closed_unmerged": 16,
+      "undecided": 0
+     }
+    }
+   }
+  },
+  "python/cpython": {
+   "2021": {
+    "items": 40,
+    "left_out_bot_or_missing_author": 1,
+    "left_out_draft": 1,
+    "kept": 38,
+    "kept_opened_on_working_days": 38,
+    "merged_within_168_days": 32,
+    "median_days_from_opening_to_merging": 0.04920138888888889,
+    "split_after_days": {
+     "7": {
+      "merged": 26,
+      "closed_unmerged": 3,
+      "undecided": 9
+     },
+     "30": {
+      "merged": 29,
+      "closed_unmerged": 3,
+      "undecided": 6
+     },
+     "90": {
+      "merged": 31,
+      "closed_unmerged": 3,
+      "undecided": 4
+     },
+     "168": {
+      "merged": 32,
+      "closed_unmerged": 4,
+      "undecided": 2
+     }
+    }
+   },
+   "2022": {
+    "items": 40,
+    "left_out_bot_or_missing_author": 0,
+    "left_out_draft": 0,
+    "kept": 40,
+    "kept_opened_on_working_days": 40,
+    "merged_within_168_days": 34,
+    "median_days_from_opening_to_merging": 0.9910243055555555,
+    "split_after_days": {
+     "7": {
+      "merged": 22,
+      "closed_unmerged": 2,
+      "undecided": 16
+     },
+     "30": {
+      "merged": 31,
+      "closed_unmerged": 2,
+      "undecided": 7
+     },
+     "90": {
+      "merged": 32,
+      "closed_unmerged": 3,
+      "undecided": 5
+     },
+     "168": {
+      "merged": 34,
+      "closed_unmerged": 3,
+      "undecided": 3
+     }
+    }
+   },
+   "2024": {
+    "items": 40,
+    "left_out_bot_or_missing_author": 3,
+    "left_out_draft": 0,
+    "kept": 37,
+    "kept_opened_on_working_days": 0,
+    "merged_within_168_days": 36,
+    "median_days_from_opening_to_merging": 0.034658564814814816,
+    "split_after_days": {
+     "7": {
+      "merged": 35,
+      "closed_unmerged": 0,
+      "undecided": 2
+     },
+     "30": {
+      "merged": 35,
+      "closed_unmerged": 0,
+      "undecided": 2
+     },
+     "90": {
+      "merged": 36,
+      "closed_unmerged": 0,
+      "undecided": 1
+     },
+     "168": {
+      "merged": 36,
+      "closed_unmerged": 0,
+      "undecided": 1
+     }
+    }
+   },
+   "2025": {
+    "items": 40,
+    "left_out_bot_or_missing_author": 0,
+    "left_out_draft": 1,
+    "kept": 39,
+    "kept_opened_on_working_days": 25,
+    "merged_within_168_days": 32,
+    "median_days_from_opening_to_merging": 0.16188078703703704,
+    "split_after_days": {
+     "7": {
+      "merged": 24,
+      "closed_unmerged": 2,
+      "undecided": 13
+     },
+     "30": {
+      "merged": 29,
+      "closed_unmerged": 3,
+      "undecided": 7
+     },
+     "90": {
+      "merged": 31,
+      "closed_unmerged": 3,
+      "undecided": 5
+     },
+     "168": {
+      "merged": 32,
+      "closed_unmerged": 5,
+      "undecided": 2
+     }
+    }
+   },
+   "2026": {
+    "items": 40,
+    "left_out_bot_or_missing_author": 0,
+    "left_out_draft": 1,
+    "kept": 39,
+    "kept_opened_on_working_days": 39,
+    "merged_within_168_days": 34,
+    "median_days_from_opening_to_merging": 0.12127893518518519,
+    "split_after_days": {
+     "7": {
+      "merged": 29,
+      "closed_unmerged": 0,
+      "undecided": 10
+     },
+     "30": {
+      "merged": 33,
+      "closed_unmerged": 1,
+      "undecided": 5
+     },
+     "90": {
+      "merged": 33,
+      "closed_unmerged": 1,
+      "undecided": 5
+     },
+     "168": {
+      "merged": 34,
+      "closed_unmerged": 2,
+      "undecided": 3
+     }
+    }
+   }
+  },
+  "react/react": {
+   "2021": {
+    "items": 40,
+    "left_out_bot_or_missing_author": 1,
+    "left_out_draft": 0,
+    "kept": 39,
+    "kept_opened_on_working_days": 36,
+    "merged_within_168_days": 29,
+    "median_days_from_opening_to_merging": 0.04431712962962963,
+    "split_after_days": {
+     "7": {
+      "merged": 28,
+      "closed_unmerged": 5,
+      "undecided": 6
+     },
+     "30": {
+      "merged": 29,
+      "closed_unmerged": 5,
+      "undecided": 5
+     },
+     "90": {
+      "merged": 29,
+      "closed_unmerged": 6,
+      "undecided": 4
+     },
+     "168": {
+      "merged": 29,
+      "closed_unmerged": 8,
+      "undecided": 2
+     }
+    }
+   },
+   "2022": {
+    "items": 40,
+    "left_out_bot_or_missing_author": 4,
+    "left_out_draft": 2,
+    "kept": 34,
+    "kept_opened_on_working_days": 29,
+    "merged_within_168_days": 24,
+    "median_days_from_opening_to_merging": 0.5813599537037037,
+    "split_after_days": {
+     "7": {
+      "merged": 21,
+      "closed_unmerged": 5,
+      "undecided": 8
+     },
+     "30": {
+      "merged": 24,
+      "closed_unmerged": 6,
+      "undecided": 4
+     },
+     "90": {
+      "merged": 24,
+      "closed_unmerged": 6,
+      "undecided": 4
+     },
+     "168": {
+      "merged": 24,
+      "closed_unmerged": 8,
+      "undecided": 2
+     }
+    }
+   },
+   "2024": {
+    "items": 40,
+    "left_out_bot_or_missing_author": 0,
+    "left_out_draft": 4,
+    "kept": 36,
+    "kept_opened_on_working_days": 29,
+    "merged_within_168_days": 26,
+    "median_days_from_opening_to_merging": 1.0252777777777777,
+    "split_after_days": {
+     "7": {
+      "merged": 26,
+      "closed_unmerged": 6,
+      "undecided": 4
+     },
+     "30": {
+      "merged": 26,
+      "closed_unmerged": 8,
+      "undecided": 2
+     },
+     "90": {
+      "merged": 26,
+      "closed_unmerged": 8,
+      "undecided": 2
+     },
+     "168": {
+      "merged": 26,
+      "closed_unmerged": 9,
+      "undecided": 1
+     }
+    }
+   },
+   "2025": {
+    "items": 40,
+    "left_out_bot_or_missing_author": 1,
+    "left_out_draft": 7,
+    "kept": 32,
+    "kept_opened_on_working_days": 29,
+    "merged_within_168_days": 19,
+    "median_days_from_opening_to_merging": 0.5446064814814815,
+    "split_after_days": {
+     "7": {
+      "merged": 19,
+      "closed_unmerged": 10,
+      "undecided": 3
+     },
+     "30": {
+      "merged": 19,
+      "closed_unmerged": 11,
+      "undecided": 2
+     },
+     "90": {
+      "merged": 19,
+      "closed_unmerged": 11,
+      "undecided": 2
+     },
+     "168": {
+      "merged": 19,
+      "closed_unmerged": 12,
+      "undecided": 1
+     }
+    }
+   },
+   "2026": {
+    "items": 40,
+    "left_out_bot_or_missing_author": 3,
+    "left_out_draft": 1,
+    "kept": 36,
+    "kept_opened_on_working_days": 31,
+    "merged_within_168_days": 15,
+    "median_days_from_opening_to_merging": 15.063333333333333,
+    "split_after_days": {
+     "7": {
+      "merged": 6,
+      "closed_unmerged": 6,
+      "undecided": 24
+     },
+     "30": {
+      "merged": 14,
+      "closed_unmerged": 12,
+      "undecided": 10
+     },
+     "90": {
+      "merged": 15,
+      "closed_unmerged": 13,
+      "undecided": 8
+     },
+     "168": {
+      "merged": 15,
+      "closed_unmerged": 18,
+      "undecided": 3
+     }
+    }
+   }
+  },
+  "rust-lang/rust": {
+   "2021": {
+    "items": 40,
+    "left_out_bot_or_missing_author": 0,
+    "left_out_draft": 0,
+    "kept": 40,
+    "kept_opened_on_working_days": 40,
+    "merged_within_168_days": 35,
+    "median_days_from_opening_to_merging": 2.587928240740741,
+    "split_after_days": {
+     "7": {
+      "merged": 27,
+      "closed_unmerged": 2,
+      "undecided": 11
+     },
+     "30": {
+      "merged": 33,
+      "closed_unmerged": 2,
+      "undecided": 5
+     },
+     "90": {
+      "merged": 35,
+      "closed_unmerged": 2,
+      "undecided": 3
+     },
+     "168": {
+      "merged": 35,
+      "closed_unmerged": 3,
+      "undecided": 2
+     }
+    }
+   },
+   "2022": {
+    "items": 40,
+    "left_out_bot_or_missing_author": 0,
+    "left_out_draft": 1,
+    "kept": 39,
+    "kept_opened_on_working_days": 39,
+    "merged_within_168_days": 32,
+    "median_days_from_opening_to_merging": 0.7330324074074074,
+    "split_after_days": {
+     "7": {
+      "merged": 25,
+      "closed_unmerged": 6,
+      "undecided": 8
+     },
+     "30": {
+      "merged": 32,
+      "closed_unmerged": 6,
+      "undecided": 1
+     },
+     "90": {
+      "merged": 32,
+      "closed_unmerged": 6,
+      "undecided": 1
+     },
+     "168": {
+      "merged": 32,
+      "closed_unmerged": 6,
+      "undecided": 1
+     }
+    }
+   },
+   "2024": {
+    "items": 40,
+    "left_out_bot_or_missing_author": 0,
+    "left_out_draft": 0,
+    "kept": 40,
+    "kept_opened_on_working_days": 2,
+    "merged_within_168_days": 29,
+    "median_days_from_opening_to_merging": 2.5390509259259257,
+    "split_after_days": {
+     "7": {
+      "merged": 20,
+      "closed_unmerged": 9,
+      "undecided": 11
+     },
+     "30": {
+      "merged": 24,
+      "closed_unmerged": 9,
+      "undecided": 7
+     },
+     "90": {
+      "merged": 29,
+      "closed_unmerged": 9,
+      "undecided": 2
+     },
+     "168": {
+      "merged": 29,
+      "closed_unmerged": 10,
+      "undecided": 1
+     }
+    }
+   },
+   "2025": {
+    "items": 40,
+    "left_out_bot_or_missing_author": 0,
+    "left_out_draft": 0,
+    "kept": 40,
+    "kept_opened_on_working_days": 21,
+    "merged_within_168_days": 34,
+    "median_days_from_opening_to_merging": 1.310480324074074,
+    "split_after_days": {
+     "7": {
+      "merged": 27,
+      "closed_unmerged": 5,
+      "undecided": 8
+     },
+     "30": {
+      "merged": 32,
+      "closed_unmerged": 6,
+      "undecided": 2
+     },
+     "90": {
+      "merged": 34,
+      "closed_unmerged": 6,
+      "undecided": 0
+     },
+     "168": {
+      "merged": 34,
+      "closed_unmerged": 6,
+      "undecided": 0
+     }
+    }
+   },
+   "2026": {
+    "items": 40,
+    "left_out_bot_or_missing_author": 0,
+    "left_out_draft": 3,
+    "kept": 37,
+    "kept_opened_on_working_days": 37,
+    "merged_within_168_days": 28,
+    "median_days_from_opening_to_merging": 2.335,
+    "split_after_days": {
+     "7": {
+      "merged": 21,
+      "closed_unmerged": 8,
+      "undecided": 8
+     },
+     "30": {
+      "merged": 25,
+      "closed_unmerged": 8,
+      "undecided": 4
+     },
+     "90": {
+      "merged": 27,
+      "closed_unmerged": 8,
+      "undecided": 2
+     },
+     "168": {
+      "merged": 28,
+      "closed_unmerged": 8,
+      "undecided": 1
+     }
+    }
+   }
+  },
+  "scikit-learn/scikit-learn": {
+   "2021": {
+    "items": 40,
+    "left_out_bot_or_missing_author": 0,
+    "left_out_draft": 1,
+    "kept": 39,
+    "kept_opened_on_working_days": 37,
+    "merged_within_168_days": 35,
+    "median_days_from_opening_to_merging": 4.76431712962963,
+    "split_after_days": {
+     "7": {
+      "merged": 22,
+      "closed_unmerged": 3,
+      "undecided": 14
+     },
+     "30": {
+      "merged": 34,
+      "closed_unmerged": 3,
+      "undecided": 2
+     },
+     "90": {
+      "merged": 35,
+      "closed_unmerged": 3,
+      "undecided": 1
+     },
+     "168": {
+      "merged": 35,
+      "closed_unmerged": 3,
+      "undecided": 1
+     }
+    }
+   },
+   "2022": {
+    "items": 40,
+    "left_out_bot_or_missing_author": 0,
+    "left_out_draft": 1,
+    "kept": 39,
+    "kept_opened_on_working_days": 33,
+    "merged_within_168_days": 34,
+    "median_days_from_opening_to_merging": 2.7366319444444445,
+    "split_after_days": {
+     "7": {
+      "merged": 21,
+      "closed_unmerged": 1,
+      "undecided": 17
+     },
+     "30": {
+      "merged": 32,
+      "closed_unmerged": 3,
+      "undecided": 4
+     },
+     "90": {
+      "merged": 32,
+      "closed_unmerged": 3,
+      "undecided": 4
+     },
+     "168": {
+      "merged": 34,
+      "closed_unmerged": 3,
+      "undecided": 2
+     }
+    }
+   },
+   "2024": {
+    "items": 40,
+    "left_out_bot_or_missing_author": 1,
+    "left_out_draft": 1,
+    "kept": 38,
+    "kept_opened_on_working_days": 32,
+    "merged_within_168_days": 26,
+    "median_days_from_opening_to_merging": 0.36776041666666665,
+    "split_after_days": {
+     "7": {
+      "merged": 23,
+      "closed_unmerged": 9,
+      "undecided": 6
+     },
+     "30": {
+      "merged": 24,
+      "closed_unmerged": 9,
+      "undecided": 5
+     },
+     "90": {
+      "merged": 26,
+      "closed_unmerged": 9,
+      "undecided": 3
+     },
+     "168": {
+      "merged": 26,
+      "closed_unmerged": 9,
+      "undecided": 3
+     }
+    }
+   },
+   "2025": {
+    "items": 40,
+    "left_out_bot_or_missing_author": 0,
+    "left_out_draft": 0,
+    "kept": 40,
+    "kept_opened_on_working_days": 38,
+    "merged_within_168_days": 24,
+    "median_days_from_opening_to_merging": 1.7504340277777777,
+    "split_after_days": {
+     "7": {
+      "merged": 15,
+      "closed_unmerged": 5,
+      "undecided": 20
+     },
+     "30": {
+      "merged": 23,
+      "closed_unmerged": 7,
+      "undecided": 10
+     },
+     "90": {
+      "merged": 24,
+      "closed_unmerged": 9,
+      "undecided": 7
+     },
+     "168": {
+      "merged": 24,
+      "closed_unmerged": 11,
+      "undecided": 5
+     }
+    }
+   },
+   "2026": {
+    "items": 40,
+    "left_out_bot_or_missing_author": 1,
+    "left_out_draft": 1,
+    "kept": 38,
+    "kept_opened_on_working_days": 35,
+    "merged_within_168_days": 19,
+    "median_days_from_opening_to_merging": 1.6172222222222221,
+    "split_after_days": {
+     "7": {
+      "merged": 15,
+      "closed_unmerged": 9,
+      "undecided": 14
+     },
+     "30": {
+      "merged": 18,
+      "closed_unmerged": 10,
+      "undecided": 10
+     },
+     "90": {
+      "merged": 19,
+      "closed_unmerged": 15,
+      "undecided": 4
+     },
+     "168": {
+      "merged": 19,
+      "closed_unmerged": 15,
+      "undecided": 4
+     }
+    }
+   }
+  },
+  "vercel/next.js": {
+   "2021": {
+    "items": 40,
+    "left_out_bot_or_missing_author": 0,
+    "left_out_draft": 0,
+    "kept": 40,
+    "kept_opened_on_working_days": 24,
+    "merged_within_168_days": 29,
+    "median_days_from_opening_to_merging": 2.3454282407407407,
+    "split_after_days": {
+     "7": {
+      "merged": 22,
+      "closed_unmerged": 3,
+      "undecided": 15
+     },
+     "30": {
+      "merged": 26,
+      "closed_unmerged": 5,
+      "undecided": 9
+     },
+     "90": {
+      "merged": 29,
+      "closed_unmerged": 7,
+      "undecided": 4
+     },
+     "168": {
+      "merged": 29,
+      "closed_unmerged": 8,
+      "undecided": 3
+     }
+    }
+   },
+   "2022": {
+    "items": 40,
+    "left_out_bot_or_missing_author": 0,
+    "left_out_draft": 2,
+    "kept": 38,
+    "kept_opened_on_working_days": 31,
+    "merged_within_168_days": 29,
+    "median_days_from_opening_to_merging": 2.154502314814815,
+    "split_after_days": {
+     "7": {
+      "merged": 22,
+      "closed_unmerged": 3,
+      "undecided": 13
+     },
+     "30": {
+      "merged": 28,
+      "closed_unmerged": 3,
+      "undecided": 7
+     },
+     "90": {
+      "merged": 29,
+      "closed_unmerged": 3,
+      "undecided": 6
+     },
+     "168": {
+      "merged": 29,
+      "closed_unmerged": 4,
+      "undecided": 5
+     }
+    }
+   },
+   "2024": {
+    "items": 40,
+    "left_out_bot_or_missing_author": 0,
+    "left_out_draft": 4,
+    "kept": 36,
+    "kept_opened_on_working_days": 18,
+    "merged_within_168_days": 24,
+    "median_days_from_opening_to_merging": 0.5682523148148149,
+    "split_after_days": {
+     "7": {
+      "merged": 19,
+      "closed_unmerged": 10,
+      "undecided": 7
+     },
+     "30": {
+      "merged": 21,
+      "closed_unmerged": 10,
+      "undecided": 5
+     },
+     "90": {
+      "merged": 24,
+      "closed_unmerged": 11,
+      "undecided": 1
+     },
+     "168": {
+      "merged": 24,
+      "closed_unmerged": 12,
+      "undecided": 0
+     }
+    }
+   },
+   "2025": {
+    "items": 40,
+    "left_out_bot_or_missing_author": 0,
+    "left_out_draft": 0,
+    "kept": 40,
+    "kept_opened_on_working_days": 31,
+    "merged_within_168_days": 30,
+    "median_days_from_opening_to_merging": 0.64859375,
+    "split_after_days": {
+     "7": {
+      "merged": 27,
+      "closed_unmerged": 6,
+      "undecided": 7
+     },
+     "30": {
+      "merged": 29,
+      "closed_unmerged": 6,
+      "undecided": 5
+     },
+     "90": {
+      "merged": 30,
+      "closed_unmerged": 6,
+      "undecided": 4
+     },
+     "168": {
+      "merged": 30,
+      "closed_unmerged": 6,
+      "undecided": 4
+     }
+    }
+   },
+   "2026": {
+    "items": 40,
+    "left_out_bot_or_missing_author": 0,
+    "left_out_draft": 3,
+    "kept": 37,
+    "kept_opened_on_working_days": 37,
+    "merged_within_168_days": 28,
+    "median_days_from_opening_to_merging": 1.0782002314814816,
+    "split_after_days": {
+     "7": {
+      "merged": 24,
+      "closed_unmerged": 1,
+      "undecided": 12
+     },
+     "30": {
+      "merged": 26,
+      "closed_unmerged": 2,
+      "undecided": 9
+     },
+     "90": {
+      "merged": 26,
+      "closed_unmerged": 3,
+      "undecided": 8
+     },
+     "168": {
+      "merged": 28,
+      "closed_unmerged": 3,
+      "undecided": 6
+     }
+    }
+   }
+  }
+ },
+ "left_out_because_merges_do_not_show": [
+  "curl/curl",
+  "golang/go",
+  "pytorch/pytorch"
+ ]
+}
