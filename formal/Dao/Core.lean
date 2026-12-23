@@ -13,6 +13,7 @@ import Dao.Core.Communication.CrossModelResourceControl
 import Dao.Core.Communication.Completion
 import Dao.Core.Communication.ProjectionAudit
 import Dao.Core.Communication.SignalDecoderDuality
+import Dao.Core.Communication.SignalOrigin
 import Dao.Core.Communication.TotalCostPhaseMap
 import Dao.Core.Communication.TribalCutAlignment
 import Dao.Core.Communication.TwoSpeedCompression

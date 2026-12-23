@@ -10,9 +10,9 @@
 
 ## Summary
 
-- Total `.lean` files under `formal/Dao/`: `313`
-- Axiom tiers: `204` strict `#[]`, `0` legacy `.injEq` exempt, `88` Mathlib 3-ax, `12` quarantined strict `#[]`
-- Lifecycle tiers: `88` `spine`, `205` `extension`, `12` `quarantined`, `8` `tooling`
+- Total `.lean` files under `formal/Dao/`: `314`
+- Axiom tiers: `205` strict `#[]`, `0` legacy `.injEq` exempt, `88` Mathlib 3-ax, `12` quarantined strict `#[]`
+- Lifecycle tiers: `88` `spine`, `206` `extension`, `12` `quarantined`, `8` `tooling`
 - Status headers (`STATUS YYYY-MM-DD`): `10` `retracted`, `6` `narrowed`
 - External pins: `10` `nanoda-v1`, `15` `nanoda-v2`, `88` `nanoda-v3`, `19` `bridge-pinned`
 - Declaration-level contracts (`[[declaration_contracts]]`): `88`
@@ -56,6 +56,7 @@
 | [`Dao.Core.Communication.SerialStream`](Dao/Core/Communication/SerialStream.lean) | R0 Core | Communication | 0-ax strict `#[]` | — | spine | `nanoda-v3` |
 | [`Dao.Core.Communication.SharedSigns`](Dao/Core/Communication/SharedSigns.lean) | R0 Core | Communication | 0-ax strict `#[]` | — | spine | `nanoda-v3` |
 | [`Dao.Core.Communication.SignalDecoderDuality`](Dao/Core/Communication/SignalDecoderDuality.lean) | R0 Core | Communication | 0-ax strict `#[]` | — | extension | — |
+| [`Dao.Core.Communication.SignalOrigin`](Dao/Core/Communication/SignalOrigin.lean) | R0 Core | Communication | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Core.Communication.TotalCostPhaseMap`](Dao/Core/Communication/TotalCostPhaseMap.lean) | R0 Core | Communication | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Core.Communication.TribalCutAlignment`](Dao/Core/Communication/TribalCutAlignment.lean) | R0 Core | Communication | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Core.Communication.TwoSpeedCompression`](Dao/Core/Communication/TwoSpeedCompression.lean) | R0 Core | Communication | 0-ax strict `#[]` | — | extension | — |

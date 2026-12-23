@@ -1,0 +1,85 @@
+{
+ "all_eligible": {
+  "2": {
+   "kinds": {
+    "free_one": 162,
+    "none": 324,
+    "touch_many": 82,
+    "touch_one": 512
+   },
+   "mark_one": 990,
+   "total": 1080
+  },
+  "3": {
+   "kinds": {
+    "free_many": 24576,
+    "free_one": 737280,
+    "none": 612660,
+    "touch_many": 362804,
+    "touch_one": 1375640
+   },
+   "mark_one": 2753024,
+   "total": 3112960
+  },
+  "4": {
+   "kinds": {
+    "free_many": 496875000,
+    "free_one": 8969531250,
+    "none": 4089301240,
+    "touch_many": 4024584126,
+    "touch_one": 12345478384
+   },
+   "mark_one": 26093633750,
+   "total": 29925770000
+  }
+ },
+ "needing_exact": {
+  "2": {
+   "common_course": 627,
+   "free_one": 71,
+   "mark_one": 413,
+   "needs": 453,
+   "none_outside": 324,
+   "touch_one": 58
+  },
+  "3": {
+   "common_course": 2045464,
+   "free_many": 9996,
+   "free_one": 239634,
+   "mark_one": 922716,
+   "needs": 1067496,
+   "none_history": 20676,
+   "none_outside": 587882,
+   "touch_many": 46952,
+   "touch_one": 162356
+  }
+ },
+ "needing_sample": {
+  "4": {
+   "common_course": 72379,
+   "free_many": 537,
+   "free_one": 7323,
+   "mark_one": 23112,
+   "needs": 27621,
+   "none_history": 635,
+   "none_outside": 12779,
+   "pairs": 100000,
+   "seed": 20261223,
+   "touch_many": 2179,
+   "touch_one": 4168
+  },
+  "5": {
+   "common_course": 77619,
+   "free_many": 658,
+   "free_one": 6400,
+   "mark_one": 18233,
+   "needs": 22381,
+   "none_history": 458,
+   "none_outside": 9308,
+   "pairs": 100000,
+   "seed": 20261223,
+   "touch_many": 2304,
+   "touch_one": 3253
+  }
+ }
+}
