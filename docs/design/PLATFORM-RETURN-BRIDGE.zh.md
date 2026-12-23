@@ -2,7 +2,7 @@
 
 本文件说明 Route 3 条目 **T1-16**（平台规则收紧、局部监控盲区与返回路径）的形式侧补完，对应零公理 Lean 模块 [PlatformReturn.lean](../../formal/Dao/Alignment/Theory/PlatformReturn.lean)（`Dao.Alignment.Theory.PlatformReturn`）。
 
-> **并发与隔离说明：** 实时外部回顾性实证线 `T16-PLATFORM-RETURN-V1` 位于独立并发工作树 `neon/t16-gate0-1223`（目录 `empirical/external/t16-platform-return-v1/`，由另一活会话拥有）。本工作树**未触碰、未复制**该目录，仅只读对齐其 `PROTOCOL.md` 的命题名与边界口径。
+> **衔接说明：** 外部回顾性实证线 [`T16-PLATFORM-RETURN-V1`](../../empirical/external/t16-platform-return-v1/RESULTS.md)（整合设计见 [`T16-PLATFORM-RETURN-INTEGRATION.zh.md`](T16-PLATFORM-RETURN-INTEGRATION.zh.md)）已按协议止于 Gate 0 **`SUPPLY_LIMITED`**（未过硬闸门：`G0_DIFF`、`G0_OBS_i_A_Pre`、`G0_IRR`；Stage 2 结局数据未抓取、未评分）。本模块 `PlatformReturn.lean` 与整合线的 `PlatformReturnDynamics.lean` 等 4 个扩展模块零重名、正交互补。
 
 ## 1. 问题来源与已撤回的弱靶子
 
@@ -19,9 +19,9 @@
 
 ## 3. 预测关联 vs 因果识别 vs 规范判断的严格边界
 
-1. **实证预测 ≠ 因果闭环：** 即使并发工作树 `neon/t16-gate0-1223` 中的 `T1`/`T2`（`S_recourse → R_e`）在回顾性冻结对照上显著胜过 `R1`/`R2`/`B0`，也**仅支持事前底座结构的样本外预测关联**，绝不能排除外生监管/公共标准压力同时驱动高事前制衡与事后回调的混杂路径（对应 `confounderProducesIdenticalPrediction` 与 `predictiveAssociationRefutesEndogenousCert`）。
+1. **实证预测 ≠ 因果闭环：** 即使未来 `v2` 重开后 `T1`/`T2`（`S_recourse → R_e`）在回顾性冻结对照上显著胜过 `R1`/`R2`/`B0`，也**仅支持事前底座结构的样本外预测关联**，绝不能排除外生监管/公共标准压力同时驱动高事前制衡与事后回调的混杂路径（对应 `confounderProducesIdenticalPrediction` 与 `predictiveAssociationRefutesEndogenousCert`）。
 2. **上游因果证据须单列：** 任何向内生递归返回推进的主张，必须由 `C4_return_channel_evidence` 账本中的一手决策信道记录单独承担；缺乏直接上游记录的环节维持 `unmapped_yet`。
-3. **回顾性局限：** `T16-PLATFORM-RETURN-V1` 属于回顾性冻结预注册对照（`2018–2024` 结局已公开），**不是**前瞻性双盲实验；其样本供应与统计裁决（包括 `SUPPLY_LIMITED` / `PARTIAL` / `MIXED` / `DEFEATED`）完全以该并发工作树的结果为准，本形式模块不预支任何实证结论。
+3. **回顾性局限：** `T16-PLATFORM-RETURN-V1` 属于回顾性冻结预注册对照（`2018–2024` 结局已公开），**不是**前瞻性双盲实验；目前已在 Gate 0 诚实止于 **`SUPPLY_LIMITED`**（见 [`RESULTS.md`](../../empirical/external/t16-platform-return-v1/RESULTS.md)），本形式模块不预支任何实证结论。
 4. **规范评价独立（`独 ⊭`）：** 观测到收紧触发器（`TRIG-1..5`）、价格上涨或持续收紧，逻辑上均推不出「收费/改规必然不正当」或「平台必须永久免费维护」。价值取舍须在显式规范承诺下独立论证。
 
 ## 4. 核验范围与未覆盖项
