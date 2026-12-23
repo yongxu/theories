@@ -139,3 +139,16 @@
   - **判定 `KILL` 的真实败因**：(1) 结构算子 $\mathcal{S}$ 未胜过随机符号搭档复位对照 `C1b_StructYoked`（`55.6%` vs `54.4%`，`p_McN=0.5000`、`p_Wilc=0.6403`）；(2) `de19_reencode` 崩盘（`16.7% < 40.0%`）；(3) `C2c_SelfMonitorOff` 非平稳存活率高于 `M_Loop`（`62.2%` vs `55.6%`，代价为平稳对照跌至 `70.0%`）；(4) 跨分层 `ICC=0.017–0.448` 拉低有效集群样本量 `N_eff=6.44–60.56`。
 - **冷审 P1 保留注记（不修改冻结包）**：(a) `R6_VFF_CUSUM_RLS` 使用 `cusum_k=0.5 < E[|N(0,1)|]` 且无 `δ_max` 截断（不影响 `KILL` 判定）；(b) `C1a_MetaYoked` 在回滚步存在二次折半 `η`、`22/120` 搭档轨迹提前停机退回 `η=0, ρ=0`；(c) `cluster_block_bootstrap` 在 `N_clusters=3` 粒度重采样；(d) `CoupledEndogenousRevision.lean` 中 `cutSelfObsSys` 切断全部局部状态保持（1-bit 锁存），不特指高阶自观察。
 - **`L11` 与开放墙**：原封未动，保持 `open`。
+
+---
+
+## 七、后续攻关收口：P0 预检、无条件数学定理与 `compositional-chart-control-v1` 盲测（2026-12-23）
+
+1. **P0 数值预检（零改仓库）**：Henson & Seborg (1997) 双输入非等温放热 CSTR（`dt=0.15` min，`n=2, m=2`）一次性全过三门：`σ_min(L_Sylv)=0.2116`（`α=1`）/ `0.4437`（`α=5`，远高于 `0.15`）、标称 `6.7%` vs 神谕 `100.0%`、平面 RLS `13.3%`（`τ_trip < τ_RLS`）。
+2. **新增两份无条件形式模块（零触碰 `spine` 文件、`0 sorry`）**：
+   - [`GaugeAndCompositionalAtlas.lean`](../../formal/Dao/Core/Structure/GaugeAndCompositionalAtlas.lean)（Rank-0 `#[]`，`105` 声明零公理、`INJEQ_COUNT=0`）：规范/动力学共轭不可辨识墙 `Wall W1`（`gaugePlantConfoundingObsTraceEq`）、平凡稳定子唯一图册（`uniqueChartIffTrivialStabilizer`）、分解式组合图册严格胜过平面单体库（`compositionalAtlasStrictlyBeatsFlatBank`）。
+   - [`SwitchedContractionViability.lean`](../../formal/Dao/Analysis/Dynamics/SwitchedContractionViability.lean)（Rank-1 Mathlib 单向依赖 Rank-0）：`GL(n)` 等变反馈共轭不变性（`equivariantFeedbackConjugacy`）、Sylvester 条件数扰动界（`sylvesterChartConditioningBound`）、切换收缩存续证书（`switchedContractionViabilityCert`、`energyDropHandoffViabilityCert`、`switchedTrackingBallViability` 对接 `Fixpoint.Gfp`）及快切换反例（`fastSwitchingRefutesViability`）。
+3. **全新盲测 [`compositional-chart-control-v1/RESULTS.md`](../../empirical/synthetic/compositional-chart-control-v1/RESULTS.md)（冻结提交 `3e0110cdea`，`N_heldout=135`，零泄漏、零截断、`DE-31: external-standard-physics-sim`）**：
+   - **自动判决：`MIXED`**（`status.json`: `author-built`、`MIXED`，`5/5` 锁核验通过；`G5` 平稳 `96.7% ≥ 95%`、`total_yoked_truncations = 0`）。
+   - `zero_shot_composition`（`n=30`，`R4=0.0%`、`Oracle=100.0%`）：`M_CompLoop` 存活 **`40.0%`（`12/30`；条件 Phase-3 `12/18 = 66.7%`；`9` 次零神谕零样本图册命中）**——显著击败 `R8_FlatMultiModel_IMM`（`10.0%`, `9v0`, `p_McN=0.00195`, `p_Wilc=6.53e-5`）、`C1a_MetaYoked`（`0.0%`, `12v0`, `p_McN=0.000244`）、`C1b_StructYoked`（`20.0%`, `7v1`, `p_McN=0.0352`, `p_Wilc=0.00854`）；较升级版 `R7_EquivariantR6+` / `C2a_StructWriteBlock`（`23.3%`, `7/30`, 条件 Phase-3 `35.0%`）存活率近乎翻倍（`6v1`, `p_McN=0.0625`），但因 `n=30` 未达 `0.01` 且 Phase 1–2 早死 2 局拉低 `M_viab`（`-0.0072`），诚实记为 **`MIXED`**，**零 `v2` 调参、零重跑留出集**。
+   - **冷审 P1 保留注记（`0 P0 | 6 P1`，冻结包未改）**：(a) `R8` 未做 `nom_d2 < 4.5` 入库检查且召回阈值略异于 `S1`（不影响单体库无法表示未见 `(Φ_1, Ψ_1)` 的结构限制）；(b) `arms.py:534` 预烧入初值 `0.015` 在 `t=24` 被在线 `_finalize_sigma_0()` 覆写；(c) 若干注释滞后（`ZSC_HORIZON=420`、`glr_k=3.2`、Frobenius `0.70`、`bad_streak>=2`）；(d) `cstrVsQuadTankConditioningRatio` 引用的是 P0 门限 `0.15`（非实测 `0.2116`）；(e) 本轮仅在单一合成 ODE（`external-standard-physics-sim`）完成，`L11` / `Q14` 正半边仍为 `open`。
