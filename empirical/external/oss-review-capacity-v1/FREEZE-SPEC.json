@@ -4,11 +4,11 @@
   "registration_kind": "second look at a saved public snapshot, partly blind (PROTOCOL.md section 2); not a forecast",
   "note": "Written before the analysis was run on the saved files. run_analysis.py --real stops if any file below differs.",
   "locked_sha256": {
-    "empirical/external/oss-review-capacity-v1/PROTOCOL.md": "d59fbc411d90603ae3b5ae57d19b1b445c77919550dc527e5b4b60c9d6c0df8f",
-    "empirical/external/oss-review-capacity-v1/power.py": "ae9e4bbe4b404b4d1b2e2062a7d5aa30bb47572d2bd08d02e966ed7f8b4ed053",
-    "empirical/external/oss-review-capacity-v1/run_analysis.py": "90499197fbd8dcdfca2163fece4d56c2c589ec856b3543e1afa29a80babecc4e",
-    "empirical/external/oss-review-capacity-v1/structure_check.py": "427b6fc460c3984285644cab1f5119d5bbb11e65a5259f94d265654c19148b20",
-    "empirical/external/oss-review-capacity-v1/test_analysis.py": "63f0db7b011b5b0fe62dbf3d8239b2798f637b3df4cb498a1be0ce69bb72025e"
+    "empirical/external/oss-review-capacity-v1/PROTOCOL.md": "dbc8820ae2d9cad3890f12360047a617992588c486ebc4fd2675c978c8d7199c",
+    "empirical/external/oss-review-capacity-v1/power.py": "eb9e0cda77e7ea4a678dcebe37258592b813f515615249155ca5e392f80009d3",
+    "empirical/external/oss-review-capacity-v1/run_analysis.py": "45e808f08e46dd0ab50451d0212cc86cc54933318d9d2adf133602c416352024",
+    "empirical/external/oss-review-capacity-v1/structure_check.py": "388480b6b7c282e0cef72fecb05cc017199f0a9d380d3a91e12cf39a913d0860",
+    "empirical/external/oss-review-capacity-v1/test_analysis.py": "86ae135724c0046bd6118bf07b302c22ad7f74e84c87caba32b2462b8bb35d72"
   },
   "input_sha256": {
     "empirical/human/q5-bearer-return-v1/data/github_raw/ansible__ansible.json": "c2a40c8f3f4f1444befd9e1e13e7ff5084761d49ed738bb04af2b7a3ca819f88",

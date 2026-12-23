@@ -60,7 +60,9 @@ NARROW = (
     "This counts against one narrow version of 'only the mix changed': that extra weak work was "
     "refused while the accepted work was the same kind of work and was handled as before. It does "
     "not count against a mix change in which the accepted work itself became harder, needed more "
-    "rounds, or came from different people. These files cannot separate that from stretched reviewers."
+    "rounds, or came from different people. These files cannot separate that from stretched reviewers. "
+    "Nor can they separate either from slower authors, longer automated tests, a new way of landing "
+    "work, or drafts opened earlier; if one of these is the cause, even the narrow version stands."
 )
 WITHDRAW = "We withdraw the sentence 'accepted items now take much longer from opening to merging'."
 BURDEN_UNKNOWN = (
@@ -72,25 +74,31 @@ SHARED_EVENT = (
     "files cannot rule one out."
 )
 ONLY_KNOWN_PART = "The slowing shows only in the part that was already partly known before this plan was written."
-NOT_SINCE_2025 = "Slower than in 2021–22, but not slower than in 2025."
+NOT_SINCE_2025 = ("Slower than in 2021–22. Against 2025 no slowing was seen on average, which does not show "
+                  "that there was none.")
 NOT_DATED = "Slower than in 2021–22; these files do not date when the slowing began."
 LINK_YES = "The slowing was larger where submissions grew more."
 LINK_NO = "No link to growth was shown."
+M2B_BESIDE = {
+    UP: "Among items not refused, the undecided share rose.",
+    NOT_UP: "Among items not refused, the undecided share did not rise by a large amount either.",
+    UNCLEAR: "Among items not refused, it is unclear whether the undecided share rose.",
+}
 ROWS = {
     "slower_up": "Accepted items took longer from opening to merging, and a larger share of all items "
     "was still undecided after 90 days.",
     "slower_not_up": "Accepted items took longer from opening to merging. The share of all items still "
-    "undecided after 90 days did not rise by a large amount; M2b must be given beside it, because "
-    "quick refusals hold that share down.",
+    "undecided after 90 days did not rise by a large amount, but quick refusals can hold that share down.",
     "slower_unclear": "Accepted items took longer from opening to merging. Whether more was left "
     "undecided is unclear.",
     "not_much_slower_up": "Undecided. Accepted items did not take much longer from opening to merging, "
-    "but a larger share of all items was still undecided after 90 days. Either weak work was ignored, "
-    "or easy work was merged and good work was left. These files cannot tell which.",
+    "but a larger share of all items was still undecided after 90 days. Weak work may have been "
+    "ignored, easy work may have been merged and good work left, or refusals may simply have come later. "
+    "These files cannot tell which.",
     "changed_mix": "Fits a changed mix. Accepted items did not take much longer from opening to merging, "
     "more items were closed within 7 days without merging, and no sign of abandoned work was found at "
     "this size.",
-    "neither": "These measures show no sign of either story. Accepted items did not take much longer from "
+    "neither": "These measures support neither story. Accepted items did not take much longer from "
     "opening to merging, and neither quick closing nor abandoned work was shown to have risen.",
     "hidden": "Undecided. Accepted items did not take much longer from opening to merging, but quick "
     "refusals may be hiding abandoned work.",
@@ -102,7 +110,7 @@ ROWS = {
     "faster_other": "Accepted items took less time from opening to merging. This says nothing about how "
     "hard reviewers worked.",
     "unclear": "Undecided. Whether the time from opening to merging of accepted items changed is unclear. "
-    "M2 to M4 are described and do not decide.",
+    "M2 to M4b are described and do not decide.",
 }
 
 Item = namedtuple("Item", "created closed merged draft author")
@@ -324,11 +332,11 @@ def label_m1(values: dict, ratios: dict, lost_to_2026: bool) -> str:
     return UNCLEAR
 
 
-def share_change(projects, count, base=lambda i: True, minimum=1):
+def share_change(projects, count, base=lambda i: True, minimum=1, put_back=False):
     """Share in 2026 minus the mean of the shares in 2021 and 2022, per project."""
     out, thin = {}, {}
     for p in projects:
-        kept = {y: [i for i in sample(p["items"][y]) if base(i)] for y in (2021, 2022, 2026)}
+        kept = {y: [i for i in sample(p["items"][y], put_back) if base(i)] for y in (2021, 2022, 2026)}
         if any(len(v) < minimum for v in kept.values()):
             thin[p["name"]] = {y: len(v) for y, v in kept.items()}
             continue
@@ -346,27 +354,39 @@ def label_share(values: dict) -> str:
     return NOT_UP if s["interval90"][1] < SHARE_LARGE else UNCLEAR
 
 
-def share_measures(projects) -> dict:
+def share_measures(projects, put_back=False) -> dict:
+    """M2 to M4b. A NOT UP for M2 or M2b must also survive both guards of section 6."""
     undecided = lambda i: outcome(i, 90) == "undecided"
     spec = {
         "M2": dict(count=undecided),
         "M2b": dict(count=undecided, base=lambda i: outcome(i, 90) != "closed_unmerged", minimum=MIN_MERGED),
         "M3": dict(count=lambda i: outcome(i, 7) == "closed_unmerged"),
         "M4": dict(count=lambda i: outcome(i, 90) == "closed_unmerged" and outcome(i, 30) != "closed_unmerged"),
+        "M4b": dict(count=lambda i: outcome(i, 90) == "closed_unmerged",
+                    base=lambda i: outcome(i, 7) != "closed_unmerged", minimum=MIN_MERGED),
         "undecided_30_days_already_known": dict(count=lambda i: outcome(i, 30) == "undecided"),
     }
     out = {}
     for name, arguments in spec.items():
-        values, thin = share_change(projects, **arguments)
-        out[name] = {"values": values, "thin": thin, "label": label_share(values)}
+        values, thin = share_change(projects, put_back=put_back, **arguments)
+        label = label_share(values)
+        out[name] = {"values": values, "thin": thin, "label_alone": label, "label": label}
     guard_late_closing(out)
+    if not put_back:
+        back = share_measures(projects, put_back=True)
+        for name in out:
+            out[name]["with_bots_and_drafts"] = back[name]
+        for name in ("M2", "M2b"):
+            if back[name]["label"] != NOT_UP and out[name]["label"] == NOT_UP:
+                out[name]["label"] = UNCLEAR
     return out
 
 
 def guard_late_closing(measures: dict) -> None:
-    """Late closing can hide abandoned work, so NOT UP also needs M4 to be NOT UP."""
+    """Late closing can hide abandoned work, so NOT UP also needs M4 and M4b to be NOT UP."""
+    late = [measures[k]["label"] for k in ("M4", "M4b")]
     for name in ("M2", "M2b"):
-        if measures[name]["label"] == NOT_UP and measures["M4"]["label"] != NOT_UP:
+        if measures[name]["label"] == NOT_UP and late != [NOT_UP, NOT_UP]:
             measures[name]["label"] = UNCLEAR
 
 
@@ -484,13 +504,15 @@ def analyse(all_projects: list[dict]) -> dict:
               and all(r > 0 for r in link.values()))
 
     say = [ROWS[row], MEASURED]
+    if row == "slower_not_up":
+        say.append(M2B_BESIDE[shares["M2b"]["label"]])
     if final_label == SLOWER:
         say.append(NARROW)
         if s30["mean"] is None:
             say.append("Too few items for the 30-day version of M1.")
         elif s30["mean"] <= HALF:
             say.append(ONLY_KNOWN_PART)
-        say.append(NOT_SINCE_2025 if s2025["mean"] is not None and s2025["mean"] <= HALF else NOT_DATED)
+        say.append(NOT_SINCE_2025 if s2025["projects"] >= MIN_PROJECTS and s2025["mean"] <= HALF else NOT_DATED)
         say.append(LINK_YES if linked else LINK_NO)
     if final_label in (SLOWER, FASTER):
         say.append(SHARED_EVENT)
@@ -498,6 +520,10 @@ def analyse(all_projects: list[dict]) -> dict:
         say.append(WITHDRAW)
     if row in ("changed_mix", "neither", "hidden"):
         say.append(BURDEN_UNKNOWN)
+
+    def show_share(v):
+        return {"label": v["label"], "label_before_guards": v["label_alone"], "summary": summarise(v["values"]),
+                "by_project": v["values"], "too_few": v["thin"]}
 
     ratio_interval = interval90(list(ratios.values()))
     return {
@@ -522,8 +548,8 @@ def analyse(all_projects: list[dict]) -> dict:
         "control_2022_against_2021": {"summary": shift, "by_project": earlier_shift},
         "compared_with_2025_working_days": {"summary": s2025, "by_project": against_2025, "too_few": thin_2025},
         "M1_first_30_days_only": {"summary": s30, "by_project": early_part, "too_few": thin_early},
-        "shares": {k: {"label": v["label"], "summary": summarise(v["values"]), "by_project": v["values"],
-                       "too_few": v["thin"]} for k, v in shares.items()},
+        "shares": {k: {**show_share(v), "with_bots_and_drafts": show_share(v["with_bots_and_drafts"])}
+                   for k, v in shares.items()},
         "link_to_growth": {"correlations": link, "bar": bar, "yearly_growth": yearly, "june_growth": june,
                            "bar_met": linked},
         "projects": {p["name"]: describe(p) for p in projects},

@@ -28,6 +28,10 @@ def main() -> None:
         bots += sum(map(is_bot, items))
         drafts += sum(i.draft for i in items)
     kept, elsewhere = split_by_landing(projects)
+    for y in YEARS:
+        items = [i for p in kept for i in p["items"][y]]
+        print(f"{y}, {len(kept)} projects: {len(items)} items, bot or missing author {sum(map(is_bot, items))}, "
+              f"other drafts {sum(i.draft and not is_bot(i) for i in items)}")
     print(f"files {len(projects)}, hashes matching {hashes}, every item has the expected fields: {fields}")
     print(f"items {total}, bot or missing author {bots}, drafts {drafts}")
     print("left out as the plan names them:", {p["name"] for p in elsewhere} == LANDS_ELSEWHERE)

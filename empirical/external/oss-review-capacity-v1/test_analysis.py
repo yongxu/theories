@@ -36,7 +36,8 @@ def days(rng, median, spread):
     return max(1, round(DAY * median * math.exp(rng.gauss(0, spread))))
 
 
-def ordinary(rng, start, shift, open_share, accept_share, factor=1.0, hang_above=None, rounds=None, review=1.0):
+def ordinary(rng, start, shift, open_share, accept_share, factor=1.0, hang_above=None, rounds=None, review=1.0,
+             late_share=0.0):
     u = rng.random()
     if u < open_share:
         return Item(start, None, None, False, "User")
@@ -51,19 +52,21 @@ def ordinary(rng, start, shift, open_share, accept_share, factor=1.0, hang_above
                 return Item(start, None, None, False, "User")
             wait = max(1, round(DAY * 3 * factor * math.exp(shift + z)))
         return Item(start, start + wait, start + wait, False, "User")
+    if u < open_share + accept_share + late_share:
+        return Item(start, start + round(rng.uniform(31, 89) * DAY), None, False, "User")
     return Item(start, start + days(rng, 5, 1), None, False, "User")
 
 
-def world(rng, kind):
+def world(rng, kind, noise=0.3, factor=1.0):
     projects = []
     for k in range(13):
         items = {}
         for year in ra.YEARS:
             now = year == 2026
-            shift = rng.gauss(0, 0.3) + (rng.gauss(0, 0.3) if now else 0)
+            shift = rng.gauss(0, noise) + (rng.gauss(0, 0.3) if now else 0)
             open_share = min(0.6, max(0.02, 0.2 + rng.gauss(0, 0.03)))
-            options = {}
-            weak = 20 if now and kind in "CH" else 0
+            options = {"factor": factor} if now else {}
+            weak = 20 if now and kind in "CHI" else 0
             if kind == "B" and now:
                 options = {"factor": 3}
             if kind == "D" and now:
@@ -75,6 +78,9 @@ def world(rng, kind):
             accept = 0.6
             if kind == "H" and now:
                 open_share, accept = open_share + 0.15, 0.45
+            if kind == "I":
+                open_share, accept = open_share - 0.1, 0.5 if now else 0.6
+                options["late_share"] = 0.2 if now else 0.1
             batch = []
             for n in range(40):
                 start = at(f"{year}-06-01 00:00") + n * 7200
@@ -87,6 +93,19 @@ def world(rng, kind):
         projects.append({"name": f"invented/{k}", "items": items, "created": count, "merged": count,
                          "unmerged_closed": count, "june": {y: 100 + k * (y - 2020) for y in ra.YEARS}})
     return projects
+
+
+def by_hand(n, before, now, name=None):
+    """n equal projects, all items opened on a Monday to Wednesday. Each year is given as (merged, refused after
+    a day, undecided, closed on day 20). Merging took 1 day in 2021, 2022 and 2024 and 2 days in 2025 and 2026."""
+    def year(y, merged, refused, undecided, late=0):
+        t = at(f"{y}-06-0{ {2024: 3, 2025: 2}.get(y, 1) } 00:00")
+        w = DAY * (2 if y >= 2025 else 1)
+        return ([Item(t, t + w, t + w, False, "User")] * merged + [Item(t, t + DAY, None, False, "User")] * refused
+                + [Item(t, t + 20 * DAY, None, False, "User")] * late + [Item(t, None, None, False, "User")] * undecided)
+    count = {y: 1000 for y in ra.YEARS}
+    return [{"name": name or f"p{k}", "items": {y: year(y, *(now if y >= 2025 else before)) for y in ra.YEARS},
+             "created": count, "merged": count, "unmerged_closed": count, "june": count} for k in range(n)]
 
 
 def as_file(project):
@@ -108,11 +127,14 @@ def first_reading(projects):
     """Labels before the checks of section 6, and the row they lead to."""
     values, ratios, thin = ra.m1(projects)
     label = ra.label_m1(values, ratios, any(c[2026] < ra.MIN_MERGED for c in thin.values()))
-    s = {k: v["label"] for k, v in ra.share_measures(projects).items()}
+    shares = ra.share_measures(projects)
+    s = {k: v["label"] for k, v in shares.items()}
+    alone = {k: v["label_alone"] for k, v in shares.items()}
     row = ra.read_row(label, s["M2"], s["M2b"], s["M3"])
     # the row if accepted work is simply taken as not much slower: tests M2, M2b and M3 alone
     forced = ra.read_row(ra.NOT_MUCH_SLOWER, s["M2"], s["M2b"], s["M3"])
-    return {"label": label, "row": row, "forced": forced, **s}
+    return {"label": label, "row": row, "forced": forced, **s,
+            "fits without M4b": all(alone[k] == ra.NOT_UP for k in ("M2", "M2b", "M4")) and alone["M3"] == ra.UP}
 
 
 class Worlds(unittest.TestCase):
@@ -132,8 +154,9 @@ class Worlds(unittest.TestCase):
         self.assertGreaterEqual(slower, 0.85)
 
     def test_C_half_the_items_weak_and_refused_good_work_unchanged(self):
-        slower, quick, fits = self.rate("C", lambda r: r["label"] == ra.SLOWER, lambda r: r["M3"] == ra.UP,
-                                        lambda r: r["forced"] == "changed_mix")
+        slower, quick, fits, _ = self.rate("C", lambda r: r["label"] == ra.SLOWER, lambda r: r["M3"] == ra.UP,
+                                        lambda r: r["forced"] == "changed_mix",
+                                        lambda r: r["row"] == "changed_mix")
         self.assertLessEqual(slower, 0.08)
         self.assertGreaterEqual(quick, 0.85)
         self.assertGreaterEqual(fits, 0.60)
@@ -150,6 +173,12 @@ class Worlds(unittest.TestCase):
         self.assertLessEqual(fits, 0.10)
         self.assertGreaterEqual(without_m2b, 0.30)  # the fault M2b is there to repair
 
+    def test_I_abandoned_work_closed_late_and_hidden_by_quick_refusals(self):
+        fits, without_m4b = self.rate("I", lambda r: "changed_mix" in (r["row"], r["forced"]),
+                                      lambda r: r["fits without M4b"])
+        self.assertLessEqual(fits, 0.05)
+        self.assertGreaterEqual(without_m4b, 0.30)  # the fault M4b is there to repair
+
     def test_G_the_measure_cannot_tell_slow_reviewers_from_harder_work(self):
         said = {}
         for kind in ("G1", "G2"):
@@ -159,10 +188,12 @@ class Worlds(unittest.TestCase):
             for _ in range(20):  # the first full run that ends as SLOWER
                 result = ra.analyse(world(rng, kind))
                 if result["label"] == ra.SLOWER:
-                    said[kind] = result["what_we_say"][:3]
+                    said[kind] = result["what_we_say"]
                     break
-        self.assertEqual(said["G1"][1:], [ra.MEASURED, ra.NARROW])
-        self.assertEqual(said["G1"][1:], said["G2"][1:])
+        for sentences in said.values():
+            self.assertIn(ra.MEASURED, sentences)
+            self.assertIn(ra.NARROW, sentences)
+        self.assertEqual(len(said), 2)
 
 
 class SmallCases(unittest.TestCase):
@@ -238,9 +269,10 @@ class Rules(unittest.TestCase):
         self.assertEqual(ra.label_share({k: F((-1) ** k, 2) for k in range(13)}), ra.UNCLEAR)
 
     def test_late_closing_guard(self):
-        m = {k: {"label": ra.NOT_UP} for k in ("M2", "M2b")} | {"M4": {"label": ra.UP}}
-        ra.guard_late_closing(m)
-        self.assertEqual((m["M2"]["label"], m["M2b"]["label"]), (ra.UNCLEAR, ra.UNCLEAR))
+        for late in ("M4", "M4b"):
+            m = {k: {"label": ra.NOT_UP} for k in ("M2", "M2b", "M4", "M4b")} | {late: {"label": ra.UP}}
+            ra.guard_late_closing(m)
+            self.assertEqual((m["M2"]["label"], m["M2b"]["label"]), (ra.UNCLEAR, ra.UNCLEAR))
 
     def test_checks_can_fail(self):
         main = F(6, 10)
@@ -253,15 +285,50 @@ class Rules(unittest.TestCase):
 
     def test_undecided_among_work_not_refused(self):
         """The critic's case: 8/40 undecided before, 7/40 after 20 quick refusals."""
-        def year(y, merged, refused, undecided):
-            t = at(f"{y}-06-01 00:00")
-            return ([Item(t, t + DAY, t + DAY, False, "User")] * merged + [Item(t, t + DAY, None, False, "User")] * refused
-                    + [Item(t, None, None, False, "User")] * undecided)
-        p = {"name": "x", "items": {2021: year(2021, 24, 8, 8), 2022: year(2022, 24, 8, 8), 2026: year(2026, 9, 24, 7)}}
-        m = ra.share_measures([p])
-        self.assertEqual(m["M2"]["values"]["x"], F(7, 40) - F(1, 5))
-        self.assertEqual(m["M2b"]["values"]["x"], F(7, 16) - F(1, 4))
-        self.assertEqual(m["M3"]["values"]["x"], F(24, 40) - F(1, 5))
+        m = ra.share_measures(by_hand(1, (24, 8, 8), (9, 24, 7)))
+        self.assertEqual(m["M2"]["values"]["p0"], F(7, 40) - F(1, 5))
+        self.assertEqual(m["M2b"]["values"]["p0"], F(7, 16) - F(1, 4))
+        self.assertEqual(m["M3"]["values"]["p0"], F(24, 40) - F(1, 5))
+
+    def test_late_closing_among_work_not_refused_quickly(self):
+        """Closings on day 20: 4 of 32 items not refused quickly before, 7 of 16 in 2026. M4 does not move."""
+        m = ra.share_measures(by_hand(13, (24, 8, 4, 4), (8, 24, 1, 7)))
+        # before this rule the four labels read NOT UP, NOT UP, NOT UP, UP: "fits a changed mix"
+        self.assertEqual([m[k]["label"] for k in ("M2", "M2b", "M3")], [ra.UNCLEAR, ra.UNCLEAR, ra.UP])
+        self.assertEqual([m[k]["label_alone"] for k in ("M2", "M2b", "M4")], [ra.NOT_UP] * 3)
+        self.assertEqual(m["M4"]["values"]["p0"], 0)
+        self.assertEqual(m["M4b"]["values"]["p0"], F(7, 16) - F(4, 32))
+
+    def test_undecided_drafts_put_back(self):
+        """2026: 3 of 33 undecided once 7 undecided drafts are left out, 10 of 40 with them. Before: 4 of 40."""
+        projects = by_hand(13, (24, 12, 4), (20, 10, 10))
+        for p in projects:
+            p["items"][2026][-7:] = [i._replace(draft=True) for i in p["items"][2026][-7:]]
+        m = ra.share_measures(projects)["M2"]
+        self.assertEqual(m["label"], ra.UNCLEAR)
+        self.assertEqual((m["label_alone"], m["values"]["p0"]), (ra.NOT_UP, F(3, 33) - F(1, 10)))
+        self.assertEqual(m["with_bots_and_drafts"]["values"]["p0"], F(10, 40) - F(1, 10))
+
+    def test_slower_is_told_with_the_undecided_share_among_work_not_refused(self):
+        """M2 stays at 8 of 40. M2b: 8 of 32 before; in 2026 8 of 20, 8 of 32, or 8 of 16 in 4 projects only."""
+        for refused, sentence in (((20,) * 13, "the undecided share rose."), ((8,) * 13, "by a large amount either."),
+                                  ((8,) * 9 + (24,) * 4, "it is unclear whether the undecided share rose.")):
+            projects = [by_hand(1, (24, 8, 8), (32 - r, r, 8), name=f"p{k}")[0] for k, r in enumerate(refused)]
+            result = ra.analyse(projects)
+            self.assertEqual(result["reading_row"], "slower_not_up")
+            self.assertTrue(any(s.startswith("Among items not refused") and s.endswith(sentence)
+                                for s in result["what_we_say"]), result["what_we_say"])
+
+    def test_no_word_on_2025_from_a_few_projects(self):
+        """2025 waits equal those of 2026, so the mean is 0.50; only the number of projects differs."""
+        for with_2025, said in ((13, True), (11, True), (10, False), (3, False)):
+            projects = by_hand(13, (24, 8, 8), (24, 8, 8))
+            for p in projects[with_2025:]:
+                p["items"][2025] = []
+            result = ra.analyse(projects)
+            self.assertEqual(result["compared_with_2025_working_days"]["summary"]["mean"], ra.HALF)
+            self.assertEqual(ra.NOT_SINCE_2025 in result["what_we_say"], said, with_2025)
+            self.assertEqual(ra.NOT_DATED in result["what_we_say"], not said)
 
     def test_every_combination_has_a_row(self):
         used = {ra.read_row(a, b, c, d) for a in (ra.SLOWER, ra.FASTER, ra.NOT_MUCH_SLOWER, ra.UNCLEAR)
@@ -271,7 +338,8 @@ class Rules(unittest.TestCase):
 
     def test_sentences_match_the_plan(self):
         for text in (*ra.ROWS.values(), ra.MEASURED, ra.NARROW, ra.WITHDRAW, ra.BURDEN_UNKNOWN, ra.SHARED_EVENT,
-                     ra.ONLY_KNOWN_PART, ra.NOT_SINCE_2025, ra.NOT_DATED, ra.LINK_YES, ra.LINK_NO):
+                     ra.ONLY_KNOWN_PART, ra.NOT_SINCE_2025, ra.NOT_DATED, ra.LINK_YES, ra.LINK_NO,
+                     *ra.M2B_BESIDE.values()):
             self.assertIn(text, PLAN)
         for row in ra.ROWS.values():
             self.assertRegex(row, "from opening to merging")
@@ -296,8 +364,8 @@ class Files(unittest.TestCase):
             result = json.loads((Path(d) / "out.json").read_text())
         self.assertEqual(result["data"], "INVENTED")
         self.assertEqual(result["M1"]["by_project"], ra.plain(ra.analyse(projects)["M1"]["by_project"]))
-        for name in ("M2", "M2b", "M3", "M4", "undecided_30_days_already_known"):
-            self.assertIn(name, result["shares"])
+        for name in ("M2", "M2b", "M3", "M4", "M4b", "undecided_30_days_already_known"):
+            self.assertIn("by_project", result["shares"][name]["with_bots_and_drafts"])
         first = result["projects"]["invented/0"]["2026"]
         self.assertEqual((first["items"], first["left_out_bot_or_missing_author"], first["left_out_draft"], first["kept"]),
                          (40, 1, 1, 38))

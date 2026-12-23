@@ -1,18 +1,19 @@
 #!/usr/bin/env python3
 """How often would the plan's label come out right? Invented data only.
 
-    python3 -B power.py calm | noisy | other | shares   prints one part of the table
+    python3 -B power.py calm | noisy | other | shares | checks   prints one part of the figures
 
 The label rule is the one in run_analysis.py, before its checks. Waits are drawn as
 the logarithm of days: median 3 days, spread 2; 13 projects; 24 merged items in each
 baseline year and 22 in 2026, before the 168-day cut. All of these are assumptions.
 """
+from collections import Counter
 import math
 import random
 import sys
 
 from run_analysis import (ALPHA, FASTER, FOLLOW_UP_DAYS, HALF, NOT_MUCH_SLOWER, SLOWER, UP, NOT_UP,
-                          chance_longer, label_m1, label_share, median_log_ratio, summarise)
+                          analyse, chance_longer, label_m1, label_share, median_log_ratio, summarise)
 from fractions import Fraction
 
 SEED = 20261223
@@ -76,6 +77,24 @@ def share_rates(rise, noise, runs, items):
     return up / runs, not_up / runs
 
 
+def after_checks(runs):
+    """The whole program on invented items: the label before and after the checks, and C2 beside M1."""
+    from test_analysis import world  # invented worlds; imported late because the tests import this file
+    for ratio in (1, 1.5, 2):
+        for name, noise in YEAR_NOISE.items():
+            rng = random.Random(f"{SEED}/checks/{ratio}/{noise}")
+            before, after, failed, means = Counter(), Counter(), Counter(), []
+            for _ in range(runs):
+                r = analyse(world(rng, "A", noise=noise, factor=ratio))
+                before[r["label_before_checks"]] += 1
+                after[r["label"]] += 1
+                failed.update(r["failed_checks"])
+                c2 = r["M1_checks"]["C2 only Monday to Friday counted in the wait"]["summary"]["mean"]
+                means.append((float(r["M1"]["summary"]["mean"]), float(c2)))
+            print(name, ratio, "before", dict(before), "after", dict(after), "failed", dict(failed),
+                  "mean M1 %.3f, C2 %.3f" % tuple(sum(m) / runs for m in zip(*means)), flush=True)
+
+
 def main(part: str) -> None:
     if part in YEAR_NOISE:
         for ratio in (1, 1.5, 2, 3):
@@ -91,8 +110,10 @@ def main(part: str) -> None:
             for rise in (0, 0.05, 0.10):
                 print("share", name, rise, "M2 up, not up %.2f %.2f" % share_rates(rise, noise, 1000, (38, 38)),
                       "| M2b %.2f %.2f" % share_rates(rise, noise, 1000, (31, 20)), flush=True)
+    elif part == "checks":
+        after_checks(200)
     else:
-        raise SystemExit("choose calm, noisy, other or shares")
+        raise SystemExit("choose calm, noisy, other, shares or checks")
 
 
 if __name__ == "__main__":
