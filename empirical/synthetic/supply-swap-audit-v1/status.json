@@ -1,6 +1,6 @@
 {
   "declared_caveats": [
-    "overall_verdict is the Part A label of the frozen reading rule, not a pass or a fail. Part B labels: follows (louder part) and settled_neither (equal loudness).",
+    "overall_verdict MIXED was set by the coordinator at landing, because the repository allows only a fixed list of words. The frozen rule gives labels, not a pass or a fail. Part A label: tie_breaker. Part B labels: follows (louder part) and settled_neither (equal loudness).",
     "Author-built learner and worlds. The result corrects the telling of WM3 and is not evidence about people, animals or trained language models.",
     "The high score in untied worlds was expected from the argument in PROTOCOL.md 1b and 1c. The new information is the tied worlds, the search counts and Part B.",
     "The share of tied worlds (55 of 120) is a property of the training-set generator.",
@@ -14,8 +14,8 @@
   "external_private_files": [],
   "freeze_spec_path": "empirical/synthetic/supply-swap-audit-v1/FREEZE-SPEC.json",
   "freeze_spec_sha256": "1fdf7a2c02967b500b4a27a5fae2db696cba7b84b1e9a471a28148bcb7a7c2cb",
-  "manifest_sha256": "ccd5b2547fb7d28bf3719d142f535f750906a19565f8b3b823e3811d2e0f70b1",
-  "overall_verdict": "TIE_BREAKER",
+  "manifest_sha256": "3cc58f97a8655b4b4a0935bec2b8a7cf1cd0fa282c540bffc012ca46c89b02d3",
+  "overall_verdict": "MIXED",
   "quarantined": false,
   "results_path": "empirical/synthetic/supply-swap-audit-v1/RESULTS.md",
   "results_sha256": "9531f63cc4d723ae264e00645b94006ec8f5af84877b5c6f25588f4d8a5a6efa",
