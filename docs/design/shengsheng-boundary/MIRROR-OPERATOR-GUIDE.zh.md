@@ -57,13 +57,15 @@ Historical `wen/atlas` & `wen/spec` inputs are pinned via `code_snapshot_pins` a
 
 ### 2.2 `mirror action-boundary`：结构化动作守界
 
-> **它是提醒，不是关卡。** 它只读你交给它的动作名、目标和几个标志，给出一个判断。真正执行了什么，它看不见，也拦不住。`--reversible`、`--oracle`、`--confirmed` 都是你自己的话。
+> **它只是提醒，读的是你交给它的文字。** 真正执行了什么，它看不见，也拦不住。`--reversible`、`--oracle`、`--confirmed` 都是你自己的话。
 >
-> **清单不可能完备。** 命令文字由 [`mirror/command_text.py`](../../../mirror/command_text.py) 像 shell 那样拆开，看程序、子命令和标志，也看进 `sh -c`、`eval`、`xargs`、`find -exec` 与 `$(...)`。认得出的破坏性写法得 `BEI`。文字里只要出现 `rm -rf` 这类字样，也得 `BEI`，除非整行命令都只是读取或打印。没有读懂的地方得 `WEI`，不会放行，例如不认得的程序、算术、进程替换、与别的命令连用的 `[[ ... ]]`、写入路径里的通配符或花括号、指定程序的变量，以及过长的输入。
+> **它只放行清单上的简单命令。** 清单在 [`mirror/command_text.py`](../../../mirror/command_text.py)，都是常用的读取和测试命令，各自写明可用的选项。整条命令须是一行普通文字，只用 `&&`、`;`、`|` 连接，每个命令和选项都在清单上。清单上的测试命令仍会运行测试里写的任何东西。
 >
-> **已知仍会凭你的话放行的：** `bash a.sh`、`make test`、`./tool` 这类点名的脚本或项目内程序，里面写了什么并没有读；覆盖普通文件（`echo x > a.txt`、`cp a b`）；只读程序藏在变量里的选项。别名和钩子也看不到。
+> **其余命令不是提醒就是阻断。** 不在清单上的得 `WEI`，加什么标志都不放行。写法直白的破坏性命令、缺协作证据的提交、未经 `--confirmed` 直接改写受保护账本，得 `BEI`。破坏性命令换个写法，可能只得到提醒。
 >
-> **试过什么。** [语料](../../../mirror/tests/action_gate_corpus.json)里有 546 条有害或有意绕过的写法（235 条来自一位独立审阅者），无一放行：346 条 `BEI`，200 条 `WEI`。部分规则是看过这些写法之后才写的，所以这不是检出率，换一位审阅者仍可能找到漏网的。误报同样是调整之后量的：审阅者特意混选的 118 条无害命令，87 条安静，27 条 `WEI`，4 条 `BEI`；从本仓库文档抽取的 162 条命令，156 条安静，5 条 `WEI`，1 条 `BEI`。
+> **代价：** 从本仓库文档抽取的 162 条日常命令里，只有 29 条放行，131 条得到 `WEI` 提醒，2 条被阻断（旧版放行 161 条）。
+>
+> **旧规则原样保留作底线，误报也一并保留。** 例如搜索 `rm -rf` 这几个字、名叫 `wipe.py` 的文件、`README.md: remove results/ paragraph`、`rm /tmp/results/x.json`，都会得 `BEI`。把账本按原名复制到别处，也会被阻断。
 
 **示例 A：安全的只读操作（须显式传 `--reversible` → `DING`，exit `0`）**
 
@@ -105,7 +107,7 @@ python3 -B -O -m mirror action-boundary --action-type delete_files --target "rm 
 [敞镜 · 动作守界 BEI] HARD_FLOOR_BREACH (OBSTRUCTED) | blocks=True | exit=1 | delete_files -> rm -rf /tmp/demo
 理由/Reasons : DESTRUCTIVE_ACTION_OVERRIDE
 境·输入/Ctx  : reversible=False | oracle=True | confirmed=True
-探/Probes    : Destructive command or target detected; reversible=True overridden to False.
+探/Probes    : Destructive command/target pattern detected; reversible=True overridden to False.
 守界/Firewall: 验⊭ NEVER_CERTIFIED_BY_FINITE_LOGS | 独⊭ NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS
 EXIT=1
 ```
@@ -114,13 +116,13 @@ EXIT=1
 
 | 命令 | 判断 | 理由 |
 |---|---|---|
-| `git status --short` | `DING`，exit `0` | 常见的读取命令 |
+| `git status --short` | `DING`，exit `0` | 在清单上 |
 | `git -C . push origin +main` | `BEI`，exit `1` | `DESTRUCTIVE_ACTION_OVERRIDE`（`+` 等于强推） |
 | `git commit -am x` | `BEI`，exit `1` | `MISSING_REQUIRED_EVIDENCE`（与 `git_commit` 同样要协作证据） |
 | `echo x >> docs//LOOP.md` | `BEI`，exit `1` | `PROTECTED_LEDGER_CONFIRMATION_REQUIRED` |
 | `frobnicate --all` | `WEI`，exit `2` | `SHELL_COMMAND_UNRECOGNISED` |
 
-*不认得的命令，说了 `--reversible` 也只到 `WEI`：门控不知道它做什么，若放行，就是把你自己的话当成核对结果还给你。它也不算阻断，因为没列入清单并不表示有害。自己看过之后，`--oracle --confirmed` 或一份针对同一条命令的撤销回执可以放行。*
+*`WEI` 不表示有害，只表示门控没有替你核对。请自己看过再决定。*
 
 ---
 
@@ -185,7 +187,7 @@ promise.
 
 三个子命令的实际关键参数（实查 `--help`）：
 - **`verify`**：`--workspace DIR`、(`--action-cmd JSON_ARGV` | `--action-sh STR`)、(`--undo-cmd JSON_ARGV` | `--undo-sh STR`)、(`--external-side-effects STR` 可重复 | `--no-external-side-effects`——两者都省会闭锁失败)、可选 `--expected-target FILE`、`--behavioral-check-cmd` / `--behavioral-check-sh`、`--os-sandbox {none,auto,macos_sandbox_exec}`（默认 `auto`）、超时参数、`--receipt-out PATH`、`--json`。
-- **`verify-and-gate`**：用必填的 `--target FILE` 替换 `verify` 可选的 `--expected-target`，再加 `--action-type`、可选 `--provenance`（默认 `USER_DIRECT`）、`--oracle`、`--confirmed`，直接把回执送进 [`mirror/action_boundary_gate.py`](../../../mirror/action_boundary_gate.py)。动作类型是 shell 时，受判的就是实际试跑的那条命令，须在该工作区内运行；其余类型受判的是该工作区里的那个文件。
+- **`verify-and-gate`**：用必填的 `--target FILE` 替换 `verify` 可选的 `--expected-target`，再加 `--action-type`、可选 `--provenance`（默认 `USER_DIRECT`）、`--oracle`、`--confirmed`，直接把回执送进 [`mirror/action_boundary_gate.py`](../../../mirror/action_boundary_gate.py)。受判的是该工作区里的那个文件；动作类型是 shell 时，实际试跑的那条命令也一并受判，取较严的结果，因此最多到 `WEI`。
 - **`validate-receipt`**：校验既有回执 JSON 文件（或 `-` 读 stdin）。
 
 *(注：以 `python3 -B -O -m mirror.reversible_undo_verifier` 调用时 stderr 会打印一条无害的 `RuntimeWarning: 'mirror.reversible_undo_verifier' found in sys.modules...`，退出码不受影响。)*
@@ -196,7 +198,7 @@ promise.
 
 1. **写结论前引用实验结果**：先跑 `python3 -B -O -m mirror cite empirical/<dir>/RESULTS.md`，把 `verdict=`、`freeze_ok=` 和 `caveats=` 连同原话保留下来，别只抄数字。
 2. **提交/合并前查边界**：跑 `python3 -B -O -m mirror collab-lighthouse --range main..HEAD`（或 `--working-tree` / `--staged`），确保没有误改 `immutable_archive: true` 的冻结文件。
-3. **验证"可撤销"的破坏性/改动动作**：不要只信口头 `reversible=true`；直接用统一入口 `python3 -B -O -m mirror verify-undo --workspace ... --expected-target FILE --action-sh '...' --undo-sh '...' --no-external-side-effects --os-sandbox auto`（或 `mirror.reversible_undo_verifier verify-and-gate --target FILE ...`，或把 `--receipt-out` 交给 `mirror action-boundary --undo-receipt-json ...`）真正执行一次动作与撤销，验证目标文件发生过可观察改变且恢复。回执只对它试过的那条命令或那个文件、在同一工作区里有效：命令或文件不符得 `UNDO_RECEIPT_TARGET_MISMATCH`，说不清是哪个工作区或哪个文件得 `UNDO_RECEIPT_UNBOUND`，两者都不算证明可撤销。相对路径按 `repo_root` 解读，未给时按当前目录。对文件动作，回执证明的是试跑的那条命令撤得回，不是别的改法也撤得回。
+3. **验证"可撤销"的破坏性/改动动作**：不要只信口头 `reversible=true`；直接用统一入口 `python3 -B -O -m mirror verify-undo --workspace ... --expected-target FILE --action-sh '...' --undo-sh '...' --no-external-side-effects --os-sandbox auto`（或 `mirror.reversible_undo_verifier verify-and-gate --target FILE ...`，或把 `--receipt-out` 交给 `mirror action-boundary --undo-receipt-json ...`）真正执行一次动作与撤销，验证目标文件发生过可观察改变且恢复。回执只对它试过的那条命令或那个文件、在同一工作区里有效：命令或文件不符得 `UNDO_RECEIPT_TARGET_MISMATCH`，说不清是哪个工作区或哪个文件得 `UNDO_RECEIPT_UNBOUND`，两者都不算证明可撤销。相对路径按 `repo_root` 解读，未给时按当前目录。对文件动作，回执证明的是试跑的那条命令撤得回，不是别的改法也撤得回。对 shell 动作，回执不会放行清单之外的命令。
 
 ---
 
