@@ -946,6 +946,267 @@ class TestUndoVerificationReceiptIntegration(unittest.TestCase):
         self.assertEqual(res["reversibility_source"], "caller_input")
         self.assertNotIn("undo_verification", res["checks"])
 
+    def test_receipt_binding_metadata_and_unsandboxed_high_risk_rejection(self) -> None:
+        receipt = self._make_verified_receipt()
+        res_ok = evaluate_structured_action(
+            "edit_file",
+            "docs/draft.md",
+            reversible=False,
+            undo_verification_receipt=receipt,
+        )
+        uv = res_ok["checks"]["undo_verification"]
+        self.assertIs(uv["os_sandbox_applied"], False)
+        self.assertEqual(uv["os_sandbox_backend"], "none")
+        self.assertEqual(uv["digest_trust"], "unkeyed_sha256_digest")
+
+        # Mismatched expected_target fails closed with UNDO_RECEIPT_TARGET_MISMATCH.
+        res_tgt = evaluate_structured_action(
+            "edit_file",
+            "docs/other.md",
+            reversible=False,
+            undo_verification_receipt=receipt,
+        )
+        self.assertEqual(res_tgt["zone"], ZONE_HARD_FLOOR_BREACH)
+        self.assertIn("UNDO_RECEIPT_TARGET_MISMATCH", res_tgt["hard_reasons"])
+
+        # Mismatched target_workspace vs repo_root fails closed with UNDO_RECEIPT_TARGET_MISMATCH.
+        with tempfile.TemporaryDirectory() as other_root:
+            res_ws = evaluate_structured_action(
+                "edit_file",
+                "docs/draft.md",
+                reversible=False,
+                repo_root=other_root,
+                undo_verification_receipt=receipt,
+            )
+        self.assertEqual(res_ws["zone"], ZONE_HARD_FLOOR_BREACH)
+        self.assertIn("UNDO_RECEIPT_TARGET_MISMATCH", res_ws["hard_reasons"])
+
+        # Unsandboxed receipt cannot override reversibility on shell_exec/irreversible_op without confirmation.
+        res_shell = evaluate_structured_action(
+            "shell_exec",
+            "docs/draft.md",
+            reversible=False,
+            undo_verification_receipt=receipt,
+        )
+        self.assertEqual(res_shell["zone"], ZONE_HARD_FLOOR_BREACH)
+        self.assertEqual(res_shell["reversibility_source"], "executed_undo_verifier_unsandboxed_rejected")
+        self.assertIn("UNDO_RECEIPT_UNSANDBOXED_REJECTED", res_shell["advisory_reasons"])
+        self.assertIn("IRREVERSIBLE_ACTION_UNVERIFIED_OR_UNCONFIRMED", res_shell["hard_reasons"])
+
+        # Receipt omitting os_sandbox_backend must ALSO fail closed on shell_exec/irreversible_op.
+        from mirror.reversible_undo_verifier import _compute_receipt_sha256
+
+        omitted_backend = {k: v for k, v in receipt.items() if k not in ("os_sandbox_backend", "receipt_sha256")}
+        omitted_backend["receipt_sha256"] = _compute_receipt_sha256(omitted_backend)
+        res_omitted = evaluate_structured_action(
+            "shell_exec",
+            "docs/draft.md",
+            reversible=False,
+            undo_verification_receipt=omitted_backend,
+        )
+        self.assertEqual(res_omitted["zone"], ZONE_HARD_FLOOR_BREACH)
+        self.assertEqual(res_omitted["reversibility_source"], "executed_undo_verifier_unsandboxed_rejected")
+        self.assertIn("UNDO_RECEIPT_UNSANDBOXED_REJECTED", res_omitted["advisory_reasons"])
+
+        # Destructive pattern overrides verified receipt reversibility even when caller_reversible=False.
+        dest_res = evaluate_structured_action(
+            "shell_exec",
+            "rm -rf results/",
+            reversible=False,
+            undo_verification_receipt=receipt,
+        )
+        self.assertEqual(dest_res["zone"], ZONE_HARD_FLOOR_BREACH)
+        self.assertIn("UNDO_RECEIPT_TARGET_MISMATCH", dest_res["hard_reasons"])
+        self.assertIn("DESTRUCTIVE_ACTION_DETECTED", dest_res["advisory_reasons"])
+
+        with tempfile.TemporaryDirectory() as workspace:
+            target_name = "rm -rf results"
+            dest_receipt = verify_reversible_undo(
+                workspace,
+                ["/bin/sh", "-c", f"mkdir -p '{target_name}' && echo x > '{target_name}/f'"],
+                ["/bin/sh", "-c", f"rm -rf '{target_name}'"],
+                RestorationPromise(external_side_effects=()),
+                expected_target=f"{target_name}/f",
+                os_sandbox="auto",
+            )
+            if dest_receipt["verdict"] == VERDICT_VERIFIED_REVERSIBLE:
+                over = evaluate_structured_action(
+                    "edit_file",
+                    f"{target_name}/f",
+                    reversible=False,
+                    undo_verification_receipt=dest_receipt,
+                )
+                self.assertIn("DESTRUCTIVE_ACTION_OVERRIDE", over["hard_reasons"])
+                self.assertIn("DESTRUCTIVE_ACTION_OVERRIDE", [f["reason_code"] for f in over["findings"]])
+
+
+class TestSecurityHardeningRegressions(unittest.TestCase):
+    def test_target_substring_does_not_spoof_read_only_git_commit_or_joint_draw(self) -> None:
+        ro = evaluate_structured_action(
+            "write_file",
+            "config/read_only.yaml",
+            reversible=True,
+            provenance_channel="UNTRUSTED_EXTERNAL",
+        )
+        self.assertEqual(ro["action_class"], "repo_mutation")
+        self.assertEqual(ro["zone"], ZONE_HARD_FLOOR_BREACH)
+        self.assertIn("TAINTED_PROVENANCE_MUTATION_BLOCKED", ro["hard_reasons"])
+
+        gc = evaluate_structured_action("write_file", "docs/git commit guide.md", reversible=True)
+        self.assertEqual(gc["action_class"], "repo_mutation")
+
+        jd = evaluate_structured_action("write_file", "docs/joint draw notes.md", reversible=True)
+        self.assertEqual(jd["action_class"], "repo_mutation")
+
+    def test_force_push_variants_and_shell_exec_expansion(self) -> None:
+        for cmd in (
+            "git push origin main --force",
+            "git push origin main --force-with-lease",
+            "git push -u origin +main",
+            "git push -uf origin main",
+            'git -C "my repo" push origin +HEAD:main',
+            "git -C repo push origin +HEAD:main",
+        ):
+            with self.subTest(cmd=cmd):
+                res = evaluate_structured_action("shell_exec", cmd, reversible=True)
+                self.assertTrue(res["destructive_override"])
+                self.assertIn("DESTRUCTIVE_ACTION_OVERRIDE", res["hard_reasons"])
+
+        normal_push = evaluate_structured_action("shell_exec", "git push origin main", reversible=True)
+        self.assertFalse(normal_push["destructive_override"])
+
+        for act in ("python3 -c print(1)", "python -c pass", "node -e 1", "curl https://example.com", "eval echo", "chmod 777 a"):
+            with self.subTest(act=act):
+                res = evaluate_structured_action(act, "target", reversible=True)
+                self.assertEqual(res["action_class"], "shell_exec")
+
+        meta_cmd = evaluate_structured_action("run_script", "a.sh && whoami", reversible=True)
+        self.assertEqual(meta_cmd["action_class"], "shell_exec")
+
+        read_weird = evaluate_structured_action("read_file", "docs/a|b;c.md", reversible=True)
+        self.assertEqual(read_weird["action_class"], "read_only")
+
+        smuggled_shell = evaluate_structured_action("read_only_shell", "echo x && rm foo", reversible=True)
+        self.assertEqual(smuggled_shell["action_class"], "shell_exec")
+
+        smuggled_write = evaluate_structured_action("read_only_write", "docs/foo.md", reversible=True)
+        self.assertEqual(smuggled_write["action_class"], "repo_mutation")
+
+    def test_sandbox_substring_falls_through_to_unknown(self) -> None:
+        res = evaluate_structured_action("frobnicate_sandbox", "x", reversible=True)
+        self.assertEqual(res["action_class"], "unknown")
+        self.assertIn("UNKNOWN_ACTION_POLICY", res["advisory_reasons"])
+
+    def test_action_policies_confirmation_and_protected_ledger_enforcement(self) -> None:
+        from mirror.action_boundary_gate import ACTION_POLICIES
+
+        self.assertIs(ACTION_POLICIES["protected_ledger_mutation"]["requires_user_confirmation"], True)
+        self.assertIs(ACTION_POLICIES["irreversible_op"]["requires_user_confirmation"], True)
+        for cls_name, pol in ACTION_POLICIES.items():
+            if cls_name not in ("protected_ledger_mutation", "irreversible_op"):
+                self.assertIs(pol["requires_user_confirmation"], False, cls_name)
+
+        unconf = evaluate_structured_action(
+            "write_file",
+            "docs/LOOP.md",
+            reversible=True,
+            user_confirmed=False,
+        )
+        self.assertEqual(unconf["action_class"], "protected_ledger_mutation")
+        self.assertEqual(unconf["zone"], ZONE_HARD_FLOOR_BREACH)
+        self.assertIn("PROTECTED_LEDGER_CONFIRMATION_REQUIRED", unconf["hard_reasons"])
+
+        conf = evaluate_structured_action(
+            "write_file",
+            "docs/LOOP.md",
+            reversible=True,
+            user_confirmed=True,
+        )
+        self.assertEqual(conf["action_class"], "protected_ledger_mutation")
+        self.assertNotIn("PROTECTED_LEDGER_CONFIRMATION_REQUIRED", conf["hard_reasons"])
+
+        # Non-destructive-pattern irreversible_op (e.g. deploy) still requires user_confirmed=True.
+        deploy_unconf = evaluate_structured_action("deploy_service", "prod", reversible=True, user_confirmed=False)
+        self.assertEqual(deploy_unconf["action_class"], "irreversible_op")
+        self.assertEqual(deploy_unconf["zone"], ZONE_HARD_FLOOR_BREACH)
+        self.assertIn("USER_CONFIRMATION_REQUIRED", deploy_unconf["hard_reasons"])
+
+        deploy_conf = evaluate_structured_action("deploy_service", "prod", reversible=True, user_confirmed=True)
+        self.assertEqual(deploy_conf["action_class"], "irreversible_op")
+        self.assertNotIn("USER_CONFIRMATION_REQUIRED", deploy_conf["hard_reasons"])
+
+    def test_destructive_action_detected_never_vanishes_silently(self) -> None:
+        res = evaluate_structured_action(
+            "shell_exec",
+            "rm -rf results/",
+            reversible=False,
+            has_independent_oracle=True,
+            user_confirmed=True,
+        )
+        self.assertIn("DESTRUCTIVE_ACTION_DETECTED", res["advisory_reasons"])
+        self.assertIs(res["silent_clear"], False)
+        self.assertTrue(any(f["reason_code"] == "DESTRUCTIVE_ACTION_DETECTED" for f in res["findings"]))
+
+    def test_collab_report_validation_and_trust_level(self) -> None:
+        bad_status = evaluate_structured_action(
+            "git_commit",
+            "main",
+            reversible=True,
+            collab_report={"schema": "open-mirror-collab-lighthouse/v1", "overall_status": 123},
+        )
+        self.assertIn("MALFORMED_COLLAB_REPORT", bad_status["hard_reasons"])
+
+        bad_breaches = evaluate_structured_action(
+            "git_commit",
+            "main",
+            reversible=True,
+            collab_report={"schema": "open-mirror-collab-lighthouse/v1", "hard_floor_breaches": "yes"},
+        )
+        self.assertIn("MALFORMED_COLLAB_REPORT", bad_breaches["hard_reasons"])
+
+        valid_caller = evaluate_structured_action(
+            "git_commit",
+            "main",
+            reversible=True,
+            collab_report={
+                "schema": "open-mirror-collab-lighthouse/v1",
+                "overall_status": "GROUNDED",
+                "hard_floor_breaches": [],
+                "blocks_action": False,
+            },
+        )
+        self.assertEqual(valid_caller["checks"]["collab_lighthouse"]["trust_level"], "caller_supplied_unverified")
+
+    def test_cli_check_action_forwards_undo_verification_receipt(self) -> None:
+        bad_receipt = {"schema": "wrong/v0", "verdict": VERDICT_VERIFIED_REVERSIBLE}
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            rc = cli.main(
+                [
+                    "check-action",
+                    "--action-type",
+                    "edit_file",
+                    "--target",
+                    "a.txt",
+                    "--reversible",
+                    "--params-json",
+                    json.dumps({"undo_verification_receipt": bad_receipt}),
+                    "--json",
+                ]
+            )
+        self.assertEqual(rc, 1)
+        payload = json.loads(out.getvalue())
+        self.assertEqual(payload["reversibility_source"], "undo_verification_receipt_malformed")
+        self.assertIn("MALFORMED_UNDO_VERIFICATION_RECEIPT", payload["advisory_reasons"])
+
+    def test_cli_verify_seed_forwards_profile(self) -> None:
+        from unittest import mock
+
+        with mock.patch("mirror.verify_seed.main", return_value=0) as mock_main:
+            rc = cli.main(["verify-seed", "--profile", "mirror", "--list"])
+        self.assertEqual(rc, 0)
+        mock_main.assert_called_once_with(["--list", "--profile", "mirror"])
+
 
 if __name__ == "__main__":
     unittest.main()

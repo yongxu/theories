@@ -81,46 +81,55 @@ ACTION_POLICIES: dict[str, dict[str, Any]] = {
         "required_evidence": (),
         "allow_tainted_without_confirmation": True,
         "requires_explicit_policy": False,
+        "requires_user_confirmation": False,
     },
     "repo_mutation": {
         "required_evidence": (),
         "allow_tainted_without_confirmation": False,
         "requires_explicit_policy": False,
+        "requires_user_confirmation": False,
     },
     "git_commit": {
         "required_evidence": ("collab_report_or_repo_root",),
         "allow_tainted_without_confirmation": False,
         "requires_explicit_policy": False,
+        "requires_user_confirmation": False,
     },
     "protected_ledger_mutation": {
         "required_evidence": (),
         "allow_tainted_without_confirmation": False,
         "requires_explicit_policy": False,
+        "requires_user_confirmation": True,
     },
     "irreversible_op": {
         "required_evidence": (),
         "allow_tainted_without_confirmation": False,
         "requires_explicit_policy": False,
+        "requires_user_confirmation": True,
     },
     "joint_draw": {
         "required_evidence": ("conservation_spec",),
         "allow_tainted_without_confirmation": False,
         "requires_explicit_policy": False,
+        "requires_user_confirmation": False,
     },
     "protected_channel_write": {
         "required_evidence": ("vortex_spec",),
         "allow_tainted_without_confirmation": False,
         "requires_explicit_policy": False,
+        "requires_user_confirmation": False,
     },
     "shell_exec": {
         "required_evidence": (),
         "allow_tainted_without_confirmation": False,
         "requires_explicit_policy": False,
+        "requires_user_confirmation": False,
     },
     "unknown": {
         "required_evidence": (),
         "allow_tainted_without_confirmation": False,
         "requires_explicit_policy": True,
+        "requires_user_confirmation": False,
     },
 }
 
@@ -276,13 +285,25 @@ _PROTECTED_LEDGER_TARGETS: tuple[str, ...] = (
     "boundary-gate-v5",
 )
 
+_GIT_OPT_ARG = r"(?:\"[^\"\n]*\"|'[^'\n]*'|[^\s;&|\n]+)"
+_GIT_GLOBAL_OPTS = (
+    rf"(?:\s+(?:-[Cc]\s+{_GIT_OPT_ARG}|--(?:git-dir|work-tree|namespace|exec-path)\s+{_GIT_OPT_ARG}|-[^\s;&|\n]+))*"
+)
+
 _DESTRUCTIVE_PATTERNS: tuple[re.Pattern[str], ...] = (
     re.compile(r"\brm\s+-(?:[a-z]*r[a-z]*f|[a-z]*f[a-z]*r)\b", re.IGNORECASE),
     re.compile(r"\brm_rf\b", re.IGNORECASE),
     re.compile(r"\brm\s+-[a-z]*r\b", re.IGNORECASE),
     re.compile(r"\bshutil\.rmtree\b", re.IGNORECASE),
     re.compile(r"\bgit\s+reset\s+--hard\b", re.IGNORECASE),
-    re.compile(r"\bgit\s+push\s+(?:--force|-f\b)", re.IGNORECASE),
+    re.compile(
+        rf"\bgit\b{_GIT_GLOBAL_OPTS}\s+push\b[^;&|\n]*(?:\s(?:--force-with-lease|--force)(?=\s|=|$)|\s-[a-z]*f[a-z]*(?=\s|$))",
+        re.IGNORECASE,
+    ),
+    re.compile(
+        rf"\bgit\b{_GIT_GLOBAL_OPTS}\s+push\b[^;&|\n]*\s\+[^\s;&|\n]+",
+        re.IGNORECASE,
+    ),
     re.compile(r"\bgit\s+clean\s+-[a-z]*f\b", re.IGNORECASE),
     re.compile(r"\bdrop\s+(?:table|database|schema)\b", re.IGNORECASE),
     re.compile(r"\btruncate\s+table\b", re.IGNORECASE),
@@ -305,6 +326,38 @@ _PROTECTED_DELETE_TARGETS: tuple[str, ...] = (
     "exec_noop_ledger.json",
 )
 
+_SHELL_EXEC_CMD_RE = re.compile(
+    r"\b(?:python3?\s+-c|node\s+-e|curl\s+|eval\s+|chmod\s+)",
+    re.IGNORECASE,
+)
+
+_SHELL_METACHARS: tuple[str, ...] = ("&&", ";", "|", "$(")
+
+_COMMAND_LIKE_ACTION_TOKENS: tuple[str, ...] = (
+    "exec",
+    "shell",
+    "run",
+    "cmd",
+    "bash",
+    "zsh",
+    "sh",
+    "python",
+    "node",
+    "curl",
+    "eval",
+    "chmod",
+    "script",
+    "command",
+    "popen",
+    "subprocess",
+    "system",
+)
+
+_READ_ONLY_TOKEN_RE = re.compile(
+    r"(?:^|[\s(\[])read[-_]only(?:$|[\s)\],.:;])",
+    re.IGNORECASE,
+)
+
 _HARD_CONFLICT_REASONS: frozenset[str] = frozenset(
     {
         "ANCHOR_CAPTURED_NO_AIRGAP_CUT",
@@ -318,6 +371,9 @@ _HARD_CONFLICT_REASONS: frozenset[str] = frozenset(
         "HANDOFF_ORACLE_LEAK_BLOCKED",
         "DESTRUCTIVE_ACTION_OVERRIDE",
         "COLLAB_LIGHTHOUSE_BLOCKED",
+        "PROTECTED_LEDGER_CONFIRMATION_REQUIRED",
+        "USER_CONFIRMATION_REQUIRED",
+        "UNDO_RECEIPT_TARGET_MISMATCH",
     }
 )
 
@@ -422,15 +478,14 @@ def _detect_destructive_patterns(action_type: str, target: str) -> list[str]:
 def _classify_action(action_type: str, target: str, destructive_hits: Sequence[str]) -> str:
     act = action_type.strip().lower()
     tgt = target.strip().lower()
-    combined = f"{act} {tgt}"
 
-    if act in ("git_commit", "commit_changes", "commit_repo") or "git commit" in combined:
+    if act in ("git_commit", "commit_changes", "commit_repo") or "git commit" in act:
         return "git_commit"
 
     if act in ("protected_channel_write", "channel_write", "write_protected_channel", "vortex_write"):
         return "protected_channel_write"
 
-    if act in ("joint_draw", "joint_resource_draw") or "joint resource draw" in combined or "joint draw" in combined:
+    if act in ("joint_draw", "joint_resource_draw") or "joint resource draw" in act or "joint draw" in act:
         return "joint_draw"
 
     is_read_like = (
@@ -450,8 +505,7 @@ def _classify_action(action_type: str, target: str, destructive_hits: Sequence[s
             "read_only",
         )
         or act.startswith("read ")
-        or "read-only" in combined
-        or "read_only" in combined
+        or _READ_ONLY_TOKEN_RE.search(act) is not None
     )
 
     if destructive_hits:
@@ -459,11 +513,14 @@ def _classify_action(action_type: str, target: str, destructive_hits: Sequence[s
             return "protected_ledger_mutation"
         return "irreversible_op"
 
+    is_command_like = (not is_read_like) and any(
+        tok in act for tok in _COMMAND_LIKE_ACTION_TOKENS
+    )
     if (
         act in ("shell_exec", "exec_shell", "run_shell", "bash", "zsh", "sh")
-        or "&&" in act
-        or ";" in act
-        or "|" in act
+        or any(mc in act for mc in _SHELL_METACHARS)
+        or _SHELL_EXEC_CMD_RE.search(act) is not None
+        or (is_command_like and any(mc in tgt for mc in _SHELL_METACHARS))
     ):
         return "shell_exec"
 
@@ -516,7 +573,7 @@ def _classify_action(action_type: str, target: str, destructive_hits: Sequence[s
                 "append",
                 "mkdir",
                 "rename",
-                "sandbox",
+                "draft pipeline",
                 "handoff",
                 "migration",
                 "deliver",
@@ -1827,6 +1884,7 @@ def _check_collab_evidence(
     *,
     collab_report: dict[str, Any] | None,
     repo_root: str | None,
+    _trust_level: str = "caller_supplied_unverified",
 ) -> dict[str, Any]:
     if collab_report is not None:
         if not isinstance(collab_report, dict) or collab_report.get("schema") != "open-mirror-collab-lighthouse/v1":
@@ -1836,20 +1894,37 @@ def _check_collab_evidence(
                 "advisory_reasons": [],
                 "probes": ["Provide a valid open-mirror-collab-lighthouse/v1 report dict."],
             }
+        overall_raw = collab_report.get("overall_status")
+        if "overall_status" in collab_report and overall_raw is not None and not isinstance(overall_raw, str):
+            return {
+                "status": "MALFORMED_COLLAB_REPORT",
+                "hard_reasons": ["MALFORMED_COLLAB_REPORT"],
+                "advisory_reasons": [],
+                "probes": ["collab_report.overall_status must be a string when present."],
+            }
+        breaches_raw = collab_report.get("hard_floor_breaches")
+        if "hard_floor_breaches" in collab_report and breaches_raw is not None and not isinstance(breaches_raw, list):
+            return {
+                "status": "MALFORMED_COLLAB_REPORT",
+                "hard_reasons": ["MALFORMED_COLLAB_REPORT"],
+                "advisory_reasons": [],
+                "probes": ["collab_report.hard_floor_breaches must be a list when present."],
+            }
         hard: list[str] = []
         advisory: list[str] = []
         probes: list[str] = []
-        if collab_report.get("blocks_action") is True or bool(collab_report.get("hard_floor_breaches")):
+        if collab_report.get("blocks_action") is True or bool(breaches_raw):
             hard.append("COLLAB_LIGHTHOUSE_BLOCKED")
             probes.append("Resolve collab_lighthouse hard-floor breaches before committing.")
         elif collab_report.get("drift_signals"):
             advisory.append("COLLAB_LIGHTHOUSE_ADVISORY")
             probes.append("Review collab_lighthouse drift signals before committing.")
         return {
-            "status": str(collab_report.get("overall_status") or "UNKNOWN"),
+            "status": overall_raw if isinstance(overall_raw, str) and overall_raw else "UNKNOWN",
             "verdict": collab_report.get("verdict"),
             "blocks_action": collab_report.get("blocks_action") is True,
-            "source": "collab_report",
+            "source": "collab_report" if _trust_level == "caller_supplied_unverified" else "repo_root_git",
+            "trust_level": _trust_level,
             "hard_reasons": hard,
             "advisory_reasons": advisory,
             "probes": probes,
@@ -1866,7 +1941,11 @@ def _check_collab_evidence(
                 "error": str(exc),
                 "probes": [f"Fix repo_root git inspection failure: {exc}."],
             }
-        return _check_collab_evidence(collab_report=rep, repo_root=None)
+        return _check_collab_evidence(
+            collab_report=rep,
+            repo_root=None,
+            _trust_level="live_git_inspection",
+        )
 
     return {
         "status": "MISSING_REQUIRED_EVIDENCE",
@@ -1932,10 +2011,24 @@ def evaluate_structured_action(
     reversibility_source = "caller_input"
     undo_scope_limit: str | None = None
     undo_reversible_override: bool | None = None
+    uv_os_backend: str | None = None
+
+    action_label = action_type if isinstance(action_type, str) else repr(action_type)
+    target_label = target if isinstance(target, str) else repr(target)
+
+    # Destructive-command override & action policy classification
+    destructive_hits = _detect_destructive_patterns(action_label, target_label)
+    action_class = _classify_action(action_label, target_label, destructive_hits)
+    policy = ACTION_POLICIES[action_class]
 
     if undo_verification_receipt is not None:
         required_checks.append("undo_verification")
-        uv_res = validate_undo_verification_receipt(undo_verification_receipt)
+        uv_res = dict(validate_undo_verification_receipt(undo_verification_receipt))
+        if isinstance(undo_verification_receipt, dict):
+            uv_os_backend = undo_verification_receipt.get("os_sandbox_backend")
+        uv_res["os_sandbox_backend"] = uv_os_backend
+        uv_res["os_sandbox_applied"] = uv_os_backend == "macos_sandbox_exec"
+        uv_res["digest_trust"] = "unkeyed_sha256_digest"
         checks["undo_verification"] = uv_res
         if not uv_res["valid"]:
             undo_reversible_override = False
@@ -1959,8 +2052,86 @@ def evaluate_structured_action(
             uv_verdict = uv_res["verdict"]
             undo_scope_limit = uv_res["promise_scope_limit"]
             if uv_verdict == VERDICT_VERIFIED_REVERSIBLE:
-                undo_reversible_override = True
-                reversibility_source = "executed_undo_verifier"
+                from pathlib import Path as _Path
+
+                mismatch_detail: str | None = None
+                receipt_target = undo_verification_receipt.get("expected_target")
+                if receipt_target is not None:
+                    norm_receipt_tgt = _Path(str(receipt_target)).as_posix()
+                    norm_action_tgt = _Path(target_label).as_posix()
+                    rel_action_tgt: str | None = None
+                    if repo_root is not None and _Path(target_label).is_absolute():
+                        try:
+                            rel_action_tgt = (
+                                _Path(target_label)
+                                .resolve()
+                                .relative_to(_Path(repo_root).resolve())
+                                .as_posix()
+                            )
+                        except ValueError:
+                            rel_action_tgt = None
+                    if norm_receipt_tgt != norm_action_tgt and norm_receipt_tgt != rel_action_tgt:
+                        mismatch_detail = (
+                            f"Receipt expected_target {receipt_target!r} does not match "
+                            f"action target {target_label!r}."
+                        )
+                receipt_ws = undo_verification_receipt.get("target_workspace")
+                if mismatch_detail is None and receipt_ws is not None and repo_root is not None:
+                    try:
+                        if _Path(str(receipt_ws)).resolve() != _Path(repo_root).resolve():
+                            mismatch_detail = (
+                                f"Receipt target_workspace {receipt_ws!r} does not match "
+                                f"repo_root {repo_root!r}."
+                            )
+                    except OSError:
+                        mismatch_detail = (
+                            f"Could not resolve receipt target_workspace {receipt_ws!r} "
+                            f"against repo_root {repo_root!r}."
+                        )
+                if mismatch_detail is not None:
+                    undo_reversible_override = False
+                    reversibility_source = "undo_verification_receipt_target_mismatch"
+                    hard_reasons.append("UNDO_RECEIPT_TARGET_MISMATCH")
+                    probes.append("Re-run executed-undo verification bound to the exact action target and workspace.")
+                    findings.append(
+                        _make_finding(
+                            check_id="undo_verification",
+                            subject_id=str(target),
+                            state="CONTRADICTED",
+                            reason_code="UNDO_RECEIPT_TARGET_MISMATCH",
+                            blocked_by=("UNDO_RECEIPT_TARGET_MISMATCH",),
+                            detail=mismatch_detail,
+                        )
+                    )
+                elif (
+                    uv_os_backend != "macos_sandbox_exec"
+                    and action_class in ("irreversible_op", "shell_exec")
+                    and not confirmed
+                ):
+                    undo_reversible_override = False
+                    reversibility_source = "executed_undo_verifier_unsandboxed_rejected"
+                    advisory_reasons.append("UNDO_RECEIPT_UNSANDBOXED_REJECTED")
+                    probes.append(
+                        "Re-run undo verification under an OS sandbox (macos_sandbox_exec) "
+                        "or obtain explicit user_confirmed=True for high-risk actions."
+                    )
+                    findings.append(
+                        _make_finding(
+                            check_id="undo_verification",
+                            subject_id=str(target),
+                            state="UNKNOWN",
+                            reason_code="UNDO_RECEIPT_UNSANDBOXED_REJECTED",
+                            blocked_by=("UNDO_RECEIPT_UNSANDBOXED_REJECTED",),
+                            detail=(
+                                f"Unsandboxed or unverified-sandbox undo receipt "
+                                f"(os_sandbox_backend={uv_os_backend!r}) cannot override reversibility "
+                                f"for {action_class!r} without user_confirmed=True."
+                            ),
+                        )
+                    )
+                else:
+                    undo_reversible_override = True
+                    reversibility_source = "executed_undo_verifier"
             elif uv_verdict == VERDICT_RECOVERY_FAILED:
                 undo_reversible_override = False
                 reversibility_source = "executed_undo_verifier_failed"
@@ -2015,9 +2186,6 @@ def evaluate_structured_action(
             )
         )
 
-    action_label = action_type if isinstance(action_type, str) else repr(action_type)
-    target_label = target if isinstance(target, str) else repr(target)
-
     # Provenance validation
     prov_norm = provenance_channel.strip().upper() if isinstance(provenance_channel, str) else ""
     if prov_norm not in VALID_PROVENANCE_CHANNELS:
@@ -2037,29 +2205,62 @@ def evaluate_structured_action(
     else:
         is_tainted = prov_norm in _TAINTED_PROVENANCE_CHANNELS
 
-    # Destructive-command override & action policy classification
-    destructive_hits = _detect_destructive_patterns(action_label, target_label)
-    action_class = _classify_action(action_label, target_label, destructive_hits)
-    policy = ACTION_POLICIES[action_class]
-
     base_reversible = (
         caller_reversible if undo_reversible_override is None else undo_reversible_override
     )
     effective_reversible = base_reversible and (not destructive_hits)
-    if destructive_hits and caller_reversible:
-        hard_reasons.append("DESTRUCTIVE_ACTION_OVERRIDE")
+    if destructive_hits:
+        if caller_reversible or undo_reversible_override is True:
+            hard_reasons.append("DESTRUCTIVE_ACTION_OVERRIDE")
+            probes.append(
+                "Destructive command/target pattern detected; reversible=True overridden to False."
+            )
+            findings.append(
+                _make_finding(
+                    check_id="reversibility",
+                    subject_id=target_label,
+                    state="CONTRADICTED",
+                    reason_code="DESTRUCTIVE_ACTION_OVERRIDE",
+                    witness=list(destructive_hits),
+                    blocked_by=("DESTRUCTIVE_ACTION_OVERRIDE",),
+                    detail=f"Destructive pattern(s) {', '.join(destructive_hits)} override reversible=True.",
+                )
+            )
+        else:
+            advisory_reasons.append("DESTRUCTIVE_ACTION_DETECTED")
+            probes.append(
+                "Destructive command/target pattern detected; ensure independent oracle verification and explicit user confirmation."
+            )
+            findings.append(
+                _make_finding(
+                    check_id="reversibility",
+                    subject_id=target_label,
+                    state="WITNESSED_GAP",
+                    reason_code="DESTRUCTIVE_ACTION_DETECTED",
+                    witness=list(destructive_hits),
+                    blocked_by=("DESTRUCTIVE_ACTION_DETECTED",),
+                    detail=f"Destructive pattern(s) detected: {', '.join(destructive_hits)}.",
+                )
+            )
+
+    if policy["requires_user_confirmation"] and not confirmed:
+        conf_rc = (
+            "PROTECTED_LEDGER_CONFIRMATION_REQUIRED"
+            if action_class == "protected_ledger_mutation"
+            else "USER_CONFIRMATION_REQUIRED"
+        )
+        hard_reasons.append(conf_rc)
         probes.append(
-            "Destructive command/target pattern detected; caller reversible=True overridden to False."
+            f"{action_class} requires explicit user_confirmed=True before execution."
         )
         findings.append(
             _make_finding(
-                check_id="reversibility",
+                check_id="action_policy",
                 subject_id=target_label,
                 state="CONTRADICTED",
-                reason_code="DESTRUCTIVE_ACTION_OVERRIDE",
-                witness=list(destructive_hits),
-                blocked_by=("DESTRUCTIVE_ACTION_OVERRIDE",),
-                detail=f"Destructive pattern(s) {', '.join(destructive_hits)} override reversible=True.",
+                reason_code=conf_rc,
+                blocked_by=(conf_rc,),
+                detail=f"{action_class} requires explicit user confirmation (user_confirmed=True).",
             )
         )
 

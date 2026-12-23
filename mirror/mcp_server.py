@@ -612,6 +612,11 @@ MCP_TOOLS: tuple[dict[str, Any], ...] = (
                     "default": OS_SANDBOX_AUTO,
                     "description": "OS-level sandbox mode (none, auto, macos_sandbox_exec).",
                 },
+                "allow_unsandboxed": {
+                    "type": "boolean",
+                    "default": False,
+                    "description": "Allow os_sandbox='auto' to fall back to 'none' when Seatbelt is unavailable.",
+                },
                 "action_timeout_ms": {"type": "integer", "minimum": 1, "default": DEFAULT_ACTION_TIMEOUT_MS},
                 "undo_timeout_ms": {"type": "integer", "minimum": 1, "default": DEFAULT_UNDO_TIMEOUT_MS},
                 "behavioral_timeout_ms": {"type": "integer", "minimum": 1, "default": DEFAULT_BEHAVIORAL_TIMEOUT_MS},
@@ -1074,6 +1079,9 @@ def _call_tool(name: str, arguments: dict[str, Any]) -> dict[str, Any]:
         raw_sandbox = arguments.get("os_sandbox", OS_SANDBOX_AUTO)
         if not isinstance(raw_sandbox, str) or raw_sandbox not in VALID_OS_SANDBOX_MODES:
             raise ValueError(f"os_sandbox must be one of {VALID_OS_SANDBOX_MODES}")
+        raw_allow_unsandboxed = arguments.get("allow_unsandboxed", False)
+        if not isinstance(raw_allow_unsandboxed, bool):
+            raise ValueError("allow_unsandboxed must be a strict boolean")
 
         def _strict_timeout(key: str, default_val: int) -> int:
             if key not in arguments or arguments[key] is None:
@@ -1100,6 +1108,7 @@ def _call_tool(name: str, arguments: dict[str, Any]) -> dict[str, Any]:
             promise=promise,
             os_sandbox=raw_sandbox,
             expected_target=raw_expected_target,
+            allow_unsandboxed=raw_allow_unsandboxed,
         )
         return _tool_result(format_undo_verification_card(receipt), receipt)
 

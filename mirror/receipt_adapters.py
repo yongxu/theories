@@ -806,7 +806,7 @@ def adapt_dual_wasm_result(
     elif isinstance(payload.get("action_type"), str) and (
         isinstance(payload.get("target_resource"), str) or isinstance(payload.get("target"), str)
     ):
-        rev_val = payload.get("reversible", True)
+        rev_val = payload.get("reversible", False)
         if not isinstance(rev_val, bool):
             return _unavailable_receipt("INVALID_REVERSIBLE_FLAG", "reversible must be a strict bool.")
         cert = wen4_bridge.certify_action_via_wen4(
@@ -844,7 +844,7 @@ def adapt_dual_wasm_result(
         traces = payload["clause_traces"]
         if len(traces) == 1 and isinstance(traces[0], dict) and isinstance(traces[0].get("action_type"), str):
             tr0 = traces[0]
-            rev_val = tr0.get("reversible", True)
+            rev_val = tr0.get("reversible", False)
             if not isinstance(rev_val, bool):
                 return _unavailable_receipt("INVALID_REVERSIBLE_FLAG", "reversible must be a strict bool.")
             cert = wen4_bridge.certify_action_via_wen4(
@@ -1804,6 +1804,18 @@ def _validate_single_nanoda_v3_entry(
         base["detail"] = "checked_declarations must be a list of strings or a non-negative integer."
         return base
 
+    is_empty_checked = (is_str_list and len(checked_decls) == 0) or (
+        is_nonneg_int and checked_decls == 0
+    )
+    if is_empty_checked and status_val.upper() in ("VERIFIED", "PASS", "OK"):
+        base["verdict"] = "BEI"
+        base["exit_code"] = 1
+        base["blocks_action"] = True
+        base["reason_code"] = "EMPTY_CHECKED_DECLARATIONS"
+        base["reasons"] = ["EMPTY_CHECKED_DECLARATIONS"]
+        base["detail"] = f"Receipt status {status_val!r} requires non-empty checked_declarations."
+        return base
+
     axioms_val = entry["axioms"]
     if not isinstance(axioms_val, list) or not all(
         isinstance(a, str) and a.strip() for a in axioms_val
@@ -1968,21 +1980,28 @@ def validate_nanoda_v3_receipt(
         return res
 
     if schema_val == NANODA_V3_BUNDLE_SCHEMA:
-        if "digest_sha256" in receipt:
-            declared_digest = receipt.get("digest_sha256")
-            expected_digest = _v3_canonical_digest(receipt)
-            if not _v3_is_sha256_hex(declared_digest) or declared_digest != expected_digest:
-                base["verdict"] = "BEI"
-                base["exit_code"] = 1
-                base["blocks_action"] = True
-                base["tampered"] = True
-                base["reason_code"] = "BUNDLE_DIGEST_TAMPERED"
-                base["reasons"] = ["BUNDLE_DIGEST_TAMPERED"]
-                base["detail"] = (
-                    f"Bundle digest_sha256 ({declared_digest!r}) != recomputed "
-                    f"canonical digest ({expected_digest})."
-                )
-                return base
+        if "digest_sha256" not in receipt:
+            base["verdict"] = "BEI"
+            base["exit_code"] = 1
+            base["blocks_action"] = True
+            base["reason_code"] = "MISSING_BUNDLE_DIGEST"
+            base["reasons"] = ["MISSING_BUNDLE_DIGEST"]
+            base["detail"] = "Plural v3 bundle requires a canonical 'digest_sha256' field."
+            return base
+        declared_digest = receipt.get("digest_sha256")
+        expected_digest = _v3_canonical_digest(receipt)
+        if not _v3_is_sha256_hex(declared_digest) or declared_digest != expected_digest:
+            base["verdict"] = "BEI"
+            base["exit_code"] = 1
+            base["blocks_action"] = True
+            base["tampered"] = True
+            base["reason_code"] = "BUNDLE_DIGEST_TAMPERED"
+            base["reasons"] = ["BUNDLE_DIGEST_TAMPERED"]
+            base["detail"] = (
+                f"Bundle digest_sha256 ({declared_digest!r}) != recomputed "
+                f"canonical digest ({expected_digest})."
+            )
+            return base
 
         modules = receipt.get("modules")
         if not isinstance(modules, list) or not modules:

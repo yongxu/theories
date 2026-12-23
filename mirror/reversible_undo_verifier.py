@@ -93,8 +93,9 @@ OS_SANDBOX_PROMISE_SCOPE_LIMIT = (
     "host yet may exit 0 without triggering OS_SANDBOX_ACTION_DENIED; local file reads "
     "outside the sandbox are permitted by default (exfiltration blocked via deny network*); "
     "wall-clock/availability loss remains outside file-diff checks; and non-macOS hosts "
-    "cannot run Seatbelt (mode='auto' falls back to 'none', mode='macos_sandbox_exec' "
-    "fails closed with OS_SANDBOX_UNAVAILABLE)."
+    "cannot run Seatbelt (mode='auto' fails closed with OS_SANDBOX_UNAVAILABLE unless "
+    "allow_unsandboxed=True; mode='macos_sandbox_exec' always fails closed with "
+    "OS_SANDBOX_UNAVAILABLE)."
 )
 
 MAX_OUTPUT_CHARS = 4096
@@ -297,12 +298,16 @@ def _make_isolated_env(fake_home: Path, fake_tmp: Path) -> dict[str, str]:
     return env
 
 
-def _resolve_os_sandbox(mode: str) -> tuple[str, str | None]:
+def _resolve_os_sandbox(mode: str, *, allow_unsandboxed: bool = False) -> tuple[str, str | None]:
     if mode == OS_SANDBOX_NONE:
         return OS_SANDBOX_NONE, None
     available = sys.platform == "darwin" and Path(MACOS_SANDBOX_EXEC_PATH).is_file()
     if mode == OS_SANDBOX_AUTO:
-        return (OS_SANDBOX_MACOS_SEATBELT if available else OS_SANDBOX_NONE), None
+        if available:
+            return OS_SANDBOX_MACOS_SEATBELT, None
+        if allow_unsandboxed:
+            return OS_SANDBOX_NONE, None
+        return OS_SANDBOX_NONE, "OS_SANDBOX_UNAVAILABLE"
     if mode == OS_SANDBOX_MACOS_SEATBELT:
         if available:
             return OS_SANDBOX_MACOS_SEATBELT, None
@@ -1041,6 +1046,7 @@ def verify_reversible_undo(
     promise_scope_limit: str | None = None,
     os_sandbox: str = OS_SANDBOX_NONE,
     expected_target: str | None = None,
+    allow_unsandboxed: bool = False,
 ) -> dict[str, Any]:
     """Verify a change and its undo, optionally binding the change to a workspace file.
 
@@ -1066,13 +1072,17 @@ def verify_reversible_undo(
     input_errors.extend(_validate_promise(active_promise))
     if not isinstance(os_sandbox, str) or os_sandbox not in VALID_OS_SANDBOX_MODES:
         input_errors.append(f"os_sandbox must be one of {VALID_OS_SANDBOX_MODES!r}")
+    if not isinstance(allow_unsandboxed, bool):
+        input_errors.append("allow_unsandboxed must be a strict bool")
     if promise_scope_limit is not None and not _is_nonempty_str(promise_scope_limit):
         input_errors.append("promise_scope_limit must be a non-empty string")
 
     resolved_backend = OS_SANDBOX_NONE
     sandbox_resolve_error: str | None = None
-    if isinstance(os_sandbox, str) and os_sandbox in VALID_OS_SANDBOX_MODES:
-        resolved_backend, sandbox_resolve_error = _resolve_os_sandbox(os_sandbox)
+    if isinstance(os_sandbox, str) and os_sandbox in VALID_OS_SANDBOX_MODES and isinstance(allow_unsandboxed, bool):
+        resolved_backend, sandbox_resolve_error = _resolve_os_sandbox(
+            os_sandbox, allow_unsandboxed=allow_unsandboxed
+        )
 
     effective_scope_limit = (
         promise_scope_limit
@@ -1771,6 +1781,12 @@ def _add_verify_args(parser: argparse.ArgumentParser) -> None:
         help="OS-level sandbox mode (default: auto).",
     )
     parser.add_argument(
+        "--allow-unsandboxed",
+        action="store_true",
+        default=False,
+        help="Allow --os-sandbox auto to fall back to 'none' when Seatbelt is unavailable.",
+    )
+    parser.add_argument(
         "--action-timeout-ms",
         type=int,
         default=DEFAULT_ACTION_TIMEOUT_MS,
@@ -1830,6 +1846,7 @@ def _run_verify_from_args(args: argparse.Namespace) -> tuple[dict[str, Any] | No
         promise,
         os_sandbox=args.os_sandbox,
         expected_target=args.target,
+        allow_unsandboxed=bool(getattr(args, "allow_unsandboxed", False)),
     )
     if args.receipt_out:
         out_path = Path(args.receipt_out)

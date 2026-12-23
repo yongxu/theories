@@ -707,6 +707,12 @@ def build_parser() -> argparse.ArgumentParser:
         help="Comma-separated subset of check names to run.",
     )
     p_vseed.add_argument(
+        "--profile",
+        choices=("fast", "mirror", "full"),
+        default=None,
+        help="Verification profile to run (default: fast when --only is omitted).",
+    )
+    p_vseed.add_argument(
         "--with-nanoda",
         action="store_true",
         help="Include live lean4export + nanoda_bin second-checker verification.",
@@ -1065,6 +1071,7 @@ def _cmd_check_action(args: argparse.Namespace) -> int:
         collab_report=params.get("collab_report"),
         repo_root=params.get("repo_root"),
         forbid_unseeded_anchor_cycles=params.get("forbid_unseeded_anchor_cycles") is True,
+        undo_verification_receipt=params.get("undo_verification_receipt"),
     )
     if args.as_json:
         print(json.dumps(res, ensure_ascii=False, indent=2))
@@ -1898,6 +1905,8 @@ def main(argv: Sequence[str] | None = None) -> int:
                 sub_argv.append("--list")
             if args.only is not None:
                 sub_argv.extend(["--only", args.only])
+            if args.profile is not None:
+                sub_argv.extend(["--profile", args.profile])
             if args.with_nanoda:
                 sub_argv.append("--with-nanoda")
             if args.as_json:
