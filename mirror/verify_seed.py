@@ -1,10 +1,11 @@
 """Single-entrypoint offline verification harness for the Seeing the Way seed.
 
 Runs the deterministic offline verification checks across the zero-axiom Lean core,
-architecture firewall, 30 cross-kernel bridges, 3-way governance parity, Dual-WASM
-verdict kernel parity, Q2 native definition graph audit, Open Mirror unit tests,
-EX9 offline replay, static repository integrity gates, and optional live
-independent second-kernel checking (`nanoda_bin` + `lean4export`).
+architecture firewall, 30 classical + 61 general cross-kernel bridges, 3-way
+governance parity, Dual-WASM verdict kernel & verified gov-exec WASM parity, Q2
+native definition graph audit, Open Mirror unit tests, EX9 offline replay, static
+repository integrity gates, and optional live independent second-kernel checking
+(`nanoda_bin` + `lean4export`).
 
 Pure Python 3 standard library only. Zero bare `assert` statements, zero float
 literals or `float()` calls, and zero host-path leaks in emitted receipts.
@@ -31,9 +32,10 @@ SEED_VERIFY_SCHEMA = "seeing-the-way-seed-verify/v1"
 
 SCOPE_BOUNDARY_NOTE = (
     "DE-30 / L4 / 验 ⊭ scope boundary: machine-checked scope covers the zero-axiom "
-    "Lean core (formal/core-isolated), import-rank firewall, 30 cross-kernel Wen↔Dao "
-    "bridges, live Dual-WASM / 3-way Lean-Rust-Python differential parity, deterministic "
-    "offline audits, and optional independent nanoda_bin proof-term checking. "
+    "Lean core (formal/core-isolated), import-rank firewall, 30 classical + 61 general "
+    "cross-kernel Wen↔Dao bridges, live Dual-WASM / 3-way Lean-Rust-Python differential "
+    "parity, verified gov-exec WASM checks, deterministic offline audits, and optional "
+    "independent nanoda_bin proof-term checking. "
     "rustc/LLVM WASM32 binary-to-Lean compiler refinement and upstream prose-to-footprint "
     "lifting remain outside machine-checked scope."
 )
@@ -64,12 +66,20 @@ DEFAULT_CHECK_SPECS: tuple[SeedCheckSpec, ...] = (
         description="Verify 30/30 cross-kernel Wen↔Dao Lean bridges (verify_bridges.py)",
     ),
     SeedCheckSpec(
+        name="wen_general_bridges_61",
+        description="Verify 61/61 general .gwen↔Dao bridges (verify_general_bridges.py)",
+    ),
+    SeedCheckSpec(
         name="governance_3way_parity",
         description="Verify bit-exact Lean == Rust == Python SovereignGovernance parity",
     ),
     SeedCheckSpec(
         name="verdict_kernel_parity",
         description="Verify bit-exact live WASM daoli_verdict_wasm == Lean VerdictKernel parity",
+    ),
+    SeedCheckSpec(
+        name="verified_gov_exec_wasm",
+        description="Verify Lean-compiled daoli_verified_gov_exec.wasm parity (verify_verified_gov_exec_wasm.py)",
     ),
     SeedCheckSpec(
         name="q2_native_def_graph",
@@ -93,6 +103,35 @@ DEFAULT_CHECK_SPECS: tuple[SeedCheckSpec, ...] = (
         optional=True,
     ),
 )
+
+ALL_CHECK_SPECS: tuple[SeedCheckSpec, ...] = DEFAULT_CHECK_SPECS
+
+_FAST_PROFILE_CHECKS: tuple[str, ...] = (
+    "formal_architecture",
+    "q2_native_def_graph",
+    "ex9_offline_replay",
+    "static_repo_integrity",
+)
+
+SEED_PROFILES: dict[str, tuple[str, ...]] = {
+    "fast": _FAST_PROFILE_CHECKS,
+    "mirror": _FAST_PROFILE_CHECKS + ("mirror_tests",),
+    "full": (
+        "core_isolated_zero_axiom",
+        "formal_architecture",
+        "wen_bridges_30",
+        "wen_general_bridges_61",
+        "governance_3way_parity",
+        "verdict_kernel_parity",
+        "verified_gov_exec_wasm",
+        "q2_native_def_graph",
+        "mirror_tests",
+        "ex9_offline_replay",
+        "static_repo_integrity",
+    ),
+}
+
+DEFAULT_SEED_PROFILE = "fast"
 
 
 def _redact_host_paths(text: str, repo_root: Path) -> str:
@@ -301,8 +340,12 @@ def select_checks(
     *,
     only: Sequence[str] | None = None,
     with_nanoda: bool = False,
+    profile: str | None = None,
 ) -> list[SeedCheckSpec]:
-    """Resolve ordered checks to run, raising ValueError on unknown names."""
+    """Resolve ordered checks to run, raising ValueError on unknown profile or check names."""
+    if profile is not None and profile not in SEED_PROFILES:
+        valid_profiles = ", ".join(SEED_PROFILES)
+        raise ValueError(f"Unknown profile {profile!r}; valid profiles: {valid_profiles}")
     by_name = {spec.name: spec for spec in DEFAULT_CHECK_SPECS}
     if only:
         selected: list[SeedCheckSpec] = []
@@ -321,6 +364,11 @@ def select_checks(
             selected.append(by_name["nanoda_second_checker"])
         if not selected:
             raise ValueError("--only produced an empty check selection")
+        return selected
+    if profile is not None:
+        selected = [by_name[name] for name in SEED_PROFILES[profile]]
+        if with_nanoda and "nanoda_second_checker" not in SEED_PROFILES[profile]:
+            selected.append(by_name["nanoda_second_checker"])
         return selected
     return [
         spec
@@ -414,6 +462,12 @@ def _default_runners(repo_root: Path) -> dict[str, Callable[[], dict[str, Any]]]
             repo_root,
             repo_root,
         ),
+        "wen_general_bridges_61": lambda: _run_subprocess_check(
+            "wen_general_bridges_61",
+            [py, "-B", "-O", "wen/bridges/general/verify_general_bridges.py", "--check", "--formal-dir", "formal"],
+            repo_root,
+            repo_root,
+        ),
         "governance_3way_parity": lambda: _run_subprocess_check(
             "governance_3way_parity",
             [py, "-B", "-O", "wen/scripts/verify_governance_parity.py"],
@@ -421,6 +475,12 @@ def _default_runners(repo_root: Path) -> dict[str, Callable[[], dict[str, Any]]]
             repo_root,
         ),
         "verdict_kernel_parity": lambda: _run_verdict_kernel_parity_check(repo_root),
+        "verified_gov_exec_wasm": lambda: _run_subprocess_check(
+            "verified_gov_exec_wasm",
+            [py, "-B", "-O", "wen/scripts/verify_verified_gov_exec_wasm.py"],
+            repo_root,
+            repo_root,
+        ),
         "q2_native_def_graph": lambda: _run_subprocess_check(
             "q2_native_def_graph",
             [py, "-B", "-O", "wen/scripts/audit_native_def_graph.py", "--check"],
@@ -455,11 +515,13 @@ def run_seed_verification(
     repo_root: Path | None = None,
     only: Sequence[str] | None = None,
     with_nanoda: bool = False,
+    profile: str | None = None,
     runner_overrides: dict[str, Callable[[], dict[str, Any]]] | None = None,
 ) -> dict[str, Any]:
     """Execute selected offline seed verification checks and return a signed JSON receipt."""
     root = Path(repo_root).resolve() if repo_root is not None else Path(__file__).resolve().parent.parent
-    selected = select_checks(only=only, with_nanoda=with_nanoda)
+    selected = select_checks(only=only, with_nanoda=with_nanoda, profile=profile)
+    recorded_profile = "custom" if only else (profile if profile is not None else "full")
     runners = _default_runners(root)
     if runner_overrides:
         runners.update(runner_overrides)
@@ -486,6 +548,7 @@ def run_seed_verification(
     )
     payload: dict[str, Any] = {
         "schema": SEED_VERIFY_SCHEMA,
+        "profile": recorded_profile,
         "git_head": git_head,
         "git_dirty": bool(git_dirty),
         "nanoda_tools_detected": bool(tools.available),
@@ -501,6 +564,7 @@ def format_seed_report(receipt: dict[str, Any]) -> str:
     """Render a concise human-readable summary of a verify-seed receipt."""
     lines = [
         f"Seeing the Way · Seed Verification ({receipt.get('schema', '')})",
+        f"profile={receipt.get('profile', 'unknown')} | "
         f"git_head={str(receipt.get('git_head', ''))[:12]} | "
         f"git_dirty={receipt.get('git_dirty')} | "
         f"nanoda_tools_detected={receipt.get('nanoda_tools_detected')} | "
@@ -523,6 +587,12 @@ def main(argv: Sequence[str] | None = None) -> int:
         description="Single-entrypoint offline verification for the Seeing the Way seed.",
     )
     parser.add_argument("--list", action="store_true", help="List available checks and exit.")
+    parser.add_argument(
+        "--profile",
+        choices=("fast", "mirror", "full"),
+        default="fast",
+        help="Verification check profile (default: fast, pure Python stdlib).",
+    )
     parser.add_argument(
         "--only",
         default=None,
@@ -557,6 +627,9 @@ def main(argv: Sequence[str] | None = None) -> int:
             for item in payload:
                 opt = " [optional: --with-nanoda]" if item["optional"] else ""
                 print(f"- {item['name']}{opt}: {item['description']}")
+            print("Profiles:")
+            for prof_name, prof_checks in SEED_PROFILES.items():
+                print(f"  - {prof_name}: {', '.join(prof_checks)}")
         return 0
 
     only_items = [part for part in args.only.split(",")] if args.only else None
@@ -565,6 +638,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         repo_root=repo_root,
         only=only_items,
         with_nanoda=bool(args.with_nanoda),
+        profile=args.profile,
     )
 
     if args.out is not None:

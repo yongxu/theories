@@ -25,8 +25,11 @@ Run from the repository root (`PYTHONDONTWRITEBYTECODE=1` keeps the workspace fr
 ### Tier 1: Daily Audit & Action Guards
 
 ```bash
-# Single-entrypoint offline seed verification (core + firewall + bridges + parity + Mirror + EX9 + static gates)
+# Single-entrypoint offline seed verification (default: --profile fast, pure Python stdlib)
 PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m mirror verify-seed
+# Optional profiles: --profile mirror (adds mirror/tests) | --profile full (adds Lean/bridges/WASM parity)
+PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m mirror verify-seed --profile mirror
+PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m mirror verify-seed --profile full
 
 # Generate a deterministic Track 2A citation and audit claims across digests / packets / formal checks
 PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m mirror cite \

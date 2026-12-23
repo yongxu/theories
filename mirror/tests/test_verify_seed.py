@@ -54,8 +54,10 @@ class VerifySeedTests(unittest.TestCase):
                 "core_isolated_zero_axiom",
                 "formal_architecture",
                 "wen_bridges_30",
+                "wen_general_bridges_61",
                 "governance_3way_parity",
                 "verdict_kernel_parity",
+                "verified_gov_exec_wasm",
                 "q2_native_def_graph",
                 "mirror_tests",
                 "ex9_offline_replay",
@@ -63,12 +65,93 @@ class VerifySeedTests(unittest.TestCase):
                 "nanoda_second_checker",
             ],
         )
+        self.assertEqual(verify_seed.ALL_CHECK_SPECS, verify_seed.DEFAULT_CHECK_SPECS)
         default_sel = [s.name for s in verify_seed.select_checks(with_nanoda=False)]
         self.assertNotIn("nanoda_second_checker", default_sel)
         with_nanoda_sel = [s.name for s in verify_seed.select_checks(with_nanoda=True)]
         self.assertIn("nanoda_second_checker", with_nanoda_sel)
         with self.assertRaises(ValueError):
             verify_seed.select_checks(only=["nonexistent_check"])
+
+    def test_profiles_selection_and_invalid_profile_fail_closed(self) -> None:
+        fast = [s.name for s in verify_seed.select_checks(profile="fast")]
+        self.assertEqual(
+            fast,
+            [
+                "formal_architecture",
+                "q2_native_def_graph",
+                "ex9_offline_replay",
+                "static_repo_integrity",
+            ],
+        )
+        mirror = [s.name for s in verify_seed.select_checks(profile="mirror")]
+        self.assertEqual(mirror, fast + ["mirror_tests"])
+        full = [s.name for s in verify_seed.select_checks(profile="full")]
+        self.assertEqual(
+            full,
+            [
+                "core_isolated_zero_axiom",
+                "formal_architecture",
+                "wen_bridges_30",
+                "wen_general_bridges_61",
+                "governance_3way_parity",
+                "verdict_kernel_parity",
+                "verified_gov_exec_wasm",
+                "q2_native_def_graph",
+                "mirror_tests",
+                "ex9_offline_replay",
+                "static_repo_integrity",
+            ],
+        )
+        full_nanoda = [
+            s.name for s in verify_seed.select_checks(profile="full", with_nanoda=True)
+        ]
+        self.assertEqual(full_nanoda, full + ["nanoda_second_checker"])
+
+        with self.assertRaises(ValueError):
+            verify_seed.select_checks(profile="unknown_profile")
+        with self.assertRaises(ValueError):
+            verify_seed.run_seed_verification(repo_root=REPO_ROOT, profile="unknown_profile")
+        with self.assertRaises(ValueError):
+            verify_seed.select_checks(only=["formal_architecture"], profile="unknown_profile")
+
+        def _stub_pass(name: str):
+            def _run() -> dict[str, object]:
+                return {
+                    "name": name,
+                    "status": "PASS",
+                    "returncode": 0,
+                    "duration_ms": 1,
+                    "summary": "ok",
+                }
+
+            return _run
+
+        overrides = {
+            spec.name: _stub_pass(spec.name) for spec in verify_seed.DEFAULT_CHECK_SPECS
+        }
+        for prof_name, expected in (("fast", fast), ("mirror", mirror), ("full", full)):
+            rcpt = verify_seed.run_seed_verification(
+                repo_root=REPO_ROOT,
+                profile=prof_name,
+                runner_overrides=overrides,
+            )
+            self.assertEqual(rcpt["profile"], prof_name)
+            self.assertEqual([c["name"] for c in rcpt["checks"]], expected)
+            self.assertTrue(rcpt["all_passed"])
+            self.assertTrue(verify_seed.verify_seed_receipt(rcpt))
+
+        rcpt_only = verify_seed.run_seed_verification(
+            repo_root=REPO_ROOT,
+            only=["formal_architecture"],
+            runner_overrides=overrides,
+        )
+        self.assertEqual(rcpt_only["profile"], "custom")
+        self.assertTrue(verify_seed.verify_seed_receipt(rcpt_only))
+
+        with self.assertRaises(SystemExit) as ctx:
+            verify_seed.main(["--profile", "nonexistent_profile"])
+        self.assertNotEqual(ctx.exception.code, 0)
 
     def test_cli_list_json(self) -> None:
         proc = subprocess.run(
@@ -80,7 +163,10 @@ class VerifySeedTests(unittest.TestCase):
         )
         self.assertEqual(proc.returncode, 0, proc.stderr)
         items = json.loads(proc.stdout)
-        self.assertEqual(len(items), 10)
+        self.assertEqual(len(items), 12)
+        names = [item["name"] for item in items]
+        self.assertIn("wen_general_bridges_61", names)
+        self.assertIn("verified_gov_exec_wasm", names)
         self.assertEqual(items[-1]["name"], "nanoda_second_checker")
         self.assertTrue(items[-1]["optional"])
 
