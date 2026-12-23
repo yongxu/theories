@@ -1,7 +1,7 @@
 # Did experience decide the split, or did our set-up? A supply-and-swap audit of WM3
 
 - **Name:** `supply-swap-audit-v1`
-- **Standing:** plan, written 2026-12-23 and revised the same day after an independent challenge, before any planned condition was run. `author-built`: a small learner in a world we wrote. It can correct what we say about our own study. It is not evidence about minds, people or trained language models.
+- **Standing:** plan, written 2026-12-23 and revised twice the same day after independent challenges, before any planned condition was run. `author-built`: a small learner in a world we wrote. It can correct what we say about our own study. It is not evidence about minds, people or trained language models.
 - **Case examined:** WM3, `archive/v1-final:experiments/emergent-compositional-language-lab/`, cited in [`GENESIS-FOUNDATION.zh.md`](../../../docs/design/GENESIS-FOUNDATION.zh.md) (Pillar 2) under "the forming of distinctions".
 
 ## 1. The question, and what is already answered without a run
@@ -49,9 +49,9 @@ All of these used seeds that this plan does not use.
 | Same condition again, while writing the runner | 0.833 / 0.900 / 0.956 / 0.833 at the same four sizes, with 1.2349 typed as four decimals. With that size at full precision, 0.900 |
 | This plan's runner, seeds 70001–70010, equal size | 300 restarts: 1.000 in all ten worlds, at common sizes 0.7 and 1.2349. 6 restarts: 0.560 and 0.593. Between 1 and 29 of the 300 restarts reached the floor |
 
-**What the last three rows mean.** The reader noticed that the common size changes the score, and put it down to rounding choosing among tied best groupings. We checked. All ten of these worlds are *untied*. In the 40 runs (ten worlds, four sizes) the first step reached the floor in 29, and all 29 scored 1.000. In the other 11 the search had missed the best grouping, and ten of those scored lower. So what rounding changed there was the path of a search that had too few restarts, not the choice among equally good answers. The reader's worry about ties is still right for tied worlds, and none of the seeds above shows such a world.
+**What the last three rows mean.** The reader noticed that the common size changes the score, and put it down to rounding choosing among tied best groupings. We checked. All ten of these worlds are *untied*. Size 1.4 is exactly double 0.7, so its runs repeat those at 0.7 and the four sizes give 30 different runs. The first step found a best grouping in 22 of them, and all 22 scored 1.000. In the other 8 the search had missed it, and seven of those scored lower. So what rounding changed there was the path of a search that had too few restarts, not the choice among equally good answers. The reader's worry about ties is still right for tied worlds, and none of the seeds above shows such a world.
 
-The direction of Part A in untied worlds is therefore known in advance, from 1c and from these runs. The score of a mixed grouping has not been looked at.
+The direction of Part A in untied worlds is therefore known in advance, from 1c and from these runs. No score of a mixed grouping has been looked at. The checks quoted in section 4 looked only at second-step losses, and at whether and by how much scores changed with the common size.
 
 Other work before the freeze, on seeds 90001–90200 and 91000–94999: timing without looking at scores, counting best groupings, unit tests, and a check with the *true labels* that the second symbol can carry either part in the Part B world. That last check moved the Part B loudness ratio from 1.5 to 1.25. At 1.5 the quieter part could be carried in only about half the worlds, and a failure there would have meant nothing. No Part B label from the learner has been looked at. No planned condition was run.
 
@@ -70,7 +70,7 @@ Other work before the freeze, on seeds 90001–90200 and 91000–94999: timing w
 | Slot 2 encodes what slot 1 left over | residual clustering | no |
 | Rule for a good split: close together in input space | squared distance | no |
 | **Clustering effort** | 6 restarts, 18 steps, lowest loss kept | **both parts** vary restarts |
-| **Rule for breaking ties between equally good groupings** | first strictly smallest computed loss, so in effect rounding error | **both parts**: all tied groupings are kept and scored |
+| **Rule for breaking ties between equally good groupings** | first strictly smallest computed loss, so in effect rounding error | **both parts**: every tied grouping the search finds is kept and read |
 | Listener adds the two symbol meanings | additive | no |
 | Listener training | 55 passes, rate 0.25, temperature 0.35, told the right index. All 25 candidates, unseen ones included, appear as possible answers | no |
 | **Order of events** | split fixed first, game played after | no (settled in 1a) |
@@ -81,13 +81,13 @@ Other work before the freeze, on seeds 90001–90200 and 91000–94999: timing w
 
 **Learner:** the WM3 two-slot learner. World, clustering, listener and scoring are the archived code. Three things are arranged differently, so that ties and search can be told apart:
 
-- *Ties are kept, not rounded away.* Losses that agree to one part in 10⁹ count as equal. Every different grouping that shares the lowest loss is carried through the rest of the learner, and the scores are averaged with equal weight. The second step is treated the same way. If an unseen object is equally near two symbols, both messages count for half.
+- *Ties are kept, not rounded away.* Losses that agree to one part in 10⁹ count as equal. Every different grouping that shares the lowest loss is carried through the rest of the learner, and the scores are averaged with equal weight. In the second step the same is done with every tied grouping the restarts find. If an unseen object is equally near two symbols, both messages count for half.
 - *Each step has its own dice*, so the second step and the listener do not depend on how long the first step searched.
-- *The second step always gets 60 restarts*, so that only the effort of the first step varies.
+- *The second step always gets 300 restarts*, so that only the effort of the first step varies. From a mixed first grouping the second step is the harder search. In 18 mixed groupings from throwaway tied worlds, looking at losses only, 60 restarts missed the lowest loss found by 1,200 in 7 cases and 300 missed it in 4. We call a second step *settled* if the first 150 and the last 150 restarts reach the same lowest loss. That is a warning light, not a proof that the lowest possible loss was found.
 
 The archived episode, untouched, is run beside it at the original ratio.
 
-**Why not average over four common sizes?** That was the reader's proposal. It spreads the rounding but leaves it in charge. In the disclosed worlds it would also have averaged over search failures and called them ties. Keeping every tied grouping removes the choice altogether. In exact arithmetic only the ratio of the sizes matters, and the average over all best groupings is the same at common sizes 0.7 and 1.4 in the tied world used as a unit test. Rounding can still nudge the *path* of a single restart, as dice would. That affects how often a grouping is found, not which of the tied ones counts. So s_B stays 0.7 throughout.
+**Why not average over four common sizes?** That was the reader's proposal. It spreads the rounding but leaves it in charge. In the disclosed worlds it would also have averaged over search failures and called them ties. Keeping every tied grouping removes the choice in the first step, where the list is exact. In the second step there is no exact list: only the tied groupings that the restarts find are kept, and rounding can change which ones those are. An independent reader compared common sizes 0.7, 1.0 and 1.2349 on nine throwaway tied worlds with 60 second-step restarts. In three of them the score of some best groupings changed, and the mean over all best groupings moved by up to 0.044. (Sizes 0.7 and 1.4 cannot show this. One is exactly double the other, so the rounding is identical.) The score of a tied world may therefore be off by a few hundredths from this source. How much is left with 300 restarts was not measured. s_B stays 0.7 throughout.
 
 **Worlds:** seeds 630001–630120 at ratio 1.0; the first 60 of them at the other two ratios.
 **Ratios:** 1.6/0.7, 1.25, 1.0. By 1b, 1.25 has the same single best grouping as 2.29. It shows whether a small gap makes that grouping easier to find, apart from breaking the tie.
@@ -99,27 +99,27 @@ The archived episode, untouched, is run beside it at the original ratio.
 2. Which restarts reached the floor, and so whether a best grouping was found within 6, 60 and 300.
 3. `unseen`: share of the 9 unseen objects picked exactly, with 6 and with 300 restarts. `train` is stored beside it.
 4. The kind of each grouping used: A, B, mixed, or **missed** (above the floor).
-5. At equal size, `unseen` from *every* best grouping there is, found by the search or not.
+5. At equal size, `unseen` from *every* best grouping there is, found by the search or not, and whether its second step settled.
 
 **Reading rule.** Means carry a 95% bootstrap interval over worlds (10,000 resamples, seed 650001). The bar is 0.85, because it is the bar WM3 set for its own success. The deciding cell is ratio 1.0 with 300 restarts.
 
-The two groups of worlds are read separately. The overall mean is reported, but it decides nothing, because the share of tied worlds is a property of our training-set generator. U is the interval on untied worlds and T the interval on tied worlds. There is more than one fair way to share a tie. So T counts as above or below the bar only if three ways agree: equal weight on each grouping the search found, weight by how many restarts found it, and equal weight on every best grouping there is. Otherwise T counts as straddling.
+The two groups of worlds are read separately. The overall mean is reported, but it decides nothing, because the share of tied worlds is a property of our training-set generator. U is the interval on untied worlds and T the interval on tied worlds. There is more than one fair way to share a tie. So T counts as above or below the bar only if four readings agree: equal weight on each grouping the search found; weight by how many restarts found it; equal weight on every best grouping there is; and equal weight on every best grouping whose second step settled. The last one keeps a weak second search from being read as the effect of a tie. Otherwise T counts as straddling.
 
 | Outcome | What we say |
 |---|---|
-| U and T both wholly at or above 0.85 | The size gap was not needed. It made the search easier. |
+| U and T both wholly at or above 0.85 | The size gap was not needed. |
 | U wholly at or above 0.85, T wholly below | The gap was needed only as a tie-breaker, in worlds whose input leaves several equally good first groupings. (Give their share.) |
 | U wholly at or above 0.85, T straddles | The gap was not needed in untied worlds. Its role in tied worlds is undecided. |
 | U wholly below 0.85, and more than half of the imperfect untied runs missed the best first grouping | This learner needed the gap within 300 restarts, because it did not find the best grouping. We do not say the information was missing. |
-| U wholly below 0.85, otherwise | The failure lies after the first symbol. By 1b the gap cannot cause it, so compare with ratio 1.6/0.7 on the same worlds and look for an error. |
+| U wholly below 0.85, otherwise | The failure lies after the first symbol. By 1c the gap cannot cause it, so compare with ratio 1.6/0.7 on the same worlds and look for an error. |
 | U straddles 0.85 | Undecided. Report it. Add no seeds. |
 
-"It made the search easier" is said only as far as measure 2 shows it, with the counts given for all three ratios.
+In the first row we add "It made the search easier." only if, on the same 60 worlds, 6 restarts found a best first grouping in at least 12 more worlds at ratio 1.6/0.7 than at ratio 1.0. Twelve of 60 is one world in five, as in Part B. A lead of a world or two could come from the dice alone. The counts for all three ratios are given in every case.
 
 Three side readings:
 
 - **Search effort matters** if, at ratio 1.0, 300 restarts beat 6 by at least 0.15 in the paired mean and the interval excludes 0. A smaller gain would not alter how anyone reads the score. Untied and tied worlds are read separately.
-- **Tied worlds, by kind.** The mean score from A, from B and from mixed groupings is given separately. This shows whether the mixed groupings are what fails. The second step may itself stop too early on them. So we also report in how many cases only one of its 60 restarts reached its lowest loss. If that is more than half of them, a low mixed score is reported as "not separated from weak search in the second step".
+- **Tied worlds, by kind.** The mean score from A, from B and from mixed groupings is given separately. This shows whether the mixed groupings are what fails. The second step may itself stop too early on them. So we also report how many mixed groupings did not settle, and the mean score with and without them.
 - **1b holds in the code.** The runner stops if a loss lies below the floor, if a grouping at the floor is not in the exact list, or if at ratio 1.25 or 1.6/0.7 a grouping other than A reaches it. A single case means the argument or the code is wrong.
 
 No outcome shows that "the two-slot form is the key supply". Part A never varies the slots, so a high score there clears the size gap and says nothing on which remaining supply matters most.
@@ -152,7 +152,7 @@ This is not the published WM3 experiment. It is the WM3 splitting step in a wide
 | mixed | Mixed. The worlds that did not follow are sorted below. Only the third kind says that sight favours something other than the louder part. |
 | does not follow | Does not follow. The worlds that did not follow are sorted below. Only the third kind says that sight favours something other than the louder part. |
 
-The three kinds: first symbol not `a`; second loss above that of the louder part's true grouping (**search**); second loss at or below it (**another grouping fits as well or better**). The largest kind is named. With true labels, the louder part's grouping was the cheaper of the two in 200 of 200 throwaway worlds, so a failure points to search or to a third grouping before it points to sight.
+The three kinds: first symbol not `a`; second loss above that of the louder part's true grouping (**search**); second loss at or below it (**another grouping fits as well or better**). Each failed direction is counted, so a world that fails both with `b` louder and with `c` louder counts twice. The largest kind is named. With true labels, the louder part's grouping was the cheaper of the two in 200 of 200 throwaway worlds, so a failure points to search or to a third grouping before it points to sight.
 
 **Equal loudness, two dice.** Each world is put in one bin:
 
@@ -176,7 +176,7 @@ The verdicts use 300 restarts. The same counts with 6 restarts are printed besid
 - **Faithful copy.** `wm3_original.py` holds the needed functions, character for character, from the archive tag. The tagged file's SHA-256 must be `9991c3665e5c84447e614750332abf5bd86120f09eb1bbab62178134dc465b2d`. The copy must give the published 0.9889 (lowest world 0.8889) on seeds 20001–20020. The audit's own pieces, put together in the archived order, must give the same score on each of those seeds. All three are unit tests.
 - **Fresh worlds.** The archived episode at ratio 1.6/0.7 should average at least 0.95 on the new seeds. 0.95 is the published 0.9889 less about one third of one object in nine; WM3's worst world missed one object. If it does not, WM3's own figure does not carry over to new seeds. That becomes the first thing to report.
 - **Shuffled control**, in one cell (ratio 1.6/0.7): the objects the listener must pick are reassigned by a random permutation of all 25. The mean must be at or below 0.15, the bar WM3 used for "fails on unseen objects". This can hardly fail, because the listener is trained away from every candidate that is never a training target. It is a check for leaks only. Above the bar, nothing in Part A is read.
-- **Hand-worked cases** in `test_supply_audit.py`: the exact list of best groupings against full enumeration, the tied flag, shared messages, `label`, and every row of the reading tables.
+- **Hand-worked cases** in `test_supply_audit.py`: the exact list of best groupings against full enumeration, the tied flag, shared messages, the settled flag, `label`, and every row of the reading tables.
 
 ## 7. Running it
 
@@ -184,21 +184,21 @@ Pure Python standard library, one process at a time. From the repository root:
 
 ```sh
 cd empirical/synthetic/supply-swap-audit-v1
-python3 -B -m unittest test_supply_audit          # about 10 seconds
-for b in A1 A2 A3 A4 A5 A6 A7 A8 A9 A10 A11 A12 B1 B2 B3 B4 B5; do
+python3 -B -m unittest test_supply_audit
+for b in A{1..32} B{1..5}; do
   python3 -B supply_audit.py block "$b" || break
 done
-python3 -B supply_audit.py summarize              # about 10 seconds
+python3 -B supply_audit.py summarize
 ```
 
 | Blocks | Work | Processor time, from throwaway seeds |
 |---|---|---|
-| A1–A8 | ratio 1.0, 15 worlds each | about 50 s each. One world with very many best groupings can add 20 s |
-| A9–A10 | ratio 1.6/0.7, 30 worlds each | about 40 s each |
-| A11–A12 | ratio 1.25, 30 worlds each | about 35 s each |
+| A1–A24 | ratio 1.0, 5 worlds each | about 35 s each on average, just under 1 s per best grouping. One world with very many best groupings can add 100 s |
+| A25–A28 | ratio 1.6/0.7, 15 worlds each | about 40 s each |
+| A29–A32 | ratio 1.25, 15 worlds each | about 30 s each |
 | B1–B5 | 8 worlds each | about 55 s each |
 
-About 14 minutes of processor time in total. On a loaded Mac the clock can show two to three times that. Each block writes one JSON file in `raw/` with one row per world, and refuses to overwrite it. `summarize` applies the rules above and refuses to run if a block is missing. `FREEZE-SPEC.json` holds the hashes of this file, the learner, the runner and the tests, and both `block` and `summarize` check them first. After the first planned block, any change is written down as a deviation.
+The loop needs bash or zsh. The tests and `summarize` take about 10 seconds each. About 25 minutes of processor time in total. On a loaded Mac the clock can show two to three times that. Each block writes one JSON file in `raw/` with one row per world, and refuses to overwrite it. `summarize` applies the rules above and refuses to run if a block is missing. `FREEZE-SPEC.json` holds the hashes of this file, the learner, the runner and the tests, and both `block` and `summarize` check them first. After the first planned block, any change is written down as a deviation.
 
 **Stop after one pass.** No added seeds, ratios, restarts or learners, whatever comes out. A new round needs a new reason that bears on section 1.
 

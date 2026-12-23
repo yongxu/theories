@@ -196,17 +196,29 @@ class Ties(unittest.TestCase):
         self.assertEqual(S.all_nearest([0.1 + 0.2], [[0.0], [0.6]]), [0, 1])
         self.assertEqual(S.all_nearest([0.3001], [[0.0], [0.6]]), [1])
 
-    def test_scoring_every_best_grouping_does_not_depend_on_common_size(self):
-        seed = 90003  # nine best groupings
-        scores = []
-        for size in (0.7, 1.4):
-            with S.sizes(size, size):
-                world = W.make_world(seed)
-            vecs = [world[0][p] for p in world[2]]
-            every = sorted(S.equal_size_best(world[2], 5), key=lambda q: sorted(sorted(g) for g in q))
-            self.assertEqual(len(every), 9)
-            scores.append([round(S.score_grouping(seed, world, S.group_means(vecs, p))["unseen"], 9) for p in every])
-        self.assertEqual(scores[0], scores[1])
+    def test_a_loss_reached_twice_may_still_be_unsettled(self):
+        """Counting hits passes a search whose two halves disagree. The settled flag does not."""
+        late = [(5.0, None)] * 150 + [(4.0, None)] * 2 + [(5.0, None)] * 148
+        both = [(4.0, None)] + [(5.0, None)] * 298 + [(4.0 + 1e-12, None)]
+        self.assertFalse(S.settled(late))
+        self.assertTrue(S.settled(both))
+
+    def test_the_second_step_gets_300_restarts_and_carries_the_flag(self):
+        world = W.make_world(90001)
+        vecs = [world[0][p] for p in world[2]]
+        c1 = S.group_means(vecs, S.by_value(world[2], lambda o: o[0]))
+        fit, asked = S.restart_log, []
+
+        def six_are_enough_here(v, k, rng, restarts):
+            asked.append(restarts)
+            log = fit(v, k, rng, 6)
+            low = min(log, key=lambda e: e[0])
+            worse = (low[0] + 1.0, low[1])
+            return [worse] * 3 + [low] * 3  # the lowest loss turns up in the second half only
+
+        with mock.patch.object(S, "restart_log", six_are_enough_here):
+            self.assertIs(S.score_grouping(90001, world, c1)["second_step_settled"], False)
+        self.assertEqual(asked, [300])
 
 
 class PartB(unittest.TestCase):
@@ -247,12 +259,22 @@ def split(labels, loss=1.0, first=True, b=1.0, c=1.0):
     return {"labels": labels, "loss2": loss, "first_symbol_is_a": first, "loss2_if_grouped_by_b": b, "loss2_if_grouped_by_c": c}
 
 
+def a_row(seed, groupings, first=7):
+    """One made-up Part A world: [(kind, score, whether its second step settled), ...]."""
+    found = [{"kind": k, "at_floor": True, "hits": 2, "unseen": u} for k, u, _ in groupings]
+    score = sum(u for _, u, _ in groupings) / len(groupings)
+    e = {"at_floor": True, "unseen": score, "unseen_weighted_by_hits": score, "groupings": found}
+    return {"seed": seed, "tied": any(k == "mixed" for k, _, _ in groupings), "effort": {"6": e, "300": e},
+            "restarts_at_floor": 3, "first_restart_at_floor": first, "archived_episode_unseen": 1.0, "shuffled_unseen": 0.0,
+            "every_best_grouping": [{"kind": k, "unseen": u, "second_step_settled": s} for k, u, s in groupings]}
+
+
 class Reading(unittest.TestCase):
     def test_part_a_table(self):
         self.assertEqual([S.side(c) for c in ([0.85, 1], [0.2, 0.849], [0.84, 0.86], [0.8, 0.85])],
                          ["above", "below", "straddles", "straddles"])
-        self.assertEqual(S.agreed(["below"] * 3), "below")
-        self.assertEqual(S.agreed(["below", "below", "straddles"]), "straddles")
+        self.assertEqual(S.agreed(["below"] * 4), "below")
+        self.assertEqual(S.agreed(["below", "below", "below", "straddles"]), "straddles")
         self.assertEqual(S.read_a("above", "above", 0, 0), "not_needed")
         self.assertEqual(S.read_a("above", "below", 9, 9), "tie_breaker")
         self.assertEqual(S.read_a("above", "straddles", 0, 0), "tied_undecided")
@@ -285,20 +307,39 @@ class Reading(unittest.TestCase):
         self.assertAlmostEqual(hi, 0.60, delta=0.011)
 
     def test_tied_worlds_do_not_dilute_untied_ones(self):
-        def row(seed, tied, score, mixed):
-            g = {"kind": "mixed" if tied else "A", "at_floor": True, "hits": 2, "unseen": score}
-            e = {"at_floor": True, "unseen": score, "unseen_weighted_by_hits": score, "groupings": [g]}
-            return {"seed": seed, "tied": tied, "effort": {"6": e, "300": e}, "restarts_at_floor": 3,
-                    "first_restart_at_floor": 7, "archived_episode_unseen": 1.0, "shuffled_unseen": 0.0,
-                    "every_best_grouping": [{"kind": "mixed" if tied else "A", "unseen": score, "second_step_hits": 1}]}
-        rows = [row(i, i % 3 == 0, 0.65 if i % 3 == 0 else 0.98, 0) for i in range(120)]
+        rows = [a_row(i, [("mixed", 0.65, True)] if i % 3 == 0 else [("A", 0.98, True)]) for i in range(120)]
         out = S.summarize_a(rows, rows[:60], rows[:60])
         self.assertGreater(out["overall_mean_decides_nothing"], S.BAR)  # the mean alone would mislead
         self.assertEqual(out["reading"]["key"], "tie_breaker")
-        self.assertTrue(out["tied"]["mixed_score_not_separated_from_weak_second_search"])
-        self.assertFalse(out["untied"]["mixed_score_not_separated_from_weak_second_search"])
+        self.assertEqual(out["tied"]["four_readings"], ["below"] * 4)
         self.assertEqual(out["search"]["original"]["found_within_6"], 0)
         self.assertEqual(out["search"]["original"]["found_within_60"], 60)
+
+    def test_a_weak_second_search_is_not_read_as_the_effect_of_a_tie(self):
+        """Every tied world: A scores 0.98, two mixed groupings score 0.30. Mean 0.527, below the bar."""
+        for calm, key in ((True, "tie_breaker"), (False, "tied_undecided")):
+            tied = [("A", 0.98, True), ("mixed", 0.30, calm), ("mixed", 0.30, calm)]
+            rows = [a_row(i, tied if i % 3 == 0 else [("A", 0.98, True)]) for i in range(120)]
+            out = S.summarize_a(rows, rows[:60], rows[:60])
+            self.assertEqual(out["tied"]["four_readings"], ["below"] * 3 + ["below" if calm else "above"])
+            self.assertEqual(out["reading"]["key"], key)
+            self.assertEqual(out["tied"]["mixed_groupings_not_settled"], 0 if calm else 80)
+            self.assertEqual(out["tied"]["mixed_mean_settled_only"] is None, not calm)
+
+    def test_nothing_settled_decides_nothing(self):
+        rows = [a_row(i, [("mixed", 0.3, False)] if i % 3 == 0 else [("A", 0.98, True)]) for i in range(120)]
+        self.assertEqual(S.summarize_a(rows, rows[:60], rows[:60])["reading"]["key"], "tied_undecided")
+
+    def test_easier_search_is_said_only_when_the_counts_show_it(self):
+        def say(lead):
+            equal = [a_row(i, [("mixed" if i % 3 == 0 else "A", 1.0, True)], first=7) for i in range(120)]
+            gap = [a_row(i, [("A", 1.0, True)], first=6 if i < lead else 7) for i in range(60)]
+            out = S.summarize_a(equal, gap, gap)
+            self.assertEqual(out["reading"]["key"], "not_needed")
+            return out["reading"]["say"], out["gap_made_search_easier"]
+        for lead in (0, 1, 11):
+            self.assertEqual(say(lead), ("The size gap was not needed.", False))
+        self.assertEqual(say(12), ("The size gap was not needed. It made the search easier.", True))
 
     def test_part_b_summary(self):
         good = {"6": split(["b"]), "300": split(["b"], b=1.0, c=2.0)}
@@ -313,12 +354,16 @@ class Reading(unittest.TestCase):
         for row in rows[:21]:
             row["equal"] = {"dice1": blank, "dice2": blank}
         self.assertEqual(S.summarize_b(rows)["300"]["equal_loudness"]["key"], "settled_neither")
+        rows[0]["b_louder"] = rows[0]["c_louder"] = {"6": blank["6"], "300": split(["neither"], loss=9.0)}
+        loud = S.summarize_b(rows)["300"]["louder_part"]  # one world, two failed directions
+        self.assertEqual((loud["worlds_following_both_ways"], loud["failures_by_kind"]), (39, {"search": 2}))
 
     def test_every_sentence_the_code_can_print_is_in_the_plan(self):
         plan = " ".join((HERE / "PROTOCOL.md").read_text().split())
         for table in (S.READ_A, S.READ_LOUD, S.READ_DICE):
             for say in table.values():
                 self.assertIn(say, plan)
+        self.assertIn(S.EASIER, plan)
 
 
 class Freeze(unittest.TestCase):
@@ -329,6 +374,7 @@ class Freeze(unittest.TestCase):
         self.assertEqual(seeds("A", "original"), list(range(630001, 630061)))
         self.assertEqual(seeds("A", "1.25"), list(range(630001, 630061)))
         self.assertEqual(seeds("B", None), list(range(640001, 640041)))
+        self.assertEqual(list(S.BLOCKS), [f"A{i}" for i in range(1, 33)] + [f"B{i}" for i in range(1, 6)])
 
     def test_a_changed_file_stops_the_run(self):
         with tempfile.TemporaryDirectory() as tmp:

@@ -34,12 +34,13 @@ LOCKED = ["PROTOCOL.md", "wm3_original.py", "supply_audit.py", "test_supply_audi
 REL_TOL = 1e-9  # two computed losses or distances closer than this count as equal
 ITERS = W.CONSTANTS["KMEANS_ITERS"]
 SMALL, MIDDLE, LARGE = 6, 60, 300  # restarts; 6 is what WM3 used
-SECOND_STEP_RESTARTS_A = 60
+SECOND_STEP_RESTARTS_A = LARGE
 BAR = 0.85
 CONTROL_BAR = 0.15
 FRESH_BAR = 0.95
 LABEL_BAR = 20
 FOLLOW_BAR, NOT_FOLLOW_BAR, CHANGE_BAR = 32, 8, 8
+EASIER_BAR = 12  # more worlds, of 60, in which 6 restarts found a best first grouping
 BOOT_SEED, BOOT_N = 650001, 10_000
 
 RATIOS = {"original": (1.6, 0.7), "1.25": (0.875, 0.7), "equal": (0.7, 0.7)}
@@ -48,11 +49,9 @@ SIGHTS = {"equal": (0.7, 0.7), "b_louder": (0.7 * _G, 0.7 / _G), "c_louder": (0.
 LOUD_A = 1.6
 
 BLOCKS = {
-    **{f"A{i + 1}": ("A", "equal", range(630001 + 15 * i, 630016 + 15 * i)) for i in range(8)},
-    "A9": ("A", "original", range(630001, 630031)),
-    "A10": ("A", "original", range(630031, 630061)),
-    "A11": ("A", "1.25", range(630001, 630031)),
-    "A12": ("A", "1.25", range(630031, 630061)),
+    **{f"A{i + 1}": ("A", "equal", range(630001 + 5 * i, 630006 + 5 * i)) for i in range(24)},
+    **{f"A{i + 25}": ("A", "original", range(630001 + 15 * i, 630016 + 15 * i)) for i in range(4)},
+    **{f"A{i + 29}": ("A", "1.25", range(630001 + 15 * i, 630016 + 15 * i)) for i in range(4)},
     **{f"B{i + 1}": ("B", None, range(640001 + 8 * i, 640009 + 8 * i)) for i in range(5)},
 }
 
@@ -118,6 +117,12 @@ def best_groupings(vecs, log):
             else:
                 found[p] = {"partition": p, "centres": centres, "loss": loss, "hits": 1}
     return list(found.values())
+
+
+def settled(log) -> bool:
+    """Whether the first and the second half of the restarts reach the same lowest loss."""
+    half = len(log) // 2
+    return close(min(loss for loss, _ in log[:half]), min(loss for loss, _ in log[half:]))
 
 
 def by_value(objs, part) -> frozenset:
@@ -299,7 +304,7 @@ def score_grouping(seed, world, c1, shuffled=False) -> dict:
         "unseen": unseen,
         "train": seen,
         "second_step_best": len(seconds),
-        "second_step_hits": sum(g["hits"] for g in seconds),
+        "second_step_settled": settled(log),
         "unseen_objects_with_tied_message": split_messages / len(seconds),
     }
 
@@ -342,10 +347,10 @@ def part_a_world(seed: int, s_a: float, s_b: float, extras: bool = False) -> dic
     every = []
     if s_a == s_b:
         for p in sorted(catalogue, key=lambda q: sorted(sorted(g) for g in q)):
-            got = score_grouping(seed, world, group_means(x_tr, p))
+            got = cache[p] if p in cache else score_grouping(seed, world, group_means(x_tr, p))
             every.append({
                 "kind": "A" if p == by_a else "B" if p == by_b else "mixed",
-                "unseen": got["unseen"], "second_step_hits": got["second_step_hits"],
+                "unseen": got["unseen"], "second_step_settled": got["second_step_settled"],
             })
     out = {
         "seed": seed,
@@ -492,18 +497,19 @@ def side(ci) -> str:
 
 
 def agreed(sides: list[str]) -> str:
-    """Tied worlds count as above or below only if every way of sharing the tie says so."""
+    """Tied worlds count as above or below only if all four readings say so."""
     return sides[0] if len(set(sides)) == 1 else "straddles"
 
 
 READ_A = {
-    "not_needed": "The size gap was not needed. It made the search easier.",
+    "not_needed": "The size gap was not needed.",
     "tie_breaker": "The gap was needed only as a tie-breaker, in worlds whose input leaves several equally good first groupings.",
     "tied_undecided": "The gap was not needed in untied worlds. Its role in tied worlds is undecided.",
     "search": "This learner needed the gap within 300 restarts, because it did not find the best grouping. We do not say the information was missing.",
-    "later_step": "The failure lies after the first symbol. By 1b the gap cannot cause it, so compare with ratio 1.6/0.7 on the same worlds and look for an error.",
+    "later_step": "The failure lies after the first symbol. By 1c the gap cannot cause it, so compare with ratio 1.6/0.7 on the same worlds and look for an error.",
     "undecided": "Undecided. Report it. Add no seeds.",
 }
+EASIER = "It made the search easier."
 
 
 def read_a(u: str, t: str, untied_imperfect: int, untied_search: int) -> str:
@@ -575,20 +581,24 @@ def summarize_a(equal, original, mild) -> dict:
         scores = [e["unseen"] for e in big]
         hits = [e["unseen_weighted_by_hits"] for e in big]
         whole = [mean([g["unseen"] for g in r["every_best_grouping"]]) for r in rows]
+        # The same, without groupings whose second step may have stopped too early.
+        calm = [mean(v) for r in rows if (v := [g["unseen"] for g in r["every_best_grouping"] if g["second_step_settled"]])]
         gain = [b["unseen"] - s["unseen"] for b, s in zip(big, small)]
         ci, ci_hits, ci_whole, ci_gain = interval(scores), interval(hits), interval(whole), interval(gain)
-        three = [side(ci), side(ci_hits), side(ci_whole)]
-        sides[name] = agreed(three) if name == "tied" else three[0]
+        ci_calm = interval(calm) if calm else [0.0, 1.0]
+        four = [side(ci), side(ci_hits), side(ci_whole), side(ci_calm)]
+        sides[name] = agreed(four) if name == "tied" else four[0]
         kinds = [g for e in big for g in e["groupings"]]
         imperfect = [e for e in big if e["unseen"] < 1 - 1e-9]
         every_mixed = [g for r in rows for g in r["every_best_grouping"] if g["kind"] == "mixed"]
-        once = sum(g["second_step_hits"] == 1 for g in every_mixed)
+        mixed_calm = [g for g in every_mixed if g["second_step_settled"]]
         out[name] = {
             "worlds": len(rows),
             "mean_unseen_300": mean(scores), "interval_300": ci, "against_bar": sides[name],
             "mean_unseen_300_weighted_by_hits": mean(hits), "interval_300_weighted_by_hits": ci_hits,
             "mean_unseen_every_best_grouping": mean(whole), "interval_every_best_grouping": ci_whole,
-            "three_ways_of_sharing_ties": three,
+            "mean_unseen_settled_only": mean(calm), "interval_settled_only": ci_calm, "worlds_settled_only": len(calm),
+            "four_readings": four,
             "mean_unseen_6": mean([e["unseen"] for e in small]),
             "gain_300_over_6": mean(gain), "gain_interval": ci_gain,
             "search_effort_matters": mean(gain) >= 0.15 and ci_gain[0] > 0,
@@ -598,8 +608,8 @@ def summarize_a(equal, original, mild) -> dict:
             "every_best_grouping_mean_by_kind": {
                 k: mean([g["unseen"] for r in rows for g in r["every_best_grouping"] if g["kind"] == k]) for k in ("A", "B", "mixed")},
             "mixed_groupings_scored": len(every_mixed),
-            "mixed_second_step_reached_lowest_loss_only_once": once,
-            "mixed_score_not_separated_from_weak_second_search": 2 * once > len(every_mixed),
+            "mixed_groupings_not_settled": len(every_mixed) - len(mixed_calm),
+            "mixed_mean_settled_only": mean([g["unseen"] for g in mixed_calm]),
             "mean_lowest_grouping": mean([min(g["unseen"] for g in e["groupings"]) for e in big]),
             "mean_highest_grouping": mean([max(g["unseen"] for g in e["groupings"]) for e in big]),
         }
@@ -621,6 +631,10 @@ def summarize_a(equal, original, mild) -> dict:
         "original": found(original), "1.25": found(mild), "equal_first_60_worlds": found(equal[:60]),
         "equal_untied": found(groups["untied"]), "equal_tied": found(groups["tied"]),
     }
+    more = out["search"]["original"]["found_within_6"] - out["search"]["equal_first_60_worlds"]["found_within_6"]
+    out["gap_made_search_easier"] = more >= EASIER_BAR
+    if key == "not_needed" and more >= EASIER_BAR:
+        out["reading"]["say"] += " " + EASIER
     out["other_ratios_mean_unseen_300"] = {
         n: mean([r["effort"][str(LARGE)]["unseen"] for r in rows]) for n, rows in (("original", original), ("1.25", mild))
     }
@@ -732,10 +746,14 @@ def summarize() -> None:
         require(body["seeds"] == list(seeds) and body["ratio"] == ratio, f"{n} has the wrong seeds or ratio")
         require([r["seed"] for r in body["rows"]] == list(seeds), f"{n} has missing rows")
         data[n] = body["rows"]
+
+    def rows(part, ratio):
+        return sum((data[n] for n, (p, r, _) in BLOCKS.items() if (p, r) == (part, ratio)), [])
+
     result = {
         "suite": "supply-swap-audit-v1", "provenance": "author-built-synthetic", "freeze_sha256": frozen,
-        "part_a": summarize_a(sum((data[f"A{i}"] for i in range(1, 9)), []), data["A9"] + data["A10"], data["A11"] + data["A12"]),
-        "part_b": summarize_b(sum((data[f"B{i}"] for i in range(1, 6)), [])),
+        "part_a": summarize_a(rows("A", "equal"), rows("A", "original"), rows("A", "1.25")),
+        "part_b": summarize_b(rows("B", None)),
     }
     if result["part_a"]["void"]:
         result["VOID"] = "The shuffled control is above 0.15: the scoring leaks, and nothing in Part A is read."
