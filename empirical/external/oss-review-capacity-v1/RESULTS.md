@@ -83,7 +83,7 @@ curl, Go and PyTorch were left out by the plan, because GitHub does not show mos
 
 ## Deviations
 
-None from the frozen plan. The first frozen version (`0351559b68`) was changed after a check by a separate AI agent that had not written it, and frozen again (`41839f146c`). Another separate AI agent checked the refrozen version on invented data and found nothing that blocked the run. No frozen file was changed afterwards.
+None from the frozen plan. The first frozen version (`6b440ca93a`) was changed after a check by a separate AI agent that had not written it, and frozen again (`a669e960f7`). Another separate AI agent checked the refrozen version on invented data and found nothing that blocked the run. No frozen file was changed afterwards.
 
 After the run, a further separate AI agent recalculated the results and found no error in the stored numbers. This page was then corrected: three rounded interval ends, missing definitions and counts, and the reading of the undecided shares. No label or stored result changed.
 

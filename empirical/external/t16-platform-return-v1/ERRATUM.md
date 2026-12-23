@@ -80,7 +80,7 @@ No Stage 2 outcome was scored. But outcomes were visible in the Stage 1 folder, 
 
 ## 7. It cannot be shown from the repository that thresholds came first
 
-The first commit with the protocol (`c16908e753`, on a salvage ref; `755713487d` on this line) already contains the event list and coder A's codes. The hash lock was made after the gate result. The thresholds never changed in git. The local logs show the final protocol text written about 33 minutes before the event list and A's codes, which supports the intended order, but the files' own author keeps those logs. Read "Frozen Threshold" as "threshold in the protocol".
+The first commit with the protocol (`c16908e753`, on a salvage ref; `bd21f5db5a` on this line) already contains the event list and coder A's codes. The hash lock was made after the gate result. The thresholds never changed in git. The local logs show the final protocol text written about 33 minutes before the event list and A's codes, which supports the intended order, but the files' own author keeps those logs. Read "Frozen Threshold" as "threshold in the protocol".
 
 ## 8. The cohort gate was not established
 

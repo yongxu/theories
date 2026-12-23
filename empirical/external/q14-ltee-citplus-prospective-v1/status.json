@@ -9,7 +9,7 @@
     "Diagnostic arm (non-evidential for G4 closure), very low power: unweighted task-agnostic whole-genome .gd refinement qNew (0 gene-name selection) did not significantly separate within generation; a pass needed the highest possible score, 7/12, and before 31.5k no labelling could reach p <= 1/20 (LOO acc 1/3 vs 1/6, exact McNemar b=2 c=0 p=1/4, exact 108-perm p=4/9, exact 54-perm distance margin p=11/27, negative margin at 31.5k); note an unweighted global metric over ~70 mostly hitchhiking mutations does not prove potentiation is unreadable without cheating",
     "Negative controls & H3: NC1 11 non-Cit+ populations 0/88 splits, forced by construction (every control clone is assigned outcome 0), so it tests nothing; NC3 caught cross-population Gen-0 leakage at 10k (raw gap 2/13 > 1/8; 15k raw gap 3/25 <= 1/8 missed, bal gap 1/2 > 1/8) but did NOT test a QOld-hidden Reading-B trap (section 3.4 #2) because Wiser 2013 population-level OBS_QOLD already hit 1/1 (McNemar p=1/1) across all 4 generations; within-Ara-3 pre-20k H3 is structurally one-class vacuous (0/7 positive)",
     "Post-freeze review erratum (2026-12-23, RESULTS.md section 5): the unexecuted else branch of run_ltee_route_a.py (lines 1044-1065) omits H1 Ker(QOld) colliding-pair checks and binomial rate-difference tests specified in PROTOCOL.md; S1-S3 failed so this branch never ran and RESULTS.json is unaffected, but run_ltee_route_a.py must not be reused verbatim on future clone-level data",
-    "q14_positive_half_closed = false; zero .lean files; freeze commit d90837619009d48dcb13fa0b0c742f85c712a15e (on main as 03a6b089c6, identical contents) precedes single-shot evaluation with 158/158 locked files verified",
+    "q14_positive_half_closed = false; zero .lean files; freeze commit d90837619009d48dcb13fa0b0c742f85c712a15e (on main as 90bc64b6e3, identical contents) precedes single-shot evaluation with 158/158 locked files verified",
     "Added after the results (2026-12-23, RESULTS.md section 5.1): the supply counts, including replay-positive and replay-negative clones per generation, were tabulated in PROTOCOL.md before the freeze, so SUPPLY_LIMITED was known in advance and the freeze protects only the diagnostic arm; the Stage 0 note that only schemas, clone IDs, generation counts and join keys were inspected is inaccurate on this point"
   ],
   "erratum_path": null,
@@ -17,11 +17,11 @@
   "external_private_files": [],
   "freeze_spec_path": "empirical/external/q14-ltee-citplus-prospective-v1/FREEZE-SPEC.json",
   "freeze_spec_sha256": "eab4fed5a93b28a778977e736ec36ac3f0c6830319291df454fe54d01e94f035",
-  "manifest_sha256": "5fa913694ec767589ecd57bfc3fe524e3de5020a98956fb79ddbbad2360d178e",
+  "manifest_sha256": "0638862c83ff7a79334bc5219947c7bb7dca495876e9122e14127e45c26b0805",
   "overall_verdict": "INCONCLUSIVE",
   "quarantined": false,
   "results_path": "empirical/external/q14-ltee-citplus-prospective-v1/RESULTS.md",
-  "results_sha256": "dbcbf5db99af1641734bbe2557f7791b06b139b388e43607856e8263df26d7c3",
+  "results_sha256": "a89bc376066fe89bf7f4f4b095c1c284ccd47cf68299809a5cac562a0881e587",
   "schema": "empirical-verdict-manifest/v1",
   "standing": "external-world"
 }

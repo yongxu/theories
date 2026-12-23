@@ -1,0 +1,359 @@
+{
+  "schema": "t16-withheld-files/v1",
+  "reason": "Personal data (names, account names, e-mail addresses), page-embedded client keys, and whole third-party pages. The originals are kept privately by the owner and are not in this repository. Their SHA-256 values in FREEZE-SPEC-STAGE1.json are unchanged, so anyone given a copy can check it.",
+  "count": 35,
+  "bytes": 4218124,
+  "files": [
+    {
+      "path": "data/heldout_validation/stage1_exante/raw_snapshots/S1_ACTV_WC3_CUSTOM_2020/t0_policy.html",
+      "bytes": 137059,
+      "sha256": "b18320a478be3e0c232c5990988aa9713c26b730683f5c902288bd3703d802e9",
+      "kind": "whole_third_party_page",
+      "captured_utc": "2026-12-23T06:12:00Z",
+      "url": "https://web.archive.org/web/20200129210850id_/https://www.blizzard.com/en-us/legal/2749df07-2b53-4990-b75e-a7cb3610318b/custom-game-acceptable-use-policy"
+    },
+    {
+      "path": "data/heldout_validation/stage1_exante/raw_snapshots/S1_ADOBE_TOS_2024/t0_terms.html",
+      "bytes": 168424,
+      "sha256": "409a98a60a28282046e4fc6e47098080dcaccd3513b1038cc1d1bdb82110e5bb",
+      "kind": "whole_third_party_page",
+      "captured_utc": "2026-12-23T06:12:00Z",
+      "url": "https://web.archive.org/web/20240601101717id_/https://www.adobe.com/legal/terms.html"
+    },
+    {
+      "path": "data/heldout_validation/stage1_exante/raw_snapshots/S1_ALPHABET_PLAY_BILLING_2020/t0_announcement.html",
+      "bytes": 132596,
+      "sha256": "30c7f0802a86d8846854c25d99d8a34f674fa37667a6bdfb9c98ccaabb6a2c7a",
+      "kind": "whole_third_party_page",
+      "captured_utc": "2026-12-23T06:12:00Z",
+      "url": "https://web.archive.org/web/20200928171818id_/https://android-developers.googleblog.com/2020/09/listening-to-developer-feedback-to.html"
+    },
+    {
+      "path": "data/heldout_validation/stage1_exante/raw_snapshots/S1_AUTODESK_FUSION360_2020/t0_announcement.html",
+      "bytes": 62961,
+      "sha256": "4fac15346d31a186e75453aacdbef14319021fb37bf7da2cb408d7ba21bb2b88",
+      "kind": "whole_third_party_page",
+      "captured_utc": "2026-12-23T06:12:00Z",
+      "url": "https://web.archive.org/web/20200916153217id_/https://www.autodesk.com/products/fusion-360/blog/changes-to-fusion-360-for-personal-use/"
+    },
+    {
+      "path": "data/heldout_validation/stage1_exante/raw_snapshots/S1_META_GRAPH_API_2018/t0_announcement.html",
+      "bytes": 39377,
+      "sha256": "4db70cb7f4f29ddbc90304289794e625c99b62a58a87bc0b0f6952fac5629aa7",
+      "kind": "whole_third_party_page",
+      "captured_utc": "2026-12-23T06:12:00Z",
+      "url": "https://web.archive.org/web/20180404184203id_/https://newsroom.fb.com/news/2018/04/restricting-data-access/"
+    },
+    {
+      "path": "data/heldout_validation/stage1_exante/raw_snapshots/S1_MSFT_DOTNET_HOTRELOAD_2021/t0_announcement.html",
+      "bytes": 212890,
+      "sha256": "72da80a895a80cbd45c56e3fa543437375880202ed966d5c93d068e88fc60365",
+      "kind": "whole_third_party_page",
+      "captured_utc": "2026-12-23T06:12:00Z",
+      "url": "https://web.archive.org/web/20211020185333id_/https://devblogs.microsoft.com/dotnet/update-on-net-hot-reload-progress-and-visual-studio-2022-highlights/"
+    },
+    {
+      "path": "data/heldout_validation/stage1_exante/raw_snapshots/S1_ORACLE_JAVA_SUB_2018/t0_policy_notice.html",
+      "bytes": 54834,
+      "sha256": "e2128be3d29ef0f75eb43356f00f417607380946d429cd6882c47e7a6d99d386",
+      "kind": "whole_third_party_page",
+      "captured_utc": "2026-12-23T06:12:00Z",
+      "url": "https://web.archive.org/web/20180602163409id_/http://www.oracle.com/technetwork/java/javase/eol-135779.html"
+    },
+    {
+      "path": "data/heldout_validation/stage1_exante/raw_snapshots/S1_REDHAT_CENTOS8_2020/t0_announcement.html",
+      "bytes": 83232,
+      "sha256": "80da7c9aadd85a33f52389f3c7e0966f7d2afd89db6a8fc4afd540bec4e931e3",
+      "kind": "whole_third_party_page",
+      "captured_utc": "2026-12-23T06:12:00Z",
+      "url": "https://web.archive.org/web/20201208140210id_/https://www.redhat.com/en/blog/centos-stream-building-innovative-future-enterprise-linux"
+    },
+    {
+      "path": "data/heldout_validation/stage1_exante/raw_snapshots/S1_REDHAT_RHEL_SRC_2023/t0_announcement.html",
+      "bytes": 154338,
+      "sha256": "21dea057e14fc1d9526310f6607dfd620ca1a62474dc8f7f8cadaa35f9c1fe62",
+      "kind": "whole_third_party_page",
+      "captured_utc": "2026-12-23T06:12:00Z",
+      "url": "https://web.archive.org/web/20230621113145id_/https://www.redhat.com/en/blog/furthering-evolution-centos-stream"
+    },
+    {
+      "path": "data/heldout_validation/stage1_exante/raw_snapshots/S1_SALESFORCE_HEROKU_FREE_2022/t0_announcement.html",
+      "bytes": 37779,
+      "sha256": "d7f1438c613c1743be26c028fce12b139be22ca05e9fd062d0b172c742286045",
+      "kind": "whole_third_party_page",
+      "captured_utc": "2026-12-23T06:12:00Z",
+      "url": "https://web.archive.org/web/20220825150040id_/https://blog.heroku.com/next-chapter"
+    },
+    {
+      "path": "data/heldout_validation/stage1_exante/raw_snapshots/S1_SALESFORCE_SLACK_90D_2022/t0_announcement.html",
+      "bytes": 83029,
+      "sha256": "0a79ea522c17bc7de9a9a157a0b64fff1eb922adba493eb03be8233081bf09a6",
+      "kind": "whole_third_party_page",
+      "captured_utc": "2026-12-23T06:12:00Z",
+      "url": "https://web.archive.org/web/20220718203935id_/https://slack.com/blog/news/pricing-and-plan-updates"
+    },
+    {
+      "path": "data/heldout_validation/stage1_exante/raw_snapshots/S1_TWITTER_PAID_API_2023/t0_api_docs.html",
+      "bytes": 125198,
+      "sha256": "afd4f6348e09abe399880510cd6d33ba84f278e0ed8046aba3e33cd8c915d218",
+      "kind": "whole_third_party_page",
+      "captured_utc": "2026-12-23T06:12:00Z",
+      "url": "https://web.archive.org/web/20230202104101id_/https://developer.twitter.com/en/docs/twitter-api"
+    },
+    {
+      "path": "data/heldout_validation/stage1_exante/raw_snapshots/S1_TWITTER_STREAMS_2018/t0_announcement.html",
+      "bytes": 84234,
+      "sha256": "886c4381789a00b22021df04daef857ffab7c8faa400c0709e1337c7daf934dd",
+      "kind": "whole_third_party_page",
+      "captured_utc": "2026-12-23T06:12:00Z",
+      "url": "https://web.archive.org/web/20180802202339id_/https://blog.twitter.com/developer/en_us/topics/tools/2018/new-developer-requirements-to-protect-our-platform.html"
+    },
+    {
+      "path": "data/heldout_validation/stage1_exante/raw_snapshots/S2_AKKA_BSL_2022/pre_t0_contributors_u_pre.json",
+      "bytes": 1131,
+      "sha256": "09620ec7ff7b44a5c53b05b894c0a3409d8daa255f40ab80949d4ff4d0ae6a92",
+      "kind": "contributor_list",
+      "repo": "akka/akka",
+      "window_start_utc": "2021-09-07T11:04:43Z",
+      "window_end_utc": "2022-09-07T11:04:43Z",
+      "commits_scanned": 300,
+      "unique_nonbot_authors_count": 54,
+      "listed_authors": 50,
+      "listed_as_email": 3,
+      "captured_utc": "2026-12-23T06:12:00Z"
+    },
+    {
+      "path": "data/heldout_validation/stage1_exante/raw_snapshots/S2_COCKROACHDB_BSL_2019/pre_t0_contributors_u_pre.json",
+      "bytes": 873,
+      "sha256": "d2a39b91c03aa08cbe76034f5284d71ea8c70e2baf048501071429b220e3872a",
+      "kind": "contributor_list",
+      "repo": "cockroachdb/cockroach",
+      "window_start_utc": "2018-06-04T17:07:36Z",
+      "window_end_utc": "2019-06-04T17:07:36Z",
+      "commits_scanned": 300,
+      "unique_nonbot_authors_count": 32,
+      "listed_authors": 32,
+      "listed_as_email": 9,
+      "captured_utc": "2026-12-23T06:12:00Z"
+    },
+    {
+      "path": "data/heldout_validation/stage1_exante/raw_snapshots/S2_ELASTIC_SSPL_2021/pre_t0_contributors_u_pre.json",
+      "bytes": 1169,
+      "sha256": "d9b357c7b002ae70f17674a9210722d09f8b1cf8e4b8e12cbfc7cf553c090fdb",
+      "kind": "contributor_list",
+      "repo": "elastic/elasticsearch",
+      "window_start_utc": "2020-02-04T00:10:53Z",
+      "window_end_utc": "2021-02-03T00:10:53Z",
+      "commits_scanned": 300,
+      "unique_nonbot_authors_count": 62,
+      "listed_authors": 50,
+      "listed_as_email": 6,
+      "captured_utc": "2026-12-23T06:12:00Z"
+    },
+    {
+      "path": "data/heldout_validation/stage1_exante/raw_snapshots/S2_GRAFANA_AGPL_2021/pre_t0_contributors_u_pre.json",
+      "bytes": 1074,
+      "sha256": "0167c913be31073145b6e34850d99a994b7bbb7789567b4e38a27e8279ab3703",
+      "kind": "contributor_list",
+      "repo": "grafana/grafana",
+      "window_start_utc": "2020-04-20T17:03:30Z",
+      "window_end_utc": "2021-04-20T17:03:30Z",
+      "commits_scanned": 300,
+      "unique_nonbot_authors_count": 64,
+      "listed_authors": 50,
+      "listed_as_email": 1,
+      "captured_utc": "2026-12-23T06:12:00Z"
+    },
+    {
+      "path": "data/heldout_validation/stage1_exante/raw_snapshots/S2_GRAFANA_AGPL_2021/t0_license_commit.json",
+      "bytes": 39200,
+      "sha256": "fdb482f5280ef13079ed8f784e77565c99f28a42d91021fd6ebfb03dfce88bac",
+      "kind": "license_commit_with_personal_address",
+      "repo": "grafana/grafana",
+      "commit": "8db3eb90ae8c20e1a2bbbad300e0683def9bf8fb",
+      "committed_date_utc": "2021-04-20T17:03:30Z",
+      "license_files_changed": 9,
+      "captured_utc": "2026-12-23T06:12:00Z",
+      "url": "https://github.com/grafana/grafana/commit/8db3eb90ae"
+    },
+    {
+      "path": "data/heldout_validation/stage1_exante/raw_snapshots/S2_GRAFANA_AGPL_2021/t0_official_blog.html",
+      "bytes": 76175,
+      "sha256": "288741d38543784a35540e7b873ede05ceac7127baa031b88828c860cbc5b629",
+      "kind": "whole_third_party_page",
+      "captured_utc": "2026-12-23T06:23:00Z",
+      "url": "https://web.archive.org/web/20210420170237id_/https://grafana.com/blog/2021/04/20/grafana-loki-tempo-relicensing-to-agplv3/"
+    },
+    {
+      "path": "data/heldout_validation/stage1_exante/raw_snapshots/S2_HASHICORP_TERRAFORM_BSL_2023/pre_t0_contributors_u_pre.json",
+      "bytes": 934,
+      "sha256": "3432fa8af3059359dab425621238b031f799a0e528e35df3c4e518646e53f6ad",
+      "kind": "contributor_list",
+      "repo": "hashicorp/terraform",
+      "window_start_utc": "2022-08-10T22:43:21Z",
+      "window_end_utc": "2023-08-10T22:43:21Z",
+      "commits_scanned": 300,
+      "unique_nonbot_authors_count": 39,
+      "listed_authors": 39,
+      "listed_as_email": 3,
+      "captured_utc": "2026-12-23T06:12:00Z"
+    },
+    {
+      "path": "data/heldout_validation/stage1_exante/raw_snapshots/S2_MINIO_AGPL_2021/pre_t0_contributors_u_pre.json",
+      "bytes": 687,
+      "sha256": "072d5198ffc9f8c7b3fcb32ca3612c7a82cb68a8a94b371df9eff64d98449f0e",
+      "kind": "contributor_list",
+      "repo": "minio/minio",
+      "window_start_utc": "2020-04-23T18:58:53Z",
+      "window_end_utc": "2021-04-23T18:58:53Z",
+      "commits_scanned": 300,
+      "unique_nonbot_authors_count": 27,
+      "listed_authors": 27,
+      "listed_as_email": 3,
+      "captured_utc": "2026-12-23T06:12:00Z"
+    },
+    {
+      "path": "data/heldout_validation/stage1_exante/raw_snapshots/S2_MINIO_AGPL_2021/t0_license_commit.json",
+      "bytes": 8897,
+      "sha256": "e3bccc20e52e1d931e83374aac78d487242bf71806b715b6e080072cf1db9701",
+      "kind": "license_commit_with_personal_address",
+      "repo": "minio/minio",
+      "commit": "069432566fcfac1f1053677cc925ddafd750730a",
+      "committed_date_utc": "2021-04-23T18:58:53Z",
+      "license_files_changed": 2,
+      "captured_utc": "2026-12-23T06:12:00Z",
+      "url": "https://github.com/minio/minio/commit/069432566f"
+    },
+    {
+      "path": "data/heldout_validation/stage1_exante/raw_snapshots/S2_MONGODB_SSPL_2018/pre_t0_contributors_u_pre.json",
+      "bytes": 1198,
+      "sha256": "aa06ef6a466863330007fa86403ac0d749d0a459b2ff76c8bb50e1d77ed67ac5",
+      "kind": "contributor_list",
+      "repo": "mongodb/mongo",
+      "window_start_utc": "2017-10-16T13:06:34Z",
+      "window_end_utc": "2018-10-16T13:06:34Z",
+      "commits_scanned": 300,
+      "unique_nonbot_authors_count": 61,
+      "listed_authors": 50,
+      "listed_as_email": 9,
+      "captured_utc": "2026-12-23T06:12:00Z"
+    },
+    {
+      "path": "data/heldout_validation/stage1_exante/raw_snapshots/S2_REDIS_RSAL_SSPL_2024/pre_t0_contributors_u_pre.json",
+      "bytes": 1024,
+      "sha256": "6849ea2d8236aac8e08f1ca9f0e8916aa07329ae29f61412c2a7425e8e010495",
+      "kind": "contributor_list",
+      "repo": "redis/redis",
+      "window_start_utc": "2023-03-21T22:38:24Z",
+      "window_end_utc": "2024-03-20T22:38:24Z",
+      "commits_scanned": 300,
+      "unique_nonbot_authors_count": 57,
+      "listed_authors": 50,
+      "listed_as_email": 1,
+      "captured_utc": "2026-12-23T06:12:00Z"
+    },
+    {
+      "path": "data/heldout_validation/stage1_exante/raw_snapshots/S2_SENTRY_BSL_2019/pre_t0_contributors_u_pre.json",
+      "bytes": 860,
+      "sha256": "72db663fb9b4538dd418f53b39b3101230651ea295297efa1b98effb497a48df",
+      "kind": "contributor_list",
+      "repo": "getsentry/sentry",
+      "window_start_utc": "2018-11-06T22:58:01Z",
+      "window_end_utc": "2019-11-06T22:58:01Z",
+      "commits_scanned": 300,
+      "unique_nonbot_authors_count": 34,
+      "listed_authors": 34,
+      "listed_as_email": 6,
+      "captured_utc": "2026-12-23T06:12:00Z"
+    },
+    {
+      "path": "data/heldout_validation/stage1_exante/raw_snapshots/S2_TELEPORT_AGPL_2023/pre_t0_contributors_u_pre.json",
+      "bytes": 1043,
+      "sha256": "c558f89055b39c2ba2378dcd552bbb1bfb4ee8d194360a908c91879f91ec5666",
+      "kind": "contributor_list",
+      "repo": "gravitational/teleport",
+      "window_start_utc": "2022-12-01T17:48:14Z",
+      "window_end_utc": "2023-12-01T17:48:14Z",
+      "commits_scanned": 300,
+      "unique_nonbot_authors_count": 46,
+      "listed_authors": 46,
+      "listed_as_email": 3,
+      "captured_utc": "2026-12-23T06:12:00Z"
+    },
+    {
+      "path": "data/heldout_validation/stage1_exante/raw_snapshots/S2_TELEPORT_AGPL_2023/t0_license_commit.json",
+      "bytes": 5587,
+      "sha256": "5f73a7912b8a5def8b383ca4b6cc332cfbd92db6d6a20700b6b0d41ea81a6f0e",
+      "kind": "license_commit_with_personal_address",
+      "repo": "gravitational/teleport",
+      "commit": "b178b8b7322e7c6348bbd17ed1d3251ad34d946b",
+      "committed_date_utc": "2023-12-01T17:48:14Z",
+      "license_files_changed": 2,
+      "captured_utc": "2026-12-23T06:12:00Z",
+      "url": "https://github.com/gravitational/teleport/commit/b178b8b732"
+    },
+    {
+      "path": "data/heldout_validation/stage1_exante/raw_snapshots/S3_AMAZON_TWITCH_SPLIT_2022/t0_announcement.html",
+      "bytes": 49905,
+      "sha256": "b9e656f576b4776a74b7a59eb39420fd1c0e1a66dd507c502e527569ee5b93dc",
+      "kind": "whole_third_party_page",
+      "captured_utc": "2026-12-23T06:12:00Z",
+      "url": "https://web.archive.org/web/20220921101657id_/https://blog.twitch.tv/en/2022/09/21/a-letter-from-twitch-president-dan-clancy-on-subscription-revenue-shares/"
+    },
+    {
+      "path": "data/heldout_validation/stage1_exante/raw_snapshots/S3_APPLE_DMA_CTF_2024/t0_announcement.html",
+      "bytes": 182482,
+      "sha256": "76a630084d563491e0d69d69fab7bfb67ed95e23c3b97a8fee9a28b56f7e6a00",
+      "kind": "whole_third_party_page",
+      "captured_utc": "2026-12-23T06:12:00Z",
+      "url": "https://web.archive.org/web/20240125180320id_/https://www.apple.com/newsroom/2024/01/apple-announces-changes-to-ios-safari-and-the-app-store-in-the-european-union/"
+    },
+    {
+      "path": "data/heldout_validation/stage1_exante/raw_snapshots/S3_EBAY_MANAGED_PAY_2018/t0_announcement.html",
+      "bytes": 38257,
+      "sha256": "35d6b94a1ec4a600dd5d2f118bed7aa4f4211577a0f3ddc48ab1b495f4a4a39e",
+      "kind": "whole_third_party_page",
+      "captured_utc": "2026-12-23T06:12:00Z",
+      "url": "https://web.archive.org/web/20180201060330id_/https://www.ebayinc.com/stories/news/ebay-to-intermediate-payments-on-its-marketplace-platform/"
+    },
+    {
+      "path": "data/heldout_validation/stage1_exante/raw_snapshots/S3_ETSY_OFFSITE_ADS_2020/t0_sec_8k.htm",
+      "bytes": 43028,
+      "sha256": "fad9b30a85d8b494afb5a18fa0dcf8c9520d06b8a4100d2b9d3b925a4bf7511b",
+      "kind": "whole_third_party_page",
+      "captured_utc": "2026-12-23T06:12:00Z",
+      "url": "https://www.sec.gov/Archives/edgar/data/1370637/000137063720000042/form8-k12312019.htm"
+    },
+    {
+      "path": "data/heldout_validation/stage1_exante/raw_snapshots/S3_ETSY_OFFSITE_ADS_2020/t0_sec_8k_ex99_1.htm",
+      "bytes": 400330,
+      "sha256": "cdf48f5a6cc3e13bbb38d3a61dfcf38da3b76c0076103ca7131c8f0eacd3dc3c",
+      "kind": "whole_third_party_page",
+      "captured_utc": "2026-12-23T06:12:00Z",
+      "url_note": "Exhibit 99.1 of the same SEC filing as t0_sec_8k.htm; the study recorded no separate address."
+    },
+    {
+      "path": "data/heldout_validation/stage1_exante/raw_snapshots/S3_PAYPAL_AUP_2022/t0_policy_notice.html",
+      "bytes": 1240017,
+      "sha256": "7957b62603a8e7bfcbdbed855db538f9844547ec22fcdd55f0328ff4ee71368b",
+      "kind": "whole_third_party_page",
+      "captured_utc": "2026-12-23T06:12:00Z",
+      "url": "https://web.archive.org/web/20221001020326id_/https://www.paypal.com/us/legalhub/acceptableuse-full"
+    },
+    {
+      "path": "data/heldout_validation/stage1_exante/raw_snapshots/S3_PAYPAL_REFUND_FEE_2019/t0_policy_notice.html",
+      "bytes": 16974,
+      "sha256": "b4a438341491776a3d6715a174001b9de8d25fe7544e5fa88bcf6fefec352153",
+      "kind": "whole_third_party_page",
+      "captured_utc": "2026-12-23T06:12:00Z",
+      "url": "https://web.archive.org/web/20190402205720id_/https://www.paypal.com/US/webapps/mpp/ua/upcoming-policies-full"
+    },
+    {
+      "path": "data/heldout_validation/stage1_exante/rosters/so2017_20171201_raw.html",
+      "bytes": 731328,
+      "sha256": "5144468650244365adc908cc36cb6fd41686a4966b50fa914982b25a78dee891",
+      "kind": "whole_third_party_page",
+      "url_note": "https://insights.stackoverflow.com/survey/2017, Internet Archive capture 20171201011258 (from the file name and rosters/so2017_cdx.json)."
+    }
+  ]
+}

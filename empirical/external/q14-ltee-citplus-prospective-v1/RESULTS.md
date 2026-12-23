@@ -4,7 +4,7 @@
 - **Standing**: `external-world` (**provenance-frozen** `QOld` from pre-2008 published routine LTEE assay protocols — **NOT** epistemic-timeline prospective, because `Ara-3` `Cit+` and its replays were published in Blount, Borland & Lenski 2008 *PNAS*).
 - **Primary Frozen-Rule Verdict**: **`SUPPLY_LIMITED`** (`empirical-verdict-manifest/v1` `overall_verdict = "INCONCLUSIVE"`).
 - **`Q14` Positive Half**: **`open`** (`q14_positive_half_closed = false`).
-- **Freeze Commit (Commit 1, prior to evaluation)**: `d90837619009d48dcb13fa0b0c742f85c712a15e` (`158/158` SHA-256 locks verified, `locked_files_git_clean = true`). That commit is on no branch; `main` has it as `03a6b089c6`, with identical folder contents.
+- **Freeze Commit (Commit 1, prior to evaluation)**: `d90837619009d48dcb13fa0b0c742f85c712a15e` (`158/158` SHA-256 locks verified, `locked_files_git_clean = true`). That commit is on no branch; `main` has it as `90bc64b6e3`, with identical folder contents.
 - **Known before the freeze** *(added after the results, §5.1)*: the supply counts, including replay-positive and replay-negative clones per generation, were already tabulated in the frozen `PROTOCOL.md`. `SUPPLY_LIMITED` was therefore known in advance; the freeze protects only the diagnostic arm.
 - **Exact Arithmetic**: `100%` exact `int` / `Fraction` arithmetic (zero floats in `FREEZE-SPEC.json`, `RESULTS.json`, and `status.json`; pure Python 3 stdlib).
 

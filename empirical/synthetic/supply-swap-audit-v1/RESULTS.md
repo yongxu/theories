@@ -92,4 +92,4 @@ None from the frozen plan: no frozen file changed, all 37 blocks ran once in the
 
 The plan stops here: no added seeds, ratios, restarts or learners.
 
-**Files:** [`RESULTS.json`](RESULTS.json) (all measures), `raw/` (one row per world), [`FREEZE-SPEC.json`](FREEZE-SPEC.json) (hashes; frozen in commit `d2497f6ff7`).
+**Files:** [`RESULTS.json`](RESULTS.json) (all measures), `raw/` (one row per world), [`FREEZE-SPEC.json`](FREEZE-SPEC.json) (hashes; frozen in commit `13ce97fcfe`).
