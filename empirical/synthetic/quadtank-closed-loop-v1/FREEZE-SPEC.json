@@ -1,0 +1,42 @@
+{
+  "schema": "quadtank-closed-loop-freeze-spec/v1",
+  "experiment_id": "QUADTANK-CLOSED-LOOP-V1",
+  "de31_tag": "external-standard-physics-sim",
+  "benchmark_reference": "Johansson (2000) IEEE Trans. Control Syst. Technol. 8(3):456-465",
+  "standing": "published-nonlinear-ode-sim",
+  "l11_status": "open-unchanged",
+  "dev_counts": {
+    "drift": 8,
+    "pc1_reversal": 8,
+    "de19_reencode": 8,
+    "stationary": 6
+  },
+  "heldout_counts": {
+    "drift": 30,
+    "pc1_reversal": 30,
+    "de19_reencode": 30,
+    "stationary": 30
+  },
+  "dev_seed_base": 100000,
+  "heldout_seed_base": 200000,
+  "stratum_seed_stride": 10000,
+  "alpha_pass_str": "0.01",
+  "alpha_kill_str": "0.05",
+  "coprimary_metrics": [
+    "V_surv",
+    "M_viab"
+  ],
+  "secondary_diagnostics": [
+    "MSE_h",
+    "action_energy"
+  ],
+  "heldout_executed": false,
+  "locked_sha256": {
+    "empirical/synthetic/quadtank-closed-loop-v1/physics.py": "a4e664b3c5089e47d1c6755726d00fbda3226a8d4426ac56314bcb0ba828622b",
+    "empirical/synthetic/quadtank-closed-loop-v1/arms.py": "e1043f23f64431cb4cccf41d162eb0430b0464fad7623db3e5d5bb509164f807",
+    "empirical/synthetic/quadtank-closed-loop-v1/stats.py": "efd0b675ff8fe7b8ee246bb076ca13d487cf6deee77e6ca1ddfa94b1fb9bf9d7",
+    "empirical/synthetic/quadtank-closed-loop-v1/runner.py": "8074131985e6ce3468fc7e2847e7966020e20c31d1424a3c8240d5aa9fcebb73",
+    "empirical/synthetic/quadtank-closed-loop-v1/PROTOCOL.md": "bb2b2800b67f5eae64d9b21992f2d527f095c615b0ad643f4b4940d2461f0777",
+    "empirical/synthetic/quadtank-closed-loop-v1/test_quadtank_closed_loop.py": "ca919e63395bd92106af9a670aaa1bdd78ed087978c1106f7ea5f597a9cd80a1"
+  }
+}
