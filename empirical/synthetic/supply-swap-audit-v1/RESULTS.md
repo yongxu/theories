@@ -69,7 +69,7 @@ All seven worlds that settled on `b` or `c` took the part that was cheaper to gr
 
 > WM3 shows that a two-slot learner can recover, from the input alone, a two-part structure that the input already carries, and that a listener can then reuse it on unseen combinations. The game did not shape the split. The author supplied two slots, five symbols each, and parts that simply add. The author also made one part larger. With WM3's own short search, taking that gap away roughly halved the score on unseen combinations (0.98 to 0.48). With a search fifty times longer, the learner recovered the parts without the gap in almost all worlds where only the true splits were best. Where mixed groupings were equally good, most of them failed on unseen combinations. In a wider three-part world, making one part 1.25 times louder decided which part the second symbol followed in 37 of 40 worlds. With no such lead it mostly followed neither.
 
-The short-search figures were read from the stored rows after the results. This wording is a proposal. `GENESIS-FOUNDATION.zh.md` has not been edited.
+The short-search figures were read from the stored rows after the results. A short Chinese form of it was added to `docs/design/GENESIS-FOUNDATION.zh.md` (Pillar 2) when this study landed.
 
 ## Deviations
 
