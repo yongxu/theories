@@ -5721,8 +5721,8 @@
         "bì"
       ],
       "etymology_h0": "从辵辟声。",
-      "unifying_core": "不碰上。",
-      "atlas_position": "与「达」相对：每一步都没碰到，或总有一步可以躲开。",
+      "unifying_core": "有意不去碰上。",
+      "atlas_position": "总有一个走法，能一直不落到坏处。",
       "senses": [
         {
           "id": "避@bì@H0",
@@ -5738,20 +5738,7 @@
           "source_hint": "《说文》：「避，回也。」"
         },
         {
-          "id": "避@bì@H1#1",
-          "reading": "bì",
-          "era": "H1",
-          "slot": "modal",
-          "shifts_allowed": [
-            "none"
-          ],
-          "stratum": "S1",
-          "status": "mapped",
-          "gloss": "避免：怎么走都碰不上。",
-          "source_hint": "《孟子》「避水火也」"
-        },
-        {
-          "id": "避@bì@H1#2",
+          "id": "避@bì@H1",
           "reading": "bì",
           "era": "H1",
           "slot": "modal",
@@ -5823,8 +5810,8 @@
           ],
           "stratum": "S1",
           "status": "historical_only",
-          "gloss": "巡行察看。",
-          "source_hint": "《说文》收此字，从辵川声"
+          "gloss": "巡行。",
+          "source_hint": "《说文》大徐本：「巡，延行皃。」段玉裁改作「视行」"
         },
         {
           "id": "巡@xún@H1",
@@ -5874,7 +5861,7 @@
           ],
           "stratum": "S1",
           "status": "mapped",
-          "gloss": "赶上、来得及。",
+          "gloss": "赶上、及得上。",
           "source_hint": "《论语》「耻躬之不逮也」"
         }
       ]

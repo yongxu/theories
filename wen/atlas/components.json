@@ -113,7 +113,7 @@
         {
           "char": "迎",
           "rest": "卬",
-          "why_unmapped": "没有找到讲迎受或预先应对的定理。"
+          "why_unmapped": "相近的一条讲只等警报再动手会来不及（maskedDriftDefeatsReactiveUnpack），说的是被动应对之失，不是迎上前去。"
         },
         {
           "char": "迏",
@@ -232,7 +232,7 @@
         {
           "char": "迫",
           "rest": "白",
-          "why_unmapped": "「不得不」散在许多下界定理的说法里，没有一条专讲它。"
+          "why_unmapped": "最近的一条是走哪步都要失守，便无从避免（losingAllImpliesNotAvoidable）。那是避不开，不是被迫去做某事。"
         },
         {
           "char": "迬",

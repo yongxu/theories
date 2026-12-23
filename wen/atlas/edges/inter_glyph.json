@@ -6573,12 +6573,9 @@
     },
     {
       "from": "达@dá@H4",
-      "to": "避@bì@H1#1",
-      "type": "dual_of",
-      "note": "走不到，恰是每一步都没碰到。对一个固定的动作成立。",
-      "lean_anchors": [
-        "Dao.Core.Number.ModalFixpoint.notMuReachIffNuAvoid"
-      ]
+      "to": "避@bì@H1",
+      "type": "tension_axis",
+      "note": "「走不到」是每条路都碰不上，「避得开」是至少有一个走法碰不上，前者更强。"
     },
     {
       "from": "达@dá@H4",
@@ -6605,18 +6602,16 @@
       "from": "逝@shì@H1",
       "to": "返@fǎn@H1",
       "type": "dual_of",
-      "note": "逝是去而不回，返是去而复回。",
-      "lean_anchors": [
-        "Dao.Core.Kernel.Openness.Unfolds.neverReturns"
-      ]
+      "note": "逝是去而不回，返是去而复回。"
     },
     {
       "from": "逝@shì@H1",
-      "to": "生@shēng@H4",
-      "type": "causal_chain",
-      "note": "每一阶段说出上一阶段说不出的，于是回不到从前。",
+      "to": "还@huán@H1",
+      "type": "tension_axis",
+      "note": "失去的若当下一件也补不出，就不再回来。真回来了，途中必另有变故。",
       "lean_anchors": [
-        "Dao.Core.Kernel.Openness.Unfolds.neverReturns"
+        "Dao.Core.Structure.SelfKeeping.neverBack",
+        "Dao.Core.Structure.SelfKeeping.lateReturn"
       ]
     },
     {
@@ -6627,7 +6622,7 @@
     },
     {
       "from": "逃@táo@H1",
-      "to": "避@bì@H1#2",
+      "to": "避@bì@H1",
       "type": "near_synonym_diff",
       "note": "「逃」是离开所在之处，「避」是不去碰那一处。"
     },
@@ -6657,8 +6652,8 @@
     },
     {
       "from": "遗@yí@H1",
-      "to": "还@huán@H1",
-      "type": "dual_of",
+      "to": "还@huán@H4",
+      "type": "tension_axis",
       "note": "并掉了分别，就没有办法一一还原。",
       "lean_anchors": [
         "Dao.Core.Structure.GroupFactorization.nonInjectiveNoLeftInverse"
@@ -6684,12 +6679,24 @@
     },
     {
       "from": "遇@yù@H1",
-      "to": "遍@biàn@H1",
-      "type": "causal_chain",
-      "note": "因素各自都遇见过，组合便都查得到。",
+      "to": "及@jí@H1",
+      "type": "near_synonym_diff",
+      "note": "「遇」是碰巧碰上，「及」是赶到了。"
+    },
+    {
+      "from": "遡@sù@H4",
+      "to": "脉@mài@H4",
+      "type": "near_synonym_diff",
+      "note": "「脉」是上游的脉络，「遡」是逆着它往上找。",
       "lean_anchors": [
-        "Dao.Core.Structure.GaugeAndCompositionalAtlas.axisEncountersCoverProduct"
+        "Dao.Core.Structure.DynamicWriteGraph.upstreamCone"
       ]
+    },
+    {
+      "from": "遡@sù@H4",
+      "to": "迹@jì@H4",
+      "type": "near_synonym_diff",
+      "note": "「迹」顺着走过的次序，「遡」逆着影响的方向。"
     },
     {
       "from": "遇@yù@H1",
@@ -6706,8 +6713,8 @@
     {
       "from": "追@zhuī@H4",
       "to": "及@jí@H1",
-      "type": "causal_chain",
-      "note": "追而能及，是另要条件的。",
+      "type": "tension_axis",
+      "note": "定理只说越来越近，不说到了。追与及之间还差这一步。",
       "lean_anchors": [
         "Dao.Analysis.Dynamics.FeedbackWeight.tracksIff"
       ]
@@ -6716,7 +6723,7 @@
       "from": "逐@zhú@H4",
       "to": "迹@jì@H4",
       "type": "causal_chain",
-      "note": "逐步都对得上，恰是整条迹都对得上。",
+      "note": "处处每一步对得上，恰是处处每一段迹都对得上。",
       "lean_anchors": [
         "Dao.Core.Kernel.Unfolding.localExactIffTraceExact"
       ]
@@ -6731,7 +6738,7 @@
       "from": "选@xuǎn@H1",
       "to": "迷@mí@H1",
       "type": "tension_axis",
-      "note": "读数相同处只能用同一个动作，分不清的地方便选不开。",
+      "note": "这样定义的「选」，读数相同处用同一个动作，所以分不清的地方也就选不开。",
       "lean_anchors": [
         "Dao.Core.Kernel.OneOperator.chooseOp"
       ]
@@ -6746,7 +6753,7 @@
       "from": "速@sù@H4",
       "to": "巡@xún@H1",
       "type": "tension_axis",
-      "note": "期限太短，就没有既来得及又省的巡查间隔，只好步步细查。",
+      "note": "期限太短，就没有既来得及又更省的巡查间隔。",
       "lean_anchors": [
         "Dao.Core.Communication.TwoSpeedCompression.shortDeadlineForcesPureSlow"
       ]
@@ -6761,9 +6768,9 @@
       "from": "过@guò@H1#1",
       "to": "迹@jì@H4",
       "type": "causal_chain",
-      "note": "整条迹在经过处切开，前后两段仍各是迹。",
+      "note": "一条迹由前后两段接成，恰是中途经过了接头那一处。",
       "lean_anchors": [
-        "Dao.Core.Kernel.Unfolding.traceSplit"
+        "Dao.Core.Kernel.Unfolding.traceAppendIff"
       ]
     },
     {
@@ -6790,10 +6797,9 @@
     {
       "from": "造@zào@H1",
       "to": "遏@è@H1",
-      "type": "dual_of",
-      "note": "两边都不能独自续下去时，一边若一再有所造，两边便都一再有所造；一边断了供给，另一边就停。",
+      "type": "causal_chain",
+      "note": "一边从某时起不再有所造，另一边那类独自续不下去的事就不会一直做下去。",
       "lean_anchors": [
-        "Dao.Core.Structure.MutualMaking.eachMakesTheOther",
         "Dao.Core.Structure.MutualMaking.cutOffStops"
       ]
     },
@@ -6822,9 +6828,9 @@
       "from": "迄@qì@H1",
       "to": "迹@jì@H4",
       "type": "causal_chain",
-      "note": "迄今所留的迹，分不出往后一安一危的两条。",
+      "note": "迄今的迹相同、安危不同的两条，凭迹判不准。",
       "lean_anchors": [
-        "Dao.Core.Kernel.FiniteLog.PrefixSplit"
+        "Dao.Core.Kernel.FiniteLog.splitRefutesExactCert"
       ]
     },
     {
@@ -6832,6 +6838,12 @@
       "to": "止@zhǐ@H1",
       "type": "near_synonym_diff",
       "note": "「止」说事情停了，「迄」只说看到这里。"
+    },
+    {
+      "from": "遍@biàn@H1",
+      "to": "全@quán@H1",
+      "type": "near_synonym_diff",
+      "note": "「全」说一样不缺，「遍」说一轮里样样都轮到。"
     }
   ]
 }

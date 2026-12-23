@@ -381,8 +381,8 @@ class AtlasRepoTest(unittest.TestCase):
 
         found = ask(anchor="Unfolding.Reach")["anchor"]
         self.assertEqual({m["sense_id"] for m in found["mappings"]}, {"达@dá@H4", "通@tōng@H1#1"})
-        found = ask(anchor="notMuReachIffNuAvoid")["anchor"]
-        self.assertEqual([(e["from"][0], e["to"][0]) for e in found["inter_edges"]], [("达", "避")])
+        found = ask(anchor="irrevCutEscapesRollback")["anchor"]
+        self.assertEqual([(e["from"][0], e["to"][0]) for e in found["inter_edges"]], [("退", "返")])
         # A warning that merely names a declaration is kept apart from a correspondence.
         closed = ask(anchor="Observation.Closed")["anchor"]
         self.assertIn("相@xiàng@H2", {m["sense_id"] for m in closed["named_in_notes"]})

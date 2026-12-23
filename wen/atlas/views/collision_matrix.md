@@ -3,9 +3,9 @@
 ## Summary
 
 - `GREEN_ORTHOGONAL`: **2073**
-- `YELLOW_DIACHRONIC_OR_STRATUM`: **1425**
-- `RED_SAME_SLOT_COLLISION`: **21**
-- Explicit `conflation_hazard` edges: **305**
+- `YELLOW_DIACHRONIC_OR_STRATUM`: **1427**
+- `RED_SAME_SLOT_COLLISION`: **20**
+- Explicit `conflation_hazard` edges: **304**
 
 ## YELLOW: Diachronic / Stratum / Shift Pairs
 
@@ -1339,11 +1339,13 @@
 | 道 | `道@dào@H1#1` | `道@dào@H3` | H1/S1 → H3/S3 | meta / meta | `conflation_hazard` |
 | 道 | `道@dào@H2` | `道@dào@H3` | H2/S3 → H3/S3 | meta / meta | `evolves_to` |
 | 遗 | `遗@yí@H0` | `遗@yí@H1` | H0/S1 → H1/S1 | obs_op / obs_op | `evolves_to` |
+| 遡 | `遡@sù@H0` | `遡@sù@H1` | H0/S1 → H1/S1 | obs_op / obs_op | `evolves_to` |
+| 遡 | `遡@sù@H0` | `遡@sù@H4` | H0/S1 → H4/S1 | obs_op / obs_op | `evolves_to_path` |
+| 遡 | `遡@sù@H1` | `遡@sù@H4` | H1/S1 → H4/S1 | obs_op / obs_op | `evolves_to` |
 | 遮 | `遮@zhē@H0` | `遮@zhē@H1` | H0/S1 → H1/S1 | intervention_op / intervention_op | `evolves_to` |
 | 遮 | `遮@zhē@H0` | `遮@zhē@H4` | H0/S1 → H4/S1 | intervention_op / intervention_op | `evolves_to_path` |
 | 遮 | `遮@zhē@H1` | `遮@zhē@H4` | H1/S1 → H4/S1 | intervention_op / intervention_op | `conflation_hazard,evolves_to,shift_derives` |
-| 避 | `避@bì@H0` | `避@bì@H1#1` | H0/S1 → H1/S1 | modal / modal | `evolves_to` |
-| 避 | `避@bì@H0` | `避@bì@H1#2` | H0/S1 → H1/S1 | modal / modal | `evolves_to` |
+| 避 | `避@bì@H0` | `避@bì@H1` | H0/S1 → H1/S1 | modal / modal | `evolves_to` |
 | 释 | `释@shì@H0` | `释@shì@H1` | H0/S1 → H1/S1 | intervention_op / intervention_op | `evolves_to` |
 | 释 | `释@shì@H1` | `释@shì@H1#2` | H1/S1 → H1/S1 | intervention_op / step_op | `shift_derives` |
 | 释 | `释@shì@H2#2` | `释@shì@H4` | H2/S3 → H4/S1 | meta / meta | `conflation_hazard` |
@@ -1459,7 +1461,6 @@
 | 行 | `行@xíng@H1` | `行@xíng@H1#2` | mapped / mapped | `—` vs `—` | `shift_derives` |
 | 覆 | `覆@fù@H1#1` | `覆@fù@H1#2` | mapped / mapped | `D-CORE-038` vs `D-CORE-044` | `conflation_hazard` |
 | 过 | `过@guò@H1#1` | `过@guò@H1#2` | mapped / mapped | `D-CORE-001` vs `D-ANAL-003` | `conflation_hazard` |
-| 避 | `避@bì@H1#1` | `避@bì@H1#2` | mapped / mapped | `D-CORE-089` vs `D-ALN-051` | `conflation_hazard` |
 | 链 | `链@liàn@H4#1` | `链@liàn@H4#2` | mapped / mapped | `D-ALN-054,D-ANAL-017,D-CORE-009` vs `D-ANAL-028,D-LRN-008` | `conflation_hazard` |
 | 闭 | `闭@bì@H1` | `闭@bì@H1#2` | mapped / mapped | `D-CORE-014` vs `D-CORE-015` | `shift_derives` |
 
@@ -1744,13 +1745,12 @@
 | `载@zài@H4` | `载@zǎi@H1` | `carrier_vs_record` | 运行时载体/迁移载荷（zài）与审计记录/登载（zǎi）不可混淆。 |
 | `迁@qiān@H0` | `迁@qiān@H2` | `prototype_vs_s3` | H0 登高移位初象（S1）不可混同于佛典迁流改过义（S3）。 |
 | `迁@qiān@H2` | `迁@qiān@H4` | `s3_to_s1_migration` | 佛典诸行迁流（S3）不可混同于可验证的有限状态迁移（S1）。 |
-| `过@guò@H1#1` | `过@guò@H1#2` | `same_slot_polysemy` | 「经过」只说到过那里，「过头」说越过了目标。途经某处不等于过头。 |
+| `过@guò@H1#1` | `过@guò@H1#2` | `same_slot_polysemy` | 「经过」只说到过那里，「过头」说走得过了限度。途经某处不等于过头。 |
 | `还@huán@H1` | `还@hái@H2` | `polyphony_aspect_vs_return` | 混用红线：将副词「仍旧（hái）」误判为可逆返回算子「归还（huán）」。 |
 | `逆@nì@H2` | `逆@nì@H4` | `political_vs_algebraic_inverse` | 混用红线：S2 政治叛逆贬义 vs S1 数学逆映射。 |
 | `透@tòu@H2` | `透@tòu@H4` | `s3_to_s1_passthrough` | 禅宗参透（S3）不可混作安全边界之外部透传（S1）。 |
 | `道@dào@H1#1` | `道@dào@H3` | `overloaded_meta_term` | 「道」跨S1/S3/U泛化极重，拒作S1形式原语锚点。 |
 | `遮@zhē@H1` | `遮@zhē@H4` | `physical_cover_vs_info_mask` | 物理挡光（遮）不自动等同于信息通道零泄漏或投影遮蔽。 |
-| `避@bì@H1#1` | `避@bì@H1#2` | `same_slot_polysemy` | 「碰不上」说的是每一步，「躲得开」只说有一步。前者的定理不能拿来证后者。 |
 | `释@shì@H1` | `释@shì@H2#2` | `loanword_transliteration` | 「释氏」为音译专名兼 S3 解脱义，与 S1 释放无推导关系。 |
 | `释@shì@H2#2` | `释@shì@H4` | `s3_to_s1_release` | H2#2「释氏/解脱」（S3）不可混入 H4 语义解释或释锁（S1）。 |
 | `里@lǐ@H1` | `里@lǐ@H1#2` | `script_merger` | 繁简合并红线：「裏」（内层隐态）与「里」（居邑/里程）古本异源。 |

@@ -7,9 +7,9 @@
 - Import-only modules outside the leaf count: `Dao.Core.Kernel`, `Dao.Core.Spine`
 - Dynamics catalog entries: **229** (mapped: **220**, `unmapped_yet`: **9**)
 - Lean anchors verified: **2161/2161**
-- Glyphs: **535** | Senses: **2161** | Compounds: **165** | Specimens: **20**
+- Glyphs: **536** | Senses: **2163** | Compounds: **165** | Specimens: **20**
 - L3 Laws: **51** (`law_formula` 46, `wall_law` 2, `instance_binding` 3) | L4 Lowering Contracts: **6** (`L4_machine_refinement` 5, `L4_meta_index` 1)
-- Edges: intra **2186**, inter **1131**, sense→dynamic **1120**, dynamic_relations **382** (isolated dynamics: **0**)
+- Edges: intra **2186**, inter **1134**, sense→dynamic **1120**, dynamic_relations **382** (isolated dynamics: **0**)
 - **L1+L2 Lexical Precision**: **172/229** total (**172/224** non-Wasm) — `exact_primitive` dynamics: **117**, `exact_combinator` dynamics: **89**
 
 ## 4-Layer Architectural Coverage (`L1–L4` Disjoint)
@@ -43,9 +43,9 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 ## Topology & Purity Metrics
 
 - `shift_derives` edges: **285** vs senses with non-`none` `shifts_allowed`: **337**
-- `inter_glyph` degree histogram: `0-deg` **0**, `1-deg` **0**, `2+-deg` **535** | bare-char endpoints: **0**
+- `inter_glyph` degree histogram: `0-deg` **0**, `1-deg` **0**, `2+-deg` **536** | bare-char endpoints: **0**
   - 0-degree glyphs: none
-- `H0` coverage: with `H0` **527** / `h0_exempt` **8** / missing `H0` **0**
+- `H0` coverage: with `H0` **528** / `h0_exempt` **8** / missing `H0` **0**
   - Missing `H0` glyphs: none
 - Specimen CJK purity (outside `「…」` & numerals): **0** missing char(s)
   - Missing chars: none
@@ -250,7 +250,7 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 | `Dao.Core.Communication.CrossModelResourceControl` | Core | `zero` | `D-CORE-048` | 2 |
 | `Dao.Core.Communication.CrossModelTransfer` | Core | `zero` | `D-CORE-047` | 2 |
 | `Dao.Core.Communication.LocalDependence` | Core | `zero` | `D-CORE-019` | 6 |
-| `Dao.Core.Communication.LocalRegeneration` | Core | `zero` | `D-CORE-032` | 7 |
+| `Dao.Core.Communication.LocalRegeneration` | Core | `zero` | `D-CORE-032` | 8 |
 | `Dao.Core.Communication.NondetSerialSync` | Core | `zero` | `D-CORE-005` | 5 |
 | `Dao.Core.Communication.OperatorGenesis` | Core | `zero` | `D-CORE-024` | 3 |
 | `Dao.Core.Communication.ProbeCycle` | Core | `zero` | `D-CORE-033` | 3 |
@@ -292,7 +292,7 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 | `Dao.Core.Kernel.JointKernel` | Core | `zero` | `D-CORE-018`, `D-CORE-082`, `D-CORE-083`, `D-XMOD-001`, `D-XMOD-003` | 20 |
 | `Dao.Core.Kernel.Observation` | Core | `zero` | `D-CORE-014`, `D-CORE-015`, `D-CORE-060`, `D-CORE-061`, `D-CORE-062`, `D-CORE-063`, `D-CORE-064`, `D-XMOD-001`, `D-XMOD-002`, `D-XMOD-006` | 61 |
 | `Dao.Core.Kernel.OneOperator` | Core | `zero` | `D-CORE-041` | 3 |
-| `Dao.Core.Kernel.Openness` | Core | `zero` | `D-CORE-054`, `D-CORE-080`, `D-CORE-081` | 18 |
+| `Dao.Core.Kernel.Openness` | Core | `zero` | `D-CORE-054`, `D-CORE-080`, `D-CORE-081` | 17 |
 | `Dao.Core.Kernel.ResponseDiagnosis` | Core | `zero` | `D-CORE-014` | 13 |
 | `Dao.Core.Kernel.Unfolding` | Core | `zero` | `D-CORE-001`, `D-CORE-069`, `D-CORE-070` | 28 |
 | `Dao.Core.Kernel.Unit` | Core | `zero` | `D-CORE-041`, `D-CORE-045` | 8 |
@@ -304,7 +304,7 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 | `Dao.Core.Number.ComplexAlgebra` | Core | `zero` | `D-CORE-093` | 3 |
 | `Dao.Core.Number.ComplexGenesis` | Core | `zero` | `D-CORE-093` | 3 |
 | `Dao.Core.Number.CounterMachine` | Core | `zero` | `D-CORE-090`, `D-XMOD-012` | 9 |
-| `Dao.Core.Number.ModalFixpoint` | Core | `zero` | `D-CORE-089`, `D-XMOD-012` | 9 |
+| `Dao.Core.Number.ModalFixpoint` | Core | `zero` | `D-CORE-089`, `D-XMOD-012` | 8 |
 | `Dao.Core.Number.NumberArithmetic` | Core | `zero` | `D-CORE-088`, `D-XMOD-012` | 7 |
 | `Dao.Core.Number.NumberGenesis` | Core | `zero` | `D-CORE-084`, `D-XMOD-011` | 21 |
 | `Dao.Core.Number.ScaleObstructions` | Core | `zero` | `D-CORE-085`, `D-XMOD-011` | 23 |
@@ -318,31 +318,31 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 | `Dao.Core.Structure.CoupledEndogenousRevision` | Core | `zero` | `D-CORE-092` | 4 |
 | `Dao.Core.Structure.CoupledWeb` | Core | `zero` | `D-CORE-045` | 5 |
 | `Dao.Core.Structure.CoveringAndGluing` | Core | `zero` | `D-CORE-038`, `D-CORE-075`, `D-CORE-076`, `D-CORE-077` | 27 |
-| `Dao.Core.Structure.DynamicWriteGraph` | Core | `zero` | `D-CORE-021` | 18 |
+| `Dao.Core.Structure.DynamicWriteGraph` | Core | `zero` | `D-CORE-021` | 19 |
 | `Dao.Core.Structure.GaugeAndCompositionalAtlas` | Core | `zero` | `D-CORE-091` | 4 |
 | `Dao.Core.Structure.GluingObstruction` | Core | `zero` | `D-CORE-077` | 7 |
-| `Dao.Core.Structure.GoingOn` | Core | `zero` | `D-CORE-032` | 7 |
+| `Dao.Core.Structure.GoingOn` | Core | `zero` | `D-CORE-032` | 8 |
 | `Dao.Core.Structure.GroupFactorization` | Core | `zero` | `D-CORE-039` | 4 |
 | `Dao.Core.Structure.HeytingCoproduct` | Core | `zero` | `D-CORE-037`, `D-CORE-077` | 10 |
 | `Dao.Core.Structure.HorizonAtlas` | Core | `zero` | `D-CORE-045`, `D-CORE-046`, `D-XMOD-002` | 14 |
 | `Dao.Core.Structure.JointChoice` | Core | `zero` | `D-CORE-044` | 8 |
 | `Dao.Core.Structure.MacroUnit` | Core | `zero` | `D-CORE-044` | 8 |
-| `Dao.Core.Structure.MutualMaking` | Core | `zero` | `D-CORE-032` | 7 |
+| `Dao.Core.Structure.MutualMaking` | Core | `zero` | `D-CORE-032` | 8 |
 | `Dao.Core.Structure.OpenCarrierDynamics` | Core | `zero` | `D-CORE-092` | 4 |
 | `Dao.Core.Structure.OpenRevision` | Core | `zero` | `D-CORE-092` | 4 |
 | `Dao.Core.Structure.OrderAndCycles` | Core | `zero` | `D-CORE-035`, `D-CORE-036`, `D-CORE-071`, `D-CORE-072`, `D-XMOD-004` | 21 |
-| `Dao.Core.Structure.Rebuilding` | Core | `zero` | `D-CORE-032` | 7 |
+| `Dao.Core.Structure.Rebuilding` | Core | `zero` | `D-CORE-032` | 8 |
 | `Dao.Core.Structure.RecursiveUnit` | Core | `zero` | `D-CORE-044` | 8 |
-| `Dao.Core.Structure.Renewal` | Core | `zero` | `D-CORE-032` | 7 |
-| `Dao.Core.Structure.RunningDown` | Core | `zero` | `D-CORE-032` | 7 |
-| `Dao.Core.Structure.SelfKeeping` | Core | `zero` | `D-CORE-032` | 7 |
+| `Dao.Core.Structure.Renewal` | Core | `zero` | `D-CORE-032` | 8 |
+| `Dao.Core.Structure.RunningDown` | Core | `zero` | `D-CORE-032` | 8 |
+| `Dao.Core.Structure.SelfKeeping` | Core | `zero` | `D-CORE-032` | 8 |
 | `Dao.Core.Structure.SelfReferenceBoundary` | Core | `zero` | `D-CORE-055` | 3 |
 | `Dao.Core.Structure.SpineBus` | Core | `zero` | `D-CORE-091` | 4 |
 | `Dao.Core.Structure.SurgicalIntervention` | Core | `zero` | `D-CORE-020`, `D-CORE-073`, `D-CORE-074`, `D-XMOD-002`, `D-XMOD-006` | 28 |
 | `Dao.Core.Structure.SymmetryComposition` | Core | `zero` | `D-CORE-095` | 3 |
 | `Dao.Core.Structure.TransformDynamicsBridge` | Core | `zero` | `D-CORE-091` | 4 |
 | `Dao.Core.Structure.UnifiedDynamicsBus` | Core | `zero` | `D-CORE-091` | 4 |
-| `Dao.Core.Structure.Upkeep` | Core | `zero` | `D-CORE-032` | 7 |
+| `Dao.Core.Structure.Upkeep` | Core | `zero` | `D-CORE-032` | 8 |
 | `Dao.Core.Structure.Vocabulary` | Core | `zero` | `D-CORE-055` | 3 |
 | `Dao.Core.Structure.ZiOperator` | Core | `zero` | `D-CORE-045`, `D-CORE-046`, `D-XMOD-002` | 14 |
 | `Dao.Core.WenSemantics.CoreKernelMeta` | Core | `zero` | `D-CORE-094` | 3 |

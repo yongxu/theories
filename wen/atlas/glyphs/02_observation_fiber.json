@@ -4791,6 +4791,57 @@
           "source_hint": "《庄子·天地》「遗其玄珠」"
         }
       ]
+    },
+    {
+      "char": "遡",
+      "family": "02_observation_fiber",
+      "readings": [
+        "sù"
+      ],
+      "etymology_h0": "从辵朔声，今多写作溯。",
+      "unifying_core": "逆流往上找。",
+      "atlas_position": "凡能写到这里的，都找出来。",
+      "senses": [
+        {
+          "id": "遡@sù@H0",
+          "reading": "sù",
+          "era": "H0",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "逆流而上。",
+          "source_hint": "《说文》以遡为㴑（溯）的或体：「逆流而上曰㴑洄。」"
+        },
+        {
+          "id": "遡@sù@H1",
+          "reading": "sù",
+          "era": "H1",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "逆着水流往上走。",
+          "source_hint": "《诗·秦风·蒹葭》「遡洄从之」"
+        },
+        {
+          "id": "遡@sù@H4",
+          "reading": "sù",
+          "era": "H4",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "溯源：逆着影响的方向，找出全部上游。",
+          "source_hint": "upstream tracing"
+        }
+      ]
     }
   ]
 }

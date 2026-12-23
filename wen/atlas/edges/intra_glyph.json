@@ -13530,22 +13530,9 @@
     },
     {
       "from": "避@bì@H0",
-      "to": "避@bì@H1#1",
-      "type": "evolves_to",
-      "note": "由绕开引申为不会碰上。"
-    },
-    {
-      "from": "避@bì@H0",
-      "to": "避@bì@H1#2",
+      "to": "避@bì@H1",
       "type": "evolves_to",
       "note": "由绕开引申为躲开。"
-    },
-    {
-      "from": "避@bì@H1#1",
-      "to": "避@bì@H1#2",
-      "type": "conflation_hazard",
-      "note": "「碰不上」说的是每一步，「躲得开」只说有一步。前者的定理不能拿来证后者。",
-      "hazard_kind": "same_slot_polysemy"
     },
     {
       "from": "迭@dié@H0",
@@ -13659,7 +13646,7 @@
       "from": "过@guò@H1#1",
       "to": "过@guò@H1#2",
       "type": "conflation_hazard",
-      "note": "「经过」只说到过那里，「过头」说越过了目标。途经某处不等于过头。",
+      "note": "「经过」只说到过那里，「过头」说走得过了限度。途经某处不等于过头。",
       "hazard_kind": "same_slot_polysemy"
     },
     {
@@ -13703,6 +13690,18 @@
       "to": "逮@dài@H1",
       "type": "evolves_to",
       "note": "字书释义即先秦用义。"
+    },
+    {
+      "from": "遡@sù@H0",
+      "to": "遡@sù@H1",
+      "type": "evolves_to",
+      "note": "字书释义即先秦用义。"
+    },
+    {
+      "from": "遡@sù@H1",
+      "to": "遡@sù@H4",
+      "type": "evolves_to",
+      "note": "由逆水而上，转指逆着影响往上找。"
     },
     {
       "from": "迄@qì@H0",
