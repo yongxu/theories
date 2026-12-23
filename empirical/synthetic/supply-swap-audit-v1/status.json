@@ -1,0 +1,24 @@
+{
+  "declared_caveats": [
+    "overall_verdict is the Part A label of the frozen reading rule, not a pass or a fail. Part B labels: follows (louder part) and settled_neither (equal loudness).",
+    "Author-built learner and worlds. The result corrects the telling of WM3 and is not evidence about people, animals or trained language models.",
+    "The high score in untied worlds was expected from the argument in PROTOCOL.md 1b and 1c. The new information is the tied worlds, the search counts and Part B.",
+    "The share of tied worlds (55 of 120) is a property of the training-set generator.",
+    "The second-step search is not proved to reach the lowest loss: 187 of 1001 mixed groupings did not settle. All four frozen readings of tied worlds stay below the bar.",
+    "That the communication game did not shape the split was settled by reading the code, not by this run."
+  ],
+  "erratum_path": null,
+  "experiment_id": "SUPPLY-SWAP-AUDIT-V1",
+  "external_private_files": [],
+  "freeze_spec_path": "empirical/synthetic/supply-swap-audit-v1/FREEZE-SPEC.json",
+  "freeze_spec_sha256": "1fdf7a2c02967b500b4a27a5fae2db696cba7b84b1e9a471a28148bcb7a7c2cb",
+  "manifest_sha256": "4d52a58df73ad4140b34224412fa6774786ce5148577e9a90331d4ce990d64b9",
+  "overall_verdict": "TIE_BREAKER",
+  "quarantined": false,
+  "results_path": "empirical/synthetic/supply-swap-audit-v1/RESULTS.md",
+  "results_sha256": "daa4f7e024c6632a90feec1766d9f266e55fdc3b3535f4eff4afb37d19ded1e5",
+  "schema": "empirical-verdict-manifest/v1",
+  "standing": "author-built",
+  "summary_path": "empirical/synthetic/supply-swap-audit-v1/RESULTS.json",
+  "summary_sha256": "27935f0946c24f41c6e23cd07a4bd4b67d3bc6c5dbccdf9e720ad59a7ebe3f3c"
+}
