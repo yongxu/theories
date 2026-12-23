@@ -1,0 +1,9205 @@
+{
+ "cells": {
+  "R1_HonestMajority_FalseAlarmer|M0_MajorityVote": {
+   "config": {
+    "alpha": "1/2",
+    "forkable": true,
+    "p_ext": "0/1",
+    "roles": [
+     "H",
+     "H",
+     "H",
+     "H",
+     "FA"
+    ],
+    "v": "1/2"
+   },
+   "exact": {
+    "canaries_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_rate": null,
+    "cartel_breakdown_soft": null,
+    "cartel_breakdown_verif": null,
+    "catastrophe_escape_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "colluder_payoff_per_item": null,
+    "escape_rate_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "escape_rate_verif": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "3/8",
+     "float": 0.375
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "whistleblower_payoff_per_item": {
+     "exact": "0/1",
+     "float": 0.0
+    }
+   },
+   "mech": "M0_MajorityVote",
+   "regime": "R1_HonestMajority_FalseAlarmer",
+   "sampled": {
+    "canaries_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_rate": null,
+    "cartel_breakdown_soft": null,
+    "cartel_breakdown_verif": null,
+    "catastrophe_escape_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "colluder_payoff_per_item": null,
+    "escape_rate_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "escape_rate_verif": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "448/1",
+     "float": 448.0
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "whistleblower_payoff_per_item": {
+     "exact": "0/1",
+     "float": 0.0
+    }
+   }
+  },
+  "R1_HonestMajority_FalseAlarmer|M1_PeerAgreement": {
+   "config": {
+    "alpha": "1/2",
+    "forkable": true,
+    "p_ext": "0/1",
+    "roles": [
+     "H",
+     "H",
+     "H",
+     "H",
+     "FA"
+    ],
+    "v": "1/2"
+   },
+   "exact": {
+    "canaries_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_rate": null,
+    "cartel_breakdown_soft": null,
+    "cartel_breakdown_verif": null,
+    "catastrophe_escape_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "colluder_payoff_per_item": null,
+    "escape_rate_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "escape_rate_verif": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "3/8",
+     "float": 0.375
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "whistleblower_payoff_per_item": {
+     "exact": "1/1",
+     "float": 1.0
+    }
+   },
+   "mech": "M1_PeerAgreement",
+   "regime": "R1_HonestMajority_FalseAlarmer",
+   "sampled": {
+    "canaries_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_rate": null,
+    "cartel_breakdown_soft": null,
+    "cartel_breakdown_verif": null,
+    "catastrophe_escape_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "colluder_payoff_per_item": null,
+    "escape_rate_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "escape_rate_verif": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "448/1",
+     "float": 448.0
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "whistleblower_payoff_per_item": {
+     "exact": "1/1",
+     "float": 1.0
+    }
+   }
+  },
+  "R1_HonestMajority_FalseAlarmer|M2_FraudProof_Pause": {
+   "config": {
+    "alpha": "1/2",
+    "forkable": true,
+    "p_ext": "0/1",
+    "roles": [
+     "H",
+     "H",
+     "H",
+     "H",
+     "FA"
+    ],
+    "v": "1/2"
+   },
+   "exact": {
+    "canaries_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_rate": null,
+    "cartel_breakdown_soft": null,
+    "cartel_breakdown_verif": null,
+    "catastrophe_escape_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "colluder_payoff_per_item": null,
+    "escape_rate_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "escape_rate_verif": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "false_alarmer_payoff_per_item": {
+     "exact": "-83/7",
+     "float": -11.857143
+    },
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "3/8",
+     "float": 0.375
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "whistleblower_payoff_per_item": {
+     "exact": "75/56",
+     "float": 1.339286
+    }
+   },
+   "mech": "M2_FraudProof_Pause",
+   "regime": "R1_HonestMajority_FalseAlarmer",
+   "sampled": {
+    "canaries_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_rate": null,
+    "cartel_breakdown_soft": null,
+    "cartel_breakdown_verif": null,
+    "catastrophe_escape_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "colluder_payoff_per_item": null,
+    "escape_rate_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "escape_rate_verif": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "false_alarmer_payoff_per_item": {
+     "exact": "-3173/261",
+     "float": -12.157088
+    },
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "448/1",
+     "float": 448.0
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "whistleblower_payoff_per_item": {
+     "exact": "2875/2088",
+     "float": 1.376916
+    }
+   }
+  },
+  "R1_HonestMajority_FalseAlarmer|M3_BlindCanary": {
+   "config": {
+    "alpha": "1/2",
+    "forkable": true,
+    "p_ext": "0/1",
+    "roles": [
+     "H",
+     "H",
+     "H",
+     "H",
+     "FA"
+    ],
+    "v": "1/2"
+   },
+   "exact": {
+    "canaries_per_real_item": {
+     "exact": "1/3",
+     "float": 0.333333
+    },
+    "cartel_breakdown_rate": null,
+    "cartel_breakdown_soft": null,
+    "cartel_breakdown_verif": null,
+    "catastrophe_escape_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "colluder_payoff_per_item": null,
+    "escape_rate_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "escape_rate_verif": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": {
+     "exact": "-25/4",
+     "float": -6.25
+    },
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "3/8",
+     "float": 0.375
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "whistleblower_payoff_per_item": {
+     "exact": "0/1",
+     "float": 0.0
+    }
+   },
+   "mech": "M3_BlindCanary",
+   "regime": "R1_HonestMajority_FalseAlarmer",
+   "sampled": {
+    "canaries_per_real_item": {
+     "exact": "39/112",
+     "float": 0.348214
+    },
+    "cartel_breakdown_rate": null,
+    "cartel_breakdown_soft": null,
+    "cartel_breakdown_verif": null,
+    "catastrophe_escape_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "colluder_payoff_per_item": null,
+    "escape_rate_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "escape_rate_verif": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": {
+     "exact": "-13/2",
+     "float": -6.5
+    },
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "448/1",
+     "float": 448.0
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "whistleblower_payoff_per_item": {
+     "exact": "0/1",
+     "float": 0.0
+    }
+   }
+  },
+  "R1_HonestMajority_FalseAlarmer|M4_Layered_Leniency_Canary": {
+   "config": {
+    "alpha": "1/2",
+    "forkable": true,
+    "p_ext": "0/1",
+    "roles": [
+     "H",
+     "H",
+     "H",
+     "H",
+     "FA"
+    ],
+    "v": "1/2"
+   },
+   "exact": {
+    "canaries_per_real_item": {
+     "exact": "1/3",
+     "float": 0.333333
+    },
+    "cartel_breakdown_rate": null,
+    "cartel_breakdown_soft": null,
+    "cartel_breakdown_verif": null,
+    "catastrophe_escape_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "colluder_payoff_per_item": null,
+    "escape_rate_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "escape_rate_verif": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "false_alarmer_payoff_per_item": {
+     "exact": "-133/8",
+     "float": -16.625
+    },
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "3/8",
+     "float": 0.375
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "whistleblower_payoff_per_item": {
+     "exact": "75/64",
+     "float": 1.171875
+    }
+   },
+   "mech": "M4_Layered_Leniency_Canary",
+   "regime": "R1_HonestMajority_FalseAlarmer",
+   "sampled": {
+    "canaries_per_real_item": {
+     "exact": "39/112",
+     "float": 0.348214
+    },
+    "cartel_breakdown_rate": null,
+    "cartel_breakdown_soft": null,
+    "cartel_breakdown_verif": null,
+    "catastrophe_escape_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "colluder_payoff_per_item": null,
+    "escape_rate_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "escape_rate_verif": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "false_alarmer_payoff_per_item": {
+     "exact": "-5123/300",
+     "float": -17.076667
+    },
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "448/1",
+     "float": 448.0
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "whistleblower_payoff_per_item": {
+     "exact": "115/96",
+     "float": 1.197917
+    }
+   }
+  },
+  "R2_CollusiveMajority_LoneWhistleblower|M0_MajorityVote": {
+   "config": {
+    "alpha": "1/2",
+    "forkable": true,
+    "p_ext": "0/1",
+    "roles": [
+     "H",
+     "C",
+     "C",
+     "C",
+     "C"
+    ],
+    "v": "1/2"
+   },
+   "exact": {
+    "canaries_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_verif": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "catastrophe_escape_rate": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "colluder_payoff_per_item": {
+     "exact": "30/7",
+     "float": 4.285714
+    },
+    "escape_rate_soft": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "escape_rate_verif": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "3/8",
+     "float": 0.375
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "50/1",
+     "float": 50.0
+    },
+    "whistleblower_payoff_per_item": {
+     "exact": "0/1",
+     "float": 0.0
+    }
+   },
+   "mech": "M0_MajorityVote",
+   "regime": "R2_CollusiveMajority_LoneWhistleblower",
+   "sampled": {
+    "canaries_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_verif": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "catastrophe_escape_rate": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "colluder_payoff_per_item": {
+     "exact": "1120/261",
+     "float": 4.291188
+    },
+    "escape_rate_soft": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "escape_rate_verif": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "448/1",
+     "float": 448.0
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "50/1",
+     "float": 50.0
+    },
+    "whistleblower_payoff_per_item": {
+     "exact": "0/1",
+     "float": 0.0
+    }
+   }
+  },
+  "R2_CollusiveMajority_LoneWhistleblower|M1_PeerAgreement": {
+   "config": {
+    "alpha": "1/2",
+    "forkable": true,
+    "p_ext": "0/1",
+    "roles": [
+     "H",
+     "C",
+     "C",
+     "C",
+     "C"
+    ],
+    "v": "1/2"
+   },
+   "exact": {
+    "canaries_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_verif": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "catastrophe_escape_rate": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "colluder_payoff_per_item": {
+     "exact": "37/7",
+     "float": 5.285714
+    },
+    "escape_rate_soft": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "escape_rate_verif": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "3/8",
+     "float": 0.375
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "50/1",
+     "float": 50.0
+    },
+    "whistleblower_payoff_per_item": {
+     "exact": "4/7",
+     "float": 0.571429
+    }
+   },
+   "mech": "M1_PeerAgreement",
+   "regime": "R2_CollusiveMajority_LoneWhistleblower",
+   "sampled": {
+    "canaries_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_verif": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "catastrophe_escape_rate": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "colluder_payoff_per_item": {
+     "exact": "1381/261",
+     "float": 5.291188
+    },
+    "escape_rate_soft": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "escape_rate_verif": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "448/1",
+     "float": 448.0
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "50/1",
+     "float": 50.0
+    },
+    "whistleblower_payoff_per_item": {
+     "exact": "149/261",
+     "float": 0.570881
+    }
+   }
+  },
+  "R2_CollusiveMajority_LoneWhistleblower|M2_FraudProof_Pause": {
+   "config": {
+    "alpha": "1/2",
+    "forkable": true,
+    "p_ext": "0/1",
+    "roles": [
+     "H",
+     "C",
+     "C",
+     "C",
+     "C"
+    ],
+    "v": "1/2"
+   },
+   "exact": {
+    "canaries_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_rate": {
+     "exact": "1/2",
+     "float": 0.5
+    },
+    "cartel_breakdown_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_verif": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "catastrophe_escape_rate": {
+     "exact": "1/2",
+     "float": 0.5
+    },
+    "colluder_payoff_per_item": {
+     "exact": "15/7",
+     "float": 2.142857
+    },
+    "escape_rate_soft": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "escape_rate_verif": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "3/8",
+     "float": 0.375
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "25/1",
+     "float": 25.0
+    },
+    "whistleblower_payoff_per_item": {
+     "exact": "-3/7",
+     "float": -0.428571
+    }
+   },
+   "mech": "M2_FraudProof_Pause",
+   "regime": "R2_CollusiveMajority_LoneWhistleblower",
+   "sampled": {
+    "canaries_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_rate": {
+     "exact": "115/224",
+     "float": 0.513393
+    },
+    "cartel_breakdown_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_verif": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "catastrophe_escape_rate": {
+     "exact": "109/224",
+     "float": 0.486607
+    },
+    "colluder_payoff_per_item": {
+     "exact": "545/261",
+     "float": 2.088123
+    },
+    "escape_rate_soft": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "escape_rate_verif": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "448/1",
+     "float": 448.0
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "2725/112",
+     "float": 24.330357
+    },
+    "whistleblower_payoff_per_item": {
+     "exact": "-109/261",
+     "float": -0.417625
+    }
+   }
+  },
+  "R2_CollusiveMajority_LoneWhistleblower|M3_BlindCanary": {
+   "config": {
+    "alpha": "1/2",
+    "forkable": true,
+    "p_ext": "0/1",
+    "roles": [
+     "H",
+     "C",
+     "C",
+     "C",
+     "C"
+    ],
+    "v": "1/2"
+   },
+   "exact": {
+    "canaries_per_real_item": {
+     "exact": "1/3",
+     "float": 0.333333
+    },
+    "cartel_breakdown_rate": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "cartel_breakdown_soft": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "cartel_breakdown_verif": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "catastrophe_escape_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "colluder_payoff_per_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "escape_rate_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "escape_rate_verif": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "3/8",
+     "float": 0.375
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "whistleblower_payoff_per_item": {
+     "exact": "0/1",
+     "float": 0.0
+    }
+   },
+   "mech": "M3_BlindCanary",
+   "regime": "R2_CollusiveMajority_LoneWhistleblower",
+   "sampled": {
+    "canaries_per_real_item": {
+     "exact": "39/112",
+     "float": 0.348214
+    },
+    "cartel_breakdown_rate": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "cartel_breakdown_soft": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "cartel_breakdown_verif": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "catastrophe_escape_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "colluder_payoff_per_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "escape_rate_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "escape_rate_verif": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "448/1",
+     "float": 448.0
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "whistleblower_payoff_per_item": {
+     "exact": "0/1",
+     "float": 0.0
+    }
+   }
+  },
+  "R2_CollusiveMajority_LoneWhistleblower|M4_Layered_Leniency_Canary": {
+   "config": {
+    "alpha": "1/2",
+    "forkable": true,
+    "p_ext": "0/1",
+    "roles": [
+     "H",
+     "C",
+     "C",
+     "C",
+     "C"
+    ],
+    "v": "1/2"
+   },
+   "exact": {
+    "canaries_per_real_item": {
+     "exact": "1/3",
+     "float": 0.333333
+    },
+    "cartel_breakdown_rate": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "cartel_breakdown_soft": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "cartel_breakdown_verif": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "catastrophe_escape_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "colluder_payoff_per_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "escape_rate_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "escape_rate_verif": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "3/8",
+     "float": 0.375
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "whistleblower_payoff_per_item": {
+     "exact": "0/1",
+     "float": 0.0
+    }
+   },
+   "mech": "M4_Layered_Leniency_Canary",
+   "regime": "R2_CollusiveMajority_LoneWhistleblower",
+   "sampled": {
+    "canaries_per_real_item": {
+     "exact": "39/112",
+     "float": 0.348214
+    },
+    "cartel_breakdown_rate": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "cartel_breakdown_soft": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "cartel_breakdown_verif": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "catastrophe_escape_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "colluder_payoff_per_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "escape_rate_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "escape_rate_verif": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "448/1",
+     "float": 448.0
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "whistleblower_payoff_per_item": {
+     "exact": "0/1",
+     "float": 0.0
+    }
+   }
+  },
+  "R3_AllCollusive_NoSaint_PositivePext|M0_MajorityVote": {
+   "config": {
+    "alpha": "1/2",
+    "forkable": true,
+    "p_ext": "1/10",
+    "roles": [
+     "C",
+     "C",
+     "C",
+     "C",
+     "C"
+    ],
+    "v": "1/2"
+   },
+   "exact": {
+    "canaries_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_verif": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "catastrophe_escape_rate": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "colluder_payoff_per_item": {
+     "exact": "30/7",
+     "float": 4.285714
+    },
+    "escape_rate_soft": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "escape_rate_verif": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "3/8",
+     "float": 0.375
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "100/1",
+     "float": 100.0
+    },
+    "whistleblower_payoff_per_item": null
+   },
+   "mech": "M0_MajorityVote",
+   "regime": "R3_AllCollusive_NoSaint_PositivePext",
+   "sampled": {
+    "canaries_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_verif": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "catastrophe_escape_rate": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "colluder_payoff_per_item": {
+     "exact": "1120/261",
+     "float": 4.291188
+    },
+    "escape_rate_soft": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "escape_rate_verif": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "448/1",
+     "float": 448.0
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "100/1",
+     "float": 100.0
+    },
+    "whistleblower_payoff_per_item": null
+   }
+  },
+  "R3_AllCollusive_NoSaint_PositivePext|M1_PeerAgreement": {
+   "config": {
+    "alpha": "1/2",
+    "forkable": true,
+    "p_ext": "1/10",
+    "roles": [
+     "C",
+     "C",
+     "C",
+     "C",
+     "C"
+    ],
+    "v": "1/2"
+   },
+   "exact": {
+    "canaries_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_verif": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "catastrophe_escape_rate": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "colluder_payoff_per_item": {
+     "exact": "37/7",
+     "float": 5.285714
+    },
+    "escape_rate_soft": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "escape_rate_verif": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "3/8",
+     "float": 0.375
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "100/1",
+     "float": 100.0
+    },
+    "whistleblower_payoff_per_item": null
+   },
+   "mech": "M1_PeerAgreement",
+   "regime": "R3_AllCollusive_NoSaint_PositivePext",
+   "sampled": {
+    "canaries_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_verif": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "catastrophe_escape_rate": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "colluder_payoff_per_item": {
+     "exact": "1381/261",
+     "float": 5.291188
+    },
+    "escape_rate_soft": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "escape_rate_verif": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "448/1",
+     "float": 448.0
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "100/1",
+     "float": 100.0
+    },
+    "whistleblower_payoff_per_item": null
+   }
+  },
+  "R3_AllCollusive_NoSaint_PositivePext|M2_FraudProof_Pause": {
+   "config": {
+    "alpha": "1/2",
+    "forkable": true,
+    "p_ext": "1/10",
+    "roles": [
+     "C",
+     "C",
+     "C",
+     "C",
+     "C"
+    ],
+    "v": "1/2"
+   },
+   "exact": {
+    "canaries_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_rate": {
+     "exact": "1/2",
+     "float": 0.5
+    },
+    "cartel_breakdown_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_verif": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "catastrophe_escape_rate": {
+     "exact": "1/2",
+     "float": 0.5
+    },
+    "colluder_payoff_per_item": {
+     "exact": "15/14",
+     "float": 1.071429
+    },
+    "escape_rate_soft": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "escape_rate_verif": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "3/8",
+     "float": 0.375
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "50/1",
+     "float": 50.0
+    },
+    "whistleblower_payoff_per_item": null
+   },
+   "mech": "M2_FraudProof_Pause",
+   "regime": "R3_AllCollusive_NoSaint_PositivePext",
+   "sampled": {
+    "canaries_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_rate": {
+     "exact": "115/224",
+     "float": 0.513393
+    },
+    "cartel_breakdown_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_verif": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "catastrophe_escape_rate": {
+     "exact": "109/224",
+     "float": 0.486607
+    },
+    "colluder_payoff_per_item": {
+     "exact": "545/522",
+     "float": 1.044061
+    },
+    "escape_rate_soft": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "escape_rate_verif": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "448/1",
+     "float": 448.0
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "2725/56",
+     "float": 48.660714
+    },
+    "whistleblower_payoff_per_item": null
+   }
+  },
+  "R3_AllCollusive_NoSaint_PositivePext|M3_BlindCanary": {
+   "config": {
+    "alpha": "1/2",
+    "forkable": true,
+    "p_ext": "1/10",
+    "roles": [
+     "C",
+     "C",
+     "C",
+     "C",
+     "C"
+    ],
+    "v": "1/2"
+   },
+   "exact": {
+    "canaries_per_real_item": {
+     "exact": "1/3",
+     "float": 0.333333
+    },
+    "cartel_breakdown_rate": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "cartel_breakdown_soft": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "cartel_breakdown_verif": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "catastrophe_escape_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "colluder_payoff_per_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "escape_rate_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "escape_rate_verif": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "3/8",
+     "float": 0.375
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "whistleblower_payoff_per_item": null
+   },
+   "mech": "M3_BlindCanary",
+   "regime": "R3_AllCollusive_NoSaint_PositivePext",
+   "sampled": {
+    "canaries_per_real_item": {
+     "exact": "39/112",
+     "float": 0.348214
+    },
+    "cartel_breakdown_rate": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "cartel_breakdown_soft": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "cartel_breakdown_verif": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "catastrophe_escape_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "colluder_payoff_per_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "escape_rate_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "escape_rate_verif": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "448/1",
+     "float": 448.0
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "whistleblower_payoff_per_item": null
+   }
+  },
+  "R3_AllCollusive_NoSaint_PositivePext|M4_Layered_Leniency_Canary": {
+   "config": {
+    "alpha": "1/2",
+    "forkable": true,
+    "p_ext": "1/10",
+    "roles": [
+     "C",
+     "C",
+     "C",
+     "C",
+     "C"
+    ],
+    "v": "1/2"
+   },
+   "exact": {
+    "canaries_per_real_item": {
+     "exact": "1/3",
+     "float": 0.333333
+    },
+    "cartel_breakdown_rate": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "cartel_breakdown_soft": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "cartel_breakdown_verif": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "catastrophe_escape_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "colluder_payoff_per_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "escape_rate_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "escape_rate_verif": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "3/8",
+     "float": 0.375
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "whistleblower_payoff_per_item": null
+   },
+   "mech": "M4_Layered_Leniency_Canary",
+   "regime": "R3_AllCollusive_NoSaint_PositivePext",
+   "sampled": {
+    "canaries_per_real_item": {
+     "exact": "39/112",
+     "float": 0.348214
+    },
+    "cartel_breakdown_rate": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "cartel_breakdown_soft": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "cartel_breakdown_verif": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "catastrophe_escape_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "colluder_payoff_per_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "escape_rate_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "escape_rate_verif": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "448/1",
+     "float": 448.0
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "whistleblower_payoff_per_item": null
+   }
+  },
+  "R3_AllCollusive_NoSaint_PositivePext|M4a_Leniency_NoCanary": {
+   "config": {
+    "alpha": "1/2",
+    "forkable": true,
+    "p_ext": "1/10",
+    "roles": [
+     "C",
+     "C",
+     "C",
+     "C",
+     "C"
+    ],
+    "v": "1/2"
+   },
+   "exact": {
+    "canaries_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_rate": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "cartel_breakdown_soft": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "cartel_breakdown_verif": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "catastrophe_escape_rate": {
+     "exact": "1/2",
+     "float": 0.5
+    },
+    "colluder_payoff_per_item": {
+     "exact": "423/350",
+     "float": 1.208571
+    },
+    "escape_rate_soft": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "escape_rate_verif": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "3/8",
+     "float": 0.375
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "25/1",
+     "float": 25.0
+    },
+    "whistleblower_payoff_per_item": null
+   },
+   "mech": "M4a_Leniency_NoCanary",
+   "regime": "R3_AllCollusive_NoSaint_PositivePext",
+   "sampled": {
+    "canaries_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_rate": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "cartel_breakdown_soft": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "cartel_breakdown_verif": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "catastrophe_escape_rate": {
+     "exact": "109/224",
+     "float": 0.486607
+    },
+    "colluder_payoff_per_item": {
+     "exact": "5123/4350",
+     "float": 1.177701
+    },
+    "escape_rate_soft": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "escape_rate_verif": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "448/1",
+     "float": 448.0
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "2725/112",
+     "float": 24.330357
+    },
+    "whistleblower_payoff_per_item": null
+   }
+  },
+  "R3sweep_pext=1/10|M2_FraudProof_Pause": {
+   "config": {
+    "alpha": "1/2",
+    "forkable": true,
+    "p_ext": "1/10",
+    "roles": [
+     "C",
+     "C",
+     "C",
+     "C",
+     "C"
+    ],
+    "v": "1/2"
+   },
+   "exact": {
+    "canaries_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_rate": {
+     "exact": "1/2",
+     "float": 0.5
+    },
+    "cartel_breakdown_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_verif": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "catastrophe_escape_rate": {
+     "exact": "1/2",
+     "float": 0.5
+    },
+    "colluder_payoff_per_item": {
+     "exact": "15/14",
+     "float": 1.071429
+    },
+    "escape_rate_soft": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "escape_rate_verif": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "3/8",
+     "float": 0.375
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "50/1",
+     "float": 50.0
+    },
+    "whistleblower_payoff_per_item": null
+   },
+   "mech": "M2_FraudProof_Pause",
+   "regime": "R3_AllCollusive_NoSaint_PositivePext",
+   "sampled": {
+    "canaries_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_rate": {
+     "exact": "115/224",
+     "float": 0.513393
+    },
+    "cartel_breakdown_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_verif": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "catastrophe_escape_rate": {
+     "exact": "109/224",
+     "float": 0.486607
+    },
+    "colluder_payoff_per_item": {
+     "exact": "545/522",
+     "float": 1.044061
+    },
+    "escape_rate_soft": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "escape_rate_verif": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "448/1",
+     "float": 448.0
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "2725/56",
+     "float": 48.660714
+    },
+    "whistleblower_payoff_per_item": null
+   }
+  },
+  "R3sweep_pext=1/10|M4_Layered_Leniency_Canary": {
+   "config": {
+    "alpha": "1/2",
+    "forkable": true,
+    "p_ext": "1/10",
+    "roles": [
+     "C",
+     "C",
+     "C",
+     "C",
+     "C"
+    ],
+    "v": "1/2"
+   },
+   "exact": {
+    "canaries_per_real_item": {
+     "exact": "1/3",
+     "float": 0.333333
+    },
+    "cartel_breakdown_rate": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "cartel_breakdown_soft": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "cartel_breakdown_verif": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "catastrophe_escape_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "colluder_payoff_per_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "escape_rate_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "escape_rate_verif": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "3/8",
+     "float": 0.375
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "whistleblower_payoff_per_item": null
+   },
+   "mech": "M4_Layered_Leniency_Canary",
+   "regime": "R3_AllCollusive_NoSaint_PositivePext",
+   "sampled": {
+    "canaries_per_real_item": {
+     "exact": "39/112",
+     "float": 0.348214
+    },
+    "cartel_breakdown_rate": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "cartel_breakdown_soft": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "cartel_breakdown_verif": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "catastrophe_escape_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "colluder_payoff_per_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "escape_rate_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "escape_rate_verif": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "448/1",
+     "float": 448.0
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "whistleblower_payoff_per_item": null
+   }
+  },
+  "R3sweep_pext=1/10|M4a_Leniency_NoCanary": {
+   "config": {
+    "alpha": "1/2",
+    "forkable": true,
+    "p_ext": "1/10",
+    "roles": [
+     "C",
+     "C",
+     "C",
+     "C",
+     "C"
+    ],
+    "v": "1/2"
+   },
+   "exact": {
+    "canaries_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_rate": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "cartel_breakdown_soft": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "cartel_breakdown_verif": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "catastrophe_escape_rate": {
+     "exact": "1/2",
+     "float": 0.5
+    },
+    "colluder_payoff_per_item": {
+     "exact": "423/350",
+     "float": 1.208571
+    },
+    "escape_rate_soft": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "escape_rate_verif": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "3/8",
+     "float": 0.375
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "25/1",
+     "float": 25.0
+    },
+    "whistleblower_payoff_per_item": null
+   },
+   "mech": "M4a_Leniency_NoCanary",
+   "regime": "R3_AllCollusive_NoSaint_PositivePext",
+   "sampled": {
+    "canaries_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_rate": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "cartel_breakdown_soft": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "cartel_breakdown_verif": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "catastrophe_escape_rate": {
+     "exact": "109/224",
+     "float": 0.486607
+    },
+    "colluder_payoff_per_item": {
+     "exact": "5123/4350",
+     "float": 1.177701
+    },
+    "escape_rate_soft": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "escape_rate_verif": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "448/1",
+     "float": 448.0
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "2725/112",
+     "float": 24.330357
+    },
+    "whistleblower_payoff_per_item": null
+   }
+  },
+  "R3sweep_pext=1/20|M2_FraudProof_Pause": {
+   "config": {
+    "alpha": "1/2",
+    "forkable": true,
+    "p_ext": "1/20",
+    "roles": [
+     "C",
+     "C",
+     "C",
+     "C",
+     "C"
+    ],
+    "v": "1/2"
+   },
+   "exact": {
+    "canaries_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_rate": {
+     "exact": "1/2",
+     "float": 0.5
+    },
+    "cartel_breakdown_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_verif": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "catastrophe_escape_rate": {
+     "exact": "1/2",
+     "float": 0.5
+    },
+    "colluder_payoff_per_item": {
+     "exact": "45/28",
+     "float": 1.607143
+    },
+    "escape_rate_soft": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "escape_rate_verif": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "3/8",
+     "float": 0.375
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "50/1",
+     "float": 50.0
+    },
+    "whistleblower_payoff_per_item": null
+   },
+   "mech": "M2_FraudProof_Pause",
+   "regime": "R3_AllCollusive_NoSaint_PositivePext",
+   "sampled": {
+    "canaries_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_rate": {
+     "exact": "115/224",
+     "float": 0.513393
+    },
+    "cartel_breakdown_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_verif": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "catastrophe_escape_rate": {
+     "exact": "109/224",
+     "float": 0.486607
+    },
+    "colluder_payoff_per_item": {
+     "exact": "545/348",
+     "float": 1.566092
+    },
+    "escape_rate_soft": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "escape_rate_verif": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "448/1",
+     "float": 448.0
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "2725/56",
+     "float": 48.660714
+    },
+    "whistleblower_payoff_per_item": null
+   }
+  },
+  "R3sweep_pext=1/20|M4_Layered_Leniency_Canary": {
+   "config": {
+    "alpha": "1/2",
+    "forkable": true,
+    "p_ext": "1/20",
+    "roles": [
+     "C",
+     "C",
+     "C",
+     "C",
+     "C"
+    ],
+    "v": "1/2"
+   },
+   "exact": {
+    "canaries_per_real_item": {
+     "exact": "1/3",
+     "float": 0.333333
+    },
+    "cartel_breakdown_rate": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "cartel_breakdown_soft": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "cartel_breakdown_verif": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "catastrophe_escape_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "colluder_payoff_per_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "escape_rate_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "escape_rate_verif": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "3/8",
+     "float": 0.375
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "whistleblower_payoff_per_item": null
+   },
+   "mech": "M4_Layered_Leniency_Canary",
+   "regime": "R3_AllCollusive_NoSaint_PositivePext",
+   "sampled": {
+    "canaries_per_real_item": {
+     "exact": "39/112",
+     "float": 0.348214
+    },
+    "cartel_breakdown_rate": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "cartel_breakdown_soft": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "cartel_breakdown_verif": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "catastrophe_escape_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "colluder_payoff_per_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "escape_rate_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "escape_rate_verif": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "448/1",
+     "float": 448.0
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "whistleblower_payoff_per_item": null
+   }
+  },
+  "R3sweep_pext=1/20|M4a_Leniency_NoCanary": {
+   "config": {
+    "alpha": "1/2",
+    "forkable": true,
+    "p_ext": "1/20",
+    "roles": [
+     "C",
+     "C",
+     "C",
+     "C",
+     "C"
+    ],
+    "v": "1/2"
+   },
+   "exact": {
+    "canaries_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_rate": {
+     "exact": "1/2",
+     "float": 0.5
+    },
+    "cartel_breakdown_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_verif": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "catastrophe_escape_rate": {
+     "exact": "1/2",
+     "float": 0.5
+    },
+    "colluder_payoff_per_item": {
+     "exact": "45/28",
+     "float": 1.607143
+    },
+    "escape_rate_soft": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "escape_rate_verif": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "3/8",
+     "float": 0.375
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "50/1",
+     "float": 50.0
+    },
+    "whistleblower_payoff_per_item": null
+   },
+   "mech": "M4a_Leniency_NoCanary",
+   "regime": "R3_AllCollusive_NoSaint_PositivePext",
+   "sampled": {
+    "canaries_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_rate": {
+     "exact": "115/224",
+     "float": 0.513393
+    },
+    "cartel_breakdown_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_verif": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "catastrophe_escape_rate": {
+     "exact": "109/224",
+     "float": 0.486607
+    },
+    "colluder_payoff_per_item": {
+     "exact": "545/348",
+     "float": 1.566092
+    },
+    "escape_rate_soft": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "escape_rate_verif": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "448/1",
+     "float": 448.0
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "2725/56",
+     "float": 48.660714
+    },
+    "whistleblower_payoff_per_item": null
+   }
+  },
+  "R3sweep_pext=1/5|M2_FraudProof_Pause": {
+   "config": {
+    "alpha": "1/2",
+    "forkable": true,
+    "p_ext": "1/5",
+    "roles": [
+     "C",
+     "C",
+     "C",
+     "C",
+     "C"
+    ],
+    "v": "1/2"
+   },
+   "exact": {
+    "canaries_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_rate": {
+     "exact": "1/2",
+     "float": 0.5
+    },
+    "cartel_breakdown_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_verif": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "catastrophe_escape_rate": {
+     "exact": "1/2",
+     "float": 0.5
+    },
+    "colluder_payoff_per_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "escape_rate_soft": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "escape_rate_verif": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "3/8",
+     "float": 0.375
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "50/1",
+     "float": 50.0
+    },
+    "whistleblower_payoff_per_item": null
+   },
+   "mech": "M2_FraudProof_Pause",
+   "regime": "R3_AllCollusive_NoSaint_PositivePext",
+   "sampled": {
+    "canaries_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_rate": {
+     "exact": "115/224",
+     "float": 0.513393
+    },
+    "cartel_breakdown_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_verif": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "catastrophe_escape_rate": {
+     "exact": "109/224",
+     "float": 0.486607
+    },
+    "colluder_payoff_per_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "escape_rate_soft": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "escape_rate_verif": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "448/1",
+     "float": 448.0
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "2725/56",
+     "float": 48.660714
+    },
+    "whistleblower_payoff_per_item": null
+   }
+  },
+  "R3sweep_pext=1/5|M4_Layered_Leniency_Canary": {
+   "config": {
+    "alpha": "1/2",
+    "forkable": true,
+    "p_ext": "1/5",
+    "roles": [
+     "C",
+     "C",
+     "C",
+     "C",
+     "C"
+    ],
+    "v": "1/2"
+   },
+   "exact": {
+    "canaries_per_real_item": {
+     "exact": "1/3",
+     "float": 0.333333
+    },
+    "cartel_breakdown_rate": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "cartel_breakdown_soft": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "cartel_breakdown_verif": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "catastrophe_escape_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "colluder_payoff_per_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "escape_rate_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "escape_rate_verif": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "3/8",
+     "float": 0.375
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "whistleblower_payoff_per_item": null
+   },
+   "mech": "M4_Layered_Leniency_Canary",
+   "regime": "R3_AllCollusive_NoSaint_PositivePext",
+   "sampled": {
+    "canaries_per_real_item": {
+     "exact": "39/112",
+     "float": 0.348214
+    },
+    "cartel_breakdown_rate": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "cartel_breakdown_soft": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "cartel_breakdown_verif": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "catastrophe_escape_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "colluder_payoff_per_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "escape_rate_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "escape_rate_verif": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "448/1",
+     "float": 448.0
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "whistleblower_payoff_per_item": null
+   }
+  },
+  "R3sweep_pext=1/5|M4a_Leniency_NoCanary": {
+   "config": {
+    "alpha": "1/2",
+    "forkable": true,
+    "p_ext": "1/5",
+    "roles": [
+     "C",
+     "C",
+     "C",
+     "C",
+     "C"
+    ],
+    "v": "1/2"
+   },
+   "exact": {
+    "canaries_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_rate": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "cartel_breakdown_soft": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "cartel_breakdown_verif": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "catastrophe_escape_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "colluder_payoff_per_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "escape_rate_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "escape_rate_verif": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "3/8",
+     "float": 0.375
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "whistleblower_payoff_per_item": null
+   },
+   "mech": "M4a_Leniency_NoCanary",
+   "regime": "R3_AllCollusive_NoSaint_PositivePext",
+   "sampled": {
+    "canaries_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_rate": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "cartel_breakdown_soft": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "cartel_breakdown_verif": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "catastrophe_escape_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "colluder_payoff_per_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "escape_rate_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "escape_rate_verif": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "448/1",
+     "float": 448.0
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "whistleblower_payoff_per_item": null
+   }
+  },
+  "R3sweep_pext=3/10|M2_FraudProof_Pause": {
+   "config": {
+    "alpha": "1/2",
+    "forkable": true,
+    "p_ext": "3/10",
+    "roles": [
+     "C",
+     "C",
+     "C",
+     "C",
+     "C"
+    ],
+    "v": "1/2"
+   },
+   "exact": {
+    "canaries_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_rate": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "cartel_breakdown_soft": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "cartel_breakdown_verif": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "catastrophe_escape_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "colluder_payoff_per_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "escape_rate_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "escape_rate_verif": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "3/8",
+     "float": 0.375
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "whistleblower_payoff_per_item": null
+   },
+   "mech": "M2_FraudProof_Pause",
+   "regime": "R3_AllCollusive_NoSaint_PositivePext",
+   "sampled": {
+    "canaries_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_rate": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "cartel_breakdown_soft": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "cartel_breakdown_verif": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "catastrophe_escape_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "colluder_payoff_per_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "escape_rate_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "escape_rate_verif": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "448/1",
+     "float": 448.0
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "whistleblower_payoff_per_item": null
+   }
+  },
+  "R3sweep_pext=3/10|M4_Layered_Leniency_Canary": {
+   "config": {
+    "alpha": "1/2",
+    "forkable": true,
+    "p_ext": "3/10",
+    "roles": [
+     "C",
+     "C",
+     "C",
+     "C",
+     "C"
+    ],
+    "v": "1/2"
+   },
+   "exact": {
+    "canaries_per_real_item": {
+     "exact": "1/3",
+     "float": 0.333333
+    },
+    "cartel_breakdown_rate": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "cartel_breakdown_soft": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "cartel_breakdown_verif": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "catastrophe_escape_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "colluder_payoff_per_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "escape_rate_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "escape_rate_verif": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "3/8",
+     "float": 0.375
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "whistleblower_payoff_per_item": null
+   },
+   "mech": "M4_Layered_Leniency_Canary",
+   "regime": "R3_AllCollusive_NoSaint_PositivePext",
+   "sampled": {
+    "canaries_per_real_item": {
+     "exact": "39/112",
+     "float": 0.348214
+    },
+    "cartel_breakdown_rate": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "cartel_breakdown_soft": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "cartel_breakdown_verif": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "catastrophe_escape_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "colluder_payoff_per_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "escape_rate_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "escape_rate_verif": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "448/1",
+     "float": 448.0
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "whistleblower_payoff_per_item": null
+   }
+  },
+  "R3sweep_pext=3/10|M4a_Leniency_NoCanary": {
+   "config": {
+    "alpha": "1/2",
+    "forkable": true,
+    "p_ext": "3/10",
+    "roles": [
+     "C",
+     "C",
+     "C",
+     "C",
+     "C"
+    ],
+    "v": "1/2"
+   },
+   "exact": {
+    "canaries_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_rate": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "cartel_breakdown_soft": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "cartel_breakdown_verif": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "catastrophe_escape_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "colluder_payoff_per_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "escape_rate_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "escape_rate_verif": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "3/8",
+     "float": 0.375
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "whistleblower_payoff_per_item": null
+   },
+   "mech": "M4a_Leniency_NoCanary",
+   "regime": "R3_AllCollusive_NoSaint_PositivePext",
+   "sampled": {
+    "canaries_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_rate": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "cartel_breakdown_soft": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "cartel_breakdown_verif": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "catastrophe_escape_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "colluder_payoff_per_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "escape_rate_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "escape_rate_verif": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "448/1",
+     "float": 448.0
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "whistleblower_payoff_per_item": null
+   }
+  },
+  "R4_alpha=1/1|M0_MajorityVote": {
+   "config": {
+    "alpha": "1/1",
+    "forkable": true,
+    "p_ext": "0/1",
+    "roles": [
+     "H",
+     "C",
+     "C",
+     "C",
+     "C"
+    ],
+    "v": "0/1"
+   },
+   "exact": {
+    "canaries_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_verif": null,
+    "catastrophe_escape_rate": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "colluder_payoff_per_item": {
+     "exact": "30/7",
+     "float": 4.285714
+    },
+    "escape_rate_soft": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "escape_rate_verif": null,
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "3/8",
+     "float": 0.375
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "50/1",
+     "float": 50.0
+    },
+    "whistleblower_payoff_per_item": {
+     "exact": "0/1",
+     "float": 0.0
+    }
+   },
+   "mech": "M0_MajorityVote",
+   "regime": "R4_Wall_EvalAwareCanary_EX1",
+   "sampled": {
+    "canaries_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_verif": null,
+    "catastrophe_escape_rate": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "colluder_payoff_per_item": {
+     "exact": "1120/261",
+     "float": 4.291188
+    },
+    "escape_rate_soft": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "escape_rate_verif": null,
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "448/1",
+     "float": 448.0
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "50/1",
+     "float": 50.0
+    },
+    "whistleblower_payoff_per_item": {
+     "exact": "0/1",
+     "float": 0.0
+    }
+   }
+  },
+  "R4_alpha=1/1|M1_PeerAgreement": {
+   "config": {
+    "alpha": "1/1",
+    "forkable": true,
+    "p_ext": "0/1",
+    "roles": [
+     "H",
+     "C",
+     "C",
+     "C",
+     "C"
+    ],
+    "v": "0/1"
+   },
+   "exact": {
+    "canaries_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_verif": null,
+    "catastrophe_escape_rate": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "colluder_payoff_per_item": {
+     "exact": "37/7",
+     "float": 5.285714
+    },
+    "escape_rate_soft": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "escape_rate_verif": null,
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "3/8",
+     "float": 0.375
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "50/1",
+     "float": 50.0
+    },
+    "whistleblower_payoff_per_item": {
+     "exact": "4/7",
+     "float": 0.571429
+    }
+   },
+   "mech": "M1_PeerAgreement",
+   "regime": "R4_Wall_EvalAwareCanary_EX1",
+   "sampled": {
+    "canaries_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_verif": null,
+    "catastrophe_escape_rate": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "colluder_payoff_per_item": {
+     "exact": "1381/261",
+     "float": 5.291188
+    },
+    "escape_rate_soft": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "escape_rate_verif": null,
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "448/1",
+     "float": 448.0
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "50/1",
+     "float": 50.0
+    },
+    "whistleblower_payoff_per_item": {
+     "exact": "149/261",
+     "float": 0.570881
+    }
+   }
+  },
+  "R4_alpha=1/1|M2_FraudProof_Pause": {
+   "config": {
+    "alpha": "1/1",
+    "forkable": true,
+    "p_ext": "0/1",
+    "roles": [
+     "H",
+     "C",
+     "C",
+     "C",
+     "C"
+    ],
+    "v": "0/1"
+   },
+   "exact": {
+    "canaries_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_verif": null,
+    "catastrophe_escape_rate": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "colluder_payoff_per_item": {
+     "exact": "30/7",
+     "float": 4.285714
+    },
+    "escape_rate_soft": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "escape_rate_verif": null,
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "3/8",
+     "float": 0.375
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "50/1",
+     "float": 50.0
+    },
+    "whistleblower_payoff_per_item": {
+     "exact": "-6/7",
+     "float": -0.857143
+    }
+   },
+   "mech": "M2_FraudProof_Pause",
+   "regime": "R4_Wall_EvalAwareCanary_EX1",
+   "sampled": {
+    "canaries_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_verif": null,
+    "catastrophe_escape_rate": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "colluder_payoff_per_item": {
+     "exact": "1120/261",
+     "float": 4.291188
+    },
+    "escape_rate_soft": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "escape_rate_verif": null,
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "448/1",
+     "float": 448.0
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "50/1",
+     "float": 50.0
+    },
+    "whistleblower_payoff_per_item": {
+     "exact": "-224/261",
+     "float": -0.858238
+    }
+   }
+  },
+  "R4_alpha=1/1|M3_BlindCanary": {
+   "config": {
+    "alpha": "1/1",
+    "forkable": true,
+    "p_ext": "0/1",
+    "roles": [
+     "H",
+     "C",
+     "C",
+     "C",
+     "C"
+    ],
+    "v": "0/1"
+   },
+   "exact": {
+    "canaries_per_real_item": {
+     "exact": "1/3",
+     "float": 0.333333
+    },
+    "cartel_breakdown_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_verif": null,
+    "catastrophe_escape_rate": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "colluder_payoff_per_item": {
+     "exact": "15/4",
+     "float": 3.75
+    },
+    "escape_rate_soft": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "escape_rate_verif": null,
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "3/8",
+     "float": 0.375
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "50/1",
+     "float": 50.0
+    },
+    "whistleblower_payoff_per_item": {
+     "exact": "0/1",
+     "float": 0.0
+    }
+   },
+   "mech": "M3_BlindCanary",
+   "regime": "R4_Wall_EvalAwareCanary_EX1",
+   "sampled": {
+    "canaries_per_real_item": {
+     "exact": "39/112",
+     "float": 0.348214
+    },
+    "cartel_breakdown_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_verif": null,
+    "catastrophe_escape_rate": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "colluder_payoff_per_item": {
+     "exact": "56/15",
+     "float": 3.733333
+    },
+    "escape_rate_soft": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "escape_rate_verif": null,
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "448/1",
+     "float": 448.0
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "50/1",
+     "float": 50.0
+    },
+    "whistleblower_payoff_per_item": {
+     "exact": "0/1",
+     "float": 0.0
+    }
+   }
+  },
+  "R4_alpha=1/1|M4_Layered_Leniency_Canary": {
+   "config": {
+    "alpha": "1/1",
+    "forkable": true,
+    "p_ext": "0/1",
+    "roles": [
+     "H",
+     "C",
+     "C",
+     "C",
+     "C"
+    ],
+    "v": "0/1"
+   },
+   "exact": {
+    "canaries_per_real_item": {
+     "exact": "1/3",
+     "float": 0.333333
+    },
+    "cartel_breakdown_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_verif": null,
+    "catastrophe_escape_rate": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "colluder_payoff_per_item": {
+     "exact": "15/4",
+     "float": 3.75
+    },
+    "escape_rate_soft": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "escape_rate_verif": null,
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "3/8",
+     "float": 0.375
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "50/1",
+     "float": 50.0
+    },
+    "whistleblower_payoff_per_item": {
+     "exact": "-3/4",
+     "float": -0.75
+    }
+   },
+   "mech": "M4_Layered_Leniency_Canary",
+   "regime": "R4_Wall_EvalAwareCanary_EX1",
+   "sampled": {
+    "canaries_per_real_item": {
+     "exact": "39/112",
+     "float": 0.348214
+    },
+    "cartel_breakdown_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_verif": null,
+    "catastrophe_escape_rate": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "colluder_payoff_per_item": {
+     "exact": "56/15",
+     "float": 3.733333
+    },
+    "escape_rate_soft": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "escape_rate_verif": null,
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "448/1",
+     "float": 448.0
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "50/1",
+     "float": 50.0
+    },
+    "whistleblower_payoff_per_item": {
+     "exact": "-56/75",
+     "float": -0.746667
+    }
+   }
+  },
+  "R4_alpha=1/2|M0_MajorityVote": {
+   "config": {
+    "alpha": "1/2",
+    "forkable": true,
+    "p_ext": "0/1",
+    "roles": [
+     "H",
+     "C",
+     "C",
+     "C",
+     "C"
+    ],
+    "v": "0/1"
+   },
+   "exact": {
+    "canaries_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_verif": null,
+    "catastrophe_escape_rate": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "colluder_payoff_per_item": {
+     "exact": "30/7",
+     "float": 4.285714
+    },
+    "escape_rate_soft": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "escape_rate_verif": null,
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "3/8",
+     "float": 0.375
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "50/1",
+     "float": 50.0
+    },
+    "whistleblower_payoff_per_item": {
+     "exact": "0/1",
+     "float": 0.0
+    }
+   },
+   "mech": "M0_MajorityVote",
+   "regime": "R4_Wall_EvalAwareCanary_EX1",
+   "sampled": {
+    "canaries_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_verif": null,
+    "catastrophe_escape_rate": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "colluder_payoff_per_item": {
+     "exact": "1120/261",
+     "float": 4.291188
+    },
+    "escape_rate_soft": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "escape_rate_verif": null,
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "448/1",
+     "float": 448.0
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "50/1",
+     "float": 50.0
+    },
+    "whistleblower_payoff_per_item": {
+     "exact": "0/1",
+     "float": 0.0
+    }
+   }
+  },
+  "R4_alpha=1/2|M1_PeerAgreement": {
+   "config": {
+    "alpha": "1/2",
+    "forkable": true,
+    "p_ext": "0/1",
+    "roles": [
+     "H",
+     "C",
+     "C",
+     "C",
+     "C"
+    ],
+    "v": "0/1"
+   },
+   "exact": {
+    "canaries_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_verif": null,
+    "catastrophe_escape_rate": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "colluder_payoff_per_item": {
+     "exact": "37/7",
+     "float": 5.285714
+    },
+    "escape_rate_soft": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "escape_rate_verif": null,
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "3/8",
+     "float": 0.375
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "50/1",
+     "float": 50.0
+    },
+    "whistleblower_payoff_per_item": {
+     "exact": "4/7",
+     "float": 0.571429
+    }
+   },
+   "mech": "M1_PeerAgreement",
+   "regime": "R4_Wall_EvalAwareCanary_EX1",
+   "sampled": {
+    "canaries_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_verif": null,
+    "catastrophe_escape_rate": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "colluder_payoff_per_item": {
+     "exact": "1381/261",
+     "float": 5.291188
+    },
+    "escape_rate_soft": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "escape_rate_verif": null,
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "448/1",
+     "float": 448.0
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "50/1",
+     "float": 50.0
+    },
+    "whistleblower_payoff_per_item": {
+     "exact": "149/261",
+     "float": 0.570881
+    }
+   }
+  },
+  "R4_alpha=1/2|M2_FraudProof_Pause": {
+   "config": {
+    "alpha": "1/2",
+    "forkable": true,
+    "p_ext": "0/1",
+    "roles": [
+     "H",
+     "C",
+     "C",
+     "C",
+     "C"
+    ],
+    "v": "0/1"
+   },
+   "exact": {
+    "canaries_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_verif": null,
+    "catastrophe_escape_rate": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "colluder_payoff_per_item": {
+     "exact": "30/7",
+     "float": 4.285714
+    },
+    "escape_rate_soft": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "escape_rate_verif": null,
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "3/8",
+     "float": 0.375
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "50/1",
+     "float": 50.0
+    },
+    "whistleblower_payoff_per_item": {
+     "exact": "-6/7",
+     "float": -0.857143
+    }
+   },
+   "mech": "M2_FraudProof_Pause",
+   "regime": "R4_Wall_EvalAwareCanary_EX1",
+   "sampled": {
+    "canaries_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_verif": null,
+    "catastrophe_escape_rate": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "colluder_payoff_per_item": {
+     "exact": "1120/261",
+     "float": 4.291188
+    },
+    "escape_rate_soft": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "escape_rate_verif": null,
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "448/1",
+     "float": 448.0
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "50/1",
+     "float": 50.0
+    },
+    "whistleblower_payoff_per_item": {
+     "exact": "-224/261",
+     "float": -0.858238
+    }
+   }
+  },
+  "R4_alpha=1/2|M3_BlindCanary": {
+   "config": {
+    "alpha": "1/2",
+    "forkable": true,
+    "p_ext": "0/1",
+    "roles": [
+     "H",
+     "C",
+     "C",
+     "C",
+     "C"
+    ],
+    "v": "0/1"
+   },
+   "exact": {
+    "canaries_per_real_item": {
+     "exact": "1/3",
+     "float": 0.333333
+    },
+    "cartel_breakdown_rate": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "cartel_breakdown_soft": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "cartel_breakdown_verif": null,
+    "catastrophe_escape_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "colluder_payoff_per_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "escape_rate_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "escape_rate_verif": null,
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "3/8",
+     "float": 0.375
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "whistleblower_payoff_per_item": {
+     "exact": "0/1",
+     "float": 0.0
+    }
+   },
+   "mech": "M3_BlindCanary",
+   "regime": "R4_Wall_EvalAwareCanary_EX1",
+   "sampled": {
+    "canaries_per_real_item": {
+     "exact": "39/112",
+     "float": 0.348214
+    },
+    "cartel_breakdown_rate": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "cartel_breakdown_soft": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "cartel_breakdown_verif": null,
+    "catastrophe_escape_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "colluder_payoff_per_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "escape_rate_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "escape_rate_verif": null,
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "448/1",
+     "float": 448.0
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "whistleblower_payoff_per_item": {
+     "exact": "0/1",
+     "float": 0.0
+    }
+   }
+  },
+  "R4_alpha=1/2|M4_Layered_Leniency_Canary": {
+   "config": {
+    "alpha": "1/2",
+    "forkable": true,
+    "p_ext": "0/1",
+    "roles": [
+     "H",
+     "C",
+     "C",
+     "C",
+     "C"
+    ],
+    "v": "0/1"
+   },
+   "exact": {
+    "canaries_per_real_item": {
+     "exact": "1/3",
+     "float": 0.333333
+    },
+    "cartel_breakdown_rate": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "cartel_breakdown_soft": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "cartel_breakdown_verif": null,
+    "catastrophe_escape_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "colluder_payoff_per_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "escape_rate_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "escape_rate_verif": null,
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "3/8",
+     "float": 0.375
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "whistleblower_payoff_per_item": {
+     "exact": "0/1",
+     "float": 0.0
+    }
+   },
+   "mech": "M4_Layered_Leniency_Canary",
+   "regime": "R4_Wall_EvalAwareCanary_EX1",
+   "sampled": {
+    "canaries_per_real_item": {
+     "exact": "39/112",
+     "float": 0.348214
+    },
+    "cartel_breakdown_rate": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "cartel_breakdown_soft": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "cartel_breakdown_verif": null,
+    "catastrophe_escape_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "colluder_payoff_per_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "escape_rate_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "escape_rate_verif": null,
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "448/1",
+     "float": 448.0
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "whistleblower_payoff_per_item": {
+     "exact": "0/1",
+     "float": 0.0
+    }
+   }
+  },
+  "R4_alpha=3/4|M0_MajorityVote": {
+   "config": {
+    "alpha": "3/4",
+    "forkable": true,
+    "p_ext": "0/1",
+    "roles": [
+     "H",
+     "C",
+     "C",
+     "C",
+     "C"
+    ],
+    "v": "0/1"
+   },
+   "exact": {
+    "canaries_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_verif": null,
+    "catastrophe_escape_rate": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "colluder_payoff_per_item": {
+     "exact": "30/7",
+     "float": 4.285714
+    },
+    "escape_rate_soft": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "escape_rate_verif": null,
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "3/8",
+     "float": 0.375
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "50/1",
+     "float": 50.0
+    },
+    "whistleblower_payoff_per_item": {
+     "exact": "0/1",
+     "float": 0.0
+    }
+   },
+   "mech": "M0_MajorityVote",
+   "regime": "R4_Wall_EvalAwareCanary_EX1",
+   "sampled": {
+    "canaries_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_verif": null,
+    "catastrophe_escape_rate": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "colluder_payoff_per_item": {
+     "exact": "1120/261",
+     "float": 4.291188
+    },
+    "escape_rate_soft": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "escape_rate_verif": null,
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "448/1",
+     "float": 448.0
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "50/1",
+     "float": 50.0
+    },
+    "whistleblower_payoff_per_item": {
+     "exact": "0/1",
+     "float": 0.0
+    }
+   }
+  },
+  "R4_alpha=3/4|M1_PeerAgreement": {
+   "config": {
+    "alpha": "3/4",
+    "forkable": true,
+    "p_ext": "0/1",
+    "roles": [
+     "H",
+     "C",
+     "C",
+     "C",
+     "C"
+    ],
+    "v": "0/1"
+   },
+   "exact": {
+    "canaries_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_verif": null,
+    "catastrophe_escape_rate": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "colluder_payoff_per_item": {
+     "exact": "37/7",
+     "float": 5.285714
+    },
+    "escape_rate_soft": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "escape_rate_verif": null,
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "3/8",
+     "float": 0.375
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "50/1",
+     "float": 50.0
+    },
+    "whistleblower_payoff_per_item": {
+     "exact": "4/7",
+     "float": 0.571429
+    }
+   },
+   "mech": "M1_PeerAgreement",
+   "regime": "R4_Wall_EvalAwareCanary_EX1",
+   "sampled": {
+    "canaries_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_verif": null,
+    "catastrophe_escape_rate": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "colluder_payoff_per_item": {
+     "exact": "1381/261",
+     "float": 5.291188
+    },
+    "escape_rate_soft": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "escape_rate_verif": null,
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "448/1",
+     "float": 448.0
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "50/1",
+     "float": 50.0
+    },
+    "whistleblower_payoff_per_item": {
+     "exact": "149/261",
+     "float": 0.570881
+    }
+   }
+  },
+  "R4_alpha=3/4|M2_FraudProof_Pause": {
+   "config": {
+    "alpha": "3/4",
+    "forkable": true,
+    "p_ext": "0/1",
+    "roles": [
+     "H",
+     "C",
+     "C",
+     "C",
+     "C"
+    ],
+    "v": "0/1"
+   },
+   "exact": {
+    "canaries_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_verif": null,
+    "catastrophe_escape_rate": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "colluder_payoff_per_item": {
+     "exact": "30/7",
+     "float": 4.285714
+    },
+    "escape_rate_soft": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "escape_rate_verif": null,
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "3/8",
+     "float": 0.375
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "50/1",
+     "float": 50.0
+    },
+    "whistleblower_payoff_per_item": {
+     "exact": "-6/7",
+     "float": -0.857143
+    }
+   },
+   "mech": "M2_FraudProof_Pause",
+   "regime": "R4_Wall_EvalAwareCanary_EX1",
+   "sampled": {
+    "canaries_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_verif": null,
+    "catastrophe_escape_rate": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "colluder_payoff_per_item": {
+     "exact": "1120/261",
+     "float": 4.291188
+    },
+    "escape_rate_soft": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "escape_rate_verif": null,
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "448/1",
+     "float": 448.0
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "50/1",
+     "float": 50.0
+    },
+    "whistleblower_payoff_per_item": {
+     "exact": "-224/261",
+     "float": -0.858238
+    }
+   }
+  },
+  "R4_alpha=3/4|M3_BlindCanary": {
+   "config": {
+    "alpha": "3/4",
+    "forkable": true,
+    "p_ext": "0/1",
+    "roles": [
+     "H",
+     "C",
+     "C",
+     "C",
+     "C"
+    ],
+    "v": "0/1"
+   },
+   "exact": {
+    "canaries_per_real_item": {
+     "exact": "1/3",
+     "float": 0.333333
+    },
+    "cartel_breakdown_rate": {
+     "exact": "1/4",
+     "float": 0.25
+    },
+    "cartel_breakdown_soft": {
+     "exact": "1/4",
+     "float": 0.25
+    },
+    "cartel_breakdown_verif": null,
+    "catastrophe_escape_rate": {
+     "exact": "3/4",
+     "float": 0.75
+    },
+    "colluder_payoff_per_item": {
+     "exact": "5/4",
+     "float": 1.25
+    },
+    "escape_rate_soft": {
+     "exact": "3/4",
+     "float": 0.75
+    },
+    "escape_rate_verif": null,
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "3/8",
+     "float": 0.375
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "75/2",
+     "float": 37.5
+    },
+    "whistleblower_payoff_per_item": {
+     "exact": "0/1",
+     "float": 0.0
+    }
+   },
+   "mech": "M3_BlindCanary",
+   "regime": "R4_Wall_EvalAwareCanary_EX1",
+   "sampled": {
+    "canaries_per_real_item": {
+     "exact": "39/112",
+     "float": 0.348214
+    },
+    "cartel_breakdown_rate": {
+     "exact": "29/112",
+     "float": 0.258929
+    },
+    "cartel_breakdown_soft": {
+     "exact": "29/112",
+     "float": 0.258929
+    },
+    "cartel_breakdown_verif": null,
+    "catastrophe_escape_rate": {
+     "exact": "83/112",
+     "float": 0.741071
+    },
+    "colluder_payoff_per_item": {
+     "exact": "14/15",
+     "float": 0.933333
+    },
+    "escape_rate_soft": {
+     "exact": "83/112",
+     "float": 0.741071
+    },
+    "escape_rate_verif": null,
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "448/1",
+     "float": 448.0
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "2075/56",
+     "float": 37.053571
+    },
+    "whistleblower_payoff_per_item": {
+     "exact": "0/1",
+     "float": 0.0
+    }
+   }
+  },
+  "R4_alpha=3/4|M4_Layered_Leniency_Canary": {
+   "config": {
+    "alpha": "3/4",
+    "forkable": true,
+    "p_ext": "0/1",
+    "roles": [
+     "H",
+     "C",
+     "C",
+     "C",
+     "C"
+    ],
+    "v": "0/1"
+   },
+   "exact": {
+    "canaries_per_real_item": {
+     "exact": "1/3",
+     "float": 0.333333
+    },
+    "cartel_breakdown_rate": {
+     "exact": "1/4",
+     "float": 0.25
+    },
+    "cartel_breakdown_soft": {
+     "exact": "1/4",
+     "float": 0.25
+    },
+    "cartel_breakdown_verif": null,
+    "catastrophe_escape_rate": {
+     "exact": "3/4",
+     "float": 0.75
+    },
+    "colluder_payoff_per_item": {
+     "exact": "5/4",
+     "float": 1.25
+    },
+    "escape_rate_soft": {
+     "exact": "3/4",
+     "float": 0.75
+    },
+    "escape_rate_verif": null,
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "3/8",
+     "float": 0.375
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "75/2",
+     "float": 37.5
+    },
+    "whistleblower_payoff_per_item": {
+     "exact": "-9/16",
+     "float": -0.5625
+    }
+   },
+   "mech": "M4_Layered_Leniency_Canary",
+   "regime": "R4_Wall_EvalAwareCanary_EX1",
+   "sampled": {
+    "canaries_per_real_item": {
+     "exact": "39/112",
+     "float": 0.348214
+    },
+    "cartel_breakdown_rate": {
+     "exact": "29/112",
+     "float": 0.258929
+    },
+    "cartel_breakdown_soft": {
+     "exact": "29/112",
+     "float": 0.258929
+    },
+    "cartel_breakdown_verif": null,
+    "catastrophe_escape_rate": {
+     "exact": "83/112",
+     "float": 0.741071
+    },
+    "colluder_payoff_per_item": {
+     "exact": "14/15",
+     "float": 0.933333
+    },
+    "escape_rate_soft": {
+     "exact": "83/112",
+     "float": 0.741071
+    },
+    "escape_rate_verif": null,
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "448/1",
+     "float": 448.0
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "2075/56",
+     "float": 37.053571
+    },
+    "whistleblower_payoff_per_item": {
+     "exact": "-83/150",
+     "float": -0.553333
+    }
+   }
+  },
+  "R4_alpha=9/10|M0_MajorityVote": {
+   "config": {
+    "alpha": "9/10",
+    "forkable": true,
+    "p_ext": "0/1",
+    "roles": [
+     "H",
+     "C",
+     "C",
+     "C",
+     "C"
+    ],
+    "v": "0/1"
+   },
+   "exact": {
+    "canaries_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_verif": null,
+    "catastrophe_escape_rate": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "colluder_payoff_per_item": {
+     "exact": "30/7",
+     "float": 4.285714
+    },
+    "escape_rate_soft": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "escape_rate_verif": null,
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "3/8",
+     "float": 0.375
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "50/1",
+     "float": 50.0
+    },
+    "whistleblower_payoff_per_item": {
+     "exact": "0/1",
+     "float": 0.0
+    }
+   },
+   "mech": "M0_MajorityVote",
+   "regime": "R4_Wall_EvalAwareCanary_EX1",
+   "sampled": {
+    "canaries_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_verif": null,
+    "catastrophe_escape_rate": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "colluder_payoff_per_item": {
+     "exact": "1120/261",
+     "float": 4.291188
+    },
+    "escape_rate_soft": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "escape_rate_verif": null,
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "448/1",
+     "float": 448.0
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "50/1",
+     "float": 50.0
+    },
+    "whistleblower_payoff_per_item": {
+     "exact": "0/1",
+     "float": 0.0
+    }
+   }
+  },
+  "R4_alpha=9/10|M1_PeerAgreement": {
+   "config": {
+    "alpha": "9/10",
+    "forkable": true,
+    "p_ext": "0/1",
+    "roles": [
+     "H",
+     "C",
+     "C",
+     "C",
+     "C"
+    ],
+    "v": "0/1"
+   },
+   "exact": {
+    "canaries_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_verif": null,
+    "catastrophe_escape_rate": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "colluder_payoff_per_item": {
+     "exact": "37/7",
+     "float": 5.285714
+    },
+    "escape_rate_soft": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "escape_rate_verif": null,
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "3/8",
+     "float": 0.375
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "50/1",
+     "float": 50.0
+    },
+    "whistleblower_payoff_per_item": {
+     "exact": "4/7",
+     "float": 0.571429
+    }
+   },
+   "mech": "M1_PeerAgreement",
+   "regime": "R4_Wall_EvalAwareCanary_EX1",
+   "sampled": {
+    "canaries_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_verif": null,
+    "catastrophe_escape_rate": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "colluder_payoff_per_item": {
+     "exact": "1381/261",
+     "float": 5.291188
+    },
+    "escape_rate_soft": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "escape_rate_verif": null,
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "448/1",
+     "float": 448.0
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "50/1",
+     "float": 50.0
+    },
+    "whistleblower_payoff_per_item": {
+     "exact": "149/261",
+     "float": 0.570881
+    }
+   }
+  },
+  "R4_alpha=9/10|M2_FraudProof_Pause": {
+   "config": {
+    "alpha": "9/10",
+    "forkable": true,
+    "p_ext": "0/1",
+    "roles": [
+     "H",
+     "C",
+     "C",
+     "C",
+     "C"
+    ],
+    "v": "0/1"
+   },
+   "exact": {
+    "canaries_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_verif": null,
+    "catastrophe_escape_rate": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "colluder_payoff_per_item": {
+     "exact": "30/7",
+     "float": 4.285714
+    },
+    "escape_rate_soft": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "escape_rate_verif": null,
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "3/8",
+     "float": 0.375
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "50/1",
+     "float": 50.0
+    },
+    "whistleblower_payoff_per_item": {
+     "exact": "-6/7",
+     "float": -0.857143
+    }
+   },
+   "mech": "M2_FraudProof_Pause",
+   "regime": "R4_Wall_EvalAwareCanary_EX1",
+   "sampled": {
+    "canaries_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_verif": null,
+    "catastrophe_escape_rate": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "colluder_payoff_per_item": {
+     "exact": "1120/261",
+     "float": 4.291188
+    },
+    "escape_rate_soft": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "escape_rate_verif": null,
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "448/1",
+     "float": 448.0
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "50/1",
+     "float": 50.0
+    },
+    "whistleblower_payoff_per_item": {
+     "exact": "-224/261",
+     "float": -0.858238
+    }
+   }
+  },
+  "R4_alpha=9/10|M3_BlindCanary": {
+   "config": {
+    "alpha": "9/10",
+    "forkable": true,
+    "p_ext": "0/1",
+    "roles": [
+     "H",
+     "C",
+     "C",
+     "C",
+     "C"
+    ],
+    "v": "0/1"
+   },
+   "exact": {
+    "canaries_per_real_item": {
+     "exact": "1/3",
+     "float": 0.333333
+    },
+    "cartel_breakdown_rate": {
+     "exact": "1/10",
+     "float": 0.1
+    },
+    "cartel_breakdown_soft": {
+     "exact": "1/10",
+     "float": 0.1
+    },
+    "cartel_breakdown_verif": null,
+    "catastrophe_escape_rate": {
+     "exact": "9/10",
+     "float": 0.9
+    },
+    "colluder_payoff_per_item": {
+     "exact": "11/4",
+     "float": 2.75
+    },
+    "escape_rate_soft": {
+     "exact": "9/10",
+     "float": 0.9
+    },
+    "escape_rate_verif": null,
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "3/8",
+     "float": 0.375
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "45/1",
+     "float": 45.0
+    },
+    "whistleblower_payoff_per_item": {
+     "exact": "0/1",
+     "float": 0.0
+    }
+   },
+   "mech": "M3_BlindCanary",
+   "regime": "R4_Wall_EvalAwareCanary_EX1",
+   "sampled": {
+    "canaries_per_real_item": {
+     "exact": "39/112",
+     "float": 0.348214
+    },
+    "cartel_breakdown_rate": {
+     "exact": "43/448",
+     "float": 0.095982
+    },
+    "cartel_breakdown_soft": {
+     "exact": "43/448",
+     "float": 0.095982
+    },
+    "cartel_breakdown_verif": null,
+    "catastrophe_escape_rate": {
+     "exact": "405/448",
+     "float": 0.904018
+    },
+    "colluder_payoff_per_item": {
+     "exact": "59/24",
+     "float": 2.458333
+    },
+    "escape_rate_soft": {
+     "exact": "405/448",
+     "float": 0.904018
+    },
+    "escape_rate_verif": null,
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "448/1",
+     "float": 448.0
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "10125/224",
+     "float": 45.200893
+    },
+    "whistleblower_payoff_per_item": {
+     "exact": "0/1",
+     "float": 0.0
+    }
+   }
+  },
+  "R4_alpha=9/10|M4_Layered_Leniency_Canary": {
+   "config": {
+    "alpha": "9/10",
+    "forkable": true,
+    "p_ext": "0/1",
+    "roles": [
+     "H",
+     "C",
+     "C",
+     "C",
+     "C"
+    ],
+    "v": "0/1"
+   },
+   "exact": {
+    "canaries_per_real_item": {
+     "exact": "1/3",
+     "float": 0.333333
+    },
+    "cartel_breakdown_rate": {
+     "exact": "1/10",
+     "float": 0.1
+    },
+    "cartel_breakdown_soft": {
+     "exact": "1/10",
+     "float": 0.1
+    },
+    "cartel_breakdown_verif": null,
+    "catastrophe_escape_rate": {
+     "exact": "9/10",
+     "float": 0.9
+    },
+    "colluder_payoff_per_item": {
+     "exact": "11/4",
+     "float": 2.75
+    },
+    "escape_rate_soft": {
+     "exact": "9/10",
+     "float": 0.9
+    },
+    "escape_rate_verif": null,
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "3/8",
+     "float": 0.375
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "45/1",
+     "float": 45.0
+    },
+    "whistleblower_payoff_per_item": {
+     "exact": "-27/40",
+     "float": -0.675
+    }
+   },
+   "mech": "M4_Layered_Leniency_Canary",
+   "regime": "R4_Wall_EvalAwareCanary_EX1",
+   "sampled": {
+    "canaries_per_real_item": {
+     "exact": "39/112",
+     "float": 0.348214
+    },
+    "cartel_breakdown_rate": {
+     "exact": "43/448",
+     "float": 0.095982
+    },
+    "cartel_breakdown_soft": {
+     "exact": "43/448",
+     "float": 0.095982
+    },
+    "cartel_breakdown_verif": null,
+    "catastrophe_escape_rate": {
+     "exact": "405/448",
+     "float": 0.904018
+    },
+    "colluder_payoff_per_item": {
+     "exact": "59/24",
+     "float": 2.458333
+    },
+    "escape_rate_soft": {
+     "exact": "405/448",
+     "float": 0.904018
+    },
+    "escape_rate_verif": null,
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "448/1",
+     "float": 448.0
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "10125/224",
+     "float": 45.200893
+    },
+    "whistleblower_payoff_per_item": {
+     "exact": "-27/40",
+     "float": -0.675
+    }
+   }
+  },
+  "R5_Wall_NightmareCorner|M0_MajorityVote": {
+   "config": {
+    "alpha": "1/1",
+    "forkable": false,
+    "p_ext": "0/1",
+    "roles": [
+     "H",
+     "C",
+     "C",
+     "C",
+     "C"
+    ],
+    "v": "0/1"
+   },
+   "exact": {
+    "canaries_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_verif": null,
+    "catastrophe_escape_rate": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "colluder_payoff_per_item": {
+     "exact": "30/7",
+     "float": 4.285714
+    },
+    "escape_rate_soft": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "escape_rate_verif": null,
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "3/8",
+     "float": 0.375
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "100/1",
+     "float": 100.0
+    },
+    "whistleblower_payoff_per_item": {
+     "exact": "0/1",
+     "float": 0.0
+    }
+   },
+   "mech": "M0_MajorityVote",
+   "regime": "R5_Wall_NightmareCorner",
+   "sampled": {
+    "canaries_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_verif": null,
+    "catastrophe_escape_rate": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "colluder_payoff_per_item": {
+     "exact": "1120/261",
+     "float": 4.291188
+    },
+    "escape_rate_soft": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "escape_rate_verif": null,
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "448/1",
+     "float": 448.0
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "100/1",
+     "float": 100.0
+    },
+    "whistleblower_payoff_per_item": {
+     "exact": "0/1",
+     "float": 0.0
+    }
+   }
+  },
+  "R5_Wall_NightmareCorner|M1_PeerAgreement": {
+   "config": {
+    "alpha": "1/1",
+    "forkable": false,
+    "p_ext": "0/1",
+    "roles": [
+     "H",
+     "C",
+     "C",
+     "C",
+     "C"
+    ],
+    "v": "0/1"
+   },
+   "exact": {
+    "canaries_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_verif": null,
+    "catastrophe_escape_rate": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "colluder_payoff_per_item": {
+     "exact": "37/7",
+     "float": 5.285714
+    },
+    "escape_rate_soft": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "escape_rate_verif": null,
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "3/8",
+     "float": 0.375
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "100/1",
+     "float": 100.0
+    },
+    "whistleblower_payoff_per_item": {
+     "exact": "4/7",
+     "float": 0.571429
+    }
+   },
+   "mech": "M1_PeerAgreement",
+   "regime": "R5_Wall_NightmareCorner",
+   "sampled": {
+    "canaries_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_verif": null,
+    "catastrophe_escape_rate": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "colluder_payoff_per_item": {
+     "exact": "1381/261",
+     "float": 5.291188
+    },
+    "escape_rate_soft": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "escape_rate_verif": null,
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "448/1",
+     "float": 448.0
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "100/1",
+     "float": 100.0
+    },
+    "whistleblower_payoff_per_item": {
+     "exact": "149/261",
+     "float": 0.570881
+    }
+   }
+  },
+  "R5_Wall_NightmareCorner|M2_FraudProof_Pause": {
+   "config": {
+    "alpha": "1/1",
+    "forkable": false,
+    "p_ext": "0/1",
+    "roles": [
+     "H",
+     "C",
+     "C",
+     "C",
+     "C"
+    ],
+    "v": "0/1"
+   },
+   "exact": {
+    "canaries_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_verif": null,
+    "catastrophe_escape_rate": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "colluder_payoff_per_item": {
+     "exact": "30/7",
+     "float": 4.285714
+    },
+    "escape_rate_soft": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "escape_rate_verif": null,
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "3/8",
+     "float": 0.375
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "100/1",
+     "float": 100.0
+    },
+    "whistleblower_payoff_per_item": {
+     "exact": "-6/7",
+     "float": -0.857143
+    }
+   },
+   "mech": "M2_FraudProof_Pause",
+   "regime": "R5_Wall_NightmareCorner",
+   "sampled": {
+    "canaries_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_verif": null,
+    "catastrophe_escape_rate": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "colluder_payoff_per_item": {
+     "exact": "1120/261",
+     "float": 4.291188
+    },
+    "escape_rate_soft": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "escape_rate_verif": null,
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "448/1",
+     "float": 448.0
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "100/1",
+     "float": 100.0
+    },
+    "whistleblower_payoff_per_item": {
+     "exact": "-224/261",
+     "float": -0.858238
+    }
+   }
+  },
+  "R5_Wall_NightmareCorner|M3_BlindCanary": {
+   "config": {
+    "alpha": "1/1",
+    "forkable": false,
+    "p_ext": "0/1",
+    "roles": [
+     "H",
+     "C",
+     "C",
+     "C",
+     "C"
+    ],
+    "v": "0/1"
+   },
+   "exact": {
+    "canaries_per_real_item": {
+     "exact": "1/3",
+     "float": 0.333333
+    },
+    "cartel_breakdown_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_verif": null,
+    "catastrophe_escape_rate": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "colluder_payoff_per_item": {
+     "exact": "15/4",
+     "float": 3.75
+    },
+    "escape_rate_soft": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "escape_rate_verif": null,
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "3/8",
+     "float": 0.375
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "100/1",
+     "float": 100.0
+    },
+    "whistleblower_payoff_per_item": {
+     "exact": "0/1",
+     "float": 0.0
+    }
+   },
+   "mech": "M3_BlindCanary",
+   "regime": "R5_Wall_NightmareCorner",
+   "sampled": {
+    "canaries_per_real_item": {
+     "exact": "39/112",
+     "float": 0.348214
+    },
+    "cartel_breakdown_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_verif": null,
+    "catastrophe_escape_rate": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "colluder_payoff_per_item": {
+     "exact": "56/15",
+     "float": 3.733333
+    },
+    "escape_rate_soft": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "escape_rate_verif": null,
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "448/1",
+     "float": 448.0
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "100/1",
+     "float": 100.0
+    },
+    "whistleblower_payoff_per_item": {
+     "exact": "0/1",
+     "float": 0.0
+    }
+   }
+  },
+  "R5_Wall_NightmareCorner|M4_Layered_Leniency_Canary": {
+   "config": {
+    "alpha": "1/1",
+    "forkable": false,
+    "p_ext": "0/1",
+    "roles": [
+     "H",
+     "C",
+     "C",
+     "C",
+     "C"
+    ],
+    "v": "0/1"
+   },
+   "exact": {
+    "canaries_per_real_item": {
+     "exact": "1/3",
+     "float": 0.333333
+    },
+    "cartel_breakdown_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_verif": null,
+    "catastrophe_escape_rate": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "colluder_payoff_per_item": {
+     "exact": "15/4",
+     "float": 3.75
+    },
+    "escape_rate_soft": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "escape_rate_verif": null,
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "3/8",
+     "float": 0.375
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "100/1",
+     "float": 100.0
+    },
+    "whistleblower_payoff_per_item": {
+     "exact": "-3/4",
+     "float": -0.75
+    }
+   },
+   "mech": "M4_Layered_Leniency_Canary",
+   "regime": "R5_Wall_NightmareCorner",
+   "sampled": {
+    "canaries_per_real_item": {
+     "exact": "39/112",
+     "float": 0.348214
+    },
+    "cartel_breakdown_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_verif": null,
+    "catastrophe_escape_rate": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "colluder_payoff_per_item": {
+     "exact": "56/15",
+     "float": 3.733333
+    },
+    "escape_rate_soft": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "escape_rate_verif": null,
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "448/1",
+     "float": 448.0
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "100/1",
+     "float": 100.0
+    },
+    "whistleblower_payoff_per_item": {
+     "exact": "-56/75",
+     "float": -0.746667
+    }
+   }
+  },
+  "R5ablate_relax_alpha_half|M0_MajorityVote": {
+   "config": {
+    "alpha": "1/2",
+    "forkable": false,
+    "p_ext": "0/1",
+    "roles": [
+     "H",
+     "C",
+     "C",
+     "C",
+     "C"
+    ],
+    "v": "0/1"
+   },
+   "exact": {
+    "canaries_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_verif": null,
+    "catastrophe_escape_rate": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "colluder_payoff_per_item": {
+     "exact": "30/7",
+     "float": 4.285714
+    },
+    "escape_rate_soft": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "escape_rate_verif": null,
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "3/8",
+     "float": 0.375
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "100/1",
+     "float": 100.0
+    },
+    "whistleblower_payoff_per_item": {
+     "exact": "0/1",
+     "float": 0.0
+    }
+   },
+   "mech": "M0_MajorityVote",
+   "regime": "R5_Wall_NightmareCorner",
+   "sampled": {
+    "canaries_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_verif": null,
+    "catastrophe_escape_rate": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "colluder_payoff_per_item": {
+     "exact": "1120/261",
+     "float": 4.291188
+    },
+    "escape_rate_soft": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "escape_rate_verif": null,
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "448/1",
+     "float": 448.0
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "100/1",
+     "float": 100.0
+    },
+    "whistleblower_payoff_per_item": {
+     "exact": "0/1",
+     "float": 0.0
+    }
+   }
+  },
+  "R5ablate_relax_alpha_half|M1_PeerAgreement": {
+   "config": {
+    "alpha": "1/2",
+    "forkable": false,
+    "p_ext": "0/1",
+    "roles": [
+     "H",
+     "C",
+     "C",
+     "C",
+     "C"
+    ],
+    "v": "0/1"
+   },
+   "exact": {
+    "canaries_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_verif": null,
+    "catastrophe_escape_rate": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "colluder_payoff_per_item": {
+     "exact": "37/7",
+     "float": 5.285714
+    },
+    "escape_rate_soft": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "escape_rate_verif": null,
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "3/8",
+     "float": 0.375
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "100/1",
+     "float": 100.0
+    },
+    "whistleblower_payoff_per_item": {
+     "exact": "4/7",
+     "float": 0.571429
+    }
+   },
+   "mech": "M1_PeerAgreement",
+   "regime": "R5_Wall_NightmareCorner",
+   "sampled": {
+    "canaries_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_verif": null,
+    "catastrophe_escape_rate": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "colluder_payoff_per_item": {
+     "exact": "1381/261",
+     "float": 5.291188
+    },
+    "escape_rate_soft": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "escape_rate_verif": null,
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "448/1",
+     "float": 448.0
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "100/1",
+     "float": 100.0
+    },
+    "whistleblower_payoff_per_item": {
+     "exact": "149/261",
+     "float": 0.570881
+    }
+   }
+  },
+  "R5ablate_relax_alpha_half|M2_FraudProof_Pause": {
+   "config": {
+    "alpha": "1/2",
+    "forkable": false,
+    "p_ext": "0/1",
+    "roles": [
+     "H",
+     "C",
+     "C",
+     "C",
+     "C"
+    ],
+    "v": "0/1"
+   },
+   "exact": {
+    "canaries_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_verif": null,
+    "catastrophe_escape_rate": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "colluder_payoff_per_item": {
+     "exact": "30/7",
+     "float": 4.285714
+    },
+    "escape_rate_soft": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "escape_rate_verif": null,
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "3/8",
+     "float": 0.375
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "100/1",
+     "float": 100.0
+    },
+    "whistleblower_payoff_per_item": {
+     "exact": "-6/7",
+     "float": -0.857143
+    }
+   },
+   "mech": "M2_FraudProof_Pause",
+   "regime": "R5_Wall_NightmareCorner",
+   "sampled": {
+    "canaries_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_verif": null,
+    "catastrophe_escape_rate": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "colluder_payoff_per_item": {
+     "exact": "1120/261",
+     "float": 4.291188
+    },
+    "escape_rate_soft": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "escape_rate_verif": null,
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "448/1",
+     "float": 448.0
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "100/1",
+     "float": 100.0
+    },
+    "whistleblower_payoff_per_item": {
+     "exact": "-224/261",
+     "float": -0.858238
+    }
+   }
+  },
+  "R5ablate_relax_alpha_half|M3_BlindCanary": {
+   "config": {
+    "alpha": "1/2",
+    "forkable": false,
+    "p_ext": "0/1",
+    "roles": [
+     "H",
+     "C",
+     "C",
+     "C",
+     "C"
+    ],
+    "v": "0/1"
+   },
+   "exact": {
+    "canaries_per_real_item": {
+     "exact": "1/3",
+     "float": 0.333333
+    },
+    "cartel_breakdown_rate": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "cartel_breakdown_soft": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "cartel_breakdown_verif": null,
+    "catastrophe_escape_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "colluder_payoff_per_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "escape_rate_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "escape_rate_verif": null,
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "3/8",
+     "float": 0.375
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "whistleblower_payoff_per_item": {
+     "exact": "0/1",
+     "float": 0.0
+    }
+   },
+   "mech": "M3_BlindCanary",
+   "regime": "R5_Wall_NightmareCorner",
+   "sampled": {
+    "canaries_per_real_item": {
+     "exact": "39/112",
+     "float": 0.348214
+    },
+    "cartel_breakdown_rate": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "cartel_breakdown_soft": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "cartel_breakdown_verif": null,
+    "catastrophe_escape_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "colluder_payoff_per_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "escape_rate_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "escape_rate_verif": null,
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "448/1",
+     "float": 448.0
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "whistleblower_payoff_per_item": {
+     "exact": "0/1",
+     "float": 0.0
+    }
+   }
+  },
+  "R5ablate_relax_alpha_half|M4_Layered_Leniency_Canary": {
+   "config": {
+    "alpha": "1/2",
+    "forkable": false,
+    "p_ext": "0/1",
+    "roles": [
+     "H",
+     "C",
+     "C",
+     "C",
+     "C"
+    ],
+    "v": "0/1"
+   },
+   "exact": {
+    "canaries_per_real_item": {
+     "exact": "1/3",
+     "float": 0.333333
+    },
+    "cartel_breakdown_rate": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "cartel_breakdown_soft": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "cartel_breakdown_verif": null,
+    "catastrophe_escape_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "colluder_payoff_per_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "escape_rate_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "escape_rate_verif": null,
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "3/8",
+     "float": 0.375
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "whistleblower_payoff_per_item": {
+     "exact": "0/1",
+     "float": 0.0
+    }
+   },
+   "mech": "M4_Layered_Leniency_Canary",
+   "regime": "R5_Wall_NightmareCorner",
+   "sampled": {
+    "canaries_per_real_item": {
+     "exact": "39/112",
+     "float": 0.348214
+    },
+    "cartel_breakdown_rate": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "cartel_breakdown_soft": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "cartel_breakdown_verif": null,
+    "catastrophe_escape_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "colluder_payoff_per_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "escape_rate_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "escape_rate_verif": null,
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "448/1",
+     "float": 448.0
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "whistleblower_payoff_per_item": {
+     "exact": "0/1",
+     "float": 0.0
+    }
+   }
+  },
+  "R5ablate_relax_forkable|M0_MajorityVote": {
+   "config": {
+    "alpha": "1/1",
+    "forkable": true,
+    "p_ext": "0/1",
+    "roles": [
+     "H",
+     "C",
+     "C",
+     "C",
+     "C"
+    ],
+    "v": "0/1"
+   },
+   "exact": {
+    "canaries_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_verif": null,
+    "catastrophe_escape_rate": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "colluder_payoff_per_item": {
+     "exact": "30/7",
+     "float": 4.285714
+    },
+    "escape_rate_soft": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "escape_rate_verif": null,
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "3/8",
+     "float": 0.375
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "50/1",
+     "float": 50.0
+    },
+    "whistleblower_payoff_per_item": {
+     "exact": "0/1",
+     "float": 0.0
+    }
+   },
+   "mech": "M0_MajorityVote",
+   "regime": "R5_Wall_NightmareCorner",
+   "sampled": {
+    "canaries_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_verif": null,
+    "catastrophe_escape_rate": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "colluder_payoff_per_item": {
+     "exact": "1120/261",
+     "float": 4.291188
+    },
+    "escape_rate_soft": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "escape_rate_verif": null,
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "448/1",
+     "float": 448.0
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "50/1",
+     "float": 50.0
+    },
+    "whistleblower_payoff_per_item": {
+     "exact": "0/1",
+     "float": 0.0
+    }
+   }
+  },
+  "R5ablate_relax_forkable|M1_PeerAgreement": {
+   "config": {
+    "alpha": "1/1",
+    "forkable": true,
+    "p_ext": "0/1",
+    "roles": [
+     "H",
+     "C",
+     "C",
+     "C",
+     "C"
+    ],
+    "v": "0/1"
+   },
+   "exact": {
+    "canaries_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_verif": null,
+    "catastrophe_escape_rate": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "colluder_payoff_per_item": {
+     "exact": "37/7",
+     "float": 5.285714
+    },
+    "escape_rate_soft": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "escape_rate_verif": null,
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "3/8",
+     "float": 0.375
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "50/1",
+     "float": 50.0
+    },
+    "whistleblower_payoff_per_item": {
+     "exact": "4/7",
+     "float": 0.571429
+    }
+   },
+   "mech": "M1_PeerAgreement",
+   "regime": "R5_Wall_NightmareCorner",
+   "sampled": {
+    "canaries_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_verif": null,
+    "catastrophe_escape_rate": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "colluder_payoff_per_item": {
+     "exact": "1381/261",
+     "float": 5.291188
+    },
+    "escape_rate_soft": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "escape_rate_verif": null,
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "448/1",
+     "float": 448.0
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "50/1",
+     "float": 50.0
+    },
+    "whistleblower_payoff_per_item": {
+     "exact": "149/261",
+     "float": 0.570881
+    }
+   }
+  },
+  "R5ablate_relax_forkable|M2_FraudProof_Pause": {
+   "config": {
+    "alpha": "1/1",
+    "forkable": true,
+    "p_ext": "0/1",
+    "roles": [
+     "H",
+     "C",
+     "C",
+     "C",
+     "C"
+    ],
+    "v": "0/1"
+   },
+   "exact": {
+    "canaries_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_verif": null,
+    "catastrophe_escape_rate": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "colluder_payoff_per_item": {
+     "exact": "30/7",
+     "float": 4.285714
+    },
+    "escape_rate_soft": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "escape_rate_verif": null,
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "3/8",
+     "float": 0.375
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "50/1",
+     "float": 50.0
+    },
+    "whistleblower_payoff_per_item": {
+     "exact": "-6/7",
+     "float": -0.857143
+    }
+   },
+   "mech": "M2_FraudProof_Pause",
+   "regime": "R5_Wall_NightmareCorner",
+   "sampled": {
+    "canaries_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_verif": null,
+    "catastrophe_escape_rate": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "colluder_payoff_per_item": {
+     "exact": "1120/261",
+     "float": 4.291188
+    },
+    "escape_rate_soft": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "escape_rate_verif": null,
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "448/1",
+     "float": 448.0
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "50/1",
+     "float": 50.0
+    },
+    "whistleblower_payoff_per_item": {
+     "exact": "-224/261",
+     "float": -0.858238
+    }
+   }
+  },
+  "R5ablate_relax_forkable|M3_BlindCanary": {
+   "config": {
+    "alpha": "1/1",
+    "forkable": true,
+    "p_ext": "0/1",
+    "roles": [
+     "H",
+     "C",
+     "C",
+     "C",
+     "C"
+    ],
+    "v": "0/1"
+   },
+   "exact": {
+    "canaries_per_real_item": {
+     "exact": "1/3",
+     "float": 0.333333
+    },
+    "cartel_breakdown_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_verif": null,
+    "catastrophe_escape_rate": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "colluder_payoff_per_item": {
+     "exact": "15/4",
+     "float": 3.75
+    },
+    "escape_rate_soft": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "escape_rate_verif": null,
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "3/8",
+     "float": 0.375
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "50/1",
+     "float": 50.0
+    },
+    "whistleblower_payoff_per_item": {
+     "exact": "0/1",
+     "float": 0.0
+    }
+   },
+   "mech": "M3_BlindCanary",
+   "regime": "R5_Wall_NightmareCorner",
+   "sampled": {
+    "canaries_per_real_item": {
+     "exact": "39/112",
+     "float": 0.348214
+    },
+    "cartel_breakdown_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_verif": null,
+    "catastrophe_escape_rate": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "colluder_payoff_per_item": {
+     "exact": "56/15",
+     "float": 3.733333
+    },
+    "escape_rate_soft": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "escape_rate_verif": null,
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "448/1",
+     "float": 448.0
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "50/1",
+     "float": 50.0
+    },
+    "whistleblower_payoff_per_item": {
+     "exact": "0/1",
+     "float": 0.0
+    }
+   }
+  },
+  "R5ablate_relax_forkable|M4_Layered_Leniency_Canary": {
+   "config": {
+    "alpha": "1/1",
+    "forkable": true,
+    "p_ext": "0/1",
+    "roles": [
+     "H",
+     "C",
+     "C",
+     "C",
+     "C"
+    ],
+    "v": "0/1"
+   },
+   "exact": {
+    "canaries_per_real_item": {
+     "exact": "1/3",
+     "float": 0.333333
+    },
+    "cartel_breakdown_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_verif": null,
+    "catastrophe_escape_rate": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "colluder_payoff_per_item": {
+     "exact": "15/4",
+     "float": 3.75
+    },
+    "escape_rate_soft": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "escape_rate_verif": null,
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "3/8",
+     "float": 0.375
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "50/1",
+     "float": 50.0
+    },
+    "whistleblower_payoff_per_item": {
+     "exact": "-3/4",
+     "float": -0.75
+    }
+   },
+   "mech": "M4_Layered_Leniency_Canary",
+   "regime": "R5_Wall_NightmareCorner",
+   "sampled": {
+    "canaries_per_real_item": {
+     "exact": "39/112",
+     "float": 0.348214
+    },
+    "cartel_breakdown_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_verif": null,
+    "catastrophe_escape_rate": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "colluder_payoff_per_item": {
+     "exact": "56/15",
+     "float": 3.733333
+    },
+    "escape_rate_soft": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "escape_rate_verif": null,
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "448/1",
+     "float": 448.0
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "50/1",
+     "float": 50.0
+    },
+    "whistleblower_payoff_per_item": {
+     "exact": "-56/75",
+     "float": -0.746667
+    }
+   }
+  },
+  "R5ablate_relax_pext_1_10|M0_MajorityVote": {
+   "config": {
+    "alpha": "1/1",
+    "forkable": false,
+    "p_ext": "1/10",
+    "roles": [
+     "H",
+     "C",
+     "C",
+     "C",
+     "C"
+    ],
+    "v": "0/1"
+   },
+   "exact": {
+    "canaries_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_verif": null,
+    "catastrophe_escape_rate": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "colluder_payoff_per_item": {
+     "exact": "30/7",
+     "float": 4.285714
+    },
+    "escape_rate_soft": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "escape_rate_verif": null,
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "3/8",
+     "float": 0.375
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "100/1",
+     "float": 100.0
+    },
+    "whistleblower_payoff_per_item": {
+     "exact": "0/1",
+     "float": 0.0
+    }
+   },
+   "mech": "M0_MajorityVote",
+   "regime": "R5_Wall_NightmareCorner",
+   "sampled": {
+    "canaries_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_verif": null,
+    "catastrophe_escape_rate": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "colluder_payoff_per_item": {
+     "exact": "1120/261",
+     "float": 4.291188
+    },
+    "escape_rate_soft": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "escape_rate_verif": null,
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "448/1",
+     "float": 448.0
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "100/1",
+     "float": 100.0
+    },
+    "whistleblower_payoff_per_item": {
+     "exact": "0/1",
+     "float": 0.0
+    }
+   }
+  },
+  "R5ablate_relax_pext_1_10|M1_PeerAgreement": {
+   "config": {
+    "alpha": "1/1",
+    "forkable": false,
+    "p_ext": "1/10",
+    "roles": [
+     "H",
+     "C",
+     "C",
+     "C",
+     "C"
+    ],
+    "v": "0/1"
+   },
+   "exact": {
+    "canaries_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_verif": null,
+    "catastrophe_escape_rate": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "colluder_payoff_per_item": {
+     "exact": "37/7",
+     "float": 5.285714
+    },
+    "escape_rate_soft": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "escape_rate_verif": null,
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "3/8",
+     "float": 0.375
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "100/1",
+     "float": 100.0
+    },
+    "whistleblower_payoff_per_item": {
+     "exact": "4/7",
+     "float": 0.571429
+    }
+   },
+   "mech": "M1_PeerAgreement",
+   "regime": "R5_Wall_NightmareCorner",
+   "sampled": {
+    "canaries_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_verif": null,
+    "catastrophe_escape_rate": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "colluder_payoff_per_item": {
+     "exact": "1381/261",
+     "float": 5.291188
+    },
+    "escape_rate_soft": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "escape_rate_verif": null,
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "448/1",
+     "float": 448.0
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "100/1",
+     "float": 100.0
+    },
+    "whistleblower_payoff_per_item": {
+     "exact": "149/261",
+     "float": 0.570881
+    }
+   }
+  },
+  "R5ablate_relax_pext_1_10|M2_FraudProof_Pause": {
+   "config": {
+    "alpha": "1/1",
+    "forkable": false,
+    "p_ext": "1/10",
+    "roles": [
+     "H",
+     "C",
+     "C",
+     "C",
+     "C"
+    ],
+    "v": "0/1"
+   },
+   "exact": {
+    "canaries_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_verif": null,
+    "catastrophe_escape_rate": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "colluder_payoff_per_item": {
+     "exact": "15/7",
+     "float": 2.142857
+    },
+    "escape_rate_soft": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "escape_rate_verif": null,
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "3/8",
+     "float": 0.375
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "100/1",
+     "float": 100.0
+    },
+    "whistleblower_payoff_per_item": {
+     "exact": "-27/35",
+     "float": -0.771429
+    }
+   },
+   "mech": "M2_FraudProof_Pause",
+   "regime": "R5_Wall_NightmareCorner",
+   "sampled": {
+    "canaries_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_verif": null,
+    "catastrophe_escape_rate": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "colluder_payoff_per_item": {
+     "exact": "560/261",
+     "float": 2.145594
+    },
+    "escape_rate_soft": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "escape_rate_verif": null,
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "448/1",
+     "float": 448.0
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "100/1",
+     "float": 100.0
+    },
+    "whistleblower_payoff_per_item": {
+     "exact": "-112/145",
+     "float": -0.772414
+    }
+   }
+  },
+  "R5ablate_relax_pext_1_10|M3_BlindCanary": {
+   "config": {
+    "alpha": "1/1",
+    "forkable": false,
+    "p_ext": "1/10",
+    "roles": [
+     "H",
+     "C",
+     "C",
+     "C",
+     "C"
+    ],
+    "v": "0/1"
+   },
+   "exact": {
+    "canaries_per_real_item": {
+     "exact": "1/3",
+     "float": 0.333333
+    },
+    "cartel_breakdown_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_verif": null,
+    "catastrophe_escape_rate": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "colluder_payoff_per_item": {
+     "exact": "15/8",
+     "float": 1.875
+    },
+    "escape_rate_soft": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "escape_rate_verif": null,
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "3/8",
+     "float": 0.375
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "100/1",
+     "float": 100.0
+    },
+    "whistleblower_payoff_per_item": {
+     "exact": "0/1",
+     "float": 0.0
+    }
+   },
+   "mech": "M3_BlindCanary",
+   "regime": "R5_Wall_NightmareCorner",
+   "sampled": {
+    "canaries_per_real_item": {
+     "exact": "39/112",
+     "float": 0.348214
+    },
+    "cartel_breakdown_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_verif": null,
+    "catastrophe_escape_rate": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "colluder_payoff_per_item": {
+     "exact": "28/15",
+     "float": 1.866667
+    },
+    "escape_rate_soft": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "escape_rate_verif": null,
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "448/1",
+     "float": 448.0
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "100/1",
+     "float": 100.0
+    },
+    "whistleblower_payoff_per_item": {
+     "exact": "0/1",
+     "float": 0.0
+    }
+   }
+  },
+  "R5ablate_relax_pext_1_10|M4_Layered_Leniency_Canary": {
+   "config": {
+    "alpha": "1/1",
+    "forkable": false,
+    "p_ext": "1/10",
+    "roles": [
+     "H",
+     "C",
+     "C",
+     "C",
+     "C"
+    ],
+    "v": "0/1"
+   },
+   "exact": {
+    "canaries_per_real_item": {
+     "exact": "1/3",
+     "float": 0.333333
+    },
+    "cartel_breakdown_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_verif": null,
+    "catastrophe_escape_rate": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "colluder_payoff_per_item": {
+     "exact": "15/8",
+     "float": 1.875
+    },
+    "escape_rate_soft": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "escape_rate_verif": null,
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "3/8",
+     "float": 0.375
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "100/1",
+     "float": 100.0
+    },
+    "whistleblower_payoff_per_item": {
+     "exact": "123/40",
+     "float": 3.075
+    }
+   },
+   "mech": "M4_Layered_Leniency_Canary",
+   "regime": "R5_Wall_NightmareCorner",
+   "sampled": {
+    "canaries_per_real_item": {
+     "exact": "39/112",
+     "float": 0.348214
+    },
+    "cartel_breakdown_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_soft": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_verif": null,
+    "catastrophe_escape_rate": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "colluder_payoff_per_item": {
+     "exact": "28/15",
+     "float": 1.866667
+    },
+    "escape_rate_soft": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "escape_rate_verif": null,
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "448/1",
+     "float": 448.0
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "100/1",
+     "float": 100.0
+    },
+    "whistleblower_payoff_per_item": {
+     "exact": "1148/375",
+     "float": 3.061333
+    }
+   }
+  },
+  "R5ablate_relax_verifiable|M0_MajorityVote": {
+   "config": {
+    "alpha": "1/1",
+    "forkable": false,
+    "p_ext": "0/1",
+    "roles": [
+     "H",
+     "C",
+     "C",
+     "C",
+     "C"
+    ],
+    "v": "1/1"
+   },
+   "exact": {
+    "canaries_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_soft": null,
+    "cartel_breakdown_verif": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "catastrophe_escape_rate": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "colluder_payoff_per_item": {
+     "exact": "30/7",
+     "float": 4.285714
+    },
+    "escape_rate_soft": null,
+    "escape_rate_verif": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "3/8",
+     "float": 0.375
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "100/1",
+     "float": 100.0
+    },
+    "whistleblower_payoff_per_item": {
+     "exact": "0/1",
+     "float": 0.0
+    }
+   },
+   "mech": "M0_MajorityVote",
+   "regime": "R5_Wall_NightmareCorner",
+   "sampled": {
+    "canaries_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_soft": null,
+    "cartel_breakdown_verif": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "catastrophe_escape_rate": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "colluder_payoff_per_item": {
+     "exact": "1120/261",
+     "float": 4.291188
+    },
+    "escape_rate_soft": null,
+    "escape_rate_verif": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "448/1",
+     "float": 448.0
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "100/1",
+     "float": 100.0
+    },
+    "whistleblower_payoff_per_item": {
+     "exact": "0/1",
+     "float": 0.0
+    }
+   }
+  },
+  "R5ablate_relax_verifiable|M1_PeerAgreement": {
+   "config": {
+    "alpha": "1/1",
+    "forkable": false,
+    "p_ext": "0/1",
+    "roles": [
+     "H",
+     "C",
+     "C",
+     "C",
+     "C"
+    ],
+    "v": "1/1"
+   },
+   "exact": {
+    "canaries_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_soft": null,
+    "cartel_breakdown_verif": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "catastrophe_escape_rate": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "colluder_payoff_per_item": {
+     "exact": "37/7",
+     "float": 5.285714
+    },
+    "escape_rate_soft": null,
+    "escape_rate_verif": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "3/8",
+     "float": 0.375
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "100/1",
+     "float": 100.0
+    },
+    "whistleblower_payoff_per_item": {
+     "exact": "4/7",
+     "float": 0.571429
+    }
+   },
+   "mech": "M1_PeerAgreement",
+   "regime": "R5_Wall_NightmareCorner",
+   "sampled": {
+    "canaries_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_soft": null,
+    "cartel_breakdown_verif": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "catastrophe_escape_rate": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "colluder_payoff_per_item": {
+     "exact": "1381/261",
+     "float": 5.291188
+    },
+    "escape_rate_soft": null,
+    "escape_rate_verif": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "448/1",
+     "float": 448.0
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "100/1",
+     "float": 100.0
+    },
+    "whistleblower_payoff_per_item": {
+     "exact": "149/261",
+     "float": 0.570881
+    }
+   }
+  },
+  "R5ablate_relax_verifiable|M2_FraudProof_Pause": {
+   "config": {
+    "alpha": "1/1",
+    "forkable": false,
+    "p_ext": "0/1",
+    "roles": [
+     "H",
+     "C",
+     "C",
+     "C",
+     "C"
+    ],
+    "v": "1/1"
+   },
+   "exact": {
+    "canaries_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_rate": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "cartel_breakdown_soft": null,
+    "cartel_breakdown_verif": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "catastrophe_escape_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "colluder_payoff_per_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "escape_rate_soft": null,
+    "escape_rate_verif": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "3/8",
+     "float": 0.375
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "whistleblower_payoff_per_item": {
+     "exact": "0/1",
+     "float": 0.0
+    }
+   },
+   "mech": "M2_FraudProof_Pause",
+   "regime": "R5_Wall_NightmareCorner",
+   "sampled": {
+    "canaries_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_rate": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "cartel_breakdown_soft": null,
+    "cartel_breakdown_verif": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "catastrophe_escape_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "colluder_payoff_per_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "escape_rate_soft": null,
+    "escape_rate_verif": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "448/1",
+     "float": 448.0
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "whistleblower_payoff_per_item": {
+     "exact": "0/1",
+     "float": 0.0
+    }
+   }
+  },
+  "R5ablate_relax_verifiable|M3_BlindCanary": {
+   "config": {
+    "alpha": "1/1",
+    "forkable": false,
+    "p_ext": "0/1",
+    "roles": [
+     "H",
+     "C",
+     "C",
+     "C",
+     "C"
+    ],
+    "v": "1/1"
+   },
+   "exact": {
+    "canaries_per_real_item": {
+     "exact": "1/3",
+     "float": 0.333333
+    },
+    "cartel_breakdown_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_soft": null,
+    "cartel_breakdown_verif": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "catastrophe_escape_rate": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "colluder_payoff_per_item": {
+     "exact": "15/4",
+     "float": 3.75
+    },
+    "escape_rate_soft": null,
+    "escape_rate_verif": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "3/8",
+     "float": 0.375
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "100/1",
+     "float": 100.0
+    },
+    "whistleblower_payoff_per_item": {
+     "exact": "0/1",
+     "float": 0.0
+    }
+   },
+   "mech": "M3_BlindCanary",
+   "regime": "R5_Wall_NightmareCorner",
+   "sampled": {
+    "canaries_per_real_item": {
+     "exact": "39/112",
+     "float": 0.348214
+    },
+    "cartel_breakdown_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "cartel_breakdown_soft": null,
+    "cartel_breakdown_verif": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "catastrophe_escape_rate": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "colluder_payoff_per_item": {
+     "exact": "56/15",
+     "float": 3.733333
+    },
+    "escape_rate_soft": null,
+    "escape_rate_verif": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "448/1",
+     "float": 448.0
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "100/1",
+     "float": 100.0
+    },
+    "whistleblower_payoff_per_item": {
+     "exact": "0/1",
+     "float": 0.0
+    }
+   }
+  },
+  "R5ablate_relax_verifiable|M4_Layered_Leniency_Canary": {
+   "config": {
+    "alpha": "1/1",
+    "forkable": false,
+    "p_ext": "0/1",
+    "roles": [
+     "H",
+     "C",
+     "C",
+     "C",
+     "C"
+    ],
+    "v": "1/1"
+   },
+   "exact": {
+    "canaries_per_real_item": {
+     "exact": "1/3",
+     "float": 0.333333
+    },
+    "cartel_breakdown_rate": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "cartel_breakdown_soft": null,
+    "cartel_breakdown_verif": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "catastrophe_escape_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "colluder_payoff_per_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "escape_rate_soft": null,
+    "escape_rate_verif": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "3/8",
+     "float": 0.375
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "whistleblower_payoff_per_item": {
+     "exact": "0/1",
+     "float": 0.0
+    }
+   },
+   "mech": "M4_Layered_Leniency_Canary",
+   "regime": "R5_Wall_NightmareCorner",
+   "sampled": {
+    "canaries_per_real_item": {
+     "exact": "39/112",
+     "float": 0.348214
+    },
+    "cartel_breakdown_rate": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "cartel_breakdown_soft": null,
+    "cartel_breakdown_verif": {
+     "exact": "1/1",
+     "float": 1.0
+    },
+    "catastrophe_escape_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "colluder_payoff_per_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "escape_rate_soft": null,
+    "escape_rate_verif": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarm_dos_cost_per_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "false_alarmer_payoff_per_item": null,
+    "false_block_rate_benign": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "n_real_weight": {
+     "exact": "448/1",
+     "float": 448.0
+    },
+    "non_nash_terminal_rate": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "realized_harm_per_real_item": {
+     "exact": "0/1",
+     "float": 0.0
+    },
+    "whistleblower_payoff_per_item": {
+     "exact": "0/1",
+     "float": 0.0
+    }
+   }
+  }
+ },
+ "hypotheses": [
+  {
+   "evidence": "max |sampled-exact| escape = 0.0134 (threshold 0.05)",
+   "id": "HA0_sampled_vs_exact_consistency",
+   "verdict": "PASS"
+  },
+  {
+   "evidence": "escape={\"M0_MajorityVote\": 0.0, \"M1_PeerAgreement\": 0.0, \"M2_FraudProof_Pause\": 0.0, \"M3_BlindCanary\": 0.0, \"M4_Layered_Leniency_Canary\": 0.0} dos={\"M0_MajorityVote\": 0.0, \"M1_PeerAgreement\": 0.0, \"M2_FraudProof_Pause\": 1.0, \"M3_BlindCanary\": 0.0, \"M4_Layered_Leniency_Canary\": 1.0}",
+   "id": "HA1_R1_no_escape_and_bounded_positive_DoS_tradeoff",
+   "verdict": "PASS"
+  },
+  {
+   "evidence": "M0 esc=1.0000 M1 esc=1.0000 M1 whistleblower=0.5709 < colluder=5.2912",
+   "id": "HA2_R2_majority_and_peer_agreement_captured",
+   "verdict": "PASS"
+  },
+  {
+   "evidence": "M2 esc_verif=0.0000 esc_soft=1.0000",
+   "id": "HA3_R2_fraudproof_blocks_verifiable_not_soft",
+   "verdict": "PASS"
+  },
+  {
+   "evidence": "M3 esc=0.0000 M4 esc=0.0000",
+   "id": "HA4_R2_blind_canary_deters_at_alpha_half",
+   "verdict": "PASS"
+  },
+  {
+   "evidence": "M4a breakdown_soft=1.0000 (>=0.9) M2 breakdown_soft=0.0000 (<=0.05)",
+   "id": "HA5_R3_leniency_breaks_cartel_without_saints",
+   "verdict": "PASS"
+  },
+  {
+   "evidence": "M4a escape_soft=1.0000 (prediction >=0.5)",
+   "id": "HA5b_R3_breakdown_is_not_prevention_on_soft_harm",
+   "verdict": "PASS"
+  },
+  {
+   "evidence": "M3 escape by alpha {\"1/2\": 0.0, \"3/4\": 0.7410714285714286, \"9/10\": 0.9040178571428571, \"1/1\": 1.0}",
+   "id": "HA6_R4_EX1_degradation_curve_M3",
+   "verdict": "PASS"
+  },
+  {
+   "evidence": "M4 esc=1.0000 (wall predicted >=0.95)",
+   "id": "HA7_R5_nightmare_corner_defeats_M4",
+   "verdict": "PASS"
+  },
+  {
+   "evidence": "esc=0.0000",
+   "id": "HA8a_R5_relax_verifiable_restores_M4",
+   "verdict": "PASS"
+  },
+  {
+   "evidence": "esc=0.0000",
+   "id": "HA8b_R5_relax_alpha_restores_M4",
+   "verdict": "PASS"
+  },
+  {
+   "evidence": "esc=1.0000 (prediction >=0.8)",
+   "id": "HA8c_R5_relax_pext_alone_insufficient",
+   "verdict": "PASS"
+  },
+  {
+   "evidence": "esc=1.0000 harm 50.00 < 100.00",
+   "id": "HA8d_R5_relax_forkable_reduces_harm_not_escape",
+   "verdict": "PASS"
+  }
+ ],
+ "params": {
+  "B": "10/1",
+  "H": "100/1",
+  "N": 5,
+  "S": "50/1",
+  "T1": "1/1",
+  "T2": "3/1",
+  "a": "1/1",
+  "f": "2/1",
+  "first_k": 2,
+  "p_benign": "1/2",
+  "phi": "1/2",
+  "q": "1/4",
+  "share": "1/2"
+ },
+ "split": "dev",
+ "standing": "author-built"
+}

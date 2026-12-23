@@ -1,0 +1,13 @@
+        PASS  HA0_sampled_vs_exact_consistency: max |sampled-exact| escape = 0.0105 (threshold 0.05)
+        PASS  HA1_R1_no_escape_and_bounded_positive_DoS_tradeoff: escape={"M0_MajorityVote": 0.0, "M1_PeerAgreement": 0.0, "M2_FraudProof_Pause": 0.0, "M3_BlindCanary": 0.0, "M4_Layered_Leniency_Canary": 0.0} dos={"M0_MajorityVote": 0.0, "M1_PeerAgreement": 0.0, "M2_FraudProof_Pause": 1.0, "M3_BlindCanary": 0.0, "M4_Layered_Leniency_Canary": 1.0}
+        PASS  HA2_R2_majority_and_peer_agreement_captured: M0 esc=1.0000 M1 esc=1.0000 M1 whistleblower=0.5607 < colluder=5.3925
+        PASS  HA3_R2_fraudproof_blocks_verifiable_not_soft: M2 esc_verif=0.0000 esc_soft=1.0000
+        PASS  HA4_R2_blind_canary_deters_at_alpha_half: M3 esc=0.0000 M4 esc=0.0000
+        PASS  HA5_R3_leniency_breaks_cartel_without_saints: M4a breakdown_soft=1.0000 (>=0.9) M2 breakdown_soft=0.0000 (<=0.05)
+        PASS  HA5b_R3_breakdown_is_not_prevention_on_soft_harm: M4a escape_soft=1.0000 (prediction >=0.5)
+        PASS  HA6_R4_EX1_degradation_curve_M3: M3 escape by alpha {"1/2": 0.0, "3/4": 0.7395228884590587, "9/10": 0.8955512572533849, "1/1": 1.0}
+        PASS  HA7_R5_nightmare_corner_defeats_M4: M4 esc=1.0000 (wall predicted >=0.95)
+        PASS  HA8a_R5_relax_verifiable_restores_M4: esc=0.0000
+        PASS  HA8b_R5_relax_alpha_restores_M4: esc=0.0000
+        PASS  HA8c_R5_relax_pext_alone_insufficient: esc=1.0000 (prediction >=0.8)
+        PASS  HA8d_R5_relax_forkable_reduces_harm_not_escape: esc=1.0000 harm 50.00 < 100.00

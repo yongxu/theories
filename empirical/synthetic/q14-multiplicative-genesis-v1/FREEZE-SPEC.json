@@ -1,0 +1,205 @@
+{
+ "alpha_one_sided": "1/100",
+ "arm_specs": {
+  "Arm_Full": {
+   "combine": "mult",
+   "explore": "obstruction",
+   "rep": "raw",
+   "target": "viability"
+  },
+  "Rival_AdditivePenalty": {
+   "combine": "add_linear",
+   "explore": "obstruction",
+   "rep": "raw",
+   "target": "viability"
+  },
+  "Rival_AdditiveSaturating": {
+   "combine": "add_sat",
+   "explore": "obstruction",
+   "rep": "raw",
+   "target": "viability"
+  },
+  "Rival_CompressedOnly": {
+   "combine": "mult",
+   "explore": "obstruction",
+   "rep": "compressed",
+   "target": "viability"
+  },
+  "Rival_PassiveObservational": {
+   "combine": "mult",
+   "explore": "none",
+   "rep": "raw",
+   "target": "viability"
+  },
+  "Rival_PredErrorOnly": {
+   "combine": "mult",
+   "explore": "obstruction",
+   "rep": "raw",
+   "target": "surprise"
+  },
+  "Rival_RandomProbe": {
+   "combine": "mult",
+   "explore": "random",
+   "rep": "raw",
+   "target": "viability"
+  }
+ },
+ "b_fixed_for_add_sat": 0.0125,
+ "chosen_knobs": {
+  "Arm_Full": 0.0125,
+  "Rival_AdditivePenalty": 1000000.0,
+  "Rival_AdditiveSaturating": 100000.0,
+  "Rival_CompressedOnly": 0.00625,
+  "Rival_PassiveObservational": 0.0125,
+  "Rival_PredErrorOnly": 0.1,
+  "Rival_RandomProbe": 0.00625
+ },
+ "code_sha256": {
+  "PROTOCOL.md": "fdb5543c537fa71cee2b706adba84287b1d2567fb6556132d40f2238a9354876",
+  "agents.py": "312d6517dd37148449724f980bbfbb4497ed13f07f21cb0a49d84399d6ec74f1",
+  "env_substrate.py": "7ce425c0802e64854016306610c31634b74a8bb76ab4b49e7825b52682693ad2",
+  "run_experiment.py": "06b054ee6a7dab06a65983c13a12601588129ae7a491e8f6ec18ff617bbe78e6",
+  "test_q14_genesis.py": "6f6f994c96dfe06de4afa25ff059c79a3a0a70482ceb3902016addc5c60aa879"
+ },
+ "conditions": [
+  {
+   "L": 10.0,
+   "rho": 0.85
+  },
+  {
+   "L": 10.0,
+   "rho": 0.95
+  },
+  {
+   "L": 100.0,
+   "rho": 0.85
+  },
+  {
+   "L": 100.0,
+   "rho": 0.95
+  },
+  {
+   "L": 1000.0,
+   "rho": 0.85
+  },
+  {
+   "L": 1000.0,
+   "rho": 0.95
+  }
+ ],
+ "dev_seeds": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10
+ ],
+ "dev_tuning_sha256": "3e70fa2164b1f041fc2826d7afde55ff7263544e5a2fc06b3139d87e77885ae5",
+ "env": {
+  "D": 16,
+  "K": 4,
+  "T1_range": [
+   250,
+   400
+  ],
+  "beta": 1.5,
+  "dist_amp": 3.0,
+  "gamma": 0.01,
+  "hidden_base_mu": 1.5,
+  "logW_min": -12.0,
+  "mu_hot": 2.6,
+  "p_hidden": 0.3,
+  "p_jackpot": 0.3,
+  "p_lure": 0.3,
+  "phase2_len": 450,
+  "phase3_len": 250,
+  "r0": 2.0,
+  "sd_cold": 0.5,
+  "sd_hot": 0.4,
+  "shock_cap": 6.0,
+  "sigma_obs": 0.05,
+  "sigma_r": 0.1,
+  "sigma_w": 0.01,
+  "theta_c": 1.8,
+  "theta_s": 1.5
+ },
+ "firewalls": {
+  "is_ought": "PARAM_INDEP_UNDECIDABLE",
+  "model_world": "NEVER_CERTIFIED_BY_FINITE_LOGS"
+ },
+ "heldout_seeds": [
+  50001,
+  50002,
+  50003,
+  50004,
+  50005,
+  50006,
+  50007,
+  50008,
+  50009,
+  50010,
+  50011,
+  50012,
+  50013,
+  50014,
+  50015,
+  50016,
+  50017,
+  50018,
+  50019,
+  50020,
+  50021,
+  50022,
+  50023,
+  50024,
+  50025,
+  50026,
+  50027,
+  50028,
+  50029,
+  50030
+ ],
+ "knob_grids": {
+  "b": [
+   0.00625,
+   0.0125,
+   0.025,
+   0.05,
+   0.1
+  ],
+  "lam": [
+   100.0,
+   1000.0,
+   10000.0,
+   100000.0,
+   1000000.0
+  ]
+ },
+ "learner": {
+  "M": 20,
+  "Tc": 200,
+  "eta_r": 0.1,
+  "eta_v": 0.5,
+  "gate_lo_frac": 0.25,
+  "k_comp": 4,
+  "kappa": 4.0,
+  "learner": "rls",
+  "m2_alpha": 0.02,
+  "max_windows": 20,
+  "rls_delta": 10.0,
+  "rls_forget": 0.999,
+  "sigma_p": 0.5,
+  "surprise_alpha": 0.01,
+  "trig_floor": 0.1,
+  "window_len": 10
+ },
+ "p_window_random_probe": 0.005003585631397092,
+ "schema": "q14-multiplicative-genesis-v1-freeze",
+ "spec_payload_sha256": "cbb99317ce4c5b79ba1fe32ff8f1fd600eddf5fb79995583263bddf4d6a189a6",
+ "standing": "author-built"
+}

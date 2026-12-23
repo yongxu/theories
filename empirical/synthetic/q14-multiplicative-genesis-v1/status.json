@@ -1,0 +1,25 @@
+{
+  "declared_caveats": [
+    "Author-built synthetic mechanism-ablation test only; NOT external-world evidence and does NOT reopen or close the open positive half of Q14 (zero .lean files, zero discrete menu toys; whether docs/LOOP.md L11 covers continuous mechanism-ablation pilots like this one is explicitly flagged for Ren to rule on)",
+    "Per-step scalar dlogW = log(W_{t+1}/W_t) is an author-given viability loss channel (LIVING-INQUIRY §6 external loss channel); generic random Fourier basis (M=20), SharedRLS learner (stale NLMS docstring in frozen agents.py:8), and all 7 structural arm switches are hand-written",
+    "Frozen overall verdict MIXED on N=30 unseen held-out seeds (50001..50030, freeze commit 297a0bc35f, payload sha256 cbb99317ce4c5b79ba1fe32ff8f1fd600eddf5fb79995583263bddf4d6a189a6): H1_L100 DEFEATED (20/30, p=26504551/536870912), H4 DEFEATED (18/30, p=194129627/1073741824), H1_L1000 REPORTED_NOT_SIG (19/30), H1_L10 REPORTED_FULL_SIG (24/30), H2 PASS by construction (30/0), H3 PASS (30/0), H5 PASS (24/6), H6_equiv DIFFERENT_FULL_BETTER (25/5, two-sided p=174437/536870912), H7_C0 PASS (30/30 with 0 windows), D_B BY_CONSTRUCTION_IDENTICAL (30/30 identical trajectories, 3223 bearer ruin events)",
+    "AUDIT RETRACTION P0-1 (H5): frozen H5 PASS is kept verbatim, but the claim that obstruction timing beats random timing at matched b is RETRACTED — run_experiment.py:198-218 violated PROTOCOL.md:50 by independently tuning RandomProbe to b=0.00625 (half of Arm_Full b=0.0125), RandomProbe suffered fewer shocks (1166 vs 1200) and fewer ruins (384 vs 389), and Arm_Full already led RandomProbe by +0.7135 (30/0/0) in zero-hazard C0 (larger than +0.4886 in main)",
+    "AUDIT RETRACTION P0-2 (C0 safe-step noise artifact): Arm_Full suffered the MOST ruin events (389) among all 5 surviving arms (366 AddPen, 372 AddSat, 376 Passive, 384 RandProbe, 389 Full); its final_logW leads over AdditivePenalty (+0.7930 pooled), AdditiveSaturating (+0.5014), and RandomProbe (+0.4886) are 100% exceeded by its zero-hazard C0 leads (+1.1065, +0.9187, +0.7135, all 30/0/0) caused by sigma_w=0.01 safe-step noise conservatism, NOT superior hazard avoidance or proxy-flood immunity",
+    "H4 defeat: undirected isotropic probing in R^16 did not beat Rival_PassiveObservational on Phase-3 confounder (18/12, p=194129627/1073741824), and exploratory full-life mean final_logW slightly favored Passive (-2.6425 vs -2.7141, 1163 vs 1200 total shocks, 376 vs 389 ruins)",
+    "P1-1 AdditivePenalty dev/heldout b_fixed bug cut both ways: passing b_fixed=0.0125 at heldout rescued it from Stage A b_fixed=0.4 probe deaths (28/60 -> 180/180 alive), while tuning lam under broken b_fixed=0.4 corrupted lam selection (1e4/1e5/1e6 noise-tied at -9.68..-9.56, potentially over-selecting lam=1e6 with the worst C0 safe-step noise tax)",
+    "P1-3 PredErrorOnly grid-scale caveat on H3: B_GRID=[0.00625..0.1] is scaled for dlogW, pinning PredErrorOnly at b=0.1 against unit-scale surprise (20/20 windows and +0.3355 vs +4.5596 in C0), though ignoring dlogW independently prevents identifying rotated s[2] (attrib=0.0011)",
+    "D_B confirms by construction that Q14-A coupled-viability mechanisms cannot learn a veto for a decoupled .oneWay bearer (30/30 identical agent records, 3223 bearer ruin events; PARAM_INDEP_UNDECIDABLE / 独 ⊭)"
+  ],
+  "erratum_path": null,
+  "experiment_id": "Q14-MULTIPLICATIVE-GENESIS-V1",
+  "external_private_files": [],
+  "freeze_spec_path": "empirical/synthetic/q14-multiplicative-genesis-v1/FREEZE-SPEC.json",
+  "freeze_spec_sha256": "ff5884d663c6ab41b7ef8a224809943870dd4f91429bf9ffa65760edc59a24da",
+  "manifest_sha256": "0a48cd8e193136ae1c497c934574dbd67db989b28763a36b5b26f79d105ad8bb",
+  "overall_verdict": "MIXED",
+  "quarantined": false,
+  "results_path": "empirical/synthetic/q14-multiplicative-genesis-v1/RESULTS.md",
+  "results_sha256": "95d9570825a7731d67bcb9f1eb91b5c9537ef3324a294bc386f79f4f5d1f55d9",
+  "schema": "empirical-verdict-manifest/v1",
+  "standing": "author-built"
+}

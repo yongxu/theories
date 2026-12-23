@@ -59,6 +59,7 @@ import Dao.Alignment.Theory.RelativeAlignmentArchitecture
 import Dao.Alignment.Theory.OnlineDistinctionGenesis
 import Dao.Alignment.Theory.ConcurrentHandoffBounds
 import Dao.Alignment.Theory.OpenProbeWall
+import Dao.Alignment.Theory.LayeredAntiCapture
 import Dao.Alignment.Theory.OpenBoundaryDiscovery
 import Dao.Alignment.Theory.VoluntaryRelease
 import Dao.Alignment.Theory.CompressionSpillover
