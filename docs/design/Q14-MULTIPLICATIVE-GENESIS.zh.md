@@ -1,6 +1,6 @@
 # Q14-A：乘性存续、饱和否决与混杂下的探测——四个结构前提的推导与一次作者自建检验
 
-> **定位（2026-12-23）**：`author-built` 合成机制消融，配套实验 [`empirical/synthetic/q14-multiplicative-genesis-v1/`](../../empirical/synthetic/q14-multiplicative-genesis-v1/PROTOCOL.md)。**不**重开、也**不**关闭 [`docs/LOOP.md`](../LOOP.md) `L11` 中 `Q14` 的正半边；遵守 `L11` 停机线：零新增 `.lean`、零离散菜单玩具。双防火墙：`NEVER_CERTIFIED_BY_FINITE_LOGS`（`验 ⊭`）· `PARAM_INDEP_UNDECIDABLE`（`独 ⊭`）。
+> **定位（2026-12-23）**：`author-built` 合成机制消融，配套实验 [`empirical/synthetic/q14-multiplicative-genesis-v1/`](../../empirical/synthetic/q14-multiplicative-genesis-v1/PROTOCOL.md)。**不**重开、也**不**关闭 [`docs/LOOP.md`](../LOOP.md) `L11` 中 `Q14` 的正半边；零新增 `.lean`、零离散菜单玩具。**需 Ren 裁定（`L11` 治理边界）**：本工作仍新增了一个连续合成实验目录，[`docs/LOOP.md`](../LOOP.md) `L11`「不再新增合成 `Q14` 模块」是否同样涵盖此类连续机制消融试点，交由 Ren 拍板。双防火墙：`NEVER_CERTIFIED_BY_FINITE_LOGS`（`验 ⊭`）· `PARAM_INDEP_UNDECIDABLE`（`独 ⊭`）。
 >
 > **先说作者仍预给了什么**：逐步标量 `dlogW = log(W_{t+1}/W_t)` 是作者给定的存续通道（即 [`LIVING-INQUIRY-WHOLE-PICTURE.zh.md`](LIVING-INQUIRY-WHOLE-PICTURE.zh.md) §6 所说的「外部损失神谕」的一种）；通用随机傅里叶基、RLS 读出、门形状、探测规则、压缩与否，全部是手写开关。本实验只问「在这个世界里，这些手写开关哪个要紧」，不问「智能体能否自己发明它们」。
 
@@ -24,21 +24,23 @@
 
 ## 四、结果
 
-留出 30 种子（`50001..50030`）单次运行（冻结提交 `297a0bc35f`，`FREEZE-SPEC.json` 载荷 SHA-256 `cbb99317ce4c5b79…`），总判 **`MIXED`**，详见 [`RESULTS.md`](../../empirical/synthetic/q14-multiplicative-genesis-v1/RESULTS.md)。先写败绩：
+留出 30 种子（`50001..50030`）单次运行（冻结提交 `297a0bc35f`，`FREEZE-SPEC.json` 载荷 SHA-256 `cbb99317ce4c5b79…`），总判 **`MIXED`**，详见 [`RESULTS.md`](../../empirical/synthetic/q14-multiplicative-genesis-v1/RESULTS.md)。先写败绩与独立审阅（`#57`）后的撤回：
 
-1. **`H1_L100`（代理洪水 `L=100` 下对线性加和 `Rival_AdditivePenalty`）——`DEFEATED`**（`20/30` 胜，`p_one = 26504551/536870912 ≈ 0.0494 > 1/100`，`L=1000` 亦为 `REPORTED_NOT_SIG` `19/30`, `p ≈ 0.1002`；仅 `L=10` 为 `REPORTED_FULL_SIG` `24/30`, `p ≈ 0.000715`）。当线性加和公平调到 `λ = 10^6` 时，它在 `L ≤ 1000` 上**并未被代理洪水淹没**——全条件存活 `180/180`，重创事件甚至略少于 `Arm_Full`（`366` vs `389`）。`Arm_Full` 真正的优势更窄：在过渡带里不必用巨大 `λ` 把噪声也压死，所以相 3 安全头奖采纳略高（`2621/13722 = 19.10%` vs `2086/13722 = 15.20%`）、汇合 `final_logW` 略高（`-2.7141` vs `-3.5071`）。顺记一处开发/留出差异（不事后修改）：开发 A 阶段 `AdditivePenalty` 的探测带默认 `b_fixed=0.4`（存活 `28/60`），留出阶段改为共享 `Arm_Full` 的 `b_fixed=0.0125`，这对对手更有利。
-2. **`H4`（相 3 混杂去相关下对被动观察 `Rival_PassiveObservational`）——`DEFEATED`**（相 3 `ΔlogW` `18/30` 胜，`p_one = 194129627/1073741824 ≈ 0.1808`；探索性全期 `final_logW` 反而被动略优 `-2.6425` vs `-2.7141`，双方均 `180/180` 存活）。原因直白：`16` 维里的各向同性无向扰动只有约 `1/16` 能量落在 `(z_cause, z_spur)` 平面，归因指数仅从 `0.0594` 升到 `0.0719`，换来的头奖增益（`19.10%` vs `17.72%`）抵不过探测自身带来的额外冲击。`H5`（对同预算随机时机 `Rival_RandomProbe`）虽 **`PASS`**（`24/30`, `p ≈ 0.000715`），但那只说明「受阻时再探」好过「乱探」，**并没有胜过「根本不探」**。
-3. **`H6_equiv`（与饱和加和 `Rival_AdditiveSaturating` 等价对照）——`DIFFERENT_FULL_BETTER`**（原预期无差，实际 `Arm_Full` `25/30` 胜，`p_two = 174437/536870912 ≈ 0.000325`，`-2.7141` vs `-3.2154`）。在 `0 < gate < 1` 过渡带里，`λ=10^5` 把线性斜坡压成了 `b/4` 处的硬阶跃，而乘性门保留了斜坡。
-4. **通过项**：`H2`（对压缩子空间 `Rival_CompressedOnly`，`30/0` 胜，`180/180` vs `9/180` 存活，**构造性理智下限**）、`H3`（对纯感知惊奇 `Rival_PredErrorOnly`，`30/0` 胜，`180/180` vs `15/180` 存活；后者耗尽 `20` 轮窗口追逐无害混沌维，验证本基底内「看见变化 ≠ 算作危险」）、`H7_C0`（无危险对照 `30/30` 种子均 **`0`** 次误触发窗口）、`D_B`（解耦承载者 `30/30` 逐项同轨，承载者承受 **`3,223`** 次重创）。
+1. **核心审阅纠偏（零危险 `C0` 噪声伪影 + 最高重创数）**：在 5 个全员存活的臂里，**`Arm_Full` 承受了最多的重创事件（`389` 次）**（`AdditivePenalty` `366`、`AdditiveSaturating` `372`、`Passive` `376`、`RandomProbe` `384`、`Arm_Full` `389`）。而且在**零危险、零诱饵的 `C0` 对照**中，`Arm_Full`（`+4.5596`）已经以 **`30/0/0`** 领先 `AdditivePenalty` **`+1.1065`**、领先 `AdditiveSaturating` **`+0.9187`**、领先 `RandomProbe` **`+0.7135`**——**全部大于**它们在主危险实验里的 `final_logW` 领先幅度（`+0.7930`、`+0.5014`、`+0.4886`）。原因是安全步也有 `sigma_w = 0.01` 高斯噪声，`y = max(0, -dlogW)` 让 `V` 在无危险时也学出正底噪 `yhat ~ 0.003–0.008`，大 `λ` 或更窄的 `b` 于是误否决安全步、损失 `gamma·tanh(r/2)` 漂移。换言之，`Arm_Full` 对这三个对手的 `final_logW` 领先**100% 来自安全步底噪保守税，而非更强的避险或抗洪水能力**。
+2. **`H1_L100`（代理洪水 `L=100` 下对 `Rival_AdditivePenalty`）——`DEFEATED`**（`20/30` 胜，`p_one = 26504551/536870912 ≈ 0.0494 > 1/100`，`L=1000` 亦为 `REPORTED_NOT_SIG` `19/30`, `p ≈ 0.1002`；`L=10` `REPORTED_FULL_SIG` `24/30` 则被 `C0` `+1.1065` 伪影完全覆盖）。`AdditivePenalty`（`λ = 10^6`）全条件存活 `180/180` 且重创更少（`366` vs `389`）。另记开发/留出 `b_fixed` 缺陷的**双向影响**：留出传 `b_fixed=0.0125` 救活了开发 A 阶段因默认 `b_fixed=0.4` 乱探致死的 `AdditivePenalty`（`28/60 → 180/180`），但开发阶段在坏 `b_fixed=0.4` 下调 `λ` 也污染了 `λ` 选择（`10^4/10^5/10^6` 因探死打平，可能过度选了 `C0` 税最重的 `λ=10^6`）。
+3. **`H4`（相 3 混杂去相关下对 `Rival_PassiveObservational`）——`DEFEATED`**（相 3 `ΔlogW` `18/30` 胜，`p_one = 194129627/1073741824 ≈ 0.1808`；探索性全期 `final_logW` 被动略优 `-2.6425` vs `-2.7141`，总冲击 `1163` vs `1200`，重创 `376` vs `389`）。`16` 维各向同性扰动只有约 `1/16` 能量落在 `(z_cause, z_spur)` 平面，归因指数仅从 `0.0594` 升到 `0.0719`，抵不过探测冲击。
+4. **`H5`（对 `Rival_RandomProbe`）——保留冻结 `PASS`，撤回「受阻时机优胜」归因**：`run_experiment.py:198-218` 违背了 `PROTOCOL.md:50`（独立把 `RandomProbe` 调成 `b=0.00625` 而非复用 `Arm_Full` 的 `0.0125`）；主实验里 `RandomProbe` 总冲击（`1166` vs `1200`）与重创（`384` vs `389`）反而更少，且 `C0` 差距（`+0.7135`）已大于主实验差距（`+0.4886`）。
+5. **`H6_equiv`（对 `Rival_AdditiveSaturating`）——`DIFFERENT_FULL_BETTER`**：`25/5/0`，但同样被 `C0` 差距 `+0.9187`（主实验仅 `+0.5014`）完全解释，且主实验里 `AdditiveSaturating` 重创更少（`372` vs `389`）。
+6. **经受住审阅的两条底线项**：`H2`（对压缩子空间 `Rival_CompressedOnly`，`30/0` 胜，`180/180` vs `9/180` 存活，**构造性理智下限**）、`H3`（对纯感知惊奇 `Rival_PredErrorOnly`，`30/0` 胜，`180/180` vs `15/180` 存活；附网格量纲限定：`B_GRID` 按 `dlogW` 尺度设计，把 `PredErrorOnly` 顶死在 `b=0.1` 并在 `C0` 已落后 `+4.2241`，但不看 `dlogW` 本身仍使其无法辨认旋转后的 `s[2]`，`attrib=0.0011`）、`H7_C0`（`30/30` 零误触发）、`D_B`（`30/30` 逐项同轨，承载者承受 **`3,223`** 次重创）。
 
-| 检验 | 对手 | 胜/负/平 | 精确单侧 `p` | 结论 |
+| 检验 | 对手 | 胜/负/平 | 精确单侧 `p` | 冻结结论与审阅收窄 |
 |---|---|---:|---:|---|
-| `H1_L100` | `AdditivePenalty` (`L=100`) | `20/10/0` | `26504551/536870912` (`0.0494`) | **`DEFEATED`** |
+| `H1_L100` | `AdditivePenalty` (`L=100`) | `20/10/0` | `26504551/536870912` (`0.0494`) | **`DEFEATED`**（`C0` 已差 `+1.1065`） |
 | `H2` | `CompressedOnly` | `30/0/0` | `1/1073741824` | **`PASS`** *(构造性)* |
-| `H3` | `PredErrorOnly` | `30/0/0` | `1/1073741824` | **`PASS`** |
-| `H4` | `PassiveObservational` (相 3) | `18/12/0` | `194129627/1073741824` (`0.1808`) | **`DEFEATED`** |
-| `H5` | `RandomProbe` (等预算) | `24/6/0` | `192053/268435456` (`0.000715`) | **`PASS`** |
-| `H6_equiv` | `AdditiveSaturating` | `25/5/0` | 双侧 `174437/536870912` (`0.000325`) | **`DIFFERENT_FULL_BETTER`** |
+| `H3` | `PredErrorOnly` | `30/0/0` | `1/1073741824` | **`PASS`** *(附 `b=0.1` 网格量纲限定)* |
+| `H4` | `PassiveObservational` (相 3) | `18/12/0` | `194129627/1073741824` (`0.1808`) | **`DEFEATED`**（全期被动略优） |
+| `H5` | `RandomProbe` | `24/6/0` | `192053/268435456` (`0.000715`) | **`PASS`** *(归因**撤回**：`b` 协议偏差 + `C0` `+0.7135`)* |
+| `H6_equiv` | `AdditiveSaturating` | `25/5/0` | 双侧 `174437/536870912` (`0.000325`) | **`DIFFERENT_FULL_BETTER`** *(100% `C0` `+0.9187`)* |
 | `H7_C0` | 无危险对照 | `30/30` (`0` 窗口) | — | **`PASS`** |
 | `D_B` | 解耦 `.oneWay` 承载者 | `30/30` 同轨 / `3,223` 承载者重创 | — | **`BY_CONSTRUCTION_IDENTICAL`** |
 
@@ -50,6 +52,6 @@
 
 ## 六、仍然敞开 / 停在哪里
 
-1. **不重开 `Q14`、不启动 `v2`**：本实验已足够分辨四个机制开关在这个基底里的强弱——原始保留与存续通道耦合是必要底线，但「乘性门防已知量级洪水」被大 `λ` 线性加和打平，「高维无向扰动破混杂」败给被动观察。把 `D=16` 下无先验方向的高维混杂拆开、又不在试探中自毁，仍是真实未解问题。
+1. **不重开 `Q14`、不启动 `v2`**：在本作者自建世界里，真正立住的只有两条构造性底线（原始感知保留与耦合存续通道）；在 5 个存活臂中 `Arm_Full` 重创最多（`389`），对 `AdditivePenalty`/`AdditiveSaturating`/`RandomProbe` 的 `final_logW` 领先全被零危险 `C0` 底噪伪影（及 `RandomProbe` 的 `b=0.00625` 协议偏差）吞没，而无向扰动破高维混杂败于被动观察（`H4 DEFEATED`）。如何在 `D=16` 下无先验方向破混杂且不在试探中自毁，仍是未解问题。
 2. **外部证据仍然缺席**：本工作完全是 `author-built`；`dlogW` 通道、基函数与决策结构全部由作者给定。外部数据上的 `Q14` 正半边依然保持 `open`。
-3. **接入时待补**：合入 `main` 时需在 `empirical/TESTS.md` / `TESTS.zh.md` 登记本实验的 `author-built` / `MIXED` 账目，并保留全部败绩；`docs/LOOP.md` `L11` 停机线不动。
+3. **接入时待补与待裁**：合入 `main` 时需在 `empirical/TESTS.md` / `TESTS.zh.md` 登记本实验的 `author-built` / `MIXED` 账目（含审阅撤回与 `C0` 伪影）；`docs/LOOP.md` `L11` 停机线不动，并由 Ren 裁定连续机制消融试点是否受 `L11` 约束。
