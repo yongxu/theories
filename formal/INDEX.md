@@ -14,7 +14,7 @@
 - Axiom tiers: `215` strict `#[]`, `0` legacy `.injEq` exempt, `88` Mathlib 3-ax, `12` quarantined strict `#[]`
 - Lifecycle tiers: `89` `spine`, `215` `extension`, `12` `quarantined`, `8` `tooling`
 - Status headers (`STATUS YYYY-MM-DD`): `10` `retracted`, `6` `narrowed`
-- External pins: `10` `nanoda-v1`, `15` `nanoda-v2`, `81` `nanoda-v3`, `19` `bridge-pinned`
+- External pins: `10` `nanoda-v1`, `15` `nanoda-v2`, `85` `nanoda-v3`, `19` `bridge-pinned`
 - Declaration-level contracts (`[[declaration_contracts]]`): `88`
 
 ## Quarantined Evidence (Tier 3)
@@ -214,7 +214,7 @@ that the header does not name one yet.
 | Module | Title | Main theorem | Axiom Tier | Contracts | Lifecycle | Pin Tags |
 |---|---|---|---|---|---|---|
 | [`Dao.Analysis.Decision.ActionValue`](Dao/Analysis/Decision/ActionValue.lean) | Which observations may share a message? | — | Mathlib 3-ax | — | extension | — |
-| [`Dao.Analysis.Decision.BeliefSynthesis`](Dao/Analysis/Decision/BeliefSynthesis.lean) | Partial-Observation Belief Synthesis | `winningBeliefIffSafePolicy` | Mathlib 3-ax | — | spine | `nanoda-v3-stale` |
+| [`Dao.Analysis.Decision.BeliefSynthesis`](Dao/Analysis/Decision/BeliefSynthesis.lean) | Partial-Observation Belief Synthesis | `winningBeliefIffSafePolicy` | Mathlib 3-ax | — | spine | `nanoda-v3` |
 | [`Dao.Analysis.Decision.BelievableWords`](Dao/Analysis/Decision/BelievableWords.lean) | — | — | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Decision.Blackwell`](Dao/Analysis/Decision/Blackwell.lean) | Finite comparison of experiments | — | Mathlib 3-ax | — | spine | `nanoda-v1`, `nanoda-v3` |
 | [`Dao.Analysis.Decision.DelayedQuestion`](Dao/Analysis/Decision/DelayedQuestion.lean) | A summary today, a question tomorrow, and one chance to look again | — | Mathlib 3-ax | — | extension | — |
@@ -339,7 +339,7 @@ that the header does not name one yet.
 
 | Module | Title | Main theorem | Axiom Tier | Contracts | Lifecycle | Pin Tags |
 |---|---|---|---|---|---|---|
-| [`Dao.Alignment.Bridges.Mechanistic`](Dao/Alignment/Bridges/Mechanistic.lean) | Projected reports and a catalogue of mechanistic examples | — | Mathlib 3-ax | — | spine | `nanoda-v3-stale` |
+| [`Dao.Alignment.Bridges.Mechanistic`](Dao/Alignment/Bridges/Mechanistic.lean) | Projected reports and a catalogue of mechanistic examples | — | Mathlib 3-ax | — | spine | `nanoda-v3` |
 
 ### R3 Systemic · Evidence
 
@@ -367,12 +367,12 @@ that the header does not name one yet.
 
 | Module | Title | Main theorem | Axiom Tier | Contracts | Lifecycle | Pin Tags |
 |---|---|---|---|---|---|---|
-| [`Dao.Alignment.Quantitative.CoGovernance`](Dao/Alignment/Quantitative/CoGovernance.lean) | Substrate-Agnostic Co-Governance & Mechanism Design | — | Mathlib 3-ax | 1× `mathlib_classical_only` | spine | `nanoda-v3-stale` |
+| [`Dao.Alignment.Quantitative.CoGovernance`](Dao/Alignment/Quantitative/CoGovernance.lean) | Substrate-Agnostic Co-Governance & Mechanism Design | — | Mathlib 3-ax | 1× `mathlib_classical_only` | spine | `nanoda-v3` |
 | [`Dao.Alignment.Quantitative.ContactHistory`](Dao/Alignment/Quantitative/ContactHistory.lean) | Can identical workers acquire different responses to the same failure? | — | Mathlib 3-ax | — | extension | `narrowed` |
 | [`Dao.Alignment.Quantitative.ContextualProgress`](Dao/Alignment/Quantitative/ContextualProgress.lean) | Can an inquiry guarantee progress without identifying the situation? | — | Mathlib 3-ax | — | extension | — |
 | [`Dao.Alignment.Quantitative.MarketRegimeDynamics`](Dao/Alignment/Quantitative/MarketRegimeDynamics.lean) | Parameterized Market Regime Dynamics | — | Mathlib 3-ax | — | extension | — |
 | [`Dao.Alignment.Quantitative.ProjectedReport`](Dao/Alignment/Quantitative/ProjectedReport.lean) | When can one extra number recover a projected score? | — | Mathlib 3-ax | — | spine | `nanoda-v3` |
-| [`Dao.Alignment.Quantitative.ReflectiveAgency`](Dao/Alignment/Quantitative/ReflectiveAgency.lean) | Finite Graph Isolation, Diagonal Gaps & Bounded Decision Models | — | Mathlib 3-ax | 4× `mathlib_zero_axiom` | spine | `nanoda-v3-stale` |
+| [`Dao.Alignment.Quantitative.ReflectiveAgency`](Dao/Alignment/Quantitative/ReflectiveAgency.lean) | Finite Graph Isolation, Diagonal Gaps & Bounded Decision Models | — | Mathlib 3-ax | 4× `mathlib_zero_axiom` | spine | `nanoda-v3` |
 
 ### R3 Systemic · Quarantined
 
