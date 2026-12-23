@@ -13708,6 +13708,528 @@
       "to": "迄@qì@H1",
       "type": "evolves_to",
       "note": "由到达引申为直到某时。"
+    },
+    {
+      "from": "神@shén@H0",
+      "to": "神@shén@H1",
+      "type": "evolves_to",
+      "note": "由「天神」到「神灵，也指变化莫测」。"
+    },
+    {
+      "from": "鬼@guǐ@H0",
+      "to": "鬼@guǐ@H1",
+      "type": "evolves_to",
+      "note": "由「人死所归」到「鬼魂」。"
+    },
+    {
+      "from": "妖@yāo@H0",
+      "to": "妖@yāo@H1",
+      "type": "evolves_to",
+      "note": "由「地上反常之物」到「怪异、反常之事」。"
+    },
+    {
+      "from": "孽@niè@H0",
+      "to": "孽@niè@H1",
+      "type": "evolves_to",
+      "note": "由「庶子」到「灾祸、罪孽」。"
+    },
+    {
+      "from": "邪@xié@H0",
+      "to": "邪@xié@H1",
+      "type": "evolves_to",
+      "note": "由「地名琅邪」到「不正」。"
+    },
+    {
+      "from": "我@wǒ@H0",
+      "to": "我@wǒ@H1",
+      "type": "evolves_to",
+      "note": "由「兵器之形，借作自称」到「自称，也指执着于己」。"
+    },
+    {
+      "from": "位@wèi@H0",
+      "to": "位@wèi@H1",
+      "type": "evolves_to",
+      "note": "由「朝堂上所立之处」到「位置、职位」。"
+    },
+    {
+      "from": "位@wèi@H1",
+      "to": "位@wèi@H4",
+      "type": "evolves_to",
+      "note": "由「位置、职位」到「相位、数位：一轮之中走到哪里」。"
+    },
+    {
+      "from": "锻@duàn@H0",
+      "to": "锻@duàn@H1",
+      "type": "evolves_to",
+      "note": "由「打铁」到「锤打」。"
+    },
+    {
+      "from": "炼@liàn@H0",
+      "to": "炼@liàn@H1",
+      "type": "evolves_to",
+      "note": "由「熔冶金属」到「冶炼、去杂」。"
+    },
+    {
+      "from": "兮@xī@H0",
+      "to": "兮@xī@H1",
+      "type": "evolves_to",
+      "note": "由「语气停顿」到「歌辞中的语气词」。"
+    },
+    {
+      "from": "忍@rěn@H0",
+      "to": "忍@rěn@H1",
+      "type": "evolves_to",
+      "note": "由「能耐」到「忍耐，也指狠心」。"
+    },
+    {
+      "from": "韧@rèn@H0",
+      "to": "韧@rèn@H1",
+      "type": "evolves_to",
+      "note": "由「柔软而结实」到「坚韧不断」。"
+    },
+    {
+      "from": "情@qíng@H0",
+      "to": "情@qíng@H1",
+      "type": "evolves_to",
+      "note": "由「人心所欲」到「感情，也指实情」。"
+    },
+    {
+      "from": "美@měi@H0",
+      "to": "美@měi@H1",
+      "type": "evolves_to",
+      "note": "由「味甘」到「美好」。"
+    },
+    {
+      "from": "善@shàn@H0",
+      "to": "善@shàn@H1",
+      "type": "evolves_to",
+      "note": "由「吉」到「善、好」。"
+    },
+    {
+      "from": "共@gòng@H0",
+      "to": "共@gòng@H1",
+      "type": "evolves_to",
+      "note": "由「同」到「共有、一同」。"
+    },
+    {
+      "from": "创@chuàng@H0",
+      "to": "创@chuàng@H1",
+      "type": "evolves_to",
+      "note": "由「刀伤」到「始造」。"
+    },
+    {
+      "from": "集@jí@H0",
+      "to": "集@jí@H1",
+      "type": "evolves_to",
+      "note": "由「群鸟栖于木」到「聚集」。"
+    },
+    {
+      "from": "集@jí@H1",
+      "to": "集@jí@H4",
+      "type": "evolves_to",
+      "note": "由「聚集」到「集合」。"
+    },
+    {
+      "from": "几@jǐ@H0",
+      "to": "几@jǐ@H1",
+      "type": "evolves_to",
+      "note": "由「细微、危殆」到「多少，也指几微（读 jī）」。"
+    },
+    {
+      "from": "何@hé@H0",
+      "to": "何@hé@H1",
+      "type": "evolves_to",
+      "note": "由「担负」到「什么、哪里」。"
+    },
+    {
+      "from": "图@tú@H0",
+      "to": "图@tú@H1",
+      "type": "evolves_to",
+      "note": "由「谋划」到「图画，也指谋划」。"
+    },
+    {
+      "from": "图@tú@H1",
+      "to": "图@tú@H4",
+      "type": "evolves_to",
+      "note": "由「图画，也指谋划」到「图：点与点之间的连线」。"
+    },
+    {
+      "from": "像@xiàng@H0",
+      "to": "像@xiàng@H1",
+      "type": "evolves_to",
+      "note": "由「相似」到「相像、摹写之形」。"
+    },
+    {
+      "from": "零@líng@H0",
+      "to": "零@líng@H1",
+      "type": "evolves_to",
+      "note": "由「零落之雨」到「落下」。"
+    },
+    {
+      "from": "零@líng@H1",
+      "to": "零@líng@H4",
+      "type": "evolves_to",
+      "note": "由「落下」到「数字零：添上它看不出变化」。"
+    },
+    {
+      "from": "关@guān@H0",
+      "to": "关@guān@H1",
+      "type": "evolves_to",
+      "note": "由「门闩」到「关口、关闭」。"
+    },
+    {
+      "from": "质@zhì@H0",
+      "to": "质@zhì@H1",
+      "type": "evolves_to",
+      "note": "由「以物作押」到「底子、质朴」。"
+    },
+    {
+      "from": "质@zhì@H1",
+      "to": "质@zhì@H4",
+      "type": "evolves_to",
+      "note": "由「底子、质朴」到「质数、互质」。"
+    },
+    {
+      "from": "序@xù@H0",
+      "to": "序@xù@H1",
+      "type": "evolves_to",
+      "note": "由「堂上东西墙」到「次第」。"
+    },
+    {
+      "from": "序@xù@H1",
+      "to": "序@xù@H4",
+      "type": "evolves_to",
+      "note": "由「次第」到「序关系」。"
+    },
+    {
+      "from": "思@sī@H0",
+      "to": "思@sī@H1",
+      "type": "evolves_to",
+      "note": "由「心之所容」到「思考、思念」。"
+    },
+    {
+      "from": "绪@xù@H0",
+      "to": "绪@xù@H1",
+      "type": "evolves_to",
+      "note": "由「丝头」到「开端，也指未尽之事」。"
+    },
+    {
+      "from": "似@sì@H0",
+      "to": "似@sì@H1",
+      "type": "evolves_to",
+      "note": "由「相像」到「相似」。"
+    },
+    {
+      "from": "索@suǒ@H0",
+      "to": "索@suǒ@H1",
+      "type": "evolves_to",
+      "note": "由「绳索」到「寻求」。"
+    },
+    {
+      "from": "白@bái@H0",
+      "to": "白@bái@H1",
+      "type": "evolves_to",
+      "note": "由「白色」到「白，也指明白、告知」。"
+    },
+    {
+      "from": "光@guāng@H0",
+      "to": "光@guāng@H1",
+      "type": "evolves_to",
+      "note": "由「光明」到「光亮」。"
+    },
+    {
+      "from": "光@guāng@H1",
+      "to": "光@guāng@H4",
+      "type": "evolves_to",
+      "note": "由「光亮」到「光锥：能影响到此处的一切在先之事」。"
+    },
+    {
+      "from": "鼎@dǐng@H0",
+      "to": "鼎@dǐng@H1",
+      "type": "evolves_to",
+      "note": "由「三足烹器」到「鼎，也指政权」。"
+    },
+    {
+      "from": "泰@tài@H0",
+      "to": "泰@tài@H1",
+      "type": "evolves_to",
+      "note": "由「滑」到「通泰、安舒」。"
+    },
+    {
+      "from": "丰@fēng@H0",
+      "to": "丰@fēng@H1",
+      "type": "evolves_to",
+      "note": "由「豆中丰满」到「丰盛、丰足」。"
+    },
+    {
+      "from": "王@wáng@H0",
+      "to": "王@wáng@H1",
+      "type": "evolves_to",
+      "note": "由「天下归往之人」到「君王」。"
+    },
+    {
+      "from": "霸@bà@H0",
+      "to": "霸@bà@H1",
+      "type": "evolves_to",
+      "note": "由「新月之光」到「诸侯之长」。"
+    },
+    {
+      "from": "武@wǔ@H0",
+      "to": "武@wǔ@H1",
+      "type": "evolves_to",
+      "note": "由「止戈」到「勇武、用兵」。"
+    },
+    {
+      "from": "士@shì@H0",
+      "to": "士@shì@H1",
+      "type": "evolves_to",
+      "note": "由「任事」到「士人、武士」。"
+    },
+    {
+      "from": "官@guān@H0",
+      "to": "官@guān@H1",
+      "type": "evolves_to",
+      "note": "由「事君之吏」到「官职、官府」。"
+    },
+    {
+      "from": "吏@lì@H0",
+      "to": "吏@lì@H1",
+      "type": "evolves_to",
+      "note": "由「治人者」到「官吏」。"
+    },
+    {
+      "from": "史@shǐ@H0",
+      "to": "史@shǐ@H1",
+      "type": "evolves_to",
+      "note": "由「记事的人」到「史官、史书」。"
+    },
+    {
+      "from": "沿@yán@H0",
+      "to": "沿@yán@H1",
+      "type": "evolves_to",
+      "note": "由「顺水而下」到「顺着、因循」。"
+    },
+    {
+      "from": "延@yán@H0",
+      "to": "延@yán@H1",
+      "type": "evolves_to",
+      "note": "由「长行」到「延长、延缓」。"
+    },
+    {
+      "from": "央@yāng@H0",
+      "to": "央@yāng@H1",
+      "type": "evolves_to",
+      "note": "由「中央」到「中间，也指尽」。"
+    },
+    {
+      "from": "育@yù@H0",
+      "to": "育@yù@H1",
+      "type": "evolves_to",
+      "note": "由「养子使善」到「生育、养育」。"
+    },
+    {
+      "from": "教@jiào@H0",
+      "to": "教@jiào@H1",
+      "type": "evolves_to",
+      "note": "由「上施下效」到「教诲、教授」。"
+    },
+    {
+      "from": "导@dǎo@H0",
+      "to": "导@dǎo@H1",
+      "type": "evolves_to",
+      "note": "由「引导」到「引导、疏导」。"
+    },
+    {
+      "from": "导@dǎo@H1",
+      "to": "导@dǎo@H4",
+      "type": "evolves_to",
+      "note": "由「引导、疏导」到「导数、求导」。"
+    },
+    {
+      "from": "力@lì@H0",
+      "to": "力@lì@H1",
+      "type": "evolves_to",
+      "note": "由「筋力」到「力气、尽力」。"
+    },
+    {
+      "from": "丽@lì@H0",
+      "to": "丽@lì@H1",
+      "type": "evolves_to",
+      "note": "由「结伴而行」到「附着，也指华美」。"
+    },
+    {
+      "from": "战@zhàn@H0",
+      "to": "战@zhàn@H1",
+      "type": "evolves_to",
+      "note": "由「相斗」到「作战，也指惧抖」。"
+    },
+    {
+      "from": "沾@zhān@H0",
+      "to": "沾@zhān@H1",
+      "type": "evolves_to",
+      "note": "由「水名」到「沾湿、沾染」。"
+    },
+    {
+      "from": "毡@zhān@H0",
+      "to": "毡@zhān@H1",
+      "type": "evolves_to",
+      "note": "由「擀压兽毛而成」到「毡子」。"
+    },
+    {
+      "from": "适@shì@H0",
+      "to": "适@shì@H1",
+      "type": "evolves_to",
+      "note": "由「往」到「前往，也指合宜」。"
+    },
+    {
+      "from": "健@jiàn@H0",
+      "to": "健@jiàn@H1",
+      "type": "evolves_to",
+      "note": "由「强有力」到「刚健」。"
+    },
+    {
+      "from": "康@kāng@H0",
+      "to": "康@kāng@H1",
+      "type": "evolves_to",
+      "note": "由「谷皮，今作糠」到「安乐」。"
+    },
+    {
+      "from": "寿@shòu@H0",
+      "to": "寿@shòu@H1",
+      "type": "evolves_to",
+      "note": "由「年久」到「长寿、年寿」。"
+    },
+    {
+      "from": "优@yōu@H0",
+      "to": "优@yōu@H1",
+      "type": "evolves_to",
+      "note": "由「充足」到「有余、充裕」。"
+    },
+    {
+      "from": "优@yōu@H1",
+      "to": "优@yōu@H4",
+      "type": "evolves_to",
+      "note": "由「有余、充裕」到「最优：满足约束者之中没有更好的」。"
+    },
+    {
+      "from": "雅@yǎ@H0",
+      "to": "雅@yǎ@H1",
+      "type": "evolves_to",
+      "note": "由「乌鸦一类」到「正，也指高尚」。"
+    },
+    {
+      "from": "完@wán@H0",
+      "to": "完@wán@H1",
+      "type": "evolves_to",
+      "note": "由「完整」到「完好、完成」。"
+    },
+    {
+      "from": "备@bèi@H0",
+      "to": "备@bèi@H1",
+      "type": "evolves_to",
+      "note": "由「谨慎」到「齐备、预备」。"
+    },
+    {
+      "from": "儿@ér@H0",
+      "to": "儿@ér@H1",
+      "type": "evolves_to",
+      "note": "由「孺子」到「小儿」。"
+    },
+    {
+      "from": "了@liǎo@H0",
+      "to": "了@liǎo@H2",
+      "type": "evolves_to",
+      "note": "由「字形从子而无臂」到「了结、明了，后虚化为助词」。"
+    },
+    {
+      "from": "灵@líng@H0",
+      "to": "灵@líng@H1",
+      "type": "evolves_to",
+      "note": "由「以玉事神的巫」到「神灵、灵验」。"
+    },
+    {
+      "from": "魂@hún@H0",
+      "to": "魂@hún@H1",
+      "type": "evolves_to",
+      "note": "由「阳气」到「魂魄」。"
+    },
+    {
+      "from": "穿@chuān@H0",
+      "to": "穿@chuān@H1",
+      "type": "evolves_to",
+      "note": "由「通透」到「凿穿」。"
+    },
+    {
+      "from": "就@jiù@H0",
+      "to": "就@jiù@H1",
+      "type": "evolves_to",
+      "note": "由「高」到「靠近、成就」。"
+    },
+    {
+      "from": "能@néng@H0",
+      "to": "能@néng@H1",
+      "type": "evolves_to",
+      "note": "由「熊类」到「能够、才能」。"
+    },
+    {
+      "from": "馈@kuì@H0",
+      "to": "馈@kuì@H1",
+      "type": "evolves_to",
+      "note": "由「送食物」到「馈赠」。"
+    },
+    {
+      "from": "馈@kuì@H1",
+      "to": "馈@kuì@H4",
+      "type": "evolves_to",
+      "note": "由「馈赠」到「反馈：输出又回到输入」。"
+    },
+    {
+      "from": "意@yì@H0",
+      "to": "意@yì@H1",
+      "type": "evolves_to",
+      "note": "由「心志」到「心意、猜度」。"
+    },
+    {
+      "from": "见@jiàn@H0",
+      "to": "见@jiàn@H1",
+      "type": "evolves_to",
+      "note": "由「看见」到「看见、见解」。"
+    },
+    {
+      "from": "题@tí@H0",
+      "to": "题@tí@H1",
+      "type": "evolves_to",
+      "note": "由「额头」到「额，也指题写、品评」。"
+    },
+    {
+      "from": "老@lǎo@H0",
+      "to": "老@lǎo@H1",
+      "type": "evolves_to",
+      "note": "由「年老」到「年老、衰老」。"
+    },
+    {
+      "from": "持@chí@H0",
+      "to": "持@chí@H1",
+      "type": "evolves_to",
+      "note": "由「握住」到「握持、保持」。"
+    },
+    {
+      "from": "贫@pín@H0",
+      "to": "贫@pín@H1",
+      "type": "evolves_to",
+      "note": "由「财少」到「贫乏」。"
+    },
+    {
+      "from": "穷@qióng@H0",
+      "to": "穷@qióng@H1",
+      "type": "evolves_to",
+      "note": "由「尽头」到「穷尽、困窘」。"
+    },
+    {
+      "from": "碍@ài@H0",
+      "to": "碍@ài@H1",
+      "type": "evolves_to",
+      "note": "由「止住」到「阻碍」。"
     }
   ]
 }

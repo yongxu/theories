@@ -4842,6 +4842,578 @@
           "source_hint": "upstream tracing"
         }
       ]
+    },
+    {
+      "char": "认",
+      "family": "02_observation_fiber",
+      "readings": [
+        "rèn"
+      ],
+      "etymology_h0": "繁体作認，从言忍声。",
+      "unifying_core": "知道这就是那一个。",
+      "atlas_position": "两处读数相同就分不开，这有定理。认得出是哪一个还要另有根据，没有收。",
+      "senses": [
+        {
+          "id": "认@rèn@H2",
+          "reading": "rèn",
+          "era": "H2",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "辨识、承认。",
+          "source_hint": "后起字，《说文》不收"
+        }
+      ],
+      "h0_exempt": true
+    },
+    {
+      "char": "共",
+      "family": "02_observation_fiber",
+      "readings": [
+        "gòng"
+      ],
+      "etymology_h0": "象两手同奉一物。",
+      "unifying_core": "两边都有份。",
+      "atlas_position": "两边各凭自己就能判出的事。",
+      "senses": [
+        {
+          "id": "共@gòng@H0",
+          "reading": "gòng",
+          "era": "H0",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "同。",
+          "source_hint": "《说文》：「共，同也。」"
+        },
+        {
+          "id": "共@gòng@H1",
+          "reading": "gòng",
+          "era": "H1",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "共有、一同。",
+          "source_hint": "《论语》「与朋友共」"
+        }
+      ]
+    },
+    {
+      "char": "创",
+      "family": "02_observation_fiber",
+      "readings": [
+        "chuàng"
+      ],
+      "etymology_h0": "从刀仓声，本义是伤，借作始造。",
+      "unifying_core": "此前没有，从此有了。",
+      "atlas_position": "新造一个记号，不能由相互学习得来。",
+      "senses": [
+        {
+          "id": "创@chuàng@H0",
+          "reading": "chuàng",
+          "era": "H0",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "刀伤。",
+          "source_hint": "《说文》：「刅，伤也。」创为其或体"
+        },
+        {
+          "id": "创@chuàng@H1",
+          "reading": "chuàng",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "始造。",
+          "source_hint": "《孟子》「君子创业垂统」"
+        }
+      ]
+    },
+    {
+      "char": "几",
+      "family": "02_observation_fiber",
+      "readings": [
+        "jǐ"
+      ],
+      "etymology_h0": "繁体作幾，从𢆶从戍。",
+      "unifying_core": "问有多少，又指刚露头。",
+      "atlas_position": "「多少」要看用什么数，见「数量」。几微一义见「微」。",
+      "senses": [
+        {
+          "id": "几@jǐ@H0",
+          "reading": "jǐ",
+          "era": "H0",
+          "slot": "quantifier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "细微、危殆。",
+          "source_hint": "《说文》：「幾，微也，殆也。」"
+        },
+        {
+          "id": "几@jǐ@H1",
+          "reading": "jǐ",
+          "era": "H1",
+          "slot": "quantifier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "多少，也指几微（读 jī）。",
+          "source_hint": "《孟子》「子来几日矣」"
+        }
+      ]
+    },
+    {
+      "char": "何",
+      "family": "02_observation_fiber",
+      "readings": [
+        "hé"
+      ],
+      "etymology_h0": "从人可声，本义是担负，借作疑问。",
+      "unifying_core": "问是哪一个。",
+      "atlas_position": "问的动作见「问」，不重复给对应。",
+      "senses": [
+        {
+          "id": "何@hé@H0",
+          "reading": "hé",
+          "era": "H0",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "担负。",
+          "source_hint": "《说文》：「何，儋也。」"
+        },
+        {
+          "id": "何@hé@H1",
+          "reading": "hé",
+          "era": "H1",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "什么、哪里。",
+          "source_hint": "《论语》「何谓也」"
+        }
+      ]
+    },
+    {
+      "char": "图",
+      "family": "02_observation_fiber",
+      "readings": [
+        "tú"
+      ],
+      "etymology_h0": "从囗从啚。",
+      "unifying_core": "把关系画下来。",
+      "atlas_position": "对应只落在图论的「图」。",
+      "senses": [
+        {
+          "id": "图@tú@H0",
+          "reading": "tú",
+          "era": "H0",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "谋划。",
+          "source_hint": "《说文》：「图，画计难也。」"
+        },
+        {
+          "id": "图@tú@H1",
+          "reading": "tú",
+          "era": "H1",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "图画，也指谋划。",
+          "source_hint": "《易·系辞》「河出图」"
+        },
+        {
+          "id": "图@tú@H4",
+          "reading": "tú",
+          "era": "H4",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "图：点与点之间的连线。",
+          "source_hint": "graph"
+        }
+      ]
+    },
+    {
+      "char": "像",
+      "family": "02_observation_fiber",
+      "readings": [
+        "xiàng"
+      ],
+      "etymology_h0": "从人象声。",
+      "unifying_core": "看着是那个样子。",
+      "atlas_position": "函数的像已归「象」，看着相近见「似」。",
+      "senses": [
+        {
+          "id": "像@xiàng@H0",
+          "reading": "xiàng",
+          "era": "H0",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "相似。",
+          "source_hint": "《说文》：「像，象也。」"
+        },
+        {
+          "id": "像@xiàng@H1",
+          "reading": "xiàng",
+          "era": "H1",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "相像、摹写之形。",
+          "source_hint": "《易·系辞》「象也者，像也」"
+        }
+      ]
+    },
+    {
+      "char": "思",
+      "family": "02_observation_fiber",
+      "readings": [
+        "sī"
+      ],
+      "etymology_h0": "从囟从心。",
+      "unifying_core": "心里来回走。",
+      "atlas_position": "先在心里试的一面见「思考」。",
+      "senses": [
+        {
+          "id": "思@sī@H0",
+          "reading": "sī",
+          "era": "H0",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "心之所容。",
+          "source_hint": "《说文》：「思，容也。」"
+        },
+        {
+          "id": "思@sī@H1",
+          "reading": "sī",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "思考、思念。",
+          "source_hint": "《论语》「学而不思则罔」"
+        }
+      ]
+    },
+    {
+      "char": "似",
+      "family": "02_observation_fiber",
+      "readings": [
+        "sì"
+      ],
+      "etymology_h0": "从人以声。",
+      "unifying_core": "换着看也分不出。",
+      "atlas_position": "定理说的是分不开，比「像」严。",
+      "senses": [
+        {
+          "id": "似@sì@H0",
+          "reading": "sì",
+          "era": "H0",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "相像。",
+          "source_hint": "《说文》作佀：「佀，象也。」"
+        },
+        {
+          "id": "似@sì@H1",
+          "reading": "sì",
+          "era": "H1",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "相似。",
+          "source_hint": "《老子》「渊兮似万物之宗」"
+        }
+      ]
+    },
+    {
+      "char": "索",
+      "family": "02_observation_fiber",
+      "readings": [
+        "suǒ"
+      ],
+      "etymology_h0": "象绳索之形。",
+      "unifying_core": "顺着往下找。",
+      "atlas_position": "不行就换下一个。",
+      "senses": [
+        {
+          "id": "索@suǒ@H0",
+          "reading": "suǒ",
+          "era": "H0",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "绳索。",
+          "source_hint": "《说文》：「索，艸有茎叶，可作绳索。」"
+        },
+        {
+          "id": "索@suǒ@H1",
+          "reading": "suǒ",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "寻求。",
+          "source_hint": "《易·系辞》「探赜索隐」"
+        }
+      ]
+    },
+    {
+      "char": "白",
+      "family": "02_observation_fiber",
+      "readings": [
+        "bái"
+      ],
+      "etymology_h0": "字源说法不一。",
+      "unifying_core": "没有染上颜色。",
+      "atlas_position": "颜色没有模型。明白一义见「明」。",
+      "senses": [
+        {
+          "id": "白@bái@H0",
+          "reading": "bái",
+          "era": "H0",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "白色。",
+          "source_hint": "《说文》：「白，西方色也。」"
+        },
+        {
+          "id": "白@bái@H1",
+          "reading": "bái",
+          "era": "H1",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "白，也指明白、告知。",
+          "source_hint": "《老子》「知其白，守其黑」"
+        }
+      ]
+    },
+    {
+      "char": "亮",
+      "family": "02_observation_fiber",
+      "readings": [
+        "liàng"
+      ],
+      "etymology_h0": "后起字，今本《说文》没有。",
+      "unifying_core": "看得清楚。",
+      "atlas_position": "见「明」，不重复给对应。",
+      "senses": [
+        {
+          "id": "亮@liàng@H2",
+          "reading": "liàng",
+          "era": "H2",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "明亮、明朗。",
+          "source_hint": "通行义"
+        }
+      ],
+      "h0_exempt": true
+    },
+    {
+      "char": "光",
+      "family": "02_observation_fiber",
+      "readings": [
+        "guāng"
+      ],
+      "etymology_h0": "从火在人上。",
+      "unifying_core": "照到哪里，哪里就看得见。",
+      "atlas_position": "只借「光锥」一词。",
+      "senses": [
+        {
+          "id": "光@guāng@H0",
+          "reading": "guāng",
+          "era": "H0",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "光明。",
+          "source_hint": "《说文》：「光，明也。」"
+        },
+        {
+          "id": "光@guāng@H1",
+          "reading": "guāng",
+          "era": "H1",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "光亮。",
+          "source_hint": "《老子》「和其光，同其尘」"
+        },
+        {
+          "id": "光@guāng@H4",
+          "reading": "guāng",
+          "era": "H4",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "光锥：能影响到此处的一切在先之事。",
+          "source_hint": "light cone"
+        }
+      ]
+    },
+    {
+      "char": "史",
+      "family": "02_observation_fiber",
+      "readings": [
+        "shǐ"
+      ],
+      "etymology_h0": "从又持中。",
+      "unifying_core": "把经过记下来。",
+      "atlas_position": "丢掉看过的，有时就再也保不住安全。",
+      "senses": [
+        {
+          "id": "史@shǐ@H0",
+          "reading": "shǐ",
+          "era": "H0",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "记事的人。",
+          "source_hint": "《说文》：「史，记事者也。」"
+        },
+        {
+          "id": "史@shǐ@H1",
+          "reading": "shǐ",
+          "era": "H1",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "史官、史书。",
+          "source_hint": "《论语》「文胜质则史」"
+        }
+      ]
+    },
+    {
+      "char": "见",
+      "family": "02_observation_fiber",
+      "readings": [
+        "jiàn"
+      ],
+      "etymology_h0": "从目从人。",
+      "unifying_core": "看到了。",
+      "atlas_position": "由所见能判什么见「观」「察」，不重复给对应。",
+      "senses": [
+        {
+          "id": "见@jiàn@H0",
+          "reading": "jiàn",
+          "era": "H0",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "看见。",
+          "source_hint": "《说文》：「見，视也。」"
+        },
+        {
+          "id": "见@jiàn@H1",
+          "reading": "jiàn",
+          "era": "H1",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "看见、见解。",
+          "source_hint": "《论语》「见贤思齐」"
+        }
+      ]
     }
   ]
 }

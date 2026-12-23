@@ -6844,6 +6844,882 @@
       "to": "全@quán@H1",
       "type": "near_synonym_diff",
       "note": "「全」说一样不缺，「遍」说一轮里样样都轮到。"
+    },
+    {
+      "from": "神@shén@H1",
+      "to": "鬼@guǐ@H1",
+      "type": "near_synonym_diff",
+      "note": "一说天，一说人死之后。"
+    },
+    {
+      "from": "鬼@guǐ@H1",
+      "to": "妖@yāo@H1",
+      "type": "near_synonym_diff",
+      "note": "鬼说来处，妖说反常。"
+    },
+    {
+      "from": "妖@yāo@H1",
+      "to": "孽@niè@H1",
+      "type": "near_synonym_diff",
+      "note": "妖是反常之象，孽是祸根。"
+    },
+    {
+      "from": "孽@niè@H1",
+      "to": "邪@xié@H1",
+      "type": "near_synonym_diff",
+      "note": "孽说后果，邪说不合所认的正。"
+    },
+    {
+      "from": "邪@xié@H1",
+      "to": "正@zhèng@H1",
+      "type": "dual_of",
+      "note": "先定下正，才说得出邪。"
+    },
+    {
+      "from": "神@shén@H1",
+      "to": "灵@líng@H1",
+      "type": "near_synonym_diff",
+      "note": "神说那个东西，灵说应验得快。"
+    },
+    {
+      "from": "灵@líng@H1",
+      "to": "呆@dāi@H3",
+      "type": "dual_of",
+      "note": "随处境而变，与不会变。"
+    },
+    {
+      "from": "灵@líng@H1",
+      "to": "魂@hún@H1",
+      "type": "near_synonym_diff",
+      "note": "灵说应验，魂说离身而在的一份。"
+    },
+    {
+      "from": "魂@hún@H1",
+      "to": "鬼@guǐ@H1",
+      "type": "near_synonym_diff",
+      "note": "魂是人的一部分，鬼是死后的全人。"
+    },
+    {
+      "from": "我@wǒ@H1",
+      "to": "彼@bǐ@H1",
+      "type": "dual_of",
+      "note": "说话的这方与那方。"
+    },
+    {
+      "from": "我@wǒ@H1",
+      "to": "人@rén@H1",
+      "type": "near_synonym_diff",
+      "note": "我是说话的一个，人是泛指。"
+    },
+    {
+      "from": "位@wèi@H1",
+      "to": "标@biāo@H1",
+      "type": "near_synonym_diff",
+      "note": "位是所在，标是指给人看的记号。"
+    },
+    {
+      "from": "位@wèi@H1",
+      "to": "序@xù@H1",
+      "type": "causal_chain",
+      "note": "有了先后，才谈得上第几位。"
+    },
+    {
+      "from": "锻@duàn@H1",
+      "to": "炼@liàn@H1",
+      "type": "near_synonym_diff",
+      "note": "锻靠打，炼靠火。"
+    },
+    {
+      "from": "炼@liàn@H1",
+      "to": "练@liàn@H1#1",
+      "type": "near_synonym_diff",
+      "note": "炼用火去杂，练用水漂丝，后来都指反复操习。"
+    },
+    {
+      "from": "锻@duàn@H1",
+      "to": "造@zào@H1",
+      "type": "near_synonym_diff",
+      "note": "锻是造的一种做法。"
+    },
+    {
+      "from": "兮@xī@H1",
+      "to": "之@zhī@H1#1",
+      "type": "near_synonym_diff",
+      "note": "都见于歌辞，兮只管停顿，之有指代与领属。"
+    },
+    {
+      "from": "兮@xī@H1",
+      "to": "了@liǎo@H2",
+      "type": "near_synonym_diff",
+      "note": "都是语气，兮在句中舒开，了在句末收住。"
+    },
+    {
+      "from": "认@rèn@H2",
+      "to": "辨@biàn@H1",
+      "type": "near_synonym_diff",
+      "note": "辨是分得开，认是说得出是哪一个。"
+    },
+    {
+      "from": "认@rèn@H2",
+      "to": "忍@rěn@H1",
+      "type": "near_synonym_diff",
+      "note": "只是同音与同声旁（認从忍），意思不相干。"
+    },
+    {
+      "from": "忍@rěn@H1",
+      "to": "韧@rèn@H1",
+      "type": "near_synonym_diff",
+      "note": "同从刃得声。忍是受着不发，韧是受了还在。"
+    },
+    {
+      "from": "韧@rèn@H1",
+      "to": "柔@róu@H1",
+      "type": "near_synonym_diff",
+      "note": "柔是顺着弯，韧是弯了不断。"
+    },
+    {
+      "from": "情@qíng@H1",
+      "to": "性@xìng@H1",
+      "type": "near_synonym_diff",
+      "note": "性说生来如此，情说遇事而动。"
+    },
+    {
+      "from": "情@qíng@H1",
+      "to": "意@yì@H1",
+      "type": "near_synonym_diff",
+      "note": "情是动了，意是想要怎样。"
+    },
+    {
+      "from": "意@yì@H1",
+      "to": "思@sī@H1",
+      "type": "near_synonym_diff",
+      "note": "意是所想，思是想的过程。"
+    },
+    {
+      "from": "美@měi@H1",
+      "to": "善@shàn@H1",
+      "type": "near_synonym_diff",
+      "note": "美说看着好，善说做得好。《论语》称《武》「尽美矣，未尽善也」。"
+    },
+    {
+      "from": "美@měi@H1",
+      "to": "丽@lì@H1",
+      "type": "near_synonym_diff",
+      "note": "丽兼有附着、成对之义。"
+    },
+    {
+      "from": "善@shàn@H1",
+      "to": "好@hǎo@H1",
+      "type": "near_synonym_diff",
+      "note": "善多说行事，好泛说合宜。"
+    },
+    {
+      "from": "丽@lì@H1",
+      "to": "雅@yǎ@H1",
+      "type": "near_synonym_diff",
+      "note": "丽在外观，雅在合乎所认的正。"
+    },
+    {
+      "from": "雅@yǎ@H1",
+      "to": "优@yōu@H1",
+      "type": "near_synonym_diff",
+      "note": "雅是评价，优要先说清比什么。"
+    },
+    {
+      "from": "共@gòng@H1",
+      "to": "同@tóng@H1",
+      "type": "near_synonym_diff",
+      "note": "共是两边都有份，同是两边没有分别。"
+    },
+    {
+      "from": "共@gòng@H1",
+      "to": "公@gōng@H1",
+      "type": "near_synonym_diff",
+      "note": "共说有份，公说不归哪一家私有。"
+    },
+    {
+      "from": "创@chuàng@H1",
+      "to": "造@zào@H1",
+      "type": "near_synonym_diff",
+      "note": "创是头一回，造只问做没做出来。"
+    },
+    {
+      "from": "创@chuàng@H1",
+      "to": "作@zuò@H1",
+      "type": "near_synonym_diff",
+      "note": "创说从无到有，作说动手去做。"
+    },
+    {
+      "from": "做@zuò@H3",
+      "to": "作@zuò@H1",
+      "type": "near_synonym_diff",
+      "note": "同一个词的两种写法，今多以做说具体的事。"
+    },
+    {
+      "from": "做@zuò@H3",
+      "to": "造@zào@H1",
+      "type": "near_synonym_diff",
+      "note": "做重在动手，造重在做成的东西。"
+    },
+    {
+      "from": "集@jí@H1",
+      "to": "聚@jù@H1#1",
+      "type": "near_synonym_diff",
+      "note": "古义都是聚拢，集又指收成一处的成品。"
+    },
+    {
+      "from": "集@jí@H1",
+      "to": "合@hé@H1",
+      "type": "near_synonym_diff",
+      "note": "集只要在一处，合还要对得上。"
+    },
+    {
+      "from": "几@jǐ@H1",
+      "to": "微@wēi@H1",
+      "type": "near_synonym_diff",
+      "note": "几微之几，说的是刚露头的那一点。"
+    },
+    {
+      "from": "几@jǐ@H1",
+      "to": "数@shǔ@H1",
+      "type": "near_synonym_diff",
+      "note": "几是问，数是一个个点过去。"
+    },
+    {
+      "from": "何@hé@H1",
+      "to": "问@wèn@H1",
+      "type": "near_synonym_diff",
+      "note": "何是问的那个字，问是问这件事。"
+    },
+    {
+      "from": "何@hé@H1",
+      "to": "几@jǐ@H1",
+      "type": "near_synonym_diff",
+      "note": "何问是哪个，几问有多少。"
+    },
+    {
+      "from": "图@tú@H1",
+      "to": "像@xiàng@H1",
+      "type": "near_synonym_diff",
+      "note": "图画的是关系，像摹的是样子。"
+    },
+    {
+      "from": "图@tú@H1",
+      "to": "形@xíng@H1",
+      "type": "near_synonym_diff",
+      "note": "形是东西本身的轮廓，图是画下来的。"
+    },
+    {
+      "from": "像@xiàng@H1",
+      "to": "象@xiàng@H1",
+      "type": "near_synonym_diff",
+      "note": "像是象的分化字，专说相似与摹写。"
+    },
+    {
+      "from": "像@xiàng@H1",
+      "to": "似@sì@H1",
+      "type": "near_synonym_diff",
+      "note": "像说看着相近，似在定理里要到怎么试都分不开。"
+    },
+    {
+      "from": "零@líng@H1",
+      "to": "无@wú@H1",
+      "type": "near_synonym_diff",
+      "note": "无说没有，零说添上也看不出变化。"
+    },
+    {
+      "from": "零@líng@H1",
+      "to": "空@kōng@H1",
+      "type": "near_synonym_diff",
+      "note": "空说里面没有，零说它在加法里不起作用。"
+    },
+    {
+      "from": "关@guān@H1",
+      "to": "闭@bì@H1",
+      "type": "near_synonym_diff",
+      "note": "关是能开能闭的那一处，闭是闭上的状态。"
+    },
+    {
+      "from": "关@guān@H1",
+      "to": "系@xì@H1",
+      "type": "near_synonym_diff",
+      "note": "关说牵涉，系说拴在一起。"
+    },
+    {
+      "from": "质@zhì@H1",
+      "to": "量@liàng@H1",
+      "type": "dual_of",
+      "note": "是什么样的，与有多少。"
+    },
+    {
+      "from": "质@zhì@H1",
+      "to": "性@xìng@H1",
+      "type": "near_synonym_diff",
+      "note": "质说底子，性说生来的倾向。"
+    },
+    {
+      "from": "序@xù@H1",
+      "to": "顺@shùn@H1",
+      "type": "near_synonym_diff",
+      "note": "序只管先后，顺还要一路保得住。"
+    },
+    {
+      "from": "序@xù@H1",
+      "to": "历@lì@H1",
+      "type": "near_synonym_diff",
+      "note": "历是一个个经过，序是经过的先后。"
+    },
+    {
+      "from": "思@sī@H1",
+      "to": "索@suǒ@H1",
+      "type": "causal_chain",
+      "note": "先想，再一样样找。"
+    },
+    {
+      "from": "思@sī@H1",
+      "to": "绪@xù@H1",
+      "type": "near_synonym_diff",
+      "note": "思是在想，绪是想到的那个头。"
+    },
+    {
+      "from": "绪@xù@H1",
+      "to": "端@duān@H1",
+      "type": "near_synonym_diff",
+      "note": "都是头：绪是丝头，端泛指两头。"
+    },
+    {
+      "from": "绪@xù@H1",
+      "to": "始@shǐ@H1",
+      "type": "near_synonym_diff",
+      "note": "始说时间上最早，绪说一团里能抽出来的那头。"
+    },
+    {
+      "from": "索@suǒ@H1",
+      "to": "探@tàn@H1",
+      "type": "near_synonym_diff",
+      "note": "探是伸手去试，索是顺着往下找。"
+    },
+    {
+      "from": "似@sì@H1",
+      "to": "类@lèi@H1",
+      "type": "near_synonym_diff",
+      "note": "类是归在一起，似是分不开。"
+    },
+    {
+      "from": "白@bái@H1",
+      "to": "明@míng@H1",
+      "type": "near_synonym_diff",
+      "note": "白说没有遮染，明说看得清分界。"
+    },
+    {
+      "from": "白@bái@H1",
+      "to": "亮@liàng@H2",
+      "type": "near_synonym_diff",
+      "note": "白是颜色，亮是有光。"
+    },
+    {
+      "from": "亮@liàng@H2",
+      "to": "光@guāng@H1",
+      "type": "near_synonym_diff",
+      "note": "光是照来的，亮是照得清楚。"
+    },
+    {
+      "from": "光@guāng@H1",
+      "to": "明@míng@H1",
+      "type": "causal_chain",
+      "note": "有光照到，才看得清。"
+    },
+    {
+      "from": "鼎@dǐng@H1",
+      "to": "立@lì@H1",
+      "type": "causal_chain",
+      "note": "三足着地，才立得住。"
+    },
+    {
+      "from": "鼎@dǐng@H1",
+      "to": "泰@tài@H1",
+      "type": "near_synonym_diff",
+      "note": "今常连在一起作吉语，本义各不相干。"
+    },
+    {
+      "from": "泰@tài@H1",
+      "to": "通@tōng@H1#1",
+      "type": "near_synonym_diff",
+      "note": "泰说通而安，通只说走得到。"
+    },
+    {
+      "from": "丰@fēng@H1",
+      "to": "盛@shèng@H1",
+      "type": "near_synonym_diff",
+      "note": "丰说多，盛说势头正旺。"
+    },
+    {
+      "from": "丰@fēng@H1",
+      "to": "满@mǎn@H1",
+      "type": "near_synonym_diff",
+      "note": "丰说多，满说再装不下。"
+    },
+    {
+      "from": "王@wáng@H1",
+      "to": "霸@bà@H1",
+      "type": "tension_axis",
+      "note": "《孟子》以德与力分王霸。"
+    },
+    {
+      "from": "王@wáng@H1",
+      "to": "公@gōng@H1",
+      "type": "near_synonym_diff",
+      "note": "王是位，公也是位，后来专说不归私家。"
+    },
+    {
+      "from": "霸@bà@H1",
+      "to": "占@zhàn@H1",
+      "type": "near_synonym_diff",
+      "note": "霸说以力居首，占说据为己有。"
+    },
+    {
+      "from": "武@wǔ@H1",
+      "to": "战@zhàn@H1",
+      "type": "near_synonym_diff",
+      "note": "武说能力，战说交手。"
+    },
+    {
+      "from": "武@wǔ@H1",
+      "to": "士@shì@H1",
+      "type": "near_synonym_diff",
+      "note": "武士是士的一种。"
+    },
+    {
+      "from": "士@shì@H1",
+      "to": "官@guān@H1",
+      "type": "near_synonym_diff",
+      "note": "士是人，官是位置。"
+    },
+    {
+      "from": "官@guān@H1",
+      "to": "吏@lì@H1",
+      "type": "near_synonym_diff",
+      "note": "官多指位置，吏多指经手的人。"
+    },
+    {
+      "from": "吏@lì@H1",
+      "to": "史@shǐ@H1",
+      "type": "near_synonym_diff",
+      "note": "吏、史、事古字同源，史专管记事。"
+    },
+    {
+      "from": "史@shǐ@H1",
+      "to": "历@lì@H1",
+      "type": "near_synonym_diff",
+      "note": "历是经过，史是把经过记下来。"
+    },
+    {
+      "from": "沿@yán@H1",
+      "to": "循@xún@H1",
+      "type": "near_synonym_diff",
+      "note": "沿是顺着走，循还常说绕回来。"
+    },
+    {
+      "from": "沿@yán@H1",
+      "to": "延@yán@H1",
+      "type": "near_synonym_diff",
+      "note": "沿说依着原路，延说把它拉长。"
+    },
+    {
+      "from": "延@yán@H1",
+      "to": "续@xù@H1",
+      "type": "near_synonym_diff",
+      "note": "延是把原来的拉长，续是断处接上。"
+    },
+    {
+      "from": "央@yāng@H1",
+      "to": "中@zhōng@H1",
+      "type": "near_synonym_diff",
+      "note": "中还指命中，央只说正中。"
+    },
+    {
+      "from": "央@yāng@H1",
+      "to": "边@biān@H1",
+      "type": "dual_of",
+      "note": "当中与边上。"
+    },
+    {
+      "from": "育@yù@H1",
+      "to": "养@yǎng@H1",
+      "type": "near_synonym_diff",
+      "note": "养是供给，育是养到它自己续得上。"
+    },
+    {
+      "from": "育@yù@H1",
+      "to": "生@shēng@H1",
+      "type": "causal_chain",
+      "note": "生下来，还要育。"
+    },
+    {
+      "from": "教@jiào@H1",
+      "to": "学@xué@H1",
+      "type": "dual_of",
+      "note": "一方示范，一方学。"
+    },
+    {
+      "from": "教@jiào@H1",
+      "to": "导@dǎo@H1",
+      "type": "near_synonym_diff",
+      "note": "教重在示范，导重在带路。"
+    },
+    {
+      "from": "导@dǎo@H1",
+      "to": "引@yǐn@H1",
+      "type": "near_synonym_diff",
+      "note": "引是拉着走，导是在前面带。"
+    },
+    {
+      "from": "力@lì@H1",
+      "to": "势@shì@H1",
+      "type": "near_synonym_diff",
+      "note": "力是使出来的，势是所处之地给的。"
+    },
+    {
+      "from": "力@lì@H1",
+      "to": "能@néng@H1",
+      "type": "causal_chain",
+      "note": "力气够，还要那一步走得出去。"
+    },
+    {
+      "from": "站@zhàn@H3",
+      "to": "立@lì@H1",
+      "type": "near_synonym_diff",
+      "note": "站是口语里的立。"
+    },
+    {
+      "from": "站@zhàn@H3",
+      "to": "止@zhǐ@H1",
+      "type": "near_synonym_diff",
+      "note": "站是停而立着，止只说停下。"
+    },
+    {
+      "from": "战@zhàn@H1",
+      "to": "和@hé@H1",
+      "type": "tension_axis",
+      "note": "相争与相安。"
+    },
+    {
+      "from": "沾@zhān@H1",
+      "to": "粘@nián@H1",
+      "type": "near_synonym_diff",
+      "note": "沾是带上一点，粘是连成一体。"
+    },
+    {
+      "from": "沾@zhān@H1",
+      "to": "混@hùn@H1",
+      "type": "near_synonym_diff",
+      "note": "沾是多带了一样，混是分不出哪样是哪样。"
+    },
+    {
+      "from": "毡@zhān@H1",
+      "to": "粘@nián@H1",
+      "type": "near_synonym_diff",
+      "note": "毡是把散毛压到分不开，粘要靠中间那层东西。"
+    },
+    {
+      "from": "毡@zhān@H1",
+      "to": "合@hé@H1",
+      "type": "near_synonym_diff",
+      "note": "毡合了就拆不回原来的毛。"
+    },
+    {
+      "from": "适@shì@H1",
+      "to": "合@hé@H1",
+      "type": "near_synonym_diff",
+      "note": "合说对得上，适还说对谁而言。"
+    },
+    {
+      "from": "适@shì@H1",
+      "to": "宜@yí@H1",
+      "type": "near_synonym_diff",
+      "note": "宜说应当如此，适说刚好相合。"
+    },
+    {
+      "from": "健@jiàn@H1",
+      "to": "强@qiáng@H1",
+      "type": "near_synonym_diff",
+      "note": "强说力大，健说不停。"
+    },
+    {
+      "from": "健@jiàn@H1",
+      "to": "康@kāng@H1",
+      "type": "near_synonym_diff",
+      "note": "健说有力，康说安好。"
+    },
+    {
+      "from": "康@kāng@H1",
+      "to": "泰@tài@H1",
+      "type": "near_synonym_diff",
+      "note": "都说安，泰还有通的意思。"
+    },
+    {
+      "from": "寿@shòu@H1",
+      "to": "死@sǐ@H1",
+      "type": "causal_chain",
+      "note": "每个部件只撑有限的轮数。又没有哪一组能自己续上，就总有撑不下去的一天。",
+      "lean_anchors": [
+        "Dao.Core.Structure.Renewal.lastTurn"
+      ]
+    },
+    {
+      "from": "寿@shòu@H1",
+      "to": "长@cháng@H1",
+      "type": "near_synonym_diff",
+      "note": "长泛说久，寿专说活着的年数。"
+    },
+    {
+      "from": "优@yōu@H1",
+      "to": "选@xuǎn@H1",
+      "type": "near_synonym_diff",
+      "note": "选是取一个，优是取的那个没有更好的可换。"
+    },
+    {
+      "from": "完@wán@H1",
+      "to": "全@quán@H1",
+      "type": "near_synonym_diff",
+      "note": "完说没有破损，全说一样不缺。"
+    },
+    {
+      "from": "完@wán@H1",
+      "to": "备@bèi@H1",
+      "type": "near_synonym_diff",
+      "note": "完说完好，备说该有的都先有了。"
+    },
+    {
+      "from": "备@bèi@H1",
+      "to": "全@quán@H1",
+      "type": "near_synonym_diff",
+      "note": "全说现在不缺，备说事先置齐。"
+    },
+    {
+      "from": "儿@ér@H1",
+      "to": "老@lǎo@H1",
+      "type": "dual_of",
+      "note": "小与老。"
+    },
+    {
+      "from": "儿@ér@H1",
+      "to": "嫒@ài@H3",
+      "type": "near_synonym_diff",
+      "note": "嫒是敬称对方的女儿。"
+    },
+    {
+      "from": "嫒@ài@H3",
+      "to": "美@měi@H1",
+      "type": "near_synonym_diff",
+      "note": "都含称赞，一个是称呼，一个是评语。"
+    },
+    {
+      "from": "了@liǎo@H2",
+      "to": "止@zhǐ@H1",
+      "type": "near_synonym_diff",
+      "note": "止是事停了，了是说话人交代它完了。"
+    },
+    {
+      "from": "了@liǎo@H2",
+      "to": "完@wán@H1",
+      "type": "near_synonym_diff",
+      "note": "完说没有缺，了说到此为止。"
+    },
+    {
+      "from": "穿@chuān@H1",
+      "to": "透@tòu@H1",
+      "type": "near_synonym_diff",
+      "note": "穿是凿过去，透是过去之后两面相通。"
+    },
+    {
+      "from": "穿@chuān@H1",
+      "to": "通@tōng@H1#1",
+      "type": "near_synonym_diff",
+      "note": "穿是做的动作，通是做成后的样子。"
+    },
+    {
+      "from": "就@jiù@H1",
+      "to": "近@jìn@H1",
+      "type": "near_synonym_diff",
+      "note": "近说离得不远，就是主动靠过去。"
+    },
+    {
+      "from": "就@jiù@H1",
+      "to": "成@chéng@H1",
+      "type": "near_synonym_diff",
+      "note": "就有靠近而成的意思，成只说成了。"
+    },
+    {
+      "from": "能@néng@H1",
+      "to": "可@kě@H1",
+      "type": "near_synonym_diff",
+      "note": "能说走得出这一步，可还问许不许。"
+    },
+    {
+      "from": "能@néng@H1",
+      "to": "够@gòu@H3",
+      "type": "tension_axis",
+      "note": "够是样样不缺，能还要有这么一个动作。"
+    },
+    {
+      "from": "够@gòu@H3",
+      "to": "满@mǎn@H1",
+      "type": "near_synonym_diff",
+      "note": "满是装不下了，够是不少于所需。"
+    },
+    {
+      "from": "馈@kuì@H1",
+      "to": "给@jǐ@H1",
+      "type": "near_synonym_diff",
+      "note": "给是送过去，馈在反馈里是送回来。"
+    },
+    {
+      "from": "馈@kuì@H1",
+      "to": "反@fǎn@H1",
+      "type": "near_synonym_diff",
+      "note": "反说方向倒过来，馈说送的东西。"
+    },
+    {
+      "from": "见@jiàn@H1",
+      "to": "视@shì@H1",
+      "type": "near_synonym_diff",
+      "note": "视是去看，见是看到了。"
+    },
+    {
+      "from": "见@jiàn@H1",
+      "to": "觉@jué@H1",
+      "type": "near_synonym_diff",
+      "note": "见靠眼，觉还包括别的察觉。"
+    },
+    {
+      "from": "题@tí@H1",
+      "to": "问@wèn@H1",
+      "type": "near_synonym_diff",
+      "note": "题是摆出来的那个，问是问的动作。"
+    },
+    {
+      "from": "题@tí@H1",
+      "to": "标@biāo@H1",
+      "type": "near_synonym_diff",
+      "note": "都写在前面，标是记号，题是题目。"
+    },
+    {
+      "from": "老@lǎo@H1",
+      "to": "衰@shuāi@H1",
+      "type": "near_synonym_diff",
+      "note": "老是剩下的轮数少了，衰是总的分量少了。"
+    },
+    {
+      "from": "老@lǎo@H1",
+      "to": "死@sǐ@H1",
+      "type": "causal_chain",
+      "note": "过一轮少一轮，到最后一轮就没了。",
+      "lean_anchors": [
+        "Dao.Core.Structure.Renewal.older"
+      ]
+    },
+    {
+      "from": "持@chí@H1",
+      "to": "守@shǒu@H1",
+      "type": "near_synonym_diff",
+      "note": "守是防着外来的，持是一直不断。"
+    },
+    {
+      "from": "持@chí@H1",
+      "to": "久@jiǔ@H1",
+      "type": "near_synonym_diff",
+      "note": "久说时间长，持说怎样才能久。"
+    },
+    {
+      "from": "贫@pín@H1",
+      "to": "穷@qióng@H1",
+      "type": "near_synonym_diff",
+      "note": "贫是手里少，穷是没有来路。"
+    },
+    {
+      "from": "贫@pín@H1",
+      "to": "丰@fēng@H1",
+      "type": "dual_of",
+      "note": "少与多。"
+    },
+    {
+      "from": "穷@qióng@H1",
+      "to": "尽@jìn@H1",
+      "type": "near_synonym_diff",
+      "note": "尽说用完了，穷说没有路了。"
+    },
+    {
+      "from": "癌@ái@H4",
+      "to": "长@zhǎng@H1",
+      "type": "near_synonym_diff",
+      "note": "同是长大，癌的长不管宿主还有没有。"
+    },
+    {
+      "from": "癌@ái@H4",
+      "to": "死@sǐ@H1",
+      "type": "causal_chain",
+      "note": "宿主的储备耗尽，靠它的局部也活不成。",
+      "lean_anchors": [
+        "Dao.Core.Extensions.ImpermanentBecoming.decoupledProliferationExhaustsHostAndSelf"
+      ]
+    },
+    {
+      "from": "碍@ài@H1",
+      "to": "阻@zǔ@H1",
+      "type": "near_synonym_diff",
+      "note": "阻是挡在路上，碍在此处指整圈合不拢。"
+    },
+    {
+      "from": "碍@ài@H1",
+      "to": "通@tōng@H1#1",
+      "type": "dual_of",
+      "note": "合不拢与走得通。"
+    },
+    {
+      "from": "呆@dāi@H3",
+      "to": "止@zhǐ@H1",
+      "type": "near_synonym_diff",
+      "note": "止是停下不走，呆是处境变了还照旧。"
+    },
+    {
+      "from": "灭@miè@H1",
+      "to": "死@sǐ@H1",
+      "type": "near_synonym_diff",
+      "note": "死说这一个撑不下去，灭说这一类没有了，再也造不出来。"
+    },
+    {
+      "from": "灭@miè@H1",
+      "to": "绝@jué@H1#1",
+      "type": "near_synonym_diff",
+      "note": "绝是断了路，灭是没了种。凡造它都先要有它，没了就回不来。",
+      "lean_anchors": [
+        "Dao.Core.Structure.Upkeep.World.goneForGood"
+      ]
+    },
+    {
+      "from": "决@jué@H1",
+      "to": "觉@jué@H1",
+      "type": "near_synonym_diff",
+      "note": "只是同音：决是定下，觉是察觉。"
+    },
+    {
+      "from": "恰@qià@H2",
+      "to": "洽@qià@H1",
+      "type": "near_synonym_diff",
+      "note": "只是同声旁：恰说不多不少，洽说处处相容。"
+    },
+    {
+      "from": "仁@rén@H1",
+      "to": "忍@rěn@H1",
+      "type": "near_synonym_diff",
+      "note": "只是同音，《孟子》「不忍人之心」把两者连到一起说。"
+    },
+    {
+      "from": "利@lì@H1",
+      "to": "力@lì@H1",
+      "type": "near_synonym_diff",
+      "note": "只是同音，意思不相干。"
     }
   ]
 }

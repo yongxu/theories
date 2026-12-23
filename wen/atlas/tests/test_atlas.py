@@ -383,6 +383,8 @@ class AtlasRepoTest(unittest.TestCase):
         self.assertEqual({m["sense_id"] for m in found["mappings"]}, {"达@dá@H4", "通@tōng@H1#1"})
         found = ask(anchor="irrevCutEscapesRollback")["anchor"]
         self.assertEqual([(e["from"][0], e["to"][0]) for e in found["inter_edges"]], [("退", "返")])
+        found = ask(anchor="GoingOn.Doing.goesOnIff")["anchor"]
+        self.assertEqual([c["form"] for c in found["compounds"]], ["回归"])
         # A warning that merely names a declaration is kept apart from a correspondence.
         closed = ask(anchor="Observation.Closed")["anchor"]
         self.assertIn("相@xiàng@H2", {m["sense_id"] for m in closed["named_in_notes"]})
@@ -391,7 +393,7 @@ class AtlasRepoTest(unittest.TestCase):
 
 class AtlasValidationGatesTest(unittest.TestCase):
     def test_exact_anchor_gates(self) -> None:
-        for where in ("sense_to_dynamic", "inter_glyph"):
+        for where in ("sense_to_dynamic", "inter_glyph", "compounds"):
             for anchors, message in (
                 (["Dao.Core.Mini.step"], None),
                 (["Dao.Core.Mini.noSuchName"], "Lean anchor not found"),
@@ -401,10 +403,14 @@ class AtlasValidationGatesTest(unittest.TestCase):
             ):
                 with self.subTest(where=where, anchors=anchors), tempfile.TemporaryDirectory() as td:
                     atlas, formal = _make_mini_fixture(Path(td))
-                    path = atlas / "edges" / f"{where}.json"
+                    path = atlas / "compounds.json" if where == "compounds" else atlas / "edges" / f"{where}.json"
                     obj = json.loads(path.read_text(encoding="utf-8"))
                     if where == "sense_to_dynamic":
                         entry = obj["mappings"][0]
+                    elif where == "compounds":
+                        entry = {"form": "分分", "kind": "reduplication", "parts": ["分@fēn@H1"], "meaning": "x",
+                                 "dynamic_ids": ["D-CORE-001"]}
+                        obj["compounds"].append(entry)
                     else:
                         entry = {"from": "分@fēn@H1", "to": "分@fèn@H1", "type": "dual_of", "note": "x"}
                         obj["edges"].append(entry)

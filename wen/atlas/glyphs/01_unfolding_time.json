@@ -4837,6 +4837,375 @@
           "source_hint": "《诗·大雅·生民》「以迄于今」"
         }
       ]
+    },
+    {
+      "char": "做",
+      "family": "01_unfolding_time",
+      "readings": [
+        "zuò"
+      ],
+      "etymology_h0": "「作」的后起分化字。",
+      "unifying_core": "动手办一件事。",
+      "atlas_position": "与「作」同，见「作」。",
+      "senses": [
+        {
+          "id": "做@zuò@H3",
+          "reading": "zuò",
+          "era": "H3",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "从事、制作。",
+          "source_hint": "后起字，《说文》不收"
+        }
+      ],
+      "h0_exempt": true
+    },
+    {
+      "char": "序",
+      "family": "01_unfolding_time",
+      "readings": [
+        "xù"
+      ],
+      "etymology_h0": "从广予声。",
+      "unifying_core": "谁先谁后。",
+      "atlas_position": "先后可传递；不要求样样都能比。",
+      "senses": [
+        {
+          "id": "序@xù@H0",
+          "reading": "xù",
+          "era": "H0",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "堂上东西墙。",
+          "source_hint": "《说文》：「序，东西墙也。」"
+        },
+        {
+          "id": "序@xù@H1",
+          "reading": "xù",
+          "era": "H1",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "次第。",
+          "source_hint": "《孟子》「长幼有序」"
+        },
+        {
+          "id": "序@xù@H4",
+          "reading": "xù",
+          "era": "H4",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "序关系。",
+          "source_hint": "order"
+        }
+      ]
+    },
+    {
+      "char": "绪",
+      "family": "01_unfolding_time",
+      "readings": [
+        "xù"
+      ],
+      "etymology_h0": "从糸者声。",
+      "unifying_core": "一团里露出来的头。",
+      "atlas_position": "没找到合适的定理。",
+      "senses": [
+        {
+          "id": "绪@xù@H0",
+          "reading": "xù",
+          "era": "H0",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "丝头。",
+          "source_hint": "《说文》：「绪，丝耑也。」"
+        },
+        {
+          "id": "绪@xù@H1",
+          "reading": "xù",
+          "era": "H1",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "开端，也指未尽之事。",
+          "source_hint": "《庄子·让王》「其绪余以为国家」"
+        }
+      ]
+    },
+    {
+      "char": "沿",
+      "family": "01_unfolding_time",
+      "readings": [
+        "yán"
+      ],
+      "etymology_h0": "从水㕣声。",
+      "unifying_core": "顺着一路走。",
+      "atlas_position": "每步保得住的，全程保得住。",
+      "senses": [
+        {
+          "id": "沿@yán@H0",
+          "reading": "yán",
+          "era": "H0",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "顺水而下。",
+          "source_hint": "《说文》：「沿，缘水而下也。」"
+        },
+        {
+          "id": "沿@yán@H1",
+          "reading": "yán",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "顺着、因循。",
+          "source_hint": "《礼记·乐记》「礼乐之情同，故明王以相沿也」"
+        }
+      ]
+    },
+    {
+      "char": "延",
+      "family": "01_unfolding_time",
+      "readings": [
+        "yán"
+      ],
+      "etymology_h0": "从㢟从丿。",
+      "unifying_core": "拉长，往后推。",
+      "atlas_position": "期限放宽。",
+      "senses": [
+        {
+          "id": "延@yán@H0",
+          "reading": "yán",
+          "era": "H0",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "长行。",
+          "source_hint": "《说文》：「延，长行也。」"
+        },
+        {
+          "id": "延@yán@H1",
+          "reading": "yán",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "延长、延缓。",
+          "source_hint": "《左传》「君亦悔祸之延」"
+        }
+      ]
+    },
+    {
+      "char": "站",
+      "family": "01_unfolding_time",
+      "readings": [
+        "zhàn"
+      ],
+      "etymology_h0": "从立占声。",
+      "unifying_core": "停在一处立着。",
+      "atlas_position": "停住见「止」。逐站交接见「递」。",
+      "senses": [
+        {
+          "id": "站@zhàn@H3",
+          "reading": "zhàn",
+          "era": "H3",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "站立、驿站。",
+          "source_hint": "后起义，《说文》不收"
+        }
+      ],
+      "h0_exempt": true
+    },
+    {
+      "char": "了",
+      "family": "01_unfolding_time",
+      "readings": [
+        "liǎo"
+      ],
+      "etymology_h0": "从子无臂。",
+      "unifying_core": "到这里就完了。",
+      "atlas_position": "事情办完见「终」「止」。「了」是说话人的交代，不给对应。",
+      "senses": [
+        {
+          "id": "了@liǎo@H0",
+          "reading": "liǎo",
+          "era": "H0",
+          "slot": "adverb",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "字形从子而无臂。",
+          "source_hint": "《说文》：「了，尦也。」"
+        },
+        {
+          "id": "了@liǎo@H2",
+          "reading": "liǎo",
+          "era": "H2",
+          "slot": "adverb",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "了结、明了，后虚化为助词。",
+          "source_hint": "通行义"
+        }
+      ]
+    },
+    {
+      "char": "就",
+      "family": "01_unfolding_time",
+      "readings": [
+        "jiù"
+      ],
+      "etymology_h0": "从京从尤。",
+      "unifying_core": "靠过去，于是成了。",
+      "atlas_position": "越来越近见「近」「追」；「于是就」是语气，不给对应。",
+      "senses": [
+        {
+          "id": "就@jiù@H0",
+          "reading": "jiù",
+          "era": "H0",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "高。",
+          "source_hint": "《说文》：「就，高也。」"
+        },
+        {
+          "id": "就@jiù@H1",
+          "reading": "jiù",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "靠近、成就。",
+          "source_hint": "《孟子》「犹水之就下」"
+        }
+      ]
+    },
+    {
+      "char": "能",
+      "family": "01_unfolding_time",
+      "readings": [
+        "néng"
+      ],
+      "etymology_h0": "本象熊形，借作能够。",
+      "unifying_core": "这一步迈得出去。",
+      "atlas_position": "此处有没有这样的下一步。",
+      "senses": [
+        {
+          "id": "能@néng@H0",
+          "reading": "néng",
+          "era": "H0",
+          "slot": "modal",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "熊类。",
+          "source_hint": "《说文》：「能，熊属。」"
+        },
+        {
+          "id": "能@néng@H1",
+          "reading": "néng",
+          "era": "H1",
+          "slot": "modal",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "能够、才能。",
+          "source_hint": "《孟子》「是不为也，非不能也」"
+        }
+      ]
+    },
+    {
+      "char": "老",
+      "family": "01_unfolding_time",
+      "readings": [
+        "lǎo"
+      ],
+      "etymology_h0": "象老人扶杖。",
+      "unifying_core": "剩下的日子少了。",
+      "atlas_position": "过一轮少一轮。",
+      "senses": [
+        {
+          "id": "老@lǎo@H0",
+          "reading": "lǎo",
+          "era": "H0",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "年老。",
+          "source_hint": "《说文》：「老，考也。」"
+        },
+        {
+          "id": "老@lǎo@H1",
+          "reading": "lǎo",
+          "era": "H1",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "年老、衰老。",
+          "source_hint": "《论语》「老者安之」"
+        }
+      ]
     }
   ]
 }

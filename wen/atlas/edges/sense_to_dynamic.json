@@ -6839,6 +6839,323 @@
       "lean_anchors": [
         "Dao.Core.Structure.GroupFactorization.nonInjectiveNoLeftInverse"
       ]
+    },
+    {
+      "sense_id": "灭@miè@H1",
+      "dynamic_id": "D-CORE-032",
+      "fit": "partial_facet",
+      "note": "一类东西，凡造它的做法都先要有它才行，损耗也不会凭空生出它，那么一旦没了，就再不会有，别的再多也不行。",
+      "lean_anchors": [
+        "Dao.Core.Structure.Upkeep.World.goneForGood"
+      ]
+    },
+    {
+      "sense_id": "死@sǐ@H1",
+      "dynamic_id": "D-CORE-032",
+      "fit": "partial_facet",
+      "note": "若每样活动都要取用些什么，又没有哪一组能自己续上自己、同时造出这种部件，那么从眼下算起，不管怎么安排，这种部件连着在场的轮数总有个上限。只说撑不下去，不说死是什么。",
+      "lean_anchors": [
+        "Dao.Core.Structure.Renewal.lastTurn"
+      ]
+    },
+    {
+      "sense_id": "寿@shòu@H1",
+      "dynamic_id": "D-CORE-032",
+      "fit": "partial_facet",
+      "note": "每种部件能撑几轮，是模型里事先给定的数。寿在这里是前提，不是推出来的。",
+      "lean_anchors": [
+        "Dao.Core.Structure.Renewal.Make"
+      ]
+    },
+    {
+      "sense_id": "老@lǎo@H1",
+      "dynamic_id": "D-CORE-032",
+      "fit": "partial_facet",
+      "note": "过一轮，每个部件剩下的轮数少一，到了最后一轮的就没了。只有年岁，没有越老越弱。",
+      "lean_anchors": [
+        "Dao.Core.Structure.Renewal.older"
+      ]
+    },
+    {
+      "sense_id": "衰@shuāi@H1",
+      "dynamic_id": "D-CORE-032",
+      "fit": "partial_facet",
+      "note": "若每样活动都要耗掉一点分量，损耗又不会添回分量，那么一路的花费全由开头的那点分量来付。",
+      "lean_anchors": [
+        "Dao.Core.Structure.Upkeep.World.closedRunsDown"
+      ]
+    },
+    {
+      "sense_id": "穷@qióng@H1",
+      "dynamic_id": "D-CORE-032",
+      "fit": "partial_facet",
+      "note": "若每样活动都让某种分量净减，损耗也不添回，那就没有哪件事能一直做下去。这是没有来源可续，不是一时缺钱。",
+      "lean_anchors": [
+        "Dao.Core.Structure.Upkeep.World.closedStops"
+      ]
+    },
+    {
+      "sense_id": "养@yǎng@H1",
+      "dynamic_id": "D-CORE-032",
+      "fit": "partial_facet",
+      "note": "有限的分量，损耗不会添回，若一再被取用，就一再有活动给回它，给的不少于这个活动自己取走的。只把自己取的放回去也算，没说一定来自外面。",
+      "lean_anchors": [
+        "Dao.Core.Structure.Upkeep.World.drawsIn"
+      ]
+    },
+    {
+      "sense_id": "续@xù@H1",
+      "dynamic_id": "D-CORE-032",
+      "fit": "partial_facet",
+      "note": "从某个开头起，某种活动能一再做下去，恰当有一组活动能自己续上自己，里面就有它。",
+      "lean_anchors": [
+        "Dao.Core.Structure.Renewal.goesOnIffRenews"
+      ]
+    },
+    {
+      "sense_id": "持@chí@H1",
+      "dynamic_id": "D-CORE-032",
+      "fit": "partial_facet",
+      "note": "某种部件若时时都在，就一定一再被重新造出来。每个部件只撑有限的轮数，是前提。",
+      "lean_anchors": [
+        "Dao.Core.Structure.Renewal.stayingIsRemaking"
+      ]
+    },
+    {
+      "sense_id": "够@gòu@H3",
+      "dynamic_id": "D-CORE-032",
+      "fit": "partial_facet",
+      "note": "每一样的所需，都不多于手里所有。一样不够就是不够，不能拿别样来抵。",
+      "lean_anchors": [
+        "Dao.Core.Structure.Upkeep.Le"
+      ]
+    },
+    {
+      "sense_id": "癌@ái@H4",
+      "dynamic_id": "D-CORE-008",
+      "fit": "partial_facet",
+      "note": "局部只管自己长，一步步抽走宿主的储备又没有补还：储备在有限步内归零，靠它活着的局部也跟着活不成。不是病理模型。",
+      "lean_anchors": [
+        "Dao.Core.Extensions.ImpermanentBecoming.decoupledProliferationExhaustsHostAndSelf"
+      ]
+    },
+    {
+      "sense_id": "韧@rèn@H1",
+      "dynamic_id": "D-ALN-006",
+      "fit": "partial_facet",
+      "note": "至少有两份，靠的东西不同，那么任何一样靠山单独出事，都还有剩下的。说的是打不光，不是弯而不断。",
+      "lean_anchors": [
+        "Dao.Alignment.Theory.DiversityPaceResilience.distinctDepSurvivesSingleShock"
+      ]
+    },
+    {
+      "sense_id": "延@yán@H1",
+      "dynamic_id": "D-ALN-001",
+      "fit": "partial_facet",
+      "note": "期限放长，原来保证办得成的，仍保证办得成。只说放宽不会坏事，不说能不能放宽。",
+      "lean_anchors": [
+        "Dao.Alignment.LastChance.moreTime"
+      ]
+    },
+    {
+      "sense_id": "共@gòng@H1",
+      "dynamic_id": "D-CORE-017",
+      "fit": "partial_facet",
+      "note": "一件事两边都能只凭自己的记录判出来，才算共有。",
+      "lean_anchors": [
+        "Dao.Core.Kernel.CommonReading.SharedFact"
+      ]
+    },
+    {
+      "sense_id": "创@chuàng@H1",
+      "dynamic_id": "D-CORE-024",
+      "fit": "partial_facet",
+      "note": "有人为一个意思新造一个记号。造这一步不在交谈之内：只靠互相学，用来用去都是开头就有人用过的。",
+      "lean_anchors": [
+        "Dao.Core.Communication.SharedSigns.coin",
+        "Dao.Core.Communication.SharedSigns.onlyFromUse"
+      ]
+    },
+    {
+      "sense_id": "习@xí@H1",
+      "dynamic_id": "D-CORE-002",
+      "fit": "partial_facet",
+      "note": "有一个例子：一个记号只在灯灭时听过一次，还定不下是「开灯」还是「拨一下」，两种懂法要到连说两遍时才分开。只说听一次可能不够，不说练多少就会。",
+      "lean_anchors": [
+        "Dao.Core.Kernel.Expression.onceIsNotEnough"
+      ]
+    },
+    {
+      "sense_id": "教@jiào@H1",
+      "dynamic_id": "D-CORE-014",
+      "fit": "partial_facet",
+      "note": "几份示范，足以保证某种选法也是许可的，恰当两条都成立：每种处境都有人示范过它，并且示范全都相同的两处，它也选得相同。不说学的人找不找得到这种选法。",
+      "lean_anchors": [
+        "Dao.Core.Kernel.ChoiceExamples.guaranteedIff"
+      ]
+    },
+    {
+      "sense_id": "似@sì@H1",
+      "dynamic_id": "D-CORE-002",
+      "fit": "partial_facet",
+      "note": "两句话不论从什么处境说起，后面再说什么、问什么，都分不开。这比平常说的「像」严得多。",
+      "lean_anchors": [
+        "Dao.Core.Kernel.Expression.Alike"
+      ]
+    },
+    {
+      "sense_id": "零@líng@H4",
+      "dynamic_id": "D-CORE-086",
+      "fit": "partial_facet",
+      "note": "加上它看不出变化，再取也还是它。同一个东西，换一套看法就可能不再是零。",
+      "lean_anchors": [
+        "Dao.Core.Number.ZeroBoundary.IsBoundaryZero",
+        "Dao.Core.Number.ZeroBoundary.zeroIsBoundaryRelative"
+      ]
+    },
+    {
+      "sense_id": "序@xù@H4",
+      "dynamic_id": "D-CORE-035",
+      "fit": "partial_facet",
+      "note": "自己不后于自己，前后可以传递。两样可以比不出先后。",
+      "lean_anchors": [
+        "Dao.Core.Structure.OrderAndCycles.Preorder"
+      ]
+    },
+    {
+      "sense_id": "质@zhì@H4",
+      "dynamic_id": "D-CORE-072",
+      "fit": "partial_facet",
+      "note": "互质：两数各取若干倍，恰能相差一。只对「互质」一词，不涉性质、质地。",
+      "lean_anchors": [
+        "Dao.Core.Structure.OrderAndCycles.BezoutCoprime"
+      ]
+    },
+    {
+      "sense_id": "位@wèi@H4",
+      "dynamic_id": "D-CORE-072",
+      "fit": "partial_facet",
+      "note": "两个互质的周期，各说自己走到哪一位，合起来在一整轮里恰好定下一个时刻。",
+      "lean_anchors": [
+        "Dao.Core.Structure.OrderAndCycles.coprimePhaseHit"
+      ]
+    },
+    {
+      "sense_id": "图@tú@H4",
+      "dynamic_id": "D-CORE-015",
+      "fit": "partial_facet",
+      "note": "点与点之间有向的连线：谁写入谁。只对图论的「图」，不涉图画。",
+      "lean_anchors": [
+        "Dao.Core.Kernel.Observation.WriteGraph"
+      ]
+    },
+    {
+      "sense_id": "导@dǎo@H4",
+      "dynamic_id": "D-CORE-040",
+      "fit": "partial_facet",
+      "note": "导数：对加法分开算，对乘法守莱布尼茨律。只取代数上的规矩，没有极限。",
+      "lean_anchors": [
+        "Dao.Core.WenSemantics.DifferentialRing.DiffRing"
+      ]
+    },
+    {
+      "sense_id": "碍@ài@H1",
+      "dynamic_id": "D-CORE-077",
+      "fit": "partial_facet",
+      "note": "有一个例子：三方各选零或一，要两两不同。任两方都办得成，三方合起来却没有一个共同的解。碍在整圈，不在哪一对。",
+      "lean_anchors": [
+        "Dao.Core.Structure.GluingObstruction.threePartyXorCycleObstruction"
+      ]
+    },
+    {
+      "sense_id": "沾@zhān@H1",
+      "dynamic_id": "D-CORE-075",
+      "fit": "partial_facet",
+      "note": "两样并到一起，原来带着的标记都还在，合并洗不掉。",
+      "lean_anchors": [
+        "Dao.Core.Structure.CoveringAndGluing.wallTaintLeJoinLeft"
+      ]
+    },
+    {
+      "sense_id": "能@néng@H1",
+      "dynamic_id": "D-CORE-001",
+      "fit": "partial_facet",
+      "note": "在此处，这个动作至少有一个走得到的下一步。",
+      "lean_anchors": [
+        "Dao.Core.Kernel.Unfolding.Enabled"
+      ]
+    },
+    {
+      "sense_id": "沿@yán@H1",
+      "dynamic_id": "D-CORE-070",
+      "fit": "partial_facet",
+      "note": "每一步都保得住的，沿着整段走法也保得住。",
+      "lean_anchors": [
+        "Dao.Core.Kernel.Unfolding.Invariant.trace"
+      ]
+    },
+    {
+      "sense_id": "光@guāng@H4",
+      "dynamic_id": "D-CORE-078",
+      "fit": "structural_analogy",
+      "note": "借「光锥」一词：能影响到此处的一切在先之事。库里是抽象的先后次序，没有光速。",
+      "lean_anchors": [
+        "Dao.Core.Structure.CausalPoset.PastCone"
+      ]
+    },
+    {
+      "sense_id": "馈@kuì@H4",
+      "dynamic_id": "D-CORE-079",
+      "fit": "partial_facet",
+      "note": "两边互相回送，一圈的增益乘起来小于一，结果就有事先说得出的上界。",
+      "lean_anchors": [
+        "Dao.Core.Structure.CausalPoset.discreteSmallGainUniformBound"
+      ]
+    },
+    {
+      "sense_id": "顺@shùn@H4",
+      "dynamic_id": "D-CORE-096",
+      "fit": "partial_facet",
+      "note": "在低处成立的，到高处仍成立。模块自己就把这一条叫「顺」。",
+      "lean_anchors": [
+        "Dao.Core.WenSemantics.GradableScaleDrift.MonotoneCoherent"
+      ]
+    },
+    {
+      "sense_id": "优@yōu@H4",
+      "dynamic_id": "D-ALN-010",
+      "fit": "partial_facet",
+      "note": "有一种停法：凡是在每种情形下都不越界的停法，不论到了哪种情形，都不会比它停得更晚。只管停得多晚，不管别的好处；情形有限，看过的都记得。",
+      "lean_anchors": [
+        "Dao.Alignment.Theory.VortexAndRepair.optimalSafeStopSimultaneousMax"
+      ]
+    },
+    {
+      "sense_id": "索@suǒ@H1",
+      "dynamic_id": "D-CORE-018",
+      "fit": "partial_facet",
+      "note": "安稳就照旧，不安稳就换下一个办法。办法的单子是事先给好的。",
+      "lean_anchors": [
+        "Dao.Core.Communication.SignalOrigin.search"
+      ]
+    },
+    {
+      "sense_id": "史@shǐ@H1",
+      "dynamic_id": "D-CORE-018",
+      "fit": "partial_facet",
+      "note": "有一个例子：记得看过什么，就能一直安全；只看眼前，哪怕知道走到第几步，也总有失手的时候。",
+      "lean_anchors": [
+        "Dao.Core.Kernel.BeliefFilter.historyDropBreaksSafetyWitness"
+      ]
+    },
+    {
+      "sense_id": "善@shàn@H1",
+      "dynamic_id": "D-CORE-053",
+      "fit": "wall_marker",
+      "note": "一条规律若对各种取舍一视同仁，就排除不了其中任何一种。单凭它，说不出哪一种是善。",
+      "lean_anchors": [
+        "Dao.Core.Kernel.Boundaries.ParamIndep.notEntails"
+      ]
     }
   ]
 }

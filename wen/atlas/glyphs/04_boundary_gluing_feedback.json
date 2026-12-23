@@ -6149,6 +6149,425 @@
           "source_hint": "graph edge"
         }
       ]
+    },
+    {
+      "char": "位",
+      "family": "04_boundary_gluing_feedback",
+      "readings": [
+        "wèi"
+      ],
+      "etymology_h0": "从人立。",
+      "unifying_core": "所站的那一处。",
+      "atlas_position": "周期里的位置有对应，名位的位没有。",
+      "senses": [
+        {
+          "id": "位@wèi@H0",
+          "reading": "wèi",
+          "era": "H0",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "朝堂上所立之处。",
+          "source_hint": "《说文》：「列中庭之左右谓之位。」"
+        },
+        {
+          "id": "位@wèi@H1",
+          "reading": "wèi",
+          "era": "H1",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "位置、职位。",
+          "source_hint": "《易》「当位」「失位」"
+        },
+        {
+          "id": "位@wèi@H4",
+          "reading": "wèi",
+          "era": "H4",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "相位、数位：一轮之中走到哪里。",
+          "source_hint": "phase / digit"
+        }
+      ]
+    },
+    {
+      "char": "集",
+      "family": "04_boundary_gluing_feedback",
+      "readings": [
+        "jí"
+      ],
+      "etymology_h0": "本作雧，象群鸟在木上。",
+      "unifying_core": "散的到了一处。",
+      "atlas_position": "聚拢一义见「聚」。集合在库里直接写成谓词，没有单独一条定理。",
+      "senses": [
+        {
+          "id": "集@jí@H0",
+          "reading": "jí",
+          "era": "H0",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "群鸟栖于木。",
+          "source_hint": "《说文》：「雧，群鸟在木上也。」"
+        },
+        {
+          "id": "集@jí@H1",
+          "reading": "jí",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "聚集。",
+          "source_hint": "《诗·周南·葛覃》「集于灌木」"
+        },
+        {
+          "id": "集@jí@H4",
+          "reading": "jí",
+          "era": "H4",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "集合。",
+          "source_hint": "set"
+        }
+      ]
+    },
+    {
+      "char": "关",
+      "family": "04_boundary_gluing_feedback",
+      "readings": [
+        "guān"
+      ],
+      "etymology_h0": "繁体作關，从门。",
+      "unifying_core": "过与不过都在这一处。",
+      "atlas_position": "关口与开闭见「闭」；两者之间的牵连见「关系」。",
+      "senses": [
+        {
+          "id": "关@guān@H0",
+          "reading": "guān",
+          "era": "H0",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "门闩。",
+          "source_hint": "《说文》：「關，以木横持门户也。」"
+        },
+        {
+          "id": "关@guān@H1",
+          "reading": "guān",
+          "era": "H1",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "关口、关闭。",
+          "source_hint": "《老子》「善闭，无关楗而不可开」"
+        }
+      ]
+    },
+    {
+      "char": "央",
+      "family": "04_boundary_gluing_feedback",
+      "readings": [
+        "yāng"
+      ],
+      "etymology_h0": "从大在冂之内。",
+      "unifying_core": "四边之间。",
+      "atlas_position": "没有哪条定理说「正中」。居中、命中见「中」。",
+      "senses": [
+        {
+          "id": "央@yāng@H0",
+          "reading": "yāng",
+          "era": "H0",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "中央。",
+          "source_hint": "《说文》：「央，中央也。」"
+        },
+        {
+          "id": "央@yāng@H1",
+          "reading": "yāng",
+          "era": "H1",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "中间，也指尽。",
+          "source_hint": "《诗·秦风·蒹葭》「宛在水中央」"
+        }
+      ]
+    },
+    {
+      "char": "沾",
+      "family": "04_boundary_gluing_feedback",
+      "readings": [
+        "zhān"
+      ],
+      "etymology_h0": "从水占声，沾湿本字作霑。",
+      "unifying_core": "碰上了就带走一点。",
+      "atlas_position": "并在一起，标记洗不掉。",
+      "senses": [
+        {
+          "id": "沾@zhān@H0",
+          "reading": "zhān",
+          "era": "H0",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "水名。",
+          "source_hint": "《说文》：「沾，水。出壶关，东入淇。」"
+        },
+        {
+          "id": "沾@zhān@H1",
+          "reading": "zhān",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "沾湿、沾染。",
+          "source_hint": "《诗·小雅·信南山》「既沾既足」"
+        }
+      ]
+    },
+    {
+      "char": "毡",
+      "family": "04_boundary_gluing_feedback",
+      "readings": [
+        "zhān"
+      ],
+      "etymology_h0": "繁体作氈，从毛亶声。简体改从占。",
+      "unifying_core": "压到分不开的毛。",
+      "atlas_position": "是器物。粘成一片见「粘」。",
+      "senses": [
+        {
+          "id": "毡@zhān@H0",
+          "reading": "zhān",
+          "era": "H0",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "擀压兽毛而成。",
+          "source_hint": "《说文》：「氈，撚毛也。」"
+        },
+        {
+          "id": "毡@zhān@H1",
+          "reading": "zhān",
+          "era": "H1",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "毡子。",
+          "source_hint": "《周礼·掌皮》「共其毳毛为氈」"
+        }
+      ]
+    },
+    {
+      "char": "完",
+      "family": "04_boundary_gluing_feedback",
+      "readings": [
+        "wán"
+      ],
+      "etymology_h0": "从宀元声。",
+      "unifying_core": "一处不缺。",
+      "atlas_position": "不缺见「全」，做完见「终」「止」。",
+      "senses": [
+        {
+          "id": "完@wán@H0",
+          "reading": "wán",
+          "era": "H0",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "完整。",
+          "source_hint": "《说文》：「完，全也。」"
+        },
+        {
+          "id": "完@wán@H1",
+          "reading": "wán",
+          "era": "H1",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "完好、完成。",
+          "source_hint": "《孟子》「城郭不完」"
+        }
+      ]
+    },
+    {
+      "char": "穿",
+      "family": "04_boundary_gluing_feedback",
+      "readings": [
+        "chuān"
+      ],
+      "etymology_h0": "从牙在穴中。",
+      "unifying_core": "从这面到那面。",
+      "atlas_position": "凿通见「透」「通」；穿衣不相干。",
+      "senses": [
+        {
+          "id": "穿@chuān@H0",
+          "reading": "chuān",
+          "era": "H0",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "通透。",
+          "source_hint": "《说文》：「穿，通也。」"
+        },
+        {
+          "id": "穿@chuān@H1",
+          "reading": "chuān",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "凿穿。",
+          "source_hint": "《诗·召南·行露》「何以穿我屋」"
+        }
+      ]
+    },
+    {
+      "char": "馈",
+      "family": "04_boundary_gluing_feedback",
+      "readings": [
+        "kuì"
+      ],
+      "etymology_h0": "从食贵声。",
+      "unifying_core": "送过去，也送回来。",
+      "atlas_position": "对应只落在「反馈」。",
+      "senses": [
+        {
+          "id": "馈@kuì@H0",
+          "reading": "kuì",
+          "era": "H0",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "送食物。",
+          "source_hint": "《说文》：「饋，饷也。」"
+        },
+        {
+          "id": "馈@kuì@H1",
+          "reading": "kuì",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "馈赠。",
+          "source_hint": "《论语》「朋友之馈」"
+        },
+        {
+          "id": "馈@kuì@H4",
+          "reading": "kuì",
+          "era": "H4",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "反馈：输出又回到输入。",
+          "source_hint": "feedback"
+        }
+      ]
+    },
+    {
+      "char": "碍",
+      "family": "04_boundary_gluing_feedback",
+      "readings": [
+        "ài"
+      ],
+      "etymology_h0": "繁体作礙，从石疑声。",
+      "unifying_core": "卡住了，合不拢。",
+      "atlas_position": "两两都行，合起来不行。",
+      "senses": [
+        {
+          "id": "碍@ài@H0",
+          "reading": "ài",
+          "era": "H0",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "止住。",
+          "source_hint": "《说文》：「礙，止也。」"
+        },
+        {
+          "id": "碍@ài@H1",
+          "reading": "ài",
+          "era": "H1",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "阻碍。",
+          "source_hint": "通行义"
+        }
+      ]
     }
   ]
 }

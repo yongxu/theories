@@ -5716,6 +5716,755 @@
           "source_hint": "Dao.Core.Number.NumberGenesis.behEqIffContinuationSame"
         }
       ]
+    },
+    {
+      "char": "神",
+      "family": "07_walls_logic_particles",
+      "readings": [
+        "shén"
+      ],
+      "etymology_h0": "从示申声。",
+      "unifying_core": "说不清来由而有灵验的。",
+      "atlas_position": "信与不信都不由证明决定，不给对应。",
+      "senses": [
+        {
+          "id": "神@shén@H0",
+          "reading": "shén",
+          "era": "H0",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "U",
+          "status": "historical_only",
+          "gloss": "天神。",
+          "source_hint": "《说文》：「神，天神，引出万物者也。」"
+        },
+        {
+          "id": "神@shén@H1",
+          "reading": "shén",
+          "era": "H1",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "U",
+          "status": "historical_only",
+          "gloss": "神灵，也指变化莫测。",
+          "source_hint": "《易·系辞》「阴阳不测之谓神」"
+        }
+      ]
+    },
+    {
+      "char": "鬼",
+      "family": "07_walls_logic_particles",
+      "readings": [
+        "guǐ"
+      ],
+      "etymology_h0": "象人而大头之形。",
+      "unifying_core": "人死后被认为还在的那一面。",
+      "atlas_position": "库里没有死后之事，不给对应。",
+      "senses": [
+        {
+          "id": "鬼@guǐ@H0",
+          "reading": "guǐ",
+          "era": "H0",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "U",
+          "status": "historical_only",
+          "gloss": "人死所归。",
+          "source_hint": "《说文》：「鬼，人所归为鬼。」"
+        },
+        {
+          "id": "鬼@guǐ@H1",
+          "reading": "guǐ",
+          "era": "H1",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "U",
+          "status": "historical_only",
+          "gloss": "鬼魂。",
+          "source_hint": "《论语》「敬鬼神而远之」"
+        }
+      ]
+    },
+    {
+      "char": "妖",
+      "family": "07_walls_logic_particles",
+      "readings": [
+        "yāo"
+      ],
+      "etymology_h0": "《说文》作祅，从示。",
+      "unifying_core": "反常而被当作凶兆的。",
+      "atlas_position": "反常可以检出，凶兆是人加上去的，所以不给对应。",
+      "senses": [
+        {
+          "id": "妖@yāo@H0",
+          "reading": "yāo",
+          "era": "H0",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "U",
+          "status": "historical_only",
+          "gloss": "地上反常之物。",
+          "source_hint": "《说文》：「地反物为祅也。」"
+        },
+        {
+          "id": "妖@yāo@H1",
+          "reading": "yāo",
+          "era": "H1",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "U",
+          "status": "historical_only",
+          "gloss": "怪异、反常之事。",
+          "source_hint": "《左传》「人弃常则妖兴」"
+        }
+      ]
+    },
+    {
+      "char": "孽",
+      "family": "07_walls_logic_particles",
+      "readings": [
+        "niè"
+      ],
+      "etymology_h0": "从子薛声。",
+      "unifying_core": "旁生的，后来指祸根。",
+      "atlas_position": "是评判，不给对应。",
+      "senses": [
+        {
+          "id": "孽@niè@H0",
+          "reading": "niè",
+          "era": "H0",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "historical_only",
+          "gloss": "庶子。",
+          "source_hint": "《说文》：「孽，庶子也。」"
+        },
+        {
+          "id": "孽@niè@H1",
+          "reading": "niè",
+          "era": "H1",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "historical_only",
+          "gloss": "灾祸、罪孽。",
+          "source_hint": "《孟子》引《太甲》「天作孽，犹可违」"
+        }
+      ]
+    },
+    {
+      "char": "邪",
+      "family": "07_walls_logic_particles",
+      "readings": [
+        "xié"
+      ],
+      "etymology_h0": "从邑牙声，本是地名，借作不正。",
+      "unifying_core": "偏离被认作正的。",
+      "atlas_position": "先要有人定下什么是正。定理给不出这一步，不给对应。",
+      "senses": [
+        {
+          "id": "邪@xié@H0",
+          "reading": "xié",
+          "era": "H0",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "historical_only",
+          "gloss": "地名琅邪。",
+          "source_hint": "《说文》：「邪，琅邪郡。」"
+        },
+        {
+          "id": "邪@xié@H1",
+          "reading": "xié",
+          "era": "H1",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "historical_only",
+          "gloss": "不正。",
+          "source_hint": "《论语》「思无邪」"
+        }
+      ]
+    },
+    {
+      "char": "我",
+      "family": "07_walls_logic_particles",
+      "readings": [
+        "wǒ"
+      ],
+      "etymology_h0": "本象有齿的兵器，借作自称。",
+      "unifying_core": "说话的这一方。",
+      "atlas_position": "库里有「从哪里看」，没有「谁在说我」。从某处看不等于有个我，不给对应。",
+      "senses": [
+        {
+          "id": "我@wǒ@H0",
+          "reading": "wǒ",
+          "era": "H0",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "兵器之形，借作自称。",
+          "source_hint": "《说文》：「我，施身自谓也。」"
+        },
+        {
+          "id": "我@wǒ@H1",
+          "reading": "wǒ",
+          "era": "H1",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "自称，也指执着于己。",
+          "source_hint": "《论语》「毋意，毋必，毋固，毋我」"
+        }
+      ]
+    },
+    {
+      "char": "兮",
+      "family": "07_walls_logic_particles",
+      "readings": [
+        "xī"
+      ],
+      "etymology_h0": "从丂，上象气越之形。",
+      "unifying_core": "语气舒开的一停。",
+      "atlas_position": "语气不是命题，不给对应。",
+      "senses": [
+        {
+          "id": "兮@xī@H0",
+          "reading": "xī",
+          "era": "H0",
+          "slot": "adverb",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "语气停顿。",
+          "source_hint": "《说文》：「兮，语所稽也。」"
+        },
+        {
+          "id": "兮@xī@H1",
+          "reading": "xī",
+          "era": "H1",
+          "slot": "adverb",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "歌辞中的语气词。",
+          "source_hint": "《楚辞》「路漫漫其修远兮」"
+        }
+      ]
+    },
+    {
+      "char": "情",
+      "family": "07_walls_logic_particles",
+      "readings": [
+        "qíng"
+      ],
+      "etymology_h0": "从心青声。",
+      "unifying_core": "心里实有的动静，也指实况。",
+      "atlas_position": "喜怒没有模型；实况一面已归「实」。",
+      "senses": [
+        {
+          "id": "情@qíng@H0",
+          "reading": "qíng",
+          "era": "H0",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "人心所欲。",
+          "source_hint": "《说文》：「情，人之阴气有欲者。」"
+        },
+        {
+          "id": "情@qíng@H1",
+          "reading": "qíng",
+          "era": "H1",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "感情，也指实情。",
+          "source_hint": "《孟子》「物之不齐，物之情也」"
+        }
+      ]
+    },
+    {
+      "char": "美",
+      "family": "07_walls_logic_particles",
+      "readings": [
+        "měi"
+      ],
+      "etymology_h0": "从羊从大。",
+      "unifying_core": "看了、尝了觉得好。",
+      "atlas_position": "美不美随人，理由与「善」同，不重复给对应。",
+      "senses": [
+        {
+          "id": "美@měi@H0",
+          "reading": "měi",
+          "era": "H0",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "historical_only",
+          "gloss": "味甘。",
+          "source_hint": "《说文》：「美，甘也。」"
+        },
+        {
+          "id": "美@měi@H1",
+          "reading": "měi",
+          "era": "H1",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "historical_only",
+          "gloss": "美好。",
+          "source_hint": "《老子》「天下皆知美之为美，斯恶已」"
+        }
+      ]
+    },
+    {
+      "char": "善",
+      "family": "07_walls_logic_particles",
+      "readings": [
+        "shàn"
+      ],
+      "etymology_h0": "本从誩从羊。",
+      "unifying_core": "被认作好的。",
+      "atlas_position": "只收一条界线：不偏向任何取舍的规律，说不出哪种是善。",
+      "senses": [
+        {
+          "id": "善@shàn@H0",
+          "reading": "shàn",
+          "era": "H0",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "historical_only",
+          "gloss": "吉。",
+          "source_hint": "《说文》：「善，吉也。」"
+        },
+        {
+          "id": "善@shàn@H1",
+          "reading": "shàn",
+          "era": "H1",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "mapped",
+          "gloss": "善、好。",
+          "source_hint": "《老子》「上善若水」"
+        }
+      ]
+    },
+    {
+      "char": "质",
+      "family": "07_walls_logic_particles",
+      "readings": [
+        "zhì"
+      ],
+      "etymology_h0": "从贝从斦。",
+      "unifying_core": "本来的底子。",
+      "atlas_position": "只有「互质」对得上。",
+      "senses": [
+        {
+          "id": "质@zhì@H0",
+          "reading": "zhì",
+          "era": "H0",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "以物作押。",
+          "source_hint": "《说文》：「質，以物相赘。」"
+        },
+        {
+          "id": "质@zhì@H1",
+          "reading": "zhì",
+          "era": "H1",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "底子、质朴。",
+          "source_hint": "《论语》「质胜文则野」"
+        },
+        {
+          "id": "质@zhì@H4",
+          "reading": "zhì",
+          "era": "H4",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "质数、互质。",
+          "source_hint": "prime / coprime"
+        }
+      ]
+    },
+    {
+      "char": "丽",
+      "family": "07_walls_logic_particles",
+      "readings": [
+        "lì"
+      ],
+      "etymology_h0": "繁体作麗，从鹿。",
+      "unifying_core": "成对相附，后指好看。",
+      "atlas_position": "附丽一义近「依」；好看是评价，不给对应。",
+      "senses": [
+        {
+          "id": "丽@lì@H0",
+          "reading": "lì",
+          "era": "H0",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "historical_only",
+          "gloss": "结伴而行。",
+          "source_hint": "《说文》：「麗，旅行也。」"
+        },
+        {
+          "id": "丽@lì@H1",
+          "reading": "lì",
+          "era": "H1",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "historical_only",
+          "gloss": "附着，也指华美。",
+          "source_hint": "《易·离》「日月丽乎天」"
+        }
+      ]
+    },
+    {
+      "char": "雅",
+      "family": "07_walls_logic_particles",
+      "readings": [
+        "yǎ"
+      ],
+      "etymology_h0": "从隹牙声，本是鸟名。",
+      "unifying_core": "合乎所认的正。",
+      "atlas_position": "是评价，不给对应。",
+      "senses": [
+        {
+          "id": "雅@yǎ@H0",
+          "reading": "yǎ",
+          "era": "H0",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "historical_only",
+          "gloss": "乌鸦一类。",
+          "source_hint": "《说文》：「雅，楚乌也。」"
+        },
+        {
+          "id": "雅@yǎ@H1",
+          "reading": "yǎ",
+          "era": "H1",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "historical_only",
+          "gloss": "正，也指高尚。",
+          "source_hint": "《论语》「子所雅言」"
+        }
+      ]
+    },
+    {
+      "char": "儿",
+      "family": "07_walls_logic_particles",
+      "readings": [
+        "ér"
+      ],
+      "etymology_h0": "繁体作兒，象小儿头囟未合。",
+      "unifying_core": "孩子；今又作词尾。",
+      "atlas_position": "不给对应。",
+      "senses": [
+        {
+          "id": "儿@ér@H0",
+          "reading": "ér",
+          "era": "H0",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "孺子。",
+          "source_hint": "《说文》：「兒，孺子也。」"
+        },
+        {
+          "id": "儿@ér@H1",
+          "reading": "ér",
+          "era": "H1",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "小儿。",
+          "source_hint": "《老子》「能婴儿乎」"
+        }
+      ]
+    },
+    {
+      "char": "灵",
+      "family": "07_walls_logic_particles",
+      "readings": [
+        "líng"
+      ],
+      "etymology_h0": "繁体作靈，从玉或从巫。",
+      "unifying_core": "应得快，像有神。",
+      "atlas_position": "神灵一义不给对应。随处境而变见「灵活」。",
+      "senses": [
+        {
+          "id": "灵@líng@H0",
+          "reading": "líng",
+          "era": "H0",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "U",
+          "status": "historical_only",
+          "gloss": "以玉事神的巫。",
+          "source_hint": "《说文》：「靈，灵巫，以玉事神。」"
+        },
+        {
+          "id": "灵@líng@H1",
+          "reading": "líng",
+          "era": "H1",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "U",
+          "status": "historical_only",
+          "gloss": "神灵、灵验。",
+          "source_hint": "《老子》「神得一以灵」"
+        }
+      ]
+    },
+    {
+      "char": "魂",
+      "family": "07_walls_logic_particles",
+      "readings": [
+        "hún"
+      ],
+      "etymology_h0": "从鬼云声。",
+      "unifying_core": "离开身体还算是他的那一份。",
+      "atlas_position": "不给对应。",
+      "senses": [
+        {
+          "id": "魂@hún@H0",
+          "reading": "hún",
+          "era": "H0",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "U",
+          "status": "historical_only",
+          "gloss": "阳气。",
+          "source_hint": "《说文》：「魂，阳气也。」"
+        },
+        {
+          "id": "魂@hún@H1",
+          "reading": "hún",
+          "era": "H1",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "U",
+          "status": "historical_only",
+          "gloss": "魂魄。",
+          "source_hint": "《易·系辞》「游魂为变」"
+        }
+      ]
+    },
+    {
+      "char": "意",
+      "family": "07_walls_logic_particles",
+      "readings": [
+        "yì"
+      ],
+      "etymology_h0": "从心从音。",
+      "unifying_core": "心里想着、想要的。",
+      "atlas_position": "意思怎样定下来见「学习」；意愿是取舍，不给对应。",
+      "senses": [
+        {
+          "id": "意@yì@H0",
+          "reading": "yì",
+          "era": "H0",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "心志。",
+          "source_hint": "《说文》：「意，志也。」"
+        },
+        {
+          "id": "意@yì@H1",
+          "reading": "yì",
+          "era": "H1",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "心意、猜度。",
+          "source_hint": "《易·系辞》「言不尽意」"
+        }
+      ]
+    },
+    {
+      "char": "题",
+      "family": "07_walls_logic_particles",
+      "readings": [
+        "tí"
+      ],
+      "etymology_h0": "从页是声。",
+      "unifying_core": "写在最前面的。",
+      "atlas_position": "不给对应。",
+      "senses": [
+        {
+          "id": "题@tí@H0",
+          "reading": "tí",
+          "era": "H0",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "额头。",
+          "source_hint": "《说文》：「題，额也。」"
+        },
+        {
+          "id": "题@tí@H1",
+          "reading": "tí",
+          "era": "H1",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "额，也指题写、品评。",
+          "source_hint": "《韩非子·和氏》「题之以石」"
+        }
+      ]
+    },
+    {
+      "char": "呆",
+      "family": "07_walls_logic_particles",
+      "readings": [
+        "dāi"
+      ],
+      "etymology_h0": "后起义。",
+      "unifying_core": "不会跟着变。",
+      "atlas_position": "世界不变时，不变也行；见「灵活」。",
+      "senses": [
+        {
+          "id": "呆@dāi@H3",
+          "reading": "dāi",
+          "era": "H3",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "痴愚、不灵活。",
+          "source_hint": "通行义"
+        }
+      ],
+      "h0_exempt": true
+    },
+    {
+      "char": "嫒",
+      "family": "07_walls_logic_particles",
+      "readings": [
+        "ài"
+      ],
+      "etymology_h0": "从女爱声，后起字。",
+      "unifying_core": "对别人女儿的敬称。",
+      "atlas_position": "只是称呼，不给对应。",
+      "senses": [
+        {
+          "id": "嫒@ài@H3",
+          "reading": "ài",
+          "era": "H3",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "historical_only",
+          "gloss": "令嫒，称对方的女儿。",
+          "source_hint": "通行义"
+        }
+      ],
+      "h0_exempt": true
     }
   ]
 }

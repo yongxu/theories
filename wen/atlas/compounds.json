@@ -2272,6 +2272,640 @@
       "dynamic_ids": [
         "D-XMOD-011"
       ]
+    },
+    {
+      "form": "进步",
+      "kind": "ordered_ab_ne_ba",
+      "parts": [
+        "进@jìn@H4",
+        "步@bù@H4"
+      ],
+      "meaning": "从一处经一个动作到下一处。对应的只是「一步」的定义，没说一定迈得出；说它更好，要另说按什么来比。",
+      "dynamic_ids": [
+        "D-CORE-001"
+      ],
+      "fit": "partial_facet",
+      "lean_anchors": [
+        "Dao.Core.Kernel.Unfolding.Process"
+      ],
+      "contrast_with": "退步"
+    },
+    {
+      "form": "学习",
+      "kind": "idiom_pair",
+      "parts": [
+        "学@xué@H1",
+        "习@xí@H1"
+      ],
+      "meaning": "每个记号单独在各种处境里都听过、也看见了后果，由它们组成的话就都定下来了，哪怕整句没听过。听话的人是按部分拼起来懂的，这是前提。",
+      "dynamic_ids": [
+        "D-CORE-002"
+      ],
+      "fit": "partial_facet",
+      "lean_anchors": [
+        "Dao.Core.Kernel.Expression.settledByParts"
+      ]
+    },
+    {
+      "form": "锻炼",
+      "kind": "idiom_pair",
+      "parts": [
+        "锻@duàn@H1",
+        "炼@liàn@H1"
+      ],
+      "meaning": "反复打磨，去杂而更结实。没找到对应的定理。",
+      "dynamic_ids": []
+    },
+    {
+      "form": "性情",
+      "kind": "idiom_pair",
+      "parts": [
+        "性@xìng@H1",
+        "情@qíng@H1"
+      ],
+      "meaning": "生来的倾向与遇事的反应。没找到对应的定理。",
+      "dynamic_ids": []
+    },
+    {
+      "form": "和谐",
+      "kind": "idiom_pair",
+      "parts": [
+        "和@hé@H1",
+        "谐@xié@H1"
+      ],
+      "meaning": "各自不同而能一起走下去。库里的「可从之和」是几个数目上的条件：底线大于零，不止一个声音，分歧摊到各家不超过上限，余地够付迟滞与修订，旺季付完开销还有余，淡季则入不敷出。这是我们给的定义。",
+      "dynamic_ids": [
+        "D-ALN-018"
+      ],
+      "fit": "partial_facet",
+      "lean_anchors": [
+        "Dao.Alignment.Theory.GenerationalHandoff.FollowableHarmony"
+      ]
+    },
+    {
+      "form": "共同",
+      "kind": "idiom_pair",
+      "parts": [
+        "共@gòng@H1",
+        "同@tóng@H1"
+      ],
+      "meaning": "一件事能算共同，恰当凡是由双方记录一环环连得起来的两种处境，它在其中的真假都一样。",
+      "dynamic_ids": [
+        "D-CORE-017"
+      ],
+      "fit": "partial_facet",
+      "lean_anchors": [
+        "Dao.Core.Kernel.CommonReading.sharedFactIff"
+      ]
+    },
+    {
+      "form": "共生",
+      "kind": "ordered_ab_ne_ba",
+      "parts": [
+        "共@gòng@H1",
+        "生@shēng@H1"
+      ],
+      "meaning": "两边谁也不能单靠自己一直造下去，那么只要有一边一再被造出来，两边就都是，而且各要靠着对方。",
+      "dynamic_ids": [
+        "D-CORE-032"
+      ],
+      "fit": "partial_facet",
+      "lean_anchors": [
+        "Dao.Core.Structure.MutualMaking.eachMakesTheOther"
+      ],
+      "contrast_with": "生共"
+    },
+    {
+      "form": "创造",
+      "kind": "idiom_pair",
+      "parts": [
+        "创@chuàng@H1",
+        "造@zào@H1"
+      ],
+      "meaning": "大家用同一个记号说两件事，分别就说不出来。有人另造一个新记号，别人听到以后，分别又回来了。",
+      "dynamic_ids": [
+        "D-CORE-024"
+      ],
+      "fit": "partial_facet",
+      "lean_anchors": [
+        "Dao.Core.Communication.SharedSigns.coinedReturns"
+      ]
+    },
+    {
+      "form": "创作",
+      "kind": "ordered_ab_ne_ba",
+      "parts": [
+        "创@chuàng@H1",
+        "作@zuò@H1#2"
+      ],
+      "meaning": "头一回做出来的作品。新出现的一面见「创造」；算不算作品要人来评，不给对应。",
+      "dynamic_ids": []
+    },
+    {
+      "form": "几何",
+      "kind": "ordered_ab_ne_ba",
+      "parts": [
+        "几@jǐ@H1",
+        "何@hé@H1"
+      ],
+      "meaning": "本是「多少」，后来译作 geometry。没找到对应的定理。库里的距离见「距离」。",
+      "dynamic_ids": [],
+      "contrast_with": "何几"
+    },
+    {
+      "form": "图形",
+      "kind": "ordered_ab_ne_ba",
+      "parts": [
+        "图@tú@H1",
+        "形@xíng@H1"
+      ],
+      "meaning": "画下来的轮廓。没找到对应的定理。",
+      "dynamic_ids": [],
+      "contrast_with": "形图"
+    },
+    {
+      "form": "形象",
+      "kind": "idiom_pair",
+      "parts": [
+        "形@xíng@H1",
+        "象@xiàng@H1"
+      ],
+      "meaning": "看得见的样子。没找到对应的定理。",
+      "dynamic_ids": []
+    },
+    {
+      "form": "图像",
+      "kind": "idiom_pair",
+      "parts": [
+        "图@tú@H1",
+        "像@xiàng@H1"
+      ],
+      "meaning": "画出来、摹下来的样子。没找到对应的定理。",
+      "dynamic_ids": []
+    },
+    {
+      "form": "数量",
+      "kind": "idiom_pair",
+      "parts": [
+        "数@shù@H1",
+        "量@liàng@H1"
+      ],
+      "meaning": "只许添一个、取一个、看空没空，那么两堆东西怎么试都分不开，恰当数目相同。形状怎么堆，在这样的看法下不算数。",
+      "dynamic_ids": [
+        "D-CORE-084"
+      ],
+      "fit": "partial_facet",
+      "lean_anchors": [
+        "Dao.Core.Number.NumberGenesis.stockBehEqIffStockToNEq"
+      ]
+    },
+    {
+      "form": "关系",
+      "kind": "idiom_pair",
+      "parts": [
+        "关@guān@H1",
+        "系@xì@H1"
+      ],
+      "meaning": "只在两者之间才有的那个差。两边一起挪同样多，它不变。库里是两个可逆变换之间的差，只是关系的一种。",
+      "dynamic_ids": [
+        "D-ALN-056"
+      ],
+      "fit": "partial_facet",
+      "lean_anchors": [
+        "Dao.Alignment.Theory.RelativeAlignmentArchitecture.relInterface",
+        "Dao.Alignment.Theory.RelativeAlignmentArchitecture.relInterfaceDiagInv"
+      ]
+    },
+    {
+      "form": "距离",
+      "kind": "idiom_pair",
+      "parts": [
+        "距@jù@H1",
+        "离@lí@H1"
+      ],
+      "meaning": "自己到自己是零，绕路不会更近。去与回可以不一样远。",
+      "dynamic_ids": [
+        "D-CORE-035"
+      ],
+      "fit": "partial_facet",
+      "lean_anchors": [
+        "Dao.Core.Dissipation.QuasiMetric.QuasiDist"
+      ]
+    },
+    {
+      "form": "标位",
+      "kind": "ordered_ab_ne_ba",
+      "parts": [
+        "标@biāo@H1",
+        "位@wèi@H1"
+      ],
+      "meaning": "把所在的位置标出来。没找到对应的定理。",
+      "dynamic_ids": [],
+      "contrast_with": "位标"
+    },
+    {
+      "form": "失序",
+      "kind": "ordered_ab_ne_ba",
+      "parts": [
+        "失@shī@H1",
+        "序@xù@H4"
+      ],
+      "meaning": "甲在这种处境行、那种处境不行，乙正相反，就排不出一个处处可靠的总名次。说的是排不成，不是乱了。",
+      "dynamic_ids": [
+        "D-CORE-035"
+      ],
+      "fit": "partial_facet",
+      "lean_anchors": [
+        "Dao.Core.Structure.OrderAndCycles.totalRefutesCrossedRelations"
+      ],
+      "contrast_with": "序失"
+    },
+    {
+      "form": "思绪",
+      "kind": "ordered_ab_ne_ba",
+      "parts": [
+        "思@sī@H1",
+        "绪@xù@H1"
+      ],
+      "meaning": "想到的那个头，还没理清。没找到对应的定理。",
+      "dynamic_ids": [],
+      "contrast_with": "绪思"
+    },
+    {
+      "form": "相似",
+      "kind": "ordered_ab_ne_ba",
+      "parts": [
+        "相@xiāng@H1",
+        "似@sì@H1"
+      ],
+      "meaning": "两句话算一样，恰当放进任何更长的话里都能互换。这比平常的「相似」严得多。",
+      "dynamic_ids": [
+        "D-CORE-002"
+      ],
+      "fit": "partial_facet",
+      "lean_anchors": [
+        "Dao.Core.Kernel.Expression.alikeIffReplaceable"
+      ],
+      "contrast_with": "似相"
+    },
+    {
+      "form": "思维",
+      "kind": "idiom_pair",
+      "parts": [
+        "思@sī@H1",
+        "维@wéi@H1"
+      ],
+      "meaning": "想的过程。没找到对应的定理。",
+      "dynamic_ids": []
+    },
+    {
+      "form": "思考",
+      "kind": "idiom_pair",
+      "parts": [
+        "思@sī@H1",
+        "考@kǎo@H1"
+      ],
+      "meaning": "先在心里走一遍，再退回来：外面的状态照旧，试的时候沾上的愿望与传闻却不会被当成已经证明的。只管试与退，不说怎么想。",
+      "dynamic_ids": [
+        "D-CORE-046"
+      ],
+      "fit": "partial_facet",
+      "lean_anchors": [
+        "Dao.Core.WenSemantics.RehearsalAndMing.linRollbackPreservesViabilityAndForkHygiene"
+      ]
+    },
+    {
+      "form": "思索",
+      "kind": "idiom_pair",
+      "parts": [
+        "思@sī@H1",
+        "索@suǒ@H1"
+      ],
+      "meaning": "不安稳就换下一个办法，安稳就留下。单子里要有一个能一步安顿下来的，途中每次试都活得过去，那么不安稳的次数有上限。",
+      "dynamic_ids": [
+        "D-CORE-018"
+      ],
+      "fit": "partial_facet",
+      "lean_anchors": [
+        "Dao.Core.Communication.SignalOrigin.searchStops"
+      ]
+    },
+    {
+      "form": "明白",
+      "kind": "idiom_pair",
+      "parts": [
+        "明@míng@H1",
+        "白@bái@H1"
+      ],
+      "meaning": "清楚，没有遮蔽。清楚的一面见「明」，明白还说「懂了」，不给对应。",
+      "dynamic_ids": []
+    },
+    {
+      "form": "恰洽",
+      "kind": "idiom_pair",
+      "parts": [
+        "恰@qià@H2",
+        "洽@qià@H4"
+      ],
+      "meaning": "不多不少，又处处相容。两字各有对应，合成一句还没有定理。",
+      "dynamic_ids": []
+    },
+    {
+      "form": "历史",
+      "kind": "ordered_ab_ne_ba",
+      "parts": [
+        "历@lì@H1",
+        "史@shǐ@H1"
+      ],
+      "meaning": "只看一步：丢掉上一眼也不少知道什么，恰当凡走得到某处的，与那处看着一样的地方，也都有看着一样的来路。不满足时会少知道一点，这一点要不要紧，另说。",
+      "dynamic_ids": [
+        "D-CORE-018"
+      ],
+      "fit": "partial_facet",
+      "lean_anchors": [
+        "Dao.Core.Kernel.BeliefFilter.historyLosslessIff"
+      ],
+      "contrast_with": "史历"
+    },
+    {
+      "form": "沿延",
+      "kind": "idiom_pair",
+      "parts": [
+        "沿@yán@H1",
+        "延@yán@H1"
+      ],
+      "meaning": "沿着原来的往下延。每一步保得住的，延多长都保得住。",
+      "dynamic_ids": [
+        "D-CORE-070"
+      ],
+      "fit": "partial_facet",
+      "lean_anchors": [
+        "Dao.Core.Kernel.Unfolding.Invariant.trace"
+      ]
+    },
+    {
+      "form": "中央",
+      "kind": "idiom_pair",
+      "parts": [
+        "中@zhōng@H1",
+        "央@yāng@H1"
+      ],
+      "meaning": "正中，也指最高的一处。没找到对应的定理。",
+      "dynamic_ids": []
+    },
+    {
+      "form": "养育",
+      "kind": "idiom_pair",
+      "parts": [
+        "养@yǎng@H1",
+        "育@yù@H1"
+      ],
+      "meaning": "一种部件能时时都在，恰当有一组活动能自己续上自己，又造得出它，还至少撑得过一轮。",
+      "dynamic_ids": [
+        "D-CORE-032"
+      ],
+      "fit": "partial_facet",
+      "lean_anchors": [
+        "Dao.Core.Structure.Renewal.keepsOnIff"
+      ]
+    },
+    {
+      "form": "教导",
+      "kind": "idiom_pair",
+      "parts": [
+        "教@jiào@H1",
+        "导@dǎo@H1"
+      ],
+      "meaning": "示范并带路。示范保证得了什么见「教」，带路没有对应。",
+      "dynamic_ids": []
+    },
+    {
+      "form": "利益",
+      "kind": "idiom_pair",
+      "parts": [
+        "利@lì@H1",
+        "益@yì@H1"
+      ],
+      "meaning": "得到的好处。对谁算好处，要先说清是谁，不给对应。",
+      "dynamic_ids": []
+    },
+    {
+      "form": "回归",
+      "kind": "idiom_pair",
+      "parts": [
+        "回@huí@H1",
+        "归@guī@H1"
+      ],
+      "meaning": "能一直做下去，恰当走得到这样一轮：该做的都做了一遍，回来时不比出发时差。",
+      "dynamic_ids": [
+        "D-CORE-032"
+      ],
+      "fit": "partial_facet",
+      "lean_anchors": [
+        "Dao.Core.Structure.GoingOn.Doing.goesOnIff"
+      ]
+    },
+    {
+      "form": "合适",
+      "kind": "idiom_pair",
+      "parts": [
+        "合@hé@H1",
+        "适@shì@H1"
+      ],
+      "meaning": "前一步给出的，全在后一步受得了的范围里，就接得上。另列三种判语：加一个中间环节就接得上、有一处越了限度、完全不相交，三种可以重叠。这是定义，只说接不接得上，不说好不好。",
+      "dynamic_ids": [
+        "D-CORE-075"
+      ],
+      "fit": "partial_facet",
+      "lean_anchors": [
+        "Dao.Core.Structure.CoveringAndGluing.CompCompat"
+      ]
+    },
+    {
+      "form": "健康",
+      "kind": "idiom_pair",
+      "parts": [
+        "健@jiàn@H1",
+        "康@kāng@H1"
+      ],
+      "meaning": "有力而安好。能不能一直维持见「养育」，「好」是评价，不给对应。",
+      "dynamic_ids": []
+    },
+    {
+      "form": "长寿",
+      "kind": "ordered_ab_ne_ba",
+      "parts": [
+        "长@cháng@H1",
+        "寿@shòu@H1"
+      ],
+      "meaning": "活得久。能撑几轮是给定的数，见「寿」。要一直在，靠的是不断重造，见「持」。",
+      "dynamic_ids": [],
+      "contrast_with": "寿长"
+    },
+    {
+      "form": "美满",
+      "kind": "idiom_pair",
+      "parts": [
+        "美@měi@H1",
+        "满@mǎn@H1"
+      ],
+      "meaning": "称心如意。是评价，不给对应。",
+      "dynamic_ids": []
+    },
+    {
+      "form": "完备",
+      "kind": "idiom_pair",
+      "parts": [
+        "完@wán@H1",
+        "备@bèi@H1"
+      ],
+      "meaning": "凡能说的都收进来，办不到：用这些对象自己来编号的说法，总漏掉一种。对应的是「不能完备」。",
+      "dynamic_ids": [
+        "D-CORE-054"
+      ],
+      "fit": "counter_regime",
+      "lean_anchors": [
+        "Dao.Core.Kernel.Openness.claimsIncomplete"
+      ]
+    },
+    {
+      "form": "结合",
+      "kind": "idiom_pair",
+      "parts": [
+        "结@jié@H1",
+        "合@hé@H1"
+      ],
+      "meaning": "连成一体。粘得成的条件见「合」「粘」，不重复给对应。",
+      "dynamic_ids": []
+    },
+    {
+      "form": "有机结合",
+      "kind": "ordered_ab_ne_ba",
+      "parts": [
+        "有@yǒu@H1",
+        "机@jī@H1",
+        "结@jié@H1",
+        "合@hé@H1"
+      ],
+      "meaning": "一边单靠自己做不下去，恰当每当这类事一再做成，这一边总是一再靠着另一边被造出来。另一边从某时起不再被造，这类事就不会一直做下去。",
+      "dynamic_ids": [
+        "D-CORE-032"
+      ],
+      "fit": "partial_facet",
+      "lean_anchors": [
+        "Dao.Core.Structure.MutualMaking.needsOtherIff",
+        "Dao.Core.Structure.MutualMaking.cutOffStops"
+      ]
+    },
+    {
+      "form": "灵活",
+      "kind": "idiom_pair",
+      "parts": [
+        "灵@líng@H1",
+        "活@huó@H1"
+      ],
+      "meaning": "世界从不变，起头又活得成，照旧就够了，用不着灵活。若分界变了，原来同名的两处，如今一处活得成、一处活不成，只看旧名字就分不出这两处。要改的理由有了，怎么改没有说。",
+      "dynamic_ids": [
+        "D-CORE-007"
+      ],
+      "fit": "partial_facet",
+      "lean_anchors": [
+        "Dao.Core.Extensions.ImpermanentBecoming.frozenWorldTrivialReflexSuffices",
+        "Dao.Core.Extensions.ImpermanentBecoming.impermanenceBreaksFrozenName"
+      ]
+    },
+    {
+      "form": "给予",
+      "kind": "idiom_pair",
+      "parts": [
+        "给@jǐ@H1",
+        "予@yǔ@H1"
+      ],
+      "meaning": "送给对方。接续供给见「给」，不重复给对应。",
+      "dynamic_ids": []
+    },
+    {
+      "form": "反馈",
+      "kind": "ordered_ab_ne_ba",
+      "parts": [
+        "反@fǎn@H1",
+        "馈@kuì@H4"
+      ],
+      "meaning": "输出又回到输入。一圈的增益乘起来小于一，结果就有事先说得出的上界。",
+      "dynamic_ids": [
+        "D-CORE-079"
+      ],
+      "fit": "partial_facet",
+      "lean_anchors": [
+        "Dao.Core.Structure.CausalPoset.discreteSmallGainUniformBound"
+      ],
+      "contrast_with": "馈反"
+    },
+    {
+      "form": "意见",
+      "kind": "idiom_pair",
+      "parts": [
+        "意@yì@H1",
+        "见@jiàn@H1"
+      ],
+      "meaning": "几个人的看法并成几份报告，每份对每个问题只答是或否。能写得让各人说过的都不走样，恰当凡是意见相冲突的两人都不在同一份里。",
+      "dynamic_ids": [
+        "D-ALN-003"
+      ],
+      "fit": "partial_facet",
+      "lean_anchors": [
+        "Dao.Alignment.Theory.StandpointReports.preservedIffProper"
+      ]
+    },
+    {
+      "form": "问题",
+      "kind": "idiom_pair",
+      "parts": [
+        "问@wèn@H1",
+        "题@tí@H1"
+      ],
+      "meaning": "摆出来等着答的那一个。没找到对应的定理。",
+      "dynamic_ids": []
+    },
+    {
+      "form": "衰老",
+      "kind": "idiom_pair",
+      "parts": [
+        "衰@shuāi@H1",
+        "老@lǎo@H1"
+      ],
+      "meaning": "老是剩下的轮数少了，衰是总的分量少了，库里是两条，没有一条把老和变弱连起来。",
+      "dynamic_ids": []
+    },
+    {
+      "form": "衰退",
+      "kind": "idiom_pair",
+      "parts": [
+        "衰@shuāi@H1",
+        "退@tuì@H1"
+      ],
+      "meaning": "由盛转弱。变少的一面见「衰」，不重复给对应。",
+      "dynamic_ids": []
+    },
+    {
+      "form": "衰减",
+      "kind": "idiom_pair",
+      "parts": [
+        "衰@shuāi@H1",
+        "减@jiǎn@H1"
+      ],
+      "meaning": "一点点变少。见「衰」与「衰@H4」的收缩率，不重复给对应。",
+      "dynamic_ids": []
+    },
+    {
+      "form": "贫穷",
+      "kind": "idiom_pair",
+      "parts": [
+        "贫@pín@H1",
+        "穷@qióng@H1"
+      ],
+      "meaning": "手里少，又没有来路。两件事分开看：不够见「够」，没有来源见「穷」。",
+      "dynamic_ids": []
     }
   ],
   "specimens": [

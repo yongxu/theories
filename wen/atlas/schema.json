@@ -306,6 +306,13 @@
         "dynamic_ids": {
           "type": "array",
           "items": { "$ref": "#/$defs/dynamicId" }
+        },
+        "lean_anchors": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 },
+          "description": "The exact public declarations this word points at, inside the modules of its dynamics."
         }
       }
     },

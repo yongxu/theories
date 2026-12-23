@@ -4217,6 +4217,222 @@
           "source_hint": "fast path"
         }
       ]
+    },
+    {
+      "char": "锻",
+      "family": "05_quant_learning_dynamics",
+      "readings": [
+        "duàn"
+      ],
+      "etymology_h0": "从金段声。",
+      "unifying_core": "打了再打，使之成形。",
+      "atlas_position": "没找到「反复敲打而变结实」的定理。",
+      "senses": [
+        {
+          "id": "锻@duàn@H0",
+          "reading": "duàn",
+          "era": "H0",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "打铁。",
+          "source_hint": "《说文》：「锻，小冶也。」"
+        },
+        {
+          "id": "锻@duàn@H1",
+          "reading": "duàn",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "锤打。",
+          "source_hint": "《庄子·列御寇》「取石来锻之」"
+        }
+      ]
+    },
+    {
+      "char": "炼",
+      "family": "05_quant_learning_dynamics",
+      "readings": [
+        "liàn"
+      ],
+      "etymology_h0": "从火柬声，字亦作鍊。",
+      "unifying_core": "用火去掉杂质。",
+      "atlas_position": "「练」已对应精简表征，「炼」去杂的一面没有单独的定理。",
+      "senses": [
+        {
+          "id": "炼@liàn@H0",
+          "reading": "liàn",
+          "era": "H0",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "熔冶金属。",
+          "source_hint": "《说文》：「炼，铄治金也。」"
+        },
+        {
+          "id": "炼@liàn@H1",
+          "reading": "liàn",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "冶炼、去杂。",
+          "source_hint": "《淮南子》「炼五色石以补苍天」"
+        }
+      ]
+    },
+    {
+      "char": "零",
+      "family": "05_quant_learning_dynamics",
+      "readings": [
+        "líng"
+      ],
+      "etymology_h0": "从雨令声。",
+      "unifying_core": "加上它等于没加。",
+      "atlas_position": "什么算零，要看用什么来看。",
+      "senses": [
+        {
+          "id": "零@líng@H0",
+          "reading": "líng",
+          "era": "H0",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "零落之雨。",
+          "source_hint": "《说文》：「零，余雨也。」"
+        },
+        {
+          "id": "零@líng@H1",
+          "reading": "líng",
+          "era": "H1",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "落下。",
+          "source_hint": "《诗·鄘风·定之方中》「灵雨既零」"
+        },
+        {
+          "id": "零@líng@H4",
+          "reading": "líng",
+          "era": "H4",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "数字零：添上它看不出变化。",
+          "source_hint": "zero"
+        }
+      ]
+    },
+    {
+      "char": "教",
+      "family": "05_quant_learning_dynamics",
+      "readings": [
+        "jiào"
+      ],
+      "etymology_h0": "从攴从孝。",
+      "unifying_core": "做给人看，让人会。",
+      "atlas_position": "示范保证得了什么。",
+      "senses": [
+        {
+          "id": "教@jiào@H0",
+          "reading": "jiào",
+          "era": "H0",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "上施下效。",
+          "source_hint": "《说文》：「教，上所施，下所效也。」"
+        },
+        {
+          "id": "教@jiào@H1",
+          "reading": "jiào",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "教诲、教授。",
+          "source_hint": "《论语》「有教无类」"
+        }
+      ]
+    },
+    {
+      "char": "导",
+      "family": "05_quant_learning_dynamics",
+      "readings": [
+        "dǎo"
+      ],
+      "etymology_h0": "从寸道声。",
+      "unifying_core": "在前面带路。",
+      "atlas_position": "带路没有对应；导数有。",
+      "senses": [
+        {
+          "id": "导@dǎo@H0",
+          "reading": "dǎo",
+          "era": "H0",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "引导。",
+          "source_hint": "《说文》：「導，导引也。」"
+        },
+        {
+          "id": "导@dǎo@H1",
+          "reading": "dǎo",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "引导、疏导。",
+          "source_hint": "《论语》「道之以德」（道同导）"
+        },
+        {
+          "id": "导@dǎo@H4",
+          "reading": "dǎo",
+          "era": "H4",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "导数、求导。",
+          "source_hint": "derivative"
+        }
+      ]
     }
   ]
 }

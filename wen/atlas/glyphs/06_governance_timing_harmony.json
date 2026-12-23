@@ -5865,6 +5865,475 @@
           "source_hint": "《论语》「耻躬之不逮也」"
         }
       ]
+    },
+    {
+      "char": "鼎",
+      "family": "06_governance_timing_harmony",
+      "readings": [
+        "dǐng"
+      ],
+      "etymology_h0": "象鼎之形。",
+      "unifying_core": "三足而立。",
+      "atlas_position": "三足撑得稳没有定理。三方两两相安、合起来却不成，见「碍」。",
+      "senses": [
+        {
+          "id": "鼎@dǐng@H0",
+          "reading": "dǐng",
+          "era": "H0",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "三足烹器。",
+          "source_hint": "《说文》：「鼎，三足两耳，和五味之宝器也。」"
+        },
+        {
+          "id": "鼎@dǐng@H1",
+          "reading": "dǐng",
+          "era": "H1",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "鼎，也指政权。",
+          "source_hint": "《左传》「问鼎之大小轻重」"
+        }
+      ]
+    },
+    {
+      "char": "泰",
+      "family": "06_governance_timing_harmony",
+      "readings": [
+        "tài"
+      ],
+      "etymology_h0": "从水从廾，大声。",
+      "unifying_core": "通而安。",
+      "atlas_position": "上下相通见「通」；安乐是评价，不给对应。",
+      "senses": [
+        {
+          "id": "泰@tài@H0",
+          "reading": "tài",
+          "era": "H0",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "滑。",
+          "source_hint": "《说文》：「泰，滑也。」"
+        },
+        {
+          "id": "泰@tài@H1",
+          "reading": "tài",
+          "era": "H1",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "通泰、安舒。",
+          "source_hint": "《易·泰》「天地交，泰」"
+        }
+      ]
+    },
+    {
+      "char": "王",
+      "family": "06_governance_timing_harmony",
+      "readings": [
+        "wáng"
+      ],
+      "etymology_h0": "字源说法不一，或说象斧钺。",
+      "unifying_core": "众人所归的那一位。",
+      "atlas_position": "是制度，不是定理。",
+      "senses": [
+        {
+          "id": "王@wáng@H0",
+          "reading": "wáng",
+          "era": "H0",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "historical_only",
+          "gloss": "天下归往之人。",
+          "source_hint": "《说文》：「王，天下所归往也。」"
+        },
+        {
+          "id": "王@wáng@H1",
+          "reading": "wáng",
+          "era": "H1",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "historical_only",
+          "gloss": "君王。",
+          "source_hint": "《诗·小雅·北山》「率土之滨，莫非王臣」"
+        }
+      ]
+    },
+    {
+      "char": "霸",
+      "family": "06_governance_timing_harmony",
+      "readings": [
+        "bà"
+      ],
+      "etymology_h0": "从月䨣声，本指月初之光。",
+      "unifying_core": "以力居首。",
+      "atlas_position": "占去别人份额的一面见「占」。",
+      "senses": [
+        {
+          "id": "霸@bà@H0",
+          "reading": "bà",
+          "era": "H0",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "historical_only",
+          "gloss": "新月之光。",
+          "source_hint": "《说文》：「霸，月始生，霸然也。」"
+        },
+        {
+          "id": "霸@bà@H1",
+          "reading": "bà",
+          "era": "H1",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "historical_only",
+          "gloss": "诸侯之长。",
+          "source_hint": "《孟子》「以力假仁者霸」"
+        }
+      ]
+    },
+    {
+      "char": "武",
+      "family": "06_governance_timing_harmony",
+      "readings": [
+        "wǔ"
+      ],
+      "etymology_h0": "从止从戈。",
+      "unifying_core": "动用兵力，也指止息兵争。",
+      "atlas_position": "没找到合适的定理。",
+      "senses": [
+        {
+          "id": "武@wǔ@H0",
+          "reading": "wǔ",
+          "era": "H0",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "historical_only",
+          "gloss": "止戈。",
+          "source_hint": "《说文》引楚庄王：「止戈为武。」"
+        },
+        {
+          "id": "武@wǔ@H1",
+          "reading": "wǔ",
+          "era": "H1",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "historical_only",
+          "gloss": "勇武、用兵。",
+          "source_hint": "《论语》「谓武，尽美矣，未尽善也」"
+        }
+      ]
+    },
+    {
+      "char": "士",
+      "family": "06_governance_timing_harmony",
+      "readings": [
+        "shì"
+      ],
+      "etymology_h0": "字源说法不一。",
+      "unifying_core": "担得起事的人。",
+      "atlas_position": "是身份，不是定理。",
+      "senses": [
+        {
+          "id": "士@shì@H0",
+          "reading": "shì",
+          "era": "H0",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "historical_only",
+          "gloss": "任事。",
+          "source_hint": "《说文》：「士，事也。」"
+        },
+        {
+          "id": "士@shì@H1",
+          "reading": "shì",
+          "era": "H1",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "historical_only",
+          "gloss": "士人、武士。",
+          "source_hint": "《论语》「士不可以不弘毅」"
+        }
+      ]
+    },
+    {
+      "char": "官",
+      "family": "06_governance_timing_harmony",
+      "readings": [
+        "guān"
+      ],
+      "etymology_h0": "从宀从𠂤。",
+      "unifying_core": "替公家办事的位置。",
+      "atlas_position": "授权与收回见「任」「权」。",
+      "senses": [
+        {
+          "id": "官@guān@H0",
+          "reading": "guān",
+          "era": "H0",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "historical_only",
+          "gloss": "事君之吏。",
+          "source_hint": "《说文》：「官，吏事君也。」"
+        },
+        {
+          "id": "官@guān@H1",
+          "reading": "guān",
+          "era": "H1",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "historical_only",
+          "gloss": "官职、官府。",
+          "source_hint": "《论语》「官事不摄」"
+        }
+      ]
+    },
+    {
+      "char": "吏",
+      "family": "06_governance_timing_harmony",
+      "readings": [
+        "lì"
+      ],
+      "etymology_h0": "与史、事同源。",
+      "unifying_core": "经手办事的人。",
+      "atlas_position": "与「官」同，不给对应。",
+      "senses": [
+        {
+          "id": "吏@lì@H0",
+          "reading": "lì",
+          "era": "H0",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "historical_only",
+          "gloss": "治人者。",
+          "source_hint": "《说文》：「吏，治人者也。」"
+        },
+        {
+          "id": "吏@lì@H1",
+          "reading": "lì",
+          "era": "H1",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "historical_only",
+          "gloss": "官吏。",
+          "source_hint": "《左传》「王使委于三吏」"
+        }
+      ]
+    },
+    {
+      "char": "战",
+      "family": "06_governance_timing_harmony",
+      "readings": [
+        "zhàn"
+      ],
+      "etymology_h0": "繁体作戰，从戈單声。简体改从占。",
+      "unifying_core": "两方以力相争。",
+      "atlas_position": "没找到合适的定理。",
+      "senses": [
+        {
+          "id": "战@zhàn@H0",
+          "reading": "zhàn",
+          "era": "H0",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "historical_only",
+          "gloss": "相斗。",
+          "source_hint": "《说文》：「戰，斗也。」"
+        },
+        {
+          "id": "战@zhàn@H1",
+          "reading": "zhàn",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "historical_only",
+          "gloss": "作战，也指惧抖。",
+          "source_hint": "《孙子》「不战而屈人之兵」"
+        }
+      ]
+    },
+    {
+      "char": "适",
+      "family": "06_governance_timing_harmony",
+      "readings": [
+        "shì"
+      ],
+      "etymology_h0": "繁体作適，从辵啻声。",
+      "unifying_core": "去到那里，正合得上。",
+      "atlas_position": "库里证到的是出了乱子就换、换到不出乱子为止。凭什么算合适仍是前提，不是结论。",
+      "senses": [
+        {
+          "id": "适@shì@H0",
+          "reading": "shì",
+          "era": "H0",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "往。",
+          "source_hint": "《说文》：「適，之也。」"
+        },
+        {
+          "id": "适@shì@H1",
+          "reading": "shì",
+          "era": "H1",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "前往，也指合宜。",
+          "source_hint": "《诗·郑风·野有蔓草》「适我愿兮」"
+        }
+      ]
+    },
+    {
+      "char": "优",
+      "family": "06_governance_timing_harmony",
+      "readings": [
+        "yōu"
+      ],
+      "etymology_h0": "从人憂声。",
+      "unifying_core": "有余，后指更好。",
+      "atlas_position": "只在「停得多晚」上比较。",
+      "senses": [
+        {
+          "id": "优@yōu@H0",
+          "reading": "yōu",
+          "era": "H0",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "充足。",
+          "source_hint": "《说文》：「優，饶也。」"
+        },
+        {
+          "id": "优@yōu@H1",
+          "reading": "yōu",
+          "era": "H1",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "有余、充裕。",
+          "source_hint": "《论语》「学而优则仕」"
+        },
+        {
+          "id": "优@yōu@H4",
+          "reading": "yōu",
+          "era": "H4",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "最优：满足约束者之中没有更好的。",
+          "source_hint": "optimal"
+        }
+      ]
+    },
+    {
+      "char": "备",
+      "family": "06_governance_timing_harmony",
+      "readings": [
+        "bèi"
+      ],
+      "etymology_h0": "繁体作備，从人𤰇声。",
+      "unifying_core": "该有的都先有了。",
+      "atlas_position": "预备的最迟时刻见「逮」「迟」。",
+      "senses": [
+        {
+          "id": "备@bèi@H0",
+          "reading": "bèi",
+          "era": "H0",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "谨慎。",
+          "source_hint": "《说文》：「備，慎也。」"
+        },
+        {
+          "id": "备@bèi@H1",
+          "reading": "bèi",
+          "era": "H1",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "齐备、预备。",
+          "source_hint": "《左传》「有备无患」"
+        }
+      ]
     }
   ]
 }

@@ -3900,6 +3900,476 @@
           "source_hint": "《诗·大雅·民劳》「式遏寇虐」"
         }
       ]
+    },
+    {
+      "char": "忍",
+      "family": "03_dissipation_viability",
+      "readings": [
+        "rěn"
+      ],
+      "etymology_h0": "从心刃声。",
+      "unifying_core": "受得住而不发作。",
+      "atlas_position": "库里有等待和代价，没有「受着」。",
+      "senses": [
+        {
+          "id": "忍@rěn@H0",
+          "reading": "rěn",
+          "era": "H0",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "historical_only",
+          "gloss": "能耐。",
+          "source_hint": "《说文》：「忍，能也。」"
+        },
+        {
+          "id": "忍@rěn@H1",
+          "reading": "rěn",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "historical_only",
+          "gloss": "忍耐，也指狠心。",
+          "source_hint": "《论语》「小不忍则乱大谋」"
+        }
+      ]
+    },
+    {
+      "char": "韧",
+      "family": "03_dissipation_viability",
+      "readings": [
+        "rèn"
+      ],
+      "etymology_h0": "从韦刃声。",
+      "unifying_core": "打击之后还在。",
+      "atlas_position": "对应落在「打不光」这一面。",
+      "senses": [
+        {
+          "id": "韧@rèn@H0",
+          "reading": "rèn",
+          "era": "H0",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "柔软而结实。",
+          "source_hint": "《说文》新附：「韧，柔而固也。」"
+        },
+        {
+          "id": "韧@rèn@H1",
+          "reading": "rèn",
+          "era": "H1",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "坚韧不断。",
+          "source_hint": "通行义"
+        }
+      ]
+    },
+    {
+      "char": "丰",
+      "family": "03_dissipation_viability",
+      "readings": [
+        "fēng"
+      ],
+      "etymology_h0": "繁体作豐，象豆中盛满之形。",
+      "unifying_core": "多而满。",
+      "atlas_position": "「盛」「满」已有对应，不重复。",
+      "senses": [
+        {
+          "id": "丰@fēng@H0",
+          "reading": "fēng",
+          "era": "H0",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "豆中丰满。",
+          "source_hint": "《说文》：「豐，豆之丰满者也。」"
+        },
+        {
+          "id": "丰@fēng@H1",
+          "reading": "fēng",
+          "era": "H1",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "丰盛、丰足。",
+          "source_hint": "《易·丰》「丰，大也」"
+        }
+      ]
+    },
+    {
+      "char": "育",
+      "family": "03_dissipation_viability",
+      "readings": [
+        "yù"
+      ],
+      "etymology_h0": "从𠫓肉声，字亦作毓。",
+      "unifying_core": "养到它自己续得上。",
+      "atlas_position": "部件怎样才能一直在，见「养育」；养大一面没有对应。",
+      "senses": [
+        {
+          "id": "育@yù@H0",
+          "reading": "yù",
+          "era": "H0",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "养子使善。",
+          "source_hint": "《说文》：「育，养子使作善也。」"
+        },
+        {
+          "id": "育@yù@H1",
+          "reading": "yù",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "生育、养育。",
+          "source_hint": "《诗·小雅·蓼莪》「长我育我」"
+        }
+      ]
+    },
+    {
+      "char": "力",
+      "family": "03_dissipation_viability",
+      "readings": [
+        "lì"
+      ],
+      "etymology_h0": "字源说法不一，或说象耒。",
+      "unifying_core": "使得动的那股劲。",
+      "atlas_position": "力学没有模型。能不能做见「能」。",
+      "senses": [
+        {
+          "id": "力@lì@H0",
+          "reading": "lì",
+          "era": "H0",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "筋力。",
+          "source_hint": "《说文》：「力，筋也。」"
+        },
+        {
+          "id": "力@lì@H1",
+          "reading": "lì",
+          "era": "H1",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "力气、尽力。",
+          "source_hint": "《论语》「骥不称其力」"
+        }
+      ]
+    },
+    {
+      "char": "健",
+      "family": "03_dissipation_viability",
+      "readings": [
+        "jiàn"
+      ],
+      "etymology_h0": "从人建声。",
+      "unifying_core": "有力而不停。",
+      "atlas_position": "能一直做下去的条件见「续」。健康还含评价，不给对应。",
+      "senses": [
+        {
+          "id": "健@jiàn@H0",
+          "reading": "jiàn",
+          "era": "H0",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "强有力。",
+          "source_hint": "《说文》：「健，伉也。」"
+        },
+        {
+          "id": "健@jiàn@H1",
+          "reading": "jiàn",
+          "era": "H1",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "刚健。",
+          "source_hint": "《易·乾》「天行健」"
+        }
+      ]
+    },
+    {
+      "char": "康",
+      "family": "03_dissipation_viability",
+      "readings": [
+        "kāng"
+      ],
+      "etymology_h0": "糠的本字。",
+      "unifying_core": "安而无病。",
+      "atlas_position": "安乐是评价，不给对应。",
+      "senses": [
+        {
+          "id": "康@kāng@H0",
+          "reading": "kāng",
+          "era": "H0",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "谷皮，今作糠。",
+          "source_hint": "通行说法"
+        },
+        {
+          "id": "康@kāng@H1",
+          "reading": "kāng",
+          "era": "H1",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "安乐。",
+          "source_hint": "《诗·唐风·蟋蟀》「无已大康」"
+        }
+      ]
+    },
+    {
+      "char": "寿",
+      "family": "03_dissipation_viability",
+      "readings": [
+        "shòu"
+      ],
+      "etymology_h0": "从老省。",
+      "unifying_core": "能撑多久。",
+      "atlas_position": "在模型里是给定的数。",
+      "senses": [
+        {
+          "id": "寿@shòu@H0",
+          "reading": "shòu",
+          "era": "H0",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "年久。",
+          "source_hint": "《说文》：「壽，久也。」"
+        },
+        {
+          "id": "寿@shòu@H1",
+          "reading": "shòu",
+          "era": "H1",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "长寿、年寿。",
+          "source_hint": "《论语》「仁者寿」"
+        }
+      ]
+    },
+    {
+      "char": "够",
+      "family": "03_dissipation_viability",
+      "readings": [
+        "gòu"
+      ],
+      "etymology_h0": "后起字。",
+      "unifying_core": "不少于所需。",
+      "atlas_position": "要样样都够。",
+      "senses": [
+        {
+          "id": "够@gòu@H3",
+          "reading": "gòu",
+          "era": "H3",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "足够。",
+          "source_hint": "后起字，《说文》不收"
+        }
+      ],
+      "h0_exempt": true
+    },
+    {
+      "char": "持",
+      "family": "03_dissipation_viability",
+      "readings": [
+        "chí"
+      ],
+      "etymology_h0": "从手寺声。",
+      "unifying_core": "一直握住不放。",
+      "atlas_position": "留住就是一再重造。",
+      "senses": [
+        {
+          "id": "持@chí@H0",
+          "reading": "chí",
+          "era": "H0",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "握住。",
+          "source_hint": "《说文》：「持，握也。」"
+        },
+        {
+          "id": "持@chí@H1",
+          "reading": "chí",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "握持、保持。",
+          "source_hint": "《老子》「持而盈之，不如其已」"
+        }
+      ]
+    },
+    {
+      "char": "贫",
+      "family": "03_dissipation_viability",
+      "readings": [
+        "pín"
+      ],
+      "etymology_h0": "从贝从分。",
+      "unifying_core": "分到的少。",
+      "atlas_position": "不够见「够」，没有来源见「穷」。",
+      "senses": [
+        {
+          "id": "贫@pín@H0",
+          "reading": "pín",
+          "era": "H0",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "财少。",
+          "source_hint": "《说文》：「貧，财分少也。」"
+        },
+        {
+          "id": "贫@pín@H1",
+          "reading": "pín",
+          "era": "H1",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "贫乏。",
+          "source_hint": "《论语》「贫而无怨难」"
+        }
+      ]
+    },
+    {
+      "char": "穷",
+      "family": "03_dissipation_viability",
+      "readings": [
+        "qióng"
+      ],
+      "etymology_h0": "繁体作窮，从穴躳声。",
+      "unifying_core": "到了头，再没有来路。",
+      "atlas_position": "没有补进，什么事都做不长。",
+      "senses": [
+        {
+          "id": "穷@qióng@H0",
+          "reading": "qióng",
+          "era": "H0",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "尽头。",
+          "source_hint": "《说文》：「窮，极也。」"
+        },
+        {
+          "id": "穷@qióng@H1",
+          "reading": "qióng",
+          "era": "H1",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "穷尽、困窘。",
+          "source_hint": "《易·系辞》「穷则变，变则通」"
+        }
+      ]
+    },
+    {
+      "char": "癌",
+      "family": "03_dissipation_viability",
+      "readings": [
+        "ái"
+      ],
+      "etymology_h0": "从疒嵒声，后起字。",
+      "unifying_core": "局部疯长，拖垮全体。",
+      "atlas_position": "只取长与耗的数量关系。",
+      "senses": [
+        {
+          "id": "癌@ái@H4",
+          "reading": "ái",
+          "era": "H4",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "恶性肿瘤。",
+          "source_hint": "cancer；字见于宋以后医书"
+        }
+      ],
+      "h0_exempt": true
     }
   ]
 }

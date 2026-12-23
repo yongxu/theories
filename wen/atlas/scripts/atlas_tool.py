@@ -1035,7 +1035,7 @@ def validate_atlas(
             _check_keys(
                 c,
                 {"form", "kind", "parts", "meaning", "dynamic_ids"},
-                {"form", "kind", "fit", "parts", "meaning", "contrast_with", "dynamic_ids"},
+                {"form", "kind", "fit", "parts", "meaning", "contrast_with", "dynamic_ids", "lean_anchors"},
                 ctx,
                 errors,
             )
@@ -1051,6 +1051,15 @@ def validate_atlas(
             for did in c.get("dynamic_ids", []):
                 if did not in dynamics_by_id:
                     errors.append(f"{ctx}: dangling compound dynamic_id: {did!r}")
+            if "lean_anchors" in c:
+                own = {x for did in c.get("dynamic_ids", []) for x in dynamics_by_id.get(did, {}).get("modules", [])
+                       if x in mod_pub}
+                checked, verified = _check_exact_anchors(
+                    c["lean_anchors"], set().union(*(mod_pub[x] for x in own)),
+                    set().union(*(mod_priv[x] for x in own)),
+                    f"the modules of {c.get('dynamic_ids')}", ctx, errors)
+                anchors_checked += checked
+                anchors_verified += verified
             compounds_list.append(c)
 
         for idx, sp in enumerate(cdata.get("specimens", [])):
@@ -1556,6 +1565,7 @@ def validate_atlas(
         "sense_to_dynamic": len(valid_s2d),
         "s2d_with_exact_anchor": sum("lean_anchors" in m for m in valid_s2d),
         "inter_with_exact_anchor": sum("lean_anchors" in e for e in valid_inter_edges),
+        "compounds_with_exact_anchor": sum("lean_anchors" in c for c in compounds_list),
         "component_members": {g["component"]: len(g["members"]) for g in components},
         "shift_derives_edges": shift_derives_edges,
         "shifts_allowed_non_none": shifts_allowed_non_none,
@@ -3140,7 +3150,7 @@ table.data-table tr:last-child td {{ border-bottom: none; }}
     const comps = DATA.compounds.filter(c => {{
       if (kind && c.kind !== kind) return false;
       if (q) {{
-        const hay = `${{c.form}} ${{c.kind}} ${{c.meaning}} ${{c.contrast_with || ""}} ${{c.parts.join(" ")}} ${{c.dynamic_ids.join(" ")}}`.toLowerCase();
+        const hay = `${{c.form}} ${{c.kind}} ${{c.meaning}} ${{c.contrast_with || ""}} ${{c.parts.join(" ")}} ${{c.dynamic_ids.join(" ")}} ${{(c.lean_anchors || []).join(" ")}}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }}
       return true;
@@ -3169,6 +3179,7 @@ table.data-table tr:last-child td {{ border-bottom: none; }}
         ${{c.contrast_with ? `<div class="meta-line" style="margin:4px 0 6px">对照：${{esc(c.contrast_with)}}</div>` : ""}}
         <div style="margin-top:6px">${{partChips}}</div>
         ${{dynChips ? `<div style="margin-top:4px">${{dynChips}}</div>` : ""}}
+        ${{(c.lean_anchors || []).map(a => `<div class="edge-item"><code>${{esc(a)}}</code></div>`).join("")}}
       </div>`;
     }}).join("") : `<div class="empty-state">无匹配复合词。</div>`;
 
@@ -4296,7 +4307,7 @@ def render_components(res: dict[str, Any]) -> str:
                 lines.append(f"| `{e['from']}` | `{e['to']}` | `{e['type']}` | {names} | {e['note'].replace('|', chr(92) + '|')} |")
         why = [r for r in main if not r["mappings"] and "why_unmapped" in r]
         if why:
-            lines += ["", "### 想过，没有收", ""] + [f"- {r['char']}（{r['rest']}）：{r['why_unmapped']}" for r in why]
+            lines += ["", "### 想过，没有给对应", ""] + [f"- {r['char']}（{r['rest']}）：{r['why_unmapped']}" for r in why]
         left = [r for r in main if not r["mappings"] and "why_unmapped" not in r]
         lines += ["", "### 没找到对应", "", "、".join(f"{r['char']}→{r['rest']}" for r in left) or "无"]
         same = [r for r in rows if "same_as" in r]
@@ -4339,8 +4350,10 @@ def component_rows(res: dict[str, Any], group: dict[str, Any]) -> list[dict[str,
         ch = m["char"] if m["char"] in res["glyphs"] else m.get("same_as", m["char"])
         senses = [s["id"] for s in res["glyphs"].get(ch, {}).get("senses", [])]
         mappings = [x for sid in senses for x in res["s2d_by_sense"].get(sid, [])]
-        rows.append({**m, "component": group["component"], "in_atlas": bool(senses),
-                     "mappings": mappings})
+        row = {**m, "component": group["component"], "in_atlas": bool(senses), "mappings": mappings}
+        if senses and not mappings:  # the glyph entry itself says why
+            row["why_unmapped"] = res["glyphs"][ch]["atlas_position"]
+        rows.append(row)
     return rows
 
 
@@ -4357,6 +4370,7 @@ def query_anchor(res: dict[str, Any], name: str) -> dict[str, Any]:
         "anchor": name,
         "mappings": exact,
         "inter_edges": [e for e in res["inter_edges"] if any(map(hit, e.get("lean_anchors", [])))],
+        "compounds": [c for c in res["compounds"] if any(map(hit, c.get("lean_anchors", [])))],
         "dynamics": dynamics,
         # A note can name a declaration in order to warn against it, so these are not correspondences.
         "named_in_notes": [m for m in res["s2d_mappings"] if m not in exact and short.search(m["note"])],
@@ -4598,6 +4612,8 @@ def main(argv: list[str] | None = None) -> int:
                     print(f"{m['sense_id']} -> {m['dynamic_id']} ({m['fit']}): {m['note']}{_anchor_tail(m)}")
                 for e in found["inter_edges"]:
                     print(f"{e['from']} ~[{e['type']}] {e['to']}: {e['note']}{_anchor_tail(e)}")
+                for c in found["compounds"]:
+                    print(f"{c['form']} -> {', '.join(c['dynamic_ids'])} ({c.get('fit', '-')}): {c['meaning']}{_anchor_tail(c)}")
                 if found["dynamics"]:
                     print(f"listed under: {', '.join(found['dynamics'])}")
                 for m in found["named_in_notes"]:
