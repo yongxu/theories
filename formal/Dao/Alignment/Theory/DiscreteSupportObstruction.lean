@@ -23,7 +23,8 @@ and upgrade of the discrete countermodel core of `MarketGenerativity.lean` and
   `guardedHistory` and `ViabilityKernel`:
   `excludedNonEssentialHarmPersistsAllTimes` proves that when a coordinate `j₁` has
   `essential j₁ = false` and starts below its floor, the guarded process remains inside
-  `ViabilityKernel` forever while coordinate `j₁` stays breached at every time `t : Nat`.
+  `ViabilityKernel` while coordinate `j₁` stays breached at every time `t : Nat`, **given** that
+  each single step preserves both facts (`hPresOk`, `hPresHarm`). The proof is induction on these.
 * `essentialDesignationNotEntailedByDynamics`: instantiates
   `Dao.Core.Kernel.Boundaries.ParamIndep.cannotEntail` (`独 ⊭`), proving that the stock
   dynamics alone do not entail which coordinates must be designated `essential`.
@@ -48,8 +49,9 @@ and upgrade of the discrete countermodel core of `MarketGenerativity.lean` and
   - (ii) under **every** admissible time-varying control sequence `ctrl : Nat → Ctrl`, the
     actual guarded history terminates (`none`) by step `k ≤ N` (`∃ k ≤ N`) and fails
     `ViabilityKernel`;
-  - (iii) the same initial stock `C₀` paired with high seed `u_hi = S` survives forever in
-    `ViabilityKernel`.
+  - (iii) **if** every step from a state with `u > u_c` and stock `≥ L` keeps both conditions, then
+    the same initial stock `C₀` paired with high seed `u_hi = S` stays in `ViabilityKernel`. This
+    one-step preservation is assumed, not derived from the growth and drain laws.
 * `noUniformPulseHorizonDiscrete`: cross-scale quantifier (`∀ N, ∃ S u_c u₀, ...`) proving no
   fixed horizon `N` lands every positive seed across scales.
 -/
@@ -158,8 +160,9 @@ def guardedHistory (nextStock : (Nat → Nat) → (Nat → Nat)) (s₀ : Nat →
 
 /-- **Excluded Non-Essential Harm Persists Across All Times (`excludedNonEssentialHarmPersistsAllTimes`):**
 upgrades archived single-step `MarketGenerativity.lean:L504-516` to all times `t : Nat` and full
-`ViabilityKernel`. When `essential j₁ = false`, the guarded process stays permanently inside
-`ViabilityKernel` while coordinate `j₁` stays below `floor j₁` at every step `t`. -/
+`ViabilityKernel`. When `essential j₁ = false` and each step preserves both the guard (`hPresOk`)
+and the breach (`hPresHarm`), the guarded process stays inside `ViabilityKernel` while coordinate
+`j₁` stays below `floor j₁` at every step `t`. -/
 theorem excludedNonEssentialHarmPersistsAllTimes
     (n : Nat) (essential : Nat → Bool) (floor : Nat → Nat)
     (nextStock : (Nat → Nat) → (Nat → Nat)) (s₀ : Nat → Nat)
@@ -597,8 +600,9 @@ such that on the **same** positive initial state `(S, u₀, C₀)`:
 2. for every admissible time-varying `InternalControlLaw` and every control schedule `ctrl`,
    `guardedRun` terminates by `k ≤ N` (`∃ k ≤ N, guardedRun ... k = none`) and fails
    `ViabilityKernel`;
-3. for any high-seed preservation hypothesis (`u_hi > u_c` keeps stock `≥ L`), the **same**
-   initial stock `C₀` paired with `u_hi = S` stays permanently inside `ViabilityKernel`. -/
+3. **if** the law preserves `u_c < u ∧ L ≤ stock` at every step, the **same** initial stock `C₀`
+   paired with `u_hi = S` stays inside `ViabilityKernel`. That hypothesis is itself the invariant;
+   it does not follow from `InternalControlLaw`. -/
 theorem discreteProjectedRecoveryVsGuardedFailure
     {p q a b aL bL Δ L C₀ : Nat}
     (hqPos : 0 < q) (hqp : q < p)
