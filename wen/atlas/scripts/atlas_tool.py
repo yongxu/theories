@@ -280,6 +280,8 @@ def load_atlas(atlas_root: Path, include_shards: bool = False) -> dict[str, Any]
 
     components_path = atlas_root / "components.json"
     components_data = _load_json(components_path, errors) if components_path.exists() else None
+    bases_path = atlas_root / "bases.json"
+    bases_data = _load_json(bases_path, errors) if bases_path.exists() else None
 
     glyph_shards: list[tuple[str, Any]] = []
     glyphs_dir = atlas_root / "glyphs"
@@ -377,6 +379,7 @@ def load_atlas(atlas_root: Path, include_shards: bool = False) -> dict[str, Any]
         "lowering_entries": lowering_entries,
         "compounds_data": compounds_data,
         "components_data": components_data,
+        "bases_data": bases_data,
         "shard_files_loaded": shard_files_loaded,
     }
 
@@ -622,6 +625,92 @@ def _validate_components(data: Any, glyphs: dict[str, Any], errors: list[str]) -
                 errors.append(f"{gctx} ({ch}): 'same_as' must point at a form that is not itself a variant")
         groups.append(g)
     return groups
+
+
+WORD_JOINS = ("并列", "相接", "修饰", "带后", "补后", "其他")
+WORD_VERDICTS = ("推得出", "推出一半", "推不出")
+
+
+def _validate_bases(data: Any, errors: list[str]) -> dict[str, Any]:
+    """Validate the shape of bases.json. Lean anchors on relations are checked by the caller."""
+    empty: dict[str, Any] = {"note": "", "characters": [], "relations": [], "gaps": []}
+    if data is None:
+        return empty
+    ctx = "bases.json"
+    if not isinstance(data, dict):
+        errors.append(f"{ctx}: must be object")
+        return empty
+    fields = {"schema_version", "note", "characters", "relations", "gaps"}
+    _check_keys(data, fields, fields, ctx, errors)
+    if data.get("schema_version") != "wen-atlas-bases-v1":
+        errors.append(f"{ctx}: bad schema_version={data.get('schema_version')!r}")
+    if not _nonempty_str(data.get("note")):
+        errors.append(f"{ctx}: empty note")
+    out: dict[str, Any] = {**empty, "note": data.get("note") or ""}
+    for key in ("characters", "relations", "gaps"):
+        if not isinstance(data.get(key), list):
+            errors.append(f"{ctx}: {key!r} must be a list")
+
+    def texts(entry: Any, names: set[str], where: str) -> bool:
+        if not isinstance(entry, dict):
+            errors.append(f"{where}: must be object")
+            return False
+        before = len(errors)
+        _check_keys(entry, names, names, where, errors)
+        errors.extend(f"{where}: empty {k}" for k in sorted(names)
+                      if k in entry and not isinstance(entry[k], list) and not _nonempty_str(entry[k]))
+        return len(errors) == before
+
+    seen: set[str] = set()
+    for i, c in enumerate(data["characters"] if isinstance(data.get("characters"), list) else []):
+        cctx = f"{ctx}:characters[{i}]"
+        if not texts(c, {"char", "senses", "words"}, cctx):
+            continue
+        if len(c["char"]) != 1 or c["char"] in seen:
+            errors.append(f"{cctx}: 'char' must be one character, listed once: {c['char']!r}")
+        seen.add(c["char"])
+        if not all(isinstance(c[k], list) and c[k] for k in ("senses", "words")):
+            errors.append(f"{cctx}: 'senses' and 'words' must be non-empty lists")
+            continue
+        good = [x for j, x in enumerate(c["senses"]) if texts(x, {"id", "says", "unsaid"}, f"{cctx}:senses[{j}]")]
+        ids = [x["id"] for x in good]
+        if ids != [f"{c['char']}{n}" for n in range(1, len(ids) + 1)]:
+            errors.append(f"{cctx}: sense ids must run {c['char']}1, {c['char']}2, …")
+        forms: set[str] = set()
+        words = []
+        for j, w in enumerate(c["words"]):
+            wctx = f"{cctx}:words[{j}]"
+            if not texts(w, {"form", "sense", "partner", "join", "adds", "verdict", "meaning"}, wctx):
+                continue
+            words.append(w)
+            # A bracket after the word tells two words of the same shape apart: 复合（複合）, 复合（復合）.
+            if not re.fullmatch(r"[\u4e00-\u9fff]{2}(（[^（）]+）)?", w["form"]) or c["char"] not in w["form"][:2] \
+                    or w["form"] in forms:
+                errors.append(f"{wctx}: 'form' must be two characters with {c['char']} in it, listed once: {w['form']!r}")
+            forms.add(w["form"])
+            if w["sense"] != "无" and w["sense"] not in ids:
+                errors.append(f"{wctx} ({w['form']}): unknown sense {w['sense']!r}")
+            if w["join"] not in WORD_JOINS:
+                errors.append(f"{wctx} ({w['form']}): invalid join={w['join']!r}")
+            if w["verdict"] not in WORD_VERDICTS:
+                errors.append(f"{wctx} ({w['form']}): invalid verdict={w['verdict']!r}")
+            if (w["adds"] == "无") != (w["verdict"] == "推得出"):
+                errors.append(f"{wctx} ({w['form']}): 'adds' holds what a reader would miss, so it is 无 exactly when 推得出")
+            if w["sense"] == "无" and w["verdict"] == "推得出":
+                errors.append(f"{wctx} ({w['form']}): no sense of {c['char']} fits, so it cannot be derived from it")
+        out["characters"].append({**c, "senses": good, "words": words})
+    for i, r in enumerate(data["relations"] if isinstance(data.get("relations"), list) else []):
+        rctx = f"{ctx}:relations[{i}]"
+        if not texts(r, {"chars", "says", "needs", "lean_anchors", "dynamic_ids"}, rctx):
+            continue
+        if not isinstance(r["chars"], list) or len(r["chars"]) < 2 or not all(ch in seen for ch in r["chars"]):
+            errors.append(f"{rctx}: 'chars' must name at least two of the characters above: {r['chars']!r}")
+        out["relations"].append(r)
+    if isinstance(data.get("gaps"), list):
+        out["gaps"] = [g for g in data["gaps"] if _nonempty_str(g)]
+        if len(out["gaps"]) != len(data["gaps"]):
+            errors.append(f"{ctx}: 'gaps' must hold non-empty strings")
+    return out
 
 
 def validate_atlas(
@@ -1015,6 +1104,20 @@ def validate_atlas(
 
     # 5b. Validate components.json
     components = _validate_components(data["components_data"], glyphs, errors)
+
+    # 5c. Validate bases.json
+    bases = _validate_bases(data["bases_data"], errors)
+    for idx, r in enumerate(bases["relations"]):
+        ctx = f"bases.json:relations[{idx}]"
+        dids = r["dynamic_ids"] if isinstance(r["dynamic_ids"], list) else []
+        if not dids or any(did not in dynamics_by_id for did in dids):
+            errors.append(f"{ctx}: 'dynamic_ids' must name existing dynamics: {r['dynamic_ids']!r}")
+        own = {x for did in dids for x in dynamics_by_id.get(did, {}).get("modules", []) if x in mod_pub}
+        checked, verified = _check_exact_anchors(
+            r["lean_anchors"], set().union(*(mod_pub[x] for x in own)), set().union(*(mod_priv[x] for x in own)),
+            f"the modules of {dids}", ctx, errors)
+        anchors_checked += checked
+        anchors_verified += verified
 
     # 6. Validate compounds.json
     compounds_list: list[dict[str, Any]] = []
@@ -1630,6 +1733,7 @@ def validate_atlas(
         "intra_edges": valid_intra_edges,
         "inter_edges": valid_inter_edges,
         "components": components,
+        "bases": bases,
         "s2d_mappings": valid_s2d,
         "s2d_by_sense": dict(s2d_by_sense),
         "s2d_by_dynamic": dict(s2d_by_dynamic),
@@ -4335,6 +4439,32 @@ def render_components(res: dict[str, Any]) -> str:
     return "\n".join(lines)
 
 
+def render_bases(res: dict[str, Any]) -> str:
+    """Render the basic characters: senses, how each word is read, and what Lean proves between them."""
+    b = res["bases"]
+    cell = lambda t: t.replace("|", chr(92) + "|").replace("\n", " ")
+    lines = ["# 基本字", "", "由 `bases.json` 生成，勿手改。", "", b["note"], ""]
+    if b["relations"]:
+        lines += ["## 字与字之间，已证的关系", "", "| 字 | 说什么 | 要什么前提 | Lean 声明 |", "|---|---|---|---|"]
+        for r in b["relations"]:
+            names = "<br>".join(f"`{a.removeprefix('Dao.')}`" for a in r["lean_anchors"])
+            lines.append(f"| {'、'.join(r['chars'])} | {cell(r['says'])} | {cell(r['needs'])} | {names} |")
+        lines.append("")
+    if b["gaps"]:
+        lines += ["没有找到的：", ""] + [f"- {g}" for g in b["gaps"]] + [""]
+    for c in b["characters"]:
+        n = Counter(w["verdict"] for w in c["words"])
+        lines += [f"## {c['char']}", "", "| 意思 | 说什么 | 没说什么 |", "|---|---|---|"]
+        lines += [f"| {s['id']} | {cell(s['says'])} | {cell(s['unsaid'])} |" for s in c["senses"]]
+        lines += ["", f"{len(c['words'])} 个词：" + "，".join(f"{v} {n[v]}" for v in WORD_VERDICTS) + "。", "",
+                  "| 词 | 用哪个意思 | 另一个字说什么 | 怎么接 | 另添了什么 | 推不推得出 | 今天的意思 |",
+                  "|---|---|---|---|---|---|---|"]
+        lines += ["| " + " | ".join(cell(w[k]) for k in ("form", "sense", "partner", "join", "adds", "verdict", "meaning"))
+                  + " |" for w in c["words"]]
+        lines.append("")
+    return "\n".join(lines)
+
+
 def write_views(atlas_root: Path, res: dict[str, Any]) -> list[Path]:
     views_dir = atlas_root / "views"
     views_dir.mkdir(parents=True, exist_ok=True)
@@ -4349,6 +4479,10 @@ def write_views(atlas_root: Path, res: dict[str, Any]) -> list[Path]:
         comp_path = views_dir / "components.md"
         comp_path.write_text(render_components(res), encoding="utf-8")
         written.append(comp_path)
+    if res["bases"]["characters"]:
+        bases_path = views_dir / "bases.md"
+        bases_path.write_text(render_bases(res), encoding="utf-8")
+        written.append(bases_path)
     return written
 
 
@@ -4389,6 +4523,7 @@ def query_anchor(res: dict[str, Any], name: str) -> dict[str, Any]:
         "mappings": exact,
         "inter_edges": [e for e in res["inter_edges"] if any(map(hit, e.get("lean_anchors", [])))],
         "compounds": [c for c in res["compounds"] if any(map(hit, c.get("lean_anchors", [])))],
+        "base_relations": [r for r in res["bases"]["relations"] if any(map(hit, r["lean_anchors"]))],
         "dynamics": dynamics,
         # A note can name a declaration in order to warn against it, so these are not correspondences.
         "named_in_notes": [m for m in res["s2d_mappings"] if m not in exact and short.search(m["note"])],
@@ -4454,6 +4589,12 @@ def query_atlas(res: dict[str, Any], args: argparse.Namespace) -> dict[str, Any]
         ]
     if anchor:
         out["anchor"] = query_anchor(res, anchor)
+    if base := getattr(args, "base", None):  # one basic character, or one word built on it
+        out["bases"] = [
+            {**c, "words": [w for w in c["words"] if base in (c["char"], w["form"], w["form"][:2])],
+             "relations": [r for r in res["bases"]["relations"] if c["char"] in r["chars"]]}
+            for c in res["bases"]["characters"] if base == c["char"] or any(base in (w["form"], w["form"][:2]) for w in c["words"])
+        ]
     return out
 
 
@@ -4491,6 +4632,7 @@ def main(argv: list[str] | None = None) -> int:
     p_q.add_argument("--component", default=None, help="List characters that share a component, e.g. 辶")
     p_q.add_argument("--rest", default=None, help="List characters by what is left without the component, e.g. 失")
     p_q.add_argument("--anchor", default=None, help="Find words and word relations from a Lean name, e.g. Unfolding.Reach")
+    p_q.add_argument("--base", default=None, help="Read a basic character, e.g. 失, or a word built on one, e.g. 失明")
     p_q.add_argument("--hazards", action="store_true")
     p_q.add_argument("--json", action="store_true")
 
@@ -4625,6 +4767,15 @@ def main(argv: list[str] | None = None) -> int:
                 else:
                     print(f"{r['char']}{same} [{r['component']}+{r['rest']}] "
                           + r.get("why_unmapped", "no mapping"))
+            for c in qres.get("bases", []):
+                if args.base == c["char"]:
+                    for x in c["senses"]:
+                        print(f"{x['id']}: {x['says']} （没说：{x['unsaid']}）")
+                    for r in c["relations"]:
+                        print(f"  {'·'.join(r['chars'])}: {r['says']} ⟦{', '.join(r['lean_anchors'])}⟧")
+                for w in c["words"]:
+                    print(f"  {w['form']} [{w['sense']} · {w['join']} · {w['verdict']}] {w['meaning']}"
+                          + (f" 另添：{w['adds']}" if w["adds"] != "无" else ""))
             if found := qres.get("anchor"):
                 for m in found["mappings"]:
                     print(f"{m['sense_id']} -> {m['dynamic_id']} ({m['fit']}): {m['note']}{_anchor_tail(m)}")
@@ -4632,11 +4783,14 @@ def main(argv: list[str] | None = None) -> int:
                     print(f"{e['from']} ~[{e['type']}] {e['to']}: {e['note']}{_anchor_tail(e)}")
                 for c in found["compounds"]:
                     print(f"{c['form']} -> {', '.join(c['dynamic_ids'])} ({c.get('fit', '-')}): {c['meaning']}{_anchor_tail(c)}")
+                for r in found["base_relations"]:
+                    print(f"{'·'.join(r['chars'])}: {r['says']}{_anchor_tail(r)}")
                 if found["dynamics"]:
                     print(f"listed under: {', '.join(found['dynamics'])}")
                 for m in found["named_in_notes"]:
                     print(f"named in a note only: {m['sense_id']} -> {m['dynamic_id']} ({m['fit']}): {m['note']}")
             if not any(qres[k] for k in ("senses", "dynamics", "hazards")) and not qres.get("components") \
+                    and not qres.get("bases") \
                     and not any(v for k, v in qres.get("anchor", {}).items() if k != "anchor"):
                 print("No matching entries.")
         return 0

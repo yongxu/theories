@@ -241,7 +241,9 @@ class AtlasRepoTest(unittest.TestCase):
         html2 = atlas_tool.render_html_explorer(res)
         self.assertEqual(html1, html2)
         comp1 = atlas_tool.render_components(res)
-        for name, rendered in (("coverage_report.md", cov1), ("atlas_explorer.html", html1), ("components.md", comp1)):
+        bases1 = atlas_tool.render_bases(res)
+        for name, rendered in (("coverage_report.md", cov1), ("atlas_explorer.html", html1), ("components.md", comp1),
+                               ("bases.md", bases1)):
             self.assertTrue((ATLAS_ROOT / "views" / name).read_text(encoding="utf-8") == rendered,
                             msg=f"stale {name}, run atlas_tool.py render")
 
@@ -384,6 +386,10 @@ class AtlasRepoTest(unittest.TestCase):
         self.assertEqual([(e["from"][0], e["to"][0]) for e in found["inter_edges"]], [("退", "返")])
         found = ask(anchor="GoingOn.Doing.goesOnIff")["anchor"]
         self.assertEqual([c["form"] for c in found["compounds"]], ["回归"])
+        # A basic character gives its senses, words and proved relations; a word gives its own reading.
+        self.assertTrue(ask(base="失")["bases"][0]["relations"])
+        self.assertEqual([(c["char"], [w["sense"] for w in c["words"]]) for c in ask(base="复合")["bases"]], [("复", ["复3", "复1"])])
+        self.assertTrue(ask(anchor="SelfKeeping.atOnceOrNever")["anchor"]["base_relations"])
         # A warning that merely names a declaration is kept apart from a correspondence.
         closed = ask(anchor="Observation.Closed")["anchor"]
         self.assertIn("相@xiàng@H2", {m["sense_id"] for m in closed["named_in_notes"]})
@@ -448,6 +454,38 @@ class AtlasValidationGatesTest(unittest.TestCase):
                 _write_json(atlas / "components.json", {
                     "schema_version": "wen-atlas-components-v1",
                     "groups": [{"component": "刀", "aliases": ["刂"], "scope": "x", "note": "x", "members": members}],
+                })
+                errors = atlas_tool.validate_atlas(atlas, formal)["errors"]
+                if message is None:
+                    self.assertEqual(errors, [])
+                else:
+                    self.assertTrue(any(message in e for e in errors), errors)
+
+    def test_base_gates(self) -> None:
+        word = {"form": "分手", "sense": "分1", "partner": "手", "join": "带后", "adds": "x", "verdict": "推出一半", "meaning": "x"}
+        rel = {"chars": ["分", "合"], "says": "x", "needs": "x", "lean_anchors": ["Dao.Core.Mini.step"],
+               "dynamic_ids": ["D-CORE-001"]}
+        for word_change, rel_change, message in (
+            ({}, {}, None),
+            ({"form": "离开"}, {}, "two characters with 分"),
+            ({"sense": "分9"}, {}, "unknown sense"),
+            ({"join": "x"}, {}, "invalid join"),
+            ({"sense": "无", "verdict": "推得出", "adds": "无"}, {}, "cannot be derived"),
+            ({"verdict": "推得出"}, {}, "exactly when"),
+            ({"form": "分手（一）"}, {}, None),
+            ({"adds": ""}, {}, "empty adds"),
+            ({}, {"chars": ["分"]}, "at least two"),
+            ({}, {"lean_anchors": ["Dao.Core.Mini.noSuchName"]}, "Lean anchor not found"),
+            ({}, {"lean_anchors": ["Dao.Core.Mini.hiddenHelper"]}, "private/local"),
+        ):
+            with self.subTest(message=message), tempfile.TemporaryDirectory() as td:
+                atlas, formal = _make_mini_fixture(Path(td))
+                sense = lambda c: {"id": f"{c}1", "says": "x", "unsaid": "x"}
+                _write_json(atlas / "bases.json", {
+                    "schema_version": "wen-atlas-bases-v1", "note": "x", "gaps": [],
+                    "characters": [{"char": "分", "senses": [sense("分")], "words": [{**word, **word_change}]},
+                                   {"char": "合", "senses": [sense("合")], "words": [{**word, "form": "合手", "sense": "合1"}]}],
+                    "relations": [{**rel, **rel_change}],
                 })
                 errors = atlas_tool.validate_atlas(atlas, formal)["errors"]
                 if message is None:

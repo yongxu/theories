@@ -1,0 +1,1714 @@
+{
+"items": [
+{
+"word": "招生",
+"thing": "学生",
+"kind": "甲",
+"before": "不在",
+"after": "在",
+"gap": "否",
+"moved": "否",
+"giver": "不适用"
+},
+{
+"word": "传球",
+"thing": "球",
+"kind": "甲",
+"before": "不在",
+"after": "在",
+"gap": "否",
+"moved": "是",
+"giver": "没有"
+},
+{
+"word": "失踪",
+"thing": "人的踪迹",
+"kind": "甲",
+"before": "在",
+"after": "不在",
+"gap": "否",
+"moved": "否",
+"giver": "不适用"
+},
+{
+"word": "依存",
+"thing": "依赖关系",
+"kind": "丙",
+"before": "说不上",
+"after": "说不上",
+"gap": "说不上",
+"moved": "否",
+"giver": "不适用"
+},
+{
+"word": "起初",
+"thing": "最初的时候",
+"kind": "丁",
+"before": "说不上",
+"after": "说不上",
+"gap": "说不上",
+"moved": "说不上",
+"giver": "不适用"
+},
+{
+"word": "止住",
+"thing": "正在发生的事",
+"kind": "乙",
+"before": "在",
+"after": "不在",
+"gap": "否",
+"moved": "否",
+"giver": "不适用"
+},
+{
+"word": "失常",
+"thing": "正常状态",
+"kind": "甲",
+"before": "在",
+"after": "不在",
+"gap": "否",
+"moved": "否",
+"giver": "不适用"
+},
+{
+"word": "续期",
+"thing": "有效期限",
+"kind": "甲",
+"before": "在",
+"after": "在",
+"gap": "否",
+"moved": "否",
+"giver": "不适用"
+},
+{
+"word": "存储",
+"thing": "数据",
+"kind": "甲",
+"before": "说不上",
+"after": "在",
+"gap": "否",
+"moved": "说不上",
+"giver": "不适用"
+},
+{
+"word": "答复",
+"thing": "答复的内容",
+"kind": "甲",
+"before": "不在",
+"after": "在",
+"gap": "否",
+"moved": "是",
+"giver": "还有"
+},
+{
+"word": "举止",
+"thing": "言行姿态",
+"kind": "丁",
+"before": "说不上",
+"after": "说不上",
+"gap": "说不上",
+"moved": "说不上",
+"giver": "不适用"
+},
+{
+"word": "续保",
+"thing": "保险保障",
+"kind": "丙",
+"before": "在",
+"after": "在",
+"gap": "否",
+"moved": "否",
+"giver": "不适用"
+},
+{
+"word": "复婚",
+"thing": "婚姻关系",
+"kind": "丙",
+"before": "不在",
+"after": "在",
+"gap": "是",
+"moved": "否",
+"giver": "不适用"
+},
+{
+"word": "推断",
+"thing": "结论",
+"kind": "甲",
+"before": "不在",
+"after": "在",
+"gap": "否",
+"moved": "否",
+"giver": "不适用"
+},
+{
+"word": "新生",
+"thing": "新入学的学生",
+"kind": "丁",
+"before": "说不上",
+"after": "说不上",
+"gap": "说不上",
+"moved": "说不上",
+"giver": "不适用"
+},
+{
+"word": "外传",
+"thing": "消息",
+"kind": "甲",
+"before": "不在",
+"after": "在",
+"gap": "否",
+"moved": "是",
+"giver": "还有"
+},
+{
+"word": "失业",
+"thing": "工作",
+"kind": "甲",
+"before": "在",
+"after": "不在",
+"gap": "否",
+"moved": "否",
+"giver": "不适用"
+},
+{
+"word": "存档",
+"thing": "档案资料",
+"kind": "甲",
+"before": "说不上",
+"after": "在",
+"gap": "否",
+"moved": "说不上",
+"giver": "不适用"
+},
+{
+"word": "早起",
+"thing": "起床的动作",
+"kind": "乙",
+"before": "不在",
+"after": "说不上",
+"gap": "否",
+"moved": "否",
+"giver": "不适用"
+},
+{
+"word": "止渴",
+"thing": "口渴的感觉",
+"kind": "甲",
+"before": "在",
+"after": "不在",
+"gap": "否",
+"moved": "否",
+"giver": "不适用"
+},
+{
+"word": "失恋",
+"thing": "恋爱关系",
+"kind": "丙",
+"before": "在",
+"after": "不在",
+"gap": "否",
+"moved": "否",
+"giver": "不适用"
+},
+{
+"word": "续借",
+"thing": "借用关系",
+"kind": "丙",
+"before": "在",
+"after": "在",
+"gap": "否",
+"moved": "否",
+"giver": "不适用"
+},
+{
+"word": "存款",
+"thing": "银行里的钱",
+"kind": "甲",
+"before": "说不上",
+"after": "说不上",
+"gap": "说不上",
+"moved": "说不上",
+"giver": "不适用"
+},
+{
+"word": "修复",
+"thing": "完好状态",
+"kind": "甲",
+"before": "不在",
+"after": "在",
+"gap": "是",
+"moved": "否",
+"giver": "不适用"
+},
+{
+"word": "中止",
+"thing": "进行中的活动",
+"kind": "乙",
+"before": "在",
+"after": "不在",
+"gap": "说不上",
+"moved": "否",
+"giver": "不适用"
+},
+{
+"word": "续签",
+"thing": "合同关系",
+"kind": "丙",
+"before": "在",
+"after": "在",
+"gap": "否",
+"moved": "否",
+"giver": "不适用"
+},
+{
+"word": "复诊",
+"thing": "就诊活动",
+"kind": "乙",
+"before": "不在",
+"after": "在",
+"gap": "是",
+"moved": "否",
+"giver": "不适用"
+},
+{
+"word": "切断",
+"thing": "连接",
+"kind": "丙",
+"before": "在",
+"after": "不在",
+"gap": "否",
+"moved": "否",
+"giver": "不适用"
+},
+{
+"word": "民生",
+"thing": "百姓的生活",
+"kind": "丁",
+"before": "说不上",
+"after": "说不上",
+"gap": "说不上",
+"moved": "说不上",
+"giver": "不适用"
+},
+{
+"word": "相传",
+"thing": "传下来的说法",
+"kind": "甲",
+"before": "不在",
+"after": "在",
+"gap": "否",
+"moved": "是",
+"giver": "还有"
+},
+{
+"word": "失望",
+"thing": "希望",
+"kind": "甲",
+"before": "在",
+"after": "不在",
+"gap": "否",
+"moved": "否",
+"giver": "不适用"
+},
+{
+"word": "幸存",
+"thing": "生命",
+"kind": "甲",
+"before": "在",
+"after": "在",
+"gap": "否",
+"moved": "否",
+"giver": "不适用"
+},
+{
+"word": "拿起",
+"thing": "拿在手里的东西",
+"kind": "甲",
+"before": "不在",
+"after": "在",
+"gap": "否",
+"moved": "否",
+"giver": "不适用"
+},
+{
+"word": "止咳",
+"thing": "咳嗽",
+"kind": "乙",
+"before": "在",
+"after": "不在",
+"gap": "否",
+"moved": "否",
+"giver": "不适用"
+},
+{
+"word": "失落",
+"thing": "失落的心情",
+"kind": "甲",
+"before": "说不上",
+"after": "说不上",
+"gap": "说不上",
+"moved": "否",
+"giver": "不适用"
+},
+{
+"word": "永续",
+"thing": "持续的事物",
+"kind": "乙",
+"before": "在",
+"after": "在",
+"gap": "否",
+"moved": "否",
+"giver": "不适用"
+},
+{
+"word": "存在",
+"thing": "存在的事物",
+"kind": "丁",
+"before": "说不上",
+"after": "说不上",
+"gap": "说不上",
+"moved": "说不上",
+"giver": "不适用"
+},
+{
+"word": "走失",
+"thing": "走散的人或动物",
+"kind": "甲",
+"before": "在",
+"after": "不在",
+"gap": "否",
+"moved": "否",
+"giver": "不适用"
+},
+{
+"word": "制止",
+"thing": "正在发生的行为",
+"kind": "乙",
+"before": "在",
+"after": "不在",
+"gap": "否",
+"moved": "否",
+"giver": "不适用"
+},
+{
+"word": "续约",
+"thing": "合约关系",
+"kind": "丙",
+"before": "在",
+"after": "在",
+"gap": "否",
+"moved": "否",
+"giver": "不适用"
+},
+{
+"word": "收复",
+"thing": "失去的领土",
+"kind": "甲",
+"before": "不在",
+"after": "在",
+"gap": "是",
+"moved": "是",
+"giver": "没有"
+},
+{
+"word": "果断",
+"thing": "做决定的态度",
+"kind": "丁",
+"before": "说不上",
+"after": "说不上",
+"gap": "说不上",
+"moved": "说不上",
+"giver": "不适用"
+},
+{
+"word": "生物",
+"thing": "有生命的物体",
+"kind": "丁",
+"before": "说不上",
+"after": "说不上",
+"gap": "说不上",
+"moved": "说不上",
+"giver": "不适用"
+},
+{
+"word": "传送",
+"thing": "传送的东西",
+"kind": "甲",
+"before": "不在",
+"after": "在",
+"gap": "否",
+"moved": "是",
+"giver": "词里没说"
+},
+{
+"word": "失去",
+"thing": "原有的东西",
+"kind": "甲",
+"before": "在",
+"after": "不在",
+"gap": "否",
+"moved": "说不上",
+"giver": "不适用"
+},
+{
+"word": "缓存",
+"thing": "暂存的数据",
+"kind": "甲",
+"before": "说不上",
+"after": "在",
+"gap": "否",
+"moved": "说不上",
+"giver": "不适用"
+},
+{
+"word": "起伏",
+"thing": "高低变化",
+"kind": "乙",
+"before": "说不上",
+"after": "说不上",
+"gap": "说不上",
+"moved": "否",
+"giver": "不适用"
+},
+{
+"word": "止步",
+"thing": "前进的动作",
+"kind": "乙",
+"before": "在",
+"after": "不在",
+"gap": "否",
+"moved": "否",
+"giver": "不适用"
+},
+{
+"word": "失效",
+"thing": "效力",
+"kind": "甲",
+"before": "在",
+"after": "不在",
+"gap": "否",
+"moved": "否",
+"giver": "不适用"
+},
+{
+"word": "续租",
+"thing": "租赁关系",
+"kind": "丙",
+"before": "在",
+"after": "在",
+"gap": "否",
+"moved": "否",
+"giver": "不适用"
+},
+{
+"word": "中断",
+"thing": "正在进行的事",
+"kind": "乙",
+"before": "在",
+"after": "不在",
+"gap": "说不上",
+"moved": "否",
+"giver": "不适用"
+},
+{
+"word": "失事",
+"thing": "事故",
+"kind": "乙",
+"before": "不在",
+"after": "在",
+"gap": "否",
+"moved": "否",
+"giver": "不适用"
+},
+{
+"word": "不止",
+"thing": "数量或程度",
+"kind": "丁",
+"before": "说不上",
+"after": "说不上",
+"gap": "说不上",
+"moved": "说不上",
+"giver": "不适用"
+},
+{
+"word": "续航",
+"thing": "持续运行的能力",
+"kind": "甲",
+"before": "说不上",
+"after": "说不上",
+"gap": "说不上",
+"moved": "否",
+"giver": "不适用"
+},
+{
+"word": "复原",
+"thing": "原来的状态",
+"kind": "甲",
+"before": "不在",
+"after": "在",
+"gap": "是",
+"moved": "否",
+"giver": "不适用"
+},
+{
+"word": "垄断",
+"thing": "市场控制权",
+"kind": "甲",
+"before": "说不上",
+"after": "在",
+"gap": "说不上",
+"moved": "说不上",
+"giver": "不适用"
+},
+{
+"word": "陌生",
+"thing": "熟悉程度",
+"kind": "丁",
+"before": "说不上",
+"after": "说不上",
+"gap": "说不上",
+"moved": "说不上",
+"giver": "不适用"
+},
+{
+"word": "传言",
+"thing": "流传的说法",
+"kind": "丁",
+"before": "说不上",
+"after": "说不上",
+"gap": "说不上",
+"moved": "说不上",
+"giver": "不适用"
+},
+{
+"word": "论断",
+"thing": "判断或结论",
+"kind": "丁",
+"before": "说不上",
+"after": "说不上",
+"gap": "说不上",
+"moved": "说不上",
+"giver": "不适用"
+},
+{
+"word": "储存",
+"thing": "储备的东西",
+"kind": "甲",
+"before": "在",
+"after": "在",
+"gap": "否",
+"moved": "否",
+"giver": "不适用"
+},
+{
+"word": "崛起",
+"thing": "强盛的势头",
+"kind": "乙",
+"before": "不在",
+"after": "在",
+"gap": "否",
+"moved": "否",
+"giver": "不适用"
+},
+{
+"word": "止损",
+"thing": "继续发生的损失",
+"kind": "乙",
+"before": "在",
+"after": "不在",
+"gap": "否",
+"moved": "否",
+"giver": "不适用"
+},
+{
+"word": "存单",
+"thing": "存款凭证",
+"kind": "丁",
+"before": "说不上",
+"after": "说不上",
+"gap": "说不上",
+"moved": "说不上",
+"giver": "不适用"
+},
+{
+"word": "续杯",
+"thing": "杯里的饮料",
+"kind": "甲",
+"before": "说不上",
+"after": "在",
+"gap": "说不上",
+"moved": "是",
+"giver": "词里没说"
+},
+{
+"word": "不断",
+"thing": "持续发生的事",
+"kind": "乙",
+"before": "在",
+"after": "在",
+"gap": "否",
+"moved": "否",
+"giver": "不适用"
+},
+{
+"word": "迷失",
+"thing": "方向",
+"kind": "甲",
+"before": "在",
+"after": "不在",
+"gap": "否",
+"moved": "否",
+"giver": "不适用"
+},
+{
+"word": "截止",
+"thing": "限期内的活动",
+"kind": "乙",
+"before": "在",
+"after": "不在",
+"gap": "否",
+"moved": "否",
+"giver": "不适用"
+},
+{
+"word": "续费",
+"thing": "付费服务",
+"kind": "丙",
+"before": "在",
+"after": "在",
+"gap": "否",
+"moved": "否",
+"giver": "不适用"
+},
+{
+"word": "复试",
+"thing": "考试",
+"kind": "乙",
+"before": "不在",
+"after": "在",
+"gap": "是",
+"moved": "否",
+"giver": "不适用"
+},
+{
+"word": "打断",
+"thing": "正在进行的事",
+"kind": "乙",
+"before": "在",
+"after": "不在",
+"gap": "说不上",
+"moved": "否",
+"giver": "不适用"
+},
+{
+"word": "卫生",
+"thing": "清洁状况",
+"kind": "丁",
+"before": "说不上",
+"after": "说不上",
+"gap": "说不上",
+"moved": "说不上",
+"giver": "不适用"
+},
+{
+"word": "自传",
+"thing": "自己写的传记",
+"kind": "丁",
+"before": "说不上",
+"after": "说不上",
+"gap": "说不上",
+"moved": "说不上",
+"giver": "不适用"
+},
+{
+"word": "断交",
+"thing": "外交关系",
+"kind": "丙",
+"before": "在",
+"after": "不在",
+"gap": "否",
+"moved": "否",
+"giver": "不适用"
+},
+{
+"word": "现存",
+"thing": "现在留存的东西",
+"kind": "丁",
+"before": "在",
+"after": "在",
+"gap": "否",
+"moved": "说不上",
+"giver": "不适用"
+},
+{
+"word": "掀起",
+"thing": "兴起的浪潮",
+"kind": "乙",
+"before": "不在",
+"after": "在",
+"gap": "否",
+"moved": "否",
+"giver": "不适用"
+},
+{
+"word": "止血",
+"thing": "出血现象",
+"kind": "乙",
+"before": "在",
+"after": "不在",
+"gap": "否",
+"moved": "否",
+"giver": "不适用"
+},
+{
+"word": "结存",
+"thing": "剩余的钱物",
+"kind": "甲",
+"before": "在",
+"after": "在",
+"gap": "否",
+"moved": "否",
+"giver": "不适用"
+},
+{
+"word": "接续",
+"thing": "前后相接的事",
+"kind": "乙",
+"before": "在",
+"after": "在",
+"gap": "说不上",
+"moved": "否",
+"giver": "不适用"
+},
+{
+"word": "断网",
+"thing": "网络连接",
+"kind": "丙",
+"before": "在",
+"after": "不在",
+"gap": "否",
+"moved": "否",
+"giver": "不适用"
+},
+{
+"word": "失调",
+"thing": "协调状态",
+"kind": "甲",
+"before": "在",
+"after": "不在",
+"gap": "否",
+"moved": "否",
+"giver": "不适用"
+},
+{
+"word": "终止",
+"thing": "进行中的事",
+"kind": "乙",
+"before": "在",
+"after": "不在",
+"gap": "否",
+"moved": "否",
+"giver": "不适用"
+},
+{
+"word": "库存",
+"thing": "库里的货物",
+"kind": "甲",
+"before": "说不上",
+"after": "说不上",
+"gap": "说不上",
+"moved": "说不上",
+"giver": "不适用"
+},
+{
+"word": "复读",
+"thing": "同一阶段的学习",
+"kind": "乙",
+"before": "不在",
+"after": "在",
+"gap": "是",
+"moved": "否",
+"giver": "不适用"
+},
+{
+"word": "何止",
+"thing": "数量或程度",
+"kind": "丁",
+"before": "说不上",
+"after": "说不上",
+"gap": "说不上",
+"moved": "说不上",
+"giver": "不适用"
+},
+{
+"word": "男生",
+"thing": "男性学生",
+"kind": "丁",
+"before": "说不上",
+"after": "说不上",
+"gap": "说不上",
+"moved": "说不上",
+"giver": "不适用"
+},
+{
+"word": "传授",
+"thing": "知识或技能",
+"kind": "甲",
+"before": "不在",
+"after": "在",
+"gap": "否",
+"moved": "是",
+"giver": "还有"
+},
+{
+"word": "决断",
+"thing": "决定",
+"kind": "甲",
+"before": "不在",
+"after": "在",
+"gap": "否",
+"moved": "否",
+"giver": "不适用"
+},
+{
+"word": "生成",
+"thing": "新产生的东西",
+"kind": "丁",
+"before": "不在",
+"after": "在",
+"gap": "否",
+"moved": "否",
+"giver": "不适用"
+},
+{
+"word": "升起",
+"thing": "上升的物体",
+"kind": "丁",
+"before": "在",
+"after": "在",
+"gap": "否",
+"moved": "否",
+"giver": "不适用"
+},
+{
+"word": "止痛",
+"thing": "疼痛感",
+"kind": "甲",
+"before": "在",
+"after": "不在",
+"gap": "否",
+"moved": "否",
+"giver": "不适用"
+},
+{
+"word": "残存",
+"thing": "残留下来的东西",
+"kind": "甲",
+"before": "在",
+"after": "在",
+"gap": "否",
+"moved": "否",
+"giver": "不适用"
+},
+{
+"word": "延续",
+"thing": "持续进行的事",
+"kind": "乙",
+"before": "在",
+"after": "在",
+"gap": "否",
+"moved": "否",
+"giver": "不适用"
+},
+{
+"word": "断层",
+"thing": "地层的断裂面",
+"kind": "丁",
+"before": "说不上",
+"after": "说不上",
+"gap": "说不上",
+"moved": "说不上",
+"giver": "不适用"
+},
+{
+"word": "得失",
+"thing": "得到和失去的东西",
+"kind": "甲",
+"before": "说不上",
+"after": "说不上",
+"gap": "说不上",
+"moved": "说不上",
+"giver": "不适用"
+},
+{
+"word": "为止",
+"thing": "时间或范围的终点",
+"kind": "丁",
+"before": "说不上",
+"after": "说不上",
+"gap": "说不上",
+"moved": "说不上",
+"giver": "不适用"
+},
+{
+"word": "生存",
+"thing": "生命",
+"kind": "甲",
+"before": "在",
+"after": "在",
+"gap": "否",
+"moved": "否",
+"giver": "不适用"
+},
+{
+"word": "复核",
+"thing": "核查活动",
+"kind": "乙",
+"before": "不在",
+"after": "在",
+"gap": "是",
+"moved": "否",
+"giver": "不适用"
+},
+{
+"word": "行止",
+"thing": "行为举止",
+"kind": "丁",
+"before": "说不上",
+"after": "说不上",
+"gap": "说不上",
+"moved": "说不上",
+"giver": "不适用"
+},
+{
+"word": "女生",
+"thing": "女性学生",
+"kind": "丁",
+"before": "说不上",
+"after": "说不上",
+"gap": "说不上",
+"moved": "说不上",
+"giver": "不适用"
+},
+{
+"word": "传闻",
+"thing": "听来的消息",
+"kind": "丁",
+"before": "说不上",
+"after": "说不上",
+"gap": "说不上",
+"moved": "说不上",
+"giver": "不适用"
+},
+{
+"word": "隔断",
+"thing": "分隔空间的设施",
+"kind": "丁",
+"before": "说不上",
+"after": "说不上",
+"gap": "说不上",
+"moved": "说不上",
+"giver": "不适用"
+},
+{
+"word": "生动",
+"thing": "表现的鲜活程度",
+"kind": "丁",
+"before": "说不上",
+"after": "说不上",
+"gap": "说不上",
+"moved": "说不上",
+"giver": "不适用"
+},
+{
+"word": "兴起",
+"thing": "新出现的风潮",
+"kind": "乙",
+"before": "不在",
+"after": "在",
+"gap": "否",
+"moved": "否",
+"giver": "不适用"
+},
+{
+"word": "流失",
+"thing": "原有的人员或资源",
+"kind": "甲",
+"before": "在",
+"after": "不在",
+"gap": "否",
+"moved": "说不上",
+"giver": "不适用"
+},
+{
+"word": "存心",
+"thing": "故意为之的心思",
+"kind": "甲",
+"before": "说不上",
+"after": "说不上",
+"gap": "说不上",
+"moved": "否",
+"giver": "不适用"
+},
+{
+"word": "后续",
+"thing": "后面的事情",
+"kind": "丁",
+"before": "说不上",
+"after": "说不上",
+"gap": "说不上",
+"moved": "说不上",
+"giver": "不适用"
+},
+{
+"word": "断绝",
+"thing": "关系或来往",
+"kind": "丙",
+"before": "在",
+"after": "不在",
+"gap": "否",
+"moved": "否",
+"giver": "不适用"
+},
+{
+"word": "失灵",
+"thing": "正常运作的能力",
+"kind": "甲",
+"before": "在",
+"after": "不在",
+"gap": "否",
+"moved": "否",
+"giver": "不适用"
+},
+{
+"word": "续建",
+"thing": "建设活动",
+"kind": "乙",
+"before": "说不上",
+"after": "在",
+"gap": "说不上",
+"moved": "否",
+"giver": "不适用"
+},
+{
+"word": "保存",
+"thing": "要留下的东西",
+"kind": "甲",
+"before": "在",
+"after": "在",
+"gap": "否",
+"moved": "否",
+"giver": "不适用"
+},
+{
+"word": "复古",
+"thing": "过去的风格",
+"kind": "丁",
+"before": "说不上",
+"after": "在",
+"gap": "说不上",
+"moved": "否",
+"giver": "不适用"
+},
+{
+"word": "严止",
+"thing": "被严令禁止的行为",
+"kind": "乙",
+"before": "说不上",
+"after": "说不上",
+"gap": "说不上",
+"moved": "否",
+"giver": "不适用"
+},
+{
+"word": "连续",
+"thing": "接连发生的事",
+"kind": "乙",
+"before": "在",
+"after": "在",
+"gap": "否",
+"moved": "否",
+"giver": "不适用"
+},
+{
+"word": "谣传",
+"thing": "不实的消息",
+"kind": "甲",
+"before": "不在",
+"after": "在",
+"gap": "否",
+"moved": "是",
+"giver": "还有"
+},
+{
+"word": "间断",
+"thing": "进行中的事",
+"kind": "乙",
+"before": "在",
+"after": "说不上",
+"gap": "是",
+"moved": "否",
+"giver": "不适用"
+},
+{
+"word": "生病",
+"thing": "疾病",
+"kind": "甲",
+"before": "不在",
+"after": "在",
+"gap": "否",
+"moved": "否",
+"giver": "不适用"
+},
+{
+"word": "发起",
+"thing": "发起的活动",
+"kind": "乙",
+"before": "不在",
+"after": "在",
+"gap": "否",
+"moved": "否",
+"giver": "不适用"
+},
+{
+"word": "丢失",
+"thing": "原有的物品",
+"kind": "甲",
+"before": "在",
+"after": "不在",
+"gap": "否",
+"moved": "说不上",
+"giver": "不适用"
+},
+{
+"word": "存取",
+"thing": "存入或取出的东西",
+"kind": "甲",
+"before": "说不上",
+"after": "说不上",
+"gap": "说不上",
+"moved": "说不上",
+"giver": "不适用"
+},
+{
+"word": "陆续",
+"thing": "先后发生的事",
+"kind": "乙",
+"before": "说不上",
+"after": "说不上",
+"gap": "说不上",
+"moved": "否",
+"giver": "不适用"
+},
+{
+"word": "断裂",
+"thing": "原有的连接",
+"kind": "丙",
+"before": "在",
+"after": "不在",
+"gap": "否",
+"moved": "否",
+"giver": "不适用"
+},
+{
+"word": "失利",
+"thing": "胜利",
+"kind": "甲",
+"before": "说不上",
+"after": "不在",
+"gap": "否",
+"moved": "否",
+"giver": "不适用"
+},
+{
+"word": "续聘",
+"thing": "聘用关系",
+"kind": "丙",
+"before": "在",
+"after": "在",
+"gap": "否",
+"moved": "否",
+"giver": "不适用"
+},
+{
+"word": "存货",
+"thing": "留存的货物",
+"kind": "甲",
+"before": "说不上",
+"after": "说不上",
+"gap": "说不上",
+"moved": "说不上",
+"giver": "不适用"
+},
+{
+"word": "批复",
+"thing": "上级的答复",
+"kind": "甲",
+"before": "不在",
+"after": "在",
+"gap": "否",
+"moved": "是",
+"giver": "还有"
+},
+{
+"word": "劝止",
+"thing": "被劝阻的行为",
+"kind": "乙",
+"before": "说不上",
+"after": "说不上",
+"gap": "否",
+"moved": "否",
+"giver": "不适用"
+},
+{
+"word": "持续",
+"thing": "进行中的事",
+"kind": "乙",
+"before": "在",
+"after": "在",
+"gap": "否",
+"moved": "否",
+"giver": "不适用"
+},
+{
+"word": "传销",
+"thing": "发展下线的活动",
+"kind": "乙",
+"before": "说不上",
+"after": "说不上",
+"gap": "说不上",
+"moved": "说不上",
+"giver": "不适用"
+},
+{
+"word": "折断",
+"thing": "物体两段间的连接",
+"kind": "丙",
+"before": "在",
+"after": "不在",
+"gap": "否",
+"moved": "否",
+"giver": "不适用"
+},
+{
+"word": "天生",
+"thing": "与生俱来的特质",
+"kind": "甲",
+"before": "说不上",
+"after": "说不上",
+"gap": "说不上",
+"moved": "否",
+"giver": "不适用"
+},
+{
+"word": "提起",
+"thing": "谈论的话题",
+"kind": "乙",
+"before": "不在",
+"after": "在",
+"gap": "说不上",
+"moved": "否",
+"giver": "不适用"
+},
+{
+"word": "消失",
+"thing": "原先出现的事物",
+"kind": "丁",
+"before": "在",
+"after": "不在",
+"gap": "否",
+"moved": "否",
+"giver": "不适用"
+},
+{
+"word": "并存",
+"thing": "同时存在的事物",
+"kind": "丁",
+"before": "说不上",
+"after": "说不上",
+"gap": "说不上",
+"moved": "否",
+"giver": "不适用"
+},
+{
+"word": "起身",
+"thing": "站立的姿势",
+"kind": "甲",
+"before": "不在",
+"after": "在",
+"gap": "否",
+"moved": "否",
+"giver": "不适用"
+},
+{
+"word": "断开",
+"thing": "连接",
+"kind": "丙",
+"before": "在",
+"after": "不在",
+"gap": "否",
+"moved": "否",
+"giver": "不适用"
+},
+{
+"word": "失明",
+"thing": "视力",
+"kind": "甲",
+"before": "在",
+"after": "不在",
+"gap": "否",
+"moved": "否",
+"giver": "不适用"
+},
+{
+"word": "续弦",
+"thing": "婚姻关系",
+"kind": "丙",
+"before": "不在",
+"after": "在",
+"gap": "是",
+"moved": "否",
+"giver": "不适用"
+},
+{
+"word": "存量",
+"thing": "已有的数量",
+"kind": "丁",
+"before": "说不上",
+"after": "说不上",
+"gap": "说不上",
+"moved": "说不上",
+"giver": "不适用"
+},
+{
+"word": "复苏",
+"thing": "生机或活力",
+"kind": "甲",
+"before": "不在",
+"after": "在",
+"gap": "是",
+"moved": "否",
+"giver": "不适用"
+},
+{
+"word": "休止",
+"thing": "进行中的活动",
+"kind": "乙",
+"before": "在",
+"after": "不在",
+"gap": "说不上",
+"moved": "否",
+"giver": "不适用"
+},
+{
+"word": "继续",
+"thing": "先前在做的事",
+"kind": "乙",
+"before": "说不上",
+"after": "在",
+"gap": "说不上",
+"moved": "否",
+"giver": "不适用"
+},
+{
+"word": "传媒",
+"thing": "传播信息的媒介",
+"kind": "丁",
+"before": "说不上",
+"after": "说不上",
+"gap": "说不上",
+"moved": "说不上",
+"giver": "不适用"
+},
+{
+"word": "阻断",
+"thing": "通路或联系",
+"kind": "丙",
+"before": "在",
+"after": "不在",
+"gap": "否",
+"moved": "否",
+"giver": "不适用"
+},
+{
+"word": "花生",
+"thing": "花生这种作物",
+"kind": "丁",
+"before": "说不上",
+"after": "说不上",
+"gap": "说不上",
+"moved": "说不上",
+"giver": "不适用"
+},
+{
+"word": "想起",
+"thing": "脑海里的记忆",
+"kind": "甲",
+"before": "不在",
+"after": "在",
+"gap": "是",
+"moved": "否",
+"giver": "不适用"
+},
+{
+"word": "损失",
+"thing": "失去的财物或利益",
+"kind": "甲",
+"before": "在",
+"after": "不在",
+"gap": "否",
+"moved": "说不上",
+"giver": "不适用"
+},
+{
+"word": "寄存",
+"thing": "交给别人保管的物品",
+"kind": "甲",
+"before": "不在",
+"after": "在",
+"gap": "否",
+"moved": "是",
+"giver": "没有"
+},
+{
+"word": "起草",
+"thing": "初稿",
+"kind": "甲",
+"before": "不在",
+"after": "在",
+"gap": "否",
+"moved": "否",
+"giver": "不适用"
+},
+{
+"word": "断电",
+"thing": "电力供应",
+"kind": "丙",
+"before": "在",
+"after": "不在",
+"gap": "否",
+"moved": "否",
+"giver": "不适用"
+},
+{
+"word": "缺失",
+"thing": "应有的东西",
+"kind": "甲",
+"before": "说不上",
+"after": "不在",
+"gap": "说不上",
+"moved": "说不上",
+"giver": "不适用"
+},
+{
+"word": "续订",
+"thing": "订购关系",
+"kind": "丙",
+"before": "在",
+"after": "在",
+"gap": "否",
+"moved": "否",
+"giver": "不适用"
+},
+{
+"word": "存放",
+"thing": "放置的物品",
+"kind": "甲",
+"before": "说不上",
+"after": "在",
+"gap": "否",
+"moved": "说不上",
+"giver": "不适用"
+},
+{
+"word": "报复",
+"thing": "反击行为",
+"kind": "乙",
+"before": "不在",
+"after": "在",
+"gap": "否",
+"moved": "否",
+"giver": "不适用"
+},
+{
+"word": "废止",
+"thing": "原有的效力",
+"kind": "甲",
+"before": "在",
+"after": "不在",
+"gap": "否",
+"moved": "否",
+"giver": "不适用"
+},
+{
+"word": "续命",
+"thing": "生命",
+"kind": "甲",
+"before": "在",
+"after": "在",
+"gap": "否",
+"moved": "否",
+"giver": "不适用"
+},
+{
+"word": "传输",
+"thing": "数据或信号",
+"kind": "甲",
+"before": "不在",
+"after": "在",
+"gap": "否",
+"moved": "是",
+"giver": "词里没说"
+},
+{
+"word": "独断",
+"thing": "独自做决定的作风",
+"kind": "丁",
+"before": "说不上",
+"after": "说不上",
+"gap": "说不上",
+"moved": "说不上",
+"giver": "不适用"
+},
+{
+"word": "考生",
+"thing": "参加考试的人",
+"kind": "丁",
+"before": "说不上",
+"after": "说不上",
+"gap": "说不上",
+"moved": "说不上",
+"giver": "不适用"
+},
+{
+"word": "传唤",
+"thing": "到场的通知",
+"kind": "甲",
+"before": "不在",
+"after": "在",
+"gap": "否",
+"moved": "是",
+"giver": "还有"
+},
+{
+"word": "失控",
+"thing": "控制能力",
+"kind": "甲",
+"before": "在",
+"after": "不在",
+"gap": "否",
+"moved": "否",
+"giver": "不适用"
+},
+{
+"word": "封存",
+"thing": "封起来保存的东西",
+"kind": "甲",
+"before": "在",
+"after": "在",
+"gap": "否",
+"moved": "否",
+"giver": "不适用"
+},
+{
+"word": "起火",
+"thing": "燃烧现象",
+"kind": "乙",
+"before": "不在",
+"after": "在",
+"gap": "否",
+"moved": "否",
+"giver": "不适用"
+},
+{
+"word": "停止",
+"thing": "正在进行的事",
+"kind": "乙",
+"before": "在",
+"after": "不在",
+"gap": "否",
+"moved": "否",
+"giver": "不适用"
+},
+{
+"word": "过失",
+"thing": "无意犯的错误",
+"kind": "丁",
+"before": "说不上",
+"after": "说不上",
+"gap": "说不上",
+"moved": "说不上",
+"giver": "不适用"
+},
+{
+"word": "待续",
+"thing": "尚未讲完的内容",
+"kind": "丁",
+"before": "说不上",
+"after": "说不上",
+"gap": "说不上",
+"moved": "否",
+"giver": "不适用"
+},
+{
+"word": "存钱",
+"thing": "积存的钱",
+"kind": "甲",
+"before": "说不上",
+"after": "在",
+"gap": "否",
+"moved": "说不上",
+"giver": "不适用"
+},
+{
+"word": "康复",
+"thing": "健康状态",
+"kind": "甲",
+"before": "不在",
+"after": "在",
+"gap": "是",
+"moved": "否",
+"giver": "不适用"
+},
+{
+"word": "静止",
+"thing": "运动",
+"kind": "乙",
+"before": "说不上",
+"after": "不在",
+"gap": "说不上",
+"moved": "否",
+"giver": "不适用"
+},
+{
+"word": "续写",
+"thing": "写作活动",
+"kind": "乙",
+"before": "说不上",
+"after": "在",
+"gap": "说不上",
+"moved": "否",
+"giver": "不适用"
+},
+{
+"word": "传感",
+"thing": "感知到的信号",
+"kind": "甲",
+"before": "不在",
+"after": "在",
+"gap": "否",
+"moved": "是",
+"giver": "词里没说"
+},
+{
+"word": "武断",
+"thing": "轻率判断的态度",
+"kind": "丁",
+"before": "说不上",
+"after": "说不上",
+"gap": "说不上",
+"moved": "说不上",
+"giver": "不适用"
+}
+]
+}

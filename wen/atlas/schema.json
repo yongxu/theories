@@ -6,7 +6,13 @@
   "$defs": {
     "era": {
       "type": "string",
-      "enum": ["H0", "H1", "H2", "H3", "H4"],
+      "enum": [
+        "H0",
+        "H1",
+        "H2",
+        "H3",
+        "H4"
+      ],
       "description": "H0 初象 (oracle/bronze/Shuowen prototype), H1 先秦 (pre-Qin relational/process), H2 汉唐佛典 (Han-Tang/Buddhist translation/institutional), H3 宋明 (Song-Ming moralization/ontology), H4 近现代 (modern science/math/law/info borrowing)"
     },
     "slot": {
@@ -28,15 +34,32 @@
     },
     "shiftMode": {
       "type": "string",
-      "enum": ["none", "shi_dong", "yi_dong", "ming_dong", "nominalize"]
+      "enum": [
+        "none",
+        "shi_dong",
+        "yi_dong",
+        "ming_dong",
+        "nominalize"
+      ]
     },
     "stratum": {
       "type": "string",
-      "enum": ["S1", "S2", "Fa", "S3", "U"]
+      "enum": [
+        "S1",
+        "S2",
+        "Fa",
+        "S3",
+        "U"
+      ]
     },
     "status": {
       "type": "string",
-      "enum": ["mapped", "candidate", "historical_only", "collision_flagged"]
+      "enum": [
+        "mapped",
+        "candidate",
+        "historical_only",
+        "collision_flagged"
+      ]
     },
     "familyId": {
       "type": "string",
@@ -73,21 +96,43 @@
       ],
       "additionalProperties": false,
       "properties": {
-        "id": { "$ref": "#/$defs/senseId" },
-        "reading": { "type": "string", "minLength": 1 },
-        "era": { "$ref": "#/$defs/era" },
-        "slot": { "$ref": "#/$defs/slot" },
+        "id": {
+          "$ref": "#/$defs/senseId"
+        },
+        "reading": {
+          "type": "string",
+          "minLength": 1
+        },
+        "era": {
+          "$ref": "#/$defs/era"
+        },
+        "slot": {
+          "$ref": "#/$defs/slot"
+        },
         "shifts_allowed": {
           "type": "array",
           "minItems": 1,
           "uniqueItems": true,
-          "items": { "$ref": "#/$defs/shiftMode" }
+          "items": {
+            "$ref": "#/$defs/shiftMode"
+          }
         },
-        "stratum": { "$ref": "#/$defs/stratum" },
-        "status": { "$ref": "#/$defs/status" },
-        "gloss": { "type": "string", "minLength": 1 },
-        "source_hint": { "type": "string" },
-        "excludes": { "type": "string" }
+        "stratum": {
+          "$ref": "#/$defs/stratum"
+        },
+        "status": {
+          "$ref": "#/$defs/status"
+        },
+        "gloss": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_hint": {
+          "type": "string"
+        },
+        "excludes": {
+          "type": "string"
+        }
       }
     },
     "glyph": {
@@ -103,45 +148,87 @@
       ],
       "additionalProperties": false,
       "properties": {
-        "char": { "type": "string", "minLength": 1, "maxLength": 2 },
-        "family": { "$ref": "#/$defs/familyId" },
+        "char": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2
+        },
+        "family": {
+          "$ref": "#/$defs/familyId"
+        },
         "readings": {
           "type": "array",
           "minItems": 1,
           "uniqueItems": true,
-          "items": { "type": "string", "minLength": 1 }
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
         },
-        "etymology_h0": { "type": "string" },
-        "unifying_core": { "type": "string" },
-        "atlas_position": { "type": "string" },
-        "h0_exempt": { "type": "boolean" },
+        "etymology_h0": {
+          "type": "string"
+        },
+        "unifying_core": {
+          "type": "string"
+        },
+        "atlas_position": {
+          "type": "string"
+        },
+        "h0_exempt": {
+          "type": "boolean"
+        },
         "senses": {
           "type": "array",
-          "items": { "$ref": "#/$defs/sense" }
+          "items": {
+            "$ref": "#/$defs/sense"
+          }
         }
       }
     },
     "glyphShard": {
       "type": "object",
-      "required": ["schema_version", "family_id", "family_title", "glyphs"],
+      "required": [
+        "schema_version",
+        "family_id",
+        "family_title",
+        "glyphs"
+      ],
       "additionalProperties": false,
       "properties": {
-        "schema_version": { "const": "wen-atlas-glyphs-v1" },
-        "family_id": { "$ref": "#/$defs/familyId" },
-        "family_title": { "type": "string", "minLength": 1 },
+        "schema_version": {
+          "const": "wen-atlas-glyphs-v1"
+        },
+        "family_id": {
+          "$ref": "#/$defs/familyId"
+        },
+        "family_title": {
+          "type": "string",
+          "minLength": 1
+        },
         "glyphs": {
           "type": "array",
-          "items": { "$ref": "#/$defs/glyph" }
+          "items": {
+            "$ref": "#/$defs/glyph"
+          }
         }
       }
     },
     "intraEdge": {
       "type": "object",
-      "required": ["from", "to", "type", "note"],
+      "required": [
+        "from",
+        "to",
+        "type",
+        "note"
+      ],
       "additionalProperties": false,
       "properties": {
-        "from": { "$ref": "#/$defs/senseId" },
-        "to": { "$ref": "#/$defs/senseId" },
+        "from": {
+          "$ref": "#/$defs/senseId"
+        },
+        "to": {
+          "$ref": "#/$defs/senseId"
+        },
         "type": {
           "type": "string",
           "enum": [
@@ -152,30 +239,55 @@
             "conflation_hazard"
           ]
         },
-        "note": { "type": "string", "minLength": 1 },
-        "shift": { "$ref": "#/$defs/shiftMode" },
-        "hazard_kind": { "type": "string" }
+        "note": {
+          "type": "string",
+          "minLength": 1
+        },
+        "shift": {
+          "$ref": "#/$defs/shiftMode"
+        },
+        "hazard_kind": {
+          "type": "string"
+        }
       }
     },
     "intraEdgeFile": {
       "type": "object",
-      "required": ["schema_version", "edges"],
+      "required": [
+        "schema_version",
+        "edges"
+      ],
       "additionalProperties": false,
       "properties": {
-        "schema_version": { "const": "wen-atlas-intra-v1" },
+        "schema_version": {
+          "const": "wen-atlas-intra-v1"
+        },
         "edges": {
           "type": "array",
-          "items": { "$ref": "#/$defs/intraEdge" }
+          "items": {
+            "$ref": "#/$defs/intraEdge"
+          }
         }
       }
     },
     "interEdge": {
       "type": "object",
-      "required": ["from", "to", "type", "note"],
+      "required": [
+        "from",
+        "to",
+        "type",
+        "note"
+      ],
       "additionalProperties": false,
       "properties": {
-        "from": { "type": "string", "minLength": 1 },
-        "to": { "type": "string", "minLength": 1 },
+        "from": {
+          "type": "string",
+          "minLength": 1
+        },
+        "to": {
+          "type": "string",
+          "minLength": 1
+        },
         "type": {
           "type": "string",
           "enum": [
@@ -186,35 +298,57 @@
             "tension_axis"
           ]
         },
-        "note": { "type": "string", "minLength": 1 },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        },
         "lean_anchors": {
           "type": "array",
           "minItems": 1,
           "uniqueItems": true,
-          "items": { "type": "string", "minLength": 1 },
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
           "description": "Public Lean declarations that establish this relation between the two words."
         }
       }
     },
     "interEdgeFile": {
       "type": "object",
-      "required": ["schema_version", "edges"],
+      "required": [
+        "schema_version",
+        "edges"
+      ],
       "additionalProperties": false,
       "properties": {
-        "schema_version": { "const": "wen-atlas-inter-v1" },
+        "schema_version": {
+          "const": "wen-atlas-inter-v1"
+        },
         "edges": {
           "type": "array",
-          "items": { "$ref": "#/$defs/interEdge" }
+          "items": {
+            "$ref": "#/$defs/interEdge"
+          }
         }
       }
     },
     "senseToDynamicMapping": {
       "type": "object",
-      "required": ["sense_id", "dynamic_id", "fit", "note"],
+      "required": [
+        "sense_id",
+        "dynamic_id",
+        "fit",
+        "note"
+      ],
       "additionalProperties": false,
       "properties": {
-        "sense_id": { "$ref": "#/$defs/senseId" },
-        "dynamic_id": { "$ref": "#/$defs/dynamicId" },
+        "sense_id": {
+          "$ref": "#/$defs/senseId"
+        },
+        "dynamic_id": {
+          "$ref": "#/$defs/dynamicId"
+        },
         "fit": {
           "type": "string",
           "enum": [
@@ -225,45 +359,101 @@
             "wall_marker"
           ]
         },
-        "note": { "type": "string", "minLength": 1 },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        },
         "lean_anchors": {
           "type": "array",
           "minItems": 1,
           "uniqueItems": true,
-          "items": { "type": "string", "minLength": 1 },
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
           "description": "The exact public declarations this sense points at, inside the dynamic's own modules."
         }
       }
     },
     "componentMember": {
       "type": "object",
-      "required": ["char", "rest"],
+      "required": [
+        "char",
+        "rest"
+      ],
       "additionalProperties": false,
       "properties": {
-        "char": { "type": "string", "minLength": 1 },
-        "rest": { "type": "string", "minLength": 1, "description": "What is left without the component; a description when no single character fits." },
-        "same_as": { "type": "string", "minLength": 1, "description": "The member this one is a variant or traditional form of." },
-        "why_unmapped": { "type": "string", "minLength": 1, "description": "Why a character that was considered has no entry." }
+        "char": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rest": {
+          "type": "string",
+          "minLength": 1,
+          "description": "What is left without the component; a description when no single character fits."
+        },
+        "same_as": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The member this one is a variant or traditional form of."
+        },
+        "why_unmapped": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Why a character that was considered has no entry."
+        }
       }
     },
     "componentsFile": {
       "type": "object",
-      "required": ["schema_version", "groups"],
+      "required": [
+        "schema_version",
+        "groups"
+      ],
       "additionalProperties": false,
       "properties": {
-        "schema_version": { "const": "wen-atlas-components-v1" },
+        "schema_version": {
+          "const": "wen-atlas-components-v1"
+        },
         "groups": {
           "type": "array",
           "items": {
             "type": "object",
-            "required": ["component", "aliases", "scope", "note", "members"],
+            "required": [
+              "component",
+              "aliases",
+              "scope",
+              "note",
+              "members"
+            ],
             "additionalProperties": false,
             "properties": {
-              "component": { "type": "string", "minLength": 1 },
-              "aliases": { "type": "array", "items": { "type": "string", "minLength": 1 } },
-              "scope": { "type": "string", "minLength": 1 },
-              "note": { "type": "string", "minLength": 1 },
-              "members": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/componentMember" } }
+              "component": {
+                "type": "string",
+                "minLength": 1
+              },
+              "aliases": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "scope": {
+                "type": "string",
+                "minLength": 1
+              },
+              "note": {
+                "type": "string",
+                "minLength": 1
+              },
+              "members": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "$ref": "#/$defs/componentMember"
+                }
+              }
             }
           }
         }
@@ -271,47 +461,87 @@
     },
     "senseToDynamicFile": {
       "type": "object",
-      "required": ["schema_version", "mappings"],
+      "required": [
+        "schema_version",
+        "mappings"
+      ],
       "additionalProperties": false,
       "properties": {
-        "schema_version": { "const": "wen-atlas-s2d-v1" },
+        "schema_version": {
+          "const": "wen-atlas-s2d-v1"
+        },
         "mappings": {
           "type": "array",
-          "items": { "$ref": "#/$defs/senseToDynamicMapping" }
+          "items": {
+            "$ref": "#/$defs/senseToDynamicMapping"
+          }
         }
       }
     },
     "compoundFit": {
       "type": "string",
-      "enum": ["exact_combinator", "partial_facet", "structural_analogy", "counter_regime"]
+      "enum": [
+        "exact_combinator",
+        "partial_facet",
+        "structural_analogy",
+        "counter_regime"
+      ]
     },
     "compound": {
       "type": "object",
-      "required": ["form", "kind", "parts", "meaning", "dynamic_ids"],
+      "required": [
+        "form",
+        "kind",
+        "parts",
+        "meaning",
+        "dynamic_ids"
+      ],
       "additionalProperties": false,
       "properties": {
-        "form": { "type": "string", "minLength": 1 },
+        "form": {
+          "type": "string",
+          "minLength": 1
+        },
         "kind": {
           "type": "string",
-          "enum": ["ordered_ab_ne_ba", "spanning_dim", "reduplication", "idiom_pair"]
+          "enum": [
+            "ordered_ab_ne_ba",
+            "spanning_dim",
+            "reduplication",
+            "idiom_pair"
+          ]
         },
-        "fit": { "$ref": "#/$defs/compoundFit" },
+        "fit": {
+          "$ref": "#/$defs/compoundFit"
+        },
         "parts": {
           "type": "array",
           "minItems": 1,
-          "items": { "$ref": "#/$defs/senseId" }
+          "items": {
+            "$ref": "#/$defs/senseId"
+          }
         },
-        "meaning": { "type": "string", "minLength": 1 },
-        "contrast_with": { "type": "string" },
+        "meaning": {
+          "type": "string",
+          "minLength": 1
+        },
+        "contrast_with": {
+          "type": "string"
+        },
         "dynamic_ids": {
           "type": "array",
-          "items": { "$ref": "#/$defs/dynamicId" }
+          "items": {
+            "$ref": "#/$defs/dynamicId"
+          }
         },
         "lean_anchors": {
           "type": "array",
           "minItems": 1,
           "uniqueItems": true,
-          "items": { "type": "string", "minLength": 1 },
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
           "description": "The exact public declarations this word points at, inside the modules of its dynamics."
         },
         "coined": {
@@ -322,40 +552,77 @@
     },
     "specimen": {
       "type": "object",
-      "required": ["id", "title", "text", "sense_ids", "dynamic_ids", "lean_anchors", "note"],
+      "required": [
+        "id",
+        "title",
+        "text",
+        "sense_ids",
+        "dynamic_ids",
+        "lean_anchors",
+        "note"
+      ],
       "additionalProperties": false,
       "properties": {
-        "id": { "type": "string", "pattern": "^SPEC-[0-9]{2,}$" },
-        "title": { "type": "string", "minLength": 1 },
-        "text": { "type": "string", "minLength": 1 },
+        "id": {
+          "type": "string",
+          "pattern": "^SPEC-[0-9]{2,}$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
         "sense_ids": {
           "type": "array",
-          "items": { "$ref": "#/$defs/senseId" }
+          "items": {
+            "$ref": "#/$defs/senseId"
+          }
         },
         "dynamic_ids": {
           "type": "array",
-          "items": { "$ref": "#/$defs/dynamicId" }
+          "items": {
+            "$ref": "#/$defs/dynamicId"
+          }
         },
         "lean_anchors": {
           "type": "array",
-          "items": { "type": "string", "minLength": 1 }
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
         },
-        "note": { "type": "string", "minLength": 1 }
+        "note": {
+          "type": "string",
+          "minLength": 1
+        }
       }
     },
     "compoundsFile": {
       "type": "object",
-      "required": ["schema_version", "compounds", "specimens"],
+      "required": [
+        "schema_version",
+        "compounds",
+        "specimens"
+      ],
       "additionalProperties": false,
       "properties": {
-        "schema_version": { "const": "wen-atlas-compounds-v1" },
+        "schema_version": {
+          "const": "wen-atlas-compounds-v1"
+        },
         "compounds": {
           "type": "array",
-          "items": { "$ref": "#/$defs/compound" }
+          "items": {
+            "$ref": "#/$defs/compound"
+          }
         },
         "specimens": {
           "type": "array",
-          "items": { "$ref": "#/$defs/specimen" }
+          "items": {
+            "$ref": "#/$defs/specimen"
+          }
         }
       }
     },
@@ -379,37 +646,73 @@
       ],
       "additionalProperties": false,
       "properties": {
-        "id": { "$ref": "#/$defs/dynamicId" },
+        "id": {
+          "$ref": "#/$defs/dynamicId"
+        },
         "rank": {
           "type": "string",
-          "enum": ["Core", "Analysis", "Learning", "Alignment", "CrossRank"]
+          "enum": [
+            "Core",
+            "Analysis",
+            "Learning",
+            "Alignment",
+            "CrossRank"
+          ]
         },
-        "family": { "$ref": "#/$defs/familyId" },
-        "title": { "type": "string", "minLength": 1 },
-        "summary": { "type": "string", "minLength": 1 },
+        "family": {
+          "$ref": "#/$defs/familyId"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1
+        },
         "modules": {
           "type": "array",
           "minItems": 1,
           "uniqueItems": true,
-          "items": { "$ref": "#/$defs/daoModule" }
+          "items": {
+            "$ref": "#/$defs/daoModule"
+          }
         },
         "lean_anchors": {
           "type": "array",
           "minItems": 1,
           "uniqueItems": true,
-          "items": { "type": "string", "minLength": 1 }
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
         },
         "pillar": {
           "type": "string",
-          "enum": ["none", "P1", "P2", "P3", "P4"]
+          "enum": [
+            "none",
+            "P1",
+            "P2",
+            "P3",
+            "P4"
+          ]
         },
         "wall": {
           "type": "string",
-          "enum": ["none", "W1", "W2", "W3", "W4"]
+          "enum": [
+            "none",
+            "W1",
+            "W2",
+            "W3",
+            "W4"
+          ]
         },
         "axiom_tier": {
           "type": "string",
-          "enum": ["zero", "mathlib"]
+          "enum": [
+            "zero",
+            "mathlib"
+          ]
         }
       }
     },
@@ -427,58 +730,109 @@
     },
     "dynamicRelationEvidence": {
       "type": "string",
-      "enum": ["lean_refines", "lean_import", "xmod_spine", "math_dual"]
+      "enum": [
+        "lean_refines",
+        "lean_import",
+        "xmod_spine",
+        "math_dual"
+      ]
     },
     "dynamicRelation": {
       "type": "object",
-      "required": ["from", "to", "type", "evidence", "note"],
+      "required": [
+        "from",
+        "to",
+        "type",
+        "evidence",
+        "note"
+      ],
       "additionalProperties": false,
       "properties": {
-        "from": { "$ref": "#/$defs/dynamicId" },
-        "to": { "$ref": "#/$defs/dynamicId" },
-        "type": { "$ref": "#/$defs/dynamicRelationType" },
-        "evidence": { "$ref": "#/$defs/dynamicRelationEvidence" },
-        "note": { "type": "string", "minLength": 1 }
+        "from": {
+          "$ref": "#/$defs/dynamicId"
+        },
+        "to": {
+          "$ref": "#/$defs/dynamicId"
+        },
+        "type": {
+          "$ref": "#/$defs/dynamicRelationType"
+        },
+        "evidence": {
+          "$ref": "#/$defs/dynamicRelationEvidence"
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        }
       }
     },
     "dynamicRelationsFile": {
       "type": "object",
-      "required": ["schema_version", "relations"],
+      "required": [
+        "schema_version",
+        "relations"
+      ],
       "additionalProperties": false,
       "properties": {
-        "schema_version": { "const": "wen-atlas-dynrel-v1" },
+        "schema_version": {
+          "const": "wen-atlas-dynrel-v1"
+        },
         "relations": {
           "type": "array",
-          "items": { "$ref": "#/$defs/dynamicRelation" }
+          "items": {
+            "$ref": "#/$defs/dynamicRelation"
+          }
         }
       }
     },
     "dynamicsCatalogFile": {
       "type": "object",
-      "required": ["schema_version", "total_leaf_modules", "modules", "dynamics"],
+      "required": [
+        "schema_version",
+        "total_leaf_modules",
+        "modules",
+        "dynamics"
+      ],
       "additionalProperties": false,
       "properties": {
-        "schema_version": { "const": "wen-atlas-dynamics-v1" },
-        "total_leaf_modules": { "type": "integer", "minimum": 1 },
+        "schema_version": {
+          "const": "wen-atlas-dynamics-v1"
+        },
+        "total_leaf_modules": {
+          "type": "integer",
+          "minimum": 1
+        },
         "module_caveats": {
           "type": "object",
-          "propertyNames": { "$ref": "#/$defs/daoModule" },
+          "propertyNames": {
+            "$ref": "#/$defs/daoModule"
+          },
           "additionalProperties": {
             "type": "array",
             "minItems": 1,
             "uniqueItems": true,
-            "items": { "enum": ["quarantined", "retracted", "narrowed"] }
+            "items": {
+              "enum": [
+                "quarantined",
+                "retracted",
+                "narrowed"
+              ]
+            }
           }
         },
         "modules": {
           "type": "array",
           "minItems": 1,
           "uniqueItems": true,
-          "items": { "$ref": "#/$defs/daoModule" }
+          "items": {
+            "$ref": "#/$defs/daoModule"
+          }
         },
         "dynamics": {
           "type": "array",
-          "items": { "$ref": "#/$defs/dynamic" }
+          "items": {
+            "$ref": "#/$defs/dynamic"
+          }
         }
       }
     },
@@ -488,16 +842,33 @@
     },
     "lawKind": {
       "type": "string",
-      "enum": ["law_formula", "wall_law", "instance_binding"]
+      "enum": [
+        "law_formula",
+        "wall_law",
+        "instance_binding"
+      ]
     },
     "lawSlots": {
       "type": "object",
-      "required": ["premises", "mechanism", "conclusion"],
+      "required": [
+        "premises",
+        "mechanism",
+        "conclusion"
+      ],
       "additionalProperties": false,
       "properties": {
-        "premises": { "type": "string", "minLength": 1 },
-        "mechanism": { "type": "string", "minLength": 1 },
-        "conclusion": { "type": "string", "minLength": 1 }
+        "premises": {
+          "type": "string",
+          "minLength": 1
+        },
+        "mechanism": {
+          "type": "string",
+          "minLength": 1
+        },
+        "conclusion": {
+          "type": "string",
+          "minLength": 1
+        }
       }
     },
     "law": {
@@ -516,46 +887,92 @@
       ],
       "additionalProperties": false,
       "properties": {
-        "id": { "$ref": "#/$defs/lawId" },
-        "dynamic_id": { "$ref": "#/$defs/dynamicId" },
-        "kind": { "$ref": "#/$defs/lawKind" },
-        "title": { "type": "string", "minLength": 1 },
-        "text": { "type": "string", "minLength": 1 },
-        "slots": { "$ref": "#/$defs/lawSlots" },
-        "instantiation_of": { "$ref": "#/$defs/dynamicId" },
-        "domain_witness": { "type": "string", "minLength": 1 },
+        "id": {
+          "$ref": "#/$defs/lawId"
+        },
+        "dynamic_id": {
+          "$ref": "#/$defs/dynamicId"
+        },
+        "kind": {
+          "$ref": "#/$defs/lawKind"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "slots": {
+          "$ref": "#/$defs/lawSlots"
+        },
+        "instantiation_of": {
+          "$ref": "#/$defs/dynamicId"
+        },
+        "domain_witness": {
+          "type": "string",
+          "minLength": 1
+        },
         "sense_ids": {
           "type": "array",
-          "items": { "$ref": "#/$defs/senseId" }
+          "items": {
+            "$ref": "#/$defs/senseId"
+          }
         },
         "compound_forms": {
           "type": "array",
-          "items": { "type": "string", "minLength": 1 }
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
         },
         "lean_anchors": {
           "type": "array",
           "uniqueItems": true,
-          "items": { "type": "string", "minLength": 1 }
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
         },
-        "note": { "type": "string", "minLength": 1 }
+        "note": {
+          "type": "string",
+          "minLength": 1
+        }
       },
       "if": {
-        "properties": { "kind": { "const": "instance_binding" } },
-        "required": ["kind"]
+        "properties": {
+          "kind": {
+            "const": "instance_binding"
+          }
+        },
+        "required": [
+          "kind"
+        ]
       },
       "then": {
-        "required": ["instantiation_of", "domain_witness"]
+        "required": [
+          "instantiation_of",
+          "domain_witness"
+        ]
       }
     },
     "lawsFile": {
       "type": "object",
-      "required": ["schema_version", "laws"],
+      "required": [
+        "schema_version",
+        "laws"
+      ],
       "additionalProperties": false,
       "properties": {
-        "schema_version": { "const": "wen-atlas-laws-v1" },
+        "schema_version": {
+          "const": "wen-atlas-laws-v1"
+        },
         "laws": {
           "type": "array",
-          "items": { "$ref": "#/$defs/law" }
+          "items": {
+            "$ref": "#/$defs/law"
+          }
         }
       }
     },
@@ -565,7 +982,10 @@
     },
     "loweringLayer": {
       "type": "string",
-      "enum": ["L4_machine_refinement", "L4_meta_index"]
+      "enum": [
+        "L4_machine_refinement",
+        "L4_meta_index"
+      ]
     },
     "loweringContract": {
       "type": "object",
@@ -582,54 +1002,281 @@
       ],
       "additionalProperties": false,
       "properties": {
-        "id": { "$ref": "#/$defs/loweringContractId" },
-        "dynamic_id": { "$ref": "#/$defs/dynamicId" },
-        "layer": { "$ref": "#/$defs/loweringLayer" },
-        "no_classical_glyph_by_design": { "const": true },
-        "title": { "type": "string", "minLength": 1 },
+        "id": {
+          "$ref": "#/$defs/loweringContractId"
+        },
+        "dynamic_id": {
+          "$ref": "#/$defs/dynamicId"
+        },
+        "layer": {
+          "$ref": "#/$defs/loweringLayer"
+        },
+        "no_classical_glyph_by_design": {
+          "const": true
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
         "lowering_of": {
           "type": "array",
           "minItems": 1,
           "uniqueItems": true,
-          "items": { "$ref": "#/$defs/dynamicId" }
+          "items": {
+            "$ref": "#/$defs/dynamicId"
+          }
         },
         "invariants": {
           "type": "array",
           "minItems": 1,
-          "items": { "type": "string", "minLength": 1 }
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
         },
         "lean_anchors": {
           "type": "array",
           "minItems": 1,
           "uniqueItems": true,
-          "items": { "type": "string", "minLength": 1 }
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
         },
-        "rationale": { "type": "string", "minLength": 1 }
+        "rationale": {
+          "type": "string",
+          "minLength": 1
+        }
       }
     },
     "loweringContractsFile": {
       "type": "object",
-      "required": ["schema_version", "contracts"],
+      "required": [
+        "schema_version",
+        "contracts"
+      ],
       "additionalProperties": false,
       "properties": {
-        "schema_version": { "const": "wen-atlas-lowering-v1" },
+        "schema_version": {
+          "const": "wen-atlas-lowering-v1"
+        },
         "contracts": {
           "type": "array",
-          "items": { "$ref": "#/$defs/loweringContract" }
+          "items": {
+            "$ref": "#/$defs/loweringContract"
+          }
+        }
+      }
+    },
+    "basesFile": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "note",
+        "characters",
+        "relations",
+        "gaps"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "wen-atlas-bases-v1"
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        },
+        "characters": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "char",
+              "senses",
+              "words"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "char": {
+                "type": "string",
+                "minLength": 1
+              },
+              "senses": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "id",
+                    "says",
+                    "unsaid"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "says": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "unsaid": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                }
+              },
+              "words": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "form",
+                    "sense",
+                    "partner",
+                    "join",
+                    "adds",
+                    "verdict",
+                    "meaning"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "form": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "sense": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "partner": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "join": {
+                      "enum": [
+                        "并列",
+                        "相接",
+                        "修饰",
+                        "带后",
+                        "补后",
+                        "其他"
+                      ]
+                    },
+                    "adds": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "verdict": {
+                      "enum": [
+                        "推得出",
+                        "推出一半",
+                        "推不出"
+                      ]
+                    },
+                    "meaning": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "relations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "chars",
+              "says",
+              "needs",
+              "lean_anchors",
+              "dynamic_ids"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "chars": {
+                "type": "array",
+                "minItems": 2,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "says": {
+                "type": "string",
+                "minLength": 1
+              },
+              "needs": {
+                "type": "string",
+                "minLength": 1
+              },
+              "lean_anchors": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "dynamic_ids": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "$ref": "#/$defs/dynamicId"
+                }
+              }
+            }
+          }
+        },
+        "gaps": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
         }
       }
     }
   },
   "oneOf": [
-    { "$ref": "#/$defs/glyphShard" },
-    { "$ref": "#/$defs/intraEdgeFile" },
-    { "$ref": "#/$defs/interEdgeFile" },
-    { "$ref": "#/$defs/senseToDynamicFile" },
-    { "$ref": "#/$defs/componentsFile" },
-    { "$ref": "#/$defs/compoundsFile" },
-    { "$ref": "#/$defs/dynamicRelationsFile" },
-    { "$ref": "#/$defs/dynamicsCatalogFile" },
-    { "$ref": "#/$defs/lawsFile" },
-    { "$ref": "#/$defs/loweringContractsFile" }
+    {
+      "$ref": "#/$defs/glyphShard"
+    },
+    {
+      "$ref": "#/$defs/intraEdgeFile"
+    },
+    {
+      "$ref": "#/$defs/interEdgeFile"
+    },
+    {
+      "$ref": "#/$defs/senseToDynamicFile"
+    },
+    {
+      "$ref": "#/$defs/componentsFile"
+    },
+    {
+      "$ref": "#/$defs/basesFile"
+    },
+    {
+      "$ref": "#/$defs/compoundsFile"
+    },
+    {
+      "$ref": "#/$defs/dynamicRelationsFile"
+    },
+    {
+      "$ref": "#/$defs/dynamicsCatalogFile"
+    },
+    {
+      "$ref": "#/$defs/lawsFile"
+    },
+    {
+      "$ref": "#/$defs/loweringContractsFile"
+    }
   ]
 }

@@ -38,6 +38,7 @@ All layers, relations, hazards, specimens, laws, and contracts can be browsed of
   A two-character word is often two words, each with its own change. Then ask three things: what each says, and how they join. Being opposite does not settle the join. In 增减, where removing stops at zero, adding and then removing the same amount always returns; removing first returns when there was enough. In 断续, whether what broke can go on depends on where it is rebuilt from. Not every word splits: 几何 does not, and 闭环 has a modern meaning its characters do not give. Any word can be given a story after the fact, so split one only where two readings would give different answers. An earlier study of 180 words is in [the compound study](../../docs/design/chinese-compound-dynamics/COMPOUND-DYNAMICS-SYSTEM.zh.md), with [its results](../../empirical/linguistic/chinese-compound-dynamics/RESULTS.md); its claim that at least 95% split was refuted.
 
   The coverage report counts each dynamic once in the combined lexical total, including when both a sense and a compound match exactly.
+- [bases.json](bases.json) — Five characters that many words are built with: 生, 存, 失, 复, 传. It gives the senses of each, a reading of 114 words (which sense, what the other character says, how the two join, what the whole word adds, and whether someone who had never met the word could work it out), and nine relations between the characters that Lean proves under stated premises, such as when what is lost can come back. A character is not one change. In [a trial with new words](../../empirical/linguistic/basic-characters-v1/RESULTS.md) 生 matched its expected change in 3 of 14, and 存 in 6. The senses and readings come from language models and were not checked against a dictionary. `adds` is 无 exactly when the verdict is 推得出. Read it in [views/bases.md](views/bases.md).
 - [laws.json](laws.json) — **51 L3 Law Formulas & Wall/Instance Bindings** (`wen-atlas-laws-v1`, `LAW-001..LAW-051`: `2` `wall_law` + `3` `instance_binding` + `46` `law_formula`; supports `laws_shard_*.json` via `--include-shards`). Each `LAW-###` entry binds a `Dynamic.id` with `kind` (`law_formula` | `wall_law` | `instance_binding`), pure-atlas Classical Chinese `text`, structured `slots` (`premises` / `mechanism` / `conclusion`), optional `instantiation_of` + `domain_witness` (required for `instance_binding`), `sense_ids`, `compound_forms`, live public `lean_anchors`, and `note`. **51/51** clean in `resolve_wen.py --check-laws` (`unmapped=[]`, `ambig=0`).
 - [lowering_contracts.json](lowering_contracts.json) — Wasm codecs (`D-ALN-029..033`) and pillar metadata (`D-CORE-058`). Each contract records its target dynamics, invariants, public Lean anchors and rationale for `no_classical_glyph_by_design: true`. Disjoint from [laws.json](laws.json).
 - [scripts/atlas_tool.py](scripts/atlas_tool.py) — Stdlib-only CLI validator, query tool, resolver delegate, and deterministic renderer (safe under `python3 -B -O`). Tracks both **L1+L2 Lexical Precision** and disjoint **4-Layer Architectural Coverage** (`L1_primitive` → `L2_combinator` → `L3_law` → `L4_contract` → `unrepresented`).
@@ -46,6 +47,7 @@ All layers, relations, hazards, specimens, laws, and contracts can be browsed of
 - `views/` — Deterministically generated views (no timestamps, zero external URLs):
   - [views/components.md](views/components.md) — every component group: what maps and to which declaration, what was considered and left out, and the rest.
   - [views/coverage_report.md](views/coverage_report.md) — module/rank (incl. `CrossRank`), `dynamic_relations`, **L1+L2 Lexical Precision**, **4-Layer Architectural Coverage (`L1–L4`)**, plus topology & purity metrics.
+  - [views/bases.md](views/bases.md) — the five basic characters, their words and the proved relations.
   - [views/collision_matrix.md](views/collision_matrix.md)
   - [views/atlas_explorer.html](views/atlas_explorer.html) — **7-tab** offline interactive explorer:
     1. **字谱视图** (Glyph Explorer with H0–H4 timeline & SVG neighborhood graph)
@@ -111,6 +113,10 @@ python3 -B -O wen/atlas/scripts/atlas_tool.py query --hazards
 python3 -B -O wen/atlas/scripts/atlas_tool.py query --component 辶
 python3 -B -O wen/atlas/scripts/atlas_tool.py query --rest 失
 python3 -B -O wen/atlas/scripts/atlas_tool.py query --anchor Unfolding.Reach
+
+# Read a basic character with its words and proved relations, or one word
+python3 -B -O wen/atlas/scripts/atlas_tool.py query --base 失
+python3 -B -O wen/atlas/scripts/atlas_tool.py query --base 传信
 
 # Resolve a Classical Chinese text, verify all SPEC-* specimens, or verify all L3 laws
 python3 -B -O wen/atlas/scripts/resolve_wen.py --text "度以度之"
