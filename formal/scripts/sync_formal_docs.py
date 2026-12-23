@@ -20,9 +20,11 @@ from pathlib import Path
 
 if __package__:
     from .check_anchor_registry import LeanIndex
+    from .check_headers import main_names, title
     from .lean_source import reexports, scrub_lean_comments_and_strings
 else:
     from check_anchor_registry import LeanIndex
+    from check_headers import main_names, title
     from lean_source import reexports, scrub_lean_comments_and_strings
 
 INDEX_REL = "formal/INDEX.md"
@@ -384,6 +386,12 @@ def _load_pin_tags(repo_root: Path) -> tuple[set[str], dict[str, list[str]]]:
     return bridge_paths, nanoda_tags
 
 
+def _title_cell(raw: str) -> str:
+    """A module's title for one table cell, without the module path some old headers repeat."""
+    text = re.sub(r"\s*\(`Dao\.[^)]*\)", "", title(raw) or "—")
+    return text.replace("|", "/")
+
+
 def generate_index(repo_root: Path) -> str:
     formal_dir = repo_root / "formal"
     dao_dir = formal_dir / "Dao"
@@ -513,7 +521,7 @@ def generate_index(repo_root: Path) -> str:
         tags_str = ", ".join(tags) if tags else "—"
 
         records.append({
-            "sort_key": (sort_rank, 0 if sub_ns == "(barrel)" else 1, mod_name),
+            "sort_key": (sort_rank, {"(barrel)": 0, "Kernel": 1, "(flat)": 2}.get(sub_ns, 3), mod_name),
             "mod": mod_name,
             "link": path.relative_to(formal_dir).as_posix(),
             "rank": rank_label,
@@ -521,6 +529,8 @@ def generate_index(repo_root: Path) -> str:
             "ax_tier": ax_tier,
             "contracts": contract_str,
             "life_tier": life_tier,
+            "title": _title_cell(raw_by_path[path]),
+            "mains": ", ".join(f"`{name}`" for name in main_names(raw_by_path[path])) or "—",
             "tags": tags_str,
             "quarantined": mod_name in quarantined,
             "status_tag": status_tag,
@@ -579,12 +589,23 @@ def generate_index(repo_root: Path) -> str:
         "",
         "## All Modules",
         "",
-        "| Module | Rank | Sub-namespace | Axiom Tier | Contracts | Lifecycle | Pin Tags |",
-        "|---|---|---|---|---|---|---|",
+        "Titles and main theorems are read from each file's header. A dash under *Main theorem* means",
+        "that the header does not name one yet.",
     ])
+    group = None
     for r in records:
+        if (r["rank"], r["sub_ns"]) != group:
+            group = (r["rank"], r["sub_ns"])
+            where = {"(barrel)": "import lists", "(flat)": "top level", "—": ""}.get(str(r["sub_ns"]), str(r["sub_ns"]))
+            lines.extend([
+                "",
+                f"### {r['rank']}" + (f" · {where}" if where else ""),
+                "",
+                "| Module | Title | Main theorem | Axiom Tier | Contracts | Lifecycle | Pin Tags |",
+                "|---|---|---|---|---|---|---|",
+            ])
         lines.append(
-            f"| [`{r['mod']}`]({r['link']}) | {r['rank']} | {r['sub_ns']} | {r['ax_tier']} "
+            f"| [`{r['mod']}`]({r['link']}) | {r['title']} | {r['mains']} | {r['ax_tier']} "
             f"| {r['contracts']} | {r['life_tier']} | {r['tags']} |"
         )
 

@@ -707,6 +707,12 @@ init_only = false
 zero_axioms = false
 bridge_import_rule = "Rank 3 may import Rank <= 2 and Rank 2 *.Mechanistic / *.Substrate bridges 1-way; Rank <= 2 may NEVER import Rank 3."
 
+# A new module in the four ranks names its question and its main theorem in the header
+# (scripts/check_headers.py). Import lists, Dao.Test and Dao.Tools are not checked.
+# Faults older than this rule are listed in scripts/header_baseline.json, which may only shrink.
+[headers]
+check = true
+
 [test]
 prefixes = ["Dao.Test"]
 
