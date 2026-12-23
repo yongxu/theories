@@ -1193,7 +1193,7 @@
       "sense_id": "境@jìng@H4",
       "dynamic_id": "D-CORE-022",
       "fit": "partial_facet",
-      "note": "注意切片族界定聚焦视域，但不推出规范优先级（`attentionGeometryNotEntailsNormativePriority`）。"
+      "note": "注意切片族界定聚焦视域，且预算容量中性不推出规范优先级（`budgetCapacitySelectionNeutrality`）。"
     },
     {
       "sense_id": "增@zēng@H4",
@@ -3689,7 +3689,7 @@
       "sense_id": "理@lǐ@H3",
       "dynamic_id": "D-CORE-013",
       "fit": "wall_marker",
-      "note": "守住律义之界：`adaptiveArchitectureNotEntailsNormativeWay`——先验本体「天理」不可从自适应架构推出。"
+      "note": "守住可证与规范之界：`compressibilityPriorUncertifiableByFiniteData`（有限数据不可认证可压缩先验；一般 `独 ⊭` 见 `Dao.Core.Kernel.Boundaries.ParamIndep.notEntails`）。"
     },
     {
       "sense_id": "生@shēng@H3",
@@ -3761,7 +3761,7 @@
       "sense_id": "界@jiè@H4",
       "dynamic_id": "D-CORE-050",
       "fit": "partial_facet",
-      "note": "finiteFieldConsensusNeverCertifiesEternity 标定有限共识边界。"
+      "note": "emergentNodeSplitRefutesClosedCert 标定涌现节点分裂对闭证书之界（一般 `验 ⊭` 见 `Dao.Core.Kernel.Boundaries.soundPrefixMonitorPassesBad`）。"
     },
     {
       "sense_id": "界@jiè@H4",

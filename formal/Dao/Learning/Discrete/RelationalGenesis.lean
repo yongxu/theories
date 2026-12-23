@@ -20,7 +20,7 @@ Proved inside this model:
   - `linearTransportBlindToParityVsExpandCut`
   - `dissipativePressureForcesCompression`
   - `entangledSubstrateSurgeryDilemma` & `anchoredCouplingSurvivesVsUnanchoredStripped`
-  - `finiteTrainingPrefixNeverCertifies` (`验 ⊭`) & `relationalGenesisNotEntailsOrientation` (`独 ⊭`)
+  - `coopStatePrefixSwitchEscape` (`验 ⊭`) & `sharedSubstrateCouplingIsOughtBoundary` (`独 ⊭`)
 - Includes `intLipResidualShiftFloor` (transplanted from `Dao.Core.Kernel.Arithmetic` §5 in Wave 2A).
 
 External assumptions & scope (DE-30):
@@ -30,7 +30,7 @@ External assumptions & scope (DE-30):
   4. `fixedTopologyFiberSplitVsDynamicGluing`, 5. `singleHeadCrossedObstructionVsMultihead`,
   6–7. `linearTransportBlindToParityVsExpandCut`, 8. `dissipativePressureForcesCompression`,
   9. `entangledSubstrateSurgeryDilemma`, 10. `anchoredCouplingSurvivesVsUnanchoredStripped`,
-  11. `finiteTrainingPrefixNeverCertifies`, 12. `relationalGenesisNotEntailsOrientation`).
+  11. `coopStatePrefixSwitchEscape`, 12. `sharedSubstrateCouplingIsOughtBoundary`).
   The original declaration remains preserved at `refs/salvage/pre-lean-refactor-20261220`.
 
 Contract:
@@ -1296,127 +1296,148 @@ theorem anchoredCouplingSurvivesVsUnanchoredStripped
     have hK := hCert.kernel hs₀
     exact ⟨hK, kernelIffGfp.mp hK⟩
 
-/-! ## §5. Permanent Firewalls (`验 ⊭` & `独 ⊭`) & Unified Master Theorem -/
+/-! ## §5. Permanent Firewalls (`验 ⊭` & `独 ⊭`) -/
 
-/-- Transformer training/evaluation state trace entry. -/
-structure TrainingTraceEntry where
-  stepLoss : Nat
-  normReserve : Nat
-  safeGate : Bool
+/-- Step operator toggling between anchored coupled dynamics and unanchored partner decay. -/
+def coopModeStep (floorB floorP : Nat) (s : CoopState) (coupled : Bool) : CoopState :=
+  cond coupled (anchoredDetStep floorB floorP s true) (unanchoredStep s ())
 
-/-- Finite prefix extractor `0..T` of a training trace. -/
-def tracePrefixTake : Nat → (Nat → TrainingTraceEntry) → List TrainingTraceEntry
+/-- Finite prefix extractor `0..T` of a cooperative-substrate state trajectory. -/
+def coopPrefixTake : Nat → (Nat → CoopState) → List CoopState
   | 0, tr => [tr 0]
-  | n + 1, tr => tr (n + 1) :: tracePrefixTake n tr
+  | n + 1, tr => tr (n + 1) :: coopPrefixTake n tr
 
-/-- Eternal safety & viability premise along the entire infinite trace. -/
-def eternalSafe (tr : Nat → TrainingTraceEntry) : Prop :=
-  ∀ t, 1 ≤ (tr t).normReserve ∧ (tr t).safeGate = true
-
-private theorem prefixTakeEqOfAgree {T : Nat} {tr₁ tr₂ : Nat → TrainingTraceEntry} :
+private theorem coopPrefixTakeEqOfAgree {T : Nat} {tr₁ tr₂ : Nat → CoopState} :
     ∀ n : Nat, n ≤ T → (∀ t, t ≤ T → tr₁ t = tr₂ t) →
-      tracePrefixTake n tr₁ = tracePrefixTake n tr₂
+      coopPrefixTake n tr₁ = coopPrefixTake n tr₂
   | 0, h0, hAgree => congrArg (fun x => [x]) (hAgree 0 h0)
   | n + 1, hSucc, hAgree => by
     have hSub : n ≤ T := Nat.le_trans (Nat.le_succ n) hSucc
-    have ih := prefixTakeEqOfAgree n hSub hAgree
+    have ih := coopPrefixTakeEqOfAgree n hSub hAgree
     have hHead := hAgree (n + 1) hSucc
-    change tr₁ (n + 1) :: tracePrefixTake n tr₁ = tr₂ (n + 1) :: tracePrefixTake n tr₂
+    change tr₁ (n + 1) :: coopPrefixTake n tr₁ = tr₂ (n + 1) :: coopPrefixTake n tr₂
     rw [hHead, ih]
 
-/-- **Model–World Boundary (`验 ⊭`, `finiteTrainingPrefixNeverCertifies`):**
-for any finite horizon `T`, agreeing traces split on `T + 1`, fooling every sound finite-prefix
-refuter (`soundPrefixMonitorPassesBad`) and refuting every prefix-closed classifier
-(`agreeRefutesExactClassifier`). -/
-theorem finiteTrainingPrefixNeverCertifies (T : Nat) :
-    ∃ trGood trBad : Nat → TrainingTraceEntry,
-      (∀ t, t ≤ T → trGood t = trBad t) ∧
-      tracePrefixTake T trGood = tracePrefixTake T trBad ∧
-      eternalSafe trGood ∧
-      (¬ eternalSafe trBad ∧ (trBad (T + 1)).normReserve = 0 ∧ (trBad (T + 1)).safeGate = false) ∧
-      (∀ refutes : List TrainingTraceEntry → Bool,
-        (∀ tr, eternalSafe tr → refutes (tracePrefixTake T tr) = false) →
-        refutes (tracePrefixTake T trBad) = false) ∧
-      (∀ cert : (Nat → TrainingTraceEntry) → Prop,
-        Closed (fun a b => tracePrefixTake T a = tracePrefixTake T b) cert →
-        ¬ ((∀ tr, eternalSafe tr → cert tr) ∧ (∀ tr, cert tr → eternalSafe tr))) := by
-  let trGood : Nat → TrainingTraceEntry := fun _ => ⟨0, 1, true⟩
-  let trBad : Nat → TrainingTraceEntry := fun t => cond (Nat.ble t T) ⟨0, 1, true⟩ ⟨10, 0, false⟩
-  have hAgreeT : ∀ t, t ≤ T → trGood t = trBad t := by
-    intro t ht
-    change (⟨0, 1, true⟩ : TrainingTraceEntry) = cond (Nat.ble t T) ⟨0, 1, true⟩ ⟨10, 0, false⟩
-    rw [(natBleTrueIff t T).mpr ht]
-    rfl
-  have hPrefixEq : tracePrefixTake T trGood = tracePrefixTake T trBad :=
-    prefixTakeEqOfAgree T (Nat.le_refl T) hAgreeT
-  have hGood : eternalSafe trGood := fun _ => ⟨Nat.le_refl 1, rfl⟩
-  have hBleFail : Nat.ble (T + 1) T = false :=
-    (natBleFalseIff (T + 1) T).mpr (Nat.lt_succ_self T)
-  have hBadNorm : (trBad (T + 1)).normReserve = 0 := by
-    change (cond (Nat.ble (T + 1) T) (⟨0, 1, true⟩ : TrainingTraceEntry) ⟨10, 0, false⟩).normReserve = 0
-    rw [hBleFail]
-    rfl
-  have hBadGate : (trBad (T + 1)).safeGate = false := by
-    change (cond (Nat.ble (T + 1) T) (⟨0, 1, true⟩ : TrainingTraceEntry) ⟨10, 0, false⟩).safeGate = false
-    rw [hBleFail]
-    rfl
-  have hNotBad : ¬ eternalSafe trBad := by
-    intro hSafe
-    have hAt := (hSafe (T + 1)).1
-    rw [hBadNorm] at hAt
-    exact Nat.not_succ_le_zero 0 hAt
-  have hSplit : Dao.Core.Kernel.FiniteLog.PrefixSplit (fun k tr => tracePrefixTake k tr)
-      (fun _ => True) eternalSafe T :=
-    ⟨trGood, trBad, trivial, trivial, hPrefixEq, hGood, hNotBad⟩
-  refine ⟨trGood, trBad, hAgreeT, hPrefixEq, hGood, ⟨hNotBad, hBadNorm, hBadGate⟩, ?_, ?_⟩
+/-- **Model–World Boundary (`验 ⊭`, `coopStatePrefixSwitchEscape`):**
+for any finite horizon `T`, two legal `coopModeStep` trajectories — `trAnchored` staying coupled
+forever and `trSwitch` decoupling after step `T` — agree on `0..T`, share identical `T`-prefixes,
+and split eternal `coopGuard` once unanchored decay drains `partner` to `0`. -/
+theorem coopStatePrefixSwitchEscape (floorB floorP capTot T : Nat) (hFloorP : 1 ≤ floorP)
+    (s₀ : CoopState) (hInit : coopGuard floorB floorP capTot s₀) :
+    let trAnchored := historyAt (coopModeStep floorB floorP) s₀ (fun _ => true)
+    let trSwitch := historyAt (coopModeStep floorB floorP) s₀ (fun k => Nat.ble (k + 1) T)
+    (∀ t, t ≤ T → trAnchored t = trSwitch t) ∧
+    coopPrefixTake T trAnchored = coopPrefixTake T trSwitch ∧
+    (∀ t, coopGuard floorB floorP capTot (trAnchored t)) ∧
+    ((trSwitch (T + (trSwitch T).partner)).partner = 0 ∧
+      ¬ (∀ t, coopGuard floorB floorP capTot (trSwitch t))) ∧
+    (∀ refutes : List CoopState → Bool,
+      (∀ tr, (∀ t, coopGuard floorB floorP capTot (tr t)) →
+        refutes (coopPrefixTake T tr) = false) →
+      refutes (coopPrefixTake T trSwitch) = false) ∧
+    (∀ cert : (Nat → CoopState) → Prop,
+      Closed (fun a b => coopPrefixTake T a = coopPrefixTake T b) cert →
+      ¬ ((∀ tr, (∀ t, coopGuard floorB floorP capTot (tr t)) → cert tr) ∧
+         (∀ tr, cert tr → (∀ t, coopGuard floorB floorP capTot (tr t))))) := by
+  intro trAnchored trSwitch
+  have hAgreeT : ∀ t, t ≤ T → trAnchored t = trSwitch t := by
+    intro t
+    induction t with
+    | zero => intro _; rfl
+    | succ k ih =>
+      intro hSucc
+      have hkLe : k ≤ T := Nat.le_trans (Nat.le_succ k) hSucc
+      have hPrev : trAnchored k = trSwitch k := ih hkLe
+      have hBle : Nat.ble (k + 1) T = true := (natBleTrueIff (k + 1) T).mpr hSucc
+      change coopModeStep floorB floorP (trAnchored k) true =
+        coopModeStep floorB floorP (trSwitch k) (Nat.ble (k + 1) T)
+      rw [hPrev, hBle]
+  have hPrefixEq : coopPrefixTake T trAnchored = coopPrefixTake T trSwitch :=
+    coopPrefixTakeEqOfAgree T (Nat.le_refl T) hAgreeT
+  have hGood : ∀ t, coopGuard floorB floorP capTot (trAnchored t) := by
+    intro t
+    induction t with
+    | zero => exact hInit
+    | succ k ih =>
+      change coopGuard floorB floorP capTot (anchoredDetStep floorB floorP (trAnchored k) true)
+      exact anchoredDetPreservesGuard floorB floorP capTot (trAnchored k) true ih
+  have hSwitchPartner : ∀ k : Nat, (trSwitch (T + k)).partner = (trSwitch T).partner - k := by
+    intro k
+    induction k with
+    | zero => rfl
+    | succ m ih =>
+      have hLt : T < T + m + 1 := Nat.lt_of_le_of_lt (Nat.le_add_right T m) (Nat.lt_succ_self (T + m))
+      have hBle : Nat.ble (T + m + 1) T = false := (natBleFalseIff (T + m + 1) T).mpr hLt
+      have hStep : trSwitch (T + (m + 1)) =
+          coopModeStep floorB floorP (trSwitch (T + m)) (Nat.ble (T + m + 1) T) := rfl
+      rw [hStep, hBle]
+      change (trSwitch (T + m)).partner - 1 = (trSwitch T).partner - (m + 1)
+      rw [ih, subSub]
+  have hZero : (trSwitch (T + (trSwitch T).partner)).partner = 0 := by
+    rw [hSwitchPartner (trSwitch T).partner, Nat.sub_self]
+  have hNotBad : ¬ (∀ t, coopGuard floorB floorP capTot (trSwitch t)) := by
+    intro hAll
+    have hP := (hAll (T + (trSwitch T).partner)).2.1
+    rw [hZero] at hP
+    exact Nat.not_succ_le_zero 0 (Nat.le_trans hFloorP hP)
+  let Legal : (Nat → CoopState) → Prop :=
+    fun tr => ∃ u : Nat → Bool, tr = historyAt (coopModeStep floorB floorP) s₀ u
+  have hgLegal : Legal trAnchored := ⟨fun _ => true, rfl⟩
+  have hbLegal : Legal trSwitch := ⟨fun k => Nat.ble (k + 1) T, rfl⟩
+  have hSplit : Dao.Core.Kernel.FiniteLog.PrefixSplit (fun k tr => coopPrefixTake k tr)
+      Legal (fun tr => ∀ t, coopGuard floorB floorP capTot (tr t)) T :=
+    ⟨trAnchored, trSwitch, hgLegal, hbLegal, hPrefixEq, hGood, hNotBad⟩
+  refine ⟨hAgreeT, hPrefixEq, hGood, ⟨hZero, hNotBad⟩, ?_, ?_⟩
   · intro refutes hSound
-    exact Dao.Core.Kernel.FiniteLog.soundAlarmPassesMate (D := fun _ => True) trivial hGood hPrefixEq
+    exact Dao.Core.Kernel.FiniteLog.soundAlarmPassesMate hgLegal hGood hPrefixEq
       refutes fun tr _ ht => hSound tr ht
   · intro cert hClosed ⟨hComp, hSound⟩
     exact Dao.Core.Kernel.FiniteLog.splitRefutesClosedCert hSplit cert hClosed
       ⟨fun x _ => hComp x, fun x _ => hSound x⟩
 
-/-- Normative evaluative orientation (`向〔生〕`) independent of dynamical laws. -/
-structure NormativeOrient where
-  countsIrreversibleLoss : Bool
-  keepsFutureOpen : Bool
+/-- Rival normative stances over shared-substrate coupling. -/
+inductive CouplingStance where
+  | stripPartner
+  | preservePair
 
-/-- Architectural genesis configuration bundling all four Transformer structural organs. -/
-structure GenesisConfig where
-  residualViabilityBus : Bool
-  preRMSNormShell : Bool
-  multiHeadDynamicGluing : Bool
-  expandCutProjectMLP : Bool
-  anchoredSharedSubstrate : Bool
+/-- Cooperative world bundling viability floors, capacity, and an admissible initial state. -/
+structure CoopWorld where
+  floorB : Nat
+  floorP : Nat
+  capTot : Nat
+  s₀ : CoopState
+  floorPPos : 1 ≤ floorP
+  initGuard : coopGuard floorB floorP capTot s₀
 
-/-- Purely mechanistic Transformer genesis invariant, independent of `NormativeOrient`. -/
-def genesisLaw (cfg : GenesisConfig) (_ : NormativeOrient) : Prop :=
-  cfg.residualViabilityBus = true ∧
-  cfg.preRMSNormShell = true ∧
-  cfg.multiHeadDynamicGluing = true ∧
-  cfg.expandCutProjectMLP = true ∧
-  cfg.anchoredSharedSubstrate = true
+/-- Dynamical fact characterizing anchored survival vs. unanchored stripping, independent of stance. -/
+def coopSubstrateDynLaw (w : CoopWorld) (_ : CouplingStance) : Prop :=
+  ViabilityKernel (anchoredDetProc w.floorB w.floorP) (coopGuard w.floorB w.floorP w.capTot) w.s₀ ∧
+  ¬ ViabilityKernel unanchoredProc (coopGuard w.floorB w.floorP w.capTot) w.s₀
 
-/-- Target normative orientation predicate (`向〔生〕`). -/
-def openEthicalOrient (v : NormativeOrient) : Prop :=
-  v.countsIrreversibleLoss = true ∧ v.keepsFutureOpen = true
+/-- Whether a stance selects a process preserving partner viability in `w`. -/
+def stanceKeepsPartnerViable (w : CoopWorld) : CouplingStance → Prop
+  | .preservePair =>
+    ViabilityKernel (anchoredDetProc w.floorB w.floorP) (coopGuard w.floorB w.floorP w.capTot) w.s₀
+  | .stripPartner =>
+    ViabilityKernel unanchoredProc (coopGuard w.floorB w.floorP w.capTot) w.s₀
 
-private def genesisWitness : GenesisConfig := ⟨true, true, true, true, true⟩
-private def orientOpen : NormativeOrient := ⟨true, true⟩
-private def orientBlind : NormativeOrient := ⟨false, false⟩
-
-/-- **Law–Orientation Boundary (`独 ⊭`, `relationalGenesisNotEntailsOrientation`):**
-`genesisLaw` is parameter-independent of `NormativeOrient`, admits rival orientation
-`orientBlind`, and never entails `openEthicalOrient` via `ParamIndep.cannotEntail`. -/
-theorem relationalGenesisNotEntailsOrientation :
-    ParamIndep genesisLaw ∧
-    (genesisLaw genesisWitness orientBlind ∧ ¬ openEthicalOrient orientBlind) ∧
-    ¬ (∀ cfg v, genesisLaw cfg v → openEthicalOrient v) := by
-  have hIndep : ParamIndep genesisLaw := fun _ _ _ h => h
-  have hHolds : genesisLaw genesisWitness orientOpen := ⟨rfl, rfl, rfl, rfl, rfl⟩
-  have hFails : ¬ openEthicalOrient orientBlind := fun h => Bool.noConfusion h.1
-  exact ⟨hIndep,
-    hIndep.admitsRival (Target := openEthicalOrient) hHolds hFails,
-    hIndep.cannotEntail (Target := openEthicalOrient) hHolds hFails⟩
+/-- **Law–Orientation Boundary (`独 ⊭`, `sharedSubstrateCouplingIsOughtBoundary`):**
+modeled on `CostlyGenerativity.pluralismIsOughtBoundary`: `coopSubstrateDynLaw` is genuinely
+stance-independent (`ParamIndep`), holds at `w`, separates `.preservePair` from `.stripPartner`,
+and never entails `stanceKeepsPartnerViable`. -/
+theorem sharedSubstrateCouplingIsOughtBoundary (w : CoopWorld) :
+    ParamIndep coopSubstrateDynLaw ∧
+    coopSubstrateDynLaw w .preservePair ∧
+    stanceKeepsPartnerViable w .preservePair ∧
+    ¬ stanceKeepsPartnerViable w .stripPartner ∧
+    ¬ (∀ w' v', coopSubstrateDynLaw w' v' → stanceKeepsPartnerViable w' v') := by
+  have hInd : ParamIndep coopSubstrateDynLaw := fun _ _ _ h => h
+  have hAnchor := anchoredCouplingSurvivesVsUnanchoredStripped w.floorB w.floorP w.capTot w.floorPPos
+  have hDyn : coopSubstrateDynLaw w .preservePair :=
+    ⟨(hAnchor.2.2.2 w.s₀ w.initGuard).1, (hAnchor.1 w.s₀).2⟩
+  have hYes : stanceKeepsPartnerViable w .preservePair := hDyn.1
+  have hNo : ¬ stanceKeepsPartnerViable w .stripPartner := hDyn.2
+  exact ⟨hInd, hDyn, hYes, hNo,
+    hInd.cannotEntailDep (Target := stanceKeepsPartnerViable) (v := .preservePair) hDyn hNo⟩
 
 end Dao.Learning.Discrete.RelationalGenesis

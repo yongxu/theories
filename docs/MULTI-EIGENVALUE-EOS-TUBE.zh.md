@@ -23,7 +23,7 @@
 | 2. $Q=0$ 反辛增长 | [`multiEosPureCubicEnergyIdentity`](../formal/Dao/Learning/Neural/EoSHypocoerciveTube.lean) | 给出 $\mathcal{V}' - \mathcal{V}$ 精确恒等式，非平衡态对任意 $\eta > 0$ 严格增能，证伪无四次软化下的离散稳定假说。 |
 | 3. Bregman 界与 ISS 存续核 | [`multiEosLogOneAddGeQuad`](../formal/Dao/Learning/Neural/EoSHypocoerciveTube.lean)、[`multiEosBregmanTwoSidedQuad`](../formal/Dao/Learning/Neural/EoSHypocoerciveTube.lean)、[`multiEosHypocoerciveEquiv`](../formal/Dao/Learning/Neural/EoSHypocoerciveTube.lean)、[`multiEosDiscreteHypocoerciveContraction`](../formal/Dao/Learning/Neural/EoSHypocoerciveTube.lean)、[`multiEosIssStabilityTubeViability`](../formal/Dao/Learning/Neural/EoSHypocoerciveTube.lean) | 构造区间 $[u_{\min}, u_{\max}]$ 上双侧二次 Bregman 界、$\frac{1}{2}\mathcal{V} \le \mathcal{W}_\gamma \le \frac{3}{2}\mathcal{V}$、闭式几何收缩率 $(1 - \eta c_{\mathrm{diss}})$ 与高阶 $C^3$ 余项下的 `Dao.Core.Persistence.ViabilityKernel` 认证。 |
 | 4. 跨模态逃逸壁垒 | [`multiEosCrossModeDiagStepIdentity`](../formal/Dao/Learning/Neural/EoSHypocoerciveTube.lean)、[`multiEosCrossModeHardeningEscapeWall`](../formal/Dao/Learning/Neural/EoSHypocoerciveTube.lean) | 一维切片均满足 $q > 0$ 却在对角流形 $(1,1)$ 因 $2(q-c) < 0$ 有限步逃逸任意正管，否定 `ViabilityKernel`。 |
-| 5. 双永久界（`验 ⊭`、`独 ⊭`） | [`multiEosFinitePrefixNeverCertifies`](../formal/Dao/Learning/Neural/EoSHypocoerciveTube.lean)、[`multiEosDynamicsNotEntailsNormative`](../formal/Dao/Learning/Neural/EoSHypocoerciveTube.lean) | 有限步观测前缀永不签发永久稳定证书；动力学稳态结构律满足 `ParamIndep`，永不推出规范立向。 |
+| 5. 双永久界（`验 ⊭`、`独 ⊭`） | [`multiEosSingleModeAndPrefixEscapeBlindness`](../formal/Dao/Learning/Neural/EoSHypocoerciveTube.lean)、[`ParamIndep.cannotEntail`](../formal/Dao/Core/Kernel/Boundaries.lean) | 单模态切片与有限步观测前缀均无法排除跨模态逃逸（`验 ⊭`）；对取向参数独立的动力学稳态前提满足 `ParamIndep`，永不推出规范立向。 |
 
 ---
 
@@ -47,4 +47,4 @@
 
 - **已证部分（`理 ⊢`）：** 任意 $(k, m)$ 耦合慢–快离散系统的锥投影几何、$Q = 0$ 反辛发散、有界余项下亚矫顽收缩与 ISS 存续核、以及跨模态交叉硬化逃逸反例。
 - **依然未知（`unmapped_yet`）：** 从多层深网权重解析推导严格非渐近余项 $(r_z, r_u)$ 上界；非光滑 ReLU 折点处的多特征值离散演化；以及随机小批量 SGD 噪声与多特征值 EoS 管的耦合相图。
-- **两条界碑（`验 ⊭` 与 `独 ⊭`）：** 有限训练轨迹永不替代永久证书（[`multiEosFinitePrefixNeverCertifies`](../formal/Dao/Learning/Neural/EoSHypocoerciveTube.lean)），动力学稳定规律绝不推导价值立向（[`multiEosDynamicsNotEntailsNormative`](../formal/Dao/Learning/Neural/EoSHypocoerciveTube.lean)；公共立向见 [`THEWAY.md`](../THEWAY.md)）。
+- **两条界碑（`验 ⊭` 与 `独 ⊭`）：** 单模态切片与有限训练轨迹永不替代永久证书（[`multiEosSingleModeAndPrefixEscapeBlindness`](../formal/Dao/Learning/Neural/EoSHypocoerciveTube.lean)），动力学稳定规律绝不推导价值立向（[`Dao.Core.Kernel.Boundaries.ParamIndep.cannotEntail`](../formal/Dao/Core/Kernel/Boundaries.lean)；公共立向见 [`THEWAY.md`](../THEWAY.md)）。

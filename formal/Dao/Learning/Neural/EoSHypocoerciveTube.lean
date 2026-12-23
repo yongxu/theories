@@ -24,8 +24,7 @@ Proved inside this model:
   (`multiEosIssStabilityTubeViability`).
 - `k = 2, m = 2` cross-mode hardening escape wall (`multiEosCrossModeHardeningEscapeWall`,
   migrated from `@[refines]` to `@[analogous_to twoTimescaleDecouplingBound]`).
-- Permanent firewalls `multiEosFinitePrefixNeverCertifies` (`验 ⊭`) and
-  `multiEosDynamicsNotEntailsNormative` (`独 ⊭`).
+- Prefix-escape blindness `multiEosSingleModeAndPrefixEscapeBlindness` (`验 ⊭`).
 
 External assumptions & scope (DE-30):
 - Split from the former `MultiEigenvalueEoS.lean` (3,313 LOC, Decision 3 = A).
@@ -2596,62 +2595,237 @@ theorem multiEosCrossModeHardeningEscapeWall (q c uStarVal : ℝ)
 
 /-! ## Section 6 (Pillar 5): Permanent Firewalls (`验 ⊭` and `独 ⊭`) -/
 
-/-- Finite-prefix extractor for multi-eigenvalue EoS sharpness/mode trajectories over steps `0 .. T`. -/
-def multiEosAuditPrefix (T : ℕ) (tr : ℕ → ℝ) : Fin (T + 1) → ℝ :=
-  fun i => tr i.1
-
-/-- **Model-World Boundary (`验 ⊭`, `multiEosFinitePrefixNeverCertifies`):**
-`Dao.Core.Kernel.FiniteLog` specialization on real-valued sequences: no finite prefix (`T + 1` steps)
-certifies eternal tube confinement. -/
-theorem multiEosFinitePrefixNeverCertifies (T : ℕ)
-    {bound safeVal badVal : ℝ} (hSafe : safeVal ≤ bound) (hBad : bound < badVal) :
-    let trSafe : ℕ → ℝ := fun _ => safeVal
-    let trJump : ℕ → ℝ := fun t => if t ≤ T then safeVal else badVal
-    multiEosAuditPrefix T trSafe = multiEosAuditPrefix T trJump ∧
-    ((∀ t, trSafe t ≤ bound) ∧ ¬ (∀ t, trJump t ≤ bound)) ∧
-    (∀ cert : (ℕ → ℝ) → Prop,
-      Closed (fun a b => multiEosAuditPrefix T a = multiEosAuditPrefix T b) cert →
-      ¬ ((∀ tr, (∀ t, tr t ≤ bound) → cert tr) ∧ (∀ tr, cert tr → ∀ t, tr t ≤ bound))) ∧
-    (∀ refutes : (Fin (T + 1) → ℝ) → Bool,
-      (∀ tr, (∀ t, tr t ≤ bound) → refutes (multiEosAuditPrefix T tr) = false) →
-      refutes (multiEosAuditPrefix T trJump) = false) := by
-  intro trSafe trJump
-  have hAgree : multiEosAuditPrefix T trSafe = multiEosAuditPrefix T trJump := by
-    funext i
-    simp only [multiEosAuditPrefix, trSafe, trJump, Nat.le_of_lt_succ i.isLt, ↓reduceIte]
-  have hYes : ∀ t, trSafe t ≤ bound := fun _ => hSafe
-  have hNo : ¬ (∀ t, trJump t ≤ bound) := by
-    intro hAll
-    have h1 := hAll (T + 1)
-    have hNotLe : ¬ (T + 1 ≤ T) := Nat.not_succ_le_self T
-    simp only [trJump, hNotLe, ↓reduceIte] at h1
+open scoped Classical Topology in
+/-- **Multi-Eigenvalue EoS Single-Mode & Prefix-Escape Blindness
+(`multiEosSingleModeAndPrefixEscapeBlindness`, `验 ⊭`):**
+For the `2 × 2` cross-mode hardening matrix `Q = !![q, -c; -c, q]` with `0 < q < c`,
+`0 < uStarVal`, `0 < R`, and step size `η := ηCap > 0` from `multiEosCrossModeHardeningEscapeWall`:
+1. Every 1D coordinate slice is strictly softening (`e_iᵀ Q e_i = q > 0`).
+2. The equilibrium `sEq = (zStar, uStar)` is a fixed point of `multiEosStep sys` staying inside the
+   energy tube `guard s := (∀ i, 0 < s.2 i) ∧ multiEosHamiltonian zStar uStar s.1 s.2 ≤ R` forever.
+3. By continuity of finite iterates of `multiEosStep sys` and `multiEosHamiltonian` near `sEq`,
+   there exists `ε > 0` such that the perturbed diagonal orbit starting at
+   `sEsc = (fun _ => zStar 0 + ε, uStar)` satisfies `guard` throughout `0 .. T` (producing the
+   exact same Boolean tube prefix as `sEq`), yet leaves `guard` in finite time via
+   `¬ ViabilityKernel (detProcess (multiEosStep sys)) guard sEsc`.
+4. Hence every sound finite-prefix alarm passes `trEsc` and no prefix-closed certificate is both
+   complete and sound. -/
+theorem multiEosSingleModeAndPrefixEscapeBlindness (q c uStarVal R : ℝ)
+    (hqPos : 0 < q) (hCross : q < c) (huStarPos : 0 < uStarVal) (hRPos : 0 < R) (T : ℕ) :
+    let Q : Matrix (Fin 2) (Fin 2) ℝ := !![q, -c; -c, q]
+    let uStar : Fin 2 → ℝ := fun _ => uStarVal
+    let zStar : Fin 2 → ℝ := fun _ => (q - c) * uStarVal
+    let d : Fin 2 → ℝ := fun _ => uStarVal / 2
+    ∃ (η : ℝ) (ε : ℝ), 0 < η ∧ 0 < ε ∧
+      let sys : MultiEosSystem 2 2 := ⟨1, Q, d, η⟩
+      let guard : ((Fin 2 → ℝ) × (Fin 2 → ℝ)) → Prop :=
+        fun s => (∀ i : Fin 2, 0 < s.2 i) ∧ multiEosHamiltonian zStar uStar s.1 s.2 ≤ R
+      let sEq : (Fin 2 → ℝ) × (Fin 2 → ℝ) := (zStar, uStar)
+      let sEsc : (Fin 2 → ℝ) × (Fin 2 → ℝ) := (fun _ => zStar 0 + ε, uStar)
+      let isEosOrbit : (ℕ → (Fin 2 → ℝ) × (Fin 2 → ℝ)) → Prop :=
+        fun tr => ∀ t, tr (t + 1) = multiEosStep sys (tr t)
+      let trEq : ℕ → (Fin 2 → ℝ) × (Fin 2 → ℝ) := fun t => (multiEosStep sys)^[t] sEq
+      let trEsc : ℕ → (Fin 2 → ℝ) × (Fin 2 → ℝ) := fun t => (multiEosStep sys)^[t] sEsc
+      let tubePrefix : ℕ → (ℕ → (Fin 2 → ℝ) × (Fin 2 → ℝ)) → (Fin (T + 1) → Bool) :=
+        fun _ tr i => decide (guard (tr i.val))
+      let staysInTube : (ℕ → (Fin 2 → ℝ) × (Fin 2 → ℝ)) → Prop :=
+        fun tr => ∀ t, guard (tr t)
+      (∀ i : Fin 2, eucDot (Pi.single i (1 : ℝ)) (Q *ᵥ Pi.single i (1 : ℝ)) = q ∧ 0 < q) ∧
+      isEosOrbit trEq ∧ isEosOrbit trEsc ∧
+      tubePrefix T trEq = tubePrefix T trEsc ∧
+      staysInTube trEq ∧ ¬ staysInTube trEsc ∧
+      (∀ alarm : (Fin (T + 1) → Bool) → Bool,
+        Dao.Core.Kernel.FiniteLog.SoundAlarm tubePrefix isEosOrbit staysInTube T alarm →
+        alarm (tubePrefix T trEsc) = false) ∧
+      (∀ cert : (ℕ → (Fin 2 → ℝ) × (Fin 2 → ℝ)) → Prop,
+        Closed (fun a b => tubePrefix T a = tubePrefix T b) cert →
+        ¬ ((∀ tr, isEosOrbit tr → staysInTube tr → cert tr) ∧
+           (∀ tr, isEosOrbit tr → cert tr → staysInTube tr))) := by
+  intro Q uStar zStar d
+  have hWall := multiEosCrossModeHardeningEscapeWall q c uStarVal hqPos hCross huStarPos
+  obtain ⟨ηCap, hηPos, hEscapeAll⟩ := hWall.2.2.2 R (le_of_lt hRPos)
+  let sys : MultiEosSystem 2 2 := ⟨1, Q, d, ηCap⟩
+  let guard : ((Fin 2 → ℝ) × (Fin 2 → ℝ)) → Prop :=
+    fun s => (∀ i : Fin 2, 0 < s.2 i) ∧ multiEosHamiltonian zStar uStar s.1 s.2 ≤ R
+  let sEq : (Fin 2 → ℝ) × (Fin 2 → ℝ) := (zStar, uStar)
+  have hFixEq : multiEosStep sys sEq = sEq := by
+    apply Prod.ext
+    · funext i
+      fin_cases i <;>
+        simp [sys, sEq, multiEosStep, multiEosDelta, zStar, uStar, d, Q,
+          dotProduct, Fin.sum_univ_two] <;> ring
+    · funext i
+      fin_cases i <;>
+        simp [sys, sEq, multiEosStep, multiEosDelta, zStar, uStar, d, Q,
+          dotProduct, Fin.sum_univ_two] <;> ring
+  have hIterEq : ∀ t : ℕ, (multiEosStep sys)^[t] sEq = sEq := by
+    intro t
+    induction t with
+    | zero => rfl
+    | succ k ih => rw [Function.iterate_succ_apply', ih, hFixEq]
+  have hHamEq : multiEosHamiltonian zStar uStar sEq.1 sEq.2 = 0 := by
+    have hSlow : eucSqNorm (sEq.1 - zStar) = 0 := by
+      simp [sEq, eucSqNorm, eucDot]
+    have hFast : ∑ i : Fin 2, multiEosBregman (uStar i) (sEq.2 i) = 0 := by
+      refine Finset.sum_eq_zero fun i _ => ?_
+      simp [sEq, multiEosBregman, uStar, div_self huStarPos.ne', Real.log_one]
+    simp [multiEosHamiltonian, hSlow, hFast]
+  have hContStep : Continuous (multiEosStep sys) := by
+    refine Continuous.prodMk ?_ ?_
+    · refine continuous_pi fun i => ?_
+      fin_cases i <;>
+        simp only [Matrix.mulVec, dotProduct, Fin.sum_univ_two,
+          Pi.sub_apply, Pi.add_apply, Pi.smul_apply, smul_eq_mul] <;>
+        fun_prop
+    · refine continuous_pi fun i => ?_
+      fin_cases i <;>
+        simp only [multiEosDelta, Matrix.mulVec, dotProduct, Fin.sum_univ_two,
+          Pi.sub_apply, Matrix.transpose_apply] <;>
+        fun_prop
+  have hContIter : ∀ t : ℕ, Continuous (fun s => (multiEosStep sys)^[t] s) := by
+    intro t
+    induction t with
+    | zero => exact continuous_id
+    | succ k ih =>
+      have hFun : (fun s => (multiEosStep sys)^[k + 1] s) =
+          fun s => multiEosStep sys ((multiEosStep sys)^[k] s) :=
+        funext fun s => Function.iterate_succ_apply' (multiEosStep sys) k s
+      rw [hFun]
+      exact hContStep.comp ih
+  have hContDiag : ∀ t : ℕ, Continuous (fun z : ℝ => (multiEosStep sys)^[t] (fun _ => z, uStar)) := by
+    intro t
+    refine (hContIter t).comp (Continuous.prodMk ?_ continuous_const)
+    exact continuous_pi fun _ => continuous_id
+  have hHamContAt : ContinuousAt (fun s : (Fin 2 → ℝ) × (Fin 2 → ℝ) =>
+      multiEosHamiltonian zStar uStar s.1 s.2) sEq := by
+    unfold multiEosHamiltonian
+    refine ContinuousAt.add ?_ ?_
+    · refine Continuous.continuousAt ?_
+      unfold eucSqNorm eucDot
+      simp only [Fin.sum_univ_two, Pi.sub_apply]
+      fun_prop
+    · refine ContinuousAt.mul continuousAt_const ?_
+      simp only [Fin.sum_univ_two]
+      refine ContinuousAt.add ?_ ?_
+      · unfold multiEosBregman
+        refine ContinuousAt.sub ?_ ?_
+        · fun_prop
+        · refine ContinuousAt.mul continuousAt_const ?_
+          have hDiv : ContinuousAt (fun s : (Fin 2 → ℝ) × (Fin 2 → ℝ) => s.2 0 / uStar 0) sEq := by
+            fun_prop
+          have hNe : sEq.2 0 / uStar 0 ≠ 0 := by
+            simp [sEq, uStar, div_self huStarPos.ne']
+          exact ContinuousAt.comp (g := Real.log) (Real.continuousAt_log hNe) hDiv
+      · unfold multiEosBregman
+        refine ContinuousAt.sub ?_ ?_
+        · fun_prop
+        · refine ContinuousAt.mul continuousAt_const ?_
+          have hDiv : ContinuousAt (fun s : (Fin 2 → ℝ) × (Fin 2 → ℝ) => s.2 1 / uStar 1) sEq := by
+            fun_prop
+          have hNe : sEq.2 1 / uStar 1 ≠ 0 := by
+            simp [sEq, uStar, div_self huStarPos.ne']
+          exact ContinuousAt.comp (g := Real.log) (Real.continuousAt_log hNe) hDiv
+  have hGuardAt : ∀ t : ℕ, ∀ᶠ z in 𝓝 (zStar 0),
+      guard ((multiEosStep sys)^[t] (fun _ => z, uStar)) := by
+    intro t
+    have hZEq : (fun _ : Fin 2 => zStar 0, uStar) = sEq := by
+      apply Prod.ext
+      · funext i; fin_cases i <;> rfl
+      · rfl
+    have hTend : Filter.Tendsto (fun z : ℝ => (multiEosStep sys)^[t] (fun _ => z, uStar))
+        (𝓝 (zStar 0)) (𝓝 sEq) := by
+      have h : Filter.Tendsto (fun z : ℝ => (multiEosStep sys)^[t] (fun _ => z, uStar))
+          (𝓝 (zStar 0)) (𝓝 ((multiEosStep sys)^[t] (fun _ => zStar 0, uStar))) :=
+        ((hContDiag t).continuousAt (x := zStar 0)).tendsto
+      rw [hZEq, hIterEq t] at h
+      exact h
+    have hU0 : ∀ᶠ z in 𝓝 (zStar 0), 0 < ((multiEosStep sys)^[t] (fun _ => z, uStar)).2 0 := by
+      have h := ((continuous_apply (0 : Fin 2)).comp continuous_snd).continuousAt.tendsto.comp hTend
+      exact h.eventually (lt_mem_nhds huStarPos)
+    have hU1 : ∀ᶠ z in 𝓝 (zStar 0), 0 < ((multiEosStep sys)^[t] (fun _ => z, uStar)).2 1 := by
+      have h := ((continuous_apply (1 : Fin 2)).comp continuous_snd).continuousAt.tendsto.comp hTend
+      exact h.eventually (lt_mem_nhds huStarPos)
+    have hHam : ∀ᶠ z in 𝓝 (zStar 0),
+        multiEosHamiltonian zStar uStar
+          ((multiEosStep sys)^[t] (fun _ => z, uStar)).1
+          ((multiEosStep sys)^[t] (fun _ => z, uStar)).2 < R := by
+      have h := hHamContAt.tendsto.comp hTend
+      rw [hHamEq] at h
+      exact h.eventually (gt_mem_nhds hRPos)
+    filter_upwards [hU0, hU1, hHam] with z hz0 hz1 hzH
+    refine ⟨fun i => by fin_cases i; exact hz0; exact hz1, hzH.le⟩
+  have hAllEv : ∀ n : ℕ, ∀ᶠ z in 𝓝 (zStar 0),
+      ∀ t ≤ n, guard ((multiEosStep sys)^[t] (fun _ => z, uStar)) := by
+    intro n
+    induction n with
+    | zero =>
+      exact (hGuardAt 0).mono fun _ h t ht => by
+        have ht0 : t = 0 := by omega
+        rwa [ht0]
+    | succ k ih =>
+      filter_upwards [ih, hGuardAt (k + 1)] with z hz1 hz2 t ht
+      rcases Nat.eq_or_lt_of_le ht with rfl | hlt
+      · exact hz2
+      · exact hz1 t (Nat.lt_succ_iff.mp hlt)
+  obtain ⟨δ, hδPos, hδ⟩ := Metric.eventually_nhds_iff.mp (hAllEv T)
+  let ε : ℝ := δ / 2
+  have hεPos : 0 < ε := half_pos hδPos
+  have hDist : dist (zStar 0 + ε) (zStar 0) < δ := by
+    rw [Real.dist_eq, add_sub_cancel_left, abs_of_pos hεPos]
+    dsimp only [ε]
     linarith
-  have hSplit : Dao.Core.Kernel.FiniteLog.PrefixSplit (fun _ => multiEosAuditPrefix T)
-      (fun _ => True) (fun tr => ∀ t, tr t ≤ bound) T :=
-    ⟨trSafe, trJump, trivial, trivial, hAgree, hYes, hNo⟩
-  refine ⟨hAgree, ⟨hYes, hNo⟩, ?_, ?_⟩
+  have hEscPrefix : ∀ t ≤ T, guard ((multiEosStep sys)^[t] (fun _ => zStar 0 + ε, uStar)) :=
+    hδ hDist
+  refine ⟨ηCap, ε, hηPos, hεPos, ?_⟩
+  dsimp only
+  let sEsc : (Fin 2 → ℝ) × (Fin 2 → ℝ) := (fun _ => zStar 0 + ε, uStar)
+  let isEosOrbit : (ℕ → (Fin 2 → ℝ) × (Fin 2 → ℝ)) → Prop :=
+    fun tr => ∀ t, tr (t + 1) = multiEosStep sys (tr t)
+  let trEq : ℕ → (Fin 2 → ℝ) × (Fin 2 → ℝ) := fun t => (multiEosStep sys)^[t] sEq
+  let trEsc : ℕ → (Fin 2 → ℝ) × (Fin 2 → ℝ) := fun t => (multiEosStep sys)^[t] sEsc
+  let tubePrefix : ℕ → (ℕ → (Fin 2 → ℝ) × (Fin 2 → ℝ)) → (Fin (T + 1) → Bool) :=
+    fun _ tr i => decide (guard (tr i.val))
+  let staysInTube : (ℕ → (Fin 2 → ℝ) × (Fin 2 → ℝ)) → Prop :=
+    fun tr => ∀ t, guard (tr t)
+  have hAdmEq : isEosOrbit trEq := fun t => Function.iterate_succ_apply' (multiEosStep sys) t sEq
+  have hAdmEsc : isEosOrbit trEsc := fun t => Function.iterate_succ_apply' (multiEosStep sys) t sEsc
+  have hSafe : staysInTube trEq := by
+    intro t
+    dsimp only [trEq]
+    rw [hIterEq t]
+    exact ⟨fun _ => huStarPos, by rw [hHamEq]; exact hRPos.le⟩
+  have hAgree : tubePrefix T trEq = tubePrefix T trEsc := by
+    funext i
+    have hiLe : i.val ≤ T := Nat.le_of_lt_succ i.isLt
+    have h1 : guard (trEq i.val) := hSafe i.val
+    have h2 : guard (trEsc i.val) := hEscPrefix i.val hiLe
+    simp [tubePrefix, h1, h2]
+  have hNotViable : ¬ ViabilityKernel (detProcess (multiEosStep sys)) guard sEsc :=
+    hEscapeAll ηCap hηPos le_rfl sEsc rfl rfl (fun _ => huStarPos)
+      (Or.inl (by dsimp only [sEsc, zStar]; linarith))
+  have hNotSafe : ¬ staysInTube trEsc := by
+    intro hAll
+    apply hNotViable
+    intro s' hReach
+    obtain ⟨as, hTr⟩ := hReach
+    have hTraceIter : ∀ {a b : (Fin 2 → ℝ) × (Fin 2 → ℝ)} {l : List Unit},
+        Trace (detProcess (multiEosStep sys)) a l b → b = (multiEosStep sys)^[l.length] a := by
+      intro a b l hT
+      induction hT with
+      | nil => rfl
+      | cons hStep _ ih =>
+        change _ = multiEosStep sys _ at hStep
+        subst hStep
+        simp only [List.length_cons, Function.iterate_succ_apply]
+        exact ih
+    rw [hTraceIter hTr]
+    exact hAll as.length
+  have hSplit : Dao.Core.Kernel.FiniteLog.PrefixSplit tubePrefix isEosOrbit staysInTube T :=
+    ⟨trEq, trEsc, hAdmEq, hAdmEsc, hAgree, hSafe, hNotSafe⟩
+  refine ⟨hWall.1, hAdmEq, hAdmEsc, hAgree, hSafe, hNotSafe, ?_, ?_⟩
+  · intro alarm hSound
+    exact Dao.Core.Kernel.FiniteLog.soundAlarmPassesMate hAdmEq hSafe hAgree alarm hSound
   · intro cert hClosed ⟨hComp, hSound⟩
-    exact Dao.Core.Kernel.FiniteLog.splitRefutesClosedCert hSplit cert hClosed
-      ⟨fun x _ => hComp x, fun x _ => hSound x⟩
-  · intro refutes hSound
-    exact Dao.Core.Kernel.FiniteLog.soundAlarmPassesMate (prefixOf := fun _ => multiEosAuditPrefix T)
-      (D := fun _ => True) (T := T) trivial hYes hAgree refutes fun tr _ ht => hSound tr ht
-
-/-- Satisfiable joint multi-eigenvalue EoS structural law `(η, μ_Q, λ_min, γ)` independent of
-normative evaluation `v : Bool`. -/
-def MultiEosStructuralLaw (p : ℝ × ℝ × ℝ × ℝ) (_v : Bool) : Prop :=
-  let (η, muQ, lamMin, γ) := p
-  0 < η ∧ 0 < muQ ∧ 0 < lamMin ∧ 0 < γ
-
-/-- **Law-Norm Boundary (`独 ⊭`, `multiEosDynamicsNotEntailsNormative`):**
-`Dao.Core.Kernel.Boundaries.ParamIndep.cannotEntail` specialization for `MultiEosStructuralLaw`. -/
-theorem multiEosDynamicsNotEntailsNormative :
-    ParamIndep MultiEosStructuralLaw ∧
-    ¬ (∀ p v, MultiEosStructuralLaw p v → v = true) := by
-  have hInd : ParamIndep MultiEosStructuralLaw := fun _ _ _ h => h
-  let p0 : ℝ × ℝ × ℝ × ℝ := (1, 1, 1, 1)
-  have hHolds : MultiEosStructuralLaw p0 false :=
-    ⟨by norm_num, by norm_num, by norm_num, by norm_num⟩
-  exact ⟨hInd, hInd.cannotEntail hHolds (v₀ := false) (fun h => Bool.noConfusion h)⟩
+    exact Dao.Core.Kernel.FiniteLog.splitRefutesClosedCert hSplit cert hClosed ⟨hComp, hSound⟩
 
 end Dao.Learning.Neural.EoSHypocoerciveTube

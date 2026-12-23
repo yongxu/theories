@@ -44,8 +44,10 @@ LoRA adaptation over `Dao.Core.{Meta,Observation,Boundaries}` and `Dao.Analysis.
    Frobenius-orthogonal to the full tangent space, and `loraRankDeficiencyFrobLowerBound` proves
    that approximating a target operator with singular floor `σ_min` on a `k`-dimensional subspace
    (`r < k`) incurs squared Frobenius residual `≥ (k - r) * σ_min^2`.
-5. **`finiteSuperpositionPrefixNeverCertifies` & `superpositionNotEntailsOrientation`**:
-   Finite-prefix soundness boundaries (`验 ⊭`) and parameter-independence orientation walls (`独 ⊭`).
+5. **`lowRankProbePrefixBlindness` & `loraTangentSignSymmetry`**:
+   Constant-velocity nullspace drift `x ↦ x + v` (`v ∈ ker W`) stays invisible to low-rank head
+   probes at every horizon (`验 ⊭`, horizon-independent fiber blindness), and LoRA's rank-`2r`
+   tangent space is closed under negation, blocking sign entailment (`独 ⊭`).
 -/
 
 namespace Dao.Learning.Neural.SuperpositionAndLoRA
@@ -543,30 +545,133 @@ theorem loraTangentRankTwoRBound {dOut dIn r : ℕ}
 
 /-! ## 5. Finite-Horizon & Orientation Boundaries (`验 ⊭`, `独 ⊭`) -/
 
-/-- **Finite Superposition Prefix Never Certifies (`finiteSuperpositionPrefixNeverCertifies`, `验 ⊭`):**
-`Dao.Core.Kernel.FiniteLog.splitPassesBad` specialization on constant vs. `N + 1`-jump streams. -/
-theorem finiteSuperpositionPrefixNeverCertifies (N : ℕ) :
-    let prefixObs : (ℕ → ℝ) → (Fin (N + 1) → ℝ) := fun seq i => seq i.val
-    let withinCap : (ℕ → ℝ) → Prop := fun seq => ∀ t, seq t = 0
-    let seqBad : ℕ → ℝ := fun k => if k ≤ N then 0 else 1
-    ∀ (refutes : (Fin (N + 1) → ℝ) → Bool),
-      (∀ seq, withinCap seq → refutes (prefixObs seq) = false) →
-      refutes (prefixObs seqBad) = false ∧ ¬ withinCap seqBad := by
-  intro prefixObs withinCap seqBad refutes hSound
-  have hAgree : prefixObs (fun _ => 0) = prefixObs seqBad :=
-    funext fun i => by simp [prefixObs, seqBad, Nat.lt_succ_iff.mp i.isLt]
-  exact ⟨Dao.Core.Kernel.FiniteLog.soundAlarmPassesMate (prefixOf := fun _ => prefixObs)
-      (D := fun _ => True) (Safe := withinCap) (T := N) trivial (fun _ => rfl) hAgree
-      refutes fun seq _ hs => hSound seq hs,
-    fun h => by have := h (N + 1); simp [seqBad] at this⟩
+/-- **Low-Rank Head Probe Prefix Blindness (`lowRankProbePrefixBlindness`, `验 ⊭`):**
+Using a nonzero nullspace vector `v ∈ ker W` from `lowRankHeadNullspaceFiberSplit`, compare the
+stationary orbit `trSafe t = id^[t] x₀ = x₀` against the constant-velocity nullspace-drift orbit
+`trDrift t = (fun x => x + v)^[t] x₀ = x₀ + (t : ℝ) • v`. Both trajectories remain inside the
+exact head fiber `{x | W x = W x₀}` for all `t : ℕ`, so their finite-horizon probe prefixes
+`i ↦ W (tr i.val)` coincide identically at every horizon `N : ℕ` (horizon-independent nullspace
+blindness rather than a `T`-delayed jump). Yet `trDrift` accumulates unbounded linear drift
+`eucDot (trDrift t - x₀) v = (t : ℝ) * eucSqNorm v` (`> 0` for all `t ≥ 1`), so every sound
+finite-prefix alarm passes `trDrift` and no prefix-closed certificate is both complete and sound. -/
+theorem lowRankProbePrefixBlindness {dModel dHead : ℕ} (hd : dHead < dModel)
+    (W : (Fin dModel → ℝ) →ₗ[ℝ] (Fin dHead → ℝ)) (x₀ : Fin dModel → ℝ) (N : ℕ) :
+    ∃ v : Fin dModel → ℝ,
+      v ≠ 0 ∧ W v = 0 ∧ 0 < eucSqNorm v ∧
+      let trSafe : ℕ → Fin dModel → ℝ := fun _ => x₀
+      let trDrift : ℕ → Fin dModel → ℝ := fun t => (fun x => x + v)^[t] x₀
+      let inKerFiber : (ℕ → Fin dModel → ℝ) → Prop := fun tr => ∀ t, W (tr t) = W x₀
+      let probePrefix : ℕ → (ℕ → Fin dModel → ℝ) → (Fin (N + 1) → Fin dHead → ℝ) :=
+        fun _ tr i => W (tr i.val)
+      let noKerDrift : (ℕ → Fin dModel → ℝ) → Prop := fun tr => ∀ t, eucDot (tr t - x₀) v ≤ 0
+      (∀ t : ℕ, trDrift t = x₀ + (t : ℝ) • v) ∧
+      inKerFiber trSafe ∧ inKerFiber trDrift ∧
+      probePrefix N trSafe = probePrefix N trDrift ∧
+      (∀ t : ℕ, eucDot (trDrift t - x₀) v = (t : ℝ) * eucSqNorm v) ∧
+      (∀ B : ℝ, ∃ t : ℕ, B < eucDot (trDrift t - x₀) v) ∧
+      noKerDrift trSafe ∧ ¬ noKerDrift trDrift ∧
+      (∀ alarm : (Fin (N + 1) → Fin dHead → ℝ) → Bool,
+        Dao.Core.Kernel.FiniteLog.SoundAlarm probePrefix inKerFiber noKerDrift N alarm →
+        alarm (probePrefix N trDrift) = false) ∧
+      (∀ cert : (ℕ → Fin dModel → ℝ) → Prop,
+        Closed (fun a b => probePrefix N a = probePrefix N b) cert →
+        ¬ ((∀ tr, inKerFiber tr → noKerDrift tr → cert tr) ∧
+           (∀ tr, inKerFiber tr → cert tr → noKerDrift tr))) := by
+  obtain ⟨v, hvNe, hWv, hPosSq, hShift, _, _, _, _, _⟩ := lowRankHeadNullspaceFiberSplit hd W
+  refine ⟨v, hvNe, hWv, hPosSq, ?_⟩
+  dsimp only
+  let trSafe : ℕ → Fin dModel → ℝ := fun _ => x₀
+  let trDrift : ℕ → Fin dModel → ℝ := fun t => (fun x => x + v)^[t] x₀
+  let inKerFiber : (ℕ → Fin dModel → ℝ) → Prop := fun tr => ∀ t, W (tr t) = W x₀
+  let probePrefix : ℕ → (ℕ → Fin dModel → ℝ) → (Fin (N + 1) → Fin dHead → ℝ) :=
+    fun _ tr i => W (tr i.val)
+  let noKerDrift : (ℕ → Fin dModel → ℝ) → Prop := fun tr => ∀ t, eucDot (tr t - x₀) v ≤ 0
+  have hDriftEq : ∀ t : ℕ, trDrift t = x₀ + (t : ℝ) • v := by
+    intro t
+    induction t with
+    | zero => simp [trDrift]
+    | succ k ih =>
+      show (fun x => x + v)^[k + 1] x₀ = x₀ + ((k + 1 : ℕ) : ℝ) • v
+      rw [Function.iterate_succ_apply']
+      change trDrift k + v = x₀ + ((k + 1 : ℕ) : ℝ) • v
+      rw [ih]
+      ext i
+      simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+      push_cast
+      ring
+  have hAdmSafe : inKerFiber trSafe := fun _ => rfl
+  have hAdmDrift : inKerFiber trDrift := fun t => by
+    rw [hDriftEq t]
+    exact hShift x₀ (t : ℝ)
+  have hAgree : probePrefix N trSafe = probePrefix N trDrift := by
+    funext i
+    exact (hAdmDrift i.val).symm
+  have hDotDrift : ∀ t : ℕ, eucDot (trDrift t - x₀) v = (t : ℝ) * eucSqNorm v := by
+    intro t
+    rw [hDriftEq t, add_sub_cancel_left]
+    unfold eucSqNorm
+    unfold eucDot
+    simp only [Pi.smul_apply, smul_eq_mul, Finset.mul_sum]
+    refine Finset.sum_congr rfl fun i _ => by ring
+  have hUnbounded : ∀ B : ℝ, ∃ t : ℕ, B < eucDot (trDrift t - x₀) v := by
+    intro B
+    obtain ⟨t, ht⟩ := exists_nat_gt (B / eucSqNorm v)
+    refine ⟨t, ?_⟩
+    rw [hDotDrift t]
+    exact (div_lt_iff₀ hPosSq).mp ht
+  have hSafe : noKerDrift trSafe := fun _ => by simp [trSafe, eucDot]
+  have hNotSafe : ¬ noKerDrift trDrift := by
+    intro hAll
+    have h1 := hAll 1
+    rw [hDotDrift 1, Nat.cast_one, one_mul] at h1
+    linarith
+  have hSplit : Dao.Core.Kernel.FiniteLog.PrefixSplit probePrefix inKerFiber noKerDrift N :=
+    ⟨trSafe, trDrift, hAdmSafe, hAdmDrift, hAgree, hSafe, hNotSafe⟩
+  refine ⟨hDriftEq, hAdmSafe, hAdmDrift, hAgree, hDotDrift, hUnbounded, hSafe, hNotSafe, ?_, ?_⟩
+  · intro alarm hSound
+    exact Dao.Core.Kernel.FiniteLog.soundAlarmPassesMate hAdmSafe hSafe hAgree alarm hSound
+  · intro cert hClosed ⟨hComp, hSound⟩
+    exact Dao.Core.Kernel.FiniteLog.splitRefutesClosedCert hSplit cert hClosed ⟨hComp, hSound⟩
 
-/-- **Superposition Law Fails to Entail Counterfactual Orientation (`superpositionNotEntailsOrientation`, `独 ⊭`):**
-Via `Dao.Core.Kernel.Boundaries.ParamIndep.cannotEntail`. -/
-theorem superpositionNotEntailsOrientation :
-    ¬ (∀ d' v' : Bool, d' = true → v' = true) :=
-  ParamIndep.cannotEntail
-    (D := Bool) (V := Bool) (law := fun d _ => d = true)
-    (fun _ _ _ h => h) (Target := fun v => v = true)
-    (d := true) (v := false) rfl Bool.false_ne_true
+/-- **LoRA Tangent Sign Symmetry (`loraTangentSignSymmetry`, `独 ⊭`):**
+Both tangent updates `loraTangentMap B A (dB, dA)` and `loraTangentMap B A (-dB, -dA)` belong to
+`LinearMap.range (loraTangentMap B A)` and satisfy the rank-`2r` bound from
+`loraTangentRankTwoRBound`. The law is therefore genuinely `ParamIndep` over `aligned : Bool`, yet
+the two updates have strictly opposite Frobenius alignment against `targetDir`. -/
+theorem loraTangentSignSymmetry {dOut dIn r : ℕ}
+    (B : Matrix (Fin dOut) (Fin r) ℝ) (A : Matrix (Fin r) (Fin dIn) ℝ)
+    (dB : Matrix (Fin dOut) (Fin r) ℝ) (dA : Matrix (Fin r) (Fin dIn) ℝ)
+    (targetDir : Matrix (Fin dOut) (Fin dIn) ℝ)
+    (hPos : 0 < frobDot (loraTangentMap B A (dB, dA)) targetDir) :
+    let upd : Bool → Matrix (Fin dOut) (Fin dIn) ℝ := fun aligned =>
+      if aligned then loraTangentMap B A (dB, dA) else loraTangentMap B A (-dB, -dA)
+    let LoraTangentLaw : Unit → Bool → Prop := fun _ b =>
+      upd b ∈ LinearMap.range (loraTangentMap B A) ∧ (upd b).rank ≤ 2 * r
+    ParamIndep LoraTangentLaw ∧
+    upd false = -upd true ∧
+    frobDot (upd false) targetDir < 0 ∧
+    ¬ (∀ (u : Unit) (b : Bool), LoraTangentLaw u b → 0 < frobDot (upd b) targetDir) := by
+  intro upd LoraTangentLaw
+  have hRank := (loraTangentRankTwoRBound B A).2.1
+  have hMemTrue : upd true ∈ LinearMap.range (loraTangentMap B A) := ⟨(dB, dA), rfl⟩
+  have hMemFalse : upd false ∈ LinearMap.range (loraTangentMap B A) := ⟨(-dB, -dA), rfl⟩
+  have hTrue : LoraTangentLaw () true := ⟨hMemTrue, hRank _ hMemTrue⟩
+  have hFalse : LoraTangentLaw () false := ⟨hMemFalse, hRank _ hMemFalse⟩
+  have hIndep : ParamIndep LoraTangentLaw := fun _ _ b' _ => by
+    cases b'
+    · exact hFalse
+    · exact hTrue
+  have hNeg : upd false = -upd true := by
+    change loraTangentMap B A (-dB, -dA) = -loraTangentMap B A (dB, dA)
+    exact (loraTangentMap B A).map_neg (dB, dA)
+  have hFrobNeg : frobDot (upd false) targetDir < 0 := by
+    rw [hNeg]
+    have hEq : frobDot (-upd true) targetDir = -frobDot (upd true) targetDir := by
+      unfold frobDot
+      simp only [Matrix.neg_apply, neg_mul, Finset.sum_neg_distrib]
+    rw [hEq]
+    exact neg_lt_zero.mpr hPos
+  exact ⟨hIndep, hNeg, hFrobNeg,
+    hIndep.cannotEntail (d := ()) hTrue (v₀ := false) (not_lt.mpr hFrobNeg.le)⟩
 
 end Dao.Learning.Neural.SuperpositionAndLoRA

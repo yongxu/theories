@@ -1102,6 +1102,63 @@ class SecondCheckerTests(unittest.TestCase):
         self.assertEqual(adapted_tampered.verdict, "BEI")
         self.assertEqual(adapted_tampered.wall_bits, receipt_adapters.WALL_BIT_WEN)
 
+    def test_nanoda_v3_empty_checked_and_missing_bundle_digest_and_dual_wasm_default(self) -> None:
+        from unittest import mock
+
+        bundle_path = REPO_ROOT / "empirical/mirror/nanoda-receipts-v3/strict_module_receipts.json"
+        bundle = json.loads(bundle_path.read_text(encoding="utf-8"))
+        verified_entry = copy.deepcopy(next(m for m in bundle["modules"] if m["status"] == "VERIFIED"))
+        import_only_entry = copy.deepcopy(next(m for m in bundle["modules"] if m["status"] == "IMPORT_ONLY"))
+
+        for bad_checked in ([], 0):
+            with self.subTest(bad_checked=bad_checked):
+                sing = {"schema": receipt_adapters.NANODA_V3_MODULE_SCHEMA, **verified_entry, "checked_declarations": bad_checked}
+                res = receipt_adapters.validate_nanoda_v3_receipt(sing, repo_root=REPO_ROOT)
+                self.assertEqual(res["verdict"], "BEI")
+                self.assertEqual(res["reason_code"], "EMPTY_CHECKED_DECLARATIONS")
+                self.assertTrue(res["blocks_action"])
+
+        # IMPORT_ONLY barrel entry with checked_declarations=0 is still permitted.
+        imp_sing = {
+            "schema": receipt_adapters.NANODA_V3_MODULE_SCHEMA,
+            **import_only_entry,
+            "checked_declarations": 0,
+            "axioms": [],
+        }
+        imp_res = receipt_adapters.validate_nanoda_v3_receipt(imp_sing, repo_root=REPO_ROOT)
+        self.assertNotEqual(imp_res["reason_code"], "EMPTY_CHECKED_DECLARATIONS")
+
+        # Plural bundle missing digest_sha256 fails closed with MISSING_BUNDLE_DIGEST.
+        no_digest = {k: v for k, v in bundle.items() if k != "digest_sha256"}
+        no_digest_res = receipt_adapters.validate_nanoda_v3_receipt(no_digest, repo_root=REPO_ROOT)
+        self.assertEqual(no_digest_res["verdict"], "BEI")
+        self.assertEqual(no_digest_res["reason_code"], "MISSING_BUNDLE_DIGEST")
+        self.assertTrue(no_digest_res["blocks_action"])
+
+        # adapt_dual_wasm_result defaults omitted reversible to False (fail-closed) in both paths.
+        from mirror import wen4_bridge
+
+        fake_cert = {"witness_digest": "0" * 64, "bridge_kind": "action"}
+        with (
+            mock.patch.object(wen4_bridge, "certify_action_via_wen4", return_value=fake_cert) as mock_cert,
+            mock.patch.object(
+                wen4_bridge,
+                "verify_mirror_witness_integrity",
+                return_value={"ok": False, "verified": False, "blocks_irreversible_action": True},
+            ),
+        ):
+            receipt_adapters.adapt_dual_wasm_result(
+                {"action_type": "write_file", "target_resource": "a.txt"},
+                execute_live=True,
+            )
+            self.assertIs(mock_cert.call_args.kwargs["reversible"], False)
+            mock_cert.reset_mock()
+            receipt_adapters.adapt_dual_wasm_result(
+                {"clause_traces": [{"action_type": "write_file", "target_resource": "a.txt"}]},
+                execute_live=True,
+            )
+            self.assertIs(mock_cert.call_args.kwargs["reversible"], False)
+
 
 if __name__ == "__main__":
     unittest.main()

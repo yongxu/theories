@@ -506,7 +506,7 @@
         "Dao.Core.Extensions.ImpermanentBecoming.coupledFeedbackPreservesHostGfp",
         "Dao.Core.Extensions.ImpermanentBecoming.decoupledProliferationExhaustsHostAndSelf",
         "Dao.Core.Extensions.ImpermanentBecoming.subMassOnlyProxyBlindToHostCollapse",
-        "Dao.Core.Extensions.ImpermanentBecoming.becomingDynamicsNotEntailsNormativeWay"
+        "Dao.Core.Extensions.ImpermanentBecoming.subMassPrefixBlindToHostDrain"
       ],
       "pillar": "P2",
       "wall": "W2",
@@ -610,7 +610,7 @@
         "Dao.Core.Extensions.AdaptiveHorizons.BoundedFanInDag",
         "Dao.Core.Extensions.AdaptiveHorizons.localCompositionalityBeatsExponentialWall",
         "Dao.Core.Extensions.AdaptiveHorizons.symmetryOrbitCollapsesSampleComplexity",
-        "Dao.Core.Extensions.AdaptiveHorizons.adaptiveArchitectureNotEntailsNormativeWay"
+        "Dao.Core.Extensions.AdaptiveHorizons.compressibilityPriorUncertifiableByFiniteData"
       ],
       "pillar": "P4",
       "wall": "W2",
@@ -829,7 +829,7 @@
         "Dao.Core.Extensions.AttentionAndCompression.focusFiber",
         "Dao.Core.Extensions.AttentionAndCompression.sliceIntersectionMonotone",
         "Dao.Core.Extensions.AttentionAndCompression.ConjugateAxisWitness",
-        "Dao.Core.Extensions.AttentionAndCompression.attentionGeometryNotEntailsNormativePriority"
+        "Dao.Core.Extensions.AttentionAndCompression.budgetCapacitySelectionNeutrality"
       ],
       "pillar": "P1",
       "wall": "W2",
@@ -1413,7 +1413,7 @@
         "Dao.Core.Extensions.IntersubjectiveField.OpenExtensionChain",
         "Dao.Core.Extensions.IntersubjectiveField.openGenerativeRhythmInvariance",
         "Dao.Core.Extensions.IntersubjectiveField.sharedMetaGrammarCalibratesDistinctAgents",
-        "Dao.Core.Extensions.IntersubjectiveField.finiteFieldConsensusNeverCertifiesEternity"
+        "Dao.Core.Extensions.IntersubjectiveField.emergentNodeSplitRefutesClosedCert"
       ],
       "pillar": "P3",
       "wall": "W2",
@@ -4260,7 +4260,8 @@
         "Dao.Learning.Neural.AttentionAndICL.linearAttentionEqOneStepGd",
         "Dao.Learning.Neural.AttentionAndICL.linearAttnReadout",
         "Dao.Learning.Neural.AttentionAndICL.gdOneStepWeights",
-        "Dao.Learning.Neural.AttentionAndICL.finiteAttentionPrefixNeverCertifies"
+        "Dao.Learning.Neural.AttentionAndICL.inductionHeadPrefixBlindness",
+        "Dao.Learning.Neural.AttentionAndICL.linearAttentionIclSignSymmetry"
       ],
       "pillar": "P1",
       "wall": "W1",
@@ -4394,7 +4395,7 @@
       "lean_anchors": [
         "Dao.Learning.Neural.CompressionAndGrokking.kXorZeroLinearGradientWall",
         "Dao.Learning.Neural.CompressionAndGrokking.parityModeStep",
-        "Dao.Learning.Neural.CompressionAndGrokking.finiteGrokkingPrefixNeverCertifies"
+        "Dao.Learning.Neural.CompressionAndGrokking.weightDecaySeparatrixPrefixSplit"
       ],
       "pillar": "P1",
       "wall": "W1",
@@ -4411,7 +4412,7 @@
       ],
       "lean_anchors": [
         "Dao.Learning.Neural.CompressionAndGrokking.bimodalSeparatrixAndLeapKStaircase",
-        "Dao.Learning.Neural.CompressionAndGrokking.grokkingNotEntailsOrientation",
+        "Dao.Learning.Neural.CompressionAndGrokking.flatnessInterpolantSpuriousNonEntailment",
         "Dao.Learning.Neural.CompressionAndGrokking.trainFlatnessObs"
       ],
       "pillar": "P2",

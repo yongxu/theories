@@ -4,7 +4,6 @@ import Dao.Core.Kernel.Fixpoint
 import Dao.Core.Dissipation.OrderedScale
 import Dao.Core.Structure.OrderAndCycles
 import Dao.Core.Kernel.Openness
-import Dao.Core.Kernel.Boundaries
 import Dao.Core.Extensions.AttentionAndCompression
 
 set_option genInjectivity false
@@ -12,7 +11,7 @@ set_option genInjectivity false
 /-!
 # Relational Field-Images, Intersubjective Calibration & Open Fixed Point (`Dao.Core.Extensions.IntersubjectiveField`)
 
-Pure, domain-agnostic `0`-axiom (`Init`-only) formalization of 6 theorem clusters completing the
+Pure, domain-agnostic `0`-axiom (`Init`-only) formalization of 5 theorem clusters completing the
 relational worldview ("lines weave emergent focal nodes into a field-image, enabling viable action
 and intersubjective calibration around an open generative fixed point without coercing Being"):
 
@@ -59,9 +58,7 @@ and intersubjective calibration around an open generative fixed point without co
    - `sharedMetaGrammarCalibratesDistinctAgents`: across distinct
      carriers `S_A, S_B` linked by a directional fiber-respecting bridge `h : S_A → S_B`, invariants
      pull back faithfully from `B` to `A` and blindspots on `A` diagnose blindspots on `B`.
-6. **Permanent Firewalls Protecting the North Star (`验 ⊭` & `独 ⊭`):**
-   - `finiteFieldConsensusNeverCertifiesEternity` (specialization of `Boundaries.soundPrefixMonitorPassesBad`)
-   - `fieldImageIlluminatesWithoutCoercingBeing` (specialization of `Boundaries.ParamIndep.notEntails`)
+Generic permanent firewalls (`验 ⊭` & `独 ⊭`) live directly in `Dao.Core.Kernel.Boundaries`.
 
 All definitions and theorems are `Init`-only with strictly `#[]` axioms across 100% of constants.
 -/
@@ -73,7 +70,6 @@ open Dao.Core.Kernel.Fixpoint
 open Dao.Core.Dissipation.OrderedScale
 open Dao.Core.Structure.OrderAndCycles
 open Dao.Core.Kernel.Openness
-open Dao.Core.Kernel.Boundaries
 open Dao.Core.Extensions.AttentionAndCompression
 
 universe u v w z
@@ -556,32 +552,5 @@ theorem sharedMetaGrammarCalibratesDistinctAgents
           fun hFibA hSx hnSy => ⟨hBridge _ _ hFibA, fun certB hClosedB => ?_⟩⟩
   exact (agreeRefutesClosedCert (Agree := focusFiber F_B dimsB) (PropU := SafeB)
     (hBridge _ _ hFibA) hSx hnSy certB hClosedB).2.2
-
-/-! ## 6. Permanent Firewalls Protecting the North Star (`验 ⊭` & `独 ⊭`) -/
-
-/-- **Finite Field Consensus Never Certifies Eternity (`finiteFieldConsensusNeverCertifiesEternity`, `0` axioms, `验 ⊭`):**
-instantiates `Dao.Core.Kernel.Boundaries.soundPrefixMonitorPassesBad`: any sound intersubjective monitor
-reading only finite history `T` passes a trajectory that tears at `T + 1`. -/
-theorem finiteFieldConsensusNeverCertifiesEternity {Tr : Type u} {Q : Type v}
-    (prefixOf : Nat → Tr → Q) (T : Nat) {HealthyField : Tr → Prop}
-    {tGood tTearLater : Tr}
-    (hSamePrefix : prefixOf T tGood = prefixOf T tTearLater)
-    (hGood : HealthyField tGood)
-    (monitorFlags : Q → Bool)
-    (hSound : ∀ t, HealthyField t → monitorFlags (prefixOf T t) = false) :
-    monitorFlags (prefixOf T tTearLater) = false :=
-  soundPrefixMonitorPassesBad prefixOf T hSamePrefix hGood monitorFlags hSound
-
-/-- **Field-Image Illuminates Without Coercing Being (`fieldImageIlluminatesWithoutCoercingBeing`, `0` axioms, `独 ⊭`):**
-instantiates `Dao.Core.Kernel.Boundaries.ParamIndep.notEntails`: any stance-invariant (`ParamIndep`)
-descriptive meta-law of the field-image never entails a normative way-of-being `WayTarget : V → Prop`
-whenever an alternative stance violates `WayTarget` (protecting the freedom of `THEWAY.md`). -/
-theorem fieldImageIlluminatesWithoutCoercingBeing {D : Type u} {V : Type v}
-    {metaLaw : D → V → Prop} (ind : ParamIndep metaLaw)
-    {WayTarget : V → Prop}
-    (hEntails : ∀ d v, metaLaw d v → WayTarget v)
-    {v₀ : V} (hFails : ¬ WayTarget v₀) {d : D} {v : V} :
-    ¬ metaLaw d v :=
-  ind.notEntails hEntails hFails
 
 end Dao.Core.Extensions.IntersubjectiveField

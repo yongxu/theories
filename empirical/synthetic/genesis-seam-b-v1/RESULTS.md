@@ -1,6 +1,6 @@
 # Genesis Seam B v1 — Held-Out Results (`RESULTS.md`)
 
-**Overall Status:** **PASS**
+**Overall Status:** **PASS** (alarm unused; see [ERRATUM](ERRATUM.md))
 
 - **Experiment ID:** `GENESIS-SEAM-B-V1`
 - **Standing:** `author-built` transparent from-scratch synthetic dynamical test (NOT external-world, NOT LLM, NOT spontaneous `Q14` distinction genesis).

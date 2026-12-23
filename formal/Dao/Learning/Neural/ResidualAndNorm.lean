@@ -40,8 +40,7 @@ and two-timescale plasticity bounds directly onto `Dao.Core` and `Dao.Analysis`:
    smooth descent regime `0 < η < 2 / L` via `smoothStepDescent`.
 6. `twoTimescaleRetentionTube` (compatibility alias for `Dao.Analysis.Dynamics.twoTimescaleDecouplingBound`):
    fast/slow plasticity tracking vs. frozen-retention drift escape, paired with
-   `finiteResidualPrefixNeverCertifies` (`验 ⊭`, via `Dao.Core.Kernel.FiniteLog`) and
-   `residualNormNotEntailsOrientation` (`独 ⊭`, via `Dao.Core.Kernel.Boundaries.ParamIndep`).
+   `twoTimescaleDisturbedPrefixEscapeWall` (`验 ⊭`, via `Dao.Core.Kernel.FiniteLog`).
 -/
 
 namespace Dao.Learning.Neural.ResidualAndNorm
@@ -580,64 +579,99 @@ theorem twoTimescaleRetentionTube :
         (fun s : DualTrackingState => |s.2.1 - s.2.2| ≤ R) s₀) :=
   twoTimescaleDecouplingBound
 
-/-- Finite `N`-step prefix extractor for real-valued scalar training traces. -/
-def residualPrefixObs (N : ℕ) (x : ℕ → ℝ) : Fin N → ℝ :=
-  fun t => x t.1
-
-/-- Eternal norm boundedness `∀ t, |x t| ≤ 1`. -/
-def residualTrajBounded (x : ℕ → ℝ) : Prop :=
-  ∀ t : ℕ, |x t| ≤ 1
-
-/-- Prefix-twin trace matching `0` on `0..N-1` and diverging past `1` from `N` onward. -/
-noncomputable def residualPrefixTwin (N : ℕ) (t : ℕ) : ℝ :=
-  if t < N then 0 else (t : ℝ) + 2
-
-/-- **Model–World Boundary (`验 ⊭`, `finiteResidualPrefixNeverCertifies`):**
-any sound finite-prefix refuter passes `residualPrefixTwin N` at horizon `N`, and no
-prefix-closed certificate can be both sound and complete for eternal boundedness. -/
-theorem finiteResidualPrefixNeverCertifies (N : ℕ) :
-    residualPrefixObs N (fun _ => (0 : ℝ)) = residualPrefixObs N (residualPrefixTwin N) ∧
-    residualTrajBounded (fun _ => (0 : ℝ)) ∧
-    ¬ residualTrajBounded (residualPrefixTwin N) ∧
-    (∀ refutes : (Fin N → ℝ) → Bool,
-      (∀ x, residualTrajBounded x → refutes (residualPrefixObs N x) = false) →
-      refutes (residualPrefixObs N (residualPrefixTwin N)) = false) ∧
-    (∀ cert : (ℕ → ℝ) → Prop,
-      Closed (fun x y => residualPrefixObs N x = residualPrefixObs N y) cert →
-      ¬ ((∀ x, residualTrajBounded x → cert x) ∧ (∀ x, cert x → residualTrajBounded x))) := by
-  have hAgree : residualPrefixObs N (fun _ => (0 : ℝ)) =
-      residualPrefixObs N (residualPrefixTwin N) := by
-    funext t
-    simp [residualPrefixObs, residualPrefixTwin, t.isLt]
-  have hBounded : residualTrajBounded (fun _ => (0 : ℝ)) := fun _ => by norm_num
-  have hUnbounded : ¬ residualTrajBounded (residualPrefixTwin N) := by
-    intro hBnd
-    have hN := hBnd N
-    have hVal : residualPrefixTwin N N = (N : ℝ) + 2 := by simp [residualPrefixTwin]
-    rw [hVal, abs_of_pos (by positivity)] at hN
-    linarith [Nat.cast_nonneg (α := ℝ) N]
-  have hSplit : Dao.Core.Kernel.FiniteLog.PrefixSplit (fun _ => residualPrefixObs N)
-      (fun _ => True) residualTrajBounded N :=
-    ⟨fun _ => (0 : ℝ), residualPrefixTwin N, trivial, trivial, hAgree, hBounded, hUnbounded⟩
-  refine ⟨hAgree, hBounded, hUnbounded, ?_, ?_⟩
-  · intro refutes hSound
-    exact Dao.Core.Kernel.FiniteLog.soundAlarmPassesMate (prefixOf := fun _ => residualPrefixObs N)
-      (D := fun _ => True) (T := N) trivial hBounded hAgree refutes fun x _ hx => hSound x hx
+/-- **Two-Timescale Disturbed Prefix Escape Wall (`twoTimescaleDisturbedPrefixEscapeWall`, `验 ⊭`):**
+Under the frozen-retention dynamics `dualTrackingStep αFast βFeedback 0 0 1` with admissible
+disturbance set `|u.1| ≤ 0 ∧ |u.2| ≤ Δ` (`0 < Δ`) starting from equilibrium `s₀ = (0, (0, 0))`,
+the zero-disturbance schedule `uSafe t = (0, 0)` and the late-drift schedule
+`uLate t = if t < N then (0, 0) else (0, Δ)` are both admissible and generate identical state
+trajectories on `0 .. N`. Yet `uSafe` stays within `|slow - target| ≤ R` forever, while `uLate`
+escapes past `R` in finite time via `twoTimescaleRetentionTube.2`. Hence every sound finite-prefix
+alarm passes `trLate` and no prefix-closed certificate is both complete and sound. -/
+theorem twoTimescaleDisturbedPrefixEscapeWall (αFast βFeedback Δ R : ℝ)
+    (hΔ : 0 < Δ) (hR : 0 ≤ R) (N : ℕ) :
+    let step := dualTrackingStep αFast βFeedback 0 0 1
+    let adm : ℝ × ℝ → Prop := fun u => |u.1| ≤ 0 ∧ |u.2| ≤ Δ
+    let s₀ : DualTrackingState := (0, (0, 0))
+    let uSafe : ℕ → ℝ × ℝ := fun _ => (0, 0)
+    let uLate : ℕ → ℝ × ℝ := fun t => if t < N then (0, 0) else (0, Δ)
+    let trSafe := historyState step s₀ uSafe
+    let trLate := historyState step s₀ uLate
+    let isAdmTraj : (ℕ → DualTrackingState) → Prop :=
+      fun tr => ∃ u : ℕ → ℝ × ℝ, (∀ t, adm (u t)) ∧ tr = historyState step s₀ u
+    let prefixObs : ℕ → (ℕ → DualTrackingState) → (Fin (N + 1) → DualTrackingState) :=
+      fun _ tr i => tr i.val
+    let withinBand : (ℕ → DualTrackingState) → Prop :=
+      fun tr => ∀ t : ℕ, |(tr t).2.1 - (tr t).2.2| ≤ R
+    (∀ t, adm (uSafe t)) ∧ (∀ t, adm (uLate t)) ∧
+    (∀ t ≤ N, trSafe t = trLate t) ∧
+    prefixObs N trSafe = prefixObs N trLate ∧
+    withinBand trSafe ∧
+    (∃ tEsc : ℕ, R < |(trLate tEsc).2.1 - (trLate tEsc).2.2|) ∧
+    (∀ alarm : (Fin (N + 1) → DualTrackingState) → Bool,
+      Dao.Core.Kernel.FiniteLog.SoundAlarm prefixObs isAdmTraj withinBand N alarm →
+      alarm (prefixObs N trLate) = false) ∧
+    (∀ cert : (ℕ → DualTrackingState) → Prop,
+      Closed (fun a b => prefixObs N a = prefixObs N b) cert →
+      ¬ ((∀ tr, isAdmTraj tr → withinBand tr → cert tr) ∧
+         (∀ tr, isAdmTraj tr → cert tr → withinBand tr))) := by
+  intro step adm s₀ uSafe uLate trSafe trLate isAdmTraj prefixObs withinBand
+  have hAdmUSafe : ∀ t, adm (uSafe t) := fun _ => ⟨by simp [uSafe], by simp [uSafe, hΔ.le]⟩
+  have hAdmULate : ∀ t, adm (uLate t) := by
+    intro t
+    dsimp only [adm, uLate]
+    split_ifs
+    · exact ⟨by simp, by simp [hΔ.le]⟩
+    · exact ⟨by simp, by simp [abs_of_pos hΔ]⟩
+  have hSafeConst : ∀ t : ℕ, trSafe t = s₀ := by
+    intro t
+    induction t with
+    | zero => rfl
+    | succ k ih =>
+      show step (trSafe k) (uSafe k) = s₀
+      rw [ih]
+      simp [step, dualTrackingStep, s₀, uSafe]
+  have hPrefixState : ∀ t ≤ N, trSafe t = trLate t := by
+    intro t ht
+    induction t with
+    | zero => rfl
+    | succ k ih =>
+      show step (trSafe k) (uSafe k) = step (trLate k) (uLate k)
+      have hkLt : k < N := by omega
+      have huEq : uSafe k = uLate k := by simp [uSafe, uLate, hkLt]
+      rw [ih (Nat.le_of_lt hkLt), huEq]
+  have hAgree : prefixObs N trSafe = prefixObs N trLate := by
+    funext i
+    exact hPrefixState i.val (Nat.le_of_lt_succ i.isLt)
+  have hSafe : withinBand trSafe := fun t => by
+    rw [hSafeConst t]
+    simp [s₀, hR]
+  have hShift : ∀ k : ℕ, trLate (N + k) = historyState step (trLate N) (fun _ => (0, Δ)) k := by
+    intro k
+    induction k with
+    | zero => rfl
+    | succ m ih =>
+      have hEqIdx : N + (m + 1) = (N + m) + 1 := by omega
+      rw [hEqIdx]
+      show step (trLate (N + m)) (uLate (N + m)) =
+        step (historyState step (trLate N) (fun _ => (0, Δ)) m) (0, Δ)
+      have hNotLt : ¬ (N + m < N) := by omega
+      have huEq : uLate (N + m) = (0, Δ) := by simp [uLate, hNotLt]
+      rw [huEq, ih]
+  obtain ⟨kEsc, hkEsc⟩ := (twoTimescaleRetentionTube.2 hΔ (trLate N) R).1
+  have hEsc : ∃ tEsc : ℕ, R < |(trLate tEsc).2.1 - (trLate tEsc).2.2| :=
+    ⟨N + kEsc, by rwa [hShift kEsc]⟩
+  have hNotSafe : ¬ withinBand trLate := by
+    intro hAll
+    obtain ⟨tEsc, htEsc⟩ := hEsc
+    exact not_lt_of_ge (hAll tEsc) htEsc
+  have hAdmSafe : isAdmTraj trSafe := ⟨uSafe, hAdmUSafe, rfl⟩
+  have hAdmLate : isAdmTraj trLate := ⟨uLate, hAdmULate, rfl⟩
+  have hSplit : Dao.Core.Kernel.FiniteLog.PrefixSplit prefixObs isAdmTraj withinBand N :=
+    ⟨trSafe, trLate, hAdmSafe, hAdmLate, hAgree, hSafe, hNotSafe⟩
+  refine ⟨hAdmUSafe, hAdmULate, hPrefixState, hAgree, hSafe, hEsc, ?_, ?_⟩
+  · intro alarm hSound
+    exact Dao.Core.Kernel.FiniteLog.soundAlarmPassesMate hAdmSafe hSafe hAgree alarm hSound
   · intro cert hClosed ⟨hComp, hSound⟩
-    exact Dao.Core.Kernel.FiniteLog.splitRefutesClosedCert hSplit cert hClosed
-      ⟨fun x _ => hComp x, fun x _ => hSound x⟩
-
-/-- Purely dynamical stability law `(η, S) ↦ 0 < η ∧ S < 2 / η`, independent of `v : V`. -/
-def residualDynStabilityLaw (V : Type*) (ηS : ℝ × ℝ) (_ : V) : Prop :=
-  0 < ηS.1 ∧ ηS.2 < 2 / ηS.1
-
-/-- **Law–Orientation Boundary (`独 ⊭`, `residualNormNotEntailsOrientation`):**
-by `ParamIndep.cannotEntail`, purely dynamical EoS stability laws (`ParamIndep`) never entail
-evaluative targets admitting a counter-choice `v₀`. -/
-theorem residualNormNotEntailsOrientation {D V : Type*} {dynLaw : D → V → Prop}
-    (hIndep : ParamIndep dynLaw) {Target : V → Prop}
-    {d : D} {v : V} (hHolds : dynLaw d v) {v₀ : V} (hFails : ¬ Target v₀) :
-    ¬ (∀ d' v', dynLaw d' v' → Target v') :=
-  hIndep.cannotEntail hHolds hFails
+    exact Dao.Core.Kernel.FiniteLog.splitRefutesClosedCert hSplit cert hClosed ⟨hComp, hSound⟩
 
 end Dao.Learning.Neural.ResidualAndNorm

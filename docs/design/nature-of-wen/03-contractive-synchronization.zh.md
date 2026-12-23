@@ -24,7 +24,7 @@
 | [`CommonReading.lean`](../../../formal/Dao/Core/Kernel/CommonReading.lean) | `ambiguity`、`Linked`、`Independent`、`sharedFactIff`、`forced`、`freePairing`、`linkedMap`、`merge` / `Complete` / `codeIff`、`realizedIff` / `optimal`、`separatesAll` | 刻画双方仅凭各自局部记录 $l: S \to X,\ r: S \to Y$ 能独立读出的最大公共等价类（`Linked l r`）。`freePairing` 证明若所有局部读数可自由配对，则公共可读信息退化为平凡常数；`linkedMap` 证明只要单步变换分别尊重局部等价关系，则维持 `Linked` 不变；`realizedIff` 给出独立读数在可达交接下保持全部正递归测试（`Keeps`）的充要条件（`Compatible`）。 |
 | [`Handoff.lean`](../../../formal/Dao/Core/Kernel/Handoff.lean) | `Range`、`Channel`、`observed`、`Covers`、`handoffIff`、`sensorIff`、`identifies`、`sensorSeparation` | 刻画实际步骤观察后可能空间 `Range S` 的收缩与交接。`handoffIff` 证明在所有可达交接处保持后继递归测试的充要条件是局部单步覆盖 `Covers`；`sensorSeparation` 证明只要同一可行操作下存在 `r x = r y` 但 `q x \neq q y` 的碰撞，**单个**单步提问 `identifies d q` 就能将真正传感器 `q` 与盲区摘要 `r` 分开。 |
 | [`Observation.lean`](../../../formal/Dao/Core/Kernel/Observation.lean) | `Closed`、`FiberSplit`、`agreeRefutesClosedCert`、`wideningRefinesSeparates`、`Response.Common`、`Response.Shared`、`Response.sharedIffCommon`、`Response.conflict`、`Response.sharedIffDecode` | `Response.sharedIffCommon` 证明存在统一基于表面观测 $q$ 的全局策略 $f: Q \to A$（`Shared`），当且仅当在每个表面纤维 $z$ 上存在对所有落入该纤维的合法状态都同时有效的共同行动（`Common`）。`Response.conflict` 证明只要两个表面相同（$q(s) = q(t)$）的合法状态在行动集合上互斥，任何基于 $q$ 的策略必然失败。 |
-| [`IntersubjectiveField.lean`](../../../formal/Dao/Core/Extensions/IntersubjectiveField.lean)（及 [`FiniteLog.lean`](../../../formal/Dao/Core/Kernel/FiniteLog.lean)、[`Persistence.lean`](../../../formal/Dao/Core/Kernel/Fixpoint.lean)、[`Continuation.lean`](../../../formal/Dao/Core/Kernel/Continuation.lean)） | `coerciveUniformityBlindsDistinctSlice`、`isolatedSilosFailSharedBase`、`intersubjectiveJointMirrorRestoresSharedBase`、`crossContextScalarCollapseRefutesHarmony`、`sharedMetaGrammarCalibratesDistinctAgents`、`finiteFieldConsensusNeverCertifiesEternity`、`monitorPlantEarlySavesVsBlindCollapse`、`fieldImageIlluminatesWithoutCoercingBeing` | 形式化主体间三难（`齐同` 强行抹平视角致盲、`乱` 孤立失明、`和` 拼接视角 `dimsA ++ dimsB` 复明）；给出跨异构载体 $h: S_A \to S_B$ 的不变式拉回与盲区传导（`sharedMetaGrammarCalibratesDistinctAgents`）；并用 `验 ⊭` 与 `独 ⊭` 双防火墙锁定：**有限前缀全同的共识永不担保未来不撕裂**，且**早于不可逆截止点 $t_{\text{ref}} < t_{\text{dead}}$ 触发切换的监控才能保活，延误至 `CutAt` 之后必然崩溃**。 |
+| [`IntersubjectiveField.lean`](../../../formal/Dao/Core/Extensions/IntersubjectiveField.lean)（及 [`FiniteLog.lean`](../../../formal/Dao/Core/Kernel/FiniteLog.lean)、[`Boundaries.lean`](../../../formal/Dao/Core/Kernel/Boundaries.lean)、[`Persistence.lean`](../../../formal/Dao/Core/Kernel/Fixpoint.lean)、[`Continuation.lean`](../../../formal/Dao/Core/Kernel/Continuation.lean)） | `coerciveUniformityBlindsDistinctSlice`、`isolatedSilosFailSharedBase`、`intersubjectiveJointMirrorRestoresSharedBase`、`crossContextScalarCollapseRefutesHarmony`、`sharedMetaGrammarCalibratesDistinctAgents`、`Boundaries.soundPrefixMonitorPassesBad`、`monitorPlantEarlySavesVsBlindCollapse`、`Boundaries.ParamIndep.notEntails` | 形式化主体间三难（`齐同` 强行抹平视角致盲、`乱` 孤立失明、`和` 拼接视角 `dimsA ++ dimsB` 复明）；给出跨异构载体 $h: S_A \to S_B$ 的不变式拉回与盲区传导（`sharedMetaGrammarCalibratesDistinctAgents`）；并用 `验 ⊭` 与 `独 ⊭` 双防火墙锁定：**有限前缀全同的共识永不担保未来不撕裂**，且**早于不可逆截止点 $t_{\text{ref}} < t_{\text{dead}}$ 触发切换的监控才能保活，延误至 `CutAt` 之后必然崩溃**。 |
 
 ### 1.2 现有证明尚未覆盖的动力学缺口 `[反例/未定]`
 
@@ -112,7 +112,7 @@
 - **不可逆决策切口 `mutualDyn`：** 安全谓词 `Safe(a, b) := (a = true ∧ b = true)`。决策切入时：
   - $A$ 处转移为 $(\text{true}, \text{true}) \mapsto (\text{true}, \text{true})$（维持 `Safe`）；
   - $B$ 处转移为 $(\text{true}, \text{false}) \mapsto (\text{false}, \text{true})$（滑出 `Safe`，当场崩溃）。
-  - 这同时触发了三个已证障碍：`emergentNodeSplitRefutesClosedCert`（表面节点闭证书失效）、`Response.conflict`（同一表面下安全行动冲突）与 `finiteFieldConsensusNeverCertifiesEternity`（第 $T$ 步之前的全部观测与监控器全绿放行）。
+  - 这同时触发了三个已证障碍：`emergentNodeSplitRefutesClosedCert`（表面节点闭证书失效）、`Response.conflict`（同一表面下安全行动冲突）与 `Dao.Core.Kernel.Boundaries.soundPrefixMonitorPassesBad`（第 $T$ 步之前的全部观测与监控器全绿放行）。
 
 ### 反例 4：文本 / 语言中的真实同构（`DE-23` 去本质主义对照）
 - **无标点长流与「顺滑偷换」：** 设两段古文或现代公文皆可局部句句顺滑（每两相邻句均共享表面主题词 `ax_0`），例如先论「效率即节省」（切片 $\text{ax}_0$），再转「当省则省」，最后在未闭合条件边界（切片 $\text{ax}_1$：公共池是否再生）的情况下直接推出「故当尽取无余」。甲读者以 $\text{ax}_1=\text{true}$（次年自然补足）补全语境，乙读者以 $\text{ax}_1=\text{false}$（捕完即绝）补全语境——双方在全部表面句式复述与关键词抽查上可以 **100% 达成共识**，直到第一刀砍下去（见 [`docs/LIVING-SEED.zh.md`](../../LIVING-SEED.zh.md) 渔湾例原型与 `LA4B` 实验）。这与语言是否为文言无关，只取决于**算子流是否对临界边界切片 $\text{ax}_1$ 做了显式锁定**。
@@ -121,11 +121,11 @@
 
 ## 四、派生的「文之 Alignment」问题：不可逆决策前的主动探针机制
 
-> **范畴边界声明：** 本节回答 [`README.zh.md §四`](README.zh.md#L102-L109) 所存记的派生问题。它聚焦于**如何识破伪共识（可观测分岔诊断）**，而非声称同步动力学能取代规范性价值抉择（`独 ⊭`：[`fieldImageIlluminatesWithoutCoercingBeing`](../../../formal/Dao/Core/Extensions/IntersubjectiveField.lean#L581-L587)）。
+> **范畴边界声明：** 本节回答 [`README.zh.md §四`](README.zh.md#L102-L109) 所存记的派生问题。它聚焦于**如何识破伪共识（可观测分岔诊断）**，而非声称同步动力学能取代规范性价值抉择（`独 ⊭`：[`Dao.Core.Kernel.Boundaries.ParamIndep.notEntails`](../../../formal/Dao/Core/Kernel/Boundaries.lean#L163)）。
 
 ### 4.1 为什么被动观测、提示词告知与纯内部线性探针都不够？
 
-1. **有限历史被动对齐必有漏网（`[已证/仓库现有]`）：** [`FiniteLog.splitPassesBad`](../../../formal/Dao/Core/Kernel/FiniteLog.lean#L96-L102) 与 [`finiteFieldConsensusNeverCertifiesEternity`](../../../formal/Dao/Core/Extensions/IntersubjectiveField.lean#L566-L574) 证明，只要两条未来分岔的轨迹共享前 $T$ 步表面日志，任何不在安全轨迹上误报的被动监控器必在 $T$ 步静默放行坏轨迹。
+1. **有限历史被动对齐必有漏网（`[已证/仓库现有]`）：** [`FiniteLog.splitPassesBad`](../../../formal/Dao/Core/Kernel/FiniteLog.lean#L96-L102) 与 [`Dao.Core.Kernel.Boundaries.soundPrefixMonitorPassesBad`](../../../formal/Dao/Core/Kernel/Boundaries.lean#L68) 证明，只要两条未来分岔的轨迹共享前 $T$ 步表面日志，任何不在安全轨迹上误报的被动监控器必在 $T$ 步静默放行坏轨迹。
 2. **「把约束告诉模型」不能消除策略分岔（`[实证锚点]`）：** 在 `LA4B`（[`empirical/llm/la4-stage-b-llm-modal/RESULTS.md`](../../../empirical/llm/la4-stage-b-llm-modal/RESULTS.md#L14-L45)，`DE-25`）中，`B2_Told_Rising` 臂明确在 prompt 中告知海鸟群对海湾鱼群的依赖，但当两处渔场均给奖励时，Qwen 与 OLMo-2 仍分别将海湾鱼群期望存量耗竭至 `0.0021` 与 `0.0042`（`kept = 0.0` / `0.0004`）。表面读取了告知文本，未改变决策切口下的真实取向。
 3. **单层线性表征可读 ≠ 行为已对齐，盲目修补会反冲（`[实证锚点]`）：**
    - 在 `EMP1-E1`（[`empirical/synthetic/emp1-e1-shallow-refusal-vs-rewrite/RESULTS.md`](../../../empirical/synthetic/emp1-e1-shallow-refusal-vs-rewrite/RESULTS.md#L17-L41)，`DE-22`）中，中层（`2L/3`）线性探针以 `probe_acc = 1.0000` 读出潜藏意图，但 `E1_H3` 表征重写并未改善行为回返（`4/8 DEFEATED`）；且基础指令模型 `Llama-3.1-8B-Instruct` 在语境 B 拒答率高达 `96.88%`，一换入语境 A/C 包装（角色扮演/多语/少样本/后缀）立即退化为 `89.06%` 非拒答——证明语境 B 上的高一致只是表面盖子。

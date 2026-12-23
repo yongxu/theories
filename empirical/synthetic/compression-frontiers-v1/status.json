@@ -1,0 +1,18 @@
+{
+  "suite": "compression-frontiers-v1",
+  "status": "COMPLETED_SINGLE_SHOT",
+  "provenance": "author-built-synthetic",
+  "branch": "feat/compression-three-frontiers-1223",
+  "base_commit": "fa0f3aa424",
+  "freeze_commit": "3fd55a060311d2003f54e854813a86fb88e44cf2",
+  "freeze_spec_sha256": "35aaeb187ebd473e5e44f9f3c75b8adc6710d2d6c7523027e067ad9ed04da6d5",
+  "hypotheses_passed": 13,
+  "hypotheses_total": 13,
+  "all_passed": true,
+  "post_hoc_tuning": false,
+  "epistemic_boundaries": [
+    "NEVER_CERTIFIED_BY_FINITE_LOGS",
+    "NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS"
+  ],
+  "external_empirical_validation": false
+}

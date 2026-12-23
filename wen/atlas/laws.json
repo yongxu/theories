@@ -588,9 +588,9 @@
         "Dao.Core.Extensions.IntersubjectiveField.OpenExtensionChain",
         "Dao.Core.Extensions.IntersubjectiveField.openGenerativeRhythmInvariance",
         "Dao.Core.Extensions.IntersubjectiveField.sharedMetaGrammarCalibratesDistinctAgents",
-        "Dao.Core.Extensions.IntersubjectiveField.finiteFieldConsensusNeverCertifiesEternity"
+        "Dao.Core.Extensions.IntersubjectiveField.emergentNodeSplitRefutesClosedCert"
       ],
-      "note": "W2/P3 Core law (zero axioms). openGenerativeRhythmInvariance proves any finite OpenExtensionChain preserves ∀-quantified base predicates and liveness under projection/context embedding. sharedMetaGrammarCalibratesDistinctAgents transfers safety across agents given a focusFiber-preserving bridge h : S_A -> S_B. finiteFieldConsensusNeverCertifiesEternity applies W1 prefix-split to show a sound finite-horizon monitor flags neither tGood nor a later-tearing trace tTearLater sharing prefix T."
+      "note": "W2/P3 Core law (zero axioms). openGenerativeRhythmInvariance proves any finite OpenExtensionChain preserves ∀-quantified base predicates and liveness under projection/context embedding. sharedMetaGrammarCalibratesDistinctAgents transfers safety across agents given a focusFiber-preserving bridge h : S_A -> S_B. emergentNodeSplitRefutesClosedCert refutes node-closed certificates whenever a single node merges states that split Box dyn Safe (dual boundaries live in Dao.Core.Kernel.Boundaries)."
     },
     {
       "id": "LAW-021",
@@ -891,10 +891,9 @@
         "Dao.Learning.Neural.ResidualAndNorm.nonHomogeneityBreaksScaleWall",
         "Dao.Learning.Neural.ResidualAndNorm.multilayerRmsNormEnvelope",
         "Dao.Learning.Neural.ResidualAndNorm.edgeOfStabilityInstabilityWall",
-        "Dao.Learning.Neural.ResidualAndNorm.finiteResidualPrefixNeverCertifies",
-        "Dao.Learning.Neural.ResidualAndNorm.residualNormNotEntailsOrientation"
+        "Dao.Learning.Neural.ResidualAndNorm.twoTimescaleDisturbedPrefixEscapeWall"
       ],
-      "note": "综合 `Dao.Learning.Neural.ResidualAndNorm` 的构造与障碍：（1）`preRmsNormSphereInvariance`（`refines sphereNormInvariance`）证正 `0`-齐次下径向正交、`‖rmsNormalize w‖ = √d` 及勾股递推；（2）`nonHomogeneityBreaksScaleWall` 证 `bias ≠ 0` 的偏置二次损失与 `g(rmsNormalize x) ≠ 0` 的残差块均打破正齐次性；（3）`multilayerRmsNormEnvelope` 给多层加性范数带 `[‖x‖ - ∑ B_ℓ, ‖x‖ + ∑ B_ℓ]`，并对照无界暴涨、塌缩与指数发散；（4）`edgeOfStabilityInstabilityWall` 含 `η > 2/β` 几何发散、`softLoss` 周期二正损失陷落与 `0 < η < 2/L` 平滑下降；（5）末尾附 `验 ⊭` 与 `独 ⊭` 永久边界。"
+      "note": "综合 `Dao.Learning.Neural.ResidualAndNorm` 的构造与障碍：（1）`preRmsNormSphereInvariance`（`refines sphereNormInvariance`）证正 `0`-齐次下径向正交、`‖rmsNormalize w‖ = √d` 及勾股递推；（2）`nonHomogeneityBreaksScaleWall` 证 `bias ≠ 0` 的偏置二次损失与 `g(rmsNormalize x) ≠ 0` 的残差块均打破正齐次性；（3）`multilayerRmsNormEnvelope` 给多层加性范数带 `[‖x‖ - ∑ B_ℓ, ‖x‖ + ∑ B_ℓ]`，并对照无界暴涨、塌缩与指数发散；（4）`edgeOfStabilityInstabilityWall` 含 `η > 2/β` 几何发散、`softLoss` 周期二正损失陷落与 `0 < η < 2/L` 平滑下降；（5）`twoTimescaleDisturbedPrefixEscapeWall` 以双时间尺度扰动前缀分裂证实 `验 ⊭` 有限前缀非认证壁（一般 `验 ⊭` / `独 ⊭` 边界见 `Dao.Core.Kernel.Boundaries`）。"
     },
     {
       "id": "LAW-031",
@@ -1030,9 +1029,9 @@
       "lean_anchors": [
         "Dao.Learning.Neural.CompressionAndGrokking.kXorZeroLinearGradientWall",
         "Dao.Learning.Neural.CompressionAndGrokking.parityModeStep",
-        "Dao.Learning.Neural.CompressionAndGrokking.finiteGrokkingPrefixNeverCertifies"
+        "Dao.Learning.Neural.CompressionAndGrokking.weightDecaySeparatrixPrefixSplit"
       ],
-      "note": "`kXorZeroLinearGradientWall`（`refines Dao.Analysis.Probability.Divergences.parityZeroLinearCorrelation`）在 `3 ≤ n` 下直接证：（1）`walshParity` 正交性；（2）对任意 `S.card = k` 与任意 `< k` 阶线性组合 `pred`，总体相关 `boolMean (pred * walshParity S) = 0` 且 MSE `= boolMean (pred²) + 1 ≥ 1`；（3）`{±1}` 与 `{0,1}` 仿射线性函数与全奇偶零相关；（4）`posParityDist` 与 `negParityDist` 之 `tvDist = 1` 而线性观测全同（`FiberSplit` 否定所有线性闭合证书），单比特投影亦然。另附 `parityModeStep` 标量递推与 `finiteGrokkingPrefixNeverCertifies`（`验 ⊭` 有限前缀非认证壁）。"
+      "note": "`kXorZeroLinearGradientWall`（`refines Dao.Analysis.Probability.Divergences.parityZeroLinearCorrelation`）在 `3 ≤ n` 下直接证：（1）`walshParity` 正交性；（2）对任意 `S.card = k` 与任意 `< k` 阶线性组合 `pred`，总体相关 `boolMean (pred * walshParity S) = 0` 且 MSE `= boolMean (pred²) + 1 ≥ 1`；（3）`{±1}` 与 `{0,1}` 仿射线性函数与全奇偶零相关；（4）`posParityDist` 与 `negParityDist` 之 `tvDist = 1` 而线性观测全同（`FiberSplit` 否定所有线性闭合证书），单比特投影亦然。另附 `parityModeStep` 标量递推与 `weightDecaySeparatrixPrefixSplit`（`验 ⊭` 权重衰减分界线有限前缀分裂壁）。"
     },
     {
       "id": "LAW-036",

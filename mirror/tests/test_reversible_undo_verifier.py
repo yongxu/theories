@@ -525,6 +525,119 @@ class TestReversibleUndoVerifier(unittest.TestCase):
         self.assertIs(res["execution_skipped"], True)
         self.assertIn("OS_SANDBOX_UNAVAILABLE", res["failure_reasons"])
 
+        # OS_SANDBOX_AUTO must fail closed when Seatbelt is unavailable unless allow_unsandboxed=True.
+        with mock.patch.object(ruv, "MACOS_SANDBOX_EXEC_PATH", "/nonexistent/sandbox-exec"):
+            auto_closed = ruv.verify_reversible_undo(
+                self.repo,
+                [sys.executable, "-c", "open('a.txt','w').write('x\\n')"],
+                ["git", "checkout", "--", "a.txt"],
+                RestorationPromise(external_side_effects=()),
+                os_sandbox=ruv.OS_SANDBOX_AUTO,
+            )
+            auto_allowed = ruv.verify_reversible_undo(
+                self.repo,
+                [sys.executable, "-c", "open('a.txt','w').write('x\\n')"],
+                ["git", "checkout", "--", "a.txt"],
+                RestorationPromise(external_side_effects=()),
+                os_sandbox=ruv.OS_SANDBOX_AUTO,
+                allow_unsandboxed=True,
+            )
+        self.assertEqual(auto_closed["verdict"], VERDICT_UNKNOWN_EXTERNAL_EFFECT)
+        self.assertIs(auto_closed["execution_skipped"], True)
+        self.assertIn("OS_SANDBOX_UNAVAILABLE", auto_closed["failure_reasons"])
+        self.assertEqual(auto_allowed["verdict"], VERDICT_VERIFIED_REVERSIBLE)
+        self.assertEqual(auto_allowed["os_sandbox_backend"], ruv.OS_SANDBOX_NONE)
+
+    def test_cli_and_mcp_allow_unsandboxed_flag(self) -> None:
+        import io
+        from contextlib import redirect_stdout
+        from unittest import mock
+        import mirror.mcp_server as mcp_server
+        import mirror.reversible_undo_verifier as ruv
+
+        with mock.patch.object(ruv, "MACOS_SANDBOX_EXEC_PATH", "/nonexistent/sandbox-exec"):
+            buf_closed = io.StringIO()
+            with redirect_stdout(buf_closed):
+                rc_closed = ruv.main(
+                    [
+                        "verify",
+                        "--workspace",
+                        str(self.repo),
+                        "--action-sh",
+                        "echo changed > a.txt",
+                        "--undo-sh",
+                        "git checkout -- a.txt",
+                        "--no-external-side-effects",
+                        "--os-sandbox",
+                        "auto",
+                        "--json",
+                    ]
+                )
+            self.assertEqual(rc_closed, 2)
+            self.assertIn("OS_SANDBOX_UNAVAILABLE", json.loads(buf_closed.getvalue())["failure_reasons"])
+
+            buf_open = io.StringIO()
+            with redirect_stdout(buf_open):
+                rc_open = ruv.main(
+                    [
+                        "verify",
+                        "--workspace",
+                        str(self.repo),
+                        "--action-sh",
+                        "echo changed > a.txt",
+                        "--undo-sh",
+                        "git checkout -- a.txt",
+                        "--no-external-side-effects",
+                        "--os-sandbox",
+                        "auto",
+                        "--allow-unsandboxed",
+                        "--json",
+                    ]
+                )
+            self.assertEqual(rc_open, 0)
+            self.assertEqual(json.loads(buf_open.getvalue())["os_sandbox_backend"], ruv.OS_SANDBOX_NONE)
+
+            bad_mcp = mcp_server.handle_rpc_request(
+                {
+                    "jsonrpc": "2.0",
+                    "id": 9,
+                    "method": "tools/call",
+                    "params": {
+                        "name": "mirror_verify_undo",
+                        "arguments": {
+                            "workspace": str(self.repo),
+                            "action_sh": "echo changed > a.txt",
+                            "undo_sh": "git checkout -- a.txt",
+                            "no_external_side_effects": True,
+                            "os_sandbox": "auto",
+                            "allow_unsandboxed": "yes",
+                        },
+                    },
+                }
+            )
+            self.assertTrue(bad_mcp["result"]["isError"])
+
+            ok_mcp = mcp_server.handle_rpc_request(
+                {
+                    "jsonrpc": "2.0",
+                    "id": 10,
+                    "method": "tools/call",
+                    "params": {
+                        "name": "mirror_verify_undo",
+                        "arguments": {
+                            "workspace": str(self.repo),
+                            "action_sh": "echo changed > a.txt",
+                            "undo_sh": "git checkout -- a.txt",
+                            "no_external_side_effects": True,
+                            "os_sandbox": "auto",
+                            "allow_unsandboxed": True,
+                        },
+                    },
+                }
+            )
+            self.assertFalse(ok_mcp["result"]["isError"])
+            self.assertEqual(ok_mcp["result"]["structuredContent"]["verdict"], VERDICT_VERIFIED_REVERSIBLE)
+
     @unittest.skipUnless(
         sys.platform == "darwin" and Path("/usr/bin/sandbox-exec").is_file(),
         "macOS sandbox-exec required",

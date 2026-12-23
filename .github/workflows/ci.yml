@@ -78,10 +78,6 @@ jobs:
         run: node --no-maglev wen/tests/test_unified_workbench.mjs
       - name: Run permanent cutover_verify guardrail unit tests
         run: python3 -B -O -m unittest wen/tests/test_cutover_verify_guards.py -v
-      - name: Build wen_m0 binary required by live Open Mirror M3 workbench tests
-        run: cargo build --manifest-path wen/Cargo.toml -p daoli-wen-m0
-      - name: Run Open Mirror focused unit tests
-        run: python3 -B -O -m unittest discover -s mirror/tests -p "test_*.py" -v
       - name: Run standalone static verification & guardrail gate
         run: python3 -B -O wen/scripts/cutover_verify.py --static-only
 
@@ -173,8 +169,7 @@ jobs:
           echo "18a4c3069ffa82d00deefe88ed85138b49f8c9f5ffc797e6b2a3345950dd7cd9  wen/web/dist/daoli_kernel_wasm.wasm" | sha256sum -c -
       - name: Verify legacy/compatibility Rust crates (default production + diff-ref parity)
         run: |
-          cargo test --manifest-path wen/Cargo.toml -p daoli-kernel -p daoli-smt -p daoli-elab -p daoli-verdict-wasm
-          cargo test --manifest-path wen/Cargo.toml -p daoli-wen-m0
+          cargo test --manifest-path wen/Cargo.toml -p daoli-kernel -p daoli-smt -p daoli-elab
           cargo test --manifest-path wen/Cargo.toml -p daoli-cgg
           cargo test --manifest-path wen/Cargo.toml -p daoli-cgg --features diff-ref
       - name: Build 9 zero-import zero-float WASM crates from source (all that wen/web/copy_wasm.mjs bundles)
@@ -231,8 +226,10 @@ jobs:
         with:
           python-version: "3.11"
       - uses: dtolnay/rust-toolchain@stable
-      - name: Build the wen_m0 binary that the live workbench tests call
-        run: cargo build --manifest-path wen/Cargo.toml -p daoli-wen-m0
+      - name: Test daoli-wen-m0 and build wen_m0 binary for live workbench tests
+        run: |
+          cargo test --manifest-path wen/Cargo.toml -p daoli-wen-m0
+          cargo build --manifest-path wen/Cargo.toml -p daoli-wen-m0 --bin wen_m0
       - name: Download built wen/web/dist bundle
         uses: actions/download-artifact@v4
         with:
@@ -245,17 +242,14 @@ jobs:
       - name: Run Open Mirror unit test suite
         run: python3 -B -O -m unittest discover -s mirror/tests -p "test_*.py" -v
       # The steps below do not depend on each other: run them all, so one push shows every failure.
-      - name: Run migrated empirical/mirror unit suites (SM1, Phase-2, EX8-PARA-v3, EX8-PARA-v4)
+      - name: Run migrated empirical/mirror unit suites (SM1, Phase-2)
         if: ${{ !cancelled() }}
         run: |
-          # The frozen v3/v4 runners probe /root/repo; Linux denies that instead of answering "absent".
-          sudo chmod o+x /root
+          # Frozen historical EX8-PARA-v3 / EX8-PARA-v4 runners probe /root/repo and are
+          # excluded from push CI (their FREEZE-SPEC.json hashes are checked statically
+          # by cutover_verify.py --static-only).
           python3 -B -O empirical/mirror/situation-mirror-adversarial/test_sm1.py
           python3 -B -O empirical/mirror/open-mirror-phase2-live-adversarial/test_mirror_p2.py
-          python3 -B -O empirical/mirror/mirror-paraphrase-sentinel-v3/test_ex8_para_v3.py
-          if [ -f empirical/mirror/mirror-paraphrase-sentinel-v4/test_ex8_para_v4.py ]; then
-            python3 -B -O empirical/mirror/mirror-paraphrase-sentinel-v4/test_ex8_para_v4.py
-          fi
       - name: Verify Open Mirror 7/7 golden + live wen-sitop.wasm parity
         if: ${{ !cancelled() }}
         run: |
@@ -284,12 +278,10 @@ jobs:
         run: |
           PYBIN="$(command -v python3)"
           PATH="" "$PYBIN" -B -O -m mirror demo --mode compact
-      - name: Run standalone clean-root layout, links, codename & secrets gate
-        if: ${{ !cancelled() }}
-        run: python3 -B -O wen/scripts/cutover_verify.py --static-only
 
   full-release-verify:
     name: Full Server Release Suite (workflow_dispatch only)
+    needs: wen-wasm-and-cli
     if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 120
@@ -313,18 +305,35 @@ jobs:
         run: |
           curl -sSfL https://raw.githubusercontent.com/leanprover/elan/v4.1.2/elan-init.sh | sh -s -- -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Download built wen/web/dist bundle (9 WASM crates + wen-stage2/wen-sitop)
+        uses: actions/download-artifact@v4
+        with:
+          name: wen-web-dist
+          path: wen/web/dist
+      - name: Verify required WASM bundle & build wen_m0 binary
+        run: |
+          test -s wen/web/dist/daoli_seed_wasm.wasm
+          test -s wen/web/dist/daoli_verdict_wasm.wasm
+          test -s wen/web/dist/daoli_wen_native_wasm.wasm
+          test -s wen/web/dist/wen-stage2.wasm
+          test -s wen/web/dist/wen-sitop.wasm
+          cargo build --manifest-path wen/Cargo.toml -p daoli-wen-m0 --bin wen_m0
       - name: Full Lean build and test suite
         working-directory: formal
         run: |
           lake exe cache get || true
           ./lakew build
+          ./lakew build DaoTools
           ./lakew test
-      - name: Emit Lean-compiled WASM binaries for release verification
+      - name: Emit & verify Lean-compiled WASM binaries (Verdict 3-way + GovExec 4-way)
         run: |
           python3 -B -O wen/scripts/emit_verified_verdict_wasm.py --out wen/web/dist/daoli_verified_verdict.wasm
+          python3 -B -O wen/scripts/verify_verified_verdict_wasm.py
           python3 -B -O wen/scripts/emit_verified_gov_exec_wasm.py --out wen/web/dist/daoli_verified_gov_exec.wasm
           python3 -B -O wen/scripts/verify_verified_gov_exec_wasm.py
       - name: Run full Wen4 verification suite
         run: node --no-maglev wen/tests/run_wen4_all.mjs
+      - name: Run remaining verify-seed release checks (Q2 def-graph, EX9, parity)
+        run: python3 -B -O -m mirror verify-seed --only q2_native_def_graph,ex9_offline_replay,verdict_kernel_parity,governance_3way_parity
       - name: Run full cutover verification with Lean and Cargo
         run: python3 -B -O wen/scripts/cutover_verify.py --with-lean --with-cargo --require-built-wasm

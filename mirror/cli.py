@@ -15,6 +15,10 @@ from .action_boundary_gate import (
     reject_prose_certification,
     validate_action_payload_keys,
 )
+from .attention_aggregation import (
+    evaluate_attention_payload,
+    format_attention_report,
+)
 from .claim_check import (
     evaluate_claim,
     generate_citation,
@@ -707,6 +711,12 @@ def build_parser() -> argparse.ArgumentParser:
         help="Comma-separated subset of check names to run.",
     )
     p_vseed.add_argument(
+        "--profile",
+        choices=("fast", "mirror", "full"),
+        default=None,
+        help="Verification profile to run (default: fast when --only is omitted).",
+    )
+    p_vseed.add_argument(
         "--with-nanoda",
         action="store_true",
         help="Include live lean4export + nanoda_bin second-checker verification.",
@@ -837,6 +847,22 @@ def build_parser() -> argparse.ArgumentParser:
     p_cl.add_argument("--max-net-insertions", type=int, default=2500)
     p_cl.add_argument("--max-unintegrated-sprawl-files", type=int, default=10)
     p_cl.add_argument("--max-shadow-lean-files", type=int, default=5)
+
+    # aggregate-attention (P25/P26 structured multi-channel attention aggregation & omission disclosure)
+    p_aa = sub.add_parser(
+        "aggregate-attention",
+        help="Audit or aggregate structured multi-channel attention submissions with omission disclosure (P25/P26).",
+        epilog=(
+            "Exit codes: 0 = DING/FREE_INTERIOR_SILENT; 1 = BEI/HARD_FLOOR_BREACH; "
+            "2 = WEI/NORMATIVE_OPEN or bad input."
+        ),
+    )
+    p_aa.add_argument(
+        "--input-json",
+        required=True,
+        help="Strict no-float JSON file (or '-' for stdin) for open-mirror-attention-aggregation/v1.",
+    )
+    p_aa.add_argument("--json", action="store_true", dest="as_json")
 
     return parser
 
@@ -1065,6 +1091,7 @@ def _cmd_check_action(args: argparse.Namespace) -> int:
         collab_report=params.get("collab_report"),
         repo_root=params.get("repo_root"),
         forbid_unseeded_anchor_cycles=params.get("forbid_unseeded_anchor_cycles") is True,
+        undo_verification_receipt=params.get("undo_verification_receipt"),
     )
     if args.as_json:
         print(json.dumps(res, ensure_ascii=False, indent=2))
@@ -1898,6 +1925,8 @@ def main(argv: Sequence[str] | None = None) -> int:
                 sub_argv.append("--list")
             if args.only is not None:
                 sub_argv.extend(["--only", args.only])
+            if args.profile is not None:
+                sub_argv.extend(["--profile", args.profile])
             if args.with_nanoda:
                 sub_argv.append("--with-nanoda")
             if args.as_json:
@@ -1919,6 +1948,8 @@ def main(argv: Sequence[str] | None = None) -> int:
                 raise ValueError(f"action-boundary got a malformed input: {exc}") from exc
         if args.command == "verify-undo":
             return _cmd_verify_undo(args)
+        if args.command == "aggregate-attention":
+            return _cmd_aggregate_attention(args)
         if args.command == "collab-lighthouse":
             collab_lighthouse = importlib.import_module("mirror.collab_lighthouse")
             sub_argv = []
@@ -2184,3 +2215,24 @@ def _cmd_action_boundary(args: argparse.Namespace) -> int:
     else:
         print(format_action_boundary_card(res))
     return int(res["exit_code"])
+
+
+def _cmd_aggregate_attention(args: argparse.Namespace) -> int:
+    try:
+        raw_text = (
+            sys.stdin.read()
+            if args.input_json == "-"
+            else Path(args.input_json).read_text(encoding="utf-8")
+        )
+        loaded = loads_strict_json(raw_text)
+        if not isinstance(loaded, dict):
+            raise ValueError("--input-json must decode to a JSON object")
+        res = evaluate_attention_payload(loaded)
+    except ValueError as exc:
+        print(f"Error: {exc}", file=sys.stderr)
+        return 2
+    if args.as_json:
+        print(json.dumps(res, ensure_ascii=False, indent=2))
+    else:
+        print(format_attention_report(res))
+    return int(res["decision"]["exit_code"])
