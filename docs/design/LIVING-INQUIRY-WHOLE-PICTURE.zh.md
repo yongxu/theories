@@ -65,7 +65,7 @@
 
 ### 环 1 · 行为上维持未来延续与变化可能
 
-- **(a) 原话/原意**：**`[REN 原话]`** [`2022-04-07_World-of-Possibilities.txt`](../../history/pieces/foundations-and-logic/sources/2022-04-07_World-of-Possibilities.txt) `"A thing that maintains certain dynamic pattern over time, is a system."` 并承认自指不可定义界；2026-10–12 三句 `"behave as if"`（见第一节）；`2026-11-09` `"生生 is like 'change -> state -> change' the continuation"` 且包含 AI；`2026-11-10` `"i think 'widening is better' is not the way to go"`（否定而非撤回其早先自创说法）。**`[REN 原意·转述]`**（二次引文 `keep-the-possibility-space-open/README.md:50`，未核对原始对话日志）：`2026-06-05` 拒绝对「不可逆是真正危险」的定性，转向系统多样性与相关性风险。**`[AI 阐发]`**：`FLOW.zh.md`、`04-LIFE.md`、`WhatLasts`、`DynamicCut`。
+- **(a) 原话/原意**：**`[REN 原话]`** [`2022-04-07_World-of-Possibilities.txt`](../../history/pieces/foundations-and-logic/sources/2022-04-07_World-of-Possibilities.txt) `"A thing that maintains certain dynamic pattern over time, is a system."` 并承认自指不可定义界；2026-10–12 三句 `"behave as if"`（见第一节）；`2026-11-09` `"生生 is like 'change -> state -> change' the continuation"` 且包含 AI；`2026-11-10` `"i think 'widening is better' is not the way to go"`（否定而非撤回其早先自创说法）。**`[REN 原话]`**（回链原始对话日志，替换旧二手转述）：`2026-06-05` Ren 对将「不可逆」本身认作真正危险并不完全确定（并指出许多不可逆决定也可以是好的），转而强调保留不致因同一处境而共同消亡的多样系统，并追问竞争加速下认知与制度更新能否跟上变化（`archive/v1-final:sources/14-claude-code-prompts/Users-ren-repos-speculative-future.md:L291-L294`）；`2026-07-03` 他进一步澄清，速度差是对当下发展处境的诊断，不主张制度纠偏必然只能线性增长，发展速度本身也可以降低（`archive/v1-final:sources/14-claude-code-prompts/Users-ren-repos-zhishan.md:L885-L888`）。**`[AI 阐发]`**：`FLOW.zh.md`、`04-LIFE.md`、`WhatLasts`、`DynamicCut`。
 - **(b) 真实内核**：**内建/形式**：[`JointKernel.lean`](../../formal/Dao/Core/Kernel/JointKernel.lean)、`WhatLasts`（EV17–EV29：超越库存需内部回馈环）、`Histories.lean`。**外部**：[`EV18`](../../history/pieces/life-and-ecology/empirical/ev18-obligate-mutualism/RESULTS.md)（Zenodo `14992670` 大肠杆菌专性互养二次分析 `4/4 PASS`：`H2` 留出受压共培养 `RMSE 0.238361` vs WT 外推 `0.405443`, `p=0.0002`；`H4` 揭示 `12` 个均值 `>0.05` 的分层中有 `≥10%` 崩溃，如 `P6 T11` 均值 `0.0610` 却 `75.0%` 崩溃）。
 - **(c) 预设与败绩/红牌**：`08-METHOD.md` 审计 117 条中心声明时坦承 **50 条依赖 `balance`/`amounts`**；`EV18` 含 5 项限定（`H1` 用标定期 `T1..T3`、冻结与结果同提交 `4d5bc608dc`、`OD600` 不能排代谢回复、**非** `FiniteLog` 前缀分裂或 `L5`）；合成 [`genesis-seam-b-v1`](../../empirical/synthetic/genesis-seam-b-v1/RESULTS.md)（`5/5 PASS`，预设 `carry_one_way=True`）与 [`genesis-seam-b-coupled-v1`](../../empirical/synthetic/genesis-seam-b-coupled-v1/RESULTS.md)（`H1 DEFEATED`：`RESERVE_CAP=220` 下冷静余裕 `~108` 抗住 `24` 冲击，丢弃伙伴 `ArmA` 反更富 `40399/288` vs `2815/36`）；真实生态 `MQ3`（113 鱼群 **`0/4`**）、`MQ6`（`3/10`）、`MQ7`（`0/1`）、`UE31b`（面粉甲虫 `0.83` vs `0.004`）；[`Q6` 雪蟹](../../empirical/ecological/ebs-snow-crab-v1/PREMISE-REJECTION.md)（`1,400M` vs `123.85M` 磅 = **`11.304×`** 拒用闭湾假设；[Phase 2](../../empirical/ecological/ebs-snow-crab-v1/phase2/RESULTS-PHASE2.md) `K1` 败，`Youden` FPR **`55%`**）；`Q4` Leg A 比特币矿池 728 周 `1/3` 阈值反转 `14/14`。红牌：`DE-01`、`DE-05`、`DE-06`（`R1/L1` 转为日落边界）、`DE-20`、`DE-35`。
 - **(d) 对手解释与断口**：`UpdaterFormation` 固定规则（`26/9`）胜可替换更新器（`335/144`）；`04-LIFE.md` 坦承「同一批定理对火焰亦成立」。**断口**：跨基底、样本外胜过持久性与常数策略的多维存续指标仍 **`open`**。
@@ -155,10 +155,10 @@
 - **外部现实已确立的成果**：锋利的否定边界与诚实证伪（`DE-20..DE-26`、`DE-34..DE-39`、`L7` 败、`L8 B5` 未决、`L9` 折中、`Q6` 败、`Q5` Leg A(ii) 败、`Q14` 所测外部 `K1–K3` 判杀）及窄描述性/二次分析证据（`EV18 H2/H4` 附限定、`B1` `deepseek` 单模型）。**环 1–6 均尚未证明在非作者真实数据上普遍击败同任务基线。**
 - **内部/author-built 已验证工程核**：零公理 Lean 主干、`30+61` `#[]` 桥、`4,329 B` WASM32、`action_boundary_gate` `7/8`（`MIR-RRI-6` 为 author-built 且 Track 2B 已撤回）、Seatbelt 沙盒 `13/13`、`GovExec` 三端一致、`EX9` `36/36` 离线回放与历史 `nanoda_bin` 回执。把内部工程核混充「外部现实证明」，将违背 `DE-30` 与 `DE-31`。
 
-### 顺带记录的账本卫生后续项（超本轮范围，未修改）
+### 已解决的账本卫生注记（2026-12-23 收口）
 
-1. [`empirical/TESTS.zh.md`](../../empirical/TESTS.zh.md)：`GENESIS-SEAM-A-V1` 与 `GENESIS-SEAM-B-COUPLED-V1` 的重复行已于提交 `cd8346cb0d` 清理完毕，现各保留一条于 L81–82。
-2. [`docs/THE-WHOLE-PICTURE.zh.md`](../THE-WHOLE-PICTURE.zh.md) 第 45 行：仍记 `280` 项（`46` 通过、`128` 混合），较 [`TESTS.zh.md`](../../empirical/TESTS.zh.md) / [`TESTS.md`](../../empirical/TESTS.md) 第 9 行滞后 2 项（现为 `282`：`47` 通过、`129` 混合）。
+1. [`empirical/TESTS.zh.md`](../../empirical/TESTS.zh.md)：`GENESIS-SEAM-A-V1` 与 `GENESIS-SEAM-B-COUPLED-V1` 的重复行已于提交 `2f40240a77` 清理完毕，现各保留一条于 L81–82。
+2. [`docs/THE-WHOLE-PICTURE.zh.md`](../THE-WHOLE-PICTURE.zh.md) 第 45 行：已同步更新为 `282` 项（`47` 通过、`129` 混合），与 [`TESTS.zh.md`](../../empirical/TESTS.zh.md) / [`TESTS.md`](../../empirical/TESTS.md) 第 9 行一致。
 
 ---
 
