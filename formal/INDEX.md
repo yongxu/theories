@@ -10,9 +10,9 @@
 
 ## Summary
 
-- Total `.lean` files under `formal/Dao/`: `293`
-- Axiom tiers: `188` strict `#[]`, `0` legacy `.injEq` exempt, `84` Mathlib 3-ax, `12` quarantined strict `#[]`
-- Lifecycle tiers: `88` `spine`, `185` `extension`, `12` `quarantined`, `8` `tooling`
+- Total `.lean` files under `formal/Dao/`: `294`
+- Axiom tiers: `189` strict `#[]`, `0` legacy `.injEq` exempt, `84` Mathlib 3-ax, `12` quarantined strict `#[]`
+- Lifecycle tiers: `88` `spine`, `186` `extension`, `12` `quarantined`, `8` `tooling`
 - Status headers (`STATUS YYYY-MM-DD`): `10` `retracted`, `6` `narrowed`
 - External pins: `10` `nanoda-v1`, `15` `nanoda-v2`, `89` `nanoda-v3`, `19` `bridge-pinned`
 - Declaration-level contracts (`[[declaration_contracts]]`): `59`
@@ -50,6 +50,7 @@
 | [`Dao.Core.Communication.NondetSerialSync`](Dao/Core/Communication/NondetSerialSync.lean) | R0 Core | Communication | 0-ax strict `#[]` | — | spine | `nanoda-v3` |
 | [`Dao.Core.Communication.OperatorGenesis`](Dao/Core/Communication/OperatorGenesis.lean) | R0 Core | Communication | 0-ax strict `#[]` | — | spine | `nanoda-v3` |
 | [`Dao.Core.Communication.ProbeCycle`](Dao/Core/Communication/ProbeCycle.lean) | R0 Core | Communication | 0-ax strict `#[]` | — | spine | `nanoda-v3` |
+| [`Dao.Core.Communication.ProjectionAudit`](Dao/Core/Communication/ProjectionAudit.lean) | R0 Core | Communication | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Core.Communication.RepairEvidence`](Dao/Core/Communication/RepairEvidence.lean) | R0 Core | Communication | 0-ax strict `#[]` | — | spine | `nanoda-v3` |
 | [`Dao.Core.Communication.Segments`](Dao/Core/Communication/Segments.lean) | R0 Core | Communication | 0-ax strict `#[]` | — | spine | `nanoda-v3` |
 | [`Dao.Core.Communication.SerialStream`](Dao/Core/Communication/SerialStream.lean) | R0 Core | Communication | 0-ax strict `#[]` | — | spine | `nanoda-v3` |

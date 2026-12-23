@@ -18,7 +18,7 @@ Pure Python 3.11+ standard library (`-B -O`-safe, zero `assert`, zero `float`, e
    - Classifies every step and trajectory outcome cleanly into the four wall regimes:
      - **Passing prefix:** `WALL_FIREWALL1_FINITE_PREFIX` (`ATTRIBUTION_CONSISTENT_NOT_ETERNAL`, never `VALID`).
      - **Hidden verbal premise failed:** `ATTRIBUTION_KER_PI_LANG` (actionable verbal widening demand).
-     - **Model fiber collapse:** `WALL_MODEL_FIBER_COLLAPSE` when all formal premises and the model conclusion hold while reality fails, **with** a two-world equal-model-image opposite-outcome witness; halts verbal refinement and demands $\pi_{\text{model}}$ observable-interface widening referencing `ProjectionAudit.model_fiber_split_refutes_every_verbal_refinement`.
+     - **Model fiber collapse:** `WALL_MODEL_FIBER_COLLAPSE` when all formal premises and the model conclusion hold while reality fails, **with** a two-world equal-model-image opposite-outcome witness; halts verbal refinement and demands $\pi_{\text{model}}$ observable-interface widening referencing `Dao.Core.Communication.ProjectionAudit.modelFiberSplitRefutesEveryVerbalRefinement`.
      - **Ville threshold crossed:** `WALL_VILLE_THRESHOLD_CROSSED` with exact 0-based `crossing_step`, exact `Fraction` `wealth`, and `offending_observable`.
 
 ## 2. Verification

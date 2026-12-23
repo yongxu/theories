@@ -145,6 +145,7 @@ require_explicit_spine = true
 "Dao.Core.Communication.NondetSerialSync" = "spine"
 "Dao.Core.Communication.OperatorGenesis" = "spine"
 "Dao.Core.Communication.ProbeCycle" = "spine"
+"Dao.Core.Communication.ProjectionAudit" = "extension"
 "Dao.Core.Communication.RepairEvidence" = "spine"
 "Dao.Core.Communication.Segments" = "spine"
 "Dao.Core.Communication.SerialStream" = "spine"

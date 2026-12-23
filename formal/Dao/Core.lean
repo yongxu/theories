@@ -9,6 +9,7 @@ import Dao.Core.Structure.OpenRevision
 import Dao.Core.Structure.RecursiveUnit
 import Dao.Core.Communication.CrossModelResourceControl
 import Dao.Core.Communication.Completion
+import Dao.Core.Communication.ProjectionAudit
 import Dao.Core.Structure.Vocabulary
 import Dao.Core.Models.LandedCatch
 import Dao.Core.Models.LivingUnit
