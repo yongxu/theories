@@ -10,9 +10,9 @@
 
 ## Summary
 
-- Total `.lean` files under `formal/Dao/`: `294`
-- Axiom tiers: `189` strict `#[]`, `0` legacy `.injEq` exempt, `84` Mathlib 3-ax, `12` quarantined strict `#[]`
-- Lifecycle tiers: `88` `spine`, `186` `extension`, `12` `quarantined`, `8` `tooling`
+- Total `.lean` files under `formal/Dao/`: `295`
+- Axiom tiers: `190` strict `#[]`, `0` legacy `.injEq` exempt, `84` Mathlib 3-ax, `12` quarantined strict `#[]`
+- Lifecycle tiers: `88` `spine`, `187` `extension`, `12` `quarantined`, `8` `tooling`
 - Status headers (`STATUS YYYY-MM-DD`): `10` `retracted`, `6` `narrowed`
 - External pins: `10` `nanoda-v1`, `15` `nanoda-v2`, `89` `nanoda-v3`, `19` `bridge-pinned`
 - Declaration-level contracts (`[[declaration_contracts]]`): `59`
@@ -104,6 +104,7 @@
 | [`Dao.Core.Structure.CausalCompression`](Dao/Core/Structure/CausalCompression.lean) | R0 Core | Structure | 0-ax strict `#[]` | — | spine | `nanoda-v3`, `bridge-pinned` |
 | [`Dao.Core.Structure.CausalPoset`](Dao/Core/Structure/CausalPoset.lean) | R0 Core | Structure | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Core.Structure.ChoiceScope`](Dao/Core/Structure/ChoiceScope.lean) | R0 Core | Structure | 0-ax strict `#[]` | — | extension | — |
+| [`Dao.Core.Structure.CoupledEndogenousRevision`](Dao/Core/Structure/CoupledEndogenousRevision.lean) | R0 Core | Structure | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Core.Structure.CoupledWeb`](Dao/Core/Structure/CoupledWeb.lean) | R0 Core | Structure | 0-ax strict `#[]` | 1× `spine_api` | spine | `nanoda-v1`, `nanoda-v3` |
 | [`Dao.Core.Structure.CoveringAndGluing`](Dao/Core/Structure/CoveringAndGluing.lean) | R0 Core | Structure | 0-ax strict `#[]` | — | spine | `nanoda-v3` |
 | [`Dao.Core.Structure.DynamicWriteGraph`](Dao/Core/Structure/DynamicWriteGraph.lean) | R0 Core | Structure | 0-ax strict `#[]` | — | spine | `nanoda-v3` |
