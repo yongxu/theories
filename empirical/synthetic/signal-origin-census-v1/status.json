@@ -1,0 +1,10 @@
+{
+  "suite": "signal-origin-census-v1",
+  "status": "COMPLETED_SINGLE_SHOT",
+  "provenance": "author-built-synthetic",
+  "hypotheses_passed": 7,
+  "hypotheses_total": 7,
+  "post_hoc_tuning": false,
+  "forecasts_partly_informed": ["F1", "F4", "F5", "F7"],
+  "external_empirical_validation": false
+}

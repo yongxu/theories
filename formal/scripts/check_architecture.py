@@ -1071,6 +1071,12 @@ def check_repo(repo_root: Path, *, check_index: bool = True) -> list[str]:
         check_parity_and_barrels(formal_dir, layers, all_adj, disk_rank_mods, rank_zero, errors)
         check_analysis_connectivity(layers, all_adj, disk_rank_mods, errors)
 
+    # Module headers: a title in words, a main theorem that exists, a namespace that fits the path
+    if layers.get("headers", {}).get("check", False):
+        import check_headers  # noqa: E402
+
+        errors.extend(check_headers.check(repo_root))
+
     # 6. Auto-generated formal/INDEX.md freshness lock
     if check_index and expected_policy is not None:
         import sync_formal_docs  # noqa: E402

@@ -329,7 +329,7 @@ class AxiomAuditNegativeTests(unittest.TestCase):
         path.write_text(unmatched, encoding="utf-8")
         index_md = sfd.generate_index(self.root)
         self.assertIn(
-            "| [`Dao.Alignment.Theory.Sub`](Dao/Alignment/Theory/Sub.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |",
+            "| [`Dao.Alignment.Theory.Sub`](Dao/Alignment/Theory/Sub.lean) | — | — | 0-ax strict `#[]` | — | extension | — |",
             index_md,
         )
 
