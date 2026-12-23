@@ -25,10 +25,11 @@ gives two universes, `max u v` and `max v u`, that are convertible and get `fals
 This is a gap in the function here: the Rust checker compares levels case by case and accepts them.
 
 **Not shown:**
-- that the type checker `uInferFuel`, which calls this function, is sound;
 - that the Rust checker agrees with this function. It compares levels differently, as just said, and
   it accepts function η, which `UConv` lacks;
 - that convertible terms are equal in any model, or that the calculus is consistent.
+
+`XingInferSound` uses this theorem for the type checker `uInferFuel`.
 -/
 
 set_option autoImplicit false
@@ -41,12 +42,12 @@ open Dao.Core.WenSemantics.XingUnifiedMeta
 
 /-! ## 1. Reading the answers of the Boolean tests -/
 
-private theorem andTrue : ∀ {a b : Bool}, (a && b) = true → a = true ∧ b = true
+theorem andTrue : ∀ {a b : Bool}, (a && b) = true → a = true ∧ b = true
   | true, true, _ => ⟨rfl, rfl⟩
   | true, false, h => Bool.noConfusion h
   | false, _, h => Bool.noConfusion h
 
-private theorem natEqSound : ∀ {m n : Nat}, natEqBool m n = true → m = n
+theorem natEqSound : ∀ {m n : Nat}, natEqBool m n = true → m = n
   | 0, 0, _ => rfl
   | 0, _ + 1, h => Bool.noConfusion h
   | _ + 1, 0, h => Bool.noConfusion h

@@ -69,8 +69,10 @@ matching `wen/crates/daoli-wen-li/src/check.rs` (`Ctx::bind` and `Ctx::define`):
   whereas this Lean model (`UStep`/`UParStep`/`UConv`) does **not** include η-equivalence.
 - **Inductive declarations are narrower than in Rust:** `IndEntry` has no parameters or indices, and
   field types are closed, so a field cannot depend on an earlier one.
-- **The executable type checker is not proved sound:** `uWhnfFuel` has a soundness theorem here and
-  `uConvFuel` has one in `XingConvSound`; `uInferFuel` has none.
+- **The executable functions are sound for these rules, not complete:** `uWhnfFuel` has its theorem
+  here, `uConvFuel` in `XingConvSound`, and `uInferFuel` in `XingInferSound`, where the signature, the
+  inductive types and the context must be well formed. `uConvFuel` is proved to miss some convertible
+  terms (`XingConvSound.uConvFuelMissesEqual`); completeness is proved for none of them.
 -/
 
 namespace Dao.Core.WenSemantics.XingUnifiedMeta
@@ -7852,7 +7854,8 @@ def SigDefsWf (env : IndEnv) (sig : Sig) : Prop :=
   ∀ id d ty, sig.defOf id = some d → sig.tyOf id = some ty →
     UHasType env sig (sig.wallOf id) [] d ty
 
-private theorem fieldTmSortOfEnv {env : IndEnv} {sig : Sig} {w : WallMask}
+/-- Every constructor field, read in any context, is a type. -/
+theorem fieldTmSortOfEnv {env : IndEnv} {sig : Sig} {w : WallMask}
     (hsig : SigWf env sig) (henv : EnvWf env)
     (htwf : EnvTypesWf env sig) {tag ci : Nat} {entry : IndEntry} {spec : CtorSpec}
     (hentry : env tag = some entry) (hspec : getCtorSpec entry.ctors ci = some spec)
@@ -8281,7 +8284,8 @@ private theorem mkMinorTypeAuxSort {env : IndEnv} {sig : Sig} {w : WallMask}
       (fun g hg => hfsub g (List.Mem.tail _ hg)) hacc1 hspEq1 hm1
     exact ⟨.imax lf lr, .pi hlf hlr⟩
 
-private theorem minorTypeSort {env : IndEnv} {sig : Sig} {w : WallMask}
+/-- The type a recursor asks of the branch for a constructor is a type. -/
+theorem minorTypeSort {env : IndEnv} {sig : Sig} {w : WallMask}
     (hsig : SigWf env sig) (henv : EnvWf env) (htwf : EnvTypesWf env sig)
     {Γ : List CtxEntry} {tag ci : Nat} {ml : XingLevel} {lvls : List XingLevel}
     {entry : IndEntry} {spec : CtorSpec}
@@ -8951,8 +8955,7 @@ mutual
   /-- Fuel-bounded executable bidirectional type inference modelled on `daoli-wen-li/src/check.rs`
       (with `WallMask.yun` gating for `fix`, `sig.wallOf` checks for `const`, the entry's
       `largeElim` flag for `recTm`, transparent `CtxEntry.defn` for `let`, and `uConvFuel` for
-      conversion). No soundness theorem is proved for this function. `XingConvSound` proves one for
-      `uConvFuel`. -/
+      conversion). `XingInferSound` proves that a type it returns is one `UHasType` allows. -/
   def uInferFuel (env : IndEnv) (sig : Sig) (w : WallMask) (Γ : List CtxEntry) :
       Nat → UTm → Option UTm
     | 0, _ => none

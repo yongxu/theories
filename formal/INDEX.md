@@ -10,9 +10,9 @@
 
 ## Summary
 
-- Total `.lean` files under `formal/Dao/`: `326`
-- Axiom tiers: `217` strict `#[]`, `0` legacy `.injEq` exempt, `88` Mathlib 3-ax, `12` quarantined strict `#[]`
-- Lifecycle tiers: `89` `spine`, `217` `extension`, `12` `quarantined`, `8` `tooling`
+- Total `.lean` files under `formal/Dao/`: `327`
+- Axiom tiers: `218` strict `#[]`, `0` legacy `.injEq` exempt, `88` Mathlib 3-ax, `12` quarantined strict `#[]`
+- Lifecycle tiers: `89` `spine`, `218` `extension`, `12` `quarantined`, `8` `tooling`
 - Status headers (`STATUS YYYY-MM-DD`): `10` `retracted`, `6` `narrowed`
 - External pins: `10` `nanoda-v1`, `15` `nanoda-v2`, `85` `nanoda-v3`, `19` `bridge-pinned`
 - Declaration-level contracts (`[[declaration_contracts]]`): `88`
@@ -203,6 +203,7 @@ that the header does not name one yet.
 | [`Dao.Core.WenSemantics.XingDependentMeta`](Dao/Core/WenSemantics/XingDependentMeta.lean) | Zero-Axiom Dependent `Xing` PTS Metatheory | — | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Core.WenSemantics.XingEnvBoundary`](Dao/Core/WenSemantics/XingEnvBoundary.lean) | Why admission needs more than strict positivity | — | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Core.WenSemantics.XingInductiveMeta`](Dao/Core/WenSemantics/XingInductiveMeta.lean) | Zero-Axiom Inductive Types, Strict Positivity, Dependent `Rec`, and Boundary Witnesses | — | 0-ax strict `#[]` | — | extension | — |
+| [`Dao.Core.WenSemantics.XingInferSound`](Dao/Core/WenSemantics/XingInferSound.lean) | When the type checker gives a term a type, does the term have it? | `uInferFuelSound` | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Core.WenSemantics.XingUnifiedMeta`](Dao/Core/WenSemantics/XingUnifiedMeta.lean) | Zero-Axiom Unified `Xing` Dependent + Inductive + Local-`let` Metatheory | — | 0-ax strict `#[]` | — | extension | — |
 
 ### R1 Analysis · import lists

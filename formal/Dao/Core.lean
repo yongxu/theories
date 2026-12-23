@@ -51,6 +51,7 @@ import Dao.Core.WenSemantics.XingDependentMeta
 import Dao.Core.WenSemantics.XingConvSound
 import Dao.Core.WenSemantics.XingEnvBoundary
 import Dao.Core.WenSemantics.XingInductiveMeta
+import Dao.Core.WenSemantics.XingInferSound
 import Dao.Core.WenSemantics.XingUnifiedMeta
 import Dao.Core.Extensions.AdaptiveHorizons
 import Dao.Core.Extensions.AttentionAndCompression
