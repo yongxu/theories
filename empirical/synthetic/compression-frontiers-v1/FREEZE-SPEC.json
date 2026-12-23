@@ -1,0 +1,31 @@
+{
+  "epistemic_boundaries": [
+    "NEVER_CERTIFIED_BY_FINITE_LOGS",
+    "NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS"
+  ],
+  "locked_files": {
+    "PROTOCOL.md": {
+      "bytes": 7848,
+      "sha256": "4c3b342d82104506fb5f1c698fe0d52e72ecaada9589ea9c21b5870bc58a8e48"
+    },
+    "frontier1_phase_map.py": {
+      "bytes": 28958,
+      "sha256": "0f9c6b5a9bb1eec6df461735bac0f8d75a4c623931f16439edfa86e38a2f937a"
+    },
+    "frontier2_tribal_alignment.py": {
+      "bytes": 34267,
+      "sha256": "36a26ce30ed17a1b58b41edecb88d70e8a5ab74641c49776bffd238069dcad64"
+    },
+    "frontier3_two_speed.py": {
+      "bytes": 15842,
+      "sha256": "a90e76c00cfdc1abe47927a2f5ef873b2ec153913436fc2f70d22ab56c6dcd16"
+    },
+    "run_all.py": {
+      "bytes": 18481,
+      "sha256": "e9282d0668945521b6dedef7eca7f8c516ea2e660661bb34117aa2b3c9092f0f"
+    }
+  },
+  "provenance": "author-built-synthetic",
+  "schema_version": 1,
+  "suite": "compression-frontiers-v1"
+}
