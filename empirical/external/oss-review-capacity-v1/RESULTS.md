@@ -16,7 +16,7 @@ So we may not say that accepted work now takes longer, and we may not say that i
 
 ## The deciding measure (M1)
 
-M1 is the chance that an accepted 2026 item took longer than an accepted item of 2021 or 2022 from the same project. A value of 0.50 means no difference.
+M1 is the chance that an accepted 2026 item took longer than an accepted item of 2021 or 2022 from the same project. A value of 0.50 means no difference. The items are the first 40 submissions of June in each year (30 for FastAPI in 2021). "Accepted" means merged within 168 days of opening. Bots and items marked as drafts are left out unless a line says they were put back. The typical ratio is the median of 2026 time divided by earlier time over all such pairs, averaged over projects on a log scale.
 
 - **Mean 0.507, 90% interval 0.417 to 0.597, p = 0.90.** Seven projects moved up and six down. All 13 counted.
 - **Typical ratio of waiting times: 0.88, 90% interval 0.31 to 2.45.** Anything from a third of the old time to more than double remains possible.
@@ -33,14 +33,14 @@ The projects disagree strongly. Among accepted items, FastAPI's median went from
 | C2, only Monday to Friday counted | 0.521 | 0.430 to 0.612 | 0.70 | 8 / 5 |
 | C3, only items opened Monday to Friday | 0.509 | 0.416 to 0.602 | 0.88 | 8 / 5 |
 | C5, 90 days of follow-up (12 projects) | 0.540 | 0.472 to 0.609 | 0.31 | 7 / 5 |
-| 2022 against 2021, ordinary change | 0.525 | 0.445 to 0.605 | 0.58 | 7 / 6 |
-| 2026 against 2025, opened Monday to Friday (12 projects) | 0.579 | 0.496 to 0.663 | 0.12 | 9 / 3 |
+| 2022 against 2021, ordinary change | 0.525 | 0.445 to 0.606 | 0.58 | 7 / 6 |
+| 2026 against 2025, opened Monday to Friday (12 projects) | 0.579 | 0.496 to 0.662 | 0.12 | 9 / 3 |
 | Items merged within 30 days only (12 projects) | 0.531 | 0.462 to 0.600 | 0.44 | 6 / 6 |
 
 - With each project left out in turn (C6), the mean stays between 0.485 (without pandas) and 0.544 (without FastAPI).
 - The checks decide only when there is a label to test. Here there was none. Had the ratio met its limit, C2, C3 and C5 would still have refused NOT MUCH SLOWER, since their upper ends exceed 0.60.
 - On average, 2022 moved further from 2021 (0.525) than 2026 moved from the two together (0.507).
-- FastAPI drops out of C5 and of the 30-day version, and Home Assistant out of the 2025 comparison, for having fewer than 8 merged items in a needed year.
+- Projects left out for having fewer than 8 merged items in a needed year: FastAPI in C5 (6 in 2021, 12 in 2022, 17 in 2026) and in the 30-day version (3, 4 and 17); Home Assistant in the 2025 comparison (4 in 2025, 35 in 2026). In the main measure the 13 projects have between 12 and 36 merged items a year, so each project's own figure is rough.
 
 Shares, 2026 minus the mean of 2021 and 2022, in percentage points. None of these decides.
 
@@ -51,12 +51,12 @@ Shares, 2026 minus the mean of 2021 and 2022, in percentage points. None of thes
 | M3, closed unmerged within 7 days | +5.2 | +0.8 to +9.5 | 0.055 | 9 / 3 | NOT UP | **+6.1, p = 0.030, UP** |
 | M4, closed unmerged from day 31 to 90 | +1.9 | −0.2 to +4.0 | 0.12 | 7 / 5 | NOT UP | +2.4, NOT UP |
 | M4b, closed unmerged from day 8 to 90, among items not refused in 7 days | **+5.6** | +1.3 to +9.9 | 0.033 | 9 / 3 | **UP** | +6.6, p = 0.005, UP |
-| Undecided after 30 days (already known) | +4.1 | −6.2 to +14.4 | 0.56 | 10 / 3 | UNCLEAR | +3.7, UNCLEAR |
+| Undecided after 30 days (already known) | +4.1 | −6.2 to +14.3 | 0.56 | 10 / 3 | UNCLEAR | +3.7, UNCLEAR |
 
-- **The undecided share moved up in 11 of 13 projects, yet its mean is unclear.** FastAPI fell by 43 points and pulls the mean down. M2 alone met the rule for NOT UP; it became UNCLEAR because M4b rose and late closing may hide abandoned work.
+- **The undecided share moved up in 11 of 13 projects, yet its mean is unclear.** One of the 11, pandas, moved by only 0.03 points. FastAPI fell by 43 points and pulls the mean down. A check made after the result was known, outside the plan: without FastAPI the rise in M2 is 6.3 points (90% interval 3.0 to 9.5, `p = 0.002`) and in M2b 8.7 points (4.6 to 12.7, `p = 0.001`). This decides nothing, because leaving out a project after seeing its result is not a fair test. Taken by itself, M2 met the rule for NOT UP. It became UNCLEAR because M4b rose and late closing may hide abandoned work.
 - **M4b is the only one of these labelled UP in the main sample.** It may mean abandoned work closed late, or weak work refused after more than a week. These files cannot tell which. Several measures were tested without a correction for their number.
 - M3 just misses UP, and reaches it when bots and drafts are put back. "NOT UP" there does not mean "no rise".
-- The earlier study found a rise in the 30-day share (`p = 0.020`) with 16 projects and a test on ranks. With these 13 projects, these exclusions and a test on the mean, no clear rise appears.
+- The earlier study found a rise in the 30-day share (`p = 0.020`) with 16 projects and a test on ranks. Our test on the mean shows no clear rise, mainly because one project, FastAPI, fell by a large amount. A check made after the result was known, outside the plan: a rank test on these same 13 projects gives `p = 0.048`. The earlier finding is therefore not contradicted.
 - **Link to growth.** The rank correlation of M1 with growth in submissions is −0.39 by year and −0.55 by June (−0.30 and −0.37 with C2 and C3). The plan allows a sentence on this only under SLOWER, so we write none.
 
 ## Every project
@@ -83,9 +83,11 @@ curl, Go and PyTorch were left out by the plan, because GitHub does not show mos
 
 ## Deviations
 
-None from the frozen plan. The first frozen version (`0351559b68`) was changed after an outside reading and frozen again (`41839f146c`) before the one run. No frozen file was changed afterwards.
+None from the frozen plan. The first frozen version (`0351559b68`) was changed after a check by a separate AI agent that had not written it, and frozen again (`41839f146c`). Another separate AI agent checked the refrozen version on invented data and found nothing that blocked the run. No frozen file was changed afterwards.
 
-One remark made after seeing the result: the projects differed from each other far more than the invented data in section 8 of the plan assumed. The spread of the ratios, on the natural-log scale, is 2.1, against about 0.7 to 1.0 in the invented worlds. The power table was therefore too hopeful for these files.
+After the run, a further separate AI agent recalculated the results and found no error in the stored numbers. This page was then corrected: three rounded interval ends, missing definitions and counts, and the reading of the undecided shares. No label or stored result changed.
+
+One remark made after seeing the result: the projects differed from each other more than the invented data in section 8 of the plan assumed. The spread of the ratios, on the natural-log scale, is 2.1. In invented data with the plan's settings it averages about 0.65 (calm years) to 0.93 (noisy years); these two figures come from the last agent's own simulation, which is not saved with this study. Much of the spread comes from FastAPI; without it the spread is 1.15. The power table was therefore too hopeful for these files.
 
 ## What this does not show
 
@@ -96,4 +98,4 @@ One remark made after seeing the result: the projects differed from each other f
 
 ## What would change it
 
-The plan allows no second round on these files. Because the projects and years are noisy, more dates per project would help more than more fields. To say anything about reviewers, one would also need who reviewed and when they first replied, who submitted, how large each change was, and who closed it. Either is a new download and needs Ren's yes.
+The plan allows no second round on these files. More dates per project would reduce the noise within projects and between years. They would not by themselves explain why projects such as FastAPI and React moved in opposite directions. To say anything about reviewers, one would also need who reviewed and when they first replied, who submitted, how large each change was, and who closed it. Either is a new download and needs Ren's yes.
