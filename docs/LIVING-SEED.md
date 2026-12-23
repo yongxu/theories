@@ -6,7 +6,7 @@
 > - **The question we share.** Can a successful practice consume the very conditions it depends on? Who can spot the damage in time, and who can change course?
 > - **How to compare two claims.** [How many fish remain at the end of this season?](#fishery) Will there be fish next year? To get from the first question to the second, we need to know what happens between seasons.
 > - **Check a proof yourself.** Flip one bit in a proof certificate in the local workbench and see how two kernels respond. Check the formal statement against the original question separately.
-> - **Try locally right now (zero network, zero external dependencies):** Launch the offline workbench with `node wen/web/serve_local.mjs` (`http://127.0.0.1:8787`), or run the 5-second daily mirror demo with `python3 -B -O -m mirror demo`.
+> - **Try locally right now (zero network, zero external dependencies):** Launch the offline workbench with `node wen/web/serve_local.mjs` (`http://127.0.0.1:8787` is the older page, where you can flip a bit; the current Wen is at `/workbench.html` and must be built first, see the end), or run the 5-second daily mirror demo with `python3 -B -O -m mirror demo`.
 
 ---
 
@@ -100,7 +100,7 @@ When comparing two statements, record what has support (**Settled / 定**), what
    - **Is the situation complete?** Have we narrowed the conditions that actually decide the outcome, or silently left one out?
    - **What is missing?** Which exact condition, unvoiced party, or independent external benchmark is absent?
    - **How can each part be tested?** Which pieces are structurally checkable right now, which are empirical hypotheses to falsify in the world, and which are value choices belonging to those who bear the consequences?
-4. **Self-Verifying Living Wen (*自证活文*):** Historically, Classical Chinese functioned across East Asia as a compact, cross-dialect written medium of shared reason, yet lacked explicit situation abduction and mechanical auditing. Modern Living Wen keeps that compression and cross-language portability while verifying itself live offline in a browser: a bit-exact self-hosting compiler fixed point, two independent kernels (a frozen reference kernel and a self-hosted kernel compiled from Wen itself) that agree on valid proofs and jointly reject even a single flipped bit, and stratified higher-universe meta-proofs that honor Gödelian diagonal limits rather than faking circular self-closure.
+4. **Wen You Can Check, and Its Limits:** Historically, Classical Chinese functioned across East Asia as a compact, cross-dialect written medium of shared reason, yet lacked explicit situation abduction and mechanical auditing. Our formal language Wen (《文》) is not a restoration of Classical Chinese: it is meant to describe anything and to stay open ([aim](../wen/README.md#aim)). What it does today is much smaller. A piece of reasoning can be written as checkable text, rechecked offline in a browser, with every premise it declares listed; you can remove one and see whether the proof still checks. Earlier, archived generations rebuilt their own compilers bit for bit; the current one does not compile itself. No language can vouch for all of its own reliability by itself, and that limit is stated openly.
 
 ---
 
@@ -150,7 +150,7 @@ No jargon should stand between a reader and the receipts. Inspect every proof, e
 
 - **Full-Picture Docs Map, Alignment Checklist & Curated Historical Library:** [`docs/README.md`](README.md) · [`docs/LOOP.md`](LOOP.md) · [`history/README.md`](../history/README.md)
 - **Open Normative Stance & Living Orientation:** [`THEWAY.md`](../THEWAY.md)
-- **Offline Living Wen Workbench & Mirror of Sameness and Difference:** [`wen/web/README.md`](../wen/web/README.md) (run `node wen/web/serve_local.mjs` and open `http://127.0.0.1:8787` for offline browser self-proof, live 1-bit tamper check, and situation-operator comparison)
+- **Offline Living Wen Workbench & Mirror of Sameness and Difference:** [`wen/web/README.md`](../wen/web/README.md) (build the WASM as that page describes, run `node wen/web/serve_local.mjs`, and open `http://127.0.0.1:8787/workbench.html` to recheck the current Wen offline; `http://127.0.0.1:8787` is the older page, with the 1-bit tamper check and situation-operator comparison)
 - **Daily Open Mirror (*敞镜*) CLI & MCP Prototype:** [`mirror/README.md`](../mirror/README.md) (`python3 -B -O -m mirror`)
 - **Real-LLM Empirical Defeats & Resident Guard Receipts (5 families, 36 checkpoints, 13 defeats):** [`papers/real-llm-alignment-walls-and-resident-guard/paper-en.md`](papers/real-llm-alignment-walls-and-resident-guard/paper-en.md)
 - **Real LoRA RL Proxy-Drain & Decoupling Receipts:** [`empirical/llm/la4-stage-b-llm-modal/RESULTS.md`](../empirical/llm/la4-stage-b-llm-modal/RESULTS.md)

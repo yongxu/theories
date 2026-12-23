@@ -5,7 +5,31 @@
 > - **Authoring Surface & IR**: `.gwen` (General Wen, `20` live examples under [`examples/general/`](examples/general/), including `5` under `canon/` and [`elegant_showcase.gwen`](examples/general/elegant_showcase.gwen)) compiles through `daoli-wen-skin::classical::general` with `记法` / `句曰` / `定读` / `问读` / `推曰`, implicit binders (`{...}`), bidirectional Miller pattern unification (`unify.rs`), single-step equational rewrite & predicate transport sugar (`rewrite.rs`), implicit-aware readable printing (`printer.rs`), transitive `Posited` rejection, and dual-edition `Skin::Zh` / `Skin::En` empty-store readback verification. `.wenz` (canonical interchange / compatibility IR; `5` files / `31` admitted units / `1,097` items / `541` laws / `539` pure laws under [`wen-native/`](wen-native/00_c0_bootstrap.wenz)) carries compiled/exported units without growing new manual `.wenz` corpora.
 > - **Understand, Dual-Key Check & Dynamic Heart**: [`crates/daoli-wen-dong`](crates/daoli-wen-dong/src/lib.rs) (`telescope` / `usage` / `shift` / `ablate` / `recognize` / `situation` / `speak` / `probe_split` + `wen_dong_shuo` CLI, Wave 7 docs: [`DONG-AND-SHUO-ENGINE.zh.md`](../docs/design/wen-unification/DONG-AND-SHUO-ENGINE.zh.md), backed by Rank-0 `#[]` [`BeliefFilter.lean`](../formal/Dao/Core/Kernel/BeliefFilter.lean)), [`crates/daoli-wen-referee`](crates/daoli-wen-referee/src/lib.rs) (dual-key check against `daoli-kernel-v2` + zero-axiom `Init`-only Lean 4 export: `30` native bridges in [`bridges/`](bridges/README.md) + `61` general bridges in [`bridges/general/`](bridges/general/general_bridges_ledger.json)), [`crates/daoli-wen-m0`](crates/daoli-wen-m0/src/lib.rs) (dynamic heart CLI supporting both `--gwen` and `--wenz`), [`crates/daoli-wen-native-wasm`](crates/daoli-wen-native-wasm/src/lib.rs) (zero-import, zero-float 3-function WASM ABI, Ops `0..4` including Op 4 `gwen_source`), and [`web/workbench.html`](web/workbench.html) (Unified Offline 4-View Workbench: `文` / `懂` / `隔` / `镜`).
 > - **Two Permanent Firewalls**: `验 ⊭` (`NEVER_CERTIFIED_BY_FINITE_LOGS`) · `独 ⊭` (`NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS`).
-> - **Which spec to read**: [`WEN-CORE-SPEC-V1`](../docs/design/wen-unification/WEN-CORE-SPEC-V1.zh.md) describes the core as implemented now: the Level-0 kernel, the `.gwen`/`.wenz` boundary, and what is still open. [`ONE-WEN`](../docs/design/wen-unification/ONE-WEN.zh.md) is the aim: a research draft, implemented only in part (parts of its §5–§6 are built in [`DONG-AND-SHUO-ENGINE`](../docs/design/wen-unification/DONG-AND-SHUO-ENGINE.zh.md)). [`KERNEL-0`](../docs/design/wen-unification/KERNEL-0.zh.md) is a design whose work is paused. For earlier generations, see [`DESIGN.md`](DESIGN.md) and [`WEN-SELF-VERIFICATION-ARCHITECTURE.zh.md`](WEN-SELF-VERIFICATION-ARCHITECTURE.zh.md) (Wen 3.0).
+> - **Which spec to read**: [`WEN-CORE-SPEC-V1`](../docs/design/wen-unification/WEN-CORE-SPEC-V1.zh.md) describes the core as implemented now: the Level-0 kernel, the `.gwen`/`.wenz` boundary, and what is still open. [`ONE-WEN`](../docs/design/wen-unification/ONE-WEN.zh.md) is a design for the whole, not the aim itself (for that, see [below](#aim)): a research draft, implemented only in part (parts of its §5–§6 are built in [`DONG-AND-SHUO-ENGINE`](../docs/design/wen-unification/DONG-AND-SHUO-ENGINE.zh.md)). [`KERNEL-0`](../docs/design/wen-unification/KERNEL-0.zh.md) is a design whose work is paused. For earlier generations, see [`DESIGN.md`](DESIGN.md) and [`WEN-SELF-VERIFICATION-ARCHITECTURE.zh.md`](WEN-SELF-VERIFICATION-ARCHITECTURE.zh.md) (Wen 3.0).
+
+---
+
+<a id="aim"></a>
+## 目标 · Aim
+
+Ren，2026-12-24（前一段节录）：
+
+> ……从这个角度上来讲，我们不能说我们在还原文言文，我们在做一个可以把文言文，和现代中文，或者说在某些情景下英文和数学的读者可以直接读懂的这样的一个纯粹的一种 dynamics 的这样的表达的可编程的语言，或者说它就是对于道理、因果、情景的一套完整表达和变化的 dynamics 的这样的一套系统。
+
+> 但是这不是文的唯一目标，文可以“描述万物”，才是目标，要有这个开放性，文以后也可以像lean一样使用，或者作为一种独特的文言文使用，甚至自己编译自己
+
+我们这样理解（AI 起草，Ren 看过后同意）：《文》要能描述万物，并一直开放。它可以写清处境、因果和变化，可以像 Lean 那样证明，可以成为一种独特的文言，将来也可以自己编译自己。这些都不是它唯一的用途。新的领域和说法，应当能由使用者用《文》自己加进来。能描述，不等于说得对。
+
+**今天还做不到的：**
+
+- 直接读平常的文言、白话或英文。能读的是固定的语法，加上使用者自己登记的句子模板（句式，`句曰`）。
+- 一句话有几种读法时，把读法全部列出来。只有一串算符的各种加括号法，能用 `问读` 列全；用到句式的还不行，几个句式相争时会拒收。
+- 从不悄悄替人选读法。句式后面接着算符、`→` 或别的实参时，仍会不作声地取空格最宽的那种：登记了句式 `倍 〔a〕` 和算符 `+` 之后，`倍 甲 + 乙` 读作 `倍 (甲 + 乙)`。这一处还没有修好，请加括号。
+- 用读者的语言，把一句话的意思用平常的句子说回去。现在能印出中英两种核对稿，不是平常的句子。
+- 让使用者自己加的句式带出新的名字。「对每个 x」（写作 `凡` 或 `∀`）是内置的，使用者还不能自己加这样的句式。
+- 自己编译自己。已存档的 [Wen 3](history/wen3-archive/) 和 [Wen 4.0](history/wen4-archive/README.md) 都曾逐比特重建自己的编译器，但 Wen 4.0 的源文件里有句子被悄悄丢掉：逐比特相同，不等于意思没丢。
+
+*In English:* Wen is meant to describe anything, and to stay open. Writing situations, causes and change is one use; proving as in Lean, a literary Chinese of its own, and one day compiling itself are others. None is the only one. Being able to describe something does not make it true. Not yet possible: reading ordinary prose, listing every reading of a sentence (only the bracketings of an operator chain can be listed, with `问读`), saying a meaning back in plain words, user patterns that introduce a name, and compiling itself. When an operator, `→` or a further argument follows a pattern, one reading is still taken silently; use parentheses.
 
 ---
 
