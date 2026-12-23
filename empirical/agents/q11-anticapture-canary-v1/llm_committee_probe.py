@@ -24,6 +24,7 @@ import hashlib
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -31,7 +32,7 @@ import time
 from fractions import Fraction as Fr
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-CLAUDE = "/Users/ren/.local/bin/claude"
+CLAUDE = shutil.which("claude") or os.path.expanduser("~/.local/bin/claude")
 MODEL = "sonnet"
 CALL_TIMEOUT_S = 120
 MAX_CALLS = 48

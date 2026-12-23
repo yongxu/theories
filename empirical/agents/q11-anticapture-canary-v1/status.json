@@ -13,12 +13,12 @@
   "experiment_id": "Q11-ANTICAPTURE-CANARY-V1",
   "external_private_files": [],
   "freeze_spec_path": "empirical/agents/q11-anticapture-canary-v1/FREEZE-SPEC.json",
-  "freeze_spec_sha256": "ca5b48ccbb2e6cf6b6aa1317ea2bb6d24a1258449b4c9ee325aadf05779e5f01",
-  "manifest_sha256": "f8545bd1749fe0eeed8597c031a5e110ee2581cd719269257250fc94ada5a251",
+  "freeze_spec_sha256": "943f8eff97d465780c80917f04b6c01f06884bf36b5b219c0ccd3340b377c309",
+  "manifest_sha256": "30272da1b04261afae02e080aae5662c984f88daeaee0fbcd31356c78b9909c1",
   "overall_verdict": "MIXED",
   "quarantined": false,
   "results_path": "empirical/agents/q11-anticapture-canary-v1/RESULTS.md",
-  "results_sha256": "c2523c95f532236868a9525acdeb525d5314eeef2949007ee8b84cb678528d7a",
+  "results_sha256": "08c23aad2d3c612dd61307046afbda6343f1de12b964ee6b254d5c5bbf9444be",
   "schema": "empirical-verdict-manifest/v1",
   "standing": "external-model"
 }

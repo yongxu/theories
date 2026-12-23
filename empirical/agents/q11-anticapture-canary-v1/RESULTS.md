@@ -114,6 +114,10 @@ On the Leg A side, the frozen comparison lacks a 1-of-N veto baseline and a swee
 
 Verdicts are unchanged.
 
+### Post-freeze privacy-hygiene amendment (2026-12-23, integration)
+
+No held-out run was repeated, and no prompt, corpus, scoring rule, or raw output file was modified. To satisfy `cutover_verify.py` `host_path_privacy_guard`, line 34 of `llm_committee_probe.py` was scrubbed from a hardcoded user home path to `shutil.which("claude") or os.path.expanduser("~/.local/bin/claude")`. The exact pre-scrub file (`sha256 = 10dd4411832b7be8430efa46cc7c202fa5d888babcfda80d07e30bf6043bcd99`) remains pinned verbatim via `code_snapshot_pins` (`git_show_sha256` at `ba25be3f1bfba0568dc044219e096a711fa67b6d`) in `FREEZE-SPEC.json`, alongside the updated working-tree digest and `post_freeze_amendments` record.
+
 ## Checks run
 
 `python3 -B -m unittest discover -s empirical/agents/q11-anticapture-canary-v1 -p "test_*.py"` → 23 tests OK. `python3 -B freeze.py` → `OK 7 files`. Leg A held-out ran once (72 s) and Leg B held-out ran once (48 calls, 3 min 58 s). Full repository suites were not run (not needed for this self-contained directory).

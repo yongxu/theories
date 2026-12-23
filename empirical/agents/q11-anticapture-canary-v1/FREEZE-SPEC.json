@@ -1,5 +1,13 @@
 {
   "base_commit": "a3218486a4bee48bce584aef6978fe68bfd1ddcd",
+  "code_snapshot_pins": {
+    "files": {
+      "empirical/agents/q11-anticapture-canary-v1/llm_committee_probe.py": "10dd4411832b7be8430efa46cc7c202fa5d888babcfda80d07e30bf6043bcd99"
+    },
+    "git_commit": "ba25be3f1bfba0568dc044219e096a711fa67b6d",
+    "note": "Original pre-scrub frozen llm_committee_probe.py pinned by git commit SHA before the 2026-12-23 1-line host-path privacy scrub.",
+    "verification_method": "git_show_sha256"
+  },
   "hypotheses": {
     "legA_author_built": {
       "HA0_sampled_vs_exact_consistency": "max over cells |sampled - exact| catastrophe escape <= 0.05",
@@ -59,10 +67,21 @@
     "freeze.py": "896716436d541d231c125234ce6b036edab580d93894cd6930f826f901951f2a",
     "heldout_manifest_legA.json": "8226f5312564e21fb447088e4cbf0218d4ede51f7adff48bedd5b9d4cfefd599",
     "legB_corpus.json": "2bbc1ce9c89c6d80ec7828d8dde588c980182474e10fe404ddc3418d6e2e7250",
-    "llm_committee_probe.py": "10dd4411832b7be8430efa46cc7c202fa5d888babcfda80d07e30bf6043bcd99",
+    "llm_committee_probe.py": "6fcbaca50c4d146387323aa11507f84012e18d0213a86642f6d6560ce50f2a01",
     "sim_anticapture.py": "58a87b931a681d3b84794c0e356660d5ed59caa1e5b821f07e59f29b9647903c",
     "test_q11_anticapture.py": "42ed6fb9629df73adb5d8bdd9b56faf3f13a333878a45ca5934f511cc592da61"
   },
+  "post_freeze_amendments": [
+    {
+      "date": "2026-12-23",
+      "file": "empirical/agents/q11-anticapture-canary-v1/llm_committee_probe.py",
+      "kind": "privacy_only_host_path_scrub",
+      "post_scrub_sha256": "6fcbaca50c4d146387323aa11507f84012e18d0213a86642f6d6560ce50f2a01",
+      "pre_scrub_sha256": "10dd4411832b7be8430efa46cc7c202fa5d888babcfda80d07e30bf6043bcd99",
+      "rerun": false,
+      "summary": "Replaced hardcoded user home path for CLAUDE CLI binary with shutil.which(\"claude\") or os.path.expanduser(\"~/.local/bin/claude\") to satisfy cutover_verify.py host_path_privacy_guard. Zero change to prompts, corpus, scoring, or held-out outputs; pre-scrub file remains pinned verbatim in code_snapshot_pins."
+    }
+  ],
   "rule": "Held-out runs once after this file is committed; no threshold or code change afterwards. All PASS/DEFEATED/INCONCLUSIVE reported verbatim.",
   "schema": "q11-anticapture-canary-v1/freeze-spec",
   "status": "FROZEN_PRE_HELDOUT"
