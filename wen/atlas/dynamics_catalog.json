@@ -1,6 +1,6 @@
 {
   "schema_version": "wen-atlas-dynamics-v1",
-  "total_leaf_modules": 310,
+  "total_leaf_modules": 311,
   "modules": [
     "Dao.Alignment.Bridges.Mechanistic",
     "Dao.Alignment.Evidence.OssCommitSplitV5Bridge",
@@ -311,7 +311,8 @@
     "Dao.Core.Structure.Renewal",
     "Dao.Core.Structure.MutualMaking",
     "Dao.Core.Structure.RunningDown",
-    "Dao.Core.Structure.Rebuilding"
+    "Dao.Core.Structure.Rebuilding",
+    "Dao.Core.Structure.ComingBack"
   ],
   "module_caveats": {
     "Dao.Alignment.Quarantined.OssCommitSplitBridge": [
@@ -1089,7 +1090,7 @@
       "rank": "Core",
       "family": "03_dissipation_viability",
       "title": "局部再生与单点修复",
-      "summary": "Oscillating seed pairs where deleting one event alters readability; exact support criterion for local repair. With finitely many kinds, when parts only help one another and those that cannot be made at the moment may be lost in any order, what surely remains of a state is its largest part that can make all of itself. From a body that makes nothing outside itself, one part taken out can come back exactly when the rest can make it at once. For any rule, if a part that cannot be made at once is there again later, then on the way something was made that the intact body neither has nor makes, or the part was made while another was missing too. When places are alike and more never leads to less, a lasting pattern joined with a shifted copy of itself, or cut down to what the two share, never returns to itself unless the shift leaves it unchanged; in one example in which parts use up food it returns. How such a thing first arises is not shown. With finitely many kinds of part that wear out and stocks that run out, and the acts given, acts of a chosen sort can be done again and again for ever, from some state, exactly when some group of acts gives back all it takes and forms its own supporters. With the kinds and stocks put on two sides, if neither side can go on being made alone, then whenever one is made again and again, both are, each by acts that lean on the other; where a side can go on alone, something of it can be made without this, and leaning on each other is not enough by itself.",
+      "summary": "Oscillating seed pairs where deleting one event alters readability; exact support criterion for local repair. With finitely many kinds, when parts only help one another and those that cannot be made at the moment may be lost in any order, what surely remains of a state is its largest part that can make all of itself. From a body that makes nothing outside itself, one part taken out can come back exactly when the rest can make it at once. For any rule, if a part that cannot be made at once is there again later, then on the way something was made that the intact body neither has nor makes, or the part was made while another was missing too. When places are alike and more never leads to less, a lasting pattern joined with a shifted copy of itself, or cut down to what the two share, never returns to itself unless the shift leaves it unchanged; in one example in which parts use up food it returns. How such a thing first arises is not shown. With finitely many kinds of part that wear out and stocks that run out, and the acts given, acts of a chosen sort can be done again and again for ever, from some state, exactly when some group of acts gives back all it takes and forms its own supporters. With the kinds and stocks put on two sides, if neither side can go on being made alone, then whenever one is made again and again, both are, each by acts that lean on the other; where a side can go on alone, something of it can be made without this, and leaning on each other is not enough by itself. When one part is taken out of a body at rest, cannot be made at once and is there again later, the rule holds a way from that part through others and back to it with the sign turned over. For rules in which, with the lost part held missing or held present, more unlikeness among the rest never leads to less of it there nor makes the part easier to keep, every course in which each part keeps getting its turn ends in the intact state exactly when what the loss calls forth lets the part be remade, the part then stays under that and all that follows from it, and nothing in all this keeps itself going once the part is back; if only the last fails the part still comes back for good, and something else may be left. How such a rule arises is not shown.",
       "modules": [
         "Dao.Core.Communication.LocalRegeneration",
         "Dao.Core.Structure.SelfKeeping",
@@ -1098,7 +1099,8 @@
         "Dao.Core.Structure.Renewal",
         "Dao.Core.Structure.MutualMaking",
         "Dao.Core.Structure.RunningDown",
-        "Dao.Core.Structure.Rebuilding"
+        "Dao.Core.Structure.Rebuilding",
+        "Dao.Core.Structure.ComingBack"
       ],
       "lean_anchors": [
         "Dao.Core.Communication.LocalRegeneration.Gap",
@@ -1137,7 +1139,12 @@
         "Dao.Core.Structure.RunningDown.boundedOrForEver",
         "Dao.Core.Structure.Rebuilding.storeHorizon",
         "Dao.Core.Structure.Rebuilding.supplyHorizon",
-        "Dao.Core.Structure.Rebuilding.neverReturns"
+        "Dao.Core.Structure.Rebuilding.neverReturns",
+        "Dao.Core.Structure.ComingBack.twoWaysBack",
+        "Dao.Core.Structure.ComingBack.lossComesRound",
+        "Dao.Core.Structure.ComingBack.goesBackEntirelyIff",
+        "Dao.Core.Structure.ComingBack.whatIsLeft",
+        "Dao.Core.Structure.ComingBack.nextTimeEither"
       ],
       "pillar": "P2",
       "wall": "none",

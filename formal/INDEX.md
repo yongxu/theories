@@ -10,9 +10,9 @@
 
 ## Summary
 
-- Total `.lean` files under `formal/Dao/`: `324`
-- Axiom tiers: `215` strict `#[]`, `0` legacy `.injEq` exempt, `88` Mathlib 3-ax, `12` quarantined strict `#[]`
-- Lifecycle tiers: `89` `spine`, `215` `extension`, `12` `quarantined`, `8` `tooling`
+- Total `.lean` files under `formal/Dao/`: `325`
+- Axiom tiers: `216` strict `#[]`, `0` legacy `.injEq` exempt, `88` Mathlib 3-ax, `12` quarantined strict `#[]`
+- Lifecycle tiers: `89` `spine`, `216` `extension`, `12` `quarantined`, `8` `tooling`
 - Status headers (`STATUS YYYY-MM-DD`): `10` `retracted`, `6` `narrowed`
 - External pins: `10` `nanoda-v1`, `15` `nanoda-v2`, `85` `nanoda-v3`, `19` `bridge-pinned`
 - Declaration-level contracts (`[[declaration_contracts]]`): `88`
@@ -156,6 +156,7 @@ that the header does not name one yet.
 | [`Dao.Core.Structure.CausalPoset`](Dao/Core/Structure/CausalPoset.lean) | Async Causal Event Nets (`先`/`隔`) & Simultaneous Feedback (`互饲`) | — | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Core.Structure.ChoiceAfterExtension`](Dao/Core/Structure/ChoiceAfterExtension.lean) | After a system is extended, is the reading still enough to choose by? | `keptAfterExtension`, `keptWhateverIsAddedIff`, `lookalikeTakesTheChoice` | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Core.Structure.ChoiceScope`](Dao/Core/Structure/ChoiceScope.lean) | Which distinctions can be dropped at a handoff? | — | 0-ax strict `#[]` | — | extension | — |
+| [`Dao.Core.Structure.ComingBack`](Dao/Core/Structure/ComingBack.lean) | What a late return shows, and when nothing is left behind | `twoWaysBack`, `lossComesRound`, `goesBackEntirelyIff`, `whatIsLeft`, `nextTimeEither` | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Core.Structure.CoupledEndogenousRevision`](Dao/Core/Structure/CoupledEndogenousRevision.lean) | Coupled Endogenous Revision | — | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Core.Structure.CoupledWeb`](Dao/Core/Structure/CoupledWeb.lean) | Coupled Zi Web & Its Pooled Macro Unit | — | 0-ax strict `#[]` | 1× `spine_api` | spine | `nanoda-v1`, `nanoda-v3` |
 | [`Dao.Core.Structure.CoveringAndGluing`](Dao/Core/Structure/CoveringAndGluing.lean) | CoverSite, WallTaint, Precondition Fibers & Yu Maps | — | 0-ax strict `#[]` | — | spine | `nanoda-v3` |

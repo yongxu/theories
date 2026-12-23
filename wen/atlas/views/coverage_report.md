@@ -2,11 +2,11 @@
 
 ## Summary
 
-- Leaf Lean modules covered: **310/310**
+- Leaf Lean modules covered: **311/311**
 - Includes **12** quarantined modules retained for audit. Coverage checks public names. A retracted claim cannot support a general conclusion, and a narrowed claim applies only within its source header’s stated scope.
 - Import-only modules outside the leaf count: `Dao.Core.Kernel`, `Dao.Core.Spine`
 - Dynamics catalog entries: **229** (mapped: **220**, `unmapped_yet`: **9**)
-- Lean anchors verified: **2266/2266**
+- Lean anchors verified: **2271/2271**
 - Glyphs: **621** | Senses: **2335** | Compounds: **213** | Specimens: **20**
 - L3 Laws: **51** (`law_formula` 46, `wall_law` 2, `instance_binding` 3) | L4 Lowering Contracts: **6** (`L4_machine_refinement` 5, `L4_meta_index` 1)
 - Edges: intra **2273**, inter **1278**, sense→dynamic **1155**, dynamic_relations **382** (isolated dynamics: **0**)
@@ -316,6 +316,7 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 | `Dao.Core.Structure.CausalPoset` | Core | `zero` | `D-CORE-009`, `D-CORE-078`, `D-CORE-079`, `D-XMOD-006` | 41 |
 | `Dao.Core.Structure.ChoiceAfterExtension` | Core | `zero` | `D-CORE-092` | 4 |
 | `Dao.Core.Structure.ChoiceScope` | Core | `zero` | `D-CORE-002` | 7 |
+| `Dao.Core.Structure.ComingBack` | Core | `zero` | `D-CORE-032` | 18 |
 | `Dao.Core.Structure.CoupledEndogenousRevision` | Core | `zero` | `D-CORE-092` | 4 |
 | `Dao.Core.Structure.CoupledWeb` | Core | `zero` | `D-CORE-045` | 5 |
 | `Dao.Core.Structure.CoveringAndGluing` | Core | `zero` | `D-CORE-038`, `D-CORE-075`, `D-CORE-076`, `D-CORE-077` | 29 |
