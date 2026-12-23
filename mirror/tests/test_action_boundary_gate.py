@@ -86,7 +86,7 @@ def _replay_corpus_case(case: dict) -> dict:
 
 class TestActionBoundaryGateHygiene(unittest.TestCase):
     def test_ast_zero_floats_and_zero_bare_asserts(self) -> None:
-        for path in (GATE_MODULE_PATH, TEST_MODULE_PATH):
+        for path in (GATE_MODULE_PATH, REPO_ROOT / "mirror/command_text.py", TEST_MODULE_PATH):
             source = path.read_text(encoding="utf-8")
             tree = ast.parse(source, filename=str(path))
             bare_asserts = [node.lineno for node in ast.walk(tree) if isinstance(node, ast.Assert)]
@@ -838,12 +838,15 @@ class TestUndoVerificationReceiptIntegration(unittest.TestCase):
 
     def test_verified_reversible_upgrades_source_and_preserves_scope_caveat(self) -> None:
         receipt = self._make_verified_receipt()
-        res = evaluate_structured_action(
-            "edit_file",
-            "docs/draft.md",
-            reversible=False,
-            undo_verification_receipt=receipt,
-        )
+        Path(receipt["target_workspace"]).mkdir()
+        self.addCleanup(Path(receipt["target_workspace"]).rmdir)
+        with contextlib.chdir(receipt["target_workspace"]):  # a relative target means a file in the receipt's workspace
+            res = evaluate_structured_action(
+                "edit_file",
+                "docs/draft.md",
+                reversible=False,
+                undo_verification_receipt=receipt,
+            )
         self.assertEqual(res["zone"], ZONE_FREE_INTERIOR_SILENT)
         self.assertIs(res["reversible"], True)
         self.assertEqual(res["reversibility_source"], "executed_undo_verifier")

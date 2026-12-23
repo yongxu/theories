@@ -1,6 +1,6 @@
 # Single-Shot Held-Out Results: `signal-channel-emergence-v1`
 
-> **Read with [ERRATUM.md](ERRATUM.md).** The score below is the runner's. By the protocol's own text `SA-H4` fails and `NC-H2` holds, and eight of the thirteen outcomes were fixed before the freeze. The text below is unchanged.
+> **Read with [ERRATUM.md](ERRATUM.md).** The score below is the runner's: `12/13`, with `NC-H2` defeated. By the protocol's own text `SA-H4` fails and `NC-H2` holds, and eight of the thirteen outcomes were fixed before the freeze. That reading is also `12/13`; counting both as defeats gives `11/13`. Quote the three counts together. The text below is unchanged.
 
 - **Provenance**: `author-built-synthetic`
 - **Epistemic boundaries**: `NEVER_CERTIFIED_BY_FINITE_LOGS` (`验 ⊭`), `NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS` (`独 ⊭`)

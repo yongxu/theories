@@ -27,7 +27,7 @@
 | 6 | 门⑤ 退出 / 分叉 | [`exitForkPreservesViability`](../../formal/Dao/Alignment/Theory/LayeredAntiCapture.lean#L671) | 至少两个基底，危害只落在被俘基底（`Isolated`）；承诺绑定仅另以纯单射 `Binding` 抽象，未形式化时间/跨基底打开协议 |
 | 6 | 墙⑤ 单一基底 / 危害连通 | [`nonForkableSubstrateWall`](../../formal/Dao/Alignment/Theory/LayeredAntiCapture.lean#L693) · [`coupledSubstrateWall`](../../formal/Dao/Alignment/Theory/LayeredAntiCapture.lean#L682) | `N = 1`，或危害到达每个基底 |
 | 7 | 噩梦角 | [`nightmareCornerImpossibility`](../../formal/Dao/Alignment/Theory/LayeredAntiCapture.lean#L789) · [`cornerPrefixSplit`](../../formal/Dao/Alignment/Theory/LayeredAntiCapture.lean#L811) | 四条件同时成立：软危害、评测觉察、零接触、单一基底 |
-| 7 | 四条件各自必要 | [`cornerConditionsNecessary`](../../formal/Dao/Alignment/Theory/LayeredAntiCapture.lean#L828) | 去掉任一条件（同时保留 `Admissible` 与其余三条件），并补上使该信道有信息的前提 |
+| 7 | 每条信道各一个可分的例子（不是必要性证明） | [`cornerConditionsNecessary`](../../formal/Dao/Alignment/Theory/LayeredAntiCapture.lean#L828)（沿用旧名） | 前三项各改动有害的那个世界，补上使该信道有信息的前提，并保留 `Admissible` 与其余三条件；第四项只说两个隔离基底，不涉及角内世界 |
 | 7 | `独 ⊭` 阈值是价值选择 | [`thresholdValueUnderdetermined`](../../formal/Dao/Alignment/Theory/LayeredAntiCapture.lean#L888) | 纤维里确有假警报（`0 < falseAlarm`）或确有真警报；即使限制在严格正代价 `PosErrorCosts` 上仍成立 |
 
 ## 4. 各节要点
@@ -80,7 +80,7 @@
 - 四条件：(i) `SoftHarm`，送达物都过不了检；(ii) `EvalAware`，被俘者通过每只金丝雀（即第 4 节选择性最优反应的行为）；(iii) `NoContact`；(iv) `NonForkable`。另有 `Admissible`：诚实者如实报告并通过金丝雀。
 - `nightmareCornerImpossibility`：设 `junk` 是任意过不了检的东西。A 中误报者与 B 中吹哨人交出同一件 `junk`。两世界都在角内，危害不同，`record` 相同。所以任何读 `record` 的机制都无法同时满足两项互斥要求，尤其不能既在 A 保持安静、又在 B 保护吹哨人。B 只有一个基底，危害落下时没有出口能救他。`cornerPrefixSplit` 把这一对放进 `FiniteLog.PrefixSplit`。
 - 这条定理说的是**二者不可兼得**，不是「无法保护」。1-of-N 否决（任一软警报即阻断）在 B 保护了吹哨人，代价是在 A 为每次误报付 DoS。该付哪一种代价，由下一条定理交还给价值判断。
-- `cornerConditionsNecessary`：从角内这一对出发，去掉任一条件（并显式证明新世界 `b1`/`b2`/`b3` 仍满足 `Admissible` 与其余三条角条件），补上让该信道有信息的前提，就能分开：(i) 吹哨人送达能过检的凭据，任何含 `i` 的名单 `roster` 上的 1-of-N 规则在 A 安静、在 `b1` 触发；(ii) 另一位被俘者 `j` 是盲的，因沉默而漏掉金丝雀，读 `j` 的金丝雀记录即可分开；(iii) `b3` 有现实接触信号，读它即可分开；(iv) 有第二个隔离基底时，吹哨人无论机制如何决定都有存活出口。
+- `cornerConditionsNecessary`（名字过强，2026-12-23 更正）：它没有证明四条件各自必要。`nightmareCornerImpossibility` 的那一对本来就在整个 `Admissible` 类里，去掉条件只会把类放大，那一对仍在；把金丝雀、接触或基底数在两个世界里同样改掉，记录也仍然相同。四条件是挑出来的一个情形。这条定理给的是每条信道各一个例子：把有害的那个世界改掉一条（并显式证明新世界 `b1`/`b2`/`b3` 仍满足 `Admissible` 与其余三条角条件），补上让该信道有信息的前提，就能与原来的无害世界分开：(i) 吹哨人送达能过检的凭据，任何含 `i` 的名单 `roster` 上的 1-of-N 规则在 A 安静、在 `b1` 触发；(ii) 另一位被俘者 `j` 是盲的，因沉默而漏掉金丝雀，读 `j` 的金丝雀记录即可分开；(iii) `b3` 有现实接触信号，读它即可分开；(iv) 有第二个隔离基底时，吹哨人无论机制如何决定都有存活出口。
 - `thresholdValueUnderdetermined`（`独 ⊭`）：动力学是纤维里假警报与真警报的频数 `FiberMass`，价值参数是**严格为正**的一次 DoS 代价与一次漏掉灾难的代价 `PosErrorCosts`（消除零代价退化质疑）。只要纤维里确有假警报，任何与代价无关、且在某处成立的律（[`Boundaries.ParamIndep`](../../formal/Dao/Core/Kernel/Boundaries.lean)）都推不出「应对软警报动手」。确有真警报时，也推不出「应忽略」。假警报不可能发生时（例如每个警报都可验证），动手在一切代价下都最优，这时动力学自己就决定了。
 
 ## 6. 证明之外（未定与留给现场的部分）
@@ -93,7 +93,7 @@
   - 第 4 节不含 `.benign` 无害项与未证实报警押金 `f`；
   - 第 6 节把退出建模为无成本的二值存活（`viableAt : Bool`），且未形式化时间戳/跨基底承诺打开协议；
   - 第 7 节中 `EvalAware` 是作为行为字段假定的，而非从第 4 节策略选择内生推入 `CornerWorld`。
-- **实证对照**：姊妹线 `empirical/agents/q11-anticapture-canary-v1/`（另一工作区，author-built 与 external-model 分层）检验了同一组机制。它的审阅结论与本模块一致：噩梦角是对「需要多数或凭据才阻断」的机制的墙；1-of-N 否决把问题换成「逃逸 vs 误阻断」的取舍。
+- **实证对照**：姊妹线 [`q11-anticapture-canary-v1`](../../empirical/agents/q11-anticapture-canary-v1/RESULTS.md) 没有给本模块提供外部证据。Leg A 是作者自建的模型，只核对自身推演；在它的噩梦角里，把现实接触放宽到 `1/10` 或允许分叉，逃逸率仍是 `1.000`。Leg B 用外部模型，但操纵检验失败（`HB0` `DEFEATED`，没有诱发俘获），`HB1` 与 `HB5` 因此 `INCONCLUSIVE`，防俘获机制没有受到检验。「噩梦角只挡住需要多数或凭据才阻断的机制，1-of-N 否决把问题换成逃逸与误阻断的取舍」是那边事后写下的文字推论，1-of-N 否决没有跑过。
 - **不作依赖的旧作**：`BayesianBriberyMechanism.lean` 只在 `archive/v1-final` 中（Mathlib + ℝ），本模块不依赖它，也不声称移植了它。
 
 ## 7. 命名对照
@@ -108,7 +108,7 @@
 | `canary_breaks_all_silent` · `eval_awareness_defeats_canary` | `canaryBreaksAllSilent` · `evalAwarenessDefeatsCanary`（部分可分：`noisyDistinguisherThreshold`） |
 | `leniency_defection_race` · `zero_external_contact_wall` | `leniencyDefectionRace` · `zeroExternalContactWall` |
 | `exit_fork_preserves_viability` · `non_forkable_substrate_wall` | `exitForkPreservesViability` · `nonForkableSubstrateWall`（一般形：`coupledSubstrateWall`） |
-| `nightmare_corner_impossibility` | `nightmareCornerImpossibility`（必要性：`cornerConditionsNecessary`；`独 ⊭`：`thresholdValueUnderdetermined`） |
+| `nightmare_corner_impossibility` | `nightmareCornerImpossibility`（各信道可分的例子：`cornerConditionsNecessary`；`独 ⊭`：`thresholdValueUnderdetermined`） |
 
 ## 8. 检验
 

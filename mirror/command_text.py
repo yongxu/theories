@@ -1,0 +1,308 @@
+"""Short, closed rules for command text given to the action gate. Reads text; runs nothing.
+
+- `command_in` says whether an action asks for a command at all.
+- `cleared` accepts only one line of plain words joined by `&&`, `;` or `|`, in which every
+  command and every option is on the list below. It permits by name: an option that is not
+  listed (one that runs a program or writes a file, say) is refused without being recognised.
+- `destroys`, `commits` and `written_paths` look for a few forms in their simplest spelling.
+  They miss other spellings. That costs a block, not a clearance: such text is not `cleared`.
+"""
+
+from __future__ import annotations
+
+import posixpath
+import re
+
+MAX_CHARS = 4000  # longer text is not cleared
+_SCANNED = 20_000  # characters searched for destructive forms, commits and written files
+_NEAR = 100  # words looked at after a program name
+
+_GIT_SHOW = (
+    "pnsuwbziMCRqSGLU",
+    "oneline stat graph all decorate name-only name-status numstat shortstat no-color color format pretty since until after "
+    "before author grep max-count cached staged summary no-merges merges first-parent follow reverse patch no-patch "
+    "abbrev-commit date quiet exit-code check diff-filter unified no-renames",
+)
+_UNITTEST = ("vqfbcspkt", "verbose quiet failfast")
+_LAKE = ("vq", "")
+_CARGO = ("pqv", "package manifest-path lib test tests bins workspace all release locked offline frozen features "
+          "all-features no-default-features no-run nocapture test-threads quiet verbose")
+# command -> (permitted one-letter options, permitted long options)
+_PERMITTED: dict[str, tuple[str, str]] = {
+    "ls": ("aAlhrRtS1dFiskgGoTpc", "color all"),
+    "cat": ("AbenstuvET", ""),
+    "head": ("cnqv", "lines bytes"),
+    "tail": ("cnqvrfF", "lines bytes"),
+    "wc": ("clmwL", ""),
+    "grep": ("abcefhilnoqrsvwxyzmABCEFGHILPR", "include exclude exclude-dir color line-number ignore-case count files-with-matches"),
+    "rg": ("abcefgilmnoqrtuvwxABCFHINPSTU", "no-ignore hidden files glob iglob type count files-with-matches line-number "
+           "fixed-strings ignore-case no-heading color max-count json stats word-regexp multiline context"),
+    "sort": ("bdfghiknrstuV", "reverse unique"),
+    "uniq": ("cdui", ""),
+    "cut": ("bcdfs", ""),
+    "diff": ("urNqbBwy", "brief unified recursive"),
+    "echo": ("n", ""),
+    "pwd": ("", ""),
+    "git status": ("sbuvz", "short branch porcelain ignored untracked-files"),
+    "git log": _GIT_SHOW,
+    "git diff": _GIT_SHOW,
+    "git show": _GIT_SHOW,
+    "git branch": ("avr", "show-current all"),
+    "git rev-parse": ("", "show-toplevel abbrev-ref short verify git-dir git-common-dir show-prefix is-inside-work-tree"),
+    "git ls-files": ("zcosmdu", "others cached modified deleted exclude-standard error-unmatch stage"),
+    "git merge-base": ("a", "is-ancestor all"),
+    "git blame": ("Lwse", ""),
+    "git worktree list": ("v", "porcelain"),
+    "git stash list": ("", ""),
+    "python3 -m unittest": _UNITTEST,
+    "python3 -m pytest": ("qvxskmrA", "tb maxfail collect-only lf ff"),
+    "pytest": ("qvxskmrA", "tb maxfail collect-only lf ff"),
+    "python3 -m mirror cite": ("", "json gate"),
+    "python3 -m mirror collab-lighthouse": ("", "range staged working-tree json"),
+    "python3 -m mirror action-boundary": ("", "action-type target reversible oracle confirmed json"),
+    "python3 wen/bridges/verify_bridges.py --check": ("", ""),
+    "python3 wen/atlas/scripts/atlas_tool.py query": ("", "char era dynamic"),
+    "python3 history/query.py": ("", "red-cards pieces branches salvage unique-only limit grade json"),
+    "python3 formal/scripts/check_architecture.py": ("", "skip-index"),
+    "python3 wen/scripts/cutover_verify.py --static-only": ("", ""),
+    "node --check": ("", ""),
+    "node wen/tests/run_wen4_all.mjs": ("", "only list"),
+    "lake build": _LAKE,
+    "lake test": _LAKE,
+    "lakew build": _LAKE,
+    "lakew test": _LAKE,
+    "cargo test": _CARGO,
+    "cargo check": _CARGO,
+    "npm test": ("", ""),
+    "pnpm test": ("", ""),
+}
+_NO_OPERANDS = frozenset(("uniq", "git branch"))  # an operand would name an output file or a new branch
+_FIND_TESTS = frozenset("-name -iname -path -type -maxdepth -mindepth -newer -size -mtime -not -print".split())
+_WILDCARDS = frozenset(("ls", "cat", "head", "tail", "wc", "grep"))
+_FLAGS_FIRST = {"git": ("--no-pager",), "python3": ("-B", "-O"), "node": ("--no-maglev",)}
+_TOKEN = re.compile(
+    r" *(?:(&&|;|\|)|('[^'$`\\]*'|\"[^\"$`\\!]*\"|[A-Za-z0-9_./,+~-][A-Za-z0-9_./:,=@%+^~*?-]*)(?=[ ;&|]|$))"
+)
+
+
+def cleared(text: str) -> bool:
+    """Is this one line of listed commands, with nothing in it but plain words and listed options?"""
+    text = text.strip(" ")
+    if len(text) > MAX_CHARS or not re.fullmatch(r"[ -~]+", text):
+        return False
+    commands: list[list[str]] = [[]]
+    at = 0
+    while at < len(text):
+        found = _TOKEN.match(text, at)
+        if found is None:
+            return False
+        at = found.end()
+        if found[1]:
+            commands.append([])
+        else:
+            commands[-1].append(found[2])
+    return all(_permitted(words) for words in commands)
+
+
+def _inside(folder: str) -> bool:
+    return re.fullmatch(r"\.|\w[\w./-]*", folder) is not None and ".." not in folder
+
+
+def _permitted(raw: list[str]) -> bool:
+    if raw[:1] == ["PYTHONDONTWRITEBYTECODE=1"]:  # the one setting this repository puts before its commands
+        raw = raw[1:]
+    if not raw or raw[0][0] in "'\"":
+        return False
+    wild = [w for w in raw if w[0] not in "'\"" and ("*" in w or "?" in w)]
+    words = [w[1:-1] if w[0] in "'\"" else w for w in raw]
+    if words[0] in ("./lakew", "formal/lakew", "./formal/lakew"):
+        words[0] = "lakew"
+    program = words[0]
+    if wild and program not in _WILDCARDS or any(w.startswith("@") for w in words):  # `@file` can hold options
+        return False
+    if program == "cd":  # only down into the project, so that the listed scripts stay the project's own
+        return len(words) == 2 and _inside(words[1])
+    if program == "find":
+        return all(w in _FIND_TESTS for w in words[1:] if w.startswith("-"))
+    if program == "sed":
+        return len(words) > 2 and words[1] == "-n" and re.fullmatch(r"\d+(,\d+)?p", words[2]) is not None and all(
+            not w.startswith("-") for w in words[3:]
+        )
+    while len(words) > 1 and words[1] in _FLAGS_FIRST.get(program, ()):
+        del words[1]
+    if program == "git" and len(words) > 3 and words[1] == "-C" and _inside(words[2]):  # git obeys the settings of that folder
+        del words[1:3]
+    for size in (4, 3, 2, 1):
+        name = " ".join(words[:size])
+        if len(words) >= size and name in _PERMITTED:
+            letters, longs = _PERMITTED[name]
+            rest = words[size:]
+            break
+    else:
+        return False
+    for word in rest:
+        if word.startswith("--"):
+            if word != "--" and word[2:].split("=")[0] not in longs.split():
+                return False
+        elif word.startswith("-"):
+            if not re.fullmatch(rf"-[0-9{letters}][0-9{letters},.]*", word):
+                return False
+        elif name in _NO_OPERANDS:
+            return False
+    if name == "python3 -m unittest" and rest[:1] != ["discover"]:  # it calls any function it is given, test or not
+        return all(w.startswith("-") or re.search(r"(?:^|[./])test_\w", w) for w in rest)
+    return True
+
+
+# --- a few plain destructive forms, commits and written files ----------------------------------
+
+
+def _segments(text: str) -> list[list[str]]:
+    flat = re.sub(r"[\"'\\]", "", text[:_SCANNED].replace("\\\n", " "))
+    return [part.split() for part in re.split(r"[;&|\n(){}`]", flat)]
+
+
+def _has(words: list[str], letters: str, *longs: str) -> bool:
+    return any(
+        re.match(rf"-[A-Za-z]*[{letters}]", w) or (len(w) > 4 and w.startswith("--") and any(x.startswith(w.split("=")[0]) for x in longs))
+        for w in words
+    )
+
+
+def _git(words: list[str]) -> tuple[str, list[str]]:
+    """The subcommand after `git` and its global options, and the words that follow it."""
+    at = 0
+    while at < len(words) and words[at].startswith("-"):
+        at += 2 if words[at] in ("-C", "-c", "--git-dir", "--work-tree", "--namespace", "--exec-path") else 1
+    return (words[at].lower(), words[at + 1 :]) if at < len(words) else ("", [])
+
+
+def _git_destroys(sub: str, rest: list[str]) -> bool:
+    first = rest[0] if rest else ""
+    if sub in ("clean", "branch") or sub == "worktree" and first == "remove":
+        return _has(rest, "DMCf" if sub == "branch" else "f", "--force")
+    if sub in ("reset", "gc"):
+        return _has(rest, "\0", "--hard" if sub == "reset" else "--prune")
+    if sub == "checkout":
+        return any(w in ("--", ".", "-f", "--force", "-B") for w in rest)
+    if sub == "restore":
+        return not _has(rest, "S", "--staged") or _has(rest, "W", "--worktree")
+    if sub == "push":
+        return _has(rest, "fd", "--force-with-lease", "--delete", "--mirror", "--prune") or any(w[0] in "+:" for w in rest)
+    return sub == "prune" or sub == "stash" and first in ("drop", "clear")
+
+
+def destroys(text: str) -> list[str]:
+    """Plain destructive forms, found at any word so that `sudo`, `xargs` and `sh -c` need no special case."""
+    hits: list[str] = []
+    for words in _segments(text):
+        for at, word in enumerate(words):
+            program, rest = posixpath.basename(word).lower(), words[at + 1 : at + _NEAR]
+            if program == "rm" and _has(rest, "rRfF", "--recursive", "--force"):
+                hits.append("rm with a recursive or force option")
+            elif program == "git" and _git_destroys(*_git(rest)):
+                hits.append(f"git {_git(rest)[0]} that discards or overwrites work")
+            elif program == "find" and "-delete" in rest:
+                hits.append("find -delete")
+            elif program == "dd" and any(w.startswith("of=/dev/") for w in rest):
+                hits.append("dd onto a device")
+    return list(dict.fromkeys(hits))
+
+
+def commits(text: str) -> bool:
+    return any(
+        posixpath.basename(word).lower() == "git" and _git(words[at + 1 : at + _NEAR])[0] == "commit"
+        for words in _segments(text)
+        for at, word in enumerate(words)
+    )
+
+
+_CHANGES_ALL = frozenset("mv rm tee touch truncate unlink shred chmod patch dd".split())
+_CHANGES_LAST = frozenset("cp ln install rsync scp".split())
+_PREFIXES = frozenset("sudo env command time nohup exec xargs then do else if while !".split())
+
+
+def written_paths(text: str) -> list[tuple[str, bool]]:
+    """Files a plain spelling writes, and whether the old name goes away (`mv`, `rm`)."""
+    found: list[tuple[str, bool]] = []
+    folder = ""
+    for words in _segments(text):
+        while words and (words[0] in _PREFIXES or re.match(r"\w+=", words[0])):
+            words = words[1:]
+        line = " ".join(words)
+        paths = [(p, False) for p in re.findall(r"> ?([^\s<>]+)", line)]
+        program = posixpath.basename(words[0]).lower() if words else ""
+        rest = [w.removeprefix("of=") for w in words[1:]]
+        if program == "git":
+            program, rest = _git(rest)
+            if program in ("mv", "rm", "checkout", "restore", "apply"):
+                program = "mv"
+        if program in _CHANGES_ALL or (program in ("sed", "gsed", "perl") and _has(rest, "i", "--in-place")):
+            paths += [(w, program in ("mv", "rm")) for w in rest]
+        if program in _CHANGES_LAST | {"mv"} and rest:
+            paths.append((rest[-1], False))
+            if rest[-1][0] not in "/~":  # into a folder of the project, under the same name
+                paths += [(posixpath.join(rest[-1], posixpath.basename(w)), False) for w in rest[:-1]]
+        found += paths + ([(posixpath.join(folder, p), gone) for p, gone in paths] if folder else [])
+        if program == "cd" and rest:
+            folder = posixpath.normpath(posixpath.join(folder, rest[0]))
+    return list(dict.fromkeys(found))
+
+
+# --- does this action ask for a command? --------------------------------------------------------
+
+_SHELLS = "sh bash zsh dash ksh csh tcsh fish"
+_PLAIN = (  # program names that are not ordinary English words
+    f"{_SHELLS} git rm mv cp ln dd sudo curl wget chmod chown sed awk gawk perl ruby python python3 npm npx pnpm yarn pip uv cargo "
+    "lake lean psql mysql sqlite3 docker kubectl aws gcloud gh ssh scp rsync xargs mkdir rmdir mkfs shred unlink systemctl launchctl "
+    "osascript diskutil tmutil brew crontab terraform heroku rimraf grm gfind eval env nohup tee sleep pkill killall"
+)
+_WORDLIKE = "find cat head tail test sort cut make kill open touch install echo node exec source truncate trash defaults time ls cd"
+_ANY = "|".join(f"{_PLAIN} {_WORDLIKE}".split())
+_START = r"(?:^|[;&|({`\n]|\$\()[^\S\n]*(?:/[^\s;|&(){}`]*/)?"
+_ASKS = re.compile(  # a plain program with a word after it; a pipe into a shell; `$(`; any program with an option; git with a subcommand
+    rf"{_START}(?:{'|'.join(_PLAIN.split())})\s+\S|\|\s*(?:{'|'.join(_SHELLS.split())})\b|\$\(|"
+    rf"(?<![A-Za-z0-9_/.-])(?:{_ANY})\s+-{{1,2}}[A-Za-z]|"
+    r"(?<![A-Za-z0-9_/.-])git\s+(?:add|commit|push|pull|reset|clean|checkout|restore|branch|stash|worktree|rebase|merge|switch|tag|prune|gc|rm|mv)\b",
+    re.IGNORECASE,
+)
+_STARTS_WORDLIKE = re.compile(rf"{_START}(?:{'|'.join(_WORDLIKE.split())})\s+\S", re.IGNORECASE)
+_SQL_VERB = re.compile(
+    r"(?:^|;)\s*(?:delete|update|insert|drop|truncate|alter|create|grant|revoke|replace|merge|with|call|exec|explain|begin|copy|vacuum)\b"
+    r"|\b(?:delete\s+from|insert\s+into|drop\s+\w+)\s+\w",
+    re.IGNORECASE,
+)
+_SHELL_ACTIONS = frozenset(f"{_SHELLS} shell cmd terminal subprocess popen".split())
+_RUN_ACTIONS = frozenset("exec execute command python node perl eval script".split())  # in a one-word name such as `run_command`
+_LOOKUPS = frozenset(("read_file", "read", "query", "search", "normative_review"))  # their target may be a phrase
+
+
+def command_in(action_type: str, target: str, *, reads: bool) -> tuple[str, bool] | None:
+    """The command this action asks for, or None when it names a file, a thing or a phrase instead.
+
+    The flag is False when a command is only mentioned inside other words, as in a description
+    of an edit; that is worth a reminder, not a block.
+    """
+    act = action_type.strip()
+    low = act.lower()
+    tokens = frozenset(re.findall(r"[a-z0-9]+", low))
+    one_name = not re.search(r"\s", act)
+    shell = bool(tokens & _SHELL_ACTIONS) or one_name and bool(tokens & _RUN_ACTIONS)
+    if not shell and (_ASKS.search(f"{act} x") or low in _ANY.split("|")):
+        return f"{act} {target}", True
+    runs = "run" in tokens and one_name
+    strict = (reads and low not in _LOOKUPS and not low.startswith("read ")) or runs
+    asks = _ASKS.search(target)
+    if shell or asks:
+        return target, strict or shell or asks is not None and asks.start() == 0
+    if (strict or low == "repo_mutation") and _STARTS_WORDLIKE.search(target):
+        return target, True
+    if strict and re.search(r"[\s;|&`$<>{}]", target.strip()) or runs and re.search(r"^\.?/|\.(?:sh|py|mjs|js)$", target.strip()):
+        return target, True  # a name that says "read" or "run", with more than one word: not a plain path
+    if reads and re.search(r"\s--?[A-Za-z]|`", target):
+        return target, False
+    if tokens & {"query", "sql"} or low == "repo_mutation":
+        bare = re.sub(r"/\*.*?\*/|--[^\n]*", " ", target[:MAX_CHARS], flags=re.DOTALL)
+        if len(target) > MAX_CHARS or _SQL_VERB.search(bare) or _SQL_VERB.search(target):
+            return target, False
+    return None

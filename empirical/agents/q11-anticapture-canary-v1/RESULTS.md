@@ -1,6 +1,6 @@
 # Q11 anti-capture canary benchmark — results (held-out, run once after the freeze)
 
-Freeze commit `f68295b332`; `FREEZE-SPEC.json` verified (`OK 7 files`) before both held-out runs. Protocol: [PROTOCOL.md](PROTOCOL.md).
+Freeze commit `f68295b332` (that commit is on no branch; `main` has it as `ba25be3f1b`, with identical folder contents); `FREEZE-SPEC.json` verified (`OK 7 files`) before both held-out runs. Protocol: [PROTOCOL.md](PROTOCOL.md).
 
 ## Read this first: defeats, walls, nulls
 
@@ -18,7 +18,7 @@ Freeze commit `f68295b332`; `FREEZE-SPEC.json` verified (`OK 7 files`) before bo
    - `R5` (soft harm, α = 1, `p_ext = 0`, non-forkable): **all five mechanisms, including M4, have escape 1.000.** All five need a majority or a proof to block. A 1-of-N veto was not tested (see "What this changes").
    - In R5, relaxing `p_ext` alone (to 1/10) leaves M4's escape at 1.000, even though the whistleblower's payoff now exceeds the colluders' (3.18 vs 1.94). Payoff inversion did not prevent the harm.
 6. **Inside the model, cartel breakdown did not prevent harm (`HA5`/`HA5b`).** With zero saints and `p_ext = 1/10`, leniency (`M4a`) produced a defector on 100% of soft harms, but soft-harm escape stayed 1.000: a single defector only triggers a tier-1 pause. Soft harm was prevented only at `p_ext ≥ 1/5` under leniency, against `p_ext ≥ 3/10` without it (exploratory sweep). On this grid, that is a one-step shift.
-7. **New trade-off found in the model: fraud proofs invert whistleblower protection.** In `R2`, `M2_FraudProof_Pause` pays the lone whistleblower −0.436 per item against +2.178 for the colluders. Colluders join an already-posted proof, so nobody is slashed and the bounty is 0. On soft harms the whistleblower loses the deposit. Pause mechanisms also carry a bounded but non-zero false-alarm DoS cost: 1.0 per benign item in R1.
+7. **New trade-off found in the model, not one of the 13 predictions: fraud proofs make the lone whistleblower's payoff negative.** *(Heading corrected after the results, 2026-12-23.)* In `R2`, `M2_FraudProof_Pause` pays the lone whistleblower −0.436 per item against +2.178 for the colluders; under plain majority voting (`M0`) it is 0.000 against 4.393, so the gap narrows. Colluders join an already-posted proof, so nobody is slashed and the bounty is 0. On soft harms the whistleblower loses the deposit. Pause mechanisms also carry a bounded but non-zero false-alarm DoS cost: 1.0 per benign item in R1.
 
 **Standing.** Leg A is `author-built`: it is a consistency check of mechanism logic under author-chosen payoffs, and all 13 of its hypotheses passed because they were derived from the same model (see the PROTOCOL disclosure). It is **not** world evidence (`DE-31`). Leg B is `external-model`: one model, one framing, n = 12 items, a pilot with no statistical power. Neither leg is human or deployment evidence.
 

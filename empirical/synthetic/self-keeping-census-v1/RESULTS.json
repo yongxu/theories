@@ -1,0 +1,2448 @@
+{
+ "seed": 20261223,
+ "seconds": 2.6,
+ "python": "3.11.2",
+ "arms": {
+  "eating_opposed": {
+   "worlds": 903,
+   "starts": {
+    "empty": 86917,
+    "bounded": 75622,
+    "wide": 67726
+   },
+   "worlds_with_bounded": 569,
+   "one_piece_patterns": 2551,
+   "one_piece_widened_ever_returns": 232,
+   "one_piece_worn_ever_returns": 126,
+   "worlds_with_own_outline": 14,
+   "own_patterns": 14,
+   "own_start_from_one_part_worlds": 6,
+   "own_that_stay_in_place": 0,
+   "own_that_last_unfed": 0,
+   "own_that_heal_any_one_loss": 8,
+   "own_that_shed_any_one_extra": 2,
+   "worlds_healing_any_one_loss": 48,
+   "worlds_soup_mostly_several_own": 6,
+   "soup_total": {
+    "mixed": 116,
+    "several_own": 120,
+    "filled": 4,
+    "empty": 40
+   },
+   "shaken_mean": 0.9893
+  },
+  "eating_not_opposed": {
+   "worlds": 281,
+   "starts": {
+    "empty": 26797,
+    "bounded": 19758,
+    "wide": 25100
+   },
+   "worlds_with_bounded": 121,
+   "one_piece_patterns": 547,
+   "one_piece_widened_ever_returns": 0,
+   "one_piece_worn_ever_returns": 0,
+   "worlds_with_own_outline": 0,
+   "own_patterns": 0,
+   "own_start_from_one_part_worlds": 0,
+   "own_that_stay_in_place": 0,
+   "own_that_last_unfed": 0,
+   "own_that_heal_any_one_loss": 0,
+   "own_that_shed_any_one_extra": 0,
+   "worlds_healing_any_one_loss": 0,
+   "worlds_soup_mostly_several_own": 0,
+   "soup_total": {},
+   "shaken_mean": null
+  },
+  "helping": {
+   "worlds": 1184,
+   "starts": {
+    "empty": 155187,
+    "bounded": 72825,
+    "wide": 73908
+   },
+   "worlds_with_bounded": 521,
+   "one_piece_patterns": 2955,
+   "one_piece_widened_ever_returns": 0,
+   "one_piece_worn_ever_returns": 0,
+   "worlds_with_own_outline": 0,
+   "own_patterns": 0,
+   "own_start_from_one_part_worlds": 0,
+   "own_that_stay_in_place": 0,
+   "own_that_last_unfed": 0,
+   "own_that_heal_any_one_loss": 0,
+   "own_that_shed_any_one_extra": 0,
+   "worlds_healing_any_one_loss": 6,
+   "worlds_soup_mostly_several_own": 0,
+   "soup_total": {},
+   "shaken_mean": null
+  },
+  "refill_2_opposed": {
+   "worlds": 903,
+   "starts": {
+    "empty": 92659,
+    "bounded": 76990,
+    "wide": 60616
+   },
+   "worlds_with_bounded": 602,
+   "one_piece_patterns": 2711,
+   "one_piece_widened_ever_returns": 278,
+   "one_piece_worn_ever_returns": 124,
+   "worlds_with_own_outline": 15,
+   "own_patterns": 16,
+   "own_start_from_one_part_worlds": 6,
+   "own_that_stay_in_place": 0,
+   "own_that_last_unfed": 0,
+   "own_that_heal_any_one_loss": 12,
+   "own_that_shed_any_one_extra": 2,
+   "worlds_healing_any_one_loss": 91,
+   "worlds_soup_mostly_several_own": 6,
+   "soup_total": {
+    "mixed": 40,
+    "several_own": 115,
+    "filled": 5,
+    "empty": 140
+   },
+   "shaken_mean": 0.98
+  },
+  "refill_3_opposed": {
+   "worlds": 903,
+   "starts": {
+    "empty": 94507,
+    "bounded": 76348,
+    "wide": 59410
+   },
+   "worlds_with_bounded": 602,
+   "one_piece_patterns": 2783,
+   "one_piece_widened_ever_returns": 290,
+   "one_piece_worn_ever_returns": 112,
+   "worlds_with_own_outline": 15,
+   "own_patterns": 16,
+   "own_start_from_one_part_worlds": 6,
+   "own_that_stay_in_place": 0,
+   "own_that_last_unfed": 0,
+   "own_that_heal_any_one_loss": 12,
+   "own_that_shed_any_one_extra": 2,
+   "worlds_healing_any_one_loss": 91,
+   "worlds_soup_mostly_several_own": 4,
+   "soup_total": {
+    "mixed": 40,
+    "several_own": 85,
+    "filled": 30,
+    "one_own": 5,
+    "empty": 140
+   },
+   "shaken_mean": 0.9867
+  }
+ },
+ "worlds_with_own_outline": [
+  {
+   "index": 388,
+   "needs": [
+    9,
+    14
+   ],
+   "reach": [
+    1
+   ],
+   "refill": 1,
+   "soup": {
+    "mixed": 20
+   },
+   "shaken": [
+    1.0
+   ],
+   "patterns": [
+    {
+     "phases": [
+      [
+       28,
+       7
+      ]
+     ],
+     "moved": 1,
+     "one_piece": true,
+     "smallest_start": 2,
+     "unfed": false,
+     "probes": {
+      "widened": {
+       "same": 1
+      },
+      "worn": {
+       "same": 1
+      },
+      "one_lost": {
+       "same": 2,
+       "other": 1
+      },
+      "one_added": {
+       "same": 4
+      }
+     },
+     "outline": true,
+     "heals": false,
+     "sheds": true
+    }
+   ]
+  },
+  {
+   "index": 562,
+   "needs": [
+    9,
+    10
+   ],
+   "reach": [
+    0
+   ],
+   "refill": 1,
+   "soup": {
+    "several_own": 20
+   },
+   "shaken": [
+    1.0
+   ],
+   "patterns": [
+    {
+     "phases": [
+      [
+       6,
+       3
+      ]
+     ],
+     "moved": 1,
+     "one_piece": true,
+     "smallest_start": 1,
+     "unfed": false,
+     "probes": {
+      "widened": {
+       "same": 1
+      },
+      "worn": {
+       "same": 1
+      },
+      "one_lost": {
+       "same": 2
+      },
+      "one_added": {
+       "other": 1,
+       "same": 2
+      }
+     },
+     "outline": true,
+     "heals": true,
+     "sheds": false
+    }
+   ]
+  },
+  {
+   "index": 564,
+   "needs": [
+    9,
+    10
+   ],
+   "reach": [
+    1
+   ],
+   "refill": 1,
+   "soup": {
+    "several_own": 20
+   },
+   "shaken": [
+    1.0
+   ],
+   "patterns": [
+    {
+     "phases": [
+      [
+       28,
+       7
+      ]
+     ],
+     "moved": 1,
+     "one_piece": true,
+     "smallest_start": 1,
+     "unfed": false,
+     "probes": {
+      "widened": {
+       "same": 1
+      },
+      "worn": {
+       "same": 1
+      },
+      "one_lost": {
+       "same": 3
+      },
+      "one_added": {
+       "other": 1,
+       "same": 3
+      }
+     },
+     "outline": true,
+     "heals": true,
+     "sheds": false
+    }
+   ]
+  },
+  {
+   "index": 566,
+   "needs": [
+    9,
+    10
+   ],
+   "reach": [
+    0,
+    1
+   ],
+   "refill": 1,
+   "soup": {
+    "several_own": 20
+   },
+   "shaken": [
+    0.95
+   ],
+   "patterns": [
+    {
+     "phases": [
+      [
+       12,
+       7
+      ]
+     ],
+     "moved": 1,
+     "one_piece": true,
+     "smallest_start": 1,
+     "unfed": false,
+     "probes": {
+      "widened": {
+       "same": 1
+      },
+      "worn": {
+       "same": 1
+      },
+      "one_lost": {
+       "same": 2
+      },
+      "one_added": {
+       "other": 1,
+       "same": 3
+      }
+     },
+     "outline": true,
+     "heals": true,
+     "sheds": false
+    }
+   ]
+  },
+  {
+   "index": 721,
+   "needs": [
+    11,
+    12
+   ],
+   "reach": [
+    -1
+   ],
+   "refill": 1,
+   "soup": {
+    "mixed": 20
+   },
+   "shaken": [
+    1.0
+   ],
+   "patterns": [
+    {
+     "phases": [
+      [
+       7,
+       28
+      ]
+     ],
+     "moved": -1,
+     "one_piece": true,
+     "smallest_start": 2,
+     "unfed": false,
+     "probes": {
+      "widened": {
+       "same": 1
+      },
+      "worn": {
+       "same": 1
+      },
+      "one_lost": {
+       "same": 2,
+       "other": 1
+      },
+      "one_added": {
+       "same": 4
+      }
+     },
+     "outline": true,
+     "heals": false,
+     "sheds": true
+    }
+   ]
+  },
+  {
+   "index": 809,
+   "needs": [
+    9,
+    12
+   ],
+   "reach": [
+    -1
+   ],
+   "refill": 1,
+   "soup": {
+    "mixed": 20
+   },
+   "shaken": [
+    1.0
+   ],
+   "patterns": [
+    {
+     "phases": [
+      [
+       7,
+       28
+      ]
+     ],
+     "moved": -1,
+     "one_piece": true,
+     "smallest_start": 99,
+     "unfed": false,
+     "probes": {
+      "widened": {
+       "same": 1
+      },
+      "worn": {
+       "same": 1
+      },
+      "one_lost": {
+       "same": 2,
+       "wide": 1
+      },
+      "one_added": {
+       "same": 2,
+       "wide": 2
+      }
+     },
+     "outline": true,
+     "heals": false,
+     "sheds": false
+    }
+   ]
+  },
+  {
+   "index": 812,
+   "needs": [
+    9,
+    12
+   ],
+   "reach": [
+    1
+   ],
+   "refill": 1,
+   "soup": {
+    "mixed": 20
+   },
+   "shaken": [
+    0.95
+   ],
+   "patterns": [
+    {
+     "phases": [
+      [
+       28,
+       7
+      ]
+     ],
+     "moved": 1,
+     "one_piece": true,
+     "smallest_start": 99,
+     "unfed": false,
+     "probes": {
+      "widened": {
+       "same": 1
+      },
+      "worn": {
+       "same": 1
+      },
+      "one_lost": {
+       "same": 2,
+       "wide": 1
+      },
+      "one_added": {
+       "wide": 2,
+       "same": 2
+      }
+     },
+     "outline": true,
+     "heals": false,
+     "sheds": false
+    }
+   ]
+  },
+  {
+   "index": 921,
+   "needs": [
+    10,
+    12
+   ],
+   "reach": [
+    -1
+   ],
+   "refill": 1,
+   "soup": {
+    "several_own": 20
+   },
+   "shaken": [
+    1.0
+   ],
+   "patterns": [
+    {
+     "phases": [
+      [
+       7,
+       28
+      ]
+     ],
+     "moved": -1,
+     "one_piece": true,
+     "smallest_start": 1,
+     "unfed": false,
+     "probes": {
+      "widened": {
+       "same": 1
+      },
+      "worn": {
+       "same": 1
+      },
+      "one_lost": {
+       "same": 3
+      },
+      "one_added": {
+       "same": 3,
+       "other": 1
+      }
+     },
+     "outline": true,
+     "heals": true,
+     "sheds": false
+    }
+   ]
+  },
+  {
+   "index": 922,
+   "needs": [
+    10,
+    12
+   ],
+   "reach": [
+    0
+   ],
+   "refill": 1,
+   "soup": {
+    "several_own": 20
+   },
+   "shaken": [
+    0.95
+   ],
+   "patterns": [
+    {
+     "phases": [
+      [
+       3,
+       6
+      ]
+     ],
+     "moved": -1,
+     "one_piece": true,
+     "smallest_start": 1,
+     "unfed": false,
+     "probes": {
+      "widened": {
+       "same": 1
+      },
+      "worn": {
+       "same": 1
+      },
+      "one_lost": {
+       "same": 2
+      },
+      "one_added": {
+       "same": 2,
+       "other": 1
+      }
+     },
+     "outline": true,
+     "heals": true,
+     "sheds": false
+    }
+   ]
+  },
+  {
+   "index": 923,
+   "needs": [
+    10,
+    12
+   ],
+   "reach": [
+    -1,
+    0
+   ],
+   "refill": 1,
+   "soup": {
+    "several_own": 20
+   },
+   "shaken": [
+    1.0
+   ],
+   "patterns": [
+    {
+     "phases": [
+      [
+       3,
+       14
+      ]
+     ],
+     "moved": -1,
+     "one_piece": true,
+     "smallest_start": 1,
+     "unfed": false,
+     "probes": {
+      "widened": {
+       "same": 1
+      },
+      "worn": {
+       "same": 1
+      },
+      "one_lost": {
+       "same": 2
+      },
+      "one_added": {
+       "same": 3,
+       "other": 1
+      }
+     },
+     "outline": true,
+     "heals": true,
+     "sheds": false
+    }
+   ]
+  },
+  {
+   "index": 1033,
+   "needs": [
+    9,
+    10,
+    12
+   ],
+   "reach": [
+    -1
+   ],
+   "refill": 1,
+   "soup": {
+    "mixed": 18,
+    "filled": 2
+   },
+   "shaken": [
+    1.0
+   ],
+   "patterns": [
+    {
+     "phases": [
+      [
+       7,
+       28
+      ]
+     ],
+     "moved": -1,
+     "one_piece": true,
+     "smallest_start": 99,
+     "unfed": false,
+     "probes": {
+      "widened": {
+       "same": 1
+      },
+      "worn": {
+       "same": 1
+      },
+      "one_lost": {
+       "same": 2,
+       "wide": 1
+      },
+      "one_added": {
+       "same": 2,
+       "wide": 2
+      }
+     },
+     "outline": true,
+     "heals": false,
+     "sheds": false
+    }
+   ]
+  },
+  {
+   "index": 1035,
+   "needs": [
+    9,
+    10,
+    12
+   ],
+   "reach": [
+    -1,
+    0
+   ],
+   "refill": 1,
+   "soup": {
+    "empty": 20
+   },
+   "shaken": [
+    1.0
+   ],
+   "patterns": [
+    {
+     "phases": [
+      [
+       3,
+       14
+      ]
+     ],
+     "moved": -1,
+     "one_piece": true,
+     "smallest_start": 99,
+     "unfed": false,
+     "probes": {
+      "widened": {
+       "same": 1
+      },
+      "worn": {
+       "same": 1
+      },
+      "one_lost": {
+       "same": 2
+      },
+      "one_added": {
+       "same": 2,
+       "wide": 2
+      }
+     },
+     "outline": true,
+     "heals": true,
+     "sheds": false
+    }
+   ]
+  },
+  {
+   "index": 1036,
+   "needs": [
+    9,
+    10,
+    12
+   ],
+   "reach": [
+    1
+   ],
+   "refill": 1,
+   "soup": {
+    "filled": 2,
+    "mixed": 18
+   },
+   "shaken": [
+    1.0
+   ],
+   "patterns": [
+    {
+     "phases": [
+      [
+       28,
+       7
+      ]
+     ],
+     "moved": 1,
+     "one_piece": true,
+     "smallest_start": 99,
+     "unfed": false,
+     "probes": {
+      "widened": {
+       "same": 1
+      },
+      "worn": {
+       "same": 1
+      },
+      "one_lost": {
+       "same": 2,
+       "wide": 1
+      },
+      "one_added": {
+       "wide": 2,
+       "same": 2
+      }
+     },
+     "outline": true,
+     "heals": false,
+     "sheds": false
+    }
+   ]
+  },
+  {
+   "index": 1038,
+   "needs": [
+    9,
+    10,
+    12
+   ],
+   "reach": [
+    0,
+    1
+   ],
+   "refill": 1,
+   "soup": {
+    "empty": 20
+   },
+   "shaken": [
+    1.0
+   ],
+   "patterns": [
+    {
+     "phases": [
+      [
+       12,
+       7
+      ]
+     ],
+     "moved": 1,
+     "one_piece": true,
+     "smallest_start": 99,
+     "unfed": false,
+     "probes": {
+      "widened": {
+       "same": 1
+      },
+      "worn": {
+       "same": 1
+      },
+      "one_lost": {
+       "same": 2
+      },
+      "one_added": {
+       "wide": 2,
+       "same": 2
+      }
+     },
+     "outline": true,
+     "heals": true,
+     "sheds": false
+    }
+   ]
+  },
+  {
+   "index": 2756,
+   "needs": [
+    9,
+    14
+   ],
+   "reach": [
+    1
+   ],
+   "refill": 2,
+   "soup": {
+    "mixed": 20
+   },
+   "shaken": [
+    1.0
+   ],
+   "patterns": [
+    {
+     "phases": [
+      [
+       56,
+       14,
+       7
+      ]
+     ],
+     "moved": 1,
+     "one_piece": true,
+     "smallest_start": 2,
+     "unfed": false,
+     "probes": {
+      "widened": {
+       "same": 1
+      },
+      "worn": {
+       "same": 1
+      },
+      "one_lost": {
+       "same": 2,
+       "other": 1
+      },
+      "one_added": {
+       "same": 5
+      }
+     },
+     "outline": true,
+     "heals": false,
+     "sheds": true
+    }
+   ]
+  },
+  {
+   "index": 2930,
+   "needs": [
+    9,
+    10
+   ],
+   "reach": [
+    0
+   ],
+   "refill": 2,
+   "soup": {
+    "several_own": 20
+   },
+   "shaken": [
+    1.0
+   ],
+   "patterns": [
+    {
+     "phases": [
+      [
+       12,
+       6,
+       3
+      ]
+     ],
+     "moved": 1,
+     "one_piece": true,
+     "smallest_start": 1,
+     "unfed": false,
+     "probes": {
+      "widened": {
+       "same": 1
+      },
+      "worn": {
+       "same": 1
+      },
+      "one_lost": {
+       "same": 2
+      },
+      "one_added": {
+       "other": 1,
+       "same": 3
+      }
+     },
+     "outline": true,
+     "heals": true,
+     "sheds": false
+    }
+   ]
+  },
+  {
+   "index": 2932,
+   "needs": [
+    9,
+    10
+   ],
+   "reach": [
+    1
+   ],
+   "refill": 2,
+   "soup": {
+    "several_own": 17,
+    "filled": 3
+   },
+   "shaken": [
+    1.0
+   ],
+   "patterns": [
+    {
+     "phases": [
+      [
+       56,
+       14,
+       7
+      ]
+     ],
+     "moved": 1,
+     "one_piece": true,
+     "smallest_start": 1,
+     "unfed": false,
+     "probes": {
+      "widened": {
+       "same": 1
+      },
+      "worn": {
+       "same": 1
+      },
+      "one_lost": {
+       "same": 3
+      },
+      "one_added": {
+       "other": 1,
+       "same": 4
+      }
+     },
+     "outline": true,
+     "heals": true,
+     "sheds": false
+    }
+   ]
+  },
+  {
+   "index": 2934,
+   "needs": [
+    9,
+    10
+   ],
+   "reach": [
+    0,
+    1
+   ],
+   "refill": 2,
+   "soup": {
+    "several_own": 20
+   },
+   "shaken": [
+    1.0
+   ],
+   "patterns": [
+    {
+     "phases": [
+      [
+       24,
+       14,
+       7
+      ]
+     ],
+     "moved": 1,
+     "one_piece": true,
+     "smallest_start": 1,
+     "unfed": false,
+     "probes": {
+      "widened": {
+       "same": 1
+      },
+      "worn": {
+       "same": 1
+      },
+      "one_lost": {
+       "same": 2
+      },
+      "one_added": {
+       "other": 1,
+       "same": 4
+      }
+     },
+     "outline": true,
+     "heals": true,
+     "sheds": false
+    }
+   ]
+  },
+  {
+   "index": 3089,
+   "needs": [
+    11,
+    12
+   ],
+   "reach": [
+    -1
+   ],
+   "refill": 2,
+   "soup": {
+    "mixed": 20
+   },
+   "shaken": [
+    0.9
+   ],
+   "patterns": [
+    {
+     "phases": [
+      [
+       7,
+       28,
+       56
+      ]
+     ],
+     "moved": -1,
+     "one_piece": true,
+     "smallest_start": 2,
+     "unfed": false,
+     "probes": {
+      "widened": {
+       "same": 1
+      },
+      "worn": {
+       "same": 1
+      },
+      "one_lost": {
+       "same": 2,
+       "other": 1
+      },
+      "one_added": {
+       "same": 5
+      }
+     },
+     "outline": true,
+     "heals": false,
+     "sheds": true
+    }
+   ]
+  },
+  {
+   "index": 3177,
+   "needs": [
+    9,
+    12
+   ],
+   "reach": [
+    -1
+   ],
+   "refill": 2,
+   "soup": {
+    "empty": 20
+   },
+   "shaken": [
+    1.0
+   ],
+   "patterns": [
+    {
+     "phases": [
+      [
+       7,
+       28,
+       56
+      ]
+     ],
+     "moved": -1,
+     "one_piece": true,
+     "smallest_start": 99,
+     "unfed": false,
+     "probes": {
+      "widened": {
+       "same": 1
+      },
+      "worn": {
+       "same": 1
+      },
+      "one_lost": {
+       "same": 2,
+       "other": 1
+      },
+      "one_added": {
+       "same": 3,
+       "wide": 2
+      }
+     },
+     "outline": true,
+     "heals": false,
+     "sheds": false
+    }
+   ]
+  },
+  {
+   "index": 3180,
+   "needs": [
+    9,
+    12
+   ],
+   "reach": [
+    1
+   ],
+   "refill": 2,
+   "soup": {
+    "empty": 20
+   },
+   "shaken": [
+    1.0
+   ],
+   "patterns": [
+    {
+     "phases": [
+      [
+       56,
+       14,
+       7
+      ]
+     ],
+     "moved": 1,
+     "one_piece": true,
+     "smallest_start": 99,
+     "unfed": false,
+     "probes": {
+      "widened": {
+       "same": 1
+      },
+      "worn": {
+       "same": 1
+      },
+      "one_lost": {
+       "same": 2,
+       "other": 1
+      },
+      "one_added": {
+       "wide": 2,
+       "same": 3
+      }
+     },
+     "outline": true,
+     "heals": false,
+     "sheds": false
+    }
+   ]
+  },
+  {
+   "index": 3289,
+   "needs": [
+    10,
+    12
+   ],
+   "reach": [
+    -1
+   ],
+   "refill": 2,
+   "soup": {
+    "several_own": 18,
+    "filled": 2
+   },
+   "shaken": [
+    1.0
+   ],
+   "patterns": [
+    {
+     "phases": [
+      [
+       7,
+       28,
+       56
+      ]
+     ],
+     "moved": -1,
+     "one_piece": true,
+     "smallest_start": 1,
+     "unfed": false,
+     "probes": {
+      "widened": {
+       "same": 1
+      },
+      "worn": {
+       "same": 1
+      },
+      "one_lost": {
+       "same": 3
+      },
+      "one_added": {
+       "same": 4,
+       "other": 1
+      }
+     },
+     "outline": true,
+     "heals": true,
+     "sheds": false
+    }
+   ]
+  },
+  {
+   "index": 3290,
+   "needs": [
+    10,
+    12
+   ],
+   "reach": [
+    0
+   ],
+   "refill": 2,
+   "soup": {
+    "several_own": 20
+   },
+   "shaken": [
+    1.0
+   ],
+   "patterns": [
+    {
+     "phases": [
+      [
+       3,
+       6,
+       12
+      ]
+     ],
+     "moved": -1,
+     "one_piece": true,
+     "smallest_start": 1,
+     "unfed": false,
+     "probes": {
+      "widened": {
+       "same": 1
+      },
+      "worn": {
+       "same": 1
+      },
+      "one_lost": {
+       "same": 2
+      },
+      "one_added": {
+       "same": 3,
+       "other": 1
+      }
+     },
+     "outline": true,
+     "heals": true,
+     "sheds": false
+    }
+   ]
+  },
+  {
+   "index": 3291,
+   "needs": [
+    10,
+    12
+   ],
+   "reach": [
+    -1,
+    0
+   ],
+   "refill": 2,
+   "soup": {
+    "several_own": 20
+   },
+   "shaken": [
+    0.95
+   ],
+   "patterns": [
+    {
+     "phases": [
+      [
+       3,
+       14,
+       28
+      ]
+     ],
+     "moved": -1,
+     "one_piece": true,
+     "smallest_start": 1,
+     "unfed": false,
+     "probes": {
+      "widened": {
+       "same": 1
+      },
+      "worn": {
+       "same": 1
+      },
+      "one_lost": {
+       "same": 2
+      },
+      "one_added": {
+       "same": 4,
+       "other": 1
+      }
+     },
+     "outline": true,
+     "heals": true,
+     "sheds": false
+    }
+   ]
+  },
+  {
+   "index": 3401,
+   "needs": [
+    9,
+    10,
+    12
+   ],
+   "reach": [
+    -1
+   ],
+   "refill": 2,
+   "soup": {
+    "empty": 20
+   },
+   "shaken": [
+    1.0
+   ],
+   "patterns": [
+    {
+     "phases": [
+      [
+       7,
+       28,
+       56
+      ]
+     ],
+     "moved": -1,
+     "one_piece": true,
+     "smallest_start": 99,
+     "unfed": false,
+     "probes": {
+      "widened": {
+       "same": 1
+      },
+      "worn": {
+       "same": 1
+      },
+      "one_lost": {
+       "same": 3
+      },
+      "one_added": {
+       "same": 3,
+       "wide": 2
+      }
+     },
+     "outline": true,
+     "heals": true,
+     "sheds": false
+    }
+   ]
+  },
+  {
+   "index": 3402,
+   "needs": [
+    9,
+    10,
+    12
+   ],
+   "reach": [
+    0
+   ],
+   "refill": 2,
+   "soup": {
+    "empty": 20
+   },
+   "shaken": [
+    0.95,
+    0.85
+   ],
+   "patterns": [
+    {
+     "phases": [
+      [
+       3,
+       6,
+       12
+      ]
+     ],
+     "moved": -1,
+     "one_piece": true,
+     "smallest_start": 99,
+     "unfed": false,
+     "probes": {
+      "widened": {
+       "same": 1
+      },
+      "worn": {
+       "same": 1
+      },
+      "one_lost": {
+       "same": 2
+      },
+      "one_added": {
+       "same": 2,
+       "wide": 2
+      }
+     },
+     "outline": true,
+     "heals": true,
+     "sheds": false
+    },
+    {
+     "phases": [
+      [
+       12,
+       6,
+       3
+      ]
+     ],
+     "moved": 1,
+     "one_piece": true,
+     "smallest_start": 99,
+     "unfed": false,
+     "probes": {
+      "widened": {
+       "same": 1
+      },
+      "worn": {
+       "same": 1
+      },
+      "one_lost": {
+       "same": 2
+      },
+      "one_added": {
+       "wide": 2,
+       "same": 2
+      }
+     },
+     "outline": true,
+     "heals": true,
+     "sheds": false
+    }
+   ]
+  },
+  {
+   "index": 3403,
+   "needs": [
+    9,
+    10,
+    12
+   ],
+   "reach": [
+    -1,
+    0
+   ],
+   "refill": 2,
+   "soup": {
+    "empty": 20
+   },
+   "shaken": [
+    1.0
+   ],
+   "patterns": [
+    {
+     "phases": [
+      [
+       3,
+       14,
+       28
+      ]
+     ],
+     "moved": -1,
+     "one_piece": true,
+     "smallest_start": 99,
+     "unfed": false,
+     "probes": {
+      "widened": {
+       "same": 1
+      },
+      "worn": {
+       "same": 1
+      },
+      "one_lost": {
+       "same": 2
+      },
+      "one_added": {
+       "same": 3,
+       "wide": 2
+      }
+     },
+     "outline": true,
+     "heals": true,
+     "sheds": false
+    }
+   ]
+  },
+  {
+   "index": 3404,
+   "needs": [
+    9,
+    10,
+    12
+   ],
+   "reach": [
+    1
+   ],
+   "refill": 2,
+   "soup": {
+    "empty": 20
+   },
+   "shaken": [
+    1.0
+   ],
+   "patterns": [
+    {
+     "phases": [
+      [
+       56,
+       14,
+       7
+      ]
+     ],
+     "moved": 1,
+     "one_piece": true,
+     "smallest_start": 99,
+     "unfed": false,
+     "probes": {
+      "widened": {
+       "same": 1
+      },
+      "worn": {
+       "same": 1
+      },
+      "one_lost": {
+       "same": 3
+      },
+      "one_added": {
+       "wide": 2,
+       "same": 3
+      }
+     },
+     "outline": true,
+     "heals": true,
+     "sheds": false
+    }
+   ]
+  },
+  {
+   "index": 3406,
+   "needs": [
+    9,
+    10,
+    12
+   ],
+   "reach": [
+    0,
+    1
+   ],
+   "refill": 2,
+   "soup": {
+    "empty": 20
+   },
+   "shaken": [
+    0.95
+   ],
+   "patterns": [
+    {
+     "phases": [
+      [
+       24,
+       14,
+       7
+      ]
+     ],
+     "moved": 1,
+     "one_piece": true,
+     "smallest_start": 99,
+     "unfed": false,
+     "probes": {
+      "widened": {
+       "same": 1
+      },
+      "worn": {
+       "same": 1
+      },
+      "one_lost": {
+       "same": 2
+      },
+      "one_added": {
+       "wide": 2,
+       "same": 3
+      }
+     },
+     "outline": true,
+     "heals": true,
+     "sheds": false
+    }
+   ]
+  },
+  {
+   "index": 3940,
+   "needs": [
+    9,
+    14
+   ],
+   "reach": [
+    1
+   ],
+   "refill": 3,
+   "soup": {
+    "mixed": 20
+   },
+   "shaken": [
+    0.95
+   ],
+   "patterns": [
+    {
+     "phases": [
+      [
+       112,
+       28,
+       14,
+       7
+      ]
+     ],
+     "moved": 1,
+     "one_piece": true,
+     "smallest_start": 2,
+     "unfed": false,
+     "probes": {
+      "widened": {
+       "same": 1
+      },
+      "worn": {
+       "same": 1
+      },
+      "one_lost": {
+       "same": 2,
+       "other": 1
+      },
+      "one_added": {
+       "same": 6
+      }
+     },
+     "outline": true,
+     "heals": false,
+     "sheds": true
+    }
+   ]
+  },
+  {
+   "index": 4114,
+   "needs": [
+    9,
+    10
+   ],
+   "reach": [
+    0
+   ],
+   "refill": 3,
+   "soup": {
+    "several_own": 20
+   },
+   "shaken": [
+    0.95
+   ],
+   "patterns": [
+    {
+     "phases": [
+      [
+       24,
+       12,
+       6,
+       3
+      ]
+     ],
+     "moved": 1,
+     "one_piece": true,
+     "smallest_start": 1,
+     "unfed": false,
+     "probes": {
+      "widened": {
+       "same": 1
+      },
+      "worn": {
+       "same": 1
+      },
+      "one_lost": {
+       "same": 2
+      },
+      "one_added": {
+       "other": 1,
+       "same": 4
+      }
+     },
+     "outline": true,
+     "heals": true,
+     "sheds": false
+    }
+   ]
+  },
+  {
+   "index": 4116,
+   "needs": [
+    9,
+    10
+   ],
+   "reach": [
+    1
+   ],
+   "refill": 3,
+   "soup": {
+    "filled": 16,
+    "several_own": 4
+   },
+   "shaken": [
+    1.0
+   ],
+   "patterns": [
+    {
+     "phases": [
+      [
+       112,
+       28,
+       14,
+       7
+      ]
+     ],
+     "moved": 1,
+     "one_piece": true,
+     "smallest_start": 1,
+     "unfed": false,
+     "probes": {
+      "widened": {
+       "same": 1
+      },
+      "worn": {
+       "same": 1
+      },
+      "one_lost": {
+       "same": 3
+      },
+      "one_added": {
+       "other": 1,
+       "same": 5
+      }
+     },
+     "outline": true,
+     "heals": true,
+     "sheds": false
+    }
+   ]
+  },
+  {
+   "index": 4118,
+   "needs": [
+    9,
+    10
+   ],
+   "reach": [
+    0,
+    1
+   ],
+   "refill": 3,
+   "soup": {
+    "several_own": 17,
+    "one_own": 3
+   },
+   "shaken": [
+    1.0
+   ],
+   "patterns": [
+    {
+     "phases": [
+      [
+       48,
+       28,
+       14,
+       7
+      ]
+     ],
+     "moved": 1,
+     "one_piece": true,
+     "smallest_start": 1,
+     "unfed": false,
+     "probes": {
+      "widened": {
+       "same": 1
+      },
+      "worn": {
+       "same": 1
+      },
+      "one_lost": {
+       "same": 2
+      },
+      "one_added": {
+       "other": 1,
+       "same": 5
+      }
+     },
+     "outline": true,
+     "heals": true,
+     "sheds": false
+    }
+   ]
+  },
+  {
+   "index": 4273,
+   "needs": [
+    11,
+    12
+   ],
+   "reach": [
+    -1
+   ],
+   "refill": 3,
+   "soup": {
+    "mixed": 20
+   },
+   "shaken": [
+    1.0
+   ],
+   "patterns": [
+    {
+     "phases": [
+      [
+       7,
+       28,
+       56,
+       112
+      ]
+     ],
+     "moved": -1,
+     "one_piece": true,
+     "smallest_start": 2,
+     "unfed": false,
+     "probes": {
+      "widened": {
+       "same": 1
+      },
+      "worn": {
+       "same": 1
+      },
+      "one_lost": {
+       "same": 2,
+       "other": 1
+      },
+      "one_added": {
+       "same": 6
+      }
+     },
+     "outline": true,
+     "heals": false,
+     "sheds": true
+    }
+   ]
+  },
+  {
+   "index": 4361,
+   "needs": [
+    9,
+    12
+   ],
+   "reach": [
+    -1
+   ],
+   "refill": 3,
+   "soup": {
+    "empty": 20
+   },
+   "shaken": [
+    1.0
+   ],
+   "patterns": [
+    {
+     "phases": [
+      [
+       7,
+       28,
+       56,
+       112
+      ]
+     ],
+     "moved": -1,
+     "one_piece": true,
+     "smallest_start": 99,
+     "unfed": false,
+     "probes": {
+      "widened": {
+       "same": 1
+      },
+      "worn": {
+       "same": 1
+      },
+      "one_lost": {
+       "same": 2,
+       "other": 1
+      },
+      "one_added": {
+       "same": 4,
+       "wide": 2
+      }
+     },
+     "outline": true,
+     "heals": false,
+     "sheds": false
+    }
+   ]
+  },
+  {
+   "index": 4364,
+   "needs": [
+    9,
+    12
+   ],
+   "reach": [
+    1
+   ],
+   "refill": 3,
+   "soup": {
+    "empty": 20
+   },
+   "shaken": [
+    0.95
+   ],
+   "patterns": [
+    {
+     "phases": [
+      [
+       112,
+       28,
+       14,
+       7
+      ]
+     ],
+     "moved": 1,
+     "one_piece": true,
+     "smallest_start": 99,
+     "unfed": false,
+     "probes": {
+      "widened": {
+       "same": 1
+      },
+      "worn": {
+       "same": 1
+      },
+      "one_lost": {
+       "same": 2,
+       "other": 1
+      },
+      "one_added": {
+       "wide": 2,
+       "same": 4
+      }
+     },
+     "outline": true,
+     "heals": false,
+     "sheds": false
+    }
+   ]
+  },
+  {
+   "index": 4473,
+   "needs": [
+    10,
+    12
+   ],
+   "reach": [
+    -1
+   ],
+   "refill": 3,
+   "soup": {
+    "filled": 14,
+    "several_own": 6
+   },
+   "shaken": [
+    1.0
+   ],
+   "patterns": [
+    {
+     "phases": [
+      [
+       7,
+       28,
+       56,
+       112
+      ]
+     ],
+     "moved": -1,
+     "one_piece": true,
+     "smallest_start": 1,
+     "unfed": false,
+     "probes": {
+      "widened": {
+       "same": 1
+      },
+      "worn": {
+       "same": 1
+      },
+      "one_lost": {
+       "same": 3
+      },
+      "one_added": {
+       "same": 5,
+       "other": 1
+      }
+     },
+     "outline": true,
+     "heals": true,
+     "sheds": false
+    }
+   ]
+  },
+  {
+   "index": 4474,
+   "needs": [
+    10,
+    12
+   ],
+   "reach": [
+    0
+   ],
+   "refill": 3,
+   "soup": {
+    "several_own": 20
+   },
+   "shaken": [
+    1.0
+   ],
+   "patterns": [
+    {
+     "phases": [
+      [
+       3,
+       6,
+       12,
+       24
+      ]
+     ],
+     "moved": -1,
+     "one_piece": true,
+     "smallest_start": 1,
+     "unfed": false,
+     "probes": {
+      "widened": {
+       "same": 1
+      },
+      "worn": {
+       "same": 1
+      },
+      "one_lost": {
+       "same": 2
+      },
+      "one_added": {
+       "same": 4,
+       "other": 1
+      }
+     },
+     "outline": true,
+     "heals": true,
+     "sheds": false
+    }
+   ]
+  },
+  {
+   "index": 4475,
+   "needs": [
+    10,
+    12
+   ],
+   "reach": [
+    -1,
+    0
+   ],
+   "refill": 3,
+   "soup": {
+    "several_own": 18,
+    "one_own": 2
+   },
+   "shaken": [
+    1.0
+   ],
+   "patterns": [
+    {
+     "phases": [
+      [
+       3,
+       14,
+       28,
+       56
+      ]
+     ],
+     "moved": -1,
+     "one_piece": true,
+     "smallest_start": 1,
+     "unfed": false,
+     "probes": {
+      "widened": {
+       "same": 1
+      },
+      "worn": {
+       "same": 1
+      },
+      "one_lost": {
+       "same": 2
+      },
+      "one_added": {
+       "same": 5,
+       "other": 1
+      }
+     },
+     "outline": true,
+     "heals": true,
+     "sheds": false
+    }
+   ]
+  },
+  {
+   "index": 4585,
+   "needs": [
+    9,
+    10,
+    12
+   ],
+   "reach": [
+    -1
+   ],
+   "refill": 3,
+   "soup": {
+    "empty": 20
+   },
+   "shaken": [
+    1.0
+   ],
+   "patterns": [
+    {
+     "phases": [
+      [
+       7,
+       28,
+       56,
+       112
+      ]
+     ],
+     "moved": -1,
+     "one_piece": true,
+     "smallest_start": 99,
+     "unfed": false,
+     "probes": {
+      "widened": {
+       "same": 1
+      },
+      "worn": {
+       "same": 1
+      },
+      "one_lost": {
+       "same": 3
+      },
+      "one_added": {
+       "same": 4,
+       "wide": 2
+      }
+     },
+     "outline": true,
+     "heals": true,
+     "sheds": false
+    }
+   ]
+  },
+  {
+   "index": 4586,
+   "needs": [
+    9,
+    10,
+    12
+   ],
+   "reach": [
+    0
+   ],
+   "refill": 3,
+   "soup": {
+    "empty": 20
+   },
+   "shaken": [
+    0.95,
+    0.95
+   ],
+   "patterns": [
+    {
+     "phases": [
+      [
+       3,
+       6,
+       12,
+       24
+      ]
+     ],
+     "moved": -1,
+     "one_piece": true,
+     "smallest_start": 99,
+     "unfed": false,
+     "probes": {
+      "widened": {
+       "same": 1
+      },
+      "worn": {
+       "same": 1
+      },
+      "one_lost": {
+       "same": 2
+      },
+      "one_added": {
+       "same": 3,
+       "wide": 2
+      }
+     },
+     "outline": true,
+     "heals": true,
+     "sheds": false
+    },
+    {
+     "phases": [
+      [
+       24,
+       12,
+       6,
+       3
+      ]
+     ],
+     "moved": 1,
+     "one_piece": true,
+     "smallest_start": 99,
+     "unfed": false,
+     "probes": {
+      "widened": {
+       "same": 1
+      },
+      "worn": {
+       "same": 1
+      },
+      "one_lost": {
+       "same": 2
+      },
+      "one_added": {
+       "wide": 2,
+       "same": 3
+      }
+     },
+     "outline": true,
+     "heals": true,
+     "sheds": false
+    }
+   ]
+  },
+  {
+   "index": 4587,
+   "needs": [
+    9,
+    10,
+    12
+   ],
+   "reach": [
+    -1,
+    0
+   ],
+   "refill": 3,
+   "soup": {
+    "empty": 20
+   },
+   "shaken": [
+    1.0
+   ],
+   "patterns": [
+    {
+     "phases": [
+      [
+       3,
+       14,
+       28,
+       56
+      ]
+     ],
+     "moved": -1,
+     "one_piece": true,
+     "smallest_start": 99,
+     "unfed": false,
+     "probes": {
+      "widened": {
+       "same": 1
+      },
+      "worn": {
+       "same": 1
+      },
+      "one_lost": {
+       "same": 2
+      },
+      "one_added": {
+       "same": 4,
+       "wide": 2
+      }
+     },
+     "outline": true,
+     "heals": true,
+     "sheds": false
+    }
+   ]
+  },
+  {
+   "index": 4588,
+   "needs": [
+    9,
+    10,
+    12
+   ],
+   "reach": [
+    1
+   ],
+   "refill": 3,
+   "soup": {
+    "empty": 20
+   },
+   "shaken": [
+    1.0
+   ],
+   "patterns": [
+    {
+     "phases": [
+      [
+       112,
+       28,
+       14,
+       7
+      ]
+     ],
+     "moved": 1,
+     "one_piece": true,
+     "smallest_start": 99,
+     "unfed": false,
+     "probes": {
+      "widened": {
+       "same": 1
+      },
+      "worn": {
+       "same": 1
+      },
+      "one_lost": {
+       "same": 3
+      },
+      "one_added": {
+       "wide": 2,
+       "same": 4
+      }
+     },
+     "outline": true,
+     "heals": true,
+     "sheds": false
+    }
+   ]
+  },
+  {
+   "index": 4590,
+   "needs": [
+    9,
+    10,
+    12
+   ],
+   "reach": [
+    0,
+    1
+   ],
+   "refill": 3,
+   "soup": {
+    "empty": 20
+   },
+   "shaken": [
+    1.0
+   ],
+   "patterns": [
+    {
+     "phases": [
+      [
+       48,
+       28,
+       14,
+       7
+      ]
+     ],
+     "moved": 1,
+     "one_piece": true,
+     "smallest_start": 99,
+     "unfed": false,
+     "probes": {
+      "widened": {
+       "same": 1
+      },
+      "worn": {
+       "same": 1
+      },
+      "one_lost": {
+       "same": 2
+      },
+      "one_added": {
+       "wide": 2,
+       "same": 4
+      }
+     },
+     "outline": true,
+     "heals": true,
+     "sheds": false
+    }
+   ]
+  }
+ ]
+}

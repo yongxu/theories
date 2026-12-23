@@ -505,6 +505,8 @@ class TestFreezeDecouplingAndUnifiedStack(unittest.TestCase):
                         "verify-undo",
                         "--workspace",
                         str(ws),
+                        "--expected-target",
+                        "tmp.txt",
                         "--action-sh",
                         "echo x > tmp.txt",
                         "--undo-sh",
@@ -566,7 +568,7 @@ class TestFreezeDecouplingAndUnifiedStack(unittest.TestCase):
             rcpt_path = Path(tmp) / "undo_rcpt.json"
             rcpt_path.write_text(json.dumps(cli_rcpt), encoding="utf-8")
             ab_out = io.StringIO()
-            with contextlib.redirect_stdout(ab_out):
+            with contextlib.redirect_stdout(ab_out), contextlib.chdir(ws):
                 ab_rc = cli.main(
                     [
                         "action-boundary",

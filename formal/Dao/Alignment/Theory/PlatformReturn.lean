@@ -35,9 +35,10 @@ This module proves four exact boundary theorems aligned with `PROTOCOL.md`:
    - Exact zero-float integer encoding of the six Block B primitives (`RecourseProfile`),
      proving disjointness and exhaustiveness of the three fixed regimes
      (`lowRecourseLocked`, `intermediate`, `highRecourseContestable`).
-   - Sharp separation between reversible tightening (`exitCost ≤ recourseCap`) and locked-in
-     capture (`recourseCap < exitCost`), showing how reducing export portability or runnable
-     alternatives lowers `scoreNum` and crosses the contestability threshold.
+   - `CanContest` (`exitCost ≤ recourseCap`) and `LockedIn` (`recourseCap < exitCost`) name the two
+     cases of one comparison, so one holds exactly when the other does not. Separately, removing
+     open export lowers `scoreNum` by one, and in one chosen pair of profiles, removing open export
+     and locking the workflow moves the class from high to low.
    - Selective exit (`Y = X * D`): exit (`D = 0`) erases latent activity `X`, differential
      objector exit is captured by the exact cross-multiplied gap inequality, and the naive
      retained-minus-ITT positivity inequality is proved an algebraic identity whenever both
@@ -424,7 +425,8 @@ def CanContest (exitCost recourseCap : Nat) : Prop :=
 def LockedIn (exitCost recourseCap : Nat) : Prop :=
   recourseCap < exitCost
 
-/-- Sharp threshold separation between reversible tightening and locked-in capture. -/
+/-- `exitCost ≤ recourseCap` holds exactly when `recourseCap < exitCost` does not. "Can contest" and
+"locked in" are names for the two cases; nothing about a platform is derived. -/
 theorem reversibleVsLockedSeparation (exitCost recourseCap : Nat) :
     CanContest exitCost recourseCap ↔ ¬ LockedIn exitCost recourseCap :=
   ⟨fun hLe hLt => Nat.lt_irrefl _ (Nat.lt_of_le_of_lt hLe hLt),

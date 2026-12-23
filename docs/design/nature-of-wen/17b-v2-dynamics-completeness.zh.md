@@ -198,7 +198,7 @@ $$\text{SameRel}\ P\ \text{ask}\ x\ y := \text{Gfp}\ (\text{BisimOp}\ P\ \text{a
 
 ### 4.2 后来者凭什么发现 `M4` 本身错了？（不越 `独 ⊭` 的三条可观测判据）
 
-依 [`Boundaries.ParamIndep.notEntails`](../../../formal/Dao/Core/Kernel/Boundaries.lean#L163-L172) 与 [`physicalCompatOrthogonalToNormative`](../../../formal/Dao/Core/Structure/CoveringAndGluing.lean) `[已证]`，事实/动力学推不出「应当追求哪个终极价值」。但这**绝不**意味着系统对 `M4` 的失误是盲的——后来者可从 `M1–M3` 的**内部一致性与实测后果**发现三类无需新价值公理即可证成的 `M4` 故障：
+依 [`Boundaries.ParamIndep.notEntails`](../../../formal/Dao/Core/Kernel/Boundaries.lean#L164-L172) 与 [`physicalCompatOrthogonalToNormative`](../../../formal/Dao/Core/Structure/CoveringAndGluing.lean) `[已证]`，事实/动力学推不出「应当追求哪个终极价值」。但这**绝不**意味着系统对 `M4` 的失误是盲的——后来者可从 `M1–M3` 的**内部一致性与实测后果**发现三类无需新价值公理即可证成的 `M4` 故障：
 
 1. **「保底承诺 vs 实测违约」反驳（针对 `愿` 阈值）：** 任何 `愿` 阈值 $\tau$（如容差 $\le 10$ 或 `sunsetMax`）在登记时都附带一个**工具性安全声明**（即 `UseDecl` 中的 `ThresholdSafe(τ) → Guard`）。一旦外部回执（`M3`）或 [`StorageEscape`](../../../formal/Dao/Core/Dissipation/StorageEscape.lean#L63-L92) 证实在未越过 $\tau$ 时仍发生了不可接受崩溃，`M1/M3` 即可证 $\neg (\text{ThresholdOK}(\tau) \to \text{Guard})$——**客观证明旧调节错了（无需由系统选出新目标 $\tau'$，只需宣布当前 $\tau$ 失去安全保底）**。
 2. **「控制可达性死锁 / 无限续期漏洞」静态审计（针对 `M4` 状态机，继承 `BrakeReview` 方法）：** 对每一条宣称可撤销/有期限的 `M4` 规范，在 `M1/M2` 中自动检验两条结构条件：

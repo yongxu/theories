@@ -1,0 +1,32 @@
+{
+ "larger_or_older_starts": {
+  "food back after 1": {
+   "starts": "six places",
+   "worlds": 903,
+   "with_bounded": 569,
+   "own_outline": 14,
+   "heal_any_one_loss": 48
+  },
+  "food back after 2": {
+   "starts": "four places, every gap",
+   "worlds": 903,
+   "with_bounded": 602,
+   "own_outline": 15,
+   "heal_any_one_loss": 91
+  },
+  "food back after 3": {
+   "starts": "three places, every gap",
+   "worlds": 903,
+   "with_bounded": 602,
+   "own_outline": 15,
+   "heal_any_one_loss": 91
+  }
+ },
+ "mean_return_after_shaking": {
+  "1/32": 0.943,
+  "1/16": 0.793,
+  "1/8": 0.525,
+  "1/4": 0.22,
+  "1/2": 0.057
+ }
+}

@@ -198,7 +198,7 @@ $$\mathcal{T}\big(\mathcal{C}_{\text{cover}},\; w_t,\; \text{Prior}_0,\; \text{A
 
 3. **`凝结` — 在因果等价商上把重复开集交集压缩为稳定新算子（Leverage-Gated Quotient Coalescence）`[已证]` + `[精确数学模型]`**  
    - **拓扑机制：** 当一条跨多片区/多开集交集的干预组合在多个**真正独立**的情境中反复出现时，将其收敛为一个新算子（`CompressionPoint`，[`CausalCompression.lean`](../../../formal/Dao/Core/Structure/CausalCompression.lean#L194) `[已证]`），使原状态空间经由 `encode` 投向极小因果等价商（`minimalCausalQuotientUniversal` `[已证]`），同时保留零黑盒展开 `unfold` 与 `ModularWriteIsolated` 写入隔离。
-   - **经济与拓扑门槛：** 不能制造零杠杆别名（`zeroLeverageAliasNotOptimal` `[已证]`），必须严格满足带 DAG 子项去重与显式非零漂移税 `c_drift` 的 `EarnsCoalescence`（[`CausalCompression.lean`](../../../formal/Dao/Core/Structure/CausalCompression.lean#L220-L221)（`[已证]`，阈值充要见 [`coalescenceLeverageThresholdIff`](../../../formal/Dao/Core/Structure/CausalCompression.lean#L360-L365)）+ [`NATIVE-WEN-BLUEPRINT`](NATIVE-WEN-BLUEPRINT.zh.md#L225) `[精确数学模型]`）：
+   - **经济与拓扑门槛：** 不能制造零杠杆别名（`zeroLeverageAliasNotOptimal` `[已证]`），必须严格满足带 DAG 子项去重与显式非零漂移税 `c_drift` 的 `EarnsCoalescence`（[`CausalCompression.lean`](../../../formal/Dao/Core/Structure/CausalCompression.lean#L220-L221)（`[已证]`，阈值充要见 [`coalescenceLeverageThresholdIff`](../../../formal/Dao/Core/Structure/CausalCompression.lean#L367-L365)）+ [`NATIVE-WEN-BLUEPRINT`](NATIVE-WEN-BLUEPRINT.zh.md#L225) `[精确数学模型]`）：
      $$c_{\text{def}} + k \cdot c_{\text{ref}} + c_{\text{drift}} < k \cdot c_{\text{inline}}$$
 
 4. **`退` — 从活动应用站点中退场失效覆盖与桥设定（Monotonic Chronicle Retirement）`[精确数学模型]` + `[实证锚点]`**  

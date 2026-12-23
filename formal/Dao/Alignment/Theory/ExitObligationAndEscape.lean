@@ -11,38 +11,45 @@ set_option genInjectivity false
 (`Dao.Alignment.Theory.ExitObligationAndEscape`)
 
 Strictly zero-axiom (`#[]`, `Init` + `Dao.Core.*` ONLY, `set_option genInjectivity false`,
-zero `funext`, zero `propext`, zero `Classical`, zero `Quot.sound`, zero `sorry`) upgrade of
-the three discrete kernels recovered from `archive/v1-final:experiments/market-generativity/meta-attractor/`:
+zero `funext`, zero `propext`, zero `Classical`, zero `Quot.sound`, zero `sorry`) restatement,
+mostly with parameters in place of fixed constants, of the three discrete kernels recovered from `archive/v1-final:experiments/market-generativity/meta-attractor/`:
 
 ## Part I — Parameterized Recursive-Source Indistinguishability & Escape-Budget Walls
-Upgrades `RecursiveSelection.lean`, eliminating all hardcoded `3/8/1/2` constants and eliminating
-`funext` via `Dao.Core.Kernel.FiniteLog.streamPrefixEqOfAgree`:
+The archived `RecursiveSelection.lean` already has the equal passive histories, the missing passive
+classifier and the separation by intervention, at fixed constants (`3/8/1/2`). Here they carry
+parameters, and `funext` is avoided via `Dao.Core.Kernel.FiniteLog.streamPrefixEqOfAgree`:
 * `SelectionParams` (`threshold`, `cap`, `wear`, `returned`) with parameterized `maintained`,
   `causalUpdate` (`Source.activity` vs `Source.substitute`), `passiveHistory`, and `severedHistory`.
 * `noPassiveClassifierForRecursiveSource`: directly instantiates `FiniteLog.neverCertified`
   (`PrefixSplit` + `streamPrefixEqOfAgree`) to prove that at every horizon `T`, no passive
   `T`-prefix decoder or sound alarm can separate endogenous `.activity` return from exogenous
   `.substitute` maintenance, whereas `interventionSeparatesRecursiveSource` proves active
-  severance (`cut = true`) separates the two sources in one step. By definition the cut removes
-  only the `.activity` return.
+  severance (`cut = true`) separates the two sources in one step. Both follow from how
+  `sourceReturn` is written: the two sources return the same amount when uncut, and only
+  `.activity` returns zero when cut. No mechanism behind either source is modelled.
 * `delayedEscapeBudgetIff`, `oneRoundClosesEscapeBudget`, `uniformDelayedEscapeIff`, and
   `intervalUncertaintyClosesUniformEscape`: exact budget thresholds for delayed escape and
   interval-uncertain escape, proving that a single unforced round or a 1-unit state uncertainty
   interval closes a unit escape budget.
 
-## Part II — Existing Exit Obligations & Dependency Relief (Direct Formalization of `L739①`)
-Upgrades `CorrectionDependence.lean`:
+## Part II — Existing Exit Obligations & Dependency Relief (a condition near `L739①`)
+Restates `CorrectionDependence.lean`, which was archived before the `L739①` gap was written down.
+That gap asks for fuller public contracts, fees and implementation records. It is a gap in evidence
+and **stays open**: this part only writes out what follows if the obligation exceeds the reserve.
 * `ExitState` (`obligation`, `reserve`), `exitLoss`, `Funded`, `requestsStop`, `stops`,
   `actualLoss`, and `transfer`.
 * `truthfulObedienceCanLeaveHarm`: under truthful reporting and two-sided obedience, any
-  unfunded exit obligation (`harm ≤ exitLoss s`) suppresses the stop request and leaves full
-  harm in place (formalizing prepaid annual commitment traps such as Apollo).
+  exit loss at least as large as the harm (`harm ≤ exitLoss s`) suppresses the stop request and
+  leaves the full harm in place. Being unfunded is not enough: a smaller positive exit loss still
+  leads to a stop. The harm left is then no larger than the loss from stopping
+  (`faithfulObedientMinimizesLoss`), and the model does not say who bears which. No real case is
+  claimed as an instance; the archive records that Apollo, with prepaid annual plans, did stop.
 * `transferFundedExact` and `dependencyReliefRestoresExit`: exact biconditional
   `Funded (transfer s relief cost) ↔ s.obligation + cost ≤ s.reserve + relief`, proving that
   stripping dependency (`relief`) restores funded safe exit with zero loss.
 
 ## Part III — General Deterrence Margin, Custody Collusion & False-Positive Participation Failure
-Upgrades the parameterized section of `CorrectionCommitment.lean`:
+Restates the parameterized section of `CorrectionCommitment.lean`:
 * `Margin`, `largerStakePreservesMargin`, `implementableStakeIffAvailable`,
   `noDiscriminationNoDeterrence`, `jointlyFundableDeterrenceExact`.
 * `internalTransfersDoNotDeter` (pure `#[]` `Int` algebra via `Dao.Core.Kernel.Arithmetic`)
@@ -55,7 +62,8 @@ Upgrades the parameterized section of `CorrectionCommitment.lean`:
 ## Scope boundary (`DE-30`)
 * **Proved here:** conditional discrete theorems over explicit parameterized states and laws.
 * **Not proved here:** empirical parameter calibration, stochastic equilibria, or causal
-  identification of real-world platform return paths from observational data alone.
+  identification of real-world platform return paths from observational data alone. The evidence
+  gaps at `L723` and `L739` of `MARKET-INTERNET-DEGENERATION.md` are not closed here.
 -/
 
 namespace Dao.Alignment.Theory.ExitObligationAndEscape
@@ -390,7 +398,7 @@ theorem intervalUncertaintyClosesUniformEscape (p : SelectionParams)
       leSubOfAddLe (Nat.le_of_eq (predAddTwoEqSucc htPos))
     exact Nat.not_succ_le_self 1 (Nat.le_trans hNeed hB)
 
-/-! ## Part II — Existing Exit Obligations & Dependency Relief (`L739①`) -/
+/-! ## Part II — Existing Exit Obligations & Dependency Relief -/
 
 /-- State recording inherited exit obligation and dedicated exit reserve. -/
 structure ExitState where
@@ -455,10 +463,12 @@ theorem faithfulObedientMinimizesLoss (s : ExitState) (h : Nat) :
     change (if false = true then exitLoss s else h) = natMin (exitLoss s) h
     rw [iteNeg' (fun hc => Bool.noConfusion hc), natMinEqRight hge]
 
-/-- **Truthful Obedience Can Still Leave Harm (`truthfulObedienceCanLeaveHarm`, `L739①`):**
+/-- **Truthful Obedience Can Still Leave Harm (`truthfulObedienceCanLeaveHarm`):**
 even when reporting is completely truthful (`reportedHarm = harm`) and both parent and child
-fully obey (`true, true`), any unfunded exit burden `harm ≤ exitLoss s` prevents a stop request
-and leaves the full harm intact; funding the same obligation eliminates the loss. -/
+fully obey (`true, true`), an exit loss with `harm ≤ exitLoss s` prevents a stop request and
+leaves the full harm intact; with the same obligation fully funded, the modelled loss is zero.
+Continuing is then the smaller modelled loss (equal on a tie). The model does not say whose loss
+each one is. -/
 theorem truthfulObedienceCanLeaveHarm (s : ExitState) (harm : Nat)
     (hBurden : harm ≤ exitLoss s) :
     requestsStop s harm = false ∧
