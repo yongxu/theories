@@ -35,8 +35,14 @@ import Dao.Core.Communication.SerialStream
 import Dao.Core.Communication.SharedSigns
 
 /-!
-# Core theory
+# The spine: the kernel and what other results are built on
 
-Extend `Dao.Core.Kernel` with dissipation, structure and communication.
-Import `Dao.Core` for examples, number, language semantics and extensions.
+`Dao.Core.Kernel` gives one unit and one operator. The spine adds three questions:
+
+* `Dao.Core.Dissipation`: what does keeping a guard cost, and how long does the reserve last?
+* `Dao.Core.Structure`: what do maps between processes preserve, and when do several units make one?
+* `Dao.Core.Communication`: what must pass between a sender and a reader, and what is lost?
+
+A module is on the spine when `formal/layers.toml` lists it as `spine`. Import `Dao.Core` for the
+extensions, examples, number and language as well.
 -/
