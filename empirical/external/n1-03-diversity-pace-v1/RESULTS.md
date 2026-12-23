@@ -12,7 +12,7 @@
 | `G0` Data adequacy | `PASS` | `60` roots, `21` hit roots, `47` events, `13` hit advisory groups |
 | `G1` N1-03 shared-dep collapse vs. `R1` | `DESCRIPTIVE_SUPPORT` | `21` hit roots collapse into `9` packages (`3/7` = `0.428571`); `44/47` (`0.936170`) events belong to multi-root groups (`10/13`) |
 | `G2a` T1-21 `activity_prior_365d` vs. `Y` (rival `B2_transitive`) | `DEFEATED` | `activity` signed rho² = `0.044603` (`p = 206/2001` ≈ `0.102949`) vs. `B2_transitive` signed rho² = `0.120217` |
-| `G2b` T1-21 `activity_prior_365d` vs. within-group excess lag | `DEFEATED` | All multi-root (`n=44`): signed rho² = `0.013084` (`p = 308/667` ≈ `0.461769`); non-informational (`n=40`): signed rho² = `0.037386` |
+| `G2b` T1-21 `activity_prior_365d` vs. within-group excess lag | `DEFEATED` | All multi-root (`n=44`): signed rho² = `0.013084` (`p = 1060/2001` ≈ `0.529735`); non-informational (`n=40`): signed rho² = `0.037386` |
 | `G2` Pace-coupling verdict | `RETRACTED` | `R2` + `R3` explain all `9` non-informational multi-root groups within `<= 1/10` day (max spread = `0.004761` days) |
 | `G3` N1-04 crisis adaptation vs. slowdown | `SUPPLY_LIMITED` | No independent cognitive/governance `updateRate(t)` time series in snapshot |
 
@@ -68,7 +68,7 @@ Mean `activity_prior_365d`: hit roots `169/21` (`8.047619`) vs. unhit roots `220
 
 ## Honest Limits & Why Pace-Coupling Is Retracted Here
 
-1. **Shared dependency + upstream fix latency dominate**: `44/47` exposure events belong to multi-root shared-dependency groups, and every non-informational multi-root group clears within `0.004761` days across all affected roots.
+1. **Shared dependency + upstream fix latency dominate**: `44/47` exposure events belong to multi-root shared-dependency groups, and every non-informational multi-root group has within-group clearance-time spread at most `0.004761` days across affected roots (absolute lags can still be much longer, e.g. `hashbrown` at `24.277083` days).
 2. **Replay bias (no historical lockfiles)**: Cargo timestamped replay resolves upstream patches into downstream crates immediately, suppressing real-world deployment/lockfile lag variance.
 3. **Proxy gap (`N1-04` = `SUPPLY_LIMITED`)**: `activity_prior_365d` counts root releases, not cognitive/governance update rate; no crisis-adaptation vs. slowdown time series exists in this dataset.
 4. **Retrospective status**: secondary analysis of an existing repository snapshot (`2ccea2f3fb8eb0b1735c0fd4cfb50ee8e8521ee3`), not a prospective blind test.

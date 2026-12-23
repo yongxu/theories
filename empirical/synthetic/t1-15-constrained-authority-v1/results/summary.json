@@ -109,11 +109,40 @@
     "all_equalized_gaps_zero": true,
     "all_privileged_gaps_positive": true,
     "coordination_residual_control": {
-      "expand_sunset_cost": 52,
-      "interpretation": "When both regimes see identical state, authority advantage survives only if coordination/commitment adds feasible joint actions.",
-      "maintain_cost": 136,
-      "residual_advantage": 84,
-      "shared_info": true
+      "all_gaps_positive": true,
+      "coordinated_actions": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "interpretation": "Within the exact same (worlds, prior, sig_fine, loss_matrix) game, equalizing signals zeroes the gap when feasible actions match, while restricting uncoordinated feasible actions leaves a strictly positive residual gap.",
+      "rows": [
+        {
+          "coordinated_auth_loss": "0/1",
+          "prior": "uniform",
+          "residual_gap": "13/2",
+          "uncoordinated_dec_loss": "13/2"
+        },
+        {
+          "coordinated_auth_loss": "0/1",
+          "prior": "skewed",
+          "residual_gap": "46/5",
+          "uncoordinated_dec_loss": "46/5"
+        },
+        {
+          "coordinated_auth_loss": "0/1",
+          "prior": "bimodal",
+          "residual_gap": "34/5",
+          "uncoordinated_dec_loss": "34/5"
+        }
+      ],
+      "same_game_worlds_signal_loss": true,
+      "shared_info": true,
+      "uncoordinated_actions": [
+        0,
+        1
+      ]
     },
     "info_equalized_rows": [
       {
@@ -217,52 +246,77 @@
         "delayed_sunset_cost": 76,
         "maintain_cost": 160,
         "margin_over_maintain": 84,
-        "sunset_delay_rounds": 0
+        "strictly_loses_to_maintain": false,
+        "sunset_delay_rounds": 0,
+        "ties_maintain": false
       },
       {
         "beats_maintain": true,
         "delayed_sunset_cost": 83,
         "maintain_cost": 160,
         "margin_over_maintain": 77,
-        "sunset_delay_rounds": 1
+        "strictly_loses_to_maintain": false,
+        "sunset_delay_rounds": 1,
+        "ties_maintain": false
       },
       {
         "beats_maintain": true,
         "delayed_sunset_cost": 90,
         "maintain_cost": 160,
         "margin_over_maintain": 70,
-        "sunset_delay_rounds": 2
+        "strictly_loses_to_maintain": false,
+        "sunset_delay_rounds": 2,
+        "ties_maintain": false
       },
       {
         "beats_maintain": true,
         "delayed_sunset_cost": 104,
         "maintain_cost": 160,
         "margin_over_maintain": 56,
-        "sunset_delay_rounds": 4
+        "strictly_loses_to_maintain": false,
+        "sunset_delay_rounds": 4,
+        "ties_maintain": false
       },
       {
         "beats_maintain": true,
         "delayed_sunset_cost": 132,
         "maintain_cost": 160,
         "margin_over_maintain": 28,
-        "sunset_delay_rounds": 8
+        "strictly_loses_to_maintain": false,
+        "sunset_delay_rounds": 8,
+        "ties_maintain": false
       },
       {
         "beats_maintain": false,
         "delayed_sunset_cost": 160,
         "maintain_cost": 160,
         "margin_over_maintain": 0,
-        "sunset_delay_rounds": 12
+        "strictly_loses_to_maintain": false,
+        "sunset_delay_rounds": 12,
+        "ties_maintain": true
+      },
+      {
+        "beats_maintain": false,
+        "delayed_sunset_cost": 167,
+        "maintain_cost": 160,
+        "margin_over_maintain": -7,
+        "strictly_loses_to_maintain": true,
+        "sunset_delay_rounds": 13,
+        "ties_maintain": false
       },
       {
         "beats_maintain": false,
         "delayed_sunset_cost": 184,
         "maintain_cost": 160,
         "margin_over_maintain": -24,
-        "sunset_delay_rounds": 16
+        "strictly_loses_to_maintain": true,
+        "sunset_delay_rounds": 16,
+        "ties_maintain": false
       }
     ],
-    "first_delay_losing_to_maintain": 12,
+    "first_delay_losing_to_maintain": 13,
+    "first_delay_strictly_losing_to_maintain": 13,
+    "first_delay_tie_or_loss": 12,
     "verdict": "PASS"
   },
   "arithmetic": "int_and_fractions_Fraction_only_zero_floats",

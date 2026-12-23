@@ -13,7 +13,7 @@
     "model_world": "NEVER_CERTIFIED_BY_FINITE_LOGS"
   },
   "freeze_spec_path": "empirical/synthetic/t1-15-constrained-authority-v1/FREEZE-SPEC.json",
-  "freeze_spec_sha256": "cd8d747fa5e1a98f9a88084e48cf7e6fbd0d128838f38c2b4487b4ac77ad8482",
+  "freeze_spec_sha256": "70b77d1d9e2f7b7d05ac7311b1fbc22f7ac5aa8ca4805de0679082989fddf6ec",
   "gates": {
     "H1_rb_thresholds_and_exclusion_reversal": true,
     "H2_three_mode_symmetric_grid": true,
@@ -31,9 +31,9 @@
   "overall_verdict": "PASS",
   "quarantined": false,
   "results_path": "empirical/synthetic/t1-15-constrained-authority-v1/RESULTS.md",
-  "results_sha256": "29722a0e16b59ffe8038a280486dae3588cc525c262be8db8bbf47f1c37a7040",
+  "results_sha256": "efeda239c4dd5952a4833ce0ad1b7b0fcb40e17e6b4450b1df3d6594abf86a6a",
   "schema": "empirical-audit-status/v1",
   "standing": "author-built-controlled",
   "summary_path": "empirical/synthetic/t1-15-constrained-authority-v1/results/summary.json",
-  "summary_sha256": "38788df29bd7b9983145c460625e1c40f0a305738b3c8ea3fdac5f32c365fa69"
+  "summary_sha256": "5af82ce5d49024e040909481b40c8fff025d469a8c111123a42d4aa017f128ef"
 }

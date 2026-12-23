@@ -1790,7 +1790,8 @@ theorem equalInfoEliminatesAdvantage {World Obs Act : Type}
 
 /-- Concrete privileged-information witness: binary state `Bool`, matching action costs `0`
 and mismatching costs `10`. Fine signal `id` achieves `0`, coarse constant signal pays `10`.
-Once both observe `id`, the gap drops identically to `0`. -/
+The third conjunct is a concrete `rfl` check for the equalized policy; the general proof that
+equal signals force equal optimal losses is `equalInfoEliminatesAdvantage`. -/
 theorem privilegedInfoGapVanishesWhenEqualized :
     let cost : Bool → Bool → Nat := fun w a => if w = a then 0 else 10
     let worlds : List Bool := [false, true]
@@ -1802,9 +1803,12 @@ theorem privilegedInfoGapVanishesWhenEqualized :
         evalPolicyLoss cost fineSig (fun s => s) worlds := by
   decide
 
-/-- Residual coordination advantage can survive equalized information:
-in `expandWinsScenario`, `sharedInfo = true` holds identically for all modes,
-yet temporary reversible authority still strictly lowers total cost. -/
+/-- Stipulated capacity-difference witness with metadata `sharedInfo = true`:
+in `expandWinsScenario`, `surgeCapExpand = 10` exceeds `surgeCapMaintain = 5`
+(note: `sharedInfo` and `budget` are scenario metadata and do not constrain `regimeCost`),
+so temporary reversible `expand` has strictly lower scenario cost than `maintain` and `contract`.
+This illustrates a modeled capacity/commitment advantage rather than isolating it from a shared
+policy-choice game. -/
 theorem coordinationGapSurvivesEqualInfo :
     expandWinsScenario.sharedInfo = true ∧
       regimeCost expandWinsScenario .expand < regimeCost expandWinsScenario .maintain ∧

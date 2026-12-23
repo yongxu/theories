@@ -191,6 +191,96 @@ def permutation_test_spearman(
     p_val = Fraction(hits + 1, permutations + 1)
     return {
         **obs,
+        "permutation_unit": "row",
+        "permutations": permutations,
+        "seed": seed,
+        "hits": hits,
+        "p_value": frac_str(p_val),
+        "p_value_dec": format_decimal_exact(p_val, 6),
+    }
+
+
+def _rank_dev_times_two(values: Sequence[Fraction]) -> tuple[list[int], int]:
+    """Exact integer vector `2 * (average_rank(v) - mean_rank)` and its sum of squares."""
+    n = len(values)
+    ranks = average_ranks(values)
+    twice_mean = n + 1
+    dev2 = []
+    for r in ranks:
+        twice_r = 2 * r
+        if twice_r.denominator != 1:
+            raise ValueError("average rank doubled must be an exact integer")
+        dev2.append(twice_r.numerator - twice_mean)
+    ss = sum(d * d for d in dev2)
+    return dev2, ss
+
+
+def cluster_permutation_test_spearman(
+    clusters: Sequence[str],
+    x_by_cluster: Mapping[str, Fraction],
+    ys: Sequence[Fraction],
+    permutations: int = PERMUTATION_COUNT,
+    seed: int = PERMUTATION_SEED,
+) -> dict[str, Any]:
+    """Exact integer cluster-level two-sided Spearman permutation test.
+
+    Permutes `x` assignments across distinct clusters (roots) while preserving
+    each cluster's repeated-event membership and `ys` values.
+    """
+    n = len(clusters)
+    if len(ys) != n:
+        raise ValueError("clusters and ys must have equal length")
+    xs = [x_by_cluster[c] for c in clusters]
+    obs = exact_spearman_signed_r2(xs, ys)
+    cluster_keys = sorted(set(clusters))
+    orig_vals = [x_by_cluster[k] for k in cluster_keys]
+    if n < 3 or len(cluster_keys) < 2:
+        return {
+            **obs,
+            "permutation_unit": "root_cluster",
+            "n_clusters": len(cluster_keys),
+            "permutations": 0,
+            "seed": seed,
+            "hits": 0,
+            "p_value": "1/1",
+            "p_value_dec": "1.000000",
+        }
+    idy2, ssy2 = _rank_dev_times_two(ys)
+    idx2_obs, ssx2_obs = _rank_dev_times_two(xs)
+    if ssx2_obs == 0 or ssy2 == 0:
+        return {
+            **obs,
+            "permutation_unit": "root_cluster",
+            "n_clusters": len(cluster_keys),
+            "permutations": permutations,
+            "seed": seed,
+            "hits": permutations,
+            "p_value": "1/1",
+            "p_value_dec": "1.000000",
+        }
+    obs_cov2 = sum(a * b for a, b in zip(idx2_obs, idy2))
+    obs_cov2_sq = obs_cov2 * obs_cov2
+
+    rng = random.Random(seed)
+    perm_vals = list(orig_vals)
+    hits = 0
+    for _ in range(permutations):
+        rng.shuffle(perm_vals)
+        perm_map = dict(zip(cluster_keys, perm_vals))
+        perm_xs = [perm_map[c] for c in clusters]
+        idx2, ssx2 = _rank_dev_times_two(perm_xs)
+        if ssx2 == 0:
+            if obs_cov2_sq == 0:
+                hits += 1
+            continue
+        cov2 = sum(a * b for a, b in zip(idx2, idy2))
+        if (cov2 * cov2) * ssx2_obs >= obs_cov2_sq * ssx2:
+            hits += 1
+    p_val = Fraction(hits + 1, permutations + 1)
+    return {
+        **obs,
+        "permutation_unit": "root_cluster",
+        "n_clusters": len(cluster_keys),
         "permutations": permutations,
         "seed": seed,
         "hits": hits,
@@ -284,9 +374,13 @@ def run_analysis(repo_root: Path = REPO_ROOT) -> dict[str, Any]:
     noninfo_multi_within_retraction = 0
 
     within_group_excess_lags: list[Fraction] = []
-    within_group_activities: list[Fraction] = []
+    within_group_roots: list[str] = []
     within_group_noninfo_excess_lags: list[Fraction] = []
-    within_group_noninfo_activities: list[Fraction] = []
+    within_group_noninfo_roots: list[str] = []
+    root_activity_map: dict[str, Fraction] = {
+        str(r["name"]): parse_fraction(r["controls"]["activity_prior_365d"])
+        for r in sample
+    }
 
     for gid in sorted(events_by_group):
         es = events_by_group[gid]
@@ -305,13 +399,12 @@ def run_analysis(repo_root: Path = REPO_ROOT) -> dict[str, Any]:
             shared_events_count += len(es)
             for ev in es:
                 rname = str(ev["root"])
-                act = parse_fraction(by_root[rname]["controls"]["activity_prior_365d"])
                 ex = parse_fraction(ev["lag_days"]) - med_lag
                 within_group_excess_lags.append(ex)
-                within_group_activities.append(act)
+                within_group_roots.append(rname)
                 if not bool(ev["informational"]):
                     within_group_noninfo_excess_lags.append(ex)
-                    within_group_noninfo_activities.append(act)
+                    within_group_noninfo_roots.append(rname)
             if not is_info:
                 noninfo_multi_groups += 1
                 if spread > noninfo_multi_max_spread:
@@ -381,9 +474,11 @@ def run_analysis(repo_root: Path = REPO_ROOT) -> dict[str, Any]:
     test_b1_vs_y = exact_spearman_signed_r2(vec_b1, vec_y_days)
     test_b2_vs_y = exact_spearman_signed_r2(vec_b2, vec_y_days)
     test_b3_vs_y = exact_spearman_signed_r2(vec_b3, vec_y_days)
-    test_within_all = permutation_test_spearman(within_group_activities, within_group_excess_lags)
-    test_within_noninfo = permutation_test_spearman(
-        within_group_noninfo_activities, within_group_noninfo_excess_lags
+    test_within_all = cluster_permutation_test_spearman(
+        within_group_roots, root_activity_map, within_group_excess_lags
+    )
+    test_within_noninfo = cluster_permutation_test_spearman(
+        within_group_noninfo_roots, root_activity_map, within_group_noninfo_excess_lags
     )
 
     # Parse signed_rho_sq back as Fraction for exact comparisons
@@ -583,7 +678,7 @@ def render_results_md(res: Mapping[str, Any]) -> str:
             "",
             "## Honest Limits & Why Pace-Coupling Is Retracted Here",
             "",
-            "1. **Shared dependency + upstream fix latency dominate**: `44/47` exposure events belong to multi-root shared-dependency groups, and every non-informational multi-root group clears within `0.004761` days across all affected roots.",
+            "1. **Shared dependency + upstream fix latency dominate**: `44/47` exposure events belong to multi-root shared-dependency groups, and every non-informational multi-root group has within-group clearance-time spread at most `0.004761` days across affected roots (absolute lags can still be much longer, e.g. `hashbrown` at `24.277083` days).",
             "2. **Replay bias (no historical lockfiles)**: Cargo timestamped replay resolves upstream patches into downstream crates immediately, suppressing real-world deployment/lockfile lag variance.",
             "3. **Proxy gap (`N1-04` = `SUPPLY_LIMITED`)**: `activity_prior_365d` counts root releases, not cognitive/governance update rate; no crisis-adaptation vs. slowdown time series exists in this dataset.",
             "4. **Retrospective status**: secondary analysis of an existing repository snapshot (`2ccea2f3fb8eb0b1735c0fd4cfb50ee8e8521ee3`), not a prospective blind test.",
@@ -652,7 +747,7 @@ def main() -> int:
         "declared_caveats": [
             "Retrospective secondary analysis on existing crates.io + OSV snapshot (2ccea2f3fb8eb0b1735c0fd4cfb50ee8e8521ee3); NOT prospective",
             "G1 shared-dep collapse DESCRIPTIVE_SUPPORT (44/47 events in multi-root groups; 21 hit roots -> 9 packages)",
-            "G2 pace-coupling DEFEATED and RETRACTED against R2_shared_dep_only + R3_fix_latency_only (all non-informational multi-root groups clear within 0.004761 days)",
+            "G2 pace-coupling DEFEATED and RETRACTED against R2_shared_dep_only + R3_fix_latency_only (all non-informational multi-root groups have within-group clearance-time spread <= 0.004761 days; e.g. hashbrown absolute lag is 24.277083 days)",
             "G3 N1-04 crisis adaptation vs slowdown SUPPLY_LIMITED (no updateRate time series in snapshot)",
         ],
     }

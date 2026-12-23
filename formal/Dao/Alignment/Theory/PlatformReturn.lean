@@ -88,14 +88,17 @@ def WeakTargetObs (ep : PlatformEpisode) : Prop :=
 def EndogenousReturn (ep : PlatformEpisode) : Prop :=
   ep.mechanism = MechanismKind.endogenousReturn
 
-/-- Concrete episode generated purely by static externality that still satisfies `WeakTargetObs`. -/
+/-- Stipulated record labeled `staticExternality` that satisfies `WeakTargetObs`.
+This is a conditional observational-ambiguity witness, not a derivation of causal generation. -/
 def staticExternalityEpisode : PlatformEpisode :=
   { mechanism := MechanismKind.staticExternality
     revBefore := 667
     revAfter := 804
     pathClosed := true }
 
-/-- Concrete episode with identical observable revenue and path-closure record, but endogenous return. -/
+/-- Stipulated record with identical observable revenue and path-closure fields, labeled
+`endogenousReturn`. Together with `staticExternalityEpisode`, this shows the weak-target summary
+does not separate the two mechanism labels. -/
 def endogenousReturnEpisode : PlatformEpisode :=
   { mechanism := MechanismKind.endogenousReturn
     revBefore := 667
@@ -113,9 +116,9 @@ theorem weakTargetSummaryAgrees :
     weakTargetSummary staticExternalityEpisode = weakTargetSummary endogenousReturnEpisode :=
   rfl
 
-/-- **Retracted weak-target non-identifiability:** no classifier reading only the
-weak-target summary `(revBefore < revAfter, pathClosed)` can be both sound and complete
-for distinguishing endogenous recursive return from static externality. -/
+/-- **Retracted weak-target observational ambiguity:** no classifier reading only the
+weak-target summary `(revBefore < revAfter, pathClosed)` can separate the two stipulated
+mechanism labels (`endogenousReturn` vs. `staticExternality`). -/
 theorem weakTargetRefutesExactMechanismCert (clf : (Bool × Bool) → Prop) :
     ((∀ ep, clf (weakTargetSummary ep) → EndogenousReturn ep) →
       ¬ clf (weakTargetSummary endogenousReturnEpisode)) ∧
@@ -502,8 +505,9 @@ structure CausalWorld where
   record : PredictiveRecord
   deriving DecidableEq
 
-/-- Endogenous return world: when `hasEndogenousReturn = true` and no regulator acts,
-high recourse causes rollback and low recourse causes further tightening. -/
+/-- Stipulated record labeled `hasEndogenousReturn = true` and `exogenousRegulator = false`,
+carrying the given `(regime, outcome)` pair. The mapping is supplied directly rather than derived
+from an independent causal mechanism. -/
 def endogenousWorld (highRecourse : Bool) : CausalWorld :=
   { hasEndogenousReturn := true
     exogenousRegulator := false
@@ -513,8 +517,9 @@ def endogenousWorld (highRecourse : Bool) : CausalWorld :=
       else
         { regime := RecourseRegime.lowRecourseLocked, outcome := PolicyOutcome.tightenFurther } }
 
-/-- Exogenous confounder world: `hasEndogenousReturn = false`, yet an independent regulator
-simultaneously induces high recourse (`B3a = 1`) and policy rollback (`R_e = -1`). -/
+/-- Stipulated record labeled `hasEndogenousReturn = false` and `exogenousRegulator = regulatorActive`,
+carrying the exact same `(regime, outcome)` pair as `endogenousWorld`. Together they encode a
+conditional observational-ambiguity boundary, not a derived structural causal model. -/
 def confoundedWorld (regulatorActive : Bool) : CausalWorld :=
   { hasEndogenousReturn := false
     exogenousRegulator := regulatorActive
@@ -564,8 +569,9 @@ inductive UpstreamChannelTag where
   | unmappedBlackbox
   deriving DecidableEq
 
-/-- An augmented record carrying a direct upstream channel tag separates endogenous exit-cited
-revisions from regulatory-order rollbacks when the tag itself is verified. -/
+/-- Constructor distinctness for two abstract `UpstreamChannelTag` labels
+(`citesUserOrDevExit` vs. `bindingRegulatoryOrder`). This does not validate upstream evidence;
+it only records that the two tag constructors differ once assigned and verified externally. -/
 theorem upstreamTagSeparatesWitness :
     UpstreamChannelTag.citesUserOrDevExit ≠ UpstreamChannelTag.bindingRegulatoryOrder :=
   fun h => UpstreamChannelTag.noConfusion h

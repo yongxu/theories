@@ -21,7 +21,7 @@
 | :--- | :--- | :--- |
 | **(a) 名义副本 vs. 有效故障多样性** | `effectiveDiversityLeNominal`、`sharedDepSimultaneousCollapse`、`distinctDepSurvivesSingleShock`、`singleShockDropsDiversityAtMostOne`、`monocultureVsDiverseWitness` | 100 个共享同一依赖的名义副本在单次冲击下同时归零；2 个不同依赖的副本在任意单次依赖冲击后必有幸存者。仅刻画单依赖冲击模型。 |
 | **(b) 建设性淘汰/周转 vs. 锁死** | `lockInCollapsesOnShock`、`constructiveTurnoverSavesFixedCapPortfolio`、`irreversibleTurnoverStrictlyBeatsHoarding` | 固定容量（`cap = 2`）下，锁死旧副本在同类冲击下全灭；**不可逆**淘汰一个旧副本腾出槽位引入异类，反而严格提升抗冲击存续力。 |
-| **(c) 步速差与未修订漂移** | `paceDriftFormula`、`paceGapStrictlyGrowsDrift`、`unboundedDriftOfPaceGap`、`boundedDriftWhenUpdateMatches`、`expOutpacesLinearUpdate` | 当 `updateRate < deployRate`，漂移按 `t * (deployRate - updateRate)` 严格无界增长；`2^t` 最终超越任意线性更新 `u0 + r * t`。 |
+| **(c) 步速差与未修订漂移** | `paceDriftFormula`、`paceGapStrictlyGrowsDrift`、`unboundedDriftOfPaceGap`、`boundedDriftWhenUpdateMatches`、`expOutpacesLinearUpdate` | 在初始非负漂移（`hInit : s0.modelUpdate ≤ s0.deployment`）且 `updateRate < deployRate` 时，漂移按 `t * (deployRate - updateRate)` 严格无界增长；`2^t` 最终超越任意线性更新 `u0 + r * t`。 |
 | **(d) N1-04 处境性反定理** | `recoveryRegimeClosesDrift`、`crisisAdaptationClosesDrift`、`slowdownClosesDrift`、`paceGapIsSituationalNotUniversal` | 从**同一**加速漂移状态出发，危机适应（抬高 `updateRate > deployRate`）**或**部署放慢（降低 `deployRate < updateRate`）均可在有限步内将漂移归零。慢更新**不是**普遍律。 |
 
 > **模世之界与律义之界**：上述定理只证明离散 `Nat`/列表模型中的结构必然与反例，**不**证明现实机构速率必然线性，也**不**替代外部经验核验。
@@ -43,8 +43,8 @@
 | `G0` 数据充分性 | `PASS` | `60` 根、`21` 受击根、`47` 事件、`13` 命中公告组 |
 | `G1` N1-03 共享依赖塌缩 | `DESCRIPTIVE_SUPPORT` | `21` 个受击根塌缩为 `9` 个包（`9/21` ≈ `0.428571`）；`44/47`（`0.936170`）事件属于多根共同受击组（`10/13` 组） |
 | `G2a` T1-21 发布频率 vs. 暴露天数 | `DEFEATED` | `activity_prior_365d` 有符号 rho² = `0.044603`（`p = 206/2001` ≈ `0.102949`）劣于 `B2_transitive`（`0.120217`） |
-| `G2b` 组内超额滞后 | `DEFEATED` | 全部多根组（`n=44`）有符号 rho² = `0.013084`（`p = 308/667` ≈ `0.461769`）；非信息性（`n=40`）`0.037386` |
-| `G2` 步速耦合总判 | **`RETRACTED`** | 全部 9 个非信息性多根组（`openssl`/`rustls`/`h2`/`hashbrown`/`tracing-subscriber`）组内滞后跨度 `<= 0.004761` 天（`9/13` 组跨度严格为 `0`），`R2+R3` 足以解释 |
+| `G2b` 组内超额滞后 | `DEFEATED` | 全部多根组（`n=44`，`19` 根聚类）有符号 rho² = `0.013084`（root-cluster `p = 1060/2001` ≈ `0.529735`）；非信息性（`n=40`，`18` 根聚类）`0.037386`（`p = 216/667` ≈ `0.323838`） |
+| `G2` 步速耦合总判 | **`RETRACTED`** | 全部 9 个非信息性多根组（`openssl`/`rustls`/`h2`/`hashbrown`/`tracing-subscriber`）**组内清除时间极差（spread）`<= 0.004761` 天**（`9/13` 组极差严格为 `0`；绝对延迟可长达如 `hashbrown` 的 `24.277083` 天），`R2+R3` 足以解释 |
 | `G3` N1-04 更新速率分离 | **`SUPPLY_LIMITED`** | 快照仅含发布频次 `activity_prior_365d`，无独立认知/治理 `updateRate(t)` 时序 |
 
 > **诚实边界与撤回理由**：

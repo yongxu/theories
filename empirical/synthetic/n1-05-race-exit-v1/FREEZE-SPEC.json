@@ -6,7 +6,7 @@
   },
   "locked_sha256": {
     "PROTOCOL.md": "c9e44319fe5c38885ceb10ed1e31c07225b9e41d58ba7706e524c4355ee3c356",
-    "run_comparison.py": "d142b4af9cb66c6284b5f83e214dbed3386a509f2e974ed68b2e6904262c8945",
+    "run_comparison.py": "97a9643d1082ad1b2f6b2616e2e90b3f33f47f10e38f17714261b28d0d01144b",
     "test_comparison.py": "229b10bf1a5eb59a287068db09df608f73725e41ea208f5fd1a040f12cf9041f"
   },
   "schema": "n1-05-race-exit-v1-freeze",

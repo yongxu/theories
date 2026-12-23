@@ -34,7 +34,7 @@
    - Over world states `W = {0, 1, 2, 3}` with exact `Fraction` priors (uniform, skewed, concentrated):
      - **Privileged-info condition**: authority observes `sig_fine(w) = w`; fixed rule observes `sig_coarse(w) = w // 2`.
      - **Info-equalized null control**: both observe `sig_fine(w) = w` with identical feasible action set, budget, and loss matrix. Predicted gap: identically `0`.
-     - **Coordination residual control**: both observe `sig_fine(w) = w`, but authority can enact a joint action unavailable to uncoordinated fixed rules under the same budget. Predicted gap: strictly positive.
+     - **Coordination residual control**: within the exact same `(worlds, prior, sig_fine, loss_matrix)` game, both regimes observe `sig_fine(w) = w`, while the uncoordinated regime is restricted to unilateral actions `(0, 1)` instead of full joint actions `(0, 1, 2, 3)`. Predicted gap: strictly positive.
 
 4. **H4 (Overstay / failed-sunset boundary & finite-horizon trap)**
    - Sweep post-shock duration `post in 0..24` and `recall_cost in {0, 4, 12, 24, 48}` with fixed `shock_window=4, overhead_expand=6, overhead_maintain=3, lock_in_drag=4`.
@@ -42,5 +42,5 @@
    - Confirm both the overstay failure zone (`expand_sunset < maintain < expand_permanent`) and the short-horizon recall trap (`expand_permanent < expand_sunset`).
 
 5. **H5 (Rival baselines: budget-matched buffer & delayed sunset)**
-   - **Delayed sunset** (`slip in {0, 1, 2, 4, 8, 12}` extra rounds before stepping down): locate the exact slip threshold where temporary authority loses to `maintain`.
+   - **Delayed sunset** (`slip in {0, 1, 2, 4, 8, 12, 13, 16}` extra rounds before stepping down): locate both the tie threshold (`c_slip == c_maint`) and the exact strict-loss threshold (`c_slip > c_maint`).
    - **Budget-matched `maintain_plus_buffer`**: grant `maintain` an equivalent one-time `recall_cost` mitigation credit during the shock window, reporting transparently where `expand_sunset` retains an advantage versus where it loses.

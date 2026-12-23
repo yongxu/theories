@@ -18,10 +18,11 @@ population persists under single-version hits, this module separates:
    collapse on the next shock hitting that class, whereas irreversible
    retirement of an old variant frees capacity to introduce a distinct class
    and restores survival.
-3. **Pace-vs-cognitive-update gap**: when deployment outpaces model/cognitive
-   update (`updateRate < deployRate`), unrevised drift grows strictly and
-   unboundedly; exponential complexity growth outpaces every linear update
-   schedule.
+3. **Pace-vs-cognitive-update gap**: when starting from non-negative drift
+   (`hInit : s0.modelUpdate ≤ s0.deployment`) and deployment outpaces
+   model/cognitive update (`updateRate < deployRate`), unrevised drift grows
+   strictly and unboundedly; exponential complexity growth outpaces every
+   linear update schedule.
 4. **Situational counter-theorem (N1-04)**: slow/linear updating is *not* a
    universal law. From any positive drift, either crisis adaptation (raising
    `updateRate > deployRate`) or deployment slowdown (lowering

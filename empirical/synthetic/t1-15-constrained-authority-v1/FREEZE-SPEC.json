@@ -5,9 +5,9 @@
     "model_world": "NEVER_CERTIFIED_BY_FINITE_LOGS"
   },
   "locked_sha256": {
-    "PROTOCOL.md": "1176677cbbdb759ac5109ed985d79ff93971ef50d91a64b69581edebeeff7798",
-    "run_authority_study.py": "425a9d0ddd2e570b0797b665d8d8ec79645b3d9a13fb7eb0a45c6ee3d2b24148",
-    "test_authority_study.py": "1e443ad7b3ab3cef8193507d105f06ede0f8cc488a57ede2ca8c1172e2459d22"
+    "PROTOCOL.md": "d2a3b293c35d0cceecfff89caf7c6430e65a795954cc00cb1a8314906497380c",
+    "run_authority_study.py": "ed06cb93b04e25fd97878299c5b0e9b7abf005d571f92e00f4fd7d0dbdb4b8e5",
+    "test_authority_study.py": "ea11fb2a165fafc6afb60da628e22166249581ab88fd7c6d39730ee9cebeee48"
   },
   "schema": "t1-15-constrained-authority-freeze/v1",
   "standing": "author-built-controlled"

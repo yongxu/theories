@@ -24,7 +24,7 @@
     "model_world": "NEVER_CERTIFIED_BY_FINITE_LOGS"
   },
   "freeze_spec_path": "empirical/synthetic/n1-05-race-exit-v1/FREEZE-SPEC.json",
-  "freeze_spec_sha256": "5c80e303dff4972719f9186e69e9a020217cdc0e3f17eaafa9de61c197ed77ee",
+  "freeze_spec_sha256": "b0dc966d0c683508283d263af3ecc5e3f5d5331c1127e1ea65998218481ca0e3",
   "n_arms": 5,
   "n_conditions_per_arm": 500,
   "overall_verdict": "STRUCTURAL_SEPARATION_CONFIRMED_AUTHOR_BUILT",
@@ -34,5 +34,15 @@
   "schema": "empirical-audit-status/v1",
   "standing": "author-built-controlled",
   "summary_path": "empirical/synthetic/n1-05-race-exit-v1/results/comparison_summary.json",
-  "summary_sha256": "bba9956caf3cb8cdd69eb44e4b918c8b658e933f3f2a292d6795c64c9f7ed1b1"
+  "summary_sha256": "bba9956caf3cb8cdd69eb44e4b918c8b658e933f3f2a292d6795c64c9f7ed1b1",
+  "verdict_checks": {
+    "all_negative_controls_fail_as_expected": true,
+    "baseline_e2_and_e3_both_unique": true,
+    "capture_completed_by_pause_nonempty": true,
+    "insulated_pause_all_below_saddle": true,
+    "witness_decouple_only_separates": true,
+    "witness_e2_only_separates": true,
+    "witness_e3_only_capture_separates": true,
+    "witness_e3_only_cost_separates": true
+  }
 }

@@ -38,8 +38,8 @@
 ### 3. Astra 证伪判据（信息拉平零对照）
 
 - `equalInfoEliminatesAdvantage`：当权威与分散规则面对同一世界列表、代价函数、可行策略族与观测信号（`∀ w, sigAuth w = sigDec w`）时，二者最优损失恒相等，优势精确归零。
-- `privilegedInfoGapVanishesWhenEqualized`：细信号 `id` 相对粗信号有 `10` 的损失差，一旦拉平信号立即归零。
-- `coordinationGapSurvivesEqualInfo`：在 `sharedInfo = true` 的 `expandWinsScenario` 中，临时可逆协调仍严格优于固定规则——区分「信息垄断」与「协调容量」。
+- `privilegedInfoGapVanishesWhenEqualized`：细信号 `id` 相对粗信号有 `10` 的损失差；第三合取项为同策略具体 `rfl` 核验，一般性结论由 `equalInfoEliminatesAdvantage` 证明。
+- `coordinationGapSurvivesEqualInfo`：在元数据 `sharedInfo = true` 的 `expandWinsScenario` 中，`surgeCapExpand = 10` 高于 `surgeCapMaintain = 5`（注：`sharedInfo` 与 `budget` 为元数据，不约束 `regimeCost`），用于示意预设容量差下的场景成本优势，而非在同一策略博弈内隔离协调效应。
 
 ### 4. 临时可逆权威胜出充要条件与超期失败见证
 
@@ -54,7 +54,7 @@
 
 - **H1**：复算 `48/49`、穷举 `1024` 种单调 5 步前缀在库存 `10` 全军覆没（`11` 可行）、穷举 `500` 种前 4 步试探在库存 `3` 全军覆没（`4` 可行），并记录 `2` 人/9 轮与 `24` 人/108 轮排外账本。
 - **H2**：在 `13 × 7 = 91` 个同约束需求格上验证 `expand_sunset`、`maintain`、`contract` 各有非空严格胜出区域。
-- **H3**：在均匀、偏态、双峰三组先验下，特权信息差均严格为正，拉平信号后精确归零（`0/1`）；同信息协调对照保留严格正余量。
+- **H3**：在均匀、偏态、双峰三组先验下，特权信息差均严格为正，拉平信号后精确归零（`0/1`）；同一 `(worlds, prior, sig_fine, loss_matrix)` 博弈内将无协调组的可行动作限制为 `(0, 1)` 后保留严格正余量。
 - **H4**：按 `recall_cost ∈ {0, 4, 12, 24, 48}` 与 `post ∈ 0..24` 给出精确回本阈值 `recall_cost / 7`，并定位超期失败区与短视野陷阱区。
 - **H5**：对照基线——日落延迟（`slip`）达阈值后临时扩权反转输给 `maintain`；将 `recall_cost` 作为等价减损额度补给 `maintain` 后，视成本高低出现清晰胜负翻转。
 

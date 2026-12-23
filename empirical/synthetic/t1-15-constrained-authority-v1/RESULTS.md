@@ -12,9 +12,9 @@
 |---|---|---|
 | H1 `rB` thresholds & exclusion | `PASS` | direct `0/1`, mono `0/1024` at 10 vs ok at 11, rev `0/500` at 3 vs ok at 4; excluded `2`/9r |
 | H2 Symmetric 3-mode grid | `PASS` | expand_sunset `6/13`, maintain `30/91`, contract `12/91`, expand_permanent `1/13` |
-| H3 Astra info-equalized null | `PASS` | all privileged gaps > 0 (`True`), all equalized gaps == 0 (`True`), equal-info coord residual `84` |
+| H3 Astra info-equalized null | `PASS` | all privileged gaps > 0 (`True`), all equalized gaps == 0 (`True`), same-game restricted-action coord residual > 0 (`True`) |
 | H4 Overstay & recall trap | `PASS` | overstay failure cells `60`, short-horizon trap cells `14` |
-| H5 Rival baselines | `PASS` | sunset delay loses to maintain at slip `12` rounds; budget-matched credit flips winner across recall costs |
+| H5 Rival baselines | `PASS` | sunset delay ties maintain at slip `12` rounds (`160 == 160`) and strictly loses at slip `13` rounds; budget-matched credit flips winner across recall costs |
 
 ## H1 Details (`rB` Quota Transition)
 

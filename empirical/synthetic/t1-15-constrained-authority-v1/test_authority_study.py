@@ -60,7 +60,8 @@ class TestConstrainedAuthorityStudy(unittest.TestCase):
         self.assertEqual(h3["verdict"], "PASS")
         self.assertTrue(h3["all_privileged_gaps_positive"])
         self.assertTrue(h3["all_equalized_gaps_zero"])
-        self.assertGreater(h3["coordination_residual_control"]["residual_advantage"], 0)
+        self.assertTrue(h3["coordination_residual_control"]["same_game_worlds_signal_loss"])
+        self.assertTrue(h3["coordination_residual_control"]["all_gaps_positive"])
 
     def test_h4_overstay_and_horizon_boundaries(self) -> None:
         h4 = study.evaluate_h4_sunset_boundaries()
@@ -71,7 +72,10 @@ class TestConstrainedAuthorityStudy(unittest.TestCase):
     def test_h5_rival_baselines(self) -> None:
         h5 = study.evaluate_h5_rival_baselines()
         self.assertEqual(h5["verdict"], "PASS")
-        self.assertIsNotNone(h5["first_delay_losing_to_maintain"])
+        self.assertEqual(h5["first_delay_tie_or_loss"], 12)
+        self.assertEqual(h5["first_delay_strictly_losing_to_maintain"], 13)
+        self.assertEqual(h5["first_delay_losing_to_maintain"], 13)
+        self.assertEqual(study.verify_freeze(), [])
 
     def test_artifacts_freeze_and_hashes_consistent(self) -> None:
         freeze = json.loads((STUDY_DIR / "FREEZE-SPEC.json").read_text(encoding="utf-8"))

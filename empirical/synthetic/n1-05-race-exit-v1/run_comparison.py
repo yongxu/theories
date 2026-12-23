@@ -784,6 +784,49 @@ def main(argv: list[str] | None = None) -> int:
     RESULTS_MD_PATH.write_text(render_results_md(summary), encoding="utf-8")
 
     base = summary["arms"]["baseline_embedded_uninsulated"]
+    part = base["e2_vs_e3_partition"]
+    wit = summary["lean_witness_mirror"]
+    nc = summary["negative_controls"]
+    cap_zones = summary["capture_on_pause_map"]["zone_counts"]
+    verdict_checks = {
+        "baseline_e2_and_e3_both_unique": part["e2_only"] > 0 and part["e3_only"] > 0,
+        "witness_e2_only_separates": (
+            wit["witnessE2Only"]["pauseE2"] is True
+            and wit["witnessE2Only"]["slowdownE3"] is False
+            and wit["witnessE2Only"]["decouple"] is False
+            and wit["witnessE2Only"]["race"] is False
+        ),
+        "witness_e3_only_cost_separates": (
+            wit["witnessE3OnlyCost"]["slowdownE3"] is True
+            and wit["witnessE3OnlyCost"]["pauseE2"] is False
+        ),
+        "witness_e3_only_capture_separates": (
+            wit["witnessE3OnlyCapture"]["slowdownE3"] is True
+            and wit["witnessE3OnlyCapture"]["pauseE2"] is False
+        ),
+        "witness_decouple_only_separates": (
+            wit["witnessDecoupleOnly"]["decouple"] is True
+            and wit["witnessDecoupleOnly"]["pauseE2"] is False
+            and wit["witnessDecoupleOnly"]["slowdownE3"] is False
+            and wit["witnessDecoupleOnly"]["race"] is False
+        ),
+        "all_negative_controls_fail_as_expected": (
+            all(not v for v in nc["nc_zero_tempo_positive_stock"].values())
+            and all(not v for v in nc["nc_zero_budget_high_cost"].values())
+            and all(not v for v in nc["nc_already_past_ceiling"].values())
+            and nc["nc_decisive_advantage_deterrence"]["deterrence_holds"] is False
+            and nc["nc_prisoners_dilemma_trust"]["any_belief_makes_coop_best"] is False
+        ),
+        "capture_completed_by_pause_nonempty": cap_zones["capture_completed_by_pause"] > 0,
+        "insulated_pause_all_below_saddle": (
+            summary["capture_on_pause_map"]["insulated_all_below_saddle_at_8_steps"] is True
+        ),
+    }
+    derived_verdict = (
+        "STRUCTURAL_SEPARATION_CONFIRMED_AUTHOR_BUILT"
+        if all(verdict_checks.values())
+        else "DEFEATED"
+    )
     status = {
         "schema": "empirical-audit-status/v1",
         "experiment_id": "N1-05-RACE-EXIT-V1",
@@ -796,9 +839,10 @@ def main(argv: list[str] | None = None) -> int:
         "n_conditions_per_arm": base["n_conditions"],
         "n_arms": len(summary["arms"]),
         "baseline_counts": base["success_counts"],
-        "baseline_e2_vs_e3": base["e2_vs_e3_partition"],
-        "capture_on_pause_zones": summary["capture_on_pause_map"]["zone_counts"],
-        "overall_verdict": "STRUCTURAL_SEPARATION_CONFIRMED_AUTHOR_BUILT",
+        "baseline_e2_vs_e3": part,
+        "capture_on_pause_zones": cap_zones,
+        "verdict_checks": verdict_checks,
+        "overall_verdict": derived_verdict,
         "freeze_spec_path": "empirical/synthetic/n1-05-race-exit-v1/FREEZE-SPEC.json",
         "freeze_spec_sha256": _sha256_file(FREEZE_PATH),
         "summary_path": "empirical/synthetic/n1-05-race-exit-v1/results/comparison_summary.json",

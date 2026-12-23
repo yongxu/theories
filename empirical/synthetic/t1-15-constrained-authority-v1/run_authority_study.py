@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from fractions import Fraction
+import argparse
 import hashlib
 import itertools
 import json
@@ -413,12 +414,28 @@ def evaluate_h3_astra_kill_criterion() -> dict[str, Any]:
             }
         )
 
-    # Coordination residual control under equalized fine info
-    coord_expand = mode_cost(mode="expand_sunset", horizon=12, shock_window=4, shock_demand=10, steady_demand=4)
-    coord_maintain = mode_cost(mode="maintain", horizon=12, shock_window=4, shock_demand=10, steady_demand=4)
-    coord_gap = coord_maintain - coord_expand
+    # Coordination residual control INSIDE the SAME (worlds, prior, sig_fine, loss_matrix) game:
+    # hold information, worlds, and costs fixed while restricting the uncoordinated regime's
+    # feasible action set from full joint actions (0, 1, 2, 3) to unilateral actions (0, 1).
+    uncoordinated_actions = (0, 1)
+    coord_rows: list[dict[str, Any]] = []
+    all_coord_positive = True
+    for pname, prior in priors.items():
+        coord_auth = optimal_expected_loss(worlds, prior, sig_fine, loss_matrix, actions)
+        coord_dec = optimal_expected_loss(worlds, prior, sig_fine, loss_matrix, uncoordinated_actions)
+        c_gap = coord_dec - coord_auth
+        if c_gap <= Fraction(0, 1):
+            all_coord_positive = False
+        coord_rows.append(
+            {
+                "prior": pname,
+                "coordinated_auth_loss": frac_str(coord_auth),
+                "uncoordinated_dec_loss": frac_str(coord_dec),
+                "residual_gap": frac_str(c_gap),
+            }
+        )
 
-    passed = all_privileged_positive and all_equalized_zero and coord_gap > 0
+    passed = all_privileged_positive and all_equalized_zero and all_coord_positive
     return {
         "verdict": "PASS" if passed else "DEFEATED",
         "info_equalized_rows": rows,
@@ -426,10 +443,12 @@ def evaluate_h3_astra_kill_criterion() -> dict[str, Any]:
         "all_equalized_gaps_zero": all_equalized_zero,
         "coordination_residual_control": {
             "shared_info": True,
-            "expand_sunset_cost": coord_expand,
-            "maintain_cost": coord_maintain,
-            "residual_advantage": coord_gap,
-            "interpretation": "When both regimes see identical state, authority advantage survives only if coordination/commitment adds feasible joint actions.",
+            "same_game_worlds_signal_loss": True,
+            "coordinated_actions": list(actions),
+            "uncoordinated_actions": list(uncoordinated_actions),
+            "all_gaps_positive": all_coord_positive,
+            "rows": coord_rows,
+            "interpretation": "Within the exact same (worlds, prior, sig_fine, loss_matrix) game, equalizing signals zeroes the gap when feasible actions match, while restricting uncoordinated feasible actions leaves a strictly positive residual gap.",
         },
     }
 
@@ -517,7 +536,7 @@ def evaluate_h4_sunset_boundaries() -> dict[str, Any]:
 
 
 def evaluate_h5_rival_baselines() -> dict[str, Any]:
-    slips = (0, 1, 2, 4, 8, 12, 16)
+    slips = (0, 1, 2, 4, 8, 12, 13, 16)
     horizon = 20
     shock_window = 4
     c_maint = mode_cost(
@@ -530,7 +549,8 @@ def evaluate_h5_rival_baselines() -> dict[str, Any]:
         lock_in_drag=4,
     )
     slip_rows: list[dict[str, Any]] = []
-    first_slip_loss: int | None = None
+    first_slip_tie_or_loss: int | None = None
+    first_slip_strict_loss: int | None = None
     for slip in slips:
         c_slip = mode_cost(
             mode="expand_sunset",
@@ -543,8 +563,12 @@ def evaluate_h5_rival_baselines() -> dict[str, Any]:
             sunset_delay=slip,
         )
         beats_maint = c_slip < c_maint
-        if not beats_maint and first_slip_loss is None:
-            first_slip_loss = slip
+        ties_maint = c_slip == c_maint
+        strictly_loses = c_slip > c_maint
+        if not beats_maint and first_slip_tie_or_loss is None:
+            first_slip_tie_or_loss = slip
+        if strictly_loses and first_slip_strict_loss is None:
+            first_slip_strict_loss = slip
         slip_rows.append(
             {
                 "sunset_delay_rounds": slip,
@@ -552,6 +576,8 @@ def evaluate_h5_rival_baselines() -> dict[str, Any]:
                 "maintain_cost": c_maint,
                 "margin_over_maintain": c_maint - c_slip,
                 "beats_maintain": beats_maint,
+                "ties_maintain": ties_maint,
+                "strictly_loses_to_maintain": strictly_loses,
             }
         )
 
@@ -587,14 +613,16 @@ def evaluate_h5_rival_baselines() -> dict[str, Any]:
         )
 
     passed = (
-        first_slip_loss is not None
+        first_slip_strict_loss is not None
         and any(r["expand_still_wins"] for r in credit_rows)
         and any(not r["expand_still_wins"] for r in credit_rows)
     )
     return {
         "verdict": "PASS" if passed else "DEFEATED",
         "delayed_sunset_sweep": slip_rows,
-        "first_delay_losing_to_maintain": first_slip_loss,
+        "first_delay_tie_or_loss": first_slip_tie_or_loss,
+        "first_delay_strictly_losing_to_maintain": first_slip_strict_loss,
+        "first_delay_losing_to_maintain": first_slip_strict_loss,
         "budget_matched_maintain_credit": credit_rows,
     }
 
@@ -655,9 +683,9 @@ def render_results_md(summary: dict[str, Any]) -> str:
         "|---|---|---|",
         f"| H1 `rB` thresholds & exclusion | `{h1['verdict']}` | direct `{h1['direct_1_to_5']['stock_48_final_level']}/{h1['direct_1_to_5']['stock_49_final_level']}`, mono `{h1['monotone_step']['survivors_at_stock_10']}/{h1['monotone_step']['exhausted_prefixes_at_stock_10']}` at 10 vs ok at 11, rev `{h1['reversible_step_and_return']['survivors_at_stock_3']}/{h1['reversible_step_and_return']['exhausted_prefixes_at_stock_3']}` at 3 vs ok at 4; excluded `{h1['reversible_step_and_return']['excluded_untaught_per_9r_cycle']}`/9r |",
         f"| H2 Symmetric 3-mode grid | `{h2['verdict']}` | expand_sunset `{h2['strict_win_fractions']['expand_sunset']}`, maintain `{h2['strict_win_fractions']['maintain']}`, contract `{h2['strict_win_fractions']['contract']}`, expand_permanent `{h2['strict_win_fractions']['expand_permanent']}` |",
-        f"| H3 Astra info-equalized null | `{h3['verdict']}` | all privileged gaps > 0 (`{h3['all_privileged_gaps_positive']}`), all equalized gaps == 0 (`{h3['all_equalized_gaps_zero']}`), equal-info coord residual `{h3['coordination_residual_control']['residual_advantage']}` |",
+        f"| H3 Astra info-equalized null | `{h3['verdict']}` | all privileged gaps > 0 (`{h3['all_privileged_gaps_positive']}`), all equalized gaps == 0 (`{h3['all_equalized_gaps_zero']}`), same-game restricted-action coord residual > 0 (`{h3['coordination_residual_control']['all_gaps_positive']}`) |",
         f"| H4 Overstay & recall trap | `{h4['verdict']}` | overstay failure cells `{h4['overstay_failure_zone_cells']}`, short-horizon trap cells `{h4['short_horizon_trap_cells']}` |",
-        f"| H5 Rival baselines | `{h5['verdict']}` | sunset delay loses to maintain at slip `{h5['first_delay_losing_to_maintain']}` rounds; budget-matched credit flips winner across recall costs |",
+        f"| H5 Rival baselines | `{h5['verdict']}` | sunset delay ties maintain at slip `{h5['first_delay_tie_or_loss']}` rounds (`160 == 160`) and strictly loses at slip `{h5['first_delay_strictly_losing_to_maintain']}` rounds; budget-matched credit flips winner across recall costs |",
         "",
         "## H1 Details (`rB` Quota Transition)",
         "",
@@ -706,17 +734,62 @@ def write_freeze_spec() -> None:
     FREEZE_PATH.write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n", encoding="utf-8")
 
 
-def main() -> None:
+def verify_freeze() -> list[str]:
+    if not FREEZE_PATH.is_file():
+        return [f"Missing {FREEZE_PATH.name}"]
+    spec = json.loads(FREEZE_PATH.read_text(encoding="utf-8"))
+    locked = spec.get("locked_sha256", {})
+    errors: list[str] = []
+    if not locked:
+        return ["Empty locked_sha256 in FREEZE-SPEC.json"]
+    for rel, expected in locked.items():
+        if rel.startswith("/") or ".." in Path(rel).parts:
+            errors.append(f"Non-local path in locked_sha256: {rel}")
+            continue
+        if rel.startswith(("formal/", "mirror/", "wen/")):
+            errors.append(f"Forbidden cross-dir path in locked_sha256: {rel}")
+            continue
+        target = STUDY_DIR / rel
+        if not target.is_file():
+            errors.append(f"Missing locked file: {rel}")
+            continue
+        actual = sha256_file(target)
+        if actual != expected:
+            errors.append(f"SHA-256 mismatch for {rel}: expected {expected}, got {actual}")
+    return errors
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--check-freeze", action="store_true", help="verify FREEZE-SPEC.json hashes only")
+    parser.add_argument("--write-freeze", action="store_true", help="explicitly refreeze local protocol/code hashes")
+    args = parser.parse_args(argv)
+
+    if args.check_freeze:
+        errors = verify_freeze()
+        if errors:
+            for err in errors:
+                print(err)
+            return 1
+        print("FREEZE-SPEC.json OK")
+        return 0
+
+    if args.write_freeze:
+        write_freeze_spec()
+    else:
+        errors = verify_freeze()
+        if errors:
+            for err in errors:
+                print(err)
+            return 1
+
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     summary = build_summary()
     SUMMARY_PATH.write_text(json.dumps(summary, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     RESULTS_MD_PATH.write_text(render_results_md(summary), encoding="utf-8")
 
-    # Lock only experiment-local protocol/code files
-    write_freeze_spec()
-
     summary_sha = sha256_file(SUMMARY_PATH)
-    results_sha = sha256_file(RESULTS_PATH := RESULTS_MD_PATH)
+    results_sha = sha256_file(RESULTS_MD_PATH)
     freeze_sha = sha256_file(FREEZE_PATH)
 
     status = {
@@ -744,7 +817,8 @@ def main() -> None:
         ],
     }
     STATUS_PATH.write_text(json.dumps(status, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
