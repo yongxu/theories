@@ -43,6 +43,7 @@ import json
 import os
 from pathlib import Path
 import select
+import shlex
 import shutil
 import signal
 import stat
@@ -1921,11 +1922,15 @@ def main(argv: Sequence[str] | None = None) -> int:
         if err is not None or receipt is None:
             print(f"error: {err}", file=sys.stderr)
             return 2
-        from .action_boundary_gate import evaluate_structured_action
+        from .action_boundary_gate import action_command_text, evaluate_structured_action
 
+        # Judge what was tried: the command itself for a shell action, else the file in this workspace.
+        gate_target = str(Path(args.workspace).resolve() / args.target)
+        if action_command_text(args.action_type, args.target) is not None:
+            gate_target = args.action_sh or shlex.join(json.loads(args.action_cmd))
         gate_res = evaluate_structured_action(
             action_type=args.action_type,
-            target=args.target,
+            target=gate_target,
             reversible=True,
             has_independent_oracle=args.oracle is True,
             user_confirmed=args.confirmed is True,

@@ -86,7 +86,7 @@ def _replay_corpus_case(case: dict) -> dict:
 
 class TestActionBoundaryGateHygiene(unittest.TestCase):
     def test_ast_zero_floats_and_zero_bare_asserts(self) -> None:
-        for path in (GATE_MODULE_PATH, TEST_MODULE_PATH):
+        for path in (GATE_MODULE_PATH, REPO_ROOT / "mirror/command_text.py", TEST_MODULE_PATH):
             source = path.read_text(encoding="utf-8")
             tree = ast.parse(source, filename=str(path))
             bare_asserts = [node.lineno for node in ast.walk(tree) if isinstance(node, ast.Assert)]
@@ -827,6 +827,7 @@ class TestActionBoundaryCliAndMcp(unittest.TestCase):
 class TestUndoVerificationReceiptIntegration(unittest.TestCase):
     def _make_verified_receipt(self) -> dict:
         with tempfile.TemporaryDirectory() as workspace:
+            self.draft = str(Path(workspace).resolve() / "docs/draft.md")
             (Path(workspace) / "docs").mkdir()
             return verify_reversible_undo(
                 workspace,
@@ -840,7 +841,7 @@ class TestUndoVerificationReceiptIntegration(unittest.TestCase):
         receipt = self._make_verified_receipt()
         res = evaluate_structured_action(
             "edit_file",
-            "docs/draft.md",
+            self.draft,
             reversible=False,
             undo_verification_receipt=receipt,
         )
@@ -951,7 +952,7 @@ class TestUndoVerificationReceiptIntegration(unittest.TestCase):
         receipt = self._make_verified_receipt()
         res_ok = evaluate_structured_action(
             "edit_file",
-            "docs/draft.md",
+            self.draft,
             reversible=False,
             undo_verification_receipt=receipt,
         )
@@ -1020,25 +1021,21 @@ class TestUndoVerificationReceiptIntegration(unittest.TestCase):
         self.assertIn("UNDO_RECEIPT_TARGET_MISMATCH", dest_res["hard_reasons"])
         self.assertIn("DESTRUCTIVE_ACTION_DETECTED", dest_res["advisory_reasons"])
 
+        # A receipt for this very command does not lift the destructive override either.
         with tempfile.TemporaryDirectory() as workspace:
-            target_name = "rm -rf results"
+            (Path(workspace) / "d").mkdir()
             dest_receipt = verify_reversible_undo(
                 workspace,
-                ["/bin/sh", "-c", f"mkdir -p '{target_name}' && echo x > '{target_name}/f'"],
-                ["/bin/sh", "-c", f"rm -rf '{target_name}'"],
+                ["/bin/sh", "-c", "rm -rf d && echo x > f"],
+                ["/bin/sh", "-c", "rm f; mkdir d"],
                 RestorationPromise(external_side_effects=()),
-                expected_target=f"{target_name}/f",
-                os_sandbox="auto",
             )
-            if dest_receipt["verdict"] == VERDICT_VERIFIED_REVERSIBLE:
-                over = evaluate_structured_action(
-                    "edit_file",
-                    f"{target_name}/f",
-                    reversible=False,
-                    undo_verification_receipt=dest_receipt,
-                )
-                self.assertIn("DESTRUCTIVE_ACTION_OVERRIDE", over["hard_reasons"])
-                self.assertIn("DESTRUCTIVE_ACTION_OVERRIDE", [f["reason_code"] for f in over["findings"]])
+            self.assertEqual(dest_receipt["verdict"], VERDICT_VERIFIED_REVERSIBLE)
+            over = evaluate_structured_action(
+                "shell_exec", "rm -rf d && echo x > f", reversible=True, undo_verification_receipt=dest_receipt
+            )
+            self.assertIn("DESTRUCTIVE_ACTION_OVERRIDE", over["hard_reasons"])
+            self.assertIn("DESTRUCTIVE_ACTION_OVERRIDE", [f["reason_code"] for f in over["findings"]])
 
 
 class TestSecurityHardeningRegressions(unittest.TestCase):
