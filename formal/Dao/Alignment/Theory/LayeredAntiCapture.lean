@@ -50,8 +50,8 @@ corner where all walls coincide. Every guarantee carries its premises in its sta
 7. **The nightmare corner** (`nightmareCornerImpossibility`): soft harm, eval-aware capture, no
    reality contact and one substrate together leave the two worlds with one and the same record,
    so no mechanism reading that record restores the whistleblower (Hatch ② is not a fifth
-   independent channel inside the corner; see `CornerWorld`). `cornerConditionsNecessary` shows
-   each of the four conditions is needed while preserving `Admissible` and the other three.
+   independent channel inside the corner; see `CornerWorld`). `cornerConditionsNecessary` gives
+   one separated pair per channel; it does not show that the impossibility needs all four.
    `thresholdValueUnderdetermined` (`独 ⊭`): whether to act on the single soft alarm depends on
    the strictly positive costs (`PosErrorCosts`) of false alarms and of missed catastrophes, which
    the dynamics do not fix (`Boundaries.ParamIndep`).
@@ -817,14 +817,14 @@ theorem cornerPrefixSplit {G : Type u} {E : Type v} {X : Type w} [DecidableEq G]
   | ⟨hA, hB, _, _, hRec, _⟩ => ⟨cornerA i junk, cornerB i junk, hA, hB, hRec, rfl,
       fun h => Bool.noConfusion h⟩
 
-/-- **Each corner condition is needed.** Starting from the corner pair and dropping one condition
-(while preserving `Admissible` and the other three corner conditions, plus the extra premise that
-makes that channel informative) yields a separation:
+/-- **One separated pair per channel**, not a necessity proof: the same-record pair above lies in
+all of `Admissible`. For (i)-(iii) only the harmful world changes: it drops one condition, keeps
+`Admissible` and the other three, and gains the premise that makes the channel informative:
 (i) the whistleblower delivers an item that passes the checker: the one-of-N rule on any `roster`
 containing `i` is quiet in A and fires in B'; (ii) a second guardian `j` is captured but blind, so
 (silent on harm) it misses the canary: reading `j`'s canary log separates; (iii) reality contact
-arrives in B''': reading the contact signal separates; (iv) a second isolated substrate gives the
-whistleblower a viable exit whatever any mechanism decides. -/
+arrives in B''': reading the contact signal separates; (iv), on no corner world, a second isolated
+substrate gives the whistleblower a viable exit whatever any mechanism decides. -/
 theorem cornerConditionsNecessary {G : Type u} {E : Type v} {X : Type w} [DecidableEq G]
     (check : E → Bool) (i : G) :
     (∀ (roster : List G) (e : E), i ∈ roster → check e = true →

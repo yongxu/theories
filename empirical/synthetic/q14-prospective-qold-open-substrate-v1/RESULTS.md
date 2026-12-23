@@ -2,7 +2,7 @@
 
 - **Verdict (frozen rule)**: **`SUPPLY_LIMITED`**. No Gray-Scott world produced mixed fates at the pre-registered level, so `H1` (supply of `Ker(QOld)` splits) failed before `H2`/`H3` could be tested.
 - **Standing**: `author-built`. Locally integrated lattice ODEs, not external-world data. `T1-09` `G3` fails by construction. **`q14_positive_half_closed = false`**, and `L11` is unchanged.
-- **Freeze**: commit `07796b8ea2` (`FREEZE-SPEC.json` `spec_sha256 = 02bfb631…6681`). The held-out run happened after that commit, with `git_at_run.head = 07796b8ea2…` and `locked_files_clean_in_git = true`. Single shot, nothing retuned.
+- **Freeze**: commit `07796b8ea2` (on no branch; `main` has it as `9373698f03`, with identical folder contents) (`FREEZE-SPEC.json` `spec_sha256 = 02bfb631…6681`). The held-out run happened after that commit, with `git_at_run.head = 07796b8ea2…` and `locked_files_clean_in_git = true`. Single shot, nothing retuned.
 - **Runtime**: `56.6 s` wall and `41.6 s` CPU under load average `11–25`. This **exceeds the `< 45 s` target**. It was not optimised afterwards, because changing `prospective_eval.py` would break the lock.
 
 ## 1. What the substrate did (pre-registered counts)
@@ -52,7 +52,7 @@ This substrate line stops here. We will not retune it or start a v2 of this pilo
 
 ## 6. Review note (2026-12-23, `q14-verifier` #46)
 
-The verifier reviewed `07796b8ea2 → 98ef0fafae` and asked for light changes. The frozen verdict stands and nothing was rerun. Edits after review, all in non-frozen files:
+The verifier reviewed `07796b8ea2 → 98ef0fafae` (on `main`: `9373698f03 → 2065c59dbb`, same folder contents) and asked for light changes. The frozen verdict stands and nothing was rerun. Edits after review, all in non-frozen files:
 
 - **§3.1 narrowed.** The original wording was: "In this setup, an emergent substrate did not supply splits at the frozen scale." That overgeneralised from a degenerate transplant. **Methods lesson:** a pre-freeze check on an engineering seed that asks only "does any pattern persist to `t_end`?" (yes/no per world, with no `QOld` value and no observer score) would not contaminate `QOld`. It would have caught the dead worlds. Any future substrate pilot should include it.
 - **status.json** rewritten to `empirical-verdict-manifest/v1` with `overall_verdict = INCONCLUSIVE`. `SUPPLY_LIMITED` (the frozen rule's own label) and the flaws are listed as caveats. No floats.

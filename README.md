@@ -20,9 +20,11 @@
 ## Local Checks and Offline Quickstart
 
 ```bash
-# 1. Single-entrypoint offline seed verification (core + firewall + bridges + parity + Mirror + EX9 + static gates)
+# 1. Offline seed verification. With no flags it runs four light checks: Lean import/axiom architecture audit, definition-graph audit, EX9 replay, static gates
 PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m mirror verify-seed
-# Include live independent Rust second-kernel check (requires nanoda_bin + lean4export on PATH)
+# The wider set (isolated Lean core build, bridges, parity, Mirror tests as well) needs the full profile and the built tools
+PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m mirror verify-seed --profile full
+# The four light checks plus a live independent Rust second-kernel check (requires nanoda_bin + lean4export on PATH)
 PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m mirror verify-seed --with-nanoda --json
 
 # 2. Run the zero-dependency Open Mirror demo, local web UI (127.0.0.1), or MCP server
