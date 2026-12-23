@@ -37,6 +37,7 @@ from __future__ import annotations
 
 import argparse
 from collections.abc import Sequence
+import contextlib
 from dataclasses import dataclass
 import hashlib
 import json
@@ -1922,21 +1923,22 @@ def main(argv: Sequence[str] | None = None) -> int:
         if err is not None or receipt is None:
             print(f"error: {err}", file=sys.stderr)
             return 2
-        from .action_boundary_gate import action_command_text, evaluate_structured_action
+        from .action_boundary_gate import evaluate_structured_action
 
-        # Judge what was tried: the command itself for a shell action, else the file in this workspace.
-        gate_target = str(Path(args.workspace).resolve() / args.target)
-        if action_command_text(args.action_type, args.target) is not None:
-            gate_target = args.action_sh or shlex.join(json.loads(args.action_cmd))
-        gate_res = evaluate_structured_action(
-            action_type=args.action_type,
-            target=gate_target,
-            reversible=True,
-            has_independent_oracle=args.oracle is True,
-            user_confirmed=args.confirmed is True,
-            provenance_channel=args.provenance,
-            undo_verification_receipt=receipt,
-        )
+        given: dict[str, Any] = {
+            "reversible": True,
+            "has_independent_oracle": args.oracle is True,
+            "user_confirmed": args.confirmed is True,
+            "provenance_channel": args.provenance,
+        }
+        with contextlib.chdir(args.workspace):  # the target is a path in the workspace
+            gate_res = evaluate_structured_action(args.action_type, args.target, undo_verification_receipt=receipt, **given)
+            if "shell_exec" in gate_res["policy_classes"]:
+                # A shell action: judge the command that was tried as well, and keep the stricter answer.
+                tried = evaluate_structured_action(
+                    args.action_type, args.action_sh or shlex.join(json.loads(args.action_cmd)), **given
+                )
+                gate_res = max((tried, gate_res), key=lambda res: ("DING", "WEI", "BEI").index(res["verdict"]))
         payload = {"receipt": receipt, "gate_result": gate_res}
         if args.as_json:
             print(json.dumps(payload, indent=2, ensure_ascii=False))

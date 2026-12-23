@@ -568,14 +568,14 @@ class TestFreezeDecouplingAndUnifiedStack(unittest.TestCase):
             rcpt_path = Path(tmp) / "undo_rcpt.json"
             rcpt_path.write_text(json.dumps(cli_rcpt), encoding="utf-8")
             ab_out = io.StringIO()
-            with contextlib.redirect_stdout(ab_out):
+            with contextlib.redirect_stdout(ab_out), contextlib.chdir(ws):
                 ab_rc = cli.main(
                     [
                         "action-boundary",
                         "--action-type",
                         "repo_mutation",
                         "--target",
-                        str(ws.resolve() / "tmp.txt"),
+                        "tmp.txt",
                         "--undo-receipt-json",
                         str(rcpt_path),
                         "--json",

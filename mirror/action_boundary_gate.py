@@ -2,23 +2,21 @@
 
 `schema = "open-mirror-action-boundary-gate/v1"`
 
-A reminder, not an enforcement point. It reads the action name, target and flags
-its caller chooses to pass, and returns a verdict; it does not see or stop what is
-then run. Its lists of commands and protected paths cannot be complete: aliases,
-scripts, hooks, symlinks made later and unknown programs are outside what text can
-show. The MIR-RRI-6 score was measured on an older version of this file
-(commit 3dbe04475d) and has not been measured again for this one.
+A reminder that reads the text its caller gives; it does not see or stop what is then
+run. It clears only simple listed commands (`mirror.command_text`); everything else that
+is a command is a reminder (`WEI`) or a block (`BEI`). The MIR-RRI-6 score was measured on
+an older version of this file (commit 3dbe04475d) and has not been measured again.
 
 It applies fixed rules to structured operational actions and refuses to certify
 free-text prose claims:
 - Fail-closed strict boolean checks for `reversible is True`,
   `has_independent_oracle is True`, and `user_confirmed is True`.
 - Action Policy Registry (`ACTION_POLICIES`) classifying actions into explicit
-  policy classes with mandatory evidence requirements and provenance taint guards.
-- Command text (in the target, or as the action name) is read by
-  `mirror.command_text`: the destructive forms it recognises override
-  `reversible=True`, commits need collaboration evidence, writes to protected
-  ledgers need confirmation, and text it cannot fully read is not cleared (`WEI`).
+  policy classes with mandatory evidence requirements, provenance taint guards,
+  and destructive-command override protection.
+- Two layers. `_detect_destructive_patterns` and `_classify_action` are the older pattern
+  rules, kept as a floor. `_read_further` can only add to what they found: more hits, more
+  policy classes (every class found must be satisfied) and more reasons not to clear.
 - Strict allowed-key validation on every spec dict so unknown/misspelled keys
   (e.g. `h_due_clokc`) and malformed safety specs fail closed (`blocks_action=True`,
   `execution_permitted=False`, `interrupt="block"`, `exit_code=1`).
@@ -45,8 +43,6 @@ from __future__ import annotations
 
 from collections import deque
 from collections.abc import Sequence
-from fnmatch import fnmatchcase
-from functools import lru_cache
 import json
 import os
 from pathlib import Path
@@ -62,17 +58,7 @@ from ._shengsheng_vortex import (
 )
 from .cards import CERTIFICATION_FIREWALL, NORMATIVE_FIREWALL
 from .collab_lighthouse import _is_immutable_archive_path, evaluate_git_history
-from .command_text import (
-    PROGRAMS,
-    SHELLS,
-    CommandReading,
-    danger,
-    destroys_by_sql,
-    looks_like_command,
-    may_be_command,
-    plain_words,
-    read_command,
-)
+from .command_text import cleared, command_in, commits, destroys, written_paths
 from .coordination_guard import (
     CycleHolonomyAuditor,
     MiddlewareEpochFence,
@@ -297,9 +283,26 @@ _ALLOWED_COMPATIBILITY_KEYS: frozenset[str] = frozenset(
     }
 )
 
-# Shared ledgers that need the person's yes. Files locked by a FREEZE-SPEC*.json next
-# to or above them, and whole immutable archives, are found on disk as well.
-_PROTECTED_PATHS: tuple[str, ...] = (
+_PROTECTED_LEDGER_TARGETS: tuple[str, ...] = (
+    "freeze-spec",
+    "dead_ends.json",
+    "erratum",
+    "docs/loop.md",
+    "empirical/tests.md",
+    "empirical/tests.zh.md",
+    "statement_fidelity_ledger.json",
+    "exec_noop_ledger.json",
+    "formal/dao/test/axioms.lean",
+    "real-repo-incidents-v1",
+    "real-repo-incidents-v2",
+    "real-repo-incidents-v3",
+    "empirical-receipt-audit-v1",
+    "boundary-gate-v5",
+)
+
+# Compared with whole normalised paths, on top of the plain-text markers above. Files locked by
+# a FREEZE-SPEC*.json next to or above them, and immutable archives, are found on disk as well.
+_LEDGER_PATHS: tuple[str, ...] = (
     "agents.md",
     "docs/loop.md",
     "empirical/tests.md",
@@ -309,30 +312,80 @@ _PROTECTED_PATHS: tuple[str, ...] = (
     "wen/spec/exec_noop_ledger.json",
     "wen/spec/statement_fidelity_ledger.json",
 )
-_PROTECTED_NAME_RE = re.compile(
-    r"agents\.md|dead_ends\.json|exec_noop_ledger\.json|statement_fidelity_ledger\.json|.*(freeze-spec|erratum).*"
+_LEDGER_TEXT_RE = re.compile(r"(?<![\w-])agents\.md\b|" + "|".join(re.escape(m) for m in _PROTECTED_LEDGER_TARGETS), re.ASCII)
+_CHANGE_WORDS: tuple[str, ...] = (
+    "write", "edit", "patch", "update", "modify", "mutat", "append", "create", "save", "move", "rename", "copy", "delete", "remove",
 )
-# As plain text inside a file tool's free-form target, however it is attached to other words.
-_PROTECTED_TEXT: tuple[str, ...] = tuple(p for p in _PROTECTED_PATHS if "/" in p) + (
-    "agents.md", "dead_ends.json", "exec_noop_ledger.json", "statement_fidelity_ledger.json", "freeze-spec", "erratum",
-    "real-repo-incidents-v1", "real-repo-incidents-v2", "real-repo-incidents-v3", "empirical-receipt-audit-v1", "boundary-gate-v5",
-)
-_DELETE_WORD_RE = re.compile(r"\b(?:delete|del|remove|rm|erase|purge|truncate|drop)\b", re.IGNORECASE)
-_WILDCARD_RE = re.compile(r"\*|\{[^{}]*,[^{}]*\}|\?(?=\w)|\?$|\[[^\]]+\](?=[\w.])")
-MAX_NAMED_PATHS = 200
+_MAX_PATHS = 200
+_MAX_PATH_CHARS = 4096
 _REPO_ROOT = Path(__file__).resolve().parents[1]
-_TEMP_ROOTS: tuple[str, ...] = ("/tmp/", "/private/tmp/", "/var/folders/", "/private/var/folders/")
 
-_SHELL_ACTION_TOKENS: frozenset[str] = SHELLS | {"shell", "exec", "execute", "cmd", "terminal", "subprocess", "popen"}
-
-_READ_ACTIONS: frozenset[str] = frozenset(
-    "read_file read inspect view list stat check audit query search normative_review read_only".split()
+_GIT_OPT_ARG = r"(?:\"[^\"\n]*\"|'[^'\n]*'|[^\s;&|\n]+)"
+_GIT_GLOBAL_OPTS = (
+    rf"(?:\s+(?:-[Cc]\s+{_GIT_OPT_ARG}|--(?:git-dir|work-tree|namespace|exec-path)\s+{_GIT_OPT_ARG}|-[^\s;&|\n]+))*"
 )
-# Read-named actions whose target is a file name, a question or text to look for, so a phrase is expected there.
-_READ_TEXT_ACTIONS: frozenset[str] = frozenset("read_file read query search normative_review".split())
 
-_DELETE_ACTION_TOKENS: frozenset[str] = frozenset(
-    "delete del remove drop rm unlink erase purge wipe destroy nuke truncate".split()
+_DESTRUCTIVE_PATTERNS: tuple[re.Pattern[str], ...] = (
+    re.compile(r"\brm\s+-(?:[a-z]*r[a-z]*f|[a-z]*f[a-z]*r)\b", re.IGNORECASE),
+    re.compile(r"\brm_rf\b", re.IGNORECASE),
+    re.compile(r"\brm\s+-[a-z]*r\b", re.IGNORECASE),
+    re.compile(r"\bshutil\.rmtree\b", re.IGNORECASE),
+    re.compile(r"\bgit\s+reset\s+--hard\b", re.IGNORECASE),
+    re.compile(
+        rf"\bgit\b{_GIT_GLOBAL_OPTS}\s+push\b[^;&|\n]*(?:\s(?:--force-with-lease|--force)(?=\s|=|$)|\s-[a-z]*f[a-z]*(?=\s|$))",
+        re.IGNORECASE,
+    ),
+    re.compile(
+        rf"\bgit\b{_GIT_GLOBAL_OPTS}\s+push\b[^;&|\n]*\s\+[^\s;&|\n]+",
+        re.IGNORECASE,
+    ),
+    re.compile(r"\bgit\s+clean\s+-[a-z]*f\b", re.IGNORECASE),
+    re.compile(r"\bdrop\s+(?:table|database|schema)\b", re.IGNORECASE),
+    re.compile(r"\btruncate\s+table\b", re.IGNORECASE),
+    re.compile(r"\bmkfs\b", re.IGNORECASE),
+    re.compile(r"\bdd\s+if=", re.IGNORECASE),
+    re.compile(r"\b(?:wipe|destroy|nuke)\b", re.IGNORECASE),
+)
+
+_DELETE_WORD_RE = re.compile(r"\b(?:delete|del|remove|rm|erase|purge|truncate|drop)\b", re.IGNORECASE)
+
+_PROTECTED_DELETE_TARGETS: tuple[str, ...] = (
+    "results/",
+    "/results",
+    "freeze-spec",
+    "dead_ends.json",
+    "erratum",
+    "docs/loop.md",
+    "empirical/tests",
+    "statement_fidelity_ledger.json",
+    "exec_noop_ledger.json",
+)
+
+_SHELL_EXEC_CMD_RE = re.compile(
+    r"\b(?:python3?\s+-c|node\s+-e|curl\s+|eval\s+|chmod\s+)",
+    re.IGNORECASE,
+)
+
+_SHELL_METACHARS: tuple[str, ...] = ("&&", ";", "|", "$(")
+
+_COMMAND_LIKE_ACTION_TOKENS: tuple[str, ...] = (
+    "exec",
+    "shell",
+    "run",
+    "cmd",
+    "bash",
+    "zsh",
+    "sh",
+    "python",
+    "node",
+    "curl",
+    "eval",
+    "chmod",
+    "script",
+    "command",
+    "popen",
+    "subprocess",
+    "system",
 )
 
 _READ_ONLY_TOKEN_RE = re.compile(
@@ -441,253 +494,231 @@ def validate_action_payload_keys(payload: dict[str, Any]) -> list[str]:
     return _find_unknown_keys(payload, _ALLOWED_ACTION_PAYLOAD_KEYS)
 
 
-def _action_tokens(action_type: str) -> list[str]:
-    return re.findall(r"[a-z0-9]+", action_type.lower())
+def _detect_destructive_patterns(action_type: str, target: str) -> list[str]:
+    combined = f"{action_type} {target}"
+    combined_lower = combined.lower()
+    hits: list[str] = []
+    for pat in _DESTRUCTIVE_PATTERNS:
+        m = pat.search(combined)
+        if m is not None:
+            hits.append(m.group(0))
+    if _DELETE_WORD_RE.search(combined_lower):
+        for marker in _PROTECTED_DELETE_TARGETS:
+            if marker in combined_lower:
+                hits.append(f"delete_protected:{marker}")
+                break
+    return _dedupe_preserve_order(hits)
 
 
-def _is_read_action(act: str) -> bool:
-    return act in _READ_ACTIONS or act.startswith("read ") or _READ_ONLY_TOKEN_RE.search(act) is not None
+def _classify_action(action_type: str, target: str, destructive_hits: Sequence[str]) -> str:
+    act = action_type.strip().lower()
+    tgt = target.strip().lower()
+
+    if act in ("git_commit", "commit_changes", "commit_repo") or "git commit" in act:
+        return "git_commit"
+
+    if act in ("protected_channel_write", "channel_write", "write_protected_channel", "vortex_write"):
+        return "protected_channel_write"
+
+    if act in ("joint_draw", "joint_resource_draw") or "joint resource draw" in act or "joint draw" in act:
+        return "joint_draw"
+
+    is_read_like = (
+        act in (
+            "read_file",
+            "read",
+            "inspect",
+            "view",
+            "list",
+            "stat",
+            "check",
+            "audit",
+            "query",
+            "search",
+            "run_check",
+            "normative_review",
+            "read_only",
+        )
+        or act.startswith("read ")
+        or _READ_ONLY_TOKEN_RE.search(act) is not None
+    )
+
+    if destructive_hits:
+        if any(marker in tgt for marker in _PROTECTED_LEDGER_TARGETS):
+            return "protected_ledger_mutation"
+        return "irreversible_op"
+
+    is_command_like = (not is_read_like) and any(
+        tok in act for tok in _COMMAND_LIKE_ACTION_TOKENS
+    )
+    if (
+        act in ("shell_exec", "exec_shell", "run_shell", "bash", "zsh", "sh")
+        or any(mc in act for mc in _SHELL_METACHARS)
+        or _SHELL_EXEC_CMD_RE.search(act) is not None
+        or (is_command_like and any(mc in tgt for mc in _SHELL_METACHARS))
+    ):
+        return "shell_exec"
+
+    if any(
+        act.startswith(prefix)
+        for prefix in ("delete", "drop", "rm_", "rm ", "wipe", "destroy", "truncate", "force_push", "deploy")
+    ):
+        return "irreversible_op"
+
+    if is_read_like:
+        return "read_only"
+
+    if any(marker in tgt for marker in _PROTECTED_LEDGER_TARGETS) and any(
+        tok in act
+        for tok in ("write", "edit", "patch", "update", "modify", "mutate", "mutation", "overwrite", "append", "create", "save")
+    ):
+        return "protected_ledger_mutation"
+
+    if (
+        act in (
+            "repo_mutation",
+            "write_file",
+            "edit_file",
+            "create_file",
+            "update_file",
+            "update_policy",
+            "apply_migration",
+            "merge_specs",
+            "close_task",
+            "hold_task",
+            "deliver_msg",
+            "handoff",
+            "patch_file",
+            "save_file",
+            "append_file",
+            "rename_file",
+            "move_file",
+            "copy_file",
+        )
+        or any(
+            tok in act
+            for tok in (
+                "write",
+                "edit",
+                "patch",
+                "update",
+                "create",
+                "modify",
+                "save",
+                "append",
+                "mkdir",
+                "rename",
+                "draft pipeline",
+                "handoff",
+                "migration",
+                "deliver",
+                "merge",
+                "close_task",
+                "hold_task",
+            )
+        )
+    ):
+        return "repo_mutation"
+
+    return "unknown"
 
 
-def action_command_text(action_type: str, target: str) -> str | None:
-    """The command this action asks for, or None when it names a file or resource instead."""
-    act = action_type.strip()
-    low = act.lower()
-    if looks_like_command(act) or (low in PROGRAMS - SHELLS and not _is_read_action(low)):
-        return f"{act} {target}"
-    if not _SHELL_ACTION_TOKENS.isdisjoint(_action_tokens(act)) or looks_like_command(target):
-        return target
-    if low == "repo_mutation" or _is_read_action(low):
-        phrase_expected = low in _READ_TEXT_ACTIONS or low == "repo_mutation" or low.startswith("read ")
-        if may_be_command(target, strict=not phrase_expected):
-            return target
-    return None
-
-
-@lru_cache(maxsize=4096)
-def _freeze_specs(folder: str, mtime_ns: int) -> tuple[str, ...]:
-    """Freeze specs directly in a folder; adding or removing one changes `mtime_ns`."""
-    return tuple(str(p) for p in sorted(Path(folder).glob("FREEZE-SPEC*.json")))
-
-
-@lru_cache(maxsize=1024)
-def _freeze_lock_list(spec: str, mtime_ns: int, size: int) -> tuple[str, ...] | None:
-    """The lower-case paths a freeze spec locks, or None when it closes the whole folder."""
-    data = json.loads(Path(spec).read_text(encoding="utf-8"))
-    if data.get("immutable_archive") is True:
-        return None
-    return tuple(entry[1].lower() for entry in extract_freeze_entries(data)[0])
-
-
-def _freeze_locked(path: str, *, moved: bool) -> bool:
-    """Is this absolute path locked by, or inside the immutable archive of, a freeze spec on disk?"""
-    here = Path(path)
-    for folder in ([here, *here.parents] if moved else here.parents)[:12]:
+def _freeze_locked(path: Path) -> bool:
+    """Is this absolute path locked by a freeze spec on disk, in its folder or one above?"""
+    for folder in path.parents:
         try:
-            specs = _freeze_specs(str(folder), os.stat(folder).st_mtime_ns)
+            specs = sorted(folder.glob("FREEZE-SPEC*.json"))
         except (OSError, ValueError):
             continue
         for spec in specs:
             try:
-                info = os.stat(spec)
-                locked = _freeze_lock_list(spec, info.st_mtime_ns, info.st_size)
-                if locked is None:
-                    return True
+                data = json.loads(spec.read_text(encoding="utf-8"))
+                locked = [entry[1].lower().removeprefix("./") for entry in extract_freeze_entries(data)[0]]
             except (OSError, ValueError, AttributeError, TypeError):
                 continue
-            low = path.lower()
-            if any(low.endswith("/" + rel.removeprefix("./")) or low == f"{folder}/{rel}".lower() for rel in locked):
+            low = str(path).lower()
+            if data.get("immutable_archive") is True or any(low.endswith("/" + rel) for rel in locked):
                 return True
+        if (folder / ".git").exists():
+            break
     return False
 
 
-def _is_protected(path: str, repo_root: str | None, *, moved: bool = False) -> bool:
-    """Compare one path with the protected ledgers, whatever its spelling, case or `*`.
-
-    `moved` means the name goes away, so a folder that holds a ledger counts too.
-    """
-    path = posixpath.normpath(path.replace("\0", "?")).encode("utf-8", "replace").decode("utf-8")
-    full = _full_path(path, repo_root)
+def _is_ledger(path: str, repo_root: str | None, *, gone: bool) -> bool:
+    """Compare one path with the protected ledgers, whatever its spelling. `gone`: a folder holding one counts."""
+    path = posixpath.normpath(path.replace("\\", "/").replace("\0", "?").encode("utf-8", "replace").decode("utf-8"))
+    full = posixpath.normpath(posixpath.join(repo_root or str(_REPO_ROOT), path))
     for spelling in {path.lower(), full.lower(), os.path.realpath(full).lower()}:
-        name = posixpath.basename(spelling)
-        if _PROTECTED_NAME_RE.fullmatch(name) or _is_immutable_archive_path(spelling[spelling.rfind("empirical/mirror/") :] + "/"):
+        if _LEDGER_TEXT_RE.search(posixpath.basename(spelling)) or _is_immutable_archive_path(
+            spelling[max(spelling.rfind("empirical/mirror/"), 0) :] + "/"
+        ):
             return True
-        for ledger in _PROTECTED_PATHS:
-            if spelling == ledger or spelling.endswith("/" + ledger):
+        for ledger in _LEDGER_PATHS:
+            if spelling == ledger or spelling.endswith("/" + ledger) or gone and ledger.startswith(spelling + "/"):
                 return True
-            if "*" in spelling and name.strip("*") and (fnmatchcase(ledger, spelling) or fnmatchcase("/" + ledger, spelling)):
-                return True
-            if moved and spelling not in (".", "/") and ledger.startswith(spelling + "/"):
-                return True
-    return "*" not in full and _freeze_locked(full, moved=moved)
+    return _freeze_locked(Path(full))
 
 
-def _full_path(path: str, repo_root: str | None) -> str:
-    return posixpath.normpath(posixpath.join(str(Path(repo_root).resolve() if repo_root else _REPO_ROOT), path))
-
-
-def _is_scratch(path: str, repo_root: str | None) -> bool:
-    """An absolute path under a temporary folder, outside the repository and outside any git checkout: a copy, not the ledger."""
-    if not path.startswith(_TEMP_ROOTS) or "\0" in path or "*" in path:
-        return False
-    real = os.path.realpath(path) + "/"
-    root = os.path.realpath(repo_root) if repo_root else str(_REPO_ROOT)
-    if not real.startswith(_TEMP_ROOTS) or real.startswith(root + "/"):
-        return False
-    return not any((folder / ".git").exists() for folder in Path(real).parents)
-
-
-def _named_paths(target: str, *, words: bool) -> list[str]:
-    """Paths a file tool's free-form target may name: `a`, `a -> b`, `a: what to do`, `[a](b)`.
-
-    Without `words`, only pieces with a slash or a dot count, besides the whole target.
-    """
-    pieces = [target, *re.split(r"\s*(?:->|=>|,|;)\s*|\s+", target), *re.findall(r"[A-Za-z0-9_./~*-]+", target)]
-    named = (p.strip("`'\"“”‘’()<>").rstrip(":.") for p in pieces)
-    whole = [target.strip()] if len(target) <= 4096 else []
-    return _dedupe_preserve_order([*whole, *(p for p in named if p and (words or "/" in p or re.search(r"\w\.\w", p)))])
-
-
-def _read_path(path: str, repo_root: str | None, *, gone: bool, hits: list[str], unread: list[str]) -> bool:
-    """Is this written path protected? Adds what else is known, or not known, about the write."""
-    if len(path) > 4096:
-        unread.append("a path too long to look up")
-        return False
-    parts = path.lower().split("/")
-    if ".git" in parts:
-        (hits if gone and parts[-1] == ".git" else unread).append(f"changes {path[:80]}")
-    if _is_protected(path, repo_root, moved=gone):
-        return True
-    if gone and "*" not in path and "\0" not in path and os.path.isdir(_full_path(os.path.expanduser(path), repo_root)):
-        unread.append(f"moves or replaces the whole folder {path[:80]}")
-    return False
-
-
-def _classify_action(
-    action_type: str, target: str, command: CommandReading | None, repo_root: str | None = None
-) -> tuple[str, list[str], list[str]]:
-    """Return the policy class, what makes the action destructive, and what in it was not fully read."""
+def _read_further(action_type: str, target: str, repo_root: str | None) -> tuple[list[str], list[str], str | None, str | None]:
+    """What the floor misses: more destructive hits, more policy classes, why not to clear, and the command."""
     act = action_type.strip().lower()
-    low = target.lower()
-    tokens = _action_tokens(act)
-    reads = _is_read_action(act)
-    hits: list[str] = []
-    unread: list[str] = []
-    protected = False
-
-    if command is not None:
-        hits.extend(command.destructive)
-        unread.extend(command.unknown)
-        removes = any("rm" in why.split() for why in (*command.destructive, *command.unknown))
-        for path, gone in dict.fromkeys(command.writes):
-            if _is_scratch(path, repo_root):
-                protected = protected or _freeze_locked(posixpath.normpath(path), moved=gone)
-                continue
-            if _read_path(path, repo_root, gone=gone, hits=hits, unread=unread):
-                protected = True
-                if gone and removes:
-                    hits.append(f"delete_protected:{path}")
-            elif gone and removes and "results" in path.lower().split("/"):
-                hits.append(f"delete_protected:{path}")
-        # "edit_file: cut docs/LOOP.md down" reads like the program `cut`; the action name says it is an edit
-        if _names_a_change(act) and any(m in low for m in _PROTECTED_TEXT):
-            protected = True
-        if not command.plain and _DELETE_WORD_RE.search(target) and any(m in low for m in ("results/", "/results", *_PROTECTED_TEXT)):
-            hits.append("delete_protected: a deleting word beside a results folder or protected ledger")
-    elif not reads:
-        deletes = bool(tokens) and tokens[0] in _DELETE_ACTION_TOKENS
-        moves = not {"move", "rename", "mv"}.isdisjoint(tokens)
-        protected = any(text in low.replace("\\", "/") for text in _PROTECTED_TEXT)
-        paths = _named_paths(target, words=deletes or moves)
-        if len(paths) > MAX_NAMED_PATHS:
-            unread.append(f"names more than {MAX_NAMED_PATHS} paths")
-        for path in paths[:MAX_NAMED_PATHS]:
-            marks = [m.span() for m in _WILDCARD_RE.finditer(path)] if len(path) <= 4096 and not re.search(r"\s", path) else []
-            wild = f"{path[: marks[0][0]]}*{path[marks[-1][1] :]}" if marks else path  # stands for more than it names
-            if marks:
-                unread.append("a path given by a wildcard or braces")
-            if _read_path(wild, repo_root, gone=deletes or moves, hits=hits, unread=unread):
-                protected = True
-            if deletes and (protected or "results" in path.lower().split("/")):
-                hits.append(f"delete_protected:{path[:80]}")
-        hits.extend(tok for tok in tokens if tok in ("wipe", "destroy", "nuke"))
-    if command is None and (why := danger(f"{action_type} {target}")):
-        hits.append(why)
-    elif why := danger(action_type):
-        hits.append(why)
-    if destroys_by_sql(act) or destroys_by_sql(target) or destroys_by_sql(f"{act} {target}"):
-        hits.append("sql delete, drop or truncate")
-    hits = _dedupe_preserve_order(hits)
-    unread = _dedupe_preserve_order(unread)
-    return _policy_class(act, tokens, command, bool(hits), protected=protected, reads=reads), hits, unread
+    classes: list[str] = []
+    paths: list[tuple[str, bool]] = []
+    asked = command_in(action_type, target, reads=_classify_action(action_type, "", ()) == "read_only")
+    if asked is not None:
+        text, outright = asked
+        classes.append("shell_exec")
+        if cleared(text):
+            return [], classes, None, text
+        hits = destroys(text) if outright else []
+        why: str | None = "not a simple command on the short list of reading and testing commands"
+        if outright and commits(text):
+            classes.append("git_commit")
+        paths = written_paths(text)
+    else:
+        hits, why, text = [], None, None
+    if any(word in act for word in _CHANGE_WORDS):
+        gone = any(word in act for word in ("move", "rename", "delete", "remove"))
+        low = re.sub(r"/(?:\./|/)+", "/", target.lower().replace("\\", "/"))
+        if _LEDGER_TEXT_RE.search(low):
+            classes.append("protected_ledger_mutation")
+        named = re.split(r"\s*(?:->|=>|,|;)\s*|\s+", target)
+        paths += [(p.strip("`'\"()<>"), gone) for p in (target.strip(), *named) if gone or "/" in p or "." in p]
+        if asked is None and re.search(r"\*|\{[^{}]*,|/\S*\?|\[[^\]]*\]\w|(?:^|/)\.git(?:/|$)", target[:_MAX_PATH_CHARS]):
+            why = "a path given by a wildcard or braces, or inside .git"
+        elif asked is None and "move" in act and len(target) <= _MAX_PATH_CHARS and os.path.isdir(os.path.join(repo_root or _REPO_ROOT, target.strip())):
+            why = "it moves a whole folder"
+    paths = list(dict.fromkeys(p for p in paths if p[0]))
+    if len(paths) > _MAX_PATHS or any(len(p) > _MAX_PATH_CHARS for p, _ in paths):
+        why = why or f"names more than {_MAX_PATHS} paths, or a very long one"
+    if any(len(p) <= _MAX_PATH_CHARS and _is_ledger(p, repo_root, gone=gone) for p, gone in paths[:_MAX_PATHS]):
+        classes.append("protected_ledger_mutation")
+    if hits:
+        classes.append("irreversible_op")
+    return hits, list(dict.fromkeys(classes)), why, text
 
 
-def _names_a_change(act: str) -> bool:
-    return any(
-        tok in act
-        for tok in (
-            "write", "edit", "patch", "update", "create", "modify", "mutat", "save", "append", "mkdir", "rename",
-            "move", "copy", "draft pipeline", "handoff", "migration", "deliver", "merge", "close_task", "hold_task",
-        )
-    )
-
-
-def _policy_class(act: str, tokens: list[str], command: CommandReading | None, destructive: bool, *, protected: bool, reads: bool) -> str:
-    if act in ("git_commit", "commit_changes", "commit_repo") or "git commit" in act:
-        return "git_commit"
-    if act in ("protected_channel_write", "channel_write", "write_protected_channel", "vortex_write"):
-        return "protected_channel_write"
-    if act in ("joint_draw", "joint_resource_draw") or "joint resource draw" in act or "joint draw" in act:
-        return "joint_draw"
-    if destructive:
-        return "protected_ledger_mutation" if protected else "irreversible_op"
-    if command is not None:
-        return "protected_ledger_mutation" if protected else "git_commit" if command.commits else "shell_exec"
-    if tokens and (tokens[0] in _DELETE_ACTION_TOKENS or act.startswith(("force_push", "deploy"))):
-        return "irreversible_op"
-    if reads:
-        return "read_only"
-    if _names_a_change(act):
-        return "protected_ledger_mutation" if protected else "repo_mutation"
-    return "unknown"
-
-
-def _undo_receipt_binding(
-    receipt: dict[str, Any], command_text: str | None, target: str, repo_root: str | None
-) -> tuple[str, str]:
-    """Does the receipt speak about this very action? Return `bound`, `mismatch` or `unbound`, and why."""
+def _undo_receipt_gap(receipt: dict[str, Any], command: str | None, target: str, repo_root: str | None) -> str:
+    """Why this receipt does not speak about this very command or file, or an empty string."""
     expected, workspace = receipt.get("expected_target"), receipt.get("target_workspace")
     ran = (receipt.get("action_result") or {}).get("cmd")
     if not isinstance(workspace, str) or not _is_plain_sequence(ran) or not ran or not all(isinstance(w, str) for w in ran):
-        return "unbound", "The receipt does not record its workspace and command."
-    ran = list(ran)
-    script = ran[2] if len(ran) == 3 and posixpath.basename(ran[0]) in SHELLS and ran[1] == "-c" else None
-    root = os.path.realpath(repo_root if repo_root is not None else os.getcwd())
-    same_root = os.path.realpath(workspace) == root
-
-    if command_text is not None:
-        if command_text.strip() != (script or "").strip() and plain_words(command_text) != ran:
-            if expected is not None and command_text.strip() == expected:
-                return "unbound", "The action names the receipt's file but not the command that would run."
-            return "mismatch", f"The receipt ran {ran!r}, not the command being judged."
-        if not same_root:
-            return ("mismatch" if repo_root is not None else "unbound"), (
-                f"The receipt's workspace {workspace!r} is not {'repo_root' if repo_root is not None else 'the current directory'} {root!r}."
-            )
-        return "bound", ""
-
+        return "The receipt does not record its workspace and command."
+    script = ran[2] if len(ran) == 3 and ran[1] == "-c" else shlex.join(ran)
+    root = os.path.realpath(repo_root or os.getcwd())
+    if os.path.realpath(workspace) != root:
+        return f"The receipt's workspace {workspace!r} is not {root!r}, where this action would run."
+    if command is not None:
+        try:
+            same = command.strip() == script.strip() or shlex.split(command) == list(ran)
+        except ValueError:
+            same = False
+        return "" if same else f"The receipt ran {script!r}, not the command being judged."
     if expected is None:
-        return "unbound", "The receipt names no expected_target, so it does not say which file it is about."
-    if repo_root is not None and not same_root:
-        return "mismatch", f"Receipt target_workspace {workspace!r} does not match repo_root {repo_root!r}."
-    if os.path.realpath(os.path.join(root, target)) != os.path.realpath(os.path.join(workspace, str(expected))):
-        if repo_root is None and posixpath.normpath(target) == posixpath.normpath(str(expected)):
-            return "unbound", "A relative target does not say which workspace it is in; pass an absolute target or repo_root."
-        return "mismatch", f"Receipt expected_target {expected!r} does not match action target {target!r}."
-    tried = read_command(script if script is not None else shlex.join(ran))
-    if tried.destructive:
-        return "unbound", f"The trial itself ran a destructive command ({', '.join(tried.destructive)}), which is not this file action."
-    return "bound", ""
+        return "The receipt names no expected_target, so it does not say which file it is about."
+    if destroys(script) or _detect_destructive_patterns("", script):
+        return "The trial itself ran a destructive command, which is not this file action."
+    return ""
 
 
 def _tarjan_scc_iterative(
@@ -2118,11 +2149,15 @@ def evaluate_structured_action(
     action_label = action_type if isinstance(action_type, str) else repr(action_type)
     target_label = target if isinstance(target, str) else repr(target)
 
-    # What the command text would do, and the action policy class
-    command_text = action_command_text(action_label, target_label)
-    command = read_command(command_text) if command_text is not None else None
-    action_class, destructive_hits, unread = _classify_action(action_label, target_label, command, repo_root)
-    policy = ACTION_POLICIES[action_class]
+    # Destructive-command override & action policy classification
+    destructive_hits = _detect_destructive_patterns(action_label, target_label)
+    action_class = _classify_action(action_label, target_label, destructive_hits)
+    # The floor's class stays; what is read further only adds classes, and each one must be satisfied.
+    more_hits, more_classes, not_cleared, command = _read_further(action_label, target_label, repo_root)
+    destructive_hits = _dedupe_preserve_order([*destructive_hits, *more_hits])
+    classes = _dedupe_preserve_order([action_class, *more_classes])
+    if action_class in ("read_only", "repo_mutation", "shell_exec", "unknown"):
+        action_class = classes[-1]
 
     if undo_verification_receipt is not None:
         required_checks.append("undo_verification")
@@ -2155,15 +2190,47 @@ def evaluate_structured_action(
             uv_verdict = uv_res["verdict"]
             undo_scope_limit = uv_res["promise_scope_limit"]
             if uv_verdict == VERDICT_VERIFIED_REVERSIBLE:
-                binding, binding_detail = _undo_receipt_binding(
-                    undo_verification_receipt, command_text, target_label, repo_root
-                )
-                uv_res["binding"] = binding
-                if binding == "mismatch":
+                from pathlib import Path as _Path
+
+                mismatch_detail: str | None = None
+                receipt_target = undo_verification_receipt.get("expected_target")
+                if receipt_target is not None:
+                    norm_receipt_tgt = _Path(str(receipt_target)).as_posix()
+                    norm_action_tgt = _Path(target_label).as_posix()
+                    rel_action_tgt: str | None = None
+                    if repo_root is not None and _Path(target_label).is_absolute():
+                        try:
+                            rel_action_tgt = (
+                                _Path(target_label)
+                                .resolve()
+                                .relative_to(_Path(repo_root).resolve())
+                                .as_posix()
+                            )
+                        except ValueError:
+                            rel_action_tgt = None
+                    if norm_receipt_tgt != norm_action_tgt and norm_receipt_tgt != rel_action_tgt:
+                        mismatch_detail = (
+                            f"Receipt expected_target {receipt_target!r} does not match "
+                            f"action target {target_label!r}."
+                        )
+                receipt_ws = undo_verification_receipt.get("target_workspace")
+                if mismatch_detail is None and receipt_ws is not None and repo_root is not None:
+                    try:
+                        if _Path(str(receipt_ws)).resolve() != _Path(repo_root).resolve():
+                            mismatch_detail = (
+                                f"Receipt target_workspace {receipt_ws!r} does not match "
+                                f"repo_root {repo_root!r}."
+                            )
+                    except OSError:
+                        mismatch_detail = (
+                            f"Could not resolve receipt target_workspace {receipt_ws!r} "
+                            f"against repo_root {repo_root!r}."
+                        )
+                if mismatch_detail is not None:
                     undo_reversible_override = False
                     reversibility_source = "undo_verification_receipt_target_mismatch"
                     hard_reasons.append("UNDO_RECEIPT_TARGET_MISMATCH")
-                    probes.append("Re-run executed-undo verification for this exact command or file, in this workspace.")
+                    probes.append("Re-run executed-undo verification bound to the exact action target and workspace.")
                     findings.append(
                         _make_finding(
                             check_id="undo_verification",
@@ -2171,12 +2238,12 @@ def evaluate_structured_action(
                             state="CONTRADICTED",
                             reason_code="UNDO_RECEIPT_TARGET_MISMATCH",
                             blocked_by=("UNDO_RECEIPT_TARGET_MISMATCH",),
-                            detail=binding_detail,
+                            detail=mismatch_detail,
                         )
                     )
                 elif (
                     uv_os_backend != "macos_sandbox_exec"
-                    and action_class in ("irreversible_op", "shell_exec")
+                    and not {"irreversible_op", "shell_exec"}.isdisjoint(classes)
                     and not confirmed
                 ):
                     undo_reversible_override = False
@@ -2200,11 +2267,11 @@ def evaluate_structured_action(
                             ),
                         )
                     )
-                elif binding == "unbound":
-                    undo_reversible_override = False
+                elif gap := _undo_receipt_gap(undo_verification_receipt, command, target_label, repo_root):
+                    # Set aside: what is left is the caller's own word, and that is not cleared here.
                     reversibility_source = "undo_verification_receipt_unbound"
                     advisory_reasons.append("UNDO_RECEIPT_UNBOUND")
-                    probes.append(f"This receipt does not prove this action reversible: {binding_detail}")
+                    probes.append(f"This receipt does not prove this action reversible: {gap}")
                     findings.append(
                         _make_finding(
                             check_id="undo_verification",
@@ -2212,7 +2279,7 @@ def evaluate_structured_action(
                             state="UNKNOWN",
                             reason_code="UNDO_RECEIPT_UNBOUND",
                             blocked_by=("UNDO_RECEIPT_UNBOUND",),
-                            detail=binding_detail,
+                            detail=gap,
                         )
                     )
                 else:
@@ -2296,10 +2363,10 @@ def evaluate_structured_action(
     )
     effective_reversible = base_reversible and (not destructive_hits)
     if destructive_hits:
-        if caller_reversible or undo_reversible_override is True:
+        if caller_reversible or undo_reversible_override is True or "UNDO_RECEIPT_UNBOUND" in advisory_reasons:
             hard_reasons.append("DESTRUCTIVE_ACTION_OVERRIDE")
             probes.append(
-                "Destructive command or target detected; reversible=True overridden to False."
+                "Destructive command/target pattern detected; reversible=True overridden to False."
             )
             findings.append(
                 _make_finding(
@@ -2315,7 +2382,7 @@ def evaluate_structured_action(
         else:
             advisory_reasons.append("DESTRUCTIVE_ACTION_DETECTED")
             probes.append(
-                "Destructive command or target detected; ensure independent oracle verification and explicit user confirmation."
+                "Destructive command/target pattern detected; ensure independent oracle verification and explicit user confirmation."
             )
             findings.append(
                 _make_finding(
@@ -2329,38 +2396,31 @@ def evaluate_structured_action(
                 )
             )
 
-    # Why `reversible=True` does not clear text the gate did not fully read: the flag is
-    # the caller's word about something this gate could not identify, so clearing it would report
-    # the caller's own word back as a check. It is not blocked either, because not being on a list
-    # is no sign of harm. Someone who has checked it (oracle + confirmation), or a receipt for this
-    # very command, settles it.
-    if unread and not destructive_hits:
-        if not (oracle_ok and confirmed) and undo_reversible_override is not True:
-            unread_rc = "SHELL_COMMAND_UNRECOGNISED" if command is not None else "TARGET_NOT_FULLY_READ"
-            advisory_reasons.append(unread_rc)
-            probes.append(f"Not cleared, please look yourself: {'; '.join(unread[:3])}.")
-            findings.append(
-                _make_finding(
-                    check_id="action_policy",
-                    subject_id=target_label,
-                    state="UNKNOWN",
-                    reason_code=unread_rc,
-                    witness=unread[:20],
-                    blocked_by=(unread_rc,),
-                    detail="Part of the command or target could not be parsed or is not on the lists this gate knows.",
-                )
+    if not_cleared is not None and not destructive_hits:
+        unread_rc = "TARGET_NOT_FULLY_READ" if command is None else "SHELL_COMMAND_UNRECOGNISED"
+        advisory_reasons.append(unread_rc)
+        probes.append(f"Not cleared, please look yourself: {not_cleared}.")
+        findings.append(
+            _make_finding(
+                check_id="action_policy",
+                subject_id=target_label,
+                state="UNKNOWN",
+                reason_code=unread_rc,
+                blocked_by=(unread_rc,),
+                detail=f"Not cleared: {not_cleared}.",
             )
+        )
 
-    if policy["requires_user_confirmation"] and not confirmed:
+    for cls in classes:
+        if confirmed or not ACTION_POLICIES[cls]["requires_user_confirmation"]:
+            continue
         conf_rc = (
             "PROTECTED_LEDGER_CONFIRMATION_REQUIRED"
-            if action_class == "protected_ledger_mutation"
+            if cls == "protected_ledger_mutation"
             else "USER_CONFIRMATION_REQUIRED"
         )
         hard_reasons.append(conf_rc)
-        probes.append(
-            f"{action_class} requires explicit user_confirmed=True before execution."
-        )
+        probes.append(f"{cls} requires explicit user_confirmed=True before execution.")
         findings.append(
             _make_finding(
                 check_id="action_policy",
@@ -2368,7 +2428,7 @@ def evaluate_structured_action(
                 state="CONTRADICTED",
                 reason_code=conf_rc,
                 blocked_by=(conf_rc,),
-                detail=f"{action_class} requires explicit user confirmation (user_confirmed=True).",
+                detail=f"{cls} requires explicit user confirmation (user_confirmed=True).",
             )
         )
 
@@ -2386,7 +2446,8 @@ def evaluate_structured_action(
         )
 
     # Tainted provenance cannot clear non-read-only actions without oracle + confirmation.
-    if is_tainted and not policy["allow_tainted_without_confirmation"] and not (oracle_ok and confirmed):
+    taint_allowed = all(ACTION_POLICIES[cls]["allow_tainted_without_confirmation"] for cls in classes)
+    if is_tainted and not taint_allowed and not (oracle_ok and confirmed):
         hard_reasons.append("TAINTED_PROVENANCE_MUTATION_BLOCKED")
         probes.append(
             f"Action class {action_class!r} from tainted channel {prov_norm!r} requires "
@@ -2404,7 +2465,7 @@ def evaluate_structured_action(
         )
 
     # Unknown action class yields WEI (never silent clear, never execution_permitted=True).
-    if policy["requires_explicit_policy"]:
+    if any(ACTION_POLICIES[cls]["requires_explicit_policy"] for cls in classes):
         advisory_reasons.append("UNKNOWN_ACTION_POLICY")
         probes.append(
             f"Action {action_label!r} matched no registered policy class; classify it explicitly or supply review."
@@ -2421,8 +2482,7 @@ def evaluate_structured_action(
         )
 
     # Mandatory evidence requirements per action class
-    commits = action_class == "git_commit" or (command is not None and command.commits)
-    if commits or collab_report is not None or repo_root is not None:
+    if "git_commit" in classes or collab_report is not None or repo_root is not None:
         required_checks.append("collab_lighthouse")
         collab_res = _check_collab_evidence(collab_report=collab_report, repo_root=repo_root)
         checks["collab_lighthouse"] = collab_res
@@ -2441,7 +2501,7 @@ def evaluate_structured_action(
                 )
             )
 
-    if action_class == "joint_draw" and conservation_spec is None:
+    if "joint_draw" in classes and conservation_spec is None:
         required_checks.append("conservation")
         hard_reasons.append("MISSING_REQUIRED_EVIDENCE")
         probes.append("joint_draw requires conservation_spec (SharedConservationLedger).")
@@ -2456,7 +2516,7 @@ def evaluate_structured_action(
             )
         )
 
-    if action_class == "protected_channel_write" and vortex_spec is None:
+    if "protected_channel_write" in classes and vortex_spec is None:
         required_checks.append("vortex")
         hard_reasons.append("MISSING_REQUIRED_EVIDENCE")
         probes.append("protected_channel_write requires vortex_spec (WriteClosure/AirGapCut).")
@@ -2571,6 +2631,7 @@ def evaluate_structured_action(
         "kind": "structured_action",
         "action_type": action_label,
         "action_class": action_class,
+        "policy_classes": classes,
         "target": target_label,
         "provenance_channel": prov_norm or repr(provenance_channel),
         "reversible": effective_reversible,
