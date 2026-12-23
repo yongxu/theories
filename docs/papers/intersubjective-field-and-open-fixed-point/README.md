@@ -26,7 +26,7 @@
 | **3** | `coerciveUniformityBlindsDistinctSlice` · `isolatedSilosFailSharedBase` · `intersubjectiveJointMirrorRestoresSharedBase` · `intersubjectiveTrilemmaWitness` · `crossContextScalarCollapseRefutesHarmony` | `P1` / `P3` 构造与阻障 | `Observation.wideningRefinesSeparates` · `Composition.totalRefutesCrossedRelations` |
 | **4** | `sealedMapRefutedByDiagonalOpenness` · `OpenExtensionChain` · `openGenerativeRhythmInvariance` | `P4` 阻障与构造 | `Openness.gapUnsaid` · `Openness.endogenousSigmaGenesis` |
 | **5** | `sharedMetaGrammarCalibratesDistinctAgents` | `P1` 构造 | — |
-| **6** | `finiteFieldConsensusNeverCertifiesEternity` · `fieldImageIlluminatesWithoutCoercingBeing` | `P1` 阻障（`验 ⊭` / `独 ⊭`） | `Boundaries.soundPrefixMonitorPassesBad` · `ParamIndep.notEntails` |
+| **6** | `Boundaries.soundPrefixMonitorPassesBad` · `ParamIndep.notEntails` | `P1` 阻障（`验 ⊭` / `独 ⊭`） | `Boundaries.soundPrefixMonitorPassesBad` · `ParamIndep.notEntails` |
 
 ---
 
