@@ -4,7 +4,7 @@ set_option genInjectivity false
 /-!
 # Failure-Mode Diversity, Constructive Turnover, and Situational Pace Gaps
 
-This module complements `Dao.Alignment.Lineage` without duplicating its
+This module complements `Dao.Alignment.Theory.Lineage` without duplicating its
 single-version elimination and mutual-regeneration (`SingleHit`) theory.
 Whereas `Lineage` treats each version as an exposure type and proves when a
 population persists under single-version hits, this module separates:

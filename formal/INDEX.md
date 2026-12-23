@@ -10,9 +10,9 @@
 
 ## Summary
 
-- Total `.lean` files under `formal/Dao/`: `301`
-- Axiom tiers: `194` strict `#[]`, `0` legacy `.injEq` exempt, `86` Mathlib 3-ax, `12` quarantined strict `#[]`
-- Lifecycle tiers: `88` `spine`, `193` `extension`, `12` `quarantined`, `8` `tooling`
+- Total `.lean` files under `formal/Dao/`: `306`
+- Axiom tiers: `199` strict `#[]`, `0` legacy `.injEq` exempt, `86` Mathlib 3-ax, `12` quarantined strict `#[]`
+- Lifecycle tiers: `88` `spine`, `198` `extension`, `12` `quarantined`, `8` `tooling`
 - Status headers (`STATUS YYYY-MM-DD`): `10` `retracted`, `6` `narrowed`
 - External pins: `10` `nanoda-v1`, `15` `nanoda-v2`, `88` `nanoda-v3`, `19` `bridge-pinned`
 - Declaration-level contracts (`[[declaration_contracts]]`): `59`
@@ -277,6 +277,7 @@
 | [`Dao.Alignment.Theory.CompoundingLockIn`](Dao/Alignment/Theory/CompoundingLockIn.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | `nanoda-v2` |
 | [`Dao.Alignment.Theory.CompressionSpillover`](Dao/Alignment/Theory/CompressionSpillover.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.ConcurrentHandoffBounds`](Dao/Alignment/Theory/ConcurrentHandoffBounds.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
+| [`Dao.Alignment.Theory.ConstrainedAuthority`](Dao/Alignment/Theory/ConstrainedAuthority.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.ContextualChoice`](Dao/Alignment/Theory/ContextualChoice.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.CostlyGenerativity`](Dao/Alignment/Theory/CostlyGenerativity.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | 6× `spine_api` | spine | `nanoda-v2`, `nanoda-v3` |
 | [`Dao.Alignment.Theory.DecentralizedCellWitnesses`](Dao/Alignment/Theory/DecentralizedCellWitnesses.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
@@ -285,6 +286,7 @@
 | [`Dao.Alignment.Theory.DialogueTime`](Dao/Alignment/Theory/DialogueTime.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.Discernment`](Dao/Alignment/Theory/Discernment.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.DistinctionGenesis`](Dao/Alignment/Theory/DistinctionGenesis.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
+| [`Dao.Alignment.Theory.DiversityPaceResilience`](Dao/Alignment/Theory/DiversityPaceResilience.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.EndogenousLockIn`](Dao/Alignment/Theory/EndogenousLockIn.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | `nanoda-v2` |
 | [`Dao.Alignment.Theory.GenerationalHandoff`](Dao/Alignment/Theory/GenerationalHandoff.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.GenesisSeamBridge`](Dao/Alignment/Theory/GenesisSeamBridge.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
@@ -308,10 +310,13 @@
 | [`Dao.Alignment.Theory.OnlineHandoff`](Dao/Alignment/Theory/OnlineHandoff.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.OpenBoundaryDiscovery`](Dao/Alignment/Theory/OpenBoundaryDiscovery.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | 7× `extension_zero_axiom` | extension | — |
 | [`Dao.Alignment.Theory.OpenDuties`](Dao/Alignment/Theory/OpenDuties.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
+| [`Dao.Alignment.Theory.OpenOntologyBoundary`](Dao/Alignment/Theory/OpenOntologyBoundary.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.OpenProbeWall`](Dao/Alignment/Theory/OpenProbeWall.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | `nanoda-v2` |
 | [`Dao.Alignment.Theory.PairReadout`](Dao/Alignment/Theory/PairReadout.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | `narrowed` |
 | [`Dao.Alignment.Theory.Perspective`](Dao/Alignment/Theory/Perspective.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.PhaseAlignmentWalls`](Dao/Alignment/Theory/PhaseAlignmentWalls.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
+| [`Dao.Alignment.Theory.PlatformReturn`](Dao/Alignment/Theory/PlatformReturn.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
+| [`Dao.Alignment.Theory.RaceExitComparison`](Dao/Alignment/Theory/RaceExitComparison.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.RecoveryTime`](Dao/Alignment/Theory/RecoveryTime.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.RelativeAlignmentArchitecture`](Dao/Alignment/Theory/RelativeAlignmentArchitecture.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.Retry`](Dao/Alignment/Theory/Retry.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |

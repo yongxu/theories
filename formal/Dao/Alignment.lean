@@ -64,6 +64,11 @@ import Dao.Alignment.Theory.VoluntaryRelease
 import Dao.Alignment.Theory.CompressionSpillover
 import Dao.Alignment.Theory.CompositionalBottleneck
 import Dao.Alignment.Theory.GenesisSeamBridge
+import Dao.Alignment.Theory.RaceExitComparison
+import Dao.Alignment.Theory.DiversityPaceResilience
+import Dao.Alignment.Theory.ConstrainedAuthority
+import Dao.Alignment.Theory.OpenOntologyBoundary
+import Dao.Alignment.Theory.PlatformReturn
 
 -- Alignment Governance (`0`-axiom `Init`-only)
 import Dao.Alignment.Governance.GovState
