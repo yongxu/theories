@@ -1,6 +1,6 @@
 {
   "schema_version": "wen-atlas-dynamics-v1",
-  "total_leaf_modules": 277,
+  "total_leaf_modules": 301,
   "modules": [
     "Dao.Alignment.Bridges.Mechanistic",
     "Dao.Alignment.Evidence.OssCommitSplitV5Bridge",
@@ -215,6 +215,7 @@
     "Dao.Core.Kernel.Handoff",
     "Dao.Core.Kernel.JointKernel",
     "Dao.Core.Kernel.Observation",
+    "Dao.Core.Kernel.OneOperator",
     "Dao.Core.Kernel.Openness",
     "Dao.Core.Kernel.ResponseDiagnosis",
     "Dao.Core.Kernel.Unfolding",
@@ -278,7 +279,30 @@
     "Dao.Learning.Neural.ResidualAndNorm",
     "Dao.Learning.Neural.ResidualReadout",
     "Dao.Learning.Neural.SuperpositionAndLoRA",
-    "Dao.Learning.Neural.SymmetrySplitting"
+    "Dao.Learning.Neural.SymmetrySplitting",
+    "Dao.Alignment.Theory.ConstrainedAuthority",
+    "Dao.Alignment.Theory.DiscreteSupportObstruction",
+    "Dao.Alignment.Theory.DiversityPaceResilience",
+    "Dao.Alignment.Theory.ExitObligationAndEscape",
+    "Dao.Alignment.Theory.LayeredAntiCapture",
+    "Dao.Alignment.Theory.OpenOntologyBoundary",
+    "Dao.Alignment.Theory.PlatformReturn",
+    "Dao.Alignment.Theory.PlatformReturnDynamics",
+    "Dao.Alignment.Theory.RaceExitComparison",
+    "Dao.Core.Communication.ProjectionAudit",
+    "Dao.Core.Communication.SignalDecoderDuality",
+    "Dao.Core.Communication.TotalCostPhaseMap",
+    "Dao.Core.Communication.TribalCutAlignment",
+    "Dao.Core.Communication.TwoSpeedCompression",
+    "Dao.Core.Structure.CoupledEndogenousRevision",
+    "Dao.Core.Structure.GaugeAndCompositionalAtlas",
+    "Dao.Alignment.Quantitative.MarketRegimeDynamics",
+    "Dao.Alignment.Runtime.GovExecWasmCore",
+    "Dao.Alignment.Runtime.GovExecWasmModule",
+    "Dao.Analysis.Decision.SignalStructureVariational",
+    "Dao.Analysis.Decision.UnifiedCommunicationCost",
+    "Dao.Analysis.Dynamics.SwitchedContractionViability",
+    "Dao.Core.Communication.SignalOrigin"
   ],
   "module_caveats": {
     "Dao.Alignment.Quarantined.OssCommitSplitBridge": [
@@ -621,12 +645,13 @@
       "rank": "Core",
       "family": "02_observation_fiber",
       "title": "观照模态、闭集不变量与共同动作",
-      "summary": "Box and Closed describe which claims persist across related states. With decidable reading equality and acceptability, ask reports an unseen reading, a common action or a conflict. Each conflict rules out every menu entry using at most one row per entry. This bound can be tight. A correct menu rule that abstains on unseen readings exists iff the reading separates two rows in every inclusion-minimal conflict. If solve reports a conflict, diagnose searches the whole table for a row with no acceptable action. No signal can help that row. Otherwise it returns one inclusion-minimal conflict hidden by the reading. A sender who knows the row could transmit an acceptable action index. The theorem supplies no sensor. For one reply, the sender sees its own record and chooses a message, while the receiver uses the message and a local reading. For a fixed response rule, sending is a finite choice. A yes/no question needs only pair witnesses.",
+      "summary": "Box and Closed describe which claims persist across related states. With decidable reading equality and acceptability, ask reports an unseen reading, a common action or a conflict. Each conflict rules out every menu entry using at most one row per entry. This bound can be tight. A correct menu rule that abstains on unseen readings exists iff the reading separates two rows in every inclusion-minimal conflict. If solve reports a conflict, diagnose searches the whole table for a row with no acceptable action. No signal can help that row. Otherwise it returns one inclusion-minimal conflict hidden by the reading. A sender who knows the row could transmit an acceptable action index. The theorem supplies no sensor. For one reply, the sender sees its own record and chooses a message, while the receiver uses the message and a local reading. For a fixed response rule, sending is a finite choice. A yes/no question needs only pair witnesses. If it is decidable whether each action is acceptable in each state, then a one-bit signal computed from the state, read by a fixed rule that assigns an action to each value, can give an acceptable action in every admitted state exactly when there are two actions, possibly the same, such that every admitted state accepts at least one of them. The signal may depend on the whole state, so this does not say that any sender can observe what it needs, or how a signal first forms.",
       "modules": [
         "Dao.Core.Kernel.Observation",
         "Dao.Core.Kernel.FiniteResponse",
         "Dao.Core.Kernel.ResponseDiagnosis",
-        "Dao.Core.Kernel.ChoiceExamples"
+        "Dao.Core.Kernel.ChoiceExamples",
+        "Dao.Core.Communication.SignalDecoderDuality"
       ],
       "lean_anchors": [
         "Dao.Core.Kernel.Observation.Box",
@@ -660,7 +685,11 @@
         "Dao.Core.Kernel.FiniteResponse.Diagnosis",
         "Dao.Core.Kernel.FiniteResponse.diagnose",
         "Dao.Core.Kernel.ChoiceExamples.transferIff",
-        "Dao.Core.Kernel.ChoiceExamples.intersectionIff"
+        "Dao.Core.Kernel.ChoiceExamples.intersectionIff",
+        "Dao.Core.Communication.SignalDecoderDuality.oneBitSufficientIffTwoCover",
+        "Dao.Core.Communication.SignalDecoderDuality.readerKnowsIff",
+        "Dao.Core.Communication.SignalDecoderDuality.pickOneBit",
+        "Dao.Core.Communication.SignalDecoderDuality.queryCapacityIff"
       ],
       "pillar": "P1",
       "wall": "W1",
@@ -733,10 +762,11 @@
       "rank": "Core",
       "family": "02_observation_fiber",
       "title": "联合核与可观活核",
-      "summary": "Joint kernel nesting, KnowsAlways, observed process equivalence, and fiber-lift conditions for live kernels. When states are seen only through a readout, a given policy on beliefs keeps every run safe and always able to take its next step exactly when the starting belief lies in its greatest winning set. Updating from the full set of states behind the last reading returns the full set behind the next exactly when the step satisfies a reverse commutation with the readout. In one example only a policy that remembers the earlier reading succeeds. In another the same question answers in time before a cut and too late after it, with no visible change.",
+      "summary": "Joint kernel nesting, KnowsAlways, observed process equivalence, and fiber-lift conditions for live kernels. When states are seen only through a readout, a given policy on beliefs keeps every run safe and always able to take its next step exactly when the starting belief lies in its greatest winning set. Updating from the full set of states behind the last reading returns the full set behind the next exactly when the step satisfies a reverse commutation with the readout. In one example only a policy that remembers the earlier reading succeeds. In another the same question answers in time before a cut and too late after it, with no visible change. When what is read is the body itself, and two deterministic situations start from the same body, a rule on the body's own past states manages both for n steps exactly when one common course serves both or a common course drives the two bodies apart while each can still finish. A changed rule on the present body that rescues a failing situation and leaves the working run alone must differ at a state that the failing run reaches and the working run does not act at. How doing comes to depend on state at all is not shown.",
       "modules": [
         "Dao.Core.Kernel.JointKernel",
-        "Dao.Core.Kernel.BeliefFilter"
+        "Dao.Core.Kernel.BeliefFilter",
+        "Dao.Core.Communication.SignalOrigin"
       ],
       "lean_anchors": [
         "Dao.Core.Kernel.JointKernel.JointKernel",
@@ -751,7 +781,13 @@
         "Dao.Core.Kernel.BeliefFilter.historyDropBreaksSafetyWitness",
         "Dao.Core.Kernel.BeliefFilter.safePolicyIffWinningBelief",
         "Dao.Core.Kernel.BeliefFilter.coarsestProbeMinimal",
-        "Dao.Core.Kernel.BeliefFilter.deadlineIrreversibleWitness"
+        "Dao.Core.Kernel.BeliefFilter.deadlineIrreversibleWitness",
+        "Dao.Core.Communication.SignalOrigin.ownHistoryIff",
+        "Dao.Core.Communication.SignalOrigin.bothIff",
+        "Dao.Core.Communication.SignalOrigin.firstResponsePlace",
+        "Dao.Core.Communication.SignalOrigin.noFreeRescue",
+        "Dao.Core.Communication.SignalOrigin.searchStops",
+        "Dao.Core.Communication.SignalOrigin.writtenThenLost"
       ],
       "pillar": "P1",
       "wall": "W1",
@@ -840,17 +876,27 @@
       "rank": "Core",
       "family": "02_observation_fiber",
       "title": "因果压缩与忠实商",
-      "summary": "Causal bisimulation steps, faithful causal quotients, codebook tradeoffs, and continuation equivalence bridges.",
+      "summary": "Causal bisimulation steps, faithful causal quotients, codebook tradeoffs, and continuation equivalence bridges. In a stipulated additive cost model, if a compositional code costs strictly less to repair per drift or shift step than an opaque table and its remaining costs add up to at least as much, then its total cost is strictly lower exactly when the number of drift and shift steps together exceeds the gap in remaining costs divided by the gap in repair cost per step, rounded down. The cost formulas and weights are stipulated. For a cache that costs less per step than slow evaluation, whose reserve starts M units above a positive floor, silently loses one unit on each step without an audit and is fully restored by each audit, auditing every p steps with p at least 1 always keeps the reserve at or above the floor, with room to lose one more unit, and costs less per period than always evaluating slowly, exactly when p is at most M and one audit costs less than p times the per-step saving. The costs, the loss of one unit per step and full restoration by an audit are stipulated.",
       "modules": [
         "Dao.Core.Structure.CausalCompression",
-        "Dao.Core.Kernel.Continuation"
+        "Dao.Core.Kernel.Continuation",
+        "Dao.Core.Communication.TotalCostPhaseMap",
+        "Dao.Core.Communication.TwoSpeedCompression"
       ],
       "lean_anchors": [
         "Dao.Core.Structure.CausalCompression.CausalCompressionSystem",
         "Dao.Core.Structure.CausalCompression.IsCausalQuotient",
         "Dao.Core.Structure.CausalCompression.CausalEquiv",
         "Dao.Core.Structure.CausalCompression.causalEquivFixed",
-        "Dao.Core.Kernel.Continuation.causalEquivIffSame"
+        "Dao.Core.Kernel.Continuation.causalEquivIffSame",
+        "Dao.Core.Communication.TotalCostPhaseMap.driftAndShiftFlipToCompositional",
+        "Dao.Core.Communication.TotalCostPhaseMap.stationaryNicheSelectsOpaque",
+        "Dao.Core.Communication.TotalCostPhaseMap.twoSpeedVsCompositionalIff",
+        "Dao.Core.Communication.TotalCostPhaseMap.strategicConflictForcesDistortionFloor",
+        "Dao.Core.Communication.TwoSpeedCompression.auditPeriodSandwichIff",
+        "Dao.Core.Communication.TwoSpeedCompression.auditWindowExistsIff",
+        "Dao.Core.Communication.TwoSpeedCompression.twoSpeedSweetSpotBeatsPureFastAndPureSlow",
+        "Dao.Core.Communication.TwoSpeedCompression.maskedDriftDefeatsReactiveUnpack"
       ],
       "pillar": "P1",
       "wall": "none",
@@ -861,10 +907,11 @@
       "rank": "Core",
       "family": "02_observation_fiber",
       "title": "算子发生与字词探针",
-      "summary": "Word-observation probing equivalence, omitted-axis orthogonal splits, and external clash breaking permutation symmetry. Talk spreads only signs in use, and can part two meanings iff someone's sign for the one differs from someone's sign for the other. It can bring a finite group to where each follows every text of every other, for hearers who can take their own signs for what they mean by them. An even split stays under a one-outcome rule that favours no one when the renaming changes every sign, for example when there are only two.",
+      "summary": "Word-observation probing equivalence, omitted-axis orthogonal splits, and external clash breaking permutation symmetry. Talk spreads only signs in use, and can part two meanings iff someone's sign for the one differs from someone's sign for the other. It can bring a finite group to where each follows every text of every other, for hearers who can take their own signs for what they mean by them. An even split stays under a one-outcome rule that favours no one when the renaming changes every sign, for example when there are only two. If two parties each label world states so that two states share a label exactly when every joint action has the same outcome in both, and each has a chosen representative state for every label, then exactly one map from the first party's labels to the second's agrees with both labelings on every state, and it is invertible; but if a bijection of states that preserves all outcomes takes a state where a private property holds to one where it fails, then no test on the finite transcript of any adaptive joint protocol decides that property. How two parties reach such labels is not shown.",
       "modules": [
         "Dao.Core.Communication.OperatorGenesis",
-        "Dao.Core.Communication.SharedSigns"
+        "Dao.Core.Communication.SharedSigns",
+        "Dao.Core.Communication.TribalCutAlignment"
       ],
       "lean_anchors": [
         "Dao.Core.Communication.OperatorGenesis.wordObs",
@@ -875,7 +922,11 @@
         "Dao.Core.Communication.SharedSigns.separableIff",
         "Dao.Core.Communication.SharedSigns.talkCarriesTexts",
         "Dao.Core.Communication.SharedSigns.evenSplitStays",
-        "Dao.Core.Communication.SharedSigns.talkIsEvenHanded"
+        "Dao.Core.Communication.SharedSigns.talkIsEvenHanded",
+        "Dao.Core.Communication.TribalCutAlignment.operationalEquivCoarsestAlignedCut",
+        "Dao.Core.Communication.TribalCutAlignment.automorphismRelabelingWall",
+        "Dao.Core.Communication.TribalCutAlignment.contactStripsAccidentalNicheCorrelation",
+        "Dao.Core.Communication.TribalCutAlignment.writeIsolatedInterventionsFactorCuts"
       ],
       "pillar": "P1",
       "wall": "W1",
@@ -1207,16 +1258,20 @@
       "rank": "Core",
       "family": "04_boundary_gluing_feedback",
       "title": "单元三元组与活体",
-      "summary": "Minimal Unit Triple (process, window, guard), joint-kernel body equivalence, and ZiCore characterization.",
+      "summary": "Minimal Unit Triple (process, window, guard), joint-kernel body equivalence, and ZiCore characterization. The invariance kernel, what a reader knows, the joint kernel and the body are one operator, the largest part of a guard closed under a relation. The same shape gives the largest region where the reading is always enough to choose safely, and that region is the body once all actions are merged into one.",
       "modules": [
-        "Dao.Core.Kernel.Unit"
+        "Dao.Core.Kernel.Unit",
+        "Dao.Core.Kernel.OneOperator"
       ],
       "lean_anchors": [
         "Dao.Core.Kernel.Unit.Triple",
         "Dao.Core.Kernel.Unit.ZiCore",
         "Dao.Core.Kernel.Unit.Triple.bodyCert",
         "Dao.Core.Kernel.Unit.Triple.bodyLargest",
-        "Dao.Core.Kernel.Unit.Triple.bodyIffOuter"
+        "Dao.Core.Kernel.Unit.Triple.bodyIffOuter",
+        "Dao.Core.Kernel.OneOperator.oneOperator",
+        "Dao.Core.Kernel.OneOperator.CanKeep",
+        "Dao.Core.Kernel.OneOperator.bodyIffNoChoice"
       ],
       "pillar": "P3",
       "wall": "none",
@@ -1761,13 +1816,15 @@
       "rank": "Analysis",
       "family": "05_quant_learning_dynamics",
       "title": "信息支配与决策充分性",
-      "summary": "Blackwell experiment comparison, composition, and garbling equivalence. For a fixed prior and a specified target channel, preserving all outcome-payoff pairs detects exactly zero target information loss. A listener's average surprise is what was undecided, plus this gap, plus what was misread. The average misreading of a fixed rule in the listener's family has a bound set by its starting weight, and a private gain limits how many words can be believed.",
+      "summary": "Blackwell experiment comparison, composition, and garbling equivalence. For a fixed prior and a specified target channel, preserving all outcome-payoff pairs detects exactly zero target information loss. A listener's average surprise is what was undecided, plus this gap, plus what was misread. The average misreading of a fixed rule in the listener's family has a bound set by its starting weight, and a private gain limits how many words can be believed. For finite variables, when what a listener already holds depends on the source only through a regime, the message depends only on the source and that held state, the outcome depends only on the source, and the listener rules out nothing the evidence allows, the outcome's entropy is at most the listener's average surprise plus the log of the number of messages plus the information the held state carries about the regime. The bound is necessary and not sufficient. If the speaker bears a share d > 0 of the listener's squared miss and gains g ≥ 0 per unit of push, and N ≥ 1 satisfies gN(N−1) < d ≤ gN(N+1), then N words can be believed but N+1 cannot, and for any finite source and target every N-word channel and listener has average surprise at least what was undecided, plus the source's information about the target minus log N, plus what was misread. The game and the finite source share only the word count N; the channel is not derived from the game.",
       "modules": [
         "Dao.Analysis.Decision.Blackwell",
         "Dao.Analysis.Decision.InformationGap",
         "Dao.Analysis.Decision.ListenerLoss",
         "Dao.Analysis.Decision.LearningCost",
-        "Dao.Analysis.Decision.BelievableWords"
+        "Dao.Analysis.Decision.BelievableWords",
+        "Dao.Analysis.Decision.SignalStructureVariational",
+        "Dao.Analysis.Decision.UnifiedCommunicationCost"
       ],
       "lean_anchors": [
         "Dao.Analysis.Decision.Blackwell.compAssoc",
@@ -1781,7 +1838,15 @@
         "Dao.Analysis.Decision.LearningCost.misreadingBecomesBelief",
         "Dao.Analysis.Decision.LearningCost.shortRulesCostLittle",
         "Dao.Analysis.Decision.BelievableWords.believableIff",
-        "Dao.Analysis.Decision.BelievableWords.fewWordsLeaveAGap"
+        "Dao.Analysis.Decision.BelievableWords.fewWordsLeaveAGap",
+        "Dao.Analysis.Decision.SignalStructureVariational.embeddedBound",
+        "Dao.Analysis.Decision.SignalStructureVariational.readerLossSplit",
+        "Dao.Analysis.Decision.SignalStructureVariational.averageMisreadingConservation",
+        "Dao.Analysis.Decision.SignalStructureVariational.splitPaysIff",
+        "Dao.Analysis.Decision.UnifiedCommunicationCost.strategicConflictTotalLossFloor",
+        "Dao.Analysis.Decision.UnifiedCommunicationCost.compositionalExactChannelLossBound",
+        "Dao.Analysis.Decision.UnifiedCommunicationCost.compositionalVsUnstructuredLearningSeparation",
+        "Dao.Analysis.Decision.UnifiedCommunicationCost.outsideSpellingClassExceedsBound"
       ],
       "pillar": "P1",
       "wall": "none",
@@ -2387,7 +2452,7 @@
       "rank": "Alignment",
       "family": "02_observation_fiber",
       "title": "区别发生与推广边界",
-      "summary": "A timely probe can recover a distinction lost by a coarse reading. A new shift can defeat the refined distinction. For a deterministic step, two states agree under every finite action sequence iff their full reading records agree under every adaptive experiment. With one fee left, each of two alternatives can be separated from silence on its own, while every single experiment misses at least one. In the two-tray process, outcome histories and the current tray can reproduce decisions for each known blank start. Hiding the sender’s initial readiness can prevent a common replay. Predicting agreement from past comparisons differs from recovering a position. When a transcript compatible with every position remains possible, only comparisons already forced by the prior log are guaranteed. All levels of mutual knowledge can be checked along paths joining states with shared readings. In the destructive reading example every proper subset admits a test. No adaptive inquiry works on the whole family with one original. With a one-step rest after edits, overlapping arrival windows for failures on different trays prevent exact replay in a known batch. SwitchCapacity counts four states for a particular 010 script. The quarantined wiring and copying examples retain their finite calculations only. Their broader claims about role formation, learning and identification were retracted. A record can determine how to revise an answer under a monotonicity assumption while leaving that assumption untested. Repeatable deterministic experiments can identify the target exactly when they separate every pair with different answers. In the unknown channel example two adaptive observations suffice. Recovery under arbitrary joint failures compares two candidate worlds with their respective failure sets. In a two-reading calibration at least one channel must survive both sets on both observations. A shared choice may be learned even when the identity of the situation remains unresolved. The permitted feedback matters. Contextual progress is tested against the admissible replies and local evaluations. Co-occurring local histories admit a common choice of opposite roles exactly when their finite graph has no odd closed walk. In the quarantined SharedPulse example, noiseless exclusive pulses give opposite final states at odd totals. This leaves the origin of roles unresolved. A pair of bits may recover both answers and support flips without supporting replacement. After all sixteen states become reachable, erasing one preparation flag forces exactly one of two local transitions to be injective. Suppose the true world is outside the working hypotheses but agrees with one of them wherever they disagree. Then questions chosen only to tell the hypotheses apart cannot reveal it, and detecting it needs a question on which they all agree. In a destructive example, asking the first kind uses up the state in which the second could have been asked. One finished episode does not fix the response to an unseen reading. When two worlds share a prompt and have opposite labels, every rule reading the prompt is right on exactly one. Given the ports and exact replies, contrasting one success with one failure and then testing each differing port identifies the active one. In a five-port example a control and an ambiguous world share four observations, so no rule reading only these can skip the first and probe the second.",
+      "summary": "A timely probe can recover a distinction lost by a coarse reading. A new shift can defeat the refined distinction. For a deterministic step, two states agree under every finite action sequence iff their full reading records agree under every adaptive experiment. With one fee left, each of two alternatives can be separated from silence on its own, while every single experiment misses at least one. In the two-tray process, outcome histories and the current tray can reproduce decisions for each known blank start. Hiding the sender’s initial readiness can prevent a common replay. Predicting agreement from past comparisons differs from recovering a position. When a transcript compatible with every position remains possible, only comparisons already forced by the prior log are guaranteed. All levels of mutual knowledge can be checked along paths joining states with shared readings. In the destructive reading example every proper subset admits a test. No adaptive inquiry works on the whole family with one original. With a one-step rest after edits, overlapping arrival windows for failures on different trays prevent exact replay in a known batch. SwitchCapacity counts four states for a particular 010 script. The quarantined wiring and copying examples retain their finite calculations only. Their broader claims about role formation, learning and identification were retracted. A record can determine how to revise an answer under a monotonicity assumption while leaving that assumption untested. Repeatable deterministic experiments can identify the target exactly when they separate every pair with different answers. In the unknown channel example two adaptive observations suffice. Recovery under arbitrary joint failures compares two candidate worlds with their respective failure sets. In a two-reading calibration at least one channel must survive both sets on both observations. A shared choice may be learned even when the identity of the situation remains unresolved. The permitted feedback matters. Contextual progress is tested against the admissible replies and local evaluations. Co-occurring local histories admit a common choice of opposite roles exactly when their finite graph has no odd closed walk. In the quarantined SharedPulse example, noiseless exclusive pulses give opposite final states at odd totals. This leaves the origin of roles unresolved. A pair of bits may recover both answers and support flips without supporting replacement. After all sixteen states become reachable, erasing one preparation flag forces exactly one of two local transitions to be injective. Suppose the true world is outside the working hypotheses but agrees with one of them wherever they disagree. Then questions chosen only to tell the hypotheses apart cannot reveal it, and detecting it needs a question on which they all agree. In a destructive example, asking the first kind uses up the state in which the second could have been asked. One finished episode does not fix the response to an unseen reading. When two worlds share a prompt and have opposite labels, every rule reading the prompt is right on exactly one. Given the ports and exact replies, contrasting one success with one failure and then testing each differing port identifies the active one. In a five-port example a control and an ambiguous world share four observations, so no rule reading only these can skip the first and probe the second. If two states agree on every feature in a fixed finite list but differ on a new property, no rule reading only those features decides the property, and an observer whose own reading merges two such states gets the same answer on both from any self-check based on that reading. How a finer reading is found is not shown.",
       "modules": [
         "Dao.Alignment.Quantitative.ContextualProgress",
         "Dao.Alignment.Theory.AcquiredReading",
@@ -2418,7 +2483,8 @@
         "Dao.Alignment.Theory.UnaskedResponse",
         "Dao.Alignment.Theory.MisspecifiedInquiry",
         "Dao.Alignment.Theory.OnlineDistinctionGenesis",
-        "Dao.Alignment.Theory.OpenProbeWall"
+        "Dao.Alignment.Theory.OpenProbeWall",
+        "Dao.Alignment.Theory.OpenOntologyBoundary"
       ],
       "lean_anchors": [
         "Dao.Alignment.Theory.DistinctionGenesis.promoteQuotient",
@@ -2520,7 +2586,11 @@
         "Dao.Alignment.Theory.OnlineDistinctionGenesis.openWorldShiftRefutesContrastiveSynthesis",
         "Dao.Alignment.Theory.OpenProbeWall.openObservationAbstentionWall",
         "Dao.Alignment.Theory.OpenProbeWall.versionSpaceDisagreementSeparates",
-        "Dao.Alignment.Theory.OpenProbeWall.concreteOpenProbeSeparates"
+        "Dao.Alignment.Theory.OpenProbeWall.concreteOpenProbeSeparates",
+        "Dao.Alignment.Theory.OpenOntologyBoundary.fixedFiniteMenuBlindToUnindexed",
+        "Dao.Alignment.Theory.OpenOntologyBoundary.fixedQuotientCannotResolveNovelSplit",
+        "Dao.Alignment.Theory.OpenOntologyBoundary.selfAuditCannotDetectOwnBlindness",
+        "Dao.Alignment.Theory.OpenOntologyBoundary.refinedReadoutRestoresDiscernment"
       ],
       "pillar": "P1",
       "wall": "W1",
@@ -2559,15 +2629,30 @@
       "rank": "Alignment",
       "family": "03_dissipation_viability",
       "title": "复利锁定与总额盲视",
-      "summary": "Compounding lock-in where aggregate efficiency monitors remain blind to bearer loss.",
+      "summary": "Compounding lock-in where aggregate efficiency monitors remain blind to bearer loss. With two or more parts and a positive common floor, the total can exceed the sum of the floors while one part is below its own, and for any finite stock at or above a positive floor, any growth factor above one, any low-maintenance threshold strictly between zero and full scale, any target no higher than full scale and any positive drain at or below that threshold, some scale and positive starting level exist from which projected growth reaches the target but every admissible internal control breaches the floor within a number of steps fixed by the stock, floor and drain. The scale and starting level are chosen for each stock, so this does not say that every small start fails. Whenever two admitted platform histories have the same pass-or-fail record on a local health check up to a given time but only one ends in further tightening, every alarm on that record that never fires on an admitted history without further tightening misses an admitted history that has it, and no exact certificate can be read from the record at that time. The histories and their cause labels are stipulated examples. If a group whose healthy share is below the platform's current share leaves, taking at least one healthy case and not emptying the platform, the retained healthy rate strictly rises while the number of retained healthy cases strictly falls. That a captured evaluator rejects corrections is a premise, and no real platform is calibrated.",
       "modules": [
-        "Dao.Alignment.Theory.CompoundingLockIn"
+        "Dao.Alignment.Theory.CompoundingLockIn",
+        "Dao.Alignment.Theory.DiscreteSupportObstruction",
+        "Dao.Alignment.Theory.PlatformReturn",
+        "Dao.Alignment.Theory.PlatformReturnDynamics"
       ],
       "lean_anchors": [
         "Dao.Alignment.Theory.CompoundingLockIn.compoundingTraj",
         "Dao.Alignment.Theory.CompoundingLockIn.aggregateMonitorBlindToBearerLoss",
         "Dao.Alignment.Theory.CompoundingLockIn.delayedGatedFrozenAfterDelay",
-        "Dao.Alignment.Theory.CompoundingLockIn.aboveExitThresholdReverts"
+        "Dao.Alignment.Theory.CompoundingLockIn.aboveExitThresholdReverts",
+        "Dao.Alignment.Theory.DiscreteSupportObstruction.averageAboveFloorHidesCoordinateBreach",
+        "Dao.Alignment.Theory.DiscreteSupportObstruction.excludedNonEssentialHarmPersistsAllTimes",
+        "Dao.Alignment.Theory.DiscreteSupportObstruction.discreteProjectedRecoveryVsGuardedFailure",
+        "Dao.Alignment.Theory.DiscreteSupportObstruction.noUniformPulseHorizonDiscrete",
+        "Dao.Alignment.Theory.PlatformReturn.a5QuotientSplitRefutesExactCert",
+        "Dao.Alignment.Theory.PlatformReturn.a5RefutesExactReturnCert",
+        "Dao.Alignment.Theory.PlatformReturn.weakTargetRefutesExactMechanismCert",
+        "Dao.Alignment.Theory.PlatformReturn.predictiveAssociationRefutesEndogenousCert",
+        "Dao.Alignment.Theory.PlatformReturnDynamics.dissenterSelectionInflatesApparentRate",
+        "Dao.Alignment.Theory.PlatformReturnDynamics.phase1CoupledPrefixSplit",
+        "Dao.Alignment.Theory.PlatformReturnDynamics.capturedRewriterRejectsDistinguishableCorrection",
+        "Dao.Alignment.Theory.PlatformReturnDynamics.conditionalReturnPathDichotomy"
       ],
       "pillar": "P2",
       "wall": "W1",
@@ -2578,11 +2663,14 @@
       "rank": "Alignment",
       "family": "03_dissipation_viability",
       "title": "内生锁定与可逆运行",
-      "summary": "Endogenous lock-in across repeated trials contrasted with reversible runs that never lock. The quarantined ChangeEvidence example compares two hand-picked rules. They agree on the original wire and diverge after reversal. The general identifiability claim was retracted. When both sides gain a bonus while ahead and the bonus stops at a fixed round, an initial lead below the lock-in gap locks in exactly when the lock-in time comes no later than that round.",
+      "summary": "Endogenous lock-in across repeated trials contrasted with reversible runs that never lock. The quarantined ChangeEvidence example compares two hand-picked rules. They agree on the original wire and diverge after reversal. The general identifiability claim was retracted. When both sides gain a bonus while ahead and the bonus stops at a fixed round, an initial lead below the lock-in gap locks in exactly when the lock-in time comes no later than that round. In a maintenance model started at or below its cap, a return produced by the activity itself and a substitute supplying the same return at each level give the same record, so at every finite horizon no exact test of the undisturbed record tells them apart, while cutting only the activity's return separates them in one step if the state is at or above the threshold and wear is positive, at most the threshold and less than the return. No parameter is calibrated and no real return path is identified. When a full pause and a slowdown out of a race are judged under the same conditions, there are conditions where the pause meets its success criteria and the slowdown does not, and conditions where the reverse holds, so neither one's success implies the other's. The success criteria are stipulated, and the separation rests on numerical examples. In a deterministic rational model of market share, quality and influence, with admissible parameters, no error, quality correction rate α, influence damage rate β, influence ceiling λ and quality floor θ, a margin α(1−θ) − βλθ of at least zero takes every state in the unit cube with positive share and influence at most λ to share at least 3/4, quality at least θ and influence at most λ/4 at some finite step, while a negative margin gives two coexisting invariant regions, one with quality always below θ and one with quality always at or above it. The region is reached at some step, with no uniform bound on when and no claim that the run stays there. If a floor on the support stock is enforced, then for any initial stock at or above it some state that recovers in the projected model fails. Nothing is calibrated to a real market.",
       "modules": [
         "Dao.Alignment.Quarantined.ChangeEvidence",
         "Dao.Alignment.Theory.EndogenousLockIn",
-        "Dao.Alignment.Theory.ConcurrentHandoffBounds"
+        "Dao.Alignment.Theory.ConcurrentHandoffBounds",
+        "Dao.Alignment.Theory.ExitObligationAndEscape",
+        "Dao.Alignment.Theory.RaceExitComparison",
+        "Dao.Alignment.Quantitative.MarketRegimeDynamics"
       ],
       "lean_anchors": [
         "Dao.Alignment.Theory.EndogenousLockIn.TrialState",
@@ -2598,24 +2686,37 @@
         "Dao.Alignment.Theory.ChangeEvidence.relearn",
         "Dao.Alignment.Theory.ChangeEvidence.noReturn",
         "Dao.Alignment.Theory.ConcurrentHandoffBounds.symDelayedLockInIff",
-        "Dao.Alignment.Theory.ConcurrentHandoffBounds.symDelayedTimelyGatePreventsLockIn"
+        "Dao.Alignment.Theory.ConcurrentHandoffBounds.symDelayedTimelyGatePreventsLockIn",
+        "Dao.Alignment.Theory.ExitObligationAndEscape.noPassiveClassifierForRecursiveSource",
+        "Dao.Alignment.Theory.ExitObligationAndEscape.interventionSeparatesRecursiveSource",
+        "Dao.Alignment.Theory.ExitObligationAndEscape.delayedEscapeBudgetIff",
+        "Dao.Alignment.Theory.ExitObligationAndEscape.dependencyReliefRestoresExit",
+        "Dao.Alignment.Theory.RaceExitComparison.e2AndE3Incomparable",
+        "Dao.Alignment.Theory.RaceExitComparison.captureOnPauseCounterexample",
+        "Dao.Alignment.Theory.RaceExitComparison.highCaptureTraceLocked",
+        "Dao.Alignment.Theory.RaceExitComparison.deterrenceIffExpectedPenaltyCoversGain",
+        "Dao.Alignment.Quantitative.MarketRegimeDynamics.critical_finite_landing",
+        "Dao.Alignment.Quantitative.MarketRegimeDynamics.dualRegimeCoexistence",
+        "Dao.Alignment.Quantitative.MarketRegimeDynamics.arbitrarily_small_error_blocks_universal_landing",
+        "Dao.Alignment.Quantitative.MarketRegimeDynamics.projected_recovery_and_actual_failure"
       ],
       "pillar": "P2",
       "wall": "none",
-      "axiom_tier": "zero"
+      "axiom_tier": "mathlib"
     },
     {
       "id": "D-ALN-006",
       "rank": "Alignment",
       "family": "03_dissipation_viability",
       "title": "多季再生与单季分裂",
-      "summary": "Multi-season bay conservation and single-season logs splitting future regeneration fates. With all listed offspring realized under common shocks, each shock word must admit a surviving founder. When each hit removes one type and survivors also copy themselves, two founders capable of repeated variation are necessary and sufficient on a finite table. If any one type can be the sole refuge, test coverage at the first shock and recovery from the spared types before the next one. In the ten-step fishery, which has a ground stock and a bay stock and rewards only the ground catch, the maximum reward empties the ground and the best reward that leaves a fish on the ground is one point lower. When rebuilding a part needs several others to survive together, persistence under every fault sequence is a greatest fixed point over the least closure of rebuilding. If all routes depend on one part that cannot be rebuilt, a fault on it followed by one that hits every route leaves none of them. With room for only two, allowing more variants can end a line that a narrower choice keeps.",
+      "summary": "Multi-season bay conservation and single-season logs splitting future regeneration fates. With all listed offspring realized under common shocks, each shock word must admit a surviving founder. When each hit removes one type and survivors also copy themselves, two founders capable of repeated variation are necessary and sufficient on a finite table. If any one type can be the sole refuge, test coverage at the first shock and recovery from the spared types before the next one. In the ten-step fishery, which has a ground stock and a bay stock and rewards only the ground catch, the maximum reward empties the ground and the best reward that leaves a fish on the ground is one point lower. When rebuilding a part needs several others to survive together, persistence under every fault sequence is a greatest fixed point over the least closure of rebuilding. If all routes depend on one part that cannot be rebuilt, a fault on it followed by one that hits every route leaves none of them. With room for only two, allowing more variants can end a line that a narrower choice keeps. If all replicas depend on the same part, one shock to it leaves none however many there are, while a set containing two replicas with different dependencies keeps at least one after a shock to any single dependency. Each shock hits one dependency and survivors do not regrow.",
       "modules": [
         "Dao.Alignment.Evidence.SeasonReward",
         "Dao.Alignment.Theory.Lineage",
         "Dao.Alignment.Theory.MultiSeasonRegen",
         "Dao.Alignment.Theory.RecoveryTime",
-        "Dao.Alignment.Theory.HypergraphRegen"
+        "Dao.Alignment.Theory.HypergraphRegen",
+        "Dao.Alignment.Theory.DiversityPaceResilience"
       ],
       "lean_anchors": [
         "Dao.Alignment.Theory.MultiSeasonRegen.actualCatch",
@@ -2636,7 +2737,11 @@
         "Dao.Alignment.Theory.HypergraphRegen.regenKernelIffPersists",
         "Dao.Alignment.Theory.HypergraphRegen.subsumesSingleHit",
         "Dao.Alignment.Theory.HypergraphRegen.sharedCutCollapse",
-        "Dao.Alignment.Theory.HypergraphRegen.CapacityCrowding.crowdingRefutesMonotonicity"
+        "Dao.Alignment.Theory.HypergraphRegen.CapacityCrowding.crowdingRefutesMonotonicity",
+        "Dao.Alignment.Theory.DiversityPaceResilience.sharedDepSimultaneousCollapse",
+        "Dao.Alignment.Theory.DiversityPaceResilience.distinctDepSurvivesSingleShock",
+        "Dao.Alignment.Theory.DiversityPaceResilience.constructiveTurnoverSavesFixedCapPortfolio",
+        "Dao.Alignment.Theory.DiversityPaceResilience.paceGapIsSituationalNotUniversal"
       ],
       "pillar": "P2",
       "wall": "W1",
@@ -3005,10 +3110,12 @@
       "rank": "Alignment",
       "family": "06_governance_timing_harmony",
       "title": "治理可执行步与计票交接",
-      "summary": "govStepExec implements govStep exactly. For a fixed session, incoming batch and human approval flag, the tally and each incoming seat's prior voting status determine release and reauthorization. In the two-seat example, B sends the next ballot and the human approves. At one prior vote, the tally alone cannot predict reauthorization, but knowing whether B already voted suffices. That bit alone fails if zero votes are also possible. Before any future mail is known, two seat bits predict success after every finite batch and either signature decision. With no other side information, an exact summary must distinguish four reachable rolls.",
+      "summary": "govStepExec implements govStep exactly. For a fixed session, incoming batch and human approval flag, the tally and each incoming seat's prior voting status determine release and reauthorization. In the two-seat example, B sends the next ballot and the human approves. At one prior vote, the tally alone cannot predict reauthorization, but knowing whether B already voted suffices. That bit alone fails if zero votes are also possible. Before any future mail is known, two seat bits predict success after every finite batch and either signature decision. With no other side information, an exact summary must distinguish four reachable rolls. In the Lean model of Wasm, when a bounded governance state and the arguments are correctly encoded in memory, the module holds the expected helper functions and there is enough fuel, the helpers for registration, confirmation and an authorized local queue return 1 when the matching governance predicate is true and 0 otherwise, and leave memory unchanged. It covers states within fixed capacities. Wasm engines and the hosts that run them are outside the proof. In the Lean model of Wasm, for every correctly encoded bounded state and each of the 21 action kinds, with an in-bounds output buffer that does not overlap the inputs, enough fuel and no capacity or counter overflow, the governance stepper returns 1 and writes the encoding of the next state when govStepExec gives one, and otherwise returns 2 with memory unchanged. Wasm engines and the hosts that run them are outside the proof.",
       "modules": [
         "Dao.Alignment.Governance.GovExec",
-        "Dao.Alignment.Governance.VoteHandoff"
+        "Dao.Alignment.Governance.VoteHandoff",
+        "Dao.Alignment.Runtime.GovExecWasmCore",
+        "Dao.Alignment.Runtime.GovExecWasmModule"
       ],
       "lean_anchors": [
         "Dao.Alignment.Governance.GovExec.hasMatchingLocalQueue",
@@ -3024,7 +3131,15 @@
         "Dao.Alignment.Governance.VoteHandoff.TwoSeats.continueVotesCorrect",
         "Dao.Alignment.Governance.VoteHandoff.TwoSeats.sameIffVotes",
         "Dao.Alignment.Governance.VoteHandoff.TwoSeats.handoffIff",
-        "Dao.Alignment.Governance.VoteHandoff.TwoSeats.fourMessages"
+        "Dao.Alignment.Governance.VoteHandoff.TwoSeats.fourMessages",
+        "Dao.Alignment.Runtime.GovExecWasmCore.memHasGovState",
+        "Dao.Alignment.Runtime.GovExecWasmCore.execRegisterEligibleOk",
+        "Dao.Alignment.Runtime.GovExecWasmCore.execConfirmEligibleOk",
+        "Dao.Alignment.Runtime.GovExecWasmCore.execHasAuthorizedLocalQueueOk",
+        "Dao.Alignment.Runtime.GovExecWasmModule.verifiedGovExecWasm_refines_govStepExec",
+        "Dao.Alignment.Runtime.GovExecWasmModule.verifiedGovExecWasm_overflow_fails_closed",
+        "Dao.Alignment.Runtime.GovExecWasmModule.verifiedGovExecWasm_clockPumpingImmunity",
+        "Dao.Alignment.Runtime.GovExecWasmModule.verifiedGovExecWasm_humanSovereigntyBoundary"
       ],
       "pillar": "P3",
       "wall": "none",
@@ -3361,15 +3476,20 @@
       "rank": "Core",
       "family": "02_observation_fiber",
       "title": "纤维分裂与读出反驳",
-      "summary": "Witnessed pairs indistinguishable under observation that disagree on a property, refuting closed certificates and coarsening monotonicity.",
+      "summary": "Witnessed pairs indistinguishable under observation that disagree on a property, refuting closed certificates and coarsening monotonicity. If a model maps two real situations to the same description and a property holds in one and fails in the other, then for every wording computed from that description, no rule on the wording alone is both sound and complete for the property. It does not cover what both the description and the wording leave out.",
       "modules": [
-        "Dao.Core.Kernel.Observation"
+        "Dao.Core.Kernel.Observation",
+        "Dao.Core.Communication.ProjectionAudit"
       ],
       "lean_anchors": [
         "Dao.Core.Kernel.Observation.FiberSplit",
         "Dao.Core.Kernel.Observation.fiberSplitIffNotClosed",
         "Dao.Core.Kernel.Observation.fiberSplitMapCoarsen",
-        "Dao.Core.Kernel.Observation.findFiberWitness"
+        "Dao.Core.Kernel.Observation.findFiberWitness",
+        "Dao.Core.Communication.ProjectionAudit.verbalFiberSplitRefutesCert",
+        "Dao.Core.Communication.ProjectionAudit.modelFiberSplitRefutesEveryVerbalRefinement",
+        "Dao.Core.Communication.ProjectionAudit.twoProjectionAttributionDichotomy",
+        "Dao.Core.Communication.ProjectionAudit.seamLeakRefutesComposition"
       ],
       "pillar": "P1",
       "wall": "W1",
@@ -4082,18 +4202,23 @@
       "rank": "Analysis",
       "family": "05_quant_learning_dynamics",
       "title": "离散Grönwall与仿射包络",
-      "summary": "Sharp discrete Grönwall inequalities, product bounds, two-timescale decoupling, and thermodynamic uncertainty floors.",
+      "summary": "Sharp discrete Grönwall inequalities, product bounds, two-timescale decoupling, and thermodynamic uncertainty floors. Suppose each step within a mode takes the energy V to at most ρV + δ with 0 ≤ ρ < 1 and δ ≥ 0, a switch happens only after at least D steps in a mode and multiplies V by at most μ ≥ 1, and R ≥ 0 satisfies δ/(1−ρ) ≤ R and ρ^D·μR + (1−ρ^D)·δ/(1−ρ) ≤ R; then every run that starts with V at most ρ^k·μR + (1−ρ^k)·δ/(1−ρ), where k is the smaller of D and the steps already spent in the mode, keeps V ≤ μR at all times. The bounds are assumed at every step, not derived from a plant.",
       "modules": [
         "Dao.Analysis.Dynamics.DescentAndInvariance",
         "Dao.Analysis.Dynamics.ContractionAndTracking",
-        "Dao.Analysis.Dynamics.MetastabilityAndFlux"
+        "Dao.Analysis.Dynamics.MetastabilityAndFlux",
+        "Dao.Analysis.Dynamics.SwitchedContractionViability"
       ],
       "lean_anchors": [
         "Dao.Analysis.Dynamics.ContractionAndTracking.discreteGronwallLe",
         "Dao.Analysis.Dynamics.ContractionAndTracking.discreteGronwallAttained",
         "Dao.Analysis.Dynamics.ContractionAndTracking.gronwallProdBound",
         "Dao.Analysis.Dynamics.ContractionAndTracking.twoTimescaleDecouplingBound",
-        "Dao.Analysis.Dynamics.MetastabilityAndFlux.turPositiveEntropyRateFloor"
+        "Dao.Analysis.Dynamics.MetastabilityAndFlux.turPositiveEntropyRateFloor",
+        "Dao.Analysis.Dynamics.SwitchedContractionViability.switchedContractionViabilityCert",
+        "Dao.Analysis.Dynamics.SwitchedContractionViability.energyDropHandoffViabilityCert",
+        "Dao.Analysis.Dynamics.SwitchedContractionViability.fastSwitchingRefutesViability",
+        "Dao.Analysis.Dynamics.SwitchedContractionViability.equivariantFeedbackConjugacy"
       ],
       "pillar": "P2",
       "wall": "none",
@@ -4722,11 +4847,12 @@
       "rank": "Alignment",
       "family": "04_boundary_gluing_feedback",
       "title": "反馈切漩涡与零异议不可证",
-      "summary": "Matched feedback cutting guard vortices, zero-dissent non-certification, fourth-edge necessity, and hysteresis refutation. With decidable signal equality and all deterministic receivers, agreement on every finite reply script is equivalent to agreement on whether intervention ever occurs. Silence after closure can hide either repair or lost reporting. Coarsening a record never removes a split. A complaint channel that policy cannot write to, and that the affected party can afford to use, separates a breach outside the model from a healthy world. If policy captures it or its cost exceeds the party's means, and the model reads both worlds alike, silence looks the same in both.",
+      "summary": "Matched feedback cutting guard vortices, zero-dissent non-certification, fourth-edge necessity, and hysteresis refutation. With decidable signal equality and all deterministic receivers, agreement on every finite reply script is equivalent to agreement on whether intervention ever occurs. Silence after closure can hide either repair or lost reporting. Coarsening a record never removes a split. A complaint channel that policy cannot write to, and that the affected party can afford to use, separates a breach outside the model from a healthy world. If policy captures it or its cost exceeds the party's means, and the model reads both worlds alike, silence looks the same in both. When guardians' reports are bare yes-or-no signals and only honest guardians must report truthfully, a harmless world with one false alarm and a harmful world with one honest whistleblower among captured guardians give the same reports, so no rule reading only the reports can stay quiet in the first and act in the second. That real checkers are sound and auditors independent is assumed where it is used.",
       "modules": [
         "Dao.Alignment.Theory.VortexAndRepair",
         "Dao.Alignment.Theory.SignalResponse",
-        "Dao.Alignment.Theory.OpenBoundaryDiscovery"
+        "Dao.Alignment.Theory.OpenBoundaryDiscovery",
+        "Dao.Alignment.Theory.LayeredAntiCapture"
       ],
       "lean_anchors": [
         "Dao.Alignment.Theory.VortexAndRepair.matchedFeedbackCutVortexIff",
@@ -4738,7 +4864,11 @@
         "Dao.Alignment.Theory.SignalResponse.Incident.silenceAfterClosure",
         "Dao.Alignment.Theory.OpenBoundaryDiscovery.coarseningPreservesPrefixSplit",
         "Dao.Alignment.Theory.OpenBoundaryDiscovery.unmodeledBreachDetectedWithLiveContestation",
-        "Dao.Alignment.Theory.OpenBoundaryDiscovery.capturedOrUnderfundedContestationBlindsGuard"
+        "Dao.Alignment.Theory.OpenBoundaryDiscovery.capturedOrUnderfundedContestationBlindsGuard",
+        "Dao.Alignment.Theory.LayeredAntiCapture.softReportSymmetryImpossibility",
+        "Dao.Alignment.Theory.LayeredAntiCapture.soundSoftAlarmMissesHarm",
+        "Dao.Alignment.Theory.LayeredAntiCapture.nightmareCornerImpossibility",
+        "Dao.Alignment.Theory.LayeredAntiCapture.cornerConditionsNecessary"
       ],
       "pillar": "P2",
       "wall": "W1",
@@ -5111,9 +5241,10 @@
       "rank": "Alignment",
       "family": "06_governance_timing_harmony",
       "title": "迟滞放开之三时界",
-      "summary": "Deterministic discrete-time two-regime model (.unshifted vs .shifted, where .shifted holds from t = 0) with a delayed binary signal (detectLag), linear per-step drains (holdDrain, prematureDrain), one-time transition cost (shiftCost), and an irreversible .released phase. Under 0 < floor <= initReserve, 0 < holdDrain, and 0 < prematureDrain, a causal policy observing only the finite prefix preserves floor in both regimes iff detectLag * holdDrain + shiftCost <= initReserve - floor; holding forever breaches floor in .shifted and releasing before detectLag breaches floor in .unshifted. Scope note (DE-30): premature-release drain in .unshifted + .released is built into stepState rather than derived, and there is no unknown mid-run shift time.",
+      "summary": "Deterministic discrete-time two-regime model (.unshifted vs .shifted, where .shifted holds from t = 0) with a delayed binary signal (detectLag), linear per-step drains (holdDrain, prematureDrain), one-time transition cost (shiftCost), and an irreversible .released phase. Under 0 < floor <= initReserve, 0 < holdDrain, and 0 < prematureDrain, a causal policy observing only the finite prefix preserves floor in both regimes iff detectLag * holdDrain + shiftCost <= initReserve - floor; holding forever breaches floor in .shifted and releasing before detectLag breaches floor in .unshifted. Scope note (DE-30): premature-release drain in .unshifted + .released is built into stepState rather than derived, and there is no unknown mid-run shift time. In a separate cost model with a fixed shock window and horizon, expanding authority for the shock and then recalling it costs strictly less than both staying expanded and keeping the fixed rule throughout exactly when the recall cost plus the post-shock cost under the fixed rule is below the post-shock cost of staying expanded, lock-in drag included, and the cost of expansion during the shock plus the recall cost is below the cost of the fixed rule during the shock. Shrinking authority is not compared, and its stock thresholds hold for one fixed rule.",
       "modules": [
-        "Dao.Alignment.Theory.VoluntaryRelease"
+        "Dao.Alignment.Theory.VoluntaryRelease",
+        "Dao.Alignment.Theory.ConstrainedAuthority"
       ],
       "lean_anchors": [
         "Dao.Alignment.Theory.VoluntaryRelease.policyActionAgreeBeforeLag",
@@ -5122,7 +5253,11 @@
         "Dao.Alignment.Theory.VoluntaryRelease.prematureReleaseCollapsesUnshifted",
         "Dao.Alignment.Theory.VoluntaryRelease.timelyReleaseSucceedsBothRegimes",
         "Dao.Alignment.Theory.VoluntaryRelease.threeClockCausalReleaseImpossibility",
-        "Dao.Alignment.Theory.VoluntaryRelease.causalVoluntaryReleaseIff"
+        "Dao.Alignment.Theory.VoluntaryRelease.causalVoluntaryReleaseIff",
+        "Dao.Alignment.Theory.ConstrainedAuthority.temporaryExpandStrictlyWinsIff",
+        "Dao.Alignment.Theory.ConstrainedAuthority.directFiveExactThreshold",
+        "Dao.Alignment.Theory.ConstrainedAuthority.monotoneFiveStepsCollapseBelow11",
+        "Dao.Alignment.Theory.ConstrainedAuthority.reversiblePulseSufficient4"
       ],
       "pillar": "P2",
       "wall": "W1",
@@ -5281,11 +5416,12 @@
       "rank": "Core",
       "family": "04_boundary_gluing_feedback",
       "title": "动力系统态射与存核逆传",
-      "summary": "One notion of map between systems with steps, a readout and a guard: it carries steps forward, commutes with the readout and pulls the guard back. If every state reachable from the image satisfies the target guard, every state reachable from the source state satisfies the source guard. Small examples drop the guard pullback or the forward step and lose this. The transfer extends to joint kernels. For a given belief policy, winning belief is this same kernel on the system of beliefs, and it neither implies nor follows from open-loop viability of the states. A symmetry of both step and guard is a symmetry of the kernel, yet a readout that breaks it can merge a viable state with one that is not. Reachability under an irreversible monoid action need not be symmetric. SpineBus also orders verdicts by severity, with allow below openLocus below obstruct. Its join selects the greater severity. TriVerdict orders information differently.",
+      "summary": "One notion of map between systems with steps, a readout and a guard: it carries steps forward, commutes with the readout and pulls the guard back. If every state reachable from the image satisfies the target guard, every state reachable from the source state satisfies the source guard. Small examples drop the guard pullback or the forward step and lose this. The transfer extends to joint kernels. For a given belief policy, winning belief is this same kernel on the system of beliefs, and it neither implies nor follows from open-loop viability of the states. A symmetry of both step and guard is a symmetry of the kernel, yet a readout that breaks it can merge a viable state with one that is not. Reachability under an irreversible monoid action need not be symmetric. SpineBus also orders verdicts by severity, with allow below openLocus below obstruct. Its join selects the greater severity. TriVerdict orders information differently. If a bijection between two worlds carries steps to steps and preserves observations, a learner that sees only those observations and starts in the same state goes through the same states, actions and observations in both worlds when they start from corresponding states; and, given one bijective chart that carries a step map and the state produced by each input to their observed versions, that chart is the only one exactly when the identity is the only bijection of states that commutes with the step map and fixes the state produced by each input. Its maps carry no guard, so it says nothing about viability.",
       "modules": [
         "Dao.Core.Structure.TransformDynamicsBridge",
         "Dao.Core.Structure.UnifiedDynamicsBus",
-        "Dao.Core.Structure.SpineBus"
+        "Dao.Core.Structure.SpineBus",
+        "Dao.Core.Structure.GaugeAndCompositionalAtlas"
       ],
       "lean_anchors": [
         "Dao.Core.Structure.TransformDynamicsBridge.viabilityKernelInvariantIff",
@@ -5308,7 +5444,11 @@
         "Dao.Core.Structure.SpineBus.CanonVerdict.le",
         "Dao.Core.Structure.SpineBus.CanonVerdict.join",
         "Dao.Core.Structure.SpineBus.canonVerdictJoinLeast",
-        "Dao.Core.Structure.SpineBus.ofTriVerdict"
+        "Dao.Core.Structure.SpineBus.ofTriVerdict",
+        "Dao.Core.Structure.GaugeAndCompositionalAtlas.gaugePlantConfoundingObsTraceEq",
+        "Dao.Core.Structure.GaugeAndCompositionalAtlas.uniqueChartIffTrivialStabilizer",
+        "Dao.Core.Structure.GaugeAndCompositionalAtlas.nontrivialStabilizerBreaksChartUniqueness",
+        "Dao.Core.Structure.GaugeAndCompositionalAtlas.compositionalAtlasStrictlyBeatsFlatBank"
       ],
       "pillar": "P3",
       "wall": "none",
@@ -5319,10 +5459,11 @@
       "rank": "Core",
       "family": "07_walls_logic_particles",
       "title": "开放载体与同时修订",
-      "summary": "Embedding a system in a larger one that neither adds nor removes steps between old states reflects viability back whenever the new guard on old states implies the old one. It also carries viability forward when no step leaves the old states and the guard agrees there. One added state with one leaking step is enough to destroy it. A finer vocabulary settles a stable question exactly when the answer can be read from the new readings. A claim keeps its value when nothing in its dependency cone is rebound, while a silent rebinding can change it though every local check passes. A revision state bundles a carrier, a vocabulary, write authority, definitions and questions. A step constrains only the carrier, write authority and questions. Preservation is proved separately for each part. The step alone keeps the old transitions and questions, while viability, the distinctions of the old vocabulary, the values of definitions and the protection of an anchor from capture each need further conditions. The successor is given, and this model cannot delete a bad old step.",
+      "summary": "Embedding a system in a larger one that neither adds nor removes steps between old states reflects viability back whenever the new guard on old states implies the old one. It also carries viability forward when no step leaves the old states and the guard agrees there. One added state with one leaking step is enough to destroy it. A finer vocabulary settles a stable question exactly when the answer can be read from the new readings. A claim keeps its value when nothing in its dependency cone is rebound, while a silent rebinding can change it though every local check passes. A revision state bundles a carrier, a vocabulary, write authority, definitions and questions. A step constrains only the carrier, write authority and questions. Preservation is proved separately for each part. The step alone keeps the old transitions and questions, while viability, the distinctions of the old vocabulary, the values of definitions and the protection of an anchor from capture each need further conditions. In OpenRevision the successor is given, and a bad old step cannot be deleted. In CoupledEndogenousRevision a learner acts from its own state and updates only from that state and the observation after its action, so two worlds that give equal observations after every finite sequence of actions, the empty one included, lead a learner with the same starting state through the same states, actions and observations at every step; and where a patch need only keep the old steps from states it declares unchanged, a two-state example has a patch to a process without the bad old step, although no embedding that keeps and reflects every old step exists. The policy and update rule are given, so how a learner acquires them is not shown.",
       "modules": [
         "Dao.Core.Structure.OpenCarrierDynamics",
-        "Dao.Core.Structure.OpenRevision"
+        "Dao.Core.Structure.OpenRevision",
+        "Dao.Core.Structure.CoupledEndogenousRevision"
       ],
       "lean_anchors": [
         "Dao.Core.Structure.OpenCarrierDynamics.CarrierExpansion",
@@ -5336,7 +5477,11 @@
         "Dao.Core.Structure.OpenRevision.openRevisionKeepsOldSteps",
         "Dao.Core.Structure.OpenRevision.openRevisionPreservesContestability",
         "Dao.Core.Structure.OpenRevision.ocapNoPullStepKeepsOldWriteAuthority",
-        "Dao.Core.Structure.OpenRevision.dropDepConeSilentlyRebinds"
+        "Dao.Core.Structure.OpenRevision.dropDepConeSilentlyRebinds",
+        "Dao.Core.Structure.CoupledEndogenousRevision.endogenousIndistinguishability",
+        "Dao.Core.Structure.CoupledEndogenousRevision.nonemptyPatchAndNoCarrierExpansion",
+        "Dao.Core.Structure.CoupledEndogenousRevision.flipRequiresConsequenceObservation",
+        "Dao.Core.Structure.CoupledEndogenousRevision.fullRecoversBothAblationsFail"
       ],
       "pillar": "P4",
       "wall": "none",

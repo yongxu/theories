@@ -5,49 +5,43 @@ set_option genInjectivity false
 set_option backward.match.sparseCases false
 
 /-!
-# When a body's own difference can do the work of a signal (`Dao.Core.Communication.SignalOrigin`)
+# How a body's own difference can come to work as a signal
 
-Strict `#[]` zero-axiom module. Two situations act on the same body: `s b a` and `t b a` are the
-next body when it does `a`. `live` must hold at every step before the last and `goal` at the end.
-No sender, reader, channel or score is named. With `goal := live` this reads "is still here after
-`n` steps"; with `goal b := b = b₀` and `live := True` it reads "the starting body has been made
-again": no separate survival set is supplied, though which body must recur is still chosen.
+Two situations act on the same body. `s b a` and `t b a` are the next body when it does `a`. No
+sender, reader, channel or score is named. When can the body's own states tell the two situations
+apart in time, and where can a first response be added without disturbing a way that works?
 
-**Proved**
+`live` must hold at every step before the last and `goal` at the end. With `goal := live` this reads
+"still here after `n` steps". With `goal b := b = b₀` and `live := True` it reads "the starting body
+is met again": no separate survival set is supplied, though which body must recur is still chosen.
 
-1. `ownHistoryIff`, `bothIff`: a rule that may use the record of the body's own past states
-   manages both situations for `n` steps exactly when one common course serves both, or a common
-   course drives the two bodies apart while each can still finish. `remakeIff` is the case
-   "makes itself again". `cueIff`: a lasting outside mark needs only that each be manageable alone.
-2. `writtenThenLost`: the two bodies can come apart in time and meet again before the difference is
-   needed; then a record of the past manages and no rule on the present body does. The separating
-   states there are equally healthy, so nothing singles out harm.
-3. `firstResponsePlace`: for rules on the present body and runs of `n` steps, a changed rule that
-   rescues the failing situation, and agrees with the old one wherever the succeeding run acts in
-   those `n` steps, must differ at some state on the old failing run at which the succeeding run does
-   not act in those `n` steps, and from which the old way fails within the steps that remain. Other
-   changes may lie elsewhere. `noFreeRescue` is the resulting wall: no such state, no such rescue by
-   a rule on the present body. `blindThenReading`: a blind rule and a rule differing from it at one
-   state, compared at every horizon. `blindThenReadingRemakes`: the same comparison told only as
-   "does the starting body come back".
-4. `neverWritten`: a difference that never changes the body is never answered.
-5. `searchStops`: one system that changes its way of acting only while it is not calm. If the trials
-   are survivable and the way numbered `g` settles it from every state that is not calm, it is out of
-   calm at most `g` times in all. `orderPicks`: the same system and situation, two orders of trying,
-   two different ways kept. That trouble brings on a change, and the list of ways, are supplied.
+**Main theorem.** `bothIff`: with `ownHistoryIff`, a rule that may use the record of the body's own
+past states manages both situations for `n` steps exactly when one common course serves both, or a
+common course drives the two bodies apart while each can still finish.
 
-**Scope.** `ownHistoryIff` is close to a special case of the safety game in
-`Dao.Analysis.Decision.BeliefSynthesis` (`winningBeliefIffSafePolicy`); the point here is the
-elementary, choice-free form in which the thing observed is the body itself. `live` and `goal` are
-arbitrary predicates in the general theorems: these give no support to "harm was the first
-signal". The witnesses use fixed predicates, and the repair (`hard .worn .turn = .well`) is written
-into the table. Splitting the dynamics into situation, body and doing is also ours: a body that
-recovered from wear by itself would pass through the same states without reading anything.
+**Main theorem.** `firstResponsePlace`: take rules on the present body and runs of `n` steps. A
+changed rule rescues the failing situation and agrees with the old one wherever the succeeding run
+acts. Then it differs at some state on the old failing run at which the succeeding run does not act,
+and from which the old way fails within the steps that remain. Other changes may lie elsewhere.
 
-**Not proved:** how the body, its edge, its possible doings or the recurring situations came to be;
-how doing comes to depend on state at all; that a change of rule occurs without the switch supplied
-in item 5, is inherited or spreads; where the record used by a history rule is kept; anything about historical order; noise;
-more than two situations; response delay.
+**Main theorem.** `searchStops`: a system changes its way of acting only while it is not calm. If
+every way up to `g` can be survived and way `g` settles it from every state that is not calm, it is
+out of calm at most `g` times in all.
+
+**Assumes.** Two situations, each fixed during a run; deterministic steps; the same starting body;
+no delay between reading and doing. The possible doings and what they repair are given: in the
+example, `hard .worn .turn = .well` is written into the table. In `searchStops`, that trouble brings
+on a change and the list of ways to try are given.
+
+**Does not show.** How the body, its edge, its doings or the recurring situations came to be; how
+doing comes to depend on state at all; that a change is inherited or spreads; what came first in
+history. The predicates `live` and `goal` are arbitrary in the general theorems, so these give no
+support to "harm was the first signal". Splitting the dynamics into situation, body and doing is
+ours: a body that recovered from wear by itself would pass through the same states without reading
+anything. Where the record used by a history rule is kept is not modelled; `writtenThenLost` shows
+that a rule on the present body can fail where such a record succeeds. `ownHistoryIff` is close to a
+special case of `winningBeliefIffSafePolicy` in `Dao.Analysis.Decision.BeliefSynthesis`, and no
+novelty is claimed.
 -/
 
 namespace Dao.Core.Communication.SignalOrigin

@@ -1,9 +1,11 @@
+import Dao.Core.Kernel.OneOperator
 import Dao.Core.Kernel.Observation
 import Dao.Core.Kernel.Fixpoint
 import Dao.Core.Kernel.FiniteLog
 import Dao.Core.Kernel.Boundaries
 import Dao.Core.Kernel.Openness
 import Dao.Core.Kernel.BeliefFilter
+import Dao.Core.Models.LosableUnit
 import Dao.Core.Structure.UnifiedDynamicsBus
 import Dao.Core.Structure.SpineBus
 import Dao.Core.Structure.RecursiveUnit
@@ -16,7 +18,7 @@ import Dao.Analysis.Quotients.MorphismTower
 /-!
 # Spine Sharpness Matrix (`Dao.Test.SpineSharpness`)
 
-For 51 rows across 14 flagship modules (10 `spine` and 4 `extension` in `formal/layers.toml`),
+For 56 rows across 16 flagship modules (12 `spine` and 4 `extension` in `formal/layers.toml`),
 this file puts a flagship theorem next to the evidence we have about its premises. The relation
 differs from row to row, so the table names it:
 
@@ -33,8 +35,15 @@ A premise that no row names as dropped has not been shown here to be necessary.
 
 ## Summary Matrix
 
+The centre comes first: the unit and the operator. Rows 01 to 51 follow by module.
+
 | Row | Flagship | Module | Evidence and its relation to the flagship | Axioms |
 |---|---|---|---|---|
+| 52 | `oneOperator` | `Kernel.OneOperator` | contrast (no premises) `poolBlindGap`: a guard can last where a reader cannot know it; `sixSeparates`: knowing now, knowing at every later step, and lasting through any mix of steps and look-alike swaps are three different things. Neither compares `JointKernel` with the body | none |
+| 53 | `bodyIffNoChoice` | `Kernel.OneOperator` | contrast (no premises) `choiceMatters`: with two actions, choosing well keeps a guard outside the body | none |
+| 54 | `canKeepOfBody` | `Kernel.OneOperator` | drop `shared`: `safeWithoutChoice` | none |
+| 55 | `chooseOpSeeingAll` | `Kernel.OneOperator` | contrast for `sees` `seeingMatters`: through a coarser window nobody can tell which action is good, though each place has one; stated on `CanKeep`, not on one step | none |
+| 56 | `Triple.outerExactIff` | `Kernel.Unit` | contrast `exactDespiteHiddenStop`: the exact reading survives although `CanStep` differs inside one reading, so progress is needed only where the outer kernel accepts | none |
 | 01 | `agreeRefutesClosedCert` | `Kernel.Observation` | contrast `wideningPairBreaksAgree`: where the property itself is closed, the pair is not related | none |
 | 02 | `realizedQuotientExistsIff` | `Kernel.Observation` | iff side, fiber-agreement: `dropFiberAgreeNoReducedQuotientWitness` (inline) has neither side | none |
 | 03 | `lockedStays` | `Kernel.Observation` | drop `Raises`, `ReadsShare`, `upper`: `dropRaisesBreaksLockWitness`, `dropReadsShareBreaksLockWitness`, `dropUpperBreaksLockWitness` (inline) | none |
@@ -97,10 +106,10 @@ the end collects the axioms of every constant this module defines and fails elab
 
 ## What Is Pinned
 
-- The 55 flagship bindings (every name containing `Flagship`, and `row31Comp`) carry the full statement
+- The 60 flagship bindings (every name containing `Flagship`, and `row31Comp`) carry the full statement
   written out here. Changing such a theorem to something that does not imply this statement breaks
   compilation. For the two data-valued ones (`row31Comp`, `row44FlagshipComp`) only the type is pinned.
-- The other 83 bindings (`Sharpness`, `Contrast`, `Witness`, `Corollary`) are linked by name only. A
+- The other 89 bindings (`Sharpness`, `Contrast`, `Witness`, `Corollary`) are linked by name only. A
   rename or deletion breaks compilation; a changed statement does not, except for the 13 witnesses
   proved in this file and the facts restated in `coreSharpnessBundle`.
 - A pinned statement uses the definitions of its module. A changed definition is not noticed here
@@ -415,6 +424,64 @@ theorem restrictedEnvBreaksJointBudgetWitness :
 
 -- The pinned statements keep the hypothesis names of their sources, which a bare `∀` does not use.
 set_option linter.unusedVariables false
+
+/-! ### The centre: `Dao.Core.Kernel.Unit` and `Dao.Core.Kernel.OneOperator` (#[]) -/
+
+section
+
+open Dao.Core.Kernel.Unfolding
+open Dao.Core.Kernel.Fixpoint
+open Dao.Core.Kernel.JointKernel
+open Dao.Core.Kernel.Unit
+open Dao.Core.Kernel.OneOperator
+
+theorem row52Flagship :
+    ∀ {S : Type u} {A : Type v} {O : Type w} (T : Triple S A O) (s : S),
+    (ViabilityKernel T.proc T.guard s ↔ BestSound (stepRel T.proc) T.guard s) ∧
+    (KnowsAlways T.proc T.window T.guard s ↔
+      BestSound (fun a b => T.window a = T.window b) (ViabilityKernel T.proc T.guard) s) ∧
+    (JointKernel T.proc T.window T.guard s ↔
+      BestSound (fun a b => stepRel T.proc a b ∨ T.window a = T.window b) T.guard s) ∧
+    (T.body s ↔
+      BestSound (fun a b => stepRel T.proc a b ∨ T.window a = T.window b) T.liveGuard s) :=
+  @Dao.Core.Kernel.OneOperator.oneOperator
+
+def row52Contrast := @Dao.Core.Models.LosableUnit.poolBlindGap
+def row52ContrastLevels := @Dao.Core.Kernel.JointKernel.sixSeparates
+
+theorem row53Flagship :
+    ∀ {S : Type u} {A : Type v} {O : Type w} (T : Triple S A O) (s : S),
+    T.body s ↔ CanKeep (noChoice T) s :=
+  @Dao.Core.Kernel.OneOperator.bodyIffNoChoice
+
+def row53Contrast := @Dao.Core.Kernel.OneOperator.choiceMatters
+
+theorem row54Flagship :
+    ∀ {S : Type u} {A : Type v} {O : Type w} (T : Triple S A O)
+    (shared : ∀ s, T.body s → ∃ a, ∀ r, T.window s = T.window r → Enabled T.proc r a)
+    (s : S), T.body s → CanKeep T s :=
+  @Dao.Core.Kernel.OneOperator.canKeepOfBody
+
+def row54Sharpness := @Dao.Core.Kernel.OneOperator.safeWithoutChoice
+
+theorem row55Flagship :
+    ∀ {S : Type u} {A : Type v} {O : Type w} (T : Triple S A O)
+    (sees : ∀ s r, T.window s = T.window r → s = r) (K : S → Prop) (s : S),
+    chooseOp T K s ↔ T.guard s ∧ ∃ a, Enabled T.proc s a ∧ ∀ t, T.proc.step s a t → K t :=
+  @Dao.Core.Kernel.OneOperator.chooseOpSeeingAll
+
+def row55Contrast := @Dao.Core.Kernel.OneOperator.seeingMatters
+
+theorem row56Flagship :
+    ∀ {S : Type u} {A : Type v} {O : Type w} (T : Triple S A O) (g : O → Prop)
+    (hG : ∀ a, T.guard a ↔ g (T.window a)),
+    (∀ s, T.body s ↔ T.outerLive g (T.window s)) ↔
+      ∀ s, T.outerLive g (T.window s) → CanStep T.proc s :=
+  @Dao.Core.Kernel.Unit.Triple.outerExactIff
+
+def row56Contrast := @Dao.Core.Models.LosableUnit.exactDespiteHiddenStop
+
+end
 
 /-! ### Module 1: `Dao.Core.Kernel.Observation` (#[]) -/
 
@@ -1406,7 +1473,7 @@ run_cmd do
   let mine := (← getEnv).constants.foldStage2 (fun acc n _ => acc.push n) #[]
   let hasPrefix (pre : String) (n : Name) : Bool :=
     n.components.any fun part => pre.isPrefixOf part.toString
-  for k in [1:52] do
+  for k in [1:57] do
     let pre := s!"row{if k < 10 then "0" else ""}{k}"
     unless mine.any (hasPrefix pre) do
       throwError "SpineSharpness: no binding found for {pre}"
