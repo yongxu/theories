@@ -1,0 +1,40 @@
+{
+  "schema": "empirical-audit-status/v1",
+  "experiment_id": "PROJECTION-LOSS-AUDIT-V1",
+  "overall_verdict": "PASS",
+  "n_cases": 27,
+  "counts": {
+    "A": {
+      "total": 8,
+      "t120_hit": 8,
+      "b0_hit": 7
+    },
+    "B": {
+      "total": 8,
+      "t120_exact": 8,
+      "leaks_total": 6,
+      "aligned_total": 2
+    },
+    "C": {
+      "benign_total": 5,
+      "t120_fp": 0,
+      "b0_fp": 5,
+      "unread_guard_total": 1,
+      "unread_guard_ok": 1
+    },
+    "D": {
+      "total": 5,
+      "t120_exact": 5
+    }
+  },
+  "gates": {
+    "G1_group_a_parity": true,
+    "G2_group_c_benign_and_unread": true,
+    "G3_group_b_exact_seams": true,
+    "G4_group_d_attribution": true
+  },
+  "summary_path": "empirical/mirror/projection-loss-audit-v1/results/benchmark_v1_results.json",
+  "summary_sha256": "5ff7fdbc5894cee6cb4f45882abadfee1f9cadc677f4c0440c77dbc822008004",
+  "standing": "author-built-controlled",
+  "quarantined": false
+}

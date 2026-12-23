@@ -1,0 +1,17 @@
+{
+  "schema": "projection-loss-audit-freeze-spec/v1",
+  "benchmark_id": "PROJECTION-LOSS-AUDIT-V1",
+  "immutable_archive": true,
+  "locked_sha256": {
+    "empirical/mirror/projection-loss-audit-v1/PROTOCOL.md": "95244266c9a9619c0af45ea1e5c4e16efc422c6afbbd59ac8ace526aa3204f8d",
+    "empirical/mirror/projection-loss-audit-v1/corpus_v1.json": "9cc263e34352dc6c56771ac8fe8e5ec2350505bb3fdb2d9dcfcdb6ee62f9b000",
+    "empirical/mirror/projection-loss-audit-v1/run_benchmark.py": "094a50bc5548a0ed7719f2c7b094e605fe81f42fb3c7cfcc97e91bce5b5e4d7e"
+  },
+  "code_snapshot_pins": {
+    "git_commit": "7c6bb7f7321a67bd6918cb51341b368e0233fdf8",
+    "verification_method": "git_show_sha256",
+    "files": {
+      "mirror/projection_audit.py": "8d1287a24367be18442232d5fc339eacc6c0da4eb577a6d5ddbf5d30f4827606"
+    }
+  }
+}

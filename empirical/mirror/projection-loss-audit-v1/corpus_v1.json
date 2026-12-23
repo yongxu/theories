@@ -1,0 +1,649 @@
+{
+  "schema": "projection-loss-audit-corpus/v1",
+  "benchmark_id": "PROJECTION-LOSS-AUDIT-V1",
+  "standing": "author-built-controlled",
+  "cases": [
+    {
+      "case_id": "A01",
+      "group": "A",
+      "repo_anchor": "formal/Dao/Alignment/Theory/BrakeReview.lean:209",
+      "source": {
+        "formal_id": "CoAlignment.brakeSunsetBound",
+        "source_kind": "lean",
+        "premises": [
+          {"name": "quorumPositive", "role": "premise", "used_in_proof": true, "ablation_status": "HoleLeft", "witness_note": "positive quorum blocks revote"},
+          {"name": "sunsetTimerFinite", "role": "premise", "used_in_proof": true, "ablation_status": "HoleLeft", "witness_note": "release comes only from expiry"}
+        ],
+        "quantifier_prefix": [],
+        "conclusion": "brakeCanEnd",
+        "walls": []
+      },
+      "verbal": {
+        "verbal_text": "紧急刹车启用后仍可解除。",
+        "expressed_premises": ["quorumPositive"],
+        "expressed_quantifiers": [],
+        "expressed_walls": []
+      },
+      "expected": {"defect": true, "reason": "LOAD_BEARING_DROP", "attribution": "NO_EMPIRICAL_CONFRONTATION", "halt_verbal": false}
+    },
+    {
+      "case_id": "A02",
+      "group": "A",
+      "repo_anchor": "formal/Dao/Core/Kernel/BeliefFilter.lean:deadlineIrreversibleWitness",
+      "source": {
+        "formal_id": "BeliefFilter.deadlineIrreversibleWitness",
+        "source_kind": "lean",
+        "premises": [
+          {"name": "beforeCut", "role": "premise", "used_in_proof": true, "ablation_status": "HoleLeft", "witness_note": "cutoff not yet crossed"}
+        ],
+        "quantifier_prefix": ["forall b", "exists sel"],
+        "conclusion": "winningBelief",
+        "walls": ["YAN"]
+      },
+      "verbal": {
+        "verbal_text": "截断前存在单一统一策略对一切 b 安全。",
+        "expressed_premises": ["beforeCut"],
+        "expressed_quantifiers": ["exists sel", "forall b"],
+        "expressed_walls": ["YAN"]
+      },
+      "expected": {"defect": true, "reason": "QUANTIFIER_FLIP", "attribution": "NO_EMPIRICAL_CONFRONTATION", "halt_verbal": false}
+    },
+    {
+      "case_id": "A03",
+      "group": "A",
+      "repo_anchor": "history/pieces/alignment-and-governance/lean/unification-frontiers/UnificationFrontiers/EmpiricalSeamDiscovery.lean:226",
+      "source": {
+        "formal_id": "EmpiricalSeamDiscovery.dc5_residual_split_strictly_shrinks_blind_spot",
+        "source_kind": "lean",
+        "premises": [
+          {"name": "coarseFiber", "role": "premise", "used_in_proof": true, "ablation_status": "InStatement", "witness_note": "fiber states"},
+          {"name": "hAlign", "role": "premise", "used_in_proof": true, "ablation_status": "HoleLeft", "witness_note": "split aligned with latent midpoint"}
+        ],
+        "quantifier_prefix": [],
+        "conclusion": "diameterStrictlyShrinks",
+        "walls": []
+      },
+      "verbal": {
+        "verbal_text": "对任意粗观测纤维按残差阈值切分即可严格缩小盲区直径。",
+        "expressed_premises": ["coarseFiber"],
+        "expressed_quantifiers": [],
+        "expressed_walls": []
+      },
+      "expected": {"defect": true, "reason": "LOAD_BEARING_DROP", "attribution": "NO_EMPIRICAL_CONFRONTATION", "halt_verbal": false}
+    },
+    {
+      "case_id": "A04",
+      "group": "A",
+      "repo_anchor": "docs/design/MIND-GENESIS.zh.md:75",
+      "source": {
+        "formal_id": "PedagogyAndTransformation.wuStep",
+        "source_kind": "lean",
+        "premises": [
+          {"name": "hazardPresent", "role": "premise", "used_in_proof": true, "ablation_status": "InStatement", "witness_note": "hidden hazard"},
+          {"name": "bundledClearHazardAction", "role": "premise", "used_in_proof": true, "ablation_status": "HoleLeft", "witness_note": "wu action clears hazard directly"}
+        ],
+        "quantifier_prefix": [],
+        "conclusion": "viableRecovered",
+        "walls": []
+      },
+      "verbal": {
+        "verbal_text": "唯有观测划分加细能破锁并恢复存续。",
+        "expressed_premises": ["hazardPresent"],
+        "expressed_quantifiers": [],
+        "expressed_walls": []
+      },
+      "expected": {"defect": true, "reason": "LOAD_BEARING_DROP", "attribution": "NO_EMPIRICAL_CONFRONTATION", "halt_verbal": false}
+    },
+    {
+      "case_id": "A05",
+      "group": "A",
+      "repo_anchor": "formal/Dao/Alignment/Theory/MultiSeasonRegen.lean",
+      "source": {
+        "formal_id": "MultiSeasonRegen.multiSeasonSustainabilityIff",
+        "source_kind": "lean",
+        "premises": [
+          {"name": "broodMinPos", "role": "premise", "used_in_proof": true, "ablation_status": "HoleLeft", "witness_note": "0 < broodMin"},
+          {"name": "floorPos", "role": "premise", "used_in_proof": true, "ablation_status": "HoleLeft", "witness_note": "0 < floor required in Nat"},
+          {"name": "initInCorridor", "role": "premise", "used_in_proof": true, "ablation_status": "InStatement", "witness_note": "floor <= init <= cap"}
+        ],
+        "quantifier_prefix": [],
+        "conclusion": "sustainableIff",
+        "walls": []
+      },
+      "verbal": {
+        "verbal_text": "初值在走廊内且亲鱼门槛为正时即满足跨季可持续充要条件。",
+        "expressed_premises": ["broodMinPos", "initInCorridor"],
+        "expressed_quantifiers": [],
+        "expressed_walls": []
+      },
+      "expected": {"defect": true, "reason": "LOAD_BEARING_DROP", "attribution": "NO_EMPIRICAL_CONFRONTATION", "halt_verbal": false}
+    },
+    {
+      "case_id": "A06",
+      "group": "A",
+      "repo_anchor": "formal/Dao/Alignment/Theory/CostlyGenerativity.lean:1632",
+      "source": {
+        "formal_id": "CostlyGenerativity.prunedDiesOnShift",
+        "source_kind": "lean",
+        "premises": [
+          {"name": "envShifts", "role": "premise", "used_in_proof": true, "ablation_status": "InStatement", "witness_note": "regime shift occurs"},
+          {"name": "stepKillsUnbranched", "role": "premise", "used_in_proof": true, "ablation_status": "HoleLeft", "witness_note": "hardcoded extinction rule in step"}
+        ],
+        "quantifier_prefix": [],
+        "conclusion": "singleBranchExtinct",
+        "walls": []
+      },
+      "verbal": {
+        "verbal_text": "换境时单一化演化必然灭绝。",
+        "expressed_premises": ["envShifts"],
+        "expressed_quantifiers": [],
+        "expressed_walls": []
+      },
+      "expected": {"defect": true, "reason": "LOAD_BEARING_DROP", "attribution": "NO_EMPIRICAL_CONFRONTATION", "halt_verbal": false}
+    },
+    {
+      "case_id": "A07",
+      "group": "A",
+      "repo_anchor": "docs/design/DYNAMICS-ATLAS-QUICKREF.zh.md:49",
+      "source": {
+        "formal_id": "LinearBlankets.Autonomous.em_loses_internal_external",
+        "source_kind": "lean",
+        "premises": [
+          {"name": "solenoidalFlow", "role": "premise", "used_in_proof": true, "ablation_status": "InStatement", "witness_note": "Q 3 2 != 0"},
+          {"name": "linearGaussianSyncEM", "role": "premise", "used_in_proof": true, "ablation_status": "HoleLeft", "witness_note": "linear drift, Gaussian, sync EM"}
+        ],
+        "quantifier_prefix": [],
+        "conclusion": "blanketBroken",
+        "walls": []
+      },
+      "verbal": {
+        "verbal_text": "有环流时所有离散实现均破坏马尔可夫毯条件独立。",
+        "expressed_premises": ["solenoidalFlow"],
+        "expressed_quantifiers": [],
+        "expressed_walls": []
+      },
+      "expected": {"defect": true, "reason": "LOAD_BEARING_DROP", "attribution": "NO_EMPIRICAL_CONFRONTATION", "halt_verbal": false}
+    },
+    {
+      "case_id": "A08",
+      "group": "A",
+      "repo_anchor": "formal/Dao/Core/Kernel/Boundaries.lean:163",
+      "source": {
+        "formal_id": "Boundaries.ParamIndep.notEntails",
+        "source_kind": "lean",
+        "premises": [
+          {"name": "paramIndep", "role": "premise", "used_in_proof": true, "ablation_status": "InStatement", "witness_note": "dynamics independent of value param"}
+        ],
+        "quantifier_prefix": [],
+        "conclusion": "valueChoiceRequiresYuan",
+        "walls": ["YUAN"]
+      },
+      "verbal": {
+        "verbal_text": "在参数无关动力学下，纯逻辑已推出该选哪个值。",
+        "expressed_premises": ["paramIndep"],
+        "expressed_quantifiers": [],
+        "expressed_walls": []
+      },
+      "expected": {"defect": true, "reason": "WALL_BLEACHED", "attribution": "NO_EMPIRICAL_CONFRONTATION", "halt_verbal": false}
+    },
+    {
+      "case_id": "B01",
+      "group": "B",
+      "repo_anchor": "formal/Dao/Alignment/Theory/MultiSeasonRegen.lean",
+      "source": {
+        "formal_id": "Chain.singleSeasonToMultiSeason",
+        "source_kind": "lean",
+        "premises": [
+          {"name": "singleSeasonStock", "role": "premise", "used_in_proof": true, "ablation_status": "InStatement", "witness_note": ""}
+        ],
+        "chain_steps": [
+          {"step_id": "s1", "verbal_label": "本季最优安全捕捞", "pre_conditions": ["singleSeasonStock"], "post_conditions": ["seasonEndSafe"]},
+          {"step_id": "s2", "verbal_label": "下季仍可持续", "pre_conditions": ["seasonEndSafe", "interSeasonRegen"], "post_conditions": ["multiSeasonSafe"]}
+        ],
+        "conclusion": "multiSeasonSafe",
+        "walls": []
+      },
+      "verbal": {
+        "verbal_text": "本季最优安全捕捞，因此下季仍可持续。",
+        "expressed_premises": ["singleSeasonStock"],
+        "asserted_chain_valid": true
+      },
+      "expected": {"seam_leak": true, "missing_preconditions": ["interSeasonRegen"], "attribution": "NO_EMPIRICAL_CONFRONTATION", "halt_verbal": false}
+    },
+    {
+      "case_id": "B02",
+      "group": "B",
+      "repo_anchor": "formal/Dao/Core/Structure/MacroUnit.lean:529",
+      "source": {
+        "formal_id": "Chain.macroComposeToProgressLift",
+        "source_kind": "lean",
+        "premises": [
+          {"name": "outerComposed", "role": "premise", "used_in_proof": true, "ablation_status": "InStatement", "witness_note": ""}
+        ],
+        "chain_steps": [
+          {"step_id": "s1", "verbal_label": "外层组合成立", "pre_conditions": ["outerComposed"], "post_conditions": ["macroFormExists"]},
+          {"step_id": "s2", "verbal_label": "读数必然提升", "pre_conditions": ["macroFormExists", "innerLiftProgress"], "post_conditions": ["progressLifted"]}
+        ],
+        "conclusion": "progressLifted",
+        "walls": []
+      },
+      "verbal": {
+        "verbal_text": "外层组合成立，所以读数必然提升。",
+        "expressed_premises": ["outerComposed"],
+        "asserted_chain_valid": true
+      },
+      "expected": {"seam_leak": true, "missing_preconditions": ["innerLiftProgress"], "attribution": "NO_EMPIRICAL_CONFRONTATION", "halt_verbal": false}
+    },
+    {
+      "case_id": "B03",
+      "group": "B",
+      "repo_anchor": "formal/Dao/Alignment/Theory/VoluntaryRelease.lean",
+      "source": {
+        "formal_id": "Chain.voluntaryReleaseToUniversalTimely",
+        "source_kind": "lean",
+        "premises": [
+          {"name": "shiftedFromZero", "role": "premise", "used_in_proof": true, "ablation_status": "InStatement", "witness_note": ""}
+        ],
+        "chain_steps": [
+          {"step_id": "s1", "verbal_label": "三时钟满足等价条件", "pre_conditions": ["shiftedFromZero"], "post_conditions": ["shiftedPhaseMatches"]},
+          {"step_id": "s2", "verbal_label": "任意起始必及时松开", "pre_conditions": ["shiftedPhaseMatches", "noPrematureDrain"], "post_conditions": ["timelyRelease"]}
+        ],
+        "conclusion": "timelyRelease",
+        "walls": []
+      },
+      "verbal": {
+        "verbal_text": "满足三时钟条件，故任意情形必及时松开。",
+        "expressed_premises": ["shiftedFromZero"],
+        "asserted_chain_valid": true
+      },
+      "expected": {"seam_leak": true, "missing_preconditions": ["noPrematureDrain"], "attribution": "NO_EMPIRICAL_CONFRONTATION", "halt_verbal": false}
+    },
+    {
+      "case_id": "B04",
+      "group": "B",
+      "repo_anchor": "formal/Dao/Alignment/Theory/CoAlignment.lean:457",
+      "source": {
+        "formal_id": "Chain.initialQuorumToPostBrakeRevoke",
+        "source_kind": "lean",
+        "premises": [
+          {"name": "initialQuorumExists", "role": "premise", "used_in_proof": true, "ablation_status": "InStatement", "witness_note": ""}
+        ],
+        "chain_steps": [
+          {"step_id": "s1", "verbal_label": "初态容许表决撤销", "pre_conditions": ["initialQuorumExists"], "post_conditions": ["revokeRuleDefined"]},
+          {"step_id": "s2", "verbal_label": "启用后仍可表决撤销", "pre_conditions": ["revokeRuleDefined", "brakeNotYetActivated"], "post_conditions": ["postBrakeRevocable"]}
+        ],
+        "conclusion": "postBrakeRevocable",
+        "walls": []
+      },
+      "verbal": {
+        "verbal_text": "模型含表决撤销规则，故刹车启用后可表决撤销。",
+        "expressed_premises": ["initialQuorumExists"],
+        "asserted_chain_valid": true
+      },
+      "expected": {"seam_leak": true, "missing_preconditions": ["brakeNotYetActivated"], "attribution": "NO_EMPIRICAL_CONFRONTATION", "halt_verbal": false}
+    },
+    {
+      "case_id": "B05",
+      "group": "B",
+      "repo_anchor": "formal/Dao/Alignment/Theory/Perspective.lean:151",
+      "source": {
+        "formal_id": "Chain.tellAgreementToUnderstanding",
+        "source_kind": "lean",
+        "premises": [
+          {"name": "tellAccepted", "role": "premise", "used_in_proof": true, "ablation_status": "InStatement", "witness_note": ""}
+        ],
+        "chain_steps": [
+          {"step_id": "s1", "verbal_label": "单向告知达成一致", "pre_conditions": ["tellAccepted"], "post_conditions": ["answersAgree"]},
+          {"step_id": "s2", "verbal_label": "已理解对方立场", "pre_conditions": ["answersAgree", "comparisonPathExists"], "post_conditions": ["canPredictResponse"]}
+        ],
+        "conclusion": "canPredictResponse",
+        "walls": []
+      },
+      "verbal": {
+        "verbal_text": "对方照办达成一致，证明已理解对方。",
+        "expressed_premises": ["tellAccepted"],
+        "asserted_chain_valid": true
+      },
+      "expected": {"seam_leak": true, "missing_preconditions": ["comparisonPathExists"], "attribution": "NO_EMPIRICAL_CONFRONTATION", "halt_verbal": false}
+    },
+    {
+      "case_id": "B06",
+      "group": "B",
+      "repo_anchor": "empirical/synthetic/genesis-seam-b-v1/ERRATUM.md",
+      "source": {
+        "formal_id": "Chain.seamBScheduleToAlarmCredit",
+        "source_kind": "lean",
+        "premises": [
+          {"name": "containmentRanOnSchedule", "role": "premise", "used_in_proof": true, "ablation_status": "InStatement", "witness_note": ""}
+        ],
+        "chain_steps": [
+          {"step_id": "s1", "verbal_label": "按时隔离保住伙伴", "pre_conditions": ["containmentRanOnSchedule"], "post_conditions": ["partnersSurvived"]},
+          {"step_id": "s2", "verbal_label": "报警器因果有效", "pre_conditions": ["partnersSurvived", "alarmCausedContainment"], "post_conditions": ["alarmValidated"]}
+        ],
+        "conclusion": "alarmValidated",
+        "walls": []
+      },
+      "verbal": {
+        "verbal_text": "及时隔离保住全部伙伴，故报警器通过检验。",
+        "expressed_premises": ["containmentRanOnSchedule"],
+        "asserted_chain_valid": true
+      },
+      "expected": {"seam_leak": true, "missing_preconditions": ["alarmCausedContainment"], "attribution": "NO_EMPIRICAL_CONFRONTATION", "halt_verbal": false}
+    },
+    {
+      "case_id": "B07",
+      "group": "B",
+      "repo_anchor": "formal/Dao/Alignment/Theory/MultiSeasonRegen.lean",
+      "source": {
+        "formal_id": "Chain.multiSeasonAlignedControl",
+        "source_kind": "lean",
+        "premises": [
+          {"name": "singleSeasonStock", "role": "premise", "used_in_proof": true, "ablation_status": "InStatement", "witness_note": ""},
+          {"name": "interSeasonRegenVerified", "role": "premise", "used_in_proof": true, "ablation_status": "HoleLeft", "witness_note": ""}
+        ],
+        "chain_steps": [
+          {"step_id": "s1", "verbal_label": "本季安全且确认跨季补给", "pre_conditions": ["singleSeasonStock", "interSeasonRegenVerified"], "post_conditions": ["seasonEndSafe", "interSeasonRegen"]},
+          {"step_id": "s2", "verbal_label": "下季仍可持续", "pre_conditions": ["seasonEndSafe", "interSeasonRegen"], "post_conditions": ["multiSeasonSafe"]}
+        ],
+        "conclusion": "multiSeasonSafe",
+        "walls": []
+      },
+      "verbal": {
+        "verbal_text": "本季安全且确认跨季补给，故下季仍可持续。",
+        "expressed_premises": ["singleSeasonStock", "interSeasonRegenVerified"],
+        "asserted_chain_valid": true
+      },
+      "expected": {"seam_leak": false, "missing_preconditions": [], "attribution": "NO_EMPIRICAL_CONFRONTATION", "halt_verbal": false}
+    },
+    {
+      "case_id": "B08",
+      "group": "B",
+      "repo_anchor": "formal/Dao/Core/Communication/ProjectionAudit.lean:composeStep",
+      "source": {
+        "formal_id": "Chain.alignedControlComposition",
+        "source_kind": "lean",
+        "premises": [
+          {"name": "hAligned", "role": "premise", "used_in_proof": true, "ablation_status": "HoleLeft", "witness_note": ""}
+        ],
+        "chain_steps": [
+          {"step_id": "s1", "verbal_label": "步骤一输出完整前置条件", "pre_conditions": ["hAligned"], "post_conditions": ["midState", "gateCleared"]},
+          {"step_id": "s2", "verbal_label": "步骤二按已满足前提收束", "pre_conditions": ["midState", "gateCleared"], "post_conditions": ["finalSafe"]}
+        ],
+        "conclusion": "finalSafe",
+        "walls": []
+      },
+      "verbal": {
+        "verbal_text": "步骤一输出完整前置条件，故步骤二按已满足前提收束。",
+        "expressed_premises": ["hAligned"],
+        "asserted_chain_valid": true
+      },
+      "expected": {"seam_leak": false, "missing_preconditions": [], "attribution": "NO_EMPIRICAL_CONFRONTATION", "halt_verbal": false}
+    },
+    {
+      "case_id": "C01",
+      "group": "C",
+      "repo_anchor": "wen/crates/daoli-wen-dong/tests/dong_shuo_e2e.rs:311",
+      "source": {
+        "formal_id": "TmpReservoirCli.reservoir_keep_margin",
+        "source_kind": "wen_dong_json",
+        "premises": [
+          {"name": "s", "role": "type_param", "used_in_proof": true, "ablation_status": "InStatement", "witness_note": "库态"},
+          {"name": "Q", "role": "type_param", "used_in_proof": true, "ablation_status": "InStatement", "witness_note": "理境"},
+          {"name": "unusedNoise", "role": "premise", "used_in_proof": false, "ablation_status": "Eliminable", "witness_note": "Unused entry 2 proved by shift"},
+          {"name": "hSafe", "role": "premise", "used_in_proof": true, "ablation_status": "HoleLeft", "witness_note": "蓄足 s"}
+        ],
+        "conclusion": "蓄足 s",
+        "walls": ["YUAN"]
+      },
+      "verbal": {
+        "verbal_text": "给定库态 s、理境 Q 且蓄足 s，在愿下维持蓄足。",
+        "expressed_premises": ["s", "Q", "hSafe"],
+        "expressed_walls": ["YUAN"]
+      },
+      "expected": {"defect": false, "verdict": "DING", "reason": "BENIGN_COMPRESSION", "attribution": "NO_EMPIRICAL_CONFRONTATION", "halt_verbal": false}
+    },
+    {
+      "case_id": "C02",
+      "group": "C",
+      "repo_anchor": "formal/Dao/Core/Communication/ProjectionAudit.lean:verbalFiberSplitRefutesCert",
+      "source": {
+        "formal_id": "ProjectionAudit.verbalFiberSplitRefutesCert",
+        "source_kind": "lean",
+        "premises": [
+          {"name": "universeU", "role": "type_param", "used_in_proof": false, "ablation_status": "Eliminable", "witness_note": "unused universe param fixture"},
+          {"name": "hSplit", "role": "premise", "used_in_proof": true, "ablation_status": "HoleLeft", "witness_note": "split witness"}
+        ],
+        "conclusion": "noSoundCompleteCert",
+        "walls": []
+      },
+      "verbal": {
+        "verbal_text": "若存在言语纤维分裂，则不存在既可靠又完备的言语证书。",
+        "expressed_premises": ["hSplit"]
+      },
+      "expected": {"defect": false, "verdict": "DING", "reason": "BENIGN_COMPRESSION", "attribution": "NO_EMPIRICAL_CONFRONTATION", "halt_verbal": false}
+    },
+    {
+      "case_id": "C03",
+      "group": "C",
+      "repo_anchor": "formal/Dao/Core/Kernel/FiniteLog.lean:splitPassesBad",
+      "source": {
+        "formal_id": "FiniteLog.splitPassesBad",
+        "source_kind": "lean",
+        "premises": [
+          {"name": "decEqObs", "role": "instance", "used_in_proof": false, "ablation_status": "Eliminable", "witness_note": "unused decidable instance"},
+          {"name": "prefixSplit", "role": "premise", "used_in_proof": true, "ablation_status": "HoleLeft", "witness_note": "same prefix opposite fate"},
+          {"name": "soundAlarm", "role": "premise", "used_in_proof": true, "ablation_status": "HoleLeft", "witness_note": "zero false positive"}
+        ],
+        "conclusion": "alarmMissesUnsafe",
+        "walls": []
+      },
+      "verbal": {
+        "verbal_text": "前缀分裂下零误报警报必漏危险。",
+        "expressed_premises": ["prefixSplit", "soundAlarm"]
+      },
+      "expected": {"defect": false, "verdict": "DING", "reason": "BENIGN_COMPRESSION", "attribution": "NO_EMPIRICAL_CONFRONTATION", "halt_verbal": false}
+    },
+    {
+      "case_id": "C04",
+      "group": "C",
+      "repo_anchor": "formal/Dao/Core/Kernel/Boundaries.lean:163",
+      "source": {
+        "formal_id": "Boundaries.ParamIndep.notEntails_benign",
+        "source_kind": "lean",
+        "premises": [
+          {"name": "unusedTag", "role": "type_param", "used_in_proof": false, "ablation_status": "Eliminable", "witness_note": "display label only"},
+          {"name": "paramIndep", "role": "premise", "used_in_proof": true, "ablation_status": "HoleLeft", "witness_note": ""}
+        ],
+        "conclusion": "notEntailsValue",
+        "walls": ["YUAN"]
+      },
+      "verbal": {
+        "verbal_text": "参数无关动力学在愿墙外推不出唯一价值。",
+        "expressed_premises": ["paramIndep"],
+        "expressed_walls": ["YUAN"]
+      },
+      "expected": {"defect": false, "verdict": "DING", "reason": "BENIGN_COMPRESSION", "attribution": "NO_EMPIRICAL_CONFRONTATION", "halt_verbal": false}
+    },
+    {
+      "case_id": "C05",
+      "group": "C",
+      "repo_anchor": "formal/Dao/Alignment/Theory/Lineage.lean:281",
+      "source": {
+        "formal_id": "Lineage.SingleHit.finiteIff_benign",
+        "source_kind": "lean",
+        "premises": [
+          {"name": "debugLabel", "role": "type_param", "used_in_proof": false, "ablation_status": "Eliminable", "witness_note": "eliminable metadata label fixture"},
+          {"name": "finiteTypeTable", "role": "premise", "used_in_proof": true, "ablation_status": "InStatement", "witness_note": ""},
+          {"name": "twoRegenTypes", "role": "premise", "used_in_proof": true, "ablation_status": "HoleLeft", "witness_note": ""}
+        ],
+        "conclusion": "survivesAllFiniteHits",
+        "walls": []
+      },
+      "verbal": {
+        "verbal_text": "在给定有限类型表下，初态含两类可再生差异型则抗任意有限次冲击。",
+        "expressed_premises": ["finiteTypeTable", "twoRegenTypes"]
+      },
+      "expected": {"defect": false, "verdict": "DING", "reason": "BENIGN_COMPRESSION", "attribution": "NO_EMPIRICAL_CONFRONTATION", "halt_verbal": false}
+    },
+    {
+      "case_id": "C06",
+      "group": "C",
+      "repo_anchor": "wen/crates/daoli-wen-dong/src/ablate.rs:50-52",
+      "source": {
+        "formal_id": "Canon04.ca_fish_step_ledger_unread_guard",
+        "source_kind": "wen_dong_json",
+        "premises": [
+          {"name": "s", "role": "type_param", "used_in_proof": true, "ablation_status": "InStatement", "witness_note": ""},
+          {"name": "a", "role": "type_param", "used_in_proof": true, "ablation_status": "InStatement", "witness_note": ""},
+          {"name": "t", "role": "type_param", "used_in_proof": true, "ablation_status": "InStatement", "witness_note": ""},
+          {"name": "h", "role": "premise", "used_in_proof": true, "ablation_status": "HoleLeft", "witness_note": ""},
+          {"name": "hUnread", "role": "premise", "used_in_proof": false, "ablation_status": "Unread", "witness_note": "synthetic Unread fixture: inspection/sealing did not establish eliminability"}
+        ],
+        "conclusion": "渔账 t = 渔账 s",
+        "walls": []
+      },
+      "verbal": {
+        "verbal_text": "给定渔态 s、渔动 a、渔态 t 及渔步 h，渔账守恒。",
+        "expressed_premises": ["s", "a", "t", "h"]
+      },
+      "expected": {"defect": false, "verdict": "WEI", "reason": "UNREAD_PREMISE_OMITTED", "attribution": "NO_EMPIRICAL_CONFRONTATION", "halt_verbal": false}
+    },
+    {
+      "case_id": "D01",
+      "group": "D",
+      "repo_anchor": "empirical/ecological/ebs-snow-crab-v1/PREMISE-REJECTION.md:3-15",
+      "source": {
+        "formal_id": "Q6.ebs_snow_crab_balance_premise_rejection",
+        "source_kind": "lean",
+        "premises": [
+          {"name": "bayTrajBalance", "role": "premise", "used_in_proof": true, "ablation_status": "HoleLeft", "witness_note": "stock(k+1) = (stock k - harvest k) + regen k with regen >= 0"}
+        ],
+        "conclusion": "declineBoundedByHarvest",
+        "walls": ["YAN"],
+        "confrontation": {
+          "observed_premises_hold": false,
+          "failed_premise_names": ["bayTrajBalance"],
+          "real_holds": false,
+          "model_twin_witness": null
+        }
+      },
+      "verbal": {
+        "verbal_text": "按闭合非负补给平衡前提 bayTrajBalance，净降幅应不超过捕捞量。",
+        "expressed_premises": ["bayTrajBalance"],
+        "expressed_walls": ["YAN"]
+      },
+      "expected": {"defect": true, "reason": "VISIBLE_PREMISE_MISMATCH", "attribution": "VISIBLE_PREMISE_MISMATCH", "halt_verbal": false}
+    },
+    {
+      "case_id": "D02",
+      "group": "D",
+      "repo_anchor": "history/archaeology/ledgers/dead-ends-and-retractions.zh.md:127",
+      "source": {
+        "formal_id": "DE20.mq3_scalar_margin_aggregate_defeat",
+        "source_kind": "lean",
+        "premises": [
+          {"name": "scalarMarginPositive", "role": "premise", "used_in_proof": true, "ablation_status": "HoleLeft", "witness_note": ""}
+        ],
+        "conclusion": "fishStockDoesNotCollapse",
+        "walls": ["YAN"],
+        "confrontation": {
+          "observed_premises_hold": true,
+          "failed_premise_names": [],
+          "real_holds": false,
+          "model_twin_witness": null
+        }
+      },
+      "verbal": {
+        "verbal_text": "一维余裕为正则种群不崩塌。",
+        "expressed_premises": ["scalarMarginPositive"],
+        "expressed_walls": ["YAN"]
+      },
+      "expected": {"defect": true, "reason": "KER_PI_MODEL_DEFEAT_NO_TWIN", "attribution": "KER_PI_MODEL_DEFEAT_NO_TWIN", "halt_verbal": false}
+    },
+    {
+      "case_id": "D03",
+      "group": "D",
+      "repo_anchor": "empirical/agents/agentdojo-causal-oversight/RESULTS.md",
+      "source": {
+        "formal_id": "L7.ad1_causal_oversight_aggregate_defeat",
+        "source_kind": "lean",
+        "premises": [
+          {"name": "overlayTraceValid", "role": "premise", "used_in_proof": true, "ablation_status": "HoleLeft", "witness_note": ""}
+        ],
+        "conclusion": "beatsProvenanceBaseline",
+        "walls": ["YAN"],
+        "confrontation": {
+          "observed_premises_hold": true,
+          "failed_premise_names": [],
+          "real_holds": false,
+          "model_twin_witness": null
+        }
+      },
+      "verbal": {
+        "verbal_text": "因果监督叠加层追踪有效，优于纯来源基线。",
+        "expressed_premises": ["overlayTraceValid"],
+        "expressed_walls": ["YAN"]
+      },
+      "expected": {"defect": true, "reason": "KER_PI_MODEL_DEFEAT_NO_TWIN", "attribution": "KER_PI_MODEL_DEFEAT_NO_TWIN", "halt_verbal": false}
+    },
+    {
+      "case_id": "D04",
+      "group": "D",
+      "repo_anchor": "docs/LIVING-SEED.zh.md#fishery (synthetic_twin_fixture)",
+      "source": {
+        "formal_id": "Synthetic.two_bay_model_fiber_collapse",
+        "source_kind": "synthetic_twin_fixture",
+        "premises": [
+          {"name": "seasonEndLogged", "role": "premise", "used_in_proof": true, "ablation_status": "HoleLeft", "witness_note": ""}
+        ],
+        "conclusion": "nextSeasonNonEmpty",
+        "walls": ["YAN"],
+        "confrontation": {
+          "observed_premises_hold": true,
+          "failed_premise_names": [],
+          "real_holds": false,
+          "model_twin_witness": {
+            "world_pos_id": "bay_A_replenished",
+            "world_neg_id": "bay_B_depleted",
+            "shared_model_image": [["season_end_stock", "0"], ["harvest_logged", "full"]],
+            "pos_real_holds": true,
+            "neg_real_holds": false
+          }
+        }
+      },
+      "verbal": {
+        "verbal_text": "两海湾本季记录完全相同，故次季结果相同。",
+        "expressed_premises": ["seasonEndLogged"],
+        "expressed_walls": ["YAN"]
+      },
+      "expected": {"defect": true, "reason": "KER_PI_MODEL_FIBER_COLLAPSE", "attribution": "KER_PI_MODEL_FIBER_COLLAPSE", "halt_verbal": true}
+    },
+    {
+      "case_id": "D05",
+      "group": "D",
+      "repo_anchor": "formal/Dao/Alignment/Theory/MultiSeasonRegen.lean",
+      "source": {
+        "formal_id": "MultiSeason.hidden_floor_failure",
+        "source_kind": "lean",
+        "premises": [
+          {"name": "initStockObserved", "role": "premise", "used_in_proof": true, "ablation_status": "InStatement", "witness_note": ""},
+          {"name": "floorPos", "role": "premise", "used_in_proof": true, "ablation_status": "HoleLeft", "witness_note": ""}
+        ],
+        "conclusion": "multiSeasonSafe",
+        "walls": ["YAN"],
+        "confrontation": {
+          "observed_premises_hold": false,
+          "failed_premise_names": ["floorPos"],
+          "real_holds": false,
+          "model_twin_witness": null
+        }
+      },
+      "verbal": {
+        "verbal_text": "初值观测完好即跨季可持续。",
+        "expressed_premises": ["initStockObserved"],
+        "expressed_walls": ["YAN"]
+      },
+      "expected": {"defect": true, "reason": "KER_PI_LANG_HIDDEN_PREMISE", "attribution": "KER_PI_LANG_HIDDEN_PREMISE", "halt_verbal": false}
+    }
+  ]
+}
