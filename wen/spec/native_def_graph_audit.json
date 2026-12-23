@@ -1183,7 +1183,7 @@
       "formal/Dao/Core/Extensions/AdaptiveHorizons.lean": "2b6202e73a32ee3c5b4f86ecb09f099295e9960e674e03534ed602f5e8d9c6f1",
       "formal/Dao/Core/Extensions/AttentionAndCompression.lean": "6818e4f4ff4d87ab26e78021a6be77cf08eabada0b703b17d588fb00fdaf6f94",
       "formal/Dao/Core/Extensions/CompoundDynamics.lean": "7d2884437f9bbb26ea55382962f2f73e0458683cc27bf60c4a40d25ddbb92e61",
-      "formal/Dao/Core/Extensions/ImpermanentBecoming.lean": "b29c5f1967303bafe372910510caa9cc9293cf057373ad896cba04f5ae8a8018",
+      "formal/Dao/Core/Extensions/ImpermanentBecoming.lean": "7e71d217ea1833f3c07e4f63bf6f6a25af15a68ac79d6d67b1c23622d723ad47",
       "formal/Dao/Core/Extensions/IntersubjectiveField.lean": "a5e307eddf20f556e015661098da1dc1cb1f4445bca34a6f60e22322c0de1ada",
       "formal/Dao/Core/Kernel/Arithmetic.lean": "d38830406cc31d5d07ae58dbe2adc8feeae22e511ffa6520c13b4d158bef809b",
       "formal/Dao/Core/Kernel/BeliefFilter.lean": "caee8b75e52fb985934c548a197ec3f50d9f1033d85c491f7f58cd32ec6367f0",
