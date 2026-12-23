@@ -474,6 +474,9 @@ const MAX_CUTS: usize = 1024;
 /// Most blanks of one statement that are read before the parser gives up, saying so.
 const MAX_BLANKS: usize = 1 << 15;
 
+/// A blank of a pattern and the tokens `start..end` that fill it.
+type Blank = (String, usize, usize);
+
 /// What the parsers of one statement and of its parts know together.
 #[derive(Default)]
 struct Shared {
@@ -1897,7 +1900,8 @@ impl<'a> Parser<'a> {
                 ));
             }
             if mixfix_matches.len() == 1 {
-                let (pat_str, term) = mixfix_matches.into_iter().next().unwrap();
+                let (pat_str, term, blanks) = mixfix_matches.into_iter().next().unwrap();
+                self.refuse_split_at_operator(self.i, span_end, &pat_str, &blanks)?;
                 // Rule A1 cross-check: does the non-mixfix parser ALSO read this exact span?
                 let saved = self.i;
                 let alt = self.parse_arrow_expr(stops, stop_idents, stop_syms);
@@ -1942,19 +1946,7 @@ impl<'a> Parser<'a> {
         if start >= end {
             return self.err("E-GEN-SYNTAX", format!("{label} 后缺少表达式"));
         }
-        let mut sub = Parser {
-            shared: self.shared,
-            src: self.src,
-            base_offset: self.base_offset,
-            toks: &self.toks[..end],
-            i: start,
-            notations: self.notations,
-            prec: self.prec,
-            known_words: self.known_words,
-            active_univs: self.active_univs.clone(),
-            depth: self.depth + 1,
-            allow_slots: self.allow_slots,
-        };
+        let mut sub = self.part(start, end);
         let read = sub.parse_expr_bounded(&[], &[], &[]);
         self.i = sub.i;
         let expr = self.or_further(start, end, read, stops, stop_idents, &[], &[])?;
@@ -2021,7 +2013,7 @@ impl<'a> Parser<'a> {
 
     /// Read `self.toks[start..end]` by EVERY registered mixfix template, cutting it in every
     /// way the template allows. Two ways that can both be read are two readings.
-    fn match_all_mixfix(&self, start: usize, end: usize) -> R<Vec<(String, GenTerm)>> {
+    fn match_all_mixfix(&self, start: usize, end: usize) -> R<Vec<(String, GenTerm, Vec<Blank>)>> {
         let mut found = Vec::new();
         for tmpl in self.notations.mixfix_templates() {
             let mut bindings = Vec::new();
@@ -2035,9 +2027,9 @@ impl<'a> Parser<'a> {
             }
             let before = found.len();
             for spans in bindings {
-                let Some(env) = self.read_blanks(spans)? else { continue };
+                let Some(env) = self.read_blanks(&spans)? else { continue };
                 if env.len() == tmpl.slots.len() {
-                    found.push((tmpl.raw_pattern.clone(), instantiate_template(&tmpl.body, &env)));
+                    found.push((tmpl.raw_pattern.clone(), instantiate_template(&tmpl.body, &env), spans));
                 }
                 if found.len() - before >= 2 {
                     return Err(ParseError::new(
@@ -2051,21 +2043,179 @@ impl<'a> Parser<'a> {
         Ok(found)
     }
 
+    /// The signs at depth 0 of `toks[start..end]` where a plain sentence could be divided:
+    /// `→` and the declared operators. What follows ∀, λ, 置, `(x : A) →` and the like
+    /// belongs to them up to the end of the blank they stand in.
+    fn outer_signs(&self, start: usize, end: usize, blanks: &[Blank]) -> Vec<usize> {
+        let to_the_end = |j: usize| blanks.iter().find(|(_, s, e)| (*s..*e).contains(&j)).map_or(end, |b| b.2);
+        let mut found = Vec::new();
+        let mut depth = 0usize;
+        let mut j = start;
+        while j < end {
+            match &self.toks[j].tok {
+                GenTok::LParen | GenTok::LBrace
+                    if depth == 0 && self.binders_then_arrow(j, end) =>
+                {
+                    j = to_the_end(j);
+                    continue;
+                }
+                GenTok::LParen | GenTok::LBracket | GenTok::LBrace | GenTok::LAngle => depth += 1,
+                GenTok::RParen | GenTok::RBracket | GenTok::RBrace | GenTok::RAngle => {
+                    depth = depth.saturating_sub(1);
+                }
+                _ if depth > 0 => {}
+                GenTok::Forall | GenTok::Exists | GenTok::Lambda => {
+                    j = to_the_end(j);
+                    continue;
+                }
+                GenTok::Ident(w) if opens_form(w) && !self.is_pattern_word(w) => {
+                    j = to_the_end(j);
+                    continue;
+                }
+                GenTok::Arrow => found.push(j),
+                GenTok::Sym(s) | GenTok::Ident(s) if self.is_operator(s) => found.push(j),
+                _ => {}
+            }
+            j += 1;
+        }
+        found
+    }
+
+    /// Does `(x : A) →`, `{x : A} →` or the same with `↦` or `=>` start at `at`?
+    fn binders_then_arrow(&self, at: usize, end: usize) -> bool {
+        let close = match self.toks[at].tok {
+            GenTok::LParen => GenTok::RParen,
+            _ => GenTok::RBrace,
+        };
+        let open = self.toks[at].tok.clone();
+        let mut j = at;
+        let mut any = false;
+        while j < end && self.toks[j].tok == open && self.part(j, end).looks_like_binder_group(open.clone(), close.clone()) {
+            j = self.find_span_end(j + 1, &[close.clone()], &[], &[]) + 1;
+            any = true;
+        }
+        any && j < end && matches!(self.toks[j].tok, GenTok::Arrow | GenTok::MapsTo | GenTok::FatArrow)
+    }
+
+    /// `toks[start..end]` was read by a pattern as a whole. If it can also be divided at an
+    /// operator or `→`, with the pattern in one of the parts, there are two readings:
+    /// `倍 x + y` is `倍 (x + y)` or `(倍 x) + y`. Refuse, and write the readings out.
+    fn refuse_split_at_operator(&self, start: usize, end: usize, pattern: &str, blanks: &[Blank]) -> R<()> {
+        let signs = self.outer_signs(start, end, blanks);
+        let mut others = Vec::new();
+        for &at in &signs {
+            let word = token_lit(&self.toks[at].tok).unwrap_or_default();
+            let infix = self.toks[at].tok == GenTok::Arrow || self.notations.has_infix(word);
+            let divides = if infix && at > start && at + 1 < end {
+                self.can_be_read(start, at)?
+                    && self.can_be_read(at + 1, end)?
+                    && self.may_stand_beside(start, at, at)?
+                    && self.may_stand_beside(at + 1, end, at)?
+            } else if at == start {
+                self.notations.get_prefix(word).is_some() && self.can_be_read(at + 1, end)?
+            } else {
+                at + 1 == end && self.notations.get_postfix(word).is_some() && self.can_be_read(start, at)?
+            };
+            if divides {
+                let (left, right) = (self.bracketed(start, at), self.bracketed(at + 1, end));
+                others.push(format!("「{}」", [left, String::from(word), right].join(" ").trim()));
+            }
+        }
+        if others.is_empty() {
+            return Ok(());
+        }
+        let mut whole = Vec::new();
+        let mut from = start;
+        for (_, s, e) in blanks {
+            whole.push(self.slice_text(from, *s));
+            let divided = signs.iter().any(|at| (*s..*e).contains(at));
+            whole.push(if divided { self.bracketed(*s, *e) } else { self.slice_text(*s, *e) });
+            from = *e;
+        }
+        whole.push(self.slice_text(from, end));
+        whole.retain(|part| !part.is_empty());
+        const SHOWN: usize = 4;
+        let more = if others.len() > SHOWN { "等" } else { "" };
+        others.truncate(SHOWN);
+        Err(ParseError::new(
+            "E-GEN-AMBIGUOUS",
+            self.base_offset + self.toks[start].start,
+            format!(
+                "规则 A1 拒收：句式「{pattern}」与旁边的算符谁先合起来，有几种读法：「{}」、{}{more}。请照本意加括号",
+                whole.join(" "),
+                others.join("、"),
+            ),
+        ))
+    }
+
+    /// Can `toks[start..end]`, which has a reading, be one side of the sign `at`? Not if it
+    /// is a plain chain that 定读 divides elsewhere: with ⊗ 先于 ⊕, `y ⊕ z` is no side of ⊗.
+    fn may_stand_beside(&self, start: usize, end: usize, at: usize) -> R<bool> {
+        let signs = self.outer_signs(start, end, &[]);
+        let sign = &self.toks[at].tok;
+        if signs.is_empty() || !self.match_all_mixfix(start, end).is_ok_and(|m| m.is_empty()) {
+            return Ok(true);
+        }
+        if signs.iter().any(|&s| self.toks[s].tok == GenTok::Arrow) {
+            return Ok(*sign == GenTok::Arrow && start > at);
+        }
+        if *sign == GenTok::Arrow {
+            return Ok(true);
+        }
+        let words = |at: &usize| token_lit(&self.toks[*at].tok).filter(|w| self.notations.has_infix(w)).map(String::from);
+        let mut ops: Vec<String> = signs.iter().filter_map(words).collect();
+        let here = if start > at { 0 } else { ops.len() };
+        ops.insert(here, token_lit(sign).map(String::from).unwrap_or_default());
+        // Where 定读 is silent, any division is one that may be meant.
+        Ok(!matches!(self.prec.resolve_chain(&ops), Ok(GroupTree::Node { op_idx, .. }) if op_idx != here))
+    }
+
+    /// Whether `toks[start..end]` has a reading. Several readings are also some.
+    fn can_be_read(&self, start: usize, end: usize) -> R<bool> {
+        match self.read_blank(start, end) {
+            Err(e) if e.code == "E-GEN-DEPTH" => Err(e),
+            read => Ok(!matches!(read, Ok(None))),
+        }
+    }
+
+    /// The text of `toks[start..end]`, in parentheses unless it is a single token.
+    fn bracketed(&self, start: usize, end: usize) -> String {
+        let text = self.slice_text(start, end);
+        if end <= start + 1 { text } else { format!("({text})") }
+    }
+
     /// Read each blank of one cut. `None` if some blank has no reading at all, whatever
     /// the others are: then this cut is not a reading of the sentence.
-    fn read_blanks(&self, spans: Vec<(String, usize, usize)>) -> R<Option<BTreeMap<String, GenTerm>>> {
+    fn read_blanks(&self, spans: &[Blank]) -> R<Option<BTreeMap<String, GenTerm>>> {
         let mut env = BTreeMap::new();
         let mut open = None;
         for (slot_name, s0, s1) in spans {
-            match self.read_blank(s0, s1) {
+            match self.read_blank(*s0, *s1) {
                 Ok(Some(t)) => {
-                    env.insert(slot_name, t);
+                    env.insert(slot_name.clone(), t);
                 }
                 Ok(None) => return Ok(None),
                 Err(e) => open = open.or(Some(e)),
             }
         }
         open.map_or(Ok(Some(env)), Err)
+    }
+
+    /// A parser for `toks[start..end]` alone.
+    fn part(&self, start: usize, end: usize) -> Parser<'a> {
+        Parser {
+            shared: self.shared,
+            src: self.src,
+            base_offset: self.base_offset,
+            toks: &self.toks[..end],
+            i: start,
+            notations: self.notations,
+            prec: self.prec,
+            known_words: self.known_words,
+            active_univs: self.active_univs.clone(),
+            depth: self.depth + 1,
+            allow_slots: self.allow_slots,
+        }
     }
 
     /// Read `toks[start..end]` to its end. A blank with several readings, or one too deep to
@@ -2085,19 +2235,7 @@ impl<'a> Parser<'a> {
                 "句式的空格过多，未能逐一读完",
             ));
         }
-        let mut sub = Parser {
-            shared: self.shared,
-            src: self.src,
-            base_offset: self.base_offset,
-            toks: &self.toks[..end],
-            i: start,
-            notations: self.notations,
-            prec: self.prec,
-            known_words: self.known_words,
-            active_univs: self.active_univs.clone(),
-            depth: self.depth + 1,
-            allow_slots: self.allow_slots,
-        };
+        let mut sub = self.part(start, end);
         let read = match sub.parse_expr_bounded(&[], &[], &[]) {
             Ok(t) if sub.i == end => Ok(Some(t)),
             Err(e) if e.leaves_reading_open() => Err(e),
@@ -2113,8 +2251,8 @@ impl<'a> Parser<'a> {
         pidx: usize,
         cur: usize,
         end: usize,
-        acc: &mut Vec<(String, usize, usize)>,
-        out: &mut Vec<Vec<(String, usize, usize)>>,
+        acc: &mut Vec<Blank>,
+        out: &mut Vec<Vec<Blank>>,
     ) {
         if out.len() > MAX_CUTS {
             return;

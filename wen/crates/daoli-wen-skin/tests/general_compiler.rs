@@ -1663,8 +1663,8 @@ fn pattern_against_ambiguous_plain_reading() {
     // settle ⊕ against ⊗. Refuse; do not let the pattern win by default.
     assert_eq!(doc("数继 〔a〕 ⊗ 〔b〕", "数继 x ⊕ y ⊗ z").unwrap_err().code, "E-GEN-AMBIGUOUS");
     // Here the plain reading is ambiguous only if 合 and 与 are taken for names, which they
-    // are not. The pattern is the one reading.
-    doc("合 〔a〕 与 〔b〕", "合 x ⊕ y 与 y ⊗ z").expect("one reading");
+    // are not. The pattern, closed by 终, is the one reading.
+    doc("合 〔a〕 与 〔b〕 终", "合 x ⊕ y 与 y ⊗ z 终").expect("one reading");
 }
 
 #[test]
@@ -1676,8 +1676,8 @@ fn pattern_words_are_not_names() {
 记法 中缀 〔a〕 ⊕ 〔b〕 := 数加 〔a〕 〔b〕。
 记法 中缀 〔a〕 ⊗ 〔b〕 := 数乘 〔a〕 〔b〕。
 句曰 「若 〔a〕 则 〔b〕」 := 数加 〔a〕 〔b〕。
-句曰 「若 〔a〕 则 〔b〕 否则 〔c〕」 := 数加 〔a〕 (数加 〔b〕 〔c〕)。
-定义 甲|jia (x : 数) (y : 数) (z : 数) : 数 := 若 x 则 x ⊕ y 否则 y ⊗ z。
+句曰 「若 〔a〕 则 〔b〕 否则 〔c〕 终」 := 数加 〔a〕 (数加 〔b〕 〔c〕)。
+定义 甲|jia (x : 数) (y : 数) (z : 数) : 数 := 若 x 则 x ⊕ y 否则 y ⊗ z 终。
 "#;
     compile_document(shared).unwrap_or_else(|e| panic!("one reading: {e:?}"));
 
@@ -1718,7 +1718,7 @@ fn pattern_cuts_are_judged_by_what_can_be_read() {
     )
     .expect("one reading");
     // The plain chain stops at the comma, so its missing order does not matter.
-    doc("句曰 「〔a〕 ⊗ 〔b〕， 〔c〕」 := 数加 〔a〕 (数加 〔b〕 〔c〕)。\n", "x ⊕ y ⊗ z， w")
+    doc("句曰 「数继 〔a〕 ⊗ 〔b〕， 〔c〕」 := 数加 〔a〕 (数加 〔b〕 〔c〕)。\n", "数继 x ⊕ y ⊗ z， w")
         .expect("one reading");
     // Long sentences are read in reasonable time whether or not they have a reading.
     let chain = "句曰 「倍 〔a〕」 := 数乘 2 〔a〕。\n句曰 「〔a〕 并 〔b〕」 := 数加 〔a〕 〔b〕。\n";
@@ -1739,8 +1739,8 @@ fn a_type_may_be_named_by_a_pattern_word() {
 
 /// Every way to build a sentence with `ops` of the patterns of `NESTED_FORMS` (the two
 /// 若 patterns only if `with_if`), as (sentence without parentheses, the same meaning spelled
-/// out without patterns, number of names used). The parser is not used here. Only patterns:
-/// operators, `→` and application next to a pattern are not covered.
+/// out without patterns, number of names used). The parser is not used here. Only patterns;
+/// for operators and `→` beside one, see `a_pattern_beside_an_operator_is_refused`.
 fn every_nested_sentence(ops: usize, with_if: bool, first: usize) -> Vec<(String, String, usize)> {
     if ops == 0 {
         let name = ["甲", "乙", "丙", "丁", "戊"][first];
@@ -1815,7 +1815,109 @@ fn nested_patterns_accepted_exactly_when_there_is_one_reading() {
         panic!("one reading, yet refused: {:?}\n{e:?}", as_sentences.lines().nth(line))
     });
     let expected = nested_forms_session().compile(&spelled_out).unwrap();
-    assert_eq!(accepted.chapters[0].face, expected.chapters[0].face, "a sentence was misread");
+    let (accepted, expected) = (accepted.chapters.last().unwrap(), expected.chapters.last().unwrap());
+    assert_eq!(accepted.root, expected.root, "a sentence was misread");
     println!("{one} sentences with one reading, {many} with more");
     assert!(one >= 20 && many >= 20, "both kinds must be tried: {one} with one, {many} with more");
+}
+
+const BESIDE: &str = r#"
+篇 BES 「句式旁有算符」 「PatternBesideOperator」。
+记法 中缀 〔a〕 = 〔b〕 := (@ 同 省阶(〔a〕)) 省型(〔a〕) 〔a〕 〔b〕。
+记法 中缀 〔a〕 ⊕ 〔b〕 := 数加 〔a〕 〔b〕。
+记法 中缀 〔a〕 ⊗ 〔b〕 := 数乘 〔a〕 〔b〕。
+记法 前缀 ~ 〔a〕 := 数乘 5 〔a〕。
+记法 后缀 〔a〕 ! := 数继 〔a〕。
+记法 前缀 ¬ 〔P〕 := 非 〔P〕。
+定读 ⊗ 先于 ⊕。
+句曰 「倍 〔a〕」 := 数乘 2 〔a〕。
+句曰 「〔a〕 又半」 := 数乘 3 〔a〕。
+句曰 「自 〔a〕 至 〔b〕 止步」 := 数加 〔a〕 〔b〕。
+句曰 「〔a〕 不及 〔b〕」 := 不逾 〔a〕 〔b〕。
+句曰 「〔P〕 且 〔Q〕」 := 合 〔P〕 〔Q〕。
+句曰 「若 〔P〕 则 〔Q〕」 := 〔P〕 → 〔Q〕。
+定义 原样|same (n : 数) : 数 := n。
+"#;
+
+/// Compile `body` as a number (or, if `prop`, a proposition) after `BESIDE`.
+fn beside(prop: bool, body: &str) -> Result<String, daoli_wen_skin::classical::general::GeneralError> {
+    let mut sess = GeneralSession::with_bootstrap().unwrap();
+    sess.compile(BESIDE).expect("the patterns alone are fine");
+    let sort = if prop { "理境" } else { "数" };
+    sess.compile(&format!(
+        "续篇 BES2 「一问」 「Ask」。\n定义 甲|jia (P : 理境) (Q : 理境) (R : 理境) (f : 数 → 数) \
+         (x : 数) (y : 数) (z : 数) : {sort} := {body}。\n"
+    ))
+    .map(|out| {
+        let asked = out.chapters.last().unwrap();
+        assert_eq!(asked.en_label, "Ask");
+        format!("{:?}", asked.root)
+    })
+}
+
+#[test]
+fn a_pattern_beside_an_operator_is_refused() {
+    // Each sentence, and the readings the message has to write out.
+    let cases: [(bool, &str, &[&str]); 16] = [
+        (false, "倍 x ⊕ y", &["倍 (x ⊕ y)", "(倍 x) ⊕ y"]),
+        (false, "x ⊕ y 又半", &["(x ⊕ y) 又半", "x ⊕ (y 又半)"]),
+        (false, "倍 x ⊗ y ⊕ z", &["倍 (x ⊗ y ⊕ z)", "(倍 x ⊗ y) ⊕ z"]),
+        (false, "~ x 又半", &["(~ x) 又半", "~ (x 又半)"]),
+        (false, "倍 x !", &["倍 (x !)", "(倍 x) !"]),
+        (false, "倍 f x ⊕ y", &["倍 (f x ⊕ y)", "(倍 f x) ⊕ y"]),
+        (false, "倍 (x ⊕ y) ⊕ z", &["倍 ((x ⊕ y) ⊕ z)", "(倍 (x ⊕ y)) ⊕ z"]),
+        (true, "P 且 Q → R", &["P 且 (Q → R)", "(P 且 Q) → R"]),
+        (true, "P → Q 且 R", &["(P → Q) 且 R", "P → (Q 且 R)"]),
+        (true, "若 P 则 Q → R", &["若 P 则 (Q → R)", "(若 P 则 Q) → R"]),
+        (true, "¬ P 且 Q", &["(¬ P) 且 Q", "¬ (P 且 Q)"]),
+        (true, "x = y 且 Q", &["(x = y) 且 Q", "x = (y 且 Q)"]),
+        (true, "x 不及 y ⊕ z", &["x 不及 (y ⊕ z)", "(x 不及 y) ⊕ z"]),
+        // ∀ reaches to the end of its own blank, not past 则.
+        (true, "若 ∀ (n : 数), P 则 Q → R", &["若 ∀ (n : 数), P 则 (Q → R)", "(若 ∀ (n : 数), P 则 Q) → R"]),
+        (true, "若 (h : P) → Q 则 Q → R", &["若 (h : P) → Q 则 (Q → R)", "(若 (h : P) → Q 则 Q) → R"]),
+        // Inside a larger part, and inside parentheses, the same.
+        (true, "(P 且 Q → R) → R", &["P 且 (Q → R)", "(P 且 Q) → R"]),
+    ];
+    for (prop, body, readings) in cases {
+        let e = beside(prop, body).err().unwrap_or_else(|| panic!("`{body}` was accepted"));
+        assert_eq!(e.code, "E-GEN-AMBIGUOUS", "`{body}`: {e:?}");
+        for r in readings {
+            assert!(e.msg.contains(&format!("「{r}」")), "`{body}` does not show `{r}`: {}", e.msg);
+        }
+        let shown = e.msg.split("几种读法：").nth(1).unwrap().matches('「').count();
+        assert_eq!(shown, readings.len(), "`{body}` shows a reading it does not have: {}", e.msg);
+    }
+    // With the parentheses of a reading that has a type, the sentence is accepted, and the
+    // two readings of one sentence are not the same thing.
+    for (prop, a, b) in [
+        (false, "倍 (x ⊕ y)", "(倍 x) ⊕ y"),
+        (false, "(x ⊕ y) 又半", "x ⊕ (y 又半)"),
+        (false, "倍 (x !)", "(倍 x) !"),
+        (true, "P 且 (Q → R)", "(P 且 Q) → R"),
+        (true, "(¬ P) 且 Q", "¬ (P 且 Q)"),
+    ] {
+        let read = |s: &str| beside(prop, s).unwrap_or_else(|e| panic!("`{s}`: {e:?}"));
+        assert_ne!(read(a), read(b), "`{a}` and `{b}`");
+    }
+}
+
+#[test]
+fn a_pattern_with_one_place_for_the_operator_is_accepted() {
+    for (prop, body, spelled) in [
+        // Between two words of the pattern there is no other way to divide.
+        (false, "自 x ⊕ y 至 z 止步", "数加 (数加 x y) z"),
+        // Arguments bind tightest, beside a pattern as beside an operator.
+        (false, "倍 f x", "数乘 2 (f x)"),
+        (true, "f x 不及 f y", "不逾 (f x) (f y)"),
+        // ∀, λ and (x : A) → reach to the end.
+        (true, "若 P 则 ∀ (n : 数), Q → R", "P → (∀ (n : 数), Q → R)"),
+        (true, "P 且 (h : Q) → R → P", "合 P ((h : Q) → R → P)"),
+        (true, "(x = y) 且 (y = z)", "合 (x = y) (y = z)"),
+        (true, "P 且 (¬ Q)", "合 P (非 Q)"),
+        (true, "P 且 ¬ Q", "合 P (非 Q)"),
+    ] {
+        let got = beside(prop, body);
+        let got = got.unwrap_or_else(|e| panic!("`{body}`: {e:?}"));
+        assert_eq!(got, beside(prop, spelled).unwrap(), "`{body}` was misread");
+    }
 }
