@@ -426,7 +426,7 @@ const NEEDS_HNO_UNIT: &str = r#"
 /// takes a counterexample that meets every other premise. Here: 闭蕴破证
 /// without `hNo`, refuted at universe 0 by an item the law checks.
 #[test]
-fn a_premise_is_shown_necessary_by_a_counterexample() {
+fn a_counterexample_shows_a_premise_cannot_simply_be_deleted() {
     let (mut store, mut table) = load_corpus();
     admit(&mut store, &mut table, NEEDS_HNO_UNIT);
     let mut pool = Pool::new();

@@ -27,9 +27,10 @@
 //! supports. Which of those binders the step itself used is reported beside
 //! it ([`LocalBinder::used`]).
 //!
-//! Deleting never proves that the entry is *needed*: another proof might not
-//! cite it. That takes a counterexample: [`dropped_claim`] gives the statement
-//! without the entry, for [`crate::attest_bei`].
+//! Deleting an entry from a proof never shows that the law fails without it:
+//! another proof might not cite it. That takes a counterexample:
+//! [`dropped_claim`] gives the statement without the entry, for
+//! [`crate::attest_bei`]. Even then a weaker or a different premise may do.
 
 use alloc::collections::BTreeMap;
 use alloc::vec;

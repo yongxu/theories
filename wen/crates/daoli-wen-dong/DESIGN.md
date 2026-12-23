@@ -227,8 +227,9 @@ Decisions inside this layer that stage 1 relies on:
   they oppose each other over `ctx_len` binders 〔已测 V6〕. **逾** = 悖 plus the name of an `出` item
   standing for the excess; what relates the excess to the counterexample is not checked in this
   batch 〔开放: awaits the 拿 corpus, ONE-WEN §9〕.
-- **"This premise is needed"** is 悖 for the law without it, attested from a counterexample that
-  meets every other premise. Done once for real: 闭蕴破证 without `hNo`, at universe 0
+- **"This premise cannot simply be deleted"** is 悖 for the law without it, attested from a
+  counterexample that meets every other premise. It does not show that nothing weaker or
+  different would do. Done once for real: 闭蕴破证 without `hNo`, at universe 0
   〔已测 V8, `tests/verdict.rs`〕.
 
 ---

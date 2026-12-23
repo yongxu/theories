@@ -1,9 +1,12 @@
 //! 删证 (premise ablation): inspect each premise of a law via [`crate::shift`]
-//! and certify necessity (`悖`) through `Store::lin` rehearsal.
+//! and certify, through `Store::lin` rehearsal, that it cannot simply be
+//! deleted (`悖`).
 //!
-//! Deleting an entry never proves it is *necessary*: another proof might not
-//! cite it. Only a law-checked counter-unit proving `dropped_claim → F` (for an
-//! empty inductive proposition `F`) establishes necessity ([`Verdict::Bei`]).
+//! That one proof cites an entry settles nothing: another proof might not. Only
+//! a law-checked counter-unit proving `dropped_claim → F` (for an empty
+//! inductive proposition `F`) shows that the claim is false once the entry is
+//! gone and nothing is put in its place ([`Verdict::Bei`]). It does not show
+//! that the claim needs *this* premise: a weaker or a different one may do.
 //!
 //! Every candidate counter-unit is **untrusted**: [`certify_ablation_bei`]
 //! runs it through [`Witness::recheck`] (real `Store::lin` rehearsal, or
