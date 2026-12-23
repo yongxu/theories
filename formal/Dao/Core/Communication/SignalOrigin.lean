@@ -24,9 +24,10 @@ changed rule rescues the failing situation and agrees with the old one wherever 
 acts. Then it differs at some state on the old failing run at which the succeeding run does not act,
 and from which the old way fails within the steps that remain. Other changes may lie elsewhere.
 
-**Main theorem.** `searchStops`: a system changes its way of acting only while it is not calm. If
-every way up to `g` can be survived and way `g` settles it from every state that is not calm, it is
-out of calm at most `g` times in all.
+**Main theorem.** `searchStops`: a system changes its way of acting only while it is not calm. If it
+starts with way `0`, the trials are survivable, and some later way, numbered `g`, takes it at once
+from every state that is not calm into calm states which that way never leaves, then it is out of
+calm at most `g` times in all.
 
 **Assumes.** Two situations, each fixed during a run; deterministic steps; the same starting body;
 no delay between reading and doing. The possible doings and what they repair are given: in the
@@ -513,9 +514,10 @@ theorem wayCountsTroubles (calm : B → Bool) (act : Nat → B → B) (b : B) :
       | true => exact ih
       | false => exact congrArg Nat.succ ih
 
-/-- **Trouble brings on the change, and the change ends the trouble.** `Here` is survived by every
-way up to `g`; way `g` carries every state that is here and not calm into `K`, a set of calm states
-it never leaves. Then the system is always here and is out of calm at most `g` times in all. No
+/-- **Trouble brings on the change, and the change ends the trouble.** The run starts
+at way `0`, in a state that is `Here`, and `0 < g`. `Here` is survived by every way up to `g`; way
+`g` carries every state that is here and not calm, in one step, into `K`, a set of calm states that
+way `g` never leaves. Then the system is always here and is out of calm at most `g` times in all. No
 offspring and no score are used. That trouble brings on a change, the list of ways, and that trials
 are survivable are premises. -/
 theorem searchStops {calm : B → Bool} {act : Nat → B → B} (Here K : B → Prop) (g : Nat)
