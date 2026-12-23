@@ -4468,6 +4468,375 @@
           "excludes": "区分可复启停歇与永久宕机/灭绝"
         }
       ]
+    },
+    {
+      "char": "达",
+      "family": "01_unfolding_time",
+      "readings": [
+        "dá"
+      ],
+      "etymology_h0": "从辵羍声。",
+      "unifying_core": "走得到。",
+      "atlas_position": "路上的终点问题：有没有一段走法到那里。",
+      "senses": [
+        {
+          "id": "达@dá@H0",
+          "reading": "dá",
+          "era": "H0",
+          "slot": "modal",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "路上相错而过，不相遇。",
+          "source_hint": "《说文》：「达，行不相遇也。」"
+        },
+        {
+          "id": "达@dá@H1",
+          "reading": "dá",
+          "era": "H1",
+          "slot": "modal",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "走到、通到（「四通八达」之达）。",
+          "source_hint": "《论语》「欲速则不达」"
+        },
+        {
+          "id": "达@dá@H4",
+          "reading": "dá",
+          "era": "H4",
+          "slot": "modal",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "可达：存在一段有限的走法，由此处到彼处。",
+          "source_hint": "reachability"
+        }
+      ]
+    },
+    {
+      "char": "迭",
+      "family": "01_unfolding_time",
+      "readings": [
+        "dié"
+      ],
+      "etymology_h0": "从辵失声。",
+      "unifying_core": "一回接一回。",
+      "atlas_position": "同一步反复施行。",
+      "senses": [
+        {
+          "id": "迭@dié@H0",
+          "reading": "dié",
+          "era": "H0",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "更替。",
+          "source_hint": "《说文》：「迭，更迭也。」"
+        },
+        {
+          "id": "迭@dié@H1",
+          "reading": "dié",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "轮流、更替（「更迭」之迭）。",
+          "source_hint": "《诗·邶风·柏舟》「胡迭而微」"
+        },
+        {
+          "id": "迭@dié@H4",
+          "reading": "dié",
+          "era": "H4",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "迭代：把同一个步骤施行若干次。",
+          "source_hint": "iteration"
+        }
+      ]
+    },
+    {
+      "char": "运",
+      "family": "01_unfolding_time",
+      "readings": [
+        "yùn"
+      ],
+      "etymology_h0": "从辵军声。",
+      "unifying_core": "使之转动、施行。",
+      "atlas_position": "把写下的步骤真的走一遍。",
+      "senses": [
+        {
+          "id": "运@yùn@H0",
+          "reading": "yùn",
+          "era": "H0",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "移徙。",
+          "source_hint": "《说文》：「运，迻徙也。」"
+        },
+        {
+          "id": "运@yùn@H1",
+          "reading": "yùn",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "运转、运行。",
+          "source_hint": "《庄子·天运》「天其运乎」"
+        },
+        {
+          "id": "运@yùn@H4",
+          "reading": "yùn",
+          "era": "H4",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "运行程序：逐步执行，步数有限额。",
+          "source_hint": "run / execute"
+        }
+      ]
+    },
+    {
+      "char": "遍",
+      "family": "01_unfolding_time",
+      "readings": [
+        "biàn"
+      ],
+      "etymology_h0": "从辵扁声，字亦作徧。",
+      "unifying_core": "一个不漏。",
+      "atlas_position": "一轮之内，每件都做到。",
+      "senses": [
+        {
+          "id": "遍@biàn@H0",
+          "reading": "biàn",
+          "era": "H0",
+          "slot": "quantifier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "周匝。",
+          "source_hint": "《说文》作徧：「徧，帀也。」"
+        },
+        {
+          "id": "遍@biàn@H1",
+          "reading": "biàn",
+          "era": "H1",
+          "slot": "quantifier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "普遍、处处都到。",
+          "source_hint": "《左传》「小惠未徧」"
+        }
+      ]
+    },
+    {
+      "char": "逐",
+      "family": "01_unfolding_time",
+      "readings": [
+        "zhú"
+      ],
+      "etymology_h0": "从辵从豚省，或说从豕。",
+      "unifying_core": "一个挨一个。",
+      "atlas_position": "一步一步都对。",
+      "senses": [
+        {
+          "id": "逐@zhú@H0",
+          "reading": "zhú",
+          "era": "H0",
+          "slot": "adverb",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "追赶野兽。",
+          "source_hint": "《说文》：「逐，追也。」"
+        },
+        {
+          "id": "逐@zhú@H1",
+          "reading": "zhú",
+          "era": "H1",
+          "slot": "adverb",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "追逐、驱逐。",
+          "source_hint": "《左传》「逐寇如追逃」"
+        },
+        {
+          "id": "逐@zhú@H4",
+          "reading": "zhú",
+          "era": "H4",
+          "slot": "adverb",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "逐一、逐步：对每一步分别成立。",
+          "source_hint": "stepwise"
+        }
+      ]
+    },
+    {
+      "char": "过",
+      "family": "01_unfolding_time",
+      "readings": [
+        "guò"
+      ],
+      "etymology_h0": "从辵咼声。",
+      "unifying_core": "从这里经过，或走过了头。",
+      "atlas_position": "一字两问：途经哪里，有没有过头。",
+      "senses": [
+        {
+          "id": "过@guò@H0",
+          "reading": "guò",
+          "era": "H0",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "度越。",
+          "source_hint": "《说文》：「过，度也。」"
+        },
+        {
+          "id": "过@guò@H1#1",
+          "reading": "guò",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "经过。",
+          "source_hint": "《论语》「鲤趋而过庭」"
+        },
+        {
+          "id": "过@guò@H1#2",
+          "reading": "guò",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "过度、超过。",
+          "source_hint": "《论语》「过犹不及」"
+        }
+      ]
+    },
+    {
+      "char": "逝",
+      "family": "01_unfolding_time",
+      "readings": [
+        "shì"
+      ],
+      "etymology_h0": "从辵折声。",
+      "unifying_core": "去了就不再回来。",
+      "atlas_position": "往前的展开，后面的阶段回不到前面的范围。",
+      "senses": [
+        {
+          "id": "逝@shì@H0",
+          "reading": "shì",
+          "era": "H0",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "往。",
+          "source_hint": "《说文》：「逝，往也。」"
+        },
+        {
+          "id": "逝@shì@H1",
+          "reading": "shì",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "流逝。",
+          "source_hint": "《论语》「逝者如斯夫，不舍昼夜」"
+        }
+      ]
+    },
+    {
+      "char": "迄",
+      "family": "01_unfolding_time",
+      "readings": [
+        "qì"
+      ],
+      "etymology_h0": "从辵乞声。",
+      "unifying_core": "到此刻为止。",
+      "atlas_position": "只凭到目前为止的记录。",
+      "senses": [
+        {
+          "id": "迄@qì@H0",
+          "reading": "qì",
+          "era": "H0",
+          "slot": "scope",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "到。",
+          "source_hint": "《说文》新附：「迄，至也。」"
+        },
+        {
+          "id": "迄@qì@H1",
+          "reading": "qì",
+          "era": "H1",
+          "slot": "scope",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "直到（某时）。",
+          "source_hint": "《诗·大雅·生民》「以迄于今」"
+        }
+      ]
     }
   ]
 }

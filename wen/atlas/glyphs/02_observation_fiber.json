@@ -4715,6 +4715,82 @@
           "excludes": "区分正当外透(passthrough)与隐蔽越界泄漏"
         }
       ]
+    },
+    {
+      "char": "迷",
+      "family": "02_observation_fiber",
+      "readings": [
+        "mí"
+      ],
+      "etymology_h0": "从辵米声。",
+      "unifying_core": "看着一样，其实不同。",
+      "atlas_position": "凭眼前所见分不清该往哪边。",
+      "senses": [
+        {
+          "id": "迷@mí@H0",
+          "reading": "mí",
+          "era": "H0",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "惑，辨不清路。",
+          "source_hint": "《说文》：「迷，或也。」"
+        },
+        {
+          "id": "迷@mí@H1",
+          "reading": "mí",
+          "era": "H1",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "迷路、迷惑：所见不足以分辨所在。",
+          "source_hint": "《韩非子·解老》「使失路者而肯听习问知，即不成迷也」"
+        }
+      ]
+    },
+    {
+      "char": "遗",
+      "family": "02_observation_fiber",
+      "readings": [
+        "yí"
+      ],
+      "etymology_h0": "从辵𧶠声。",
+      "unifying_core": "漏在路上，没有带来。",
+      "atlas_position": "并掉的分别，从结果里取不回来。",
+      "senses": [
+        {
+          "id": "遗@yí@H0",
+          "reading": "yí",
+          "era": "H0",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "丢失。",
+          "source_hint": "《说文》：「遗，亡也。」"
+        },
+        {
+          "id": "遗@yí@H1",
+          "reading": "yí",
+          "era": "H1",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "遗失、遗漏。",
+          "source_hint": "《庄子·天地》「遗其玄珠」"
+        }
+      ]
     }
   ]
 }

@@ -5713,6 +5713,171 @@
           "source_hint": "Dao.Alignment.Quantitative.ProjectedReport.taggedExactIff"
         }
       ]
+    },
+    {
+      "char": "避",
+      "family": "06_governance_timing_harmony",
+      "readings": [
+        "bì"
+      ],
+      "etymology_h0": "从辵辟声。",
+      "unifying_core": "不碰上。",
+      "atlas_position": "与「达」相对：每一步都没碰到，或总有一步可以躲开。",
+      "senses": [
+        {
+          "id": "避@bì@H0",
+          "reading": "bì",
+          "era": "H0",
+          "slot": "modal",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "回身绕开。",
+          "source_hint": "《说文》：「避，回也。」"
+        },
+        {
+          "id": "避@bì@H1#1",
+          "reading": "bì",
+          "era": "H1",
+          "slot": "modal",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "避免：怎么走都碰不上。",
+          "source_hint": "《孟子》「避水火也」"
+        },
+        {
+          "id": "避@bì@H1#2",
+          "reading": "bì",
+          "era": "H1",
+          "slot": "modal",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "躲避：有办法一直躲开。",
+          "source_hint": "《左传》「退三舍辟之」（辟同避）"
+        }
+      ]
+    },
+    {
+      "char": "选",
+      "family": "06_governance_timing_harmony",
+      "readings": [
+        "xuǎn"
+      ],
+      "etymology_h0": "从辵巽，巽亦声。",
+      "unifying_core": "从几样里取一样。",
+      "atlas_position": "凭眼前所见，定下同一个动作。",
+      "senses": [
+        {
+          "id": "选@xuǎn@H0",
+          "reading": "xuǎn",
+          "era": "H0",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "遣送，一说选择。",
+          "source_hint": "《说文》：「选，遣也。……一曰选择也。」"
+        },
+        {
+          "id": "选@xuǎn@H1",
+          "reading": "xuǎn",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "选择、选拔。",
+          "source_hint": "《礼记·礼运》「选贤与能」"
+        }
+      ]
+    },
+    {
+      "char": "巡",
+      "family": "06_governance_timing_harmony",
+      "readings": [
+        "xún"
+      ],
+      "etymology_h0": "从辵川声。",
+      "unifying_core": "隔一阵去看一遍。",
+      "atlas_position": "多久查一次，才既来得及又划算。",
+      "senses": [
+        {
+          "id": "巡@xún@H0",
+          "reading": "xún",
+          "era": "H0",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "巡行察看。",
+          "source_hint": "《说文》收此字，从辵川声"
+        },
+        {
+          "id": "巡@xún@H1",
+          "reading": "xún",
+          "era": "H1",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "巡视。",
+          "source_hint": "《孟子》「巡狩者，巡所守也」"
+        }
+      ]
+    },
+    {
+      "char": "逮",
+      "family": "06_governance_timing_harmony",
+      "readings": [
+        "dài"
+      ],
+      "etymology_h0": "从辵隶声。",
+      "unifying_core": "赶得上。",
+      "atlas_position": "还来得及。",
+      "senses": [
+        {
+          "id": "逮@dài@H0",
+          "reading": "dài",
+          "era": "H0",
+          "slot": "modal",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "及。",
+          "source_hint": "《说文》：「逮，唐逮，及也。」"
+        },
+        {
+          "id": "逮@dài@H1",
+          "reading": "dài",
+          "era": "H1",
+          "slot": "modal",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "赶上、来得及。",
+          "source_hint": "《论语》「耻躬之不逮也」"
+        }
+      ]
     }
   ]
 }

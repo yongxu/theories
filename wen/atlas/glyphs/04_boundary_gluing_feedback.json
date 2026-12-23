@@ -6022,6 +6022,133 @@
           "source_hint": "Dao.Alignment.Bridges.Mechanistic.reservedHarmSlotWeightOne"
         }
       ]
+    },
+    {
+      "char": "逃",
+      "family": "04_boundary_gluing_feedback",
+      "readings": [
+        "táo"
+      ],
+      "etymology_h0": "从辵兆声。",
+      "unifying_core": "跑出原来的范围。",
+      "atlas_position": "有一步从里面走到了外面。",
+      "senses": [
+        {
+          "id": "逃@táo@H0",
+          "reading": "táo",
+          "era": "H0",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "逃亡。",
+          "source_hint": "《说文》：「逃，亡也。」"
+        },
+        {
+          "id": "逃@táo@H1",
+          "reading": "táo",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "脱出、离开原地。",
+          "source_hint": "《孟子》「逃墨必归于杨」"
+        }
+      ]
+    },
+    {
+      "char": "遇",
+      "family": "04_boundary_gluing_feedback",
+      "readings": [
+        "yù"
+      ],
+      "etymology_h0": "从辵禺声。",
+      "unifying_core": "碰上了。",
+      "atlas_position": "两样东西曾在同一次里同时出现。",
+      "senses": [
+        {
+          "id": "遇@yù@H0",
+          "reading": "yù",
+          "era": "H0",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "相逢。",
+          "source_hint": "《说文》：「遇，逢也。」"
+        },
+        {
+          "id": "遇@yù@H1",
+          "reading": "yù",
+          "era": "H1",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "遇见、碰到。",
+          "source_hint": "《论语》「遇诸涂」"
+        }
+      ]
+    },
+    {
+      "char": "边",
+      "family": "04_boundary_gluing_feedback",
+      "readings": [
+        "biān"
+      ],
+      "etymology_h0": "繁体作邊，从辵臱声。",
+      "unifying_core": "连着两头的那一段。",
+      "atlas_position": "图上的边：甲直接影响乙。",
+      "senses": [
+        {
+          "id": "边@biān@H0",
+          "reading": "biān",
+          "era": "H0",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "临近边崖行走。",
+          "source_hint": "《说文》：「边，行垂崖也。」"
+        },
+        {
+          "id": "边@biān@H1",
+          "reading": "biān",
+          "era": "H1",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "边境、旁侧。",
+          "source_hint": "《左传》「虔刘我边陲」"
+        },
+        {
+          "id": "边@biān@H4",
+          "reading": "biān",
+          "era": "H4",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "图的边：两个节点间的一条直接联系。",
+          "source_hint": "graph edge"
+        }
+      ]
     }
   ]
 }

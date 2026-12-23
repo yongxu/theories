@@ -3,9 +3,9 @@
 ## Summary
 
 - `GREEN_ORTHOGONAL`: **2073**
-- `YELLOW_DIACHRONIC_OR_STRATUM`: **1388**
-- `RED_SAME_SLOT_COLLISION`: **19**
-- Explicit `conflation_hazard` edges: **303**
+- `YELLOW_DIACHRONIC_OR_STRATUM`: **1425**
+- `RED_SAME_SLOT_COLLISION`: **21**
+- Explicit `conflation_hazard` edges: **305**
 
 ## YELLOW: Diachronic / Stratum / Shift Pairs
 
@@ -413,6 +413,7 @@
 | 岁 | `岁@suì@H0` | `岁@suì@H1` | H0/S1 → H1/S1 | scale / scale | `evolves_to` |
 | 岁 | `岁@suì@H0` | `岁@suì@H4` | H0/S1 → H4/S1 | scale / scale | `evolves_to_path` |
 | 岁 | `岁@suì@H1` | `岁@suì@H4` | H1/S1 → H4/S1 | scale / scale | `evolves_to` |
+| 巡 | `巡@xún@H0` | `巡@xún@H1` | H0/S1 → H1/S1 | obs_op / obs_op | `evolves_to` |
 | 左 | `左@zuǒ@H1` | `左@zuǒ@H4` | H1/S1 → H4/S1 | scope / scope | `evolves_to` |
 | 巨 | `巨@jù@H1` | `巨@jù@H4` | H1/S1 → H4/S1 | scale / scale | `evolves_to` |
 | 差 | `差@chā@H1` | `差@chā@H4` | H1/S1 → H4/S1 | scale / scale | `evolves_to` |
@@ -1249,6 +1250,12 @@
 | 辩 | `辩@biàn@H0` | `辩@biàn@H1` | H0/S1 → H1/S1 | obs_op / obs_op | `evolves_to` |
 | 辩 | `辩@biàn@H0` | `辩@biàn@H4` | H0/S1 → H4/S1 | obs_op / obs_op | `evolves_to_path` |
 | 辩 | `辩@biàn@H1` | `辩@biàn@H4` | H1/S1 → H4/S1 | obs_op / obs_op | `evolves_to` |
+| 边 | `边@biān@H0` | `边@biān@H1` | H0/S1 → H1/S1 | carrier / carrier | `evolves_to` |
+| 边 | `边@biān@H0` | `边@biān@H4` | H0/S1 → H4/S1 | carrier / carrier | `evolves_to_path` |
+| 边 | `边@biān@H1` | `边@biān@H4` | H1/S1 → H4/S1 | carrier / carrier | `evolves_to` |
+| 达 | `达@dá@H0` | `达@dá@H1` | H0/S1 → H1/S1 | modal / modal | `evolves_to` |
+| 达 | `达@dá@H0` | `达@dá@H4` | H0/S1 → H4/S1 | modal / modal | `evolves_to_path` |
+| 达 | `达@dá@H1` | `达@dá@H4` | H1/S1 → H4/S1 | modal / modal | `evolves_to` |
 | 迁 | `迁@qiān@H0` | `迁@qiān@H1` | H0/S1 → H1/S1 | step_op / step_op | `evolves_to` |
 | 迁 | `迁@qiān@H0` | `迁@qiān@H2` | H0/S1 → H2/S3 | step_op / step_op | `conflation_hazard` |
 | 迁 | `迁@qiān@H0` | `迁@qiān@H4` | H0/S1 → H4/S1 | step_op / step_op | `evolves_to_path` |
@@ -1256,6 +1263,12 @@
 | 迁 | `迁@qiān@H1` | `迁@qiān@H2` | H1/S1 → H2/S3 | step_op / step_op | `stratum_split` |
 | 迁 | `迁@qiān@H1` | `迁@qiān@H4` | H1/S1 → H4/S1 | step_op / step_op | `evolves_to` |
 | 迁 | `迁@qiān@H2` | `迁@qiān@H4` | H2/S3 → H4/S1 | step_op / step_op | `conflation_hazard` |
+| 迄 | `迄@qì@H0` | `迄@qì@H1` | H0/S1 → H1/S1 | scope / scope | `evolves_to` |
+| 过 | `过@guò@H0` | `过@guò@H1#1` | H0/S1 → H1/S1 | step_op / step_op | `evolves_to` |
+| 过 | `过@guò@H0` | `过@guò@H1#2` | H0/S1 → H1/S1 | step_op / step_op | `evolves_to` |
+| 运 | `运@yùn@H0` | `运@yùn@H1` | H0/S1 → H1/S1 | step_op / step_op | `evolves_to` |
+| 运 | `运@yùn@H0` | `运@yùn@H4` | H0/S1 → H4/S1 | step_op / step_op | `evolves_to_path` |
+| 运 | `运@yùn@H1` | `运@yùn@H4` | H1/S1 → H4/S1 | step_op / step_op | `evolves_to` |
 | 近 | `近@jìn@H0` | `近@jìn@H1` | H0/S1 → H1/S1 | pred / pred | `evolves_to` |
 | 近 | `近@jìn@H1` | `近@jìn@H1#2` | H1/S1 → H1/S1 | pred / intervention_op | `shift_derives` |
 | 返 | `返@fǎn@H0` | `返@fǎn@H1` | H0/S1 → H1/S1 | step_op / step_op | `evolves_to` |
@@ -1277,36 +1290,60 @@
 | 迟 | `迟@chí@H0` | `迟@chí@H1` | H0/S1 → H1/S1 | scale / scale | `evolves_to` |
 | 迟 | `迟@chí@H0` | `迟@chí@H4` | H0/S1 → H4/S1 | scale / scale | `evolves_to_path` |
 | 迟 | `迟@chí@H1` | `迟@chí@H4` | H1/S1 → H4/S1 | scale / scale | `evolves_to` |
+| 迭 | `迭@dié@H0` | `迭@dié@H1` | H0/S1 → H1/S1 | step_op / step_op | `evolves_to` |
+| 迭 | `迭@dié@H0` | `迭@dié@H4` | H0/S1 → H4/S1 | step_op / step_op | `evolves_to_path` |
+| 迭 | `迭@dié@H1` | `迭@dié@H4` | H1/S1 → H4/S1 | step_op / step_op | `evolves_to` |
 | 述 | `述@shù@H1` | `述@shù@H4` | H1/S1 → H4/S1 | obs_op / obs_op | `evolves_to,shift_derives` |
+| 迷 | `迷@mí@H0` | `迷@mí@H1` | H0/S1 → H1/S1 | obs_op / obs_op | `evolves_to` |
 | 迹 | `迹@jì@H0` | `迹@jì@H1` | H0/S1 → H1/S1 | carrier / carrier | `evolves_to` |
 | 迹 | `迹@jì@H0` | `迹@jì@H2` | H0/S1 → H2/S2 | carrier / carrier | `evolves_to_path` |
 | 迹 | `迹@jì@H0` | `迹@jì@H4` | H0/S1 → H4/S1 | carrier / carrier | `evolves_to_path` |
 | 迹 | `迹@jì@H1` | `迹@jì@H2` | H1/S1 → H2/S2 | carrier / carrier | `evolves_to` |
 | 迹 | `迹@jì@H1` | `迹@jì@H4` | H1/S1 → H4/S1 | carrier / carrier | `evolves_to` |
 | 迹 | `迹@jì@H2` | `迹@jì@H4` | H2/S2 → H4/S1 | carrier / carrier | `evolves_to_path` |
+| 追 | `追@zhuī@H0` | `追@zhuī@H1` | H0/S1 → H1/S1 | step_op / step_op | `evolves_to` |
+| 追 | `追@zhuī@H0` | `追@zhuī@H4` | H0/S1 → H4/S1 | step_op / step_op | `evolves_to_path` |
+| 追 | `追@zhuī@H1` | `追@zhuī@H4` | H1/S1 → H4/S1 | step_op / step_op | `evolves_to` |
 | 退 | `退@tuì@H0` | `退@tuì@H1` | H0/S1 → H1/S1 | step_op / step_op | `evolves_to` |
 | 退 | `退@tuì@H0` | `退@tuì@H4` | H0/S1 → H4/S1 | step_op / step_op | `evolves_to_path` |
 | 退 | `退@tuì@H1` | `退@tuì@H2` | H1/S1 → H2/S2 | step_op / intervention_op | `shift_derives` |
 | 退 | `退@tuì@H1` | `退@tuì@H4` | H1/S1 → H4/S1 | step_op / step_op | `evolves_to` |
+| 逃 | `逃@táo@H0` | `逃@táo@H1` | H0/S1 → H1/S1 | step_op / step_op | `evolves_to` |
 | 逆 | `逆@nì@H0` | `逆@nì@H1` | H0/S1 → H1/S1 | step_op / step_op | `evolves_to` |
 | 逆 | `逆@nì@H0` | `逆@nì@H4` | H0/S1 → H4/S1 | step_op / step_op | `evolves_to_path` |
 | 逆 | `逆@nì@H1` | `逆@nì@H4` | H1/S1 → H4/S1 | step_op / step_op | `evolves_to` |
+| 选 | `选@xuǎn@H0` | `选@xuǎn@H1` | H0/S1 → H1/S1 | intervention_op / intervention_op | `evolves_to` |
 | 透 | `透@tòu@H1` | `透@tòu@H4` | H1/S1 → H4/S1 | obs_op / obs_op | `evolves_to,shift_derives` |
+| 逐 | `逐@zhú@H0` | `逐@zhú@H1` | H0/S1 → H1/S1 | adverb / adverb | `evolves_to` |
+| 逐 | `逐@zhú@H0` | `逐@zhú@H4` | H0/S1 → H4/S1 | adverb / adverb | `evolves_to_path` |
+| 逐 | `逐@zhú@H1` | `逐@zhú@H4` | H1/S1 → H4/S1 | adverb / adverb | `evolves_to` |
 | 递 | `递@dì@H0` | `递@dì@H1` | H0/S1 → H1/S1 | step_op / step_op | `evolves_to` |
 | 递 | `递@dì@H0` | `递@dì@H4` | H0/S1 → H4/S1 | step_op / step_op | `evolves_to_path` |
 | 递 | `递@dì@H1` | `递@dì@H4` | H1/S1 → H4/S1 | step_op / step_op | `evolves_to_path` |
 | 递 | `递@dì@H2` | `递@dì@H4` | H2/S1 → H4/S1 | intervention_op / step_op | `shift_derives` |
 | 通 | `通@tōng@H0` | `通@tōng@H1#1` | H0/S1 → H1/S1 | pred / pred | `evolves_to` |
 | 通 | `通@tōng@H1#1` | `通@tōng@H1#2` | H1/S1 → H1/S1 | pred / intervention_op | `shift_derives` |
+| 逝 | `逝@shì@H0` | `逝@shì@H1` | H0/S1 → H1/S1 | step_op / step_op | `evolves_to` |
+| 速 | `速@sù@H0` | `速@sù@H1` | H0/S1 → H1/S1 | scale / scale | `evolves_to` |
+| 速 | `速@sù@H0` | `速@sù@H4` | H0/S1 → H4/S1 | scale / scale | `evolves_to_path` |
+| 速 | `速@sù@H1` | `速@sù@H4` | H1/S1 → H4/S1 | scale / scale | `evolves_to` |
+| 造 | `造@zào@H0` | `造@zào@H1` | H0/S1 → H1/S1 | step_op / step_op | `evolves_to` |
+| 逮 | `逮@dài@H0` | `逮@dài@H1` | H0/S1 → H1/S1 | modal / modal | `evolves_to` |
 | 逸 | `逸@yì@H0` | `逸@yì@H1` | H0/S1 → H1/S1 | step_op / step_op | `evolves_to` |
 | 逾 | `逾@yú@H1` | `逾@yú@H4` | H1/S1 → H4/S1 | pred / pred | `evolves_to` |
+| 遇 | `遇@yù@H0` | `遇@yù@H1` | H0/S1 → H1/S1 | pred / pred | `evolves_to` |
+| 遍 | `遍@biàn@H0` | `遍@biàn@H1` | H0/S1 → H1/S1 | quantifier / quantifier | `evolves_to` |
+| 遏 | `遏@è@H0` | `遏@è@H1` | H0/S1 → H1/S1 | intervention_op / intervention_op | `evolves_to` |
 | 道 | `道@dào@H0` | `道@dào@H1#2` | H0/S1 → H1/S1 | carrier / obs_op | `shift_derives` |
 | 道 | `道@dào@H1#1` | `道@dào@H2` | H1/S1 → H2/S3 | meta / meta | `stratum_split` |
 | 道 | `道@dào@H1#1` | `道@dào@H3` | H1/S1 → H3/S3 | meta / meta | `conflation_hazard` |
 | 道 | `道@dào@H2` | `道@dào@H3` | H2/S3 → H3/S3 | meta / meta | `evolves_to` |
+| 遗 | `遗@yí@H0` | `遗@yí@H1` | H0/S1 → H1/S1 | obs_op / obs_op | `evolves_to` |
 | 遮 | `遮@zhē@H0` | `遮@zhē@H1` | H0/S1 → H1/S1 | intervention_op / intervention_op | `evolves_to` |
 | 遮 | `遮@zhē@H0` | `遮@zhē@H4` | H0/S1 → H4/S1 | intervention_op / intervention_op | `evolves_to_path` |
 | 遮 | `遮@zhē@H1` | `遮@zhē@H4` | H1/S1 → H4/S1 | intervention_op / intervention_op | `conflation_hazard,evolves_to,shift_derives` |
+| 避 | `避@bì@H0` | `避@bì@H1#1` | H0/S1 → H1/S1 | modal / modal | `evolves_to` |
+| 避 | `避@bì@H0` | `避@bì@H1#2` | H0/S1 → H1/S1 | modal / modal | `evolves_to` |
 | 释 | `释@shì@H0` | `释@shì@H1` | H0/S1 → H1/S1 | intervention_op / intervention_op | `evolves_to` |
 | 释 | `释@shì@H1` | `释@shì@H1#2` | H1/S1 → H1/S1 | intervention_op / step_op | `shift_derives` |
 | 释 | `释@shì@H2#2` | `释@shì@H4` | H2/S3 → H4/S1 | meta / meta | `conflation_hazard` |
@@ -1421,6 +1458,8 @@
 | 而 | `而@ér@H1#1` | `而@ér@H1#2` | mapped / collision_flagged | `—` vs `—` | `conflation_hazard` |
 | 行 | `行@xíng@H1` | `行@xíng@H1#2` | mapped / mapped | `—` vs `—` | `shift_derives` |
 | 覆 | `覆@fù@H1#1` | `覆@fù@H1#2` | mapped / mapped | `D-CORE-038` vs `D-CORE-044` | `conflation_hazard` |
+| 过 | `过@guò@H1#1` | `过@guò@H1#2` | mapped / mapped | `D-CORE-001` vs `D-ANAL-003` | `conflation_hazard` |
+| 避 | `避@bì@H1#1` | `避@bì@H1#2` | mapped / mapped | `D-CORE-089` vs `D-ALN-051` | `conflation_hazard` |
 | 链 | `链@liàn@H4#1` | `链@liàn@H4#2` | mapped / mapped | `D-ALN-054,D-ANAL-017,D-CORE-009` vs `D-ANAL-028,D-LRN-008` | `conflation_hazard` |
 | 闭 | `闭@bì@H1` | `闭@bì@H1#2` | mapped / mapped | `D-CORE-014` vs `D-CORE-015` | `shift_derives` |
 
@@ -1705,11 +1744,13 @@
 | `载@zài@H4` | `载@zǎi@H1` | `carrier_vs_record` | 运行时载体/迁移载荷（zài）与审计记录/登载（zǎi）不可混淆。 |
 | `迁@qiān@H0` | `迁@qiān@H2` | `prototype_vs_s3` | H0 登高移位初象（S1）不可混同于佛典迁流改过义（S3）。 |
 | `迁@qiān@H2` | `迁@qiān@H4` | `s3_to_s1_migration` | 佛典诸行迁流（S3）不可混同于可验证的有限状态迁移（S1）。 |
+| `过@guò@H1#1` | `过@guò@H1#2` | `same_slot_polysemy` | 「经过」只说到过那里，「过头」说越过了目标。途经某处不等于过头。 |
 | `还@huán@H1` | `还@hái@H2` | `polyphony_aspect_vs_return` | 混用红线：将副词「仍旧（hái）」误判为可逆返回算子「归还（huán）」。 |
 | `逆@nì@H2` | `逆@nì@H4` | `political_vs_algebraic_inverse` | 混用红线：S2 政治叛逆贬义 vs S1 数学逆映射。 |
 | `透@tòu@H2` | `透@tòu@H4` | `s3_to_s1_passthrough` | 禅宗参透（S3）不可混作安全边界之外部透传（S1）。 |
 | `道@dào@H1#1` | `道@dào@H3` | `overloaded_meta_term` | 「道」跨S1/S3/U泛化极重，拒作S1形式原语锚点。 |
 | `遮@zhē@H1` | `遮@zhē@H4` | `physical_cover_vs_info_mask` | 物理挡光（遮）不自动等同于信息通道零泄漏或投影遮蔽。 |
+| `避@bì@H1#1` | `避@bì@H1#2` | `same_slot_polysemy` | 「碰不上」说的是每一步，「躲得开」只说有一步。前者的定理不能拿来证后者。 |
 | `释@shì@H1` | `释@shì@H2#2` | `loanword_transliteration` | 「释氏」为音译专名兼 S3 解脱义，与 S1 释放无推导关系。 |
 | `释@shì@H2#2` | `释@shì@H4` | `s3_to_s1_release` | H2#2「释氏/解脱」（S3）不可混入 H4 语义解释或释锁（S1）。 |
 | `里@lǐ@H1` | `里@lǐ@H1#2` | `script_merger` | 繁简合并红线：「裏」（内层隐态）与「里」（居邑/里程）古本异源。 |

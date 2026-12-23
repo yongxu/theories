@@ -4115,6 +4115,108 @@
           "source_hint": "Dao.Analysis.Geometry.QuantumExactSlice"
         }
       ]
+    },
+    {
+      "char": "追",
+      "family": "05_quant_learning_dynamics",
+      "readings": [
+        "zhuī"
+      ],
+      "etymology_h0": "从辵𠂤声。",
+      "unifying_core": "跟上前面那个。",
+      "atlas_position": "目标在前，能不能一直靠近。",
+      "senses": [
+        {
+          "id": "追@zhuī@H0",
+          "reading": "zhuī",
+          "era": "H0",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "追逐。",
+          "source_hint": "《说文》：「追，逐也。」"
+        },
+        {
+          "id": "追@zhuī@H1",
+          "reading": "zhuī",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "追赶、追及。",
+          "source_hint": "《论语》「来者犹可追」"
+        },
+        {
+          "id": "追@zhuī@H4",
+          "reading": "zhuī",
+          "era": "H4",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "追踪：状态跟随给定的信号。",
+          "source_hint": "tracking"
+        }
+      ]
+    },
+    {
+      "char": "速",
+      "family": "05_quant_learning_dynamics",
+      "readings": [
+        "sù"
+      ],
+      "etymology_h0": "从辵束声。",
+      "unifying_core": "用时少。",
+      "atlas_position": "快办法什么时候真的省。",
+      "senses": [
+        {
+          "id": "速@sù@H0",
+          "reading": "sù",
+          "era": "H0",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "疾行。",
+          "source_hint": "《说文》：「速，疾也。」"
+        },
+        {
+          "id": "速@sù@H1",
+          "reading": "sù",
+          "era": "H1",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "快。",
+          "source_hint": "《论语》「欲速则不达」"
+        },
+        {
+          "id": "速@sù@H4",
+          "reading": "sù",
+          "era": "H4",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "快速通道：常用的走捷径，另付核对的代价。",
+          "source_hint": "fast path"
+        }
+      ]
     }
   ]
 }

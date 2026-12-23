@@ -3824,6 +3824,82 @@
           "source_hint": "近现代生态/Persistence"
         }
       ]
+    },
+    {
+      "char": "造",
+      "family": "03_dissipation_viability",
+      "readings": [
+        "zào"
+      ],
+      "etymology_h0": "从辵告声。",
+      "unifying_core": "做出原来没有的。",
+      "atlas_position": "算清取用与归还之后，净多出来的才算造。",
+      "senses": [
+        {
+          "id": "造@zào@H0",
+          "reading": "zào",
+          "era": "H0",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "成就、到达。",
+          "source_hint": "《说文》：「造，就也。」"
+        },
+        {
+          "id": "造@zào@H1",
+          "reading": "zào",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "制作、造成。",
+          "source_hint": "《诗·大雅·思齐》「小子有造」"
+        }
+      ]
+    },
+    {
+      "char": "遏",
+      "family": "03_dissipation_viability",
+      "readings": [
+        "è"
+      ],
+      "etymology_h0": "从辵曷声。",
+      "unifying_core": "拦住，使之停。",
+      "atlas_position": "断了它所依靠的，它就停下来。",
+      "senses": [
+        {
+          "id": "遏@è@H0",
+          "reading": "è",
+          "era": "H0",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "轻微地止住。",
+          "source_hint": "《说文》：「遏，微止也。」"
+        },
+        {
+          "id": "遏@è@H1",
+          "reading": "è",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "阻止、断绝。",
+          "source_hint": "《诗·大雅·民劳》「式遏寇虐」"
+        }
+      ]
     }
   ]
 }

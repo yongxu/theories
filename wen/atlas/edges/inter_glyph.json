@@ -6570,6 +6570,268 @@
       "to": "缝@féng@H4",
       "type": "causal_chain",
       "note": "局部贴片边界对齐后方可无缝粘合。"
+    },
+    {
+      "from": "达@dá@H4",
+      "to": "避@bì@H1#1",
+      "type": "dual_of",
+      "note": "走不到，恰是每一步都没碰到。对一个固定的动作成立。",
+      "lean_anchors": [
+        "Dao.Core.Number.ModalFixpoint.notMuReachIffNuAvoid"
+      ]
+    },
+    {
+      "from": "达@dá@H4",
+      "to": "通@tōng@H1#1",
+      "type": "near_synonym_diff",
+      "note": "「达」只问到没到，「通」常兼问回得来。"
+    },
+    {
+      "from": "达@dá@H4",
+      "to": "及@jí@H1",
+      "type": "near_synonym_diff",
+      "note": "「达」问有没有路，「及」还问赶不赶得上。"
+    },
+    {
+      "from": "退@tuì@H4",
+      "to": "返@fǎn@H1",
+      "type": "near_synonym_diff",
+      "note": "记录可以退回原样，进了只进不出的状态却回不来：退得了，未必返得了。",
+      "lean_anchors": [
+        "Dao.Core.Communication.SerialStream.irrevCutEscapesRollback"
+      ]
+    },
+    {
+      "from": "逝@shì@H1",
+      "to": "返@fǎn@H1",
+      "type": "dual_of",
+      "note": "逝是去而不回，返是去而复回。",
+      "lean_anchors": [
+        "Dao.Core.Kernel.Openness.Unfolds.neverReturns"
+      ]
+    },
+    {
+      "from": "逝@shì@H1",
+      "to": "生@shēng@H4",
+      "type": "causal_chain",
+      "note": "每一阶段说出上一阶段说不出的，于是回不到从前。",
+      "lean_anchors": [
+        "Dao.Core.Kernel.Openness.Unfolds.neverReturns"
+      ]
+    },
+    {
+      "from": "逃@táo@H1",
+      "to": "逸@yì@H1",
+      "type": "near_synonym_diff",
+      "note": "「逃」说有一步跑出了范围，「逸」说积少成多终会越界。"
+    },
+    {
+      "from": "逃@táo@H1",
+      "to": "避@bì@H1#2",
+      "type": "near_synonym_diff",
+      "note": "「逃」是离开所在之处，「避」是不去碰那一处。"
+    },
+    {
+      "from": "迭@dié@H4",
+      "to": "递@dì@H4",
+      "type": "near_synonym_diff",
+      "note": "「迭」是同一步反复做，「递」是一站交给下一站。"
+    },
+    {
+      "from": "迭@dié@H4",
+      "to": "循@xún@H4",
+      "type": "near_synonym_diff",
+      "note": "「迭」只说反复，「循」还要回到起处。"
+    },
+    {
+      "from": "迷@mí@H1",
+      "to": "遗@yí@H1",
+      "type": "near_synonym_diff",
+      "note": "「迷」是眼前两处分不清，「遗」是并掉的分别取不回。"
+    },
+    {
+      "from": "迷@mí@H1",
+      "to": "辨@biàn@H1",
+      "type": "dual_of",
+      "note": "分得清与分不清相对。"
+    },
+    {
+      "from": "遗@yí@H1",
+      "to": "还@huán@H1",
+      "type": "dual_of",
+      "note": "并掉了分别，就没有办法一一还原。",
+      "lean_anchors": [
+        "Dao.Core.Structure.GroupFactorization.nonInjectiveNoLeftInverse"
+      ]
+    },
+    {
+      "from": "运@yùn@H4",
+      "to": "行@xíng@H4",
+      "type": "near_synonym_diff",
+      "note": "「行」泛指施行，「运」专指按步执行、步数有限额。"
+    },
+    {
+      "from": "运@yùn@H4",
+      "to": "止@zhǐ@H4",
+      "type": "tension_axis",
+      "note": "能不能在限额内停下，决定有没有结果。"
+    },
+    {
+      "from": "遍@biàn@H1",
+      "to": "巡@xún@H1",
+      "type": "near_synonym_diff",
+      "note": "「遍」问有没有漏，「巡」问隔多久看一次。"
+    },
+    {
+      "from": "遇@yù@H1",
+      "to": "遍@biàn@H1",
+      "type": "causal_chain",
+      "note": "因素各自都遇见过，组合便都查得到。",
+      "lean_anchors": [
+        "Dao.Core.Structure.GaugeAndCompositionalAtlas.axisEncountersCoverProduct"
+      ]
+    },
+    {
+      "from": "遇@yù@H1",
+      "to": "合@hé@H1",
+      "type": "near_synonym_diff",
+      "note": "「遇」是碰到一起，「合」是配得成。"
+    },
+    {
+      "from": "追@zhuī@H4",
+      "to": "逐@zhú@H4",
+      "type": "near_synonym_diff",
+      "note": "古义互训。今「追」问能否赶上，「逐」问是否一步不差。"
+    },
+    {
+      "from": "追@zhuī@H4",
+      "to": "及@jí@H1",
+      "type": "causal_chain",
+      "note": "追而能及，是另要条件的。",
+      "lean_anchors": [
+        "Dao.Analysis.Dynamics.FeedbackWeight.tracksIff"
+      ]
+    },
+    {
+      "from": "逐@zhú@H4",
+      "to": "迹@jì@H4",
+      "type": "causal_chain",
+      "note": "逐步都对得上，恰是整条迹都对得上。",
+      "lean_anchors": [
+        "Dao.Core.Kernel.Unfolding.localExactIffTraceExact"
+      ]
+    },
+    {
+      "from": "选@xuǎn@H1",
+      "to": "择@zé@H1",
+      "type": "near_synonym_diff",
+      "note": "古义互训。图谱里「选」落在凭读数定动作这一条。"
+    },
+    {
+      "from": "选@xuǎn@H1",
+      "to": "迷@mí@H1",
+      "type": "tension_axis",
+      "note": "读数相同处只能用同一个动作，分不清的地方便选不开。",
+      "lean_anchors": [
+        "Dao.Core.Kernel.OneOperator.chooseOp"
+      ]
+    },
+    {
+      "from": "速@sù@H4",
+      "to": "迟@chí@H4",
+      "type": "dual_of",
+      "note": "快与迟相对。"
+    },
+    {
+      "from": "速@sù@H4",
+      "to": "巡@xún@H1",
+      "type": "tension_axis",
+      "note": "期限太短，就没有既来得及又省的巡查间隔，只好步步细查。",
+      "lean_anchors": [
+        "Dao.Core.Communication.TwoSpeedCompression.shortDeadlineForcesPureSlow"
+      ]
+    },
+    {
+      "from": "过@guò@H1#2",
+      "to": "逾@yú@H1",
+      "type": "near_synonym_diff",
+      "note": "「逾」是越过界限，「过」是越过目标，后者未必有界。"
+    },
+    {
+      "from": "过@guò@H1#1",
+      "to": "迹@jì@H4",
+      "type": "causal_chain",
+      "note": "整条迹在经过处切开，前后两段仍各是迹。",
+      "lean_anchors": [
+        "Dao.Core.Kernel.Unfolding.traceSplit"
+      ]
+    },
+    {
+      "from": "边@biān@H4",
+      "to": "连@lián@H4",
+      "type": "causal_chain",
+      "note": "一条条边首尾相接，才连成路。",
+      "lean_anchors": [
+        "Dao.Core.Structure.OrderAndCycles.EdgeReach"
+      ]
+    },
+    {
+      "from": "边@biān@H4",
+      "to": "界@jiè@H4",
+      "type": "near_synonym_diff",
+      "note": "图上的「边」把两点连起来，「界」把两边分开。"
+    },
+    {
+      "from": "造@zào@H1",
+      "to": "生@shēng@H1",
+      "type": "near_synonym_diff",
+      "note": "「造」算的是净多出来的，「生」不问谁做的。"
+    },
+    {
+      "from": "造@zào@H1",
+      "to": "遏@è@H1",
+      "type": "dual_of",
+      "note": "两边都不能独自续下去时，一边若一再有所造，两边便都一再有所造；一边断了供给，另一边就停。",
+      "lean_anchors": [
+        "Dao.Core.Structure.MutualMaking.eachMakesTheOther",
+        "Dao.Core.Structure.MutualMaking.cutOffStops"
+      ]
+    },
+    {
+      "from": "遏@è@H1",
+      "to": "断@duàn@H1",
+      "type": "near_synonym_diff",
+      "note": "「断」是切开联系，「遏」是因此停下。"
+    },
+    {
+      "from": "逮@dài@H1",
+      "to": "迟@chí@H1",
+      "type": "dual_of",
+      "note": "同一刻为界：之前来得及，到了就迟了。",
+      "lean_anchors": [
+        "Dao.Core.Dissipation.Deadlines.NoReturnAt.recoverableIff"
+      ]
+    },
+    {
+      "from": "逮@dài@H1",
+      "to": "及@jí@H1",
+      "type": "near_synonym_diff",
+      "note": "古义互训。图谱里「及」落在覆盖，「逮」落在时机。"
+    },
+    {
+      "from": "迄@qì@H1",
+      "to": "迹@jì@H4",
+      "type": "causal_chain",
+      "note": "迄今所留的迹，分不出往后一安一危的两条。",
+      "lean_anchors": [
+        "Dao.Core.Kernel.FiniteLog.PrefixSplit"
+      ]
+    },
+    {
+      "from": "迄@qì@H1",
+      "to": "止@zhǐ@H1",
+      "type": "near_synonym_diff",
+      "note": "「止」说事情停了，「迄」只说看到这里。"
     }
   ]
 }

@@ -13515,6 +13515,200 @@
       "type": "conflation_hazard",
       "note": "H2 宗法「齐家」或庄子「齐物」（S3）不可混同于现代 AI 对齐。",
       "hazard_kind": "s3_to_s1_alignment"
+    },
+    {
+      "from": "达@dá@H0",
+      "to": "达@dá@H1",
+      "type": "evolves_to",
+      "note": "由路上通行无碍，引申为走到。"
+    },
+    {
+      "from": "达@dá@H1",
+      "to": "达@dá@H4",
+      "type": "evolves_to",
+      "note": "走到，收紧为存在一段有限走法。"
+    },
+    {
+      "from": "避@bì@H0",
+      "to": "避@bì@H1#1",
+      "type": "evolves_to",
+      "note": "由绕开引申为不会碰上。"
+    },
+    {
+      "from": "避@bì@H0",
+      "to": "避@bì@H1#2",
+      "type": "evolves_to",
+      "note": "由绕开引申为躲开。"
+    },
+    {
+      "from": "避@bì@H1#1",
+      "to": "避@bì@H1#2",
+      "type": "conflation_hazard",
+      "note": "「碰不上」说的是每一步，「躲得开」只说有一步。前者的定理不能拿来证后者。",
+      "hazard_kind": "same_slot_polysemy"
+    },
+    {
+      "from": "迭@dié@H0",
+      "to": "迭@dié@H1",
+      "type": "evolves_to",
+      "note": "字书释义即先秦用义。"
+    },
+    {
+      "from": "迭@dié@H1",
+      "to": "迭@dié@H4",
+      "type": "evolves_to",
+      "note": "由轮番更替，收紧为同一步骤反复施行。"
+    },
+    {
+      "from": "迷@mí@H0",
+      "to": "迷@mí@H1",
+      "type": "evolves_to",
+      "note": "由辨不清路，引申为辨不清是非。"
+    },
+    {
+      "from": "遗@yí@H0",
+      "to": "遗@yí@H1",
+      "type": "evolves_to",
+      "note": "由丢失引申为遗漏。"
+    },
+    {
+      "from": "逃@táo@H0",
+      "to": "逃@táo@H1",
+      "type": "evolves_to",
+      "note": "由逃亡引申为脱离。"
+    },
+    {
+      "from": "运@yùn@H0",
+      "to": "运@yùn@H1",
+      "type": "evolves_to",
+      "note": "由移徙引申为运转不息。"
+    },
+    {
+      "from": "运@yùn@H1",
+      "to": "运@yùn@H4",
+      "type": "evolves_to",
+      "note": "由运转收紧为逐步执行。"
+    },
+    {
+      "from": "遍@biàn@H0",
+      "to": "遍@biàn@H1",
+      "type": "evolves_to",
+      "note": "由走满一圈引申为一个不漏。"
+    },
+    {
+      "from": "追@zhuī@H0",
+      "to": "追@zhuī@H1",
+      "type": "evolves_to",
+      "note": "由追逐引申为赶上。"
+    },
+    {
+      "from": "追@zhuī@H1",
+      "to": "追@zhuī@H4",
+      "type": "evolves_to",
+      "note": "由赶上收紧为收敛到所追的信号。"
+    },
+    {
+      "from": "逐@zhú@H0",
+      "to": "逐@zhú@H1",
+      "type": "evolves_to",
+      "note": "由逐兽引申为驱逐。"
+    },
+    {
+      "from": "逐@zhú@H1",
+      "to": "逐@zhú@H4",
+      "type": "evolves_to",
+      "note": "由依次追赶引申为依次、逐一。"
+    },
+    {
+      "from": "选@xuǎn@H0",
+      "to": "选@xuǎn@H1",
+      "type": "evolves_to",
+      "note": "选择一义字书已载。"
+    },
+    {
+      "from": "遇@yù@H0",
+      "to": "遇@yù@H1",
+      "type": "evolves_to",
+      "note": "字书释义即先秦用义。"
+    },
+    {
+      "from": "速@sù@H0",
+      "to": "速@sù@H1",
+      "type": "evolves_to",
+      "note": "由疾行引申为快。"
+    },
+    {
+      "from": "速@sù@H1",
+      "to": "速@sù@H4",
+      "type": "evolves_to",
+      "note": "由快收紧为较省的那条路。"
+    },
+    {
+      "from": "过@guò@H0",
+      "to": "过@guò@H1#1",
+      "type": "evolves_to",
+      "note": "由度越引申为经过。"
+    },
+    {
+      "from": "过@guò@H0",
+      "to": "过@guò@H1#2",
+      "type": "evolves_to",
+      "note": "由度越引申为超出。"
+    },
+    {
+      "from": "过@guò@H1#1",
+      "to": "过@guò@H1#2",
+      "type": "conflation_hazard",
+      "note": "「经过」只说到过那里，「过头」说越过了目标。途经某处不等于过头。",
+      "hazard_kind": "same_slot_polysemy"
+    },
+    {
+      "from": "边@biān@H0",
+      "to": "边@biān@H1",
+      "type": "evolves_to",
+      "note": "由崖边引申为边境。"
+    },
+    {
+      "from": "边@biān@H1",
+      "to": "边@biān@H4",
+      "type": "evolves_to",
+      "note": "译用字：由边线转指连接两点的线。"
+    },
+    {
+      "from": "造@zào@H0",
+      "to": "造@zào@H1",
+      "type": "evolves_to",
+      "note": "由成就引申为制作。"
+    },
+    {
+      "from": "逝@shì@H0",
+      "to": "逝@shì@H1",
+      "type": "evolves_to",
+      "note": "由前往引申为一去不返。"
+    },
+    {
+      "from": "巡@xún@H0",
+      "to": "巡@xún@H1",
+      "type": "evolves_to",
+      "note": "由巡行引申为按期察看。"
+    },
+    {
+      "from": "遏@è@H0",
+      "to": "遏@è@H1",
+      "type": "evolves_to",
+      "note": "由止步引申为阻断。"
+    },
+    {
+      "from": "逮@dài@H0",
+      "to": "逮@dài@H1",
+      "type": "evolves_to",
+      "note": "字书释义即先秦用义。"
+    },
+    {
+      "from": "迄@qì@H0",
+      "to": "迄@qì@H1",
+      "type": "evolves_to",
+      "note": "由到达引申为直到某时。"
     }
   ]
 }

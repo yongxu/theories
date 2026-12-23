@@ -28,8 +28,9 @@ All layers, relations, hazards, specimens, laws, and contracts can be browsed of
 
 - [schema.json](schema.json) — JSON Schema (Draft 2020-12) defining all atlas artifacts and enums.
 - [dynamics_catalog.json](dynamics_catalog.json) — Dynamics, their Lean modules and public anchors. A module can contribute to an existing dynamic. For example, [FiniteReading](../../formal/Dao/Core/Kernel/FiniteReading.lean) constructs a reader or exhibits a conflict on listed cases (`D-CORE-062`). [VoteHandoff](../../formal/Dao/Alignment/Governance/VoteHandoff.lean) applies `Observation.Response.conflict` to a fixed voting session (`D-ALN-023`). The caller supplies authenticated ballots and a fresh session ID.
-- `glyphs/` — Seven thematic shards (`01_unfolding_time.json` … `07_walls_logic_particles.json`) totaling **514** glyphs (`66+69+56+88+62+85+88`) and **2110** senses (`H0=508, H1=724, H2=259, H3=111, H4=508`; `with_h0=506`, `h0_exempt=8` [`估 刹 嵌 拼 恰 熵 谱 贴`], `missing_h0=0`).
-- `edges/` — Relationships within and between glyphs, sense-to-dynamic mappings, and [relations between dynamics](edges/dynamic_relations.json) with their evidence.
+- `glyphs/` — Seven thematic shards (`01_unfolding_time.json` … `07_walls_logic_particles.json`) totaling **535** glyphs (`74+71+58+91+64+89+88`) and **2161** senses (`H0=529, H1=747, H2=259, H3=111, H4=515`; `with_h0=527`, `h0_exempt=8` [`估 刹 嵌 拼 恰 熵 谱 贴`], `missing_h0=0`).
+- `edges/` — Relationships within and between glyphs, sense-to-dynamic mappings, and [relations between dynamics](edges/dynamic_relations.json) with their evidence. A sense-to-dynamic mapping, and a relation between two glyphs, can carry `lean_anchors`: the exact public declaration it rests on. The validator looks each one up in the Lean source. For a mapping it must come from that dynamic’s own modules. Entries without the field reach only the dynamic, and nobody has yet picked out their exact declaration.
+- [components.json](components.json) — Characters that share a component, and what is left when it is taken away. The first group is 辶 (260 characters). A variant names its main form with `same_as`. A character that was considered and left out says why in `why_unmapped`. Correspondences stay on senses, because what is left is mostly a phonetic part and does not tell what the word asks.
 - [compounds.json](compounds.json) — Compound meanings, fit and Classical Chinese specimens. The coverage report counts each dynamic once in the combined lexical total, including when both a sense and a compound match exactly.
 - [laws.json](laws.json) — **51 L3 Law Formulas & Wall/Instance Bindings** (`wen-atlas-laws-v1`, `LAW-001..LAW-051`: `2` `wall_law` + `3` `instance_binding` + `46` `law_formula`; supports `laws_shard_*.json` via `--include-shards`). Each `LAW-###` entry binds a `Dynamic.id` with `kind` (`law_formula` | `wall_law` | `instance_binding`), pure-atlas Classical Chinese `text`, structured `slots` (`premises` / `mechanism` / `conclusion`), optional `instantiation_of` + `domain_witness` (required for `instance_binding`), `sense_ids`, `compound_forms`, live public `lean_anchors`, and `note`. **51/51** clean in `resolve_wen.py --check-laws` (`unmapped=[]`, `ambig=0`).
 - [lowering_contracts.json](lowering_contracts.json) — Wasm codecs (`D-ALN-029..033`) and pillar metadata (`D-CORE-058`). Each contract records its target dynamics, invariants, public Lean anchors and rationale for `no_classical_glyph_by_design: true`. Disjoint from [laws.json](laws.json).
@@ -37,6 +38,7 @@ All layers, relations, hazards, specimens, laws, and contracts can be browsed of
 - [scripts/resolve_wen.py](scripts/resolve_wen.py) — Deterministic Classical Chinese contextual resolver & conflation-hazard detector (preserves `「…」` domain nouns, greedy longest-match compounds, polyphonic/particle disambiguation, honest `AMBIGUOUS_OPEN_LOCUS` [`未`] warnings, aggregated `Dynamic.id`s and live `lean_anchors`; zero `history/` reads). Supports `--check-laws` (with optional `--include-shards`) verifying `text` and every `slots.*` field strictly without weakening any hazard guard.
 - [tests/test_atlas.py](tests/test_atlas.py) — Focused stdlib `unittest` suite covering positive checks, negative gates (incl. `dynamic_relations`, `Compound.fit`, `--strict-topology`, `laws.json`, `lowering_contracts.json`, and `--require-full-4layer`), `resolve_wen.py` (`--check-specimens` and `--check-laws`), and 7-tab HTML/JS checks.
 - `views/` — Deterministically generated views (no timestamps, zero external URLs):
+  - [views/components.md](views/components.md) — every component group: what maps and to which declaration, what was considered and left out, and the rest.
   - [views/coverage_report.md](views/coverage_report.md) — module/rank (incl. `CrossRank`), `dynamic_relations`, **L1+L2 Lexical Precision**, **4-Layer Architectural Coverage (`L1–L4`)**, plus topology & purity metrics.
   - [views/collision_matrix.md](views/collision_matrix.md)
   - [views/atlas_explorer.html](views/atlas_explorer.html) — **7-tab** offline interactive explorer:
@@ -97,6 +99,11 @@ python3 -B -O wen/atlas/scripts/atlas_tool.py query --module Dao.Core.Kernel.Fin
 python3 -B -O wen/atlas/scripts/atlas_tool.py query --module Dao.Alignment.Governance.VoteHandoff
 python3 -B -O wen/atlas/scripts/atlas_tool.py query --char 分 --era H1
 python3 -B -O wen/atlas/scripts/atlas_tool.py query --hazards
+
+# Look up by component, by what is left without it, or from a Lean declaration back to words
+python3 -B -O wen/atlas/scripts/atlas_tool.py query --component 辶
+python3 -B -O wen/atlas/scripts/atlas_tool.py query --rest 失
+python3 -B -O wen/atlas/scripts/atlas_tool.py query --anchor Unfolding.Reach
 
 # Resolve a Classical Chinese text, verify all SPEC-* specimens, or verify all L3 laws
 python3 -B -O wen/atlas/scripts/resolve_wen.py --text "度以度之"

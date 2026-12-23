@@ -186,7 +186,14 @@
             "tension_axis"
           ]
         },
-        "note": { "type": "string", "minLength": 1 }
+        "note": { "type": "string", "minLength": 1 },
+        "lean_anchors": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 },
+          "description": "Public Lean declarations that establish this relation between the two words."
+        }
       }
     },
     "interEdgeFile": {
@@ -218,7 +225,48 @@
             "wall_marker"
           ]
         },
-        "note": { "type": "string", "minLength": 1 }
+        "note": { "type": "string", "minLength": 1 },
+        "lean_anchors": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 },
+          "description": "The exact public declarations this sense points at, inside the dynamic's own modules."
+        }
+      }
+    },
+    "componentMember": {
+      "type": "object",
+      "required": ["char", "rest"],
+      "additionalProperties": false,
+      "properties": {
+        "char": { "type": "string", "minLength": 1 },
+        "rest": { "type": "string", "minLength": 1, "description": "What is left without the component; a description when no single character fits." },
+        "same_as": { "type": "string", "minLength": 1, "description": "The member this one is a variant or traditional form of." },
+        "why_unmapped": { "type": "string", "minLength": 1, "description": "Why a character that was considered has no entry." }
+      }
+    },
+    "componentsFile": {
+      "type": "object",
+      "required": ["schema_version", "groups"],
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": { "const": "wen-atlas-components-v1" },
+        "groups": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["component", "aliases", "scope", "note", "members"],
+            "additionalProperties": false,
+            "properties": {
+              "component": { "type": "string", "minLength": 1 },
+              "aliases": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+              "scope": { "type": "string", "minLength": 1 },
+              "note": { "type": "string", "minLength": 1 },
+              "members": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/componentMember" } }
+            }
+          }
+        }
       }
     },
     "senseToDynamicFile": {
@@ -566,6 +614,7 @@
     { "$ref": "#/$defs/intraEdgeFile" },
     { "$ref": "#/$defs/interEdgeFile" },
     { "$ref": "#/$defs/senseToDynamicFile" },
+    { "$ref": "#/$defs/componentsFile" },
     { "$ref": "#/$defs/compoundsFile" },
     { "$ref": "#/$defs/dynamicRelationsFile" },
     { "$ref": "#/$defs/dynamicsCatalogFile" },

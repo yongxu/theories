@@ -2,6 +2,7 @@
 """Focused stdlib unittest suite for wen/atlas/ tooling, schema gates, and renderer."""
 from __future__ import annotations
 
+import argparse
 import json
 from argparse import Namespace
 from pathlib import Path
@@ -240,7 +241,8 @@ class AtlasRepoTest(unittest.TestCase):
         html1 = atlas_tool.render_html_explorer(res)
         html2 = atlas_tool.render_html_explorer(res)
         self.assertEqual(html1, html2)
-        for name, rendered in (("coverage_report.md", cov1), ("atlas_explorer.html", html1)):
+        comp1 = atlas_tool.render_components(res)
+        for name, rendered in (("coverage_report.md", cov1), ("atlas_explorer.html", html1), ("components.md", comp1)):
             self.assertTrue((ATLAS_ROOT / "views" / name).read_text(encoding="utf-8") == rendered,
                             msg=f"stale {name}, run atlas_tool.py render")
 
@@ -360,7 +362,94 @@ class AtlasRepoTest(unittest.TestCase):
         self.assertIn("D-CORE-001", proc2.stdout)
 
 
+    def test_component_index_and_reverse_lookup(self) -> None:
+        res = atlas_tool.validate_atlas(ATLAS_ROOT, FORMAL_DAO)
+        self.assertTrue(res["ok"], msg=res["errors"])
+
+        def ask(**kw: str) -> dict:
+            base = dict.fromkeys(("char", "pinyin", "era", "stratum", "dynamic", "module", "component", "rest", "anchor"))
+            return atlas_tool.query_atlas(res, argparse.Namespace(**{**base, "hazards": False, **kw}))
+
+        rows = {r["char"]: r for r in ask(component="走之")["components"]}
+        self.assertEqual(len(rows), 260)
+        self.assertEqual(rows["迭"]["rest"], "失")
+        # Every character of this group that has a glyph entry is reachable, and a variant finds its main form.
+        self.assertEqual(rows["達"]["mappings"], rows["达"]["mappings"])
+        self.assertIn("Dao.Core.Kernel.Unfolding.Reach", rows["達"]["mappings"][0]["lean_anchors"])
+        self.assertFalse(rows["逼"]["in_atlas"])
+        self.assertEqual({r["char"] for r in ask(rest="失")["components"]}, {"迭"})
+
+        found = ask(anchor="Unfolding.Reach")["anchor"]
+        self.assertEqual({m["sense_id"] for m in found["mappings"]}, {"达@dá@H4", "通@tōng@H1#1"})
+        found = ask(anchor="notMuReachIffNuAvoid")["anchor"]
+        self.assertEqual([(e["from"][0], e["to"][0]) for e in found["inter_edges"]], [("达", "避")])
+        # A warning that merely names a declaration is kept apart from a correspondence.
+        closed = ask(anchor="Observation.Closed")["anchor"]
+        self.assertIn("相@xiàng@H2", {m["sense_id"] for m in closed["named_in_notes"]})
+        self.assertNotIn("相@xiàng@H2", {m["sense_id"] for m in closed["mappings"]})
+
+
 class AtlasValidationGatesTest(unittest.TestCase):
+    def test_exact_anchor_gates(self) -> None:
+        for where in ("sense_to_dynamic", "inter_glyph"):
+            for anchors, message in (
+                (["Dao.Core.Mini.step"], None),
+                (["Dao.Core.Mini.noSuchName"], "Lean anchor not found"),
+                (["Dao.Core.Mini.hiddenHelper"], "private/local"),
+                (["Dao.Core.Mini.step", "Dao.Core.Mini.step"], "duplicate entries"),
+                ([], "non-empty list"),
+            ):
+                with self.subTest(where=where, anchors=anchors), tempfile.TemporaryDirectory() as td:
+                    atlas, formal = _make_mini_fixture(Path(td))
+                    path = atlas / "edges" / f"{where}.json"
+                    obj = json.loads(path.read_text(encoding="utf-8"))
+                    if where == "sense_to_dynamic":
+                        entry = obj["mappings"][0]
+                    else:
+                        entry = {"from": "分@fēn@H1", "to": "分@fèn@H1", "type": "dual_of", "note": "x"}
+                        obj["edges"].append(entry)
+                    entry["lean_anchors"] = anchors
+                    _write_json(path, obj)
+                    errors = atlas_tool.validate_atlas(atlas, formal)["errors"]
+                    if message is None:
+                        self.assertEqual(errors, [])
+                    else:
+                        self.assertTrue(any(message in e for e in errors), errors)
+
+    def test_exact_anchor_must_come_from_the_dynamics_own_modules(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            atlas, formal = _make_mini_fixture(Path(td))
+            (formal / "Core" / "Other.lean").write_text(
+                "namespace Dao.Core.Other\ntheorem elsewhere : True := trivial\nend Dao.Core.Other\n", encoding="utf-8")
+            path = atlas / "edges" / "sense_to_dynamic.json"
+            obj = json.loads(path.read_text(encoding="utf-8"))
+            obj["mappings"][0]["lean_anchors"] = ["Dao.Core.Other.elsewhere"]
+            _write_json(path, obj)
+            errors = atlas_tool.validate_atlas(atlas, formal)["errors"]
+            self.assertTrue(any("not found in the modules of D-CORE-001" in e for e in errors), errors)
+
+    def test_component_gates(self) -> None:
+        good = {"char": "切", "rest": "七"}
+        for members, message in (
+            ([good, {"char": "分", "rest": "八"}], None),
+            ([good, good], "listed twice"),
+            ([{"char": "切", "rest": ""}], "non-empty 'rest'"),
+            ([{**good, "same_as": "初"}], "must name another member"),
+            ([{**good, "same_as": "分"}, {"char": "分", "rest": "八", "same_as": "切"}], "not itself a variant"),
+            ([{"char": "分", "rest": "八", "why_unmapped": "x"}], "does not apply"),
+        ):
+            with self.subTest(message=message), tempfile.TemporaryDirectory() as td:
+                atlas, formal = _make_mini_fixture(Path(td))
+                _write_json(atlas / "components.json", {
+                    "schema_version": "wen-atlas-components-v1",
+                    "groups": [{"component": "刀", "aliases": ["刂"], "scope": "x", "note": "x", "members": members}],
+                })
+                errors = atlas_tool.validate_atlas(atlas, formal)["errors"]
+                if message is None:
+                    self.assertEqual(errors, [])
+                else:
+                    self.assertTrue(any(message in e for e in errors), errors)
+
     def test_parser_reads_declarations_inside_mutual_blocks(self) -> None:
         public, private = atlas_tool.parse_lean_declarations(
             "namespace A\n"

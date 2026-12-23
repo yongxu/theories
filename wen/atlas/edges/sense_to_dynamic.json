@@ -5435,7 +5435,10 @@
       "sense_id": "迁@qiān@H4",
       "dynamic_id": "D-CORE-004",
       "fit": "partial_facet",
-      "note": "阶段迁移直接对应串行算子流安全迁态。"
+      "note": "阶段迁移直接对应串行算子流安全迁态。",
+      "lean_anchors": [
+        "Dao.Core.Communication.SerialStream.migratePreservesSafetyAndNoSilentDischarge"
+      ]
     },
     {
       "sense_id": "迁@qiān@H4",
@@ -5489,7 +5492,11 @@
       "sense_id": "连@lián@H4",
       "dynamic_id": "D-CORE-069",
       "fit": "exact_primitive",
-      "note": "同步乘积进程与串行联结上的使能/迹分解及投影精确性。"
+      "note": "同步乘积进程与串行联结上的使能/迹分解及投影精确性。",
+      "lean_anchors": [
+        "Dao.Core.Kernel.Unfolding.traceProductIff",
+        "Dao.Core.Kernel.Unfolding.projectionExactIff"
+      ]
     },
     {
       "sense_id": "迟@chí@H4",
@@ -5507,13 +5514,19 @@
       "sense_id": "迹@jì@H4",
       "dynamic_id": "D-CORE-001",
       "fit": "exact_primitive",
-      "note": "对应执行迹 `Dao.Core.Kernel.Unfolding.Trace`。"
+      "note": "对应执行迹 `Dao.Core.Kernel.Unfolding.Trace`。",
+      "lean_anchors": [
+        "Dao.Core.Kernel.Unfolding.Trace"
+      ]
     },
     {
       "sense_id": "迹@jì@H4",
       "dynamic_id": "D-CORE-016",
       "fit": "exact_primitive",
-      "note": "对应有限前缀观测日志 `FiniteLog.PrefixSplit`。"
+      "note": "对应有限前缀观测日志 `FiniteLog.PrefixSplit`。",
+      "lean_anchors": [
+        "Dao.Core.Kernel.FiniteLog.PrefixSplit"
+      ]
     },
     {
       "sense_id": "退@tuì@H4",
@@ -5531,7 +5544,10 @@
       "sense_id": "透@tòu@H4",
       "dynamic_id": "D-CORE-064",
       "fit": "exact_primitive",
-      "note": "直接对应 `airgapCutPreservesExternalPassthrough` 外透切面保留正当外部透传。"
+      "note": "直接对应 `airgapCutPreservesExternalPassthrough` 外透切面保留正当外部透传。",
+      "lean_anchors": [
+        "Dao.Core.Kernel.Observation.airgapCutPreservesExternalPassthrough"
+      ]
     },
     {
       "sense_id": "透@tòu@H4",
@@ -5579,7 +5595,10 @@
       "sense_id": "逸@yì@H1",
       "dynamic_id": "D-CORE-030",
       "fit": "partial_facet",
-      "note": "有界存储下无法永续存续必致逃逸。"
+      "note": "有界存储下无法永续存续必致逃逸。",
+      "lean_anchors": [
+        "Dao.Core.Dissipation.StorageEscape.boundedStorageEscape"
+      ]
     },
     {
       "sense_id": "逸@yì@H4",
@@ -6528,6 +6547,294 @@
       "dynamic_id": "D-ALN-056",
       "fit": "partial_facet",
       "note": "轮从而合，无常主。"
+    },
+    {
+      "sense_id": "达@dá@H4",
+      "dynamic_id": "D-CORE-001",
+      "fit": "exact_primitive",
+      "note": "定义相同：存在一串动作，从此处走到彼处。只管这个方向，不管回得来。",
+      "lean_anchors": [
+        "Dao.Core.Kernel.Unfolding.Reach"
+      ]
+    },
+    {
+      "sense_id": "避@bì@H1#1",
+      "dynamic_id": "D-CORE-089",
+      "fit": "partial_facet",
+      "note": "走不到，当且仅当每一步之后都还没碰到。定理只对一个固定的动作说。",
+      "lean_anchors": [
+        "Dao.Core.Number.ModalFixpoint.notMuReachIffNuAvoid"
+      ]
+    },
+    {
+      "sense_id": "避@bì@H1#2",
+      "dynamic_id": "D-ALN-051",
+      "fit": "partial_facet",
+      "note": "一直有某个动作、某个结果能留在底线之内。「某个结果」要靠运气配合，不是稳躲得开。",
+      "lean_anchors": [
+        "Dao.Alignment.Theory.CompatCore.Avoidable"
+      ]
+    },
+    {
+      "sense_id": "迭@dié@H4",
+      "dynamic_id": "D-CORE-035",
+      "fit": "partial_facet",
+      "note": "把同一个自映射施行 n 次。轮流换人做的「更迭」不在内。",
+      "lean_anchors": [
+        "Dao.Core.Dissipation.QuasiMetric.iterMap"
+      ]
+    },
+    {
+      "sense_id": "迷@mí@H1",
+      "dynamic_id": "D-CORE-061",
+      "fit": "partial_facet",
+      "note": "两处读数相同，要紧处却不同。这是我们取的读法：定理讲的是分不清，不讲心里困惑。",
+      "lean_anchors": [
+        "Dao.Core.Kernel.Observation.FiberSplit"
+      ]
+    },
+    {
+      "sense_id": "遗@yí@H1",
+      "dynamic_id": "D-CORE-039",
+      "fit": "partial_facet",
+      "note": "两样并成一样之后，没有还原的办法。只是没带上、别处还留着的，不在内。",
+      "lean_anchors": [
+        "Dao.Core.Structure.GroupFactorization.nonInjectiveNoLeftInverse"
+      ]
+    },
+    {
+      "sense_id": "逃@táo@H1",
+      "dynamic_id": "D-CORE-092",
+      "fit": "partial_facet",
+      "note": "定义写的是反面：没有一步从里面走到外面。逃就是它不成立。",
+      "lean_anchors": [
+        "Dao.Core.Structure.OpenCarrierDynamics.NoEscape"
+      ]
+    },
+    {
+      "sense_id": "运@yùn@H4",
+      "dynamic_id": "D-CORE-075",
+      "fit": "partial_facet",
+      "note": "按给定的步数逐步执行，步数用完还没停就没有结果。",
+      "lean_anchors": [
+        "Dao.Core.Structure.CoveringAndGluing.StepMachine.runFuel"
+      ]
+    },
+    {
+      "sense_id": "遍@biàn@H1",
+      "dynamic_id": "D-CORE-032",
+      "fit": "partial_facet",
+      "note": "若每件事都一再有人做，则任意晚处总有一轮把它们全做到。前提里还要求历史无尽、状态可比。",
+      "lean_anchors": [
+        "Dao.Core.Structure.GoingOn.Doing.lateRound"
+      ]
+    },
+    {
+      "sense_id": "追@zhuī@H4",
+      "dynamic_id": "D-ANAL-017",
+      "fit": "partial_facet",
+      "note": "追得上，当且仅当所给信号的权重累加到无穷。只证了两方互相影响、权重固定的模型。",
+      "lean_anchors": [
+        "Dao.Analysis.Dynamics.FeedbackWeight.tracksIff"
+      ]
+    },
+    {
+      "sense_id": "逐@zhú@H4",
+      "dynamic_id": "D-CORE-070",
+      "fit": "partial_facet",
+      "note": "每一步都对得上，当且仅当整段路都对得上。",
+      "lean_anchors": [
+        "Dao.Core.Kernel.Unfolding.localExactIffTraceExact"
+      ]
+    },
+    {
+      "sense_id": "选@xuǎn@H1",
+      "dynamic_id": "D-CORE-041",
+      "fit": "partial_facet",
+      "note": "一个动作，对读数相同的每一处都行得通。看不见的分别，选的时候用不上。",
+      "lean_anchors": [
+        "Dao.Core.Kernel.OneOperator.chooseOp"
+      ]
+    },
+    {
+      "sense_id": "遇@yù@H1",
+      "dynamic_id": "D-CORE-091",
+      "fit": "partial_facet",
+      "note": "两个因素各在某一次里遇见过，合起来的那一对就查得到，不必亲自遇过。前提是两个因素分开记。",
+      "lean_anchors": [
+        "Dao.Core.Structure.GaugeAndCompositionalAtlas.axisEncountersCoverProduct"
+      ]
+    },
+    {
+      "sense_id": "速@sù@H4",
+      "dynamic_id": "D-CORE-023",
+      "fit": "partial_facet",
+      "note": "走捷径更省，当且仅当核对一次的代价小于一路省下的总和。",
+      "lean_anchors": [
+        "Dao.Core.Communication.TwoSpeedCompression.twoSpeedBeatsPureSlowIff"
+      ]
+    },
+    {
+      "sense_id": "过@guò@H1#1",
+      "dynamic_id": "D-CORE-001",
+      "fit": "partial_facet",
+      "note": "一段路可以在中途任一处切成前后两段，那一处就是经过的地方。",
+      "lean_anchors": [
+        "Dao.Core.Kernel.Unfolding.traceSplit"
+      ]
+    },
+    {
+      "sense_id": "过@guò@H1#2",
+      "dynamic_id": "D-ANAL-003",
+      "fit": "partial_facet",
+      "note": "步子大过限度，每一步都越过目标，而且越离越远，迟早出任何一个圈。只对二次目标证了。",
+      "lean_anchors": [
+        "Dao.Analysis.Dynamics.DescentAndInvariance.overshootNormBallEscape"
+      ]
+    },
+    {
+      "sense_id": "边@biān@H4",
+      "dynamic_id": "D-CORE-015",
+      "fit": "partial_facet",
+      "note": "图由边给定：甲能不能直接写到乙。边境的边不在内。",
+      "lean_anchors": [
+        "Dao.Core.Kernel.Observation.WriteGraph"
+      ]
+    },
+    {
+      "sense_id": "造@zào@H1",
+      "dynamic_id": "D-CORE-032",
+      "fit": "partial_facet",
+      "note": "算上取用之后仍有净增，或做出能留到下一轮的部件，才算造。自己取了又还的不算。",
+      "lean_anchors": [
+        "Dao.Core.Structure.MutualMaking.Makes"
+      ]
+    },
+    {
+      "sense_id": "逝@shì@H1",
+      "dynamic_id": "D-CORE-054",
+      "fit": "partial_facet",
+      "note": "后面的阶段说得出的，不会全都回到前面阶段说得出的范围。讲的是说得出多少，不是时间本身。",
+      "lean_anchors": [
+        "Dao.Core.Kernel.Openness.Unfolds.neverReturns"
+      ]
+    },
+    {
+      "sense_id": "巡@xún@H1",
+      "dynamic_id": "D-CORE-023",
+      "fit": "partial_facet",
+      "note": "既来得及又比步步细查省的巡查间隔存在，当且仅当核对代价小于期限内能省下的总和。",
+      "lean_anchors": [
+        "Dao.Core.Communication.TwoSpeedCompression.auditWindowExistsIff"
+      ]
+    },
+    {
+      "sense_id": "遏@è@H1",
+      "dynamic_id": "D-CORE-032",
+      "fit": "partial_facet",
+      "note": "一类事若靠自己这一边续不下去，另一边又不再供给，它就不会一直做下去。",
+      "lean_anchors": [
+        "Dao.Core.Structure.MutualMaking.cutOffStops"
+      ]
+    },
+    {
+      "sense_id": "逮@dài@H1",
+      "dynamic_id": "D-CORE-026",
+      "fit": "partial_facet",
+      "note": "来得及，当且仅当现在还早于不可挽回的那一刻。前提是确有这样一刻。",
+      "lean_anchors": [
+        "Dao.Core.Dissipation.Deadlines.NoReturnAt.recoverableIff"
+      ]
+    },
+    {
+      "sense_id": "迄@qì@H1",
+      "dynamic_id": "D-CORE-016",
+      "fit": "partial_facet",
+      "note": "到此刻为止记录相同，往后却一安一危：只凭迄今的记录就分不出来。",
+      "lean_anchors": [
+        "Dao.Core.Kernel.FiniteLog.PrefixSplit"
+      ]
+    },
+    {
+      "sense_id": "通@tōng@H1#1",
+      "dynamic_id": "D-CORE-001",
+      "fit": "partial_facet",
+      "note": "走得过去这一半。汉语说「通」常兼指来去都行，回来的一半要另证。",
+      "lean_anchors": [
+        "Dao.Core.Kernel.Unfolding.Reach"
+      ]
+    },
+    {
+      "sense_id": "连@lián@H1",
+      "dynamic_id": "D-CORE-001",
+      "fit": "partial_facet",
+      "note": "甲到乙、乙到丙，接起来就是甲到丙。",
+      "lean_anchors": [
+        "Dao.Core.Kernel.Unfolding.Reach.trans"
+      ]
+    },
+    {
+      "sense_id": "逾@yú@H1",
+      "dynamic_id": "D-CORE-026",
+      "fit": "partial_facet",
+      "note": "尺度自带的「不逾」是原始关系。两量未必可比，所以「逾」不总等于「不是不逾」。",
+      "lean_anchors": [
+        "Dao.Core.Dissipation.OrderedScale.OrderedScale"
+      ]
+    },
+    {
+      "sense_id": "迟@chí@H1",
+      "dynamic_id": "D-CORE-026",
+      "fit": "partial_facet",
+      "note": "到了不可挽回的那一刻才动手，就来不及了，与「逮」是同一条定理的两面。",
+      "lean_anchors": [
+        "Dao.Core.Dissipation.Deadlines.NoReturnAt.recoverableIff"
+      ]
+    },
+    {
+      "sense_id": "退@tuì@H4",
+      "dynamic_id": "D-CORE-004",
+      "fit": "partial_facet",
+      "note": "先存一份再往里走，不论走了多少步，退出来恰是原样。退的是记录，不是外面的世界。",
+      "lean_anchors": [
+        "Dao.Core.Communication.SerialStream.pushPopRollbackExact"
+      ]
+    },
+    {
+      "sense_id": "返@fǎn@H1",
+      "dynamic_id": "D-CORE-004",
+      "fit": "counter_regime",
+      "note": "进了只进不出的状态，就没有路返回。",
+      "lean_anchors": [
+        "Dao.Core.Communication.SerialStream.absorbingCutBlocksReturn"
+      ]
+    },
+    {
+      "sense_id": "还@huán@H1",
+      "dynamic_id": "D-CORE-032",
+      "fit": "partial_facet",
+      "note": "拿走的部件，剩下的又做不出它，后来却还了回来：要么途中有外来的东西补进，要么它回来的那一刻另有部件不在。",
+      "lean_anchors": [
+        "Dao.Core.Structure.SelfKeeping.lateReturn"
+      ]
+    },
+    {
+      "sense_id": "遮@zhē@H1",
+      "dynamic_id": "D-CORE-085",
+      "fit": "partial_facet",
+      "note": "只看首尾和净变化，中途跌破底线就被遮住了。",
+      "lean_anchors": [
+        "Dao.Core.Number.ScaleObstructions.netBalanceHidesIntermediateFloorBreach"
+      ]
+    },
+    {
+      "sense_id": "逆@nì@H4",
+      "dynamic_id": "D-CORE-039",
+      "fit": "partial_facet",
+      "note": "并掉了分别的映射没有逆。",
+      "lean_anchors": [
+        "Dao.Core.Structure.GroupFactorization.nonInjectiveNoLeftInverse"
+      ]
     }
   ]
 }
