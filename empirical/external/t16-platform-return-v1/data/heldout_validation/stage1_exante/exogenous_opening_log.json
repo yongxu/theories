@@ -3,24 +3,109 @@
     {
       "commit_date": "2019-10-11",
       "repo": "meta/proxygen",
-      "summary": "Relicense from BSD+PATENTS to straight BSD"
+      "summary": "Relicense from BSD+PATENTS to straight BSD (Part 1)"
     },
     {
       "commit_date": "2018-09-28",
       "repo": "draios/sysdig",
-      "summary": "Change license to Apache-2.0"
+      "summary": "Change license to Apache-2.0 (Part 1)"
     },
     {
       "commit_date": "2022-03-07",
       "repo": "HangfireIO/Hangfire",
-      "summary": "Change license to BSD Zero Clause"
+      "summary": "Change license to BSD Zero Clause (Part 1)"
     },
     {
       "commit_date": "2019-06-14",
       "repo": "NVIDIA/pix2pixHD",
-      "summary": "Change license to BSD"
+      "summary": "Change license to BSD (Part 1)"
+    },
+    {
+      "commit_date": "2018-05-22",
+      "repo": "pulumi/pulumi",
+      "summary": "Relicense under Apache 2.0 (Part 2)"
+    },
+    {
+      "commit_date": "2018-05-31",
+      "repo": "meta/infer",
+      "summary": "Change license from BSD+PATENTS to MIT (Part 2)"
+    },
+    {
+      "commit_date": "2018-06-25",
+      "repo": "meta/redex",
+      "summary": "Switch license to MIT (Part 2)"
+    },
+    {
+      "commit_date": "2018-07-30",
+      "repo": "aws/aws-cdk",
+      "summary": "Change license to Apache-2.0 (Part 2)"
+    },
+    {
+      "commit_date": "2018-10-07",
+      "repo": "GoogleChrome/workbox",
+      "summary": "Change license to MIT (Part 2)"
+    },
+    {
+      "commit_date": "2019-01-04",
+      "repo": "facebookarchive/draft-js",
+      "summary": "Relicense under MIT and remove patents grant (Part 2)"
+    },
+    {
+      "commit_date": "2019-01-16",
+      "repo": "facebookresearch/ParlAI",
+      "summary": "Relicense ParlAI from BSD+Patents to MIT (Part 2)"
+    },
+    {
+      "commit_date": "2019-05-17",
+      "repo": "meta/PathPicker",
+      "summary": "Change license to MIT (Part 2)"
+    },
+    {
+      "commit_date": "2019-05-28",
+      "repo": "facebookresearch/faiss",
+      "summary": "Relicense from BSD+Patents to MIT (Part 2)"
+    },
+    {
+      "commit_date": "2019-07-30",
+      "repo": "facebookresearch/fairseq",
+      "summary": "Relicense fairseq under MIT license (Part 2)"
+    },
+    {
+      "commit_date": "2019-08-14",
+      "repo": "NVIDIA/nvidia-docker",
+      "summary": "Relicense to Apache-2.0 (Part 2)"
+    },
+    {
+      "commit_date": "2019-11-17",
+      "repo": "PHPOffice/PhpSpreadsheet",
+      "summary": "Change license from LGPL-2.1 to MIT (Part 2)"
+    },
+    {
+      "commit_date": "2020-01-17",
+      "repo": "scala/scala3",
+      "summary": "Relicense under Apache-2.0 (Part 2)"
+    },
+    {
+      "commit_date": "2020-08-05",
+      "repo": "ocrmypdf/OCRmyPDF",
+      "summary": "Change license of all GPLv3 files to MPL-2.0 (Part 2)"
+    },
+    {
+      "commit_date": "2021-08-31",
+      "repo": "meta/watchman",
+      "summary": "Relicense as MIT (Part 2)"
+    },
+    {
+      "commit_date": "2022-10-20",
+      "repo": "BetterDiscord/BetterDiscord",
+      "summary": "Relicense from All-Rights-Reserved proprietary to Apache-2.0 (Part 2)"
+    },
+    {
+      "commit_date": "2023-06-05",
+      "repo": "zeromq/libzmq",
+      "summary": "Relicense from LGPL-3+exceptions to MPL-2.0 (Part 2)"
     }
   ],
-  "note": "Spontaneous license-opening commits observed during S2 mechanical scan; logged outside tightening-shock primary cohort per PROTOCOL.md Section 1.3.",
+  "note": "Spontaneous license-opening commits observed during S2 mechanical scan (Part 1 non-OSI/AGPL subset + Part 2 OSI complement); logged outside tightening-shock primary cohort per PROTOCOL.md Section 1.3.",
   "schema": "t16-exogenous-opening-log/v1"
 }

@@ -1,0 +1,75 @@
+{
+  "audit_rule": "Symmetric check of ONLY the 6 previously Wayback-503 excluded public-SEC candidates in s1_s3_deterministic_roster.json using strictly <= t0 verbatim primary sources (SEC EDGAR 8-K/6-K/10-K/20-F/40-F, official vendor GitHub repos, or polite Wayback retry).",
+  "candidates_admitted": 0,
+  "candidates_audited": 6,
+  "candidates_remaining_excluded": 6,
+  "records": [
+    {
+      "candidate": "VMware 2023-12-11 (Broadcom perpetual-to-subscription)",
+      "disposition": "excluded_unverifiable_source",
+      "parent_cik": "0001730168 / 0001124610",
+      "sec_checked": [
+        "Broadcom 8-K 2023-12-07 Ex 99.1 (0001730168-23-000093/avgo-10292023x8kxex99.htm): FY23 Q4 earnings guidance only; zero mention of perpetual license end-of-availability or VCF subscription transition (announced 2023-12-11).",
+        "VMware latest 8-K 2023-11-22 (0001193125-23-282097): acquisition closing only."
+      ],
+      "stratum": "S1",
+      "wayback_checked": "blogs.vmware.com/cloud-foundation/2023/12/11/... CDX & Availability API returned read timeout / HTTP 503."
+    },
+    {
+      "candidate": "SAP 2018-04-10 (Indirect / Digital Access ERP pricing)",
+      "disposition": "excluded_unverifiable_source",
+      "parent_cik": "0001000184",
+      "sec_checked": [
+        "SAP 6-K 2018-04-12 Ex 99.1 (0001104659-18-023563/a18-9872_1ex99d1.htm): AGM notice only.",
+        "SAP 6-K 2018-04-25 Ex 99.1 (0001104659-18-026372/a18-11080_1ex99d1.htm): Q1 2018 earnings release only; zero mention of Indirect Access / Digital Access document-based pricing."
+      ],
+      "stratum": "S1",
+      "wayback_checked": "news.sap.com/2018/04/... CDX returned 0 exact hits / HTTP 503 on prefix & Availability API."
+    },
+    {
+      "candidate": "Microsoft Bing Search API 2023-02 (distinct interface_cluster bing-search-api vs dotnet-sdk-hotreload)",
+      "disposition": "excluded_unverifiable_source",
+      "github_checked": "MicrosoftDocs/bing-docs commits 2023-01-15..2023-05-05 (9 commits): routine link/grammar/locale edits only; no pricing increase notice.",
+      "parent_cik": "0000789019",
+      "stratum": "S1",
+      "wayback_checked": [
+        "blogs.bing.com/search-quality-insights/february-2023/ (ts=20230311125055): 'Building the New Bing' only, no API price hike.",
+        "www.microsoft.com/en-us/bing/apis/pricing (ts=20230410165516): 1,020-byte automated-agent block interstitial.",
+        "azure.microsoft.com/en-us/updates/ prefix CDX: read timeout."
+      ]
+    },
+    {
+      "candidate": "Shopify 2023 (Subscription plan price hike / checkout.liquid deprecation)",
+      "disposition": "excluded_unverifiable_source",
+      "parent_cik": "0001594805",
+      "sec_checked": [
+        "Shopify 6-K 2023-02-15 Ex 99.1 (0001594805-23-000008/exhibit991pressreleaseq420.htm): dated 22 days after 2023-01-24 pricing blog (> t0) and contains only one generic outlook phrase ('includes the pricing changes to our subscription plans') without verbatim bps/dollar rates or checkout.liquid deprecation terms.",
+        "Shopify 40-F 2023-02-16 MD&A (0001594805-23-000011/exhibit13mda2022.htm): zero matches for plan price hike percentages or checkout.liquid deprecation."
+      ],
+      "stratum": "S3",
+      "wayback_checked": [
+        "shopify.dev/docs/api/checkout-ui-extensions (ts=20230210023254): states Plus-only availability with 0 matches for checkout.liquid or deprecation.",
+        "www.shopify.com/blog/shopify-pricing* & shopify.dev/changelog/ CDX & Availability API: timeout / HTTP 503."
+      ]
+    },
+    {
+      "candidate": "Zillow Bridge API 2021 (ZWSID/Zestimate API deprecation)",
+      "disposition": "excluded_unverifiable_source",
+      "parent_cik": "0001617640",
+      "stratum": "S3",
+      "wayback_checked": [
+        "www.zillow.com/howto/api/APIOverview.htm (ts=20210803013557, 243,554 bytes): verbatim pre-deprecation overview ('The Zillow API Network is a free service') with no retirement notice.",
+        "2021-08-04..2021-10-15 CDX on APIOverview.htm & GetSearchResults.htm: 0 hits; zillowgroup.com/developers/ connection reset."
+      ]
+    },
+    {
+      "candidate": "Yelp Fusion API 2023 (free tier removal / paid plans)",
+      "disposition": "excluded_unverifiable_source",
+      "github_checked": "Yelp/yelp-fusion commits 2022-01..2024-06: issue template and documentation URL fixes only; no pricing/free-tier removal notice.",
+      "parent_cik": "0001345016",
+      "stratum": "S3",
+      "wayback_checked": "docs.developer.yelp.com returned HTTP 403 Forbidden; yelp.com/developers/ CDX returned 0 hits; fusion.yelp.com Availability API HTTP 503."
+    }
+  ],
+  "schema": "t16-s1-s3-option-a-audit/v1"
+}
