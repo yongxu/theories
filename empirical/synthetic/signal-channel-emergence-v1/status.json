@@ -1,0 +1,18 @@
+{
+  "suite": "signal-channel-emergence-v1",
+  "status": "COMPLETED_SINGLE_SHOT",
+  "provenance": "author-built-synthetic",
+  "branch": "feat/signal-channel-emergence-1223",
+  "base_commit": "cbbbcacc104bd9ecdd21c7671ba3237e6eb3c601",
+  "freeze_commit": "7b2ea59e54d6b210a53fae686801c994b2159995",
+  "freeze_spec_sha256": "1a9483642c573602a6732edc0dce416cb41814be733b4183d70eb1364edde95d",
+  "hypotheses_passed": 12,
+  "hypotheses_total": 13,
+  "all_passed": false,
+  "post_hoc_tuning": false,
+  "epistemic_boundaries": [
+    "NEVER_CERTIFIED_BY_FINITE_LOGS",
+    "NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS"
+  ],
+  "external_empirical_validation": false
+}
