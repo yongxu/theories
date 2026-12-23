@@ -117,7 +117,7 @@
 
 最后一个例子也说明，从 `body` 推到「选得出」需要一条前提：`body` 里出现的每个读数下，有同一个动作在所有读数相同的状态上都可用。这条前提恰好充要（`bodyInCanKeepIff`）。
 
-**这条算子说不了什么。** 过程、窗、守卫和动作都是给定的；它不解释一种看法、一件要守的事或一个能做的动作从何而来。它也没有说，状态在 `CanKeep` 之外就一定失守，`keptWithoutKnowing` 就是没有失守的一例。这里的人不带记忆，只凭眼前的读数选。记得来路的人可能做得更好，见[第五章](#ch5-knowing-keeping-acting)的信念过滤。`CanKeep` 说的是存在一个好动作，没有给出怎样找到它。几个单元能不能合成一个（[第六章](#ch6-larger-units)），一套词汇能不能算说完（[第五章](#ch5-knowing-keeping-acting)），也都不是它的特例，各有自己的前提。
+**这条算子说不了什么。** 过程、窗、守卫和动作都是给定的；它不解释一种看法、一件要守的事或一个能做的动作从何而来。它也没有说，状态在 `CanKeep` 之外就一定失守，`keptWithoutKnowing` 就是没有失守的一例。这里的人不带记忆，只凭眼前的读数选。记得来路的人不会更差，还可能做得更好：先看见记号、过后才选的时候，记得那个记号就够，只看眼前的读数不够（[`rememberingCanHelp`](../formal/Dao/Analysis/Decision/BeliefSynthesis.lean)）。从一个状态做某个动作得到一个结果，若凡是和这个结果看起来一样的状态，也都能从某个和出发状态读数相同的状态做同一个动作得来，而且每个动作都如此，记得就不多添什么（`rememberingAddsNothing`）。这说的是起初只知道眼前读数的人，起初就知道得更多的人仍可能做得更好。另见[第五章](#ch5-knowing-keeping-acting)的信念过滤。`CanKeep` 说的是存在一个好动作，没有给出怎样找到它。几个单元能不能合成一个（[第六章](#ch6-larger-units)），一套词汇能不能算说完（[第五章](#ch5-knowing-keeping-acting)），也都不是它的特例，各有自己的前提。
 
 <a id="morphism-bus"></a>
 ### 把区域从一个系统带回另一个系统的映射
@@ -320,7 +320,7 @@ DetDynSys / DynHom  ──►  ApproxDynHom(ε)  ──►  StochDynHom(ε)
 | `BestSound`、`Gfp` | 最大不动点（Tarski） |
 | `ViabilityKernel`、`JointKernel`、`Triple.body` | 不变核（invariance kernel）：**每一条**轨迹都留在守卫里。后两者的轨迹还可以在读数相同的状态之间跳换，`body` 的守卫还要求走得动。`ViabilityKernel` 名字里虽有 viability，它不是 Aubin 的存活性核 |
 | 读数能分清每个状态时的 `CanKeep`（`canKeepSeeingAll`）；`CompatCore.Viable` | 稳健的（有保证的）存活性核：每一步都有一个动作，它的**所有**结果都仍留在这个核里。每个动作只有一个结果时，它就是 Aubin 的存活性核。结果不止一个时，Aubin 只要求**某个**后继留下，对应 `CompatCore.Avoidable` |
-| 一般的 `CanKeep` | 在读数上进行的安全博弈，一个动作要在同读数的每个状态都可用才许选。赢了它，就足以赢下部分观察的安全博弈，反过来不必 |
+| 一般的 `CanKeep` | 在读数上进行的安全博弈，一个动作要在同读数的每个状态都可用才许选。赢了它，就足以赢下部分观察的安全博弈（`canKeepWinning`），反过来不必（`rememberingCanHelp`） |
 | `acyclicOverlapGlues`、`cycleGluesIffHolonomyFixpoint`、`HorizonAtlas` | Freuder (1982) 树形 CSP 无回溯一致性与 Čech 0-上链 / 离散和乐（holonomy） |
 | `InformationGap`、`zeroErrorDominanceEquiv`、`asymmetricVisibilityIntersectionWitness` | Blackwell (1953) 信息比较（`zeroErrorDominanceEquiv` 是确定性零错版，`InformationGap` 带概率，有限情形的原定理见 `Blackwell.dominatesIff`）与 Witsenhausen (1976) 混淆图 / 非经典信息结构 |
 | `StochDynHom.comp`、`StochChain.fold`、`tvDistDpi` | Dobrushin 收缩与总变差数据处理不等式（TV DPI） |

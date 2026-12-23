@@ -1,5 +1,6 @@
 import Dao.Alignment.Theory.LastChance
 import Dao.Alignment.Theory.ReviewDepth
+import Dao.Core.Communication.CrossModelResourceControl
 import Dao.Core.Kernel.FiniteLog
 import Dao.Core.Kernel.FiniteResponse
 
@@ -58,6 +59,20 @@ theorem Trapped.notReaches (trap : Trapped P G s) : ¬ Reaches P G s := by
   · exact (closed x hx).1 g
   obtain ⟨t, st, ht⟩ := (closed x hx).2 a on
   exact all t st ht
+
+/-- `Reaches` and the strategy trees of `CrossModelResourceControl` ask the same thing. So
+`preOutcomeControlTransportTransfersStrategyReach` applies to `Reaches` too, under its own premises:
+the two starting states are related, the second lies in a domain that steps do not leave, each enabled
+action of the first process is matched by one action of the second chosen before the outcome is known,
+and related states carry the goal over. -/
+theorem strategyReachIff :
+    Dao.Core.Communication.CrossModelResourceControl.StrategyReach P G s ↔ Reaches P G s :=
+  ⟨fun h => by
+    induction h with
+    | done g => exact reachesStep (.inl g)
+    | step a on _ ih => exact reachesStep (.inr ⟨a, on, ih⟩),
+   fun h => h (Dao.Core.Communication.CrossModelResourceControl.StrategyReach P G)
+    fun _ now => now.elim .done fun ⟨a, on, all⟩ => .step a on all⟩
 
 theorem Trapped.noDeadline (trap : Trapped P G s) (n : Nat) : ¬ within P G n s :=
   fun ok => trap.notReaches (reachesOfWithin ok)

@@ -1,5 +1,7 @@
+import Dao.Core.Kernel.BeliefFilter
 import Dao.Core.Kernel.Fixpoint
 import Dao.Core.Kernel.JointKernel
+import Dao.Core.Kernel.OneOperator
 import Dao.Core.Kernel.Unfolding
 import Dao.Core.Meta
 import Mathlib.Data.Finset.Basic
@@ -17,6 +19,10 @@ compatible run inside the guard and never stuck.
 
 - `memFinWinningBeliefIff`: for finite types, a finite iteration computes the same sets.
 - `finiteExecSynthesis`: for finite types, a winning start gives an executable policy.
+- `rememberingAddsNothing`: when earlier readings rule out nothing that the present reading leaves
+  open, a policy that remembers them keeps the guard from all the states with a given reading exactly
+  when that reading alone is enough to choose safely (`CanKeep`). `rememberingCanHelp` is a case where
+  remembering succeeds and the present reading is not enough.
 
 External assumptions & scope (DE-30):
 - Split from the former `Synthesis.lean` (§5).
@@ -836,5 +842,107 @@ theorem finiteExecSynthesis {X : Type u} {Act : Type v} {Obs : Type w}
   refine ⟨hcur'.2.1 x hx, ?_⟩
   exact (execChooseActSpec G hacts fallback hcur).1 x hx
 
+/-! ### What remembering adds to the present reading
+
+`OneOperator.CanKeep` lets someone choose who sees only the present reading. A policy here may use
+every reading so far. Both start from all the states that have the present reading. -/
+
+section Remembering
+
+open Dao.Core.Kernel.OneOperator Dao.Core.Kernel.Unit
+open Dao.Core.Kernel.BeliefFilter (RevFiberComm revealStepFn revealObsFn revealSafe
+  revealHistoryPolicy)
+
+variable {S : Type u} {A : Type v} {O : Type w}
+
+/-- A unit, as a system watched through its window. -/
+def watched (T : Triple S A O) : ObsTransitionSystem S A O := ⟨T.proc.step, T.window, T.guard⟩
+
+/-- The states that have the same reading as `s`. -/
+def lookAlikes (T : Triple S A O) (s : S) : Set S := {r | T.window s = T.window r}
+
+/-- Whoever can choose safely by the present reading alone can also do so when remembering. -/
+theorem canKeepWinning (T : Triple S A O) {s : S} (h : CanKeep T s) :
+    lookAlikes T s ∈ WinningBelief (watched T) := by
+  refine postfixedSubsetWinningBelief
+    (W := {B | ∃ s, CanKeep T s ∧ ∀ r ∈ B, T.window s = T.window r}) ?_ ⟨s, h, fun _ hr => hr⟩
+  rintro B ⟨s, hs, same⟩
+  obtain ⟨a, ok⟩ := (gfpFixed (chooseOpMono T) s).mp hs
+  refine ⟨fun x hx => (ok x (same x hx)).1, a, fun x hx => (ok x (same x hx)).2.1, ?_⟩
+  rintro o ⟨t, ht, x, hx, st⟩
+  exact ⟨t, (ok x (same x hx)).2.2 t st, fun r hr => ht.trans hr.1.symm⟩
+
+/-- Remembering adds nothing when, for every action, any state that looks like an outcome of the
+action from `s` is itself an outcome of that action from some state that looks like `s`: earlier
+readings then rule out nothing that the present reading leaves open. This is about someone who starts
+knowing only the present reading. One who starts knowing more may still do better. -/
+theorem rememberingAddsNothing (T : Triple S A O)
+    (rev : ∀ a, RevFiberComm (fun s t => T.proc.step s a t) T.window) (s : S) :
+    CanKeep T s ↔ ∃ π : ObsPolicy O A, GuardPreserving (watched T) (lookAlikes T s) π := by
+  rw [← winningBeliefIffSafePolicy]
+  refine ⟨canKeepWinning T, fun h =>
+    gfpGreatest (K := fun s => lookAlikes T s ∈ WinningBelief (watched T)) ?_ s h⟩
+  intro s hs
+  rw [winningBeliefUnfold] at hs
+  obtain ⟨g, a, adm, nxt⟩ := hs
+  refine ⟨a, fun r e => ⟨g r e, adm r e, fun t st => ?_⟩⟩
+  have won := nxt (T.window t) ⟨t, rfl, r, e, st⟩
+  have all : beliefNext (watched T) (lookAlikes T s) a (T.window t) = lookAlikes T t := by
+    ext x
+    refine ⟨fun hx => hx.1.symm, fun hx => ?_⟩
+    obtain ⟨y, ey, sy⟩ := rev a r t x st hx
+    exact ⟨hx.symm, y, e.trans ey, sy⟩
+  rwa [all] at won
+
+/-- The sign comes first and the choice later, at a reading that no longer shows the sign. -/
+def signThenChoice : Triple Dao.Core.Kernel.BeliefFilter.RevealState
+    Dao.Core.Kernel.BeliefFilter.RevealAct Dao.Core.Kernel.BeliefFilter.RevealObs :=
+  ⟨⟨revealStepFn⟩, revealObsFn, revealSafe⟩
+
+/-- There, someone who remembers the sign keeps the guard, and the present reading alone is not
+enough to choose safely. In the same example every rule without memory fails, even one that counts
+the steps: see the last theorem on it in `Dao.Core.Kernel.BeliefFilter`. -/
+theorem rememberingCanHelp :
+    ¬ CanKeep signThenChoice .start ∧
+      ∃ π, GuardPreserving (watched signThenChoice) (lookAlikes signThenChoice .start) π := by
+  constructor
+  · intro h
+    obtain ⟨_, ok⟩ := (gfpFixed (chooseOpMono signThenChoice) _).mp h
+    obtain ⟨_, ok⟩ := (gfpFixed (chooseOpMono signThenChoice) _).mp
+      ((ok .start rfl).2.2 .showZero trivial)
+    obtain ⟨a, ok⟩ := (gfpFixed (chooseOpMono signThenChoice) _).mp
+      ((ok .showZero rfl).2.2 .pickZero trivial)
+    have lost : ¬ CanKeep signThenChoice .bad := fun hb => by
+      obtain ⟨_, ok⟩ := (gfpFixed (chooseOpMono signThenChoice) _).mp hb
+      exact (ok .bad rfl).1
+    cases a with
+    | actZero => exact lost ((ok .pickOne rfl).2.2 .bad trivial)
+    | actOne => exact lost ((ok .pickZero rfl).2.2 .bad trivial)
+  · refine ⟨revealHistoryPolicy, fun hist x run => ?_⟩
+    have there : (hist = [] ∧ x = .start) ∨ (hist = [.zeroObs] ∧ x = .showZero) ∨
+        (hist = [.oneObs] ∧ x = .showOne) ∨ (∃ l, hist = .zeroObs :: l ∧ x = .pickZero) ∨
+        ∃ l, hist = .oneObs :: l ∧ x = .pickOne := by
+      induction run with
+      | init hx =>
+        rename_i x
+        cases x with
+        | start => exact .inl ⟨rfl, rfl⟩
+        | _ => exact nomatch hx
+      | @step _ _ y _ st ih =>
+        rcases ih with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨l, rfl, rfl⟩ | ⟨l, rfl, rfl⟩ <;>
+          cases y <;> first
+            | exact False.elim st
+            | exact .inr (.inl ⟨rfl, rfl⟩)
+            | exact .inr (.inr (.inl ⟨rfl, rfl⟩))
+            | exact .inr (.inr (.inr (.inl ⟨_, rfl, rfl⟩)))
+            | exact .inr (.inr (.inr (.inr ⟨_, rfl, rfl⟩)))
+    rcases there with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨l, rfl, rfl⟩ | ⟨l, rfl, rfl⟩
+    · exact ⟨trivial, .showZero, trivial⟩
+    · exact ⟨trivial, .pickZero, trivial⟩
+    · exact ⟨trivial, .pickOne, trivial⟩
+    · exact ⟨trivial, .pickZero, trivial⟩
+    · exact ⟨trivial, .pickOne, trivial⟩
+
+end Remembering
 
 end Dao.Analysis.Decision.BeliefSynthesis

@@ -1720,4 +1720,46 @@ theorem winCountMonitorBlindAtAnyHorizon (T : Nat) :
     obtain ⟨b, _, hbNotRev, hSilent⟩ := hBlindCnt countAlarm hSound
     exact ⟨b, hbNotRev, hSilent⟩
 
+/-! ## Part IV — A gate that closes late is still undone, while the other side keeps growing
+
+`CompoundingLockIn.lateDelayLocksBeforeDetection` says that a gate which closes late lets the lead
+reach the threshold `Locked`. In that model reinvestment then stops and, if the counter-capacity goes
+on growing, the lead does not stay past the threshold. -/
+
+/-- Once the gate closes, the lead stands still, and `k` rounds later the counter-capacity is at
+least `k`. -/
+theorem afterGate (p : CompoundingParams) (d : Nat) (s₀ : CompoundingState)
+    (grows : 0 < p.counterStep) : ∀ k : Nat,
+      (delayedGatedTraj p d s₀ (d + k)).leadCompute = (delayedGatedTraj p d s₀ d).leadCompute ∧
+      k ≤ (delayedGatedTraj p d s₀ (d + k)).counterCap
+  | 0 => ⟨rfl, Nat.zero_le _⟩
+  | k + 1 => by
+    obtain ⟨lead, cap⟩ := afterGate p d s₀ grows k
+    have next : delayedGatedTraj p d s₀ (d + (k + 1)) =
+        { leadCompute := (delayedGatedTraj p d s₀ (d + k)).leadCompute
+          counterCap := (delayedGatedTraj p d s₀ (d + k)).counterCap + p.counterStep
+          defectVisible := Nat.ble d (d + k + 1) } := by
+      change stepDelayedGated p d (d + k) (delayedGatedTraj p d s₀ (d + k)) = _
+      unfold stepDelayedGated
+      exact if_neg (Nat.not_lt_of_le (Nat.le_add_right d k))
+    rw [next]
+    exact ⟨lead, Nat.add_le_add cap grows⟩
+
+/-- However late the gate closes, from some round on the lead is below the threshold for good,
+provided the counter-capacity grows each round. So under a gate that does close, and with a
+counter-capacity that keeps growing, `Locked` is a threshold that has been crossed, not a state that
+cannot be left. Without the gate it is never left once reinvestment outpaces the counter-capacity
+(`compoundingReachesLockIn`). The model leaves out any effect of success on the power to
+correct: neither the gate nor the growth of the counter-capacity depends on the lead. -/
+theorem lateGateStillReverts (p : CompoundingParams) (d : Nat) (s₀ : CompoundingState)
+    (grows : 0 < p.counterStep) :
+    ∃ T₀, ∀ T, T₀ ≤ T → ¬ CompoundingLockIn.Locked p (delayedGatedTraj p d s₀ T) := by
+  refine ⟨d + ((delayedGatedTraj p d s₀ d).leadCompute + 1), fun T late locked => ?_⟩
+  rw [← addSubOfLe late, Nat.add_assoc] at locked
+  obtain ⟨lead, cap⟩ := afterGate p d s₀ grows _
+  unfold CompoundingLockIn.Locked at locked
+  rw [lead] at locked
+  exact Nat.lt_irrefl _ (Nat.le_trans (Nat.le_add_right _ _)
+    (Nat.le_trans cap (Nat.le_trans (Nat.le_add_right _ _) locked)))
+
 end Dao.Alignment.Theory.EndogenousLockIn
