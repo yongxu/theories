@@ -67,15 +67,37 @@ class TestDeterminism(unittest.TestCase):
 
 class TestNoHiddenSwitch(unittest.TestCase):
     def test_no_time_indexed_comparison_in_substrate(self):
+        """Only two comparisons may involve the step counter t:
+        `t in snapset` (snapshot recording) and the periodic noise schedule
+        `t % noise_every == 0` (a fixed period, not a one-off switch).
+        Any other comparison touching t, at any nesting depth, fails."""
         tree = ast.parse(read_src("substrate.py"))
+
+        def is_periodic_noise(node):
+            return (len(node.ops) == 1 and isinstance(node.ops[0], ast.Eq)
+                    and isinstance(node.left, ast.BinOp) and isinstance(node.left.op, ast.Mod)
+                    and isinstance(node.left.left, ast.Name) and node.left.left.id == "t"
+                    and isinstance(node.left.right, ast.Name) and node.left.right.id == "noise_every"
+                    and isinstance(node.comparators[0], ast.Constant) and node.comparators[0].value == 0)
+
+        def is_snapshot_membership(node):
+            return (len(node.ops) == 1 and isinstance(node.ops[0], (ast.In, ast.NotIn))
+                    and isinstance(node.left, ast.Name) and node.left.id == "t"
+                    and isinstance(node.comparators[0], ast.Name) and node.comparators[0].id == "snapset")
+
+        periodic_seen = 0
         for node in ast.walk(tree):
-            if isinstance(node, ast.Compare):
-                names = [node.left] + list(node.comparators)
-                touches_t = any(isinstance(n, ast.Name) and n.id == "t" for n in names)
-                if touches_t:
-                    for op in node.ops:
-                        self.assertIsInstance(op, (ast.In, ast.NotIn),
-                                              "time-indexed comparison at line %d" % node.lineno)
+            if not isinstance(node, ast.Compare):
+                continue
+            touches_t = any(isinstance(n, ast.Name) and n.id == "t" for n in ast.walk(node))
+            if not touches_t:
+                continue
+            if is_periodic_noise(node):
+                periodic_seen += 1
+                continue
+            self.assertTrue(is_snapshot_membership(node),
+                            "time-indexed comparison at line %d" % node.lineno)
+        self.assertLessEqual(periodic_seen, 1)
 
     def test_parameters_never_reassigned_inside_loops(self):
         tree = ast.parse(read_src("substrate.py"))
