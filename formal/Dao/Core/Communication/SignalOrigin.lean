@@ -11,7 +11,7 @@ Strict `#[]` zero-axiom module. Two situations act on the same body: `s b a` and
 next body when it does `a`. `live` must hold at every step before the last and `goal` at the end.
 No sender, reader, channel or score is named. With `goal := live` this reads "is still here after
 `n` steps"; with `goal b := b = b₀` and `live := True` it reads "the starting body has been made
-again", so no survival set has to be supplied.
+again": no separate survival set is supplied, though which body must recur is still chosen.
 
 **Proved**
 
@@ -22,20 +22,31 @@ again", so no survival set has to be supplied.
 2. `writtenThenLost`: the two bodies can come apart in time and meet again before the difference is
    needed; then a record of the past manages and no rule on the present body does. The separating
    states there are equally healthy, so nothing singles out harm.
-3. `firstResponsePlace`: a changed rule that rescues the failing situation without touching any
-   state the succeeding run enters must act differently at a state on the failing run which the
-   succeeding run never enters, and from which the old way fails. `noFreeRescue` is the
-   resulting wall: no such state, no such rescue. `blindThenReading`: a blind rule, one changed entry, and both situations are managed at
-   every horizon. `blindThenReadingRemakes`: the same step told only as "does it come back".
+3. `firstResponsePlace`: for rules on the present body and runs of `n` steps, a changed rule that
+   rescues the failing situation, and agrees with the old one wherever the succeeding run acts in
+   those `n` steps, must differ at some state on the old failing run at which the succeeding run does
+   not act in those `n` steps, and from which the old way fails within the steps that remain. Other
+   changes may lie elsewhere. `noFreeRescue` is the resulting wall: no such state, no such rescue by
+   a rule on the present body. `blindThenReading`: a blind rule and a rule differing from it at one
+   state, compared at every horizon. `blindThenReadingRemakes`: the same comparison told only as
+   "does the starting body come back".
 4. `neverWritten`: a difference that never changes the body is never answered.
+5. `searchStops`: one system that changes its way of acting only while it is not calm. If the trials
+   are survivable and the way numbered `g` settles it from every state that is not calm, it is out of
+   calm at most `g` times in all. `orderPicks`: the same system and situation, two orders of trying,
+   two different ways kept. That trouble brings on a change, and the list of ways, are supplied.
 
 **Scope.** `ownHistoryIff` is close to a special case of the safety game in
 `Dao.Analysis.Decision.BeliefSynthesis` (`winningBeliefIffSafePolicy`); the point here is the
 elementary, choice-free form in which the thing observed is the body itself. `live` and `goal` are
-arbitrary predicates: the proofs give no support to "harm was the first signal".
+arbitrary predicates in the general theorems: these give no support to "harm was the first
+signal". The witnesses use fixed predicates, and the repair (`hard .worn .turn = .well`) is written
+into the table. Splitting the dynamics into situation, body and doing is also ours: a body that
+recovered from wear by itself would pass through the same states without reading anything.
 
 **Not proved:** how the body, its edge, its possible doings or the recurring situations came to be;
-that a change of rule occurs, is inherited or spreads; anything about historical order; noise;
+how doing comes to depend on state at all; that a change of rule occurs without the switch supplied
+in item 5, is inherited or spreads; where the record used by a history rule is kept; anything about historical order; noise;
 more than two situations; response delay.
 -/
 
@@ -308,9 +319,10 @@ theorem freeChange {live goal : B → Prop} {s : B → A → B} {f f' : B → A}
       rw [h0]
       exact freeChange n _ (fun k hk => hag (k + 1) (Nat.succ_lt_succ hk)) h.2
 
-/-- **Where the first response has to be.** The old rule `f` manages `s` and fails `t`. A new rule
-`f'` manages `t` and leaves alone every state at which the `s`-run acts. Then on the old `t`-run
-there is a state which the `s`-run never acts at, where the new rule does something else, from which
+/-- **Where a first response has to be.** The old rule `f` manages `s` and fails `t` in `n` steps. A
+new rule `f'` manages `t` and agrees with `f` wherever the `s`-run acts in those `n` steps. Then the
+old `t`-run reaches, after `k < n` steps, a state at which the `s`-run does not act during its `n`
+steps, where the new rule does something else, and from which, over the remaining `m = n - k` steps,
 the old way fails and the new way succeeds. -/
 @[pillar P2 construction]
 theorem firstResponsePlace [DecidableEq A] {live goal : B → Prop} {s t : B → A → B} {f f' : B → A}
@@ -386,7 +398,7 @@ def Wear.here : Wear → Prop
   | .gone => False
   | _ => True
 
-/-- An easy situation: staying put is fine, turning is fatal. -/
+/-- An easy situation: from `well`, staying put is fine and turning is fatal. -/
 def easy : Wear → Doing → Wear
   | .well, .stay => .well
   | .worn, .turn => .well
@@ -408,7 +420,8 @@ def reading : Wear → Doing
 
 /-- **From no reading to reading in one step.** The blind rule goes on for ever in the easy
 situation and ends in the hard one. No common course serves both for two steps. Changing its answer
-at the one state the easy run never enters makes it go on for ever in both. -/
+at `worn` alone, a state the easy run never enters, makes it go on for ever in both. Two given rules
+are compared; nothing here says how the change comes about. -/
 theorem blindThenReading :
     (∀ n, KeepsBy Wear.here Wear.here easy blind n .well) ∧
     ¬ KeepsBy Wear.here Wear.here hard blind 2 .well ∧
@@ -451,7 +464,8 @@ theorem blindThenReading :
     | gone => exact absurd rfl h
 
 /-- **The same step with nothing called dead.** Ask only whether the starting body is met again.
-Under the changed rule it is made again every two steps in both situations. Under the blind rule in
+Under the changed rule it is met again after two steps in both situations, and the run being
+deterministic it goes on returning. Under the blind rule in
 the hard situation it never comes back. -/
 theorem blindThenReadingRemakes :
     orbit easy reading 2 .well = .well ∧ orbit hard reading 2 .well = .well ∧
@@ -472,7 +486,133 @@ theorem blindThenReadingRemakes :
         intro h
         exact Wear.noConfusion ((hgone k).symm.trans h)
 
-/-- Bodies of the second witness. `red` and `blue` are equally healthy. -/
+/-! ## 4. One system that changes while it is in trouble -/
+
+/-- One step of a system that keeps its way `i` while calm and goes on to way `i + 1` when it is not.
+`act i` is the next body under way `i`. -/
+def search (calm : B → Bool) (act : Nat → B → B) (p : Nat × B) : Nat × B :=
+  match calm p.2 with
+  | true => (p.1, act p.1 p.2)
+  | false => (p.1 + 1, act (p.1 + 1) p.2)
+
+def searchRun (calm : B → Bool) (act : Nat → B → B) : Nat → Nat × B → Nat × B
+  | 0, p => p
+  | k + 1, p => search calm act (searchRun calm act k p)
+
+/-- How many of the first `k` states were not calm. -/
+def troubles (calm : B → Bool) (act : Nat → B → B) : Nat → Nat × B → Nat
+  | 0, _ => 0
+  | k + 1, p =>
+      match calm (searchRun calm act k p).2 with
+      | true => troubles calm act k p
+      | false => troubles calm act k p + 1
+
+/-- The way in use counts the troubles so far. -/
+theorem wayCountsTroubles (calm : B → Bool) (act : Nat → B → B) (b : B) :
+    ∀ k, (searchRun calm act k (0, b)).1 = troubles calm act k (0, b)
+  | 0 => rfl
+  | k + 1 => by
+      have ih := wayCountsTroubles calm act b k
+      show (search calm act (searchRun calm act k (0, b))).1 = _
+      unfold search troubles
+      cases calm (searchRun calm act k (0, b)).2 with
+      | true => exact ih
+      | false => exact congrArg Nat.succ ih
+
+/-- **Trouble brings on the change, and the change ends the trouble.** `Here` is survived by every
+way up to `g`; way `g` carries every state that is here and not calm into `K`, a set of calm states
+it never leaves. Then the system is always here and is out of calm at most `g` times in all. No
+offspring and no score are used. That trouble brings on a change, the list of ways, and that trials
+are survivable are premises. -/
+theorem searchStops {calm : B → Bool} {act : Nat → B → B} (Here K : B → Prop) (g : Nat)
+    (hsafe : ∀ i b, i ≤ g → Here b → Here (act i b))
+    (hcatch : ∀ b, Here b → calm b = false → K (act g b))
+    (hcalm : ∀ b, K b → calm b = true) (hkeep : ∀ b, K b → K (act g b))
+    (b : B) (hb : Here b) (hg : 0 < g) :
+    ∀ k, Here (searchRun calm act k (0, b)).2 ∧ troubles calm act k (0, b) ≤ g := by
+  have inv : ∀ k, Here (searchRun calm act k (0, b)).2 ∧
+      ((searchRun calm act k (0, b)).1 < g ∨
+        ((searchRun calm act k (0, b)).1 = g ∧ K (searchRun calm act k (0, b)).2)) := by
+    intro k
+    induction k with
+    | zero => exact ⟨hb, Or.inl hg⟩
+    | succ k ih =>
+        show Here (search calm act (searchRun calm act k (0, b))).2 ∧
+          ((search calm act (searchRun calm act k (0, b))).1 < g ∨
+            ((search calm act (searchRun calm act k (0, b))).1 = g ∧
+              K (search calm act (searchRun calm act k (0, b))).2))
+        generalize searchRun calm act k (0, b) = p at ih
+        cases p with
+        | mk i c =>
+            unfold search
+            cases hc : calm c with
+            | true =>
+                cases ih.2 with
+                | inl hi =>
+                    exact ⟨hsafe i c (Nat.le_of_lt hi) ih.1, Or.inl hi⟩
+                | inr hi =>
+                    have e : i = g := hi.1
+                    refine ⟨hsafe i c (Nat.le_of_eq e) ih.1, Or.inr ⟨e, ?_⟩⟩
+                    show K (act i c)
+                    rw [e]; exact hkeep c hi.2
+            | false =>
+                cases ih.2 with
+                | inr hi => exact Bool.noConfusion ((hcalm c hi.2).symm.trans hc)
+                | inl hi =>
+                    refine ⟨hsafe (i + 1) c hi ih.1, ?_⟩
+                    cases Nat.lt_or_eq_of_le (show i + 1 ≤ g from hi) with
+                    | inl h => exact Or.inl h
+                    | inr h =>
+                        refine Or.inr ⟨h, ?_⟩
+                        show K (act (i + 1) c)
+                        rw [h]; exact hcatch c ih.1 hc
+  intro k
+  refine ⟨(inv k).1, ?_⟩
+  rw [← wayCountsTroubles]
+  cases (inv k).2 with
+  | inl h => exact Nat.le_of_lt h
+  | inr h => exact Nat.le_of_eq h.1
+
+/-- The three ways of `orderPicks`. -/
+inductive Way where
+  | old
+  | left
+  | right
+  deriving DecidableEq
+
+/-- The old way strains the system; either other way settles it. `true` is calm. -/
+def settle : Way → Bool → Bool
+  | .old, _ => false
+  | _, _ => true
+
+def leftFirst : Nat → Way
+  | 0 => .old
+  | 1 => .left
+  | _ => .right
+
+def rightFirst : Nat → Way
+  | 0 => .old
+  | 1 => .right
+  | _ => .left
+
+/-- **Need does not fix which way is kept.** One system, one situation, two orders of trying. Both are
+calm from the second step on, for ever, and they keep different ways. -/
+theorem orderPicks :
+    ∀ k, searchRun id (fun i => settle (leftFirst i)) (k + 2) (0, true) = (1, true) ∧
+      searchRun id (fun i => settle (rightFirst i)) (k + 2) (0, true) = (1, true) ∧
+      leftFirst 1 ≠ rightFirst 1 := by
+  intro k
+  refine ⟨?_, ?_, fun h => Way.noConfusion h⟩
+  · induction k with
+    | zero => rfl
+    | succ k ih => exact congrArg (search id (fun i => settle (leftFirst i))) ih
+  · induction k with
+    | zero => rfl
+    | succ k ih => exact congrArg (search id (fun i => settle (rightFirst i))) ih
+
+/-! ## 5. A record can be necessary -/
+
+/-- Bodies of the last witness. `red` and `blue` are equally healthy. -/
 inductive Hue where
   | start
   | red
