@@ -3,14 +3,15 @@
     "Blind heldout verdict MIXED (N_heldout=135, freeze_commit=3e0110cdea): G5 stationary PASS (29/30=0.967), truncation_total=0, R4_NominalPI=0.000, Oracle_Ref=1.000",
     "zero_shot_composition (n=30): M_CompLoop V_surv=0.400 (cond P3 12/18=0.667, zs_mean=0.30) beats R8 (pM=0.00195, pW=6.53e-5), C1a (pM=0.000244, pW=0.000147), and C1b (pW=0.00854, pM=0.0352); vs R7/C2a dV=+0.167 (6v1, pM=0.0625) with slight dM=-0.0072 drag from p3_r=0.600 vs 0.667",
     "DE-31 tag: external-standard-physics-sim (Henson-Seborg 1997 2-input exothermic CSTR, author-built simulator); L11 remains open",
-    "RESULTS.json sha256=7c007546cad267bff0b137589b79cad1653f99d3f30478e3fe0880560b51c311"
+    "RESULTS.json sha256=7c007546cad267bff0b137589b79cad1653f99d3f30478e3fe0880560b51c311",
+    "Under the earlier Stage 0 / quadtank rule this result is a KILL (vs R7 and C2a: dM<0 and both p>=0.05); the KILL and PASS rules were loosened in this protocol after the quadtank verdict and this was not disclosed. See erratum section 4."
   ],
-  "erratum_path": null,
+  "erratum_path": "empirical/synthetic/compositional-chart-control-v1/ERRATUM-ASTRA-2026-12-23.md",
   "experiment_id": "COMPOSITIONAL-CHART-CONTROL-V1",
   "external_private_files": [],
   "freeze_spec_path": "empirical/synthetic/compositional-chart-control-v1/FREEZE-SPEC.json",
   "freeze_spec_sha256": "dd8740623f5b0acee1c72936c1669ea577ccdf52b3b2f39fa1e8d685e1b3e5c3",
-  "manifest_sha256": "a7cdf5b96a6d0b1f94135b2d09980e23e91cfdff13b85857a9c840f425ef7a25",
+  "manifest_sha256": "4e071822e0eeb356236e4bcc9ed722284439fd220f56bc4a6f19661a2dc77526",
   "overall_verdict": "MIXED",
   "quarantined": false,
   "results_path": "empirical/synthetic/compositional-chart-control-v1/RESULTS.md",
