@@ -68,7 +68,7 @@ optional_targets = []
 require_explicit_spine = true
 
 [policy.prefix_tiers]
-# Dao.Core.Kernel barrel + all 19 kernel leaves (check_architecture.py requires every
+# Dao.Core.Kernel barrel + every kernel leaf (check_architecture.py requires every
 # Dao.Core.Kernel.* module to be 'spine' and reachable from Dao.Core.Kernel; explicit
 # exact-module entries below prevent silent prefix-inherited spine additions).
 "Dao.Core.Kernel" = "spine"
@@ -90,6 +90,7 @@ require_explicit_spine = true
 "Dao.Core.Kernel.Handoff" = "spine"
 "Dao.Core.Kernel.JointKernel" = "spine"
 "Dao.Core.Kernel.Observation" = "spine"
+"Dao.Core.Kernel.OneOperator" = "spine"
 "Dao.Core.Kernel.Openness" = "spine"
 "Dao.Core.Kernel.ResponseDiagnosis" = "spine"
 "Dao.Core.Kernel.Unfolding" = "spine"
