@@ -6,7 +6,7 @@
 
 *约 87–113 分钟读完。*
 
-本论的经验论题接受评分之前就已冻结的检验。这里按结局列出已经评分的 232 项，未通过的在前（全部 293 项中：「未通过」33，「有通过，有未通过」133，「评分之前被拒绝」3，「什么也没有判定」4，「部分通过」6，「未被拒绝」4，「通过」47，「由登记的规则判定」2；此外「只作报告、没有判定」14，「已冻结、尚未运行」13，「暂缓、未冻结」3，「运行之前放弃」1，「并非本论的预测」30，见[英文的全表](TESTS.md)与文末新增冻结项）。
+本论的经验论题接受评分之前就已冻结的检验。这里按结局列出已经评分的 233 项，未通过的在前（全部 294 项中：「未通过」33，「有通过，有未通过」133，「评分之前被拒绝」4，「什么也没有判定」4，「部分通过」6，「未被拒绝」4，「通过」47，「由登记的规则判定」2；此外「只作报告、没有判定」14，「已冻结、尚未运行」13，「暂缓、未冻结」3，「运行之前放弃」1，「并非本论的预测」30，见[英文的全表](TESTS.md)与文末新增冻结项）。
 
 每行附检验记录，可核对表中的结果解读。冻结，指预测或规则定下的那一天。各项检验的结局按所在文件夹的判定归类，引文与来源在英文的全表里。论题各说什么、禁止什么，见方法一章的论题 (`archive/v1-final:theories/becoming/chapters/08-METHOD.md`)（英文）。
 
@@ -32,7 +32,7 @@
 | T5 (`archive/v1-final:theories/becoming/chapters/08-METHOD.md`) 次序为每一个把一切都计为正的评价者所共有 | 1 | 2 | · | · | · | · | · | · | · | · | · | · | · |
 | T6 (`archive/v1-final:theories/becoming/chapters/08-METHOD.md`) 断裂只有经由耦合进断裂者的东西才能被预见 | · | · | · | · | · | 3 | · | · | · | · | · | · | · |
 | T7 (`archive/v1-final:theories/becoming/chapters/08-METHOD.md`) 一个从它所选择者读出的度量，存续得比对它的驳倒更久 | · | 1 | · | · | · | · | · | · | · | · | 1 | · | · |
-| 未指明论题 | 29 | 114 | 1 | 3 | 5 | 1 | 43 | 2 | 14 | 13 | 1 | · | 30 |
+| 未指明论题 | 29 | 114 | 2 | 3 | 5 | 1 | 43 | 2 | 14 | 13 | 1 | · | 30 |
 
 ## 未通过
 
@@ -220,6 +220,7 @@
 
 | 检验 | 论题 | 冻结 | 运行 | 结果解读 |
 |---|---|---|---|---|
+| [**T16-PLATFORM-RETURN-V1**](external/t16-platform-return-v1/RESULTS.md) **`SUPPLY_LIMITED`** `2018–2024` 公开平台收紧型事件的 Gate 0 供给与冷启动双编审计（`external-world`，`$0`，回顾性冻结预注册，严格停在 Stage 2 结局评分之前）<a id="trial-t16-platform-return-v1"></a> | — | [2026-12-23](external/t16-platform-return-v1/FREEZE-SPEC-STAGE1.json) | 2026-12-23 | `external-world` 回顾性公开数据冻结预注册（非前瞻性；`4` 个归档发现旧案严格隔离于 `weight = 0/1`，零参数导出；`2` 起综合敏感性事件 Alphabet 与 Oracle 按禁入表显式排除）。确定性抽样入组 `27` 起主事件（跨 `23` 家独立母公司，`S1=11`、`S2=10` [`7` 非 OSI、`3` `Apache-2.0 -> AGPL-3.0`]、`S3=6`）；S2 Part 2 补扫其余 `2,681/2,748` 个当前 OSI 组织仓（`0` REST 错误），查出 `2` 例收紧后恢复 OSI 与 `1` 例 `GPL -> AGPL`，均因 `2017-12-31` `< 5,000★` 对称排除；Option A 复核 `6` 家 Wayback 503 上市候选 `0/6` 入组。触发 Gate 0 硬停机（`status.json`：`INCONCLUSIVE`，`FREEZE-SPEC-STAGE1.json` `118/118` 锁定，未创建 `FREEZE-SPEC.json`，零 Stage 2 抓取或评分）：`G0_N`（`27 >= 24`, `23 >= 16`）、`G0_VAR`（`LOW=12`, `INT=1`, `HIGH=14`）、`G0_OBS_ii`（`10/27 >= 10`）通过，**三项硬门槛未过**——`G0_OBS_i_A_Pre`（`20/27 = 74.07% < 3/4`，`7` 家私营 S2 缺 `<= t0` 审计财报或活跃基线）、`G0_DIFF`（`D1=3 < 4`, `D3=5 < 6`；`D1 ∪ D2=12`, `D_R1_disagree=19`, `D3_disagree=24`）及冷启动 `G0_IRR`（整向量 `19/27 = 70.37% < 9/10`；单元格 `152/162 = 93.83%`，6/6 逐原语 `>= 17/20`）。**诚实披露（原样保留于冻结记录）：** 冻结的 Stage 1 档案含偶发 `t0` 后信息暴露（如 `CIK0001370637_etsy_facts.json:580-589` 含 2021 年申报的 FY2020 营收晚于 Etsy `2020-02-26`、`stage1_dual_coding_audit.json:1784` 提及后续分叉），且存在 `2` 处入组偏差（`PayPal` Oct 2022 `TRIG-5` vs Sep 2021 既有政策；`Etsy` `TRIG-2` 缺定量证据）。同期 4 个条件形式模块与算法 4 严守非借声望边界（`DE-14`/`DE-31`）。 |
 | [**L5-OSS-COMMIT-SPLIT-V4**](agents/l5-oss-commit-split-v4/RESULTS.md) **`SUPPLY_LIMITED`** 跨 `519` 个不交 `2024–2026` 公开 `pip` GHSA 的 Gate 0 只读 GitHub 绿灯 CI `W0` 配对供给审计（`external-world`，`$0`，严格停在 AST/正则/`W1.5` 计分之前）<a id="trial-l5-oss-commit-split-v4"></a> | — | [2026-12-22](agents/l5-oss-commit-split-v4/RESULTS.md) | 2026-12-22 | `external-world` 只读 GitHub Advisory DB 与 API 供给审计（与 `v2`/`v3`/`MIR-RRI-1`/`MIR-RRI-2` 100% 不交，闭环排除 `152` 个 SHA、`39` 个仓库、`39` 条 GHSA）。触发预登记 Gate 0 硬停机（`< 16` 对干净 `SZZ-strict-v4` 绿灯 CI `W0` 配对 → `SUPPLY_LIMITED`），仅存 **`5 < 16`** 对（`stanfordnlp/stanza`、`john-broadway/pacioli`、`langchain-ai/langchain-nvidia`、`microsoft/winml-cli`、`huggingface/sentence-transformers`），零 AST 抽取、零 `B_diff_regex` 与零 `W1.5` 计分（`supply_audit.json` 仅含元数据、零浮点、零第三方源码）。揭露结构性的 GitHub Actions CI 过期 × `SZZ-strict` 断崖：`2024–2025` 年被归责的 `vuln_intro` 提交 `0/98`（`0%`）留有在世 CI 记录（`2026-H1` 亦缺 `48/53`），强制 `ci_status == "green"` 将样本压至 `< 9` 个月内，导致 `27/32`（`84.4%`）原始绿灯匹配在直接 diff 审计中未过 `SZZ-strict-v4`（`13` 例 `prior_hardening`、`5` 例重构、`5` 例无关/版本号改动、`3` 例既有漏洞、`1` 例公告 hunk 不符）。未放宽任何标准，`L5` 保持 `partial`。 |
 | **T1N** (`archive/v1-final:experiments/need-measured-in-advance/README.md`) 预先测定“需要”的 T1 野外检验（大眼梭鲈湖泊） | T1 | 2026-11-05 | 2026-11-06 | 运行在评分前即被拒绝而停止：没有裁决，没有测出“需要”，对 T1 未作任何结论。 |
 | **T1R** (`archive/v1-final:experiments/stocked-above-the-need/README.md`) 放养回“需要”之上的湖泊，更新是否恢复 | T1 | 2026-11-05 | 2026-11-06 | 运行在评分前即被拒绝而停止：没有裁决，对 T1 未作任何结论。 |
