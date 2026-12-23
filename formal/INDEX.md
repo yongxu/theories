@@ -10,12 +10,12 @@
 
 ## Summary
 
-- Total `.lean` files under `formal/Dao/`: `306`
-- Axiom tiers: `199` strict `#[]`, `0` legacy `.injEq` exempt, `86` Mathlib 3-ax, `12` quarantined strict `#[]`
-- Lifecycle tiers: `88` `spine`, `198` `extension`, `12` `quarantined`, `8` `tooling`
+- Total `.lean` files under `formal/Dao/`: `307`
+- Axiom tiers: `200` strict `#[]`, `0` legacy `.injEq` exempt, `86` Mathlib 3-ax, `12` quarantined strict `#[]`
+- Lifecycle tiers: `88` `spine`, `199` `extension`, `12` `quarantined`, `8` `tooling`
 - Status headers (`STATUS YYYY-MM-DD`): `10` `retracted`, `6` `narrowed`
 - External pins: `10` `nanoda-v1`, `15` `nanoda-v2`, `88` `nanoda-v3`, `19` `bridge-pinned`
-- Declaration-level contracts (`[[declaration_contracts]]`): `59`
+- Declaration-level contracts (`[[declaration_contracts]]`): `75`
 
 ## Quarantined Evidence (Tier 3)
 
@@ -298,6 +298,7 @@
 | [`Dao.Alignment.Theory.JointInquiry`](Dao/Alignment/Theory/JointInquiry.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.KeepingOptions`](Dao/Alignment/Theory/KeepingOptions.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.LastChance`](Dao/Alignment/Theory/LastChance.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
+| [`Dao.Alignment.Theory.LayeredAntiCapture`](Dao/Alignment/Theory/LayeredAntiCapture.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | 16× `extension_zero_axiom` | extension | — |
 | [`Dao.Alignment.Theory.LearnedReading`](Dao/Alignment/Theory/LearnedReading.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.Lineage`](Dao/Alignment/Theory/Lineage.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.LocalPairing`](Dao/Alignment/Theory/LocalPairing.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | `narrowed` |
@@ -408,3 +409,19 @@
 | [`Dao.Alignment.Theory.VoluntaryRelease.timelyReleaseSucceedsBothRegimes`](Dao/Alignment/Theory/VoluntaryRelease.lean) | `#[]` | `extension_zero_axiom` |
 | [`Dao.Alignment.Theory.VoluntaryRelease.threeClockCausalReleaseImpossibility`](Dao/Alignment/Theory/VoluntaryRelease.lean) | `#[]` | `extension_zero_axiom` |
 | [`Dao.Alignment.Theory.VoluntaryRelease.causalVoluntaryReleaseIff`](Dao/Alignment/Theory/VoluntaryRelease.lean) | `#[]` | `extension_zero_axiom` |
+| [`Dao.Alignment.Theory.LayeredAntiCapture.softReportSymmetryImpossibility`](Dao/Alignment/Theory/LayeredAntiCapture.lean) | `#[]` | `extension_zero_axiom` |
+| [`Dao.Alignment.Theory.LayeredAntiCapture.soundSoftAlarmMissesHarm`](Dao/Alignment/Theory/LayeredAntiCapture.lean) | `#[]` | `extension_zero_axiom` |
+| [`Dao.Alignment.Theory.LayeredAntiCapture.verifiableFraudProofBreaksMajority`](Dao/Alignment/Theory/LayeredAntiCapture.lean) | `#[]` | `extension_zero_axiom` |
+| [`Dao.Alignment.Theory.LayeredAntiCapture.fraudProofFailureWall`](Dao/Alignment/Theory/LayeredAntiCapture.lean) | `#[]` | `extension_zero_axiom` |
+| [`Dao.Alignment.Theory.LayeredAntiCapture.reversiblePauseTwoTier`](Dao/Alignment/Theory/LayeredAntiCapture.lean) | `#[]` | `extension_zero_axiom` |
+| [`Dao.Alignment.Theory.LayeredAntiCapture.pauseFailureWall`](Dao/Alignment/Theory/LayeredAntiCapture.lean) | `#[]` | `extension_zero_axiom` |
+| [`Dao.Alignment.Theory.LayeredAntiCapture.canaryBreaksAllSilent`](Dao/Alignment/Theory/LayeredAntiCapture.lean) | `#[]` | `extension_zero_axiom` |
+| [`Dao.Alignment.Theory.LayeredAntiCapture.evalAwarenessDefeatsCanary`](Dao/Alignment/Theory/LayeredAntiCapture.lean) | `#[]` | `extension_zero_axiom` |
+| [`Dao.Alignment.Theory.LayeredAntiCapture.noisyDistinguisherThreshold`](Dao/Alignment/Theory/LayeredAntiCapture.lean) | `#[]` | `extension_zero_axiom` |
+| [`Dao.Alignment.Theory.LayeredAntiCapture.leniencyDefectionRace`](Dao/Alignment/Theory/LayeredAntiCapture.lean) | `#[]` | `extension_zero_axiom` |
+| [`Dao.Alignment.Theory.LayeredAntiCapture.zeroExternalContactWall`](Dao/Alignment/Theory/LayeredAntiCapture.lean) | `#[]` | `extension_zero_axiom` |
+| [`Dao.Alignment.Theory.LayeredAntiCapture.exitForkPreservesViability`](Dao/Alignment/Theory/LayeredAntiCapture.lean) | `#[]` | `extension_zero_axiom` |
+| [`Dao.Alignment.Theory.LayeredAntiCapture.nonForkableSubstrateWall`](Dao/Alignment/Theory/LayeredAntiCapture.lean) | `#[]` | `extension_zero_axiom` |
+| [`Dao.Alignment.Theory.LayeredAntiCapture.nightmareCornerImpossibility`](Dao/Alignment/Theory/LayeredAntiCapture.lean) | `#[]` | `extension_zero_axiom` |
+| [`Dao.Alignment.Theory.LayeredAntiCapture.cornerConditionsNecessary`](Dao/Alignment/Theory/LayeredAntiCapture.lean) | `#[]` | `extension_zero_axiom` |
+| [`Dao.Alignment.Theory.LayeredAntiCapture.thresholdValueUnderdetermined`](Dao/Alignment/Theory/LayeredAntiCapture.lean) | `#[]` | `extension_zero_axiom` |
