@@ -1,13 +1,13 @@
 # `T16-PLATFORM-RETURN-V1` Gate 0 Results (`SUPPLY_LIMITED` Hard Stop — Stage 2 Not Executed)
 
-> **Corrected on 2026-12-23: read [`ERRATUM.md`](ERRATUM.md) first.** The verdict (stopped at Gate 0, `INCONCLUSIVE`) stays. Four events, not two, lack a valid announcement. `G0_DIFF` passes on one coder's codes and fails on the other's, and `D1 < 4` rests on missing accounts entered as 0. All coding was done by AI runs, and the adjudicator was coder A. The cohort gate `G0_OBS_ii` was not established. The counts below are what the program computed.
+> **Corrected on 2026-12-23: read [`ERRATUM.md`](ERRATUM.md) first.** The verdict (stopped at Gate 0, `INCONCLUSIVE`) stays. Five events, not two, lack a valid announcement; without them all five hard gates fail. `G0_DIFF` passes on one coder's codes and fails on the other's, and `D1 < 4` rests on missing accounts entered as 0. All coding was done by AI runs, and the adjudicator was coder A. The cohort gate `G0_OBS_ii` was not established. The counts below are what the program computed.
 
 - **Experiment ID**: `T16-PLATFORM-RETURN-V1`
 - **Standing**: **`external-world`** (`pre-analysis registration on retrospective public data`, NOT prospective)
 - **Gate 0 Verdict**: **`SUPPLY_LIMITED`** (hard stop per [`PROTOCOL.md`](PROTOCOL.md) §§4.3, 5.2)
 - **Overall Verdict (`status.json`)**: **`INCONCLUSIVE`** (`stage2_executed = false`)
 - **Stage 2 Execution**: **ZERO** Stage 2 outcome snapshots were fetched, coded, or scored (`FREEZE-SPEC.json` intentionally NOT created). **Post-`t0` exposure disclosure**: while Stage 2 was never run, frozen Stage 1 artifacts contain post-`t0` information (two examples here, counts in `ERRATUM.md` §6: `rosters/sec_companyfacts/CIK0001370637_etsy_facts.json:580-589` includes FY2020 revenue filed in 2021 past Etsy's `2020-02-26` `t0`, and `stage1_dual_coding_audit.json:1784` mentions a subsequent fork), so strict zero post-`t0` exposure is **not** claimed.
-- **Stage 1 Enrollment Deviations Known at Freeze (Preserved Verbatim in Frozen Record; two more, Adobe 2024 and Twitter 2023, in `ERRATUM.md` §1)**:
+- **Stage 1 Enrollment Deviations Known at Freeze (Preserved Verbatim in Frozen Record; three more, Adobe 2024, Twitter 2023 and Warcraft III 2020, in `ERRATUM.md` §1)**:
   - `PayPal` (`events_index.json:823-824`): admitted as Oct 2022 `TRIG-5`, though `stage1_dual_coding_audit.json:1220` identifies a Sep 2021 policy already in force.
   - `Etsy` (`TRIG-2`): lacks the quantitative evidence required by `PROTOCOL.md:57,60` (`stage1_dual_coding_audit.json:1936`).
   - Neither deviation was retroactively edited after freeze; both reinforce halting at Gate 0 rather than running Stage 2.

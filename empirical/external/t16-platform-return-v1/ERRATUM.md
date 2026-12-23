@@ -4,9 +4,9 @@
 
 Nothing locked by `FREEZE-SPEC-STAGE1.json` was changed. The protocol, data, scripts and `results/` still show the wording criticised here.
 
-## 1. Four events lack a valid announcement, not two
+## 1. Five events lack a valid announcement, not two
 
-The protocol dates each event by its announcement (`t0`). `RESULTS.md` named PayPal 2022 and Etsy 2020. Two more fail:
+The protocol dates each event by its announcement (`t0`). `RESULTS.md` named PayPal 2022 and Etsy 2020. Three more fail:
 
 | Event | What the stored page shows |
 |---|---|
@@ -14,8 +14,11 @@ The protocol dates each event by its announcement (`t0`). `RESULTS.md` named Pay
 | Twitter paid API 2023 | An API documentation page that still offers free access. It does not announce an end to it, and the audit file itself calls it a capture from before the change. |
 | PayPal 2022 (already named) | A policy last updated 20 September 2021. `t0` was set to a capture of 1 October 2022. |
 | Etsy 2020 (already named) | The planned advertising change, without the fee rate the trigger requires. |
+| Warcraft III custom games 2020 | A policy last updated 21 January 2020. `t0` was set to 28 January 2020, and the stored files give no source for that date. The page does not say what changed. |
 
-Six other candidates were rejected because no announcement text was found, so the rule was not applied evenly. The stored pages of the other 23 events were searched, not all read in full, so this list may be incomplete.
+Six other candidates were rejected because no announcement text was found, so the rule was not applied evenly.
+
+Each of the other 22 events has a stored notice or licence commit. For 21 of them the date it carries, in the text or the page metadata, is the day of `t0`. The exception is PayPal 2019: it has a real notice of changes taking effect on 7 May 2019, but no publication date. Its `t0` is the time of the web capture, so its date and its 35-day notice period are uncertain. These pages were searched, not all read in full, so this list may still be incomplete.
 
 Gates recomputed from the stored codes (bold = fails):
 
@@ -24,9 +27,10 @@ Gates recomputed from the stored codes (bold = fails):
 | As reported | 27 / 23 | 12 / 14 | **3** | 9 | 12 | **5** | **20/27** | **19/27** |
 | Without PayPal, Etsy | 25 / 22 | 10 / 14 | **3** | 8 | **11** | **5** | **18/25** | **17/25** |
 | Without Adobe, Twitter | 25 / 22 | 10 / 14 | **3** | 8 | **11** | **4** | **18/25** | **18/25** |
-| Without all four | **23** / 21 | 8 / 14 | **3** | 7 | **10** | **4** | **16/23** | **16/23** |
+| Without Adobe, Twitter, PayPal, Etsy | **23** / 21 | 8 / 14 | **3** | 7 | **10** | **4** | **16/23** | **16/23** |
+| Without all five | **22** / 20 | **7** / 14 | **3** | 6 | **9** | **4** | **15/22** | **15/22** |
 
-Without all four, the sample-size gate fails too, and LOW passes with none to spare. In each of the three reduced samples, agreement on `B3a_institutional_recourse` also falls below its floor of 17/20 (21/25, 21/25 and 19/23).
+Without those four, the sample-size gate fails too. Without all five, the regime-balance gate also fails (LOW 7 < 8), so all five hard gates fail. In each of the four reduced samples, agreement on `B3a_institutional_recourse` also falls below its floor of 17/20 (21/25, 21/25, 19/23 and 18/22).
 
 ## 2. The split gate changes with the coder
 
@@ -37,6 +41,8 @@ Without all four, the sample-size gate fails too, and LOW passes with none to sp
 | Coder A | 6 | 10 | 16 | 6 | passes |
 | Coder B | **2** | 10 | 12 | **5** | fails |
 | Adjudicated | **3** | 9 | 12 | **5** | fails |
+
+Coder A's pass holds only for the reported 27 events. Without Adobe, Twitter, PayPal and Etsy, or without all five in section 1, the gate fails on all three sets of codes, and coder A's `D3` is 5.
 
 The two coders agree on all five rival inputs in only 9 of 27 events. By input: `R1a` 21, `R1b` 17, `R2a` 15, `R2b` 24, `R2c` 26. `RESULTS.md` reported agreement on the six predictor items only, and no gate covers the rival inputs. The other two failed gates fail with either coder.
 
@@ -85,7 +91,11 @@ These lists may also mix in vendor staff: of the 44 listed authors with a visibl
 ## 9. Smaller points
 
 - **Agreement gate:** 17/20 on each of six items is far looser than 9/10 on all six together. At 17/20 each and independent, all six would match about 38% of the time. The item floors almost never decide the gate on their own.
-- **Lean modules:** the four `T1-16` extension modules were first written after the check on A's codes had failed a hard gate, and before the dual-coded result and the lock (local logs). They landed in the commit just before the lock. Protocol §5.3 forbids sliding into formal extensions without an empirical anchor after a stop. No page records a decision on whether these fit that rule.
+- **Lean modules:** the four `T1-16` extension modules were first written after the check on A's codes had failed a hard gate, and before the dual-coded result and the lock (local logs). They landed in the commit just before the lock. Protocol §5.3 forbids sliding into formal extensions without an empirical anchor after a stop. The logs show both sides of what the owner agreed to:
+  - Before the study began, he agreed to a plan with Gate 0 first and, if it failed, no Lean modules unless he approved them separately. The question put to him named two shortfalls, too few events or too few rival disagreements. Neither is the gate he later heard about, and the reported counts meet both numbers.
+  - He was later told that one gate stood one event short (20/27) and was asked whether to go on with Gate 0. He replied that, since merging had to wait, everything should be finished. He did not mention the modules or the earlier condition. The run took this as approval to write all four modules whatever Gate 0 returned, and told him they were being written.
+  - Reports then told him that the modules were written while Gate 0 had not passed, and later that Gate 0 had stopped. He agreed to merge after each.
+  - None of those reports pointed out the conflict with §5.3. Whether his replies settle it is his to say.
 - **Raw files:** they need cleaning before any publication.
 
 ## How the numbers were made
