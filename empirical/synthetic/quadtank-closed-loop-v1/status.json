@@ -1,0 +1,22 @@
+{
+  "declared_caveats": [
+    "Single-shot blind Gate 2 (N=120: 90 non-stationary, 30 stationary) returned automatic verdict KILL; Stages B/C/D Lean formalization remain LOCKED; zero v2 retuning.",
+    "M_Loop beat R6_VFF_CUSUM_RLS (55.6% vs 37.8%, p_McN=0.0045, p_Wilc=0.0002), R2_AdaptiveKalman (55.6% vs 24.4%, p<0.0001), and R4_PersistenceDiurnal (55.6% vs 20.0%, p<0.0001) on both co-primary metrics at alpha=0.01, and led M_viab (0.5469) and pc1_reversal (73.3%) with 100.0% stationary survival.",
+    "KILL triggered by de19_reencode collapse (16.7% < 40.0% OOD gate), C2c_SelfMonitorOff higher non-stationary survival (62.2% vs 55.6%, though dropping to 70.0% on stationary and lower M_viab 0.5317), C1b_StructYoked tie (54.4% vs 55.6%, p_McN=0.5000, p_Wilc=0.6403), and mixed/grey-zone splits vs R1, R3, R5, C1a, C2a.",
+    "Honest DE-31 tag: external-standard-physics-sim (Johansson 2000 IEEE TCST Quadruple-Tank ODE), NOT hardware / external-world. L11 / Q14 positive half remains open.",
+    "Stratum heterogeneity yielded high ICC and small N_eff (6.44 to 60.56 across N_clusters=3 strata); cluster block-bootstrap 95% CIs crossed zero for R1, R3, R5, R6, C1b, C2a, and C2c.",
+    "Cold audit P1 notes (frozen package unmodified): R6 uses cusum_k=0.5 < E[|N(0,1)|] without delta_max clip; C1a double-halves eta on rollback and 22/120 partners tripped early; cluster_block_bootstrap resamples N_clusters=3 strata; RESULTS.json sha256=6aab2f00b874f2151639e989dfc2e9777da751a64b893f46e012e2e589f417c5."
+  ],
+  "erratum_path": null,
+  "experiment_id": "QUADTANK-CLOSED-LOOP-V1",
+  "external_private_files": [],
+  "freeze_spec_path": "empirical/synthetic/quadtank-closed-loop-v1/FREEZE-SPEC.json",
+  "freeze_spec_sha256": "53ca516134f6e8e068f116e2736d40eb639facb2f18e4cdacfbb4ce059893089",
+  "manifest_sha256": "35d6613dc38dcf3a7155ebedd56c3e520d3f8fcb6767690d2dea22a120de0213",
+  "overall_verdict": "KILLED",
+  "quarantined": false,
+  "results_path": "empirical/synthetic/quadtank-closed-loop-v1/RESULTS.md",
+  "results_sha256": "f742c5b92138921f4a32c4e3eb23d9ee495f0d112d8ea9478737c44c1e486129",
+  "schema": "empirical-verdict-manifest/v1",
+  "standing": "author-built"
+}
