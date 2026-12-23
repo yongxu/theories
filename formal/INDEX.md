@@ -10,12 +10,12 @@
 
 ## Summary
 
-- Total `.lean` files under `formal/Dao/`: `307`
-- Axiom tiers: `200` strict `#[]`, `0` legacy `.injEq` exempt, `86` Mathlib 3-ax, `12` quarantined strict `#[]`
-- Lifecycle tiers: `88` `spine`, `199` `extension`, `12` `quarantined`, `8` `tooling`
+- Total `.lean` files under `formal/Dao/`: `311`
+- Axiom tiers: `203` strict `#[]`, `0` legacy `.injEq` exempt, `87` Mathlib 3-ax, `12` quarantined strict `#[]`
+- Lifecycle tiers: `88` `spine`, `203` `extension`, `12` `quarantined`, `8` `tooling`
 - Status headers (`STATUS YYYY-MM-DD`): `10` `retracted`, `6` `narrowed`
 - External pins: `10` `nanoda-v1`, `15` `nanoda-v2`, `88` `nanoda-v3`, `19` `bridge-pinned`
-- Declaration-level contracts (`[[declaration_contracts]]`): `75`
+- Declaration-level contracts (`[[declaration_contracts]]`): `88`
 
 ## Quarantined Evidence (Tier 3)
 
@@ -238,6 +238,7 @@
 | [`Dao.Alignment.Quantitative.CoGovernance`](Dao/Alignment/Quantitative/CoGovernance.lean) | R3 Systemic | Quantitative | Mathlib 3-ax | 1× `mathlib_classical_only` | spine | `nanoda-v3` |
 | [`Dao.Alignment.Quantitative.ContactHistory`](Dao/Alignment/Quantitative/ContactHistory.lean) | R3 Systemic | Quantitative | Mathlib 3-ax | — | extension | `narrowed` |
 | [`Dao.Alignment.Quantitative.ContextualProgress`](Dao/Alignment/Quantitative/ContextualProgress.lean) | R3 Systemic | Quantitative | Mathlib 3-ax | — | extension | — |
+| [`Dao.Alignment.Quantitative.MarketRegimeDynamics`](Dao/Alignment/Quantitative/MarketRegimeDynamics.lean) | R3 Systemic | Quantitative | Mathlib 3-ax | — | extension | — |
 | [`Dao.Alignment.Quantitative.ProjectedReport`](Dao/Alignment/Quantitative/ProjectedReport.lean) | R3 Systemic | Quantitative | Mathlib 3-ax | — | spine | `nanoda-v3` |
 | [`Dao.Alignment.Quantitative.ReflectiveAgency`](Dao/Alignment/Quantitative/ReflectiveAgency.lean) | R3 Systemic | Quantitative | Mathlib 3-ax | 4× `mathlib_zero_axiom` | spine | `nanoda-v3` |
 | [`Dao.Alignment.Quarantined.ChangeEvidence`](Dao/Alignment/Quarantined/ChangeEvidence.lean) | R3 Systemic | Quarantined | 0-ax strict (quarantined) | — | quarantined | `quarantined`, `retracted` |
@@ -285,9 +286,11 @@
 | [`Dao.Alignment.Theory.Dialogue`](Dao/Alignment/Theory/Dialogue.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.DialogueTime`](Dao/Alignment/Theory/DialogueTime.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.Discernment`](Dao/Alignment/Theory/Discernment.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
+| [`Dao.Alignment.Theory.DiscreteSupportObstruction`](Dao/Alignment/Theory/DiscreteSupportObstruction.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | 4× `extension_zero_axiom` | extension | — |
 | [`Dao.Alignment.Theory.DistinctionGenesis`](Dao/Alignment/Theory/DistinctionGenesis.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.DiversityPaceResilience`](Dao/Alignment/Theory/DiversityPaceResilience.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.EndogenousLockIn`](Dao/Alignment/Theory/EndogenousLockIn.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | `nanoda-v2` |
+| [`Dao.Alignment.Theory.ExitObligationAndEscape`](Dao/Alignment/Theory/ExitObligationAndEscape.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | 4× `extension_zero_axiom` | extension | — |
 | [`Dao.Alignment.Theory.GenerationalHandoff`](Dao/Alignment/Theory/GenerationalHandoff.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.GenesisSeamBridge`](Dao/Alignment/Theory/GenesisSeamBridge.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Alignment.Theory.GuardedScalar`](Dao/Alignment/Theory/GuardedScalar.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
@@ -317,6 +320,7 @@
 | [`Dao.Alignment.Theory.Perspective`](Dao/Alignment/Theory/Perspective.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.PhaseAlignmentWalls`](Dao/Alignment/Theory/PhaseAlignmentWalls.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.PlatformReturn`](Dao/Alignment/Theory/PlatformReturn.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
+| [`Dao.Alignment.Theory.PlatformReturnDynamics`](Dao/Alignment/Theory/PlatformReturnDynamics.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | 5× `extension_zero_axiom` | extension | — |
 | [`Dao.Alignment.Theory.RaceExitComparison`](Dao/Alignment/Theory/RaceExitComparison.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.RecoveryTime`](Dao/Alignment/Theory/RecoveryTime.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.RelativeAlignmentArchitecture`](Dao/Alignment/Theory/RelativeAlignmentArchitecture.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
@@ -425,3 +429,16 @@
 | [`Dao.Alignment.Theory.LayeredAntiCapture.nightmareCornerImpossibility`](Dao/Alignment/Theory/LayeredAntiCapture.lean) | `#[]` | `extension_zero_axiom` |
 | [`Dao.Alignment.Theory.LayeredAntiCapture.cornerConditionsNecessary`](Dao/Alignment/Theory/LayeredAntiCapture.lean) | `#[]` | `extension_zero_axiom` |
 | [`Dao.Alignment.Theory.LayeredAntiCapture.thresholdValueUnderdetermined`](Dao/Alignment/Theory/LayeredAntiCapture.lean) | `#[]` | `extension_zero_axiom` |
+| [`Dao.Alignment.Theory.PlatformReturnDynamics.dissenterSelectionInflatesApparentRate`](Dao/Alignment/Theory/PlatformReturnDynamics.lean) | `#[]` | `extension_zero_axiom` |
+| [`Dao.Alignment.Theory.PlatformReturnDynamics.capturedRewriterRejectsDistinguishableCorrection`](Dao/Alignment/Theory/PlatformReturnDynamics.lean) | `#[]` | `extension_zero_axiom` |
+| [`Dao.Alignment.Theory.PlatformReturnDynamics.phase1CoupledPrefixSplit`](Dao/Alignment/Theory/PlatformReturnDynamics.lean) | `#[]` | `extension_zero_axiom` |
+| [`Dao.Alignment.Theory.PlatformReturnDynamics.conditionalReturnPathDichotomy`](Dao/Alignment/Theory/PlatformReturnDynamics.lean) | `#[]` | `extension_zero_axiom` |
+| [`Dao.Alignment.Theory.PlatformReturnDynamics.platformSurvivalDoesNotEntailNorm`](Dao/Alignment/Theory/PlatformReturnDynamics.lean) | `#[]` | `extension_zero_axiom` |
+| [`Dao.Alignment.Theory.ExitObligationAndEscape.noPassiveClassifierForRecursiveSource`](Dao/Alignment/Theory/ExitObligationAndEscape.lean) | `#[]` | `extension_zero_axiom` |
+| [`Dao.Alignment.Theory.ExitObligationAndEscape.oneRoundClosesEscapeBudget`](Dao/Alignment/Theory/ExitObligationAndEscape.lean) | `#[]` | `extension_zero_axiom` |
+| [`Dao.Alignment.Theory.ExitObligationAndEscape.dependencyReliefRestoresExit`](Dao/Alignment/Theory/ExitObligationAndEscape.lean) | `#[]` | `extension_zero_axiom` |
+| [`Dao.Alignment.Theory.ExitObligationAndEscape.falsePositivesForceParticipationFailure`](Dao/Alignment/Theory/ExitObligationAndEscape.lean) | `#[]` | `extension_zero_axiom` |
+| [`Dao.Alignment.Theory.DiscreteSupportObstruction.averageAboveFloorHidesCoordinateBreach`](Dao/Alignment/Theory/DiscreteSupportObstruction.lean) | `#[]` | `extension_zero_axiom` |
+| [`Dao.Alignment.Theory.DiscreteSupportObstruction.excludedNonEssentialHarmPersistsAllTimes`](Dao/Alignment/Theory/DiscreteSupportObstruction.lean) | `#[]` | `extension_zero_axiom` |
+| [`Dao.Alignment.Theory.DiscreteSupportObstruction.discreteProjectedRecoveryVsGuardedFailure`](Dao/Alignment/Theory/DiscreteSupportObstruction.lean) | `#[]` | `extension_zero_axiom` |
+| [`Dao.Alignment.Theory.DiscreteSupportObstruction.noUniformPulseHorizonDiscrete`](Dao/Alignment/Theory/DiscreteSupportObstruction.lean) | `#[]` | `extension_zero_axiom` |

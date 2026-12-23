@@ -145,7 +145,20 @@ private def policy : PolicySpec := {
     { name := `Dao.Alignment.Theory.LayeredAntiCapture.nonForkableSubstrateWall, maxAxioms := #[] },
     { name := `Dao.Alignment.Theory.LayeredAntiCapture.nightmareCornerImpossibility, maxAxioms := #[] },
     { name := `Dao.Alignment.Theory.LayeredAntiCapture.cornerConditionsNecessary, maxAxioms := #[] },
-    { name := `Dao.Alignment.Theory.LayeredAntiCapture.thresholdValueUnderdetermined, maxAxioms := #[] }
+    { name := `Dao.Alignment.Theory.LayeredAntiCapture.thresholdValueUnderdetermined, maxAxioms := #[] },
+    { name := `Dao.Alignment.Theory.PlatformReturnDynamics.dissenterSelectionInflatesApparentRate, maxAxioms := #[] },
+    { name := `Dao.Alignment.Theory.PlatformReturnDynamics.capturedRewriterRejectsDistinguishableCorrection, maxAxioms := #[] },
+    { name := `Dao.Alignment.Theory.PlatformReturnDynamics.phase1CoupledPrefixSplit, maxAxioms := #[] },
+    { name := `Dao.Alignment.Theory.PlatformReturnDynamics.conditionalReturnPathDichotomy, maxAxioms := #[] },
+    { name := `Dao.Alignment.Theory.PlatformReturnDynamics.platformSurvivalDoesNotEntailNorm, maxAxioms := #[] },
+    { name := `Dao.Alignment.Theory.ExitObligationAndEscape.noPassiveClassifierForRecursiveSource, maxAxioms := #[] },
+    { name := `Dao.Alignment.Theory.ExitObligationAndEscape.oneRoundClosesEscapeBudget, maxAxioms := #[] },
+    { name := `Dao.Alignment.Theory.ExitObligationAndEscape.dependencyReliefRestoresExit, maxAxioms := #[] },
+    { name := `Dao.Alignment.Theory.ExitObligationAndEscape.falsePositivesForceParticipationFailure, maxAxioms := #[] },
+    { name := `Dao.Alignment.Theory.DiscreteSupportObstruction.averageAboveFloorHidesCoordinateBreach, maxAxioms := #[] },
+    { name := `Dao.Alignment.Theory.DiscreteSupportObstruction.excludedNonEssentialHarmPersistsAllTimes, maxAxioms := #[] },
+    { name := `Dao.Alignment.Theory.DiscreteSupportObstruction.discreteProjectedRecoveryVsGuardedFailure, maxAxioms := #[] },
+    { name := `Dao.Alignment.Theory.DiscreteSupportObstruction.noUniformPulseHorizonDiscrete, maxAxioms := #[] }
   ]
 }
 
