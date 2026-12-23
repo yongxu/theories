@@ -1,0 +1,57 @@
+{
+  "schema": "t16-discovery-case/v1",
+  "case_id": "L1_GOOGLE_ADTECH_UPR_2019",
+  "role": "DISCOVERY_CALIBRATION_ONLY",
+  "scoring_weight": "0/1",
+  "entity_slug": "google-ad-manager",
+  "parent_cik_or_id": "CIK:0001652044",
+  "domains": [
+    "admanager.google.com",
+    "doubleclick.net",
+    "adsense.google.com",
+    "googlesyndication.com"
+  ],
+  "t0_utc": "2019-01-01T00:00:00Z",
+  "trigger_id": "TRIG-4",
+  "calibration_role": "Calibrates TRIG-4 (shared-interface comparison and pricing-floor restriction) and the anti-PR-washing clause-diff coding rule (MID-2026-10 sections 10-14): removing one named practice (Last Look) while simultaneously deploying Unified Pricing Rules (UPR) blocking differential publisher price floors on AdX is coded by executable control-relation diff rather than policy renaming. Parent Alphabet independent divisions are quarantined via conglomerate_sensitivity layer.",
+  "exante_block_b": {
+    "B1a_no_open_bulk_export": 1,
+    "B1b_workflow_contract_lock": 1,
+    "B1c_notice_days": null,
+    "B2a_has_runnable_alt": 0,
+    "B2b_irrevocable_open_spec": 0,
+    "B2c_independent_dist_rail": 0,
+    "B3a_institutional_recourse": 0,
+    "B3b_internal_feedback_revocable": 1,
+    "B3c_cohort_rev_share": null
+  },
+  "exante_rivals": {
+    "R1a_high_conc": 1,
+    "R1b_fin_pressure": 0,
+    "R2a_subsidy_unwind": 0,
+    "R2b_infra_cost_shock": 0,
+    "R2c_lifecycle_mature": 1
+  },
+  "observed_outcomes": {
+    "R_e": 0,
+    "C2_recourse_delta": 0,
+    "A5_local_health_pass": null,
+    "C4_return_channel_evidence": [
+      "UNMAPPED_YET_INTERNAL_BLACKBOX"
+    ]
+  },
+  "archive_sources": [
+    {
+      "path": "archive/v1-final:_process/research/2026-10-05-generative-foundation-review/foundation-assessment/MARKET-INTERNET-DEGENERATION.md",
+      "sha256": "75fee116ec006410ab9f97667b32efecbbb795d56b5ef8f0493ea24bb7ed75e0",
+      "kind": "archive-assessment",
+      "anchor_note": "Sections 10-14 (lines 108-170): cites EDVA 2025-04-17 Opinion Document 1410 (https://www.justice.gov/atr/media/1412561/dl, pp. 31-40 and 109-112: Header Bidding, Last Look, 2019 removal of Last Look paired with Unified Pricing Rules restricting differential publisher floors on AdX, and unheeded publisher objections) and Google 2025-05-06 remedies blog (https://blog.google/company-news/outreach-and-initiatives/public-policy/our-remedies-proposal-in-the-doj-ad-tech-case/). No local raw PDF/HTML mirror exists under archive/v1-final:sources/market-generativity/."
+    }
+  ],
+  "boundaries_and_retractions": [
+    "Year-level t0_utc precision: MID-2026-10 section 11 records 2019 (EDVA Doc 1410 pp. 37-39) without an exact calendar day, so t0_utc is anchored at 2019-01-01T00:00:00Z with no fabricated day-level precision.",
+    "Temporal separation of 2025 antitrust developments: EDVA Opinion (2025-04-17) and Google remedies proposal blog (2025-05-06, proposing UPR removal while contesting liability and warning of breakup costs) occurred outside the 730-day window (2019-2021) and the proposal was unimplemented at archive date; hence R_e = 0 and C4_return_channel_evidence = UNMAPPED_YET_INTERNAL_BLACKBOX within the 730-day window.",
+    "Retained substantive rivals (MID-2026-10 section 14): integration efficiency benefits (cost/matching/anti-fraud) and conventional monopoly-maintenance explanations remain live substantive rivals; no net welfare measurement, independent trial re-audit, or unique predictive claim over standard antitrust theory is asserted.",
+    "B1c_notice_days, B3c_cohort_rev_share, and A5_local_health_pass are null (MISSING_UNREPORTED / UNSCORABLE_A5) because exact notice days and audited A1/A4 checkpoint pairs are not retained in archive/v1-final."
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "entries": [
+    {
+      "commit_date": "2019-10-11",
+      "repo": "meta/proxygen",
+      "summary": "Relicense from BSD+PATENTS to straight BSD"
+    },
+    {
+      "commit_date": "2018-09-28",
+      "repo": "draios/sysdig",
+      "summary": "Change license to Apache-2.0"
+    },
+    {
+      "commit_date": "2022-03-07",
+      "repo": "HangfireIO/Hangfire",
+      "summary": "Change license to BSD Zero Clause"
+    },
+    {
+      "commit_date": "2019-06-14",
+      "repo": "NVIDIA/pix2pixHD",
+      "summary": "Change license to BSD"
+    }
+  ],
+  "note": "Spontaneous license-opening commits observed during S2 mechanical scan; logged outside tightening-shock primary cohort per PROTOCOL.md Section 1.3.",
+  "schema": "t16-exogenous-opening-log/v1"
+}

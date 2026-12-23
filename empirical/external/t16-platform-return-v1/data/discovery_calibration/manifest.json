@@ -1,0 +1,300 @@
+{
+  "schema": "t16-discovery-manifest/v1",
+  "role": "DISCOVERY_CALIBRATION_ONLY",
+  "scoring_weight": "0/1",
+  "protocol_ref": "empirical/external/t16-platform-return-v1/PROTOCOL.md",
+  "archive_tag": "archive/v1-final",
+  "primary_narrative_source": {
+    "path": "archive/v1-final:_process/research/2026-10-05-generative-foundation-review/foundation-assessment/MARKET-INTERNET-DEGENERATION.md",
+    "sha256": "75fee116ec006410ab9f97667b32efecbbb795d56b5ef8f0493ea24bb7ed75e0",
+    "bytes": 109255
+  },
+  "cases": [
+    "reddit_apollo_narwhal.json",
+    "dnd_ogl_cc.json",
+    "google_adtech_upr.json",
+    "libreoffice_tdf_fork.json"
+  ],
+  "quarantine": {
+    "entity_slugs": [
+      "adsense",
+      "adx",
+      "apache-openoffice",
+      "apollo",
+      "dnd",
+      "dndbeyond",
+      "document-foundation",
+      "doubleclick",
+      "dungeons-and-dragons",
+      "google-ad-manager",
+      "google-ad-tech",
+      "google-adx",
+      "hasbro",
+      "libreoffice",
+      "narwhal",
+      "openoffice",
+      "openoffice-org",
+      "reddit",
+      "tdf",
+      "the-document-foundation",
+      "wizards-of-the-coast"
+    ],
+    "parent_ciks_or_ids": [
+      "0000046080",
+      "0001341439",
+      "0001652044",
+      "0001713445",
+      "CIK:0000046080",
+      "CIK:0001341439",
+      "CIK:0001652044",
+      "CIK:0001713445",
+      "alphabet",
+      "alphabet-inc",
+      "document-foundation",
+      "google",
+      "hasbro",
+      "hasbro-inc",
+      "oracle",
+      "oracle-corp",
+      "oracle-corporation",
+      "reddit",
+      "reddit-inc",
+      "tdf",
+      "the-document-foundation",
+      "wizards-of-the-coast"
+    ],
+    "domains": [
+      "admanager.google.com",
+      "adsense.google.com",
+      "apolloapp.io",
+      "dndbeyond.com",
+      "documentfoundation.org",
+      "doubleclick.net",
+      "googlesyndication.com",
+      "hasbro.com",
+      "libreoffice.org",
+      "openoffice.org",
+      "reddit.com",
+      "redditinc.com",
+      "wizards.com"
+    ],
+    "source_sha256s": [
+      "0fc2949897365be5c44c5896ecf6e594ff554086e64ce21e9e90839e3889134c",
+      "1a8ecb6a7b754d700cf577ceb2ea058c8f55016141f05e232a4685b959856c24",
+      "227edc303202444bfb1ee88b72f8dadcbe5ec02947be3539374b59389b36ba78",
+      "317dd143aba165f5cdffd06161b5c5bae3a6469bd6894ac722570c74ec5d76ca",
+      "3880df742d6d38674f9ae78798bbd5e7f0140a63ea89aeacabe9109a3725111f",
+      "39e935ff5c9d4ee9f0f06949a57f9965e630f287a0f327cb487f895fd7835697",
+      "3c2d1ddd0c78c65e9e4d29c5ceb12d609497d629bb6fa076835dd967c5eb31f9",
+      "3c3a84e4d311db06c28516cb659b4de6af9f49e1b2dd6be941f7693787d9ffc5",
+      "450e528c0d5dfa9d2217af65eaea54aa6bb630fdcbc57f063b876557bf2b1311",
+      "45374596b090db2ee52af3a0ad0c5ba96fb6d8e012dbc30776ce74c6e1a20063",
+      "48b85c0608701a560cfa3e48bf83e4be59e488c6ee54abbbe9d6cf53faa6bb69",
+      "4a6090f630c67758c1cbe9f50e2b34a36b3117d4c426eec89142689ec9f486d1",
+      "504944b79a3cb7fd2df45161f2034a8627233577d0d1707f742b1c003909b99a",
+      "59617d7cb1aefb29b7204e65fa98358a6d9bff71b6f646530bb08b7b959d15f3",
+      "68bac83fbee628eb9dce51bd600b13e72562c9b2e3104770fc36022efe525c74",
+      "6fb9daaef750d7d2ee989ef64344af4e270adbe6dda363e01883afc3a9a05dd2",
+      "72e0df3e39c2cffbd12c0ba6aa069c7e723a56c38195e431b435329e54d85d94",
+      "753b8ddeae8279cd5cb8da63c85eee5e924bea44d720c1ac8ef6f81ffe1ec3ab",
+      "75fee116ec006410ab9f97667b32efecbbb795d56b5ef8f0493ea24bb7ed75e0",
+      "894bf245aa6cc9597eb55a53035c3f215cf195c674c08269c78f57d98681fa03",
+      "b10d071cd787eb2141e6c77e714a56a00c62b50bd1e742ba5805c446dc3987c7",
+      "cbf044e7780ca06c013baf2d88e2f21dff780b35a61a35183f5aee763fbd249f"
+    ],
+    "conglomerate_sensitivity_parents": [
+      "alphabet",
+      "oracle"
+    ],
+    "conglomerate_sensitivity_parent_ciks": {
+      "alphabet": "CIK:0001652044",
+      "oracle": "CIK:0001341439"
+    }
+  },
+  "archive_sources_inventory": [
+    {
+      "path": "archive/v1-final:_process/research/2026-10-05-generative-foundation-review/foundation-assessment/MARKET-INTERNET-DEGENERATION.md",
+      "sha256": "75fee116ec006410ab9f97667b32efecbbb795d56b5ef8f0493ea24bb7ed75e0",
+      "bytes": 109255,
+      "case_ids": [
+        "L1_REDDIT_APOLLO_NARWHAL_2023",
+        "L1_DND_OGL_CC_2023",
+        "L1_GOOGLE_ADTECH_UPR_2019",
+        "L1_LIBREOFFICE_TDF_FORK_2010"
+      ]
+    },
+    {
+      "path": "archive/v1-final:experiments/market-generativity/formation-correspondence/api-transition-source-checks.json",
+      "sha256": "cbf044e7780ca06c013baf2d88e2f21dff780b35a61a35183f5aee763fbd249f",
+      "bytes": 3490,
+      "case_ids": [
+        "L1_REDDIT_APOLLO_NARWHAL_2023"
+      ]
+    },
+    {
+      "path": "archive/v1-final:experiments/market-generativity/formation-correspondence/libreoffice-source-checks.json",
+      "sha256": "45374596b090db2ee52af3a0ad0c5ba96fb6d8e012dbc30776ce74c6e1a20063",
+      "bytes": 2370,
+      "case_ids": [
+        "L1_LIBREOFFICE_TDF_FORK_2010"
+      ]
+    },
+    {
+      "path": "archive/v1-final:sources/market-generativity/api-transition/2023-06-08-apollo-plan.web.txt",
+      "sha256": "72e0df3e39c2cffbd12c0ba6aa069c7e723a56c38195e431b435329e54d85d94",
+      "bytes": 34857,
+      "case_ids": [
+        "L1_REDDIT_APOLLO_NARWHAL_2023"
+      ]
+    },
+    {
+      "path": "archive/v1-final:sources/market-generativity/api-transition/2023-06-08-narwhal-unfinished.web.txt",
+      "sha256": "6fb9daaef750d7d2ee989ef64344af4e270adbe6dda363e01883afc3a9a05dd2",
+      "bytes": 27355,
+      "case_ids": [
+        "L1_REDDIT_APOLLO_NARWHAL_2023"
+      ]
+    },
+    {
+      "path": "archive/v1-final:sources/market-generativity/api-transition/2023-06-15-reddit-facts.html",
+      "sha256": "317dd143aba165f5cdffd06161b5c5bae3a6469bd6894ac722570c74ec5d76ca",
+      "bytes": 64020,
+      "case_ids": [
+        "L1_REDDIT_APOLLO_NARWHAL_2023"
+      ]
+    },
+    {
+      "path": "archive/v1-final:sources/market-generativity/api-transition/2023-06-27-narwhal-bridge.web.txt",
+      "sha256": "b10d071cd787eb2141e6c77e714a56a00c62b50bd1e742ba5805c446dc3987c7",
+      "bytes": 26547,
+      "case_ids": [
+        "L1_REDDIT_APOLLO_NARWHAL_2023"
+      ]
+    },
+    {
+      "path": "archive/v1-final:sources/market-generativity/api-transition/2023-09-27-narwhal-release.web.txt",
+      "sha256": "3c2d1ddd0c78c65e9e4d29c5ceb12d609497d629bb6fa076835dd967c5eb31f9",
+      "bytes": 27637,
+      "case_ids": [
+        "L1_REDDIT_APOLLO_NARWHAL_2023"
+      ]
+    },
+    {
+      "path": "archive/v1-final:sources/market-generativity/api-transition/2023-10-09-narwhal-pricing.web.txt",
+      "sha256": "894bf245aa6cc9597eb55a53035c3f215cf195c674c08269c78f57d98681fa03",
+      "bytes": 26875,
+      "case_ids": [
+        "L1_REDDIT_APOLLO_NARWHAL_2023"
+      ]
+    },
+    {
+      "path": "archive/v1-final:sources/market-generativity/api-transition/README.md",
+      "sha256": "39e935ff5c9d4ee9f0f06949a57f9965e630f287a0f327cb487f895fd7835697",
+      "bytes": 5289,
+      "case_ids": [
+        "L1_REDDIT_APOLLO_NARWHAL_2023"
+      ]
+    },
+    {
+      "path": "archive/v1-final:sources/market-generativity/api-transition/apollo-homepage.html",
+      "sha256": "3880df742d6d38674f9ae78798bbd5e7f0140a63ea89aeacabe9109a3725111f",
+      "bytes": 4332,
+      "case_ids": [
+        "L1_REDDIT_APOLLO_NARWHAL_2023"
+      ]
+    },
+    {
+      "path": "archive/v1-final:sources/market-generativity/api-transition/manifest.json",
+      "sha256": "4a6090f630c67758c1cbe9f50e2b34a36b3117d4c426eec89142689ec9f486d1",
+      "bytes": 4332,
+      "case_ids": [
+        "L1_REDDIT_APOLLO_NARWHAL_2023"
+      ]
+    },
+    {
+      "path": "archive/v1-final:sources/market-generativity/api-transition/post-dates.web.txt",
+      "sha256": "227edc303202444bfb1ee88b72f8dadcbe5ec02947be3539374b59389b36ba78",
+      "bytes": 32331,
+      "case_ids": [
+        "L1_REDDIT_APOLLO_NARWHAL_2023"
+      ]
+    },
+    {
+      "path": "archive/v1-final:sources/market-generativity/libreoffice-formation/2010-09-28-launch.html",
+      "sha256": "504944b79a3cb7fd2df45161f2034a8627233577d0d1707f742b1c003909b99a",
+      "bytes": 15407,
+      "case_ids": [
+        "L1_LIBREOFFICE_TDF_FORK_2010"
+      ]
+    },
+    {
+      "path": "archive/v1-final:sources/market-generativity/libreoffice-formation/2011-01-25-first-stable.html",
+      "sha256": "3c3a84e4d311db06c28516cb659b4de6af9f49e1b2dd6be941f7693787d9ffc5",
+      "bytes": 187265,
+      "case_ids": [
+        "L1_LIBREOFFICE_TDF_FORK_2010"
+      ]
+    },
+    {
+      "path": "archive/v1-final:sources/market-generativity/libreoffice-formation/2011-02-25-endowment.html",
+      "sha256": "753b8ddeae8279cd5cb8da63c85eee5e924bea44d720c1ac8ef6f81ffe1ec3ab",
+      "bytes": 89341,
+      "case_ids": [
+        "L1_LIBREOFFICE_TDF_FORK_2010"
+      ]
+    },
+    {
+      "path": "archive/v1-final:sources/market-generativity/libreoffice-formation/2011-03-22-continued-release.html",
+      "sha256": "59617d7cb1aefb29b7204e65fa98358a6d9bff71b6f646530bb08b7b959d15f3",
+      "bytes": 120363,
+      "case_ids": [
+        "L1_LIBREOFFICE_TDF_FORK_2010"
+      ]
+    },
+    {
+      "path": "archive/v1-final:sources/market-generativity/libreoffice-formation/2011-03-31-ubuntu-beta.html",
+      "sha256": "450e528c0d5dfa9d2217af65eaea54aa6bb630fdcbc57f063b876557bf2b1311",
+      "bytes": 14814,
+      "case_ids": [
+        "L1_LIBREOFFICE_TDF_FORK_2010"
+      ]
+    },
+    {
+      "path": "archive/v1-final:sources/market-generativity/libreoffice-formation/2012-02-20-incorporation.html",
+      "sha256": "68bac83fbee628eb9dce51bd600b13e72562c9b2e3104770fc36022efe525c74",
+      "bytes": 106428,
+      "case_ids": [
+        "L1_LIBREOFFICE_TDF_FORK_2010"
+      ]
+    },
+    {
+      "path": "archive/v1-final:sources/market-generativity/libreoffice-formation/2012-10-apache-continuation.html",
+      "sha256": "48b85c0608701a560cfa3e48bf83e4be59e488c6ee54abbbe9d6cf53faa6bb69",
+      "bytes": 163810,
+      "case_ids": [
+        "L1_LIBREOFFICE_TDF_FORK_2010"
+      ]
+    },
+    {
+      "path": "archive/v1-final:sources/market-generativity/libreoffice-formation/README.md",
+      "sha256": "0fc2949897365be5c44c5896ecf6e594ff554086e64ce21e9e90839e3889134c",
+      "bytes": 3432,
+      "case_ids": [
+        "L1_LIBREOFFICE_TDF_FORK_2010"
+      ]
+    },
+    {
+      "path": "archive/v1-final:sources/market-generativity/libreoffice-formation/manifest.json",
+      "sha256": "1a8ecb6a7b754d700cf577ceb2ea058c8f55016141f05e232a4685b959856c24",
+      "bytes": 4348,
+      "case_ids": [
+        "L1_LIBREOFFICE_TDF_FORK_2010"
+      ]
+    }
+  ],
+  "notes": [
+    "Layer 1 Discovery/Calibration pack is physically isolated from Layer 2 held-out validation and carries fixed scoring_weight 0/1.",
+    "Zero parameters or fitted thresholds are exported from Layer 1 to Layer 2.",
+    "D&D OGL and Google Ad-Tech had no local raw HTML/PDF source pack under archive/v1-final:sources/market-generativity/; their archived anchor is MARKET-INTERNET-DEGENERATION.md plus the primary URLs cited therein."
+  ]
+}

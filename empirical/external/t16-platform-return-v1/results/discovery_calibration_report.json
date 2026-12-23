@@ -1,0 +1,98 @@
+{
+  "cases": [
+    {
+      "S_recourse": "0/1",
+      "archive_source_count": 12,
+      "case_id": "L1_REDDIT_APOLLO_NARWHAL_2023",
+      "crucibles": {
+        "D1": false,
+        "D2": false,
+        "D3": true,
+        "D3_disagree": true,
+        "D_R1_disagree": false
+      },
+      "entity_slug": "reddit",
+      "observed_C2": 0,
+      "observed_R_e": 0,
+      "pred_M_RP": 1,
+      "pred_R1": 1,
+      "pred_R2": 0,
+      "regime": "LOW_RECOURSE_LOCKED",
+      "role": "DISCOVERY_CALIBRATION_ONLY",
+      "scoring_weight": "0/1"
+    },
+    {
+      "S_recourse": "2/3",
+      "archive_source_count": 1,
+      "case_id": "L1_DND_OGL_CC_2023",
+      "crucibles": {
+        "D1": true,
+        "D2": false,
+        "D3": false,
+        "D3_disagree": true,
+        "D_R1_disagree": true
+      },
+      "entity_slug": "wizards-of-the-coast",
+      "observed_C2": 1,
+      "observed_R_e": -1,
+      "pred_M_RP": -1,
+      "pred_R1": 1,
+      "pred_R2": 0,
+      "regime": "HIGH_RECOURSE_CONTESTABLE",
+      "role": "DISCOVERY_CALIBRATION_ONLY",
+      "scoring_weight": "0/1"
+    },
+    {
+      "S_recourse": "0/1",
+      "archive_source_count": 1,
+      "case_id": "L1_GOOGLE_ADTECH_UPR_2019",
+      "crucibles": {
+        "D1": false,
+        "D2": true,
+        "D3": false,
+        "D3_disagree": true,
+        "D_R1_disagree": true
+      },
+      "entity_slug": "google-ad-manager",
+      "observed_C2": 0,
+      "observed_R_e": 0,
+      "pred_M_RP": 1,
+      "pred_R1": 0,
+      "pred_R2": 0,
+      "regime": "LOW_RECOURSE_LOCKED",
+      "role": "DISCOVERY_CALIBRATION_ONLY",
+      "scoring_weight": "0/1"
+    },
+    {
+      "S_recourse": "5/6",
+      "archive_source_count": 11,
+      "case_id": "L1_LIBREOFFICE_TDF_FORK_2010",
+      "crucibles": {
+        "D1": false,
+        "D2": false,
+        "D3": false,
+        "D3_disagree": true,
+        "D_R1_disagree": true
+      },
+      "entity_slug": "openoffice",
+      "observed_C2": 1,
+      "observed_R_e": -1,
+      "pred_M_RP": -1,
+      "pred_R1": 0,
+      "pred_R2": 0,
+      "regime": "HIGH_RECOURSE_CONTESTABLE",
+      "role": "DISCOVERY_CALIBRATION_ONLY",
+      "scoring_weight": "0/1"
+    }
+  ],
+  "parameters_exported_to_layer2": {},
+  "quarantine_counts": {
+    "domains": 13,
+    "entity_slugs": 21,
+    "parent_ciks_or_ids": 22,
+    "source_sha256s": 22
+  },
+  "role": "DISCOVERY_CALIBRATION_ONLY",
+  "schema": "t16-discovery-calibration-report/v1",
+  "scoring_weight": "0/1"
+}

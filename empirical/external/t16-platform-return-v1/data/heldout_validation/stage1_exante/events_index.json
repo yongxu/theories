@@ -1,0 +1,903 @@
+{
+  "events": [
+    {
+      "conglomerate_sensitivity": false,
+      "domains": [
+        "fb.com",
+        "facebook.com",
+        "developers.facebook.com"
+      ],
+      "entity_slug": "meta",
+      "event_id": "S1_META_GRAPH_API_2018",
+      "interface_cluster": "facebook-instagram-graph-api",
+      "parent_cik_or_id": "CIK:0001326801",
+      "snapshot_dir": "raw_snapshots/S1_META_GRAPH_API_2018",
+      "stage1_artifacts": [
+        {
+          "artifact_id": "S1_META_GRAPH_API_2018__t0_announcement",
+          "captured_utc": "2026-12-23T06:12:00Z",
+          "event_date_utc": "2018-04-04T18:42:03Z",
+          "sha256": "4db70cb7f4f29ddbc90304289794e625c99b62a58a87bc0b0f6952fac5629aa7",
+          "stage": "STAGE1_EXANTE",
+          "url_or_ref": "https://web.archive.org/web/20180404184203id_/https://newsroom.fb.com/news/2018/04/restricting-data-access/"
+        }
+      ],
+      "stratum": "S1",
+      "t0_utc": "2018-04-04T18:42:03Z",
+      "trigger_id": "TRIG-1"
+    },
+    {
+      "conglomerate_sensitivity": false,
+      "domains": [
+        "twitter.com",
+        "developer.twitter.com"
+      ],
+      "entity_slug": "twitter",
+      "event_id": "S1_TWITTER_STREAMS_2018",
+      "interface_cluster": "twitter-developer-api",
+      "parent_cik_or_id": "CIK:0001418091",
+      "snapshot_dir": "raw_snapshots/S1_TWITTER_STREAMS_2018",
+      "stage1_artifacts": [
+        {
+          "artifact_id": "S1_TWITTER_STREAMS_2018__t0_announcement",
+          "captured_utc": "2026-12-23T06:12:00Z",
+          "event_date_utc": "2018-07-24T18:00:00Z",
+          "sha256": "886c4381789a00b22021df04daef857ffab7c8faa400c0709e1337c7daf934dd",
+          "stage": "STAGE1_EXANTE",
+          "url_or_ref": "https://web.archive.org/web/20180802202339id_/https://blog.twitter.com/developer/en_us/topics/tools/2018/new-developer-requirements-to-protect-our-platform.html"
+        }
+      ],
+      "stratum": "S1",
+      "t0_utc": "2018-07-24T18:00:00Z",
+      "trigger_id": "TRIG-1"
+    },
+    {
+      "conglomerate_sensitivity": false,
+      "domains": [
+        "blizzard.com",
+        "activisionblizzard.com"
+      ],
+      "entity_slug": "activision-blizzard",
+      "event_id": "S1_ACTV_WC3_CUSTOM_2020",
+      "interface_cluster": "warcraft3-custom-games",
+      "parent_cik_or_id": "CIK:0000718877",
+      "snapshot_dir": "raw_snapshots/S1_ACTV_WC3_CUSTOM_2020",
+      "stage1_artifacts": [
+        {
+          "artifact_id": "S1_ACTV_WC3_CUSTOM_2020__t0_policy",
+          "captured_utc": "2026-12-23T06:12:00Z",
+          "event_date_utc": "2020-01-28T23:00:00Z",
+          "sha256": "b18320a478be3e0c232c5990988aa9713c26b730683f5c902288bd3703d802e9",
+          "stage": "STAGE1_EXANTE",
+          "url_or_ref": "https://web.archive.org/web/20200129210850id_/https://www.blizzard.com/en-us/legal/2749df07-2b53-4990-b75e-a7cb3610318b/custom-game-acceptable-use-policy"
+        }
+      ],
+      "stratum": "S1",
+      "t0_utc": "2020-01-28T23:00:00Z",
+      "trigger_id": "TRIG-3"
+    },
+    {
+      "conglomerate_sensitivity": false,
+      "domains": [
+        "autodesk.com"
+      ],
+      "entity_slug": "autodesk",
+      "event_id": "S1_AUTODESK_FUSION360_2020",
+      "interface_cluster": "fusion360-personal-license",
+      "parent_cik_or_id": "CIK:0000769397",
+      "snapshot_dir": "raw_snapshots/S1_AUTODESK_FUSION360_2020",
+      "stage1_artifacts": [
+        {
+          "artifact_id": "S1_AUTODESK_FUSION360_2020__t0_announcement",
+          "captured_utc": "2026-12-23T06:12:00Z",
+          "event_date_utc": "2020-09-16T15:32:17Z",
+          "sha256": "4fac15346d31a186e75453aacdbef14319021fb37bf7da2cb408d7ba21bb2b88",
+          "stage": "STAGE1_EXANTE",
+          "url_or_ref": "https://web.archive.org/web/20200916153217id_/https://www.autodesk.com/products/fusion-360/blog/changes-to-fusion-360-for-personal-use/"
+        }
+      ],
+      "stratum": "S1",
+      "t0_utc": "2020-09-16T15:32:17Z",
+      "trigger_id": "TRIG-4"
+    },
+    {
+      "conglomerate_sensitivity": false,
+      "domains": [
+        "redhat.com",
+        "centos.org"
+      ],
+      "entity_slug": "red-hat",
+      "event_id": "S1_REDHAT_CENTOS8_2020",
+      "interface_cluster": "centos-linux-downstream",
+      "parent_cik_or_id": "CIK:0000051143",
+      "snapshot_dir": "raw_snapshots/S1_REDHAT_CENTOS8_2020",
+      "stage1_artifacts": [
+        {
+          "artifact_id": "S1_REDHAT_CENTOS8_2020__t0_announcement",
+          "captured_utc": "2026-12-23T06:12:00Z",
+          "event_date_utc": "2020-12-08T14:02:10Z",
+          "sha256": "80da7c9aadd85a33f52389f3c7e0966f7d2afd89db6a8fc4afd540bec4e931e3",
+          "stage": "STAGE1_EXANTE",
+          "url_or_ref": "https://web.archive.org/web/20201208140210id_/https://www.redhat.com/en/blog/centos-stream-building-innovative-future-enterprise-linux"
+        }
+      ],
+      "stratum": "S1",
+      "t0_utc": "2020-12-08T14:02:10Z",
+      "trigger_id": "TRIG-3"
+    },
+    {
+      "conglomerate_sensitivity": false,
+      "domains": [
+        "devblogs.microsoft.com",
+        "microsoft.com"
+      ],
+      "entity_slug": "microsoft",
+      "event_id": "S1_MSFT_DOTNET_HOTRELOAD_2021",
+      "interface_cluster": "dotnet-sdk-hotreload",
+      "parent_cik_or_id": "CIK:0000789019",
+      "snapshot_dir": "raw_snapshots/S1_MSFT_DOTNET_HOTRELOAD_2021",
+      "stage1_artifacts": [
+        {
+          "artifact_id": "S1_MSFT_DOTNET_HOTRELOAD_2021__t0_announcement",
+          "captured_utc": "2026-12-23T06:12:00Z",
+          "event_date_utc": "2021-10-20T18:53:33Z",
+          "sha256": "72da80a895a80cbd45c56e3fa543437375880202ed966d5c93d068e88fc60365",
+          "stage": "STAGE1_EXANTE",
+          "url_or_ref": "https://web.archive.org/web/20211020185333id_/https://devblogs.microsoft.com/dotnet/update-on-net-hot-reload-progress-and-visual-studio-2022-highlights/"
+        }
+      ],
+      "stratum": "S1",
+      "t0_utc": "2021-10-20T18:53:33Z",
+      "trigger_id": "TRIG-3"
+    },
+    {
+      "conglomerate_sensitivity": false,
+      "domains": [
+        "slack.com",
+        "salesforce.com"
+      ],
+      "entity_slug": "salesforce-slack",
+      "event_id": "S1_SALESFORCE_SLACK_90D_2022",
+      "interface_cluster": "slack-free-workspace",
+      "parent_cik_or_id": "CIK:0001108524",
+      "snapshot_dir": "raw_snapshots/S1_SALESFORCE_SLACK_90D_2022",
+      "stage1_artifacts": [
+        {
+          "artifact_id": "S1_SALESFORCE_SLACK_90D_2022__t0_announcement",
+          "captured_utc": "2026-12-23T06:12:00Z",
+          "event_date_utc": "2022-07-18T20:39:35Z",
+          "sha256": "0a79ea522c17bc7de9a9a157a0b64fff1eb922adba493eb03be8233081bf09a6",
+          "stage": "STAGE1_EXANTE",
+          "url_or_ref": "https://web.archive.org/web/20220718203935id_/https://slack.com/blog/news/pricing-and-plan-updates"
+        }
+      ],
+      "stratum": "S1",
+      "t0_utc": "2022-07-18T20:39:35Z",
+      "trigger_id": "TRIG-1"
+    },
+    {
+      "conglomerate_sensitivity": false,
+      "domains": [
+        "heroku.com",
+        "blog.heroku.com"
+      ],
+      "entity_slug": "salesforce-heroku",
+      "event_id": "S1_SALESFORCE_HEROKU_FREE_2022",
+      "interface_cluster": "heroku-paas-free-tier",
+      "parent_cik_or_id": "CIK:0001108524",
+      "snapshot_dir": "raw_snapshots/S1_SALESFORCE_HEROKU_FREE_2022",
+      "stage1_artifacts": [
+        {
+          "artifact_id": "S1_SALESFORCE_HEROKU_FREE_2022__t0_announcement",
+          "captured_utc": "2026-12-23T06:12:00Z",
+          "event_date_utc": "2022-08-25T15:00:40Z",
+          "sha256": "d7f1438c613c1743be26c028fce12b139be22ca05e9fd062d0b172c742286045",
+          "stage": "STAGE1_EXANTE",
+          "url_or_ref": "https://web.archive.org/web/20220825150040id_/https://blog.heroku.com/next-chapter"
+        }
+      ],
+      "stratum": "S1",
+      "t0_utc": "2022-08-25T15:00:40Z",
+      "trigger_id": "TRIG-1"
+    },
+    {
+      "conglomerate_sensitivity": false,
+      "domains": [
+        "twitter.com",
+        "developer.twitter.com"
+      ],
+      "entity_slug": "twitter",
+      "event_id": "S1_TWITTER_PAID_API_2023",
+      "interface_cluster": "twitter-developer-api",
+      "parent_cik_or_id": "CIK:0001418091",
+      "snapshot_dir": "raw_snapshots/S1_TWITTER_PAID_API_2023",
+      "stage1_artifacts": [
+        {
+          "artifact_id": "S1_TWITTER_PAID_API_2023__t0_api_docs",
+          "captured_utc": "2026-12-23T06:12:00Z",
+          "event_date_utc": "2023-02-02T10:41:01Z",
+          "sha256": "afd4f6348e09abe399880510cd6d33ba84f278e0ed8046aba3e33cd8c915d218",
+          "stage": "STAGE1_EXANTE",
+          "url_or_ref": "https://web.archive.org/web/20230202104101id_/https://developer.twitter.com/en/docs/twitter-api"
+        }
+      ],
+      "stratum": "S1",
+      "t0_utc": "2023-02-02T10:41:01Z",
+      "trigger_id": "TRIG-1"
+    },
+    {
+      "conglomerate_sensitivity": false,
+      "domains": [
+        "redhat.com"
+      ],
+      "entity_slug": "red-hat",
+      "event_id": "S1_REDHAT_RHEL_SRC_2023",
+      "interface_cluster": "centos-linux-downstream",
+      "parent_cik_or_id": "CIK:0000051143",
+      "snapshot_dir": "raw_snapshots/S1_REDHAT_RHEL_SRC_2023",
+      "stage1_artifacts": [
+        {
+          "artifact_id": "S1_REDHAT_RHEL_SRC_2023__t0_announcement",
+          "captured_utc": "2026-12-23T06:12:00Z",
+          "event_date_utc": "2023-06-21T11:31:45Z",
+          "sha256": "21dea057e14fc1d9526310f6607dfd620ca1a62474dc8f7f8cadaa35f9c1fe62",
+          "stage": "STAGE1_EXANTE",
+          "url_or_ref": "https://web.archive.org/web/20230621113145id_/https://www.redhat.com/en/blog/furthering-evolution-centos-stream"
+        }
+      ],
+      "stratum": "S1",
+      "t0_utc": "2023-06-21T11:31:45Z",
+      "trigger_id": "TRIG-3"
+    },
+    {
+      "conglomerate_sensitivity": false,
+      "domains": [
+        "adobe.com"
+      ],
+      "entity_slug": "adobe",
+      "event_id": "S1_ADOBE_TOS_2024",
+      "interface_cluster": "creative-cloud-terms",
+      "parent_cik_or_id": "CIK:0000796343",
+      "snapshot_dir": "raw_snapshots/S1_ADOBE_TOS_2024",
+      "stage1_artifacts": [
+        {
+          "artifact_id": "S1_ADOBE_TOS_2024__t0_terms",
+          "captured_utc": "2026-12-23T06:12:00Z",
+          "event_date_utc": "2024-06-01T10:17:17Z",
+          "sha256": "409a98a60a28282046e4fc6e47098080dcaccd3513b1038cc1d1bdb82110e5bb",
+          "stage": "STAGE1_EXANTE",
+          "url_or_ref": "https://web.archive.org/web/20240601101717id_/https://www.adobe.com/legal/terms.html"
+        }
+      ],
+      "stratum": "S1",
+      "t0_utc": "2024-06-01T10:17:17Z",
+      "trigger_id": "TRIG-3"
+    },
+    {
+      "conglomerate_sensitivity": false,
+      "domains": [
+        "mongodb.com",
+        "github.com/mongodb/mongo"
+      ],
+      "entity_slug": "mongodb",
+      "event_id": "S2_MONGODB_SSPL_2018",
+      "interface_cluster": "mongodb-server-license",
+      "parent_cik_or_id": "CIK:0001441816",
+      "snapshot_dir": "raw_snapshots/S2_MONGODB_SSPL_2018",
+      "stage1_artifacts": [
+        {
+          "artifact_id": "S2_MONGODB_SSPL_2018__pre_2018_stars_proof",
+          "captured_utc": "2026-12-23T06:12:00Z",
+          "event_date_utc": "2017-12-31T23:59:59Z",
+          "sha256": "80ffdc9547e0b1fe7ff7cf1b8ab0a8ce704bc2c5dd661ed877e22ca189294080",
+          "stage": "STAGE1_EXANTE",
+          "url_or_ref": "raw_snapshots/S2_MONGODB_SSPL_2018/pre_2018_stars_proof.json"
+        },
+        {
+          "artifact_id": "S2_MONGODB_SSPL_2018__pre_t0_contributors_u_pre",
+          "captured_utc": "2026-12-23T06:12:00Z",
+          "event_date_utc": "2018-10-16T13:06:34Z",
+          "sha256": "aa06ef6a466863330007fa86403ac0d749d0a459b2ff76c8bb50e1d77ed67ac5",
+          "stage": "STAGE1_EXANTE",
+          "url_or_ref": "raw_snapshots/S2_MONGODB_SSPL_2018/pre_t0_contributors_u_pre.json"
+        },
+        {
+          "artifact_id": "S2_MONGODB_SSPL_2018__t0_license_commit",
+          "captured_utc": "2026-12-23T06:12:00Z",
+          "event_date_utc": "2018-10-16T13:06:34Z",
+          "sha256": "0169cc531d3149c585ba7f6ebca5071d68eec18f82c31685997c977f0f5859b5",
+          "stage": "STAGE1_EXANTE",
+          "url_or_ref": "https://github.com/mongodb/mongo/commit/5851c89496"
+        }
+      ],
+      "stratum": "S2",
+      "t0_utc": "2018-10-16T13:06:34Z",
+      "trigger_id": "TRIG-3"
+    },
+    {
+      "conglomerate_sensitivity": false,
+      "domains": [
+        "cockroachlabs.com",
+        "github.com/cockroachdb/cockroach"
+      ],
+      "entity_slug": "cockroachdb",
+      "event_id": "S2_COCKROACHDB_BSL_2019",
+      "interface_cluster": "cockroachdb-license",
+      "parent_cik_or_id": "PRIVATE_COCKROACH_LABS",
+      "snapshot_dir": "raw_snapshots/S2_COCKROACHDB_BSL_2019",
+      "stage1_artifacts": [
+        {
+          "artifact_id": "S2_COCKROACHDB_BSL_2019__pre_2018_stars_proof",
+          "captured_utc": "2026-12-23T06:12:00Z",
+          "event_date_utc": "2017-12-31T23:59:59Z",
+          "sha256": "2049d55225f866abb1c9815dd85c0a0009366c8da45018ae17fe02f30a5ae04c",
+          "stage": "STAGE1_EXANTE",
+          "url_or_ref": "raw_snapshots/S2_COCKROACHDB_BSL_2019/pre_2018_stars_proof.json"
+        },
+        {
+          "artifact_id": "S2_COCKROACHDB_BSL_2019__pre_t0_contributors_u_pre",
+          "captured_utc": "2026-12-23T06:12:00Z",
+          "event_date_utc": "2019-06-04T17:07:36Z",
+          "sha256": "d2a39b91c03aa08cbe76034f5284d71ea8c70e2baf048501071429b220e3872a",
+          "stage": "STAGE1_EXANTE",
+          "url_or_ref": "raw_snapshots/S2_COCKROACHDB_BSL_2019/pre_t0_contributors_u_pre.json"
+        },
+        {
+          "artifact_id": "S2_COCKROACHDB_BSL_2019__t0_license_commit",
+          "captured_utc": "2026-12-23T06:12:00Z",
+          "event_date_utc": "2019-06-04T17:07:36Z",
+          "sha256": "6afb36776decdb3197da08d7384ae2c53da18d1f9dc763b6b482fd6d59e32d32",
+          "stage": "STAGE1_EXANTE",
+          "url_or_ref": "https://github.com/cockroachdb/cockroach/commit/2c4e2c6ac0"
+        }
+      ],
+      "stratum": "S2",
+      "t0_utc": "2019-06-04T17:07:36Z",
+      "trigger_id": "TRIG-3"
+    },
+    {
+      "conglomerate_sensitivity": false,
+      "domains": [
+        "sentry.io",
+        "github.com/getsentry/sentry"
+      ],
+      "entity_slug": "sentry",
+      "event_id": "S2_SENTRY_BSL_2019",
+      "interface_cluster": "sentry-server-license",
+      "parent_cik_or_id": "PRIVATE_FUNCTIONAL_SOFTWARE",
+      "snapshot_dir": "raw_snapshots/S2_SENTRY_BSL_2019",
+      "stage1_artifacts": [
+        {
+          "artifact_id": "S2_SENTRY_BSL_2019__pre_2018_stars_proof",
+          "captured_utc": "2026-12-23T06:12:00Z",
+          "event_date_utc": "2017-12-31T23:59:59Z",
+          "sha256": "b6828750f08ad42a91c457091fb506f946afd0e2027811c9c1b5a38d9e59d5fb",
+          "stage": "STAGE1_EXANTE",
+          "url_or_ref": "raw_snapshots/S2_SENTRY_BSL_2019/pre_2018_stars_proof.json"
+        },
+        {
+          "artifact_id": "S2_SENTRY_BSL_2019__pre_t0_contributors_u_pre",
+          "captured_utc": "2026-12-23T06:12:00Z",
+          "event_date_utc": "2019-11-06T22:58:01Z",
+          "sha256": "72db663fb9b4538dd418f53b39b3101230651ea295297efa1b98effb497a48df",
+          "stage": "STAGE1_EXANTE",
+          "url_or_ref": "raw_snapshots/S2_SENTRY_BSL_2019/pre_t0_contributors_u_pre.json"
+        },
+        {
+          "artifact_id": "S2_SENTRY_BSL_2019__t0_license_commit",
+          "captured_utc": "2026-12-23T06:12:00Z",
+          "event_date_utc": "2019-11-06T22:58:01Z",
+          "sha256": "482d56a1248593f6729dd97c93698abbff2cd74f64a72e1ae53045fcce774c48",
+          "stage": "STAGE1_EXANTE",
+          "url_or_ref": "https://github.com/getsentry/sentry/commit/ca8674c533"
+        }
+      ],
+      "stratum": "S2",
+      "t0_utc": "2019-11-06T22:58:01Z",
+      "trigger_id": "TRIG-3"
+    },
+    {
+      "conglomerate_sensitivity": false,
+      "domains": [
+        "elastic.co",
+        "github.com/elastic/elasticsearch"
+      ],
+      "entity_slug": "elastic",
+      "event_id": "S2_ELASTIC_SSPL_2021",
+      "interface_cluster": "elasticsearch-license",
+      "parent_cik_or_id": "CIK:0001707753",
+      "snapshot_dir": "raw_snapshots/S2_ELASTIC_SSPL_2021",
+      "stage1_artifacts": [
+        {
+          "artifact_id": "S2_ELASTIC_SSPL_2021__pre_2018_stars_proof",
+          "captured_utc": "2026-12-23T06:12:00Z",
+          "event_date_utc": "2017-12-31T23:59:59Z",
+          "sha256": "3ab19c73703fdb8dc63932968fc53dd979baabad82236b1ce7c8c4a8a3f40328",
+          "stage": "STAGE1_EXANTE",
+          "url_or_ref": "raw_snapshots/S2_ELASTIC_SSPL_2021/pre_2018_stars_proof.json"
+        },
+        {
+          "artifact_id": "S2_ELASTIC_SSPL_2021__pre_t0_contributors_u_pre",
+          "captured_utc": "2026-12-23T06:12:00Z",
+          "event_date_utc": "2021-02-03T00:10:53Z",
+          "sha256": "d9b357c7b002ae70f17674a9210722d09f8b1cf8e4b8e12cbfc7cf553c090fdb",
+          "stage": "STAGE1_EXANTE",
+          "url_or_ref": "raw_snapshots/S2_ELASTIC_SSPL_2021/pre_t0_contributors_u_pre.json"
+        },
+        {
+          "artifact_id": "S2_ELASTIC_SSPL_2021__t0_license_commit",
+          "captured_utc": "2026-12-23T06:12:00Z",
+          "event_date_utc": "2021-02-03T00:10:53Z",
+          "sha256": "1f874377f3de56c23e6f6cb2ae0dcab0ed68d603696374e37a1d696e71d0849c",
+          "stage": "STAGE1_EXANTE",
+          "url_or_ref": "https://github.com/elastic/elasticsearch/commit/a92a647b9f"
+        }
+      ],
+      "stratum": "S2",
+      "t0_utc": "2021-02-03T00:10:53Z",
+      "trigger_id": "TRIG-3"
+    },
+    {
+      "conglomerate_sensitivity": false,
+      "domains": [
+        "grafana.com",
+        "github.com/grafana/grafana"
+      ],
+      "entity_slug": "grafana",
+      "event_id": "S2_GRAFANA_AGPL_2021",
+      "interface_cluster": "grafana-core-license",
+      "parent_cik_or_id": "PRIVATE_GRAFANA_LABS",
+      "snapshot_dir": "raw_snapshots/S2_GRAFANA_AGPL_2021",
+      "stage1_artifacts": [
+        {
+          "artifact_id": "S2_GRAFANA_AGPL_2021__pre_2018_stars_proof",
+          "captured_utc": "2026-12-23T06:12:00Z",
+          "event_date_utc": "2017-12-31T23:59:59Z",
+          "sha256": "af699b8116bae22db6b3188e1b8a2afcbd333d2026e144d7c9600cf3aa31d3f7",
+          "stage": "STAGE1_EXANTE",
+          "url_or_ref": "raw_snapshots/S2_GRAFANA_AGPL_2021/pre_2018_stars_proof.json"
+        },
+        {
+          "artifact_id": "S2_GRAFANA_AGPL_2021__pre_t0_contributors_u_pre",
+          "captured_utc": "2026-12-23T06:12:00Z",
+          "event_date_utc": "2021-04-20T17:03:30Z",
+          "sha256": "0167c913be31073145b6e34850d99a994b7bbb7789567b4e38a27e8279ab3703",
+          "stage": "STAGE1_EXANTE",
+          "url_or_ref": "raw_snapshots/S2_GRAFANA_AGPL_2021/pre_t0_contributors_u_pre.json"
+        },
+        {
+          "artifact_id": "S2_GRAFANA_AGPL_2021__t0_license_commit",
+          "captured_utc": "2026-12-23T06:12:00Z",
+          "event_date_utc": "2021-04-20T17:03:30Z",
+          "sha256": "fdb482f5280ef13079ed8f784e77565c99f28a42d91021fd6ebfb03dfce88bac",
+          "stage": "STAGE1_EXANTE",
+          "url_or_ref": "https://github.com/grafana/grafana/commit/8db3eb90ae"
+        },
+        {
+          "artifact_id": "S2_GRAFANA_AGPL_2021__t0_official_blog",
+          "captured_utc": "2026-12-23T06:23:00Z",
+          "event_date_utc": "2021-04-20T17:02:37Z",
+          "sha256": "288741d38543784a35540e7b873ede05ceac7127baa031b88828c860cbc5b629",
+          "stage": "STAGE1_EXANTE",
+          "url_or_ref": "https://web.archive.org/web/20210420170237id_/https://grafana.com/blog/2021/04/20/grafana-loki-tempo-relicensing-to-agplv3/"
+        }
+      ],
+      "stratum": "S2",
+      "t0_utc": "2021-04-20T17:03:30Z",
+      "trigger_id": "TRIG-3"
+    },
+    {
+      "conglomerate_sensitivity": false,
+      "domains": [
+        "min.io",
+        "github.com/minio/minio"
+      ],
+      "entity_slug": "minio",
+      "event_id": "S2_MINIO_AGPL_2021",
+      "interface_cluster": "minio-server-license",
+      "parent_cik_or_id": "PRIVATE_MINIO_INC",
+      "snapshot_dir": "raw_snapshots/S2_MINIO_AGPL_2021",
+      "stage1_artifacts": [
+        {
+          "artifact_id": "S2_MINIO_AGPL_2021__pre_2018_stars_proof",
+          "captured_utc": "2026-12-23T06:12:00Z",
+          "event_date_utc": "2017-12-31T23:59:59Z",
+          "sha256": "8fa90fe0e7f8d192ba19700a6e6b443190ff8928e2fb03e5bb026aaf075b7957",
+          "stage": "STAGE1_EXANTE",
+          "url_or_ref": "raw_snapshots/S2_MINIO_AGPL_2021/pre_2018_stars_proof.json"
+        },
+        {
+          "artifact_id": "S2_MINIO_AGPL_2021__pre_t0_contributors_u_pre",
+          "captured_utc": "2026-12-23T06:12:00Z",
+          "event_date_utc": "2021-04-23T18:58:53Z",
+          "sha256": "072d5198ffc9f8c7b3fcb32ca3612c7a82cb68a8a94b371df9eff64d98449f0e",
+          "stage": "STAGE1_EXANTE",
+          "url_or_ref": "raw_snapshots/S2_MINIO_AGPL_2021/pre_t0_contributors_u_pre.json"
+        },
+        {
+          "artifact_id": "S2_MINIO_AGPL_2021__t0_license_commit",
+          "captured_utc": "2026-12-23T06:12:00Z",
+          "event_date_utc": "2021-04-23T18:58:53Z",
+          "sha256": "e3bccc20e52e1d931e83374aac78d487242bf71806b715b6e080072cf1db9701",
+          "stage": "STAGE1_EXANTE",
+          "url_or_ref": "https://github.com/minio/minio/commit/069432566f"
+        }
+      ],
+      "stratum": "S2",
+      "t0_utc": "2021-04-23T18:58:53Z",
+      "trigger_id": "TRIG-3"
+    },
+    {
+      "conglomerate_sensitivity": false,
+      "domains": [
+        "akka.io",
+        "lightbend.com",
+        "github.com/akka/akka"
+      ],
+      "entity_slug": "lightbend-akka",
+      "event_id": "S2_AKKA_BSL_2022",
+      "interface_cluster": "akka-toolkit-license",
+      "parent_cik_or_id": "PRIVATE_LIGHTBEND",
+      "snapshot_dir": "raw_snapshots/S2_AKKA_BSL_2022",
+      "stage1_artifacts": [
+        {
+          "artifact_id": "S2_AKKA_BSL_2022__pre_2018_stars_proof",
+          "captured_utc": "2026-12-23T06:12:00Z",
+          "event_date_utc": "2017-12-31T23:59:59Z",
+          "sha256": "449dc8160d9305ce0f56b91aac54940bf7df627387a52ef9849c17907d7d3d16",
+          "stage": "STAGE1_EXANTE",
+          "url_or_ref": "raw_snapshots/S2_AKKA_BSL_2022/pre_2018_stars_proof.json"
+        },
+        {
+          "artifact_id": "S2_AKKA_BSL_2022__pre_t0_contributors_u_pre",
+          "captured_utc": "2026-12-23T06:12:00Z",
+          "event_date_utc": "2022-09-07T11:04:43Z",
+          "sha256": "09620ec7ff7b44a5c53b05b894c0a3409d8daa255f40ab80949d4ff4d0ae6a92",
+          "stage": "STAGE1_EXANTE",
+          "url_or_ref": "raw_snapshots/S2_AKKA_BSL_2022/pre_t0_contributors_u_pre.json"
+        },
+        {
+          "artifact_id": "S2_AKKA_BSL_2022__t0_license_commit",
+          "captured_utc": "2026-12-23T06:12:00Z",
+          "event_date_utc": "2022-09-07T11:04:43Z",
+          "sha256": "ee72be5a68525386167d4987ab2d50832865320c1cb69765ed182e8993edd8e1",
+          "stage": "STAGE1_EXANTE",
+          "url_or_ref": "https://github.com/akka/akka/commit/adf1cd044b"
+        }
+      ],
+      "stratum": "S2",
+      "t0_utc": "2022-09-07T11:04:43Z",
+      "trigger_id": "TRIG-3"
+    },
+    {
+      "conglomerate_sensitivity": false,
+      "domains": [
+        "hashicorp.com",
+        "github.com/hashicorp/terraform"
+      ],
+      "entity_slug": "hashicorp",
+      "event_id": "S2_HASHICORP_TERRAFORM_BSL_2023",
+      "interface_cluster": "terraform-iac-license",
+      "parent_cik_or_id": "CIK:0001720671",
+      "snapshot_dir": "raw_snapshots/S2_HASHICORP_TERRAFORM_BSL_2023",
+      "stage1_artifacts": [
+        {
+          "artifact_id": "S2_HASHICORP_TERRAFORM_BSL_2023__pre_2018_stars_proof",
+          "captured_utc": "2026-12-23T06:12:00Z",
+          "event_date_utc": "2017-12-31T23:59:59Z",
+          "sha256": "ee83849461697b75a70e2f5c2f326fb937bfc42e6130604e2e926b9abb4fa689",
+          "stage": "STAGE1_EXANTE",
+          "url_or_ref": "raw_snapshots/S2_HASHICORP_TERRAFORM_BSL_2023/pre_2018_stars_proof.json"
+        },
+        {
+          "artifact_id": "S2_HASHICORP_TERRAFORM_BSL_2023__pre_t0_contributors_u_pre",
+          "captured_utc": "2026-12-23T06:12:00Z",
+          "event_date_utc": "2023-08-10T22:43:21Z",
+          "sha256": "3432fa8af3059359dab425621238b031f799a0e528e35df3c4e518646e53f6ad",
+          "stage": "STAGE1_EXANTE",
+          "url_or_ref": "raw_snapshots/S2_HASHICORP_TERRAFORM_BSL_2023/pre_t0_contributors_u_pre.json"
+        },
+        {
+          "artifact_id": "S2_HASHICORP_TERRAFORM_BSL_2023__t0_license_commit",
+          "captured_utc": "2026-12-23T06:12:00Z",
+          "event_date_utc": "2023-08-10T22:43:21Z",
+          "sha256": "8642033b7aa0d576e9ea03db2950697fe790d29de18284b7d3f54053d7216ad5",
+          "stage": "STAGE1_EXANTE",
+          "url_or_ref": "https://github.com/hashicorp/terraform/commit/b145fbcaad"
+        }
+      ],
+      "stratum": "S2",
+      "t0_utc": "2023-08-10T22:43:21Z",
+      "trigger_id": "TRIG-3"
+    },
+    {
+      "conglomerate_sensitivity": false,
+      "domains": [
+        "goteleport.com",
+        "github.com/gravitational/teleport"
+      ],
+      "entity_slug": "gravitational-teleport",
+      "event_id": "S2_TELEPORT_AGPL_2023",
+      "interface_cluster": "teleport-access-license",
+      "parent_cik_or_id": "PRIVATE_GRAVITATIONAL",
+      "snapshot_dir": "raw_snapshots/S2_TELEPORT_AGPL_2023",
+      "stage1_artifacts": [
+        {
+          "artifact_id": "S2_TELEPORT_AGPL_2023__pre_2018_stars_proof",
+          "captured_utc": "2026-12-23T06:12:00Z",
+          "event_date_utc": "2017-12-31T23:59:59Z",
+          "sha256": "1dd7e7b5bd0d414aba7d657d4776193af0b72cfa377c254a39203bf1bac6e1c0",
+          "stage": "STAGE1_EXANTE",
+          "url_or_ref": "raw_snapshots/S2_TELEPORT_AGPL_2023/pre_2018_stars_proof.json"
+        },
+        {
+          "artifact_id": "S2_TELEPORT_AGPL_2023__pre_t0_contributors_u_pre",
+          "captured_utc": "2026-12-23T06:12:00Z",
+          "event_date_utc": "2023-12-01T17:48:14Z",
+          "sha256": "c558f89055b39c2ba2378dcd552bbb1bfb4ee8d194360a908c91879f91ec5666",
+          "stage": "STAGE1_EXANTE",
+          "url_or_ref": "raw_snapshots/S2_TELEPORT_AGPL_2023/pre_t0_contributors_u_pre.json"
+        },
+        {
+          "artifact_id": "S2_TELEPORT_AGPL_2023__t0_license_commit",
+          "captured_utc": "2026-12-23T06:12:00Z",
+          "event_date_utc": "2023-12-01T17:48:14Z",
+          "sha256": "5f73a7912b8a5def8b383ca4b6cc332cfbd92db6d6a20700b6b0d41ea81a6f0e",
+          "stage": "STAGE1_EXANTE",
+          "url_or_ref": "https://github.com/gravitational/teleport/commit/b178b8b732"
+        }
+      ],
+      "stratum": "S2",
+      "t0_utc": "2023-12-01T17:48:14Z",
+      "trigger_id": "TRIG-3"
+    },
+    {
+      "conglomerate_sensitivity": false,
+      "domains": [
+        "redis.io",
+        "github.com/redis/redis"
+      ],
+      "entity_slug": "redis",
+      "event_id": "S2_REDIS_RSAL_SSPL_2024",
+      "interface_cluster": "redis-core-license",
+      "parent_cik_or_id": "PRIVATE_REDIS_LTD",
+      "snapshot_dir": "raw_snapshots/S2_REDIS_RSAL_SSPL_2024",
+      "stage1_artifacts": [
+        {
+          "artifact_id": "S2_REDIS_RSAL_SSPL_2024__pre_2018_stars_proof",
+          "captured_utc": "2026-12-23T06:12:00Z",
+          "event_date_utc": "2017-12-31T23:59:59Z",
+          "sha256": "1ee4cd524de8579ca7dfa93dcefc1be5f986ee77bacdedefc101ff67f3a1cf2b",
+          "stage": "STAGE1_EXANTE",
+          "url_or_ref": "raw_snapshots/S2_REDIS_RSAL_SSPL_2024/pre_2018_stars_proof.json"
+        },
+        {
+          "artifact_id": "S2_REDIS_RSAL_SSPL_2024__pre_t0_contributors_u_pre",
+          "captured_utc": "2026-12-23T06:12:00Z",
+          "event_date_utc": "2024-03-20T22:38:24Z",
+          "sha256": "6849ea2d8236aac8e08f1ca9f0e8916aa07329ae29f61412c2a7425e8e010495",
+          "stage": "STAGE1_EXANTE",
+          "url_or_ref": "raw_snapshots/S2_REDIS_RSAL_SSPL_2024/pre_t0_contributors_u_pre.json"
+        },
+        {
+          "artifact_id": "S2_REDIS_RSAL_SSPL_2024__t0_license_commit",
+          "captured_utc": "2026-12-23T06:12:00Z",
+          "event_date_utc": "2024-03-20T22:38:24Z",
+          "sha256": "9308f6db2029e4cc01a3bc38caca19b6fdc232fe966b9b95f7c609469f990345",
+          "stage": "STAGE1_EXANTE",
+          "url_or_ref": "https://github.com/redis/redis/commit/0b34396924"
+        }
+      ],
+      "stratum": "S2",
+      "t0_utc": "2024-03-20T22:38:24Z",
+      "trigger_id": "TRIG-3"
+    },
+    {
+      "conglomerate_sensitivity": false,
+      "domains": [
+        "ebay.com",
+        "ebayinc.com"
+      ],
+      "entity_slug": "ebay",
+      "event_id": "S3_EBAY_MANAGED_PAY_2018",
+      "interface_cluster": "ebay-seller-payments",
+      "parent_cik_or_id": "CIK:0001065088",
+      "snapshot_dir": "raw_snapshots/S3_EBAY_MANAGED_PAY_2018",
+      "stage1_artifacts": [
+        {
+          "artifact_id": "S3_EBAY_MANAGED_PAY_2018__t0_announcement",
+          "captured_utc": "2026-12-23T06:12:00Z",
+          "event_date_utc": "2018-01-31T21:00:00Z",
+          "sha256": "35d6b94a1ec4a600dd5d2f118bed7aa4f4211577a0f3ddc48ab1b495f4a4a39e",
+          "stage": "STAGE1_EXANTE",
+          "url_or_ref": "https://web.archive.org/web/20180201060330id_/https://www.ebayinc.com/stories/news/ebay-to-intermediate-payments-on-its-marketplace-platform/"
+        }
+      ],
+      "stratum": "S3",
+      "t0_utc": "2018-01-31T21:00:00Z",
+      "trigger_id": "TRIG-2"
+    },
+    {
+      "conglomerate_sensitivity": false,
+      "domains": [
+        "paypal.com"
+      ],
+      "entity_slug": "paypal",
+      "event_id": "S3_PAYPAL_REFUND_FEE_2019",
+      "interface_cluster": "paypal-merchant-fees",
+      "parent_cik_or_id": "CIK:0001633917",
+      "snapshot_dir": "raw_snapshots/S3_PAYPAL_REFUND_FEE_2019",
+      "stage1_artifacts": [
+        {
+          "artifact_id": "S3_PAYPAL_REFUND_FEE_2019__t0_policy_notice",
+          "captured_utc": "2026-12-23T06:12:00Z",
+          "event_date_utc": "2019-04-02T20:57:20Z",
+          "sha256": "b4a438341491776a3d6715a174001b9de8d25fe7544e5fa88bcf6fefec352153",
+          "stage": "STAGE1_EXANTE",
+          "url_or_ref": "https://web.archive.org/web/20190402205720id_/https://www.paypal.com/US/webapps/mpp/ua/upcoming-policies-full"
+        }
+      ],
+      "stratum": "S3",
+      "t0_utc": "2019-04-02T20:57:20Z",
+      "trigger_id": "TRIG-2"
+    },
+    {
+      "conglomerate_sensitivity": false,
+      "domains": [
+        "etsy.com"
+      ],
+      "entity_slug": "etsy",
+      "event_id": "S3_ETSY_OFFSITE_ADS_2020",
+      "interface_cluster": "etsy-seller-offsite-ads",
+      "parent_cik_or_id": "CIK:0001370637",
+      "snapshot_dir": "raw_snapshots/S3_ETSY_OFFSITE_ADS_2020",
+      "stage1_artifacts": [
+        {
+          "artifact_id": "S3_ETSY_OFFSITE_ADS_2020__t0_sec_8k",
+          "captured_utc": "2026-12-23T06:12:00Z",
+          "event_date_utc": "2020-02-26T21:00:00Z",
+          "sha256": "fad9b30a85d8b494afb5a18fa0dcf8c9520d06b8a4100d2b9d3b925a4bf7511b",
+          "stage": "STAGE1_EXANTE",
+          "url_or_ref": "https://www.sec.gov/Archives/edgar/data/1370637/000137063720000042/form8-k12312019.htm"
+        },
+        {
+          "artifact_id": "S3_ETSY_OFFSITE_ADS_2020__t0_sec_8k_ex99_1",
+          "captured_utc": "2026-12-23T06:12:00Z",
+          "event_date_utc": "2020-02-26T21:00:00Z",
+          "sha256": "cdf48f5a6cc3e13bbb38d3a61dfcf38da3b76c0076103ca7131c8f0eacd3dc3c",
+          "stage": "STAGE1_EXANTE",
+          "url_or_ref": "raw_snapshots/S3_ETSY_OFFSITE_ADS_2020/t0_sec_8k_ex99_1.htm"
+        }
+      ],
+      "stratum": "S3",
+      "t0_utc": "2020-02-26T21:00:00Z",
+      "trigger_id": "TRIG-2"
+    },
+    {
+      "conglomerate_sensitivity": false,
+      "domains": [
+        "twitch.tv",
+        "blog.twitch.tv",
+        "amazon.com"
+      ],
+      "entity_slug": "amazon-twitch",
+      "event_id": "S3_AMAZON_TWITCH_SPLIT_2022",
+      "interface_cluster": "twitch-creator-revshare",
+      "parent_cik_or_id": "CIK:0001018724",
+      "snapshot_dir": "raw_snapshots/S3_AMAZON_TWITCH_SPLIT_2022",
+      "stage1_artifacts": [
+        {
+          "artifact_id": "S3_AMAZON_TWITCH_SPLIT_2022__t0_announcement",
+          "captured_utc": "2026-12-23T06:12:00Z",
+          "event_date_utc": "2022-09-21T10:16:57Z",
+          "sha256": "b9e656f576b4776a74b7a59eb39420fd1c0e1a66dd507c502e527569ee5b93dc",
+          "stage": "STAGE1_EXANTE",
+          "url_or_ref": "https://web.archive.org/web/20220921101657id_/https://blog.twitch.tv/en/2022/09/21/a-letter-from-twitch-president-dan-clancy-on-subscription-revenue-shares/"
+        }
+      ],
+      "stratum": "S3",
+      "t0_utc": "2022-09-21T10:16:57Z",
+      "trigger_id": "TRIG-2"
+    },
+    {
+      "conglomerate_sensitivity": false,
+      "domains": [
+        "paypal.com"
+      ],
+      "entity_slug": "paypal",
+      "event_id": "S3_PAYPAL_AUP_2022",
+      "interface_cluster": "paypal-merchant-fees",
+      "parent_cik_or_id": "CIK:0001633917",
+      "snapshot_dir": "raw_snapshots/S3_PAYPAL_AUP_2022",
+      "stage1_artifacts": [
+        {
+          "artifact_id": "S3_PAYPAL_AUP_2022__t0_policy_notice",
+          "captured_utc": "2026-12-23T06:12:00Z",
+          "event_date_utc": "2022-10-01T02:03:26Z",
+          "sha256": "7957b62603a8e7bfcbdbed855db538f9844547ec22fcdd55f0328ff4ee71368b",
+          "stage": "STAGE1_EXANTE",
+          "url_or_ref": "https://web.archive.org/web/20221001020326id_/https://www.paypal.com/us/legalhub/acceptableuse-full"
+        }
+      ],
+      "stratum": "S3",
+      "t0_utc": "2022-10-01T02:03:26Z",
+      "trigger_id": "TRIG-5"
+    },
+    {
+      "conglomerate_sensitivity": false,
+      "domains": [
+        "apple.com"
+      ],
+      "entity_slug": "apple",
+      "event_id": "S3_APPLE_DMA_CTF_2024",
+      "interface_cluster": "apple-ios-app-store-eu",
+      "parent_cik_or_id": "CIK:0000320193",
+      "snapshot_dir": "raw_snapshots/S3_APPLE_DMA_CTF_2024",
+      "stage1_artifacts": [
+        {
+          "artifact_id": "S3_APPLE_DMA_CTF_2024__t0_announcement",
+          "captured_utc": "2026-12-23T06:12:00Z",
+          "event_date_utc": "2024-01-25T18:03:20Z",
+          "sha256": "76a630084d563491e0d69d69fab7bfb67ed95e23c3b97a8fee9a28b56f7e6a00",
+          "stage": "STAGE1_EXANTE",
+          "url_or_ref": "https://web.archive.org/web/20240125180320id_/https://www.apple.com/newsroom/2024/01/apple-announces-changes-to-ios-safari-and-the-app-store-in-the-european-union/"
+        }
+      ],
+      "stratum": "S3",
+      "t0_utc": "2024-01-25T18:03:20Z",
+      "trigger_id": "TRIG-2"
+    },
+    {
+      "conglomerate_sensitivity": true,
+      "domains": [
+        "android-developers.googleblog.com"
+      ],
+      "entity_slug": "google-play",
+      "event_id": "S1_ALPHABET_PLAY_BILLING_2020",
+      "interface_cluster": "google-play-billing",
+      "parent_cik_or_id": "CIK:0001652044",
+      "snapshot_dir": "raw_snapshots/S1_ALPHABET_PLAY_BILLING_2020",
+      "stage1_artifacts": [
+        {
+          "artifact_id": "S1_ALPHABET_PLAY_BILLING_2020__t0_announcement",
+          "captured_utc": "2026-12-23T06:12:00Z",
+          "event_date_utc": "2020-09-28T17:18:18Z",
+          "sha256": "30c7f0802a86d8846854c25d99d8a34f674fa37667a6bdfb9c98ccaabb6a2c7a",
+          "stage": "STAGE1_EXANTE",
+          "url_or_ref": "https://web.archive.org/web/20200928171818id_/https://android-developers.googleblog.com/2020/09/listening-to-developer-feedback-to.html"
+        }
+      ],
+      "stratum": "S1",
+      "t0_utc": "2020-09-28T17:18:18Z",
+      "trigger_id": "TRIG-2"
+    },
+    {
+      "conglomerate_sensitivity": true,
+      "domains": [
+        "oracle.com"
+      ],
+      "entity_slug": "oracle-java",
+      "event_id": "S1_ORACLE_JAVA_SUB_2018",
+      "interface_cluster": "oracle-jdk-commercial-sub",
+      "parent_cik_or_id": "CIK:0001341439",
+      "snapshot_dir": "raw_snapshots/S1_ORACLE_JAVA_SUB_2018",
+      "stage1_artifacts": [
+        {
+          "artifact_id": "S1_ORACLE_JAVA_SUB_2018__t0_policy_notice",
+          "captured_utc": "2026-12-23T06:12:00Z",
+          "event_date_utc": "2018-06-02T16:34:09Z",
+          "sha256": "e2128be3d29ef0f75eb43356f00f417607380946d429cd6882c47e7a6d99d386",
+          "stage": "STAGE1_EXANTE",
+          "url_or_ref": "https://web.archive.org/web/20180602163409id_/http://www.oracle.com/technetwork/java/javase/eol-135779.html"
+        }
+      ],
+      "stratum": "S1",
+      "t0_utc": "2018-06-02T16:34:09Z",
+      "trigger_id": "TRIG-2"
+    }
+  ],
+  "roster_cutoff_utc": "2017-12-31T23:59:59Z",
+  "schema": "t16-stage1-events-index/v1",
+  "window_end_utc": "2024-06-30T23:59:59Z",
+  "window_start_utc": "2018-01-01T00:00:00Z"
+}
