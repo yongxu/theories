@@ -30,6 +30,8 @@
 | **4** | **双投影审计** *(Forward Dual-Projection Audit)* | [`projection_audit.py`](../../mirror/projection_audit.py) | 仅沿**前向**（共享形式来源 → 压缩表达）检查核心前提删除、量词翻转、四墙漂白、步骤接缝覆盖及 `Ker(pi_lang)` vs `Ker(pi_model)` 归因；`Unread → WEI`；**不做逆向自由散文 NLP 审查**。 | 伴随 `#[]` [`ProjectionAudit.lean`](../../formal/Dao/Core/Communication/ProjectionAudit.lean)；受控夹具 `N=27` `PASS`（`CALLER_DECLARED`）。 |
 | **5** | **结构化多源聚合与省略披露** *(Structured Attention Aggregation, `P25/P26`)* | [`attention_aggregation.py`](../../mirror/attention_aggregation.py) | 针对多通道并发结构化条目执行**四项两两不可冗余不变量**（见 §3）+ Wall C4 低预算/接收方拒收诚实墙；纯 `int`/`Fraction`；**条目 `summary` 仅作不透明负载，永不做散文语义解析**。 | 伴随 [`AuditGuard.lean`](../../formal/Dao/Alignment/Runtime/AuditGuard.lean) `Check7` 与归档 `P25/P26` 离散定理；聚焦单测全绿（零现实外推声明）。 |
 
+> *注：`reflect`（`chat`）仍可用，但不在五大支柱之内。它按关键词和句式读一段草稿，提示几个值得再问的问题。显示「澄明」不等于草稿站得住，不得拿来批准任何事。*
+
 > *注：Tier 2 有限表数学计算器（`reading`/`response`/`replies`/`inquiry`/`renewal`/`lineage`/`information`/`thermometer`）与原生 `wen` 工作台仍作为独立确定性诊断工具保留，同样不涉及自由散文语义认证。*
 
 ---

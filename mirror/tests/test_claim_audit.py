@@ -64,7 +64,7 @@ class ClaimAuditCoreTests(unittest.TestCase):
         self.assertEqual(en_res.normative_stance, NORMATIVE_FIREWALL)
         self.assertEqual(
             format_compact_card(en_res),
-            f"[Open Mirror · Clear] Preconditions explicit; no obvious closure or blind-spot signals "
+            f"[Open Mirror · Clear] No pattern triggered; this does not mean the draft is sound "
             f"(验⊭ {CERTIFICATION_FIREWALL} · 独⊭ {NORMATIVE_FIREWALL})",
         )
 
@@ -83,7 +83,7 @@ class ClaimAuditCoreTests(unittest.TestCase):
         self.assertEqual(zh_res.overall_status, "GROUNDED")
         self.assertEqual(
             zh_res.format_card(),
-            f"[敞镜 · 澄明] 前提已明，未见明显闭锁或盲区信号（验⊭ {CERTIFICATION_FIREWALL} · 独⊭ {NORMATIVE_FIREWALL}）",
+            f"[敞镜 · 澄明] 关键词与句式未触发提醒，不等于草稿站得住（验⊭ {CERTIFICATION_FIREWALL} · 独⊭ {NORMATIVE_FIREWALL}）",
         )
 
         # Deep mode renders 6-line card via format_compact_card and detailed ledger via format_claim_audit_text

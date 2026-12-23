@@ -457,6 +457,7 @@ footer {{
 </main>
 
 <footer>
+  <div>反观只按关键词与句式提醒，不作核验；显示 GROUNDED 不等于草稿站得住，不可据此批准。 · Reflect matches keywords and patterns only. GROUNDED does not mean the draft is sound and approves nothing.</div>
   <div class="mono">验 ⊭ {CERTIFICATION_FIREWALL} &nbsp;|&nbsp; 独 ⊭ {NORMATIVE_FIREWALL}</div>
   <div>Scope walls: EX8-PARA-UNPARSED (unparsed prose limit) · unverifiable_oracle_wall · M-&gt;H rhetoric limit</div>
 </footer>

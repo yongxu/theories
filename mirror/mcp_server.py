@@ -72,6 +72,7 @@ MCP_TOOLS: tuple[dict[str, Any], ...] = (
     {
         "name": "mirror_reflect",
         "description": (
+            "Uncertified reminder, never an approval: matches keywords and patterns in the draft. "
             "Reflect on a human prompt and AI draft response, returning a crisp "
             "定/境·略/缺/探/守界 card (表里如一 = 闭/略/定, 表里不一 = 盲/缺) and "
             "tri-valued OPEN_LOCUS structural JSON including trace_tier (ephemeral_scratch vs "

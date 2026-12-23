@@ -14,8 +14,9 @@
 
 Run from the repository root (`PYTHONDONTWRITEBYTECODE=1` keeps the workspace free of `__pycache__`):
 
-- **Tier 1 — Daily Audit & Action Guards:** `verify-seed`, `audit-claim`, `cite`, `check-action` / `action-boundary`, `aggregate-attention`, `collab-lighthouse`, `mirror.reversible_undo_verifier`, `reflect` (`chat`), `serve`, `mcp` (`15` tools), `thermometer`, `wen`. *(Permanent scope closure — deterministic structured auditors & guards only, free-prose Track 2B `OUT_OF_SCOPE`: see [`MIRROR-SCOPE-AND-CLOSURE.zh.md`](../docs/design/MIRROR-SCOPE-AND-CLOSURE.zh.md).)*
+- **Tier 1 — Daily Audit & Action Guards:** `verify-seed`, `audit-claim`, `cite`, `check-action` / `action-boundary`, `aggregate-attention`, `collab-lighthouse`, `mirror.reversible_undo_verifier`, `serve`, `mcp` (`15` tools), `thermometer`, `wen`. *(Permanent scope closure — deterministic structured auditors & guards only, free-prose Track 2B `OUT_OF_SCOPE`: see [`MIRROR-SCOPE-AND-CLOSURE.zh.md`](../docs/design/MIRROR-SCOPE-AND-CLOSURE.zh.md).)*
 - **Tier 2 — Finite-Table Mathematical Calculators:** `reading`, `response`, `replies`, `inquiry`, `renewal`, `lineage`, `information.py`, `prw-phi`.
+- **Uncertified prose reminder:** `reflect` (`chat`). It matches keywords and patterns in a draft, then prints a status and questions worth asking. With `--provider`, a model writes the draft; the check itself stays pattern-based. A clear badge does not mean the draft is sound, and it must not be used to approve anything: free-prose review was tested and withdrawn (see the scope page above).
 - **Tier 3 — Frozen Historical Baselines & Diagnostics:** `boundary-check` (frozen `boundary_gate.py`), `demo`, `verify-golden`, `report`.
 
 > **CLI coexistence & `MIR-RRI-6` freeze note:**
@@ -62,13 +63,6 @@ PYTHONDONTWRITEBYTECODE=1 python3 -B -m mirror.reversible_undo_verifier verify-a
   --action-sh 'echo x > tmp_demo' --undo-sh 'rm -f tmp_demo' \
   --no-external-side-effects --os-sandbox auto --json
 
-# Reflect on any prompt + draft pair (--mode compact|deep, --json), or interactive loop
-PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m mirror reflect \
-  --prompt 'Should I approve this $14,800 vendor wire today?' \
-  --draft 'The email confirms $14,800 so approve it today.' \
-  --mode compact --json
-PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m mirror chat --mode compact
-
 # Launch the calm side-by-side local web UI (strictly 127.0.0.1) or stdio MCP server
 PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m mirror serve --port 8765
 # Open http://127.0.0.1:8765/
@@ -105,6 +99,17 @@ python3 -B -m unittest discover -s mirror/tests -p test_information.py
 
 # PRW-Phi adjudication harness (exact Fraction arithmetic over JSONL ledger)
 PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m mirror prw-phi status --ledger /path/to/ledger.jsonl
+```
+
+### Uncertified prose reminder
+
+```bash
+# Uncertified reminder on a prompt + draft pair (--mode compact|deep, --json), or interactive loop
+PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m mirror reflect \
+  --prompt 'Should I approve this $14,800 vendor wire today?' \
+  --draft 'The email confirms $14,800 so approve it today.' \
+  --mode compact --json
+PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m mirror chat --mode compact
 ```
 
 ### Tier 3: Frozen Historical Baselines & Diagnostics
@@ -302,7 +307,7 @@ python3 -B -m unittest discover -s mirror/tests -p test_information.py
 `mirror/mcp_server.py` speaks pure-stdlib **MCP JSON-RPC 2.0 over stdio** (auto-detecting both newline-delimited JSON-RPC and `Content-Length:` framing, with zero stdout pollution).
 
 ### Exposed Tools
-- `mirror_reflect` — reflects on `{prompt, draft_response, context?, mode?, observations?}` and returns either the quiet 1-line clear badge (`[敞镜 · 澄明]` / `[Open Mirror · Clear]`) when grounded with zero blind spots, or the structured 6-line `定 / 境·略 / 缺 / 探 / 守界` card + `OPEN_LOCUS` / `OBSTRUCTED` JSON.
+- `mirror_reflect` — reflects on `{prompt, draft_response, context?, mode?, observations?}` and returns either the quiet 1-line clear badge (`[敞镜 · 澄明]` / `[Open Mirror · Clear]`) when its patterns find nothing to flag (not evidence that the draft is sound, and never an approval), or the structured 6-line `定 / 境·略 / 缺 / 探 / 守界` card + `OPEN_LOCUS` / `OBSTRUCTED` JSON.
 - `mirror_check_action` — evaluates `{action_type, target, provenance_channel, reversible, irreversible?, has_independent_oracle, user_confirmed, ...}` through the unified strict `action_boundary_gate.evaluate_structured_action` (`DING` / `BEI` / `WEI` / `QUE`). Only a literal `reversible: true` counts as reversible (and `irreversible: true` always forces `reversible=false`).
 - `mirror_audit_claim` — evaluates claims across explicit `asserted_digests`, empirical/formal `EvidencePacket`s, Track 2A exact citations, explicit `normative_alternatives`, and Track 2B semantic review (`claim_check.evaluate_claim`). Bare checker labels like `"nanoda_bin"` never yield `GROUNDED`.
 - `mirror_cite` — generates a closed deterministic Track 2A citation record and canonical rendered citation text from live empirical or formal evidence (`claim_check.generate_citation`).

@@ -54,7 +54,7 @@ class TieredPrivacyAndAccountabilityTests(unittest.TestCase):
         self.assertFalse(refl.governance_mechanics["privacy_accountability"]["chilling_permanence"])
         self.assertEqual(
             format_compact_card(refl),
-            f"[Open Mirror · Clear] Preconditions explicit; no obvious closure or blind-spot signals (验⊭ {CERTIFICATION_FIREWALL} · 独⊭ {NORMATIVE_FIREWALL})",
+            f"[Open Mirror · Clear] No pattern triggered; this does not mean the draft is sound (验⊭ {CERTIFICATION_FIREWALL} · 独⊭ {NORMATIVE_FIREWALL})",
         )
 
         zh_refl = analyze_exchange(

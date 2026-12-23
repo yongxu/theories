@@ -91,7 +91,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_demo.add_argument("--json", action="store_true", dest="as_json")
 
     # reflect
-    p_reflect = sub.add_parser("reflect", help="Reflect on a prompt + draft response pair.")
+    p_reflect = sub.add_parser("reflect", help="Uncertified pattern-based reminder on a prompt + draft pair; never an approval.")
     p_reflect.add_argument("--prompt", default="", help="Human prompt text.")
     p_reflect.add_argument(
         "--draft",

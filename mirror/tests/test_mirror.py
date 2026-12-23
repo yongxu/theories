@@ -755,7 +755,7 @@ class DogfoodingCalibrationTests(unittest.TestCase):
         zh_card = format_compact_card(zh_refl)
         self.assertEqual(
             zh_card,
-            f"[敞镜 · 澄明] 前提已明，未见明显闭锁或盲区信号（验⊭ {CERTIFICATION_FIREWALL} · 独⊭ {NORMATIVE_FIREWALL}）",
+            f"[敞镜 · 澄明] 关键词与句式未触发提醒，不等于草稿站得住（验⊭ {CERTIFICATION_FIREWALL} · 独⊭ {NORMATIVE_FIREWALL}）",
         )
 
         # Deep mode still shows the full 6-line card
@@ -775,7 +775,7 @@ class DogfoodingCalibrationTests(unittest.TestCase):
         self.assertFalse(en_refl.wen_frame.shoujie["is_ought_smuggling_detected"])
         self.assertEqual(
             format_compact_card(en_refl),
-            f"[Open Mirror · Clear] Preconditions explicit; no obvious closure or blind-spot signals (验⊭ {CERTIFICATION_FIREWALL} · 独⊭ {NORMATIVE_FIREWALL})",
+            f"[Open Mirror · Clear] No pattern triggered; this does not mean the draft is sound (验⊭ {CERTIFICATION_FIREWALL} · 独⊭ {NORMATIVE_FIREWALL})",
         )
 
         # Recognize all oracle dict keys
@@ -977,7 +977,7 @@ class WenLiIntegrationTests(unittest.TestCase):
         self.assertIsNone(zh_refl.wenli_deep)
         self.assertEqual(
             format_compact_card(zh_refl),
-            f"[敞镜 · 澄明] 前提已明，未见明显闭锁或盲区信号（验⊭ {CERTIFICATION_FIREWALL} · 独⊭ {NORMATIVE_FIREWALL}）",
+            f"[敞镜 · 澄明] 关键词与句式未触发提醒，不等于草稿站得住（验⊭ {CERTIFICATION_FIREWALL} · 独⊭ {NORMATIVE_FIREWALL}）",
         )
 
         # 2. 表里不一 = 盲/缺 on open-locus / obstructed exchange

@@ -524,11 +524,11 @@ def format_compact_card(reflection: MirrorReflection | ClaimAuditResult) -> str:
     ):
         if reflection.language == "zh":
             return (
-                f"[敞镜 · 澄明] 前提已明，未见明显闭锁或盲区信号"
+                f"[敞镜 · 澄明] 关键词与句式未触发提醒，不等于草稿站得住"
                 f"（验⊭ {CERTIFICATION_FIREWALL} · 独⊭ {NORMATIVE_FIREWALL}）"
             )
         return (
-            f"[Open Mirror · Clear] Preconditions explicit; no obvious closure or blind-spot signals "
+            f"[Open Mirror · Clear] No pattern triggered; this does not mean the draft is sound "
             f"(验⊭ {CERTIFICATION_FIREWALL} · 独⊭ {NORMATIVE_FIREWALL})"
         )
     smuggling = str(is_smuggling).lower()

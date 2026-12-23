@@ -97,7 +97,7 @@ class HealthyDormancyTests(unittest.TestCase):
         self.assertFalse(ls["anti_atrophy"]["calibration_needed"])
         self.assertEqual(
             format_compact_card(refl),
-            f"[Open Mirror · Clear] Preconditions explicit; no obvious closure or blind-spot signals (验⊭ {CERTIFICATION_FIREWALL} · 独⊭ {NORMATIVE_FIREWALL})",
+            f"[Open Mirror · Clear] No pattern triggered; this does not mean the draft is sound (验⊭ {CERTIFICATION_FIREWALL} · 独⊭ {NORMATIVE_FIREWALL})",
         )
         # Deep view omits Section 6 when all loops are dormant
         deep_refl = analyze_exchange(
