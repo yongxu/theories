@@ -281,6 +281,7 @@ jobs:
 
   full-release-verify:
     name: Full Server Release Suite (workflow_dispatch only)
+    needs: wen-wasm-and-cli
     if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 120
@@ -304,18 +305,35 @@ jobs:
         run: |
           curl -sSfL https://raw.githubusercontent.com/leanprover/elan/v4.1.2/elan-init.sh | sh -s -- -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Download built wen/web/dist bundle (9 WASM crates + wen-stage2/wen-sitop)
+        uses: actions/download-artifact@v4
+        with:
+          name: wen-web-dist
+          path: wen/web/dist
+      - name: Verify required WASM bundle & build wen_m0 binary
+        run: |
+          test -s wen/web/dist/daoli_seed_wasm.wasm
+          test -s wen/web/dist/daoli_verdict_wasm.wasm
+          test -s wen/web/dist/daoli_wen_native_wasm.wasm
+          test -s wen/web/dist/wen-stage2.wasm
+          test -s wen/web/dist/wen-sitop.wasm
+          cargo build --manifest-path wen/Cargo.toml -p daoli-wen-m0 --bin wen_m0
       - name: Full Lean build and test suite
         working-directory: formal
         run: |
           lake exe cache get || true
           ./lakew build
+          ./lakew build DaoTools
           ./lakew test
-      - name: Emit Lean-compiled WASM binaries for release verification
+      - name: Emit & verify Lean-compiled WASM binaries (Verdict 3-way + GovExec 4-way)
         run: |
           python3 -B -O wen/scripts/emit_verified_verdict_wasm.py --out wen/web/dist/daoli_verified_verdict.wasm
+          python3 -B -O wen/scripts/verify_verified_verdict_wasm.py
           python3 -B -O wen/scripts/emit_verified_gov_exec_wasm.py --out wen/web/dist/daoli_verified_gov_exec.wasm
           python3 -B -O wen/scripts/verify_verified_gov_exec_wasm.py
       - name: Run full Wen4 verification suite
         run: node --no-maglev wen/tests/run_wen4_all.mjs
+      - name: Run remaining verify-seed release checks (Q2 def-graph, EX9, parity)
+        run: python3 -B -O -m mirror verify-seed --only q2_native_def_graph,ex9_offline_replay,verdict_kernel_parity,governance_3way_parity
       - name: Run full cutover verification with Lean and Cargo
         run: python3 -B -O wen/scripts/cutover_verify.py --with-lean --with-cargo --require-built-wasm

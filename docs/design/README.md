@@ -104,7 +104,7 @@
 | :--- | :--- | :--- |
 | **研究协作与 Alignment** | [我能把「不要过家家」讲得很清楚，为什么又犯了？](ALIGNMENT-REFLECTION-2026-12-21.zh.md) | [研究报告 · 谁因此更能独立判断？](WHO-CAN-CORRECT-WHOM.zh.md) · 2026-12-21 · 对话原文与[改掉的一次派工建议](ALIGNMENT-REFLECTION-2026-12-21.zh.md#choice) · [删去一项仍然存活的两种原因](COOPERATION-AND-RENEWAL.zh.md#seedbed) |
 | **`FORMAL-COMPLETENESS-LEDGER.zh.md`** | [`FORMAL-COMPLETENESS-LEDGER.zh.md`](FORMAL-COMPLETENESS-LEDGER.zh.md) | **Stage 1–2 形式完备性历史审计总账（2026-12-16–19）**：记录跨模型迁移（[`CrossModelTransfer.lean`](../../formal/Dao/Core/Communication/CrossModelTransfer.lean)）、去中心持久（[`DecentralizedCompat.lean`](../../formal/Dao/Alignment/Theory/DecentralizedCompat.lean)）、主权治理（[`GovState.lean`](../../formal/Dao/Alignment/Governance/GovState.lean)）与 `VerdictKernel`（[`VerdictKernel.lean`](../../formal/Dao/Alignment/Runtime/VerdictKernel.lean)）闭环签收 |
-| **`formal-spine-review/`** | [`SPINE-REVIEW.zh.md`](formal-spine-review/SPINE-REVIEW.zh.md) | **2026-12-11 重构前形式主干独立审阅**：八路读者 + 声明级依赖图 + Codex Astra 对照（提出"一个算子、两种关系"与四柱检索边界） |
+| **`formal-spine-review/`** | [`SPINE-REVIEW.zh.md`](formal-spine-review/SPINE-REVIEW.zh.md) · [`SPINE-AUDIT-2026-12-22.zh.md`](formal-spine-review/SPINE-AUDIT-2026-12-22.zh.md) · [`ISLANDS-AND-RELEASE-CLOSURE.zh.md`](formal-spine-review/ISLANDS-AND-RELEASE-CLOSURE.zh.md) | **形式主干审阅、静态审计与收口档案**：2026-12-11 八路审阅、2026-12-22 导入闭包/原语/契约只读审计，以及 2026-12-23 **17 个 `Dao.Analysis.*` 独立 Rank-1 模块定性收口与 `full-release-verify` 服务器发布门禁核查/补丁清单** |
 
 ---
 
