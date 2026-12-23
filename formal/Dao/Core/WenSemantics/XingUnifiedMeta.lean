@@ -69,8 +69,8 @@ matching `wen/crates/daoli-wen-li/src/check.rs` (`Ctx::bind` and `Ctx::define`):
   whereas this Lean model (`UStep`/`UParStep`/`UConv`) does **not** include η-equivalence.
 - **Inductive declarations are narrower than in Rust:** `IndEntry` has no parameters or indices, and
   field types are closed, so a field cannot depend on an earlier one.
-- **The executable checker is not proved sound:** only `uWhnfFuel` has a soundness theorem;
-  `uConvFuel` and `uInferFuel` have none.
+- **The executable type checker is not proved sound:** `uWhnfFuel` has a soundness theorem here and
+  `uConvFuel` has one in `XingConvSound`; `uInferFuel` has none.
 -/
 
 namespace Dao.Core.WenSemantics.XingUnifiedMeta
@@ -8951,7 +8951,8 @@ mutual
   /-- Fuel-bounded executable bidirectional type inference modelled on `daoli-wen-li/src/check.rs`
       (with `WallMask.yun` gating for `fix`, `sig.wallOf` checks for `const`, the entry's
       `largeElim` flag for `recTm`, transparent `CtxEntry.defn` for `let`, and `uConvFuel` for
-      conversion). No soundness theorem is proved for this function or for `uConvFuel`. -/
+      conversion). No soundness theorem is proved for this function. `XingConvSound` proves one for
+      `uConvFuel`. -/
   def uInferFuel (env : IndEnv) (sig : Sig) (w : WallMask) (Γ : List CtxEntry) :
       Nat → UTm → Option UTm
     | 0, _ => none

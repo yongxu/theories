@@ -1,6 +1,6 @@
 {
   "schema_version": "wen-atlas-dynamics-v1",
-  "total_leaf_modules": 311,
+  "total_leaf_modules": 312,
   "modules": [
     "Dao.Alignment.Bridges.Mechanistic",
     "Dao.Alignment.Evidence.OssCommitSplitV5Bridge",
@@ -268,6 +268,7 @@
     "Dao.Core.WenSemantics.GrammarDynamicsMap",
     "Dao.Core.WenSemantics.RehearsalAndMing",
     "Dao.Core.WenSemantics.SituationOperator",
+    "Dao.Core.WenSemantics.XingConvSound",
     "Dao.Core.WenSemantics.XingDependentMeta",
     "Dao.Core.WenSemantics.XingEnvBoundary",
     "Dao.Core.WenSemantics.XingInductiveMeta",
@@ -5595,13 +5596,14 @@
       "rank": "Core",
       "family": "07_walls_logic_particles",
       "title": "形演算之型保持与准入条件",
-      "summary": "Lean models of the calculus behind the Wen kernel, from a simply typed core to dependent types with inductive types, universe levels and transparent local definitions. In a well-formed environment one reduction step keeps the type, convertible terms have reducts equal up to universe level, and a step adds no epistemic mark beyond the bound of its context. General recursion is refused without its mark. Three admission conditions are each needed: without the large elimination gate, the bound on field universes, or the order of declarations, a closed term of an empty type is typed. A field that uses its own type negatively does the same in a small calculus. Consistency and normalization are not proved.",
+      "summary": "Lean models of the calculus behind the Wen kernel, from a simply typed core to dependent types with inductive types, universe levels and transparent local definitions. In a well-formed environment one reduction step keeps the type, convertible terms have reducts equal up to universe level, and a step adds no epistemic mark beyond the bound of its context. General recursion is refused without its mark. Three admission conditions are each needed: without the large elimination gate, the bound on field universes, or the order of declarations, a closed term of an empty type is typed. A field that uses its own type negatively does the same in a small calculus. When the executable conversion checker answers yes, the two terms are convertible, which says something only when definitions are closed; its no proves nothing. The executable type checker, consistency and normalization are not proved.",
       "modules": [
         "Dao.Core.WenSemantics.CoreKernelMeta",
         "Dao.Core.WenSemantics.XingDependentMeta",
         "Dao.Core.WenSemantics.XingInductiveMeta",
         "Dao.Core.WenSemantics.XingUnifiedMeta",
-        "Dao.Core.WenSemantics.XingEnvBoundary"
+        "Dao.Core.WenSemantics.XingEnvBoundary",
+        "Dao.Core.WenSemantics.XingConvSound"
       ],
       "lean_anchors": [
         "Dao.Core.WenSemantics.CoreKernelMeta.subject_reduction",
@@ -5623,7 +5625,11 @@
         "Dao.Core.WenSemantics.XingEnvBoundary.largeElimGateNeeded",
         "Dao.Core.WenSemantics.XingEnvBoundary.ctorUniverseNeeded",
         "Dao.Core.WenSemantics.XingEnvBoundary.declOrderNeeded",
-        "Dao.Core.WenSemantics.XingEnvBoundary.ordinaryEnvWf"
+        "Dao.Core.WenSemantics.XingEnvBoundary.ordinaryEnvWf",
+        "Dao.Core.WenSemantics.XingConvSound.uConvFuelSound",
+        "Dao.Core.WenSemantics.XingConvSound.uConvFuelMeets",
+        "Dao.Core.WenSemantics.XingConvSound.openDefinitionRelatesAll",
+        "Dao.Core.WenSemantics.XingConvSound.uConvFuelMissesEqual"
       ],
       "pillar": "none",
       "wall": "none",
