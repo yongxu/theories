@@ -126,3 +126,16 @@
 | **物理传感器坐标发明 / `L11`** | `Boundaries.extractorBlindspotWall` / `LOOP.md` `L11` | 内部重组不发明 $h$ 之外的新物理维度；`L11` 仍 `open` |
 | **多主体共选（`Q10`）与承载者回返（`Q5`）** | 本规格 §页首范围声明 | 本轮仅为单系统局域切面闭环 |
 | **宿主机/世界侧边界（`DE-30`）与行为自封** | `SelfRevision.skipIff`、`skippedException`、沉默混杂 $Y_t = X_t D_t$ | 建模外世界/编译器/未探例外不受本环证明覆盖 |
+
+---
+
+## 六、Gate 2 单次盲测实证结论与互锁执行记录（2026-12-23）
+
+- **冻结提交（盲测前）**：`8396a5eb4a`（`FREEZE-SPEC.json` 零浮点字面量、`6/6` SHA-256 核验通过、零现役代码锁）。
+- **单次盲测结果**：[`empirical/synthetic/quadtank-closed-loop-v1/RESULTS.md`](../../empirical/synthetic/quadtank-closed-loop-v1/RESULTS.md)（`N_heldout=120`，`90` 非平稳 + `30` 平稳，`284.54s` 纯 Mac CPU，`DE-31` 标签 `external-standard-physics-sim`）。
+- **自动判决**：**`KILL`** —— 严格执行硬互锁：**零 `v2` 调参、零重跑留出集、Formal Stages B / C / D 保持锁定未写 Lean**；仅保留纯结构/负向边界的 Stage A 模块 [`CoupledEndogenousRevision.lean`](../../formal/Dao/Core/Structure/CoupledEndogenousRevision.lean)（`#[]`、`55` 项顶层声明 / 含编译器辅助声明共 `170` 项，零公理）。
+- **核心发现（诚实拆分正负）**：
+  - **存活的因果信号**：`M_Loop` 取全部 12 臂最高 `M_viab`（`0.5469`）与 `pc1_reversal`（`73.3%`），在双主指标上同时以 `p<0.01` 击败 `R6_VFF_CUSUM_RLS`、`R2_AdaptiveKalman`、`R4_PersistenceDiurnal`；在 `M_viab` 上显著击败 `C1a_MetaYoked`（`p=0.0005`）与 `C2a_MetaWriteBlock`（`p=0.000014`），并阻止了 `C2c_SelfMonitorOff` 在平稳对照上的误改崩盘（`100.0%` vs `70.0%`）。同时提供了清晰的 `DE-15` 实证反例：`R2_AdaptiveKalman` 拥有全臂最低 `MSE_h=4.228`，存续率却仅 `24.4%`（`M_viab=0.4085`）。
+  - **判定 `KILL` 的真实败因**：(1) 结构算子 $\mathcal{S}$ 未胜过随机符号搭档复位对照 `C1b_StructYoked`（`55.6%` vs `54.4%`，`p_McN=0.5000`、`p_Wilc=0.6403`）；(2) `de19_reencode` 崩盘（`16.7% < 40.0%`）；(3) `C2c_SelfMonitorOff` 非平稳存活率高于 `M_Loop`（`62.2%` vs `55.6%`，代价为平稳对照跌至 `70.0%`）；(4) 跨分层 `ICC=0.017–0.448` 拉低有效集群样本量 `N_eff=6.44–60.56`。
+- **冷审 P1 保留注记（不修改冻结包）**：(a) `R6_VFF_CUSUM_RLS` 使用 `cusum_k=0.5 < E[|N(0,1)|]` 且无 `δ_max` 截断（不影响 `KILL` 判定）；(b) `C1a_MetaYoked` 在回滚步存在二次折半 `η`、`22/120` 搭档轨迹提前停机退回 `η=0, ρ=0`；(c) `cluster_block_bootstrap` 在 `N_clusters=3` 粒度重采样；(d) `CoupledEndogenousRevision.lean` 中 `cutSelfObsSys` 切断全部局部状态保持（1-bit 锁存），不特指高阶自观察。
+- **`L11` 与开放墙**：原封未动，保持 `open`。
