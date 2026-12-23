@@ -17,8 +17,8 @@ Structure.OpenCarrierDynamics}` ONLY; zero Mathlib, zero `Lean`, zero `propext`,
 `Classical.choice`, zero `Quot.sound`, zero `funext`, zero `.injEq`, zero `sorry`,
 zero `native_decide`) module closes the **negative-boundary and admissibility-specification**
 slice for Route 3 item `T1-09`, with explicit boundary links to:
-- `T1-05` (dynamic doing boundary under carrier expansion: `noEscapeRequiredForForwardImage`,
-  `escapedTransitionBreaksImagePreservation`);
+- `T1-05` (dynamic doing boundary under carrier expansion: `noEscapeReflectsExpandedStep`,
+  `escapedTransitionRefutesNoEscape`);
 - `T1-11` (observer awareness-of-limits / self-readout blindness:
   `selfAuditCannotDetectOwnBlindness`, `awarenessLimitViaFiniteLog`).
 
