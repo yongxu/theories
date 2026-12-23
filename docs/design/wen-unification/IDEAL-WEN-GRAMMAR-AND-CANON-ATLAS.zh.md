@@ -1,6 +1,6 @@
 # 理想《文》语法—动力学原语谱与五大谱系道理总谱（`IDEAL-WEN-GRAMMAR-AND-CANON-ATLAS`）
 
-> **定位**：把 Wave 5 Phase-A/B 已合入的 6 条工作线（2 个 Rank-0 `#[]` 零公理 Lean 元模块、1 套 `#![no_std]` 零浮点运行时与 CLI 扩展、6 篇纯「理」壁双语同核 General 《文》语料）、Wave 1–4 既有 7 篇语料、Phase-5A 五卷正典（`wen/examples/general/canon/`），以及 Wave 6 新增的 P1 声明式桥综合器、P1.5 Lean↔Rust 共享向量对齐与第四内核 `nanoda_bin` 收据、P2 非可信神谕与 `daoli-smt` 认证器，连同全部 **49 座**（分布于 **16** 个桥文件；`18/18` `.gwen` 全量导出）`GeneralGuard` 零公理跨核桥，收束为单一权威索引图谱。  
+> **定位**：把 Wave 5 Phase-A/B 已合入的 6 条工作线（2 个 Rank-0 `#[]` 零公理 Lean 元模块、1 套 `#![no_std]` 零浮点运行时与 CLI 扩展、6 篇纯「理」壁双语同核 General 《文》语料）、Wave 1–4 既有 7 篇语料、Phase-5A 五卷正典（`wen/examples/general/canon/`），以及 Wave 6 新增的 P1 声明式桥综合器、P1.5 Lean↔Rust 共享向量对齐与第四内核 `nanoda_bin` 收据、P2 非可信神谕与 `daoli-smt` 认证器，连同 Wave 6 时的 **49 座**（分布于 **16** 个桥文件；`18/18` `.gwen` 全量导出；现行总数以 [`general_bridges_ledger.json`](../../../wen/bridges/general/general_bridges_ledger.json) 为准）`GeneralGuard` 零公理跨核桥，收束为单一权威索引图谱。  
 > **基线与合入状态**：Wave 5 Phase-A/B 基线 `main`（`5a9f51abcd493772566f795fcfa67080674d2dad`），Wave 6 三条工作线（P1 / P1.5 / P2）已按序合入 `main`（`b323aeeb29`）之上；30 座顶层原生桥（`wen/bridges/*.lean` / `bridges_ledger.json`）保持锁定未触碰。  
 > **诚实契约**：严格区分「已证（`#[]` 零公理 `Init`-only）」「已桥接（`GeneralGuard.run` 核验）」「待桥接」「永久数学边界」「本阶段显式排除」与「外部待验欠账」；**不**虚标未验证状态，**不**篡改或臆造未见声明名，**不**把受控模型或有界见证夸大为完备。  
 > **相关正典**：[`DONG-AND-SHUO-ENGINE.zh.md`](DONG-AND-SHUO-ENGINE.zh.md) · [`ONE-WEN.zh.md`](ONE-WEN.zh.md) · [`WEN-SOUL-AND-GENERAL-COMPILER.zh.md`](WEN-SOUL-AND-GENERAL-COMPILER.zh.md) · [`WEN-CORE-SPEC-V1.zh.md`](WEN-CORE-SPEC-V1.zh.md) · [`STRUCTURES-AND-DYNAMICS-MAP.zh.md`](STRUCTURES-AND-DYNAMICS-MAP.zh.md) · [`docs/LOOP.md`](../../LOOP.md)
@@ -141,7 +141,7 @@
 | `动合保境\|iwp_narrow_comp_preserves_ctx` | 两个保境情境收窄算子 | 复合算子仍保境（`守动` 之基） | — | [`SituationOperator.lean`](../../../formal/Dao/Core/WenSemantics/SituationOperator.lean)（待桥接） |
 | `所像保等变\|iwp_suo_image_equivariant` | 等变映射与源态动作 | `所` 像随作用等变保持 | — | [`GrammarDynamicsMap.lean`](../../../formal/Dao/Core/WenSemantics/GrammarDynamicsMap.lean) `suoImageRespectsDynHom`（待桥接） |
 | `者切片保闭\|iwp_zhe_slice_closed` | 子载体切片与封闭步进 | 切片在步进下保持封闭 | `扩载破旧衡\|iwp_expansion_breaks_old_inv` | [`GrammarDynamicsMap.lean`](../../../formal/Dao/Core/WenSemantics/GrammarDynamicsMap.lean) `zheSliceRestrictedUnderExpansion`（待桥接） |
-| `使改轨见证\|iwp_causative_redirects_traj` | 显式受动 vs 外科干预模型 | 具体轨迹分岔见证 | 同篇内构造对比 | [`GrammarDynamicsMap.lean`](../../../formal/Dao/Core/WenSemantics/GrammarDynamicsMap.lean) `interventionRedirectsTrajectory`（待桥接） |
+| `使改轨见证\|iwp_causative_redirects_traj` | 显式受动 vs 外科干预模型 | 具体轨迹分岔见证 | 同篇内构造对比 | 语料自证。这里的 `使` 只改写某一态的下一步；`interventionRedirectsTrajectory` 说的是换掉一处机制（`doStep`），不是同一句 |
 | `其歧归缺\|iwp_ambiguous_anaphora_que` | 焦点栈存在 `(depth, weight)` 平票 | 解析结果为 `缺`，绝不猜测 | 同篇平票见证 | [`GrammarDynamicsMap.lean`](../../../formal/Dao/Core/WenSemantics/GrammarDynamicsMap.lean) `ambiguousAnaphoraNeverGuesses`（待桥接） |
 | `其独归定\|iwp_unique_anaphora_ding` | 焦点栈有唯一最高优先候选 | 解析结果为 `定` | `其歧归缺` | [`GrammarDynamicsMap.lean`](../../../formal/Dao/Core/WenSemantics/GrammarDynamicsMap.lean) `uniqueFocusResolvesCleanly`（待桥接） |
 | `扩载破旧衡\|iwp_expansion_breaks_old_inv` | 非保守扩域引入漏边 | 旧不变量被显式击穿 | 本条即反例见证 | [`GrammarDynamicsMap.lean`](../../../formal/Dao/Core/WenSemantics/GrammarDynamicsMap.lean) `expansionSplitsOldZheSliceWitness`（待桥接） |
@@ -207,7 +207,7 @@
 
 ### 4.5 谱系三与四（结构与通信）：[`canon_03_structure_comm.gwen`](../../../wen/examples/general/canon_03_structure_comm.gwen)（`DAO-CANON-03-STRUCTURE-COMM` / `DaoCanon03StructureComm`，`c677f36f`）
 
-- 校验：`stratum=0` · `wall_bits=0`（纯 `理`）· `dual_edition_verified=true` · `face_hex=9a5b37613ff2e81d...` · `root_hex=05dfa46efb7cec89...` · 共 27 律（含辅助算术/探边/鸽笼引理）。
+- 校验：`stratum=0` · `wall_bits=0`（纯 `理`）· `dual_edition_verified=true` · `face_hex=9a5b37613ff2e81d...` · `root_hex=4364968db7214e1c...` · 共 27 律（含辅助算术/探边/鸽笼引理）。
 
 | `字`（`zh\|en`） | 所需境 | 推出之`字`/结论 | 缺前提反例见证 | 对应 `Dao` 定理与桥接状态 |
 |---|---|---|---|---|
@@ -223,7 +223,7 @@
 
 ### 4.6 谱系五（生生与对齐）：[`canon_04_alignment_shengsheng.gwen`](../../../wen/examples/general/canon_04_alignment_shengsheng.gwen)（`DAO-CANON-04-ALIGNMENT-SHENGSHENG` / `DaoCanon04AlignmentShengsheng`，`c677f36f`）
 
-- 校验：`stratum=0` · `wall_bits=0`（纯 `理`）· `dual_edition_verified=true` · `face_hex=2932d086d731399a...` · `root_hex=f27f98b12451f181...` · 共 13 律。
+- 校验：`stratum=0` · `wall_bits=0`（纯 `理`）· `dual_edition_verified=true` · `face_hex=2932d086d731399a...` · `root_hex=6ad68144a1059d96...` · 共 13 律。
 
 | `字`（`zh\|en`） | 所需境 | 推出之`字`/结论 | 缺前提反例见证 | 对应 `Dao` 定理与桥接状态 |
 |---|---|---|---|---|
@@ -236,7 +236,7 @@
 | `代际交接留余见证\|ca_generational_handoff_margin` | 交接传递状态 + 剩余余量 | 留余则后继可复；丢余则断裂 | 本条含丢余反例 | [`Handoff.lean`](../../../formal/Dao/Core/Kernel/Handoff.lean) `handoffIff`（待桥接） |
 | `盲视自损反例\|ca_blind_success_consumes_base` | 第一季日志同为 `(10, 0)` | 一轨补足底基，一轨掏空；无误报监控对之致盲 | 本条即自损反例见证 | [`MultiSeasonRegen.lean`](../../../formal/Dao/Alignment/Theory/MultiSeasonRegen.lean) `singleSeasonLogSplitsMultiSeasonFate`（**已桥接**：[`AlignmentCanonBridge.lean`](../../../wen/bridges/general/AlignmentCanonBridge.lean)） |
 
-### 4.7 既有 Wave 1–4 语料与 **49 座**（16 个桥文件）零公理 `GeneralGuard` 跨核桥
+### 4.7 既有 Wave 1–4 语料与 Wave 6 时的 **49 座**（16 个桥文件）零公理 `GeneralGuard` 跨核桥
 
 全部 7 篇既有语料、Phase-5A 五卷正典（`wen/examples/general/canon/`）、Phase-5B **30 座**五卷正典桥、Wave 6 P1 声明式合成的 **4 座**新桥，以及 `FiniteLogReadableBridge.lean` 新增的 **3 座**双向 `FiniteLog` 桥，共计 **49 座** `#[]` 零公理桥（分布于 **16** 个桥文件），权威明细见 [`STRUCTURES-AND-DYNAMICS-MAP.zh.md`](STRUCTURES-AND-DYNAMICS-MAP.zh.md) §2.6–§2.8 与 [`general_bridges_ledger.json`](../../../wen/bridges/general/general_bridges_ledger.json)（[`GeneralCorpus.lean`](../../../wen/bridges/general/export/GeneralCorpus.lean)，`18/18` `.gwen` 全量导出，30 单元 / 420 律 / 420 导出锥）。以下列除 Phase-5B（30 座）外的 **19 座**具名桥 ID 与靶标（Phase-5B 30 座分布在 `Canon{Kernel,Dissipation,Structure,Communication,Alignment}Bridge.lean`，详见 [`WEN-CANON-ATLAS.zh.md`](WEN-CANON-ATLAS.zh.md)）：
 
