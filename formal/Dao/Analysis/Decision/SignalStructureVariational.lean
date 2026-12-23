@@ -22,6 +22,8 @@ families of exact variational and information-theoretic results:
    and inverse information price `β > 0` changes the exact two-component soft-assignment free
    energy by `splitLoss`, which is strictly negative for some `ε` if and only if
    `1 < 2 * β * distVar μ x` (including strict non-profitability at `2 * β * distVar μ x = 1`).
+   Only equal-weight splits centred at the mean are compared: on a skewed source an unequal,
+   off-centre split can already pay below this threshold.
    Any fixed channel overhead `c₀ > 0` blocks all sufficiently small splits `|ε| < δ` (the proof
    constructs an explicit radius `δ`), while a concrete large-split witness strictly overcomes it.
 
@@ -32,16 +34,17 @@ families of exact variational and information-theoretic results:
    information `I(Z; D)`, conditional message information `I(Z; M | D)`, and misreading. (The
    algebraic split uses Lean's total `Real.log` where `Real.log 0 = 0`; its cross-entropy / KL
    interpretation requires support inclusion `AbsCont`.) When `D` depends on the source only
-   through a regime variable `Θ`, `loss + log |M| + I(Θ; D) ≥ H(Z)`. The one-time-pad countermodel
+   through a regime variable `Θ`, and the reader rules out nothing the posterior allows
+   (`AbsCont`), `loss + log |M| + I(Θ; D) ≥ H(Z)`. The one-time-pad countermodel
    shows `I(Z; M) = 0` and `I(Z; D) = 0` while `I(Z; M | D) = log 2`, confirming `I(Z; M)` alone
    is not the right ledger entry. Finally, the prior-weighted average cumulative KL misreading
-   `LearningCost.misreading` over `n` steps equals exactly `I(Θ; Z^n)` (the exact average
-   predictive regret against the Bayes mixture over length-`n` trajectories).
+   `LearningCost.misreading` over `n` steps equals exactly `I(Θ; Z^n)` (the average regret of
+   the Bayes-mixture forecaster relative to the true rule over length-`n` trajectories).
 
 3. **Fixed-reference multi-regime rate-distortion mismatch law** (`fixedRefMismatchLaw`,
    `fixedRefPositivePenaltyOfDisagree`, `amortizedTaskFamilyRateSplit`, `fixedRefGibbsGap`,
    `fixedRefPotentialGapBound`):
-   Extends `RateDistortion.{rateSplit, rateOptimalIff, gibbsGap, lowerBound, gibbsAttains}` to
+   Restates and iterates `RateDistortion.{rateSplit, rateOptimalIff, gibbsGap, lowerBound, gibbsAttains}` for
    task families sharing a fixed reference law `r`. (Note: fixed-reference KL mismatch measures
    distributional divergence relative to `r`, not program/description complexity; algebraic splits
    without `AbsCont` rely on total `Real.log`.)
@@ -61,7 +64,7 @@ families of exact variational and information-theoretic results:
    `splitCapTendstoWideband`, `netSplitCapNegAboveCeiling`, `netSplitCapUniqueOpt`,
    `netSplitCapOptCeilingBounds`, `netSplitCapOptAntiCw`):
    *Precision scope:* `splitCap P N₀ d = (d / 2) * log (1 + P / (d * N₀))` models `d` independent
-   unit-bandwidth parallel modes/channels sharing total power `P` under per-mode noise `N₀`
+   real degrees of freedom sharing total power `P` equally, with noise variance `N₀` each, per use
    (it does NOT model splitting a fixed total bandwidth `W`, which preserves capacity identically).
    Any positive per-channel upkeep `c_w > 0` induces a unique finite real optimal specialization
    `dOpt > 0` (not constrained to be integer or `≥ 1`), strictly decreasing in `c_w` and bounded
@@ -384,7 +387,8 @@ private theorem hasDerivAtSplitLossDerivZero (β : ℝ) (μ : FinDist X) (x : X 
 
 /-- **Deterministic-annealing split threshold (`splitPaysIff`).**
 At inverse information price `β > 0`, splitting a pooled representation at the mean into two
-symmetric points `±ε` strictly reduces `splitLoss` if and only if `1 < 2 * β * distVar μ x`. -/
+symmetric points `±ε` of equal weight strictly reduces `splitLoss` if and only if
+`1 < 2 * β * distVar μ x`. Unequal or off-centre splits are not covered. -/
 theorem splitPaysIff {β : ℝ} (hβ : 0 < β) (μ : FinDist X) (x : X → ℝ) :
     (∃ ε : ℝ, splitLoss β μ x ε < splitLoss β μ x 0) ↔ 1 < 2 * β * distVar μ x := by
   constructor
@@ -425,7 +429,9 @@ theorem splitPaysIff {β : ℝ} (hβ : 0 < β) (μ : FinDist X) (x : X → ℝ) 
 
 /-- **Fixed channel overhead blocks all small splits (`overheadBlocksSmallSplits`).**
 For any positive overhead `c₀ > 0`, there exists `δ > 0` (computed directly in the proof from
-`c₀`, `β`, and `distVar μ x`) such that no symmetric split with `|ε| < δ` overcomes `c₀`. -/
+`c₀`, `β`, and `distVar μ x`) such that no symmetric split with `|ε| < δ` overcomes `c₀`.
+Existence of some `δ` already follows from continuity at `0`; the quantitative content is
+`splitLossGeQuad`. -/
 theorem overheadBlocksSmallSplits {β c₀ : ℝ} (hβ : 0 < β) (hc₀ : 0 < c₀)
     (μ : FinDist X) (x : X → ℝ) :
     ∃ δ : ℝ, 0 < δ ∧ ∀ ε : ℝ, |ε| < δ → splitLoss β μ x 0 ≤ splitLoss β μ x ε + c₀ := by
@@ -502,22 +508,6 @@ end SplitThreshold
 /-! ## 2. Signal-Decoder Information Ledger & One-Time-Pad Countermodel -/
 
 section SignalDecoderLedger
-
-/-- Product-channel `w ↦ (d, m)` obtained from a decoder-state kernel `KD` and a message kernel
-`KM` that may depend on both `w` and `d`. -/
-def pairChannel {W D M : Type*} [Fintype W] [Fintype D] [Fintype M]
-    (KD : FinKernel W D) (KM : FinKernel (W × D) M) : FinKernel W (D × M) :=
-  fun w =>
-    { w dm := (KD w).w dm.1 * (KM (w, dm.1)).w dm.2
-      nonneg dm := mul_nonneg ((KD w).nonneg dm.1) ((KM (w, dm.1)).nonneg dm.2)
-      sumEqOne := by
-        rw [Fintype.sum_prod_type]
-        calc ∑ d, ∑ m, (KD w).w d * (KM (w, d)).w m
-            = ∑ d, (KD w).w d * ∑ m, (KM (w, d)).w m :=
-              Finset.sum_congr rfl fun d _ => (Finset.mul_sum _ _ _).symm
-          _ = ∑ d, (KD w).w d := Finset.sum_congr rfl fun d _ => by
-              rw [(KM (w, d)).sumEqOne, mul_one]
-          _ = 1 := (KD w).sumEqOne }
 
 /-- Conditional distribution of `(Z, M)` given a realized value `d` of `D`. If `d` has zero mass,
 returns an arbitrary fixed fallback distribution `dflt`. -/
@@ -895,9 +885,12 @@ def regimeJoint {Θ W D : Type*} [Fintype Θ] [Fintype W] [Fintype D]
 
 /-- **Embedded-decoder lower bound (`embeddedBound`).**
 When the decoder state `D` depends on `(Θ, W)` only through the regime `Θ` (conditional
-independence `W ⊥ D | Θ`), the target `Z` depends on `(Θ, W, D)` only through `W`, and the reader
-`q` assigns positive weight to all possible outcomes given `(D, M)`:
-`H(Z) ≤ loss + log |M| + I(Θ; D)`. -/
+independence `W ⊥ D | Θ`), the target `Z` depends on `(Θ, W, D)` only through `W`, the message
+depends only on `(W, D)`, and the reader `q` rules out nothing the posterior allows at any record,
+null records included:
+`H(Z) ≤ loss + log |M| + I(Θ; D)`.
+So when `H(Z)` exceeds `log |M|` plus the loss, the decoder must already hold at least the
+difference as information about the regime. Necessary, not sufficient; silent on its size. -/
 theorem embeddedBound {Θ W D M Z : Type*}
     [Fintype Θ] [Fintype W] [Fintype D] [Fintype M] [Fintype Z]
     (π : FinDist Θ) (KW : FinKernel Θ W) (P : FinKernel W Z)
@@ -1008,7 +1001,8 @@ theorem embeddedBound {Θ W D M Z : Type*}
   linarith
 
 /-- When the decoder state `D` is independent of the regime `Θ`, `I(Θ; D) = 0`, so
-`H(Z) ≤ loss + log |M|` regardless of how large `|D|` is. -/
+`H(Z) ≤ loss + log |M|` regardless of how large `|D|` is. For a one-point `D` this is already in
+`BelievableWords.fewWordsLeaveAGap`; what is added here is the decoder state. -/
 theorem independentDecoderBound {Θ W D M Z : Type*}
     [Fintype Θ] [Fintype W] [Fintype D] [Fintype M] [Fintype Z]
     (π : FinDist Θ) (KW : FinKernel Θ W) (P : FinKernel W Z)
@@ -1184,7 +1178,7 @@ theorem seqBeliefJointIdentity {I Z : Type*} [Fintype I] [Fintype Z]
     rw [hPush, mul_assoc, seqBeliefJointIdentity w S n (z :: h₀) t' i, ← mul_assoc, hStep i]
     ring
 
-/-- **Exact conservation of predictive regret (`averageMisreadingConservation`).**
+/-- **Average predictive regret, as an exact identity (`averageMisreadingConservation`).**
 The prior-weighted average of `LearningCost.misreading` over `n` steps equals exactly the mutual
 information `I(Θ; Z^n)` between the rule index `Θ` and the length-`n` observation sequence. -/
 theorem averageMisreadingConservation {I Z : Type*} [Fintype I] [Fintype Z]
@@ -1286,7 +1280,8 @@ section FixedRefMismatch
 
 /-- **Fixed-reference mismatch law (`fixedRefMismatchLaw`).**
 Using a fixed reference law `r` across regimes `θ ~ π` incurs exactly the irreducible regime
-mutual information `I(Θ; Z)` plus the reducible marginal mismatch `D_KL(P̄ ‖ r)`. -/
+mutual information `I(Θ; Z)` plus the reducible marginal mismatch `D_KL(P̄ ‖ r)`. This is
+`rateSplit` with `rateOptimalIff`, read with the regime as the source letter. -/
 theorem fixedRefMismatchLaw {Θ Z : Type*} [Fintype Θ] [Fintype Z]
     (π : FinDist Θ) (P : FinKernel Θ Z) (r : FinDist Z)
     (hr : AbsCont (pushKernel P π) r) :
@@ -1569,8 +1564,8 @@ end DiffusionVsDirected
 
 section ParallelChannelSplitting
 
-/-- Total capacity (in nats) of `d` independent unit-bandwidth parallel modes/channels sharing
-total power `P` under per-mode noise `N₀`. Note: this does NOT model splitting a fixed total
+/-- Total capacity (in nats per use) of `d` independent real degrees of freedom sharing total power
+`P` equally, with noise variance `N₀` each. Note: this does NOT model splitting a fixed total
 bandwidth `W` (which preserves capacity identically). -/
 def splitCap (P N₀ d : ℝ) : ℝ :=
   (d / 2) * Real.log (1 + P / (d * N₀))

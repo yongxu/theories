@@ -18,7 +18,7 @@ set_option genInjectivity false
 Strict `#[]` zero-axiom (`Init` + `Dao.Core.*` only, zero `propext`, zero `Classical.choice`,
 zero `Quot.sound`, zero `funext`, zero `sorry`) formalization of:
 
-1. **Signal–Decoder Duality & 2×2 Image-vs-Kernel Table:**
+1. **What one bit needs behind it, and two of the four who-knows-the-regime cases:**
    - `TwoCover`, `oneBitSufficientIffTwoCover`, `oneBitModeSwitchIffTwoDecoders`,
      `oneBitShiftsComplexityToDecoder`, `oneBitFailsThreeConflictClique`;
    - `readerKnowsIff`, `senderKnowsIff`, `configurationCount`, `extraMessageMustSeparate`;
@@ -26,6 +26,7 @@ zero `Quot.sound`, zero `funext`, zero `sorry`) formalization of:
      `disjointPairs` (context-aware reader saves everything), `fiveCycleNeedsThree` (exact
      chromatic bound `3` exceeds clique number `2` on `C₅`), `onePulseManySlots` (timing breaks
      a bare "1-bit" count under a shared clock).
+   - Section 1b: `exactIffConflictFree`, `queryCapacityIff` (`n ≤ B * min k m`).
 2. **Conflict Clique & Reconfigurability Tradeoff (strictly pointwise, zero `funext`):**
    - `ActionCompatible`, `conflictCliqueForcesAlphabetLowerBound`,
      `conflictCliqueForcesAlphabetOrDecoderGrowth`, `conflictCliqueRefutesSmallProduct`;
@@ -33,24 +34,24 @@ zero `Quot.sound`, zero `funext`, zero `sorry`) formalization of:
      `cfgAlphabetProductRealizes`.
 3. **Temporal Serial Multiplexing vs. `Deadlines.CutAt`:**
    - `allWordsOfLen` (`length = natPow k T`), `distinctWordsOfLenLePow`,
-     `serialMultiplexingDeadlineWall`, `serialFramingTaxArrival`,
+     `serialMultiplexingDeadlineWall`, `serialFramingTaxWall`,
      `natPowMulExp`, `natPowPow`, `parallelWiresBeatSerialDeadline` (`2 ≤ k`, rules out all
      serial durations carrying `k^(p*T)` messages).
 4. **Broadcast Crosstalk vs. Spatial Write-Isolation:**
    - `broadcastReuseCollapsesAirGapCut`, `broadcastBusTapCollapsesCut`,
-     `broadcastModularSystem` (shared-wire single symbol read by both receivers),
+     `broadcastModularSystem` (both receivers copy one symbol, by definition),
      `broadcastReuseBreaksModularIsolation`, `broadcastJointAlphabetExplosion`;
    - `isolatedPairsGraph`, `isolatedPairsAirGapCut`, `localIsolatedSystem`,
-     `spatialIsolationReusesTinyAlphabet` (connected directly to `Fin n`, pointwise recovery,
-     and multi-step write isolation).
-5. **Non-Monotonic Viable Frontier & Sharp Negative Countermodels:**
+     `spatialIsolationReusesTinyAlphabet` (graph cut and multi-step write isolation, stated side by
+     side over `Fin n`; neither is derived from the other).
+5. **Two architectures under one reserve and one deadline, and where each fails:**
    - `CommArch`, `CommEnv`, `reserveStep`, `reserveProc`, `archLive` (joint resource + deadline
-     liveness), `stageTransitionExpandsViableFrontier`, `crossedFrontierConcreteWitness`
+     liveness), `balancedOnTimeOutlives`, `crossedFrontierConcreteWitness`
      (non-vacuous concrete crossing refuting any total preorder via `totalRefutesCrossedRelations`);
    - `wiringUpkeepStarvesLeanNiche`, `specializedWireSeveringWall` (severed readout derived from
      `¬ WriteReach` via causal-disconnect hypothesis).
 
-**Not proved (external scope):** physical noise models, continuous diffusion, and empirical
+**Not proved (external scope):** how a signal, a reader or a wire first forms; physical noise models, continuous diffusion, and empirical
 realization of any declared graph or resource budget.
 -/
 
@@ -250,7 +251,7 @@ private def findListCollisionRel {α : Type u} {β : Type v} [DecidableEq β]
             absurd (hFab.trans (congrArg f hbX)) (hNo a haTl)
           | .inr haTl, .inr hbTl => hOk a b haTl hbTl hFab
 
-/-! ## 1. Signal–Decoder Duality & 2×2 Image-vs-Kernel Table -/
+/-! ## 1. What One Bit Needs Behind It, and Who Knows the Regime -/
 
 /-- Two actions cover every admitted state in `B`. -/
 def TwoCover {S : Type u} {A : Type v} (B : S → Prop) (ok : S → A → Prop) : Prop :=
@@ -614,7 +615,7 @@ def cycle5Adj (i j : Fin 5) : Prop :=
   (i.val + 1) % 5 = j.val ∨ (j.val + 1) % 5 = i.val
 
 /-- Independent-set action task induced by `C₅`: valid actions for vertex `v` are indicator
-functions of independent sets containing `v`, so two vertices conflict iff they are adjacent. -/
+functions of independent sets containing `v`, so adjacent vertices conflict. -/
 def cycle5Ok (v : Fin 5) (ind : Fin 5 → Bool) : Prop :=
   ind v = true ∧ ∀ x y : Fin 5, cycle5Adj x y → ind x = true → ind y = true → False
 
@@ -866,21 +867,6 @@ theorem onePulseManySlots (T : Nat) (hT : 0 < T) :
   exact ⟨hInj, hClockDec, hClocklessFail⟩
 
 /-! ## 1b. Exact Split-Cue Query Capacity (`n ≤ B * min k m`) & Conflict-Free Characterization -/
-
-/-- A split-cue communication scheme with sender cue `cue : Q → B`, online encoder `send`,
-decoder setting `set : Q → S`, and decoder `dec`. -/
-structure SplitCueScheme (W : Type u) (Q : Type v) (B : Type w) (S : Type z)
-    (M : Type u) (A : Type v) where
-  cue : Q → B
-  send : B → W → M
-  set : Q → S
-  dec : S → M → A
-
-/-- Pointwise exactness of a `SplitCueScheme` on admitted `(w, q)` pairs. -/
-def SplitCueExact {W : Type u} {Q : Type v} {B : Type w} {S : Type z}
-    {M : Type u} {A : Type v}
-    (adm : W → Q → Prop) (ok : W → Q → A → Prop) (sch : SplitCueScheme W Q B S M A) : Prop :=
-  ∀ w q, adm w q → ok w q (sch.dec (sch.set q) (sch.send (sch.cue q) w))
 
 /-- Constructive exactness characterization for **functional** tasks `target : W → Q → A` on finite
 listed carriers: a decoder exists iff no two admitted `(w₁, q₁), (w₂, q₂)` colliding on
@@ -1689,8 +1675,10 @@ private theorem natPowStrictMonoBase {k a b : Nat} (hk : 2 ≤ k) (hLt : a < b) 
 /-- **Parallel Wires Beat Serial Deadlines (`2 ≤ k`):** `p` parallel `k`-ary wires over `T` ticks
 carry exact capacity `natPow (natPow k p) T = natPow k (p * T)`. When
 `t0 + propDelay + T < N ≤ t0 + propDelay + p * T`, parallel wires succeed before the deadline,
-while **every** serial duration `T'` capable of carrying `natPow k (p * T)` distinct messages
-(and every `Distinct` list of `natPow k (p * T)` serial words of length `T'`) misses the deadline. -/
+while **every** serial duration `T'` on one wire capable of carrying `natPow k (p * T)` distinct messages
+(and every `Distinct` list of `natPow k (p * T)` serial words of length `T'`) misses the deadline.
+The parallel side is an exponent identity and the premise `hParInTime`; no parallel code is built,
+and the cost of `p` wires against one is not part of the statement. -/
 theorem parallelWiresBeatSerialDeadline {Rec : Nat → Prop} (hAnti : AntitoneNat Rec)
     {N t0 propDelay k p T : Nat} (hk : 2 ≤ k) (cut : CutAt Rec N)
     (hParInTime : t0 + propDelay + T < N)
@@ -1737,7 +1725,8 @@ theorem broadcastBusTapCollapsesCut {V : Type u} (G : WriteGraph V)
   fun hCut => (singleEdgeCutPreservationIff G policyWrite u v anchor hSafe).mp hCut ⟨hTainted, hCone⟩
 
 /-- Shared-wire broadcast system over any alphabet `Sym`: **both** receivers read the single
-shared bus symbol `msg := sys false s.1` (zero hard-coded sibling-flip rule). -/
+shared bus symbol `msg := sys false s.1`. Copying to both receivers is part of the definition: the
+receivers have no decoder of their own, and `stepOf` never uses `sys true` or `s.2`. -/
 def broadcastModularSystem (Sym : Type u) :
     ModularSystem (Sym × Sym) Bool (fun _ => Sym) (Sym → Sym) where
   channel b s := Bool.casesOn b s.1 s.2
@@ -1759,7 +1748,10 @@ def broadcastModularSystem (Sym : Type u) :
 /-- **Shared-Wire Broadcast Breaks Modular Isolation & Joint Addressing:**
 1. Overriding channel `false` to `const s₁` (`s₁ ≠ s₀`) overwrites sibling receiver `true` on the
    shared bus (`s₁ ≠ s₀`), refuting `ModularWriteIsolated` and `ModularSurgicalQuotient`;
-2. No mechanism family on the shared bus can produce any distinct pair `(a, b)` with `a ≠ b`. -/
+2. No mechanism family can produce a distinct pair `(a, b)` with `a ≠ b`, since both outputs are
+   the same copied symbol.
+Receivers with different fixed responses to one symbol are outside this model; the one-step
+alphabet they need is bounded by `broadcastJointAlphabetExplosion`. -/
 theorem broadcastReuseBreaksModularIsolation {Sym : Type u} (s₀ s₁ : Sym) (hNe : s₁ ≠ s₀) :
     let M := broadcastModularSystem Sym
     let sys : Bool → Sym → Sym := fun _ _ => s₀
@@ -1846,7 +1838,10 @@ On `n` isolated binary channels (`Fin n`):
 3. Sending each wire only a symbol from the constant 2-symbol alphabet `[false, true]` through
    `localIsolatedSystem n Bool` realizes **all** `natPow 2 n` pointwise-distinct joint policies
    (`allBoolLists n` mapped via `wireVecOfList n`, `DistinctUnder PolicyEq`) in 1 step from ANY
-   initial state `s : Fin n → Bool`, with zero crosstalk on any other channel `j ≠ i`. -/
+   initial state `s : Fin n → Bool`, by taking wire `i`'s mechanism to be the constant `w i`.
+Clause 3 encodes and decodes nothing. `n` binary wires and one `2^n`-ary wire carry the same `n`
+bits per use: the alphabet per wire shrinks because there are `n` wires. The graph clauses (1) and
+the dynamics clauses (2) concern different objects and are only conjoined. -/
 theorem spatialIsolationReusesTinyAlphabet (n : Nat)
     (sys : Fin n → Bool → Bool) (I : Fin n → (Bool → Bool) → Prop) :
     let M := localIsolatedSystem n Bool
@@ -1923,7 +1918,8 @@ theorem spatialIsolationReusesTinyAlphabet (n : Nat)
 
 /-! ## 5. Non-Monotonic Viable Frontier & Sharp Negative Countermodels -/
 
-/-- Concrete communication architecture parameters (zero postulated scalar cost table). -/
+/-- Declared parameters of one architecture. `latency`, `upkeep` and `leakCost` are inputs, not
+derived from a mechanism; `alphabetCard` and `wireCount` are labels that no result below uses. -/
 structure CommArch where
   alphabetCard : Nat
   wireCount : Nat
@@ -1981,16 +1977,20 @@ def archLive (t0 r₀ : Nat) (env : CommEnv) (arch : CommArch) : Prop :=
   ViabilityKernel (reserveProc env arch) (fun r => env.floor ≤ r) r₀ ∧
   t0 + arch.latency < env.deadline
 
-/-- **Stage Transition Expands the Viable Frontier (`stageTransitionExpandsViableFrontier`):**
+/-- **A balanced, on-time architecture lives where a late or losing one does not
+(`balancedOnTimeOutlives`).** This compares two architectures in one environment. It defines no
+frontier and proves no inclusion; `crossedFrontierConcreteWitness` shows that each of two
+architectures can live where the other dies.
 1. When `arch₂` balances income (`upkeep + leakCost ≤ income`), starts at `floor ≤ r₀`, and
    arrives before `env.deadline`, it satisfies joint liveness `archLive` and `Rec (t0 + arch₂.latency)`;
 2. If `arch₁` either misses `env.deadline` OR runs a positive reserve deficit
    (`income < upkeep + leakCost`), then `¬ archLive t0 r₀ env arch₁` (failing either `Rec` or
    `ViabilityKernel` in finite steps);
 3. Across any two crossed environments (`envLean`, `envComplex`) for joint liveness `archLive`,
-   `totalRefutesCrossedRelations` rules out ANY total ordering preserving `archLive`.
+   `totalRefutesCrossedRelations` rules out any total relation that preserves `archLive` in every
+   environment at once (an ordering fixed to one environment is not ruled out).
    (See `crossedFrontierConcreteWitness` below for a concrete non-vacuous witness!) -/
-theorem stageTransitionExpandsViableFrontier {Rec : Nat → Prop} (hAnti : AntitoneNat Rec)
+theorem balancedOnTimeOutlives {Rec : Nat → Prop} (hAnti : AntitoneNat Rec)
     {env : CommEnv} {arch₁ arch₂ : CommArch} {t0 r₀ : Nat}
     (cut : CutAt Rec env.deadline) (hPosFloor : 0 < env.floor) (hInit : env.floor ≤ r₀)
     (hBal₂ : arch₂.upkeep + arch₂.leakCost ≤ env.income)
