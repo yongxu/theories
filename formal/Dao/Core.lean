@@ -2,6 +2,7 @@ import Dao.Core.Spine
 import Dao.Core.Structure.CausalPoset
 import Dao.Core.Structure.ChoiceScope
 import Dao.Core.Structure.CoupledEndogenousRevision
+import Dao.Core.Structure.GaugeAndCompositionalAtlas
 import Dao.Core.Structure.GluingObstruction
 import Dao.Core.Structure.HeytingCoproduct
 import Dao.Core.Structure.JointChoice

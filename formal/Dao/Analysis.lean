@@ -28,6 +28,7 @@ import Dao.Analysis.Probability.CorrelatedPreparation
 import Dao.Analysis.Dynamics.Envelopes
 import Dao.Analysis.Dynamics.DescentAndInvariance
 import Dao.Analysis.Dynamics.ContractionAndTracking
+import Dao.Analysis.Dynamics.SwitchedContractionViability
 import Dao.Analysis.Dynamics.FeedbackWeight
 import Dao.Analysis.Dynamics.ReciprocalResponse
 import Dao.Analysis.Dynamics.WalkFeedback
