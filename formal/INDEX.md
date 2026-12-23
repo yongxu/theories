@@ -460,7 +460,7 @@ that the header does not name one yet.
 | [`Dao.Alignment.Theory.Perspective`](Dao/Alignment/Theory/Perspective.lean) | Predicting agreement, bringing it about, and recovering a position | — | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.PhaseAlignmentWalls`](Dao/Alignment/Theory/PhaseAlignmentWalls.lean) | Phase Interference & Two-Agent Relative Chirality Walls | — | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.PlatformReturn`](Dao/Alignment/Theory/PlatformReturn.lean) | Platform Return-Channel Boundaries | — | 0-ax strict `#[]` | — | extension | — |
-| [`Dao.Alignment.Theory.PlatformReturnDynamics`](Dao/Alignment/Theory/PlatformReturnDynamics.lean) | Endogenous Platform Return-Path Dynamics | — | 0-ax strict `#[]` | 5× `extension_zero_axiom` | extension | — |
+| [`Dao.Alignment.Theory.PlatformReturnDynamics`](Dao/Alignment/Theory/PlatformReturnDynamics.lean) | Conditional Platform Return-Path Dynamics | — | 0-ax strict `#[]` | 5× `extension_zero_axiom` | extension | — |
 | [`Dao.Alignment.Theory.RaceExitComparison`](Dao/Alignment/Theory/RaceExitComparison.lean) | Race Exit Comparison, E2/E3 Non-Equivalence, Deterrence Scaling, and Capture-on-Pause | — | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.RecoveryTime`](Dao/Alignment/Theory/RecoveryTime.lean) | Before the first shock, and between two shocks | — | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.RelativeAlignmentArchitecture`](Dao/Alignment/Theory/RelativeAlignmentArchitecture.lean) | Relative Alignment Architecture | — | 0-ax strict `#[]` | — | extension | — |

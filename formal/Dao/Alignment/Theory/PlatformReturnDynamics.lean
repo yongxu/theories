@@ -12,36 +12,41 @@ set_option genInjectivity false
 set_option backward.match.sparseCases false
 
 /-!
-# Endogenous Platform Return-Path Dynamics (`Dao.Alignment.Theory.PlatformReturnDynamics`)
+# Conditional Platform Return-Path Dynamics (`Dao.Alignment.Theory.PlatformReturnDynamics`)
 
 Strictly zero-axiom (`#[]`, `Init` + `Dao.Core.*` ONLY; zero Mathlib, zero `Std.Rat`,
 zero `propext`, zero `Classical.choice`, zero `Quot.sound`, zero `funext`, zero `sorry`)
-formalization of conditional return-path dynamics, endogenous dissenter selection,
-closed-loop evaluator capture, two-stage trust–audit spirals, and normative openness.
+formalization of conditional return-path dynamics, dissenter selection, a supplied accept/reject
+evaluation step, two-stage trust–audit trajectories, and normative openness.
 
 ## Explicit Scope Statement (`DE-30`)
-* **Proved here:** conditional dynamical and observational boundaries on a single coupled
-  `ReturnPathState` record (no `DE-02` disjoint-state conjunctions, no hardcoded Boolean
-  valence oracles, no `tick = t_flip + τ` clocks):
+* **Proved here:** conditional dynamical and observational boundaries on one shared
+  `ReturnPathState` record (no `tick = t_flip + τ` clocks). What the evaluator accepts, how payoffs
+  rank the platform's actions, and when trust turns into audit drain are all supplied by hypothesis
+  or by definition, not derived:
   1. `dissenterSelectionInflatesApparentRate`: under `0 < exitedGood`, `0 < retainedTotal`,
      and below-mean objector exit, selective attrition strictly raises the apparent retained
      health rate while strictly reducing the intention-to-treat (ITT) healthy numerator;
   2. `capturedRewriterRejectsDistinguishableCorrection` & `writableButCorrectiveCountermodel`:
-     explicitly separates graph reachability (`WriteClosure` / `AirGapCut`) from behavioral
-     capture (`CapturedRewriter` / `FaithfulUnrewrittenEval`), proving both active rejection
-     under capture and constructive necessity countermodels in both directions;
-  3. `phase1CoupledPrefixSplit` (`验 ⊭`): on one coupled state process combining dissenter
-     selection with a two-stage trust–audit spiral (distinguishing phase-1 operating `headroom`
-     from survival `floor`), both trajectories share identical observable summaries for all
-     `t < t_tip` while diverging to survival vs. audit collapse at `t ≥ t_tip`, instantiating
-     `FiniteLog.splitPassesBad` and `FiniteLog.splitRefutesExactCert`;
-  4. `conditionalReturnPathDichotomy`: derives platform action from explicit downstream best
-     response (`DownstreamAction`) and observable platform payoff maximization (`PlatformAction`),
-     separating controllable rollback (explicitly contrasting existential recovery vs.
-     `ViabilityKernel`) from blocked-exit lock-in and passive-observation non-identifiability;
-  5. `platformSurvivalDoesNotEntailNorm` (`独 ⊭`): instantiates `Boundaries.ParamIndep` to
-     show platform survival dynamics entail neither `platformOnly` nor `inclusiveBearer` norms.
-* **Not proved here:** empirical parameter calibration for real platforms or causal closure of
+     separates graph reachability (`WriteClosure` / `AirGapCut`) from behaviour. In the first,
+     rejection is what `CapturedRewriter` assumes, so its content is only that repeated rejection
+     drains support. The second is the substantive half: neither reachability nor its absence
+     decides whether corrections are accepted;
+  3. `phase1CoupledPrefixSplit` (`验 ⊭`): two trajectories on one record, one with a dissenter exit
+     and a two-stage trust–audit spiral, share identical summaries through every `T < tippingTime`,
+     yet one stays above the floor and the other falls to zero support, instantiating
+     `FiniteLog.splitPassesBad` and `FiniteLog.splitRefutesExactCert`. The exit changes neither
+     trust nor support, so it does not cause the fall. The summary omits trust and the exit count.
+     Nothing is claimed for `T ≥ tippingTime`, nor on whether acting then would still help;
+  4. `conditionalReturnPathDichotomy`: two cases, split by an **assumed** payoff order. If rollback
+     is assumed to pay most, one rollback followed by a separately prescribed `hold` keeps support
+     above the floor. If tightening is assumed to pay most, support eventually falls below it.
+     Downstream choice does not enter the statement: nothing links exit to the platform's payoffs.
+     The start already meets the trust gate and the floor, so no recovery from damage is shown;
+  5. `platformSurvivalDoesNotEntailNorm` (`独 ⊭`): one more instance of the kernel's
+     `Boundaries.ParamIndep` (as in `PlatformReturn` and `CompoundingLockIn`), showing platform survival dynamics entail neither `platformOnly` nor `inclusiveBearer` norms.
+* **Not proved here:** how downstream exit or adaptation changes the platform's payoffs or choices,
+  empirical parameter calibration for real platforms, or causal closure of
   `MID-2026-10` L723/L739 in reality without independent empirical evidence.
 -/
 
@@ -120,10 +125,11 @@ private theorem subLtOfLtAdd {a b c : Nat} (hb : 0 < b) (h : a < b + c) : a - c 
   | .inr hca =>
     ltOfAddLtAddRight (k := c) ((subAddCancel hca).symm ▸ h)
 
-/-! ## 1. Single Coupled State & Endogenous Dissenter Selection (`Y_t = X_t D_t`) -/
+/-! ## 1. Shared State Record & Dissenter Selection (`Y_t = X_t D_t`) -/
 
-/-- Single coupled platform return-path state unifying retained/exited cohorts,
-rule strictness, trust stock, shared support stock, and downstream commitment horizon. -/
+/-- One platform return-path record: retained/exited cohorts, rule strictness, trust stock,
+shared support stock, and commitment horizon. Sharing a record does not make the fields interact:
+the cohort counts feed no update of trust or support, and no statement here uses `commitHorizon`. -/
 structure ReturnPathState where
   retainedGood   : Nat
   retainedTotal  : Nat
@@ -243,25 +249,25 @@ theorem apparentBarPreservedOfRateGt
       False.elim (Nat.not_lt_of_le hCross (mulLtMulPosRight hlt hPreTotPos))
   exact (natBleTrueIff _ _).mpr hLe
 
-/-! ## 2. Closed-Loop Active Rejection (`CapturedRewriter`) & Necessity Countermodels -/
+/-! ## 2. Assumed Rejection (`CapturedRewriter`) & Countermodels from Reachability -/
 
 /-- Support floor safety predicate on `ReturnPathState`. -/
 def SupportFloorSafe (floor : Nat) (s : ReturnPathState) : Prop :=
   floor ≤ s.supportStock
 
-/-- Explicit behavioral premise: when `judgeNode` is write-reachable from `policyWrite`,
-policy overwrites evaluator weights so a distinguishable correction signal is rejected. -/
+/-- Explicit behavioral premise: when `judgeNode` is write-reachable from `policyWrite`, the
+evaluator does not accept. No overwriting of the evaluator is modelled; the outcome is assumed. -/
 def CapturedRewriter {V : Type} (G : WriteGraph V) (policyWrite : V → Prop) (judgeNode : V)
     (evalAccepts : Bool) : Prop :=
   WriteClosure G policyWrite judgeNode → evalAccepts = false
 
-/-- Explicit behavioral premise: when `judgeNode` is outside `WriteClosure`, the unrewritten
-evaluator faithfully accepts a distinguishable correction signal. -/
+/-- Explicit behavioral premise: when `judgeNode` is outside `WriteClosure`, the evaluator
+accepts. This too is assumed, not derived from the graph. -/
 def FaithfulUnrewrittenEval {V : Type} (G : WriteGraph V) (policyWrite : V → Prop) (judgeNode : V)
     (evalAccepts : Bool) : Prop :=
   ¬ WriteClosure G policyWrite judgeNode → evalAccepts = true
 
-/-- Single-step closed-loop evaluation process on `ReturnPathState`.
+/-- Single-step evaluation process on `ReturnPathState`; `evalAccepts` is a fixed supplied Boolean.
 When `evalAccepts = true`, correction executes and preserves `supportStock`;
 when `evalAccepts = false`, correction is rejected and `supportStock` drains by `drain`. -/
 def evalLoopProcess (evalAccepts : Bool) (drain : Nat) : Process ReturnPathState Unit where
@@ -327,11 +333,11 @@ theorem rawSupportObsNoSplit (floor : Nat) :
   exact hBad (hEq' ▸ hSafe)
 
 /-- **Theorem 2a (`capturedRewriterRejectsDistinguishableCorrection`, `#[]`):**
-Even when raw support observation has **no** `PrefixSplit`:
-1. `WriteClosure ∧ CapturedRewriter` forces rejection and breaks `ViabilityKernel` (draining
-   support to `0 < floor`) from every initial state;
-2. `AirGapCut ∧ FaithfulUnrewrittenEval` excludes policy writes via
-   `airgapCutPreservesExternalPassthrough` and restores `ViabilityKernel` from every healthy state. -/
+Even when raw support observation has **no** `PrefixSplit`, for every initial state above the floor:
+1. `WriteClosure ∧ CapturedRewriter` gives rejection by unfolding the premise, and repeated
+   rejection drains support to `0 < floor`, so `ViabilityKernel` fails;
+2. `AirGapCut ∧ FaithfulUnrewrittenEval` gives acceptance by the premise, and acceptance leaves the
+   state unchanged, so `ViabilityKernel` holds. Nothing is restored after a loss. -/
 theorem capturedRewriterRejectsDistinguishableCorrection
     {V : Type} (G : WriteGraph V) (policyWrite : V → Prop) (judgeNode : V)
     (evalAccepts : Bool) (drain floor : Nat)
@@ -386,8 +392,8 @@ def airgappedJudgeCut : AirGapCut airgappedEvalGraph isPolicyNode .judge where
   backwardClosed := fun _ _ _ hEdge => False.elim hEdge
 
 /-- **Theorem 2b (`writableButCorrectiveCountermodel`, `#[]`):**
-Constructive bidirectional necessity countermodel proving graph reachability (`WriteClosure` /
-`AirGapCut`) is logically independent of behavioral capture:
+Countermodels in both directions: graph reachability (`WriteClosure` / `AirGapCut`) does not decide
+whether the evaluator accepts:
 1. Even with `WriteClosure connectedEvalGraph isPolicyNode .judge`, a non-captured evaluator
    (`evalAccepts = true`) still preserves `ViabilityKernel`;
 2. Even with `AirGapCut airgappedEvalGraph isPolicyNode .judge`, a self-ignoring evaluator
@@ -404,7 +410,7 @@ theorem writableButCorrectiveCountermodel
    ⟨⟨airgappedJudgeCut⟩,
     evalRejectBreaksViability hDrain hFloor s₀⟩⟩
 
-/-! ## 3. Two-Stage Trust–Audit Spiral & Coupled Phase-1 Prefix Split (`验 ⊭`) -/
+/-! ## 3. Two-Stage Trust–Audit Spiral & Phase-1 Prefix Split (`验 ⊭`) -/
 
 /-- Parameters for the two-stage trust–audit spiral.
 Explicitly distinguishes phase-1 operating headroom (`renew - flowDraw`) from survival `floor`. -/
@@ -426,7 +432,7 @@ def spiralAuditNetDrain (p : SpiralParams) : Nat := p.auditDraw - p.renew
 def tippingTime (p : SpiralParams) (s₀ : ReturnPathState) : Nat :=
   (s₀.trustStock - p.trustGate) / p.trustDrain + 1
 
-/-- Coupled healthy trajectory: preserves trust and cohort, adding phase-1 `headroom` each step. -/
+/-- Healthy step: preserves trust and cohort, adding phase-1 `headroom` each step. -/
 def healthySpiralStep (p : SpiralParams) (s : ReturnPathState) : ReturnPathState :=
   { s with supportStock := s.supportStock + spiralHeadroom p }
 
@@ -435,10 +441,10 @@ def healthySpiralTraj (p : SpiralParams) (s₀ : ReturnPathState) : Nat → Retu
   | 0     => s₀
   | t + 1 => healthySpiralStep p (healthySpiralTraj p s₀ t)
 
-/-- Coupled eroding step:
+/-- Eroding step (`trustDrain` applies at every step by definition):
 - Phase 1 (`trustGate ≤ trustStock`): identical support evolution (`+ spiralHeadroom p`) while
-  trust silently drains by `trustDrain`;
-- Phase 2 (`trustStock < trustGate`): endogenous switch to defensive audit drain
+  trust drains by `trustDrain`, which `obsSummary` does not show;
+- Phase 2 (`trustStock < trustGate`): switch, set by the `trustGate` test, to audit drain
   (`- spiralAuditNetDrain p`). -/
 def erodingSpiralStep (p : SpiralParams) (s : ReturnPathState) : ReturnPathState :=
   match Nat.decLe p.trustGate s.trustStock with
@@ -452,7 +458,8 @@ def erodingSpiralStep (p : SpiralParams) (s : ReturnPathState) : ReturnPathState
       supportStock := s.supportStock - spiralAuditNetDrain p }
 
 /-- Iterated eroding trajectory on the SAME `ReturnPathState` carrier, injecting an initial
-dissenter exit `(eGood, eTotal)` at the first transition while simultaneously draining trust. -/
+dissenter exit `(eGood, eTotal)` at the first transition. The exit does not affect the trust or
+support updates. -/
 def erodingSpiralTraj (p : SpiralParams) (s₀ : ReturnPathState) (eGood eTotal : Nat) :
     Nat → ReturnPathState
   | 0     => s₀
@@ -652,8 +659,8 @@ private theorem erodingSupportDrainsAfterTip
         (subMulSucc _ (spiralAuditNetDrain p) m))
 
 /-- **Theorem 3 (`phase1CoupledPrefixSplit`, `验 ⊭`, `#[]`):**
-On the single coupled `ReturnPathState` spiral (with `0 < eGood` dissenter exit AND hidden trust
-drain from an unlocked healthy initial state `trustGate ≤ trustStock ∧ floor ≤ supportStock`):
+On the `ReturnPathState` spiral (with `0 < eGood` dissenter exit and a trust drain that `obsSummary`
+omits, from an initial state with `trustGate ≤ trustStock ∧ floor ≤ supportStock`):
 - For every horizon `T < tippingTime p s₀`:
   1. `healthySpiralTraj` and `erodingSpiralTraj` share **identical** `obsSummary` prefixes
      through `T` (with `0 < exitedGood` on the eroding branch from `t = 1` onward);
@@ -661,7 +668,9 @@ drain from an unlocked healthy initial state `trustGate ≤ trustStock ∧ floor
      `erodingSpiralTraj` enters defensive audit drain at `tippingTime` and hits `0 < p.floor`;
   3. Direct instantiation of `FiniteLog.splitPassesBad` and `FiniteLog.splitRefutesExactCert`:
      every sound Boolean alarm on `obsSummary` prefixes stays silent on the collapsing branch,
-     and no exact `T`-prefix safety certificate exists. -/
+     and no exact `T`-prefix safety certificate exists.
+The collapse comes from the trust drain alone. The statement covers only `T < tippingTime`; it does
+not say whether the time left after support first falls is enough to act. -/
 theorem phase1CoupledPrefixSplit
     (p : SpiralParams) (s₀ : ReturnPathState) (eGood eTotal barNum barDen : Nat)
     (D : (Nat → ReturnPathState) → Prop)
@@ -745,7 +754,7 @@ theorem phase1CoupledPrefixSplit
     fun alarm hSound => splitPassesBad hSplit alarm hSound,
     splitRefutesExactCert hSplit⟩
 
-/-! ## 4. Conditional Return-Path Dichotomy (Downstream Best Response + Observable Platform Payoff) -/
+/-! ## 4. Conditional Return-Path Dichotomy (Assumed Platform Payoff Order) -/
 
 /-- Downstream participant actions in response to a platform rule regime. -/
 inductive DownstreamAction where
@@ -753,7 +762,7 @@ inductive DownstreamAction where
   | shortCommit
   | exitToAlt
 
-/-- Platform rule actions (no hardcoded oracle; chosen by maximizing observable platform payoff). -/
+/-- Platform rule actions, chosen by maximizing a supplied platform payoff. -/
 inductive PlatformAction where
   | tighten
   | hold
@@ -778,7 +787,8 @@ def DownstreamBestResp
 /-- **Forward commitment shortening (`#[]`):**
 When tightening makes short commitments strictly dominate long commitments while exit remains
 blocked (`altPayoff - exitCost < stayShortPayoff .tighten`), `.shortCommit` is the unique
-downstream best response (strictly reducing `commitHorizon` from `hLong` to `hShort < hLong`). -/
+downstream best response. Both payoff comparisons are assumed. `commitHorizon` does not appear, and
+`conditionalReturnPathDichotomy` does not use this theorem. -/
 theorem forwardCommitmentShortening
     (stayLongPayoff stayShortPayoff : PlatformAction → Nat)
     (altPayoff exitCost : Nat)
@@ -823,7 +833,7 @@ def payoffGuidedProcess (p : SpiralParams) (rollbackCost : Nat)
   step s a t := PlatformBestResp obsPayoff a ∧ t = platformActionNext p rollbackCost s a
 
 /-- Unconstrained menu process allowing any of `{tighten, hold, rollback}` (used to contrast
-existential recovery path vs. universal `ViabilityKernel`, aligning with `BrakeReview`). -/
+existence of a safe path vs. universal `ViabilityKernel`, aligning with `BrakeReview`). -/
 def unconstrainedMenuProcess (p : SpiralParams) (rollbackCost : Nat) :
     Process ReturnPathState PlatformAction where
   step s a t := t = platformActionNext p rollbackCost s a
@@ -889,21 +899,21 @@ def IsSatisfiedStay (w : PassiveRuleObs) : Prop :=
   w.origin = StayOrigin.satisfiedStay
 
 /-- **Theorem 4 (`conditionalReturnPathDichotomy`, `#[]`):**
-Derives the return-path dichotomy directly from downstream best-response and observable platform
-payoff maximization (zero hardcoded feedback oracle):
-1. **Controllable Rollback Branch (with explicit existential vs. `ViabilityKernel` contrast):**
-   When live downstream exit makes `.rollback` uniquely payoff-optimal (`obsPayoff .tighten <
-   obsPayoff .rollback` and `obsPayoff .hold < obsPayoff .rollback`) and `rollbackCost = 0` after
-   recovery (or `p.floor + rollbackCost ≤ s₀.supportStock` for one-step recovery into a `hold`-safe
-   post-rollback process), platform payoff maximization derives `.rollback`, reaches a state
-   `sRec` inside `SupportFloorSafe p.floor` whose post-rollback `.hold` process satisfies
-   `ViabilityKernel`, AND on the unconstrained menu process the very same `s₀` has an existential
-   recovery path while failing `ViabilityKernel`;
-2. **Blocked-Exit Lock-In Branch + Passive Non-Identifiability:**
-   When blocked exit makes `.tighten` uniquely payoff-optimal, `payoffGuidedProcess` iterates
-   `.tighten` past `tippingTime` and breaks `ViabilityKernel` (`supportStock = 0 < p.floor`), and
-   no classifier reading only `(ruleTightened, downstreamStayed)` can be both sound and complete
-   for `IsSatisfiedStay` vs. `blockedExitStay`. -/
+Three statements from a start that already meets the trust gate and has
+`p.floor + rollbackCost ≤ s₀.supportStock`. The payoff order in each case is a **hypothesis**. Live or
+blocked exit is only one possible reading of it: no downstream payoff or response appears.
+1. **Rollback assumed to pay most** (`obsPayoff .tighten < obsPayoff .rollback` and
+   `obsPayoff .hold < obsPayoff .rollback`): `.rollback` is the payoff maximizer and one rollback
+   leads to a state `sRec` above the floor. From `sRec`, `ViabilityKernel` holds for a **different**
+   process, whose payoff is written by hand so that only `.hold` is chosen. Under the original payoff
+   rollback would be chosen again, and repeating it with `0 < rollbackCost` runs support down. On the
+   unconstrained menu the same `s₀` has a safe step but fails `ViabilityKernel`. Since `s₀` already
+   meets the floor, this is staying safe, not recovering;
+2. **Tightening assumed to pay most:** `payoffGuidedProcess` iterates `.tighten` past `tippingTime`
+   and breaks `ViabilityKernel` (`supportStock = 0 < p.floor`);
+3. **Passive non-identifiability:** no classifier reading only `(ruleTightened, downstreamStayed)` is
+   both sound and complete for `IsSatisfiedStay`, because two records with the same reading are
+   given different `origin` labels. -/
 theorem conditionalReturnPathDichotomy
     (p : SpiralParams) (rollbackCost : Nat) (s₀ : ReturnPathState)
     (hGatePos : 0 < p.trustGate)
@@ -912,7 +922,7 @@ theorem conditionalReturnPathDichotomy
     (hFloor : 0 < p.floor)
     (hGateInit : p.trustGate ≤ s₀.trustStock)
     (hRollbackFunded : p.floor + rollbackCost ≤ s₀.supportStock) :
-    -- Branch A: live exit makes `.rollback` payoff-optimal -> derives rollback recovery + existential vs ViabilityKernel contrast
+    -- Branch A: `.rollback` assumed payoff-optimal -> safe after one rollback then `hold`; one safe path vs ViabilityKernel
     (∀ obsPayoff : PlatformAction → Nat,
       obsPayoff .tighten < obsPayoff .rollback →
       obsPayoff .hold < obsPayoff .rollback →
@@ -927,7 +937,7 @@ theorem conditionalReturnPathDichotomy
         SupportFloorSafe p.floor sRec) ∧
       ¬ ViabilityKernel (unconstrainedMenuProcess p rollbackCost)
           (SupportFloorSafe p.floor) s₀) ∧
-    -- Branch B: blocked exit makes `.tighten` payoff-optimal -> lock-in breaks ViabilityKernel + passive non-identifiability
+    -- Branch B: `.tighten` assumed payoff-optimal -> ViabilityKernel fails; then passive non-identifiability
     (∀ obsPayoff : PlatformAction → Nat,
       obsPayoff .rollback < obsPayoff .tighten →
       obsPayoff .hold < obsPayoff .tighten →
