@@ -19,7 +19,7 @@ Ren 在 2026-12-23 问：
 | 信号变复杂，长出强度？ | 没有回答 | 没有研究 |
 | 长出维度？ | 只在给定选项中有结果 | 沿已有的轴分成两类，什么时候划算。新的轴从哪里来，没有回答 |
 | 在时间里展开？ | 有结果 | 双方有共同的时钟时，脉冲落在哪一刻也能带消息 |
-| 从递质到专线？ | 只在给定选项中有结果 | 路远而时限短，或各听各话，都可能使专线划算，前提是养得起。各听各话这一样只比过符号数和用时，没有比过代价。哪一样是主因没有分清，「信号越复杂、频道越专」也没有得到支持 |
+| 从递质到专线？ | 只在给定选项中有结果 | 路远而时限短，或各听各话，都可能使专线划算，前提是养得起。哪一样是主因没有分清，「信号越复杂、频道越专」也没有得到支持 |
 | 新信号是怎么找出来的？ | 只看清了难处 | 两边都从零开始时，单独变一边，不会当场让听者猜得更准。若改变只能靠这种好处留下，就得有一样先在那里 |
 | 细胞内怎样组织？ | 只有整理 | 隔开、凑近、复用，这些办法都早于神经 |
 | 为什么会有多细胞？神经怎样出现？ | 没有回答 | 模型一开始就是六个细胞，连线是事先写好的选项 |
@@ -94,7 +94,7 @@ Ren 的话在较弱的意思上成立，而且能说得很具体。
 **专线划不划算，看三样。** 它们各有一条定理，没有哪条定理说三样必须凑齐。前两样里有一样就可能成为理由，第三样少不得。
 
 - **路远而时限短，扩散赶不上。** 扩散要的时间随距离的平方长，专线只随距离长，外加一笔起步的延迟（[`diffVsDirTrichotomy`](../../formal/Dao/Analysis/Decision/SignalStructureVariational.lean#L1412)）。近处反而是扩散快。
-- **各个接收者要听不同的话。** 用一个广播符号一步分清 $n$ 个接收者的全部 $2^n$ 种联合指令，就得有 $2^n$ 个符号（[`broadcastJointAlphabetExplosion`](../../formal/Dao/Core/Communication/SignalDecoderDuality.lean#L1776)）。各走各的线，两个符号就够（[`spatialIsolationReusesTinyAlphabet`](../../formal/Dao/Core/Communication/SignalDecoderDuality.lean#L1845)）。但两边每次传的比特一样多：$n$ 条两符号的线，和一条 $2^n$ 个符号的线，都是 $n$ 比特，每条线的符号少，是因为线多。两条定理都没有算代价。分几步发，广播也能用小词表换时间。接收者若各有不同的受体，同一个广播也能引出不同的动作。
+- **各个接收者要听不同的话。** 用一个广播符号一步分清 $n$ 个接收者的全部 $2^n$ 种联合指令，就得有 $2^n$ 个符号（[`broadcastJointAlphabetExplosion`](../../formal/Dao/Core/Communication/SignalDecoderDuality.lean#L1776)）。各走各的线，两个符号就够（[`spatialIsolationReusesTinyAlphabet`](../../formal/Dao/Core/Communication/SignalDecoderDuality.lean#L1845)）。但两边每次传的比特一样多：$n$ 条两符号的线，和一条 $2^n$ 个符号的线，都是 $n$ 比特，每条线的符号少，是因为线多。两条定理都没有算代价，所以「各听各话」这一样还没有代价上的比较。分几步发，广播也能用小词表换时间。接收者若各有不同的受体，同一个广播也能引出不同的动作。
 - **养得起。** 收入不够付线路的维护，有限步内就会见底，而省着过的广播还活着（[`wiringUpkeepStarvesLeanNiche`](../../formal/Dao/Core/Communication/SignalDecoderDuality.lean#L2098)，收入设为恒定）。
 
 **没有哪一种处处都好。** 有一个手挑数字的小例子：贫瘠而不急的地方，广播活、专线饿死。富足而急的地方，专线活、广播误了时限（[`crossedFrontierConcreteWitness`](../../formal/Dao/Core/Communication/SignalDecoderDuality.lean#L2056)）。这里没有谁要听不同的话，单凭时限和收入，专线就已经胜出。所以排不出一个在所有处境里都对的高下。
