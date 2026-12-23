@@ -1,0 +1,33 @@
+# T1-16 平台返回路径：零公理形式边界与回顾性实证桥接
+
+本文件说明 Route 3 条目 **T1-16**（平台规则收紧、局部监控盲区与返回路径）的形式侧补完，对应零公理 Lean 模块 [PlatformReturn.lean](../../formal/Dao/Alignment/Theory/PlatformReturn.lean)（`Dao.Alignment.Theory.PlatformReturn`）。
+
+> **并发与隔离说明：** 实时外部回顾性实证线 `T16-PLATFORM-RETURN-V1` 位于独立并发工作树 `neon/t16-gate0-1223`（目录 `empirical/external/t16-platform-return-v1/`，由另一活会话拥有）。本工作树**未触碰、未复制**该目录，仅只读对齐其 `PROTOCOL.md` 的命题名与边界口径。
+
+## 1. 问题来源与已撤回的弱靶子
+
+归档文献 `archive/v1-final:_process/research/2026-10-05-generative-foundation-review/foundation-assessment/MARKET-INTERNET-DEGENERATION.md`（简称 `MID-2026-10`）§§3、9 根据 Ren 的外部性纠正，正式撤回了过弱的检验靶子——仅凭「平台营收增长与第三方路径关闭并存」，传统静态外部性即可解释，不足以区分内生递归退化机制。该文 §§50–52（L723–L744）标出两项未闭合缺口：(i) 真实过渡承担与旧承诺成本，(ii) 下游适应/退出如何反馈至平台规则维持与再修改的**返回方向**。
+
+## 2. 四项零公理形式边界（`Init` + 内核 `FiniteLog` / `Boundaries`，`#[]` 公理）
+
+| 命题组 | `PROTOCOL.md` 锚点 | `PlatformReturn.lean` 主要定理 | 形式结论（零浮点、零评价词） |
+|---|---|---|---|
+| **弱靶子不可辨认** | `MID-2026-10` §§3, 9 | `weakTargetCompatibleWithStaticExternality`、`weakTargetRefutesExactMechanismCert`、`weakTargetSoundAlarmPassesStatic` | 静态外部性即可产生 `revBefore < revAfter ∧ pathClosed = true`；仅读弱靶子摘要的任何分类器不可能对 `EndogenousReturn` 既完备又可靠（直接调用 `Boundaries.agreeRefutesExactClassifier`）。 |
+| **`A5` 商空间局部健康盲区（`验 ⊭`）** | `H_PB` / `T4` / `A5_local_health_pass` | `a5QuotientSplitRefutesExactCert`、`a5ExactRange`、`witnessPairWithinOneTenth`、`a5ConcretePrefixSplit`、`a5SoundAlarmPassesTighten`、`a5RefutesExactReturnCert`、`rawPrefixCertifiesWitnessPair` | 固定无参布尔商规则（`A1 ≥ 0 ∧ A4 ≥ -1/20`）把分岔前原始值相异（但满足 `1/10` 邻近容差）的两条轨迹合并为 `[true, true]`，终点却分岔至 `rollbackOrOpen`（`-1`）与 `tightenFurther`（`+1`）；直接实例化 `FiniteLog.splitPassesBad` 与 `splitRefutesExactCert`。对比：`rawHealthPrefix` 在同一二元见证类上无分裂，借 `exactRangeOfDecidable` 存在精确证书。 |
+| **制衡阈值与差异流失（`H_SC`）** | Block B `S_recourse`、`C3`、`Y = X * D` | `scoreNumLeSix`、`regimesDisjoint`、`classifyRegimeLowIff`、`classifyRegimeHighIff`、`removingOpenExportDropsScore`、`reversibleVsLockedSeparation`、`thresholdCrossingWitness`、`selectiveExitMasksLatent`、`selectiveExitWitness`、`retainedMinusIttIsAlgebraicIdentity` | 精确整数分子编码（`0..6`）证三体制互斥完备；去除开放导出（`B1a`）严格降低 `scoreNum` 1 单位；`exitCost ≤ recourseCap` 与 `recourseCap < exitCost` 刻画可逆收紧与锁定俘获的锐界。退出（`D = 0`）抹平潜变量 `X`；并证 `retPos * nRet < retPos * (nRet + nExit)` 为代数恒等式，说明为何 `PROTOCOL.md` §2.3 撤回 `r_ret - r_ITT > 0` 作为假说检验。 |
+| **混杂不可辨认与规范开放（`独 ⊭`）** | `H_RP_PRED` 因果边界、`C4`、`THEWAY.md` | `confounderProducesIdenticalPrediction`、`predictiveAssociationRefutesEndogenousCert`、`upstreamTagSeparatesWitness`、`tighteningLawParamIndep`、`tighteningDynamicsCannotEntailIllegitimacy`、`tighteningDynamicsRefutesClosedNormCert`、`dynamicsCannotCloseNormativeGap` | 外生监管同时驱动高 `B3a` 与回调 `R_e = -1` 时，可复现内生返回世界的**全部** `(regime, outcome)` 映射，使 `M_RP` 预测误差为零却无内生因果返回；直接经 `Boundaries.paramIndepOfDynamics`、`ParamIndep.cannotEntail`、`paramIndepRefutesClosedCert` 与 `notStrictlyWeaker` 证：收紧动力学本身推不出规范不正当。 |
+
+## 3. 预测关联 vs 因果识别 vs 规范判断的严格边界
+
+1. **实证预测 ≠ 因果闭环：** 即使并发工作树 `neon/t16-gate0-1223` 中的 `T1`/`T2`（`S_recourse → R_e`）在回顾性冻结对照上显著胜过 `R1`/`R2`/`B0`，也**仅支持事前底座结构的样本外预测关联**，绝不能排除外生监管/公共标准压力同时驱动高事前制衡与事后回调的混杂路径（对应 `confounderProducesIdenticalPrediction` 与 `predictiveAssociationRefutesEndogenousCert`）。
+2. **上游因果证据须单列：** 任何向内生递归返回推进的主张，必须由 `C4_return_channel_evidence` 账本中的一手决策信道记录单独承担；缺乏直接上游记录的环节维持 `unmapped_yet`。
+3. **回顾性局限：** `T16-PLATFORM-RETURN-V1` 属于回顾性冻结预注册对照（`2018–2024` 结局已公开），**不是**前瞻性双盲实验；其样本供应与统计裁决（包括 `SUPPLY_LIMITED` / `PARTIAL` / `MIXED` / `DEFEATED`）完全以该并发工作树的结果为准，本形式模块不预支任何实证结论。
+4. **规范评价独立（`独 ⊭`）：** 观测到收紧触发器（`TRIG-1..5`）、价格上涨或持续收紧，逻辑上均推不出「收费/改规必然不正当」或「平台必须永久免费维护」。价值取舍须在显式规范承诺下独立论证。
+
+## 4. 核验范围与未覆盖项
+
+- **本机最小核验：**
+  - `(cd formal && ./lakew build Dao.Alignment.Theory.PlatformReturn)`
+  - 通过 `./lakew env lean --stdin` 对模块全部 30 条顶层定理核验 `#print axioms`，均报告 `does not depend on any axioms`（`#[]`）。
+  - `python3 -B -O formal/scripts/check_architecture.py` 仅报预期内的 `disk-to-barrel lock`（因公共桶文件 `formal/Dao/Alignment.lean` 留待汇合时统一接入，本线禁止修改），零命名/分层/禁词违例。
+- **明确未运行 / 不属本模块：** 未运行全量 `./lakew build`、`./lakew test`、`run_wen4_all.mjs` 或实证脚本；未修改 `formal/Dao/Alignment.lean`、`formal/layers.toml`、`formal/INDEX.md`、`docs/design/README.md`、`docs/LOOP.md`、`empirical/TESTS.{zh.,}md` 等公共索引文件（留待汇合时统一接入）。
