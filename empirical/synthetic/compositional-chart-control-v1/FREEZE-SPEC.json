@@ -1,0 +1,15 @@
+{
+  "base_commit": "8536a5f849",
+  "experiment": "compositional-chart-control-v1",
+  "file_sha256": {
+    "empirical/synthetic/compositional-chart-control-v1/PROTOCOL.md": "5be04828055562c5f83cb0c1e67dc5a02fc106f34527a458866baa40332cfb3d",
+    "empirical/synthetic/compositional-chart-control-v1/arms.py": "771ff2b550de018113c9475f19fd5bf143e9736186ab3e00f9607cfb89c5c919",
+    "empirical/synthetic/compositional-chart-control-v1/physics.py": "ac6b8764f00a23b45d6e9295c20e011583a381df33cb95c3e80666b516bdfac7",
+    "empirical/synthetic/compositional-chart-control-v1/runner.py": "3a0f21ea312ab0407a0f241411c73107584abb062f21de499757e6700f9b4745",
+    "empirical/synthetic/compositional-chart-control-v1/stats.py": "6edfcdac0b35ff649aaa7d97b493260c861cab340251a2b2c307aa94221d0847"
+  },
+  "frozen_utc": "2026-12-23T06:24:28.065774+00:00",
+  "note": "Final Gate 1 freeze after single dev-only engineering fix pass (N_dev=36, N=50 GN-Sylvester S3, ramp=55, p3_r=0.750); heldout NOT executed",
+  "registration_kind": "prospective synthetic physics benchmark (DE-31: external-standard-physics-sim)",
+  "status": "FROZEN_BEFORE_HELDOUT"
+}
