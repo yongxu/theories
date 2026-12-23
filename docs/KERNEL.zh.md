@@ -5,7 +5,7 @@
 
 [English](KERNEL.md) · [首页](../README.md) · [全景总览](README.md) · **形式数学核** · [形式主干总图](../formal/README.md) · [自动模块总表](../formal/INDEX.md) · [对齐总账](LOOP.md) · [历史组件](../history/README.md) · [检验](../empirical/TESTS.zh.md)
 
-> 这是一部十章的自足数学专论，沿一条经 Lean 4 核验的**条件性**形式主干展开：从一座水池的读数出发，走过不动点、统一态射总线、信念过滤与时限、跨尺度递归闭合、多智能体粘合阻障、精确—近似—随机态射塔、作为保守扩展的开放修订，最后落到对齐实例、经典数学对应与诚实边界。它**不是**包罗万象的理论，也**不**声称已解决现实对齐问题；每一条定理都只在显式前提成立时生效，前提是否符合现场须另行核验（`验 ⊭`、`独 ⊭`）。模块与公理范围见[自动索引](../formal/INDEX.md)，构建见[使用说明](../formal/README.md)。
+> 这是一部十章的自足数学专论，沿一条经 Lean 4 核验的**条件性**形式主干展开：从一座水池的读数出发，走过不动点、同一条算子与它在有人选择时的样子、把区域从一个系统带回另一个系统的映射、信念过滤与时限、跨尺度递归闭合、多智能体粘合阻障、精确—近似—随机态射塔、作为保守扩展的开放修订，最后落到对齐实例、经典数学对应与诚实边界。它**不是**包罗万象的理论，也**不**声称已解决现实对齐问题；每一条定理都只在显式前提成立时生效，前提是否符合现场须另行核验（`验 ⊭`、`独 ⊭`）。模块与公理范围见[自动索引](../formal/INDEX.md)，构建见[使用说明](../formal/README.md)。
 
 ---
 
@@ -72,7 +72,7 @@
 - 取 `F K x = G x ∧ Box R K x`，令 `R` 忘掉动作标签只看一步可达。`gfpStepViability` 与 `kernelIffGfp` 给出 `ViabilityKernel P G`：沿任意有限轨迹（含空轨迹），终点都满足 `G`。死状态也可能满足它；若要求持续可走，须像第一章那样把 `CanStep` 写进守卫。
 - 若 `g T` 属于 `Lfp (Box R)`，[`lfpBoxNonrecurrent`](../formal/Dao/Core/Kernel/Fixpoint.lean) 排除如下重现：从每个 `N ≥ T` 出发，`g N` 都能沿 `R` 到达序列中某个更晚的项（甚至排除每项存在套在双重否定下的版本）。用到耗用上时，须先说明哪一种减少算一步（见[第六章](#ch6-larger-units)）。
 
-**同一条闭性算子 `BestSound`。** 给定须保持的关系 `R` 与容许区域 `T`，[`BestSound R T`](../formal/Dao/Core/Kernel/Fixpoint.lean) 是在 `T` 内沿 `R` 封闭的最大区域。下列六个常用对象都是它的特例：
+**同一条闭性算子 `BestSound`。** 给定须保持的关系 `R` 与容许区域 `T`，[`BestSound R T`](../formal/Dao/Core/Kernel/Fixpoint.lean) 是在 `T` 内沿 `R` 封闭的最大区域。下列六个常用对象都是它的特例。其中关于一个单元的四个，由[第四章](#ch4-one-operator)的 `oneOperator` 合成一条定理：
 
 | 沿什么关系保持 | 必须留在哪里 | 得到什么 |
 |---|---|---|
@@ -85,12 +85,44 @@
 
 最后一行把一对状态当作一个点。`sameIffBestSound` 将「所有有限后续都同答」化回「当下同答且同步一步仍能保持」。在[投票交接](../formal/Dao/Alignment/Governance/VoteHandoff.lean)中，先收甲或乙各一票，当下都不足两票；同添乙票，前者够票，后者重复——同答到现在，不保证同答到下一封信。
 
-**公理与隔离核验范围。** [正式驱动](../formal/Dao/Test/Axioms.lean) 按声明所属模块调用[共享审计](../formal/Dao/Test/Audit.lean)。[策略文件](../formal/layers.toml)指定的严格层要求空公理集 `#[]`，生成的 `.injEq` 亦无豁免。[隔离构建](../formal/core-isolated/lakefile.toml)另查无 Mathlib 依赖。第二内核 `nanoda_bin` 回执——[v1](../empirical/mirror/nanoda-receipts-v1/README.md)（`10/10`，`41,449` decls）、[v2](../empirical/mirror/nanoda-receipts-v2/README.md)（`15/15`，`8,771` decls，`perm=[]`；跨 v1+v2 共 `24` 个唯一 Dao 模块）、[v3](../empirical/mirror/nanoda-receipts-v3/README.md)（另加五个核心模块，连同所导入的文件一起绑定；严格零公理层的其余模块尚未核对）及独立的 [Wen/`GeneralCorpus` 第四核回执](../wen/bridges/general/nanoda_fourth_kernel_receipt.json)（`4/4`，`16,991` decls；其中 `GeneralCorpus` 以 `wencone_theorem_roots` 模式核验 `12,934/25,176` 自有声明）——仅覆盖所列模块与快照的证明对象可靠性；形式推导之外，仍须由人核对问题是否写对了。
+**公理与隔离核验范围。** [正式驱动](../formal/Dao/Test/Axioms.lean) 按声明所属模块调用[共享审计](../formal/Dao/Test/Audit.lean)。[策略文件](../formal/layers.toml)指定的严格层要求空公理集 `#[]`，生成的 `.injEq` 亦无豁免。[隔离构建](../formal/core-isolated/lakefile.toml)另查无 Mathlib 依赖。第二内核 `nanoda_bin` 回执——[v1](../empirical/mirror/nanoda-receipts-v1/README.md)（`10/10`，`41,449` decls）、[v2](../empirical/mirror/nanoda-receipts-v2/README.md)（`15/15`，`8,771` decls，`perm=[]`；跨 v1+v2 共 `24` 个唯一 Dao 模块）、[v3](../empirical/mirror/nanoda-receipts-v3/README.md)（逐模块核对严格零公理层，连同所导入的文件一起绑定；此刻覆盖多少，见[模块总表](../formal/INDEX.md#summary)）及独立的 [Wen/`GeneralCorpus` 第四核回执](../wen/bridges/general/nanoda_fourth_kernel_receipt.json)（`4/4`，`16,991` decls；其中 `GeneralCorpus` 以 `wencone_theorem_roots` 模式核验 `12,934/25,176` 自有声明）——仅覆盖所列模块与快照的证明对象可靠性；形式推导之外，仍须由人核对问题是否写对了。
 
 ---
 
 <a id="ch4-one-operator"></a>
-## 4. 规范态射总线
+## 4. 同一条算子
+
+一个单元是一个过程、一扇窗和一道守卫。对它可以问的事里，有四件其实是同一件事：**在守卫里，取沿某种关系封闭的最大区域。** [`oneOperator`](../formal/Dao/Core/Kernel/OneOperator.lean) 把这四种问法写在一条定理里。
+
+- 关系取「走一步」：守卫在哪里一直成立？得到 `ViabilityKernel`。
+- 关系取「读数相同」，在上一个区域里取：读的人在哪里能断定它一直成立？得到 `KnowsAlways`。
+- 两种关系都要：不论走一步，还是换成读数相同的另一个状态，这样反复下去，守卫在哪里都成立？得到 `JointKernel`。这比「以后每一步都断定得了」要求更多（见[第五章](#ch5-knowing-keeping-acting)）。
+- 两种关系都要，而且每一处都还走得动：得到单元的 `body`。
+
+四者一般并不相等。[第一章](#ch1-one-unit)的水池里，`lull` 永远不会干，但它的读数和会干的 `ebb` 一样，看表的人断定不了。所以「一直成立」不等于「断定得了」。`sixSeparates` 分开了「断定得了」与 `JointKernel`。守得住却走不动的状态可能在 `JointKernel` 里，却绝不在 `body` 里。
+
+<a id="with-a-choice"></a>
+**如果有人在选呢？** 上面四问都没有人作选择：不论采取哪个动作，守卫都得成立。现在让一个只看得见当前读数的人来选动作，再由世界来定结果。[`CanKeep`](../formal/Dao/Core/Kernel/OneOperator.lean) 是只凭读数总能放心选的最大区域。区域里遇到的每个读数下，守卫在所有读数相同的状态上都成立，有同一个动作在这些状态上都可用，而且无论结果是哪一个，下一步仍在这个区域里。所以「总能」也算上了每个同读数的状态接下来可能走到的地方，不只是实际走过的那条路。它也是一个最大不动点，只是每一步多了一次「存在一个动作」。
+
+把所有动作并成一个，就没有什么可选了。[`bodyIffNoChoice`](../formal/Dao/Core/Kernel/OneOperator.lean) 证明，这时 `CanKeep` 恰好就是单元的 `body`。所以 `body` 是同一个问题在没有选择时的样子。
+
+四个小例子说明这些概念在哪里分开：
+
+| 例子 | 看到什么 |
+|---|---|
+| `choiceMatters` | 一个动作守得住，另一个会失守。能选的人有把握守住，这个状态却不在 `body` 里 |
+| `seeingMatters` | 两个地方各有一个安全的动作，却是相反的两个。分不清身在何处的人，说不出哪个安全 |
+| `keptWithoutKnowing` | 在其中一处，有人一直重复那个对的动作，守卫其实守住了。但读数仍没有告诉他这样做是安全的，所以这一处不在 `CanKeep` 里 |
+| `safeWithoutChoice` | 怎么走都安全，两个同读数的状态却没有共同可用的动作。两处都在 `body` 里，却都不在 `CanKeep` 里：没有哪一个动作两处都用得上 |
+
+最后一个例子也说明，从 `body` 推到「选得出」需要一条前提：`body` 里出现的每个读数下，有同一个动作在所有读数相同的状态上都可用。这条前提恰好充要（`bodyInCanKeepIff`）。
+
+**这条算子说不了什么。** 它并没有说，状态在 `CanKeep` 之外就一定失守，`keptWithoutKnowing` 就是没有失守的一例。这里的人不带记忆，只凭眼前的读数选。记得来路的人可能做得更好，见[第五章](#ch5-knowing-keeping-acting)的信念过滤。`CanKeep` 说的是存在一个好动作，没有给出怎样找到它。几个单元能不能合成一个（[第六章](#ch6-larger-units)），一套词汇能不能算说完（[第五章](#ch5-knowing-keeping-acting)），也都不是它的特例，各有自己的前提。
+
+<a id="morphism-bus"></a>
+### 把区域从一个系统带回另一个系统的映射
+
+`DynHom` 把一个系统映进另一个系统。只要像在后者里守得住，原来的状态在前者里就守得住。
 
 早期库里，过程、单元、信念过滤、载体扩张、模块干预与多种「可达」各自成型，缺少一条公共枢纽。现在 [`UnifiedDynamicsBus`](../formal/Dao/Core/Structure/UnifiedDynamicsBus.lean) 与严格零公理的 [`SpineBus`](../formal/Dao/Core/Structure/SpineBus.lean) 用 `DynSys`/`DynHom` 接起过程、单元、信念过滤、载体扩张与模块干预。接得并不完全：写隔离、纤维提升以及下文多数可达性等价都陈述在 `DynSys` 之外，这里也没有定理沿 `DynHom` 传递写隔离。
 
@@ -273,9 +305,12 @@ DetDynSys / DynHom  ──►  ApproxDynHom(ε)  ──►  StochDynHom(ε)
 |---|---|
 | `DynSys`、`DynHom`、`withJumps`、`Continuation.Same` | 余代数（coalgebra）与互模拟 / 观察精化（bisimulation） |
 | `ExactHorizon`、`realizedQuotientExistsIff`、`StochDynHom 0` | Kemeny–Snell 马尔可夫核可集总性（lumpability）与精确商 |
-| `ViabilityKernel`、`JointKernel`、`Triple.body`、`BestSound` | Aubin 存活性核（viability kernel）与最大不动点（Tarski） |
+| `BestSound`、`Gfp` | 最大不动点（Tarski） |
+| `ViabilityKernel`、`JointKernel`、`Triple.body` | 不变核（invariance kernel）：**每一条**轨迹都留在守卫里。后两者的轨迹还可以在读数相同的状态之间跳换，`body` 的守卫还要求走得动。`ViabilityKernel` 名字里虽有 viability，它不是 Aubin 的存活性核 |
+| 读数能分清每个状态时的 `CanKeep`（`canKeepSeeingAll`）；`CompatCore.Viable` | 稳健的（有保证的）存活性核：每一步都有一个动作，它的**所有**结果都仍留在这个核里。每个动作只有一个结果时，它就是 Aubin 的存活性核。结果不止一个时，Aubin 只要求**某个**后继留下，对应 `CompatCore.Avoidable` |
+| 一般的 `CanKeep` | 在读数上进行的安全博弈，一个动作要在同读数的每个状态都可用才许选。赢了它，就足以赢下部分观察的安全博弈，反过来不必 |
 | `acyclicOverlapGlues`、`cycleGluesIffHolonomyFixpoint`、`HorizonAtlas` | Freuder (1982) 树形 CSP 无回溯一致性与 Čech 0-上链 / 离散和乐（holonomy） |
-| `InformationGap`、`zeroErrorDominanceEquiv`、`asymmetricVisibilityIntersectionWitness` | Blackwell (1953) 信息比较（本文为确定性零错版）与 Witsenhausen (1976) 混淆图 / 非经典信息结构 |
+| `InformationGap`、`zeroErrorDominanceEquiv`、`asymmetricVisibilityIntersectionWitness` | Blackwell (1953) 信息比较（`zeroErrorDominanceEquiv` 是确定性零错版，`InformationGap` 带概率，有限情形的原定理见 `Blackwell.dominatesIff`）与 Witsenhausen (1976) 混淆图 / 非经典信息结构 |
 | `StochDynHom.comp`、`StochChain.fold`、`tvDistDpi` | Dobrushin 收缩与总变差数据处理不等式（TV DPI） |
 | `Openness.claimsGap`、`SelfReferenceBoundary.noTotalSelfTruthPredicate` | Cantor / Lawvere / Tarski 对角化不可定义性 |
 | `ocapNoPullProcess`、`AirGapCut`、`ModularWriteIsolated` | 对象能力（object-capability）非干扰、污点单调性与有向图割集 |
