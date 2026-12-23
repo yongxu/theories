@@ -1761,8 +1761,9 @@ impl<'a> Parser<'a> {
             if binders.is_empty() {
                 return self.err("E-GEN-SYNTAX", "λ/函 后须至少有一个参数组或绑定名，如 `(x : T)` 或 `x`");
             }
-            if !self.eat(&GenTok::FatArrow) && !self.eat(&GenTok::MapsTo) {
-                self.eat(&GenTok::Comma);
+            // Without it, `λ n y (n)` would take y for one more variable.
+            if !self.eat(&GenTok::FatArrow) && !self.eat(&GenTok::MapsTo) && !self.eat(&GenTok::Comma) {
+                return self.err("E-GEN-SYNTAX", "λ/函 的变量之后须写 `=>`、`↦` 或 `，`");
             }
             let body = self.parse_expr_bounded(stops, stop_idents, stop_syms)?;
             return Ok(GenTerm::Fun { binders, body: Box::new(body) });
@@ -1929,7 +1930,10 @@ impl<'a> Parser<'a> {
             }
         }
 
-        self.parse_arrow_expr(stops, stop_idents, stop_syms)
+        let start = self.i;
+        let read = self.parse_arrow_expr(stops, stop_idents, stop_syms)?;
+        self.refuse_pattern_as_operand(start, self.i)?;
+        Ok(read)
     }
 
     /// Parse a sub-expression by slicing tokens strictly up to a matching
@@ -2045,9 +2049,8 @@ impl<'a> Parser<'a> {
 
     /// The signs at depth 0 of `toks[start..end]` where a plain sentence could be divided:
     /// `→` and the declared operators. What follows ∀, λ, 置, `(x : A) →` and the like
-    /// belongs to them up to the end of the blank they stand in.
-    fn outer_signs(&self, start: usize, end: usize, blanks: &[Blank]) -> Vec<usize> {
-        let to_the_end = |j: usize| blanks.iter().find(|(_, s, e)| (*s..*e).contains(&j)).map_or(end, |b| b.2);
+    /// belongs to them up to the end, so the search stops there.
+    fn outer_signs(&self, start: usize, end: usize) -> Vec<usize> {
         let mut found = Vec::new();
         let mut depth = 0usize;
         let mut j = start;
@@ -2056,22 +2059,15 @@ impl<'a> Parser<'a> {
                 GenTok::LParen | GenTok::LBrace
                     if depth == 0 && self.binders_then_arrow(j, end) =>
                 {
-                    j = to_the_end(j);
-                    continue;
+                    break;
                 }
                 GenTok::LParen | GenTok::LBracket | GenTok::LBrace | GenTok::LAngle => depth += 1,
                 GenTok::RParen | GenTok::RBracket | GenTok::RBrace | GenTok::RAngle => {
                     depth = depth.saturating_sub(1);
                 }
                 _ if depth > 0 => {}
-                GenTok::Forall | GenTok::Exists | GenTok::Lambda => {
-                    j = to_the_end(j);
-                    continue;
-                }
-                GenTok::Ident(w) if opens_form(w) && !self.is_pattern_word(w) => {
-                    j = to_the_end(j);
-                    continue;
-                }
+                GenTok::Forall | GenTok::Exists | GenTok::Lambda => break,
+                GenTok::Ident(w) if opens_form(w) && !self.is_pattern_word(w) => break,
                 GenTok::Arrow => found.push(j),
                 GenTok::Sym(s) | GenTok::Ident(s) if self.is_operator(s) => found.push(j),
                 _ => {}
@@ -2098,76 +2094,94 @@ impl<'a> Parser<'a> {
     }
 
     /// `toks[start..end]` was read by a pattern as a whole. If it can also be divided at an
-    /// operator or `→`, with the pattern in one of the parts, there are two readings:
-    /// `倍 x + y` is `倍 (x + y)` or `(倍 x) + y`. Refuse, and write the readings out.
+    /// operator or `→` inside a blank, with the pattern in one of the parts, there are two
+    /// readings: `倍 x + y` is `倍 (x + y)` or `(倍 x) + y`. Refuse, and write out two.
     fn refuse_split_at_operator(&self, start: usize, end: usize, pattern: &str, blanks: &[Blank]) -> R<()> {
-        let signs = self.outer_signs(start, end, blanks);
-        let mut others = Vec::new();
-        for &at in &signs {
-            let word = token_lit(&self.toks[at].tok).unwrap_or_default();
-            let infix = self.toks[at].tok == GenTok::Arrow || self.notations.has_infix(word);
-            let divides = if infix && at > start && at + 1 < end {
-                self.can_be_read(start, at)?
-                    && self.can_be_read(at + 1, end)?
-                    && self.may_stand_beside(start, at, at)?
-                    && self.may_stand_beside(at + 1, end, at)?
-            } else if at == start {
-                self.notations.get_prefix(word).is_some() && self.can_be_read(at + 1, end)?
+        // The sign nearest to the words of the pattern first: what is left there is short.
+        let (mut signs, mut later) = (Vec::new(), Vec::new());
+        for (_, s, e) in blanks {
+            if *s == start {
+                signs.extend(self.outer_signs(*s, *e).into_iter().rev());
             } else {
-                at + 1 == end && self.notations.get_postfix(word).is_some() && self.can_be_read(start, at)?
-            };
-            if divides {
-                let (left, right) = (self.bracketed(start, at), self.bracketed(at + 1, end));
-                others.push(format!("「{}」", [left, String::from(word), right].join(" ").trim()));
+                later.extend(self.outer_signs(*s, *e));
             }
         }
-        if others.is_empty() {
-            return Ok(());
+        signs.append(&mut later);
+        let mut too_deep = None;
+        for at in signs {
+            let word = token_lit(&self.toks[at].tok).unwrap_or_default();
+            let fits = if at == start {
+                self.notations.get_prefix(word).is_some()
+            } else if at + 1 == end {
+                self.notations.get_postfix(word).is_some()
+            } else {
+                self.toks[at].tok == GenTok::Arrow || self.notations.has_infix(word)
+            };
+            if !fits {
+                continue;
+            }
+            let reads = |s: usize, e: usize| if s == e { Ok(true) } else { self.can_be_read(s, e) };
+            match reads(start, at).and_then(|left| Ok(left && reads(at + 1, end)?)) {
+                Ok(true) => return Err(self.two_readings(start, end, pattern, blanks, at)),
+                Ok(false) => {}
+                Err(e) => too_deep = too_deep.or(Some(e)),
+            }
         }
+        too_deep.map_or(Ok(()), Err)
+    }
+
+    /// The refusal of `toks[start..end]`: read by `pattern` as a whole, or divided at `at`.
+    fn two_readings(&self, start: usize, end: usize, pattern: &str, blanks: &[Blank], at: usize) -> ParseError {
         let mut whole = Vec::new();
         let mut from = start;
         for (_, s, e) in blanks {
             whole.push(self.slice_text(from, *s));
-            let divided = signs.iter().any(|at| (*s..*e).contains(at));
+            let divided = !self.outer_signs(*s, *e).is_empty();
             whole.push(if divided { self.bracketed(*s, *e) } else { self.slice_text(*s, *e) });
             from = *e;
         }
         whole.push(self.slice_text(from, end));
+        // Only the side with the words of the pattern is put in parentheses. The other is
+        // left as written: with 定读 ⊗ 先于 ⊕, `(倍 x) ⊗ y ⊕ z` is a reading and
+        // `(倍 x) ⊗ (y ⊕ z)` is not.
+        let all_in = |s: usize, e: usize| blanks.iter().any(|b| b.1 <= s && e <= b.2);
+        let side = |s, e| if all_in(s, e) { self.slice_text(s, e) } else { self.bracketed(s, e) };
+        let mut parted = vec![side(start, at), self.slice_text(at, at + 1), side(at + 1, end)];
         whole.retain(|part| !part.is_empty());
-        const SHOWN: usize = 4;
-        let more = if others.len() > SHOWN { "等" } else { "" };
-        others.truncate(SHOWN);
-        Err(ParseError::new(
+        parted.retain(|part| !part.is_empty());
+        ParseError::new(
             "E-GEN-AMBIGUOUS",
             self.base_offset + self.toks[start].start,
             format!(
-                "规则 A1 拒收：句式「{pattern}」与旁边的算符谁先合起来，有几种读法：「{}」、{}{more}。请照本意加括号",
+                "规则 A1 拒收：句式「{pattern}」与旁边的算符谁先合起来，不止一种读法，如「{}」与「{}」。请照本意加括号",
                 whole.join(" "),
-                others.join("、"),
+                parted.join(" "),
             ),
-        ))
+        )
     }
 
-    /// Can `toks[start..end]`, which has a reading, be one side of the sign `at`? Not if it
-    /// is a plain chain that 定读 divides elsewhere: with ⊗ 先于 ⊕, `y ⊕ z` is no side of ⊗.
-    fn may_stand_beside(&self, start: usize, end: usize, at: usize) -> R<bool> {
-        let signs = self.outer_signs(start, end, &[]);
-        let sign = &self.toks[at].tok;
-        if signs.is_empty() || !self.match_all_mixfix(start, end).is_ok_and(|m| m.is_empty()) {
-            return Ok(true);
+    /// `toks[start..end]` was read without patterns. If a part between two operators can
+    /// also be read by a pattern, there are two readings: where 倍 is a defined word as well,
+    /// `x + 倍 y` is `x + (倍 y)` by the word or by 「倍 〔a〕」.
+    fn refuse_pattern_as_operand(&self, start: usize, end: usize) -> R<()> {
+        let mut from = start;
+        for to in self.outer_signs(start, end).into_iter().chain([end]) {
+            let has_word = self.toks[from..to].iter().any(|t| token_lit(&t.tok).is_some_and(|w| self.is_pattern_word(w)));
+            if has_word {
+                if let Some((pattern, ..)) = self.match_all_mixfix(from, to)?.first() {
+                    return Err(ParseError::new(
+                        "E-GEN-AMBIGUOUS",
+                        self.base_offset + self.toks[from].start,
+                        format!(
+                            "规则 A1 拒收：「{}」既可按句式「{pattern}」解析，又可按已有的词解析，请换一个词",
+                            self.slice_text(from, to)
+                        ),
+                    ));
+                }
+            }
+            from = to + 1;
         }
-        if signs.iter().any(|&s| self.toks[s].tok == GenTok::Arrow) {
-            return Ok(*sign == GenTok::Arrow && start > at);
-        }
-        if *sign == GenTok::Arrow {
-            return Ok(true);
-        }
-        let words = |at: &usize| token_lit(&self.toks[*at].tok).filter(|w| self.notations.has_infix(w)).map(String::from);
-        let mut ops: Vec<String> = signs.iter().filter_map(words).collect();
-        let here = if start > at { 0 } else { ops.len() };
-        ops.insert(here, token_lit(sign).map(String::from).unwrap_or_default());
-        // Where 定读 is silent, any division is one that may be meant.
-        Ok(!matches!(self.prec.resolve_chain(&ops), Ok(GroupTree::Node { op_idx, .. }) if op_idx != here))
+        Ok(())
     }
 
     /// Whether `toks[start..end]` has a reading. Several readings are also some.

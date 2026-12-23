@@ -1829,7 +1829,11 @@ const BESIDE: &str = r#"
 记法 前缀 ~ 〔a〕 := 数乘 5 〔a〕。
 记法 后缀 〔a〕 ! := 数继 〔a〕。
 记法 前缀 ¬ 〔P〕 := 非 〔P〕。
+记法 中缀 〔a〕 - 〔b〕 := 数加 〔a〕 (数乘 7 〔b〕)。
+记法 前缀 - 〔a〕 := 数乘 11 〔a〕。
 定读 ⊗ 先于 ⊕。
+定读 ⊗ 先于 -。
+定读 ⊕ 左结合。
 句曰 「倍 〔a〕」 := 数乘 2 〔a〕。
 句曰 「〔a〕 又半」 := 数乘 3 〔a〕。
 句曰 「自 〔a〕 至 〔b〕 止步」 := 数加 〔a〕 〔b〕。
@@ -1857,15 +1861,18 @@ fn beside(prop: bool, body: &str) -> Result<String, daoli_wen_skin::classical::g
 
 #[test]
 fn a_pattern_beside_an_operator_is_refused() {
-    // Each sentence, and the readings the message has to write out.
-    let cases: [(bool, &str, &[&str]); 16] = [
+    // Each sentence, and the two readings the message has to write out.
+    let cases: [(bool, &str, &[&str]); 18] = [
         (false, "倍 x ⊕ y", &["倍 (x ⊕ y)", "(倍 x) ⊕ y"]),
         (false, "x ⊕ y 又半", &["(x ⊕ y) 又半", "x ⊕ (y 又半)"]),
-        (false, "倍 x ⊗ y ⊕ z", &["倍 (x ⊗ y ⊕ z)", "(倍 x ⊗ y) ⊕ z"]),
+        (false, "倍 x ⊗ y ⊕ z", &["倍 (x ⊗ y ⊕ z)", "(倍 x) ⊗ y ⊕ z"]),
         (false, "~ x 又半", &["(~ x) 又半", "~ (x 又半)"]),
         (false, "倍 x !", &["倍 (x !)", "(倍 x) !"]),
         (false, "倍 f x ⊕ y", &["倍 (f x ⊕ y)", "(倍 f x) ⊕ y"]),
         (false, "倍 (x ⊕ y) ⊕ z", &["倍 ((x ⊕ y) ⊕ z)", "(倍 (x ⊕ y)) ⊕ z"]),
+        // A sign that is both prefix and infix, whatever 定读 says of it.
+        (false, "倍 x ⊗ - y", &["倍 (x ⊗ - y)", "(倍 x) ⊗ - y"]),
+        (true, "x ⊕ y 不及 y ⊕ z", &["(x ⊕ y) 不及 (y ⊕ z)", "x ⊕ (y 不及 y ⊕ z)"]),
         (true, "P 且 Q → R", &["P 且 (Q → R)", "(P 且 Q) → R"]),
         (true, "P → Q 且 R", &["(P → Q) 且 R", "P → (Q 且 R)"]),
         (true, "若 P 则 Q → R", &["若 P 则 (Q → R)", "(若 P 则 Q) → R"]),
@@ -1884,8 +1891,6 @@ fn a_pattern_beside_an_operator_is_refused() {
         for r in readings {
             assert!(e.msg.contains(&format!("「{r}」")), "`{body}` does not show `{r}`: {}", e.msg);
         }
-        let shown = e.msg.split("几种读法：").nth(1).unwrap().matches('「').count();
-        assert_eq!(shown, readings.len(), "`{body}` shows a reading it does not have: {}", e.msg);
     }
     // With the parentheses of a reading that has a type, the sentence is accepted, and the
     // two readings of one sentence are not the same thing.
@@ -1920,4 +1925,38 @@ fn a_pattern_with_one_place_for_the_operator_is_accepted() {
         let got = got.unwrap_or_else(|e| panic!("`{body}`: {e:?}"));
         assert_eq!(got, beside(prop, spelled).unwrap(), "`{body}` was misread");
     }
+}
+
+#[test]
+fn a_word_that_is_also_a_pattern_is_refused_beside_an_operator() {
+    let doc = |more: &str, body: &str| {
+        compile_document(&format!(
+            "篇 WP 「词与句式」 「WordOrPattern」。\n记法 中缀 〔a〕 ⊕ 〔b〕 := 数加 〔a〕 〔b〕。\n\
+             记法 前缀 ~ 〔a〕 := 数乘 5 〔a〕。\n{more}\
+             定义 甲|jia (x : 数) (y : 数) : 数 := {body}。\n"
+        ))
+    };
+    let both = "定义 倍|bei (n : 数) : 数 := 数继 n。\n句曰 「倍 〔a〕」 := 数乘 2 〔a〕。\n";
+    for body in ["倍 y", "x ⊕ 倍 y", "~ 倍 y", "倍 y ⊕ x", "x ⊕ (x ⊕ 倍 y)"] {
+        assert_eq!(doc(both, body).unwrap_err().code, "E-GEN-AMBIGUOUS", "`{body}`");
+    }
+    let at_the_end = "定义 又半|half : 数 := 0。\n句曰 「〔a〕 又半」 := 数乘 3 〔a〕。\n";
+    assert_eq!(doc(at_the_end, "数继 又半 ⊕ y").unwrap_err().code, "E-GEN-AMBIGUOUS");
+    // The variables of λ end with a sign, so no name of the body is taken for one of them.
+    assert_eq!(doc("定义 用|yong (f : 数 → 数) : 数 := f 0。\n", "用 (λ n y)").unwrap_err().code, "E-GEN-SYNTAX");
+}
+
+#[test]
+fn a_long_chain_beside_a_pattern_is_refused_soon_and_for_the_right_reason() {
+    let chain = vec!["x"; 80].join(" ⊕ ");
+    let started = std::time::Instant::now();
+    for (prop, body) in [
+        (false, format!("倍 {chain}")),
+        (false, format!("{chain} 又半")),
+        (true, format!("{chain} 不及 {chain}")),
+    ] {
+        let sess = beside(prop, &body).unwrap_err();
+        assert_eq!(sess.code, "E-GEN-AMBIGUOUS", "{}", sess.msg);
+    }
+    println!("{:?}", started.elapsed());
 }
