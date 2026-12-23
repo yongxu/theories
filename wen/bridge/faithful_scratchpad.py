@@ -32,8 +32,8 @@ LEAN_ANCHORS: dict[str, str] = {
     "lift": "Dao.Core.Extensions.AdaptiveHorizons.externalizedScratchpadLiftsFixedDepth",
     "faithful_iff": "Dao.Core.Extensions.AdaptiveHorizons.faithfulScratchpadQuotientIff",
     "lossy_refutes": "Dao.Core.Extensions.AdaptiveHorizons.lossyScratchpadRefutesRecurrence",
-    "fw1": "Dao.Core.Extensions.AdaptiveHorizons.finiteAdaptiveHistoryNeverCertifies",
-    "fw2": "Dao.Core.Extensions.AdaptiveHorizons.adaptiveArchitectureNotEntailsNormativeWay",
+    "fw1": "Dao.Core.Kernel.Boundaries.soundPrefixMonitorPassesBad",
+    "fw2": "Dao.Core.Kernel.Boundaries.ParamIndep.notEntails",
 }
 
 _FORBIDDEN_BRACKETS = ("(", ")", "[", "]", "{", "}")
