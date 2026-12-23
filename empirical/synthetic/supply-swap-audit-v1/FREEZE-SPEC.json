@@ -1,0 +1,97 @@
+{
+  "suite": "supply-swap-audit-v1",
+  "provenance": "author-built-synthetic",
+  "planned_seeds": {
+    "A1": [
+      630001,
+      630015
+    ],
+    "A2": [
+      630016,
+      630030
+    ],
+    "A3": [
+      630031,
+      630045
+    ],
+    "A4": [
+      630046,
+      630060
+    ],
+    "A5": [
+      630061,
+      630075
+    ],
+    "A6": [
+      630076,
+      630090
+    ],
+    "A7": [
+      630091,
+      630105
+    ],
+    "A8": [
+      630106,
+      630120
+    ],
+    "A9": [
+      630001,
+      630030
+    ],
+    "A10": [
+      630031,
+      630060
+    ],
+    "A11": [
+      630001,
+      630030
+    ],
+    "A12": [
+      630031,
+      630060
+    ],
+    "B1": [
+      640001,
+      640008
+    ],
+    "B2": [
+      640009,
+      640016
+    ],
+    "B3": [
+      640017,
+      640024
+    ],
+    "B4": [
+      640025,
+      640032
+    ],
+    "B5": [
+      640033,
+      640040
+    ]
+  },
+  "source": {
+    "tag": "archive/v1-final",
+    "path": "experiments/emergent-compositional-language-lab/run_lab.py",
+    "sha256": "9991c3665e5c84447e614750332abf5bd86120f09eb1bbab62178134dc465b2d"
+  },
+  "locked_files": {
+    "PROTOCOL.md": {
+      "bytes": 28994,
+      "sha256": "541c847862276c8591c9c488b40e6f5282c505bf53a4afe40cc3d77ef24b8625"
+    },
+    "wm3_original.py": {
+      "bytes": 11285,
+      "sha256": "6e7b255c187080039defbbd6d0ef0814a4a389bfc77dd266556c525be00fea2b"
+    },
+    "supply_audit.py": {
+      "bytes": 31977,
+      "sha256": "09f0148ee72e522c37987d7a9e4b8942c1d1fe09cb16051b3c1323f4c4db6b54"
+    },
+    "test_supply_audit.py": {
+      "bytes": 17731,
+      "sha256": "fcdcf492ed08f39b82a014da7f6917ab1beddd5ebecdedfc7f7083075d7bee07"
+    }
+  }
+}
