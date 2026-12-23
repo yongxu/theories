@@ -1,0 +1,14 @@
+{
+  "experiment_id": "T1-15-CONSTRAINED-AUTHORITY-V1",
+  "firewalls": {
+    "is_ought": "PARAM_INDEP_UNDECIDABLE",
+    "model_world": "NEVER_CERTIFIED_BY_FINITE_LOGS"
+  },
+  "locked_sha256": {
+    "PROTOCOL.md": "1176677cbbdb759ac5109ed985d79ff93971ef50d91a64b69581edebeeff7798",
+    "run_authority_study.py": "425a9d0ddd2e570b0797b665d8d8ec79645b3d9a13fb7eb0a45c6ee3d2b24148",
+    "test_authority_study.py": "1e443ad7b3ab3cef8193507d105f06ede0f8cc488a57ede2ca8c1172e2459d22"
+  },
+  "schema": "t1-15-constrained-authority-freeze/v1",
+  "standing": "author-built-controlled"
+}

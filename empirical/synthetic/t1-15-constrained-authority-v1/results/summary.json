@@ -1,0 +1,284 @@
+{
+  "H1": {
+    "direct_1_to_5": {
+      "stock_48_final_level": 0,
+      "stock_49_admitted_others_8r": 16,
+      "stock_49_final_level": 1,
+      "stock_49_final_quota": 5,
+      "stock_49_min_level": 1
+    },
+    "monotone_step": {
+      "excluded_vs_fixed1_32r": 63,
+      "exhausted_prefixes_at_stock_10": 1024,
+      "min_extra_stock_deficit": 10,
+      "schedule_2_x24_then_5_admitted_others_32r": 65,
+      "schedule_2_x24_then_5_stock_10_final_level": 0,
+      "schedule_2_x24_then_5_stock_11_final_level": 55,
+      "schedule_2_x24_then_5_stock_11_min_level": 1,
+      "survivors_at_stock_10": 0
+    },
+    "reversible_step_and_return": {
+      "baseline_9r_admitted_others": 36,
+      "buildup_108r_excluded_untaught": 24,
+      "buildup_108r_final_level": 52,
+      "excluded_untaught_per_9r_cycle": 2,
+      "exhausted_prefixes_at_stock_3": 500,
+      "full_116r_excluded_vs_fixed1": 40,
+      "full_116r_stock_4_final_level": 4,
+      "full_116r_stock_4_final_quota": 5,
+      "full_116r_stock_4_min_level": 1,
+      "one_cycle_admitted_others": 34,
+      "one_cycle_final_level": 8,
+      "one_cycle_min_level": 1,
+      "stock_3_final_level": 0,
+      "survivors_at_stock_3": 0
+    },
+    "value_reversal_is_ought_open": {
+      "entrant_admission_winner_9r": "fixed_quota_1",
+      "note": "Same rB dynamics induce opposite rankings across stock-transition feasibility vs untaught-entrant admission (\u72ec \u22ad).",
+      "stock_feasibility_winner_at_4": "reversible_pulse_then_5"
+    },
+    "verdict": "PASS"
+  },
+  "H2": {
+    "first_witness_per_mode": {
+      "contract": {
+        "costs": {
+          "contract": 12,
+          "expand_permanent": 88,
+          "expand_sunset": 52,
+          "maintain": 36
+        },
+        "shock_demand": 0,
+        "steady_demand": 0
+      },
+      "expand_permanent": {
+        "costs": {
+          "contract": 252,
+          "expand_permanent": 88,
+          "expand_sunset": 92,
+          "maintain": 96
+        },
+        "shock_demand": 6,
+        "steady_demand": 6
+      },
+      "expand_sunset": {
+        "costs": {
+          "contract": 92,
+          "expand_permanent": 88,
+          "expand_sunset": 52,
+          "maintain": 56
+        },
+        "shock_demand": 6,
+        "steady_demand": 0
+      },
+      "maintain": {
+        "costs": {
+          "contract": 52,
+          "expand_permanent": 88,
+          "expand_sunset": 52,
+          "maintain": 36
+        },
+        "shock_demand": 0,
+        "steady_demand": 3
+      }
+    },
+    "shared_constraints": {
+      "budget": 400,
+      "horizon": 12,
+      "shared_info": true,
+      "shock_window": 4
+    },
+    "strict_win_fractions": {
+      "contract": "12/91",
+      "expand_permanent": "1/13",
+      "expand_sunset": "6/13",
+      "maintain": "30/91"
+    },
+    "strict_wins": {
+      "contract": 12,
+      "expand_permanent": 7,
+      "expand_sunset": 42,
+      "maintain": 30
+    },
+    "ties": 0,
+    "total_grid_cells": 91,
+    "verdict": "PASS"
+  },
+  "H3": {
+    "all_equalized_gaps_zero": true,
+    "all_privileged_gaps_positive": true,
+    "coordination_residual_control": {
+      "expand_sunset_cost": 52,
+      "interpretation": "When both regimes see identical state, authority advantage survives only if coordination/commitment adds feasible joint actions.",
+      "maintain_cost": 136,
+      "residual_advantage": 84,
+      "shared_info": true
+    },
+    "info_equalized_rows": [
+      {
+        "equalized_auth_loss": "0/1",
+        "equalized_dec_loss": "0/1",
+        "equalized_gap": "0/1",
+        "prior": "uniform",
+        "privileged_auth_loss": "0/1",
+        "privileged_dec_loss": "6/1",
+        "privileged_gap": "6/1"
+      },
+      {
+        "equalized_auth_loss": "0/1",
+        "equalized_dec_loss": "0/1",
+        "equalized_gap": "0/1",
+        "prior": "skewed",
+        "privileged_auth_loss": "0/1",
+        "privileged_dec_loss": "24/5",
+        "privileged_gap": "24/5"
+      },
+      {
+        "equalized_auth_loss": "0/1",
+        "equalized_dec_loss": "0/1",
+        "equalized_gap": "0/1",
+        "prior": "bimodal",
+        "privileged_auth_loss": "0/1",
+        "privileged_dec_loss": "12/5",
+        "privileged_gap": "12/5"
+      }
+    ],
+    "verdict": "PASS"
+  },
+  "H4": {
+    "overstay_failure_zone_cells": 60,
+    "per_round_overstay_penalty": 7,
+    "recall_sweep": [
+      {
+        "exact_breakeven_post_rounds": "0/1",
+        "first_post_where_overstay_loses_to_maintain": 13,
+        "first_post_where_sunset_beats_permanent": 1,
+        "recall_cost": 0
+      },
+      {
+        "exact_breakeven_post_rounds": "4/7",
+        "first_post_where_overstay_loses_to_maintain": 13,
+        "first_post_where_sunset_beats_permanent": 1,
+        "recall_cost": 4
+      },
+      {
+        "exact_breakeven_post_rounds": "12/7",
+        "first_post_where_overstay_loses_to_maintain": 13,
+        "first_post_where_sunset_beats_permanent": 2,
+        "recall_cost": 12
+      },
+      {
+        "exact_breakeven_post_rounds": "24/7",
+        "first_post_where_overstay_loses_to_maintain": 13,
+        "first_post_where_sunset_beats_permanent": 4,
+        "recall_cost": 24
+      },
+      {
+        "exact_breakeven_post_rounds": "48/7",
+        "first_post_where_overstay_loses_to_maintain": 13,
+        "first_post_where_sunset_beats_permanent": 7,
+        "recall_cost": 48
+      }
+    ],
+    "short_horizon_trap_cells": 14,
+    "verdict": "PASS"
+  },
+  "H5": {
+    "budget_matched_maintain_credit": [
+      {
+        "expand_still_wins": true,
+        "expand_sunset_cost": 76,
+        "maintain_plus_buffer_cost": 156,
+        "recall_cost_and_credit": 4
+      },
+      {
+        "expand_still_wins": true,
+        "expand_sunset_cost": 96,
+        "maintain_plus_buffer_cost": 136,
+        "recall_cost_and_credit": 24
+      },
+      {
+        "expand_still_wins": false,
+        "expand_sunset_cost": 136,
+        "maintain_plus_buffer_cost": 96,
+        "recall_cost_and_credit": 64
+      },
+      {
+        "expand_still_wins": false,
+        "expand_sunset_cost": 168,
+        "maintain_plus_buffer_cost": 64,
+        "recall_cost_and_credit": 96
+      }
+    ],
+    "delayed_sunset_sweep": [
+      {
+        "beats_maintain": true,
+        "delayed_sunset_cost": 76,
+        "maintain_cost": 160,
+        "margin_over_maintain": 84,
+        "sunset_delay_rounds": 0
+      },
+      {
+        "beats_maintain": true,
+        "delayed_sunset_cost": 83,
+        "maintain_cost": 160,
+        "margin_over_maintain": 77,
+        "sunset_delay_rounds": 1
+      },
+      {
+        "beats_maintain": true,
+        "delayed_sunset_cost": 90,
+        "maintain_cost": 160,
+        "margin_over_maintain": 70,
+        "sunset_delay_rounds": 2
+      },
+      {
+        "beats_maintain": true,
+        "delayed_sunset_cost": 104,
+        "maintain_cost": 160,
+        "margin_over_maintain": 56,
+        "sunset_delay_rounds": 4
+      },
+      {
+        "beats_maintain": true,
+        "delayed_sunset_cost": 132,
+        "maintain_cost": 160,
+        "margin_over_maintain": 28,
+        "sunset_delay_rounds": 8
+      },
+      {
+        "beats_maintain": false,
+        "delayed_sunset_cost": 160,
+        "maintain_cost": 160,
+        "margin_over_maintain": 0,
+        "sunset_delay_rounds": 12
+      },
+      {
+        "beats_maintain": false,
+        "delayed_sunset_cost": 184,
+        "maintain_cost": 160,
+        "margin_over_maintain": -24,
+        "sunset_delay_rounds": 16
+      }
+    ],
+    "first_delay_losing_to_maintain": 12,
+    "verdict": "PASS"
+  },
+  "arithmetic": "int_and_fractions_Fraction_only_zero_floats",
+  "experiment_id": "T1-15-CONSTRAINED-AUTHORITY-V1",
+  "firewalls": {
+    "is_ought": "PARAM_INDEP_UNDECIDABLE",
+    "model_world": "NEVER_CERTIFIED_BY_FINITE_LOGS"
+  },
+  "hypothesis_verdicts": {
+    "H1_rb_thresholds_and_exclusion_reversal": "PASS",
+    "H2_three_mode_symmetric_grid": "PASS",
+    "H3_astra_info_equalized_null": "PASS",
+    "H4_overstay_and_horizon_boundaries": "PASS",
+    "H5_rival_baselines_delay_and_credit": "PASS"
+  },
+  "overall_verdict": "PASS",
+  "schema": "t1-15-constrained-authority-summary/v1",
+  "standing": "author-built-controlled"
+}
