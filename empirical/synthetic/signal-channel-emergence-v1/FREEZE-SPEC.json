@@ -1,0 +1,35 @@
+{
+  "epistemic_boundaries": [
+    "NEVER_CERTIFIED_BY_FINITE_LOGS",
+    "NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS"
+  ],
+  "locked_files": {
+    "PROTOCOL.md": {
+      "bytes": 10227,
+      "sha256": "f03e6dad60bce5f898ccd51b74256b81cf118ff0a4f817a23e07ba0e4d558aa9"
+    },
+    "freeze.py": {
+      "bytes": 3435,
+      "sha256": "5a5348fec7789e9e42010774bff15882fd810a087071239e7760fa7a8abaed60"
+    },
+    "run_all.py": {
+      "bytes": 33242,
+      "sha256": "109e386b1d5807d7214ccf11ddbe9eaaf96568cb315c8490c17ad4e142e4feb7"
+    },
+    "sim_emergence.py": {
+      "bytes": 52638,
+      "sha256": "c337a7b62c5e4c623096bd59f0bfd62836badb533158ea47fa775304c4cae396"
+    },
+    "sim_noc_routing.py": {
+      "bytes": 38753,
+      "sha256": "8f395b53b92b0cadfa2a5fc23aaca6fa8a6db190dca1e688cea9e4d1acc17f6c"
+    },
+    "test_signal_emergence.py": {
+      "bytes": 18045,
+      "sha256": "ad5016c4baa7fbee41d5fad0b26e690264018a957455ca47fdf252b73733c26f"
+    }
+  },
+  "provenance": "author-built-synthetic",
+  "schema_version": 1,
+  "suite": "signal-channel-emergence-v1"
+}
