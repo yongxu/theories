@@ -1,239 +1,203 @@
-# 压缩、信号—解码器对偶与通信架构的涌现：形式边界、演化可达性与架构同构
+# 一位信号的背后要有什么，专线什么时候划算
 
-> **状态（2026-12-23 · Stage 1 + Stage 2 完成）：** 整合分支 `feat/signal-channel-emergence-1223`（基线 `main` = `8178c35bf459e5c4290abc46737fcad1bbb22b0c`；审计后模拟器提交 `467f75d341`/`7ff444e500` ← `e77ae36b19`/`63b5fa0f3b`；预注册冻结提交 `7b2ea59e54d6b210a53fae686801c994b2159995`，`FREEZE-SPEC.json` SHA-256 = `1a9483642c573602a6732edc0dce416cb41814be733b4183d70eb1364edde95d`；单次结果提交 `50e0ffb7c7b05c23b5a1cca42059433006fd0828`；Core 实编核验落地 `3c064d1d7d` ← `edbbb04143`；Analysis 实编核验落地 `4c8fc52e62` ← `4d728284c8edce7c0bdb47c85c281d53a287b571`）。
-> **标签说明：** `[Model-Proved 0-ax]` = Lean 4 严格零公理（`#[]`，全量无过滤 `Lean.collectAxioms` 核验）；`[Model-Proved Mathlib]` = 标准三公理 `[propext, Classical.choice, Quot.sound]` 且零 `sorryAx`（全量无过滤核验）；`[Author-Built Synthetic]` = 作者自建纯标准库合成模拟（**不构成**外部生物学、演化或硅片现实的实证验证）；`[FACT]` = 已确立生物物理/体系结构常识或文献摘要；`[MEMORY-UNVERIFIED]` = 依赖模型记忆、进入定稿前须回查原始论文的文献细节；`[OPEN]` = 尚未解决的经验/理论问题。
-> **认识边界：** 有限日志永不认证一般真实世界（`验 ⊭` / `NEVER_CERTIFIED_BY_FINITE_LOGS`）；给定动力学或能量预算下的最优解不蕴含应当采用哪套价值权重、谁的损失算失败或什么是「进步」（`独 ⊭` / `NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS`）。
+> **状态（2026-12-23）**：已证的部分在两个 Lean 模块里，模拟是自建的合成环境，生物部分取自文献。三者各说各的，不能互相顶替。模拟的判定有勘误，见 [ERRATUM.md](../../empirical/synthetic/signal-channel-emergence-v1/ERRATUM.md)。来源与核验记录放在[文末](#receipts)。
 
-> [!NOTE]
-> **Stage 2 Lean 实编与公理扫描核验回填（已完成 · 字节级一致落地）：**
-> 两座扩展模块已以字节级一致方式落入 `feat/signal-channel-emergence-1223` 并接入桶文件（`formal/Dao/Core.lean`、`formal/Dao/Analysis.lean`）与自动同步索引（`sync_formal_docs.py --write`），未修改 `formal/layers.toml`、`formal/Dao/Core/Spine.lean`、`docs/LOOP.md` 或任何既有冻结清单：
-> - **`core_formal_sha`**: `edbbb04143`（`swarm/core-formal` → 本分支 `3c064d1d7d`；`formal/Dao/Core/Communication/SignalDecoderDuality.lean`，`2204` 行，`65` 公开声明）
-> - **`core_lakew_build_exit_status`**: `0`（`cd formal/core-isolated && ../lakew build Dao.Core.Communication.SignalDecoderDuality`，`Build completed successfully (15 jobs).`，`18s`，0 error）
-> - **`core_axiom_sweep`**: `CHECKED_DECLS_ALL=362`, `NON_EMPTY_AXIOMS=0`（全量无过滤 `Lean.collectAxioms`，严格 `#[]`：零 `propext`/`Classical.choice`/`Quot.sound`/`funext`/`sorryAx`/`Lean.ofReduceBool`）
-> - **`variational_math_sha`**: `4d728284c8edce7c0bdb47c85c281d53a287b571`（`swarm/variational-math` → 本分支 `4c8fc52e62`；`formal/Dao/Analysis/Decision/SignalStructureVariational.lean`，`2061` 行，`71` 公开类声明）
-> - **`variational_lakew_build_exit_status`**: `0`（`cd formal && ./lakew build Dao.Analysis.Decision.SignalStructureVariational`，`Build completed successfully (3341 jobs).`，`110s`，0 error；根因修复：以 `abbrev SeqPath Z n := Fin n → Z` 替换递归 `instance instFintypeSeqPath` 消除类型类循环）
-> - **`variational_axiom_sweep`**: `CHECKED_DECLS_ALL=180`, `PUBLIC_LIKE_DECLS=71`, `USED_AXIOMS=[Quot.sound, Classical.choice, propext]`, `DISALLOWED_COUNT=0`（零 `sorryAx`、零 `Lean.ofReduceBool`、零 `ANALYSIS_FORBIDDEN_DOMAIN_TERMS` 原始行命中）
-> - **`barrel_wiring_and_check_architecture`**: 已接入 `formal/Dao/Core.lean` 与 `formal/Dao/Analysis.lean`，并运行 `sync_formal_docs.py --write` 与 `check_architecture.py`；**未在本机运行**全量 `./lakew build` / `./lakew test` / `Dao.Test.Axioms` 全仓门禁（按本机验证规模约定留待服务器发布前跑）。
+## 原问
 
----
+Ren 在 2026-12-23 问：
 
-## 一、第一性原理总论：压缩不是绝对最小值，信号—解码器对偶也不是守恒律
+> 我们应该回到数学底层，然后认真思考。同时，我觉得 compression 它本身的 nature 就是你可不可以用最少的信息去把一个 structure 或者一个 dynamics 去 represent。然后这种 representation 如果它仅仅被压缩成一位的信号的话，那就说明在背后会有一个认知结构需要去 identify 那个信号。然后随着这种信号变得越来越复杂，这只信号可以在时空之中去产生一些强度，去产生一些维度，以及信号的复杂化的过程中，信号的频道的专有化，比如说从释放一些神经递质到有一条专门的神经通路去 regulate。仔细思考一下，我们怎样去把这部分研究出来，然后它是怎么找出来的，以及每一次的增长，我们是否在可能性，是否在配置和是否在继续生生不息的前沿又向前推进了一层。然后以及可以思考一下细胞内是怎么组织的，以及为什么单细胞生物会演化成多细胞生物，并且神经在这个过程中去 emerge。从计算机的角度和信息论的角度也深入地思考一下。
 
-### 1.1 我们真正要问的问题
+## 先说答案
 
-把「压缩」看作对结构或动力学最小表示时，不存在脱离用途与时间尺度的绝对最小值。若世界/历史为 $W$，任务或运行处境为 $\Theta$，真正起作用的目标区分为 $T = f(W, \Theta)$，在线消息为 $M$，解码器已有的构型或边信息为 $S$（或 $D$），则在可能用途族 $\mathcal F$ 下，最小精确表示是等价商集 $W / {\sim_{\mathcal F}}$，其中 $w \sim_{\mathcal F} w' \iff \forall \theta \in \mathcal F,\, f(w, \theta) = f(w', \theta)$。用途族越宽（$\mathcal F_1 \subseteq \mathcal F_2$），所需商集越细（${\sim_{\mathcal F_2}} \subseteq {\sim_{\mathcal F_1}}$），这与仓库既有的 [Continuation.lean](../../formal/Dao/Core/Kernel/Continuation.lean)、[InformationGap.lean](../../formal/Dao/Analysis/Decision/InformationGap.lean) 和 [DelayedQuestion.lean](../../formal/Dao/Analysis/Decision/DelayedQuestion.lean) 一脉相承。
+这一轮弄清了一些「选项已经摆在面前时，哪种划算」的条件。**信号、读者、多细胞和神经怎样长出来，仍没有回答。**
 
-因此，更准确的问题不是「如何把信号压到 1 bit」，而是：
+| 问的是 | 答到哪里 | 一句话 |
+|---|---|---|
+| 压缩是不是用最少的信息表示一个结构？ | 有结果 | 是，但「最少」总是相对于要回答的问题 |
+| 压到一位，背后就得有结构去认它？ | 有结果 | 较弱的意思上成立：两种反应得事先备好。要应付的事若超出一位所能分清的，听者还得事先对处境有所了解。它不必是认知 |
+| 信号变复杂，长出强度？ | 没有回答 | 没有研究 |
+| 长出维度？ | 只在给定选项中有结果 | 沿已有的轴分成两类，什么时候划算。新的轴从哪里来，没有回答 |
+| 在时间里展开？ | 有结果 | 双方有共同的时钟时，脉冲落在哪一刻也能带消息 |
+| 从递质到专线？ | 只在给定选项中有结果 | 路远而时限短，或各听各话，都可能使专线划算，前提是养得起。哪一样是主因没有分清，「信号越复杂、频道越专」也没有得到支持 |
+| 新信号是怎么找出来的？ | 只看清了难处 | 两边都从零开始时，单独变一边，不会当场让听者猜得更准。若改变只能靠这种好处留下，就得有一样先在那里 |
+| 细胞内怎样组织？ | 只有整理 | 隔开、凑近、复用，这些办法都早于神经 |
+| 为什么会有多细胞？神经怎样出现？ | 没有回答 | 模型一开始就是六个细胞，连线是事先写好的选项 |
+| 从计算机和信息论看？ | 信息论有结果，计算机只有类比 | 信息论给出一本账：缺的消息由谁补。芯片与生物逐项看都有对不上的地方 |
+| 每次增长都向前推了一层吗？ | 分三问 | 配置多了，可能性有得有失，前沿现在判断不了 |
 
-> **哪些区分必须在线传递，哪些可以预先驻留在结构里，哪些可以通过交互事后重建，以及当处境变化时，什么条件允许重新分配它们？**
+## 一　最少，是相对于要问什么
 
-### 1.2 驳斥「无限制 1 bit + 复杂解码器 ≈ 常数」
+问题定了，凡是答案都相同的情形就可以并成一个，并到不能再并，就是最少。以后要问的多了，并掉的可能得重新分开。所以没有脱离用途的最少。这一层前一天已写在[《什么是智能》第二节](../papers/what-is-intelligence-and-why-neural-networks-work/paper-zh.md#one-account)，这一轮没有改动。
 
-早期直觉容易把「信号比特数 + 解码器复杂度 = 常数」误作守恒律，并把 1 bit 触发复杂行为浪漫化为「智能」。双路独立审阅（Opus 5.6 `#38` 与 Codex Astra `#46`）共同指出这一表述有根本漏洞：
+这一轮添的是把「听者已经有的」单独记出来。那篇文章把听者的意外分成[三项](../papers/what-is-intelligence-and-why-neural-networks-work/paper-zh.md#three-parts)：来处也定不下的、话里漏掉的、听者读错的。现在可以再问一句：话说得这样短而听者仍猜得准，缺的那部分是从哪里来的？
 
-1. **「解码器复杂度」混同了五种完全不同的量：**
-   - $I(W; S)$：结构已掌握的关于*当前事件*的信息；
-   - $I(\Theta; S)$：结构已掌握的关于*当前处境/规则*的信息；
-   - $K(D \mid U)$：相对于特定参考机 $U$ 的描述长度（一块 1 TB 的随机查找表描述长度极大，却携带零处境信息）；
-   - 电路规模、深度、存储与计算时间；
-   - 系统生命周期内的构造、维护、切换能耗与物理代价。
-   它们一般不能彼此替代；算法信息论只给出单侧不等式 $K(T \mid U) \le K(D \mid U) + K(M, S \mid D, U) + O(1)$。
-2. **「1 bit」本身不蕴含认知：** 捕鼠夹也能解码 1 bit；它只需要预先固定的响应映射。若有共享时钟，1 个脉冲落在 $T$ 个时隙之一实际上携带 $\log_2 T$ bits（见 `onePulseManySlots`）。
-3. **一次性密码本反例（`oneTimePadCountermodel`）：** 令 $Z$ 为均匀随机比特，$D$ 为独立随机密钥，$M = Z \oplus D$。此时 $I(Z; M) = 0$ 且 $I(Z; D) = 0$，但合起来完全确定 $Z$。因此正确的账本项是条件互信息 $I(Z; M \mid D)$，而不是边缘项 $I(W; M)$：
-   $$
-   \mathrm{loss} = H(Z) - I(Z; D) - I(Z; M \mid D) + \mathrm{misread}.
-   $$
-4. **精确查询容量定理（`queryCapacityIff`）直接证伪无限制 1-bit 假说：** 设 $W \in \{0,1\}^n$ 为 $n$ 个独立二值特征，查询目标为 $T = W_\Theta$。编码器在发信前获知取值数不超过 $B$ 的线索 $b(\Theta)$，发出 $m$-bit 在线消息；解码器拥有 $k$ 种可切换构型 $s(\Theta)$，计算能力**不受限**。精确方案存在当且仅当：
-   $$
-   n \le B \cdot \min(k, m).
-   $$
-   当 $B = 1$、$n = 64$ 时，即使解码器有 $k = 10^{12}$ 种构型，仍**至少需要 $m = 64$ bits** 在线消息；而当 $B = 64, k = 1$ 时，$m = 1$ bit 即可完成——但那只是把选择操作**提前搬运到发送端上游**，接收端甚至只需恒等解码器。
-5. **阶梯不是强制演化序列：** 从二值触发到分级/时序、组合广播、空间隔离连线、再到全局调制，是**可用机制的分类**，不是单向宿命。细菌应激广播在无任何连线的情况下已经实现全局模式切换（Stage 4 不依赖 Stage 3）。
+> 听者的损失 ＝ 事情本来的不确定 − 听者手里已有的 − 消息在此之上新添的 ＋ 他读错的
 
----
+写成式子是 $H(Z)-I(Z;D)-I(Z;M\mid D)+\text{读错}$（[`readerLossSplit`](../../formal/Dao/Analysis/Decision/SignalStructureVariational.lean#L845)）。$Z$ 是要猜的事，$D$ 是听者手里的东西，$M$ 是消息。第三项里的「在此之上」不能省。拿一把随机钥匙加密一位消息，单看密文或单看钥匙都得不到什么，合起来却全知道（[`oneTimePadCountermodel`](../../formal/Dao/Analysis/Decision/SignalStructureVariational.lean#L1037)）。读作真实损失时，要求听者没有把会发生的事当成绝不可能。
 
-## 二、形式化定理地图与诚实适用边界（Stage 2 已单模块实编核验）
+## 二　压到一位，背后要有什么
 
-> **说明：** 以下两座扩展模块已按 `formal/layers.toml` 的 `extension` 规则完成 Phase 3 缺陷修复（`#64`、`#65`）并在各自隔离工作树通过单模块 `./lakew build` 与全量无过滤 `Lean.collectAxioms` 扫描（`#73`、`#84`），以字节级一致方式落入本分支并接入桶文件；未修改 `Dao.Core.Spine`、`layers.toml` 或 `Axioms.lean`。全量 `./lakew test` / `Dao.Test.Axioms` 全仓门禁留待服务器发布前运行。
+Ren 的话在较弱的意思上成立，而且能说得很具体。
 
-### 2.1 Core 模块：[SignalDecoderDuality.lean](../../formal/Dao/Core/Communication/SignalDecoderDuality.lean)（`#[]` 零公理，`362/362`，`#73`）
+**要有两种事先备好的反应。** 一位只能在两种反应里挑一个。一位够用，当且仅当有两种反应合起来应付得了所有情形（[`oneBitSufficientIffTwoCover`](../../formal/Dao/Core/Communication/SignalDecoderDuality.lean#L261)）。若听者原来分不清一组互相冲突的情形，添一位便分清了，那么两种信号下的反应必不相同（[`oneBitShiftsComplexityToDecoder`](../../formal/Dao/Core/Communication/SignalDecoderDuality.lean#L311)）。三种情形若两两没有共同可用的反应，一位怎么编都不够（[`oneBitFailsThreeConflictClique`](../../formal/Dao/Core/Communication/SignalDecoderDuality.lean#L356)）。
 
-| 主题 | 代表定理/构造 | 数学含义 | 诚实边界与收紧记录 |
-| --- | --- | --- | --- |
-| 信号—解码器基础桥与反模型 | `readerKnowsIff`、`senderKnowsIff`、`configurationCount`、`pickOneBit`、`disjointPairs`、`fiveCycleNeedsThree`、`onePulseManySlots`、`pairwiseIntersectingEmptyTriple` | 刻画发送端/接收端知情差异的 2×2 不对称性；5-环（$\omega=2, \chi=3$）证明团数不足以给出零错误色数；`pairwiseIntersectingEmptyTriple` 否定一般关系任务的两两相容充要性 | `readerKnowsIff`/`senderKnowsIff` 本质是柯里化与纤维化重述；`exactIffConflictFree` 仅限函数型目标（已删去不存在的 `hSelf` 注释引用）；`onePulseManySlots` 仅在共享时钟帧下成立 |
-| 精确查询容量 | `queryCapacityIff` | 证明 $n \le B \cdot \min(k, m)$ 的充要性（无损，无 `Nat.mod` 截断作弊） | 假设解码端无侧信道且无时序编码 |
-| 串行复用死线墙 | `natPowStrictMonoBase`、`parallelWiresBeatSerialDeadline`、`serialFramingTaxWall` | 要求 $2 \le k$，排除**所有**满足 $k^{pT} \le k^{T'}$ 的串行时长 $T'$ 及任何长度为 $T'$ 的 $k^{pT}$ 个可区分串行词 | 仅刻画离散帧与硬死线（`CutAt` 严格 `<`）；`serialFramingTaxWall` 明确采用尾随间隙约定 |
-| 共享总线串扰 vs 空间隔离复用 | `broadcastModularSystem`、`broadcastReuseBreaksModularIsolation`；`localIsolatedSystem`、`localIsolatedMultiStepIsolated`、`wireVecOfList`、`spatialIsolationReusesTinyAlphabet` | 共享总线中两接收端均读取同一信号 `sys false s.1`，证明无法在单步输出 $(a, b)$（$a \neq b$）；空间隔离版本直接绑到 `Fin n` 载体与严格局部函数 `sys i (s i)`，证明跨所有步数 $t : \mathbb N$ 的多步写隔离，并用 2 符号 `[false, true]` 一步实现全部 $2^n$ 个联合策略 | P0-2 / P1-1 修复前曾存在「硬编码相邻位翻转」和「载体 `Idx` 与 `n` 脱钩」缺陷，现已修正（待实编核验） |
-| 非单调可行前沿与失败壁 | `archLive`、`stageTransitionExpandsViableFrontier`、`crossedFrontierConcreteWitness`、`wiringUpkeepStarvesLeanNiche`、`specializedWireSeveringWall` | 以「储备存活 **且** `t0 + latency < deadline`」定义联合存活 `archLive`，给出具体非空见证（`archBroadcast = ⟨2,0,10,1,0⟩`, `archWired = ⟨2,4,1,5,0⟩`, `envLean = ⟨2,1,20⟩`, `envComplex = ⟨6,1,5⟩`）反驳任何总标量排序；`wiringUpkeepStarvesLeanNiche` 给出贫瘠生态位有限步饿死；`specializedWireSeveringWall` 直接从图断开 `¬ WriteReach G' (i,false) (i,true)` 导出 `FiberSplit` 与 `Response.conflict` | P0-1 修复前仅用储备函数导致 `cost(a)` 总序存在、交叉前提为空（触发 `DE-03/DE-06`）；P1-3 修复前常量读出未绑定到断边。现已绑定（待实编核验）；且成本关系本身仍是显式前提，非从微结构导出 |
+**知不知道自己处在哪种处境，差得很远。** 有 $m$ 种处境，每种各有自己的两个动作，互不相同。听者若知道处境，一位总是够的。若不知道，就要 $2m$ 个不同的信号（[`disjointPairs`](../../formal/Dao/Core/Communication/SignalDecoderDuality.lean#L583)）。
 
-### 2.2 Analysis 模块：[SignalStructureVariational.lean](../../formal/Dao/Analysis/Decision/SignalStructureVariational.lean)（Mathlib 三公理，`180/180`，`#84`）
+**缺的可以算出来。** 设听者手里的东西只来自对处境的了解，与眼前这件事没有别的牵连，要猜的事又只由眼前这件事决定，那么
 
-| 主题 | 代表定理/构造 | 数学含义 | 诚实边界与适用范围 |
-| --- | --- | --- | --- |
-| 分裂阈值与自由能桥 | `splitFreeEnergy`、`splitFreeEnergySubEqSplitLoss`、`splitPaysIff`、`overheadBlocksSmallSplits` | 把对称分裂损失 `splitLoss` 直接等同于软分配自由能差 $F(+\varepsilon, -\varepsilon) - F(0)$；证明 $(\exists \varepsilon,\, \mathrm{splitLoss}(\varepsilon) < \mathrm{splitLoss}(0)) \iff 2\beta \operatorname{Var} > 1$；证明任何固定开销 $c_0 > 0$ 都会阻断所有小幅分裂（并配大幅分裂反例） | 仅刻画固定一维坐标上的对称分裂；**未解释新感官坐标本身从何而来** |
-| 信息账本与固定参考错配 | `readerLossSplit`、`embeddedBound`、`independentDecoderBound`、`oneTimePadCountermodel`、`averageMisreadingConservation`、`fixedRefMismatchLaw`、`fixedRefGibbsGap`、`fixedRefPotentialGapBound`、`amortizedTaskFamilyRateSplit` | 把损失拆成 $H(Z)-I(Z;D)-I(Z;M\mid D)+\mathrm{misread}$；证明单次贝叶斯混合物下的平均误读等于 $I(\Theta; Z^n)$（`abbrev SeqPath Z n := Fin n → Z`）；用 `RateDistortion.rateSplit` 刻画固定参考错配与三项摊销 | **重要 `Real.log 0 = 0` 作用域说明：** `readerLossSplit`、`amortizedTaskFamilyRateSplit`、`xorCoupledObj` 在数学库的总化对数下作为代数恒等式成立，但解释为真实期望对数损失/KL 时必须满足显式绝对连续性（支持集）假设。`averageMisreadingConservation` 仅陈述贝叶斯预测遗憾与互信息相等，不越界宣称一般「结构 vs 惊讶」优化律 |
-| 无用自洽均衡（XOR 反例） | `xorReaderAdmissible`、`xorCoupledObj`、`xorUselessEquilibrium` | 独立均匀 $W, \Theta$、$T = W \oplus \Theta$：双方输出均匀噪声 + 预测 $1/2$ 构成**逐坐标最优**均衡（$J = 1$ bit），但协同解为 $J = \lambda + \gamma$（$\lambda+\gamma<1$ 时严格更优） | 已按 P1 意见统一 `xorReaderAdmissible`（逐记录 `AbsCont`）域，消除「单边全支持 vs 协同狄拉克」的不对称比较 |
-| 扩散 vs 定向传播与死线窗 | `diffTimeLtIff`、`dirTimeLtIff`、`deadlineWindowClassificationLt`、`diffVsDirTrichotomy` | 给出 $L^2/D$ 与 $L/v + \tau_0$ 的精确交叉长度与四类死线窗口分类 | 严格使用 `<` 以对齐 Core `CutAt` 与 Python 模拟器（保留闭窗口版本并显式区分） |
-| 通道分裂容量上限（`#33` 精确限定） | `splitCap`、`marginalRate`、`netSplitCap`、`netSplitCapUniqueOpt`、`netSplitCapOptCeilingBounds`、`netSplitCapOptAntiCw` | 对 $d > 0$ 个**共享总功率 $P$ 的独立单位带宽并行信道**（每带噪声 $N_0$），容量 $(d/2)\log(1 + P/(dN_0))$ 严格凹增并趋于宽带上限 $P/(2N_0)$；只要存在每信道维护费 $c_w > 0$，存在唯一有限最优值 $d^* > 0$，且 $d^*$ 随 $c_w$ 严格递减 | **`#33` 单位带宽限定：** 若只是切分*固定总带宽 $W$*，$W \log_2(1 + P/(N_0 W))$ 严格守恒，**不存在**递减收益！此外 $d^* : \mathbb R$ 为连续松弛，可能 $< 1$，不能直接等同于整数 FDM 频带数 |
+> 事情本来的不确定 ≤ 损失 ＋ 消息最多能装的 ＋ 听者对处境已有的了解
 
----
+（[`embeddedBound`](../../formal/Dao/Analysis/Decision/SignalStructureVariational.lean#L894)）。举个数：事情本来有 10 比特的不确定，消息只有一位，又要几乎不出错，听者手里关于处境的信息就至少约有 9 比特（9 减去剩下的那点损失）。事情本来的不确定若不超过一位，这条就不要求他事先知道什么。这是必要条件，不是充分条件。它也不说这个听者有多大、多复杂。
 
-## 三、跨尺度生物涌现与非神经反例
+**听者再复杂，也有替不了的时候。** 有 64 件互不相干的是非，事后才问其中一件。发信的人不知道会问哪件，听者就算有无限的算力，也得收到 64 位（[`queryCapacityIff`](../../formal/Dao/Core/Communication/SignalDecoderDuality.lean#L1307)）。发信的人若知道要问哪件，一位就够（[`pickOneBit`](../../formal/Dao/Core/Communication/SignalDecoderDuality.lean#L534)），这时挑选的工作挪到了发信的一边。谁知道处境，比谁更复杂要紧。
 
-本节综合 `bio-emergence` (`#32`)、Opus 5.6 (`#38`) 与 Codex Astra (`#46`)，严格区分 `[FACT]`、`[MEMORY-UNVERIFIED]` 与 `[OPEN]`。
+由此有两处要留意。
 
-1. **胞内阶段（在神经元出现之前就已有三大抗串扰原语）`[FACT]`：**
-   - *膜区室化*（脂双层隔开 ER $\mathrm{Ca}^{2+}$ 库、线粒体、核区）；
-   - *支架蛋白写隔离*（如酵母 MAPK 级联中的 Ste5，近似动态写隔离 `AirGapCut`，但仍有动态解离泄漏）；
-   - *小分子第二信使复用*（$\mathrm{cAMP}$、$\mathrm{Ca}^{2+}$、$\mathrm{IP}_3$ 靠微域缓冲 `D_app ~ 1–5×10⁻¹¹ m²/s` 与时序振荡复用极小词表）以及 *组合转录因子增强子*。但实验也提示**替代解释**（Astra `#46`）：例如 Hannanta-anan & Chow (2016) 表明某些体系中 NFAT 对 $\mathrm{Ca}^{2+}$ 的**积分负荷**比对振荡频率本身更敏感（对比 Dolmetsch et al. 1998）。
-2. **多细胞尺度危机与神经突触交叉长度 `[FACT]`：**
-   - 自由小分子在水中 $D \sim 5\text{–}10 \times 10^{-10}\,\mathrm{m}^2/\mathrm{s}$；$t_{\mathrm{diff}} = L^2/D$ 在 `20 nm` 突触间隙只需 `0.4–4 μs`，在 `10 μm` 细胞内为 `0.1–1 s`，到 `1 mm` 已达 `17 min–2.8 h`，到 `1 m` 则是 `32–317 yr`（缓冲 $\mathrm{Ca}^{2+}$ 更慢）。
-   - 然而纯扩散的真正对手不只是 $L/v$，还有体液对流（$L/u$）和触发波（$2\sqrt{D/\tau}$）；血液激素在很多场景足够快，缺的是**私密寻址**（Opus `#38`）。
-   - 计入化学突触固有启动税 $\tau_0 \sim 0.5\text{–}2\,\mathrm{ms}$ 后，精确交叉长度 $L_{\mathrm{cross}} \approx \sqrt{D\tau_0} \sim 0.2\text{–}1.4\,\mu\mathrm{m}$（3D RMS $\sim 0.55\text{–}3.5\,\mu\mathrm{m}$）：突触在微米以下**输给自由扩散**，在多细胞尺度压倒扩散。
-3. **「约 10 种神经递质 + 上亿根连线」的精确限定：**
-   - 脊椎动物大脑确实在约 $10^{14}\text{–}10^{15}$ 个突触上大量复用约十种经典小分子递质，以空间位置承担寻址（`AirGapCut` 近似），同时慢扩散神经调质（DA/5-HT/NE/ACh）提供低维全局模式切换。
-   - **必须修正的过简说法：** 除了经典小分子，还存在约 `100+` 种调节性神经肽、共递质、受体亚型和电突触；受体本身承担大量解码负担；而且突触并非气密隔离（谷氨酸/GABA 溢流与容积传输仍会破坏切割）。
-   - **VC / Sauer–Shelah 寻址墙（Opus `#38`）：** 在三维空间中单个点源的阈值响应球最多打碎 4 个点，一次脉冲至多寻址 $\sum_{i\le 4}\binom{N}{i}$ 个子集（约 $4\log_2 N$ bits）。要对 $N=10^6$ 个细胞寻址任意子集，无私有连线时需至少 `13,309` 个「物种-时隙」；有私有连线时 1 种递质、1 个时隙即可。**注意** `[FACT]` 仓库的 `SignalDimension.lean`（$m \le \dim V + 1$）显式排除了并发路由，**不能**拿来推导出「3D 空间最多 4 条信道」或 Rent 律！
-4. **必须保留的非神经自然反例（破除「神经元 = 必然终点」神话）：**
+- **这个结构不必是「认知」。** 捕鼠夹也认得一位信号。定理要的是两种备好的反应，事情超出一位时再加上对处境的了解。怎样才算认知，这里没有判据。
+- **没有「信号越短，解码器越复杂，两者之和不变」这回事。** 这条守恒律是我们起草任务时自己添上的，不是 Ren 的话。上面 64 件是非的例子就推翻了它。
 
-   | 类群 / 系统 | 关键机制与证据状态 | 为何挑战「运动必有神经 / 无神经即慢」 |
-   | --- | --- | --- |
-   | **高等植物** | 固着、模块化冗余；极性生长素运输慢，但伤后 $\mathrm{Ca}^{2+}$ 波约 2 分钟可传至远叶 `[FACT]`（出处摘要待核全文） | 多数植物缺神经并非因为「不会快传」，而是因为生长/响应慢（不卡 `t_comm`）且局部不需要高度异质的独立指令 |
-   | **捕蝇草 / 含羞草** | 植物内部拥有快速动作电位与快速捕虫/闭合运动 `[MEMORY-UNVERIFIED]` | 同一植物谱系内的对比最有说服力：一旦执行器变快且死线变短，电传播便出现 |
-   | **真菌** | 菌丝管网传导物质与大范围信号，亦有慢电脉冲报道 `[FACT]/[OPEN]` | 分布式固着觅食不需要突触；电脉冲承载多少通信信息仍开放 |
-   | **海绵（多孔动物）** | 无神经元、无突触；玻璃海绵通过合胞体以约 `0.26 cm/s` 传动作电位令全身体停泵 `[FACT]`（摘要） | 证明存在「无寻址的全局快速停机传播」——契合「全身同一指令、无须私有连线」的预测 |
-   | **扁盘动物（*Trichoplax*）** | 无神经元/肌肉，依靠约 `14` 类肽能细胞做容积信号协同 `[FACT]`（Najle et al. 2023） | 小体长（`~1 mm`）与慢滑动使肽类扩散足以满足死线 |
-   | **多头绒泡菌（*Physarum*）** | 巨型多核合胞体，蠕动流与 $\mathrm{Ca}^{2+}$/电振荡耦合，管径强化记录食物位置 `[FACT]` | 无离散神经元仍能完成路径优化与分布式记忆 |
-   | **栉水母（Ctenophora）** | Burkhardt et al. 2023 (*Science*) 报道其上皮下神经网呈物理连续**合胞体**，突破卡哈尔离散神经元学说 `[FACT]/[OPEN]` | **系统发育警告（Astra `#46`）：** 染色体连锁证据支持栉水母为姊妹群，而 2025 年 *Science* 某篇支持「海绵姊妹群」的论文已被**撤稿（`PMID 41232001`）** `[FACT-CAVEAT，待核撤稿公告全文]`。因此神经元究竟是「独立起源两次」还是「一次起源 + 海绵丢失」仍属 `[OPEN]`，而 $n \approx 1\text{–}2$ 的起源次数使祖先混杂难以剔除 |
+## 三　强度和维度
 
-> **文献诚实声明（`[MEMORY-UNVERIFIED]`）：** 上述捕蝇草与含羞草动作电位细节、细菌双组分信号数量、涡虫再生细节、盲眼洞穴鱼/海鞘幼体脑重吸收、中性谷底穿越速率 $\sim N\mu_1\sqrt{\mu_2}$ 及计噪精度标度，在 Opus `#38` 与 Bio `#32` 中明确标注为来自记忆或检索摘要，**在用作正式论文引用前必须回查一手文献原文**。
+**强度没有研究。**
 
----
+**时刻也能带消息。** 双方有共同的时钟，一个脉冲落在 $T$ 个时段中的哪一个，就能分出 $T$ 种消息（[`onePulseManySlots`](../../formal/Dao/Core/Communication/SignalDecoderDuality.lean#L816)）。所以数「一位」之前，得先说明时间算不算。没有共同时钟，这条用不上。
 
-## 四、计算机体系结构 / NoC 同构及其精确失效点
+**一类分成两类，什么时候划算。** 沿着一条已经存在的轴，从中间对称地分成两个等重的点，当且仅当 $2\beta\operatorname{Var}>1$ 时，「误差加上分辨的代价」能变小（[`splitPaysIff`](../../formal/Dao/Analysis/Decision/SignalStructureVariational.lean#L392)）。$\operatorname{Var}$ 是这条轴上本来的差异，$\beta$ 是分辨得更细有多值钱。它只管等重、居中的分法。不等重时，门槛以下也可能划算：某件事只有百分之一的机会发生，$\beta=10$，$2\beta\operatorname{Var}\approx0.2$，给它单留一个小类仍比不分好。
 
-| 计算机体系结构概念 | 生物信号对应 | 真正共有的数学结构 | 同构精确失效的地方 |
-| --- | --- | --- | --- |
-| 共享总线（Bus） | 扩散化学广播 | 公共介质、争用、无意接收 | **化学反应会变换消息与接收者** |
-| TDM（时分复用） | 脉冲序列/节律 | 可分辨时间槽 | **细胞没有全局共享时钟槽边界** |
-| FDM（频分复用） | 振荡模式分离 | 响应谱分离 | **非线性生化反应会混频** |
-| CDMA（码分复用） | 组合配体签名 | 相关/响应向量分离 | **配体混合是非线性的，不构成正交码** |
-| 存储映射寻址 | 受体空间局域化 | 位置提供边信息 | **形态发生素场通常没有离散地址** |
-| 点对点连线 / CMOS 中继器 | 轴突 / 郎飞氏结 | $L^2/D_{\mathrm{RC}}$ 到 $L/v_{\mathrm{eff}}$ 的线性化交叉（`~4.83 ℓ*` 纯 Elmore 交点） | **生物连线靠消耗自身传递的信号动态生长与维护；闲置膜持续耗 ATP** |
-| NoC / 交换网络 | 分布式中继网 | 跳数、拥塞、扇出、3D Rent 体积墙（$p > (D-1)/D$） | **突触转换状态而非转发带包头的分组** |
-| 共享控制平面（SDN/DVFS） | 神经调质 / 内分泌 | 低维全局重配置 | **生物控制介质本身就是被调节生理系统的一部分** |
-| 存储程序 / ISA | 神经可塑性 / 模式寄存器 | 同一物理基底实现多种映射 | **生物没有固定的指令集架构（ISA）与取指—译码—执行周期** |
+**小步走不过去。** 每多一条频道若有一笔固定开销，足够小的分化就都得不偿失（[`overheadBlocksSmallSplits`](../../formal/Dao/Analysis/Decision/SignalStructureVariational.lean#L435)），一步跨得够大却可能划算（[`largeSplitOvercomesOverhead`](../../formal/Dao/Analysis/Decision/SignalStructureVariational.lean#L466)）。
 
-两项贯穿全场的硬区分：
-1. **传输指标 ≠ 功能指标（Transport vs Functional / `delivery_metrics`）：** 在 `sim_noc_routing.py` 的 Phase 3 修复（P1-12）中，我们特意把原本误称 `functional_metrics` 的字典改名为 `delivery_metrics`，与 `transport_metrics` 分离——因为「按时送达比特数」依然只是**递送指标**，不等于下游接收端做出了正确决策（正如 Stage B 修复前「静默无通信基因组」靠偏置捷径即可在任务得分上拿到 `0.993` 而命中率为 `0`！）。
-2. **不存在普遍标量总分：** 没有跨处境通用的 `archCost`；哪个架构赢取决于体长、死线、需求熵、能量预算、体积上限与切换频率构成的**多维可行前沿**。
+以上都假定轴已经在那里。**先前没有人分得出的差别，怎样第一次成为一条轴，没有回答。**
 
----
+## 四　新的信号是怎么找出来的
 
-## 五、双 CLI 对抗审阅归属与冻结前修复的 14 项 P0 缺陷
+**难处在哪里。** 设两个报信的人各看到一半，第三个人听他们报信，两半合起来才知道答案，而每传一点都有代价。若谁都不传、听者只当是乱猜，那么三人中任何一人单独改变都没有好处，可三人一起改就更好，单价越低好得越多（[`xorUselessEquilibrium`](../../formal/Dao/Analysis/Decision/SignalStructureVariational.lean#L1900)，条件是两边传讯的单价之和小于 1）。沉默可以一直停在那里。
 
-本轮工作严格执行「独立只读对抗审阅 → 修复 → 冻结 → 单次实跑」流程，未跳过任何红牌检查：
+**那么得先有什么？** 从第一节的账本往前推一步（推算，没有单独写成 Lean 定理）。听者原先已把手里的 $D$ 用到最好，只是不理会某个痕迹 $M$，后来学会了用它，最多能省下的恰是 $I(Z;M\mid D)$，也就是这个痕迹在他已知之外本来就带着的消息。这一项若是零，学会听也没有收获。反过来，听者若对痕迹毫无反应，改变痕迹也不会从听者那里换来什么。所以，**若每一步改变都只能靠听者当场猜得更准才留得下来**，一步一步起头时，两样里至少得有一样已经在那里：
 
-- **方案咨询（Phase 1）：**
-  - **Claude Opus 5.6（`claude-opus-5-6`，`--effort high --permission-mode plan`）**（`#38`，exit `0`，9m41s）：提出 `splitPaysIff`、`overheadBlocksSmallSplits`、VC/Sauer–Shelah 寻址墙、`Stage A` 利润 vs 可达性先行实验及 7 条框架纠偏。
-  - **Codex Astra（`gpt-6.3-astra`，`high` read-only）**（`#46`，exit `0`，22m27s）：提出 `queryCapacityIff`、联合变分原理与 XOR 无用自洽均衡、5 种解码器复杂度拆解、17 项强制对照、`PMID 41232001` 撤稿警示与 `Real.log 0 = 0` 陷阱。
-- **对抗审计（Phase 3，`#62`）：** 两路独立只读 CLI（**Claude Opus 5.6**，exit `0`，12m9s；**Codex Astra**，exit `0`，8m19s）一致判 **`HOLD FREEZE` on all 5 files**，共去重检出 **14 项 P0 缺陷**，全部在冻结前修复完毕：
-  1. `[C]` 交叉环境排序阻塞前提为空（仅依赖储备代价，存在总序）→ 改用联合 `archLive`（储备 + 截止期）并给出具体见证。
-  2. `[C]` `spatialIsolationReusesTinyAlphabet` 词表计数与载体/多步隔离脱钩 → 绑到 `Fin n` 与 `localIsolatedMultiStepIsolated`。
-  3. `[V]` `SignalStructureVariational.lean` 多处未编译 API/参数序/重写阻塞（`bayesRecoverJointIdentity` 反序、`DerivHyp` 导入、`HasDerivAt.fun_sum`、`StrictAntiOn.strictConcaveOn_of_deriv`、`rw [hSlope]` 等）→ 已修复，待 Stage 2 实编核验。
-  4. `[E]` Stage B 稳态任务无需通信，`cell_bias` 静默基因组得分 `0.993` 反超三线基因组 → 改为正负均衡正交激励（静默得分精确 `0.50`）。
-  5. `[E]` 调质读取隐藏 `task.context` 神谕（`DE-37/DE-38`）→ 移除神谕分支，改为传感器细胞接收 `env_mod_cue` 并按真实 $d^2/D_{\mathrm{mod}}$ 扩散衰减。
-  6. `[E]` 连线绕过受体亲和力且免除串扰惩罚 → 连线与广播统一适用 `_receptor_affinity` 与对称串扰记账。
-  7. `[E]` Stage A 「涌现」仅看分离不看净损失，且 `p_dup > p_del` 致洗牌零对照「涌现率」达 `0.83` 反超选择组 → 要求净损失（含 `c0`）低于单信道池化损失，对齐 `p_dup == p_del`。
-  8. `[E]` `dup_jitter=0` 仅在 `K=1` 中性，`K≥2` 会偏移均匀先验 → 引入显式先验质量对半分裂，对任意 `K≥1` 严格中性。
-  9. `[N]` 「虫洞」mesh 实为存储转发（每跳重算序列化）→ 改为头推进 + 一次序列化，并扩大 flit 至 72 bits。
-  10. `[N]` 反转套件从不反转（mesh 0/6 胜）→ 新增饱和并发局部突发场景 `mesh_wins_high_load`。
-  11. `[N]` TDM 丢掉 `rr_wait` 导致单线传输重叠 → 修正 `serial_free_at = t_start + slot_dur`。
-  12. `[N]` 暗硅节流按 `round(frac * N)` 放行买不起的消息 → 改为逐消息顺序能耗准入。
-  13. `[N]` 中继器漏电不计费、重配置只改标签不改流量、FDM 评估期离线作弊选 `k_ch` → 统一 `_eval_wire_path`、真实置换切换（计 `0→1→0`）、保留集校准 `k_ch`。
-  14. `[T]` 单元测试反神谕检查仅查字面标签且能耗检验循环自证 → 改为行为不变性检验、独立单链手算账本与严格等能检验。
+1. **痕迹先有消息。** 某个活动本来就留下痕迹，碰巧透露了要紧的事，听者学会了用它，留痕的一方才有理由把它改得更清楚。
+2. **反应先有。** 听者为别的缘故已经会对某种东西起反应，另一方碰上了它。
 
----
+动物行为学早已把这两条路分开来谈，[Scott-Phillips 等 2012](https://pmc.ncbi.nlm.nih.gov/articles/PMC3311886) 认为前一条的条件较宽，应当更常见（只读了摘要与检索摘录，摘要另提到第三条路，这里没有讨论）。这里添的只是一个量：起头的收获有多大，要看那个痕迹事先带着多少听者还不知道的。
 
-## 六、单次冻结合成实验结果（`author-built-synthetic`，逐字如实报告）
+有两种情形不受这条限制。
 
-- **总计：** **`12 / 13 PASS`，`1 DEFEAT`（`NC-H2`）**；耗时 `190.44s`；零事后调参；`freeze.py verify` 与 `13/13` 单元测试全部通过（详见 [RESULTS.md](../../empirical/synthetic/signal-channel-emergence-v1/RESULTS.md) 与 [RESULTS.json](../../empirical/synthetic/signal-channel-emergence-v1/RESULTS.json)）。
-- **再次声明：** 全部数据标签为 **`author-built-synthetic`**，严守 `NEVER_CERTIFIED_BY_FINITE_LOGS` 与 `NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS`。
+- **改变为别的缘故有好处。** 原先不论有没有事都出声，后来只在有事时才出声，单为省力就划算，声音却从此带上了消息。听者这时再学着听，就有收获。
+- **没有好处的改变也能暂时留下。** [两个工人和一只托盘](FIVE-QUESTIONS.zh.md#five)就是这样：起初盘子不带消息，拿工具的人也不理会盘子。只有放盘的人能改，又连来两件同样的活时，一次失败教会他换盘，那一步当场并没有收获，再失败一次，两人才配合上。能学全的开头只有两种，别的开头会让两人从此学不全。
 
-### 6.1 假设判定总表（Verbatim）
+所以要问的不只是「起初有什么」，还有**痕迹为什么会先随着要紧的事变，没有好处的改变又能留多久**。
 
-| ID | 判定 | 说明 |
-| --- | --- | --- |
-| `SA-H1` | **PASS** | $2\beta\operatorname{Var}=1$ 精确临界边界（$\beta_{\mathrm{crit}}=1.25$，全部 $\varepsilon>0$ 损失 $>0$）与 $c_0=0.05$ 山谷壁垒（$\varepsilon=0.02 \to +0.0491$；$\varepsilon=0.50 \to -0.1319$） |
-| `SA-H2` | **PASS** | $K=1,2,3$ 不等先验权重复制均严格位于中性鞍点（误差 $\le 5.12 \times 10^{-17}$） |
-| `SA-H3` | **PASS** | `(180, 0.005)` 处 `delta_emergence_vs_null = +1.00`，且全部 9 个洗牌零对照格 `emergence_rate == 0.00` |
-| `SA-H4` | **PASS** | `c0=0.005` 时 `Ne=180 (1.00) > Ne=16 (0.60)`。**诚实注记：** 全部 9 格 `deterministically_profitable` 均为 `yes`（`unprofitable_count = 0`），因此第二个合取项为空真通过；但 `c0=0.080` 处 `Ne=16, 60` 为 `0.00` 而 `Ne=180` 为 `0.40`，仍清晰呈现**固定收益下的有限种群可达性分离** |
-| `SB-H1` | **PASS** | 静默 `bias_only` 基因组在全部 7 个生态位得分精确为 `0.500`、`hit_rate = 0.0` |
-| `SB-H2` | **PASS** | 仅交换 `hidden_label` 输出字典完全相等；缩短 `mod_deadline = 0.01` 破坏调质效应 |
-| `SB-H3` | **PASS** | 内生生态分离（`large_motile_animal`: `1.00` wire, `0.667` score；`starvation_crash`: `0.00` wire；`large_sessile_plant`: `3.67` BC vs `0.00` wire；`unicellular_micro`: `0.00` wire） |
-| `SB-H4` | **PASS** | 全部 **11 项强制对照**均通过证伪判据（见下表） |
-| `NC-H1` | **PASS** | 全部 7 个反转场景子判据通过（含 `mesh_wins_high_load` 与 `global_broadcast`） |
-| **`NC-H2`** | **`DEFEAT`** | **如实记录败绩：** `metrics_split_ok = true`、`dark_silicon_ok = true`，但 **`ledger_ok = false`**（原因见 §6.4 精确诊断） |
-| `NC-H3` | **PASS** | 严格 `<` `CutAt` 三点边界 `(t_arr+ε, t_arr, t_arr-ε) → (64, 0, 0)`；TDM 双并发消息无重叠（单 `6.75 ns`，双 `10.10 ns`，差值等于 `0.5 × 6.70 ns`） |
-| `NC-H4` | **PASS** | 保留集校准 FDM `k_ch = 2`（`1 < 2 < 16`，`fdm_k_source = calibrated_held_out`，hits `0.062`，bpj `7.827e+10`） |
-| `NC-H5` | **PASS** | 析因 `3×3×2` 网格（`seed=73000, n=18`）：多数类 `0.667`、仅节点数 `0.000`、联合 `(熵, 死线)` `1.000` |
+**还差什么。** 听者怎样变得分得出那个痕迹，仍然没有解释。这也是[压缩三前沿](COMPRESSION-THREE-FRONTIERS.zh.md)第六节第 3 条记下的缺口，这一轮没有推动它。托盘的例子查清了特定的配合怎样由失败教出来，但一方分得出是哪种活，另一方分得出盘子，两人都知道成败，又按写定的规则改做法，这些仍是借来的前提。
 
-### 6.2 Stage A 关键数据（`base_seed=71000`, `n_replicates=5`, `s_scale=2.0`, `pooled_1ch_loss=0.4000`）
+## 五　从递质到专线
 
-| `N_e` | `c0` | `N_e·s·c0` | 变异供给 `N_e·p_dup` | 选择组涌现率 | 洗牌零对照 | `delta` | 平均通道数 | 平均分离度 | 平均净损失 |
-| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 16 | 0.005 | 0.16 | 0.48 | 0.60 | 0.00 | +0.60 | 2.42 | 0.340 | 0.4048 |
-| 16 | 0.030 | 0.96 | 0.48 | 0.20 | 0.00 | +0.20 | 1.77 | 0.199 | 0.4666 |
-| 16 | 0.080 | 2.56 | 0.48 | 0.00 | 0.00 | +0.00 | 1.10 | 0.001 | 0.4444 |
-| 60 | 0.005 | 0.60 | 1.80 | 0.80 | 0.00 | +0.80 | 2.61 | 0.663 | 0.3408 |
-| 60 | 0.030 | 3.60 | 1.80 | 0.20 | 0.00 | +0.20 | 1.51 | 0.182 | 0.4351 |
-| 60 | 0.080 | 9.60 | 1.80 | 0.00 | 0.00 | +0.00 | 1.22 | 0.013 | 0.4597 |
-| 180 | 0.005 | 1.80 | 5.40 | 1.00 | 0.00 | +1.00 | 3.13 | 0.919 | 0.2839 |
-| 180 | 0.030 | 10.80 | 5.40 | 0.60 | 0.00 | +0.60 | 1.83 | 0.632 | 0.3849 |
-| 180 | 0.080 | 28.80 | 5.40 | 0.40 | 0.00 | +0.40 | 1.53 | 0.428 | 0.4275 |
+**专线划不划算，看三样。** 它们各有一条定理，没有哪条定理说三样必须凑齐。前两样里有一样就可能成为理由，第三样少不得。
 
-### 6.3 Stage B 7 生态位与 11 项对照关键结果
+- **路远而时限短，扩散赶不上。** 扩散要的时间随距离的平方长，专线只随距离长，外加一笔起步的延迟（[`diffVsDirTrichotomy`](../../formal/Dao/Analysis/Decision/SignalStructureVariational.lean#L1412)）。近处反而是扩散快。
+- **各个接收者要听不同的话。** 用一个广播符号一步分清 $n$ 个接收者的全部 $2^n$ 种联合指令，就得有 $2^n$ 个符号（[`broadcastJointAlphabetExplosion`](../../formal/Dao/Core/Communication/SignalDecoderDuality.lean#L1776)）。各走各的线，两个符号就够（[`spatialIsolationReusesTinyAlphabet`](../../formal/Dao/Core/Communication/SignalDecoderDuality.lean#L1845)）。分几步发，广播也能用小词表换时间。接收者若各有不同的受体，同一个广播也能引出不同的动作。
+- **养得起。** 收入不够付线路的维护，有限步内就会见底，而省着过的广播还活着（[`wiringUpkeepStarvesLeanNiche`](../../formal/Dao/Core/Communication/SignalDecoderDuality.lean#L2098)，收入设为恒定）。
 
-- **7 生态位均值（3 保留种子，`base_seed=72000`）：** 见 [RESULTS.md](../../empirical/synthetic/signal-channel-emergence-v1/RESULTS.md) §Stage B。特别值得注意的**真实非理想现象**：
-  - `nonstationary_motile` 虽演化出高调质发射（均值 `0.50`）和 `wired_plus_modulator` 标签（1/3），但 60 代内仍有 2/3 重复停在 `minimal_baseline`，均值任务分仅 `0.555`（**可达性瓶颈的写照**，未强行拉高代数刷分！）。
-  - `control_uniform_demand` 的均匀广播探针串扰确实为 `0.000`（PASS），但其**演化运行**仍选出 `1 wire, 0 BC`——因为在 `large_motile_animal` 的短死线（`0.55`）下，扩散耗时 `10.4` 必然超时，说明**短死线本身**就足以驱使定向传播。
-- **11 项对照关键数值：**
-  - `control_no_comm`：`task_score_drop = 0.5000`；`control_constant_broadcast`：`task_score = 0.5000`；
-  - `control_fixed_decoder`：`fitness = 0.6037 < 0.6526`（动物均值）；`control_shuffled_fitness`：`pop_fit = 0.4659 < 0.6191`；
-  - `control_randomized_timing`：`task_score_drop = 0.2161`，命中率降至 `0.5677`；
-  - `control_rewired_axons`：`endpoints_changed = true`，`task_score_drop = 0.3333`（`delta_e_total = -0.3215`）；
-  - `control_equal_energy_broadcast`：`budget_residual = 0.0`（精确零残差！），原线得分 `1.000` vs 等能广播 `0.500`；
-  - `control_slow_actuator`：`hit_rate = 0.0`，`task_score = 0.5000`；
-  - `control_runaway_excitation`（8×）：`energy_spike = +7.875`，`starved = 1.0`，`fitness_drop = 0.4742`；
-  - `control_modulator_capture`（spoof `1.0`）：`task_score_drop = 0.4993`。
+**没有哪一种处处都好。** 有一个手挑数字的小例子：贫瘠而不急的地方，广播活、专线饿死。富足而急的地方，专线活、广播误了时限（[`crossedFrontierConcreteWitness`](../../formal/Dao/Core/Communication/SignalDecoderDuality.lean#L2056)）。这里没有谁要听不同的话，单凭时限和收入，专线就已经胜出。所以排不出一个在所有处境里都对的高下。
 
-### 6.4 NoC 路由反转结果与 `NC-H2` 败绩诊断（Verbatim）
+**没有备份的专线怕断。** 一对一的线断了，那个接收者就再分不清两种指令。有两条不相交的路，断任何一条边都还通（[`specializedWireSeveringWall`](../../formal/Dao/Core/Communication/SignalDecoderDuality.lean#L2147)）。修不修得及，取决于假定的修复时间。
 
-- **7 反转场景 `pick_winner` 与核心比值：**
-  - `small_n_short_wire`：赢家 **`bus`**（`1.73 ns`, `1.08e+13 bpj` vs `noc_mesh` `1.96 ns`, `2.10e+11 bpj`）；
-  - `global_broadcast`：子判据 **PASS**（`bus` `8.41e+12 bpj` 优于 `noc_mesh` `1.10e+12 bpj` 达 **7.67×**，延迟 `1.76 ns` vs `7.96 ns`，命中均 `1.000`）；**诚实注记：** `pick_winner` 实际为 **`fdm`**（`1.58e+13 bpj`）；
-  - `sparse_starvation`（`e_budget = 2e-10 J`）：赢家 **`tdm`**（`1.43e+12 bpj`, `hit=1.000`, `e_total=8.97e-11`；`bus` `8.45e+11`；`fdm`/`noc_mesh`/`noc_ctrl` 均 `hit=0.000`, `throttled=1.000`）；
-  - `mesh_wins_high_load`：赢家 **`noc_mesh`**（`hit=1.000`, `9.74e+12 bpj` vs `bus` `hit=0.156`, `tdm` `hit=0.062`, `fdm` `hit=0.000`）；
-  - `high_rent_congestion`：赢家 **`bus`**；紧 `v_max` 使 `noc_mesh` 膨胀 `2.0×`、命中率从 `0.9375` 暴跌至 `0.125`；
-  - `cheating_physics_null`：赢家 **`fdm`**（全部 5 臂 `e_static = e_tap = 0`, `inflation = 1.0`）；
-  - `nonstationary_reconfig`：子判据 **PASS**（`noc_ctrl` 重配置延迟 `3.14e-10 s` / 能耗 `1.20e-11 J` vs `noc_mesh` `1.35e-09 s` / `2.14e-10 J`）；**诚实注记：** 总赢家仍为 **`fdm`**（`1.12e+12 bpj`）。
-- **`NC-H2` 精确败因（不篡改冻结结果）：** 在 `sparse_starvation`（`e_budget = 2.0×10⁻¹⁰ J`）下，逐消息准入**正确**拒绝了所有动态消息（`throttled = 1.0`, `on_time_bits = 0`），且六项分量之和严格等于 `e_total`；然而 `fdm`（静态漏电 `5.0×10⁻¹⁰ J`）以及 `noc_mesh`/`noc_ctrl`（静态漏电 `1.6×10⁻⁸ J`）的**固定静态功耗本身就已超过总预算 `e_budget`**。预注册检查脚本 `run_all.py` 把「`e_total <= e_budget`」一并写入了 `ledger_ok`（未区分「静态超预算停机」与「动态超发」），因此严格判为 **`DEFEAT`**。这一败绩反而暴露了暗硅分析中一个真实的物理区分：**即使零消息发送，静态漏电仍可能单独击穿能量预算**。
+**Ren 的那一句更强**：信号越复杂，频道就越专。这里没有支持它的证据，也没有反证。上面三样里没有一样是「信号本身有多少种变化」。最接近的是第二样，它说的是接收者之间要不要不同的话。
 
----
+### 模拟说明了什么
 
-## 七、诚实总判：这些跃迁推进了「生生不息」吗？
+模拟里，配体、受体和六个细胞是给定的。初始种群没有连线也没有广播，但突变一步就能加入一条完整的连线或广播，调质要两步。另一部分模拟里，读者总能无误地知道响的是哪条频道。在大体长、短时限的几个场景，扩散按设定必然超时。在最小的场景，连线按设定必然超时。所以它只说明**选择能在写好的选项里挑中可行的**（也不是每次都能，处境多变的场景里三次有两次什么也没留下），不说明信号、读者、连线或多细胞怎样形成。
 
-**答案是：否（不自动推进）。**
+- **三对细胞都要专线，三次重复都只长出一条**，只服务一对。得分 0.667 就是一对答对、两对靠猜。手写的三线方案适应度 0.964，演化只到约 0.653。
+- 把需求改成人人相同，也停在一条线。这个对照只跑了一次，而两边都没有搜到底，所以分不出推动连线的是时限还是需求的复杂程度。
+- 种群大时更常分出新频道，原先每格只有 5 次重复。事后各跑 40 次，频道开销较低时差别仍在。再把大种群每个个体的突变率压低，使突变总数与小种群相同，大种群就几乎分不出新频道了，比小种群还差。这样压低也使每一支慢了约 11 倍，所以分不出原因是总数少了，还是每一支太慢。能说的只是：原先的差别里混着**试的次数**，不能单独算作种群大小的作用。见[勘误第 4 节](../../empirical/synthetic/signal-channel-emergence-v1/ERRATUM.md#supply)。
 
-增加通道数、连线或全局调质，首先只扩大了**可描述构型空间**。按 `独 ⊭`（律义之界，见 [Boundaries.lean](../../formal/Dao/Core/Kernel/Boundaries.lean)）与 [THEWAY.md](../../THEWAY.md)，动力学和能量账本绝不蕴含「应该保留谁、谁的代价不算数」。一次结构跃迁只有在**同一能量与时间预算下**同时满足以下检验，才可能谈得上拓展了共同的未来可能性：
+## 六　生物里看到的
 
-1. **五类具体失败构造（不得被复杂度叙事掩盖）：**
-   - *代谢饿死*（`wiringUpkeepStarvesLeanNiche` / `starvation_crash`）：站立功耗超过平均收益，简化/退化（如盲眼洞穴鱼、海鞘退化）反而更能存活；
-   - *再生丧失*：终末分化或瓶颈断线（`specializedWireSeveringWall`）在受扰时失去修复路径（需区分细胞替换与轴突再生）；
-   - *作弊者 / 癌症*（`believableIff`）：放弃公共信号成本的局部克隆短期增殖，拖垮整体；
-   - *失控兴奋 / 癫痫*（`control_runaway_excitation`）：高增益正反馈放大耗能并饱和信息容量（`starved = 1.0`, `fitness_drop = 0.4742`）；
-   - *调质俘获 / Goodhart*（`control_modulator_capture` + `writeClosureMono`）：单一全局广播枢纽成为高杠杆攻击面，一次欺骗即可劫持全部下游模式（`task_score_drop = 0.4993`）。
-2. **仍敞开的核心缺口：**
-   - **新坐标生成仍未解：** `splitPaysIff` 假设编码器已有可分裂的连续坐标空间；新感官维度与新概念最初从何生成仍属 `[OPEN]`（对齐 `Q14` 正半边）。
-   - **外部真实数据检验仍缺位：** 本次实验全部是 `author-built-synthetic`（`external_empirical_validation = false`）。真正面向外部的检验方向包括：预注册需求测度后分析 *C. elegans* 多层连接组（单胺容积层 vs 有线突触层的目标需求共享度），以及用独立外部 NoC 模拟器（如 BookSim 2）复核硬件反转边界。
-   - **Stage 2 单模块 Lean 核验已完成，全仓门禁待服务器发布前跑：** `SignalDecoderDuality.lean`（`#[]`, `362/362`）与 `SignalStructureVariational.lean`（Mathlib 3-ax, `180/180`）均已通过隔离单模块 `./lakew build`、全量无过滤 `Lean.collectAxioms` 扫描并接入桶文件；全量 `./lakew build && ./lakew test`、`Dao.Test.Axioms` 全仓门禁与 `cutover_verify.py --with-lean --with-cargo` 留待整体发布前在服务器上运行。
+文献只用来核对上面的说法会不会一开口就错，不作检验。没有注明的，读的是摘要。植物信号「约两分钟」取自检索摘录，栉水母「早期幼体」与「对效应细胞仍用化学突触」取自全文检索，不在摘要里。
+
+**细胞内。** 不串扰的办法早于神经：用膜隔开，用支架蛋白把该碰头的凑近，用少数小分子在不同地点和时刻反复传信。同是第二信使，走法也不同。爪蟾卵提取液里，Ca²⁺ 被缓冲拖慢，扩散系数约 1.3–6.5×10⁻¹¹ m²/s，能停在局部。IP₃ 约 2.8×10⁻¹⁰，在小细胞里近于全局信使（[Allbritton 等 1992](https://doi.org/10.1126/science.1465619)）。同一个振荡的 Ca²⁺ 信号，下游读的是频率（[Dolmetsch 等 1998](https://doi.org/10.1038/31960)）还是积分的总量（[Hannanta-anan 与 Chow 2016](https://pmc.ncbi.nlm.nih.gov/articles/PMC4909256)），不同研究说法不同。
+
+**距离。** 小分子在组织里的有效扩散系数取 1–10×10⁻¹⁰ m²/s，按 $t\approx L^2/D$ 估算量级：
+
+| 距离 | 扩散约需 |
+|---|---|
+| 20 纳米（突触间隙） | 0.4–4 微秒 |
+| 10 微米（一个细胞） | 0.1–1 秒 |
+| 1 毫米 | 17 分钟–2.8 小时 |
+| 1 米 | 32–317 年 |
+
+化学突触的起步延迟若取 0.5–2 毫秒，交叉的距离约在 0.2–1.4 微米。哺乳动物的快速突触可短至约 0.15 毫秒（[Sabatini 与 Regehr 1996](https://doi.org/10.1038/384170a0)），交叉点会更近。扩散的对手也不只是专线，还有体液流动和逐细胞接力。血液里的激素往往够快，缺的是只说给某一个听。
+
+**少数递质，许多连线。** 人的新皮层约有 1.6×10¹⁴ 个突触（[Tang 等 2001](https://pubmed.ncbi.nlm.nih.gov/11418939/)，五例年轻男性），小鼠约 8×10¹⁰（[Schüz 与 Palm 1989](https://pubmed.ncbi.nlm.nih.gov/2778101/)），大量复用约十种经典小分子递质，由位置分辨说给谁听。但还有上百种神经肽、不同的受体亚型和电突触，突触也会漏。所以「词少线多」只是大略。
+
+没有专线，要说给任意一群细胞听有多难，也可以粗算。一百万个细胞，每次只从一个点放出一种分子，介质均匀，所有细胞用同一个阈值作二值响应，解码规则固定。每放一次，有响应的细胞总落在一个球里，至多挑得出约 $2^{75}$ 种细胞群。要能挑出全部 $2^{10^6}$ 种，至少得放约 1.3 万次（换一种分子或换一个时段，各算一次）。多源并发、屏障、各细胞阈值不同或分级读出都会改变这个数。
+
+**没有神经也能协调全身。**
+
+| 谁 | 怎样传 | 说明什么 |
+|---|---|---|
+| 普通植物 | 伤口的谷氨酸经受体通道引发 Ca²⁺ 信号，约两分钟到远处的叶子（[Toyota 等 2018](https://doi.org/10.1126/science.aat7744)）。伤后也有长程电信号（[Mousavi 等 2013](https://doi.org/10.1038/nature12478)） | 快速长程传信不需要神经 |
+| 捕蝇草、含羞草 | 把这类信号接到了快速运动上（Böhm 等 2016，Hagihara 等 2022） | 特别的是接法，电传播并非快速运动出现后才有 |
+| 玻璃海绵 | 合胞体以约 0.27 cm/s 传动作电位，随后水流停下（[Leys 等 1999](https://doi.org/10.1242/jeb.202.9.1139)） | 全身听同一句话，不需要各走各的线 |
+| 扁盘动物 | 约 14 类肽能细胞（[Najle 等 2023](https://doi.org/10.1016/j.cell.2023.08.027)）。停顿能在不接触的个体间传开，作者推断靠肽引发肽的接力（[Senatore 等 2017](https://doi.org/10.1242/jeb.162396)） | 1 毫米靠纯扩散并不够快，接力可以补上 |
+| 多头绒泡菌 | 管径变化记下食物的位置（[Kramar 与 Alim 2021](https://doi.org/10.1073/pnas.2007815118)） | 通路本身可以当记忆 |
+| 栉水母 | 早期幼体的上皮下神经网是连续的合胞体，对效应细胞仍用化学突触（[Burkhardt 等 2023](https://doi.org/10.1126/science.ade5645)） | 神经网不必由分开的细胞组成 |
+
+神经起源过一次还是两次，仍未定。[染色体连锁的证据](https://doi.org/10.1038/s41586-023-05936-6)支持栉水母是其他动物的姊妹群。支持海绵居此位置的一篇 [2025 年论文](https://pubmed.ncbi.nlm.nih.gov/41232001/)已于 2026 年 2 月撤稿。撤稿只去掉一项支持，不能反过来证明另一方。
+
+**简化也可能更好。** 盲眼洞穴鱼是候选例子：眼与视顶盖约占 1 克幼鱼静息代谢的 15%，8.5 克时约 5%（[Moran 等 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4643782/)）。省能是不是退化的主因，仍有争议。
+
+原稿另有四条只凭记忆的说法，没有查证，这里不用：中性谷底的穿越速率、细菌双组分系统的数量、涡虫再生的细节、计数噪声的标度。
+
+## 七　从计算机看
+
+总线像广播，点对点连线像轴突，片上网络像中继，全局控制像调质。这些是有启发的**类比，不是同构**：两边之间没有定义过对应，逐项看都有对不上的地方。
+
+| 芯片 | 生物 | 对不上的地方 |
+|---|---|---|
+| 共享总线 | 扩散广播 | 化学反应会改变消息，也改变接收者 |
+| 分时 | 脉冲节律 | 细胞没有共同的时段边界 |
+| 分频 | 振荡模式 | 生化反应是非线性的，会混频 |
+| 按地址寻址 | 受体的位置 | 浓度场没有离散的地址 |
+| 连线加中继器 | 轴突与郎飞氏结 | 轴突会随活动与营养因子生长、修剪，硅线制成后不变。闲置也耗能则是两边共有的 |
+| 片上网络 | 中继回路 | 突触转换状态，不转发带包头的分组 |
+| 全局控制 | 神经调质 | 调质本身就是被调节的系统的一部分 |
+
+共有的一点数学，是「随平方长」与「随长度长」总有个交叉。芯片模拟只比较芯片方案，不为生物提供证据。它的七个场景是挑好参数造出来的，只说明在这套记账下能造出这些反转，不说明有多常见。有两处的胜负还取决于线长怎么算，见[勘误第 6 节](../../empirical/synthetic/signal-channel-emergence-v1/ERRATUM.md)。
+
+## 八　每一次增长，都推进了一层吗
+
+- **配置**：能描述的样子确实多了。
+- **可能性**：有得有失。第五节那个小例子里，两种办法各有对方活不下去的地方，谁也不包含谁。定理给不出「每上一层，能做的事都更多」。
+- **生生不息的前沿**：现在判断不了。要看它为谁打开了什么，又让谁失去了什么，断了能不能修，错了能不能改。同一套动力学容得下不同的取舍，这件事得由人来定。
+
+## 九　还没定的，和下一次观察
+
+没有定的：第一对信号与读者怎样一起出现，新的轴从哪里来，强度起什么作用，为什么会有多细胞，神经怎样出现，推动专线的究竟是时限、各听各话还是信号的复杂程度。
+
+最后一项可以先看一个侧面：现在走线的信号，与哪些条件一同出现。这不必再造模拟。线虫既有神经连线，又靠神经肽和单胺在突触外传信，两层的图谱都有公开数据（[Bentley 等 2016](https://pmc.ncbi.nlm.nih.gov/articles/PMC5215746/)、[Ripoll-Sánchez 等 2023](https://pubmed.ncbi.nlm.nih.gov/37935195/)）。前一篇报告两层重合很少。看走法之前，先为每个信号写定五项：要传多远，要多快到，各个接收者是否要不同的话，线路养不养得起，信号本身有几种变化。再比较：只用前四项，和加上第五项，哪个更说得准它走线还是走扩散。
+
+- 加上第五项并不更准，这份数据就不支持「信号越复杂、频道越专」。第五项单独说得中也不算支持，它可能只是跟着前几项一起变。
+- 加上第五项明显更准，而且其他几项相同时变化越多的越走线，Ren 的直觉就得到一份相关性的支持。若是变化越多的越走扩散，就与它相反。
+- 怎样才算「明显」，要在看走法之前写定。更准一些却没有到那条线，就算未定。
+- 几项都说不中，第五节的条件在这里不管用，要回头改。
+- 能事先写定的信号太少，就到此为止，记下数据不够。这几项能不能从现有资料里独立评出来，还没有查。
+
+这里看的是一个物种现在的样子，只看得出哪些条件一同出现，看不出专线当初由什么推动。图谱里的突触外连接由递质与受体的表达推定，不是直接看到的传递。它也分不清第四节的来历。来历要到信号还没有成形的地方去找，继续调现在这套模拟回答不了。
+
+<a id="receipts"></a>
+## 附：定理的边界与核验记录
+
+第一至五节用到的定理，边界已写在原处。下面几条容易读过头。
+
+| 定理 | 容易读成 | 实际 |
+|---|---|---|
+| [`broadcastReuseBreaksModularIsolation`](../../formal/Dao/Core/Communication/SignalDecoderDuality.lean#L1755) | 广播做不到让两个接收者各做各的 | 模型规定两个接收者照抄同一个符号，不可能性来自这条规定 |
+| [`balancedOnTimeOutlives`](../../formal/Dao/Core/Communication/SignalDecoderDuality.lean#L1993) | 进一层，可行的范围就扩大 | 同一处境里，收支平衡又赶得及的活着，另一个不然。原名带有「扩展前沿」，已改 |
+| [`parallelWiresBeatSerialDeadline`](../../formal/Dao/Core/Communication/SignalDecoderDuality.lean#L1682) | 并行总比串行好 | 只比较离散时段与硬时限下能分辨多少消息 |
+| [`netSplitCapUniqueOpt`](../../formal/Dao/Analysis/Decision/SignalStructureVariational.lean#L1720) | 频道有一个最佳条数 | 各频道带宽固定、共享总功率、各付维护费时成立。最优值是实数，可能小于 1。只是切分固定的总带宽，没有这个递减 |
+| [`independentDecoderBound`](../../formal/Dao/Analysis/Decision/SignalStructureVariational.lean#L1006) | 听者手里的东西与处境无关，就帮不上忙 | 只说这时损失仍不低于「本来的不确定 − 消息最多能装的」。那些东西仍可能是读懂消息所必需的，第一节的钥匙就是例子 |
+
+- **Lean**：[SignalDecoderDuality.lean](../../formal/Dao/Core/Communication/SignalDecoderDuality.lean)（Core 扩展，不用公理）与 [SignalStructureVariational.lean](../../formal/Dao/Analysis/Decision/SignalStructureVariational.lean)（Mathlib 标准三公理）。合入前改了说明文字，一条定理改名，删去三个没有用到的定义，两个模块都重新编译过。
+- **模拟**：[协议](../../empirical/synthetic/signal-channel-emergence-v1/PROTOCOL.md)、[原始结果](../../empirical/synthetic/signal-channel-emergence-v1/RESULTS.md)、[勘误](../../empirical/synthetic/signal-channel-emergence-v1/ERRATUM.md)。冻结提交 `7b2ea59e54`，运行一次。脚本判 12/13，败项 NC-H2。按协议原文也是 12/13，败项却是 SA-H4。两项都算败则为 11/13。引用时三个数要一起说。
+- **审阅**：起草阶段的外部审阅只在当时的会话里，仓库没有存底，无法复核。合入前另由九个只读代理从原问、定理、模拟和文献四面核对，本页按核对结果重写。旧稿见提交 `26e2b95169`。
