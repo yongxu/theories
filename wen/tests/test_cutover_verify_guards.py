@@ -818,6 +818,19 @@ class TestPushRangeAndFreezeGates(unittest.TestCase):
 
 
 
+class TestRootEntries(unittest.TestCase):
+    def test_license_is_optional_and_any_other_new_root_file_is_red(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for name in CV.REQUIRED_ROOT_ENTRIES:
+                (root / name).mkdir()
+            self.assertTrue(CV.check_root_entries(root)["ok"])
+            (root / "LICENSE").write_text("CC0\n", encoding="utf-8")
+            self.assertTrue(CV.check_root_entries(root)["ok"])
+            (root / "NOTES").write_text("x\n", encoding="utf-8")
+            self.assertEqual(CV.check_root_entries(root)["unexpected"], ["NOTES"])
+
+
 class TestReleaseRunnerSkips(unittest.TestCase):
     """run_wen4_all.mjs must not report a gate whose tests were skipped as passed."""
 

@@ -193,11 +193,7 @@ jobs:
         run: |
           lake build
           lake test
-      # Push compiles these modules: Dao.Core, Dao.Learning.Discrete, the Mathlib-free part of
-      # Dao.Alignment (quarantined modules included) and the three clients. It does not compile
-      # Dao.Analysis, Dao.Bridges, Dao.Alignment.Quantitative, the rest of Dao.Learning, the top
-      # barrels or Dao.Test.Axioms. Those need Mathlib and wait for full-release-verify, together
-      # with the pillar and refines checks. The audit prints the contracts it leaves out.
+      # The quick audit of the Mathlib-free modules. formal-axioms audits the whole tree.
       - name: Audit the axioms of these modules (the three clients excepted)
         run: |
           (cd formal/core-isolated && lake build DaoAudit)
@@ -205,6 +201,29 @@ jobs:
       - name: Check that the audits catch planted axioms
         if: ${{ !cancelled() }}
         run: python3 -B -O .github/ci/registry.py run --job formal-core-isolated
+
+  # The whole-tree sweep: compiles every module that Dao.Test.Axioms reaches, Mathlib-backed ones
+  # included, and fails on an axiom that a source or generated declaration should not have.
+  # It no longer runs on the shared Mac, so this job is where such a leak is caught before a release.
+  formal-axioms:
+    name: Whole-tree axiom, contract & pillar audit (Dao.Test.Axioms)
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      LEAN_NUM_THREADS: "2"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan (toolchain from formal/lean-toolchain)
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/v4.1.2/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch the compiled Mathlib (without it the job would build Mathlib and time out)
+        working-directory: formal
+        run: lake exe cache get
+      # Of formal/Dao, only Dao.Tools.PhiExport is left to full-release-verify.
+      - name: Build Dao.Test.Axioms and the spine sharpness tests
+        working-directory: formal
+        run: lake build Dao.Test.Axioms Dao.Test.SpineSharpness
 
   mirror-and-docs:
     name: Open Mirror (Stdlib + Legacy WASM Parity) & Docs Integrity

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Run the axiom audit of `Dao.Test.Axioms` on every module that needs no Mathlib.
 
-`formal/Dao/Test/Axioms.lean` imports the Mathlib-backed folders too, so it only runs with the
-full release build. This script covers the rest on every push: it lists the modules from
+`formal/Dao/Test/Axioms.lean` imports the Mathlib-backed folders too, so it needs the whole build
+(the formal-axioms job of ci.yml). This script gives the quicker answer for the rest: it lists the modules from
 `formal/layers.toml` and the files on disk, writes a small Lean driver that imports all of them,
 and calls the same sweep (`Dao.Test.Audit.audit`) with the same policy.
 
@@ -138,7 +138,7 @@ def main(argv: list[str] | None = None) -> int:
         return 1
     print(PASS_RE.search(output)[0])
     print(f"isolated-axiom-audit: PASS ({len(modules)} modules, {len(contracts)} contracts)")
-    print("Left to the release build: Mathlib-backed modules, pillar and refines checks, "
+    print("Left to Dao.Test.Axioms: Mathlib-backed modules, pillar and refines checks, "
           f"and {len(left_out)} contracts: {', '.join(left_out) or 'none'}")
     return 0
 

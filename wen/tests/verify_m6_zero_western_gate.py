@@ -69,6 +69,7 @@ ALLOWED_ROOT_ENTRIES = frozenset({
     ".github",
     ".gitignore",
     "AGENTS.md",
+    "LICENSE",
     "README.md",
     "THEWAY.md",
     "docs",

@@ -86,6 +86,7 @@ OPTIONAL_ROOT_ENTRIES: frozenset[str] = frozenset(
     {
         ".git",
         "AGENTS.md",
+        "LICENSE",
         "Makefile",
     }
 )
