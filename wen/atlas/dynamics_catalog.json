@@ -2826,7 +2826,7 @@
       "rank": "Alignment",
       "family": "04_boundary_gluing_feedback",
       "title": "生生骨架与截止履责",
-      "summary": "Boundary systems, observation channels, obligation specs, due-floor deadlines, and wait-restore invariance. A review must leave the ability to answer the next demand. With a finite cover of review states and decidable finite rounds, checking as many rounds as the cover length suffices. Without that cover, every fixed horizon can pass while indefinite revision fails. Separate guarantees for individual reviewers can also fail on replacement. Repeated inquiry requires a correct submission after finitely many probes in each round. Finite information states and decidable finite tests with enumerable outcomes yield exact failure levels.",
+      "summary": "Boundary systems, observation channels, obligation specs, due-floor deadlines, and wait-restore invariance. A review must leave the ability to answer the next demand. With a finite cover of review states, checking as many rounds as the cover length suffices. Without that cover, every fixed horizon can pass while indefinite revision fails. Separate guarantees for individual reviewers can also fail on replacement. Repeated inquiry requires a correct submission after finitely many probes in each round. Finite information states and decidable finite tests with enumerable outcomes yield exact failure levels.",
       "modules": [
         "Dao.Alignment.Theory.CompatCore",
         "Dao.Alignment.Theory.InquiryRenewal",

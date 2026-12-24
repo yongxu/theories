@@ -1,20 +1,30 @@
-import Dao.Core.Structure.OrderAndCycles
+import Dao.Core.Kernel.Fixpoint
 
 set_option genInjectivity false
 
 /-!
 # How many consecutive reviews suffice?
 
-Count surviving states, not successful trials. The list must cover every state
+Count possible states, not successful trials. The list must cover every state
 at the boundary between rounds, including any resources that change later
-options. Repeated entries are harmless. Decidability is local to the finite
-approximants; neither equality on states nor a decision for the limit is used.
+options. Repeated entries are harmless.
+
+**Main theorem.** `gfpIffRounds`: for a monotone review step and a list that covers every
+state, passing as many rounds as the list is long is the same as passing for ever.
+In other words, the iterate at the list's length is the greatest fixed point.
+
+Nothing has to be tested: neither equality of states, nor whether a state passes
+a given round. The proof takes the listed states out one at a time, and comes from
+`history/pieces/foundations-and-logic/lean/Becoming/Kernel/PredicateIteration.lean`.
+That file proves more: the rounds may start from any predicate that the step takes into
+itself, and the list need only cover the states that pass at the start. The result is then
+the largest class inside the start that the step preserves. Here every state passes at the
+start, so that class is the greatest fixed point.
 -/
 
 namespace Dao.Alignment.ReviewDepth
 
 open Dao.Core.Kernel.Fixpoint
-open Dao.Core.Structure.OrderAndCycles
 
 universe u
 variable {S : Type u} {F : (S → Prop) → S → Prop}
@@ -36,57 +46,37 @@ private theorem oneLess (mono : MonotoneOp F) (n : Nat) (s : S) :
   | zero => exact fun _ => True.intro
   | succ n ih => exact mono _ _ ih s
 
-private def count {P : S → Prop} (d : ∀ x, Decidable (P x)) : List S → Nat
-  | [] => 0
-  | x :: xs => @ite _ (P x) (d x) (count d xs + 1) (count d xs)
+/-- Take one listed state out: the rest is one shorter and still lists every other state.
+`removeOne` in `Dao.Core.Kernel.FiniteResponse` is the weaker form, for states known to differ. -/
+private theorem without : ∀ {xs : List S} {x : S}, x ∈ xs →
+    ∃ rest : List S, rest.length + 1 = xs.length ∧ ∀ y, y ∈ xs → y = x ∨ y ∈ rest
+  | _ :: xs, _, .head _ => ⟨xs, rfl, fun _ m => by
+      cases m with
+      | head => exact .inl rfl
+      | tail _ h => exact .inr h⟩
+  | a :: _, _, .tail _ m => match without m with
+    | ⟨rest, len, sub⟩ => ⟨a :: rest, congrArg (· + 1) len, fun y my => by
+        cases my with
+        | head => exact .inr (.head _)
+        | tail _ h => exact (sub y h).elim .inl (fun k => .inr (.tail _ k))⟩
 
-/-- Along a decreasing chain, equal counts force agreement on the list. -/
-private theorem compareCounts {P Q : S → Prop} (p : ∀ x, Decidable (P x))
-    (q : ∀ x, Decidable (Q x)) (sub : ∀ x, P x → Q x) (xs : List S) :
-    count p xs ≤ count q xs ∧ count q xs ≤ xs.length ∧
-    (count p xs = count q xs → ∀ x, x ∈ xs → Q x → P x) := by
-  induction xs with
-  | nil => exact ⟨Nat.le_refl 0, Nat.le_refl 0, fun _ _ m => nomatch m⟩
-  | cons x xs ih =>
-    obtain ⟨le, bound, eq⟩ := ih
-    rw [count, count]
-    cases p x with
-    | isTrue px =>
-      cases q x with
-      | isFalse h => exact (h (sub x px)).elim
-      | isTrue _ =>
-        refine ⟨Nat.succ_le_succ le, Nat.succ_le_succ bound, ?_⟩
-        intro e y mem hy
-        cases mem with
-        | head => exact px
-        | tail _ m => exact eq (Nat.succ.inj e) y m hy
-    | isFalse _ =>
-      cases q x with
-      | isTrue _ =>
-        exact ⟨Nat.le_succ_of_le le, Nat.succ_le_succ bound,
-          fun e => (Nat.ne_of_lt (Nat.lt_succ_of_le le) e).elim⟩
-      | isFalse h =>
-        refine ⟨le, Nat.le_succ_of_le bound, ?_⟩
-        intro e y mem hy
-        cases mem with
-        | head => exact (h hy).elim
-        | tail _ m => exact eq e y m hy
+/-- If every state outside a list of length `n` passes `n + 1` rounds, then passing `n` rounds is
+enough to pass one more. A state still on the list that passes `n` rounds may be taken off it. -/
+private theorem oneMore (mono : MonotoneOp F) : ∀ (n : Nat) (left : List S), left.length = n →
+    (∀ z, z ∈ left ∨ rounds F (n + 1) z) → ∀ y, rounds F n y → rounds F (n + 1) y
+  | 0, [], _, passed, y, _ => (passed y).elim (fun m => nomatch m) id
+  | n + 1, _, len, passed, y, kept => match passed y with
+    | .inr enough => enough
+    | .inl listed => match without listed with
+      | ⟨rest, short, sub⟩ =>
+        mono _ _ (oneMore mono n rest (Nat.succ.inj (short.trans len)) (fun z => (passed z).elim
+          (fun m => (sub z m).elim (fun e => .inr (e ▸ kept)) .inl)
+          (fun h => .inr (oneLess mono _ z h)))) y kept
 
-/-- A plateau occurs by the size of the cover. It already supports a
-coinductive invariant, so no deeper test can remove another state. -/
-theorem gfpIffRounds (mono : MonotoneOp F) (states : List S) (cover : ∀ s, s ∈ states)
-    (test : ∀ n s, Decidable (rounds F n s)) (s : S) :
-    Gfp F s ↔ rounds F states.length s := by
-  refine ⟨gfpRounds mono _ s, ?_⟩
-  have cmp := fun n => compareCounts (test (n + 1)) (test n) (oneLess mono n) states
-  obtain ⟨k, hk, eq⟩ := antitoneChainStabilizes (fun n => count (test n) states)
-    (fun n => (cmp n).1)
-  have post : PostFixed F (rounds F k) := fun x => (cmp k).2.2 eq x (cover x)
-  have earlier : ∀ n, k ≤ n → rounds F n s → rounds F k s := by
-    intro n h
-    induction h with
-    | refl => exact fun hs => hs
-    | step h ih => exact fun hs => ih (oneLess mono _ s hs)
-  exact fun hs => gfpGreatest post s (earlier _ (Nat.le_trans hk (cmp 0).2.1) hs)
+/-- As many rounds as listed states are enough. After that the states that remain keep themselves,
+so no deeper round can remove another. -/
+theorem gfpIffRounds (mono : MonotoneOp F) (states : List S) (cover : ∀ s, s ∈ states) (s : S) :
+    Gfp F s ↔ rounds F states.length s :=
+  ⟨gfpRounds mono _ s, gfpGreatest (oneMore mono _ states rfl fun z => .inl (cover z)) s⟩
 
 end Dao.Alignment.ReviewDepth

@@ -116,7 +116,7 @@ node --no-maglev --test wen/tests/test_revision_replacement.mjs empirical/agents
 | 迟早会固定在某一位，何时固定、固定在哪一位都未知 | 两种答案都可能 | 有。刚才静就猜会，刚才响就猜不会 |
 | 任意二值流 | 两种答案都可能 | 没有。上一节的构造对任一规则给出败例 |
 
-第一类里，每段有限记录后面可以接永远安静，也可以接永远响。于是两类设备连「有限记录配上最终真值」的可行组合都完全相同。第一类仍能学，因为最后一次变化过后，最近那一位就一直是最终那一位。[两种接法和判法](../../formal/Dao/Alignment/Theory/InquiryBoundary.lean#L214)见 `bothTails` 与 `settlesSuffices`，[放开全部经历的反例](../../formal/Dao/Core/Kernel/FiniteLog.lean#L431)见 `eventuallyQuietDefeatsGuess`。
+第一类里，每段有限记录后面可以接永远安静，也可以接永远响。于是两类设备连「有限记录配上最终真值」的可行组合都完全相同。第一类仍能学，因为最后一次变化过后，最近那一位就一直是最终那一位。[两种接法和判法](../../formal/Dao/Alignment/Theory/InquiryBoundary.lean#L242)见 `bothTails` 与 `settlesSuffices`，[放开全部经历的反例](../../formal/Dao/Core/Kernel/FiniteLog.lean#L431)见 `eventuallyQuietDefeatsGuess`。
 
 这件事最容易在应用中被我们自己抹掉。若只画出「到这里，下一步还可能怎样」的树，两类设备会画出同一棵树。把每一步都许可的变化任意接到无限远，就把第一类悄悄扩大成了第二类。**穷尽了每一步的可能，仍可能没说清哪一生是可能的。** 同样，见到很长一段安静也没有给出设备终会稳定的保证。
 

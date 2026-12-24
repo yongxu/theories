@@ -53,10 +53,9 @@ theorem revisableIff (s : S) :
     revisable R s ↔ review R (revisable R) s :=
   gfpFixed (reviewMono R) s
 
-theorem finiteIff (states : List S) (cover : ∀ s, s ∈ states)
-    (test : ∀ n s, Decidable (rounds (review R) n s)) (s : S) :
+theorem finiteIff (states : List S) (cover : ∀ s, s ∈ states) (s : S) :
     revisable R s ↔ rounds (review R) states.length s :=
-  gfpIffRounds (reviewMono R) states cover test s
+  gfpIffRounds (reviewMono R) states cover s
 
 /-! ## Two public hypotheses and one actual case
 

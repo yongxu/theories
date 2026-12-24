@@ -291,7 +291,7 @@ Lean 已证优先权条件    /    费用由旧合成题重读    /    观察成
 
 > 我建议把对齐当作首个严苛用途。保留承受者的申辩、拒绝和另起一事的余地，是我们愿意承担的取向。数学能揭示代价与冲突，不能替承受者作出这个决定。
 
-**原件**　[后续同答](../../formal/Dao/Core/Kernel/Continuation.lean) · [同一准备路线](../../formal/Dao/Alignment/Theory/Revision.lean#L139) · [默契及反例](../../empirical/agents/concern-contrast/CONVENTION.zh.md) · [关切的五问](../../docs/design/CONCERN-AND-REVISION.zh.md) · [尺度](../../docs/design/SHARED-HORIZONS.zh.md#scale) · [律与义](../../formal/Dao/Core/Kernel/Boundaries.lean)
+**原件**　[后续同答](../../formal/Dao/Core/Kernel/Continuation.lean) · [同一准备路线](../../formal/Dao/Alignment/Theory/Revision.lean#L138) · [默契及反例](../../empirical/agents/concern-contrast/CONVENTION.zh.md) · [关切的五问](../../docs/design/CONCERN-AND-REVISION.zh.md) · [尺度](../../docs/design/SHARED-HORIZONS.zh.md#scale) · [律与义](../../formal/Dao/Core/Kernel/Boundaries.lean)
 
 ## 12　先让接手人有机会推翻我们
 

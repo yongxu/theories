@@ -54,7 +54,7 @@ private theorem foreverOfDelay (x : X) (h : rounds (Diamond R) xs.length x) :
   have next : ∀ s, rounds (Diamond R) xs.length s →
       ∃ t, R s t ∧ rounds (Diamond R) xs.length t := by
     intro s hs
-    have fixed := gfpIffRounds (mono R) xs cover d
+    have fixed := gfpIffRounds (mono R) xs cover
     obtain ⟨t, st, ht⟩ := gfpPostfixed (mono R) s ((fixed s).mpr hs)
     exact ⟨t, st, (fixed t).mp ht⟩
   let P := fun s t => R s t ∧ rounds (Diamond R) xs.length t

@@ -176,15 +176,7 @@ tests the initial reading, so N − 1 actions suffice. -/
 theorem finiteBoundary (finite : FiniteOutcomes P) (states : List S) (cover : ∀ x, x ∈ states)
     (test : ∀ n t, Decidable (within P G n t)) (s : S) :
     Trapped P G s ↔ ¬ within P G (states.length - 1) s := by
-  have check : ∀ n t, Decidable (rounds (resist P G) n t) := by
-    intro n t
-    cases n with
-    | zero => exact .isTrue True.intro
-    | succ n =>
-      cases test n t with
-      | isTrue ok => exact .isFalse fun h => (roundsIff finite test n t).mp h ok
-      | isFalse no => exact .isTrue ((roundsIff finite test n t).mpr no)
-  refine (gfpIffRounds resistMono states cover check s).trans ?_
+  refine (gfpIffRounds resistMono states cover s).trans ?_
   cases states with
   | nil => exact nomatch cover s
   | cons _ xs => exact roundsIff finite test xs.length s

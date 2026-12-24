@@ -157,11 +157,12 @@ private def testRounds : ∀ n x, Decidable (rounds (vary R) n x)
 
 include cover
 
-/-- Decide membership in the generative region from finitely many generations
+omit [DecidableEq V] [∀ x y, Decidable (R x y)] in
+/-- Membership in the generative region, from finitely many generations
 of parent-to-different-child edges. No enumeration of populations. -/
 theorem generativeIff (x : V) :
     generative R x ↔ rounds (vary R) vs.length x :=
-  gfpIffRounds (mono R) vs cover (testRounds R vs cover) x
+  gfpIffRounds (mono R) vs cover x
 
 omit [DecidableEq V] [∀ x y, Decidable (R x y)] in
 private theorem short (hs : List V) (noRepeats : Distinct hs) :

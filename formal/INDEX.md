@@ -477,7 +477,7 @@ that the header does not name one yet.
 | [`Dao.Alignment.Theory.RecoveryTime`](Dao/Alignment/Theory/RecoveryTime.lean) | Before the first shock, and between two shocks | — | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.RelativeAlignmentArchitecture`](Dao/Alignment/Theory/RelativeAlignmentArchitecture.lean) | Relative offsets, a loop audit and a first-speaker tie-break: separate results | — | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.Retry`](Dao/Alignment/Theory/Retry.lean) | How many chances before a request can be served without knowing the code? | `deadlineIff` | 0-ax strict `#[]` | — | extension | — |
-| [`Dao.Alignment.Theory.ReviewDepth`](Dao/Alignment/Theory/ReviewDepth.lean) | How many consecutive reviews suffice? | — | 0-ax strict `#[]` | — | extension | — |
+| [`Dao.Alignment.Theory.ReviewDepth`](Dao/Alignment/Theory/ReviewDepth.lean) | How many consecutive reviews suffice? | `gfpIffRounds` | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.Revision`](Dao/Alignment/Theory/Revision.lean) | A correction that can itself be corrected | — | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.ScopeOfService`](Dao/Alignment/Theory/ScopeOfService.lean) | What changed when a later arrival began to count? | — | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.SelfRevision`](Dao/Alignment/Theory/SelfRevision.lean) | Which changes of a binary response rule are compelled by the trials? | — | 0-ax strict `#[]` | — | extension | — |

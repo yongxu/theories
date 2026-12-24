@@ -101,7 +101,6 @@
     "Dao.Alignment.Theory.RaceExitComparison": ["axioms", "main"],
     "Dao.Alignment.Theory.RecoveryTime": ["main", "namespace"],
     "Dao.Alignment.Theory.RelativeAlignmentArchitecture": ["axioms", "main", "ticket"],
-    "Dao.Alignment.Theory.ReviewDepth": ["main"],
     "Dao.Alignment.Theory.Revision": ["main"],
     "Dao.Alignment.Theory.ScopeOfService": ["main"],
     "Dao.Alignment.Theory.SelfRevision": ["main"],

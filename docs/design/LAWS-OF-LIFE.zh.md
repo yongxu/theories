@@ -189,7 +189,7 @@
 | 二、圈内的回路 | 归档 `loop_in_time_within_capacity`，在 `WhatLasts.lean` | 每个成员每步都从自己所需的那一处取一点，那一处收支相符，存量不超过上限。它从「转了那么久」推出「有回路」，没有反过来说有回路就能一直转 |
 | 三、理与界 | 现役 [`Response.conflict`](../../formal/Dao/Core/Kernel/Observation.lean#L821)、[`sharedIffCommon`](../../formal/Dao/Core/Kernel/Observation.lean#L814)；来路的作用见 [`historyDropBreaksSafetyWitness`](../../formal/Dao/Core/Kernel/BeliefFilter.lean#L533) | 规矩是由所见定做法。两两都有共同做法，不保证全体有 |
 | 三、推到将来 | 现役 [`splitPassesBad`](../../formal/Dao/Core/Kernel/FiniteLog.lean#L99)、[`exactRange`](../../formal/Dao/Core/Kernel/FiniteLog.lean#L146) | 分岔是前提，不是推论。只说到那一刻为止没响，以后再响来不来得及，是另一问。充要的那一半，要求「安全」对双重否定稳定 |
-| 三、靠多样延续 | 现役 [`Lineage.lean`](../../formal/Dao/Alignment/Theory/Lineage.lean#L281) 的 `SingleHit.finiteIff`，导读见[《雷落下以前》](UNFORESEEN.zh.md) | 每拍只打掉一种。起初至少有两种，各自都能一直生出别的种类。类型表有限且给定，后代不争资源 |
+| 三、靠多样延续 | 现役 [`Lineage.lean`](../../formal/Dao/Alignment/Theory/Lineage.lean#L282) 的 `SingleHit.finiteIff`，导读见[《雷落下以前》](UNFORESEEN.zh.md) | 每拍只打掉一种。起初至少有两种，各自都能一直生出别的种类。类型表有限且给定，后代不争资源 |
 | 三条相遇 | 现役 [`causalVoluntaryReleaseIff`](../../formal/Dao/Alignment/Theory/VoluntaryRelease.lean#L528) | 只有变与未变两种情形，变化从开头就在，松手不可撤回，转身是一次付清的代价。过早松手的耗损是设定的，该文件自己写明，这不是独立推出的发现 |
 | 必有一处净取 | 直接算得：处处给的都不少于取的，加起来就不会少，见现役 [`totalLe`](../../formal/Dao/Core/Kernel/Arithmetic.lean#L1018)。地方有限，逐处查就找得到那一处。它取的多于给的，所以取的不会是零 | 有往来的地方有限，而且全都记上，身体在内。「总的给少于取」是前提。对能用的能量，它来自物理，不是这里证的 |
 | 一个圈子 | 直接算得：把各成员的账加成一本，再用上一条 | 没有谁总的给多于取，至少有一个给少于取。各成员的身体也列在地方里 |

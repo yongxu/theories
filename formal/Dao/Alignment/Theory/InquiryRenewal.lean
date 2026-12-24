@@ -168,7 +168,7 @@ theorem finiteIff (s : S) :
   refine ⟨fun h => (roundsIffBounded questions answers states cover test _ s).mp
     (gfpRounds (onceMono ask submit) _ s h), ?_⟩
   intro ok
-  have keep := (gfpIffRounds (timelyMono ask submit _) states cover (testRound states test) s).mpr ok
+  have keep := (gfpIffRounds (timelyMono ask submit _) states cover s).mpr ok
   exact gfpMono (F := bounded) (G := once ask submit) (fun _ _ => reachesOfWithin) s keep
 
 theorem notRenewableIff (s : S) :
