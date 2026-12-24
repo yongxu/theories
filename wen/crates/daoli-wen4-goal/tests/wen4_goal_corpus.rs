@@ -494,6 +494,39 @@ fn a_template_serves_only_the_sentence_it_states() {
     assert_eq!(goal(&src), goal(&renamed));
 }
 
+/// A type the sentence does not cite changes nothing: not whether it gets a goal, nor which one.
+#[test]
+fn an_unrelated_type_leaves_the_goal_alone() {
+    let other = "立型曰三态：或曰启；或曰中；或曰终。\n";
+    let goals = |s: &str| {
+        let rep = decode_wen4_module(s).unwrap_or_else(|e| panic!("{} ({}): {s}", e.code, e.detail));
+        rep.all_goal_frames.iter().map(|(_, f)| f.expected_ty.clone()).collect::<Vec<_>>()
+    };
+    for file in [
+        "01_vessel_retentive_safe.wen4",
+        "02_vessel_unfed_exhausts.wen4",
+        "03_first_iso_gui_qi_shu.wen4",
+        "04_coproduct_branch_hezheng.wen4",
+        "12_chronicle_three_sources_holonomy.wen4",
+        "16_diff_ring_leibniz_dual.wen4",
+    ] {
+        let src = read_corpus(file);
+        // Placed after everything the first theorem cites, so the cited items keep their ids.
+        let more = src.replacen("立律曰", &format!("{other}立律曰"), 1);
+        assert_ne!(src, more, "{file}");
+        assert_eq!(goals(&src), goals(&more), "{file}");
+    }
+}
+
+/// A piece of a definition that was not read is refused on every route, not only the templates.
+#[test]
+fn an_unread_piece_of_a_definition_is_refused() {
+    let theorem = "立律曰某律：凡甲属自然数，增一于甲同甲益一。\n证：得之。毕。";
+    let plain = format!("立定曰增一，入甲属自然数，谓甲益一。\n{theorem}");
+    decode_wen4_module(&plain).unwrap_or_else(|e| panic!("{} ({})", e.code, e.detail));
+    assert_unread(&plain.replacen("，谓", "，唯甲逾三，谓", 1));
+}
+
 #[test]
 fn an_unread_sentence_gets_no_goal() {
     let vessel = "立定域曰器，具储、耗、补皆属自然数。\n";
