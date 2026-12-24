@@ -167,6 +167,26 @@ class RegistryTest(unittest.TestCase):
                 self.assertIn(expected, self.run_job())
         self.assertIn("no group", self.run_job("unknown"))
 
+    def test_a_discovered_folder_covers_only_what_discover_loads(self) -> None:
+        self.edit(".github/ci/tests.toml", 'files = ["wen/test_quick.py"]', 'folder = "wen"')
+        self.edit(".github/ci/tests.toml", 'kind = "unittest"', 'kind = "discover"')
+        self.assertEqual(self.errors(), "")
+        for name in ("wen/verify_new.py", "wen/new_test.py", "wen/test_page.mjs"):
+            self.write(name, "")
+        said = self.errors()
+        for name in ("wen/verify_new.py", "wen/new_test.py", "wen/test_page.mjs"):
+            self.assertIn(f"unregistered test file: {name}", said)
+        self.edit(".github/ci/tests.toml", 'files = ["study/verify_once.py"]',
+                  'folder = "study"\nfiles = ["wen/verify_new.py", "wen/new_test.py", "wen/test_page.mjs"]')
+        self.assertEqual(self.errors(), "")
+
+    def test_fewer_skips_than_allowed_is_green(self) -> None:
+        self.edit(".github/ci/tests.toml", 'kind = "unittest"', 'kind = "unittest"\nallowed_skips = 1')
+        self.assertEqual(self.run_job(), "")
+        skip = "    @unittest.skip('no tool')\n    def"
+        self.write("wen/test_quick.py", PASSING.replace("    def", skip) + "    @unittest.skip('x')\n    def test_y(self): pass\n")
+        self.assertIn("2 skipped, tests.toml allows 1", self.run_job())
+
     def test_counts_are_read_from_each_tool(self) -> None:
         self.assertEqual(registry.tally("node-test", "# tests 9\n# skipped 2\n# todo 0\n"), (9, 2))
         self.assertEqual(registry.tally("node-test", "ℹ tests 9\nℹ skipped 2\nℹ todo 1\n"), (9, 3))
