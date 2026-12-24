@@ -29,6 +29,7 @@ kind = "unittest"
 allowed_skips = 2
 files = [
   "formal/scripts/test_check_anchor_registry.py",
+  "formal/scripts/test_in_slot.py",
   "formal/scripts/test_seed_lean_packages.py",
 ]
 
@@ -159,6 +160,7 @@ files = [
   "wen/tests/test_order_bridge.py",
   "wen/tests/test_reading_bridge.py",
   "wen/tests/test_recheck_citations.py",
+  "wen/tests/test_render_evidence.py",
   "wen/tests/test_renew_brake.py",
   "wen/tests/test_response_bridge.py",
   "wen/tests/test_retirement_inventory.py",
@@ -320,6 +322,7 @@ lane = "push"
 job = "mirror-and-docs"
 kind = "node-test"
 files = [
+  "wen/tests/test_honest_web_verdicts.mjs",
   "wen/tests/test_split_witness_workbench.mjs",
 ]
 
@@ -530,12 +533,6 @@ crates = [
 reason = "Imports the `daoli` package, which left the tree at the v1.0 cutover, so it cannot start. Retire it or port it."
 files = [
   "wen/runtime/test_wasm_client.py",
-]
-
-[[unrun]]
-reason = "Red today, so not on push yet: docs/LOOP.md row L8 no longer contains the token 'both models `INCONCLUSIVE`' that wen/scripts/render_evidence.py expects. Move it to wen-records once the two agree."
-files = [
-  "wen/tests/test_render_evidence.py",
 ]
 
 [[unrun]]

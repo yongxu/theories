@@ -22,7 +22,7 @@
 
 我们自己写的部分，使用、修改和分享都不必征得谁的同意（[CC0 1.0](../LICENSE)，缘由见[共有](COMMONS.md)）。[别人的材料](THIRD-PARTY.md)仍按各自的条款。*No permission is needed to use, change or share what we wrote ([CC0 1.0](../LICENSE); [why](COMMONS.md)). [What others made](THIRD-PARTY.md) keeps its own terms.*
 
-**已经在这里工作的人**，动手前先看[对齐账本](LOOP.md)（哪些论断有根据，哪些还欠着）和[不再重提的说法](../history/archaeology/ledgers/dead-ends-and-retractions.zh.md)，查旧事用 `python3 -B -O history/query.py <关键词>`（[怎样查](../history/README.md)）。偏离原问的旧例，见[原问回看](ORIGINAL-QUESTIONS-AUDIT.zh.md)。
+**已经在这里工作的人**，立题、建模型、写新证明或做试验前，先看[对齐账本](LOOP.md)（哪些论断有根据，哪些还欠着）和[不再重提的说法](../history/archaeology/ledgers/dead-ends-and-retractions.zh.md)，查旧事用 `python3 -B -O history/query.py <关键词>`（[怎样查](../history/README.md)）。偏离原问的旧例，见[原问回看](ORIGINAL-QUESTIONS-AUDIT.zh.md)。
 
 <a id="panorama"></a>
 ## 八个问题 · Eight questions
