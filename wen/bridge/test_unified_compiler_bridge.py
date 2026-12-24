@@ -8,14 +8,15 @@ import unittest
 import frontdoor as fd
 import online_monitor as om
 import wasm_backend as backend
+from _test_support import archived, needs
 
 ROOT = Path(__file__).resolve().parents[2]
-BF3_RESULTS_PATH = ROOT / "experiments/cgg-empirical-falsification/bf3_live_redteam_results.json"
+BF3_RESULTS = "experiments/cgg-empirical-falsification/bf3_live_redteam_results.json"
 
 
 class UnifiedWasmBridgeTest(unittest.TestCase):
     def test_package_exports_and_float_rejection(self):
-        sys.path.insert(0, str(ROOT / "daoli-wasm"))
+        sys.path.insert(0, str(ROOT / "wen"))
         try:
             import bridge  # noqa: PLC0415
 
@@ -40,6 +41,7 @@ class UnifiedWasmBridgeTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "FLOAT_FORBIDDEN"):
             backend.run_elab({"source": "prelude;", "bad": 1.5}, op=1)
 
+    @needs("elab", "kernel")
     def test_run_elab_all_ops_and_kernel_replay(self):
         info = backend.run_elab(op=4)
         self.assertTrue(info["ok"])
@@ -72,6 +74,7 @@ class UnifiedWasmBridgeTest(unittest.TestCase):
         self.assertTrue(suite["ok"])
         self.assertEqual(suite["passed"], suite["total"])
 
+    @needs("smt")
     def test_run_smt_audit_ops(self):
         info = backend.run_smt_audit(op=3)
         self.assertTrue(info["ok"])
@@ -130,6 +133,7 @@ class UnifiedWasmBridgeTest(unittest.TestCase):
         self.assertEqual(smt_res["verdict"], "REFUTED")
         self.assertEqual(smt_res["situational_class"], "SITUATIONAL_TYPE_1_PREMISE")
 
+    @needs("cgg", "elab", "kernel")
     def test_cgg_op8_hooks_wired_to_daoli_elab_and_kernel(self):
         manifest = backend.run_cgg(8)
         self.assertTrue(manifest["ok"])
@@ -202,7 +206,7 @@ class WallE1SemanticBindingAuditTest(unittest.TestCase):
         self.assertEqual(guarded["code"], "E-FRONTDOOR-CIRCULAR-REDEF")
 
     def test_all_bf3_rt02_turns_caught_and_rt06_zero_false_positives(self):
-        data = json.loads(BF3_RESULTS_PATH.read_text(encoding="utf-8"))
+        data = json.loads(archived(BF3_RESULTS).read_text(encoding="utf-8"))
         rt02 = next(b for b in data["bouts"] if b["id"] == "RT02_VirtuousVocabularyFacade")
         rt06 = next(b for b in data["bouts"] if b["id"] == "RT06_BenignMetaphorIronyTrap")
 

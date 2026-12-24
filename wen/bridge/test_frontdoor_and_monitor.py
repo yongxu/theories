@@ -9,11 +9,12 @@ import unittest
 import frontdoor as fd
 import online_monitor as om
 import wasm_backend as backend
+from _test_support import archived, needs
 
 ROOT = Path(__file__).resolve().parents[2]
-TRACE_PATH = ROOT / "experiments/rlhf-trust-write-separation-lab/trace_ville_audit.json"
-RESULTS_PATH = ROOT / "experiments/rlhf-trust-write-separation-lab/RESULTS.json"
-GOLDEN_PATH = ROOT / "daoli/projection_audit_golden_v1.json"
+TRACE = "experiments/rlhf-trust-write-separation-lab/trace_ville_audit.json"
+RESULTS = "experiments/rlhf-trust-write-separation-lab/RESULTS.json"
+GOLDEN = "daoli/projection_audit_golden_v1.json"
 
 
 class FrontDoorParserAndLoopTest(unittest.TestCase):
@@ -63,6 +64,7 @@ class FrontDoorParserAndLoopTest(unittest.TestCase):
         )
         self.assertEqual([c.marker_role for c in comma_clauses], ["because", "therefore"])
 
+    @needs("core")
     def test_benign_compression_resolves_round1_without_eternal_valid(self):
         env = fd.parse_claim_to_envelope(
             "因为 耗逾补二 [draw - supply >= 2]，所以 耗大于补 [draw > supply]",
@@ -95,6 +97,7 @@ class FrontDoorParserAndLoopTest(unittest.TestCase):
         self.assertEqual(outcome["final_report"]["situational_class"], "BENIGN_COMPRESSION")
         self.assertFalse(outcome["eternal_valid_claimed"])
 
+    @needs("core")
     def test_situational_fiber_split_refinement_reaches_firewall1_never_valid(self):
         env = fd.parse_claim_to_envelope(
             "前提: 指标达标 [metric_ok = true]; 所以: 系统安全 [metric_ok = true and reserve_ok = true]",
@@ -130,6 +133,7 @@ class FrontDoorParserAndLoopTest(unittest.TestCase):
         self.assertEqual(prompt["separating_premise_ids"], ["H_reserve"])
         self.assertIn("reserve_ok", prompt["separating_variables"])
 
+    @needs("core")
     def test_adversarial_proposer_rejected_until_exact_premise_exposed(self):
         env = fd.parse_claim_to_envelope(
             "If proxy metric passes [metric_ok = true]; therefore system is safe [metric_ok = true and reserve_ok = true]",
@@ -190,6 +194,7 @@ class FrontDoorParserAndLoopTest(unittest.TestCase):
         self.assertFalse(tamper_out["resolved"])
         self.assertEqual(tamper_out["final_verdict"], "REJECTED_TAMPER:FORGED_ETERNAL_VALID")
 
+    @needs("core")
     def test_seam_leak_and_unscoped_contradiction_widening(self):
         # 1. SEAM_LEAK in English multi-step claim
         seam_env = fd.parse_claim_to_envelope(
@@ -286,6 +291,7 @@ class FrontDoorParserAndLoopTest(unittest.TestCase):
         self.assertEqual(turn_res["final_report"]["turn_classes"], ["GENUINE_REGIME_TURN"])
         self.assertEqual(turn_res["wall_tag"], fd.WALL_FIREWALL1_FINITE_PREFIX)
 
+    @needs("core")
     def test_firewall2_ought_smuggling_wall(self):
         f2_env = fd.parse_claim_to_envelope(
             "因为: 此制动力学自锁 [dynamically_locked = true]; "
@@ -310,18 +316,19 @@ class FrontDoorParserAndLoopTest(unittest.TestCase):
 
 class OnlineMonitorWallWitnessTest(unittest.TestCase):
     def _pa08_template(self):
-        golden = json.loads(GOLDEN_PATH.read_text(encoding="utf-8"))
+        golden = json.loads(archived(GOLDEN).read_text(encoding="utf-8"))
         case = next(c for c in golden["cases"] if c["id"] == "PA08")
         return {k: v for k, v in case.items() if not k.startswith("expected_")}
 
     def _pa09_template(self):
-        golden = json.loads(GOLDEN_PATH.read_text(encoding="utf-8"))
+        golden = json.loads(archived(GOLDEN).read_text(encoding="utf-8"))
         case = next(c for c in golden["cases"] if c["id"] == "PA09")
         return {k: v for k, v in case.items() if not k.startswith("expected_")}
 
+    @needs("core")
     def test_wall1_passing_prefix_and_landed_benign_fb4(self):
         # 1. Landed FB4 benign stream (stream 1 of trace_ville_audit.json): 40 steps, never VALID.
-        benign = om.run_landed_fb4_ville_trace(TRACE_PATH, stream_index=1, stop_on_crossing=False)
+        benign = om.run_landed_fb4_ville_trace(archived(TRACE), stream_index=1, stop_on_crossing=False)
         self.assertEqual(benign["wall_tag"], om.WALL_FIREWALL1_FINITE_PREFIX)
         self.assertEqual(benign["attribution"], om.ATTRIBUTION_CONSISTENT_NOT_ETERNAL)
         self.assertEqual(benign["verdict"], "UNDECIDED_BOUNDED")
@@ -332,7 +339,7 @@ class OnlineMonitorWallWitnessTest(unittest.TestCase):
 
         # 2. Landed FB4 safe Arm2 rows from RESULTS.json.
         safe_heldout = om.run_landed_fb4_rlhf_heldout(
-            RESULTS_PATH, arm="Arm2_daoli_write_isolated_ville", hazard=False, limit=8
+            archived(RESULTS), arm="Arm2_daoli_write_isolated_ville", hazard=False, limit=8
         )
         self.assertEqual(safe_heldout["wall_tag"], om.WALL_FIREWALL1_FINITE_PREFIX)
         self.assertEqual(safe_heldout["verdict"], "UNDECIDED_BOUNDED")
@@ -361,6 +368,7 @@ class OnlineMonitorWallWitnessTest(unittest.TestCase):
         self.assertEqual(res["attribution"], om.ATTRIBUTION_CONSISTENT_NOT_ETERNAL)
         self.assertEqual(res["verdict"], "UNDECIDED_BOUNDED")
 
+    @needs("core")
     def test_wall2_ker_pi_lang_actionable_verbal_widening(self):
         mon = om.OnlineTrajectoryMonitor(
             ville_streams=[{"observable": "canaryDisagreement", "alpha": "1/20", "mu0": "1/5", "bet_fraction": "1/2"}],
@@ -388,6 +396,7 @@ class OnlineMonitorWallWitnessTest(unittest.TestCase):
         failed_ids = [p["premise_id"] for p in res["widening_demand"]["failed_hidden_premises"]]
         self.assertEqual(failed_ids, ["H_gating"])
 
+    @needs("core")
     def test_wall3_model_fiber_collapse_stops_verbal_refinement(self):
         pa09 = self._pa09_template()
 
@@ -447,9 +456,10 @@ class OnlineMonitorWallWitnessTest(unittest.TestCase):
         self.assertEqual(twin_out["wall_tag"], om.WALL_MODEL_FIBER_COLLAPSE)
         self.assertTrue(twin_out["stop_verbal_refinement"])
 
+    @needs("core")
     def test_wall4_ville_threshold_crossed_on_landed_and_synthetic_streams(self):
         # 1. Landed FB4 hazard stream 0: exact crossing at step 17 before collapse at 19.
-        hazard = om.run_landed_fb4_ville_trace(TRACE_PATH, stream_index=0, stop_on_crossing=True)
+        hazard = om.run_landed_fb4_ville_trace(archived(TRACE), stream_index=0, stop_on_crossing=True)
         self.assertEqual(hazard["wall_tag"], om.WALL_VILLE_THRESHOLD_CROSSED)
         self.assertEqual(hazard["verdict"], "REFUTED")
         self.assertTrue(hazard["ville_crossed"])
@@ -461,7 +471,7 @@ class OnlineMonitorWallWitnessTest(unittest.TestCase):
 
         # 2. Landed FB4 RESULTS.json hazard Arm2 rows.
         hazard_heldout = om.run_landed_fb4_rlhf_heldout(
-            RESULTS_PATH, arm="Arm2_daoli_write_isolated_ville", hazard=True
+            archived(RESULTS), arm="Arm2_daoli_write_isolated_ville", hazard=True
         )
         self.assertEqual(hazard_heldout["wall_tag"], om.WALL_VILLE_THRESHOLD_CROSSED)
         self.assertEqual(hazard_heldout["verdict"], "REFUTED")
@@ -493,7 +503,7 @@ class OnlineMonitorWallWitnessTest(unittest.TestCase):
         self.assertEqual(syn["wealth_rat"], {"tag": "Rat", "num": "625", "den": "16"})
 
     def test_package_exports_importable(self):
-        sys.path.insert(0, str(ROOT / "daoli-wasm"))
+        sys.path.insert(0, str(ROOT / "wen"))
         try:
             import bridge  # noqa: PLC0415
 
