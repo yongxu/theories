@@ -1,0 +1,180 @@
+#!/usr/bin/env python3
+"""Planted faults for registry.py. Run as a script: `python3 -B -O .github/ci/test_registry.py`."""
+from __future__ import annotations
+
+import contextlib
+import io
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import registry  # noqa: E402
+
+CI = """\
+name: x
+on:
+  push:
+jobs:
+  pages:
+    name: Pages
+    steps:
+      - run: python3 -B -O .github/ci/registry.py run --job pages
+      # old_test: wen/test_gone.py
+      - run: |
+          cargo test \\
+            -p alpha
+          cargo build -p gamma
+  release:
+    if: github.event_name == 'workflow_dispatch'
+    steps:
+      - run: node wen/all.mjs
+"""
+RUNNER = """\
+const steps = ["wen/test_slow.py"];
+// const old = ["wen/test_gone.py"];
+"""
+TESTS = """\
+[[group]]
+id = "quick"
+lane = "push"
+job = "pages"
+kind = "unittest"
+files = ["wen/test_quick.py"]
+
+[[group]]
+id = "slow"
+lane = "release"
+by = "wen/all.mjs"
+reason = "long"
+files = ["wen/test_slow.py"]
+
+[[group]]
+id = "rust"
+lane = "push"
+by = ".github/workflows/ci.yml"
+in_job = "pages"
+crates = ["alpha"]
+
+[[unrun]]
+reason = "finished study"
+files = ["study/verify_once.py"]
+"""
+PASSING = "import unittest\nclass T(unittest.TestCase):\n    def test_x(self): self.assertTrue(True)\n"
+
+
+class RegistryTest(unittest.TestCase):
+    def setUp(self) -> None:
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name).resolve()
+        for rel, text in {
+            ".github/workflows/ci.yml": CI, ".github/ci/tests.toml": TESTS, "wen/all.mjs": RUNNER,
+            "wen/test_quick.py": PASSING, "wen/test_slow.py": PASSING, "study/verify_once.py": "",
+            "history/old/test_archived.py": "", "wen/alpha/Cargo.toml": '[package]\nname = "alpha"\n',
+            "wen/alpha/tests/a.rs": "#[test]\nfn a() {}\n",
+        }.items():
+            self.write(rel, text)
+        subprocess.run(["git", "init", "-q"], cwd=self.root, check=True)
+
+    def write(self, rel: str, text: str) -> None:
+        path = self.root / rel
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text, encoding="utf-8")
+
+    def edit(self, rel: str, old: str, new: str) -> None:
+        text = (self.root / rel).read_text(encoding="utf-8")
+        self.assertIn(old, text)
+        self.write(rel, text.replace(old, new))
+
+    def errors(self) -> str:
+        subprocess.run(["git", "add", "-A"], cwd=self.root, check=True)
+        return "\n".join(registry.check(self.root))
+
+    def run_job(self, job: str = "pages") -> str:
+        with contextlib.redirect_stdout(io.StringIO()):
+            return "\n".join(registry.run(self.root, job))
+
+    def test_clean_registry_passes(self) -> None:
+        self.assertEqual(self.errors(), "")
+        self.assertEqual(self.run_job(), "")
+
+    def test_new_test_file_or_crate_must_be_registered(self) -> None:
+        for name in ("wen/test_new.py", "study/verify_new.mjs", "wen/page.test.mjs"):
+            self.write(name, "")
+        self.write("wen/beta/Cargo.toml", '[package]\nname = "beta"\n')
+        self.write("wen/beta/src/lib.rs", "#[cfg(test)]\nmod tests {\n    #[test]\n    fn b() {}\n}\n")
+        said = self.errors()
+        for name in ("wen/test_new.py", "study/verify_new.mjs", "wen/page.test.mjs", "beta"):
+            self.assertRegex(said, f"unregistered .*: {name}")
+        self.assertNotIn("archived", said)
+
+    def test_a_deleted_file_must_leave_the_registry(self) -> None:
+        (self.root / "wen/test_quick.py").unlink()
+        self.assertIn("not there: wen/test_quick.py", self.errors())
+
+    def test_a_job_that_stops_calling_the_runner_is_red(self) -> None:
+        for old, new in (("run --job pages", "run --job other"), ("  pages:", "  page:"),
+                         ("- run: python3", "# - run: python3"), ("    name: Pages", "    if: false")):
+            with self.subTest(new=new):
+                self.write(".github/workflows/ci.yml", CI.replace(old, new))
+                self.assertIn("quick:", self.errors())
+
+    def test_a_runner_that_names_the_test_only_in_a_comment_is_red(self) -> None:
+        self.edit(".github/ci/tests.toml", '"wen/test_slow.py"', '"wen/test_gone.py"')
+        self.write("wen/test_gone.py", PASSING)
+        self.assertIn("wen/all.mjs does not name wen/test_gone.py", self.errors())
+        self.edit(".github/workflows/ci.yml", "node wen/all.mjs", "true")
+        self.assertIn("no workflow calls `wen/all.mjs`", self.errors())
+
+    def test_a_crate_dropped_from_the_command_is_red(self) -> None:
+        self.edit(".github/workflows/ci.yml", "-p alpha", "-p alpha-two")
+        self.assertIn("does not test crate alpha", self.errors())
+
+    def test_naming_a_test_in_another_job_or_a_build_is_not_enough(self) -> None:
+        self.edit(".github/ci/tests.toml", 'crates = ["alpha"]', 'crates = ["gamma"]')
+        self.assertIn("does not test crate gamma", self.errors())
+        self.edit(".github/ci/tests.toml", 'in_job = "pages"', 'in_job = "release"')
+        self.assertIn("job release of .github/workflows/ci.yml does not run on every push", self.errors())
+
+    def test_discover_allows_only_the_listed_skip_reasons(self) -> None:
+        self.edit(".github/ci/tests.toml", 'kind = "unittest"\nfiles = ["wen/test_quick.py"]',
+                  'kind = "discover"\nfolder = "wen"\nallowed_skip_reasons = ["needs Lean"]')
+        self.write("wen/test_slow.py", PASSING.replace("    def", "    @unittest.skip('needs Lean: absent')\n    def"))
+        self.assertEqual(self.run_job(), "")
+        self.write("wen/test_quick.py", PASSING.replace("    def", "    @unittest.skip('file gone')\n    def"))
+        self.assertIn("does not allow: file gone", self.run_job())
+
+    def test_unrun_needs_a_reason_and_excludes_run(self) -> None:
+        self.edit(".github/ci/tests.toml", '"finished study"', '" "')
+        self.assertIn("no reason", self.errors())
+        self.edit(".github/ci/tests.toml", '"study/verify_once.py"', '"study/verify_once.py", "wen/test_quick.py"')
+        self.assertIn("both run and unrun", self.errors())
+        self.edit(".github/ci/tests.toml", 'reason = "long"\n', "")
+        self.assertIn("slow: say why", self.errors())
+
+    def test_run_is_red_on_failure_skip_and_nothing_run(self) -> None:
+        for body, expected in (
+            (PASSING.replace("assertTrue(True)", "assertTrue(False)"), "exited with"),
+            (PASSING.replace("    def", "    @unittest.skip('no tool')\n    def"), "1 skipped, tests.toml allows 0"),
+            ("import unittest\n", "quick:"),
+        ):
+            with self.subTest(expected=expected):
+                self.write("wen/test_quick.py", body)
+                self.assertIn(expected, self.run_job())
+        self.assertIn("no group", self.run_job("unknown"))
+
+    def test_counts_are_read_from_each_tool(self) -> None:
+        self.assertEqual(registry.tally("node-test", "# tests 9\n# skipped 2\n# todo 0\n"), (9, 2))
+        self.assertEqual(registry.tally("node-test", "ℹ tests 9\nℹ skipped 2\nℹ todo 1\n"), (9, 3))
+        self.assertEqual(registry.tally("unittest", "Ran 4 tests in 0.1s\n\nOK (skipped=2)\n"), (4, 2))
+        self.assertEqual(registry.tally("cargo", (
+            "test result: ok. 3 passed; 0 failed; 1 ignored; 0 measured\n"
+            "test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured\n")), (5, 1))
+
+
+if __name__ == "__main__":
+    unittest.main()

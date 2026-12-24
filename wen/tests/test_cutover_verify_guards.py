@@ -10,6 +10,7 @@ import ast
 import hashlib
 import importlib.util
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -111,7 +112,7 @@ def _make_nanoda_fixture(tmp: Path, *, stale_source: bool = False, zero_current:
     (formal / "lakefile.toml").write_text('name = "dao"\n', encoding="utf-8")
     (formal / "lake-manifest.json").write_text("{}\n", encoding="utf-8")
     (formal / "layers.toml").write_text(
-        '[policy]\nzero_axiom_prefixes = ["Dao.Core"]\n',
+        '[policy]\nzero_axiom_prefixes = ["Dao.Core"]\n[policy.prefix_tiers]\n"Dao.Core.Sample" = "spine"\n',
         encoding="utf-8",
     )
     mod_file = formal / "Dao" / "Core" / "Sample.lean"
@@ -352,6 +353,32 @@ class TestCutoverVerifyGuards(unittest.TestCase):
             rp = _make_nanoda_fixture(root, stale_source=False, zero_current=False)
             self.assertEqual(NANODA.report(root, rp), 0)
 
+    def test_guard4_stale_spine_receipt_stays_red_after_the_index_is_regenerated(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            rp = _make_nanoda_fixture(root, stale_source=True)
+            index = root / "formal" / "INDEX.md"
+            # What sync_formal_docs.py writes for a stale receipt. A second, current module keeps
+            # the count above zero, so only the spine list can notice.
+            index.write_text(index.read_text(encoding="utf-8").replace("`nanoda-v3`", "`nanoda-v3-stale`"),
+                             encoding="utf-8")
+            self.assertEqual(NANODA.index_nanoda_v3_modules(root), [])
+            current = {"Dao.Core.Other"}
+            gaps = NANODA.spine_gaps(root, current, {})
+            self.assertEqual(len(gaps), 1, gaps)
+            self.assertIn("Dao.Core.Sample: spine module without a current receipt", gaps[0])
+            wrong, _ = NANODA.check_receipts(root, rp)
+            self.assertIn(gaps[0], wrong)
+
+            # A stated lapse is accepted, but not an empty one, an unknown one, or one that has ended.
+            self.assertEqual(NANODA.spine_gaps(root, current, {"Dao.Core.Sample": "24 Dec: recheck owed"}), [])
+            self.assertTrue(NANODA.spine_gaps(root, current, {"Dao.Core.Sample": " "}))
+            self.assertTrue(NANODA.spine_gaps(root, {"Dao.Core.Sample"}, {"Dao.Core.Ghost": "x"}))
+            self.assertTrue(NANODA.spine_gaps(root, {"Dao.Core.Sample"}, {"Dao.Core.Sample": "x"}))
+
+            (root / "formal" / "layers.toml").write_text('[policy]\nzero_axiom_prefixes = ["Dao.Core"]\n', encoding="utf-8")
+            self.assertTrue(NANODA.spine_gaps(root, {"Dao.Core.Sample"}, {}))
+
     # ---- Guard 5: general_bridges_ledger + verified_verdict_wasm (Disease 3) ----
 
     def test_guard5_general_bridges_ledger_real_and_tampered(self) -> None:
@@ -511,6 +538,306 @@ class TestCutoverVerifyGuards(unittest.TestCase):
             )
             self.assertEqual(asserts, 0, f"{rel} has bare assert(s)")
             self.assertEqual(floats, 0, f"{rel} has float literal(s)")
+
+
+class TestPushRangeAndFreezeGates(unittest.TestCase):
+    """Planted faults for the gates that read Git history or hash frozen files."""
+
+    STUDY = "empirical/mirror/new-study"
+
+    def setUp(self) -> None:
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.tmp = Path(tmp.name).resolve()
+        self.root = self.tmp / "repo"
+        self.root.mkdir()
+        self.first = _init_temp_git_repo(self.root)
+
+    def write(self, rel: str, text: str) -> None:
+        path = self.root / rel
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text, encoding="utf-8")
+
+    def git(self, *args: str, cwd: Path | None = None) -> str:
+        return subprocess.run(
+            ["git", "-c", "commit.gpgSign=false", *args],
+            cwd=cwd or self.root, capture_output=True, text=True, check=True,
+        ).stdout.strip()
+
+    def commit(self, message: str = "c") -> str:
+        self.git("add", "-A")
+        self.git("commit", "-q", "--allow-empty", "-m", message)
+        return self.git("rev-parse", "HEAD")
+
+    def ci(self, event: str, payload: dict) -> dict[str, str]:
+        path = self.tmp / "event.json"
+        path.write_text(json.dumps(payload), encoding="utf-8")
+        return {"GITHUB_ACTIONS": "true", "GITHUB_EVENT_NAME": event, "GITHUB_EVENT_PATH": str(path)}
+
+    def baseline(self, specs: dict) -> None:
+        for rel, entry in specs.items():
+            entry.setdefault("sha256", _sha256_bytes((self.root / rel).read_bytes()))
+        self.write(CV.FREEZE_BASELINE_REL, json.dumps({"specs": specs}))
+
+    def frozen_study(self) -> str:
+        """A committed study with one locked file and an erratum. Returns the commit."""
+        self.write("empirical/old/data.txt", "one\n")
+        self.write("empirical/old/ERRATUM.md", "retracted\n")
+        self.write("empirical/old/FREEZE-SPEC.json",
+                   json.dumps({"locked_sha256": {"empirical/old/data.txt": _sha256_bytes(b"one\n")}}))
+        self.baseline({"empirical/old/FREEZE-SPEC.json": {}})
+        return self.commit("freeze")
+
+    # ---- the pushed range ----
+
+    def test_committed_edit_of_a_frozen_file_is_red_in_ci_and_was_invisible_before(self) -> None:
+        before = self.frozen_study()
+        self.write("empirical/old/data.txt", "two\n")
+        middle = self.commit("edit")
+        (self.root / "empirical/old/ERRATUM.md").unlink()
+        after = self.commit("drop the erratum")
+
+        # The working tree equals HEAD, as in every CI checkout: the old call saw nothing.
+        self.assertTrue(CV.check_collab_lighthouse_hard_floors(self.root, env={})["ok"])
+
+        res = CV.check_collab_lighthouse_hard_floors(
+            self.root, env=self.ci("push", {"before": before, "after": after}))
+        self.assertFalse(res["ok"], res)
+        self.assertEqual({b["code"] for b in res["hard_floor_breaches"]},
+                         {"FROZEN_SPEC_FILE_MUTATED", "RETRACTION_OR_RED_CARD_ERASED"})
+        self.assertEqual(res["commits"], 2)
+
+        res = CV.check_collab_lighthouse_hard_floors(self.root, env={}, diff_range=f"{before}..{middle}")
+        self.assertEqual([b["code"] for b in res["hard_floor_breaches"]], ["FROZEN_SPEC_FILE_MUTATED"])
+
+    def test_clean_push_and_pull_request_pass(self) -> None:
+        before = self.frozen_study()
+        self.git("checkout", "-q", "-b", "topic")
+        self.write("note.txt", "x\n")
+        head = self.commit("topic")
+        self.git("checkout", "-q", "-")
+        self.write("other.txt", "y\n")
+        base = self.commit("main moved on")
+        self.git("merge", "-q", "--no-ff", "-m", "merge", "topic")
+        pull = {"pull_request": {"base": {"sha": base}, "head": {"sha": head}}}
+        self.assertEqual(CV.resolve_frozen_range(self.root, self.ci("pull_request", pull)),
+                         (f"{before}..{head}", None))
+        after = self.git("rev-parse", "HEAD")
+        res = CV.check_collab_lighthouse_hard_floors(
+            self.root, env=self.ci("push", {"before": base, "after": after}))
+        self.assertTrue(res["ok"], res)
+        self.assertEqual(res["mode"], "range")
+
+    def test_a_range_that_cannot_be_established_fails(self) -> None:
+        after = self.frozen_study()
+        self.git("checkout", "-q", "--orphan", "rewritten")
+        orphan = self.commit("rewritten")
+        self.git("checkout", "-q", "-f", "-B", "main", after)
+        for event, payload, said in (
+            ("push", {"before": "0" * 40, "after": after}, "first push"),
+            ("push", {"before": "1" * 40, "after": after}, "not in this clone"),
+            ("push", {"before": orphan, "after": after}, "history was rewritten"),
+            ("push", {"before": after, "after": after}, "empty"),
+            ("push", {"before": self.first, "after": orphan}, "does not contain"),
+            ("push", {"after": after}, "KeyError"),
+            ("workflow_dispatch", {"inputs": {"frozen_base": ""}}, "frozen_base"),
+            ("workflow_dispatch", {"inputs": None}, "frozen_base"),
+            ("schedule", {}, "no range is defined"),
+        ):
+            with self.subTest(event=event, said=said):
+                res = CV.check_collab_lighthouse_hard_floors(self.root, env=self.ci(event, payload))
+                self.assertFalse(res["ok"], res)
+                self.assertIn(said, res["error"])
+        res = CV.check_collab_lighthouse_hard_floors(self.root, env={"GITHUB_ACTIONS": "true"})
+        self.assertFalse(res["ok"], res)
+        good = self.ci("workflow_dispatch", {"inputs": {"frozen_base": self.first}})
+        self.assertEqual(CV.resolve_frozen_range(self.root, good), (f"{self.first}..{after}", None))
+
+    def test_a_shallow_clone_fails(self) -> None:
+        before = self.frozen_study()
+        self.write("note.txt", "x\n")
+        after = self.commit()
+        shallow = self.tmp / "shallow"
+        self.git("clone", "-q", "--depth", "1", self.root.as_uri(), str(shallow), cwd=self.tmp)
+        env = self.ci("push", {"before": before, "after": after})
+        self.assertIn("shallow", CV.resolve_frozen_range(shallow, env)[1])
+        self.assertIsNone(CV.resolve_frozen_range(self.root, env)[1])
+
+    # ---- frozen files, by hash ----
+
+    def test_frozen_files_are_hashed_without_any_range(self) -> None:
+        self.frozen_study()
+        self.assertTrue(CV.check_frozen_spec_files(self.root)["ok"])
+        self.write("empirical/old/data.txt", "two\n")
+        self.commit("edit")
+        self.write("note.txt", "a later, harmless commit\n")
+        self.commit()
+        res = CV.check_frozen_spec_files(self.root)
+        self.assertFalse(res["ok"])
+        self.assertIn("does not match", res["errors"][0])
+
+        (self.root / "empirical/old/data.txt").unlink()
+        self.assertIn("absent", CV.check_frozen_spec_files(self.root)["errors"][0])
+        (self.root / "empirical/old/FREEZE-SPEC.json").unlink()
+        self.assertIn("this freeze was removed", CV.check_frozen_spec_files(self.root)["errors"][0])
+
+    def test_rehashing_an_old_freeze_is_red_until_it_is_declared(self) -> None:
+        self.frozen_study()
+        self.write("empirical/old/data.txt", "two\n")
+        self.write("empirical/old/FREEZE-SPEC.json",
+                   json.dumps({"locked_sha256": {"empirical/old/data.txt": _sha256_bytes(b"two\n")}}))
+        self.commit("edit the file and its lock together")
+        self.assertIn("the freeze itself changed", CV.check_frozen_spec_files(self.root)["errors"][0])
+        self.baseline({"empirical/old/FREEZE-SPEC.json": {}})
+        self.assertTrue(CV.check_frozen_spec_files(self.root)["ok"])
+
+    def test_a_spec_that_locks_nothing_needs_a_baseline_entry(self) -> None:
+        self.frozen_study()
+        self.write("empirical/empty/FREEZE-SPEC.json", "{}")
+        self.assertFalse(CV.check_frozen_spec_files(self.root)["ok"])
+        self.baseline({"empirical/old/FREEZE-SPEC.json": {},
+                       "empirical/empty/FREEZE-SPEC.json": {"no_file_hashes": True}})
+        self.assertTrue(CV.check_frozen_spec_files(self.root)["ok"])
+        (self.root / CV.FREEZE_BASELINE_REL).unlink()
+        self.assertFalse(CV.check_frozen_spec_files(self.root)["ok"])
+
+    # ---- freeze before results ----
+
+    def new_spec(self, **changes: object) -> None:
+        spec: dict = {"code_snapshot_pins": {
+            "git_commit": self.first, "verification_method": "git_show_sha256",
+            "files": {"mirror/mirror_core.py": _sha256_bytes(b"VALUE = 1\n")}}}
+        spec.update(changes)
+        self.write(f"{self.STUDY}/FREEZE-SPEC.json", json.dumps({k: v for k, v in spec.items() if v is not None}))
+
+    def order(self) -> list[str]:
+        return CV.check_new_study_freeze_order(self.root)["errors"]
+
+    def test_new_study_passes_when_the_freeze_came_first(self) -> None:
+        self.frozen_study()
+        self.new_spec()
+        self.assertEqual(self.order(), [])
+        self.commit("freeze")
+        self.write(f"{self.STUDY}/RESULTS.md", "done\n")
+        self.assertEqual(self.order(), [])
+        self.commit("results")
+        self.assertEqual(self.order(), [])
+        self.assertEqual(CV.check_new_study_freeze_order(self.root)["new_specs"], [f"{self.STUDY}/FREEZE-SPEC.json"])
+
+    def test_new_study_fails_when_results_share_the_freeze_commit(self) -> None:
+        self.frozen_study()
+        self.new_spec()
+        self.write(f"{self.STUDY}/results/report.json", "{}")
+        self.assertIn("not committed", self.order()[0])
+        self.commit("freeze and results together")
+        self.assertIn("in the same commit", self.order()[0])
+
+    def test_results_are_seen_under_the_names_studies_use(self) -> None:
+        for name in ("results/a.json", "RESULTS.md", "results.json", "report_v3.json", "DEV_RESULTS.json",
+                     "runs/legB_results.json", "status.json", "phase2/results/b.json"):
+            self.assertTrue(CV._is_result_path(name), name)
+        for name in ("PROTOCOL.md", "make_report.py", "corpus.json", "FREEZE-SPEC.json", "results/.gitkeep"):
+            self.assertFalse(CV._is_result_path(name), name)
+
+    def test_merging_a_well_ordered_study_passes_and_a_result_added_by_a_merge_is_red(self) -> None:
+        self.frozen_study()
+        trunk = self.git("rev-parse", "--abbrev-ref", "HEAD")
+        self.git("checkout", "-q", "-b", "study")
+        self.new_spec()
+        self.commit("freeze")
+        self.write(f"{self.STUDY}/RESULTS.md", "done\n")
+        self.commit("results")
+        self.git("checkout", "-q", trunk)
+        self.write("note.txt", "meanwhile\n")
+        self.commit()
+        self.git("merge", "-q", "--no-ff", "--no-commit", "study")
+        self.commit("merge")
+        self.assertEqual(self.order(), [])
+
+        self.git("reset", "-q", "--hard", "HEAD~1")
+        self.git("checkout", "-q", "-B", "study", trunk)
+        self.write("other.txt", "x\n")
+        self.commit()
+        self.git("checkout", "-q", trunk)
+        self.write("note.txt", "again\n")
+        self.commit()
+        self.git("merge", "-q", "--no-ff", "--no-commit", "study")
+        self.new_spec()
+        self.write(f"{self.STUDY}/RESULTS.md", "done\n")
+        self.commit("merge that also brings freeze and results")
+        self.assertIn("in the same commit", self.order()[0])
+
+    def test_new_study_fails_when_the_freeze_is_edited_after_results(self) -> None:
+        self.frozen_study()
+        self.new_spec()
+        self.commit("freeze")
+        self.write(f"{self.STUDY}/RESULTS.md", "done\n")
+        self.commit("results")
+        self.new_spec(threshold="lower")
+        self.assertIn("edited after it was committed", self.order()[0])
+        self.commit("move the bar")
+        self.assertIn("the freeze changed later", self.order()[0])
+
+    def test_new_study_must_name_the_live_code_it_tests(self) -> None:
+        self.frozen_study()
+        self.new_spec(code_snapshot_pins=None)
+        self.assertIn("record the commit", self.order()[0])
+        self.new_spec(code_snapshot_pins=None, no_live_code_reason="public data only")
+        self.assertEqual(self.order(), [])
+        self.write(f"{self.STUDY}/run.py", "from mirror import mirror_core\n")
+        self.assertIn("imports it", self.order()[0])
+        self.new_spec(code_snapshot_pins={"git_commit": "1" * 40})
+        self.assertIn("not in the history of HEAD", self.order()[0])
+
+    def test_new_study_cannot_be_judged_in_a_shallow_clone(self) -> None:
+        self.frozen_study()
+        self.new_spec()
+        self.commit("freeze")
+        shallow = self.tmp / "shallow"
+        self.git("clone", "-q", "--depth", "1", self.root.as_uri(), str(shallow), cwd=self.tmp)
+        self.assertIn("full Git history", CV.check_new_study_freeze_order(shallow)["errors"][0])
+
+    # ---- frozen archive ----
+
+    def test_edited_archive_file_is_named_even_after_it_is_committed(self) -> None:
+        self.write("history/explorations/a/note.md", "old\n")
+        self.write("history/explorations/a.md", "x\n")
+        self.write("history/explorations/run.sh", "true\n")
+        (self.root / "history/explorations/run.sh").chmod(0o755)
+        self.commit("archive")
+        tree = self.git("rev-parse", "HEAD:history/explorations")
+        self.assertEqual(CV.check_exploration_content(self.root, tree), [])
+        self.write("history/explorations/a/note.md", "new\n")
+        self.commit("edit")
+        errors = CV.check_exploration_content(self.root, tree)
+        self.assertEqual(errors[1:], ["changed: history/explorations/a/note.md"])
+        self.git("checkout", "-q", "HEAD~1", "--", "history")
+        (self.root / "history/explorations/run.sh").chmod(0o644)
+        self.assertEqual(CV.check_exploration_content(self.root, tree)[1:], ["only file modes changed"])
+        self.assertIn("cannot be named", CV.check_exploration_content(self.root, "2" * 40)[1])
+
+
+
+class TestReleaseRunnerSkips(unittest.TestCase):
+    """run_wen4_all.mjs must not report a gate whose tests were skipped as passed."""
+
+    def run_gate(self, said: str) -> subprocess.CompletedProcess[str]:
+        with tempfile.TemporaryDirectory() as tmp:
+            fake = Path(tmp) / "python"
+            fake.write_text(f"#!/bin/sh\ncat <<'END'\n{said}\nEND\n", encoding="utf-8")
+            fake.chmod(0o755)
+            return subprocess.run(
+                ["node", "--no-maglev", str(REPO_ROOT / "wen/tests/run_wen4_all.mjs"), "--only", "use-review-sources"],
+                env={**os.environ, "PYTHON": str(fake)}, capture_output=True, text=True, check=False,
+            )
+
+    def test_skipped_tests_fail_the_gate(self) -> None:
+        self.assertEqual(self.run_gate("Ran 4 tests in 0.1s\n\nOK").returncode, 0)
+        for said in ("OK (skipped=2)", "# skipped 2", "\u2139 skipped 2"):
+            with self.subTest(said=said):
+                run = self.run_gate(said)
+                self.assertEqual(run.returncode, 1, run.stdout)
+                self.assertIn("2 skipped test(s)", run.stderr)
 
 
 if __name__ == "__main__":
