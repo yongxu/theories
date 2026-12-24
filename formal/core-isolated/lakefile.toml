@@ -1,5 +1,7 @@
 name = "daoCoreIsolated"
 version = "0.1.0"
+license = "CC0-1.0"
+licenseFiles = ["../../LICENSE"]
 srcDir = ".."
 testDriver = "DaoClients"
 defaultTargets = ["DaoCore", "DaoZeroAxiomDomains"]
