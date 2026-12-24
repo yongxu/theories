@@ -1946,7 +1946,7 @@ fn a_pattern_with_one_place_for_the_operator_is_accepted() {
         (true, "若 P 则 ∀ (n : 数), Q → R", "P → (∀ (n : 数), Q → R)"),
         (true, "P 且 (h : Q) → R → P", "合 P ((h : Q) → R → P)"),
         (true, "(x = y) 且 (y = z)", "合 (x = y) (y = z)"),
-        (true, "P 且 (¬ Q)", "合 P (非 Q)"),
+        (true, "P 且 (¬ R)", "合 P (非 R)"),
         (true, "P 且 ¬ Q", "合 P (非 Q)"),
     ] {
         let got = wen.say(prop, body);
