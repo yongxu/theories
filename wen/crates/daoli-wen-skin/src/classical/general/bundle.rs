@@ -49,6 +49,36 @@ pub struct DerivedRuleSnapshot {
     pub expansion: Option<String>,
 }
 
+/// What a chapter states with `设`, for its readers.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct StatedThing {
+    pub name: String,
+    /// Where it comes from, in the author's words. Nobody checks it.
+    pub source: Option<String>,
+    /// Its type, written out in full.
+    pub says: String,
+    /// It is a proposition taken to hold, not a thing spoken of.
+    pub premise: bool,
+}
+
+/// What one statement took from what its chapter states.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct CarryNote {
+    /// `定义`, `律` or `例`.
+    pub kind: String,
+    pub name: String,
+    /// The stated things it is about or rests on, in their order.
+    pub takes: Vec<String>,
+    /// The statement with nothing left out.
+    pub whole: String,
+    /// Premises that it takes and that its proof does not mention.
+    pub unused: Vec<String>,
+    /// The premise that it merely says again.
+    pub restates: Option<String>,
+    /// A 例曰 by which all its premises can hold together, if the chapter has one.
+    pub shown_by: Option<String>,
+}
+
 /// One kernel-admitted, dual-edition-verified chapter inside a [`GeneralBundle`].
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct VerifiedChapter {
@@ -71,6 +101,9 @@ pub struct VerifiedChapter {
     pub precedence_after: PrecedenceSnapshot,
     pub implicits_after: BTreeMap<String, Vec<bool>>,
     pub imported_chapters: Vec<String>,
+    /// What the chapter states (`设`), and what its statements took from it.
+    pub stated: Vec<StatedThing>,
+    pub carried: Vec<CarryNote>,
 }
 
 /// Complete intent-preserving handoff bundle emitted by the general Wen compiler.

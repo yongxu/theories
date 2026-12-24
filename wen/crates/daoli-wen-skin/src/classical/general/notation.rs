@@ -165,6 +165,20 @@ pub enum GenTerm {
         reverse: bool,
         body: Box<GenTerm>,
     },
+    /// `改 甲、乙 为 v、w; body`: in `body` the stated 甲 and 乙, and the words that carry
+    /// them, are about `v` and `w`. Gone once a statement has been written out in full
+    /// (see `carry.rs`), like the next two.
+    Change {
+        what: Vec<(String, GenTerm)>,
+        body: Box<GenTerm>,
+    },
+    /// What a 记法 or 句曰 of several blanks says, with every blank still marked.
+    Phrase(Box<GenTerm>),
+    /// What was said in blank number `at` of the nearest `Phrase`, in the order of the text.
+    Blank {
+        at: usize,
+        said: Box<GenTerm>,
+    },
 }
 
 impl GenTerm {
@@ -172,7 +186,7 @@ impl GenTerm {
     pub(super) fn is_omitted(&self) -> bool {
         match self {
             GenTerm::Hole | GenTerm::Omitted => true,
-            GenTerm::InBlank { said, .. } => said.is_omitted(),
+            GenTerm::InBlank { said, .. } | GenTerm::Blank { said, .. } => said.is_omitted(),
             _ => false,
         }
     }
@@ -255,6 +269,8 @@ pub struct NotationTable {
     mixfix: Vec<MixfixTemplate>,
     /// All custom symbolic tokens (for longest-match lexing).
     symbols: BTreeSet<String>,
+    /// Keep the blanks of a phrase apart ([`GenTerm::Phrase`]): something is stated.
+    pub(super) mark_blanks: bool,
 }
 
 impl NotationTable {
@@ -477,6 +493,42 @@ impl NotationTable {
         Ok(())
     }
 
+    /// Every body in force, with the sign or the pattern it stands for.
+    pub(super) fn bodies(&self) -> impl Iterator<Item = (&str, &GenTerm)> {
+        let ops = self.prefix.values().chain(self.infix.values()).chain(self.postfix.values());
+        ops.map(|o| (o.symbol.as_str(), &o.body))
+            .chain(self.mixfix.iter().map(|m| (m.raw_pattern.as_str(), &m.body)))
+    }
+
+    /// Take back every 记法 and 句曰 whose body `gone` picks out. Returns the infix signs
+    /// that no longer are one.
+    pub(super) fn withdraw(&mut self, gone: impl Fn(&GenTerm) -> bool) -> Vec<String> {
+        let before: Vec<String> = self.infix.keys().cloned().collect();
+        self.prefix.retain(|_, o| !gone(&o.body));
+        self.infix.retain(|_, o| !gone(&o.body));
+        self.postfix.retain(|_, o| !gone(&o.body));
+        self.mixfix.retain(|m| !gone(&m.body));
+        let ops = self.prefix.keys().chain(self.infix.keys()).chain(self.postfix.keys());
+        let words = self.mixfix.iter().flat_map(|m| &m.parts).filter_map(|p| match p {
+            MixfixPart::Lit(w) => Some(w),
+            MixfixPart::Hole(_) => None,
+        });
+        self.symbols = ops.chain(words).cloned().collect();
+        before.into_iter().filter(|s| !self.infix.contains_key(s)).collect()
+    }
+
+    /// Put `said` (what stands in each blank, in the order of the text) into `body`.
+    pub(super) fn fill(&self, body: &GenTerm, slots: &[String], said: Vec<GenTerm>) -> GenTerm {
+        let marked = self.mark_blanks;
+        let blank = |(at, said): (usize, GenTerm)| match marked {
+            true => GenTerm::Blank { at, said: Box::new(said) },
+            false => said,
+        };
+        let env = slots.iter().cloned().zip(said.into_iter().enumerate().map(blank)).collect();
+        let term = instantiate_template(body, &env);
+        if marked { GenTerm::Phrase(Box::new(term)) } else { term }
+    }
+
     /// Snapshot all active notations in deterministic canonical order.
     pub fn snapshot(&self) -> Vec<NotationSnapshot> {
         let mut out = Vec::new();
@@ -570,8 +622,15 @@ pub fn collect_slots(t: &GenTerm, out: &mut BTreeSet<String>) {
             collect_slots(ty, out);
             collect_slots(body, out);
         }
-        GenTerm::InferType(e) | GenTerm::InferCtx(e) | GenTerm::InBlank { said: e, .. } => {
+        GenTerm::InferType(e) | GenTerm::InferCtx(e) | GenTerm::InBlank { said: e, .. }
+        | GenTerm::Phrase(e) | GenTerm::Blank { said: e, .. } => {
             collect_slots(e, out);
+        }
+        GenTerm::Change { what, body } => {
+            for (_, val) in what {
+                collect_slots(val, out);
+            }
+            collect_slots(body, out);
         }
         GenTerm::EqChain { start, steps } => {
             collect_slots(start, out);
@@ -621,6 +680,78 @@ fn collect_level_slots(l: &GenLevel, out: &mut BTreeSet<String>) {
     }
 }
 
+/// Show `see` every part of `t`, itself first, also those inside universe levels.
+pub(super) fn each_part(t: &GenTerm, see: &mut dyn FnMut(&GenTerm)) {
+    see(t);
+    match t {
+        GenTerm::Prop | GenTerm::Ident(_) | GenTerm::Word(_) | GenTerm::Slot(_) | GenTerm::Hole
+        | GenTerm::Omitted | GenTerm::Refl => {}
+        GenTerm::Type(l) | GenTerm::Sort(l) => each_part_of_level(l, see),
+        GenTerm::Inst { levels, .. } => levels.iter().for_each(|l| each_part_of_level(l, see)),
+        GenTerm::Arrow { doms, cod } => {
+            doms.iter().for_each(|d| each_part(d, see));
+            each_part(cod, see);
+        }
+        GenTerm::Forall { binders, body } | GenTerm::Fun { binders, body } => {
+            binders.iter().for_each(|b| each_part(&b.ty, see));
+            each_part(body, see);
+        }
+        GenTerm::App { head, args } => {
+            each_part(head, see);
+            args.iter().for_each(|a| each_part(a, see));
+        }
+        GenTerm::Let { ty, val, body, .. } => [ty, val, body].into_iter().for_each(|e| each_part(e, see)),
+        GenTerm::Match { scrutinee, motive, arms } => {
+            each_part(scrutinee, see);
+            each_part(motive, see);
+            arms.iter().for_each(|a| each_part(&a.body, see));
+        }
+        GenTerm::Fix { ty, body, .. } => [ty, body].into_iter().for_each(|e| each_part(e, see)),
+        GenTerm::InferType(e) | GenTerm::InferCtx(e) | GenTerm::InBlank { said: e, .. }
+        | GenTerm::Phrase(e) | GenTerm::Blank { said: e, .. } => each_part(e, see),
+        GenTerm::EqChain { start, steps } => {
+            each_part(start, see);
+            for st in steps {
+                each_part(&st.rhs, see);
+                match &st.justification {
+                    EqJustification::DefEq => {}
+                    EqJustification::Proof(e) | EqJustification::SymProof(e)
+                    | EqJustification::Rewrite { eq: e, .. } => each_part(e, see),
+                }
+            }
+        }
+        GenTerm::RuleCall { args, .. } | GenTerm::Construct(args) => args.iter().for_each(|a| each_part(a, see)),
+        GenTerm::Unpack { scrutinee, body, .. } => [scrutinee, body].into_iter().for_each(|e| each_part(e, see)),
+        GenTerm::Rewrite { eq, body, .. } => [eq, body].into_iter().for_each(|e| each_part(e, see)),
+        GenTerm::Change { what, body } => {
+            what.iter().for_each(|(_, v)| each_part(v, see));
+            each_part(body, see);
+        }
+    }
+}
+
+fn each_part_of_level(l: &GenLevel, see: &mut dyn FnMut(&GenTerm)) {
+    match l {
+        GenLevel::Concrete(_) => {}
+        GenLevel::Succ(a) => each_part_of_level(a, see),
+        GenLevel::Max(a, b) | GenLevel::IMax(a, b) => [a, b].into_iter().for_each(|l| each_part_of_level(l, see)),
+        GenLevel::InferOf(e) | GenLevel::InferSortOf(e) => each_part(e, see),
+    }
+}
+
+/// The names that `t` itself binds, not those of its parts.
+pub(super) fn own_binders(t: &GenTerm) -> Vec<&str> {
+    match t {
+        GenTerm::Forall { binders, .. } | GenTerm::Fun { binders, .. } => {
+            binders.iter().map(|b| b.name.as_str()).collect()
+        }
+        GenTerm::Let { name, .. } | GenTerm::Fix { name, .. } => vec![name.as_str()],
+        GenTerm::Match { arms, .. } => arms.iter().flat_map(|a| &a.binders).map(String::as_str).collect(),
+        GenTerm::Unpack { binders, .. } => binders.iter().map(String::as_str).collect(),
+        _ => Vec::new(),
+    }
+}
+
 /// What a term takes from around it.
 #[derive(Default)]
 pub(super) struct Around {
@@ -638,7 +769,16 @@ pub(super) fn free_idents(t: &GenTerm, bound: &BTreeSet<String>, out: &mut Aroun
     match t {
         GenTerm::Hole => out.looks = true,
         GenTerm::Prop | GenTerm::Slot(_) | GenTerm::Omitted | GenTerm::Refl => {}
-        GenTerm::InBlank { said, .. } => free_idents(said, bound, out),
+        GenTerm::InBlank { said, .. } | GenTerm::Blank { said, .. } | GenTerm::Phrase(said) => {
+            free_idents(said, bound, out);
+        }
+        GenTerm::Change { what, body } => {
+            for (name, val) in what {
+                out.names.insert(name.clone());
+                free_idents(val, bound, out);
+            }
+            free_idents(body, bound, out);
+        }
         GenTerm::Type(l) | GenTerm::Sort(l) => free_idents_level(l, bound, out),
         GenTerm::Ident(s) => {
             if !bound.contains(s) {
@@ -957,6 +1097,12 @@ fn subst_slots(
         GenTerm::Construct(elems) => GenTerm::Construct(
             elems.iter().map(|e| subst_slots(e, env, own, avoid)).collect(),
         ),
+        GenTerm::Change { what, body } => GenTerm::Change {
+            what: what.iter().map(|(n, v)| (n.clone(), subst_slots(v, env, own, avoid))).collect(),
+            body: Box::new(subst_slots(body, env, own, avoid)),
+        },
+        // Which blank is which matters where a phrase is used, not inside another's body.
+        GenTerm::Phrase(e) | GenTerm::Blank { said: e, .. } => subst_slots(e, env, own, avoid),
         GenTerm::Rewrite { eq, reverse, body } => GenTerm::Rewrite {
             eq: Box::new(subst_slots(eq, env, own, avoid)),
             reverse: *reverse,
@@ -1070,6 +1216,12 @@ pub fn fmt_gen_term(t: &GenTerm) -> String {
             let kw = if *reverse { "逆换" } else { "换" };
             format!("{} {} 得 {}", kw, fmt_gen_term(eq), fmt_gen_term(body))
         }
+        GenTerm::Change { what, body } => {
+            let names: Vec<&str> = what.iter().map(|(n, _)| n.as_str()).collect();
+            let vals: Vec<String> = what.iter().map(|(_, v)| fmt_gen_term(v)).collect();
+            format!("(改 {} 为 {}; {})", names.join("、"), vals.join("、"), fmt_gen_term(body))
+        }
+        GenTerm::Phrase(e) | GenTerm::Blank { said: e, .. } => fmt_gen_term(e),
     }
 }
 

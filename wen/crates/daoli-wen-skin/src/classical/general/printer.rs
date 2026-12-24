@@ -5,7 +5,7 @@
 //! `拆 ... 得`, Peano numerals, and active author infix/prefix/postfix/mixfix notations)
 //! instead of raw S-expression `.wenz`.
 
-use alloc::collections::BTreeMap;
+use alloc::collections::{BTreeMap, BTreeSet};
 use alloc::format;
 use alloc::string::String;
 use alloc::vec::Vec;
@@ -113,6 +113,109 @@ pub fn render_decl_readable_with_implicits(
     prec: &PrecTable,
 ) -> String {
     render_decl_readable_inner(d, implicit_mask, notations, prec, None)
+}
+
+/// What a chapter states (`设`), and what each of its statements took from it, with nothing
+/// left out. Empty if it states nothing.
+pub fn render_carried(ch: &VerifiedChapter) -> String {
+    let mut out = String::new();
+    if ch.stated.is_empty() {
+        return out;
+    }
+    let from = |name: &str| ch.stated.iter().find(|s| s.name == name).and_then(|s| s.source.as_deref());
+    let list = |names: &[String]| -> String {
+        let one = |n: &String| match from(n) {
+            Some(source) => format!("{n}（{source}）"),
+            None => n.clone(),
+        };
+        names.iter().map(one).collect::<Vec<_>>().join("、")
+    };
+    out.push_str("所设：\n");
+    for s in &ch.stated {
+        let what = if s.premise { "前提" } else { "所论" };
+        let source = s.source.as_deref().map(|t| format!("　出处：{t}")).unwrap_or_default();
+        out.push_str(&format!("  {what} {} : {}{source}\n", s.name, s.says));
+    }
+    for n in &ch.carried {
+        if n.takes.is_empty() {
+            continue;
+        }
+        let how = if n.kind == "例" { "合于" } else { "承" };
+        out.push_str(&format!("{} {}\n  {how}：{}\n  全文：{}\n", n.kind, n.name, list(&n.takes), n.whole));
+        if let Some(premise) = &n.restates {
+            out.push_str(&format!("  结论就是所设的「{premise}」\n"));
+        }
+        if !n.unused.is_empty() {
+            out.push_str(&format!("  证明没有提到：{}\n", list(&n.unused)));
+        }
+        if n.kind == "律" && n.takes.iter().any(|t| ch.stated.iter().any(|s| s.premise && s.name == *t)) {
+            match &n.shown_by {
+                Some(example) => out.push_str(&format!("  这些前提可以同时成立，见例 {example}\n")),
+                None => out.push_str("  本篇没有例子说明这些前提可以同时成立\n"),
+            }
+        }
+    }
+    out
+}
+
+/// Write a variable `年@3` as `年`, or as `年_2` where `年` already means something else.
+pub(super) fn with_plain_names(text: &str) -> String {
+    let in_name = |c: char| c.is_alphanumeric() || c == '_' || c == '\'';
+    let mut parts: Vec<(&str, Option<&str>)> = Vec::new();
+    let mut rest = text;
+    while let Some(at) = rest.find(|c| in_name(c) || c == '@') {
+        let (before, from) = rest.split_at(at);
+        parts.push((before, None));
+        let name = &from[..from.find(|c| !in_name(c)).unwrap_or(from.len())];
+        let after = &from[name.len()..];
+        let depth = after.strip_prefix('@').map_or("", |d| &d[..d.find(|c: char| !c.is_ascii_digit()).unwrap_or(d.len())]);
+        if depth.is_empty() {
+            let len = name.len().max(1);
+            parts.push((&from[..len], None));
+            rest = &from[len..];
+        } else {
+            parts.push((name, Some(depth)));
+            rest = &after[1 + depth.len()..];
+        }
+    }
+    parts.push((rest, None));
+
+    let mut taken: BTreeSet<String> = parts.iter().filter(|p| p.1.is_none()).map(|p| String::from(p.0)).collect();
+    let mut called: BTreeMap<(&str, &str), String> = BTreeMap::new();
+    let mut out = String::new();
+    for (name, depth) in parts {
+        let Some(depth) = depth else {
+            out.push_str(name);
+            continue;
+        };
+        let now = called.entry((name, depth)).or_insert_with(|| {
+            let name = if name.is_empty() { "_x" } else { name };
+            let mut now = String::from(name);
+            let mut k = 2u32;
+            while name != "_" && !taken.insert(now.clone()) {
+                now = format!("{name}_{k}");
+                k += 1;
+            }
+            now
+        });
+        out.push_str(now);
+    }
+    out
+}
+
+/// The statement of a declaration, without what kind it is and without its proof.
+pub(super) fn render_decl_statement(
+    d: &DeclAst,
+    implicit_mask: &[bool],
+    notations: &NotationTable,
+    prec: &PrecTable,
+    implicits: &BTreeMap<String, Vec<bool>>,
+) -> String {
+    let text = with_plain_names(&render_decl_readable_inner(d, implicit_mask, notations, prec, Some(implicits)));
+    match text.find(d.name.zh.as_str()) {
+        Some(at) => String::from(&text[at..]),
+        None => text,
+    }
 }
 
 fn render_decl_readable_inner(

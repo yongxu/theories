@@ -100,6 +100,9 @@ enum LocalTarget {
     Rec(GRef),
 }
 
+#[path = "carry.rs"]
+mod carry;
+
 struct ChapterDraft {
     id: String,
     zh_label: String,
@@ -109,6 +112,7 @@ struct ChapterDraft {
     readings: Vec<ReadingReport>,
     fill_backs: Vec<FillBackReport>,
     source_chunks: Vec<String>,
+    carried: Vec<carry::Draft>,
 }
 
 /// Stateful multi-chapter session for the real general Wen compiler.
@@ -157,6 +161,8 @@ pub struct GeneralSession {
     chapters: Vec<VerifiedChapter>,
     verbatim_sources: Vec<String>,
     fillback_counter: usize,
+    /// What the chapter at hand has stated (`设`).
+    carry: carry::Carry,
 }
 
 impl GeneralSession {
@@ -181,6 +187,7 @@ impl GeneralSession {
             chapters: Vec::new(),
             verbatim_sources: Vec::new(),
             fillback_counter: 0,
+            carry: carry::Carry::default(),
         })
     }
 
@@ -199,6 +206,7 @@ impl GeneralSession {
             chapters: Vec::new(),
             verbatim_sources: Vec::new(),
             fillback_counter: 0,
+            carry: carry::Carry::default(),
         }
     }
 
@@ -272,6 +280,7 @@ impl GeneralSession {
         let saved_chapters_len = self.chapters.len();
         let saved_verbatim_len = self.verbatim_sources.len();
         let saved_fb = self.fillback_counter;
+        let saved_carry = self.carry.clone();
         let mut store_touched = false;
 
         let res = self.compile_inner(src, &mut store_touched);
@@ -283,6 +292,7 @@ impl GeneralSession {
             self.imported_chapters = saved_imports;
             self.known_words = saved_words;
             self.fillback_counter = saved_fb;
+            self.carry = saved_carry;
             self.verbatim_sources.truncate(saved_verbatim_len);
             if store_touched || self.chapters.len() > saved_chapters_len {
                 self.chapters.truncate(saved_chapters_len);
@@ -350,6 +360,7 @@ impl GeneralSession {
                         readings: Vec::new(),
                         fill_backs: Vec::new(),
                         source_chunks: vec![String::from(slice)],
+                        carried: Vec::new(),
                     });
                 }
                 other => {
@@ -364,6 +375,7 @@ impl GeneralSession {
                             readings: Vec::new(),
                             fill_backs: Vec::new(),
                             source_chunks: Vec::new(),
+                            carried: Vec::new(),
                         });
                     }
                     let d = draft.as_mut().unwrap();
@@ -439,8 +451,9 @@ impl GeneralSession {
     }
 
     fn process_statement(&mut self, draft: &mut ChapterDraft, stmt: Stmt, pos: usize) -> R<()> {
+        let Some((stmt, after)) = self.write_out(&draft.decls, stmt, pos)? else { return Ok(()) };
         match stmt {
-            Stmt::Chapter { .. } => unreachable!(),
+            Stmt::Chapter { .. } | Stmt::State { .. } | Stmt::Example { .. } => unreachable!(),
             Stmt::Import(name) => self.process_import(draft, &name, pos),
             Stmt::Notation(note) => {
                 self.notations
@@ -509,7 +522,7 @@ impl GeneralSession {
             }
             Stmt::Def { reach, body_kind, name, univs, walls, params, ty, value } => {
                 let imp_mask: Vec<bool> = params.iter().map(|b| b.implicit).collect();
-                let decl = self.lower_def(
+                let (decl, omitted) = self.lower_def(
                     &draft.decls,
                     reach,
                     body_kind,
@@ -524,12 +537,15 @@ impl GeneralSession {
                 )?;
                 self.record_decl_words(&decl);
                 self.record_implicits(&decl.name, &imp_mask);
+                if let Some(after) = after {
+                    self.carried(draft, after, &decl, &omitted, pos)?;
+                }
                 draft.decls.push(decl);
                 Ok(())
             }
             Stmt::Theorem { reach, body_kind, name, univs, walls, params, ty, proof } => {
                 let imp_mask: Vec<bool> = params.iter().map(|b| b.implicit).collect();
-                let decl = self.lower_def(
+                let (decl, omitted) = self.lower_def(
                     &draft.decls,
                     reach,
                     body_kind,
@@ -544,6 +560,9 @@ impl GeneralSession {
                 )?;
                 self.record_decl_words(&decl);
                 self.record_implicits(&decl.name, &imp_mask);
+                if let Some(after) = after {
+                    self.carried(draft, after, &decl, &omitted, pos)?;
+                }
                 draft.decls.push(decl);
                 Ok(())
             }
@@ -679,6 +698,8 @@ impl GeneralSession {
         })
     }
 
+    /// Also returns the variables whose type was left out of what people read (all but the
+    /// proof), each with the type that was found.
     #[allow(clippy::too_many_arguments)]
     fn lower_def(
         &self,
@@ -693,7 +714,7 @@ impl GeneralSession {
         ty: GenTerm,
         value: Option<GenTerm>,
         pos: usize,
-    ) -> R<DeclAst> {
+    ) -> R<(DeclAst, Vec<(String, Term)>)> {
         let mut l = self.build_lowerer(prior_decls)?;
         let mut sc = LowerScope::default();
         let use_bidir = params.iter().any(|b| l.term_uses_bidir(&sc, &b.ty))
@@ -712,7 +733,7 @@ impl GeneralSession {
                 Some(v) => Some(l.lower_term(&univs, None, &mut sc, &v, pos)?.0),
                 None => None,
             };
-            return Ok(DeclAst {
+            let decl = DeclAst {
                 reach,
                 role,
                 body: body_kind,
@@ -724,7 +745,8 @@ impl GeneralSession {
                 ty: ty_ast,
                 ctors: Vec::new(),
                 value: val_ast,
-            });
+            };
+            return Ok((decl, Vec::new()));
         }
 
         // Bidirectional meta-assisted lowering (single-declaration `MetaCtx`).
@@ -739,6 +761,9 @@ impl GeneralSession {
                 l.lower_term_bidir(&mut mctx, &univs, None, &mut sc, &b.ty, None, pos)?
             };
             sc.push_u(&b.name, ty_u.clone());
+            if b.ty.is_omitted() {
+                l.omitted.push((sc.names.clone(), ty_u.clone()));
+            }
             param_us.push(ty_u);
         }
         let body_ctx_len = sc.ctx.len();
@@ -749,6 +774,7 @@ impl GeneralSession {
         } else {
             l.lower_term_bidir(&mut mctx, &univs, None, &mut sc, &ty, None, pos)?
         };
+        let read = (role == Role::Lv).then_some(l.omitted.len());
         let val_u = match value {
             Some(v) => {
                 let vu = l.lower_term_bidir(&mut mctx, &univs, None, &mut sc, &v, Some(&ty_u), pos)?;
@@ -763,6 +789,8 @@ impl GeneralSession {
             }
             None => None,
         };
+
+        l.omitted.truncate(read.unwrap_or(usize::MAX));
 
         // Zonk strictly at declaration boundary — fail closed on ANY unsolved meta!
         let mut ast_params = Vec::with_capacity(param_us.len());
@@ -787,7 +815,15 @@ impl GeneralSession {
             None => None,
         };
 
-        Ok(DeclAst {
+        let mut found = Vec::with_capacity(l.omitted.len());
+        for (names, ty_u) in core::mem::take(&mut l.omitted) {
+            // What cannot be worked out by itself was not refused above, so nothing rests on it.
+            let Ok(tm) = mctx.zonk_tm_at(&ty_u, names.len() - 1) else { continue };
+            let (name, around) = names.split_last().unwrap();
+            found.push((said(name), l.tm_to_ast(&tm, around, &univs, pos)?));
+        }
+
+        let decl = DeclAst {
             reach,
             role,
             body: body_kind,
@@ -799,7 +835,8 @@ impl GeneralSession {
             ty: ty_ast,
             ctors: Vec::new(),
             value: val_ast,
-        })
+        };
+        Ok((decl, found))
     }
 
     // ------------------------------------------------------------ 推曰 (derived rules + G6 unused hyp check)
@@ -1328,8 +1365,7 @@ impl GeneralSession {
             head: Box::new(Term::Inst { name: String::from("同反"), levels: vec![lvl.clone()] }),
             args: vec![ty.clone(), lhs.clone()],
         };
-        let mut decls = prior_decls.to_vec();
-        decls.push(DeclAst {
+        let probe = DeclAst {
             reach: Reach::In,
             role: Role::Lv,
             body: BodyKind::Hidden,
@@ -1341,7 +1377,14 @@ impl GeneralSession {
             ty: eq_ty,
             ctors: Vec::new(),
             value: Some(refl),
-        });
+        };
+        self.kernel_admits(prior_decls, probe).is_ok()
+    }
+
+    /// Does the kernel take `decl` after `prior_decls`? Nothing is kept.
+    fn kernel_admits(&self, prior_decls: &[DeclAst], decl: DeclAst) -> Result<(), String> {
+        let mut decls = prior_decls.to_vec();
+        decls.push(decl);
         let unit = UnitAst {
             id: String::from("__ASK_PROBE__"),
             zh_label: String::from("问读核"),
@@ -1349,11 +1392,11 @@ impl GeneralSession {
             stratum: None,
             decls,
         };
-        let Ok(elab) = elaborate_unit(self.store.view(), &self.table, &unit) else {
-            return false;
-        };
+        let elab = elaborate_unit(self.store.view(), &self.table, &unit).map_err(|e| format!("{e}"))?;
         let mut fuel = Fuel::new(STEP_BUDGET);
-        <WenLiLaw as Law<Xing>>::admit(&WenLiLaw, &self.store.view(), &elab.candidate, &mut fuel).is_ok()
+        <WenLiLaw as Law<Xing>>::admit(&WenLiLaw, &self.store.view(), &elab.candidate, &mut fuel)
+            .map(|_| ())
+            .map_err(|e| format!("{e:?}"))
     }
 
     // ------------------------------------------------------------ 回填核对 (general kernel fill-back)
@@ -1547,8 +1590,12 @@ impl GeneralSession {
             precedence_after: self.prec.snapshot(),
             implicits_after: self.implicits.clone(),
             imported_chapters: self.imported_chapters.clone(),
+            stated: Vec::new(),
+            carried: Vec::new(),
         };
-        self.chapters.push(chapter);
+        let implicits = self.implicits.clone();
+        let (stated, carried) = self.put_down(draft.carried, &implicits);
+        self.chapters.push(VerifiedChapter { stated, carried, ..chapter });
 
         // Independent dual-edition reload verification from an EMPTY store!
         if let Err(e) = self.verify_dual_edition_all() {
@@ -1818,6 +1865,8 @@ struct Lowerer<'v> {
     local_names: BTreeMap<String, LocalTarget>,
     local_items: Vec<ItemNames>,
     local_inductives: u32,
+    /// Each variable whose type was left out, as the last of those in sight, and its type.
+    omitted: Vec<(Vec<String>, UTm)>,
 }
 
 fn wrap_pi(doms: &[T], body: T) -> T {
@@ -1851,6 +1900,7 @@ impl<'v> Lowerer<'v> {
             local_names: BTreeMap::new(),
             local_items: Vec::new(),
             local_inductives: 0,
+            omitted: Vec::new(),
         }
     }
 
@@ -2136,6 +2186,8 @@ impl<'v> Lowerer<'v> {
                 pos,
                 format!("未展开的占位符〔{}〕", s),
             )),
+            GenTerm::Phrase(e) | GenTerm::Blank { said: e, .. } => self.lower_term(univs, self_ind, sc, e, pos),
+            GenTerm::Change { what, .. } => Err(not_stated(what, pos)),
             GenTerm::Inst { name, levels } => {
                 let mut ast_ls = Vec::with_capacity(levels.len());
                 let mut lvs = Vec::with_capacity(levels.len());
@@ -2525,7 +2577,8 @@ impl<'v> Lowerer<'v> {
                     || self.term_uses_bidir(sc, scrutinee)
                     || self.term_uses_bidir(sc, body)
             }
-            GenTerm::InferType(e) | GenTerm::InferCtx(e) | GenTerm::InBlank { said: e, .. } => {
+            GenTerm::InferType(e) | GenTerm::InferCtx(e) | GenTerm::InBlank { said: e, .. }
+            | GenTerm::Phrase(e) | GenTerm::Blank { said: e, .. } | GenTerm::Change { body: e, .. } => {
                 self.term_uses_bidir(sc, e)
             }
             GenTerm::Prop | GenTerm::Type(_) | GenTerm::Sort(_) | GenTerm::Slot(_) => false,
@@ -2764,6 +2817,8 @@ impl<'v> Lowerer<'v> {
                 pos,
                 format!("未展开的占位符〔{s}〕"),
             )),
+            GenTerm::Phrase(e) | GenTerm::Blank { said: e, .. } => self.lower_term_bidir(mctx, univs, self_ind, sc, e, expected, pos),
+            GenTerm::Change { what, .. } => Err(not_stated(what, pos)),
             GenTerm::Hole | GenTerm::Omitted => {
                 let exp_ty = match expected {
                     Some(e) => e.clone(),
@@ -2838,6 +2893,9 @@ impl<'v> Lowerer<'v> {
                         self.lower_term_bidir(mctx, univs, self_ind, sc, &b.ty, None, pos)?
                     };
                     sc.push_u(&b.name, dt.clone());
+                    if b.ty.is_omitted() {
+                        self.omitted.push((sc.names.clone(), dt.clone()));
+                    }
                     u_doms.push(dt);
                 }
                 let res = self.lower_term_bidir(mctx, univs, self_ind, sc, body, None, pos);
@@ -2872,6 +2930,9 @@ impl<'v> Lowerer<'v> {
                     };
                     cur_exp = exp_pi.map(|(_, cod)| cod);
                     sc.push_u(&b.name, dt.clone());
+                    if b.ty.is_omitted() {
+                        self.omitted.push((sc.names.clone(), dt.clone()));
+                    }
                     u_doms.push(dt);
                 }
                 let res = self.lower_term_bidir(mctx, univs, self_ind, sc, body, cur_exp.as_ref(), pos);
@@ -4978,6 +5039,16 @@ impl<'v> Lowerer<'v> {
 
 /// A variable the compiler itself binds under `names`, as it is written. (What
 /// it declares for a check of its own likewise starts with `@`.)
+/// A `改` that no `设` stands behind.
+fn not_stated(what: &[(String, GenTerm)], pos: usize) -> GeneralError {
+    let names: Vec<&str> = what.iter().map(|(n, _)| n.as_str()).collect();
+    GeneralError::new(
+        "E-GEN-CARRY",
+        pos,
+        format!("「改」只能改指立着的所设，此处没有立着「{}」；请先写「设 …」", names.join("、")),
+    )
+}
+
 fn own_var(names: &[String]) -> String {
     written("", names.len())
 }
@@ -5472,6 +5543,8 @@ fn push_admitted_chapter(session: &mut GeneralSession, u: UnitAst, face: FaceId)
         precedence_after: session.prec.snapshot(),
         implicits_after: session.implicits.clone(),
         imported_chapters: session.imported_chapters.clone(),
+        stated: Vec::new(),
+        carried: Vec::new(),
     });
     Ok(())
 }
@@ -5855,7 +5928,7 @@ impl TemplateUsage<'_, '_> {
     fn project(&mut self, t: &GenTerm, depth: u32) -> Result<T, String> {
         self.lowerer.sem.tick()?;
         let d = deeper(depth)?;
-        if let GenTerm::InBlank { said, .. } = t {
+        if let GenTerm::InBlank { said, .. } | GenTerm::Blank { said, .. } | GenTerm::Phrase(said) = t {
             return self.project(said, d);
         }
         let neutral = || mk(Tm::Sort(Level::Zero));
@@ -5946,7 +6019,8 @@ impl TemplateUsage<'_, '_> {
                 result = app(result, self.project(body, d)?);
             }
             GenTerm::Prop | GenTerm::Type(_) | GenTerm::Sort(_) | GenTerm::InferType(_)
-            | GenTerm::InferCtx(_) | GenTerm::InBlank { .. } | GenTerm::Hole | GenTerm::Omitted | GenTerm::Refl => {}
+            | GenTerm::InferCtx(_) | GenTerm::InBlank { .. } | GenTerm::Hole | GenTerm::Omitted | GenTerm::Refl
+            | GenTerm::Phrase(_) | GenTerm::Blank { .. } | GenTerm::Change { .. } => {}
         }
         Ok(result)
     }

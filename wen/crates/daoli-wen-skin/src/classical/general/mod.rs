@@ -39,9 +39,9 @@ pub mod unify;
 
 pub use bundle::{
     analyze_concept_split, compare_bundles, compare_definitions, compare_definitions_with_proof,
-    compare_independent_authors, BundleComparison, ConceptSplitReport, DefinitionComparison,
+    compare_independent_authors, BundleComparison, CarryNote, ConceptSplitReport, DefinitionComparison,
     DerivedRuleSnapshot, EquivalenceVerdict, GeneralBundle, IndependentAuthorComparison,
-    ReadingClass, ReadingEntry, ReadingReport, SplitObservationCheck, VerifiedChapter,
+    ReadingClass, ReadingEntry, ReadingReport, SplitObservationCheck, StatedThing, VerifiedChapter,
 };
 pub use counterexample::{
     emit_gwen, emit_lean, search_with_stats, synthesize, synthesize_all, synthesize_with_max_n,
@@ -74,7 +74,7 @@ pub use precedence::{
     MAX_ASK_CHAIN_OPS,
 };
 pub use printer::{
-    render_chapter_readable, render_decl_readable, render_decl_readable_with_implicits,
+    render_carried, render_chapter_readable, render_decl_readable, render_decl_readable_with_implicits,
     render_term_readable, render_term_readable_with_implicits, render_unit_readable,
     render_unit_readable_with_implicits,
 };
