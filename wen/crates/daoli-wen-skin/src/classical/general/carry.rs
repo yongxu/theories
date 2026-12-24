@@ -125,6 +125,11 @@ impl Carry {
         self.stated.iter().find(|s| s.name == name)
     }
 
+    /// Has the chapter stated `name`?
+    pub(super) fn states(&self, name: &str) -> bool {
+        self.find(name).is_some()
+    }
+
     /// Collect the variables that `t`, a proof, comes to need: a premise that is only handed
     /// on to a law that does not need it is not among them.
     fn needed(&self, t: &Term, out: &mut Names) {
@@ -2256,10 +2261,12 @@ impl GeneralSession {
         }
     }
 
-    /// Does an earlier chapter of the text define `name`?
+    /// Does an earlier chapter define `name`, of the text or of the library it draws on?
     fn of_a_chapter(&self, name: &str) -> bool {
         match self.table.lookup(name) {
-            Some(NameRef::Item { face, .. }) => self.chapters.iter().any(|c| c.face == face),
+            Some(NameRef::Item { face, .. }) => {
+                self.chapters.iter().map(|c| c.face).chain(self.library_units.iter().map(|u| u.face)).any(|f| f == face)
+            }
             _ => false,
         }
     }

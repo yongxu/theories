@@ -632,8 +632,7 @@ impl<'a> Parser<'a> {
     }
 
     fn is_operator(&self, word: &str) -> bool {
-        let notes = self.notations;
-        notes.get_prefix(word).is_some() || notes.has_infix(word) || notes.get_postfix(word).is_some()
+        self.notations.is_operator(word)
     }
 
     /// Refuse a word that has a meaning of its own in this place, if something else could

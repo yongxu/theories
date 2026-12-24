@@ -13,7 +13,8 @@ use daoli_wen_skin::classical::general::{compile_document, GeneralSession};
 use daoli_wen_skin::{Binder, BodyKind, DeclAst, DualName, LevelAst, Term, WallTag};
 use daoli_wen_ti::{Reach, Role};
 
-const FINITE_LOG_READABLE: &str = include_str!("../../../examples/general/finite_log_readable.gwen");
+/// The finite-log chapter with every definition and argument written out, importing nothing.
+const FINITE_LOG_WRITTEN_OUT: &str = include_str!("data/finite_log_written_out.gwen");
 const ELEGANT_SHOWCASE: &str = include_str!("../../../examples/general/elegant_showcase.gwen");
 
 const FINITE_LOG_CLEAN_EXACT: &str = r#"
@@ -77,9 +78,9 @@ const FINITE_LOG_CLEAN_EXACT: &str = r#"
 "#;
 
 #[test]
-fn finite_log_clean_is_bit_identical_to_readable_original() {
-    let orig = compile_document(FINITE_LOG_READABLE)
-        .expect("original finite_log_readable.gwen must compile");
+fn finite_log_clean_is_bit_identical_to_the_one_written_out() {
+    let orig = compile_document(FINITE_LOG_WRITTEN_OUT)
+        .expect("the written-out FiniteLog must compile");
     let clean = compile_document(FINITE_LOG_CLEAN_EXACT)
         .expect("clean elegant FiniteLog must compile");
 

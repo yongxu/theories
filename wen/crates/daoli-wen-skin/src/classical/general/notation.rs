@@ -341,6 +341,11 @@ impl NotationTable {
         self.infix.contains_key(sym)
     }
 
+    /// Is `word` an operator in force? Such a word cannot be the name of anything.
+    pub fn is_operator(&self, word: &str) -> bool {
+        self.prefix.contains_key(word) || self.infix.contains_key(word) || self.postfix.contains_key(word)
+    }
+
     pub fn mixfix_templates(&self) -> &[MixfixTemplate] {
         &self.mixfix
     }

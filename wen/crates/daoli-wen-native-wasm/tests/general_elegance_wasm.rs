@@ -138,3 +138,18 @@ fn op_dong_ask_recheck_elegant_showcase_split_passes_bad() {
         .expect("checked array");
     assert!(!checked.is_empty(), "expected non-empty rechecked items: {text}");
 }
+
+#[test]
+fn op_dong_ask_recheck_reads_a_text_that_imports_from_the_library() {
+    let mut req = JsonWriter::new();
+    let mut first = true;
+    req.push_raw("{");
+    req.push_key(&mut first, "gwen_source");
+    req.push_str(include_str!("../../../examples/general/finite_log_readable.gwen"));
+    req.push_key(&mut first, "item_name");
+    req.push_str("分裂纵险轨");
+    req.push_raw("}");
+    let (text, val) = parse_resp(&invoke_bytes(OP_DONG_ASK_RECHECK, &req.out));
+    assert_eq!(val.get("ok"), Some(&JsonVal::Bool(true)), "response: {text}");
+    assert_eq!(val.get("recheck_ok"), Some(&JsonVal::Bool(true)), "response: {text}");
+}

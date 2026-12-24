@@ -30,6 +30,7 @@ use crate::STEP_BUDGET;
 use super::bundle::{
     DerivedRuleSnapshot, GeneralBundle, ReadingClass, ReadingEntry, ReadingReport, VerifiedChapter,
 };
+use super::library::{library_fuel, Library, LibraryUnit, PUBLIC_CHAPTERS};
 use super::notation::{
     close_template, collect_slots, fmt_gen_term, free_idents, instantiate_template, Around, EqJustification, GenBinder, GenLevel,
     GenTerm, NotationTable,
@@ -164,6 +165,12 @@ pub struct GeneralSession {
     fillback_counter: usize,
     /// What the chapter at hand has stated (`设`).
     carry: carry::Carry,
+    /// The library as far as it has been read; `None` until a text imports from it.
+    library: Option<Rc<Library>>,
+    /// Library units this session has admitted, in library order of each import.
+    library_units: Vec<LibraryUnit>,
+    /// How many public chapters `引` may reach (a public chapter reaches those before it).
+    public_limit: usize,
 }
 
 impl GeneralSession {
@@ -189,7 +196,19 @@ impl GeneralSession {
             verbatim_sources: Vec::new(),
             fillback_counter: 0,
             carry: carry::Carry::default(),
+            library: None,
+            library_units: Vec::new(),
+            public_limit: PUBLIC_CHAPTERS.len(),
         })
+    }
+
+    /// A session in which a public chapter is compiled: it reaches `library` as it
+    /// stands and no chapter after it.
+    pub(crate) fn over_library(library: Rc<Library>) -> R<Self> {
+        let mut s = Self::with_bootstrap()?;
+        s.public_limit = library.public_loaded();
+        s.library = Some(library);
+        Ok(s)
     }
 
     /// Start a completely empty session (no bootstrap preloaded).
@@ -208,6 +227,9 @@ impl GeneralSession {
             verbatim_sources: Vec::new(),
             fillback_counter: 0,
             carry: carry::Carry::default(),
+            library: None,
+            library_units: Vec::new(),
+            public_limit: PUBLIC_CHAPTERS.len(),
         }
     }
 
@@ -267,6 +289,11 @@ impl GeneralSession {
         &self.chapters
     }
 
+    /// Library units admitted through `引`.
+    pub fn library_units(&self) -> &[LibraryUnit] {
+        &self.library_units
+    }
+
     /// Compile and admit one or more chapters in `src`, persisting all
     /// definitions, notations, precedence rules, and derived rules into `self`.
     /// Fully transactional: if any statement or seal fails, `self` is rolled
@@ -282,6 +309,7 @@ impl GeneralSession {
         let saved_verbatim_len = self.verbatim_sources.len();
         let saved_fb = self.fillback_counter;
         let saved_carry = self.carry.clone();
+        let saved_library_len = self.library_units.len();
         let mut store_touched = false;
 
         let res = self.compile_inner(src, &mut store_touched);
@@ -295,7 +323,11 @@ impl GeneralSession {
             self.fillback_counter = saved_fb;
             self.carry = saved_carry;
             self.verbatim_sources.truncate(saved_verbatim_len);
-            if store_touched || self.chapters.len() > saved_chapters_len {
+            if store_touched
+                || self.chapters.len() > saved_chapters_len
+                || self.library_units.len() > saved_library_len
+            {
+                self.library_units.truncate(saved_library_len);
                 self.chapters.truncate(saved_chapters_len);
                 if let Err(rb_err) = self.rebuild_store_from_chapters() {
                     return Err(GeneralError::new(
@@ -317,6 +349,9 @@ impl GeneralSession {
         if self.with_bootstrap {
             admit_source(&mut store, &mut table, BOOTSTRAP_WENZ, Skin::Zh, &mut fuel)
                 .map_err(|e| GeneralError::new("E-GEN-ROLLBACK", 0, format!("回滚基础库失败: {e}")))?;
+        }
+        if let Some(lib) = &self.library {
+            lib.replay(&self.library_units, &mut store, &mut table, &mut library_fuel())?;
         }
         for ch in &self.chapters {
             let units = parse_wenz(&ch.canonical_zh_wenz, Skin::Zh)
@@ -415,6 +450,7 @@ impl GeneralSession {
             active_derived_rules,
             active_implicits: self.implicits.clone(),
             imported_chapters: self.imported_chapters.clone(),
+            library_units: self.library_units.clone(),
         }
     }
 
@@ -444,11 +480,119 @@ impl GeneralSession {
             }
             return Ok(());
         }
-        Err(GeneralError::new(
-            "E-GEN-IMPORT",
-            pos,
-            format!("未知引入模块「{name}」（可引入「通用记法」或本会话已封存的篇名）"),
-        ))
+        self.import_from_library(draft, name, pos)
+    }
+
+    /// `引 裂蕴。`: admit the library unit that declares the word (or has that id or
+    /// label) together with the units it rests on.
+    fn import_from_library(&mut self, draft: &ChapterDraft, name: &str, pos: usize) -> R<()> {
+        let at = |e: GeneralError| GeneralError { pos, ..e };
+        let mut lib = match &self.library {
+            Some(l) => l.clone(),
+            None => Rc::new(Library::native().map_err(at)?),
+        };
+        let mut found = lib.find(name);
+        while found.is_none() && lib.public_loaded() < self.public_limit {
+            lib = Rc::new(lib.with_next_public().map_err(at)?);
+            found = lib.find(name);
+        }
+        self.library = Some(lib.clone());
+        let Some(idx) = found else {
+            return Err(GeneralError::new(
+                "E-GEN-IMPORT",
+                pos,
+                format!("未知引入「{name}」（可引入「通用记法」、本会话已封存的篇名，或公共库中的字与单元名）"),
+            ));
+        };
+        if !self.with_bootstrap {
+            return Err(GeneralError::new("E-GEN-IMPORT", pos, "空会话未载入基础库，不能引公共库"));
+        }
+        if lib.unit(idx).preloaded {
+            return Ok(());
+        }
+        if self.library_units.is_empty() {
+            let late = if draft.decls.iter().any(|d| d.rec_name.is_some()) {
+                "要写在本篇第一个「立型」之前"
+            } else if self.table.inductive_count() != lib.preloaded_inductives() {
+                "来得太晚：同一会话里，前面的篇已经「立型」而没有引过公共库。把引库的篇放到最前面，或另开会话"
+            } else {
+                ""
+            };
+            if !late.is_empty() {
+                return Err(GeneralError::new("E-GEN-IMPORT-LATE", pos, format!("「引 {name}」{late}")));
+            }
+        }
+        let closure = lib.closure(idx);
+        let need: Vec<usize> = closure
+            .iter()
+            .copied()
+            .filter(|&i| !self.library_units.iter().any(|u| u.id == lib.unit(i).ast.id))
+            .collect();
+        for &i in &need {
+            let unit = &lib.unit(i).ast;
+            let taken = |w: &&str| {
+                self.table.lookup(w).is_some()
+                    || find_prior_decl_idx(&draft.decls, w).is_some()
+                    || self.carry.states(w)
+                    || self.notations.is_operator(w)
+            };
+            if let Some(w) = unit_words(unit).find(taken) {
+                return Err(GeneralError::new(
+                    "E-GEN-IMPORT-NAME",
+                    pos,
+                    format!("「引 {name}」要带入单元「{}」，其中的「{w}」本文已另有所指", unit.zh_label),
+                ));
+            }
+        }
+        let mut fuel = library_fuel();
+        for &i in &need {
+            let admitted = lib.admit(i, &mut self.store, &mut self.table, &mut fuel).map_err(at)?;
+            self.library_units.push(admitted);
+            self.known_words.extend(unit_words(&lib.unit(i).ast).map(String::from));
+        }
+        // Also for units that were here before this text asked for them.
+        for &i in &closure {
+            for (k, v) in &lib.unit(i).implicits {
+                self.implicits.entry(k.clone()).or_insert_with(|| v.clone());
+            }
+        }
+        let label = &lib.unit(idx).ast.zh_label;
+        if !self.imported_chapters.iter().any(|s| s == label) {
+            self.imported_chapters.push(label.clone());
+        }
+        Ok(())
+    }
+
+    /// Admit the library units a finished bundle rests on, and return every name that
+    /// bundle could use without declaring it: `bootstrap_names` and the units' words.
+    fn admit_recorded_library(
+        &mut self,
+        recorded: &[LibraryUnit],
+        bootstrap_names: &BTreeSet<String>,
+    ) -> R<BTreeSet<String>> {
+        let mut given = bootstrap_names.clone();
+        if recorded.is_empty() {
+            return Ok(given);
+        }
+        let mut lib = match &self.library {
+            Some(l) => l.clone(),
+            None => Rc::new(Library::native()?),
+        };
+        while lib.public_loaded() < self.public_limit && recorded.iter().any(|u| lib.find(&u.id).is_none()) {
+            lib = Rc::new(lib.with_next_public()?);
+        }
+        lib.replay(recorded, &mut self.store, &mut self.table, &mut library_fuel())?;
+        for u in recorded {
+            if let Some(i) = lib.find(&u.id) {
+                given.extend(unit_words(&lib.unit(i).ast).map(String::from));
+            }
+            if !self.library_units.contains(u) {
+                self.library_units.push(u.clone());
+            }
+        }
+        self.known_words.extend(given.iter().cloned());
+        self.library = Some(lib);
+        Ok(given)
     }
 
     fn process_statement(&mut self, draft: &mut ChapterDraft, stmt: Stmt, pos: usize) -> R<()> {
@@ -1668,8 +1812,8 @@ impl GeneralSession {
             .collect::<Vec<_>>()
             .join("\n");
 
-        let zh_ids = reload_wenz_ids(self.with_bootstrap, &zh_all, Skin::Zh)?;
-        let en_ids = reload_wenz_ids(self.with_bootstrap, &en_all, Skin::En)?;
+        let zh_ids = self.reload_wenz_ids(&zh_all, Skin::Zh)?;
+        let en_ids = self.reload_wenz_ids(&en_all, Skin::En)?;
 
         if zh_ids.len() != self.chapters.len() || en_ids.len() != self.chapters.len() {
             return Err(GeneralError::new("E-GEN-DUAL", 0, "双语独立回读篇数不一致"));
@@ -1685,28 +1829,31 @@ impl GeneralSession {
         }
         Ok(())
     }
-}
 
-fn reload_wenz_ids(with_bootstrap: bool, src: &str, skin: Skin) -> R<Vec<(String, FaceId, RootId)>> {
-    let mut store = Store::new(WenLiLaw);
-    let mut table = SkinSideTable::new();
-    let mut fuel = Fuel::new(STEP_BUDGET);
-    if with_bootstrap {
-        admit_source(&mut store, &mut table, BOOTSTRAP_WENZ, Skin::Zh, &mut fuel)
-            .map_err(|e| GeneralError::new("E-GEN-DUAL", 0, format!("独立回读基础库失败: {e}")))?;
+    fn reload_wenz_ids(&self, src: &str, skin: Skin) -> R<Vec<(String, FaceId, RootId)>> {
+        let mut store = Store::new(WenLiLaw);
+        let mut table = SkinSideTable::new();
+        let mut fuel = Fuel::new(STEP_BUDGET);
+        if self.with_bootstrap {
+            admit_source(&mut store, &mut table, BOOTSTRAP_WENZ, Skin::Zh, &mut fuel)
+                .map_err(|e| GeneralError::new("E-GEN-DUAL", 0, format!("独立回读基础库失败: {e}")))?;
+        }
+        if let Some(lib) = &self.library {
+            lib.replay(&self.library_units, &mut store, &mut table, &mut library_fuel())?;
+        }
+        let units = parse_wenz(src, skin)
+            .map_err(|e| GeneralError::new("E-GEN-DUAL", 0, format!("独立回读解析失败: {e}")))?;
+        let mut out = Vec::with_capacity(units.len());
+        for u in units {
+            let receipt = admit_unit(&mut store, &mut table, &u, &mut fuel)
+                .map_err(|e| GeneralError::new("E-GEN-DUAL", 0, format!("独立回读核验失败: {e}")))?;
+            let zi = store
+                .get(receipt.face)
+                .ok_or_else(|| GeneralError::new("E-GEN-DUAL", 0, "独立回读缺失单元"))?;
+            out.push((u.id, zi.face_hash(), zi.root()));
+        }
+        Ok(out)
     }
-    let units = parse_wenz(src, skin)
-        .map_err(|e| GeneralError::new("E-GEN-DUAL", 0, format!("独立回读解析失败: {e}")))?;
-    let mut out = Vec::with_capacity(units.len());
-    for u in units {
-        let receipt = admit_unit(&mut store, &mut table, &u, &mut fuel)
-            .map_err(|e| GeneralError::new("E-GEN-DUAL", 0, format!("独立回读核验失败: {e}")))?;
-        let zi = store
-            .get(receipt.face)
-            .ok_or_else(|| GeneralError::new("E-GEN-DUAL", 0, "独立回读缺失单元"))?;
-        out.push((u.id, zi.face_hash(), zi.root()));
-    }
-    Ok(out)
 }
 
 /// Mark telescope variables that survive reduction of this proof. Visit arguments
@@ -5545,9 +5692,13 @@ pub(crate) fn run_compare_independent_authors(
 
     let mut joint = GeneralSession::with_bootstrap()?;
     let bootstrap_names: BTreeSet<String> = joint.table.all_names().map(String::from).collect();
+    // A library word keeps its name on the side that imported it; a word of the same
+    // name that the other author declared is still that author's own.
+    let given_a = joint.admit_recorded_library(&bundle_a.library_units, &bootstrap_names)?;
+    let given_b = joint.admit_recorded_library(&bundle_b.library_units, &bootstrap_names)?;
 
-    let (units_a, map_a) = load_and_rename_corpus(&bundle_a, "甲__", "authorA__", "A-", &bootstrap_names)?;
-    let (units_b, map_b) = load_and_rename_corpus(&bundle_b, "乙__", "authorB__", "B-", &bootstrap_names)?;
+    let (units_a, map_a) = load_and_rename_corpus(&bundle_a, "甲__", "authorA__", "A-", &given_a)?;
+    let (units_b, map_b) = load_and_rename_corpus(&bundle_b, "乙__", "authorB__", "B-", &given_b)?;
 
     let mut fuel = Fuel::new(STEP_BUDGET);
     for u in units_a {
@@ -5563,12 +5714,14 @@ pub(crate) fn run_compare_independent_authors(
         push_admitted_chapter(&mut joint, u, receipt.face)?;
     }
 
-    let mapped_a = map_a.get(symbol_a).cloned().ok_or_else(|| {
-        GeneralError::new("E-GEN-CMP", 0, format!("甲稿中未找到声明「{}」", symbol_a))
-    })?;
-    let mapped_b = map_b.get(symbol_b).cloned().ok_or_else(|| {
-        GeneralError::new("E-GEN-CMP", 0, format!("乙稿中未找到声明「{}」", symbol_b))
-    })?;
+    let locate = |map: &BTreeMap<String, String>, given: &BTreeSet<String>, symbol: &str, who: &str| {
+        map.get(symbol)
+            .cloned()
+            .or_else(|| (given.contains(symbol) && !bootstrap_names.contains(symbol)).then(|| String::from(symbol)))
+            .ok_or_else(|| GeneralError::new("E-GEN-CMP", 0, format!("{who}稿中未找到声明「{symbol}」")))
+    };
+    let mapped_a = locate(&map_a, &given_a, symbol_a, "甲")?;
+    let mapped_b = locate(&map_b, &given_b, symbol_b, "乙")?;
 
     let proof_thm = if let Some((proof_src, thm_name)) = equiv_proof_chapter {
         joint.compile(proof_src)?;
@@ -5625,18 +5778,17 @@ fn push_admitted_chapter(session: &mut GeneralSession, u: UnitAst, face: FaceId)
 }
 
 fn record_unit_words(words: &mut BTreeSet<String>, unit: &UnitAst) {
-    for d in &unit.decls {
-        words.insert(d.name.zh.clone());
-        words.insert(d.name.en.clone());
-        if let Some(r) = &d.rec_name {
-            words.insert(r.zh.clone());
-            words.insert(r.en.clone());
-        }
-        for c in &d.ctors {
-            words.insert(c.name.zh.clone());
-            words.insert(c.name.en.clone());
-        }
-    }
+    words.extend(unit_words(unit).map(String::from));
+}
+
+/// Every name a unit declares, both editions, recursors and constructors included.
+pub(crate) fn unit_words(unit: &UnitAst) -> impl Iterator<Item = &str> {
+    unit.decls.iter().flat_map(|d| {
+        core::iter::once(&d.name)
+            .chain(d.rec_name.iter())
+            .chain(d.ctors.iter().map(|c| &c.name))
+            .flat_map(|n| [n.zh.as_str(), n.en.as_str()])
+    })
 }
 
 fn load_and_rename_corpus(
@@ -5890,7 +6042,7 @@ fn find_prior_decl_idx(prior_decls: &[DeclAst], name: &str) -> Option<usize> {
     })
 }
 
-fn collect_decl_free_refs(d: &DeclAst, out: &mut BTreeSet<String>) {
+pub(crate) fn collect_decl_free_refs(d: &DeclAst, out: &mut BTreeSet<String>) {
     let mut bound = BTreeSet::new();
     for p in &d.params {
         collect_term_free_ast_refs(&p.ty, &bound, out);
@@ -5910,7 +6062,7 @@ fn collect_decl_free_refs(d: &DeclAst, out: &mut BTreeSet<String>) {
     }
 }
 
-fn collect_term_free_ast_refs(t: &Term, bound: &BTreeSet<String>, out: &mut BTreeSet<String>) {
+pub(crate) fn collect_term_free_ast_refs(t: &Term, bound: &BTreeSet<String>, out: &mut BTreeSet<String>) {
     match t {
         Term::Prop | Term::Type(_) | Term::Sort(_) => {}
         Term::Ident(s) | Term::Inst { name: s, .. } => {

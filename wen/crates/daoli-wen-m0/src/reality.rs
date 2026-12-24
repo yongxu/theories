@@ -23,7 +23,7 @@ use daoli_wen_dong::{
 };
 use daoli_wen_li::{WenLiLaw, Xing};
 use daoli_wen_skin::classical::general::{
-    GeneralBundle, GeneralError, GeneralSession, BOOTSTRAP_WENZ,
+    replay_library, GeneralBundle, GeneralError, GeneralSession, BOOTSTRAP_WENZ,
 };
 use daoli_wen_skin::{admit_source, unit_to_wenz, Skin, SkinError, SkinSideTable};
 use daoli_wen_ti::sha256::Sha256;
@@ -382,7 +382,8 @@ impl GroundedStore {
 
     /// Compile `.gwen` (General Wen) source via [`GeneralSession::with_bootstrap`] and admit
     /// `BOOTSTRAP_WENZ` once (if neither `"同"` nor `"数"` is already resolvable in `self.names`)
-    /// followed by each compiled chapter's `canonical_zh_wenz` with `Skin::Zh`.
+    /// followed by the library units it imported and each compiled chapter's
+    /// `canonical_zh_wenz` with `Skin::Zh`.
     pub fn admit_gwen(
         &mut self,
         source: &str,
@@ -393,6 +394,7 @@ impl GroundedStore {
         if self.names.item_by_name("同").is_none() && self.names.item_by_name("数").is_none() {
             admit_source(&mut self.store, &mut self.names, BOOTSTRAP_WENZ, Skin::Zh, fuel)?;
         }
+        replay_library(&bundle.library_units, &mut self.store, &mut self.names, fuel)?;
         for ch in &bundle.chapters {
             admit_source(
                 &mut self.store,

@@ -7,6 +7,7 @@
 //! - `wen_general diff-bundles <fileA> <fileB> [--json]`
 //! - `wen_general split <file> --cand-a <A> --cand-b <B> --obs <label:obsA:obsB[:s1,s2|s3,s4]> [--obs ...]`
 //! - `wen_general ask <file>`
+//! - `wen_general library [word]` (what `引` can reach)
 //! - `wen_general grammar-check [--json]`
 //! - `wen_general focus --entry <id:domain:depth:weight[:origin]>... [--hint-domain <d>] [--hint-id <id>] [--json]`
 //! - `wen_general drift --step <low:high[:obs_x=verdict,...]>... [--track-state <x>] [--json]`
@@ -16,7 +17,7 @@ use std::process;
 
 use daoli_wen_skin::classical::general::{
     analyze_concept_split, compare_bundles, compare_independent_authors, compile_chapters,
-    compile_document, render_carried, render_chapter_readable, DriftFinding, EquivalenceVerdict, ExactRat,
+    compile_document, library_index, render_carried, render_chapter_readable, DriftFinding, EquivalenceVerdict, ExactRat,
     FocusEntry, FocusOrigin, FocusResolution, FocusStack, GeneralSession, GradableDriftTracker,
     GradableVerdict, ScaleObservation, SingleCharGrammarRegistry, ThresholdBand,
     EXCLUDED_PRAGMATIC_SCOPES,
@@ -30,6 +31,7 @@ fn usage() -> ! {
          wen_general diff-bundles <fileA> <fileB> [--json]\n  \
          wen_general split <file> --cand-a <A> --cand-b <B> --obs <label:obsA:obsB[:s1,s2|s3,s4]> [--obs ...]\n  \
          wen_general ask <file>\n  \
+         wen_general library [word]\n  \
          wen_general grammar-check [--json]\n  \
          wen_general focus --entry <id:domain:depth:weight[:origin]>... [--hint-domain <d>] [--hint-id <id>] [--json]\n  \
          wen_general drift --step <low:high[:obs_x=verdict,...]>... [--track-state <x>] [--json]"
@@ -114,6 +116,7 @@ fn main() {
         "diff-bundles" => cmd_diff_bundles(&args[1..]),
         "split" => cmd_split(&args[1..]),
         "ask" => cmd_ask(&args[1..]),
+        "library" => cmd_library(&args[1..]),
         "grammar-check" => cmd_grammar_check(&args[1..]),
         "focus" => cmd_focus(&args[1..]),
         "drift" => cmd_drift(&args[1..]),
@@ -500,6 +503,36 @@ fn cmd_ask(args: &[String]) {
                 println!("  类 {} ({}): {}", cls.class_id, cls.representative, cls.groupings.join(" | "));
             }
         }
+    }
+}
+
+/// Every library unit, or the one that declares `word`.
+fn cmd_library(args: &[String]) {
+    if args.len() > 1 {
+        usage();
+    }
+    let index = library_index().unwrap_or_else(|e| {
+        eprintln!("{e}");
+        process::exit(1);
+    });
+    let mut shown = 0;
+    for u in &index {
+        if let Some(w) = args.first() {
+            if !u.names.contains(w) {
+                continue;
+            }
+        }
+        shown += 1;
+        let how = if u.preloaded { "（常备，不必引）" } else { "" };
+        println!("{} 「{}」{how}", u.id, u.label);
+        if !u.rests_on.is_empty() {
+            println!("  依 {}", u.rests_on.join(" "));
+        }
+        println!("  字 {}", u.words.join(" "));
+    }
+    if shown == 0 {
+        eprintln!("公共库中没有「{}」", args.first().map_or("", String::as_str));
+        process::exit(1);
     }
 }
 

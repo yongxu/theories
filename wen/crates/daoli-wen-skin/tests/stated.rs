@@ -976,3 +976,16 @@ fn a_chain_too_long_is_refused_and_not_a_crash() {
 fn no_variable_of_a_proof_takes_a_word() {
     accepted(&format!("{FISH}律曰 甲|a : 有鱼 → 有鱼 证 := λ (有鱼 : has_fish) => (λ (h : has_fish) => h) 有鱼。"));
 }
+
+#[test]
+fn a_word_of_the_library_is_carried_like_any_other() {
+    let with = |what: &str| format!("引 限裂。\n{}", says(what));
+    let split = "裂蕴 (λ (x : 数) => x) (λ (x : 数) => x = 0)";
+    refused(&with(&format!("明年 (有鱼 ∧ {split})")), "没有说到「今」，把「今」改指别处");
+    accepted(&with(&format!("(明年 有鱼) → {split} → (今年 有鱼)")));
+    let told = format!("引 限裂。\n{FISH}定义 混|blurred : 理境 := 裂蕴 (在 今) (获 今)。");
+    reads_back(&format!("{told}\n律曰 甲|a : (明年 混) → (明年 混) 证 := λ (h : _) => h。"));
+    // Neither takes the name of the other.
+    refused(&format!("设 裂蕴 : 理境。\n{told}"), "其中的「裂蕴」本文已另有所指");
+    refused(&told.replace("设 今 ", "设 裂蕴 : 理境。\n设 今 "), "「裂蕴」已有定义");
+}
