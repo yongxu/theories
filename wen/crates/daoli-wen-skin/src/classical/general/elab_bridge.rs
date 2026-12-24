@@ -543,6 +543,14 @@ impl GeneralSession {
                     format!("「引 {name}」要带入单元「{}」，其中的「{w}」本文已另有所指", unit.zh_label),
                 ));
             }
+            // Whoever writes 「引 倍」 knows that 倍 is now the library's.
+            if let Some(w) = unit_words(unit).find(|w| *w != name && self.carry.ended(w)) {
+                return Err(GeneralError::new(
+                    "E-GEN-IMPORT-NAME",
+                    pos,
+                    format!("「引 {name}」要带入单元「{}」，其中也有「{w}」，与前面一篇所说的「{w}」不是一回事；请给前面的换个名字，或直接写「引 {w}」", unit.zh_label),
+                ));
+            }
         }
         let mut fuel = library_fuel();
         for &i in &need {

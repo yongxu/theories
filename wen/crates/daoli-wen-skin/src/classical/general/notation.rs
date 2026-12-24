@@ -536,6 +536,16 @@ impl NotationTable {
             .chain(self.mixfix.iter().map(|m| (m.raw_pattern.as_str(), &m.body)))
     }
 
+    /// Every sign and every word of a phrase in force.
+    pub(super) fn signs(&self) -> BTreeSet<String> {
+        let ops = self.prefix.keys().chain(self.infix.keys()).chain(self.postfix.keys());
+        let words = self.mixfix.iter().flat_map(|m| &m.parts).filter_map(|p| match p {
+            MixfixPart::Lit(w) => Some(w),
+            MixfixPart::Hole(_) => None,
+        });
+        ops.chain(words).cloned().collect()
+    }
+
     /// Take back every 记法 and 句曰 whose body `gone` picks out. Returns the infix signs
     /// that no longer are one.
     pub(super) fn withdraw(&mut self, gone: impl Fn(&GenTerm) -> bool) -> Vec<String> {
@@ -544,12 +554,7 @@ impl NotationTable {
         self.infix.retain(|_, o| !gone(&o.body));
         self.postfix.retain(|_, o| !gone(&o.body));
         self.mixfix.retain(|m| !gone(&m.body));
-        let ops = self.prefix.keys().chain(self.infix.keys()).chain(self.postfix.keys());
-        let words = self.mixfix.iter().flat_map(|m| &m.parts).filter_map(|p| match p {
-            MixfixPart::Lit(w) => Some(w),
-            MixfixPart::Hole(_) => None,
-        });
-        self.symbols = ops.chain(words).cloned().collect();
+        self.symbols = self.signs();
         before.into_iter().filter(|s| !self.infix.contains_key(s)).collect()
     }
 

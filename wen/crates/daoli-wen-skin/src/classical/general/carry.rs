@@ -108,6 +108,9 @@ pub(super) struct Carry {
     /// Words that say themselves of what they speak (`定义 起初有鱼 := 改 今 为 数零; 有鱼`), and
     /// carry nothing.
     settled: Names,
+    /// What the chapters before had stated, and the signs that ended with it. The text knows
+    /// these names, though they stand for nothing any more.
+    ended: Names,
 }
 
 /// A note on one statement, until the chapter is sealed.
@@ -128,6 +131,11 @@ impl Carry {
     /// Has the chapter stated `name`?
     pub(super) fn states(&self, name: &str) -> bool {
         self.find(name).is_some()
+    }
+
+    /// Did a chapter before use `name` for something that ended with it?
+    pub(super) fn ended(&self, name: &str) -> bool {
+        self.ended.contains(name)
     }
 
     /// Collect the variables that `t`, a proof, comes to need: a premise that is only handed
@@ -1451,7 +1459,9 @@ impl<'a> Writer<'a> {
         }
         match word {
             GenTerm::Ident(name) if self.scope.iter().any(|l| l.said == *name) => None,
-            GenTerm::Ident(name) | GenTerm::Word(name) | GenTerm::Inst { name, .. } => Some((name, given)),
+            GenTerm::Ident(name) | GenTerm::Word(name) => Some((name, given)),
+            // `(@ 泰) 国 秦` says what `泰 秦` leaves out.
+            GenTerm::Inst { name, .. } => Some((name, given.saturating_sub(self.session.unwritten(name)))),
             _ => None,
         }
     }
@@ -1490,7 +1500,7 @@ impl<'a> Writer<'a> {
                 own = true;
                 Some(v.clone())
             }
-            (GenTerm::App { .. } | GenTerm::Ident(_) | GenTerm::Word(_), Some((name, given))) => {
+            (GenTerm::App { .. } | GenTerm::Ident(_) | GenTerm::Word(_) | GenTerm::Inst { .. }, Some((name, given))) => {
                 let carries = self.carry.words.contains_key(name) || self.carry.find(name).is_some();
                 // 大旱, defined by nothing that is stated; 国泰 秦.
                 let plain = !carries && !self.carry.settled.contains(name) && match given {
@@ -2245,17 +2255,22 @@ impl GeneralSession {
         (!unfolds).then(|| name.clone())
     }
 
+    /// How many of what the word `name` asks for its readers do not see (`{x : T}`).
+    fn unwritten(&self, name: &str) -> usize {
+        self.implicits.get(name).map_or(0, |mask| mask.iter().filter(|m| **m).count())
+    }
+
     /// With how many things after it the word `name`, which rests on nothing stated, is a
     /// sentence. Its parameters in braces are not written.
     fn says_after(&self, prior: &[DeclAst], name: &str) -> Option<usize> {
-        let unwritten = self.implicits.get(name).map_or(0, |mask| mask.iter().filter(|m| **m).count());
+        let unwritten = self.unwritten(name);
         if let Some(i) = find_prior_decl_idx(prior, name) {
             let decl = Some(&prior[i]).filter(|d| d.name.is(name))?;
             return (decl.params.len() + self.sentence_after(&prior[..i], &decl.ty)?).checked_sub(unwritten);
         }
         let NameRef::Item { face, item } = self.table.lookup(name)? else { return None };
         let unit = self.store.get(face)?;
-        match ends_in(unit, unit.items().get(usize::from(item.0))?.sig)? {
+        match self.ends_in(unit, unit.items().get(usize::from(item.0))?.sig, 0)? {
             (after, End::Sentence) => after.checked_sub(unwritten),
             _ => None,
         }
@@ -2301,12 +2316,38 @@ impl GeneralSession {
         }
         let NameRef::Item { face, item } = self.table.lookup(name)? else { return None };
         let unit = self.store.get(face)?;
-        let Body::Shown(mut at) = unit.items().get(usize::from(item.0))?.body else { return None };
-        for _ in 0..given {
-            let Xing::Lam { body, .. } = unit.nodes().get(at.0 as usize)? else { return None };
-            at = *body;
+        let Body::Shown(at) = unit.items().get(usize::from(item.0))?.body else { return None };
+        self.ends_in(unit, at, given)
+    }
+
+    /// The same for `at` in `unit`, with `given` things after it.
+    fn ends_in<'z>(&'z self, mut unit: &'z daoli_wen_ti::Zi<Xing>, mut at: daoli_wen_ti::Local, mut given: usize) -> Option<(usize, End)> {
+        let mut after = 0;
+        loop {
+            match unit.nodes().get(at.0 as usize)? {
+                Xing::App { fun, .. } => (at, given) = (*fun, given + 1),
+                Xing::Lam { body, .. } if given > 0 => (at, given) = (*body, given - 1),
+                Xing::Pi { cod, .. } if given == 0 => (at, after) = (*cod, after + 1),
+                Xing::Sort(level) if given == 0 => {
+                    let mut fuel = Fuel::new(STEP_BUDGET);
+                    let sentence = level_is_always_zero(level, &mut fuel).ok()?;
+                    return Some((after, if sentence { End::Sentence } else { End::Kind }));
+                }
+                Xing::ItemRef { item, .. } => match unit.items().get(usize::from(item.0))?.body {
+                    Body::Shown(body) => at = body,
+                    _ => return None,
+                },
+                Xing::Ext { import, .. } => {
+                    let from = unit.imports().get(usize::from(import.0))?;
+                    unit = self.store.get(from.face)?;
+                    match unit.items().get(usize::from(from.item.0))?.body {
+                        Body::Shown(body) => at = body,
+                        _ => return None,
+                    }
+                }
+                _ => return None,
+            }
         }
-        ends_in(unit, at)
     }
 
     /// Read the body of a 记法 or 句曰 as its author's own sentence.
@@ -2322,7 +2363,14 @@ impl GeneralSession {
             return no(format!("「{name}」已经设过了"));
         }
         if self.known_words.contains(&name) {
-            return no(format!("「{name}」已有定义，不能再作所设的名字"));
+            let from = match self.table.lookup(&name) {
+                Some(NameRef::Item { face, .. } | NameRef::Ctor { face, .. } | NameRef::Rec { face, .. }) => {
+                    self.library_units.iter().find(|u| u.face == face)
+                }
+                None => None,
+            };
+            let from = from.map_or_else(String::new, |u| format!("，是「引」带来的单元 {} 里的词", u.id));
+            return no(format!("「{name}」已有定义{from}，不能再作所设的名字"));
         }
         let rules = self.derived_rules.values().filter_map(|r| Some((r.name.as_str(), r.body.as_ref()?)));
         for (says, body) in self.notations.bodies().chain(rules) {
@@ -2535,14 +2583,18 @@ impl GeneralSession {
         let mut carry = core::mem::take(&mut self.carry);
         self.carry.past = core::mem::take(&mut carry.past);
         self.carry.settled = core::mem::take(&mut carry.settled);
+        self.carry.ended = core::mem::take(&mut carry.ended);
         if carry.stated.is_empty() {
             return (Vec::new(), Vec::new());
         }
         self.notations.mark_blanks = false;
+        let signs = self.notations.signs();
         for sign in self.notations.withdraw(|body| carry.is_in(body)) {
             self.prec.forget(&sign);
         }
+        self.carry.ended.extend(signs.difference(&self.notations.signs()).cloned());
         for s in &carry.stated {
+            self.carry.ended.insert(s.name.clone());
             self.known_words.remove(&s.name);
         }
         self.carry.past.extend(carry.words.iter().map(|(word, c)| (word.clone(), c.takes.clone())));
@@ -2560,7 +2612,7 @@ impl GeneralSession {
         });
         let done = done.collect();
         let stated = carry.stated.into_iter().map(|s| StatedThing {
-            says: render_term_readable_with_implicits(&Plain::to_print(notes).term(&s.term), notes, prec, implicits),
+            says: render_term_readable_with_implicits(&Plain::to_print(notes, implicits).term(&s.term), notes, prec, implicits),
             name: s.name,
             source: s.source,
             premise: s.premise,
@@ -2750,26 +2802,6 @@ enum End {
     Sentence,
     /// `鱼 : Type 0`: a kind of things.
     Kind,
-}
-
-/// See [`GeneralSession::ends`].
-fn ends_in(unit: &daoli_wen_ti::Zi<Xing>, mut at: daoli_wen_ti::Local) -> Option<(usize, End)> {
-    let mut after = 0;
-    loop {
-        match unit.nodes().get(at.0 as usize)? {
-            Xing::Pi { cod, .. } => (at, after) = (*cod, after + 1),
-            Xing::Sort(level) => {
-                let mut fuel = Fuel::new(STEP_BUDGET);
-                let sentence = level_is_always_zero(level, &mut fuel).ok()?;
-                return Some((after, if sentence { End::Sentence } else { End::Kind }));
-            }
-            Xing::ItemRef { item, .. } => match unit.items().get(usize::from(item.0))?.body {
-                Body::Shown(body) => at = body,
-                _ => return None,
-            },
-            _ => return None,
-        }
-    }
 }
 
 /// Is it a kind of things, or something that is said (`鱼 : Type 0`, `在 : 数 → 鱼 → 理境`)?

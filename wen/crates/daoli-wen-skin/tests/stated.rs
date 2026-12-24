@@ -987,5 +987,37 @@ fn a_word_of_the_library_is_carried_like_any_other() {
     reads_back(&format!("{told}\n律曰 甲|a : (明年 混) → (明年 混) 证 := λ (h : _) => h。"));
     // Neither takes the name of the other.
     refused(&format!("设 裂蕴 : 理境。\n{told}"), "其中的「裂蕴」本文已另有所指");
-    refused(&told.replace("设 今 ", "设 裂蕴 : 理境。\n设 今 "), "「裂蕴」已有定义");
+    refused(&told.replace("设 今 ", "设 裂蕴 : 理境。\n设 今 "), "「裂蕴」已有定义，是「引」带来的单元");
+    // Nor when the chapter that stated it is over, unless the library's is asked for by name.
+    let next = "设 倍 : 数 → 数。 律曰 一|t1 : 倍 3 = 倍 3 证 := 展。\n续篇 S2 「后」 「Next」。\n引 因网。\n律曰 二|t2 : 倍 3 = 6 证 := 展。";
+    refused(next, "与前面一篇所说的「倍」不是一回事");
+    accepted(&next.replace("引 因网", "引 倍"));
+    refused(&next.replace("设 倍 : 数 → 数。", "设 今 : 数。 记法 前缀 倍 〔x〕 := 今 + 〔x〕。"), "与前面一篇所说的「倍」不是一回事");
+}
+
+#[test]
+fn a_word_is_a_sentence_whatever_it_leaves_out() {
+    let left = "没有说到「今」，把「今」改指别处";
+    let calm = |what: &str| says(what).replacen("律曰", "定义 国泰|calm 设阶 u {物 : Type u} (x : 物) : 理境 := x = x。\n律曰", 1);
+    refused(&calm("明年 (有鱼 ∧ 国泰 3)"), left);
+    refused(&calm("明年 (有鱼 ∧ (@ 国泰 0) 数 3)"), left);
+    accepted(&calm("(明年 有鱼) ∧ (今年 ((@ 国泰 0) 数 今))"));
+    // Its type has a name, here or in a chapter before, or in the library.
+    let next = "定义 动向|Move (物 : Type 0) : Type 0 := 物 → 物 → 理境。 定义 后随|follows : 动向 数 := λ (a : 数) (b : 数) => b = 数继 a。\n";
+    let what = says("明年 (有鱼 ∧ 后随 0 1)");
+    refused(&format!("{next}{what}"), left);
+    refused(&format!("{next}续篇 S2 「后」 「Next」。\n{what}"), left);
+    refused(&format!("引 裂蕴。\n{}", says("明年 (有鱼 ∧ 图动 数继 0 1)")), left);
+}
+
+#[test]
+fn a_variable_called_like_a_word_is_printed_apart_from_it() {
+    let body = "引 裂蕴。 设 今 : 数。 设 恒常 : ∀ (顺 : 数 → 数), 顺 今 = 顺 0。 定义 早|early : 理境 := 今 = 0。
+        律曰 一|t1 (迭 : 数 → 数) (甲 : 迭 今 = 3) : 迭 今 = 3 证 := 甲。
+        律曰 二|t2 (裂蕴 : 理境) : 裂蕴 → (@ 裂蕴 0 0) 数 数 (λ (x : 数) => x) (λ (x : 数) => x = 今) → 早 → 早
+          证 := λ (_ : _) (_ : _) (h : _) => h。
+        律曰 三|t3 : (∀ (迭 : 数), 改 今 为 迭; 早) → 真 证 := λ (_ : _) => 真立。";
+    let whole = &chapter(body).carried[1].whole;
+    assert!(whole.contains("(恒常 : ∀ (顺_2 : 数 → 数), 顺_2 今 = 顺_2 0)"), "{whole}");
+    reads_back(body);
 }

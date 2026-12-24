@@ -187,7 +187,8 @@ pub fn render_carried(ch: &VerifiedChapter) -> String {
 #[derive(Default)]
 pub(super) struct Plain {
     scope: Vec<(String, String)>,
-    /// Words that are printed as signs, or numbers: a variable called so would be, too.
+    /// Words that are printed as signs, or numbers, or without all that they ask for: a
+    /// variable called so would be, too.
     signs: BTreeSet<String>,
 }
 
@@ -197,10 +198,11 @@ impl Plain {
         Self { scope: scope.collect(), signs: BTreeSet::new() }
     }
 
-    /// For a text that `notations` will print.
-    pub(super) fn to_print(notations: &NotationTable) -> Self {
+    /// For a text that `notations` and `implicits` will print.
+    pub(super) fn to_print(notations: &NotationTable, implicits: &BTreeMap<String, Vec<bool>>) -> Self {
         let own = ["合", "And", "有", "Exists", "同", "Eq", "非", "Not", "数加", "Nat.add", "数零", "Nat.zero", "数继", "Nat.succ"];
         let mut signs: BTreeSet<String> = own.into_iter().map(String::from).collect();
+        signs.extend(implicits.keys().cloned());
         signs.extend(notations.bodies().filter_map(|(_, body)| match body {
             GenTerm::App { head, .. } => match &**head {
                 GenTerm::Word(word) => Some(word.clone()),
@@ -297,7 +299,7 @@ pub(super) fn render_decl_statement(
     prec: &PrecTable,
     implicits: &BTreeMap<String, Vec<bool>>,
 ) -> String {
-    let mut plain = Plain::to_print(notations);
+    let mut plain = Plain::to_print(notations, implicits);
     let after: Vec<&Term> = core::iter::once(&d.ty).chain(&d.value).collect();
     let params = plain.binders(&d.params, &after);
     let value = d.value.as_ref().map(|v| plain.term(v));
@@ -660,8 +662,9 @@ fn match_author_mixfix<'a>(
 
 fn term_has_free_var(t: &Term, var: &str) -> bool {
     match t {
-        Term::Prop | Term::Type(_) | Term::Sort(_) | Term::Inst { .. } => false,
-        Term::Ident(s) => s == var,
+        Term::Prop | Term::Type(_) | Term::Sort(_) => false,
+        // `(@ f u)` is no variable, but one called `f` could not be told from it.
+        Term::Ident(s) | Term::Inst { name: s, .. } => s == var,
         Term::Arrow { doms, cod } => {
             doms.iter().any(|d| term_has_free_var(d, var)) || term_has_free_var(cod, var)
         }
