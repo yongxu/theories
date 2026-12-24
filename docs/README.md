@@ -101,6 +101,7 @@
 | 文档 | 语言 | 单一职责 |
 | :--- | :---: | :--- |
 | [**全局一页纸**](THE-WHOLE-PICTURE.zh.md) · [**English**](THE-WHOLE-PICTURE.md) | 中文 · EN | **第一次来先读这一页**：我们在问什么，什么站得住，什么败了，还有什么没解决 |
+| [**我们怎样求真**](HOW-WE-INQUIRE.zh.md) | 中文 | [总纲](../AGENTS.md)各条规则的理由和例子，以及当下的第一目标（这一节是草稿，待 Ren 定稿） |
 | [**`LOOP.md`**](LOOP.md) · [**`LOOP-NOTES.md`**](LOOP-NOTES.md) | EN | **对齐账本**：每条论断一行，写明答案（已证、有支持、已推翻、未定）和是否还在做。细节、数字与保留意见都在笔记里 |
 | [**实验教会了我们什么**](../empirical/README.md) · [**`TESTS.zh.md`**](../empirical/TESTS.zh.md) · [**`TESTS.md`**](../empirical/TESTS.md) | EN · 中文 | **实证**：前一页按问题讲学到了什么，以及怎样新添一项研究；后两页是每项检验一行的登记册 |
 | [**`LIVING-SEED.zh.md`**](LIVING-SEED.zh.md) · [**`LIVING-SEED.md`**](LIVING-SEED.md) | 中文 · EN | **一体之言与 10 分钟实作入口**：从同一份记录能容许的不同后果，谈 AI 对齐与共同判断 |

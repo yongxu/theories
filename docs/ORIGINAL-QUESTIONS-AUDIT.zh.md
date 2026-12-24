@@ -128,7 +128,7 @@
   - **合掉的分法怎样回来。** 靠互相听能分开两件事，当且仅当有人说前一件事的字，不同于有人说后一件事的字。两人可以不同，哪怕各人自己说这两件事都只用一个字（[`separableIff`](../formal/Dao/Core/Communication/SharedSigns.lean#L149)）。人人对两件事都用同一个字时，才要有人另造一字（[`coinedReturns`](../formal/Dao/Core/Communication/SharedSigns.lean#L172)）。
 - *现状补充（2026-12-22，关于「争」）。* 在 Crawford 与 Sobel 1982 年的模型里，私利相对共担的损失越大，信得过的词越少，直到只剩一个（[`believableIff`](../formal/Dao/Analysis/Decision/BelievableWords.lean#L211)、[`contentionSilences`](../formal/Dao/Analysis/Decision/BelievableWords.lean#L243)）。「我大于理」时，语言会失去什么，这是一个例子。它只谈一人说一人听，共担多少是给定的，没有接上关系之我的那个机制。
 
-**Q14 · 准则怎样形成。** 总纲：「要是问一个原来辨不清方向的生命怎样学会了辨路，读懂痕迹的也许还只有我们」（[#generation](../AGENTS.md#generation)）。关系之我母题也指出它的两个机制（环境选择行为模式、和的环境选择语言）从未接上，大同机制与关系本体之间「靠断言，不靠推导」（[L468–L470](../history/pieces/foundations-and-logic/theories/relational-self-and-datong/README.md#L468-L470)）。
+**Q14 · 准则怎样形成。** 总纲旧文：「要是问一个原来辨不清方向的生命怎样学会了辨路，读懂痕迹的也许还只有我们」（[我们怎样求真 #generation](HOW-WE-INQUIRE.zh.md#generation)）。关系之我母题也指出它的两个机制（环境选择行为模式、和的环境选择语言）从未接上，大同机制与关系本体之间「靠断言，不靠推导」（[L468–L470](../history/pieces/foundations-and-logic/theories/relational-self-and-datong/README.md#L468-L470)）。
 - *已收窄的回答。* 见链 IV：外部给出的停止位就能解释「何时完成」，因此成功本身不能证明思想形成。
 - *什么会迫使改口。* [FUTURES 提出的待预注册检验方案](../history/branches/organizing-action-20261216/docs/design/direction-review/organizing-action/FUTURES.md#L146-L162)（[L149](../history/branches/organizing-action-20261216/docs/design/direction-review/organizing-action/FUTURES.md#L149) 标明为检验提议，[L159](../history/branches/organizing-action-20261216/docs/design/direction-review/organizing-action/FUTURES.md#L159) 要求测试前完成预注册，尚未完成预注册）在正式预注册并跑出结果后：同样的停顿下，旧例程选出同样有用的检验，就收回推论；选不出，也只排除了那几种解释。
 - *现状补充（2026-12-21 勘误，保留基线判别，前稿见 `f2273b62de`）。* [区分定理](../formal/Dao/Alignment/Theory/DistinctionGenesis.lean#L395)说明同一粗读数下，余迹有别才可从二者的组合读出区别。[探测定理](../formal/Dao/Alignment/Theory/DistinctionGenesis.lean#L505)恰以前述组合仍相同、没有共同正确动作、已经给定操作 `p` 等为前提，判定何时能依答复及时纠偏。两者都未证自主选出 `p`。旧停止位例对相同轨迹要求相反性质，前提无法同真。修正后给出实际的两套控制器，同一初态观察多久都分不开，重置时钟、改换起点后只需观察第一步。两套规则都由作者指定。见[形式勘误](design/q14-q15-genesis-and-followability.zh.md#L28)和[为什么一次失败未必带来学习](design/WHO-CAN-CORRECT-WHOM.zh.md#first)。发现差异也推不出愿意出钱修订。[实验 A 复查](../empirical/agents/q14-q15-genesis-followability-v1/ERRATUM.md)发现三条题面捷径各自能答对 48/48 题。只比较候选预测，无需读草稿就逐题重现两个草稿组各 56/56 次选择。撤回「零泄漏」及凭此认定草稿帮助自主选题的推论。`v1` 的外部账本仍为 `0` 字节。另版冻结的 `Q14-GENESIS-V2` 其后已在三家外部模型上[跑完](../empirical/agents/l11-external-llm-v1/RESULTS.md)，草稿帮助选题一项（`K1`）在完整观测的轨道上全部判负，Gemini 多因解析失败未定。
@@ -229,7 +229,7 @@ organizing-action 从 Ren 的一句话出发：写字时我们想的是思想，
 
 把 L36 原句逐字套到我们自己身上：「若独以胜负取法，则胜者之术得传，胜者之利复以增其算力。」我们的「胜负」是通过与否，「胜者之术」是最容易变绿的做法，「算力」是共享机器的时间、Lean 编译与子代理配额。这台机器上全量运行要几小时，并让别人的检验超时：最容易变绿的线占去的算力越多，别的线越难被检验。这是字面意义上的锁定条件，不是比喻。原句也给了对策，我们照着做：
 
-1. **「器之良否，当验于用器之人。」** 一项工作的好坏，由后来者能否沿着它亲自走一遍、并据此纠正我们来判（[总纲 #shared-inquiry](../AGENTS.md#shared-inquiry)），不由绿灯数判。
+1. **「器之良否，当验于用器之人。」** 一项工作的好坏，由后来者能否沿着它亲自走一遍、并据此纠正我们来判（[我们怎样求真 #shared-inquiry](HOW-WE-INQUIRE.zh.md#shared-inquiry)），不由绿灯数判。
 2. **「所省之力未归于人，则更其法。」** 一行账本变绿，若没有改变任何人的哪一次选择，就不加行、不扩展（[总纲 #when-to-continue](../AGENTS.md#when-to-continue)；`LOOP.md` 规则 1：不超过 15 行）。
 3. **「弊虽已见，其法犹传」是要防的那一步。** 败绩已见而做法照传，正是本文 Q4、Q5 的处境。对策是让证伪向上传播（`LOOP.md` 规则 2），并保留全部败绩与红牌，而不是在下一轮重新包装。
 4. **词表要能容纳我们赢不了的结果。** 若一个标签对每次运行都一样，它就不再是测量（第四部分一）。
