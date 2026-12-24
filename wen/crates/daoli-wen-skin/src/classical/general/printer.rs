@@ -136,6 +136,9 @@ pub fn render_carried(ch: &VerifiedChapter) -> String {
         let what = if s.premise { "前提" } else { "所论" };
         let source = s.source.as_deref().map(|t| format!("　出处：{t}")).unwrap_or_default();
         out.push_str(&format!("  {what} {} : {}{source}\n", s.name, s.says));
+        for remark in &s.remarks {
+            out.push_str(&format!("    留意：{remark}\n"));
+        }
     }
     let unproved = |n: &CarryNote| match n.posited.is_empty() {
         true => None,

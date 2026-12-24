@@ -2253,7 +2253,7 @@ impl<'v> Lowerer<'v> {
                 pos,
                 format!("未展开的占位符〔{}〕", s),
             )),
-            GenTerm::Phrase(e) | GenTerm::Bracketed(e) | GenTerm::Blank { said: e, .. } => self.lower_term(univs, self_ind, sc, e, pos),
+            GenTerm::Phrase { body: e, .. } | GenTerm::Bracketed(e) | GenTerm::Blank { said: e, .. } => self.lower_term(univs, self_ind, sc, e, pos),
             GenTerm::Change { what, .. } => Err(not_stated(what, pos)),
             GenTerm::Inst { name, levels } => {
                 let mut ast_ls = Vec::with_capacity(levels.len());
@@ -2645,7 +2645,7 @@ impl<'v> Lowerer<'v> {
                     || self.term_uses_bidir(sc, body)
             }
             GenTerm::InferType(e) | GenTerm::InferCtx(e) | GenTerm::InBlank { said: e, .. }
-            | GenTerm::Phrase(e) | GenTerm::Bracketed(e) | GenTerm::Blank { said: e, .. } | GenTerm::Change { body: e, .. } => {
+            | GenTerm::Phrase { body: e, .. } | GenTerm::Bracketed(e) | GenTerm::Blank { said: e, .. } | GenTerm::Change { body: e, .. } => {
                 self.term_uses_bidir(sc, e)
             }
             GenTerm::Prop | GenTerm::Type(_) | GenTerm::Sort(_) | GenTerm::Slot(_) => false,
@@ -2884,7 +2884,7 @@ impl<'v> Lowerer<'v> {
                 pos,
                 format!("未展开的占位符〔{s}〕"),
             )),
-            GenTerm::Phrase(e) | GenTerm::Bracketed(e) | GenTerm::Blank { said: e, .. } => self.lower_term_bidir(mctx, univs, self_ind, sc, e, expected, pos),
+            GenTerm::Phrase { body: e, .. } | GenTerm::Bracketed(e) | GenTerm::Blank { said: e, .. } => self.lower_term_bidir(mctx, univs, self_ind, sc, e, expected, pos),
             GenTerm::Change { what, .. } => Err(not_stated(what, pos)),
             GenTerm::Hole | GenTerm::Omitted => {
                 let exp_ty = match expected {
@@ -6003,7 +6003,7 @@ impl TemplateUsage<'_, '_> {
     fn project(&mut self, t: &GenTerm, depth: u32) -> Result<T, String> {
         self.lowerer.sem.tick()?;
         let d = deeper(depth)?;
-        if let GenTerm::InBlank { said, .. } | GenTerm::Blank { said, .. } | GenTerm::Phrase(said) | GenTerm::Bracketed(said) = t {
+        if let GenTerm::InBlank { said, .. } | GenTerm::Blank { said, .. } | GenTerm::Phrase { body: said, .. } | GenTerm::Bracketed(said) = t {
             return self.project(said, d);
         }
         let neutral = || mk(Tm::Sort(Level::Zero));
@@ -6095,7 +6095,7 @@ impl TemplateUsage<'_, '_> {
             }
             GenTerm::Prop | GenTerm::Type(_) | GenTerm::Sort(_) | GenTerm::InferType(_)
             | GenTerm::InferCtx(_) | GenTerm::InBlank { .. } | GenTerm::Hole | GenTerm::Omitted | GenTerm::Refl
-            | GenTerm::Phrase(_) | GenTerm::Bracketed(_) | GenTerm::Blank { .. } | GenTerm::Change { .. } => {}
+            | GenTerm::Phrase { .. } | GenTerm::Bracketed(_) | GenTerm::Blank { .. } | GenTerm::Change { .. } => {}
         }
         Ok(result)
     }

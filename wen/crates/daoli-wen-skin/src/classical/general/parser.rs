@@ -23,7 +23,7 @@ use crate::MAX_PARSE_DEPTH;
 
 use super::lexer::{lex_general, GenTok, GenToken};
 use super::notation::{
-    each_part, EqJustification, EqStep, Fixity, GenArm, GenBinder, GenLevel, GenTerm,
+    EqJustification, EqStep, Fixity, GenArm, GenBinder, GenLevel, GenTerm,
     MixfixPart, MixfixTemplate, NotationTable, OpNotation,
 };
 use super::precedence::{enumerate_all_groupings, Assoc, GroupTree, PrecTable};
@@ -1583,7 +1583,7 @@ impl<'a> Parser<'a> {
             .map_err(|e| ParseError::new(e.code, self.pos(), e.msg))?;
         let mut groupings = Vec::with_capacity(trees.len());
         for tree in trees {
-            let term = self.materialize_group_tree(&tree, &operands)?;
+            let term = self.materialize_group_tree(&tree, &operands, 0)?;
             groupings.push((tree, term));
         }
         Ok(Stmt::AskReadings { univs, params, operands, operand_labels, ops, groupings })
@@ -2275,20 +2275,31 @@ impl<'a> Parser<'a> {
             .prec
             .resolve_chain(&ops)
             .map_err(|e| ParseError::new(e.code, self.pos(), e.msg))?;
-        self.materialize_group_tree(&tree, &operands)
+        self.materialize_group_tree(&tree, &operands, 0)
     }
 
-    fn materialize_group_tree(&self, tree: &GroupTree, operands: &[GenTerm]) -> R<GenTerm> {
+    /// `above`: how many signs are around it.
+    fn materialize_group_tree(&self, tree: &GroupTree, operands: &[GenTerm], above: u32) -> R<GenTerm> {
+        self.not_too_long(above)?;
         match tree {
             GroupTree::Leaf(i) => Ok(operands[*i].clone()),
             GroupTree::Node { op, left, right, .. } => {
-                let l = self.materialize_group_tree(left, operands)?;
-                let r = self.materialize_group_tree(right, operands)?;
+                let l = self.materialize_group_tree(left, operands, above + 1)?;
+                let r = self.materialize_group_tree(right, operands, above + 1)?;
                 let Some(note) = self.notations.get_infix(op) else {
                     return self.err("E-GEN-NOTE", format!("未注册的中缀记法「{}」", op));
                 };
-                Ok(self.notations.fill(&note.body, &note.slots, vec![l, r]))
+                Ok(self.notations.fill(&note.body, &note.slots, note.words(), vec![l, r]))
             }
+        }
+    }
+
+    /// Signs in a row (甲 ∧ 乙 ∧ …) stand in one another, though no bracket is written. Half as
+    /// many are already more than can be printed and read back.
+    fn not_too_long(&self, signs: u32) -> R<()> {
+        match signs > 2 * MAX_PARSE_DEPTH {
+            true => self.err("E-GEN-DEPTH", "一句里连用的符号太多，超过了上限；请分成几句，或把其中一段立成定义"),
+            false => Ok(()),
         }
     }
 
@@ -2306,7 +2317,7 @@ impl<'a> Parser<'a> {
             self.enter()?;
             let arg = self.parse_prefix_app_term(stops, stop_idents, stop_syms)?;
             self.leave();
-            return Ok(self.notations.fill(&note.body, &note.slots, vec![arg]));
+            return Ok(self.notations.fill(&note.body, &note.slots, note.words(), vec![arg]));
         }
 
         let mut head = self.parse_postfix_atom()?;
@@ -2326,6 +2337,7 @@ impl<'a> Parser<'a> {
         }
 
         // Trailing postfix notation on the whole application if present.
+        let mut signs = 0;
         while let Some(sym) = match self.peek() {
             Some(GenTok::Sym(s)) | Some(GenTok::Ident(s)) if self.notations.get_postfix(s).is_some() => {
                 Some(s.clone())
@@ -2334,7 +2346,9 @@ impl<'a> Parser<'a> {
         } {
             let note = self.notations.get_postfix(&sym).unwrap().clone();
             self.i += 1;
-            head = self.notations.fill(&note.body, &note.slots, vec![head]);
+            signs += 1;
+            self.not_too_long(signs)?;
+            head = self.notations.fill(&note.body, &note.slots, note.words(), vec![head]);
         }
 
         Ok(head)
@@ -2442,7 +2456,7 @@ impl<'a> Parser<'a> {
         } {
             let note = self.notations.get_postfix(&sym).unwrap().clone();
             self.i += 1;
-            t = self.notations.fill(&note.body, &note.slots, vec![t]);
+            t = self.notations.fill(&note.body, &note.slots, note.words(), vec![t]);
         }
         Ok(t)
     }
@@ -2463,11 +2477,7 @@ impl<'a> Parser<'a> {
         }
         let inner = self.parse_expr_until(&[GenTok::RParen])?;
         self.expect(&GenTok::RParen, "`)`")?;
-        let mut phrase = false;
-        if self.notations.mark_blanks {
-            each_part(&inner, &mut |p| phrase |= matches!(p, GenTerm::Phrase(_)));
-        }
-        Ok(if phrase { GenTerm::Bracketed(Box::new(inner)) } else { inner })
+        Ok(if self.notations.mark_blanks { GenTerm::Bracketed(Box::new(inner)) } else { inner })
     }
 
     /// An atom that is not in parentheses.

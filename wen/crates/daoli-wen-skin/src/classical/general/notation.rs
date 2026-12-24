@@ -172,14 +172,18 @@ pub enum GenTerm {
         what: Vec<(String, GenTerm)>,
         body: Box<GenTerm>,
     },
-    /// What a 记法 or 句曰 of several blanks says, with every blank still marked.
-    Phrase(Box<GenTerm>),
+    /// What a 记法 or 句曰 says, with every blank still marked. `words[i]`: it has words of its
+    /// own right before blank `i` (the last: after all blanks).
+    Phrase {
+        words: Vec<bool>,
+        body: Box<GenTerm>,
+    },
     /// What was said in blank number `at` of the nearest `Phrase`, in the order of the text.
     Blank {
         at: usize,
         said: Box<GenTerm>,
     },
-    /// Something with a phrase in it, in brackets: one sees where the phrase ends.
+    /// Something in brackets: one sees where it ends.
     Bracketed(Box<GenTerm>),
 }
 
@@ -223,6 +227,17 @@ pub struct OpNotation {
     pub body: GenTerm,
 }
 
+impl OpNotation {
+    /// Where its sign stands (see [`GenTerm::Phrase`]).
+    pub(super) fn words(&self) -> Vec<bool> {
+        match self.fixity {
+            Fixity::Prefix => vec![true, false],
+            Fixity::Infix => vec![false, true, false],
+            Fixity::Postfix => vec![false, true],
+        }
+    }
+}
+
 /// One element of a mixfix sentence template pattern.
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord)]
 pub enum MixfixPart {
@@ -239,6 +254,20 @@ pub struct MixfixTemplate {
     pub parts: Vec<MixfixPart>,
     pub slots: Vec<String>,
     pub body: GenTerm,
+}
+
+impl MixfixTemplate {
+    /// Where its own words stand, other than commas and the like (see [`GenTerm::Phrase`]).
+    pub(super) fn words(&self) -> Vec<bool> {
+        let mut words = vec![false];
+        for p in &self.parts {
+            match p {
+                MixfixPart::Lit(w) => *words.last_mut().unwrap() |= w.chars().any(char::is_alphanumeric),
+                MixfixPart::Hole(_) => words.push(false),
+            }
+        }
+        words
+    }
 }
 
 /// Canonical snapshot of a notation for bundle archival and divergence detection.
@@ -520,7 +549,7 @@ impl NotationTable {
     }
 
     /// Put `said` (what stands in each blank, in the order of the text) into `body`.
-    pub(super) fn fill(&self, body: &GenTerm, slots: &[String], said: Vec<GenTerm>) -> GenTerm {
+    pub(super) fn fill(&self, body: &GenTerm, slots: &[String], words: Vec<bool>, said: Vec<GenTerm>) -> GenTerm {
         let marked = self.mark_blanks;
         let blank = |(at, said): (usize, GenTerm)| match marked {
             true => GenTerm::Blank { at, said: Box::new(said) },
@@ -528,7 +557,7 @@ impl NotationTable {
         };
         let env = slots.iter().cloned().zip(said.into_iter().enumerate().map(blank)).collect();
         let term = instantiate_template(body, &env);
-        if marked { GenTerm::Phrase(Box::new(term)) } else { term }
+        if marked { GenTerm::Phrase { words, body: Box::new(term) } } else { term }
     }
 
     /// Snapshot all active notations in deterministic canonical order.
@@ -625,7 +654,7 @@ pub fn collect_slots(t: &GenTerm, out: &mut BTreeSet<String>) {
             collect_slots(body, out);
         }
         GenTerm::InferType(e) | GenTerm::InferCtx(e) | GenTerm::InBlank { said: e, .. }
-        | GenTerm::Phrase(e) | GenTerm::Bracketed(e) | GenTerm::Blank { said: e, .. } => {
+        | GenTerm::Phrase { body: e, .. } | GenTerm::Bracketed(e) | GenTerm::Blank { said: e, .. } => {
             collect_slots(e, out);
         }
         GenTerm::Change { what, body } => {
@@ -710,7 +739,7 @@ pub(super) fn each_part(t: &GenTerm, see: &mut dyn FnMut(&GenTerm)) {
         }
         GenTerm::Fix { ty, body, .. } => [ty, body].into_iter().for_each(|e| each_part(e, see)),
         GenTerm::InferType(e) | GenTerm::InferCtx(e) | GenTerm::InBlank { said: e, .. }
-        | GenTerm::Phrase(e) | GenTerm::Bracketed(e) | GenTerm::Blank { said: e, .. } => each_part(e, see),
+        | GenTerm::Phrase { body: e, .. } | GenTerm::Bracketed(e) | GenTerm::Blank { said: e, .. } => each_part(e, see),
         GenTerm::EqChain { start, steps } => {
             each_part(start, see);
             for st in steps {
@@ -771,7 +800,7 @@ pub(super) fn free_idents(t: &GenTerm, bound: &BTreeSet<String>, out: &mut Aroun
     match t {
         GenTerm::Hole => out.looks = true,
         GenTerm::Prop | GenTerm::Slot(_) | GenTerm::Omitted | GenTerm::Refl => {}
-        GenTerm::InBlank { said, .. } | GenTerm::Blank { said, .. } | GenTerm::Phrase(said) | GenTerm::Bracketed(said) => {
+        GenTerm::InBlank { said, .. } | GenTerm::Blank { said, .. } | GenTerm::Phrase { body: said, .. } | GenTerm::Bracketed(said) => {
             free_idents(said, bound, out);
         }
         GenTerm::Change { what, body } => {
@@ -1104,7 +1133,7 @@ fn subst_slots(
             body: Box::new(subst_slots(body, env, own, avoid)),
         },
         // Which blank is which matters where a phrase is used, not inside another's body.
-        GenTerm::Phrase(e) | GenTerm::Bracketed(e) | GenTerm::Blank { said: e, .. } => subst_slots(e, env, own, avoid),
+        GenTerm::Phrase { body: e, .. } | GenTerm::Bracketed(e) | GenTerm::Blank { said: e, .. } => subst_slots(e, env, own, avoid),
         GenTerm::Rewrite { eq, reverse, body } => GenTerm::Rewrite {
             eq: Box::new(subst_slots(eq, env, own, avoid)),
             reverse: *reverse,
@@ -1225,7 +1254,7 @@ pub fn fmt_gen_term(t: &GenTerm) -> String {
             let vals: Vec<String> = what.iter().map(|(_, v)| fmt_gen_term(v)).collect();
             format!("(改 {} 为 {}; {})", names.join("、"), vals.join("、"), fmt_gen_term(body))
         }
-        GenTerm::Phrase(e) | GenTerm::Bracketed(e) | GenTerm::Blank { said: e, .. } => fmt_gen_term(e),
+        GenTerm::Phrase { body: e, .. } | GenTerm::Bracketed(e) | GenTerm::Blank { said: e, .. } => fmt_gen_term(e),
     }
 }
 

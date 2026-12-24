@@ -528,10 +528,20 @@ fn a_bystander_is_one_however_it_is_said() {
     }
     refused(&drought("明年 旱而有鱼"), "「旱而有鱼」里的「大旱」");
     refused(&drought("明年 (太平 ∧ 有鱼)").replace("律曰", "定义 太平|peace : 理境 := 真。\n律曰"), stays);
+    // How a word was made does not show in the sentence.
+    let more = "立型 治世|order : 理境 | 构 治|mk : 治世。 定义 皆|all (物 : Type 0) (P : 物 → 理境) : 理境 := ∀ (x : 物), P x。
+                定义 性|kind : Type 0 := 人 → 理境。 设 病 : 性。 定义 与饥|and_hungry (谁 : 人) : 理境 := 有鱼 ∧ 饥 谁。
+                定义 饱|fed : 性 := λ (谁 : 人) => ¬ (饥 谁)。\n律曰";
+    for what in [
+        "明年 (治世 ∧ 有鱼)", "明年 (皆 人 饥 ∧ 有鱼)", "明年 (有鱼 ∧ 病 己)", "明年 (有鱼 ∧ 饱 己)", 
+        "明年 (有鱼 ∧ ∃ (某 : 人), 真)", "明年 (与饥 己)", "置 旱 : 理境 为 ¬ 雨; 明年 (旱 ∧ 有鱼)",
+        "改 己 为 彼; 明年 (有鱼 ∧ 饥 己)",
+    ] {
+        refused(&drought(what).replace("律曰", more), stays);
+    }
+    accepted(&drought("明年 (有鱼 ∧ 真)"));
     accepted(&drought("易地 己饥").replace("律曰", "定义 己饥|starved : 理境 := 饥 己 ∧ 斤 己 = 0。\n律曰"));
-    // Names set side by side, and what is said of a variable from outside, are not sentences
-    // that a reader takes to be about a year.
-    accepted(&drought("明年 (有鱼 ∧ ¬ (己 = 彼))"));
+    // What is said of a variable from outside may be meant for that year or not: see below.
     accepted(&drought("∀ (某 : 人), 明年 (有鱼 ∧ 饥 某)"));
     // It says itself of which year it is.
     accepted(&drought("明年 (起初 ∧ 有鱼)").replace("律曰", "定义 元年|first : 理境 := 今 = 0。 定义 起初|start : 理境 := 改 今 为 0; 元年。\n律曰"));
@@ -622,6 +632,7 @@ fn a_kind_is_the_same_whatever_its_parts_are_called() {
 fn what_a_reader_may_overlook_is_pointed_out() {
     let remarks = |text: &str| chapter(text).carried.last().unwrap().remarks.join("\n");
     assert_eq!(remarks(&drought("明年 (∃ (某 : 人), 饥 某 ∧ 有鱼)")), "「饥 某」不随「今」改");
+    assert_eq!(remarks(&drought("明年 (有鱼 ∧ ¬ (己 = 彼))")), "「己、彼」不随「今」改");
     assert_eq!(remarks(&drought("∀ (某 : 人), 有获")), "「某」后面没有说到；「有获」说的不是它");
     assert_eq!(remarks(&drought("∀ (h : 有鱼), 有获")), "");
     let turned = drought("彼饥 → 己饥").replace("律曰", "定义 己饥|p : 理境 := 饥 己。 定义 彼饥|q : 理境 := 改 己 为 彼; 己饥。\n律曰");
@@ -674,4 +685,249 @@ fn what_a_premise_leaves_out_can_be_taken_apart() {
            | 分命左 (l) => 分命右 (获 今 x) (在 今 x) l
            | 分命右 (r) => 分命左 (获 今 x) (在 今 x) r }}。"
     ));
+}
+
+#[test]
+fn a_phrase_may_turn_a_stretch_with_several_blanks() {
+    let each = |what: &str| {
+        says(what).replace(
+            "律曰",
+            "记法 前缀 年年 〔P〕 := ∀ (隔 : 数), 改 今 为 隔 + 今; 〔P〕。
+             句曰 「每 〔P〕 ， 则 〔Q〕」 := ∀ (隔 : 数), 改 今 为 隔 + 今; (〔P〕 → 〔Q〕)。
+             句曰 「每 〔P〕 ， 来年便 〔Q〕」 := ∀ (隔 : 数), 改 今 为 隔 + 今; (〔P〕 → (改 今 为 数继 今; 〔Q〕))。
+             句曰 「来岁 〔P〕 与 〔Q〕」 := 改 今 为 数继 今; (〔P〕 ∧ 〔Q〕)。
+             设 大旱 : 理境。\n律曰",
+        )
+    };
+    let by_hand = |what: &str| format!("∀ (隔 : 数), 改 今 为 隔 + 今; ({what})");
+    for (short, long) in [
+        ("每 有鱼 ， 则 有获", by_hand("有鱼 → 有获")),
+        ("每 有鱼 ， 则 明年 有鱼", by_hand("有鱼 → 明年 有鱼")),
+        ("每 有鱼 ， 来年便 有鱼", by_hand("有鱼 → 明年 有鱼")),
+        ("来岁 有鱼 与 有获", String::from("明年 (有鱼 ∧ 有获)")),
+    ] {
+        same(&each(short), &each(&long));
+    }
+    // Within the stretch it is as anywhere else.
+    refused(&each("每 明年 有鱼 ， 则 有获"), "却没有标明是改过的还是原来的");
+    refused(&each("每 明年 有鱼 ， 来年便 有获"), "再改一次");
+    refused(&each("每 有鱼 ， 则 今年 有获"), "是说原来的「今」，还是说改过的");
+    refused(&each("每 有鱼 ， 则 大旱"), "并不随着改");
+    refused(&each("(每 有鱼 ， 则 有获) ∧ 有鱼"), "却没有标明是改过的还是原来的");
+    refused(&each("(每 有鱼 ， 则 有获) ∧ (来岁 有鱼 与 有获)"), "再改一次");
+}
+
+/// Debts, and the years from which they run.
+fn debts(what: &str) -> String {
+    format!(
+        "设 今、本 : 数。 设 人 : Type 0。 设 甲、乙、丙 : 人。 设 生年 : 人 → 数。 设 主 : 数 → 人。 设 欠 : 人 → 人 → 理境。
+         设 仇 : 人 → 人 → 理境。 设 贫 : 数 → 人 → 理境。 设 熟 : 数 → 理境。
+         定义 有欠|owes : 理境 := 欠 甲 乙。 定义 有仇|hates : 理境 := 仇 甲 乙。 定义 其贫|poor : 理境 := 贫 今 甲。
+         定义 丰收|good : 理境 := 熟 今。 定义 本熟|then : 理境 := 熟 今 ∧ 熟 本。
+         记法 前缀 明年 〔P〕 := 改 今 为 数继 今; 〔P〕。 记法 前缀 反过来 〔P〕 := 改 甲、乙 为 乙、甲; 〔P〕。
+         记法 后缀 〔谁〕 欠甲 := 欠 〔谁〕 甲。 句曰 「〔几〕 年后 〔P〕」 := 改 今 为 〔几〕 + 今; 〔P〕。
+         句曰 「过 〔几〕 载」 := 〔几〕 + 今。 句曰 「〔年〕 困 〔谁〕 ， 来年 〔P〕」 := 贫 〔年〕 〔谁〕 → (改 今 为 数继 今; 〔P〕)。
+         定义 几年后|in_years : 数 → 数 := λ (几 : 数) => 几 + 今。
+         律曰 丁|d : ({{what}}) → 真 证 := λ (_ : _) => 真立。"
+    )
+    .replace("{what}", what)
+}
+
+#[test]
+fn a_variable_said_beside_it_is_not_mistaken_for_it() {
+    for what in ["∃ (某 : 人), 某 欠甲", "∃ (几 : 数), 几 年后 丰收", "∀ (某 : 人), 改 甲 为 某; 有欠"] {
+        accepted(&debts(what));
+    }
+    refused(&debts("∀ (某 : 人), 有欠"), "更近的同类变量「某」");
+    // What 某 says here is only the year.
+    refused(&debts("∀ (某 : 人), 改 今 为 生年 某; 其贫"), "更近的同类变量「某」");
+    refused(&debts("∀ (年 : 数) (谁 : 人), 年 困 谁 ， 来年 丰收"), "更近的同类变量「年」");
+}
+
+#[test]
+fn a_phrase_is_read_in_the_order_of_its_words() {
+    let phrases = "句曰 「〔P〕 则来年丰收」 := 〔P〕 → (改 今 为 数继 今; 丰收)。 句曰 「来年丰收 ， 〔P〕」 := (改 今 为 数继 今; 丰收) ∧ 〔P〕。
+                   句曰 「来年丰收 ， 只要 〔P〕」 := 〔P〕 → (改 今 为 数继 今; 丰收)。 记法 前缀 后年 〔P〕 := 改 今 为 数继 (数继 今); 〔P〕。\n律曰";
+    let says = |what: &str| debts(what).replace("律曰", phrases);
+    let (again, open) = ("再改一次", "到哪里为止却没有标明");
+    refused(&says("(明年 ¬ 丰收) 则来年丰收"), again);
+    refused(&says("来年丰收 ， 后年 丰收"), again);
+    refused(&says("来年丰收 ， ¬ 有欠"), open);
+    refused(&says("来年丰收 ， 只要 有欠"), open);
+    refused(&says("有欠 则来年丰收 ∧ 有仇"), open);
+    refused(&says("来年丰收 ， 丰收"), "却没有标明是改过的还是原来的");
+    for what in ["有欠 则来年丰收", "丰收 则来年丰收", "(有欠 则来年丰收) ∧ 有仇", "来年丰收 ， 明年 丰收", "来年丰收 ， 只要 明年 丰收"] {
+        accepted(&says(what));
+    }
+}
+
+#[test]
+fn a_stretch_is_open_until_something_shows_its_end() {
+    let open = "到哪里为止却没有标明";
+    refused(&drought("∀ (某 : 人), 明年 有鱼 ∧ 饥 某 → 大旱"), open);
+    accepted(&drought("明年 (无鱼 ∧ 有获) ∧ 大旱"));
+    accepted(&drought("来年 (无鱼) ， 由今 大旱"));
+    refused(&drought("来年 无鱼 ， 由今 大旱"), open);
+    accepted(&drought("明年 无鱼 ∧ 今年 有获 ∧ 大旱"));
+    accepted(&drought("置 荒 : 理境 为 明年 无鱼; 大旱"));
+    let remarks = |text: &str| chapter(text).carried.last().unwrap().remarks.join("\n");
+    assert_eq!(remarks(&drought("∀ (某 : 人), 明年 有鱼 ∧ 饥 某")), "前面把「今」改指别处；其后的「饥 某」没有说到「今」，不随它改");
+}
+
+#[test]
+fn what_is_turned_twice_is_one_or_the_other() {
+    accepted(&debts("(反过来 有欠) ∧ (反过来 有仇)"));
+    refused(&debts("(改 甲、乙 为 乙、丙; 有欠) ∧ (改 甲 为 乙; 其贫)"), "再改一次");
+    refused(&debts("(明年 丰收) ∧ (改 今、本 为 数继 今、数继 (数继 今); 本熟)"), "再改一次");
+    refused(&debts("(明年 丰收) ∧ (改 本、今 为 数继 (数继 今)、数继 今; 本熟)"), "再改一次");
+    // 甲 becomes 乙, and then 乙 becomes 丙.
+    refused(&debts("改 甲 为 乙; (改 乙 为 丙; 有欠)"), "「甲」里的「乙」是原来的，还是改过的");
+    accepted(&debts("改 甲、乙 为 乙、丙; 有欠"));
+    accepted(&debts("置 旧 : 人 为 乙; 改 甲 为 旧; (改 乙 为 丙; 有欠)"));
+    refused(&debts("改 甲 为 主 今; 明年 其贫"), "「甲」里的「今」是原来的，还是改过的");
+    // To say a year again settles nothing about it.
+    for what in [
+        "∀ (年 : 数), 改 今 为 年; (丰收 → 改 今 为 年; 熟 今)",
+        "∀ (年 : 数), 改 今 为 年; (丰收 ∧ 改 今 为 年; (改 今 为 今; 丰收))",
+        "改 今 为 0; (丰收 → 改 今 为 0; 明年 丰收)",
+        "置 元 : 数 为 0; 改 今 为 元; (丰收 → 明年 丰收)",
+        "∀ (年 : 数), 改 今 为 年; 置 旧况 : 理境 为 丰收; 明年 (旧况 → 丰收)",
+    ] {
+        assert!(chapters(&debts(what)).is_err_and(|e| e.contains("E-GEN-AMBIGUOUS")), "{what}");
+    }
+}
+
+#[test]
+fn an_amount_of_years_is_one_however_it_is_said() {
+    for what in ["明年 (熟 (几年后 3))", "明年 (熟 (过 3 载))"] {
+        refused(&debts(what), "从它算起的");
+    }
+    refused(&debts("明年 (丰收 ∧ 本 = 0)"), "并不随着改");
+    accepted(&debts("熟 (几年后 3) ∧ 熟 (过 3 载)"));
+    accepted(&debts("∀ (年 : 数), 改 今 为 年; 熟 (过 3 载)"));
+}
+
+#[test]
+fn what_could_be_overlooked_is_said_where_it_stands() {
+    let remarks = |text: &str| chapter(text).carried.last().unwrap().remarks.join("\n");
+    assert_eq!(remarks(&drought("明年 (∃ (某 : 人), 斤 某 = 0 ∧ 有鱼)")), "「斤 某」不随「今」改");
+    let sick = "设 病 : 鱼 → 理境。 定义 有病鱼|sick : 理境 := ∃ x, 病 x ∧ 在 今 x。\n律曰";
+    assert_eq!(remarks(&drought("明年 有病鱼").replace("律曰", sick)), "「有病鱼」里的「病 x」不随「今」改");
+    let hungry = "定义 己饥|hungry : 理境 := 饥 己。\n律曰";
+    let both = "「有鱼」不随「己」改\n「己饥」不随「今」改";
+    assert_eq!(remarks(&drought("改 今、己 为 数继 今、彼; (有鱼 ∧ 己饥)").replace("律曰", hungry)), both);
+    let there = format!("记法 前缀 彼明年 〔P〕 := 改 今、己 为 数继 今、彼; 〔P〕。\n{hungry}");
+    assert_eq!(remarks(&drought("彼明年 (有鱼 ∧ 己饥)").replace("律曰", &there)), both);
+    let next = "定义 来岁有鱼|next : 理境 := 改 今 为 数继 今; 有鱼。\n律曰";
+    assert_eq!(
+        remarks(&drought("明年 (来岁有鱼 ∧ 有获)").replace("律曰", next)),
+        "「来岁有鱼」里又把「今」改指别处；其后的「有获」说的仍是这一段所改成的「今」"
+    );
+    let apart = "「某」后面没有说到；「有获」说的不是它";
+    let ch = chapter(&drought("真").replace("律曰", "设 皆然 : ∀ (某 : 人), 有获。 律曰 乙|b (某 : 人) : 有获 → 有获 证 := λ (h : _) => h。\n律曰"));
+    assert_eq!(ch.stated.last().unwrap().remarks, [apart]);
+    assert_eq!(ch.carried[ch.carried.len() - 2].remarks, [apart]);
+    assert!(render_carried(&ch).contains(&format!("    留意：{apart}\n")));
+    // What only the proof turns is not what the statement speaks of.
+    let ch = chapter("设 今 : 数。 定义 早|early : 理境 := 今 = 0。 律曰 乙|b : 真 证 := (λ (_ : (改 今 为 0; 早) → 真) => 真立) (λ (_ : _) => 真立)。");
+    assert!(!ch.carried.last().unwrap().put_in);
+}
+
+#[test]
+fn a_refusal_within_a_stretch_leads_out_of_it() {
+    let nearer = |what: &str| format!("∀ (年 : 数), 改 今 为 年; ∀ (岁 : 数), 岁 = 年 → {what}");
+    refused(&debts(&nearer("丰收")), "「丰收」说的是这一段所改成的「今」");
+    refused(&debts(&nearer("丰收")), "请写「改 今 为 年; …」");
+    accepted(&debts(&nearer("改 今 为 年; 丰收")));
+    let daily = |what: &str| debts(what).replace("律曰", "记法 前缀 年年 〔P〕 := ∀ (某年 : 数), 改 今 为 某年; 〔P〕。\n律曰");
+    refused(&daily("年年 ((明年 丰收) → 丰收)"), "请把前面改过的那段话立成一个定义，在那里用那个词");
+    let next = "定义 来岁丰|next : 理境 := 明年 丰收。\n律曰";
+    accepted(&daily("年年 (来岁丰 → 丰收)").replace("律曰", next));
+    let back = "定义 回丰|back : 理境 := (明年 丰收) → 改 今 为 今; 丰收。\n律曰";
+    accepted(&daily("年年 回丰").replace("律曰", back));
+    // All types are written, whatever else has to be asked on the way.
+    let beasts = "设 兽 : Type 0。 设 见 : 数 → 兽 → 理境。\n律曰";
+    accepted(&says("改 鱼、在 为 兽、见; ∀ (甲 : 兽), 有鱼 → ∀ (乙 : 兽), 有鱼").replace("律曰", beasts));
+}
+
+#[test]
+fn to_say_this_year_leads_back_to_it() {
+    let two_on = "记法 前缀 后年 〔P〕 := 改 今 为 数继 (数继 今); 〔P〕。\n律曰";
+    for what in [
+        "(明年 有鱼) ∧ (今年 无鱼) ∧ 有获",
+        "((明年 有鱼) ∧ (今年 无鱼)) ∧ 有获",
+        "(明年 有鱼) ∧ (今年 无鱼) ∧ (后年 有获)",
+    ] {
+        accepted(&says(what).replace("律曰", two_on));
+    }
+    for what in ["(明年 有鱼) ∧ 有获 ∧ (今年 无鱼)", "(今年 无鱼) ∧ (明年 有鱼) ∧ 有获", "(今年 (明年 有鱼)) ∧ 有获"] {
+        refused(&says(what), "后面的「有获」也说到「今」");
+    }
+}
+
+#[test]
+fn what_a_refusal_advises_is_accepted() {
+    let two_on = "记法 前缀 后年 〔P〕 := 改 今 为 数继 (数继 今); 〔P〕。 记法 前缀 隔年 〔P〕 := 改 今 为 今; 后年 〔P〕。\n律曰";
+    let years = |what: &str| says(what).replace("律曰", two_on);
+    refused(&years("(明年 有鱼) ∧ (后年 无鱼)"), "请在后面那句的外面写「改 今 为 今; …」");
+    accepted(&years("(明年 有鱼) ∧ (改 今 为 今; 后年 无鱼)"));
+    accepted(&years("(明年 有鱼) ∧ (隔年 无鱼)"));
+    refused(&years("(明年 有鱼) 则来年 无鱼"), "请分开写");
+    accepted(&years("(明年 有鱼) → (改 今 为 今; 改 今 为 数继 (数继 今); 无鱼)"));
+    // All that the word could be about, at once.
+    refused(&debts("∃ (某 : 人), 仇 某 丙 ∧ 有欠"), "请写「改 甲、乙 为 甲、乙; …」");
+    accepted(&debts("∃ (某 : 人), 仇 某 丙 ∧ (改 甲、乙 为 甲、乙; 有欠)"));
+    // It cannot be put before a stretch while it is in the word.
+    refused(&drought("旱而有鱼 ∧ (明年 (¬ 旱而有鱼))"), "请在这一段里不用「旱而有鱼」，拆开来写");
+    accepted(&drought("旱而有鱼 ∧ (明年 (¬ 有鱼))"));
+}
+
+#[test]
+fn a_note_within_a_phrase_says_what_holds_there() {
+    let remarks = |text: &str| chapter(text).carried.last().unwrap().remarks.join("\n");
+    let next = "句曰 「每 〔P〕 ， 则 〔Q〕」 := ∀ (隔 : 数), 改 今 为 隔 + 今; (〔P〕 → 〔Q〕)。\n定义 来岁有鱼|next : 理境 := 明年 有鱼。\n律曰";
+    let years = |what: &str| says(what).replace("律曰", next);
+    let note = "「来岁有鱼」里又把「今」改指别处；其后的「有获」说的仍是这一段所改成的「今」";
+    assert_eq!(remarks(&years("每 来岁有鱼 ， 则 有获")), note);
+    assert_eq!(remarks(&years("∀ (隔 : 数), 改 今 为 隔 + 今; (来岁有鱼 → 有获)")), note);
+    refused(&years("每 明年 有鱼 ， 则 有获"), "请把前面改过的那段话立成一个定义，在那里用那个词");
+    accepted(&years("每 明年 有鱼 ， 则 明年 有获"));
+}
+
+#[test]
+fn a_word_is_a_sentence_however_it_was_made() {
+    let left = "并不随着改";
+    let calm = |params: &str, given: &str| {
+        says(&format!("明年 (国泰 {given} ∧ 有鱼)")).replace("律曰", &format!("定义 国泰|calm {params} : 理境 := x = x。\n律曰"))
+    };
+    refused(&calm("(物 : Type 0) (x : 物)", "数 3"), left);
+    refused(&calm("{物 : Type 0} (x : 物)", "3"), left);
+    let earlier = "立型 国|State : Type 0 | 构 秦|qin : 国。\n定义 泰|peace (g : 国) : 理境 := g = g。\n续篇 S2 「后」 「Next」。\n";
+    refused(&format!("{earlier}{}", says("明年 (泰 秦 ∧ 有鱼)")), left);
+    // 年年 has a variable of its own, but 有鱼 does not speak of it.
+    let yearly = "设 人 : Type 0。 设 己、彼 : 人。 设 饿 : 数 → 人 → 理境。\n定义 己饿|starve : 理境 := 饿 今 己。\n\
+                  记法 前缀 年年 〔P〕 := ∀ (隔 : 数), 改 今 为 隔 + 今; 〔P〕。\n律曰";
+    refused(&says("年年 (改 己 为 彼; (己饿 ∧ 有鱼))").replace("律曰", yearly), left);
+}
+
+#[test]
+fn what_is_posited_is_shown_if_something_was_put_in() {
+    let early = "定义 早|early : 理境 := 今 = 0。\n";
+    let ch = chapter(&format!("{FISH}{early}立据 据|p 壁 (验) : ∀ (年 : 数), 改 今 为 年; ∀ (丙 : 理境), 丙 → 早。"));
+    let note = ch.carried.last().unwrap();
+    assert_eq!((note.kind.as_str(), note.name.as_str()), ("立据", "据"));
+    assert!(note.takes.is_empty() && note.whole.contains("早 年"), "{}", note.whole);
+    refused(&format!("{FISH}立据 据|p 壁 (验) : ∀ (丙 : 理境), 丙 → 有鱼。"), "不能承接所设");
+}
+
+#[test]
+fn a_chain_too_long_is_refused_and_not_a_crash() {
+    let chain = |n: usize| vec!["有鱼"; n].join(" ∧ ");
+    accepted(&says(&chain(8)));
+    refused(&says(&chain(200)), "E-GEN-DEPTH");
+}
+
+#[test]
+fn no_variable_of_a_proof_takes_a_word() {
+    accepted(&format!("{FISH}律曰 甲|a : 有鱼 → 有鱼 证 := λ (有鱼 : has_fish) => (λ (h : has_fish) => h) 有鱼。"));
 }

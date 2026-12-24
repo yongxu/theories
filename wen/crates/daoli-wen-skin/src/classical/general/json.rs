@@ -396,6 +396,8 @@ impl JsonWriter {
         self.push_bool(s.premise);
         self.push_key(&mut first, "granted");
         self.push_bool(s.granted);
+        self.push_key(&mut first, "remarks");
+        self.push_str_slice(&s.remarks);
         self.push_raw("}");
     }
 

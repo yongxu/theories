@@ -61,12 +61,14 @@ pub struct StatedThing {
     pub premise: bool,
     /// Not everything has one: it is a premise, or a thing of a kind that could be empty.
     pub granted: bool,
+    /// Where a reader may think of something else than what it says.
+    pub remarks: Vec<String>,
 }
 
 /// What one statement took from what its chapter states.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct CarryNote {
-    /// `定义`, `律` or `例`.
+    /// `定义`, `律`, `例`, or `立据` if a 改 put something into it.
     pub kind: String,
     pub name: String,
     /// The stated things it is about or rests on, in their order.
