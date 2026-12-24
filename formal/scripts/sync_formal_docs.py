@@ -54,6 +54,7 @@ COUNT_MARKER_FILES = (
     "docs/design/shengsheng-boundary/UNIFICATION-ARCHITECTURE.zh.md",
     "docs/design/wen-unification/IDEAL-WEN-GRAMMAR-AND-CANON-ATLAS.zh.md",
     "docs/design/wen-unification/STRUCTURES-AND-DYNAMICS-MAP.zh.md",
+    "wen/bridges/README.md",
 )
 STATUS_HEADER_RE = re.compile(r"STATUS\s+\d{4}-\d{2}-\d{2}:\s*(RETRACTED|NARROWED)\b")
 COUNT_MARKER_RE = re.compile(r"(<!-- auto:([a-z0-9_]+) -->)([^<]*)(<!-- /auto:\2 -->)")
