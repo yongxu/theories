@@ -136,7 +136,8 @@
 
 - 协调者先说合起来改变了什么，哪些工作可以取消。若各线都预设了本想解释的能力，撤回那项解释，不再沿用它派工。
 - 任何人发现走偏都可以当场指出，负责人先核对再扩展，不等 Ren 叫停。
-- 探路留在独立分支，或有停止条件的有限区间内，现场出现新证据时可以随时转向。不把没接入 `formal/` 构建的 `.lean` 草稿堆进 `docs/` 或已冻结的目录。成败都把精炼的结论与反例锚点写回 `main`，必要时更新 [LOOP](docs/LOOP.md)。
+- 探路留在独立分支，或有停止条件的有限区间内，现场出现新证据时可以随时转向。不把没接入 `formal/` 构建的 `.lean` 草稿堆进 `docs/` 或已冻结的目录。成败都把精炼的结论与反例锚点写回 `main`，写明用到了哪些旧结果、出处在哪，必要时更新 [LOOP](docs/LOOP.md)。
+- **新的进来，旧的在同一次合并里有个了结**（[为什么](docs/HOW-WE-INQUIRE.zh.md#one-library)）。合入新定理、新模块或新工具前，作者先[查以前有没有做过](#look-first)。现役库里若有旧版，等它的每一处用处（代码、文档、登记表）都换过去了，才在同一次删掉。定理要能由新的推出旧的陈述，在临时文件里用 Lean 推一遍。工具要让每个调用它的地方和旧的测试在新的上都过，旧的没有测试，先补上再比。换不全，就把缺的接进来，或两个都留，写清差在哪、还有哪一处没换。别的线正在改的文件，告诉那条线，不替它换。`history/` 和归档里的旧版不删。要放弃旧版独有的能力，先问 Ren。有审阅者时，由审阅者核对旧的是否真的了结。
 - 合入前按职责拆成干净的本地原子提交，在自己的工作树里 `git rebase main`，完成相应检验，再到主检出执行 `git merge --ff-only <分支>`。分支里若有文件记着本分支的提交号（如 `code_snapshot_pins`、`freeze_commit`），就不要 rebase，静态检查当时看不出这种错。改在自己的工作树里 `git merge main`，冲突在这里解决，检验后同样到主检出快进。git 说会覆盖本地改动，那是主检出里别人的改动，不要动，先问清楚。
 - 静态检查红了，先看 `main` 上是否本来就红。自己弄红的，修好再合；确认是同一项旧红、自己没有加重，就写进汇报。
 - 公共文件几乎每条线都会改，同时写最容易互相覆盖，所以按顺序写入：改前看其他工作树有没有在动同一个文件，有就先商量谁先合。尤其是 `empirical/TESTS.md`、`empirical/TESTS.zh.md`、`formal/Dao/Core.lean`、`formal/Dao/Alignment.lean`、`formal/Dao/Analysis.lean`、`formal/Dao/Test/Axioms.lean`、`formal/layers.toml`、`docs/LOOP.md`、`docs/README.md` 和 `docs/design/README.md`。
@@ -161,7 +162,7 @@
 | 每次合入 `main` 前 | 从仓库根运行 `python3 -B -O wen/scripts/cutover_verify.py --static-only --diff-range main..HEAD`。先提交，并把最新的 `main` 合进来：范围为空或 `main` 不是祖先时会报红。 |
 | 整体发布之前 | 在服务器上跑一次全量：`formal/` 下的 `./lakew build && ./lakew test`、完整的 [`run_wen4_all.mjs`](wen/tests/run_wen4_all.mjs)，以及 [`cutover_verify.py`](wen/scripts/cutover_verify.py) 的 `--with-lean --with-cargo --diff-range <上次发布的提交>..HEAD`。此后只重跑失败项和聚焦检验。 |
 
-汇报写明实际跑过的检查、结果和未覆盖的范围。聚焦检验通过只说明覆盖的部分，日常改动注明全量未跑。
+汇报写明实际跑过的检查、结果和未覆盖的范围。新增了定理、模块或工具，还要写明旧的在哪、怎样了结。没找到旧的，就写查过什么。聚焦检验通过只说明覆盖的部分，日常改动注明全量未跑。
 
 ### 7. 本地工作与对外承诺
 
@@ -176,6 +177,7 @@
 
 - **立题、建模型、写新证明或做试验之前：** 先扫一遍[红牌登记簿](history/archaeology/ledgers/dead-ends-and-retractions.zh.md)（<!-- auto:de_range -->DE-01..DE-40<!-- /auto:de_range -->），再用 `python3 -B -O history/query.py --red-cards <关键词>` 细查，它还会列出登记簿里没有编号的撤回条目。只搜关键词，会漏掉换了名字的旧做法。
 - **要写或引用对齐论断：** 先看[对齐诚实核对账本](docs/LOOP.md)里对应的一行。
+- <a id="look-first"></a>**写新证明、新模块、新工具，或说一件事「还没有」之前：** 拿要证的那句话去查，用英文：`python3 -B -O history/query.py "<那句话>"`。它读现役库和旧库的 Lean 正文，以及旧结果的文字说明，找最接近的。换成数学词再查一次，两种说法找到的常常不同。找到了就从那里接着做，并在文件开头写明出处。没找到，不等于没有。它不读脚本和《文》，找旧工具或旧《文》，用 `rg` 按用途搜 `formal/scripts`、`wen`、`mirror`、`empirical` 和 `docs`。
 - **查旧证明、论文和分支：** 用 `python3 -B -O history/query.py <关键词>`，可加 `--pieces --grade A`、`--branches` 或 `--salvage --unique-only`。`history/` 默认不进检索，全文搜索用 `rg --no-ignore "<pattern>" history/`。现役代码不得导入或依赖 `history/`。
 
 | 要做的事 | 入口 |
