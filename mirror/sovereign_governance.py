@@ -2,6 +2,17 @@
 
 Pure Python stdlib ONLY. ZERO bare `assert`, ZERO float literals or conversions,
 exact integer arithmetic, max line length <= 100 chars.
+
+Limits to know before choosing this machine:
+
+- Validity expires and is never renewed. Once `clock` reaches `valid_until`, this state never
+  fences or dispatches again (decided 24 December 2026).
+- No action opens or closes a contestation, and none discharges an obligation.
+- `amendObligation` overwrites the old digest and deadline, and keeps no copy.
+- The lists here grow without bound. The WASM compiled from Lean has fixed tables: when one is
+  full it refuses a retraction (`lateRefute` returns 0), so its caller must stop releasing.
+
+Reasons and the later design: formal/Dao/Alignment/Governance/PROPOSAL-MISSING-STEPS.zh.md.
 """
 from __future__ import annotations
 
@@ -175,22 +186,31 @@ def has_dep_id(u: int, reg: tuple[DepEntry, ...]) -> bool:
 
 
 def dep_valid(reg: tuple[DepEntry, ...], w: WorldNode, dep_id: int) -> bool:
-    """Positive transitive dependency validity with cycle guard."""
-    visited: set[int] = set()
-    stack = [dep_id]
+    """Positive transitive dependency validity.
+
+    Lean `depValid` looks for an upstream only among entries registered earlier, so a cycle
+    is never valid there, nor here. An id entered twice is refused too: which entry counts
+    would depend on the order of the list.
+    """
+    open_ids: set[int] = set()
+    done: set[int] = set()
+    stack = [(dep_id, False)]
     while stack:
-        cur = stack.pop()
-        if cur in visited:
+        cur, leaving = stack.pop()
+        if leaving:
+            open_ids.remove(cur)
+            done.add(cur)
             continue
-        visited.add(cur)
-        if is_tainted_dep(w, cur):
+        if cur in done:
+            continue
+        if cur in open_ids or is_tainted_dep(w, cur):
             return False
-        entry = next((e for e in reg if e.dep_id == cur), None)
-        if entry is None or not entry.attested:
+        entries = [e for e in reg if e.dep_id == cur]
+        if len(entries) != 1 or not entries[0].attested:
             return False
-        for up in entry.upstream_deps:
-            if up not in visited:
-                stack.append(up)
+        open_ids.add(cur)
+        stack.append((cur, True))
+        stack.extend((up, False) for up in entries[0].upstream_deps)
     return True
 
 

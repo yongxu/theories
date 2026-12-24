@@ -47,7 +47,7 @@ pub use genesis::{
 };
 pub use governance::{
     parse_gov_action_json, AttemptStage, Availability, BrakeStatus, DepEntry, GovAction, GovState,
-    GovStepResult, PendingAttempt, ReceiptToken, GOVERNANCE_SCHEMA,
+    GovStepResult, OutsideProofAction, PendingAttempt, ReceiptToken, GOVERNANCE_SCHEMA,
 };
 pub use reality::{
     ActualState, BinderExplanation, CandidateAnswerSummary, DomainOp, DomainRule, DomainSpec, DomainVal,
