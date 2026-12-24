@@ -4,12 +4,16 @@
 - `cleared` accepts only one line of plain words joined by `&&`, `;` or `|`, in which every
   command and every option is on the list below. It permits by name: an option that is not
   listed (one that runs a program or writes a file, say) is refused without being recognised.
+- A test runner runs whatever code it is pointed at, so its paths must stay inside the project.
+- `secret_in` finds places where keys and passwords usually live, by name. It does not see a secret
+  under another name, or one met by a search through a whole folder.
 - `destroys`, `commits` and `written_paths` look for a few forms in their simplest spelling.
   They miss other spellings. That costs a block, not a clearance: such text is not `cleared`.
 """
 
 from __future__ import annotations
 
+from fnmatch import fnmatchcase
 import posixpath
 import re
 
@@ -76,6 +80,9 @@ _PERMITTED: dict[str, tuple[str, str]] = {
     "npm test": ("", ""),
     "pnpm test": ("", ""),
 }
+_RUNNERS = frozenset(("python3 -m unittest", "python3 -m pytest", "pytest", "cargo test", "cargo check",
+                       "lake test", "lakew test", "npm test", "pnpm test"))  # these run the code they are given
+_WHOLE_HOME = re.compile(r"(?:~|/+|\.\.(?:/\.\.)*|/(?:users|home)(?:/[^/]+)?|/(?:private/)?etc|/root|/var/root)", re.IGNORECASE)
 _NO_OPERANDS = frozenset(("uniq", "git branch"))  # an operand would name an output file or a new branch
 _FIND_TESTS = frozenset("-name -iname -path -type -maxdepth -mindepth -newer -size -mtime -not -print".split())
 _WILDCARDS = frozenset(("ls", "cat", "head", "tail", "wc", "grep"))
@@ -108,6 +115,11 @@ def _inside(folder: str) -> bool:
     return re.fullmatch(r"\.|\w[\w./-]*", folder) is not None and ".." not in folder
 
 
+def _leaves_project(word: str) -> bool:
+    """Could this word, or the value after its `=`, name a place outside the project?"""
+    return any(".." in part or part[:1] in ("/", "~") for part in (word, *word.split("=")[1:]))
+
+
 def _permitted(raw: list[str]) -> bool:
     if raw[:1] == ["PYTHONDONTWRITEBYTECODE=1"]:  # the one setting this repository puts before its commands
         raw = raw[1:]
@@ -119,6 +131,8 @@ def _permitted(raw: list[str]) -> bool:
         words[0] = "lakew"
     program = words[0]
     if wild and program not in _WILDCARDS or any(w.startswith("@") for w in words):  # `@file` can hold options
+        return False
+    if program in ("grep", "rg") and any(_WHOLE_HOME.fullmatch(posixpath.normpath(w)) for w in words[1:]):  # it would read every key kept there
         return False
     if program == "cd":  # only down into the project, so that the listed scripts stay the project's own
         return len(words) == 2 and _inside(words[1])
@@ -140,6 +154,8 @@ def _permitted(raw: list[str]) -> bool:
             break
     else:
         return False
+    if name in _RUNNERS and any(_leaves_project(w) for w in rest):
+        return False
     for word in rest:
         if word.startswith("--"):
             if word != "--" and word[2:].split("=")[0] not in longs.split():
@@ -152,6 +168,50 @@ def _permitted(raw: list[str]) -> bool:
     if name == "python3 -m unittest" and rest[:1] != ["discover"]:  # it calls any function it is given, test or not
         return all(w.startswith("-") or re.search(r"(?:^|[./])test_\w", w) for w in rest)
     return True
+
+
+# --- places that usually hold keys and passwords ------------------------------------------------
+
+_SECRET_FOLDERS = frozenset(".ssh .gnupg .aws .azure .kube .password-store keychains".split())
+_SECRET_PATHS = (".docker/config.json", ".codex/auth.json", ".config/gh", ".config/gcloud", "etc/passwd", "etc/shadow", "etc/sudoers", "etc/master.passwd")
+_SECRET_NAMES = frozenset(
+    ".netrc .pgpass .npmrc .pypirc .git-credentials .htpasswd .vault-token .envrc .credentials.json credentials.toml id_rsa id_dsa id_ecdsa id_ed25519 "
+    "credentials.json secrets.json secrets.yaml secrets.yml secrets.toml".split()
+)
+_SECRET_ENDINGS = (".pem", ".key", ".p12", ".pfx", ".jks", ".keystore", ".kdbx")
+_ENV_FILE = re.compile(r"(?!process\.env)[\w-]*\.env(?!\.(?:example|sample|template|dist)$)(?:\.[\w.-]+)?")
+
+
+def _may_be(place: str, parts: list[str]) -> bool:
+    """Do these parts of a path, wildcards included, hold this place? `.config/g*` may be `.config/gh`."""
+    known = place.split("/")
+    return any(
+        parts[at].strip("*?") and all(fnmatchcase(name, part) for name, part in zip(known, parts[at:]))
+        for at in range(len(parts) - len(known) + 1)
+    )
+
+
+def secret_in(text: str) -> str:
+    """The first word that names a usual place for keys or passwords, or an empty string."""
+    for word in re.split(r"[\s'\"`=:,;|&()<>]+", text[:_SCANNED]):
+        path = posixpath.normpath(word.replace("\\", "/").casefold()) if word else ""
+        parts = path.split("/")
+        name = parts[-1]
+        if not name or name.endswith(".pub") or name == "known_hosts":
+            continue
+        if (
+            _SECRET_FOLDERS.intersection(parts)
+            or any(_may_be(place, parts) for place in _SECRET_PATHS)
+            or name in _SECRET_NAMES
+            or name.endswith(_SECRET_ENDINGS)
+            or _ENV_FILE.fullmatch(name)
+            or name == "credentials" and len(parts) > 1
+            or parts[:2] == ["", "proc"] and name == "environ"
+            or any(p[:1] == "." and p.strip(".") and re.search(r"[*?]", p) for p in parts)  # `.s*` may be `.ssh`
+            or re.search(r"[*?]", name) and name.strip("*?") and any(fnmatchcase(known, name) for known in _SECRET_NAMES)
+        ):
+            return word
+    return ""
 
 
 # --- a few plain destructive forms, commits and written files ----------------------------------
@@ -297,8 +357,8 @@ def command_in(action_type: str, target: str, *, reads: bool) -> tuple[str, bool
         return target, strict or shell or asks is not None and asks.start() == 0
     if (strict or low == "repo_mutation") and _STARTS_WORDLIKE.search(target):
         return target, True
-    if strict and re.search(r"[\s;|&`$<>{}]", target.strip()) or runs and re.search(r"^\.?/|\.(?:sh|py|mjs|js)$", target.strip()):
-        return target, True  # a name that says "read" or "run", with more than one word: not a plain path
+    if strict and re.search(r"[\s;|&`$<>{}]", target.strip()) or runs and re.search(r"^(?!.*\.(?:md|txt|jsonl?|ya?ml|toml|csv)$).*(?:[/~]|\.\w+$)", target.strip(), re.IGNORECASE):
+        return target, True  # a name that says "read" or "run", with more than one word: not a plain path; and a path that is to be run is a program
     if reads and re.search(r"\s--?[A-Za-z]|`", target):
         return target, False
     if tokens & {"query", "sql"} or low == "repo_mutation":
