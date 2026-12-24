@@ -393,9 +393,9 @@ fn words_after_the_part_that_was_read_are_listed() {
 #[test]
 fn a_declaration_lists_the_parts_it_could_not_read() {
     for (tail, listed) in [
-        ("立喻曰舟喻，自手至器，契力，列储。", "列储"),
-        ("立喻曰舟喻，自手至器，契力，量容若干。", "量容若干"),
-        ("立喻曰舟喻，自手至器，契力，映力作储。", "映力作储"),
+        ("立喻曰渠喻，自手至器，契力，列储。", "列储"),
+        ("立喻曰渠喻，自手至器，契力，量容若干。", "量容若干"),
+        ("立喻曰渠喻，自手至器，契力，映力作储。", "映力作储"),
         ("立映曰渡。", "渡"),
         ("立映曰渡，从手至器。", "从手至器"),
         ("立定曰瓶，属气。", "属气"),
@@ -406,7 +406,7 @@ fn a_declaration_lists_the_parts_it_could_not_read() {
     ] {
         assert_open(tail, listed);
     }
-    for tail in ["立定曰数，属自然数。", "立喻曰舟喻，自手至器，契力，裂储，量容十分之一。"] {
+    for tail in ["立定曰数，属自然数。", "立喻曰渠喻，自手至器，契力，裂储，量容十分之一。"] {
         let res = read(&format!("{VESSEL}{tail}"));
         assert_eq!(res.str("verdict"), Some("定"), "{tail}: {res:?}");
     }
@@ -415,12 +415,12 @@ fn a_declaration_lists_the_parts_it_could_not_read() {
 /// An analogy carries what its source has. It does not fill in a quantity, or a source.
 #[test]
 fn an_analogy_makes_up_no_quantity_and_no_source() {
-    let yu = "立喻曰舟喻，自手至器，契力。\n";
-    for tail in ["令舟象为舟喻喻我手。\n施取以舟象。", "令舟象为舟喻喻无名。"] {
+    let yu = "立喻曰渠喻，自手至器，契力。\n";
+    for tail in ["令渠象为渠喻喻我手。\n施取以渠象。", "令渠象为渠喻喻无名。"] {
         let res = read(&format!("{VESSEL}{yu}{tail}"));
         assert_eq!(res.str("verdict"), Some("未"), "{tail}: {res:?}");
     }
-    let res = read(&format!("{VESSEL}{yu}令舟象为舟喻喻我手。"));
+    let res = read(&format!("{VESSEL}{yu}令渠象为渠喻喻我手。"));
     assert_eq!(res.str("verdict"), Some("定"), "{res:?}");
 }
 
