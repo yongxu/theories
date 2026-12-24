@@ -1,0 +1,693 @@
+{
+  "schema_version": "wen-atlas-expectation-v1",
+  "note": "这一类字拿「料」（照某人认定的某种理，会怎样）去对「此」（眼前怎样）。合不合，对不上时谁让步，各字不同。「已证」只说照章里的写法推得出，由程序核过；对不上时谁让步、在证明里起什么作用，都是我们的读法，没有证，也没有考过。写法合不合原意，要看「没包括什么」和收回的几条。「收回」是我们先前说过、被真句子推翻的，留着免得重说。词义由语言模型写，另有两个模型挑过错，没有真人看过。引的先秦原句都在维基文库或抽样的书里查到过。考试怎样做的，见 [结果](../../../empirical/linguistic/expectation-words-v1/RESULTS.md)；来龙去脉见 [说明](../../../docs/design/wen-unification/EXPECTATION-WORDS.zh.md)。",
+  "parts": [
+    {
+      "name": "料",
+      "says": "照某个人认定的某种理，会遇到的那些处境。要写明是谁的，凭的是会怎样、通常怎样，还是应当怎样。"
+    },
+    {
+      "name": "此",
+      "says": "眼前这一处。"
+    },
+    {
+      "name": "若",
+      "says": "只看料中合于某一条的那些。"
+    },
+    {
+      "name": "通常",
+      "says": "容得下例外的料。虽要用它。"
+    },
+    {
+      "name": "次序",
+      "says": "先后，或难易。犹、未、已、况要用它。"
+    },
+    {
+      "name": "相连",
+      "says": "有了谁、换了哪处会怎样。使、微要用它。"
+    }
+  ],
+  "words": [
+    {
+      "char": "必",
+      "group": "立料",
+      "says": "照这份料，处处如此。",
+      "yields": "不比较，先把料摆出来。",
+      "in_proof": "摆出规则。",
+      "limits": "也说「一定要」（必也正名乎）、「每次都」（每食必祭之），不全是预料。",
+      "trial1": "1/6",
+      "trial2": "5/6"
+    },
+    {
+      "char": "固",
+      "group": "立料",
+      "says": "本来就这样。",
+      "yields": "不比较，先把料摆出来。",
+      "in_proof": "引用早已成立的。",
+      "limits": "也作坚决讲（固辞）。本章没有给它单独的写法。",
+      "trial1": "3/6",
+      "trial2": "4/6"
+    },
+    {
+      "char": "宜",
+      "group": "立料",
+      "says": "照理应当这样。",
+      "yields": "不比较。应当的常与眼前不合，这不算料错。",
+      "in_proof": "摆出要求，不能当事实用。",
+      "limits": "凭的是应当，不是会怎样，要另用一份料。「宜乎百姓之謂我愛也」是事后觉得难怪，也不同。",
+      "trial1": "3/5",
+      "trial2": "4/6"
+    },
+    {
+      "char": "若",
+      "group": "换料",
+      "says": "只看料中合于这一条的处境。",
+      "yields": "料没有改，只是先看一部分。",
+      "in_proof": "暂设。",
+      "limits": "料中若没有这样的处境，说什么都对。",
+      "trial1": "没考",
+      "trial2": "没考"
+    },
+    {
+      "char": "既",
+      "group": "换料",
+      "says": "这一条已经认下了。",
+      "yields": "从此算进料里。",
+      "in_proof": "引用已立的前提。",
+      "limits": "后半句可以是要求，不必是结论（既來之，則安之）。也只表先后（既克，公問其故）。",
+      "trial1": "没考",
+      "trial2": "没考"
+    },
+    {
+      "char": "使",
+      "group": "换料",
+      "says": "把一处换成这样，别处照旧，再看结果。",
+      "yields": "眼前先放下，不改对眼前的看法。",
+      "in_proof": "看一处是否真起作用。",
+      "limits": "要先写下各处怎样相连。见 shi_intervention.gwen。",
+      "trial1": "没考",
+      "trial2": "没考"
+    },
+    {
+      "char": "微",
+      "group": "换料",
+      "says": "把某些人或事去掉，别的照旧，再看结果。",
+      "yields": "眼前先放下，不改对眼前的看法。",
+      "in_proof": "看少了它还成不成。",
+      "limits": "成不成由后半句说：「微君言，臣故將謁之」就是照样。「别的照旧」是假定。",
+      "trial1": "5/5，多半是题目带出来的",
+      "trial2": "没考"
+    },
+    {
+      "char": "故",
+      "group": "对上",
+      "says": "因为前面那件，所以有这件。",
+      "yields": "料照旧。",
+      "in_proof": "由规则得出结论。",
+      "limits": "「莊公寤生，驚姜氏，故名曰寤生」没有「凡惊母的都叫寤生」这样的料。",
+      "trial1": "6/6",
+      "trial2": "没考"
+    },
+    {
+      "char": "果",
+      "group": "对上",
+      "says": "料到会这样，真就这样了。",
+      "yields": "料照旧。",
+      "in_proof": "应验了一次，不能证明料是准的。",
+      "limits": "要说清是谁料的。在问句和「若果」里，没有断言已经成了（王使人瞷夫子，果有以異於人乎）。",
+      "trial1": "5/6",
+      "trial2": "4/6"
+    },
+    {
+      "char": "虽",
+      "group": "对不上",
+      "says": "认下前面那件，后面这件仍不照它走。",
+      "yields": "两件都留下，这条常情在这里不管用。",
+      "in_proof": "标出例外。",
+      "limits": "前后都可以只是设想（雖千萬人吾往矣）。那份料我们读成「通常」。",
+      "trial1": "4/6",
+      "trial2": "没考"
+    },
+    {
+      "char": "竟",
+      "group": "对不上",
+      "says": "没料到会这样，却这样了。",
+      "yields": "事赢，料要改。",
+      "in_proof": "反例。",
+      "limits": "先秦的「竟」多是「终究」，抽句的六部书里「竟」只有五处，几乎不作「竟然」；那时多用「乃」「反」。考的只有 2 句，不能判。",
+      "trial1": "1/2",
+      "trial2": "没考"
+    },
+    {
+      "char": "岂",
+      "group": "驳回",
+      "says": "照理哪能这样。",
+      "yields": "理不让，被驳回的是那个说法。",
+      "in_proof": "由前提驳倒。",
+      "limits": "也用来委婉地问（將軍豈願見之乎），那就不是驳。",
+      "trial1": "4/6",
+      "trial2": "6/6"
+    },
+    {
+      "char": "孰",
+      "group": "驳回",
+      "says": "反问时：哪有谁能这样。安、恶、何反问时相同，问的是哪里、怎样。",
+      "yields": "同岂。",
+      "in_proof": "由前提驳倒。",
+      "limits": "也真的用来问是谁、哪一个。",
+      "trial1": "4/6",
+      "trial2": "6/6"
+    },
+    {
+      "char": "犹",
+      "group": "排次序",
+      "says": "先前这样，眼前还这样。",
+      "yields": "不一定有让步。",
+      "in_proof": "不变的东西。",
+      "limits": "「还没停，本以为该停了」这层意思不总有。",
+      "trial1": "6/6",
+      "trial2": "4/6"
+    },
+    {
+      "char": "未",
+      "group": "排次序",
+      "says": "眼前还没有。",
+      "yields": "不一定有让步。",
+      "in_proof": "不能当作「永远没有」用。",
+      "limits": "不要求先前没有，也不要求本以为该有（未知生，焉知死）。",
+      "trial1": "没考",
+      "trial2": "没考"
+    },
+    {
+      "char": "已",
+      "group": "排次序",
+      "says": "先前没有，眼前有了。",
+      "yields": "不一定有让步。",
+      "in_proof": "从这一步起可以引用。",
+      "limits": "也作「太过」讲（仲尼不為已甚者）。",
+      "trial1": "没考",
+      "trial2": "没考"
+    },
+    {
+      "char": "况",
+      "group": "排次序",
+      "says": "难的尚且如此，易的更如此。",
+      "yields": "不一定有让步。",
+      "in_proof": "由难推易。",
+      "limits": "要一座桥，光有次序不够。否定时难易要反过来看（蔓草猶不可除，況君之寵弟乎）。",
+      "trial1": "没考",
+      "trial2": "没考"
+    }
+  ],
+  "relations": [
+    {
+      "chars": [
+        "岂",
+        "必"
+      ],
+      "status": "已证",
+      "says": "反问的「岂 Q」就是「必不 Q」。",
+      "needs": "同一个人的同一份料。只管反问的岂。",
+      "wen_anchors": [
+        "liao_yu_ci.gwen#how_could_iff_must_not"
+      ],
+      "sentence": "无"
+    },
+    {
+      "chars": [
+        "岂",
+        "必"
+      ],
+      "status": "已证",
+      "says": "「必 Q」推得出「岂不 Q」。倒过来，差一层双重否定。",
+      "needs": "同一份料。",
+      "wen_anchors": [
+        "liao_yu_ci.gwen#must_gives_how_could_not",
+        "liao_yu_ci.gwen#how_could_not_gives_must_only_classically"
+      ],
+      "sentence": "无"
+    },
+    {
+      "chars": [
+        "孰",
+        "岂"
+      ],
+      "status": "已证",
+      "says": "反问的「孰能 Q」就是「岂有谁 Q」。",
+      "needs": "同一份料。",
+      "wen_anchors": [
+        "liao_yu_ci.gwen#who_could_iff_how_could_any"
+      ],
+      "sentence": "其若是，孰能御之？（《孟子·梁惠王上》）"
+    },
+    {
+      "chars": [
+        "果",
+        "竟"
+      ],
+      "status": "已证",
+      "says": "同一份料里，一件事不能又是果又是竟。",
+      "needs": "料中至少有一处处境。",
+      "wen_anchors": [
+        "liao_yu_ci.gwen#as_expected_and_against_clash",
+        "liao_yu_ci.gwen#must_and_how_could_clash"
+      ],
+      "sentence": "无"
+    },
+    {
+      "chars": [
+        "果",
+        "竟"
+      ],
+      "status": "已证",
+      "says": "一件事对甲是果，对乙是竟，不矛盾。这时两人的料没有一处相同。",
+      "needs": "两份料都写成「处处」。",
+      "wen_anchors": [
+        "liao_yu_ci.gwen#expected_by_one_against_the_other",
+        "liao_yu_ci.gwen#the_house_did_fall"
+      ],
+      "sentence": "有間，屋果壞。（《韓非子·外儲說左上》：匠人說會壞，虞慶說不會）"
+    },
+    {
+      "chars": [
+        "岂",
+        "竟"
+      ],
+      "status": "已证",
+      "says": "照写法，「竟 Q」就是「Q 真有了」加上「岂 Q」。这时眼前一定不在料中；要是把它收进料里，「岂」就不再成立。",
+      "needs": "收不收、谁让步，律没有说。「竟收，岂不肯收」是我们的读法：「岂有此理」多半说的是事已经有了，理仍不认；单一个「岂」并没有说事已发生。",
+      "wen_anchors": [
+        "liao_yu_ci.gwen#against_puts_the_fact_outside",
+        "liao_yu_ci.gwen#taking_it_in_ends_how_could",
+        "liao_yu_ci.gwen#how_could_yet_it_is",
+        "liao_yu_ci.gwen#how_could_and_the_fact_is_covered"
+      ],
+      "sentence": "无"
+    },
+    {
+      "chars": [
+        "果"
+      ],
+      "status": "已证",
+      "says": "应验以后，把这件事收进料里，原来的预料照样成立。但应验一次，不能证明料是准的。",
+      "needs": "无",
+      "wen_anchors": [
+        "liao_yu_ci.gwen#as_expected_keeps_the_rest",
+        "liao_yu_ci.gwen#one_success_does_not_vouch"
+      ],
+      "sentence": "无"
+    },
+    {
+      "chars": [
+        "故"
+      ],
+      "status": "已证",
+      "says": "料里有「凡甲则乙」，眼前有甲，眼前又在料中，就说得出「甲，故乙」。",
+      "needs": "这三样够用，但不是缺一不可：已经知道有乙时，不必眼前也在料中。照写法，故是只看料中有甲的那些时的「果」。",
+      "wen_anchors": [
+        "liao_yu_ci.gwen#therefore_from_the_rule"
+      ],
+      "sentence": "无"
+    },
+    {
+      "chars": [
+        "虽",
+        "竟"
+      ],
+      "status": "已证",
+      "says": "竟等于前半句什么也没说的「虽」。",
+      "needs": "照写法，虽是只看料中有甲的那些时的「竟」。只在说已有的事时用。这是写法使然，不是发现。",
+      "wen_anchors": [
+        "liao_yu_ci.gwen#against_is_although_with_nothing_said"
+      ],
+      "sentence": "无"
+    },
+    {
+      "chars": [
+        "虽"
+      ],
+      "status": "已证",
+      "says": "虽所说的眼前，一定不在它那份料里。",
+      "needs": "律只证到这里，料错了也会这样。把那份料读成「通常」，是我们选的：要是读成「凡会有的」，眼前就成了不会有的事。",
+      "wen_anchors": [
+        "liao_yu_ci.gwen#although_is_an_exception"
+      ],
+      "sentence": "无"
+    },
+    {
+      "chars": [
+        "虽"
+      ],
+      "status": "已证",
+      "says": "两条理各拉一边。共用一份常情，就等于说「常情之内，凡甲皆不乙」：常情里的大国没有一个不是我们同族，说过了头。各有各的常情，只推得出：眼前不会两边都是常情。",
+      "needs": "两条理各自写出凭的是什么。哪一边不是常情，律没有说。",
+      "wen_anchors": [
+        "liao_yu_ci.gwen#one_norm_for_both_is_too_strong",
+        "liao_yu_ci.gwen#not_normal_on_both_sides"
+      ],
+      "sentence": "楚雖大，非吾族也。（《左傳·成公四年》）"
+    },
+    {
+      "chars": [
+        "微",
+        "故"
+      ],
+      "status": "已证",
+      "says": "够不够，和少不少得，是两回事。有管仲就够，少了管仲未必不成（另有人能）。少了管仲不成，单有管仲也未必够（要两人合力）。",
+      "needs": "规矩是我们设的两个小例子，只用来说明推不出。",
+      "wen_anchors": [
+        "wei_guan_zhong.gwen#enough_yet_dispensable",
+        "wei_guan_zhong.gwen#both_here_it_holds",
+        "wei_guan_zhong.gwen#without_guan_it_fails",
+        "wei_guan_zhong.gwen#without_huan_it_fails_too",
+        "wei_guan_zhong.gwen#guan_alone_is_not_enough"
+      ],
+      "sentence": "无"
+    },
+    {
+      "chars": [
+        "微",
+        "独"
+      ],
+      "status": "已证",
+      "says": "「微甲则不成」恰好等于：在场而能办的，找不出甲以外的人。要说「能办的就是甲」，还得眼前已经成了。",
+      "needs": "规矩是「在场有一个能的就成」，能不能也不随少了谁而变；要合力的事不适用。后一句还要分得清谁是谁。单襄公讥郤至「蓋人」，可以读作他等于说别人都不能；也可以读作事靠合力，他掩去了别人的功。",
+      "wen_anchors": [
+        "wei_guan_zhong.gwen#without_fails_iff_no_one_else",
+        "wei_guan_zhong.gwen#the_one_who_could_is_among_them"
+      ],
+      "sentence": "微我，晉不戰矣！……君子不自稱也，非以讓也，惡其蓋人也。（《國語·周語中》）"
+    },
+    {
+      "chars": [
+        "微",
+        "若"
+      ],
+      "status": "已证",
+      "says": "料中人人都有管仲时，「若无管仲」说不成、说照样成，都算对，等于没说。「微管仲」不会两头都对。",
+      "needs": "微要先写下规矩：有了谁会怎样。",
+      "wen_anchors": [
+        "wei_guan_zhong.gwen#if_absent_says_anything",
+        "wei_guan_zhong.gwen#without_never_says_both"
+      ],
+      "sentence": "微管仲，吾其被髮左衽矣！（《論語·憲問》）"
+    },
+    {
+      "chars": [
+        "微"
+      ],
+      "status": "已证",
+      "says": "去掉再添回来，在场的和原先一样。规矩若只看有谁，结果也一样。",
+      "needs": "去掉的原先在场，又分得清谁是谁。本来不在的，去掉也没有变化。",
+      "wen_anchors": [
+        "wei_guan_zhong.gwen#taken_away_then_put_back",
+        "wei_guan_zhong.gwen#putting_back_restores_the_result",
+        "wei_guan_zhong.gwen#taking_away_the_absent_changes_nothing"
+      ],
+      "sentence": "无"
+    },
+    {
+      "chars": [
+        "微",
+        "使"
+      ],
+      "status": "提议",
+      "says": "微像是使的一种：把一处换成「没有」。",
+      "needs": "两章写法不同，没有证它们相等。只核过「使」那一章的两个例子：没有鸡，天照旧；没有晨光，天不亮（见 expectation_words.rs）。",
+      "wen_anchors": [],
+      "sentence": "无"
+    },
+    {
+      "chars": [
+        "微"
+      ],
+      "status": "已证",
+      "says": "眼前的记录定不了「微」。三个人都在，也都挡住了，记录一样；只有管仲能，微管仲就不成，鲍叔也能，就照样成。",
+      "needs": "无",
+      "wen_anchors": [
+        "wei_guan_zhong.gwen#same_record_different_without"
+      ],
+      "sentence": "无"
+    },
+    {
+      "chars": [
+        "微"
+      ],
+      "status": "已证",
+      "says": "一个一个去掉都看不出来，两个一起去掉才看得出。所以「少了他也行」不能逐个相加。",
+      "needs": "有替手时。例子是我们设的；「微二人，寡人幾過」只说少了二人险些犯错，没说只少一人会怎样。",
+      "wen_anchors": [
+        "wei_guan_zhong.gwen#one_at_a_time_shows_nothing"
+      ],
+      "sentence": "无"
+    },
+    {
+      "chars": [
+        "已"
+      ],
+      "status": "已证",
+      "says": "「不复 Q」推得出「已不 Q」。",
+      "needs": "只看先前和眼前两处。倒过来差一层双重否定。",
+      "wen_anchors": [
+        "liao_yu_ci.gwen#no_longer_gives_already_not"
+      ],
+      "sentence": "无"
+    },
+    {
+      "chars": [
+        "况"
+      ],
+      "status": "已证",
+      "says": "难的眼前已经如此，料中凡难的合、易的也合，眼前又在料中，就推得出易的更如此。只给难易的次序，推不出。",
+      "needs": "中间那座桥要另外写出来。十人抬得动，百人也抬得动，前提是人多不碍事。",
+      "wen_anchors": [
+        "liao_yu_ci.gwen#even_so_all_the_more",
+        "liao_yu_ci.gwen#order_alone_is_not_enough"
+      ],
+      "sentence": "无"
+    },
+    {
+      "chars": [
+        "故",
+        "果"
+      ],
+      "status": "已证",
+      "says": "见到结果，又知道某因会有此果，仍定不了就是这个因。",
+      "needs": "无",
+      "wen_anchors": [
+        "liao_yu_ci.gwen#the_effect_does_not_fix_the_cause"
+      ],
+      "sentence": "无"
+    },
+    {
+      "chars": [
+        "岂",
+        "必"
+      ],
+      "status": "收回",
+      "says": "凡「岂」都是「必不」。",
+      "needs": "也有真的在问、盼对方答应的。",
+      "wen_anchors": [],
+      "sentence": "將軍豈願見之乎？（《三國志·諸葛亮傳》）"
+    },
+    {
+      "chars": [
+        "未",
+        "犹"
+      ],
+      "status": "收回",
+      "says": "「未」就是「犹不」。",
+      "needs": "「未」只说眼下没有，不管先前，也不说本该有了。",
+      "wen_anchors": [],
+      "sentence": "未知生，焉知死？（《論語·先進》）"
+    },
+    {
+      "chars": [
+        "故",
+        "果",
+        "虽",
+        "竟"
+      ],
+      "status": "收回",
+      "says": "一套话里所有的字共用一份料。",
+      "needs": "料要写明是谁的，凭的是什么：会怎样，还是应当怎样。",
+      "wen_anchors": [],
+      "sentence": "有間，屋果壞。（《韓非子·外儲說左上》）"
+    },
+    {
+      "chars": [
+        "故"
+      ],
+      "status": "收回",
+      "says": "凡说「故」，都有一条「凡前必后」的料。",
+      "needs": "也只说这一次的缘由。",
+      "wen_anchors": [],
+      "sentence": "莊公寤生，驚姜氏，故名曰「寤生」。（《左傳·隱公元年》）"
+    },
+    {
+      "chars": [
+        "果"
+      ],
+      "status": "收回",
+      "says": "凡说「果」，都是在断言事情已经成了。",
+      "needs": "问句和假设里没有这样断言。",
+      "wen_anchors": [],
+      "sentence": "王使人瞷夫子，果有以異於人乎？（《孟子·離婁下》）"
+    },
+    {
+      "chars": [
+        "虽"
+      ],
+      "status": "收回",
+      "says": "「虽甲而乙」里，甲和乙眼前都是真的。",
+      "needs": "也可以只是设想。",
+      "wen_anchors": [],
+      "sentence": "自反而縮，雖千萬人吾往矣。（《孟子·公孫丑上》）"
+    },
+    {
+      "chars": [
+        "既"
+      ],
+      "status": "收回",
+      "says": "「既甲则乙」里，乙由甲推得出来。",
+      "needs": "后半句可以是要求。",
+      "wen_anchors": [],
+      "sentence": "既來之，則安之。（《論語·季氏》）"
+    },
+    {
+      "chars": [
+        "若",
+        "必",
+        "岂"
+      ],
+      "status": "收回",
+      "says": "只要料、此、若三样，加上「不」和「有」，就够定义全部的字。",
+      "needs": "还要「通常」（虽）和「次序」（犹、未、已、况），料要有主。微和使还要写明各处怎样相连。",
+      "wen_anchors": [],
+      "sentence": "无"
+    },
+    {
+      "chars": [
+        "虽"
+      ],
+      "status": "提议",
+      "says": "把规则分成「凡」和「通常」两种，违反「通常」的要用「虽」标出来，违反「凡」的一律拒收。",
+      "needs": "程序眼下没有「通常」这种规则。没有试过。",
+      "wen_anchors": [],
+      "sentence": "无"
+    }
+  ],
+  "compounds": [
+    {
+      "form": "岂不",
+      "parts": "岂＋不",
+      "says": "哪能不这样。比「必」弱一层。",
+      "verdict": "拆得开"
+    },
+    {
+      "form": "岂有",
+      "parts": "岂＋有",
+      "says": "哪有。",
+      "verdict": "拆得开"
+    },
+    {
+      "form": "岂徒",
+      "parts": "岂＋徒",
+      "says": "驳的是「徒」：哪止这样。「王如用予，則豈徒齊民安？」不是说齐民不安。",
+      "verdict": "拆得开"
+    },
+    {
+      "form": "岂遽",
+      "parts": "岂＋遽",
+      "says": "哪能就因此这样。「其父雖善游，其子豈遽善游哉？」",
+      "verdict": "拆得开"
+    },
+    {
+      "form": "未必",
+      "parts": "未＋必",
+      "says": "驳的是「必」：不一定。",
+      "verdict": "拆得开"
+    },
+    {
+      "form": "何必",
+      "parts": "何＋必",
+      "says": "为什么一定要。这里的「必」是一定要。",
+      "verdict": "拆得开"
+    },
+    {
+      "form": "岂有此理",
+      "parts": "岂＋有＋此理",
+      "says": "哪有这样的理。事多半已经有了，理不认。",
+      "verdict": "拆得开"
+    },
+    {
+      "form": "尚……况……",
+      "parts": "尚＋况",
+      "says": "难的尚且，易的更。两半合起来才完整。",
+      "verdict": "拆得开"
+    },
+    {
+      "form": "无乃",
+      "parts": "无＋乃",
+      "says": "恐怕是。拆开的意思拼不回来。",
+      "verdict": "拆不开"
+    },
+    {
+      "form": "得无",
+      "parts": "得＋无",
+      "says": "莫非。拆开的意思拼不回来。",
+      "verdict": "拆不开"
+    },
+    {
+      "form": "虽然",
+      "parts": "虽＋然",
+      "says": "古时是「虽然如此」，拆得开。今天只是一个「虽」。",
+      "verdict": "今天拆不开"
+    },
+    {
+      "form": "所以",
+      "parts": "所＋以",
+      "says": "古时是「用来……的」「……的缘故」，拆得开。今天只是一个「故」。",
+      "verdict": "今天拆不开"
+    }
+  ],
+  "misfits": [
+    {
+      "char": "乃",
+      "why": "顺着来也用，出乎意料也用。抽到的 8 句散在六格里。"
+    },
+    {
+      "char": "而",
+      "why": "顺着接也用，转折也用。抽到的 8 句散在五六格里。"
+    },
+    {
+      "char": "其",
+      "why": "可以猜测、劝人、反问、设想，还能指代。"
+    },
+    {
+      "char": "盖",
+      "why": "多半只是「大概」，只管一句（盖有之矣，我未之見也），不是由果猜因的连词。"
+    },
+    {
+      "char": "也",
+      "why": "说判断和停顿，不拿料对眼前。"
+    },
+    {
+      "char": "矣",
+      "why": "说情形到了这一步。将来的、设想的也用（吾其被髮左衽矣）。"
+    },
+    {
+      "char": "哉",
+      "why": "说语气。"
+    }
+  ],
+  "gaps": [
+    "料由谁写，写得对不对，程序不管。「因为、应当、还来得及」立字的那次考试，20 份情景有 18 份添了原文没有的事，因此判负（见实验总表 SITUATION-WORDS-PROBE-V1）。微也一样：规矩要人写。",
+    "微问的是少了它还成不成，不等于找原因。有替手时，事是管仲做成的，少了他却照样成。",
+    "「别的照旧」是假定。少了一个人，别人也许会顶上来，要说就得写进规矩里。",
+    "会算「假使」不等于有用：先前两轮考试没能证明这套算法比更简单的办法好（见实验总表 WHAT-IF-V1）。微的试验只说明写错的会被拒，没有考过它帮不帮得上人。",
+    "「没有它是不是就一定不成立」，「查境」那条线问过，还会问错，没有合进主干（见 NOT-MERGED-2026-12-24 第三节）。",
+    "虽、竟、岂要把同一句话在两处处境里各读一次。「承接上文」（分支 wen/carry-1224）的写法会把「此境」改指别处，后文再用要先写「改 此境 为 此境」。",
+    "没有真人看过这些字的读法。"
+  ]
+}

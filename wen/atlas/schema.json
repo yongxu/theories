@@ -1242,6 +1242,217 @@
           }
         }
       }
+    },
+    "expectationFile": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "note",
+        "parts",
+        "words",
+        "relations",
+        "compounds",
+        "misfits",
+        "gaps"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "wen-atlas-expectation-v1"
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        },
+        "parts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "says"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "says": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "words": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "char",
+              "group",
+              "says",
+              "yields",
+              "in_proof",
+              "limits",
+              "trial1",
+              "trial2"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "char": {
+                "type": "string",
+                "minLength": 1
+              },
+              "group": {
+                "enum": [
+                  "立料",
+                  "换料",
+                  "对上",
+                  "对不上",
+                  "驳回",
+                  "排次序"
+                ]
+              },
+              "says": {
+                "type": "string",
+                "minLength": 1
+              },
+              "yields": {
+                "type": "string",
+                "minLength": 1
+              },
+              "in_proof": {
+                "type": "string",
+                "minLength": 1
+              },
+              "limits": {
+                "type": "string",
+                "minLength": 1
+              },
+              "trial1": {
+                "type": "string",
+                "minLength": 1
+              },
+              "trial2": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "relations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "chars",
+              "status",
+              "says",
+              "needs",
+              "wen_anchors",
+              "sentence"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "chars": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "minItems": 1
+              },
+              "status": {
+                "enum": [
+                  "已证",
+                  "提议",
+                  "收回"
+                ]
+              },
+              "says": {
+                "type": "string",
+                "minLength": 1
+              },
+              "needs": {
+                "type": "string",
+                "minLength": 1
+              },
+              "wen_anchors": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z_0-9]+\\.gwen#[A-Za-z0-9_]+$"
+                }
+              },
+              "sentence": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "compounds": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "form",
+              "parts",
+              "says",
+              "verdict"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "form": {
+                "type": "string",
+                "minLength": 1
+              },
+              "parts": {
+                "type": "string",
+                "minLength": 1
+              },
+              "says": {
+                "type": "string",
+                "minLength": 1
+              },
+              "verdict": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "misfits": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "char",
+              "why"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "char": {
+                "type": "string",
+                "minLength": 1
+              },
+              "why": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "gaps": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
     }
   },
   "oneOf": [
@@ -1277,6 +1488,9 @@
     },
     {
       "$ref": "#/$defs/loweringContractsFile"
+    },
+    {
+      "$ref": "#/$defs/expectationFile"
     }
   ]
 }

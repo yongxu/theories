@@ -46,7 +46,7 @@
 
 ## 三、什么被诚实证伪、撤回或止步（以及它教会了我们什么）
 
-[实验总表](../empirical/TESTS.zh.md)按结局登记每项检验（共 **<!-- auto:empirical_total -->310<!-- /auto:empirical_total -->** 项：<!-- auto:empirical_failed -->36<!-- /auto:empirical_failed --> 项未通过、<!-- auto:empirical_mixed -->141<!-- /auto:empirical_mixed --> 项混合、<!-- auto:empirical_passed -->47<!-- /auto:empirical_passed --> 项通过，其余为拒评、未定、未运行或非本论预测）。注：`310` 项中有 `273` 项未指明论题（`47` 项「通过」中有 `43` 项为独立/未命名论题套件），且同提交 `FREEZE-SPEC.json` 文件仅证明哈希完整性，不单独证明时间上的事前预注册。同一论题可能在不同条件下同时有成功与失败的记录。以下按原问说明哪些判断已经改变：
+[实验总表](../empirical/TESTS.zh.md)按结局登记每项检验（共 **<!-- auto:empirical_total -->311<!-- /auto:empirical_total -->** 项：<!-- auto:empirical_failed -->36<!-- /auto:empirical_failed --> 项未通过、<!-- auto:empirical_mixed -->142<!-- /auto:empirical_mixed --> 项混合、<!-- auto:empirical_passed -->47<!-- /auto:empirical_passed --> 项通过，其余为拒评、未定、未运行或非本论预测）。注：`311` 项中有 `274` 项未指明论题（`47` 项「通过」中有 `43` 项为独立/未命名论题套件），且同提交 `FREEZE-SPEC.json` 文件仅证明哈希完整性，不单独证明时间上的事前预注册。同一论题可能在不同条件下同时有成功与失败的记录。以下按原问说明哪些判断已经改变：
 
 | 条目 | 判定与关键数字 | 教会了我们什么 / 后续处置 |
 |---|---|---|
