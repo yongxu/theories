@@ -15,6 +15,10 @@ dependency registry (`depRegistry`), `lateRefute` transitive invalidation,
 `amendObligation`, and `migrate` pending checks, verifying full post-step state parity
 at EVERY step across Lean, Rust, and Python.
 
+Not compared: the order of the dependency registry. An acyclic registry listed out of
+registration order is accepted by Rust and Python and refused by Lean. `registerDep` never
+produces one.
+
 Note on DE-30 honesty: finite differential parity checks across sampled scenarios
 validate semantic alignment across the three implementations; they do NOT constitute
 a machine-checked compiler-level refinement proof from Rust/Python to Lean.

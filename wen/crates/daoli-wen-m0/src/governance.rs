@@ -369,6 +369,9 @@ impl GovState {
     /// Positive transitive dependency validity: `dep_id` and everything upstream of it is
     /// registered once, attested and untainted, and nothing depends on itself. Lean's
     /// `depValid` looks for upstreams only among older entries, so a cycle is invalid there too.
+    ///
+    /// Order is not checked: an acyclic registry listed out of registration order is accepted
+    /// here and refused by Lean. `RegisterDep` never produces one.
     pub fn dep_valid(&self, dep_id: u64) -> bool {
         enum Visit {
             Enter(u64),
@@ -1194,6 +1197,14 @@ pub fn parse_gov_action_json(raw: &str) -> Result<GovAction, ReceiptParseError> 
             detail: format!("`{action}` takes no field `{extra}`"),
         });
     }
+    if let Some(JsonVal::Obj(receipt)) = obj.get("receipt") {
+        if let Some(extra) = receipt.keys().find(|k| !RECEIPT_FIELDS.contains(&k.as_str())) {
+            return Err(ReceiptParseError::InvalidFieldValue {
+                field: "receipt",
+                detail: format!("a receipt takes no field `{extra}`"),
+            });
+        }
+    }
     match action {
         "ClockTick" => Ok(GovAction::ClockTick),
         "RegisterDep" => Ok(GovAction::RegisterDep {
@@ -1318,6 +1329,9 @@ fn action_fields(action: &str) -> Option<&'static [&'static str]> {
         _ => return None,
     })
 }
+
+const RECEIPT_FIELDS: [&str; 5] =
+    ["token_attempt_id", "token_epoch", "token_deps", "token_fence_seq", "attested_ok"];
 
 fn parse_receipt_token_obj(
     obj: &BTreeMap<String, JsonVal>,
