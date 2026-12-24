@@ -373,6 +373,7 @@ pub fn parse_statement(
         src,
         base_offset,
         toks: &toks,
+        all: &toks,
         i: 0,
         notations,
         prec,
@@ -521,6 +522,8 @@ struct Parser<'a> {
     src: &'a str,
     base_offset: usize,
     toks: &'a [GenToken],
+    /// The tokens of the whole text, for a look past the end of `toks`.
+    all: &'a [GenToken],
     i: usize,
     notations: &'a NotationTable,
     prec: &'a PrecTable,
@@ -1032,7 +1035,8 @@ impl<'a> Parser<'a> {
                 _ => return false,
             }
         }
-        false
+        // Where a part is tried that stops short of this `,`, the names are variables still.
+        count > 0 && self.all.get(j).is_some_and(|t| t.tok == GenTok::Comma)
     }
 
     /// Parse binders for `∀`/`∃`, allowing typed groups (`(...)`, `{...}`, `[...]`)
@@ -1762,6 +1766,11 @@ impl<'a> Parser<'a> {
     /// Can the stop at `cut` be inside the part begun at `start`?
     fn may_belong_to_part(&self, start: usize, cut: usize, syms: &[&str]) -> bool {
         let Some(stop) = self.toks.get(cut).map(|t| &t.tok) else { return false };
+        // `{x : A}` holds variables; the branches of 析 never look like that.
+        let here = self.part(cut, self.toks.len());
+        if here.looks_like_binder_group(GenTok::LBrace, GenTok::RBrace) {
+            return true;
+        }
         if token_lit(stop).is_some_and(|l| self.is_pattern_word(l) && !syms.contains(&l)) {
             return true;
         }
@@ -2078,6 +2087,7 @@ impl<'a> Parser<'a> {
             src: self.src,
             base_offset: self.base_offset,
             toks: &self.toks[..end],
+            all: self.all,
             i: start,
             notations: self.notations,
             prec: self.prec,
@@ -2318,6 +2328,9 @@ impl<'a> Parser<'a> {
             Some(GenTok::Sym(_)) => false,
             Some(GenTok::Ident(s)) => {
                 if self.notations.has_infix(s) || self.notations.get_postfix(s).is_some() {
+                    return false;
+                }
+                if opens_form(s) && !self.known_words.contains(s) && !self.is_given(s) {
                     return false;
                 }
                 !matches!(

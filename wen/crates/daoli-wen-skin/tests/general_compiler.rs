@@ -1975,6 +1975,10 @@ fn a_part_is_counted_past_the_commas_of_its_own_forms() {
         // Groups of variables in brackets of several kinds.
         (true, "若 (n : 数) {m : 数} → Q 则 R", "((n : 数) {m : 数} → Q) → R"),
         (true, "P 且 (h : P) [m : 数] → Q", "合 P ((h : P) [m : 数] → Q)"),
+        // Names after a group are variables up to the `，`, wherever the part might end.
+        (true, "非 (∀ (n : 数) m, m = n)", "非 ((∀ (n : 数) (m : 数), m = n))"),
+        (true, "合(∀ (n : 数) m, m = n, P)", "合 ((∀ (n : 数) (m : 数), m = n)) P"),
+        (true, "非 (P → ∀ (n : 数) m, m = n)", "非 (P → (∀ (n : 数) (m : 数), m = n))"),
         // One thing in parentheses is an item, comma or not; two are a list of arguments.
         (false, "f (置 w : 数 := x, w) !", "f (数继 (置 w : 数 := x ; w))"),
         (false, "数加(x, y) !", "数继 (数加 x y)"),
@@ -1982,6 +1986,18 @@ fn a_part_is_counted_past_the_commas_of_its_own_forms() {
         let got = wen.say(prop, body).unwrap_or_else(|e| panic!("`{body}`: {e:?}"));
         assert_eq!(got, plain.say(prop, spelled).unwrap(), "`{body}` was misread");
     }
+    let no_body = wen.say(true, "置 w : 理境 := ∀ (n : 数) P, w").unwrap_err();
+    assert_eq!(no_body.code, "E-GEN-SYNTAX", "{no_body:?}");
+    // `{q : 数}` holds variables; the branches of 析 come after it.
+    let motive = |m: &str| {
+        compile_document(&format!(
+            "{BESIDE}定义 甲|jia (P : 理境) (Q : 理境) (x : 数) : (P → ∀ {{q : 数}}, Q) → P → ∀ {{q : 数}}, Q := \
+             λ (r : P → ∀ {{q : 数}}, Q) => 析 x 归 λ (m : 数) => {m} {{ | 数零 => r | 数继(n, i) => i }}。\n"
+        ))
+        .unwrap_or_else(|e| panic!("`{m}`: {e:?}"))
+    };
+    let (open, closed) = (motive("若 P 则 ∀ {q : 数}, Q"), motive("(P → ∀ {q : 数}, Q)"));
+    assert_eq!(open.chapters.last().unwrap().root, closed.chapters.last().unwrap().root);
     // A separator of an inner form does not hide a later place where the part may end.
     let comma = "句曰 「〔a〕 ， 〔b〕」 := 数加 〔a〕 (数乘 3 〔b〕)。\n";
     let value = "定义 甲|jia (x : 数) (y : 数) (z : 数) : 数 := 置 w : 数 := 置 v : 数 := x ; v ， y ， z。\n";
@@ -2006,6 +2022,14 @@ fn a_refusal_says_what_can_be_done() {
     let e = compile_document(&format!("{BESIDE}{word}x ⊕ 倍 x。\n")).unwrap_err();
     assert!(e.msg.contains("「x ⊕ (倍) x」") && e.msg.contains("换一个词"), "{}", e.msg);
     compile_document(&format!("{BESIDE}{word}x ⊕ (倍) x。\n")).expect("the word alone is the name");
+    // A name both readings have in common is not to blame, though some pattern has it too.
+    let mo = "定义 末|mo : 数 := 1。\n句曰 「〔a〕 末 〔b〕」 := 数加 〔a〕 〔b〕。\n定义 甲|jia (x : 数) : 数 := 倍 x ⊕ 末。\n";
+    let e = compile_document(&format!("{BESIDE}{mo}")).unwrap_err();
+    assert!(e.msg.contains("括号") && !e.msg.contains("换一个词"), "{}", e.msg);
+    // Of these two, only one can be written with parentheses.
+    let signs = "句曰 「~ 〔a〕 ⊕ 〔b〕」 := 数乘 〔a〕 〔b〕。\n定义 甲|jia (x : 数) (y : 数) : 数 := ~ x ⊕ y。\n";
+    let e = compile_document(&format!("{BESIDE}{signs}")).unwrap_err();
+    assert!(e.msg.contains("「(~ x) ⊕ y」") && e.msg.contains("换一个词"), "{}", e.msg);
 }
 
 #[test]

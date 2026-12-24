@@ -69,6 +69,17 @@ impl Reading {
         }
     }
 
+    /// The pattern that has the word at `at` as its own.
+    fn pattern_with_word(&self, at: usize) -> Option<&str> {
+        match self.parts().into_iter().find(|part| (part.start..part.end).contains(&at)) {
+            Some(part) => part.pattern_with_word(at),
+            None => match &self.node {
+                Node::Filled { pattern: Some(pattern), .. } => Some(pattern),
+                _ => None,
+            },
+        }
+    }
+
     fn open(&self) -> Option<&ParseError> {
         match &self.node {
             Node::Open(e) => Some(e),
@@ -105,9 +116,10 @@ impl Reading {
         }
     }
 
-    /// The sentence with parentheses that show this reading. A word of a pattern that is read
-    /// as a name stands in parentheses of its own.
-    fn text(&self, p: &Parser) -> String {
+    /// The sentence with parentheses that show this reading; in `full`, around every part of
+    /// more than one word. A word of a pattern that is read as a name stands in parentheses of
+    /// its own.
+    fn text(&self, p: &Parser, full: bool) -> String {
         let mut out = String::new();
         let mut from = self.start;
         if let Node::Done { names, .. } = &self.node {
@@ -127,8 +139,8 @@ impl Reading {
         };
         for part in self.parts() {
             add(p.slice_text(from, part.start));
-            let inside = part.text(p);
-            add(if self.shows_bare(part, p) || inside.starts_with('(') && part.end == part.start + 1 { inside } else { format!("({inside})") });
+            let inside = part.text(p, full);
+            add(if self.shows_bare(part, p, full) || inside.starts_with('(') && part.end == part.start + 1 { inside } else { format!("({inside})") });
             from = part.end;
         }
         add(p.slice_text(from, self.end));
@@ -136,7 +148,7 @@ impl Reading {
     }
 
     /// Is `part` plain to see inside `self` without parentheses?
-    fn shows_bare(&self, part: &Reading, p: &Parser) -> bool {
+    fn shows_bare(&self, part: &Reading, p: &Parser, full: bool) -> bool {
         let settled = |child: &str, parent: &str| {
             let left = part.start == self.start;
             p.prec.may_be_child(child, parent, left) && !p.prec.may_be_child(parent, child, !left)
@@ -144,8 +156,9 @@ impl Reading {
         match (&self.kind, &part.kind) {
             _ if part.end == part.start + 1 => true,
             (_, Kind::Applied | Kind::AppliedToList) => true,
-            (Kind::Pattern, Kind::Item) => p.toks[part.end - 1].tok == GenTok::RParen,
+            (_, Kind::Item) if full || self.kind == Kind::Pattern => p.toks[part.end - 1].tok == GenTok::RParen,
             (Kind::Pattern, _) | (_, Kind::Pattern | Kind::Form) => false,
+            _ if full => false,
             (Kind::Infix(parent), Kind::Infix(child)) => settled(child, parent),
             _ => true,
         }
@@ -177,8 +190,12 @@ struct Found {
 }
 
 impl Found {
+    fn has_two(&self, kind: &Kind, tail: bool) -> bool {
+        self.readings.iter().filter(|r| r.kind == *kind && r.tail == tail).count() >= 2
+    }
+
     fn add(&mut self, kind: Kind, tail: bool, node: Node) {
-        if self.readings.iter().filter(|r| r.kind == kind && r.tail == tail).count() < 2 {
+        if !self.has_two(&kind, tail) {
             self.readings.push(Rc::new(Reading { kind, start: self.start, end: self.end, tail, node }));
         }
     }
@@ -203,6 +220,8 @@ struct Sentence<'p, 'a> {
     end: usize,
     /// `toks[start + k]` is outside all brackets of the sentence.
     outside: Vec<bool>,
+    /// Some ∀-like form starts outside all brackets.
+    has_forms: bool,
     cells: BTreeMap<(usize, usize), Cell>,
     fills: BTreeMap<(usize, usize, usize, usize), Fills>,
     atoms: BTreeMap<usize, Option<(usize, GenTerm)>>,
@@ -218,6 +237,7 @@ impl<'a> Parser<'a> {
             p: self,
             start,
             end,
+            has_forms: (start..end).any(|at| outside[at - start] && self.form_starts(at, end)),
             outside,
             cells: BTreeMap::new(),
             fills: BTreeMap::new(),
@@ -236,9 +256,16 @@ impl<'a> Parser<'a> {
                 // Two of different kinds show best where the difference lies.
                 let b = clear.iter().find(|r| r.kind != a.kind).unwrap_or(&second);
                 let (one, other) = differ(a, b);
-                let advice = self.advice(one, other);
-                let (a, b) = (a.text(self), b.text(self));
-                let two = if a == b { format!("「{a}」") } else { format!("如「{a}」与「{b}」") };
+                let bare = |text: &str| text.chars().filter(|c| !c.is_whitespace()).collect::<String>();
+                let whole = bare(&self.slice_text(start, end));
+                let show = |r: &Reading| {
+                    let text = r.text(self, false);
+                    if bare(&text) == whole { r.text(self, true) } else { text }
+                };
+                let (shown_a, shown_b) = (show(a), show(b));
+                let stuck = bare(&shown_a) == whole || bare(&shown_b) == whole;
+                let advice = self.advice(one, other, stuck);
+                let two = format!("如「{shown_a}」与「{shown_b}」");
                 Err(ParseError::new(
                     "E-GEN-AMBIGUOUS",
                     self.base_offset + self.toks[start].start,
@@ -248,26 +275,33 @@ impl<'a> Parser<'a> {
         }
     }
 
-    /// What to do about two readings of the same words.
-    fn advice(&self, a: &Reading, b: &Reading) -> String {
+    /// What to do about two readings of the same words. If they are `stuck`, one of them has no
+    /// parentheses to tell it by.
+    fn advice(&self, a: &Reading, b: &Reading, stuck: bool) -> String {
         for (r, s) in [(a, b), (b, a)] {
-            let Node::Filled { pattern: Some(pattern), .. } = &r.node else { continue };
-            if let Some(&at) = s.names(self).first() {
+            let as_names = r.names(self);
+            for at in s.names(self).into_iter().filter(|at| !as_names.contains(at)) {
+                let Some(pattern) = r.pattern_with_word(at) else { continue };
                 let word = self.slice_text(at, at + 1);
                 return format!(
                     "「{word}」是句式「{pattern}」里的词，又另有定义：写作「({word})」就只指后者；若要用这个句式，请换一个词"
                 );
             }
-            if a.text(self) == b.text(self) {
-                return format!("它既合句式「{pattern}」，又合另一种写法，加括号分不开，请换一个词或符号");
-            }
+        }
+        if stuck {
+            let pattern = [a, b].into_iter().find_map(|r| match &r.node {
+                Node::Filled { pattern: Some(pattern), .. } => Some(format!("句式「{pattern}」")),
+                _ => None,
+            });
+            let which = pattern.unwrap_or_else(|| String::from("没有括号的那一种"));
+            return format!("若要按{which}读，加括号分不开，请换一个词或符号；若要另一种，请照样加括号");
         }
         if let (Kind::Infix(p), Kind::Infix(q)) = (&a.kind, &b.kind) {
             if p == q && self.prec.assoc_of(p).is_none() {
-                return format!("请照本意加括号，或先写「定读 {p} 左结合。」或「定读 {p} 右结合。」");
+                return format!("请照本意加括号。「{p}」连用时怎样结合，也可先写定，如「定读 {p} 左结合。」；若另有歧义，仍须加括号");
             }
             if p != q && self.prec.may_be_child(p, q, true) && self.prec.may_be_child(q, p, true) {
-                return format!("请照本意加括号，或先写「定读 {p} 先于 {q}。」或「定读 {q} 先于 {p}。」");
+                return format!("请照本意加括号。「{p}」与「{q}」的先后也可先写定，如「定读 {p} 先于 {q}。」；若另有歧义，仍须加括号");
             }
         }
         String::from("请照本意加括号")
@@ -417,6 +451,11 @@ impl<'p, 'a> Sentence<'p, 'a> {
             let arrow = self.p.toks[at].tok == GenTok::Arrow;
             let note = self.p.notations.get_infix(word).filter(|_| !arrow);
             if !arrow && note.is_none() {
+                continue;
+            }
+            // Where no form stands, all that can be found here is a third of the same kind.
+            let kind = if arrow { Kind::Arrow } else { Kind::Infix(word.into()) };
+            if !self.has_forms && found.has_two(&kind, false) {
                 continue;
             }
             let left = self.read(i, at)?;
