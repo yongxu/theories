@@ -29,7 +29,7 @@ use daoli_wen_li::Level;
 use daoli_wen_ti::Fuel;
 
 use crate::engine::{Entry, Sem, SemBody};
-use crate::tm::{deeper, inst, mk, shift, spine, GRef, Tm, T};
+use crate::tm::{deeper, inst, level_copy_tick, mk, shift, spine, GRef, Tm, T};
 use crate::MAX_DEPTH;
 
 /// Upper bound on transparent unfolding steps performed inside a single
@@ -213,18 +213,34 @@ impl ULevel {
         }
     }
 
-    fn inst_params(&self, ls: &[ULevel], d: u32) -> Result<ULevel, UnifyError> {
+    /// A copy of a universe argument, paid for before each node is made.
+    pub(crate) fn copied(&self, d: u32, steps: &mut u64) -> Result<ULevel, UnifyError> {
+        let below = match self {
+            ULevel::Zero | ULevel::Param(_) | ULevel::Meta(_) => 0,
+            ULevel::Succ(_) => 1,
+            ULevel::Max(..) | ULevel::IMax(..) => 2,
+        };
+        let d = level_copy_tick(d, below, steps).map_err(UnifyError::unify)?;
+        Ok(match self {
+            ULevel::Zero | ULevel::Param(_) | ULevel::Meta(_) => self.clone(),
+            ULevel::Succ(a) => ULevel::succ(a.copied(d, steps)?),
+            ULevel::Max(a, b) => ULevel::max(a.copied(d, steps)?, b.copied(d, steps)?),
+            ULevel::IMax(a, b) => ULevel::imax(a.copied(d, steps)?, b.copied(d, steps)?),
+        })
+    }
+
+    pub(crate) fn inst_params(&self, ls: &[ULevel], d: u32, steps: &mut u64) -> Result<ULevel, UnifyError> {
         let d = deeper(d).map_err(UnifyError::unify)?;
         Ok(match self {
             ULevel::Zero => ULevel::Zero,
             ULevel::Param(p) => ls
                 .get(*p as usize)
-                .cloned()
-                .ok_or_else(|| UnifyError::unify(format!("universe parameter {} out of range", p)))?,
+                .ok_or_else(|| UnifyError::unify(format!("universe parameter {} out of range", p)))
+                .and_then(|a| a.copied(d, steps))?,
             ULevel::Meta(m) => ULevel::Meta(*m),
-            ULevel::Succ(a) => ULevel::succ(a.inst_params(ls, d)?),
-            ULevel::Max(a, b) => ULevel::max(a.inst_params(ls, d)?, b.inst_params(ls, d)?),
-            ULevel::IMax(a, b) => ULevel::imax(a.inst_params(ls, d)?, b.inst_params(ls, d)?),
+            ULevel::Succ(a) => ULevel::succ(a.inst_params(ls, d, steps)?),
+            ULevel::Max(a, b) => ULevel::max(a.inst_params(ls, d, steps)?, b.inst_params(ls, d, steps)?),
+            ULevel::IMax(a, b) => ULevel::imax(a.inst_params(ls, d, steps)?, b.inst_params(ls, d, steps)?),
         })
     }
 }
@@ -492,37 +508,37 @@ impl UTm {
         self.subst(0, arg, 0)
     }
 
-    fn inst_univ(&self, ls: &[ULevel], d: u32) -> Result<UTm, UnifyError> {
+    fn inst_univ(&self, ls: &[ULevel], d: u32, steps: &mut u64) -> Result<UTm, UnifyError> {
         let d = deeper(d).map_err(UnifyError::unify)?;
         Ok(match self {
-            UTm::Sort(l) => UTm::Sort(l.inst_params(ls, 0)?),
+            UTm::Sort(l) => UTm::Sort(l.inst_params(ls, 0, steps)?),
             UTm::Const(g, v) => UTm::Const(
                 *g,
-                v.iter().map(|l| l.inst_params(ls, 0)).collect::<Result<Vec<_>, _>>()?,
+                v.iter().map(|l| l.inst_params(ls, 0, steps)).collect::<Result<Vec<_>, _>>()?,
             ),
             UTm::Ctor(g, c, v) => UTm::Ctor(
                 *g,
                 *c,
-                v.iter().map(|l| l.inst_params(ls, 0)).collect::<Result<Vec<_>, _>>()?,
+                v.iter().map(|l| l.inst_params(ls, 0, steps)).collect::<Result<Vec<_>, _>>()?,
             ),
             UTm::Rec(g, v) => UTm::Rec(
                 *g,
-                v.iter().map(|l| l.inst_params(ls, 0)).collect::<Result<Vec<_>, _>>()?,
+                v.iter().map(|l| l.inst_params(ls, 0, steps)).collect::<Result<Vec<_>, _>>()?,
             ),
             UTm::Var(_) | UTm::SelfInd => self.clone(),
-            UTm::Pi(a, b) => UTm::Pi(Box::new(a.inst_univ(ls, d)?), Box::new(b.inst_univ(ls, d)?)),
-            UTm::Lam(a, b) => UTm::Lam(Box::new(a.inst_univ(ls, d)?), Box::new(b.inst_univ(ls, d)?)),
-            UTm::Fix(a, b) => UTm::Fix(Box::new(a.inst_univ(ls, d)?), Box::new(b.inst_univ(ls, d)?)),
-            UTm::App(f, a) => UTm::App(Box::new(f.inst_univ(ls, d)?), Box::new(a.inst_univ(ls, d)?)),
+            UTm::Pi(a, b) => UTm::Pi(Box::new(a.inst_univ(ls, d, steps)?), Box::new(b.inst_univ(ls, d, steps)?)),
+            UTm::Lam(a, b) => UTm::Lam(Box::new(a.inst_univ(ls, d, steps)?), Box::new(b.inst_univ(ls, d, steps)?)),
+            UTm::Fix(a, b) => UTm::Fix(Box::new(a.inst_univ(ls, d, steps)?), Box::new(b.inst_univ(ls, d, steps)?)),
+            UTm::App(f, a) => UTm::App(Box::new(f.inst_univ(ls, d, steps)?), Box::new(a.inst_univ(ls, d, steps)?)),
             UTm::Let(a, v, b) => UTm::Let(
-                Box::new(a.inst_univ(ls, d)?),
-                Box::new(v.inst_univ(ls, d)?),
-                Box::new(b.inst_univ(ls, d)?),
+                Box::new(a.inst_univ(ls, d, steps)?),
+                Box::new(v.inst_univ(ls, d, steps)?),
+                Box::new(b.inst_univ(ls, d, steps)?),
             ),
             UTm::Meta(m, args) => UTm::Meta(
                 *m,
                 args.iter()
-                    .map(|a| a.inst_univ(ls, d))
+                    .map(|a| a.inst_univ(ls, d, steps))
                     .collect::<Result<Vec<_>, _>>()?,
             ),
         })
@@ -1292,7 +1308,7 @@ pub(crate) fn whnf_step_utm(sem: &mut Sem, ctx: &[Entry], t: &UTm) -> Result<Opt
             match &item.body {
                 SemBody::Def(body) => {
                     let body_u = UTm::from_tm(body);
-                    let inst_body = body_u.inst_univ(ls, 0)?;
+                    let inst_body = body_u.inst_univ(ls, 0, sem.steps())?;
                     Ok(Some(UTm::apps(inst_body, &args)))
                 }
                 SemBody::Opaque | SemBody::Ind(_) => Ok(None),
@@ -1463,6 +1479,24 @@ mod tests {
     fn item_gref(table: &SkinSideTable, name: &str) -> GRef {
         let (face, item) = table.item_by_name(name).expect("item should exist");
         GRef::Ext(face, item.0)
+    }
+
+    #[test]
+    fn a_level_doubled_at_every_unfolding_exhausts_the_budget() {
+        let twice = ULevel::max(ULevel::Param(0), ULevel::succ(ULevel::Param(0)));
+        let mut steps = 0;
+        let mut arg = ULevel::Zero;
+        let mut stopped = None;
+        for _ in 0..22 {
+            match twice.inst_params(core::slice::from_ref(&arg), 0, &mut steps) {
+                Ok(next) => arg = next,
+                Err(e) => {
+                    stopped = Some(e.msg);
+                    break;
+                }
+            }
+        }
+        assert_eq!(stopped.as_deref(), Some("reduction step budget exhausted"));
     }
 
     #[test]

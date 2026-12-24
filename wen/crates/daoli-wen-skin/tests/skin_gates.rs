@@ -461,3 +461,38 @@ fn an_inductive_names_itself_only_at_its_own_universes() {
         assert!(msg.contains("universe parameters"), "{}: {}", bad, msg);
     }
 }
+
+/// `甲0.{u} := Sort (u+1)`, `甲i.{u} := 甲(i-1).{max u (u+1)}`: each unfolding doubles the level.
+fn level_chain(k: u32) -> String {
+    let sort = |n: u32| (0..n).fold(String::from("u"), |l, _| format!("(升 {l})"));
+    let mut out = String::from("(出 用 透 甲0|A0 [u] (理) () : (界 (升 (升 u))) := (界 (升 u)))\n");
+    for i in 1..=k {
+        let sig = sort(i + 2);
+        out += &format!(
+            "(出 用 透 甲{i}|A{i} [u] (理) () : (界 {sig}) := (@ 甲{} (大 u (升 u))))\n",
+            i - 1
+        );
+    }
+    out
+}
+
+#[test]
+fn copied_universe_arguments_are_paid_for_while_elaborating() {
+    let elaborate = |k: u32| {
+        let src = format!(
+            "(子 LEVEL-CHAIN|\"阶链\"|\"Level chain\"\n{}(出 用 透 问|ask (理) ([x : (@ 甲{k} 0)]) : 理境 :=\n  (析 x : (函 ([_ : (@ 甲{k} 0)]) 理境))))\n",
+            level_chain(k)
+        );
+        let units = parse_wenz(&src, Skin::Zh).expect("the chain parses");
+        let store = Store::new(WenLiLaw);
+        match elaborate_unit(store.view(), &SkinSideTable::new(), &units[0]) {
+            Ok(_) => panic!("a sort has no cases"),
+            Err(e) => format!("{e:?}"),
+        }
+    };
+    let short = elaborate(6);
+    assert!(!short.contains("budget"), "{short}");
+    // About four million nodes, small enough to build on code that does not count them.
+    let long = elaborate(21);
+    assert!(long.contains("reduction step budget exhausted"), "{long}");
+}
