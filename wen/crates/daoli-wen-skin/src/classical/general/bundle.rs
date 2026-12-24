@@ -50,6 +50,46 @@ pub struct DerivedRuleSnapshot {
     pub expansion: Option<String>,
 }
 
+/// What a chapter states with `设`, for its readers.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct StatedThing {
+    pub name: String,
+    /// Where it comes from, in the author's words. Nobody checks it.
+    pub source: Option<String>,
+    /// Its type, written out in full.
+    pub says: String,
+    /// It is a proposition taken to hold, not a thing spoken of.
+    pub premise: bool,
+    /// Not everything has one: it is a premise, or a thing of a kind that could be empty.
+    pub granted: bool,
+    /// Where a reader may think of something else than what it says.
+    pub remarks: Vec<String>,
+}
+
+/// What one statement took from what its chapter states.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct CarryNote {
+    /// `定义`, `律`, `例`, or `立据` if a 改 put something into it.
+    pub kind: String,
+    pub name: String,
+    /// The stated things it is about or rests on, in their order.
+    pub takes: Vec<String>,
+    /// The statement with nothing left out.
+    pub whole: String,
+    /// Premises that it takes and that its proof does not mention.
+    pub unused: Vec<String>,
+    /// The premise that it merely says again.
+    pub restates: Option<String>,
+    /// A 例曰 by which all its premises can hold together, if the chapter has one.
+    pub shown_by: Option<String>,
+    /// What was posited without a proof and it rests on, near or far.
+    pub posited: Vec<String>,
+    /// Something was put in, be it only what the statement itself turned to.
+    pub put_in: bool,
+    /// Where a reader may think of something else than what it says.
+    pub remarks: Vec<String>,
+}
+
 /// One kernel-admitted, dual-edition-verified chapter inside a [`GeneralBundle`].
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct VerifiedChapter {
@@ -72,6 +112,9 @@ pub struct VerifiedChapter {
     pub precedence_after: PrecedenceSnapshot,
     pub implicits_after: BTreeMap<String, Vec<bool>>,
     pub imported_chapters: Vec<String>,
+    /// What the chapter states (`设`), and what its statements took from it.
+    pub stated: Vec<StatedThing>,
+    pub carried: Vec<CarryNote>,
 }
 
 /// Complete intent-preserving handoff bundle emitted by the general Wen compiler.

@@ -40,7 +40,7 @@ enum Node {
     Arrow(Rc<Reading>, Rc<Reading>),
     /// The body of a notation or pattern, its blanks in order, and what fills them. If it is
     /// a pattern, how that is written.
-    Filled { body: GenTerm, slots: Vec<String>, by: Vec<Rc<Reading>>, pattern: Option<String> },
+    Filled { body: GenTerm, slots: Vec<String>, words: Vec<bool>, by: Vec<Rc<Reading>>, pattern: Option<String> },
 }
 
 struct Reading {
@@ -87,17 +87,17 @@ impl Reading {
         }
     }
 
-    fn term(&self) -> R<GenTerm> {
+    fn term(&self, notes: &NotationTable) -> R<GenTerm> {
         let mut inside = Vec::new();
         for part in self.parts() {
-            inside.push(part.term()?);
+            inside.push(part.term(notes)?);
         }
-        self.join(inside)
+        self.join(notes, inside)
     }
 
     /// The term, from the terms of its parts.
     #[inline(never)]
-    fn join(&self, mut inside: Vec<GenTerm>) -> R<GenTerm> {
+    fn join(&self, notes: &NotationTable, mut inside: Vec<GenTerm>) -> R<GenTerm> {
         match &self.node {
             Node::Done { term, .. } => Ok(term.clone()),
             Node::Open(e) => Err(e.clone()),
@@ -109,9 +109,8 @@ impl Reading {
                 }
                 Ok(GenTerm::Arrow { doms: inside, cod: Box::new(cod) })
             }
-            Node::Filled { body, slots, .. } => {
-                let env: BTreeMap<_, _> = slots.iter().cloned().zip(inside).collect();
-                Ok(instantiate_template(body, &env))
+            Node::Filled { body, slots, words, .. } => {
+                Ok(notes.fill(body, slots, words.clone(), inside))
             }
         }
     }
@@ -202,7 +201,7 @@ impl Found {
 }
 
 fn filled(note: &OpNotation, by: Vec<Rc<Reading>>) -> Node {
-    Node::Filled { body: note.body.clone(), slots: note.slots.clone(), by, pattern: None }
+    Node::Filled { body: note.body.clone(), slots: note.slots.clone(), words: note.words(), by, pattern: None }
 }
 
 /// Of the ways that end in a form, two; and two of the others.
@@ -247,7 +246,7 @@ impl<'a> Parser<'a> {
         let all = s.read(start, end)?;
         match &all[..] {
             [] => Ok(None),
-            [one] => one.term().map(Some),
+            [one] => one.term(self.notations).map(Some),
             many => {
                 let clear: Vec<_> = many.iter().filter(|r| r.open().is_none()).collect();
                 let [a, second, ..] = clear[..] else {
@@ -495,7 +494,7 @@ impl<'p, 'a> Sentence<'p, 'a> {
                     MixfixPart::Lit(_) => None,
                 });
                 let (body, slots) = (tmpl.body.clone(), slots.collect());
-                let node = Node::Filled { body, slots, by: by.clone(), pattern: Some(tmpl.raw_pattern.clone()) };
+                let node = Node::Filled { body, slots, words: tmpl.words(), by: by.clone(), pattern: Some(tmpl.raw_pattern.clone()) };
                 found.add(Kind::Pattern, *tail, node);
             }
         }
@@ -617,9 +616,7 @@ impl<'p, 'a> Sentence<'p, 'a> {
         }
         while at < j {
             let Some(note) = self.word(at).and_then(|w| self.p.notations.get_postfix(w)) else { break };
-            let mut env = BTreeMap::new();
-            env.insert(note.slots[0].clone(), t);
-            t = instantiate_template(&note.body, &env);
+            t = self.p.notations.fill(&note.body, &note.slots, note.words(), vec![t]);
             at += 1;
         }
         Ok(Some((at, t)))

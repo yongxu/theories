@@ -23,7 +23,7 @@ use crate::MAX_PARSE_DEPTH;
 
 use super::lexer::{lex_general, GenTok, GenToken};
 use super::notation::{
-    instantiate_template, EqJustification, EqStep, Fixity, GenArm, GenBinder, GenLevel, GenTerm,
+    EqJustification, EqStep, Fixity, GenArm, GenBinder, GenLevel, GenTerm,
     MixfixPart, MixfixTemplate, NotationTable, OpNotation,
 };
 use super::precedence::{enumerate_all_groupings, Assoc, GroupTree, PrecTable};
@@ -101,6 +101,21 @@ pub enum Stmt {
     Theorem {
         reach: Reach,
         body_kind: BodyKind,
+        name: DualName,
+        univs: Vec<String>,
+        walls: Vec<WallTag>,
+        params: Vec<GenBinder>,
+        ty: GenTerm,
+        proof: GenTerm,
+    },
+    /// `设 甲、乙 「出处」 : 型。`: stated for the rest of the chapter.
+    State {
+        names: Vec<String>,
+        source: Option<String>,
+        ty: GenTerm,
+    },
+    /// `例曰 名 : P 证 := …。`: something fits all that is stated, and P holds of it.
+    Example {
         name: DualName,
         univs: Vec<String>,
         walls: Vec<WallTag>,
@@ -342,11 +357,15 @@ fn check_han_segmentation_ambiguity(
         .any(|seq| seq.len() >= 2 && seq.iter().any(|w| notation_syms.contains(*w)));
 
     if splits.len() >= 2 && has_note_split {
+        let rename = match known_words.contains(word) {
+            true => format!("；若说的是名叫「{word}」的那一条，请给它换个名字（或用它的另一个名字）"),
+            false => String::new(),
+        };
         return Err(ParseError::new(
             "E-GEN-AMBIGUOUS",
             pos,
             format!(
-                "规则 A1 拒收词界歧义：「{}」可切分为「{}」或「{}」，请加空格或括号消除歧义",
+                "规则 A1 拒收词界歧义：「{}」可切分为「{}」或「{}」，请加空格或括号消除歧义{rename}",
                 word,
                 splits[0].join(" | "),
                 splits[1].join(" | ")
@@ -454,7 +473,7 @@ fn is_reserved(s: &str) -> bool {
             | "由" | "by"
             | "止" | "为" | "in" | "归" | "于" | "名" | "得"
             | "凡" | "forall" | "存在" | "exists" | "函" | "fun"
-            | "置" | "let" | "驻" | "fix"
+            | "置" | "let" | "驻" | "fix" | "改" | "change"
             | "步证" | "起" | "拆" | "unpack"
             | "析" | "match" | "换" | "逆换" | "展" | "成"
             | "理境" | "Prop" | "型" | "Type" | "界" | "Sort"
@@ -468,7 +487,7 @@ fn opens_form(s: &str) -> bool {
     matches!(
         s,
         "凡" | "forall" | "存在" | "exists" | "函" | "fun" | "置" | "let" | "驻" | "fix"
-            | "步证" | "起" | "换" | "逆换" | "拆" | "unpack"
+            | "改" | "change" | "步证" | "起" | "换" | "逆换" | "拆" | "unpack"
     )
 }
 
@@ -490,6 +509,7 @@ fn takes(opener: &GenTok, stop: &GenTok) -> bool {
         "置" | "let" => {
             matches!(stop, GenTok::Colon | GenTok::Assign | GenTok::Semi | GenTok::Comma) || is(&["为", "in"])
         }
+        "改" | "change" => matches!(stop, GenTok::Pause | GenTok::Semi | GenTok::Comma) || is(&["为"]),
         "换" | "逆换" => is(&["得"]),
         "拆" | "unpack" => {
             matches!(stop, GenTok::Semi | GenTok::Comma | GenTok::FatArrow | GenTok::MapsTo) || is(&["得", "as"])
@@ -810,6 +830,17 @@ impl<'a> Parser<'a> {
         if self.eat_ident("律曰") || self.eat_ident("立律") || self.eat_ident("theorem") {
             return self.parse_theorem(reach, explicit_body.unwrap_or(BodyKind::Hidden));
         }
+        if self.at_ident("例曰") || self.at_ident("instance") || self.at_ident("设") || self.at_ident("given") {
+            if reach != Reach::Out || explicit_body.is_some() {
+                return self.err("E-GEN-SYNTAX", "「设」与「例曰」前不加 出/内/透/藏/立");
+            }
+            return if self.eat_ident("例曰") || self.eat_ident("instance") {
+                self.parse_example()
+            } else {
+                self.i += 1;
+                self.parse_state()
+            };
+        }
         if self.eat_ident("记法") || self.eat_ident("notation") {
             return self.parse_op_notation();
         }
@@ -832,7 +863,7 @@ impl<'a> Parser<'a> {
         self.err(
             "E-GEN-SYNTAX",
             format!(
-                "未识别的句首 {:?}（支持：篇/续篇/引/立型/定义/律曰/记法/句曰/定读/推曰/问读/回填核对）",
+                "未识别的句首 {:?}（支持：篇/续篇/引/设/立型/定义/律曰/例曰/记法/句曰/定读/推曰/问读/回填核对）",
                 self.peek()
             ),
         )
@@ -1368,6 +1399,44 @@ impl<'a> Parser<'a> {
         }
     }
 
+    /// `设 名 「出处」 : 型`
+    fn parse_state(&mut self) -> R<Stmt> {
+        let mut names = Vec::new();
+        loop {
+            let pos = self.pos();
+            let name = self.new_name("所设的名字")?;
+            self.refuse_pattern_word(&name, pos)?;
+            names.push(name);
+            if !self.eat(&GenTok::Pause) {
+                break;
+            }
+        }
+        let source = match self.peek() {
+            Some(GenTok::Quote(s)) | Some(GenTok::Str(s)) => {
+                let s = s.clone();
+                // It is printed among what the program itself says.
+                if s.contains(['\n', '\r']) {
+                    return self.err("E-GEN-SYNTAX", String::from("出处要写在一行里"));
+                }
+                self.i += 1;
+                Some(s)
+            }
+            _ => None,
+        };
+        self.expect(&GenTok::Colon, "`:`")?;
+        let ty = self.parse_expr_until(&[GenTok::Stop])?;
+        Ok(Stmt::State { names, source, ty })
+    }
+
+    fn parse_example(&mut self) -> R<Stmt> {
+        match self.parse_theorem(Reach::Out, BodyKind::Hidden)? {
+            Stmt::Theorem { name, univs, walls, params, ty, proof, .. } => {
+                Ok(Stmt::Example { name, univs, walls, params, ty, proof })
+            }
+            _ => unreachable!(),
+        }
+    }
+
     fn parse_op_notation(&mut self) -> R<Stmt> {
         let fixity = if self.eat_ident("前缀") || self.eat_ident("prefix") {
             Fixity::Prefix
@@ -1513,7 +1582,7 @@ impl<'a> Parser<'a> {
             .map_err(|e| ParseError::new(e.code, self.pos(), e.msg))?;
         let mut groupings = Vec::with_capacity(trees.len());
         for tree in trees {
-            let term = self.materialize_group_tree(&tree, &operands)?;
+            let term = self.materialize_group_tree(&tree, &operands, 0)?;
             groupings.push((tree, term));
         }
         Ok(Stmt::AskReadings { univs, params, operands, operand_labels, ops, groupings })
@@ -1805,7 +1874,7 @@ impl<'a> Parser<'a> {
         stop_idents: &[&str],
         stop_syms: &[&str],
     ) -> R<Option<GenTerm>> {
-        // 1. Binder forms: ∀ / 凡, ∃ / 存在, λ / fun / 函, let / 置, fix / 驻, 步证 / 起, 换 / 逆换, 拆
+        // 1. Binder forms: ∀ / 凡, ∃ / 存在, λ / fun / 函, let / 置, 改, fix / 驻, 步证 / 起, 换 / 逆换, 拆
         if self.eat(&GenTok::Forall) || self.eat_ident("凡") || self.eat_ident("forall") {
             let binders = self.parse_quant_binders()?;
             if binders.is_empty() {
@@ -1865,6 +1934,33 @@ impl<'a> Parser<'a> {
                 name,
                 ty: Box::new(ty),
                 val: Box::new(val),
+                body: Box::new(body),
+            }));
+        }
+        if self.eat_ident("改") || self.eat_ident("change") {
+            let mut names = vec![self.expect_ident("所改的名字")?];
+            while self.eat(&GenTok::Pause) {
+                names.push(self.expect_ident("所改的名字")?);
+            }
+            if !self.eat_ident("为") {
+                return self.err("E-GEN-SYNTAX", "「改」须写作「改 名 为 值; …」；几样一起改，写「改 甲、乙 为 值、值; …」");
+            }
+            let mut vals = Vec::new();
+            loop {
+                vals.push(self.parse_expr_until(&[GenTok::Pause, GenTok::Semi, GenTok::Comma])?);
+                if !self.eat(&GenTok::Pause) {
+                    break;
+                }
+            }
+            if names.len() != vals.len() {
+                return self.err("E-GEN-SYNTAX", format!("「改」了 {} 样，却给了 {} 个值", names.len(), vals.len()));
+            }
+            if !self.eat(&GenTok::Semi) && !self.eat(&GenTok::Comma) {
+                return self.err("E-GEN-SYNTAX", "「改 … 为 …」之后须用「;」或「，」接上所改的那段话");
+            }
+            let body = self.parse_expr_bounded(stops, stop_idents, stop_syms)?;
+            return Ok(Some(GenTerm::Change {
+                what: names.into_iter().zip(vals).collect(),
                 body: Box::new(body),
             }));
         }
@@ -2181,23 +2277,31 @@ impl<'a> Parser<'a> {
             .prec
             .resolve_chain(&ops)
             .map_err(|e| ParseError::new(e.code, self.pos(), e.msg))?;
-        self.materialize_group_tree(&tree, &operands)
+        self.materialize_group_tree(&tree, &operands, 0)
     }
 
-    fn materialize_group_tree(&self, tree: &GroupTree, operands: &[GenTerm]) -> R<GenTerm> {
+    /// `above`: how many signs are around it.
+    fn materialize_group_tree(&self, tree: &GroupTree, operands: &[GenTerm], above: u32) -> R<GenTerm> {
+        self.not_too_long(above)?;
         match tree {
             GroupTree::Leaf(i) => Ok(operands[*i].clone()),
             GroupTree::Node { op, left, right, .. } => {
-                let l = self.materialize_group_tree(left, operands)?;
-                let r = self.materialize_group_tree(right, operands)?;
+                let l = self.materialize_group_tree(left, operands, above + 1)?;
+                let r = self.materialize_group_tree(right, operands, above + 1)?;
                 let Some(note) = self.notations.get_infix(op) else {
                     return self.err("E-GEN-NOTE", format!("未注册的中缀记法「{}」", op));
                 };
-                let mut env = BTreeMap::new();
-                env.insert(note.slots[0].clone(), l);
-                env.insert(note.slots[1].clone(), r);
-                Ok(instantiate_template(&note.body, &env))
+                Ok(self.notations.fill(&note.body, &note.slots, note.words(), vec![l, r]))
             }
+        }
+    }
+
+    /// Signs in a row (甲 ∧ 乙 ∧ …) stand in one another, though no bracket is written. Half as
+    /// many are already more than can be printed and read back.
+    fn not_too_long(&self, signs: u32) -> R<()> {
+        match signs > 2 * MAX_PARSE_DEPTH {
+            true => self.err("E-GEN-DEPTH", "一句里连用的符号太多，超过了上限；请分成几句，或把其中一段立成定义"),
+            false => Ok(()),
         }
     }
 
@@ -2215,9 +2319,7 @@ impl<'a> Parser<'a> {
             self.enter()?;
             let arg = self.parse_prefix_app_term(stops, stop_idents, stop_syms)?;
             self.leave();
-            let mut env = BTreeMap::new();
-            env.insert(note.slots[0].clone(), arg);
-            return Ok(instantiate_template(&note.body, &env));
+            return Ok(self.notations.fill(&note.body, &note.slots, note.words(), vec![arg]));
         }
 
         let mut head = self.parse_postfix_atom()?;
@@ -2237,6 +2339,7 @@ impl<'a> Parser<'a> {
         }
 
         // Trailing postfix notation on the whole application if present.
+        let mut signs = 0;
         while let Some(sym) = match self.peek() {
             Some(GenTok::Sym(s)) | Some(GenTok::Ident(s)) if self.notations.get_postfix(s).is_some() => {
                 Some(s.clone())
@@ -2245,9 +2348,9 @@ impl<'a> Parser<'a> {
         } {
             let note = self.notations.get_postfix(&sym).unwrap().clone();
             self.i += 1;
-            let mut env = BTreeMap::new();
-            env.insert(note.slots[0].clone(), head);
-            head = instantiate_template(&note.body, &env);
+            signs += 1;
+            self.not_too_long(signs)?;
+            head = self.notations.fill(&note.body, &note.slots, note.words(), vec![head]);
         }
 
         Ok(head)
@@ -2355,9 +2458,7 @@ impl<'a> Parser<'a> {
         } {
             let note = self.notations.get_postfix(&sym).unwrap().clone();
             self.i += 1;
-            let mut env = BTreeMap::new();
-            env.insert(note.slots[0].clone(), t);
-            t = instantiate_template(&note.body, &env);
+            t = self.notations.fill(&note.body, &note.slots, note.words(), vec![t]);
         }
         Ok(t)
     }
@@ -2378,7 +2479,7 @@ impl<'a> Parser<'a> {
         }
         let inner = self.parse_expr_until(&[GenTok::RParen])?;
         self.expect(&GenTok::RParen, "`)`")?;
-        Ok(inner)
+        Ok(if self.notations.mark_blanks { GenTerm::Bracketed(Box::new(inner)) } else { inner })
     }
 
     /// An atom that is not in parentheses.

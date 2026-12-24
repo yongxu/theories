@@ -5,62 +5,62 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>竭泽而渔</title>
 <style>
-:root{--bg:#fbfaf7;--fg:#23211d;--dim:#6b665c;--line:#ddd8cc;--yuan:#2f6f5e;--tian:#a8611a;--mei:#7a4b94}
-@media(prefers-color-scheme:dark){:root{--bg:#1b1a18;--fg:#e9e5dc;--dim:#a39d90;--line:#3a3731;--yuan:#7cc3ae;--tian:#e0a25c;--mei:#c49be0}}
+:root{--bg:#fbfaf7;--fg:#23211d;--dim:#6b665c;--line:#ddd8cc}
+@media(prefers-color-scheme:dark){:root{--bg:#1b1a18;--fg:#e9e5dc;--dim:#a39d90;--line:#3a3731}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.8 "Songti SC","Noto Serif CJK SC",serif}
-main{max-width:50rem;margin:0 auto;padding:3rem 1.25rem 5rem}h1{font-size:2.2rem;margin:0;letter-spacing:.08em}h2{font-size:1.35rem;margin:3rem 0 .75rem}h3{font-size:1rem;font-weight:400;color:var(--dim);margin:0}
-p{margin:.5rem 0}.src{color:var(--dim);margin-bottom:1.5rem}
-.wen{display:block;font:600 1.4rem/1.7 "Songti SC","Noto Serif CJK SC",serif;word-spacing:-.18em}
-i{font-style:normal;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em;text-decoration-color:var(--dim)}
-dl{display:grid;grid-template-columns:max-content 1fr;gap:.2rem 1.5rem;margin:1rem 0 1.5rem}dt,dd{margin:0}dd{color:var(--dim)}
-.row{display:grid;grid-template-columns:7rem 1fr;gap:1.25rem;padding:.9rem 0;border-top:1px solid var(--line)}
-.mark b{display:block;line-height:2.4}.q{display:block;color:var(--dim);font-size:.9rem;line-height:1.5}.yuan b{color:var(--yuan)}.tian b{color:var(--tian)}.mei b{color:var(--mei)}
-.note{color:var(--dim);font-size:.95rem;margin:.1rem 0 0}
-details{margin-top:.35rem}summary{cursor:pointer;color:var(--dim);font-size:.95rem}summary:focus-visible{outline:2px solid var(--yuan)}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;border-top:1px solid var(--line);padding-top:1rem}.ans{font-weight:700;font-size:1.1rem}
-.ask{display:grid;grid-template-columns:2rem 1fr;border-top:1px solid var(--line);padding:.75rem 0}.n{font-weight:700}li{margin:.3rem 0}ul{padding-left:1.2rem}.foot{color:var(--dim);font-size:.9rem;margin-top:3rem}a{color:inherit}
-@media(max-width:640px){.row,.two{grid-template-columns:1fr;gap:.3rem}.two{gap:2rem}.mark b{line-height:1.8}dl{grid-template-columns:1fr}dd{margin-bottom:.5rem}}
+main{max-width:46rem;margin:0 auto;padding:3rem 1.25rem 5rem}h1{font-size:2.2rem;margin:0;letter-spacing:.08em}h2{font-size:1.25rem;margin:3.25rem 0 .75rem}
+p{margin:.5rem 0}.src,.note,.foot{color:var(--dim)}.note{font-size:.95rem}
+.wen{font:600 1.35rem/1.7 "Songti SC","Noto Serif CJK SC",serif;word-spacing:-.22em}
+.laws{margin:2rem 0}.laws .wen{display:block;font-size:1.7rem;line-height:2.1}
+.row{display:grid;grid-template-columns:1.75rem 1fr;gap:1rem;padding:.8rem 0;border-top:1px solid var(--line)}.row b{line-height:2.4;font-size:1rem;font-weight:400;color:var(--dim)}.row .wen{display:block}.row p{margin:0}
+.word{font-size:1.05rem}
+.full{display:block;margin:.75rem 0;padding:.9rem 1rem;border:1px solid var(--line);border-radius:4px;font:.85rem/1.8 ui-monospace,Menlo,"Songti SC",monospace;overflow-wrap:anywhere}
+details{margin:.75rem 0}summary{cursor:pointer;color:var(--dim)}summary:focus-visible{outline:2px solid var(--dim)}
+li{margin:.3rem 0}ul{padding-left:1.2rem}.foot{font-size:.9rem;margin-top:3rem}a{color:inherit}
+@media(max-width:640px){.laws .wen{font-size:1.35rem}}
 </style>
 </head>
 <body><main>
 <h1>竭泽而渔</h1>
-<p class="src">「竭泽而渔，岂不获得？而明年无鱼。」<br>《吕氏春秋·义赏》，雍季答晋文公</p>
-<p>大字的每一句都是《文》，程序核对的就是这几句。带下划线的五个词，说的是鱼的五种情形：</p>
-<dl>
-<dt><i>今年在泽</i></dt><dd>今年捕鱼的时候，在这片泽里</dd>
-<dt><i>明年在泽</i></dt><dd>到了明年，在这片泽里</dd>
-<dt><i>被捕走</i></dt><dd>今年被捕走了</dd>
-<dt><i>外来</i></dt><dd>今年捕鱼之后、到明年为止，从外面进来的，连同这样的鱼的后代</dd>
-<dt><i>土生</i></dt><dd>今年留下、活到明年的，连同今年留下的鱼的后代</dd>
-</dl>
+<p class="src">「竭泽而渔，岂不获得？而明年无鱼；焚薮而田，岂不获得？而明年无兽。诈伪之道，虽今偷可，后将无复，非长术也。」<br>《吕氏春秋·义赏》，雍季答晋文公</p>
 
-<h2>处境</h2>
-<div class="row yuan"><div class="mark"><b>原文</b><span class="q">竭泽而渔</span></div><div><code class="wen"><i>今年在泽</i> 之鱼 皆 <i>被捕走</i></code><p class="note">竭泽是排干泽水。读成「鱼一条不剩」，是我们的读法。</p></div></div>
-<div class="row yuan"><div class="mark"><b>原文</b><span class="q">岂不获得</span></div><div><code class="wen">有 <i>被捕走</i> 之鱼</code><p class="note">今年确实有收获。</p></div></div>
-<div class="row tian"><div class="mark"><b>添</b></div><div><code class="wen"><i>明年在泽</i> 之鱼 不是 <i>外来</i> 就是 <i>土生</i></code><p class="note">明年的鱼总有来处，两样都沾的也算。这也就假定，明年泽里没有从被捕走的或早已死去的鱼的卵里孵出来的鱼。</p></div></div>
-<div class="row tian"><div class="mark"><b>添</b></div><div><code class="wen">若 有 <i>土生</i> 之鱼 则 有 <i>今年在泽</i> 而未 <i>被捕走</i> 之鱼</code><p class="note">有土生的鱼，今年就得留下过鱼。</p></div></div>
-<div class="row mei"><div class="mark"><b>没说</b><span class="q">有，还是没有？</span></div><div><code class="wen">有 <i>外来</i> 之鱼</code><p class="note">原文没有说有，也没有说没有。鱼也许涨水时从河里游进来，也许有人放养。</p></div></div>
-
-<h2>明年有没有鱼？</h2>
-<div class="two">
-<div><h3>没有鱼从外面来</h3><code class="wen"><i>外来</i> 之鱼 一条也没有</code><p class="ans">那么明年一定没有鱼。</p><code class="wen"><i>明年在泽</i> 之鱼 一条也没有</code><p>这就是原文的「而明年无鱼」。单凭上面四句还推不出它，这里又添了一句原文没有说的：没有鱼从外面来。</p></div>
-<div><h3>有鱼从外面来</h3><code class="wen">有 <i>外来</i> 之鱼</code><p class="ans">那就定不了。</p><p>来的鱼可能明年还在，也可能没活到明年。两种处境都合「原文」和「添」的四句，答案却相反。程序各核对了一个例子。</p></div>
+<p>用《文》写，是这三句：</p>
+<div class="laws">
+<code class="wen">竭泽而渔 ， 岂不 获鱼 ？ 而 明年 无鱼</code>
+<code class="wen">焚薮而田 ， 岂不 获兽 ？ 而 明年 无兽</code>
+<code class="wen">竭泽而渔 ， 虽今 获鱼 ， 此后年年 无获 ， 非 长术 也</code>
 </div>
+<p>三句都由下面几条前提推出，每一步都经程序核对。</p>
 
-<h2>改一句，答案怎么变？</h2>
-<p>先猜，再点开。没有提到的几句都不变。</p>
-<div class="ask"><p class="n">一</p><div><p>明年有人在泽里见到了一条鱼。能推出什么？</p>
-<details><summary>猜好了，看答案</summary><p class="ans">必有鱼从外面来。</p><p>今年的鱼已经捕尽，明年的鱼就只剩一个来处。</p></details></div></div>
-<div class="ask"><p class="n">二</p><div><p>拿掉「岂不获得」那一句，也没有鱼从外面来。明年有没有鱼？</p>
-<details><summary>猜好了，看答案</summary><p class="ans">还是一定没有鱼。</p><p>那一句说的是今年的收获，推「明年无鱼」用不着它。</p></details></div></div>
-<div class="ask"><p class="n">三</p><div><p>没有捕尽，也没有鱼从外面来。第一句换成下面这句，明年有没有鱼？</p><code class="wen">有 <i>今年在泽</i> 而未 <i>被捕走</i> 之鱼</code>
-<details><summary>猜好了，看答案</summary><p class="ans">定不了。</p><p>没有哪一句说留下的鱼能活到明年，或能生出小鱼。想推出「明年有鱼」，还得再添一句。</p></details></div></div>
+<h2>原文没有说的</h2>
+<p>原文只说了结论。要一步步推到那里，得先把几件它没有说的事说出来。这些话在篇首立一次，后文默认说的都是它们，不再重说。</p>
+<div class="row"><b>一</b><div><code class="wen">今年 有鱼</code><p class="note">今年捕鱼的时候，泽里有鱼。这一页说哪一年有鱼、无鱼，都只看那一年捕鱼的时候。</p></div></div>
+<div class="row"><b>二</b><div><code class="wen">每 竭泽而渔 ， 则 尽获</code><p class="note">泽水排干，原在泽里的鱼全被捕走，没有漏网的，也没有逃走的。</p></div></div>
+<div class="row"><b>三</b><div><code class="wen">每 尽获 而 无来 ， 则 明年 无鱼</code><p class="note">鱼总有来处：或是今年剩下的，连同它们的后代，或是外面来的。两头都断了，明年就没有鱼。泥里遗下的卵若能长成明年的鱼，这一条就不成立。</p></div></div>
+<div class="row"><b>四</b><div><code class="wen">今年 无来</code><p class="note">今年捕鱼以后，到明年捕鱼为止，没有鱼从外面来。大水冲来的，有人放养的，连同它们的后代，都算外来。</p></div></div>
+<div class="row"><b>五</b><div><code class="wen">此后年年 无来</code><p class="note">明年以后也没有。只有第三句用到这一条。</p></div></div>
+<p>「岂不获鱼」不是假定的：泽里有鱼，又尽数捕走，自然有获。「明年无鱼」由二、三、四推出。说兽的那一句，前四条换成薮和兽，道理不必再证一遍。</p>
+
+<h2>第三句怎么来</h2>
+<p>今年捕尽，明年无鱼。明年无鱼，也就无鱼可剩，后年又无鱼。一年推一年，此后年年都没有。</p>
+<p>「长术」在这里说的是：</p>
+<p><code class="wen">岁岁 竭泽而渔 ， 岁岁 获鱼</code></p>
+<p>明年就已经无获，所以不是长术。</p>
+
+<h2>少了第四条</h2>
+<p><code class="wen">竭泽而渔 ， 明年犹 有鱼</code></p>
+<p>只凭前三条，还断不得明年无鱼。程序核对过一个例子：前三条都成立，明年却有鱼，因为年年捕尽，年年又从外面来一条。</p>
+
+<h2>省去的话，程序怎样补</h2>
+<p>单说 <code class="wen word">无鱼</code>，说的是今年、这片泽。放在 <code class="wen word">明年</code> 后面，今年就换成下一年，别的照旧。程序查出一句话有两种接法，就不收，请作者写明。</p>
+<details><summary>第一句补全以后的样子</summary><code class="full">泽|marsh (今 : 数) (鱼 : Type 0) (竭泽 : 数 → 理境) (在泽 : 数 → 鱼 → 理境) (被获 : 数 → 鱼 → 理境) (外来 : 数 → 鱼 → 理境) (本有鱼 : 有鱼 今 鱼 在泽) (竭则尽获 : ∀ (隔 : 数), 竭泽而渔 (隔 + 今) 竭泽 → 尽获 (隔 + 今) 鱼 在泽 被获) (鱼必有自 : ∀ (隔 : 数), 尽获 (隔 + 今) 鱼 在泽 被获 ∧ 无来 (隔 + 今) 鱼 外来 → 无鱼 (数继 (隔 + 今)) 鱼 在泽) (今无外来 : 无来 今 鱼 外来) : 竭泽而渔 今 竭泽 → 获鱼 今 鱼 在泽 被获 ∧ 无鱼 (数继 今) 鱼 在泽。</code>
+<p class="note">「数继 今」是今年的下一年，「隔 + 今」是从今年起隔几年。程序核对的是补全以后的这一句。</p></details>
 
 <h2>这一页没有说明的</h2>
 <ul>
-<li>程序核对的是由这几句能推出什么，不能推出什么。这几句是否合于真的泽，它不知道。</li>
-<li>五个词的解释是写给读者看的，程序不知道。它只认得这是五个词，连「今年」在「明年」之前也不知道。</li>
-<li>原文接着说「焚薮而田」和「诈伪之道」，这里没有写。信任失去以后能不能从别处再来，要另有根据，不能从鱼借过去。</li>
+<li>五条前提合不合于真的泽，程序不知道。</li>
+<li>「岂不」的反问、「虽」「而」的转折，程序不分辨，只当作「并且」。</li>
+<li>原文接着说到「诈伪之道」，这里没有写。骗来的信任失去以后还能不能重来，要另有根据，不能从鱼借过去。</li>
 </ul>
 <p class="foot">全文连同证明：<a href="jie_ze_er_yu.gwen">jie_ze_er_yu.gwen</a>。引文据维基文库本，该本自注未经校对。</p>
 </main></body>

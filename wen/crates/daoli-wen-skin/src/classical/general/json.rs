@@ -14,8 +14,8 @@ use alloc::vec::Vec;
 use daoli_wen_ti::sha256::Sha256;
 
 use super::bundle::{
-    BundleComparison, DefinitionComparison, DerivedRuleSnapshot, EquivalenceVerdict,
-    GeneralBundle, ReadingClass, ReadingEntry, ReadingReport, VerifiedChapter,
+    BundleComparison, CarryNote, DefinitionComparison, DerivedRuleSnapshot, EquivalenceVerdict,
+    GeneralBundle, ReadingClass, ReadingEntry, ReadingReport, StatedThing, VerifiedChapter,
 };
 use super::elab_bridge::FillBackReport;
 use super::notation::NotationSnapshot;
@@ -376,6 +376,57 @@ impl JsonWriter {
         self.push_raw("}");
     }
 
+    fn push_opt_str(&mut self, s: Option<&str>) {
+        match s {
+            Some(s) => self.push_str(s),
+            None => self.push_raw("null"),
+        }
+    }
+
+    fn push_stated(&mut self, s: &StatedThing) {
+        let mut first = true;
+        self.push_raw("{");
+        self.push_key(&mut first, "name");
+        self.push_str(&s.name);
+        self.push_key(&mut first, "source");
+        self.push_opt_str(s.source.as_deref());
+        self.push_key(&mut first, "says");
+        self.push_str(&s.says);
+        self.push_key(&mut first, "premise");
+        self.push_bool(s.premise);
+        self.push_key(&mut first, "granted");
+        self.push_bool(s.granted);
+        self.push_key(&mut first, "remarks");
+        self.push_str_slice(&s.remarks);
+        self.push_raw("}");
+    }
+
+    fn push_carried(&mut self, n: &CarryNote) {
+        let mut first = true;
+        self.push_raw("{");
+        self.push_key(&mut first, "kind");
+        self.push_str(&n.kind);
+        self.push_key(&mut first, "name");
+        self.push_str(&n.name);
+        self.push_key(&mut first, "takes");
+        self.push_str_slice(&n.takes);
+        self.push_key(&mut first, "whole");
+        self.push_str(&n.whole);
+        self.push_key(&mut first, "unused");
+        self.push_str_slice(&n.unused);
+        self.push_key(&mut first, "restates");
+        self.push_opt_str(n.restates.as_deref());
+        self.push_key(&mut first, "shown_by");
+        self.push_opt_str(n.shown_by.as_deref());
+        self.push_key(&mut first, "posited");
+        self.push_str_slice(&n.posited);
+        self.push_key(&mut first, "put_in");
+        self.push_bool(n.put_in);
+        self.push_key(&mut first, "remarks");
+        self.push_str_slice(&n.remarks);
+        self.push_raw("}");
+    }
+
     fn push_chapter(&mut self, ch: &VerifiedChapter) {
         let mut first = true;
         self.push_raw("{");
@@ -427,6 +478,26 @@ impl JsonWriter {
         self.push_implicits(&ch.implicits_after);
         self.push_key(&mut first, "imported_chapters");
         self.push_str_slice(&ch.imported_chapters);
+        if !ch.stated.is_empty() {
+            self.push_key(&mut first, "stated");
+            self.push_raw("[");
+            for (i, s) in ch.stated.iter().enumerate() {
+                if i > 0 {
+                    self.out.push(',');
+                }
+                self.push_stated(s);
+            }
+            self.push_raw("]");
+            self.push_key(&mut first, "carried");
+            self.push_raw("[");
+            for (i, n) in ch.carried.iter().enumerate() {
+                if i > 0 {
+                    self.out.push(',');
+                }
+                self.push_carried(n);
+            }
+            self.push_raw("]");
+        }
         self.push_raw("}");
     }
 }

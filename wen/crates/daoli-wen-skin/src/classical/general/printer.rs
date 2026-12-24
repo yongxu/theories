@@ -5,20 +5,21 @@
 //! `拆 ... 得`, Peano numerals, and active author infix/prefix/postfix/mixfix notations)
 //! instead of raw S-expression `.wenz`.
 
-use alloc::collections::BTreeMap;
+use alloc::boxed::Box;
+use alloc::collections::{BTreeMap, BTreeSet};
 use alloc::format;
 use alloc::string::String;
 use alloc::vec::Vec;
 
 use daoli_wen_ti::{Reach, Role};
 
-use crate::ast::{BodyKind, DeclAst, LevelAst, Term, UnitAst, WallTag, MAX_LEVEL_LIT};
+use crate::ast::{said, Arm, Binder, BodyKind, DeclAst, LevelAst, Term, UnitAst, WallTag, MAX_LEVEL_LIT};
 use crate::keywords::Skin;
 use crate::parser::parse_wenz;
 
-use super::bundle::VerifiedChapter;
+use super::bundle::{CarryNote, VerifiedChapter};
 use super::elab_bridge::GeneralError;
-use super::notation::{GenTerm, MixfixPart, MixfixTemplate, NotationTable};
+use super::notation::{each_part, GenTerm, MixfixPart, MixfixTemplate, NotationTable};
 use super::precedence::{Assoc, PrecTable};
 
 /// Render an admitted [`VerifiedChapter`] into readable general Wen text using
@@ -115,6 +116,197 @@ pub fn render_decl_readable_with_implicits(
     render_decl_readable_inner(d, implicit_mask, notations, prec, None)
 }
 
+/// What a chapter states (`设`), and what each of its statements took from it, with nothing
+/// left out. Empty if it states nothing.
+pub fn render_carried(ch: &VerifiedChapter) -> String {
+    let mut out = String::new();
+    if ch.stated.is_empty() {
+        return out;
+    }
+    let from = |name: &str| ch.stated.iter().find(|s| s.name == name).and_then(|s| s.source.as_deref());
+    let list = |names: &[String]| -> String {
+        let one = |n: &String| match from(n) {
+            Some(source) => format!("{n}（{source}）"),
+            None => n.clone(),
+        };
+        names.iter().map(one).collect::<Vec<_>>().join("、")
+    };
+    out.push_str("所设：\n");
+    for s in &ch.stated {
+        let what = if s.premise { "前提" } else { "所论" };
+        let source = s.source.as_deref().map(|t| format!("　出处：{t}")).unwrap_or_default();
+        out.push_str(&format!("  {what} {} : {}{source}\n", s.name, s.says));
+        for remark in &s.remarks {
+            out.push_str(&format!("    留意：{remark}\n"));
+        }
+    }
+    let unproved = |n: &CarryNote| match n.posited.is_empty() {
+        true => None,
+        false => Some(format!("依赖没有证明的公设「{}」", n.posited.join("」「"))),
+    };
+    let untouched = |n: &&CarryNote| n.takes.is_empty() && !n.put_in;
+    for n in ch.carried.iter().filter(|n| !untouched(n)) {
+        let what = match (n.takes.is_empty(), n.kind == "例") {
+            (true, _) => String::from("所说到的都已改指别处"),
+            (_, true) => format!("合于：{}", list(&n.takes)),
+            _ => format!("承：{}", list(&n.takes)),
+        };
+        out.push_str(&format!("{} {}\n  {what}\n  全文：{}\n", n.kind, n.name, n.whole));
+        for remark in &n.remarks {
+            out.push_str(&format!("  留意：{remark}\n"));
+        }
+        if let Some(premise) = &n.restates {
+            out.push_str(&format!("  结论就是所设的「{premise}」\n"));
+        }
+        if let Some(unproved) = unproved(n) {
+            out.push_str(&format!("  {unproved}\n"));
+        }
+        if !n.unused.is_empty() {
+            out.push_str(&format!("  证明没有用到：{}\n", list(&n.unused)));
+        }
+        if n.kind == "律" && n.takes.iter().any(|t| ch.stated.iter().any(|s| s.granted && s.name == *t)) {
+            match &n.shown_by {
+                Some(example) => out.push_str(&format!("  所承的这些可以同时成立，见例 {example}\n")),
+                None => out.push_str("  本篇没有例子说明所承的这些可以同时成立\n"),
+            }
+        }
+    }
+    let rest = ch.carried.iter().filter(untouched).map(|n| match unproved(n) {
+        Some(unproved) => format!("{}（{unproved}）", n.name),
+        None => n.name.clone(),
+    });
+    let rest: Vec<String> = rest.collect();
+    if !rest.is_empty() {
+        out.push_str(&format!("没有承什么，照原文读：{}\n", rest.join("、")));
+    }
+    out
+}
+
+/// Variables under the names their author gave them: `年@3` is `年`, or `年_2` where `年`
+/// still means something else.
+#[derive(Default)]
+pub(super) struct Plain {
+    scope: Vec<(String, String)>,
+    /// Words that are printed as signs, or numbers, or without all that they ask for: a
+    /// variable called so would be, too.
+    signs: BTreeSet<String>,
+}
+
+impl Plain {
+    /// Variables that are around the term, each with what it is to be called.
+    pub(super) fn called(scope: impl Iterator<Item = (String, String)>) -> Self {
+        Self { scope: scope.collect(), signs: BTreeSet::new() }
+    }
+
+    /// For a text that `notations` and `implicits` will print.
+    pub(super) fn to_print(notations: &NotationTable, implicits: &BTreeMap<String, Vec<bool>>) -> Self {
+        let own = ["合", "And", "有", "Exists", "同", "Eq", "非", "Not", "数加", "Nat.add", "数零", "Nat.zero", "数继", "Nat.succ"];
+        let mut signs: BTreeSet<String> = own.into_iter().map(String::from).collect();
+        signs.extend(implicits.keys().cloned());
+        signs.extend(notations.bodies().filter_map(|(_, body)| match body {
+            GenTerm::App { head, .. } => match &**head {
+                GenTerm::Word(word) => Some(word.clone()),
+                _ => None,
+            },
+            _ => None,
+        }));
+        Self { scope: Vec::new(), signs }
+    }
+
+    /// `rest` is where the new variable can be spoken of.
+    fn bind(&mut self, var: &str, rest: &[&Term]) -> String {
+        // A name with a `#` was given to keep two variables apart (see `carry::Writer::bind`).
+        let name = String::from(said(var).split('#').next().unwrap_or_default());
+        let mut now = name.clone();
+        let mut k = 2u32;
+        while name != "_"
+            && (self.signs.contains(&now)
+                || rest.iter().any(|t| {
+                    (now != var && term_has_free_var(t, &now))
+                        || self.scope.iter().any(|(v, n)| *n == now && term_has_free_var(t, v))
+                }))
+        {
+            now = format!("{name}_{k}");
+            k += 1;
+        }
+        self.scope.push((String::from(var), now.clone()));
+        now
+    }
+
+    fn binders(&mut self, binders: &[Binder], after: &[&Term]) -> Vec<Binder> {
+        let mut out = Vec::with_capacity(binders.len());
+        for (i, b) in binders.iter().enumerate() {
+            let ty = self.term(&b.ty);
+            let rest: Vec<&Term> = binders[i + 1..].iter().map(|b| &b.ty).chain(after.iter().copied()).collect();
+            out.push(Binder { name: self.bind(&b.name, &rest), ty });
+        }
+        out
+    }
+
+    fn boxed(&mut self, t: &Term) -> Box<Term> {
+        Box::new(self.term(t))
+    }
+
+    fn all(&mut self, ts: &[Term]) -> Vec<Term> {
+        ts.iter().map(|t| self.term(t)).collect()
+    }
+
+    pub(super) fn term(&mut self, t: &Term) -> Term {
+        let outer = self.scope.len();
+        let done = match t {
+            Term::Prop | Term::Type(_) | Term::Sort(_) | Term::Inst { .. } => t.clone(),
+            Term::Ident(v) => match self.scope.iter().rev().find(|(var, _)| var == v) {
+                Some((_, now)) => Term::Ident(now.clone()),
+                None => Term::Ident(said(v)),
+            },
+            Term::Arrow { doms, cod } => Term::Arrow { doms: self.all(doms), cod: self.boxed(cod) },
+            Term::Forall { binders, body } => {
+                Term::Forall { binders: self.binders(binders, &[body]), body: self.boxed(body) }
+            }
+            Term::Fun { binders, body } => {
+                Term::Fun { binders: self.binders(binders, &[body]), body: self.boxed(body) }
+            }
+            Term::App { head, args } => Term::App { head: self.boxed(head), args: self.all(args) },
+            Term::Let { name, ty, val, body } => {
+                let (ty, val) = (self.boxed(ty), self.boxed(val));
+                Term::Let { ty, val, name: self.bind(name, &[body]), body: self.boxed(body) }
+            }
+            Term::Fix { name, ty, body } => {
+                let ty = self.boxed(ty);
+                Term::Fix { ty, name: self.bind(name, &[body]), body: self.boxed(body) }
+            }
+            Term::Match { scrutinee, motive, arms } => {
+                let (scrutinee, motive) = (self.boxed(scrutinee), self.boxed(motive));
+                let mut out = Vec::with_capacity(arms.len());
+                for a in arms {
+                    let binders = a.binders.iter().map(|b| self.bind(b, &[&a.body])).collect();
+                    out.push(Arm { ctor: a.ctor.clone(), binders, body: self.term(&a.body) });
+                    self.scope.truncate(outer);
+                }
+                Term::Match { scrutinee, motive, arms: out }
+            }
+        };
+        self.scope.truncate(outer);
+        done
+    }
+}
+
+/// The statement of a declaration, without what kind it is and without its proof.
+pub(super) fn render_decl_statement(
+    d: &DeclAst,
+    implicit_mask: &[bool],
+    notations: &NotationTable,
+    prec: &PrecTable,
+    implicits: &BTreeMap<String, Vec<bool>>,
+) -> String {
+    let mut plain = Plain::to_print(notations, implicits);
+    let after: Vec<&Term> = core::iter::once(&d.ty).chain(&d.value).collect();
+    let params = plain.binders(&d.params, &after);
+    let value = d.value.as_ref().map(|v| plain.term(v));
+    let d = DeclAst { params, ty: plain.term(&d.ty), value, ..d.clone() };
+    render_from_name(&d, implicit_mask, notations, prec, Some(implicits))
+}
+
 fn render_decl_readable_inner(
     d: &DeclAst,
     implicit_mask: &[bool],
@@ -122,7 +314,6 @@ fn render_decl_readable_inner(
     prec: &PrecTable,
     implicits: Option<&BTreeMap<String, Vec<bool>>>,
 ) -> String {
-    let prec = &ranks(notations, prec);
     let mut out = String::new();
     if d.reach == Reach::In {
         out.push_str("内 ");
@@ -140,7 +331,20 @@ fn render_decl_readable_inner(
     };
     out.push_str(kw);
     out.push(' ');
-    out.push_str(&d.name.zh);
+    out.push_str(&render_from_name(d, implicit_mask, notations, prec, implicits));
+    out
+}
+
+/// A declaration from its name on, without what kind it is.
+fn render_from_name(
+    d: &DeclAst,
+    implicit_mask: &[bool],
+    notations: &NotationTable,
+    prec: &PrecTable,
+    implicits: Option<&BTreeMap<String, Vec<bool>>>,
+) -> String {
+    let prec = &ranks(notations, prec);
+    let mut out = d.name.zh.clone();
     if d.name.en != d.name.zh {
         out.push('|');
         out.push_str(&d.name.en);
@@ -326,6 +530,30 @@ fn try_peano_nat(t: &Term) -> Option<u32> {
     }
 }
 
+/// May `sign` be printed for `word`, or does it mean something else in this chapter?
+fn sign_is_free(notations: &NotationTable, sign: &str, word: &str) -> bool {
+    let mut ops = notations.infix_ops().chain(notations.prefix_ops()).chain(notations.postfix_ops());
+    let Some(op) = ops.find(|o| o.symbol == sign) else { return true };
+    let names = [["合", "And"], ["数加", "Nat.add"], ["同", "Eq"], ["非", "Not"]];
+    let same = |h: &str| names.iter().any(|n| n.contains(&h) && n.contains(&word));
+    let mut order: Vec<&str> = Vec::new();
+    each_part(&op.body, &mut |t| {
+        if let GenTerm::Slot(s) = t {
+            if let Some(s) = op.slots.iter().find(|o| *o == s).filter(|s| !order.contains(&s.as_str())) {
+                order.push(s);
+            }
+        }
+    });
+    let head = match &op.body {
+        GenTerm::App { head, .. } => match &**head {
+            GenTerm::Word(h) | GenTerm::Inst { name: h, .. } => h.as_str(),
+            _ => "",
+        },
+        _ => "",
+    };
+    same(head) && order.iter().eq(op.slots.iter())
+}
+
 fn match_author_infix<'a>(notations: &'a NotationTable, hname: &str) -> Option<&'a str> {
     let mut found: Option<&'a str> = None;
     for op in notations.infix_ops() {
@@ -434,8 +662,9 @@ fn match_author_mixfix<'a>(
 
 fn term_has_free_var(t: &Term, var: &str) -> bool {
     match t {
-        Term::Prop | Term::Type(_) | Term::Sort(_) | Term::Inst { .. } => false,
-        Term::Ident(s) => s == var,
+        Term::Prop | Term::Type(_) | Term::Sort(_) => false,
+        // `(@ f u)` is no variable, but one called `f` could not be told from it.
+        Term::Ident(s) | Term::Inst { name: s, .. } => s == var,
         Term::Arrow { doms, cod } => {
             doms.iter().any(|d| term_has_free_var(d, var)) || term_has_free_var(cod, var)
         }
@@ -640,6 +869,7 @@ fn render_term_prec(
             }
             if args.len() == 2 {
                 if let Some(hname) = head_name(head) {
+                    let free = |sign: &str| sign_is_free(notations, sign, hname);
                     // Recognize existential `(@ 有 _) T (λ (x : T) => body)` -> `∃ (x : T), body`.
                     if hname == "有" || hname == "Exists" {
                         if let Term::Fun { binders, body } = &args[1] {
@@ -656,13 +886,13 @@ fn render_term_prec(
                         }
                     }
                     // Recognize logical `合 P Q` -> `P ∧ Q`, and iff `合 (P → Q) (Q → P)` -> `P ↔ Q`.
-                    if hname == "合" || hname == "And" {
+                    if (hname == "合" || hname == "And") && free("∧") {
                         if let (
                             Term::Arrow { doms: d1, cod: c1 },
                             Term::Arrow { doms: d2, cod: c2 },
                         ) = (&args[0], &args[1])
                         {
-                            if d1.len() == 1 && d2.len() == 1 && d1[0] == **c2 && d2[0] == **c1 {
+                            if free("↔") && d1.len() == 1 && d2.len() == 1 && d1[0] == **c2 && d2[0] == **c1 {
                                 let s = format!(
                                     "{} ↔ {}",
                                     render_term_prec(&d1[0], notations, prec, ParentCtx::Operand { of: "↔", is_left: true }, implicits),
@@ -680,7 +910,7 @@ fn render_term_prec(
                     }
                     // Recognize arithmetic `数加 a b` -> `a + b`. (`×` is read only where a chapter
                     // declares it, and is then printed as the author's notation below.)
-                    if hname == "数加" || hname == "Nat.add" {
+                    if (hname == "数加" || hname == "Nat.add") && free("+") {
                         let s = format!(
                             "{} + {}",
                             render_term_prec(&args[0], notations, prec, ParentCtx::Operand { of: "+", is_left: true }, implicits),
@@ -693,7 +923,7 @@ fn render_term_prec(
             // Recognize equality `(@ 同 _) T a b` -> `a = b` (3 args).
             if args.len() == 3 {
                 if let Some(hname) = head_name(head) {
-                    if hname == "同" || hname == "Eq" {
+                    if (hname == "同" || hname == "Eq") && sign_is_free(notations, "=", hname) {
                         let s = format!(
                             "{} = {}",
                             render_term_prec(&args[1], notations, prec, ParentCtx::Operand { of: "=", is_left: true }, implicits),
@@ -706,7 +936,7 @@ fn render_term_prec(
             // Recognize negation `非 P` -> `¬P`.
             if args.len() == 1 {
                 if let Some(hname) = head_name(head) {
-                    if hname == "非" || hname == "Not" {
+                    if (hname == "非" || hname == "Not") && sign_is_free(notations, "¬", hname) {
                         let s = format!(
                             "¬{}",
                             render_term_prec(&args[0], notations, prec, ParentCtx::Bp(75), implicits)

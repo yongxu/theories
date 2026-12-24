@@ -159,6 +159,30 @@ impl PrecTable {
         Ok(format!("「{}」定为{}。", op, assoc.label_zh()))
     }
 
+    /// `op` is no sign any more: what was settled about it goes too.
+    pub(super) fn forget(&mut self, op: &str) {
+        self.assoc.remove(op);
+        let beyond = self.direct.remove(op).unwrap_or_default();
+        for looser in self.direct.values_mut() {
+            if looser.remove(op) {
+                // What it settled between two signs that remain stays settled.
+                looser.extend(beyond.iter().cloned());
+            }
+        }
+        self.direct.retain(|_, looser| !looser.is_empty());
+        self.closure.clear();
+        for start in self.direct.keys() {
+            let mut reached = BTreeSet::new();
+            let mut next: Vec<&String> = self.direct[start].iter().collect();
+            while let Some(op) = next.pop() {
+                if reached.insert(op.clone()) {
+                    next.extend(self.direct.get(op).into_iter().flatten());
+                }
+            }
+            self.closure.insert(start.clone(), reached);
+        }
+    }
+
     /// Declare `tighter` binds strictly tighter than `looser` (`tighter 先于 looser`).
     /// Enforces irreflexivity, acyclicity (DAG), and non-redundancy.
     pub fn declare_tighter(&mut self, tighter: &str, looser: &str) -> Result<String, PrecError> {

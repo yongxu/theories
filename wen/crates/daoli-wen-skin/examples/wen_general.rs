@@ -2,7 +2,7 @@
 //! compiler (`daoli_wen_skin::classical::general`).
 //!
 //! Subcommands:
-//! - `wen_general check <file1> [file2 ...] [--readable] [--walls] [--wenz-zh] [--wenz-en] [--json]`
+//! - `wen_general check <file1> [file2 ...] [--readable] [--expand] [--walls] [--wenz-zh] [--wenz-en] [--json]`
 //! - `wen_general compare <fileA> <fileB> --sym-a <A> --sym-b <B> [--sample <arg1,arg2>]... [--proof <file> --thm <name>] [--json]`
 //! - `wen_general diff-bundles <fileA> <fileB> [--json]`
 //! - `wen_general split <file> --cand-a <A> --cand-b <B> --obs <label:obsA:obsB[:s1,s2|s3,s4]> [--obs ...]`
@@ -17,7 +17,7 @@ use std::process;
 
 use daoli_wen_skin::classical::general::{
     analyze_concept_split, compare_bundles, compare_independent_authors, compile_chapters,
-    compile_document, library_index, render_chapter_readable, DriftFinding, EquivalenceVerdict, ExactRat,
+    compile_document, library_index, render_carried, render_chapter_readable, DriftFinding, EquivalenceVerdict, ExactRat,
     FocusEntry, FocusOrigin, FocusResolution, FocusStack, GeneralSession, GradableDriftTracker,
     GradableVerdict, ScaleObservation, SingleCharGrammarRegistry, ThresholdBand,
     EXCLUDED_PRAGMATIC_SCOPES,
@@ -26,7 +26,7 @@ use daoli_wen_skin::classical::general::{
 fn usage() -> ! {
     eprintln!(
         "用法 / Usage:\n  \
-         wen_general check <file1> [file2 ...] [--readable] [--walls] [--wenz-zh] [--wenz-en] [--json]\n  \
+         wen_general check <file1> [file2 ...] [--readable] [--expand] [--walls] [--wenz-zh] [--wenz-en] [--json]\n  \
          wen_general compare <fileA> <fileB> --sym-a <A> --sym-b <B> [--sample <a,b>]... [--proof <file> --thm <name>] [--json]\n  \
          wen_general diff-bundles <fileA> <fileB> [--json]\n  \
          wen_general split <file> --cand-a <A> --cand-b <B> --obs <label:obsA:obsB[:s1,s2|s3,s4]> [--obs ...]\n  \
@@ -127,6 +127,7 @@ fn main() {
 fn cmd_check(args: &[String]) {
     let mut files = Vec::new();
     let mut readable = false;
+    let mut expand = false;
     let mut show_walls = false;
     let mut wenz_zh = false;
     let mut wenz_en = false;
@@ -135,6 +136,7 @@ fn cmd_check(args: &[String]) {
     for a in args {
         match a.as_str() {
             "--readable" => readable = true,
+            "--expand" => expand = true,
             "--walls" => show_walls = true,
             "--wenz-zh" => wenz_zh = true,
             "--wenz-en" => wenz_en = true,
@@ -200,6 +202,9 @@ fn cmd_check(args: &[String]) {
                     fb.verified
                 );
             }
+        }
+        if expand {
+            println!("{}", render_carried(ch));
         }
         if readable {
             println!("--- 可读回印 ({}) ---", ch.id);
