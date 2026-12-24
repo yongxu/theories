@@ -4,8 +4,10 @@ from __future__ import annotations
 
 import contextlib
 import copy
+import hashlib
 import importlib.util
 import io
+import json
 from pathlib import Path
 import re
 import subprocess
@@ -86,6 +88,32 @@ class CommittedReceipts(unittest.TestCase):
                     self.assertEqual(pins(), ["nanoda-v3-stale"])
                     path.write_text(original)
                     self.assertEqual(pins(), ["nanoda-v3"])
+
+
+class FourthKernelReceipt(unittest.TestCase):
+    def test_a_changed_source_is_no_longer_counted_as_the_checked_one(self) -> None:
+        from formal.scripts.sync_formal_docs import FOURTH_RECEIPT_REL, _compute_fourth_receipt_stats
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.assertEqual(_compute_fourth_receipt_stats(root), {})
+            results = []
+            for name, checked in (("A.lean", 1200), ("B.lean", 34)):
+                (root / name).write_text(name)
+                digest = hashlib.sha256(name.encode()).hexdigest()
+                results.append(dict(source_path=name, source_sha256=digest, checked_declarations_count=checked))
+            receipt = root / FOURTH_RECEIPT_REL
+            receipt.parent.mkdir(parents=True)
+            receipt.write_text(json.dumps({"results": results}))
+
+            def stats(current):
+                return dict(fourth_receipt_decls="1,234", fourth_receipt_targets=2, fourth_receipt_current=current)
+
+            self.assertEqual(_compute_fourth_receipt_stats(root), stats(2))
+            (root / "A.lean").write_text("changed")
+            self.assertEqual(_compute_fourth_receipt_stats(root), stats(1))
+            (root / "B.lean").unlink()
+            self.assertEqual(_compute_fourth_receipt_stats(root), stats(0))
 
 
 class CheckItself(unittest.TestCase):

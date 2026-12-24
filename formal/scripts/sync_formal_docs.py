@@ -9,6 +9,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import hashlib
 import importlib
 import json
 import os
@@ -38,6 +39,7 @@ NANODA_RECEIPTS = {
     "nanoda-v2": "empirical/mirror/nanoda-receipts-v2/alignment_boundary_receipts.json",
     "nanoda-v3": "empirical/mirror/nanoda-receipts-v3/strict_module_receipts.json",
 }
+FOURTH_RECEIPT_REL = "wen/bridges/general/nanoda_fourth_kernel_receipt.json"
 COUNT_MARKER_FILES = (
     "README.md",
     "AGENTS.md",
@@ -50,6 +52,8 @@ COUNT_MARKER_FILES = (
     "formal/README.md",
     "docs/design/shengsheng-boundary/CORE-ARCHITECTURE.zh.md",
     "docs/design/shengsheng-boundary/UNIFICATION-ARCHITECTURE.zh.md",
+    "docs/design/wen-unification/IDEAL-WEN-GRAMMAR-AND-CANON-ATLAS.zh.md",
+    "docs/design/wen-unification/STRUCTURES-AND-DYNAMICS-MAP.zh.md",
 )
 STATUS_HEADER_RE = re.compile(r"STATUS\s+\d{4}-\d{2}-\d{2}:\s*(RETRACTED|NARROWED)\b")
 COUNT_MARKER_RE = re.compile(r"(<!-- auto:([a-z0-9_]+) -->)([^<]*)(<!-- /auto:\2 -->)")
@@ -256,6 +260,26 @@ def _compute_empirical_stats(repo_root: Path) -> dict[str, int]:
     return out
 
 
+def _compute_fourth_receipt_stats(repo_root: Path) -> dict[str, int | str]:
+    """What Wen's fourth-kernel receipt checked, and how many targets still have the source file
+    it checked. For a target whose source has changed, the receipt speaks of the older file only.
+    Imported files are not compared: the receipt does not record them."""
+    receipt = repo_root / FOURTH_RECEIPT_REL
+    if not receipt.is_file():
+        return {}
+    results = json.loads(receipt.read_text(encoding="utf-8"))["results"]
+    current = 0
+    for entry in results:
+        source = repo_root / entry["source_path"]
+        if source.is_file() and hashlib.sha256(source.read_bytes()).hexdigest() == entry["source_sha256"]:
+            current += 1
+    return {
+        "fourth_receipt_decls": f"{sum(entry['checked_declarations_count'] for entry in results):,}",
+        "fourth_receipt_targets": len(results),
+        "fourth_receipt_current": current,
+    }
+
+
 def compute_doc_counts(repo_root: Path) -> dict[str, int | str]:
     """Compute deterministic repository SSOT counts/ranges used by auto-sync markers."""
     papers_dir = repo_root / "docs" / "papers"
@@ -290,6 +314,7 @@ def compute_doc_counts(repo_root: Path) -> dict[str, int | str]:
     counts.update(_compute_formal_stats(repo_root))
     counts.update(_compute_red_card_stats(repo_root))
     counts.update(_compute_empirical_stats(repo_root))
+    counts.update(_compute_fourth_receipt_stats(repo_root))
     return counts
 
 
