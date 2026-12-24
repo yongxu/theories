@@ -35,7 +35,7 @@ use crate::error::SkinError;
 use crate::keywords::Skin;
 use crate::parser::parse_wenz;
 use crate::table::{CtorNames, ItemNames, NameRef, SkinSideTable, UnitNames};
-use crate::tm::{app, apps, deeper, mk, shift, spine, GRef, IndNode, Tm, R, T};
+use crate::tm::{app, apps, deeper, level_literal, mk, shift, spine, GRef, IndNode, Tm, R, T};
 
 /// The `format_version` every unit is sealed with.
 pub const FORMAT_VERSION: u32 = 1;
@@ -138,7 +138,7 @@ impl<'v, 't> UnitElab<'v, 't> {
         let d = deeper(d)?;
         Ok(match l {
             LevelAst::Zero => Level::Zero,
-            LevelAst::Lit(n) => (0..*n).fold(Level::Zero, |acc, _| Level::succ(acc)),
+            LevelAst::Lit(n) => level_literal(*n)?,
             LevelAst::Succ(a) => Level::succ(self.level(dc, a, d)?),
             LevelAst::Max(a, b) => Level::max(self.level(dc, a, d)?, self.level(dc, b, d)?),
             LevelAst::IMax(a, b) => Level::imax(self.level(dc, a, d)?, self.level(dc, b, d)?),

@@ -8,14 +8,11 @@ use core::ops::Range;
 
 use daoli_wen_ti::{Reach, Role};
 
-use crate::ast::{Arm, Binder, BodyKind, CtorAst, DeclAst, DualName, LevelAst, Term, UnitAst, WallTag};
+use crate::ast::{Arm, Binder, BodyKind, CtorAst, DeclAst, DualName, LevelAst, Term, UnitAst, WallTag, MAX_LEVEL_LIT};
 use crate::error::SkinError;
 use crate::keywords::{is_kw, Kw, Skin};
 use crate::lexer::{tokenize, Token, TokenKind};
 use crate::MAX_PARSE_DEPTH;
-
-/// Largest numeric level literal accepted (levels stay far below the law's depth cap).
-const MAX_LEVEL_LIT: u32 = 128;
 
 type R<T> = Result<T, SkinError>;
 

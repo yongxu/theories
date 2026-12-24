@@ -24,7 +24,7 @@ use crate::keywords::Skin;
 use crate::parser::parse_wenz;
 use crate::printer::zi_to_wenz;
 use crate::table::{CtorNames, ItemNames, NameRef, SkinSideTable};
-use crate::tm::{app, apps, decode, deeper, has_var, inst_univ, mk, shift, spine, tick, DNode, GRef, IndNode, Tm, T};
+use crate::tm::{app, apps, decode, deeper, has_var, inst_univ, level_literal, mk, shift, spine, tick, DNode, GRef, IndNode, Tm, T};
 use crate::STEP_BUDGET;
 
 use super::bundle::{
@@ -1993,7 +1993,7 @@ impl<'v> Lowerer<'v> {
     fn eval_level_ast(&self, univs: &[String], l: &LevelAst, pos: usize) -> R<Level> {
         Ok(match l {
             LevelAst::Zero => Level::Zero,
-            LevelAst::Lit(n) => (0..*n).fold(Level::Zero, |acc, _| Level::succ(acc)),
+            LevelAst::Lit(n) => level_literal(*n).map_err(|m| GeneralError::new("E-GEN-LEVEL", pos, m))?,
             LevelAst::Succ(a) => Level::succ(self.eval_level_ast(univs, a, pos)?),
             LevelAst::Max(a, b) => Level::max(
                 self.eval_level_ast(univs, a, pos)?,

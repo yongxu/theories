@@ -40,6 +40,10 @@ impl DualName {
     }
 }
 
+/// Largest numeric level literal accepted, in `.wenz` and `.gwen` alike. Each unit becomes one
+/// `succ` node, and levels must stay far below the law's depth cap.
+pub(crate) const MAX_LEVEL_LIT: u32 = 128;
+
 /// A universe level as written.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum LevelAst {
