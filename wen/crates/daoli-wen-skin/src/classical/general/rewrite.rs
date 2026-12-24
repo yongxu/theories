@@ -30,9 +30,9 @@ use alloc::vec::Vec;
 use daoli_wen_li::Level;
 
 use crate::engine::{Entry, Sem, SemBody};
-use crate::tm::{apps, deeper, inst, inst_univ, mk, shift, spine, GRef, Tm, T};
+use crate::tm::{apps, deeper, inst, inst_univ, mk, shift, spine, GRef, Tm, STEPS_SPENT, T};
 
-use super::unify::{MetaCtx, ULevel, UTm};
+use super::unify::{fits, MetaCtx, ULevel, UTm, UnifyError};
 
 /// Maximum number of transparent unfolding waves tried in Step B.
 pub const MAX_REWRITE_UNFOLD_WAVES: usize = 16;
@@ -579,12 +579,15 @@ fn unfold_one_wave(sem: &mut Sem, ctx: &[Entry], t: &T, rec_d: u32) -> Result<(T
 
 /// Check definitional equality between two meta-free terms using `MetaCtx::unify_tm`
 /// (which uses `Sem` strictly on `Shown` defs and bounded unfolding).
-pub(super) fn def_eq_ground(sem: &mut Sem, ctx: &[Entry], a: &T, b: &T) -> bool {
+///
+/// An error means a limit stopped the comparison: the terms may still be equal.
+pub(super) fn def_eq_ground(sem: &mut Sem, ctx: &[Entry], a: &T, b: &T) -> Result<bool, UnifyError> {
     if **a == **b {
-        return true;
+        return Ok(true);
     }
-    let mut mctx = MetaCtx::new();
-    mctx.unify_tm(sem, ctx, &UTm::from_tm(a), &UTm::from_tm(b)).is_ok()
+    let a = UTm::from_tm_paid(a, sem.steps())?;
+    let b = UTm::from_tm_paid(b, sem.steps())?;
+    fits(MetaCtx::new().unify_tm(sem, ctx, &a, &b))
 }
 
 // ---------------------------------------------------------------------------
@@ -663,7 +666,7 @@ fn find_rewrite_candidates(
         } else {
             mctx.unify_tm_strict(sem, ctx, src_pat, &sub_u)
         };
-        if unify_res.is_err() {
+        if !fits(unify_res).map_err(undecided)? {
             continue;
         }
         // Require every leading `∀` meta to be solved (no guessing!).
@@ -694,7 +697,7 @@ fn find_rewrite_candidates(
         if let Ok(single_body) = abstract_at_path(lhs, &pos.path, 0, 0, sem.steps()) {
             if let Ok(cand_rhs) = inst(&single_body, &dst_val, sem.steps()) {
                 let matched = if allow_def_eq {
-                    def_eq_ground(sem, ctx, &cand_rhs, rhs)
+                    def_eq_ground(sem, ctx, &cand_rhs, rhs).map_err(undecided)?
                 } else {
                     *cand_rhs == **rhs
                 };
@@ -721,7 +724,7 @@ fn find_rewrite_candidates(
             if count >= 2 {
                 if let Ok(cand_rhs) = inst(&all_body, &dst_val, sem.steps()) {
                     let matched = if allow_def_eq {
-                        def_eq_ground(sem, ctx, &cand_rhs, rhs)
+                        def_eq_ground(sem, ctx, &cand_rhs, rhs).map_err(undecided)?
                     } else {
                         *cand_rhs == **rhs
                     };
@@ -763,7 +766,7 @@ fn find_rewrite_candidates(
         } else {
             mctx.unify_tm_strict(sem, ctx, dst_pat, &UTm::from_tm(rhs))
         };
-        if l_res.is_ok() && r_res.is_ok() {
+        if fits(l_res).map_err(undecided)? && fits(r_res).map_err(undecided)? {
             if let (Ok(proof_args), Ok(carrier_ty), Ok(orig_a), Ok(orig_b)) = (
                 opened
                     .arg_metas
@@ -796,7 +799,16 @@ fn find_rewrite_candidates(
         }
     }
 
+    // A step above that failed for want of budget may have hidden a second solution.
+    if sem.exhausted() {
+        return Err(RewriteError::rewrite(STEPS_SPENT));
+    }
     Ok(cands)
+}
+
+/// A search that a limit cut short has not shown that there is one solution, or none.
+fn undecided(e: UnifyError) -> RewriteError {
+    RewriteError::rewrite(e.msg)
 }
 
 fn finalize_rewrite(
@@ -1097,11 +1109,47 @@ mod tests {
     ) {
         let actual = sem.infer(&mut ctx.to_vec(), proof, 0).expect("proof should infer a type");
         assert!(
-            def_eq_ground(sem, ctx, &actual, expected),
+            def_eq_ground(sem, ctx, &actual, expected).unwrap(),
             "proof type mismatch:\n  actual:   {:?}\n  expected: {:?}",
             actual,
             expected
         );
+    }
+
+    #[test]
+    fn a_spent_budget_is_not_an_answer() {
+        let (store, table) = load_bootstrap();
+        let nat = mk(Tm::Const(item_gref(&table, "数"), vec![].into()));
+        let prop = mk(Tm::Sort(Level::Zero));
+        let mut sem = Sem::new(store.view());
+        assert_eq!(def_eq_ground(&mut sem, &[], &nat, &prop), Ok(false));
+        *sem.steps() = STEP_BUDGET;
+        assert!(def_eq_ground(&mut sem, &[], &nat, &prop).unwrap_err().undecided());
+
+        // x y : 数, h : x = y ⊢ x = y, found at the root without another step.
+        let comb = eq_combs(&table);
+        let one = Level::succ(Level::Zero);
+        let var = |i| mk(Tm::Var(i));
+        let ctx = vec![
+            Entry { ty: nat.clone(), val: None },
+            Entry { ty: nat.clone(), val: None },
+            Entry { ty: mk_eq_ty(comb.eq, one, nat, var(1), var(0)), val: None },
+        ];
+        let search = |spent: u64| {
+            let mut sem = Sem::new(store.view());
+            let opened = open_eq_lemma(&mut sem, &ctx, comb.eq, &var(0)).unwrap();
+            *sem.steps() += spent;
+            find_rewrite_candidates(&mut sem, &ctx, &opened, &var(2), &var(1), false, false).map(|c| c.len())
+        };
+        assert_eq!(search(0), Ok(1));
+        // Wherever the budget runs out, the search either finished or says that it did not.
+        for left in 0..40 {
+            match search(STEP_BUDGET - 200 + left * 5) {
+                Ok(n) => assert_eq!(n, 1),
+                Err(e) => assert_eq!(e.msg, STEPS_SPENT),
+            }
+        }
+        assert!(search(STEP_BUDGET).is_err());
     }
 
     #[test]

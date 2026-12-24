@@ -29,12 +29,16 @@ use daoli_wen_li::Level;
 use daoli_wen_ti::Fuel;
 
 use crate::engine::{Entry, Sem, SemBody};
-use crate::tm::{deeper, inst, level_copy_tick, mk, shift, spine, GRef, Tm, T};
+use crate::tm::{
+    deeper, inst, level_copy_tick, mk, shift, spine, tick, GRef, Tm, LEVEL_NODE_STEPS, STEPS_SPENT, T, TOO_DEEP,
+};
 use crate::MAX_DEPTH;
 
 /// Upper bound on transparent unfolding steps performed inside a single
 /// [`MetaCtx::unify_tm`] call.
 pub const MAX_UNIFY_UNFOLD_STEPS: u32 = 128;
+const UNFOLDS_SPENT: &str = "too many unfoldings in one comparison";
+const LEVELS_SPENT: &str = "universe levels too large to compare";
 
 // ---------------------------------------------------------------------------
 // Errors
@@ -75,6 +79,11 @@ impl UnifyError {
 
     pub fn ambiguous(msg: impl Into<String>) -> Self {
         Self::new("E-GEN-AMBIGUOUS", msg)
+    }
+
+    /// Whether a limit stopped the comparison before it found out if the two sides fit.
+    pub(crate) fn undecided(&self) -> bool {
+        [STEPS_SPENT, TOO_DEEP, UNFOLDS_SPENT, LEVELS_SPENT].contains(&self.msg.as_str())
     }
 }
 
@@ -229,6 +238,14 @@ impl ULevel {
         })
     }
 
+    fn weight(&self) -> u64 {
+        1 + match self {
+            ULevel::Zero | ULevel::Param(_) | ULevel::Meta(_) => 0,
+            ULevel::Succ(a) => a.weight(),
+            ULevel::Max(a, b) | ULevel::IMax(a, b) => a.weight() + b.weight(),
+        }
+    }
+
     pub(crate) fn inst_params(&self, ls: &[ULevel], d: u32, steps: &mut u64) -> Result<ULevel, UnifyError> {
         let d = deeper(d).map_err(UnifyError::unify)?;
         Ok(match self {
@@ -256,9 +273,9 @@ fn norm_umax(a: ULevel, b: ULevel) -> ULevel {
 }
 
 /// Compare two ground `Level`s with the exact decision procedure in `daoli-wen-li`.
-pub fn levels_eq(a: &Level, b: &Level) -> bool {
+pub(crate) fn levels_eq(a: &Level, b: &Level) -> Result<bool, UnifyError> {
     let mut fuel = Fuel::new(1 << 20);
-    level_eq(a, b, &mut fuel).unwrap_or(false)
+    level_eq(a, b, &mut fuel).map_err(|_| UnifyError::unify(LEVELS_SPENT))
 }
 
 // ---------------------------------------------------------------------------
@@ -504,6 +521,43 @@ impl UTm {
         })
     }
 
+    /// How many nodes `self` has, levels included, once every `Var(at)` weighs `with` nodes.
+    fn weight(&self, at: Option<u32>, with: u64) -> u64 {
+        let under = at.map(|k| k + 1);
+        let levels = |ls: &[ULevel]| ls.iter().fold(0u64, |n, l| n.saturating_add(l.weight()));
+        let below = match self {
+            UTm::Var(i) if Some(*i) == at => return with,
+            UTm::Var(_) | UTm::SelfInd => 0,
+            UTm::Sort(l) => l.weight(),
+            UTm::Const(_, ls) | UTm::Ctor(_, _, ls) | UTm::Rec(_, ls) => levels(ls),
+            UTm::Pi(a, b) | UTm::Lam(a, b) | UTm::Fix(a, b) => {
+                a.weight(at, with).saturating_add(b.weight(under, with))
+            }
+            UTm::App(f, a) => f.weight(at, with).saturating_add(a.weight(at, with)),
+            UTm::Let(a, v, b) => a
+                .weight(at, with)
+                .saturating_add(v.weight(at, with))
+                .saturating_add(b.weight(under, with)),
+            UTm::Meta(_, args) => args.iter().fold(0u64, |n, a| n.saturating_add(a.weight(at, with))),
+        };
+        below.saturating_add(1)
+    }
+
+    /// [`Self::inst`], paid for before anything is built.
+    fn inst_paid(&self, arg: &UTm, steps: &mut u64) -> Result<UTm, UnifyError> {
+        let nodes = self.weight(Some(0), arg.weight(None, 0));
+        *steps = steps.saturating_add(nodes.saturating_mul(LEVEL_NODE_STEPS) - 1);
+        tick(steps).map_err(UnifyError::unify)?;
+        self.inst(arg)
+    }
+
+    /// [`Self::from_tm`], paid for before anything is built: `t` shares its nodes, the result
+    /// does not.
+    pub(crate) fn from_tm_paid(t: &T, steps: &mut u64) -> Result<UTm, UnifyError> {
+        pay_unshared(t, 0, steps).map_err(UnifyError::unify)?;
+        Ok(UTm::from_tm(t))
+    }
+
     pub fn inst(&self, arg: &UTm) -> Result<UTm, UnifyError> {
         self.subst(0, arg, 0)
     }
@@ -542,6 +596,15 @@ impl UTm {
                     .collect::<Result<Vec<_>, _>>()?,
             ),
         })
+    }
+}
+
+/// Whether an attempted comparison fits; an unfinished one is an error.
+pub(crate) fn fits(r: Result<(), UnifyError>) -> Result<bool, UnifyError> {
+    match r {
+        Ok(()) => Ok(true),
+        Err(e) if e.undecided() => Err(e),
+        Err(_) => Ok(false),
     }
 }
 
@@ -945,7 +1008,7 @@ impl MetaCtx {
         if !a.has_meta() && !b.has_meta() {
             let la = a.to_level()?;
             let lb = b.to_level()?;
-            if levels_eq(&la, &lb) {
+            if levels_eq(&la, &lb)? {
                 return Ok(());
             }
             return Err(UnifyError::unify(format!("universe level mismatch: {:?} != {:?}", la, lb)));
@@ -966,14 +1029,14 @@ impl MetaCtx {
                 let mut direct = self.clone();
                 let direct_ok = direct
                     .unify_level_inner(a1, b1, d)
-                    .and_then(|()| direct.unify_level_inner(a2, b2, d))
-                    .is_ok();
+                    .and_then(|()| direct.unify_level_inner(a2, b2, d));
+                let direct_ok = fits(direct_ok)?;
 
                 let mut swapped = self.clone();
                 let swapped_ok = swapped
                     .unify_level_inner(a1, b2, d)
-                    .and_then(|()| swapped.unify_level_inner(a2, b1, d))
-                    .is_ok();
+                    .and_then(|()| swapped.unify_level_inner(a2, b1, d));
+                let swapped_ok = fits(swapped_ok)?;
 
                 match (direct_ok, swapped_ok) {
                     (true, false) => {
@@ -1132,7 +1195,16 @@ impl MetaCtx {
             }
         }
 
-        // Nothing left to unfold, or no more steps: the structural mismatch is the precise error
+        // A strict comparison (no unfolding allowed) is complete as it is. One that was allowed to
+        // unfold and ran out is not.
+        if max_unfolds > 0
+            && *unfolds >= max_unfolds
+            && (whnf_step_utm(sem, ctx, &l)?.is_some() || whnf_step_utm(sem, ctx, &r)?.is_some())
+        {
+            return Err(UnifyError::unify(UNFOLDS_SPENT));
+        }
+
+        // Nothing left to unfold: the structural mismatch is the precise error
         // (e.g. `E-GEN-OCCURS`, `E-GEN-SCOPE`, `E-GEN-AMBIGUOUS`, or `E-GEN-UNIFY`).
         Err(mismatch)
     }
@@ -1282,17 +1354,47 @@ fn beta_apply_one(f: UTm, a: UTm, d: u32) -> Result<UTm, UnifyError> {
     }
 }
 
+fn pay_unshared(t: &T, d: u32, steps: &mut u64) -> Result<(), String> {
+    fn level(l: &Level) -> u64 {
+        1 + match l {
+            Level::Zero | Level::Param(_) => 0,
+            Level::Succ(a) => level(a),
+            Level::Max(a, b) | Level::IMax(a, b) => level(a) + level(b),
+        }
+    }
+    let d = deeper(d)?;
+    let own = 1 + match &**t {
+        Tm::Sort(l) => level(l),
+        Tm::Const(_, ls) | Tm::Ctor(_, _, ls) | Tm::Rec(_, ls) => ls.iter().map(level).sum(),
+        _ => 0,
+    };
+    *steps = steps.saturating_add(own * LEVEL_NODE_STEPS - 1);
+    tick(steps)?;
+    match &**t {
+        Tm::Pi(a, b) | Tm::Lam(a, b) | Tm::Fix(a, b) | Tm::App(a, b) => {
+            pay_unshared(a, d, steps)?;
+            pay_unshared(b, d, steps)
+        }
+        Tm::Let(a, v, b) => {
+            pay_unshared(a, d, steps)?;
+            pay_unshared(v, d, steps)?;
+            pay_unshared(b, d, steps)
+        }
+        Tm::Sort(_) | Tm::Var(_) | Tm::Const(..) | Tm::Ctor(..) | Tm::Rec(..) | Tm::SelfInd => Ok(()),
+    }
+}
+
 /// Perform a single weak-head reduction step on `t` (`β`, `ζ`, `δ` on `Shown`
 /// definitions only, and `ι` when meta-free). Never unfolds `Hidden`/`Opaque`.
 pub(crate) fn whnf_step_utm(sem: &mut Sem, ctx: &[Entry], t: &UTm) -> Result<Option<UTm>, UnifyError> {
     let (h, args) = t.spine();
     match &h {
         UTm::Lam(_, b) if !args.is_empty() => {
-            let next = b.inst(&args[0])?;
+            let next = b.inst_paid(&args[0], sem.steps())?;
             Ok(Some(UTm::apps(next, &args[1..])))
         }
         UTm::Let(_, v, b) => {
-            let next = b.inst(v)?;
+            let next = b.inst_paid(v, sem.steps())?;
             Ok(Some(UTm::apps(next, &args)))
         }
         UTm::Var(i) => {
@@ -1301,13 +1403,13 @@ pub(crate) fn whnf_step_utm(sem: &mut Sem, ctx: &[Entry], t: &UTm) -> Result<Opt
                 return Ok(None);
             };
             let shifted = shift(&val, *i + 1, 0, 0, sem.steps()).map_err(UnifyError::unify)?;
-            Ok(Some(UTm::apps(UTm::from_tm(&shifted), &args)))
+            Ok(Some(UTm::apps(UTm::from_tm_paid(&shifted, sem.steps())?, &args)))
         }
         UTm::Const(g, ls) => {
             let item = sem.item(*g).map_err(UnifyError::unify)?;
             match &item.body {
                 SemBody::Def(body) => {
-                    let body_u = UTm::from_tm(body);
+                    let body_u = UTm::from_tm_paid(body, sem.steps())?;
                     let inst_body = body_u.inst_univ(ls, 0, sem.steps())?;
                     Ok(Some(UTm::apps(inst_body, &args)))
                 }
@@ -1317,7 +1419,7 @@ pub(crate) fn whnf_step_utm(sem: &mut Sem, ctx: &[Entry], t: &UTm) -> Result<Opt
         UTm::Rec(..) if !t.has_any_meta() => {
             let tm = t.to_tm()?;
             let w = sem.whnf(ctx, &tm).map_err(UnifyError::unify)?;
-            let wu = UTm::from_tm(&w);
+            let wu = UTm::from_tm_paid(&w, sem.steps())?;
             if wu == *t {
                 Ok(None)
             } else {
@@ -1479,6 +1581,44 @@ mod tests {
     fn item_gref(table: &SkinSideTable, name: &str) -> GRef {
         let (face, item) = table.item_by_name(name).expect("item should exist");
         GRef::Ext(face, item.0)
+    }
+
+    #[test]
+    fn inferring_a_type_pays_for_the_levels_it_copies() {
+        let (store, _) = load_bootstrap();
+        let large = |p| {
+            (0..12).fold(Level::Param(p), |l, _| Level::max(l.clone(), Level::succ(l)))
+        };
+        let mut ctx: Vec<Entry> =
+            [large(0), large(1)].map(|l| Entry { ty: mk(Tm::Sort(l)), val: None }).into();
+        // X → Y → X → Y → … → Prop
+        let t = (0..60u32).rev().fold(mk(Tm::Sort(Level::Zero)), |b, i| mk(Tm::Pi(mk(Tm::Var(i + i % 2)), b)));
+        let err = Sem::new(store.view()).infer(&mut ctx, &t, 0).unwrap_err();
+        assert_eq!(err, STEPS_SPENT);
+    }
+
+    #[test]
+    fn a_comparison_cut_short_is_undecided() {
+        let (store, _) = load_bootstrap();
+        let compare = |lets: u32| {
+            let sort = |l| Box::new(UTm::Sort(l));
+            let mut t = UTm::Sort(ULevel::Zero);
+            for _ in 0..lets {
+                t = UTm::Let(sort(ULevel::succ(ULevel::Zero)), sort(ULevel::Zero), Box::new(t));
+            }
+            let mut sem = Sem::new(store.view());
+            fits(MetaCtx::new().unify_tm(&mut sem, &[], &t, &UTm::Sort(ULevel::succ(ULevel::Zero))))
+        };
+        assert_eq!(compare(MAX_UNIFY_UNFOLD_STEPS), Ok(false));
+        assert_eq!(compare(MAX_UNIFY_UNFOLD_STEPS + 1).unwrap_err().msg, UNFOLDS_SPENT);
+
+        // Equal levels, too large to compare.
+        let mut big = Level::Param(0);
+        for _ in 0..20 {
+            big = Level::max(big.clone(), big);
+        }
+        assert_eq!(levels_eq(&big, &Level::Param(0)).unwrap_err().msg, LEVELS_SPENT);
+        assert_eq!(levels_eq(&Level::Param(0), &Level::Param(1)), Ok(false));
     }
 
     #[test]
