@@ -684,3 +684,21 @@ fn bundle_import_order_sensitivity_and_surface_hash_domain_separation() {
         "per-chapter implicits_after and imported_chapters must be domain-separated"
     );
 }
+
+/// A step is found, or found to have two readings, however much stands before it.
+#[test]
+fn a_rewrite_far_into_a_long_sentence_is_seen() {
+    let behind = |k: usize, end: &str| (0..k).fold(String::from(end), |said, _| format!("(g 20 {said})"));
+    let step = |k: usize, premise: &str, from: &str, to: &str| {
+        let (from, to) = (behind(k, from), behind(k, to));
+        compile_document(&format!(
+            "篇 FAR「远处」「Far」。\n引 通用记法。\n律曰 远|far (f : 数 → 数) (g : 数 → 数 → 数) (a b : 数) (h : {premise}) :\n  {from} = {to}\n  \
+             证 := 起 {from} = {to} 由 换 h 止。\n"
+        ))
+    };
+    for k in 1..=5 {
+        step(k, "f a = b", "(f a)", "b").unwrap_or_else(|e| panic!("{k}: {e}"));
+        let err = step(k, "∀ (x : 数), f x = x", "(f (f a))", "(f a)").map(|_| ()).expect_err("two readings");
+        assert_eq!(err.code, "E-GEN-REWRITE-AMBIGUOUS", "{k}: {err}");
+    }
+}

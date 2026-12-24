@@ -37,9 +37,6 @@ use super::unify::{fits, MetaCtx, ULevel, UTm, UnifyError};
 /// Maximum number of transparent unfolding waves tried in Step B.
 pub const MAX_REWRITE_UNFOLD_WAVES: usize = 16;
 
-/// Maximum number of subterm positions examined per rewrite attempt.
-pub const MAX_REWRITE_POSITIONS: usize = 128;
-
 /// Maximum number of distinct solutions collected before stopping ambiguity check.
 const MAX_SOLUTIONS_COLLECTED: usize = 8;
 
@@ -210,14 +207,11 @@ struct SubPos {
     sub_outer: T,
 }
 
-fn collect_subpositions(
-    root: &T,
-    steps: &mut u64,
-    limit: usize,
-) -> Result<Vec<SubPos>, RewriteError> {
+/// Every place in `root`, each paid for: a search that stopped early could miss a second reading.
+fn collect_subpositions(root: &T, steps: &mut u64) -> Result<Vec<SubPos>, RewriteError> {
     let mut out = Vec::new();
     let mut path = Vec::new();
-    collect_rec(root, 0, &mut path, &mut out, steps, limit, 0)?;
+    collect_rec(root, 0, &mut path, &mut out, steps, 0)?;
     Ok(out)
 }
 
@@ -228,13 +222,10 @@ fn collect_rec(
     path: &mut Vec<NavStep>,
     out: &mut Vec<SubPos>,
     steps: &mut u64,
-    limit: usize,
     rec_d: u32,
 ) -> Result<(), RewriteError> {
-    if out.len() >= limit {
-        return Ok(());
-    }
     let rec_d = deeper(rec_d).map_err(RewriteError::rewrite)?;
+    crate::tm::tick(steps).map_err(RewriteError::rewrite)?;
 
     if depth == 0 {
         out.push(SubPos { path: path.clone(), sub_outer: t.clone() });
@@ -247,45 +238,45 @@ fn collect_rec(
     match &**t {
         Tm::App(f, a) => {
             path.push(NavStep::AppFun);
-            collect_rec(f, depth, path, out, steps, limit, rec_d)?;
+            collect_rec(f, depth, path, out, steps, rec_d)?;
             path.pop();
             path.push(NavStep::AppArg);
-            collect_rec(a, depth, path, out, steps, limit, rec_d)?;
+            collect_rec(a, depth, path, out, steps, rec_d)?;
             path.pop();
         }
         Tm::Lam(a, b) => {
             path.push(NavStep::LamDom);
-            collect_rec(a, depth, path, out, steps, limit, rec_d)?;
+            collect_rec(a, depth, path, out, steps, rec_d)?;
             path.pop();
             path.push(NavStep::LamBody);
-            collect_rec(b, depth + 1, path, out, steps, limit, rec_d)?;
+            collect_rec(b, depth + 1, path, out, steps, rec_d)?;
             path.pop();
         }
         Tm::Pi(a, b) => {
             path.push(NavStep::PiDom);
-            collect_rec(a, depth, path, out, steps, limit, rec_d)?;
+            collect_rec(a, depth, path, out, steps, rec_d)?;
             path.pop();
             path.push(NavStep::PiBody);
-            collect_rec(b, depth + 1, path, out, steps, limit, rec_d)?;
+            collect_rec(b, depth + 1, path, out, steps, rec_d)?;
             path.pop();
         }
         Tm::Let(ty, val, body) => {
             path.push(NavStep::LetTy);
-            collect_rec(ty, depth, path, out, steps, limit, rec_d)?;
+            collect_rec(ty, depth, path, out, steps, rec_d)?;
             path.pop();
             path.push(NavStep::LetVal);
-            collect_rec(val, depth, path, out, steps, limit, rec_d)?;
+            collect_rec(val, depth, path, out, steps, rec_d)?;
             path.pop();
             path.push(NavStep::LetBody);
-            collect_rec(body, depth + 1, path, out, steps, limit, rec_d)?;
+            collect_rec(body, depth + 1, path, out, steps, rec_d)?;
             path.pop();
         }
         Tm::Fix(ty, body) => {
             path.push(NavStep::FixTy);
-            collect_rec(ty, depth, path, out, steps, limit, rec_d)?;
+            collect_rec(ty, depth, path, out, steps, rec_d)?;
             path.pop();
             path.push(NavStep::FixBody);
-            collect_rec(body, depth + 1, path, out, steps, limit, rec_d)?;
+            collect_rec(body, depth + 1, path, out, steps, rec_d)?;
             path.pop();
         }
         Tm::Sort(_) | Tm::Var(_) | Tm::Const(..) | Tm::Ctor(..) | Tm::Rec(..) | Tm::SelfInd => {}
@@ -651,7 +642,7 @@ fn find_rewrite_candidates(
         (&opened.orig_a, &opened.orig_b)
     };
 
-    let positions = collect_subpositions(lhs, sem.steps(), MAX_REWRITE_POSITIONS)?;
+    let positions = collect_subpositions(lhs, sem.steps())?;
     let mut cands: Vec<RawCandidate> = Vec::new();
     let ctx_len = ctx.len();
 
@@ -660,7 +651,7 @@ fn find_rewrite_candidates(
             break;
         }
         let mut mctx = opened.mctx.clone();
-        let sub_u = UTm::from_tm(&pos.sub_outer);
+        let sub_u = UTm::from_tm_paid(&pos.sub_outer, sem.steps()).map_err(undecided)?;
         let unify_res = if allow_def_eq {
             mctx.unify_tm(sem, ctx, src_pat, &sub_u)
         } else {
