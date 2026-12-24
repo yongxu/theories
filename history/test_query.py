@@ -13,6 +13,7 @@ import importlib.util
 import io
 import json
 from pathlib import Path
+import subprocess
 import sys
 import tomllib
 import unittest
@@ -404,6 +405,93 @@ class HistoryQueryRegressionTests(unittest.TestCase):
             with self.subTest(bad_reg=bad_reg):
                 with self.assertRaises(ValueError):
                     QUERY_MOD._registry_matches("X", bad_reg)
+
+    def test_a_statement_finds_the_earlier_theorem(self) -> None:
+        # OneOperator was written after a search of the present library alone. The old one had this.
+        found = _run_json(
+            [
+                "Where someone sees only a reading, the largest set of states from which one "
+                "action can always be chosen that keeps the guard"
+            ]
+        )["text_hits"]
+        self.assertIn(
+            "formal/Dao/Core/Kernel/OneOperator.lean", [hit["path"] for hit in found["present"]]
+        )
+        for hit in found["present"]:
+            line = (REPO_ROOT / hit["path"]).read_text(encoding="utf-8").split("\n")[hit["line"] - 1]
+            self.assertIn(hit["declaration"], line)
+        if any("archive commit" in source for source in found["not_read"]):
+            self.skipTest(f"this clone cannot read: {found['not_read']}")
+        earlier = [hit["path"].rsplit("/", 1)[-1] for hit in found["earlier"]]
+        self.assertIn("ObservedControl.lean", earlier)
+        told = [hit["path"].rsplit("/", 1)[-1] for hit in found["earlier_in_words"]]
+        self.assertIn("control-kernel-and-policy-certificate.md", told)
+
+    def test_the_declaration_shown_is_the_one_whose_words_match(self) -> None:
+        # The short declaration above the right one used to be credited with the right one's words.
+        path = "formal/Dao/Core/WenSemantics/GradableScaleDrift.lean"
+        text = (REPO_ROOT / path).read_text(encoding="utf-8")
+        weights = {term: 1 for term in QUERY_MOD._text_terms("Strictly above the upper threshold, BandAbove")}
+        self.assertEqual(QUERY_MOD._nearest_declaration(text, weights)[1], "BandAbove")
+        # A heading between two declarations belongs to neither, and a file may match in none.
+        text = "theorem first : True := trivial\n/-! # Grounded -/\n/-- Late. -/\ntheorem second : True := trivial\n"
+        self.assertEqual(QUERY_MOD._nearest_declaration(text, {"grounded": 1}), (0, ""))
+        self.assertEqual(QUERY_MOD._nearest_declaration(text, {"late": 1}), (4, "second"))
+        self.assertIsNone(QUERY_MOD._nearest_declaration("import Dao.Core\n", {"core": 1}))
+
+    def test_every_tracked_lean_file_is_read_or_named_as_unread(self) -> None:
+        # Folders were twice left out in silence while the output spoke of the whole history.
+        listed = subprocess.run(
+            ["git", "-C", str(REPO_ROOT), "-c", "core.fsmonitor=false", "ls-files", "*.lean"],
+            capture_output=True, text=True, check=True,
+        ).stdout.split("\n")
+        known = (
+            *QUERY_MOD.PRESENT_LEAN_ROOTS, *QUERY_MOD.EARLIER_LEAN_ROOTS, *QUERY_MOD.UNREAD_LEAN_ROOTS
+        )
+        left_out = [
+            path for path in listed
+            if path and not path.startswith(tuple(f"{root}/" for root in known)) and path != "formal/Dao.lean"
+        ]
+        self.assertEqual(left_out, [])
+
+    def test_text_search_runs_for_sentences_and_not_for_names_or_filters(self) -> None:
+        self.assertIsNone(_run_json(["UmegakiDPI"])["text_hits"])
+        self.assertIsNotNone(_run_json(["UmegakiDPI", "--text"])["text_hits"])
+        self.assertIsNone(_run_json(["free energy", "--grade", "A"])["text_hits"])
+        filtered = _run_cli(["zxqv zxqw", "--pieces"])[1]
+        self.assertIn("because of the filter", filtered)
+        self.assertNotIn("One word is looked for", filtered)
+        self.assertIn("because of the filter", _run_cli(["free energy", "--grade", "A"])[1])
+        self.assertIn("add --text and drop the filter", _run_cli(["zxqv", "--pieces"])[1])
+
+    def test_text_search_says_what_it_did_not_do(self) -> None:
+        self.assertIsNone(QUERY_MOD._read_archive("no/such/folder", ".lean"))
+        shown = _run_cli(["free energy", "--limit", "0"])[1]
+        self.assertIn("at most 0 shown", shown)
+        self.assertNotIn("shares a word", shown)
+        self.assertIn("NOTHING WAS COMPARED", _run_cli(["\u2200 x, P x \u2192 Q x"])[1])
+        long_query = " ".join(f"word{chr(97 + i // 26)}{chr(97 + i % 26)}k" for i in range(60))
+        self.assertIn("Looked for, the first 40 of 60:", _run_cli([long_query])[1])
+        kept = QUERY_MOD.ARCHIVE_COMMIT
+        try:
+            QUERY_MOD.ARCHIVE_COMMIT = "0" * 40
+            found = QUERY_MOD._search_text("free energy", 3)
+        finally:
+            QUERY_MOD.ARCHIVE_COMMIT = kept
+        text = "\n".join(QUERY_MOD._format_text_hits(found))
+        self.assertEqual(text.count("in the archive commit"), 2)
+        self.assertIn("NOT READ: refs/salvage", text)
+        # Modules the old library retired are earlier versions, not drafts.
+        self.assertIsNone(QUERY_MOD.OLD_WORKING_COPIES_RE.search("lean/history/becoming/Becoming/CensusWebs.lean"))
+        self.assertIn("does not show that a result is new", text)
+        self.assertTrue(found["present"])
+
+    def test_singular_and_plural_share_a_stem(self) -> None:
+        terms = QUERY_MOD._text_terms
+        self.assertEqual(terms("optimal policies"), terms("optimal policy"))
+        self.assertEqual(terms("strategies"), terms("strategy"))
+        self.assertEqual(terms("rules maps duties"), terms("rule map duty"))
+        self.assertEqual(terms("string series class basis"), ["string", "series", "class", "basis"])
 
     def test_genuinely_absent_term(self) -> None:
         sentinel = "ZXQ_NONEXISTENT_SENTINEL_99417"

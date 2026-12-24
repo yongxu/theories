@@ -14,7 +14,13 @@ For the [cognition, pain and learning collection](../docs/design/COGNITION-AND-P
 
 [`history/.ignore`](.ignore) contains `*`, so routine `rg` / `fd` searches skip `history/` automatically and do not flood active Alignment/Lean/Rust context with archived proofs or working notes.
 
-To query the full-history atlas, red cards (`DE-01..DE-40`), and unpacked pieces in `<0.15s` (zero dependencies, read-only, human & `--json` output via [`history/query.py`](query.py)):
+Before writing a proof, or saying that something is missing, ask [`history/query.py`](query.py) with the statement itself, then once more in other words, such as its mathematical terms. Two or more words, without a filter, are looked for inside the present Lean library, the earlier ones (under `history/` and in the commit of `archive/v1-final`) and the old library's results as told in words. The output lists the words it looked for, how many files it read and what it left unread. It does not read scripts or Wen files. It takes a few seconds and ranks files by shared words, so a hit may be unrelated. Judge the hits yourself, and do not read an unhelpful list as proof that a result is new. The statement finds much more than a plain question does.
+
+```bash
+python3 -B -O history/query.py "Where someone sees only a reading, the largest set of states from which one action can always be chosen that keeps the guard"
+```
+
+One word queries the full-history atlas, red cards (`DE-01..DE-40`) and unpacked pieces by name (zero dependencies, read-only, human & `--json` output); add `--text` to look inside the files as well:
 
 ```bash
 python3 -B -O history/query.py UmegakiDPI
@@ -33,7 +39,7 @@ python3 -B -O history/query.py --salvage --unique-only --limit 10
 python3 -B -O history/query.py --json UmegakiDPI
 ```
 
-Every query prints the atlas `snapshot_commit` and the red-card status refresh point; cards carry a verdict `status` (`[RESOLVED by R1/L1: ...]`, `[NARROWED: 458→434 ...]`, `[STANDING]`) and, where the local unpacked copy came from a different revision than the card's `location`, a `Revision note:`. A default search also prints `Other views with matches: --branches (n), --salvage (n) ...` when unsearched views hit, so a zero atlas hit is never silent. Bilingual aliases (`大同`↔`datong`, `中华变化论`↔`zhonghua`, `kernel-0`↔`kernel0`) and unified `--domain` labels are built in. Backlinks (`--refs KEY`) are derived live from [`docs/KEYS.toml`](../docs/KEYS.toml) (namespaces only), `formal/Dao/**/*.lean` declarations and a literal scan; no hand-written graph. The indexes cover paths and card fields, not file bodies.
+Every query prints the atlas `snapshot_commit` and the red-card status refresh point; cards carry a verdict `status` (`[RESOLVED by R1/L1: ...]`, `[NARROWED: 458→434 ...]`, `[STANDING]`) and, where the local unpacked copy came from a different revision than the card's `location`, a `Revision note:`. A default search also prints `Other views with matches: --branches (n), --salvage (n) ...` when unsearched views hit, so a zero atlas hit is never silent. Bilingual aliases (`大同`↔`datong`, `中华变化论`↔`zhonghua`, `kernel-0`↔`kernel0`) and unified `--domain` labels are built in. Backlinks (`--refs KEY`) are derived live from [`docs/KEYS.toml`](../docs/KEYS.toml) (namespaces only), `formal/Dao/**/*.lean` declarations and a literal scan; no hand-written graph. The indexes cover paths and card fields, not file bodies; a query of two or more words without a filter, or `--text`, also looks inside the Lean files and the old results, as described above.
 
 To full-text grep inside `history/` intentionally:
 

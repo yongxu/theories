@@ -171,7 +171,7 @@ python3 -B -O wen/scripts/cutover_verify.py --static-only
 
 ## 八、查询、反向链接与状态刷新（`history/query.py`）
 
-- **一条命令搜遍五视图**：`python3 -B -O history/query.py --all <词>`；默认（不带旗标）只搜图谱与解包件，但会在末尾给出 `Other views with matches: --branches (n), --salvage (n) ...`，零命中不再等于“没有”。中英别名已内建（`大同`/`大同未来`↔`datong`、`中华变化论`/`变化论`↔`zhonghua`、`kernel-0`↔`kernel0`、`MEOS1`↔`meos1`），`--domain` 同时认图谱标签与 `pieces/` 目录名。索引只覆盖路径与卡片字段，不含文件正文；查正文用 `rg --no-ignore -F`。
+- **一条命令搜遍五视图**：`python3 -B -O history/query.py --all <词>`；默认（不带旗标）只搜图谱与解包件，但会在末尾给出 `Other views with matches: --branches (n), --salvage (n) ...`，零命中不再等于“没有”。中英别名已内建（`大同`/`大同未来`↔`datong`、`中华变化论`/`变化论`↔`zhonghua`、`kernel-0`↔`kernel0`、`MEOS1`↔`meos1`），`--domain` 同时认图谱标签与 `pieces/` 目录名。索引只覆盖路径与卡片字段。不加筛选时，查询有两个以上的词，或加了 `--text`，还会到现役和旧库的 Lean 文件及旧结论的正文里找最接近的。要逐字查找，用 `rg --no-ignore -F`。
 - **红牌状态**：`query.py DE-06` 显示 `[RESOLVED by R1/L1: ...]`，`DE-28` 显示 `[NARROWED: 458→434→368 ...]`（Round 2B 刷新）；`--status standing|narrowed|resolved` 过滤；`--red-cards --numbered` 仅列 `DE-01..DE-33`（不加 `--numbered` 为全部 60 张 D 级）。
 - **反向链接**：`query.py --refs <KEY>`（别名 `--backlinks`）由 [`docs/KEYS.toml`](../../docs/KEYS.toml)（仅命名空间，不含边）、`formal/Dao/**/*.lean` 声明与全文字面扫描现场推导，**零手写图**。
 - **修订提示**：卡片的 `location` 指向 `archive/v1-final`、而本地解包副本取自另一修订（如 `refs/salvage/37papers-remediated-20261210` 的 `palomar/Challenge.lean`、P15）时，`build_atlas.py` 自动生成 `revision_note`，`query.py` 与 `index.html` 都会打印，二者不得混为一谈。

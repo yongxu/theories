@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Read-only structured query CLI for the Seeing the Way `history/` library, atlas and backlinks.
+"""Read-only query CLI: has this been done before, in the present library or an earlier one?
 
 Pure Python 3.11+ standard library only; safe under ``python3 -B -O``
 (ZERO bare ``assert`` statements, ZERO floating-point literals).
@@ -15,10 +15,18 @@ Five views, one command (``--all`` searches all of them):
 Backlinks (``--refs KEY``) are derived live from ``docs/KEYS.toml`` (namespace names only), from
 ``formal/Dao/**/*.lean`` declarations, and from a literal scan: nothing is hand-maintained.
 
-Indexes cover paths and card/metadata fields, not file bodies; for body text use
-``rg --no-ignore -F '<text>' history/`` (``history/.ignore`` silences plain ``rg``).
+A query of two or more words (or eight Chinese characters) is also looked for inside the files: the
+present Lean, the Lean kept in ``history/`` and in the commit of ``archive/v1-final``, and the old
+library's results as told in words. Not read: ``refs/salvage``, scripts, Wen files, the Lean in
+``wen/scripts`` and ``wen/tests``, and drafts and working copies in the archive. With a filter such
+as ``--pieces`` the files are not looked into. One word looks in names and cards only; add ``--text`` to look
+inside. This ranks files by shared words: a hit may be unrelated, and finding nothing that fits does
+not show that a result is new. The Lean files are in English. What works best is the statement itself;
+then ask again in other words, such as its mathematical terms.
 
 Examples:
+  python3 -B -O history/query.py "Where someone sees only a reading, the largest set of states \
+      from which one action can always be chosen that keeps the guard"
   python3 -B -O history/query.py UmegakiDPI
   python3 -B -O history/query.py --all 大同
   python3 -B -O history/query.py DE-06
@@ -31,6 +39,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import os
 from pathlib import Path
 import re
@@ -62,9 +71,20 @@ BRANCHES_MANIFEST_PATH: Path = HISTORY_DIR / "branches" / "MANIFEST.json"
 SALVAGE_INDEX_PATH: Path = HISTORY_DIR / "SALVAGE-INDEX.json"
 KEYS_PATH: Path = REPO_ROOT / "docs" / "KEYS.toml"
 # The commit archive/v1-final points to. A fresh clone may lack the tag, not the commit.
-DYNAMICS_GIT_SPEC: str = (
-    "51a1415c6735e7d335ae750331a5ea5ef3d6c4eb"
-    ":theories/becoming/results/atlas/entries/dynamics.json"
+ARCHIVE_COMMIT: str = "51a1415c6735e7d335ae750331a5ea5ef3d6c4eb"
+DYNAMICS_GIT_SPEC: str = f"{ARCHIVE_COMMIT}:theories/becoming/results/atlas/entries/dynamics.json"
+PRESENT_LEAN_ROOTS: tuple[str, ...] = ("formal/Dao", "wen/proofs", "wen/bridges")
+EARLIER_LEAN_ROOTS: tuple[str, ...] = (
+    "history",
+    "wen/history",
+    "docs/design/formal-spine-review",
+    "empirical/synthetic",
+)
+UNREAD_LEAN_ROOTS: tuple[str, ...] = ("wen/scripts", "wen/tests")
+NEVER_READ: str = f"refs/salvage, scripts, Wen files, and the Lean in {' and '.join(UNREAD_LEAN_ROOTS)}"
+OLD_RECORDS_ROOT: str = "theories/becoming/results/records"
+OLD_WORKING_COPIES_RE: re.Pattern[str] = re.compile(
+    r"/runs?/|-runs/|/history/(?!becoming/)|/development/|/sources/|-verification/"
 )
 
 RED_CARD_ID_RE: re.Pattern[str] = re.compile(r"^DE-\d{2}$")
@@ -528,6 +548,266 @@ def _load_dynamics_entries(ref_spec: str = DYNAMICS_GIT_SPEC) -> list[dict[str, 
     if not isinstance(parsed, list):
         return []
     return [entry for entry in parsed if isinstance(entry, dict)]
+
+
+# --- Looking inside the files ---------------------------------------------------------------
+
+_WORD_RE: re.Pattern[str] = re.compile(r"[A-Z]?[a-z]+|[A-Z]+(?![a-z])|[\u4e00-\u9fff]+")
+_COMMON_WORDS: frozenset[str] = frozenset(
+    "the and not nor are was were been being its this that these those there here what when where "
+    "which who whom whose why how does did done can could may might must shall should will would "
+    "then than such one ones each every any some all both either neither other others another same "
+    "very too also just only ever still already you they she their them our your his her about into "
+    "over under between among down out off again more most less least much many few has have having "
+    "had get got make makes made let say says said for from with without within but".split()
+)
+_DECLARATION_RE: re.Pattern[str] = re.compile(
+    r"^[ \t]*(?:@\[[^\]\n]*\][ \t]*)*(?:(?:private|protected|noncomputable|nonrec) +)*"
+    r"(?:theorem|lemma|def|structure|inductive|abbrev) +([^\s:({\[]+)",
+    re.MULTILINE,
+)
+
+
+TEXT_TERMS_USED: int = 40  # more did not find more in the cases tried
+
+
+def _wants_text(query: str) -> bool:
+    """A sentence or a statement, as opposed to one name or one short Chinese term."""
+    return len(query.split()) >= 2 or len(re.findall(r"[\u4e00-\u9fff]", query)) >= 8
+
+
+def _stem(word: str) -> str:
+    if len(word) <= 5:
+        return re.sub(r"(?<=[^siu])s$", "", word) if len(word) >= 4 else word
+    if word in ("series", "species"):
+        return word
+    if word.endswith("ies"):
+        stem = word[:-3] if len(word) >= 8 else word[:-3] + "y"
+    elif word.endswith("ly") and len(word) >= 7:
+        stem = word[:-2]
+    elif word.endswith("y"):
+        stem = word[:-1]
+    else:
+        stem = re.sub(r"(?:ing|ed|es|s)$", "", word)
+    return stem if len(stem) >= 4 else word
+
+
+def _text_terms(text: str) -> list[str]:
+    """Word stems, names split at capitals and underscores, Chinese in overlapping pairs."""
+    found: dict[str, None] = {}
+    for word in _WORD_RE.findall(text):
+        if word[0] >= "\u4e00":
+            for start in range(max(1, len(word) - 1)):
+                found[word[start : start + 2]] = None
+            continue
+        word = word.lower()
+        if len(word) >= 3 and word not in _COMMON_WORDS:
+            found[_stem(word)] = None
+    return list(found)
+
+
+def _read_archive(root: str, suffix: str) -> tuple[list[tuple[str, str]], int] | None:
+    """Files under ``root`` in the archived tree, each content once, and how many drafts were left out.
+
+    None when they cannot be read.
+    """
+    git = ["git", "-C", str(REPO_ROOT), "-c", "core.fsmonitor=false"]
+    try:
+        listing = subprocess.run(
+            [*git, "ls-tree", "-r", "-z", "--full-tree", ARCHIVE_COMMIT, *([root] if root else [])],
+            capture_output=True,
+            check=False,
+        )
+        if listing.returncode != 0:
+            return None
+        blobs: dict[str, str] = {}
+        drafts: set[str] = set()
+        for row in listing.stdout.decode("utf-8").split("\0"):
+            meta, _, path = row.partition("\t")
+            if path.endswith(suffix):
+                oid = meta.split()[2]
+                if OLD_WORKING_COPIES_RE.search(path):
+                    drafts.add(oid)
+                else:
+                    blobs.setdefault(oid, path)
+        if not blobs:
+            return None
+        batch = subprocess.run(
+            [*git, "cat-file", "--batch"],
+            input="".join(f"{oid}\n" for oid in blobs).encode("ascii"),
+            capture_output=True,
+            check=False,
+        )
+    except OSError:
+        return None
+    raw, at, docs = batch.stdout, 0, []
+    for path in blobs.values():
+        end = raw.find(b"\n", at)
+        header = raw[at:end].split()
+        if end < 0 or len(header) != 3:
+            return None
+        size = int(header[2])
+        docs.append((path, raw[end + 1 : end + 1 + size].decode("utf-8", "replace")))
+        at = end + 1 + size + 1
+    return docs, len(drafts - blobs.keys())
+
+
+def _read_tree(root: str) -> list[tuple[str, str]]:
+    return [
+        (str(path.relative_to(REPO_ROOT)), path.read_text(encoding="utf-8", errors="replace"))
+        for path in sorted((REPO_ROOT / root).rglob("*.lean"))
+        if path.is_file()
+    ]
+
+
+def _rank_text(
+    docs: list[tuple[str, str]], terms: list[str], count: int
+) -> tuple[list[int], dict[str, Any]]:
+    """Positions of the best files (Okapi BM25 on word stems) and the weight of each term."""
+    bodies = [
+        (" ".join(_WORD_RE.findall(path.rsplit("/", 1)[-1])) + " " + text).lower()
+        for path, text in docs
+    ]
+    mean = max(1, sum(map(len, bodies)) // max(1, len(bodies)))
+    scores: list[Any] = [0] * len(bodies)
+    weights: dict[str, Any] = {}
+    for term in terms:
+        hits = [body.count(term) for body in bodies]
+        having = sum(1 for n in hits if n)
+        weights[term] = math.log(1 + (2 * (len(bodies) - having) + 1) / (2 * having + 1))
+        for i, n in enumerate(hits):
+            if n:
+                damp = 6 * (1 + 3 * len(bodies[i]) / mean) / 20
+                scores[i] += weights[term] * n / (n + damp)
+    best = sorted((i for i, score in enumerate(scores) if score), key=lambda i: -scores[i])
+    return best[:count], weights
+
+
+def _nearest_declaration(text: str, weights: dict[str, Any]) -> tuple[int, str] | None:
+    """Line and name of the declaration whose comment and statement share most with the query.
+
+    None when the file declares nothing; line 0 when only the rest of the file shares words with it.
+    """
+    lines = text.lower().split("\n")
+    code = _strip_lean_comments_preserve_lines(text)
+    spans: list[tuple[int, int, str]] = []  # first line of its comment, own line, name
+    previous = 0
+    for match in _DECLARATION_RE.finditer(code):
+        at = code.count("\n", 0, match.start(1))
+        start = next((i for i in range(at, previous, -1) if lines[i].lstrip().startswith("/--")), at)
+        spans.append((start, at, match.group(1).rstrip(".")))
+        previous = at
+    if not spans:
+        return None
+    best: tuple[Any, int, str] = (0, 0, "")
+    for i, (start, at, name) in enumerate(spans):
+        after = spans[i + 1][0] if i + 1 < len(spans) else len(lines)
+        end = next(
+            (n for n in range(at + 1, min(at + 8, after)) if lines[n].lstrip().startswith("/-")),
+            max(at + 1, min(at + 8, after)),
+        )
+        block = "\n".join(lines[start:end])
+        score = sum(weight for term, weight in weights.items() if term in block)
+        if score > best[0]:
+            best = (score, at + 1, name)
+    return best[1], best[2]
+
+
+def _search_text(query: str, count: int) -> dict[str, Any]:
+    """Files nearest to ``query`` by words: present Lean, earlier Lean, earlier results in words."""
+    every_term = _text_terms(query)
+    terms = every_term[:TEXT_TERMS_USED]
+    not_read: list[str] = [NEVER_READ]
+
+    def tree(roots: tuple[str, ...]) -> list[tuple[str, str]]:
+        docs: list[tuple[str, str]] = []
+        for root in roots:
+            found = _read_tree(root)
+            docs += found
+            if not found:
+                not_read.append(root)
+        return docs
+
+    def archive(root: str, suffix: str, label: str) -> list[tuple[str, str]]:
+        found = _read_archive(root, suffix)
+        if found is None:
+            not_read.append(f"{label} in the archive commit {ARCHIVE_COMMIT[:10]}")
+            return []
+        docs, drafts = found
+        if drafts:
+            not_read.append(f"{drafts} drafts and working copies in {ARCHIVE_COMMIT[:10]}")
+        return docs
+
+    def lean(docs: list[tuple[str, str]]) -> list[dict[str, Any]]:
+        order, weights = _rank_text(docs, terms, 4 * count)
+        rows: dict[tuple[str, str], dict[str, Any]] = {}
+        for i in order:
+            path, text = docs[i]
+            nearest = _nearest_declaration(text, weights)
+            # A file that only imports others proves nothing itself; versions of one file show once.
+            if nearest is not None and len(rows) < count:
+                row = {"path": path, "line": nearest[0], "declaration": nearest[1]}
+                rows.setdefault((path.rsplit("/", 1)[-1], nearest[1]), row)
+        return list(rows.values())
+
+    present = tree(PRESENT_LEAN_ROOTS)
+    earlier = {text: path for path, text in reversed(tree(EARLIER_LEAN_ROOTS))}
+    for path, text in archive("", ".lean", "Lean files"):
+        earlier.setdefault(text, f"{ARCHIVE_COMMIT[:10]}:{path}")
+    records = archive(OLD_RECORDS_ROOT, ".json", "results in words")
+    told: list[dict[str, Any]] = []
+    for i in _rank_text(records, terms, count)[0]:
+        path, text = records[i]
+        try:
+            title = _extract_localized_text(json.loads(text).get("title"))
+        except (AttributeError, ValueError):
+            title = ""
+        told.append({"path": f"{ARCHIVE_COMMIT[:10]}:{path[: -len('.json')]}.md", "title": title})
+    return {
+        "words_used": terms,
+        "words_in_query": len(every_term),
+        "at_most": count,
+        "files_read": {"present": len(present), "earlier": len(earlier), "earlier_in_words": len(records)},
+        "not_read": not_read,
+        "present": lean(present),
+        "earlier": lean([(path, text) for text, path in earlier.items()]),
+        "earlier_in_words": told,
+    }
+
+
+def _format_text_hits(found: dict[str, Any]) -> list[str]:
+    lines = [
+        "Inside the files, nearest by shared words. A hit may be unrelated, and finding nothing "
+        "that fits does not show that a result is new."
+    ]
+    if not found["words_used"]:
+        return [
+            *lines,
+            "  NOTHING WAS COMPARED: the query has no word to search for. Say it in English words.",
+            "",
+        ]
+    used = len(found["words_used"])
+    cut = f", the first {used} of {found['words_in_query']}" if used < found["words_in_query"] else ""
+    lines.append(f"  Looked for{cut}: {' '.join(found['words_used'])}")
+    for key, label in (
+        ("present", "Present Lean"),
+        ("earlier", "Earlier Lean (open a commit:path with `git show`)"),
+        ("earlier_in_words", "Earlier results in words"),
+    ):
+        lines.append(f"  {label}, {found['files_read'][key]} files read, at most {found['at_most']} shown:")
+        if not found["at_most"]:
+            continue
+        lines += [
+            f"    - {row['title']}\n      {row['path']}"
+            if key == "earlier_in_words"
+            else f"    - {row['path']}  "
+            + (f"line {row['line']}, {row['declaration']}" if row["line"] else "(not in any one declaration)")
+            for row in found[key]
+        ] or ["    (none of them shares a word with the query)"]
+    lines += [f"  NOT READ: {source}." for source in found["not_read"]]
+    if any("archive commit" in source for source in found["not_read"]):
+        lines.append("  If this clone lacks that commit: git fetch origin tag archive/v1-final")
+    return [*lines, ""]
 
 
 def _project_dynamics_card(entry: dict[str, Any]) -> dict[str, Any]:
@@ -1137,6 +1417,8 @@ def _format_human_output(
     dynamics_cards: list[dict[str, Any]],
     other_views: dict[str, int],
     key_hits: list[dict[str, str]],
+    text_hits: dict[str, Any] | None,
+    can_look_inside: bool,
 ) -> str:
     lines: list[str] = [_format_atlas_header(atlas_meta)]
     active_parts: list[str] = []
@@ -1287,12 +1569,18 @@ def _format_human_output(
         and (not include_dynamics or dynamics_total == 0)
         and not other_views
     )
-    if no_hits:
-        lines.append("No matches found.")
-        if query:
+    if text_hits is not None:
+        lines += _format_text_hits(text_hits)
+    else:
+        if no_hits:
+            lines.append("No matches found.")
+        if query and not can_look_inside and _wants_text(query):
+            lines.append("The files were not looked into, because of the filter. Drop it to look inside.")
+        elif query and no_hits:
             lines.append(
-                "Indexes cover paths and card/metadata fields only, not file bodies; for body text try: "
-                f"rg --no-ignore -F {shlex.quote(query)} history/"
+                "One word is looked for in names and cards only. To look inside the files, add --text"
+                + ("" if can_look_inside else " and drop the filter")
+                + f", or: rg --no-ignore -F {shlex.quote(query)} history/"
             )
 
     return "\n".join(lines).rstrip() + "\n"
@@ -1313,8 +1601,15 @@ def build_parser() -> argparse.ArgumentParser:
         help=(
             "Optional case-insensitive substring (bilingual aliases such as 大同 <-> datong apply) "
             "matched against atlas card fields, unpacked piece paths, and, with --all or the "
-            "per-view flags, branch/exploration/salvage indexes."
+            "per-view flags, branch/exploration/salvage indexes. Two or more words, such as a "
+            "statement, are also looked for inside the present and earlier Lean files. Put -- before "
+            "a query that starts with a dash."
         ),
+    )
+    parser.add_argument(
+        "--text",
+        action="store_true",
+        help="Look inside the files for a single word too (default for two or more words). At most 10 a list.",
     )
     parser.add_argument(
         "--all",
@@ -1509,6 +1804,10 @@ def main(argv: list[str] | None = None) -> int:
     )
     query_terms = _expand_terms(args.query)
     want_hint = bool(query_terms) and not has_atlas_only_filters and not args.pieces
+    can_look_inside = want_hint and not args.domain.strip()
+    want_text = can_look_inside and (args.text or _wants_text(args.query))
+    if args.text and not want_text:
+        parser.error("--text needs a query, and does not combine with card filters")
 
     try:
         inventory = (
@@ -1564,6 +1863,8 @@ def main(argv: list[str] | None = None) -> int:
         if include_dynamics
         else []
     )
+
+    text_hits = _search_text(args.query, min(limit, 10)) if want_text else None
 
     other_views: dict[str, int] = {}
     if want_hint:
@@ -1635,6 +1936,7 @@ def main(argv: list[str] | None = None) -> int:
             "dynamics_returned": len(shown_dynamics),
             "dynamics_cards": shown_dynamics,
             "other_views_with_matches": other_views,
+            "text_hits": text_hits,
         }
         sys.stdout.write(json.dumps(payload, ensure_ascii=False, indent=2) + "\n")
         return 0
@@ -1670,6 +1972,8 @@ def main(argv: list[str] | None = None) -> int:
         dynamics_cards=shown_dynamics,
         other_views=other_views,
         key_hits=key_hits,
+        text_hits=text_hits,
+        can_look_inside=can_look_inside,
     )
     sys.stdout.write(output)
     return 0
