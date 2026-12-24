@@ -945,12 +945,12 @@ def _load_strict_json_arg(raw: str | None, label: str) -> Any:
     stripped = raw.strip()
     if not stripped:
         raise ValueError(f"{label} must not be empty")
-    if stripped.startswith(("{", "[")):
-        return loads_strict_json(stripped)
-    cand = Path(stripped)
-    if cand.is_file():
-        return loads_strict_json(cand.read_text(encoding="utf-8"))
-    return loads_strict_json(stripped)
+    if not stripped.startswith(("{", "[")) and Path(stripped).is_file():
+        stripped = Path(stripped).read_text(encoding="utf-8")
+    value = loads_strict_json(stripped)
+    if value is None:  # the caller named a source, so an empty one is an error and not "not given"
+        raise ValueError(f"{label} must not be null")
+    return value
 
 
 def _cmd_cite(args: argparse.Namespace) -> int:

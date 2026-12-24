@@ -224,6 +224,12 @@ class TestTheThreeWaysIn(unittest.TestCase):
         _, out, _ = run_cli("action-boundary", *flags, "--undo-receipt-json", json.dumps(BAD_RECEIPT))
         self.assertEqual(json.loads(out), expected)
 
+    def test_a_named_receipt_that_holds_nothing_is_an_error(self) -> None:
+        flags = ("--action-type", "edit_file", "--target", "docs/a.md", "--reversible")
+        code, _, err = run_cli("action-boundary", *flags, "--undo-receipt-json", "null")
+        self.assertEqual(code, 2)
+        self.assertIn("--undo-receipt-json", err)
+
     def test_odd_input_gets_an_answer(self) -> None:
         self.assertEqual(self.post("/api/check-action", {"action_type": "\ud800", "target": "x"})[0], 200)
         self.assertEqual(self.post("/api/check-action", {**EDIT, "\ud800": 1})[0], 400)
@@ -277,6 +283,10 @@ class TestServerKeepsRunning(unittest.TestCase):
         for word in ("DING", "WEI", "QUE", "BEI"):
             self.assertIn(word, text)
         self.assertNotIn("RETRY_WITH_TAINT_DIFF", text)
+
+    def test_check_action_asks_where_the_request_came_from(self) -> None:
+        schema = next(tool["inputSchema"] for tool in MCP_TOOLS if tool["name"] == "mirror_check_action")
+        self.assertIn("provenance_channel", schema["required"])
 
     def test_retired_gate_is_not_offered_in_the_front_help(self) -> None:
         self.assertNotIn("Run the 4-zone boundary gate", cli.build_parser().format_help())

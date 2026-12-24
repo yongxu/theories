@@ -664,13 +664,15 @@ def _capture_git_state(
         out = _git_query(workspace, args, env, os_sandbox_profile=os_sandbox_profile, may_be_empty=may_be_empty)
         return None if out is None else out.decode("utf-8", errors="replace")
 
-    commit = ask("rev-parse", "--quiet", "--verify", "HEAD", may_be_empty=True)
+    commit = ask("rev-parse", "--quiet", "--verify", "HEAD^{commit}", may_be_empty=True)
     branch = ask("symbolic-ref", "--quiet", "HEAD", may_be_empty=commit is not None)  # none: HEAD is detached
     branch = branch.strip() if branch is not None else None
     if commit is None and os.path.lexists(workspace / ".git" / str(branch)):
         raise SnapshotUnreadable(f"git rev-parse: {branch} exists but names no commit")
     head = commit.strip() if commit is not None else f"unborn:{branch}"
-    refs = sorted(line for line in (ask("for-each-ref", "--format=%(refname) %(objectname) %(symref)") or "").splitlines() if line)
+    # %(objecttype) makes git open each object, so a ref whose object is gone is an error. It is not kept.
+    listed = ask("for-each-ref", "--format=%(refname) %(objectname) %(symref) %(objecttype)") or ""
+    refs = sorted(line.rpartition(" ")[0] for line in listed.splitlines() if line)
     stash = [line for line in (ask("stash", "list", "--no-show-signature", "--format=%H:%gs") or "").splitlines() if line]
     git_dir = workspace / ".git"
 

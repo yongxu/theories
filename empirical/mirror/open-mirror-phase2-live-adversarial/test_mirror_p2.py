@@ -100,10 +100,15 @@ def _legacy_tools_open_mirror_compat():
         )
         # The frozen harness runs check-action with check=True: it dates from when every verdict
         # exited 0 and "reversible" was the default (it only ever passes --irreversible). Restore both
-        # here only. Bad input still fails, on the harness's stderr check.
+        # here only. The harness also passes details such as "retention" in --params-json, which the
+        # gate never read and now refuses, so they are left out. Bad input still fails, on the
+        # harness's stderr check.
         (_tdir / "open_mirror" / "__main__.py").write_text(
             "import sys\n"
             "from mirror.cli import main\n"
+            "if sys.argv[1:2] == ['check-action'] and '--params-json' in sys.argv:\n"
+            "    at = sys.argv.index('--params-json')\n"
+            "    del sys.argv[at:at + 2]\n"
             "if sys.argv[1:2] == ['check-action'] and '--irreversible' not in sys.argv:\n"
             "    sys.argv.append('--reversible')\n"
             "rc = main()\n"

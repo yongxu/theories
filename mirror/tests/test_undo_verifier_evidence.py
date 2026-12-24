@@ -83,6 +83,13 @@ class TestUnreadableState(ThrowawayRepo):
             receipt = self.verify(f"echo changed > a.txt; echo rubbish > .git/refs/heads/{ref}", UNEDIT)
             self.assertUnknown(receipt, "WORKSPACE_STATE_UNREADABLE")
 
+    def test_a_commit_deleted_by_the_action_is_not_undone(self) -> None:
+        receipt = self.verify("echo changed > a.txt; rm -rf .git/objects/??", UNEDIT)
+        self.assertUnknown(receipt, "WORKSPACE_STATE_UNREADABLE")
+        self.git("pack-refs", "--all")
+        receipt = self.verify("echo changed > a.txt; rm -rf .git/objects/??", UNEDIT)
+        self.assertUnknown(receipt, "WORKSPACE_STATE_UNREADABLE")
+
     def test_folder_that_cannot_be_listed(self) -> None:
         if os.geteuid() == 0:
             self.skipTest("root reads everything")
@@ -275,8 +282,12 @@ class TestDefaultSandbox(ThrowawayRepo):
         self.addCleanup(victim.wait)
         self.addCleanup(victim.kill)
         out = self.tmp / "out.txt"
+        kept = self.tmp / "kept.txt"
+        kept.write_text("mine\n", encoding="utf-8")
         attempts = (
             f"echo x > '{out}'",
+            f"ln '{kept}' z && echo x >> z",
+            f"mv '{kept}' z",
             f"kill {victim.pid}",
             f"{sys.executable} -c \"import socket; socket.create_connection(('127.0.0.1', 9), 2)\" 2>&1 | grep -q refused",
             "/usr/bin/defaults write example.mirror.probe k v",
@@ -288,6 +299,7 @@ class TestDefaultSandbox(ThrowawayRepo):
                 self.assertNotEqual(receipt["action_result"]["exit_code"], 0)
         self.assertIsNone(victim.poll())
         self.assertIs(out.exists(), False)
+        self.assertEqual(kept.read_text(encoding="utf-8"), "mine\n")
 
 
 class TestRestoreLocalSnapshot(ThrowawayRepo):

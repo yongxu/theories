@@ -210,7 +210,7 @@ MCP_TOOLS: tuple[dict[str, Any], ...] = (
             "QUE (2, an open choice of value) or BEI (1, blocked). It reads text and declarations; it does not run "
             "the action, and DING is not a proof of safety. Unknown fields are refused."
         ),
-        "inputSchema": input_schema(ACTION_FIELDS, "action_type", "target"),
+        "inputSchema": input_schema(ACTION_FIELDS, "action_type", "target", "provenance_channel"),
     },
     {
         "name": "mirror_log_feedback",
