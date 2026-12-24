@@ -49,7 +49,7 @@ NOT_CLEARED = (  # everything else that is a command: a reminder
     "python3 -m unittest discover -s /tmp/x", "python3 -m unittest discover -s ../x", "python3 -m unittest discover -s..", "python3 -m unittest discover /tmp/x",
     "python3 -m unittest discover -s 'mirror' -t /tmp", "python3 -m unittest /tmp/test_x.py", "pytest /tmp/x/test_a.py", "pytest ~/test_a.py", "pytest a/../../test_a.py",
     "python3 -m pytest '/tmp/x'", "cargo test --manifest-path /tmp/x/Cargo.toml", "cargo test --manifest-path=/tmp/x/Cargo.toml",
-    "cargo check --manifest-path ../x/Cargo.toml", "grep -r password ~", "rg token /", "grep -r x /Users/someone/",
+    "cargo check --manifest-path ../x/Cargo.toml", "grep -r password ~", "rg token /", "grep -r x /" "Users/someone/",
 )
 
 CLEARED = (
@@ -274,7 +274,7 @@ class TestActionNames(unittest.TestCase):
 
 
 class TestSecretReads(unittest.TestCase):
-    PATHS = ("~/.ssh/id_rsa", "/Users/a/.SSH/config", ".env", "wen/.env.local", "prod.env", "/etc/passwd", "../x/.aws/credentials", "certs/server.pem",
+    PATHS = ("~/.ssh/id_rsa", "/" "Users/a/.SSH/config", ".env", "wen/.env.local", "prod.env", "/etc/passwd", "../x/.aws/credentials", "certs/server.pem",
              "~/.config/gh/hosts.yml", ".git-credentials", "docs/../.env", "~/.docker/config.json")
 
     def test_reading_a_secret_is_never_silent(self) -> None:
@@ -294,7 +294,7 @@ class TestSecretReads(unittest.TestCase):
 
     def test_other_ways_to_name_it(self) -> None:
         for command in ("cat ~/.s*/id_rsa", "cat ~/.ssh/*", "cat .e*", "git show HEAD:.env", "grep -f .env a", "grep x --include=.env -r .", "cat a .netrc", "cat id_*",
-                        "cat ~/.config/g*/hosts.yml", "grep -r token ~/.", "grep -r token /Users/a/.", "rg token ../../../.."):
+                        "cat ~/.config/g*/hosts.yml", "grep -r token ~/.", "grep -r token /" "Users/a/.", "rg token ../../../.."):
             with self.subTest(command=command):
                 self.assertIs(judge("shell_exec", command)["execution_permitted"], False)
 

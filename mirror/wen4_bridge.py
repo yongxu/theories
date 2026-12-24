@@ -1327,6 +1327,14 @@ def _default_verified_refinement_telemetry(*, status: str = "not_built") -> dict
     }
 
 
+def _seed_airgap_verdict(checks: list[dict[str, Any]]) -> str:
+    """悖 if any check is refuted, 定 only if there are checks and each is 定, else 未."""
+    verdicts = [str(c.get("verdict") or "") for c in checks]
+    if "悖" in verdicts:
+        return "悖"
+    return "定" if verdicts and all(v == "定" for v in verdicts) else "未"
+
+
 def _unavailable_replay(detail: str) -> dict[str, Any]:
     return {
         "engine_mode": ENGINE_UNAVAILABLE,
@@ -1690,9 +1698,7 @@ def derive_verdict_via_executable_wen4(
     derived_airgap_status = _AIRGAP_CODE_TO_STATUS[a_code]
 
     airgap_checks = list(seed_replay.get("airgap_checks") or [])
-    seed_airgap_verdict = (
-        "悖" if any(str(c.get("verdict") or "") == "悖" for c in airgap_checks) else "定"
-    )
+    seed_airgap_verdict = _seed_airgap_verdict(airgap_checks)
     proposal_abstain_flags = [int(x) for x in (kernel_eval.get("proposal_abstain_flags") or [])]
     derived_abstention_count = int(kernel_eval.get("derived_abstention_count", 0))
     replay: dict[str, Any] = {
