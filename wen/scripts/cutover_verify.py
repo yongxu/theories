@@ -13,7 +13,8 @@ both bridge suites and run the 36-case Lean↔Rust Xing parity check
 Pass ``--static-only`` to run root layout, .gitignore, frozen kernel SHA-256,
 formal architecture, formal doc SSOT sync, SitOp wire parity, Lean anchor registry,
 Markdown relative links, zero-codename, secrets, host-path privacy, FREEZE-SPEC
-live-code guard, TESTS.md/TESTS.zh.md ledger integrity, history integrity, LOOP.md
+live-code guard, the hash of every file a FREEZE-SPEC locks, freeze-before-results order for new
+studies, TESTS.md/TESTS.zh.md ledger integrity, history integrity, LOOP.md
 4-leg consistency, classic & general Wen→Dao bridges ledgers, verified verdict wasm,
 and non-vacuous nanoda receipt integrity gates without invoking Node/Cargo/Lean/unittest suites.
 
@@ -44,6 +45,10 @@ EXPECTED_FROZEN_EXPLORATION_COUNT: int = 4058
 EXPECTED_EXPLORATION_INVENTORY_SHA256: str = (
     "6c6ea22c85ea4350edd735e62f6fd8af3d485745aa56e8eecf614df67258f00b"
 )
+# Git tree id of history/explorations/, inventory included: it fixes every name, mode and byte.
+# The archive is read-only. If Ren approves a change to it, take the new value from
+# `git rev-parse HEAD:history/explorations` in the commit that makes the change.
+EXPECTED_EXPLORATION_TREE: str = "b3772a1cfda62312b0387b2514b0681e55a122b9"
 EXPECTED_HISTORY_PIECE_DESCRIPTORS: frozenset[str] = frozenset(
     {
         "history/pieces/alignment-and-governance/PIECE.md",
@@ -81,6 +86,7 @@ OPTIONAL_ROOT_ENTRIES: frozenset[str] = frozenset(
     {
         ".git",
         "AGENTS.md",
+        "LICENSE",
         "Makefile",
     }
 )
@@ -163,6 +169,8 @@ FRONT_DOOR_FORBIDDEN_PREFIXES: tuple[str, ...] = (
     "history/explorations/",
     "docs/design/direction-review/",
 )
+
+_SCRIPT_ROOT: Path = Path(__file__).resolve().parents[2]
 
 WALK_SKIP_DIRS: frozenset[str] = frozenset(
     {
@@ -395,6 +403,11 @@ def _tail(stdout: str, stderr: str, limit: int = 1200) -> str:
     if len(combined) > limit:
         return combined[-limit:]
     return combined
+
+
+def _git(root: Path, *args: str, timeout_s: int = 120) -> tuple[int, str, str]:
+    return _exec_cmd(["git", "-c", "core.fsmonitor=false", "-c", "core.quotepath=false", *args],
+                     cwd=root, timeout_s=timeout_s)
 
 
 def run_cmd(
@@ -1686,12 +1699,65 @@ def validate_red_card_statuses(items: list[Any], source_label: str) -> list[str]
     return errs
 
 
+def git_tree_id(directory: Path, blobs: dict[str, str], prefix: str = "") -> str:
+    """The id Git would give this directory, from the files as they are on disk.
+
+    Fills `blobs` with path -> blob id. Finder and Python leftovers are not part of the tree.
+    """
+    def object_id(kind: bytes, data: bytes) -> str:
+        return hashlib.sha1(kind + b" %d\0" % len(data) + data, usedforsecurity=False).hexdigest()
+
+    rows: list[tuple[bytes, bytes, str]] = []
+    for entry in os.scandir(directory):
+        name = os.fsencode(entry.name)
+        rel = prefix + entry.name
+        if entry.name in (".DS_Store", "__pycache__") or entry.name.endswith(".pyc"):
+            continue
+        if entry.is_symlink():
+            blobs[rel] = object_id(b"blob", os.fsencode(os.readlink(entry.path)))
+            rows.append((name, b"120000", blobs[rel]))
+        elif entry.is_dir():
+            rows.append((name + b"/", b"40000", git_tree_id(Path(entry.path), blobs, rel + "/")))
+        else:
+            blobs[rel] = object_id(b"blob", Path(entry.path).read_bytes())
+            mode = b"100755" if entry.stat().st_mode & 0o100 else b"100644"
+            rows.append((name, mode, blobs[rel]))
+    body = b"".join(
+        mode + b" " + name.rstrip(b"/") + b"\0" + bytes.fromhex(oid) for name, mode, oid in sorted(rows)
+    )
+    return object_id(b"tree", body)
+
+
+def check_exploration_content(root: Path, expected_tree: str = EXPECTED_EXPLORATION_TREE) -> list[str]:
+    """Compare every byte of the frozen explorations with the pinned Git tree."""
+    directory = root / "history" / "explorations"
+    if not directory.is_dir():
+        return ["missing history/explorations/"]
+    blobs: dict[str, str] = {}
+    actual = git_tree_id(directory, blobs)
+    if actual == expected_tree:
+        return []
+    errors = [f"history/explorations content differs from the pinned tree: actual={actual} != {expected_tree}"]
+    rc, stdout, _ = _git(root, "ls-tree", "-r", "-z", expected_tree)
+    if rc != 0:
+        return [*errors, "the pinned tree is not in this clone, so the changed files cannot be named"]
+    pinned = {}
+    for row in filter(None, stdout.split("\0")):
+        meta, path = row.split("\t", 1)
+        pinned[path] = meta.split()[2]
+    changed = sorted(p for p in {*pinned, *blobs} if pinned.get(p) != blobs.get(p))
+    return [*errors, *(f"changed: history/explorations/{p}" for p in changed[:20]),
+            *([f"and {len(changed) - 20} more"] if len(changed) > 20 else []),
+            *([] if changed else ["only file modes changed"])]
+
+
 def check_history_integrity(root: Path) -> dict[str, Any]:
     """Tamper-resistance gate for history/ and docs/KEYS.toml: pinned .ignore + live rg check,
     query.py & test_query.py AST checks (0 bare asserts, 0 floats), docs/KEYS.toml tomllib parse,
     zero file/directory symlinks, history/pieces/MANIFEST.json <-> disk exact bijection + 100% SHA-256
     with exact 7 PIECE.md descriptors, history/branches/MANIFEST.json <-> disk exact bijection + 100%
     SHA-256, frozen INVENTORY.json pinned SHA-256 & exact 4,058/4,058 bidirectional set match,
+    every byte of history/explorations against a pinned Git tree id,
     atlas.json schema validation, and zero junk files anywhere under history/."""
     root = root.resolve()
     hist_dir = root / "history"
@@ -2008,6 +2074,8 @@ def check_history_integrity(root: Path) -> dict[str, Any]:
         errors.append(
             f"history/explorations fs_count={len(fs_expl)} != pinned {EXPECTED_FROZEN_EXPLORATION_COUNT}"
         )
+
+    errors.extend(check_exploration_content(root))
 
     # 6. Verify history/archaeology/data/atlas.json exists, parses as valid JSON, and matches schema
     atlas_path = hist_dir / "archaeology" / "data" / "atlas.json"
@@ -2970,6 +3038,166 @@ def check_freeze_spec_live_code_guard(root: Path) -> dict[str, Any]:
     }
 
 
+FREEZE_BASELINE_REL: str = ".github/ci/freeze-baseline.json"
+
+
+def _freeze_specs(root: Path) -> list[str]:
+    return sorted(
+        p.relative_to(root).as_posix()
+        for p in (root / "empirical").rglob("FREEZE-SPEC*.json")
+        if not WALK_SKIP_DIRS & set(p.relative_to(root).parts)
+    )
+
+
+def _load_freeze_baseline(root: Path) -> dict[str, dict[str, Any]]:
+    data = json.loads((root / FREEZE_BASELINE_REL).read_text(encoding="utf-8"))
+    specs = data["specs"]
+    if not isinstance(specs, dict) or not specs:
+        raise ValueError("no specs listed")
+    return specs
+
+
+def check_frozen_spec_files(root: Path) -> dict[str, Any]:
+    """Hash every file that a FREEZE-SPEC locks, in the tree as it is now.
+
+    This needs no Git range, so it also holds for a change that was committed long ago. A locked
+    file that is absent fails unless the baseline already recorded it as absent.
+    """
+    if str(_SCRIPT_ROOT) not in sys.path:
+        sys.path.insert(0, str(_SCRIPT_ROOT))
+    from mirror.freeze_locks import verify_freeze_spec
+
+    errors: list[str] = []
+    verified = 0
+    try:
+        baseline = _load_freeze_baseline(root)
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        return {"ok": False, "errors": [f"cannot read {FREEZE_BASELINE_REL}: {exc}"]}
+    specs = _freeze_specs(root)
+    errors += [f"{rel}: this freeze was removed" for rel in sorted(set(baseline) - set(specs))]
+    for rel in specs:
+        known = baseline.get(rel, {})
+        try:
+            report = verify_freeze_spec(root / rel, root)
+        except (OSError, ValueError) as exc:
+            errors.append(f"{rel}: unreadable ({exc})")
+            continue
+        if rel in baseline and hashlib.sha256((root / rel).read_bytes()).hexdigest() != known.get("sha256"):
+            errors.append(f"{rel}: the freeze itself changed. Restore it, or declare the re-freeze by "
+                          f"recording its new SHA-256 in {FREEZE_BASELINE_REL}")
+        verified += report.total_verified
+        errors += [f"{rel}: {e.key} does not match its frozen SHA-256" for e in report.mismatched]
+        absent = {e.key: e.reason for e in (*report.missing_required, *report.ambiguous, *report.malformed)}
+        errors += [f"{rel}: {key} is locked but absent or unreadable ({absent[key]})"
+                   for key in sorted(set(absent) - set(known.get("not_in_tree", [])))]
+        if report.unsupported_layout and not known.get("no_file_hashes"):
+            errors.append(f"{rel}: {', '.join(report.unsupported_layout)}")
+    if verified == 0:
+        errors.append("no locked file was checked")
+    return {"ok": not errors, "specs": len(specs), "locked_files_verified": verified,
+            "errors_count": len(errors), "errors": errors[:40]}
+
+
+def _is_result_path(rel: str) -> bool:
+    """`rel` is relative to the study folder."""
+    name = rel.rsplit("/", 1)[-1]
+    if name.startswith(".") or name.endswith((".py", ".mjs", ".js", ".sh", ".lean")):
+        return False
+    return (any(part in ("results", "runs") for part in rel.split("/")[:-1]) or name == "status.json"
+            or re.search(r"(?:^|[_-])(?:results?|reports?|receipts?)(?=[._-]|$)", name, re.I) is not None)
+
+
+def _new_study_errors(root: Path, rel: str) -> list[str]:
+    study = rel.rsplit("/", 1)[0]
+    try:
+        spec = json.loads((root / rel).read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        return [f"{rel}: unreadable ({exc})"]
+    if not isinstance(spec, dict):
+        return [f"{rel}: must be a JSON object"]
+    errors: list[str] = []
+
+    # 1. The live code under test, as a commit. check_freeze_spec_live_code_guard checks the hashes.
+    pins = spec.get("code_snapshot_pins")
+    reason = spec.get("no_live_code_reason")
+    if pins:
+        for block in pins if isinstance(pins, list) else [pins]:
+            commit = block.get("git_commit") if isinstance(block, dict) else None
+            if not isinstance(commit, str) or _git(root, "merge-base", "--is-ancestor", commit, "HEAD")[0] != 0:
+                errors.append(f"{rel}: code_snapshot_pins commit {commit!r} is not in the history of HEAD")
+    elif isinstance(reason, str) and reason.strip():
+        users = sorted(
+            p.relative_to(root).as_posix() for p in (root / study).rglob("*.py")
+            if re.search(r"^\s*(?:from|import)\s+(?:mirror|formal|wen)\b", p.read_text("utf-8", "replace"), re.M)
+        )
+        errors += [f"{rel}: says it tests no live code, but {p} imports it" for p in users]
+    else:
+        errors.append(
+            f"{rel}: record the commit of the live code under test in code_snapshot_pins, "
+            "or say in no_live_code_reason why there is none"
+        )
+
+    # 2. The freeze as it stands now must be in Git before the commit that first adds each result.
+    rc, frozen_blob, _ = _git(root, "rev-parse", "--verify", f"HEAD:{rel}")
+    on_disk = [
+        p.relative_to(root / study).as_posix() for p in (root / study).rglob("*") if p.is_file()
+    ]
+    results = sorted(f"{study}/{r}" for r in on_disk if _is_result_path(r))
+    if rc != 0:
+        return [*errors, f"{rel}: results exist but the freeze is not committed"] if results else errors
+    frozen_blob = frozen_blob.strip()
+    if _git(root, "hash-object", "--", rel)[1].strip() != frozen_blob:
+        errors.append(f"{rel}: the freeze was edited after it was committed")
+    rc, log, err = _git(root, "log", "--full-history", "--no-renames", "--diff-filter=A", "-c", "--name-only",
+                        "--format=%x01%H %P", "HEAD", "--", study)
+    if rc != 0:
+        return [*errors, f"{rel}: git log failed: {err.strip()}"]
+    added = set()
+    for block in log.split("\x01")[1:]:
+        head, _, names = block.partition("\n")
+        commit, *parents = head.split()
+        for path in filter(None, names.split("\n")):
+            if not path.startswith(study + "/") or not _is_result_path(path[len(study) + 1:]):
+                continue
+            added.add(path)
+            # A merge is listed only for a file that none of its parents has.
+            before = {_git(root, "rev-parse", "--verify", f"{parent}:{rel}")[1].strip() for parent in parents}
+            if frozen_blob not in before:
+                errors.append(f"{rel}: {path} was added in {commit[:12]}, before this freeze was committed "
+                              "or in the same commit, or the freeze changed later")
+    tracked = set(_git(root, "ls-files", "--", study)[1].splitlines())
+    errors += [f"{rel}: no commit adds {path}, so its order cannot be read"
+               for path in results if path in tracked and path not in added]
+    return errors
+
+
+def check_new_study_freeze_order(root: Path) -> dict[str, Any]:
+    """A study added after the baseline commits its freeze first, then its results, and says which
+    commit of the live code it tests.
+
+    Git shows the order of writing, not when the data were first seen. A folder with results and no
+    FREEZE-SPEC is not covered. A new study may stand in the baseline to declare a withheld file, with
+    `"check_order": true`; without that flag it counts in `exempt_specs`. A study with several stages gives each stage its own folder.
+    Results are found by name: a results/ or runs/ folder, status.json, or a file name with the word
+    result, report or receipt. Results under another name are not seen.
+    """
+    try:
+        baseline = _load_freeze_baseline(root)
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        return {"ok": False, "errors": [f"cannot read {FREEZE_BASELINE_REL}: {exc}"]}
+    exempt = {rel for rel, entry in baseline.items() if entry.get("check_order") is not True}
+    new = [rel for rel in _freeze_specs(root) if rel not in exempt]
+    errors: list[str] = []
+    if new:
+        rc, shallow, _ = _git(root, "rev-parse", "--is-shallow-repository")
+        if rc != 0 or shallow.strip() != "false":
+            errors.append("the order of freeze and results needs the full Git history (fetch-depth: 0)")
+        else:
+            for rel in new:
+                errors += _new_study_errors(root, rel)
+    return {"ok": not errors, "new_specs": new, "exempt_specs": len(exempt), "errors_count": len(errors), "errors": errors[:40]}
+
+
 def check_doc_ssot_sync(root: Path) -> dict[str, Any]:
     """Guard 2 (Disease 2): run formal/scripts/sync_formal_docs.py --check."""
     script = root / "formal" / "scripts" / "sync_formal_docs.py"
@@ -3408,36 +3636,107 @@ COLLAB_HARD_FLOOR_CODES: frozenset[str] = frozenset(
 )
 
 
-def check_collab_lighthouse_hard_floors(root: Path) -> dict[str, Any]:
+def resolve_frozen_range(
+    root: Path, env: dict[str, str], explicit: str | None = None
+) -> tuple[str | None, str | None]:
+    """(range, error). (None, None) means: compare the working tree with HEAD, for local use.
+
+    On GitHub Actions the range is what was pushed, or what the pull request would add. A clean
+    checkout has no working-tree change, so without a range nothing would be inspected. Whenever the
+    range cannot be established this returns an error: the gate then fails.
+    """
+    in_ci = env.get("GITHUB_ACTIONS") == "true"
+    if explicit is None and not in_ci:
+        return None, None
+    by_hand = ("run the workflow by hand and give frozen_base, the last commit whose frozen files "
+               "are known to be right")
+    if explicit is not None:
+        base, dots, head = explicit.partition("..")
+        if not base or not dots or not head or head.startswith("."):
+            return None, f"--diff-range must be <base>..<head>, got {explicit!r}"
+    else:
+        event = env.get("GITHUB_EVENT_NAME", "")
+        try:
+            payload = json.loads(Path(env["GITHUB_EVENT_PATH"]).read_text(encoding="utf-8"))
+            if event == "push":
+                base, head = payload["before"], payload["after"]
+            elif event == "pull_request":
+                base, head = payload["pull_request"]["base"]["sha"], payload["pull_request"]["head"]["sha"]
+            elif event == "workflow_dispatch":
+                base, head = (payload.get("inputs") or {}).get("frozen_base") or "", "HEAD"
+                if not base:
+                    return None, f"no base commit was given: {by_hand}"
+            else:
+                return None, f"no range is defined for the event {event!r}"
+        except (KeyError, OSError, ValueError, TypeError) as exc:
+            return None, f"cannot read the range from the {event!r} event: {type(exc).__name__}: {exc}"
+        if not isinstance(base, str) or not isinstance(head, str):
+            return None, f"the {event!r} event names no commits"
+        if event == "push" and set(base) == {"0"}:
+            return None, f"first push of this branch, so there is no earlier commit to compare with: {by_hand}"
+        rc, shallow, _ = _git(root, "rev-parse", "--is-shallow-repository")
+        if rc != 0 or shallow.strip() != "false":
+            return None, "this is a shallow clone: check out with fetch-depth: 0"
+
+    commits = []
+    for name in (base, head):
+        rc, sha, _ = _git(root, "rev-parse", "--verify", "--end-of-options", f"{name}^{{commit}}")
+        if rc != 0:
+            return None, f"commit {name} is not in this clone (force push or shallow clone?): {by_hand}"
+        commits.append(sha.strip())
+    base, head = commits
+    if in_ci and explicit is None:
+        # A pull request is checked out as a merge commit that contains its head.
+        if _git(root, "merge-base", "--is-ancestor", head, "HEAD")[0] != 0:
+            return None, f"the checked-out commit does not contain {head}"
+        if env.get("GITHUB_EVENT_NAME") == "pull_request":
+            rc, fork, _ = _git(root, "merge-base", base, head)
+            if rc != 0:
+                return None, f"{base} and {head} have no common ancestor"
+            base = fork.strip()
+    if _git(root, "merge-base", "--is-ancestor", base, head)[0] != 0:
+        return None, f"{base} is not an ancestor of {head}, so history was rewritten: {by_hand}"
+    if base == head:
+        return None, f"the range {base}..{head} is empty, so nothing would be inspected"
+    return f"{base}..{head}", None
+
+
+def check_collab_lighthouse_hard_floors(
+    root: Path, *, diff_range: str | None = None, env: dict[str, str] | None = None
+) -> dict[str, Any]:
     """Read-only hard-floor check via mirror.collab_lighthouse.
 
-    Fails ONLY on hard-floor breaches (FROZEN_SPEC_FILE_MUTATED,
-    IMMUTABLE_ARCHIVE_MUTATED, LIVE_DEPENDS_ON_HISTORY,
-    RETRACTION_OR_RED_CARD_ERASED) or git inspection errors.
+    On GitHub Actions, or with an explicit range, it inspects the commits in that range; otherwise
+    the uncommitted changes. Fails ONLY on hard-floor breaches (FROZEN_SPEC_FILE_MUTATED,
+    IMMUTABLE_ARCHIVE_MUTATED, LIVE_DEPENDS_ON_HISTORY, RETRACTION_OR_RED_CARD_ERASED), git
+    inspection errors, or a range that cannot be established.
     SLIPPERY_LIGHTHOUSE drift warnings (e.g. net insertions) never fail the gate.
     """
+    env = dict(os.environ) if env is None else env
+    in_ci = env.get("GITHUB_ACTIONS") == "true"
     if not (root / ".git").exists():
+        if in_ci or diff_range is not None:
+            return {"ok": False, "error": "not a git checkout"}
         return {"ok": True, "skipped": "not a git checkout"}
+    commits, range_error = resolve_frozen_range(root, env, diff_range)
+    if range_error is not None:
+        return {"ok": False, "mode": "range", "error": range_error}
+    child_env = os.environ.copy()
+    child_env["PYTHONPATH"] = str(_SCRIPT_ROOT)
     rc, data, parse_err, tail = run_cmd_json(
         [
-            sys.executable,
-            "-B",
-            "-O",
-            "-m",
-            "mirror.collab_lighthouse",
-            "--repo",
-            str(root),
-            "--working-tree",
-            "--json",
+            sys.executable, "-B", "-O", "-m", "mirror.collab_lighthouse", "--repo", str(root),
+            *(["--range", commits] if commits else ["--working-tree"]), "--json",
         ],
         cwd=root,
-        timeout_s=60,
+        env=child_env,
+        timeout_s=300 if commits else 60,
     )
     if parse_err is not None or not isinstance(data, dict) or rc not in (0, 1, 2):
         return {
             "ok": False,
             "rc": rc,
-            "error": parse_err or f"unexpected_collab_lighthouse_rc:{rc}",
+            "error": parse_err or data.get("error") or f"unexpected_collab_lighthouse_rc:{rc}",
             "tail": tail,
         }
     breaches = data.get("hard_floor_breaches") or []
@@ -3450,11 +3749,14 @@ def check_collab_lighthouse_hard_floors(root: Path) -> dict[str, Any]:
     drift_codes = [
         s.get("code") for s in (data.get("drift_signals") or []) if isinstance(s, dict)
     ]
-    ok = len(hard_hits) == 0 and len(git_errors) == 0
+    mode = "range" if commits else "working-tree"
+    ok = len(hard_hits) == 0 and len(git_errors) == 0 and data.get("mode") == mode
     return {
         "ok": ok,
         "rc": rc,
-        "mode": "working-tree",
+        "mode": mode,
+        "inspected": commits or "uncommitted changes only; for commits pass --diff-range <base>..<head>",
+        "commits": (data.get("metrics") or {}).get("commit_count"),
         "zone": data.get("zone"),
         "hard_floor_breaches_count": len(hard_hits),
         "hard_floor_breaches": hard_hits[:20],
@@ -3498,6 +3800,11 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="Require Lean-emitted WASM binaries (daoli_verified_verdict.wasm and daoli_verified_gov_exec.wasm) to exist on disk and match their manifests (hard FAIL if missing; used in CI).",
     )
+    parser.add_argument(
+        "--diff-range",
+        metavar="BASE..HEAD",
+        help="Commits in which frozen files, retractions and archives are compared. Default: the pushed or pull-request range on GitHub Actions, uncommitted changes elsewhere.",
+    )
     args = parser.parse_args(argv)
     root = args.root.resolve()
 
@@ -3510,6 +3817,8 @@ def main(argv: list[str] | None = None) -> int:
     gates["secrets"] = check_secrets(root)
     gates["host_path_privacy_guard"] = check_host_path_privacy(root)
     gates["freeze_spec_live_code_guard"] = check_freeze_spec_live_code_guard(root)
+    gates["frozen_spec_files"] = check_frozen_spec_files(root)
+    gates["new_study_freeze_order"] = check_new_study_freeze_order(root)
     gates["tests_ledger_integrity"] = check_tests_ledger_integrity(root)
     gates["lean_location_firewall"] = check_lean_location_firewall(root)
     gates["front_door_isolation"] = check_front_door_isolation(root)
@@ -3562,7 +3871,7 @@ def main(argv: list[str] | None = None) -> int:
     gates["nanoda_receipts"] = check_nanoda_receipts(root)
 
     # Read-only collab_lighthouse hard-floor check (never fails on SLIPPERY_LIGHTHOUSE drift warnings)
-    gates["collab_lighthouse_hard_floors"] = check_collab_lighthouse_hard_floors(root)
+    gates["collab_lighthouse_hard_floors"] = check_collab_lighthouse_hard_floors(root, diff_range=args.diff_range)
 
     if not args.static_only:
         node_bin = find_node()

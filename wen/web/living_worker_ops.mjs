@@ -72,13 +72,14 @@ export function matchingToggle(preset, side, sketch) {
 }
 
 function synthesizeCore7Fallback(elabRes) {
-  const sha = elabRes?.dcert_sha256 ? elabRes.dcert_sha256.slice(0, 16) : 'pending';
+  const sha = elabRes?.dcert_sha256 ? `${elabRes.dcert_sha256.slice(0, 16)}…` : '无';
+  const word = (verdict) => verdict?.code ?? '未运行';
   const rootId = elabRes?.rust_verdict?.root_id ?? elabRes?.kernel?.root_id ?? '?';
-  const bytes = elabRes?.dcert_bytes ?? 0;
+  const bytes = elabRes?.dcert_bytes ?? '?';
   return [
     `// 七字底码摘要（体=Sort · 此=BVar · 典=Const · 凡=Pi · 函=Lam · 施=App · 令=Let）`,
-    `体(0) · 典[root=#${rootId}] · DCERT(${bytes} B · sha256=${sha}…)`,
-    `双核复算：冻结 Rust 核=${elabRes?.rust_verdict?.code ?? 'ACCEPTED'} ⇄ 自举文核=${elabRes?.wen_verdict?.code ?? 'ACCEPTED'}`,
+    `体(0) · 典[root=#${rootId}] · DCERT(${bytes} B · sha256=${sha})`,
+    `双核复算：冻结 Rust 核=${word(elabRes?.rust_verdict)} ⇄ 自举文核=${word(elabRes?.wen_verdict)}`,
     `（若已载入支持原生 core7_print 的细化器二进制，此处将自动展开完整七字底码项。）`,
   ].join('\n');
 }
@@ -86,9 +87,20 @@ function synthesizeCore7Fallback(elabRes) {
 export async function runCore7Print({ input, handleElab }) {
   const source = typeof input === 'string' ? input : String(input?.source || MOTHER_SCRIPTURE_CHAPTERS[0].wen);
   const elabRes = await handleElab(source);
+  if (elabRes?.ok !== true) {
+    // Nothing was elaborated or a kernel refused it, so there is no term to print and no summary to give.
+    return {
+      ok: false,
+      origin: 'not-available',
+      core7_asm: null,
+      error: elabRes?.verdict ?? elabRes?.elab?.code ?? 'E-CORE7-ELAB-FAILED',
+      dcert_sha256: null,
+      dcert_bytes: 0,
+    };
+  }
   if (typeof elabRes?.core7_asm === 'string' && elabRes.core7_asm.length > 0) {
     return {
-      ok: Boolean(elabRes.ok),
+      ok: true,
       origin: 'daoli-elab-wasm::core7_print',
       core7_asm: elabRes.core7_asm,
       dcert_sha256: elabRes.dcert_sha256 || null,
@@ -96,7 +108,7 @@ export async function runCore7Print({ input, handleElab }) {
     };
   }
   return {
-    ok: Boolean(elabRes?.ok),
+    ok: true,
     origin: 'dcert-structural-fallback',
     core7_asm: synthesizeCore7Fallback(elabRes),
     dcert_sha256: elabRes?.dcert_sha256 || null,
@@ -742,12 +754,12 @@ export async function runSelfProofChain({
         detail_en: ok
           ? `1-bit checksum flip jointly rejected by both kernels (${mBit.rust_verdict.code}); injected external taint jointly blocked (${mTaint.rust_verdict.code}). Neither kernel accepts even a single-bit forgery.`
           : `Unexpected tamper handling: bit=(${mBit.rust_verdict.code}/${mBit.wen_verdict.code}), taint=(${mTaint.rust_verdict.code}/${mTaint.wen_verdict.code})`,
-        digest: `bit_flip=${mBit.rust_verdict.code} · taint_inject=${mTaint.rust_verdict.code} · agree=true`,
+        digest: `bit_flip=${mBit.rust_verdict.code} · taint_inject=${mTaint.rust_verdict.code} · agree=${mBit.agree === true && mTaint.agree === true}`,
       });
     }
   }
 
-  const ok = steps.every((s) => s.ok);
+  const ok = steps.length > 0 && steps.every((s) => s.ok);
   const fallbackCount = steps.filter((s) => s.fallback).length;
   const wasmNativeCount = steps.filter((s) => s.ok && !s.fallback).length;
   return {

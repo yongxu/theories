@@ -13,7 +13,7 @@ use alloc::vec::Vec;
 
 use daoli_wen_ti::{Reach, Role};
 
-use crate::ast::{said, Arm, Binder, BodyKind, DeclAst, LevelAst, Term, UnitAst, WallTag};
+use crate::ast::{said, Arm, Binder, BodyKind, DeclAst, LevelAst, Term, UnitAst, WallTag, MAX_LEVEL_LIT};
 use crate::keywords::Skin;
 use crate::parser::parse_wenz;
 
@@ -504,7 +504,7 @@ fn render_level(l: &LevelAst) -> String {
         LevelAst::Param(p) => p.clone(),
         LevelAst::Succ(a) => match &**a {
             LevelAst::Zero => String::from("1"),
-            LevelAst::Lit(n) => format!("{}", n + 1),
+            LevelAst::Lit(n) if *n < MAX_LEVEL_LIT => format!("{}", n + 1),
             other => format!("(升 {})", render_level(other)),
         },
         LevelAst::Max(a, b) => format!("(大 {} {})", render_level(a), render_level(b)),

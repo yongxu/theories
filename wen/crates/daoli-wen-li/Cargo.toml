@@ -2,7 +2,7 @@
 name = "daoli-wen-li"
 version = "0.1.0"
 edition = "2021"
-license = "UNLICENSED"
+license.workspace = true
 description = "Wen Layer 1 pluggable judgment law (理): a no_std, float-free, string-free dependent type checker (β ζ δ ι Π-η by normalisation by evaluation) admitting daoli-wen-ti units."
 
 [lib]

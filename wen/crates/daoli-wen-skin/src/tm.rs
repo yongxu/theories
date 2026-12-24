@@ -11,6 +11,7 @@ use alloc::vec::Vec;
 use daoli_wen_li::{Level, Xing};
 use daoli_wen_ti::{FaceId, Import};
 
+use crate::ast::MAX_LEVEL_LIT;
 use crate::{MAX_DEPTH, STEP_BUDGET};
 
 pub(crate) type R<X> = Result<X, String>;
@@ -88,6 +89,15 @@ pub(crate) fn deeper(d: u32) -> R<u32> {
     } else {
         Ok(d + 1)
     }
+}
+
+/// The level a numeral stands for. Every elaborator builds numerals here, whatever parser or
+/// caller made the tree.
+pub(crate) fn level_literal(n: u32) -> R<Level> {
+    if n > MAX_LEVEL_LIT {
+        return Err(format!("universe literal {n} is above the cap {MAX_LEVEL_LIT}"));
+    }
+    Ok((0..n).fold(Level::Zero, |acc, _| Level::succ(acc)))
 }
 
 /// Charge one step of the budget behind `steps`.

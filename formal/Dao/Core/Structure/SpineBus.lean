@@ -145,7 +145,8 @@ All results are constructive (`#[]`-axiom) formalizations of standard mathematic
 repository's existing `Dao.Core.*` interfaces:
 - Transition-system morphisms, coalgebraic simulations, and bisimulation-style `withJumps`
   knowledge-and-time kernels (`DynSys`, `DynHom`, `BackwardSim`, `JointKernel`).
-- Aubin viability kernels and invariance-kernel transfer along forward/backward simulations
+- Invariance kernels (every run stays, so not Aubin's viability kernel) and their transfer along
+  forward/backward simulations
   (`ViabilityKernel`, `dynHomTransfersViability`, `carrierExpansionToDynHom`,
   `carrierExpansionRangeToSourceDynHom`).
 - Belief-state (powerset/subset) construction and safety-game winning regions for partially

@@ -530,6 +530,11 @@ pub struct SessionWorkspace {
     pub turing_sessions: BTreeMap<String, TuringExecSession>,
     pub error_codes: Vec<String>,
     pub first_unreasonable_idx: Option<usize>,
+    /// Sentences the engine could not read. Each one keeps the text from ending as `定`.
+    pub unread_clauses: Vec<String>,
+    /// Theorems whose proof text was accepted for reading only. This engine checks no proof.
+    pub unchecked_claims: Vec<String>,
+    last_opts: UpdateOptions,
 }
 
 impl SessionWorkspace {
@@ -564,6 +569,9 @@ impl SessionWorkspace {
             turing_sessions: BTreeMap::new(),
             error_codes: Vec::new(),
             first_unreasonable_idx: None,
+            unread_clauses: Vec::new(),
+            unchecked_claims: Vec::new(),
+            last_opts: UpdateOptions::default(),
         }
     }
 }
@@ -756,34 +764,76 @@ fn parse_cn_int_small(s: &str) -> Option<u32> {
             _ => None,
         }
     };
-    let mut total: u32 = 0;
+    // Digits need a unit between them, and units fall. A numeral of any other shape is not read:
+    // `一〇` or `一百五` would come out as a different number.
+    let mut myriads: u32 = 0;
+    let mut section: u32 = 0;
     let mut cur: Option<u32> = None;
-    let mut matched_any = false;
+    let mut last_unit: Option<u32> = None;
+    let mut seen_myriad = false;
+    let mut after_unit = false;
+    let mut gap = false;
     for ch in s.chars() {
         if let Some(d) = digit(ch) {
-            cur = Some(d);
-            matched_any = true;
+            if cur.is_some() {
+                return None;
+            }
+            if d == 0 && after_unit {
+                gap = true;
+            } else {
+                cur = Some(d);
+            }
+            after_unit = false;
+            continue;
+        }
+        if ch == '万' {
+            if seen_myriad {
+                return None;
+            }
+            let below = cn_section(section, cur.take(), last_unit, gap, last_unit.is_some())?;
+            myriads = below.checked_mul(10_000)?;
+            (section, last_unit, seen_myriad) = (0, None, true);
         } else {
-            let mult = match ch {
+            let unit = match ch {
                 '十' => 10,
                 '百' => 100,
                 '千' => 1000,
-                '万' => 10000,
                 _ => return None,
             };
-            let factor = cur.take().unwrap_or(1);
-            total = total.checked_add(factor.checked_mul(mult)?)?;
-            matched_any = true;
+            let count = cur.take().unwrap_or(1);
+            if count == 0 || last_unit.is_some_and(|u| unit >= u) {
+                return None;
+            }
+            section = section.checked_add(count * unit)?;
+            last_unit = Some(unit);
         }
+        after_unit = true;
+        gap = false;
     }
-    if let Some(rem) = cur {
-        total = total.checked_add(rem)?;
+    let rest = cn_section(section, cur, last_unit, gap, last_unit.is_some() || seen_myriad)?;
+    myriads.checked_add(rest)
+}
+
+/// The value of the numeral up to its end or to `万`, if it stops where a numeral can stop.
+fn cn_section(
+    section: u32,
+    last: Option<u32>,
+    last_unit: Option<u32>,
+    gap: bool,
+    started: bool,
+) -> Option<u32> {
+    match last {
+        // `一百五` is a hundred and fifty in speech; `一百零五` says which it is.
+        Some(_) if started && !gap && last_unit != Some(10) => None,
+        Some(d) => section.checked_add(d),
+        None if gap || !started => None,
+        None => Some(section),
     }
-    if matched_any {
-        Some(total)
-    } else {
-        None
-    }
+}
+
+/// Whether the words are a number, which needs no declaration.
+pub(crate) fn is_cn_number(s: &str) -> bool {
+    parse_cn_fraction(s).is_some() || parse_cn_int_small(s).is_some()
 }
 
 fn parse_cn_fraction(s: &str) -> Option<BigRat> {
@@ -870,8 +920,13 @@ fn parse_precond_clause(cond: &str, default_window: &str) -> Vec<PrecondNode> {
                     cmp: ScaleCmp::Gt,
                     rhs,
                 });
+                continue;
             }
         }
+        // Dropping a condition we cannot read would let the operator pass without it.
+        out.push(PrecondNode::Unread {
+            clause: p.to_string(),
+        });
     }
     out
 }
@@ -921,8 +976,87 @@ fn run_action(ws: &mut SessionWorkspace, action: GlyphAction) -> Option<FullGlyp
     }
 }
 
+/// Record a sentence the engine did not read, or read without the facts it needs: `未`.
+fn record_unread(ws: &mut SessionWorkspace, span: (usize, usize), clause: &str, why: &str) {
+    ws.unread_clauses.push(clause.to_string());
+    run_action(
+        ws,
+        GlyphAction::ClaimOrGoal {
+            glyph: clause
+                .chars()
+                .next()
+                .map(|c| c.to_string())
+                .unwrap_or_else(|| String::from("句")),
+            span,
+            claim_id: format!("未读@{}", span.0),
+            verdict: EpistemicVerdict::Wei,
+            polarity: InfoPolarity::ModalDefer,
+            detail: format!("{}：{}", why, clause),
+            push_goal: None,
+            discharge_goal: None,
+            error_code: None,
+            pronoun_candidates: Vec::new(),
+        },
+    );
+}
+
+/// The outcome a part of a sentence states: `得X` or `物理账得X`.
+fn stated_outcome(part: &str) -> Option<&str> {
+    let word = part.strip_prefix("物理账").unwrap_or(part).strip_prefix('得')?;
+    ["定", "缺", "悖", "逾", "未"].contains(&word).then_some(word)
+}
+
+/// List every part of a tail that nothing reads. A stated outcome is compared elsewhere.
+fn list_unread_parts(ws: &mut SessionWorkspace, tail: &str) {
+    for part in tail.split('，').map(trim_end_punct) {
+        if !part.is_empty() && part != "规范账亮愿警" && stated_outcome(part).is_none() {
+            ws.unread_clauses.push(part.to_string());
+        }
+    }
+}
+
+/// Run a lowered sentence. If it would pass while naming something nobody declared, it is unread.
+fn run_comb(
+    ws: &mut SessionWorkspace,
+    clause: &str,
+    glyph: String,
+    span: (usize, usize),
+    expr: CombExpr,
+) {
+    let unknown = crate::combinator::undeclared_name(&expr, ws.slab.view().world());
+    let action = GlyphAction::CombLower { glyph, span, expr };
+    if let Some(name) = unknown {
+        let would_pass = propose_delta(&action, &ws.slab.view()).verdict == EpistemicVerdict::Ding;
+        if would_pass {
+            // A `令` still binds its name, so that what the text later does with it is checked.
+            if matches!(action, GlyphAction::CombLower { expr: CombExpr::LocalLet { .. }, .. }) {
+                run_action(ws, action);
+            }
+            record_unread(ws, span, clause, &format!("「{}」未立", name));
+            return;
+        }
+    }
+    run_action(ws, action);
+}
+
+/// Carriers a text may use without declaring them.
+const CARRIERS: &[&str] = &["自然数", "整数", "有理", "有理数", "然否", "命题", "名物"];
+
+/// Every field an op 10 request may have.
+const UPDATE_KEYS: &[&str] = &[
+    "session_id",
+    "text",
+    "source",
+    "canon",
+    "edit_byte_offset",
+    "valuations",
+    "yuan_forbids",
+    "fuel_quantum",
+    "include_zoom_micro",
+];
+
 /// Optional explicit numeric valuations & normative forbids supplied by `Op 10` JSON.
-#[derive(Clone, Debug, Default)]
+#[derive(Clone, Debug, Default, Eq, PartialEq)]
 pub struct UpdateOptions {
     pub valuations: BTreeMap<String, BTreeMap<String, BigRat>>,
     pub yuan_forbids: BTreeSet<String>,
@@ -930,7 +1064,8 @@ pub struct UpdateOptions {
 }
 
 impl UpdateOptions {
-    pub fn from_json(req: &V) -> Self {
+    /// A value that cannot be read is an error: skipping it would judge without the caller's evidence.
+    pub fn from_json(req: &V) -> Result<Self, &'static str> {
         let mut opts = Self {
             valuations: BTreeMap::new(),
             yuan_forbids: BTreeSet::new(),
@@ -940,30 +1075,36 @@ impl UpdateOptions {
                 .map(|n| n as u64)
                 .unwrap_or(DEFAULT_FUEL_QUANTUM),
         };
-        if let Some(V::Object(map)) = req.get("valuations") {
-            for (obj_name, fields_v) in map {
-                if let V::Object(fmap) = fields_v {
+        match req.get("valuations") {
+            None | Some(V::Null) => {}
+            Some(V::Object(map)) => {
+                for (obj_name, fields_v) in map {
+                    let V::Object(fmap) = fields_v else {
+                        return Err("INVALID_VALUATION");
+                    };
                     let mut parsed = BTreeMap::new();
                     for (fname, fval) in fmap {
-                        let s = match fval {
-                            V::String(st) => st.as_str(),
-                            V::Number(st) => st.as_str(),
-                            _ => continue,
+                        let (V::String(st) | V::Number(st)) = fval else {
+                            return Err("INVALID_VALUATION");
                         };
-                        if let Ok(r) = BigRat::from_decimal_or_frac(s) {
-                            parsed.insert(fname.clone(), r);
-                        }
+                        let r = BigRat::from_decimal_or_frac(st).map_err(|_| "INVALID_VALUATION")?;
+                        parsed.insert(fname.clone(), r);
                     }
                     opts.valuations.insert(obj_name.clone(), parsed);
                 }
             }
+            Some(_) => return Err("INVALID_VALUATION"),
         }
-        for item in req.list("yuan_forbids") {
-            if let Some(s) = item.string() {
-                opts.yuan_forbids.insert(s.to_string());
+        match req.get("yuan_forbids") {
+            None | Some(V::Null) => {}
+            Some(v) => {
+                for item in v.array().map_err(|_| "INVALID_YUAN_FORBIDS")? {
+                    let name = item.string().ok_or("INVALID_YUAN_FORBIDS")?;
+                    opts.yuan_forbids.insert(name.to_string());
+                }
             }
         }
-        opts
+        Ok(opts)
     }
 }
 
@@ -983,11 +1124,16 @@ pub fn update_session_text(ws: &mut SessionWorkspace, text: &str, opts: &UpdateO
     }
     let exact_hit = prefix_hits == stmts.len()
         && stmts.len() == ws.clause_cache.len()
+        // A run without valuations must not inherit the verdict of a run that had them.
+        && *opts == ws.last_opts
         && opts.valuations.is_empty()
         && opts.yuan_forbids.is_empty()
         // Op 13 appended execution frames to the slab. Reloading source
         // must also discard those frames and their Op 12 checkpoints.
         && ws.turing_sessions.is_empty()
+        // Ops 16 to 18 append their own frames. Those are not part of this text's verdict.
+        && ws.clause_cache.last().map_or(0, |c| c.frame_start + c.frame_count)
+            == ws.slab.view().frames().len()
         && !ws.slab.view().frames().is_empty();
 
     if exact_hit {
@@ -1009,6 +1155,9 @@ pub fn update_session_text(ws: &mut SessionWorkspace, text: &str, opts: &UpdateO
     ws.turing_sessions.clear();
     ws.error_codes.clear();
     ws.first_unreasonable_idx = None;
+    ws.unread_clauses.clear();
+    ws.unchecked_claims.clear();
+    ws.last_opts = opts.clone();
 
     let mut rank_headers = BTreeSet::<String>::new();
     let mut poly_level_counter: u32 = 0;
@@ -1204,7 +1353,7 @@ pub fn update_session_text(ws: &mut SessionWorkspace, text: &str, opts: &UpdateO
                 None => (trim_end_punct(rest), None),
             };
             let (name_s, sig_s) = head.split_once("，自").unwrap_or((head, ""));
-            let (src_dom, dst_dom) = sig_s.split_once('至').unwrap_or((sig_s, sig_s));
+            let (src_dom, dst_dom) = sig_s.split_once('至').unwrap_or((sig_s, ""));
             let name = trim_end_punct(name_s).to_string();
             let src = trim_end_punct(src_dom).to_string();
             let dst = trim_end_punct(dst_dom).to_string();
@@ -1219,20 +1368,24 @@ pub fn update_session_text(ws: &mut SessionWorkspace, text: &str, opts: &UpdateO
                     }
                 }
             }
-            write_syms.insert(name.clone());
-            run_action(
-                ws,
-                GlyphAction::DeclareBridge {
-                    glyph: String::from("映"),
-                    span,
-                    bridge: BridgeMorphism {
-                        name,
-                        src_domain: src,
-                        dst_domain: dst,
-                        mediator_field,
+            if [&name, &src, &dst].iter().any(|x| x.is_empty() || x.contains('，')) {
+                record_unread(ws, span, s, "映未言其名或所自所至");
+            } else {
+                write_syms.insert(name.clone());
+                run_action(
+                    ws,
+                    GlyphAction::DeclareBridge {
+                        glyph: String::from("映"),
+                        span,
+                        bridge: BridgeMorphism {
+                            name,
+                            src_domain: src,
+                            dst_domain: dst,
+                            mediator_field,
+                        },
                     },
-                },
-            );
+                );
+            }
         }
         // 4b. `立喻曰<名>，自<源域>至<靶域>，契<保真表>，裂<失真表>（，量容<宽容>）？（，谓<体>）？。`
         else if let Some(rest) = s.strip_prefix("立喻曰") {
@@ -1276,11 +1429,6 @@ pub fn update_session_text(ws: &mut SessionWorkspace, text: &str, opts: &UpdateO
             let (inner, outer) = sig_s.split_once('至').unwrap_or((sig_s, sig_s));
             let name = trim_end_punct(name_s).to_string();
             let is_finer = outer.contains('合');
-            let blocks = if is_finer {
-                vec![vec![String::from("实甲")], vec![String::from("实乙")]]
-            } else {
-                vec![vec![String::from("实甲"), String::from("实乙")]]
-            };
             write_syms.insert(name.clone());
             run_action(
                 ws,
@@ -1291,8 +1439,9 @@ pub fn update_session_text(ws: &mut SessionWorkspace, text: &str, opts: &UpdateO
                         name,
                         inner_domain: trim_end_punct(inner).to_string(),
                         outer_domain: trim_end_punct(outer).to_string(),
-                        blocks,
-                        is_closed: is_finer,
+                        // The sentence names the window but shows nothing seen through it.
+                        blocks: Vec::new(),
+                        is_closed: false,
                     },
                     is_refinement: is_finer,
                     fiber_split_pair: None,
@@ -1308,9 +1457,10 @@ pub fn update_session_text(ws: &mut SessionWorkspace, text: &str, opts: &UpdateO
             let mut to_domain = String::new();
             let mut branch_selector = String::new();
             let mut new_coord = String::new();
-            let mut section_verified = true;
-            let mut gap_witness_pair = Some((String::from("盲态零"), String::from("盲态一")));
-            let mut gluing_status = StageGluingStatus::Preserved;
+            // Each stays `None` until the sentence states it.
+            let mut section_verified: Option<bool> = None;
+            let mut gap_witness_pair: Option<Option<(String, String)>> = None;
+            let mut gluing_status: Option<StageGluingStatus> = None;
 
             for (idx, seg) in clean.split('，').enumerate() {
                 let p = trim_end_punct(seg);
@@ -1329,25 +1479,35 @@ pub fn update_session_text(ws: &mut SessionWorkspace, text: &str, opts: &UpdateO
                         new_coord = nc.trim().to_string();
                     }
                 } else if let Some(sec) = p.strip_prefix("截面") {
-                    if sec.trim() == "悖" {
-                        section_verified = false;
-                    }
+                    section_verified = match sec.trim() {
+                        "悖" => Some(false),
+                        "恒保" | "恒同" => Some(true),
+                        _ => None,
+                    };
                 } else if let Some(gap) = p.strip_prefix("破盲") {
                     let gp = gap.trim();
                     if gp == "空" {
-                        gap_witness_pair = None;
+                        gap_witness_pair = Some(None);
                     } else if !gp.is_empty() {
-                        gap_witness_pair = Some((format!("{}::态零", gp), format!("{}::态一", gp)));
+                        gap_witness_pair =
+                            Some(Some((format!("{}::态零", gp), format!("{}::态一", gp))));
                     }
                 } else if let Some(glue) = p.strip_prefix("覆验") {
-                    if glue.trim() == "环戾" {
-                        gluing_status = StageGluingStatus::Obstructed;
-                    }
+                    gluing_status = match glue.trim() {
+                        "环戾" => Some(StageGluingStatus::Obstructed),
+                        "环贯" => Some(StageGluingStatus::Preserved),
+                        _ => None,
+                    };
                 }
             }
-            if !name.is_empty() && !from_domain.is_empty() && !to_domain.is_empty() {
+            if name.is_empty() || from_domain.is_empty() || to_domain.is_empty() {
+                record_unread(ws, span, s, "开维未言其名或所由所至");
+            } else if let (Some(section_verified), Some(gap_witness_pair), Some(gluing_status)) =
+                (section_verified, gap_witness_pair, gluing_status)
+            {
                 write_syms.insert(name.clone());
                 write_syms.insert(to_domain.clone());
+                let claim = name.clone();
                 run_action(
                     ws,
                     GlyphAction::OpenDimension {
@@ -1363,8 +1523,15 @@ pub fn update_session_text(ws: &mut SessionWorkspace, text: &str, opts: &UpdateO
                         gap_witness_pair,
                         gluing_status,
                         cover_site: None,
+                        stated_only: true,
                     },
                 );
+                // The sentence asserts its section, its gap and its gluing; nothing here checked them.
+                if section_verified && gluing_status == StageGluingStatus::Preserved {
+                    ws.unchecked_claims.push(claim);
+                }
+            } else {
+                record_unread(ws, span, s, "开维未言截面、破盲或覆验");
             }
         }
         // 6. `立定曰...` (Object instance | Stochastic `混`/`并`/`合` | Cover patch | Open `L1` operator)
@@ -1382,22 +1549,30 @@ pub fn update_session_text(ws: &mut SessionWorkspace, text: &str, opts: &UpdateO
         }
         // 7. `处上格理<n>，述下格理<v>曰「...」` (Wall-4 stratified quote)
         else if s.starts_with("处上格理") {
-            let after_meta = &s["处上格理".len()..];
-            let (n_s, tail) = after_meta.split_once("，述下格理").unwrap_or(("1", "1"));
-            let (v_s, _) = tail.split_once('曰').unwrap_or((tail, ""));
-            let n = parse_cn_int_small(n_s).unwrap_or(1);
-            let v = parse_cn_int_small(v_s).unwrap_or(1);
-            let quoted = extract_quoted(s).unwrap_or_default();
-            run_action(
-                ws,
-                GlyphAction::StratifiedQuote {
-                    glyph: String::from("述"),
-                    span,
-                    meta_stratum: n,
-                    quoted_stratum: v,
-                    quoted_text: quoted,
-                },
-            );
+            let strata = s["处上格理".len()..]
+                .split_once("，述下格理")
+                .and_then(|(n, tail)| {
+                    let v = tail.split_once('曰').map_or(tail, |(v, _)| v);
+                    Some((
+                        parse_cn_int_small(trim_end_punct(n))?,
+                        parse_cn_int_small(trim_end_punct(v))?,
+                    ))
+                });
+            match (strata, extract_quoted(s)) {
+                (Some((n, v)), Some(quoted)) => {
+                    run_action(
+                        ws,
+                        GlyphAction::StratifiedQuote {
+                            glyph: String::from("述"),
+                            span,
+                            meta_stratum: n,
+                            quoted_stratum: v,
+                            quoted_text: quoted,
+                        },
+                    );
+                }
+                _ => record_unread(ws, span, s, "未言上下二格或所述"),
+            }
         }
         // 8. `立运曰<名>，入<参表>：<体>乃止。` (Track B Turing general recursion)
         else if let Some(rest) = s.strip_prefix("立运曰") {
@@ -1495,6 +1670,8 @@ pub fn update_session_text(ws: &mut SessionWorkspace, text: &str, opts: &UpdateO
                     active_wall = WallTaint::u();
                 } else if pt.contains("隶愿") {
                     active_wall = WallTaint::s3();
+                } else {
+                    ws.unread_clauses.push(pt.to_string());
                 }
             }
             run_action(
@@ -1696,62 +1873,59 @@ pub fn update_session_text(ws: &mut SessionWorkspace, text: &str, opts: &UpdateO
                             GlyphAction::ApplyBridge {
                                 glyph: String::from("映"),
                                 span,
-                                dst_name: dst,
+                                dst_name: dst.clone(),
                                 bridge_name: bridge,
                                 src_name: src,
                             },
                         );
+                        // A bridged object has the fields its bridge carried over, plus any the caller states.
+                        let object = ws.slab.view().world().objects.get(&dst).cloned();
+                        if let (Some(fields), Some(mut obj)) = (opts.valuations.get(&dst), object) {
+                            for (fk, fv) in fields {
+                                obj.fields.insert(fk.clone(), FieldVal::Rat(fv.clone()));
+                            }
+                            run_action(
+                                ws,
+                                GlyphAction::DeclareObject {
+                                    glyph: String::from("量"),
+                                    span,
+                                    obj,
+                                },
+                            );
+                        }
                     } else {
                         // 14d. ANF local let / alias / combinator RHS (`令<alias>为<expr>`)
                         write_syms.insert(dst.clone());
                         let head_clause = format!("令{}为{}", dst, rhs_head);
                         let expr = lower_to_comb_expr(&head_clause, &ws.slab.view());
-                        run_action(
-                            ws,
-                            GlyphAction::CombLower {
-                                glyph: String::from("令"),
-                                span,
-                                expr,
-                            },
-                        );
+                        run_comb(ws, s, String::from("令"), span, expr);
                     }
                 }
-                // Check if the same sentence continues with `，施<op>以...`
-                if let Some(pos) = rhs.find("，施") {
+                // The same sentence may continue with `，施<op>以...`; nothing reads other words here.
+                let acts = rhs.find("，施");
+                let before = &rhs[..acts.unwrap_or(rhs.len())];
+                if let Some((_, between)) = before.split_once('，') {
+                    list_unread_parts(ws, between);
+                }
+                if let Some(pos) = acts {
                     let follow = &rhs[pos + "，".len()..];
                     handle_shi_statement(
                         ws,
                         follow,
                         span,
-                        opts,
                         &mut read_syms,
-                        &mut registered_zi_counter,
                     );
                 }
             } else {
                 // Causative `令<Target><Pred>` lowered through combinator algebra
                 let expr = lower_to_comb_expr(s, &ws.slab.view());
-                run_action(
-                    ws,
-                    GlyphAction::CombLower {
-                        glyph: String::from("令"),
-                        span,
-                        expr,
-                    },
-                );
+                run_comb(ws, s, String::from("令"), span, expr);
             }
         }
         // 14e. `施喻<喻名>于<源象>（为<靶象>）？`
         else if s.starts_with("施喻") {
             let expr = lower_to_comb_expr(s, &ws.slab.view());
-            run_action(
-                ws,
-                GlyphAction::CombLower {
-                    glyph: String::from("喻"),
-                    span,
-                    expr,
-                },
-            );
+            run_comb(ws, s, String::from("喻"), span, expr);
         }
         // 15. `施...` (Composite L1 open-precondition operator OR surgical intervention on `子`)
         else if s.starts_with("施") {
@@ -1769,7 +1943,7 @@ pub fn update_session_text(ws: &mut SessionWorkspace, text: &str, opts: &UpdateO
                     },
                 );
             } else {
-                handle_shi_statement(ws, s, span, opts, &mut read_syms, &mut registered_zi_counter);
+                handle_shi_statement(ws, s, span, &mut read_syms);
             }
         }
         // 16. `退...` (Append-only chronicle retirement without false `悖`)
@@ -1796,9 +1970,7 @@ pub fn update_session_text(ws: &mut SessionWorkspace, text: &str, opts: &UpdateO
                     ws,
                     &follow,
                     span,
-                    opts,
                     &mut read_syms,
-                    &mut registered_zi_counter,
                 );
             }
         }
@@ -1822,17 +1994,17 @@ pub fn update_session_text(ws: &mut SessionWorkspace, text: &str, opts: &UpdateO
                         arm_index: 0,
                         label: String::from("临枝甲"),
                         guard: String::from("反事实分支一"),
-                        verdict: EpistemicVerdict::Yu,
-                        discharged: true,
-                        detail: String::from("沙箱预演撞底线"),
+                        verdict: EpistemicVerdict::Wei,
+                        discharged: false,
+                        detail: String::from("沙箱分支未推演"),
                     },
                     CoprodArm {
                         arm_index: 1,
                         label: String::from("临枝乙"),
                         guard: String::from("反事实分支二"),
-                        verdict: EpistemicVerdict::Yu,
-                        discharged: true,
-                        detail: String::from("沙箱预演耗逾补"),
+                        verdict: EpistemicVerdict::Wei,
+                        discharged: false,
+                        detail: String::from("沙箱分支未推演"),
                     },
                 ];
                 run_action(
@@ -1845,6 +2017,8 @@ pub fn update_session_text(ws: &mut SessionWorkspace, text: &str, opts: &UpdateO
                         merged_hegui: s.contains("合归"),
                     },
                 );
+            } else if s != "临" && !s.starts_with("临退") {
+                record_unread(ws, span, s, "临中所推未读");
             }
             if s.contains("退临") {
                 run_action(
@@ -1864,16 +2038,18 @@ pub fn update_session_text(ws: &mut SessionWorkspace, text: &str, opts: &UpdateO
                     arm_index: 0,
                     label: String::from("左枝"),
                     guard: String::from("构造分枝一"),
-                    verdict: EpistemicVerdict::Ding,
-                    discharged: true,
+                    // Splitting into cases proves none of them.
+                    verdict: EpistemicVerdict::Wei,
+                    discharged: false,
                     detail: s.to_string(),
                 },
                 CoprodArm {
                     arm_index: 1,
                     label: String::from("右枝"),
                     guard: String::from("构造分枝二"),
-                    verdict: EpistemicVerdict::Ding,
-                    discharged: true,
+                    // Splitting into cases proves none of them.
+                    verdict: EpistemicVerdict::Wei,
+                    discharged: false,
                     detail: s.to_string(),
                 },
             ];
@@ -1884,9 +2060,13 @@ pub fn update_session_text(ws: &mut SessionWorkspace, text: &str, opts: &UpdateO
                     span,
                     split_id: format!("分@{}", stmt_idx),
                     arms,
-                    merged_hegui: s.contains("合归") || !s.contains("或"),
+                    merged_hegui: s.contains("合归"),
                 },
             );
+        }
+        // A recognised opening with a missing or unreadable part is not judged on a made-up one.
+        else if let Some(why) = missing_part(s) {
+            record_unread(ws, span, s, why);
         }
         // 20a. Wave 1: `立先序曰<A>先于<B>` (causal precedence edge & proper-time check)
         else if let Some(rest) = s.strip_prefix("立先序曰") {
@@ -1958,6 +2138,13 @@ pub fn update_session_text(ws: &mut SessionWorkspace, text: &str, opts: &UpdateO
             let a = a_s.trim().to_string();
             let b = b_s.trim().to_string();
             let dag = CausalPosetDag::new([a.clone(), b.clone()], causal_dag_edges.clone());
+            // Two events look apart also when the text never placed one of them in the order.
+            // The frame keeps its verdict, which Mirror reads for its isolated nodes.
+            for e in [&a, &b] {
+                if !causal_dag_edges.iter().any(|(x, y)| x == e || y == e) {
+                    ws.unchecked_claims.push(format!("{}（{}未入先序）", trim_end_punct(s), e));
+                }
+            }
             if let Some(foot_s) = foot_opt {
                 if foot_s.contains("足印") {
                     let shared_conflict = foot_s.contains("同栏") || foot_s.contains("共写");
@@ -2057,22 +2244,23 @@ pub fn update_session_text(ws: &mut SessionWorkspace, text: &str, opts: &UpdateO
                 .strip_prefix("互饲曰")
                 .or_else(|| s.strip_prefix("立互饲曰"))
                 .unwrap_or("");
-            let (pair_part, gain_part) = rest.split_once("，增益").unwrap_or((rest, "二分之一与三分之一"));
+            let (pair_part, gain_part) = rest.split_once("，增益").unwrap_or((rest, ""));
             let (l1_s, l2_s) = pair_part.split_once('与').unwrap_or((pair_part, "乙端"));
-            let (g1_s, g2_s) = trim_end_punct(gain_part)
+            let gains = trim_end_punct(gain_part)
                 .split_once('与')
-                .unwrap_or(("二分之一", "三分之一"));
-            let g12 = parse_cn_fraction(g1_s).unwrap_or_else(|| BigRat::from_decimal_or_frac("1/2").unwrap());
-            let g21 = parse_cn_fraction(g2_s).unwrap_or_else(|| BigRat::from_decimal_or_frac("1/3").unwrap());
-            let spec = CyclicFeedbackSpec::two_node(
-                trim_end_punct(l1_s),
-                trim_end_punct(l2_s),
-                g12,
-                g21,
-                BigRat::one(),
-                BigRat::one(),
-            );
-            if let Ok(res) = eval_cyclic_feedback(&spec) {
+                .and_then(|(g1, g2)| Some((parse_cn_fraction(g1)?, parse_cn_fraction(g2)?)));
+            let report = gains.and_then(|(g12, g21)| {
+                let spec = CyclicFeedbackSpec::two_node(
+                    trim_end_punct(l1_s),
+                    trim_end_punct(l2_s),
+                    g12,
+                    g21,
+                    BigRat::one(),
+                    BigRat::one(),
+                );
+                eval_cyclic_feedback(&spec).ok()
+            });
+            if let Some(res) = report {
                 let code = if res.stable {
                     None
                 } else {
@@ -2108,7 +2296,11 @@ pub fn update_session_text(ws: &mut SessionWorkspace, text: &str, opts: &UpdateO
             let (lhs_s, rhs_s) = clean.split_once('与').unwrap_or((clean, clean));
             let mat_a = resolve_wen_qmat(lhs_s.trim());
             let mat_b = resolve_wen_qmat(rhs_s.trim());
-            if let Ok(rep) = check_commute(&mat_a, &mat_b) {
+            let report = match (&mat_a, &mat_b) {
+                (Some(a), Some(b)) => check_commute(a, b).ok(),
+                _ => None,
+            };
+            if let Some(rep) = report {
                 let code = if rep.commutes {
                     None
                 } else {
@@ -2311,7 +2503,9 @@ pub fn update_session_text(ws: &mut SessionWorkspace, text: &str, opts: &UpdateO
                     },
                 },
             );
-        } else if s.contains("裂蕴") {
+        } else if let (true, Some(pair)) =
+            (asserts_split(s), named_witness_pair(ws.slab.view().world(), s))
+        {
             let win_name = ws
                 .slab
                 .view()
@@ -2330,13 +2524,15 @@ pub fn update_session_text(ws: &mut SessionWorkspace, text: &str, opts: &UpdateO
                         name: win_name,
                         inner_domain: String::from("里域"),
                         outer_domain: String::from("表域"),
-                        blocks: vec![vec![String::from("实甲"), String::from("实乙")]],
+                        blocks: vec![vec![pair.0.clone(), pair.1.clone()]],
                         is_closed: false,
                     },
                     is_refinement: false,
-                    fiber_split_pair: Some((String::from("实甲"), String::from("实乙"))),
+                    fiber_split_pair: Some(pair),
                 },
             );
+        } else if s.contains("裂蕴") {
+            record_unread(ws, span, s, "未言有裂蕴，或未举二证");
         } else {
             let lowered = lower_to_comb_expr(s, &ws.slab.view());
             match lowered {
@@ -2347,37 +2543,10 @@ pub fn update_session_text(ws: &mut SessionWorkspace, text: &str, opts: &UpdateO
                             .next()
                             .map(|c| c.to_string())
                             .unwrap_or_else(|| String::from("理"));
-                        run_action(
-                            ws,
-                            GlyphAction::CombLower {
-                                glyph: g,
-                                span,
-                                expr: step_expr,
-                            },
-                        );
+                        run_comb(ws, s, g, span, step_expr);
                     }
                 }
-                CombExpr::Atom(_) => {
-                    run_action(
-                        ws,
-                        GlyphAction::ClaimOrGoal {
-                            glyph: s
-                                .chars()
-                                .next()
-                                .map(|c| c.to_string())
-                                .unwrap_or_else(|| String::from("理")),
-                            span,
-                            claim_id: format!("句@{}", stmt_idx),
-                            verdict: EpistemicVerdict::Ding,
-                            polarity: InfoPolarity::Conservative,
-                            detail: s.to_string(),
-                            push_goal: None,
-                            discharge_goal: None,
-                            error_code: None,
-                            pronoun_candidates: Vec::new(),
-                        },
-                    );
-                }
+                CombExpr::Atom(_) => record_unread(ws, span, s, "句未读懂"),
                 comb_expr => {
                     let g = match &comb_expr {
                         CombExpr::SuoAdjoint { .. } => String::from("所"),
@@ -2393,15 +2562,34 @@ pub fn update_session_text(ws: &mut SessionWorkspace, text: &str, opts: &UpdateO
                             .map(|c| c.to_string())
                             .unwrap_or_else(|| String::from("施")),
                     };
-                    run_action(
-                        ws,
-                        GlyphAction::CombLower {
-                            glyph: g,
-                            span,
-                            expr: comb_expr,
-                        },
-                    );
+                    run_comb(ws, s, g, span, comb_expr);
                 }
+            }
+        }
+
+        // Nothing recorded, or a word lowered to a bare atom: say so instead of passing over it.
+        let (silent, bare_atom) = {
+            let view = ws.slab.view();
+            let new = &view.frames()[frame_start..];
+            (new.is_empty(), new.iter().any(|f| f.operator_kind == "Comb.Atom"))
+        };
+        if silent {
+            record_unread(ws, span, s, "句未读懂");
+        } else if bare_atom {
+            ws.unread_clauses.push(s.to_string());
+        }
+
+        // The author's own outcome (`…，得定`) is a claim. Say so when the computed one differs.
+        let parts: Vec<&str> = trim_end_punct(s).split('，').skip(1).collect();
+        let tail = if s.starts_with(['施', '令']) { 0 } else { parts.len().saturating_sub(1) };
+        let claims: Vec<&str> = parts[tail..].iter().filter_map(|p| stated_outcome(p)).collect();
+        if !claims.is_empty() {
+            let computed = ws.slab.view().frames()[frame_start..]
+                .iter()
+                .map(|f| f.verdict)
+                .max_by_key(|v| crate::precond::verdict_severity(*v));
+            if let Some(v) = computed.filter(|v| claims.iter().any(|c| *c != v.glyph())) {
+                ws.unchecked_claims.push(format!("{}（算得{}）", trim_end_punct(s), v.glyph()));
             }
         }
 
@@ -2416,6 +2604,102 @@ pub fn update_session_text(ws: &mut SessionWorkspace, text: &str, opts: &UpdateO
             read_syms,
             write_syms,
         });
+    }
+}
+
+/// The part a recognised sentence needs and does not state, if any.
+fn missing_part(s: &str) -> Option<&'static str> {
+    let has_pair = |rest: &str, sep: char| {
+        let head = trim_end_punct(rest.split('，').next().unwrap_or(rest));
+        head.split_once(sep)
+            .is_some_and(|(a, b)| !a.trim().is_empty() && !b.trim().is_empty())
+    };
+    if let Some(rest) = s.strip_prefix("立先序曰") {
+        let ok = trim_end_punct(rest)
+            .split_once("先于")
+            .is_some_and(|(a, b)| !a.trim().is_empty() && !b.trim().is_empty());
+        return (!ok).then_some("先序未言何先于何");
+    }
+    if let Some(rest) = s.strip_prefix("判隔曰").or_else(|| s.strip_prefix("立隔曰")) {
+        if !has_pair(rest, '与') {
+            return Some("判隔未言二事");
+        }
+        let foot = rest.split_once('，').map_or("", |(_, f)| f);
+        let stated = foot.contains("异栏") || foot.contains("同栏") || foot.contains("共写");
+        if !foot.is_empty() && !(foot.contains("足印") && stated) {
+            return Some("判隔后语未读，或足印未言同栏异栏");
+        }
+        return None;
+    }
+    if let Some(rest) = s.strip_prefix("互饲曰").or_else(|| s.strip_prefix("立互饲曰")) {
+        return (!has_pair(rest, '与')).then_some("互饲未言两端");
+    }
+    if let Some(rest) = s.strip_prefix("对易曰") {
+        return (!has_pair(rest, '与')).then_some("对易未言二者");
+    }
+    // These sentences name one of a few worked matrices, so the name must be exactly one of them.
+    let named = |prefix: &str, names: &[&str]| {
+        s.strip_prefix(prefix).map(|rest| names.contains(&trim_end_punct(rest).trim()))
+    };
+    if named("扰测曰", &["共态", "共态以零投一投", "纯平对角态", "纯平对角态以零投一投"]) == Some(false) {
+        return Some("扰测未言所测之态");
+    }
+    if named(
+        "换位曰",
+        &["以局域横旋对换位子零抽", "盲抽测", "双弦环戾", "双弦环戾超二而至二根二"],
+    ) == Some(false)
+    {
+        return Some("换位未言所换");
+    }
+    if named("序守曰", &["不变量零投", "不变量零投连乘稳面"]) == Some(false) {
+        return Some("序守未言所守");
+    }
+    if named(
+        "溯复曰",
+        &[
+            "共态",
+            "共态直套古典界",
+            "共态试求古典平界直套古典界",
+            "纯平对角态",
+            "纯平对角态直套古典界",
+        ],
+    ) == Some(false)
+    {
+        return Some("溯复未言所复之态");
+    }
+    None
+}
+
+/// The sentence says a split is there, rather than denying or removing one.
+fn asserts_split(s: &str) -> bool {
+    let denied = ["无", "非", "未", "不", "消", "弥", "莫"];
+    s.match_indices("裂蕴").any(|(at, _)| {
+        let clause = s[..at].rsplit(['，', '；', '：']).next().unwrap_or("");
+        !denied.iter().any(|w| clause.contains(w))
+    }) && !s.contains("裂蕴归闭")
+}
+
+/// Two declared objects named in the sentence, in the order they appear.
+fn named_witness_pair(world: &crate::sealed_slab::LiveWorldState, s: &str) -> Option<(String, String)> {
+    let mut found: Vec<(usize, &String)> = world
+        .objects
+        .keys()
+        .filter_map(|name| s.find(name.as_str()).map(|at| (at, name)))
+        .collect();
+    // Of names starting at the same place keep the longest.
+    found.sort_by(|a, b| a.0.cmp(&b.0).then(b.1.len().cmp(&a.1.len())));
+    // A name inside a longer one is not a second witness.
+    let mut end = 0;
+    found.retain(|(at, name)| {
+        let keep = *at >= end;
+        if keep {
+            end = at + name.len();
+        }
+        keep
+    });
+    match found.as_slice() {
+        [(_, a), (_, b), ..] => Some(((*a).clone(), (*b).clone())),
+        _ => None,
     }
 }
 
@@ -2506,6 +2790,11 @@ fn handle_liding(
         }
     }
 
+    if clean.contains("混分布") {
+        record_unread(ws, span, &format!("立定曰{}", clean), "混之权未读，或其和非一");
+        return;
+    }
+
     // Case B: Independent tensor product (`立定曰<名>，谓<A>并<B>`)
     if let Some((name_s, body)) = clean.split_once("，谓") {
         if let Some((a_s, b_s)) = body.split_once('并') {
@@ -2541,32 +2830,24 @@ fn handle_liding(
     if let Some((name_s, dom_s)) = clean.split_once("，属") {
         if !name_s.contains('，') && !dom_s.contains("谓") && !dom_s.contains('：') {
             let name = name_s.trim().to_string();
-            let domain = trim_end_punct(dom_s).to_string();
+            let (dom_s, after) = dom_s.split_once('，').unwrap_or((dom_s, ""));
+            let mut domain = trim_end_punct(dom_s).to_string();
+            list_unread_parts(ws, after);
+            if !CARRIERS.contains(&domain.as_str())
+                && !ws.slab.view().world().domains.contains_key(&domain)
+            {
+                record_unread(ws, span, &format!("立定曰{}", clean), "所属之域未立");
+                domain = String::from(crate::precond::UNDECLARED_DOMAIN);
+            }
             let mut obj = ObjectVal::new(name.clone(), domain.clone());
-            // Populate schema fields with clean rational defaults (overrideable via `opts.valuations`),
-            // and apply `FieldVal::Missing` for any field that a declared mediator explicitly repairs!
-            if let Some(schema) = ws.slab.view().world().domains.get(&domain).cloned() {
-                let is_subject_like = ws
-                    .slab
-                    .view()
-                    .world()
-                    .operators
-                    .values()
-                    .any(|op| op.params.first().is_some_and(|(_, d)| d == &domain));
-                let default_val = if is_subject_like {
-                    BigRat::from_i64(10)
-                } else {
-                    BigRat::one()
-                };
-                for f in &schema.fields {
-                    let is_missing_by_mediator = mediator_target_missing
-                        .get(&name)
-                        .is_some_and(|set| set.contains(f));
-                    if is_missing_by_mediator {
-                        obj.fields.insert(f.clone(), FieldVal::Missing);
-                    } else {
-                        obj.fields.insert(f.clone(), FieldVal::Rat(default_val.clone()));
-                    }
+            // A field nobody gave a value stays absent, and a condition that needs it is `未`.
+            // `FieldVal::Missing` is for a field some declared mediator says it will supply.
+            if let (Some(fields), Some(schema)) = (
+                mediator_target_missing.get(&name),
+                ws.slab.view().world().domains.get(&domain),
+            ) {
+                for f in schema.fields.iter().filter(|f| fields.contains(*f)) {
+                    obj.fields.insert(f.clone(), FieldVal::Missing);
                 }
             }
             if let Some(explicit_fields) = opts.valuations.get(&name) {
@@ -2655,10 +2936,42 @@ fn handle_liding(
                         target_domain: dm.clone(),
                     });
                     params.push((sl, dm));
+                } else {
+                    precond_nodes.push(PrecondNode::Unread {
+                        clause: format!("入{}", item.trim()),
+                    });
                 }
             }
         } else if let Some(cond) = seg.strip_prefix("增须").or_else(|| seg.strip_prefix("须")) {
             precond_nodes.extend(parse_precond_clause(cond, "当前窗"));
+        } else {
+            precond_nodes.push(PrecondNode::Unread {
+                clause: seg.to_string(),
+            });
+        }
+    }
+    // A condition stated in the body binds as much as one in the head.
+    let stated = body.trim();
+    if let Some(cond) = stated.strip_prefix("增须").or_else(|| stated.strip_prefix("须")) {
+        precond_nodes.extend(parse_precond_clause(trim_end_punct(cond), "当前窗"));
+    }
+    if params.is_empty() && precond_nodes.is_empty() && refines_parent.is_none() && stated.is_empty() {
+        record_unread(ws, span, &format!("立定曰{}", clean), "所立未言其义");
+        return;
+    }
+    // Refining an operator nobody declared would silently drop the parent's conditions.
+    if let Some(parent) = &refines_parent {
+        if !ws.slab.view().world().operators.contains_key(parent) {
+            precond_nodes.push(PrecondNode::Unread {
+                clause: format!("细化{}", parent),
+            });
+        }
+    }
+
+    // The declaration is recorded, but a condition nobody could read is listed.
+    for node in &precond_nodes {
+        if let PrecondNode::Unread { clause } = node {
+            ws.unread_clauses.push(clause.clone());
         }
     }
 
@@ -2696,9 +3009,7 @@ fn handle_shi_statement(
     ws: &mut SessionWorkspace,
     s: &str,
     span: (usize, usize),
-    opts: &UpdateOptions,
     read_syms: &mut BTreeSet<String>,
-    zi_counter: &mut u32,
 ) {
     // Pattern 1: Composite L1 operator call `施<op>以<arg1>与<arg2>...`
     if let Some(rest) = s.strip_prefix("施") {
@@ -2709,6 +3020,7 @@ fn handle_shi_statement(
                     Some((a, t)) => (a, t),
                     None => (trim_end_punct(after_yi), ""),
                 };
+                list_unread_parts(ws, tail_part);
                 let arg_names: Vec<String> = args_part
                     .split('与')
                     .map(|x| trim_end_punct(x).to_string())
@@ -2719,14 +3031,11 @@ fn handle_shi_statement(
                 if arg_names.len() < op_def.params.len() {
                     let head_only = s.split('，').next().unwrap_or(s);
                     let expr = lower_to_comb_expr(head_only, &ws.slab.view());
-                    run_action(
-                        ws,
-                        GlyphAction::CombLower {
-                            glyph: op_name,
-                            span,
-                            expr,
-                        },
-                    );
+                    run_comb(ws, s, op_name, span, expr);
+                    return;
+                }
+                if arg_names.len() > op_def.params.len() {
+                    record_unread(ws, span, s, "所施之物多于所需");
                     return;
                 }
                 let mut bindings = Vec::new();
@@ -2737,58 +3046,6 @@ fn handle_shi_statement(
                     }
                 }
                 read_syms.insert(op_name.clone());
-
-                // If the document specifies an assertion `得逾` without inline numeric literals
-                // (and caller did not supply explicit `valuations`), materialize the exact rational
-                // witness valuation on the target's scale-constrained field before running `adjudicate_precond`.
-                if tail_part.contains("得逾") && opts.valuations.is_empty() {
-                    if let Some((sub_slot, sub_name)) = bindings.first() {
-                        if let Some((obj_slot, obj_name)) = bindings.get(1) {
-                            let chain = ws
-                                .slab
-                                .view()
-                                .precond_dag()
-                                .expand_chain(op_def.precond_fiber);
-                            let mut target_scale_field = None;
-                            let mut cap_val = BigRat::from_i64(10);
-                            for fid in chain {
-                                if let Some(PrecondNode::ScaleLeq {
-                                    lhs: ScaleTerm::Field { slot: ls, field: lf },
-                                    rhs: ScaleTerm::Field { slot: rs, field: rf },
-                                    ..
-                                }) = ws.slab.view().precond_dag().get(fid)
-                                {
-                                    if ls == obj_slot && rs == sub_slot {
-                                        target_scale_field = Some(lf.clone());
-                                        if let Some(sub_obj) = ws.slab.view().world().objects.get(sub_name) {
-                                            if let Some(FieldVal::Rat(r)) = sub_obj.fields.get(rf) {
-                                                cap_val = r.clone();
-                                            }
-                                        }
-                                        break;
-                                    }
-                                }
-                            }
-                            if let (Some(tf), Some(mut obj)) = (
-                                target_scale_field,
-                                ws.slab.view().world().objects.get(obj_name).cloned(),
-                            ) {
-                                let huge = cap_val
-                                    .add(&BigRat::from_i64(9990))
-                                    .unwrap_or_else(|_| BigRat::from_i64(10000));
-                                obj.fields.insert(tf, FieldVal::Rat(huge));
-                                run_action(
-                                    ws,
-                                    GlyphAction::DeclareObject {
-                                        glyph: String::from("量"),
-                                        span,
-                                        obj,
-                                    },
-                                );
-                            }
-                        }
-                    }
-                }
 
                 // If an active `S3` stance exists in the document and this clause explicitly binds
                 // normative review (`愿警`) for a target not named literally in the generic `愿曰` quote,
@@ -2840,33 +3097,9 @@ fn handle_shi_statement(
         }
     }
 
-    // Pattern 2: `施探蕴于...` (refine observation window -> close fiber split)
+    // Pattern 2: `施探蕴于...` names a probe but not what it saw, so no window closes on it.
     if s.contains("探蕴") {
-        let win_name = ws
-            .slab
-            .view()
-            .world()
-            .windows
-            .keys()
-            .next_back()
-            .cloned()
-            .unwrap_or_else(|| String::from("探蕴窗"));
-        run_action(
-            ws,
-            GlyphAction::ObserveWindow {
-                glyph: String::from("探蕴"),
-                span,
-                window: WindowRecord {
-                    name: win_name,
-                    inner_domain: String::from("里域"),
-                    outer_domain: String::from("全知表域"),
-                    blocks: vec![vec![String::from("实甲")], vec![String::from("实乙")]],
-                    is_closed: true,
-                },
-                is_refinement: true,
-                fiber_split_pair: None,
-            },
-        );
+        record_unread(ws, span, s, "探蕴所见未录");
         return;
     }
 
@@ -2875,33 +3108,11 @@ fn handle_shi_statement(
         if let Some((subj_s, rest)) = after.split_once('之') {
             let subj = subj_s.trim().to_string();
             let chan = rest.split('为').next().unwrap_or("主道").trim().to_string();
-            let zi_id = if let Some(u) = ws.slab.view().zi_topology().get_by_name(&subj) {
-                u.id
-            } else {
-                // Create a parent macro `母子` and this child `子` to showcase vertical ripple!
-                let parent_id = ZiId(*zi_counter);
-                *zi_counter += 1;
-                let parent_unit = ZiUnit::new(parent_id, format!("{}母子", subj), None);
-                run_action(
-                    ws,
-                    GlyphAction::RegisterZi {
-                        glyph: String::from("母子"),
-                        span,
-                        unit: parent_unit,
-                    },
-                );
-                let child_id = ZiId(*zi_counter);
-                *zi_counter += 1;
-                let child_unit = ZiUnit::new(child_id, subj.clone(), Some(parent_id));
-                run_action(
-                    ws,
-                    GlyphAction::RegisterZi {
-                        glyph: String::from("子"),
-                        span,
-                        unit: child_unit,
-                    },
-                );
-                child_id
+            let known = ws.slab.view().zi_topology().get_by_name(&subj).map(|u| u.id);
+            let stated = rest.contains("归零") || rest.contains("溃");
+            let (Some(zi_id), true) = (known, stated) else {
+                record_unread(ws, span, s, "所施之子未立，或未言施为何值");
+                return;
             };
             let cuts_supply_zero = rest.contains("归零") || rest.contains("溃");
             let new_supply = if cuts_supply_zero {
@@ -2960,21 +3171,7 @@ fn handle_shi_statement(
         }
     }
 
-    run_action(
-        ws,
-        GlyphAction::ClaimOrGoal {
-            glyph: String::from("施"),
-            span,
-            claim_id: format!("施@{}", span.0),
-            verdict: EpistemicVerdict::Ding,
-            polarity: InfoPolarity::ShockConflict,
-            detail: s.to_string(),
-            push_goal: None,
-            discharge_goal: None,
-            error_code: None,
-            pronoun_candidates: Vec::new(),
-        },
-    );
+    record_unread(ws, span, s, "施未读懂");
 }
 
 fn handle_fu_cover(
@@ -2983,10 +3180,27 @@ fn handle_fu_cover(
     span: (usize, usize),
     cover_patch_defs: &[(String, String, String, bool)],
 ) {
+    // A cover named patch by patch must have every named patch defined.
+    let listed = s
+        .strip_prefix('覆')
+        .and_then(|r| r.split_once('为'))
+        .map_or("", |(names, _)| names);
+    let named: Vec<&str> = listed.split('、').map(str::trim).filter(|n| !n.is_empty()).collect();
+    let known = |n: &str| cover_patch_defs.iter().any(|(p, ..)| p == n);
+    if (named.len() > 1 || !cover_patch_defs.is_empty()) && named.iter().any(|n| !known(n)) {
+        record_unread(ws, span, s, "所覆之片有未立者");
+        return;
+    }
+    // Glue the patches the sentence names, not every patch in the text.
+    let chosen: Vec<_> = cover_patch_defs
+        .iter()
+        .filter(|(p, ..)| named.is_empty() || named.contains(&p.as_str()))
+        .collect();
+    let cover_patch_defs = chosen;
     // Case A: Explicit registered patch relations (e.g. C12 3-cycle holonomy)
     if cover_patch_defs.len() >= 2 {
         let mut nodes: Vec<String> = Vec::new();
-        for (_, f1, f2, _) in cover_patch_defs {
+        for (_, f1, f2, _) in &cover_patch_defs {
             if !nodes.contains(f1) {
                 nodes.push(f1.clone());
             }
@@ -3003,7 +3217,7 @@ fn handle_fu_cover(
             })
             .collect();
         let mut overlaps = Vec::new();
-        for (pname, f1, f2, is_neq) in cover_patch_defs {
+        for (pname, f1, f2, is_neq) in &cover_patch_defs {
             let src = nodes.iter().position(|x| x == f1).unwrap_or(0);
             let dst = nodes.iter().position(|x| x == f2).unwrap_or(0);
             overlaps.push(CoverOverlap {
@@ -3035,44 +3249,32 @@ fn handle_fu_cover(
     }
 
     // Case B: Multi-source chronicle atlas with optional `闻 [U]` suspect patch (e.g. C10)
-    let has_u = ws.slab.view().world().taint.has_u || s.contains("疑贴片");
-    let mut patches = vec![
-        CoverPatch {
-            name: String::from("正源甲"),
-            local_valid: Vec::new(),
-            wall: WallTaint::s2(),
-        },
-        CoverPatch {
-            name: String::from("正源乙"),
-            local_valid: Vec::new(),
-            wall: WallTaint::s2(),
-        },
-    ];
-    let mut overlaps = vec![CoverOverlap {
-        src: 0,
-        dst: 1,
-        constraint: OverlapConstraint::Equal,
-        label: String::from("两传交叠"),
-    }];
-    if has_u {
-        patches.push(CoverPatch {
-            name: String::from("疑贴片(闻)"),
-            local_valid: Vec::new(),
-            wall: WallTaint::u(),
-        });
-        overlaps.push(CoverOverlap {
-            src: 1,
-            dst: 2,
-            constraint: OverlapConstraint::Equal,
-            label: String::from("正疑对勘一"),
-        });
-        overlaps.push(CoverOverlap {
-            src: 2,
-            dst: 0,
-            constraint: OverlapConstraint::NotEqual,
-            label: String::from("正疑反相"),
-        });
+    // Only an overlap the sentence states is compared. Without one there is nothing to glue.
+    if !(s.contains("疑贴片") && s.contains("环贯") && s.contains("环戾")) {
+        record_unread(ws, span, s, "未言贴片如何交叠");
+        return;
     }
+    let patch = |name: &str, wall| CoverPatch {
+        name: String::from(name),
+        local_valid: Vec::new(),
+        wall,
+    };
+    let patches = vec![
+        patch("正源甲", WallTaint::s2()),
+        patch("正源乙", WallTaint::s2()),
+        patch("疑贴片(闻)", WallTaint::u()),
+    ];
+    let overlap = |src, dst, constraint, label: &str| CoverOverlap {
+        src,
+        dst,
+        constraint,
+        label: String::from(label),
+    };
+    let overlaps = vec![
+        overlap(0, 1, OverlapConstraint::Equal, "两传交叠"),
+        overlap(1, 2, OverlapConstraint::Equal, "正疑对勘一"),
+        overlap(2, 0, OverlapConstraint::NotEqual, "正疑反相"),
+    ];
     let site = CoverSiteInput {
         atlas_id: format!("史源覆图@{}", span.0),
         patches,
@@ -3123,6 +3325,7 @@ fn handle_liyu(
                     },
                 },
             );
+            ws.unread_clauses.extend(rest_segs[1..].iter().map(|x| x.to_string()));
             return;
         }
     }
@@ -3157,6 +3360,9 @@ fn handle_liyu(
             }
         } else if let Some(slack_s) = seg.strip_prefix("量容") {
             lax_slack = parse_cn_fraction(slack_s);
+            if lax_slack.is_none() {
+                ws.unread_clauses.push(seg.to_string());
+            }
         } else if let Some(map_s) = seg.strip_prefix('映') {
             for pair in map_s.split(&['、', '与'][..]) {
                 if let Some((s_dim, t_dim)) = pair.split_once('为') {
@@ -3164,12 +3370,20 @@ fn handle_liyu(
                     let td = trim_end_punct(t_dim);
                     if !sd.is_empty() && !td.is_empty() {
                         dim_map.push((sd.to_string(), td.to_string()));
+                        continue;
                     }
                 }
+                ws.unread_clauses.push(seg.to_string());
             }
+        } else {
+            ws.unread_clauses.push(seg.to_string());
         }
     }
 
+    if yu_name.is_empty() || source_domain.is_empty() || target_domain.is_empty() {
+        record_unread(ws, span, rest, "喻未言其名或所自所至");
+        return;
+    }
     let ledger = YuDualLedger {
         yu_name,
         source_domain,
@@ -3421,16 +3635,16 @@ fn handle_lilu(
             if let Some(sp) = ws.exec_decls.get_mut(&exec_name) {
                 sp.promoted_to_yong = true;
             }
-            let discharge = ws.exec_decls.values().all(|e| e.promoted_to_yong);
             run_action(
                 ws,
                 GlyphAction::WallEvent {
                     glyph: String::from("用"),
                     span,
                     added_taint: WallTaint::pure_s1(),
-                    discharge_eff: discharge,
+                    // The promotion is stated, and its proof has not been checked: Eff stays.
+                    discharge_eff: false,
                     error_code: None,
-                    verdict: EpistemicVerdict::Ding,
+                    verdict: EpistemicVerdict::Wei,
                     yuan_stance: None,
                     chronicle: Some(ChronicleRecord {
                         epoch: String::from("升格"),
@@ -3445,16 +3659,17 @@ fn handle_lilu(
                 GlyphAction::ClaimOrGoal {
                     glyph: String::from("律"),
                     span,
-                    claim_id: name,
-                    verdict: EpistemicVerdict::Ding,
-                    polarity: InfoPolarity::RefineSplit,
-                    detail: format!("{} 按正耗条件预演，证明以独立核验为准", exec_name),
+                    claim_id: name.clone(),
+                    verdict: EpistemicVerdict::Wei,
+                    polarity: InfoPolarity::ModalDefer,
+                    detail: format!("{} 按正耗条件预演，证明未核", exec_name),
                     push_goal: None,
                     discharge_goal: None,
                     error_code: None,
                     pronoun_candidates: Vec::new(),
                 },
             );
+            ws.unchecked_claims.push(name);
             return;
         } else {
             // Never run a simulated countdown for an unrecognised promotion.
@@ -3501,14 +3716,14 @@ fn handle_lilu(
         return;
     }
 
-    // 4. Standard Track A theorem goal open -> proof discharge
+    // 4. Open the goal and leave it open: this engine reads proof text and checks no proof.
     run_action(
         ws,
         GlyphAction::ClaimOrGoal {
             glyph: String::from("立律"),
             span,
             claim_id: format!("目标:{}", name),
-            verdict: EpistemicVerdict::Ding,
+            verdict: EpistemicVerdict::Wei,
             polarity: InfoPolarity::IntroduceExtend,
             detail: trim_end_punct(prop_s).to_string(),
             push_goal: Some(name.clone()),
@@ -3524,17 +3739,17 @@ fn handle_lilu(
                 arm_index: 0,
                 label: String::from("左枝"),
                 guard: String::from("构造左支"),
-                verdict: EpistemicVerdict::Ding,
-                discharged: true,
-                detail: String::from("左支自同而定"),
+                verdict: EpistemicVerdict::Wei,
+                discharged: false,
+                detail: String::from("左支未核"),
             },
             CoprodArm {
                 arm_index: 1,
                 label: String::from("右枝"),
                 guard: String::from("构造右支"),
-                verdict: EpistemicVerdict::Ding,
-                discharged: true,
-                detail: String::from("右支自同而定"),
+                verdict: EpistemicVerdict::Wei,
+                discharged: false,
+                detail: String::from("右支未核"),
             },
         ];
         run_action(
@@ -3549,26 +3764,42 @@ fn handle_lilu(
         );
     }
 
+    let detail = if trim_end_punct(proof_body).trim_end_matches('毕').trim().is_empty() {
+        format!("定理「{}」未附证明", name)
+    } else {
+        format!("定理「{}」之证明未核", name)
+    };
     run_action(
         ws,
         GlyphAction::ClaimOrGoal {
             glyph: String::from("毕"),
             span,
             claim_id: name.clone(),
-            verdict: EpistemicVerdict::Ding,
-            polarity: InfoPolarity::Conservative,
-            detail: format!("定理「{}」证毕", name),
+            verdict: EpistemicVerdict::Wei,
+            polarity: InfoPolarity::ModalDefer,
+            detail,
             push_goal: None,
-            discharge_goal: Some(name),
+            discharge_goal: None,
             error_code: None,
             pronoun_candidates: Vec::new(),
         },
     );
+    ws.unchecked_claims.push(name);
 }
 
 // ============================================================================
 // Persistent Multi-Session `SeedEngine` (`Ops 0..15`)
 // ============================================================================
+
+/// Unwrap an input, or return the reply that says it is missing.
+macro_rules! need {
+    ($input:expr) => {
+        match $input {
+            Ok(value) => value,
+            Err(reply) => return reply,
+        }
+    };
+}
 
 pub struct SeedEngine {
     pub sessions: BTreeMap<String, SessionWorkspace>,
@@ -3647,16 +3878,34 @@ impl SeedEngine {
 
     /// `Op 10`: `session_update_text` — emits open, lossless `FullGlyphDelta`s (zero 2 B/glyph compression!).
     fn op10_session_update_text(&mut self, session_id: &str, req: &V) -> Vec<u8> {
-        let text = req.str("text").or_else(|| req.str("source")).unwrap_or("");
+        let Some(text) = req.str("text").or_else(|| req.str("source")) else {
+            return unjudged_reply("MISSING_TEXT", "text");
+        };
+        // An option with a misspelled name would otherwise be passed over in silence.
+        if let V::Object(map) = req {
+            if let Some(key) = map.keys().find(|k| !UPDATE_KEYS.contains(&k.as_str())) {
+                return unjudged_reply("UNKNOWN_OPTION", key);
+            }
+        }
         let include_zoom_micro = req.get("include_zoom_micro").and_then(|v| v.bool()).unwrap_or(true);
-        let opts = UpdateOptions::from_json(req);
+        let opts = match UpdateOptions::from_json(req) {
+            Ok(opts) => opts,
+            Err(code) => {
+                let input = if code == "INVALID_YUAN_FORBIDS" { "yuan_forbids" } else { "valuations" };
+                return unjudged_reply(code, input);
+            }
+        };
 
         let ws = self.get_or_create_session(session_id);
         update_session_text(ws, text, &opts);
 
         let view = ws.slab.view();
         let frames = view.frames();
-        let overall_verdict = compute_overall_verdict(frames, &ws.error_codes);
+        let overall_verdict = compute_overall_verdict(
+            frames,
+            &ws.error_codes,
+            !ws.unread_clauses.is_empty() || !ws.unchecked_claims.is_empty(),
+        );
 
         let precond_verdicts: Vec<V> = frames
             .iter()
@@ -3746,6 +3995,28 @@ impl SeedEngine {
             ("canon_version", V::from(CANON_VERSION)),
             ("trace_model", V::from("FullGlyphDelta")),
             ("verdict", V::from(overall_verdict.glyph())),
+            // This op reads proof text. Checking a proof is the kernel's work, not done here.
+            ("proof_checked", V::Bool(false)),
+            (
+                "unchecked_claims",
+                V::Array(ws.unchecked_claims.iter().cloned().map(V::String).collect()),
+            ),
+            // A standing prohibition may name things this text does not have, so this is only reported.
+            (
+                "unmatched_forbids",
+                V::Array(
+                    opts.yuan_forbids
+                        .iter()
+                        .filter(|name| !view.world().objects.contains_key(*name))
+                        .cloned()
+                        .map(V::String)
+                        .collect(),
+                ),
+            ),
+            (
+                "unread_clauses",
+                V::Array(ws.unread_clauses.iter().cloned().map(V::String).collect()),
+            ),
             (
                 "error_codes",
                 V::Array(ws.error_codes.iter().cloned().map(V::String).collect()),
@@ -4036,7 +4307,7 @@ impl SeedEngine {
                 let prior_w: Result<Vec<BigRat>, &'static str> = req
                     .list("prior")
                     .iter()
-                    .map(|v| BigRat::from_decimal_or_frac(v.string().unwrap_or("0")))
+                    .map(|v| crate::diff_ring::parse_rat_json(v).map_err(|e| e.code))
                     .collect();
                 let rows_res: Result<Vec<RatFinDist>, &'static str> = req
                     .list("kernel_rows")
@@ -4046,7 +4317,7 @@ impl SeedEngine {
                             .array()
                             .unwrap_or(&[])
                             .iter()
-                            .map(|c| BigRat::from_decimal_or_frac(c.string().unwrap_or("0")))
+                            .map(|c| crate::diff_ring::parse_rat_json(c).map_err(|e| e.code))
                             .collect();
                         RatFinDist::new(labels_y.clone(), ws?)
                     })
@@ -4087,7 +4358,10 @@ impl SeedEngine {
                     let state_label = item.str("state_label").unwrap_or("").to_string();
                     let coarse_obs = item.str("coarse_obs").unwrap_or("").to_string();
                     let action_history = json_extract_strings(item, "action_history");
-                    let outcome_live = item.flag("outcome_live");
+                    // An outcome nobody recorded is not a failed one.
+                    let Some(outcome_live) = item.get("outcome_live").and_then(|x| x.bool()) else {
+                        return unjudged_reply("MISSING_INPUT", "traces.outcome_live");
+                    };
                     let mut constituent_slices = Vec::new();
                     if let Some(V::Object(map)) = item.get("constituent_slices") {
                         for (k, v) in map {
@@ -4173,7 +4447,10 @@ impl SeedEngine {
                     });
                 }
 
-                let cover_opt = parse_cover_site_json(req.get("gluing_cover"));
+                let cover_opt = match parse_cover_site_json(req.get("gluing_cover")) {
+                    Ok(cover) => cover,
+                    Err(code) => return unjudged_reply(code, "gluing_cover"),
+                };
 
                 match crate::yu_functor::calibrate_intersubjective_mirror(
                     &shared_base_dims,
@@ -4231,9 +4508,9 @@ impl SeedEngine {
 
         match mode {
             "spacelike_claim" => {
-                let dag = CausalPosetDag::from_json(req);
-                let a = req.str("a").unwrap_or("A");
-                let b = req.str("b").unwrap_or("B");
+                let a = need!(need_str(req, "a"));
+                let b = need!(need_str(req, "b"));
+                let dag = need!(need_dag(req, &[a, b]));
                 let res = dag.check_spacelike_claim(a, b);
                 let w_json = res.to_json();
                 run_action(
@@ -4272,25 +4549,9 @@ impl SeedEngine {
                 .into_bytes()
             }
             "spacelike_footprints" => {
-                let dag = CausalPosetDag::from_json(req);
-                let act_a = req
-                    .get("action_a")
-                    .map(|v| FramedActionSpec::from_json(v, "actA"))
-                    .unwrap_or_else(|| FramedActionSpec {
-                        name: String::from("actA"),
-                        event: String::from("A"),
-                        read_slots: BTreeSet::new(),
-                        write_slots: BTreeSet::new(),
-                    });
-                let act_b = req
-                    .get("action_b")
-                    .map(|v| FramedActionSpec::from_json(v, "actB"))
-                    .unwrap_or_else(|| FramedActionSpec {
-                        name: String::from("actB"),
-                        event: String::from("B"),
-                        read_slots: BTreeSet::new(),
-                        write_slots: BTreeSet::new(),
-                    });
+                let act_a = need!(need_action(req, "action_a"));
+                let act_b = need!(need_action(req, "action_b"));
+                let dag = need!(need_dag(req, &[&act_a.event, &act_b.event]));
                 let res = dag.check_spacelike_footprints_commute(&act_a, &act_b);
                 let w_json = res.to_json();
                 run_action(
@@ -4328,10 +4589,10 @@ impl SeedEngine {
                 .into_bytes()
             }
             "proper_time" => {
-                let dag = CausalPosetDag::from_json(req);
-                let a = req.str("a").unwrap_or("A");
-                let b = req.str("b").unwrap_or("B");
-                let c = req.str("c").unwrap_or("C");
+                let a = need!(need_str(req, "a"));
+                let b = need!(need_str(req, "b"));
+                let c = need!(need_str(req, "c"));
+                let dag = need!(need_dag(req, &[a, b, c]));
                 match dag.verify_reverse_triangle(a, b, c) {
                     Some(pt) => {
                         let w_json = pt.to_json();
@@ -4349,7 +4610,7 @@ impl SeedEngine {
                     }
                     None => json::stringify(&V::object(&[
                         ("ok", V::Bool(false)),
-                        ("verdict", V::from("缺")),
+                        ("verdict", V::from(EpistemicVerdict::Wei.glyph())),
                         ("error_code", V::from("PROPER_TIME_UNORDERED_OR_CYCLE")),
                     ]))
                     .into_bytes(),
@@ -4554,7 +4815,7 @@ impl SeedEngine {
                         ws,
                         "导",
                         "f7:diff_ring_err",
-                        EpistemicVerdict::Bei,
+                        f7_error_verdict(err.code),
                         InfoPolarity::ShockConflict,
                         None,
                         Some(String::from(err.code)),
@@ -4563,7 +4824,7 @@ impl SeedEngine {
                         vec![
                             ("ok", V::Bool(false)),
                             ("mode", V::from("diff_ring")),
-                            ("verdict", V::from("悖")),
+                            ("verdict", V::from(f7_error_verdict(err.code).glyph())),
                             ("error_code", V::from(err.code)),
                             ("detail", V::String(err.detail)),
                         ],
@@ -4612,7 +4873,7 @@ impl SeedEngine {
                         ws,
                         "指",
                         "f7:exp_err",
-                        EpistemicVerdict::Bei,
+                        f7_error_verdict(err.code),
                         InfoPolarity::ShockConflict,
                         None,
                         Some(String::from(err.code)),
@@ -4621,7 +4882,7 @@ impl SeedEngine {
                         vec![
                             ("ok", V::Bool(false)),
                             ("mode", V::from("exp")),
-                            ("verdict", V::from("悖")),
+                            ("verdict", V::from(f7_error_verdict(err.code).glyph())),
                             ("error_code", V::from(err.code)),
                             ("detail", V::String(err.detail)),
                         ],
@@ -4672,7 +4933,7 @@ impl SeedEngine {
                         ws,
                         "取对",
                         "f7:log_err",
-                        EpistemicVerdict::Bei,
+                        f7_error_verdict(err.code),
                         InfoPolarity::ShockConflict,
                         None,
                         Some(String::from(err.code)),
@@ -4681,7 +4942,7 @@ impl SeedEngine {
                         vec![
                             ("ok", V::Bool(false)),
                             ("mode", V::from("log")),
-                            ("verdict", V::from("悖")),
+                            ("verdict", V::from(f7_error_verdict(err.code).glyph())),
                             ("error_code", V::from(err.code)),
                             ("detail", V::String(err.detail)),
                         ],
@@ -4730,7 +4991,7 @@ impl SeedEngine {
                         ws,
                         "指",
                         "f7:eta_star_err",
-                        EpistemicVerdict::Bei,
+                        f7_error_verdict(err.code),
                         InfoPolarity::ShockConflict,
                         None,
                         Some(String::from(err.code)),
@@ -4739,7 +5000,7 @@ impl SeedEngine {
                         vec![
                             ("ok", V::Bool(false)),
                             ("mode", V::from("eta_star")),
-                            ("verdict", V::from("悖")),
+                            ("verdict", V::from(f7_error_verdict(err.code).glyph())),
                             ("error_code", V::from(err.code)),
                             ("detail", V::String(err.detail)),
                         ],
@@ -4791,7 +5052,7 @@ impl SeedEngine {
                         ws,
                         "取对",
                         "f7:kl_div_err",
-                        EpistemicVerdict::Bei,
+                        f7_error_verdict(err.code),
                         InfoPolarity::ShockConflict,
                         None,
                         Some(String::from(err.code)),
@@ -4800,7 +5061,7 @@ impl SeedEngine {
                         vec![
                             ("ok", V::Bool(false)),
                             ("mode", V::from("kl_div")),
-                            ("verdict", V::from("悖")),
+                            ("verdict", V::from(f7_error_verdict(err.code).glyph())),
                             ("error_code", V::from(err.code)),
                             ("detail", V::String(err.detail)),
                         ],
@@ -4876,7 +5137,7 @@ impl SeedEngine {
                         ws,
                         "逼",
                         "f7:compare_err",
-                        EpistemicVerdict::Bei,
+                        f7_error_verdict(err.code),
                         InfoPolarity::ShockConflict,
                         None,
                         Some(String::from(err.code)),
@@ -4885,7 +5146,7 @@ impl SeedEngine {
                         vec![
                             ("ok", V::Bool(false)),
                             ("mode", V::from("compare")),
-                            ("verdict", V::from("悖")),
+                            ("verdict", V::from(f7_error_verdict(err.code).glyph())),
                             ("error_code", V::from(err.code)),
                             ("detail", V::String(err.detail)),
                         ],
@@ -4955,7 +5216,7 @@ impl SeedEngine {
                         ws,
                         "逼",
                         "f7:compare_eta_star_err",
-                        EpistemicVerdict::Bei,
+                        f7_error_verdict(err.code),
                         InfoPolarity::ShockConflict,
                         None,
                         Some(String::from(err.code)),
@@ -4964,7 +5225,7 @@ impl SeedEngine {
                         vec![
                             ("ok", V::Bool(false)),
                             ("mode", V::from("compare_eta_star")),
-                            ("verdict", V::from("悖")),
+                            ("verdict", V::from(f7_error_verdict(err.code).glyph())),
                             ("error_code", V::from(err.code)),
                             ("detail", V::String(err.detail)),
                         ],
@@ -5037,7 +5298,7 @@ impl SeedEngine {
                         ws,
                         "逼",
                         "f7:compare_kl_err",
-                        EpistemicVerdict::Bei,
+                        f7_error_verdict(err.code),
                         InfoPolarity::ShockConflict,
                         None,
                         Some(String::from(err.code)),
@@ -5046,7 +5307,7 @@ impl SeedEngine {
                         vec![
                             ("ok", V::Bool(false)),
                             ("mode", V::from("compare_kl")),
-                            ("verdict", V::from("悖")),
+                            ("verdict", V::from(f7_error_verdict(err.code).glyph())),
                             ("error_code", V::from(err.code)),
                             ("detail", V::String(err.detail)),
                         ],
@@ -5068,14 +5329,8 @@ impl SeedEngine {
 
         match mode {
             "commute" => {
-                let a = req
-                    .get("a")
-                    .and_then(|v| QMat::from_json(v).ok())
-                    .unwrap_or_else(pauli_x);
-                let b = req
-                    .get("b")
-                    .and_then(|v| QMat::from_json(v).ok())
-                    .unwrap_or_else(pauli_z);
+                let a = need!(need_qmat(req, "a"));
+                let b = need!(need_qmat(req, "b"));
                 match check_commute(&a, &b) {
                     Ok(rep) => {
                         let w_json = rep.to_json();
@@ -5126,18 +5381,9 @@ impl SeedEngine {
                 }
             }
             "luders_measure" => {
-                let rho = req
-                    .get("rho")
-                    .and_then(|v| QMat::from_json(v).ok())
-                    .unwrap_or_else(plus_state);
-                let p0 = req
-                    .get("proj0")
-                    .and_then(|v| QMat::from_json(v).ok())
-                    .unwrap_or_else(proj_z0);
-                let p1 = req
-                    .get("proj1")
-                    .and_then(|v| QMat::from_json(v).ok())
-                    .unwrap_or_else(proj_z1);
+                let rho = need!(need_qmat(req, "rho"));
+                let p0 = need!(need_qmat(req, "proj0"));
+                let p1 = need!(need_qmat(req, "proj1"));
                 match apply_luders_measurement(&rho, &p0, &p1) {
                     Ok(rep) => {
                         let w_json = rep.to_json();
@@ -5198,18 +5444,12 @@ impl SeedEngine {
                 }
             }
             "commutant_boundary" => {
-                let local_op = req
-                    .get("local_op")
-                    .and_then(|v| QMat::from_json(v).ok())
-                    .unwrap_or_else(pauli_x);
-                let rho4 = req
-                    .get("rho4")
-                    .and_then(|v| QMat::from_json(v).ok())
-                    .unwrap_or_else(mixed_a_with_env1);
+                let local_op = need!(need_qmat(req, "local_op"));
+                let rho4 = need!(need_qmat(req, "rho4"));
                 let kraus = {
                     let raw = req.list("kraus");
                     if raw.is_empty() {
-                        env_reset_kraus().unwrap_or_default()
+                        return unjudged_reply("MISSING_INPUT", "kraus");
                     } else {
                         let mut ks = Vec::with_capacity(raw.len());
                         for k in raw {
@@ -5303,15 +5543,11 @@ impl SeedEngine {
                 .into_bytes(),
             },
             "seq_prod" => {
-                let g = req
-                    .get("sqrt_g")
-                    .and_then(|v| QMat::from_json(v).ok())
-                    .unwrap_or_else(proj_z0);
-                let e0 = req
-                    .get("e0")
-                    .and_then(|v| QMat::from_json(v).ok())
-                    .unwrap_or_else(|| g.clone());
-                let steps = req.get("steps").and_then(|v| v.usize().ok()).unwrap_or(2);
+                let g = need!(need_qmat(req, "sqrt_g"));
+                let e0 = need!(need_qmat(req, "e0"));
+                let Some(steps) = req.get("steps").and_then(|v| v.usize().ok()) else {
+                    return unjudged_reply("MISSING_INPUT", "steps");
+                };
                 let dual = vec![proj_z0(), proj_z1()];
                 match run_seq_prod_chain(&g, &dual, &e0, steps) {
                     Ok(rep) => {
@@ -5351,9 +5587,10 @@ impl SeedEngine {
                 }
             }
             "petz_recovery" => {
-                let prior_p = BigRat::from_decimal_or_frac(req.str("prior_p").unwrap_or("1/2"))
-                    .unwrap_or_else(|_| BigRat::from_decimal_or_frac("1/2").unwrap());
-                let state_kind = req.str("state_kind").unwrap_or("plus");
+                let Ok(prior_p) = BigRat::from_decimal_or_frac(need!(need_str(req, "prior_p"))) else {
+                    return unjudged_reply("INVALID_RATIONAL", "prior_p");
+                };
+                let state_kind = need!(need_str(req, "state_kind"));
                 let req_pinsker = req.flag("request_classical_pinsker");
                 match check_petz_recovery(prior_p, state_kind, req_pinsker) {
                     Ok(rep) => {
@@ -5411,28 +5648,27 @@ impl SeedEngine {
     }
 }
 
-fn resolve_wen_qmat(label: &str) -> QMat {
+/// `None` for a name we do not know. The identity would commute with everything.
+fn resolve_wen_qmat(label: &str) -> Option<QMat> {
     if let Some(m) = named_matrix(label) {
-        return m;
+        return Some(m);
     }
-    if label.contains("横") || label.contains("甲") {
-        pauli_x()
-    } else if label.contains("纵") || label.contains("丙") {
-        pauli_z()
-    } else if label.contains("中") || label.contains("乙") {
-        crate::quantum_f6::pauli_y()
-    } else if label.contains("分") {
-        crate::quantum_f6::hadamard()
-    } else if label.contains("零投") {
-        proj_z0()
-    } else if label.contains("一投") {
-        proj_z1()
-    } else {
-        QMat::identity(2)
-    }
+    Some(match label {
+        "横" | "横旋" => pauli_x(),
+        "纵" | "纵旋" => pauli_z(),
+        "中" | "中旋" => crate::quantum_f6::pauli_y(),
+        "分" | "分束" => crate::quantum_f6::hadamard(),
+        "零投" => proj_z0(),
+        "一投" => proj_z1(),
+        _ => return None,
+    })
 }
 
-fn compute_overall_verdict(frames: &[FullGlyphDelta], error_codes: &[String]) -> EpistemicVerdict {
+fn compute_overall_verdict(
+    frames: &[FullGlyphDelta],
+    error_codes: &[String],
+    unread_or_unchecked: bool,
+) -> EpistemicVerdict {
     if error_codes.iter().any(|c| {
         c == "E-WALL4-STRATA" || c == "E-TOTALITY-LEAK" || c == ERROR_YU_BEYOND_BOUND
     }) {
@@ -5441,13 +5677,109 @@ fn compute_overall_verdict(frames: &[FullGlyphDelta], error_codes: &[String]) ->
     if error_codes.iter().any(|c| c == "E-WEN4-PRONOUN-AMBIG" || c == "E-EXEC-UNSUPPORTED") {
         return EpistemicVerdict::Que;
     }
-    if frames.is_empty() {
-        return EpistemicVerdict::Que;
-    }
-    if let Some(last) = frames.last() {
+    let Some(last) = frames.last() else {
+        return EpistemicVerdict::Wei;
+    };
+    let positive = |v: EpistemicVerdict| {
+        matches!(v, EpistemicVerdict::Ding | EpistemicVerdict::Bi | EpistemicVerdict::Tui)
+    };
+    if !positive(last.verdict) {
         return last.verdict;
     }
-    EpistemicVerdict::Ding
+    // A positive last sentence speaks for the text only when every sentence before it held.
+    // Otherwise the text gets the worst verdict found in it, or `未` for what was left open.
+    let worst = frames
+        .iter()
+        .map(|f| f.verdict)
+        .filter(|v| !positive(*v))
+        .max_by_key(|v| crate::precond::verdict_severity(*v));
+    let refused = error_codes.iter().any(|c| {
+        c == "BRACKET_FORBIDDEN"
+            || !frames.iter().any(|f| f.delta_info.error_code.as_ref() == Some(c))
+    });
+    match worst {
+        Some(v) => v,
+        None if refused || unread_or_unchecked => EpistemicVerdict::Wei,
+        None => last.verdict,
+    }
+}
+
+/// An input we could not read leaves the question open. A domain guard refutes the request.
+fn f7_error_verdict(code: &str) -> EpistemicVerdict {
+    if code.starts_with("DOMAIN_GUARD") || code == "DIFF_EQUIV_MISMATCH" {
+        EpistemicVerdict::Bei
+    } else {
+        EpistemicVerdict::Wei
+    }
+}
+
+/// The reply when an input is missing or unreadable: an error, and the verdict `未`.
+fn unjudged_reply(code: &str, input: &str) -> Vec<u8> {
+    json::stringify(&V::object(&[
+        ("ok", V::Bool(false)),
+        ("verdict", V::from(EpistemicVerdict::Wei.glyph())),
+        ("error_code", V::from(code)),
+        ("input", V::from(input)),
+    ]))
+    .into_bytes()
+}
+
+/// A matrix the caller must supply. A stand-in would answer a question nobody asked.
+fn need_qmat(req: &V, key: &str) -> Result<QMat, Vec<u8>> {
+    match req.get(key) {
+        None | Some(V::Null) => Err(unjudged_reply("MISSING_INPUT", key)),
+        Some(v) => QMat::from_json(v).map_err(|code| unjudged_reply(code, key)),
+    }
+}
+
+fn need_str<'a>(req: &'a V, key: &str) -> Result<&'a str, Vec<u8>> {
+    req.str(key)
+        .filter(|s| !s.trim().is_empty())
+        .ok_or_else(|| unjudged_reply("MISSING_INPUT", key))
+}
+
+/// The causal order as sent. A dropped edge would make two events look separate.
+fn need_dag(req: &V, asked: &[&str]) -> Result<CausalPosetDag, Vec<u8>> {
+    let strings = |v: &V| v.string().is_some();
+    let events_ok = match req.get("events") {
+        None => true,
+        Some(v) => v.array().is_ok_and(|items| items.iter().all(strings)),
+    };
+    if !events_ok {
+        return Err(unjudged_reply("INVALID_EVENTS", "events"));
+    }
+    let Some(edges) = req.get("edges") else {
+        return Err(unjudged_reply("MISSING_INPUT", "edges"));
+    };
+    let edges_ok = edges.array().is_ok_and(|items| {
+        items.iter().all(|e| match e.array() {
+            Ok(pair) => pair.len() == 2 && pair.iter().all(strings),
+            Err(_) => e.str("src").is_some() && e.str("dst").is_some(),
+        })
+    });
+    if !edges_ok {
+        return Err(unjudged_reply("INVALID_EDGES", "edges"));
+    }
+    let dag = CausalPosetDag::from_json(req);
+    if asked.iter().any(|x| !dag.events.contains(*x)) {
+        return Err(unjudged_reply("UNKNOWN_EVENT", "events"));
+    }
+    Ok(dag)
+}
+
+fn need_action(req: &V, key: &str) -> Result<FramedActionSpec, Vec<u8>> {
+    let Some(v) = req.get(key) else {
+        return Err(unjudged_reply("MISSING_INPUT", key));
+    };
+    let slots_ok = ["read_slots", "write_slots"].iter().all(|k| {
+        v.get(k)
+            .and_then(|x| x.array().ok())
+            .is_some_and(|items| items.iter().all(|x| x.string().is_some()))
+    });
+    if v.str("event").is_none() || !slots_ok {
+        return Err(unjudged_reply("INVALID_ACTION", key));
+    }
+    Ok(FramedActionSpec::from_json(v, key))
 }
 
 /// Public helper for programmatic `PrecondNode` verification & testing (used in `P-ORTHO-DOMAIN`).
@@ -5479,23 +5811,30 @@ fn json_extract_strings(v: &V, key: &str) -> Vec<String> {
     out
 }
 
-fn parse_cover_site_json(raw: Option<&V>) -> Option<crate::coprod_cover::CoverSiteInput> {
-    let cv = raw?;
-    if matches!(cv, V::Null) {
-        return None;
-    }
+/// `Ok(None)` when no cover was sent. A cover that cannot be read is an error, never an easier cover.
+fn parse_cover_site_json(
+    raw: Option<&V>,
+) -> Result<Option<crate::coprod_cover::CoverSiteInput>, &'static str> {
+    let cv = match raw {
+        None | Some(V::Null) => return Ok(None),
+        Some(cv) => cv,
+    };
     let atlas_id = cv.str("atlas_id").unwrap_or("覆::互镜").to_string();
+    let list = |key: &str| {
+        cv.get(key).and_then(|v| v.array().ok()).ok_or("INVALID_COVER_SITE")
+    };
+    if list("values")?.iter().any(|v| v.string().is_none()) || list("patches")?.is_empty() {
+        return Err("INVALID_COVER_SITE");
+    }
     let values = json_extract_strings(cv, "values");
-    let raw_patches = cv.list("patches");
+    let raw_patches = list("patches")?;
     let mut patches = Vec::with_capacity(raw_patches.len());
     for p in raw_patches {
         let name = p.str("name").unwrap_or("片").to_string();
         let raw_valid = p.list("local_valid");
         let mut local_valid = Vec::with_capacity(raw_valid.len());
         for x in raw_valid {
-            if let Ok(idx) = x.usize() {
-                local_valid.push(idx);
-            }
+            local_valid.push(x.usize().map_err(|_| "INVALID_COVER_PATCH")?);
         }
         patches.push(crate::coprod_cover::CoverPatch {
             name,
@@ -5503,15 +5842,21 @@ fn parse_cover_site_json(raw: Option<&V>) -> Option<crate::coprod_cover::CoverSi
             wall: WallTaint::pure_s1(),
         });
     }
-    let raw_overlaps = cv.list("overlaps");
+    let raw_overlaps = list("overlaps")?;
     let mut overlaps = Vec::with_capacity(raw_overlaps.len());
     for o in raw_overlaps {
-        let src = o.get("src").and_then(|x| x.usize().ok()).unwrap_or(0);
-        let dst = o.get("dst").and_then(|x| x.usize().ok()).unwrap_or(0);
+        let end = |key: &str| {
+            o.get(key)
+                .and_then(|x| x.usize().ok())
+                .filter(|&i| i < patches.len())
+                .ok_or("INVALID_COVER_OVERLAP")
+        };
+        let (src, dst) = (end("src")?, end("dst")?);
         let label = o.str("label").unwrap_or("重").to_string();
-        let constraint = match o.str("constraint").unwrap_or("eq") {
-            "neq" => crate::coprod_cover::OverlapConstraint::NotEqual,
-            _ => crate::coprod_cover::OverlapConstraint::Equal,
+        let constraint = match o.str("constraint") {
+            Some("neq") => crate::coprod_cover::OverlapConstraint::NotEqual,
+            Some("eq") => crate::coprod_cover::OverlapConstraint::Equal,
+            _ => return Err("INVALID_COVER_OVERLAP"),
         };
         overlaps.push(crate::coprod_cover::CoverOverlap {
             src,
@@ -5520,10 +5865,10 @@ fn parse_cover_site_json(raw: Option<&V>) -> Option<crate::coprod_cover::CoverSi
             label,
         });
     }
-    Some(crate::coprod_cover::CoverSiteInput {
+    Ok(Some(crate::coprod_cover::CoverSiteInput {
         atlas_id,
         patches,
         values,
         overlaps,
-    })
+    }))
 }

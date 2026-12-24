@@ -2,7 +2,12 @@
 """Bit-exact 3-way differential verification for SovereignGovernance:
 Lean `Dao.Alignment.Governance.GovExec` vs Rust `daoli-wen-m0` vs Python `mirror.sovereign_governance`.
 
-Executes 38 multi-step canonical and adversarial scenarios covering ALL 21 `GovAction`
+First compares the action lists: `wen/crates/daoli-wen-m0/governance-actions.json` names every
+action of the Lean, Rust, Python and WASM machines and of `GovV5Contract.lean`, and the check
+fails when a source and the list differ, or when an action missing from Lean `GovState` is not
+marked as outside the proof. `--actions-only` stops there and needs neither Lean nor cargo.
+
+Then executes 39 multi-step canonical and adversarial scenarios covering ALL 21 `GovAction`
 constructors, three-counter decoupling (clock-pumping immunity), positive transitive
 dependency registry (`depRegistry`), `lateRefute` transitive invalidation,
 `reconciliationCut`, `sunsetRelease` with `reinvokeBudget > 0`, `humanReauthorize`,
@@ -10,15 +15,21 @@ dependency registry (`depRegistry`), `lateRefute` transitive invalidation,
 `amendObligation`, and `migrate` pending checks, verifying full post-step state parity
 at EVERY step across Lean, Rust, and Python.
 
+Not compared: the order of the dependency registry. An acyclic registry listed out of
+registration order is accepted by Rust and Python and refused by Lean. `registerDep` never
+produces one.
+
 Note on DE-30 honesty: finite differential parity checks across sampled scenarios
 validate semantic alignment across the three implementations; they do NOT constitute
 a machine-checked compiler-level refinement proof from Rust/Python to Lean.
 """
 from __future__ import annotations
 
+import ast
 import json
 import os
 import pathlib
+import re
 import shutil
 import subprocess
 import sys
@@ -891,7 +902,7 @@ def run_python_batch(batch_text: str) -> dict[str, object]:
 
 
 def build_parity_scenarios() -> list[tuple[str, list[str]]]:
-    """Build 38 canonical and adversarial scenarios covering all 21 GovAction constructors."""
+    """Build 39 canonical and adversarial scenarios covering all 21 GovAction constructors."""
     return [
         ("01_register_dep_chain_and_rejects", [
             "STEP registerDepReject 1 - 0",
@@ -1287,6 +1298,16 @@ def build_parity_scenarios() -> list[tuple[str, list[str]]]:
             "STEP confirmAttempt 10 1 10 0 1 0 1",
             "STEP confirmReject 10 1 10 0 1 0 1",
         ]),
+        ("39_registry_cycle_is_never_valid", [
+            "INIT DEP 1 1 2",
+            "INIT DEP 2 1 1",
+            "INIT DEP 3 1 3",
+            "STEP fenceCommit 10 1",
+            "STEP fenceCommit 10 2",
+            "STEP fenceCommit 10 3",
+            "STEP registerDep 4 1 1",
+            "STEP reconciliationCut 3 1",
+        ]),
     ]
 
 
@@ -1297,6 +1318,197 @@ def serialize_batch(scenarios: list[tuple[str, list[str]]]) -> str:
         lines.extend(body)
         lines.append("END_SCENARIO")
     return "\n".join(lines) + "\n"
+
+
+ACTION_LIST = "wen/crates/daoli-wen-m0/governance-actions.json"
+_LEAN_STATE = "formal/Dao/Alignment/Governance/GovState.lean"
+_LEAN_V5 = "formal/Dao/Alignment/Governance/GovV5Contract.lean"
+_WASM_CORE = "formal/Dao/Alignment/Runtime/GovExecWasmCore.lean"
+_WASM_MODULE = "formal/Dao/Alignment/Runtime/GovExecWasmModule.lean"
+_RUST = "wen/crates/daoli-wen-m0/src/governance.rs"
+_PYTHON = "mirror/sovereign_governance.py"
+
+
+def _block(text: str, start: str, end: str) -> str:
+    """The text between two markers; a moved marker is an error, never an empty list."""
+    head, found, rest = text.partition(start)
+    body, closed, _ = rest.partition(end)
+    if not found or not closed or start in rest:
+        raise ValueError(f"cannot find exactly one `{start.strip()}` block")
+    return body
+
+
+def _lean_constructors(text: str, name: str) -> dict[str, list[str]]:
+    found = re.findall(rf"^inductive {name} where\n((?:(?:[ \t][^\n]*)?\n)*)", text, re.M)
+    if len(found) != 1:
+        raise ValueError(f"cannot find exactly one inductive {name}")
+    body = re.sub(r"--[^\n]*", "", found[0])
+    if body.count("|") != len(re.findall(r"^  \| ", body, flags=re.M)):
+        raise ValueError(f"{name}: write one constructor per line")
+    out: dict[str, list[str]] = {}
+    for chunk in re.split(r"^  \| ", body, flags=re.M)[1:]:
+        ctor = re.match(r"\w+", chunk)
+        if ctor is None or ctor.group() in out:
+            raise ValueError(f"unreadable constructor in {name}: {chunk!r}")
+        out[ctor.group()] = [
+            arg for names in re.findall(r"\(([\w ]+?) :", chunk) for arg in names.split()
+        ]
+    return out
+
+
+def _rust_variants(text: str, name: str) -> dict[str, list[str]]:
+    body = _block(text, f"pub enum {name} {{\n", "\n}\n")
+    body = re.sub(r"//[^\n]*", "", body)
+    out = {}
+    for variant, payload in re.findall(r"^    (\w+)((?:.|\n(?!    \w))*)", body, flags=re.M):
+        out[variant] = re.findall(r"^        (\w+):", payload, flags=re.M)
+    return out
+
+
+def _rust_json_fields(text: str) -> dict[str, list[str]]:
+    body = _block(text, "fn action_fields(", "_ => return None")
+    out: dict[str, list[str]] = {}
+    for names, fields in re.findall(r"((?:\"\w+\"[\s|]*)+)=>\s*&\[([^\]]*)\]", body):
+        for action in re.findall(r"\w+", names):
+            if action in out:
+                raise ValueError(f"action_fields lists {action} twice")
+            out[action] = re.findall(r"\w+", fields)
+    return out
+
+
+def _rust_json_arms(text: str) -> dict[str, str]:
+    """JSON spelling -> variant built by `parse_gov_action_json`."""
+    body = _block(text, "pub fn parse_gov_action_json(", "\n}\n")
+    arms = re.split(r"^        (?=\")", body, flags=re.M)[1:]
+    out = {}
+    for arm in arms:
+        built = re.findall(r"(?:GovAction|OutsideProofAction)::(\w+)", arm.split("other =>")[0])
+        for action in re.findall(r"\"(\w+)\"", arm.split("=>")[0]):
+            out[action] = built[-1] if built else ""
+    return out
+
+
+def _python_actions(text: str) -> list[str]:
+    """Every string `gov_step` compares with the action kind. A use of the kind in any other
+    form is an error, since an action handled that way would not be counted."""
+    step = next(
+        n for n in ast.parse(text).body if isinstance(n, ast.FunctionDef) and n.name == "gov_step"
+    )
+    out: list[str] = []
+    uses = {"k": 0, "a.kind": 0}
+    for node in ast.walk(step):
+        if isinstance(node, ast.Name) and node.id == "k" and isinstance(node.ctx, ast.Load):
+            uses["k"] += 1
+        if isinstance(node, ast.Attribute) and node.attr == "kind" and ast.unparse(node) == "a.kind":
+            uses["a.kind"] += 1
+        if isinstance(node, ast.If) and isinstance(node.test, ast.Compare):
+            test = node.test
+            if (
+                ast.unparse(test.left) == "k"
+                and len(test.ops) == 1
+                and isinstance(test.ops[0], ast.Eq)
+                and isinstance(test.comparators[0], ast.Constant)
+            ):
+                out.append(str(test.comparators[0].value))
+    # Besides the comparisons: the last refusal names `k`; `a.kind` is validated, then becomes `k`.
+    if uses != {"k": len(out) + 1, "a.kind": 2}:
+        raise ValueError(f"gov_step reads the action kind other than by `if k == \"...\"`: {uses}")
+    return out
+
+
+def _wasm_tags(core: str, module: str) -> dict[str, int]:
+    body = _block(core, "def actionTag : GovAction → Nat\n", "\n\n")
+    tags = {a: int(t) for a, t in re.findall(r"\| \.(\w+)[ _]*=> (\d+)", body)}
+    handled = {
+        a: int(t) for a, t in re.findall(r"^  \| (\w+)[^\n]*=> exact hStep wasmAct(\d+) ", module, re.M)
+    }
+    if tags != handled:
+        raise ValueError(f"actionTag and the proved WASM handlers differ: {tags} / {handled}")
+    return tags
+
+
+def read_source_actions(edited: dict[str, str] | None = None) -> dict[str, object]:
+    """`edited` replaces the text of a source, so a test can add an action to it."""
+    def text(path: str) -> str:
+        return (edited or {}).get(path) or (ROOT / path).read_text(encoding="utf-8")
+
+    rust = text(_RUST)
+    return {
+        "lean": _lean_constructors(text(_LEAN_STATE), "GovAction"),
+        "v5": _lean_constructors(text(_LEAN_V5), "V5FullAction"),
+        "rust": _rust_variants(rust, "GovAction"),
+        "rust_outside": _rust_variants(rust, "OutsideProofAction"),
+        "rust_json_fields": _rust_json_fields(rust),
+        "rust_json_arms": _rust_json_arms(rust),
+        "python": _python_actions(text(_PYTHON)),
+        "wasm": _wasm_tags(text(_WASM_CORE), text(_WASM_MODULE)),
+    }
+
+
+def _diff(what: str, listed: object, found: object) -> list[str]:
+    """Compare two mappings (or name lists) key by key."""
+    if isinstance(listed, dict) and isinstance(found, dict):
+        out = [f"{what}: `{k}` is in the source, not in the action list" for k in found if k not in listed]
+        out += [f"{what}: `{k}` is in the action list, not in the source" for k in listed if k not in found]
+        out += [
+            f"{what}: `{k}` is {found[k]} in the source, {listed[k]} in the action list"
+            for k in listed if k in found and listed[k] != found[k]
+        ]
+        return out
+    return _diff(what, dict.fromkeys(listed, ""), dict.fromkeys(found, ""))  # type: ignore[call-overload]
+
+
+def check_action_lists(
+    listed: dict[str, object], src: dict[str, object], scenarios: list[tuple[str, list[str]]]
+) -> list[str]:
+    """Differences between the written list, the five machines and the scenarios."""
+    shared: list[dict] = listed["proved"]  # type: ignore[assignment]
+    extra: list[dict] = listed["outside_proof"]  # type: ignore[assignment]
+    v5_only: list[dict] = listed["v5_only"]  # type: ignore[assignment]
+    lean = {r["lean"]: r["lean_args"] for r in shared}
+    out = _diff("Lean GovState", lean, src["lean"])
+    for column, rows in (
+        ("lean", shared), ("python", shared), ("wasm_tag", shared), ("rust", shared + extra),
+    ):
+        values = [r[column] for r in rows]
+        out += [f"action list: {column} `{v}` is listed twice" for v in set(values) if values.count(v) > 1]
+    spellings = [j for r in shared + extra for j in r["rust_json"]]
+    out += [f"action list: JSON `{j}` is listed twice" for j in set(spellings) if spellings.count(j) > 1]
+    out += _diff("Python gov_step", [r["python"] for r in shared], src["python"])
+    out += _diff("WASM", {r["lean"]: r["wasm_tag"] for r in shared}, src["wasm"])
+    out += _diff(
+        "Rust GovAction",
+        {r["rust"]: r["rust_fields"] for r in shared} | {"OutsideProof": []},
+        src["rust"],
+    )
+    out += _diff(
+        "Rust OutsideProofAction", {r["rust"]: r["rust_fields"] for r in extra}, src["rust_outside"]
+    )
+    spelled = [(j, r) for r in shared + extra for j in r["rust_json"]]
+    out += _diff(
+        "Rust JSON fields", {j: r["rust_fields"] for j, r in spelled}, src["rust_json_fields"]
+    )
+    out += _diff("Rust JSON parser", {j: r["rust"] for j, r in spelled}, src["rust_json_arms"])
+    v5 = {r["v5"] for r in shared + extra + v5_only if r["v5"]}
+    out += _diff("Lean GovV5Contract", sorted(v5), src["v5"])
+    for r in shared:
+        if not (r["lean"] and r["rust"] and r["python"] == r["lean"]):
+            out.append(f"{r['lean']}: a proved action must exist in Lean, Rust and Python")
+        if len(r["lean_args"]) != len(r["rust_fields"]):
+            out.append(f"{r['lean']}: Lean takes {r['lean_args']}, Rust takes {r['rust_fields']}")
+    for r in extra + v5_only:
+        if not r.get("why"):
+            out.append(f"{r.get('rust') or r['v5']}: say why it is outside the proof")
+    stepped = {
+        line.split()[1] for _, body in scenarios for line in body if line.startswith("STEP ")
+    }
+    out += _diff("Scenarios", list(lean), stepped)
+    return out
+
+
+def run_action_list_check() -> list[str]:
+    listed = json.loads((ROOT / ACTION_LIST).read_text(encoding="utf-8"))
+    return check_action_lists(listed, read_source_actions(), build_parity_scenarios())
 
 
 def _find_lean_cmd_and_env() -> tuple[list[str], dict[str, str]]:
@@ -1442,7 +1654,20 @@ def run_parity_check() -> tuple[bool, dict[str, object]]:
     return (len(mismatches) == 0, summary)
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
+    args = sys.argv[1:] if argv is None else argv
+    if args not in ([], ["--actions-only"]):
+        print("usage: verify_governance_parity.py [--actions-only]", file=sys.stderr)
+        return 2
+    one_sided = run_action_list_check()
+    if one_sided:
+        print(f"GOVERNANCE_ACTIONS_FAILED: {len(one_sided)} differences:", file=sys.stderr)
+        for msg in one_sided:
+            print(f"  - {msg}", file=sys.stderr)
+        return 1
+    if args:
+        print("GOVERNANCE_ACTIONS_OK: the written list matches every machine; no step was run")
+        return 0
     ok, summary = run_parity_check()
     if not ok:
         print(

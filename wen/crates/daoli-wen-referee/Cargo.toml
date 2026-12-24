@@ -2,7 +2,7 @@
 name = "daoli-wen-referee"
 version = "0.1.0"
 edition = "2021"
-license = "UNLICENSED"
+license.workspace = true
 description = "Wen independent referee bridge (证): linearizes pure-LI daoli-wen-li Zi units into frozen daoli-kernel-v2 declarations, verifies DCERTv2 parity, and exports zero-axiom Lean 4."
 
 [lib]

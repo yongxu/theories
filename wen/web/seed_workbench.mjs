@@ -219,7 +219,7 @@ export function renderTokenDiff(doc, container, step) {
   }
   const lines = [
     `词元: ${step.glyph ?? ''} (#${step.token_idx ?? step.idx ?? 0})`,
-    `层级: ${step.stratum ?? 'S1'} · ΔI: ${step.delta_info ?? step.delta_i ?? 'PRESERVE'} · 判后: ${step.verdict_after ?? step.verdict_so_far ?? ''}`,
+    `层级: ${step.stratum ?? '未知'} · ΔI: ${step.delta_info ?? step.delta_i ?? '未知'} · 判后: ${step.verdict_after ?? step.verdict_so_far ?? ''}`,
     `Δ蕴: ${JSON.stringify(step.delta_fiber ?? step.delta_yun ?? {})}`,
     `账本差分: ${JSON.stringify(step.ledger_diff ?? { cursor_focus: step.cursor_focus, cursor_depth: step.cursor_depth, retired: step.retired })}`,
   ];
@@ -300,8 +300,8 @@ export function renderLexiconSidebar(doc, defsEl, guardsEl, evalRes, onUnfold) {
       const btn = el(
         doc,
         'button',
-        { type: 'button', class: d.stratum === 'S2' ? 'lw-badge is-warn' : 'lw-badge is-ok' },
-        `${d.glyph} #${d.rank ?? 0} · ${d.stratum ?? 'S1'} [展开]`,
+        { type: 'button', class: d.stratum === 'S1' ? 'lw-badge is-ok' : 'lw-badge is-warn' },
+        `${d.glyph} #${d.rank ?? 0} · ${d.stratum ?? '层级未知'} [展开]`,
       );
       btn.addEventListener('click', () => onUnfold?.(d.glyph));
       defsEl.append(btn);

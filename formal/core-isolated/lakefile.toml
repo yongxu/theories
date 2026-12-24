@@ -22,3 +22,10 @@ globs = [
 [[lean_lib]]
 name = "DaoClients"
 roots = ["Dao.Test.ReadingClient", "Dao.Test.ResponseClient", "Dao.Test.BookingClient"]
+
+# Built only for the axiom audit (formal/scripts/audit_isolated.py), never by default. The
+# quarantined modules need no Mathlib and carry the same zero-axiom contract. They stay out of
+# DaoZeroAxiomDomains, which is what other packages use.
+[[lean_lib]]
+name = "DaoAudit"
+globs = ["Dao.Test.Audit", "Dao.Alignment.Quarantined.+"]

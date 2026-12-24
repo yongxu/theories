@@ -694,14 +694,14 @@ export function renderSelfProofTimeline(container, result, lang = 'zh') {
   if (!result || typeof result !== 'object') return;
   const isEn = lang === 'en';
   const steps = Array.isArray(result.steps) ? result.steps : [];
-  const allPass = Boolean(result.ok);
+  const allPass = result.ok === true && steps.length > 0;
   const fallbackCount = Number.isInteger(result.fallback_count)
     ? result.fallback_count
     : steps.filter((s) => s.fallback || s.status_label === 'FALLBACK PASS').length;
   const nativeWasmCount = Number.isInteger(result.wasm_native_count)
     ? result.wasm_native_count
     : steps.filter((s) => s.ok && !s.fallback && s.status_label !== 'FALLBACK PASS').length;
-  const allNativeWasm = allPass && fallbackCount === 0;
+  const allNativeWasm = allPass && fallbackCount === 0 && nativeWasmCount === steps.length;
 
   const bannerTitle = allNativeWasm
     ? (isEn
@@ -723,6 +723,10 @@ export function renderSelfProofTimeline(container, result, lang = 'zh') {
     ? (isEn
         ? 'All 5 steps ran locally inside zero-import WebAssembly sandboxes in your browser with zero network calls; per 验 ⊭, passing local self-proof verifies this proof chain right now and never certifies eternal real-world safety.'
         : '全部 5 步计算均在您本机浏览器的零外部导入 WebAssembly 沙箱内完成，零联网、零上传；遵循「验 ⊭」：通过本地自证仅代表当前验证链条无误，永不替现实签发永恒安全证书。')
+    : !allPass
+      ? (isEn
+          ? 'The chain is not verified: a step failed, did not run or returned nothing. See each step.'
+          : '本链未核成：有步骤失败、未运行或没有返回结果，详见各步。')
     : (isEn
         ? '4 core steps ran in zero-import WebAssembly sandboxes; Step 2 honestly fell back to the reference evaluator because wen-sitop.wasm is not bundled in this preview (never impersonating full self-hosted WASM); finite checks never certify eternity (验 ⊭).'
         : '其中 4 步核心验证均在您本机零外部导入 WebAssembly 沙箱内实跑完成；步骤 2 因当前预览包尚未放入 wen-sitop.wasm，诚实降级为同源参考核回退（绝不冒充全量自举 WASM）；且遵循「验 ⊭」，有限测试永不替现实签发永恒安全证书。');
@@ -755,6 +759,15 @@ export function renderSelfProofTimeline(container, result, lang = 'zh') {
     list.append(row);
   }
   container.append(banner, list);
+}
+
+/** The 7-atom text only from a successful run; otherwise a line saying that there is none. */
+export function core7DisplayText(reply, isEn = false) {
+  if (reply?.ok === true && typeof reply.core7_asm === 'string' && reply.core7_asm !== '') return reply.core7_asm;
+  const code = reply?.error ?? 'E-CORE7-UNAVAILABLE';
+  return isEn
+    ? `Not available: this book was not checked, so there is no 7-atom text or certificate summary. (${code})`
+    : `未 · 本卷未得核验结果，没有七字底码或证书摘要可示。（${code}）`;
 }
 
 export function renderScriptureChapter(container, chapter, surfaceMode, opts = {}, lang = 'zh') {
@@ -808,7 +821,9 @@ export function renderScriptureChapter(container, chapter, surfaceMode, opts = {
           `Rust=${vr.rust_verdict?.code ?? '?'} · Wen=${vr.wen_verdict?.code ?? '?'}`),
       ),
       el('div', { class: 'lw-chip-grid' },
-        el('span', { class: 'lw-chip' }, isEn ? 'Independent goal check: passed' : '独立目标校验：通过'),
+        el('span', { class: 'lw-chip' }, ok && vr.goal_origin === 'daoli-goal'
+          ? (isEn ? 'Independent goal check: passed' : '独立目标校验：通过')
+          : (isEn ? 'Independent goal check: not established' : '独立目标校验：未得结果')),
         el('span', { class: 'lw-chip' }, `${isEn ? 'Certificate size' : '证书体积'}: ${vr.dcert_bytes ?? 0} B`),
         vr.dcert_sha256 ? el('span', { class: 'lw-chip is-accent' }, `SHA-256: ${vr.dcert_sha256.slice(0, 16)}…`) : null,
       ),
@@ -1470,8 +1485,10 @@ export function initLivingWorkbench({ runWorker, onToggleAuditMode, getAuditMode
         scriptureVerifyResult = await runWorker({ tab: 'elab', input: ch.wen });
         try {
           const c7 = await runWorker({ tab: 'core7_print', input: { source: ch.wen } });
-          scriptureCore7Text = c7?.core7_asm || '';
-        } catch {}
+          scriptureCore7Text = core7DisplayText(c7, isEn);
+        } catch {
+          scriptureCore7Text = core7DisplayText(null, isEn);
+        }
         renderScriptureView();
       },
       onToggleCore7: async (ch) => {
@@ -1479,7 +1496,7 @@ export function initLivingWorkbench({ runWorker, onToggleAuditMode, getAuditMode
         if (scriptureShowCore7 && !scriptureCore7Text) {
           try {
             const c7 = await runWorker({ tab: 'core7_print', input: { source: ch.wen } });
-            scriptureCore7Text = c7?.core7_asm || '';
+            scriptureCore7Text = core7DisplayText(c7, isEn);
           } catch {
             scriptureCore7Text = isEn
               ? '(Click “Verify Live on Both Kernels” to generate this book’s 7-atom assembly and dual-kernel certificate digest.)'

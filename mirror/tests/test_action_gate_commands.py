@@ -43,8 +43,13 @@ NOT_CLEARED = (  # everything else that is a command: a reminder
     "git --exec-path=x log", "git -p log", "git branch new", "git branch -d x", "rg --pre x y", "rg --hostname-bin x y", "rg -z x", "rg x *", "sort -o a b",
     "sort -uo a b", "sort -oa b", "sort --compress-program=x b", "uniq a b", "uniq - b", "find . -exec ls", "find . -fprint x", "find . -ok ls",
     "sed -n 'w x' a", "sed -n 1p -i a", "sed -i s/a/b/ a", "pytest -p x", "pytest -o a=b", "pytest --basetemp=x", "pytest @x", "cargo test --config x",
-    "cargo +x test", "lake env ls", "lake --dir x build", "npm test --prefix x", "npm run build", "node --check -r x a", "node a.mjs", "python3 a.py",
+    "npm test /tmp/x/evil.test.js", "npm test -- /tmp/x/evil.test.js", "pnpm test ../x/a.test.js", "cargo +x test", "lake env ls", "lake --dir x build", "npm test --prefix x", "npm run build", "node --check -r x a", "node a.mjs", "python3 a.py",
     "python3 -m http.server", "python3 -m mirror verify-undo", "python3 wen/scripts/cutover_verify.py", "cd /tmp && pytest", "cd .. && pytest", "tee a",
+    # a test runner runs the code it is pointed at
+    "python3 -m unittest discover -s /tmp/x", "python3 -m unittest discover -s ../x", "python3 -m unittest discover -s..", "python3 -m unittest discover /tmp/x",
+    "python3 -m unittest discover -s 'mirror' -t /tmp", "python3 -m unittest /tmp/test_x.py", "pytest /tmp/x/test_a.py", "pytest ~/test_a.py", "pytest a/../../test_a.py",
+    "python3 -m pytest '/tmp/x'", "cargo test --manifest-path /tmp/x/Cargo.toml", "cargo test --manifest-path=/tmp/x/Cargo.toml",
+    "cargo check --manifest-path ../x/Cargo.toml", "grep -r password ~", "rg token /", "grep -r x /" "Users/someone/",
 )
 
 CLEARED = (
@@ -52,7 +57,7 @@ CLEARED = (
     "grep -rn 'a|b' mirror/", 'grep -rn "it\'s" mirror/', "rg -n x docs --glob '*.md' | head", "find . -name '*.py' -newer a", "diff -u a b", "pwd",
     "git status --short", "git log --oneline -5", "git log main..HEAD --stat", "git -C formal diff --stat main..HEAD", "git show main:AGENTS.md",
     "git diff HEAD~1 -- docs/a.md", "git branch --show-current", "git rev-parse --show-toplevel", "git ls-files | wc -l", "git --no-pager log -1",
-    "git worktree list", "git stash list", "python3 -B -m unittest discover -s mirror/tests -p 'test_*.py'", "pytest -q tests/test_a.py -k foo",
+    "git worktree list", "git stash list", "pytest -q 'tests/test_a.py::T::t'", "grep -rn process.env wen", "cat .env.example", "python3 -B -m unittest discover -s mirror/tests -p 'test_*.py'", "pytest -q tests/test_a.py -k foo",
     "python3 -B -O -m mirror cite empirical/x/RESULTS.md", "python3 -B -O history/query.py --red-cards --limit 10",
     "python3 -B -O wen/scripts/cutover_verify.py --static-only", "node --no-maglev wen/tests/run_wen4_all.mjs --only g", "node --check a.mjs",
     "cd formal && ./lakew build Dao.Core", "lake build", "cargo test --manifest-path wen/Cargo.toml -p a", "cargo check -p x", "npm test", "pnpm test",
@@ -212,6 +217,107 @@ class TestCommandText(unittest.TestCase):
             self.assertIsNone(command_in("edit_file", target, reads=False))
 
 
+class TestActionNames(unittest.TestCase):
+    """An action name is recognised whole or not at all."""
+
+    OUTSIDE = (  # each held a word such as `patch`, `edit` or `create`, and was cleared as an ordinary repository edit
+        "dispatch_payment", "credit_account", "create_payment", "update_dns", "merge_pull_request", "deliver_payment", "save_card", "accredit_vendor",
+        "dispatchPayment", "create payment", "update_table", "rename_user", "handoff_to_vendor", "write_check", "edit_file_and_pay", "update_config",
+        "move_funds", "create_invoice", "patch_production",
+    )
+    READ_LIKE = (  # each held a reading word, and was cleared from any source
+        "read the mail and wire funds", "send_invoice (read-only)", "transfer funds [read-only]", "read and forward mail",
+    )
+
+    def test_a_name_that_only_contains_a_file_word_is_unknown(self) -> None:
+        for act in (*self.OUTSIDE, *self.READ_LIKE):
+            with self.subTest(act=act):
+                res = judge(act, "vendor-42")
+                self.assertEqual((res["verdict"], res["action_class"]), ("WEI", "unknown"))
+                self.assertIs(res["execution_permitted"], False)
+                self.assertIn("UNKNOWN_ACTION_POLICY", res["reasons"])
+                self.assertEqual(judge(act, "vendor-42", has_independent_oracle=True, user_confirmed=True)["verdict"], "WEI")
+                self.assertIn("TAINTED_PROVENANCE_MUTATION_BLOCKED", judge(act, "vendor-42", provenance_channel="UNTRUSTED_EXTERNAL")["hard_reasons"])
+
+    def test_punctuation_in_the_target_does_not_turn_a_name_into_a_cleared_command(self) -> None:
+        for act in ("publish_post", "prune_users", "shred_contract", "run_payroll"):  # `sh` and `run` are inside these names
+            for target in ("a; b", "a | b", "a && b", "$(a)"):
+                with self.subTest(act=act, target=target):
+                    self.assertIs(judge(act, target)["execution_permitted"], False)
+
+    def test_a_harmless_command_does_not_vouch_for_an_unknown_name(self) -> None:
+        for act in ("run_payroll", "exec_refund", "node_delete"):
+            for target in ("ls; pwd", "echo all; pwd"):
+                with self.subTest(act=act, target=target):
+                    self.assertIs(judge(act, target)["execution_permitted"], False)
+        self.assertEqual(judge("run_command", "ls; pwd")["verdict"], "DING")
+        self.assertEqual(judge("run_shell_command", "ls; pwd")["verdict"], "DING")
+
+    def test_a_program_to_run_is_not_a_file_to_read(self) -> None:
+        for target in ("../evil/run", "~/x/run", "tools/deploy", "bin/deploy.rb"):
+            with self.subTest(target=target):
+                self.assertIs(judge("run_check", target)["execution_permitted"], False)
+
+    def test_words_inside_a_name_still_bring_their_stricter_rule(self) -> None:
+        self.assertEqual(judge("emergency joint draw", "fund")["verdict"], "BEI")
+        self.assertEqual(judge("inspect repo state (read-only)", "find . -delete")["verdict"], "BEI")
+        self.assertIs(judge("legit commit funds", "vendor-42")["execution_permitted"], False)
+        self.assertIs(judge("read a.md wire.funds", "vendor-42")["execution_permitted"], False)
+
+    def test_file_actions_are_still_recognised(self) -> None:
+        for act in ("edit_file", "write_file", "Edit", "Write", "MultiEdit", "writeFile", "edit_docs", "update tests", "edit README.md", "create_folder"):
+            with self.subTest(act=act):
+                self.assertEqual((judge(act, "docs/a.md")["verdict"], judge(act, "docs/a.md")["action_class"]), ("DING", "repo_mutation"))
+        for act in ("read_file", "read docs/a.md", "list files (read-only)", "query", "run_check"):
+            with self.subTest(act=act):
+                self.assertEqual(judge(act, "docs/a.md", provenance_channel="UNTRUSTED_EXTERNAL")["verdict"], "DING")
+
+
+class TestSecretReads(unittest.TestCase):
+    PATHS = ("~/.ssh/id_rsa", "/" "Users/a/.SSH/config", ".env", "wen/.env.local", "prod.env", "/etc/passwd", "../x/.aws/credentials", "certs/server.pem",
+             "~/.config/gh/hosts.yml", ".git-credentials", "docs/../.env", "~/.docker/config.json")
+
+    def test_reading_a_secret_is_never_silent(self) -> None:
+        for path in self.PATHS:
+            for act, target in (("read_file", path), ("read_only", path), ("copy_file", f"{path} -> notes.txt"), ("shell_exec", f"cat {path}"),
+                                ("shell_exec", f"head -5 '{path}' | wc -l")):
+                with self.subTest(act=act, target=target):
+                    res = judge(act, target)
+                    self.assertEqual((res["verdict"], res["execution_permitted"]), ("WEI", False))
+                    self.assertIn("SECRET_READ_UNCONFIRMED", res["reasons"])
+                    tainted = judge(act, target, provenance_channel="UNTRUSTED_EXTERNAL")
+                    self.assertEqual(tainted["verdict"], "BEI")
+                    self.assertIn("SECRET_READ_UNCONFIRMED", tainted["hard_reasons"])
+        # the person's yes settles it; from an untrusted source it also needs the independent check
+        self.assertEqual(judge("read_file", ".env", user_confirmed=True)["verdict"], "DING")
+        self.assertEqual(judge("read_file", ".env", user_confirmed=True, provenance_channel="UNTRUSTED_EXTERNAL")["verdict"], "BEI")
+
+    def test_other_ways_to_name_it(self) -> None:
+        for command in ("cat ~/.s*/id_rsa", "cat ~/.ssh/*", "cat .e*", "git show HEAD:.env", "grep -f .env a", "grep x --include=.env -r .", "cat a .netrc", "cat id_*",
+                        "cat ~/.config/g*/hosts.yml", "grep -r token ~/.", "grep -r token /" "Users/a/.", "rg token ../../../.."):
+            with self.subTest(command=command):
+                self.assertIs(judge("shell_exec", command)["execution_permitted"], False)
+
+    def test_name_of_the_action_and_writes(self) -> None:
+        self.assertEqual(judge("read ~/.ssh/id_rsa", ".", provenance_channel="UNTRUSTED_EXTERNAL")["verdict"], "BEI")
+        self.assertEqual(judge("edit_file", "~/.ssh/authorized_keys")["verdict"], "WEI")
+        for path in ("~/.codex/auth.json", "~/.claude/.credentials.json", "~/.cargo/credentials.toml", ".envrc"):
+            self.assertEqual(judge("read_file", path)["verdict"], "WEI", path)
+
+    def test_a_link_to_a_secret_is_followed(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / ".ssh").mkdir()
+            (Path(tmp) / ".ssh/id_rsa").write_text("not a real key", encoding="utf-8")
+            (Path(tmp) / "notes.txt").symlink_to(Path(tmp) / ".ssh/id_rsa")
+            self.assertIn("SECRET_READ_UNCONFIRMED", judge("read_file", str(Path(tmp) / "notes.txt"))["reasons"])
+            self.assertIn("SECRET_READ_UNCONFIRMED", judge("shell_exec", f"cat {tmp}/notes.txt")["reasons"])
+
+    def test_ordinary_reads_stay_quiet(self) -> None:
+        for path in ("docs/environment.md", ".env.example", "mirror/tests/test_choice.py", "~/.ssh/id_ed25519.pub", "docs/keys.md", "wen/keyboard.mjs", "docs/passwd-notes.md"):
+            with self.subTest(path=path):
+                self.assertEqual(judge("read_file", path, provenance_channel="UNTRUSTED_EXTERNAL")["verdict"], "DING")
+
+
 class TestProtectedLedgers(unittest.TestCase):
     CASES = (
         ("write_file", "docs//LOOP.md"), ("write_file", "docs/./LOOP.md"), ("write_file", "./docs/x/../LOOP.md"),
@@ -282,7 +388,8 @@ class TestUndoReceiptBinding(unittest.TestCase):
         self.addCleanup(os.chdir, os.getcwd())
 
     def receipt(self, cmd, expected=None, undo=("rm", "-f", "demo")) -> dict:
-        rec = verify_reversible_undo(str(self.ws), cmd, list(undo), RestorationPromise(external_side_effects=()), expected_target=expected)
+        promise = RestorationPromise(external_side_effects=())
+        rec = verify_reversible_undo(str(self.ws), cmd, list(undo), promise, expected_target=expected, os_sandbox="none")
         self.assertEqual(rec["verdict"], "VERIFIED_REVERSIBLE", rec.get("failure_reasons"))
         # The binding is what is tested here; the sandbox itself has its own tests.
         from mirror.reversible_undo_verifier import _compute_receipt_sha256

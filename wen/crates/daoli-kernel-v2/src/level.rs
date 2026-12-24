@@ -71,6 +71,9 @@ impl Level {
         Ok(())
     }
 
+    /// Replace every `Param(p)` by `args[p]`. The budget is charged for the result as built:
+    /// each argument is walked at the depth where it will sit before it is cloned, so both
+    /// its size and its depth count.
     pub fn subst(&self, args: &[Level], budget: &mut KernelBudget) -> Result<Level, KernelErrorV2> {
         enum Frame<'a> {
             Visit(&'a Level, u32),
@@ -94,6 +97,7 @@ impl Level {
                                     scope: args.len() as u32,
                                 },
                             )?;
+                            charge_copy(rep, depth, budget)?;
                             vals.push(rep.clone());
                         }
                         Level::Succ(inner) => {
@@ -154,6 +158,28 @@ impl Level {
         }
         Ok(())
     }
+}
+
+/// Pay for cloning `rep` at `depth`. Its root was already charged as the `Param` it replaces.
+fn charge_copy(rep: &Level, depth: u32, budget: &mut KernelBudget) -> Result<(), KernelErrorV2> {
+    let mut stack: Vec<(&Level, u32)> = vec![(rep, depth)];
+    let mut root = true;
+    while let Some((node, d)) = stack.pop() {
+        budget.check_depth(d)?;
+        if !root {
+            budget.charge_traversal()?;
+        }
+        root = false;
+        match node {
+            Level::Zero | Level::Param(_) => {}
+            Level::Succ(inner) => stack.push((inner, d + 1)),
+            Level::Max(a, b) | Level::IMax(a, b) => {
+                stack.push((b, d + 1));
+                stack.push((a, d + 1));
+            }
+        }
+    }
+    Ok(())
 }
 
 /// Symbolic normal form inside a single `{=0, >=1}` branch:

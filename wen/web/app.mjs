@@ -144,7 +144,7 @@ export function renderWenLiAbducePanel(container, result) {
   if (carriers.length) {
     const cGrid = domEl('div', { class: 'abduce-grid' });
     for (const car of carriers) {
-      const card = domEl('div', { class: `abduce-card ${car.stratum === 'S3' ? 'is-warn' : (car.stratum === 'U' ? 'is-bad' : 'is-ok')}` });
+      const card = domEl('div', { class: `abduce-card ${car.stratum === 'S3' ? 'is-warn' : (car.stratum === 'U' ? 'is-bad' : (car.stratum === 'S1' || car.stratum === 'S2' ? 'is-ok' : 'is-warn'))}` });
       card.append(domEl('div', { class: 'abduce-card-title' }, `${car.name} (${car.kind} · ${car.stratum})`));
       const propsTxt = Array.isArray(car.props) && car.props.length ? car.props.join(', ') : 'none';
       card.append(domEl('div', { class: 'abduce-meta' }, `clause #${car.clause_index ?? 0} · props: ${propsTxt}`));
@@ -274,11 +274,11 @@ export function renderWenLiAbducePanel(container, result) {
     const slotSec = domEl('div', { class: 'abduce-section', 'data-section': 'slot-dispatch-op8' });
     const hits = Array.isArray(slotDispatch.resolved_operators) ? slotDispatch.resolved_operators : [];
     const unmappedLoci = Array.isArray(slotDispatch.unmapped_loci) ? slotDispatch.unmapped_loci : [];
-    const taintStratum = slotDispatch.fw2_taint?.stratum ?? 'S1';
+    const taintStratum = slotDispatch.fw2_taint?.stratum ?? '未知';
     slotSec.append(domEl('div', { class: 'viz-title' }, `Stage 1 · WENLI5 Slot Dispatch (Op 8 · Hits: ${hits.length})`));
     const sBadges = domEl('div', { class: 'badges' });
     sBadges.append(
-      domEl('span', { class: taintStratum === 'S3' || taintStratum === 'U' ? 'badge bad' : 'badge ok' }, `FW2 Taint: ${taintStratum}`),
+      domEl('span', { class: taintStratum === 'S3' || taintStratum === 'U' ? 'badge bad' : (taintStratum === 'S1' ? 'badge ok' : 'badge warn') }, `FW2 Taint: ${taintStratum}`),
       domEl('span', { class: unmappedLoci.length ? 'badge warn' : 'badge ok' }, unmappedLoci.length ? `Open Loci: ${unmappedLoci.join(' · ')}` : 'Open Loci: 0'),
     );
     slotSec.append(sBadges);
@@ -590,10 +590,10 @@ function startWorker() {
             : last.mode === 'rosetta'
               ? `Rosetta: ${last.match_count} / ${last.total_count} entries`
               : last.rust_verdict && last.wen_verdict
-                ? `${last.verdict} · Dual-Mirror: ${last.agree ? 'AGREE' : 'MISMATCH'} (Rust=${last.rust_verdict.code} · Wen=${last.wen_verdict.code}) · ${last.goal_origin ?? 'elab'} · ${last.dcert_bytes ?? 0} B · ${last.overall_certification ?? 'NEVER_CERTIFIED_BY_FINITE_LOGS'}`
+                ? `${last.verdict} · Dual-Mirror: ${last.agree === true ? 'AGREE' : last.agree === false ? 'MISMATCH' : 'NOT COMPARED'} (Rust=${last.rust_verdict.code} · Wen=${last.wen_verdict.code}) · ${last.goal_origin ?? 'elab'} · ${last.dcert_bytes ?? 0} B · ${last.overall_certification ?? 'NEVER_CERTIFIED_BY_FINITE_LOGS'}`
                 : last.kernel
                   ? `${last.verdict} · Independent kernel: ${last.kernel.ok ? 'ACCEPTED' : 'REJECTED'}`
-                  : (last.verdict ?? (last.ok ? 'Parsed and checked' : (last.error?.code ?? 'Checked')));
+                  : (last.verdict ?? (last.error?.code ?? (last.ok ? 'Returned without a verdict' : 'No verdict')));
     $('#downloads').hidden = !(last.wasm || last.lean4 || last.certificate);
     $('#download-wasm').hidden = !last.wasm;
     $('#download-lean').hidden = !last.lean4;

@@ -2,7 +2,7 @@
 name = "daoli-wen-skin"
 version = "0.1.0"
 edition = "2021"
-license = "UNLICENSED"
+license.workspace = true
 description = "Wen Layer 2 reversible skin (皮): .wenz Zi-unit parser, bijective zh/en side-table, Yun<Xing> elaborator and lossless round-trip printer."
 
 [lib]

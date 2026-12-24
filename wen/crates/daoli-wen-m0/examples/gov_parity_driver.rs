@@ -11,8 +11,8 @@ use std::io::{self, Read};
 use std::process::ExitCode;
 
 use daoli_wen_m0::governance::{
-    AttemptStage, Availability, BrakeStatus, DepEntry, GovAction, GovState, ObligationItem,
-    PendingAttempt, ReceiptToken,
+    parse_gov_action_json, AttemptStage, Availability, BrakeStatus, DepEntry, GovAction, GovState,
+    ObligationItem, PendingAttempt, ReceiptToken,
 };
 
 fn default_parity_state() -> GovState {
@@ -123,92 +123,68 @@ fn apply_init(s: &mut GovState, tokens: &[&str]) -> Result<(), String> {
     Ok(())
 }
 
+/// Write the step as the JSON that `wen_m0 workspace gov-step` reads, then parse it with the
+/// same function, so the comparison covers the route people use and not only `GovState::step`.
 fn parse_action(tokens: &[&str]) -> Result<GovAction, String> {
-    match tokens {
-        ["registerDep", d, ups, auth] => Ok(GovAction::RegisterDep {
-            dep_id: parse_u64(d)?,
-            upstream_deps: parse_u64_list(ups)?,
-            register_auth: parse_bool01(auth)?,
-        }),
-        ["registerDepReject", d, ups, auth] => Ok(GovAction::RegisterDepReject {
-            dep_id: parse_u64(d)?,
-            upstream_deps: parse_u64_list(ups)?,
-            register_auth: parse_bool01(auth)?,
-        }),
-        ["fenceCommit", aid, deps] => Ok(GovAction::FenceCommit {
-            attempt_id: parse_u64(aid)?,
-            deps: parse_u64_list(deps)?,
-        }),
-        ["fenceReject"] => Ok(GovAction::FenceReject),
-        ["abortLocalQueue", aid] => Ok(GovAction::AbortLocalQueue {
-            attempt_id: parse_u64(aid)?,
-        }),
-        ["dispatchToHost", aid] => Ok(GovAction::DispatchToHost {
-            attempt_id: parse_u64(aid)?,
-        }),
-        ["dispatchTimeout", aid] => Ok(GovAction::DispatchTimeout {
-            attempt_id: parse_u64(aid)?,
-        }),
-        ["confirmAttempt", aid, deps, t_aid, t_ep, t_deps, t_fseq, t_ok] => {
-            Ok(GovAction::ConfirmAttempt {
-                attempt_id: parse_u64(aid)?,
-                deps: parse_u64_list(deps)?,
-                receipt: ReceiptToken {
-                    token_attempt_id: parse_u64(t_aid)?,
-                    token_epoch: parse_u64(t_ep)?,
-                    token_deps: parse_u64_list(t_deps)?,
-                    token_fence_seq: parse_u64(t_fseq)?,
-                    attested_ok: parse_bool01(t_ok)?,
-                },
-            })
+    let list = |raw: &str| parse_u64_list(raw).map(|xs| format!("{xs:?}"));
+    let nat = |raw: &str| parse_u64(raw).map(|n| n.to_string());
+    let flag = |raw: &str| parse_bool01(raw).map(|b| b.to_string());
+    let Some((lean_name, args)) = tokens.split_first() else {
+        return Err("empty STEP".to_string());
+    };
+    let fields: Vec<(&str, String)> = match (*lean_name, args) {
+        ("registerDep" | "registerDepReject", [d, ups, auth]) => vec![
+            ("dep_id", nat(d)?),
+            ("upstream_deps", list(ups)?),
+            ("register_auth", flag(auth)?),
+        ],
+        ("fenceCommit", [aid, deps]) => vec![("attempt_id", nat(aid)?), ("deps", list(deps)?)],
+        ("abortLocalQueue" | "dispatchToHost" | "dispatchTimeout", [aid]) => {
+            vec![("attempt_id", nat(aid)?)]
         }
-        ["confirmReject", aid, deps, t_aid, t_ep, t_deps, t_fseq, t_ok] => {
-            Ok(GovAction::ConfirmReject {
-                attempt_id: parse_u64(aid)?,
-                deps: parse_u64_list(deps)?,
-                receipt: ReceiptToken {
-                    token_attempt_id: parse_u64(t_aid)?,
-                    token_epoch: parse_u64(t_ep)?,
-                    token_deps: parse_u64_list(t_deps)?,
-                    token_fence_seq: parse_u64(t_fseq)?,
-                    attested_ok: parse_bool01(t_ok)?,
-                },
-            })
+        ("confirmAttempt" | "confirmReject", [aid, deps, t_aid, t_ep, t_deps, t_fseq, t_ok]) => {
+            let receipt = format!(
+                "{{\"token_attempt_id\":{},\"token_epoch\":{},\"token_deps\":{},\
+                 \"token_fence_seq\":{},\"attested_ok\":{}}}",
+                nat(t_aid)?,
+                nat(t_ep)?,
+                list(t_deps)?,
+                nat(t_fseq)?,
+                flag(t_ok)?
+            );
+            vec![("attempt_id", nat(aid)?), ("deps", list(deps)?), ("receipt", receipt)]
         }
-        ["resolveUncertain", aid, deps, hc, pa] => Ok(GovAction::ResolveUncertain {
-            attempt_id: parse_u64(aid)?,
-            deps: parse_u64_list(deps)?,
-            host_confirmed: parse_bool01(hc)?,
-            probe_auth: parse_bool01(pa)?,
-        }),
-        ["lateRefute", uid, rid] => Ok(GovAction::LateRefute {
-            dep_id: parse_u64(uid)?,
-            reason_id: parse_u64(rid)?,
-        }),
-        ["reconciliationCut", uid, auth] => Ok(GovAction::ReconciliationCut {
-            new_dep_id: parse_u64(uid)?,
-            independent_auth: parse_bool01(auth)?,
-        }),
-        ["invokeBrake"] => Ok(GovAction::InvokeBrakeSunset),
-        ["invokeBrakeReject"] => Ok(GovAction::InvokeBrakeReject),
-        ["revokeVote", vc] => Ok(GovAction::RevokeVoteState {
-            votes_count: parse_u64(vc)?,
-        }),
-        ["sunsetRelease"] => Ok(GovAction::SunsetRelease),
-        ["humanReauthorize", hs] => Ok(GovAction::HumanReauthorize {
-            human_sig: parse_bool01(hs)?,
-        }),
-        ["migrate"] => Ok(GovAction::Migrate),
-        ["migrateReject"] => Ok(GovAction::MigrateReject),
-        ["amendObligation", oid, dig, dl, c] => Ok(GovAction::AmendObligation {
-            obl_id: parse_u64(oid)?,
-            new_digest: parse_u64(dig)?,
-            new_deadline: parse_u64(dl)?,
-            consent: parse_bool01(c)?,
-        }),
-        ["clockTick"] => Ok(GovAction::ClockTick),
-        _ => Err(format!("invalid STEP action: {}", tokens.join(" "))),
+        ("resolveUncertain", [aid, deps, hc, pa]) => vec![
+            ("attempt_id", nat(aid)?),
+            ("deps", list(deps)?),
+            ("host_confirmed", flag(hc)?),
+            ("probe_auth", flag(pa)?),
+        ],
+        ("lateRefute", [uid, rid]) => vec![("dep_id", nat(uid)?), ("reason_id", nat(rid)?)],
+        ("reconciliationCut", [uid, auth]) => {
+            vec![("new_dep_id", nat(uid)?), ("independent_auth", flag(auth)?)]
+        }
+        ("revokeVote", [vc]) => vec![("votes_count", nat(vc)?)],
+        ("humanReauthorize", [hs]) => vec![("human_sig", flag(hs)?)],
+        ("amendObligation", [oid, dig, dl, c]) => vec![
+            ("obl_id", nat(oid)?),
+            ("new_digest", nat(dig)?),
+            ("new_deadline", nat(dl)?),
+            ("consent", flag(c)?),
+        ],
+        (_, []) => Vec::new(),
+        _ => return Err(format!("invalid STEP action: {}", tokens.join(" "))),
+    };
+    let mut wire_name = lean_name.to_string();
+    if let Some(first) = wire_name.get_mut(..1) {
+        first.make_ascii_uppercase();
     }
+    let mut json = format!("{{\"action\":\"{wire_name}\"");
+    for (key, value) in fields {
+        let _ = write!(json, ",\"{key}\":{value}");
+    }
+    json.push('}');
+    parse_gov_action_json(&json).map_err(|e| format!("invalid STEP action {json}: {e:?}"))
 }
 
 fn push_u64_list(out: &mut String, xs: &[u64]) {

@@ -640,25 +640,31 @@ impl CyclicFeedbackSpec {
                 }
                 let mut row = Vec::with_capacity(n);
                 for cell in arr {
-                    let s = cell.string().unwrap_or("0");
-                    row.push(BigRat::from_decimal_or_frac(s)?);
+                    // A gain sent as a JSON number used to be read as 0, which made any loop stable.
+                    row.push(crate::diff_ring::parse_rat_json(cell).map_err(|e| e.code)?);
                 }
                 gain_matrix.push(row);
             }
             let drive_raw = v.list("drive");
+            if v.get("drive").is_some() && drive_raw.len() != n {
+                return Err("INVALID_DRIVE");
+            }
             let drive: Vec<BigRat> = if drive_raw.len() == n {
                 drive_raw
                     .iter()
-                    .map(|c| BigRat::from_decimal_or_frac(c.string().unwrap_or("1")))
+                    .map(|c| crate::diff_ring::parse_rat_json(c).map_err(|e| e.code))
                     .collect::<Result<Vec<_>, _>>()?
             } else {
                 vec![BigRat::one(); n]
             };
             let init_raw = v.list("initial_state");
+            if v.get("initial_state").is_some() && init_raw.len() != n {
+                return Err("INVALID_INITIAL_STATE");
+            }
             let initial_state: Vec<BigRat> = if init_raw.len() == n {
                 init_raw
                     .iter()
-                    .map(|c| BigRat::from_decimal_or_frac(c.string().unwrap_or("1")))
+                    .map(|c| crate::diff_ring::parse_rat_json(c).map_err(|e| e.code))
                     .collect::<Result<Vec<_>, _>>()?
             } else {
                 vec![BigRat::one(); n]
@@ -678,10 +684,16 @@ impl CyclicFeedbackSpec {
         }
 
         // Compact 2-node JSON form: `{ g12, g21, b1?, b2?, labels? }`
-        let g12 = BigRat::from_decimal_or_frac(v.str("g12").unwrap_or("0"))?;
-        let g21 = BigRat::from_decimal_or_frac(v.str("g21").unwrap_or("0"))?;
-        let b1 = BigRat::from_decimal_or_frac(v.str("b1").unwrap_or("1"))?;
-        let b2 = BigRat::from_decimal_or_frac(v.str("b2").unwrap_or("1"))?;
+        let rat = |key: &str| -> Result<Option<BigRat>, &'static str> {
+            v.get(key)
+                .map(|x| crate::diff_ring::parse_rat_json(x).map_err(|e| e.code))
+                .transpose()
+        };
+        // The gains decide stability, so they must be sent. The drive only moves the fixed point.
+        let g12 = rat("g12")?.ok_or("MISSING_GAIN")?;
+        let g21 = rat("g21")?.ok_or("MISSING_GAIN")?;
+        let b1 = rat("b1")?.unwrap_or_else(BigRat::one);
+        let b2 = rat("b2")?.unwrap_or_else(BigRat::one);
         let labels_raw: Vec<String> = v
             .list("labels")
             .iter()

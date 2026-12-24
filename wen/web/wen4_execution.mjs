@@ -143,8 +143,11 @@ export function withExecution(result, { argA = 48, argB = 18, fuelLimit = 32, ma
     const trace = live ? liveReplay(live, program, args, maxFuel) : offlineReplay(program.kind, args, maxFuel);
     if (trace.error) return fail(trace.error);
     const status = trace.frames.at(-1).status;
-    // A return value cannot establish a theorem in the same file.
-    const keep = result.source_analysis.theorem_names.length && status === 'Halted';
+    // A return value cannot establish a theorem in the same file, nor speak for clauses left unread,
+    // nor replace another verdict the engine gave the text.
+    const engineRefused = live && !result.overall_verdict.startsWith('定');
+    const keep = status === 'Halted' && (engineRefused || result.source_analysis.theorem_names.length > 0
+      || result.unread_clauses?.length > 0 || result.unchecked_claims?.length > 0);
     return {
       ...bound, turing_trace: { ...trace, name: program.name, kind: program.kind, args, maxFuel },
       overall_verdict: keep ? result.overall_verdict : finishes[status],

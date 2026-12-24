@@ -1,6 +1,6 @@
 # 道之本理（v1.0 本体综合稿）
 
-> **定日历史快照（`2026-12-10`，路径冻结、正文存史）：** 现役形式主干、自动模块清单、7 章数学导读与对齐总账请见 [`formal/README.md`](../formal/README.md)、[`formal/INDEX.md`](../formal/INDEX.md)、[`docs/KERNEL.zh.md`](KERNEL.zh.md) 与 [`docs/LOOP.md`](LOOP.md)。
+> **定日历史快照（`2026-12-10`，路径冻结、正文存史）：** 现役形式主干、自动模块清单、数学导读与对齐总账请见 [`formal/README.md`](../formal/README.md)、[`formal/INDEX.md`](../formal/INDEX.md)、[`docs/KERNEL.zh.md`](KERNEL.zh.md) 与 [`docs/LOOP.md`](LOOP.md)。
 
 > **历史快照状态说明（`2026-12-10` v1.0 切仓阶段，`2026-12-11`–`12` 修订）：** 本稿保存 v1.0 阶段对四律、`子 ↔ 蕴`、十四原子与两阶定量提升的完整本体综合（早于 `2026-12-16` 新增 `history/` 的 8 入口全图整理与 `R1–R4` 核验闭环），**并非**与现行文档总览并列的竞争入口。现行全景导航、实时形式主干与历史校准，请优先阅读[**全景八行地图 (`docs/README.md`)**](README.md)、[**形式数学核 (`docs/KERNEL.zh.md`)**](KERNEL.zh.md)、[**对齐闭环总账 (`docs/LOOP.md`)**](LOOP.md) 与[**全史考古图谱 (`history/archaeology/README.zh.md`)**](../history/archaeology/README.zh.md)。
 >

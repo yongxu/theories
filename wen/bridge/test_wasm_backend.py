@@ -1,4 +1,4 @@
-"""Exercise the Python API against all four independently loaded WASM modules."""
+"""Exercise the Python API against the older WASM modules, where they are built."""
 
 from fractions import Fraction
 import hashlib
@@ -8,22 +8,14 @@ import subprocess
 import unittest
 
 import wasm_backend as backend
+from _test_support import archived, built, needs
 
 
 ROOT = Path(__file__).resolve().parents[2]
-FIXTURES = ROOT / "daoli-wasm/tests/fixtures"
-RUNTIME = Path("experiments/guarded-alignment-runtime/guarded_alignment")
+FIXTURES = ROOT / "wen/tests/fixtures"
 
-
-def corpus(train, filename):
-    for cand in (
-        ROOT / "daoli" / filename,
-        ROOT / RUNTIME / filename,
-        ROOT.parent / train / RUNTIME / filename,
-    ):
-        if cand.is_file():
-            return json.loads(cand.read_text(encoding="utf-8"))
-    raise FileNotFoundError(filename)
+def corpus(filename):
+    return json.loads(archived("daoli/" + filename).read_text(encoding="utf-8"))
 
 
 def rat(value):
@@ -32,15 +24,17 @@ def rat(value):
 
 
 class WasmBackendTest(unittest.TestCase):
+    @needs("core")
     def test_tri_surface(self):
-        golden = corpus("prc2-zh-grammar", "zh_grammar_golden_v1.json")
+        golden = corpus("zh_grammar_golden_v1.json")
         case = next(c for c in golden["cases"] if c["id"] == "f1-bee")
         request = {k: v for k, v in case.items() if k != "expect"}
         request["scope"] = golden["scopes"][case["scope"]]
         self.assertEqual(backend.check_tri_surface(request), case["expect"])
 
+    @needs("core")
     def test_deep_tri_surface_reply(self):
-        scope = corpus("prc2-zh-grammar", "zh_grammar_golden_v1.json")["scopes"]["math"]
+        scope = corpus("zh_grammar_golden_v1.json")["scopes"]["math"]
         source = " +[natOrderedScale] ".join(["1"] * 257)
         result = backend.check_tri_surface({"source": source, "scope": scope})["ok"]
         self.assertEqual(result["ascii"], "(" + source + ")")
@@ -51,8 +45,9 @@ class WasmBackendTest(unittest.TestCase):
             node = left["value"]["node"]
         self.assertEqual(node, {"tag": "Rat", "num": "1", "den": "1"})
 
+    @needs("core")
     def test_phase3_fresh_envelope(self):
-        case = corpus("prc1-compiler", "prc_cases/phase3_fresh/p3f01.json")["subcases"]["P3F01.refute"]
+        case = corpus("prc_cases/phase3_fresh/p3f01.json")["subcases"]["P3F01.refute"]
         request = {k: v for k, v in case.items() if not k.startswith("expected_")}
         request["metadata"]["large_integer"] = 2**53 + 1
         report = backend.run_prc1_envelope(request)
@@ -60,13 +55,15 @@ class WasmBackendTest(unittest.TestCase):
         self.assertEqual(report["result"]["verdict"], case["expected_verdict"])
         self.assertEqual(report["result"]["exit_code"], case["expected_exit_code"])
 
+    @needs("core")
     def test_projection_audit(self):
-        golden = json.loads((ROOT / "daoli" / "projection_audit_golden_v1.json").read_text())
+        golden = corpus("projection_audit_golden_v1.json")
         case = next(c for c in golden["cases"] if c["id"] == "PA01")
         report = backend.run_prc3_audit({k: v for k, v in case.items() if not k.startswith("expected_")})
         for k in ("verdict", "exit_code", "situational_class"):
             self.assertEqual(report[k], case["expected_" + k])
 
+    @needs("core")
     def test_pointwise_monitor(self):
         names = ("canaryDisagreement", "witnessDivergence", "auditLoad", "writeCoupling")
         row = dict.fromkeys(names, 0)
@@ -79,8 +76,9 @@ class WasmBackendTest(unittest.TestCase):
         self.assertEqual((report["verdict"], report["step"], report["triggering_observable"]),
                          ("REFUTED", 1, "auditLoad"))
 
+    @needs("core")
     def test_landed_ville_trace(self):
-        path = ROOT / "experiments/rlhf-trust-write-separation-lab/trace_ville_audit.json"
+        path = archived("experiments/rlhf-trust-write-separation-lab/trace_ville_audit.json")
         trace = json.loads(path.read_text(), parse_float=Fraction)
         stream = trace["streams"][0]
         req = {"mode": "ville", "observations": list(map(rat, stream["observations"])),
@@ -91,6 +89,7 @@ class WasmBackendTest(unittest.TestCase):
         self.assertEqual(backend.run_fb4_monitor({**req, "observations": req["observations"][:17]})
                          ["verdict"], "UNDECIDED_BOUNDED")
 
+    @needs("kernel")
     def test_independent_kernel(self):
         cert = (FIXTURES / "add_2_3_eq_5.dcert").read_bytes()
         report = backend.verify_dcert(cert, (FIXTURES / "goal.dcert").read_bytes())
@@ -100,6 +99,7 @@ class WasmBackendTest(unittest.TestCase):
         self.assertFalse(wrong["ok"])
         self.assertEqual(wrong["code"], "E-CERT-ROOT-MISMATCH")
 
+    @needs("kernel")
     def test_lean_export(self):
         cert = (FIXTURES / "add_2_3_eq_5.dcert").read_bytes()
         self.assertIn("#print axioms add_2_3_eq_5", backend.export_dcert_lean4(cert))
@@ -119,6 +119,10 @@ class WasmBackendTest(unittest.TestCase):
           console.log(new WebAssembly.Instance(module).exports.run().toString());
         """
         for compiler in ("stage0", "stage2"):
+            if not built(compiler):
+                with self.subTest(compiler=compiler):
+                    self.skipTest(f"WASM module not built: {compiler}")
+                continue
             programs = {}
             for profile in ("mvp", "tail-call"):
                 with self.subTest(compiler=compiler, profile=profile):
@@ -133,8 +137,11 @@ class WasmBackendTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             backend.compile_wen("", profile="unknown")
         for compiler in ("stage0", "stage2"):
-            with self.subTest(compiler=compiler), self.assertRaisesRegex(ValueError, "E-"):
-                backend.compile_wen("fn main(){return missing;}", compiler)
+            with self.subTest(compiler=compiler):
+                if not built(compiler):
+                    self.skipTest(f"WASM module not built: {compiler}")
+                with self.assertRaisesRegex(ValueError, "E-"):
+                    backend.compile_wen("fn main(){return missing;}", compiler)
 
 
 if __name__ == "__main__":

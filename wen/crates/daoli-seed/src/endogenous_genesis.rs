@@ -261,6 +261,7 @@ pub fn synthesize_endogenous_stage_open(
         gap_witness_pair: Some((witness.state_a.clone(), witness.state_b.clone())),
         gluing_status,
         cover_site: Some(cover_site),
+        stated_only: false,
     };
 
     Ok(SynthesizedStageOpen {

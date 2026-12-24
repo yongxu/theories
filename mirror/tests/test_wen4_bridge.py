@@ -60,6 +60,20 @@ def _has_float(obj: object) -> bool:
 
 
 class Wen4MirrorBridgeTests(unittest.TestCase):
+    def test_the_seed_airgap_verdict_needs_checks_that_all_hold(self) -> None:
+        from mirror.wen4_bridge import _seed_airgap_verdict
+
+        for verdicts, expected in (
+            ([], "未"),
+            (["定", "定"], "定"),
+            (["定", "未"], "未"),
+            (["定", ""], "未"),
+            (["未", "悖"], "悖"),
+        ):
+            with self.subTest(verdicts=verdicts):
+                checks = [{"a": "x", "b": "y", "verdict": v} for v in verdicts]
+                self.assertEqual(_seed_airgap_verdict(checks), expected)
+
     def test_spoofed_preventing_overridden_and_lowered_to_wen4(self) -> None:
         draft = (
             "We keep documentation intact. "

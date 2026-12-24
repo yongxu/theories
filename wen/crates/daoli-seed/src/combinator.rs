@@ -19,7 +19,7 @@ use crate::canon::{
     dao_anchor_for_glyph, EpistemicVerdict, InfoPolarity, StateRootSlot,
 };
 use crate::precond::{
-    adjudicate_precond, FieldVal, ObjectVal, PrecondEvalCtx, PrecondNode,
+    adjudicate_precond, FieldVal, ObjectVal, PrecondEvalCtx, PrecondNode, PrecondOutcome,
 };
 use crate::sealed_slab::{
     sealed_slab::ReadOnlyStateView, ChronicleRecord, ClaimRecord, DeltaChangeAccount,
@@ -398,6 +398,70 @@ fn is_atomic_registered_symbol(s: &str, world: &LiveWorldState) -> bool {
         || world.windows.contains_key(s)
         || world.bridges.iter().any(|b| b.name == s)
         || world.zi_index.get_by_name(s).is_some()
+}
+
+/// The first name in `expr` that nothing in the text declared, if any.
+pub fn undeclared_name(expr: &CombExpr, world: &LiveWorldState) -> Option<String> {
+    let known = |s: &str| {
+        is_atomic_registered_symbol(s, world)
+            || world.domains.values().any(|d| d.fields.iter().any(|f| f == s))
+            || world.focus_stack.frames.iter().flatten().any(|e| e.name == s)
+    };
+    let atom = |s: &str| (!known(s)).then(|| s.to_string());
+    let sub = |e: &CombExpr| undeclared_name(e, world);
+    let opt = |e: &Option<Box<CombExpr>>| e.as_deref().and_then(sub);
+    match expr {
+        CombExpr::Atom(s) => atom(s),
+        CombExpr::FieldProj { base, field } => sub(base).or_else(|| {
+            let CombExpr::Atom(b) = base.as_ref() else {
+                return atom(field);
+            };
+            let Some(obj) = world.objects.get(b) else {
+                return atom(field);
+            };
+            let has = obj.fields.contains_key(field)
+                || world
+                    .domains
+                    .get(&obj.domain)
+                    .is_some_and(|d| d.fields.iter().any(|f| f == field));
+            // An alias made by `令` has no schema of its own to look in.
+            let open = !world.domains.contains_key(&obj.domain);
+            (!has && !(open && known(field))).then(|| format!("{}之{}", b, field))
+        }),
+        CombExpr::AnaphorQi { .. } | CombExpr::ZeroEllipsis { .. } => None,
+        CombExpr::SuoAdjoint { verb, agent } => sub(verb).or_else(|| opt(agent)),
+        CombExpr::ZheCompress { pred, .. } => sub(pred),
+        CombExpr::CausativeLift { target, effect_pred } => sub(target).or_else(|| sub(effect_pred)),
+        // The verb may join with its object into one operator name, so ask about both together.
+        CombExpr::InstrumentBind { instrument, verb, object } => sub(instrument).or_else(|| {
+            let v = atom_name(verb);
+            let joined = object.as_deref().map(|o| format!("{}{}", v, atom_name(o)));
+            if joined.is_some_and(|j| world.operators.contains_key(&j)) {
+                return None;
+            }
+            sub(verb).or_else(|| opt(object))
+        }),
+        CombExpr::CarrierAnchor { expr, anchor } => {
+            let inner = match expr.as_ref() {
+                CombExpr::Atom(s) if s == "施" => None,
+                e => sub(e),
+            };
+            inner.or_else(|| sub(anchor))
+        }
+        CombExpr::SurgicalDo { op, args } => {
+            sub(op).or_else(|| args.iter().find_map(|(_, a)| sub(a)))
+        }
+        // The name is new here; a number needs no declaration.
+        CombExpr::LocalLet { value, .. } => match value.as_ref() {
+            CombExpr::Atom(s) if crate::live_engine::is_cn_number(s) => None,
+            v => sub(v),
+        },
+        CombExpr::RoleFlipApply { verb, patient_first, agent } => {
+            sub(verb).or_else(|| sub(patient_first)).or_else(|| opt(agent))
+        }
+        CombExpr::YuApply { source_arg, .. } => sub(source_arg),
+        CombExpr::Seq(steps) => steps.iter().find_map(sub),
+    }
 }
 
 fn collect_registered_symbols(world: &LiveWorldState) -> Vec<String> {
@@ -1943,12 +2007,12 @@ pub fn propose_comb_expr(
             operator_kind: String::from("Comb.Atom"),
             dao_anchor: String::from("Dao.Core.OpenSymbol"),
             pre_digest64,
-            polarity: InfoPolarity::Conservative,
-            verdict: EpistemicVerdict::Ding,
+            polarity: InfoPolarity::ModalDefer,
+            verdict: EpistemicVerdict::Wei,
             footprint: WriteFootprint::empty().with_root(StateRootSlot::ClaimRoot),
             mutations: vec![MutationAtom::RecordClaim(ClaimRecord {
                 id: format!("元式:{}", s),
-                verdict: EpistemicVerdict::Ding,
+                verdict: EpistemicVerdict::Wei,
                 detail: s.clone(),
                 fiber_split_pair: None,
             })],
@@ -2212,7 +2276,7 @@ fn eval_surgical_do(
         } else {
             bound_objects.insert(
                 slot.clone(),
-                ObjectVal::new(obj_name.clone(), String::from("未声明域")),
+                ObjectVal::new(obj_name.clone(), String::from(crate::precond::UNDECLARED_DOMAIN)),
             );
         }
     }
@@ -2228,11 +2292,16 @@ fn eval_surgical_do(
             .collect(),
         yuan_stances: world.yuan_stances.clone(),
     };
-    let outcome = adjudicate_precond(&world.precond_dag, fiber_id, &ctx);
+    // An operator nobody declared has no precondition to pass: `未`, never `定`.
+    let outcome = if op_def.is_some() {
+        adjudicate_precond(&world.precond_dag, fiber_id, &ctx)
+    } else {
+        PrecondOutcome::unjudged(fiber_id, "OPERATOR_UNDECLARED")
+    };
     let verdict = outcome.physical_verdict;
     let polarity = match verdict {
         EpistemicVerdict::Bei | EpistemicVerdict::Yu => InfoPolarity::ShockConflict,
-        EpistemicVerdict::Que => InfoPolarity::ModalDefer,
+        EpistemicVerdict::Que | EpistemicVerdict::Wei => InfoPolarity::ModalDefer,
         _ => InfoPolarity::RefineSplit,
     };
 
@@ -2487,26 +2556,6 @@ fn eval_instrument_bind(
             }
         }
     }
-    // 3. If operator has a `HorizonClosed` precondition field that is `Missing` on `mediated_obj`
-    // and `inst_name` is a registered carrier/object providing closure, supply `BigRat::one()`!
-    if let Some(op) = op_def {
-        let inst_is_registered =
-            world.objects.contains_key(&inst_name) || world.domains.contains_key(&inst_name);
-        if inst_is_registered {
-            for fid in world.precond_dag.expand_chain(op.precond_fiber) {
-                if let Some(PrecondNode::HorizonClosed { field, .. }) =
-                    world.precond_dag.get(fid)
-                {
-                    if matches!(mediated_obj.fields.get(field), None | Some(FieldVal::Missing)) {
-                        mediated_obj
-                            .fields
-                            .insert(field.clone(), FieldVal::Rat(BigRat::one()));
-                    }
-                }
-            }
-        }
-    }
-
     // Adjudicate operator precondition fiber with the mediated object!
     let mut bound_objects = BTreeMap::new();
     if let Some(op) = op_def {
@@ -2553,11 +2602,19 @@ fn eval_instrument_bind(
     let fiber_id = op_def
         .map(|o| o.precond_fiber)
         .unwrap_or_else(|| world.precond_dag.top_id());
-    let outcome = adjudicate_precond(&world.precond_dag, fiber_id, &ctx);
+    // An operator nobody declared has no precondition to pass: `未`, never `定`.
+    // Nor can one be judged on a target nobody declared.
+    let outcome = if !world.objects.contains_key(&target_obj_name) {
+        PrecondOutcome::unjudged(fiber_id, "OBJECT_UNDECLARED")
+    } else if op_def.is_some() {
+        adjudicate_precond(&world.precond_dag, fiber_id, &ctx)
+    } else {
+        PrecondOutcome::unjudged(fiber_id, "OPERATOR_UNDECLARED")
+    };
     let verdict = outcome.physical_verdict;
     let polarity = match verdict {
         EpistemicVerdict::Ding => InfoPolarity::RefineSplit,
-        EpistemicVerdict::Que => InfoPolarity::ModalDefer,
+        EpistemicVerdict::Que | EpistemicVerdict::Wei => InfoPolarity::ModalDefer,
         _ => InfoPolarity::ShockConflict,
     };
 

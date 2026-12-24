@@ -80,7 +80,9 @@ pub fn solve_coproduct_split(
         if arm.verdict == EpistemicVerdict::Bei {
             has_bei = true;
         }
-        if !arm.discharged || arm.verdict == EpistemicVerdict::Que {
+        if !arm.discharged
+            || matches!(arm.verdict, EpistemicVerdict::Que | EpistemicVerdict::Wei)
+        {
             pending.push(arm.arm_index);
         }
     }
@@ -88,6 +90,8 @@ pub fn solve_coproduct_split(
         EpistemicVerdict::Que
     } else if has_bei {
         EpistemicVerdict::Bei
+    } else if arms.iter().any(|a| a.verdict == EpistemicVerdict::Wei) {
+        EpistemicVerdict::Wei
     } else if pending.is_empty() && merged_hegui {
         EpistemicVerdict::Ding
     } else {

@@ -322,6 +322,7 @@ fn wave12_op16_op17_op10_bracketless_alpha_and_exact_replay() {
             ("session_id", V::from("w12")),
             ("mode", V::from("petz_recovery")),
             ("state_kind", V::from("plus")),
+            ("prior_p", V::from("1/2")),
             ("request_classical_pinsker", V::Bool(true)),
         ]),
     );

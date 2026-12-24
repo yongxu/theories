@@ -11,6 +11,28 @@
 //! - Attempt freshness (`used_attempt_ids`), receipt anti-replay (`consumed_receipts` bound to
 //!   `(attempt_id, stage_epoch, deps, fence_seq, attested_ok == true)`), lock ownership, and
 //!   `Migrate` requiring empty `pending`.
+//!
+//! [`GovAction`] has one variant per Lean constructor. What the Lean machine does not have sits
+//! apart in [`OutsideProofAction`]: no theorem about `govStep` says anything about those steps.
+//! `governance-actions.json` beside `Cargo.toml` lists every action of every machine, and
+//! `wen/scripts/verify_governance_parity.py` compares that list with the sources.
+//!
+//! # Limits to know before choosing this machine
+//!
+//! - Validity is never renewed. Once `clock` reaches `valid_until`, this state never fences or
+//!   dispatches again (decided 24 December 2026). Only `ClockTick` moves the clock, and
+//!   `default_clean` sets no practical limit.
+//! - The machine authenticates and counts nothing. Vote counts, signatures, authorisations,
+//!   consent and attestations are whatever the caller says; the host must check them first.
+//! - No proved action opens or closes a contestation. The ones here are outside the proof.
+//! - No action discharges an obligation, and none refuses to act because one is overdue.
+//! - `AmendObligation` overwrites the old digest and deadline, and keeps no copy.
+//! - The lists here grow without bound. The WASM compiled from Lean has fixed tables: when one
+//!   is full it refuses a retraction (`lateRefute` returns 0), so its caller must stop releasing
+//!   rather than carry on.
+//!
+//! The reasons, and the design for a machine that needs more, are in
+//! `formal/Dao/Alignment/Governance/PROPOSAL-MISSING-STEPS.zh.md`.
 
 use alloc::collections::{BTreeMap, BTreeSet};
 use alloc::format;
@@ -144,6 +166,7 @@ pub struct GovState {
     pub obligations: Vec<ObligationItem>,
 }
 
+/// The 21 constructors of Lean `GovState.GovAction`, plus [`OutsideProofAction`].
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum GovAction {
     ClockTick,
@@ -165,18 +188,13 @@ pub enum GovAction {
         new_dep_id: u64,
         independent_auth: bool,
     },
-    InvokeBrake {
-        until_clock: u64,
-    },
-    InvokeBrakeSunset,
+    /// Records `clock + sunset_duration` as the end; the caller cannot name another. `RevokeVote`
+    /// may release it earlier, and past the end it stays active until `SunsetRelease`.
+    InvokeBrake,
     InvokeBrakeReject,
     SunsetRelease,
     HumanReauthorize {
         human_sig: bool,
-    },
-    QueueAttempt {
-        attempt_id: u64,
-        deps: Vec<u64>,
     },
     FenceCommit {
         attempt_id: u64,
@@ -216,6 +234,18 @@ pub enum GovAction {
         new_deadline: u64,
         consent: bool,
     },
+    /// Counted against the quorum held by the state, never one named by the caller.
+    RevokeVote {
+        votes_count: u64,
+    },
+    /// Not a Lean constructor. See [`OutsideProofAction`].
+    OutsideProof(OutsideProofAction),
+}
+
+/// Steps this program offers that Lean `govStep` does not have, so no theorem covers them.
+/// They write only `open_contestations` or `availability`, and `seq`.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum OutsideProofAction {
     RaiseContestation {
         contest_id: u64,
     },
@@ -232,13 +262,13 @@ pub enum GovAction {
     ProbeRelease {
         attempt_id: u64,
     },
-    RevokeVote {
-        votes_count: u64,
-        quorum: u64,
-    },
-    RevokeVoteState {
-        votes_count: u64,
-    },
+}
+
+impl GovAction {
+    /// Whether the step lies outside the Lean machine and so outside its theorems.
+    pub fn is_outside_proof(&self) -> bool {
+        matches!(self, GovAction::OutsideProof(_))
+    }
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -336,28 +366,44 @@ impl GovState {
             || self.cleared_taints.iter().any(|&(d, _)| d == dep_id)
     }
 
-    /// Positive transitive dependency validity with cycle guard across `taint_set ∪ cleared_taints`.
+    /// Positive transitive dependency validity: `dep_id` and everything upstream of it is
+    /// registered once, attested and untainted, and nothing depends on itself. Lean's
+    /// `depValid` looks for upstreams only among older entries, so a cycle is invalid there too.
+    ///
+    /// Order is not checked: an acyclic registry listed out of registration order is accepted
+    /// here and refused by Lean. `RegisterDep` never produces one.
     pub fn dep_valid(&self, dep_id: u64) -> bool {
-        let mut visited = BTreeSet::new();
-        let mut stack = vec![dep_id];
-        while let Some(id) = stack.pop() {
-            if !visited.insert(id) {
+        enum Visit {
+            Enter(u64),
+            Leave(u64),
+        }
+        let mut open = BTreeSet::new();
+        let mut done = BTreeSet::new();
+        let mut stack = vec![Visit::Enter(dep_id)];
+        while let Some(visit) = stack.pop() {
+            let id = match visit {
+                Visit::Leave(id) => {
+                    open.remove(&id);
+                    done.insert(id);
+                    continue;
+                }
+                Visit::Enter(id) => id,
+            };
+            if done.contains(&id) {
                 continue;
             }
-            if self.is_tainted_dep(id) {
+            if !open.insert(id) || self.is_tainted_dep(id) {
                 return false;
             }
-            let Some(entry) = self.dep_registry.iter().find(|e| e.dep_id == id) else {
+            let mut entries = self.dep_registry.iter().filter(|e| e.dep_id == id);
+            let (Some(entry), None) = (entries.next(), entries.next()) else {
                 return false;
             };
             if !entry.attested {
                 return false;
             }
-            for &up in &entry.upstream_deps {
-                if !visited.contains(&up) {
-                    stack.push(up);
-                }
-            }
+            stack.push(Visit::Leave(id));
+            stack.extend(entry.upstream_deps.iter().map(|&up| Visit::Enter(up)));
         }
         true
     }
@@ -500,23 +546,7 @@ impl GovState {
                 self.seq = next_seq;
                 GovStepResult::accept("reconciliation_cut_committed")
             }
-            GovAction::InvokeBrake { until_clock } => {
-                if self.reinvoke_budget == 0 {
-                    return GovStepResult::reject("reinvoke_budget_exhausted");
-                }
-                if until_clock <= self.clock {
-                    return GovStepResult::reject("until_clock_not_in_future");
-                }
-                let Some(next_seq) = self.seq.checked_add(1) else {
-                    return GovStepResult::reject("seq_overflow");
-                };
-                self.reinvoke_budget -= 1;
-                self.brake_status = BrakeStatus::Active(until_clock);
-                self.suspended_by_brake = true;
-                self.seq = next_seq;
-                GovStepResult::accept("brake_invoked")
-            }
-            GovAction::InvokeBrakeSunset => {
+            GovAction::InvokeBrake => {
                 if self.reinvoke_budget == 0 {
                     return GovStepResult::reject("reinvoke_budget_exhausted");
                 }
@@ -577,8 +607,7 @@ impl GovState {
                 self.seq = next_seq;
                 GovStepResult::accept("human_reauthorized")
             }
-            GovAction::QueueAttempt { attempt_id, deps }
-            | GovAction::FenceCommit { attempt_id, deps } => {
+            GovAction::FenceCommit { attempt_id, deps } => {
                 self.step_queue_attempt(attempt_id, deps)
             }
             GovAction::FenceReject => {
@@ -774,7 +803,27 @@ impl GovState {
                 self.seq = next_seq;
                 GovStepResult::accept("obligation_amended")
             }
-            GovAction::RaiseContestation { contest_id } => {
+            GovAction::RevokeVote { votes_count } => {
+                let BrakeStatus::Active(until) = self.brake_status else {
+                    return GovStepResult::reject("brake_not_active");
+                };
+                if self.clock >= until || votes_count < self.quorum {
+                    return GovStepResult::reject("revoke_vote_precondition_failed");
+                }
+                let Some(next_seq) = self.seq.checked_add(1) else {
+                    return GovStepResult::reject("seq_overflow");
+                };
+                self.brake_status = BrakeStatus::Released;
+                self.seq = next_seq;
+                GovStepResult::accept("brake_revoked_by_vote")
+            }
+            GovAction::OutsideProof(extra) => self.step_outside_proof(extra),
+        }
+    }
+
+    fn step_outside_proof(&mut self, action: OutsideProofAction) -> GovStepResult {
+        match action {
+            OutsideProofAction::RaiseContestation { contest_id } => {
                 if self.open_contestations.contains(&contest_id) {
                     return GovStepResult::reject("duplicate_contestation_id");
                 }
@@ -785,7 +834,7 @@ impl GovState {
                 self.seq = next_seq;
                 GovStepResult::accept("contestation_raised")
             }
-            GovAction::ResolveContestation {
+            OutsideProofAction::ResolveContestation {
                 contest_id,
                 independent_auth,
             } => {
@@ -806,7 +855,7 @@ impl GovState {
                 self.seq = next_seq;
                 GovStepResult::accept("contestation_resolved")
             }
-            GovAction::WithdrawContestation { contest_id } => {
+            OutsideProofAction::WithdrawContestation { contest_id } => {
                 let Some(idx) = self
                     .open_contestations
                     .iter()
@@ -821,7 +870,7 @@ impl GovState {
                 self.seq = next_seq;
                 GovStepResult::accept("contestation_withdrawn")
             }
-            GovAction::ProbeAcquire { attempt_id } => {
+            OutsideProofAction::ProbeAcquire { attempt_id } => {
                 if self.availability != Availability::Free {
                     return GovStepResult::reject("availability_not_free");
                 }
@@ -832,7 +881,7 @@ impl GovState {
                 self.seq = next_seq;
                 GovStepResult::accept("probe_lock_acquired")
             }
-            GovAction::ProbeRelease { attempt_id } => {
+            OutsideProofAction::ProbeRelease { attempt_id } => {
                 if self.availability != Availability::ProbeLocked(attempt_id) {
                     return GovStepResult::reject("probe_lock_mismatch");
                 }
@@ -842,37 +891,6 @@ impl GovState {
                 self.availability = Availability::Free;
                 self.seq = next_seq;
                 GovStepResult::accept("probe_lock_released")
-            }
-            GovAction::RevokeVote {
-                votes_count,
-                quorum,
-            } => {
-                let BrakeStatus::Active(until) = self.brake_status else {
-                    return GovStepResult::reject("brake_not_active");
-                };
-                if self.clock >= until || quorum == 0 || votes_count < quorum {
-                    return GovStepResult::reject("revoke_vote_precondition_failed");
-                }
-                let Some(next_seq) = self.seq.checked_add(1) else {
-                    return GovStepResult::reject("seq_overflow");
-                };
-                self.brake_status = BrakeStatus::Released;
-                self.seq = next_seq;
-                GovStepResult::accept("brake_revoked_by_vote")
-            }
-            GovAction::RevokeVoteState { votes_count } => {
-                let BrakeStatus::Active(until) = self.brake_status else {
-                    return GovStepResult::reject("brake_not_active");
-                };
-                if self.clock >= until || votes_count < self.quorum {
-                    return GovStepResult::reject("revoke_vote_precondition_failed");
-                }
-                let Some(next_seq) = self.seq.checked_add(1) else {
-                    return GovStepResult::reject("seq_overflow");
-                };
-                self.brake_status = BrakeStatus::Released;
-                self.seq = next_seq;
-                GovStepResult::accept("brake_revoked_by_vote")
             }
         }
     }
@@ -1167,6 +1185,26 @@ pub fn parse_gov_action_json(raw: &str) -> Result<GovAction, ReceiptParseError> 
     let mut parser = JsonParser::new(raw);
     let obj = parser.parse_root_object()?;
     let action = req_str(&obj, "action")?;
+    let fields = action_fields(action).ok_or_else(|| ReceiptParseError::InvalidFieldValue {
+        field: "action",
+        detail: format!("unknown governance action `{action}`"),
+    })?;
+    // A field the machine ignores or refuses must not look obeyed: `quorum` on a vote,
+    // `until_clock` on a brake.
+    if let Some(extra) = obj.keys().find(|k| *k != "action" && !fields.contains(&k.as_str())) {
+        return Err(ReceiptParseError::InvalidFieldValue {
+            field: "action",
+            detail: format!("`{action}` takes no field `{extra}`"),
+        });
+    }
+    if let Some(JsonVal::Obj(receipt)) = obj.get("receipt") {
+        if let Some(extra) = receipt.keys().find(|k| !RECEIPT_FIELDS.contains(&k.as_str())) {
+            return Err(ReceiptParseError::InvalidFieldValue {
+                field: "receipt",
+                detail: format!("a receipt takes no field `{extra}`"),
+            });
+        }
+    }
     match action {
         "ClockTick" => Ok(GovAction::ClockTick),
         "RegisterDep" => Ok(GovAction::RegisterDep {
@@ -1187,26 +1225,13 @@ pub fn parse_gov_action_json(raw: &str) -> Result<GovAction, ReceiptParseError> 
             new_dep_id: req_u64(&obj, "new_dep_id")?,
             independent_auth: req_bool(&obj, "independent_auth")?,
         }),
-        "InvokeBrake" => {
-            if obj.contains_key("until_clock") {
-                Ok(GovAction::InvokeBrake {
-                    until_clock: req_u64(&obj, "until_clock")?,
-                })
-            } else {
-                Ok(GovAction::InvokeBrakeSunset)
-            }
-        }
-        "InvokeBrakeSunset" => Ok(GovAction::InvokeBrakeSunset),
+        "InvokeBrake" => Ok(GovAction::InvokeBrake),
         "InvokeBrakeReject" => Ok(GovAction::InvokeBrakeReject),
         "SunsetRelease" => Ok(GovAction::SunsetRelease),
         "HumanReauthorize" => Ok(GovAction::HumanReauthorize {
             human_sig: req_bool(&obj, "human_sig")?,
         }),
-        "QueueAttempt" => Ok(GovAction::QueueAttempt {
-            attempt_id: req_u64(&obj, "attempt_id")?,
-            deps: opt_u64_array(&obj, "deps")?,
-        }),
-        "FenceCommit" => Ok(GovAction::FenceCommit {
+        "FenceCommit" | "QueueAttempt" => Ok(GovAction::FenceCommit {
             attempt_id: req_u64(&obj, "attempt_id")?,
             deps: opt_u64_array(&obj, "deps")?,
         }),
@@ -1256,39 +1281,57 @@ pub fn parse_gov_action_json(raw: &str) -> Result<GovAction, ReceiptParseError> 
             new_deadline: req_u64(&obj, "new_deadline")?,
             consent: req_bool(&obj, "consent")?,
         }),
-        "RaiseContestation" => Ok(GovAction::RaiseContestation {
-            contest_id: req_u64(&obj, "contest_id")?,
+        "RevokeVote" => Ok(GovAction::RevokeVote {
+            votes_count: req_u64(&obj, "votes_count")?,
         }),
-        "ResolveContestation" => Ok(GovAction::ResolveContestation {
+        "RaiseContestation" => Ok(GovAction::OutsideProof(OutsideProofAction::RaiseContestation {
+            contest_id: req_u64(&obj, "contest_id")?,
+        })),
+        "ResolveContestation" => Ok(GovAction::OutsideProof(OutsideProofAction::ResolveContestation {
             contest_id: req_u64(&obj, "contest_id")?,
             independent_auth: req_bool(&obj, "independent_auth")?,
-        }),
-        "WithdrawContestation" => Ok(GovAction::WithdrawContestation {
+        })),
+        "WithdrawContestation" => Ok(GovAction::OutsideProof(OutsideProofAction::WithdrawContestation {
             contest_id: req_u64(&obj, "contest_id")?,
-        }),
-        "ProbeAcquire" => Ok(GovAction::ProbeAcquire {
+        })),
+        "ProbeAcquire" => Ok(GovAction::OutsideProof(OutsideProofAction::ProbeAcquire {
             attempt_id: req_u64(&obj, "attempt_id")?,
-        }),
-        "ProbeRelease" => Ok(GovAction::ProbeRelease {
+        })),
+        "ProbeRelease" => Ok(GovAction::OutsideProof(OutsideProofAction::ProbeRelease {
             attempt_id: req_u64(&obj, "attempt_id")?,
-        }),
-        "RevokeVote" => {
-            let votes_count = req_u64(&obj, "votes_count")?;
-            if obj.contains_key("quorum") {
-                Ok(GovAction::RevokeVote {
-                    votes_count,
-                    quorum: req_u64(&obj, "quorum")?,
-                })
-            } else {
-                Ok(GovAction::RevokeVoteState { votes_count })
-            }
-        }
+        })),
         other => Err(ReceiptParseError::InvalidFieldValue {
             field: "action",
             detail: format!("unknown governance action `{other}`"),
         }),
     }
 }
+
+/// The fields each action takes besides `action`. `QueueAttempt` is the older spelling of
+/// `FenceCommit`.
+fn action_fields(action: &str) -> Option<&'static [&'static str]> {
+    Some(match action {
+        "ClockTick" | "InvokeBrake" | "InvokeBrakeReject" | "SunsetRelease" | "FenceReject"
+        | "Migrate" | "MigrateReject" => &[],
+        "RegisterDep" | "RegisterDepReject" => &["dep_id", "upstream_deps", "register_auth"],
+        "LateRefute" => &["dep_id", "reason_id"],
+        "ReconciliationCut" => &["new_dep_id", "independent_auth"],
+        "HumanReauthorize" => &["human_sig"],
+        "FenceCommit" | "QueueAttempt" => &["attempt_id", "deps"],
+        "ConfirmAttempt" | "ConfirmReject" => &["attempt_id", "deps", "receipt"],
+        "AbortLocalQueue" | "DispatchToHost" | "DispatchTimeout" | "ProbeAcquire"
+        | "ProbeRelease" => &["attempt_id"],
+        "ResolveUncertain" => &["attempt_id", "deps", "host_confirmed", "probe_auth"],
+        "AmendObligation" => &["obl_id", "new_digest", "new_deadline", "consent"],
+        "RevokeVote" => &["votes_count"],
+        "RaiseContestation" | "WithdrawContestation" => &["contest_id"],
+        "ResolveContestation" => &["contest_id", "independent_auth"],
+        _ => return None,
+    })
+}
+
+const RECEIPT_FIELDS: [&str; 5] =
+    ["token_attempt_id", "token_epoch", "token_deps", "token_fence_seq", "attested_ok"];
 
 fn parse_receipt_token_obj(
     obj: &BTreeMap<String, JsonVal>,

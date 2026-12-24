@@ -429,6 +429,26 @@ class M3WorkbenchHelpersTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 wen_gov_step(ws_file, '{"action": "InvokeBrake", "until_clock": 3.5}')
 
+    def test_a_genesis_probe_that_gave_up_is_not_called_a_missing_binary(self) -> None:
+        reason = "error: genesis-probe stopped without an answer: SearchBudgetExhausted"
+        env = {
+            "actions": [], "states": [], "init_a": 0, "init_b": 1,
+            "transitions": [], "obs": [], "halted_obs": [],
+        }
+        with mock.patch(
+            "mirror.wen_workbench.run_wen_m0_cli",
+            return_value={
+                "binary_path": "/stub/wen_m0", "args": [], "returncode": 1, "ok": False,
+                "stdout": "", "stderr": reason + "\n", "parsed_json": None,
+            },
+        ):
+            res = wen_genesis_probe(env, repo_root=REPO_ROOT)
+        self.assertFalse(res["ok"])
+        self.assertEqual(res["verdict"], "WEI")
+        self.assertEqual(res["error"], "wen_m0_failed")
+        self.assertEqual(res["returncode"], 1)
+        self.assertEqual(res["detail"], reason)
+
     def test_stubbed_m3_helpers_cover_genesis_gov_contracts(self) -> None:
         cover_ok = {
             "schema": "m0-cover-result/v1",

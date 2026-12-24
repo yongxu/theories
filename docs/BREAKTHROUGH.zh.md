@@ -1,6 +1,6 @@
 # 一动、元与道
 
-> **定日历史快照（`2026-12-10`，路径冻结、正文存史）：** 现役形式主干、自动模块清单、7 章数学导读与对齐总账请见 [`formal/README.md`](../formal/README.md)、[`formal/INDEX.md`](../formal/INDEX.md)、[`docs/KERNEL.zh.md`](KERNEL.zh.md) 与 [`docs/LOOP.md`](LOOP.md)。
+> **定日历史快照（`2026-12-10`，路径冻结、正文存史）：** 现役形式主干、自动模块清单、数学导读与对齐总账请见 [`formal/README.md`](../formal/README.md)、[`formal/INDEX.md`](../formal/INDEX.md)、[`docs/KERNEL.zh.md`](KERNEL.zh.md) 与 [`docs/LOOP.md`](LOOP.md)。
 
 > [English](BREAKTHROUGH.md) · [首页](../README.md) · [文档总览](README.md) · [一体之言 LIVING-SEED](LIVING-SEED.zh.md) · [v1.0 本体稿 ONTOLOGY-100](ONTOLOGY-100.zh.md) · [形式主干 formal/](../formal/README.md) · [向〔生〕 THEWAY](../THEWAY.md)
 >

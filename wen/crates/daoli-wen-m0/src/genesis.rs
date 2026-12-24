@@ -10,6 +10,8 @@
 //!   `def_cost + k_reuse * ref_cost + drift < k_reuse * word_len` (zero-leverage aliases rejected).
 //! - Prior-incident separation records minimal separation length per incident so redundant padded
 //!   aliases at higher depths cannot bloat `lib.macros`, and duplicates are deduplicated.
+//! - Words are generated one at a time in length order and paid for from [`SEARCH_BUDGET`]; a
+//!   search that runs out is a [`GenesisError`], never a report that nothing separates the pair.
 //! - Reports `BoundedIndistinguishable` (`RequiresExogenousSensor`) honestly within `(max_depth, lib)`.
 
 use alloc::collections::BTreeSet;
@@ -159,22 +161,51 @@ pub enum GenesisOutcome<A: Clone + Ord> {
     },
 }
 
-fn enumerate_words<T: Clone>(alphabet: &[T], max_len: usize) -> Vec<Vec<T>> {
-    let mut all = Vec::new();
-    let mut frontier: Vec<Vec<T>> = alloc::vec![Vec::new()];
-    for _ in 0..max_len {
-        let mut next = Vec::new();
-        for prefix in &frontier {
-            for sym in alphabet {
-                let mut w = prefix.clone();
-                w.push(sym.clone());
-                all.push(w.clone());
-                next.push(w);
+/// Work units one call to [`discover_operator`] may spend. A word of raw length `n` costs
+/// `n * (n + 2 * pairs)`: its prefixes are looked up among the banned ones, then it is rolled out
+/// from both states of every pair.
+pub const SEARCH_BUDGET: u64 = 1 << 26;
+
+/// The search stopped before it could answer.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum GenesisError {
+    SearchBudgetExhausted { explored_words: u64, budget: u64 },
+}
+
+/// All words over `alphabet` of length `1..=max_len`, shortest first, in the order of `alphabet`
+/// within one length. Only the current word is held.
+struct Words<'a, T> {
+    alphabet: &'a [T],
+    max_len: usize,
+    digits: Vec<usize>,
+}
+
+impl<'a, T: Clone> Iterator for Words<'a, T> {
+    type Item = Vec<T>;
+
+    fn next(&mut self) -> Option<Vec<T>> {
+        match self.digits.iter().rposition(|&d| d + 1 < self.alphabet.len()) {
+            Some(i) => {
+                self.digits[i] += 1;
+                self.digits[i + 1..].fill(0);
             }
+            None if self.digits.len() < self.max_len && !self.alphabet.is_empty() => {
+                self.digits.fill(0);
+                self.digits.push(0);
+            }
+            None => return None,
         }
-        frontier = next;
+        Some(self.digits.iter().map(|&d| self.alphabet[d].clone()).collect())
     }
-    all
+}
+
+fn words<T>(alphabet: &[T], max_len: usize) -> Words<'_, T> {
+    Words { alphabet, max_len, digits: Vec::new() }
+}
+
+fn word_cost(raw_len: usize, pairs: usize) -> u64 {
+    let (n, pairs) = (raw_len as u64, pairs as u64);
+    n.saturating_mul(n.saturating_add(pairs.saturating_mul(2))).max(1)
 }
 
 fn check_pair_rollout<E: TransitionEnv>(
@@ -219,6 +250,8 @@ fn check_pair_rollout<E: TransitionEnv>(
 ///    longer words never steal `lib.macros` (`P1-5` closed).
 /// 4. Evaluates Phase 2 over `{Prim} ∪ {Macro}` with intermediate-prefix halt checking (`P1-5`).
 /// 5. Replays the winning word `k_reuse` times confirming `prod_halts == 0` at every prefix.
+///
+/// `lib` is left as it was when the budget runs out.
 pub fn discover_operator<E: TransitionEnv>(
     env: &E,
     lib: &mut OperatorLibrary<E::Action>,
@@ -227,22 +260,35 @@ pub fn discover_operator<E: TransitionEnv>(
     prior_incidents: &[(E::State, E::State)],
     max_depth: usize,
     k_reuse: u64,
-) -> GenesisOutcome<E::Action> {
+) -> Result<GenesisOutcome<E::Action>, GenesisError> {
+    let caller_lib = lib;
+    let mut rehearsal = caller_lib.clone();
+    let lib = &mut rehearsal;
+    let mut left = SEARCH_BUDGET;
+    let pairs = prior_incidents.len().saturating_add(1);
+    let mut pay = |cost: u64, explored_words: u64| match left.checked_sub(cost) {
+        Some(rest) => {
+            left = rest;
+            Ok(())
+        }
+        None => Err(GenesisError::SearchBudgetExhausted { explored_words, budget: SEARCH_BUDGET }),
+    };
     let mut discovery_halts: u64 = 0;
     let mut explored_words: u64 = 0;
 
     if env.obs(target_good) != env.obs(target_bad) {
-        return GenesisOutcome::SurfaceAlreadySeparated { discovery_halts };
+        return Ok(GenesisOutcome::SurfaceAlreadySeparated { discovery_halts });
     }
 
-    let prim_words = enumerate_words(env.actions(), max_depth);
     let mut prior_min_sep_len: Vec<Option<usize>> = alloc::vec![None; prior_incidents.len()];
     let initial_macro_len = lib.macros.len();
     let mut resolved_probe: Option<Vec<MacroSymbol<E::Action>>> = None;
     let mut resolved_raw: Option<Vec<E::Action>> = None;
     let mut lifted_horizon = false;
 
-    for w in &prim_words {
+    for w in words(env.actions(), max_depth) {
+        pay(word_cost(w.len(), pairs), explored_words)?;
+        let w = &w;
         // First scan prior_incidents independently of target halting so prior-incident halts &
         // minimal separators are tracked accurately even if `w` halted target (`P1-5`).
         if !lib.has_banned_prefix(w) {
@@ -297,8 +343,9 @@ pub fn discover_operator<E: TransitionEnv>(
         for idx in 0..lib.macros.len() {
             lifted_alphabet.push(MacroSymbol::Macro(idx));
         }
-        for w in enumerate_words(&lifted_alphabet, max_depth) {
+        for w in words(&lifted_alphabet, max_depth) {
             let raw_w = lib.expand(&w);
+            pay(word_cost(raw_w.len(), 1), explored_words)?;
             if lib.has_banned_prefix(&raw_w) {
                 continue;
             }
@@ -318,6 +365,7 @@ pub fn discover_operator<E: TransitionEnv>(
     }
 
     if let (Some(probe_word), Some(raw_word)) = (resolved_probe, resolved_raw) {
+        pay(k_reuse.saturating_mul(word_cost(raw_word.len(), 1)), explored_words)?;
         let mut prod_halts: u64 = 0;
         for _ in 0..k_reuse {
             if env.rollout_checked(target_good, &raw_word).1.is_some() {
@@ -329,21 +377,24 @@ pub fn discover_operator<E: TransitionEnv>(
         }
         let macro_steps = k_reuse.saturating_mul(probe_word.len() as u64);
         let raw_steps = k_reuse.saturating_mul(raw_word.len() as u64);
-        return GenesisOutcome::Separated {
+        let total_macro_count = lib.macros.len();
+        *caller_lib = rehearsal;
+        return Ok(GenesisOutcome::Separated {
             probe_word,
             raw_word,
-            newly_promoted_macros: lib.macros.len() - initial_macro_len,
-            total_macro_count: lib.macros.len(),
+            newly_promoted_macros: total_macro_count - initial_macro_len,
+            total_macro_count,
             lifted_horizon,
             discovery_halts,
             prod_halts,
             macro_steps,
             raw_steps,
-        };
+        });
     }
 
-    GenesisOutcome::RequiresExogenousSensor {
+    *caller_lib = rehearsal;
+    Ok(GenesisOutcome::RequiresExogenousSensor {
         discovery_halts,
         explored_words,
-    }
+    })
 }

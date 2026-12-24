@@ -61,7 +61,11 @@ INVENTORY_PATH: Path = HISTORY_DIR / "explorations" / "INVENTORY.json"
 BRANCHES_MANIFEST_PATH: Path = HISTORY_DIR / "branches" / "MANIFEST.json"
 SALVAGE_INDEX_PATH: Path = HISTORY_DIR / "SALVAGE-INDEX.json"
 KEYS_PATH: Path = REPO_ROOT / "docs" / "KEYS.toml"
-DYNAMICS_GIT_SPEC: str = "archive/v1-final:theories/becoming/results/atlas/entries/dynamics.json"
+# The commit archive/v1-final points to. A fresh clone may lack the tag, not the commit.
+DYNAMICS_GIT_SPEC: str = (
+    "51a1415c6735e7d335ae750331a5ea5ef3d6c4eb"
+    ":theories/becoming/results/atlas/entries/dynamics.json"
+)
 
 RED_CARD_ID_RE: re.Pattern[str] = re.compile(r"^DE-\d{2}$")
 

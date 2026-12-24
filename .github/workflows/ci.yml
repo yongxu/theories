@@ -5,13 +5,23 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+    inputs:
+      frozen_base:
+        description: >
+          Commit the release is compared with for the frozen-floor check: the last release, or the
+          last commit up to which every push run was green. It must be an older ancestor of the
+          commit being released, not that commit itself.
+        required: true
+        type: string
 
 permissions:
   contents: read
 
+# Each push has a group of its own: the frozen-floor check compares the commits of that push, so a
+# run cancelled by the next push would leave its commits unchecked. Only pull requests cancel.
 concurrency:
-  group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  group: ci-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   formal-arch:
@@ -32,6 +42,12 @@ jobs:
         run: |
           python3 -B -O formal/scripts/check_architecture.py
           python3 -B -O formal/scripts/test_check_headers.py
+      - name: Check that every test file has a job, and test the scripts of formal/
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: |
+          python3 -B -O .github/ci/registry.py check
+          python3 -B -O .github/ci/registry.py run --job formal-arch
       - name: Check formal/INDEX.md & front-door auto-count SSOT sync
         env:
           EXACT_LEAN: "0"
@@ -48,10 +64,27 @@ jobs:
           PYTHONDONTWRITEBYTECODE: "1"
         run: python3 -B -O empirical/mirror/nanoda-receipts-v3/generate_receipts.py --check
 
+  wen-pages-and-records:
+    name: Wen pages, records & specs (Node and Python, nothing to build)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "23.11.0"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run the tests that need no kernel, WASM or Lean
+        run: python3 -B -O .github/ci/registry.py run --job wen-pages-and-records
+
   wen-native-general:
     name: Native General Wen Stack (Cargo, Native WASM, Workbench & Guards)
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 40
     env:
       EXACT_LEAN: "0"
       PYTHONDONTWRITEBYTECODE: "1"
@@ -74,6 +107,8 @@ jobs:
             -p daoli-wen-ti -p daoli-wen-li -p daoli-wen-skin \
             -p daoli-wen-dong -p daoli-wen-referee \
             -p daoli-wen-native-wasm -p daoli-verdict-wasm
+      - name: Test the second kernel, its WASM face, Seed & the Wen4 goal layer
+        run: python3 -B -O .github/ci/registry.py run --job wen-native-general
       - name: Build daoli-wen-native-wasm (wasm32-unknown-unknown)
         run: |
           cargo build --manifest-path wen/Cargo.toml --release --target wasm32-unknown-unknown \
@@ -88,7 +123,7 @@ jobs:
   wen-general-bridges-and-parity:
     name: General Wen Bridges (63) & Lean<->Rust Xing Parity (36)
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     env:
       EXACT_LEAN: "1"
       PYTHONDONTWRITEBYTECODE: "1"
@@ -133,13 +168,23 @@ jobs:
           python3 -B -O wen/scripts/emit_verified_gov_exec_wasm.py --out wen/web/dist/daoli_verified_gov_exec.wasm
           python3 -B -O wen/scripts/verify_verified_gov_exec_wasm.py
           python3 -B -O wen/scripts/cutover_verify.py --static-only --require-built-wasm
+      - name: Build wen_m0, then run the page and record tests that ask it or Lean
+        if: ${{ !cancelled() }}
+        env:
+          WEN_LEAN: lean
+        run: |
+          cargo build --manifest-path wen/Cargo.toml -p daoli-wen-m0 --bin wen_m0
+          python3 -B -O .github/ci/registry.py run --job wen-general-bridges-and-parity
 
   formal-core-isolated:
     name: Lean core & zero-axiom domains (no Mathlib)
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
       - name: Install elan (the toolchain comes from formal/lean-toolchain)
         run: |
           curl -sSfL https://raw.githubusercontent.com/leanprover/elan/v4.1.2/elan-init.sh | sh -s -- -y --default-toolchain none
@@ -149,73 +194,42 @@ jobs:
         run: |
           lake build
           lake test
+      # The quick audit of the Mathlib-free modules. formal-axioms audits the whole tree.
+      - name: Audit the axioms of these modules (the three clients excepted)
+        run: |
+          (cd formal/core-isolated && lake build DaoAudit)
+          python3 -B -O formal/scripts/audit_isolated.py
+      - name: Check that the audits catch planted axioms
+        if: ${{ !cancelled() }}
+        run: python3 -B -O .github/ci/registry.py run --job formal-core-isolated
 
-  wen-wasm-and-cli:
-    name: Legacy Wen3/Wen4 Compatibility (Self-Hosting, CLI & 3-Screen Web E2E)
+  # The whole-tree sweep: compiles every module that Dao.Test.Axioms reaches, Mathlib-backed ones
+  # included, and fails on an axiom that a source or generated declaration should not have.
+  # It no longer runs on the shared Mac, so this job is where such a leak is caught before a release.
+  formal-axioms:
+    name: Whole-tree axiom, contract & pillar audit (Dao.Test.Axioms)
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 180
     env:
-      EXACT_LEAN: "0"
-      PYTHONDONTWRITEBYTECODE: "1"
+      LEAN_NUM_THREADS: "2"
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: "23.11.0"
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
-      - uses: dtolnay/rust-toolchain@stable
-        with:
-          targets: wasm32-unknown-unknown
-      - name: Verify tracked frozen micro-kernel SHA-256 before build
+      - name: Install elan (toolchain from formal/lean-toolchain)
         run: |
-          echo "18a4c3069ffa82d00deefe88ed85138b49f8c9f5ffc797e6b2a3345950dd7cd9  wen/web/dist/daoli_kernel_wasm.wasm" | sha256sum -c -
-      - name: Verify legacy/compatibility Rust crates (default production + diff-ref parity)
-        run: |
-          cargo test --manifest-path wen/Cargo.toml -p daoli-kernel -p daoli-smt -p daoli-elab
-          cargo test --manifest-path wen/Cargo.toml -p daoli-cgg
-          cargo test --manifest-path wen/Cargo.toml -p daoli-cgg --features diff-ref
-      - name: Build 9 zero-import zero-float WASM crates from source (all that wen/web/copy_wasm.mjs bundles)
-        run: |
-          cargo build --manifest-path wen/Cargo.toml --release --target wasm32-unknown-unknown \
-            -p daoli-kernel-wasm -p daoli-core-wasm -p daoli-stage0-wasm \
-            -p daoli-elab-wasm -p daoli-smt-wasm -p daoli-cgg-wasm -p daoli-seed-wasm -p daoli-verdict-wasm \
-            -p daoli-wen-native-wasm
-      - name: Verify fresh kernel K-ATK, legacy 3-stage self-hosting & assemble wen/web/dist (preserving frozen kernel)
-        run: |
-          node --no-maglev wen/tests/test_kernel_wasm.mjs
-          node --no-maglev wen/tests/test_bootstrap_phase4b.mjs
-          node --no-maglev wen/web/copy_wasm.mjs
-          echo "18a4c3069ffa82d00deefe88ed85138b49f8c9f5ffc797e6b2a3345950dd7cd9  wen/web/dist/daoli_kernel_wasm.wasm" | sha256sum -c -
-      - name: Verify legacy stage2 == stage3 fixed point & self-hosted wen-sitop.wasm
-        run: |
-          python3 -B -O wen/history/wen3-archive/wen-sitop/verify_wen_sitop.py
-          node --no-maglev wen/tests/test_wen_sitop_wasm.mjs
-      - name: Verify Legacy Situation Mirror CLI (26 golden + 6 tamper)
-        run: |
-          node --no-maglev wen/scripts/sitop_cli.mjs demo --engine wen-sitop
-          node --no-maglev wen/scripts/sitop_cli.mjs tamper-check --engine wen-sitop
-          node --no-maglev wen/tests/test_sitop_cli.mjs
-      - name: Verify Legacy 3-Screen Workbench & Audit Tabs E2E (5 suites)
-        run: |
-          node --no-maglev wen/tests/test_web_ide_living_v1.mjs
-          node --no-maglev wen/tests/test_web_ide_v1.mjs
-          node --no-maglev wen/tests/test_web_ide_v2.mjs
-          node --no-maglev wen/tests/test_web_ide_wen3.mjs
-          node --no-maglev wen/tests/test_web_ide_wenli_abduce.mjs
-      - name: Upload built wen/web/dist bundle for mirror parity job
-        uses: actions/upload-artifact@v4
-        with:
-          name: wen-web-dist
-          path: wen/web/dist
-          retention-days: 1
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/v4.1.2/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch the compiled Mathlib (without it the job would build Mathlib and time out)
+        working-directory: formal
+        run: lake exe cache get
+      # Of formal/Dao, only Dao.Tools.PhiExport is left to full-release-verify.
+      - name: Build Dao.Test.Axioms and the spine sharpness tests
+        working-directory: formal
+        run: lake build Dao.Test.Axioms Dao.Test.SpineSharpness
 
   mirror-and-docs:
     name: Open Mirror (Stdlib + Legacy WASM Parity) & Docs Integrity
-    needs: wen-wasm-and-cli
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     env:
       EXACT_LEAN: "0"
       PYTHONDONTWRITEBYTECODE: "1"
@@ -230,28 +244,24 @@ jobs:
         with:
           python-version: "3.11"
       - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
       - name: Test daoli-wen-m0 and build wen_m0 binary for live workbench tests
         run: |
           cargo test --manifest-path wen/Cargo.toml -p daoli-wen-m0
           cargo build --manifest-path wen/Cargo.toml -p daoli-wen-m0 --bin wen_m0
-      - name: Download built wen/web/dist bundle
-        uses: actions/download-artifact@v4
-        with:
-          name: wen-web-dist
-          path: wen/web/dist
-      - name: Verify required dual-WASM artifacts present (daoli_seed + daoli_verdict)
-        run: |
-          test -s wen/web/dist/daoli_seed_wasm.wasm
-          test -s wen/web/dist/daoli_verdict_wasm.wasm
-      - name: Run Open Mirror unit test suite
-        run: python3 -B -O -m unittest discover -s mirror/tests -p "test_*.py" -v
+      - name: Build wen/web/dist (Seed, verdict and sitop WASM)
+        uses: ./.github/actions/build-wen-dist
+      - name: Run the Open Mirror suite, and the Seed engine, pages & bridge against the built WASM
+        run: python3 -B -O .github/ci/registry.py run --job mirror-and-docs
       # The steps below do not depend on each other: run them all, so one push shows every failure.
       - name: Run migrated empirical/mirror unit suites (SM1, Phase-2)
         if: ${{ !cancelled() }}
         run: |
-          # Frozen historical EX8-PARA-v3 / EX8-PARA-v4 runners probe /root/repo and are
-          # excluded from push CI (their FREEZE-SPEC.json hashes are checked statically
-          # by cutover_verify.py --static-only).
+          # The frozen EX8-PARA-v3 and v4 runners probe /root/repo and do not run here. The gate
+          # frozen_spec_files of cutover_verify.py --static-only compares every file their
+          # FREEZE-SPEC.json locks with its SHA-256, and the spec itself with freeze-baseline.json, so
+          # an edit to a runner is still red.
           python3 -B -O empirical/mirror/situation-mirror-adversarial/test_sm1.py
           python3 -B -O empirical/mirror/open-mirror-phase2-live-adversarial/test_mirror_p2.py
       - name: Verify Open Mirror 7/7 golden + live wen-sitop.wasm parity
@@ -283,9 +293,16 @@ jobs:
           PYBIN="$(command -v python3)"
           PATH="" "$PYBIN" -B -O -m mirror demo --mode compact
 
+  # Wen3 and early Wen4 pages. No live job reads what this builds, so a push does not wait for it.
+  # It can also be started alone from the Actions tab (legacy.yml).
+  legacy:
+    name: Legacy Wen3/Wen4 compatibility (release only)
+    if: github.event_name == 'workflow_dispatch'
+    uses: ./.github/workflows/legacy.yml
+
   full-release-verify:
     name: Full Server Release Suite (workflow_dispatch only)
-    needs: wen-wasm-and-cli
+    needs: legacy
     if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 120

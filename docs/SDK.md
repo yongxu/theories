@@ -2,7 +2,35 @@
 
 This page is for someone who wants to call the proofs: solve a small case, depend on them from another project, or find a theorem for a problem they have. For the theory itself, start with [the formal README](../formal/README.md) or [the mathematical guide](KERNEL.md).
 
-[Try the editable example](design/REASON-IN-USE.zh.md#try) · [One import](#one-import) · [From another Lake project](#from-another-project) · [Which guarantee do you need?](#guarantees) · [A worked example](#projected-report)
+**There is no release yet.** Nothing here is published to a package registry, no version is promised to stay compatible, and the `0.1.0` in the package files is a placeholder. Git tags such as `v1.0` mark internal milestones. If you depend on this code, pin an exact commit and expect names to change between commits. Nobody's permission is needed to use what we wrote: it is under [CC0 1.0](../LICENSE), and [the commons](COMMONS.md) says why. Mathlib and [other people's material](THIRD-PARTY.md) keep their own terms.
+
+[What each package gives you](#packages) · [Without Lean](#surfaces) · [Try the editable example](design/REASON-IN-USE.zh.md#try) · [One import](#one-import) · [From another Lake project](#from-another-project) · [Which guarantee do you need?](#guarantees) · [A worked example](#projected-report)
+
+<a id="packages"></a>
+## What each package gives you
+
+There are two Lean packages, built from the same source files. Use one or the other in a project, not both.
+
+| Package | Folder | What it provides | Mathlib | Axioms |
+|---|---|---|---|---|
+| `daoCoreIsolated` | `formal/core-isolated` | `Dao.Core.*`, `Dao.Learning.Discrete.*`, and the `Theory`, `Governance`, `Runtime` and `Evidence` parts of `Dao.Alignment` | not needed | none |
+| `dao` | `formal` | all of the above, plus `Dao.Analysis.*`, the rest of `Dao.Learning` and `Dao.Alignment` (`Quantitative`, `Bridges`) | needed, pinned in [the package file](../formal/lakefile.toml) | none in the parts above; at most Lean's three usual ones elsewhere |
+
+Start with `daoCoreIsolated`. You need `dao` only for a theorem marked `3-ax` in [the table below](#guarantees), or for the [worked example](#projected-report) at the end. Modules under `Dao.Alignment.Quarantined` are kept as a record of claims that did not hold; do not build on them.
+
+<a id="surfaces"></a>
+## What you can use without Lean
+
+All of these run from a checkout. None is installable as a package.
+
+| Surface | How to start | What it does | Where it stands |
+|---|---|---|---|
+| Mirror, command line | `python3 -B -O -m mirror --help` from the repository root | Checks a claim or a proposed action against a stated rule. It also works small decision tables: you list the cases, what can be seen in each and the right answer, and it says whether any rule using only what is seen can be right in all of them (`mirror reading`) | Works offline with Python 3.11 or later and nothing else. Its answers are only as good as the facts you supply. The checks on claims and actions are still being tightened, so read [its limits](../mirror/README.md) before letting it decide anything |
+| Mirror, MCP server | `python3 -B -O -m mirror mcp` from the repository root | The same readings, offered to an AI client over standard input and output | Experimental. Tool names and arguments may change; ask the server for its current list |
+| Mirror, local HTTP | `python3 -B -O -m mirror serve` | A page and a small JSON interface at `http://127.0.0.1:8765` | Experimental, for one person on one machine. It has no login, so do not expose it to a network |
+| Wen engine, WebAssembly | build `daoli-wen-native-wasm` ([command](../wen/README.md#build-workbench)), copy it into `wen/web/dist/`, run `node --no-maglev wen/web/serve_local.mjs` and open `http://127.0.0.1:8787/workbench.html` | Compiles `.gwen` text, compares two texts, and answers questions about the checked result | Used by the [workbench](../wen/web/README.md). The module is not in the repository, so you must build it. Its [operation numbers](../wen/crates/daoli-wen-native-wasm/src/lib.rs) are not a stable interface |
+| Python wrapper for the Seed engine | [`wen/bridge/seed_bridge.py`](../wen/bridge/seed_bridge.py) | Calls the older Seed engine from Python | Kept working for old tests. It needs Node 23 or later and a built Seed module |
+| Python wrapper for the first-generation modules | `import wen.bridge` ([calls](../wen/README.md#legacy-python)) | Checks an old certificate and prints its Lean source; with more modules built, the older compiler and auditors | Kept for replaying old results. Do not start new work on it |
 
 <a id="one-import"></a>
 ## Try one import
@@ -65,13 +93,39 @@ For decisions with a deadline, pass `TimelyOK ok probe` as the acceptance test. 
 
 Choose [`Dao.Core.Kernel`](../formal/Dao/Core/Kernel.lean) for the basic constructions, [`Dao.Core.Spine`](../formal/Dao/Core/Spine.lean) to include dissipation, structure and communication, or [`Dao.Core`](../formal/Dao/Core.lean) for the complete rank including models and language semantics. The [architecture check](../formal/scripts/check_architecture.py) checks both smaller import closures against [the layer policy](../formal/layers.toml). Both still load Lean via the attribute provider `Dao.Core.Meta`. Its axiom exception covers only that file.
 
-Use [the same toolchain](../formal/lean-toolchain). In a project beside `theories`, add this dependency to `lakefile.toml` and import just the modules you use.
+Copy [`formal/lean-toolchain`](../formal/lean-toolchain) into your project: the version must match exactly. Then choose one of these.
+
+**From a local checkout**, with your project beside `theories`:
 
 ```toml
 [[require]]
 name = "daoCoreIsolated"
 path = "../theories/formal/core-isolated"
 ```
+
+**From git, pinned to a commit.** Put the address you clone this repository from in `git`, and any commit already pushed there in `rev`. The one shown contains everything on this page.
+
+```toml
+[[require]]
+name = "daoCoreIsolated"
+git = "https://…/theories.git"
+subDir = "formal/core-isolated"
+rev = "207f1d993588e2c80e9b42629c1f3866372d791f"
+```
+
+Run `lake build`. Lake warns about a missing manifest in the package; that is harmless, because the package has no dependencies of its own. We checked this recipe on 24 December 2026 with a project that imports `FiniteReading` and `ResponseDiagnosis` and contains the door example above. It fetched from a local copy of `formal/` at that commit, not over the network.
+
+**With Mathlib**, for the `3-ax` theorems, change the name to `dao` and the folder to `formal`:
+
+```toml
+[[require]]
+name = "dao"
+git = "https://…/theories.git"
+subDir = "formal"
+rev = "207f1d993588e2c80e9b42629c1f3866372d791f"
+```
+
+Before building, run `lake exe cache get` to download Mathlib's compiled files; without it Lake compiles Mathlib from source. If your project requires Mathlib itself, use the same `rev` as [our package file](../formal/lakefile.toml). We have not tried this third recipe from an outside project.
 
 The [reading client](../formal/Dao/Test/ReadingClient.lean) and [action client](../formal/Dao/Test/ResponseClient.lean) exercise the import paths, proof types and behavior we intend to preserve. The [booking client](../formal/Dao/Test/BookingClient.lean) shows how to use the same solver when some action entries are unknown. Its `inspect` function is an example, outside the stable API.
 
@@ -114,7 +168,8 @@ Find your problem in the table. To search by theme instead, use the [appendix of
 | **One operator** | [`oneOperator`, `bodyIffNoChoice`, `canKeepIff`](../formal/Dao/Core/Kernel/OneOperator.lean) | `0-ax` | `ViabilityKernel`, `KnowsAlways`, `JointKernel` and `Triple.body` are each the largest part of a guard closed under a relation. `CanKeep` is the largest region where the reading is always enough to choose safely; with all actions merged into one it is the body. |
 | **Finite logs (`验 ⊭`)** | [`splitPassesBad` and `exactRange`](../formal/Dao/Core/Kernel/FiniteLog.lean) | `0-ax` | A sound prefix alarm misses a bad twin when safety splits. For safety stable under double negation, an exact prefix predicate exists iff there is no split among the admitted trajectories. |
 | **Values (`独 ⊭`)** | [`ParamIndep.notEntailsDep`](../formal/Dao/Core/Kernel/Boundaries.lean) | `0-ax` | If a law holds and is invariant under a change of values, a target that fails at the same dynamics under other values cannot follow from the law. |
-| **Holonomy & gluing** | [`twistHolonomyRefutesGlobalSection`](../formal/Dao/Core/Structure/HorizonAtlas.lean) · [`ziComposeEmergesMacroZi`](../formal/Dao/Core/Structure/CoupledWeb.lean) | `0-ax` | A loop without a fixed point rules out a global section. The [composition result](KERNEL.md#ch6-larger-units) takes a global section as an input alongside conditions on observation, supply, stratum and initial storage. |
+| **Gluing local views** | [`twistHolonomyRefutesGlobalSection`](../formal/Dao/Core/Structure/HorizonAtlas.lean) | `0-ax` | A loop without a fixed point rules out a global section. |
+| **Several units as one** | [`webMacroKernel`](../formal/Dao/Core/Structure/MacroUnit.lean) · [`macroScaleUnitKernelIff`](../formal/Dao/Core/Structure/RecursiveUnit.lean) | `0-ax` | Tells when the shared reading alone settles where the whole lasts, whichever offered moves are taken. You must supply three things: states with one reading offer the same moves, with the same next reading and the same standing above the floor; each offered move draws no more than the pool supplies; and local moves fit together, so that above the floor the whole always has a step. The last means that whether a part admits a move depends only on what that part covers, that agreeing local moves combine into one allowed move, and that above the floor there are always such moves. The second theorem also asks the ledgers of the two scales to agree. See [the limits](KERNEL.md#ch6-larger-units). |
 | **Open unfolding** | [`gapUnsaid` and `openLocusNotSilentUpgrade`](../formal/Dao/Core/Kernel/Openness.lean) | `0-ax` | With the same index set for questions and inputs, a fixed-point-free change of answer yields a diagonal gap. A sound rule must separate an open case from its unsafe twin before allowing it. |
 | **Two-path records** | [`countDuality`](../formal/Dao/Analysis/Geometry/PathDuality.lean) · [`best` and `phaseEcho`](../formal/Dao/Analysis/Geometry/ContactControl.lean) · [`ludersGap`](../formal/Dao/Analysis/Geometry/RecordedOutcome.lean) | `3-ax` | Bound every binary path test, compare detector preparations under a rotation budget, and separate an unread output from a conditional one. See the [assumptions and counterexamples](design/QUANTUM-AND-RECONTACT.zh.md#lean). |
 | **Correlated preparation** | [`nCopyBound`](../formal/Dao/Analysis/Probability/PreparationOverlap.lean) · [`sharp` and `binarySharp`](../formal/Dao/Analysis/Probability/CorrelatedPreparation.lean) | `3-ax` | Bound the cost of deviating from a product. For one two-copy exclusion table, optimizing finite source laws and fixing the binary laws yield different minima at the same overlap. |

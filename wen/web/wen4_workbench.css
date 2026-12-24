@@ -573,6 +573,12 @@ textarea {
   stroke-width: 2;
 }
 
+.w4-hol-edge-open {
+  stroke: #9eb3aa;
+  stroke-width: 2;
+  stroke-dasharray: 2 4;
+}
+
 .w4-hol-edge-twist {
   stroke: #f6b3a0;
   stroke-width: 2.5;

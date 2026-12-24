@@ -18,7 +18,7 @@ use core::cell::RefCell;
 
 use daoli_wen_ti::Reach;
 
-use crate::ast::{BodyKind, DualName, LevelAst, WallTag};
+use crate::ast::{BodyKind, DualName, LevelAst, WallTag, MAX_LEVEL_LIT};
 use crate::MAX_PARSE_DEPTH;
 
 use super::lexer::{lex_general, GenTok, GenToken};
@@ -1680,6 +1680,9 @@ impl<'a> Parser<'a> {
         match self.peek() {
             Some(GenTok::Nat(n)) => {
                 let n = *n;
+                if n > MAX_LEVEL_LIT {
+                    return self.err("E-GEN-LEVEL", format!("宇宙阶字面量 {n} 超过上限 {MAX_LEVEL_LIT}"));
+                }
                 self.i += 1;
                 Ok(GenLevel::Concrete(if n == 0 { LevelAst::Zero } else { LevelAst::Lit(n) }))
             }

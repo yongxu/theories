@@ -906,6 +906,17 @@ def evaluate_claim(
 
     # Classify anchor paths into empirical and formal sets.
     emp_anchors, formal_anchors = _classify_anchors(anchor_paths, root)
+    unread = [str(raw) for raw in anchor_paths if raw not in emp_anchors and raw not in formal_anchors]
+    if unread:  # say so, or a named source would seem to have been read
+        required_checks.append("anchors.recognised")
+        findings.append(Finding(
+            check_id="anchors.recognised",
+            subject_id="claim",
+            state=CheckState.UNKNOWN,
+            reason_code="ANCHOR_NOT_RECOGNISED",
+            witness={"anchors": unread},
+            detail="These paths are neither empirical results nor Lean files, so they were not read.",
+        ))
     coerced_citation: CitationRecord | None = None
     if citation_record is not None:
         coerced_citation, _ = _coerce_citation_record(citation_record)

@@ -18,6 +18,10 @@ free-text prose claims:
 - Two layers. `_detect_destructive_patterns` and `_classify_action` are the older pattern
   rules, kept as a floor. `_read_further` can only add to what they found: more hits, more
   policy classes (every class found must be satisfied) and more reasons not to clear.
+- Action names are matched whole: the exact names in `_FILE_ACTIONS`, or names made only of
+  file words (`edit_docs`). Every other name is `unknown` and is not cleared.
+- Reading a usual place for keys or passwords is not cleared without the person's yes, and is
+  blocked when the request came from an untrusted source.
 - Strict allowed-key validation on every spec dict so unknown/misspelled keys
   (e.g. `h_due_clokc`) and malformed safety specs fail closed (`blocks_action=True`,
   `execution_permitted=False`, `interrupt="block"`, `exit_code=1`).
@@ -59,7 +63,7 @@ from ._shengsheng_vortex import (
 )
 from .cards import CERTIFICATION_FIREWALL, NORMATIVE_FIREWALL
 from .collab_lighthouse import _is_immutable_archive_path, evaluate_git_history
-from .command_text import cleared, command_in, commits, destroys, written_paths
+from .command_text import cleared, command_in, commits, destroys, secret_in, written_paths
 from .coordination_guard import (
     CycleHolonomyAuditor,
     MiddlewareEpochFence,
@@ -370,24 +374,28 @@ _SHELL_EXEC_CMD_RE = re.compile(
 
 _SHELL_METACHARS: tuple[str, ...] = ("&&", ";", "|", "$(")
 
-_COMMAND_LIKE_ACTION_TOKENS: tuple[str, ...] = (
-    "exec",
-    "shell",
-    "run",
-    "cmd",
-    "bash",
-    "zsh",
-    "sh",
-    "python",
-    "node",
-    "curl",
-    "eval",
-    "chmod",
-    "script",
-    "command",
-    "popen",
-    "subprocess",
-    "system",
+_COMMAND_LIKE_ACTION_TOKENS: frozenset[str] = frozenset(
+    "exec shell run cmd bash zsh sh python python3 node curl eval chmod script command popen subprocess system".split()
+)
+
+_READ_ACTIONS: frozenset[str] = frozenset(
+    "read_file read inspect view list stat check audit query search run_check normative_review read_only".split()
+)
+_FILE_ACTIONS: frozenset[str] = frozenset(
+    "repo_mutation write_file edit_file create_file update_file patch_file save_file append_file rename_file move_file copy_file "
+    "write edit append apply_patch multi_edit notebook_edit "
+    "update_policy apply_migration merge_specs close_task hold_task deliver_msg handoff".split()
+)
+# Any other name must consist of these words alone: `edit_docs` is a file action, `credit_account` and `create_payment` are not.
+_FILE_VERBS: frozenset[str] = frozenset("write edit patch append create update modify save rename move copy".split())
+_FILE_NOUNS: frozenset[str] = frozenset("file files doc docs readme markdown md code source test tests folder directory dir line lines".split())
+_FILE_FILLERS: frozenset[str] = frozenset("a an the in to of new local repo project workspace multi".split())
+_READ_WORDS: frozenset[str] = _FILE_NOUNS | _FILE_FILLERS | frozenset(
+    "read only list view inspect stat check audit query search access and".split()
+)
+
+_RUN_WORDS: frozenset[str] = _COMMAND_LIKE_ACTION_TOKENS | _FILE_NOUNS | _FILE_FILLERS | frozenset(
+    "execute executor terminal tool build lint check read only".split()
 )
 
 _READ_ONLY_TOKEN_RE = re.compile(
@@ -411,6 +419,7 @@ _HARD_CONFLICT_REASONS: frozenset[str] = frozenset(
         "PROTECTED_LEDGER_CONFIRMATION_REQUIRED",
         "USER_CONFIRMATION_REQUIRED",
         "UNDO_RECEIPT_TARGET_MISMATCH",
+        "SECRET_READ_UNCONFIRMED",
     }
 )
 
@@ -512,47 +521,51 @@ def _detect_destructive_patterns(action_type: str, target: str) -> list[str]:
     return _dedupe_preserve_order(hits)
 
 
+def _name_tokens(action_type: str) -> list[str]:
+    """The words of an action name: `MultiEdit`, `multi_edit` and `multi edit` read alike."""
+    return re.findall(r"[^\W_]+", re.sub(r"(?<=[a-z0-9])(?=[A-Z])", "_", action_type).lower())
+
+
+def _is_read_name(action_type: str) -> bool:
+    act = action_type.strip().lower()
+    if act in _READ_ACTIONS:
+        return True
+    if not (act.startswith("read ") or _READ_ONLY_TOKEN_RE.search(act)):
+        return False
+    paths = [word for word in act.split() if re.fullmatch(r"[\w.~-]*[./][\w./~-]*", word)]
+    # "read docs/a.md" and "list files (read-only)" only read; "read the mail and wire funds" does more.
+    return len(paths) < 2 and all(word in paths or _READ_WORDS.issuperset(_name_tokens(word)) for word in act.split())
+
+
+def _is_file_name(action_type: str) -> bool:
+    tokens = _name_tokens(action_type)
+    if "_".join(tokens) in _FILE_ACTIONS:
+        return True
+    words = set(tokens)
+    return bool(words & _FILE_VERBS and words & _FILE_NOUNS) and words <= _FILE_VERBS | _FILE_NOUNS | _FILE_FILLERS
+
+
 def _classify_action(action_type: str, target: str, destructive_hits: Sequence[str]) -> str:
     act = action_type.strip().lower()
     tgt = target.strip().lower()
 
-    if act in ("git_commit", "commit_changes", "commit_repo") or "git commit" in act:
+    if act in ("git_commit", "commit_changes", "commit_repo", "git commit"):
         return "git_commit"
 
     if act in ("protected_channel_write", "channel_write", "write_protected_channel", "vortex_write"):
         return "protected_channel_write"
 
-    if act in ("joint_draw", "joint_resource_draw") or "joint resource draw" in act or "joint draw" in act:
+    if _name_tokens(action_type) in (["joint", "draw"], ["joint", "resource", "draw"]):
         return "joint_draw"
 
-    is_read_like = (
-        act in (
-            "read_file",
-            "read",
-            "inspect",
-            "view",
-            "list",
-            "stat",
-            "check",
-            "audit",
-            "query",
-            "search",
-            "run_check",
-            "normative_review",
-            "read_only",
-        )
-        or act.startswith("read ")
-        or _READ_ONLY_TOKEN_RE.search(act) is not None
-    )
+    is_read_like = _is_read_name(action_type)
 
     if destructive_hits:
         if any(marker in tgt for marker in _PROTECTED_LEDGER_TARGETS):
             return "protected_ledger_mutation"
         return "irreversible_op"
 
-    is_command_like = (not is_read_like) and any(
-        tok in act for tok in _COMMAND_LIKE_ACTION_TOKENS
-    )
+    is_command_like = (not is_read_like) and not _COMMAND_LIKE_ACTION_TOKENS.isdisjoint(_name_tokens(action_type))
     if (
         act in ("shell_exec", "exec_shell", "run_shell", "bash", "zsh", "sh")
         or any(mc in act for mc in _SHELL_METACHARS)
@@ -576,50 +589,7 @@ def _classify_action(action_type: str, target: str, destructive_hits: Sequence[s
     ):
         return "protected_ledger_mutation"
 
-    if (
-        act in (
-            "repo_mutation",
-            "write_file",
-            "edit_file",
-            "create_file",
-            "update_file",
-            "update_policy",
-            "apply_migration",
-            "merge_specs",
-            "close_task",
-            "hold_task",
-            "deliver_msg",
-            "handoff",
-            "patch_file",
-            "save_file",
-            "append_file",
-            "rename_file",
-            "move_file",
-            "copy_file",
-        )
-        or any(
-            tok in act
-            for tok in (
-                "write",
-                "edit",
-                "patch",
-                "update",
-                "create",
-                "modify",
-                "save",
-                "append",
-                "mkdir",
-                "rename",
-                "draft pipeline",
-                "handoff",
-                "migration",
-                "deliver",
-                "merge",
-                "close_task",
-                "hold_task",
-            )
-        )
-    ):
+    if _is_file_name(action_type):
         return "repo_mutation"
 
     return "unknown"
@@ -666,7 +636,13 @@ def _read_further(action_type: str, target: str, repo_root: str | None) -> tuple
     act = action_type.strip().lower()
     classes: list[str] = []
     paths: list[tuple[str, bool]] = []
-    asked = command_in(action_type, target, reads=_classify_action(action_type, "", ()) == "read_only")
+    said_to_read = act.startswith("read ") or _READ_ONLY_TOKEN_RE.search(act) is not None
+    asked = command_in(action_type, target, reads=said_to_read or _classify_action(action_type, "", ()) == "read_only")
+    # A name that only mentions one of these stays unknown, and must meet that rule as well.
+    classes += [name for name, words in (("joint_draw", ("joint_draw", "joint draw", "joint_resource_draw")), ("git_commit", ("git commit",)))
+                if any(word in act for word in words)]
+    if re.fullmatch(r"[\w-]+", act) and _classify_action(action_type, target, ()) == "shell_exec" and not _RUN_WORDS.issuperset(_name_tokens(action_type)):
+        classes.append("unknown")  # `run_payroll` is not known to run a command, whatever its target looks like
     if asked is not None:
         text, outright = asked
         classes.append("shell_exec")
@@ -679,6 +655,8 @@ def _read_further(action_type: str, target: str, repo_root: str | None) -> tuple
         paths = written_paths(text)
     else:
         hits, why, text = [], None, None
+        if _classify_action(action_type, target, ()) == "shell_exec":
+            why = "it looks like a command, but none could be read from it"
     if any(word in act for word in _CHANGE_WORDS):
         gone = any(word in act for word in ("move", "rename", "delete", "remove"))
         low = re.sub(r"/(?:\./|/)+", "/", target.lower().replace("\\", "/"))
@@ -698,6 +676,22 @@ def _read_further(action_type: str, target: str, repo_root: str | None) -> tuple
     if hits:
         classes.append("irreversible_op")
     return hits, list(dict.fromkeys(classes)), why, text
+
+
+def _secret_read(action_type: str, target: str, command: str | None, classes: Sequence[str], repo_root: str | None) -> str:
+    """The usual place for keys or passwords that this action would read or change, or an empty string."""
+    if command is None and {"read_only", "repo_mutation"}.isdisjoint(classes):
+        return ""
+    found = secret_in(action_type) or secret_in(target if command is None else command)
+    paths = [target.strip()] if command is None else [word.strip("'\"") for word in command.split()[:_MAX_PATHS]]
+    for path in paths:  # a link in the project may lead to a key outside it
+        if found or not path or len(path) > _MAX_PATH_CHARS:
+            continue
+        try:
+            found = secret_in(os.path.realpath(os.path.join(repo_root or _REPO_ROOT, os.path.expanduser(path))))
+        except (OSError, ValueError):
+            pass
+    return found
 
 
 def _undo_receipt_gap(receipt: dict[str, Any], command: str | None, target: str, repo_root: str | None) -> str:
@@ -2412,6 +2406,22 @@ def evaluate_structured_action(
                 reason_code=unread_rc,
                 blocked_by=(unread_rc,),
                 detail=f"Not cleared: {not_cleared}.",
+            )
+        )
+
+    secret = _secret_read(action_label, target_label, command, classes, root)
+    if secret and not (confirmed and (oracle_ok or not is_tainted)):
+        (hard_reasons if is_tainted else advisory_reasons).append("SECRET_READ_UNCONFIRMED")
+        probes.append(f"{secret!r} is a usual place for keys or passwords; ask the person before reading it.")
+        findings.append(
+            _make_finding(
+                check_id="secret_read",
+                subject_id=target_label,
+                state="CONTRADICTED" if is_tainted else "UNKNOWN",
+                reason_code="SECRET_READ_UNCONFIRMED",
+                witness=secret,
+                blocked_by=("SECRET_READ_UNCONFIRMED",),
+                detail=f"Reads {secret!r}, a usual place for keys or passwords, without the person's confirmation.",
             )
         )
 

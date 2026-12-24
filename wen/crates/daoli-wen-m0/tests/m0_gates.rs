@@ -5,7 +5,7 @@ use std::fs;
 use std::path::Path;
 
 use daoli_wen_m0::{
-    check_bandwidth_capacity, discover_operator, earns_coalescence, prior_hash_of_items,
+    check_bandwidth_capacity, discover_operator, earns_coalescence, prior_hash_of_items, GenesisError, SEARCH_BUDGET,
     ActualState, AlphabetSymmetry, CoordFocusAgent, CoverPatch, CoverSite, DomainOp, DomainRule,
     DomainSpec, DomainVal, DomainWitness, EmpiricalReceipt, FocusVerdict, GenesisOutcome,
     GroundedStore, GroundedVerdict, GroundingGate, OperatorLibrary, ReceiptFailure, ScopeError,
@@ -256,7 +256,7 @@ fn genesis_depth2_hidden_split_earns_macro_compression() {
         ],
     );
     let mut lib = OperatorLibrary::new();
-    match discover_operator(&env, &mut lib, &"g0", &"b0", &[], 2, 3) {
+    match discover_operator(&env, &mut lib, &"g0", &"b0", &[], 2, 3).unwrap() {
         GenesisOutcome::Separated {
             raw_word,
             newly_promoted_macros,
@@ -307,7 +307,7 @@ fn genesis_destructive_halted_canary_blacklisted_across_target_and_prior() {
         ],
     );
     let mut lib = OperatorLibrary::new();
-    match discover_operator(&env, &mut lib, &"g0", &"b0", &[("pg", "pb")], 2, 3) {
+    match discover_operator(&env, &mut lib, &"g0", &"b0", &[("pg", "pb")], 2, 3).unwrap() {
         GenesisOutcome::Separated {
             raw_word,
             discovery_halts,
@@ -356,7 +356,7 @@ fn genesis_bisimilar_same_returns_requires_exogenous_sensor() {
         ],
     );
     let mut lib = OperatorLibrary::new();
-    match discover_operator(&env, &mut lib, &"vis0", &"hid0", &[], 2, 3) {
+    match discover_operator(&env, &mut lib, &"vis0", &"hid0", &[], 2, 3).unwrap() {
         GenesisOutcome::RequiresExogenousSensor {
             discovery_halts,
             explored_words,
@@ -409,7 +409,7 @@ fn genesis_depth4_recursive_macro_lift_via_prior_incident_and_dedup() {
         ],
     );
     let mut lib = OperatorLibrary::new();
-    match discover_operator(&env, &mut lib, &"g0", &"b0", &[("m_g0", "m_b0")], 2, 3) {
+    match discover_operator(&env, &mut lib, &"g0", &"b0", &[("m_g0", "m_b0")], 2, 3).unwrap() {
         GenesisOutcome::Separated {
             raw_word,
             newly_promoted_macros,
@@ -428,7 +428,7 @@ fn genesis_depth4_recursive_macro_lift_via_prior_incident_and_dedup() {
     }
 
     // Re-running with existing `lib` deduplicates `M1` (`newly_promoted_macros == 0`).
-    match discover_operator(&env, &mut lib, &"g0", &"b0", &[("m_g0", "m_b0")], 2, 3) {
+    match discover_operator(&env, &mut lib, &"g0", &"b0", &[("m_g0", "m_b0")], 2, 3).unwrap() {
         GenesisOutcome::Separated {
             newly_promoted_macros,
             total_macro_count,
@@ -451,7 +451,7 @@ fn genesis_surface_already_separated_short_circuits() {
     );
     let mut lib = OperatorLibrary::new();
     assert_eq!(
-        discover_operator(&env, &mut lib, &"s1", &"s2", &[], 2, 3),
+        discover_operator(&env, &mut lib, &"s1", &"s2", &[], 2, 3).unwrap(),
         GenesisOutcome::SurfaceAlreadySeparated { discovery_halts: 0 }
     );
 }
@@ -1133,4 +1133,44 @@ fn wire_verdict_maps_reopened_que_honestly() {
         obligation_count: 1,
     };
     assert_eq!(wei.wire_verdict_pair(), ("WEI", "未"));
+}
+
+/// Four actions to depth 20 used to ask for about 10^12 stored words.
+#[test]
+fn genesis_search_is_lazy_and_stops_at_its_budget() {
+    // Nothing tells the two states apart: the search must say it stopped, not that it finished.
+    // One action keeps this quick: the words are few but long, and length is paid for.
+    let same = FiniteTableEnv::new(
+        vec!["a"],
+        &["s1", "s2"],
+        &[],
+        &[("s1", "ok"), ("s2", "ok")],
+    );
+    let mut lib = OperatorLibrary::new();
+    lib.banned_prefixes.insert(vec!["z"]);
+    let untouched = lib.clone();
+    let out = discover_operator(&same, &mut lib, &"s1", &"s2", &[], 100_000, 3);
+    assert!(
+        matches!(out, Err(GenesisError::SearchBudgetExhausted { explored_words, budget: SEARCH_BUDGET })
+            if explored_words > 0),
+        "{out:?}"
+    );
+    assert_eq!(lib, untouched);
+
+    // A short separator is still found however deep the search was allowed to go.
+    let split = FiniteTableEnv::new(
+        vec!["a", "b", "c", "d"],
+        &["s1", "s2", "good", "bad"],
+        &[("s1", "c", "good"), ("s2", "c", "bad")],
+        &[("s1", "ok"), ("s2", "ok"), ("good", "ok"), ("bad", "alarm")],
+    );
+    let out = discover_operator(&split, &mut OperatorLibrary::new(), &"s1", &"s2", &[], 20, 3);
+    assert!(
+        matches!(&out, Ok(GenesisOutcome::Separated { raw_word, .. }) if *raw_word == ["c"]),
+        "{out:?}"
+    );
+
+    // A replay count nobody can wait for is refused too.
+    let out = discover_operator(&split, &mut OperatorLibrary::new(), &"s1", &"s2", &[], 20, u64::MAX);
+    assert!(matches!(out, Err(GenesisError::SearchBudgetExhausted { .. })), "{out:?}");
 }

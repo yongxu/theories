@@ -6,6 +6,7 @@ ZERO bare `assert`, ZERO float literals or `float`, ZERO semicolons, line width 
 from __future__ import annotations
 
 import ast
+import copy
 import io
 import json
 from pathlib import Path
@@ -189,6 +190,80 @@ class GovernanceParityAndCompatTests(unittest.TestCase):
                 (formal / dep.with_suffix(".lean")).unlink()
                 with self.assertRaisesRegex(ValueError, "CoAlignment"):
                     vgp._find_lean_cmd_and_env()
+
+    def test_action_list_matches_every_machine(self) -> None:
+        self.assertEqual(vgp.run_action_list_check(), [])
+
+    def test_an_action_on_one_side_only_is_reported(self) -> None:
+        listed = json.loads((REPO_ROOT / vgp.ACTION_LIST).read_text(encoding="utf-8"))
+        scenarios = vgp.build_parity_scenarios()
+        clean = vgp.read_source_actions()
+        for machine in ("lean", "v5", "rust", "rust_outside", "rust_json_fields", "wasm"):
+            for name in clean[machine]:
+                src = copy.deepcopy(clean)
+                del src[machine][name]
+                self.assertTrue(vgp.check_action_lists(listed, src, scenarios), (machine, name))
+            src = copy.deepcopy(clean)
+            src[machine]["somethingNew"] = 21 if machine == "wasm" else []
+            found = vgp.check_action_lists(listed, src, scenarios)
+            self.assertTrue(any("somethingNew" in line for line in found), machine)
+        src = copy.deepcopy(clean)
+        src["python"].remove("clockTick")
+        self.assertTrue(vgp.check_action_lists(listed, src, scenarios))
+        self.assertTrue(vgp.check_action_lists(listed, clean, scenarios[:1]))
+
+    def test_the_readers_see_a_new_action_or_a_caller_quorum_in_the_source(self) -> None:
+        listed = json.loads((REPO_ROOT / vgp.ACTION_LIST).read_text(encoding="utf-8"))
+        edits = (
+            (vgp._LEAN_STATE, "  | clockTick\n\n", "  | clockTick\n  | renewNorm (d : Nat)\n\n"),
+            (vgp._RUST, "    Migrate,\n", "    Migrate,\n    RenewNorm,\n"),
+            (vgp._RUST, "        votes_count: u64,\n",
+             "        votes_count: u64,\n        quorum: u64,\n"),
+            (vgp._RUST, '&["votes_count"]', '&["votes_count", "quorum"]'),
+            (vgp._LEAN_V5, "  | clockTick\n\n", "  | clockTick\n\n  | renewNorm\n\n"),
+            (vgp._PYTHON, '    if k == "migrate":', '    if k == "renewNorm" or k == "migrate":'),
+            (vgp._PYTHON, '    if k == "migrate":', '    if k in ("migrate", "renewNorm"):'),
+            (vgp._PYTHON, '    if k == "migrate":', '    if "renewNorm" == k:\n        pass\n'
+             '    if k == "migrate":'),
+            (vgp._PYTHON, '    if k == "migrate":', '    if a.kind == "renewNorm":\n        pass\n'
+             '    if k == "migrate":'),
+            (vgp._PYTHON, '    if k == "migrate":', '    if k == "renewNorm":\n        pass\n'
+             '    if k == "migrate":'),
+        )
+        for path, old, new in edits:
+            text = (REPO_ROOT / path).read_text(encoding="utf-8")
+            self.assertEqual(text.count(old), 1, old)
+            try:
+                src = vgp.read_source_actions({path: text.replace(old, new)})
+            except ValueError:
+                continue
+            found = vgp.check_action_lists(listed, src, vgp.build_parity_scenarios())
+            self.assertTrue(found, new)
+
+    def test_a_rust_only_action_cannot_borrow_a_proved_row(self) -> None:
+        listed = json.loads((REPO_ROOT / vgp.ACTION_LIST).read_text(encoding="utf-8"))
+        src = vgp.read_source_actions()
+        for key in ("rust", "rust_json_fields"):
+            src[key]["RenewNorm"] = []
+        src["rust_json_arms"]["RenewNorm"] = "RenewNorm"
+        listed["proved"].append(
+            dict(listed["proved"][-1], rust="RenewNorm", rust_json=["RenewNorm"])
+        )
+        found = vgp.check_action_lists(listed, src, vgp.build_parity_scenarios())
+        self.assertTrue(any("listed twice" in line for line in found), found)
+
+    def test_a_dependency_cycle_or_a_doubled_id_is_never_valid(self) -> None:
+        world = sg.WorldNode(availability=sg.Availability.free())
+
+        def entry(dep_id: int, *ups: int) -> sg.DepEntry:
+            return sg.DepEntry(dep_id=dep_id, upstream_deps=ups, attested=True)
+
+        cycle = (entry(1, 2), entry(2, 1), entry(3, 3))
+        for dep_id in (1, 2, 3):
+            self.assertFalse(sg.dep_valid(cycle, world, dep_id))
+        self.assertFalse(sg.dep_valid((entry(1), entry(1)), world, 1))
+        diamond = (entry(4, 2, 3, 2), entry(3, 1), entry(2, 1), entry(1))
+        self.assertTrue(sg.dep_valid(diamond, world, 4))
 
     @needs_lean
     def test_three_way_lean_rust_python_differential_parity(self) -> None:

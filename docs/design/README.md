@@ -1,6 +1,6 @@
 # 架构与演化设计档案 · Design & Architecture Dossiers
 
-> **现行导航**：日常全景请从[**全景八行地图 (`docs/README.md`)**](../README.md)、[**对齐闭环总账 (`docs/LOOP.md`)**](../LOOP.md) 与[**形式主干总图 (`formal/README.md`)**](../../formal/README.md)出发；历史组件与红牌禁区见 [`history/README.md`](../../history/README.md)。  
+> **现行导航**：日常请从[**文档地图 (`docs/README.md`)**](../README.md)、[**对齐闭环总账 (`docs/LOOP.md`)**](../LOOP.md) 与[**形式主干总图 (`formal/README.md`)**](../../formal/README.md)出发；历史组件与红牌禁区见 [`history/README.md`](../../history/README.md)。  
 > **已冻结 `2026-12-12–16` 探索档案**：原 `direction-review/` 已整库冻结至 [**`history/explorations/direction-review-20261216/README.md`**](../../history/explorations/direction-review-20261216/README.md)（只读；本目录仅留墓碑 [`direction-review/README.md`](direction-review/README.md)）。
 
 ---
@@ -32,6 +32,9 @@
 | **`VoluntaryRelease.lean` · `CCH-V1`** | [`VoluntaryRelease.lean`](../../formal/Dao/Alignment/Theory/VoluntaryRelease.lean) · [`CCH-V1 RESULTS.md`](../../empirical/external/crossed-context-harmony-v1/RESULTS.md) | **三时钟主动松开相界与跨处境和/同实证边界**：`#[]` 零公理 `extension`（`causalVoluntaryReleaseIff`；含 `.shifted` 自 `t=0` 与预设 `prematureDrain` 前提边界，不作超出前提的推论）；[`CCH-V1`](../../empirical/external/crossed-context-harmony-v1/RESULTS.md) 单次预注册总评 **`MIXED`**（`H1 DEFEATED`、`H2a FAIL`；仅内生描述性校验 `H2b` 通过，`B_invvar`/`B_eq` 复现常规分散收益） |
 | **`l4-lock-a-decoupling.zh.md`** | [`l4-lock-a-decoupling.zh.md`](l4-lock-a-decoupling.zh.md) | **`L4` Lock A 解耦规格**：独立 `#![no_std]` WASM32 微核 [`daoli-verdict-wasm`](../../wen/crates/daoli-verdict-wasm/src/lib.rs) 与 [`AuditGuard.lean`](../../formal/Dao/Alignment/Runtime/AuditGuard.lean) 对齐 |
 | **`l4-verified-wasm-refinement.zh.md`** | [`l4-verified-wasm-refinement.zh.md`](l4-verified-wasm-refinement.zh.md) | **`L4` 认证 WASM32 与提取精化闭环**：Lean `#[]` WASM32 发射器（[`WasmCodec.lean`](../../formal/Dao/Alignment/Runtime/WasmCodec.lean) · [`VerdictWasmModule.lean`](../../formal/Dao/Alignment/Runtime/VerdictWasmModule.lean)）与 [`ExtractorRefinement.lean`](../../formal/Dao/Alignment/Runtime/ExtractorRefinement.lean) |
+| **`l4-verified-gov-exec-wasm.zh.md`** | [`l4-verified-gov-exec-wasm.zh.md`](l4-verified-gov-exec-wasm.zh.md) | **`L4` 治理步进器的 WASM32 发射器**：由 Lean 生成，在固定情景上四方逐步比对，并写明不能夸大的信任边界 |
+| **`COMPRESSION-THREE-FRONTIERS.zh.md`** | [`COMPRESSION-THREE-FRONTIERS.zh.md`](COMPRESSION-THREE-FRONTIERS.zh.md) | **压缩与沟通的三个前沿**：总成本、没有词典时怎样对上话、快慢两种压缩。实验都是自建模拟，不算外部证据 |
+| **`LINE-B-SINGLE-ARROW-STAGE0.zh.md`** | [`LINE-B-SINGLE-ARROW-STAGE0.zh.md`](LINE-B-SINGLE-ARROW-STAGE0.zh.md) | **单箭头 `F` 的规格与两次实验**：水箱判死，反应器混合（按本页原定规则应判死）；当时的更正都留在页内 |
 | **`thermometer/`** | [`CHECKER-FEASIBILITY.md`](thermometer/CHECKER-FEASIBILITY.md) | **`L10` 第二独立 Lean 核（`nanoda_bin` + `lean4export`）与操作温度计**：[`mirror/second_checker.py`](../../mirror/second_checker.py) 接入与 `MIR-RRI-2` 分析 |
 | **`nature-of-wen/`** | [`README.zh.md`](nature-of-wen/README.zh.md) · [`34-scheme-b-plus-convergence.zh.md`](nature-of-wen/34-scheme-b-plus-convergence.zh.md) · [`30-wen4-vs-v5-disposition.zh.md`](nature-of-wen/30-wen4-vs-v5-disposition.zh.md) · [`prw_phi_intake/README.zh.md`](nature-of-wen/prw_phi_intake/README.zh.md) | **「文」的本质、原生 V5 收敛与 `PRW-Φ` 伴随裁决套件**：[`PhiExport.lean`](../../formal/Dao/Tools/PhiExport.lean)、[`mirror/lean_obligations.py`](../../mirror/lean_obligations.py) 与 `(C)` 处置矩阵 |
 | **`wen-compression-tree/`** | [`BLUEPRINT.zh.md`](wen-compression-tree/BLUEPRINT.zh.md) | **极小种子 → 生长压缩树蓝图**：表示无关 Core Compression DAG 与 [`compression_tree_v1.json`](../../wen/spec/compression_tree_v1.json) |
