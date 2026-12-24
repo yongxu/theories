@@ -10,6 +10,7 @@ import ast
 import hashlib
 import importlib.util
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -767,6 +768,29 @@ class TestPushRangeAndFreezeGates(unittest.TestCase):
         (self.root / "history/explorations/run.sh").chmod(0o644)
         self.assertEqual(CV.check_exploration_content(self.root, tree)[1:], ["only file modes changed"])
         self.assertIn("cannot be named", CV.check_exploration_content(self.root, "2" * 40)[1])
+
+
+
+class TestReleaseRunnerSkips(unittest.TestCase):
+    """run_wen4_all.mjs must not report a gate whose tests were skipped as passed."""
+
+    def run_gate(self, said: str) -> subprocess.CompletedProcess[str]:
+        with tempfile.TemporaryDirectory() as tmp:
+            fake = Path(tmp) / "python"
+            fake.write_text(f"#!/bin/sh\ncat <<'END'\n{said}\nEND\n", encoding="utf-8")
+            fake.chmod(0o755)
+            return subprocess.run(
+                ["node", "--no-maglev", str(REPO_ROOT / "wen/tests/run_wen4_all.mjs"), "--only", "use-review-sources"],
+                env={**os.environ, "PYTHON": str(fake)}, capture_output=True, text=True, check=False,
+            )
+
+    def test_skipped_tests_fail_the_gate(self) -> None:
+        self.assertEqual(self.run_gate("Ran 4 tests in 0.1s\n\nOK").returncode, 0)
+        for said in ("OK (skipped=2)", "# skipped 2", "\u2139 skipped 2"):
+            with self.subTest(said=said):
+                run = self.run_gate(said)
+                self.assertEqual(run.returncode, 1, run.stdout)
+                self.assertIn("2 skipped test(s)", run.stderr)
 
 
 if __name__ == "__main__":

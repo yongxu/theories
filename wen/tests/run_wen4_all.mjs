@@ -62,6 +62,13 @@ function buildEnv(extra = {}) {
 const py = process.env.PYTHON || "python3";
 const nodeBin = process.execPath;
 
+// A skipped test is not a passed one: `node --test` and unittest both exit 0 for it.
+function skippedTests(output) {
+  const node = [...output.matchAll(/^(?:#|\S) (?:skipped|todo) (\d+)$/gmu)];
+  const python = [...output.matchAll(/^OK \(.*?skipped=(\d+)/gmu)];
+  return [...node, ...python].reduce((sum, found) => sum + Number(found[1]), 0);
+}
+
 const steps = [
   {
     name: "architecture-gate",
@@ -162,34 +169,6 @@ const steps = [
       "wen/tests/test_claim_record.mjs", "wen/tests/test_claim_words.mjs", "wen/tests/test_claim_draft.mjs",
       "wen/tests/test_claim_builder.mjs", "wen/tests/test_claim_difference.mjs", "wen/tests/test_claim_compare.mjs",
       "wen/tests/test_claim_trace.mjs", "wen/tests/test_replay_claim.mjs"],
-  },
-  {
-    name: "writing-handoff",
-    cmd: nodeBin,
-    args: ["--no-maglev", "--test", "wen/tests/test_writing_phrase.mjs", "wen/tests/test_writing_changes.mjs",
-      "wen/tests/test_writing_question.mjs", "wen/tests/test_writing_conditions.mjs", "wen/tests/test_writing_story.mjs", "wen/tests/test_writing_focus.mjs",
-      "wen/tests/test_writing_roundtrip.mjs", "wen/tests/test_inquiry_plan.mjs", "wen/tests/test_inquiry_tree.mjs",
-      "wen/tests/test_inquiry_fixed.mjs", "wen/tests/test_inquiry_oracle.mjs", "wen/tests/test_inquiry_replay.mjs",
-      "wen/tests/test_inquiry_note.mjs", "wen/tests/test_method_record.mjs", "wen/tests/test_method_apply.mjs",
-      "wen/tests/test_method_contrast.mjs", "wen/tests/test_method_candidates.mjs", "wen/tests/test_method_words.mjs",
-      "wen/tests/test_method_trial.mjs", "wen/tests/test_method_oracle.mjs",
-      "wen/tests/test_reason_evidence.mjs", "wen/tests/test_reason_forms.mjs", "wen/tests/test_reason_words.mjs",
-      "wen/tests/test_reason_transfer.mjs", "wen/tests/test_reason_discovery.mjs", "wen/tests/test_reason_factor.mjs",
-      "wen/tests/test_reason_note.mjs", "wen/tests/test_trace_atoms.mjs", "wen/tests/test_trace_exchange.mjs",
-      "wen/tests/test_trace_distinction.mjs", "wen/tests/test_trace_examples.mjs",
-      "wen/tests/test_word_actions.mjs", "wen/tests/test_word_basis.mjs",
-      "wen/tests/test_word_classes.mjs", "wen/tests/test_word_form.mjs",
-      "wen/tests/test_word_sentence.mjs", "wen/tests/test_word_wenz.mjs",
-      "wen/tests/test_letter_book.mjs", "wen/tests/test_letter_check.mjs",
-      "wen/tests/test_letter_file.mjs", "wen/tests/test_letter_lift.mjs",
-      "wen/tests/test_letter_native.mjs", "wen/tests/test_letter_pen.mjs",
-      "wen/tests/test_letter_proof.mjs", "wen/tests/test_letter_script.mjs",
-      "wen/tests/test_letter_short.mjs", "wen/tests/test_letter_text.mjs",
-      "wen/tests/test_across_bridge.mjs", "wen/tests/test_across_file.mjs",
-      "wen/tests/test_across_fold.mjs", "wen/tests/test_across_machine.mjs",
-      "wen/tests/test_across_reuse.mjs", "wen/tests/test_across_shape.mjs",
-      "wen/tests/test_across_slot.mjs", "wen/tests/test_across_world.mjs",
-      "wen/tests/test_art_letters.mjs", "wen/tests/test_art_host.mjs"],
   },
   {
     name: "revision-handoff",
@@ -298,6 +277,37 @@ const steps = [
     extraEnv: { RUSTFLAGS: "-D warnings", CARGO_BUILD_JOBS: "2" },
   },
   {
+    // Some of these ask the native kernel, so they run after cargo has built wen_m0. Without
+    // WEN_M0 they skip those cases.
+    name: "writing-handoff",
+    cmd: nodeBin,
+    args: ["--no-maglev", "--test", "wen/tests/test_writing_phrase.mjs", "wen/tests/test_writing_changes.mjs",
+      "wen/tests/test_writing_question.mjs", "wen/tests/test_writing_conditions.mjs", "wen/tests/test_writing_story.mjs", "wen/tests/test_writing_focus.mjs",
+      "wen/tests/test_writing_roundtrip.mjs", "wen/tests/test_inquiry_plan.mjs", "wen/tests/test_inquiry_tree.mjs",
+      "wen/tests/test_inquiry_fixed.mjs", "wen/tests/test_inquiry_oracle.mjs", "wen/tests/test_inquiry_replay.mjs",
+      "wen/tests/test_inquiry_note.mjs", "wen/tests/test_method_record.mjs", "wen/tests/test_method_apply.mjs",
+      "wen/tests/test_method_contrast.mjs", "wen/tests/test_method_candidates.mjs", "wen/tests/test_method_words.mjs",
+      "wen/tests/test_method_trial.mjs", "wen/tests/test_method_oracle.mjs",
+      "wen/tests/test_reason_evidence.mjs", "wen/tests/test_reason_forms.mjs", "wen/tests/test_reason_words.mjs",
+      "wen/tests/test_reason_transfer.mjs", "wen/tests/test_reason_discovery.mjs", "wen/tests/test_reason_factor.mjs",
+      "wen/tests/test_reason_note.mjs", "wen/tests/test_trace_atoms.mjs", "wen/tests/test_trace_exchange.mjs",
+      "wen/tests/test_trace_distinction.mjs", "wen/tests/test_trace_examples.mjs",
+      "wen/tests/test_word_actions.mjs", "wen/tests/test_word_basis.mjs",
+      "wen/tests/test_word_classes.mjs", "wen/tests/test_word_form.mjs",
+      "wen/tests/test_word_sentence.mjs", "wen/tests/test_word_wenz.mjs",
+      "wen/tests/test_letter_book.mjs", "wen/tests/test_letter_check.mjs",
+      "wen/tests/test_letter_file.mjs", "wen/tests/test_letter_lift.mjs",
+      "wen/tests/test_letter_native.mjs", "wen/tests/test_letter_pen.mjs",
+      "wen/tests/test_letter_proof.mjs", "wen/tests/test_letter_script.mjs",
+      "wen/tests/test_letter_short.mjs", "wen/tests/test_letter_text.mjs",
+      "wen/tests/test_across_bridge.mjs", "wen/tests/test_across_file.mjs",
+      "wen/tests/test_across_fold.mjs", "wen/tests/test_across_machine.mjs",
+      "wen/tests/test_across_reuse.mjs", "wen/tests/test_across_shape.mjs",
+      "wen/tests/test_across_slot.mjs", "wen/tests/test_across_world.mjs",
+      "wen/tests/test_art_letters.mjs", "wen/tests/test_art_host.mjs"],
+    extraEnv: { WEN_M0: path.join(wenDir, "target/debug/wen_m0") },
+  },
+  {
     // Run after cargo has built this worktree's native wen_m0.
     name: "claim-kernels",
     cmd: nodeBin,
@@ -309,11 +319,6 @@ const steps = [
     cmd: py,
     args: ["-B", "-m", "unittest", "discover", "-s", "wen/examples/induction", "-p", "test_take*.py"],
     extraEnv: { WEN_M0: path.join(wenDir, "target/debug/wen_m0") },
-    beforeRun: () => {
-      if (!existsSync(path.join(wenDir, "target/debug/wen_m0"))) {
-        throw new Error("Build this worktree's wen_m0 before running take-sharing.");
-      }
-    },
   },
   {
     name: "ticket-handoff",
@@ -380,6 +385,13 @@ const steps = [
     extraEnv: { CARGO_BUILD_JOBS: "2", LEAN_NUM_THREADS: "1" },
   },
   {
+    // The generator of those bridges: committed files reproduce, and cheating specs are refused.
+    name: "general_bridge_synthesizer",
+    cmd: py,
+    args: ["-B", "-O", "wen/bridges/general/test_synth_bridge.py"],
+    extraEnv: { LEAN_NUM_THREADS: "1" },
+  },
+  {
     // 36-case Lean <-> Rust XingUnifiedMeta shared-vector parity harness.
     name: "xing_parity",
     cmd: py,
@@ -424,6 +436,10 @@ for (const step of selected) {
     console.log(`[SKIP] ${step.name}`);
     continue;
   }
+  if (step.extraEnv?.WEN_M0 && !existsSync(step.extraEnv.WEN_M0)) {
+    console.error(`[FAIL] ${step.name}: build this worktree's wen_m0 first (cargo-test-daoli-wen-m0-and-verdict)`);
+    process.exit(1);
+  }
   if (step.beforeRun) {
     step.beforeRun();
   }
@@ -435,8 +451,10 @@ for (const step of selected) {
     stdio: "pipe",
   });
   const ms = Date.now() - t0;
-  if (res.status !== 0) {
-    console.error(`[FAIL] ${step.name} (${ms} ms, exit=${res.status})`);
+  const skips = skippedTests(`${res.stdout ?? ""}\n${res.stderr ?? ""}`);
+  if (res.status !== 0 || skips > 0) {
+    const why = res.status !== 0 ? `exit=${res.status}` : `${skips} skipped test(s)`;
+    console.error(`[FAIL] ${step.name} (${ms} ms, ${why})`);
     if (res.stdout) process.stderr.write(res.stdout);
     if (res.stderr) process.stderr.write(res.stderr);
     process.exit(res.status || 1);
