@@ -54,7 +54,7 @@
 **分清三种尺子，权宜定下的阈值不当教条：**
 
 - **求真的底线不让步。** 没有隐藏的公理，不悄悄擦除，不把自测说成现实，不把局部清单说成完备。
-- **手续要值得。** 一次建好、反复使用的检查，和每条结论都要重付的手工负担，是两回事。若每接一条新结论都要背上沉重的手工声明，或多到人审不过来，就砍掉这层手续，不靠压缩行数去凑某个比值。
+- **手续要值得。** 一次建好、反复使用的检查，和每条结论都要重付的手工负担，是两回事。若每接一条新结论都要背上沉重的手工声明，或多到人审不过来，就砍掉这层手续，不靠压缩行数去凑某个比值。底线本身不在可砍之列。要换掉或减少公理、保真、冻结的检查方式，先说清会少掉什么保障，由 Ren 定。
 - **门槛随说法而定。** 对外宣称「显著优于基线」，要有事先锁定的盲测样本和足够的统计功效。日常解耦、清技术债、小步接触现实不必照此办理。
 
 账本、[红牌](history/archaeology/ledgers/dead-ends-and-retractions.zh.md)（走不通或已撤回的做法；没有能推翻原反例的新证据，前提也没有明确改变，就不重启、不换名重写）和各种检查都是防漂移的工具，不是要刷绿的目标。[为什么这样要求](docs/HOW-WE-INQUIRE.zh.md#when-to-continue)
@@ -85,10 +85,10 @@
 - **不把价值取舍写成推导出来的结论。** 同一套动力学若与彼此冲突的价值取向都相容，仅凭它推不出该选哪一种（[Boundaries](formal/Dao/Core/Kernel/Boundaries.lean)）。谁有权决定、谁能拒绝、谁承担代价，是[我们自己的取舍](THEWAY.md)。
 - 数学、实现和经验要彼此纠错。写成程序后，查原句里的哪些区别还会改变运行结果。模型推出一条预测，先问哪些实际观察能分辨它与更简单的解释。
 - 读数据前预注册，冻结预测和反例条件，保留[全部败绩](empirical/TESTS.zh.md)。用来改进解释的结果只算来历，改过的解释要面对没参与设计的检验。
-- 证据改变了判断，就沿依赖找回也要改口的地方。
+- **证据推翻或收窄了已写下的结论：** 先用最小的办法复核一遍，确认不是自己读错。再沿依赖找出要改口的地方，不只搜字面（定理名、文件名、链接，中英两版都查），也包括据此派出去的活。原证和原文留着，在原处写明改判和缘由；原处已冻结的不动，另写勘误，从现行页链过去。[LOOP](docs/LOOP.md) 里靠它支撑的一格先改为 `contested`，记下依据；整行若是 `closed`，一并改成 `partial` 或 `open`，否则静态检查不过。等那一行的说法改对，再按剩下的证据重新定格。别的线正在写的页，告诉那条线，不替它改；LOOP 的这一格例外，在 `main` 的版本上只改这一行，先合入，再告诉那条线。动摇了方向，先讲给 Ren 听再继续。
 - **「未」与「缺」分开用。** 还没找到见证，记「未」。有见证证明在此定不了，才记「缺」。有限样本零命中记 `unmapped_yet`，不据此删禁；没碰到不等于不会发生。有更明确、经核验的替代真正覆盖，旧条目才退场。
 - 词表与标签要容得下相反的结果。每次都输出同一句的检查只是提醒，不是测量。
-- 改动冻结清单（如 `FREEZE-SPEC.json`、选择子或账本）覆盖的文件，须在同一次改动内完成核对或显式重冻，并严格区分「事后口径校准」与「看过结果后移动门限」。
+- 改动冻结清单（如 `FREEZE-SPEC.json`、选择子或账本）覆盖的文件，须在同一次改动内完成核对或显式重冻，并严格区分「事后口径校准」与「看过结果后移动门限」。按提交号锁住的现役代码（`code_snapshot_pins`）不受这条限制，可以照常改，但 `empirical/` 下的实验脚本除外；同一文件若还在别的冻结清单里，仍按前一句办。
 
 [完整的理由](docs/HOW-WE-INQUIRE.zh.md#recognition)
 
@@ -99,7 +99,7 @@
 - 到了方向的取舍处，用没跟着做的人也听得懂的话讲回原问：原先怎么想，什么让我们改口，还有什么分不清，这会改变谁的哪一步，值得继续还是可以收手？证明、综合和审阅也一样。Ren 要先听明白时，暂停那条线，和他谈清楚再继续。
 - 本文件或红牌登记簿左右了你的建议，就说出是哪条规则、当初为何立下，尤其当它与 Ren 想探索的方向相左时，并一起重审它是否仍然适用。
 - 遇到主客二分、静态对立或单向对抗的解释，先查这些切分来自实际关系，还是我们带进来的（[Ren 的提醒](docs/HOW-WE-INQUIRE.zh.md#with-ren)）。
-- Ren 口头探索时的措辞也是可以一起质疑的草图，未经讨论不写成规格或真理。AI 也不擅自改方向（红牌 `DE-33`：曾有 AI 代写的目标，没经 Ren 细读就落地）。
+- Ren 口头探索时的措辞也是可以一起质疑的草图，未经讨论不写成规格或真理。听到还没成形的想法，先用自己的话复述，说出它能分辨什么、最可能错在哪里，查一下红牌里有没有试过，再提一个最小的试法和停下的条件。AI 也不擅自改方向（红牌 `DE-33`：曾有 AI 代写的目标，没经 Ren 细读就落地）。
 - 日常选择自行推进。确有不同意见就直讲理由，方向上的分歧和 Ren 一起辨清。中英文随语境。
 - **改动本文件的大方向，须经 Ren 审阅或授权。**
 
@@ -129,7 +129,7 @@
 **委派与审阅**
 
 - 用当前宿主支持的方式委派，例如原生子代理、`/swarm`、外部 Codex / Astra（`cx -m astra`、`codex exec`），或 `agy`（先用 `agy models` 核对型号，再显式指定 `--model`）。不用未授权的渠道，模型报错时不擅自换模型。
-- 实质结论须经独立审阅。审阅者使用全新上下文，只读，不跑测试、不改文件，从原问与证据出发，找最可能推翻我们的一处，也质疑继续做的理由。
+- 实质结论须经独立审阅，也就是会被别处引用的结论：新定理的含义、实验判定、改判和方向建议。修缺陷，有能重现它的测试就够了；但修的若是检查器本身（公理、保真、冻结或判定内核），仍要审阅，专查它会不会多放过什么；若因此改变了已写下的判定，按改判审阅。审阅者使用全新上下文，只读，不跑测试、不改文件，从原问与证据出发，找最可能推翻我们的一处，也质疑继续做的理由。
 - 声称已纠正，就回到[起初出错的那一次](history/explorations/direction-review-20261216/participation/CORRECTION.zh.md#second)，查新办法在当时是否真的会起作用。保留改判的理由，同步修正依赖旧说的结论与安排。
 
 **汇合**
@@ -137,16 +137,18 @@
 - 协调者先说合起来改变了什么，哪些工作可以取消。若各线都预设了本想解释的能力，撤回那项解释，不再沿用它派工。
 - 任何人发现走偏都可以当场指出，负责人先核对再扩展，不等 Ren 叫停。
 - 探路留在独立分支，或有停止条件的有限区间内，现场出现新证据时可以随时转向。不把没接入 `formal/` 构建的 `.lean` 草稿堆进 `docs/` 或已冻结的目录。成败都把精炼的结论与反例锚点写回 `main`，必要时更新 [LOOP](docs/LOOP.md)。
-- 合入前用 `git merge-tree` 或 `git rebase main` 检查，按职责拆成干净的本地原子提交，并完成相应检验。
-- 公共文件几乎每条线都会改，同时写最容易互相覆盖，所以按顺序写入，尤其是 `empirical/TESTS.md`、`empirical/TESTS.zh.md`、`formal/Dao/Core.lean`、`formal/Dao/Alignment.lean`、`formal/Dao/Analysis.lean`、`formal/Dao/Test/Axioms.lean`、`formal/layers.toml`、`docs/LOOP.md`、`docs/README.md` 和 `docs/design/README.md`。
-- **保留别人的工作现场。** 分支已合并、基线较旧、没有构建进程，都说明不了工作树里没有独有的改动。默认只做抢救、合入与汇报。确需移除其他会话的工作树，先列清单，经 Ren 逐项确认。
+- 合入前按职责拆成干净的本地原子提交，在自己的工作树里 `git rebase main`，完成相应检验，再到主检出执行 `git merge --ff-only <分支>`。分支里若有文件记着本分支的提交号（如 `code_snapshot_pins`、`freeze_commit`），就不要 rebase，静态检查当时看不出这种错。改在自己的工作树里 `git merge main`，冲突在这里解决，检验后同样到主检出快进。git 说会覆盖本地改动，那是主检出里别人的改动，不要动，先问清楚。
+- 静态检查红了，先看 `main` 上是否本来就红。自己弄红的，修好再合；确认是同一项旧红、自己没有加重，就写进汇报。
+- 公共文件几乎每条线都会改，同时写最容易互相覆盖，所以按顺序写入：改前看其他工作树有没有在动同一个文件，有就先商量谁先合。尤其是 `empirical/TESTS.md`、`empirical/TESTS.zh.md`、`formal/Dao/Core.lean`、`formal/Dao/Alignment.lean`、`formal/Dao/Analysis.lean`、`formal/Dao/Test/Axioms.lean`、`formal/layers.toml`、`docs/LOOP.md`、`docs/README.md` 和 `docs/design/README.md`。
+- **保留别人的工作现场。** 分支已合并、基线较旧、没有构建进程，都说明不了工作树里没有独有的改动。所有会话都用同一个 git 身份提交，看作者分不出是谁的；不能确定是自己建的，就当作别人的。默认只做抢救、合入与汇报。确需移除，先列清单，经 Ren 逐项确认。
+- **收好自己的工作树。** 确认已合入、没有进程在用，再用 `git status --short --ignored` 查一遍，存好别处没有的文件，然后用 `git worktree remove`（不加 `--force`）和 `git branch -d`（不用 `-D`）。
 
 <a id="verification"></a>
 **检验随改动而定**
 
 **这台 Mac 上只做最少而足够的检验。** 内存、CPU 和磁盘由许多会话共用，全量运行会拖慢所有人，还会使别人的检验超时。
 
-- 先跑最可能改变判断的最小检验，够下判断就停。**本机不跑全量**，阶段结束或日常推送也不例外；全量只在整体发布前跑，放到服务器上。
+- 先跑最可能改变判断的最小检验，够下判断就停。**本机不跑全量**，阶段结束、合入 `main` 或推送也不例外；全量只在整体发布前跑，放到服务器上。
 - 复用已有的工作树、依赖和构建目录，检索限定在相关路径。
 - 重任务前看 `uptime` 和 `ps`，按当下负载、内存压力和磁盘余量安排并发，不设固定水位。已有同一任务在跑，就复用它的结果。重任务放后台，留日志，等它退出。
 - Lean 经 `./lakew` 会自动进入全机共用的排队，一次只跑一个。Cargo 和成组的检验在命令前加 [`formal/scripts/in_slot.sh`](formal/scripts/in_slot.sh)，例如 `formal/scripts/in_slot.sh cargo test --manifest-path wen/Cargo.toml -p <crate>`。退出码为 2 并提示 `timed out waiting`，说明没有排上，检验还没跑。
@@ -154,7 +156,7 @@
 
 | 时机 | 对应检验 |
 |---|---|
-| 日常改动 | 只跑所改模块的编译或类型检查、受影响的测试及相应的文档或格式检查。<br>**Lean：** 在 `formal/` 下用 [`./lakew build Dao.<Module>`](formal/README.md#worktree-dependencies)；触及零公理或层序时，加验 `Dao.Test.Axioms` 与 [`check_architecture.py`](formal/scripts/check_architecture.py)。<br>**Rust：** 只测对应的 crate 或测试文件。<br>**Python：** `python3 -B -m unittest discover -s <目录> -p "test_*.py"`，聚焦改动对应的目录，如 `mirror/tests`、`wen/tests` 或对应实证的离线校验。<br>**《文》单项：** 从仓库根运行 `node --no-maglev wen/tests/run_wen4_all.mjs --only <gate>`。 |
+| 日常改动 | 只跑所改模块的编译或类型检查、受影响的测试及相应的文档或格式检查。<br>**Lean：** 先跑 [`check_architecture.py`](formal/scripts/check_architecture.py)，再在 `formal/` 下用 [`./lakew build Dao.<Module>`](formal/README.md#worktree-dependencies)。改了陈述，把直接导入它的模块也编一遍。改了要求零公理的模块，用临时文件 `import` 它，对新增和改动的声明逐个 `#print axioms`；这会漏掉自动生成的声明和声明契约，所以汇报里写明整树公理检查还欠着。`Dao.Test.Axioms` 会编整棵树，只在服务器上跑。<br>**Rust：** 只测对应的 crate 或测试文件。<br>**Python：** `python3 -B -m unittest discover -s <目录> -p "<相关测试文件>"`，目录取改动对应的那一个，如 `mirror/tests`、`wen/tests` 或对应实证的离线校验。测试不一定与模块同名，先搜哪些测试导入了它；跑了 0 项不算通过。<br>**《文》单项：** 从仓库根运行 `node --no-maglev wen/tests/run_wen4_all.mjs --only <gate>`。 |
 | 多线汇合 | 编译或类型检查一次，跑各线聚焦检验的并集。 |
 | 每次合入 `main` 前 | 从仓库根运行 `python3 -B -O wen/scripts/cutover_verify.py --static-only`。 |
 | 整体发布之前 | 在服务器上跑一次全量：`formal/` 下的 `./lakew build && ./lakew test`、完整的 [`run_wen4_all.mjs`](wen/tests/run_wen4_all.mjs)，以及 [`cutover_verify.py`](wen/scripts/cutover_verify.py) 的 `--with-lean --with-cargo`。此后只重跑失败项和聚焦检验。 |
@@ -163,25 +165,25 @@
 
 ### 7. 本地工作与对外承诺
 
-默认只在本地工作。**推送、对外发送或发布、设定许可、使用付费算力（包括付费 GPU 试验），各需 Ren 明确授权。** 在保证正确的前提下，选用简单的实现和合适的模型，珍惜共享的 token、内存和 Lean 编译资源。
+默认只在本地工作。**推送、对外发送或发布、设定许可、使用付费算力（包括付费 GPU 试验），各需 Ren 明确授权。** 推出去的提交收不回来，历史里也可能夹着不该公开的内容。
+
+在保证正确的前提下，选用简单的实现和合适的模型，珍惜共享的 token、内存和 Lean 编译资源。
 
 <a id="begin-with-one-relational-unfolding"></a>
 ## 从哪里接手
 
-开工前先认路：
+修缺陷、改文字，直接按下表进入。另外几种情形先查旧账：
 
-1. 看[对齐诚实核对账本](docs/LOOP.md)：哪些论断已有实据，哪些欠账仍敞开。
-2. 扫一遍[红牌登记簿](history/archaeology/ledgers/dead-ends-and-retractions.zh.md)（<!-- auto:de_range -->DE-01..DE-40<!-- /auto:de_range -->），免得复活已证伪的假设。
-3. 查旧证明、论文和分支，先运行 `python3 -B -O history/query.py <关键词>`，例如 `--red-cards --limit 10`、`--pieces --grade A`、`--branches kernel0`、`--salvage --unique-only`。`history/` 默认不进检索，全文搜索用 `rg --no-ignore "<pattern>" history/`。现役代码不得导入或依赖 `history/`。
-
-再按要做的事进入：
+- **立题、建模型、写新证明或做试验之前：** 先扫一遍[红牌登记簿](history/archaeology/ledgers/dead-ends-and-retractions.zh.md)（<!-- auto:de_range -->DE-01..DE-40<!-- /auto:de_range -->），再用 `python3 -B -O history/query.py --red-cards <关键词>` 细查，它还会列出登记簿里没有编号的撤回条目。只搜关键词，会漏掉换了名字的旧做法。
+- **要写或引用对齐论断：** 先看[对齐诚实核对账本](docs/LOOP.md)里对应的一行。
+- **查旧证明、论文和分支：** 用 `python3 -B -O history/query.py <关键词>`，可加 `--pieces --grade A`、`--branches` 或 `--salvage --unique-only`。`history/` 默认不进检索，全文搜索用 `rg --no-ignore "<pattern>" history/`。现役代码不得导入或依赖 `history/`。
 
 | 要做的事 | 入口 |
 |---|---|
 | 找任何一份文档 | [文档与全景地图](docs/README.md) |
-| 改 Lean | [formal/README.md](formal/README.md)，再读[同一条算子](formal/Dao/Core/Kernel/OneOperator.lean)和[数学导读](docs/KERNEL.zh.md) |
+| 改 Lean | [formal/README.md](formal/README.md)。要动中心定理，再读[同一条算子](formal/Dao/Core/Kernel/OneOperator.lean)和[数学导读](docs/KERNEL.zh.md) |
 | 改《文》 | [目标](wen/README.md#aim)、[核心规范](docs/design/wen-unification/WEN-CORE-SPEC-V1.zh.md)、[引擎说明](docs/design/wen-unification/DONG-AND-SHUO-ENGINE.zh.md)。[陈述保真](wen/spec/statement_fidelity_ledger.json)和[执行遗漏](wen/spec/exec_noop_ledger.json)两本账记着没到核和被略过的句子，已有的保真不倒退。[与 Lean 的桥](wen/bridges/README.md) |
 | 改敞镜 | [mirror/README.md](mirror/README.md) |
-| 做实验 | [实证总簿](empirical/TESTS.zh.md) |
+| 做实验，或查做过的检验 | [实证总簿](empirical/TESTS.zh.md)，按关键词搜，不必通读 |
 | 核对有没有偏题 | [原问回看与偏题审计](docs/ORIGINAL-QUESTIONS-AUDIT.zh.md) |
 | 查历史 | [history/README.md](history/README.md) |
