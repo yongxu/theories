@@ -1,3 +1,4 @@
+import Dao.Core.Kernel.Link
 import Dao.Core.Structure.Upkeep
 
 set_option autoImplicit false
@@ -22,8 +23,12 @@ least what it takes, counting what its parts bring in over their spans.
 
 **Main theorem.** `keepsOnIff`: a part of a chosen sort can be there at every moment, for ever, from
 some state, exactly when some group that renews itself forms a part of that sort that lasts at least
-a turn. `stayingIsRemaking`: and wherever such a part is there at every moment, such parts are
-formed again and again.
+a turn. `stayingIsRemakingWithin`: and wherever such a part is there at every moment, such a part is
+formed within every `N + 1` turns, whatever the first state, the kinds and the stocks.
+
+**Main theorem.** `helpedInCircle`: with finitely many acts, whatever is done late enough goes back, from
+an act to one that formed a supporter it had, to a free act or to an act met twice on the way. There are
+no more steps than acts, each of at most `N + 1` turns. This is `Link.lateOrRound` read in this world.
 
 **Main theorem.** `lastTurn`: if every act takes something and there is no such group, then for
 every state there is a number of turns such that no course has such a part there from that state on,
@@ -40,10 +45,12 @@ supporters is enough for an act, and one supporter serves any number of acts at 
 What an act gives is whole at the next turn. A stock does not fade: what is not taken stays, and no
 act takes a part, so what both spoils and is used up is outside this file. Parts of a kind are
 counted by the turns they have left after this one, up to a bound `N` that may be as large as one
-likes; a span is at most `N` and one more. `lastTurn` also asks for finitely many acts, and that it
-is settled which acts are free, which kinds support which acts, and which kinds are of the chosen
-sort. What comes in from beyond has to be written as an act that takes nothing or gives more than it
-takes, or as what a part brings in; that this keeps up is assumed.
+likes. A part with more than that left is dropped by the model at its next turn, so where a theorem
+does not ask that a span be at most `N` and one more, longer spans are cut short, not allowed for.
+`lastTurn` also asks for finitely many acts, and that it is settled which acts are free, which kinds
+support which acts, and which kinds are of the chosen sort. What comes in from beyond has to be
+written as an act that takes nothing or gives more than it takes, or as what a part brings in; that
+this keeps up is assumed.
 
 **Does not show.** That a history which can go on will. How the first parts, the spans or the acts
 came about. What a given state can keep up: `goesOnIff` in `GoingOn` answers that by a finite
@@ -58,8 +65,9 @@ Not repeated here: explicit formulas for how long a whole that cannot go on may 
 (`RenewalCharacterization`); that finitely many kinds are needed, and a cost for every kind if the
 number of turns is to be read from the start (`RenewalPremises`); that a state from which the whole
 cannot go on never gains this by its own turns, that adding to it never takes this away, and one
-kind of start from which it can go on (`RenewalConfigurations`); and that what is there late
-descends from a circle of supporters formed lately (`RenewalClosure`, `RenewalLink`).
+kind of start from which it can go on (`RenewalConfigurations`). There every act needs a supporter, so
+what is there late always descends from a circle (`RenewalClosure`, `RenewalLink`); here an act may be
+free, and `helpedInCircle` says so.
 -/
 
 namespace Dao.Core.Structure.Renewal
@@ -68,6 +76,7 @@ open Dao.Core.Structure.GoingOn
 open Dao.Core.Structure.Upkeep hiding total
 open Dao.Core.Structure.Upkeep.World
 open Dao.Core.Kernel.Arithmetic
+open Dao.Core.Kernel.Link
 
 universe u v w
 
@@ -581,47 +590,147 @@ def Forms (M : Make Kind Stock P) (sort : Kind → Prop) (p : P) : Prop :=
   ∃ k, sort k ∧ 0 < M.forms p k ∧ 0 < M.span k
 
 theorem keptTurns {sort : Kind → Prop} {m : Item Kind Stock → Nat} {does : Nat → List P}
-    (e : (kept M kinds N sort).Endless m does) : (turns M kinds N).Endless m does := by
-  have same : ∀ t, (kept M kinds N sort).state m does t = (turns M kinds N).state m does t := by
-    intro t
-    induction t with
-    | zero => rfl
-    | succ t ih =>
-        show (forming M kinds N).doing.after _ _ = (forming M kinds N).doing.after _ _
-        rw [ih]
-  exact fun t => by rw [← same t]; exact (e t).2
+    (e : (kept M kinds N sort).Endless m does) : (turns M kinds N).Endless m does :=
+  fun t => Doing.sameState (D := turns M kinds N) (D' := kept M kinds N sort) rfl m does t ▸ (e t).2
 
-/-- To stay is to be made again: if a part of the chosen sort is there at every moment, such parts
-are formed again and again. -/
-theorem stayingIsRemaking {stocks : List Stock} (hs : ∀ s, s ∈ stocks) (hk : ∀ k, k ∈ kinds)
-    (fits : ∀ k, M.span k ≤ N + 1) {sort : Kind → Prop} {m : Item Kind Stock → Nat}
-    {does : Nat → List P} (b : Bounded N m) (e : (kept M kinds N sort).Endless m does) :
-    Doing.Again (fun l => ∃ p, p ∈ l ∧ Forms M sort p) does := by
-  intro late
-  have ins := (kept M kinds N sort).staysInside b (fun l s _ _ => staysBounded fits l s) e
-  obtain ⟨i, k, hi, r, _⟩ := (kept M kinds N sort).lateRound e ins (boundedRises hs hk) []
-    (fun _ h => nomatch h) late
-  have down : ∀ {ls : List (List P)} {m : Item Kind Stock → Nat},
-      (kept M kinds N sort).Goes ls m → (forming M kinds N).doing.Goes ls m := by
-    intro ls
-    induction ls with
-    | nil => exact fun _ => trivial
-    | cons l ls ih => exact fun h => ⟨h.1.2.2, ih h.2⟩
-  have same : ∀ (ls : List (List P)) (m : Item Kind Stock → Nat),
-      (kept M kinds N sort).run ls m = (forming M kinds N).doing.run ls m := by
-    intro ls
-    induction ls with
-    | nil => exact fun _ => rfl
-    | cons l ls ih => exact fun m => ih ((forming M kinds N).doing.after l m)
-  have back := r.2
-  rw [same] at back
-  obtain ⟨j, n, sj, there⟩ := r.1.1.1
-  obtain ⟨q, hq, f, n', hn, _⟩ := formedAgain (l := does i) (down r.1) back (ins i)
-    (fun K h => Or.inl h) (w := fun n => n + 1) (fun n => Nat.lt_succ_self _) (Nat.succ_pos n) there
-  obtain ⟨l, hl, hql⟩ := ofActs hq
-  obtain ⟨t, ht, el⟩ := Doing.ofStretch (n := k + 1) (i := i) does hl
-  exact ⟨t, Nat.le_trans hi ht, q, by rw [el]; exact hql, j, sj, f, by
-    rw [← hn]; exact Nat.succ_pos n'⟩
+/-- **When a part there now was formed.** A part of a kind with `n` turns left has been there for as many
+turns as it has lost, and an act formed it in the turn before that; or it has been there from the start. Nothing is asked of the acts, nor
+whether they could be done. A part with more than `N` turns left is dropped at the next turn, so one that
+is to last its whole span needs `N + 1` to be at least that span. -/
+theorem formedWhen {m : Item Kind Stock → Nat} {does : Nat → List P} {k : Kind} : ∀ {t n : Nat},
+    0 < (forming M kinds N).doing.state m does t (.part k n) →
+      (∃ t' j, t = t' + 1 + j ∧ n + j + 1 = M.span k ∧ (j = 0 ∨ n + j ≤ N) ∧
+        ∃ p, p ∈ does t' ∧ 0 < M.forms p k) ∨
+      (0 < m (.part k (n + t)) ∧ (t = 0 ∨ n + t ≤ N))
+  | 0, _, there => .inr ⟨there, .inl rfl⟩
+  | t + 1, n, there => by
+    have there : 0 < Dao.Core.Structure.Upkeep.total (fresh M kinds) (does t) (.part k n) +
+        (if n < N then (forming M kinds N).rest (does t) ((forming M kinds N).doing.state m does t)
+          (.part k (n + 1)) else 0) := there
+    cases zeroOrPos (Dao.Core.Structure.Upkeep.total (fresh M kinds) (does t) (.part k n)) with
+    | inr made =>
+      obtain ⟨p, hp, f⟩ := someGives (fresh M kinds) (.part k n) made
+      have f : 0 < (if n + 1 = M.span k then M.forms p k else 0) := f
+      cases Nat.decEq (n + 1) (M.span k) with
+      | isTrue h => rw [if_pos h] at f; exact .inl ⟨t, 0, rfl, h, .inl rfl, p, hp, f⟩
+      | isFalse h => rw [if_neg h] at f; exact absurd f (Nat.lt_irrefl 0)
+    | inl none =>
+      rw [none, Nat.zero_add] at there
+      cases Nat.decLt n N with
+      | isFalse h => rw [if_neg h] at there; exact absurd there (Nat.lt_irrefl 0)
+      | isTrue h =>
+        rw [if_pos h, partsRest] at there
+        have shift : ∀ j, n + 1 + j = n + (j + 1) := fun j => Nat.succ_add n j
+        cases formedWhen there with
+        | inl made =>
+          obtain ⟨t', j, e, old, short, act⟩ := made
+          refine .inl ⟨t', j + 1, congrArg Nat.succ e, by rw [← shift]; exact old, .inr ?_, act⟩
+          cases short with
+          | inl z => rw [z]; exact h
+          | inr le => rw [← shift]; exact le
+        | inr first =>
+          obtain ⟨there, short⟩ := first
+          rw [shift] at there
+          refine .inr ⟨there, .inr ?_⟩
+          cases short with
+          | inl z => rw [z]; exact h
+          | inr le => rw [← shift]; exact le
+
+/-- What is there after more than `N` turns was formed on the way: `t'` is the turn, and the part has lost
+as many turns as have passed since. -/
+theorem formedLately {m : Item Kind Stock → Nat} {does : Nat → List P} {k : Kind} {t n : Nat}
+    (late : N < t) (there : 0 < (forming M kinds N).doing.state m does t (.part k n)) :
+    ∃ t', t' < t ∧ n + t = t' + M.span k ∧ (t = t' + 1 ∨ M.span k ≤ N + 1) ∧
+      ∃ p, p ∈ does t' ∧ 0 < M.forms p k := by
+  cases formedWhen there with
+  | inl made =>
+    obtain ⟨t', j, e, old, short, act⟩ := made
+    refine ⟨t', ?_, ?_, short.imp (fun z => by rw [e, z]) fun le => ?_, act⟩
+    · rw [e]; exact Nat.lt_of_lt_of_le (Nat.lt_succ_self _) (Nat.le_add_right _ _)
+    · rw [e, ← old, Nat.add_right_comm t' 1 j, ← Nat.add_assoc, ← Nat.add_assoc, ← Nat.add_assoc,
+        Nat.add_comm n t', Nat.add_assoc t' n j]
+    · rw [← old]; exact Nat.succ_le_succ le
+  | inr first =>
+    exact absurd late (Nat.not_lt_of_le (first.2.elim (fun z => by rw [z]; exact Nat.zero_le _)
+      (Nat.le_trans (Nat.le_add_left _ _))))
+
+/-- And it was formed no more than `N + 1` turns ago. -/
+theorem withinReach {t t' s : Nat} (le : t ≤ t' + s) (short : t = t' + 1 ∨ s ≤ N + 1) :
+    t ≤ t' + (N + 1) :=
+  short.elim (fun e => by rw [e]; exact Nat.add_le_add_left (Nat.le_add_left 1 N) t')
+    fun h => Nat.le_trans le (Nat.add_le_add_left h t')
+
+/-- **To stay is to be made again, and soon.** If a part of a chosen sort is there at every moment, such
+a part is formed within every `N + 1` turns. -/
+theorem stayingIsRemakingWithin {sort : Kind → Prop} {m : Item Kind Stock → Nat} {does : Nat → List P}
+    (e : (kept M kinds N sort).Endless m does) (t : Nat) :
+    ∃ t', t ≤ t' ∧ t' < t + (N + 1) ∧ ∃ p, p ∈ does t' ∧ Forms M sort p := by
+  obtain ⟨k, n, sk, there⟩ := (e (t + (N + 1))).1
+  rw [Doing.sameState (D := (forming M kinds N).doing) (D' := kept M kinds N sort) rfl] at there
+  obtain ⟨t', lt, e, short, p, hp, f⟩ := formedLately (Nat.lt_of_lt_of_le (Nat.lt_succ_self N)
+    (Nat.le_add_left _ t)) there
+  have le : t + (N + 1) ≤ t' + M.span k := e ▸ Nat.le_add_left _ n
+  refine ⟨t', leOfAddLeAddRight _ (withinReach le short), lt, p, hp, k, sk, f, ?_⟩
+  cases zeroOrPos (M.span k) with
+  | inr h => exact h
+  | inl z => rw [z] at le; exact absurd (Nat.lt_of_lt_of_le lt le) (Nat.lt_irrefl _)
+
+/-- So such parts are formed again and again. -/
+theorem stayingIsRemaking {sort : Kind → Prop} {m : Item Kind Stock → Nat} {does : Nat → List P}
+    (e : (kept M kinds N sort).Endless m does) :
+    Doing.Again (fun l => ∃ p, p ∈ l ∧ Forms M sort p) does :=
+  fun late => have ⟨t, le, _, h⟩ := stayingIsRemakingWithin e late; ⟨t, le, h⟩
+
+/-- The act `c.2`, done at turn `c.1`, formed a part that supports the act `e.2`, is there at turn `e.1`,
+and has at least one turn of its span left after that. The last clause says that the model has not dropped
+it by turn `e.1`; if its span is more than `N + 1`, the model drops it at the next. -/
+def Helped (M : Make Kind Stock P) (N : Nat) (e c : Nat × P) : Prop :=
+  c.1 < e.1 ∧ ∃ j, M.supports j e.2 ∧ 0 < M.forms c.2 j ∧ e.1 < c.1 + M.span j ∧
+    (e.1 = c.1 + 1 ∨ M.span j ≤ N + 1)
+
+/-- **What is done late goes back to a free act, or to an act that comes round to itself.** Let there be
+finitely many acts, and go back from an act to one that formed a supporter it had. Then any act done after
+enough turns goes back so to an act that needs no supporter, or to one that is met twice on the way, at
+two turns. There are no more steps than acts and none is longer than `N + 1` turns (`withinReach`), so
+all of this happened lately. Nothing is asked of the stocks. -/
+theorem helpedInCircle {all : List P} (cover : ∀ p, p ∈ all) {m : Item Kind Stock → Nat}
+    {does : Nat → List P} (beside : ∀ t, Beside M (does t) ((forming M kinds N).doing.state m does t))
+    {t : Nat} {p : P} (hp : p ∈ does t) (late : all.length * (N + 1) ≤ t) :
+    (∃ i s, i < all.length ∧ Way (Helped M N) (fun e => e.2 ∈ does e.1) i (t, p) s ∧ M.free s.2) ∨
+      ∃ i q t₁ t₂ r, i + (q + 1) ≤ all.length ∧
+        Way (Helped M N) (fun e => e.2 ∈ does e.1) i (t, p) (t₁, r) ∧
+        Way (Helped M N) (fun e => e.2 ∈ does e.1) (q + 1) (t₁, r) (t₂, r) := by
+  have next : Accounted (Helped M N) (fun e : Nat × P => e.2 ∈ does e.1)
+      (fun e => M.free e.2 ∨ e.1 ≤ N) := fun ⟨t, p⟩ hp =>
+    match beside t p hp with
+    | .inl free => .inl (.inl free)
+    | .inr ⟨j, n, helps, there⟩ => match Nat.lt_or_ge N t with
+      | .inr early => .inl (.inr early)
+      | .inl late => have ⟨t', lt, e, short, q, hq, f⟩ := formedLately late there
+        .inr ⟨(t', q), ⟨lt, j, helps, f, e ▸ Nat.lt_add_of_pos_left (Nat.succ_pos n), short⟩, hq⟩
+  have back : ∀ {i e s}, Way (Helped M N) (fun e : Nat × P => e.2 ∈ does e.1) i e s →
+      e.1 ≤ s.1 + i * (N + 1) := by
+    intro i e s w
+    induction w with
+    | here _ => rw [Nat.zero_mul]; exact Nat.le_refl _
+    | back _ r _ ih =>
+      obtain ⟨_, _, _, _, lt, short⟩ := r
+      rw [Nat.succ_mul, ← Nat.add_assoc]
+      exact Nat.le_trans (withinReach (Nat.le_of_lt lt) short) (Nat.add_le_add_right ih _)
+  cases lateOrRound next (fun e => e.2) (all := all) (fun _ d _ => cover d.2) (e := (t, p)) hp with
+  | inr h =>
+    obtain ⟨i, q, ⟨t₁, r⟩, ⟨t₂, r'⟩, le, w, w', same⟩ := h
+    cases (show r = r' from same)
+    exact .inr ⟨i, q, t₁, t₂, r, le, w, w'⟩
+  | inl h =>
+    obtain ⟨i, s, lt, w, a⟩ := h
+    cases a with
+    | inl free => exact .inl ⟨i, s, lt, w, free⟩
+    | inr early =>
+      have h : t < (i + 1) * (N + 1) := by
+        rw [Nat.succ_mul, Nat.add_comm]
+        exact Nat.lt_of_le_of_lt (back w) (Nat.add_lt_add_right (Nat.lt_succ_of_le early) _)
+      exact absurd (Nat.lt_of_lt_of_le h (Nat.mul_le_mul_right _ lt)) (Nat.not_lt_of_le late)
 
 /-- What can be kept: a part of a chosen sort can be there at every moment, for ever, exactly when
 some group that renews itself forms a part of that sort that lasts at least a turn. -/
@@ -631,7 +740,7 @@ theorem keepsOnIff {stocks : List Stock} (hs : ∀ s, s ∈ stocks) (hk : ∀ k,
   constructor
   · intro ⟨m, does, b, e⟩
     exact (goesOnIffRenews hs hk fits (Forms M sort)).1
-      ⟨m, does, b, keptTurns e, stayingIsRemaking hs hk fits b e⟩
+      ⟨m, does, b, keptTurns e, stayingIsRemaking e⟩
   · intro ⟨group, renews, p, hp, k, sk, f, lasts⟩
     have r := renewsRound fits renews
     exact ⟨_, _, standingBounded fits group, (kept M kinds N sort).overEndless (first := [])

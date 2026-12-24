@@ -7,6 +7,8 @@ import Dao.Core.Kernel.Fixpoint
 import Dao.Core.Kernel.JointKernel
 import Dao.Core.Kernel.Unit
 import Dao.Core.Kernel.OneOperator
+-- What holds here either arose here or was carried here
+import Dao.Core.Kernel.Link
 -- What stays the same from here on, and for whom
 import Dao.Core.Kernel.Continuation
 import Dao.Core.Kernel.Expression
@@ -42,7 +44,13 @@ Let someone who sees only the reading choose the action. `OneOperator.CanKeep` i
 region where the reading is always enough to choose safely. The body is the case in which there is
 nothing to choose. `OneOperator.oneOperator` and `OneOperator.bodyIffNoChoice` state this in full.
 
-Read `Unfolding`, `Observation`, `Fixpoint`, `JointKernel`, `Unit`, `OneOperator` in that order.
+The operator looks ahead: what can last from here. `Link` looks back. Suppose a fact never holds at a
+place without either arising there or holding at something that place reads from. If looking back meets
+only finitely many kinds of place, `Link` bounds how far back it arose, or finds a way back that meets
+one kind twice. Where it holds without having arisen anywhere on the way back is described by the same
+operator, turned to look back (`Link.noOriginIff`).
+
+Read `Unfolding`, `Observation`, `Fixpoint`, `JointKernel`, `Unit`, `OneOperator`, `Link` in that order.
 The other modules ask what follows: which differences still matter later (`Continuation`,
 `Expression`), what another reader or a successor can use (`CommonReading`, `Handoff`,
 `BeliefFilter`, `Guarantee`), and where a finite record, dynamics without values, or a fixed

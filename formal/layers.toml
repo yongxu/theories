@@ -89,6 +89,7 @@ require_explicit_spine = true
 "Dao.Core.Kernel.Guarantee" = "spine"
 "Dao.Core.Kernel.Handoff" = "spine"
 "Dao.Core.Kernel.JointKernel" = "spine"
+"Dao.Core.Kernel.Link" = "spine"
 "Dao.Core.Kernel.Observation" = "spine"
 "Dao.Core.Kernel.OneOperator" = "spine"
 "Dao.Core.Kernel.Openness" = "spine"

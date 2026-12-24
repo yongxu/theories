@@ -2,6 +2,7 @@ import Dao.Core.Meta
 import Dao.Core.Kernel.Unfolding
 import Dao.Core.Kernel.Observation
 import Dao.Core.Kernel.Fixpoint
+import Dao.Core.Kernel.Link
 import Dao.Core.Kernel.FiniteLog
 import Dao.Core.Kernel.Boundaries
 import Dao.Core.Kernel.Continuation
@@ -69,6 +70,7 @@ namespace Dao.Core.Structure.OpenCarrierDynamics
 open Dao.Core.Kernel.Unfolding
 open Dao.Core.Kernel.Observation
 open Dao.Core.Kernel.Fixpoint
+open Dao.Core.Kernel.Link (Ends Ends.back carried closureIffWay)
 open Dao.Core.Kernel.FiniteLog
 open Dao.Core.Kernel.Boundaries
 open Dao.Core.Kernel.Continuation
@@ -525,50 +527,41 @@ def SatisfiesDefSpecOn {g : DefGraph Sym} (spec : DefSpec g V) (cone : Sym → P
     (val : Sym → V) : Prop :=
   ∀ t, cone t → ¬ IsPrimitive g t → val t = spec.eval t (fun u => val u.1)
 
-private theorem accUniqueOnCone {g : DefGraph Sym} {cone : Sym → Prop}
-    (hClosed : Closed g.uses cone)
-    (decPrim : ∀ t, Decidable (IsPrimitive g t))
-    (spec : DefSpec g V) (val₁ val₂ : Sym → V)
-    (hSat₁ : SatisfiesDefSpecOn spec cone val₁)
-    (hSat₂ : SatisfiesDefSpecOn spec cone val₂)
-    (hPrim : ∀ p, cone p → IsPrimitive g p → val₁ p = val₂ p) :
-    ∀ {t : Sym}, Acc (fun u s => g.uses s u) t → cone t → val₁ t = val₂ t
-  | t, .intro _ ih, hCt =>
-    match decPrim t with
-    | isTrue hp => hPrim t hCt hp
-    | isFalse hnp =>
-      (hSat₁ t hCt hnp).trans
-        ((spec.congr t (fun u => val₁ u.1) (fun u => val₂ u.1)
-            (fun u =>
-              accUniqueOnCone hClosed decPrim spec val₁ val₂ hSat₁ hSat₂ hPrim
-                (ih u.1 u.2) (hClosed t hCt u.1 u.2))).trans
-          (hSat₂ t hCt hnp).symm)
-
 /-- **Cone-Scoped Grounded Uniqueness (`wellFoundedUniqueOnCone`, `0`-ax):**
-strengthens `SelfReferenceBoundary.wellFoundedUniqueValuation` to any `g.uses`-closed cone.
-Symbols outside the cone may change freely without affecting any symbol inside the cone. -/
-theorem wellFoundedUniqueOnCone {g : DefGraph Sym} (hwf : WellFoundedDef g)
-    {cone : Sym → Prop} (hClosed : Closed g.uses cone)
+strengthens `SelfReferenceBoundary.wellFoundedUniqueValuation` to any `g.uses`-closed cone where looking
+back from each symbol comes to an end. Symbols outside the cone may change freely, and may define each other in a circle, without affecting any
+symbol inside the cone. -/
+theorem wellFoundedUniqueOnCone {g : DefGraph Sym} {cone : Sym → Prop}
+    (ends : ∀ t, cone t → Ends g.uses t) (hClosed : Closed g.uses cone)
     (decPrim : ∀ t, Decidable (IsPrimitive g t))
     (spec : DefSpec g V) (val₁ val₂ : Sym → V)
     (hSat₁ : SatisfiesDefSpecOn spec cone val₁)
     (hSat₂ : SatisfiesDefSpecOn spec cone val₂)
     (hPrim : ∀ p, cone p → IsPrimitive g p → val₁ p = val₂ p) :
     ∀ t, cone t → val₁ t = val₂ t :=
-  fun t hCt => accUniqueOnCone hClosed decPrim spec val₁ val₂ hSat₁ hSat₂ hPrim (hwf.apply t) hCt
+  fun t hCt => carried (K := fun t => val₁ t = val₂ t) (ends t hCt) fun d way same =>
+    have hCd := way cone hClosed hCt
+    match decPrim d with
+    | isTrue hp => hPrim d hCd hp
+    | isFalse hnp =>
+      (hSat₁ d hCd hnp).trans ((spec.congr d _ _ fun u => same u.1 u.2).trans (hSat₂ d hCd hnp).symm)
 
 /-- **Non-Retroactive Cross-Chapter Extension Preserves Sealed Cone (`0`-ax):**
 if chapter 2 extends chapter 1's symbol valuation without rebinding any primitive in `DepCone g r`,
-and both chapters satisfy the local definition equations `spec` on `DepCone g r` (which is
-well-founded), then `r` and every symbol in `DepCone g r` retain their exact chapter-1 meaning. -/
-theorem nonRetroactiveExtPreservesCone {g : DefGraph Sym} (hwf : WellFoundedDef g)
+and both chapters satisfy the local definition equations `spec` on `DepCone g r`, where looking back from
+`r` comes to an end, then `r` and every symbol in `DepCone g r` retain their exact chapter-1 meaning. -/
+theorem nonRetroactiveExtPreservesCone {g : DefGraph Sym} {r : Sym} (ends : Ends g.uses r)
     (decPrim : ∀ t, Decidable (IsPrimitive g t))
-    (spec : DefSpec g V) (r : Sym) (val₁ val₂ : Sym → V)
+    (spec : DefSpec g V) (val₁ val₂ : Sym → V)
     (hSat₁ : SatisfiesDefSpecOn spec (DepCone g r) val₁)
     (hSat₂ : SatisfiesDefSpecOn spec (DepCone g r) val₂)
     (hNoRebind : ∀ p, DepCone g r p → IsPrimitive g p → val₁ p = val₂ p) :
     val₁ r = val₂ r ∧ ∀ s, DepCone g r s → val₁ s = val₂ s :=
-  have hAll := wellFoundedUniqueOnCone hwf (depConeClosed g r) decPrim spec val₁ val₂
+  have inCone : ∀ s, DepCone g r s → Ends g.uses s := fun _ hs =>
+    hs.elim (fun e => e ▸ ends) fun way =>
+      have ⟨n, w⟩ := depReachIffWay.mp way
+      ends.back (closureIffWay.mpr ⟨n + 1, w⟩)
+  have hAll := wellFoundedUniqueOnCone inCone (depConeClosed g r) decPrim spec val₁ val₂
     hSat₁ hSat₂ hNoRebind
   ⟨hAll r (Or.inl rfl), hAll⟩
 
@@ -727,8 +720,8 @@ theorem silentRebindBreaksOldClaim :
         | ⟨1, _⟩ | ⟨2, _⟩ => exact Bool.noConfusion hUse
         | ⟨k + 3, hk⟩ => exact False.elim (Nat.not_lt_of_le (Nat.le_add_left 3 k) hk)
   have hSafeEq : g1Val1 g1Query = g1ValSafeExt g1Query :=
-    (nonRetroactiveExtPreservesCone g1GraphWellFounded
-      (finDefGraphDecidableIsPrimitive g1Graph) g1Spec g1Query g1Val1 g1ValSafeExt
+    (nonRetroactiveExtPreservesCone (r := g1Query) (g1GraphWellFounded.apply g1Query)
+      (finDefGraphDecidableIsPrimitive g1Graph) g1Spec g1Val1 g1ValSafeExt
       (fun t _ hnp => hSat1 t hnp) (fun t _ hnp => hSatSafe t hnp)
       (fun p hCone _ => by
         match p with

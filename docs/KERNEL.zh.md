@@ -85,7 +85,7 @@
 
 最后一行把一对状态当作一个点。`sameIffBestSound` 将「所有有限后续都同答」化回「当下同答且同步一步仍能保持」。在[投票交接](../formal/Dao/Alignment/Governance/VoteHandoff.lean)中，先收甲或乙各一票，当下都不足两票；同添乙票，前者够票，后者重复——同答到现在，不保证同答到下一封信。
 
-**公理与隔离核验范围。** [正式驱动](../formal/Dao/Test/Axioms.lean) 按声明所属模块调用[共享审计](../formal/Dao/Test/Audit.lean)。[策略文件](../formal/layers.toml)指定的严格层要求空公理集 `#[]`，生成的 `.injEq` 亦无豁免。[隔离构建](../formal/core-isolated/lakefile.toml)另查无 Mathlib 依赖。第二内核 `nanoda_bin` 回执——[v1](../empirical/mirror/nanoda-receipts-v1/README.md)（`10/10`，`41,449` decls）、[v2](../empirical/mirror/nanoda-receipts-v2/README.md)（`15/15`，`8,771` decls，`perm=[]`；跨 v1+v2 共 `24` 个唯一 Dao 模块）、[v3](../empirical/mirror/nanoda-receipts-v3/README.md)（全部 `89` 个 `spine` 模块：`71` 个严格零公理模块与 `18` 个 Mathlib 模块，2026 年 12 月 23 日重跑，各自连同所导入的文件一起绑定；`spine` 之外的严格模块，`5` 个回执已过期，其余没有回执，[模块总表](../formal/INDEX.md#summary)只计已核验且仍有效的）及独立的 [Wen/`GeneralCorpus` 第四核回执](../wen/bridges/general/nanoda_fourth_kernel_receipt.json)（<!-- auto:fourth_receipt_targets -->4<!-- /auto:fourth_receipt_targets --> 个目标，<!-- auto:fourth_receipt_decls -->17,724<!-- /auto:fourth_receipt_decls --> decls，其中 <!-- auto:fourth_receipt_current -->4<!-- /auto:fourth_receipt_current --> 个目标的源文件仍是核验时的那一份；`GeneralCorpus` 以 `wencone_theorem_roots` 模式核验，只覆盖一部分自有声明）——仅覆盖所列模块与快照的证明对象可靠性；形式推导之外，仍须由人核对问题是否写对了。
+**公理与隔离核验范围。** [正式驱动](../formal/Dao/Test/Axioms.lean) 按声明所属模块调用[共享审计](../formal/Dao/Test/Audit.lean)。[策略文件](../formal/layers.toml)指定的严格层要求空公理集 `#[]`，生成的 `.injEq` 亦无豁免。[隔离构建](../formal/core-isolated/lakefile.toml)另查无 Mathlib 依赖。第二内核 `nanoda_bin` 回执——[v1](../empirical/mirror/nanoda-receipts-v1/README.md)（`10/10`，`41,449` decls）、[v2](../empirical/mirror/nanoda-receipts-v2/README.md)（`15/15`，`8,771` decls，`perm=[]`；跨 v1+v2 共 `24` 个唯一 Dao 模块）、[v3](../empirical/mirror/nanoda-receipts-v3/README.md)（2026 年 12 月 24 日，`spine` 的全部 `90` 个模块都有当时有效的回执：`72` 个严格零公理模块与 `18` 个 Mathlib 模块，各自连同所导入的文件一起绑定；改动一个模块，它自己和导入它的模块的回执就过期，`spine` 之外的模块大多没有回执，[模块总表](../formal/INDEX.md#summary)只计已核验且仍有效的）及独立的 [Wen/`GeneralCorpus` 第四核回执](../wen/bridges/general/nanoda_fourth_kernel_receipt.json)（<!-- auto:fourth_receipt_targets -->4<!-- /auto:fourth_receipt_targets --> 个目标，<!-- auto:fourth_receipt_decls -->17,724<!-- /auto:fourth_receipt_decls --> decls，其中 <!-- auto:fourth_receipt_current -->4<!-- /auto:fourth_receipt_current --> 个目标的源文件仍是核验时的那一份；`GeneralCorpus` 以 `wencone_theorem_roots` 模式核验，只覆盖一部分自有声明）——仅覆盖所列模块与快照的证明对象可靠性；形式推导之外，仍须由人核对问题是否写对了。
 
 ---
 
@@ -118,6 +118,28 @@
 最后一个例子也说明，从 `body` 推到「选得出」需要一条前提：`body` 里出现的每个读数下，有同一个动作在所有读数相同的状态上都可用。这条前提恰好充要（`bodyInCanKeepIff`）。
 
 **这条算子说不了什么。** 过程、窗、守卫和动作都是给定的；它不解释一种看法、一件要守的事或一个能做的动作从何而来。它也没有说，状态在 `CanKeep` 之外就一定失守，`keptWithoutKnowing` 就是没有失守的一例。这里的人不带记忆，只凭眼前的读数选。记得来路的人不会更差，还可能做得更好：先看见记号、过后才选的时候，记得那个记号就够，只看眼前的读数不够（[`rememberingCanHelp`](../formal/Dao/Analysis/Decision/BeliefSynthesis.lean)）。从一个状态做某个动作得到一个结果，若凡是和这个结果看起来一样的状态，也都能从某个和出发状态读数相同的状态做同一个动作得来，而且每个动作都如此，记得就不多添什么（`rememberingAddsNothing`）。这说的是起初只知道眼前读数的人，起初就知道得更多的人仍可能做得更好。另见[第五章](#ch5-knowing-keeping-acting)的信念过滤。`CanKeep` 说的是存在一个好动作，没有给出怎样找到它。几个单元能不能合成一个（[第六章](#ch6-larger-units)），一套词汇能不能算说完（[第五章](#ch5-knowing-keeping-acting)），也都不是它的特例，各有自己的前提。
+
+<a id="looking-back"></a>
+### 这里成立的，是从哪里来的
+
+算子往前看：从这里起，什么能一直成立。[`Link`](../formal/Dao/Core/Kernel/Link.lean) 往回看，要的东西也更少：一件事，它可能成立的那些地方，每个地方要读哪些地方，以及怎样才算在那里开始。一个地方可以是某一刻的一个部件，词汇里的一个词，也可以是一段经过里的一处。它只假定一点：这件事在哪里成立，要么是从那里开始的，要么那里所读的某个地方也成立。由此推出：
+
+- 往回看若只碰得到有限多种地方，那么要么它开始的地方不远，往回追的步数少于种数；要么沿某条路往回追，会两次碰到同一种地方（`lateOrRound`）。
+- 往回看若总有尽头，凡是成立的，往回追都追得到它开始的地方（`originOfEnds`）。若那些什么都不读的地方本来就有某样性质，其余每个地方又只要所读的地方全都有、自己也就有，那么处处都有（`carried`）。地方有限时，有尽头恰好等于没有哪个地方绕几步又读到自己（`endsIffNoRound`）。
+- 也可能根本没有来处：同一件事在两个地方成立，各自只由对方来交代。在这件事成立的地方里，找不到来处的，恰好是落在守卫里沿一种关系封闭的最大区域中的那些：仍是同一个算子，只是这种关系改为往回看（`noOriginIff`）。
+
+已有几条结果落在它上面。一个词，顺着定义往下查若总有尽头，那么只要尽头那些不再定义的词意思定了，它的意思也就定了，别处的词怎样互相绕圈都不碍事（[`wellFoundedUniqueOnCone`](../formal/Dao/Core/Structure/OpenCarrierDynamics.lean)）。词汇有限，又个个都靠别的词来定义，就必有词绕回来定义自己（[`totalFinDefGraphHasCycle`](../formal/Dao/Core/Structure/SelfReferenceBoundary.lean)）。部件会用坏的整体里，做法若只有有限多种，足够晚的任何一次行动，沿着「谁造出了它的帮手」一路往回找，要么找到一种不要帮手的做法，要么两次碰到同一种做法（[`helpedInCircle`](../formal/Dao/Core/Structure/Renewal.lean)）。
+
+**差别。** 拿两段经过来比，「它们在某处不同」就是这样一件事，所以上面几条都用得上（[`Differences`](../formal/Dao/Core/Communication/Differences.lean)）。先画出每个地方要读哪些地方：
+
+| 问 | 答 |
+|---|---|
+| 差别从哪里来？ | 顺着连线，来自这张图没有交代的地方：要么是开头，要么是某处变得不同，而它所读的全都相同。图画得更细，来处可能跟着变（`comesFrom`） |
+| 是什么让它留着？ | 任意划一道界，围住有限多个地方。界内的差别往回追，步数不超过界内地方的数目，就会发现它要么在界内绕了一圈，要么从界外进来，要么是界内新出现的（`heldOrFed`）。地方总共有限、做的事又相同时，只有绕得回来的路才能让同一处永远不同（`lastsIff`） |
+| 一个地方显出什么，由什么定？ | 走了几步，就看开头时恰好隔着几条连线的那些地方显出了什么，再看哪些行动做了之后，剩下的步数刚好够沿连线传到这里（`settledBy`） |
+| 看见了，还来得及做什么吗？ | 差别先得被看见；看见的当时或以后所做的事，还要送得到；而且就在它送到的那一刻，要守的东西正系于这个差别。这只要数图上路的长短，记性再好也绕不过（`inTimeIff`） |
+
+`comesFrom` 和 `heldOrFed` 对任意两段经过都成立。其余几条要求下一步显出什么全由图上所画的和所做的事来定，所以不包括偶然；`inTimeIff` 还要求每种行动随时都做得了。图上有路，不等于差别真会送到，因为几条路可能互相抵消：`lastsIff` 和 `inTimeIff` 说的是照这张图能造出怎样的系统、没有这些路就怎样也造不出来，不是说眼前这一个会怎样。连线、看得见的地方和值得守的东西当初怎么来的，这里同样没有回答。
 
 <a id="morphism-bus"></a>
 ### 把区域从一个系统带回另一个系统的映射

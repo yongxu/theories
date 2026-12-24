@@ -19,6 +19,7 @@ import Dao.Core.Structure.RunningDown
 import Dao.Core.Structure.SelfKeeping
 import Dao.Core.Communication.CrossModelResourceControl
 import Dao.Core.Communication.Completion
+import Dao.Core.Communication.Differences
 import Dao.Core.Communication.ProjectionAudit
 import Dao.Core.Communication.SignalDecoderDuality
 import Dao.Core.Communication.SignalOrigin

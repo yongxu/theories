@@ -246,7 +246,7 @@ theorem NonRetroactiveCone.preserves
     have hNotPrim₂ : ¬ IsPrimitive g₂ t :=
       fun hp₂ => hNotPrim₁ ((isPrimitiveIffOfEdgeAgree (h.edgeAgree t ht)).mp hp₂)
     exact (h.sat₂ t ((hConeEq t).mpr ht) hNotPrim₂).trans (h.specAgree t ht hNotPrim₁ val₂)
-  exact nonRetroactiveExtPreservesCone h.wf₁ h.decPrim₁ spec₁ root val₁ val₂
+  exact nonRetroactiveExtPreservesCone (h.wf₁.apply root) h.decPrim₁ spec₁ val₁ val₂
     h.sat₁ hSat₂On₁ h.noPrimRebind
 
 /-- Sequential composition of `NonRetroactiveCone` witnesses across a 3-state revision chain. -/

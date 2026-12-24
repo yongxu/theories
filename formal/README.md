@@ -33,6 +33,7 @@ Read the files in this order. Each builds on the ones before it.
 4. [JointKernel](Dao/Core/Kernel/JointKernel.lean): lasting, knowing, and both together.
 5. [Unit](Dao/Core/Kernel/Unit.lean): the unit and its body.
 6. [OneOperator](Dao/Core/Kernel/OneOperator.lean): all of it in one statement, and what a choice adds.
+7. [Link](Dao/Core/Kernel/Link.lean): looking back instead of ahead. What holds here either arose here or was carried here.
 
 ## What is assumed, and what is not claimed
 
@@ -59,6 +60,8 @@ A rank may import the ones above it and never the ones below. Alignment reaches 
 |---|---|---|
 | **Operator** | [`Triple.outerExactIff`](Dao/Core/Kernel/Unit.lean) | For a guard that can be read off the window: exactly when the body can be worked out from the readings and their steps alone |
 | | [`sameIffBestSound`](Dao/Core/Kernel/Continuation.lean) | "No later question separates these two states" is again the operator, applied to pairs of states |
+| **Looking back** | [`lateOrRound`](Dao/Core/Kernel/Link.lean) | If a fact never holds without arising there or holding at something read from, and only finitely many kinds of place are met by looking back, it arose fewer links back than there are kinds, or a way back meets one kind twice |
+| | [`inTimeIff`](Dao/Core/Communication/Differences.lean) | From a drawing of which places read from which: exactly when some system drawn that way lets someone who sees a difference still act on it in time where no fixed course of acts would do |
 | **Composition** | [`webMacroKernel`](Dao/Core/Structure/MacroUnit.lean) | For coupled units seen through one shared reading: when the reading alone tells where the whole lasts. The reading of a state lies in the lasting region of the larger unit exactly when that state is above the common floor and the condition asked of the readings lasts from it. Three premises: states with one reading offer the same moves, with the same next reading and the same standing above the floor; each offered move draws no more than the pool supplies; and local moves fit together, so that above the floor the whole always has a step. The first and third carry much of the weight: the reading must already be an exact summary of the joint process, and one-step progress is assumed, not derived. [A counterexample for each premise](Dao/Core/Structure/MacroUnit.lean) is in the same file. The module claims neither emergence nor new mathematics |
 | | [`cycleGluesIffHolonomyFixpoint`](Dao/Core/Structure/GluingObstruction.lean) | Around a loop where each step fixes the next value, local agreement extends to the whole exactly when some value returns to itself and stays allowed all the way round |
 | **Revision** | [`openRevisionPreserves`](Dao/Core/Structure/OpenRevision.lean) | Premises under which a revision keeps earlier distinctions, answerable questions, definitions and viability |

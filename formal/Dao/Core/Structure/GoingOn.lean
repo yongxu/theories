@@ -531,6 +531,14 @@ def only (keep : A → S → Prop) (up : ∀ {a s t}, D.le s t → keep a s → 
     can := fun a s => keep a s ∧ D.can a s
     canUp := fun h k => ⟨up h k.1, D.canUp h k.2⟩ }
 
+/-- Asking for more does not change where the acts lead: only what they do decides that. -/
+theorem sameState {D D' : Doing S A} (same : D'.after = D.after) (s : S) (does : Nat → A) :
+    ∀ t, D'.state s does t = D.state s does t
+  | 0 => rfl
+  | t + 1 => by
+    show D'.after (does t) (D'.state s does t) = D.after (does t) (D.state s does t)
+    rw [same, sameState same s does t]
+
 end Doing
 
 end Dao.Core.Structure.GoingOn

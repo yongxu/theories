@@ -2,11 +2,11 @@
 
 ## Summary
 
-- Leaf Lean modules covered: **313/313**
+- Leaf Lean modules covered: **315/315**
 - Includes **12** quarantined modules retained for audit. Coverage checks public names. A retracted claim cannot support a general conclusion, and a narrowed claim applies only within its source header’s stated scope.
 - Import-only modules outside the leaf count: `Dao.Core.Kernel`, `Dao.Core.Spine`
 - Dynamics catalog entries: **229** (mapped: **220**, `unmapped_yet`: **9**)
-- Lean anchors verified: **2278/2278**
+- Lean anchors verified: **2290/2290**
 - Glyphs: **621** | Senses: **2335** | Compounds: **213** | Specimens: **20**
 - L3 Laws: **51** (`law_formula` 46, `wall_law` 2, `instance_binding` 3) | L4 Lowering Contracts: **6** (`L4_machine_refinement` 5, `L4_meta_index` 1)
 - Edges: intra **2273**, inter **1278**, sense→dynamic **1155**, dynamic_relations **382** (isolated dynamics: **0**)
@@ -250,6 +250,7 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 | `Dao.Core.Communication.Completion` | Core | `zero` | `D-CORE-011` | 4 |
 | `Dao.Core.Communication.CrossModelResourceControl` | Core | `zero` | `D-CORE-048` | 2 |
 | `Dao.Core.Communication.CrossModelTransfer` | Core | `zero` | `D-CORE-047` | 2 |
+| `Dao.Core.Communication.Differences` | Core | `zero` | `D-CORE-019` | 6 |
 | `Dao.Core.Communication.LocalDependence` | Core | `zero` | `D-CORE-019` | 6 |
 | `Dao.Core.Communication.LocalRegeneration` | Core | `zero` | `D-CORE-032` | 18 |
 | `Dao.Core.Communication.NondetSerialSync` | Core | `zero` | `D-CORE-005` | 5 |
@@ -291,6 +292,7 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 | `Dao.Core.Kernel.Guarantee` | Core | `zero` | `D-CORE-059` | 6 |
 | `Dao.Core.Kernel.Handoff` | Core | `zero` | `D-CORE-010` | 14 |
 | `Dao.Core.Kernel.JointKernel` | Core | `zero` | `D-CORE-018`, `D-CORE-082`, `D-CORE-083`, `D-XMOD-001`, `D-XMOD-003` | 22 |
+| `Dao.Core.Kernel.Link` | Core | `zero` | `D-CORE-041` | 3 |
 | `Dao.Core.Kernel.Observation` | Core | `zero` | `D-CORE-014`, `D-CORE-015`, `D-CORE-060`, `D-CORE-061`, `D-CORE-062`, `D-CORE-063`, `D-CORE-064`, `D-XMOD-001`, `D-XMOD-002`, `D-XMOD-006` | 63 |
 | `Dao.Core.Kernel.OneOperator` | Core | `zero` | `D-CORE-041` | 3 |
 | `Dao.Core.Kernel.Openness` | Core | `zero` | `D-CORE-054`, `D-CORE-080`, `D-CORE-081` | 17 |

@@ -486,13 +486,6 @@ theorem cutOffEnds {ps : List P} (every : ∀ p, p ∈ ps) (dear : ∀ p, ∃ s,
       (∀ p, p ∈ acts ls → ¬ Makes M kinds cut (!z) p) → ls.length ≤ n := by
   let still := (kept M kinds N sort).only
     (fun l _ => ∀ p, p ∈ l → ¬ Makes M kinds cut (!z) p) (fun _ h => h)
-  have same : ∀ (does : Nat → List P) t, still.state m does t =
-      (kept M kinds N sort).state m does t := fun does t => by
-    induction t with
-    | zero => rfl
-    | succ t ih =>
-        show (forming M kinds N).doing.after _ _ = (forming M kinds N).doing.after _ _
-        rw [ih]
   obtain ⟨n, hn⟩ := still.hasADate b (fun l s _ _ => staysBounded fits l s) (boundedRises hs hk)
     (fun l s bs => by
       cases allOr (fun p => (makesOr (M := M) (cut := cut) hs hk (!z) p).elim
@@ -508,10 +501,10 @@ theorem cutOffEnds {ps : List P} (every : ∀ p, p ∈ ps) (dear : ∀ p, ∃ s,
         exact pays))⟩)
     (fun ⟨does, e⟩ => by
       have e' : (kept M kinds N sort).Endless m does := fun t => by
-        rw [← same does t]; exact (e t).2
+        rw [← Doing.sameState (D := kept M kinds N sort) (D' := still) rfl m does t]; exact (e t).2
       obtain ⟨t, _, p, hp, h⟩ := theOtherIsMade (cut := cut) hs hk fits knownFree known
         (fun _ ⟨k, sk, f⟩ => Or.inl ⟨k, ofSide k sk, f⟩) not b (keptTurns e')
-        (stayingIsRemaking hs hk fits b e') 0
+        (stayingIsRemaking e') 0
       exact (e t).1 p hp h)
   refine ⟨n, fun ls go none => hn ls ?_⟩
   have both : ∀ (ls : List (List P)) (m : Item Kind Stock → Nat),

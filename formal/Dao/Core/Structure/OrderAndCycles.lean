@@ -3,6 +3,7 @@ import Dao.Core.Kernel.Arithmetic
 import Dao.Core.Kernel.Unfolding
 import Dao.Core.Kernel.Observation
 import Dao.Core.Kernel.Fixpoint
+import Dao.Core.Kernel.Link
 import Dao.Core.Dissipation.Deadlines
 
 set_option genInjectivity false
@@ -23,6 +24,7 @@ open Dao.Core.Kernel.Arithmetic
 open Dao.Core.Kernel.Unfolding
 open Dao.Core.Kernel.Observation
 open Dao.Core.Kernel.Fixpoint
+open Dao.Core.Kernel.Link
 open Dao.Core.Dissipation.Deadlines
 
 universe u v w z q v₂ w₂ x
@@ -353,77 +355,23 @@ def PathIn {α : Type u} (xs : List α) (R : α → α → Prop) : α → α →
 def HasPredecessors {α : Type u} (xs : List α) (R : α → α → Prop) : Prop :=
   ∀ x, x ∈ xs → ∃ y, y ∈ xs ∧ R y x
 
-theorem existsPredChain {α : Type u} {xs : List α} {R : α → α → Prop}
-    (hPred : HasPredecessors xs R) (x : α) (hx : x ∈ xs) :
-    ∀ N : Nat, ∃ g : Nat → α, g 0 = x ∧ (∀ n, n ≤ N → g n ∈ xs) ∧
-      (∀ n, n < N → StepIn xs R (g (n + 1)) (g n))
-  | 0 => ⟨fun _ => x, rfl, fun _ _ => hx, fun _ hlt => absurd hlt (Nat.not_lt_zero _)⟩
-  | N + 1 =>
-    match existsPredChain hPred x hx N with
-    | ⟨g, hg0, hgMem, hgStep⟩ =>
-      match hPred (g N) (hgMem N (Nat.le_refl N)) with
-      | ⟨y, hyMem, hyR⟩ =>
-        ⟨fun k => if k = N + 1 then y else g k,
-         (iteNeg' (fun h => Nat.noConfusion h)).trans hg0,
-         fun n hn => match Nat.eq_or_lt_of_le hn with
-           | .inl hEq =>
-             Eq.subst (motive := fun z => z ∈ xs) (itePos' hEq).symm hyMem
-           | .inr hLt =>
-             Eq.subst (motive := fun z => z ∈ xs) (iteNeg' (Nat.ne_of_lt hLt)).symm
-               (hgMem n (Nat.le_of_lt_succ hLt)),
-         fun n hn => match Nat.eq_or_lt_of_le (Nat.le_of_lt_succ hn) with
-           | .inl hEq =>
-             have h1 : (if n + 1 = N + 1 then y else g (n + 1)) = y :=
-               itePos' (congrArg Nat.succ hEq)
-             have h0 : (if n = N + 1 then y else g n) = g N :=
-               (iteNeg' (Nat.ne_of_lt hn)).trans (congrArg g hEq)
-             Eq.subst (motive := fun z => StepIn xs R z (if n = N + 1 then y else g n)) h1.symm
-               (Eq.subst (motive := fun z => StepIn xs R y z) h0.symm
-                 ⟨hyMem, hgMem N (Nat.le_refl N), hyR⟩)
-           | .inr hLt =>
-             have h1 : (if n + 1 = N + 1 then y else g (n + 1)) = g (n + 1) :=
-               iteNeg' (Nat.ne_of_lt (Nat.succ_lt_succ hLt))
-             have h0 : (if n = N + 1 then y else g n) = g n :=
-               iteNeg' (Nat.ne_of_lt hn)
-             Eq.subst (motive := fun z => StepIn xs R z (if n = N + 1 then y else g n)) h1.symm
-               (Eq.subst (motive := fun z => StepIn xs R (g (n + 1)) z) h0.symm
-                 (hgStep n hLt))⟩
-
-theorem reachOfBackChain {α : Type u} {xs : List α} {R : α → α → Prop}
-    {g : Nat → α} {N : Nat}
-    (hgStep : ∀ n, n < N → StepIn xs R (g (n + 1)) (g n)) :
-    ∀ d k, k + (d + 1) ≤ N → PathIn xs R (g (k + (d + 1))) (g k)
-  | 0, k, hle => .one (hgStep k hle)
-  | d + 1, k, hle =>
-    have hlt : k + (d + 1) < N :=
-      Nat.lt_of_lt_of_le
-        ((Nat.add_assoc k (d + 1) 1) ▸ Nat.lt_succ_self (k + (d + 1)))
-        ((Nat.add_assoc k (d + 1) 1) ▸ hle)
-    have hTail : PathIn xs R (g (k + (d + 1))) (g k) :=
-      reachOfBackChain hgStep d k (Nat.le_of_lt hlt)
-    have hStep : StepIn xs R (g (k + (d + 1 + 1))) (g (k + (d + 1))) :=
-      (Nat.add_assoc k (d + 1) 1) ▸ hgStep (k + (d + 1)) hlt
-    EdgeReach.more hStep hTail
+/-- A way back along predecessors is a path, unless it has no links. -/
+theorem pathOfWay {α : Type u} {xs : List α} {R : α → α → Prop} : ∀ {n : Nat} {x y : α},
+    Way (fun a b => R b a) (fun a => a ∈ xs) n x y → (n = 0 ∧ y = x) ∨ PathIn xs R y x
+  | _, _, _, .here _ => .inl ⟨rfl, rfl⟩
+  | _, _, _, .back hx r w => .inr <| match pathOfWay w with
+    | .inl ⟨_, e⟩ => .one (e ▸ ⟨w.first, hx, r⟩)
+    | .inr p => p.trans (.one ⟨w.first, hx, r⟩)
 
 theorem hasPredecessorsIffReachedFromCycle {α : Type u} {xs : List α} {R : α → α → Prop} :
     HasPredecessors xs R ↔ ∀ x, x ∈ xs → ∃ c, PathIn xs R c c ∧ PathIn xs R c x := by
   constructor
   · intro hPred x hx
-    obtain ⟨g, hg0, hgMem, hgStep⟩ := existsPredChain hPred x hx xs.length
-    obtain ⟨i, j, hlt, hle, hEq⟩ := revisitsWithin xs g hgMem
-    obtain ⟨d, hj⟩ := gapOfLt hlt
-    have hLoop : PathIn xs R (g i) (g i) :=
-      Eq.subst (motive := fun z => PathIn xs R z (g i))
-        (hEq.trans (congrArg g hj)).symm
-        (reachOfBackChain hgStep d i (hj ▸ hle))
-    cases i with
-    | zero => exact ⟨g 0, hLoop, hg0 ▸ hLoop⟩
-    | succ i' =>
-      have hiLe : 0 + (i' + 1) ≤ xs.length :=
-        (Nat.zero_add (i' + 1)).symm ▸ Nat.le_trans (Nat.le_of_lt hlt) hle
-      have hReach : PathIn xs R (g (i' + 1)) x :=
-        hg0 ▸ (Nat.zero_add (i' + 1)) ▸ reachOfBackChain hgStep i' 0 hiLe
-      exact ⟨g (i' + 1), hLoop, hReach⟩
+    obtain ⟨_, q, c, _, _, w, r, rfl⟩ := (lateOrRound (Arises := fun _ => False)
+      (fun x hx => .inr ((hPred x hx).imp fun _ h => ⟨h.2, h.1⟩)) id (fun _ _ w => w.last) hx).resolve_left
+        fun ⟨_, _, _, _, no⟩ => no
+    have loop := (pathOfWay r).resolve_left fun h => Nat.noConfusion h.1
+    exact ⟨c, loop, (pathOfWay w).elim (fun h => h.2 ▸ loop) id⟩
   · intro hReached x hx
     obtain ⟨c, _, path⟩ := hReached x hx
     match path.lastStep with

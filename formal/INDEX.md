@@ -10,11 +10,11 @@
 
 ## Summary
 
-- Total `.lean` files under `formal/Dao/`: `327`
-- Axiom tiers: `218` strict `#[]`, `0` legacy `.injEq` exempt, `88` Mathlib 3-ax, `12` quarantined strict `#[]`
-- Lifecycle tiers: `89` `spine`, `218` `extension`, `12` `quarantined`, `8` `tooling`
+- Total `.lean` files under `formal/Dao/`: `329`
+- Axiom tiers: `220` strict `#[]`, `0` legacy `.injEq` exempt, `88` Mathlib 3-ax, `12` quarantined strict `#[]`
+- Lifecycle tiers: `90` `spine`, `219` `extension`, `12` `quarantined`, `8` `tooling`
 - Status headers (`STATUS YYYY-MM-DD`): `10` `retracted`, `6` `narrowed`
-- External pins: `10` `nanoda-v1`, `15` `nanoda-v2`, `85` `nanoda-v3`, `19` `bridge-pinned`
+- External pins: `10` `nanoda-v1`, `15` `nanoda-v2`, `86` `nanoda-v3`, `20` `bridge-pinned`
 - Declaration-level contracts (`[[declaration_contracts]]`): `88`
 
 ## Quarantined Evidence (Tier 3)
@@ -65,6 +65,7 @@ that the header does not name one yet.
 | [`Dao.Core.Kernel.Guarantee`](Dao/Core/Kernel/Guarantee.lean) | When can another system deliver every positive guarantee? | — | 0-ax strict `#[]` | 1× `spine_api` | spine | `nanoda-v3` |
 | [`Dao.Core.Kernel.Handoff`](Dao/Core/Kernel/Handoff.lean) | Transfer on the evidence left by actual moves | — | 0-ax strict `#[]` | — | spine | `nanoda-v3` |
 | [`Dao.Core.Kernel.JointKernel`](Dao/Core/Kernel/JointKernel.lean) | Kernels of a Process Read Through a Window | — | 0-ax strict `#[]` | 1× `spine_api` | spine | `nanoda-v1`, `nanoda-v3`, `bridge-pinned` |
+| [`Dao.Core.Kernel.Link`](Dao/Core/Kernel/Link.lean) | What holds here either arose here or was carried here | `tracedIff`, `endsIffNoRound`, `lateOrRound` | 0-ax strict `#[]` | — | spine | `nanoda-v3`, `bridge-pinned` |
 | [`Dao.Core.Kernel.Observation`](Dao/Core/Kernel/Observation.lean) | Modal Observation, Indistinguishability Bus, Hidden-Stock Floors & Write-Graph Cuts | — | 0-ax strict `#[]` | 1× `spine_api` | spine | `nanoda-v1`, `nanoda-v3`, `bridge-pinned` |
 | [`Dao.Core.Kernel.OneOperator`](Dao/Core/Kernel/OneOperator.lean) | One operator, starting from one unit | `oneOperator`, `bodyIffNoChoice` | 0-ax strict `#[]` | — | spine | `nanoda-v3` |
 | [`Dao.Core.Kernel.Openness`](Dao/Core/Kernel/Openness.lean) | Open Diagonalization, Constructive Unfolding & Non-Sealing | — | 0-ax strict `#[]` | 2× `spine_api` | spine | `nanoda-v3`, `bridge-pinned` |
@@ -86,6 +87,7 @@ that the header does not name one yet.
 | [`Dao.Core.Communication.Completion`](Dao/Core/Communication/Completion.lean) | 水池的一周期 | — | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Core.Communication.CrossModelResourceControl`](Dao/Core/Communication/CrossModelResourceControl.lean) | Cross-Model Resource/Time Dominance & Pre-Outcome Control-Policy Transport | — | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Core.Communication.CrossModelTransfer`](Dao/Core/Communication/CrossModelTransfer.lean) | Cross-Model Claim Transfer, Lossy Face Seals & Non-Vacuous Resets | — | 0-ax strict `#[]` | — | spine | `nanoda-v3` |
+| [`Dao.Core.Communication.Differences`](Dao/Core/Communication/Differences.lean) | Where a difference comes from, what makes it last, and who can still act on it | `comesFrom`, `heldOrFed`, `settledBy`, `lastsIff`, `inTimeIff`, `followsIff` | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Core.Communication.LocalDependence`](Dao/Core/Communication/LocalDependence.lean) | Which independent inputs must remain distinguishable? | — | 0-ax strict `#[]` | — | spine | `nanoda-v3` |
 | [`Dao.Core.Communication.LocalRegeneration`](Dao/Core/Communication/LocalRegeneration.lean) | Local regeneration on the integer line | — | 0-ax strict `#[]` | — | spine | `nanoda-v3` |
 | [`Dao.Core.Communication.NondetSerialSync`](Dao/Core/Communication/NondetSerialSync.lean) | Nondeterministic, Noisy, and Deadline-Bounded 1D Serial Sync | — | 0-ax strict `#[]` | — | spine | `nanoda-v3` |
@@ -175,7 +177,7 @@ that the header does not name one yet.
 | [`Dao.Core.Structure.OrderAndCycles`](Dao/Core/Structure/OrderAndCycles.lean) | Anti-Ranking Preorders, Pigeonhole & Cycle Closure | — | 0-ax strict `#[]` | — | spine | `nanoda-v3`, `bridge-pinned` |
 | [`Dao.Core.Structure.Rebuilding`](Dao/Core/Structure/Rebuilding.lean) | What a store is worth depends on where the reader is rebuilt from | `storeHorizon`, `supplyHorizon`, `neverReturns` | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Core.Structure.RecursiveUnit`](Dao/Core/Structure/RecursiveUnit.lean) | Cross-Scale Recursive Closure | — | 0-ax strict `#[]` | — | extension | `nanoda-v3-stale` |
-| [`Dao.Core.Structure.Renewal`](Dao/Core/Structure/Renewal.lean) | When a whole whose parts wear out can keep making its parts | `goesOnIffRenews`, `keepsOnIff`, `lastTurn` | 0-ax strict `#[]` | — | extension | — |
+| [`Dao.Core.Structure.Renewal`](Dao/Core/Structure/Renewal.lean) | When a whole whose parts wear out can keep making its parts | `goesOnIffRenews`, `keepsOnIff`, `helpedInCircle`, `lastTurn` | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Core.Structure.RunningDown`](Dao/Core/Structure/RunningDown.lean) | Either it can be paid for, or something runs down | `paysOrRunsDown`, `boundedOrForEver` | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Core.Structure.SelfKeeping`](Dao/Core/Structure/SelfKeeping.lean) | What a thing that is made again can hold by itself, and what it cannot | `whatSurelyRemains`, `atOnceOrNever`, `lateReturn`, `outlineNotRestored`, `fireForgetsItsStart` | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Core.Structure.SelfReferenceBoundary`](Dao/Core/Structure/SelfReferenceBoundary.lean) | Self-Reference Boundary & Definition Stratification | — | 0-ax strict `#[]` | — | spine | `nanoda-v3` |
