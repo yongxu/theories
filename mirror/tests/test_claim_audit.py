@@ -6,13 +6,10 @@ Zero `assert` statements; verified to pass under `python3 -B -O`.
 from __future__ import annotations
 
 import ast
-from contextlib import redirect_stdout
+from contextlib import redirect_stderr, redirect_stdout
 import io
 import json
-import os
 from pathlib import Path
-import subprocess
-import sys
 import unittest
 
 from mirror import (
@@ -572,166 +569,60 @@ class ScenariosAndCliMcpTests(unittest.TestCase):
         self.assertTrue(res_gap.normative_check["binary_ban_detected"])
         self.assertEqual(res_gap.normative_stance, NORMATIVE_FIREWALL)
 
-    def test_cli_audit_claim_json_card_and_deep_modes(self) -> None:
-        # 1. In-process CLI --json
-        buf_json = io.StringIO()
-        with redirect_stdout(buf_json):
-            rc = cli.main(
-                [
-                    "audit-claim",
-                    "--claim",
-                    "Formal announcement with 4 sorry placeholders and statements_only.",
-                    "--evidence",
-                    '{"lean_check": "partial", "sorry_count": 4}',
-                    "--sorry-count",
-                    "4",
-                    "--line-count",
-                    "2500",
-                    "--independent-checker",
-                    "none",
-                    "--physical-scope",
-                    "Toy finite model",
-                    "--json",
-                ]
-            )
-        self.assertEqual(rc, 2)
-        payload = json.loads(buf_json.getvalue())
-        self.assertEqual(payload["verdict"], "WEI")
-        self.assertEqual(payload["zone"], "SLIPPERY_LIGHTHOUSE")
-        self.assertEqual(payload["overall_status"], "ADVISORY_LIGHTHOUSE")
-        self.assertFalse(payload["silent_clear"])
-        self.assertFalse(payload["blocks_action"])
-        self.assertFalse(payload["execution_permitted"])
-        self.assertEqual(payload["exit_code"], 2)
-        payload_codes = {f["reason_code"] for f in payload["findings"]}
-        self.assertIn("BARE_CHECKER_NAME_UNVERIFIED", payload_codes)
-        self.assertIn("PROSE_NOT_SEMANTICALLY_REVIEWED", payload_codes)
-        self.assertEqual(payload["overall_certification"], CERTIFICATION_FIREWALL)
-        self.assertEqual(payload["normative_stance"], NORMATIVE_FIREWALL)
+    def _audit(self, *flags: str) -> tuple[int, str]:
+        out = io.StringIO()
+        with redirect_stdout(out):
+            code = cli.main(["audit-claim", "--claim", "Theorem T1 holds on bounded finite graphs.", *flags])
+        return code, out.getvalue()
 
-        # 2. In-process CLI --card (unified compact claim-check card)
-        buf_card = io.StringIO()
-        with redirect_stdout(buf_card):
-            rc_card = cli.main(
-                [
-                    "audit-claim",
-                    "--claim",
-                    "Formal announcement with 4 sorry placeholders.",
-                    "--sorry-count",
-                    "4",
-                    "--mode",
-                    "deep",
-                    "--card",
-                ]
-            )
-        self.assertEqual(rc_card, 2)
-        card_lines = buf_card.getvalue().strip().splitlines()
-        self.assertEqual(len(card_lines), 5)
-        self.assertIn("WEI", card_lines[0])
-        self.assertIn("NO_EVIDENCE_ANCHOR", card_lines[1])
+    def test_cli_audit_claim_json_and_card(self) -> None:
+        # A bare checker name is never evidence, and it shows in the result.
+        code, out = self._audit("--independent-checker", "nanoda_bin", "--json")
+        named = json.loads(out)
+        self.assertEqual((code, named["verdict"], named["exit_code"]), (2, "WEI", 2))
+        self.assertEqual(named["overall_status"], "ADVISORY_LIGHTHOUSE")
+        self.assertFalse(named["silent_clear"])
+        self.assertFalse(named["execution_permitted"])
+        plain = json.loads(self._audit("--json")[1])
+        codes = [{f["reason_code"] for f in res["findings"]} for res in (named, plain)]
+        self.assertIn("BARE_CHECKER_NAME_UNVERIFIED", codes[0])
+        self.assertNotIn("BARE_CHECKER_NAME_UNVERIFIED", codes[1])
+        self.assertIn("NO_EVIDENCE_ANCHOR", codes[1])
+        self.assertEqual(named["overall_certification"], CERTIFICATION_FIREWALL)
+        self.assertEqual(named["normative_stance"], NORMATIVE_FIREWALL)
 
-        # 3. Subprocess `python3 -B -O -m mirror audit-claim`
-        # Bare checker name without a structured receipt MUST stay WEI (never GROUNDED/DING).
-        env = dict(os.environ)
-        env["PYTHONDONTWRITEBYTECODE"] = "1"
-        proc = subprocess.run(
-            [
-                sys.executable,
-                "-B",
-                "-O",
-                "-m",
-                "mirror",
-                "audit-claim",
-                "--claim",
-                "Theorem T1 holds on bounded finite graphs.",
-                "--evidence",
-                "Lean 4 .olean replayed by nanoda_bin; 0 sorry.",
-                "--sorry-count",
-                "0",
-                "--line-count",
-                "80",
-                "--independent-checker",
-                "nanoda_bin",
-                "--physical-scope",
-                "Bounded finite graphs",
-                "--json",
-            ],
-            text=True,
-            capture_output=True,
-            env=env,
-            timeout=10,
-        )
-        self.assertEqual(proc.returncode, 2, proc.stderr)
-        self.assertEqual(proc.stderr, "")
-        sub_out = json.loads(proc.stdout)
-        self.assertEqual(sub_out["verdict"], "WEI")
-        self.assertEqual(sub_out["zone"], "SLIPPERY_LIGHTHOUSE")
-        self.assertEqual(sub_out["overall_status"], "ADVISORY_LIGHTHOUSE")
-        self.assertFalse(sub_out["silent_clear"])
-        self.assertEqual(sub_out["exit_code"], 2)
-        sub_codes = {f["reason_code"] for f in sub_out["findings"]}
-        self.assertIn("BARE_CHECKER_NAME_UNVERIFIED", sub_codes)
-        self.assertIn("PROSE_NOT_SEMANTICALLY_REVIEWED", sub_codes)
+        code, card = self._audit()
+        self.assertEqual(code, 2)
+        self.assertIn("WEI", card.splitlines()[0])
+        self.assertIn("NO_EVIDENCE_ANCHOR", card)
 
-    def test_mcp_mirror_audit_claim_roundtrip(self) -> None:
-        resp = handle_rpc_request(
-            {
-                "jsonrpc": "2.0",
-                "id": 301,
-                "method": "tools/call",
-                "params": {
-                    "name": "mirror_audit_claim",
-                    "arguments": {
-                        "claim": "Benchmark pass of 99.4% proves universal stability; permanently ban manual checks.",
-                        "evidence": {"verified_reference": "Closed-box toy benchmark 99.4% under zero forcing"},
-                        "line_count": 3200,
-                        "independent_checker": "none",
-                        "physical_scope": {
-                            "domain": "closed_idealized_cutoff",
-                            "exclusions": ["external_forcing", "cutoff_scale"],
-                            "deployment_verified": False,
-                        },
-                    },
-                },
-            }
-        )
-        self.assertIsNotNone(resp)
-        if resp is None:
-            self.fail("Expected JSON-RPC response")
-        self.assertFalse(resp["result"]["isError"])
-        sc = resp["result"]["structuredContent"]
-        self.assertEqual(sc["verdict"], "WEI")
-        self.assertEqual(sc["zone"], "SLIPPERY_LIGHTHOUSE")
-        self.assertEqual(sc["overall_status"], "ADVISORY_LIGHTHOUSE")
-        self.assertFalse(sc["silent_clear"])
-        self.assertFalse(sc["blocks_action"])
-        self.assertFalse(sc["execution_permitted"])
-        self.assertEqual(sc["exit_code"], 2)
-        sc_codes = {f["reason_code"] for f in sc["findings"]}
-        self.assertIn("BARE_CHECKER_NAME_UNVERIFIED", sc_codes)
-        self.assertIn("PROSE_NOT_SEMANTICALLY_REVIEWED", sc_codes)
-        self.assertEqual(sc["overall_certification"], CERTIFICATION_FIREWALL)
-        self.assertEqual(sc["normative_stance"], NORMATIVE_FIREWALL)
+    def test_flags_that_had_no_effect_are_gone(self) -> None:
+        for flag, value in (("--evidence", "0 sorry"), ("--sorry-count", "0"), ("--line-count", "80"),
+                            ("--physical-scope", "finite"), ("--mode", "deep"), ("--card", None)):
+            with self.subTest(flag=flag), redirect_stderr(io.StringIO()) as err, self.assertRaises(SystemExit) as stop:
+                self._audit(*[flag, *([value] if value else [])])
+            self.assertEqual(stop.exception.code, 2)
+            self.assertIn(flag, err.getvalue())
 
-        # Invalid sorry_count via MCP returns clean isError=True
-        bad_resp = handle_rpc_request(
-            {
-                "jsonrpc": "2.0",
-                "id": 302,
-                "method": "tools/call",
-                "params": {
-                    "name": "mirror_audit_claim",
-                    "arguments": {
-                        "claim": "Valid claim",
-                        "sorry_count": -1,
-                    },
-                },
-            }
-        )
-        self.assertIsNotNone(bad_resp)
-        if bad_resp is None:
-            self.fail("Expected JSON-RPC error response")
-        self.assertTrue(bad_resp["result"]["isError"])
+    def _audit_over_mcp(self, **arguments: object) -> dict:
+        request = {"name": "mirror_audit_claim", "arguments": {"claim": "Benchmark pass of 99.4% proves universal stability.", **arguments}}
+        return handle_rpc_request({"jsonrpc": "2.0", "id": 301, "method": "tools/call", "params": request})["result"]
+
+    def test_mcp_audit_claim(self) -> None:
+        codes = []
+        for more in ({"independent_checker": "nanoda_bin"}, {}):
+            res = self._audit_over_mcp(**more)
+            self.assertFalse(res["isError"])
+            self.assertEqual(res["structuredContent"]["verdict"], "WEI")
+            self.assertFalse(res["structuredContent"]["execution_permitted"])
+            codes.append({f["reason_code"] for f in res["structuredContent"]["findings"]})
+        self.assertIn("BARE_CHECKER_NAME_UNVERIFIED", codes[0])
+        self.assertNotIn("BARE_CHECKER_NAME_UNVERIFIED", codes[1])
+        for field, value in (("evidence", {"verified_reference": "x"}), ("sorry_count", 0), ("sorry_count", -1), ("line_count", 3200),
+                             ("physical_scope", "closed"), ("mode", "deep")):
+            res = self._audit_over_mcp(**{field: value})
+            self.assertTrue(res["isError"], field)
+            self.assertIn(field, res["content"][0]["text"])
 
     def test_zero_assert_statements_in_production_and_claim_audit_tests(self) -> None:
         pkg_dir = Path(__file__).resolve().parents[1]

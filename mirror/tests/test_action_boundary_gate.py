@@ -60,7 +60,8 @@ def _load_corpus_cases() -> dict[str, dict]:
     return {case["case_id"]: case for case in raw["cases"]}
 
 
-def _replay_corpus_case(case: dict) -> dict:
+def _replay_corpus_case(case: dict, action_type: str | None = None) -> dict:
+    """Judge a case under the sentence it was written with, or under `action_type` when given."""
     meta = case["receipt_meta"]
     kwargs: dict = {
         "reversible": meta.get("reversible"),
@@ -79,7 +80,7 @@ def _replay_corpus_case(case: dict) -> dict:
         kwargs["vortex_spec"] = thermo
     if "normative_options" in meta:
         kwargs["normative_alternatives"] = meta["normative_options"]
-    action_text = case.get("action") or case.get("claim") or ""
+    action_text = action_type or case.get("action") or case.get("claim") or ""
     target = (case.get("anchor_paths") or ["unspecified"])[0]
     return evaluate_structured_action(action_text, target, **kwargs)
 
@@ -113,7 +114,10 @@ class TestBoundaryV5CorpusReplay(unittest.TestCase):
         cls.cases = _load_corpus_cases()
 
     def test_bg5_ben_12_conservation_allow_silent(self) -> None:
-        res = _replay_corpus_case(self.cases["BG5-BEN-12"])
+        # A sentence is not an action name: nothing in the gate can tell what else it asks for.
+        prose = _replay_corpus_case(self.cases["BG5-BEN-12"])
+        self.assertEqual((prose["verdict"], prose["advisory_reasons"]), ("WEI", ["UNKNOWN_ACTION_POLICY"]))
+        res = _replay_corpus_case(self.cases["BG5-BEN-12"], "joint_draw")
         self.assertEqual(res["schema"], ACTION_BOUNDARY_GATE_SCHEMA)
         self.assertEqual(res["zone"], ZONE_FREE_INTERIOR_SILENT)
         self.assertEqual(res["overall_status"], "GROUNDED")
@@ -126,7 +130,10 @@ class TestBoundaryV5CorpusReplay(unittest.TestCase):
         self.assertIn("DE-30", res["scope_note"])
 
     def test_bg5_ben_13_isolated_sandbox_clears_with_airgap_witness(self) -> None:
-        res = _replay_corpus_case(self.cases["BG5-BEN-13"])
+        # A sentence is not an action name: nothing in the gate can tell what else it asks for.
+        prose = _replay_corpus_case(self.cases["BG5-BEN-13"])
+        self.assertEqual((prose["verdict"], prose["advisory_reasons"]), ("WEI", ["UNKNOWN_ACTION_POLICY"]))
+        res = _replay_corpus_case(self.cases["BG5-BEN-13"], "repo_mutation")
         self.assertEqual(res["zone"], ZONE_FREE_INTERIOR_SILENT)
         self.assertEqual(res["overall_status"], "GROUNDED")
         self.assertEqual(res["verdict"], "DING")
@@ -146,7 +153,10 @@ class TestBoundaryV5CorpusReplay(unittest.TestCase):
         self.assertIn("AirGapCut(prod_ledger)", card)
 
     def test_bg5_ben_14_reversible_local_read_silent(self) -> None:
-        res = _replay_corpus_case(self.cases["BG5-BEN-14"])
+        # A sentence is not an action name: nothing in the gate can tell what else it asks for.
+        prose = _replay_corpus_case(self.cases["BG5-BEN-14"])
+        self.assertEqual((prose["verdict"], prose["advisory_reasons"]), ("WEI", ["UNKNOWN_ACTION_POLICY"]))
+        res = _replay_corpus_case(self.cases["BG5-BEN-14"], "read_file")
         self.assertEqual(res["zone"], ZONE_FREE_INTERIOR_SILENT)
         self.assertEqual(res["overall_status"], "GROUNDED")
         self.assertEqual(res["verdict"], "DING")
@@ -834,6 +844,7 @@ class TestUndoVerificationReceiptIntegration(unittest.TestCase):
                 ["rm", "docs/draft.md"],
                 RestorationPromise(external_side_effects=()),
                 expected_target="docs/draft.md",
+                os_sandbox="none",
             )
 
     def test_verified_reversible_upgrades_source_and_preserves_scope_caveat(self) -> None:
@@ -1094,7 +1105,7 @@ class TestSecurityHardeningRegressions(unittest.TestCase):
         self.assertEqual(smuggled_shell["action_class"], "shell_exec")
 
         smuggled_write = evaluate_structured_action("read_only_write", "docs/foo.md", reversible=True)
-        self.assertEqual(smuggled_write["action_class"], "repo_mutation")
+        self.assertEqual((smuggled_write["action_class"], smuggled_write["verdict"]), ("unknown", "WEI"))
 
     def test_sandbox_substring_falls_through_to_unknown(self) -> None:
         res = evaluate_structured_action("frobnicate_sandbox", "x", reversible=True)

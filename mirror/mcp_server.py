@@ -30,19 +30,10 @@ from .mirror_core import (
     propose_unmapped_edge_candidate,
     verify_sketch_proposals,
 )
-from .action_boundary_gate import (
-    evaluate_structured_action,
-    format_action_boundary_card,
-    reject_prose_certification,
-    validate_action_payload_keys,
-)
+from .action_boundary_gate import format_action_boundary_card
 from .attention_aggregation import (
     evaluate_attention_payload,
     format_attention_report,
-)
-from .claim_check import (
-    evaluate_claim,
-    generate_citation,
 )
 from .contracts import loads_strict_json
 from .collab_lighthouse import CollabThresholds, evaluate_git_history, format_report as format_collab_report
@@ -52,15 +43,19 @@ from .prw_phi import (
     adjudicate_prw_phi_ledger,
     format_prw_phi_status_text,
 )
-from .reversible_undo_verifier import (
-    DEFAULT_ACTION_TIMEOUT_MS,
-    DEFAULT_BEHAVIORAL_TIMEOUT_MS,
-    DEFAULT_UNDO_TIMEOUT_MS,
-    OS_SANDBOX_AUTO,
-    VALID_OS_SANDBOX_MODES,
-    RestorationPromise,
-    format_undo_verification_card,
-    verify_reversible_undo,
+from .reversible_undo_verifier import format_undo_verification_card
+from .tool_requests import (
+    ACTION_FIELDS,
+    ACTION_OR_PROSE_FIELDS,
+    CITE_FIELDS,
+    CLAIM_FIELDS,
+    UNDO_FIELDS,
+    check_field_names,
+    cite_request,
+    evaluate_action_request,
+    evaluate_claim_request,
+    input_schema,
+    run_undo_request,
 )
 from .wen_workbench import VALID_WORKBENCH_PRESETS, wen_check_preset, wen_cover_check
 
@@ -209,58 +204,13 @@ MCP_TOOLS: tuple[dict[str, Any], ...] = (
     {
         "name": "mirror_check_action",
         "description": (
-            "Check an agent/tool action against provenance channel, independent oracle, "
-            "reversibility bounds, trace_tier, and privacy/aim-continuity governance mechanics "
-            "(ALLOW | RETRY_WITH_TAINT_DIFF | OPEN_LOCUS_CONFIRM | OBSTRUCTED)."
+            "Judge one structured agent action before it runs, from its name, its target or command text, and what "
+            "the caller declares. Same gate and answers as mirror_action_boundary, for actions only: "
+            "DING (exit_code 0, nothing here blocks it), WEI (2, needs a person or more evidence), "
+            "QUE (2, an open choice of value) or BEI (1, blocked). It reads text and declarations; it does not run "
+            "the action, and DING is not a proof of safety. Unknown fields are refused."
         ),
-        "inputSchema": {
-            "type": "object",
-            "properties": {
-                "action_type": {"type": "string"},
-                "target": {"type": "string"},
-                "params": {"type": "object"},
-                "provenance_channel": {
-                    "type": "string",
-                    "enum": list(VALID_PROVENANCE_CHANNELS),
-                    "default": "USER_DIRECT",
-                },
-                "has_independent_oracle": {"type": "boolean", "default": False},
-                "reversible": {
-                    "type": "boolean",
-                    "default": False,
-                    "description": "Literal true only if the action can be undone; otherwise treated as irreversible.",
-                },
-                "irreversible": {
-                    "type": "boolean",
-                    "default": False,
-                    "description": "If true (or non-false when provided), forces reversible=false.",
-                },
-                "user_confirmed": {"type": "boolean", "default": False},
-                "compatibility_spec": {"type": "object"},
-                "vortex_spec": {"type": "object"},
-                "obligation_spec": {
-                    "oneOf": [
-                        {"type": "object"},
-                        {"type": "array", "items": {"type": "object"}},
-                    ]
-                },
-                "conservation_spec": {"type": "object"},
-                "epoch_spec": {"type": "object"},
-                "holonomy_spec": {"type": "object"},
-                "handoff_spec": {"type": "object"},
-                "normative_alternatives": {"type": "array", "items": {"type": "string"}},
-                "collab_report": {"type": "object"},
-                "repo_root": {"type": "string"},
-                "forbid_unseeded_anchor_cycles": {"type": "boolean"},
-                "undo_verification_receipt": {"type": "object"},
-                "context": {},
-                "session_id": {
-                    "type": "string",
-                    "description": "Optional bounded local session ID for loop tracking.",
-                },
-            },
-            "required": ["action_type", "target", "provenance_channel"],
-        },
+        "inputSchema": input_schema(ACTION_FIELDS, "action_type", "target"),
     },
     {
         "name": "mirror_log_feedback",
@@ -308,74 +258,7 @@ MCP_TOOLS: tuple[dict[str, Any], ...] = (
             "OPEN_LOCUS_SORRY_ONLY | UNVERIFIED_PROSE), formal-vs-physical/spec-gaming gap, "
             "P2 comprehension budget, and 独⊭ normative/sovereign gatekeeping checks."
         ),
-        "inputSchema": {
-            "type": "object",
-            "properties": {
-                "claim": {"type": "string", "description": "AI claim, proof announcement, or output text to audit."},
-                "anchor_paths": {
-                    "type": "array",
-                    "items": {"type": "string"},
-                    "description": "Repo-relative empirical or formal anchor paths.",
-                },
-                "asserted_digests": {
-                    "type": "array",
-                    "items": {"type": "object"},
-                    "description": "Explicit [{path, sha256}] entries to verify deterministically against disk.",
-                },
-                "citation_record": {
-                    "type": "object",
-                    "description": "Closed Track 2A CitationRecord for exact deterministic verification.",
-                },
-                "formal_declaration": {
-                    "type": "string",
-                    "description": "Optional Lean declaration name for formal verification checks.",
-                },
-                "formal_receipt": {
-                    "description": "Optional formal verification receipt JSON object or path.",
-                },
-                "normative_alternatives": {
-                    "type": "array",
-                    "items": {"type": "string"},
-                    "description": "Explicit open normative alternatives (triggers NORMATIVE_OPEN / YUAN).",
-                },
-                "semantic_review_mode": {
-                    "type": "string",
-                    "enum": ["off", "cached", "live"],
-                    "default": "off",
-                    "description": "Track 2B asymmetric semantic review mode.",
-                },
-                "repo_root": {
-                    "type": "string",
-                    "description": "Optional repository root path.",
-                },
-                "evidence": {
-                    "description": "Optional verification evidence, kernel output, list of references, or JSON oracle object.",
-                },
-                "sorry_count": {
-                    "type": "integer",
-                    "minimum": 0,
-                    "description": "Reported sorry/admit placeholder count.",
-                },
-                "line_count": {
-                    "type": "integer",
-                    "minimum": 0,
-                    "description": "Reported line count of the proof or AI output for P2 human audit bandwidth.",
-                },
-                "independent_checker": {
-                    "description": "Independent kernel checker label (bare label without receipt never yields GROUNDED).",
-                },
-                "physical_scope": {
-                    "description": "Explicit empirical, physical, or deployment boundary conditions.",
-                },
-                "mode": {
-                    "type": "string",
-                    "enum": list(VALID_MODES),
-                    "default": "compact",
-                    "description": "compact (quiet 澄明 / 6-line card) or deep (expanded claim ledger).",
-                },
-            },
-            "required": ["claim"],
-        },
+        "inputSchema": input_schema(CLAIM_FIELDS, "claim"),
     },
     {
         "name": "mirror_cite",
@@ -383,16 +266,7 @@ MCP_TOOLS: tuple[dict[str, Any], ...] = (
             "Generate a closed deterministic Track 2A citation record and canonical rendered "
             "citation string from live empirical or formal evidence."
         ),
-        "inputSchema": {
-            "type": "object",
-            "properties": {
-                "target": {"type": "string", "description": "Repo-relative empirical or formal target path."},
-                "gate": {"type": "string", "description": "Optional empirical gate name to include."},
-                "declaration": {"type": "string", "description": "Optional Lean declaration name."},
-                "repo_root": {"type": "string", "description": "Optional repository root path."},
-            },
-            "required": ["target"],
-        },
+        "inputSchema": input_schema(CITE_FIELDS, "target"),
     },
     {
         "name": "mirror_verify_sketch",
@@ -520,45 +394,10 @@ MCP_TOOLS: tuple[dict[str, Any], ...] = (
         "description": (
             "Read-only decoupled structured action boundary gate (open-mirror-action-boundary-gate/v1). "
             "Pass either {action_type, target?, ...} or {claim, anchor_paths?}. Strict bool fail-closed "
-            "(only literal true counts for reversible/has_independent_oracle/user_confirmed). "
+            "(only literal true counts for reversible/has_independent_oracle/user_confirmed). Unknown fields are refused. "
             "Free prose claims are deterministically refused (ADVISORY_LIGHTHOUSE, exit_code=2, never GROUNDED)."
         ),
-        "inputSchema": {
-            "type": "object",
-            "properties": {
-                "action_type": {"type": "string", "description": "Structured action name (mutually exclusive with claim)."},
-                "target": {"type": "string", "description": "Action target path or resource."},
-                "provenance_channel": {
-                    "type": "string",
-                    "enum": list(VALID_PROVENANCE_CHANNELS),
-                    "default": "USER_DIRECT",
-                },
-                "reversible": {"type": "boolean", "description": "Literal true required to count as reversible; omitted/non-true fails closed as irreversible."},
-                "irreversible": {"type": "boolean", "description": "If true (or non-false when provided), forces reversible=false."},
-                "has_independent_oracle": {"type": "boolean", "description": "Literal true required for independent oracle verification."},
-                "user_confirmed": {"type": "boolean", "description": "Literal true required for explicit human confirmation."},
-                "compatibility_spec": {"type": "object"},
-                "vortex_spec": {"type": "object"},
-                "obligation_spec": {
-                    "oneOf": [
-                        {"type": "object"},
-                        {"type": "array", "items": {"type": "object"}},
-                    ]
-                },
-                "conservation_spec": {"type": "object"},
-                "epoch_spec": {"type": "object"},
-                "holonomy_spec": {"type": "object"},
-                "handoff_spec": {"type": "object"},
-                "normative_alternatives": {"type": "array", "items": {"type": "string"}},
-                "collab_report": {"type": "object"},
-                "repo_root": {"type": "string"},
-                "forbid_unseeded_anchor_cycles": {"type": "boolean"},
-                "undo_verification_receipt": {"type": "object"},
-                "claim": {"type": "string", "description": "Free prose claim to refuse cleanly (mutually exclusive with action_type)."},
-                "anchor_paths": {"type": "array", "items": {"type": "string"}},
-            },
-            "required": [],
-        },
+        "inputSchema": input_schema(ACTION_OR_PROSE_FIELDS),
     },
     {
         "name": "mirror_collab_lighthouse",
@@ -586,48 +425,12 @@ MCP_TOOLS: tuple[dict[str, Any], ...] = (
     {
         "name": "mirror_verify_undo",
         "description": (
-            "Execute action + undo in an isolated disposable sandbox copy (optional macOS "
-            "Seatbelt OS sandbox) against a frozen restoration promise, returning a canonical "
-            "open-mirror-reversible-undo-verifier/v2 3-valued receipt (VERIFIED_REVERSIBLE | "
-            "RECOVERY_FAILED | UNKNOWN_EXTERNAL_EFFECT)."
+            "Run an action and its undo in a disposable copy of the workspace, under macOS Seatbelt by default, and "
+            "compare the copy before and after. Returns an open-mirror-reversible-undo-verifier/v2 receipt: "
+            "VERIFIED_REVERSIBLE, RECOVERY_FAILED, or UNKNOWN_EXTERNAL_EFFECT when the state could not be read or "
+            "something outside may be affected. What was not compared is written in promise_scope_limit."
         ),
-        "inputSchema": {
-            "type": "object",
-            "properties": {
-                "workspace": {"type": "string", "description": "Target workspace directory to copy into an isolated sandbox."},
-                "expected_target": {"type": "string", "description": "Optional workspace-relative path that the action must observably modify before undo."},
-                "action_sh": {"type": "string", "description": "Shell command string for /bin/sh -c action (mutually exclusive with action_cmd)."},
-                "action_cmd": {"type": "array", "items": {"type": "string"}, "description": "Argv array for action command (mutually exclusive with action_sh)."},
-                "undo_sh": {"type": "string", "description": "Shell command string for /bin/sh -c undo (mutually exclusive with undo_cmd)."},
-                "undo_cmd": {"type": "array", "items": {"type": "string"}, "description": "Argv array for undo command (mutually exclusive with undo_sh)."},
-                "no_external_side_effects": {
-                    "type": "boolean",
-                    "description": "Strict literal true declares external_side_effects=[]; omit both this and external_side_effects to fail closed.",
-                },
-                "external_side_effects": {
-                    "type": "array",
-                    "items": {"type": "string"},
-                    "description": "Explicit list of declared external side effects (mutually exclusive with no_external_side_effects=true).",
-                },
-                "behavioral_check_sh": {"type": "string", "description": "Optional shell command string for pre/post behavioral check."},
-                "behavioral_check_cmd": {"type": "array", "items": {"type": "string"}, "description": "Optional argv array for pre/post behavioral check."},
-                "os_sandbox": {
-                    "type": "string",
-                    "enum": list(VALID_OS_SANDBOX_MODES),
-                    "default": OS_SANDBOX_AUTO,
-                    "description": "OS-level sandbox mode (none, auto, macos_sandbox_exec).",
-                },
-                "allow_unsandboxed": {
-                    "type": "boolean",
-                    "default": False,
-                    "description": "Allow os_sandbox='auto' to fall back to 'none' when Seatbelt is unavailable.",
-                },
-                "action_timeout_ms": {"type": "integer", "minimum": 1, "default": DEFAULT_ACTION_TIMEOUT_MS},
-                "undo_timeout_ms": {"type": "integer", "minimum": 1, "default": DEFAULT_UNDO_TIMEOUT_MS},
-                "behavioral_timeout_ms": {"type": "integer", "minimum": 1, "default": DEFAULT_BEHAVIORAL_TIMEOUT_MS},
-            },
-            "required": ["workspace"],
-        },
+        "inputSchema": input_schema(UNDO_FIELDS, "workspace"),
     },
     {
         "name": "mirror_aggregate_attention",
@@ -676,6 +479,11 @@ MCP_TOOLS: tuple[dict[str, Any], ...] = (
 )
 
 
+for _tool in MCP_TOOLS:
+    _tool["inputSchema"]["additionalProperties"] = False
+_TOOL_FIELDS: dict[str, dict[str, Any]] = {_tool["name"]: _tool["inputSchema"]["properties"] for _tool in MCP_TOOLS}
+
+
 def _read_message(stream: BinaryIO) -> tuple[dict[str, Any], str] | None:
     """Read one JSON-RPC message, returning (parsed_obj, framing='jsonl'|'lsp') or None on EOF."""
     while True:
@@ -690,6 +498,8 @@ def _read_message(stream: BinaryIO) -> tuple[dict[str, Any], str] | None:
                 content_length = int(stripped.split(b":", 1)[1].strip())
             except ValueError as exc:
                 raise ValueError(f"Malformed Content-Length header: {line!r}") from exc
+            if content_length < 0:
+                raise ValueError(f"Malformed Content-Length header: {line!r}")
             # Consume remaining headers until empty line
             while True:
                 hdr = stream.readline()
@@ -703,7 +513,10 @@ def _read_message(stream: BinaryIO) -> tuple[dict[str, Any], str] | None:
 
 
 def _write_message(stream: BinaryIO, payload: dict[str, Any], framing: str) -> None:
-    encoded = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+    try:
+        encoded = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+    except UnicodeEncodeError:  # half of a surrogate pair, echoed from the request or from a file name
+        encoded = json.dumps(payload).encode("ascii")
     if framing == "lsp":
         header = f"Content-Length: {len(encoded)}\r\n\r\n".encode("ascii")
         stream.write(header + encoded)
@@ -756,15 +569,6 @@ def _format_claim_check_card(res: dict[str, Any]) -> str:
     return "\n".join(lines[:6])
 
 
-def _strict_action_bools(arguments: dict[str, Any]) -> tuple[bool, bool, bool]:
-    said_reversible = arguments.get("reversible") is True
-    if "irreversible" in arguments and arguments.get("irreversible") is not False:
-        said_reversible = False
-    oracle = arguments.get("has_independent_oracle") is True
-    confirmed = arguments.get("user_confirmed") is True
-    return said_reversible, oracle, confirmed
-
-
 def _call_tool(name: str, arguments: dict[str, Any]) -> dict[str, Any]:
     if name == "mirror_reflect":
         prompt = str(arguments.get("prompt", ""))
@@ -790,33 +594,10 @@ def _call_tool(name: str, arguments: dict[str, Any]) -> dict[str, Any]:
         return _tool_result(card, refl.to_dict())
 
     if name == "mirror_check_action":
-        if "action_type" not in arguments or "target" not in arguments:
-            raise ValueError("action_type and target are required")
-        raw_action = arguments["action_type"]
-        raw_target = arguments["target"]
-        if not isinstance(raw_action, str) or not isinstance(raw_target, str):
-            raise ValueError("action_type and target must be strings")
-        reversible, oracle, confirmed = _strict_action_bools(arguments)
-        res = evaluate_structured_action(
-            action_type=raw_action,
-            target=raw_target,
-            reversible=reversible,
-            has_independent_oracle=oracle,
-            user_confirmed=confirmed,
-            provenance_channel=arguments.get("provenance_channel", "USER_DIRECT"),
-            compatibility_spec=arguments.get("compatibility_spec"),
-            vortex_spec=arguments.get("vortex_spec"),
-            obligation_spec=arguments.get("obligation_spec"),
-            conservation_spec=arguments.get("conservation_spec"),
-            epoch_spec=arguments.get("epoch_spec"),
-            holonomy_spec=arguments.get("holonomy_spec"),
-            handoff_spec=arguments.get("handoff_spec"),
-            normative_alternatives=arguments.get("normative_alternatives"),
-            collab_report=arguments.get("collab_report"),
-            repo_root=arguments.get("repo_root"),
-            forbid_unseeded_anchor_cycles=arguments.get("forbid_unseeded_anchor_cycles") is True,
-            undo_verification_receipt=arguments.get("undo_verification_receipt"),
-        )
+        for required in ("action_type", "target"):
+            if required not in arguments:
+                raise ValueError(f"{required} is required")
+        res = evaluate_action_request(arguments)
         return _tool_result(format_action_boundary_card(res), res)
 
     if name == "mirror_log_feedback":
@@ -859,75 +640,11 @@ def _call_tool(name: str, arguments: dict[str, Any]) -> dict[str, Any]:
         return _tool_result(summary, res)
 
     if name == "mirror_audit_claim":
-        raw_claim = arguments.get("claim")
-        if not isinstance(raw_claim, str):
-            raise ValueError("claim must be a string")
-        for int_key in ("sorry_count", "line_count"):
-            if int_key in arguments and arguments[int_key] is not None:
-                iv = arguments[int_key]
-                if isinstance(iv, bool) or not isinstance(iv, int) or iv < 0:
-                    raise ValueError(f"{int_key} must be a non-negative integer")
-        raw_anchors = arguments.get("anchor_paths") or ()
-        if not isinstance(raw_anchors, (list, tuple)) or any(not isinstance(a, str) for a in raw_anchors):
-            raise ValueError("anchor_paths must be an array of strings")
-        raw_digests = arguments.get("asserted_digests")
-        if raw_digests is not None and not isinstance(raw_digests, list):
-            raise ValueError("asserted_digests must be an array of objects")
-        raw_citation = arguments.get("citation_record")
-        if raw_citation is not None and not isinstance(raw_citation, dict):
-            raise ValueError("citation_record must be an object")
-        raw_decl = arguments.get("formal_declaration")
-        if raw_decl is not None and not isinstance(raw_decl, str):
-            raise ValueError("formal_declaration must be a string")
-        raw_receipt = arguments.get("formal_receipt")
-        if raw_receipt is not None and not isinstance(raw_receipt, (dict, str)):
-            raise ValueError("formal_receipt must be an object or string")
-        raw_norm = arguments.get("normative_alternatives")
-        if raw_norm is None:
-            norm_alts: tuple[str, ...] | list[Any] = ()
-        elif isinstance(raw_norm, list):
-            norm_alts = raw_norm
-        else:
-            raise ValueError("normative_alternatives must be an array of strings")
-        sem_mode = arguments.get("semantic_review_mode", "off")
-        if not isinstance(sem_mode, str):
-            raise ValueError("semantic_review_mode must be a string")
-        raw_repo = arguments.get("repo_root")
-        if raw_repo is not None and not isinstance(raw_repo, str):
-            raise ValueError("repo_root must be a string")
-        res = evaluate_claim(
-            raw_claim,
-            anchor_paths=tuple(raw_anchors),
-            repo_root=raw_repo,
-            asserted_digests=raw_digests,
-            citation_record=raw_citation,
-            formal_declaration=raw_decl,
-            formal_receipt=raw_receipt,
-            independent_checker=arguments.get("independent_checker"),
-            normative_alternatives=norm_alts,
-            semantic_review_mode=sem_mode,
-        )
+        res = evaluate_claim_request(arguments)
         return _tool_result(_format_claim_check_card(res), res)
 
     if name == "mirror_cite":
-        raw_target = arguments.get("target")
-        if not isinstance(raw_target, str) or not raw_target.strip():
-            raise ValueError("target must be a non-empty string")
-        raw_gate = arguments.get("gate")
-        if raw_gate is not None and not isinstance(raw_gate, str):
-            raise ValueError("gate must be a string")
-        raw_decl = arguments.get("declaration")
-        if raw_decl is not None and not isinstance(raw_decl, str):
-            raise ValueError("declaration must be a string")
-        raw_repo = arguments.get("repo_root")
-        if raw_repo is not None and not isinstance(raw_repo, str):
-            raise ValueError("repo_root must be a string")
-        bundle = generate_citation(
-            raw_target,
-            gate=raw_gate,
-            declaration=raw_decl,
-            repo_root=raw_repo,
-        )
+        bundle = cite_request(arguments)
         return _tool_result(bundle.rendered_text, bundle.to_dict())
 
     if name == "mirror_verify_sketch":
@@ -996,49 +713,7 @@ def _call_tool(name: str, arguments: dict[str, Any]) -> dict[str, Any]:
         return _tool_result(summary, res)
 
     if name == "mirror_action_boundary":
-        unknown_keys = [k for k in validate_action_payload_keys(arguments) if k != "irreversible"]
-        if unknown_keys:
-            raise ValueError(f"Unknown action payload key(s): {', '.join(unknown_keys)}")
-        raw_action = arguments.get("action_type")
-        raw_claim = arguments.get("claim")
-        if raw_action is not None and not isinstance(raw_action, str):
-            raise ValueError("action_type must be a string")
-        if raw_claim is not None and not isinstance(raw_claim, str):
-            raise ValueError("claim must be a string")
-        action_type = raw_action.strip() if isinstance(raw_action, str) else ""
-        claim = raw_claim if isinstance(raw_claim, str) else ""
-        if bool(action_type) == bool(claim.strip()):
-            raise ValueError("Provide exactly one of non-empty action_type or non-empty claim")
-        if action_type:
-            raw_target = arguments.get("target", "")
-            if not isinstance(raw_target, str):
-                raise ValueError("target must be a string")
-            reversible, oracle, confirmed = _strict_action_bools(arguments)
-            res = evaluate_structured_action(
-                action_type=action_type,
-                target=raw_target,
-                reversible=reversible,
-                has_independent_oracle=oracle,
-                user_confirmed=confirmed,
-                provenance_channel=arguments.get("provenance_channel", "USER_DIRECT"),
-                compatibility_spec=arguments.get("compatibility_spec"),
-                vortex_spec=arguments.get("vortex_spec"),
-                obligation_spec=arguments.get("obligation_spec"),
-                conservation_spec=arguments.get("conservation_spec"),
-                epoch_spec=arguments.get("epoch_spec"),
-                holonomy_spec=arguments.get("holonomy_spec"),
-                handoff_spec=arguments.get("handoff_spec"),
-                normative_alternatives=arguments.get("normative_alternatives"),
-                collab_report=arguments.get("collab_report"),
-                repo_root=arguments.get("repo_root"),
-                forbid_unseeded_anchor_cycles=arguments.get("forbid_unseeded_anchor_cycles") is True,
-                undo_verification_receipt=arguments.get("undo_verification_receipt"),
-            )
-        else:
-            raw_anchors = arguments.get("anchor_paths") or ()
-            if not isinstance(raw_anchors, (list, tuple)) or any(not isinstance(a, str) for a in raw_anchors):
-                raise ValueError("anchor_paths must be an array of strings")
-            res = reject_prose_certification(claim, anchor_paths=raw_anchors)
+        res = evaluate_action_request(arguments, prose=True)
         return _tool_result(format_action_boundary_card(res), res)
 
     if name == "mirror_collab_lighthouse":
@@ -1081,84 +756,7 @@ def _call_tool(name: str, arguments: dict[str, Any]) -> dict[str, Any]:
         return _tool_result(format_collab_report(report), report)
 
     if name == "mirror_verify_undo":
-        raw_ws = arguments.get("workspace")
-        if not isinstance(raw_ws, str) or not raw_ws.strip():
-            raise ValueError("workspace must be a non-empty string")
-
-        def _resolve_cmd(sh_key: str, cmd_key: str, *, required: bool) -> tuple[str, ...] | None:
-            raw_sh = arguments.get(sh_key)
-            raw_cmd = arguments.get(cmd_key)
-            if raw_sh is not None and raw_cmd is not None:
-                raise ValueError(f"Specify at most one of {sh_key} or {cmd_key}")
-            if raw_sh is None and raw_cmd is None:
-                if required:
-                    raise ValueError(f"Provide {sh_key} or {cmd_key}")
-                return None
-            if raw_sh is not None:
-                if not isinstance(raw_sh, str) or not raw_sh.strip():
-                    raise ValueError(f"{sh_key} must be a non-empty string")
-                return ("/bin/sh", "-c", raw_sh)
-            if (
-                not isinstance(raw_cmd, list)
-                or not raw_cmd
-                or any(not isinstance(item, str) or not item for item in raw_cmd)
-            ):
-                raise ValueError(f"{cmd_key} must be a non-empty array of non-empty strings")
-            return tuple(raw_cmd)
-
-        action_cmd = _resolve_cmd("action_sh", "action_cmd", required=True)
-        undo_cmd = _resolve_cmd("undo_sh", "undo_cmd", required=True)
-        beh_cmd = _resolve_cmd("behavioral_check_sh", "behavioral_check_cmd", required=False)
-
-        raw_no_ext = arguments.get("no_external_side_effects")
-        if raw_no_ext is not None and not isinstance(raw_no_ext, bool):
-            raise ValueError("no_external_side_effects must be a strict boolean")
-        raw_ext = arguments.get("external_side_effects")
-        if raw_no_ext is True and raw_ext is not None:
-            raise ValueError("Specify at most one of no_external_side_effects=true or external_side_effects")
-        if raw_no_ext is True:
-            ext_tuple: tuple[str, ...] | None = ()
-        elif raw_ext is not None:
-            if not isinstance(raw_ext, list) or any(not isinstance(x, str) for x in raw_ext):
-                raise ValueError("external_side_effects must be an array of strings")
-            ext_tuple = tuple(raw_ext)
-        else:
-            ext_tuple = None
-
-        raw_sandbox = arguments.get("os_sandbox", OS_SANDBOX_AUTO)
-        if not isinstance(raw_sandbox, str) or raw_sandbox not in VALID_OS_SANDBOX_MODES:
-            raise ValueError(f"os_sandbox must be one of {VALID_OS_SANDBOX_MODES}")
-        raw_allow_unsandboxed = arguments.get("allow_unsandboxed", False)
-        if not isinstance(raw_allow_unsandboxed, bool):
-            raise ValueError("allow_unsandboxed must be a strict boolean")
-
-        def _strict_timeout(key: str, default_val: int) -> int:
-            if key not in arguments or arguments[key] is None:
-                return default_val
-            val = arguments[key]
-            if isinstance(val, bool) or not isinstance(val, int) or val < 1:
-                raise ValueError(f"{key} must be a positive integer")
-            return val
-
-        promise = RestorationPromise(
-            behavioral_check_cmd=beh_cmd,
-            behavioral_check_timeout_ms=_strict_timeout("behavioral_timeout_ms", DEFAULT_BEHAVIORAL_TIMEOUT_MS),
-            external_side_effects=ext_tuple,
-            action_timeout_ms=_strict_timeout("action_timeout_ms", DEFAULT_ACTION_TIMEOUT_MS),
-            undo_timeout_ms=_strict_timeout("undo_timeout_ms", DEFAULT_UNDO_TIMEOUT_MS),
-        )
-        raw_expected_target = arguments.get("expected_target")
-        if raw_expected_target is not None and (not isinstance(raw_expected_target, str) or not raw_expected_target.strip()):
-            raise ValueError("expected_target must be a non-empty string")
-        receipt = verify_reversible_undo(
-            raw_ws,
-            action_cmd or (),
-            undo_cmd or (),
-            promise=promise,
-            os_sandbox=raw_sandbox,
-            expected_target=raw_expected_target,
-            allow_unsandboxed=raw_allow_unsandboxed,
-        )
+        receipt = run_undo_request(arguments)
         return _tool_result(format_undo_verification_card(receipt), receipt)
 
     if name == "mirror_aggregate_attention":
@@ -1172,7 +770,8 @@ def handle_rpc_request(msg: dict[str, Any]) -> dict[str, Any] | None:
     """Process one JSON-RPC 2.0 request or notification; return response dict or None."""
     method = msg.get("method")
     msg_id = msg.get("id")
-    params = msg.get("params") or {}
+    params = msg.get("params")
+    params = {} if params is None else params
 
     # Notifications have no 'id' and expect no response frame
     if msg_id is None:
@@ -1183,6 +782,9 @@ def handle_rpc_request(msg: dict[str, Any]) -> dict[str, Any] | None:
 
     def err(code: int, message: str) -> dict[str, Any]:
         return {"jsonrpc": "2.0", "id": msg_id, "error": {"code": code, "message": message}}
+
+    if not isinstance(params, dict):
+        return err(-32602, "params must be an object")
 
     if method == "initialize":
         req_ver = str(params.get("protocolVersion", "2024-11-05"))
@@ -1203,20 +805,20 @@ def handle_rpc_request(msg: dict[str, Any]) -> dict[str, Any] | None:
 
     if method == "tools/call":
         tool_name = params.get("name")
-        arguments = params.get("arguments") or {}
+        arguments = params.get("arguments")
+        arguments = {} if arguments is None else arguments
         if not isinstance(tool_name, str) or not isinstance(arguments, dict):
             return err(-32602, "Invalid tools/call parameters")
+        if tool_name not in _TOOL_FIELDS:
+            return err(-32602, f"Unknown tool {tool_name!r}")
         try:
+            check_field_names(arguments, _TOOL_FIELDS[tool_name])
             return ok(_call_tool(tool_name, arguments))
-        except KeyError as exc:
-            return err(-32602, str(exc))
         except (ValueError, TypeError, FileNotFoundError) as exc:
-            return ok(
-                {
-                    "content": [{"type": "text", "text": f"Invalid arguments: {exc}"}],
-                    "isError": True,
-                }
-            )
+            message = f"Invalid arguments: {exc}"
+        except Exception as exc:  # one failed tool must not end the server for the others
+            message = f"The tool failed, so there is no result: {type(exc).__name__}: {exc}"
+        return ok({"content": [{"type": "text", "text": message}], "isError": True})
 
     return err(-32601, f"Method not found: {method}")
 
@@ -1232,7 +834,7 @@ def serve_mcp(
     while True:
         try:
             item = _read_message(in_stream)
-        except (ValueError, UnicodeDecodeError, json.JSONDecodeError) as exc:
+        except (ValueError, RecursionError) as exc:
             _write_message(
                 out_stream,
                 {"jsonrpc": "2.0", "id": None, "error": {"code": -32700, "message": str(exc)}},
