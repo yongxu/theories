@@ -591,7 +591,7 @@ pub fn propose_delta(action: &GlyphAction, view: &ReadOnlyStateView<'_>) -> Prop
                     }
                     o
                 }
-                _ => ObjectVal::new(dst_name.clone(), String::from("未知域")),
+                _ => ObjectVal::new(dst_name.clone(), String::from(crate::precond::UNDECLARED_DOMAIN)),
             };
             if carried && new_obj.bridged_from.is_none() {
                 if let Some(b) = bridge {

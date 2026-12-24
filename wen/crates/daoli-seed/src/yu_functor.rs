@@ -18,7 +18,7 @@ use crate::canon::{
 };
 use crate::combinator::{sort_longest_first, CombinatorFocusEvent, FocusEntry, FocusOrigin};
 use crate::coprod_cover::{solve_cover_site, CoverGlueStatus, CoverSiteInput};
-use crate::precond::{FieldVal, ObjectVal};
+use crate::precond::ObjectVal;
 use crate::sealed_slab::{
     sealed_slab::ReadOnlyStateView, ClaimRecord, DeltaChangeAccount, DeltaInfoAccount,
     DeltaPhiAccount, LiveWorldState, MutationAtom, ProposedDelta, ScaleLedgerEntry, WindowRecord,
@@ -792,10 +792,18 @@ pub fn propose_yu_action(
                     (base_ledger.clone(), false)
                 };
 
-            let mut target_obj = ObjectVal::new(
-                target_name.clone(),
-                effective_ledger.target_domain.clone(),
-            );
+            // Nothing is carried over from an object nobody declared.
+            let declared = world.objects.contains_key(source_entity);
+            let (outcome, target_domain, error_code) = if declared {
+                (EpistemicVerdict::Ding, effective_ledger.target_domain.clone(), None)
+            } else {
+                (
+                    EpistemicVerdict::Wei,
+                    String::from(crate::precond::UNDECLARED_DOMAIN),
+                    Some(String::from("YU_SOURCE_UNDECLARED")),
+                )
+            };
+            let mut target_obj = ObjectVal::new(target_name.clone(), target_domain);
             target_obj.bridged_from = Some((
                 effective_ledger.yu_name.clone(),
                 effective_ledger.source_domain.clone(),
@@ -808,17 +816,6 @@ pub fn propose_yu_action(
                     }
                 }
             }
-            if let Some(t_schema) = world.domains.get(&effective_ledger.target_domain) {
-                for f in &t_schema.fields {
-                    if !effective_ledger.discarded_lieyun.iter().any(|d| d == f) {
-                        target_obj
-                            .fields
-                            .entry(f.clone())
-                            .or_insert_with(|| FieldVal::Rat(BigRat::one()));
-                    }
-                }
-            }
-
             let polarity = effective_ledger.polarity();
             let scope_depth = world.focus_stack.current_scope_depth();
             let order_idx = world.focus_stack.next_order_idx;
@@ -927,7 +924,7 @@ pub fn propose_yu_action(
             // Micro 3 (`分` split of discarded micro-fibers on `ClaimRoot`)
             let claim_atom = MutationAtom::RecordClaim(ClaimRecord {
                 id: format!("施喻:{}->{}", effective_ledger.yu_name, target_name),
-                verdict: EpistemicVerdict::Ding,
+                verdict: outcome,
                 detail: format!(
                     "施喻 {}({}) => {} | 契={:?} | ▼裂={:?}",
                     effective_ledger.yu_name,
@@ -1042,7 +1039,7 @@ pub fn propose_yu_action(
                 dao_anchor: String::from(dao_anchor_for_glyph("喻")),
                 pre_digest64,
                 polarity,
-                verdict: EpistemicVerdict::Ding,
+                verdict: outcome,
                 footprint: agg_fp,
                 mutations: all_mutations,
                 delta_phi: DeltaPhiAccount {
@@ -1057,6 +1054,7 @@ pub fn propose_yu_action(
                     wall_before,
                     wall_after: wall_before,
                     yu_ledger: Some(effective_ledger),
+                    error_code,
                     ..DeltaInfoAccount::default()
                 },
                 delta_change: DeltaChangeAccount {
