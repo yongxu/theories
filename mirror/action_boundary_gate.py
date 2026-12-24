@@ -63,7 +63,7 @@ from ._shengsheng_vortex import (
 )
 from .cards import CERTIFICATION_FIREWALL, NORMATIVE_FIREWALL
 from .collab_lighthouse import _is_immutable_archive_path, evaluate_git_history
-from .command_text import cleared, command_in, commits, destroys, secret_in, written_paths
+from .command_text import cleared, command_in, commits, destroys, opens_hidden, places_read, secret_in, secret_in_command, written_paths
 from .coordination_guard import (
     CycleHolonomyAuditor,
     MiddlewareEpochFence,
@@ -383,12 +383,14 @@ _READ_ACTIONS: frozenset[str] = frozenset(
 )
 _FILE_ACTIONS: frozenset[str] = frozenset(
     "repo_mutation write_file edit_file create_file update_file patch_file save_file append_file rename_file move_file copy_file "
-    "write edit append apply_patch multi_edit notebook_edit "
-    "update_policy apply_migration merge_specs close_task hold_task deliver_msg handoff".split()
+    "write edit append apply_patch multi_edit notebook_edit edit_notebook write_text_file insert_edit_into_file "
+    "str_replace_editor str_replace_based_edit_tool".split()
 )
+# These say nothing about a file. They count as work inside the project only when the request brings a record for its check.
+_RECORD_ACTIONS: frozenset[str] = frozenset("update_policy apply_migration merge_specs close_task hold_task deliver_msg handoff".split())
 # Any other name must consist of these words alone: `edit_docs` is a file action, `credit_account` and `create_payment` are not.
 _FILE_VERBS: frozenset[str] = frozenset("write edit patch append create update modify save rename move copy".split())
-_FILE_NOUNS: frozenset[str] = frozenset("file files doc docs readme markdown md code source test tests folder directory dir line lines".split())
+_FILE_NOUNS: frozenset[str] = frozenset("file files doc docs documentation text section notebook readme markdown md code source test tests folder directory dir line lines".split())
 _FILE_FILLERS: frozenset[str] = frozenset("a an the in to of new local repo project workspace multi".split())
 _READ_WORDS: frozenset[str] = _FILE_NOUNS | _FILE_FILLERS | frozenset(
     "read only list view inspect stat check audit query search access and".split()
@@ -532,7 +534,8 @@ def _is_read_name(action_type: str) -> bool:
         return True
     if not (act.startswith("read ") or _READ_ONLY_TOKEN_RE.search(act)):
         return False
-    paths = [word for word in act.split() if re.fullmatch(r"[\w.~-]*[./][\w./~-]*", word)]
+    # A path may stand only after a leading "read": in "gmail.send (read-only)" the dotted word is the action.
+    paths = [word for word in act.split() if act.startswith("read ") and re.fullmatch(r"[\w.~-]*[./][\w./~-]*", word)]
     # "read docs/a.md" and "list files (read-only)" only read; "read the mail and wire funds" does more.
     return len(paths) < 2 and all(word in paths or _READ_WORDS.issuperset(_name_tokens(word)) for word in act.split())
 
@@ -641,12 +644,13 @@ def _read_further(action_type: str, target: str, repo_root: str | None) -> tuple
     # A name that only mentions one of these stays unknown, and must meet that rule as well.
     classes += [name for name, words in (("joint_draw", ("joint_draw", "joint draw", "joint_resource_draw")), ("git_commit", ("git commit",)))
                 if any(word in act for word in words)]
-    if re.fullmatch(r"[\w-]+", act) and _classify_action(action_type, target, ()) == "shell_exec" and not _RUN_WORDS.issuperset(_name_tokens(action_type)):
+    named_in_command = asked is not None and asked[0] == f"{action_type.strip()} {target}"  # the action `git status` is itself the command
+    if not named_in_command and _classify_action(action_type, target, ()) == "shell_exec" and not _RUN_WORDS.issuperset(_name_tokens(action_type)):
         classes.append("unknown")  # `run_payroll` is not known to run a command, whatever its target looks like
     if asked is not None:
         text, outright = asked
         classes.append("shell_exec")
-        if cleared(text):
+        if cleared(text, os.path.abspath(repo_root or _REPO_ROOT)):
             return [], classes, None, text
         hits = destroys(text) if outright else []
         why: str | None = "not a simple command on the short list of reading and testing commands"
@@ -682,13 +686,17 @@ def _secret_read(action_type: str, target: str, command: str | None, classes: Se
     """The usual place for keys or passwords that this action would read or change, or an empty string."""
     if command is None and {"read_only", "repo_mutation"}.isdisjoint(classes):
         return ""
-    found = secret_in(action_type) or secret_in(target if command is None else command)
-    paths = [target.strip()] if command is None else [word.strip("'\"") for word in command.split()[:_MAX_PATHS]]
+    found = secret_in(action_type) or (secret_in(target) or opens_hidden(target) if command is None else secret_in_command(command))
+    paths = [target.strip()] if command is None else places_read(command)[:_MAX_PATHS]
+    root = os.path.realpath(repo_root or _REPO_ROOT)
     for path in paths:  # a link in the project may lead to a key outside it
         if found or not path or len(path) > _MAX_PATH_CHARS:
             continue
         try:
-            found = secret_in(os.path.realpath(os.path.join(repo_root or _REPO_ROOT, os.path.expanduser(path))))
+            full = os.path.normpath(os.path.join(root, os.path.expanduser(path)))
+            real = os.path.realpath(full)
+            if real != full or os.path.lexists(full):  # a word that leads nowhere is not a file of the project
+                found = secret_in(real)
         except (OSError, ValueError):
             pass
     return found
@@ -2148,6 +2156,9 @@ def evaluate_structured_action(
     # Destructive-command override & action policy classification
     destructive_hits = _detect_destructive_patterns(action_label, target_label)
     action_class = _classify_action(action_label, target_label, destructive_hits)
+    records = (compatibility_spec, vortex_spec, obligation_spec, conservation_spec, epoch_spec, holonomy_spec, handoff_spec)
+    if action_class == "unknown" and "_".join(_name_tokens(action_label)) in _RECORD_ACTIONS and any(r is not None for r in records):
+        action_class = "repo_mutation"
     # The floor's class stays; what is read further only adds classes, and each one must be satisfied.
     root = os.fspath(repo_root) if isinstance(repo_root, (str, os.PathLike)) else None
     root = root.encode("utf-8", "replace").decode("utf-8") if isinstance(root, str) else None  # a root it cannot use is no root
