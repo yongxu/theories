@@ -2923,7 +2923,7 @@
       "rank": "Alignment",
       "family": "04_boundary_gluing_feedback",
       "title": "生生边界与权利单调",
-      "summary": "Upstream cuts, persistent-compatibility rights monotonicity, and air-gap cut characterization. When the first breach is fatal, every adaptive protocol either meets it or cannot tell the world with one unsafe state from the world without it. If objections can be paid for from a sufficient reserve, revising the boundary by objection stays above the floor. When two parties hold conflicting floors, a law that does not mention the party cannot settle whose applies.",
+      "summary": "Persistent-compatibility rights monotonicity, and a cut that keeps the load on a channel within its ceiling. When a request may be served on any of at least two days, adding a case to what a guarantee covers changes the verdict on some timetable exactly when the case was not covered before. When the first breach is fatal, every adaptive protocol either meets it or cannot tell the world with one unsafe state from the world without it. If objections can be paid for from a sufficient reserve, revising the boundary by objection stays above the floor. When two parties hold conflicting floors, a law that does not mention the party cannot settle whose applies.",
       "modules": [
         "Dao.Alignment.Theory.CompatBoundary",
         "Dao.Alignment.Theory.ScopeOfService",
@@ -2931,9 +2931,8 @@
       ],
       "lean_anchors": [
         "Dao.Alignment.Theory.CompatBoundary.ChannelBridge",
-        "Dao.Alignment.Theory.CompatBoundary.upstreamCut",
+        "Dao.Alignment.Theory.CompatBoundary.burdenAdapterAirGapPreservesGuardedLoad",
         "Dao.Alignment.Theory.CompatBoundary.persistentCompatRightsAntitone",
-        "Dao.Alignment.Theory.CompatBoundary.notWriteClosureIffNonemptyAirGapCut",
         "Dao.Alignment.Theory.ScopeOfService.changesIff",
         "Dao.Alignment.Theory.OpenBoundaryDiscovery.fatalFirstBreachRefutesInteractiveDiscovery",
         "Dao.Alignment.Theory.OpenBoundaryDiscovery.liveProtestPreservesViability",

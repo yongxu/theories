@@ -4425,7 +4425,7 @@
     },
     {
       "sense_id": "绝@jué@H1#2",
-      "dynamic_id": "D-ALN-011",
+      "dynamic_id": "D-CORE-021",
       "fit": "partial_facet",
       "note": "upstreamCut 对应切断上游依赖。"
     },
@@ -5973,7 +5973,7 @@
     },
     {
       "sense_id": "隔@gé@H1#2",
-      "dynamic_id": "D-ALN-011",
+      "dynamic_id": "D-CORE-021",
       "fit": "partial_facet",
       "note": "notWriteClosureIffNonemptyAirGapCut 刻画主动气隙切面。"
     },

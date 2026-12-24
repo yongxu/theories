@@ -992,7 +992,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "绝之（使动）：主动切断上游因果/供应通道（upstreamCut）。",
-          "source_hint": "《孙子》「绝其粮道」；Dao.Alignment.Theory.CompatBoundary.upstreamCut"
+          "source_hint": "《孙子》「绝其粮道」；Dao.Core.Structure.DynamicWriteGraph.upstreamCut"
         },
         {
           "id": "绝@jué@H2",

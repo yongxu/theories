@@ -2148,7 +2148,8 @@
       ],
       "meaning": "上游截断、持续相容权利单调性与气隙切刻画（ShengshengBoundary）。",
       "dynamic_ids": [
-        "D-ALN-011"
+        "D-ALN-011",
+        "D-CORE-021"
       ],
       "coined": true
     },
