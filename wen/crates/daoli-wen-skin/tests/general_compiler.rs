@@ -1956,6 +1956,77 @@ fn a_pattern_with_one_place_for_the_operator_is_accepted() {
 }
 
 #[test]
+fn a_part_is_counted_past_the_commas_of_its_own_forms() {
+    let (mut wen, mut plain) = (Beside::new(), Beside::new());
+    // The `，` after `∀ (n : 数)` ends neither the argument nor what is counted.
+    for body in [
+        "非 (P → ∀ (n : 数), Q 且 R)",
+        "合 (P → ∀ (n : 数), Q 且 R) P",
+        "合(P → ∀ (n : 数), Q 且 R, P)",
+        "置 w : 理境 := P → ∀ (n : 数), Q 且 R ; w",
+        "非 (P 且 Q → ∀ (n : 数), R)",
+    ] {
+        assert_eq!(wen.say(true, body).unwrap_err().code, "E-GEN-AMBIGUOUS", "`{body}`");
+    }
+    for (prop, body, spelled) in [
+        (true, "非 (P 且 ∀ (n : 数), Q)", "非 (合 P (∀ (n : 数), Q))"),
+        (true, "合(若 P 则 ∀ (n : 数), Q, R)", "合 (P → (∀ (n : 数), Q)) R"),
+        (true, "非 (¬ ∀ (n : 数), P)", "非 (非 (∀ (n : 数), P))"),
+        // Groups of variables in brackets of several kinds.
+        (true, "若 (n : 数) {m : 数} → Q 则 R", "((n : 数) {m : 数} → Q) → R"),
+        (true, "P 且 (h : P) [m : 数] → Q", "合 P ((h : P) [m : 数] → Q)"),
+        // One thing in parentheses is an item, comma or not; two are a list of arguments.
+        (false, "f (置 w : 数 := x, w) !", "f (数继 (置 w : 数 := x ; w))"),
+        (false, "数加(x, y) !", "数继 (数加 x y)"),
+    ] {
+        let got = wen.say(prop, body).unwrap_or_else(|e| panic!("`{body}`: {e:?}"));
+        assert_eq!(got, plain.say(prop, spelled).unwrap(), "`{body}` was misread");
+    }
+    // A separator of an inner form does not hide a later place where the part may end.
+    let comma = "句曰 「〔a〕 ， 〔b〕」 := 数加 〔a〕 (数乘 3 〔b〕)。\n";
+    let value = "定义 甲|jia (x : 数) (y : 数) (z : 数) : 数 := 置 w : 数 := 置 v : 数 := x ; v ， y ， z。\n";
+    assert_eq!(compile_document(&format!("{BESIDE}{comma}{value}")).unwrap_err().code, "E-GEN-AMBIGUOUS");
+    let step = "定义 先取|xq (h : 1 = 1) (i : 1 = 1) : 1 = 1 := h。\n句曰 「〔a〕 得 〔b〕」 := 先取 〔a〕 〔b〕。\n\
+                律曰 甲|jia : 1 = 1 证 := 起 1 = 1 由 换 (同反(1)) 得 (同反(1)) 止。\n";
+    assert_eq!(compile_document(&format!("{BESIDE}{step}")).unwrap_err().code, "E-GEN-AMBIGUOUS");
+}
+
+#[test]
+fn a_refusal_says_what_can_be_done() {
+    let mut wen = Beside::new();
+    for (body, says) in [
+        ("自 x - y - z 至 x 止步", "定读 - 左结合"),
+        ("自 x ⊕ y - z 至 x 止步", "定读 ⊕ 先于 -"),
+    ] {
+        let e = wen.say(false, body).unwrap_err();
+        assert!(e.code == "E-GEN-AMBIGUOUS" && e.msg.contains(says), "`{body}`: {e:?}");
+    }
+    // No parentheses choose the pattern here, so the message must not ask for them.
+    let word = "定义 倍|beib (n : 数) : 数 := n。\n定义 甲|jia (x : 数) : 数 := ";
+    let e = compile_document(&format!("{BESIDE}{word}x ⊕ 倍 x。\n")).unwrap_err();
+    assert!(e.msg.contains("「x ⊕ (倍) x」") && e.msg.contains("换一个词"), "{}", e.msg);
+    compile_document(&format!("{BESIDE}{word}x ⊕ (倍) x。\n")).expect("the word alone is the name");
+}
+
+#[test]
+fn deep_and_long_sentences_are_read_or_refused_in_time() {
+    let mut wen = Beside::new();
+    let wrap = |n: usize, a: &str, s: &str, b: &str| format!("{}{s}{}", a.repeat(n), b.repeat(n));
+    wen.say(false, &wrap(55, "(", "倍 x", ")")).expect("brackets around a pattern");
+    wen.say(false, &wrap(7, "自 数加(", "x", ", x) ⊕ y ⊕ z 至 x 止步")).expect("lists inside patterns");
+    // A slip in the innermost bracket is reported as that.
+    let e = wen.say(false, &wrap(28, "(", "x ⊕", ") 又半")).unwrap_err();
+    assert_eq!(e.code, "E-GEN-SYNTAX", "{}", e.msg);
+    for (prop, body) in [
+        (true, wrap(3000, "若 P 则 ", "Q", "")),
+        (false, wrap(300, "~ ", "倍 x", "")),
+        (true, wrap(40, "(", &wrap(300, "若 P 则 ", "Q", ""), ")")),
+    ] {
+        assert_eq!(wen.say(prop, &body).unwrap_err().code, "E-GEN-DEPTH");
+    }
+}
+
+#[test]
 fn a_word_that_is_also_a_pattern_is_refused_beside_an_operator() {
     let doc = |more: &str, body: &str| {
         compile_document(&format!(

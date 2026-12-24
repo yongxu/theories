@@ -11,6 +11,10 @@ use alloc::rc::Rc;
 /// Most steps taken over one sentence before the parser gives up, saying so.
 const MAX_STEPS: usize = 4_000_000;
 
+/// Most parts read one inside another, over all the brackets of a statement, so that the stack
+/// is not used up. A part inside a pattern, or after a prefix sign, counts as three.
+const MAX_NESTED: usize = 384;
+
 #[derive(Clone, PartialEq)]
 enum Kind {
     /// A name, a number, something in brackets, with the postfix signs that follow it.
@@ -29,12 +33,14 @@ enum Kind {
 }
 
 enum Node {
-    Done(GenTerm),
+    /// Read by the plain parser. `names` are the words standing alone in it, by place.
+    Done { term: GenTerm, names: Vec<usize> },
     /// A form whose own body has several readings, or could not be read to the end.
     Open(ParseError),
     Arrow(Rc<Reading>, Rc<Reading>),
-    /// The body of a notation or pattern, its blanks in order, and what fills them.
-    Filled { body: GenTerm, slots: Vec<String>, by: Vec<Rc<Reading>> },
+    /// The body of a notation or pattern, its blanks in order, and what fills them. If it is
+    /// a pattern, how that is written.
+    Filled { body: GenTerm, slots: Vec<String>, by: Vec<Rc<Reading>>, pattern: Option<String> },
 }
 
 struct Reading {
@@ -49,9 +55,17 @@ struct Reading {
 impl Reading {
     fn parts(&self) -> Vec<&Rc<Reading>> {
         match &self.node {
-            Node::Done(_) | Node::Open(_) => Vec::new(),
+            Node::Done { .. } | Node::Open(_) => Vec::new(),
             Node::Arrow(a, b) => vec![a, b],
             Node::Filled { by, .. } => by.iter().collect(),
+        }
+    }
+
+    /// Where words of patterns stand in it that are read as names.
+    fn names(&self, p: &Parser) -> Vec<usize> {
+        match &self.node {
+            Node::Done { names, .. } => names.iter().copied().filter(|&at| p.names_pattern_word(at)).collect(),
+            _ => self.parts().into_iter().flat_map(|part| part.names(p)).collect(),
         }
     }
 
@@ -63,32 +77,48 @@ impl Reading {
     }
 
     fn term(&self) -> R<GenTerm> {
-        Ok(match &self.node {
-            Node::Done(t) => t.clone(),
-            Node::Open(e) => return Err(e.clone()),
-            Node::Arrow(a, b) => {
-                let mut doms = vec![a.term()?];
-                let mut cod = b.term()?;
-                if let GenTerm::Arrow { doms: inner, cod: inner_cod } = cod {
-                    doms.extend(inner);
-                    cod = *inner_cod;
-                }
-                GenTerm::Arrow { doms, cod: Box::new(cod) }
-            }
-            Node::Filled { body, slots, by } => {
-                let mut env = BTreeMap::new();
-                for (slot, part) in slots.iter().zip(by) {
-                    env.insert(slot.clone(), part.term()?);
-                }
-                instantiate_template(body, &env)
-            }
-        })
+        let mut inside = Vec::new();
+        for part in self.parts() {
+            inside.push(part.term()?);
+        }
+        self.join(inside)
     }
 
-    /// The sentence with parentheses that leave it this one reading.
+    /// The term, from the terms of its parts.
+    #[inline(never)]
+    fn join(&self, mut inside: Vec<GenTerm>) -> R<GenTerm> {
+        match &self.node {
+            Node::Done { term, .. } => Ok(term.clone()),
+            Node::Open(e) => Err(e.clone()),
+            Node::Arrow(..) => {
+                let mut cod = inside.pop().unwrap();
+                if let GenTerm::Arrow { doms: inner, cod: inner_cod } = cod {
+                    inside.extend(inner);
+                    cod = *inner_cod;
+                }
+                Ok(GenTerm::Arrow { doms: inside, cod: Box::new(cod) })
+            }
+            Node::Filled { body, slots, .. } => {
+                let env: BTreeMap<_, _> = slots.iter().cloned().zip(inside).collect();
+                Ok(instantiate_template(body, &env))
+            }
+        }
+    }
+
+    /// The sentence with parentheses that show this reading. A word of a pattern that is read
+    /// as a name stands in parentheses of its own.
     fn text(&self, p: &Parser) -> String {
         let mut out = String::new();
         let mut from = self.start;
+        if let Node::Done { names, .. } = &self.node {
+            let mut text = String::new();
+            for &at in names.iter().filter(|&&at| p.names_pattern_word(at)) {
+                text = format!("{text} {} ({})", p.slice_text(from, at), p.slice_text(at, at + 1));
+                from = at + 1;
+            }
+            let text = format!("{text} {}", p.slice_text(from, self.end));
+            return String::from(text.trim());
+        }
         let mut add = |piece: String| {
             if !piece.is_empty() {
                 out.push_str(if out.is_empty() { "" } else { " " });
@@ -98,7 +128,7 @@ impl Reading {
         for part in self.parts() {
             add(p.slice_text(from, part.start));
             let inside = part.text(p);
-            add(if self.shows_bare(part, p) { inside } else { format!("({inside})") });
+            add(if self.shows_bare(part, p) || inside.starts_with('(') && part.end == part.start + 1 { inside } else { format!("({inside})") });
             from = part.end;
         }
         add(p.slice_text(from, self.end));
@@ -122,9 +152,50 @@ impl Reading {
     }
 }
 
+/// The smallest part that `a` and `b`, two readings of the same words, read differently.
+fn differ<'r>(a: &'r Rc<Reading>, b: &'r Rc<Reading>) -> (&'r Rc<Reading>, &'r Rc<Reading>) {
+    let (inside_a, inside_b) = (a.parts(), b.parts());
+    let same_cut = a.kind == b.kind
+        && inside_a.len() == inside_b.len()
+        && inside_a.iter().zip(&inside_b).all(|(x, y)| (x.start, x.end) == (y.start, y.end));
+    let deeper = inside_a.into_iter().zip(inside_b).find(|(x, y)| !Rc::ptr_eq(x, y));
+    match deeper {
+        Some((x, y)) if same_cut => differ(x, y),
+        _ => (a, b),
+    }
+}
+
 type Cell = Rc<Vec<Rc<Reading>>>;
 /// The ways to read the rest of a pattern: does the last blank end in a form, and the blanks.
 type Fills = Rc<Vec<(bool, Vec<Rc<Reading>>)>>;
+
+/// The readings of `toks[start..end]` met so far.
+struct Found {
+    start: usize,
+    end: usize,
+    readings: Vec<Rc<Reading>>,
+}
+
+impl Found {
+    fn add(&mut self, kind: Kind, tail: bool, node: Node) {
+        if self.readings.iter().filter(|r| r.kind == kind && r.tail == tail).count() < 2 {
+            self.readings.push(Rc::new(Reading { kind, start: self.start, end: self.end, tail, node }));
+        }
+    }
+}
+
+fn filled(note: &OpNotation, by: Vec<Rc<Reading>>) -> Node {
+    Node::Filled { body: note.body.clone(), slots: note.slots.clone(), by, pattern: None }
+}
+
+/// Of the ways that end in a form, two; and two of the others.
+fn keep_two(found: &mut Vec<(bool, Vec<Rc<Reading>>)>) {
+    let mut kept = [0, 0];
+    found.retain(|(tail, _)| {
+        kept[usize::from(*tail)] += 1;
+        kept[usize::from(*tail)] <= 2
+    });
+}
 
 struct Sentence<'p, 'a> {
     p: &'p Parser<'a>,
@@ -164,17 +235,46 @@ impl<'a> Parser<'a> {
                 };
                 // Two of different kinds show best where the difference lies.
                 let b = clear.iter().find(|r| r.kind != a.kind).unwrap_or(&second);
+                let (one, other) = differ(a, b);
+                let advice = self.advice(one, other);
+                let (a, b) = (a.text(self), b.text(self));
+                let two = if a == b { format!("「{a}」") } else { format!("如「{a}」与「{b}」") };
                 Err(ParseError::new(
                     "E-GEN-AMBIGUOUS",
                     self.base_offset + self.toks[start].start,
-                    format!(
-                        "规则 A1 拒收：这一句不止一种读法，如「{}」与「{}」。请照本意加括号",
-                        a.text(self),
-                        b.text(self)
-                    ),
+                    format!("规则 A1 拒收：这一句不止一种读法，{two}。{advice}"),
                 ))
             }
         }
+    }
+
+    /// What to do about two readings of the same words.
+    fn advice(&self, a: &Reading, b: &Reading) -> String {
+        for (r, s) in [(a, b), (b, a)] {
+            let Node::Filled { pattern: Some(pattern), .. } = &r.node else { continue };
+            if let Some(&at) = s.names(self).first() {
+                let word = self.slice_text(at, at + 1);
+                return format!(
+                    "「{word}」是句式「{pattern}」里的词，又另有定义：写作「({word})」就只指后者；若要用这个句式，请换一个词"
+                );
+            }
+            if a.text(self) == b.text(self) {
+                return format!("它既合句式「{pattern}」，又合另一种写法，加括号分不开，请换一个词或符号");
+            }
+        }
+        if let (Kind::Infix(p), Kind::Infix(q)) = (&a.kind, &b.kind) {
+            if p == q && self.prec.assoc_of(p).is_none() {
+                return format!("请照本意加括号，或先写「定读 {p} 左结合。」或「定读 {p} 右结合。」");
+            }
+            if p != q && self.prec.may_be_child(p, q, true) && self.prec.may_be_child(q, p, true) {
+                return format!("请照本意加括号，或先写「定读 {p} 先于 {q}。」或「定读 {q} 先于 {p}。」");
+            }
+        }
+        String::from("请照本意加括号")
+    }
+
+    fn names_pattern_word(&self, at: usize) -> bool {
+        token_lit(&self.toks[at].tok).is_some_and(|w| self.is_pattern_word(w))
     }
 
     /// Does `toks[start..end]` hold, outside brackets, a word of some pattern, or a form right
@@ -200,7 +300,7 @@ impl<'a> Parser<'a> {
     }
 
     /// For each of `toks[start..end]`: is it outside all brackets opened there?
-    fn outside_brackets(&self, start: usize, end: usize) -> Vec<bool> {
+    pub(super) fn outside_brackets(&self, start: usize, end: usize) -> Vec<bool> {
         let mut depth = 0usize;
         let mut outside = Vec::new();
         for t in &self.toks[start..end] {
@@ -223,14 +323,15 @@ impl<'a> Parser<'a> {
 impl<'p, 'a> Sentence<'p, 'a> {
     fn step(&mut self) -> R<()> {
         self.steps += 1;
-        if self.steps > MAX_STEPS {
-            return Err(ParseError::new(
-                "E-GEN-DEPTH",
-                self.p.base_offset + self.p.toks[self.start].start,
-                "这一句太长，未能逐一读完各种读法，请加括号或拆开",
-            ));
-        }
-        Ok(())
+        if self.steps > MAX_STEPS { Err(self.too_long()) } else { Ok(()) }
+    }
+
+    fn too_long(&self) -> ParseError {
+        ParseError::new(
+            "E-GEN-DEPTH",
+            self.p.base_offset + self.p.toks[self.start].start,
+            "这一句太长或套得太深，未能逐一读完各种读法，请加括号或拆开",
+        )
     }
 
     fn word(&self, at: usize) -> Option<&'p str> {
@@ -242,53 +343,79 @@ impl<'p, 'a> Sentence<'p, 'a> {
         if let Some(known) = self.cells.get(&(i, j)) {
             return Ok(known.clone());
         }
-        let mut found: Vec<Rc<Reading>> = Vec::new();
+        let mut found = Found { start: i, end: j, readings: Vec::new() };
         if i < j {
-            self.read_new(i, j, &mut found)?;
+            self.inside(1, |s| s.read_new(i, j, &mut found))?;
         }
-        let cell = Rc::new(found);
+        let cell = Rc::new(found.readings);
         self.cells.insert((i, j), cell.clone());
         Ok(cell)
     }
 
-    fn read_new(&mut self, i: usize, j: usize, found: &mut Vec<Rc<Reading>>) -> R<()> {
-        let p = self.p;
-        let notes = p.notations;
-        let mut add = |kind: Kind, tail: bool, node: Node| {
-            if found.iter().filter(|r| r.kind == kind && r.tail == tail).count() < 2 {
-                found.push(Rc::new(Reading { kind, start: i, end: j, tail, node }));
-            }
-        };
-        if p.form_starts(i, j) {
-            match p.read_blank(i, j) {
-                Ok(Some(t)) => add(Kind::Form, true, Node::Done(t)),
+    fn inside(&mut self, cost: usize, read: impl FnOnce(&mut Self) -> R<()>) -> R<()> {
+        let nested = &self.p.shared.nested;
+        if nested.get() + cost > MAX_NESTED {
+            return Err(self.too_long());
+        }
+        nested.set(nested.get() + cost);
+        let done = read(self);
+        self.p.shared.nested.set(self.p.shared.nested.get() - cost);
+        done
+    }
+
+    fn read_new(&mut self, i: usize, j: usize, found: &mut Found) -> R<()> {
+        if self.p.form_starts(i, j) {
+            match self.p.read_blank(i, j) {
+                Ok(Some(term)) => found.add(Kind::Form, true, Node::Done { term, names: Vec::new() }),
                 Ok(None) => {}
-                Err(e) => add(Kind::Form, true, Node::Open(e)),
+                Err(e) => found.add(Kind::Form, true, Node::Open(e)),
             }
             return Ok(());
         }
-        let filled = |note: &OpNotation, by| Node::Filled { body: note.body.clone(), slots: note.slots.clone(), by };
+        self.inside(2, |s| s.read_applied(i, j, found))?;
+        self.read_postfix(i, j, found)?;
+        self.read_infix(i, j, found)?;
+        self.inside(2, |s| s.read_patterns(i, j, found))
+    }
 
-        if let Some(note) = self.word(i).and_then(|w| notes.get_prefix(w)) {
+    // Each kind is read by a function of its own, so that a part inside a part inside a part
+    // carries along only what its own kind needs.
+
+    /// An application, or a prefix sign and what it takes.
+    #[inline(never)]
+    fn read_applied(&mut self, i: usize, j: usize, found: &mut Found) -> R<()> {
+        if let Some(note) = self.word(i).and_then(|w| self.p.notations.get_prefix(w)) {
             for r in self.read(i + 1, j)?.iter() {
                 if !matches!(r.kind, Kind::Infix(_) | Kind::Arrow) {
-                    add(Kind::Prefix, r.tail, filled(note, vec![r.clone()]));
+                    found.add(Kind::Prefix, r.tail, filled(note, vec![r.clone()]));
                 }
             }
-        } else if let Some((kind, term)) = self.applied(i, j)? {
-            add(kind, false, Node::Done(term));
+        } else if let Some((kind, term, names)) = self.applied(i, j)? {
+            found.add(kind, false, Node::Done { term, names });
         }
-        if let Some(note) = self.word(j - 1).filter(|_| j - 1 > i).and_then(|w| notes.get_postfix(w)) {
+        Ok(())
+    }
+
+    /// A postfix sign after more than one item.
+    #[inline(never)]
+    fn read_postfix(&mut self, i: usize, j: usize, found: &mut Found) -> R<()> {
+        if let Some(note) = self.word(j - 1).filter(|_| j - 1 > i).and_then(|w| self.p.notations.get_postfix(w)) {
             for r in self.read(i, j - 1)?.iter() {
                 if matches!(r.kind, Kind::Pattern | Kind::Postfix | Kind::AppliedToList) && !r.tail {
-                    add(Kind::Postfix, false, filled(note, vec![r.clone()]));
+                    found.add(Kind::Postfix, false, filled(note, vec![r.clone()]));
                 }
             }
         }
+        Ok(())
+    }
+
+    /// Two parts joined by an operator or `→`.
+    #[inline(never)]
+    fn read_infix(&mut self, i: usize, j: usize, found: &mut Found) -> R<()> {
         for at in i + 1..j - 1 {
             let Some(word) = self.word(at) else { continue };
-            let arrow = p.toks[at].tok == GenTok::Arrow;
-            let note = notes.get_infix(word).filter(|_| !arrow);
+            let arrow = self.p.toks[at].tok == GenTok::Arrow;
+            let note = self.p.notations.get_infix(word).filter(|_| !arrow);
             if !arrow && note.is_none() {
                 continue;
             }
@@ -301,29 +428,36 @@ impl<'p, 'a> Sentence<'p, 'a> {
                 for b in right.iter() {
                     self.step()?;
                     let Some(note) = note else {
-                        add(Kind::Arrow, b.tail, Node::Arrow(a.clone(), b.clone()));
+                        found.add(Kind::Arrow, b.tail, Node::Arrow(a.clone(), b.clone()));
                         continue;
                     };
-                    let left_ok = !matches!(&a.kind, Kind::Infix(op) if !p.prec.may_be_child(op, word, true));
+                    let left_ok = !matches!(&a.kind, Kind::Infix(op) if !self.p.prec.may_be_child(op, word, true));
                     let right_ok = match &b.kind {
                         Kind::Arrow => false,
-                        Kind::Infix(op) => p.prec.may_be_child(op, word, false),
+                        Kind::Infix(op) => self.p.prec.may_be_child(op, word, false),
                         _ => true,
                     };
                     if left_ok && right_ok {
-                        add(Kind::Infix(word.into()), b.tail, filled(note, vec![a.clone(), b.clone()]));
+                        found.add(Kind::Infix(word.into()), b.tail, filled(note, vec![a.clone(), b.clone()]));
                     }
                 }
             }
         }
-        for (n, tmpl) in notes.mixfix_templates().iter().enumerate() {
+        Ok(())
+    }
+
+    /// A 句曰 pattern.
+    #[inline(never)]
+    fn read_patterns(&mut self, i: usize, j: usize, found: &mut Found) -> R<()> {
+        for (n, tmpl) in self.p.notations.mixfix_templates().iter().enumerate() {
             for (tail, by) in self.fill(n, 0, i, j)?.iter() {
                 let slots = tmpl.parts.iter().filter_map(|part| match part {
                     MixfixPart::Hole(slot) => Some(slot.clone()),
                     MixfixPart::Lit(_) => None,
                 });
-                let node = Node::Filled { body: tmpl.body.clone(), slots: slots.collect(), by: by.clone() };
-                add(Kind::Pattern, *tail, node);
+                let (body, slots) = (tmpl.body.clone(), slots.collect());
+                let node = Node::Filled { body, slots, by: by.clone(), pattern: Some(tmpl.raw_pattern.clone()) };
+                found.add(Kind::Pattern, *tail, node);
             }
         }
         Ok(())
@@ -337,79 +471,80 @@ impl<'p, 'a> Sentence<'p, 'a> {
         }
         self.step()?;
         let parts = &self.p.notations.mixfix_templates()[n].parts;
-        let mut found: Vec<(bool, Vec<Rc<Reading>>)> = Vec::new();
-        let mut add = |tail: bool, by: Vec<Rc<Reading>>| {
-            if found.iter().filter(|f| f.0 == tail).count() < 2 {
-                found.push((tail, by));
-            }
-        };
+        let mut found = Vec::new();
         match (parts.get(at), parts.get(at + 1)) {
-            (None, _) => {
-                if i == j {
-                    add(false, Vec::new());
-                }
-            }
-            (Some(MixfixPart::Lit(lit)), _) => {
-                if i < j && self.word(i) == Some(lit) {
-                    for (tail, by) in self.fill(n, at + 1, i + 1, j)?.iter() {
-                        add(*tail, by.clone());
-                    }
-                }
+            (None, _) if i == j => found.push((false, Vec::new())),
+            (Some(MixfixPart::Lit(lit)), _) if i < j && self.word(i) == Some(lit) => {
+                found = self.fill(n, at + 1, i + 1, j)?.to_vec();
             }
             (Some(MixfixPart::Hole(_)), Some(MixfixPart::Lit(next))) => {
-                for cut in i + 1..j {
-                    if self.word(cut) != Some(next) {
-                        continue;
-                    }
-                    let rest = self.fill(n, at + 2, cut + 1, j)?;
-                    if rest.is_empty() {
-                        continue;
-                    }
-                    for r in self.read(i, cut)?.iter() {
-                        // A form at the very start takes in the whole, pattern and all.
-                        if at == 0 && r.kind == Kind::Form {
-                            continue;
-                        }
-                        for (tail, by) in rest.iter() {
-                            add(*tail, [r.clone()].into_iter().chain(by.iter().cloned()).collect());
-                        }
-                    }
-                }
+                self.fill_up_to(next, (n, at, i, j), &mut found)?;
             }
-            (Some(MixfixPart::Hole(_)), _) => {
-                for r in self.read(i, j)?.iter() {
-                    add(r.tail, vec![r.clone()]);
-                }
+            (Some(MixfixPart::Hole(_)), None) => {
+                found = self.read(i, j)?.iter().map(|r| (r.tail, vec![r.clone()])).collect();
+                keep_two(&mut found);
             }
+            _ => {}
         }
         let fills = Rc::new(found);
         self.fills.insert(key, fills.clone());
         Ok(fills)
     }
 
+    /// The same where `parts[at]` is a blank and the word `next` comes after it.
+    #[inline(never)]
+    fn fill_up_to(
+        &mut self,
+        next: &str,
+        (n, at, i, j): (usize, usize, usize, usize),
+        found: &mut Vec<(bool, Vec<Rc<Reading>>)>,
+    ) -> R<()> {
+        for cut in i + 1..j {
+            if self.word(cut) != Some(next) {
+                continue;
+            }
+            let rest = self.fill(n, at + 2, cut + 1, j)?;
+            if rest.is_empty() {
+                continue;
+            }
+            for r in self.read(i, cut)?.iter() {
+                // A form at the very start takes in the whole, pattern and all.
+                if at == 0 && r.kind == Kind::Form {
+                    continue;
+                }
+                for (tail, by) in rest.iter() {
+                    found.push((*tail, [r.clone()].into_iter().chain(by.iter().cloned()).collect()));
+                }
+            }
+            keep_two(found);
+        }
+        Ok(())
+    }
+
     /// `toks[i..j]` as one item or an application. There is at most one way: arguments and
     /// the postfix signs after each are read from left to right.
-    fn applied(&mut self, i: usize, j: usize) -> R<Option<(Kind, GenTerm)>> {
+    fn applied(&mut self, i: usize, j: usize) -> R<Option<(Kind, GenTerm, Vec<usize>)>> {
         let Some((mut at, mut head)) = self.item(i, j)? else { return Ok(None) };
         let mut args = Vec::new();
         let mut kind = Kind::Item;
+        let mut starts = vec![i];
         while at < j {
             let mut here = self.p.part(at, self.end);
             if !here.can_start_arg() {
                 return Ok(None);
             }
-            if here.at(&GenTok::LParen) && here.has_top_level_comma_in_parens() {
-                here.i += 1;
-                let list = here.parse_list_to_paren();
-                match list {
-                    Ok(mut list) if here.i <= j => args.append(&mut list),
-                    Err(e) if e.leaves_reading_open() => return Err(e),
-                    _ => return Ok(None),
+            match here.parse_list_of_args() {
+                Ok(None) => {}
+                Ok(Some(mut list)) if here.i <= j => {
+                    args.append(&mut list);
+                    at = here.i;
+                    kind = Kind::AppliedToList;
+                    continue;
                 }
-                at = here.i;
-                kind = Kind::AppliedToList;
-                continue;
+                Err(e) if e.leaves_reading_open() => return Err(e),
+                _ => return Ok(None),
             }
+            starts.push(at);
             let Some((next, arg)) = self.item(at, j)? else { return Ok(None) };
             args.push(arg);
             at = next;
@@ -418,7 +553,9 @@ impl<'p, 'a> Sentence<'p, 'a> {
         if !args.is_empty() {
             head = GenTerm::App { head: Box::new(head), args };
         }
-        Ok(Some((kind, head)))
+        // One word and no more: what follows starts another item or is a sign.
+        starts.retain(|&at| matches!(self.atoms.get(&at), Some(Some((end, _))) if *end == at + 1));
+        Ok(Some((kind, head, starts)))
     }
 
     /// The item at `i` with the postfix signs after it, as far as `j`, and where it ends.

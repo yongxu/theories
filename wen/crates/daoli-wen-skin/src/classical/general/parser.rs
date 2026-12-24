@@ -474,6 +474,31 @@ fn opens_form(s: &str) -> bool {
 /// Most blanks of one statement that are read before the parser gives up, saying so.
 const MAX_BLANKS: usize = 1 << 15;
 
+/// Does the form begun by `opener` have `stop` as a separator of its own?
+fn takes(opener: &GenTok, stop: &GenTok) -> bool {
+    let word = match opener {
+        GenTok::Forall | GenTok::Exists => "∀",
+        GenTok::Lambda => "λ",
+        GenTok::Ident(w) => w.as_str(),
+        _ => return false,
+    };
+    let is = |words: &[&str]| matches!(stop, GenTok::Ident(s) | GenTok::Sym(s) if words.contains(&s.as_str()));
+    match word {
+        "∀" | "凡" | "forall" | "存在" | "exists" => *stop == GenTok::Comma,
+        "λ" | "函" | "fun" | "驻" | "fix" => matches!(stop, GenTok::Comma | GenTok::FatArrow | GenTok::MapsTo),
+        "置" | "let" => {
+            matches!(stop, GenTok::Colon | GenTok::Assign | GenTok::Semi | GenTok::Comma) || is(&["为", "in"])
+        }
+        "换" | "逆换" => is(&["得"]),
+        "拆" | "unpack" => {
+            matches!(stop, GenTok::Semi | GenTok::Comma | GenTok::FatArrow | GenTok::MapsTo) || is(&["得", "as"])
+        }
+        "析" | "match" => matches!(stop, GenTok::Colon | GenTok::LBrace) || is(&["归"]),
+        "步证" | "起" => is(&["=", "由", "by", "止"]),
+        _ => false,
+    }
+}
+
 /// What the parsers of one statement and of its parts know together.
 #[derive(Default)]
 struct Shared {
@@ -484,6 +509,11 @@ struct Shared {
     /// has no reading. Every cut of every pattern meets the same blanks again, so each is
     /// read once.
     blanks: RefCell<BTreeMap<(usize, usize, Vec<String>), R<Option<GenTerm>>>>,
+    /// What `parse_part` read from a place with these names given and these stops, up to
+    /// the bracket or `。` that closes all around it, and where it ended.
+    parts: RefCell<BTreeMap<(usize, usize, Vec<String>, String), (usize, R<GenTerm>)>>,
+    /// How many `Sentence::read` are under way, one inside another.
+    nested: core::cell::Cell<usize>,
 }
 
 struct Parser<'a> {
@@ -1240,6 +1270,20 @@ impl<'a> Parser<'a> {
         }
     }
 
+    /// A step `由 换 e` was read from `at` to here. Refuse it if this is also a term
+    /// `换 a 得 b`, which would be the proof of the step.
+    fn refuse_term_as_step(&mut self, at: usize) -> R<()> {
+        if self.read_blank(at, self.i)?.is_none() {
+            return Ok(());
+        }
+        self.i = self.toks.len();
+        Err(ParseError::new(
+            "E-GEN-AMBIGUOUS",
+            self.base_offset + self.toks[at].start,
+            "规则 A1 拒收：这一步的根据可读作按等式换写，又可读作「换 … 得 …」这一项，请加括号",
+        ))
+    }
+
     /// Parse `起 e0 = e1 [由 (展 | 逆 <pf> | 换 <eq> | 逆换 <eq> | <pf>)] ... 止`.
     fn parse_eq_chain(&mut self) -> R<GenTerm> {
         self.expect_kw_ident("起", "步证起点「起」")?;
@@ -1255,19 +1299,25 @@ impl<'a> Parser<'a> {
                 if self.at_ident("展") && self.is_eq_step_end_at(self.i + 1) {
                     self.i += 1;
                     EqJustification::DefEq
-                } else if self.eat_ident("逆换") {
+                } else if self.at_ident("逆换") {
+                    let at = self.i;
+                    self.i += 1;
                     let eq = self.parse_expr_until_ident_or_sym(
                         &["止"],
                         &["="],
                         &[GenTok::Stop, GenTok::RBrace],
                     )?;
+                    self.refuse_term_as_step(at)?;
                     EqJustification::Rewrite { eq, reverse: true }
-                } else if self.eat_ident("换") {
+                } else if self.at_ident("换") {
+                    let at = self.i;
+                    self.i += 1;
                     let eq = self.parse_expr_until_ident_or_sym(
                         &["止"],
                         &["="],
                         &[GenTok::Stop, GenTok::RBrace],
                     )?;
+                    self.refuse_term_as_step(at)?;
                     EqJustification::Rewrite { eq, reverse: false }
                 } else if self.at_ident("逆") {
                     self.refuse_two_meanings("逆", "倒转等式", true)?;
@@ -1440,7 +1490,7 @@ impl<'a> Parser<'a> {
         let mut operand_labels = Vec::new();
         let mut ops = Vec::new();
         let start_tok = self.i;
-        let first = self.parse_prefix_app_term(&[GenTok::Stop])?;
+        let first = self.parse_prefix_app_term(&[GenTok::Stop], &[], &[])?;
         let end_tok = self.i;
         operand_labels.push(self.slice_text(start_tok, end_tok));
         operands.push(first);
@@ -1448,7 +1498,7 @@ impl<'a> Parser<'a> {
             ops.push(sym);
             self.i += 1;
             let s = self.i;
-            let rhs = self.parse_prefix_app_term(&[GenTok::Stop])?;
+            let rhs = self.parse_prefix_app_term(&[GenTok::Stop], &[], &[])?;
             let e = self.i;
             operand_labels.push(self.slice_text(s, e));
             operands.push(rhs);
@@ -1635,70 +1685,90 @@ impl<'a> Parser<'a> {
         self.parse_part(stops, idents, syms, &[])
     }
 
-    /// Read the part of a form that ends at the first of these stops. The form can go on
-    /// after it at one of `idents`, `syms` and `goes_on`; at another stop it is broken off.
+    /// Read the part at hand as far as one of the stops. `goes_on` are the stops after which
+    /// the text can go on (any of `idents` and `syms` can be, too).
+    ///
+    /// A stop may instead belong to the part: a pattern has the same word, or a form begun in
+    /// the part takes it, as ∀ does its `，`. So each place where the part may end is tried,
+    /// and one place must be left. What was read, or why not, is kept: the readings of
+    /// a sentence meet the same brackets many times.
     fn parse_part(&mut self, stops: &[GenTok], idents: &[&str], syms: &[&str], goes_on: &[GenTok]) -> R<GenTerm> {
-        let start = self.i;
-        let end = self.find_span_end(start, stops, idents, syms);
-        let read = self.parse_expr_bounded(stops, idents, syms);
-        self.or_further(start, end, read, stops, idents, syms, goes_on)
+        let edge = self.find_span_end(self.i, &[GenTok::Stop], &[], &[]);
+        let place = (self.i, edge, self.shared.given.borrow().clone(), format!("{stops:?}{idents:?}{syms:?}"));
+        let known = self.shared.parts.borrow().get(&place).cloned();
+        let (end, read) = match known {
+            Some(known) => known,
+            None => {
+                let read = self.parse_part_new(stops, idents, syms, goes_on);
+                // What stands around an open part is not read: nobody knows how far it goes.
+                if matches!(&read, Err(e) if e.leaves_reading_open()) {
+                    self.i = self.toks.len();
+                }
+                self.shared.parts.borrow_mut().insert(place, (self.i, read.clone()));
+                (self.i, read)
+            }
+        };
+        self.i = end;
+        read
     }
 
-    /// `toks[start..end]` was read as `read`, up to a word or sign that ends this part. If
-    /// a pattern has the same word or sign inside it, the part may also end further on: it
-    /// ends where it can be read, and if that is in two places nobody knows which is meant.
-    /// (The `=` of a 步证, its one entry in `syms`, always ends its part.)
-    #[allow(clippy::too_many_arguments)]
-    fn or_further(
+    fn parse_part_new(
         &mut self,
-        start: usize,
-        end: usize,
-        read: R<GenTerm>,
         stops: &[GenTok],
         idents: &[&str],
         syms: &[&str],
         goes_on: &[GenTok],
     ) -> R<GenTerm> {
-        let in_pattern = |at: usize| {
-            let lit = self.toks.get(at).and_then(|t| token_lit(&t.tok));
-            lit.is_some_and(|l| self.is_pattern_word(l) && !syms.contains(&l))
-        };
-        // What stands around an open part is not read, so nobody knows how far it goes.
-        if matches!(&read, Err(e) if e.leaves_reading_open()) {
-            self.i = self.toks.len();
-            return read;
-        }
-        let mut whole = (read.is_ok() && self.i == end).then_some(end);
-        let mut read = read;
-        let mut cut = end;
-        while in_pattern(cut) {
-            cut = self.find_span_end(cut + 1, stops, idents, syms);
+        let start = self.i;
+        let mut cut = self.find_span_end(start, stops, idents, syms);
+        let mut found = None;
+        loop {
+            if let Some(term) = self.read_blank(start, cut)? {
+                if found.is_some() {
+                    return Err(ParseError::new(
+                        "E-GEN-AMBIGUOUS",
+                        self.base_offset + self.toks[start].start,
+                        "规则 A1 拒收：句式里的词或符号又可结束这一段，这一段止于何处有两种读法，请加括号",
+                    ));
+                }
+                found = Some((cut, term));
+            }
+            if !self.may_belong_to_part(start, cut, syms) {
+                break;
+            }
+            // A stop that opens a bracket belongs to the part with the whole bracket.
+            let mut from = cut + 1;
+            if self.toks[cut].tok == GenTok::LBrace {
+                from = self.find_span_end(from, &[], &[], &[]) + 1;
+            }
+            cut = self.find_span_end(from, stops, idents, syms);
             if cut >= self.toks.len() || !self.is_stop(cut, goes_on, idents, syms) {
                 break;
             }
-            let further = match self.read_blank(start, cut) {
-                Ok(Some(t)) => t,
-                Ok(None) => continue,
-                Err(e) => {
-                    self.i = self.toks.len();
-                    return Err(e);
-                }
-            };
-            if whole.is_some() {
-                self.i = self.toks.len();
-                return Err(ParseError::new(
-                    "E-GEN-AMBIGUOUS",
-                    self.base_offset + self.toks[start].start,
-                    "规则 A1 拒收：句式里的词或符号又可结束这一段，这一段止于何处有两种读法，请加括号",
-                ));
-            }
-            (whole, read) = (Some(cut), Ok(further));
         }
-        if let Some(at) = whole {
-            self.i = at;
+        if let Some((end, term)) = found {
+            self.i = end;
+            return Ok(term);
         }
-        read
+        // It cannot be read to a stop. Read as far as it goes, to say what is wrong or let
+        // the caller say what is missing.
+        let term = self.parse_expr_bounded(stops, idents, syms)?;
+        if self.at_stop_set(stops, idents, syms) && self.read_blank(start, self.i)?.is_none() {
+            return self.err("E-GEN-SYNTAX", "这一段照语法读不通，请加括号");
+        }
+        Ok(term)
     }
+
+    /// Can the stop at `cut` be inside the part begun at `start`?
+    fn may_belong_to_part(&self, start: usize, cut: usize, syms: &[&str]) -> bool {
+        let Some(stop) = self.toks.get(cut).map(|t| &t.tok) else { return false };
+        if token_lit(stop).is_some_and(|l| self.is_pattern_word(l) && !syms.contains(&l)) {
+            return true;
+        }
+        let outside = self.outside_brackets(start, cut);
+        (start..cut).any(|at| outside[at - start] && takes(&self.toks[at].tok, stop))
+    }
+
 
     fn parse_expr_bounded(
         &mut self,
@@ -1715,12 +1785,15 @@ impl<'a> Parser<'a> {
         r
     }
 
-    fn parse_expr_inner(
+    /// A form that takes in all that follows it, if one starts here. It is apart from
+    /// `parse_expr_inner` so that brackets inside brackets do not carry its variables along.
+    #[inline(never)]
+    fn parse_form(
         &mut self,
         stops: &[GenTok],
         stop_idents: &[&str],
         stop_syms: &[&str],
-    ) -> R<GenTerm> {
+    ) -> R<Option<GenTerm>> {
         // 1. Binder forms: ∀ / 凡, ∃ / 存在, λ / fun / 函, let / 置, fix / 驻, 步证 / 起, 换 / 逆换, 拆
         if self.eat(&GenTok::Forall) || self.eat_ident("凡") || self.eat_ident("forall") {
             let binders = self.parse_quant_binders()?;
@@ -1729,7 +1802,7 @@ impl<'a> Parser<'a> {
             }
             self.eat(&GenTok::Comma);
             let body = self.parse_expr_bounded(stops, stop_idents, stop_syms)?;
-            return Ok(GenTerm::Forall { binders, body: Box::new(body) });
+            return Ok(Some(GenTerm::Forall { binders, body: Box::new(body) }));
         }
         if self.eat(&GenTok::Exists) || self.eat_ident("存在") || self.eat_ident("exists") {
             let binders = self.parse_quant_binders()?;
@@ -1751,7 +1824,7 @@ impl<'a> Parser<'a> {
                     ],
                 }
             });
-            return Ok(folded);
+            return Ok(Some(folded));
         }
         if self.eat(&GenTok::Lambda) || self.eat_ident("fun") || self.eat_ident("函") {
             let binders = self.parse_lambda_binders()?;
@@ -1762,7 +1835,7 @@ impl<'a> Parser<'a> {
                 self.eat(&GenTok::Comma);
             }
             let body = self.parse_expr_bounded(stops, stop_idents, stop_syms)?;
-            return Ok(GenTerm::Fun { binders, body: Box::new(body) });
+            return Ok(Some(GenTerm::Fun { binders, body: Box::new(body) }));
         }
         if self.eat_ident("let") || self.eat_ident("置") {
             let name = self.bind_ident("局部变量名")?;
@@ -1777,12 +1850,12 @@ impl<'a> Parser<'a> {
             }
             self.give(&name);
             let body = self.parse_expr_bounded(stops, stop_idents, stop_syms)?;
-            return Ok(GenTerm::Let {
+            return Ok(Some(GenTerm::Let {
                 name,
                 ty: Box::new(ty),
                 val: Box::new(val),
                 body: Box::new(body),
-            });
+            }));
         }
         if self.eat_ident("驻") || self.eat_ident("fix") {
             self.expect(&GenTok::LParen, "`(`")?;
@@ -1795,7 +1868,7 @@ impl<'a> Parser<'a> {
                 self.eat(&GenTok::Comma);
             }
             let body = self.parse_expr_bounded(stops, stop_idents, stop_syms)?;
-            return Ok(GenTerm::Fix { name, ty: Box::new(ty), body: Box::new(body) });
+            return Ok(Some(GenTerm::Fix { name, ty: Box::new(ty), body: Box::new(body) }));
         }
         if self.eat_ident("步证") {
             let braced = self.eat(&GenTok::LBrace);
@@ -1803,10 +1876,10 @@ impl<'a> Parser<'a> {
             if braced {
                 self.expect(&GenTok::RBrace, "`}`")?;
             }
-            return Ok(c);
+            return Ok(Some(c));
         }
         if self.at_ident("起") {
-            return self.parse_eq_chain();
+            return self.parse_eq_chain().map(Some);
         }
         if self.eat_ident("换") {
             let eq = self.parse_expr_slice_until_ident(stops, &["得"], "换")?;
@@ -1814,11 +1887,11 @@ impl<'a> Parser<'a> {
                 return self.err("E-GEN-SYNTAX", "换 后须写「得 <目标项>」");
             }
             let body = self.parse_expr_bounded(stops, stop_idents, stop_syms)?;
-            return Ok(GenTerm::Rewrite {
+            return Ok(Some(GenTerm::Rewrite {
                 eq: Box::new(eq),
                 reverse: false,
                 body: Box::new(body),
-            });
+            }));
         }
         if self.eat_ident("逆换") {
             let eq = self.parse_expr_slice_until_ident(stops, &["得"], "逆换")?;
@@ -1826,11 +1899,11 @@ impl<'a> Parser<'a> {
                 return self.err("E-GEN-SYNTAX", "逆换 后须写「得 <目标项>」");
             }
             let body = self.parse_expr_bounded(stops, stop_idents, stop_syms)?;
-            return Ok(GenTerm::Rewrite {
+            return Ok(Some(GenTerm::Rewrite {
                 eq: Box::new(eq),
                 reverse: true,
                 body: Box::new(body),
-            });
+            }));
         }
         if self.eat_ident("拆") || self.eat_ident("unpack") {
             let scrutinee = self.parse_expr_slice_until_ident(stops, &["得", "as"], "拆/unpack")?;
@@ -1855,11 +1928,11 @@ impl<'a> Parser<'a> {
                 self.eat(&GenTok::Comma);
             }
             let body = self.parse_expr_bounded(stops, stop_idents, stop_syms)?;
-            return Ok(GenTerm::Unpack {
+            return Ok(Some(GenTerm::Unpack {
                 scrutinee: Box::new(scrutinee),
                 binders,
                 body: Box::new(body),
-            });
+            }));
         }
 
         // Dependent arrow or maps-to shorthand: `(x : A) → B`, `{x : A} → B`, or `(x : A) ↦ body`
@@ -1872,52 +1945,50 @@ impl<'a> Parser<'a> {
             let binders = self.parse_param_list()?;
             if self.eat(&GenTok::Arrow) {
                 let body = self.parse_expr_bounded(stops, stop_idents, stop_syms)?;
-                return Ok(GenTerm::Forall { binders, body: Box::new(body) });
+                return Ok(Some(GenTerm::Forall { binders, body: Box::new(body) }));
             }
             if self.eat(&GenTok::MapsTo) || self.eat(&GenTok::FatArrow) {
                 let body = self.parse_expr_bounded(stops, stop_idents, stop_syms)?;
-                return Ok(GenTerm::Fun { binders, body: Box::new(body) });
+                return Ok(Some(GenTerm::Fun { binders, body: Box::new(body) }));
             }
             self.i = save;
             self.shared.given.borrow_mut().truncate(given);
         }
+        Ok(None)
+    }
 
+    fn parse_expr_inner(
+        &mut self,
+        stops: &[GenTok],
+        stop_idents: &[&str],
+        stop_syms: &[&str],
+    ) -> R<GenTerm> {
+        if let Some(form) = self.parse_form(stops, stop_idents, stop_syms)? {
+            return Ok(form);
+        }
         // Where the plain parser may miss a reading, count the readings of the whole part.
         let start = self.i;
         let end = self.find_span_end(start, stops, stop_idents, stop_syms);
-        let count = start < end && self.needs_all_readings(start, end);
-        if count {
+        if start < end && self.needs_all_readings(start, end) {
             if let Some(term) = self.read_sentence(start, end)? {
                 self.i = end;
                 return Ok(term);
             }
         }
-        let read = self.parse_arrow_expr(stops, stop_idents, stop_syms)?;
-        // It may stop before the end, and leave the rest to whoever asked for it.
-        if count && self.i < end {
-            self.read_sentence(start, self.i)?;
-        }
-        Ok(read)
+        self.parse_arrow_expr(stops, stop_idents, stop_syms)
     }
 
-    /// Parse a sub-expression by slicing tokens strictly up to a matching
-    /// top-level delimiter keyword (e.g., `得` / `as` in `拆` or `得` in `换`/`逆换`)
-    /// so juxtaposition application never swallows the delimiter keyword as an argument.
+    /// The part up to a delimiter word such as the `得` of `拆` and `换`.
     fn parse_expr_slice_until_ident(
         &mut self,
         stops: &[GenTok],
         stop_idents: &[&str],
         label: &str,
     ) -> R<GenTerm> {
-        let start = self.i;
-        let end = self.find_span_end(start, stops, stop_idents, &[]);
-        if start >= end {
+        if self.find_span_end(self.i, stops, stop_idents, &[]) == self.i {
             return self.err("E-GEN-SYNTAX", format!("{label} 后缺少表达式"));
         }
-        let mut sub = self.part(start, end);
-        let read = sub.parse_expr_bounded(&[], &[], &[]);
-        self.i = sub.i;
-        let expr = self.or_further(start, end, read, stops, stop_idents, &[], &[])?;
+        let expr = self.parse_part(stops, stop_idents, &[], &[])?;
         if !self.at_stop_set(stops, stop_idents, &[]) {
             return self.err("E-GEN-SYNTAX", format!("{label} 表达式未完整解析"));
         }
@@ -1981,15 +2052,20 @@ impl<'a> Parser<'a> {
 
     /// Does `(x : A) →`, `{x : A} →` or the same with `↦` or `=>` start at `at`?
     fn binders_then_arrow(&self, at: usize, end: usize) -> bool {
-        let close = match self.toks[at].tok {
-            GenTok::LParen => GenTok::RParen,
-            _ => GenTok::RBrace,
-        };
-        let open = self.toks[at].tok.clone();
         let mut j = at;
         let mut any = false;
-        while j < end && self.toks[j].tok == open && self.part(j, end).looks_like_binder_group(open.clone(), close.clone()) {
-            j = self.find_span_end(j + 1, &[close.clone()], &[], &[]) + 1;
+        while j < end {
+            let open = self.toks[j].tok.clone();
+            let close = match open {
+                GenTok::LParen => GenTok::RParen,
+                GenTok::LBrace => GenTok::RBrace,
+                GenTok::LBracket if any => GenTok::RBracket,
+                _ => break,
+            };
+            if open != GenTok::LBracket && !self.part(j, end).looks_like_binder_group(open, close.clone()) {
+                break;
+            }
+            j = self.find_span_end(j + 1, &[close], &[], &[]) + 1;
             any = true;
         }
         any && j < end && matches!(self.toks[j].tok, GenTok::Arrow | GenTok::MapsTo | GenTok::FatArrow)
@@ -2007,7 +2083,7 @@ impl<'a> Parser<'a> {
             prec: self.prec,
             known_words: self.known_words,
             active_univs: self.active_univs.clone(),
-            depth: self.depth + 1,
+            depth: self.depth,
             allow_slots: self.allow_slots,
         }
     }
@@ -2075,7 +2151,7 @@ impl<'a> Parser<'a> {
         stop_idents: &[&str],
         stop_syms: &[&str],
     ) -> R<GenTerm> {
-        let first = self.parse_prefix_app_term(stops)?;
+        let first = self.parse_prefix_app_term(stops, stop_idents, stop_syms)?;
         let mut operands = vec![first];
         let mut ops = Vec::new();
         while !self.at_stop_set(stops, stop_idents, stop_syms) {
@@ -2084,7 +2160,7 @@ impl<'a> Parser<'a> {
             };
             ops.push(op);
             self.i += 1;
-            operands.push(self.parse_prefix_app_term(stops)?);
+            operands.push(self.parse_prefix_app_term(stops, stop_idents, stop_syms)?);
         }
         if ops.is_empty() {
             return Ok(operands.pop().unwrap());
@@ -2114,7 +2190,7 @@ impl<'a> Parser<'a> {
     }
 
     /// Prefix notations, function application (juxtaposition & `f(a, b)`), and postfix notations.
-    fn parse_prefix_app_term(&mut self, stops: &[GenTok]) -> R<GenTerm> {
+    fn parse_prefix_app_term(&mut self, stops: &[GenTok], stop_idents: &[&str], stop_syms: &[&str]) -> R<GenTerm> {
         // Prefix notation?
         if let Some(sym) = match self.peek() {
             Some(GenTok::Sym(s)) | Some(GenTok::Ident(s)) if self.notations.get_prefix(s).is_some() => {
@@ -2124,7 +2200,9 @@ impl<'a> Parser<'a> {
         } {
             let note = self.notations.get_prefix(&sym).unwrap().clone();
             self.i += 1;
-            let arg = self.parse_prefix_app_term(stops)?;
+            self.enter()?;
+            let arg = self.parse_prefix_app_term(stops, stop_idents, stop_syms)?;
+            self.leave();
             let mut env = BTreeMap::new();
             env.insert(note.slots[0].clone(), arg);
             return Ok(instantiate_template(&note.body, &env));
@@ -2134,11 +2212,9 @@ impl<'a> Parser<'a> {
 
         // Check for juxtaposed application arguments (`f a b`) or call syntax (`f(a, b)`).
         let mut args = Vec::new();
-        while !self.at_stop_set(stops, &[], &[]) && self.can_start_arg() {
-            // If `(` starts a comma-separated arg list `f(a, b)` (adjacent or containing `,`), unpack args.
-            if self.at(&GenTok::LParen) && self.has_top_level_comma_in_parens() {
-                self.i += 1;
-                args.append(&mut self.parse_list_to_paren()?);
+        while !self.at_stop_set(stops, stop_idents, stop_syms) && self.can_start_arg() {
+            if let Some(mut list) = self.parse_list_of_args()? {
+                args.append(&mut list);
                 continue;
             }
             args.push(self.parse_postfix_atom()?);
@@ -2163,6 +2239,22 @@ impl<'a> Parser<'a> {
         }
 
         Ok(head)
+    }
+
+    /// The arguments in `(a, b)`, two or more. `(λ x, x)` has a comma too, but holds one thing
+    /// and is an item like any other: then nothing is read.
+    fn parse_list_of_args(&mut self) -> R<Option<Vec<GenTerm>>> {
+        if !self.has_top_level_comma_in_parens() {
+            return Ok(None);
+        }
+        let start = self.i;
+        self.i += 1;
+        let list = self.parse_list_to_paren()?;
+        if list.len() < 2 {
+            self.i = start;
+            return Ok(None);
+        }
+        Ok(Some(list))
     }
 
     /// `a, b, c)`, after the opening parenthesis.
@@ -2256,6 +2348,27 @@ impl<'a> Parser<'a> {
     }
 
     fn parse_atom(&mut self) -> R<GenTerm> {
+        if !self.at(&GenTok::LParen) {
+            return self.parse_open_atom();
+        }
+        self.i += 1;
+        if self.eat(&GenTok::At) {
+            let name = self.expect_ident("多态项名")?;
+            let mut levels = Vec::new();
+            while !self.at(&GenTok::RParen) {
+                levels.push(self.parse_level()?);
+            }
+            self.expect(&GenTok::RParen, "`)`")?;
+            return Ok(GenTerm::Inst { name, levels });
+        }
+        let inner = self.parse_expr_until(&[GenTok::RParen])?;
+        self.expect(&GenTok::RParen, "`)`")?;
+        Ok(inner)
+    }
+
+    /// An atom that is not in parentheses.
+    #[inline(never)]
+    fn parse_open_atom(&mut self) -> R<GenTerm> {
         let pos = self.pos();
         match self.peek() {
             Some(GenTok::Slot(s)) => {
@@ -2265,21 +2378,6 @@ impl<'a> Parser<'a> {
                 let s = s.clone();
                 self.i += 1;
                 Ok(GenTerm::Slot(s))
-            }
-            Some(GenTok::LParen) => {
-                self.i += 1;
-                if self.eat(&GenTok::At) {
-                    let name = self.expect_ident("多态项名")?;
-                    let mut levels = Vec::new();
-                    while !self.at(&GenTok::RParen) {
-                        levels.push(self.parse_level()?);
-                    }
-                    self.expect(&GenTok::RParen, "`)`")?;
-                    return Ok(GenTerm::Inst { name, levels });
-                }
-                let inner = self.parse_expr_until(&[GenTok::RParen])?;
-                self.expect(&GenTok::RParen, "`)`")?;
-                Ok(inner)
             }
             Some(GenTok::At) => {
                 self.i += 1;
