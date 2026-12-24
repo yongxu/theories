@@ -262,6 +262,19 @@ impl PrecTable {
         }
     }
 
+    /// May `child` stand unbracketed on that side of `parent`? Where 定读 is silent, or says
+    /// 不结合, either may stand under the other, so that such a chain has several readings.
+    pub fn may_be_child(&self, child: &str, parent: &str, left: bool) -> bool {
+        if child != parent {
+            return !self.is_tighter(parent, child);
+        }
+        match self.assoc_of(parent) {
+            Some(Assoc::Left) => left,
+            Some(Assoc::Right) => !left,
+            _ => true,
+        }
+    }
+
     /// Rule A1 chain resolver: enumerate legal binary trees for `ops` (length >= 1)
     /// over `ops.len() + 1` operands. Accepts iff there is EXACLY ONE legal tree.
     pub fn resolve_chain(&self, ops: &[String]) -> Result<GroupTree, PrecError> {

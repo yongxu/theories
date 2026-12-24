@@ -1843,24 +1843,34 @@ const BESIDE: &str = r#"
 定义 原样|same (n : 数) : 数 := n。
 "#;
 
-/// Compile `body` as a number (or, if `prop`, a proposition) after `BESIDE`.
-fn beside(prop: bool, body: &str) -> Result<String, daoli_wen_skin::classical::general::GeneralError> {
-    let mut sess = GeneralSession::with_bootstrap().unwrap();
-    sess.compile(BESIDE).expect("the patterns alone are fine");
-    let sort = if prop { "理境" } else { "数" };
-    sess.compile(&format!(
-        "续篇 BES2 「一问」 「Ask」。\n定义 甲|jia (P : 理境) (Q : 理境) (R : 理境) (f : 数 → 数) \
-         (x : 数) (y : 数) (z : 数) : {sort} := {body}。\n"
-    ))
-    .map(|out| {
+/// Chapters that each say one thing after `BESIDE`. (One session takes the same content only
+/// once.)
+struct Beside(GeneralSession, usize);
+
+impl Beside {
+    fn new() -> Self {
+        let mut sess = GeneralSession::with_bootstrap().unwrap();
+        sess.compile(BESIDE).expect("the patterns alone are fine");
+        Self(sess, 0)
+    }
+
+    /// Compile `body` as a number (or, if `prop`, a proposition) and give its identity.
+    fn say(&mut self, prop: bool, body: &str) -> Result<String, daoli_wen_skin::classical::general::GeneralError> {
+        self.1 += 1;
+        let (n, sort) = (self.1, if prop { "理境" } else { "数" });
+        let out = self.0.compile(&format!(
+            "续篇 ASK{n} 「一问」 「Ask」。\n定义 甲{n}|jia{n} (P : 理境) (Q : 理境) (R : 理境) (f : 数 → 数) \
+             (x : 数) (y : 数) (z : 数) : {sort} := {body}。\n"
+        ))?;
         let asked = out.chapters.last().unwrap();
-        assert_eq!(asked.en_label, "Ask");
-        format!("{:?}", asked.root)
-    })
+        assert_eq!(asked.id, format!("ASK{n}"));
+        Ok(format!("{:?}", asked.root))
+    }
 }
 
 #[test]
 fn a_pattern_beside_an_operator_is_refused() {
+    let mut wen = Beside::new();
     // Each sentence, and the two readings the message has to write out.
     let cases: [(bool, &str, &[&str]); 18] = [
         (false, "倍 x ⊕ y", &["倍 (x ⊕ y)", "(倍 x) ⊕ y"]),
@@ -1872,7 +1882,7 @@ fn a_pattern_beside_an_operator_is_refused() {
         (false, "倍 (x ⊕ y) ⊕ z", &["倍 ((x ⊕ y) ⊕ z)", "(倍 (x ⊕ y)) ⊕ z"]),
         // A sign that is both prefix and infix, whatever 定读 says of it.
         (false, "倍 x ⊗ - y", &["倍 (x ⊗ - y)", "(倍 x) ⊗ - y"]),
-        (true, "x ⊕ y 不及 y ⊕ z", &["(x ⊕ y) 不及 (y ⊕ z)", "x ⊕ (y 不及 y ⊕ z)"]),
+        (true, "x ⊕ y 不及 y ⊕ z", &["(x ⊕ y) 不及 (y ⊕ z)", "x ⊕ (y 不及 (y ⊕ z))"]),
         (true, "P 且 Q → R", &["P 且 (Q → R)", "(P 且 Q) → R"]),
         (true, "P → Q 且 R", &["(P → Q) 且 R", "P → (Q 且 R)"]),
         (true, "若 P 则 Q → R", &["若 P 则 (Q → R)", "(若 P 则 Q) → R"]),
@@ -1880,18 +1890,25 @@ fn a_pattern_beside_an_operator_is_refused() {
         (true, "x = y 且 Q", &["(x = y) 且 Q", "x = (y 且 Q)"]),
         (true, "x 不及 y ⊕ z", &["x 不及 (y ⊕ z)", "(x 不及 y) ⊕ z"]),
         // ∀ reaches to the end of its own blank, not past 则.
-        (true, "若 ∀ (n : 数), P 则 Q → R", &["若 ∀ (n : 数), P 则 (Q → R)", "(若 ∀ (n : 数), P 则 Q) → R"]),
-        (true, "若 (h : P) → Q 则 Q → R", &["若 (h : P) → Q 则 (Q → R)", "(若 (h : P) → Q 则 Q) → R"]),
+        (true, "若 ∀ (n : 数), P 则 Q → R", &["若 (∀ (n : 数), P) 则 (Q → R)", "(若 (∀ (n : 数), P) 则 Q) → R"]),
+        (true, "若 (h : P) → Q 则 Q → R", &["若 ((h : P) → Q) 则 (Q → R)", "(若 ((h : P) → Q) 则 Q) → R"]),
         // Inside a larger part, and inside parentheses, the same.
         (true, "(P 且 Q → R) → R", &["P 且 (Q → R)", "(P 且 Q) → R"]),
     ];
     for (prop, body, readings) in cases {
-        let e = beside(prop, body).err().unwrap_or_else(|| panic!("`{body}` was accepted"));
+        let e = wen.say(prop, body).err().unwrap_or_else(|| panic!("`{body}` was accepted"));
         assert_eq!(e.code, "E-GEN-AMBIGUOUS", "`{body}`: {e:?}");
         for r in readings {
             assert!(e.msg.contains(&format!("「{r}」")), "`{body}` does not show `{r}`: {}", e.msg);
         }
+        // Whoever copies a shown reading is not refused a second time for its form.
+        for shown in e.msg.split_once('如').unwrap().1.split('「').skip(1).map(|s| s.split('」').next().unwrap()) {
+            if let Err(again) = wen.say(prop, shown) {
+                assert!(matches!(again.code, "E-GEN-KERNEL" | "E-GEN-TYPE" | "E-GEN-IMPLICIT"), "`{shown}`: {again:?}");
+            }
+        }
     }
+    let mut wen = Beside::new();
     // With the parentheses of a reading that has a type, the sentence is accepted, and the
     // two readings of one sentence are not the same thing.
     for (prop, a, b) in [
@@ -1901,19 +1918,27 @@ fn a_pattern_beside_an_operator_is_refused() {
         (true, "P 且 (Q → R)", "(P 且 Q) → R"),
         (true, "(¬ P) 且 Q", "¬ (P 且 Q)"),
     ] {
-        let read = |s: &str| beside(prop, s).unwrap_or_else(|e| panic!("`{s}`: {e:?}"));
+        let mut read = |s: &str| wen.say(prop, s).unwrap_or_else(|e| panic!("`{s}`: {e:?}"));
         assert_ne!(read(a), read(b), "`{a}` and `{b}`");
     }
 }
 
 #[test]
 fn a_pattern_with_one_place_for_the_operator_is_accepted() {
+    let (mut wen, mut plain) = (Beside::new(), Beside::new());
     for (prop, body, spelled) in [
         // Between two words of the pattern there is no other way to divide.
         (false, "自 x ⊕ y 至 z 止步", "数加 (数加 x y) z"),
         // After → the reading begins anew, so a pattern can stand there.
         (true, "P → 若 Q 则 R", "P → (Q → R)"),
         (true, "x = y → P → 若 Q 则 R", "x = y → P → (Q → R)"),
+        // A pattern beside an operator, where the pattern is closed or stands last.
+        (false, "x ⊕ 倍 y", "数加 x (数乘 2 y)"),
+        (false, "自 x 至 y 止步 ⊗ z ⊕ x", "数加 (数乘 (数加 x y) z) x"),
+        (false, "~ 倍 x", "数乘 5 (数乘 2 x)"),
+        (true, "P 且 若 Q 则 R", "合 P (Q → R)"),
+        // A form can stand right after an operator, and takes in the rest.
+        (true, "¬ ∀ (n : 数), n = x", "非 (∀ (n : 数), n = x)"),
         // Arguments bind tightest, beside a pattern as beside an operator.
         (false, "倍 f x", "数乘 2 (f x)"),
         (true, "f x 不及 f y", "不逾 (f x) (f y)"),
@@ -1924,9 +1949,9 @@ fn a_pattern_with_one_place_for_the_operator_is_accepted() {
         (true, "P 且 (¬ Q)", "合 P (非 Q)"),
         (true, "P 且 ¬ Q", "合 P (非 Q)"),
     ] {
-        let got = beside(prop, body);
+        let got = wen.say(prop, body);
         let got = got.unwrap_or_else(|e| panic!("`{body}`: {e:?}"));
-        assert_eq!(got, beside(prop, spelled).unwrap(), "`{body}` was misread");
+        assert_eq!(got, plain.say(prop, spelled).unwrap(), "`{body}` was misread");
     }
 }
 
@@ -1961,13 +1986,14 @@ fn a_word_that_is_also_a_pattern_is_refused_beside_an_operator() {
 
 #[test]
 fn a_long_chain_beside_a_pattern_is_refused_for_the_right_reason() {
+    let mut wen = Beside::new();
     let chain = vec!["x"; 80].join(" ⊕ ");
     for (prop, body) in [
         (false, format!("倍 {chain}")),
         (false, format!("{chain} 又半")),
         (true, format!("{chain} 不及 {chain}")),
     ] {
-        let e = beside(prop, &body).unwrap_err();
+        let e = wen.say(prop, &body).unwrap_err();
         assert_eq!(e.code, "E-GEN-AMBIGUOUS", "{}", e.msg);
     }
 }

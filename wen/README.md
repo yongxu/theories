@@ -23,13 +23,13 @@ Ren，2026-12-24（前一段节录）：
 **今天还做不到的：**
 
 - 直接读平常的文言、白话或英文。能读的是固定的语法，加上使用者自己登记的句子模板（句式，`句曰`）。
-- 一句话有几种读法时，把读法全部列出来。只有一串算符的各种加括号法，能用 `问读` 列全；用到句式的还不行：有几种读法就拒收，句式旁有算符时写出其中两种，其他情形多半只说有歧义。
-- 保证从不悄悄替人选读法。固定的次序写在[核心规范](../docs/design/wen-unification/WEN-CORE-SPEC-V1.zh.md)第 4 节，已知的歧义都会拒收，但没有证明再无遗漏。
+- 一句话有几种读法时，把读法全部列出来。现在有几种就拒收，并写出其中两种；只有一串算符的各种加括号法，能用 `问读` 列全。
+- 按意思分辨读法。读法按[核心规范](../docs/design/wen-unification/WEN-CORE-SPEC-V1.zh.md)第 4 节写明的语法来数，多于一种就拒收；它不管哪一种更通情理。
 - 用读者的语言，把一句话的意思用平常的句子说回去。现在能印出中英两种核对稿，不是平常的句子。
 - 让使用者自己加的句式带出新的名字。「对每个 x」（写作 `凡` 或 `∀`）是内置的，使用者还不能自己加这样的句式。
 - 自己编译自己。已存档的 [Wen 3](history/wen3-archive/) 和 [Wen 4.0](history/wen4-archive/README.md) 都曾逐比特重建自己的编译器，但 Wen 4.0 的源文件里有句子被悄悄丢掉：逐比特相同，不等于意思没丢。
 
-*In English:* Wen is meant to describe anything, and to stay open. Writing situations, causes and change is one use; proving as in Lean, a literary Chinese of its own, and one day compiling itself are others. None is the only one. Being able to describe something does not make it true. Not yet possible: reading ordinary prose, listing every reading of a sentence (only the bracketings of an operator chain can be listed, with `问读`), saying a meaning back in plain words, user patterns that introduce a name, a guarantee that no ambiguity is ever settled silently (the known cases are refused), and compiling itself.
+*In English:* Wen is meant to describe anything, and to stay open. Writing situations, causes and change is one use; proving as in Lean, a literary Chinese of its own, and one day compiling itself are others. None is the only one. Being able to describe something does not make it true. Not yet possible: reading ordinary prose, listing every reading of a sentence (only the bracketings of an operator chain can be listed, with `问读`), saying a meaning back in plain words, user patterns that introduce a name, choosing a reading by its sense (readings are counted by the grammar of section 4 of the core spec, and a sentence with more than one is refused), and compiling itself.
 
 ---
 
