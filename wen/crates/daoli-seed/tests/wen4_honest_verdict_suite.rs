@@ -159,7 +159,7 @@ fn a_condition_that_cannot_be_read_is_not_dropped() {
     // A bridge nobody declared carries nothing over.
     let text = CARRY.replace("施拿以我手与石", "令怪石为无名映于石，施拿以我手与怪石");
     let res = carry(&text, given);
-    assert!(!matches!(res.str("verdict"), Some("定" | "闭")), "{res:?}");
+    assert_eq!(res.str("verdict"), Some("未"), "{res:?}");
 }
 
 #[test]
@@ -350,4 +350,123 @@ fn a_field_of_the_wrong_kind_is_an_error() {
     assert_refused(&qmat, "a cell with only its display text");
     let unread = ask(16, r#"{"mode": "diff_ring", "expr": {"op": "nope"}}"#);
     assert_refused(&unread, "an expression we cannot read");
+}
+
+const VESSEL: &str = "\
+立定域曰器，具储属自然数。
+立定域曰手，具力属自然数。
+立定曰壶，属器。
+立定曰我手，属手。
+立定曰守，入靶属器：靶之储同靶之储。
+立定曰取，入靶属器，须靶之储逾零：靶之储同靶之储。
+";
+
+fn assert_open(tail: &str, listed: &str) {
+    let res = read(&format!("{VESSEL}{tail}"));
+    assert_eq!(res.str("verdict"), Some("未"), "{tail}: {res:?}");
+    let open = [res.list("unread_clauses"), res.list("unchecked_claims")].concat();
+    assert!(open.iter().any(|c| json::stringify(c).contains(listed)), "{tail}: {res:?}");
+}
+
+/// Words after the part that was read are listed, and an outcome the author states is compared.
+#[test]
+fn words_after_the_part_that_was_read_are_listed() {
+    for (tail, listed) in [
+        ("施守以壶，然壶已碎。", "然壶已碎"),
+        ("施守以壶，不得定。", "不得定"),
+        ("施守以壶，得悖也。", "得悖也"),
+        ("施守以壶，然壶已碎，得定。", "然壶已碎"),
+        ("施守以壶，物理账得悖，规范账亮愿警。", "算得定"),
+        ("施守以壶，物理账得悖。", "算得定"),
+        ("令甲为壶，而壶已碎。", "而壶已碎"),
+        ("令甲为壶，而壶已碎，施守以甲。", "而壶已碎"),
+        ("令甲为壶，施守以甲，然甲已碎。", "然甲已碎"),
+    ] {
+        assert_open(tail, listed);
+    }
+    for tail in ["施守以壶，得定。", "施守以壶，物理账得定。", "令甲为壶，施守以甲，得定。"] {
+        let res = read(&format!("{VESSEL}{tail}"));
+        assert_eq!(res.str("verdict"), Some("定"), "{tail}: {res:?}");
+    }
+}
+
+#[test]
+fn a_declaration_lists_the_parts_it_could_not_read() {
+    for (tail, listed) in [
+        ("立喻曰舟喻，自手至器，契力，列储。", "列储"),
+        ("立喻曰舟喻，自手至器，契力，量容若干。", "量容若干"),
+        ("立喻曰舟喻，自手至器，契力，映力作储。", "映力作储"),
+        ("立映曰渡。", "渡"),
+        ("立映曰渡，从手至器。", "从手至器"),
+        ("立定曰瓶，属气。", "属气"),
+        ("立定曰瓶，属器，已碎。", "已碎"),
+        // The object is still known to be a 器, so an operator on it is judged on that.
+        ("立定曰瓶，属器，已碎。\n施守以瓶。", "已碎"),
+        ("立定曰瓶，属气。\n施守以瓶。", "属气"),
+    ] {
+        assert_open(tail, listed);
+    }
+    for tail in ["立定曰数，属自然数。", "立喻曰舟喻，自手至器，契力，裂储，量容十分之一。"] {
+        let res = read(&format!("{VESSEL}{tail}"));
+        assert_eq!(res.str("verdict"), Some("定"), "{tail}: {res:?}");
+    }
+}
+
+/// An analogy carries what its source has. It does not fill in a quantity, or a source.
+#[test]
+fn an_analogy_makes_up_no_quantity_and_no_source() {
+    let yu = "立喻曰舟喻，自手至器，契力。\n";
+    for tail in ["令舟象为舟喻喻我手。\n施取以舟象。", "令舟象为舟喻喻无名。"] {
+        let res = read(&format!("{VESSEL}{yu}{tail}"));
+        assert_eq!(res.str("verdict"), Some("未"), "{tail}: {res:?}");
+    }
+    let res = read(&format!("{VESSEL}{yu}令舟象为舟喻喻我手。"));
+    assert_eq!(res.str("verdict"), Some("定"), "{res:?}");
+}
+
+#[test]
+fn a_numeral_is_read_whole_or_not_at_all() {
+    for (gains, want) in [
+        ("一〇与二〇", "未"),
+        ("一二与零", "未"),
+        ("一百五与零", "未"),
+        ("零与五", "定"),
+        ("二分之一与一百零五分之一", "定"),
+        ("一百零五与一", "逾"),
+        ("二十万分之一与三十万", "逾"),
+        ("一十万分之一与二十万零五", "逾"),
+        ("二十万分之一与十九万", "定"),
+        ("十二与十分之一", "逾"),
+    ] {
+        let res = read(&format!("互饲曰甲与乙，增益{gains}。"));
+        assert_eq!(res.str("verdict"), Some(want), "{gains}: {res:?}");
+    }
+}
+
+#[test]
+fn a_condition_in_the_body_is_still_a_condition() {
+    for body in ["，谓须靶之储逾零", "：须靶之储逾零", "，谓增须靶之储逾零"] {
+        let text = format!("{VESSEL}立定曰核，入靶属器{body}。\n施核以壶。");
+        assert_eq!(read(&text).str("verdict"), Some("未"), "{body}");
+        let full = carry(&text, r#"{"壶": {"储": "2"}}"#);
+        assert_eq!(full.str("verdict"), Some("定"), "{body}: {full:?}");
+    }
+    let text = format!("{VESSEL}立定曰核，入靶属器，谓须山高水长。\n施核以壶。");
+    assert_eq!(read(&text).str("verdict"), Some("未"));
+}
+
+#[test]
+fn op_10_reports_an_option_it_does_not_know() {
+    assert_refused(&ask(10, r#"{"text": "立定域曰器。", "yuan_forbid": ["石"]}"#), "yuan_forbid");
+    let text = format!("{VESSEL}施守以壶。");
+    let req = |forbid: &str| {
+        call(10, &V::object(&[
+            ("text", V::from(text.as_str())),
+            ("source", V::from(text.as_str())),
+            ("canon", V::from("05")),
+            ("yuan_forbids", V::Array(vec![V::from(forbid)])),
+        ]))
+    };
+    assert_eq!(req("胡").list("unmatched_forbids"), &[V::from("胡")][..]);
+    assert!(req("壶").list("unmatched_forbids").is_empty());
 }

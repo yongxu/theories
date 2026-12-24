@@ -764,33 +764,70 @@ fn parse_cn_int_small(s: &str) -> Option<u32> {
             _ => None,
         }
     };
-    let mut total: u32 = 0;
+    // Digits need a unit between them, and units fall. A numeral of any other shape is not read:
+    // `一〇` or `一百五` would come out as a different number.
+    let mut myriads: u32 = 0;
+    let mut section: u32 = 0;
     let mut cur: Option<u32> = None;
-    let mut matched_any = false;
+    let mut last_unit: Option<u32> = None;
+    let mut seen_myriad = false;
+    let mut after_unit = false;
+    let mut gap = false;
     for ch in s.chars() {
         if let Some(d) = digit(ch) {
-            cur = Some(d);
-            matched_any = true;
+            if cur.is_some() {
+                return None;
+            }
+            if d == 0 && after_unit {
+                gap = true;
+            } else {
+                cur = Some(d);
+            }
+            after_unit = false;
+            continue;
+        }
+        if ch == '万' {
+            if seen_myriad {
+                return None;
+            }
+            let below = cn_section(section, cur.take(), last_unit, gap, last_unit.is_some())?;
+            myriads = below.checked_mul(10_000)?;
+            (section, last_unit, seen_myriad) = (0, None, true);
         } else {
-            let mult = match ch {
+            let unit = match ch {
                 '十' => 10,
                 '百' => 100,
                 '千' => 1000,
-                '万' => 10000,
                 _ => return None,
             };
-            let factor = cur.take().unwrap_or(1);
-            total = total.checked_add(factor.checked_mul(mult)?)?;
-            matched_any = true;
+            let count = cur.take().unwrap_or(1);
+            if count == 0 || last_unit.is_some_and(|u| unit >= u) {
+                return None;
+            }
+            section = section.checked_add(count * unit)?;
+            last_unit = Some(unit);
         }
+        after_unit = true;
+        gap = false;
     }
-    if let Some(rem) = cur {
-        total = total.checked_add(rem)?;
-    }
-    if matched_any {
-        Some(total)
-    } else {
-        None
+    let rest = cn_section(section, cur, last_unit, gap, last_unit.is_some() || seen_myriad)?;
+    myriads.checked_add(rest)
+}
+
+/// The value of the numeral up to its end or to `万`, if it stops where a numeral can stop.
+fn cn_section(
+    section: u32,
+    last: Option<u32>,
+    last_unit: Option<u32>,
+    gap: bool,
+    started: bool,
+) -> Option<u32> {
+    match last {
+        // `一百五` is a hundred and fifty in speech; `一百零五` says which it is.
+        Some(_) if started && !gap && last_unit != Some(10) => None,
+        Some(d) => section.checked_add(d),
+        None if gap || !started => None,
+        None => Some(section),
     }
 }
 
@@ -963,6 +1000,21 @@ fn record_unread(ws: &mut SessionWorkspace, span: (usize, usize), clause: &str, 
     );
 }
 
+/// The outcome a part of a sentence states: `得X` or `物理账得X`.
+fn stated_outcome(part: &str) -> Option<&str> {
+    let word = part.strip_prefix("物理账").unwrap_or(part).strip_prefix('得')?;
+    ["定", "缺", "悖", "逾", "未"].contains(&word).then_some(word)
+}
+
+/// List every part of a tail that nothing reads. A stated outcome is compared elsewhere.
+fn list_unread_parts(ws: &mut SessionWorkspace, tail: &str) {
+    for part in tail.split('，').map(trim_end_punct) {
+        if !part.is_empty() && part != "规范账亮愿警" && stated_outcome(part).is_none() {
+            ws.unread_clauses.push(part.to_string());
+        }
+    }
+}
+
 /// Run a lowered sentence. If it would pass while naming something nobody declared, it is unread.
 fn run_comb(
     ws: &mut SessionWorkspace,
@@ -986,6 +1038,22 @@ fn run_comb(
     }
     run_action(ws, action);
 }
+
+/// Carriers a text may use without declaring them.
+const CARRIERS: &[&str] = &["自然数", "整数", "有理", "有理数", "然否", "命题", "名物"];
+
+/// Every field an op 10 request may have.
+const UPDATE_KEYS: &[&str] = &[
+    "session_id",
+    "text",
+    "source",
+    "canon",
+    "edit_byte_offset",
+    "valuations",
+    "yuan_forbids",
+    "fuel_quantum",
+    "include_zoom_micro",
+];
 
 /// Optional explicit numeric valuations & normative forbids supplied by `Op 10` JSON.
 #[derive(Clone, Debug, Default, Eq, PartialEq)]
@@ -1285,7 +1353,7 @@ pub fn update_session_text(ws: &mut SessionWorkspace, text: &str, opts: &UpdateO
                 None => (trim_end_punct(rest), None),
             };
             let (name_s, sig_s) = head.split_once("，自").unwrap_or((head, ""));
-            let (src_dom, dst_dom) = sig_s.split_once('至').unwrap_or((sig_s, sig_s));
+            let (src_dom, dst_dom) = sig_s.split_once('至').unwrap_or((sig_s, ""));
             let name = trim_end_punct(name_s).to_string();
             let src = trim_end_punct(src_dom).to_string();
             let dst = trim_end_punct(dst_dom).to_string();
@@ -1300,20 +1368,24 @@ pub fn update_session_text(ws: &mut SessionWorkspace, text: &str, opts: &UpdateO
                     }
                 }
             }
-            write_syms.insert(name.clone());
-            run_action(
-                ws,
-                GlyphAction::DeclareBridge {
-                    glyph: String::from("映"),
-                    span,
-                    bridge: BridgeMorphism {
-                        name,
-                        src_domain: src,
-                        dst_domain: dst,
-                        mediator_field,
+            if [&name, &src, &dst].iter().any(|x| x.is_empty() || x.contains('，')) {
+                record_unread(ws, span, s, "映未言其名或所自所至");
+            } else {
+                write_syms.insert(name.clone());
+                run_action(
+                    ws,
+                    GlyphAction::DeclareBridge {
+                        glyph: String::from("映"),
+                        span,
+                        bridge: BridgeMorphism {
+                            name,
+                            src_domain: src,
+                            dst_domain: dst,
+                            mediator_field,
+                        },
                     },
-                },
-            );
+                );
+            }
         }
         // 4b. `立喻曰<名>，自<源域>至<靶域>，契<保真表>，裂<失真表>（，量容<宽容>）？（，谓<体>）？。`
         else if let Some(rest) = s.strip_prefix("立喻曰") {
@@ -1829,8 +1901,13 @@ pub fn update_session_text(ws: &mut SessionWorkspace, text: &str, opts: &UpdateO
                         run_comb(ws, s, String::from("令"), span, expr);
                     }
                 }
-                // Check if the same sentence continues with `，施<op>以...`
-                if let Some(pos) = rhs.find("，施") {
+                // The same sentence may continue with `，施<op>以...`; nothing reads other words here.
+                let acts = rhs.find("，施");
+                let before = &rhs[..acts.unwrap_or(rhs.len())];
+                if let Some((_, between)) = before.split_once('，') {
+                    list_unread_parts(ws, between);
+                }
+                if let Some(pos) = acts {
                     let follow = &rhs[pos + "，".len()..];
                     handle_shi_statement(
                         ws,
@@ -2503,13 +2580,15 @@ pub fn update_session_text(ws: &mut SessionWorkspace, text: &str, opts: &UpdateO
         }
 
         // The author's own outcome (`…，得定`) is a claim. Say so when the computed one differs.
-        let claimed = trim_end_punct(s).rsplit_once("，得").map(|(_, w)| w);
-        if let Some(claimed) = claimed.filter(|w| ["定", "缺", "悖", "逾", "未"].contains(w)) {
+        let parts: Vec<&str> = trim_end_punct(s).split('，').skip(1).collect();
+        let tail = if s.starts_with(['施', '令']) { 0 } else { parts.len().saturating_sub(1) };
+        let claims: Vec<&str> = parts[tail..].iter().filter_map(|p| stated_outcome(p)).collect();
+        if !claims.is_empty() {
             let computed = ws.slab.view().frames()[frame_start..]
                 .iter()
                 .map(|f| f.verdict)
                 .max_by_key(|v| crate::precond::verdict_severity(*v));
-            if let Some(v) = computed.filter(|v| v.glyph() != claimed) {
+            if let Some(v) = computed.filter(|v| claims.iter().any(|c| *c != v.glyph())) {
                 ws.unchecked_claims.push(format!("{}（算得{}）", trim_end_punct(s), v.glyph()));
             }
         }
@@ -2751,7 +2830,15 @@ fn handle_liding(
     if let Some((name_s, dom_s)) = clean.split_once("，属") {
         if !name_s.contains('，') && !dom_s.contains("谓") && !dom_s.contains('：') {
             let name = name_s.trim().to_string();
-            let domain = trim_end_punct(dom_s).to_string();
+            let (dom_s, after) = dom_s.split_once('，').unwrap_or((dom_s, ""));
+            let mut domain = trim_end_punct(dom_s).to_string();
+            list_unread_parts(ws, after);
+            if !CARRIERS.contains(&domain.as_str())
+                && !ws.slab.view().world().domains.contains_key(&domain)
+            {
+                record_unread(ws, span, &format!("立定曰{}", clean), "所属之域未立");
+                domain = String::from(crate::precond::UNDECLARED_DOMAIN);
+            }
             let mut obj = ObjectVal::new(name.clone(), domain.clone());
             // A field nobody gave a value stays absent, and a condition that needs it is `未`.
             // `FieldVal::Missing` is for a field some declared mediator says it will supply.
@@ -2863,7 +2950,12 @@ fn handle_liding(
             });
         }
     }
-    if params.is_empty() && precond_nodes.is_empty() && refines_parent.is_none() && body.trim().is_empty() {
+    // A condition stated in the body binds as much as one in the head.
+    let stated = body.trim();
+    if let Some(cond) = stated.strip_prefix("增须").or_else(|| stated.strip_prefix("须")) {
+        precond_nodes.extend(parse_precond_clause(trim_end_punct(cond), "当前窗"));
+    }
+    if params.is_empty() && precond_nodes.is_empty() && refines_parent.is_none() && stated.is_empty() {
         record_unread(ws, span, &format!("立定曰{}", clean), "所立未言其义");
         return;
     }
@@ -2928,6 +3020,7 @@ fn handle_shi_statement(
                     Some((a, t)) => (a, t),
                     None => (trim_end_punct(after_yi), ""),
                 };
+                list_unread_parts(ws, tail_part);
                 let arg_names: Vec<String> = args_part
                     .split('与')
                     .map(|x| trim_end_punct(x).to_string())
@@ -3232,6 +3325,7 @@ fn handle_liyu(
                     },
                 },
             );
+            ws.unread_clauses.extend(rest_segs[1..].iter().map(|x| x.to_string()));
             return;
         }
     }
@@ -3266,6 +3360,9 @@ fn handle_liyu(
             }
         } else if let Some(slack_s) = seg.strip_prefix("量容") {
             lax_slack = parse_cn_fraction(slack_s);
+            if lax_slack.is_none() {
+                ws.unread_clauses.push(seg.to_string());
+            }
         } else if let Some(map_s) = seg.strip_prefix('映') {
             for pair in map_s.split(&['、', '与'][..]) {
                 if let Some((s_dim, t_dim)) = pair.split_once('为') {
@@ -3273,9 +3370,13 @@ fn handle_liyu(
                     let td = trim_end_punct(t_dim);
                     if !sd.is_empty() && !td.is_empty() {
                         dim_map.push((sd.to_string(), td.to_string()));
+                        continue;
                     }
                 }
+                ws.unread_clauses.push(seg.to_string());
             }
+        } else {
+            ws.unread_clauses.push(seg.to_string());
         }
     }
 
@@ -3780,6 +3881,12 @@ impl SeedEngine {
         let Some(text) = req.str("text").or_else(|| req.str("source")) else {
             return unjudged_reply("MISSING_TEXT", "text");
         };
+        // An option with a misspelled name would otherwise be passed over in silence.
+        if let V::Object(map) = req {
+            if let Some(key) = map.keys().find(|k| !UPDATE_KEYS.contains(&k.as_str())) {
+                return unjudged_reply("UNKNOWN_OPTION", key);
+            }
+        }
         let include_zoom_micro = req.get("include_zoom_micro").and_then(|v| v.bool()).unwrap_or(true);
         let opts = match UpdateOptions::from_json(req) {
             Ok(opts) => opts,
@@ -3893,6 +4000,18 @@ impl SeedEngine {
             (
                 "unchecked_claims",
                 V::Array(ws.unchecked_claims.iter().cloned().map(V::String).collect()),
+            ),
+            // A standing prohibition may name things this text does not have, so this is only reported.
+            (
+                "unmatched_forbids",
+                V::Array(
+                    opts.yuan_forbids
+                        .iter()
+                        .filter(|name| !view.world().objects.contains_key(*name))
+                        .cloned()
+                        .map(V::String)
+                        .collect(),
+                ),
             ),
             (
                 "unread_clauses",

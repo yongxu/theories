@@ -1040,7 +1040,10 @@ impl GoalCompiler {
                 body = Some(String::from(b.trim()));
                 break;
             } else if !piece.is_empty() {
-                extra.push(String::from(piece));
+                return Err(Wen4GoalError::new(
+                    "E-WEN4-UNREAD-GOAL",
+                    format!("definition {name} has a part that was not read: {piece}"),
+                ));
             }
             cursor = next;
         }
@@ -2252,7 +2255,7 @@ impl GoalCompiler {
                 return self.build_symbolic_diff_ring_goal_type(&shape);
             }
             SAYS_COPRODUCT_COMPUTES | SAYS_COPRODUCT_UNIQUE => {
-                if let (Some(adt), Some(elim_cid)) = (self.adts.values().next().cloned(), cited) {
+                if let (Some(adt), Some(elim_cid)) = (self.cited_types(goal_clause).first().map(|n| self.adts[n].clone()), cited) {
                     let is_uniqueness = shape == SAYS_COPRODUCT_UNIQUE;
                     return self.build_c04_goal_type(&adt, elim_cid, is_uniqueness);
                 }
@@ -2721,6 +2724,38 @@ impl GoalCompiler {
         }
     }
 
+    /// The types a sentence names, directly or by a constructor, in order of appearance, followed by
+    /// those that only the definitions it cites name. A name inside a longer declared name is not
+    /// a mention: `终` is not named by `终年`.
+    fn cited_types(&self, goal_clause: &str) -> Vec<String> {
+        let mut words: Vec<(String, String)> = Vec::new();
+        for (i, (name, adt)) in self.adts.iter().enumerate() {
+            let ctors = adt.ctors.iter().map(|(ctor, ..)| ctor);
+            words.extend(core::iter::once(name).chain(ctors).map(|w| (w.clone(), format!("T{i}"))));
+        }
+        let fields = self.records.values().flat_map(|r| r.fields.iter().map(|(field, ..)| field));
+        let others = self.poly_domains.iter().chain(&self.morphisms).chain(self.records.keys());
+        for other in others.chain(self.defs.keys()).chain(fields) {
+            words.push((other.clone(), String::from("other")));
+        }
+
+        let mut text = name_shape(&canonicalize_goal_text(goal_clause), &words);
+        for (_, def) in self.defs.iter().filter(|(name, _)| goal_clause.contains(name.as_str())) {
+            let types = def.params.iter().map(|(_, ty)| ty.as_str());
+            for part in types.chain(def.ty.as_deref()).chain(def.body.as_deref()) {
+                text.push_str(&name_shape(&canonicalize_goal_text(part), &words));
+            }
+        }
+        let mut named: Vec<(usize, &String)> = self
+            .adts
+            .keys()
+            .enumerate()
+            .filter_map(|(i, name)| Some((text.find(&format!("‹T{i}›"))?, name)))
+            .collect();
+        named.sort();
+        named.into_iter().map(|(_, name)| name.clone()).collect()
+    }
+
     /// What a sentence says once names are set aside. Every declared name becomes its kind and its
     /// order of appearance (a field or constructor also its place in the declaration), and every
     /// bound name its order of appearance. What the sentence cites follows, because a template also
@@ -2734,7 +2769,8 @@ impl GoalCompiler {
         };
         let maps = in_order(self.morphisms.iter().map(String::as_str).collect());
         let records = in_order(self.records.keys().map(String::as_str).collect());
-        let adts = in_order(self.adts.keys().map(String::as_str).collect());
+        // A type the sentence does not cite is no part of what it says.
+        let adts = self.cited_types(goal_clause);
         let defs = in_order(self.defs.keys().map(String::as_str).collect());
 
         let mut names: Vec<(String, String)> = Vec::new();
