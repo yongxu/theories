@@ -79,8 +79,12 @@ pub struct CarryNote {
     pub restates: Option<String>,
     /// A 例曰 by which all its premises can hold together, if the chapter has one.
     pub shown_by: Option<String>,
-    /// Something posited without a proof that it rests on, near or far.
-    pub posited: Option<String>,
+    /// What was posited without a proof and it rests on, near or far.
+    pub posited: Vec<String>,
+    /// Something was put in, be it only what the statement itself turned to.
+    pub put_in: bool,
+    /// Where a reader may think of something else than what it says.
+    pub remarks: Vec<String>,
 }
 
 /// One kernel-admitted, dual-edition-verified chapter inside a [`GeneralBundle`].

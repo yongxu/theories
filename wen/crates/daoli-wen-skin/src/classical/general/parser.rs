@@ -23,7 +23,7 @@ use crate::MAX_PARSE_DEPTH;
 
 use super::lexer::{lex_general, GenTok, GenToken};
 use super::notation::{
-    EqJustification, EqStep, Fixity, GenArm, GenBinder, GenLevel, GenTerm,
+    each_part, EqJustification, EqStep, Fixity, GenArm, GenBinder, GenLevel, GenTerm,
     MixfixPart, MixfixTemplate, NotationTable, OpNotation,
 };
 use super::precedence::{enumerate_all_groupings, Assoc, GroupTree, PrecTable};
@@ -357,11 +357,15 @@ fn check_han_segmentation_ambiguity(
         .any(|seq| seq.len() >= 2 && seq.iter().any(|w| notation_syms.contains(*w)));
 
     if splits.len() >= 2 && has_note_split {
+        let rename = match known_words.contains(word) {
+            true => format!("；若说的是名叫「{word}」的那一条，请给它换个名字（或用它的另一个名字）"),
+            false => String::new(),
+        };
         return Err(ParseError::new(
             "E-GEN-AMBIGUOUS",
             pos,
             format!(
-                "规则 A1 拒收词界歧义：「{}」可切分为「{}」或「{}」，请加空格或括号消除歧义",
+                "规则 A1 拒收词界歧义：「{}」可切分为「{}」或「{}」，请加空格或括号消除歧义{rename}",
                 word,
                 splits[0].join(" | "),
                 splits[1].join(" | ")
@@ -2459,7 +2463,11 @@ impl<'a> Parser<'a> {
         }
         let inner = self.parse_expr_until(&[GenTok::RParen])?;
         self.expect(&GenTok::RParen, "`)`")?;
-        Ok(inner)
+        let mut phrase = false;
+        if self.notations.mark_blanks {
+            each_part(&inner, &mut |p| phrase |= matches!(p, GenTerm::Phrase(_)));
+        }
+        Ok(if phrase { GenTerm::Bracketed(Box::new(inner)) } else { inner })
     }
 
     /// An atom that is not in parentheses.

@@ -23,6 +23,9 @@ use crate::classical::general::printer::{render_decl_statement, render_term_read
 const CARRY: &str = "E-GEN-CARRY";
 const TWO: &str = "E-GEN-AMBIGUOUS";
 
+const UNTYPED: &str = "规则 A1 拒收：有变量没有写型，单看这句定不出来，也就不知道读者会不会以为后面的话说的是它。\
+     请把变量的型写出来，再写明说的是哪一个，如「∀ (年 : 数), 改 今 为 年; …」";
+
 type Names = BTreeSet<String>;
 
 /// One `设`.
@@ -36,10 +39,10 @@ struct Stated {
     term: Term,
     /// It is a proposition that is taken to hold, not a thing spoken of.
     premise: bool,
-    /// It is itself a sentence (`设 雨 : 理境`), of which nothing is said yet.
-    sentence: bool,
-    /// The stated things that its type speaks of, and theirs.
-    needs: Names,
+    /// With so many things after it, it is a sentence (`设 雨 : 理境`: with none).
+    says_after: Option<usize>,
+    /// The stated things that its type speaks of, and theirs, in their order.
+    needs: Vec<String>,
 }
 
 /// A word that was defined by what is stated.
@@ -49,10 +52,23 @@ struct Carrier {
     takes: Vec<String>,
     /// Premises that it takes and never comes to need.
     idle: Names,
-    /// The stated things of whose kind the word itself is one (`定义 此年 : 数 := 今`).
+    /// The stated things that the word is another name of, or is counted from (`定义 此年 : 数 := 今`).
     of_kind: Names,
-    /// It is by itself a whole sentence.
-    sentence: bool,
+    /// With so many things after it, it is a sentence.
+    says_after: Option<usize>,
+    /// The whole sentences in its definition.
+    holds: Vec<Said>,
+    /// The stated things that its definition turns to something else.
+    turns: Names,
+}
+
+/// A whole sentence: it is about nothing that a word outside it has to name first.
+#[derive(Clone)]
+struct Said {
+    /// What to call it by.
+    words: String,
+    /// The stated things that it is about.
+    of: Names,
 }
 
 fn two(pos: usize, msg: &str) -> GeneralError {
@@ -66,6 +82,9 @@ pub(super) struct Carry {
     words: BTreeMap<String, Carrier>,
     /// The words that carried something in the chapters before, and what.
     past: BTreeMap<String, Vec<String>>,
+    /// Words that say themselves of what they speak (`定义 起初有鱼 := 改 今 为 数零; 有鱼`), and
+    /// carry nothing.
+    settled: Names,
 }
 
 /// A note on one statement, until the chapter is sealed.
@@ -122,8 +141,13 @@ impl Carry {
             Stmt::Theorem { params, ty, proof, .. } | Stmt::Example { params, ty, proof, .. } => (params, vec![ty, proof]),
             _ => return None,
         };
+        let parts: Vec<&GenTerm> = params.iter().map(|b| &b.ty).chain(parts).collect();
+        let mut bound: Names = params.iter().map(|b| b.name.clone()).collect();
         let mut open: BTreeMap<&str, i32> = BTreeMap::new();
-        for t in params.iter().map(|b| &b.ty).chain(parts) {
+        for t in &parts {
+            each_part(t, &mut |p| bound.extend(own_binders(p).into_iter().map(String::from)));
+        }
+        for t in parts {
             each_part(t, &mut |p| {
                 let (word, args, by) = match p {
                     GenTerm::Ident(w) | GenTerm::Word(w) => (w, usize::MAX, 1),
@@ -133,7 +157,7 @@ impl Carry {
                     },
                     _ => return,
                 };
-                if let Some((word, takes)) = self.past.get_key_value(word) {
+                if let Some((word, takes)) = self.past.get_key_value(word).filter(|_| !bound.contains(word)) {
                     if args >= takes.len() {
                         *open.entry(word).or_default() += by;
                     }
@@ -146,6 +170,31 @@ impl Carry {
             "「{word}」是前面一篇承「{}」的词，那一篇已完，那些所设也随它完了；在这里要写全：{word} {}",
             takes.join("、"), takes.join(" ")
         ))
+    }
+
+    /// The stated things that `t`, written out, is another name of or is counted from: 数继 今
+    /// is from 今; how deep the water is in it is not.
+    fn grown_from(&self, t: &GenTerm) -> Names {
+        let mut from = Names::new();
+        let mut parts = Vec::new();
+        match t {
+            GenTerm::Ident(n) | GenTerm::Word(n) => from.extend(self.find(n).map(|s| s.name.clone())),
+            GenTerm::App { head, args } => match &**head {
+                GenTerm::Ident(w) | GenTerm::Word(w) if self.find(w).is_some() => {}
+                GenTerm::Ident(w) | GenTerm::Word(w) => {
+                    let takes = self.words.get(w).map(|c| (&c.takes, &c.of_kind));
+                    let through = |i: usize| takes.is_none_or(|(all, grown)| all.get(i).is_none_or(|n| grown.contains(n)));
+                    parts.extend(args.iter().enumerate().filter(|(i, _)| through(*i)).map(|(_, a)| a));
+                }
+                _ => parts.extend(args),
+            },
+            GenTerm::Let { val, body, .. } => parts.extend([&**val, body]),
+            GenTerm::Fun { body, .. } | GenTerm::InBlank { said: body, .. } => parts.push(body),
+            GenTerm::Match { arms, .. } => parts.extend(arms.iter().map(|a| &a.body)),
+            _ => {}
+        }
+        parts.into_iter().for_each(|t| from.append(&mut self.grown_from(t)));
+        from
     }
 
     fn premises(&self) -> Names {
@@ -214,6 +263,8 @@ fn looks_around(t: &GenTerm, rules: &BTreeMap<String, DerivedRule>, seen: &mut N
 
 /// A variable in sight.
 struct Local {
+    /// No other has this number, also none of the same name elsewhere.
+    number: usize,
     said: String,
     now: String,
     /// Its type, if that is written.
@@ -222,6 +273,10 @@ struct Local {
     rests_on: Names,
     /// `置 旧 : 数 为 今`: it only says 今, also where 今 is turned.
     stands_for: Option<String>,
+    /// It belongs to a phrase, and who uses the phrase does not see it.
+    of_phrase: bool,
+    /// Something speaks of it.
+    used: bool,
 }
 
 /// The things that stand in for others under one `改`, one by one.
@@ -240,8 +295,8 @@ struct Turn {
     inside: usize,
     /// `改 今 为 今`: it only marks what is meant.
     same: bool,
-    /// `改 今 为 年`, for a 年 that has nothing to do with what is stated: in here 今 is 年,
-    /// and one may go on from there.
+    /// `改 今 为 年`, `改 今 为 隔 + 今`: for each such year, or for some. In here 今 is that
+    /// year, and one may go on from there.
     to_any: bool,
     /// Who reads the sentence is told of this, so it must make a difference.
     told: bool,
@@ -255,6 +310,22 @@ struct Spoken {
     used: Names,
     /// These, and those behind a variable that was named by a 置.
     behind: Names,
+    /// Those that were asked for, also where they are turned to something else.
+    asked: Names,
+    /// The outermost variable, by its place among those in sight.
+    outermost: Option<usize>,
+    /// The first words that say something of a stated thing (`饥 己`, `有鱼`).
+    words: Option<String>,
+}
+
+impl Spoken {
+    fn add(&mut self, of: &Spoken) {
+        self.used.extend(of.used.iter().cloned());
+        self.behind.extend(of.behind.iter().cloned());
+        self.asked.extend(of.asked.iter().cloned());
+        self.outermost = [self.outermost, of.outermost].into_iter().flatten().min();
+        self.words = self.words.take().or_else(|| of.words.clone());
+    }
 }
 
 /// What a part of a sentence did, in the order in which it is read.
@@ -266,10 +337,24 @@ struct Flow {
     bare: BTreeMap<String, String>,
     /// Those that a `改` of it counts from, with the thing turned and what to.
     counted: BTreeMap<String, (String, String)>,
+    /// The whole sentences in it, a longer one after its parts.
+    holds: Vec<Said>,
+    /// It ends in a stretch that turns these, with nothing to show that the stretch ends there.
+    open: Names,
+    /// Those that a word in it turned by its definition, with the word.
+    unseen: BTreeMap<String, String>,
 }
 
 impl Flow {
+    /// `other` comes after it.
     fn add(&mut self, other: Flow) {
+        if !(other.changed.is_empty() && other.bare.is_empty() && other.holds.is_empty()) {
+            self.open = other.open;
+        }
+        self.holds.extend(other.holds);
+        for (name, word) in other.unseen {
+            self.unseen.entry(name).or_insert(word);
+        }
         for (name, to) in other.changed {
             self.changed.entry(name).or_default().extend(to);
         }
@@ -286,6 +371,9 @@ impl Flow {
         for t in turns {
             self.bare.remove(&t.name);
             self.counted.remove(&t.name);
+            for s in &mut self.holds {
+                s.of.insert(t.name.clone());
+            }
             if !t.same {
                 self.changed.entry(t.name.clone()).or_default().insert(t.key.clone());
             }
@@ -308,11 +396,13 @@ struct Frame {
 }
 
 /// The name of a question about a variable (see [`Writer::no_nearer`]), followed by its number.
-pub(super) const ASK: &str = "问#";
+pub(in crate::classical::general) const ASK: &str = "问#";
 
 struct Writer<'a> {
+    session: &'a GeneralSession,
+    /// The declarations of the chapter so far.
+    prior: &'a [DeclAst],
     carry: &'a Carry,
-    rules: &'a BTreeMap<String, DerivedRule>,
     pos: usize,
     /// This is what people read, not a proof.
     read: bool,
@@ -324,6 +414,10 @@ struct Writer<'a> {
     quiet: u32,
     in_value: u32,
     scope: Vec<Local>,
+    /// How many variables there have been.
+    bound: usize,
+    /// The variables that the word about to be read is given.
+    given: Vec<usize>,
     turns: Vec<Turn>,
     changes: usize,
     frames: Vec<Frame>,
@@ -332,19 +426,23 @@ struct Writer<'a> {
     from: BTreeMap<String, bool>,
     /// There is a 省境, which would see the parameters that were put in.
     looks: bool,
+    /// Something was put in, be it only what the sentence itself turned to.
+    put_in: bool,
+    remarks: Vec<String>,
     /// The sentence misleads if a variable has the type of a stated thing: why, one by one.
     doubts: Vec<String>,
-    doubted: BTreeSet<(String, String)>,
+    doubted: BTreeSet<(usize, String)>,
     /// Write down each doubt as a question, to be answered when the types are known.
     ask: bool,
     questions: Vec<GenTerm>,
 }
 
 impl<'a> Writer<'a> {
-    fn new(session: &'a GeneralSession, pos: usize) -> Self {
+    fn new(session: &'a GeneralSession, prior: &'a [DeclAst], pos: usize) -> Self {
         Self {
+            session,
+            prior,
             carry: &session.carry,
-            rules: &session.derived_rules,
             pos,
             read: true,
             settle: false,
@@ -352,12 +450,16 @@ impl<'a> Writer<'a> {
             quiet: 0,
             in_value: 0,
             scope: Vec::new(),
+            bound: 0,
+            given: Vec::new(),
             turns: Vec::new(),
             changes: 0,
             frames: Vec::new(),
             spoken: Spoken::default(),
             from: BTreeMap::new(),
             looks: false,
+            put_in: false,
+            remarks: Vec::new(),
             doubts: Vec::new(),
             doubted: BTreeSet::new(),
             ask: false,
@@ -377,6 +479,12 @@ impl<'a> Writer<'a> {
         self.read && self.quiet == 0
     }
 
+    fn remark(&mut self, what: String) {
+        if !self.remarks.contains(&what) {
+            self.remarks.push(what);
+        }
+    }
+
     /// The phrase that says what is being read, if its reader does not.
     fn phrase(&self) -> Option<usize> {
         self.frames.iter().position(|f| !f.in_blank)
@@ -394,20 +502,19 @@ impl<'a> Writer<'a> {
         Ok((done?, core::mem::replace(&mut self.spoken, before)))
     }
 
-    fn speak(&mut self, of: &Spoken) {
-        self.spoken.used.extend(of.used.iter().cloned());
-        self.spoken.behind.extend(of.behind.iter().cloned());
-    }
-
     fn params(&mut self, params: &[GenBinder]) -> R<Vec<GenBinder>> {
-        params.iter().map(|b| self.binder(b)).collect()
+        params.iter().map(|b| Ok(self.binder(b)?.0)).collect()
     }
 
     /// `(h : 明年 有鱼)` stands in brackets of its own: nothing after it is read as part of it.
-    fn binder(&mut self, b: &GenBinder) -> R<GenBinder> {
-        let ty = self.sentence(&b.ty)?;
+    /// Only a stretch around it is around the sentences in it, too.
+    fn binder(&mut self, b: &GenBinder) -> R<(GenBinder, Vec<Said>)> {
+        let (ty, flow) = self.walk(&b.ty)?;
         let name = self.bind(&b.name, written_type(&ty))?;
-        Ok(GenBinder { name, ty, implicit: b.implicit })
+        // Nobody expects a proof to be spoken of again.
+        let is_proof = matches!(b.ty, GenTerm::Arrow { .. } | GenTerm::Forall { .. }) || self.is_sentence(&b.ty);
+        self.scope.last_mut().expect("bound just now").used = is_proof || b.ty.is_omitted();
+        Ok((GenBinder { name, ty, implicit: b.implicit }, flow.holds))
     }
 
     fn bind(&mut self, name: &str, key: Option<String>) -> R<String> {
@@ -426,27 +533,31 @@ impl<'a> Writer<'a> {
         while name != "_"
             && !name.is_empty()
             && (self.turns.iter().any(|t| t.around.contains(&now))
-                || self.scope.iter().any(|l| l.said != name && l.now == now))
+                || self.scope.iter().any(|l| l.now == now))
         {
             // No author can write such a name.
             now = format!("{name}#{k}");
             k += 1;
         }
         self.scope.push(Local {
+            number: self.bound,
             said: String::from(name),
             now: now.clone(),
             key,
             rests_on: Names::new(),
             stands_for: None,
+            of_phrase: self.phrase().is_some(),
+            used: true,
         });
+        self.bound += 1;
         Ok(now)
     }
 
     /// `after` is read after `before`. If a stretch of `before` was turned to something else
     /// (`明年 …`), what `after` carries unmarked, or counts from, could go with either.
-    fn follow(&self, before: &mut Flow, after: Flow) -> R<()> {
+    fn follow(&mut self, before: &mut Flow, after: Flow) -> R<()> {
         if self.strict() {
-            self.no_drift(before.changed.keys(), &after.bare)?;
+            self.no_drift(before.changed.keys(), &after.bare, "前面的话")?;
             for (from, (name, to)) in &after.counted {
                 let Some(turned) = before.changed.get(from) else { continue };
                 // 明年无鱼，明年有获: the same year, and nothing between the two readings.
@@ -454,17 +565,42 @@ impl<'a> Writer<'a> {
                     return self.two(counted_again(from));
                 }
             }
+            // 明年无鱼 ∧ 大旱: is the drought still next year's?
+            if let Some(turned) = before.open.iter().next() {
+                if let Some(s) = after.holds.iter().rfind(|s| s.of.is_disjoint(&before.open)) {
+                    return self.two(format!(
+                        "前面的话把「{turned}」改指别处，到哪里为止却没有标明；后面的「{0}」没有说到「{turned}」，读者会以为它也在那一段里。\
+                         请把前面那一段用括号括起来，或把「{0}」写到它的前面",
+                        s.words
+                    ));
+                }
+            }
+            let mut unseen: BTreeMap<(&str, &str), Vec<&str>> = BTreeMap::new();
+            for (name, word) in &before.unseen {
+                if let Some(later) = after.bare.get(name).filter(|later| *later != word) {
+                    unseen.entry((word, later)).or_default().push(name);
+                }
+            }
+            for ((word, later), names) in unseen {
+                let names = names.join("、");
+                self.remark(format!("「{word}」里已把「{names}」改指别处；其后的「{later}」说的仍是原来的「{names}」"));
+            }
         }
         before.add(after);
         Ok(())
     }
 
-    fn no_drift<'n>(&self, mut changed: impl Iterator<Item = &'n String>, bare: &BTreeMap<String, String>) -> R<()> {
-        let Some((name, word)) = changed.find_map(|n| bare.get_key_value(n)) else { return Ok(()) };
+    /// `who` turned `changed`, and then comes what is said in `bare`.
+    fn no_drift<'n>(&self, changed: impl Iterator<Item = &'n String>, bare: &BTreeMap<String, String>, who: &str) -> R<()> {
+        let changed: BTreeSet<&String> = changed.collect();
+        let stated = self.carry.stated.iter().map(|s| &s.name).filter(|n| changed.contains(n));
+        let unmarked: Vec<(&String, &String)> = stated.filter_map(|n| bare.get_key_value(n)).collect();
+        let Some((name, word)) = unmarked.first() else { return Ok(()) };
         let what = if word == name { format!("后面又直说「{name}」") } else { format!("后面的「{word}」也说到「{name}」") };
+        let all = unmarked.iter().map(|(n, _)| n.as_str()).collect::<Vec<_>>().join("、");
         self.two(format!(
-            "前面的话已把「{name}」改指别处，{what}，却没有标明是改过的还是原来的。\
-             若也是改过的，请用括号把它一起括进去；若仍是原来的，请写「改 {name} 为 {name}; …」"
+            "{who}已把「{name}」改指别处，{what}，却没有标明是改过的还是原来的。\
+             若也是改过的，请用括号把它一起括进去；若仍是原来的，请写「改 {all} 为 {all}; …」"
         ))
     }
 
@@ -479,11 +615,12 @@ impl<'a> Writer<'a> {
 
     /// What `name` stands for here.
     fn value(&mut self, name: &str) -> GenTerm {
+        self.spoken.asked.insert(String::from(name));
         match self.turn_of(name) {
             Some(i) => {
+                self.put_in |= !self.turns[i].same;
                 self.turns[i].touched = true;
-                let of = self.turns[i].speaks_of.clone();
-                self.speak(&of);
+                self.spoken.add(&self.turns[i].speaks_of);
                 self.turns[i].val.clone()
             }
             None => {
@@ -523,14 +660,14 @@ impl<'a> Writer<'a> {
 
     /// `∀ (年 : 数), 有鱼`: a reader takes 有鱼 to be about the 年 just named. If the types are
     /// not written alike, what they are is settled once the statement is lowered.
-    fn no_nearer(&mut self, stated: &str, among: core::ops::Range<usize>, why: &dyn Fn(&str) -> String) -> R<()> {
-        for at in among {
-            let said = self.scope[at].said.clone();
-            if said == "_" || said.is_empty() {
+    fn no_nearer(&mut self, stated: &str, among: &[usize], why: &dyn Fn(&Local) -> String) -> R<()> {
+        for &at in among {
+            let l = &self.scope[at];
+            if l.said == "_" || l.said.is_empty() {
                 continue;
             }
             // 置 旧 : 数 为 今: whichever of the two a reader takes, it is the same.
-            if let Some(root) = &self.scope[at].stands_for {
+            if let Some(root) = &l.stands_for {
                 let now = self.turn_of(stated).map(|i| &self.turns[i].val);
                 if now.map_or(stated == root, |v| matches!(v, GenTerm::Ident(v) if v == root)) {
                     continue;
@@ -539,11 +676,12 @@ impl<'a> Writer<'a> {
             let kind = self.kind(stated)?;
             let key = fmt_gen_term(&kind);
             let l = &self.scope[at];
+            let why = why(l);
             if l.key.as_ref() == Some(&key) {
-                return self.two(why(&said));
+                return self.two(why);
             }
             let var = l.now.clone();
-            if !self.doubted.insert((var.clone(), key)) {
+            if !self.doubted.insert((l.number, key)) {
                 continue;
             }
             if self.ask {
@@ -554,33 +692,37 @@ impl<'a> Writer<'a> {
                     body: Box::new(GenTerm::Omitted),
                 });
             }
-            self.doubts.push(why(&said));
+            self.doubts.push(why);
         }
         Ok(())
     }
 
-    /// The variables between who speaks of `name` and what `name` stands for there. Those of
-    /// a phrase are not in its reader's way.
-    fn between(&self, name: &str) -> core::ops::Range<usize> {
+    /// The variables between who uses a phrase and what `name`, of which the phrase speaks,
+    /// stands for there. The phrase's own are not in its reader's way, nor does its reader see
+    /// what it says of `name` itself.
+    fn around_phrase(&self, name: &str) -> Vec<usize> {
+        let Some(phrase) = self.phrase().map(|i| &self.frames[i]) else { return Vec::new() };
+        let turned = self.turns[..phrase.turns].iter().rfind(|t| t.name == name);
+        (turned.map_or(0, |t| t.inside)..phrase.scope).collect()
+    }
+
+    /// The variables that a reader could take for `name`, which the word at hand carries with
+    /// the rest of `takes`: not those that have their place in it, as 某 has in 欠 某 or
+    /// `改 债主 为 某; 欠`.
+    fn nearer_than(&self, name: &str, takes: &[String], given: &[usize]) -> Vec<usize> {
+        let others = takes.iter().filter(|n| *n != name).filter_map(|n| self.turn_of(n)).map(|i| &self.turns[i]);
+        let placed: Vec<&Names> = others.filter(|t| !t.same).map(|t| &t.around).collect();
         let from = self.turn_of(name).map_or(0, |i| self.turns[i].inside);
-        let within = self.phrase().map_or(self.scope.len(), |i| self.frames[i].scope);
-        from..within.max(from)
+        let free = |at: &usize| !given.contains(at) && !placed.iter().any(|vars| vars.contains(&self.scope[*at].now));
+        (from..self.scope.len()).filter(free).collect()
     }
 
-    /// The sentence `word`, which speaks of `takes`, stands in a stretch that turns nothing
-    /// of that: 明年 (大旱 ∧ 有鱼) reads as if the drought were next year's.
-    fn no_bystander(&self, word: &str, takes: &[String]) -> R<()> {
-        for of in self.turns.iter().filter(|t| !t.same).map(|t| t.of) {
-            let mut turns = self.turns.iter().filter(|t| t.of == of && !t.same);
-            if !turns.clone().any(|t| takes.contains(&t.name)) {
-                let name = turns.next().map_or("", |t| t.name.as_str());
-                return self.two(format!(
-                    "「{word}」没有说到「{name}」，把「{name}」改指别处，它并不随着改，读者却会以为它也改了。\
-                     请把它写到这一段之外；若它本该随「{name}」而变，请把它设成随「{name}」而变的（如「{name}的型 → 理境」）"
-                ));
-            }
-        }
-        Ok(())
+    /// Something that the stretch at hand turns, with all that is turned at once with it, and
+    /// that is not among `asked`.
+    fn left_alone(&self, asked: &Names) -> Option<String> {
+        let mut turns = self.turns.iter().filter(|t| !t.same);
+        let alone = turns.find(|t| !self.turns.iter().any(|o| o.of == t.of && !o.same && asked.contains(&o.name)));
+        alone.map(|t| t.name.clone())
     }
 
     /// A stated thing, called by its name.
@@ -590,20 +732,15 @@ impl<'a> Writer<'a> {
             if self.in_value > 0 {
                 self.count_from(name)?;
             } else {
-                if stated.sentence {
-                    self.no_bystander(name, &[String::from(name)])?;
-                }
                 let unseen = self.phrase().is_some();
                 if !unseen && self.turn_of(name).is_some_and(|i| !self.turns[i].same) {
                     return self.two(format!(
-                        "在已把「{name}」改指别处的一段里，「{name}」是指原来的，还是指改过的？\
-                         若指原来的，请先在外面写「置 某名 : 型 为 {name}; …」，里面用那个名字；\
-                         若指改过的，请直接写出改过的值"
+                        "在已把「{name}」改指别处的一段里，「{name}」是指原来的，还是指改过的？{}", old_or_new(name)
                     ));
                 }
                 if unseen && !stated.premise {
-                    let among = self.between(name);
-                    self.no_nearer(name, among, &|variable| nearer("这个句式", name, variable))?;
+                    let among = self.around_phrase(name);
+                    self.no_nearer(name, &among, &|variable| nearer("这个句式", name, variable))?;
                 }
                 let word = if unseen { "这个句式" } else { name };
                 flow.bare.entry(String::from(name)).or_insert_with(|| String::from(word));
@@ -614,26 +751,36 @@ impl<'a> Writer<'a> {
 
     /// The word `word`, with what it carries put in.
     fn carry(&mut self, word: &str, head: GenTerm, flow: &mut Flow) -> R<GenTerm> {
+        let given = core::mem::take(&mut self.given);
         let carry = self.carry;
         let Some(carrier) = carry.words.get(word).filter(|_| !self.written_out) else { return Ok(head) };
         let strict = self.strict();
-        if strict && carrier.sentence && self.in_value == 0 {
-            self.no_bystander(word, &carrier.takes)?;
+        if strict && self.in_value == 0 {
+            // If the word itself is left alone, that is seen where the sentence ends.
+            if self.left_alone(&carrier.takes.iter().cloned().collect()).is_none() {
+                for s in carrier.holds.iter().rev() {
+                    if let Some(name) = self.left_alone(&s.of) {
+                        return self.two(bystander(&format!("「{word}」里的「{}」", s.words), &name));
+                    }
+                }
+            }
+            flow.holds.extend(carrier.holds.iter().cloned());
+            flow.unseen.extend(carrier.turns.iter().map(|n| (n.clone(), String::from(word))));
         }
         let mut args = Vec::with_capacity(carrier.takes.len());
         for name in &carrier.takes {
             if strict && !carry.find(name).is_some_and(|s| s.premise) {
-                let among = self.between(name);
-                self.no_nearer(name, among, &|variable| nearer(word, name, variable))?;
+                let among = self.nearer_than(name, &carrier.takes, &given);
+                self.no_nearer(name, &among, &|variable| nearer(word, name, variable))?;
                 if self.in_value > 0 {
                     self.count_from(name)?;
-                } else if carrier.of_kind.contains(name) && self.doubtful_turn(name).is_some() {
-                    return self.two(format!(
-                        "「{word}」和「{name}」是同一类东西，又写在已把「{name}」改指别处的一段里：是指原来的，还是指改过的？\
-                         若指原来的，请先在外面写「置 某名 : 型 为 {word}; …」，里面用那个名字；若指改过的，请直接写出它的值"
-                    ));
-                }
-                if self.in_value == 0 {
+                } else {
+                    if carrier.of_kind.contains(name) && self.doubtful_turn(name).is_some() {
+                        return self.two(format!(
+                            "「{word}」是「{name}」的另一个叫法，或是从它算起的，又写在已把「{name}」改指别处的一段里：\
+                             是指原来的，还是指改过的？{}", old_or_new(name)
+                        ));
+                    }
                     flow.bare.entry(name.clone()).or_insert_with(|| String::from(word));
                 }
             }
@@ -666,6 +813,19 @@ impl<'a> Writer<'a> {
             }) {
                 return self.no(format!("「改 {name} 为 …」的值要写全，不能含 `_`、省去的型、省境、推法或又一个「改」"));
             }
+            if self.strict() && matches!(said_in(val), GenTerm::Ident(n) | GenTerm::Word(n) if n == name) {
+                if self.turn_of(name).is_some_and(|i| !self.turns[i].same && self.turns[i].to_any) {
+                    return self.two(format!(
+                        "在已把「{name}」改指别处的一段里写「改 {name} 为 {name}」（或用了这样的句式）：是说原来的「{name}」，还是说改过的？\
+                         若说原来的，请先在外面写「置 旧 : 〈{name} 的型〉 为 {name}; …」，里面写「改 {name} 为 旧; …」；\
+                         若说改过的，请写明改成了什么，或把里面那句立成一个定义"
+                    ));
+                }
+            }
+            let to_any = has(val, |p| match p {
+                GenTerm::Ident(v) => self.scope.iter().rfind(|l| l.said == *v).is_some_and(|l| l.rests_on.is_empty()),
+                _ => false,
+            });
             self.in_value += 1;
             let val = self.apart(|w| w.sentence(val));
             self.in_value -= 1;
@@ -675,15 +835,13 @@ impl<'a> Writer<'a> {
                 Some(i) => self.turns[i].val == val,
                 None => val == GenTerm::Ident(name.clone()),
             };
-            let any = |v: &String| self.scope.iter().find(|l| l.now == *v).is_some_and(|l| l.rests_on.is_empty());
-            let to_any = matches!(&val, GenTerm::Ident(v) if any(v));
             let key = fmt_gen_term(&val);
             if self.strict() && !same {
                 for (from, unseen) in from {
                     // 明年 counts from 今, and does not say so.
                     if unseen {
-                        let among = self.between(&from);
-                        self.no_nearer(&from, among, &|variable| nearer_start(name, &from, variable))?;
+                        let among = self.around_phrase(&from);
+                        self.no_nearer(&from, &among, &|variable| nearer_start(name, &from, variable))?;
                     }
                     counted.entry(from).or_insert((name.clone(), key.clone()));
                 }
@@ -719,6 +877,10 @@ impl<'a> Writer<'a> {
         if self.strict() && !idle.is_empty() {
             return self.no(format!("改了「{}」，所改的那段话里却没有一处说到它，改与不改是一回事", idle.join("、")));
         }
+        let more: Vec<&str> = turns.iter().filter(|t| !t.touched && !t.same).map(|t| t.name.as_str()).collect();
+        if self.strict() && !more.is_empty() {
+            self.remark(format!("所用的句式也改了「{}」，这一句没有说到", more.join("、")));
+        }
         if let (Some(i), false) = (by_phrase, has(body, |p| matches!(p, GenTerm::Blank { .. }))) {
             self.frames[i].turned_apart.extend(turns.iter().filter(|t| !t.same).map(|t| t.name.clone()));
         }
@@ -740,6 +902,7 @@ impl<'a> Writer<'a> {
             let counts_from = around.iter().filter(|t| !t.same).flat_map(|t| t.speaks_of.used.iter().cloned()).collect();
             let turned: Vec<String> = flow.changed.keys().cloned().collect();
             flow.marked_by(around.iter());
+            flow.open.extend(around.iter().filter(|t| !t.same).map(|t| t.name.clone()));
             let frame = &mut self.frames[frame];
             frame.said_changed.extend(turned);
             let blank = frame.blanks.entry(at).or_default();
@@ -770,14 +933,16 @@ impl<'a> Writer<'a> {
                 if let Some(from) = counts_from.iter().find(|n| flow.changed.contains_key(*n)) {
                     return self.two(counted_again(from));
                 }
-                self.no_drift(frame.turned_apart.iter(), &after.bare)?;
+                self.no_drift(frame.turned_apart.iter(), &after.bare, "这个句式自己")?;
             }
             self.follow(&mut flow, after)?;
         }
         if self.strict() {
-            self.no_drift(frame.said_changed.iter(), &own.bare)?;
+            self.no_drift(frame.said_changed.iter(), &own.bare, "填进这个句式的话")?;
         }
+        let open = core::mem::take(&mut flow.open);
         flow.add(own);
+        flow.open = open;
         Ok((body, flow))
     }
 
@@ -792,7 +957,10 @@ impl<'a> Writer<'a> {
             }
         }
         self.spoken.behind.extend(l.rests_on.iter().cloned());
-        Ok(GenTerm::Ident(l.now.clone()))
+        self.spoken.outermost = Some(self.spoken.outermost.map_or(at, |o| o.min(at)));
+        let now = l.now.clone();
+        self.scope[at].used = true;
+        Ok(GenTerm::Ident(now))
     }
 
     fn walk_all(&mut self, ts: &[GenTerm], flow: &mut Flow) -> R<Vec<GenTerm>> {
@@ -836,7 +1004,102 @@ impl<'a> Writer<'a> {
         names.iter().map(|n| self.bind(n, None)).collect()
     }
 
+    /// What `t` says once it is written out, and what that does to what comes after it.
     fn walk(&mut self, t: &GenTerm) -> R<(GenTerm, Flow)> {
+        if !self.strict() || self.in_value > 0 || self.written_out {
+            return self.part(t);
+        }
+        let outer = self.scope.len();
+        let ((done, mut flow), mut of) = self.apart(|w| w.part(t))?;
+        of.outermost = of.outermost.filter(|at| *at < outer);
+        if let Some((name, given)) = self.word_of(t) {
+            let carries = self.carry.words.contains_key(name);
+            if carries || self.carry.find(name).is_some_and(|s| given > 0 || s.says_after == Some(0)) {
+                of.words.get_or_insert_with(|| words_of(t));
+            }
+        }
+        self.whole(t, &of, &mut flow)?;
+        self.spoken.add(&of);
+        Ok((done, flow))
+    }
+
+    /// The word that `t` begins with, if it is not a variable, and how much it is given.
+    fn word_of<'t>(&self, t: &'t GenTerm) -> Option<(&'t str, usize)> {
+        let (mut word, mut given) = (t, 0);
+        while let GenTerm::App { head, args } = word {
+            given += args.len();
+            word = said_in(head);
+        }
+        match word {
+            GenTerm::Ident(name) if self.scope.iter().any(|l| l.said == *name) => None,
+            GenTerm::Ident(name) | GenTerm::Word(name) | GenTerm::Inst { name, .. } => Some((name, given)),
+            _ => None,
+        }
+    }
+
+    /// With how many things after it `name` is a sentence.
+    fn says_after(&self, name: &str) -> Option<usize> {
+        if let Some(s) = self.carry.find(name) {
+            return s.says_after;
+        }
+        match self.carry.words.get(name) {
+            Some(c) => c.says_after,
+            None => self.session.says_after(self.prior, name),
+        }
+    }
+
+    fn is_sentence(&self, t: &GenTerm) -> bool {
+        self.word_of(said_in(t)).is_some_and(|(name, given)| self.says_after(name).is_some_and(|n| n <= given))
+    }
+
+    /// `t` was read, and is about `of`. If it is a whole sentence, a stretch around it must turn
+    /// something of it: 明年 (大旱 ∧ 有鱼) reads as if the drought were next year's.
+    fn whole(&mut self, t: &GenTerm, of: &Spoken, flow: &mut Flow) -> R<()> {
+        let said = |words: String| Said { words, of: of.asked.clone() };
+        let mut own = false;
+        let s = match (t, self.word_of(t)) {
+            (GenTerm::Forall { .. }, _) => of.words.clone().map(said),
+            (GenTerm::App { .. } | GenTerm::Ident(_) | GenTerm::Word(_), Some((name, given))) => {
+                own = self.carry.words.contains_key(name) || self.carry.find(name).is_some();
+                let plain = !own && given == 0 && !self.carry.settled.contains(name);
+                match self.says_after(name) {
+                    Some(n) if own && n == given => Some(said(words_of(t))),
+                    // 大旱, defined by nothing that is stated.
+                    Some(0) if plain && !self.session.is_type(self.prior, name) => Some(said(String::from(name))),
+                    Some(_) if given > 0 && !own => of.words.clone().map(said),
+                    _ => None,
+                }
+            }
+            _ => None,
+        };
+        let Some(s) = s else { return Ok(()) };
+        let alone = self.left_alone(&s.of);
+        if of.outermost.is_none() {
+            if let Some(name) = alone {
+                return self.two(bystander(&format!("「{}」", s.words), &name));
+            }
+            if own || flow.holds.is_empty() {
+                flow.holds.push(s);
+            }
+        } else if let (true, Some(name)) = (own, alone) {
+            // 明年 ∃ x, 病 x ∧ 在此 x: sickness may be meant to last, or it may not.
+            self.remark(format!("「{}」不随「{name}」改", s.words));
+        }
+        Ok(())
+    }
+
+    /// Of a variable that nothing speaks of, though what follows is about something else.
+    fn idle(&mut self, from: usize, flow: &Flow) {
+        let Some(word) = flow.bare.values().next() else { return };
+        let idle: Vec<String> = self.scope[from..]
+            .iter()
+            .filter(|l| !l.used && !l.of_phrase && l.said != "_" && !l.said.is_empty())
+            .map(|l| format!("「{}」后面没有说到；「{word}」说的不是它", l.said))
+            .collect();
+        idle.into_iter().for_each(|what| self.remark(what));
+    }
+
+    fn part(&mut self, t: &GenTerm) -> R<(GenTerm, Flow)> {
         let mut flow = Flow::default();
         let outer = self.scope.len();
         let done = match t {
@@ -873,21 +1136,31 @@ impl<'a> Writer<'a> {
             GenTerm::Forall { binders, body } | GenTerm::Fun { binders, body } => {
                 let mut bs = Vec::with_capacity(binders.len());
                 for b in binders {
-                    bs.push(self.binder(b)?);
+                    let (b, holds) = self.binder(b)?;
+                    bs.push(b);
+                    flow.holds.extend(holds);
                 }
                 let body = self.next_box(body, &mut flow)?;
+                if self.strict() {
+                    self.idle(outer, &flow);
+                }
                 match t {
                     GenTerm::Forall { .. } => GenTerm::Forall { binders: bs, body },
                     _ => GenTerm::Fun { binders: bs, body },
                 }
             }
             GenTerm::App { head, args } => {
-                let mut word = &**head;
-                while let GenTerm::Blank { said, .. } = word {
-                    word = said;
+                let is_word = matches!(said_in(head), GenTerm::Ident(_) | GenTerm::Word(_));
+                if is_word {
+                    let place = |a: &GenTerm| match said_in(a) {
+                        GenTerm::Ident(v) => self.scope.iter().rposition(|l| l.said == *v),
+                        _ => None,
+                    };
+                    self.given = args.iter().filter_map(place).collect();
                 }
-                let is_word = matches!(word, GenTerm::Ident(_) | GenTerm::Word(_));
-                let (head, asked) = unasked(self.next(head, &mut flow)?);
+                let read = self.next(head, &mut flow);
+                self.given.clear();
+                let (head, asked) = unasked(read?);
                 let args = self.walk_all(args, &mut flow)?;
                 let done = match head {
                     GenTerm::App { head, args: mut put_in } if is_word => {
@@ -901,8 +1174,8 @@ impl<'a> Writer<'a> {
             GenTerm::Let { name, ty, val, body } => {
                 let ty = self.next_box(ty, &mut flow)?;
                 let (val, of) = self.apart(|w| w.next_box(val, &mut flow))?;
-                self.speak(&of);
-                let stands_for = match &*val {
+                self.spoken.add(&of);
+                let stands_for = match without_questions(&val) {
                     GenTerm::Ident(v) => {
                         let local = self.scope.iter().find(|l| l.now == *v).and_then(|l| l.stands_for.clone());
                         local.or_else(|| self.carry.find(v).map(|s| s.name.clone()))
@@ -927,6 +1200,7 @@ impl<'a> Writer<'a> {
                     out.push(GenArm { ctor: arm.ctor.clone(), binders, body });
                 }
                 self.follow(&mut flow, after)?;
+                flow.open.clear();
                 GenTerm::Match { scrutinee, motive, arms: out }
             }
             GenTerm::Fix { name, ty, body } => {
@@ -960,7 +1234,7 @@ impl<'a> Writer<'a> {
                 GenTerm::EqChain { start, steps: out }
             }
             GenTerm::RuleCall { rule, args } => {
-                self.looks |= looks_around(t, self.rules, &mut Names::new());
+                self.looks |= looks_around(t, &self.session.derived_rules, &mut Names::new());
                 GenTerm::RuleCall { rule: rule.clone(), args: self.walk_all(args, &mut flow)? }
             }
             GenTerm::Unpack { scrutinee, binders, body } => {
@@ -979,6 +1253,11 @@ impl<'a> Writer<'a> {
                 flow = after;
                 body
             }
+            GenTerm::Bracketed(said) => {
+                let said = self.next(said, &mut flow)?;
+                flow.open.clear();
+                said
+            }
             GenTerm::Phrase(body) => {
                 let (body, own) = self.read_phrase(body)?;
                 flow = own;
@@ -996,6 +1275,39 @@ impl<'a> Writer<'a> {
         };
         Ok((done, flow))
     }
+}
+
+/// `t`, whatever marks are around it.
+fn said_in(mut t: &GenTerm) -> &GenTerm {
+    while let GenTerm::Blank { said, .. } | GenTerm::InBlank { said, .. } | GenTerm::Bracketed(said) = t {
+        t = said;
+    }
+    t
+}
+
+/// What to call the sentence `t` by.
+fn words_of(t: &GenTerm) -> String {
+    let (mut word, mut given) = (said_in(t), Vec::new());
+    while let GenTerm::App { head, args } = word {
+        given.splice(..0, args.iter().map(said_in));
+        word = said_in(head);
+    }
+    let name = |t: &GenTerm| match t {
+        GenTerm::Ident(n) | GenTerm::Word(n) => Some(n.clone()),
+        _ => None,
+    };
+    let all: Option<Vec<String>> = [word].into_iter().chain(given).map(name).collect();
+    all.map_or_else(|| name(word).unwrap_or_default(), |all| all.join(" "))
+}
+
+fn without_questions(mut t: &GenTerm) -> &GenTerm {
+    while let GenTerm::Let { name, body, .. } = t {
+        if !name.starts_with(ASK) {
+            break;
+        }
+        t = body;
+    }
+    t
 }
 
 /// Take the questions off that stand before `t` (see [`Writer::no_nearer`]).
@@ -1019,17 +1331,25 @@ fn asking(asked: Vec<GenTerm>, t: GenTerm) -> GenTerm {
     })
 }
 
-fn nearer(word: &str, stated: &str, variable: &str) -> String {
+fn nearer(word: &str, stated: &str, variable: &Local) -> String {
+    let said = &variable.said;
+    if variable.of_phrase {
+        return format!(
+            "「{word}」说的是所设的「{stated}」，这里用的一个句式却自带一个更近的同类变量「{said}」，读者会以为说的是它。\
+             若仍是「{stated}」，请写「改 {stated} 为 {stated}; …」；若说的是「{said}」，请在那个句式的正文里写「改 {stated} 为 {said}; …」"
+        );
+    }
     format!(
-        "「{word}」说的是所设的「{stated}」，外面却有一个更近的同类变量「{variable}」，读者会以为说的是它。\
-         若说的是「{variable}」，请写「改 {stated} 为 {variable}; …」；若仍是「{stated}」，请写「改 {stated} 为 {stated}; …」"
+        "「{word}」说的是所设的「{stated}」，外面却有一个更近的同类变量「{said}」，读者会以为说的是它。\
+         若说的是「{said}」，请写「改 {stated} 为 {said}; …」；若仍是「{stated}」，请写「改 {stated} 为 {stated}; …」"
     )
 }
 
-fn nearer_start(name: &str, from: &str, variable: &str) -> String {
+fn nearer_start(name: &str, from: &str, variable: &Local) -> String {
+    let said = &variable.said;
     format!(
-        "这个句式从所设的「{from}」算起，去改「{name}」，外面却有一个更近的同类变量「{variable}」，读者会以为是从它算起。\
-         若从「{variable}」算起，请先写「改 {from} 为 {variable}; …」，在里面用这个句式；\
+        "这个句式从所设的「{from}」算起，去改「{name}」，外面却有一个更近的同类变量「{said}」，读者会以为是从它算起。\
+         若从「{said}」算起，请先写「改 {from} 为 {said}; …」，在里面用这个句式；\
          若仍从「{from}」算起，请先写「改 {from} 为 {from}; …」"
     )
 }
@@ -1037,7 +1357,23 @@ fn nearer_start(name: &str, from: &str, variable: &str) -> String {
 fn counted_again(from: &str) -> String {
     format!(
         "前面的话已把「{from}」改指别处，后面又从「{from}」算起再改一次：是接着前面改过的算，还是从原来的算？\
-         若接着算，请把两处写进同一个「改 {from} 为 …; …」里；若从原来的算，请把后面那句写成「改 {from} 为 {from}; …」"
+         请把后面那句写成「改 {from} 为 {from}; 改 {from} 为 〈从「{from}」算起的全值〉; …」，两种都这样写明。\
+         若第二次改是一个句式自带的，这里就不能用它，请分开写"
+    )
+}
+
+fn bystander(what: &str, turned: &str) -> String {
+    format!(
+        "{what}没有说到「{turned}」，把「{turned}」改指别处，它并不随着改，读者却会以为它也改了。\
+         请把它写到这一段的前面，或用括号把这一段括起来，写在括号外；\
+         若它本该随「{turned}」而变，请把它设成随「{turned}」而变的（如「〈{turned} 的型〉 → 理境」）"
+    )
+}
+
+fn old_or_new(name: &str) -> String {
+    format!(
+        "若指原来的，请在外面写「置 旧 : 〈{name} 的型〉 为 {name}; …」，里面从「旧」写出它的值；\
+         若指改过的，请把含「{name}」的那句立成一个定义，在这里用那个词"
     )
 }
 
@@ -1070,6 +1406,11 @@ struct Written {
     own: usize,
     /// See [`Writer::doubts`].
     doubts: Vec<String>,
+    put_in: bool,
+    remarks: Vec<String>,
+    /// For a definition: the whole sentences in it, and what it turns to something else.
+    holds: Vec<Said>,
+    turns: Names,
 }
 
 /// What [`GeneralSession::write_out`] leaves to do once the statement is lowered.
@@ -1090,6 +1431,11 @@ enum Kind {
 }
 
 impl After {
+    /// Why it is refused if the compiler finds no type for a variable of it.
+    pub(super) fn untyped(&self, pos: usize) -> Option<GeneralError> {
+        self.unsettled.then(|| GeneralError::new(TWO, pos, UNTYPED))
+    }
+
     /// What the author of a 例曰 that failed has to bring, in order.
     pub(super) fn to_bring(&self, session: &GeneralSession) -> Option<String> {
         if self.kind != Kind::Example {
@@ -1162,16 +1508,16 @@ impl GeneralSession {
                         note.symbol
                     )));
                 }
-                self.check_body(&note.body, pos)?;
+                self.check_body(prior, &note.body, pos)?;
                 Stmt::Notation(note)
             }
             Stmt::Mixfix(tmpl) => {
-                self.check_body(&tmpl.body, pos)?;
+                self.check_body(prior, &tmpl.body, pos)?;
                 Stmt::Mixfix(tmpl)
             }
             Stmt::Def { reach, body_kind, name, univs, walls, params, ty, value } => {
                 if value.is_none() || body_kind == BodyKind::Posited {
-                    let p = self.write_apart(Parts { params, ty, value }, pos)?;
+                    let p = self.write_apart(prior, Parts { params, ty, value }, pos)?;
                     Stmt::Def { reach, body_kind, name, univs, walls, params: p.params, ty: p.ty, value: p.value }
                 } else {
                     let parts = Parts { params, ty, value };
@@ -1183,7 +1529,7 @@ impl GeneralSession {
             Stmt::Theorem { reach, body_kind, name, univs, walls, params, ty, proof } => {
                 let parts = Parts { params, ty, value: Some(proof) };
                 let (p, after) = if body_kind == BodyKind::Posited {
-                    (self.write_apart(parts, pos)?, None)
+                    (self.write_apart(prior, parts, pos)?, None)
                 } else {
                     let (p, after) = self.write(prior, Kind::Law, &name, &univs, &walls, &parts, pos)?;
                     (p, Some(after))
@@ -1208,7 +1554,7 @@ impl GeneralSession {
                 return Ok(Some((stmt, Some(after))));
             }
             Stmt::Ind { reach, body_kind, name, rec_name, univs, walls, params, arity, ctors } => {
-                let mut w = Writer::new(self, pos);
+                let mut w = Writer::new(self, prior, pos);
                 let params = w.params(&params)?;
                 let arity = w.sentence(&arity)?;
                 let mut out = Vec::with_capacity(ctors.len());
@@ -1225,14 +1571,14 @@ impl GeneralSession {
             Stmt::DerivedRule { name, theorem, params, body } => {
                 self.not_carried(&theorem, "推曰", pos)?;
                 if let Some(b) = &body {
-                    let mut w = Writer::new(self, pos);
+                    let mut w = Writer::new(self, prior, pos);
                     w.sentence(b)?;
                     w.stands_apart("推曰")?;
                 }
                 Stmt::DerivedRule { name, theorem, params, body }
             }
             Stmt::AskReadings { univs, params, operands, operand_labels, ops, groupings } => {
-                let mut w = Writer::new(self, pos);
+                let mut w = Writer::new(self, prior, pos);
                 w.read = false;
                 let params = w.params(&params)?;
                 let mut out = Vec::with_capacity(groupings.len());
@@ -1245,7 +1591,7 @@ impl GeneralSession {
             Stmt::FillBack { orig_name, gen_name, concrete_args, extra_params, proof, label } => {
                 self.not_carried(&orig_name, "回填核对", pos)?;
                 self.not_carried(&gen_name, "回填核对", pos)?;
-                let mut w = Writer::new(self, pos);
+                let mut w = Writer::new(self, prior, pos);
                 w.read = false;
                 let extra_params = w.params(&extra_params)?;
                 let concrete_args = concrete_args.iter().map(|a| w.sentence(a)).collect::<R<_>>()?;
@@ -1274,7 +1620,7 @@ impl GeneralSession {
         &self, prior: &[DeclAst], kind: Kind, name: &DualName, univs: &[String], walls: &[WallTag], parts: &Parts, pos: usize,
     ) -> R<(Parts, After)> {
         let write = |ask: bool| -> R<Written> {
-            let mut w = Writer::new(self, pos);
+            let mut w = Writer::new(self, prior, pos);
             w.ask = ask;
             match kind {
                 Kind::Def => w.def(parts),
@@ -1306,12 +1652,15 @@ impl GeneralSession {
         if done.is_err() {
             return Ok(false);
         }
-        for q in &asked {
+        for q in asked.iter().filter(|q| !q.unclear) {
             if self.same_type(prior, univs, &q.around, &q.is, &q.like) {
-                return Err(two(pos, &doubts[q.number]));
+                return match doubts.get(q.number) {
+                    Some(doubt) => Err(two(pos, doubt)),
+                    None => Ok(false),
+                };
             }
         }
-        Ok((0..doubts.len()).all(|k| asked.iter().any(|q| q.number == k)))
+        Ok((0..doubts.len()).all(|k| asked.iter().any(|q| q.number == k && !q.unclear)))
     }
 
     /// Are `a` and `b`, types under `around`, the same for the kernel?
@@ -1366,21 +1715,60 @@ impl GeneralSession {
             prior[i].body == BodyKind::Shown && prior[i].rec_name.is_none()
         } else if let Some(NameRef::Item { face, item }) = self.table.lookup(name) {
             let unit = self.store.get(face)?;
-            matches!(unit.items().get(usize::from(item.0))?.body, Body::Shown(_))
+            match unit.items().get(usize::from(item.0))?.body {
+                Body::Shown(body) => !matches!(unit.nodes().get(body.0 as usize)?, Xing::Ind { .. }),
+                _ => false,
+            }
         } else {
             true
         };
         (!unfolds).then(|| name.clone())
     }
 
+    /// With how many things after it the word `name`, which rests on nothing stated, is a sentence.
+    fn says_after(&self, prior: &[DeclAst], name: &str) -> Option<usize> {
+        if let Some(i) = find_prior_decl_idx(prior, name) {
+            let decl = Some(&prior[i]).filter(|d| d.name.is(name))?;
+            return Some(decl.params.len() + says_after(&decl.ty)?);
+        }
+        let NameRef::Item { face, item } = self.table.lookup(name)? else { return None };
+        let unit = self.store.get(face)?;
+        let mut at = unit.items().get(usize::from(item.0))?.sig;
+        let mut after = 0;
+        loop {
+            match unit.nodes().get(at.0 as usize)? {
+                Xing::Pi { cod, .. } => (at, after) = (*cod, after + 1),
+                Xing::Sort(level) => {
+                    let mut fuel = Fuel::new(STEP_BUDGET);
+                    return level_is_always_zero(level, &mut fuel).ok()?.then_some(after);
+                }
+                _ => return None,
+            }
+        }
+    }
+
+    /// Was `name` made by 立型, as 真 was, and not defined as something else?
+    fn is_type(&self, prior: &[DeclAst], name: &str) -> bool {
+        if let Some(i) = find_prior_decl_idx(prior, name) {
+            return prior[i].rec_name.is_some();
+        }
+        let Some(NameRef::Item { face, item }) = self.table.lookup(name) else { return false };
+        let body = self.store.get(face).and_then(|unit| match unit.items().get(usize::from(item.0))?.body {
+            Body::Shown(body) => unit.nodes().get(body.0 as usize),
+            _ => None,
+        });
+        matches!(body, Some(Xing::Ind { .. }))
+    }
+
     /// Read the body of a 记法 or 句曰 as its author's own sentence.
-    fn check_body(&self, body: &GenTerm, pos: usize) -> R<()> {
-        Writer::new(self, pos).sentence(body).map(|_| ())
+    /// What depends on the types of its variables is settled where it is used.
+    fn check_body(&self, prior: &[DeclAst], body: &GenTerm, pos: usize) -> R<()> {
+        Writer::new(self, prior, pos).sentence(body).map(|_| ())
     }
 
     /// What is posited without a proof would hold of everything of the kind, not only of what is stated.
-    fn write_apart(&self, parts: Parts, pos: usize) -> R<Parts> {
-        let mut w = Writer::new(self, pos);
+    fn write_apart(&self, prior: &[DeclAst], parts: Parts, pos: usize) -> R<Parts> {
+        let mut w = Writer::new(self, prior, pos);
         let params = w.params(&parts.params)?;
         let ty = w.sentence(&parts.ty)?;
         let value = parts.value.map(|v| w.sentence(&v)).transpose()?;
@@ -1407,7 +1795,7 @@ impl GeneralSession {
             return no(format!("「设 {name}」的型要写出来，不能是 `_`，也不能含省境或推法"));
         }
         let write = |ask: bool| -> R<(GenTerm, Writer)> {
-            let mut w = Writer::new(self, pos);
+            let mut w = Writer::new(self, prior, pos);
             (w.settle, w.ask) = (true, ask);
             Ok((w.sentence(ty)?, w))
         };
@@ -1442,13 +1830,16 @@ impl GeneralSession {
         if !w.doubts.is_empty() {
             let parts = Parts { params, ty: write(true)?.0, value: None };
             if !self.settle(prior, &ALL_WALLS, &[], &w.doubts, parts, pos)? {
-                return no(format!("「设 {name}」里有变量没有写型，定不出它的型；请把变量的型写出来"));
+                return Err(GeneralError::new(TWO, pos, UNTYPED));
             }
         }
-        let mut new = Stated { name, source, ty, term, premise, sentence: false, needs: takes.into_iter().collect() };
+        let mut new = Stated { name, source, ty, term, premise, says_after: None, needs: takes };
         let around = self.carry.around();
         let kind = new.kind_in(&around);
-        new.sentence = !premise && self.same_type(prior, &[], &around, &kind, &Term::Prop);
+        if !premise {
+            let plain = || self.same_type(prior, &[], &around, &kind, &Term::Prop).then_some(0);
+            new.says_after = says_after(&kind).or_else(plain);
+        }
         let older = self.carry.stated.iter().find(|s| {
             let taken = || self.carry.words.values().any(|c| c.takes.contains(&s.name));
             let noted = || self.notations.bodies().any(|(_, b)| {
@@ -1478,13 +1869,11 @@ impl GeneralSession {
 
     /// The statement is lowered. Take note of what it carries, and of what it rests on.
     pub(super) fn carried(&mut self, draft: &mut ChapterDraft, after: After, decl: &DeclAst, pos: usize) -> R<()> {
-        if after.unsettled {
-            return Err(GeneralError::new(
-                CARRY, pos, "这一句承了所设，又有变量没有写型，单看这句定不出它的型，也就不知道读者会不会误会；请把变量的型写出来",
-            ));
+        if let Some(untyped) = after.untyped(pos) {
+            return Err(untyped);
         }
-        let (kind, takes) = (after.kind, after.written.takes);
-        let parts = after.written.parts;
+        let Written { parts, takes, own, put_in, remarks, holds, turns, .. } = after.written;
+        let kind = after.kind;
         if kind == Kind::Example {
             self.kernel_admits(&draft.decls, decl.clone()).map_err(|e| GeneralError::new("E-GEN-KERNEL", pos, e))?;
         }
@@ -1501,8 +1890,9 @@ impl GeneralSession {
             }
             _ => Names::new(),
         };
-        // In the names of the author, so that alike looks alike.
-        let plainly = |t: &Term| Plain::called(decl.params.iter().map(|b| (b.name.clone(), said(&b.name)))).term(t);
+        // In the names of the author, so that alike looks alike; but its parameters are not to
+        // be taken for the words of the same name.
+        let plainly = |t: &Term| Plain::called(decl.params.iter().map(|b| (b.name.clone(), b.name.clone()))).term(t);
         let restates = match kind {
             Kind::Law => {
                 let says = plainly(&decl.ty);
@@ -1510,14 +1900,22 @@ impl GeneralSession {
             }
             _ => None,
         };
-        let alone = after.written.own == 0;
+        let alone = own == 0;
         if kind != Kind::Example && !takes.is_empty() {
-            let is = |like: &Term| alone && self.same_type(&draft.decls, &decl.univs, &decl.params, &decl.ty, like);
-            let of_kind = |n: &&String| !premise(n) && is(&self.carry.find(n).expect("it stands").kind_in(&decl.params));
+            let is = |like: &Term| self.same_type(&draft.decls, &decl.univs, &decl.params, &decl.ty, like);
+            let grown = parts.value.as_ref().filter(|_| kind == Kind::Def).map(|v| self.carry.grown_from(v)).unwrap_or_default();
+            let of_kind = |n: &&String| {
+                grown.contains(*n) && !premise(n) && is(&self.carry.find(n).expect("it stands").kind_in(&decl.params))
+            };
+            // Who uses the word does not write its parameters in braces.
+            let given = parts.params[takes.len()..].iter().filter(|b| !b.implicit).count();
+            let says = says_after(&decl.ty).or_else(|| is(&Term::Prop).then_some(0));
             let carrier = Carrier {
                 name: after.name.zh.clone(),
                 of_kind: takes.iter().filter(of_kind).cloned().collect(),
-                sentence: is(&Term::Prop),
+                says_after: says.filter(|_| kind == Kind::Def).map(|n| n + given),
+                holds,
+                turns,
                 takes: takes.clone(),
                 idle: idle.clone(),
             };
@@ -1526,7 +1924,10 @@ impl GeneralSession {
         }
         let mut refs = Names::new();
         collect_decl_free_refs(decl, &mut refs);
-        let posited = refs.iter().find_map(|r| self.find_posited_dep(&draft.decls, r));
+        if kind == Kind::Def && takes.is_empty() && put_in {
+            self.carry.settled.extend([after.name.zh.clone(), after.name.en.clone()]);
+        }
+        let posited = self.posited_deps(&draft.decls, refs.iter().map(String::as_str));
 
         let mut statement = decl.clone();
         if decl.role == Role::Lv {
@@ -1546,7 +1947,7 @@ impl GeneralSession {
         if let (Some(value), Some(by)) = (&mut statement.value, &parts.value) {
             name_as_written(value, By::Term(by));
         }
-        let shows = kind == Kind::Example && alone && posited.is_none();
+        let shows = kind == Kind::Example && alone && posited.is_empty();
         draft.carried.push(Draft {
             note: CarryNote {
                 kind: String::from(match kind {
@@ -1561,6 +1962,8 @@ impl GeneralSession {
                 restates,
                 shown_by: None,
                 posited,
+                put_in,
+                remarks,
             },
             statement,
             mask: parts.params.iter().map(|b| b.implicit).collect(),
@@ -1575,6 +1978,7 @@ impl GeneralSession {
     pub(super) fn put_down(&mut self, carried: Vec<Draft>, implicits: &BTreeMap<String, Vec<bool>>) -> (Vec<StatedThing>, Vec<CarryNote>) {
         let mut carry = core::mem::take(&mut self.carry);
         self.carry.past = core::mem::take(&mut carry.past);
+        self.carry.settled = core::mem::take(&mut carry.settled);
         if carry.stated.is_empty() {
             return (Vec::new(), Vec::new());
         }
@@ -1600,7 +2004,7 @@ impl GeneralSession {
         });
         let done = done.collect();
         let stated = carry.stated.into_iter().map(|s| StatedThing {
-            says: render_term_readable_with_implicits(&Plain::default().term(&s.term), notes, prec, implicits),
+            says: render_term_readable_with_implicits(&Plain::to_print(notes).term(&s.term), notes, prec, implicits),
             name: s.name,
             source: s.source,
             premise: s.premise,
@@ -1625,20 +2029,30 @@ impl Writer<'_> {
     }
 
     fn stands_apart(&self, what: &str) -> R<()> {
-        match self.spoken.used.iter().next() {
-            Some(n) => self.no(format!("{what}不能承接所设，这里却说到了「{n}」（直接写出，或用了承它的词）")),
-            None => Ok(()),
+        if let Some(n) = self.spoken.used.iter().next() {
+            return self.no(format!("{what}不能承接所设，这里却说到了「{n}」（直接写出，或用了承它的词）"));
+        }
+        match self.doubts.is_empty() {
+            true => Ok(()),
+            false => Err(GeneralError::new(TWO, self.pos, UNTYPED)),
         }
     }
 
     fn def(mut self, parts: &Parts) -> R<Written> {
         let own = self.params(&parts.params)?;
         let ty = self.sentence(&parts.ty)?;
-        let value = parts.value.as_ref().map(|v| self.sentence(v)).transpose()?;
+        let (value, flow) = match &parts.value {
+            Some(v) => self.walk(v).map(|(v, flow)| (Some(v), flow))?,
+            None => (None, Flow::default()),
+        };
+        self.idle(0, &flow);
         if let Some(p) = self.spoken.used.iter().find(|n| self.carry.find(n).is_some_and(|s| s.premise)) {
             return self.no(format!("定义里提到了所设的前提「{p}」；定义只承所论的东西，前提由「律曰」去承"));
         }
-        self.written(own, ty, value)
+        // What is about nothing by now stays as it is wherever the word stands.
+        let holds = flow.holds.into_iter().filter(|s| !s.of.is_empty()).collect();
+        let turns = flow.changed.into_keys().chain(flow.unseen.into_keys()).collect();
+        Ok(Written { holds, turns, ..self.written(own, ty, value)? })
     }
 
     fn law(mut self, parts: &Parts) -> R<Written> {
@@ -1653,7 +2067,8 @@ impl Writer<'_> {
         let (proof, of) = self.apart(|w| parts.value.as_ref().map(|p| w.sentence(p)).transpose())?;
         if let Some(n) = of.used.iter().find(|n| !takes.contains(n)) {
             return self.no(format!(
-                "证明里用到了「{n}」，陈述和所设的前提却都没有说到它，读者看不出这条律与它有关；请在陈述里说明，或把它写成这条律的参数"
+                "证明里用到了「{n}」，陈述和所设的前提却都没有说到它，读者看不出这条律与它有关；\
+                 请在陈述里说明，或另取一个名字，写成这条律的参数"
             ));
         }
         self.written(own, ty, proof)
@@ -1666,7 +2081,16 @@ impl Writer<'_> {
         let count = own.len();
         let mut params = self.carry.binders(&takes);
         params.extend(own);
-        Ok(Written { parts: Parts { params, ty, value }, takes, own: count, doubts: self.doubts })
+        Ok(Written {
+            parts: Parts { params, ty, value },
+            takes,
+            own: count,
+            doubts: self.doubts,
+            put_in: self.put_in,
+            remarks: self.remarks,
+            holds: Vec::new(),
+            turns: Names::new(),
+        })
     }
 
     fn example(mut self, parts: &Parts) -> R<Written> {
@@ -1679,10 +2103,20 @@ impl Writer<'_> {
         self.no_search(&all)?;
         self.read = false;
         let (proof, of) = self.apart(|w| parts.value.as_ref().map(|p| w.sentence(p)).transpose())?;
-        if let Some(n) = of.used.iter().next() {
+        if !of.used.is_empty() {
+            let all = self.carry.stated.iter().map(|s| s.name.as_str()).filter(|n| of.used.contains(*n));
+            let all = all.collect::<Vec<_>>().join("、");
+            let mut by = None;
+            if let Some(p) = &parts.value {
+                each_part(p, &mut |p| match p {
+                    GenTerm::Ident(w) | GenTerm::Word(w) if self.carry.words.contains_key(w) => by = by.take().or(Some(w.clone())),
+                    _ => {}
+                });
+            }
+            let by = by.map(|w| format!("（「{w}」就承了所设）")).unwrap_or_default();
             return self.no(format!(
-                "「例曰」的证明里用到了所设的「{n}」；例子要自己拿出一套，不能靠所设。\
-                 承了所设的词，请写「(@ 词) 值 …」，或在外面写「改 {n} 为 值; …」"
+                "「例曰」的证明里用到了所设的「{all}」{by}；例子要自己拿出一套，不能靠所设。\
+                 承了所设的词，请写「(@ 词) 值 …」，或在外面写「改 {all} 为 〈逐个的值〉; …」"
             ));
         }
         let ty = self.carry.stated.iter().rev().fold(says, |says, s| {
@@ -1706,6 +2140,10 @@ impl Writer<'_> {
             parts: Parts { params: own, ty, value: proof },
             takes: all,
             doubts: self.doubts,
+            put_in: true,
+            remarks: self.remarks,
+            holds: Vec::new(),
+            turns: Names::new(),
         })
     }
 }
@@ -1724,6 +2162,16 @@ fn probe() -> DualName {
 }
 
 const ALL_WALLS: [WallTag; 4] = [WallTag::Yan, WallTag::Yuan, WallTag::Wen, WallTag::Yun];
+
+/// With how many things after it something of the type `ty` is a sentence, if that is plain.
+fn says_after(ty: &Term) -> Option<usize> {
+    match ty {
+        Term::Prop => Some(0),
+        Term::Arrow { doms, cod } => Some(doms.len() + says_after(cod)?),
+        Term::Forall { binders, body } => Some(binders.len() + says_after(body)?),
+        _ => None,
+    }
+}
 
 /// Is it a kind of things, or something that is said (`鱼 : Type 0`, `在 : 数 → 鱼 → 理境`)?
 fn is_saying(ty: &Term) -> bool {

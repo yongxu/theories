@@ -102,6 +102,7 @@ enum LocalTarget {
 
 #[path = "carry.rs"]
 mod carry;
+pub(super) use carry::ASK;
 
 struct ChapterDraft {
     id: String,
@@ -465,10 +466,12 @@ impl GeneralSession {
 
     fn process_written(&mut self, draft: &mut ChapterDraft, stmt: Stmt, pos: usize) -> R<()> {
         let Some((stmt, after)) = self.write_out(&draft.decls, stmt, pos)? else { return Ok(()) };
-        let to_bring = after.as_ref().and_then(|a| a.to_bring(self));
-        self.process_plain(draft, stmt, after, pos).map_err(|e| match to_bring {
-            Some(hint) => GeneralError { msg: format!("{}。{hint}", e.msg), ..e },
-            None => e,
+        let hint = after.as_ref().and_then(|a| a.to_bring(self));
+        let untyped = after.as_ref().and_then(|a| a.untyped(pos));
+        self.process_plain(draft, stmt, after, pos).map_err(|e| match (untyped, hint) {
+            (Some(untyped), _) if e.code == "E-GEN-UNSOLVED-META" => untyped,
+            (_, Some(hint)) => GeneralError { msg: format!("{}。{hint}", e.msg), ..e },
+            _ => e,
         })
     }
 
@@ -858,7 +861,10 @@ impl GeneralSession {
                     around.push(Binder { name: q.names[at].clone(), ty: plain(ty, at)? });
                 }
                 let depth = q.names.len();
-                answers.push(Answer { number: q.number, is: plain(&q.is, depth)?, like: plain(&q.like, depth)?, around });
+                let (is, like) = (plain(&q.is, depth)?, plain(&q.like, depth)?);
+                let mut speaks_of = BTreeSet::new();
+                [&is, &like].into_iter().for_each(|t| collect_term_free_ast_refs(t, &BTreeSet::new(), &mut speaks_of));
+                answers.push(Answer { number: q.number, unclear: !speaks_of.is_disjoint(&q.short_for), is, like, around });
             }
         }
 
@@ -991,52 +997,50 @@ impl GeneralSession {
     /// transitive dependency cone (both signatures and bodies, same-chapter and
     /// cross-chapter), returning the name of the first `Body::Posited` item found.
     fn find_posited_dep(&self, prior_decls: &[DeclAst], name: &str) -> Option<String> {
-        let mut visited_local: BTreeSet<usize> = BTreeSet::new();
-        let mut visited_store: BTreeSet<(FaceId, u16)> = BTreeSet::new();
-        self.find_posited_dep_rec(prior_decls, name, &mut visited_local, &mut visited_store)
+        self.posited_deps(prior_decls, [name].into_iter()).into_iter().next()
     }
 
-    fn find_posited_dep_rec(
+    /// The names of all `Body::Posited` items that one of `names` rests on, in that way.
+    fn posited_deps<'n>(&self, prior_decls: &[DeclAst], names: impl Iterator<Item = &'n str>) -> Vec<String> {
+        let mut visited_local: BTreeSet<usize> = BTreeSet::new();
+        let mut visited_store: BTreeSet<(FaceId, u16)> = BTreeSet::new();
+        let mut found = Vec::new();
+        for name in names {
+            self.posited_deps_of(prior_decls, name, &mut visited_local, &mut visited_store, &mut found);
+        }
+        found
+    }
+
+    fn posited_deps_of(
         &self,
         prior_decls: &[DeclAst],
         name: &str,
         visited_local: &mut BTreeSet<usize>,
         visited_store: &mut BTreeSet<(FaceId, u16)>,
-    ) -> Option<String> {
+        found: &mut Vec<String>,
+    ) {
         if let Some(idx) = find_prior_decl_idx(prior_decls, name) {
             if !visited_local.insert(idx) {
-                return None;
+                return;
             }
             let d = &prior_decls[idx];
             if d.body == BodyKind::Posited || (d.rec_name.is_none() && d.value.is_none()) {
-                return Some(d.name.zh.clone());
+                found.push(d.name.zh.clone());
             }
             let mut refs = BTreeSet::new();
             collect_decl_free_refs(d, &mut refs);
             for r in refs {
-                if let Some(found) =
-                    self.find_posited_dep_rec(prior_decls, &r, visited_local, visited_store)
-                {
-                    return Some(found);
-                }
+                self.posited_deps_of(prior_decls, &r, visited_local, visited_store, found);
             }
-            return None;
+            return;
         }
-        let (face, item_idx) = match self.table.lookup(name)? {
-            NameRef::Item { face, item }
-            | NameRef::Ctor { face, item, .. }
-            | NameRef::Rec { face, item } => (face, item),
+        let (face, item) = match self.table.lookup(name) {
+            Some(NameRef::Item { face, item } | NameRef::Ctor { face, item, .. } | NameRef::Rec { face, item }) => (face, item),
+            None => return,
         };
-        let zi = self.store.get(face)?;
-        self.find_posited_in_unit(
-            zi.items(),
-            zi.nodes(),
-            zi.imports(),
-            Some(face),
-            None,
-            item_idx,
-            visited_store,
-        )
+        if let Some(zi) = self.store.get(face) {
+            self.posited_in_unit(zi.items(), zi.nodes(), zi.imports(), Some(face), None, item, visited_store, found);
+        }
     }
 
     /// Walk the full transitive dependency cone of a committed store item
@@ -1048,7 +1052,8 @@ impl GeneralSession {
     ) -> Option<String> {
         let zi = self.store.get(root_face)?;
         let mut visited_store: BTreeSet<(FaceId, u16)> = BTreeSet::new();
-        self.find_posited_in_unit(
+        let mut found = Vec::new();
+        self.posited_in_unit(
             zi.items(),
             zi.nodes(),
             zi.imports(),
@@ -1056,14 +1061,16 @@ impl GeneralSession {
             None,
             root_item,
             &mut visited_store,
-        )
+            &mut found,
+        );
+        found.into_iter().next()
     }
 
     /// Iterative O(V+E) transitive `Body::Posited` audit over a sealed unit's
     /// `Xing` DAG (follows `visit_locals`, `visit_items`, and `visit_imports`
     /// into committed `Store` units, inspecting BOTH `sig` and `body`).
     #[allow(clippy::too_many_arguments)]
-    fn find_posited_in_unit(
+    fn posited_in_unit(
         &self,
         items: &[daoli_wen_ti::ItemMeta],
         nodes: &[Xing],
@@ -1072,7 +1079,8 @@ impl GeneralSession {
         local_decls: Option<&[DeclAst]>,
         root_item: ItemIdx,
         visited_store: &mut BTreeSet<(FaceId, u16)>,
-    ) -> Option<String> {
+        found: &mut Vec<String>,
+    ) {
         use daoli_wen_ti::Node;
         let mut local_queue: Vec<ItemIdx> = vec![root_item];
         let mut visited_local: BTreeSet<u16> = BTreeSet::new();
@@ -1107,7 +1115,7 @@ impl GeneralSession {
                 continue;
             };
             if matches!(meta.body, Body::Posited) {
-                return Some(item_display(it));
+                found.push(item_display(it));
             }
             node_stack.push(meta.sig.0);
             if let Body::Shown(l) | Body::Hidden(l) = meta.body {
@@ -1135,7 +1143,7 @@ impl GeneralSession {
                 continue;
             }
             if let Some(zi) = self.store.get(dep_face) {
-                if let Some(found) = self.find_posited_in_unit(
+                self.posited_in_unit(
                     zi.items(),
                     zi.nodes(),
                     zi.imports(),
@@ -1143,12 +1151,10 @@ impl GeneralSession {
                     None,
                     dep_item,
                     visited_store,
-                ) {
-                    return Some(found);
-                }
+                    found,
+                );
             }
         }
-        None
     }
 
     /// Audit that `theorem` is an existing, proved (transitively non-posited) theorem
@@ -1184,16 +1190,18 @@ impl GeneralSession {
                     )
                 })?;
             let zi = &elab.candidate;
-            let mut visited_store = BTreeSet::new();
-            if let Some(ax) = self.find_posited_in_unit(
+            let mut found = Vec::new();
+            self.posited_in_unit(
                 zi.items(),
                 zi.nodes(),
                 zi.imports(),
                 None,
                 Some(&prior_decls[..=idx]),
                 ItemIdx(idx as u16),
-                &mut visited_store,
-            ) {
+                &mut BTreeSet::new(),
+                &mut found,
+            );
+            if let Some(ax) = found.into_iter().next() {
                 return Err(GeneralError::new(
                     "E-GEN-RULE-UNPROVED",
                     pos,
@@ -1912,6 +1920,8 @@ struct Asked {
     number: usize,
     names: Vec<String>,
     around: Vec<UTm>,
+    /// Those of `names` that a 置 gave a value.
+    short_for: BTreeSet<String>,
     is: UTm,
     like: UTm,
 }
@@ -1922,6 +1932,8 @@ struct Answer {
     around: Vec<Binder>,
     is: Term,
     like: Term,
+    /// One of the two speaks of a variable whose value is not in `around`.
+    unclear: bool,
 }
 
 fn wrap_pi(doms: &[T], body: T) -> T {
@@ -2241,7 +2253,7 @@ impl<'v> Lowerer<'v> {
                 pos,
                 format!("未展开的占位符〔{}〕", s),
             )),
-            GenTerm::Phrase(e) | GenTerm::Blank { said: e, .. } => self.lower_term(univs, self_ind, sc, e, pos),
+            GenTerm::Phrase(e) | GenTerm::Bracketed(e) | GenTerm::Blank { said: e, .. } => self.lower_term(univs, self_ind, sc, e, pos),
             GenTerm::Change { what, .. } => Err(not_stated(what, pos)),
             GenTerm::Inst { name, levels } => {
                 let mut ast_ls = Vec::with_capacity(levels.len());
@@ -2633,7 +2645,7 @@ impl<'v> Lowerer<'v> {
                     || self.term_uses_bidir(sc, body)
             }
             GenTerm::InferType(e) | GenTerm::InferCtx(e) | GenTerm::InBlank { said: e, .. }
-            | GenTerm::Phrase(e) | GenTerm::Blank { said: e, .. } | GenTerm::Change { body: e, .. } => {
+            | GenTerm::Phrase(e) | GenTerm::Bracketed(e) | GenTerm::Blank { said: e, .. } | GenTerm::Change { body: e, .. } => {
                 self.term_uses_bidir(sc, e)
             }
             GenTerm::Prop | GenTerm::Type(_) | GenTerm::Sort(_) | GenTerm::Slot(_) => false,
@@ -2872,7 +2884,7 @@ impl<'v> Lowerer<'v> {
                 pos,
                 format!("未展开的占位符〔{s}〕"),
             )),
-            GenTerm::Phrase(e) | GenTerm::Blank { said: e, .. } => self.lower_term_bidir(mctx, univs, self_ind, sc, e, expected, pos),
+            GenTerm::Phrase(e) | GenTerm::Bracketed(e) | GenTerm::Blank { said: e, .. } => self.lower_term_bidir(mctx, univs, self_ind, sc, e, expected, pos),
             GenTerm::Change { what, .. } => Err(not_stated(what, pos)),
             GenTerm::Hole | GenTerm::Omitted => {
                 let exp_ty = match expected {
@@ -3072,12 +3084,13 @@ impl<'v> Lowerer<'v> {
                 }
                 Ok(f_u)
             }
-            GenTerm::Let { name, ty, val, body } if name.starts_with(carry::ASK) => {
-                let number = name[carry::ASK.len()..].parse().expect("written by `carry.rs`");
+            GenTerm::Let { name, ty, val, body } if name.starts_with(ASK) => {
+                let number = name[ASK.len()..].parse().expect("written by `carry.rs`");
                 let like = self.lower_term_bidir(mctx, univs, self_ind, sc, ty, None, pos)?;
                 let var = self.lower_term_bidir(mctx, univs, self_ind, sc, val, None, pos)?;
                 let is = self.infer_utm(mctx, sc, &var, pos)?;
-                self.asked.push(Asked { number, names: sc.names.clone(), around: sc.utys.clone(), is, like });
+                let short_for = sc.names.iter().zip(&sc.ctx).filter(|(_, e)| e.val.is_some()).map(|(n, _)| n.clone()).collect();
+                self.asked.push(Asked { number, names: sc.names.clone(), around: sc.utys.clone(), short_for, is, like });
                 self.lower_term_bidir(mctx, univs, self_ind, sc, body, expected, pos)
             }
             GenTerm::Let { name, ty, val, body } => {
@@ -3798,7 +3811,12 @@ impl<'v> Lowerer<'v> {
                 .map_err(|e| GeneralError::new(e.code, pos, e.msg))?
         };
 
-        let (g, ls, info, params_tm, idx_tm, rec_ls) = self.prepare_match(sc, &s_tm, &m_tm, pos)?;
+        // The variables whose types were left out have them by now.
+        let zctx = zonked_ctx(mctx, sc);
+        let saved_ctx = core::mem::replace(&mut sc.ctx, zctx);
+        let prepared = self.prepare_match(sc, &s_tm, &m_tm, pos);
+        sc.ctx = saved_ctx;
+        let (g, ls, info, params_tm, idx_tm, rec_ls) = prepared?;
         let (p, nc) = (info.params, info.ctors.len());
         let mut by_ctor: Vec<Option<usize>> = vec![None; nc];
         for (idx, arm) in arms.iter().enumerate() {
@@ -5985,7 +6003,7 @@ impl TemplateUsage<'_, '_> {
     fn project(&mut self, t: &GenTerm, depth: u32) -> Result<T, String> {
         self.lowerer.sem.tick()?;
         let d = deeper(depth)?;
-        if let GenTerm::InBlank { said, .. } | GenTerm::Blank { said, .. } | GenTerm::Phrase(said) = t {
+        if let GenTerm::InBlank { said, .. } | GenTerm::Blank { said, .. } | GenTerm::Phrase(said) | GenTerm::Bracketed(said) = t {
             return self.project(said, d);
         }
         let neutral = || mk(Tm::Sort(Level::Zero));
@@ -6077,7 +6095,7 @@ impl TemplateUsage<'_, '_> {
             }
             GenTerm::Prop | GenTerm::Type(_) | GenTerm::Sort(_) | GenTerm::InferType(_)
             | GenTerm::InferCtx(_) | GenTerm::InBlank { .. } | GenTerm::Hole | GenTerm::Omitted | GenTerm::Refl
-            | GenTerm::Phrase(_) | GenTerm::Blank { .. } | GenTerm::Change { .. } => {}
+            | GenTerm::Phrase(_) | GenTerm::Bracketed(_) | GenTerm::Blank { .. } | GenTerm::Change { .. } => {}
         }
         Ok(result)
     }

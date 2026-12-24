@@ -6,7 +6,7 @@
 //! instead of raw S-expression `.wenz`.
 
 use alloc::boxed::Box;
-use alloc::collections::BTreeMap;
+use alloc::collections::{BTreeMap, BTreeSet};
 use alloc::format;
 use alloc::string::String;
 use alloc::vec::Vec;
@@ -17,7 +17,7 @@ use crate::ast::{said, Arm, Binder, BodyKind, DeclAst, LevelAst, Term, UnitAst, 
 use crate::keywords::Skin;
 use crate::parser::parse_wenz;
 
-use super::bundle::VerifiedChapter;
+use super::bundle::{CarryNote, VerifiedChapter};
 use super::elab_bridge::GeneralError;
 use super::notation::{each_part, GenTerm, MixfixPart, MixfixTemplate, NotationTable};
 use super::precedence::{Assoc, PrecTable};
@@ -137,17 +137,26 @@ pub fn render_carried(ch: &VerifiedChapter) -> String {
         let source = s.source.as_deref().map(|t| format!("　出处：{t}")).unwrap_or_default();
         out.push_str(&format!("  {what} {} : {}{source}\n", s.name, s.says));
     }
-    for n in &ch.carried {
-        if n.takes.is_empty() {
-            continue;
+    let unproved = |n: &CarryNote| match n.posited.is_empty() {
+        true => None,
+        false => Some(format!("依赖没有证明的公设「{}」", n.posited.join("」「"))),
+    };
+    let untouched = |n: &&CarryNote| n.takes.is_empty() && !n.put_in;
+    for n in ch.carried.iter().filter(|n| !untouched(n)) {
+        let what = match (n.takes.is_empty(), n.kind == "例") {
+            (true, _) => String::from("所说到的都已改指别处"),
+            (_, true) => format!("合于：{}", list(&n.takes)),
+            _ => format!("承：{}", list(&n.takes)),
+        };
+        out.push_str(&format!("{} {}\n  {what}\n  全文：{}\n", n.kind, n.name, n.whole));
+        for remark in &n.remarks {
+            out.push_str(&format!("  留意：{remark}\n"));
         }
-        let how = if n.kind == "例" { "合于" } else { "承" };
-        out.push_str(&format!("{} {}\n  {how}：{}\n  全文：{}\n", n.kind, n.name, list(&n.takes), n.whole));
         if let Some(premise) = &n.restates {
             out.push_str(&format!("  结论就是所设的「{premise}」\n"));
         }
-        if let Some(posited) = &n.posited {
-            out.push_str(&format!("  依赖没有证明的公设「{posited}」\n"));
+        if let Some(unproved) = unproved(n) {
+            out.push_str(&format!("  {unproved}\n"));
         }
         if !n.unused.is_empty() {
             out.push_str(&format!("  证明没有用到：{}\n", list(&n.unused)));
@@ -159,7 +168,11 @@ pub fn render_carried(ch: &VerifiedChapter) -> String {
             }
         }
     }
-    let rest: Vec<&str> = ch.carried.iter().filter(|n| n.takes.is_empty()).map(|n| n.name.as_str()).collect();
+    let rest = ch.carried.iter().filter(untouched).map(|n| match unproved(n) {
+        Some(unproved) => format!("{}（{unproved}）", n.name),
+        None => n.name.clone(),
+    });
+    let rest: Vec<String> = rest.collect();
     if !rest.is_empty() {
         out.push_str(&format!("没有承什么，照原文读：{}\n", rest.join("、")));
     }
@@ -171,12 +184,28 @@ pub fn render_carried(ch: &VerifiedChapter) -> String {
 #[derive(Default)]
 pub(super) struct Plain {
     scope: Vec<(String, String)>,
+    /// Words that are printed as signs, or numbers: a variable called so would be, too.
+    signs: BTreeSet<String>,
 }
 
 impl Plain {
     /// Variables that are around the term, each with what it is to be called.
     pub(super) fn called(scope: impl Iterator<Item = (String, String)>) -> Self {
-        Self { scope: scope.collect() }
+        Self { scope: scope.collect(), signs: BTreeSet::new() }
+    }
+
+    /// For a text that `notations` will print.
+    pub(super) fn to_print(notations: &NotationTable) -> Self {
+        let own = ["合", "And", "有", "Exists", "同", "Eq", "非", "Not", "数加", "Nat.add", "数零", "Nat.zero", "数继", "Nat.succ"];
+        let mut signs: BTreeSet<String> = own.into_iter().map(String::from).collect();
+        signs.extend(notations.bodies().filter_map(|(_, body)| match body {
+            GenTerm::App { head, .. } => match &**head {
+                GenTerm::Word(word) => Some(word.clone()),
+                _ => None,
+            },
+            _ => None,
+        }));
+        Self { scope: Vec::new(), signs }
     }
 
     /// `rest` is where the new variable can be spoken of.
@@ -186,10 +215,11 @@ impl Plain {
         let mut now = name.clone();
         let mut k = 2u32;
         while name != "_"
-            && rest.iter().any(|t| {
-                (now != var && term_has_free_var(t, &now))
-                    || self.scope.iter().any(|(v, n)| *n == now && term_has_free_var(t, v))
-            })
+            && (self.signs.contains(&now)
+                || rest.iter().any(|t| {
+                    (now != var && term_has_free_var(t, &now))
+                        || self.scope.iter().any(|(v, n)| *n == now && term_has_free_var(t, v))
+                }))
         {
             now = format!("{name}_{k}");
             k += 1;
@@ -264,7 +294,7 @@ pub(super) fn render_decl_statement(
     prec: &PrecTable,
     implicits: &BTreeMap<String, Vec<bool>>,
 ) -> String {
-    let mut plain = Plain::default();
+    let mut plain = Plain::to_print(notations);
     let after: Vec<&Term> = core::iter::once(&d.ty).chain(&d.value).collect();
     let params = plain.binders(&d.params, &after);
     let value = d.value.as_ref().map(|v| plain.term(v));

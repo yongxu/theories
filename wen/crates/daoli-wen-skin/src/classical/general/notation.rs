@@ -167,7 +167,7 @@ pub enum GenTerm {
     },
     /// `改 甲、乙 为 v、w; body`: in `body` the stated 甲 and 乙, and the words that carry
     /// them, are about `v` and `w`. Gone once a statement has been written out in full
-    /// (see `carry.rs`), like the next two.
+    /// (see `carry.rs`), like the next three.
     Change {
         what: Vec<(String, GenTerm)>,
         body: Box<GenTerm>,
@@ -179,6 +179,8 @@ pub enum GenTerm {
         at: usize,
         said: Box<GenTerm>,
     },
+    /// Something with a phrase in it, in brackets: one sees where the phrase ends.
+    Bracketed(Box<GenTerm>),
 }
 
 impl GenTerm {
@@ -623,7 +625,7 @@ pub fn collect_slots(t: &GenTerm, out: &mut BTreeSet<String>) {
             collect_slots(body, out);
         }
         GenTerm::InferType(e) | GenTerm::InferCtx(e) | GenTerm::InBlank { said: e, .. }
-        | GenTerm::Phrase(e) | GenTerm::Blank { said: e, .. } => {
+        | GenTerm::Phrase(e) | GenTerm::Bracketed(e) | GenTerm::Blank { said: e, .. } => {
             collect_slots(e, out);
         }
         GenTerm::Change { what, body } => {
@@ -708,7 +710,7 @@ pub(super) fn each_part(t: &GenTerm, see: &mut dyn FnMut(&GenTerm)) {
         }
         GenTerm::Fix { ty, body, .. } => [ty, body].into_iter().for_each(|e| each_part(e, see)),
         GenTerm::InferType(e) | GenTerm::InferCtx(e) | GenTerm::InBlank { said: e, .. }
-        | GenTerm::Phrase(e) | GenTerm::Blank { said: e, .. } => each_part(e, see),
+        | GenTerm::Phrase(e) | GenTerm::Bracketed(e) | GenTerm::Blank { said: e, .. } => each_part(e, see),
         GenTerm::EqChain { start, steps } => {
             each_part(start, see);
             for st in steps {
@@ -769,7 +771,7 @@ pub(super) fn free_idents(t: &GenTerm, bound: &BTreeSet<String>, out: &mut Aroun
     match t {
         GenTerm::Hole => out.looks = true,
         GenTerm::Prop | GenTerm::Slot(_) | GenTerm::Omitted | GenTerm::Refl => {}
-        GenTerm::InBlank { said, .. } | GenTerm::Blank { said, .. } | GenTerm::Phrase(said) => {
+        GenTerm::InBlank { said, .. } | GenTerm::Blank { said, .. } | GenTerm::Phrase(said) | GenTerm::Bracketed(said) => {
             free_idents(said, bound, out);
         }
         GenTerm::Change { what, body } => {
@@ -1102,7 +1104,7 @@ fn subst_slots(
             body: Box::new(subst_slots(body, env, own, avoid)),
         },
         // Which blank is which matters where a phrase is used, not inside another's body.
-        GenTerm::Phrase(e) | GenTerm::Blank { said: e, .. } => subst_slots(e, env, own, avoid),
+        GenTerm::Phrase(e) | GenTerm::Bracketed(e) | GenTerm::Blank { said: e, .. } => subst_slots(e, env, own, avoid),
         GenTerm::Rewrite { eq, reverse, body } => GenTerm::Rewrite {
             eq: Box::new(subst_slots(eq, env, own, avoid)),
             reverse: *reverse,
@@ -1166,6 +1168,8 @@ pub fn fmt_gen_term(t: &GenTerm) -> String {
             ps.extend(args.iter().map(fmt_gen_term));
             format!("({})", ps.join(" "))
         }
+        // A question of `carry.rs` is no part of what was said.
+        GenTerm::Let { name, body, .. } if name.starts_with(super::elab_bridge::ASK) => fmt_gen_term(body),
         GenTerm::Let { name, ty, val, body } => {
             format!("(let {} : {} := {} in {})", name, fmt_gen_term(ty), fmt_gen_term(val), fmt_gen_term(body))
         }
@@ -1221,7 +1225,7 @@ pub fn fmt_gen_term(t: &GenTerm) -> String {
             let vals: Vec<String> = what.iter().map(|(_, v)| fmt_gen_term(v)).collect();
             format!("(改 {} 为 {}; {})", names.join("、"), vals.join("、"), fmt_gen_term(body))
         }
-        GenTerm::Phrase(e) | GenTerm::Blank { said: e, .. } => fmt_gen_term(e),
+        GenTerm::Phrase(e) | GenTerm::Bracketed(e) | GenTerm::Blank { said: e, .. } => fmt_gen_term(e),
     }
 }
 

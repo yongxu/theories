@@ -417,7 +417,11 @@ impl JsonWriter {
         self.push_key(&mut first, "shown_by");
         self.push_opt_str(n.shown_by.as_deref());
         self.push_key(&mut first, "posited");
-        self.push_opt_str(n.posited.as_deref());
+        self.push_str_slice(&n.posited);
+        self.push_key(&mut first, "put_in");
+        self.push_bool(n.put_in);
+        self.push_key(&mut first, "remarks");
+        self.push_str_slice(&n.remarks);
         self.push_raw("}");
     }
 
