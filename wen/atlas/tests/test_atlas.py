@@ -243,7 +243,7 @@ class AtlasRepoTest(unittest.TestCase):
         comp1 = atlas_tool.render_components(res)
         bases1 = atlas_tool.render_bases(res)
         for name, rendered in (("coverage_report.md", cov1), ("atlas_explorer.html", html1), ("components.md", comp1),
-                               ("bases.md", bases1)):
+                               ("bases.md", bases1), ("expectation.md", atlas_tool.render_expectation(res))):
             self.assertTrue((ATLAS_ROOT / "views" / name).read_text(encoding="utf-8") == rendered,
                             msg=f"stale {name}, run atlas_tool.py render")
 
@@ -390,6 +390,11 @@ class AtlasRepoTest(unittest.TestCase):
         self.assertTrue(ask(base="失")["bases"][0]["relations"])
         self.assertEqual([(c["char"], [w["sense"] for w in c["words"]]) for c in ask(base="复合")["bases"]], [("复", ["复3", "复1"])])
         self.assertTrue(ask(anchor="SelfKeeping.atOnceOrNever")["anchor"]["base_relations"])
+        # A word that weighs expectation against fact gives itself, its relations, compounds and misfits.
+        found = ask(expectation="岂")["expectation"]
+        self.assertEqual(found[0]["group"], "驳回")
+        self.assertLessEqual({"已证", "收回"}, {x["status"] for x in found if "status" in x})
+        self.assertIn("why", ask(expectation="乃")["expectation"][-1])
         # A warning that merely names a declaration is kept apart from a correspondence.
         closed = ask(anchor="Observation.Closed")["anchor"]
         self.assertIn("相@xiàng@H2", {m["sense_id"] for m in closed["named_in_notes"]})
@@ -460,6 +465,29 @@ class AtlasValidationGatesTest(unittest.TestCase):
                     self.assertEqual(errors, [])
                 else:
                     self.assertTrue(any(message in e for e in errors), errors)
+
+    def test_expectation_relations_name_a_law_that_exists(self) -> None:
+        proved = {"chars": ["岂"], "status": "已证", "says": "x", "needs": "x", "sentence": "x", "wen_anchors": ["a.gwen#real_law"]}
+        for change, message in (
+            ({}, None),
+            ({"wen_anchors": ["a.gwen#real"]}, "no such 律"),
+            ({"wen_anchors": ["a.gwen#only_defined"]}, "no such 律"),
+            ({"wen_anchors": ["b.gwen#real_law"]}, "no such 律"),
+            ({"wen_anchors": []}, "names the 律"),
+            ({"status": "收回"}, "names the 律"),
+            ({"status": "x"}, "unknown status"),
+            ({"says": ""}, "empty field"),
+        ):
+            with self.subTest(change=change), tempfile.TemporaryDirectory() as td:
+                atlas, formal = _make_mini_fixture(Path(td))
+                chapters = atlas.parent / "examples" / "general"
+                chapters.mkdir(parents=True)
+                (chapters / "a.gwen").write_text("定义 甲|only_defined : 理境 := 真。\n律曰 乙|real_law : 真 证 := 真立。\n", encoding="utf-8")
+                _write_json(atlas / "expectation.json", {
+                    "schema_version": "wen-atlas-expectation-v1", "note": "x", "gaps": [], "parts": [], "words": [],
+                    "compounds": [], "misfits": [], "relations": [{**proved, **change}]})
+                errors = atlas_tool.validate_atlas(atlas, formal)["errors"]
+                self.assertTrue(errors == [] if message is None else any(message in e for e in errors), errors)
 
     def test_base_gates(self) -> None:
         word = {"form": "分手", "sense": "分1", "partner": "手", "join": "带后", "adds": "x", "verdict": "推出一半", "meaning": "x"}

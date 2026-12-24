@@ -282,6 +282,8 @@ def load_atlas(atlas_root: Path, include_shards: bool = False) -> dict[str, Any]
     components_data = _load_json(components_path, errors) if components_path.exists() else None
     bases_path = atlas_root / "bases.json"
     bases_data = _load_json(bases_path, errors) if bases_path.exists() else None
+    expectation_path = atlas_root / "expectation.json"
+    expectation_data = _load_json(expectation_path, errors) if expectation_path.exists() else None
 
     glyph_shards: list[tuple[str, Any]] = []
     glyphs_dir = atlas_root / "glyphs"
@@ -380,6 +382,7 @@ def load_atlas(atlas_root: Path, include_shards: bool = False) -> dict[str, Any]
         "compounds_data": compounds_data,
         "components_data": components_data,
         "bases_data": bases_data,
+        "expectation_data": expectation_data,
         "shard_files_loaded": shard_files_loaded,
     }
 
@@ -710,6 +713,63 @@ def _validate_bases(data: Any, errors: list[str]) -> dict[str, Any]:
         out["gaps"] = [g for g in data["gaps"] if _nonempty_str(g)]
         if len(out["gaps"]) != len(data["gaps"]):
             errors.append(f"{ctx}: 'gaps' must hold non-empty strings")
+    return out
+
+
+EXPECTATION_FIELDS = {
+    "parts": {"name", "says"},
+    "words": {"char", "group", "says", "yields", "in_proof", "limits", "trial1", "trial2"},
+    "relations": {"chars", "status", "says", "needs", "wen_anchors", "sentence"},
+    "compounds": {"form", "parts", "says", "verdict"},
+    "misfits": {"char", "why"},
+}
+EXPECTATION_GROUPS = ("立料", "换料", "对上", "对不上", "驳回", "排次序")
+RELATION_STATUSES = ("已证", "提议", "收回")
+
+
+def _validate_expectation(data: Any, chapters: Path, errors: list[str]) -> dict[str, Any]:
+    """Validate expectation.json. An anchor `chapter.gwen#name` must be a 律 of that chapter, which the
+    compiler tests check; here only the name is looked up."""
+    out: dict[str, Any] = {"note": "", "gaps": [], **{k: [] for k in EXPECTATION_FIELDS}}
+    if data is None:
+        return out
+    ctx = "expectation.json"
+    if not isinstance(data, dict):
+        errors.append(f"{ctx}: must be object")
+        return out
+    names = {"schema_version", "note", "gaps", *EXPECTATION_FIELDS}
+    _check_keys(data, names, names, ctx, errors)
+    if data.get("schema_version") != "wen-atlas-expectation-v1":
+        errors.append(f"{ctx}: bad schema_version={data.get('schema_version')!r}")
+    out["note"] = data.get("note") or ""
+    out["gaps"] = data.get("gaps") or []
+    if not all(map(_nonempty_str, [out["note"], *out["gaps"]])):
+        errors.append(f"{ctx}: 'note' and 'gaps' must hold non-empty text")
+    for key, fields in EXPECTATION_FIELDS.items():
+        for i, entry in enumerate(data.get(key) or []):
+            where = f"{ctx}:{key}[{i}]"
+            if not isinstance(entry, dict) or set(entry) != fields:
+                errors.append(f"{where}: must hold exactly {sorted(fields)}")
+            elif not all(v if isinstance(v, list) else _nonempty_str(v) for k, v in entry.items() if k != "wen_anchors"):
+                errors.append(f"{where}: empty field")
+            else:
+                out[key].append(entry)
+    chars = [w["char"] for w in out["words"]]
+    if len(set(chars)) != len(chars):
+        errors.append(f"{ctx}: a word is listed twice")
+    errors.extend(f"{ctx}: {w['char']}: unknown group {w['group']!r}" for w in out["words"] if w["group"] not in EXPECTATION_GROUPS)
+    for r in out["relations"]:
+        where = f"{ctx}: {'、'.join(r['chars'])}"
+        if r["status"] not in RELATION_STATUSES:
+            errors.append(f"{where}: unknown status {r['status']!r}")
+        if (r["status"] == "已证") != bool(r["wen_anchors"]):
+            errors.append(f"{where}: 已证 names the 律 that proves it, and nothing else does")
+        for anchor in r["wen_anchors"]:
+            chapter, _, name = anchor.partition("#")
+            path = chapters / chapter
+            if not name or not path.is_file() or not re.search(
+                    rf"^律曰 [^|\n]+\|{re.escape(name)}(?![A-Za-z0-9_])", path.read_text(encoding="utf-8"), re.M):
+                errors.append(f"{where}: no such 律: {anchor}")
     return out
 
 
@@ -1118,6 +1178,9 @@ def validate_atlas(
             f"the modules of {dids}", ctx, errors)
         anchors_checked += checked
         anchors_verified += verified
+
+    # 5d. Validate expectation.json
+    expectation = _validate_expectation(data["expectation_data"], atlas_root.parent / "examples" / "general", errors)
 
     # 6. Validate compounds.json
     compounds_list: list[dict[str, Any]] = []
@@ -1734,6 +1797,7 @@ def validate_atlas(
         "inter_edges": valid_inter_edges,
         "components": components,
         "bases": bases,
+        "expectation": expectation,
         "s2d_mappings": valid_s2d,
         "s2d_by_sense": dict(s2d_by_sense),
         "s2d_by_dynamic": dict(s2d_by_dynamic),
@@ -4465,6 +4529,29 @@ def render_bases(res: dict[str, Any]) -> str:
     return "\n".join(lines)
 
 
+def render_expectation(res: dict[str, Any]) -> str:
+    """Render the words that weigh what was expected against what is so, and how they are related."""
+    e = res["expectation"]
+    cell = lambda t: t.replace("|", chr(92) + "|").replace("\n", " ")
+    row = lambda *cells: "| " + " | ".join(map(cell, cells)) + " |"
+    lines = ["# 料与此：岂、果、竟、虽、微这一类字", "", "由 `expectation.json` 生成，勿手改。", "", e["note"], "",
+             "## 要哪几样", "", "| 名 | 是什么 |", "|---|---|", *(row(x["name"], x["says"]) for x in e["parts"]), "",
+             "## 字", "", "考试一栏是「两位标注者都合预测的句数／算分的句数」，两次的格子不同，不能相比。", "",
+             "| 字 | 做什么 | 说什么 | 对不上时 | 在证明里 | 没包括什么 | 第一次 | 第二次 |", "|---|---|---|---|---|---|---|---|"]
+    lines += [row(w["char"], w["group"], w["says"], w["yields"], w["in_proof"], w["limits"], w["trial1"], w["trial2"])
+              for w in e["words"]]
+    for status in RELATION_STATUSES:
+        lines += ["", f"## 关系：{status}", "", "| 字 | 说什么 | 要什么前提，或为什么 | 原句 | 律 |", "|---|---|---|---|---|"]
+        for r in (r for r in e["relations"] if r["status"] == status):
+            laws = "<br>".join(f"`{a.partition('#')[2]}`" for a in r["wen_anchors"]) or "无"
+            lines.append(row("、".join(r["chars"]), r["says"], r["needs"], r["sentence"], laws))
+    lines += ["", "## 拆不拆得开", "", "| 词 | 拆法 | 说什么 | 判断 |", "|---|---|---|---|",
+              *(row(c["form"], c["parts"], c["says"], c["verdict"]) for c in e["compounds"]), "",
+              "## 放不进来的字", "", *(f"- **{m['char']}**：{m['why']}" for m in e["misfits"]), "",
+              "## 还没有解决的", "", *(f"- {g}" for g in e["gaps"]), ""]
+    return "\n".join(lines)
+
+
 def write_views(atlas_root: Path, res: dict[str, Any]) -> list[Path]:
     views_dir = atlas_root / "views"
     views_dir.mkdir(parents=True, exist_ok=True)
@@ -4483,6 +4570,10 @@ def write_views(atlas_root: Path, res: dict[str, Any]) -> list[Path]:
         bases_path = views_dir / "bases.md"
         bases_path.write_text(render_bases(res), encoding="utf-8")
         written.append(bases_path)
+    if res["expectation"]["words"]:
+        expectation_path = views_dir / "expectation.md"
+        expectation_path.write_text(render_expectation(res), encoding="utf-8")
+        written.append(expectation_path)
     return written
 
 
@@ -4589,6 +4680,11 @@ def query_atlas(res: dict[str, Any], args: argparse.Namespace) -> dict[str, Any]
         ]
     if anchor:
         out["anchor"] = query_anchor(res, anchor)
+    if char := getattr(args, "expectation", None):  # one word that weighs what was expected against what is so
+        e = res["expectation"]
+        out["expectation"] = [
+            *(w for w in e["words"] if w["char"] == char), *(r for r in e["relations"] if char in r["chars"]),
+            *(c for c in e["compounds"] if char in c["form"]), *(m for m in e["misfits"] if m["char"] == char)]
     if base := getattr(args, "base", None):  # one basic character, or one word built on it
         out["bases"] = [
             {**c, "words": [w for w in c["words"] if base in (c["char"], w["form"], w["form"][:2])],
@@ -4632,6 +4728,7 @@ def main(argv: list[str] | None = None) -> int:
     p_q.add_argument("--component", default=None, help="List characters that share a component, e.g. 辶")
     p_q.add_argument("--rest", default=None, help="List characters by what is left without the component, e.g. 失")
     p_q.add_argument("--anchor", default=None, help="Find words and word relations from a Lean name, e.g. Unfolding.Reach")
+    p_q.add_argument("--expectation", default=None, help="Read a word that weighs what was expected against what is so, e.g. 岂")
     p_q.add_argument("--base", default=None, help="Read a basic character, e.g. 失, or a word built on one, e.g. 失明")
     p_q.add_argument("--hazards", action="store_true")
     p_q.add_argument("--json", action="store_true")
@@ -4776,6 +4873,14 @@ def main(argv: list[str] | None = None) -> int:
                 for w in c["words"]:
                     print(f"  {w['form']} [{w['sense']} · {w['join']} · {w['verdict']}] {w['meaning']}"
                           + (f" 另添：{w['adds']}" if w["adds"] != "无" else ""))
+            for x in qres.get("expectation", []):
+                if "group" in x:
+                    print(f"{x['char']} [{x['group']}] {x['says']} 对不上时：{x['yields']} 在证明里：{x['in_proof']} 没包括：{x['limits']}")
+                elif "status" in x:
+                    print(f"  [{x['status']}] {'·'.join(x['chars'])}: {x['says']} （{x['needs']}） {x['sentence']}"
+                          + (f" ⟦{', '.join(x['wen_anchors'])}⟧" if x["wen_anchors"] else ""))
+                else:
+                    print(f"  {x.get('form', x.get('char'))}: {x.get('says', x.get('why'))}")
             if found := qres.get("anchor"):
                 for m in found["mappings"]:
                     print(f"{m['sense_id']} -> {m['dynamic_id']} ({m['fit']}): {m['note']}{_anchor_tail(m)}")
@@ -4790,7 +4895,7 @@ def main(argv: list[str] | None = None) -> int:
                 for m in found["named_in_notes"]:
                     print(f"named in a note only: {m['sense_id']} -> {m['dynamic_id']} ({m['fit']}): {m['note']}")
             if not any(qres[k] for k in ("senses", "dynamics", "hazards")) and not qres.get("components") \
-                    and not qres.get("bases") \
+                    and not qres.get("bases") and not qres.get("expectation") \
                     and not any(v for k, v in qres.get("anchor", {}).items() if k != "anchor"):
                 print("No matching entries.")
         return 0

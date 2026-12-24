@@ -7,4 +7,10 @@ case "${1-}" in
       python3 -B scripts/seed_lean_packages.py
     fi ;;
 esac
+# `env lean --run` is how programs call a Lean tool, under their own short time limit.
+# Time spent queueing would count against it and read as a failed check, so it runs at once.
+case "${1-} ${2-} ${3-}" in
+  "env lean --run") ;;
+  build\ *|env\ *|test\ *|exe\ *|lean\ *) exec scripts/in_slot.sh lake "$@" ;;
+esac
 exec lake "$@"

@@ -1,0 +1,116 @@
+{
+  "round1": {
+    "items": 125,
+    "same_use": 123,
+    "both_use": 91,
+    "same_first_column": 78,
+    "same_second_column": 78,
+    "cells_the_controls_fall_in": {
+      "乃": [
+        6,
+        6
+      ],
+      "而": [
+        5,
+        6
+      ]
+    },
+    "words": {
+      "必": {
+        "both_say_this_use": 8,
+        "scored": 6,
+        "both_hit": 1
+      },
+      "果": {
+        "both_say_this_use": 7,
+        "scored": 6,
+        "both_hit": 5
+      },
+      "竟": {
+        "both_say_this_use": 2,
+        "scored": 2,
+        "both_hit": 1
+      },
+      "豈": {
+        "both_say_this_use": 8,
+        "scored": 6,
+        "both_hit": 4
+      },
+      "雖": {
+        "both_say_this_use": 8,
+        "scored": 6,
+        "both_hit": 4
+      },
+      "故": {
+        "both_say_this_use": 8,
+        "scored": 6,
+        "both_hit": 6
+      },
+      "猶": {
+        "both_say_this_use": 6,
+        "scored": 6,
+        "both_hit": 6
+      },
+      "固": {
+        "both_say_this_use": 8,
+        "scored": 6,
+        "both_hit": 3
+      },
+      "宜": {
+        "both_say_this_use": 5,
+        "scored": 5,
+        "both_hit": 3
+      },
+      "孰": {
+        "both_say_this_use": 10,
+        "scored": 6,
+        "both_hit": 4
+      },
+      "微": {
+        "both_say_this_use": 5,
+        "scored": 5,
+        "both_hit": 5
+      }
+    }
+  },
+  "round2": {
+    "items": 79,
+    "words": {
+      "必": {
+        "both_say_this_use": 7,
+        "scored": 6,
+        "both_hit": 5
+      },
+      "固": {
+        "both_say_this_use": 7,
+        "scored": 6,
+        "both_hit": 4
+      },
+      "宜": {
+        "both_say_this_use": 8,
+        "scored": 6,
+        "both_hit": 4
+      },
+      "果": {
+        "both_say_this_use": 7,
+        "scored": 6,
+        "both_hit": 4
+      },
+      "猶": {
+        "both_say_this_use": 8,
+        "scored": 6,
+        "both_hit": 4
+      },
+      "豈": {
+        "both_say_this_use": 7,
+        "scored": 6,
+        "both_hit": 6
+      },
+      "孰": {
+        "both_say_this_use": 9,
+        "scored": 6,
+        "both_hit": 6
+      }
+    }
+  }
+}
