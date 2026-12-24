@@ -1,5 +1,6 @@
 import Dao.Core.Meta
 import Dao.Core.Kernel.Arithmetic
+import Dao.Core.Kernel.Link
 import Dao.Core.Kernel.Boundaries
 import Dao.Core.Kernel.Openness
 
@@ -33,11 +34,11 @@ natural-language semantics or explain how human readers *"get the point, eventua
      `HasCycle`, `Acyclic`, `WellFoundedDef`, `RankedDef`.
 2. **Positive Half — Grounded Unique Determination:**
    - `rankedImpliesWellFounded`, `wellFoundedImpliesAcyclic`, `rankedImpliesAcyclic`.
-   - `DefSpec`, `SatisfiesDefSpec`, constructive `wellFoundedUniqueValuation` (via `Acc.rec`),
+   - `DefSpec`, `SatisfiesDefSpec`, constructive `wellFoundedUniqueValuation` (via `Link.carried`),
      and `wellFoundedExistsValuation` (via `WellFounded.fix`).
 3. **Negative Half — Q2 Inevitability of Undefined Primitives or Circularity:**
    - `totalFinDefGraphHasCycle`: on `Fin (n + 1)`, zero undefined primitives forces `HasCycle`
-     (constructive `#[]` via `Dao.Core.Kernel.Arithmetic.revisitsWithin` on an `(n + 2)`-node walk).
+     (constructive `#[]` via `Dao.Core.Kernel.Link.lateOrRound`).
    - `acyclicFinDefGraphHasPrimitive`: contrapositive — every acyclic `FinDefGraph (n + 1)` leaves
      at least one undefined primitive (`∃ p, IsPrimitive ... p`).
    - `acyclicFinDefGraphWellFounded` and `acyclicFinDefGraphHasRank` (`Acyclic ↔ RankedDef`
@@ -62,6 +63,7 @@ namespace Dao.Core.Structure.SelfReferenceBoundary
 open Dao.Core.Kernel.Arithmetic
 open Dao.Core.Kernel.Boundaries
 open Dao.Core.Kernel.Openness
+open Dao.Core.Kernel.Link
 
 universe u v
 
@@ -117,17 +119,6 @@ def RankedDef {Term : Type u} (g : DefGraph Term) : Prop :=
 
 /-! ## 2. Positive Half: Grounded Unique Determination -/
 
-private theorem rankedAccOfLe {Term : Type u} {g : DefGraph Term} (rank : Term → Nat)
-    (hRank : ∀ t u, g.uses t u → rank u < rank t) :
-    ∀ k t, rank t ≤ k → Acc (fun u t => g.uses t u) t
-  | 0, t, ht =>
-    Acc.intro t fun u hUse =>
-      absurd (Nat.lt_of_lt_of_le (hRank t u hUse) ht) (Nat.not_lt_zero _)
-  | k + 1, t, ht =>
-    Acc.intro t fun u hUse =>
-      rankedAccOfLe rank hRank k u
-        (Nat.le_of_lt_succ (Nat.lt_of_lt_of_le (hRank t u hUse) ht))
-
 /-- **Stratification Implies Well-Foundedness (`0` axioms):**
 any natural-number rank strictly decreasing along dependencies yields `WellFoundedDef`. -/
 @[pillar P4 construction]
@@ -135,20 +126,26 @@ theorem rankedImpliesWellFounded {Term : Type u} {g : DefGraph Term}
     (hRanked : RankedDef g) : WellFoundedDef g :=
   match hRanked with
   | ⟨rank, hRank⟩ =>
-    WellFounded.intro fun t => rankedAccOfLe rank hRank (rank t) t (Nat.le_refl (rank t))
+    WellFounded.intro (endsOfFalls rank fun r => hRank _ _ r)
 
-private theorem accNoSelfDepReach {Term : Type u} {g : DefGraph Term} :
-    ∀ {t : Term}, Acc (fun u s => g.uses s u) t → ¬ DepReach g t t
-  | _, .intro _ ih, hCycle =>
-    match hCycle with
-    | .single hSelf => accNoSelfDepReach (ih _ hSelf) (DepReach.single hSelf)
-    | .step hStep hRest => accNoSelfDepReach (ih _ hStep) (depReachTrans hRest (DepReach.single hStep))
+/-- One term reaches another exactly when a way of one or more links leads there. -/
+theorem depReachIffWay {Term : Type u} {g : DefGraph Term} {a b : Term} :
+    DepReach g a b ↔ ∃ n, Way g.uses (fun _ => True) (n + 1) a b := by
+  constructor
+  · intro r
+    induction r with
+    | single h => exact ⟨0, .back trivial h (.here trivial)⟩
+    | step h _ ih => obtain ⟨n, w⟩ := ih; exact ⟨n + 1, .back trivial h w⟩
+  · intro ⟨n, w⟩
+    induction n generalizing a with
+    | zero => have ⟨_, r, w⟩ := w.step rfl; exact w.none rfl ▸ .single r
+    | succ n ih => have ⟨_, r, w⟩ := w.step rfl; exact .step r (ih w)
 
 /-- **Well-Foundedness Implies Acyclicity (`0` axioms):**
-proved constructively via `Acc.rec` without classical reasoning. -/
+looking back from a term comes to an end, so no way leads back to it. -/
 theorem wellFoundedImpliesAcyclic {Term : Type u} {g : DefGraph Term}
     (hwf : WellFoundedDef g) : Acyclic g :=
-  fun ⟨t, hCycle⟩ => accNoSelfDepReach (hwf.apply t) hCycle
+  fun ⟨t, hCycle⟩ => have ⟨n, w⟩ := depReachIffWay.mp hCycle; Ends.noRound (hwf.apply t) n w
 
 /-- **Stratification Implies Acyclicity (`0` axioms):**
 every ranked definition graph is acyclic. -/
@@ -169,21 +166,6 @@ def SatisfiesDefSpec {Term : Type u} {V : Type v} {g : DefGraph Term}
     (spec : DefSpec g V) (val : Term → V) : Prop :=
   ∀ t, ¬ IsPrimitive g t → val t = spec.eval t (fun u => val u.1)
 
-private theorem accUniqueValuation {Term : Type u} {V : Type v} {g : DefGraph Term}
-    (decPrim : ∀ t, Decidable (IsPrimitive g t))
-    (spec : DefSpec g V) (val₁ val₂ : Term → V)
-    (hSat₁ : SatisfiesDefSpec spec val₁) (hSat₂ : SatisfiesDefSpec spec val₂)
-    (hPrim : ∀ p, IsPrimitive g p → val₁ p = val₂ p) :
-    ∀ {t : Term}, Acc (fun u s => g.uses s u) t → val₁ t = val₂ t
-  | t, .intro _ ih =>
-    match decPrim t with
-    | isTrue hp => hPrim t hp
-    | isFalse hnp =>
-      (hSat₁ t hnp).trans
-        ((spec.congr t (fun u => val₁ u.1) (fun u => val₂ u.1)
-            (fun u => accUniqueValuation decPrim spec val₁ val₂ hSat₁ hSat₂ hPrim (ih u.1 u.2))).trans
-          (hSat₂ t hnp).symm)
-
 /-- **Grounded Unique Determination (`wellFoundedUniqueValuation`, `0` axioms):**
 on any well-founded definition graph (with decidable primitiveness), two valuations satisfying the
 same local equations `DefSpec` and agreeing on all primitives agree everywhere. -/
@@ -194,7 +176,9 @@ theorem wellFoundedUniqueValuation {Term : Type u} {V : Type v} {g : DefGraph Te
     (hSat₁ : SatisfiesDefSpec spec val₁) (hSat₂ : SatisfiesDefSpec spec val₂)
     (hPrim : ∀ p, IsPrimitive g p → val₁ p = val₂ p) :
     ∀ t, val₁ t = val₂ t :=
-  fun t => accUniqueValuation decPrim spec val₁ val₂ hSat₁ hSat₂ hPrim (hwf.apply t)
+  fun t => carried (K := fun t => val₁ t = val₂ t) (hwf.apply t) fun d _ same => match decPrim d with
+    | isTrue hp => hPrim d hp
+    | isFalse hnp => (hSat₁ d hnp).trans ((spec.congr d _ _ fun u => same u.1 u.2).trans (hSat₂ d hnp).symm)
 
 /-- **Constructive Valuation Existence (`wellFoundedExistsValuation`, `0` axioms):**
 given any primitive assignment `primVal`, `WellFounded.fix` constructs a valuation satisfying
@@ -232,15 +216,6 @@ theorem wellFoundedExistsValuation {Term : Type u} {V : Type v} {g : DefGraph Te
 private def finList : (n : Nat) → List (Fin n)
   | 0 => []
   | n + 1 => ⟨0, Nat.zero_lt_succ n⟩ :: (finList n).map Fin.succ
-
-private theorem lengthMap {α : Type u} {β : Type v} (f : α → β) :
-    ∀ l : List α, (l.map f).length = l.length
-  | [] => rfl
-  | _ :: ls => congrArg Nat.succ (lengthMap f ls)
-
-private theorem finListLength : ∀ n : Nat, (finList n).length = n
-  | 0 => rfl
-  | n + 1 => congrArg Nat.succ ((lengthMap Fin.succ (finList n)).trans (finListLength n))
 
 private theorem memMapOfMem {α : Type u} {β : Type v} (f : α → β) :
     ∀ {l : List α} {a : α}, a ∈ l → f a ∈ l.map f
@@ -280,61 +255,19 @@ def finDefGraphDecidableIsPrimitive {n : Nat} (g : FinDefGraph n) (t : Fin n) :
   | PSum.inl ⟨u, hu⟩ => isFalse fun hPrim => hPrim u hu
   | PSum.inr allNone => isTrue fun u hu => allNone u u.isLt hu
 
-private def chooseDep {n : Nat} (g : FinDefGraph n)
-    (hTotal : ∀ x : Fin n, ∃ y : Fin n, g.uses x y = true) (x : Fin n) :
-    { y : Fin n // g.uses x y = true } :=
-  match findDepUpTo g x n (Nat.le_refl n) with
-  | PSum.inl witness => witness
-  | PSum.inr allNone =>
-    False.elim <|
-      match hTotal x with
-      | ⟨y, hy⟩ => allNone y y.isLt hy
-
-private def walkFrom {n : Nat} (step : Fin (n + 1) → Fin (n + 1)) : Nat → Fin (n + 1)
-  | 0 => ⟨0, Nat.zero_lt_succ n⟩
-  | k + 1 => step (walkFrom step k)
-
-private theorem walkFromDepReach {n : Nat} {g : FinDefGraph (n + 1)}
-    {step : Fin (n + 1) → Fin (n + 1)}
-    (hStep : ∀ x, g.uses x (step x) = true) :
-    ∀ d i, DepReach g.toDefGraph (walkFrom step i) (walkFrom step (i + d + 1))
-  | 0, i => DepReach.single (hStep (walkFrom step i))
-  | d + 1, i =>
-    DepReach.step (hStep (walkFrom step i))
-      (by
-        have h := walkFromDepReach hStep d (i + 1)
-        have hIdx : i + 1 + d + 1 = i + (d + 1) + 1 :=
-          congrArg (· + 1) (Nat.add_right_comm i 1 d)
-        rw [hIdx] at h
-        exact h)
-
-private theorem depReachWalkBounds {n : Nat} {g : FinDefGraph (n + 1)}
-    {step : Fin (n + 1) → Fin (n + 1)}
-    (hStep : ∀ x, g.uses x (step x) = true)
-    {i j : Nat} (hLt : i < j) (hEq : walkFrom step i = walkFrom step j) :
-    HasCycle g.toDefGraph := by
-  have hDiff : ∃ d, j = i + d + 1 := by
-    obtain ⟨d, hd⟩ := leDest hLt
-    exact ⟨d, by rw [hd, Nat.add_right_comm i 1 d]⟩
-  obtain ⟨d, hd⟩ := hDiff
-  have hReach := walkFromDepReach hStep d i
-  rw [← hd, ← hEq] at hReach
-  exact ⟨walkFrom step i, hReach⟩
-
 /-- **Q2 Core Negative Half (`totalFinDefGraphHasCycle`, P4 obstruction, `0` axioms):**
 on any nonempty finite concept space `Fin (n + 1)`, if every concept depends on some concept (zero
-undefined primitives), then circularity (`HasCycle`) is inevitable. Proved constructively via
-`Arithmetic.revisitsWithin` on an `(n + 2)`-node walk. -/
+undefined primitives), then circularity (`HasCycle`) is inevitable: nothing here arises, so what one
+looks back along must come round (`Link.lateOrRound`). -/
 @[pillar P4 obstruction]
 theorem totalFinDefGraphHasCycle {n : Nat} (g : FinDefGraph (n + 1))
     (hTotal : ∀ x : Fin (n + 1), ∃ y : Fin (n + 1), g.uses x y = true) :
     HasCycle g.toDefGraph := by
-  let next : Fin (n + 1) → Fin (n + 1) := fun x => (chooseDep g hTotal x).1
-  have hStep : ∀ x, g.uses x (next x) = true := fun x => (chooseDep g hTotal x).2
-  have hIn : ∀ m, m ≤ (finList (n + 1)).length → walkFrom next m ∈ finList (n + 1) :=
-    fun m _ => memFinList (walkFrom next m)
-  obtain ⟨i, j, hLt, _, hEq⟩ := revisitsWithin (finList (n + 1)) (walkFrom next) hIn
-  exact depReachWalkBounds hStep hLt hEq
+  obtain ⟨_, q, d, _, _, _, r, rfl⟩ := (lateOrRound (Arises := fun _ => False)
+    (fun x _ => .inr ((hTotal x).imp fun _ h => ⟨h, trivial⟩)) id (all := finList (n + 1))
+    (e := ⟨0, Nat.zero_lt_succ n⟩) (fun _ x _ => memFinList x) trivial).resolve_left
+      fun ⟨_, _, _, _, no⟩ => no
+  exact ⟨d, depReachIffWay.mpr ⟨q, r⟩⟩
 
 private def findPrimOrTotal {n : Nat} (g : FinDefGraph n) :
     (k : Nat) → k ≤ n →
@@ -366,82 +299,11 @@ theorem acyclicFinDefGraphHasPrimitive {n : Nat} (g : FinDefGraph (n + 1))
   | PSum.inl ⟨p, hp⟩ => ⟨p, hp⟩
   | PSum.inr hTotal => False.elim (hAcyc (totalFinDefGraphHasCycle g fun x => hTotal x x.isLt))
 
-private inductive DepWalk {Term : Type u} (g : DefGraph Term) : Term → Term → Nat → Prop where
-  | single {a b : Term} : g.uses a b → DepWalk g a b 1
-  | step {a b c : Term} {k : Nat} : g.uses a b → DepWalk g b c k → DepWalk g a c (k + 1)
-
-private def ChainOn {Term : Type u} (g : DefGraph Term) : List Term → Prop
-  | [] => False
-  | [_] => True
-  | a :: b :: rest => g.uses a b ∧ ChainOn g (b :: rest)
-
-private def listAt {α : Type u} : List α → Nat → α → α
-  | [], _, d => d
-  | a :: _, 0, _ => a
-  | _ :: as, k + 1, d => listAt as k d
-
-private theorem chainOnDepReach {Term : Type u} {g : DefGraph Term} :
-    ∀ {l : List Term} {i j : Nat} {d : Term},
-      ChainOn g l → i < j → j < l.length → DepReach g (listAt l i d) (listAt l j d)
-  | [], _, _, _, hChain, _, _ => False.elim hChain
-  | [_], _, _, _, _, hLt, hLen =>
-    False.elim (Nat.not_lt_zero _ (Nat.lt_of_lt_of_le hLt (Nat.le_of_lt_succ hLen)))
-  | _ :: _ :: _, 0, 0, _, _, hLt, _ => False.elim (Nat.lt_irrefl 0 hLt)
-  | _ :: _ :: _, 0, 1, _, ⟨hab, _⟩, _, _ => DepReach.single hab
-  | _ :: b :: rest, 0, j + 2, d, ⟨hab, hRest⟩, _, hLen =>
-    DepReach.step hab
-      (chainOnDepReach (l := b :: rest) (i := 0) (j := j + 1) (d := d)
-        hRest (Nat.zero_lt_succ j) (Nat.lt_of_succ_lt_succ hLen))
-  | _ :: b :: rest, i + 1, j + 1, d, ⟨_, hRest⟩, hLt, hLen =>
-    chainOnDepReach (l := b :: rest) (i := i) (j := j) (d := d)
-      hRest (Nat.lt_of_succ_lt_succ hLt) (Nat.lt_of_succ_lt_succ hLen)
-
-private theorem depWalkExistsChain {Term : Type u} {g : DefGraph Term} {a b : Term} {k : Nat}
-    (w : DepWalk g a b k) :
-    ∃ l : List Term, l.length = k + 1 ∧ (∃ rest, l = a :: rest) ∧ ChainOn g l := by
-  induction w with
-  | @single x y hab => exact ⟨[x, y], rfl, ⟨[y], rfl⟩, hab, trivial⟩
-  | @step x y _ m hxy _ ih =>
-    obtain ⟨l, hLen, ⟨rest, rfl⟩, hChain⟩ := ih
-    exact ⟨x :: y :: rest, congrArg Nat.succ hLen, ⟨y :: rest, rfl⟩, hxy, hChain⟩
-
-private theorem acyclicFinDepWalkBound {n : Nat} {g : FinDefGraph n}
-    (hAcyc : Acyclic g.toDefGraph) :
-    ∀ {a b : Fin n} {k : Nat}, DepWalk g.toDefGraph a b k → k ≤ n := by
-  intro a b k w
-  cases Nat.lt_or_ge n k with
-  | inr hk => exact hk
-  | inl hnk =>
-    exfalso
-    obtain ⟨l, hLen, _, hChain⟩ := depWalkExistsChain w
-    have hIn : ∀ m, m ≤ (finList n).length → listAt l m a ∈ finList n :=
-      fun m _ => memFinList (listAt l m a)
-    obtain ⟨i, j, hLt, hjLe, hEq⟩ := revisitsWithin (finList n) (fun m => listAt l m a) hIn
-    have hjLeN : j ≤ n := by
-      rw [finListLength] at hjLe
-      exact hjLe
-    have hjLtLen : j < l.length := by
-      rw [hLen]
-      exact Nat.lt_succ_of_le (Nat.le_trans hjLeN (Nat.le_of_lt hnk))
-    have hCycle := chainOnDepReach (g := g.toDefGraph) (d := a) hChain hLt hjLtLen
-    rw [← hEq] at hCycle
-    exact hAcyc ⟨listAt l i a, hCycle⟩
-
-private theorem accOfRem {n : Nat} {g : FinDefGraph n} :
-    ∀ rem (t : Fin n),
-      (∀ {s : Fin n} {k : Nat}, DepWalk g.toDefGraph t s k → k ≤ rem) →
-      Acc (fun u s => g.uses s u = true) t
-  | 0, t, hBudget =>
-    Acc.intro t fun _ hUse =>
-      absurd (hBudget (DepWalk.single hUse)) (Nat.not_succ_le_zero 0)
-  | rem + 1, t, hBudget =>
-    Acc.intro t fun u hUse =>
-      accOfRem rem u fun w => Nat.le_of_succ_le_succ (hBudget (DepWalk.step hUse w))
-
 /-- Every acyclic `FinDefGraph n` is constructively well-founded (`0` axioms). -/
 theorem acyclicFinDefGraphWellFounded {n : Nat} (g : FinDefGraph n)
     (hAcyc : Acyclic g.toDefGraph) : WellFoundedDef g.toDefGraph :=
-  WellFounded.intro fun t => accOfRem n t (fun w => acyclicFinDepWalkBound hAcyc w)
+  ⟨fun _ => (endsIffNoRound fun _ d _ => memFinList d).mpr fun ⟨_, d, q, _, r⟩ =>
+    hAcyc ⟨d, depReachIffWay.mpr ⟨q, r⟩⟩⟩
 
 private def natMax : Nat → Nat → Nat
   | 0, b => b
