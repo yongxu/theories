@@ -45,6 +45,7 @@ const CORPUS_FILES: &[&str] = &[
     "finite_log_readable.gwen",
     "canon_05_shengsheng_boundary.gwen",
     "shi_intervention.gwen",
+    "seed_growth.gwen",
 ];
 
 fn wen_root() -> &'static Path {
@@ -131,6 +132,10 @@ fn generate_corpus() -> Result<(String, Vec<PureLaw>, usize, usize, f64, f64, f6
             }
             // Only record laws declared in the document unit itself (skip bootstrap laws).
             if u.id == "C0-BOOTSTRAP" {
+                continue;
+            }
+            // A library unit's laws are not this document's, though its cones may use them.
+            if session.library_units().iter().any(|l| l.face == u.face) {
                 continue;
             }
             for (i, m) in zi.items().iter().enumerate() {

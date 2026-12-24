@@ -501,6 +501,25 @@ impl GeneralBundle {
         w.push_implicits(&self.active_implicits);
         w.push_key(&mut first, "imported_chapters");
         w.push_str_slice(&self.imported_chapters);
+        if !self.library_units.is_empty() {
+            w.push_key(&mut first, "library_units");
+            w.push_raw("[");
+            for (i, u) in self.library_units.iter().enumerate() {
+                if i > 0 {
+                    w.out.push(',');
+                }
+                let mut f = true;
+                w.push_raw("{");
+                w.push_key(&mut f, "id");
+                w.push_str(&u.id);
+                w.push_key(&mut f, "face");
+                w.push_str(&hex_32(&u.face.0));
+                w.push_key(&mut f, "root");
+                w.push_str(&hex_32(&u.root.0));
+                w.push_raw("}");
+            }
+            w.push_raw("]");
+        }
         w.push_raw("}");
         w.finish()
     }

@@ -1,0 +1,80 @@
+篇 DAO-FINITELOG-READABLE 「模世之界·有限记录边界（可读版）」 「DaoFiniteLogReadable」。
+
+// 通用逻辑记号与优先级（零领域硬编码）
+记法 中缀 〔a〕 = 〔b〕 := (@ 同 省阶(〔a〕)) 省型(〔a〕) 〔a〕 〔b〕。
+记法 前缀 ¬ 〔P〕 := 非 〔P〕。
+记法 中缀 〔P〕 ∧ 〔Q〕 := 合 〔P〕 〔Q〕。
+记法 中缀 〔P〕 ↔ 〔Q〕 := 合 (〔P〕 → 〔Q〕) (〔Q〕 → 〔P〕)。
+定读 = 先于 ∧。
+定读 ∧ 右结合。
+定读 ∧ 先于 ↔。
+定读 ↔ 不结合。
+定读 = 不结合。
+
+// 1. 定义（直接对应 formal/Dao/Core/Kernel/FiniteLog.lean）
+定义 前缀分裂|PrefixSplit 设阶 u v
+  (Tr : Type u) (Q : Type v) (prefixOf : 数 → Tr → Q)
+  (D : Tr → 理境) (Safe : Tr → 理境) (T : 数) : 理境 :=
+  ∃ (g : Tr) (b : Tr),
+    D g ∧ (D b ∧ ((prefixOf T g = prefixOf T b) ∧ (Safe g ∧ (¬ (Safe b)))))。
+
+定义 无误警报|SoundAlarm 设阶 u v
+  (Tr : Type u) (Q : Type v) (prefixOf : 数 → Tr → Q)
+  (D : Tr → 理境) (Safe : Tr → 理境) (T : 数) (alarm : Q → 然否) : 理境 :=
+  ∀ (x : Tr), D x → Safe x → (alarm (prefixOf T x) = 假然)。
+
+定义 精确前缀证|ExactPrefixCert 设阶 u v
+  (Tr : Type u) (Q : Type v) (prefixOf : 数 → Tr → Q)
+  (D : Tr → 理境) (Safe : Tr → 理境) (T : 数) : 理境 :=
+  ∃ (clf : Q → 理境), ∀ (x : Tr), D x → (Safe x ↔ clf (prefixOf T x))。
+
+// 2. 无误警报必放过与安全轨同前缀者
+律曰 无误纵同首|soundAlarmPassesMate 设阶 u v
+  (Tr : Type u) (Q : Type v) (prefixOf : 数 → Tr → Q)
+  (D : Tr → 理境) (Safe : Tr → 理境) (T : 数)
+  (g : Tr) (b : Tr)
+  (hg : D g) (hSafe : Safe g)
+  (hEq : prefixOf T g = prefixOf T b)
+  (alarm : Q → 然否)
+  (hSound : (@ 无误警报 u v) Tr Q prefixOf D Safe T alarm) :
+  alarm (prefixOf T b) = 假然
+  证 :=
+    (@ 同延 (升 v)) Q (λ (q : Q) => alarm q = 假然)
+      (prefixOf T g) (prefixOf T b) hEq (hSound g hg hSafe)。
+
+// 3. 凡有前缀分裂处，任一无误警报必放过某条容许的不安全轨迹
+//    （使用通用 `拆 ... 得 (...)` 解构糖，告别 6 层嵌套 `析 ... 归`）
+律曰 分裂纵险轨|splitPassesBad 设阶 u v
+  (Tr : Type u) (Q : Type v) (prefixOf : 数 → Tr → Q)
+  (D : Tr → 理境) (Safe : Tr → 理境) (T : 数)
+  (hSplit : (@ 前缀分裂 u v) Tr Q prefixOf D Safe T)
+  (alarm : Q → 然否)
+  (hSound : (@ 无误警报 u v) Tr Q prefixOf D Safe T alarm) :
+  ∃ (b : Tr), D b ∧ ((¬ (Safe b)) ∧ (alarm (prefixOf T b) = 假然))
+  证 :=
+    拆 hSplit 得 (g, b, hg, hb, hEq, hSafe, hBad);
+    (@ 有立 (升 u)) Tr
+      (λ (b0 : Tr) => D b0 ∧ ((¬ (Safe b0)) ∧ (alarm (prefixOf T b0) = 假然)))
+      b
+      (合立 (D b) ((¬ (Safe b)) ∧ (alarm (prefixOf T b) = 假然))
+        hb
+        (合立 (¬ (Safe b)) (alarm (prefixOf T b) = 假然)
+          hBad
+          ((@ 无误纵同首 u v) Tr Q prefixOf D Safe T g b hg hSafe hEq alarm hSound)))。
+
+// 4. 凡有前缀分裂处，不存在精确的 T-前缀安全证书
+律曰 分裂拒精确证|splitRefutesExactCert 设阶 u v
+  (Tr : Type u) (Q : Type v) (prefixOf : 数 → Tr → Q)
+  (D : Tr → 理境) (Safe : Tr → 理境) (T : 数)
+  (hSplit : (@ 前缀分裂 u v) Tr Q prefixOf D Safe T) :
+  ¬ ((@ 精确前缀证 u v) Tr Q prefixOf D Safe T)
+  证 :=
+    λ (hCert : (@ 精确前缀证 u v) Tr Q prefixOf D Safe T) =>
+      拆 hCert 得 (clf, hClf);
+      拆 hSplit 得 (g, b, hg, hb, hEq, hSafe, hBad);
+      hBad
+        (合右 (Safe b → clf (prefixOf T b)) (clf (prefixOf T b) → Safe b)
+          (hClf b hb)
+          ((@ 同延 (升 v)) Q clf (prefixOf T g) (prefixOf T b) hEq
+            (合左 (Safe g → clf (prefixOf T g)) (clf (prefixOf T g) → Safe g)
+              (hClf g hg) hSafe)))。

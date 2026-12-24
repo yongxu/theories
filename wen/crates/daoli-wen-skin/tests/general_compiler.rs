@@ -1250,12 +1250,19 @@ fn regression_readable_destructuring_finite_log_and_surface_printer() {
         .expect("readable surface printer must succeed");
     assert!(readable.contains("定义 前缀分裂"));
     assert!(readable.contains("律曰 分裂纵险轨"));
-    assert!(readable.contains("∀"));
     assert!(readable.contains("∃"));
     assert!(readable.contains("="));
     assert!(readable.contains("∧"));
     assert!(readable.contains("→"));
     assert!(!readable.contains("(出 律"), "readable print must NOT be raw S-expression .wenz");
+
+    // The definitions this text imports are written out, with `∀`, in the library chapter.
+    let mut sess = GeneralSession::with_bootstrap().unwrap();
+    let bundle = sess.compile(include_str!("../../../library/split.gwen")).unwrap();
+    let readable = render_chapter_readable(&bundle.chapters[0], sess.notations(), sess.prec()).unwrap();
+    for part in ["定义 限裂", "定义 限不误警", "律曰 限裂则警有漏", "∀", "∃", "=", "∧", "→"] {
+        assert!(readable.contains(part), "{part} missing from:\n{readable}");
+    }
 }
 
 // ============================================================================

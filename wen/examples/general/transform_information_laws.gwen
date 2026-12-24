@@ -1,5 +1,8 @@
 篇 DAO-TRANSFORM-INFO-LAWS 「变换信息边界与纤维分裂律」 「DaoTransformInfoLaws」。
 
+// 「裂蕴」与它的两条律取自公共库，本篇不另立。
+引 「分裂」。
+
 // 通用逻辑记号与优先级（零领域硬编码，零公设，纯「理」壁）
 记法 中缀 〔a〕 = 〔b〕 := (@ 同 省阶(〔a〕)) 省型(〔a〕) 〔a〕 〔b〕。
 记法 前缀 ¬ 〔P〕 := 非 〔P〕。
@@ -11,58 +14,37 @@
 定读 ↔ 不结合。
 定读 = 不结合。
 
-// 1. 抽象纤维分裂与仅观判别器
-定义 纤维分裂|FiberSplit 设阶 u v
-  (X : Type u) (Q : Type v) (q : X → Q) (P : X → 理境) : 理境 :=
-  ∃ (x : X) (y : X), (q x = q y) ∧ (P x ∧ (¬ (P y)))。
-
+// 1. 仅观判别器与仅观警报
 定义 精确观判|ExactObsClassifier 设阶 u v
   (X : Type u) (Q : Type v) (q : X → Q) (P : X → 理境) : 理境 :=
-  ∃ (clf : Q → 理境), ∀ (x : X), P x ↔ clf (q x)。
+  窗判 q P。
 
 定义 无误观警|SoundObsAlarm 设阶 u v
   (X : Type u) (Q : Type v) (q : X → Q) (P : X → 理境) (alarm : Q → 然否) : 理境 :=
-  ∀ (x : X), P x → (alarm (q x) = 假然)。
+  窗不误警 q P alarm。
 
-// 2. 凡有纤维分裂，不存在仅依赖观察 q 的精确判别器
+// 2. 凡有裂蕴，不存在仅依赖观察 q 的精确判别器
 律曰 分裂拒观判|splitRefutesObsClassifier 设阶 u v
   (X : Type u) (Q : Type v) (q : X → Q) (P : X → 理境)
-  (hSplit : (@ 纤维分裂 u v) X Q q P) :
+  (hSplit : 裂蕴 q P) :
   ¬ ((@ 精确观判 u v) X Q q P)
-  证 :=
-    λ (hCert : (@ 精确观判 u v) X Q q P) =>
-      拆 hCert 得 (clf, hClf);
-      拆 hSplit 得 (x, y, hEq, hPx, hNotPy);
-      hNotPy
-        (合右 (P y → clf (q y)) (clf (q y) → P y)
-          (hClf y)
-          ((@ 同延 (升 v)) Q clf (q x) (q y) hEq
-            (合左 (P x → clf (q x)) (clf (q x) → P x)
-              (hClf x) hPx)))。
+  证 := 裂蕴则不可判 hSplit。
 
-// 3. 凡有纤维分裂，任一无误的仅观警报必漏放某个 ¬P 样本
+// 3. 凡有裂蕴，任一无误的仅观警报必漏放某个 ¬P 样本
 律曰 分裂纵误警|splitPassesObsAlarm 设阶 u v
   (X : Type u) (Q : Type v) (q : X → Q) (P : X → 理境)
-  (hSplit : (@ 纤维分裂 u v) X Q q P)
+  (hSplit : 裂蕴 q P)
   (alarm : Q → 然否)
   (hSound : (@ 无误观警 u v) X Q q P alarm) :
   ∃ (y : X), (¬ (P y)) ∧ (alarm (q y) = 假然)
-  证 :=
-    拆 hSplit 得 (x, y, hEq, hPx, hNotPy);
-    (@ 有立 (升 u)) X
-      (λ (z : X) => (¬ (P z)) ∧ (alarm (q z) = 假然))
-      y
-      (合立 (¬ (P y)) (alarm (q y) = 假然)
-        hNotPy
-        ((@ 同延 (升 v)) Q (λ (o : Q) => alarm o = 假然)
-          (q x) (q y) hEq (hSound x hPx)))。
+  证 := 裂蕴则警有漏 hSplit hSound。
 
 // 4. 信息单调性：任何后处理粗化观察 q2 = post ∘ q1 都无法消除既有分裂
 律曰 粗化保分裂|coarseningPreservesSplit 设阶 u v w
   (X : Type u) (Q1 : Type v) (Q2 : Type w)
   (q1 : X → Q1) (post : Q1 → Q2) (P : X → 理境)
-  (hSplit : (@ 纤维分裂 u v) X Q1 q1 P) :
-  (@ 纤维分裂 u w) X Q2 (λ (x : X) => post (q1 x)) P
+  (hSplit : (@ 裂蕴 u v) X Q1 q1 P) :
+  (@ 裂蕴 u w) X Q2 (λ (x : X) => post (q1 x)) P
   证 :=
     拆 hSplit 得 (x, y, hEq, hPx, hNotPy);
     (@ 有立 (升 u)) X
@@ -119,7 +101,7 @@
   证 := (@ 同反 1) 数 9。
 
 律曰 表约定分裂见证|g2_surface_fiber_split :
-  (@ 纤维分裂 0 0) 表约定态 数 核面投影 续篇得十三
+  (@ 裂蕴 0 0) 表约定态 数 核面投影 续篇得十三
   证 :=
     (@ 有立 1) 表约定态
       (λ (a : 表约定态) => ∃ (b : 表约定态),
@@ -196,7 +178,7 @@
   (@ 积立 0 0) 分组树 三元输入 右结 样本三元。
 
 律曰 问读分裂见证|ask_reading_fiber_split :
-  (@ 纤维分裂 0 0) 分组输入 三元输入 消括观察 求值得四
+  (@ 裂蕴 0 0) 分组输入 三元输入 消括观察 求值得四
   证 :=
     (@ 有立 1) 分组输入
       (λ (a : 分组输入) => ∃ (b : 分组输入),

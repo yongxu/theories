@@ -146,6 +146,12 @@ impl SkinSideTable {
         self.inductives
     }
 
+    /// Number the next inductive `n`. Only the library loader does this: it admits a
+    /// unit at the ordinal the unit has when the whole library is loaded in order.
+    pub(crate) fn set_inductive_count(&mut self, n: u32) {
+        self.inductives = n;
+    }
+
     /// Every registered zh and en name.
     pub fn all_names(&self) -> impl Iterator<Item = &str> {
         self.names.keys().map(|s| s.as_str())

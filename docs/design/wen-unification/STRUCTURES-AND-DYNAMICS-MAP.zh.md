@@ -79,9 +79,9 @@
 
 | # | 文件 | 状态 | 形式化内容 |
 |---|---|---|---|
-| 1 | [`finite_log_readable.gwen`](../../../wen/examples/general/finite_log_readable.gwen) | 已合入 `main` | 对应 `FiniteLog.lean`：`PrefixSplit`、`SoundAlarm`、`ExactPrefixCert`、`splitPassesBad`、`splitRefutesExactCert`。 |
+| 1 | [`finite_log_readable.gwen`](../../../wen/examples/general/finite_log_readable.gwen) | 已合入 `main` | 对应 `FiniteLog.lean`：`PrefixSplit`、`SoundAlarm`、`ExactPrefixCert`、`splitPassesBad`、`splitRefutesExactCert`。分裂一词取自[公共库](../../../wen/library/README.md)的 `限裂`。 |
 | 2 | [`group_dynamics_bridge.gwen`](../../../wen/examples/general/group_dynamics_bridge.gwen) | 已合入 `main` | 群公理 `GroupAxioms`、群作用 `GroupAction`、等变复合、同轨等价关系（自反/对称/传递）、沿 `步链` 保活与逆元反传等价 `equiv_step_safe_iff`。 |
-| 3 | [`transform_information_laws.gwen`](../../../wen/examples/general/transform_information_laws.gwen) | 已合入 `main` | `FiberSplit` / `ExactObsClassifier` / `SoundObsAlarm`、粗化保分裂、`G2` 表约定漂移与非结合二元算子「问读」分裂见证。 |
+| 3 | [`transform_information_laws.gwen`](../../../wen/examples/general/transform_information_laws.gwen) | 已合入 `main` | `FiberSplit`（取自公共库的 `裂蕴`）/ `ExactObsClassifier` / `SoundObsAlarm`、粗化保分裂、`G2` 表约定漂移与非结合二元算子「问读」分裂见证。 |
 | 4 | [`stratified_meta_level1.gwen`](../../../wen/examples/general/stratified_meta_level1.gwen) | 已合入 `main` | 第 1 层对第 0 层 `L0Term` 的结构归纳（代换恒等/复合/外延）、优先级偏序与双槽记法展开单射/漏槽反例。 |
 | 5 | [`stratified_l0_binders_meta.gwen`](../../../wen/examples/general/stratified_l0_binders_meta.gwen) | 已合入 `main` | 伴随 `CoreKernelMeta.lean` 的第 1 层带绑定器元理论（`零层绑项`、四位 `壁格`、`移位零律`、`外延代换律`、`代换恒等律`、`移位壁不变律`）。 |
 | 6 | [`open_carrier_and_monoid.gwen`](../../../wen/examples/general/open_carrier_and_monoid.gwen) | 已合入 `main` | 不可逆 `幺半群作用`（无 `inv`）、`幺轨自反`/`幺轨传递`/`幺轨保卫`、两态吸收锁存 `幺轨非对称见证`；保守开放扩域 `保真扩域`/`扩域步达反射`/`扩域保活`、带 `GuardIff` 与返向回边的 `漏边破旧活` 反例；`G1` 静默改名 `改名破续篇` 与 `首符拒判续篇`。 |
