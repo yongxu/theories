@@ -156,7 +156,7 @@
 
 | 时机 | 对应检验 |
 |---|---|
-| 日常改动 | 只跑所改模块的编译或类型检查、受影响的测试及相应的文档或格式检查。<br>**Lean：** 先跑 [`check_architecture.py`](formal/scripts/check_architecture.py)，再在 `formal/` 下用 [`./lakew build Dao.<Module>`](formal/README.md#worktree-dependencies)。改了陈述，把直接导入它的模块也编一遍。改了要求零公理的模块，用临时文件 `import` 它，对新增和改动的声明逐个 `#print axioms`；这会漏掉自动生成的声明和声明契约，所以汇报里写明整树公理检查还欠着。`Dao.Test.Axioms` 会编整棵树，只在服务器上跑。<br>**Rust：** 只测对应的 crate 或测试文件。<br>**Python：** `python3 -B -m unittest discover -s <目录> -p "<相关测试文件>"`，目录取改动对应的那一个，如 `mirror/tests`、`wen/tests` 或对应实证的离线校验。测试不一定与模块同名，先搜哪些测试导入了它；跑了 0 项不算通过。<br>**《文》单项：** 从仓库根运行 `node --no-maglev wen/tests/run_wen4_all.mjs --only <gate>`。 |
+| 日常改动 | 只跑所改模块的编译或类型检查、受影响的测试及相应的文档或格式检查。<br>**Lean：** 先跑 [`check_architecture.py`](formal/scripts/check_architecture.py)，再在 `formal/` 下用 [`./lakew build Dao.<Module>`](formal/README.md#worktree-dependencies)。改了陈述，把直接导入它的模块也编一遍。改了要求零公理的模块，用临时文件 `import` 它，对新增和改动的声明逐个 `#print axioms`；自动生成的声明这样看不到，由推送 CI 里的 [`audit_isolated.py`](formal/scripts/audit_isolated.py) 扫全部零公理模块；推送前没跑过它，就在汇报里写明。`Dao.Test.Axioms` 会编整棵树，本机不跑，只在服务器上跑。<br>**Rust：** 只测对应的 crate 或测试文件。<br>**Python：** `python3 -B -m unittest discover -s <目录> -p "<相关测试文件>"`，目录取改动对应的那一个，如 `mirror/tests`、`wen/tests` 或对应实证的离线校验。测试不一定与模块同名，先搜哪些测试导入了它；跑了 0 项不算通过。<br>**《文》单项：** 从仓库根运行 `node --no-maglev wen/tests/run_wen4_all.mjs --only <gate>`。 |
 | 多线汇合 | 编译或类型检查一次，跑各线聚焦检验的并集。 |
 | 每次合入 `main` 前 | 从仓库根运行 `python3 -B -O wen/scripts/cutover_verify.py --static-only`。 |
 | 整体发布之前 | 在服务器上跑一次全量：`formal/` 下的 `./lakew build && ./lakew test`、完整的 [`run_wen4_all.mjs`](wen/tests/run_wen4_all.mjs)，以及 [`cutover_verify.py`](wen/scripts/cutover_verify.py) 的 `--with-lean --with-cargo`。此后只重跑失败项和聚焦检验。 |
