@@ -191,9 +191,10 @@ fn audit_cone_walls_for_evolve(
     failures
 }
 
-/// A second store holding what `grounded` holds. Every unit is admitted again on the way.
-fn rehearse(grounded: &GroundedStore, fuel: &mut Fuel) -> Result<GroundedStore, EvolveError> {
-    let store = Store::replay(&WenLiLaw, grounded.store.log(), fuel).map_err(EvolveError::Rehearsal)?;
+/// A second store holding what `grounded` holds. Every unit is admitted again on the way, on
+/// fuel of its own: each was admitted before on finite fuel, so this ends.
+fn rehearse(grounded: &GroundedStore) -> Result<GroundedStore, EvolveError> {
+    let store = Store::replay(&WenLiLaw, grounded.store.log(), &mut Fuel::new(u64::MAX)).map_err(EvolveError::Rehearsal)?;
     Ok(GroundedStore {
         store,
         names: grounded.names.clone(),
@@ -282,7 +283,7 @@ pub fn evolve_on_collision(
     }
 
     // From here on only `rehearsal` is used. `grounded` moves away, so naming it does not compile.
-    let mut rehearsal = rehearse(grounded, fuel)?;
+    let mut rehearsal = rehearse(grounded)?;
     let callers = grounded;
     rehearsal.admit_wenz(&proposal.evolved_wenz_source, proposal.skin, fuel)?;
     let new_item = rehearsal.resolve(&proposal.new_law_name)?;
