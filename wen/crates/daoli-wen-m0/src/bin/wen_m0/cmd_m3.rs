@@ -392,7 +392,7 @@ pub(crate) fn cmd_genesis_probe(args: &[String]) -> i32 {
         halted_obs,
     };
     let mut lib = OperatorLibrary::new();
-    let outcome = discover_operator(
+    let outcome = match discover_operator(
         &env,
         &mut lib,
         &spec.init_a,
@@ -400,7 +400,13 @@ pub(crate) fn cmd_genesis_probe(args: &[String]) -> i32 {
         &spec.prior_incidents,
         spec.max_depth,
         spec.k_reuse,
-    );
+    ) {
+        Ok(outcome) => outcome,
+        Err(e) => {
+            eprintln!("error: genesis-probe stopped without an answer: {e:?}");
+            return 1;
+        }
+    };
 
     let (
         outcome_str,

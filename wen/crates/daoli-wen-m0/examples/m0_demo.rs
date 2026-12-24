@@ -126,7 +126,7 @@ fn main() {
     // 2. Organ 5 (Contracts C1 & C2): No-oracle operator genesis + canary prefix pruning
     let env = DemoTrapEnv::new();
     let mut lib = OperatorLibrary::new();
-    let gen_out = discover_operator(&env, &mut lib, &"g0", &"b0", &[], 2, 3);
+    let gen_out = discover_operator(&env, &mut lib, &"g0", &"b0", &[], 2, 3).expect("within the search budget");
     println!("[2] No-oracle genesis outcome => {:?}", gen_out);
 
     // 3. Organ 4 (Contract C3): 1D focusing capacity + joint-outcome symmetry breaking
