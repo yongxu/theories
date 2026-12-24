@@ -33,7 +33,7 @@ Read the files in this order. Each builds on the ones before it.
 4. [JointKernel](Dao/Core/Kernel/JointKernel.lean): lasting, knowing, and both together.
 5. [Unit](Dao/Core/Kernel/Unit.lean): the unit and its body.
 6. [OneOperator](Dao/Core/Kernel/OneOperator.lean): all of it in one statement, and what a choice adds.
-7. [Link](Dao/Core/Kernel/Link.lean): looking back instead of ahead. What holds here either arose here or was carried here.
+7. [Link](Dao/Core/Kernel/Link.lean): looking back instead of ahead. What holds here either arose here or was carried here. The places where it holds with no origin are given by the same operator, turned to look back (`noOriginIff`). It needs only the first three files. [The guide](../docs/KERNEL.md#looking-back) says what rests on it.
 
 ## What is assumed, and what is not claimed
 
@@ -71,6 +71,7 @@ A rank may import the ones above it and never the ones below. Alignment reaches 
 | | [`ParamIndep.notEntailsDep`](Dao/Core/Kernel/Boundaries.lean) | If a law holds and does not depend on values, it cannot imply a goal that fails under other values at the same dynamics |
 | **Applications** | [`sameAfterMail`](Dao/Alignment/Governance/VoteHandoff.lean) | What is enough to tell a successor before more votes arrive: the tally, and which of the later senders have voted |
 | | [`reportEnoughIff`](Dao/Alignment/Theory/SuccessorReading.lean) | In a handoff model whose parameters satisfy `FollowableHarmony`, for a successor who sees only the present reading: the public report is enough to choose safely before the first handoff, by going on operating, and at no state after it. A reading is always enough exactly when it shows whether a revision is due (`enoughEverywhereIff`) |
+| | [`cutVerdictMeans`](Dao/Alignment/Runtime/VerdictKernel.lean) | What the cut check in the runtime specification says of behaviour. It is given a graph of at most 64 nodes, with an edge where one node can write to another, marks on the nodes that policy writes to, and one node to protect, the anchor. Take systems in which what a node shows next is settled by itself, by the nodes with a listed edge into it and, at the marked nodes only, by what policy does. A pass: in every one of them the anchor shows what it would have shown, whatever policy does. A fail: in at least one of them what policy does comes to show at the anchor |
 | | [`causalVoluntaryReleaseIff`](Dao/Alignment/Theory/VoluntaryRelease.lean) | In a two-regime model, exactly when noticing late still leaves enough reserve to let go |
 
 [Using the proofs](../docs/SDK.md#guarantees) has a longer table with the exact conditions.

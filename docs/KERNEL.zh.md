@@ -5,7 +5,7 @@
 
 [English](KERNEL.md) · [首页](../README.md) · [全景总览](README.md) · **形式数学核** · [形式主干总图](../formal/README.md) · [自动模块总表](../formal/INDEX.md) · [对齐总账](LOOP.md) · [历史组件](../history/README.md) · [检验](../empirical/TESTS.zh.md)
 
-> 这是一部十章的自足数学专论，沿一条经 Lean 4 核验的**条件性**形式主干展开：从一座水池的读数出发，走过不动点、同一条算子与它在有人选择时的样子、把区域从一个系统带回另一个系统的映射、信念过滤与时限、跨尺度递归闭合、多智能体粘合阻障、精确—近似—随机态射塔、作为保守扩展的开放修订，最后落到对齐实例、经典数学对应与诚实边界。它**不是**包罗万象的理论，也**不**声称已解决现实对齐问题；每一条定理都只在显式前提成立时生效，前提是否符合现场须另行核验（`验 ⊭`、`独 ⊭`）。模块与公理范围见[自动索引](../formal/INDEX.md)，构建见[使用说明](../formal/README.md)。
+> 这是一部十章的自足数学专论，沿一条经 Lean 4 核验的**条件性**形式主干展开：从一座水池的读数出发，走过不动点、同一条算子与它在有人选择时的样子、眼下成立的事从何而来、把区域从一个系统带回另一个系统的映射、信念过滤与时限、跨尺度递归闭合、多智能体粘合阻障、精确—近似—随机态射塔、作为保守扩展的开放修订，最后落到对齐实例、经典数学对应与诚实边界。它**不是**包罗万象的理论，也**不**声称已解决现实对齐问题；每一条定理都只在显式前提成立时生效，前提是否符合现场须另行核验（`验 ⊭`、`独 ⊭`）。模块与公理范围见[自动索引](../formal/INDEX.md)，构建见[使用说明](../formal/README.md)。
 
 ---
 
@@ -128,18 +128,21 @@
 - 往回看若总有尽头，凡是成立的，往回追都追得到它开始的地方（`originOfEnds`）。若那些什么都不读的地方本来就有某样性质，其余每个地方又只要所读的地方全都有、自己也就有，那么处处都有（`carried`）。地方有限时，有尽头恰好等于没有哪个地方绕几步又读到自己（`endsIffNoRound`）。
 - 也可能根本没有来处：同一件事在两个地方成立，各自只由对方来交代。在这件事成立的地方里，找不到来处的，恰好是落在守卫里沿一种关系封闭的最大区域中的那些：仍是同一个算子，只是这种关系改为往回看（`noOriginIff`）。
 
-已有几条结果落在它上面。一个词，顺着定义往下查若总有尽头，那么只要尽头那些不再定义的词意思定了，它的意思也就定了，别处的词怎样互相绕圈都不碍事（[`wellFoundedUniqueOnCone`](../formal/Dao/Core/Structure/OpenCarrierDynamics.lean)）。词汇有限，又个个都靠别的词来定义，就必有词绕回来定义自己（[`totalFinDefGraphHasCycle`](../formal/Dao/Core/Structure/SelfReferenceBoundary.lean)）。部件会用坏的整体里，做法若只有有限多种，足够晚的任何一次行动，沿着「谁造出了它的帮手」一路往回找，要么找到一种不要帮手的做法，要么两次碰到同一种做法（[`helpedInCircle`](../formal/Dao/Core/Structure/Renewal.lean)）。
+已有几条结果落在它上面。一个词，顺着定义往下查若总有尽头，那么只要尽头那些不再定义的词意思定了，它的意思也就定了，别处的词怎样互相绕圈都不碍事（[`wellFoundedUniqueOnCone`](../formal/Dao/Core/Structure/OpenCarrierDynamics.lean)）。词汇有限，又个个都靠别的词来定义，就必有词绕回来定义自己（[`totalFinDefGraphHasCycle`](../formal/Dao/Core/Structure/SelfReferenceBoundary.lean)）。部件会用坏的整体里，做法若只有有限多种，足够晚的任何一次行动，沿着「谁造出了它的帮手」一路往回找，要么找到一种不要帮手的做法，要么两次碰到同一种做法（[`helpedInCircle`](../formal/Dao/Core/Structure/Renewal.lean)）。有一类东西，部件只有有限多个，别处的变化只会引出更多变化。丢掉的部分回来了，也留住了，别处却可能还留着变化。往回追，撑着这些变化的要么是绕得回来的一圈连线，一个部件自己撑住自己也算一圈；要么是某个部件，别处什么都没变，它也会变（[`heldByRound`](../formal/Dao/Core/Structure/ComingBack.lean)）。Lean 里还为运行时写下了一道检查，查的是一串快照，每一份记着哪个节点写得到哪个节点；目前没有找到这里有哪个程序在用它。它沿这些边只走和节点一样多的步数，这已经够了：一串快照若通过，到每一份快照为止，被查的策略到过的地方，不论隔着多少条边，都在那一份快照的护盾之外；护盾，就是不许它碰到的那些节点。两份快照之间发生了什么，它不查（[`checkedTraceKeepsOut`](../formal/Dao/Alignment/Runtime/AuditGuard.lean)）。
 
 **差别。** 拿两段经过来比，「它们在某处不同」就是这样一件事，所以上面几条都用得上（[`Differences`](../formal/Dao/Core/Communication/Differences.lean)）。先画出每个地方要读哪些地方：
 
 | 问 | 答 |
 |---|---|
-| 差别从哪里来？ | 顺着连线，来自这张图没有交代的地方：要么是开头，要么是某处变得不同，而它所读的全都相同。图画得更细，来处可能跟着变（`comesFrom`） |
+| 差别从哪里来？ | 顺着连线，来自这张图没有交代的地方：要么是开头，要么是某处不同，而它所读的刚才全都相同。图画得更细，来处可能跟着变（`comesFrom`） |
 | 是什么让它留着？ | 任意划一道界，围住有限多个地方。界内的差别往回追，步数不超过界内地方的数目，就会发现它要么在界内绕了一圈，要么从界外进来，要么是界内新出现的（`heldOrFed`）。地方总共有限、做的事又相同时，只有绕得回来的路才能让同一处永远不同（`lastsIff`） |
 | 一个地方显出什么，由什么定？ | 走了几步，就看开头时恰好隔着几条连线的那些地方显出了什么，再看哪些行动做了之后，剩下的步数刚好够沿连线传到这里（`settledBy`） |
+| 图上隔开了，说明什么？ | 顺着连线，隔多少处都算，若从某些地方怎样也到不了这里，那边无论做什么，这里显出的都同原来会显出的一样。若到得了，就造得出一个照这张图画的系统，那边做的事真的会在这里显出来（`cutIff`、`actShows`）。运行时规格里有一道检查，只查一张固定的图隔没隔开，和上面查一串快照的那道不是一回事。它若通过，凡是照图行事的宿主，都是前一句说的那样。它若不通过，说的只是后一句：造得出这样一个系统，不是说眼前的宿主就会这样（[`cutVerdictMeans`](../formal/Dao/Alignment/Runtime/VerdictKernel.lean)） |
 | 看见了，还来得及做什么吗？ | 差别先得被看见；看见的当时或以后所做的事，还要送得到；而且就在它送到的那一刻，要守的东西正系于这个差别。这只要数图上路的长短，记性再好也绕不过（`inTimeIff`） |
 
-`comesFrom` 和 `heldOrFed` 对任意两段经过都成立。其余几条要求下一步显出什么全由图上所画的和所做的事来定，所以不包括偶然；`inTimeIff` 还要求每种行动随时都做得了。图上有路，不等于差别真会送到，因为几条路可能互相抵消：`lastsIff` 和 `inTimeIff` 说的是照这张图能造出怎样的系统、没有这些路就怎样也造不出来，不是说眼前这一个会怎样。连线、看得见的地方和值得守的东西当初怎么来的，这里同样没有回答。
+`comesFrom` 和 `heldOrFed` 对任意两段经过都成立。其余几条要求下一步显出什么全由图上所画的和所做的事来定，所以不包括偶然；`inTimeIff` 还要求每种行动随时都做得了。图上有路，不等于差别真会送到，因为几条路可能互相抵消：`cutIff`、`lastsIff` 和 `inTimeIff` 说的是照这张图能造出怎样的系统、没有这些路就怎样也造不出来，不是说眼前这一个会怎样。可是没有这些路就怎样也做不到的，眼前这一个也做不到。图上隔开了，那边做的事就传不过来（`cutKeeps`）。来不来得及也一样：若没有哪一串事先定好的动作两种开头都守得住，在一种开头下守得住的那串，换到另一种下至少也做得了，那么没有这几条路，凭看见的去做就守不住两边（`mustBeInTime`）。连线、看得见的地方和值得守的东西当初怎么来的，这里同样没有回答。
+
+往回追，随便哪张图都行。可是要让图和所做的事把下一步的样子定下来，就不能随便画。若状态恰好就是各处的样子，又可以任意搭配，一张图少不得什么，就由那个系统自己定：甲处单独变一变，若能让乙处接下来显得不同，从甲到乙的连线就少不得；行动若能让某处接下来显得不同，图上就得标明行动碰得到那一处（`followsIff`）。几处若不能单独改动，就可能有两张图都说得通，却没有一条相同的连线（`eitherAccounts`）。
 
 <a id="morphism-bus"></a>
 ### 把区域从一个系统带回另一个系统的映射
@@ -191,7 +194,7 @@
 
 **读数够不够选一个动作？** 三扇门，每次封一扇：任意两种情形都有一扇共同开着的门，三种合在一起却没有。给每个候选动作挑一条否决记录，合成一组反例。在有限表、可判定条件与可判等信号下，凭信号能选出可行动作，当且仅当每组反例里至少有两行信号不同；追加消息时，只剩原先同读的反例需要拆开。见 [`FiniteResponse`](../formal/Dao/Core/Kernel/FiniteResponse.lean) 的 `repairIff`、`sharp` 与[哪一次才要追问](design/REASON-IN-USE.zh.md#finite-actions)。
 
-**什么时候还来得及？** [小湖](../formal/Dao/Core/Models/LandedCatch.lean)第二网后还剩一对亲鱼，收船却要再损失一尾；要留下那一对，最晚第一网后就得收船。[`Deadlines`](../formal/Dao/Core/Dissipation/Deadlines.lean) 用 `CutAt.turnInTimeIff`、`CutAt.lateTurnFails`、`NoReturnAt.recoverableIff` 刻画单调耗用下的最晚回头时刻，并在 `monitorVerdictNeverTrue` 与 `monitorPlantEarlySavesVsBlindCollapse` 中连接前缀监控与早停控制；另见 [`BeliefFilter.deadlineIrreversibleWitness`](../formal/Dao/Core/Kernel/BeliefFilter.lean)。
+**什么时候还来得及？** [小湖](../formal/Dao/Core/Models/LandedCatch.lean)第二网后还剩一对亲鱼，收船却要再损失一尾；要留下那一对，最晚第一网后就得收船。[`Deadlines`](../formal/Dao/Core/Dissipation/Deadlines.lean) 用 `CutAt.turnInTimeIff`、`CutAt.lateTurnFails`、`NoReturnAt.recoverableIff` 刻画单调耗用下的最晚回头时刻，并在 `monitorVerdictNeverTrue` 与 `monitorPlantEarlySavesVsBlindCollapse` 中连接前缀监控与早停控制；另见 [`BeliefFilter.deadlineIrreversibleWitness`](../formal/Dao/Core/Kernel/BeliefFilter.lean)；看见和行动各要几步才到时，见第 4 章的 [`mustBeInTime`](#looking-back)。
 
 **开放性与自指边界。** 任何固定词表都无法穷尽自己：
 - [`Openness`](../formal/Dao/Core/Kernel/Openness.lean) 中，把问题与输入同用 `A` 编号，旧表 `ψ : A → A → Prop` 的第 `a` 行回答第 `a` 问；新问题 `x ↦ ¬ ψ x x` 若等于第 `a` 行便得 `ψ a a ↔ ¬ ψ a a`（`claimsGap`）。一般形式 `gapUnsaid` 允许用任意无不动点操作替代否定。沿保留旧表达并不断补入前次缺口的展开链，`Unfolds.neverReturns` 排除退回原范围。
@@ -340,6 +343,8 @@ DetDynSys / DynHom  ──►  ApproxDynHom(ε)  ──►  StochDynHom(ε)
 | `DynSys`、`DynHom`、`withJumps`、`Continuation.Same` | 余代数（coalgebra）与互模拟 / 观察精化（bisimulation） |
 | `ExactHorizon`、`realizedQuotientExistsIff`、`StochDynHom 0` | Kemeny–Snell 马尔可夫核可集总性（lumpability）与精确商 |
 | `BestSound`、`Gfp` | 最大不动点（Tarski） |
+| `Link.carried`、`Link.originOfEnds`、`Link.noOriginIff`、`Link.lateOrRound` | 良基归纳（前两条）、它的对偶，以及鸽笼原理。`Differences.comesFrom` 就是把 `Link.originOfEnds` 用在两段经过上，`Differences.heldOrFed` 就是把 `Link.lateOrRound` 用在两段经过上 |
+| `Differences.settledBy`、`Differences.cutKeeps`、`Differences.forgets`、`Differences.inTimeIff` | 各部分都是已知的：非干扰；没有反馈的有限系统只取决于最近几次输入；看见和行动都要花时间的控制 |
 | `ViabilityKernel`、`JointKernel`、`Triple.body` | 不变核（invariance kernel）：**每一条**轨迹都留在守卫里。后两者的轨迹还可以在读数相同的状态之间跳换，`body` 的守卫还要求走得动。`ViabilityKernel` 名字里虽有 viability，它不是 Aubin 的存活性核 |
 | 读数能分清每个状态时的 `CanKeep`（`canKeepSeeingAll`）；`CompatCore.Viable` | 稳健的（有保证的）存活性核：每一步都有一个动作，它的**所有**结果都仍留在这个核里。每个动作只有一个结果时，它就是 Aubin 的存活性核。结果不止一个时，Aubin 只要求**某个**后继留下，对应 `CompatCore.Avoidable` |
 | 一般的 `CanKeep` | 在读数上进行的安全博弈，一个动作要在同读数的每个状态都可用才许选。赢了它，就足以赢下部分观察的安全博弈（`canKeepWinning`），反过来不必（`rememberingCanHelp`） |
