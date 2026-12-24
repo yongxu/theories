@@ -9,7 +9,9 @@ A test file is a tracked `test_*`, `verify_*` or `*.test.*` script. The archives
 history/ and wen/history/, are left out.
 `check` reads text: it proves that the named job or runner names the file, not that the file
 passed. `run` fails on a failed test, on a group that ran nothing, and on a skipped test that
-tests.toml does not allow, because a skip and a pass look the same in a green job.
+tests.toml does not allow, because a skip and a pass look the same in a green job. Two kinds,
+`node` and `python`, are plain scripts: only their exit status is read. A group with `by` is run
+outside this script, so its skips are not counted.
 """
 from __future__ import annotations
 
@@ -30,7 +32,7 @@ TEST_FILE = re.compile(r"(?:^|/)(?:(?:test_|verify_)[^/]*|[^/]*(?:\.test|_test))
 ARCHIVE = re.compile(r"(?:wen/)?history/[^/]+/")
 RUST_TEST = re.compile(r"^\s*#\[test\]", re.M)
 LANES = ("push", "release", "manual")
-KINDS = ("node-test", "node", "unittest", "python", "cargo")
+KINDS = ("node-test", "node", "unittest", "discover", "python", "cargo")
 
 
 def tracked(root: Path) -> list[str]:
@@ -93,6 +95,12 @@ def names_file(text: str, rel: str) -> bool:
     return rel in text or re.search(re.escape(stem) + r"\b", text) is not None
 
 
+def cargo_tests(text: str) -> str:
+    """The `cargo test` commands of a shell or workflow text. A crate that is only built is not tested."""
+    joined = re.sub(r"\\\n\s*", " ", text)
+    return "\n".join(line for line in joined.splitlines() if "cargo test" in line)
+
+
 def group_errors(root: Path, group: dict, files: set[str]) -> list[str]:
     gid = group.get("id", "?")
     lane = group.get("lane")
@@ -116,8 +124,13 @@ def group_errors(root: Path, group: dict, files: set[str]) -> list[str]:
     if not text:
         return [f"{gid}: needs a job, or `by` naming an existing runner"]
     if runner.startswith(".github/workflows/"):
-        if lane == "push" and runner != CI:
-            errors.append(f"{gid}: only {CI} runs on push")
+        name = group.get("in_job", "")
+        body = jobs(text).get(name)
+        if body is None:
+            return [f"{gid}: `in_job` must name a job of {runner}"]
+        text = body
+        if lane == "push" and (runner != CI or re.search(r"^    if:", body, re.M)):
+            errors.append(f"{gid}: job {name} of {runner} does not run on every push")
     else:
         called = group.get("called_as", runner)
         homes = [f for f in files if f.startswith(".github/workflows/")]
@@ -131,8 +144,9 @@ def group_errors(root: Path, group: dict, files: set[str]) -> list[str]:
             if not names_file(text, rel):
                 errors.append(f"{gid}: {runner} does not name {rel}")
         for crate in group.get("crates", []):
-            if not re.search(r"(?<![\w-])" + re.escape(crate) + r"(?![\w-])", text):
-                errors.append(f"{gid}: {runner} does not name crate {crate}")
+            tested = cargo_tests(text) if runner.endswith((".yml", ".yaml")) else text
+            if not re.search(r"(?<![\w-])" + re.escape(crate) + r"(?![\w-])", tested):
+                errors.append(f"{gid}: {runner} does not test crate {crate}")
     return errors
 
 
@@ -194,6 +208,8 @@ def commands(group: dict) -> list[list[str]]:
     if kind == "unittest":
         # No -O here: it would strip any `assert` a test relies on.
         return [[sys.executable, "-B", "-m", "unittest", f] for f in files]
+    if kind == "discover":
+        return [[sys.executable, "-B", "-O", "-m", "unittest", "discover", "-s", group["folder"], "-p", "test_*.py", "-v"]]
     if kind == "python":
         return [[sys.executable, "-B", "-O", f, *args] for f in files]
     manifest = group.get("manifest", "wen/Cargo.toml")
@@ -206,7 +222,7 @@ def tally(kind: str, output: str) -> tuple[int | None, int]:
         return sum(int(n) for n in re.findall(pattern, output, re.M))
     if kind == "node-test":
         return total(r"^(?:#|\S) tests (\d+)$"), total(r"^(?:#|\S) (?:skipped|todo) (\d+)$")
-    if kind == "unittest":
+    if kind in ("unittest", "discover"):
         return total(r"^Ran (\d+) tests? in "), total(r"^(?:OK|FAILED) \(.*?skipped=(\d+)")
     if kind == "cargo":
         return total(r"^test result: .*? (\d+) passed;"), total(r"^test result: .*?; (\d+) ignored;")
@@ -220,6 +236,9 @@ def run_group(root: Path, group: dict) -> list[str]:
     errors: list[str] = []
     ran, skipped, counted = 0, 0, False
     for cmd in commands(group):
+        if kind == "unittest":
+            # As `unittest discover` does: a test may import its neighbours.
+            env["PYTHONPATH"] = str((root / cmd[-1]).parent)
         started = time.monotonic()
         try:
             done = subprocess.run(cmd, cwd=root, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
@@ -232,15 +251,20 @@ def run_group(root: Path, group: dict) -> list[str]:
         ran += count or 0
         skipped += skips
         label = cmd[-1] if kind in ("node", "unittest", "python") else gid
-        if code or count == 0 or skips:
+        if code or count == 0 or skips or kind == "discover":
             print(output, flush=True)
         if code:
             errors.append(f"{gid}: {label} exited with {code}")
         elif count == 0:
             errors.append(f"{gid}: {label} ran no test")
         print(f"[{'FAIL' if code or count == 0 else 'ok'}] {gid}: {label} ({int(time.monotonic() - started)} s)", flush=True)
+        reasons = group.get("allowed_skip_reasons")
+        if reasons is not None:
+            errors += [f"{gid}: skipped for a reason tests.toml does not allow: {why}"
+                       for why in sorted(set(re.findall(r"skipped ['\"](.*)['\"]$", output, re.M)))
+                       if not any(reason in why for reason in reasons)]
     allowed = group.get("allowed_skips", 0)
-    if skipped != allowed:
+    if "allowed_skip_reasons" not in group and skipped != allowed:
         errors.append(f"{gid}: {skipped} skipped, tests.toml allows {allowed}")
     if counted:
         print(f"{gid}: {ran} tests, {skipped} skipped", flush=True)

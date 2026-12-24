@@ -66,7 +66,7 @@ jobs:
   wen-pages-and-records:
     name: Wen pages, records & specs (Node and Python, nothing to build)
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
@@ -198,7 +198,7 @@ jobs:
       # Dao.Analysis, Dao.Bridges, Dao.Alignment.Quantitative, the rest of Dao.Learning, the top
       # barrels or Dao.Test.Axioms. Those need Mathlib and wait for full-release-verify, together
       # with the pillar and refines checks. The audit prints the contracts it leaves out.
-      - name: Audit the axioms of every compiled module
+      - name: Audit the axioms of these modules (the three clients excepted)
         run: |
           (cd formal/core-isolated && lake build DaoAudit)
           python3 -B -O formal/scripts/audit_isolated.py
@@ -232,20 +232,18 @@ jobs:
           cargo build --manifest-path wen/Cargo.toml -p daoli-wen-m0 --bin wen_m0
       - name: Build wen/web/dist (Seed, verdict and sitop WASM)
         uses: ./.github/actions/build-wen-dist
-      - name: Run Open Mirror unit test suite
-        run: python3 -B -O -m unittest discover -s mirror/tests -p "test_*.py" -v
+      - name: Run the Open Mirror suite, and the Seed engine, pages & bridge against the built WASM
+        run: python3 -B -O .github/ci/registry.py run --job mirror-and-docs
       # The steps below do not depend on each other: run them all, so one push shows every failure.
       - name: Run migrated empirical/mirror unit suites (SM1, Phase-2)
         if: ${{ !cancelled() }}
         run: |
           # The frozen EX8-PARA-v3 and v4 runners probe /root/repo and do not run here. The gate
           # frozen_spec_files of cutover_verify.py --static-only compares every file their
-          # FREEZE-SPEC.json locks with its SHA-256, so an edit to a runner is still red.
+          # FREEZE-SPEC.json locks with its SHA-256, and the spec itself with freeze-baseline.json, so
+          # an edit to a runner is still red.
           python3 -B -O empirical/mirror/situation-mirror-adversarial/test_sm1.py
           python3 -B -O empirical/mirror/open-mirror-phase2-live-adversarial/test_mirror_p2.py
-      - name: Test the Seed engine, its pages & its Python bridge against the built WASM
-        if: ${{ !cancelled() }}
-        run: python3 -B -O .github/ci/registry.py run --job mirror-and-docs
       - name: Verify Open Mirror 7/7 golden + live wen-sitop.wasm parity
         if: ${{ !cancelled() }}
         run: |

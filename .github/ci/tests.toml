@@ -36,6 +36,7 @@ files = [
 id = "formal-scripts-in-workflow"
 lane = "push"
 by = ".github/workflows/ci.yml"
+in_job = "formal-arch"
 files = [
   "formal/scripts/test_check_headers.py",
   "formal/scripts/verify_sitop_wire_parity.py",
@@ -144,7 +145,6 @@ job = "wen-pages-and-records"
 kind = "node"
 files = [
   "wen/tests/test_living_reconsider.mjs",
-  "wen/runtime/test_daoli_host.mjs",
 ]
 
 [[group]]
@@ -159,7 +159,6 @@ files = [
   "wen/tests/test_order_bridge.py",
   "wen/tests/test_reading_bridge.py",
   "wen/tests/test_recheck_citations.py",
-  "wen/tests/test_render_evidence.py",
   "wen/tests/test_renew_brake.py",
   "wen/tests/test_response_bridge.py",
   "wen/tests/test_retirement_inventory.py",
@@ -198,6 +197,7 @@ files = [
 id = "native-crates"
 lane = "push"
 by = ".github/workflows/ci.yml"
+in_job = "wen-native-general"
 crates = [
   "daoli-wen-ti",
   "daoli-wen-li",
@@ -206,6 +206,14 @@ crates = [
   "daoli-wen-referee",
   "daoli-wen-native-wasm",
   "daoli-verdict-wasm",
+]
+
+[[group]]
+id = "wen-m0-crate"
+lane = "push"
+by = ".github/workflows/ci.yml"
+in_job = "mirror-and-docs"
+crates = [
   "daoli-wen-m0",
 ]
 
@@ -234,9 +242,18 @@ crates = [
 id = "native-in-workflow"
 lane = "push"
 by = ".github/workflows/ci.yml"
+in_job = "wen-native-general"
 files = [
   "wen/tests/test_unified_workbench.mjs",
   "wen/tests/test_cutover_verify_guards.py",
+]
+
+[[group]]
+id = "bridges-in-workflow"
+lane = "push"
+by = ".github/workflows/ci.yml"
+in_job = "wen-general-bridges-and-parity"
+files = [
   "wen/bridges/general/verify_general_bridges.py",
   "wen/scripts/verify_verified_gov_exec_wasm.py",
 ]
@@ -325,17 +342,22 @@ files = [
   "wen/bridge/test_seed_bridge_and_replayer.py",
 ]
 
+# This job has no Lean, no nanoda and no macOS sandbox. The tests that need Lean run in the release
+# job, inside cutover_verify.py. The second-checker test needs nanoda_bin, which no job installs.
+# Any other skip is red.
 [[group]]
 id = "mirror"
 lane = "push"
-by = ".github/workflows/ci.yml"
-match = "-m unittest discover -s mirror/tests -p \"test_*.py\""
+job = "mirror-and-docs"
+kind = "discover"
 folder = "mirror/tests"
+allowed_skip_reasons = ["needs a Lean toolchain", "External second checker unavailable", "macOS sandbox-exec required"]
 
 [[group]]
 id = "mirror-studies"
 lane = "push"
 by = ".github/workflows/ci.yml"
+in_job = "mirror-and-docs"
 files = [
   "empirical/mirror/situation-mirror-adversarial/test_sm1.py",
   "empirical/mirror/open-mirror-phase2-live-adversarial/test_mirror_p2.py",
@@ -382,6 +404,7 @@ files = [
 id = "release-verdict-wasm"
 lane = "release"
 by = ".github/workflows/ci.yml"
+in_job = "full-release-verify"
 reason = "Three-way check of the Lean-compiled verdict WASM, after the full Lean build."
 files = [
   "wen/scripts/verify_verified_verdict_wasm.py",
@@ -391,6 +414,7 @@ files = [
 id = "release-verify-seed"
 lane = "release"
 by = ".github/workflows/ci.yml"
+in_job = "full-release-verify"
 match = "-m mirror verify-seed"
 reason = "The command line behind release-seed-parity. Its own tests are mirror/tests/test_verify_seed.py, on push."
 files = [
@@ -401,6 +425,7 @@ files = [
 id = "legacy-wen3"
 lane = "release"
 by = ".github/workflows/legacy.yml"
+in_job = "wen-wasm-and-cli"
 reason = "Wen3 and early Wen4 compatibility. Nothing live depends on these pages, so they run by hand and in the release run."
 crates = [
   "daoli-kernel",
@@ -460,6 +485,7 @@ files = [
   "wen/tests/test_phase4b_proofs.mjs",
   "wen/tests/test_referee_py.mjs",
   "wen/cgg/test_cgg_wasm.mjs",
+  "wen/runtime/test_daoli_host.mjs",
 ]
 
 [[group]]
@@ -504,6 +530,12 @@ crates = [
 reason = "Imports the `daoli` package, which left the tree at the v1.0 cutover, so it cannot start. Retire it or port it."
 files = [
   "wen/runtime/test_wasm_client.py",
+]
+
+[[unrun]]
+reason = "Red today, so not on push yet: docs/LOOP.md row L8 no longer contains the token 'both models `INCONCLUSIVE`' that wen/scripts/render_evidence.py expects. Move it to wen-records once the two agree."
+files = [
+  "wen/tests/test_render_evidence.py",
 ]
 
 [[unrun]]

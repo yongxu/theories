@@ -24,7 +24,10 @@ jobs:
     steps:
       - run: python3 -B -O .github/ci/registry.py run --job pages
       # old_test: wen/test_gone.py
-      - run: cargo test -p alpha
+      - run: |
+          cargo test \\
+            -p alpha
+          cargo build -p gamma
   release:
     if: github.event_name == 'workflow_dispatch'
     steps:
@@ -53,6 +56,7 @@ files = ["wen/test_slow.py"]
 id = "rust"
 lane = "push"
 by = ".github/workflows/ci.yml"
+in_job = "pages"
 crates = ["alpha"]
 
 [[unrun]]
@@ -128,7 +132,21 @@ class RegistryTest(unittest.TestCase):
 
     def test_a_crate_dropped_from_the_command_is_red(self) -> None:
         self.edit(".github/workflows/ci.yml", "-p alpha", "-p alpha-two")
-        self.assertIn("does not name crate alpha", self.errors())
+        self.assertIn("does not test crate alpha", self.errors())
+
+    def test_naming_a_test_in_another_job_or_a_build_is_not_enough(self) -> None:
+        self.edit(".github/ci/tests.toml", 'crates = ["alpha"]', 'crates = ["gamma"]')
+        self.assertIn("does not test crate gamma", self.errors())
+        self.edit(".github/ci/tests.toml", 'in_job = "pages"', 'in_job = "release"')
+        self.assertIn("job release of .github/workflows/ci.yml does not run on every push", self.errors())
+
+    def test_discover_allows_only_the_listed_skip_reasons(self) -> None:
+        self.edit(".github/ci/tests.toml", 'kind = "unittest"\nfiles = ["wen/test_quick.py"]',
+                  'kind = "discover"\nfolder = "wen"\nallowed_skip_reasons = ["needs Lean"]')
+        self.write("wen/test_slow.py", PASSING.replace("    def", "    @unittest.skip('needs Lean: absent')\n    def"))
+        self.assertEqual(self.run_job(), "")
+        self.write("wen/test_quick.py", PASSING.replace("    def", "    @unittest.skip('file gone')\n    def"))
+        self.assertIn("does not allow: file gone", self.run_job())
 
     def test_unrun_needs_a_reason_and_excludes_run(self) -> None:
         self.edit(".github/ci/tests.toml", '"finished study"', '" "')
