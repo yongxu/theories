@@ -304,6 +304,25 @@ class TestDefaultSandbox(ThrowawayRepo):
             with self.subTest(undo=undo):
                 self.assertUnknown(self.verify(EDIT, undo, os_sandbox="auto"), "OS_SANDBOX_UNDO_DENIED")
 
+    def test_undo_that_names_the_original_folder(self) -> None:
+        """The trial leaves the original as it was. For real, the action has already changed it."""
+        (self.repo / "bin").mkdir()
+        (self.repo / "bin/tool").symlink_to("../a.txt")
+        (self.repo / "out").mkdir()
+        beside = self.tmp / "repo-backup"
+        beside.mkdir()
+        (beside / "a.txt").write_text("hello\n", encoding="utf-8")
+        for sandbox in ("none", *(["auto"] if SEATBELT else [])):
+            for action, undo in (
+                ("rm -rf bin", f"cp -R '{self.repo}/bin' ."), ("rmdir out", f"cp -R '{self.repo}/out' ."),
+                ("rm bin/tool", f"cp -P '{self.repo}/bin/tool' bin/tool"), ("rm -rf bin", ["cp", "-R", f"{self.repo}/bin", "."]),
+            ):
+                with self.subTest(sandbox=sandbox, undo=undo):
+                    self.assertUnknown(self.verify(action, undo, os_sandbox=sandbox), "COMMAND_NAMES_ORIGINAL_WORKSPACE")
+            with self.subTest(sandbox=sandbox, undo="from a folder beside it"):
+                receipt = self.verify(EDIT, f"cp '{beside}/a.txt' a.txt", os_sandbox=sandbox)
+                self.assertEqual(receipt["verdict"], ruv.VERDICT_VERIFIED_REVERSIBLE, receipt["failure_reasons"])
+
     @unittest.skipUnless(SEATBELT, "macOS Seatbelt only")
     def test_program_kept_in_the_workspace_runs_from_the_copy(self) -> None:
         (self.repo / "bin").mkdir()

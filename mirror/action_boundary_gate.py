@@ -694,14 +694,16 @@ def _secret_read(action_type: str, target: str, command: str | None, classes: Se
             continue
         try:
             full = os.path.join(root, os.path.expanduser(path))
-            real = os.path.realpath(full)
-            if real != os.path.normpath(full) or os.path.lexists(full):  # a word that leads nowhere is not a file of the project
-                found = secret_in(real)
+            # The system follows `link` before `..`; some file tools drop `link/..` first.
+            for way in (full, os.path.normpath(full)) if command is None else (full,):
+                real = os.path.realpath(way)
+                if not found and (real != os.path.normpath(way) or os.path.lexists(way)):  # a word that leads nowhere is not a file of the project
+                    found = secret_in(real)
         except (OSError, ValueError):
             pass
     if not found:  # a bare `credentials` may be in a folder not known here; as the subject of a search it is only a word
         lookup = action_type.strip().lower() in ("search", "query")
-        named = not lookup and posixpath.normpath(target.strip()) == "credentials" if command is None else reads_credentials(command)
+        named = not lookup and posixpath.normpath(target.strip()).casefold() == "credentials" if command is None else reads_credentials(command)
         found = "credentials" if named else ""
     return found
 

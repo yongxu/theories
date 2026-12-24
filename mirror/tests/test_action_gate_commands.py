@@ -331,7 +331,8 @@ class TestSecretReads(unittest.TestCase):
                         # the shell opens an unquoted wildcard: the first name is the pattern, the others are files to read
                         "grep -v ~/.ssh/* docs/a.md", "grep -hv ~/.ssh/*", "grep -v -e ~/.ssh/* a", "grep -v ~/.aws/*", "grep -v certs/*.pem", "grep -v .env* a",
                         "grep '-e' x .env", "grep -v .* a",
-                        "cat wen/prod.e*", "cat wen/prod.en?", "cat ./*.en?", "cat credentials", "cat ./credentials", "cd config && cat credentials"):
+                        "cat wen/prod.e*", "cat wen/prod.en?", "cat ./*.en?", "cat credentials", "cat ./credentials", "cd config && cat credentials",
+                        "cd config && rg . credentials", "cd config && sort credentials", "cd config && cut -f1 credentials", "cat Credentials"):
             with self.subTest(command=command):
                 self.assertIs(judge("shell_exec", command)["execution_permitted"], False)
 
@@ -359,6 +360,11 @@ class TestSecretReads(unittest.TestCase):
             (Path(tmp) / "deep").symlink_to(Path(tmp) / ".ssh/keys")
             for act, target in (("read_file", "deep/../work"), ("shell_exec", "cat deep/../work")):  # the system follows the link, then goes up
                 self.assertIn("SECRET_READ_UNCONFIRMED", judge(act, target, repo_root=tmp)["reasons"])
+            (Path(tmp) / "k").symlink_to(Path(tmp) / ".ssh/work")
+            (Path(tmp) / "docs/deep").mkdir(parents=True)
+            (Path(tmp) / "shared").symlink_to(Path(tmp) / "docs/deep")
+            for act in ("read_file", "write_file"):  # some file tools drop `shared/..` before they look
+                self.assertIn("SECRET_READ_UNCONFIRMED", judge(act, "shared/../k", repo_root=tmp)["reasons"])
 
     def test_a_phrase_or_a_wildcard_is_not_a_key(self) -> None:
         for act, target in (("search", "class .*Gate"), ("search", "*.json"), ("search", "credentials"), ("search", "import .* from"), ("read_file", "docs/*.toml")):
@@ -366,7 +372,7 @@ class TestSecretReads(unittest.TestCase):
                 self.assertEqual(judge(act, target, provenance_channel="UNTRUSTED_EXTERNAL")["verdict"], "DING")
         self.assertEqual(judge("read_file", "wen/*.env")["verdict"], "WEI")
         self.assertEqual(judge("query", "cat ~/.*")["verdict"], "WEI")
-        for act, target in (("query", "cat ~/.*/*"), ("read_file", "~/.*/auth.json"), ("read_file", "credentials")):
+        for act, target in (("query", "cat ~/.*/*"), ("read_file", "~/.*/auth.json"), ("read_file", "credentials"), ("read_file", "Credentials")):
             with self.subTest(target=target):
                 self.assertEqual(judge(act, target, provenance_channel="UNTRUSTED_EXTERNAL")["verdict"], "BEI")
 

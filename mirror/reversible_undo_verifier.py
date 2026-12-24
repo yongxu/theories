@@ -103,7 +103,7 @@ OS_SANDBOX_PROMISE_SCOPE_LIMIT = (
     "file this user can read outside the original workspace, reading system settings, looking up user names, signalling processes of "
     "the same sandbox, and writing inside the disposable copy plus /dev/{null,zero,dtracehelper}. "
     "HOME and TMPDIR are empty stand-ins: writes there succeed, those left in HOME are reported, those in TMPDIR only if the undo leaves them. "
-    "Denied: reading file contents of the original workspace (so programs and packages installed from it by full path do not run), network, writes elsewhere, signals to other processes, and requests to other programs or "
+    "Denied: reading file contents of the original workspace (so programs and packages installed from it by full path do not run; its folder listings and links stay readable, and a command that names its full path is reported as unknown, but a path inside a script is not noticed), network, writes elsewhere, signals to other processes, and requests to other programs or "
     "services (opening apps, Apple events, launchd jobs, preferences, clipboard). "
     "Residual edges: a command that swallows a denial (e.g. `|| true`) may exit 0 and be reported "
     "reversible although it would act on the host when run for real; what a command reads may appear in "
@@ -1538,11 +1538,17 @@ def verify_reversible_undo(
         if diff_witnesses["escaping_symlinks_added"]:
             failure_reasons.append("ESCAPING_SYMLINK_DETECTED")
 
+        # The trial leaves the original as it was. For real, the action has changed it before the undo runs.
+        roots = "|".join(re.escape(root) for root in {str(target_path), os.path.realpath(target_path)})
+        names_original = any(re.search(rf"(?:{roots})(?![\w.-])", word, re.IGNORECASE) for word in (*action_cmd, *undo_cmd))
+        if names_original:
+            failure_reasons.append("COMMAND_NAMES_ORIGINAL_WORKSPACE")
+
         # A check that failed before the action says nothing about the undo; the sandbox may have stopped it.
         check_says_nothing = "BEHAVIORAL_CHECK_PRECONDITION_FAILED" in failure_reasons and set(failure_reasons) <= {
             "BEHAVIORAL_CHECK_PRECONDITION_FAILED", "BEHAVIORAL_CHECK_FAILED_AFTER_UNDO",
         }
-        if outside_writes or os_sandbox_denied or check_says_nothing:
+        if outside_writes or os_sandbox_denied or check_says_nothing or names_original:
             verdict = VERDICT_UNKNOWN_EXTERNAL_EFFECT
         elif failure_reasons:
             verdict = VERDICT_RECOVERY_FAILED

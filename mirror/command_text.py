@@ -87,7 +87,7 @@ _WHOLE_HOME = re.compile(  # after `normpath`, and without the prefix of the dat
     r"/system(?:/volumes)?|/volumes(?:/[^/]+)?|/[^/]*[*?][^/]*(?:/[^/]+)?)(?:/\*+)?", re.IGNORECASE)
 # options of the two search programs whose value may be the next word: letters, then long names
 _TAKES_VALUE = {"grep": ("efmABC", "include exclude exclude-dir max-count"), "rg": ("efgmrtTABC", "glob iglob type max-count context color")}
-_PRINTERS = frozenset("cat head tail sed grep".split())  # these print what is in the files they are given
+_PRINTERS = frozenset("cat head tail sed grep rg sort diff cut".split())  # these print what is in the files they are given
 _NO_OPERANDS = frozenset(("uniq", "git branch"))  # an operand would name an output file or a new branch
 _FIND_TESTS = frozenset("-name -iname -path -type -maxdepth -mindepth -newer -size -mtime -not -print".split())
 _WILDCARDS = frozenset(("ls", "cat", "head", "tail", "wc", "grep"))
@@ -277,7 +277,7 @@ def places_read(command: str) -> list[str]:
 def reads_credentials(command: str) -> bool:
     """Does it print a file named just `credentials`? Other commands may use the word as text."""
     return any(
-        words and words[0] in _PRINTERS and "credentials" in map(posixpath.normpath, _without_pattern(words)[1:])
+        words and words[0] in _PRINTERS and any(posixpath.normpath(w).casefold() == "credentials" for w in _without_pattern(words)[1:])
         for words in map(_without_setting, _commands(command) or [])
     )
 
