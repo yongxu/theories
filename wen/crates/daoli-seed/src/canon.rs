@@ -259,6 +259,8 @@ pub enum EpistemicVerdict {
     Ding, // 定
     Bi,   // 闭 (闭蕴)
     Que,  // 缺 (三重缺细分)
+    /// 未：没有判。前提没说、句子没读懂、证明没核过，都停在这里，不升为定，也不降为缺或悖。
+    Wei,
     Yu,   // 逾 (同承载域内越量界)
     Bei,  // 悖 (逻辑矛盾 / 环戾 / 域正交空交)
     Tui,  // 退 (只增历史退场，不生伪悖)
@@ -270,6 +272,7 @@ impl EpistemicVerdict {
             Self::Ding => "定",
             Self::Bi => "闭",
             Self::Que => "缺",
+            Self::Wei => "未",
             Self::Yu => "逾",
             Self::Bei => "悖",
             Self::Tui => "退",
@@ -281,6 +284,7 @@ impl EpistemicVerdict {
             Self::Ding => "ding",
             Self::Bi => "bi",
             Self::Que => "que",
+            Self::Wei => "wei",
             Self::Yu => "yu",
             Self::Bei => "bei",
             Self::Tui => "tui",

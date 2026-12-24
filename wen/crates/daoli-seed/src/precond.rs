@@ -132,6 +132,10 @@ pub enum PrecondNode {
         coarse: PrecondFiberId,
         added: PrecondFiberId,
     },
+    /// A stated condition the parser could not read. It is never satisfied: `未`.
+    Unread {
+        clause: String,
+    },
 }
 
 impl PrecondNode {
@@ -147,6 +151,7 @@ impl PrecondNode {
             Self::All(_) => "All",
             Self::Any(_) => "Any",
             Self::Refines { .. } => "Refines",
+            Self::Unread { .. } => "Unread",
         }
     }
 
@@ -205,6 +210,9 @@ impl PrecondNode {
             Self::Refines { coarse, added } => {
                 pairs.push(("coarse", V::number(coarse.0 as usize)));
                 pairs.push(("added", V::number(added.0 as usize)));
+            }
+            Self::Unread { clause } => {
+                pairs.push(("clause", V::String(clause.clone())));
             }
         }
         V::object(&pairs)
@@ -627,11 +635,21 @@ impl PrecondOutcome {
         }
     }
 
+    /// Nothing was judged (e.g. the operator was never declared): `未`, with the reason as code.
+    pub fn unjudged(root_fiber: PrecondFiberId, code: &str) -> Self {
+        Self {
+            physical_verdict: EpistemicVerdict::Wei,
+            diagnostic_code: Some(String::from(code)),
+            ..Self::top_ok(root_fiber)
+        }
+    }
+
     pub fn five_state_label(&self) -> &'static str {
         match (self.physical_verdict, self.yuan_s3_alert.is_some()) {
             (EpistemicVerdict::Ding, true) => "物理定∧愿警",
             (EpistemicVerdict::Ding, false) => "定",
             (EpistemicVerdict::Que, _) => "缺",
+            (EpistemicVerdict::Wei, _) => "未",
             (EpistemicVerdict::Yu, _) => "逾",
             (EpistemicVerdict::Bei, _) => "悖",
             (EpistemicVerdict::Bi, _) => "闭",
@@ -707,14 +725,18 @@ impl PrecondOutcome {
     }
 }
 
-fn verdict_severity(v: EpistemicVerdict) -> u8 {
+pub(crate) fn verdict_severity(v: EpistemicVerdict) -> u8 {
     match v {
         EpistemicVerdict::Ding | EpistemicVerdict::Bi | EpistemicVerdict::Tui => 0,
-        EpistemicVerdict::Que => 1,
-        EpistemicVerdict::Yu => 2,
-        EpistemicVerdict::Bei => 3,
+        EpistemicVerdict::Wei => 1,
+        EpistemicVerdict::Que => 2,
+        EpistemicVerdict::Yu => 3,
+        EpistemicVerdict::Bei => 4,
     }
 }
+
+/// The domain given to a name the text never declared.
+pub const UNDECLARED_DOMAIN: &str = "未声明域";
 
 /// Evaluate an unbounded `PrecondNode` DAG against `ctx`, producing lossless 5-state `PrecondOutcome`.
 pub fn adjudicate_precond(
@@ -763,6 +785,20 @@ fn eval_node(
     };
 
     match node {
+        PrecondNode::Unread { clause } => {
+            merge_physical(
+                out,
+                EpistemicVerdict::Wei,
+                Some(String::from("PRECOND_UNREAD")),
+            );
+            out.eval_trace.push(PrecondEvalStep {
+                fiber_id: id,
+                node_kind: "Unread",
+                verdict: EpistemicVerdict::Wei,
+                detail: format!("条件「{}」未读懂", clause),
+            });
+            EpistemicVerdict::Wei
+        }
         PrecondNode::Top => {
             out.eval_trace.push(PrecondEvalStep {
                 fiber_id: id,
@@ -788,6 +824,18 @@ fn eval_node(
                 });
                 return v;
             };
+            // A name nobody declared has no domain, so it neither fits nor conflicts.
+            if obj.domain == UNDECLARED_DOMAIN {
+                let v = EpistemicVerdict::Wei;
+                merge_physical(out, v, Some(String::from("OBJECT_UNDECLARED")));
+                out.eval_trace.push(PrecondEvalStep {
+                    fiber_id: id,
+                    node_kind: "DomainSub",
+                    verdict: v,
+                    detail: format!("{} 未立", obj.name),
+                });
+                return v;
+            }
             if ctx.domain_compatible(&obj.domain, target_domain) {
                 out.eval_trace.push(PrecondEvalStep {
                     fiber_id: id,
@@ -837,6 +885,21 @@ fn eval_node(
                 );
                 return EpistemicVerdict::Que;
             };
+            // The text never said what this field is. That is not a found gap (`缺`): `未`.
+            if !obj.fields.contains_key(field) {
+                merge_physical(
+                    out,
+                    EpistemicVerdict::Wei,
+                    Some(String::from("FIELD_UNSTATED")),
+                );
+                out.eval_trace.push(PrecondEvalStep {
+                    fiber_id: id,
+                    node_kind: "HorizonClosed",
+                    verdict: EpistemicVerdict::Wei,
+                    detail: format!("{}之{} 未言其值 [FIELD_UNSTATED]", obj.name, field),
+                });
+                return EpistemicVerdict::Wei;
+            }
             let satisfied = match obj.fields.get(field) {
                 Some(FieldVal::Rat(r)) => {
                     if *require_positive {
@@ -888,18 +951,17 @@ fn eval_node(
                     out.eval_trace.push(PrecondEvalStep {
                         fiber_id: id,
                         node_kind: "ScaleLeq",
-                        verdict: EpistemicVerdict::Que,
-                        detail: format!("标度左项 {} 缺值", lhs.describe()),
+                        verdict: EpistemicVerdict::Wei,
+                        detail: format!("标度左项 {} 未言其值", lhs.describe()),
                     });
                     if out.physical_verdict == EpistemicVerdict::Ding {
-                        out.que_subkind = Some(QueSubkind::FiberSplit);
                         merge_physical(
                             out,
-                            EpistemicVerdict::Que,
+                            EpistemicVerdict::Wei,
                             Some(String::from("SCALE_TERM_UNBOUND")),
                         );
                     }
-                    return EpistemicVerdict::Que;
+                    return EpistemicVerdict::Wei;
                 }
                 Err(_) => {
                     merge_physical(
@@ -916,18 +978,17 @@ fn eval_node(
                     out.eval_trace.push(PrecondEvalStep {
                         fiber_id: id,
                         node_kind: "ScaleLeq",
-                        verdict: EpistemicVerdict::Que,
-                        detail: format!("标度右项 {} 缺值", rhs.describe()),
+                        verdict: EpistemicVerdict::Wei,
+                        detail: format!("标度右项 {} 未言其值", rhs.describe()),
                     });
                     if out.physical_verdict == EpistemicVerdict::Ding {
-                        out.que_subkind = Some(QueSubkind::FiberSplit);
                         merge_physical(
                             out,
-                            EpistemicVerdict::Que,
+                            EpistemicVerdict::Wei,
                             Some(String::from("SCALE_TERM_UNBOUND")),
                         );
                     }
-                    return EpistemicVerdict::Que;
+                    return EpistemicVerdict::Wei;
                 }
                 Err(_) => {
                     merge_physical(
@@ -999,8 +1060,7 @@ fn eval_node(
                 .get(zi_slot)
                 .map(|o| o.name.as_str())
                 .unwrap_or(zi_slot.as_str());
-            let ok = ctx.surgical_isolated.is_empty()
-                || ctx
+            let ok = ctx
                     .surgical_isolated
                     .contains(&(zi_name.to_string(), channel.clone()))
                 || ctx
@@ -1008,6 +1068,14 @@ fn eval_node(
                     .contains(&(zi_slot.clone(), channel.clone()));
             let v = if ok {
                 EpistemicVerdict::Ding
+            } else if ctx.surgical_isolated.is_empty() {
+                // No isolation was ever recorded: neither kept nor broken.
+                merge_physical(
+                    out,
+                    EpistemicVerdict::Wei,
+                    Some(String::from("SURGICAL_ISO_UNSTATED")),
+                );
+                EpistemicVerdict::Wei
             } else {
                 merge_physical(
                     out,

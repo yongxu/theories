@@ -150,22 +150,41 @@ impl QRoot2I {
         Ok(Self { a, b, c, d })
     }
 
+    /// A component left out is 0. One that is present but unreadable is an error, not 0.
     pub fn from_json(v: &V) -> Result<Self, &'static str> {
         if let Some(s) = v.string() {
             return Ok(Self::of_rat(BigRat::from_decimal_or_frac(s)?));
         }
+        let part = |x: Option<&V>| match x {
+            None => Ok(BigRat::zero()),
+            Some(x) => crate::diff_ring::parse_rat_json(x).map_err(|e| e.code),
+        };
         if let Ok(arr) = v.array() {
-            let a = BigRat::from_decimal_or_frac(arr.first().and_then(|x| x.string()).unwrap_or("0"))?;
-            let b = BigRat::from_decimal_or_frac(arr.get(1).and_then(|x| x.string()).unwrap_or("0"))?;
-            let c = BigRat::from_decimal_or_frac(arr.get(2).and_then(|x| x.string()).unwrap_or("0"))?;
-            let d = BigRat::from_decimal_or_frac(arr.get(3).and_then(|x| x.string()).unwrap_or("0"))?;
-            return Ok(Self { a, b, c, d });
+            if arr.is_empty() || arr.len() > 4 {
+                return Err("INVALID_QMAT_CELL");
+            }
+            return Ok(Self {
+                a: part(arr.first())?,
+                b: part(arr.get(1))?,
+                c: part(arr.get(2))?,
+                d: part(arr.get(3))?,
+            });
         }
-        let a = BigRat::from_decimal_or_frac(v.str("a").unwrap_or("0"))?;
-        let b = BigRat::from_decimal_or_frac(v.str("b").unwrap_or("0"))?;
-        let c = BigRat::from_decimal_or_frac(v.str("c").unwrap_or("0"))?;
-        let d = BigRat::from_decimal_or_frac(v.str("d").unwrap_or("0"))?;
-        Ok(Self { a, b, c, d })
+        match v {
+            V::Object(map)
+                if !map.is_empty()
+                    && map.keys().any(|k| k != "display")
+                    && map.keys().all(|k| ["a", "b", "c", "d", "display"].contains(&k.as_str())) =>
+            {
+                Ok(Self {
+                    a: part(v.get("a"))?,
+                    b: part(v.get("b"))?,
+                    c: part(v.get("c"))?,
+                    d: part(v.get("d"))?,
+                })
+            }
+            _ => Err("INVALID_QMAT_CELL"),
+        }
     }
 
     pub fn to_json(&self) -> V {

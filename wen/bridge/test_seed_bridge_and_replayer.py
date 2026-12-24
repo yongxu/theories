@@ -1905,13 +1905,24 @@ class LiveSeedWasmTests(unittest.TestCase):
             self.assertFalse(r18_xz.get("commutes"))
             self.assertTrue(verify_witness(r18_xz["witness"]).ok)
 
-            r18_lud = seed_bridge.eval_quantum_f6({"mode": "luders_measure", "rho": "plus"})
+            r18_lud = seed_bridge.eval_quantum_f6({
+                "mode": "luders_measure", "rho": "plus", "proj0": "P0", "proj1": "P1",
+            })
             self.assertTrue(r18_lud.get("ok"), str(r18_lud))
             self.assertTrue(r18_lud.get("disturbed"))
             self.assertTrue(r18_lud.get("includes_measurement_backaction"))
             self.assertTrue(verify_witness(r18_lud["witness"]).ok)
 
-            r18_comm = seed_bridge.eval_quantum_f6({"mode": "commutant_boundary"})
+            r18_comm = seed_bridge.eval_quantum_f6({
+                "mode": "commutant_boundary",
+                "local_op": "X",
+                "rho4": "mixed_a_env1",
+                # Reset of the second qubit: I ⊗ |0><0| and I ⊗ |0><1|.
+                "kraus": [
+                    [["1", "0", "0", "0"], ["0", "0", "0", "0"], ["0", "0", "1", "0"], ["0", "0", "0", "0"]],
+                    [["0", "1", "0", "0"], ["0", "0", "0", "0"], ["0", "0", "0", "1"], ["0", "0", "0", "0"]],
+                ],
+            })
             self.assertTrue(r18_comm.get("ok"), str(r18_comm))
             self.assertEqual(r18_comm.get("code"), "COMMUTANT_DRAIN_BLIND_TO_LOCAL")
             self.assertTrue(verify_witness(r18_comm["witness"]).ok)
@@ -1921,7 +1932,9 @@ class LiveSeedWasmTests(unittest.TestCase):
             self.assertTrue(r18_bell.get("exceeds_classical_bound"))
             self.assertTrue(verify_witness(r18_bell["witness"]).ok)
 
-            r18_seq = seed_bridge.eval_quantum_f6({"mode": "seq_prod", "steps": 2})
+            r18_seq = seed_bridge.eval_quantum_f6({
+                "mode": "seq_prod", "sqrt_g": "P0", "e0": "P0", "steps": 2,
+            })
             self.assertTrue(r18_seq.get("ok"), str(r18_seq))
             self.assertTrue(r18_seq.get("fixed_face_holds"))
             self.assertTrue(verify_witness(r18_seq["witness"]).ok)
@@ -1929,6 +1942,7 @@ class LiveSeedWasmTests(unittest.TestCase):
             r18_petz = seed_bridge.eval_quantum_f6({
                 "mode": "petz_recovery",
                 "state_kind": "plus",
+                "prior_p": "1/2",
                 "request_classical_pinsker": True,
             })
             self.assertTrue(r18_petz.get("ok"), str(r18_petz))
