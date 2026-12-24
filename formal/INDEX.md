@@ -14,7 +14,7 @@
 - Axiom tiers: `218` strict `#[]`, `0` legacy `.injEq` exempt, `88` Mathlib 3-ax, `12` quarantined strict `#[]`
 - Lifecycle tiers: `89` `spine`, `218` `extension`, `12` `quarantined`, `8` `tooling`
 - Status headers (`STATUS YYYY-MM-DD`): `10` `retracted`, `6` `narrowed`
-- External pins: `10` `nanoda-v1`, `15` `nanoda-v2`, `83` `nanoda-v3`, `19` `bridge-pinned`
+- External pins: `10` `nanoda-v1`, `15` `nanoda-v2`, `85` `nanoda-v3`, `19` `bridge-pinned`
 - Declaration-level contracts (`[[declaration_contracts]]`): `88`
 
 ## Quarantined Evidence (Tier 3)
@@ -179,7 +179,7 @@ that the header does not name one yet.
 | [`Dao.Core.Structure.RunningDown`](Dao/Core/Structure/RunningDown.lean) | Either it can be paid for, or something runs down | `paysOrRunsDown`, `boundedOrForEver` | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Core.Structure.SelfKeeping`](Dao/Core/Structure/SelfKeeping.lean) | What a thing that is made again can hold by itself, and what it cannot | `whatSurelyRemains`, `atOnceOrNever`, `lateReturn`, `outlineNotRestored`, `fireForgetsItsStart` | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Core.Structure.SelfReferenceBoundary`](Dao/Core/Structure/SelfReferenceBoundary.lean) | Self-Reference Boundary & Definition Stratification | — | 0-ax strict `#[]` | — | spine | `nanoda-v3` |
-| [`Dao.Core.Structure.SpineBus`](Dao/Core/Structure/SpineBus.lean) | Canonical Spine Morphism Bus | `dynHomTransfersJointKernel` | 0-ax strict `#[]` | — | spine | `nanoda-v3-stale` |
+| [`Dao.Core.Structure.SpineBus`](Dao/Core/Structure/SpineBus.lean) | Canonical Spine Morphism Bus | `dynHomTransfersJointKernel` | 0-ax strict `#[]` | — | spine | `nanoda-v3` |
 | [`Dao.Core.Structure.SurgicalIntervention`](Dao/Core/Structure/SurgicalIntervention.lean) | Modular Surgical Intervention `do(a)` | — | 0-ax strict `#[]` | 1× `spine_api` | spine | `nanoda-v3`, `bridge-pinned` |
 | [`Dao.Core.Structure.SymmetryComposition`](Dao/Core/Structure/SymmetryComposition.lean) | Symmetry Composition, Coset Geometry & Loop Holonomy | — | 0-ax strict `#[]` | — | spine | `nanoda-v3` |
 | [`Dao.Core.Structure.TransformDynamicsBridge`](Dao/Core/Structure/TransformDynamicsBridge.lean) | Transform–Dynamics Bridge | — | 0-ax strict `#[]` | — | spine | `nanoda-v3` |
@@ -302,7 +302,7 @@ that the header does not name one yet.
 |---|---|---|---|---|---|---|
 | [`Dao.Analysis.Quotients.AdaptiveQuotientRollout`](Dao/Analysis/Quotients/AdaptiveQuotientRollout.lean) | Adaptive, Time-Varying & History-Dependent Quotient Rollouts | — | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Quotients.DeterministicQuotientBridge`](Dao/Analysis/Quotients/DeterministicQuotientBridge.lean) | Deterministic Multi-Step & Surgical Quotient Bridges | — | Mathlib 3-ax | — | extension | — |
-| [`Dao.Analysis.Quotients.MorphismTower`](Dao/Analysis/Quotients/MorphismTower.lean) | Composable Morphism Tower: `DynHom → ApproxDynHom(ε) → StochDynHom(ε)` | — | Mathlib 3-ax | — | spine | `nanoda-v3-stale` |
+| [`Dao.Analysis.Quotients.MorphismTower`](Dao/Analysis/Quotients/MorphismTower.lean) | Composable Morphism Tower: `DynHom → ApproxDynHom(ε) → StochDynHom(ε)` | — | Mathlib 3-ax | — | spine | `nanoda-v3` |
 | [`Dao.Analysis.Quotients.ProbAdaptiveSync`](Dao/Analysis/Quotients/ProbAdaptiveSync.lean) | Probabilistic Adaptive Multi-Turn Dialogue Sync | — | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Quotients.QuantitativeLift`](Dao/Analysis/Quotients/QuantitativeLift.lean) | Two Quantitative Lifts, Approximate Quotients & Drift Bounds | — | Mathlib 3-ax | 5× `mathlib_zero_axiom` | spine | `nanoda-v3` |
 
