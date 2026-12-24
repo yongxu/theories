@@ -315,11 +315,24 @@ class TestDefaultSandbox(ThrowawayRepo):
         self.assertEqual(receipt["verdict"], ruv.VERDICT_VERIFIED_REVERSIBLE, receipt["failure_reasons"])
 
     @unittest.skipUnless(SEATBELT, "macOS Seatbelt only")
+    def test_package_installed_from_the_workspace_by_its_full_path(self) -> None:
+        (self.repo / "src/myapp").mkdir(parents=True)
+        (self.repo / "src/myapp/__init__.py").write_text("", encoding="utf-8")
+        (self.repo / "src/myapp/put.py").write_text("import sys; open('a.txt', 'w').write(sys.argv[1] + '\\n')\n", encoding="utf-8")
+        run = f"PYTHONPATH='{self.repo}/src' '{sys.executable}' -m myapp.put"
+        self.assertUnknown(self.verify(EDIT, f"{run} hello", os_sandbox="auto"), "OS_SANDBOX_UNDO_DENIED")
+
+    def test_check_that_failed_before_the_action_says_nothing_about_the_undo(self) -> None:
+        told = ruv.RestorationPromise(external_side_effects=(), behavioral_check_cmd=("/bin/sh", "-c", "echo 'Operation not permitted'; exit 1"))
+        self.assertUnknown(self.verify(EDIT, UNEDIT, promise=told), "BEHAVIORAL_CHECK_PRECONDITION_FAILED")
+        self.assertEqual(self.verify(EDIT, "exit 3", promise=told)["verdict"], ruv.VERDICT_RECOVERY_FAILED)
+
+    @unittest.skipUnless(SEATBELT, "macOS Seatbelt only")
     def test_check_stopped_by_the_sandbox_is_not_a_failed_undo(self) -> None:
         def promise(check: str) -> ruv.RestorationPromise:
             return ruv.RestorationPromise(external_side_effects=(), behavioral_check_cmd=("/bin/sh", "-c", check))
         stopped = promise(f"echo x > '{self.tmp}/out'")
-        self.assertUnknown(self.verify(EDIT, UNEDIT, os_sandbox="auto", promise=stopped), "OS_SANDBOX_CHECK_DENIED")
+        self.assertUnknown(self.verify(EDIT, UNEDIT, os_sandbox="auto", promise=stopped), "BEHAVIORAL_CHECK_PRECONDITION_FAILED")
         # a change left behind is still a failed undo, and so is a check that ran before and fails after
         self.assertEqual(self.verify(EDIT, "true", os_sandbox="auto", promise=stopped)["verdict"], ruv.VERDICT_RECOVERY_FAILED)
         told = promise("test ! -e .git/mark || { echo sandbox >&2; exit 1; }")
