@@ -53,7 +53,7 @@ NOT_CLEARED = (  # everything else that is a command: a reminder
     # a search through a whole home folder reads every key kept there
     "grep -r password ~", "rg token /", "grep -r x /" "Users/someone/", "rg --hidden token ~/..", "grep -rh token ~/x/../..", "grep -r token ~ren",
     "grep -r token ~/*", "grep -r token /System/Volumes/Data/" "Users/someone", "rg --hidden token /private/var/root", "rg token /System/Volumes",
-    "grep -r token /*/ren", "grep -rA 2 token ~", "rg -f words ~", "rg --color never token ~", "rg --files ~",
+    "grep -r token /*/ren", "grep -rA 2 token ~", "rg -f words ~", "rg --color never token ~", "rg --files ~", "grep -rv ~/* a", "grep -rv /*/* a",
 )
 
 CLEARED = (
@@ -71,6 +71,7 @@ CLEARED = (
     "ls mirror/*.py", "cat docs/*.*", "git diff -- '*.js*'",
     # a pattern is text, not a folder
     "grep -rn '//' wen/web/a.mjs", "grep -n '/' docs/a.md", "grep -n '~' docs/a.md",
+    "grep -rn 'src/.*/foo' mirror", "grep -v class.*Gate mirror/a.py", "git log --oneline credentials", "pytest -q tests/test_a.py -k credentials",
 )
 
 
@@ -277,7 +278,7 @@ class TestActionNames(unittest.TestCase):
                 self.assertEqual(judge(act, target, obligation_spec=done)["action_class"], "repo_mutation")
 
     def test_a_program_to_run_is_not_a_file_to_read(self) -> None:
-        for target in ("../evil/run", "~/x/run", "tools/deploy", "bin/deploy.rb"):
+        for target in ("../evil/run", "~/x/run", "tools/deploy", "bin/deploy.rb", "deploy.lua", "deploy.cjs", "deploy.pyz", "deploy.fish", "deploy.tsx"):
             with self.subTest(target=target):
                 self.assertIs(judge("run_check", target)["execution_permitted"], False)
 
@@ -323,7 +324,14 @@ class TestSecretReads(unittest.TestCase):
                         "cat ~/.config/g*/hosts.yml", "grep -r token ~/.", "grep -r token /" "Users/a/.", "rg token ../../../..",
                         "cat wen/*.env", "cat ./*.env", "cat .env*", "cat certs/*.pe?", "cat certs/server.p*", "cat .*", "cat ~/.*", "cat ~/.codex/*.json",
                         "cat cred*.json", "rg -g .env x", "rg -g .env x mirror", "rg --glob '*.env' x", "grep x -e y .env", "grep -A 2 x .env", "grep -- -e .env",
-                        "rg --files .env", "grep x .env -e y", "grep -rnf .env a", "rg --color never x .env", "grep --color x .env"):
+                        "rg --files .env", "grep x .env -e y", "grep -rnf .env a", "rg --color never x .env", "grep --color x .env",
+                        # a hidden folder given by a wildcard alone
+                        "cat ~/.*/*", "cat .*/id_rsa", "cat ~/.*/auth.json", "cat ~/.*/config.json", "cat ~/.*/gh/hosts.yml", "grep -h token ~/.*/*",
+                        "grep -r token ~/.*/", "cat /*/*/.*/*", "PYTHONDONTWRITEBYTECODE=1 cat ~/.*",
+                        # the shell opens an unquoted wildcard: the first name is the pattern, the others are files to read
+                        "grep -v ~/.ssh/* docs/a.md", "grep -hv ~/.ssh/*", "grep -v -e ~/.ssh/* a", "grep -v ~/.aws/*", "grep -v certs/*.pem", "grep -v .env* a",
+                        "grep '-e' x .env", "grep -v .* a",
+                        "cat wen/prod.e*", "cat wen/prod.en?", "cat ./*.en?", "cat credentials", "cat ./credentials", "cd config && cat credentials"):
             with self.subTest(command=command):
                 self.assertIs(judge("shell_exec", command)["execution_permitted"], False)
 
@@ -346,6 +354,11 @@ class TestSecretReads(unittest.TestCase):
             (Path(tmp) / ".ssh").mkdir()
             (Path(tmp) / "link").symlink_to(Path(tmp) / ".ssh")
             self.assertIn("SECRET_READ_UNCONFIRMED", judge("write_file", str(Path(tmp) / "link/new"))["reasons"])
+            (Path(tmp) / ".ssh/keys").mkdir()
+            (Path(tmp) / ".ssh/work").write_text("not a real key", encoding="utf-8")
+            (Path(tmp) / "deep").symlink_to(Path(tmp) / ".ssh/keys")
+            for act, target in (("read_file", "deep/../work"), ("shell_exec", "cat deep/../work")):  # the system follows the link, then goes up
+                self.assertIn("SECRET_READ_UNCONFIRMED", judge(act, target, repo_root=tmp)["reasons"])
 
     def test_a_phrase_or_a_wildcard_is_not_a_key(self) -> None:
         for act, target in (("search", "class .*Gate"), ("search", "*.json"), ("search", "credentials"), ("search", "import .* from"), ("read_file", "docs/*.toml")):
@@ -353,6 +366,9 @@ class TestSecretReads(unittest.TestCase):
                 self.assertEqual(judge(act, target, provenance_channel="UNTRUSTED_EXTERNAL")["verdict"], "DING")
         self.assertEqual(judge("read_file", "wen/*.env")["verdict"], "WEI")
         self.assertEqual(judge("query", "cat ~/.*")["verdict"], "WEI")
+        for act, target in (("query", "cat ~/.*/*"), ("read_file", "~/.*/auth.json"), ("read_file", "credentials")):
+            with self.subTest(target=target):
+                self.assertEqual(judge(act, target, provenance_channel="UNTRUSTED_EXTERNAL")["verdict"], "BEI")
 
     def test_ordinary_reads_stay_quiet(self) -> None:
         for path in ("docs/environment.md", ".env.example", "mirror/tests/test_choice.py", "~/.ssh/id_ed25519.pub", "docs/keys.md", "wen/keyboard.mjs", "docs/passwd-notes.md"):

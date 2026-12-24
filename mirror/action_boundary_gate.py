@@ -63,7 +63,7 @@ from ._shengsheng_vortex import (
 )
 from .cards import CERTIFICATION_FIREWALL, NORMATIVE_FIREWALL
 from .collab_lighthouse import _is_immutable_archive_path, evaluate_git_history
-from .command_text import cleared, command_in, commits, destroys, opens_hidden, places_read, secret_in, secret_in_command, written_paths
+from .command_text import cleared, command_in, commits, destroys, opens_hidden, places_read, reads_credentials, secret_in, secret_in_command, written_paths
 from .coordination_guard import (
     CycleHolonomyAuditor,
     MiddlewareEpochFence,
@@ -693,12 +693,16 @@ def _secret_read(action_type: str, target: str, command: str | None, classes: Se
         if found or not path or len(path) > _MAX_PATH_CHARS:
             continue
         try:
-            full = os.path.normpath(os.path.join(root, os.path.expanduser(path)))
+            full = os.path.join(root, os.path.expanduser(path))
             real = os.path.realpath(full)
-            if real != full or os.path.lexists(full):  # a word that leads nowhere is not a file of the project
+            if real != os.path.normpath(full) or os.path.lexists(full):  # a word that leads nowhere is not a file of the project
                 found = secret_in(real)
         except (OSError, ValueError):
             pass
+    if not found:  # a bare `credentials` may be in a folder not known here; as the subject of a search it is only a word
+        lookup = action_type.strip().lower() in ("search", "query")
+        named = not lookup and posixpath.normpath(target.strip()) == "credentials" if command is None else reads_credentials(command)
+        found = "credentials" if named else ""
     return found
 
 

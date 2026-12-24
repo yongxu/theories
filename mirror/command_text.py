@@ -87,6 +87,7 @@ _WHOLE_HOME = re.compile(  # after `normpath`, and without the prefix of the dat
     r"/system(?:/volumes)?|/volumes(?:/[^/]+)?|/[^/]*[*?][^/]*(?:/[^/]+)?)(?:/\*+)?", re.IGNORECASE)
 # options of the two search programs whose value may be the next word: letters, then long names
 _TAKES_VALUE = {"grep": ("efmABC", "include exclude exclude-dir max-count"), "rg": ("efgmrtTABC", "glob iglob type max-count context color")}
+_PRINTERS = frozenset("cat head tail sed grep".split())  # these print what is in the files they are given
 _NO_OPERANDS = frozenset(("uniq", "git branch"))  # an operand would name an output file or a new branch
 _FIND_TESTS = frozenset("-name -iname -path -type -maxdepth -mindepth -newer -size -mtime -not -print".split())
 _WILDCARDS = frozenset(("ls", "cat", "head", "tail", "wc", "grep"))
@@ -125,21 +126,31 @@ def _bare(word: str) -> str:
     return word[1:-1] if word[:1] in ("'", '"') else word
 
 
-def _without_pattern(words: list[str]) -> list[str]:
-    """A grep or rg command without the text it looks for, which is not a path. Other commands come back whole."""
+def _opened(word: str) -> bool:
+    """Does the shell put file names in place of this word? Quotes prevent it."""
+    return word[:1] not in ("'", '"') and re.search(r"[*?]", word) is not None
+
+
+def _without_pattern(raw: list[str]) -> list[str]:
+    """The words, quotes removed, of a command; for grep and rg without the text looked for, which is not a path.
+
+    A pattern that the shell opens stays: its first name becomes the pattern and the others are files to read.
+    """
+    words = [_bare(word) for word in raw]
     if words[0] not in _TAKES_VALUE:
         return words
     letters, longs = _TAKES_VALUE[words[0]]
-    kept, operands = [words[0]], []
+    kept: list[str] = [words[0]]
+    operands: list[tuple[str, bool]] = []
     no_pattern = options_over = False
     takes = ""  # the option whose value the next word is
-    for word in words[1:]:
+    for word, opened in zip(words[1:], map(_opened, raw[1:]), strict=True):
         if takes:
-            if takes != "e":
+            if takes != "e" or opened:
                 kept.append(word)
             takes = ""
         elif options_over or word == "-" or word[:1] != "-":
-            operands.append(word)
+            operands.append((word, opened))
         elif word == "--":
             options_over = True
         elif word.startswith("--"):
@@ -151,7 +162,7 @@ def _without_pattern(words: list[str]) -> list[str]:
             at = next((i for i, letter in enumerate(word) if i and letter in letters), 0)
             no_pattern |= at > 0 and word[at] in "ef"
             takes = word[at] if at and at == len(word) - 1 else ""
-    return kept + operands[0 if no_pattern else 1 :]
+    return kept + [word for at, (word, opened) in enumerate(operands) if at or no_pattern or opened]
 
 
 def _inside(folder: str) -> bool:
@@ -172,9 +183,12 @@ def _holds_a_home(word: str) -> bool:
     return _WHOLE_HOME.fullmatch(path) is not None
 
 
+def _without_setting(raw: list[str]) -> list[str]:
+    return raw[1:] if raw[:1] == ["PYTHONDONTWRITEBYTECODE=1"] else raw  # the one setting this repository puts before its commands
+
+
 def _permitted(raw: list[str], root: str) -> bool:
-    if raw[:1] == ["PYTHONDONTWRITEBYTECODE=1"]:  # the one setting this repository puts before its commands
-        raw = raw[1:]
+    raw = _without_setting(raw)
     if not raw or raw[0][0] in "'\"":
         return False
     wild = [w for w in raw if w[0] not in "'\"" and ("*" in w or "?" in w)]
@@ -184,7 +198,7 @@ def _permitted(raw: list[str], root: str) -> bool:
     program = words[0]
     if wild and program not in _WILDCARDS or any(w.startswith("@") for w in words):  # `@file` can hold options
         return False
-    if program in _TAKES_VALUE and any(_holds_a_home(w) for w in _without_pattern(words)[1:]):  # it would read every key kept there
+    if program in _TAKES_VALUE and any(_holds_a_home(w) for w in _without_pattern(raw)[1:]):  # it would read every key kept there
         return False
     if program == "cd":  # only down into the project, so that the listed scripts stay the project's own
         return len(words) == 2 and _inside(words[1])
@@ -239,7 +253,7 @@ def _may_be(place: str, parts: list[str]) -> bool:
     """Do these parts of a path, wildcards included, hold this place? `.config/g*` may be `.config/gh`."""
     known = place.split("/")
     return any(
-        parts[at].strip("*?.") and all(fnmatchcase(name, part) for name, part in zip(known, parts[at:]))
+        parts[at].strip("*?") and all(fnmatchcase(name, part) for name, part in zip(known, parts[at:]))
         for at in range(len(parts) - len(known) + 1)
     )
 
@@ -249,7 +263,7 @@ def _wild_name(name: str) -> bool:
     stem, dot, ending = name.rpartition(".")
     if (stem if dot else name).strip("*?.") and any(fnmatchcase(known, name) for known in _SECRET_NAMES):
         return True
-    return bool(re.search(r"[*?]", ending) and ending.strip("*?")) and any(fnmatchcase(known, "." + ending) for known in _SECRET_ENDINGS)
+    return bool(re.search(r"[*?]", ending) and ending.strip("*?")) and any(fnmatchcase(known, "." + ending) for known in (*_SECRET_ENDINGS, ".env"))
 
 
 def places_read(command: str) -> list[str]:
@@ -257,14 +271,22 @@ def places_read(command: str) -> list[str]:
     commands = _commands(command)
     if commands is None:
         return [_bare(word) for word in command.split()]
-    return [word for words in commands if words for word in _without_pattern([_bare(w) for w in words])]
+    return [word for words in map(_without_setting, commands) if words for word in _without_pattern(words)]
+
+
+def reads_credentials(command: str) -> bool:
+    """Does it print a file named just `credentials`? Other commands may use the word as text."""
+    return any(
+        words and words[0] in _PRINTERS and "credentials" in map(posixpath.normpath, _without_pattern(words)[1:])
+        for words in map(_without_setting, _commands(command) or [])
+    )
 
 
 def opens_hidden(command: str) -> str:
     """A word such as `.*` after `cat`, or an empty string: the shell opens it into every hidden name, `.env` among them, unless it is quoted."""
-    for words in _commands(command) or []:
+    for words in map(_without_setting, _commands(command) or []):
         for word in words[1:]:
-            if words[0] in ("cat", "head", "tail", "grep") and re.search(r"(?:^|/)\.[*?]+$", word):
+            if words[0] in _PRINTERS and _opened(word) and re.search(r"(?:^|/)\.[*?]+(?:/|$)", word):
                 return word
     return ""
 
@@ -422,7 +444,7 @@ _LOOKUPS = frozenset(("read_file", "read", "query", "search", "normative_review"
 
 _PROGRAM = re.compile(  # what a name like `run_check` would run: not a document, a dotted module name or a folder of the project
     r"(?!.*\.(?:md|txt|jsonl?|ya?ml|toml|csv)$)(?![\w-]+(?:/[\w-]+)*/$)"
-    r"(?!\w+(?:\.\w+)*\.(?!(?:sh|bash|zsh|py|rb|js|mjs|ts|pl|php|lean|command|bat|exe|ps1|app|jar|bin|out|run)$)\w+$).*(?:[/~]|\.\w+$)", re.IGNORECASE)
+    r"(?!\w+(?:\.\w+)*\.(?!(?:sh|bash|zsh|fish|ksh|csh|py|pyz|rb|js|mjs|cjs|jsx|ts|mts|tsx|pl|php|lua|tcl|vbs|scpt|lean|command|bat|exe|ps1|app|jar|bin|out|run)$)\w+$).*(?:[/~]|\.\w+$)", re.IGNORECASE)
 
 
 def command_in(action_type: str, target: str, *, reads: bool) -> tuple[str, bool] | None:
