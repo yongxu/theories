@@ -29,6 +29,7 @@ pub mod elab_bridge;
 pub mod grammar_runtime;
 pub mod json;
 pub mod lexer;
+pub mod library;
 pub mod notation;
 pub mod oracle;
 pub mod parser;
@@ -59,6 +60,7 @@ pub use grammar_runtime::{
     RoleBinding, RoleSlotSpec, ScaleObservation, SingleCharGrammarRegistry, SitOpRoleFrame,
     ThresholdBand, EXCLUDED_PRAGMATIC_SCOPES, GENERAL_PARSER_RESERVED_KEYWORDS,
 };
+pub use library::{library_index, replay_library, LibraryEntry, LibraryUnit, NATIVE_LIBRARY, PUBLIC_CHAPTERS};
 pub use lexer::{lex_general, GenTok, GenToken, LexError};
 pub use notation::{
     EqJustification, EqStep, Fixity, GenArm, GenBinder, GenLevel, GenTerm, MixfixPart,

@@ -11,6 +11,7 @@ use alloc::vec::Vec;
 use daoli_wen_ti::{FaceId, RootId};
 
 use super::elab_bridge::{probe_definition_equivalence, FillBackReport, GeneralError, GeneralSession};
+use super::library::LibraryUnit;
 use super::notation::NotationSnapshot;
 use super::precedence::PrecedenceSnapshot;
 
@@ -90,6 +91,9 @@ pub struct GeneralBundle {
     pub active_derived_rules: Vec<DerivedRuleSnapshot>,
     pub active_implicits: BTreeMap<String, Vec<bool>>,
     pub imported_chapters: Vec<String>,
+    /// Library units the chapters rest on: admit them (`replay_library`) after the
+    /// bootstrap and before the chapters.
+    pub library_units: Vec<LibraryUnit>,
 }
 
 /// Itemized comparison between two [`GeneralBundle`]s.

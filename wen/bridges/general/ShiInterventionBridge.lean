@@ -404,9 +404,9 @@ theorem letClosedGeneralIff {S : Type u} {Q : Type v} {Idx : Type w} {Val : Idx 
      (h (q s) _ _ ⟨s, passiveStep M sys s, Eq.refl _, Eq.refl _, Eq.refl _⟩
        ⟨t, passiveStep M sys t, eqSymm ((eqIff _ _).mp hq), Eq.refl _, Eq.refl _⟩)⟩
 
-/-- 同窗异果 is `FiberSplit`, for every window and property. -/
+/-- 裂蕴, imported from the Wen library, is `FiberSplit`, for every window and property. -/
 theorem splitGeneralIff {S : Type u} {Q : Type v} (q : S → Q) (P : S → Prop) :
-    DaoliKernelV2Export.shi_split S Q q P ↔ FiberSplit q P :=
+    DaoliKernelV2Export.FiberSplit S Q q P ↔ FiberSplit q P :=
   ⟨fun h => exOut h fun a ha => exOut ha fun b hb =>
      ⟨a, b, (eqIff _ _).mp (andL hb), andL (andR hb), notOut (andR (andR hb))⟩,
    fun ⟨a, b, hq, ha, hb⟩ =>
@@ -549,7 +549,7 @@ abbrev WIsolated : Prop :=
     DaoliKernelV2Export.shi_dawn_system DaoliKernelV2Export.shi_follow_dawn
     DaoliKernelV2Export.shi_self_scope DaoliKernelV2Export.shi_allow_crow
 abbrev WSplit : Prop :=
-  DaoliKernelV2Export.shi_split WScene WBool DaoliKernelV2Export.shi_window
+  DaoliKernelV2Export.FiberSplit WScene WBool DaoliKernelV2Export.shi_window
     (fun s => DaoliKernelV2Export.Eq WBool
       (DaoliKernelV2Export.shi_window
         (DaoliKernelV2Export.shi_do WScene WChan (fun _ => WBool) (WScene → WBool)
@@ -731,7 +731,7 @@ def spec : Guard.Spec where
     (``DaoliKernelV2Export.shi_let, ``passiveStep, ``letTo),
     (``DaoliKernelV2Export.shi_let_closed, ``PassiveClosed, ``letClosedGeneralIff),
     (``DaoliKernelV2Export.shi_isolated, ``ModularWriteIsolated, ``isolatedIff),
-    (``DaoliKernelV2Export.shi_split, ``FiberSplit, ``splitGeneralIff),
+    (``DaoliKernelV2Export.FiberSplit, ``FiberSplit, ``splitGeneralIff),
     (``DaoliKernelV2Export.shi_closed, ``SurgicalFiberClosure, ``closedIff),
     (``DaoliKernelV2Export.shi_quotient, ``ModularSurgicalQuotient, ``quotientIff)]
   helpers := [``eqSymm, ``eqTrans, ``eqCongrArg, ``eqCongr2, ``eqSubst, ``andIn, ``andL, ``andR,

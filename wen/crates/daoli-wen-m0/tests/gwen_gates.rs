@@ -111,6 +111,27 @@ fn admit_gwen_skips_duplicate_bootstrap_when_already_loaded() {
     assert_ne!(b1.chapters[0].face, b2.chapters[0].face);
 }
 
+/// Two texts that import from the library share, in one store, the units they have in
+/// common, and keep the ids their own compilation gave them. (The first of the two has no
+/// types of its own; if it had, those of the second would be numbered after them.)
+#[test]
+fn admit_gwen_replays_the_library_units_a_text_imports() {
+    const FINITE_LOG: &str = include_str!("../../../examples/general/finite_log_readable.gwen");
+    const SHI: &str = include_str!("../../../examples/general/shi_intervention.gwen");
+    let mut gs = GroundedStore::new();
+    let mut fuel = Fuel::new(1_000_000_000);
+    for text in [FINITE_LOG, SHI] {
+        let b = gs.admit_gwen(text, &mut fuel).expect("a text that imports is admitted");
+        assert!(!b.library_units.is_empty());
+        for u in &b.library_units {
+            assert_eq!(gs.names.unit_by_id(&u.id).map(|n| n.face), Some(u.face), "{}", u.id);
+        }
+        for ch in &b.chapters {
+            assert_eq!(gs.names.unit_by_id(&ch.id).map(|n| n.face), Some(ch.face), "{}", ch.id);
+        }
+    }
+}
+
 #[test]
 fn cli_explain_ask_and_workspace_add_gwen() {
     let dir = unique_temp_dir("cli");
