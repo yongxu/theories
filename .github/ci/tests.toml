@@ -29,6 +29,7 @@ kind = "unittest"
 allowed_skips = 2
 files = [
   "formal/scripts/test_check_anchor_registry.py",
+  "formal/scripts/test_in_slot.py",
   "formal/scripts/test_seed_lean_packages.py",
 ]
 
