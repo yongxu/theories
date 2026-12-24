@@ -580,6 +580,18 @@ def wen_genesis_probe(
         return _unavailable_error_payload(schema=WORKBENCH_GENESIS_SCHEMA, detail=str(exc))
 
     parsed = _parse_cli_json_strict(res)
+    if parsed is None and res.get("returncode"):
+        # It ran and gave up, for example when the search budget ran out.
+        return _unavailable_error_payload(
+            schema=WORKBENCH_GENESIS_SCHEMA,
+            detail=str(res.get("stderr") or "").strip() or "wen_m0 genesis-probe failed",
+            extra={
+                "error": "wen_m0_failed",
+                "returncode": res["returncode"],
+                "stdout": res.get("stdout", ""),
+                "stderr": res.get("stderr", ""),
+            },
+        )
     if parsed is None or not parsed.get("outcome"):
         return _unavailable_error_payload(
             schema=WORKBENCH_GENESIS_SCHEMA,

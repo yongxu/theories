@@ -269,6 +269,17 @@ fn caller_cannot_choose_the_quorum_or_the_end_of_the_brake() {
             "{raw} gave {refused:?}"
         );
     }
+    let confirm = |extra: &str| {
+        parse_gov_action_json(&format!(
+            r#"{{"action":"ConfirmAttempt","attempt_id":1,"deps":[],"receipt":{{"token_attempt_id":1,"token_epoch":0,"token_deps":[],"token_fence_seq":0,"attested_ok":true{extra}}}}}"#
+        ))
+    };
+    assert!(confirm("").is_ok());
+    let refused = confirm(r#","expires_at":5"#);
+    assert!(
+        matches!(&refused, Err(ReceiptParseError::InvalidFieldValue { field: "receipt", .. })),
+        "{refused:?}"
+    );
     let one = parse_gov_action_json(r#"{"action":"RevokeVote","votes_count":1}"#).unwrap();
     assert!(!g.step(one).accepted);
     assert_eq!(g, active);

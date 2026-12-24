@@ -193,6 +193,9 @@ def dep_valid(reg: tuple[DepEntry, ...], w: WorldNode, dep_id: int) -> bool:
     Lean `depValid` looks for an upstream only among entries registered earlier, so a cycle
     is never valid there, nor here. An id entered twice is refused too: which entry counts
     would depend on the order of the list.
+
+    Order is not checked: an acyclic registry listed out of registration order is accepted
+    here and refused by Lean. `registerDep` never produces one.
     """
     open_ids: set[int] = set()
     done: set[int] = set()

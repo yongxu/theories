@@ -610,14 +610,20 @@ fn m1_a_refused_evolution_leaves_the_store_as_it_was() {
     // Stop a good proposal at many points by running out of fuel, retirement and the later
     // commit included.
     let good = open_bay_proposal(digest, &all);
-    let needed = {
+    let cost = |unrelated: Option<&str>| {
         let (mut other, charts, prior, _, _) = setup_closed_bay_collision();
         let mut full = Fuel::new(100_000_000);
+        if let Some(source) = unrelated {
+            other.admit_wenz(source, Skin::Zh, &mut Fuel::new(100_000_000)).unwrap();
+        }
         let out = evolve_on_collision(&mut other, &charts, &prior, &good, &mut full).unwrap();
         assert!(matches!(out, EvolutionOutcome::EvolvedAndVerified(_)));
         assert_ne!(snapshot(&other), before);
         100_000_000 - full.remaining()
     };
+    let needed = cost(None);
+    let unrelated = "(子 UNRELATED|\"无关\"|\"Unrelated\"\n  (出 用 透 无关|unrelated (理) () : (界 2) := (界 1)))\n";
+    assert_eq!(cost(Some(unrelated)), needed, "what was already admitted is not charged again");
     for short_by in (0..12).map(|i| 1u64 << i).chain((1..12).map(|i| needed * i / 12)) {
         let mut little = Fuel::new(needed.saturating_sub(short_by));
         let out = evolve_on_collision(&mut gs, &charts, &prior, &good, &mut little);
