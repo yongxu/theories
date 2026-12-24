@@ -16,7 +16,7 @@ use daoli_wen_li::{Level, Xing};
 use daoli_wen_ti::{Body, FaceId, Fuel, Reach, StoreView};
 
 use crate::tm::{
-    app, apps, decode, deeper, inst, inst_univ, mk, shift, spine, tick, DNode, GRef, IndNode, Nodes, Tm, R, T,
+    app, apps, copy_level, decode, deeper, inst, inst_univ, mk, shift, spine, tick, DNode, GRef, IndNode, Nodes, Tm, R, T,
 };
 use crate::STEP_BUDGET;
 
@@ -395,7 +395,7 @@ impl<'v> Sem<'v> {
     pub fn sort_of(&mut self, ctx: &mut Vec<Entry>, t: &T) -> R<Level> {
         let ty = self.infer(ctx, t, 0)?;
         match &*self.whnf(ctx, &ty)? {
-            Tm::Sort(l) => Ok(l.clone()),
+            Tm::Sort(l) => copy_level(l, 0, &mut self.steps),
             _ => Err(String::from("expected a type")),
         }
     }
@@ -405,7 +405,7 @@ impl<'v> Sem<'v> {
         let d = deeper(d)?;
         self.tick()?;
         Ok(match &**t {
-            Tm::Sort(l) => mk(Tm::Sort(Level::succ(l.clone()))),
+            Tm::Sort(l) => mk(Tm::Sort(Level::succ(copy_level(l, 0, &mut self.steps)?))),
             Tm::Var(i) => {
                 let i = *i as usize;
                 let k = ctx.len().checked_sub(i + 1).ok_or_else(|| String::from("unbound variable"))?;
@@ -419,7 +419,7 @@ impl<'v> Sem<'v> {
                 ctx.push(Entry { ty: a.clone(), val: None });
                 let lb = self.sort_of(ctx, b);
                 ctx.pop();
-                mk(Tm::Sort(Level::imax(la, lb?).normalize()))
+                mk(Tm::Sort(copy_level(&Level::imax(la, lb?), 0, &mut self.steps)?.normalize()))
             }
             Tm::Lam(a, b) => {
                 ctx.push(Entry { ty: a.clone(), val: None });

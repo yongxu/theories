@@ -83,9 +83,13 @@ impl Drop for Tm {
     }
 }
 
+/// A comparison that ends with one of these was not finished: nobody may read it as "different".
+pub(crate) const TOO_DEEP: &str = "term nested deeper than the skin's depth bound";
+pub(crate) const STEPS_SPENT: &str = "reduction step budget exhausted";
+
 pub(crate) fn deeper(d: u32) -> R<u32> {
     if d >= MAX_DEPTH {
-        Err(String::from("term nested deeper than the skin's depth bound"))
+        Err(String::from(TOO_DEEP))
     } else {
         Ok(d + 1)
     }
@@ -104,16 +108,18 @@ pub(crate) fn level_literal(n: u32) -> R<Level> {
 pub(crate) fn tick(steps: &mut u64) -> R<()> {
     *steps += 1;
     if *steps > STEP_BUDGET {
-        Err(String::from("reduction step budget exhausted"))
+        Err(String::from(STEPS_SPENT))
     } else {
         Ok(())
     }
 }
 
-/// Steps charged for each copied node of a universe argument after its first. Terms share their
-/// nodes, but levels are copied whole, so this is what bounds their memory: [`STEP_BUDGET`]
-/// runs out after about three million copied nodes.
-const LEVEL_NODE_STEPS: u64 = 16;
+/// Steps charged for each copied node of a universe argument after its first, and for each node of
+/// a boxed term built by an unfolding: [`STEP_BUDGET`] runs out after about three million of them.
+/// Paid for: levels copied while universe arguments are put in, levels copied while [`crate::engine::Sem`]
+/// infers a type, and terms built by `whnf_step_utm`. Not paid for: what the general elaborator
+/// copies when it fills in metavariables or infers the type of a term that still has some.
+pub(crate) const LEVEL_NODE_STEPS: u64 = 16;
 
 /// Pay for copying `below` further nodes under one node of a universe argument, and go deeper.
 pub(crate) fn level_copy_tick(d: u32, below: u64, steps: &mut u64) -> R<u32> {
@@ -228,7 +234,7 @@ pub(crate) fn has_var(t: &T, k: u32, d: u32, steps: &mut u64) -> R<bool> {
 }
 
 /// A copy of a universe argument, paid for before each node is made.
-fn copy_level(l: &Level, d: u32, steps: &mut u64) -> R<Level> {
+pub(crate) fn copy_level(l: &Level, d: u32, steps: &mut u64) -> R<Level> {
     let below = match l {
         Level::Zero | Level::Param(_) => 0,
         Level::Succ(_) => 1,

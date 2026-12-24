@@ -2194,6 +2194,7 @@ impl GeneralSession {
     }
 
     /// Are `a` and `b`, types under `around`, the same for the kernel?
+    /// If a limit stops it, `process_statement` refuses the statement that asked.
     fn same_type(&self, prior: &[DeclAst], univs: &[String], around: &[Binder], a: &Term, b: &Term) -> bool {
         if a == b {
             return true;
@@ -2405,6 +2406,7 @@ impl GeneralSession {
         };
         let (premise, term) = match admits(params.clone(), GenTerm::Prop, ty.clone()) {
             Ok(decl) => (true, decl.value.expect("given above")),
+            Err(e) if stopped(&e.msg) => return Err(e),
             Err(_) => {
                 let mut params = params.clone();
                 params.push(GenBinder { name: name.clone(), ty: ty.clone(), implicit: false });

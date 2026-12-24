@@ -1021,3 +1021,23 @@ fn a_variable_called_like_a_word_is_printed_apart_from_it() {
     assert!(whole.contains("(恒常 : ∀ (顺_2 : 数 → 数), 顺_2 今 = 顺_2 0)"), "{whole}");
     reads_back(body);
 }
+
+/// Whether what is stated is a sentence is a question to the kernel, which here has to count
+/// down from 2 to the power `k`. If a limit stops it, nobody knows, and the text is refused.
+#[test]
+fn a_question_the_kernel_did_not_finish_is_no_answer() {
+    let states = |k: usize| {
+        let mut body = String::from(
+            "定义 倍|twice (n : 数) : 数 := 析 n 归 (λ (_ : 数) => 数) { | 数零 => 数零 | 数继 (_m ih) => 数继 (数继 ih) }。
+定义 族|family (n : 数) : Type 0 := 析 n 归 (λ (_ : 数) => Type 0) { | 数零 => 数 | 数继 (_m ih) => ih }。
+定义 幂0|p0 : 数 := 数继 数零。
+",
+        );
+        for i in 1..=k {
+            body += &format!("定义 幂{i}|p{i} : 数 := 倍 幂{}。\n", i - 1);
+        }
+        body + &format!("设 某 : 族 幂{k}。\n")
+    };
+    accepted(&states(3));
+    refused(&states(26), "内核未及判定");
+}

@@ -2161,3 +2161,42 @@ fn a_level_one_above_the_largest_literal_prints_as_something_that_parses() {
     assert_eq!(show(127), "界 128");
     assert_eq!(show(128), "界 (升 128)");
 }
+
+/// Two variables fit; the comparison with the second does not finish. That is not "one fits".
+#[test]
+fn a_context_search_that_ran_out_of_budget_does_not_choose() {
+    let up = |n: u32| (0..n).fold(String::from("u"), |l, _| format!("(升 {l})"));
+    let search = |k: u32, with_hole: bool| {
+        let mut doc = String::from("篇 GEN-CTX-BUDGET 「省境之限」 「CtxBudget」。\n定义 甲0|A0 设阶 u : 界 (升 (升 u)) := 界 (升 u)。\n");
+        for i in 1..=k {
+            doc += &format!("定义 甲{i}|A{i} 设阶 u : 界 {} := (@ 甲{} (大 u (升 u)))。\n", up(i + 2), i - 1);
+        }
+        let want = format!("界 {}", up(k + 1));
+        doc += &format!("定义 恒|keep 设阶 u (A : 界 u) (a : A) : A := a。\n");
+        let said = format!("省境({want})");
+        let said = if with_hole { format!("(@ 恒 {}) _ ({said})", up(k + 2)) } else { said };
+        doc += &format!("定义 问|ask 设阶 u (x : (@ 甲{k} u)) (y : (@ 甲{k} u)) : {want} := {said}。\n");
+        compile_document(&doc).map(|_| ()).unwrap_err()
+    };
+    for with_hole in [false, true] {
+        let few = search(2, with_hole);
+        assert_eq!(few.code, "E-GEN-AMBIGUOUS", "{few:?}");
+        let many = search(18, with_hole);
+        assert!(many.msg.contains("reduction step budget exhausted"), "{many:?}");
+    }
+}
+
+/// The general twin of `exponential_let_in_a_constructor_field_hits_the_step_budget`. Twenty-one
+/// doublings, so that code which does not count them still fits in memory.
+#[test]
+fn a_let_doubled_at_every_step_is_paid_for_while_comparing() {
+    let mut said = String::from("置 a1 : 界 1 := 数 → 数; ");
+    for i in 2..=21 {
+        said += &format!("置 a{i} : 界 1 := a{0} → a{0}; ", i - 1);
+    }
+    let err = compile_document(&format!(
+        "篇 GEN-LET-BUDGET 「置之限」 「LetBudget」。\n定义 问|ask (n : 数) : 数 := 省境({said}a21)。\n"
+    ))
+    .unwrap_err();
+    assert!(err.msg.contains("reduction step budget exhausted"), "{err:?}");
+}

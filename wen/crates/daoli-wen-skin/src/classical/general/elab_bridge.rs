@@ -11,20 +11,22 @@ use alloc::rc::Rc;
 use alloc::string::String;
 use alloc::vec;
 use alloc::vec::Vec;
+use core::cell::RefCell;
 
 use daoli_wen_li::level::level_is_always_zero;
-use daoli_wen_li::{Level, WenLiLaw, Xing};
+use daoli_wen_li::{Level, LiError, WenLiLaw, Xing};
 use daoli_wen_ti::{Body, FaceId, Fuel, ItemIdx, Law, Reach, Role, RootId, Store, StoreView};
 
 use crate::ast::{Arm, Binder, BodyKind, CtorAst, DeclAst, DualName, LevelAst, Term, UnitAst, WallTag, said, written};
 use crate::classical::complete::level_to_ast;
 use crate::elab::{admit_source, admit_unit, elaborate_unit};
 use crate::engine::{Entry, ItemSem, Sem, SemBody};
+use crate::error::SkinError;
 use crate::keywords::Skin;
 use crate::parser::parse_wenz;
 use crate::printer::zi_to_wenz;
 use crate::table::{CtorNames, ItemNames, NameRef, SkinSideTable};
-use crate::tm::{app, apps, decode, deeper, has_var, inst_univ, level_literal, mk, shift, spine, tick, DNode, GRef, IndNode, Tm, T};
+use crate::tm::{app, apps, decode, deeper, has_var, inst_univ, level_literal, mk, shift, spine, tick, DNode, GRef, IndNode, Tm, STEPS_SPENT, T};
 use crate::STEP_BUDGET;
 
 use super::bundle::{
@@ -39,7 +41,7 @@ use super::parser::{parse_statement, split_statements, GenCtorDecl, ParseError, 
 use super::precedence::PrecTable;
 use super::rewrite::{def_eq_ground, plan_rewrite, plan_transport, EqCombinators};
 use super::unify::{
-    inspect_single_ctor, plan_construct_arity, ConstructPlan, MetaCtx, ULevel, UTm,
+    fits, inspect_single_ctor, plan_construct_arity, stopped, ConstructPlan, MetaCtx, ULevel, UTm,
 };
 
 /// Standard Wen C0 bootstrap corpus (`LogicPrimitives`, `Prod`/`Sigma`, `Nat`, `Scale`).
@@ -150,6 +152,19 @@ const STD_NOTATION_PRELUDE: &str = "\
 定读 ↔ 不结合。
 ";
 
+/// Why the kernel did not take a declaration.
+struct Refusal {
+    why: String,
+    /// A limit stopped it before it could tell.
+    undecided: bool,
+}
+
+impl Refusal {
+    fn says(self) -> String {
+        if self.undecided { format!("内核未及判定：{}", self.why) } else { self.why }
+    }
+}
+
 pub struct GeneralSession {
     with_bootstrap: bool,
     store: Store<Xing, WenLiLaw>,
@@ -165,6 +180,8 @@ pub struct GeneralSession {
     fillback_counter: usize,
     /// What the chapter at hand has stated (`设`).
     carry: carry::Carry,
+    /// Why a limit stopped the kernel on a question that the statement at hand asked, if one did.
+    undecided: RefCell<Option<String>>,
     /// The library as far as it has been read; `None` until a text imports from it.
     library: Option<Rc<Library>>,
     /// Library units this session has admitted, in library order of each import.
@@ -196,6 +213,7 @@ impl GeneralSession {
             verbatim_sources: Vec::new(),
             fillback_counter: 0,
             carry: carry::Carry::default(),
+            undecided: RefCell::default(),
             library: None,
             library_units: Vec::new(),
             public_limit: PUBLIC_CHAPTERS.len(),
@@ -227,6 +245,7 @@ impl GeneralSession {
             verbatim_sources: Vec::new(),
             fillback_counter: 0,
             carry: carry::Carry::default(),
+            undecided: RefCell::default(),
             library: None,
             library_units: Vec::new(),
             public_limit: PUBLIC_CHAPTERS.len(),
@@ -603,7 +622,18 @@ impl GeneralSession {
         Ok(given)
     }
 
+    /// A question to the kernel that a limit stopped has no answer. What was read on the
+    /// strength of one may be wrong, so the statement is refused.
     fn process_statement(&mut self, draft: &mut ChapterDraft, stmt: Stmt, pos: usize) -> R<()> {
+        self.undecided.take();
+        let done = self.process_hinted(draft, stmt, pos);
+        match self.undecided.take() {
+            Some(why) => Err(GeneralError::new("E-GEN-KERNEL", pos, why)),
+            None => done,
+        }
+    }
+
+    fn process_hinted(&mut self, draft: &mut ChapterDraft, stmt: Stmt, pos: usize) -> R<()> {
         let left_behind = self.carry.left_behind(&stmt);
         let (Some(hint), before) = (left_behind, draft.decls.len()) else {
             return self.process_written(draft, stmt, pos);
@@ -859,6 +889,7 @@ impl GeneralSession {
             let (ret_ast, _) = l.lower_term(&univs, Some(&name), &mut sc2, &c.ret, pos)?;
             ast_ctors.push(CtorAst { name: c.name.clone(), fields, ret: ret_ast });
         }
+        l.finished(pos)?;
         Ok(DeclAst {
             reach,
             role: Role::Ti,
@@ -928,6 +959,7 @@ impl GeneralSession {
                 Some(v) => Some(l.lower_term(&univs, None, &mut sc, &v, pos)?.0),
                 None => None,
             };
+            l.finished(pos)?;
             return Ok(DeclAst {
                 reach,
                 role,
@@ -1020,6 +1052,7 @@ impl GeneralSession {
             }
         }
 
+        l.finished(pos)?;
         Ok(DeclAst {
             reach,
             role,
@@ -1483,6 +1516,8 @@ impl GeneralSession {
             lowered.push((display, term_ast, ty_ast, lvl_ast));
         }
 
+        l.finished(pos)?;
+
         // Partition ALL groupings into kernel definitional equivalence classes via `WenLiLaw` `Eq.refl`!
         let mut class_reps: Vec<(Term, Term, LevelAst)> = Vec::new();
         let mut class_members: Vec<Vec<usize>> = Vec::new();
@@ -1491,7 +1526,7 @@ impl GeneralSession {
         for (idx, (display, term_ast, ty_ast, lvl_ast)) in lowered.iter().enumerate() {
             let mut assigned = None;
             for (cid, (rep_term, rep_ty, rep_lvl)) in class_reps.iter().enumerate() {
-                if self.kernel_def_eq_probe(
+                let same = self.kernel_def_eq_probe(
                     prior_decls,
                     univs,
                     &ast_params,
@@ -1499,7 +1534,8 @@ impl GeneralSession {
                     rep_ty,
                     rep_term,
                     term_ast,
-                ) {
+                );
+                if same.map_err(|e| GeneralError::new("E-GEN-ASK", pos, e))? {
                     assigned = Some(cid);
                     break;
                 }
@@ -1544,6 +1580,7 @@ impl GeneralSession {
 
     /// Ask the REAL `WenLiLaw` kernel whether `lhs` and `rhs` of type `ty : Sort lvl`
     /// under `univs` and `params` are definitionally equal (`Eq.refl` type-checks!).
+    /// An error means a limit stopped the check, so nothing was decided.
     #[allow(clippy::too_many_arguments)]
     fn kernel_def_eq_probe(
         &self,
@@ -1554,7 +1591,7 @@ impl GeneralSession {
         ty: &Term,
         lhs: &Term,
         rhs: &Term,
-    ) -> bool {
+    ) -> Result<bool, String> {
         let eq_ty = Term::App {
             head: Box::new(Term::Inst { name: String::from("同"), levels: vec![lvl.clone()] }),
             args: vec![ty.clone(), lhs.clone(), rhs.clone()],
@@ -1576,11 +1613,29 @@ impl GeneralSession {
             ctors: Vec::new(),
             value: Some(refl),
         };
-        self.kernel_admits(prior_decls, probe).is_ok()
+        match self.kernel_judges(prior_decls, probe) {
+            Ok(()) => Ok(true),
+            Err(refusal) if refusal.undecided => Err(refusal.says()),
+            Err(_) => Ok(false),
+        }
     }
 
     /// Does the kernel take `decl` after `prior_decls`? Nothing is kept.
+    ///
+    /// If a limit stopped it, nothing was decided, and `undecided` keeps that until the
+    /// statement at hand is refused for it, whatever the caller makes of the error.
     fn kernel_admits(&self, prior_decls: &[DeclAst], decl: DeclAst) -> Result<(), String> {
+        self.kernel_judges(prior_decls, decl).map_err(|refusal| {
+            let undecided = refusal.undecided;
+            let why = refusal.says();
+            if undecided {
+                *self.undecided.borrow_mut() = Some(why.clone());
+            }
+            why
+        })
+    }
+
+    fn kernel_judges(&self, prior_decls: &[DeclAst], decl: DeclAst) -> Result<(), Refusal> {
         let mut decls = prior_decls.to_vec();
         decls.push(decl);
         let unit = UnitAst {
@@ -1590,11 +1645,17 @@ impl GeneralSession {
             stratum: None,
             decls,
         };
-        let elab = elaborate_unit(self.store.view(), &self.table, &unit).map_err(|e| format!("{e}"))?;
+        let elab = elaborate_unit(self.store.view(), &self.table, &unit).map_err(|e| Refusal {
+            undecided: matches!(&e, SkinError::Elab { msg, .. } if stopped(msg)),
+            why: format!("{e}"),
+        })?;
         let mut fuel = Fuel::new(STEP_BUDGET);
         <WenLiLaw as Law<Xing>>::admit(&WenLiLaw, &self.store.view(), &elab.candidate, &mut fuel)
             .map(|_| ())
-            .map_err(|e| format!("{e:?}"))
+            .map_err(|e| Refusal {
+                undecided: matches!(e.error, LiError::Budget(_) | LiError::DepthExceeded | LiError::LevelTooDeep),
+                why: format!("{e:?}"),
+            })
     }
 
     // ------------------------------------------------------------ 回填核对 (general kernel fill-back)
@@ -1718,6 +1779,7 @@ impl GeneralSession {
             },
         };
 
+        l.finished(pos)?;
         let decl = DeclAst {
             reach: Reach::Out,
             role: Role::Lv,
@@ -2529,7 +2591,9 @@ impl<'v> Lowerer<'v> {
                     let at = sc.names.len() - 1 - i as usize;
                     let lifted = shift(&sc.ctx[at].ty, i + 1, 0, 0, self.sem.steps())
                         .map_err(|m| GeneralError::new("E-GEN-OMIT", pos, m))?;
-                    if def_eq_ground(&mut self.sem, &sc.ctx, &lifted, &want_ty) {
+                    if def_eq_ground(&mut self.sem, &sc.ctx, &lifted, &want_ty)
+                        .map_err(|e| GeneralError::new("E-GEN-OMIT", pos, e.msg))?
+                    {
                         matches.push((said(&sc.names[at]), i));
                     }
                 }
@@ -2707,6 +2771,15 @@ impl<'v> Lowerer<'v> {
     }
 
     // ------------------------------------------------------------ Bidirectional / meta-assisted elaboration
+
+    /// Lowering tries some comparisons only to learn more and goes on when they fail. If the
+    /// budget is spent, one of them may have failed for that reason alone, so nothing is accepted.
+    fn finished(&self, pos: usize) -> R<()> {
+        if self.sem.exhausted() {
+            return Err(GeneralError::new("E-GEN-ELAB", pos, STEPS_SPENT));
+        }
+        Ok(())
+    }
 
     /// Returns `true` when `t` (or any subterm) requires the `MetaCtx`-backed
     /// bidirectional elaborator. Keeping explicit legacy `.gwen` terms on
@@ -3363,7 +3436,9 @@ impl<'v> Lowerer<'v> {
                         .shift(i + 1, 0, 0)
                         .map_err(|e| GeneralError::new("E-GEN-OMIT", pos, e.msg))?;
                     // A variable whose type is not worked out yet may turn out to fit.
-                    if mctx.clone().unify_tm(&mut self.sem, &sc.ctx, &lifted, &want_u).is_ok() {
+                    if fits(mctx.clone().unify_tm(&mut self.sem, &sc.ctx, &lifted, &want_u))
+                        .map_err(|e| GeneralError::new("E-GEN-OMIT", pos, e.msg))?
+                    {
                         matches.push((said(&sc.names[at]), i));
                     }
                 }
@@ -5438,8 +5513,11 @@ pub(crate) fn probe_definition_equivalence(
         .map_err(|e| GeneralError::new("E-GEN-CMP", 0, e.msg))?;
 
     // 0. Verify both `name_a` and `name_b` actually type-check at the shared signature!
-    if !session.kernel_def_eq_probe(&[], &univs, &params, &ret_lvl_ast, &ret_ty_ast, &lhs, &lhs)
-        || !session.kernel_def_eq_probe(&[], &univs, &params, &ret_lvl_ast, &ret_ty_ast, &rhs, &rhs)
+    let undecided = |e: String| GeneralError::new("E-GEN-CMP", 0, e);
+    let same = |x: &Term, y: &Term| {
+        session.kernel_def_eq_probe(&[], &univs, &params, &ret_lvl_ast, &ret_ty_ast, x, y).map_err(undecided)
+    };
+    if !same(&lhs, &lhs)? || !same(&rhs, &rhs)?
     {
         return Err(GeneralError::new(
             "E-GEN-CMP",
@@ -5449,7 +5527,7 @@ pub(crate) fn probe_definition_equivalence(
     }
 
     // 1. Check universal definitional equality via real `WenLiLaw` `Eq.refl` probe!
-    if session.kernel_def_eq_probe(&[], &univs, &params, &ret_lvl_ast, &ret_ty_ast, &lhs, &rhs) {
+    if same(&lhs, &rhs)? {
         return Ok(super::bundle::DefinitionComparison {
             name_a: String::from(name_a),
             name_b: String::from(name_b),
@@ -5607,8 +5685,11 @@ pub(crate) fn probe_definition_equivalence(
             .map_err(|e| GeneralError::new("E-GEN-CMP", 0, e.msg))?;
 
         // Validate that BOTH applications are individually well-typed in `WenLiLaw`!
-        let lhs_ok = session.kernel_def_eq_probe(&[], &sample_univs, &[], &slvl_ast, &sty_ast, &s_lhs, &s_lhs);
-        let rhs_ok = session.kernel_def_eq_probe(&[], &sample_univs, &[], &slvl_ast, &sty_ast, &s_rhs, &s_rhs);
+        let same = |x: &Term, y: &Term| {
+            session.kernel_def_eq_probe(&[], &sample_univs, &[], &slvl_ast, &sty_ast, x, y).map_err(undecided)
+        };
+        let lhs_ok = same(&s_lhs, &s_lhs)?;
+        let rhs_ok = same(&s_rhs, &s_rhs)?;
         if !lhs_ok || !rhs_ok {
             return Err(GeneralError::new(
                 "E-GEN-CMP",
@@ -5617,7 +5698,7 @@ pub(crate) fn probe_definition_equivalence(
             ));
         }
 
-        let agrees = session.kernel_def_eq_probe(&[], &sample_univs, &[], &slvl_ast, &sty_ast, &s_lhs, &s_rhs);
+        let agrees = same(&s_lhs, &s_rhs)?;
         if !agrees {
             let l_nf = l
                 .sem
@@ -6015,7 +6096,7 @@ fn ctors_definitely_distinct(
     }
     if let Ok(ty_a) = sem.infer(&mut ctx.to_vec(), a, 0) {
         if let Ok(lvl) = sem.sort_of(&mut ctx.to_vec(), &ty_a) {
-            if level_is_always_zero(&lvl, &mut Fuel::new(1 << 16)).unwrap_or(false) {
+            if level_is_always_zero(&lvl, &mut Fuel::new(1 << 16)).unwrap_or(true) {
                 return false;
             }
         }
@@ -6377,3 +6458,29 @@ fn abstract_all_tm(
 const _: fn() = || {
     let _ = (inst_univ, core::mem::size_of::<DNode>());
 };
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::parser::parse_term;
+
+    #[test]
+    fn a_kernel_probe_that_ran_out_does_not_say_different() {
+        let mut doc = String::from("篇 LEVELS 「阶链」 「Levels」。\n定义 甲0|A0 设阶 u : 界 (升 (升 u)) := 界 (升 u)。\n");
+        for i in 1..=20 {
+            let sig = (0..i + 2).fold(String::from("u"), |l, _| format!("(升 {l})"));
+            doc += &format!("定义 甲{i}|A{i} 设阶 u : 界 {sig} := (@ 甲{} (大 u (升 u)))。\n", i - 1);
+        }
+        let mut session = GeneralSession::with_bootstrap().unwrap();
+        session.compile(&doc).unwrap();
+        let term = |s: &str| parse_term(s, Skin::Zh).unwrap();
+        let param = |ty: &str| [Binder { name: String::from("x"), ty: term(ty) }];
+        let probe = |ty: &str, a: &Term, b: &Term| {
+            session.kernel_def_eq_probe(&[], &[], &param(ty), &LevelAst::Succ(Box::new(LevelAst::Zero)), &term("数"), a, b)
+        };
+        assert_eq!(probe("数", &term("x"), &term("x")), Ok(true));
+        assert_eq!(probe("数", &term("x"), &term("数零")), Ok(false));
+        let costly = term("(析 x : (函 ([_ : (@ 甲20 0)]) 数))");
+        assert!(probe("(@ 甲20 0)", &costly, &costly).unwrap_err().contains(STEPS_SPENT));
+    }
+}
