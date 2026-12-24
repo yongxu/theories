@@ -1,6 +1,6 @@
 # Unfolding, Meta-Structure and the Way
 
-> **Dated Historical Snapshot (`2026-12-10`, path-stable archive):** For live formal architecture, auto-generated module index, 7-chapter mathematical guide, and Alignment ledger, see [`formal/README.md`](../formal/README.md), [`formal/INDEX.md`](../formal/INDEX.md), [`docs/KERNEL.md`](KERNEL.md), and [`docs/LOOP.md`](LOOP.md).
+> **Dated Historical Snapshot (`2026-12-10`, path-stable archive):** For live formal architecture, auto-generated module index, the mathematical guide, and Alignment ledger, see [`formal/README.md`](../formal/README.md), [`formal/INDEX.md`](../formal/INDEX.md), [`docs/KERNEL.md`](KERNEL.md), and [`docs/LOOP.md`](LOOP.md).
 
 > [中文](BREAKTHROUGH.zh.md) · [Home](../README.md) · [Docs](README.md) · [Flagship Essay LIVING-SEED](LIVING-SEED.md) · [Formal Kernel](KERNEL.md) · [Formal Spine formal/](../formal/README.md) · [Normative Stance THEWAY](../THEWAY.md)
 >

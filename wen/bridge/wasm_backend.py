@@ -1,26 +1,113 @@
-"""Stdlib-only Python binding to the Phase 4 WASM binaries over `daoli.wasm_client`."""
+"""Call the older Wen WASM modules from Python, using only the standard library and Node 23 or later.
+
+Each call starts `wen/runtime/daoli_host.mjs` once, so it is slow and meant for replaying old
+results. Only the `kernel` module ships in the repository. `core`, `stage0`, `elab`, `smt` and
+`cgg` must be built first (`wen/README.md#legacy-python`). `stage2` is archived, so
+`compile_wen(..., compiler="stage2")` raises unless you supply that module yourself.
+"""
 
 import base64
+import json
+import os
 from pathlib import Path
+import shutil
 import struct
-import sys
+import subprocess
 
 _REPO_ROOT = Path(__file__).resolve().parents[2]
-if str(_REPO_ROOT) not in sys.path:
-    sys.path.insert(0, str(_REPO_ROOT))
-
-from daoli import wasm_client as _wasm_client  # noqa: E402
-
-_RUNNER = Path(__file__).with_name("wasm_bridge_runner.mjs")
-_PINNED_NODE = _wasm_client.PINNED_NODE
+_HOST = _REPO_ROOT / "wen/runtime/daoli_host.mjs"
+_TIMEOUT_SECONDS = 120
 
 
 def _node() -> str:
-    return _wasm_client.resolve_node_bin()
+    found = os.environ.get("DAOLI_NODE") or shutil.which("node")
+    if not found:
+        raise RuntimeError("The WASM backend requires Node 23 or later on PATH (or DAOLI_NODE).")
+    return found
+
+
+def _reject_constant(token: str) -> None:
+    raise ValueError(f"Non-finite number in WASM response: {token}")
+
+
+def _decode_json(data: bytes) -> object:
+    """Decode exact JSON, including replies nested deeper than Python's recursion limit."""
+    text = data.decode("utf-8")
+    try:
+        return json.loads(text, parse_constant=_reject_constant)
+    except RecursionError:
+        pass
+
+    # Iterative heap parser for ASTs deeper than Python's recursion limit.
+    decoder = json.JSONDecoder(
+        parse_constant=_reject_constant,
+    )
+    pos = 0
+    length = len(text)
+
+    def skip_ws() -> None:
+        nonlocal pos
+        while pos < length and text[pos] in " \t\r\n":
+            pos += 1
+
+    def take(token: str) -> bool:
+        nonlocal pos
+        skip_ws()
+        if text.startswith(token, pos):
+            pos += len(token)
+            return True
+        return False
+
+    def require(token: str) -> None:
+        if not take(token):
+            raise ValueError(f"Expected {token!r} at position {pos} in WASM response")
+
+    def scalar() -> object:
+        nonlocal pos
+        skip_ws()
+        value, pos = decoder.raw_decode(text, pos)
+        return value
+
+    if take("{"):
+        root: list | dict = {}
+    elif take("["):
+        root = []
+    else:
+        raise ValueError("Expected JSON object or array in WASM response")
+
+    pending: list = [root]
+    while pending:
+        parent = pending[-1]
+        mapping = isinstance(parent, dict)
+        if take("}" if mapping else "]"):
+            pending.pop()
+            continue
+        if parent:
+            require(",")
+        key = ""
+        if mapping:
+            require('"')
+            key, pos = json.decoder.scanstring(text, pos)
+            require(":")
+        if take("{"):
+            value: object = {}
+        elif take("["):
+            value = []
+        else:
+            value = scalar()
+        if mapping:
+            parent[key] = value
+        else:
+            parent.append(value)
+        if isinstance(value, (list, dict)):
+            pending.append(value)
+    if text[pos:].strip():
+        raise ValueError("Trailing data in WASM response")
+    return root
 
 
 def _decode_report(data: bytes) -> dict:
-    decoded = _wasm_client.decode_json_exact(data, parse_float_as_fraction=False)
+    decoded = _decode_json(data)
     if not isinstance(decoded, dict):
         raise ValueError("Expected JSON object in WASM response")
     return decoded
@@ -28,15 +115,41 @@ def _decode_report(data: bytes) -> dict:
 
 def _invoke(module: str, op: int, payload: bytes) -> dict:
     # Keep all user data opaque to JavaScript, including exact JSON integers.
-    return _wasm_client.invoke_module(module, op, payload, repo_root=_REPO_ROOT)
+    request = {"action": "invoke", "module": module, "op": op,
+               "data": base64.b64encode(payload).decode("ascii")}
+    run = subprocess.run([_node(), "--no-maglev", str(_HOST), "--single"],
+                         input=json.dumps(request).encode("ascii"), capture_output=True,
+                         timeout=_TIMEOUT_SECONDS, cwd=_REPO_ROOT, check=False)
+    if not run.stdout.strip():
+        raise RuntimeError(run.stderr.decode("utf-8", "replace").strip() or "WASM host gave no reply")
+    reply = _decode_report(run.stdout)
+    if not reply.get("ok"):
+        raise RuntimeError((reply.get("error") or {}).get("message") or "WASM invocation failed")
+    encoded = reply["result_b64"]
+    if reply["kind"] == "compiled_wasm":
+        return {"wasm": encoded}
+    if reply["kind"] == "dcert":
+        return {"ok": True, "dcert_b64": encoded}
+    return _decode_report(base64.b64decode(encoded, validate=True))
 
 
 def _reject_floats(obj: object, path: str = "$") -> None:
-    _wasm_client.reject_floats(obj, path)
+    if isinstance(obj, float):
+        raise ValueError(f"COMPILE_ERROR:FLOAT_FORBIDDEN: float forbidden at {path}")
+    if isinstance(obj, dict):
+        for key, value in obj.items():
+            _reject_floats(value, f"{path}.{key}")
+    elif isinstance(obj, (list, tuple)):
+        for index, item in enumerate(obj):
+            _reject_floats(item, f"{path}[{index}]")
 
 
 def _encode_json(request: dict) -> bytes:
-    return _wasm_client.encode_json_no_floats(request)
+    if not isinstance(request, dict):
+        raise TypeError("Expected a JSON object")
+    _reject_floats(request)
+    return json.dumps(request, ensure_ascii=False, allow_nan=False,
+                      separators=(",", ":")).encode("utf-8")
 
 
 def _core(op: int, request: dict) -> dict:

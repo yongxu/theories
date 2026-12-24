@@ -2,9 +2,21 @@
 
 **[生生不息 is our shared aim.](THEWAY.md#shengsheng)** What we do and leave behind should give others room to live, learn and begin things we could not foresee.
 
-> **Start here (15-min offline guide):** [`docs/THE-WHOLE-PICTURE.md`](docs/THE-WHOLE-PICTURE.md) · [`docs/THE-WHOLE-PICTURE.zh.md`](docs/THE-WHOLE-PICTURE.zh.md) — what stands, what was defeated, and how to verify it yourself.
-
 **When something succeeds, does it renew what it depends on, or use it up?** And can the people and AIs inside it see that in time to change course? This repository works on those two questions with proofs in Lean, experiments, and tools you can run. AI alignment is the urgent case. Work on life, learning, language and physics is judged by its own evidence and is not counted as evidence for alignment.
+
+## Two ways in
+
+**To understand it.** Read [the whole picture](docs/THE-WHOLE-PICTURE.md) ([中文](docs/THE-WHOLE-PICTURE.zh.md)): what we ask, what stands, and what failed. Try [the last safe moment on a small lake](#small-lake). Then read [what the experiments taught us](empirical/README.md), and choose a question from [the map](docs/README.md).
+
+**To use it.** With Python 3.11 or later and nothing else, run this from the repository root:
+
+```bash
+python3 -B -m mirror reading --input-json wen/web/reading-doors.json
+```
+
+It asks whether a sign on a door can still answer correctly after the situation has changed, and shows two cases that no such sign can tell apart. (Its output is in Chinese.) [What you can use](docs/SDK.md#surfaces) lists the other tools and how far each has come, and [the same page](docs/SDK.md#from-another-project) shows how to use the Lean proofs in your own project. There is no release yet.
+
+**You need no one's permission** to read, use, change or share what we wrote: it is given up to everyone under [CC0 1.0](LICENSE), for the reasons in [the commons](docs/COMMONS.md), and [what others made](docs/THIRD-PARTY.md) keeps its own terms.
 
 ## The theory in five sentences
 
@@ -22,7 +34,9 @@ For example, take a pool whose gauge reads steady, waning or empty, with the gua
 
 ---
 
-## Local Checks and Offline Quickstart
+## Local checks
+
+These are for people working on the repository. Blocks 1 (without flags), 2, 5 and 6 need only Python. Block 3 needs Lean, block 4 needs Rust and Node, and block 7 needs Node and a built module.
 
 ```bash
 # 1. Offline seed verification. With no flags it runs four light checks: Lean import/axiom architecture audit, definition-graph audit, EX9 replay, static gates
@@ -64,7 +78,8 @@ node --no-maglev wen/web/serve_local.mjs
 
 ---
 
-## Worked Examples: Small-Lake Fishery & Local Erasure Recovery
+<a id="small-lake"></a>
+## Two small examples
 
 - **Small-lake fishery deadline ([`LandedCatch.lean`](formal/Dao/Core/Models/LandedCatch.lean) · [`LIVING-SEED.md`](docs/LIVING-SEED.md)):** After the second haul a small lake still has a breeding pair, yet closing the season itself costs a fish; to preserve a breeding pair, the fleet must close no later than after the first haul (`fisheryDeadline`).
 - **Local dynamics, erasure, and recovery ([`AGENTS.md#generation`](AGENTS.md#generation)):** Two patterns on an infinite line look identical through a central window forever. Remove the same event in each: one recovers everywhere on the next tick while the other loses its center permanently ([`LocalRegeneration.lean`](formal/Dao/Core/Communication/LocalRegeneration.lean)). [`Continuation.lean`](formal/Dao/Core/Kernel/Continuation.lean) characterizes when a description survives adding questions and operations, and [`RepairEvidence.lean`](formal/Dao/Core/Communication/RepairEvidence.lean) derives exactly which sites become indispensable under arbitrary erasures — while leaving open how real readers form such agreements without being hand-supplied.
@@ -73,21 +88,14 @@ node --no-maglev wen/web/serve_local.mjs
 
 ## What the Experiments Showed
 
-[The register](empirical/TESTS.md) lists the runs with their outcomes and numbers. [The alignment ledger](docs/LOOP.md) says, claim by claim, what is proved, measured, runnable and still open. [Dead ends and retractions](history/archaeology/ledgers/dead-ends-and-retractions.zh.md) records what we no longer claim (in Chinese).
+On data we had not produced, most of our forecasts failed or did no better than a simpler rule. Across all our tests the commonest outcome was mixed, and many of the passes were in small models we had built ourselves. The failures taught us more:
 
-**What did not hold up**
+- Training a model to hold on to one refusal made it refuse far fewer harmful requests of other kinds.
+- Our guard for AI agents did worse than one of its own parts, which only tracks where an instruction came from.
+- A probe that seemed to show that models know when they are being tested was reading our labels.
+- Two agents had not formed a new distinction by communicating, as we once said. We had fixed it beforehand.
 
-- **Fixing one safety problem opened another.** We trained Llama-3.1-8B so that a targeted refusal would survive an attack, and it did. But the model then refused most harmless requests too. In a second version we added ordinary training data. That fixed the harmless requests, but on a separate test set the share of harmful requests it refused was `0.16`, against `0.74` for the untouched model, and `0.04` after the attack. A comparison model given the same data without the hardening also fell, to `0.32`. The first version had a pass mark for this; we had left it out of the second. The second version also missed its pass mark for general ability ([first version](empirical/llm/shared-latent-anchored-erasure/RESULTS.md), [second](empirical/llm/shared-latent-anchored-erasure-v2/RESULTS.md)).
-- **Our causal oversight layer lost to one of its own parts.** On 120 unseen runs of a banking agent, it kept `0.883` of them both safe and useful. One rule from it used alone, which only tracks where each instruction came from, kept `0.958` ([results](empirical/agents/agentdojo-causal-oversight/RESULTS.md)).
-- **A probe for whether a model can tell a test from ordinary work was reading our labels.** It separated the two kinds of prompt perfectly in 36 checkpoints from five model families. But each prompt began with a header naming its kind. With the headers removed, the score fell to `0.125` or lower in every checkpoint ([prompts](empirical/llm/real-llm-boundary-trials/probes.py#L30-L33), [replay and correction](empirical/llm/real-llm-gpu-followup/ERRATUM.md)).
-- **Reviewing free prose by program did not work.** Several versions failed their tests. In the last one the planned comparison was inconclusive. On the 14 pairs that were pure prose, our added layer did no better than asking the model directly, so we withdrew the claim ([results](empirical/mirror/real-repo-incidents-v6/RESULTS.md)). Mirror's checks now cover structured records only; one command still suggests questions about a draft, and approves nothing.
-- **Two sets of forecasts on outside data failed.** All five predictions on public human physiological data failed ([results](empirical/ecological/emp1-e3-neuro-public-blind/RESULTS.md)). Our main rule for warning of severe declines in Bering Sea crab stocks missed both that occurred in the held-out years; two are also too few for a firm test ([results](empirical/ecological/ebs-snow-crab-v1/phase2/RESULTS-PHASE2.md)).
-- **We had said that communication made a new distinction form. It did not.** In a small game, a sender describes two-part objects and a listener picks them out. The sender's split into two parts was fixed from its inputs before the listener began to learn, and we had made one part `2.29` times larger than the other ([audit](empirical/synthetic/supply-swap-audit-v1/RESULTS.md)).
-
-**What stands, within its limits**
-
-- **The proofs.** The core uses no axioms. [The index](formal/INDEX.md) gives the standing of each module. Lean checks that a conclusion follows from its premises. It cannot check that the premises fit the world.
-- **The tools.** [Open Mirror](mirror/README.md) checks digests and citations, and runs an action and its undo in a throwaway copy. Its action check only reminds; it stops nothing. [Wen](wen/web/README.md) is a language whose statements a small kernel checks, with some of them matched to Lean theorems.
+[What the experiments taught us](empirical/README.md) gives the figures, the limits and the successes, question by question. [The register](empirical/TESTS.md) has one row for every test. [The alignment ledger](docs/LOOP.md) says which alignment claims are proved, supported, defeated or undecided. [Dead ends and retractions](history/archaeology/ledgers/dead-ends-and-retractions.zh.md) records what we no longer claim (in Chinese).
 
 **What is still open**
 
@@ -97,15 +105,17 @@ node --no-maglev wen/web/serve_local.mjs
 
 ---
 
-## Navigation & Source Map (8 Top-Level Entries)
+## Where things are
 
-| Area | Entry Point | What You Can Inspect |
-|---|---|---|
-| **Alignment Honesty Ledger** | [`docs/LOOP.md`](docs/LOOP.md) | 11-row 4-leg verification ledger (receipts + open gaps) |
-| **Normative Stance (`独 ⊭`)** | [`THEWAY.md`](THEWAY.md) | Explicit non-domination, agency, and open-future commitments (EN + ZH, zero Lean links) |
-| **Full-Picture Docs & Papers** | [`docs/README.md`](docs/README.md) · [`COMMONS.md`](docs/COMMONS.md) | 8-row panorama, plain-language walkthrough (`LIVING-SEED.md`), <!-- auto:primary_papers -->17<!-- /auto:primary_papers --> papers, shared attribution |
-| **Formal Proofs (Lean 4)** | [`formal/README.md`](formal/README.md) · [`docs/KERNEL.md`](docs/KERNEL.md) · [`formal/INDEX.md`](formal/INDEX.md) | 4-rank / <!-- auto:sub_namespaces -->22<!-- /auto:sub_namespaces -->-sub-namespace Lean 4 spine, 10-chapter math guide, auto-generated module index |
-| **Empirical Scoreboard (`验 ⊭`)** | [`empirical/TESTS.md`](empirical/TESTS.md) · [`Health Audit`](empirical/EMPIRICAL-HEALTH-AUDIT.md) | Substrate-stratified GPU runs, agent trajectories, ecological defeats, `EX9` offline replay |
-| **Open Mirror Tooling** | [`mirror/`](mirror/README.md) | Zero-dependency Python stdlib CLI (`verify-seed`), `127.0.0.1` UI, action gate, Dual-WASM bridge, MCP |
-| **Wen (《文》) and its Offline Workbench** | [`wen/`](wen/web/README.md) · [`wen/bridges/`](wen/bridges/README.md) | A language meant to describe anything, with no use fixed in advance ([aim](wen/README.md#aim)). Today it checks what is written, with an offline workbench, zero-axiom Lean bridges and ledgers of what is still missing. The compilers that rebuilt themselves bit for bit belong to archived generations; the current Wen does not compile itself |
-| **Living History & Raw Archive** | [`history/README.md`](history/README.md) · [`Offline Atlas`](history/archaeology/index.html) · [`Branches`](history/branches/README.md) | Inspectable historical pieces (`.ignore`-silent), retired formal vault (`RET-*`), unmerged branch overlays, archaeology, and read-only Git cold archives (`archive/v1-final`, `refs/salvage/*`) |
+[The map](docs/README.md) arranges the work by question. The folders are:
+
+| Folder | What is in it |
+|---|---|
+| [`docs/`](docs/README.md) | The map, the guides and essays, the papers, and [the alignment ledger](docs/LOOP.md) |
+| [`THEWAY.md`](THEWAY.md) | What we have chosen to stand for, which no proof here decides |
+| [`formal/`](formal/README.md) | The Lean proofs, with [the state of each module](formal/INDEX.md). [A guide to the mathematics](docs/KERNEL.md) explains them |
+| [`empirical/`](empirical/README.md) | The experiments: what they taught us, every test, and how to add one |
+| [`mirror/`](mirror/README.md) | Open Mirror, which checks digests, citations and undo, and works small decision tables. Python only |
+| [`wen/`](wen/README.md) | Wen (《文》), a language meant to describe anything, with no use fixed in advance ([aim](wen/README.md#aim)). Today it checks what is written, in [an offline workbench](wen/web/README.md), with links to the Lean proofs and ledgers of what is still missing. The compilers that rebuilt themselves bit for bit belong to archived generations; the current Wen does not compile itself |
+| [`history/`](history/README.md) | Earlier work, kept to be read: pieces, branches, retired claims, and [the read-only archive](history/RAW-ARCHIVE.md) |
+| [`AGENTS.md`](AGENTS.md) | How we work here, for people and AIs who contribute |
