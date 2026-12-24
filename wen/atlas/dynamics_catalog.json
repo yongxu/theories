@@ -812,7 +812,7 @@
       "rank": "Core",
       "family": "02_observation_fiber",
       "title": "局部依赖与单点变更",
-      "summary": "Product-domain local dependence: returning to a reference and exact single-change sensitivity criteria. For any two histories and any drawing of which places read from which, a difference came along links from a place the drawing leaves unexplained. Inside a border round finitely many places it is held by a loop, fed from outside, or new. Where the drawing and the acts settle what is shown next, some system drawn that way lets someone who sees a difference still act on it in time, where no fixed course of acts would do, exactly when ways of the right lengths exist in the drawing. What one given system does is not settled by its drawing, because ways can cancel.",
+      "summary": "Product-domain local dependence: returning to a reference and exact single-change sensitivity criteria. For any two histories and any drawing of which places read from which, a difference came along links from a place the drawing leaves unexplained. Inside a border round finitely many places it is held by a loop, fed from outside, or new. Where the drawing and the acts settle what is shown next, a cut in the drawing is just what keeps a place, in every system drawn that way, as it would have been whatever is done on the other side; and some system drawn that way lets someone who sees a difference still act on it in time, where no fixed course of acts would do, exactly when ways of the right lengths exist in the drawing. What one given system does is not settled by its drawing, because ways can cancel.",
       "modules": [
         "Dao.Core.Communication.LocalDependence",
         "Dao.Core.Communication.Differences"
@@ -824,6 +824,8 @@
         "Dao.Core.Communication.Differences.comesFrom",
         "Dao.Core.Communication.Differences.heldOrFed",
         "Dao.Core.Communication.Differences.settledBy",
+        "Dao.Core.Communication.Differences.cutIff",
+        "Dao.Core.Communication.Differences.alikeUntilReached",
         "Dao.Core.Communication.Differences.lastsIff",
         "Dao.Core.Communication.Differences.inTimeIff",
         "Dao.Core.Communication.Differences.followsIff"
@@ -1155,6 +1157,7 @@
         "Dao.Core.Structure.ComingBack.lossComesRound",
         "Dao.Core.Structure.ComingBack.goesBackEntirelyIff",
         "Dao.Core.Structure.ComingBack.whatIsLeft",
+        "Dao.Core.Structure.ComingBack.heldByRound",
         "Dao.Core.Structure.ComingBack.nextTimeEither",
         "Dao.Core.Structure.Renewal.helpedInCircle"
       ],
