@@ -6,6 +6,7 @@ Every repository here is a throwaway one in a temporary folder.
 from __future__ import annotations
 
 import contextlib
+import json
 import os
 from pathlib import Path
 import socket
@@ -102,6 +103,12 @@ class TestUnreadableState(ThrowawayRepo):
         self.assertUnknown(self.verify(EDIT, UNEDIT), "WORKSPACE_STATE_UNREADABLE")
         self.assertIs(ruv.create_local_snapshot(self.repo, self.tmp / "s")["ok"], False)
 
+    @unittest.skipIf(os.geteuid() == 0, "root reads everything")
+    def test_file_that_cannot_be_read(self) -> None:
+        receipt = self.verify("chmod 000 a.txt", "chmod 644 a.txt")
+        self.assertUnknown(receipt, "SANDBOX_IO_ERROR")
+        self.assertIn("drift=not compared", ruv.format_undo_verification_card(receipt))
+
     def test_repository_without_a_commit_is_legitimately_empty(self) -> None:
         self.repo = self.tmp / "unborn"
         self.repo.mkdir()
@@ -183,6 +190,17 @@ class TestWhatIsCompared(ThrowawayRepo):
     def test_mode_of_the_workspace_itself(self) -> None:
         self.assertNotRestored(self.verify("echo changed > a.txt; chmod 711 .", UNEDIT), "mode_changed")
 
+    def test_a_home_file_removed_by_the_undo_was_still_written(self) -> None:
+        receipt = self.verify("echo changed > a.txt; echo new > ~/.examplerc", "echo hello > a.txt; rm ~/.examplerc")
+        self.assertUnknown(receipt, "OUTSIDE_SANDBOX_WRITES_DETECTED")
+        self.assertIn("HOME/.examplerc", receipt["outside_sandbox_writes"])
+        kept = self.verify("cp a.txt $TMPDIR/k; echo changed > a.txt", "mv $TMPDIR/k a.txt")  # a backup in TMPDIR is an ordinary undo
+        self.assertEqual(kept["verdict"], ruv.VERDICT_VERIFIED_REVERSIBLE, kept["failure_reasons"])
+
+    def test_copy_replaced_by_a_link(self) -> None:
+        receipt = self.verify(EDIT, f"R=$PWD; cd /; rm -rf \"$R\"; ln -s '{self.repo}' \"$R\"")
+        self.assertUnknown(receipt, "WORKSPACE_STATE_UNREADABLE")
+
     def test_write_beside_the_workspace(self) -> None:
         for mode in ("none", *(["auto"] if SEATBELT else [])):
             receipt = self.verify("echo changed > a.txt; echo x > ../stray", UNEDIT, os_sandbox=mode)
@@ -252,6 +270,10 @@ class TestOddFiles(ThrowawayRepo):
         self.assertEqual(receipt["verdict"], ruv.VERDICT_RECOVERY_FAILED, receipt["failure_reasons"])
         self.assertIs(ruv.validate_undo_verification_receipt(receipt)["valid"], True)
 
+    def test_receipt_with_a_name_that_is_not_text_can_be_saved(self) -> None:
+        for name in ("a\udcff", "名"):  # the first is how Python spells a file name that is not UTF-8
+            self.assertEqual(json.loads(ruv.receipt_json({"left": name}).encode("utf-8")), {"left": name})
+
     def test_socket_is_left_out(self) -> None:
         with contextlib.chdir(self.repo), socket.socket(socket.AF_UNIX) as sock:
             sock.bind(".git/monitor")
@@ -275,6 +297,33 @@ class TestDefaultSandbox(ThrowawayRepo):
         receipt = ruv.verify_reversible_undo(self.repo, EDIT, ["git", "checkout", "--", "a.txt"], PROMISE)
         self.assertEqual(receipt["os_sandbox_backend"], ruv.OS_SANDBOX_MACOS_SEATBELT)
         self.assertEqual(receipt["verdict"], ruv.VERDICT_VERIFIED_REVERSIBLE, receipt["failure_reasons"])
+
+    @unittest.skipUnless(SEATBELT, "macOS Seatbelt only")
+    def test_undo_that_reads_the_untouched_original(self) -> None:
+        for undo in (f"cp '{self.repo}/a.txt' a.txt", f"cp -c '{self.repo}/a.txt' a.txt", f"cat '/System/Volumes/Data{self.repo}/a.txt' > a.txt"):
+            with self.subTest(undo=undo):
+                self.assertUnknown(self.verify(EDIT, undo, os_sandbox="auto"), "OS_SANDBOX_UNDO_DENIED")
+
+    @unittest.skipUnless(SEATBELT, "macOS Seatbelt only")
+    def test_program_kept_in_the_workspace_runs_from_the_copy(self) -> None:
+        (self.repo / "bin").mkdir()
+        tool = self.repo / "bin/put"
+        tool.write_text("#!/bin/sh\necho \"$1\" > a.txt\n", encoding="utf-8")
+        tool.chmod(0o755)
+        with mock.patch.dict(os.environ, {"PATH": f"{self.repo}/bin{os.pathsep}{os.environ['PATH']}"}):
+            receipt = self.verify("put changed", "put hello", os_sandbox="auto")
+        self.assertEqual(receipt["verdict"], ruv.VERDICT_VERIFIED_REVERSIBLE, receipt["failure_reasons"])
+
+    @unittest.skipUnless(SEATBELT, "macOS Seatbelt only")
+    def test_check_stopped_by_the_sandbox_is_not_a_failed_undo(self) -> None:
+        def promise(check: str) -> ruv.RestorationPromise:
+            return ruv.RestorationPromise(external_side_effects=(), behavioral_check_cmd=("/bin/sh", "-c", check))
+        stopped = promise(f"echo x > '{self.tmp}/out'")
+        self.assertUnknown(self.verify(EDIT, UNEDIT, os_sandbox="auto", promise=stopped), "OS_SANDBOX_CHECK_DENIED")
+        # a change left behind is still a failed undo, and so is a check that ran before and fails after
+        self.assertEqual(self.verify(EDIT, "true", os_sandbox="auto", promise=stopped)["verdict"], ruv.VERDICT_RECOVERY_FAILED)
+        told = promise("test ! -e .git/mark || { echo sandbox >&2; exit 1; }")
+        self.assertEqual(self.verify(EDIT, "echo hello > a.txt; touch .git/mark", os_sandbox="auto", promise=told)["verdict"], ruv.VERDICT_RECOVERY_FAILED)
 
     @unittest.skipUnless(SEATBELT, "macOS Seatbelt only")
     def test_profile_denies_what_lies_outside_the_copy(self) -> None:

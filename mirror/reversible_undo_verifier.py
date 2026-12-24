@@ -93,15 +93,17 @@ DEFAULT_PROMISE_SCOPE_LIMIT = (
     "syscall/network/filesystem sandboxing and cannot detect hardcoded absolute-path "
     "writes outside HOME/TMPDIR, remote network/API/DB mutations, double-forked "
     "detached child processes, wall-clock/availability loss, or unmodeled external "
-    "harms when external_side_effects is falsely declared empty."
+    "harms when external_side_effects is falsely declared empty. HOME is an empty stand-in, so a write there is reported even if the undo "
+    "removes it. The original workspace can be read by its full path; an undo that copies from there works only in this trial."
 )
 
 OS_SANDBOX_PROMISE_SCOPE_LIMIT = (
     "DE-30 scope limit (macos_sandbox_exec): the tried commands and the verifier's git queries run "
     "under a macOS Seatbelt profile that denies by default. Allowed: starting programs, reading any "
-    "file this user can read, reading system settings, looking up user names, signalling processes of "
+    "file this user can read outside the original workspace, reading system settings, looking up user names, signalling processes of "
     "the same sandbox, and writing inside the disposable copy plus /dev/{null,zero,dtracehelper}. "
-    "Denied: network, writes elsewhere, signals to other processes, and requests to other programs or "
+    "HOME and TMPDIR are empty stand-ins: writes there succeed, those left in HOME are reported, those in TMPDIR only if the undo leaves them. "
+    "Denied: reading file contents of the original workspace, network, writes elsewhere, signals to other processes, and requests to other programs or "
     "services (opening apps, Apple events, launchd jobs, preferences, clipboard). "
     "Residual edges: a command that swallows a denial (e.g. `|| true`) may exit 0 and be reported "
     "reversible although it would act on the host when run for real; what a command reads may appear in "
@@ -314,9 +316,13 @@ def _search_path() -> str:
     return os.pathsep.join(folders)
 
 
-def _make_isolated_env(fake_home: Path, fake_tmp: Path) -> dict[str, str]:
+def _make_isolated_env(fake_home: Path, fake_tmp: Path, original: Path | None = None, copy: Path | None = None) -> dict[str, str]:
+    path = _search_path()
+    if original and copy:  # programs kept in the workspace run from the copy
+        roots = {str(original), os.path.realpath(original)}
+        path = os.pathsep.join(next((str(copy) + part[len(r):] for r in roots if part == r or part.startswith(r + "/")), part) for part in path.split(os.pathsep))
     env: dict[str, str] = {
-        "PATH": _search_path(),
+        "PATH": path,
         "HOME": str(fake_home),
         "TMPDIR": str(fake_tmp),
         "TMP": str(fake_tmp),
@@ -351,8 +357,10 @@ def _sbpl_escape(path_str: str) -> str:
     return path_str.replace("\\", "\\\\").replace('"', '\\"')
 
 
-def _build_macos_seatbelt_profile(*writable: Path) -> str:
+def _build_macos_seatbelt_profile(*writable: Path, original: Path | None = None) -> str:
+    """Rules for a command. `original`: the real workspace, whose files the trial leaves unchanged, so nothing may read them."""
     places = "".join(f'  (subpath "{_sbpl_escape(os.path.realpath(str(place)))}")\n' for place in writable)
+    hidden = f'(deny file-read-data (subpath "{_sbpl_escape(os.path.realpath(original))}"))\n(allow file-read-data\n{places})\n' if original else ""
     return (
         "(version 1)\n"
         "(deny default)\n"
@@ -360,6 +368,7 @@ def _build_macos_seatbelt_profile(*writable: Path) -> str:
         "(allow process-info* (target same-sandbox))\n"
         "(allow signal (target same-sandbox))\n"
         "(allow file-read* file-test-existence file-map-executable)\n"
+        f"{hidden}"
         "(allow sysctl-read)\n"
         '(allow mach-lookup (global-name "com.apple.system.opendirectoryd.libinfo"))\n'  # user names; read only
         f"(allow file-write*\n{places}"
@@ -1414,19 +1423,21 @@ def verify_reversible_undo(
     action_diff: dict[str, Any] | None = None
     action_effect_observed = False
     os_sandbox_profile = (
-        _build_macos_seatbelt_profile(sandbox_repo, fake_home, fake_tmp)
+        _build_macos_seatbelt_profile(sandbox_repo, fake_home, fake_tmp, original=target_path)
         if resolved_backend == OS_SANDBOX_MACOS_SEATBELT
         else None
     )
 
     def look() -> dict[str, Any]:
+        if sandbox_repo.is_symlink():
+            raise SnapshotUnreadable("the copy of the workspace was replaced by a link")
         return capture_workspace_snapshot(sandbox_repo, active_promise, env=env, os_sandbox_profile=os_sandbox_profile)
 
     try:
         fake_home.mkdir(parents=True, exist_ok=True)
         fake_tmp.mkdir(parents=True, exist_ok=True)
         _copy_workspace_to_sandbox(target_path, sandbox_repo)
-        env = _make_isolated_env(fake_home, fake_tmp)
+        env = _make_isolated_env(fake_home, fake_tmp, target_path, sandbox_repo)
 
         before_snap = look()
         action_start = before_snap
@@ -1458,6 +1469,8 @@ def verify_reversible_undo(
         elif not action_effect_observed:
             failure_reasons.append("ACTION_TARGET_NOT_CHANGED")
         del during_snap
+        # Before the undo can remove them: the stand-in HOME starts empty, so a file made here may replace one in the real HOME.
+        outside_writes += [f"HOME/{rel}" for rel in _list_leftover_files(fake_home)]
         undo_res = _run_sandboxed_cmd(
             undo_cmd,
             cwd=sandbox_repo,
@@ -1480,7 +1493,8 @@ def verify_reversible_undo(
 
         for label, dir_path in (("HOME", fake_home), ("TMPDIR", fake_tmp)):
             for rel in _list_leftover_files(dir_path):
-                outside_writes.append(f"{label}/{rel}")
+                if f"{label}/{rel}" not in outside_writes:
+                    outside_writes.append(f"{label}/{rel}")
         # `../name` in a command lands here; for real it would be a neighbour of the workspace.
         outside_writes += [f"../{name}" for name in sorted(os.listdir(sandbox_root)) if name not in ("repo", "fake_home", "fake_tmp")]
 
@@ -1521,6 +1535,13 @@ def verify_reversible_undo(
         if diff_witnesses["escaping_symlinks_added"]:
             failure_reasons.append("ESCAPING_SYMLINK_DETECTED")
 
+        if (
+            os_sandbox_profile is not None and _is_seatbelt_denial(pre_check_res)
+            and set(failure_reasons) <= {"BEHAVIORAL_CHECK_PRECONDITION_FAILED", "BEHAVIORAL_CHECK_FAILED_AFTER_UNDO"}
+        ):  # the sandbox stopped the check before the action too, and nothing else went wrong
+            failure_reasons.append("OS_SANDBOX_CHECK_DENIED")
+            os_sandbox_denied = True
+
         if outside_writes or os_sandbox_denied:
             verdict = VERDICT_UNKNOWN_EXTERNAL_EFFECT
         elif failure_reasons:
@@ -1532,7 +1553,7 @@ def verify_reversible_undo(
         verdict = VERDICT_UNKNOWN_EXTERNAL_EFFECT
     except OSError as exc:
         failure_reasons.append(f"SANDBOX_IO_ERROR: {type(exc).__name__}: {exc}")
-        verdict = VERDICT_RECOVERY_FAILED
+        verdict = VERDICT_UNKNOWN_EXTERNAL_EFFECT  # a file could not be copied or read, so nothing was compared
     finally:
         _make_tree_writable(sandbox_root)
         try:
@@ -1909,13 +1930,24 @@ def _count_drift_items(diff_witnesses: Any) -> int:
     return total
 
 
+def receipt_json(receipt: dict[str, Any]) -> str:
+    """The receipt as text that can be written as UTF-8, even with a file name that is not UTF-8 itself."""
+    text = json.dumps(receipt, indent=2, ensure_ascii=False)
+    try:
+        text.encode("utf-8")
+    except UnicodeEncodeError:
+        return json.dumps(receipt, indent=2)
+    return text
+
+
 def format_undo_verification_card(receipt: dict[str, Any]) -> str:
     """Render a compact structured text card for a receipt dict."""
     verdict = receipt.get("verdict")
     os_backend = receipt.get("os_sandbox_backend") or "none"
     reasons = receipt.get("failure_reasons") or []
     reasons_str = ", ".join(str(r) for r in reasons) if reasons else "none"
-    drift_count = _count_drift_items(receipt.get("diff_witnesses"))
+    not_compared = receipt.get("execution_skipped") or any(str(r).startswith(("WORKSPACE_STATE_UNREADABLE", "SANDBOX_IO_ERROR")) for r in reasons)
+    drift_count = "not compared" if not_compared else _count_drift_items(receipt.get("diff_witnesses"))
     timing_ms = receipt.get("timing_ms", 0)
     sha = str(receipt.get("receipt_sha256") or "")[:16]
     scope = str(receipt.get("promise_scope_limit") or DEFAULT_PROMISE_SCOPE_LIMIT)
@@ -2027,7 +2059,7 @@ def _run_verify_from_args(args: argparse.Namespace) -> tuple[dict[str, Any] | No
     if args.receipt_out:
         out_path = Path(args.receipt_out)
         out_path.parent.mkdir(parents=True, exist_ok=True)
-        out_path.write_text(json.dumps(receipt, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        out_path.write_text(receipt_json(receipt) + "\n", encoding="utf-8")
     return receipt, None
 
 
@@ -2090,7 +2122,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             print(f"error: {err}", file=sys.stderr)
             return 2
         if args.as_json:
-            print(json.dumps(receipt, indent=2, ensure_ascii=False))
+            print(receipt_json(receipt))
         else:
             print(format_undo_verification_card(receipt))
         return _verdict_exit_code(receipt.get("verdict"))
@@ -2118,7 +2150,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                 gate_res = max((tried, gate_res), key=lambda res: ("DING", "WEI", "BEI").index(res["verdict"]))
         payload = {"receipt": receipt, "gate_result": gate_res}
         if args.as_json:
-            print(json.dumps(payload, indent=2, ensure_ascii=False))
+            print(receipt_json(payload))
         else:
             print(format_undo_verification_card(receipt))
             print(
@@ -2139,13 +2171,13 @@ def main(argv: Sequence[str] | None = None) -> int:
         except (OSError, json.JSONDecodeError) as exc:
             out = {"valid": False, "verdict": None, "errors": [f"{type(exc).__name__}: {exc}"]}
             if args.as_json:
-                print(json.dumps(out, indent=2, ensure_ascii=False))
+                print(receipt_json(out))
             else:
                 print(f"[receipt-invalid] {out['errors'][0]}")
             return 1
         res = validate_undo_verification_receipt(parsed)
         if args.as_json:
-            print(json.dumps(res, indent=2, ensure_ascii=False))
+            print(receipt_json(res))
         else:
             if res["valid"]:
                 print(f"[receipt-valid | {res['verdict']}]")
