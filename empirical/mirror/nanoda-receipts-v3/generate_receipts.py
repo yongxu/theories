@@ -60,6 +60,10 @@ DEFAULT_OUTPUT = Path(__file__).resolve().parent / "strict_module_receipts.json"
 RERUN = "python3 -B -O empirical/mirror/nanoda-receipts-v3/generate_receipts.py"
 # Checked too when their build is present, with the three standard axioms permitted. Never required.
 OPTIONAL_MATHLIB_MODULES: tuple[str, ...] = ("Dao.Analysis.Quotients.MorphismTower",)
+# Spine modules whose receipt may be out of date for now: module -> date and reason. The expected set
+# is the spine list in formal/layers.toml, never the receipts or the tags made from them, so letting
+# a receipt lapse takes a line here that a reviewer can see. Remove the line after the recheck.
+SPINE_LAPSES: dict[str, str] = {}
 BUILD_INPUTS = ("lean-toolchain", "lakefile.toml", "lake-manifest.json")
 
 VERIFIED = "VERIFIED"
@@ -288,6 +292,28 @@ def entry_problem(entry: dict[str, Any], tree: Tree) -> str | None:
     return entry_wrong(entry, tree.mathlib_allowed, tree.strict_set)
 
 
+def spine_gaps(root: Path, current: set[str], lapses: dict[str, str]) -> list[str]:
+    """Spine modules without a current receipt, and lapses that no longer apply.
+
+    A module that only imports others has no proof of its own for the checker to read.
+    """
+    spine = spine_modules(root)
+    if not spine:
+        return ["formal/layers.toml names no spine module, so no receipt is expected"]
+    wrong = [f"{m}: listed in SPINE_LAPSES but is not a spine module" for m in sorted(set(lapses) - set(spine))]
+    for module in spine:
+        try:
+            covered = module in current or is_import_only(root, module)
+        except OSError as exc:
+            wrong.append(f"{module}: spine module without a source file ({exc})")
+            continue
+        if covered and module in lapses:
+            wrong.append(f"{module}: its receipt is current, so remove it from SPINE_LAPSES")
+        elif not covered and not lapses.get(module, "").strip():
+            wrong.append(f"{module}: spine module without a current receipt (recheck it, or give a reason in SPINE_LAPSES)")
+    return wrong
+
+
 def check_receipts(root: Path, path: Path) -> tuple[list[str], list[str]]:
     """(wrong, open): what speaks against the receipts, and what they do not cover in the current tree.
 
@@ -295,6 +321,8 @@ def check_receipts(root: Path, path: Path) -> tuple[list[str], list[str]]:
       - malformed or tampered entries / digest / summary mismatches
       - when checking the canonical repo receipt file, any module tagged `nanoda-v3` in
         `formal/INDEX.md` that is missing a receipt or whose receipt is stale
+      - when checking the canonical file, any spine module of `formal/layers.toml` without a
+        current receipt, unless SPINE_LAPSES gives a reason
       - zero verified-and-current modules in the receipt bundle (no silent vacuous PASS).
     """
     try:
@@ -327,7 +355,7 @@ def check_receipts(root: Path, path: Path) -> tuple[list[str], list[str]]:
         ).resolve()
         is_canonical = path.resolve() == canonical_receipt
         indexed_v3 = set(index_nanoda_v3_modules(root)) if is_canonical else set()
-        verified_current = 0
+        current: set[str] = set()
         for module, entry in entries.items():
             if why := entry_wrong(entry, tree.mathlib_allowed, tree.strict_set):
                 wrong.append(f"{module}: {why}")
@@ -343,11 +371,13 @@ def check_receipts(root: Path, path: Path) -> tuple[list[str], list[str]]:
                 else:
                     open_.append(f"{module}: {why}")
             elif entry["status"] == VERIFIED:
-                verified_current += 1
+                current.add(module)
         for module in sorted(indexed_v3):
             if module not in entries:
                 wrong.append(f"{module}: tagged nanoda-v3 in formal/INDEX.md but missing from {path.name}")
-        if verified_current == 0:
+        if is_canonical:
+            wrong += spine_gaps(root, current, SPINE_LAPSES)
+        if not current:
             wrong.append(
                 f"0 modules verified and current in {path.name} (refusing silent-green vacuous PASS)"
             )

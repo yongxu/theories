@@ -111,7 +111,7 @@ def _make_nanoda_fixture(tmp: Path, *, stale_source: bool = False, zero_current:
     (formal / "lakefile.toml").write_text('name = "dao"\n', encoding="utf-8")
     (formal / "lake-manifest.json").write_text("{}\n", encoding="utf-8")
     (formal / "layers.toml").write_text(
-        '[policy]\nzero_axiom_prefixes = ["Dao.Core"]\n',
+        '[policy]\nzero_axiom_prefixes = ["Dao.Core"]\n[policy.prefix_tiers]\n"Dao.Core.Sample" = "spine"\n',
         encoding="utf-8",
     )
     mod_file = formal / "Dao" / "Core" / "Sample.lean"
@@ -351,6 +351,32 @@ class TestCutoverVerifyGuards(unittest.TestCase):
             root = Path(td)
             rp = _make_nanoda_fixture(root, stale_source=False, zero_current=False)
             self.assertEqual(NANODA.report(root, rp), 0)
+
+    def test_guard4_stale_spine_receipt_stays_red_after_the_index_is_regenerated(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            rp = _make_nanoda_fixture(root, stale_source=True)
+            index = root / "formal" / "INDEX.md"
+            # What sync_formal_docs.py writes for a stale receipt. A second, current module keeps
+            # the count above zero, so only the spine list can notice.
+            index.write_text(index.read_text(encoding="utf-8").replace("`nanoda-v3`", "`nanoda-v3-stale`"),
+                             encoding="utf-8")
+            self.assertEqual(NANODA.index_nanoda_v3_modules(root), [])
+            current = {"Dao.Core.Other"}
+            gaps = NANODA.spine_gaps(root, current, {})
+            self.assertEqual(len(gaps), 1, gaps)
+            self.assertIn("Dao.Core.Sample: spine module without a current receipt", gaps[0])
+            wrong, _ = NANODA.check_receipts(root, rp)
+            self.assertIn(gaps[0], wrong)
+
+            # A stated lapse is accepted, but not an empty one, an unknown one, or one that has ended.
+            self.assertEqual(NANODA.spine_gaps(root, current, {"Dao.Core.Sample": "24 Dec: recheck owed"}), [])
+            self.assertTrue(NANODA.spine_gaps(root, current, {"Dao.Core.Sample": " "}))
+            self.assertTrue(NANODA.spine_gaps(root, {"Dao.Core.Sample"}, {"Dao.Core.Ghost": "x"}))
+            self.assertTrue(NANODA.spine_gaps(root, {"Dao.Core.Sample"}, {"Dao.Core.Sample": "x"}))
+
+            (root / "formal" / "layers.toml").write_text('[policy]\nzero_axiom_prefixes = ["Dao.Core"]\n', encoding="utf-8")
+            self.assertTrue(NANODA.spine_gaps(root, {"Dao.Core.Sample"}, {}))
 
     # ---- Guard 5: general_bridges_ledger + verified_verdict_wasm (Disease 3) ----
 
