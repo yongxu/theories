@@ -805,7 +805,9 @@ fn p_ortho_domain_20_rounds_alpha_permutation_zero_story_words() {
             GlyphAction::DeclareObject {
                 glyph: String::from("定"),
                 span: (11, 12),
-                obj: ObjectVal::new(o_ortho.clone(), dom_b.clone()),
+                // The bridge carries this over; it does not make up a value for the scale field.
+                obj: ObjectVal::new(o_ortho.clone(), dom_b.clone())
+                    .with_rat_field(f_scale.clone(), BigRat::from_i64(1)),
             },
             GlyphAction::DeclareObject {
                 glyph: String::from("定"),
@@ -1061,6 +1063,24 @@ fn p_ortho_domain_20_rounds_alpha_permutation_zero_story_words() {
     }
 }
 
+/// The quantities C13b leaves unsaid. Without them the text settles only what needs no quantity.
+const C13B_VALUATIONS: &str = r#"{
+  "主体一": {"己栏": "10", "庚栏": "50"},
+  "例一": {"甲栏": "1", "乙栏": "5", "丙栏": "20"},
+  "例二": {"甲栏": "1", "丙栏": "20"},
+  "例三": {"甲栏": "10000", "乙栏": "5", "丙栏": "20"},
+  "跨果": {"甲栏": "1", "乙栏": "5", "丙栏": "20"},
+  "例五": {"甲栏": "1", "乙栏": "5", "丙栏": "20"}
+}"#;
+const C13_VALUATIONS: &str = r#"{
+  "执甲": {"握力": "10", "耐温": "50"},
+  "瓷杯": {"重": "1", "刚界": "5", "温": "20"},
+  "散水": {"重": "1", "温": "20"},
+  "巨山": {"重": "10000", "刚界": "5", "温": "20"},
+  "情佩": {"重": "1", "刚界": "5", "温": "20"},
+  "他杯": {"重": "1", "刚界": "5", "温": "20"}
+}"#;
+
 #[test]
 fn p_ortho_domain_corpus_13_and_13b_and_20_text_alpha_permutations() {
     let c13 = fs::read_to_string(corpus_dir().join("13_open_precond_na_five_states.wen4"))
@@ -1072,7 +1092,11 @@ fn p_ortho_domain_corpus_13_and_13b_and_20_text_alpha_permutations() {
     let r13 = call_engine(
         &mut eng,
         10,
-        &V::object(&[("session_id", V::from("c13")), ("text", V::String(c13))]),
+        &V::object(&[
+            ("session_id", V::from("c13")),
+            ("text", V::String(c13.clone())),
+            ("valuations", json::parse(C13_VALUATIONS).unwrap()),
+        ]),
     );
     let r13b = call_engine(
         &mut eng,
@@ -1080,6 +1104,7 @@ fn p_ortho_domain_corpus_13_and_13b_and_20_text_alpha_permutations() {
         &V::object(&[
             ("session_id", V::from("c13b")),
             ("text", V::String(c13b.clone())),
+            ("valuations", json::parse(C13B_VALUATIONS).unwrap()),
         ]),
     );
 
@@ -1111,6 +1136,27 @@ fn p_ortho_domain_corpus_13_and_13b_and_20_text_alpha_permutations() {
     assert_eq!(extract_sig(&r13), expected, "C13 5-state mismatch: {r13:?}");
     assert_eq!(extract_sig(&r13b), expected, "C13b 5-state mismatch: {r13b:?}");
 
+    // The same texts with no quantities: every verdict that rested on one is `未`.
+    let unstated = vec![
+        (String::from("未"), String::from("SCALE_TERM_UNBOUND")),
+        (String::from("缺"), String::from("MISSING_CLOSURE_MEDIATOR")),
+        (String::from("未"), String::from("SCALE_TERM_UNBOUND")),
+        (String::from("未"), String::from("SCALE_TERM_UNBOUND")),
+        (String::from("悖"), String::from("ORTHOGONAL_DOMAIN_EMPTY")),
+        (String::from("未"), String::from("SCALE_TERM_UNBOUND")),
+        (String::from("未"), String::from("SCALE_TERM_UNBOUND")),
+    ];
+    // The session is reused, so this also shows that dropping the valuations drops their verdict.
+    for (session, text) in [("c13", &c13), ("c13b", &c13b)] {
+        let bare = call_engine(
+            &mut eng,
+            10,
+            &V::object(&[("session_id", V::from(session)), ("text", V::String(text.clone()))]),
+        );
+        assert_eq!(extract_sig(&bare), unstated, "{session} without quantities: {bare:?}");
+        assert_eq!(bare.str("verdict"), Some("未"));
+    }
+
     // 20 additional random α-permuted text copies of C13b!
     let base_syms = [
         "甲域", "乙域", "丙域", "甲栏", "乙栏", "丙栏", "丁栏", "戊栏", "己栏", "庚栏", "辛栏",
@@ -1125,6 +1171,7 @@ fn p_ortho_domain_corpus_13_and_13b_and_20_text_alpha_permutations() {
     let mut rng = XorShift64(0xCAFE_1313_0000_0020u64);
     for round in 0..20usize {
         let mut perm_text = c13b.clone();
+        let mut perm_valuations = String::from(C13B_VALUATIONS);
         // Assign distinct round-tagged fresh CJK+digit labels in longest-first order
         let mut pairs: Vec<(&str, String)> = base_syms
             .iter()
@@ -1144,6 +1191,7 @@ fn p_ortho_domain_corpus_13_and_13b_and_20_text_alpha_permutations() {
         pairs.sort_by(|a, b| b.0.len().cmp(&a.0.len()));
         for (orig, rep) in &pairs {
             perm_text = perm_text.replace(orig, rep);
+            perm_valuations = perm_valuations.replace(orig, rep);
         }
         let rp = call_engine(
             &mut eng,
@@ -1151,6 +1199,7 @@ fn p_ortho_domain_corpus_13_and_13b_and_20_text_alpha_permutations() {
             &V::object(&[
                 ("session_id", V::String(format!("perm_{}", round))),
                 ("text", V::String(perm_text)),
+                ("valuations", json::parse(&perm_valuations).unwrap()),
             ]),
         );
         assert_eq!(
@@ -1453,7 +1502,10 @@ fn all_16_wen4_corpus_files_and_ops_10_to_15_live_pipeline() {
             .collect();
         match file {
             "05_wall4_lift_clean.wen4" => {
-                assert_eq!(res.str("verdict"), Some("定"));
+                // Its theorem comes with proof text, and this engine checks no proof.
+                assert_eq!(res.str("verdict"), Some("未"));
+                assert_eq!(res.get("proof_checked"), Some(&V::Bool(false)));
+                assert_eq!(res.list("unchecked_claims").len(), 1);
                 assert!(codes.is_empty(), "C05 unexpected errors: {codes:?}");
             }
             "06_wall4_same_stratum_refuted.wen4" => {
@@ -1465,11 +1517,12 @@ fn all_16_wen4_corpus_files_and_ops_10_to_15_live_pipeline() {
                 assert!(codes.contains(&"E-TOTALITY-LEAK"), "C07: {codes:?}");
             }
             "09_ranked_exec_promote_yong.wen4" => {
-                assert_eq!(res.str("verdict"), Some("定"));
+                // The countdown shape is recognised; the promotion proof is not checked here.
+                assert_eq!(res.str("verdict"), Some("未"));
                 assert_eq!(
                     res.get("wall_taint").and_then(|w| w.get("has_eff")),
-                    Some(&V::Bool(false)),
-                    "C09 should discharge Eff upon lawful 用 promotion"
+                    Some(&V::Bool(true)),
+                    "C09 keeps Eff until the promotion proof is checked"
                 );
             }
             "10_chronicle_changping_grain.wen4" => {
@@ -1693,10 +1746,10 @@ fn wave4_stage_open_s1_s2_alpha_and_zi_ripple_and_frame_isolation() {
         .iter()
         .find(|f| f.str("glyph") == Some("开维"))
         .expect("C16b must emit 开维 FullGlyphDelta");
-    assert_eq!(kw16.str("verdict"), Some("定"));
-    assert_eq!(kw16b.str("verdict"), Some("定"));
-    assert_eq!(kw16.str("polarity_symbol"), Some("▲"));
-    assert_eq!(kw16b.str("polarity_symbol"), Some("▲"));
+    // The text only asserts its section, gap and gluing. Part 2 below supplies them and gets `定`.
+    assert_eq!(kw16.str("verdict"), Some("未"));
+    assert_eq!(kw16b.str("verdict"), Some("未"));
+    assert_eq!(kw16.str("polarity_symbol"), kw16b.str("polarity_symbol"));
     assert_eq!(
         kw16.get("wall_taint").and_then(|w| w.get("is_pure_s1")),
         Some(&V::Bool(true))
@@ -1705,14 +1758,14 @@ fn wave4_stage_open_s1_s2_alpha_and_zi_ripple_and_frame_isolation() {
         kw16.get("delta_change")
             .and_then(|dc| dc.get("stage_morph"))
             .and_then(|sm| sm.get("promoted_s1")),
-        Some(&V::Bool(true))
+        Some(&V::Bool(false))
     );
     assert_eq!(
         kw16b
             .get("delta_change")
             .and_then(|dc| dc.get("stage_morph"))
             .and_then(|sm| sm.get("promoted_s1")),
-        Some(&V::Bool(true))
+        Some(&V::Bool(false))
     );
 
     // 2. Direct SessionSlab check: pullback (ΔΦ), S1 vs S2-parked (Δ信), stage lineage (Δ变), ZiRipple sidechannel scan (Δ子)
@@ -1789,6 +1842,7 @@ fn wave4_stage_open_s1_s2_alpha_and_zi_ripple_and_frame_isolation() {
             gap_witness_pair: Some((String::from("甲态"), String::from("乙态"))),
             gluing_status: StageGluingStatus::Preserved,
             cover_site: None,
+            stated_only: false,
         },
     );
     assert_eq!(r_open_s1.delta.verdict, EpistemicVerdict::Ding);
@@ -1828,6 +1882,7 @@ fn wave4_stage_open_s1_s2_alpha_and_zi_ripple_and_frame_isolation() {
             gap_witness_pair: Some((String::from("丙态"), String::from("丁态"))),
             gluing_status: StageGluingStatus::Obstructed,
             cover_site: None,
+            stated_only: false,
         },
     );
     assert_eq!(r_open_s2.delta.verdict, EpistemicVerdict::Bei);
@@ -1858,6 +1913,7 @@ fn wave4_stage_open_s1_s2_alpha_and_zi_ripple_and_frame_isolation() {
             gap_witness_pair: Some((String::from("戊"), String::from("己"))),
             gluing_status: StageGluingStatus::Preserved,
             cover_site: None,
+            stated_only: false,
         },
         &slab.view(),
     );
@@ -2104,12 +2160,9 @@ fn countdown_preview_follows_the_text_and_forgets_stale_promotions() {
             .replace("步数", "次数"),
     ] {
         let view = edit(&mut eng, &text);
-        assert_eq!(
-            eff(&view),
-            Some(V::Bool(false)),
-            "{:?}",
-            view.list("error_codes")
-        );
+        // The promotion is recognised, so there is no leak. Its proof is unchecked, so Eff stays.
+        assert_eq!(eff(&view), Some(V::Bool(true)));
+        assert!(view.list("error_codes").is_empty(), "{:?}", view.list("error_codes"));
         let decl = &view.list("turing_execs")[0];
         assert_eq!(decl.str("kind"), Some("step_countdown"));
         assert_eq!(decl.get("arity"), Some(&V::number(2)));
@@ -2163,7 +2216,7 @@ fn countdown_preview_follows_the_text_and_forgets_stale_promotions() {
             "{to}"
         );
     }
-    assert_eq!(eff(&edit(&mut eng, src)), Some(V::Bool(false)));
+    assert!(edit(&mut eng, src).list("error_codes").is_empty());
 }
 
 #[test]

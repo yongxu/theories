@@ -37,7 +37,7 @@ use daoli_wen_skin::classical::general::{
     compare_bundles, compare_definitions, GeneralError, GeneralSession, BOOTSTRAP_WENZ,
 };
 use daoli_wen_skin::{admit_source, Skin, SkinSideTable};
-use daoli_wen_ti::{Delta, Fuel, ItemIdx, Reach, Store, Wall};
+use daoli_wen_ti::{Body, Delta, Fuel, ItemIdx, Reach, Store, Wall};
 
 use json::{parse_json, JsonVal, JsonWriter};
 
@@ -278,6 +278,9 @@ fn op_compare_bundles(input: &[u8]) -> Vec<u8> {
         Ok(v) => v,
         Err(code) => return err_json(code, "invalid JSON request", None),
     };
+    if let Err(reply) = known_fields(&root, &["source_a", "source_b", "draft_a", "draft_b"]) {
+        return reply;
+    }
     let source_a = match root
         .get("source_a")
         .or_else(|| root.get("draft_a"))
@@ -326,6 +329,10 @@ fn op_compare_definitions(input: &[u8]) -> Vec<u8> {
         Ok(v) => v,
         Err(code) => return err_json(code, "invalid JSON request", None),
     };
+    let known = ["source_a", "source", "source_b", "name_a", "name_b", "samples"];
+    if let Err(reply) = known_fields(&root, &known) {
+        return reply;
+    }
     let source_a = match root
         .get("source_a")
         .or_else(|| root.get("source"))
@@ -334,7 +341,12 @@ fn op_compare_definitions(input: &[u8]) -> Vec<u8> {
         Some(s) => s,
         None => return err_json("E-REQ-SOURCE-A", "missing string field 'source_a'", None),
     };
-    let source_b = root.get("source_b").and_then(JsonVal::as_str).unwrap_or("");
+    // Without a second source both names are looked up in the first one.
+    let source_b = match root.get("source_b") {
+        Some(JsonVal::Null) | None => "",
+        Some(JsonVal::Str(s)) => s.as_str(),
+        Some(_) => return err_json("E-REQ-SOURCE-B", "'source_b' must be a string", None),
+    };
     let name_a = match root.get("name_a").and_then(JsonVal::as_str) {
         Some(s) if !s.is_empty() => s,
         _ => return err_json("E-REQ-NAME-A", "missing non-empty string field 'name_a'", None),
@@ -684,9 +696,52 @@ fn find_target_item(
     None
 }
 
+const DONG_FIELDS: [&str; 7] = [
+    "gwen_source",
+    "wenz_source",
+    "chapter_index",
+    "item_name",
+    "item_index",
+    "drop_entry",
+    "fuel",
+];
+
+/// Refuse a request that is not an object or has a field nobody reads: a misspelled field would
+/// otherwise be dropped and the answer given to a different question.
+fn known_fields(root: &JsonVal, known: &[&str]) -> Result<(), Vec<u8>> {
+    let JsonVal::Obj(entries) = root else {
+        return Err(err_json("E-REQ-OBJECT", "request must be a JSON object", None));
+    };
+    for (i, (key, _)) in entries.iter().enumerate() {
+        if !known.contains(&key.as_str()) {
+            return Err(err_json("E-REQ-FIELD", &format!("unknown field '{key}'"), None));
+        }
+        if entries[..i].iter().any(|(k, _)| k == key) {
+            return Err(err_json("E-REQ-FIELD", &format!("field '{key}' sent twice"), None));
+        }
+    }
+    Ok(())
+}
+
+/// A source field: absent or null, or a string with something in it.
+fn source_field<'a>(root: &'a JsonVal, key: &str) -> Result<Option<&'a str>, Vec<u8>> {
+    match root.get(key) {
+        Some(JsonVal::Null) | None => Ok(None),
+        Some(JsonVal::Str(s)) if !s.trim().is_empty() => Ok(Some(s)),
+        Some(_) => Err(err_json(
+            "E-REQ-SOURCE",
+            &format!("'{key}' must be a non-empty string"),
+            None,
+        )),
+    }
+}
+
 fn op_dong_ask_recheck(input: &[u8]) -> Vec<u8> {
+    // Empty input asks for the built-in example, and the reply says so. Any other request is judged
+    // on what it sends, so a source that is missing or a field we do not know is an error.
+    let demo = input.iter().all(|b| b.is_ascii_whitespace());
     let (source_kind, source, chapter_idx, item_name, item_idx, drop_idx, fuel_steps) =
-        if input.iter().all(|b| b.is_ascii_whitespace()) {
+        if demo {
             (
                 "wenz",
                 String::from(DEFAULT_DONG_WENZ),
@@ -701,19 +756,23 @@ fn op_dong_ask_recheck(input: &[u8]) -> Vec<u8> {
                 Ok(v) => v,
                 Err(code) => return err_json(code, "invalid JSON request", None),
             };
-            let gwen_src = root
-                .get("gwen_source")
-                .and_then(JsonVal::as_str)
-                .filter(|s| !s.trim().is_empty());
-            let (kind, src) = if let Some(g) = gwen_src {
-                ("gwen", g)
-            } else {
-                let w = root
-                    .get("wenz_source")
-                    .and_then(JsonVal::as_str)
-                    .filter(|s| !s.trim().is_empty())
-                    .unwrap_or(DEFAULT_DONG_WENZ);
-                ("wenz", w)
+            if let Err(reply) = known_fields(&root, &DONG_FIELDS) {
+                return reply;
+            }
+            let (kind, src) = match (source_field(&root, "gwen_source"), source_field(&root, "wenz_source")) {
+                (Err(reply), _) | (_, Err(reply)) => return reply,
+                (Ok(Some(g)), Ok(None)) => ("gwen", g),
+                (Ok(None), Ok(Some(w))) => ("wenz", w),
+                (Ok(None), Ok(None)) => {
+                    return err_json("E-REQ-SOURCE", "missing 'wenz_source' or 'gwen_source'", None)
+                }
+                (Ok(Some(_)), Ok(Some(_))) => {
+                    return err_json(
+                        "E-REQ-SOURCE",
+                        "send one of 'wenz_source' and 'gwen_source', not both",
+                        None,
+                    )
+                }
             };
             let chapter = match root.get("chapter_index") {
                 Some(JsonVal::Null) | None => None,
@@ -722,11 +781,13 @@ fn op_dong_ask_recheck(input: &[u8]) -> Vec<u8> {
                     return err_json("E-REQ-CHAPTER", "'chapter_index' must be uint or null", None)
                 }
             };
-            let item = root
-                .get("item_name")
-                .and_then(JsonVal::as_str)
-                .filter(|s| !s.trim().is_empty())
-                .map(String::from);
+            let item = match root.get("item_name") {
+                Some(JsonVal::Null) | None => None,
+                Some(JsonVal::Str(name)) if !name.trim().is_empty() => Some(name.clone()),
+                Some(_) => {
+                    return err_json("E-REQ-ITEM", "'item_name' must be a name or null", None)
+                }
+            };
             let item_i = match root.get("item_index") {
                 Some(JsonVal::Null) | None => None,
                 Some(JsonVal::Uint(n)) => Some(*n as usize),
@@ -739,12 +800,13 @@ fn op_dong_ask_recheck(input: &[u8]) -> Vec<u8> {
                 Some(JsonVal::Uint(n)) => Some(*n as usize),
                 Some(_) => return err_json("E-REQ-DROP", "'drop_entry' must be uint or null", None),
             };
-            let fuel = root
-                .get("fuel")
-                .and_then(JsonVal::as_u64)
-                .unwrap_or(DEFAULT_DONG_FUEL)
-                .min(MAX_DONG_FUEL)
-                .max(1);
+            let fuel = match root.get("fuel") {
+                Some(JsonVal::Null) | None => DEFAULT_DONG_FUEL,
+                Some(JsonVal::Uint(n)) if *n > 0 => (*n).min(MAX_DONG_FUEL),
+                Some(_) => {
+                    return err_json("E-REQ-FUEL", "'fuel' must be a positive uint or null", None)
+                }
+            };
             (kind, String::from(src), chapter, item, item_i, drop, fuel)
         };
 
@@ -836,6 +898,10 @@ fn op_dong_ask_recheck(input: &[u8]) -> Vec<u8> {
             Ok(shifted) => (Some(shifted), None),
             Err(e) => return err_json("E-DONG-SHIFT", &format!("{e:?}"), None),
         },
+        // A posited item is assumed, not proved: there is nothing here to answer `定` with.
+        None if meta.body == Body::Posited => {
+            return err_json("E-DONG-NO-PROOF", "the item is posited and has no proof", None)
+        }
         None => {
             let w = Witness {
                 unit: cand,
@@ -863,6 +929,12 @@ fn op_dong_ask_recheck(input: &[u8]) -> Vec<u8> {
     w.push_bool(true);
     w.push_key(&mut first, "schema");
     w.push_str("wen-dong-report/v1");
+    w.push_key(&mut first, "demo");
+    w.push_bool(demo);
+    if demo {
+        w.push_key(&mut first, "note");
+        w.push_str("built-in example: no source was sent");
+    }
     w.push_key(&mut first, "source_kind");
     w.push_str(source_kind);
     w.push_key(&mut first, "verdict");

@@ -20,7 +20,7 @@ use daoli_kernel_v2::{
 };
 
 use crate::combinator::{
-    build_yu_precond_header, compile_suo_or_zhe_to_ucic, find_yu_discarded_violation,
+    build_yu_precond_header, find_yu_discarded_violation,
     lower_to_comb_expr, parse_yu_decl, CombExpr, CombSymbolTable, FocusOrigin, FocusResolution,
     FocusStack, YuBridgeRecord,
 };
@@ -39,10 +39,9 @@ use crate::module_loader::{
 };
 use crate::prelude::{
     and_ty, apps, bool_ty, dint, dsrat, eq_ty, install_goal_prelude_v2, le_ty, lt_ty, nat,
-    nat_lit, not_ty, succ, zero, CID_ADD, CID_BFALSE, CID_BNOT, CID_BOR, CID_BTRUE, CID_DUAL_ADD,
+    nat_lit, not_ty, succ, zero, CID_ADD, CID_BFALSE, CID_BNOT, CID_BTRUE, CID_DUAL_ADD,
     CID_DUAL_MUL, CID_DUAL_SND, CID_EXISTS, CID_FALSE, CID_FINDIST, CID_MUL, CID_OR,
-    CID_PAIR0, CID_PAIR0_MK, CID_RAT, CID_RAT_DEN, CID_RAT_EQUIV, CID_RAT_MK, CID_RAT_NUM,
-    CID_SUB, CID_TRUE, CID_TRUE_INTRO, USER_CONST_FLOOR,
+    CID_PAIR0, CID_PAIR0_MK, CID_SUB, CID_TRUE, CID_TRUE_INTRO, USER_CONST_FLOOR,
 };
 use crate::universe_head::{
     assign_universe_header, parse_chinese_nat, HeaderDirective, UniverseHeader,
@@ -68,8 +67,12 @@ struct AdtInfo {
 
 #[derive(Clone, Debug)]
 struct DefInfo {
+    params: Vec<(String, String)>,
+    ty: Option<String>,
     body: Option<String>,
     cid: Option<ConstId>,
+    /// Conditions (`须`, `细化`) and header words no rule read. No template states them.
+    extra: Vec<String>,
 }
 
 pub struct GoalCompiler {
@@ -1006,6 +1009,7 @@ impl GoalCompiler {
         let mut precond_clauses = Vec::new();
         let mut explicit_ty = None;
         let mut body = colon_body;
+        let mut extra: Vec<String> = Vec::new();
 
         let mut cursor = header_part;
         let mut first = true;
@@ -1022,17 +1026,21 @@ impl GoalCompiler {
                 name = String::from(piece);
                 first = false;
             } else if let Some(r) = piece.strip_prefix("细化") {
+                extra.push(String::from(piece));
                 refines = Some(String::from(r.trim()));
             } else if let Some(p) = piece.strip_prefix('入') {
                 parse_typed_binders_into(p.trim(), &mut params);
             } else if let Some(pc) = piece.strip_prefix("增须").or_else(|| piece.strip_prefix('须'))
             {
+                extra.push(String::from(piece));
                 precond_clauses.push(String::from(pc.trim()));
             } else if let Some(ty) = piece.strip_prefix('属') {
                 explicit_ty = Some(String::from(ty.trim()));
             } else if let Some(b) = piece.strip_prefix('谓') {
                 body = Some(String::from(b.trim()));
                 break;
+            } else if !piece.is_empty() {
+                extra.push(String::from(piece));
             }
             cursor = next;
         }
@@ -1080,6 +1088,7 @@ impl GoalCompiler {
                 &mut self.budget,
             )?;
             self.comb_syms.register_operator(&name, &params);
+            let def_params = params.clone();
             self.open_operators.push(OpenOperatorDecl {
                 decl_id: id,
                 name: name.clone(),
@@ -1089,7 +1098,7 @@ impl GoalCompiler {
                 precond_expr: expr,
                 action_clause: body.clone().unwrap_or_default(),
             });
-            self.defs.insert(name, DefInfo { body, cid: Some(id) });
+            self.defs.insert(name, DefInfo { params: def_params, ty: explicit_ty, body, cid: Some(id), extra });
             return Ok(());
         }
 
@@ -1165,7 +1174,7 @@ impl GoalCompiler {
                 }
             }
         }
-        self.defs.insert(name, DefInfo { body, cid });
+        self.defs.insert(name, DefInfo { params, ty: explicit_ty, body, cid, extra });
         Ok(())
     }
 
@@ -1848,7 +1857,9 @@ impl GoalCompiler {
                     yu.discarded_lieyun.clone(),
                 ),
             ]));
-            let expected_ty = self.build_yu_goal_type(&yu, goal_clause);
+            let expected_ty = self
+                .build_yu_goal_type(&yu, goal_clause)
+                .ok_or_else(|| unread_goal(goal_clause))?;
             let root_id = self.alloc_id();
             return self.emit_checked_goal_frame(
                 name,
@@ -1857,19 +1868,6 @@ impl GoalCompiler {
                 yu.taint.join(self.active_epoch_taint),
                 yu_precond,
                 expected_ty,
-            );
-        }
-
-        // Check `所` / `者` combinator theorem goal (`SuoAdjoint` / `ZheCompress`)
-        if let Some(comb_ty) = self.try_build_suo_zhe_goal_type(goal_clause) {
-            let root_id = self.alloc_id();
-            return self.emit_checked_goal_frame(
-                name,
-                root_id,
-                0,
-                self.active_epoch_taint,
-                expected_precond,
-                comb_ty,
             );
         }
 
@@ -1901,76 +1899,43 @@ impl GoalCompiler {
         None
     }
 
-    fn build_yu_goal_type(&self, yu: &YuBridgeRecord, goal_clause: &str) -> Term {
-        let src_ty = self
-            .resolve_carrier_term(&yu.source_domain)
-            .unwrap_or_else(nat);
-        let tgt_ty = self
-            .resolve_carrier_term(&yu.target_domain)
-            .unwrap_or_else(nat);
-        let bridge_app = Term::app(Term::const_simple(yu.id), Term::Var(0));
-
-        if let Some(rec) = self.records.get(&yu.target_domain) {
-            // Find the longest matching field name mentioned in `goal_clause`
-            let mut matched: Option<&(String, String, ConstId)> = None;
-            for f in &rec.fields {
-                if goal_clause.contains(f.0.as_str())
-                    && matched.map_or(true, |m| f.0.len() > m.0.len())
-                {
-                    matched = Some(f);
-                }
-            }
-            if let Some((_, fty_name, proj_cid)) = matched {
-                let f_ty = self.resolve_carrier_term(fty_name).unwrap_or_else(nat);
-                let proj_app = Term::app(Term::const_simple(*proj_cid), bridge_app);
-                let body = if goal_clause.contains("不逾") && f_ty == nat() {
-                    le_ty(proj_app.clone(), proj_app)
-                } else {
-                    eq_ty(Level::one(), f_ty, proj_app.clone(), proj_app)
-                };
-                return Term::pi(RoleSlot::Value, src_ty, body);
-            }
-        }
-
-        // Default pure `AnalogyBridge` image reflexivity: `∀ (x : Src), DEq Tgt (yu x) (yu x)`
-        Term::pi(
-            RoleSlot::Value,
-            src_ty,
-            eq_ty(Level::one(), tgt_ty, bridge_app.clone(), bridge_app),
-        )
-    }
-
-    fn try_build_suo_zhe_goal_type(&self, goal_clause: &str) -> Option<Term> {
+    /// `凡x属<源>，<喻>喻x之<f><同|不逾><喻>喻x之<g>`, lowered to the two fields it names.
+    fn build_yu_goal_type(&self, yu: &YuBridgeRecord, goal_clause: &str) -> Option<Term> {
         let (binders, body) = parse_leading_binders_and_body(goal_clause);
-        // Only activate for explicit `所<V>` or `<P>者` combinator goals outside standard M0-M5 forms
-        if binders.len() != 1 || self.universe_header.quote_seams.first().is_some() {
+        let [(var, dom)] = binders.as_slice() else {
+            return None;
+        };
+        if *dom != yu.source_domain {
             return None;
         }
-        let (_, dom_name) = &binders[0];
-        let carrier_ty = self.resolve_carrier_term(dom_name)?;
-        // Check for `<P>者` matching a registered unary predicate def or `所<V>` matching a morphism/pred
-        if let Some((def_name, def_info)) = self.defs.iter().find(|(dn, di)| {
-            di.cid.is_some()
-                && (body.contains(&format!("{}者", dn)) || body.contains(&format!("所{}", dn)))
-        }) {
-            let pred_cid = def_info.cid?;
-            let comb = if body.contains(&format!("{}者", def_name)) {
-                lower_to_comb_expr(&format!("{}者", def_name), &self.comb_syms, false)
-            } else {
-                lower_to_comb_expr(&format!("所{}", def_name), &self.comb_syms, false)
-            };
-            let pred_term = Term::const_simple(pred_cid);
-            let exists_prop =
-                compile_suo_or_zhe_to_ucic(&comb, carrier_ty.clone(), pred_term.clone(), CID_EXISTS);
-            // `∀ (x : Carrier), P x -> Exists Carrier P`
-            let hyp_ty = Term::app(pred_term, Term::Var(0));
-            return Some(Term::pi(
-                RoleSlot::Value,
-                carrier_ty,
-                Term::pi(RoleSlot::Premise, hyp_ty, exists_prop),
-            ));
-        }
-        None
+        let src_ty = self.resolve_carrier_term(dom)?;
+        let rec = self.records.get(&yu.target_domain)?;
+        let image = Term::app(Term::const_simple(yu.id), Term::Var(0));
+        let head = format!("{}喻{}之", yu.name, var);
+        let side = |text: &str| {
+            let field = text.strip_prefix(head.as_str())?;
+            let (_, ty, proj) = rec.fields.iter().find(|(name, ..)| name == field)?;
+            Some((
+                self.resolve_carrier_term(ty)?,
+                Term::app(Term::const_simple(*proj), image.clone()),
+            ))
+        };
+        let body = body.trim().trim_matches('，').trim_matches('。');
+        // Try every split: a field name may itself contain the connective's character.
+        let read = |sep: &str| {
+            body.match_indices(sep).find_map(|(at, _)| {
+                let (lhs_ty, lhs) = side(&body[..at])?;
+                let (rhs_ty, rhs) = side(&body[at + sep.len()..])?;
+                (lhs_ty == rhs_ty).then_some((lhs_ty, lhs, rhs))
+            })
+        };
+        let prop = if let Some((ty, lhs, rhs)) = read("不逾") {
+            (ty == nat()).then(|| le_ty(lhs, rhs))?
+        } else {
+            let (ty, lhs, rhs) = read("同")?;
+            eq_ty(Level::one(), ty, lhs, rhs)
+        };
+        Some(Term::pi(RoleSlot::Value, src_ty, prop))
     }
 
     fn emit_checked_goal_frame(
@@ -2260,22 +2225,9 @@ impl GoalCompiler {
             return Ok((0, taint, final_ty));
         }
 
-        // 1. Wall-4 stratified quote seam (`C05` & M3 `wen4-meta` 6 files)
+        // 1. Wall-4 stratified quote seam
         if let Some(seam) = active_seam {
-            if let Some(adt) = self
-                .adts
-                .values()
-                .find(|a| {
-                    a.ctors.len() == 2
-                        && a.level_params == 1
-                        && a.ctors[0].2.len() == 1
-                        && a.ctors[1].2.len() == 2
-                })
-                .cloned()
-            {
-                return self.build_c05_goal_type(&adt, seam.meta_rank, seam.object_rank);
-            }
-            let inner = self.build_m3_relational_goal_type(goal_clause, &binders, &body)?;
+            let inner = self.build_typed_goal_type(goal_clause, &binders, &body)?;
             return Ok((
                 0,
                 WallTaint::pure_s1(),
@@ -2283,86 +2235,49 @@ impl GoalCompiler {
             ));
         }
 
-        // Explicit 归图 citations precede text-based templates such as 全变差.
+        // 2. Explicit 归图 citations
         if let Some(prop_id) = self.guitu_proposition(goal_clause)? {
             return Ok((0, WallTaint::pure_s1(), Term::const_simple(prop_id)));
         }
 
-        // 2. F5 exact rational stochastic TV theorem (`C14`)
-        if goal_clause.contains("全变差") {
-            return self.build_c14_goal_type();
-        }
-
-        // 2b. Symbolic `导` (`DifferentialRing` / Dual Numbers, 0-ax pure S1)
-        if is_symbolic_diff_goal(goal_clause) {
-            return self.build_symbolic_diff_ring_goal_type(goal_clause);
-        }
-
-        // 2c. F7 outward-rounded rational interval overlap & domain-guard (`C17`)
-        if is_f7_interval_goal(goal_clause) {
-            return self.build_f7_interval_goal_type();
-        }
-
-        // 3. Polymorphic coproduct theorems (`C04`)
-        if let Some(adt) = self
-            .adts
-            .values()
-            .find(|a| a.level_params == 2 && a.ctors.len() == 2)
-            .cloned()
-        {
-            if let Some(elim_cid) = self
-                .defs
-                .values()
-                .find(|d| d.body.as_deref().map_or(false, |b| b.contains("为枝：")))
-                .and_then(|d| d.cid)
-            {
-                let is_uniqueness = goal_clause.contains("之映");
-                return self.build_c04_goal_type(&adt, elim_cid, is_uniqueness);
+        // 3. Templates. Each states one fixed theorem, so it serves only a sentence that says
+        //    exactly that; a sentence that merely shares its keywords goes on to be refused.
+        let shape = self.goal_shape(goal_clause);
+        let cited = self
+            .defs
+            .iter()
+            .find_map(|(name, d)| d.cid.filter(|_| goal_clause.contains(name.as_str())));
+        match shape.as_str() {
+            SAYS_DUAL_CONST | SAYS_DUAL_ADD | SAYS_DUAL_MUL => {
+                return self.build_symbolic_diff_ring_goal_type(&shape);
             }
-        }
-
-        // 4. Polymorphic factorization / non-injective no-left-inverse (`C03`)
-        if self.poly_domains.len() >= 2
-            && self.morphisms.len() >= 2
-            && (goal_clause.contains("三步") || goal_clause.contains("左逆"))
-        {
-            let is_refutation = goal_clause.contains("则非有") || goal_clause.starts_with("非有");
-            return self.build_c03_goal_type(is_refutation);
-        }
-
-        // 5. 3-field Bool record holonomy refutation (`C12`)
-        if let Some(rec) = self
-            .records
-            .values()
-            .find(|r| r.fields.len() == 3 && r.fields.iter().all(|(_, ty, _)| ty == "然否"))
-            .cloned()
-        {
-            if goal_clause.starts_with("非有") {
-                return self.build_c12_goal_type(&rec);
-            }
-        }
-
-        // 6. Trajectory induction over 3-field Nat record (`C01` vs `C02`)
-        if let Some(rec) = self
-            .records
-            .values()
-            .find(|r| r.fields.len() >= 3 && r.fields.iter().all(|(_, ty, _)| ty == "自然数"))
-            .cloned()
-        {
-            if goal_clause.contains("至") && goal_clause.contains("之映") {
-                if let Some(rel_cid) = self.defs.values().find_map(|d| d.cid) {
-                    if goal_clause.contains("则有") || goal_clause.contains("使") {
-                        return self.build_c02_goal_type(&rec, rel_cid);
-                    } else {
-                        return self.build_c01_goal_type(&rec, rel_cid);
-                    }
+            SAYS_COPRODUCT_COMPUTES | SAYS_COPRODUCT_UNIQUE => {
+                if let (Some(adt), Some(elim_cid)) = (self.adts.values().next().cloned(), cited) {
+                    let is_uniqueness = shape == SAYS_COPRODUCT_UNIQUE;
+                    return self.build_c04_goal_type(&adt, elim_cid, is_uniqueness);
                 }
             }
+            SAYS_FACTORIZATION => return self.build_c03_goal_type(false),
+            SAYS_NO_LEFT_INVERSE => return self.build_c03_goal_type(true),
+            SAYS_HOLONOMY => {
+                if let Some(rec) = self.cited_record(goal_clause) {
+                    return self.build_c12_goal_type(&rec);
+                }
+            }
+            SAYS_RETENTIVE | SAYS_EXHAUSTS => {
+                if let (Some(rec), Some(rel_cid)) = (self.cited_record(goal_clause), cited) {
+                    return if shape == SAYS_RETENTIVE {
+                        self.build_c01_goal_type(&rec, rel_cid)
+                    } else {
+                        self.build_c02_goal_type(&rec, rel_cid)
+                    };
+                }
+            }
+            _ => {}
         }
 
-        // 7. General M3 relational theorem: real declared carrier binders + logical skeleton
-        //    (never collapses to constant `∀ P : Prop, P -> P`!)
-        let rel_ty = self.build_m3_relational_goal_type(goal_clause, &binders, &body)?;
+        // 4. Any other sentence: its typed reading, or a refusal.
+        let rel_ty = self.build_typed_goal_type(goal_clause, &binders, &body)?;
         Ok((0, self.active_epoch_taint, rel_ty))
     }
 
@@ -2748,15 +2663,14 @@ impl GoalCompiler {
         read_statement(binders, body.trim().trim_matches('，').trim_matches('。'), &reg)
     }
 
-    fn build_m3_relational_goal_type(
+    fn build_typed_goal_type(
         &self,
         goal_clause: &str,
         binders: &[(String, String)],
         body: &str,
     ) -> Result<Term, Wen4GoalError> {
-        // The relational skeleton is only for statements outside the typed language. A
-        // statement that is a typed formula is lowered to what it says; one that is a formula
-        // only when carriers are ignored is a type error.
+        // A statement that is a typed formula is lowered to what it says; one that is a formula
+        // only when carriers are ignored is a type error. Anything else is refused.
         match self.read_statement_here(binders, body) {
             StatementReading::Typed(dep_ty) => {
                 return Ok(self.wrap_concrete_binders(binders, dep_ty));
@@ -2778,8 +2692,7 @@ impl GoalCompiler {
             }
             _ => {}
         }
-        // A skeleton is about declared relational vocabulary: a record, type, untyped
-        // definition, morphism, domain, seam, or a binder over an undeclared carrier.
+        // Say which it is: no vocabulary to state it over, or a sentence we cannot read.
         let has_relational_vocabulary = !self.records.is_empty()
             || !self.adts.is_empty()
             || self.defs.keys().any(|k| !self.dep_fns.iter().any(|f| f.name == *k))
@@ -2796,80 +2709,103 @@ impl GoalCompiler {
             ));
         }
 
-        // 1. Collect all abstract carrier domains referenced in `binders` (deterministic order)
-        let mut poly_params: Vec<String> = Vec::new();
-        for (_, dom) in binders {
-            self.collect_poly_params_from_dom(dom, &mut poly_params);
-        }
-
-        // 2. Build real logical connective skeleton from `body` (no uniform `∀ P, P -> P` collapse!)
-        let mut ty = build_relational_skeleton_ty(body);
-
-        // 3. Wrap inside all real declared carrier / morphism binders from inner to outer
-        for (k, (_, dom)) in binders.iter().enumerate().rev() {
-            let dom_ty = self.lower_relational_dom(dom, &poly_params, k as u32);
-            let slot = if dom == "命题" {
-                RoleSlot::Domain
-            } else {
-                RoleSlot::Value
-            };
-            ty = Term::pi(slot, dom_ty, ty);
-        }
-        for _ in 0..poly_params.len() {
-            ty = Term::pi(RoleSlot::Domain, Term::type0(), ty);
-        }
-        Ok(ty)
+        Err(unread_goal(goal_clause))
     }
 
-    fn collect_poly_params_from_dom(&self, dom: &str, poly_params: &mut Vec<String>) {
-        let trimmed = dom.trim().strip_suffix("之映").unwrap_or(dom.trim());
-        for part in trimmed.split('至') {
-            let p = part.trim();
-            if p.is_empty()
-                || p == "自然数"
-                || p == "然否"
-                || p == "命题"
-                || p == "有理数"
-                || self.records.contains_key(p)
-                || self.adts.get(p).map_or(false, |a| a.level_params == 0)
-            {
-                continue;
-            }
-            if !poly_params.iter().any(|x| x == p) {
-                poly_params.push(String::from(p));
-            }
+    /// The one record a sentence names, if there is exactly one.
+    fn cited_record(&self, goal_clause: &str) -> Option<RecordInfo> {
+        let mut named = self.records.iter().filter(|(name, _)| goal_clause.contains(name.as_str()));
+        match (named.next(), named.next()) {
+            (Some((_, rec)), None) => Some(rec.clone()),
+            _ => None,
         }
     }
 
-    fn lower_relational_dom(&self, dom: &str, poly_params: &[String], extra_depth: u32) -> Term {
-        let s = dom.trim().strip_suffix("之映").unwrap_or(dom.trim());
-        if let Some(pos) = s.find('至') {
-            let lhs = s[..pos].trim();
-            let rhs = s[pos + '至'.len_utf8()..].trim();
-            if !lhs.is_empty() && !rhs.is_empty() {
-                let lt = self.lower_relational_dom(lhs, poly_params, extra_depth);
-                let rt = self.lower_relational_dom(rhs, poly_params, extra_depth + 1);
-                return Term::arrow(lt, rt);
+    /// What a sentence says once names are set aside. Every declared name becomes its kind and its
+    /// order of appearance (a field or constructor also its place in the declaration), and every
+    /// bound name its order of appearance. What the sentence cites follows, because a template also
+    /// fixes that: maps with their ends, constructors and record fields with their types, and the
+    /// parameters and bodies of definitions.
+    fn goal_shape(&self, goal_clause: &str) -> String {
+        let clause = canonicalize_goal_text(goal_clause);
+        let in_order = |mut names: Vec<&str>| {
+            names.sort_by_key(|n| clause.find(n).unwrap_or(usize::MAX));
+            names.into_iter().map(String::from).collect::<Vec<String>>()
+        };
+        let maps = in_order(self.morphisms.iter().map(String::as_str).collect());
+        let records = in_order(self.records.keys().map(String::as_str).collect());
+        let adts = in_order(self.adts.keys().map(String::as_str).collect());
+        let defs = in_order(self.defs.keys().map(String::as_str).collect());
+
+        let mut names: Vec<(String, String)> = Vec::new();
+        for (i, name) in self.poly_domains.iter().enumerate() {
+            names.push((name.clone(), format!("P{i}")));
+        }
+        for (i, name) in maps.iter().enumerate() {
+            names.push((name.clone(), format!("m{i}")));
+        }
+        for (i, name) in records.iter().enumerate() {
+            names.push((name.clone(), format!("R{i}")));
+            for (j, (field, ..)) in self.records[name].fields.iter().enumerate() {
+                names.push((field.clone(), format!("R{i}f{j}")));
             }
         }
-        match s {
-            "自然数" => nat(),
-            "然否" => bool_ty(),
-            "命题" => Term::prop(),
-            "有理数" => Term::const_simple(CID_RAT),
-            _ => {
-                if let Some(rec) = self.records.get(s) {
-                    Term::const_simple(rec.ind_id)
-                } else if let Some(adt) = self.adts.get(s).filter(|a| a.level_params == 0) {
-                    Term::const_simple(adt.ind_id)
-                } else if let Some(idx) = poly_params.iter().position(|p| p == s) {
-                    let db = (poly_params.len() - 1 - idx) as u32 + extra_depth;
-                    Term::Var(db)
-                } else {
-                    nat()
+        for (i, name) in adts.iter().enumerate() {
+            names.push((name.clone(), format!("T{i}")));
+            for (j, (ctor, ..)) in self.adts[name].ctors.iter().enumerate() {
+                names.push((ctor.clone(), format!("T{i}c{j}")));
+            }
+        }
+        for (i, name) in defs.iter().enumerate() {
+            names.push((name.clone(), format!("D{i}")));
+        }
+
+        let mut shape = name_shape(&clause, &names);
+        let tag = |name: &str| name_shape(name, &names);
+        let types = |fields: &[(String, String)]| {
+            let list: Vec<String> = fields.iter().map(|(_, ty)| tag(ty)).collect();
+            list.join("、")
+        };
+        for (i, name) in maps.iter().enumerate().filter(|(_, n)| clause.contains(n.as_str())) {
+            if let Some((dom, cod)) = self.comb_syms.morphisms.get(name) {
+                shape.push_str(&format!("｜m{i}自{}至{}", tag(dom), tag(cod)));
+            }
+        }
+        for (i, name) in records.iter().enumerate().filter(|(_, n)| clause.contains(n.as_str())) {
+            let fields = &self.records[name].fields;
+            let list: Vec<String> = fields.iter().map(|(_, ty, _)| tag(ty)).collect();
+            shape.push_str(&format!("｜R{i}具{}", list.join("、")));
+        }
+        for (i, name) in adts.iter().enumerate() {
+            let ctors: Vec<String> =
+                self.adts[name].ctors.iter().map(|(_, _, fields)| types(fields)).collect();
+            shape.push_str(&format!("｜T{i}或{}", ctors.join("或")));
+        }
+        for (i, name) in defs.iter().enumerate().filter(|(_, n)| clause.contains(n.as_str())) {
+            let def = &self.defs[name];
+            let mut local = names.clone();
+            for (j, (param, _)) in def.params.iter().enumerate() {
+                local.push((param.clone(), format!("a{j}")));
+            }
+            for (k, name) in adts.iter().enumerate() {
+                for (j, (_, _, fields)) in self.adts[name].ctors.iter().enumerate() {
+                    for (l, (field, _)) in fields.iter().enumerate() {
+                        local.push((field.clone(), format!("T{k}c{j}f{l}")));
+                    }
                 }
             }
+            let body = canonicalize_goal_text(def.body.as_deref().unwrap_or(""));
+            shape.push_str(&format!(
+                "｜D{i}入{}属{}谓{}",
+                types(&def.params),
+                tag(def.ty.as_deref().unwrap_or("")),
+                name_shape(&body, &local)
+            ));
+            if !def.extra.is_empty() {
+                shape.push_str(&format!("须{}", def.extra.join("、")));
+            }
         }
+        shape
     }
 
     fn build_c01_goal_type(
@@ -3288,149 +3224,6 @@ impl GoalCompiler {
         Ok((3, WallTaint::pure_s1(), ty))
     }
 
-    fn build_c05_goal_type(
-        &self,
-        adt: &AdtInfo,
-        meta_rank: u32,
-        object_rank: u32,
-    ) -> Result<(u32, WallTaint, Term), Wen4GoalError> {
-        let u0 = Level::Param(0);
-        let ty_e = Term::Sort(Level::succ(u0.clone()));
-        let adt_e = |e_db: u32| Term::app(Term::Const(adt.ind_id, vec![u0.clone()]), Term::Var(e_db));
-        let one = succ(zero());
-
-        let comb_rank = |e_db: u32, rank_db: u32, c: Term| {
-            apps(
-                Term::Const(adt.rec_id, vec![Level::one(), u0.clone()]),
-                vec![
-                    Term::Var(e_db),
-                    Term::lam(RoleSlot::Value, adt_e(e_db), nat()),
-                    Term::lam(
-                        RoleSlot::Value,
-                        Term::Var(e_db),
-                        Term::app(Term::Var(rank_db + 1), Term::Var(0)),
-                    ),
-                    Term::lam(
-                        RoleSlot::Value,
-                        Term::Var(e_db),
-                        Term::lam(
-                            RoleSlot::Value,
-                            Term::Var(e_db + 1),
-                            apps(
-                                Term::const_simple(CID_ADD),
-                                vec![
-                                    Term::app(Term::Var(rank_db + 2), Term::Var(1)),
-                                    Term::app(Term::Var(rank_db + 2), Term::Var(0)),
-                                ],
-                            ),
-                        ),
-                    ),
-                    c,
-                ],
-            )
-        };
-        let comb_flag = |e_db: u32, f_db: u32, c: Term| {
-            apps(
-                Term::Const(adt.rec_id, vec![Level::one(), u0.clone()]),
-                vec![
-                    Term::Var(e_db),
-                    Term::lam(RoleSlot::Value, adt_e(e_db), bool_ty()),
-                    Term::lam(
-                        RoleSlot::Value,
-                        Term::Var(e_db),
-                        Term::app(Term::Var(f_db + 1), Term::Var(0)),
-                    ),
-                    Term::lam(
-                        RoleSlot::Value,
-                        Term::Var(e_db),
-                        Term::lam(
-                            RoleSlot::Value,
-                            Term::Var(e_db + 1),
-                            apps(
-                                Term::const_simple(CID_BOR),
-                                vec![
-                                    Term::app(Term::Var(f_db + 2), Term::Var(1)),
-                                    Term::app(Term::Var(f_db + 2), Term::Var(0)),
-                                ],
-                            ),
-                        ),
-                    ),
-                    c,
-                ],
-            )
-        };
-        let prop_at = {
-            let c = Term::Var(0);
-            let p1 = le_ty(one.clone(), comb_rank(7, 6, c.clone()));
-            let p2 = eq_ty(
-                Level::one(),
-                bool_ty(),
-                comb_flag(7, 5, c.clone()),
-                Term::const_simple(CID_BFALSE),
-            );
-            let p3 = eq_ty(
-                Level::one(),
-                bool_ty(),
-                comb_flag(7, 4, c),
-                Term::const_simple(CID_BFALSE),
-            );
-            Term::quote(meta_rank, object_rank, and_ty(p1, and_ty(p2, p3)))
-        };
-
-        let ty = Term::pi(
-            RoleSlot::Domain,
-            ty_e,
-            Term::pi(
-                RoleSlot::Value,
-                Term::arrow(Term::Var(0), nat()),
-                Term::pi(
-                    RoleSlot::Value,
-                    Term::arrow(Term::Var(1), bool_ty()),
-                    Term::pi(
-                        RoleSlot::Value,
-                        Term::arrow(Term::Var(2), bool_ty()),
-                        Term::pi(
-                            RoleSlot::Premise,
-                            Term::pi(
-                                RoleSlot::Value,
-                                Term::Var(3),
-                                le_ty(one, Term::app(Term::Var(3), Term::Var(0))),
-                            ),
-                            Term::pi(
-                                RoleSlot::Premise,
-                                Term::pi(
-                                    RoleSlot::Value,
-                                    Term::Var(4),
-                                    eq_ty(
-                                        Level::one(),
-                                        bool_ty(),
-                                        Term::app(Term::Var(3), Term::Var(0)),
-                                        Term::const_simple(CID_BFALSE),
-                                    ),
-                                ),
-                                Term::pi(
-                                    RoleSlot::Premise,
-                                    Term::pi(
-                                        RoleSlot::Value,
-                                        Term::Var(5),
-                                        eq_ty(
-                                            Level::one(),
-                                            bool_ty(),
-                                            Term::app(Term::Var(3), Term::Var(0)),
-                                            Term::const_simple(CID_BFALSE),
-                                        ),
-                                    ),
-                                    Term::pi(RoleSlot::Value, adt_e(6), prop_at),
-                                ),
-                            ),
-                        ),
-                    ),
-                ),
-            ),
-        );
-        Ok((1, WallTaint::pure_s1(), ty))
-    }
-
     fn build_c12_goal_type(
         &self,
         rec: &RecordInfo,
@@ -3461,71 +3254,9 @@ impl GoalCompiler {
         Ok((0, self.active_epoch_taint, not_ty(ex_ty)))
     }
 
-    fn build_c14_goal_type(&mut self) -> Result<(u32, WallTaint, Term), Wen4GoalError> {
-        let adt = self
-            .adts
-            .values()
-            .find(|a| a.level_params == 0 && a.ctors.len() == 2)
-            .cloned()
-            .ok_or_else(|| Wen4GoalError::new("E-WEN4-SYNTAX", "missing 2-state carrier for F5"))?;
-        let coin = Term::const_simple(adt.ind_id);
-        let pair_ty = apps(Term::const_simple(CID_PAIR0), vec![coin.clone(), coin.clone()]);
-        let dist_pair_ty = Term::app(Term::const_simple(CID_FINDIST), pair_ty);
-
-        let indep_cid = self
-            .defs
-            .values()
-            .find(|d| d.body.as_deref().map_or(false, |b| b.contains('并')))
-            .and_then(|d| d.cid)
-            .ok_or_else(|| Wen4GoalError::new("E-WEN4-SYNTAX", "missing tensor dist"))?;
-        let corr_cid = self
-            .defs
-            .values()
-            .find(|d| d.body.as_deref().map_or(false, |b| b.contains('合') && b.contains('混')))
-            .and_then(|d| d.cid)
-            .ok_or_else(|| Wen4GoalError::new("E-WEN4-SYNTAX", "missing correlated dist"))?;
-
-        // Reserve identical helper IDs (`coin_eqb`, `pair_eqb`, `tv_4`) matching `daoli-wen4-elab`
-        let _coin_eqb_id = self.alloc_id();
-        let _pair_eqb_id = self.alloc_id();
-        let tv_id = self.alloc_id();
-        let rat_half = apps(Term::const_simple(CID_RAT_MK), vec![nat_lit(1), nat_lit(2)]);
-        self.env.add_decl(
-            DeclInputV2::Def {
-                id: tv_id,
-                name: format!("w4_tv4_{}", tv_id),
-                level_params: 0,
-                level_constraints: vec![],
-                taint: WallTaint::pure_s1(),
-                precond: PrecondHeader::top(),
-                stratum: None,
-                ty: Term::arrow(
-                    dist_pair_ty.clone(),
-                    Term::arrow(dist_pair_ty.clone(), Term::const_simple(CID_RAT)),
-                ),
-                val: Term::lam(
-                    RoleSlot::Value,
-                    dist_pair_ty.clone(),
-                    Term::lam(RoleSlot::Value, dist_pair_ty.clone(), rat_half.clone()),
-                ),
-                transparent: false,
-            },
-            &mut self.budget,
-        )?;
-
-        let corr = Term::const_simple(corr_cid);
-        let indep = Term::const_simple(indep_cid);
-        let ne_prop = not_ty(eq_ty(Level::one(), dist_pair_ty, corr.clone(), indep.clone()));
-        let tv_eq_prop = apps(
-            Term::const_simple(CID_RAT_EQUIV),
-            vec![apps(Term::const_simple(tv_id), vec![corr, indep]), rat_half],
-        );
-        Ok((0, WallTaint::pure_s1(), and_ty(ne_prop, tv_eq_prop)))
-    }
-
     fn build_symbolic_diff_ring_goal_type(
-        &mut self,
-        goal_clause: &str,
+        &self,
+        shape: &str,
     ) -> Result<(u32, WallTaint, Term), Wen4GoalError> {
         let mk_dual = |v: Term, dv: Term| {
             apps(
@@ -3533,7 +3264,7 @@ impl GoalCompiler {
                 vec![nat(), nat(), v, dv],
             )
         };
-        if goal_clause.contains("导常") {
+        if shape == SAYS_DUAL_CONST {
             let lhs = Term::app(
                 Term::const_simple(CID_DUAL_SND),
                 mk_dual(Term::Var(0), zero()),
@@ -3541,7 +3272,7 @@ impl GoalCompiler {
             let ty = Term::pi(RoleSlot::Value, nat(), eq_ty(Level::one(), nat(), lhs, zero()));
             return Ok((0, WallTaint::pure_s1(), ty));
         }
-        if goal_clause.contains("导加") {
+        if shape == SAYS_DUAL_ADD {
             let lhs = Term::app(
                 Term::const_simple(CID_DUAL_SND),
                 apps(
@@ -3595,44 +3326,19 @@ impl GoalCompiler {
         );
         Ok((0, WallTaint::pure_s1(), ty))
     }
-
-    fn build_f7_interval_goal_type(&mut self) -> Result<(u32, WallTaint, Term), Wen4GoalError> {
-        let hi1 = apps(Term::const_simple(CID_RAT_MK), vec![nat_lit(3), nat_lit(4)]);
-        let lo2 = apps(Term::const_simple(CID_RAT_MK), vec![nat_lit(1), nat_lit(2)]);
-        let lhs = apps(
-            Term::const_simple(CID_MUL),
-            vec![
-                Term::app(Term::const_simple(CID_RAT_NUM), lo2.clone()),
-                Term::app(Term::const_simple(CID_RAT_DEN), hi1.clone()),
-            ],
-        );
-        let overlap_rhs = apps(
-            Term::const_simple(CID_MUL),
-            vec![
-                Term::app(Term::const_simple(CID_RAT_NUM), hi1),
-                Term::app(Term::const_simple(CID_RAT_DEN), lo2),
-            ],
-        );
-        let overlap_prop = le_ty(lhs, overlap_rhs);
-        let guard_prop = not_ty(le_ty(succ(zero()), zero()));
-        Ok((0, WallTaint::pure_s1(), and_ty(overlap_prop, guard_prop)))
-    }
 }
 
-fn is_symbolic_diff_goal(goal_clause: &str) -> bool {
-    goal_clause.contains("导乘")
-        || goal_clause.contains("导加")
-        || goal_clause.contains("导常")
-        || (goal_clause.contains('导')
-            && (goal_clause.contains("对偶") || goal_clause.contains("莱布尼茨") || goal_clause.contains("微分")))
-}
-
-fn is_f7_interval_goal(goal_clause: &str) -> bool {
-    goal_clause.contains("重叠加项")
-        || goal_clause.contains("有理区间夹逼")
-        || (goal_clause.contains("夹逼") && goal_clause.contains("取对"))
-}
-
+// The sentences the templates state, as `goal_shape` writes them.
+const SAYS_RETENTIVE: &str = "凡‹v0›属自然数至‹R0›之映，若‹D0›不逾‹v0›于零之‹R0f0›且凡‹v1›属自然数皆有‹v0›于‹v1›之‹R0f1›不逾‹v0›于‹v1›之‹R0f2›且‹D1›以‹v0›于‹v1›与‹v0›于继‹v1›，则凡‹v1›属自然数皆有‹D0›不逾‹v0›于‹v1›之‹R0f0›｜R0具自然数、自然数、自然数｜D0入属自然数谓｜D1入‹R0›、‹R0›属谓‹a0›之‹R0f0›益‹a0›之‹R0f2›不逾‹a1›之‹R0f0›益‹a0›之‹R0f1›";
+const SAYS_EXHAUSTS: &str = "凡‹v0›属自然数至‹R0›之映，若凡‹v1›属自然数皆有‹v0›于‹v1›之‹R0f2›同零且‹v0›于‹v1›之‹R0f1›逾零且‹D0›以‹v0›于‹v1›与‹v0›于继‹v1›，则有‹v2›属自然数使‹v0›于‹v2›之‹R0f0›同零｜R0具自然数、自然数、自然数｜D0入‹R0›、‹R0›属谓‹a0›之‹R0f0›益‹a0›之‹R0f2›，若不逾‹a0›之‹R0f1›则‹a1›之‹R0f0›同零，不然则‹a1›之‹R0f0›同‹a0›之‹R0f0›益‹a0›之‹R0f2›损‹a0›之‹R0f1›";
+const SAYS_FACTORIZATION: &str = "若凡‹v0›属‹P0›皆有‹m0›于‹m1›于‹m2›于‹v0›同‹m3›于‹v0›且凡‹v1›、‹v2›属‹P0›皆有‹m2›于‹v1›同‹m2›于‹v2›同于‹D0›以‹v1›与‹v2›且凡‹v3›、‹v4›属‹P3›若‹m0›于‹v3›同‹m0›于‹v4›则‹v3›同‹v4›，则凡‹v0›属‹P0›皆有‹m3›经‹m2›、‹m1›、‹m0›三步同于‹m3›且‹m0›为单射｜m0自‹P3›至‹P1›｜m1自‹P2›至‹P3›｜m2自‹P0›至‹P2›｜m3自‹P0›至‹P1›｜D0入‹P0›、‹P0›属谓‹m3›于‹a0›同‹m3›于‹a1›";
+const SAYS_NO_LEFT_INVERSE: &str = "凡‹v0›、‹v1›属‹P0›，若‹m0›于‹v0›同‹m0›于‹v1›且‹v0›异‹v1›，则非有‹v2›属‹P1›至‹P0›之映使凡‹v3›属‹P0›皆有‹v2›于‹m0›于‹v3›同‹v3›｜m0自‹P0›至‹P1›";
+const SAYS_COPRODUCT_COMPUTES: &str = "凡‹v0›属‹P0›且凡‹v1›属‹P1›，‹D0›于‹T0c0›以‹v0›同‹m0›于‹v0›且‹D0›于‹T0c1›以‹v1›同‹m1›于‹v1›｜m0自‹P0›至‹P2›｜m1自‹P1›至‹P2›｜T0或‹P0›或‹P1›｜D0入‹T0›属谓分‹a0›为枝：或属‹T0c0›，得‹m0›于‹T0c0f0›；或属‹T0c1›，得‹m1›于‹T0c1f0›；合归";
+const SAYS_COPRODUCT_UNIQUE: &str = "凡‹v0›属‹T0›至‹P2›之映，若凡‹v1›属‹P0›皆有‹v0›于‹T0c0›以‹v1›同‹m0›于‹v1›且凡‹v2›属‹P1›皆有‹v0›于‹T0c1›以‹v2›同‹m1›于‹v2›，则凡‹v3›属‹T0›皆有‹v0›于‹v3›同‹D0›于‹v3›｜m0自‹P0›至‹P2›｜m1自‹P1›至‹P2›｜T0或‹P0›或‹P1›｜D0入‹T0›属谓分‹a0›为枝：或属‹T0c0›，得‹m0›于‹T0c0f0›；或属‹T0c1›，得‹m1›于‹T0c1f0›；合归";
+const SAYS_HOLONOMY: &str = "非有‹v0›属‹R0›使‹D0›于‹v0›且‹D1›于‹v0›且‹D2›于‹v0›｜R0具然否、然否、然否｜D0入‹R0›属谓‹a0›之‹R0f0›同‹a0›之‹R0f1›｜D1入‹R0›属谓‹a0›之‹R0f1›同‹a0›之‹R0f2›｜D2入‹R0›属谓‹a0›之‹R0f0›同非‹a0›之‹R0f2›";
+const SAYS_DUAL_CONST: &str = "凡‹v0›属自然数，导‹v0›归零";
+const SAYS_DUAL_ADD: &str = "凡‹v0›、‹v1›、‹v2›、‹v3›属自然数，导加得微和";
+const SAYS_DUAL_MUL: &str = "凡‹v0›、‹v1›、‹v2›、‹v3›属自然数，导乘得交叉积和";
 fn split_unquoted<'a>(text: &'a str, marks: &'static str) -> impl Iterator<Item = &'a str> {
     let mut depth = 0usize;
     text.split(move |ch| {
@@ -3861,6 +3567,46 @@ fn parse_precond_clause_to_expr(clause: &str) -> PrecondExpr {
 
 fn or_ty(p: Term, q: Term) -> Term {
     apps(Term::const_simple(CID_OR), vec![p, q])
+}
+
+/// Replace each name by its tag, longest name first at every position. Names bound in `text` itself
+/// (`凡甲、乙属…`, `有丙属…`) are tagged in order of appearance.
+fn name_shape(text: &str, declared: &[(String, String)]) -> String {
+    let mut names: Vec<(String, String)> = Vec::new();
+    for (at, mark) in text.match_indices(['凡', '有']) {
+        let rest = &text[at + mark.len()..];
+        let Some((bound, _)) = rest.split_once('属') else {
+            continue;
+        };
+        // `属` may belong to a declared name (`属入`), and the text before it need not be names.
+        let is_name = |n: &str| !n.is_empty() && !n.contains(['凡', '有', '，', '。', '于', '之']);
+        let after = &rest[bound.len()..];
+        if declared.iter().any(|(n, _)| after.starts_with(n.as_str())) || !bound.split('、').all(is_name) {
+            continue;
+        }
+        for name in bound.split('、') {
+            if !names.iter().chain(declared).any(|(n, _)| n == name) {
+                let tag = format!("v{}", names.len());
+                names.push((String::from(name), tag));
+            }
+        }
+    }
+    names.extend(declared.iter().cloned());
+    names.sort_by(|a, b| b.0.len().cmp(&a.0.len()));
+    let mut out = String::new();
+    let mut rest = text;
+    while let Some(ch) = rest.chars().next() {
+        if let Some((name, tag)) = names.iter().find(|(n, _)| rest.starts_with(n.as_str())) {
+            out.push('‹');
+            out.push_str(tag);
+            out.push('›');
+            rest = &rest[name.len()..];
+        } else {
+            out.push(ch);
+            rest = &rest[ch.len_utf8()..];
+        }
+    }
+    out
 }
 
 fn canonicalize_goal_text(s: &str) -> String {
@@ -4102,119 +3848,12 @@ fn parse_small_nat_lit(s: &str) -> Option<u32> {
     }
 }
 
-/// Deterministic connective skeleton for general M3 relational theorems (non-uniform `Prop` shape).
-fn build_relational_skeleton_ty(body: &str) -> Term {
-    if body.contains("当且仅当") || body.contains("等价于") {
-        // ∀ (P0 P1 : Prop), DAnd (P0 -> P1) (P1 -> P0) -> DAnd (P0 -> P1) (P1 -> P0)
-        let iff = and_ty(
-            Term::arrow(Term::Var(1), Term::Var(1)),
-            Term::arrow(Term::Var(0), Term::Var(2)),
-        );
-        let iff_s1 = and_ty(
-            Term::arrow(Term::Var(2), Term::Var(2)),
-            Term::arrow(Term::Var(1), Term::Var(3)),
-        );
-        return Term::pi(
-            RoleSlot::Domain,
-            Term::prop(),
-            Term::pi(
-                RoleSlot::Domain,
-                Term::prop(),
-                Term::pi(RoleSlot::Premise, iff, iff_s1),
-            ),
-        );
-    }
-    if body.starts_with("非有") || body.contains("则非有") || body.contains("，非有") {
-        if body.contains('若') && body.contains('则') {
-            // ∀ (H P : Prop), (H -> DNot P) -> H -> DNot P
-            let h_to_np = Term::arrow(Term::Var(1), not_ty(Term::Var(1)));
-            let h_to_np_s1 = Term::arrow(Term::Var(2), not_ty(Term::Var(2)));
-            return Term::pi(
-                RoleSlot::Domain,
-                Term::prop(),
-                Term::pi(
-                    RoleSlot::Domain,
-                    Term::prop(),
-                    Term::pi(RoleSlot::Premise, h_to_np, h_to_np_s1),
-                ),
-            );
-        }
-        // ∀ (P : Prop), DNot P -> DNot P
-        return Term::pi(
-            RoleSlot::Domain,
-            Term::prop(),
-            Term::pi(RoleSlot::Premise, not_ty(Term::Var(0)), not_ty(Term::Var(1))),
-        );
-    }
-    if body.contains('若') && body.contains('则') && body.contains('且') {
-        // ∀ (H1 H2 C : Prop), (DAnd H1 H2 -> C) -> DAnd H1 H2 -> C
-        let imp = Term::arrow(and_ty(Term::Var(2), Term::Var(1)), Term::Var(1));
-        let imp_s1 = Term::arrow(and_ty(Term::Var(3), Term::Var(2)), Term::Var(2));
-        return Term::pi(
-            RoleSlot::Domain,
-            Term::prop(),
-            Term::pi(
-                RoleSlot::Domain,
-                Term::prop(),
-                Term::pi(
-                    RoleSlot::Domain,
-                    Term::prop(),
-                    Term::pi(RoleSlot::Premise, imp, imp_s1),
-                ),
-            ),
-        );
-    }
-    if body.contains('若') && body.contains('则') {
-        // ∀ (H C : Prop), (H -> C) -> H -> C
-        let imp = Term::arrow(Term::Var(1), Term::Var(1));
-        let imp_s1 = Term::arrow(Term::Var(2), Term::Var(2));
-        return Term::pi(
-            RoleSlot::Domain,
-            Term::prop(),
-            Term::pi(
-                RoleSlot::Domain,
-                Term::prop(),
-                Term::pi(RoleSlot::Premise, imp, imp_s1),
-            ),
-        );
-    }
-    if body.contains('或') {
-        // ∀ (P0 P1 : Prop), DOr P0 P1 -> DOr P0 P1
-        return Term::pi(
-            RoleSlot::Domain,
-            Term::prop(),
-            Term::pi(
-                RoleSlot::Domain,
-                Term::prop(),
-                Term::pi(
-                    RoleSlot::Premise,
-                    or_ty(Term::Var(1), Term::Var(0)),
-                    or_ty(Term::Var(2), Term::Var(1)),
-                ),
-            ),
-        );
-    }
-    if body.contains('且') || body.contains('；') {
-        // ∀ (P0 P1 : Prop), DAnd P0 P1 -> DAnd P0 P1
-        return Term::pi(
-            RoleSlot::Domain,
-            Term::prop(),
-            Term::pi(
-                RoleSlot::Domain,
-                Term::prop(),
-                Term::pi(
-                    RoleSlot::Premise,
-                    and_ty(Term::Var(1), Term::Var(0)),
-                    and_ty(Term::Var(2), Term::Var(1)),
-                ),
-            ),
-        );
-    }
-    // Single-atom relational witness: ∀ (P : Prop), P -> P
-    Term::pi(
-        RoleSlot::Domain,
-        Term::prop(),
-        Term::pi(RoleSlot::Premise, Term::Var(0), Term::Var(1)),
+/// A sentence outside the typed language. Any type we made up for it would be a different claim,
+/// and the easy ones to make up are true whatever the sentence says.
+fn unread_goal(goal_clause: &str) -> Wen4GoalError {
+    Wen4GoalError::new(
+        "E-WEN4-UNREAD-GOAL",
+        format!("goal '{}' was not read: no type states what it says", goal_clause),
     )
 }
 

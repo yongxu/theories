@@ -26,7 +26,7 @@ use crate::coprod_cover::{
 };
 use crate::precond::{
     adjudicate_precond, BridgeMorphism, FieldVal, ObjectVal, PrecondEvalCtx, PrecondNode,
-    YuanStance,
+    PrecondOutcome, YuanStance,
 };
 use crate::sealed_slab::{
     sealed_slab::ReadOnlyStateView, ChronicleRecord, ClaimRecord, DeltaChangeAccount,
@@ -290,6 +290,8 @@ pub enum GlyphAction {
         gap_witness_pair: Option<(String, String)>,
         gluing_status: StageGluingStatus,
         cover_site: Option<CoverSiteInput>,
+        /// Section, gap and gluing are the author's words, and nothing checked them.
+        stated_only: bool,
     },
 }
 
@@ -574,30 +576,16 @@ pub fn propose_delta(action: &GlyphAction, view: &ReadOnlyStateView<'_>) -> Prop
         } => {
             let bridge = world.bridges.iter().find(|b| b.name == *bridge_name);
             let src_obj = world.objects.get(src_name);
+            // A bridge carries only an object that was declared in the domain it starts from.
+            let carried = matches!((bridge, src_obj), (Some(b), Some(s)) if s.domain == b.src_domain);
             let mut new_obj = match (bridge, src_obj) {
-                (Some(b), Some(s)) => {
+                (Some(b), Some(s)) if carried => {
                     let mut o = s.clone();
                     o.name = dst_name.clone();
                     if b.src_domain != b.dst_domain {
                         o.bridged_from = Some((b.name.clone(), s.domain.clone()));
                         o.domain = b.dst_domain.clone();
-                        // Cross-domain projection materializes into target domain with default feasible fields
-                        // if not already present on the carrier.
-                        if let Some(target_schema) = world.domains.get(&b.dst_domain) {
-                            for f in &target_schema.fields {
-                                o.fields
-                                    .entry(f.clone())
-                                    .or_insert_with(|| FieldVal::Rat(BigRat::one()));
-                            }
-                        }
                     }
-                    if let Some((mf, mv)) = &b.mediator_field {
-                        o.fields.insert(mf.clone(), FieldVal::Rat(mv.clone()));
-                    }
-                    o
-                }
-                (Some(b), None) => {
-                    let mut o = ObjectVal::new(dst_name.clone(), b.dst_domain.clone());
                     if let Some((mf, mv)) = &b.mediator_field {
                         o.fields.insert(mf.clone(), FieldVal::Rat(mv.clone()));
                     }
@@ -605,7 +593,7 @@ pub fn propose_delta(action: &GlyphAction, view: &ReadOnlyStateView<'_>) -> Prop
                 }
                 _ => ObjectVal::new(dst_name.clone(), String::from("未知域")),
             };
-            if new_obj.bridged_from.is_none() {
+            if carried && new_obj.bridged_from.is_none() {
                 if let Some(b) = bridge {
                     if b.src_domain != b.dst_domain {
                         new_obj.bridged_from = Some((b.name.clone(), b.src_domain.clone()));
@@ -654,7 +642,11 @@ pub fn propose_delta(action: &GlyphAction, view: &ReadOnlyStateView<'_>) -> Prop
                 } else {
                     InfoPolarity::RefineSplit
                 },
-                verdict: EpistemicVerdict::Ding,
+                verdict: if carried {
+                    EpistemicVerdict::Ding
+                } else {
+                    EpistemicVerdict::Wei
+                },
                 footprint: WriteFootprint::empty()
                     .with_root(StateRootSlot::EnvRoot)
                     .with_root(StateRootSlot::GoalRoot),
@@ -669,6 +661,7 @@ pub fn propose_delta(action: &GlyphAction, view: &ReadOnlyStateView<'_>) -> Prop
                 delta_info: DeltaInfoAccount {
                     wall_before,
                     wall_after: wall_before,
+                    error_code: (!carried).then(|| String::from("BRIDGE_SOURCE_UNDECLARED")),
                     notes: vec![if is_cross {
                         format!("经显式跨域映桥 {} 投影并纤 ▼", bridge_name)
                     } else {
@@ -707,7 +700,7 @@ pub fn propose_delta(action: &GlyphAction, view: &ReadOnlyStateView<'_>) -> Prop
                 } else {
                     bound_objects.insert(
                         slot.clone(),
-                        ObjectVal::new(obj_name.clone(), String::from("未声明域")),
+                        ObjectVal::new(obj_name.clone(), String::from(crate::precond::UNDECLARED_DOMAIN)),
                     );
                 }
             }
@@ -724,14 +717,19 @@ pub fn propose_delta(action: &GlyphAction, view: &ReadOnlyStateView<'_>) -> Prop
                 yuan_stances: world.yuan_stances.clone(),
             };
 
-            let outcome = adjudicate_precond(&world.precond_dag, fiber_id, &ctx);
+            // An operator nobody declared has no precondition to pass: `未`, never `定`.
+            let outcome = if op_def.is_some() {
+                adjudicate_precond(&world.precond_dag, fiber_id, &ctx)
+            } else {
+                PrecondOutcome::unjudged(fiber_id, "OPERATOR_UNDECLARED")
+            };
             let verdict = outcome.physical_verdict;
             let has_yuan_alert = outcome.yuan_s3_alert.is_some();
             let used_cross_bridge = outcome.bridge_coarsening_used.is_some();
 
             let polarity = match verdict {
                 EpistemicVerdict::Bei | EpistemicVerdict::Yu => InfoPolarity::ShockConflict,
-                EpistemicVerdict::Que => InfoPolarity::ModalDefer,
+                EpistemicVerdict::Que | EpistemicVerdict::Wei => InfoPolarity::ModalDefer,
                 EpistemicVerdict::Ding if used_cross_bridge => InfoPolarity::CoarsenForget,
                 EpistemicVerdict::Ding if has_yuan_alert => InfoPolarity::ModalDefer,
                 _ => InfoPolarity::RefineSplit,
@@ -1130,7 +1128,7 @@ pub fn propose_delta(action: &GlyphAction, view: &ReadOnlyStateView<'_>) -> Prop
             let res = solve_cover_site(site);
             let polarity = match res.verdict {
                 EpistemicVerdict::Ding => InfoPolarity::RefineSplit,
-                EpistemicVerdict::Que => InfoPolarity::ModalDefer,
+                EpistemicVerdict::Que | EpistemicVerdict::Wei => InfoPolarity::ModalDefer,
                 _ => InfoPolarity::ShockConflict,
             };
             ProposedDelta {
@@ -1877,6 +1875,7 @@ pub fn propose_delta(action: &GlyphAction, view: &ReadOnlyStateView<'_>) -> Prop
             gap_witness_pair,
             gluing_status,
             cover_site,
+            stated_only,
         } => {
             let from_stage_id = world.active_stage_id;
             let to_stage_id = StageId((world.stage_lineage.len() as u32) + 1);
@@ -1980,6 +1979,7 @@ pub fn propose_delta(action: &GlyphAction, view: &ReadOnlyStateView<'_>) -> Prop
                 CoverGlueStatus::HuanZu | CoverGlueStatus::HuanLi => StageGluingStatus::Obstructed,
             };
             let promoted_s1 = !*is_yan_s2
+                && !*stated_only
                 && *section_verified
                 && gap_witness_pair.is_some()
                 && resolved_gluing == StageGluingStatus::Preserved;
@@ -2011,6 +2011,8 @@ pub fn propose_delta(action: &GlyphAction, view: &ReadOnlyStateView<'_>) -> Prop
                 )
             } else if resolved_gluing == StageGluingStatus::Obstructed {
                 (EpistemicVerdict::Bei, InfoPolarity::ShockConflict, None)
+            } else if *stated_only {
+                (EpistemicVerdict::Wei, InfoPolarity::ModalDefer, None)
             } else {
                 (EpistemicVerdict::Ding, InfoPolarity::RefineSplit, None)
             };

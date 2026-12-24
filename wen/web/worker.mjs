@@ -2535,7 +2535,7 @@ export async function createHandler(readBytes = null, options = {}) {
           wenRaw: { ok: false, code: 'E-MISSING-DCERT' },
           rust_verdict: formatMirrorVerdict('daoli_kernel_wasm', 'Frozen Rust v1.1', { ok: false, code: 'E-MISSING-DCERT' }),
           wen_verdict: formatMirrorVerdict('wen-kernel', 'Self-hosted Classical Wen', { ok: false, code: 'E-MISSING-DCERT' }),
-          agree: true,
+          agree: null, // Neither kernel ran.
           dcert_sha256: sha256WithKernel(tam.certBytes),
           dcert_bytes: tam.certBytes.length,
           dcert_hex_preview: formatHexPreview(tam.certBytes),
@@ -2548,7 +2548,7 @@ export async function createHandler(readBytes = null, options = {}) {
       .map((m) => [m.name, { digest: m.digest, sha256: m.sha256, dcert: m.dcert }]));
     const verdict = dualOk
       ? 'PROVED_DUAL_REFEREE_OK'
-      : (!mirror.agree ? 'E-DUAL-MIRROR-MISMATCH' : (mirror.rustRaw.code ?? mirror.wenRaw.code ?? 'KERNEL_REJECTED'));
+      : (mirror.agree === false ? 'E-DUAL-MIRROR-MISMATCH' : (mirror.rustRaw.code ?? mirror.wenRaw.code ?? 'KERNEL_REJECTED'));
     return {
       ok: dualOk,
       verdict,
@@ -2632,7 +2632,7 @@ export async function createHandler(readBytes = null, options = {}) {
         }
         const verdict = dualOk
           ? 'ACCEPTED'
-          : (!mirror.agree ? 'E-DUAL-MIRROR-MISMATCH' : (verifyRes.code ?? mirror.wenRaw.code ?? 'REJECTED'));
+          : (mirror.agree === false ? 'E-DUAL-MIRROR-MISMATCH' : (verifyRes.code ?? mirror.wenRaw.code ?? 'REJECTED'));
         return {
           ok: dualOk,
           mode: 'dcert',
@@ -2917,7 +2917,7 @@ export async function createHandler(readBytes = null, options = {}) {
               wenRaw: { ok: false, code: 'E-MISSING-DCERT' },
               rust_verdict: formatMirrorVerdict('daoli_kernel_wasm', 'Frozen Rust v1.1', { ok: false, code: 'E-MISSING-DCERT' }),
               wen_verdict: formatMirrorVerdict('wen-kernel', 'Self-hosted Classical Wen', { ok: false, code: 'E-MISSING-DCERT' }),
-              agree: true,
+              agree: null, // Neither kernel ran.
               dcert_sha256: sha256WithKernel(tam.certBytes),
               dcert_bytes: tam.certBytes.length,
               dcert_hex_preview: formatHexPreview(tam.certBytes),
@@ -2926,7 +2926,7 @@ export async function createHandler(readBytes = null, options = {}) {
         const dualOk = Boolean(elabRes.ok && mirror.rustRaw.ok && mirror.wenRaw.ok && mirror.agree);
         const verdict = dualOk
           ? 'PROVED_DUAL_REFEREE_OK'
-          : (!mirror.agree ? 'E-DUAL-MIRROR-MISMATCH' : (mirror.rustRaw.code ?? mirror.wenRaw.code ?? 'KERNEL_REJECTED'));
+          : (mirror.agree === false ? 'E-DUAL-MIRROR-MISMATCH' : (mirror.rustRaw.code ?? mirror.wenRaw.code ?? 'KERNEL_REJECTED'));
         return {
           ok: dualOk,
           verdict,

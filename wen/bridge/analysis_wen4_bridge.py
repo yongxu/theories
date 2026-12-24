@@ -305,7 +305,9 @@ def verify_cyclic_feedback_roundtrip(
 def verify_quantum_f6_roundtrip(*, wasm_path: str | Path | None = None) -> dict[str, Any]:
     """Verify `Q(√2, i)` F6 Lüders back-action, CHSH violation, and Petz classical-Pinsker block."""
     mode, luders = _invoke_seed_or_fallback(
-        18, {"mode": "luders_measure", "rho": "plus"}, wasm_path=wasm_path
+        18,
+        {"mode": "luders_measure", "rho": "plus", "proj0": "P0", "proj1": "P1"},
+        wasm_path=wasm_path,
     )
     checks = 0
     if luders is not None:

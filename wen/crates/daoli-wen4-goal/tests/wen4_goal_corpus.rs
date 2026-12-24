@@ -28,6 +28,20 @@ fn read_corpus(filename: &str) -> String {
     std::fs::read_to_string(&p).unwrap_or_else(|e| panic!("failed to read {}: {}", p.display(), e))
 }
 
+/// The module has a sentence that no typed reading or template states, so it gets no goal.
+fn assert_unread(src: &str) {
+    match decode_wen4_module(src) {
+        Ok(rep) => panic!("goals were made up for {:?}: {src}", rep.goal_v2_bytes.map(|b| b.len())),
+        // The second code is for a sentence with no declared carrier to state it over.
+        Err(e) => assert!(
+            matches!(e.code, "E-WEN4-UNREAD-GOAL" | "E-WEN4-UNPROVABLE-GOAL"),
+            "{} {}: {src}",
+            e.code,
+            e.detail
+        ),
+    }
+}
+
 fn erase_precond_names(e: &PrecondExpr) -> String {
     match e {
         PrecondExpr::Top => String::from("Top"),
@@ -96,7 +110,6 @@ fn corpus_c01_to_c05_pure_s1_dgoal_v2() {
         ("02_vessel_unfed_exhausts.wen4", 1),
         ("03_first_iso_gui_qi_shu.wen4", 2),
         ("04_coproduct_branch_hezheng.wen4", 2),
-        ("05_wall4_lift_clean.wen4", 1),
     ] {
         let rep = decode_wen4_module(&read_corpus(file))
             .unwrap_or_else(|e| panic!("{} failed: {} ({})", file, e.code, e.detail));
@@ -120,12 +133,16 @@ fn corpus_c01_to_c05_pure_s1_dgoal_v2() {
     assert_eq!(c03.universe_header.param_names, vec!["甲域", "乙域", "商域", "像域"]);
     assert_eq!(c03.universe_header.level_constraints, vec![(0, Level::Param(1))]);
 
-    let c05 = decode_wen4_module(&read_corpus("05_wall4_lift_clean.wen4")).unwrap();
-    assert_eq!(c05.universe_header.quote_seams.len(), 1);
+    // C05 speaks of a check run on a joined term, and no goal here says that. Its seam is still
+    // read, and a formula under one keeps its two ranks.
+    assert_unread(&read_corpus("05_wall4_lift_clean.wen4"));
+    let seam = "处上格理二，述下格理一曰「自同」。\n立律曰自同律：凡甲属自然数，甲同甲。\n证：自同。毕。";
+    let rep = decode_wen4_module(seam).unwrap();
+    assert_eq!(rep.universe_header.quote_seams.len(), 1);
     assert_eq!(
         (
-            c05.universe_header.quote_seams[0].meta_rank,
-            c05.universe_header.quote_seams[0].object_rank
+            rep.universe_header.quote_seams[0].meta_rank,
+            rep.universe_header.quote_seams[0].object_rank
         ),
         (2, 1)
     );
@@ -208,9 +225,10 @@ fn corpus_c08_to_c14_tracks_and_alpha_invariance() {
         );
     }
 
-    let rep14 = decode_wen4_module(&read_corpus("14_stoch_mix_tensor_vs_coupled.wen4")).unwrap();
-    assert_eq!(rep14.wall_taint, WallTaint::pure_s1());
-    assert!(rep14.goal_v2_bytes.is_some());
+    // The old C14 goal defined the distance as the constant one half and then stated that it is
+    // one half; the old C17 goal was two closed facts about numbers its sentence never names.
+    assert_unread(&read_corpus("14_stoch_mix_tensor_vs_coupled.wen4"));
+    assert_unread(&read_corpus("17_f7_interval_eta_star_kl.wen4"));
 }
 
 #[test]
@@ -429,60 +447,68 @@ fn g_atk_1_to_7_tamper_and_hygiene_rejection_suite() {
     assert_eq!(decode_wen4_module(missing_zhi).unwrap_err().code, "E-WEN4-MISSING-ZHI");
 }
 
+/// These 155 theorems used to be counted as decoded. Their goals were a skeleton that was true
+/// whatever the sentence said, so each module is now refused at the first one it cannot read.
 #[test]
-fn m3_all_15_pure_bracketless_modules_decode_dgoal_v2() {
-    let dirs = ["wen4-li", "wen4-meta", "wen4-seed-spec"];
-    let mut total_files = 0usize;
-    let mut total_theorems = 0usize;
-    let mut wall4_meta_files = 0usize;
-    let mut budget = KernelBudget::default();
-
-    for dir in dirs {
+fn m3_modules_with_unread_theorems_are_refused() {
+    let mut files = 0usize;
+    for dir in ["wen4-li", "wen4-meta", "wen4-seed-spec"] {
         let p = wen_root().join("history").join("wen4-archive").join(dir);
-        let mut entries: Vec<PathBuf> = std::fs::read_dir(&p)
-            .unwrap()
-            .filter_map(|e| e.ok().map(|x| x.path()))
-            .filter(|p| p.extension().and_then(|s| s.to_str()) == Some("wen4"))
-            .collect();
-        entries.sort();
-        for file in entries {
-            let src = std::fs::read_to_string(&file).unwrap();
-            let rep = decode_wen4_module(&src)
-                .unwrap_or_else(|e| panic!("M3 {} failed: {} ({})", file.display(), e.code, e.detail));
-            assert!(!rep.all_goal_v2_bytes.is_empty(), "{} has no theorems", file.display());
-            if dir == "wen4-meta" {
-                assert_eq!(rep.universe_header.quote_seams.len(), 1, "{}", file.display());
-                assert_eq!(rep.universe_header.quote_seams[0].meta_rank, 2);
-                assert_eq!(rep.universe_header.quote_seams[0].object_rank, 1);
-                wall4_meta_files += 1;
+        for entry in std::fs::read_dir(&p).unwrap() {
+            let file = entry.unwrap().path();
+            if file.extension().and_then(|s| s.to_str()) == Some("wen4") {
+                assert_unread(&std::fs::read_to_string(&file).unwrap());
+                files += 1;
             }
-            for (_, bytes) in &rep.all_goal_v2_bytes {
-                assert_eq!(&bytes[..6], DGOAL_V2_MAGIC);
-                let frame = decode_goal_v2(bytes, &mut budget).unwrap();
-                assert!(frame.expected_taint.is_pure_s1());
-            }
-            // P-NO-LOSSY: No two distinct theorems in the same M3 file may collapse to identical frames!
-            for i in 0..rep.all_goal_v2_bytes.len() {
-                for j in (i + 1)..rep.all_goal_v2_bytes.len() {
-                    let fi = decode_goal_v2(&rep.all_goal_v2_bytes[i].1, &mut budget).unwrap();
-                    let fj = decode_goal_v2(&rep.all_goal_v2_bytes[j].1, &mut budget).unwrap();
-                    assert_ne!(
-                        (&fi.expected_ty, &fi.expected_precond),
-                        (&fj.expected_ty, &fj.expected_precond),
-                        "M3 {} theorems '{}' and '{}' collapsed to identical goal frames",
-                        file.display(),
-                        rep.all_goal_v2_bytes[i].0,
-                        rep.all_goal_v2_bytes[j].0
-                    );
-                }
-            }
-            total_files += 1;
-            total_theorems += rep.all_goal_v2_bytes.len();
         }
     }
-    assert_eq!(total_files, 15);
-    assert_eq!(wall4_meta_files, 6);
-    assert_eq!(total_theorems, 155);
+    assert_eq!(files, 15);
+}
+
+/// Change what a template sentence says, or what it cites, and the template no longer serves it.
+#[test]
+fn a_template_serves_only_the_sentence_it_states() {
+    let changed = [
+        ("01_vessel_retentive_safe.wen4", "底线不逾轨于步之储。", "底线不逾轨于步之耗。"),
+        ("01_vessel_retentive_safe.wen4", "谓前器之储益前器之补不逾", "谓前器之储益前器之耗不逾"),
+        ("12_chronicle_three_sources_holonomy.wen4", "入纪属三纪，谓纪之初年同非", "入纪属三纪，唯丰年，谓纪之初年同非"),
+        ("02_vessel_unfed_exhausts.wen4", "轨于步之补同零且", "轨于步之补逾零且"),
+        ("03_first_iso_gui_qi_shu.wen4", "且态甲异态乙，则非有", "且态甲同态乙，则非有"),
+        ("03_first_iso_gui_qi_shu.wen4", "立映曰属入，自像域至乙域", "立映曰属入，自像域至甲域"),
+        ("04_coproduct_branch_hezheng.wen4", "同左映于左值且分映", "同右映于左值且分映"),
+        ("12_chronicle_three_sources_holonomy.wen4", "谓纪之初年同非纪之终年", "谓纪之初年同纪之终年"),
+        ("16_diff_ring_leibniz_dual.wen4", "导常归零。", "导常归一。"),
+        ("16_diff_ring_leibniz_dual.wen4", "导乘得交叉积和", "导乘得微和"),
+    ];
+    for (file, from, to) in changed {
+        let src = read_corpus(file);
+        decode_wen4_module(&src).unwrap_or_else(|e| panic!("{file}: {} ({})", e.code, e.detail));
+        let other = src.replacen(from, to, 1);
+        assert_ne!(src, other, "{file}: {from}");
+        assert_unread(&other);
+    }
+    // Names are free: the same sentence about other names is the same goal.
+    let src = read_corpus("01_vessel_retentive_safe.wen4");
+    let renamed = src.replace("底线", "守限").replace('轨', "径").replace("前器", "先器").replace('储', "蓄");
+    let goal = |s: &str| decode_wen4_module(s).unwrap().all_goal_frames[0].1.expected_ty.clone();
+    assert_eq!(goal(&src), goal(&renamed));
+}
+
+#[test]
+fn an_unread_sentence_gets_no_goal() {
+    let vessel = "立定域曰器，具储、耗、补皆属自然数。\n";
+    let heads = [
+        "凡单器属器，单器山高水长",
+        "单器之储终将耗尽",
+        "凡单器属器，所见者皆安",
+        "全变差同二分之一",
+        "有理区间夹逼重叠加项未分吐缺",
+        "凡甲属自然数，导乘莱布尼茨",
+        "非有单器属器使单器长存",
+    ];
+    for head in heads {
+        assert_unread(&format!("{vessel}立律曰某律：{head}。\n证：得之。毕。"));
+    }
 }
 
 #[test]
@@ -560,23 +586,6 @@ fn blocker1_concrete_false_goals_lower_to_non_tautology_and_m3_tamper_changes_dg
         encode_wen4_goal_v2(&c09_mut).unwrap(),
         "G-ATK-1: mutating promoted exec goal clause must change DGOAL v2"
     );
-
-    // G-ATK-1 on M3 module (`wen4-li/文理子蕴.wen4`): mutating any word in goal changes DGOAL; mutating proof does not!
-    let m3_src = std::fs::read_to_string(
-        wen_root()
-            .join("history")
-            .join("wen4-archive")
-            .join("wen4-li")
-            .join("文理子蕴.wen4"),
-    )
-    .unwrap();
-    let m3_mut_goal = m3_src.replace("宏子连贯当且仅当子蕴无裂", "宏子连贯当且仅当子蕴有裂");
-    assert_ne!(m3_src, m3_mut_goal);
-    let orig_rep = decode_wen4_module(&m3_src).unwrap();
-    let mut_rep = decode_wen4_module(&m3_mut_goal).unwrap();
-    let orig_g = &orig_rep.all_goal_v2_bytes.iter().find(|(n, _)| n == "子蕴精确对偶主律").unwrap().1;
-    let mut_g = &mut_rep.all_goal_v2_bytes.iter().find(|(n, _)| n == "子蕴精确对偶主律").unwrap().1;
-    assert_ne!(orig_g, mut_g, "G-ATK-1: M3 goal mutation must change DGOAL v2");
 }
 
 #[test]
@@ -750,6 +759,20 @@ fn yu_three_regimes_composition_and_20_alpha_permutations_in_goal() {
             .expect_err(&format!("{} bad must fail E-YU-BEYOND-BOUND", label));
         assert_eq!(err.code, "E-YU-BEYOND-BOUND", "{}", label);
     }
+
+    // The goal states the two fields it names, so equating different ones is not the reflexive goal.
+    let yu_goal = |claim: &str| {
+        decode_wen4_module(&format!(
+            "立定域曰源域，具重、长皆属自然数。\n立定域曰靶域，具重、长皆属自然数。\n\
+             立喻曰拟映，自源域至靶域，契重、长。\n立律曰某律：凡甲属源域，{claim}。\n证：得之。毕。"
+        ))
+        .map(|rep| rep.all_goal_frames[0].1.expected_ty.clone())
+        .map_err(|e| e.code)
+    };
+    let reflexive = yu_goal("拟映喻甲之重同拟映喻甲之重").unwrap();
+    assert_ne!(reflexive, yu_goal("拟映喻甲之重同拟映喻甲之长").unwrap());
+    assert_ne!(reflexive, yu_goal("拟映喻甲之重不逾拟映喻甲之重").unwrap());
+    assert_eq!(yu_goal("拟映喻甲之重甚美"), Err("E-WEN4-UNREAD-GOAL".into()));
 
     // Composition monotonicity: `yu2 ∘ yu1` shrinks `契` and monotonically unions `裂`
     let yu1 = YuBridgeRecord {
