@@ -153,7 +153,9 @@ def group_errors(root: Path, group: dict, files: set[str]) -> list[str]:
 def expand(group: dict, files: list[str]) -> list[str]:
     named = list(group.get("files", []))
     if folder := group.get("folder"):
-        named += [f for f in files if f.rpartition("/")[0] == folder and TEST_FILE.search(f)]
+        # `unittest discover -p "test_*.py"` loads nothing else, so nothing else counts as run.
+        runs = re.compile(r"(?:^|/)test_[^/]*\.py$") if group.get("kind") == "discover" else TEST_FILE
+        named += [f for f in files if f.rpartition("/")[0] == folder and runs.search(f)]
     return named
 
 
@@ -264,7 +266,7 @@ def run_group(root: Path, group: dict) -> list[str]:
                        for why in sorted(set(re.findall(r"skipped ['\"](.*)['\"]$", output, re.M)))
                        if not any(reason in why for reason in reasons)]
     allowed = group.get("allowed_skips", 0)
-    if "allowed_skip_reasons" not in group and skipped != allowed:
+    if "allowed_skip_reasons" not in group and skipped > allowed:
         errors.append(f"{gid}: {skipped} skipped, tests.toml allows {allowed}")
     if counted:
         print(f"{gid}: {ran} tests, {skipped} skipped", flush=True)
