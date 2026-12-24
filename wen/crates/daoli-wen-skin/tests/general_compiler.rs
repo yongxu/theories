@@ -2092,3 +2092,65 @@ fn a_long_chain_beside_a_pattern_is_refused_for_the_right_reason() {
         assert_eq!(e.code, "E-GEN-AMBIGUOUS", "{}", e.msg);
     }
 }
+
+/// The literal used to be expanded into one boxed node per unit before any check.
+#[test]
+fn a_universe_literal_beyond_the_cap_is_refused_before_it_is_built() {
+    let doc = |n: u32| format!("篇 GEN-LEVEL-LIT 「阶」 「Level」。\n定义 高型|high : Sort {} := Sort {n}。\n", n + 1);
+    compile_document(&doc(127)).expect("128 is within the cap");
+    for n in [128, 1_000_000] {
+        let err = compile_document(&doc(n)).unwrap_err();
+        assert_eq!(err.code, "E-GEN-LEVEL", "{err:?}");
+    }
+}
+
+#[test]
+fn a_tree_built_without_a_parser_meets_the_same_cap_on_universe_literals() {
+    use daoli_wen_li::WenLiLaw;
+    use daoli_wen_skin::{
+        elaborate_unit, BodyKind, DeclAst, DualName, LevelAst, SkinSideTable, Term, UnitAst,
+    };
+    use daoli_wen_ti::{Reach, Role, Store};
+
+    let unit = |n: u32| UnitAst {
+        id: "LEVEL-LIT".into(),
+        zh_label: "阶".into(),
+        en_label: "Level".into(),
+        stratum: None,
+        decls: vec![DeclAst {
+            reach: Reach::Out,
+            role: Role::Yong,
+            body: BodyKind::Shown,
+            name: DualName::new("高型", "high"),
+            rec_name: None,
+            univs: vec![],
+            walls: vec![],
+            params: vec![],
+            ty: Term::Sort(LevelAst::Succ(Box::new(LevelAst::Lit(n)))),
+            ctors: vec![],
+            value: Some(Term::Sort(LevelAst::Lit(n))),
+        }],
+    };
+    let store = Store::new(WenLiLaw);
+    let table = SkinSideTable::new();
+    assert!(elaborate_unit(store.view(), &table, &unit(128)).is_ok());
+    let Err(err) = elaborate_unit(store.view(), &table, &unit(129)) else {
+        panic!("129 is above the cap");
+    };
+    assert!(format!("{err:?}").contains("above the cap"), "{err:?}");
+}
+
+#[test]
+fn a_level_one_above_the_largest_literal_prints_as_something_that_parses() {
+    use daoli_wen_skin::classical::general::notation::NotationTable;
+    use daoli_wen_skin::classical::general::precedence::PrecTable;
+    use daoli_wen_skin::classical::general::printer::render_term_readable;
+    use daoli_wen_skin::{LevelAst, Term};
+
+    let show = |n| {
+        let sort = Term::Sort(LevelAst::Succ(Box::new(LevelAst::Lit(n))));
+        render_term_readable(&sort, &NotationTable::new(), &PrecTable::new())
+    };
+    assert_eq!(show(127), "界 128");
+    assert_eq!(show(128), "界 (升 128)");
+}

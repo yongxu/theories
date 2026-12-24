@@ -86,16 +86,29 @@ impl Level {
         }
     }
 
-    /// Substitute `args[p]` for every `Param(p)`. Charges one step per node built.
+    /// Substitute `args[p]` for every `Param(p)`. Charges one step per node built, the nodes of
+    /// each copied argument included: a chain of definitions can double an argument at every
+    /// step while adding only two to its depth.
     pub fn instantiate(&self, args: &[Level], fuel: &mut Fuel) -> Result<Level, LiError> {
-        fn go(l: &Level, args: &[Level], fuel: &mut Fuel) -> Result<Level, LiError> {
+        fn copy(l: &Level, fuel: &mut Fuel) -> Result<Level, LiError> {
             fuel.charge(1).map_err(LiError::Budget)?;
             Ok(match l {
                 Level::Zero => Level::Zero,
-                Level::Param(p) => args
-                    .get(*p as usize)
-                    .cloned()
-                    .ok_or(LiError::LevelParamOutOfRange { param: *p, bound: args.len() })?,
+                Level::Param(p) => Level::Param(*p),
+                Level::Succ(a) => Level::succ(copy(a, fuel)?),
+                Level::Max(a, b) => Level::max(copy(a, fuel)?, copy(b, fuel)?),
+                Level::IMax(a, b) => Level::imax(copy(a, fuel)?, copy(b, fuel)?),
+            })
+        }
+        fn go(l: &Level, args: &[Level], fuel: &mut Fuel) -> Result<Level, LiError> {
+            if let Level::Param(p) = l {
+                let bound = args.len();
+                let arg = args.get(*p as usize);
+                return copy(arg.ok_or(LiError::LevelParamOutOfRange { param: *p, bound })?, fuel);
+            }
+            fuel.charge(1).map_err(LiError::Budget)?;
+            Ok(match l {
+                Level::Zero | Level::Param(_) => l.clone(),
                 Level::Succ(a) => Level::succ(go(a, args, fuel)?),
                 Level::Max(a, b) => Level::max(go(a, args, fuel)?, go(b, args, fuel)?),
                 Level::IMax(a, b) => Level::imax(go(a, args, fuel)?, go(b, args, fuel)?),

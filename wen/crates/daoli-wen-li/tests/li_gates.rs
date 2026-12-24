@@ -1254,3 +1254,59 @@ fn fuel_and_encoding() {
         }
     }
 }
+
+/// `A_0.{u} : Sort (u+2) := Sort (u+1)` and `A_i.{u} := A_{i-1}.{max u (u+1)}`, then the identity
+/// on `A_k.{0}` with its binder written as the sort that `A_k.{0}` unfolds to.
+fn level_chain(k: u16) -> CandidateZi<Xing> {
+    let plus = |l: Level, n: u16| (0..n).fold(l, |acc, _| Level::succ(acc));
+    let mut b = B::new();
+    let v0 = b.v(0);
+    for i in 0..=k {
+        let sig = b.sort(plus(u(), i + 2));
+        let body = match i {
+            0 => b.sort(Level::succ(u())),
+            _ => b.iref(i - 1, &[Level::max(u(), Level::succ(u()))]),
+        };
+        b.out(Role::Yong, 1, sig, Body::Shown(body));
+    }
+    let top = b.iref(k, &[Level::Zero]);
+    let sig = b.pi(top, top);
+    let dom = b.sort(plus(Level::Zero, k + 1));
+    let id = b.lam(dom, v0);
+    b.out(Role::Yong, 0, sig, Body::Shown(id));
+    b.close()
+}
+
+#[test]
+fn copied_universe_arguments_are_paid_for() {
+    // Each round turns `l` into `max l (l+1)`: twice the size, two deeper.
+    let step = Level::max(u(), Level::succ(u()));
+    let mut fuel = Fuel::new(10_000);
+    let mut l = Level::Zero;
+    let mut stopped = None;
+    for round in 0..20 {
+        match step.instantiate(&[l.clone()], &mut fuel) {
+            Ok(next) => l = next,
+            Err(e) => {
+                stopped = Some((round, e));
+                break;
+            }
+        }
+    }
+    assert!(matches!(stopped, Some((_, LiError::Budget(_)))), "2^20 nodes for 10 000 fuel");
+
+    // An argument of one node costs what it always did.
+    let mut fuel = Fuel::new(4);
+    assert_eq!(step.instantiate(&[Level::Zero], &mut fuel), Ok(Level::max(Level::Zero, l1())));
+    assert_eq!(fuel.remaining(), 0);
+
+    // The same chain written as definitions: short ones are admitted, a long one runs out of fuel.
+    let mut st = St::new(WenLiLaw);
+    commit(&mut st, level_chain(6)).expect("a short chain is admitted");
+    let r = st.commit(Delta::Ning(level_chain(60)), &mut Fuel::new(2_000_000));
+    assert!(
+        matches!(r, Err(CommitError::Law(Rejection { error: LiError::Budget(_), .. }))),
+        "{r:?}"
+    );
+    assert_eq!(st.len(), 1);
+}

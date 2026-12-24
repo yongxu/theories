@@ -4,6 +4,7 @@ use daoli_wen_m0::governance::{
     parse_gov_action_json, Availability, BrakeStatus, GovAction, GovState, ObligationItem,
     ReceiptToken,
 };
+use daoli_wen_m0::ReceiptParseError;
 
 #[test]
 fn all_21_lean_actions_and_reject_witnesses() {
@@ -157,8 +158,8 @@ fn all_21_lean_actions_and_reject_witnesses() {
     assert_eq!(g.active_deps, vec![2]);
     assert_eq!(g.cleared_taints, vec![(1, 99)]);
 
-    // 10. InvokeBrakeSunset (clock + sunset_duration) + InvokeBrakeReject + RevokeVoteState
-    assert!(g.step(GovAction::InvokeBrakeSunset).accepted);
+    // 10. InvokeBrake (clock + sunset_duration) + InvokeBrakeReject + RevokeVote
+    assert!(g.step(GovAction::InvokeBrake).accepted);
     assert_eq!(g.brake_status, BrakeStatus::Active(3));
     assert_eq!(g.reinvoke_budget, 0);
     let r_brk_rej = g.step(GovAction::InvokeBrakeReject);
@@ -166,16 +167,16 @@ fn all_21_lean_actions_and_reject_witnesses() {
     assert_eq!(r_brk_rej.reason, "invoke_brake_reject_witness");
 
     // Below quorum fails, meeting quorum=2 succeeds while clock < 3
-    assert!(!g.step(GovAction::RevokeVoteState { votes_count: 1 }).accepted);
-    assert!(g.step(GovAction::RevokeVoteState { votes_count: 2 }).accepted);
+    assert!(!g.step(GovAction::RevokeVote { votes_count: 1 }).accepted);
+    assert!(g.step(GovAction::RevokeVote { votes_count: 2 }).accepted);
     assert_eq!(g.brake_status, BrakeStatus::Released);
 
-    // 11. HumanReauthorize -> reinvoke_budget=1, InvokeBrakeSunset again, ClockTick x3, SunsetRelease
+    // 11. HumanReauthorize -> reinvoke_budget=1, InvokeBrake again, ClockTick x3, SunsetRelease
     assert!(g
         .step(GovAction::HumanReauthorize { human_sig: true })
         .accepted);
     assert!(!g.suspended_by_brake);
-    assert!(g.step(GovAction::InvokeBrakeSunset).accepted);
+    assert!(g.step(GovAction::InvokeBrake).accepted);
     assert_eq!(g.brake_status, BrakeStatus::Active(3));
     for _ in 0..3 {
         assert!(g.step(GovAction::ClockTick).accepted);
@@ -214,11 +215,11 @@ fn all_21_lean_actions_and_reject_witnesses() {
 
 #[test]
 fn parse_json_supports_lean_aligned_actions_and_roundtrip() {
-    let ib = parse_gov_action_json(r#"{"action":"InvokeBrake"}"#).expect("InvokeBrake without until_clock");
-    assert_eq!(ib, GovAction::InvokeBrakeSunset);
+    let ib = parse_gov_action_json(r#"{"action":"InvokeBrake"}"#).expect("InvokeBrake");
+    assert_eq!(ib, GovAction::InvokeBrake);
 
-    let rv = parse_gov_action_json(r#"{"action":"RevokeVote","votes_count":2}"#).expect("RevokeVote without quorum");
-    assert_eq!(rv, GovAction::RevokeVoteState { votes_count: 2 });
+    let rv = parse_gov_action_json(r#"{"action":"RevokeVote","votes_count":2}"#).expect("RevokeVote");
+    assert_eq!(rv, GovAction::RevokeVote { votes_count: 2 });
 
     let ao = parse_gov_action_json(
         r#"{"action":"AmendObligation","obl_id":1,"new_digest":77,"new_deadline":99,"consent":true}"#,
@@ -244,4 +245,34 @@ fn parse_json_supports_lean_aligned_actions_and_roundtrip() {
     assert!(g.step(ao).accepted);
     let roundtrip = GovState::from_json(&g.to_json()).expect("roundtrip with obligations");
     assert_eq!(roundtrip, g);
+}
+
+/// One vote used to release a brake held by a quorum of three, by sending `"quorum": 1` along.
+#[test]
+fn caller_cannot_choose_the_quorum_or_the_end_of_the_brake() {
+    let mut g = GovState::default_clean();
+    g.quorum = 3;
+    assert!(g.step(GovAction::InvokeBrake).accepted);
+    let active = g.clone();
+
+    for raw in [
+        r#"{"action":"RevokeVote","votes_count":1,"quorum":1}"#,
+        r#"{"action":"RevokeVote","votes_count":3,"quorum":3}"#,
+        r#"{"action":"RevokeVote","votes_count":3,"quorum":null}"#,
+        r#"{"action":"InvokeBrake","until_clock":9}"#,
+        r#"{"action":"InvokeBrake","sunset_duration":9}"#,
+        r#"{"action":"LateRefute","dep_id":1,"reason_id":2,"receipt_id":3}"#,
+    ] {
+        let refused = parse_gov_action_json(raw);
+        assert!(
+            matches!(&refused, Err(ReceiptParseError::InvalidFieldValue { field: "action", .. })),
+            "{raw} gave {refused:?}"
+        );
+    }
+    let one = parse_gov_action_json(r#"{"action":"RevokeVote","votes_count":1}"#).unwrap();
+    assert!(!g.step(one).accepted);
+    assert_eq!(g, active);
+    let three = parse_gov_action_json(r#"{"action":"RevokeVote","votes_count":3}"#).unwrap();
+    assert!(g.step(three).accepted);
+    assert_eq!(g.brake_status, BrakeStatus::Released);
 }

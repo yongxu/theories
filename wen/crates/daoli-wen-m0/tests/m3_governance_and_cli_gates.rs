@@ -7,7 +7,7 @@ use std::process::{Command, Stdio};
 use std::time::{SystemTime, UNIX_EPOCH};
 
 use daoli_wen_m0::{
-    parse_gov_action_json, Availability, BrakeStatus, DepEntry, GovAction, GovState,
+    parse_gov_action_json, Availability, BrakeStatus, DepEntry, GovAction, GovState, OutsideProofAction,
     ReceiptParseError, ReceiptToken, WorkspaceManifest,
 };
 
@@ -131,7 +131,7 @@ fn governance_transitive_dep_chain_refutation_and_monotonic_reconciliation_cut()
 
     // Queue + dispatch + confirm attempt 10 with dep 3 so active_deps = [3].
     assert!(g
-        .step(GovAction::QueueAttempt {
+        .step(GovAction::FenceCommit {
             attempt_id: 10,
             deps: vec![3],
         })
@@ -219,7 +219,7 @@ fn governance_transitive_dep_chain_refutation_and_monotonic_reconciliation_cut()
         })
         .accepted);
 
-    // Visited-set cycle guard: synthetic cycle 100 <-> 101 must terminate cleanly.
+    // A cycle 100 <-> 101, writable only by hand, vouches for itself: Lean's `depValid` refuses it.
     g.dep_registry.push(DepEntry {
         dep_id: 100,
         upstream_deps: vec![101],
@@ -230,7 +230,12 @@ fn governance_transitive_dep_chain_refutation_and_monotonic_reconciliation_cut()
         upstream_deps: vec![100],
         attested: true,
     });
-    assert!(g.dep_valid(100));
+    assert!(!g.dep_valid(100));
+    // Two paths to one upstream are not a cycle.
+    for (dep_id, upstream_deps) in [(110, vec![4]), (111, vec![4]), (112, vec![110, 111, 110])] {
+        g.dep_registry.push(DepEntry { dep_id, upstream_deps, attested: true });
+    }
+    assert!(g.dep_valid(112));
 }
 
 #[test]
@@ -238,11 +243,8 @@ fn governance_brake_sunset_contestation_and_human_reauthorize_boundary() {
     let mut g = GovState::default_clean();
     g.reinvoke_budget = 2; // verify SunsetRelease succeeds even when reinvoke_budget > 0
 
-    // InvokeBrake rejects non-future until_clock.
-    assert!(!g.step(GovAction::InvokeBrake { until_clock: 0 }).accepted);
-
     // InvokeBrake succeeds, decrements budget, sets Active(2) and suspended_by_brake = true.
-    assert!(g.step(GovAction::InvokeBrake { until_clock: 2 }).accepted);
+    assert!(g.step(GovAction::InvokeBrake).accepted);
     assert_eq!(g.reinvoke_budget, 1);
     assert_eq!(g.brake_status, BrakeStatus::Active(2));
     assert!(g.suspended_by_brake);
@@ -261,33 +263,33 @@ fn governance_brake_sunset_contestation_and_human_reauthorize_boundary() {
     assert!(!g.v5_fence_enabled());
 
     // RaiseContestation blocks HumanReauthorize until resolved with independent_auth.
-    assert!(g.step(GovAction::RaiseContestation { contest_id: 5 }).accepted);
+    assert!(g.step(GovAction::OutsideProof(OutsideProofAction::RaiseContestation { contest_id: 5 })).accepted);
     assert!(!g
         .step(GovAction::HumanReauthorize { human_sig: true })
         .accepted);
     assert!(g.suspended_by_brake);
 
     assert!(!g
-        .step(GovAction::ResolveContestation {
+        .step(GovAction::OutsideProof(OutsideProofAction::ResolveContestation {
             contest_id: 5,
             independent_auth: false,
-        })
+        }))
         .accepted);
     assert!(g
-        .step(GovAction::ResolveContestation {
+        .step(GovAction::OutsideProof(OutsideProofAction::ResolveContestation {
             contest_id: 5,
             independent_auth: true,
-        })
+        }))
         .accepted);
 
     // ProbeLock also blocks HumanReauthorize until released.
-    assert!(g.step(GovAction::ProbeAcquire { attempt_id: 88 }).accepted);
+    assert!(g.step(GovAction::OutsideProof(OutsideProofAction::ProbeAcquire { attempt_id: 88 })).accepted);
     assert_eq!(g.availability, Availability::ProbeLocked(88));
     assert!(!g
         .step(GovAction::HumanReauthorize { human_sig: true })
         .accepted);
-    assert!(!g.step(GovAction::ProbeRelease { attempt_id: 99 }).accepted);
-    assert!(g.step(GovAction::ProbeRelease { attempt_id: 88 }).accepted);
+    assert!(!g.step(GovAction::OutsideProof(OutsideProofAction::ProbeRelease { attempt_id: 99 })).accepted);
+    assert!(g.step(GovAction::OutsideProof(OutsideProofAction::ProbeRelease { attempt_id: 88 })).accepted);
 
     // HumanReauthorize without sig fails; with sig lifts suspended_by_brake and resets reinvoke_budget = 1.
     assert!(!g
@@ -314,7 +316,7 @@ fn governance_attempt_freshness_anti_replay_uncertain_and_migrate() {
 
     // Queue + abort attempt 1 -> attempt 1 cannot be reused!
     assert!(g
-        .step(GovAction::QueueAttempt {
+        .step(GovAction::FenceCommit {
             attempt_id: 1,
             deps: vec![1],
         })
@@ -324,7 +326,7 @@ fn governance_attempt_freshness_anti_replay_uncertain_and_migrate() {
     assert!(g.step(GovAction::AbortLocalQueue { attempt_id: 1 }).accepted);
     assert_eq!(g.availability, Availability::Free);
     assert!(!g
-        .step(GovAction::QueueAttempt {
+        .step(GovAction::FenceCommit {
             attempt_id: 1,
             deps: vec![1],
         })
@@ -332,7 +334,7 @@ fn governance_attempt_freshness_anti_replay_uncertain_and_migrate() {
 
     // Queue + dispatch attempt 2 -> wrong receipt bindings fail closed -> valid receipt succeeds -> replay rejected.
     assert!(g
-        .step(GovAction::QueueAttempt {
+        .step(GovAction::FenceCommit {
             attempt_id: 2,
             deps: vec![1],
         })
@@ -382,7 +384,7 @@ fn governance_attempt_freshness_anti_replay_uncertain_and_migrate() {
 
     // Unattested receipt (attested_ok: false) is rejected.
     assert!(g
-        .step(GovAction::QueueAttempt {
+        .step(GovAction::FenceCommit {
             attempt_id: 20,
             deps: vec![1],
         })
@@ -423,7 +425,7 @@ fn governance_attempt_freshness_anti_replay_uncertain_and_migrate() {
 
     // Stale token_epoch == 0 cannot confirm attempt 3 in stage_epoch == 1.
     assert!(g
-        .step(GovAction::QueueAttempt {
+        .step(GovAction::FenceCommit {
             attempt_id: 3,
             deps: vec![1],
         })
@@ -482,9 +484,7 @@ fn governance_action_json_and_workspace_backward_compat() {
         r#"{"action":"LateRefute","dep_id":1,"reason_id":9}"#,
         r#"{"action":"RegisterDep","dep_id":2,"upstream_deps":[],"register_auth":true}"#,
         r#"{"action":"ReconciliationCut","new_dep_id":2,"independent_auth":true}"#,
-        r#"{"action":"InvokeBrake","until_clock":5}"#,
-        r#"{"action":"ClockTick"}"#,
-        r#"{"action":"ClockTick"}"#,
+        r#"{"action":"InvokeBrake"}"#,
         r#"{"action":"ClockTick"}"#,
         r#"{"action":"ClockTick"}"#,
         r#"{"action":"SunsetRelease"}"#,
@@ -497,7 +497,7 @@ fn governance_action_json_and_workspace_backward_compat() {
         let act = parse_gov_action_json(raw).unwrap_or_else(|e| panic!("parse {raw}: {e:?}"));
         assert!(g.step(act).accepted, "action {raw} should succeed");
     }
-    assert_eq!(g.clock, 5);
+    assert_eq!(g.clock, 3);
     assert_eq!(g.stage_epoch, 1);
     assert!(!g.suspended_by_brake);
     assert!(g.v5_fence_enabled());
@@ -579,13 +579,14 @@ fn cli_m3_workspace_gov_status_and_gov_step_gates() {
             "-",
             "--json",
         ],
-        r#"{"action":"InvokeBrake","until_clock":3}"#,
+        r#"{"action":"InvokeBrake"}"#,
     );
     assert_eq!(acc_out.status.code(), Some(0));
     let acc_s = String::from_utf8_lossy(&acc_out.stdout);
     assert!(acc_s.contains(r#""accepted":true"#));
     assert!(acc_s.contains(r#""suspended_by_brake":true"#));
-    assert!(acc_s.contains(r#""brake_status":"Active(3)""#));
+    assert!(acc_s.contains(r#""brake_status":"Active(2)""#));
+    assert!(acc_s.contains(r#""outside_lean_proof":false"#));
 
     let ws_after = WorkspaceManifest::from_json(&fs::read_to_string(&ws_path).unwrap()).unwrap();
     assert!(ws_after.governance.suspended_by_brake);

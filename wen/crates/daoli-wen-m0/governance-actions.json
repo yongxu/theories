@@ -1,0 +1,35 @@
+{
+  "schema": "wen-governance-actions/v1",
+  "note": "Every action of each governance machine. `proved` holds the constructors of Lean GovState.GovAction; Lean, Rust, Python and the WASM compiled from Lean must all have them. `outside_proof` holds what Rust adds: no theorem about govStep covers it. `v5` names the constructor of GovV5Contract.lean closest in purpose; that is a separate machine with its own state and arguments, and a shared name is not a shared meaning. Compared with the sources by wen/scripts/verify_governance_parity.py.",
+  "proved": [
+    {"lean": "registerDep", "lean_args": ["depId", "upstreamDeps", "registerAuth"], "python": "registerDep", "wasm_tag": 0, "rust": "RegisterDep", "rust_fields": ["dep_id", "upstream_deps", "register_auth"], "rust_json": ["RegisterDep"], "v5": null},
+    {"lean": "registerDepReject", "lean_args": ["depId", "upstreamDeps", "registerAuth"], "python": "registerDepReject", "wasm_tag": 1, "rust": "RegisterDepReject", "rust_fields": ["dep_id", "upstream_deps", "register_auth"], "rust_json": ["RegisterDepReject"], "v5": null},
+    {"lean": "fenceCommit", "lean_args": ["attemptId", "deps"], "python": "fenceCommit", "wasm_tag": 2, "rust": "FenceCommit", "rust_fields": ["attempt_id", "deps"], "rust_json": ["FenceCommit", "QueueAttempt"], "v5": "fenceCommit"},
+    {"lean": "fenceReject", "lean_args": [], "python": "fenceReject", "wasm_tag": 3, "rust": "FenceReject", "rust_fields": [], "rust_json": ["FenceReject"], "v5": "fenceReject"},
+    {"lean": "abortLocalQueue", "lean_args": ["attemptId"], "python": "abortLocalQueue", "wasm_tag": 4, "rust": "AbortLocalQueue", "rust_fields": ["attempt_id"], "rust_json": ["AbortLocalQueue"], "v5": "abortLocalQueue"},
+    {"lean": "dispatchToHost", "lean_args": ["attemptId"], "python": "dispatchToHost", "wasm_tag": 5, "rust": "DispatchToHost", "rust_fields": ["attempt_id"], "rust_json": ["DispatchToHost"], "v5": "dispatchToHost"},
+    {"lean": "dispatchTimeout", "lean_args": ["attemptId"], "python": "dispatchTimeout", "wasm_tag": 6, "rust": "DispatchTimeout", "rust_fields": ["attempt_id"], "rust_json": ["DispatchTimeout"], "v5": "dispatchTimeout"},
+    {"lean": "confirmAttempt", "lean_args": ["attemptId", "deps", "receipt"], "python": "confirmAttempt", "wasm_tag": 7, "rust": "ConfirmAttempt", "rust_fields": ["attempt_id", "deps", "receipt"], "rust_json": ["ConfirmAttempt"], "v5": "confirmAttempt"},
+    {"lean": "confirmReject", "lean_args": ["attemptId", "deps", "receipt"], "python": "confirmReject", "wasm_tag": 8, "rust": "ConfirmReject", "rust_fields": ["attempt_id", "deps", "receipt"], "rust_json": ["ConfirmReject"], "v5": "confirmReject"},
+    {"lean": "resolveUncertain", "lean_args": ["attemptId", "deps", "hostConfirmed", "probeAuth"], "python": "resolveUncertain", "wasm_tag": 9, "rust": "ResolveUncertain", "rust_fields": ["attempt_id", "deps", "host_confirmed", "probe_auth"], "rust_json": ["ResolveUncertain"], "v5": "resolveUncertain"},
+    {"lean": "lateRefute", "lean_args": ["useId", "receiptId"], "python": "lateRefute", "wasm_tag": 10, "rust": "LateRefute", "rust_fields": ["dep_id", "reason_id"], "rust_json": ["LateRefute"], "v5": "lateRefute"},
+    {"lean": "reconciliationCut", "lean_args": ["newUseId", "independentAuth"], "python": "reconciliationCut", "wasm_tag": 11, "rust": "ReconciliationCut", "rust_fields": ["new_dep_id", "independent_auth"], "rust_json": ["ReconciliationCut"], "v5": "reconciliationCut"},
+    {"lean": "invokeBrake", "lean_args": [], "python": "invokeBrake", "wasm_tag": 12, "rust": "InvokeBrake", "rust_fields": [], "rust_json": ["InvokeBrake"], "v5": "invokeBrake"},
+    {"lean": "invokeBrakeReject", "lean_args": [], "python": "invokeBrakeReject", "wasm_tag": 13, "rust": "InvokeBrakeReject", "rust_fields": [], "rust_json": ["InvokeBrakeReject"], "v5": "invokeBrakeReject"},
+    {"lean": "revokeVote", "lean_args": ["votesCount"], "python": "revokeVote", "wasm_tag": 14, "rust": "RevokeVote", "rust_fields": ["votes_count"], "rust_json": ["RevokeVote"], "v5": "revokeVote"},
+    {"lean": "sunsetRelease", "lean_args": [], "python": "sunsetRelease", "wasm_tag": 15, "rust": "SunsetRelease", "rust_fields": [], "rust_json": ["SunsetRelease"], "v5": "sunsetRelease"},
+    {"lean": "humanReauthorize", "lean_args": ["humanSig"], "python": "humanReauthorize", "wasm_tag": 16, "rust": "HumanReauthorize", "rust_fields": ["human_sig"], "rust_json": ["HumanReauthorize"], "v5": "humanReauthorize"},
+    {"lean": "migrate", "lean_args": [], "python": "migrate", "wasm_tag": 17, "rust": "Migrate", "rust_fields": [], "rust_json": ["Migrate"], "v5": "migrateCommit"},
+    {"lean": "migrateReject", "lean_args": [], "python": "migrateReject", "wasm_tag": 18, "rust": "MigrateReject", "rust_fields": [], "rust_json": ["MigrateReject"], "v5": "migrateReject"},
+    {"lean": "amendObligation", "lean_args": ["oblId", "newDigest", "newDeadline", "consent"], "python": "amendObligation", "wasm_tag": 19, "rust": "AmendObligation", "rust_fields": ["obl_id", "new_digest", "new_deadline", "consent"], "rust_json": ["AmendObligation"], "v5": "amendObligation"},
+    {"lean": "clockTick", "lean_args": [], "python": "clockTick", "wasm_tag": 20, "rust": "ClockTick", "rust_fields": [], "rust_json": ["ClockTick"], "v5": "clockTick"}
+  ],
+  "outside_proof": [
+    {"rust": "RaiseContestation", "rust_fields": ["contest_id"], "rust_json": ["RaiseContestation"], "v5": "contestVote", "why": "Lean GovState has no step that writes openContestations; GovV5Contract has one, over a different state."},
+    {"rust": "WithdrawContestation", "rust_fields": ["contest_id"], "rust_json": ["WithdrawContestation"], "v5": "withdrawContestation", "why": "Lean GovState has no step that writes openContestations; GovV5Contract has one, over a different state."},
+    {"rust": "ResolveContestation", "rust_fields": ["contest_id", "independent_auth"], "rust_json": ["ResolveContestation"], "v5": "resolveContestation", "why": "Lean GovState has no step that writes openContestations; GovV5Contract has one, over a different state."},
+    {"rust": "ProbeAcquire", "rust_fields": ["attempt_id"], "rust_json": ["ProbeAcquire"], "v5": "acquireProbeLock", "why": "Lean GovState has the ProbeLocked state but no step into or out of it; GovV5Contract has one, over a different state."},
+    {"rust": "ProbeRelease", "rust_fields": ["attempt_id"], "rust_json": ["ProbeRelease"], "v5": "releaseProbeLock", "why": "Lean GovState has the ProbeLocked state but no step into or out of it; GovV5Contract has one, over a different state."}
+  ],
+  "v5_only": []
+}

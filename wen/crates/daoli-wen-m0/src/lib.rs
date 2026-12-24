@@ -42,12 +42,12 @@ pub use focusing::{
     CoordFocusAgent, CutPermit, FocusVerdict, GroundingGate,
 };
 pub use genesis::{
-    discover_operator, earns_coalescence, GenesisOutcome, MacroSymbol, OperatorLibrary,
-    TransitionEnv,
+    discover_operator, earns_coalescence, GenesisError, GenesisOutcome, MacroSymbol,
+    OperatorLibrary, TransitionEnv, SEARCH_BUDGET,
 };
 pub use governance::{
     parse_gov_action_json, AttemptStage, Availability, BrakeStatus, DepEntry, GovAction, GovState,
-    GovStepResult, PendingAttempt, ReceiptToken, GOVERNANCE_SCHEMA,
+    GovStepResult, OutsideProofAction, PendingAttempt, ReceiptToken, GOVERNANCE_SCHEMA,
 };
 pub use reality::{
     ActualState, BinderExplanation, CandidateAnswerSummary, DomainOp, DomainRule, DomainSpec, DomainVal,

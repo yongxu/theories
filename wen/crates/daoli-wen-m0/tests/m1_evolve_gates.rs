@@ -555,3 +555,77 @@ fn m1_quad_draft_rejects_incomplete_and_admits_complete() {
         Some(&["open_bay".to_string(), "exogenous_mortality".to_string()][..])
     );
 }
+
+fn open_bay_proposal(raw_digest: [u8; 32], receipts_for: &[&str]) -> EvolutionProposal {
+    EvolutionProposal {
+        superseded_law_name: "闭湾稳态律".to_string(),
+        new_law_name: "开湾平衡律".to_string(),
+        new_split_at: 3,
+        new_posit_names: ["蟹开湾实", "蟹捕捞证", "蟹外损证"].map(str::to_string).to_vec(),
+        evolved_wenz_source: OPEN_BAY_EVOLVED_WENZ.to_string(),
+        skin: Skin::Zh,
+        verified_receipts: receipts_for
+            .iter()
+            .map(|n| (n.to_string(), EmpiricalReceipt::Verified { digest: raw_digest }))
+            .collect(),
+        recovered_keys: vec!["non_harvest_mortality".to_string()],
+        explicit_collision_reason: None,
+        mdl_before: 6,
+        mdl_after: 1,
+        reuse_count: 4,
+    }
+}
+
+/// Everything a later question could notice in the store.
+fn snapshot(gs: &GroundedStore) -> impl PartialEq + std::fmt::Debug {
+    let old = gs.resolve("闭湾稳态律").unwrap();
+    (
+        gs.store.chain(),
+        gs.store.len(),
+        gs.store.get(old.face).unwrap().epoch(),
+        gs.empirical_anchors.clone(),
+        format!("{:?}", gs.names),
+        format!("{:?}", gs.pool),
+    )
+}
+
+#[test]
+fn m1_a_refused_evolution_leaves_the_store_as_it_was() {
+    let (mut gs, charts, prior, digest, mut fuel) = setup_closed_bay_collision();
+    let before = snapshot(&gs);
+
+    // Refused by the receipt audit, after the new law and two receipts were already in.
+    let partial = open_bay_proposal(digest, &["蟹开湾实", "蟹捕捞证"]);
+    let out = evolve_on_collision(&mut gs, &charts, &prior, &partial, &mut fuel).unwrap();
+    assert!(matches!(out, EvolutionOutcome::RejectedEvolvedNotGrounded { .. }), "{out:?}");
+    assert_eq!(snapshot(&gs), before);
+
+    // An error half way: the source is admitted, then the named law is not in it.
+    let all = ["蟹开湾实", "蟹捕捞证", "蟹外损证"];
+    let misnamed =
+        EvolutionProposal { new_law_name: "无此律".to_string(), ..open_bay_proposal(digest, &all) };
+    assert!(evolve_on_collision(&mut gs, &charts, &prior, &misnamed, &mut fuel).is_err());
+    assert_eq!(snapshot(&gs), before);
+
+    // Stop a good proposal at many points by running out of fuel, retirement and the later
+    // commit included.
+    let good = open_bay_proposal(digest, &all);
+    let needed = {
+        let (mut other, charts, prior, _, _) = setup_closed_bay_collision();
+        let mut full = Fuel::new(100_000_000);
+        let out = evolve_on_collision(&mut other, &charts, &prior, &good, &mut full).unwrap();
+        assert!(matches!(out, EvolutionOutcome::EvolvedAndVerified(_)));
+        assert_ne!(snapshot(&other), before);
+        100_000_000 - full.remaining()
+    };
+    for short_by in (0..12).map(|i| 1u64 << i).chain((1..12).map(|i| needed * i / 12)) {
+        let mut little = Fuel::new(needed.saturating_sub(short_by));
+        let out = evolve_on_collision(&mut gs, &charts, &prior, &good, &mut little);
+        assert!(!matches!(out, Ok(EvolutionOutcome::EvolvedAndVerified(_))), "short by {short_by}");
+        assert_eq!(snapshot(&gs), before, "short by {short_by}");
+    }
+
+    // The refusals did not use up the names: the good proposal still goes through.
+    let out = evolve_on_collision(&mut gs, &charts, &prior, &good, &mut fuel).unwrap();
+    assert!(matches!(out, EvolutionOutcome::EvolvedAndVerified(_)), "{out:?}");
+}

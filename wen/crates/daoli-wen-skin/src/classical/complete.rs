@@ -46,7 +46,7 @@ use super::ClassicalError;
 use crate::ast::{Binder, LevelAst, Term};
 use crate::engine::{Entry, ItemSem, Sem, SemBody};
 use crate::table::SkinSideTable;
-use crate::tm::{apps, decode, deeper, has_var, inst_univ, mk, spine, tick, DNode, GRef, Tm, T};
+use crate::tm::{apps, decode, deeper, has_var, inst_univ, level_literal, mk, spine, tick, DNode, GRef, Tm, T};
 
 /// A binder in a [`RawTerm`] or [`RawItem`].
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -228,7 +228,7 @@ fn eval_level(l: &LevelAst, univs: &[String], d: u32) -> Result<Level, Classical
     let d = deeper(d).map_err(|m| cerr("E-CLS-DEPTH", m))?;
     Ok(match l {
         LevelAst::Zero => Level::Zero,
-        LevelAst::Lit(n) => (0..*n).fold(Level::Zero, |acc, _| Level::succ(acc)),
+        LevelAst::Lit(n) => level_literal(*n).map_err(|m| cerr("E-CLS-LEVEL", m))?,
         LevelAst::Succ(a) => Level::succ(eval_level(a, univs, d)?),
         LevelAst::Max(a, b) => Level::max(eval_level(a, univs, d)?, eval_level(b, univs, d)?),
         LevelAst::IMax(a, b) => Level::imax(eval_level(a, univs, d)?, eval_level(b, univs, d)?),

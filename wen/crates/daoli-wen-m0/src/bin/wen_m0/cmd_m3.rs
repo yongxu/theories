@@ -74,7 +74,10 @@ pub(crate) fn cmd_workspace_gov_status(rest: &[String]) -> i32 {
 pub(crate) fn cmd_workspace_gov_step(rest: &[String]) -> i32 {
     if rest.is_empty() {
         eprintln!(
-            "error: workspace gov-step expects <ws.json> --action-json <path.json|-> [--json]"
+            "error: workspace gov-step expects <ws.json> --action-json <path.json|-> [--json]\n\
+             limits: validity expires and is never renewed; no proved action opens or closes a \
+             contestation; no action discharges an obligation; an amendment overwrites the old \
+             terms"
         );
         return 1;
     }
@@ -131,6 +134,7 @@ pub(crate) fn cmd_workspace_gov_step(rest: &[String]) -> i32 {
             return 1;
         }
     };
+    let outside_proof = action.is_outside_proof();
     let step_res = ws.governance.step(action);
     if step_res.accepted {
         if let Err(e) = write_workspace_manifest(&ws_path, &ws) {
@@ -144,7 +148,7 @@ pub(crate) fn cmd_workspace_gov_step(rest: &[String]) -> i32 {
     let avail_str = g.availability.as_label();
     if json_out {
         println!(
-            "{{\"schema\":\"m0-gov-step/v1\",\"accepted\":{},\"reason\":{},\"v5_fence_enabled\":{},\"suspended_by_brake\":{},\"clock\":{},\"seq\":{},\"stage_epoch\":{},\"brake_status\":{},\"availability\":{}}}",
+            "{{\"schema\":\"m0-gov-step/v1\",\"accepted\":{},\"reason\":{},\"v5_fence_enabled\":{},\"suspended_by_brake\":{},\"clock\":{},\"seq\":{},\"stage_epoch\":{},\"brake_status\":{},\"availability\":{},\"outside_lean_proof\":{outside_proof}}}",
             step_res.accepted,
             json_str(&step_res.reason),
             v5_ok,
@@ -165,6 +169,7 @@ pub(crate) fn cmd_workspace_gov_step(rest: &[String]) -> i32 {
         println!("stage_epoch={}", g.stage_epoch);
         println!("brake_status={brake_str}");
         println!("availability={avail_str}");
+        println!("outside_lean_proof={outside_proof}");
     }
     if step_res.accepted {
         0
@@ -392,7 +397,7 @@ pub(crate) fn cmd_genesis_probe(args: &[String]) -> i32 {
         halted_obs,
     };
     let mut lib = OperatorLibrary::new();
-    let outcome = discover_operator(
+    let outcome = match discover_operator(
         &env,
         &mut lib,
         &spec.init_a,
@@ -400,7 +405,13 @@ pub(crate) fn cmd_genesis_probe(args: &[String]) -> i32 {
         &spec.prior_incidents,
         spec.max_depth,
         spec.k_reuse,
-    );
+    ) {
+        Ok(outcome) => outcome,
+        Err(e) => {
+            eprintln!("error: genesis-probe stopped without an answer: {e:?}");
+            return 1;
+        }
+    };
 
     let (
         outcome_str,
