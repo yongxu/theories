@@ -1,6 +1,6 @@
 # Knowledge is a common good
 
-This work belongs to the commons. Its text, its Lean code and its data, like the knowledge in them, are no one's property, its writers' included. So it is not lent out under a licence, by choice: a licence treats knowledge as property its holder lends out on terms. We give up our rights instead, and [CC0 1.0](../LICENSE) puts that in legal form.
+This work belongs to the commons. Its text, its Lean code and its data, like the knowledge in them, are no one's property, its writers' included. A licence treats knowledge as property its holder lends out on terms. We do not hold it that way, so we lend nothing and set no terms.
 
 What its writers wrote needs no one's permission for anything. Read it, copy it, translate it, change it, build on it and share it, for any purpose. Where a law would still give its writers a right over it, they waive that right as far as the law allows, will never assert it, and will pass it to no one who would. Nothing is asked in return. Saying where it came from helps others trace and check it; that is a help, not a condition. May it go wherever it helps life go on.
 
@@ -8,9 +8,11 @@ So this is not "all rights reserved". It is the opposite: the writers reserve no
 
 Material from others, wherever it sits in the repository, is not the writers' to release. People's own words are theirs to share as they choose, and editions, translations and datasets made by others stay under the terms their provenance notes give.
 
-## The legal form
+## The same thing, in a form the law can read
 
-A law cannot read the waiver above unless it is written in a form it knows. [CC0 1.0](../LICENSE) is that form. By it the writers give up their rights in what they wrote, as far as the law allows. Where a law does not allow that, CC0 permits every use without conditions. The `LICENSE` file is there to carry the waiver, not to add terms.
+This page is what we mean. The law knows such a statement only in its own forms, so the [`LICENSE`](../LICENSE) file says it again as CC0 1.0: the writers give up their rights as far as the law allows, and where it does not, every use is permitted without conditions. The file has that name because people and tools look for it there. It adds no terms.
+
+The two belong together, and the question is settled: the commons is the reason, CC0 its translation.
 
 CC0 covers copyright and related rights only. It grants no patent rights and no trademark rights.
 

@@ -20,7 +20,7 @@
 3. 用 Lean：[引用这些证明](SDK.md#from-another-project)，再按[需要的保证](SDK.md#guarantees)找定理。
 4. 想写《文》：[工作台](../wen/web/README.md)。
 
-我们自己写的部分，使用、修改和分享都不必征得谁的同意（[CC0 1.0](../LICENSE)，缘由见[共有](COMMONS.md)）。[别人的材料](THIRD-PARTY.md)仍按各自的条款。*No permission is needed to use, change or share what we wrote ([CC0 1.0](../LICENSE); [why](COMMONS.md)). [What others made](THIRD-PARTY.md) keeps its own terms.*
+我们自己写的部分，使用、修改和分享都不必征得谁的同意：它属于[共有](COMMONS.md)，[CC0 1.0](../LICENSE) 是同一句话的法律写法。[别人的材料](THIRD-PARTY.md)仍按各自的条款。*No permission is needed to use, change or share what we wrote: it belongs to [the commons](COMMONS.md), and [CC0 1.0](../LICENSE) says so in a form the law can read. [What others made](THIRD-PARTY.md) keeps its own terms.*
 
 **已经在这里工作的人**，立题、建模型、写新证明或做试验前，先看[对齐账本](LOOP.md)（哪些论断有根据，哪些还欠着）和[不再重提的说法](../history/archaeology/ledgers/dead-ends-and-retractions.zh.md)，查旧事用 `python3 -B -O history/query.py <关键词>`（[怎样查](../history/README.md)）。偏离原问的旧例，见[原问回看](ORIGINAL-QUESTIONS-AUDIT.zh.md)。
 

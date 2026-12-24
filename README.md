@@ -16,7 +16,7 @@ python3 -B -m mirror reading --input-json wen/web/reading-doors.json
 
 It asks whether a sign on a door can still answer correctly after the situation has changed, and shows two cases that no such sign can tell apart. (Its output is in Chinese.) [What you can use](docs/SDK.md#surfaces) lists the other tools and how far each has come, and [the same page](docs/SDK.md#from-another-project) shows how to use the Lean proofs in your own project. There is no release yet.
 
-**You need no one's permission** to read, use, change or share what we wrote: it is given up to everyone under [CC0 1.0](LICENSE), for the reasons in [the commons](docs/COMMONS.md), and [what others made](docs/THIRD-PARTY.md) keeps its own terms.
+**You need no one's permission** to read, use, change or share what we wrote: it belongs to [the commons](docs/COMMONS.md), and [CC0 1.0](LICENSE) says so in a form the law can read. [What others made](docs/THIRD-PARTY.md) keeps its own terms.
 
 ## The theory in five sentences
 
