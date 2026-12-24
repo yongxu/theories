@@ -51,6 +51,7 @@ Ren，2026-12-24（前一段节录）：
 
 ## Verify the Live Native Stack
 
+<a id="build-workbench"></a>
 Run focused checks from the repository root (per `AGENTS.md` rule 6; defer full suites to end of a big phase):
 
 ```sh
@@ -62,6 +63,7 @@ RUSTFLAGS="-D warnings" cargo test --manifest-path wen/Cargo.toml \
 # 2. Build daoli-wen-native-wasm for the Unified Offline 4-View Workbench
 cargo build --manifest-path wen/Cargo.toml -p daoli-wen-native-wasm \
   --release --target wasm32-unknown-unknown
+cp wen/target/wasm32-unknown-unknown/release/daoli_wen_native_wasm.wasm wen/web/dist/
 
 # 3. Verify native (30) and general (63) Lean bridges (requires Lean modules built)
 PYTHONDONTWRITEBYTECODE=1 python3 -B -O wen/bridges/verify_bridges.py --check --require-fresh
@@ -92,7 +94,7 @@ These components remain in the repository strictly for dual-referee compatibilit
 | **Mirror Lock B (`daoli-seed`)** | [`crates/daoli-seed/`](crates/daoli-seed/Cargo.toml) · [`crates/daoli-seed-wasm/`](crates/daoli-seed-wasm/Cargo.toml) | Live holographic engine (`mod sealed_slab`, `FullGlyphDelta`, `PrecondNode`, `ZiRipple`, `F5`/`F7`, `I × 临`, `喻`); powers `mirror/wen4_bridge.py` Lock B (`Op 10`), `workbench.html` View 3 (`隔`), and legacy `seed_workbench.html` / `wen4_workbench.html`. |
 | **Compression Tree v1 (`daoli-wen-core`)** | [`crates/daoli-wen-core/`](crates/daoli-wen-core/Cargo.toml) · [`wen-core/`](wen-core/skin_map.json) | Frozen `.wenc` (`5` modules + `skin_map.json`) Core DAG elaborator, `EarnsCoalescence` MDL gate, and Lean export ([`spec/compression_tree_v1.json`](spec/compression_tree_v1.json)). |
 | **Static Atlas (`wen/atlas/`)** | [`atlas/README.md`](atlas/README.md) · [`atlas/views/coverage_report.md`](atlas/views/coverage_report.md) | The generated report counts glyphs, senses, leaf Lean modules and public-name anchors. It includes quarantined modules for audit and flags retracted and narrowed claims. |
-| **Legacy Python Compat (`wen/bridge/`)** | [`bridge/wasm_backend.py`](bridge/wasm_backend.py) · [`bridge/seed_bridge.py`](bridge/seed_bridge.py) | Frozen Python compatibility wrappers for `seed_bridge.py`, `lean_anchor_registry.json`, and historical WASM regression calls (distinct from the live Lean bridge directory [`bridges/`](bridges/README.md)). |
+| **Older Python wrappers (`wen/bridge/`)** | [`bridge/seed_bridge.py`](bridge/seed_bridge.py) · [`bridge/wasm_backend.py`](bridge/wasm_backend.py) | Kept for replaying old results. `seed_bridge.py` calls the Seed engine and is still used by tests. `wasm_backend.py` calls the v1 modules; [below](#legacy-python) says which of them need building. Not to be confused with [`bridges/`](bridges/README.md), the live links to Lean. |
 | **Wen 4.0 Remaining Goal/Test Corpus** | [`crates/daoli-wen4-goal/`](crates/daoli-wen4-goal/Cargo.toml) · [`tests/wen4_corpus/`](tests/wen4_corpus/verify_wen4_corpus.py) · [`tests/wen4_algebra_yu_corpus/`](tests/wen4_algebra_yu_corpus/verify_wen4_algebra_yu_corpus.py) | Frozen independent `"DGOAL\x02"` decoder (`daoli-wen4-goal`) and remaining `.wen4` test fixtures (`30` corpus + `10` algebra/`喻` + `1` `lib/`). Honest debt baselines remain frozen in [`spec/statement_fidelity_ledger.json`](spec/statement_fidelity_ledger.json) (`84` typed / `172` not_yet_formalised) and [`spec/exec_noop_ledger.json`](spec/exec_noop_ledger.json) (`368/4,038` dropped clauses, `482` fallback reads). |
 | **`.wenv5` Surface Prototype** | [`../docs/design/nature-of-wen/exp_b/`](../docs/design/nature-of-wen/exp_b/SURFACE-SPEC.zh.md) | Design-archive Python prototype (`surface_wen.py`, `tb1_tb3_examples.wenv5`) retained for reference under [`30-wen4-vs-v5-disposition.zh.md`](../docs/design/nature-of-wen/30-wen4-vs-v5-disposition.zh.md). |
 | **Frozen v1 Stack** | [`crates/daoli-kernel/`](crates/daoli-kernel/Cargo.toml) · `web/dist/daoli_kernel_wasm.wasm` | Permanent frozen v1 dual-referee anchor (`178,251 B`, `0` imports, SHA-256 locked by `cutover_verify.py`) + legacy `daoli-goal/elab/core/stage0/smt` crates. |
@@ -110,7 +112,7 @@ The [Seed reader](crates/daoli-seed/src/live_engine.rs) recognizes three complet
 
 The two ledger entries for this loop include the [second spelling](history/wen4-archive/wen4-meta/停机升格可靠.wen4#L81). The [source receiver](crates/daoli-wen4-goal/src/countdown.rs) checks the positive cost, program, rank, total function and a trace that stops exactly at the first successful test. Use `daoli_wen4_goal::verify_countdown` when replaying a promotion. The ordinary kernel can still verify the same theorem after a change to the stored recursive body alone. [The ledger test](history/wen4-archive/crates/daoli-wen4-elab/tests/fidelity_ledger.rs) requires both checks for this route. The [Lean readback](history/wen4-archive/crates/daoli-wen4-elab/tests/countdown.lean.in) takes each freshly exported theorem and proves that the loop has exactly its returned value.
 
-From `wen/`, run `cargo test -p daoli-wen4-elab --test countdown` (using archived [`history/wen4-archive/crates/daoli-wen4-elab/Cargo.toml`](history/wen4-archive/crates/daoli-wen4-elab/Cargo.toml)) with Lean available. The interpreter charges four units of fuel plus three per iteration. The archived [Wasm checks](history/wen4-archive/daoli-wen4-exec/tests/countdown.rs) run with Node from that crate via `cargo test --test countdown`. They cover signed 64-bit inputs by examples, including the entry guard. [Live preview](crates/daoli-seed/tests/wen4_live_engine_suite.rs) recognizes this limited syntax. Both use the same [edits](tests/fixtures/countdown_edits.tsv) as the proof tests. The proof covers natural-number loop semantics. Compiler correctness, arbitrary ranked recursion and the effect on human readers remain open.
+The proof test and the Wasm checks belong to two archived crates, [`daoli-wen4-elab`](history/wen4-archive/crates/daoli-wen4-elab/tests/countdown.rs) and [`daoli-wen4-exec`](history/wen4-archive/daoli-wen4-exec/tests/countdown.rs). They are no longer in the workspace and do not build from this checkout; read them as a record. To run them again, start from the state before they were archived (`refs/salvage/wen4-c3-pre-archive-20261222` for the first, `refs/salvage/wen4-c2-pre-retirement-20261218` for the second). The interpreter charges four units of fuel plus three per iteration. The Wasm checks cover signed 64-bit inputs by examples, including the entry guard. [Live preview](crates/daoli-seed/tests/wen4_live_engine_suite.rs) recognizes this limited syntax. Both use the same [edits](tests/fixtures/countdown_edits.tsv) as the proof tests. The proof covers natural-number loop semantics. Compiler correctness, arbitrary ranked recursion and the effect on human readers remain open.
 
 ### Legacy Regression & Python Compat Reference
 
@@ -125,14 +127,27 @@ PYTHONDONTWRITEBYTECODE=1 python3 -B -O wen/bridge/test_seed_bridge_and_replayer
 PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m unittest discover -s wen/referee-py -p test_referee_py.py
 ```
 
-*(See [`tests/run_all.mjs`](tests/run_all.mjs), [`bridge/wasm_backend.py`](bridge/wasm_backend.py), [`bridge/seed_bridge.py`](bridge/seed_bridge.py), and [`referee-py/wen_witness_replay.py`](referee-py/wen_witness_replay.py) for frozen Python integration entry points.)*
+*(See [`tests/run_all.mjs`](tests/run_all.mjs) and [`referee-py/wen_witness_replay.py`](referee-py/wen_witness_replay.py).)*
 
-| Python call (`bridge/wasm_backend.py`) | Result |
-|---|---|
-| `check_tri_surface(case_dict)` | Tri-surface elaboration report (supply the resolved scope object). |
-| `run_envelope(envelope_dict)` | Lossless envelope and query result. |
-| `run_audit(case_dict)` | Projection-audit report. |
-| `run_monitor(request_dict)` | Pointwise or exact-rational Ville monitor report. |
-| `verify_dcert(cert_bytes, goal_bytes)` | Independent kernel verdict with `ok` and verification evidence or rejection code. |
-| `export_dcert_lean4(cert_bytes)` | Checked Lean source as a string. |
-| `compile_wen(source, compiler="stage0", profile="mvp")` | Executable WASM bytes (`mvp` or `tail-call`). |
+<a id="legacy-python"></a>
+#### Calling the older modules from Python
+
+`import wen.bridge` from the repository root gives the calls below. They need Python 3.11 or later and Node 23 or later, and each call starts Node once. Only the kernel module ships with the repository, so only the two certificate calls work in a fresh checkout. The others say which module is missing until you build it:
+
+```sh
+cargo build --manifest-path wen/Cargo.toml --release --target wasm32-unknown-unknown \
+  -p daoli-core-wasm -p daoli-stage0-wasm -p daoli-elab-wasm -p daoli-smt-wasm -p daoli-cgg-wasm
+```
+
+| Call | Module | Result |
+|---|---|---|
+| `verify_dcert(cert_bytes, goal_bytes)` | kernel (included) | The kernel's verdict on a certificate, with `ok` and either its digest or a rejection code. |
+| `export_dcert_lean4(cert_bytes)` | kernel (included) | Lean source for a certificate the kernel accepts. |
+| `check_tri_surface(case_dict)` | core | One statement in its three written forms. You supply the resolved scope. |
+| `run_prc1_envelope(envelope_dict)` | core | The envelope unchanged, and the answer to its query. |
+| `run_prc3_audit(case_dict)` | core | A projection-audit report. |
+| `run_fb4_monitor(request_dict)` | core | A pointwise or exact-rational Ville monitor report. |
+| `compile_wen(source, compiler="stage0", profile="mvp")` | stage0 | WebAssembly bytes, as `mvp` or `tail-call`. `compiler="stage2"` needs an archived module that this checkout cannot build. |
+| `run_elab(...)`, `run_smt_audit(...)`, `run_cgg(...)` | elab, smt, cgg | Reports from the older elaborator, solver and contract checker. |
+
+New work should use the current engine instead: `python3 -B -O -m mirror wen --help` from the repository root, or [the workbench](web/README.md).
