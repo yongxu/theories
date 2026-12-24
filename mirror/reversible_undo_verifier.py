@@ -1927,36 +1927,6 @@ def format_undo_verification_card(receipt: dict[str, Any]) -> str:
     )
 
 
-def _parse_cmd_pair(
-    cmd_json: str | None,
-    cmd_sh: str | None,
-    label: str,
-    *,
-    required: bool,
-) -> tuple[tuple[str, ...] | None, str | None]:
-    if cmd_json is not None and cmd_sh is not None:
-        return None, f"Specify at most one of --{label}-cmd or --{label}-sh."
-    if cmd_json is None and cmd_sh is None:
-        if required:
-            return None, f"Provide --{label}-cmd (JSON array) or --{label}-sh."
-        return None, None
-    if cmd_sh is not None:
-        if not cmd_sh.strip():
-            return None, f"--{label}-sh must be non-empty."
-        return ("/bin/sh", "-c", cmd_sh), None
-    try:
-        parsed = json.loads(cmd_json or "")
-    except json.JSONDecodeError as exc:
-        return None, f"--{label}-cmd is not valid JSON: {exc}"
-    if (
-        not isinstance(parsed, list)
-        or len(parsed) == 0
-        or any(not isinstance(item, str) or item == "" for item in parsed)
-    ):
-        return None, f"--{label}-cmd must be a non-empty JSON array of non-empty strings."
-    return tuple(parsed), None
-
-
 def _add_verify_args(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--workspace", required=True, help="Target workspace directory.")
     parser.add_argument("--action-cmd", default=None, help="JSON array argv for the action command.")
@@ -2027,41 +1997,31 @@ def _add_verify_args(parser: argparse.ArgumentParser) -> None:
 
 
 def _run_verify_from_args(args: argparse.Namespace) -> tuple[dict[str, Any] | None, str | None]:
-    action_cmd, err = _parse_cmd_pair(args.action_cmd, args.action_sh, "action", required=True)
-    if err is not None or action_cmd is None:
-        return None, err
-    undo_cmd, err = _parse_cmd_pair(args.undo_cmd, args.undo_sh, "undo", required=True)
-    if err is not None or undo_cmd is None:
-        return None, err
-    beh_cmd, err = _parse_cmd_pair(
-        args.behavioral_check_cmd, args.behavioral_check_sh, "behavioral-check", required=False
-    )
-    if err is not None:
-        return None, err
-    if args.no_external_side_effects and args.external_side_effects is not None:
-        return None, "Specify at most one of --no-external-side-effects or --external-side-effects."
-    if args.no_external_side_effects:
-        ext_effects: tuple[str, ...] | None = ()
-    elif args.external_side_effects is not None:
-        ext_effects = tuple(args.external_side_effects)
-    else:
-        ext_effects = None
-    promise = RestorationPromise(
-        behavioral_check_cmd=beh_cmd,
-        behavioral_check_timeout_ms=args.behavioral_timeout_ms,
-        external_side_effects=ext_effects,
-        action_timeout_ms=args.action_timeout_ms,
-        undo_timeout_ms=args.undo_timeout_ms,
-    )
-    receipt = verify_reversible_undo(
-        args.workspace,
-        action_cmd,
-        undo_cmd,
-        promise,
-        os_sandbox=args.os_sandbox,
-        expected_target=args.target,
-        allow_unsandboxed=bool(getattr(args, "allow_unsandboxed", False)),
-    )
+    from .tool_requests import run_undo_request  # that module imports this one
+
+    request: dict[str, Any] = {
+        "workspace": args.workspace,
+        "expected_target": args.target,
+        "action_sh": args.action_sh,
+        "undo_sh": args.undo_sh,
+        "behavioral_check_sh": args.behavioral_check_sh,
+        "no_external_side_effects": args.no_external_side_effects or None,
+        "external_side_effects": args.external_side_effects,
+        "os_sandbox": args.os_sandbox,
+        "allow_unsandboxed": args.allow_unsandboxed,
+        "action_timeout_ms": args.action_timeout_ms,
+        "undo_timeout_ms": args.undo_timeout_ms,
+        "behavioral_timeout_ms": args.behavioral_timeout_ms,
+    }
+    try:
+        for name in ("action_cmd", "undo_cmd", "behavioral_check_cmd"):
+            raw = getattr(args, name)
+            request[name] = json.loads(raw) if raw is not None else None
+        receipt = run_undo_request(request)
+    except json.JSONDecodeError as exc:
+        return None, f"{name} is not valid JSON: {exc}"
+    except ValueError as exc:
+        return None, str(exc)
     if args.receipt_out:
         out_path = Path(args.receipt_out)
         out_path.parent.mkdir(parents=True, exist_ok=True)

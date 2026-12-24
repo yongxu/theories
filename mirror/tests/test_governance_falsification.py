@@ -181,8 +181,6 @@ class LiveWiredCliMcpWebUiTests(unittest.TestCase):
                 "archive_forever",
                 "--target",
                 "trial_deliberations.log",
-                "--params-json",
-                '{"subject": "minor mistakes and repair attempts"}',
                 "--provenance",
                 "USER_DIRECT",
                 "--json",

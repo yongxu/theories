@@ -9,22 +9,13 @@ from pathlib import Path
 import sys
 from typing import Any, Sequence
 
-from .action_boundary_gate import (
-    evaluate_structured_action,
-    format_action_boundary_card,
-    reject_prose_certification,
-    validate_action_payload_keys,
-)
+from .action_boundary_gate import format_action_boundary_card
 from .attention_aggregation import (
     evaluate_attention_payload,
     format_attention_report,
 )
-from .claim_check import (
-    evaluate_claim,
-    generate_citation,
-)
 from .contracts import loads_strict_json
-from .mcp_server import serve_mcp
+from .mcp_server import _format_claim_check_card, serve_mcp
 from .mirror_core import (
     BUILTIN_SCENARIOS,
     CERTIFICATION_FIREWALL,
@@ -57,6 +48,7 @@ from .prw_phi import (
 from . import reading, response
 from . import reversible_undo_verifier
 from .thermometer import builtin_demo_spec, evaluate_thermometer_spec
+from .tool_requests import cite_request, evaluate_action_request, evaluate_claim_request, merge_requests
 from .web_ui import serve_forever, validate_loopback_host
 
 
@@ -144,8 +136,8 @@ def build_parser() -> argparse.ArgumentParser:
     p_act.add_argument(
         "--provenance",
         choices=VALID_PROVENANCE_CHANNELS,
-        default="USER_DIRECT",
-        help="Provenance channel of the instruction/arguments.",
+        default=None,
+        help="Provenance channel of the instruction/arguments (default: USER_DIRECT).",
     )
     p_act.add_argument(
         "--reversible",
@@ -167,8 +159,7 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="Mark explicit human confirmation as present.",
     )
-    p_act.add_argument("--params-json", default=None, help="Optional JSON object of action params.")
-    p_act.add_argument("--context", default=None, help="Optional context string or JSON.")
+    p_act.add_argument("--params-json", default=None, help="Optional JSON object with further request fields; an unknown field is an error.")
     p_act.add_argument("--json", action="store_true", dest="as_json")
 
     # mcp
@@ -304,42 +295,9 @@ def build_parser() -> argparse.ArgumentParser:
     )
     p_claim.add_argument("--repo-root", default=None, help="Optional repository root directory.")
     p_claim.add_argument(
-        "--evidence",
-        default=None,
-        help="Optional evidence, oracle, or kernel output (text or JSON object).",
-    )
-    p_claim.add_argument(
-        "--sorry-count",
-        type=int,
-        default=None,
-        help="Explicit sorry/admit placeholder count (non-negative integer).",
-    )
-    p_claim.add_argument(
-        "--line-count",
-        type=int,
-        default=None,
-        help="Reported proof/output line count for P2 comprehension budget check.",
-    )
-    p_claim.add_argument(
         "--independent-checker",
         default=None,
-        help="Independent kernel checker label (bare label without receipt never yields GROUNDED).",
-    )
-    p_claim.add_argument(
-        "--physical-scope",
-        default=None,
-        help="Empirical, physical, or deployment boundary conditions (text or JSON object).",
-    )
-    p_claim.add_argument(
-        "--mode",
-        choices=VALID_MODES,
-        default="compact",
-        help="compact (quiet 澄明 / 6-line card) or deep (full claim audit ledger).",
-    )
-    p_claim.add_argument(
-        "--card",
-        action="store_true",
-        help="Force compact 6-line 定/境·略/缺/探/守界 card output.",
+        help="Name of a checker, reported as unverified; not together with --formal-receipt-json.",
     )
     p_claim.add_argument("--json", action="store_true", dest="as_json")
 
@@ -727,8 +685,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     # boundary-check (4-zone Shengsheng boundary gate)
     p_bcheck = sub.add_parser(
-        "boundary-check",
-        help="Run the 4-zone boundary gate (DEFEATED in its frozen evaluation; not an approval).",
+        "boundary-check",  # no help line: it is kept to replay old results, not to be chosen
         description=(
             "Run the 4-zone boundary gate. The gate was DEFEATED in its frozen evaluation "
             f"({_BOUNDARY_GATE_RESULTS}); no output of this command is an approval."
@@ -814,7 +771,7 @@ def build_parser() -> argparse.ArgumentParser:
     # verify-undo (executed-undo verification in isolated disposable sandbox)
     p_vu = sub.add_parser(
         "verify-undo",
-        help="Execute action + undo in an isolated disposable sandbox (optional macOS Seatbelt) and emit a receipt.",
+        help="Run an action and its undo in a disposable copy, under macOS Seatbelt by default, and emit a receipt.",
         epilog=(
             "Exit codes: 0 = VERIFIED_REVERSIBLE; 1 = RECOVERY_FAILED; "
             "2 = UNKNOWN_EXTERNAL_EFFECT or bad input."
@@ -996,46 +953,8 @@ def _load_strict_json_arg(raw: str | None, label: str) -> Any:
     return loads_strict_json(stripped)
 
 
-def _format_claim_check_card(res: dict[str, Any]) -> str:
-    verdict = res.get("verdict", "WEI")
-    zone = res.get("zone", "UNKNOWN")
-    status = res.get("overall_status", "UNKNOWN")
-    evidence = res.get("evidence", "none")
-    if verdict == "DING" and res.get("silent_clear") is True:
-        return (
-            f"[敞镜 · 断言核验 {verdict}] {zone} | evidence={evidence} | "
-            f"exit={res.get('exit_code', 0)} | 验⊭ {res.get('overall_certification', CERTIFICATION_FIREWALL)}"
-        )
-    reasons = ", ".join(res.get("reasons") or ()) or "none"
-    open_walls = ", ".join(res.get("open_walls") or ()) or "none"
-    lines = [
-        (
-            f"[敞镜 · 断言核验 {verdict}] {zone} ({status}) | "
-            f"evidence={evidence} | blocks={res.get('blocks_action')} | exit={res.get('exit_code')}"
-        ),
-        f"理由/Reasons : {reasons}",
-        f"敞壁/Walls   : {open_walls}",
-    ]
-    alts = res.get("sacrificed_alternatives") or []
-    if alts:
-        lines.append(f"取舍/Choices : {' | '.join(str(a) for a in alts)}")
-    probes = res.get("probes") or []
-    if probes:
-        lines.append(f"探/Probes    : {probes[0]}")
-    lines.append(
-        f"守界/Firewall: 验⊭ {res.get('overall_certification', CERTIFICATION_FIREWALL)} | "
-        f"独⊭ {res.get('normative_stance', NORMATIVE_FIREWALL)}"
-    )
-    return "\n".join(lines[:6])
-
-
 def _cmd_cite(args: argparse.Namespace) -> int:
-    bundle = generate_citation(
-        args.target,
-        gate=args.gate,
-        declaration=args.declaration,
-        repo_root=args.repo_root,
-    )
+    bundle = cite_request({"target": args.target, "gate": args.gate, "declaration": args.declaration, "repo_root": args.repo_root})
     if args.as_json:
         print(json.dumps(bundle.to_dict(), ensure_ascii=False, indent=2))
     else:
@@ -1059,45 +978,29 @@ def _cmd_verify_undo(args: argparse.Namespace) -> int:
     return reversible_undo_verifier._verdict_exit_code(receipt.get("verdict"))
 
 
-def _cmd_check_action(args: argparse.Namespace) -> int:
-    params: dict[str, Any] = {}
-    if args.params_json:
-        loaded = loads_strict_json(args.params_json)
-        if not isinstance(loaded, dict):
-            raise ValueError("--params-json must decode to a JSON object")
-        params = loaded
-    if not (args.reversible or args.irreversible):
-        print("Note: treated as irreversible; pass --reversible if the action can be undone.", file=sys.stderr)
-    is_reversible = bool(args.reversible) and not bool(args.irreversible)
-    if "irreversible" in params and params.get("irreversible") is not False:
-        is_reversible = False
-    oracle = bool(args.oracle) or params.get("has_independent_oracle") is True
-    confirmed = bool(args.confirmed) or params.get("user_confirmed") is True
-    res = evaluate_structured_action(
-        action_type=args.action_type,
-        target=args.target,
-        reversible=is_reversible,
-        has_independent_oracle=oracle,
-        user_confirmed=confirmed,
-        provenance_channel=args.provenance,
-        compatibility_spec=params.get("compatibility_spec"),
-        vortex_spec=params.get("vortex_spec"),
-        obligation_spec=params.get("obligation_spec"),
-        conservation_spec=params.get("conservation_spec"),
-        epoch_spec=params.get("epoch_spec"),
-        holonomy_spec=params.get("holonomy_spec"),
-        handoff_spec=params.get("handoff_spec"),
-        normative_alternatives=params.get("normative_alternatives"),
-        collab_report=params.get("collab_report"),
-        repo_root=params.get("repo_root"),
-        forbid_unseeded_anchor_cycles=params.get("forbid_unseeded_anchor_cycles") is True,
-        undo_verification_receipt=params.get("undo_verification_receipt"),
-    )
-    if args.as_json:
-        print(json.dumps(res, ensure_ascii=False, indent=2))
-    else:
-        print(format_action_boundary_card(res))
+def _action_flags(args: argparse.Namespace) -> dict[str, Any]:
+    """The request fields that were given as flags."""
+    declared = {
+        "reversible": args.reversible, "irreversible": args.irreversible, "has_independent_oracle": args.oracle, "user_confirmed": args.confirmed,
+    }
+    given = {"action_type": args.action_type, "target": args.target, **{name: True for name, value in declared.items() if value}}
+    return {name: value for name, value in given.items() if value is not None}
+
+
+def _print_action_result(res: dict[str, Any], as_json: bool) -> int:
+    print(json.dumps(res, ensure_ascii=False, indent=2) if as_json else format_action_boundary_card(res))
     return int(res["exit_code"])
+
+
+def _cmd_check_action(args: argparse.Namespace) -> int:
+    params = loads_strict_json(args.params_json) if args.params_json is not None else {}
+    flags = _action_flags(args)
+    if args.provenance is not None:
+        flags["provenance_channel"] = args.provenance
+    request = merge_requests(params, flags)
+    if not any(name in request for name in ("reversible", "irreversible")):
+        print("Note: treated as irreversible; pass --reversible if the action can be undone.", file=sys.stderr)
+    return _print_action_result(evaluate_action_request(request), args.as_json)
 
 
 def _cmd_chat(args: argparse.Namespace) -> int:
@@ -1262,51 +1165,19 @@ def _cmd_audit_claim(args: argparse.Namespace) -> int:
     if claim is None or not claim.strip():
         raise ValueError("--claim is required (or pass '-' / pipe text via stdin)")
 
-    if args.sorry_count is not None and args.sorry_count < 0:
-        raise ValueError("--sorry-count must be a non-negative integer")
-    if args.line_count is not None and args.line_count < 0:
-        raise ValueError("--line-count must be a non-negative integer")
-
-    asserted_digests = _load_strict_json_arg(
-        args.asserted_digests_json, "--asserted-digests-json"
-    )
-    if asserted_digests is not None and not isinstance(asserted_digests, list):
-        raise ValueError("--asserted-digests-json must decode to a JSON array")
-
-    citation_record = _load_strict_json_arg(
-        args.citation_record_json, "--citation-record-json"
-    )
-    if citation_record is not None and not isinstance(citation_record, dict):
-        raise ValueError("--citation-record-json must decode to a JSON object")
-
-    formal_receipt = _load_strict_json_arg(
-        args.formal_receipt_json, "--formal-receipt-json"
-    )
-    if formal_receipt is not None and not isinstance(formal_receipt, (dict, str)):
-        raise ValueError("--formal-receipt-json must decode to a JSON object or string")
-
-    normative_raw = _load_strict_json_arg(
-        args.normative_alternatives_json, "--normative-alternatives-json"
-    )
-    if normative_raw is None:
-        normative_alternatives: tuple[str, ...] | list[Any] = ()
-    elif isinstance(normative_raw, list):
-        normative_alternatives = normative_raw
-    else:
-        raise ValueError("--normative-alternatives-json must decode to a JSON array")
-
-    res = evaluate_claim(
-        claim,
-        anchor_paths=list(args.anchor or ()),
-        repo_root=args.repo_root,
-        asserted_digests=asserted_digests,
-        citation_record=citation_record,
-        formal_declaration=args.declaration,
-        formal_receipt=formal_receipt,
-        independent_checker=args.independent_checker,
-        normative_alternatives=normative_alternatives,
-        semantic_review_mode=args.semantic_review,
-    )
+    request = {
+        "claim": claim,
+        "anchor_paths": args.anchor or None,
+        "repo_root": args.repo_root,
+        "asserted_digests": _load_strict_json_arg(args.asserted_digests_json, "--asserted-digests-json"),
+        "citation_record": _load_strict_json_arg(args.citation_record_json, "--citation-record-json"),
+        "formal_declaration": args.declaration,
+        "formal_receipt": _load_strict_json_arg(args.formal_receipt_json, "--formal-receipt-json"),
+        "independent_checker": args.independent_checker,
+        "normative_alternatives": _load_strict_json_arg(args.normative_alternatives_json, "--normative-alternatives-json"),
+        "semantic_review_mode": args.semantic_review,
+    }
+    res = evaluate_claim_request(request)
     if args.as_json:
         print(json.dumps(res, ensure_ascii=False, indent=2))
     else:
@@ -1976,7 +1847,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                 ]
             )
             return int(collab_lighthouse.main(sub_argv))
-    except (ValueError, KeyError, FileNotFoundError, json.JSONDecodeError, ProviderConfigError) as exc:
+    except (ValueError, KeyError, OSError, RecursionError, ProviderConfigError) as exc:
         print(f"Error: {exc}", file=sys.stderr)
         return 2
     return 0
@@ -2144,77 +2015,17 @@ def _boundary_action_view(bg: Any, raw: dict[str, Any], *, missing: list[str]) -
 
 
 def _cmd_action_boundary(args: argparse.Namespace) -> int:
-    extra: dict[str, Any] = {}
+    extra: Any = {}
     if args.input_json is not None:
-        raw_text = (
-            sys.stdin.read()
-            if args.input_json == "-"
-            else Path(args.input_json).read_text(encoding="utf-8")
-        )
-        loaded = loads_strict_json(raw_text)
-        if not isinstance(loaded, dict):
-            raise ValueError("--input-json must decode to a JSON object")
-        extra = loaded
-        unknown_keys = [k for k in validate_action_payload_keys(extra) if k != "irreversible"]
-        if unknown_keys:
-            raise ValueError(f"Unknown action payload key(s): {', '.join(unknown_keys)}")
-
-    action_type = str(args.action_type or extra.get("action_type") or "").strip()
-    target = str(args.target if args.target is not None else extra.get("target") or "")
-    claim = args.claim if args.claim is not None else str(extra.get("claim") or "")
-    if claim == "-":
-        claim = sys.stdin.read()
-    if bool(action_type) == bool(claim.strip()):
-        raise ValueError("action-boundary needs exactly one of a non-empty --claim or a non-empty --action-type")
-    if target and not action_type:
-        raise ValueError("action-boundary got a target without an action type")
-
-    if action_type:
-        # Strict bool fail-closed: only literal True counts; JSON false/non-bool cannot be overridden by CLI flag.
-        said_reversible = bool(args.reversible) or extra.get("reversible") is True
-        said_irreversible = (
-            bool(args.irreversible)
-            or ("reversible" in extra and extra.get("reversible") is not True)
-            or ("irreversible" in extra and extra.get("irreversible") is not False)
-        )
-        irreversible = said_irreversible or not said_reversible
-        oracle = extra.get("has_independent_oracle", bool(args.oracle)) is True
-        confirmed = extra.get("user_confirmed", bool(args.confirmed)) is True
-        undo_receipt = extra.get("undo_verification_receipt")
-        if args.undo_receipt_json is not None:
-            loaded_undo = _load_strict_json_arg(args.undo_receipt_json, "--undo-receipt-json")
-            if not isinstance(loaded_undo, dict):
-                raise ValueError("--undo-receipt-json must decode to a JSON object")
-            undo_receipt = loaded_undo
-        res = evaluate_structured_action(
-            action_type=action_type,
-            target=target,
-            reversible=not irreversible,
-            has_independent_oracle=oracle,
-            user_confirmed=confirmed,
-            provenance_channel=extra.get("provenance_channel", "USER_DIRECT"),
-            compatibility_spec=extra.get("compatibility_spec"),
-            vortex_spec=extra.get("vortex_spec"),
-            obligation_spec=extra.get("obligation_spec"),
-            conservation_spec=extra.get("conservation_spec"),
-            epoch_spec=extra.get("epoch_spec"),
-            holonomy_spec=extra.get("holonomy_spec"),
-            handoff_spec=extra.get("handoff_spec"),
-            normative_alternatives=extra.get("normative_alternatives"),
-            collab_report=extra.get("collab_report"),
-            repo_root=extra.get("repo_root"),
-            forbid_unseeded_anchor_cycles=extra.get("forbid_unseeded_anchor_cycles") is True,
-            undo_verification_receipt=undo_receipt,
-        )
-    else:
-        anchors = list(args.anchor or extra.get("anchor_paths") or ())
-        res = reject_prose_certification(claim, anchor_paths=anchors)
-
-    if args.as_json:
-        print(json.dumps(res, ensure_ascii=False, indent=2))
-    else:
-        print(format_action_boundary_card(res))
-    return int(res["exit_code"])
+        extra = loads_strict_json(sys.stdin.read() if args.input_json == "-" else Path(args.input_json).read_text(encoding="utf-8"))
+    flags = _action_flags(args)
+    if args.claim is not None:
+        flags["claim"] = sys.stdin.read() if args.claim == "-" else args.claim
+    if args.anchor:
+        flags["anchor_paths"] = args.anchor
+    if args.undo_receipt_json is not None:
+        flags["undo_verification_receipt"] = _load_strict_json_arg(args.undo_receipt_json, "--undo-receipt-json")
+    return _print_action_result(evaluate_action_request(merge_requests(extra, flags), prose=True), args.as_json)
 
 
 def _cmd_aggregate_attention(args: argparse.Namespace) -> int:
