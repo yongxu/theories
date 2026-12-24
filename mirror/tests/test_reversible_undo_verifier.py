@@ -19,12 +19,17 @@ from mirror.reversible_undo_verifier import (
     VERDICT_VERIFIED_REVERSIBLE,
     RestorationPromise,
     validate_undo_verification_receipt,
-    verify_reversible_undo,
 )
+import mirror.reversible_undo_verifier as verifier
 
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent
 VERIFIER_MODULE_PATH = REPO_ROOT / "mirror" / "reversible_undo_verifier.py"
 TEST_MODULE_PATH = Path(__file__).resolve()
+
+
+def verify_reversible_undo(*args: object, os_sandbox: str = "none", **more: object) -> dict:
+    """Without the OS sandbox unless a test names one, so that these tests also run where there is no Seatbelt."""
+    return verifier.verify_reversible_undo(*args, os_sandbox=os_sandbox, **more)
 
 
 def _init_sample_git_repo(root: Path) -> None:
@@ -61,7 +66,7 @@ class TestReversibleUndoVerifierHygiene(unittest.TestCase):
 
         # Staging a deletion leaves the already-absent path absent.
         before = {
-            "tracked": {"a.txt": {"kind": "missing"}}, "untracked": {}, "ignored": {},
+            "tracked": {"a.txt": {"kind": "missing"}}, "untracked": {}, "ignored": {}, "folders": {},
             "git_state": {"is_git_repo": True, "index_sha256": "initial"},
         }
         staged = dict(before, tracked={}, git_state={"is_git_repo": True, "index_sha256": "staged"})
@@ -687,7 +692,8 @@ class TestReversibleUndoVerifier(unittest.TestCase):
         (self.repo / "ignored.tmp").unlink()
         (self.repo / "extra_untracked.txt").write_text("junk\n", encoding="utf-8")
 
-        restore_res = ruv.restore_local_snapshot(snap_dir, self.repo)
+        now = ruv.restore_local_snapshot(snap_dir, self.repo)["workspace_sha256"]
+        restore_res = ruv.restore_local_snapshot(snap_dir, self.repo, replace_workspace_sha256=now)
         self.assertIs(restore_res["ok"], True)
         self.assertEqual(restore_res["expected_sha256"], restore_res["restored_sha256"])
         self.assertEqual((self.repo / "a.txt").read_text(encoding="utf-8"), "hello\n")
