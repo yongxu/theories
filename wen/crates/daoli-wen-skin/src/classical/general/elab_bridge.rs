@@ -2740,7 +2740,7 @@ impl<'v> Lowerer<'v> {
                 return Err(GeneralError::new("E-GEN-ELAB", pos, "不可推断未应用归算子签名"));
             }
         };
-        subst_univ_self_utm(&UTm::from_tm(&raw_sig), ls, self_ref, 0)
+        subst_univ_self_utm(&UTm::from_tm(&raw_sig), ls, self_ref, 0, self.sem.steps())
             .map_err(|e| GeneralError::new(e.code, pos, e.msg))
     }
 
@@ -6119,67 +6119,52 @@ fn subst_univ_self_utm(
     ls: &[ULevel],
     self_ref: Option<GRef>,
     d: u32,
+    steps: &mut u64,
 ) -> Result<UTm, super::unify::UnifyError> {
     let d = deeper(d).map_err(super::unify::UnifyError::unify)?;
-    let map_ls = |v: &[ULevel]| -> Result<Vec<ULevel>, super::unify::UnifyError> {
-        v.iter().map(|l| subst_ulevel_params(l, ls, 0)).collect()
+    let map_ls = |v: &[ULevel], steps: &mut u64| -> Result<Vec<ULevel>, super::unify::UnifyError> {
+        v.iter().map(|l| l.inst_params(ls, 0, steps)).collect()
     };
     Ok(match t {
-        UTm::Sort(l) => UTm::Sort(subst_ulevel_params(l, ls, 0)?),
-        UTm::Const(g, v) => UTm::Const(*g, map_ls(v)?),
-        UTm::Ctor(g, c, v) => UTm::Ctor(*g, *c, map_ls(v)?),
-        UTm::Rec(g, v) => UTm::Rec(*g, map_ls(v)?),
+        UTm::Sort(l) => UTm::Sort(l.inst_params(ls, 0, steps)?),
+        UTm::Const(g, v) => UTm::Const(*g, map_ls(v, steps)?),
+        UTm::Ctor(g, c, v) => UTm::Ctor(*g, *c, map_ls(v, steps)?),
+        UTm::Rec(g, v) => UTm::Rec(*g, map_ls(v, steps)?),
         UTm::SelfInd => match self_ref {
-            Some(g) => UTm::Const(g, ls.to_vec()),
+            Some(g) => {
+                let own = ls.iter().map(|l| l.copied(0, steps)).collect::<Result<Vec<_>, _>>()?;
+                UTm::Const(g, own)
+            }
             None => t.clone(),
         },
         UTm::Var(_) => t.clone(),
         UTm::Pi(a, b) => UTm::Pi(
-            Box::new(subst_univ_self_utm(a, ls, self_ref, d)?),
-            Box::new(subst_univ_self_utm(b, ls, self_ref, d)?),
+            Box::new(subst_univ_self_utm(a, ls, self_ref, d, steps)?),
+            Box::new(subst_univ_self_utm(b, ls, self_ref, d, steps)?),
         ),
         UTm::Lam(a, b) => UTm::Lam(
-            Box::new(subst_univ_self_utm(a, ls, self_ref, d)?),
-            Box::new(subst_univ_self_utm(b, ls, self_ref, d)?),
+            Box::new(subst_univ_self_utm(a, ls, self_ref, d, steps)?),
+            Box::new(subst_univ_self_utm(b, ls, self_ref, d, steps)?),
         ),
         UTm::Fix(a, b) => UTm::Fix(
-            Box::new(subst_univ_self_utm(a, ls, self_ref, d)?),
-            Box::new(subst_univ_self_utm(b, ls, self_ref, d)?),
+            Box::new(subst_univ_self_utm(a, ls, self_ref, d, steps)?),
+            Box::new(subst_univ_self_utm(b, ls, self_ref, d, steps)?),
         ),
         UTm::App(f, a) => UTm::App(
-            Box::new(subst_univ_self_utm(f, ls, self_ref, d)?),
-            Box::new(subst_univ_self_utm(a, ls, self_ref, d)?),
+            Box::new(subst_univ_self_utm(f, ls, self_ref, d, steps)?),
+            Box::new(subst_univ_self_utm(a, ls, self_ref, d, steps)?),
         ),
         UTm::Let(a, v, b) => UTm::Let(
-            Box::new(subst_univ_self_utm(a, ls, self_ref, d)?),
-            Box::new(subst_univ_self_utm(v, ls, self_ref, d)?),
-            Box::new(subst_univ_self_utm(b, ls, self_ref, d)?),
+            Box::new(subst_univ_self_utm(a, ls, self_ref, d, steps)?),
+            Box::new(subst_univ_self_utm(v, ls, self_ref, d, steps)?),
+            Box::new(subst_univ_self_utm(b, ls, self_ref, d, steps)?),
         ),
         UTm::Meta(m, args) => UTm::Meta(
             *m,
             args.iter()
-                .map(|a| subst_univ_self_utm(a, ls, self_ref, d))
+                .map(|a| subst_univ_self_utm(a, ls, self_ref, d, steps))
                 .collect::<Result<Vec<_>, _>>()?,
         ),
-    })
-}
-
-fn subst_ulevel_params(
-    l: &ULevel,
-    ls: &[ULevel],
-    d: u32,
-) -> Result<ULevel, super::unify::UnifyError> {
-    let d = deeper(d).map_err(super::unify::UnifyError::unify)?;
-    Ok(match l {
-        ULevel::Zero => ULevel::Zero,
-        ULevel::Param(p) => ls
-            .get(*p as usize)
-            .cloned()
-            .ok_or_else(|| super::unify::UnifyError::unify(format!("universe parameter {p} out of range")))?,
-        ULevel::Meta(m) => ULevel::Meta(*m),
-        ULevel::Succ(a) => ULevel::succ(subst_ulevel_params(a, ls, d)?),
-        ULevel::Max(a, b) => ULevel::max(subst_ulevel_params(a, ls, d)?, subst_ulevel_params(b, ls, d)?),
-        ULevel::IMax(a, b) => ULevel::imax(subst_ulevel_params(a, ls, d)?, subst_ulevel_params(b, ls, d)?),
     })
 }
 

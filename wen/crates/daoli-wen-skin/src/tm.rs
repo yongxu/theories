@@ -110,6 +110,20 @@ pub(crate) fn tick(steps: &mut u64) -> R<()> {
     }
 }
 
+/// Steps charged for each copied node of a universe argument after its first. Terms share their
+/// nodes, but levels are copied whole, so this is what bounds their memory: [`STEP_BUDGET`]
+/// runs out after about three million copied nodes.
+const LEVEL_NODE_STEPS: u64 = 16;
+
+/// Pay for copying `below` further nodes under one node of a universe argument, and go deeper.
+pub(crate) fn level_copy_tick(d: u32, below: u64, steps: &mut u64) -> R<u32> {
+    if below > 0 {
+        *steps += (below * LEVEL_NODE_STEPS).saturating_sub(1);
+        tick(steps)?;
+    }
+    deeper(d)
+}
+
 pub(crate) fn mk(t: Tm) -> T {
     Rc::new(t)
 }
@@ -213,23 +227,41 @@ pub(crate) fn has_var(t: &T, k: u32, d: u32, steps: &mut u64) -> R<bool> {
     })
 }
 
-/// Substitute universe arguments for `Param(i)`.
-pub(crate) fn inst_level(l: &Level, ls: &[Level], d: u32) -> R<Level> {
+/// A copy of a universe argument, paid for before each node is made.
+fn copy_level(l: &Level, d: u32, steps: &mut u64) -> R<Level> {
+    let below = match l {
+        Level::Zero | Level::Param(_) => 0,
+        Level::Succ(_) => 1,
+        Level::Max(..) | Level::IMax(..) => 2,
+    };
+    let d = level_copy_tick(d, below, steps)?;
+    Ok(match l {
+        Level::Zero => Level::Zero,
+        Level::Param(p) => Level::Param(*p),
+        Level::Succ(a) => Level::succ(copy_level(a, d, steps)?),
+        Level::Max(a, b) => Level::max(copy_level(a, d, steps)?, copy_level(b, d, steps)?),
+        Level::IMax(a, b) => Level::imax(copy_level(a, d, steps)?, copy_level(b, d, steps)?),
+    })
+}
+
+/// Substitute universe arguments for `Param(i)`. The caller pays for `l`; the arguments copied
+/// into it are paid for here.
+fn inst_level(l: &Level, ls: &[Level], d: u32, steps: &mut u64) -> R<Level> {
     let d = deeper(d)?;
     Ok(match l {
         Level::Zero => Level::Zero,
         Level::Param(p) => ls
             .get(*p as usize)
-            .cloned()
-            .ok_or_else(|| format!("universe parameter {} out of range", p))?,
-        Level::Succ(a) => Level::succ(inst_level(a, ls, d)?),
-        Level::Max(a, b) => Level::max(inst_level(a, ls, d)?, inst_level(b, ls, d)?),
-        Level::IMax(a, b) => Level::imax(inst_level(a, ls, d)?, inst_level(b, ls, d)?),
+            .ok_or_else(|| format!("universe parameter {} out of range", p))
+            .and_then(|a| copy_level(a, d, steps))?,
+        Level::Succ(a) => Level::succ(inst_level(a, ls, d, steps)?),
+        Level::Max(a, b) => Level::max(inst_level(a, ls, d, steps)?, inst_level(b, ls, d, steps)?),
+        Level::IMax(a, b) => Level::imax(inst_level(a, ls, d, steps)?, inst_level(b, ls, d, steps)?),
     })
 }
 
-fn inst_levels(v: &[Level], ls: &[Level]) -> R<Rc<[Level]>> {
-    let out = v.iter().map(|l| inst_level(l, ls, 0)).collect::<R<Vec<_>>>()?;
+fn inst_levels(v: &[Level], ls: &[Level], steps: &mut u64) -> R<Rc<[Level]>> {
+    let out = v.iter().map(|l| inst_level(l, ls, 0, steps)).collect::<R<Vec<_>>>()?;
     Ok(out.into())
 }
 
@@ -239,12 +271,15 @@ pub(crate) fn inst_univ(t: &T, ls: &[Level], self_ref: Option<GRef>, d: u32, ste
     let d = deeper(d)?;
     tick(steps)?;
     Ok(match &**t {
-        Tm::Sort(l) => mk(Tm::Sort(inst_level(l, ls, 0)?)),
-        Tm::Const(g, v) => mk(Tm::Const(*g, inst_levels(v, ls)?)),
-        Tm::Ctor(g, c, v) => mk(Tm::Ctor(*g, *c, inst_levels(v, ls)?)),
-        Tm::Rec(g, v) => mk(Tm::Rec(*g, inst_levels(v, ls)?)),
+        Tm::Sort(l) => mk(Tm::Sort(inst_level(l, ls, 0, steps)?)),
+        Tm::Const(g, v) => mk(Tm::Const(*g, inst_levels(v, ls, steps)?)),
+        Tm::Ctor(g, c, v) => mk(Tm::Ctor(*g, *c, inst_levels(v, ls, steps)?)),
+        Tm::Rec(g, v) => mk(Tm::Rec(*g, inst_levels(v, ls, steps)?)),
         Tm::SelfInd => match self_ref {
-            Some(g) => mk(Tm::Const(g, ls.to_vec().into())),
+            Some(g) => {
+                let own = ls.iter().map(|l| copy_level(l, 0, steps)).collect::<R<Vec<_>>>()?;
+                mk(Tm::Const(g, own.into()))
+            }
             None => t.clone(),
         },
         _ => map_children(t, |c, _| inst_univ(c, ls, self_ref, d, steps))?,
