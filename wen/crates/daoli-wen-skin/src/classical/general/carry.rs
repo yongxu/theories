@@ -307,7 +307,7 @@ struct Frame {
     turned_apart: Names,
 }
 
-/// The name of a question about a variable (see [`Writer::doubt`]), followed by its number.
+/// The name of a question about a variable (see [`Writer::no_nearer`]), followed by its number.
 pub(super) const ASK: &str = "问#";
 
 struct Writer<'a> {
