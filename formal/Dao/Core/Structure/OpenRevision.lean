@@ -91,8 +91,9 @@ facts.
 All proofs are constructive (`#[]`-axiom) combinations of standard formal-methods constructions:
 - Conservative model extensions & well-founded definitional stratification (`DefGraph`, `DepCone`,
   `NonRetroactiveCone`);
-- Transition-system simulations, bisimulation-style refinement, and Aubin viability kernels
-  (`CarrierExpansion`, `DynHom`, `ViabilityKernel`, `Fixpoint.Gfp`);
+- Transition-system simulations, bisimulation-style refinement, and invariance kernels,
+  where every run stays, so not Aubin's viability kernels (`CarrierExpansion`, `DynHom`,
+  `ViabilityKernel`, `Fixpoint.Gfp`);
 - Observation refinement / Blackwell-style sufficiency and subset belief construction
   (`VocabRefinement`, `BeliefFilter.ObsRun`, `beliefAlong`);
 - Object-capability noninterference, taint monotonicity, and directed graph cutsets

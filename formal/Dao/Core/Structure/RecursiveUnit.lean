@@ -86,8 +86,8 @@ All results are constructive (`#[]`-axiom) formalizations of standard mathematic
   (`ScaleUnit`, `FramedCoupling`, `composeScaleUnits`).
 - Exact lumping / bisimulation quotients and observation-compatible projections
   (`ExactHorizon`, `FiberLift`, `macroProcess`).
-- Aubin viability kernels and invariance kernels (`ViabilityKernel`, `JointKernel`,
-  `Unit.Triple.body`).
+- Invariance kernels, where every run stays in the guard (`ViabilityKernel`, which despite its
+  name is not Aubin's viability kernel, `JointKernel`, `Unit.Triple.body`).
 - Ordered commutative monoid / ledger pooling (`OrderedScale`, `sumPairedLe`,
   `MacroLedgerCoherence`).
 - Sheaf-style local-to-global gluing and holonomy obstructions (`HorizonAtlas`,
