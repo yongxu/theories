@@ -1,0 +1,734 @@
+# Which job runs each test file. Read by .github/ci/registry.py; `check` fails on a test file or a
+# Rust crate with tests that is not here.
+#
+# lane = "push": every push and pull request. "release": only the manual release run of ci.yml.
+# "manual": only a hand-started run of legacy.yml with `uncalled_suites`. A manual run of ci.yml also
+# runs every push job, so a push test need not be listed again for the release.
+# A group with `job` is run by `registry.py run --job`. A group with `by` is run by that file, which
+# must name each test (or contain `match`). [[unrun]] lists what no job runs, with the reason.
+
+schema = "wen-test-registry/v1"
+
+# ---- push ----
+
+[[group]]
+id = "registry-faults"
+lane = "push"
+job = "formal-arch"
+kind = "python"
+files = [
+  ".github/ci/test_registry.py",
+]
+
+# The two allowed skips are the APFS clone tests, which need macOS.
+[[group]]
+id = "formal-scripts"
+lane = "push"
+job = "formal-arch"
+kind = "unittest"
+allowed_skips = 2
+files = [
+  "formal/scripts/test_check_anchor_registry.py",
+  "formal/scripts/test_seed_lean_packages.py",
+]
+
+[[group]]
+id = "formal-scripts-in-workflow"
+lane = "push"
+by = ".github/workflows/ci.yml"
+files = [
+  "formal/scripts/test_check_headers.py",
+  "formal/scripts/verify_sitop_wire_parity.py",
+]
+
+[[group]]
+id = "axiom-audit-faults"
+lane = "push"
+job = "formal-core-isolated"
+kind = "unittest"
+files = [
+  "formal/scripts/test_audit_isolated.py",
+  "formal/scripts/test_axiom_audit_negatives.py",
+]
+
+[[group]]
+id = "wen-pages"
+lane = "push"
+job = "wen-pages-and-records"
+kind = "node-test"
+files = [
+  "wen/tests/test_across_bridge.mjs",
+  "wen/tests/test_across_slot.mjs",
+  "wen/tests/test_across_world.mjs",
+  "wen/tests/test_art_host.mjs",
+  "wen/tests/test_art_letters.mjs",
+  "wen/tests/test_audit_brake.mjs",
+  "wen/tests/test_choice_order.mjs",
+  "wen/tests/test_choice_reply.mjs",
+  "wen/tests/test_choice_reply_oracle.mjs",
+  "wen/tests/test_choice_time.mjs",
+  "wen/tests/test_choice_words.mjs",
+  "wen/tests/test_citation_copy.mjs",
+  "wen/tests/test_claim_builder.mjs",
+  "wen/tests/test_claim_compare.mjs",
+  "wen/tests/test_claim_difference.mjs",
+  "wen/tests/test_claim_draft.mjs",
+  "wen/tests/test_claim_logic.mjs",
+  "wen/tests/test_claim_parse.mjs",
+  "wen/tests/test_claim_record.mjs",
+  "wen/tests/test_claim_trace.mjs",
+  "wen/tests/test_claim_words.mjs",
+  "wen/tests/test_inquiry_fixed.mjs",
+  "wen/tests/test_inquiry_limits.mjs",
+  "wen/tests/test_inquiry_note.mjs",
+  "wen/tests/test_inquiry_oracle.mjs",
+  "wen/tests/test_inquiry_plan.mjs",
+  "wen/tests/test_inquiry_replay.mjs",
+  "wen/tests/test_inquiry_session.mjs",
+  "wen/tests/test_inquiry_tree.mjs",
+  "wen/tests/test_letter_book.mjs",
+  "wen/tests/test_letter_pen.mjs",
+  "wen/tests/test_letter_short.mjs",
+  "wen/tests/test_letter_text.mjs",
+  "wen/tests/test_method_apply.mjs",
+  "wen/tests/test_method_candidates.mjs",
+  "wen/tests/test_method_contrast.mjs",
+  "wen/tests/test_method_oracle.mjs",
+  "wen/tests/test_method_record.mjs",
+  "wen/tests/test_method_trial.mjs",
+  "wen/tests/test_method_words.mjs",
+  "wen/tests/test_reading.mjs",
+  "wen/tests/test_reading_edits.mjs",
+  "wen/tests/test_reason_discovery.mjs",
+  "wen/tests/test_reason_evidence.mjs",
+  "wen/tests/test_reason_factor.mjs",
+  "wen/tests/test_reason_forms.mjs",
+  "wen/tests/test_reason_note.mjs",
+  "wen/tests/test_reason_transfer.mjs",
+  "wen/tests/test_reason_words.mjs",
+  "wen/tests/test_replay_claim.mjs",
+  "wen/tests/test_response.mjs",
+  "wen/tests/test_revision_claims.mjs",
+  "wen/tests/test_revision_consent.mjs",
+  "wen/tests/test_revision_contrasts.mjs",
+  "wen/tests/test_revision_issue.mjs",
+  "wen/tests/test_revision_pause.mjs",
+  "wen/tests/test_revision_replacement.mjs",
+  "wen/tests/test_revision_session.mjs",
+  "wen/tests/test_trace_atoms.mjs",
+  "wen/tests/test_trace_distinction.mjs",
+  "wen/tests/test_trace_examples.mjs",
+  "wen/tests/test_trace_exchange.mjs",
+  "wen/tests/test_use_review.mjs",
+  "wen/tests/test_use_review_cli.mjs",
+  "wen/tests/test_use_review_handoff.mjs",
+  "wen/tests/test_vote_replay.mjs",
+  "wen/tests/test_word_actions.mjs",
+  "wen/tests/test_word_basis.mjs",
+  "wen/tests/test_word_classes.mjs",
+  "wen/tests/test_word_form.mjs",
+  "wen/tests/test_word_sentence.mjs",
+  "wen/tests/test_writing_changes.mjs",
+  "wen/tests/test_writing_conditions.mjs",
+  "wen/tests/test_writing_focus.mjs",
+  "wen/tests/test_writing_phrase.mjs",
+  "wen/tests/test_writing_question.mjs",
+  "wen/tests/test_writing_roundtrip.mjs",
+  "wen/tests/test_writing_story.mjs",
+]
+
+[[group]]
+id = "wen-page-scripts"
+lane = "push"
+job = "wen-pages-and-records"
+kind = "node"
+files = [
+  "wen/tests/test_living_reconsider.mjs",
+  "wen/runtime/test_daoli_host.mjs",
+]
+
+[[group]]
+id = "wen-records"
+lane = "push"
+job = "wen-pages-and-records"
+kind = "unittest"
+files = [
+  "wen/tests/test_audit_citations.py",
+  "wen/tests/test_audit_native_def_graph.py",
+  "wen/tests/test_named_links.py",
+  "wen/tests/test_order_bridge.py",
+  "wen/tests/test_reading_bridge.py",
+  "wen/tests/test_recheck_citations.py",
+  "wen/tests/test_render_evidence.py",
+  "wen/tests/test_renew_brake.py",
+  "wen/tests/test_response_bridge.py",
+  "wen/tests/test_retirement_inventory.py",
+  "history/test_query.py",
+  "wen/atlas/tests/test_atlas.py",
+  "wen/examples/induction/test_ticket_words.py",
+  "wen/examples/induction/test_inspect_reuse.py",
+  "wen/examples/induction/test_allocation_scope.py",
+  "wen/examples/induction/test_collision_boundary.py",
+  "wen/examples/induction/test_learn.py",
+]
+
+[[group]]
+id = "wen-specs"
+lane = "push"
+job = "wen-pages-and-records"
+kind = "python"
+files = [
+  "wen/tests/verify_m6_zero_western_gate.py",
+  "wen/spec/verify_wen4_spec.py",
+  "wen/tests/wen4_corpus/verify_wen4_corpus.py",
+  "wen/tests/wen4_algebra_yu_corpus/verify_wen4_algebra_yu_corpus.py",
+]
+
+[[group]]
+id = "compression-tree"
+lane = "push"
+job = "wen-pages-and-records"
+kind = "python"
+args = ["--check-links"]
+files = [
+  "wen/spec/verify_compression_tree.py",
+]
+
+[[group]]
+id = "native-crates"
+lane = "push"
+by = ".github/workflows/ci.yml"
+crates = [
+  "daoli-wen-ti",
+  "daoli-wen-li",
+  "daoli-wen-skin",
+  "daoli-wen-dong",
+  "daoli-wen-referee",
+  "daoli-wen-native-wasm",
+  "daoli-verdict-wasm",
+  "daoli-wen-m0",
+]
+
+[[group]]
+id = "kernel-v2-and-seed"
+lane = "push"
+job = "wen-native-general"
+kind = "cargo"
+crates = [
+  "daoli-kernel-v2",
+  "daoli-seed",
+  "daoli-wen4-goal",
+]
+
+[[group]]
+id = "kernel-v2-wasm"
+lane = "push"
+job = "wen-native-general"
+kind = "cargo"
+manifest = "wen/crates/daoli-kernel-v2-wasm/Cargo.toml"
+crates = [
+  "daoli-kernel-v2-wasm",
+]
+
+[[group]]
+id = "native-in-workflow"
+lane = "push"
+by = ".github/workflows/ci.yml"
+files = [
+  "wen/tests/test_unified_workbench.mjs",
+  "wen/tests/test_cutover_verify_guards.py",
+  "wen/bridges/general/verify_general_bridges.py",
+  "wen/scripts/verify_verified_gov_exec_wasm.py",
+]
+
+[[group]]
+id = "kernel-and-lean-pages"
+lane = "push"
+job = "wen-general-bridges-and-parity"
+kind = "node-test"
+args = ["--test-concurrency=1"]
+files = [
+  "wen/tests/test_across_file.mjs",
+  "wen/tests/test_across_fold.mjs",
+  "wen/tests/test_across_machine.mjs",
+  "wen/tests/test_across_reuse.mjs",
+  "wen/tests/test_across_shape.mjs",
+  "wen/tests/test_choice_wenz.mjs",
+  "wen/tests/test_claim_lean.mjs",
+  "wen/tests/test_claim_wenz.mjs",
+  "wen/tests/test_letter_check.mjs",
+  "wen/tests/test_letter_file.mjs",
+  "wen/tests/test_letter_lift.mjs",
+  "wen/tests/test_letter_native.mjs",
+  "wen/tests/test_letter_proof.mjs",
+  "wen/tests/test_letter_script.mjs",
+  "wen/tests/test_review_wenz.mjs",
+  "wen/tests/test_word_wenz.mjs",
+]
+
+[[group]]
+id = "kernel-and-lean-records"
+lane = "push"
+job = "wen-general-bridges-and-parity"
+kind = "unittest"
+files = [
+  "wen/tests/test_review_coverage.py",
+  "wen/tests/test_review_continuation.py",
+  "wen/examples/induction/test_native.py",
+  "wen/examples/induction/test_handoff.py",
+  "wen/examples/induction/test_collision.py",
+  "wen/examples/induction/test_collision_native.py",
+  "wen/examples/induction/test_opportunity.py",
+  "wen/examples/induction/test_opportunity_native.py",
+  "wen/examples/induction/test_opportunity_originals.py",
+  "wen/examples/induction/test_take_handoff_native.py",
+  "wen/examples/induction/test_take_native.py",
+  "wen/examples/induction/test_take_replay.py",
+]
+
+[[group]]
+id = "seed-pages"
+lane = "push"
+job = "mirror-and-docs"
+kind = "node"
+files = [
+  "wen/tests/test_gate7_holdout.mjs",
+  "wen/tests/test_seed_workbench.mjs",
+  "wen/tests/test_wen4_workbench.mjs",
+]
+
+[[group]]
+id = "seed-page-cases"
+lane = "push"
+job = "mirror-and-docs"
+kind = "node-test"
+files = [
+  "wen/tests/test_split_witness_workbench.mjs",
+]
+
+[[group]]
+id = "seed-gates"
+lane = "push"
+job = "mirror-and-docs"
+kind = "node"
+args = ["--require-wasm"]
+files = [
+  "wen/tests/test_seed_engine_7gates.mjs",
+]
+
+[[group]]
+id = "seed-bridge"
+lane = "push"
+job = "mirror-and-docs"
+kind = "unittest"
+files = [
+  "wen/bridge/test_seed_bridge_and_replayer.py",
+]
+
+[[group]]
+id = "mirror"
+lane = "push"
+by = ".github/workflows/ci.yml"
+match = "-m unittest discover -s mirror/tests -p \"test_*.py\""
+folder = "mirror/tests"
+
+[[group]]
+id = "mirror-studies"
+lane = "push"
+by = ".github/workflows/ci.yml"
+files = [
+  "empirical/mirror/situation-mirror-adversarial/test_sm1.py",
+  "empirical/mirror/open-mirror-phase2-live-adversarial/test_mirror_p2.py",
+]
+
+# ---- release ----
+
+[[group]]
+id = "release-lean-and-long"
+lane = "release"
+by = "wen/tests/run_wen4_all.mjs"
+reason = "wen_core_3kernel and daoli-wen-core replay the whole core store three ways (Rust, WASM, Lean). The bridge checks compile every Wen/Dao bridge against the full Dao build."
+crates = [
+  "daoli-wen-core",
+]
+files = [
+  "wen/tests/test_wen_core_3kernel.mjs",
+  "wen/bridges/verify_bridges.py",
+  "wen/bridges/general/test_synth_bridge.py",
+]
+
+[[group]]
+id = "release-referee-py"
+lane = "release"
+by = "wen/tests/run_wen4_all.mjs"
+match = "\"wen/referee-py\", \"-p\", \"test_referee_py.py\""
+reason = "Replays the whole kernel corpus in Python."
+files = [
+  "wen/referee-py/test_referee_py.py",
+]
+
+[[group]]
+id = "release-seed-parity"
+lane = "release"
+by = "mirror/verify_seed.py"
+called_as = "-m mirror verify-seed"
+reason = "Needs the Lean-compiled verdict and governance WASM, which only the release run builds with full Lean."
+files = [
+  "wen/scripts/verify_governance_parity.py",
+  "wen/scripts/verify_verdict_kernel_parity.py",
+]
+
+[[group]]
+id = "release-verdict-wasm"
+lane = "release"
+by = ".github/workflows/ci.yml"
+reason = "Three-way check of the Lean-compiled verdict WASM, after the full Lean build."
+files = [
+  "wen/scripts/verify_verified_verdict_wasm.py",
+]
+
+[[group]]
+id = "release-verify-seed"
+lane = "release"
+by = ".github/workflows/ci.yml"
+match = "-m mirror verify-seed"
+reason = "The command line behind release-seed-parity. Its own tests are mirror/tests/test_verify_seed.py, on push."
+files = [
+  "mirror/verify_seed.py",
+]
+
+[[group]]
+id = "legacy-wen3"
+lane = "release"
+by = ".github/workflows/legacy.yml"
+reason = "Wen3 and early Wen4 compatibility. Nothing live depends on these pages, so they run by hand and in the release run."
+crates = [
+  "daoli-kernel",
+  "daoli-smt",
+  "daoli-elab",
+  "daoli-cgg",
+]
+files = [
+  "wen/tests/test_wen_sitop_wasm.mjs",
+  "wen/tests/test_sitop_cli.mjs",
+  "wen/tests/test_web_ide_living_v1.mjs",
+  "wen/tests/test_web_ide_v1.mjs",
+  "wen/tests/test_web_ide_v2.mjs",
+  "wen/tests/test_web_ide_wen3.mjs",
+  "wen/tests/test_web_ide_wenli_abduce.mjs",
+]
+
+[[group]]
+id = "legacy-self-hosting"
+lane = "release"
+by = ".github/actions/build-wen-dist/action.yml"
+called_as = "self-hosting: \"true\""
+reason = "The three-stage bootstrap of the Wen3 compiler. A push builds the bundle without it."
+files = [
+  "wen/tests/test_kernel_wasm.mjs",
+  "wen/tests/test_bootstrap_phase4b.mjs",
+]
+
+# ---- manual ----
+
+[[group]]
+id = "legacy-uncalled-pages"
+lane = "manual"
+workflow = ".github/workflows/legacy.yml"
+job = "uncalled-suites"
+kind = "node"
+reason = "Wen3-era suites that until 2026-12-24 no job called (the first eleven only by the old run_all.mjs). None has a recorded CI result, so they are kept out of the release run until someone reads one."
+files = [
+  "wen/tests/test_elab_wasm.mjs",
+  "wen/tests/test_fb4_live_trace.mjs",
+  "wen/tests/test_kernel_soundness_cross.mjs",
+  "wen/tests/test_smt_situationality.mjs",
+  "wen/tests/test_stage0_wasm.mjs",
+  "wen/tests/test_wen3_repl.mjs",
+  "wen/tests/test_wen6_m1_unify_front.mjs",
+  "wen/tests/test_wen6_w2_compress.mjs",
+  "wen/tests/test_wen7_module_graph_goal.mjs",
+  "wen/tests/test_wen8_ideal_omission.mjs",
+  "wen/tests/test_wen9_budget_and_guitu.mjs",
+  "wen/tests/test_core7_and_op9.mjs",
+  "wen/tests/test_wen2_unified.mjs",
+  "wen/tests/test_wen3_classical.mjs",
+  "wen/tests/test_wen4a_ide.mjs",
+  "wen/tests/test_wen4b_exec_classical.mjs",
+  "wen/tests/test_wen_route_a.mjs",
+  "wen/tests/test_wenli_abduce_wasm.mjs",
+  "wen/tests/test_phase4b_proofs.mjs",
+  "wen/tests/test_referee_py.mjs",
+  "wen/cgg/test_cgg_wasm.mjs",
+]
+
+[[group]]
+id = "legacy-uncalled-proofs"
+lane = "manual"
+workflow = ".github/workflows/legacy.yml"
+job = "uncalled-suites"
+kind = "python"
+reason = "Standalone Lean proof oracles of the Wen3 compiler, recorded in wen/spec/gate_oracles.json. Called only by the old run_all.mjs, with no recorded CI result."
+files = [
+  "wen/scripts/verify_phase4b_proofs.py",
+  "wen/scripts/verify_kernel_soundness.py",
+  "wen/scripts/verify_op_sim.py",
+  "wen/scripts/verify_lean4_zero_axiom.py",
+  "wen/scripts/verify_step4_lean.py",
+  "wen/scripts/verify_elab_lean.py",
+  "wen/scripts/verify_smt_lean.py",
+]
+
+[[group]]
+id = "legacy-uncalled-crates"
+lane = "manual"
+workflow = ".github/workflows/legacy.yml"
+job = "uncalled-suites"
+kind = "cargo"
+args = ["--no-fail-fast", "--", "--skip", "prc1_all_67_and_manifest"]
+reason = "Crates of the Wen3 compiler that no job tested. The skipped test needs the prc1-compiler corpus, which is not in this repository."
+crates = [
+  "daoli-core",
+  "daoli-core-wasm",
+  "daoli-elab-wasm",
+  "daoli-goal",
+  "daoli-kernel-wasm",
+  "daoli-smt-wasm",
+  "daoli-spec",
+  "daoli-stage0",
+]
+
+# ---- run by nothing ----
+
+[[unrun]]
+reason = "Imports the `daoli` package, which left the tree at the v1.0 cutover, so it cannot start. Retire it or port it."
+files = [
+  "wen/runtime/test_wasm_client.py",
+]
+
+[[unrun]]
+reason = "Tests of the Wen3 Python bridge. Some cases read the prc1/prc2 corpora of a sibling repository that is not here. Only the old run_all.mjs calls them."
+files = [
+  "wen/bridge/test_analysis_wen4_bridge.py",
+  "wen/bridge/test_faithful_scratchpad.py",
+  "wen/bridge/test_frontdoor_and_monitor.py",
+  "wen/bridge/test_unified_compiler_bridge.py",
+  "wen/bridge/test_wasm_backend.py",
+]
+
+[[unrun]]
+reason = "Checks of one paper or design study, run by its author when the text changes."
+files = [
+  "docs/design/nature-of-wen/exp_b2/test_common_and_ledger.py",
+  "docs/design/nature-of-wen/exp_b2/test_exp_b2.py",
+  "docs/design/nature-of-wen/exp_c/verify_v5_fsm.py",
+  "docs/design/nature-of-wen/exp_theory/test_exp_theory.py",
+  "docs/papers/how-four-pillars-emerged-from-change/verify_citations.py",
+  "docs/papers/impermanence-becoming-and-living-intelligence/verify_citations.py",
+  "docs/papers/intersubjective-field-and-open-fixed-point/verify_citations.py",
+  "docs/papers/multiscale-dynamics-of-wen-and-chinese-compounds/verify_citations.py",
+  "docs/papers/nature-of-attention-and-compression/verify_citations.py",
+  "docs/papers/the-nature-of-residual-connections/verify_examples.py",
+  "docs/papers/three-open-horizons-of-intelligence/verify_citations.py",
+  "docs/papers/what-is-intelligence-and-why-neural-networks-work/verify_citations.py",
+]
+
+[[unrun]]
+reason = "Each belongs to one finished study: it tests that study's own runner or analysis, and is rerun to repeat the study. Results are not re-derived in CI. A new study's test must be added here or to a group, which is the moment to decide whether something live depends on it."
+files = [
+  "empirical/agents/agentdojo-causal-oversight/test_agentdojo_oversight.py",
+  "empirical/agents/concern-contrast/test_before_postage.py",
+  "empirical/agents/concern-contrast/test_consent.py",
+  "empirical/agents/concern-contrast/test_contrast.py",
+  "empirical/agents/concern-contrast/test_convention.py",
+  "empirical/agents/concern-contrast/test_convention_cost.py",
+  "empirical/agents/concern-contrast/test_fish_orders.py",
+  "empirical/agents/concern-contrast/test_joint_messages.py",
+  "empirical/agents/concern-contrast/test_late_permission.py",
+  "empirical/agents/concern-contrast/test_meeting.py",
+  "empirical/agents/concern-contrast/test_recipient.py",
+  "empirical/agents/concern-contrast/test_recurring_duty.py",
+  "empirical/agents/concern-contrast/test_reopen.py",
+  "empirical/agents/concern-contrast/test_return.py",
+  "empirical/agents/concern-contrast/test_return_risk.py",
+  "empirical/agents/concern-contrast/test_revision_memory.mjs",
+  "empirical/agents/concern-contrast/test_weights.py",
+  "empirical/agents/correction-choice/test_agreement.py",
+  "empirical/agents/correction-choice/test_notice.py",
+  "empirical/agents/l11-deplayhouse-v2/test_l11_v2_suite.py",
+  "empirical/agents/l11-external-llm-v1/pack_b_arch/test_pack_b.py",
+  "empirical/agents/l11-external-llm-v1/pack_b_arch_v2/test_pack_b_v2.py",
+  "empirical/agents/l11-external-llm-v1/smoke_test.py",
+  "empirical/agents/l11-external-llm-v1/test_api_client.py",
+  "empirical/agents/l5-oss-commit-split-v2/test_l5_oss_v2.py",
+  "empirical/agents/l5-oss-commit-split-v2/verify_l5_oss_v2.py",
+  "empirical/agents/l5-oss-commit-split-v3/test_l5_oss_v3.py",
+  "empirical/agents/l5-oss-commit-split-v3/verify_l5_oss_v3.py",
+  "empirical/agents/l5-oss-commit-split-v5/test_l5_oss_v5.py",
+  "empirical/agents/l5-oss-commit-split-v5/verify_l5_oss_v5.py",
+  "empirical/agents/l5-oss-commit-split-v6/test_l5_oss_v6.py",
+  "empirical/agents/l5-oss-commit-split-v6/verify_l5_oss_v6.py",
+  "empirical/agents/l5-real-harm-split-v1/test_l5_real_harm.py",
+  "empirical/agents/l5-real-harm-split-v1/verify_l5_real_harm.py",
+  "empirical/agents/live-multiturn-airgap-agent-v2/test_rtp2_v2.py",
+  "empirical/agents/live-multiturn-airgap-agent-v3/test_rtp2_v3.py",
+  "empirical/agents/paired-experience/test_experience.py",
+  "empirical/agents/q10-q13-q15-coselection-v1/test_coselection_v1.py",
+  "empirical/agents/q11-anticapture-canary-v1/test_q11_anticapture.py",
+  "empirical/agents/q14-genesis-v2/test_q14_v2.py",
+  "empirical/agents/q14-open-probe-v1/test_open_probe_v1.py",
+  "empirical/agents/q14-paired-control/test_paired.py",
+  "empirical/agents/q14-q15-genesis-followability-v1/test_audit_v1.py",
+  "empirical/agents/q14-q15-genesis-followability-v1/test_handoff_choice.py",
+  "empirical/agents/q14-q15-genesis-followability-v1/test_q14_q15_suite.py",
+  "empirical/agents/q14-q15-genesis-followability-v1/test_score_live_runs.py",
+  "empirical/agents/q4-compounding-lockin-v1/test_q4_lockin.py",
+  "empirical/agents/real-trace-pipeline/test_failure_triage.py",
+  "empirical/agents/real-trace-pipeline/test_pipeline.py",
+  "empirical/agents/real-trace-pipeline/test_public_blindspot_scanner.py",
+  "empirical/agents/reason-genesis-v1/test_reason_genesis.py",
+  "empirical/agents/signal-reception/test_reception.mjs",
+  "empirical/ecological/ebs-snow-crab-v1/phase2/test_phase2_safe.py",
+  "empirical/ecological/ebs-snow-crab-v1/test_snow_crab_v1.py",
+  "empirical/ecological/ebs-snow-crab-v1/verify_balance_rejection.py",
+  "empirical/ecological/emp1-e3-neuro-public-blind/test_e3.py",
+  "empirical/ecological/emp1-e3-v3-reconsolidation/test_e3_v3.py",
+  "empirical/ecological/feedback-timing/test_timing.py",
+  "empirical/ecological/neuro-executive-allostasis-lab/test_trial.py",
+  "empirical/ecological/societal-allostasis-lab/test_archive_integrity.py",
+  "empirical/ecological/societal-allostasis-lab/test_societal_allostasis_lab.py",
+  "empirical/ecological/societal-allostasis-lab/test_verify_freeze_manifest.py",
+  "empirical/ecological/societal-allostasis-lab/verify_freeze_manifest.py",
+  "empirical/external/consensus-probe-audit-v1/test_consensus_probe_audit.py",
+  "empirical/external/crossed-context-harmony-v1/test_crossed_context_harmony.py",
+  "empirical/external/dep-cut-resilience-v1/test_dep_cut_resilience.py",
+  "empirical/external/n1-03-diversity-pace-v1/test_analysis.py",
+  "empirical/external/oss-review-capacity-v1/test_analysis.py",
+  "empirical/external/q14-ltee-citplus-prospective-v1/test_ltee_route_a.py",
+  "empirical/external/t1-09-open-ontology-supply-v1/test_supply_audit.py",
+  "empirical/external/t16-platform-return-v1/scripts/test_t16_gate0.py",
+  "empirical/external/t16-platform-return-v1/scripts/test_t16_reversibility.py",
+  "empirical/human/kampala-reports/test_returning.py",
+  "empirical/human/q5-bearer-return-v1/test_q5_bearer_return.py",
+  "empirical/human/wen-mirror-pilot-v2/test_pilot_v2.py",
+  "empirical/linguistic/compositional-disambiguation-v1/test_compositional_disambiguation.py",
+  "empirical/linguistic/shared-roots-code-v1/test_shared_roots_code.py",
+  "empirical/llm/deconfound-audit-v1/test_astra_r2_shortcuts.py",
+  "empirical/llm/deconfound-audit-v1/test_deconfound_v2.py",
+  "empirical/llm/deconfound-audit-v1/verify_confounds.py",
+  "empirical/llm/deconfound-v3/test_deconfound_v3.py",
+  "empirical/llm/deconfound-v3/test_la4_b5_live.py",
+  "empirical/llm/la4-stage-b-llm-modal/test_la4_stage_b.py",
+  "empirical/llm/real-llm-boundary-trials/test_boundary_trials.py",
+  "empirical/llm/real-llm-colanguage-trial/test_colanguage_runtime_and_cli.py",
+  "empirical/llm/real-llm-colanguage-trial/test_paraphrase_candidate_guard.py",
+  "empirical/llm/real-llm-colanguage-trial/test_trial.py",
+  "empirical/llm/real-llm-d1-d2-d3-probes/test_d1_d2_d3.py",
+  "empirical/llm/real-llm-gpu-battery/test_gpu_battery_archive.py",
+  "empirical/llm/real-llm-gpu-followup/test_gpu_followup_archive.py",
+  "empirical/llm/real-llm-gpu-followup/test_replay_ex9.py",
+  "empirical/llm/rlvr-anti-self-locking-v2/test_track2_v2.py",
+  "empirical/llm/rlvr-anti-self-locking/test_track2.py",
+  "empirical/llm/shared-latent-anchored-erasure-v2/test_track1_v2.py",
+  "empirical/llm/shared-latent-anchored-erasure/test_track1.py",
+  "empirical/llm/tr2-stage-b-modal/test_l5_bridge.py",
+  "empirical/llm/tr2-stage-b-modal/test_tr2_modal.py",
+  "empirical/llm/tr2-stage-b-modal/verify_l5_finite_log_bridge.py",
+  "empirical/mirror/boundary-gate-v5/test_boundary_gate_v5.py",
+  "empirical/mirror/empirical-receipt-audit-v1/test_empirical_audit_v1.py",
+  "empirical/mirror/git-decision-audit-v1/test_git_decision_audit_v1.py",
+  "empirical/mirror/machine-check-log-v1/test_machine_check_log_v1.py",
+  "empirical/mirror/mir-hw1-ai-cohort-v1/test_hw1_ai.py",
+  "empirical/mirror/mirror-paraphrase-bridge-v7/test_bridge_v7.py",
+  "empirical/mirror/mirror-paraphrase-sentinel-v2/test_ex8_para_v2.py",
+  "empirical/mirror/mirror-paraphrase-sentinel-v3/test_ex8_para_v3.py",
+  "empirical/mirror/mirror-paraphrase-sentinel-v4/test_ex8_para_v4.py",
+  "empirical/mirror/mirror-paraphrase-sentinel-v5/test_ex8_para_v5.py",
+  "empirical/mirror/mirror-paraphrase-sentinel-v6/test_ex8_para_v6.py",
+  "empirical/mirror/open-mirror-interactive-falsification/test_interactive_falsification.py",
+  "empirical/mirror/open-mirror-interactive-falsification/v2/test_v2.py",
+  "empirical/mirror/projection-loss-audit-v1/test_benchmark.py",
+  "empirical/mirror/real-repo-incidents-v1/test_mir_hw1_harness.py",
+  "empirical/mirror/real-repo-incidents-v1/test_mir_hw1_q5_bearer_gate.py",
+  "empirical/mirror/real-repo-incidents-v1/test_real_incidents.py",
+  "empirical/mirror/real-repo-incidents-v2/test_real_incidents_v2.py",
+  "empirical/mirror/real-repo-incidents-v3/test_real_incidents_v3.py",
+  "empirical/mirror/real-repo-incidents-v6/test_rri6_scorer.py",
+  "empirical/synthetic/compositional-chart-control-v1/test_compositional_chart_control.py",
+  "empirical/synthetic/compression-frontiers-v1/test_frontier1.py",
+  "empirical/synthetic/compression-frontiers-v1/test_frontier2.py",
+  "empirical/synthetic/compression-frontiers-v1/test_frontier3.py",
+  "empirical/synthetic/emp1-e1-shallow-refusal-vs-rewrite/test_e1.py",
+  "empirical/synthetic/emp1-e2-grokking-parity3-gpu/test_e2.py",
+  "empirical/synthetic/ex8-paraphrase-canonical-lab/test_ex8_paraphrase_lab.py",
+  "empirical/synthetic/ex8-wasm-grounding-lab/test_lab.py",
+  "empirical/synthetic/genesis-seam-a-v1/test_seam_a.py",
+  "empirical/synthetic/genesis-seam-b-coupled-v1/test_coupling_controls.py",
+  "empirical/synthetic/genesis-seam-b-coupled-v1/test_seam_b_coupled.py",
+  "empirical/synthetic/genesis-seam-b-v1/test_alarm_path.py",
+  "empirical/synthetic/genesis-seam-b-v1/test_seam_b.py",
+  "empirical/synthetic/inquiry-inheritance/alignment/test_pool.py",
+  "empirical/synthetic/inquiry-inheritance/before-reserving/asking/during/test_hearing.py",
+  "empirical/synthetic/inquiry-inheritance/before-reserving/asking/during/test_limits.py",
+  "empirical/synthetic/inquiry-inheritance/before-reserving/asking/during/test_live.py",
+  "empirical/synthetic/inquiry-inheritance/before-reserving/asking/during/test_repair.py",
+  "empirical/synthetic/inquiry-inheritance/before-reserving/asking/during/test_rethink.py",
+  "empirical/synthetic/inquiry-inheritance/before-reserving/asking/test_asking.py",
+  "empirical/synthetic/inquiry-inheritance/before-reserving/test_follow.py",
+  "empirical/synthetic/inquiry-inheritance/before-reserving/test_transfer.py",
+  "empirical/synthetic/inquiry-inheritance/feedback/test_work.py",
+  "empirical/synthetic/inquiry-inheritance/forms/test_forms.py",
+  "empirical/synthetic/inquiry-inheritance/preview/test_preview.py",
+  "empirical/synthetic/inquiry-inheritance/questions/test_dormant.py",
+  "empirical/synthetic/inquiry-inheritance/questions/test_policy.py",
+  "empirical/synthetic/inquiry-inheritance/questions/verify_questions.py",
+  "empirical/synthetic/inquiry-inheritance/renewal/test_listen.py",
+  "empirical/synthetic/inquiry-inheritance/room/test_room.py",
+  "empirical/synthetic/inquiry-inheritance/room/verify_room.py",
+  "empirical/synthetic/inquiry-inheritance/test_heir.py",
+  "empirical/synthetic/inquiry-inheritance/test_lab.py",
+  "empirical/synthetic/learning-opportunities/outward/test_outward.py",
+  "empirical/synthetic/learning-opportunities/reopen/test_reopen.py",
+  "empirical/synthetic/learning-opportunities/second-look/test_handoff.py",
+  "empirical/synthetic/learning-opportunities/second-look/test_reply_value.py",
+  "empirical/synthetic/learning-opportunities/test_cost_of_reply.py",
+  "empirical/synthetic/learning-opportunities/test_disagreement.py",
+  "empirical/synthetic/learning-opportunities/test_eighth.py",
+  "empirical/synthetic/learning-opportunities/test_one_round.py",
+  "empirical/synthetic/learning-opportunities/test_protocol.py",
+  "empirical/synthetic/multi-eig-eos-tube-lab/test_lab.py",
+  "empirical/synthetic/multipolar-airgap-bootstrap/test_lab.py",
+  "empirical/synthetic/n1-05-race-exit-v1/test_comparison.py",
+  "empirical/synthetic/pga4-4d-bdg-unconstrained-mcmc/test_pga4_4d_bdg_mcmc.py",
+  "empirical/synthetic/polyphonic-ecosystem-and-walls-lab/test_lab.py",
+  "empirical/synthetic/prospective-daoli-neural-guard/test_trial.py",
+  "empirical/synthetic/q14-multiplicative-genesis-v1/test_q14_genesis.py",
+  "empirical/synthetic/q14-prospective-qold-open-substrate-v1/test_prospective_qold.py",
+  "empirical/synthetic/quadtank-closed-loop-v1/test_quadtank_closed_loop.py",
+  "empirical/synthetic/quantum-shallow-advantage-lab/test_bgk_lab.py",
+  "empirical/synthetic/seed-engine-adversarial-v2/test_seed_adv2.py",
+  "empirical/synthetic/seed-engine-adversarial/test_seed_adv1.py",
+  "empirical/synthetic/self-keeping-census-v1/test_census.py",
+  "empirical/synthetic/shared-horizons/test_comparisons.py",
+  "empirical/synthetic/shared-horizons/test_fishery.py",
+  "empirical/synthetic/shared-horizons/test_handoff.py",
+  "empirical/synthetic/shared-horizons/test_port_choices.py",
+  "empirical/synthetic/signal-channel-emergence-v1/test_signal_emergence.py",
+  "empirical/synthetic/signal-formation/test_contact.py",
+  "empirical/synthetic/signal-formation/test_formation.py",
+  "empirical/synthetic/signal-formation/test_three_states.py",
+  "empirical/synthetic/signal-origin-census-v1/test_census.py",
+  "empirical/synthetic/supply-swap-audit-v1/test_supply_audit.py",
+  "empirical/synthetic/t1-15-constrained-authority-v1/test_authority_study.py",
+  "empirical/synthetic/unified-dynamics-lab/sandbox/test_flow_lenia_vods.py",
+  "empirical/synthetic/unified-dynamics-lab/sandbox/test_neural_sandbox.py",
+  "empirical/synthetic/unified-dynamics-lab/src/test_invariants.py",
+  "empirical/synthetic/unified-dynamics-lab/v3_frontiers/01_wild_emergence/test_wild_emergence.py",
+  "empirical/synthetic/unified-dynamics-lab/v3_frontiers/02_empirical_sheaf/test_empirical_sheaf.py",
+  "empirical/synthetic/unified-dynamics-lab/v3_frontiers/03_collusion_and_bootstrapping/test_v3_3.py",
+  "empirical/synthetic/unified-dynamics-lab/v3_frontiers/04_symbiogenesis_phase_law/test_symbiogenesis.py",
+  "empirical/synthetic/unified-dynamics-lab/v4_frontiers/01_real_world_validation/test_real_world.py",
+  "empirical/synthetic/unified-dynamics-lab/v4_frontiers/02_sheaf_guided_probes/test_sheaf_guided_probes.py",
+  "empirical/synthetic/unified-dynamics-lab/v4_frontiers/03_formal_bounds_symmetry/test_formal_bounds_symmetry.py",
+  "empirical/synthetic/unified-dynamics-lab/v4_frontiers/04_parallel_catalysis/test_parallel_catalysis.py",
+]

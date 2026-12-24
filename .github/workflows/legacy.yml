@@ -1,0 +1,98 @@
+name: Legacy Wen3/Wen4 compatibility
+
+# Started by hand, or by the release run of ci.yml. Not on push: nothing live depends on it.
+on:
+  workflow_call:
+  workflow_dispatch:
+    inputs:
+      uncalled_suites:
+        description: Also run the old suites that no job has called before (.github/ci/tests.toml, lane "manual").
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  wen-wasm-and-cli:
+    name: Legacy Wen3/Wen4 Compatibility (Self-Hosting, CLI & 3-Screen Web E2E)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      EXACT_LEAN: "0"
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "23.11.0"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+      - name: Verify legacy/compatibility Rust crates (default production + diff-ref parity)
+        run: |
+          cargo test --manifest-path wen/Cargo.toml -p daoli-kernel -p daoli-smt -p daoli-elab
+          cargo test --manifest-path wen/Cargo.toml -p daoli-cgg
+          cargo test --manifest-path wen/Cargo.toml -p daoli-cgg --features diff-ref
+      - name: Build wen/web/dist, with the kernel attack test and three-stage self-hosting
+        uses: ./.github/actions/build-wen-dist
+        with:
+          self-hosting: "true"
+      - name: Verify legacy stage2 == stage3 fixed point & self-hosted wen-sitop.wasm
+        run: |
+          python3 -B -O wen/history/wen3-archive/wen-sitop/verify_wen_sitop.py
+          node --no-maglev wen/tests/test_wen_sitop_wasm.mjs
+      - name: Verify Legacy Situation Mirror CLI (26 golden + 6 tamper)
+        run: |
+          node --no-maglev wen/scripts/sitop_cli.mjs demo --engine wen-sitop
+          node --no-maglev wen/scripts/sitop_cli.mjs tamper-check --engine wen-sitop
+          node --no-maglev wen/tests/test_sitop_cli.mjs
+      - name: Verify Legacy 3-Screen Workbench & Audit Tabs E2E (5 suites)
+        run: |
+          node --no-maglev wen/tests/test_web_ide_living_v1.mjs
+          node --no-maglev wen/tests/test_web_ide_v1.mjs
+          node --no-maglev wen/tests/test_web_ide_v2.mjs
+          node --no-maglev wen/tests/test_web_ide_wen3.mjs
+          node --no-maglev wen/tests/test_web_ide_wenli_abduce.mjs
+      - name: Keep wen/web/dist for the release suite
+        uses: actions/upload-artifact@v4
+        with:
+          name: wen-web-dist
+          path: wen/web/dist
+          retention-days: 1
+
+  uncalled-suites:
+    name: Old suites and proof oracles without a recorded CI result
+    if: ${{ inputs.uncalled_suites }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      EXACT_LEAN: "1"
+      LEAN_NUM_THREADS: "2"
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "23.11.0"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+      - name: Install elan (toolchain from formal/lean-toolchain)
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/v4.1.2/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$(cat formal/lean-toolchain)"
+      - uses: ./.github/actions/build-wen-dist
+        with:
+          self-hosting: "true"
+      - name: Run them all and show every failure
+        run: python3 -B -O .github/ci/registry.py run --job uncalled-suites
