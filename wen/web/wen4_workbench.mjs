@@ -538,8 +538,10 @@ export function fnv1a64Hex(str) {
 // 2. Four-Wall Orthogonal Guardrail Lattice (`WallTaint` — explicit booleans)
 // ---------------------------------------------------------------------------
 
-export function makeWallTaint({ has_s2 = false, has_s3 = false, has_u = false, has_eff = false } = {}) {
+export function makeWallTaint({ has_s2 = false, has_s3 = false, has_u = false, has_eff = false, unknown = false } = {}) {
   return Object.freeze({
+    // Present only when a reply left the walls out. An unread wall is not a pure one.
+    ...(unknown ? { unknown: true } : {}),
     has_s2: Boolean(has_s2),
     has_s3: Boolean(has_s3),
     has_u: Boolean(has_u),
@@ -557,12 +559,22 @@ export function joinWallTaint(a, b) {
 }
 
 export function isPureS1(taint) {
-  return !taint?.has_s2 && !taint?.has_s3 && !taint?.has_u && !taint?.has_eff;
+  return Boolean(taint) && !taint.unknown && !taint.has_s2 && !taint.has_s3 && !taint.has_u && !taint.has_eff;
+}
+
+const TAINT_FIELDS = ['has_s2', 'has_s3', 'has_u', 'has_eff'];
+
+/** Taint as the engine reported it; a missing or incomplete record is unknown, not pure. */
+export function readWallTaint(raw) {
+  const complete = raw && typeof raw === 'object' && TAINT_FIELDS.every((k) => typeof raw[k] === 'boolean');
+  return makeWallTaint({ ...(raw && typeof raw === 'object' ? raw : {}), unknown: !complete });
 }
 
 export function wallLabels(taint) {
   if (isPureS1(taint)) return ['理'];
   const out = [];
+  if (!taint || taint.unknown) out.push('壁未知');
+  if (!taint) return out;
   if (taint.has_s2) out.push('验');
   if (taint.has_s3) out.push('愿');
   if (taint.has_u) out.push('闻');
@@ -1068,7 +1080,7 @@ function extractStructuralDeclarations(source, syntaxIssues) {
 
 function buildPrecondDagForDef(def, env, runtimeAddedLeaves = []) {
   if (!def) {
-    return { kind: 'Top', label: '⊤ (无附加前置约束)', status: '定', children: [] };
+    return { kind: 'Top', label: '⊤ (无附加前置约束)', status: '未', children: [] };
   }
   const nodes = [];
   for (const p of def.params ?? []) {
@@ -1077,7 +1089,7 @@ function buildPrecondDagForDef(def, env, runtimeAddedLeaves = []) {
       param: p.name,
       target_domain: p.dom,
       label: `DomainSub(${p.name} ⊑ ${p.dom})`,
-      status: '定',
+      status: '未',
     });
   }
   if (def.scaleCond) {
@@ -1085,7 +1097,7 @@ function buildPrecondDagForDef(def, env, runtimeAddedLeaves = []) {
       kind: 'ScaleInEq',
       expr: def.scaleCond,
       label: `ScaleInEq(${def.scaleCond})`,
-      status: '定',
+      status: '未',
     });
   }
   if (def.body && def.body.includes('施于')) {
@@ -1093,14 +1105,14 @@ function buildPrecondDagForDef(def, env, runtimeAddedLeaves = []) {
       kind: 'SurgicalIso',
       expr: def.body,
       label: `SurgicalIso(${def.body})`,
-      status: '定',
+      status: '未',
     });
   }
   let baseTree = {
     kind: 'All',
     op: def.refines ?? def.name,
     label: `Φ_${def.refines ?? def.name} = All(${nodes.length})`,
-    status: '定',
+    status: '未',
     children: nodes,
   };
   if (def.refines) {
@@ -1110,7 +1122,7 @@ function buildPrecondDagForDef(def, env, runtimeAddedLeaves = []) {
       kind: def.extraCond?.includes('逾零') ? 'HorizonClosed' : 'ScaleInEq',
       expr: def.extraCond ?? '细化约束',
       label: `${def.extraCond?.includes('逾零') ? 'HorizonClosed' : 'ScaleInEq'}(${def.extraCond ?? '细化约束'})`,
-      status: '定',
+      status: '未',
     };
     baseTree = {
       kind: 'Refines',
@@ -1118,7 +1130,7 @@ function buildPrecondDagForDef(def, env, runtimeAddedLeaves = []) {
       coarse_op: def.refines,
       anti_monotonic_law: `Dom(${def.name}) ⊆ Dom(${def.refines})`,
       label: `Refines(粗=${def.refines} ~> 细=${def.name})`,
-      status: '定',
+      status: '未',
       children: [coarseTree, addedNode],
     };
   }
@@ -1130,14 +1142,14 @@ function buildPrecondDagForDef(def, env, runtimeAddedLeaves = []) {
       coarse_op: current.op ?? def.name,
       anti_monotonic_law: `Dom(${leaf.derived_op}) ⊆ Dom(${current.op ?? def.name})`,
       label: `Refines[探蕴动态长叶](${current.op ?? def.name} + ${leaf.constraint})`,
-      status: '定',
+      status: '未',
       children: [
         current,
         {
           kind: 'ScaleInEq',
           expr: leaf.constraint,
           label: `ScaleInEq(${leaf.constraint}) [S2 探蕴追加]`,
-          status: '定',
+          status: '未',
         },
       ],
     };
@@ -1151,7 +1163,7 @@ function buildZoomSubtapeForCompound(stepIdx, glyph, def, env, preRoots, postRoo
       has_subtape: false,
       unfold_rank: 0,
       subtape_len: 0,
-      closure_identity_verified: true,
+      closure_identity_verified: null,
       subtape: [],
     };
   }
@@ -1250,7 +1262,8 @@ function buildZoomSubtapeForCompound(stepIdx, glyph, def, env, preRoots, postRoo
     subtape_len: subtape.length,
     composed_digest64: curDigest,
     macro_post_digest64: postRoots.state_digest64,
-    closure_identity_verified: curDigest === postRoots.state_digest64,
+    // The last digest above is copied from the outer frame, so comparing the two proves nothing.
+    closure_identity_verified: null,
     subtape,
   };
 }
@@ -1393,24 +1406,30 @@ function commitSealedDelta(preRoots, declaredFootprint, slotUpdates) {
       nextSlots[s.name] = prev;
     }
   }
-  // Post-commit Frame Assertion: verify every slot outside allowed is strictly identical
-  let frameVerified = true;
-  for (const s of STATE_ROOT_SLOTS) {
-    if (!allowed.has(s.name) && nextSlots[s.name] !== preRoots.slots[s.name]) {
-      frameVerified = false;
-    }
-  }
   const serial = STATE_ROOT_SLOTS.map((s) => `${s.name}#${nextSlots[s.name].node_id}:${nextSlots[s.name].summary}`).join('|');
   const postRoots = {
     slots: nextSlots,
     state_digest64: fnv1a64Hex(serial),
   };
-  return { postRoots, frameVerified };
+  return { postRoots };
 }
 
 export function evaluateDeterministicWen4(source, options = {}) {
   const analysis = analyzeWen4Source(source, options);
   return withExecution(analysis, options.turingArgs, { example: offlineExamples.get(source.trim()) });
+}
+
+/** Byte offset of every UTF-16 index, so JS tokens and Seed frames can be compared. */
+function utf8Offsets(source) {
+  const out = [0];
+  let bytes = 0;
+  for (const ch of source) {
+    const cp = ch.codePointAt(0);
+    if (ch.length === 2) out.push(bytes);
+    bytes += cp < 0x80 ? 1 : cp < 0x800 ? 2 : cp < 0x10000 ? 3 : 4;
+    out.push(bytes);
+  }
+  return out;
 }
 
 function analyzeWen4Source(source, options) {
@@ -1439,8 +1458,8 @@ function analyzeWen4Source(source, options) {
   const chronicleEntries = [];
   let holonomyLoop = null;
   let fiberSplitWitness = null;
-  const hasStochF5 = source.includes('混') && source.includes('并');
-  const f5Report = hasStochF5 ? computeF5CoinComparison() : null;
+  // The table holds the numbers of one fixed example. No other text may borrow them.
+  const f5Report = source.trim() === WEN4_PRESETS.c14.source.trim() ? computeF5CoinComparison() : null;
   const hasTuring = env.execNames.length > 0;
 
   // Live `I × 临` FocusStack & `立喻曰` Dual-Ledger tracking
@@ -1479,6 +1498,7 @@ function analyzeWen4Source(source, options) {
   };
 
   const transitions = [];
+  const utf8At = utf8Offsets(source);
 
   for (let idx = 0; idx < rawTokens.length; idx += 1) {
     const tok = rawTokens[idx];
@@ -1496,30 +1516,25 @@ function analyzeWen4Source(source, options) {
     const chanWrites = [];
 
     let polarity = opSpec?.pol ?? '≡';
-    let phiVerdict = '定';
+    // This reader checks nothing. A frame leaves 未 only when a problem is found in the text.
+    let phiVerdict = '未';
     let phiErrorCode = null;
     let tripleQueKind = null;
     let scaleDeficitRat = null;
     let yuanAlert = false;
     let includesMeasurementBackaction = false;
     let mutStageMorph = null;
-    let precondDag = { kind: 'Top', label: '⊤ (句法良构)', status: '定', children: [] };
+    let precondDag = { kind: 'Top', label: '⊤ (源文分析，条件未核)', status: '未', children: [] };
     let infoNotes = [];
     let changeNotes = [];
     let selfHealth = {
       unit: '当前语境子单元',
-      criteria_before: ['多态:定', '闭蕴:定', '写隔离:定', '余裕:定', '无戾:定'],
-      criteria_after: ['多态:定', '闭蕴:定', '写隔离:定', '余裕:定', '无戾:定'],
+      criteria_before: ['五判准:未核'],
+      criteria_after: ['五判准:未核'],
     };
-    let shieldedPeers = ['邻域隔离通道 (0 比特扰动)'];
+    let shieldedPeers = [];
     let rippledPeers = [];
-    let verticalChain = [
-      {
-        zi: '顶层母子闭蕴窗',
-        tag: 'DYNAMIC_OSCILLATION_SHIELDED',
-        label: '动振荡屏蔽 (绿盾 O(1) 早停)',
-      },
-    ];
+    let verticalChain = [];
 
     // Check syntax guard hit at this token offset
     const tokSyntaxErr = syntaxIssues.find((iss) => iss.offset >= tok.start && iss.offset < tok.end);
@@ -1550,9 +1565,9 @@ function analyzeWen4Source(source, options) {
           if (firstUnreasonableIdx === -1) firstUnreasonableIdx = idx;
         } else {
           polarity = '◇';
-          slotUpdates.TaintRoot = `QuoteSeam(v=${v} < n=${n}) 严序通过 [Param(u) < Succ(Param(u))]`;
-          slotUpdates.ClaimRoot = `跨层转述受控闭合`;
-          infoNotes.push(`Wall-4 严序核验通过：下格理 ${v} < 上格理 ${n}`);
+          slotUpdates.TaintRoot = `QuoteSeam(v=${v} < n=${n}) 严序相符 [Param(u) < Succ(Param(u))]`;
+          slotUpdates.ClaimRoot = `层号合序，转述内容未核`;
+          infoNotes.push(`Wall-4 层号合序：下格理 ${v} < 上格理 ${n}`);
         }
       }
     }
@@ -1710,8 +1725,8 @@ function analyzeWen4Source(source, options) {
       } else {
         polarity = '⊕';
         slotUpdates.GoalRoot = `压入待证根目标 (活跃目标数=${openGoals}，SkipProofBody 独立锁死头部)`;
-        slotUpdates.ClaimRoot = '目标命题良构';
-        changeNotes.push('daoli-wen4-goal 零 elab 依赖锁死目标命题头');
+        slotUpdates.ClaimRoot = '目标命题已登记，是否良构、可证皆未核';
+        changeNotes.push('仅由源文读出目标命题头，本页不核证明');
         if (env.yuApplications.length > 0) {
           for (const app of env.yuApplications) {
             if (!clauseText.includes(`${app.target_entity}之`)) continue;
@@ -1719,7 +1734,7 @@ function analyzeWen4Source(source, options) {
             if (!yl) continue;
             for (const pDim of yl.preserved_qi) {
               if (clauseText.includes(pDim) && !yuQueries.some((q) => q.analogy === yl.yu_name && q.dim === pDim)) {
-                yuQueries.push({ verdict: '定', analogy: yl.yu_name, dim: pDim, target_entity: app.target_entity });
+                yuQueries.push({ verdict: '未', basis: '契账所载', analogy: yl.yu_name, dim: pDim, target_entity: app.target_entity });
               }
             }
           }
@@ -1741,31 +1756,30 @@ function analyzeWen4Source(source, options) {
       infoNotes.push(isFine ? '观察窗精化 ▲：分辨隐状态分量' : '观察窗粗粒化 ▼：合并同表微观状态为商纤维 p⁻¹(b)');
     } else if (g === '裂蕴') {
       polarity = '⚡';
-      phiVerdict = '缺';
-      tripleQueKind = '① 纤维盲区缺 (FiberSplit · 同表异命)';
+      // The word alone brings no two witnesses, so this is 未 and not 缺.
+      phiVerdict = '未';
+      tripleQueKind = '① 纤维盲区 (FiberSplit · 同表异命，未见二证)';
       mutatedRoots.push('WindowRoot', 'ClaimRoot');
-      slotUpdates.WindowRoot = '检出 FiberSplit 裂蕴见证对 (u₁, u₂)';
-      slotUpdates.ClaimRoot = '商窗对目标演化未闭合 -> 缺';
+      slotUpdates.WindowRoot = '源文言裂蕴，见证对未见';
+      slotUpdates.ClaimRoot = '商窗是否闭合未核';
       fiberSplitWitness = {
         window: '粗粒化角色窗',
-        u1: '分支甲：表象相同，内部干炭充足/无毒 (可维续)',
-        u2: '分支乙：表象相同，内部半湿且含隐药/越界 (盲动必竭)',
+        // A stock picture of a split; nothing here was derived from the text.
+        illustrative: true,
+        u1: '（示意，非由本文推出）分支甲：表象相同，内部干炭充足/无毒 (可维续)',
+        u2: '（示意，非由本文推出）分支乙：表象相同，内部半湿且含隐药/越界 (盲动必竭)',
       };
-      infoNotes.push('捕获戏剧反讽 / 代理盲区：p(u₁) = p(u₂) 而后继命运截然相反');
+      infoNotes.push('只见「裂蕴」一词：同表而后继相异之二例，未见未核');
       verticalChain = [
         { zi: '角色局域窗 [子]', tag: 'INTRA_YUN_LEAKAGE', label: '内蕴上透 (静态不可屏蔽 · 红链警示)' },
       ];
       if (firstUnreasonableIdx === -1) firstUnreasonableIdx = idx;
     } else if (g === '探蕴' || g === '闭蕴') {
       polarity = '▲';
-      phiVerdict = '闭';
       mutatedRoots.push('WindowRoot', 'ClaimRoot');
-      slotUpdates.WindowRoot = '探蕴破盲：粗窗升级为精化闭蕴窗 (Modal.Closed)';
-      slotUpdates.ClaimRoot = '裂蕴消解 -> 闭蕴';
-      infoNotes.push('探蕴补齐隐自由度观测，纤维分裂弥合为闭蕴 ▲');
-      verticalChain = [
-        { zi: '共生母子系统', tag: 'DYNAMIC_OSCILLATION_SHIELDED', label: '动振荡屏蔽 (闭蕴内互养守底线 · 绿盾早停)' },
-      ];
+      slotUpdates.WindowRoot = `源文写「${g}」，精化窗是否闭合未核`;
+      slotUpdates.ClaimRoot = '闭蕴之说已登记，未核';
+      infoNotes.push(`只见「${g}」一词，未验裂蕴是否弥合`);
     } else if (g === '临') {
       linFocusSnapshots.push([...focusStack]);
       linDepth += 1;
@@ -1793,11 +1807,11 @@ function analyzeWen4Source(source, options) {
         note: '旧区间封存入账，不与新态产生伪逻辑矛盾 ⊥',
       });
       slotUpdates.LedgerRoot = `封存旧见证区间「${retiredTarget}」`;
-      slotUpdates.CausalRoot = '旧子态优雅解体退场，邻子写隔离零扰动';
+      slotUpdates.CausalRoot = '旧子态依源文退场，邻子是否受扰未核';
       selfHealth = {
         unit: retiredTarget || '旧态子单元',
-        criteria_before: ['多态:定', '闭蕴:定', '写隔离:定', '余裕:临底', '无戾:定'],
-        criteria_after: ['已退场封存 (退 · 零伪矛盾)'],
+        criteria_before: ['五判准:未核'],
+        criteria_after: ['源文记其退场 (退)'],
       };
       chronicleEntries.push({ kind: '退账', epoch: activeEpoch ?? '变迁点', text: `退：${retiredTarget}`, wall: '验 [S2]' });
     } else if (g === '立开维曰' || g === '开维') {
@@ -1830,53 +1844,53 @@ function analyzeWen4Source(source, options) {
         phiVerdict = '缺';
       } else {
         polarity = '▲';
-        phiVerdict = '定';
       }
+      const stageObstructed = hasTwist || missingSection || missingGap;
       mutStageMorph = {
         from_stage: 0,
         to_stage: 1,
-        gluing: hasTwist ? '环戾' : '环贯',
-        promoted_s1: !hasTwist && !missingSection && !missingGap,
+        gluing: hasTwist ? '环戾' : '未核',
+        // No obstruction in the wording is not a gluing check.
+        promoted_s1: stageObstructed ? false : null,
       };
       slotUpdates.EnvRoot = `跨阶 Sigma 纤维扩维 (${env.stageOpens[0]?.name ?? '开维'})`;
-      slotUpdates.WindowRoot = 'π* 截面投影恒保 (∀ s, proj(embed s) = s)';
-      slotUpdates.AtlasRoot = hasTwist ? 'P3 覆验环戾 (仅隶验驻留 S2)' : 'P3 覆验环贯 (全局粘合升理 S1)';
-      slotUpdates.LedgerRoot = `阶段谱系登记: Stage 0 -> Stage 1 (promoted_s1=${mutStageMorph.promoted_s1})`;
+      slotUpdates.WindowRoot = missingSection ? '源文言无截面' : 'π* 截面投影未核';
+      slotUpdates.AtlasRoot = hasTwist ? 'P3 覆验环戾 (仅隶验驻留 S2)' : 'P3 覆验未核 (不升理)';
+      slotUpdates.LedgerRoot = `阶段谱系登记: Stage 0 -> Stage 1 (promoted_s1=${mutStageMorph.promoted_s1 ?? '未核'})`;
       slotUpdates.TaintRoot = `四壁格位: [${wallLabels(activeTaint).join('·')}]`;
-      infoNotes.push('三票据核验：保守 Sigma 嵌入 + 非空 gapNew 破盲见证 + P3 覆图环贯粘合');
-      changeNotes.push('LedgerRoot 登记 StageMorphDelta，触发 ZiRippleEngine 全场零写扫描');
-      shieldedPeers = ['既有全息子单元 (写隔离零变更扫描)'];
+      infoNotes.push('三票据（Sigma 嵌入、gapNew 见证、P3 粘合）只从用词读取，未核');
+      changeNotes.push('LedgerRoot 登记 StageMorphDelta；未扫描既有子单元');
     } else if (g === '覆' || g === '环戾') {
       const hasTwist = clauseText.includes('环戾') || source.includes('环戾');
       polarity = hasTwist ? '⚡' : '▲';
-      phiVerdict = hasTwist ? (source.includes('立律曰') ? '定' : '缺') : '定';
+      phiVerdict = hasTwist ? '缺' : '未';
       mutatedRoots.push('AtlasRoot', 'ClaimRoot');
       slotUpdates.AtlasRoot = hasTwist
-        ? '两两交叠局部环贯 ▲，三源闭合环路检出反相扭结 (环戾 ⚡)'
-        : 'CoverSite 局部贴片相容粘合为全局截面 (环贯 ▲)';
-      slotUpdates.ClaimRoot = hasTwist ? '覆图局部保留，扭结处标环戾留缺' : '全局粘合成立';
+        ? '源文记环路反相扭结 (环戾 ⚡)'
+        : '贴片能否粘合为全局截面未核';
+      slotUpdates.ClaimRoot = hasTwist ? '覆图局部保留，扭结处标环戾留缺' : '全局粘合未核';
       holonomyLoop = {
         cycle_nodes: ['正史甲传', '正史乙传', '外闻疑贴片'],
         edges: [
-          { from: '正史甲传', to: '正史乙传', twisted: false, label: '环贯' },
-          { from: '正史乙传', to: '外闻疑贴片', twisted: false, label: '局部交叠' },
-          { from: '外闻疑贴片', to: '正史甲传', twisted: hasTwist, label: hasTwist ? '环戾反相' : '环贯' },
+          { from: '正史甲传', to: '正史乙传', twisted: null, label: '未核' },
+          { from: '正史乙传', to: '外闻疑贴片', twisted: null, label: '局部交叠' },
+          { from: '外闻疑贴片', to: '正史甲传', twisted: hasTwist || null, label: hasTwist ? '环戾反相' : '未核' },
         ],
-        twisted: hasTwist,
+        twisted: hasTwist || null,
       };
-      infoNotes.push(hasTwist ? 'AtlasRoot 捕获非平凡和乐扭结（环戾）：局部两两相容而全局无平坦截面' : '多贴片余极限胶合环贯');
+      infoNotes.push(hasTwist ? '源文记和乐扭结（环戾）；环路图为示意' : '未见环戾之词，环贯与否未核；环路图为示意');
     } else if (g === '算得' || g === '合证' || g === '合归' || g === '毕') {
       if (g === '毕' && openGoals > 0) openGoals -= 1;
       polarity = g === '毕' ? '≡' : '▲';
       mutatedRoots.push('GoalRoot');
       if (g === '算得') {
         mutatedRoots.push('ScaleRoot');
-        slotUpdates.ScaleRoot = 'F3 BigRat 线性算术求解（JS 模拟描述，非核检查；未构造证明项）';
+        slotUpdates.ScaleRoot = '「算得」已登记，本页未作算术求解';
       }
       slotUpdates.GoalRoot = g === '毕'
-        ? `证明体闭合 (剩余待证目标=${openGoals}；未经核检查)`
-        : `子目标归约推进 (${g})`;
-      changeNotes.push(g === '算得' ? 'F3 有理单纯形见证由 JS 求出（未降编为核心项，非核检查）' : `证明义务树收束 (${g})`);
+        ? `证明体写至「毕」 (未见「毕」者=${openGoals}；证明未经核检查)`
+        : `子目标步骤已登记 (${g}，未核)`;
+      changeNotes.push(g === '算得' ? '本页未求算术见证' : `证明步骤已登记，未核 (${g})`);
     } else if (g === '分') {
       polarity = '⋈';
       mutatedRoots.push('ClaimRoot', 'GoalRoot');
@@ -1887,15 +1901,17 @@ function analyzeWen4Source(source, options) {
       polarity = g === '并' ? '⊕' : '▼';
       mutatedRoots.push('StochRoot');
       slotUpdates.StochRoot = g === '并'
-        ? 'F5 独立张量积 μ ⊗ ν (四态各 1/4，rank1_defect = 0/1)'
-        : 'F5 精确 BigRat 单形凸混合 ∑ p_i μ_i (零浮点)';
-      infoNotes.push(g === '并' ? 'L0⁺ 独立乘积「并」：严格无自然对角复制 Δ，与耦合「合」全变差 TV = 1/2' : '有理凸混合「混」');
+        ? `F5 独立张量积 μ ⊗ ν${f5Report ? ' (原例：四态各 1/4，rank1_defect = 0/1)' : '，未算'}`
+        : 'F5 单形凸混合 ∑ p_i μ_i，未算';
+      infoNotes.push(g === '并'
+        ? `L0⁺ 独立乘积「并」${f5Report ? '：原例与耦合「合」全变差 TV = 1/2' : '：本文数值未算'}`
+        : '有理凸混合「混」');
     } else if (g === '立先序曰' || g === '先') {
       polarity = '⊕';
       mutatedRoots.push('CausalRoot', 'ScaleRoot');
       slotUpdates.CausalRoot = `因果光锥偏序边登记 (${clauseText.replace(/^立先序曰|。$/g, '')})`;
-      slotUpdates.ScaleRoot = '固有时链长守反三角不等式 d(a,c) ≥ d(a,b) + d(b,c)';
-      infoNotes.push('Wave 1 先序 (CausalPoset): 无环有向因果链与光锥反向时序确立');
+      slotUpdates.ScaleRoot = '固有时链长未算';
+      infoNotes.push('Wave 1 先序 (CausalPoset)：边已登记，有环与否未核');
     } else if (g === '判隔曰' || g === '立隔曰' || g === '隔') {
       const hasConflict = clauseText.includes('共写同栏') || (clauseText.includes('事甲') && clauseText.includes('事丁'));
       mutatedRoots.push('CausalRoot', 'ClaimRoot');
@@ -1913,11 +1929,10 @@ function analyzeWen4Source(source, options) {
         infoNotes.push('Wave 1 判隔拒收：存在有向因果路或共享写足印冲突，不可交换');
         if (firstUnreasonableIdx === -1) firstUnreasonableIdx = idx;
       } else {
-        phiVerdict = '定';
         polarity = '≡';
-        slotUpdates.CausalRoot = '真隔 (Spacelike) ∧ 写足印异栏 -> do_A ∘ do_B = do_B ∘ do_A 严格可对易';
-        slotUpdates.ClaimRoot = '光锥互不交且足印互不相交 -> 定';
-        infoNotes.push('Wave 1 判隔通过：真类空间隔 + 异栏写足印，任意施序同果');
+        slotUpdates.CausalRoot = '字面未见冲突，是否真隔未核';
+        slotUpdates.ClaimRoot = '判隔未核 -> 未';
+        infoNotes.push('Wave 1 判隔：源文未写共写同栏，因果通路与写足印均未查');
       }
     } else if (g === '互饲曰' || g === '立互饲曰' || g === '互饲') {
       const exceeds = clauseText.includes('逸环') || clauseText.includes('二与一');
@@ -1938,12 +1953,11 @@ function analyzeWen4Source(source, options) {
         infoNotes.push('Wave 1 互饲超限：精确 BigRat 环路增益乘积 2 > 1，拒绝伪收敛');
         if (firstUnreasonableIdx === -1) firstUnreasonableIdx = idx;
       } else {
-        phiVerdict = '定';
         polarity = '⋈';
-        slotUpdates.ScaleRoot = '精确 BigRat 小增益 (1/2)×(1/3) = 1/6 < 1';
-        slotUpdates.CausalRoot = '同步代数互饲闭环有界 (一致先验上界 · discreteSmallGainUniformBound)';
-        slotUpdates.ClaimRoot = 'g₁·g₂ < 1 -> 定';
-        infoNotes.push('Wave 1 互饲小增益：精确有理增益乘积 1/6 < 1，得一致先验上界 (Lean 证有界；定态唯一性 unmapped_yet)');
+        slotUpdates.ScaleRoot = '环路增益乘积未算';
+        slotUpdates.CausalRoot = '互饲环路已登记，有界与否未核';
+        slotUpdates.ClaimRoot = '小增益条件未核 -> 未';
+        infoNotes.push('Wave 1 互饲：本页未读增益数值，不判小增益');
       }
     } else if (g === '对易曰' || g === '对易') {
       const nonComm = clauseText.includes('横旋与纵旋');
@@ -1961,10 +1975,9 @@ function analyzeWen4Source(source, options) {
         slotUpdates.CausalRoot = '量测次序敏感，不可无扰兼测';
         infoNotes.push('Wave 2 对易探测：[σ_x, σ_z] = 2iσ_y ≠ 0（零浮点 Q(√2, i)）');
       } else {
-        phiVerdict = '定';
         polarity = '≡';
-        slotUpdates.ClaimRoot = 'F6 Q(√2, i) [σ_z, σ_z] = 0 -> 相容可共测 (定)';
-        infoNotes.push('Wave 2 对易通过：同基纵旋算符严格对易');
+        slotUpdates.ClaimRoot = 'F6 交换子未算 -> 未';
+        infoNotes.push('Wave 2 对易：本页未算交换子');
       }
     } else if (g === '扰测曰' || g === '扰测') {
       includesMeasurementBackaction = true;
@@ -1973,7 +1986,7 @@ function analyzeWen4Source(source, options) {
       ziWrites.push('量子系');
       chanWrites.push('量子系.相干态');
       polarity = onSuperpos ? '⚡' : '≡';
-      phiVerdict = onSuperpos ? '缺' : '定';
+      phiVerdict = onSuperpos ? '缺' : '未';
       if (onSuperpos) {
         tripleQueKind = '② Lüders 扰测非空写足印反作用 (非对角相干 1/2 归零)';
         precondDag = {
@@ -1984,9 +1997,9 @@ function analyzeWen4Source(source, options) {
       }
       slotUpdates.CausalRoot = onSuperpos
         ? 'Lüders 投影强制写回非空反作用足印 (includes_measurement_backaction=true)'
-        : '纯平对角态经 P₀/P₁ 投测保持不变 (足印必录反作用标记)';
-      slotUpdates.ScaleRoot = onSuperpos ? 'Q(√2, i) 相干项 1/2 -> 0 消干退相' : 'Q(√2, i) 对角保真';
-      slotUpdates.ClaimRoot = onSuperpos ? '非对易量测必扰动 -> 缺 (反作用写足印)' : '已对角基投影保真 -> 定';
+        : '态是否对角未核 (足印必录反作用标记)';
+      slotUpdates.ScaleRoot = onSuperpos ? 'Q(√2, i) 相干项 1/2 -> 0 消干退相' : 'Q(√2, i) 未算';
+      slotUpdates.ClaimRoot = onSuperpos ? '非对易量测必扰动 -> 缺 (反作用写足印)' : '投影是否保真未核 -> 未';
       infoNotes.push('Wave 2 扰测铁律：WriteFootprint 强制携带 includes_measurement_backaction = true');
       changeNotes.push('Q(√2, i) 吕氏扰测反作用已记入 CausalRoot 写足印');
     } else if (g === '换位曰' || g === '换位') {
@@ -2008,16 +2021,15 @@ function analyzeWen4Source(source, options) {
       }
     } else if (g === '序守曰' || g === '序守') {
       polarity = '≡';
-      phiVerdict = '定';
       mutatedRoots.push('CausalRoot', 'ClaimRoot');
-      slotUpdates.CausalRoot = '海森堡顺序积 G^{1/2} Φ*(E_n) G^{1/2} 单调下降保不动点面';
-      slotUpdates.ClaimRoot = '非布尔锥序守存续不动点面 -> 定';
-      infoNotes.push('Wave 2 序守：非布尔效应锥上顺序积迭代 ω-链守恒不动点面');
+      slotUpdates.CausalRoot = '海森堡顺序积迭代未算';
+      slotUpdates.ClaimRoot = '序守未核 -> 未';
+      infoNotes.push('Wave 2 序守：语句已登记，不动点面未核');
     } else if (g === '溯复曰' || g === '溯复') {
       const classicalGuard = clauseText.includes('古典');
       mutatedRoots.push('WindowRoot', 'ClaimRoot');
       polarity = classicalGuard ? '⚡' : '◇';
-      phiVerdict = classicalGuard ? '悖' : '定';
+      phiVerdict = classicalGuard ? '悖' : '未';
       if (classicalGuard) {
         phiErrorCode = 'E-QUANTUM-NO-CLASSICAL-PINSKER';
         precondDag = {
@@ -2030,8 +2042,8 @@ function analyzeWen4Source(source, options) {
         infoNotes.push('Wave 2 溯复护栏：非对易通道必须用 Petz 恢复与量子 χ²₁/Barnum-Knill 界，严禁直套古典 Pinsker/KL');
         if (firstUnreasonableIdx === -1) firstUnreasonableIdx = idx;
       } else {
-        slotUpdates.WindowRoot = '先验依赖 Petz 恢复通道 R_{ρ, N} 校验';
-        slotUpdates.ClaimRoot = 'Petz 溯复界相容 -> 定';
+        slotUpdates.WindowRoot = 'Petz 恢复通道 R_{ρ, N} 未算';
+        slotUpdates.ClaimRoot = '溯复界未核 -> 未';
       }
     }
 
@@ -2067,7 +2079,6 @@ function analyzeWen4Source(source, options) {
 
         ziWrites.push(arg2Name);
         chanWrites.push(`${arg2Name}.位`);
-        shieldedPeers = [`${arg1Name} (执持主体写隔离护盾)`];
 
         if (actualDom2 && expectedDom2 && actualDom2 !== expectedDom2) {
           // Orthogonal carrier domains with no explicit `映` bridge applied!
@@ -2098,41 +2109,33 @@ function analyzeWen4Source(source, options) {
           infoNotes.push(`域相容且标度未越界，但欠缺细化闭合中介「${defSpec.extraCond ?? ''}」；补显式态射中介即可转定`);
           if (firstUnreasonableIdx === -1) firstUnreasonableIdx = idx;
         } else if (subText.includes('得逾')) {
-          phiVerdict = '逾';
-          phiErrorCode = 'SCALE_BOUND_EXCEEDED';
-          scaleDeficitRat = rat(-9990n, 1n);
-          polarity = '⚡';
-          precondDag = {
-            ...precondDag,
-            status: '逾',
-            failed_node: `ScaleInEq(${defSpec.scaleCond ?? '标度上界'}) 亏格 = ${ratStr(scaleDeficitRat)}`,
-          };
+          // The author wrote 得逾. No quantity was read, so neither 逾 nor a deficit is found here.
+          polarity = '◇';
           mutatedRoots.push('ScaleRoot', 'ClaimRoot');
-          slotUpdates.ScaleRoot = `F3 BigRat 标度超界: 精确亏格 = ${ratStr(scaleDeficitRat)}`;
-          slotUpdates.ClaimRoot = `同域越量界 -> 逾 (不混同域正交之悖)`;
-          if (firstUnreasonableIdx === -1) firstUnreasonableIdx = idx;
+          slotUpdates.ScaleRoot = `${defSpec.scaleCond ?? '标度上界'}：数值未算`;
+          slotUpdates.ClaimRoot = '作者自标「得逾」，未核 -> 未';
+          infoNotes.push('「得逾」为作者自标，本页未算标度');
         } else {
-          // Physical preconditions all satisfied -> 定! Check orthogonal S3 `愿` stance alert
-          phiVerdict = '定';
+          // No obstruction found in the declared domains; the remaining conditions were not evaluated.
           if (activeTaint.has_s3 && (subText.includes('愿警') || subText.includes('规范账'))) {
             yuanAlert = true;
             polarity = '◇';
-            infoNotes.push('严守「独 ⊭ 义」：物理条件纤维全满足 (定)，正交亮起 愿[S3] 规范告警');
+            infoNotes.push('严守「独 ⊭ 义」：物理条件未核，另亮 愿[S3] 规范告警');
           } else {
             polarity = arg2Def?.bridgedBy ? '▼' : '▲';
           }
           mutatedRoots.push('CausalRoot', 'ClaimRoot');
-          slotUpdates.CausalRoot = `commit_delta 落盘: ${g}(${arg1Name}, ${arg2Name}) 写隔离迁移完成`;
+          slotUpdates.CausalRoot = `调用已登记: ${g}(${arg1Name}, ${arg2Name})，条件未核`;
           slotUpdates.ClaimRoot = yuanAlert
-            ? '物理账: 定 ∧ 规范账: 愿[S3] 独立告警'
-            : (arg2Def?.bridgedBy ? `经显式映桥「${arg2Def.bridgedBy}」跨域转定 (记并纤 ▼)` : '开放条件纤维全满足 -> 定');
+            ? '物理账: 未 ∧ 规范账: 愿[S3] 独立告警'
+            : (arg2Def?.bridgedBy ? `有显式映桥「${arg2Def.bridgedBy}」，余条件未核 (记并纤 ▼)` : '域名相符，余条件未核 -> 未');
           if (arg2Def?.bridgedBy) {
             mutatedRoots.push('WindowRoot');
             slotUpdates.WindowRoot = `显式映桥「${arg2Def.bridgedBy}」跨域投射并纤 ▼`;
-            infoNotes.push(`经显式「立映曰${arg2Def.bridgedBy}」合法桥接跨域，Δ信 如实记录投影并纤 ▼`);
+            infoNotes.push(`经显式「立映曰${arg2Def.bridgedBy}」声明跨域桥，Δ信 记投影并纤 ▼`);
           }
           if (arg2Def?.mediatedBy) {
-            infoNotes.push(`经中介态射「${arg2Def.mediatedBy}」补齐闭合条件，由缺转定 ▲`);
+            infoNotes.push(`经中介态射「${arg2Def.mediatedBy}」声明闭合中介，是否足以闭合未核`);
           }
         }
       } else {
@@ -2159,10 +2162,9 @@ function analyzeWen4Source(source, options) {
       slotUpdates.ScaleRoot = '断补耗散触发: 日补=0, 日耗>0 -> 净储单调递减';
       selfHealth = {
         unit: '赵军 [子]',
-        criteria_before: ['多态:定', '闭蕴:定', '写隔离:定', '余裕:充沛', '无戾:定'],
-        criteria_after: ['多态:定', '闭蕴:定', '写隔离:定', '余裕:断补骤降(危)', '无戾:定'],
+        criteria_before: ['五判准:未核'],
+        criteria_after: ['余裕:断补骤降(危，据源文)', '其余:未核'],
       };
-      shieldedPeers = ['白起军侧翼通道 (ModularWriteIsolated 护盾 · 0 扰动)'];
       rippledPeers = [{ zi: '赵军粮储通道', kind: 'DOWNSTREAM_DISSIPATION_CONE' }];
       verticalChain = [
         { zi: '赵军前线营垒 [微子]', tag: 'INTRA_YUN_LEAKAGE', label: '断补穿破存续底线 (红链起点)' },
@@ -2280,7 +2282,7 @@ function analyzeWen4Source(source, options) {
         polarity = '▲';
         mutatedRoots.push('EnvRoot', 'ClaimRoot');
         slotUpdates.EnvRoot = '以闭合中介/器械注入当前运算';
-        slotUpdates.ClaimRoot = '中介支撑齐备';
+        slotUpdates.ClaimRoot = '中介已登记，是否足够未核';
         const ev = { action: 'push', origin: '以', candidates: ['介'], resolved: '介', scope_depth: linDepth + 1, weight: 1 };
         combinatorEvents.push(ev);
         mutedStepCombinatorEvents.push(ev);
@@ -2325,14 +2327,16 @@ function analyzeWen4Source(source, options) {
     };
 
     const preRoots = currentRoots;
-    const { postRoots, frameVerified } = commitSealedDelta(preRoots, footprint, slotUpdates);
+    const { postRoots } = commitSealedDelta(preRoots, footprint, slotUpdates);
     currentRoots = postRoots;
 
     const zoomSpan = buildZoomSubtapeForCompound(idx, g, defSpec, env, preRoots, postRoots, phiVerdict);
 
     transitions.push({
       step_idx: idx,
-      utf8_span: [tok.start, tok.end],
+      utf8_span: [utf8At[tok.start], utf8At[tok.end]],
+      char_span: [tok.start, tok.end],
+      frame_source: 'JS',
       clause_idx: tok.clause_idx,
       glyph: g,
       token_kind: tok.kind,
@@ -2349,7 +2353,8 @@ function analyzeWen4Source(source, options) {
       pre_roots: preRoots,
       post_roots: postRoots,
       write_footprint: footprint,
-      frame_verified: frameVerified,
+      // The simulated roots are this reader's own bookkeeping, not a checked frame.
+      frame_verified: null,
       delta_phi: {
         verdict: phiVerdict,
         error_code: phiErrorCode,
@@ -2362,7 +2367,7 @@ function analyzeWen4Source(source, options) {
         wall_labels: wallLabels(activeTaint),
         pure_s1: isPureS1(activeTaint),
         fiber_split_witness: g === '裂蕴' ? fiberSplitWitness : null,
-        holonomy_status: (g === '覆' || g === '环戾') ? (holonomyLoop?.twisted ? '环戾 (反相扭结)' : '环贯 (全局截面)') : null,
+        holonomy_status: (g === '覆' || g === '环戾') ? (holonomyLoop?.twisted ? '环戾 (反相扭结)' : '未核') : null,
         stoch_f5_summary: (g === '混' || g === '并') && f5Report ? `TV(相关, 独立) = ${f5Report.tv_distance}` : null,
         focus_tie_warning: stepFocusTieWarning,
         notes: infoNotes.length ? infoNotes : (uniqueMutated.length ? [`更新通道: ${uniqueMutated.join(', ')}`] : ['状态根零变更，O(1) 共享持久化 DAG 句柄']),
@@ -2391,22 +2396,22 @@ function analyzeWen4Source(source, options) {
 
   // Compute document-level verdict. No kernel runs in the browser: the result carries
   // the JS/seed analysis (`source_analysis`) and an explicit `kernel_check` that says so.
-  let overallVerdict = '定';
+  // Nothing was proved here, so the default is 未 and only problems found in the text go further.
+  const found = ['悖', '逾', '缺'].filter((v) => transitions.some((t) => t.delta_phi.verdict === v));
+  let overallVerdict = transitions.length === 0
+    ? '未（无文可核）'
+    : `未（仅源文分析，未核${found.length ? `；字位见${found.join('、')}` : ''}）`;
   if (globalErrorCode === 'E-GUITU-UNANCHORED') {
     overallVerdict = '未（归图未锚定）';
   } else if (globalErrorCode === 'E-WEN4-PRONOUN-AMBIG') {
     overallVerdict = '缺';
   } else if (globalErrorCode || syntaxIssues.length > 0) {
     overallVerdict = '悖';
-  } else if (env.chronicles.length > 0 && env.theorems.size === 0) {
-    overallVerdict = holonomyLoop?.twisted ? '闭 (验账) · 环戾留缺' : '闭';
-  } else if (transitions.some((t) => t.delta_phi.verdict === '逾') && env.theorems.size === 0) {
-    overallVerdict = '五态完备 (定/缺/逾/悖/愿警)';
-  }
-  // A theorem whose root goal was pushed by 立律曰 but never closed by 毕 is not 定:
-  // cutting the proof body must not read as settled, even in the engine's own words.
-  if (env.theorems.size > 0 && openGoals > 0 && overallVerdict.startsWith('定')) {
-    overallVerdict = '缺 (证明体未闭)';
+  } else if (env.theorems.size > 0) {
+    // A root goal pushed by 立律曰 and never closed by 毕 is 缺; a closed body is still unchecked.
+    overallVerdict = openGoals > 0 ? '缺 (证明体未闭)' : '未（证明未经核检查）';
+  } else if (env.chronicles.length > 0) {
+    overallVerdict = holonomyLoop?.twisted ? '未（纪年未核 · 环戾留缺）' : '未（纪年未核）';
   }
 
   // Walls only: whether the source's theorem-bearing text stays inside pure 理 [S1]. It says
@@ -2419,7 +2424,7 @@ function analyzeWen4Source(source, options) {
   const guituBridges = guituError ? [] : env.guituDeclarations.filter((b) => b.mentioned_by.length > 0);
   // Compatibility flag for possible mentions in source, never a checked dependency cone.
   const usesHostAnalysis = guituBridges.length > 0;
-  const f7Report = evaluateF7CalculusPanel(null, source);
+  const f7Report = evaluateF7CalculusPanel(null);
 
   return {
     canon_version: CANON_VERSION,
@@ -2499,91 +2504,90 @@ export async function verifyKernelV2WasmContract(bytes) {
   return { ok: true, byteLength: bytes.byteLength };
 }
 
-export function evaluateF7CalculusPanel(callOp, _source = '') {
-  if (typeof callOp === 'function') {
-    try {
-      const diffRes = callOp(16, {
-        session_id: 'wen4-f7',
-        mode: 'diff_ring',
-        target: 'x',
-        expr: {
-          op: 'mul',
-          left: { op: 'pow', arg: { op: 'var', name: 'x' }, exp: 2 },
-          right: { op: 'add', left: { op: 'var', name: 'x' }, right: { op: 'const', val: '3/2' } },
-        },
-        env: { x: '2' },
-      });
-      const expRes = callOp(16, {
-        session_id: 'wen4-f7',
-        mode: 'exp',
-        x: { lo: '0', hi: '1' },
-        terms: 12,
-        bits_p: 24,
-      });
-      const cmpRes = callOp(16, {
-        session_id: 'wen4-f7',
-        mode: 'compare',
-        relation: 'lt',
-        lhs: { lo: '1/4', hi: '3/4' },
-        rhs: { lo: '1/2', hi: '1' },
-        max_steps: 2,
-      });
-      const guardRes = callOp(16, {
-        session_id: 'wen4-f7',
-        mode: 'log',
-        x: { lo: '0', hi: '1' },
-        terms: 8,
-        bits_p: 16,
-      });
-      if (diffRes?.ok && expRes?.ok && cmpRes?.ok && guardRes?.ok === false) {
-        return {
-          source_mode: 'LIVE_SEED_WASM_OP16',
-          diff_ring: {
-            verdict: diffRes.verdict ?? '定',
-            eq_verified: Boolean(diffRes.eq_verified),
-            symbolic_val: String(diffRes.symbolic_val ?? '14'),
-            symbolic_deriv_val: String(diffRes.symbolic_deriv_val ?? '18'),
-          },
-          exp_bracket: {
-            verdict: expRes.verdict ?? '定',
-            lo: String(expRes.interval?.lo ?? '1'),
-            hi: String(expRes.interval?.hi ?? '3'),
-          },
-          overlap_compare: {
-            verdict: cmpRes.verdict ?? '缺',
-            subcode: String(cmpRes.report?.subcode ?? 'INTERVAL_OVERLAP_UNSEPARATED'),
-          },
-          domain_guard: {
-            verdict: guardRes.verdict ?? '悖',
-            error_code: String(guardRes.error_code ?? 'DOMAIN_GUARD_NONPOS_LN'),
-          },
-        };
+// A fixed self-test of Seed op 16. Its inputs are written here, never taken from the page's text.
+function parseRat(text) {
+  const m = typeof text === 'string' ? /^(-?\d+)(?:\/(\d+))?$/u.exec(text) : null;
+  if (!m || (m[2] !== undefined && BigInt(m[2]) === 0n)) return null;
+  return { num: BigInt(m[1]), den: BigInt(m[2] ?? '1') };
+}
+const ratLe = (a, b) => a.num * b.den <= b.num * a.den;
+
+/** The reply's bounds for exp on [0,1], or null unless they enclose [1, e] within [9/10, 3]. */
+function expBracket(res) {
+  const lo = parseRat(res?.interval?.lo);
+  const hi = parseRat(res?.interval?.hi);
+  const ok = lo && hi && ratLe({ num: 9n, den: 10n }, lo) && ratLe(lo, { num: 1n, den: 1n })
+    && ratLe({ num: 2718281829n, den: 1000000000n }, hi) && ratLe(hi, { num: 3n, den: 1n });
+  return ok ? { lo: res.interval.lo, hi: res.interval.hi } : null;
+}
+
+const F7_SELF_TESTS = Object.freeze({
+  diff_ring: {
+    empty: { eq_verified: null, symbolic_val: null, symbolic_deriv_val: null },
+    request: {
+      mode: 'diff_ring',
+      target: 'x',
+      expr: {
+        op: 'mul',
+        left: { op: 'pow', arg: { op: 'var', name: 'x' }, exp: 2 },
+        right: { op: 'add', left: { op: 'var', name: 'x' }, right: { op: 'const', val: '3/2' } },
+      },
+      env: { x: '2' },
+    },
+    // x²(x + 3/2) at x = 2 is 14, and its derivative 3x² + 3x is 18.
+    read: (r) => (r.ok === true && r.verdict === '定' && r.eq_verified === true
+      && String(r.symbolic_val) === '14' && String(r.symbolic_deriv_val) === '18'
+      ? { eq_verified: true, symbolic_val: '14', symbolic_deriv_val: '18' } : null),
+  },
+  exp_bracket: {
+    empty: { lo: null, hi: null },
+    request: { mode: 'exp', x: { lo: '0', hi: '1' }, terms: 12, bits_p: 24 },
+    read: (r) => (r.ok === true && r.verdict === '定' ? expBracket(r) : null),
+  },
+  overlap_compare: {
+    empty: { subcode: null },
+    request: {
+      mode: 'compare',
+      relation: 'lt',
+      lhs: { lo: '1/4', hi: '3/4' },
+      rhs: { lo: '1/2', hi: '1' },
+      max_steps: 2,
+    },
+    read: (r) => (r.ok === true && r.verdict === '缺' && r.report?.subcode === 'INTERVAL_UNRESOLVED'
+      ? { subcode: r.report.subcode } : null),
+  },
+  domain_guard: {
+    empty: { error_code: null },
+    request: { mode: 'log', x: { lo: '0', hi: '1' }, terms: 8, bits_p: 16 },
+    read: (r) => (r.ok === false && r.verdict === '悖' && r.error_code === 'DOMAIN_GUARD_NONPOS_LN'
+      ? { error_code: r.error_code } : null),
+  },
+});
+
+export function evaluateF7CalculusPanel(callOp) {
+  const live = typeof callOp === 'function';
+  const report = {};
+  for (const [name, item] of Object.entries(F7_SELF_TESTS)) {
+    let reason = 'Seed 未载，未运行';
+    let values = null;
+    let verdict = '未';
+    if (live) {
+      try {
+        const reply = callOp(16, { session_id: 'wen4-f7', ...item.request });
+        values = reply && typeof reply === 'object' ? item.read(reply) : null;
+        if (values) verdict = reply.verdict;
+        else reason = `回复缺项或与预期不符${reply?.error_code ? ` (${reply.error_code})` : ''}`;
+      } catch {
+        reason = '调用失败';
       }
-    } catch {
-      // Fall back cleanly to deterministic exact rational summary
     }
+    report[name] = { verdict, ...item.empty, ...values, reason: values ? null : reason };
   }
+  const all = Object.values(report).every((item) => item.reason === null);
   return {
-    source_mode: 'DETERMINISTIC_F7_FALLBACK',
-    diff_ring: {
-      verdict: '定',
-      eq_verified: true,
-      symbolic_val: ratStr(rat(14n, 1n)),
-      symbolic_deriv_val: ratStr(rat(18n, 1n)),
-    },
-    exp_bracket: {
-      verdict: '定',
-      lo: ratStr(rat(1n, 1n)),
-      hi: ratStr(rat(45520955n, 16777216n)),
-    },
-    overlap_compare: {
-      verdict: '缺',
-      subcode: 'INTERVAL_OVERLAP_UNSEPARATED',
-    },
-    domain_guard: {
-      verdict: '悖',
-      error_code: 'DOMAIN_GUARD_NONPOS_LN',
-    },
+    source_mode: all ? 'LIVE_SEED_WASM_OP16' : live ? 'F7_SELF_TEST_INCOMPLETE' : 'F7_SELF_TEST_NOT_RUN',
+    all_as_expected: all,
+    ...report,
   };
 }
 
@@ -2604,45 +2608,76 @@ export async function createWasmClient(bytesOrInvoker) {
   };
 }
 
-function normalizeWasmRoots(rawRoots, fallbackRoots) {
+function normalizeWasmRoots(rawRoots) {
   if (rawRoots && rawRoots.slots) return rawRoots;
-  if (!rawRoots || typeof rawRoots !== 'object') return fallbackRoots;
   const slots = {};
   for (const s of STATE_ROOT_SLOTS) {
-    const nid = Number(rawRoots[s.name] ?? fallbackRoots?.slots?.[s.name]?.node_id ?? 0);
-    slots[s.name] = { node_id: nid, version: nid, summary: `${s.name}#${nid}` };
+    const raw = rawRoots?.[s.name];
+    const nid = raw === null || raw === undefined ? NaN : Number(raw);
+    slots[s.name] = Number.isInteger(nid)
+      ? { node_id: nid, version: nid, summary: `${s.name}#${nid}` }
+      : { node_id: '?', version: null, summary: '引擎未给此根' };
   }
-  return {
-    slots,
-    state_digest64: String(rawRoots.state_digest64 ?? fallbackRoots?.state_digest64 ?? fnv1a64Hex('WASM_ROOT')),
-  };
+  const digest = rawRoots?.state_digest64;
+  return { slots, state_digest64: digest === null || digest === undefined ? '未知' : String(digest) };
 }
 
 function formatCriteriaObj(cObj, headroom) {
-  if (Array.isArray(cObj)) return cObj;
-  if (!cObj || typeof cObj !== 'object') return ['五判准:定'];
+  if (Array.isArray(cObj) && cObj.length > 0) return cObj;
+  if (!cObj || typeof cObj !== 'object' || Array.isArray(cObj)) return ['五判准:未知'];
+  const word = (value, bad) => (value === true ? '定' : value === false ? bad : '未知');
   return [
-    `多态:${cObj.non_degenerate_distinct !== false ? '定' : '失'}`,
-    `闭蕴:${cObj.closure_biyun !== false ? '定' : '裂'}`,
-    `写隔离:${cObj.write_isolated !== false ? '定' : '破'}`,
-    `余裕:${headroom !== undefined ? headroom : (cObj.reserve_headroom_ok !== false ? '定' : '竭')}`,
-    `无戾:${cObj.holonomy_twist_free !== false ? '定' : '戾'}`,
+    `多态:${word(cObj.non_degenerate_distinct, '失')}`,
+    `闭蕴:${word(cObj.closure_biyun, '裂')}`,
+    `写隔离:${word(cObj.write_isolated, '破')}`,
+    `余裕:${word(cObj.reserve_headroom_ok, '竭')}${headroom !== undefined && headroom !== null ? ` (${headroom})` : ''}`,
+    `无戾:${word(cObj.holonomy_twist_free, '戾')}`,
   ];
 }
 
-function normalizeWasmFrame(wf, idx, fallbackTr) {
-  const base = fallbackTr ?? {};
-  const taint = wf.wall_taint ? makeWallTaint(wf.wall_taint) : (base.wall_taint ?? makeWallTaint());
-  const preRoots = normalizeWasmRoots(wf.pre_roots, base.pre_roots ?? makeInitialRoots());
-  const postRoots = normalizeWasmRoots(wf.post_roots, base.post_roots ?? preRoots);
+/**
+ * Did the frame write only inside its declared footprint? true/false when the engine says so or when
+ * its own roots and footprint decide it, null when the reply does not carry enough to tell.
+ */
+function wasmFrameVerified(wf) {
+  if (typeof wf.frame_verified === 'boolean') return wf.frame_verified;
+  const allowed = wf.footprint?.allowed_roots;
+  if (!Array.isArray(allowed)) return null;
+  const value = (roots, name) => (roots?.slots ? roots.slots[name]?.node_id : roots?.[name]);
+  for (const { name } of STATE_ROOT_SLOTS) {
+    if (allowed.includes(name)) continue;
+    const pre = value(wf.pre_roots, name);
+    const post = value(wf.post_roots, name);
+    if (pre === undefined || pre === null || post === undefined || post === null) return null;
+    if (String(pre) !== String(post)) return false;
+  }
+  return true;
+}
+
+const frameKey = (span, glyph) => `${span?.[0]}:${span?.[1]}:${glyph}`;
+
+// `jsTr` is the JS reading of the same glyph at the same bytes, or undefined. Only descriptive text
+// is taken from it, and `js_supplied` names each field so the page can say so. A verdict, a wall, a
+// root or a health record that the engine left out stays unknown.
+export function normalizeWasmFrame(wf, idx, jsTr) {
+  const base = jsTr ?? {};
+  const jsSupplied = [];
+  const fromJs = (label, value) => {
+    if (value === null || value === undefined || value === false) return null;
+    jsSupplied.push(label);
+    return value;
+  };
+  const taint = readWallTaint(wf.wall_taint);
+  const preRoots = normalizeWasmRoots(wf.pre_roots);
+  const postRoots = normalizeWasmRoots(wf.post_roots);
   const changedRoots = Array.isArray(wf.changed_roots)
     ? wf.changed_roots
-    : (Array.isArray(wf.footprint?.allowed_roots) ? wf.footprint.allowed_roots : (base.write_footprint?.mutated_roots ?? []));
+    : (Array.isArray(wf.footprint?.allowed_roots) ? wf.footprint.allowed_roots : []);
 
   const po = wf.delta_phi?.precond_outcome ?? null;
-  const phiVerdict = po?.verdict ?? wf.delta_phi?.verdict ?? wf.verdict ?? base.delta_phi?.verdict ?? '定';
+  const phiVerdict = po?.verdict ?? wf.delta_phi?.verdict ?? wf.verdict ?? '未';
   const phiErr = po?.diagnostic_code ?? wf.delta_phi?.error_code ?? wf.delta_info?.error_code ?? null;
-  let precondDag = base.delta_phi?.precond_dag ?? { kind: 'Top', label: '⊤ (良构)', status: phiVerdict, children: [] };
+  let precondDag = { kind: 'Unknown', label: '引擎未给前置条件', status: '未', children: [] };
   if (Array.isArray(po?.eval_trace) && po.eval_trace.length > 0) {
     precondDag = {
       kind: 'PrecondFiberDAG',
@@ -2651,8 +2686,8 @@ function normalizeWasmFrame(wf, idx, fallbackTr) {
       failed_node: po.missing_mediator ? `缺闭合中介: ${po.missing_mediator}` : phiErr,
       children: po.eval_trace.map((et) => ({
         kind: et.node_kind ?? 'PrecondNode',
-        label: `${et.detail ?? ''} -> ${et.verdict ?? '定'}`,
-        status: et.verdict ?? '定',
+        label: `${et.detail ?? ''} -> ${et.verdict ?? '未'}`,
+        status: et.verdict ?? '未',
         children: [],
       })),
     };
@@ -2661,7 +2696,7 @@ function normalizeWasmFrame(wf, idx, fallbackTr) {
     precondDag = {
       kind: 'Refines',
       label: typeof rr === 'string' ? rr : JSON.stringify(rr),
-      status: '定',
+      status: '未',
       children: [],
     };
   } else if (Array.isArray(wf.delta_phi?.notes) && wf.delta_phi.notes.length > 0) {
@@ -2671,6 +2706,9 @@ function normalizeWasmFrame(wf, idx, fallbackTr) {
       status: phiVerdict,
       children: [],
     };
+  } else if (base.delta_phi?.precond_dag) {
+    const dag = fromJs('前置条件', base.delta_phi.precond_dag);
+    precondDag = { ...dag, label: `JS 源文分析: ${dag.label}` };
   }
 
   const infoNotes = [...(wf.delta_info?.notes ?? [])];
@@ -2689,10 +2727,10 @@ function normalizeWasmFrame(wf, idx, fallbackTr) {
   }
 
   const rawSelf = wf.delta_zi?.self_health;
-  let selfHealth = base.delta_zi?.self_health ?? {
-    unit: '当前语境子单元',
-    criteria_before: ['五判准:定'],
-    criteria_after: ['五判准:定'],
+  let selfHealth = {
+    unit: '引擎未给子单元',
+    criteria_before: ['五判准:未知'],
+    criteria_after: ['五判准:未知'],
   };
   if (Array.isArray(rawSelf) && rawSelf.length > 0) {
     const sh = rawSelf[0];
@@ -2704,35 +2742,39 @@ function normalizeWasmFrame(wf, idx, fallbackTr) {
         : formatCriteriaObj(sh.post_criteria, sh.post_headroom),
     };
   } else if (rawSelf && !Array.isArray(rawSelf) && rawSelf.unit) {
-    selfHealth = rawSelf;
+    selfHealth = {
+      unit: rawSelf.unit,
+      criteria_before: formatCriteriaObj(rawSelf.criteria_before),
+      criteria_after: formatCriteriaObj(rawSelf.criteria_after),
+    };
   }
 
-  const shieldedPeers = Array.isArray(wf.delta_zi?.shielded_peers) && wf.delta_zi.shielded_peers.length > 0
-    ? wf.delta_zi.shielded_peers.map((p) => (typeof p === 'string' ? p : `${p.zi_name ?? p.zi ?? JSON.stringify(p)} (写隔离护盾)`))
-    : (base.delta_zi?.shielded_peers ?? ['邻域写隔离护盾 (0 比特扰动)']);
+  const peerName = (p) => p?.peer_name ?? p?.zi_name ?? p?.zi ?? JSON.stringify(p);
+  const shieldedPeers = (Array.isArray(wf.delta_zi?.shielded_peers) ? wf.delta_zi.shielded_peers : [])
+    .map((p) => {
+      if (typeof p === 'string') return p;
+      const unchanged = p?.frame_digest_unchanged;
+      return `${peerName(p)} (${unchanged === true ? '指纹未变' : unchanged === false ? '指纹已变，护盾不成立' : '是否受扰未知'})`;
+    });
 
-  const rippledPeers = Array.isArray(wf.delta_zi?.rippled_peers)
-    ? wf.delta_zi.rippled_peers.map((rp) => ({
-        zi: rp.zi_name ?? rp.zi ?? String(rp),
-        kind: rp.kind ?? rp.ripple_kind ?? 'CAUSAL_RIPPLE',
-      }))
-    : (base.delta_zi?.rippled_peers ?? []);
+  const rippledPeers = (Array.isArray(wf.delta_zi?.rippled_peers) ? wf.delta_zi.rippled_peers : [])
+    .map((rp) => ({
+      zi: typeof rp === 'string' ? rp : peerName(rp),
+      kind: rp?.kind ?? rp?.ripple_kind ?? 'CAUSAL_RIPPLE',
+    }));
 
-  const verticalChain = Array.isArray(wf.delta_zi?.vertical_chain) && wf.delta_zi.vertical_chain.length > 0
-    ? wf.delta_zi.vertical_chain.map((vc) => {
-        const tag = vc.tag ?? vc.shield_or_leak ?? (wf.delta_zi?.has_red_leakage ? 'INTRA_YUN_LEAKAGE' : 'DYNAMIC_OSCILLATION_SHIELDED');
-        return {
-          zi: vc.zi_name ?? vc.zi ?? '母子层',
-          tag,
-          label: vc.label ?? vc.detail ?? tag,
-        };
-      })
-    : (base.delta_zi?.vertical_chain ?? [
-        { zi: '母子闭蕴护盾', tag: 'DYNAMIC_OSCILLATION_SHIELDED', label: '动振荡屏蔽 (绿盾 O(1) 早停)' },
-      ]);
+  const verticalChain = (Array.isArray(wf.delta_zi?.vertical_chain) ? wf.delta_zi.vertical_chain : [])
+    .map((vc) => {
+      const tag = vc.tag ?? vc.shield_or_leak ?? (wf.delta_zi?.has_red_leakage === true ? 'INTRA_YUN_LEAKAGE' : 'UNKNOWN');
+      return {
+        zi: vc.ancestor_name ?? vc.zi_name ?? vc.zi ?? '母子层',
+        tag,
+        label: vc.label ?? vc.detail ?? tag,
+      };
+    });
 
   const rawZs = wf.zoom_span;
-  let zoomSpan = base.zoom_span ?? { has_subtape: false, unfold_rank: 0, subtape_len: 0, closure_identity_verified: true, subtape: [] };
+  let zoomSpan = { has_subtape: false, unfold_rank: 0, subtape_len: 0, closure_identity_verified: null, subtape: [] };
   const rawMicroList = rawZs?.micro_frames ?? rawZs?.subtape ?? rawZs?.subtape_frames;
   if (rawZs && (rawZs.has_subtape || (Array.isArray(rawMicroList) && rawMicroList.length > 0))) {
     const subArr = Array.isArray(rawMicroList) ? rawMicroList : [];
@@ -2740,7 +2782,8 @@ function normalizeWasmFrame(wf, idx, fallbackTr) {
       has_subtape: subArr.length > 0,
       unfold_rank: rawZs.unfold_rank ?? 1,
       subtape_len: rawZs.subtape_len ?? subArr.length,
-      closure_identity_verified: rawZs.zoom_commutes_verified ?? rawZs.closure_identity_verified ?? true,
+      closure_identity_verified: [rawZs.zoom_commutes_verified, rawZs.closure_identity_verified]
+        .find((v) => typeof v === 'boolean') ?? null,
       subtape: subArr.map((mf, mIdx) => ({
         micro_idx: mf.micro_idx ?? mIdx,
         parent_step_idx: idx,
@@ -2759,13 +2802,25 @@ function normalizeWasmFrame(wf, idx, fallbackTr) {
     };
   }
 
-  const polSym = wf.info_polarity ?? wf.polarity_symbol ?? wf.polarity?.symbol ?? base.info_polarity ?? '≡';
+  const polSym = wf.info_polarity ?? wf.polarity_symbol ?? wf.polarity?.symbol ?? '≡';
+  const yuanEngine = po?.yuan_s3_alert ?? po?.normative_yuan_alert;
+  const triple = wf.delta_info?.que_subkind ?? fromJs('缺之细分', base.delta_phi?.triple_que_subkind);
+  const deficit = po?.scale_deficit_rat ?? po?.deficit_rat ?? null;
+  const yuan = Boolean(yuanEngine ?? fromJs('愿警', base.delta_phi?.yuan_s3_alert));
+  const fiberSplit = fromJs('裂蕴示意', base.delta_info?.fiber_split_witness);
+  const holonomyStatus = fromJs('环路', base.delta_info?.holonomy_status);
+  const stochF5 = fromJs('F5 原例', base.delta_info?.stoch_f5_summary);
+  const focusTie = wf.delta_info?.focus_tie_warning ?? fromJs('代词平票', base.delta_info?.focus_tie_warning);
+  if (jsSupplied.length) infoNotes.push(`以下由 JS 源文分析补入，非引擎所给: ${jsSupplied.join('、')}`);
 
   return {
     step_idx: wf.step_idx ?? idx,
-    utf8_span: Array.isArray(wf.utf8_span) ? wf.utf8_span : (base.utf8_span ?? [0, 0]),
+    utf8_span: Array.isArray(wf.utf8_span) ? wf.utf8_span : null,
+    char_span: base.char_span ?? null,
+    frame_source: 'SEED',
+    js_supplied: jsSupplied,
     clause_idx: wf.clause_idx ?? base.clause_idx ?? idx,
-    glyph: wf.glyph ?? base.glyph ?? '',
+    glyph: wf.glyph ?? '',
     token_kind: wf.token_kind ?? base.token_kind ?? 'wasm_frame',
     operator_fn: {
       signature: wf.operator_fn?.signature ?? wf.operator_kind ?? base.operator_fn?.signature ?? 'GlyphOp',
@@ -2779,39 +2834,37 @@ function normalizeWasmFrame(wf, idx, fallbackTr) {
     post_roots: postRoots,
     write_footprint: {
       mutated_roots: changedRoots,
-      zi_writes: wf.footprint?.allowed_zi ?? base.write_footprint?.zi_writes ?? [],
-      chan_writes: wf.footprint?.allowed_channels ?? base.write_footprint?.chan_writes ?? [],
-      includes_measurement_backaction: Boolean(
-        wf.footprint?.includes_measurement_backaction ?? base.write_footprint?.includes_measurement_backaction,
-      ),
+      zi_writes: wf.footprint?.allowed_zi ?? [],
+      chan_writes: wf.footprint?.allowed_channels ?? [],
+      includes_measurement_backaction: Boolean(wf.footprint?.includes_measurement_backaction),
     },
-    frame_verified: wf.frame_verified !== false,
+    frame_verified: wasmFrameVerified(wf),
     delta_phi: {
       verdict: phiVerdict,
       error_code: phiErr,
-      triple_que_subkind: wf.delta_info?.que_subkind ?? base.delta_phi?.triple_que_subkind ?? null,
-      scale_deficit_rat: po?.scale_deficit_rat ?? po?.deficit_rat ?? base.delta_phi?.scale_deficit_rat ?? null,
-      yuan_s3_alert: Boolean(po?.yuan_s3_alert ?? po?.normative_yuan_alert ?? base.delta_phi?.yuan_s3_alert),
+      triple_que_subkind: triple,
+      scale_deficit_rat: deficit,
+      yuan_s3_alert: yuan,
       precond_dag: precondDag,
     },
     delta_info: {
       wall_labels: wallLabels(taint),
       pure_s1: isPureS1(taint),
-      fiber_split_witness: base.delta_info?.fiber_split_witness ?? null,
-      holonomy_status: base.delta_info?.holonomy_status ?? null,
-      stoch_f5_summary: base.delta_info?.stoch_f5_summary ?? null,
-      focus_tie_warning: wf.delta_info?.focus_tie_warning ?? base.delta_info?.focus_tie_warning ?? null,
-      notes: infoNotes.length > 0 ? infoNotes : ['无额外纤维警告'],
+      fiber_split_witness: fiberSplit,
+      holonomy_status: holonomyStatus,
+      stoch_f5_summary: stochF5,
+      focus_tie_warning: focusTie,
+      notes: infoNotes.length > 0 ? infoNotes : ['引擎未附说明'],
     },
     delta_change: {
       mutated_channels: changedRoots,
-      open_goals: wf.delta_change?.goal_stack_depth_after ?? base.delta_change?.open_goals ?? 0,
-      lin_sandbox_depth: wf.delta_change?.lin_depth_after ?? base.delta_change?.lin_sandbox_depth ?? 0,
+      open_goals: wf.delta_change?.goal_stack_depth_after ?? '未知',
+      lin_sandbox_depth: wf.delta_change?.lin_depth_after ?? '未知',
       retired_count: Array.isArray(wf.delta_change?.retired_witnesses)
         ? wf.delta_change.retired_witnesses.length
-        : (base.delta_change?.retired_count ?? 0),
+        : '未知',
       turing_active: Boolean(wf.delta_change?.turing_tick !== null && wf.delta_change?.turing_tick !== undefined),
-      stage_morph: wf.delta_change?.stage_morph ?? base.delta_change?.stage_morph ?? null,
+      stage_morph: wf.delta_change?.stage_morph ?? null,
       focus_stack: Array.isArray(wf.delta_change?.focus_stack)
         ? wf.delta_change.focus_stack
         : (base.delta_change?.focus_stack ?? []),
@@ -2819,7 +2872,8 @@ function normalizeWasmFrame(wf, idx, fallbackTr) {
       combinator_events: Array.isArray(wf.delta_change?.combinator_focus_events) && wf.delta_change.combinator_focus_events.length > 0
         ? wf.delta_change.combinator_focus_events
         : (base.delta_change?.combinator_events ?? []),
-      notes: changeNotes.length > 0 ? changeNotes : ['零状态写入 (WriteFootprint = ∅)'],
+      notes: changeNotes.length > 0 ? changeNotes
+        : [Array.isArray(wf.footprint?.allowed_roots) && changedRoots.length === 0 ? '零状态写入 (WriteFootprint = ∅)' : '引擎未附说明'],
     },
     delta_zi: {
       self_health: selfHealth,
@@ -2886,6 +2940,10 @@ export function annotateStatementFidelity(res, ledger) {
   });
   const unformalised = theoremFidelity.filter((t) => t.disposition === 'not_yet_formalised').map((t) => t.name);
   const verdict = String(res.overall_verdict ?? '');
+  // The ledger can say more than a bare 未, but never replaces an error or an unfinished run.
+  const settledRun = !res.turing_trace || res.turing_trace.frames.at(-1)?.status === 'Halted';
+  const mayRefine = verdict.startsWith('定')
+    || (verdict.startsWith('未') && !res.error_code && !res.execution_error && !res.engine_error && settledRun);
   const changed = theoremFidelity.filter(t => t.disposition.startsWith('changed_')
     || t.disposition === 'not_in_ledger').map(t => t.name);
   const caution = unformalised.length ? `尚未形式化（台账：${unformalised.join('、')}）`
@@ -2893,7 +2951,7 @@ export function annotateStatementFidelity(res, ledger) {
   return {
     ...res,
     engine_verdict: res.overall_verdict,
-    overall_verdict: caution && verdict.startsWith('定') ? caution : res.overall_verdict,
+    overall_verdict: caution && mayRefine ? caution : res.overall_verdict,
     source_analysis: { ...sa, theorem_fidelity: theoremFidelity },
   };
 }
@@ -2902,83 +2960,110 @@ export function evaluateWen4Session(source, options = {}) {
   return annotateStatementFidelity(evaluateWen4SessionEngine(source, options), options.fidelityLedger ?? null);
 }
 
+/** The JS reading alone, after Seed was asked and did not give a usable answer. */
+function withoutSeed(det, code, extra = {}) {
+  const failed = { ...det, engine_mode: 'JS_ANALYSIS_SEED_FAILED', engine_error: code, ...extra };
+  if (det.source_analysis.exec_names.length > 0) return withoutExecution(failed, code);
+  return {
+    ...failed,
+    overall_verdict: det.overall_verdict.startsWith('未') ? `未（引擎未给可用结果 · ${code}）` : det.overall_verdict,
+  };
+}
+
+/** The live overall verdict. 定 stands only if the reply reports nothing unread or unchecked. */
+function readLiveVerdict(reply, det) {
+  const verdict = [reply.overall_verdict, reply.epistemic_status, reply.verdict]
+    .find((v) => typeof v === 'string' && v !== '');
+  if (!verdict) return '未（引擎未给总判）';
+  if (!verdict.startsWith('定')) return verdict;
+  if (reply.unread_clauses?.length) return '未（有句未读）';
+  if (reply.unchecked_claims?.length || (det.source_analysis.theorem_names.length && reply.proof_checked !== true)) {
+    return '未（证明未经核检查）';
+  }
+  if (det.error_code) return `未（源文分析报 ${det.error_code}，引擎未报）`;
+  return verdict;
+}
+
 function evaluateWen4SessionEngine(source, { callOp = null, sessionId = 'wen4-live', runtimeRefines = [], turingArgs } = {}) {
   if (typeof callOp !== 'function') return evaluateDeterministicWen4(source, { runtimeRefines, turingArgs });
   const det = analyzeWen4Source(source, { runtimeRefines });
   const hasExec = det.source_analysis.exec_names.length > 0;
   // Seed frames do not resolve the 验于 anchor and cannot clear an unresolved declaration.
   if (det.source_analysis.guitu_error) return hasExec ? withoutExecution(det, det.error_code) : det;
+  let wasmRes;
   try {
-    const wasmRes = callOp(10, {
+    wasmRes = callOp(10, {
       session_id: sessionId,
       text: source,
       source,
       canon: CANON_VERSION,
     });
-    if (hasExec && (!wasmRes?.ok || wasmRes.error || wasmRes.error_code)) {
-      return withoutExecution(det, wasmRes?.error_code || 'E-EXEC-SESSION');
-    }
-    if (wasmRes && !wasmRes.error) {
-      const wasmSteps = Array.isArray(wasmRes.frames)
-        ? wasmRes.frames
-        : (Array.isArray(wasmRes.transitions)
-            ? wasmRes.transitions
-            : (Array.isArray(wasmRes.glyph_deltas) ? wasmRes.glyph_deltas : null));
-      const mergedTransitions = wasmSteps && wasmSteps.length > 0
-        ? wasmSteps.map((wf, idx) => normalizeWasmFrame(wf, idx, det.transitions[Math.min(idx, Math.max(0, det.transitions.length - 1))]))
-        : det.transitions;
-      const topTaint = wasmRes.wall_taint ? makeWallTaint(wasmRes.wall_taint) : det.wall_taint;
-      const liveCombEvents = Array.isArray(wasmRes.combinator_focus_events) && wasmRes.combinator_focus_events.length > 0
-        ? wasmRes.combinator_focus_events
-        : det.focus_stack_summary.combinator_events;
-      const liveYuLedgers = Array.isArray(wasmRes.yu_ledgers) && wasmRes.yu_ledgers.length > 0
-        ? wasmRes.yu_ledgers
-        : det.yu_ledger.ledgers;
-      const liveYuViolations = Array.isArray(wasmRes.yu_boundary_violations) && wasmRes.yu_boundary_violations.length > 0
-        ? wasmRes.yu_boundary_violations
-        : det.yu_ledger.boundary_violations;
-      const liveErrorCodes = Array.isArray(wasmRes.error_codes) && wasmRes.error_codes.length > 0
-        ? wasmRes.error_codes
-        : det.error_codes;
-
-      return withExecution({
-        ...det,
-        canon_version: wasmRes.canon_version ?? det.canon_version,
-        engine_mode: 'LIVE_SEED_WASM',
-        overall_verdict: wasmRes.overall_verdict ?? wasmRes.epistemic_status ?? wasmRes.verdict ?? det.overall_verdict,
-        error_code: liveErrorCodes[0] ?? det.error_code,
-        error_codes: liveErrorCodes,
-        wall_taint: topTaint,
-        walls_active: wallLabels(topTaint),
-        first_unreasonable_idx: typeof wasmRes.first_unreasonable_idx === 'number'
-          ? wasmRes.first_unreasonable_idx
-          : det.first_unreasonable_idx,
-        transitions: mergedTransitions,
-        f7_report: evaluateF7CalculusPanel(callOp, source),
-        focus_stack_summary: {
-          ...det.focus_stack_summary,
-          combinator_events: liveCombEvents,
-        },
-        yu_ledger: {
-          active: liveYuLedgers.length > 0 || liveYuViolations.length > 0 || det.yu_ledger.active,
-          ledgers: liveYuLedgers,
-          boundary_violations: liveYuViolations,
-          queries: det.yu_ledger.queries,
-        },
-      }, turingArgs, { live: { callOp, sessionId, response: wasmRes } });
-    }
   } catch {
-    if (hasExec) return withoutExecution(det, 'E-EXEC-SESSION');
-    try {
-      const op8 = callOp(8, { source });
-      if (op8 && !op8.error) {
-        return { ...det, engine_mode: 'LIVE_SEED_WASM_COMPAT', wasm_op8_steps: op8.steps?.length ?? 0 };
+    let extra = {};
+    if (!hasExec) {
+      try {
+        const op8 = callOp(8, { source });
+        if (op8 && !op8.error && Array.isArray(op8.steps)) {
+          extra = { engine_mode: 'JS_ANALYSIS_SEED_OP8_ONLY', wasm_op8_steps: op8.steps.length };
+        }
+      } catch {
+        // Seed is unusable; the JS reading below says so.
       }
-    } catch {
-      // Deterministic engine handles cleanly
     }
+    return withoutSeed(det, hasExec ? 'E-EXEC-SESSION' : 'E-SEED-CALL', extra);
   }
-  return det;
+  if (wasmRes?.ok !== true || wasmRes.error || wasmRes.error_code) {
+    return withoutSeed(det, wasmRes?.error_code || (hasExec ? 'E-EXEC-SESSION' : 'E-SEED-REPLY'));
+  }
+  const wasmSteps = [wasmRes.frames, wasmRes.transitions, wasmRes.glyph_deltas].find(Array.isArray);
+  // A program needs only its descriptor and its replay. Any other text needs frames to have been read.
+  if (!hasExec && (!wasmSteps || (wasmSteps.length === 0 && source.trim() !== ''))) {
+    return withoutSeed(det, 'E-SEED-NO-FRAMES');
+  }
+  const jsBySpan = new Map(det.transitions.map((t) => [frameKey(t.utf8_span, t.glyph), t]));
+  const offsets = utf8Offsets(source);
+  const transitions = (wasmSteps ?? []).map((wf, idx) => {
+    const frame = normalizeWasmFrame(wf, idx, jsBySpan.get(frameKey(wf?.utf8_span, wf?.glyph)));
+    if (!frame.char_span && frame.utf8_span) {
+      const span = frame.utf8_span.map((b) => offsets.indexOf(b));
+      if (span.length === 2 && span.every((c) => c >= 0)) frame.char_span = span;
+    }
+    return frame;
+  });
+  const nonEmpty = (list, fallback) => (Array.isArray(list) && list.length > 0 ? list : fallback);
+  const topTaint = readWallTaint(wasmRes.wall_taint);
+  const liveYuLedgers = nonEmpty(wasmRes.yu_ledgers, det.yu_ledger.ledgers);
+  const liveYuViolations = nonEmpty(wasmRes.yu_boundary_violations, det.yu_ledger.boundary_violations);
+  const liveErrorCodes = nonEmpty(wasmRes.error_codes, det.error_codes);
+
+  return withExecution({
+    ...det,
+    canon_version: wasmRes.canon_version ?? null,
+    engine_mode: 'LIVE_SEED_WASM',
+    overall_verdict: readLiveVerdict(wasmRes, det),
+    unread_clauses: wasmRes.unread_clauses ?? [],
+    unchecked_claims: wasmRes.unchecked_claims ?? [],
+    error_code: liveErrorCodes[0] ?? det.error_code,
+    error_codes: liveErrorCodes,
+    wall_taint: topTaint,
+    walls_active: wallLabels(topTaint),
+    first_unreasonable_idx: typeof wasmRes.first_unreasonable_idx === 'number'
+      ? wasmRes.first_unreasonable_idx
+      : -1,
+    final_roots: transitions.at(-1)?.post_roots ?? null,
+    transitions,
+    f7_report: evaluateF7CalculusPanel(callOp),
+    focus_stack_summary: {
+      ...det.focus_stack_summary,
+      combinator_events: nonEmpty(wasmRes.combinator_focus_events, det.focus_stack_summary.combinator_events),
+    },
+    yu_ledger: {
+      active: liveYuLedgers.length > 0 || liveYuViolations.length > 0 || det.yu_ledger.active,
+      ledgers: liveYuLedgers,
+      boundary_violations: liveYuViolations,
+      queries: det.yu_ledger.queries,
+    },
+  }, turingArgs, { live: { callOp, sessionId, response: wasmRes } });
 }
 
 function usizeToZhNumeral(n) {
@@ -3396,11 +3481,12 @@ export function proposeDriftLadderFromSplitWitness(input, { callOp = null, from_
 }
 
 function solveCoverSiteJs(cover) {
-  if (!cover || typeof cover !== 'object') return 'preserved';
+  // No cover means the gluing question was never asked.
+  if (!cover || typeof cover !== 'object') return 'not_supplied';
   const patches = Array.isArray(cover.patches) ? cover.patches : [];
   const values = Array.isArray(cover.values) ? cover.values : [];
   const overlaps = Array.isArray(cover.overlaps) ? cover.overlaps : [];
-  if (!patches.length) return 'preserved';
+  if (!patches.length) return 'not_supplied';
   if (!values.length) return 'obstructed';
 
   const domains = patches.map((p) => {
@@ -3518,7 +3604,7 @@ export function evaluateIntersubjectiveMirror({
     regimeZh = '异质互镜照亮底座';
     leanAnchor = 'Dao.Core.Extensions.IntersubjectiveField.joinedListSeparatesBothMerges';
     strictLift = allSoloBlind;
-    tailClause = '互镜无盲，覆验环贯。';
+    tailClause = gluingStatus === 'preserved' ? '互镜无盲，覆验环贯。' : '互镜无盲。';
   } else if (distinctViews.size === 1) {
     regime = 'COERCIVE_UNIFORMITY_BLIND';
     regimeZh = '强迫齐同致盲';
@@ -3906,9 +3992,10 @@ export function advanceHolonomyWalk(holonomy, prevStep = -1) {
   if (!edges.length) return { step: -1, nodeIdx: 0, status: '缺' };
   const nextStep = (prevStep + 1) % (edges.length + 1);
   if (nextStep === edges.length) {
-    return { step: nextStep, nodeIdx: 0, status: holonomy.twisted ? '悖 (环戾扭结)' : '定 (环贯合龙)' };
+    return { step: nextStep, nodeIdx: 0, status: holonomy.twisted === true ? '悖 (环戾扭结)'
+      : holonomy.twisted === false ? '定 (环贯合龙)' : '未 (环贯未核)' };
   }
-  return { step: nextStep, nodeIdx: (nextStep + 1) % edges.length, status: '局部相容推进' };
+  return { step: nextStep, nodeIdx: (nextStep + 1) % edges.length, status: '局部相容未核' };
 }
 
 function renderHolonomySvg(doc, holonomy, walkState) {
@@ -3929,7 +4016,8 @@ function renderHolonomySvg(doc, holonomy, walkState) {
       y1: String(y1),
       x2: String(x2),
       y2: String(y2),
-      class: edge.twisted ? 'w4-hol-edge-twist' : 'w4-hol-edge-ok',
+      class: edge.twisted === true ? 'w4-hol-edge-twist'
+        : edge.twisted === false ? 'w4-hol-edge-ok' : 'w4-hol-edge-open',
     }));
   }
   nodes.forEach((label, idx) => {
@@ -3977,13 +4065,13 @@ function renderF5DistributionSvg(doc, f5) {
 function renderPrecondTreeDom(doc, container, node, depth = 0) {
   if (!node) return;
   const prefix = depth > 0 ? `${'  '.repeat(depth)}└─ ` : '';
-  const st = node.status ?? '定';
+  const st = node.status ?? '未';
   const statusCls = st === '悖'
     ? 'w4-tree-node is-bei'
-    : (st === '逾' ? 'w4-tree-node is-yu' : (st === '缺' ? 'w4-tree-node is-que' : 'w4-tree-node is-pass'));
+    : (st === '逾' ? 'w4-tree-node is-yu' : (st === '缺' ? 'w4-tree-node is-que' : (st === '定' ? 'w4-tree-node is-pass' : 'w4-tree-node')));
   const extra = node.anti_monotonic_law ? ` [${node.anti_monotonic_law}]` : '';
   const failLine = node.failed_node ? `\n   ↳ 阻断点: ${node.failed_node}` : '';
-  container.append(el(doc, 'div', { class: statusCls }, `${prefix}[${node.kind}] ${node.label}${extra}${failLine}`));
+  container.append(el(doc, 'div', { class: statusCls }, `${prefix}[${node.kind}·${st}] ${node.label}${extra}${failLine}`));
   if (Array.isArray(node.children)) {
     for (const ch of node.children) renderPrecondTreeDom(doc, container, ch, depth + 1);
   }
@@ -4057,7 +4145,7 @@ export function createWen4WorkbenchController({
     if (state.aspect === 'all') return true;
     if (state.aspect === 's1') return isPureS1(tr.wall_taint);
     if (state.aspect === 'chronicle') return tr.wall_taint.has_s2 || tr.wall_taint.has_u || tr.wall_taint.has_s3 || tr.glyph === '退';
-    if (state.aspect === 'split') return tr.delta_phi.verdict !== '定' || tr.delta_phi.yuan_s3_alert || tr.zoom_span?.has_subtape;
+    if (state.aspect === 'split') return ['缺', '逾', '悖'].includes(tr.delta_phi.verdict) || tr.delta_phi.yuan_s3_alert || tr.zoom_span?.has_subtape;
     if (state.aspect === 'yun') return tr.wall_taint.has_eff || tr.glyph === '循';
     return true;
   }
@@ -4074,8 +4162,8 @@ export function createWen4WorkbenchController({
     }
     const eEl = getEl('w4-badge-engine');
     if (eEl) {
-      eEl.className = res.execution_error ? 'w4-badge is-warn' : res.engine_mode.startsWith('LIVE') ? 'w4-badge is-ok' : 'w4-badge is-info';
-      eEl.textContent = res.execution_error ? `${res.engine_mode} · 运轨不可用` : res.engine_mode;
+      eEl.className = res.execution_error || res.engine_error ? 'w4-badge is-warn' : res.engine_mode.startsWith('LIVE') ? 'w4-badge is-ok' : 'w4-badge is-info';
+      eEl.textContent = res.execution_error ? `${res.engine_mode} · 运轨不可用` : `${res.engine_mode}${res.engine_error ? ` · ${res.engine_error}` : ''}`;
     }
     const rEl = getEl('w4-badge-route');
     if (rEl) {
@@ -4085,7 +4173,7 @@ export function createWen4WorkbenchController({
     if (wallBox) {
       wallBox.replaceChildren();
       const allWalls = [
-        { glyph: '理', tag: 'S1', active: isPureS1(res.wall_taint), cls: 'w4-badge is-ok' },
+        { glyph: '理', tag: 'S1', active: isPureS1(res.wall_taint), cls: 'w4-badge is-info' },
         { glyph: '验', tag: 'S2', active: res.wall_taint.has_s2, cls: 'w4-badge is-warn' },
         { glyph: '愿', tag: 'S3', active: res.wall_taint.has_s3, cls: 'w4-badge is-warn' },
         { glyph: '闻', tag: 'U', active: res.wall_taint.has_u, cls: 'w4-badge is-modal' },
@@ -4167,6 +4255,10 @@ export function createWen4WorkbenchController({
     const ziBox = getEl('w4-acc-zi');
 
     if (!tr) {
+      if (frameBadge) {
+        frameBadge.className = 'w4-badge';
+        frameBadge.textContent = 'FrameAssertion: 待命';
+      }
       for (const b of [headBox, rootsBox, subtapeBox, phiBox, infoBox, changeBox, ziBox]) {
         if (b) b.replaceChildren(el(doc, 'div', { class: 'w4-kv-row' }, '输入无括号文 4.0 源码以捕捉逐字四账跃迁。'));
       }
@@ -4174,10 +4266,11 @@ export function createWen4WorkbenchController({
     }
 
     if (frameBadge) {
-      frameBadge.className = tr.frame_verified ? 'w4-badge is-ok' : 'w4-badge is-bad';
-      frameBadge.textContent = tr.frame_verified
-        ? 'FrameAssertion: PASS (足迹外零比特扰动)'
-        : 'FrameViolation: 越界写拒收';
+      const verified = tr.frame_verified;
+      frameBadge.className = verified === true ? 'w4-badge is-ok' : verified === false ? 'w4-badge is-bad' : 'w4-badge is-warn';
+      frameBadge.textContent = verified === true
+        ? 'FrameAssertion: PASS (足迹外诸根未变)'
+        : verified === false ? 'FrameViolation: 越界写拒收' : 'FrameAssertion: 未核';
     }
 
     if (headBox) {
@@ -4236,8 +4329,8 @@ export function createWen4WorkbenchController({
           el(
             doc,
             'div',
-            { class: 'w4-badge is-ok' },
-            `复合算子「${tr.glyph}」(秩 L${zs.unfold_rank}) -> ${zs.subtape_len} 步 L0 微帧 · ZoomClosure 复合恒等: ${zs.closure_identity_verified ? 'PASS' : 'FAIL'}`,
+            { class: `w4-badge ${zs.closure_identity_verified === true ? 'is-ok' : zs.closure_identity_verified === false ? 'is-bad' : 'is-warn'}` },
+            `复合算子「${tr.glyph}」(秩 L${zs.unfold_rank}) -> ${zs.subtape_len} 步 L0 微帧 · ZoomClosure 复合恒等: ${zs.closure_identity_verified === true ? 'PASS' : zs.closure_identity_verified === false ? 'FAIL' : '未核'}`,
           ),
         );
         if (state.zoomMode === 'atomic') {
@@ -4348,7 +4441,7 @@ export function createWen4WorkbenchController({
           doc,
           'div',
           { class: 'w4-kv-row' },
-          `四壁外护栏格位: [${di.wall_labels.join(' · ')}] · 纯理 S1 可导: ${di.pure_s1 ? '是' : '否 (受四壁防火墙保护)'}`,
+          `四壁外护栏格位: [${di.wall_labels.join(' · ')}] · 纯理 S1 壁: ${di.pure_s1 ? '是 (只言壁，不言可导)' : di.wall_labels.includes('壁未知') ? '未知' : '否'}`,
         ),
       );
       if (di.fiber_split_witness) {
@@ -4400,18 +4493,19 @@ export function createWen4WorkbenchController({
         ),
       );
       for (const peer of dz.shielded_peers ?? []) {
-        ziBox.append(el(doc, 'div', { class: 'w4-tree-node is-peer-gray' }, `② 横向写隔离护盾: ${peer}`));
+        ziBox.append(el(doc, 'div', { class: 'w4-tree-node is-peer-gray' }, `② 横向写隔离: ${peer}`));
       }
       for (const rp of dz.rippled_peers ?? []) {
         ziBox.append(el(doc, 'div', { class: 'w4-tree-node is-leak-red' }, `② 横向因果波及: ${rp.zi} [${rp.kind}]`));
       }
       for (const vc of dz.vertical_chain ?? []) {
-        const isShield = vc.tag === 'DYNAMIC_OSCILLATION_SHIELDED';
+        const cls = vc.tag === 'DYNAMIC_OSCILLATION_SHIELDED' ? 'w4-tree-node is-shield-green'
+          : vc.tag === 'UNKNOWN' ? 'w4-tree-node' : 'w4-tree-node is-leak-red';
         ziBox.append(
           el(
             doc,
             'div',
-            { class: isShield ? 'w4-tree-node is-shield-green' : 'w4-tree-node is-leak-red' },
+            { class: cls },
             `③ 纵向母子链 (${vc.zi}): ${vc.label}`,
           ),
         );
@@ -4438,7 +4532,7 @@ export function createWen4WorkbenchController({
           focusBadge.className = 'w4-badge is-bad';
           focusBadge.textContent = `平票告警: ${tieWarn.code}`;
         } else if (stackFrames.length > 0) {
-          focusBadge.className = 'w4-badge is-ok';
+          focusBadge.className = 'w4-badge is-info';
           focusBadge.textContent = `临 FocusStack: ${stackFrames.length} 帧${dc.active_anchor ? ` · 锚=${dc.active_anchor}` : ''}`;
         } else {
           focusBadge.className = 'w4-badge';
@@ -4521,7 +4615,7 @@ export function createWen4WorkbenchController({
             yuBadge.className = 'w4-badge is-bad';
             yuBadge.textContent = `红警: 喻逾其界 [E-YU-BEYOND-BOUND]`;
           } else {
-            yuBadge.className = 'w4-badge is-ok';
+            yuBadge.className = 'w4-badge is-info';
             yuBadge.textContent = `契裂双账 (${ledgers.length} 喻)`;
           }
         }
@@ -4537,14 +4631,12 @@ export function createWen4WorkbenchController({
           );
         }
         for (const q of yuLedger.queries ?? []) {
-          if (q.verdict === '定') {
-            yuAlarmBox.append(
-              el(doc, 'div', { class: 'w4-tree-node is-pass' }, `[定] 依「${q.analogy}」保真转移契维「${q.dim}」合法成立。`),
-            );
-          }
+          yuAlarmBox.append(
+            el(doc, 'div', { class: 'w4-tree-node' }, `[${q.verdict}] 作者的契账载有「${q.analogy}」之维「${q.dim}」，转移是否成立未核。`),
+          );
         }
 
-        yuPresCol.append(el(doc, 'div', { class: 'w4-badge is-ok' }, '契账 (preserved_qi · 复合取交 ∩)'));
+        yuPresCol.append(el(doc, 'div', { class: 'w4-badge is-info' }, '契账 (preserved_qi · 复合取交 ∩)'));
         yuDropCol.append(el(doc, 'div', { class: 'w4-badge is-bad' }, '裂账 (discarded_lieyun · 复合取并 ∪)'));
         for (const a of ledgers) {
           const tag = a.composed_from ? ` [复合: ${a.composed_from.join(' 合 ')}]` : '';
@@ -4603,7 +4695,8 @@ export function createWen4WorkbenchController({
             callOp,
           });
           if (inter.ok) {
-            const cls = inter.regime === 'JOINT_MIRROR_RESTORED' ? 'w4-tree-node is-pass' : 'w4-tree-node is-que';
+            // Read off the ledgers the author declared, with no cover supplied: never a green result.
+            const cls = inter.regime === 'JOINT_MIRROR_RESTORED' ? 'w4-tree-node' : 'w4-tree-node is-que';
             yuInterBox.append(
               el(
                 doc,
@@ -4611,7 +4704,7 @@ export function createWen4WorkbenchController({
                 { class: cls },
                 `【多主体互镜校准 · ${inter.regime} (${inter.regime_zh})】\n` +
                   `已照亮共享底座: [${inter.joint_mirror_union_dims.join('、') || '∅'}] · 未被任何视角照亮盲区: [${inter.remaining_blind_dims.join('、') || '∅'}]\n` +
-                  `互补跃升=${inter.strict_complementary_lift} · 覆图=${inter.gluing_status} · Lean: ${inter.lean_anchor}`,
+                  `互补跃升=${inter.strict_complementary_lift} · 覆图=未供，粘合未核 · 依作者所立账本 · Lean: ${inter.lean_anchor}`,
               ),
             );
           }
@@ -4641,6 +4734,8 @@ export function createWen4WorkbenchController({
             `判词 (非核检查): ${res.overall_verdict}${res.engine_verdict !== undefined && res.engine_verdict !== res.overall_verdict ? ` · 引擎原判 ${res.engine_verdict}` : ''}${res.error_code ? ` [${res.error_code}]` : ''}\n` +
             `语义轨 (JS 源文分析): ${sa.semantic_track}\n` +
             `定理名: ${sa.theorem_names.length > 0 ? sa.theorem_names.join(', ') : '(无)'}\n` +
+            `${res.unread_clauses?.length ? `未读之句: ${res.unread_clauses.join(' / ')}\n` : ''}` +
+            `${res.unchecked_claims?.length ? `证明未核: ${res.unchecked_claims.join('、')}\n` : ''}` +
             `四壁 (只言壁，不言成立): ${sa.guitu_error ? '归图未锚定' : sa.pure_s1_walls ? '纯理 S1' : (sa.uses_host_analysis ? '目标可能提及归图宿主桥' : '含 S2/S3/U/Eff 或无定理')}\n` +
             `形式化 (保真台账): ${(sa.theorem_fidelity ?? []).length > 0 ? sa.theorem_fidelity.map((t) => `${t.name} ${t.label_zh}`).join('; ') : '(无定理)'}`,
         ),
@@ -4650,22 +4745,24 @@ export function createWen4WorkbenchController({
     const f7Box = getEl('w4-f7-panel');
     if (f7Box) {
       f7Box.replaceChildren();
-      const f7 = res.f7_report ?? evaluateF7CalculusPanel(callOp, state.sessionResult?.source ?? '');
+      const f7 = res.f7_report ?? evaluateF7CalculusPanel(callOp);
       f7Box.append(
         el(
           doc,
           'div',
-          { class: 'w4-badge is-ok' },
-          `F7 计算源: ${f7.source_mode} · 零浮点 BigRat`,
+          { class: f7.all_as_expected ? 'w4-badge is-ok' : 'w4-badge is-warn' },
+          `F7 固定自测（与左侧源文无关）: ${f7.source_mode}`,
         ),
         el(
           doc,
           'div',
           { class: 'w4-kv-row' },
-          `导(微分环): sym=${f7.diff_ring.symbolic_deriv_val} · 对偶=${f7.diff_ring.eq_verified ? '同' : '异'} [${f7.diff_ring.verdict}]\n` +
-            `指([0,1]) 外扩有理夹逼: [${f7.exp_bracket.lo}, ${f7.exp_bracket.hi}] [${f7.exp_bracket.verdict}]\n` +
-            `重叠加项 [1/4,3/4] vs [1/2,1]: ${f7.overlap_compare.verdict} (${f7.overlap_compare.subcode})\n` +
-            `取对([0,1]) 域护栏: ${f7.domain_guard.verdict} (${f7.domain_guard.error_code})`,
+          [
+            ['导(微分环)', f7.diff_ring, () => `sym=${f7.diff_ring.symbolic_deriv_val} · 对偶=同`],
+            ['指([0,1]) 外扩有理夹逼', f7.exp_bracket, () => `[${f7.exp_bracket.lo}, ${f7.exp_bracket.hi}]`],
+            ['重叠比较 [1/4,3/4] vs [1/2,1]', f7.overlap_compare, () => f7.overlap_compare.subcode],
+            ['取对([0,1]) 域护栏', f7.domain_guard, () => f7.domain_guard.error_code],
+          ].map(([label, item, detail]) => `${label}: ${item.verdict} (${item.reason ?? detail()})`).join('\n'),
         ),
       );
     }
@@ -4697,7 +4794,7 @@ export function createWen4WorkbenchController({
       witnessBox.replaceChildren();
       if (res.error_code) {
         witnessBox.append(
-          el(doc, 'div', { class: 'w4-tree-node is-bei' }, `精确阻断码: ${res.error_code} (首违例字位 #${res.first_unreasonable_idx + 1})`),
+          el(doc, 'div', { class: 'w4-tree-node is-bei' }, `精确阻断码: ${res.error_code} (首违例字位 ${res.first_unreasonable_idx >= 0 ? `#${res.first_unreasonable_idx + 1}` : '未给'})`),
         );
       }
       if (res.fiber_split_witness) {
@@ -4719,7 +4816,7 @@ export function createWen4WorkbenchController({
         }
       }
       if (!res.error_code && !res.fiber_split_witness && !res.holonomy_loop) {
-        witnessBox.append(el(doc, 'div', { class: 'w4-kv-row' }, '当前无逻辑悖谬或环路扭结反例。'));
+        witnessBox.append(el(doc, 'div', { class: 'w4-kv-row' }, '本页未检出反例；未检出不等于没有。'));
       }
     }
 
@@ -4733,12 +4830,12 @@ export function createWen4WorkbenchController({
             doc,
             'div',
             { class: 'w4-kv-row' },
-            `F5 零浮点有理核验: 独立张量秩亏=${res.f5_report.rank1_defect_indep} · 相关耦合秩亏=${res.f5_report.rank1_defect_corr}\n` +
+            `固定原例「混并硬币」，数值写在页内，非由引擎核验: 独立张量秩亏=${res.f5_report.rank1_defect_indep} · 相关耦合秩亏=${res.f5_report.rank1_defect_corr}\n` +
               `有理贝叶斯逆推 P(左正|右正): 独立=${res.f5_report.bayes_recover_indep} vs 相关=${res.f5_report.bayes_recover_corr}`,
           ),
         );
       } else {
-        f5Box.append(el(doc, 'div', { class: 'w4-kv-row' }, 'F5 有理单形窗：载入含「混 / 并」语料（如「混并硬币」）即展开精确分数分布图。'));
+        f5Box.append(el(doc, 'div', { class: 'w4-kv-row' }, 'F5 有理单形窗：只有「混并硬币」原例附固定分布图；其他语料本页不算。'));
       }
     }
   }
@@ -4755,7 +4852,7 @@ export function createWen4WorkbenchController({
         }
         for (const ri of res.retired_intervals) {
           chronBox.append(
-            el(doc, 'div', { class: 'w4-tree-node is-pass' }, `[退 · 历史区间封存] ${ri.target} @ ${ri.epoch} (${ri.note})`),
+            el(doc, 'div', { class: 'w4-tree-node' }, `[退 · 历史区间封存] ${ri.target} @ ${ri.epoch} (${ri.note})`),
           );
         }
       }
@@ -5049,7 +5146,7 @@ export function createWen4WorkbenchController({
     const transitions = state.sessionResult?.transitions;
     if (!srcEl || !Array.isArray(transitions) || !transitions.length) return;
     const caret = Number(srcEl.selectionStart ?? 0);
-    const hitIdx = transitions.findIndex((t) => caret >= t.utf8_span[0] && caret <= t.utf8_span[1]);
+    const hitIdx = transitions.findIndex((t) => t.char_span && caret >= t.char_span[0] && caret <= t.char_span[1]);
     if (hitIdx !== -1 && hitIdx !== state.cursorIdx) {
       selectGlyphIndex(hitIdx);
     }
@@ -5304,7 +5401,7 @@ export function createWen4WorkbenchController({
     });
     getEl('w4-f7-eval-btn')?.addEventListener('click', () => {
       if (!state.sessionResult) return;
-      state.sessionResult.f7_report = evaluateF7CalculusPanel(callOp, getEl('w4-source')?.value ?? '');
+      state.sessionResult.f7_report = evaluateF7CalculusPanel(callOp);
       renderTopRightVerification(state.sessionResult);
     });
     getEl('w4-walk-loop-btn')?.addEventListener('click', () => {

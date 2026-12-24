@@ -45,6 +45,11 @@ function appendCopyLean4Block(wrap, leanText, title = '0-Axiom Lean 4 Export') {
   wrap.append(hdr, el('pre', { class: 'lean-export' }, leanText));
 }
 
+/** Only a verdict known to be positive is green. An unknown word is not. */
+function isPositiveVerdict(verdict) {
+  return /^(ACCEPTED|PASSED|PROVED|VERIFIED)(_|$)/.test(verdict) || verdict === '定';
+}
+
 function renderMirrorKernelCard(title, verdict) {
   const ok = Boolean(verdict?.ok);
   const card = el('div', { class: `dual-mirror-card ${ok ? 'is-ok' : 'is-bad'}` });
@@ -584,18 +589,18 @@ function renderGuardView(container, result) {
   wrap.append(makeThreeRegisterHeader(result));
   const verdict = String(result.verdict ?? 'UNDECIDED_BOUNDED');
   const isBad = /^(REFUTED|OBSTRUCTED|REJECTED|E-|COMPILE_ERROR|FIREWALL_BLOCKED)/i.test(verdict);
-  const isNeutral = verdict === 'UNDECIDED_UNMAPPED_YET';
+  const isGood = isPositiveVerdict(verdict);
   const badges = el('div', { class: 'badges' });
   badges.append(
-    el('span', { class: isBad ? 'badge bad' : (isNeutral ? 'badge' : 'badge ok') }, `Verdict: ${verdict}`),
+    el('span', { class: isBad ? 'badge bad' : (isGood ? 'badge ok' : 'badge') }, `Verdict: ${verdict}`),
     el('span', { class: result.stratum === 'S3' || result.stratum === 'U' ? 'badge bad' : 'badge ok' }, `Stratum: ${result.stratum ?? 'S2'}`),
     el('span', { class: 'badge ok' }, result.overall_certification ?? 'NEVER_CERTIFIED_BY_FINITE_LOGS'),
     el('span', { class: 'badge' }, `Schema: ${result.schema_version ?? 'daoli-obs-v1'}`),
   );
   if (result.wasm_check?.executed) {
     const wc = result.wasm_check;
-    const wVerdict = wc.result?.verdict ?? wc.result?.status ?? 'CHECKED';
-    badges.append(el('span', { class: wVerdict === 'REFUTED' || wc.result?.ok === false ? 'badge bad' : 'badge ok' }, `${wc.engine} Op ${wc.op}: ${wVerdict}`));
+    const wVerdict = wc.result?.verdict ?? wc.result?.status ?? 'NO VERDICT';
+    badges.append(el('span', { class: wVerdict === 'REFUTED' || wc.result?.ok === false ? 'badge bad' : (isPositiveVerdict(String(wVerdict)) ? 'badge ok' : 'badge warn') }, `${wc.engine} Op ${wc.op}: ${wVerdict}`));
   }
   wrap.append(badges);
 
@@ -644,7 +649,7 @@ export function renderTraceLineageTimeline(container, result) {
   const anchors = Array.isArray(trace.lean_anchors) ? trace.lean_anchors : [];
   const fw2Locked = stratum === 'S3' || stratum === 'U' || (Array.isArray(obj.normative_offers) && obj.normative_offers.length > 0);
   topBadges.append(
-    el('span', { class: isBad ? 'badge bad' : (verdict === 'UNDECIDED' ? 'badge' : 'badge ok') }, `Verdict: ${verdict}`),
+    el('span', { class: isBad ? 'badge bad' : (isPositiveVerdict(verdict) ? 'badge ok' : 'badge') }, `Verdict: ${verdict}`),
     el('span', { class: 'badge' }, `Schema: ${trace.schema ?? 'daoli-trace-v1'} → ${trace.base_obs_schema ?? 'daoli-obs-v1'}`),
     el('span', { class: stratum === 'S3' || stratum === 'U' ? 'badge bad' : 'badge ok' }, `Stratum: ${stratum}`),
     el('span', { class: 'badge' }, `Source: ${trace.source_mode ?? 'object_tracer'}`),
@@ -772,7 +777,7 @@ export function renderTraceLineageTimeline(container, result) {
 
     // Dim 1: LossLedger / 界盲
     const dim1Alert = Boolean(fiber.quotient_blindness_witnessed || fiber.fate === 'PROJECTED' || fiber.fate === 'SEVERED');
-    const dim1 = el('div', { class: `trace-dim-box${dim1Alert ? ' is-alert' : (fiber.fate === 'OPEN_LOCUS' ? ' is-open' : ' is-ok')}` });
+    const dim1 = el('div', { class: `trace-dim-box${dim1Alert ? ' is-alert' : (!fiber.fate || fiber.fate === 'OPEN_LOCUS' ? ' is-open' : ' is-ok')}` });
     dim1.append(
       el('div', { class: 'trace-dim-title' }, 'Dim 1 · Fiber / LossLedger / 界盲'),
       el('div', { class: 'trace-kv' }, `action: ${fiber.fiber_action ?? '?'} · fate: ${fiber.fate ?? '?'}`),
@@ -810,7 +815,7 @@ export function renderTraceLineageTimeline(container, result) {
 
     // Dim 3: χ_t + exact "p/q" Reserve/Headroom + AG EF / 自盲吸锁
     const dim3Alert = Boolean(flow.depleted || future.self_sealing_detected || future.branch === 'captured_basin' || oplax.chi_tag === 'OPLAX_COLLAPSED');
-    const dim3 = el('div', { class: `trace-dim-box${dim3Alert ? ' is-alert' : ' is-ok'}` });
+    const dim3 = el('div', { class: `trace-dim-box${dim3Alert ? ' is-alert' : (step.support_flow && step.open_future && step.oplax_seam ? ' is-ok' : ' is-open')}` });
     dim3.append(
       el('div', { class: 'trace-dim-title' }, 'Dim 3 · χ_t / SupportFlow / AG EF · 自盲吸锁'),
       el('div', { class: 'trace-kv' }, `χ_t: ${oplax.chi_tag ?? 'NOT_APPLICABLE'} · BC: ${Boolean(oplax.beck_chevalley_holds)} · χ⁻¹: ${Boolean(oplax.chi_inv_admissible)} (|F|: ${oplax.fiber_cardinality_before ?? '?'}→${oplax.fiber_cardinality_after ?? '?'})`),
@@ -827,7 +832,7 @@ export function renderTraceLineageTimeline(container, result) {
     const stepStratum = String(taint.step_stratum ?? stratum);
     const stepAnchors = Array.isArray(taint.lean_anchors) ? taint.lean_anchors : [];
     const dim4Alert = stepStratum === 'S3' || stepStratum === 'U';
-    const dim4 = el('div', { class: `trace-dim-box${dim4Alert ? ' is-alert' : (taint.has_unmapped_yet ? ' is-open' : ' is-ok')}` });
+    const dim4 = el('div', { class: `trace-dim-box${dim4Alert ? ' is-alert' : (taint.has_unmapped_yet || !taint.step_stratum ? ' is-open' : ' is-ok')}` });
     dim4.append(
       el('div', { class: 'trace-dim-title' }, 'Dim 4 · Taint (S1/S2/S3/U + 依然未知)'),
       el('div', { class: 'trace-kv' }, `step_stratum: ${stepStratum} · unmapped_yet: ${Boolean(taint.has_unmapped_yet)}`),
@@ -852,12 +857,12 @@ export function renderTraceLineageTimeline(container, result) {
     // Dim 5: 界外: 依然未知 & Ker(π_model) -> 拓界 widening
     const dim5Alert = Boolean(monitor.ker_pi_model_collision || monitor.ville_crossed || monitor.stop_verbal_refinement);
     const dim5Open = Boolean(monitor.has_open_locus || (Array.isArray(monitor.unmapped_slots) && monitor.unmapped_slots.length));
-    const dim5 = el('div', { class: `trace-dim-box${dim5Alert ? ' is-alert' : (dim5Open ? ' is-open' : ' is-ok')}` });
+    const dim5 = el('div', { class: `trace-dim-box${dim5Alert ? ' is-alert' : (dim5Open || !step.boundary_and_monitor ? ' is-open' : ' is-ok')}` });
     const addedObs = Array.isArray(monitor.added_observables) ? monitor.added_observables : [];
     const stepUnmapped = Array.isArray(monitor.unmapped_slots) ? monitor.unmapped_slots : [];
     dim5.append(
       el('div', { class: 'trace-dim-title' }, 'Dim 5 · 界外 / Ker(π_model) → 拓界'),
-      el('div', { class: 'trace-kv' }, `${monitor.boundary_marker ?? '界外: 依然未知'} · status: ${monitor.epistemic_status ?? 'mapped'}${stepUnmapped.length ? ` [${stepUnmapped.join(', ')}]` : ''}`),
+      el('div', { class: 'trace-kv' }, `${monitor.boundary_marker ?? '界外: 依然未知'} · status: ${monitor.epistemic_status ?? 'not reported'}${stepUnmapped.length ? ` [${stepUnmapped.join(', ')}]` : ''}`),
       el('div', { class: 'trace-kv' }, `wall: ${monitor.wall_tag ?? 'NONE'} · attr: ${monitor.attribution ?? '-'}`),
       el('div', { class: 'trace-kv' }, `ville_crossed: ${Boolean(monitor.ville_crossed)}${monitor.wealth_rat ? ` · wealth: ${monitor.wealth_rat}` : ''}${monitor.offending_observable ? ` · obs: ${monitor.offending_observable}` : ''}`),
       el('div', { class: 'trace-kv' }, `Ker(π_model) collision: ${Boolean(monitor.ker_pi_model_collision)} · stop_verbal_refinement: ${Boolean(monitor.stop_verbal_refinement)}`),
@@ -877,8 +882,8 @@ export function renderTraceLineageTimeline(container, result) {
     wrap.append(el('div', { class: 'viz-title' }, 'Dual-Verification Receipts (Op 14 / daoli-kernel v1.1)'));
     const rBadges = el('div', { class: 'badges' });
     if (op14Receipt) {
-      rBadges.append(el('span', { class: op14Receipt.ok === false ? 'badge bad' : 'badge ok' },
-        `Op 14: ${op14Receipt.status ?? op14Receipt.verdict ?? 'CHECKED'}${op14Receipt.steps_folded !== undefined ? ` (${op14Receipt.steps_folded} steps folded)` : ''}`));
+      rBadges.append(el('span', { class: op14Receipt.ok === false ? 'badge bad' : (op14Receipt.ok === true ? 'badge ok' : 'badge warn') },
+        `Op 14: ${op14Receipt.status ?? op14Receipt.verdict ?? 'NO VERDICT'}${op14Receipt.steps_folded !== undefined ? ` (${op14Receipt.steps_folded} steps folded)` : ''}`));
       if (op14Receipt.dcert_len) rBadges.append(el('span', { class: 'badge ok' }, `Op 14 DCERT: ${op14Receipt.dcert_len} B`));
     }
     if (trace.dcert_receipt) {
@@ -1509,7 +1514,7 @@ export function renderVisual(container, tab, result, context = {}) {
   else if (tab === 'audit') {
     const wrap = el('div', { class: 'infoview' });
     wrap.append(makeThreeRegisterHeader(result));
-    wrap.append(el('span', { class: result.verdict === 'REFUTED' ? 'badge bad' : 'badge ok' }, `Audit: ${result.verdict ?? 'CHECKED'}`));
+    wrap.append(el('span', { class: result.verdict === 'REFUTED' || result.ok === false ? 'badge bad' : (isPositiveVerdict(String(result.verdict ?? '')) ? 'badge ok' : 'badge warn') }, `Audit: ${result.verdict ?? 'NO VERDICT'}`));
     container.append(wrap);
   }
   else if (tab === 'monitor') renderMonitorChart(container, result);

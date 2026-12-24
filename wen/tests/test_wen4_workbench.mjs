@@ -307,27 +307,28 @@ function runFiveGenresAndTimeTravelChecks(html, kangxiSpec, fidelityLedger) {
   // Test all 5 genres + Wave 1-4 + Syntax Combinators & `喻` across 18 presets
   // `verdictSub` is what the page shows given the statement-fidelity ledger: a preset with a
   // sentence the checked path reports as not yet formalised never reads 定, whatever the
-  // engine says (`engineSub`). `pureS1` is about walls only; `fidelity` is the ledger's word.
+  // engine says (`engineSub`). Offline, no engine checks a proof, so only the replayed c08 is 定.
+  // `pureS1` is about walls only; `fidelity` is the ledger's word.
   const NYF = 'not_yet_formalised';
   const CHK = 'checks_the_written_sentence';
   const NIL = 'not_in_ledger';
   const expectedChecks = [
-    { id: 'c01', title: '器守不竭', verdictSub: '尚未形式化', engineSub: '定', pureS1: true, fidelity: [NYF] },
-    { id: 'c05', title: '理二述理一', verdictSub: '尚未形式化', engineSub: '定', pureS1: true, fidelity: [NYF] },
+    { id: 'c01', title: '器守不竭', verdictSub: '尚未形式化', engineSub: '证明未经核检查', pureS1: true, fidelity: [NYF] },
+    { id: 'c05', title: '理二述理一', verdictSub: '尚未形式化', engineSub: '证明未经核检查', pureS1: true, fidelity: [NYF] },
     { id: 'c08', title: '更相减损运', verdictSub: '定', engineSub: '定', pureS1: false, fidelity: [] },
-    { id: 'c09', title: '算器历步', verdictSub: '定', engineSub: '定', pureS1: false, fidelity: [CHK] },
-    { id: 'c10', title: '长平绝粮纪', verdictSub: '闭', engineSub: '闭', pureS1: false, fidelity: [] },
-    { id: 'c11', title: '寒驿共炉', verdictSub: '定', engineSub: '定', pureS1: false, fidelity: [] },
-    { id: 'c13', title: '拿之五态', verdictSub: '五态完备', engineSub: '五态完备', pureS1: false, fidelity: [] },
-    { id: 'c13b', title: 'α-同构零故事词', verdictSub: '五态完备', engineSub: '五态完备', pureS1: false, fidelity: [] },
-    { id: 'c14', title: '混并硬币', verdictSub: '尚未形式化', engineSub: '定', pureS1: true, fidelity: [NYF] },
-    { id: 'c16', title: '对偶三律', verdictSub: '尚未形式化', engineSub: '定', pureS1: true, fidelity: [NYF, NYF, NYF] },
-    { id: 'c17', title: '夹逼与取对', verdictSub: '尚未形式化', engineSub: '定', pureS1: true, fidelity: [NYF] },
-    { id: 'c18', title: '平滑下降桥', verdictSub: '尚未形式化', engineSub: '定', pureS1: false, fidelity: [NYF] },
-    { id: 'c19', title: '复合链式导', verdictSub: '定', engineSub: '定', pureS1: true, fidelity: [CHK, CHK, CHK, CHK] },
-    { id: 'c20', title: '先隔互饲录', verdictSub: '尚未形式化', engineSub: '定', pureS1: true, fidelity: [NYF] },
-    { id: 'c21', title: '量子扰测录', verdictSub: '尚未形式化', engineSub: '定', pureS1: true, fidelity: [NYF] },
-    { id: 'c24', title: '瓷杯开温维', verdictSub: '尚未形式化', engineSub: '定', pureS1: true, fidelity: [NYF] },
+    { id: 'c09', title: '算器历步', verdictSub: '证明未经核检查', engineSub: '证明未经核检查', pureS1: false, fidelity: [CHK] },
+    { id: 'c10', title: '长平绝粮纪', verdictSub: '未（纪年未核', engineSub: '未（纪年未核', pureS1: false, fidelity: [] },
+    { id: 'c11', title: '寒驿共炉', verdictSub: '未（', engineSub: '未（', pureS1: false, fidelity: [] },
+    { id: 'c13', title: '拿之五态', verdictSub: '未（仅源文分析', engineSub: '未（仅源文分析', pureS1: false, fidelity: [] },
+    { id: 'c13b', title: 'α-同构零故事词', verdictSub: '未（仅源文分析', engineSub: '未（仅源文分析', pureS1: false, fidelity: [] },
+    { id: 'c14', title: '混并硬币', verdictSub: '尚未形式化', engineSub: '证明未经核检查', pureS1: true, fidelity: [NYF] },
+    { id: 'c16', title: '对偶三律', verdictSub: '尚未形式化', engineSub: '证明未经核检查', pureS1: true, fidelity: [NYF, NYF, NYF] },
+    { id: 'c17', title: '夹逼与取对', verdictSub: '尚未形式化', engineSub: '证明未经核检查', pureS1: true, fidelity: [NYF] },
+    { id: 'c18', title: '平滑下降桥', verdictSub: '尚未形式化', engineSub: '证明未经核检查', pureS1: false, fidelity: [NYF] },
+    { id: 'c19', title: '复合链式导', verdictSub: '证明未经核检查', engineSub: '证明未经核检查', pureS1: true, fidelity: [CHK, CHK, CHK, CHK] },
+    { id: 'c20', title: '先隔互饲录', verdictSub: '尚未形式化', engineSub: '证明未经核检查', pureS1: true, fidelity: [NYF] },
+    { id: 'c21', title: '量子扰测录', verdictSub: '尚未形式化', engineSub: '证明未经核检查', pureS1: true, fidelity: [NYF] },
+    { id: 'c24', title: '瓷杯开温维', verdictSub: '尚未形式化', engineSub: '未（仅源文分析', pureS1: true, fidelity: [NYF] },
     { id: 'syntax', title: '虚词算子其歧义', verdictSub: '缺', engineSub: '缺', pureS1: false, fidelity: [NIL, NIL] },
     { id: 'yu', title: '连续介质契裂双账', verdictSub: '悖', engineSub: '悖', pureS1: false, fidelity: [NIL, NIL] },
   ];
@@ -366,7 +367,7 @@ function runFiveGenresAndTimeTravelChecks(html, kangxiSpec, fidelityLedger) {
     // Verify lossless sequential `commit_delta` digest chain & FrameAssertion across 100% of glyphs
     for (let i = 0; i < res.transitions.length; i += 1) {
       const tr = res.transitions[i];
-      assert.equal(tr.frame_verified, true, `FrameAssertion failed at ${item.id} step ${i}`);
+      assert.equal(tr.frame_verified, null, `${item.id} step ${i}: the JS reader checks no frame`);
       assert.ok(tr.delta_phi && tr.delta_info && tr.delta_change && tr.delta_zi, `Missing 4 accounts at step ${i}`);
       if (i > 0) {
         assert.equal(
@@ -381,7 +382,7 @@ function runFiveGenresAndTimeTravelChecks(html, kangxiSpec, fidelityLedger) {
         (t) => (t.glyph === '立开维曰' || t.glyph === '开维') && t.delta_change?.stage_morph,
       );
       assert.ok(stageTr, 'Preset c24 must emit stage_morph transition');
-      assert.equal(stageTr.delta_change.stage_morph.promoted_s1, true);
+      assert.equal(stageTr.delta_change.stage_morph.promoted_s1, null, 'offline: the gluing was not checked');
     }
   }
 
@@ -395,8 +396,8 @@ function runFiveGenresAndTimeTravelChecks(html, kangxiSpec, fidelityLedger) {
   doc.getElementById('w4-preset-c16').dispatch('click');
   doc.getElementById('w4-f7-eval-btn').dispatch('click');
   const f7Text16 = doc.collectText(doc.getElementById('w4-f7-panel'));
-  assert.ok(f7Text16.includes('导(微分环)') && f7Text16.includes('INTERVAL_OVERLAP_UNSEPARATED'));
-  assert.ok(f7Text16.includes('DOMAIN_GUARD_NONPOS_LN'));
+  assert.ok(f7Text16.includes('导(微分环): 未') && f7Text16.includes('固定自测'));
+  assert.doesNotMatch(f7Text16, /: 定|INTERVAL_UNRESOLVED|DOMAIN_GUARD_NONPOS_LN|sym=/, 'no Seed: no F7 result may be shown');
 
   doc.getElementById('w4-preset-c18').dispatch('click');
   const c18Res = ctrl.state.sessionResult;
@@ -545,10 +546,10 @@ function runFiveGenresAndTimeTravelChecks(html, kangxiSpec, fidelityLedger) {
 
   doc.getElementById('w4-cursor-slider').value = String(healIdx);
   doc.getElementById('w4-cursor-slider').dispatch('input');
-  assert.ok(doc.collectText(doc.getElementById('w4-acc-phi')).includes('闭'), 'At 闭蕴 cursor, ΔΦ must update to 闭');
+  assert.ok(doc.collectText(doc.getElementById('w4-acc-phi')).includes('相容裁决: 未'), 'The word 闭蕴 alone does not settle ΔΦ');
   assert.ok(
-    doc.collectText(doc.getElementById('w4-acc-zi')).includes('动振荡屏蔽'),
-    'At 闭蕴 cursor, Δ子 must show green DYNAMIC_OSCILLATION_SHIELDED',
+    !doc.collectText(doc.getElementById('w4-acc-zi')).includes('动振荡屏蔽'),
+    'Offline, Δ子 must not claim a shield nobody checked',
   );
 
   // Verify `I × 临` FocusStack card on `syntax` preset (tie -> E-WEN4-PRONOUN-AMBIG)
@@ -600,7 +601,7 @@ function runFiveGenresAndTimeTravelChecks(html, kangxiSpec, fidelityLedger) {
   // Verify Wave 1 (`c20`: 先/隔/互饲) & Wave 2 (`c21`: 对易/扰测/换位/序守/溯复)
   doc.getElementById('w4-preset-c20').dispatch('click');
   const res20 = ctrl.state.sessionResult;
-  assert.ok(res20.transitions.some((t) => t.glyph === '判隔曰' && t.delta_phi.verdict === '定'));
+  assert.ok(res20.transitions.some((t) => t.glyph === '判隔曰' && t.delta_phi.verdict === '未'));
   assert.ok(res20.transitions.some((t) => t.glyph === '判隔曰' && t.delta_phi.verdict === '悖'));
   assert.ok(res20.transitions.some((t) => t.glyph === '互饲曰' && t.delta_phi.verdict === '逾'));
 
@@ -637,13 +638,13 @@ function runZoomSpanAndAlphaInvarianceChecks(html, kangxiSpec) {
   assert.equal(calls13.length, 7, `Expected 7 invocations of 拿 in C13, got ${calls13.length}`);
   const verdicts13 = calls13.map((t) => `${t.delta_phi.verdict}:${t.delta_phi.error_code ?? ''}:${t.delta_phi.yuan_s3_alert}`);
   assert.deepEqual(verdicts13, [
-    '定::false',
+    '未::false',
     '缺:MISSING_CLOSURE_MEDIATOR:false',
-    '定::false',
-    '逾:SCALE_BOUND_EXCEEDED:false',
+    '未::false',
+    '未::false',
     '悖:ORTHOGONAL_DOMAIN_EMPTY:false',
-    '定::false',
-    '定::true',
+    '未::false',
+    '未::true',
   ]);
 
   const res13b = ctrl.loadPreset('c13b');
@@ -664,17 +665,17 @@ function runZoomSpanAndAlphaInvarianceChecks(html, kangxiSpec) {
   assert.equal(activeTr.zoom_span.has_subtape, true);
   assert.ok(activeTr.zoom_span.unfold_rank >= 2, '拿 refines 持, so unfold_rank >= 2');
   assert.ok(activeTr.zoom_span.subtape.length >= 3, 'ZoomSpan subtape must expose underlying L0 micro-frames');
-  assert.equal(activeTr.zoom_span.closure_identity_verified, true, 'ZoomClosure identity compose(subtape) == Δ_拿 must hold');
+  assert.equal(activeTr.zoom_span.closure_identity_verified, null, 'offline: the subtape is an outline, its composition is not checked');
 
   const subtapeText = doc.collectText(doc.getElementById('w4-zoom-subtape'));
-  assert.ok(subtapeText.includes('ZoomClosure 复合恒等: PASS') && subtapeText.includes('[L0#1]'));
+  assert.ok(subtapeText.includes('ZoomClosure 复合恒等: 未核') && subtapeText.includes('[L0#1]'));
 
   // Test runtime `探蕴动态长叶 (+Refines)` appending a new leaf to `PrecondNode` DAG without modifying L0
   doc.getElementById('w4-grow-refines-btn').dispatch('click');
   const phiAfterGrow = doc.collectText(doc.getElementById('w4-acc-phi'));
   assert.ok(phiAfterGrow.includes('探蕴动态长叶'), 'Runtime Refines leaf must appear in ΔΦ PrecondNode DAG');
 
-  console.log('PASS [3/6] Anti-Cyc C13<->C13b α-invariance (all 5 outcomes) & ZoomSpan L1->L0 micro-frame drilldown');
+  console.log('PASS [3/6] Anti-Cyc C13<->C13b α-invariance (every outcome) & ZoomSpan L1->L0 micro-frame drilldown');
 }
 
 function runRadicalLensAndTamperIsolationChecks(html, kangxiSpec) {
@@ -1242,8 +1243,10 @@ async function runWasmAdapterAndLiveBinaryChecks(html, kangxiSpec) {
     if (op === 10) {
       op10Called = true;
       return new TextEncoder().encode(JSON.stringify({
+        ok: true,
         overall_verdict: '定 (WASM 实时核验)',
         canon_version: req.canon,
+        frames: [{ glyph: '立', utf8_span: [0, 3], verdict: '定' }],
       }));
     }
     return new TextEncoder().encode('{}');
@@ -1292,7 +1295,13 @@ async function runWasmAdapterAndLiveBinaryChecks(html, kangxiSpec) {
     (t) => (t.glyph === '立开维曰' || t.glyph === '开维') && t.delta_change?.stage_morph,
   );
   assert.ok(liveStageTr, 'Live WASM c24 must emit stage_morph transition');
-  assert.equal(liveStageTr.delta_change.stage_morph.promoted_s1, true);
+  // The text asserts its gluing; the engine did not check it.
+  assert.equal(liveStageTr.delta_change.stage_morph.promoted_s1, false);
+  // A program that halts does not lift a 缺 found in another sentence.
+  const halted = evaluateWen4Session(WEN4_PRESETS.c08.source, { callOp: liveCallOp });
+  assert.match(halted.overall_verdict, /^定/);
+  const alsoOpen = evaluateWen4Session(`${WEN4_PRESETS.c08.source}\n对易曰横旋与纵旋。`, { callOp: liveCallOp });
+  assert.doesNotMatch(alsoOpen.overall_verdict, /^定/);
   const liveC13 = liveCtrl.loadPreset('c13');
   const liveZoomIdx = liveC13.transitions.findIndex((t) => t.zoom_span?.has_subtape);
   assert.ok(liveZoomIdx >= 0, 'Live WASM c13 must expose compound L1 ZoomSpan frame');
@@ -1319,7 +1328,7 @@ async function runWasmAdapterAndLiveBinaryChecks(html, kangxiSpec) {
   assert.equal(op17.stable, true);
   assert.deepEqual(op17.fixed_point, ['9/5', '8/5']);
 
-  const op18 = liveCallOp(18, { mode: 'luders_measure', rho: 'plus' });
+  const op18 = liveCallOp(18, { mode: 'luders_measure', rho: 'plus', proj0: 'P0', proj1: 'P1' });
   assert.equal(op18.ok, true, 'Live WASM Op 18 luders_measure must succeed');
   assert.equal(op18.includes_measurement_backaction, true);
   assert.equal(op18.disturbed, true);
