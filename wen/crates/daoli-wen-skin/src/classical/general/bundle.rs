@@ -59,6 +59,8 @@ pub struct StatedThing {
     pub says: String,
     /// It is a proposition taken to hold, not a thing spoken of.
     pub premise: bool,
+    /// Not everything has one: it is a premise, or a thing of a kind that could be empty.
+    pub granted: bool,
 }
 
 /// What one statement took from what its chapter states.
@@ -77,6 +79,8 @@ pub struct CarryNote {
     pub restates: Option<String>,
     /// A 例曰 by which all its premises can hold together, if the chapter has one.
     pub shown_by: Option<String>,
+    /// Something posited without a proof that it rests on, near or far.
+    pub posited: Option<String>,
 }
 
 /// One kernel-admitted, dual-edition-verified chapter inside a [`GeneralBundle`].

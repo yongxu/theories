@@ -108,9 +108,9 @@ pub enum Stmt {
         ty: GenTerm,
         proof: GenTerm,
     },
-    /// `设 名 「出处」 : 型。`: stated for the rest of the chapter.
+    /// `设 甲、乙 「出处」 : 型。`: stated for the rest of the chapter.
     State {
-        name: String,
+        names: Vec<String>,
         source: Option<String>,
         ty: GenTerm,
     },
@@ -1398,12 +1398,23 @@ impl<'a> Parser<'a> {
 
     /// `设 名 「出处」 : 型`
     fn parse_state(&mut self) -> R<Stmt> {
-        let pos = self.pos();
-        let name = self.new_name("所设的名字")?;
-        self.refuse_pattern_word(&name, pos)?;
+        let mut names = Vec::new();
+        loop {
+            let pos = self.pos();
+            let name = self.new_name("所设的名字")?;
+            self.refuse_pattern_word(&name, pos)?;
+            names.push(name);
+            if !self.eat(&GenTok::Pause) {
+                break;
+            }
+        }
         let source = match self.peek() {
             Some(GenTok::Quote(s)) | Some(GenTok::Str(s)) => {
                 let s = s.clone();
+                // It is printed among what the program itself says.
+                if s.contains(['\n', '\r']) {
+                    return self.err("E-GEN-SYNTAX", String::from("出处要写在一行里"));
+                }
                 self.i += 1;
                 Some(s)
             }
@@ -1411,7 +1422,7 @@ impl<'a> Parser<'a> {
         };
         self.expect(&GenTok::Colon, "`:`")?;
         let ty = self.parse_expr_until(&[GenTok::Stop])?;
-        Ok(Stmt::State { name, source, ty })
+        Ok(Stmt::State { names, source, ty })
     }
 
     fn parse_example(&mut self) -> R<Stmt> {

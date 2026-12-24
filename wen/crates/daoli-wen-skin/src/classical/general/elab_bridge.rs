@@ -451,7 +451,28 @@ impl GeneralSession {
     }
 
     fn process_statement(&mut self, draft: &mut ChapterDraft, stmt: Stmt, pos: usize) -> R<()> {
+        let left_behind = self.carry.left_behind(&stmt);
+        let (Some(hint), before) = (left_behind, draft.decls.len()) else {
+            return self.process_written(draft, stmt, pos);
+        };
+        // Ask the kernel right away, so that its refusal comes with the hint.
+        let done = self.process_written(draft, stmt, pos).and_then(|()| match &draft.decls[before..] {
+            [decl] => self.kernel_admits(&draft.decls[..before], decl.clone()).map_err(|e| GeneralError::new("E-GEN-KERNEL", pos, e)),
+            _ => Ok(()),
+        });
+        done.map_err(|e| GeneralError { msg: format!("{}。{hint}", e.msg), ..e })
+    }
+
+    fn process_written(&mut self, draft: &mut ChapterDraft, stmt: Stmt, pos: usize) -> R<()> {
         let Some((stmt, after)) = self.write_out(&draft.decls, stmt, pos)? else { return Ok(()) };
+        let to_bring = after.as_ref().and_then(|a| a.to_bring(self));
+        self.process_plain(draft, stmt, after, pos).map_err(|e| match to_bring {
+            Some(hint) => GeneralError { msg: format!("{}。{hint}", e.msg), ..e },
+            None => e,
+        })
+    }
+
+    fn process_plain(&mut self, draft: &mut ChapterDraft, stmt: Stmt, after: Option<carry::After>, pos: usize) -> R<()> {
         match stmt {
             Stmt::Chapter { .. } | Stmt::State { .. } | Stmt::Example { .. } => unreachable!(),
             Stmt::Import(name) => self.process_import(draft, &name, pos),
@@ -522,7 +543,7 @@ impl GeneralSession {
             }
             Stmt::Def { reach, body_kind, name, univs, walls, params, ty, value } => {
                 let imp_mask: Vec<bool> = params.iter().map(|b| b.implicit).collect();
-                let (decl, omitted) = self.lower_def(
+                let decl = self.lower_def(
                     &draft.decls,
                     reach,
                     body_kind,
@@ -538,14 +559,14 @@ impl GeneralSession {
                 self.record_decl_words(&decl);
                 self.record_implicits(&decl.name, &imp_mask);
                 if let Some(after) = after {
-                    self.carried(draft, after, &decl, &omitted, pos)?;
+                    self.carried(draft, after, &decl, pos)?;
                 }
                 draft.decls.push(decl);
                 Ok(())
             }
             Stmt::Theorem { reach, body_kind, name, univs, walls, params, ty, proof } => {
                 let imp_mask: Vec<bool> = params.iter().map(|b| b.implicit).collect();
-                let (decl, omitted) = self.lower_def(
+                let decl = self.lower_def(
                     &draft.decls,
                     reach,
                     body_kind,
@@ -561,7 +582,7 @@ impl GeneralSession {
                 self.record_decl_words(&decl);
                 self.record_implicits(&decl.name, &imp_mask);
                 if let Some(after) = after {
-                    self.carried(draft, after, &decl, &omitted, pos)?;
+                    self.carried(draft, after, &decl, pos)?;
                 }
                 draft.decls.push(decl);
                 Ok(())
@@ -698,8 +719,6 @@ impl GeneralSession {
         })
     }
 
-    /// Also returns the variables whose type was left out of what people read (all but the
-    /// proof), each with the type that was found.
     #[allow(clippy::too_many_arguments)]
     fn lower_def(
         &self,
@@ -714,10 +733,31 @@ impl GeneralSession {
         ty: GenTerm,
         value: Option<GenTerm>,
         pos: usize,
-    ) -> R<(DeclAst, Vec<(String, Term)>)> {
+    ) -> R<DeclAst> {
+        self.lower_def_asking(prior_decls, reach, body_kind, role, name, univs, walls, params, ty, value, pos, None)
+    }
+
+    /// The same, and answer every question that `carry.rs` left in the text.
+    #[allow(clippy::too_many_arguments)]
+    fn lower_def_asking(
+        &self,
+        prior_decls: &[DeclAst],
+        reach: Reach,
+        body_kind: BodyKind,
+        role: Role,
+        name: DualName,
+        univs: Vec<String>,
+        walls: Vec<WallTag>,
+        params: Vec<GenBinder>,
+        ty: GenTerm,
+        value: Option<GenTerm>,
+        pos: usize,
+        answers: Option<&mut Vec<Answer>>,
+    ) -> R<DeclAst> {
         let mut l = self.build_lowerer(prior_decls)?;
         let mut sc = LowerScope::default();
-        let use_bidir = params.iter().any(|b| l.term_uses_bidir(&sc, &b.ty))
+        let use_bidir = answers.is_some()
+            || params.iter().any(|b| l.term_uses_bidir(&sc, &b.ty))
             || l.term_uses_bidir(&sc, &ty)
             || value.as_ref().is_some_and(|v| l.term_uses_bidir(&sc, v));
 
@@ -733,7 +773,7 @@ impl GeneralSession {
                 Some(v) => Some(l.lower_term(&univs, None, &mut sc, &v, pos)?.0),
                 None => None,
             };
-            let decl = DeclAst {
+            return Ok(DeclAst {
                 reach,
                 role,
                 body: body_kind,
@@ -745,8 +785,7 @@ impl GeneralSession {
                 ty: ty_ast,
                 ctors: Vec::new(),
                 value: val_ast,
-            };
-            return Ok((decl, Vec::new()));
+            });
         }
 
         // Bidirectional meta-assisted lowering (single-declaration `MetaCtx`).
@@ -761,9 +800,6 @@ impl GeneralSession {
                 l.lower_term_bidir(&mut mctx, &univs, None, &mut sc, &b.ty, None, pos)?
             };
             sc.push_u(&b.name, ty_u.clone());
-            if b.ty.is_omitted() {
-                l.omitted.push((sc.names.clone(), ty_u.clone()));
-            }
             param_us.push(ty_u);
         }
         let body_ctx_len = sc.ctx.len();
@@ -774,7 +810,6 @@ impl GeneralSession {
         } else {
             l.lower_term_bidir(&mut mctx, &univs, None, &mut sc, &ty, None, pos)?
         };
-        let read = (role == Role::Lv).then_some(l.omitted.len());
         let val_u = match value {
             Some(v) => {
                 let vu = l.lower_term_bidir(&mut mctx, &univs, None, &mut sc, &v, Some(&ty_u), pos)?;
@@ -789,8 +824,6 @@ impl GeneralSession {
             }
             None => None,
         };
-
-        l.omitted.truncate(read.unwrap_or(usize::MAX));
 
         // Zonk strictly at declaration boundary — fail closed on ANY unsolved meta!
         let mut ast_params = Vec::with_capacity(param_us.len());
@@ -814,16 +847,22 @@ impl GeneralSession {
             }
             None => None,
         };
-
-        let mut found = Vec::with_capacity(l.omitted.len());
-        for (names, ty_u) in core::mem::take(&mut l.omitted) {
-            // What cannot be worked out by itself was not refused above, so nothing rests on it.
-            let Ok(tm) = mctx.zonk_tm_at(&ty_u, names.len() - 1) else { continue };
-            let (name, around) = names.split_last().unwrap();
-            found.push((said(name), l.tm_to_ast(&tm, around, &univs, pos)?));
+        if let Some(answers) = answers {
+            for q in core::mem::take(&mut l.asked) {
+                let mut plain = |t: &UTm, depth: usize| -> R<Term> {
+                    let t = mctx.zonk_tm_at(t, depth).map_err(|e| GeneralError::new(e.code, pos, e.msg))?;
+                    l.tm_to_ast(&t, &q.names[..depth], &univs, pos)
+                };
+                let mut around = Vec::with_capacity(q.names.len());
+                for (at, ty) in q.around.iter().enumerate() {
+                    around.push(Binder { name: q.names[at].clone(), ty: plain(ty, at)? });
+                }
+                let depth = q.names.len();
+                answers.push(Answer { number: q.number, is: plain(&q.is, depth)?, like: plain(&q.like, depth)?, around });
+            }
         }
 
-        let decl = DeclAst {
+        Ok(DeclAst {
             reach,
             role,
             body: body_kind,
@@ -835,8 +874,7 @@ impl GeneralSession {
             ty: ty_ast,
             ctors: Vec::new(),
             value: val_ast,
-        };
-        Ok((decl, found))
+        })
     }
 
     // ------------------------------------------------------------ 推曰 (derived rules + G6 unused hyp check)
@@ -1858,6 +1896,8 @@ impl LowerScope {
 }
 
 struct Lowerer<'v> {
+    /// The questions met so far (`carry::ASK`).
+    asked: Vec<Asked>,
     sem: Sem<'v>,
     table: &'v SkinSideTable,
     rules: &'v BTreeMap<String, DerivedRule>,
@@ -1865,8 +1905,23 @@ struct Lowerer<'v> {
     local_names: BTreeMap<String, LocalTarget>,
     local_items: Vec<ItemNames>,
     local_inductives: u32,
-    /// Each variable whose type was left out, as the last of those in sight, and its type.
-    omitted: Vec<(Vec<String>, UTm)>,
+}
+
+/// `置 问#n : T 为 x; …`: is `x` of the type `T`? `carry.rs` asks, and nothing of it stays.
+struct Asked {
+    number: usize,
+    names: Vec<String>,
+    around: Vec<UTm>,
+    is: UTm,
+    like: UTm,
+}
+
+/// The two types to compare, under the variables `around`.
+struct Answer {
+    number: usize,
+    around: Vec<Binder>,
+    is: Term,
+    like: Term,
 }
 
 fn wrap_pi(doms: &[T], body: T) -> T {
@@ -1893,6 +1948,7 @@ impl<'v> Lowerer<'v> {
         implicits: &BTreeMap<String, Vec<bool>>,
     ) -> Self {
         Self {
+            asked: Vec::new(),
             sem: Sem::new(view),
             table,
             rules,
@@ -1900,7 +1956,6 @@ impl<'v> Lowerer<'v> {
             local_names: BTreeMap::new(),
             local_items: Vec::new(),
             local_inductives: 0,
-            omitted: Vec::new(),
         }
     }
 
@@ -2893,9 +2948,6 @@ impl<'v> Lowerer<'v> {
                         self.lower_term_bidir(mctx, univs, self_ind, sc, &b.ty, None, pos)?
                     };
                     sc.push_u(&b.name, dt.clone());
-                    if b.ty.is_omitted() {
-                        self.omitted.push((sc.names.clone(), dt.clone()));
-                    }
                     u_doms.push(dt);
                 }
                 let res = self.lower_term_bidir(mctx, univs, self_ind, sc, body, None, pos);
@@ -2930,9 +2982,6 @@ impl<'v> Lowerer<'v> {
                     };
                     cur_exp = exp_pi.map(|(_, cod)| cod);
                     sc.push_u(&b.name, dt.clone());
-                    if b.ty.is_omitted() {
-                        self.omitted.push((sc.names.clone(), dt.clone()));
-                    }
                     u_doms.push(dt);
                 }
                 let res = self.lower_term_bidir(mctx, univs, self_ind, sc, body, cur_exp.as_ref(), pos);
@@ -3022,6 +3071,14 @@ impl<'v> Lowerer<'v> {
                     self.propagate_meta_sorts(mctx, sc);
                 }
                 Ok(f_u)
+            }
+            GenTerm::Let { name, ty, val, body } if name.starts_with(carry::ASK) => {
+                let number = name[carry::ASK.len()..].parse().expect("written by `carry.rs`");
+                let like = self.lower_term_bidir(mctx, univs, self_ind, sc, ty, None, pos)?;
+                let var = self.lower_term_bidir(mctx, univs, self_ind, sc, val, None, pos)?;
+                let is = self.infer_utm(mctx, sc, &var, pos)?;
+                self.asked.push(Asked { number, names: sc.names.clone(), around: sc.utys.clone(), is, like });
+                self.lower_term_bidir(mctx, univs, self_ind, sc, body, expected, pos)
             }
             GenTerm::Let { name, ty, val, body } => {
                 let ty_u = if ty.is_omitted() {
@@ -5037,8 +5094,6 @@ impl<'v> Lowerer<'v> {
     }
 }
 
-/// A variable the compiler itself binds under `names`, as it is written. (What
-/// it declares for a check of its own likewise starts with `@`.)
 /// A `改` that no `设` stands behind.
 fn not_stated(what: &[(String, GenTerm)], pos: usize) -> GeneralError {
     let names: Vec<&str> = what.iter().map(|(n, _)| n.as_str()).collect();
@@ -5049,6 +5104,8 @@ fn not_stated(what: &[(String, GenTerm)], pos: usize) -> GeneralError {
     )
 }
 
+/// A variable the compiler itself binds under `names`, as it is written. (What
+/// it declares for a check of its own likewise starts with `@`.)
 fn own_var(names: &[String]) -> String {
     written("", names.len())
 }

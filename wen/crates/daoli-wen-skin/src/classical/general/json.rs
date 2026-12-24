@@ -394,6 +394,8 @@ impl JsonWriter {
         self.push_str(&s.says);
         self.push_key(&mut first, "premise");
         self.push_bool(s.premise);
+        self.push_key(&mut first, "granted");
+        self.push_bool(s.granted);
         self.push_raw("}");
     }
 
@@ -414,6 +416,8 @@ impl JsonWriter {
         self.push_opt_str(n.restates.as_deref());
         self.push_key(&mut first, "shown_by");
         self.push_opt_str(n.shown_by.as_deref());
+        self.push_key(&mut first, "posited");
+        self.push_opt_str(n.posited.as_deref());
         self.push_raw("}");
     }
 

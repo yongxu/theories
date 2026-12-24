@@ -68,7 +68,7 @@ fn what_is_left_unsaid_is_what_one_would_have_written() {
         ("律曰 甲|a : 有鱼 证 := 今有。", format!("律曰 甲|a {premises} : 有鱼 鱼 在 今 证 := 今有。")),
         ("律曰 甲|a : 真 证 := 真立。", format!("律曰 甲|a {premises} : 真 证 := 真立。")),
         (
-            "律曰 甲|a (x : 鱼) : (明年 无鱼) → ¬ (在 (数继 今) x) 证 := λ (无 : 明年 无鱼) (见 : 在 (数继 今) x) => 无 成(x, 见)。",
+            "律曰 甲|a (x : 鱼) : (明年 无鱼) → (今年 (¬ (在 (数继 今) x))) 证 := λ (无 : 明年 无鱼) (见 : 在 (数继 今) x) => 无 成(x, 见)。",
             format!(
                 "律曰 甲|a {premises} (x : 鱼) : (无鱼 鱼 在 (数继 今)) → ¬ (在 (数继 今) x) \
                  证 := λ (无 : 无鱼 鱼 在 (数继 今)) (见 : 在 (数继 今) x) => 无 成(x, 见)。"
@@ -159,11 +159,12 @@ fn a_stretch_that_is_changed_must_change_as_it_reads() {
     refused(&says("明年 (今年 有鱼)"), "再改一次");
     refused(&says("有获 则来年 (有获 则来年 无鱼)"), "再改一次");
     refused(&says("明年 (真 ∧ 真)"), "没有一处说到它");
-    refused(&format!("{FISH}律曰 甲|a (P : 理境) : (明年 (P ∧ 有鱼)) → 真 证 := λ (_ : _) => 真立。"), "不随着改");
+    // Of an arbitrary P there is nothing to mistake.
+    accepted(&format!("{FISH}律曰 甲|a (P : 理境) : (明年 (P ∧ 有鱼)) → 真 证 := λ (_ : _) => 真立。"));
     refused(&says("置 旧 : 理境 为 有鱼; 明年 (旧 ∧ 有鱼)"), "不随着改");
     refused(&says("置 旧 : 鱼 → 理境 为 λ (x : 鱼) => 在 今 x; ∀ (x : 鱼), 明年 (旧 x ∧ 有鱼)"), "不随着改");
     let alias = format!("{FISH}定义 此年|this : 数 := 今。\n");
-    refused(&format!("{alias}律曰 甲|a : (明年 (在 此年 = 在 此年)) → 真 证 := λ (_ : _) => 真立。"), "这一类东西");
+    refused(&format!("{alias}律曰 甲|a : (明年 (在 此年 = 在 此年)) → 真 证 := λ (_ : _) => 真立。"), "同一类东西");
     accepted(&says("置 旧 : 数 为 今; 明年 (有鱼 ∧ (在 旧 = 在 旧))"));
     accepted(&says("∀ (P : 理境), P ∧ (明年 有鱼)"));
 }
@@ -185,7 +186,7 @@ fn only_names_that_stand_and_mean_one_thing() {
     refused(&says("∀ (今 : 数), 今 = 今"), "不能再作变量名");
     refused(&format!("{FISH}设 明 : 数。"), "同一类东西");
     refused("记法 前缀 皆 〔P〕 := ∀ (今 : 数), 〔P〕 今。 设 今 : 数。", "名叫「今」的变量");
-    refused(&format!("{FISH}设 丁 : _。"), "写全");
+    refused(&format!("{FISH}设 丁 : _。"), "要写出来");
     refused(&format!("{FISH}设 丁 : 今。"), "不是一个型");
     refused(&says("改 丑 为 数零; 真"), "「丑」不是");
     refused("律曰 甲|a : (改 今 为 数零; 真) → 真 证 := λ (_ : _) => 真立。", "没有立着「今」");
@@ -227,7 +228,7 @@ fn it_ends_with_the_chapter() {
     accepted(&next(
         "设 今 : 数。 设 兽 : Type 0。 设 见 : 数 → 兽 → 理境。 定义 有兽|has_beast : 理境 := ∃ (x : 兽), 见 今 x。
          记法 前缀 明年 〔P〕 := 改 今 为 数继 (数继 今); 〔P〕。
-         律曰 乙|b : (明年 有兽) → (∃ (x : 兽), 见 (数继 (数继 今)) x) 证 := λ (h : _) => h。",
+         律曰 乙|b : (明年 有兽) → (改 今 为 今; ∃ (x : 兽), 见 (数继 (数继 今)) x) 证 := λ (h : _) => h。",
     ));
     let sign = "设 物 : Type 0。 设 近 : 物 → 物 → 理境。 记法 中缀 〔x〕 邻 〔y〕 := 近 〔x〕 〔y〕。";
     accepted(&format!(
@@ -248,7 +249,7 @@ fn a_refused_text_leaves_nothing_standing() {
 fn the_whole_can_be_read() {
     let ch = chapter(&format!(
         "{FISH}{PREMISES}律曰 甲|a : 有鱼 证 := 今有。 例曰 乙|b : 明年 无鱼 证 := {ONLY_THIS_YEAR}。
-         律曰 丁|d : 有鱼 证 := 甲。 例曰 戊|e (n : 数) : 明年 无鱼 证 := {ONLY_THIS_YEAR}。
+         律曰 丁|d : 有鱼 证 := 甲。 例曰 戊|e (p : 理境) : 明年 无鱼 证 := {ONLY_THIS_YEAR}。
          设 别 「添」 : 有鱼 → 有鱼。 律曰 丙|c : (明年 有鱼) → (明年 有鱼) 证 := λ (h : _) => h。"
     ));
     let note = |name: &str| ch.carried.iter().find(|n| n.name == name).unwrap();
@@ -263,7 +264,7 @@ fn the_whole_can_be_read() {
     assert_eq!((c.restates.as_deref(), c.shown_by.as_deref()), (None, None));
     assert!(c.whole.ends_with(": 有鱼 鱼 在 (数继 今) → 有鱼 鱼 在 (数继 今)。"), "{}", c.whole);
     let shown = render_carried(&ch);
-    for line in ["所论 今 : 数　出处：原文", "前提 未获 : ¬有获 鱼 获 今　出处：没说", "证明没有提到：未获（没说）", "见例 乙"] {
+    for line in ["所论 今 : 数　出处：原文", "前提 未获 : ¬有获 鱼 获 今　出处：没说", "证明没有用到：未获（没说）", "见例 乙"] {
         assert!(shown.contains(line), "{line}\n{shown}");
     }
     assert_eq!(render_carried(&chapter("定义 甲|a : 数 := 数零。")), "");
@@ -279,4 +280,225 @@ fn what_is_printed_compiles_to_the_same() {
     let text = render_chapter_readable(&bundle.chapters[0], sess.notations(), sess.prec()).unwrap();
     let (_, text) = text.split_once("。\n").unwrap();
     assert_eq!(chapter(text).root_hex, bundle.chapters[0].root_hex, "{text}");
+}
+
+/// The laws `short` and `long`, over the same words, say the same.
+fn reads_as(what: &str, params: &str, long: &str) {
+    let law = |params: &str, what: &str| format!("律曰 甲|a {params} : ({what}) → 真 证 := λ (_ : _) => 真立。");
+    same(&format!("{FISH}{}", law("", what)), &format!("{FISH_BY_HAND}{}", law(params, long)));
+}
+
+#[test]
+fn next_year_is_counted_from_the_year_at_hand() {
+    let from = "从所设的「今」算起";
+    refused(&says("∀ (年 : 数), 明年 有鱼"), from);
+    refused(&says("∀ 年, 在 年 = 在 年 ∧ (明年 有鱼)"), from);
+    refused(&says("∀ (年 : 数), (∀ (x : 鱼), 获 年 x) 则来年 无鱼"), from);
+    // 年年, where one may go on from each year.
+    let (fish, params) = ("(鱼 : Type 0) (在 : 数 → 鱼 → 理境)", "(鱼 : Type 0) (在 : 数 → 鱼 → 理境) (今 : 数)");
+    reads_as("∀ (年 : 数), 改 今 为 年; (有鱼 → 明年 有鱼)", fish, "∀ (年 : 数), 有鱼 鱼 在 年 → 有鱼 鱼 在 (数继 年)");
+    reads_as("∀ (年 : 数), 改 今 为 今; 明年 有鱼", params, "∀ (年 : 数), 有鱼 鱼 在 (数继 今)");
+    reads_as("∀ (年 : 数), 改 今 为 数继 今; 有鱼", params, "∀ (年 : 数), 有鱼 鱼 在 (数继 今)");
+    refused(&says("∀ (年 : 数), 改 今 为 年; 明年 (明年 有鱼)"), "再改一次");
+}
+
+#[test]
+fn one_year_is_not_counted_from_another_in_passing() {
+    let again = "又从「今」算起";
+    refused(&says("(改 今 为 数零; 有鱼) ∧ 明年 无鱼"), again);
+    refused(&says("(明年 无鱼) ∧ (改 今 为 数继 (数继 今); 有鱼)"), again);
+    refused(&says("∀ (年 : 数), (改 今 为 年; 有获) → (改 今 为 数继 今; 无鱼)"), again);
+    refused(&says("(明年 有鱼) 则来年 无鱼"), again);
+    accepted(&says("(明年 有鱼) ∧ (明年 无鱼) ∧ (明年 有获)"));
+    accepted(&says("(改 今 为 数零; 有鱼) ∧ (改 今 为 今; 明年 无鱼)"));
+}
+
+#[test]
+fn what_a_phrase_says_of_another_year_does_not_lead_on() {
+    let phrase = |what: &str| says(what).replace("律曰", "句曰 「来年无鱼 ， 〔P〕」 := (改 今 为 数继 今; 无鱼) ∧ 〔P〕。\n律曰");
+    refused(&phrase("来年无鱼 ， 有获"), "没有标明");
+    accepted(&phrase("来年无鱼 ， 改 今 为 今; 有获"));
+    // A mark after its sentence would go with the last part of it only.
+    let after = |how: &str| says("有鱼 ∧ 有获 于明年").replace("律曰", &format!("{how} := 改 今 为 数继 今; 〔P〕。\n律曰"));
+    refused(&after("记法 后缀 〔P〕 于明年"), "请改用「句曰");
+    refused(&after("句曰 「〔P〕 于明年」"), "请照本意加括号");
+}
+
+#[test]
+fn a_name_said_outright_is_no_clearer_than_a_word_that_carries_it() {
+    let king = "设 人 : Type 0。 设 仁 : 人 → 理境。 设 王 : 人。\n";
+    let says = |what: &str| {
+        format!("{king}记法 前缀 易主后 〔P〕 := ∀ (新 : 人), 改 王 为 新; 〔P〕。 定义 王仁|good : 理境 := 仁 王。
+                 律曰 甲|a : ({what}) → 真 证 := λ (_ : _) => 真立。")
+    };
+    refused(&says("(易主后 王仁) ∧ 仁 王"), "又直说「王」");
+    refused(&says("(易主后 王仁) ∧ 王仁"), "后面的「王仁」也说到「王」");
+    accepted(&says("仁 王 ∧ (易主后 王仁)"));
+    accepted(&says("(易主后 王仁) ∧ (改 王 为 王; 仁 王)"));
+}
+
+#[test]
+fn every_thing_that_one_says_is_turned_is_spoken_of() {
+    let place = |what: &str| {
+        format!("{FISH}设 泽 : Type 0。 设 处 : 泽。 设 深 : 泽 → 理境。 定义 水深|deep : 理境 := 深 处。
+                 记法 前缀 他时他处 〔P〕 := ∃ (彼 : 泽), 改 今、处 为 数继 今、彼; 〔P〕。
+                 句曰 「在 〔v〕 地 ， 〔P〕」 := 改 今、处 为 数继 今、〔v〕; 〔P〕。
+                 律曰 甲|a : ({what}) → 真 证 := λ (_ : _) => 真立。")
+    };
+    let idle = "改了「处」";
+    refused(&place("∀ (彼 : 泽), 改 今、处 为 数继 今、彼; 有鱼"), idle);
+    accepted(&place("∀ (彼 : 泽), 改 今、处 为 数继 今、彼; 有鱼 ∧ 水深"));
+    // Who only uses the phrase does not see all that it turns, but did say 彼.
+    accepted(&place("他时他处 有鱼"));
+    refused(&place("∀ (彼 : 泽), 在 彼 地 ， 有鱼"), idle);
+    refused(&place("他时他处 真"), "没有一处说到它");
+}
+
+#[test]
+fn a_bystander_is_kept_out_of_the_stretch() {
+    let rain = |ty: &str, what: &str| {
+        format!("{FISH}设 雨 : {ty}。 定义 大雨|rain : 理境 := {}。
+                 律曰 甲|a : ({what}) → 真 证 := λ (_ : _) => 真立。", if ty == "理境" { "雨" } else { "雨 今" })
+    };
+    refused(&rain("理境", "明年 (大雨 ∧ 有鱼)"), "并不随着改");
+    refused(&rain("理境", "明年 (雨 ∧ 有鱼)"), "并不随着改");
+    refused(&rain("理境", "有获 则来年 (有鱼 → 大雨)"), "并不随着改");
+    accepted(&rain("理境", "大雨 ∧ (明年 有鱼)"));
+    accepted(&rain("数 → 理境", "明年 (大雨 ∧ 有鱼)"));
+    let old = "置 旧 : 鱼 → 理境 为 λ (x : 鱼) => 在 今 x; 置 再 : 鱼 → 理境 为 旧; ∀ (x : 鱼), 明年";
+    refused(&says(&format!("{old} (再 x ∧ 有鱼)")), "不随着改");
+    refused(&says("置 鱼多 : 理境 为 今 = 数零; 明年 (有鱼 ∧ 鱼多)"), "不随着改");
+    accepted(&says("置 旧 : 数 为 今; 置 原 : 数 为 旧; 明年 (有鱼 ∧ (在 原 = 在 原))"));
+}
+
+#[test]
+fn a_kind_is_the_same_under_any_name() {
+    let nearer = "更近的同类变量「年」";
+    for what in [
+        "∀ (年 : Nat), 有鱼",
+        "∀ (年 : 省型(今)), 有鱼",
+        "置 年 : _ 为 数零; 有鱼",
+        "∀ 年, 年 = 数零 → 有鱼",
+        "∀ (n : 鱼), 析 数零 归 (λ (_ : 数) => 理境) { | 数零 => 真 | 数继 (年 _r) => 有鱼 }",
+        "∀ (年 : 岁), 有鱼",
+    ] {
+        refused(&says(what).replace("律曰", "定义 岁|years : Type 0 := 数。\n律曰"), nearer);
+    }
+    refused(&says("∀ (彼 : ∀ (_ : 数) (_ : 鱼), 理境), 有鱼"), "更近的同类变量「彼」");
+    // Only what is around the word counts, whatever else has the name.
+    accepted(&says("(∀ x, 在 今 x → 有鱼) ∧ (∀ x, 在 x = 在 x)"));
+    accepted(&says("∀ x, 在 今 x → 有鱼"));
+    // In here a year is a person's.
+    refused(
+        "设 物 : Type 0。 设 贤 : 物 → 理境。 设 主 : 物。 定义 主贤|good : 理境 := 贤 主。
+         律曰 甲|a : (∀ (人 : Type 0) (德 : 人 → 理境) (王 : 人), 改 物、贤、主 为 人、德、王; ∀ (丁 : 人), 主贤) → 真 证 := λ (_ : _) => 真立。",
+        "更近的同类变量「丁」",
+    );
+}
+
+#[test]
+fn a_later_relation_is_not_taken_for_an_earlier_one() {
+    let people = "设 人 : Type 0。 设 老 : 人 → 理境。 定义 有老|old : 理境 := ∃ (x : 人), 老 x。\n";
+    accepted(&format!("{people}设 幼 : 人 → 理境。 定义 有幼|young : 理境 := ∃ (x : 人), 幼 x。"));
+}
+
+#[test]
+fn nothing_is_found_by_searching() {
+    let around = "这一句承了所设，又用了「省境」";
+    let rules = "律曰 本律|base (P : 理境) (h : P) : P 证 := h。
+        推曰 就境 依 本律 (P) := 本律 〔P〕 省境(〔P〕)。 推曰 再境 依 本律 (P) := 本律 〔P〕 (推 就境(〔P〕))。\n";
+    refused(&format!("{rules}设 甲 : 理境。 设 然 : 甲。 律曰 乙|b : 甲 证 := 推 再境(甲)。"), around);
+    refused("设 怪 : 空。 律曰 乙|b : 空 证 := 省境(空)。", around);
+    accepted("设 今 : 数。 定义 早|early : 理境 := 今 = 数零。
+              律曰 甲|a (n : 数) : (改 今 为 数零; 早) → 真 证 := λ (_ : 改 今 为 数零; 早) => (λ (_ : 数) => 真立) (省境(数))。");
+}
+
+#[test]
+fn only_what_is_put_in_is_carried() {
+    let ch = chapter(
+        "设 人 : Type 0。 设 己 : 人。 设 彼 : 人。 设 愿 : 人 → 理境。
+         定义 己不欲|p : 理境 := ¬ (愿 己)。 定义 彼不欲|q : 理境 := 改 己 为 彼; 己不欲。 定义 二|two : 数 := 2。",
+    );
+    let takes = |name: &str| ch.carried.iter().find(|n| n.name == name).unwrap().takes.clone();
+    assert_eq!(takes("彼不欲"), ["人", "彼", "愿"]);
+    assert_eq!(takes("二"), [""; 0]);
+    assert!(render_carried(&ch).contains("没有承什么，照原文读：二"));
+    // What rests on nothing outlives the chapter.
+    accepted("设 今 : 数。 定义 倍|double (n : 数) : 数 := n + n。 记法 前缀 倍之 〔x〕 := 倍 〔x〕。\n\n续篇 S2 「后」 「Next」。
+              律曰 乙|b : 倍之 数零 = 倍 数零 证 := 展。");
+    accepted("设 今 : 数。 律曰 自等|refl (n : 数) : n = n 证 := 展。 推曰 等推 依 自等。");
+}
+
+#[test]
+fn the_notes_say_what_the_proof_rests_on() {
+    let ch = chapter(
+        "设 甲 : 理境。 设 乙 : 理境。 设 甲然 「原文」 : 甲。 设 乙然 「没说」 : 乙。
+         律曰 甲成|a : 甲 证 := 甲然。 律曰 乙成|b : 乙 证 := 改 甲、甲然 为 乙、乙然; 甲成。",
+    );
+    let note = |name: &str| ch.carried.iter().find(|n| n.name == name).unwrap();
+    assert_eq!(note("甲成").unused, ["乙然"]);
+    assert_eq!(note("乙成").unused, ["甲然"]);
+    assert_eq!(note("乙成").restates.as_deref(), Some("乙然"));
+
+    // An example that itself rests on what nobody proved shows nothing.
+    let ch = chapter(
+        "立据 荒|absurd 壁 (验) : 空。 设 甲 : 理境。 设 然 : 甲。 设 不然 : ¬ 甲。
+         例曰 伪|f 壁 (验) : 真 证 := 析 荒 归 (λ (_ : 空) => ∃ (P : 理境), P ∧ ((¬ P) ∧ 真)) { }。
+         律曰 乙|b : 空 证 := 不然 然。",
+    );
+    assert_eq!(ch.carried.last().unwrap().shown_by, None);
+    assert_eq!(ch.carried[0].posited.as_deref(), Some("荒"));
+
+    // Nor does one from before there was a thing that cannot be.
+    let given = "设 甲 : 理境。 设 然 : 甲。 例曰 可|ok : 真 证 := 成(真, 真立, 真立)。\n";
+    let last = |body: &str| chapter(&format!("{given}{body}")).carried.last().unwrap().shown_by.clone();
+    assert_eq!(last("律曰 乙|b : 甲 证 := 然。").as_deref(), Some("可"));
+    assert_eq!(last("设 怪 : 空。 律曰 乙|b : 怪 = 怪 证 := 展。"), None);
+}
+
+#[test]
+fn the_expansion_keeps_the_words_of_the_author() {
+    let ch = chapter(&format!(
+        "{FISH}定义 有余|left : 理境 := ∃ 某, 在 今 某 ∧ ¬ (获 今 某)。 律曰 甲|a : 有鱼 → 有鱼 证 := λ (h : _) => h。
+         定义 义|sense : 理境 := ∀ 物, ∃ 某, 在 某 物。"
+    ));
+    let whole = |name: &str| &ch.carried.iter().find(|n| n.name == name).unwrap().whole;
+    assert!(whole("有余").contains("∃ (某 : 鱼), 在 今 某 ∧ ¬获 今 某"), "{}", whole("有余"));
+    assert!(whole("义").starts_with("义|sense") && whole("义").contains("∀ (物 : 鱼), ∃ (某 : 数), 在 某 物"), "{}", whole("义"));
+
+    // A sign that means something else here does not stand for what it mostly means.
+    let doc = "篇 S 「所设」 「Stated」。\n记法 中缀 〔P〕 ∧ 〔Q〕 := 分命 〔P〕 〔Q〕。 记法 中缀 〔a〕 + 〔b〕 := 数乘 〔a〕 〔b〕。
+        设 甲 : 理境。 律曰 乙|b (n : 数) : 合 甲 (甲 ∧ 甲) → (@ 同 1) 数 (数加 n n) (n + n) → 甲 证 := λ (h : _) (_ : _) => 拆 h 得 (a, _b)， a。\n";
+    let ch = GeneralSession::with_bootstrap().unwrap().compile(doc).unwrap_or_else(|e| panic!("{e}")).chapters.remove(0);
+    let whole = &ch.carried.last().unwrap().whole;
+    assert!(whole.contains("合 甲 (甲 ∧ 甲) → 数加 n n = n + n → 甲"), "{whole}");
+}
+
+#[test]
+fn a_refusal_says_what_would_do() {
+    // The parts of an example, in order.
+    refused(&format!("{FISH}{PREMISES}例曰 甲|a : 真 证 := 真立。"), "依次给出：鱼、在、获、今；再依次证：今有、未获；末了证这句话本身");
+    // A word whose chapter has ended.
+    refused(&format!("{FISH}\n续篇 S2 「后」 「Next」。\n律曰 乙|b : 有鱼 → 真 证 := λ (_ : _) => 真立。"), "要写全：有鱼 鱼 在 今");
+    refused("设 甲 「一\n二」 : 理境。", "写在一行里");
+    refused("定义 原|o (n : 数) : 数 := n。 定义 泛|g (k : 数) (n : 数) : 数 := n。 设 今 : 数。 回填核对 原 依 泛 (0) 名 今。", "所设的名字");
+}
+
+#[test]
+fn several_things_of_one_kind_are_stated_at_once() {
+    let (short, long) = ("设 甲、乙 「添」 : 理境。", "设 甲 「添」 : 理境。 设 乙 「添」 : 理境。");
+    let law = "律曰 丙|c : 甲 ∧ 乙 → 甲 证 := λ (h : _) => 拆 h 得 (a, _b)， a。";
+    same(&format!("{short}{law}"), &format!("{long}{law}"));
+    assert_eq!(chapter(&format!("{short}{law}")).stated.len(), 2);
+    // The types may be left out inside, as anywhere else.
+    accepted(&format!("{FISH}句曰 「〔Q〕 之鱼 皆 〔P〕」 := ∀ x, 〔Q〕 x → 〔P〕 x。 设 尽 : (在 今) 之鱼 皆 (获 今)。"));
+}
+
+#[test]
+fn an_order_of_signs_outlives_the_sign_that_settled_it() {
+    let signs = "设 物 : Type 0。 设 近 : 物 → 物 → 理境。 记法 中缀 〔x〕 邻 〔y〕 := 近 〔x〕 〔y〕。
+        记法 中缀 〔x〕 且 〔y〕 := 合 〔x〕 〔y〕。 记法 中缀 〔x〕 或 〔y〕 := 分命 〔x〕 〔y〕。 定读 且 先于 邻。 定读 邻 先于 或。
+        律曰 甲|a (x : 物) : x 邻 x → 真 证 := λ (_ : _) => 真立。\n\n续篇 S2 「后」 「Next」。\n";
+    accepted(&format!("{signs}律曰 乙|b (P : 理境) (Q : 理境) : (P 且 Q 或 P) → 真 证 := λ (_ : _) => 真立。"));
+    refused(&format!("{signs}定读 或 先于 且。"), "循环");
 }

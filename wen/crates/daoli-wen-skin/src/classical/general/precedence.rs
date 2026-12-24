@@ -162,8 +162,13 @@ impl PrecTable {
     /// `op` is no sign any more: what was settled about it goes too.
     pub(super) fn forget(&mut self, op: &str) {
         self.assoc.remove(op);
-        self.direct.remove(op);
-        self.direct.values_mut().for_each(|looser| { looser.remove(op); });
+        let beyond = self.direct.remove(op).unwrap_or_default();
+        for looser in self.direct.values_mut() {
+            if looser.remove(op) {
+                // What it settled between two signs that remain stays settled.
+                looser.extend(beyond.iter().cloned());
+            }
+        }
         self.direct.retain(|_, looser| !looser.is_empty());
         self.closure.clear();
         for start in self.direct.keys() {
