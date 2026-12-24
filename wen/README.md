@@ -49,9 +49,9 @@ Ren，2026-12-24（前一段节录）：
 
 ---
 
+<a id="build-workbench"></a>
 ## Verify the Live Native Stack
 
-<a id="build-workbench"></a>
 Run focused checks from the repository root (per `AGENTS.md` rule 6; defer full suites to end of a big phase):
 
 ```sh
