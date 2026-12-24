@@ -20,6 +20,9 @@ dynamic write-graph evolution under self-modification:
      `¬ (WriteClosure G W u ∧ upstreamCone G a v)`.
    - Proves `cutUnion` and `addEdgeBetweenShieldsPreservesCut` (source-shield membership keeps outer
      air-gaps), plus `fourQuadrantEdgeWitness` separating all 4 edge-placement quadrants.
+   - What a cut in a fixed graph says of every system that keeps to it is
+     `Dao.Core.Communication.Differences.cutIff`; `ocapNoPullTraceNonInterference` below lets the graph
+     change, under these rules only.
 2. **Non-Tautological Object-Capability + No-Confused-Deputy-Pull Process (`ocapNoPullProcess`):**
    - `ocapNoPullStep` makes ZERO mention of any shield set `S` or target `anchor`, enforcing a
      persistent capability classification inside `DynWellFormed` (`policyTainted ⊇ WriteClosure`,

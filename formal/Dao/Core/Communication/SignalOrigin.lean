@@ -37,7 +37,12 @@ on a change and the list of ways to try are given.
 **Does not show.** How the body, its edge, its doings or the recurring situations came to be; how
 doing comes to depend on state at all; that a change is inherited or spreads; what came first in
 history. The predicates `live` and `goal` are arbitrary in the general theorems, so these give no
-support to "harm was the first signal". Splitting the dynamics into situation, body and doing is
+support to "harm was the first signal". These theorems speak of one given system.
+`Differences.inTimeIff` asks whether some system drawn in a given way, in which every act can always be
+done, has two beginnings that acting on what is seen serves and no single course of acts does. A no there
+holds for every system drawn that way in which what is done from the one beginning can also be done from
+the other (`Differences.mustBeInTime`); a yes there does not say that the system at hand is one of them.
+Splitting the dynamics into situation, body and doing is
 ours: a body that recovered from wear by itself would pass through the same states without reading
 anything. Where the record used by a history rule is kept is not modelled; `writtenThenLost` shows
 that a rule on the present body can fail where such a record succeeds. `ownHistoryIff` is close to a

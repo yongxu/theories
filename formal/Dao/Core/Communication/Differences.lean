@@ -1,8 +1,11 @@
 import Dao.Core.Communication.LocalDependence
 import Dao.Core.Dissipation.Deadlines
+import Dao.Core.Kernel.FiniteLog
 import Dao.Core.Kernel.FiniteResponse
 import Dao.Core.Kernel.Link
+import Dao.Core.Kernel.Observation
 import Dao.Core.Kernel.Unfolding
+import Dao.Core.Structure.DynamicWriteGraph
 
 set_option autoImplicit false
 set_option genInjectivity false
@@ -27,8 +30,23 @@ outside, or arisen there unexplained.
 **Main theorem.** `settledBy`: suppose that what is shown next is settled by the drawing: by what each
 place reads and, at the places an act touches, by the act (`Follows`). Then what a place shows after `n`
 steps is settled by what was shown at the beginning exactly `n` links before it, and by the acts that had
-just the links they needed to reach it. None of those places can be left out: for each there is a system
-drawn that way where a change there alone shows (`effectIff`).
+just the links they needed to reach it. None of the places at the beginning can be left out: for each
+there is a system drawn that way where a change there alone shows (`effectIff`).
+
+**Main theorem.** `cutIff`: a cut (`Observation.AirGapCut`) parts one place from a set of others, so that
+no links, however many in a row, lead from them to it. Such a cut exists in the drawing exactly when, in
+every system drawn that way, the place shows what it would have shown whatever is done at the others.
+That a cut suffices is plain induction and takes nothing from `Link` (`cutKeeps`); it asks only the places
+behind the cut to keep to the drawing, and the others may also have begun differently. That nothing less
+will do rests on `actShows`. Among finitely many places one can tell whether there is a cut, or else a
+system drawn that way that lets through what is done (`cutOrShown`). The same as it would have been is not
+the same as unchanged.
+
+**Main theorem.** `alikeUntilReached`: let whoever acts go only by what they see. While every way from a
+place that began differently to a place they see has more links than steps have been taken, the two courses
+have looked the same to them. So if one of two such courses is safe and the other is not, the record does
+not tell them apart, which is what `FiniteLog.splitPassesBad` asks for (`splitUntilReached`). The two
+courses, and that one is safe and the other not, are given.
 
 **Main theorem.** `lastsIff`: among finitely many places, some system drawn in a given way has one place
 differ at every moment, under the same acts, if and only if some place feeds itself, by one or more
@@ -54,7 +72,8 @@ it came from, one can tell whether two things shown are the same; where a theore
 settled which places lie inside a border, which places acts touch, and whether two places are the same.
 `comesFrom` and `heldOrFed` ask nothing of the histories, so they cover chance, and their drawing may
 change with the moment. The others ask for `Follows`, which leaves no room for chance, and for one
-drawing: a link that is open only sometimes is drawn as always there, and a slower link as several. To
+drawing: a link that is open only sometimes is drawn as always there, and a slower link as several. Of
+these, `cutKeeps` asks it only of the places behind the cut; elsewhere anything may happen. To
 stay as it is counts as reading from itself, so `lastsIff` does not tell what is kept up from what is
 merely left alone. Finitely many places are needed there (`lastsFromAfar`). In `inTimeIff` every act can
 always be done, an act may answer what is seen at the same step, and what is asked may differ from moment
@@ -63,10 +82,18 @@ place, makes the theorems true and nearly empty.
 
 **Does not show.** That a difference arrives because a way is there: ways can cancel. `effectIff`,
 `lastsIff` and `inTimeIff` say what some system drawn that way does, and what none does without the ways,
-not what a given one does. For one given system `SignalOrigin.bothIff` asks what `inTimeIff` asks, and
+not what a given one does. For one given system, `SignalOrigin.bothIff` says when going by the body's own
+past states serves two situations, whether by one common course or because the two come apart in time, and
 `ComingBack.tracedBack` follows signed ways against one fixed state. Nor is it shown how a link, a place
 that sees, or a thing worth keeping comes to be. The parts are known in some form (noninterference,
 finite memory without feedback, delays in control), and no novelty is claimed.
+
+**Not yet joined.** `cutKeeps` and `alikeUntilReached` each repeat the induction of
+`Unfolding.runsRelated`, which does not serve them as it stands: its relation may not change with the
+step, and its runs have no last step. The fuller law, with both, is `related_until` in
+`archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LevelsRelated.lean`;
+that file also lists like results for levels that must balance. If the kernel's law is replaced by that
+one, both follow from it.
 -/
 
 namespace Dao.Core.Communication.Differences
@@ -74,8 +101,11 @@ namespace Dao.Core.Communication.Differences
 open Dao.Core.Kernel.Unfolding
 open Dao.Core.Kernel.Link
 open Dao.Core.Kernel.Arithmetic (beqSelf)
+open Dao.Core.Kernel.FiniteLog (PrefixSplit streamPrefix streamPrefixEqOfAgree)
+open Dao.Core.Kernel.Observation (AirGapCut WriteClosure WriteGraph)
 open Dao.Core.Communication.LocalDependence
 open Dao.Core.Dissipation.Deadlines (firstOfDecided)
+open Dao.Core.Structure.DynamicWriteGraph (notWriteClosureIffNonemptyAirGapCut)
 
 universe u v w x
 
@@ -220,6 +250,77 @@ theorem settledBy (link : Follows P see src Touched) : ∀ {n : Nat} {i : I}, Ru
         (fun k w => start k (.back trivial hj w))
         fun t m d e touched w => acts t (m + 1) d (congrArg Nat.succ e) touched (.back trivial hj w))
       fun touched => acts n 0 i rfl touched (.here trivial)
+
+/-- **Until a difference has had time to arrive, the two look alike.** Whoever acts sees only the places in
+`C`, and does the same while these have looked the same. If every way from a place where the two courses
+began differently to a place in `C` has more than `n` links, then through step `n` nothing in `C` has
+looked different, and so before step `n` nothing different has been done. -/
+theorem alikeUntilReached (link : Follows P see src Touched) {C : I → Prop} {n : Nat}
+    (hx : Runs P a x n) (hy : Runs P b y n)
+    (chooses : ∀ k, k < n → (∀ m, m ≤ k → Alike see C (x m) (y m)) → a k = b k)
+    (far : ∀ k j c, k ≤ n → C c → Before src k j c → see j (x 0) = see j (y 0)) :
+    ∀ k, k ≤ n → Alike see C (x k) (y k) :=
+  have upTo : ∀ k, k ≤ n → ∀ m, m ≤ k → Alike see C (x m) (y m) := fun k => by
+    induction k with
+    | zero =>
+      intro _ m le c hc
+      cases Nat.eq_zero_of_le_zero le
+      exact far 0 c c (Nat.zero_le n) hc (.here trivial)
+    | succ k ih =>
+      intro le m lm
+      have past := ih (Nat.le_of_succ_le le)
+      cases Nat.eq_or_lt_of_le lm with
+      | inr lt => exact past m (Nat.le_of_lt_succ lt)
+      | inl e =>
+        subst e
+        intro c hc
+        refine settledBy link (hx.first le) (hy.first le) (fun j w => far (k + 1) j c le hc w) ?_
+        intro t l d e _ _
+        have tk : t ≤ k := Nat.le_of_succ_le_succ (Nat.le_trans (Nat.le_add_right (t + 1) l) (Nat.le_of_eq e))
+        exact chooses t (Nat.lt_of_lt_of_le (Nat.lt_succ_of_le tk) le)
+          fun m hm => past m (Nat.le_trans hm tk)
+  fun k le => upTo k le k (Nat.le_refl k)
+
+/-- So if one of two such courses is safe and the other is not, what has been seen by step `n` is the same in
+both (`PrefixSplit`): `FiniteLog.splitPassesBad` then says that a warning that is never false stays silent
+on some course that is not safe. -/
+theorem splitUntilReached {Q : Type} (link : Follows P see src Touched) {C : I → Prop} {n : Nat}
+    (hx : Runs P a x n) (hy : Runs P b y n)
+    (chooses : ∀ k, k < n → (∀ m, m ≤ k → Alike see C (x m) (y m)) → a k = b k)
+    (far : ∀ k j c, k ≤ n → C c → Before src k j c → see j (x 0) = see j (y 0))
+    {obs : S → Q} (reads : ∀ s t, Alike see C s t → obs s = obs t)
+    {D Safe : (Nat → S) → Prop} (dx : D x) (dy : D y) (safe : Safe x) (bad : ¬ Safe y) :
+    PrefixSplit (fun T z => streamPrefix T fun k => obs (z k)) D Safe n :=
+  ⟨x, y, dx, dy, streamPrefixEqOfAgree fun k le =>
+    reads _ _ (alikeUntilReached link hx hy chooses far k le), safe, bad⟩
+
+/-- One step behind a cut. What feeds the places behind it lies behind it, or is the place itself, so
+places that show the same there go on showing the same, whatever is done and whatever happens elsewhere.
+Only the places behind the cut have to follow the drawing. -/
+theorem cutStep {G : WriteGraph I} {W : I → Prop} {i : I} (cut : AirGapCut G W i)
+    (drawn : ∀ k j, j ∈ src k → j = k ∨ G.edge j k)
+    (law : ∀ k, cut.shielded k → ∀ {s t a b s' t'}, P.step s a s' → P.step t b t' →
+      Alike see (fun j => j ∈ src k) s t → see k s' = see k t')
+    {s t s' t' : S} {a b : A} (hs : P.step s a s') (ht : P.step t b t')
+    (h : Alike see cut.shielded s t) : Alike see cut.shielded s' t' :=
+  fun k hk => law k hk hs ht fun j hj =>
+    (drawn k j hj).elim (fun e => h j (e ▸ hk)) fun e => h j (cut.backwardClosed k hk j e)
+
+/-- **Behind a cut nothing gets through**, in however many steps: what shows there is what would have
+shown without anything done or changed on the other side. The other side may follow no law at all.
+`SpineBus.airGapCutShieldsWriteClosureInterventions` is the case where each place reads only itself and
+the other course does nothing; there it is a premise that one intervention leaves the places out of its
+scope as they are. -/
+theorem cutKeeps {G : WriteGraph I} {W : I → Prop} {i : I} (cut : AirGapCut G W i)
+    (drawn : ∀ k j, j ∈ src k → j = k ∨ G.edge j k)
+    (law : ∀ k, cut.shielded k → ∀ {s t a b s' t'}, P.step s a s' → P.step t b t' →
+      Alike see (fun j => j ∈ src k) s t → see k s' = see k t') : ∀ {n : Nat},
+    Runs P a x n → Runs P b y n → Alike see cut.shielded (x 0) (y 0) →
+    Alike see cut.shielded (x n) (y n)
+  | 0, _, _, h => h
+  | n + 1, hx, hy, h =>
+    cutStep cut drawn law (hx n (Nat.lt_succ_self n)) (hy n (Nat.lt_succ_self n))
+      (cutKeeps cut drawn law (hx.first (Nat.le_succ n)) (hy.first (Nat.le_succ n)) h)
 
 /-- **Without a loop, only the last acts show.** If no place feeds itself, by however many links, then
 once there have been as many steps as there are places, two histories whose last acts, as many as there
@@ -425,6 +526,74 @@ theorem effectIff [DecidableEq I] {src : I → List I} {n : Nat} {i j : I} : Bef
       cases decEq k j with
       | isTrue e => exact e ▸ placesOf w
       | isFalse ne => exact absurd (only k ne) w.last
+
+/-- **What is done gets through wherever links lead.** If `k` lies `m` links before `i`, then in some system
+drawn that way, where acts touch only `k`, two courses that begin in the same state, and part only in the
+first thing done, show different things at `i`, `m` steps after it. -/
+theorem actShows [DecidableEq I] {src : I → List I} {m : Nat} {k i : I} (w : Before src m k i) :
+    ∃ (S : Type u) (V : I → Type) (P : Process S Bool) (see : ∀ i, S → V i) (a b : Nat → Bool)
+      (x y : Nat → S), Follows P see src (fun j => j = k) ∧ Runs P a x (1 + m) ∧ Runs P b y (1 + m) ∧
+      x 0 = y 0 ∧ (∀ l, 0 < l → a l = b l) ∧ see i (x (1 + m)) ≠ see i (y (1 + m)) := by
+  let T : I → Bool := fun j => decide (j = k)
+  let x := marked src T (fun l => Nat.beq l 0) fun _ => (false, false)
+  let y := marked src T (fun _ => false) fun _ => (false, false)
+  have hx : Runs (marks src T) (fun l => Nat.beq l 0) x (1 + m) := markedRuns
+  have hy : Runs (marks src T) (fun _ => false) y (1 + m) := markedRuns
+  refine ⟨I → Bool × Bool, fun _ => Bool × Bool, marks src T, fun i s => s i, _, _, x, y,
+    fun j _ _ _ _ _ _ hs ht h act => marksLinked j hs ht h fun e => act (of_decide_eq_true e),
+    hx, hy, rfl, fun l lt => match l, lt with | _ + 1, _ => rfl, fun e => ?_⟩
+  have on : (x 1 k).2 = true := by
+    show ((decide (k = k) && true) || (src k).any fun _ => false) = true
+    rw [decide_eq_true (rfl : k = k)]; rfl
+  have e := congrArg Prod.snd e
+  rw [secondOn hx on (Nat.le_refl _) w, secondOff hy (fun _ => rfl) (Nat.le_refl _)] at e
+  exact Bool.noConfusion e
+
+/-- If what is written at `W` can reach `i`, looking back from `i` comes to a place in `W`. -/
+private theorem backOfClosure {G : WriteGraph I} {W : I → Prop} {src : I → List I} {i : I}
+    (listed : ∀ k j, G.edge j k → j ∈ src k) : WriteClosure G W i → ∃ m k, W k ∧ Before src m k i
+  | .inl w => ⟨0, i, w, .here trivial⟩
+  | .inr ⟨k, w, r⟩ => have ⟨n, b⟩ := wayOfReach (fun e => listed _ _ e) r; ⟨n + 1, k, w, b⟩
+
+/-- **What a cut in the drawing says, exactly.** Let the graph have the links of the drawing; that a place
+reads from itself may be left out. A cut between the places in `W` and `i` exists exactly when, in every
+system drawn that way where acts touch only the places in `W`, what is done makes no difference at `i`:
+two courses from the same state show the same there after any number of steps. That a cut suffices is
+plain induction, and `cutKeeps` says more: `W` may also begin differently, and follow no law. That
+nothing less does rests on `actShows`. -/
+theorem cutIff [DecidableEq I] {G : WriteGraph I} {W : I → Prop} {src : I → List I} {i : I}
+    (drawn : ∀ k j, j ∈ src k → j = k ∨ G.edge j k) (listed : ∀ k j, G.edge j k → j ∈ src k) :
+    Nonempty (AirGapCut G W i) ↔ ∀ (S : Type u) (V : I → Type) (P : Process S Bool)
+      (see : ∀ i, S → V i) (a b : Nat → Bool) (x y : Nat → S) (n : Nat), Follows P see src W →
+      Runs P a x n → Runs P b y n → x 0 = y 0 → see i (x n) = see i (y n) := by
+  constructor
+  · rintro ⟨cut⟩ S V P see a b x y n link hx hy same
+    exact cutKeeps cut drawn (fun k hk _ _ _ _ _ _ hs ht h =>
+      link k hs ht h fun w => (cut.policyDisjoint k w hk).elim) hx hy (fun _ _ => by rw [same]) i cut.anchorIn
+  · intro h
+    refine (notWriteClosureIffNonemptyAirGapCut G W i).mp fun reach => ?_
+    obtain ⟨m, k, w, r⟩ := backOfClosure listed reach
+    obtain ⟨S, V, P, see, a, b, x, y, link, hx, hy, same, _, d⟩ := actShows r
+    exact d (h S V P see a b x y _ (fun i _ _ _ _ _ _ hs ht l act => link i hs ht l fun e => act (e ▸ w))
+      hx hy same)
+
+/-- **A cut, or a system that lets it through.** Let every link of the graph be in the drawing, let finitely
+many places lie back from `i`, and let it be settled which places are in `W`. Then one can point to a cut,
+or to a system drawn that way that lets through what is done at `W`. If the drawing has no links beyond the
+graph's, except from a place to itself, there are never both (`cutIff`). -/
+theorem cutOrShown [DecidableEq I] {G : WriteGraph I} {W : I → Prop} {src : I → List I} {i : I}
+    (listed : ∀ k j, G.edge j k → j ∈ src k) (told : ∀ k, W k ∨ ¬ W k) {all : List I}
+    (cover : ∀ m k, Before src m k i → k ∈ all) :
+    Nonempty (AirGapCut G W i) ∨ ∃ (S : Type u) (V : I → Type) (P : Process S Bool)
+      (see : ∀ i, S → V i) (a b : Nat → Bool) (x y : Nat → S) (n : Nat), Follows P see src W ∧
+      Runs P a x n ∧ Runs P b y n ∧ x 0 = y 0 ∧ see i (x n) ≠ see i (y n) :=
+  match Way.tell told cover with
+  | .inr no => .inl ((notWriteClosureIffNonemptyAirGapCut G W i).mp fun reach =>
+    have ⟨m, k, w, r⟩ := backOfClosure listed reach; no m k w r)
+  | .inl ⟨m, _, w, r⟩ =>
+    have ⟨S, V, P, see, a, b, x, y, link, hx, hy, same, _, d⟩ := actShows r
+    .inr ⟨S, V, P, see, a, b, x, y, 1 + m,
+      fun i _ _ _ _ _ _ hs ht l act => link i hs ht l fun e => act (e ▸ w), hx, hy, same, d⟩
 
 private theorem loopWays {src : I → List I} : ∀ (n : Nat) {i : I}, (∃ q, Before src (q + 1) i i) →
     ∃ j, Before src n j i

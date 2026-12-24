@@ -3,6 +3,7 @@ import Dao.Core.Kernel.Arithmetic
 import Dao.Core.Kernel.Unfolding
 import Dao.Core.Kernel.Observation
 import Dao.Core.Kernel.Fixpoint
+import Dao.Core.Kernel.Link
 import Dao.Core.Dissipation.ReservePool
 import Dao.Core.Kernel.Openness
 import Dao.Core.Kernel.Boundaries
@@ -30,7 +31,9 @@ Establishes:
    `ratLe`, `ceilQuot`, `floorQuot`, `checkedAdd`, `checkedSub`, `checkedMul`,
    `dcertBinaryArithmeticSound`, `overflowAndQuantizationWalls`);
 4. Bitmask `AirGapCut` & taint-path verification (`WireNodeCert`, `checkCutMask`,
-   `checkTaintPath`, `cutMaskAndTaintPathMutex`);
+   `checkTaintPath`, `cutMaskAndTaintPathMutex`), and, for a trace of snapshots that passes the check,
+   that what policy has reached by the time of a snapshot lies outside that snapshot's shield
+   (`checkedTraceKeepsOut`);
 5. Extractor blindspot wall (`extractorBlindspotRefinementWall`), finite-prefix and
    parameter-independence impossibility walls (`refinementPrefixNeverCertifies`,
    `refinementNotEntailsUnrestricted`), and `rfl`-verified golden vectors.
@@ -1433,6 +1436,52 @@ theorem memNextTaintOfPolicyReach (c : WireNodeCert) (prevTaint : List Nat) {u y
   rw [Nat.zero_add] at hAux
   exact memCloseTaintOfReachWithin c.edges (List.mem_append_left prevTaint hAux) hReach
 
+/-- Looking back along the listed edges: `v` reads from `u` when `(u, v)` is listed. -/
+private abbrev BackWay (edges : List (Nat × Nat)) : Nat → Nat → Nat → Prop :=
+  Dao.Core.Kernel.Link.Way (fun v u => (u, v) ∈ edges) fun _ => True
+
+private theorem reachWithinOfBack {edges : List (Nat × Nat)} {n y x : Nat} (w : BackWay edges n y x) :
+    ∀ k, n ≤ k → EdgeReachWithin edges k x y := by
+  induction w with
+  | here _ => exact fun k _ => .zero k _
+  | back _ e _ ih =>
+    intro k le
+    cases k with
+    | zero => exact absurd le (Nat.not_succ_le_zero _)
+    | succ k => exact .step (ih k (Nat.le_of_succ_le_succ le)) e
+
+/-- **The hops suffice.** `nextTaintNodes` goes on for `c.numNodes` hops only. As each edge joins two
+nodes below `c.numNodes`, whatever a chain of edges of any length reaches is reached within that many
+(`Link.Way.short`), so the list holds all that policy or earlier taint can reach in this snapshot. -/
+theorem memNextTaintOfClosure (c : WireNodeCert) (prevTaint : List Nat)
+    (bounded : ∀ u v, (u, v) ∈ c.edges → u < c.numNodes ∧ v < c.numNodes) {start : Nat → Prop}
+    (known : ∀ x, start x → x ∈ prevTaint) {y : Nat}
+    (h : WriteClosure c.toGraph (fun v => start v ∨ v < c.numNodes ∧ bitAt c.policyMask v = true) y) :
+    y ∈ nextTaintNodes c prevTaint := by
+  cases h with
+  | inl s =>
+    cases s with
+    | inl s => exact memNextTaintOfPrev c prevTaint (known _ s)
+    | inr p => exact memNextTaintOfPolicy c prevTaint p.1 p.2
+  | inr h =>
+    obtain ⟨x, s, reach⟩ := h
+    obtain ⟨n, w⟩ := Dao.Core.Kernel.Link.wayOfReach (fun e => e) reach
+    have cover : ∀ k d, BackWay c.edges k y d → d ∈ upto c.numNodes := by
+      intro k d r
+      obtain ⟨_, e, _⟩ := w.step rfl
+      suffices below : ∀ {k y d}, BackWay c.edges k y d → y < c.numNodes → d < c.numNodes from
+        memUpto (below r (bounded _ _ e).2)
+      intro k y d r
+      induction r with
+      | here _ => exact id
+      | back _ e _ ih => exact fun _ => ih (bounded _ _ e).1
+    obtain ⟨m, lt, r⟩ := Dao.Core.Kernel.Link.Way.short cover w
+    rw [uptoLength] at lt
+    have within := reachWithinOfBack r c.numNodes (Nat.le_of_lt lt)
+    cases s with
+    | inl s => exact memNextTaintOfPrevReach c prevTaint (known _ s) within
+    | inr p => exact memNextTaintOfPolicyReach c prevTaint p.1 p.2 within
+
 private def masksSubsetBits : Nat → Nat → Nat → Bool
   | 0, _, _ => true
   | k + 1, a, b =>
@@ -1594,6 +1643,44 @@ theorem checkDynamicTraceCutSound (certs : List WireNodeCert)
     (hOk : checkDynamicTraceCut certs = true) :
     DynamicTraceValidFrom [] certs :=
   checkDynamicTraceCutFromSound [] certs hOk
+
+/-- What policy has reached once the snapshots have passed one after another, by any number of edges in
+each. What was reached stays reached, also when the edge it came by is gone. -/
+def ReachedAfter (start : Nat → Prop) : List WireNodeCert → Nat → Prop
+  | [] => start
+  | c :: rest => ReachedAfter
+      (WriteClosure c.toGraph fun v => start v ∨ v < c.numNodes ∧ bitAt c.policyMask v = true) rest
+
+private theorem validHead {prevTaint : List Nat} {c : WireNodeCert} : ∀ {rest : List WireNodeCert},
+    DynamicTraceValidFrom prevTaint (c :: rest) →
+      (∀ u v, (u, v) ∈ c.edges → u < c.numNodes ∧ v < c.numNodes) ∧
+      (∀ x, x ∈ nextTaintNodes c prevTaint → bitAt c.shieldMask x = true → False) ∧
+      DynamicTraceValidFrom (nextTaintNodes c prevTaint) rest
+  | [], ⟨b, _, _, d⟩ => ⟨b, d, trivial⟩
+  | _ :: _, ⟨b, _, _, d, _, _, _, t⟩ => ⟨b, d, t⟩
+
+/-- **In a trace that passes, each shield has kept policy out so far (`checkedTraceKeepsOut`).** If the check
+passes a trace, then whatever policy has reached by the time of any snapshot, through any number of edges and
+through edges that are gone by then, lies outside that snapshot's shield. A later snapshot may have a
+smaller shield, and policy may then reach what an earlier one held. The snapshots are taken as given: what
+happens between them, and whether they match the running system, is not checked here. -/
+theorem checkedTraceKeepsOut {before after : List WireNodeCert} {c : WireNodeCert}
+    (hOk : checkDynamicTraceCut (before ++ c :: after) = true) {y : Nat}
+    (reached : ReachedAfter (fun _ => False) (before ++ [c]) y) : bitAt c.shieldMask y = true → False := by
+  suffices h : ∀ (before : List WireNodeCert) (prevTaint : List Nat) (start : Nat → Prop),
+      (∀ x, start x → x ∈ prevTaint) → DynamicTraceValidFrom prevTaint (before ++ c :: after) →
+      ReachedAfter start (before ++ [c]) y → bitAt c.shieldMask y = true → False from
+    h before [] _ (fun _ f => f.elim) (checkDynamicTraceCutSound _ hOk) reached
+  intro before
+  induction before with
+  | nil =>
+    intro prevTaint start known valid reached
+    have ⟨b, d, _⟩ := validHead valid
+    exact d y (memNextTaintOfClosure c prevTaint b known reached)
+  | cons c₁ before ih =>
+    intro prevTaint start known valid reached
+    have ⟨b, _, t⟩ := validHead valid
+    exact ih _ _ (fun _ => memNextTaintOfClosure c₁ prevTaint b known) t reached
 
 /-- Regression witness matching Codex Astra P1-2 counterexample: edge deletion between `c0` and `c1`
 does NOT erase node `1`'s historical taint, so admitting node `1` into `c2.shieldMask` is rejected. -/

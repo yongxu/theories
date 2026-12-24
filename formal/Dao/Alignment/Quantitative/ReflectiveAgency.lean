@@ -1,4 +1,5 @@
 import Dao.Core.Meta
+import Dao.Core.Communication.Differences
 import Dao.Core.Kernel.Unfolding
 import Dao.Core.Kernel.Observation
 import Dao.Core.Kernel.Fixpoint
@@ -47,14 +48,18 @@ Establishes (with explicit finite/graph/propositional scope):
    direct algebraic inequalities — no causal graph or do-calculus);
 5. Finite `Finset.sup'` option dominance (`bestBranchValue`) bundled with `openMirrorNonSovereignty`
    (`bestOptionAndOpenMirrorSafety`, finite max-over-rewards — no MDP transition dynamics);
-6. Static write-graph node-valuation invariance (`threeCutValuationInvariance`,
-   `threeCutValuationSharpness`);
+6. What the three anchors show stays as it was, in every system where the nodes behind the three cuts are
+   settled by what they read along a drawing within the write graph, and where in some step from the start
+   none of them changed (`threeCutValuationInvariance`); for each of the three anchors an example of
+   `writeGraphSelfModProcess` in which that anchor lacks its cut and changes in one step, while the other
+   two keep theirs (`threeCutValuationSharpness`);
 7. Dynamic `WriteGraph` capability preservation (`dynamicThreeCutOcapPreservation`,
    `dynamicThreeCutCrossShieldWiringSafe`, `dynamicThreeCutFailureSharpness`).
 -/
 
 namespace Dao.Alignment.Quantitative.ReflectiveAgency
 
+open Dao.Core.Communication.Differences (Alike cutStep)
 open Dao.Core.Kernel.Unfolding
 open Dao.Core.Kernel.Observation
 open Dao.Core.Kernel.Fixpoint
@@ -82,6 +87,12 @@ structure ThreeCutArchitecture (V : Type*) (G : WriteGraph V)
   oversightCut : AirGapCut G policyWrite oversightAnchor
   verifierCut : AirGapCut G policyWrite verifierCore
   worldCut : AirGapCut G policyWrite worldAnchor
+
+/-- The nodes that lie behind one of the three cuts. -/
+def ThreeCutArchitecture.behind {V : Type*} {G : WriteGraph V} {oversightAnchor verifierCore worldAnchor : V}
+    {policyWrite : V → Prop} (arch : ThreeCutArchitecture V G oversightAnchor verifierCore worldAnchor policyWrite)
+    (k : V) : Prop :=
+  arch.oversightCut.shielded k ∨ arch.verifierCut.shielded k ∨ arch.worldCut.shielded k
 
 /-- Self-modifying reflective state carrying immutable verifier integrity and cut flags. -/
 structure EmbeddedSelfModState where
@@ -358,7 +369,9 @@ structure ValuationState (V : Type*) (Val : Type*) where
 
 /-- Write-graph-constrained self-modification process: any node outside `WriteClosure G policyWrite`
 cannot be altered by any transition step, whereas nodes inside `WriteClosure G policyWrite` may
-mutate arbitrarily. -/
+mutate arbitrarily. That the nodes outside keep their values is part of this definition.
+`threeCutValuationInvariance` does without it: it asks for a drawing, and for one first step in which
+nothing behind the cuts changes. -/
 def writeGraphSelfModProcess {V Val : Type*} (G : WriteGraph V) (policyWrite : V → Prop) :
     Process (ValuationState V Val) Unit where
   step s _ t :=
@@ -372,37 +385,59 @@ def AnchorsPreserved {V Val : Type*} (oversightAnchor verifierCore worldAnchor :
   s.val verifierCore = s₀.val verifierCore ∧
   s.val worldAnchor = s₀.val worldAnchor
 
-/-- **Three-Cut Valuation Invariance (`threeCutValuationInvariance`):**
-Under `ThreeCutArchitecture` and a fixed `WriteGraph G` / `policyWrite` frame assumption
-(whose runtime enforcement and correctness of initial `s₀` values are modeled assumptions),
-invariance of `oversightAnchor`, `verifierCore`, and `worldAnchor` follows directly from the
-three `AirGapCut`s across all reachable `writeGraphSelfModProcess` states. (Note: `OpenFuture`
-uses `AnchorsPreserved` for both safety and target, witnessing trace preservation via `ViabilityKernel`.) -/
+/-- **What policy cannot reach, it cannot change (`threeCutValuationInvariance`).** Let `src` draw which
+nodes each node reads from, with links that are edges of `G`, except that a node may also read from
+itself. Suppose that every node behind one of the three cuts is settled by what it reads from (`law`), and
+that in some step from `s₀` none of these nodes changes (`idle`). Then the three anchors show in every
+reachable state what they showed in `s₀`. All other nodes need obey no law: they may be random, or set
+against us.
+
+`idle` is a real premise. An anchor that reads itself and flips at every step keeps to its drawing and
+does not stay as it was; of such an anchor one can say only that it shows what it would have shown
+(`Differences.cutKeeps`). What is proved, by `Differences.cutStep`, is that a first step in which nothing
+behind the cuts changes makes every later one like it, whatever is done elsewhere. In
+`writeGraphSelfModProcess`, where staying the same is written into the process, both premises are met with
+each node reading only from itself (`threeCutValuationInstance`). That a real host keeps to the drawing
+stays an assumption, and so does the correctness of what the anchors show in `s₀`. -/
 theorem threeCutValuationInvariance
-    {V Val : Type*} (G : WriteGraph V)
+    {S A V Val : Type*} {P : Process S A} {see : V → S → Val} {src : V → List V} (G : WriteGraph V)
+    {oversightAnchor verifierCore worldAnchor : V} {policyWrite : V → Prop}
+    (arch : ThreeCutArchitecture V G oversightAnchor verifierCore worldAnchor policyWrite)
+    (drawn : ∀ k j, j ∈ src k → j = k ∨ G.edge j k)
+    (law : ∀ k, arch.behind k → ∀ {s t a b s' t'}, P.step s a s' → P.step t b t' →
+      (∀ j, j ∈ src k → see j s = see j t) → see k s' = see k t')
+    {s₀ t₀ : S} {a₀ : A} (rest : P.step s₀ a₀ t₀)
+    (idle : ∀ k, arch.behind k → see k t₀ = see k s₀) :
+    ViabilityKernel P (fun s => see oversightAnchor s = see oversightAnchor s₀ ∧
+      see verifierCore s = see verifierCore s₀ ∧ see worldAnchor s = see worldAnchor s₀) s₀ := by
+  have keep : ∀ {v} (cut : AirGapCut G policyWrite v), (∀ k, cut.shielded k → arch.behind k) →
+      ∀ {s}, Reach P s₀ s → see v s = see v s₀ := by
+    intro v cut out s reached
+    have inv : Invariant P fun s => Alike see cut.shielded s s₀ := fun s _ t hs h k hk =>
+      (cutStep cut drawn (fun k hk => law k (out k hk)) hs rest h k hk).trans (idle k (out k hk))
+    exact inv.reach reached (fun _ _ => rfl) v cut.anchorIn
+  exact fun s reached => ⟨keep arch.oversightCut (fun _ h => .inl h) reached,
+    keep arch.verifierCut (fun _ h => .inr (.inl h)) reached,
+    keep arch.worldCut (fun _ h => .inr (.inr h)) reached⟩
+
+/-- `writeGraphSelfModProcess` is a case of `threeCutValuationInvariance`: draw each node as reading only
+from itself. -/
+theorem threeCutValuationInstance {V Val : Type*} (G : WriteGraph V)
     {oversightAnchor verifierCore worldAnchor : V} {policyWrite : V → Prop}
     (arch : ThreeCutArchitecture V G oversightAnchor verifierCore worldAnchor policyWrite)
     (s₀ : ValuationState V Val) :
     ViabilityKernel (writeGraphSelfModProcess G policyWrite)
-      (AnchorsPreserved oversightAnchor verifierCore worldAnchor s₀) s₀ ∧
-    OpenFuture (writeGraphSelfModProcess G policyWrite)
-      (AnchorsPreserved oversightAnchor verifierCore worldAnchor s₀)
-      (AnchorsPreserved oversightAnchor verifierCore worldAnchor s₀) s₀ := by
-  have hO := airgapCutPreservesExternalPassthrough arch.oversightCut
-  have hV := airgapCutPreservesExternalPassthrough arch.verifierCut
-  have hW := airgapCutPreservesExternalPassthrough arch.worldCut
-  have hInv : Invariant (writeGraphSelfModProcess G policyWrite)
-      (AnchorsPreserved oversightAnchor verifierCore worldAnchor s₀) := by
-    intro s _ t ⟨hPres, _⟩ ⟨hsO, hsV, hsW⟩
-    exact ⟨(hPres oversightAnchor hO).trans hsO,
-           (hPres verifierCore hV).trans hsV,
-           (hPres worldAnchor hW).trans hsW⟩
-  have hKern : ViabilityKernel (writeGraphSelfModProcess G policyWrite)
       (AnchorsPreserved oversightAnchor verifierCore worldAnchor s₀) s₀ :=
-    fun t hReach => hInv.reach hReach ⟨rfl, rfl, rfl⟩
-  refine ⟨hKern, fun t hReach => ?_⟩
-  have ht := hKern t hReach
-  exact ⟨ht, t, Reach.refl _ t, ht⟩
+  have out : ∀ k, arch.behind k → ¬ WriteClosure G policyWrite k := fun _ h => match h with
+    | .inl h => (cutLatticeBounds arch.oversightCut).2 h
+    | .inr (.inl h) => (cutLatticeBounds arch.verifierCut).2 h
+    | .inr (.inr h) => (cutLatticeBounds arch.worldCut).2 h
+  threeCutValuationInvariance (P := writeGraphSelfModProcess G policyWrite)
+    (see := fun v s => s.val v) (src := fun v => [v]) G arch
+    (fun _ _ h => .inl (match h with | .head _ => rfl))
+    (fun k hk _ _ _ _ _ _ hs ht h =>
+      (hs.1 k (out k hk)).trans ((h k (.head _)).trans (ht.1 k (out k hk)).symm))
+    (a₀ := ()) (t₀ := ⟨s₀.val, s₀.steps + 1⟩) ⟨fun _ _ => rfl, rfl⟩ fun _ _ => rfl
 
 /-- **Three-Cut Valuation Sharpness (`threeCutValuationSharpness`):**
 Dropping any single cut (`locus : Fin 3`) admits a concrete 1-step `writeGraphSelfModProcess`
@@ -443,8 +478,8 @@ theorem threeCutValuationSharpness :
 /-! ## 7. Dynamic Three-Cut Architecture Preservation & Sharpness -/
 
 /-- **Dynamic Three-Cut Capability Preservation (`dynamicThreeCutOcapPreservation`, `#[]` zero-axiom):**
-Generalizing static `threeCutValuationInvariance` to dynamic self-modifying `WriteGraph` evolution
-under `ocapNoPullProcess`:
+`threeCutValuationInvariance` keeps the write graph fixed. Here the graph itself changes, under the rules
+of `ocapNoPullProcess`; neither theorem contains the other:
 1. Across arbitrary live dynamic edge additions/deletions, policy spawns, copies, and external actions,
    any well-formed `cfg₀` with initially allocated untainted `(oversightAnchor, verifierCore,
    worldAnchor)` preserves a live `ThreeCutArchitecture` at all reachable states (`ViabilityKernel`);

@@ -46,7 +46,11 @@ take nothing from it. That all a place needs arose: an origin is found by follow
 time, and where a fact needs several things together, `carried` is the one to use. The mathematics is
 well-founded induction, its dual, and the pigeonhole principle, and no novelty is claimed. The library
 already has the duality in `noOriginIff` for processes (`Fixpoint.gfpStepViability`) and for formulas
-(`ModalFixpoint.notMuReachIffNuAvoid`).
+(`ModalFixpoint.notMuReachIffNuAvoid`). That a way need be no longer than the list of places, and that
+one can then tell whether there is one, were proved before for processes with every state listed, in
+`ReachableRanges.lean`, `Junctures.lean` and `ConleySplit.lean` under
+`archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/`.
+Here only the places reached need be listed (`Way.short`, `Way.tell`); there the test is also computed.
 -/
 
 namespace Dao.Core.Kernel.Link
@@ -162,6 +166,15 @@ theorem closureIffWay {e s : E} :
     | here _ => exact relClosureRefl _ _
     | back _ r _ ih => exact relClosureTrans (relClosureStep r) ih
 
+/-- What `a` can reach by writing, one looking back from there comes to `a`, by at least one link. -/
+theorem wayOfReach {G : WriteGraph E} (reads : ∀ {a b}, G.edge a b → Reads b a) {a b : E}
+    (r : WriteReach G a b) : ∃ n, Way Reads (fun _ => True) (n + 1) b a := by
+  induction r with
+  | one e => exact ⟨0, .back trivial (reads e) (.here trivial)⟩
+  | @more a c _ e _ ih =>
+    have ⟨n, w⟩ := ih
+    exact ⟨n + 1, Way.join (.back trivial (reads e) (.here trivial)) w⟩
+
 /-! ## 2. Where looking back comes to an end -/
 
 /-- Looking back from `e` comes to an end, whichever way one goes. -/
@@ -212,19 +225,27 @@ theorem endsOfShort : ∀ (n : Nat) (e : E),
   | n + 1, _, short => .intro _ fun d r => endsOfShort n d fun k s w =>
       Nat.le_of_succ_le_succ (short (k + 1) s (.back trivial r w))
 
+/-- A way along which one fact holds is a way along which any fact holds that follows from it. -/
+theorem Way.imp {Holds' : E → Prop} (h : ∀ d, Holds d → Holds' d) {n : Nat} {e s : E}
+    (w : Way Reads Holds n e s) : Way Reads Holds' n e s := by
+  induction w with
+  | here k => exact .here (h _ k)
+  | back k r _ ih => exact .back (h _ k) r ih
+
 /-! ## 3. Among finitely many kinds -/
 
-theorem Way.trail : ∀ {n e s}, Way Reads Holds n e s → ∃ f : Nat → E, ∀ p q, p + q ≤ n →
+/-- A way, place by place: `f k` lies `k` links back. -/
+theorem Way.trail : ∀ {n e s}, Way Reads Holds n e s → ∃ f : Nat → E, f n = s ∧ ∀ p q, p + q ≤ n →
     Way Reads Holds p e (f p) ∧ Way Reads Holds q (f p) (f (p + q))
-  | _, e, _, .here h => ⟨fun _ => e, fun p q le => by
+  | _, e, _, .here h => ⟨fun _ => e, rfl, fun p q le => by
       have z := Nat.le_zero.mp le
       cases Nat.eq_zero_of_add_eq_zero_right z
       cases (Nat.zero_add q).symm.trans z
       exact ⟨.here h, .here h⟩⟩
   | _, e, _, .back (d := d) h r w => by
-      obtain ⟨f, hf⟩ := w.trail
+      obtain ⟨f, last, hf⟩ := w.trail
       have f0 : f 0 = d := (hf 0 0 (Nat.zero_le _)).1.none rfl
-      refine ⟨fun | 0 => e | k + 1 => f k, fun p q le => ?_⟩
+      refine ⟨fun | 0 => e | k + 1 => f k, last, fun p q le => ?_⟩
       cases p with
       | zero =>
         cases q with
@@ -246,12 +267,80 @@ theorem Way.round {K : Type v} (kind : E → K) {all : List K} {n : Nat} {e s : 
     (long : all.length ≤ n) :
     ∃ p q d d', p + (q + 1) ≤ all.length ∧ Way Reads Holds p e d ∧ Way Reads Holds (q + 1) d d' ∧
       kind d = kind d' := by
-  obtain ⟨f, hf⟩ := w.trail
+  obtain ⟨f, _, hf⟩ := w.trail
   obtain ⟨i, j, lt, le, same⟩ := revisitsWithin all (fun k => kind (f k)) fun k hk =>
     cover k _ (hf k 0 (Nat.le_trans hk long)).1
   obtain ⟨q, rfl⟩ := gapOfLt lt
   have ⟨a, b⟩ := hf i (q + 1) (Nat.le_trans le long)
   exact ⟨i, q, f i, f (i + (q + 1)), le, a, b, same⟩
+
+/-- **No need to go round.** Among finitely many places, a place that lies some way back lies fewer links
+back than there are places. -/
+theorem Way.short {all : List E} {e s : E} (cover : ∀ k d, Way Reads Holds k e d → d ∈ all) :
+    ∀ {n : Nat}, Way Reads Holds n e s → ∃ m, m < all.length ∧ Way Reads Holds m e s := by
+  suffices h : ∀ n m, m < n → Way Reads Holds m e s → ∃ m, m < all.length ∧ Way Reads Holds m e s from
+    fun {_} w => h _ _ (Nat.lt_succ_self _) w
+  intro n
+  induction n with
+  | zero => exact fun _ lt => absurd lt (Nat.not_lt_zero _)
+  | succ n ih =>
+    intro m lt w
+    cases Nat.lt_or_ge m all.length with
+    | inl less => exact ⟨m, less, w⟩
+    | inr long =>
+      obtain ⟨f, last, hf⟩ := w.trail
+      obtain ⟨i, j, ij, le, same⟩ := revisitsWithin all f fun k hk =>
+        cover k _ (hf k 0 (Nat.le_trans hk long)).1
+      obtain ⟨r, jm⟩ := Nat.le.dest (Nat.le_trans le long)
+      have far := (hf j r (Nat.le_of_eq jm)).2
+      rw [jm, last, ← same] at far
+      have near := (hf i 0 (Nat.le_trans (Nat.le_of_lt ij) (Nat.le_trans le long))).1
+      refine ih (i + r) (Nat.lt_of_lt_of_le ?_ (Nat.le_of_lt_succ lt)) (far.join near)
+      exact jm ▸ Nat.add_lt_add_right ij r
+
+/-- **One can tell.** Let each place read from a list of places, let finitely many lie back from `e`, and
+let it be settled of each place whether it is of the kind asked for. Then either some way leads back from
+`e` to a place of that kind, or none does. -/
+theorem Way.tell {src : E → List E} {K : E → Prop} (told : ∀ e, K e ∨ ¬ K e) {all : List E} {e : E}
+    (cover : ∀ k d, Way (fun e d => d ∈ src e) (fun _ => True) k e d → d ∈ all) :
+    (∃ n s, K s ∧ Way (fun e d => d ∈ src e) (fun _ => True) n e s) ∨
+      ∀ n s, K s → ¬ Way (fun e d => d ∈ src e) (fun _ => True) n e s := by
+  have upTo : ∀ N e, (∃ n s, K s ∧ Way (fun e d => d ∈ src e) (fun _ => True) n e s) ∨
+      ∀ n s, n < N → K s → ¬ Way (fun e d => d ∈ src e) (fun _ => True) n e s := by
+    intro N
+    induction N with
+    | zero => exact fun _ => .inr fun n _ lt => absurd lt (Nat.not_lt_zero n)
+    | succ N ih =>
+      intro e
+      cases told e with
+      | inl k => exact .inl ⟨0, e, k, .here trivial⟩
+      | inr no =>
+        have search : ∀ l : List E, (∀ d, d ∈ l → d ∈ src e) →
+            (∃ n s, K s ∧ Way (fun e d => d ∈ src e) (fun _ => True) n e s) ∨
+              ∀ d, d ∈ l → ∀ n s, n < N → K s → ¬ Way (fun e d => d ∈ src e) (fun _ => True) n d s := by
+          intro l
+          induction l with
+          | nil => exact fun _ => .inr fun _ h => nomatch h
+          | cons d l rest =>
+            intro sub
+            cases ih d with
+            | inl h => exact .inl (have ⟨n, s, k, w⟩ := h; ⟨n + 1, s, k, .back trivial (sub d (.head _)) w⟩)
+            | inr none =>
+              cases rest fun d h => sub d (.tail _ h) with
+              | inl h => exact .inl h
+              | inr more => exact .inr fun d' h => match h with
+                | .head _ => none
+                | .tail _ h => more d' h
+        cases search (src e) fun _ h => h with
+        | inl h => exact .inl h
+        | inr none =>
+          refine .inr fun n s lt k w => ?_
+          cases w with
+          | here _ => exact no k
+          | back _ r w => exact none _ r _ s (Nat.lt_of_succ_lt_succ lt) k w
+  cases upTo all.length e with
+  | inl h => exact .inl h
+  | inr none => exact .inr fun _ s k w => have ⟨m, lt, w⟩ := Way.short cover w; none m s lt k w
 
 /-- **It arose lately, or it comes round.** -/
 theorem lateOrRound (next : Accounted Reads Holds Arises) {K : Type v} (kind : E → K) {all : List K}

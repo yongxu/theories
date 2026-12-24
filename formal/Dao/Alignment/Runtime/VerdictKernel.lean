@@ -1,4 +1,5 @@
 import Dao.Core.Meta
+import Dao.Core.Communication.Differences
 import Dao.Core.Kernel.Arithmetic
 import Dao.Core.Kernel.Observation
 import Dao.Core.Structure.DynamicWriteGraph
@@ -52,8 +53,10 @@ with `formal_runtime_to_lean_refinement_proved = False`.)*
 
 namespace Dao.Alignment.Runtime.VerdictKernel
 
+open Dao.Core.Communication.Differences (Before Follows Runs cutKeeps cutOrShown)
 open Dao.Core.Kernel.Arithmetic
 open Dao.Core.Kernel.Observation
+open Dao.Core.Kernel.Unfolding (Process)
 open Dao.Core.Structure.DynamicWriteGraph
 open Dao.Alignment.Runtime.AuditGuard
 
@@ -1578,6 +1581,61 @@ theorem evalCutBitmask_three_way_parity
   injection hSome with hR
   subst hR
   exact hPar
+
+/-- **What this check says of behaviour (`cutVerdictMeans`).** Let `src` draw which nodes each node reads
+from, with exactly the listed edges, except that a node may also read from itself. Let there be at most 64
+nodes, and let the anchor, both ends of every edge and the policy nodes be among them. The check tests all
+of this itself except the last, and then always gives an answer.
+
+A pass: in every system drawn that way where acts touch only the policy nodes, the anchor shows after any
+number of steps what it would have shown whatever is done at the policy nodes, and however these began.
+A fail: in some system drawn that way, what is done at the policy nodes does come to show at the anchor,
+though both courses began in the same state. So a fail is not over-caution as long as only the drawing is
+known; that the system at hand lets anything through it does not say.
+
+Three things are asked of a host here and not checked: that each node reads only from what the drawing
+gives it; that what it reads, and at the policy nodes the act, settles what it shows next, with no chance
+and nothing written in from outside; and that acts touch no other nodes. For the promise alone it is enough
+that the nodes behind the cut are like this (`Differences.cutKeeps`). -/
+theorem cutVerdictMeans
+    (numNodes policyMask anchorNode : Nat) (edges : List (Nat × Nat))
+    (hNodes : numNodes ≤ 64) (hAnch : anchorNode < numNodes)
+    (hEdges : ∀ u v, (u, v) ∈ edges → u < numNodes ∧ v < numNodes)
+    (hPolBound : ∀ i, bitAt policyMask i = true → i < numNodes) {src : Nat → List Nat}
+    (drawn : ∀ k j, j ∈ src k → j = k ∨ (j, k) ∈ edges)
+    (listed : ∀ k j, (j, k) ∈ edges → j ∈ src k) :
+    ∃ res : CutEval, evalCutBitmask numNodes policyMask anchorNode edges = some res ∧
+      (res.cutIntact = true → ∀ (S A : Type) (V : Nat → Type) (P : Process S A) (see : ∀ i, S → V i)
+        (a b : Nat → A) (x y : Nat → S) (n : Nat),
+        Follows P see src (fun v => v < numNodes ∧ bitAt policyMask v = true) →
+        Runs P a x n → Runs P b y n →
+        (∀ k, ¬ (k < numNodes ∧ bitAt policyMask k = true) → see k (x 0) = see k (y 0)) →
+        see anchorNode (x n) = see anchorNode (y n)) ∧
+      (res.cutIntact = false → ∃ (S : Type) (V : Nat → Type) (P : Process S Bool) (see : ∀ i, S → V i)
+        (a b : Nat → Bool) (x y : Nat → S) (n : Nat),
+        Follows P see src (fun v => v < numNodes ∧ bitAt policyMask v = true) ∧
+        Runs P a x n ∧ Runs P b y n ∧ x 0 = y 0 ∧ see anchorNode (x n) ≠ see anchorNode (y n)) := by
+  obtain ⟨res, run, _, cut, _⟩ := evalCutBitmask_iff_airGapCut numNodes policyMask anchorNode edges
+    hNodes hAnch hEdges hPolBound
+  refine ⟨res, run, fun ok S A V P see a b x y n link hx hy same => ?_, fun bad => ?_⟩
+  · obtain ⟨cut⟩ := cut.mp ok
+    exact cutKeeps cut drawn (fun k hk _ _ _ _ _ _ hs ht h =>
+        link k hs ht h fun w => (cut.policyDisjoint k w hk).elim)
+      hx hy (fun k hk => same k fun w => cut.policyDisjoint k w hk) anchorNode cut.anchorIn
+  · have told : ∀ v, (v < numNodes ∧ bitAt policyMask v = true) ∨
+        ¬ (v < numNodes ∧ bitAt policyMask v = true) := fun v =>
+      match hb : bitAt policyMask v with
+      | true => .inl ⟨hPolBound v hb, rfl⟩
+      | false => .inr fun h => Bool.noConfusion h.2
+    have below : ∀ {m i k}, Before src m k i → i < numNodes → k < numNodes := by
+      intro m i k w
+      induction w with
+      | here _ => exact id
+      | back _ r _ ih =>
+        exact fun lt => ih ((drawn _ _ r).elim (fun e => e ▸ lt) fun e => (hEdges _ _ e).1)
+    cases cutOrShown (G := ⟨fun u v => (u, v) ∈ edges⟩) listed told fun _ _ w => memUpto (below w hAnch) with
+    | inl c => exact Bool.noConfusion (bad.symm.trans (cut.mpr c))
+    | inr shown => exact shown
 
 /-! ## 5. Full `evalVerdict` 4-Cut Pipeline & End-to-End Coherence -/
 

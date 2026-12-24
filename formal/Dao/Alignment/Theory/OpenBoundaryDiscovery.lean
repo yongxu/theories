@@ -33,7 +33,11 @@ zero `native_decide`) module proves:
 4. `capturedOrUnderfundedContestationBlindsGuard`: when either policy writes capture the
    contestation channel (`WriteClosure`) OR bearer capacity falls below `contestCost`, the
    augmented observation splits `(wGood, wBad)` — instantiating `FiniteLog.splitPassesBad` so every
-   sound prefix alarm passes the unmodeled catastrophe silently ("zero dissent ≠ safety").
+   sound prefix alarm passes the unmodeled catastrophe silently ("zero dissent ≠ safety"). That a
+   captured or underfunded channel is silent, and that a funded one which policy does not reach speaks
+   exactly when the state is not safe, is the definition of `contestSignal`, not a result. From the graph
+   alone, `Differences.actShows` gives less: where policy reaches the channel, in some system drawn that
+   way what policy does makes it show something other than it would have shown.
 5. Sharpness countermodels:
    - `droppingAirGapCutBreaksDetectionWitness`: fully funded bearer (`capacity = 10 ≥ 1`) still
      silenced by a single `policyWrite → contestNode` write edge; cutting that edge restores an

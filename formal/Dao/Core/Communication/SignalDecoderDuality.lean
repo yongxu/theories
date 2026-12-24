@@ -51,8 +51,9 @@ name, no duality between signals and decoders is stated:
    - `CommArch`, `CommEnv`, `reserveStep`, `reserveProc`, `archLive` (joint resource + deadline
      liveness), `balancedOnTimeOutlives`, `crossedFrontierConcreteWitness`
      (non-vacuous concrete crossing refuting any total preorder via `totalRefutesCrossedRelations`);
-   - `wiringUpkeepStarvesLeanNiche`, `specializedWireSeveringWall` (severed readout derived from
-     `¬ WriteReach` via causal-disconnect hypothesis).
+   - `wiringUpkeepStarvesLeanNiche`, `specializedWireSeveringWall` (that a receiver with no way to it is
+     not affected is assumed there, as `hNoLink`; `Differences.cutKeeps` proves it for a system whose
+     places behind the cut keep to their drawing).
 
 **Not proved (external scope):** how a signal, a reader or a wire first forms; physical noise models, continuous diffusion, and empirical
 realization of any declared graph or resource budget.
@@ -2141,8 +2142,8 @@ def redundantTwoPathGraph : WriteGraph TwoPathNode where
 /-- **Negative Countermodel 2 — `specializedWireSeveringWall`:**
 1. Deleting the sole edge `(i, false) → (i, true)` in `isolatedPairsGraph Idx` severs reachability;
    for **any** causally faithful readout `read : WriteGraph (Idx × Bool) → Bool → Out` (whose
-   output cannot depend on input `s` when `¬ WriteReach G (i, false) (i, true)`), severing the
-   edge **derives** `FiberSplit` and `Response.conflict` on the binary identity task;
+   output cannot depend on input `s` when `¬ WriteReach G (i, false) (i, true)`, which is assumed as
+   `hNoLink` and used only at the severed graph), severing the edge **derives** `FiberSplit` and `Response.conflict` on the binary identity task;
 2. By contrast, `redundantTwoPathGraph` preserves `WriteReach` from `.src` to `.dst` under
    deleting ANY single edge `(u, v)`;
 3. If repair takes `repairTime` with `N ≤ t0 + repairTime`, `CutAt.lateTurnFails` rules out

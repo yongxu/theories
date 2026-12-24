@@ -1,3 +1,4 @@
+import Dao.Core.Kernel.Link
 import Dao.Core.Structure.SelfKeeping
 
 set_option autoImplicit false
@@ -29,6 +30,15 @@ from it; and nothing in all this keeps itself going once the part is back.
 such course, what remains lies in the largest group in all this that keeps itself going, and some run
 ends at rest with that whole group left.
 
+**Main theorem.** `heldByRound`: take finitely many parts and a group that keeps itself going. Each of its
+parts is made though nothing is there, or is linked from a part of the group: one that, put in with
+nothing else changed, turns it in some state from not made to made. Followed back from any part of the
+group, these links come within as many steps as there are parts to a part made though nothing is there,
+or they come round. So if the rest make nothing out of nothing, and no round of such links lies among the
+changes the loss can bring on, before the part is back or after, then nothing among these changes keeps
+itself going once the part is back, which is the third of the conditions above (`nothingLeft`). That can
+be looked up before one knows what is left. Whether the part comes back it does not say.
+
 **Main theorem.** `nextTimeEither`: what may be left can make the next loss good at once, and in
 another rule it can make the next loss final.
 
@@ -39,18 +49,29 @@ the lost part, and how its being missing or present bears on the rest. When its 
 takes the value the rule gives, so what cannot be made then goes. `unlikeTurns` carries a rule and an
 intact state into that form; whether the direction holds must be checked for each rule. The form is
 narrow: `mending` in `SelfKeeping` needs its `base` taken as fixed. The intact state is not assumed
-to be at rest in this half; if it is not, what is left may owe nothing to the loss.
+to be at rest in this half; if it is not, what is left may owe nothing to the loss. `nothingLeft` does
+assume that the rest stay as they are when the part is there and nothing among them is unlike.
 
 **Does not show.** How such a rule came to be. Each step of a way holds in some state, which the run
 may never have met, so a way is not a record of what caused what. Nothing says that the return is a
 repair: with there and not there exchanged, the same theorem describes a silence that puts down
-whoever speaks. What is left behind is not said to be learnt or to fit. The rule already holds what
-it does. The facts are close to known ones on negative feedback circuits and on order-preserving
-systems, and no novelty is claimed.
+whoever speaks. `heldByRound` goes one way only: a round of links need not hold anything up, and one
+part that keeps itself is already a round. What is left behind is not said to be learnt or to fit. The
+rule already holds what it does. The facts are close to known ones on negative feedback circuits and on
+order-preserving systems, and no novelty is claimed.
+
+That a group each of whose members is held up by another comes round is older: for any relation it is
+`OrderAndCycles.hasPredecessorsIffReachedFromCycle`, and `conditional/renewal/RenewalClosure.lean` and
+`becoming/Becoming/WhatLasts.lean`, under
+`archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/`,
+prove it for parts that renew or feed each other. In `heldByRound` the links are read off the rule itself,
+and the way back may also end at a part made though nothing is there. `Renewal.helpedInCircle` follows
+supporters that were really there at earlier turns; here nothing is followed in time.
 -/
 
 namespace Dao.Core.Structure.ComingBack
 
+open Dao.Core.Kernel.Link (Accounted lateOrRound)
 open Dao.Core.Structure.SelfKeeping
 
 universe u
@@ -189,7 +210,8 @@ theorem eitherTurn {F : (V → Bool) → V → Bool} {S S' : V → Bool}
 
 /-- Whatever has been unlike `K` at some moment of a run is reached by a signed way from a source: a
 part that began unlike `K`, or one that `K` does not itself keep as it is. `O` collects those
-places, and the way stays among them. -/
+places, and the way stays among them. Without the signs, `Communication.Differences.comesFrom` already
+leads back to such a source, with one course standing still at `K`. -/
 theorem tracedBack [DecidableEq V] {F : (V → Bool) → V → Bool} {all : List V}
     (hall : ∀ z, z ∈ all) (same : ∀ S T, (∀ z, S z = T z) → ∀ z, F S z = F T z)
     (K : V → Bool) {D T : V → Bool} (r : Run F D T) :
@@ -1149,9 +1171,63 @@ theorem whatIsLeft (hR : Spreads R) {all : List V} (hall : ∀ z, z ∈ all)
     exact followRun [] _ _ _
   · exact (hR.same _ _ (homewardEnds hR all heal) z).trans
       ((homewardRests hR hall hold z).trans (homewardEnds hR all heal z).symm)
+
+/-! ## 7. What holds up what is left -/
+
+/-- A way of `n` links back from one part to another through parts of `U`. A link means that in some state,
+putting in the one part and changing nothing else turns the next from not made to made; the one part need
+not be enough by itself. This is `Link.Way`, with the rule's own links. -/
+abbrev HeldUp (F : (V → Bool) → V → Bool) (U : V → Bool) : Nat → V → V → Prop :=
+  Kernel.Link.Way (fun j i => Edge F true i j) fun z => U z = true
+
+/-- **Held up by a round.** Take finitely many parts and a group that the rule keeps going (`up`). Followed
+back from any of its parts, what holds it up comes, within as many links as there are parts, to a part
+that is made though nothing is there, or it comes round. -/
+theorem heldByRound [DecidableEq V] {F : (V → Bool) → V → Bool} {all : List V}
+    (hall : ∀ z, z ∈ all) (same : ∀ S T, (∀ z, S z = T z) → ∀ z, F S z = F T z) {U : V → Bool}
+    (up : Sub U (F U)) {v : V} (hv : U v = true) :
+    (∃ k z, k < all.length ∧ HeldUp F U k v z ∧ F (fun _ => false) z = true) ∨
+      ∃ p q d, p + (q + 1) ≤ all.length ∧ HeldUp F U p v d ∧ HeldUp F U (q + 1) d d := by
+  have next : Accounted (fun j i => Edge F true i j) (fun z => U z = true)
+      (fun z => F (fun _ => false) z = true) := fun j hj => by
+    cases b : F (fun _ => false) j with
+    | true => exact .inl b
+    | false =>
+      have made : F (mix (fun _ => false) U all) j = true :=
+        (same _ _ (fun z => mixIn _ U all z (hall z)) j).trans (up j hj)
+      obtain ⟨i, d, e, _⟩ := oneTurns same (fun _ => false) U j all
+        fun q => Bool.noConfusion ((b.symm.trans q).trans made)
+      have hi : U i = true := (boolNe d)
+      rw [hi, made] at e
+      exact .inr ⟨i, e, hi⟩
+  cases lateOrRound next (fun z => z) (fun _ d _ => hall d) hv with
+  | inl h => exact .inl h
+  | inr h =>
+    obtain ⟨p, q, d, d', le, w, r, e⟩ := h
+    cases (show d = d' from e)
+    exact .inr ⟨p, q, d, le, w, r⟩
+
+/-- **When nothing is left.** Suppose that with `none` back and nothing else unlike, the rest stay as they
+are, and that no round of links lies among the changes the loss can bring on, before the part is back or
+after (`reached`). Then none of these changes keep themselves going (`leftOver` is empty), which is the
+third condition of `goesBackEntirelyIff`; it says nothing of the other two. The converse fails: such a
+round need not hold anything up. -/
+theorem nothingLeft [DecidableEq V] (hR : Spreads R) {all : List V} (hall : ∀ z, z ∈ all)
+    (still : ∀ v, beside R false (fun _ => false) v = false)
+    (none : ∀ d q, ¬ HeldUp (beside R false) (reached R all) (q + 1) d d) (v : V) :
+    leftOver R all v = false := by
+  cases b : leftOver R all v with
+  | false => rfl
+  | true =>
+    have same : ∀ S T : V → Bool, (∀ z, S z = T z) → ∀ z, beside R false S z = beside R false T z :=
+      fun S T h z => hR.same (put false S) (put false T)
+        (fun w => match w with | .none => rfl | some u => h u) (some z)
+    cases heldByRound hall same (coreHolds (hR.rest false) hall (reached R all)) b with
+    | inl h => obtain ⟨_, z, _, _, m⟩ := h; exact Bool.noConfusion ((still z).symm.trans m)
+    | inr h => obtain ⟨_, q, d, _, _, r⟩ := h; exact absurd (r.imp (stageSub _ _ _)) (none d q)
 end
 
-/-! ## 7. The next loss -/
+/-! ## 8. The next loss -/
 
 /-- Two parts beside the one that is lost. -/
 inductive Aid
