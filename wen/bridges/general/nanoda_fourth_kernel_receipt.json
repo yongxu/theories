@@ -1,7 +1,7 @@
 {
   "schema": "nanoda-fourth-kernel-receipt/v1",
-  "generated_at_utc": "2026-12-24T07:49:59Z",
-  "base_commit": "ff9a2c9bc3",
+  "generated_at_utc": "2026-12-24T13:23:51Z",
+  "base_commit": "1f4ddcfbd4",
   "checker": "nanoda_bin",
   "checker_path": "~/.local/bin/nanoda_bin",
   "checker_version": "nanoda_bin 0.4.33",
@@ -13,7 +13,7 @@
   "permitted_axioms": [],
   "unpermitted_axiom_hard_error": true,
   "modules_checked": 4,
-  "total_checked_declarations": 17495,
+  "total_checked_declarations": 17724,
   "all_zero_axioms": true,
   "all_returncode_zero": true,
   "results": [
@@ -80,24 +80,24 @@
     {
       "target": "GeneralCorpus",
       "source_path": "wen/bridges/general/export/GeneralCorpus.lean",
-      "source_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
+      "source_sha256": "046c2b8223a15b01d7ee3c70fc733f734dcedd9c5ef080c47b036fe6060b41c3",
       "export_mode": "wencone_theorem_roots",
-      "export_roots_count": 471,
-      "owned_declarations_count": 27856,
-      "exported_declaration_blocks": 13438,
-      "checked_declarations_count": 13438,
-      "export_bytes": 20240976,
-      "export_sha256": "3b0477f8dc02ee04003f14ce27a61bc5b0f57af20d8b9cf8c56bedf47a61edf8",
+      "export_roots_count": 478,
+      "owned_declarations_count": 28284,
+      "exported_declaration_blocks": 13667,
+      "checked_declarations_count": 13667,
+      "export_bytes": 20531688,
+      "export_sha256": "54837f4691250bb2608819a629859de3c2b4bd75efa49cf8d3b4f26e63970018",
       "permitted_axioms": [],
       "axioms_observed": [],
       "sorry_count": 0,
       "returncode": 0,
-      "elapsed_ms": 605,
-      "stdout_summary": "Checked 13438 declarations with no errors",
-      "entry_digest_sha256": "8f49b5f243dced0f12a87ac13622f11ff42ab7a10d33983d7980700baf071523",
-      "checked_at_utc": "2026-12-23T21:44:38Z"
+      "elapsed_ms": 467,
+      "stdout_summary": "Checked 13667 declarations with no errors",
+      "entry_digest_sha256": "46a89bd3494d4d354310496d9091450597893d68a7ee7c88b8581776f4ef6901",
+      "checked_at_utc": "2026-12-24T13:23:11Z"
     }
   ],
   "statement_fidelity_note": "nanoda_bin independently verifies proof-object type-checking soundness and strict zero-axiom closure (permitted_axioms=[], unpermitted_axiom_hard_error=true) over the lean4export v3.1.0 NDJSON declaration cones ONLY. It does NOT establish prose-to-statement fidelity, empirical validity, or cross-language AST equivalence (which are audited separately by check_xing_lean_rust_parity.py and statement review).",
-  "receipt_digest_sha256": "03a6434c4f5c75050212969a252ce3cbb866193211082261cc828fe01fd1f507"
+  "receipt_digest_sha256": "03d44f7608c453050ea3b49294a4dc3aaf978f307f598b10a8e096769ef5c25e"
 }

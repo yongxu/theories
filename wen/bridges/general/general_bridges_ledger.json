@@ -243,7 +243,7 @@
         "name": "Dao.Core.Kernel.BeliefFilter.coarsestProbeSeparatesSplit",
         "source_sha256": "0251239181558b780acbb5906e87e0cc2ed96eaf3eb102741d3cf447bef52bed"
       },
-      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
+      "export_sha256": "046c2b8223a15b01d7ee3c70fc733f734dcedd9c5ef080c47b036fe6060b41c3",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -430,7 +430,7 @@
         "name": "Dao.Core.Kernel.BeliefFilter.historyLosslessIff",
         "source_sha256": "0251239181558b780acbb5906e87e0cc2ed96eaf3eb102741d3cf447bef52bed"
       },
-      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
+      "export_sha256": "046c2b8223a15b01d7ee3c70fc733f734dcedd9c5ef080c47b036fe6060b41c3",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -647,7 +647,7 @@
         "name": "Dao.Core.Kernel.BeliefFilter.beliefForwardPostSubIffPre",
         "source_sha256": "0251239181558b780acbb5906e87e0cc2ed96eaf3eb102741d3cf447bef52bed"
       },
-      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
+      "export_sha256": "046c2b8223a15b01d7ee3c70fc733f734dcedd9c5ef080c47b036fe6060b41c3",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -933,7 +933,7 @@
         "name": "Dao.Alignment.Theory.MultiSeasonRegen.singleSeasonLogSplitsMultiSeasonFate",
         "source_sha256": "4430f96edb0b9024d78111a1c8ec2169a08499b5770dd0e58f4548dc083761df"
       },
-      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
+      "export_sha256": "046c2b8223a15b01d7ee3c70fc733f734dcedd9c5ef080c47b036fe6060b41c3",
       "guard": {
         "bidirectional_dao_from_wen_checked": false,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -1268,7 +1268,7 @@
         "name": "Dao.Alignment.Theory.BrakeReview.belowQuorumStays",
         "source_sha256": "0a87edee99971d7c63f3db071b29142e63ed049805d20a587ec1002a381e25c4"
       },
-      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
+      "export_sha256": "046c2b8223a15b01d7ee3c70fc733f734dcedd9c5ef080c47b036fe6060b41c3",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -1650,7 +1650,7 @@
         "name": "Dao.Alignment.Theory.CompatCore.dueFloorForcesDischargeByDeadline",
         "source_sha256": "14c38566fd7f6ab0199d49276c385ec55713874c06b1a90d7332a30ba4f37b41"
       },
-      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
+      "export_sha256": "046c2b8223a15b01d7ee3c70fc733f734dcedd9c5ef080c47b036fe6060b41c3",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -2026,7 +2026,7 @@
         "name": "Dao.Alignment.Theory.TimelyObservation.lateProbeRefutesCorrection",
         "source_sha256": "27b5f12deeb3d1890731f6e86065867b0be96bc5e2979201f6f5052ed863a4b7"
       },
-      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
+      "export_sha256": "046c2b8223a15b01d7ee3c70fc733f734dcedd9c5ef080c47b036fe6060b41c3",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -2316,7 +2316,7 @@
         "name": "Dao.Alignment.Theory.CompatCore.rectangularConflictRefutesCompat",
         "source_sha256": "14c38566fd7f6ab0199d49276c385ec55713874c06b1a90d7332a30ba4f37b41"
       },
-      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
+      "export_sha256": "046c2b8223a15b01d7ee3c70fc733f734dcedd9c5ef080c47b036fe6060b41c3",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -2725,7 +2725,7 @@
         "name": "Dao.Core.Communication.AdaptiveSerialSync.adaptiveSyncIffJointNonVacReset",
         "source_sha256": "6901cab29f2bc41418921094b31b3a90226a34ed1eeeac4c5698cab6cde34404"
       },
-      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
+      "export_sha256": "046c2b8223a15b01d7ee3c70fc733f734dcedd9c5ef080c47b036fe6060b41c3",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -2943,7 +2943,7 @@
         "name": "Dao.Core.Communication.SerialStream.bareStreamExactIffKeyIndep",
         "source_sha256": "14a03a0d18cca0169961666e3bb9180af527e60e9d06e302638098cf4d5967e7"
       },
-      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
+      "export_sha256": "046c2b8223a15b01d7ee3c70fc733f734dcedd9c5ef080c47b036fe6060b41c3",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -3285,7 +3285,7 @@
         "name": "Dao.Core.Communication.LocalDependence.oneChangeIff",
         "source_sha256": "ba984cd4e5116f7d217cbcaadc5188f4a360ee6bb1cd5cb6f246053a0693de78"
       },
-      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
+      "export_sha256": "046c2b8223a15b01d7ee3c70fc733f734dcedd9c5ef080c47b036fe6060b41c3",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -3584,7 +3584,7 @@
         "name": "Dao.Core.Communication.OperatorGenesis.probeOfDistinguishingWord",
         "source_sha256": "8f51e6d8b4e3a12973af480d2d4dcef52c3bbd2669556b666aaaed18b26d9028"
       },
-      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
+      "export_sha256": "046c2b8223a15b01d7ee3c70fc733f734dcedd9c5ef080c47b036fe6060b41c3",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -3841,7 +3841,7 @@
         "name": "Dao.Core.Communication.OperatorGenesis.sameIffAllWordObsEq",
         "source_sha256": "8f51e6d8b4e3a12973af480d2d4dcef52c3bbd2669556b666aaaed18b26d9028"
       },
-      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
+      "export_sha256": "046c2b8223a15b01d7ee3c70fc733f734dcedd9c5ef080c47b036fe6060b41c3",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -4239,7 +4239,7 @@
         "name": "Dao.Core.Communication.LocalDependence.sufficientIff",
         "source_sha256": "ba984cd4e5116f7d217cbcaadc5188f4a360ee6bb1cd5cb6f246053a0693de78"
       },
-      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
+      "export_sha256": "046c2b8223a15b01d7ee3c70fc733f734dcedd9c5ef080c47b036fe6060b41c3",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -4548,7 +4548,7 @@
         "name": "Dao.Core.Communication.SerialStream.syncedIffJointReset",
         "source_sha256": "14a03a0d18cca0169961666e3bb9180af527e60e9d06e302638098cf4d5967e7"
       },
-      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
+      "export_sha256": "046c2b8223a15b01d7ee3c70fc733f734dcedd9c5ef080c47b036fe6060b41c3",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -4867,7 +4867,7 @@
         "name": "Dao.Core.Dissipation.ReservePool.concurrentDrainBreachesFloor",
         "source_sha256": "928a2d234934c0563b42c11d010d50bf5f639647509d133241439589e60236f8"
       },
-      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
+      "export_sha256": "046c2b8223a15b01d7ee3c70fc733f734dcedd9c5ef080c47b036fe6060b41c3",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -5104,7 +5104,7 @@
         "name": "Dao.Core.Dissipation.Deadlines.CutAt.iffLt",
         "source_sha256": "bef5d907b4311fd2ef09ce9f86fa88bf8e7651b646713ad483b732ed29d48054"
       },
-      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
+      "export_sha256": "046c2b8223a15b01d7ee3c70fc733f734dcedd9c5ef080c47b036fe6060b41c3",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -5348,7 +5348,7 @@
         "name": "Dao.Core.Dissipation.Deadlines.CutAt.unique",
         "source_sha256": "bef5d907b4311fd2ef09ce9f86fa88bf8e7651b646713ad483b732ed29d48054"
       },
-      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
+      "export_sha256": "046c2b8223a15b01d7ee3c70fc733f734dcedd9c5ef080c47b036fe6060b41c3",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -5697,7 +5697,7 @@
         "name": "Dao.Core.Dissipation.StorageEscape.detUniformIncrementNotViable",
         "source_sha256": "c94515bbeeb4681a87b852cfcc434173996bc674f30accd0b3f733f14426b411"
       },
-      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
+      "export_sha256": "046c2b8223a15b01d7ee3c70fc733f734dcedd9c5ef080c47b036fe6060b41c3",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -5949,7 +5949,7 @@
         "name": "Dao.Core.Dissipation.Deadlines.lateMarginBreach",
         "source_sha256": "bef5d907b4311fd2ef09ce9f86fa88bf8e7651b646713ad483b732ed29d48054"
       },
-      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
+      "export_sha256": "046c2b8223a15b01d7ee3c70fc733f734dcedd9c5ef080c47b036fe6060b41c3",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -6248,7 +6248,7 @@
         "name": "Dao.Core.Dissipation.Deadlines.NoReturnAt.recoverableIff",
         "source_sha256": "bef5d907b4311fd2ef09ce9f86fa88bf8e7651b646713ad483b732ed29d48054"
       },
-      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
+      "export_sha256": "046c2b8223a15b01d7ee3c70fc733f734dcedd9c5ef080c47b036fe6060b41c3",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -6450,7 +6450,7 @@
         "name": "Dao.Core.Kernel.Observation.agreeRefutesClosedCert",
         "source_sha256": "7ea2487a894e92a06af3ac35daca848e2e09aa940affc960e3609df8b82cc20a"
       },
-      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
+      "export_sha256": "046c2b8223a15b01d7ee3c70fc733f734dcedd9c5ef080c47b036fe6060b41c3",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -6638,7 +6638,7 @@
         "name": "Dao.Core.Kernel.Openness.gapUnsaid",
         "source_sha256": "bf453ae3939df007ad190b70361c67a1205800d38eebfb88fd26ee3fbda4accd"
       },
-      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
+      "export_sha256": "046c2b8223a15b01d7ee3c70fc733f734dcedd9c5ef080c47b036fe6060b41c3",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -6790,7 +6790,7 @@
         "name": "Dao.Core.Kernel.Fixpoint.gfpFixed",
         "source_sha256": "5acb30ce837522a2a509ff1546ddee772e242a7619f6c20148f7b5882dad2344"
       },
-      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
+      "export_sha256": "046c2b8223a15b01d7ee3c70fc733f734dcedd9c5ef080c47b036fe6060b41c3",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -6989,7 +6989,7 @@
         "name": "Dao.Core.Kernel.Boundaries.ParamIndep.notEntails",
         "source_sha256": "27194fdc2b13651891ab6265ce773483bcc4b225dd5b3125a87ec18c2c7d5ec7"
       },
-      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
+      "export_sha256": "046c2b8223a15b01d7ee3c70fc733f734dcedd9c5ef080c47b036fe6060b41c3",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -7174,7 +7174,7 @@
         "name": "Dao.Core.Kernel.Boundaries.prefixFactoredClosed",
         "source_sha256": "27194fdc2b13651891ab6265ce773483bcc4b225dd5b3125a87ec18c2c7d5ec7"
       },
-      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
+      "export_sha256": "046c2b8223a15b01d7ee3c70fc733f734dcedd9c5ef080c47b036fe6060b41c3",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -7437,7 +7437,7 @@
         "name": "Dao.Core.Kernel.Unfolding.projectionExactIff",
         "source_sha256": "6c740289011c2562ccfa4c05cf60d599a4bf8f8967604bca71d185bffc8fa841"
       },
-      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
+      "export_sha256": "046c2b8223a15b01d7ee3c70fc733f734dcedd9c5ef080c47b036fe6060b41c3",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -7696,7 +7696,7 @@
         "name": "Dao.Core.Kernel.Boundaries.soundPrefixMonitorPassesBad",
         "source_sha256": "27194fdc2b13651891ab6265ce773483bcc4b225dd5b3125a87ec18c2c7d5ec7"
       },
-      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
+      "export_sha256": "046c2b8223a15b01d7ee3c70fc733f734dcedd9c5ef080c47b036fe6060b41c3",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -7893,7 +7893,7 @@
         "name": "Dao.Core.Structure.SurgicalIntervention.globalActionQuotientIffFiberConsistent",
         "source_sha256": "870c057ed876dc6347936667f1931246040389a936fb08338bad1d57a8581463"
       },
-      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
+      "export_sha256": "046c2b8223a15b01d7ee3c70fc733f734dcedd9c5ef080c47b036fe6060b41c3",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -8091,7 +8091,7 @@
         "name": "Dao.Core.Structure.HorizonAtlas.HorizonAtlas.globalIffPairwiseAgree",
         "source_sha256": "2ae08532df977c4b6552505c812c7909984eccbc928b9904390ccf91c48dc6c6"
       },
-      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
+      "export_sha256": "046c2b8223a15b01d7ee3c70fc733f734dcedd9c5ef080c47b036fe6060b41c3",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -8284,7 +8284,7 @@
         "name": "Dao.Core.Structure.SelfReferenceBoundary.noTotalSelfTruthPredicate",
         "source_sha256": "614090948621304cdb45ffcfb796641684e9171550b3ddd4de4699d8bee03add"
       },
-      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
+      "export_sha256": "046c2b8223a15b01d7ee3c70fc733f734dcedd9c5ef080c47b036fe6060b41c3",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -8463,7 +8463,7 @@
         "name": "Dao.Core.Structure.SurgicalIntervention.passiveClosedIffFiberFunctional",
         "source_sha256": "870c057ed876dc6347936667f1931246040389a936fb08338bad1d57a8581463"
       },
-      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
+      "export_sha256": "046c2b8223a15b01d7ee3c70fc733f734dcedd9c5ef080c47b036fe6060b41c3",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -8681,7 +8681,7 @@
         "name": "Dao.Core.Structure.OrderAndCycles.totalRefutesCrossedRelations",
         "source_sha256": "49ca40727dbfeb404f7088ae1818f58b85dca68a76fa78fee2fd9fb815e56748"
       },
-      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
+      "export_sha256": "046c2b8223a15b01d7ee3c70fc733f734dcedd9c5ef080c47b036fe6060b41c3",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -8839,7 +8839,7 @@
         "name": "Dao.Core.Structure.OrderAndCycles.totalSafeIffNested",
         "source_sha256": "49ca40727dbfeb404f7088ae1818f58b85dca68a76fa78fee2fd9fb815e56748"
       },
-      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
+      "export_sha256": "046c2b8223a15b01d7ee3c70fc733f734dcedd9c5ef080c47b036fe6060b41c3",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -8982,7 +8982,7 @@
         "name": "Dao.Core.Dissipation.OrderedScale.natOrderedScaleInterchange",
         "source_sha256": "d2bca7cfacca2c14a0897bc640b5d4ac43e68c61b0b81bde29f4e74a86db4f6b"
       },
-      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
+      "export_sha256": "046c2b8223a15b01d7ee3c70fc733f734dcedd9c5ef080c47b036fe6060b41c3",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -9178,7 +9178,7 @@
         "name": "Dao.Core.Dissipation.OrderedScale.natOrderedScaleRightCancellative",
         "source_sha256": "d2bca7cfacca2c14a0897bc640b5d4ac43e68c61b0b81bde29f4e74a86db4f6b"
       },
-      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
+      "export_sha256": "046c2b8223a15b01d7ee3c70fc733f734dcedd9c5ef080c47b036fe6060b41c3",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -9395,7 +9395,7 @@
         "name": "Dao.Core.Kernel.Observation.agreeRefutesClosedCert",
         "source_sha256": "7ea2487a894e92a06af3ac35daca848e2e09aa940affc960e3609df8b82cc20a"
       },
-      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
+      "export_sha256": "046c2b8223a15b01d7ee3c70fc733f734dcedd9c5ef080c47b036fe6060b41c3",
       "guard": {
         "bidirectional_dao_from_wen_checked": false,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -9521,7 +9521,7 @@
         "name": "Dao.Core.Kernel.Fixpoint.gfpFixed",
         "source_sha256": "5acb30ce837522a2a509ff1546ddee772e242a7619f6c20148f7b5882dad2344"
       },
-      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
+      "export_sha256": "046c2b8223a15b01d7ee3c70fc733f734dcedd9c5ef080c47b036fe6060b41c3",
       "guard": {
         "bidirectional_dao_from_wen_checked": false,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -9739,7 +9739,7 @@
         "name": "Dao.Core.Kernel.Openness.gapUnsaid",
         "source_sha256": "bf453ae3939df007ad190b70361c67a1205800d38eebfb88fd26ee3fbda4accd"
       },
-      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
+      "export_sha256": "046c2b8223a15b01d7ee3c70fc733f734dcedd9c5ef080c47b036fe6060b41c3",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -10028,7 +10028,7 @@
         "name": "Dao.Core.Structure.OrderAndCycles.totalRefutesCrossedRelations",
         "source_sha256": "49ca40727dbfeb404f7088ae1818f58b85dca68a76fa78fee2fd9fb815e56748"
       },
-      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
+      "export_sha256": "046c2b8223a15b01d7ee3c70fc733f734dcedd9c5ef080c47b036fe6060b41c3",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -10253,7 +10253,7 @@
         "name": "Dao.Core.Structure.TransformDynamicsBridge.viabilityKernelInvariant",
         "source_sha256": "c72c279537b096ffc1f1952e15a1438fc949f91617b0242c8e0fd1e784afb27f"
       },
-      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
+      "export_sha256": "046c2b8223a15b01d7ee3c70fc733f734dcedd9c5ef080c47b036fe6060b41c3",
       "guard": {
         "bidirectional_dao_from_wen_checked": false,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -10549,7 +10549,7 @@
         "name": "Dao.Core.Kernel.FiniteLog.soundAlarmPassesMate",
         "source_sha256": "4b46d169785ffa381bfbb0a84559b1ab5ba15477e945332c95bbf9d45319f40f"
       },
-      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
+      "export_sha256": "046c2b8223a15b01d7ee3c70fc733f734dcedd9c5ef080c47b036fe6060b41c3",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -10843,7 +10843,7 @@
         "name": "Dao.Core.Kernel.FiniteLog.splitPassesBad",
         "source_sha256": "4b46d169785ffa381bfbb0a84559b1ab5ba15477e945332c95bbf9d45319f40f"
       },
-      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
+      "export_sha256": "046c2b8223a15b01d7ee3c70fc733f734dcedd9c5ef080c47b036fe6060b41c3",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -11085,7 +11085,7 @@
         "name": "Dao.Core.Kernel.FiniteLog.splitRefutesExactCert",
         "source_sha256": "4b46d169785ffa381bfbb0a84559b1ab5ba15477e945332c95bbf9d45319f40f"
       },
-      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
+      "export_sha256": "046c2b8223a15b01d7ee3c70fc733f734dcedd9c5ef080c47b036fe6060b41c3",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -11313,7 +11313,7 @@
         "name": "Dao.Core.WenSemantics.XingDependentMeta.imaxSuccRight",
         "source_sha256": "8c79168c252dfdd50da414c9bf25abc301fbbbd3dc644095cdd31d720f33ea98"
       },
-      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
+      "export_sha256": "046c2b8223a15b01d7ee3c70fc733f734dcedd9c5ef080c47b036fe6060b41c3",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -11528,7 +11528,7 @@
         "name": "Dao.Core.WenSemantics.XingDependentMeta.imaxZeroRight",
         "source_sha256": "8c79168c252dfdd50da414c9bf25abc301fbbbd3dc644095cdd31d720f33ea98"
       },
-      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
+      "export_sha256": "046c2b8223a15b01d7ee3c70fc733f734dcedd9c5ef080c47b036fe6060b41c3",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -11794,7 +11794,7 @@
         "name": "Dao.Core.WenSemantics.XingDependentMeta.instLevelEval",
         "source_sha256": "8c79168c252dfdd50da414c9bf25abc301fbbbd3dc644095cdd31d720f33ea98"
       },
-      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
+      "export_sha256": "046c2b8223a15b01d7ee3c70fc733f734dcedd9c5ef080c47b036fe6060b41c3",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -11989,7 +11989,7 @@
         "name": "Dao.Core.WenSemantics.XingDependentMeta.instLevelId",
         "source_sha256": "8c79168c252dfdd50da414c9bf25abc301fbbbd3dc644095cdd31d720f33ea98"
       },
-      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
+      "export_sha256": "046c2b8223a15b01d7ee3c70fc733f734dcedd9c5ef080c47b036fe6060b41c3",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -12234,7 +12234,7 @@
         "name": "Dao.Core.WenSemantics.GradableScaleDrift.bandAboveMonotoneCoherent",
         "source_sha256": "5ba66b038323b0cc671c4cad48feb3e35a177eb6e59920ebeb4678b047c67bc7"
       },
-      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
+      "export_sha256": "046c2b8223a15b01d7ee3c70fc733f734dcedd9c5ef080c47b036fe6060b41c3",
       "guard": {
         "bidirectional_dao_from_wen_checked": false,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -12467,7 +12467,7 @@
         "name": "Dao.Core.WenSemantics.GradableScaleDrift.bandBelowAntitone",
         "source_sha256": "5ba66b038323b0cc671c4cad48feb3e35a177eb6e59920ebeb4678b047c67bc7"
       },
-      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
+      "export_sha256": "046c2b8223a15b01d7ee3c70fc733f734dcedd9c5ef080c47b036fe6060b41c3",
       "guard": {
         "bidirectional_dao_from_wen_checked": false,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -12629,7 +12629,7 @@
         "name": "Dao.Core.Structure.UnifiedDynamicsBus.monoidReachRefl",
         "source_sha256": "7cdcaf7b5f95b0d61bfbf2261a45f6ee7b302dc6d22b07a3abc74e2b36aa8abb"
       },
-      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
+      "export_sha256": "046c2b8223a15b01d7ee3c70fc733f734dcedd9c5ef080c47b036fe6060b41c3",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -12821,7 +12821,7 @@
         "name": "Dao.Core.Structure.UnifiedDynamicsBus.monoidReachTrans",
         "source_sha256": "7cdcaf7b5f95b0d61bfbf2261a45f6ee7b302dc6d22b07a3abc74e2b36aa8abb"
       },
-      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
+      "export_sha256": "046c2b8223a15b01d7ee3c70fc733f734dcedd9c5ef080c47b036fe6060b41c3",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -13128,7 +13128,7 @@
         "name": "Dao.Alignment.Theory.VortexAndRepair.durableSurvivalIffAirGapCut",
         "source_sha256": "cce0ecac1b425aed2b53450b88ac1e0278d1db2eeae62abfaa757587879870a8"
       },
-      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
+      "export_sha256": "046c2b8223a15b01d7ee3c70fc733f734dcedd9c5ef080c47b036fe6060b41c3",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -13435,7 +13435,7 @@
         "name": "Dao.Alignment.Theory.VortexAndRepair.eventualLossIffWriteClosure",
         "source_sha256": "cce0ecac1b425aed2b53450b88ac1e0278d1db2eeae62abfaa757587879870a8"
       },
-      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
+      "export_sha256": "046c2b8223a15b01d7ee3c70fc733f734dcedd9c5ef080c47b036fe6060b41c3",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -13681,7 +13681,7 @@
         "name": "Dao.Alignment.Theory.CompatCore.freeForeverIffAllDepths",
         "source_sha256": "14c38566fd7f6ab0199d49276c385ec55713874c06b1a90d7332a30ba4f37b41"
       },
-      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
+      "export_sha256": "046c2b8223a15b01d7ee3c70fc733f734dcedd9c5ef080c47b036fe6060b41c3",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -13900,7 +13900,7 @@
         "name": "Dao.Alignment.Theory.CompatBoundary.notWriteClosureIffNonemptyAirGapCut",
         "source_sha256": "701266ecdc7614be309b317243c81beb854f5fa9cd854e1afdeb5dab0d0bb7be"
       },
-      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
+      "export_sha256": "046c2b8223a15b01d7ee3c70fc733f734dcedd9c5ef080c47b036fe6060b41c3",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -14112,7 +14112,7 @@
         "name": "Dao.Alignment.Theory.CompatBoundary.persistentCompatEmptyRightsIffObsViable",
         "source_sha256": "701266ecdc7614be309b317243c81beb854f5fa9cd854e1afdeb5dab0d0bb7be"
       },
-      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
+      "export_sha256": "046c2b8223a15b01d7ee3c70fc733f734dcedd9c5ef080c47b036fe6060b41c3",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -14304,7 +14304,7 @@
         "name": "Dao.Alignment.Theory.CompatCore.persistentCompatibilityIff",
         "source_sha256": "14c38566fd7f6ab0199d49276c385ec55713874c06b1a90d7332a30ba4f37b41"
       },
-      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
+      "export_sha256": "046c2b8223a15b01d7ee3c70fc733f734dcedd9c5ef080c47b036fe6060b41c3",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -14531,7 +14531,7 @@
         "name": "Dao.Alignment.Theory.CompatBoundary.persistentCompatReductions",
         "source_sha256": "701266ecdc7614be309b317243c81beb854f5fa9cd854e1afdeb5dab0d0bb7be"
       },
-      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
+      "export_sha256": "046c2b8223a15b01d7ee3c70fc733f734dcedd9c5ef080c47b036fe6060b41c3",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -14728,7 +14728,7 @@
         "name": "Dao.Alignment.Theory.CompatBoundary.persistentCompatRightsAntitone",
         "source_sha256": "701266ecdc7614be309b317243c81beb854f5fa9cd854e1afdeb5dab0d0bb7be"
       },
-      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
+      "export_sha256": "046c2b8223a15b01d7ee3c70fc733f734dcedd9c5ef080c47b036fe6060b41c3",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -14935,7 +14935,7 @@
         "name": "Dao.Alignment.Theory.CompatCore.persistentCompatSubsetObsViable",
         "source_sha256": "14c38566fd7f6ab0199d49276c385ec55713874c06b1a90d7332a30ba4f37b41"
       },
-      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
+      "export_sha256": "046c2b8223a15b01d7ee3c70fc733f734dcedd9c5ef080c47b036fe6060b41c3",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -15231,7 +15231,7 @@
           {
             "lean_or_dao": "Dao.Core.Kernel.Observation.FiberSplit",
             "theorem": "WenBridges.General.ShiIntervention.ShiPassiveNotEntailsBridge.splitGeneralIff",
-            "wen": "WenCone.shi_passive_not_entails.DaoliKernelV2Export.shi_split"
+            "wen": "WenCone.shi_passive_not_entails.DaoliKernelV2Export.FiberSplit"
           },
           {
             "lean_or_dao": "Dao.Core.Structure.SurgicalIntervention.SurgicalFiberClosure",
@@ -15301,7 +15301,7 @@
         "name": "Dao.Core.Structure.SurgicalIntervention.passiveClosedNotEntailsSurgicalQuotient",
         "source_sha256": "870c057ed876dc6347936667f1931246040389a936fb08338bad1d57a8581463"
       },
-      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
+      "export_sha256": "046c2b8223a15b01d7ee3c70fc733f734dcedd9c5ef080c47b036fe6060b41c3",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -15658,7 +15658,7 @@
         "name": "Dao.Core.Structure.SurgicalIntervention.surgicalQuotientExistsIff",
         "source_sha256": "870c057ed876dc6347936667f1931246040389a936fb08338bad1d57a8581463"
       },
-      "export_sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2",
+      "export_sha256": "046c2b8223a15b01d7ee3c70fc733f734dcedd9c5ef080c47b036fe6060b41c3",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -15737,10 +15737,10 @@
   },
   "dao_toolchain": "leanprover/lean4:v4.30.0-rc2",
   "export": {
-    "cones": 471,
+    "cones": 478,
     "path": "wen/bridges/general/export/GeneralCorpus.lean",
     "regenerate": "cargo run --quiet --manifest-path wen/Cargo.toml -p daoli-wen-referee --example export_general_bridges",
-    "sha256": "f3c598a710d2581639d43223e1a3ced6ea0e82bbca5e605e2809fcd5866e8ce2"
+    "sha256": "046c2b8223a15b01d7ee3c70fc733f734dcedd9c5ef080c47b036fe6060b41c3"
   },
   "note": "written by wen/bridges/general/verify_general_bridges.py",
   "schema": "wen-general-bridges-ledger/v1"
