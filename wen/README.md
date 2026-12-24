@@ -51,7 +51,7 @@ Ren，2026-12-24（前一段节录）：
 
 ## Verify the Live Native Stack
 
-Run focused checks from the repository root (per `AGENTS.md` rule 6; defer full suites to end of a big phase):
+Run focused checks from the repository root (per `AGENTS.md` rule 6; full suites run on a server before a release, not on this Mac). On the shared Mac, put [`formal/scripts/in_slot.sh`](../formal/scripts/in_slot.sh) before each command so that sessions take turns:
 
 ```sh
 # 1. Native kernel, skin, dong, referee, m0, and native-wasm crates
