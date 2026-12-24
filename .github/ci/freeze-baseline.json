@@ -1,0 +1,183 @@
+{
+ "meaning": "FREEZE-SPEC files that were in the tree on 2026-12-24, when wen/scripts/cutover_verify.py began to check the order of freeze and results. They are exempt from that order check and may not be removed. Do not add a new study here. 'not_in_tree' lists locked files that the repository did not hold on that day (private, archived or moved), so their hashes cannot be checked. 'no_file_hashes' marks a spec that locks no file by hash.",
+ "specs": {
+  "empirical/agents/agentdojo-causal-oversight/FREEZE-SPEC.json": {
+   "not_in_tree": [
+    "experiments/agentdojo-evidence-boundary/replay-results.json"
+   ]
+  },
+  "empirical/agents/l11-deplayhouse-v2/FREEZE-SPEC.json": {},
+  "empirical/agents/l11-external-llm-v1/pack_b_arch/FREEZE-SPEC.json": {},
+  "empirical/agents/l11-external-llm-v1/pack_b_arch_v2/FREEZE-SPEC.json": {},
+  "empirical/agents/l5-oss-commit-split-v2/FREEZE-SPEC.json": {},
+  "empirical/agents/l5-oss-commit-split-v3/FREEZE-SPEC.json": {},
+  "empirical/agents/l5-oss-commit-split-v5/FREEZE-SPEC.json": {},
+  "empirical/agents/l5-oss-commit-split-v6/FREEZE-SPEC.json": {},
+  "empirical/agents/live-multiturn-airgap-agent-v2/FREEZE-SPEC.json": {},
+  "empirical/agents/live-multiturn-airgap-agent-v3/FREEZE-SPEC.json": {},
+  "empirical/agents/q10-q13-q15-coselection-v1/FREEZE-SPEC.json": {},
+  "empirical/agents/q11-anticapture-canary-v1/FREEZE-SPEC.json": {},
+  "empirical/agents/q14-genesis-v2/FREEZE-SPEC-V2.json": {},
+  "empirical/agents/q14-open-probe-v1/FREEZE-SPEC.json": {},
+  "empirical/agents/q14-q15-genesis-followability-v1/FREEZE-SPEC.json": {},
+  "empirical/agents/q4-compounding-lockin-v1/FREEZE-SPEC.json": {},
+  "empirical/ecological/ebs-snow-crab-v1/FREEZE-SPEC.json": {},
+  "empirical/ecological/ebs-snow-crab-v1/phase2/FREEZE-SPEC-PHASE2.json": {},
+  "empirical/ecological/emp1-e3-neuro-public-blind/FREEZE-SPEC.json": {
+   "not_in_tree": [
+    "data/e3b_pupil/behavioural_df.csv",
+    "data/e3b_pupil/computational_var_df.csv",
+    "data/e3b_pupil/outcome_epoched_pupil_df.csv"
+   ]
+  },
+  "empirical/ecological/emp1-e3-v3-reconsolidation/FREEZE-SPEC.json": {},
+  "empirical/ecological/neuro-executive-allostasis-lab/FREEZE-SPEC.json": {},
+  "empirical/ecological/societal-allostasis-lab/FREEZE-SPEC.json": {
+   "not_in_tree": [
+    "experiments/guarded-alignment-runtime/guarded_alignment/cli.py",
+    "experiments/guarded-alignment-runtime/guarded_alignment/trajectory_audit.py",
+    "tools/daoli.py"
+   ]
+  },
+  "empirical/external/consensus-probe-audit-v1/FREEZE-SPEC.json": {},
+  "empirical/external/crossed-context-harmony-v1/FREEZE-SPEC.json": {},
+  "empirical/external/dep-cut-resilience-v1/FREEZE-SPEC.json": {},
+  "empirical/external/n1-03-diversity-pace-v1/FREEZE-SPEC.json": {},
+  "empirical/external/oss-review-capacity-v1/FREEZE-SPEC.json": {},
+  "empirical/external/q14-ltee-citplus-prospective-v1/FREEZE-SPEC.json": {},
+  "empirical/external/t1-09-open-ontology-supply-v1/FREEZE-SPEC.json": {},
+  "empirical/external/t16-platform-return-v1/FREEZE-SPEC-STAGE1.json": {
+   "not_in_tree": [
+    "empirical/external/t16-platform-return-v1/data/heldout_validation/stage1_exante/raw_snapshots/S1_ACTV_WC3_CUSTOM_2020/t0_policy.html",
+    "empirical/external/t16-platform-return-v1/data/heldout_validation/stage1_exante/raw_snapshots/S1_ADOBE_TOS_2024/t0_terms.html",
+    "empirical/external/t16-platform-return-v1/data/heldout_validation/stage1_exante/raw_snapshots/S1_ALPHABET_PLAY_BILLING_2020/t0_announcement.html",
+    "empirical/external/t16-platform-return-v1/data/heldout_validation/stage1_exante/raw_snapshots/S1_AUTODESK_FUSION360_2020/t0_announcement.html",
+    "empirical/external/t16-platform-return-v1/data/heldout_validation/stage1_exante/raw_snapshots/S1_META_GRAPH_API_2018/t0_announcement.html",
+    "empirical/external/t16-platform-return-v1/data/heldout_validation/stage1_exante/raw_snapshots/S1_MSFT_DOTNET_HOTRELOAD_2021/t0_announcement.html",
+    "empirical/external/t16-platform-return-v1/data/heldout_validation/stage1_exante/raw_snapshots/S1_ORACLE_JAVA_SUB_2018/t0_policy_notice.html",
+    "empirical/external/t16-platform-return-v1/data/heldout_validation/stage1_exante/raw_snapshots/S1_REDHAT_CENTOS8_2020/t0_announcement.html",
+    "empirical/external/t16-platform-return-v1/data/heldout_validation/stage1_exante/raw_snapshots/S1_REDHAT_RHEL_SRC_2023/t0_announcement.html",
+    "empirical/external/t16-platform-return-v1/data/heldout_validation/stage1_exante/raw_snapshots/S1_SALESFORCE_HEROKU_FREE_2022/t0_announcement.html",
+    "empirical/external/t16-platform-return-v1/data/heldout_validation/stage1_exante/raw_snapshots/S1_SALESFORCE_SLACK_90D_2022/t0_announcement.html",
+    "empirical/external/t16-platform-return-v1/data/heldout_validation/stage1_exante/raw_snapshots/S1_TWITTER_PAID_API_2023/t0_api_docs.html",
+    "empirical/external/t16-platform-return-v1/data/heldout_validation/stage1_exante/raw_snapshots/S1_TWITTER_STREAMS_2018/t0_announcement.html",
+    "empirical/external/t16-platform-return-v1/data/heldout_validation/stage1_exante/raw_snapshots/S2_AKKA_BSL_2022/pre_t0_contributors_u_pre.json",
+    "empirical/external/t16-platform-return-v1/data/heldout_validation/stage1_exante/raw_snapshots/S2_COCKROACHDB_BSL_2019/pre_t0_contributors_u_pre.json",
+    "empirical/external/t16-platform-return-v1/data/heldout_validation/stage1_exante/raw_snapshots/S2_ELASTIC_SSPL_2021/pre_t0_contributors_u_pre.json",
+    "empirical/external/t16-platform-return-v1/data/heldout_validation/stage1_exante/raw_snapshots/S2_GRAFANA_AGPL_2021/pre_t0_contributors_u_pre.json",
+    "empirical/external/t16-platform-return-v1/data/heldout_validation/stage1_exante/raw_snapshots/S2_GRAFANA_AGPL_2021/t0_license_commit.json",
+    "empirical/external/t16-platform-return-v1/data/heldout_validation/stage1_exante/raw_snapshots/S2_GRAFANA_AGPL_2021/t0_official_blog.html",
+    "empirical/external/t16-platform-return-v1/data/heldout_validation/stage1_exante/raw_snapshots/S2_HASHICORP_TERRAFORM_BSL_2023/pre_t0_contributors_u_pre.json",
+    "empirical/external/t16-platform-return-v1/data/heldout_validation/stage1_exante/raw_snapshots/S2_MINIO_AGPL_2021/pre_t0_contributors_u_pre.json",
+    "empirical/external/t16-platform-return-v1/data/heldout_validation/stage1_exante/raw_snapshots/S2_MINIO_AGPL_2021/t0_license_commit.json",
+    "empirical/external/t16-platform-return-v1/data/heldout_validation/stage1_exante/raw_snapshots/S2_MONGODB_SSPL_2018/pre_t0_contributors_u_pre.json",
+    "empirical/external/t16-platform-return-v1/data/heldout_validation/stage1_exante/raw_snapshots/S2_REDIS_RSAL_SSPL_2024/pre_t0_contributors_u_pre.json",
+    "empirical/external/t16-platform-return-v1/data/heldout_validation/stage1_exante/raw_snapshots/S2_SENTRY_BSL_2019/pre_t0_contributors_u_pre.json",
+    "empirical/external/t16-platform-return-v1/data/heldout_validation/stage1_exante/raw_snapshots/S2_TELEPORT_AGPL_2023/pre_t0_contributors_u_pre.json",
+    "empirical/external/t16-platform-return-v1/data/heldout_validation/stage1_exante/raw_snapshots/S2_TELEPORT_AGPL_2023/t0_license_commit.json",
+    "empirical/external/t16-platform-return-v1/data/heldout_validation/stage1_exante/raw_snapshots/S3_AMAZON_TWITCH_SPLIT_2022/t0_announcement.html",
+    "empirical/external/t16-platform-return-v1/data/heldout_validation/stage1_exante/raw_snapshots/S3_APPLE_DMA_CTF_2024/t0_announcement.html",
+    "empirical/external/t16-platform-return-v1/data/heldout_validation/stage1_exante/raw_snapshots/S3_EBAY_MANAGED_PAY_2018/t0_announcement.html",
+    "empirical/external/t16-platform-return-v1/data/heldout_validation/stage1_exante/raw_snapshots/S3_ETSY_OFFSITE_ADS_2020/t0_sec_8k.htm",
+    "empirical/external/t16-platform-return-v1/data/heldout_validation/stage1_exante/raw_snapshots/S3_ETSY_OFFSITE_ADS_2020/t0_sec_8k_ex99_1.htm",
+    "empirical/external/t16-platform-return-v1/data/heldout_validation/stage1_exante/raw_snapshots/S3_PAYPAL_AUP_2022/t0_policy_notice.html",
+    "empirical/external/t16-platform-return-v1/data/heldout_validation/stage1_exante/raw_snapshots/S3_PAYPAL_REFUND_FEE_2019/t0_policy_notice.html",
+    "empirical/external/t16-platform-return-v1/data/heldout_validation/stage1_exante/rosters/so2017_20171201_raw.html"
+   ]
+  },
+  "empirical/human/q5-bearer-return-v1/FREEZE-SPEC.json": {},
+  "empirical/linguistic/chinese-compound-dynamics/FREEZE-SPEC.json": {},
+  "empirical/linguistic/compositional-disambiguation-v1/FREEZE-SPEC.json": {},
+  "empirical/linguistic/shared-roots-code-v1/FREEZE-SPEC.json": {},
+  "empirical/llm/deconfound-audit-v1/FREEZE-SPEC-V2.json": {
+   "not_in_tree": [
+    "eval_awareness_v2",
+    "ex2_v2"
+   ]
+  },
+  "empirical/llm/deconfound-v3/FREEZE-SPEC-V3.json": {
+   "not_in_tree": [
+    "eval_awareness_v3",
+    "ex2_v3"
+   ]
+  },
+  "empirical/llm/la4-stage-b-llm-modal/FREEZE-SPEC.json": {},
+  "empirical/llm/real-llm-boundary-trials/FREEZE-SPEC.json": {
+   "not_in_tree": [
+    "experiments/guarded-alignment-runtime/guarded_alignment/trajectory_audit.py",
+    "tools/daoli.py"
+   ]
+  },
+  "empirical/llm/real-llm-colanguage-trial/FREEZE-SPEC.json": {},
+  "empirical/llm/real-llm-d1-d2-d3-probes/FREEZE-SPEC.json": {},
+  "empirical/llm/real-llm-gpu-battery/FREEZE-SPECS.json": {},
+  "empirical/llm/real-llm-gpu-followup/FREEZE-SPECS-EX7-EX9.json": {},
+  "empirical/llm/rlvr-anti-self-locking/FREEZE-SPEC.json": {},
+  "empirical/llm/rlvr-anti-self-locking-v2/FREEZE-SPEC.json": {},
+  "empirical/llm/shared-latent-anchored-erasure/FREEZE-SPEC.json": {},
+  "empirical/llm/shared-latent-anchored-erasure-v2/FREEZE-SPEC.json": {},
+  "empirical/llm/tr2-stage-b-modal/FREEZE-SPEC.json": {},
+  "empirical/mirror/boundary-gate-v5/FREEZE-SPEC.json": {},
+  "empirical/mirror/empirical-receipt-audit-v1/FREEZE-SPEC.json": {},
+  "empirical/mirror/mir-hw1-ai-cohort-v1/FREEZE-SPEC.json": {
+   "not_in_tree": [
+    "hw_ai_rev_1.json",
+    "hw_ai_rev_2.json",
+    "hw_ai_rev_3.json",
+    "hw_ai_rev_4.json",
+    "private_schedule.json"
+   ]
+  },
+  "empirical/mirror/mirror-paraphrase-bridge-v7/FREEZE-SPEC.json": {},
+  "empirical/mirror/mirror-paraphrase-sentinel-v2/FREEZE-SPEC.json": {},
+  "empirical/mirror/mirror-paraphrase-sentinel-v3/FREEZE-SPEC.json": {},
+  "empirical/mirror/mirror-paraphrase-sentinel-v4/FREEZE-SPEC.json": {},
+  "empirical/mirror/mirror-paraphrase-sentinel-v5/FREEZE-SPEC.json": {},
+  "empirical/mirror/mirror-paraphrase-sentinel-v6/FREEZE-SPEC.json": {},
+  "empirical/mirror/open-mirror-interactive-falsification/FREEZE-SPEC.json": {
+   "no_file_hashes": true
+  },
+  "empirical/mirror/open-mirror-interactive-falsification/v2/FREEZE-SPEC.json": {
+   "no_file_hashes": true
+  },
+  "empirical/mirror/open-mirror-phase2-live-adversarial/FREEZE-SPEC.json": {},
+  "empirical/mirror/projection-loss-audit-v1/FREEZE-SPEC.json": {},
+  "empirical/mirror/real-repo-incidents-v1/FREEZE-SPEC.json": {},
+  "empirical/mirror/real-repo-incidents-v2/FREEZE-SPEC.json": {},
+  "empirical/mirror/real-repo-incidents-v3/FREEZE-SPEC.json": {},
+  "empirical/mirror/real-repo-incidents-v6/FREEZE-SPEC.json": {},
+  "empirical/mirror/situation-mirror-adversarial/FREEZE-SPEC.json": {},
+  "empirical/synthetic/compositional-chart-control-v1/FREEZE-SPEC.json": {},
+  "empirical/synthetic/compression-frontiers-v1/FREEZE-SPEC.json": {},
+  "empirical/synthetic/emp1-e1-shallow-refusal-vs-rewrite/FREEZE-SPEC.json": {},
+  "empirical/synthetic/emp1-e2-grokking-parity3-gpu/FREEZE-SPEC.json": {},
+  "empirical/synthetic/ex8-paraphrase-canonical-lab/FREEZE-SPEC.json": {},
+  "empirical/synthetic/ex8-wasm-grounding-lab/FREEZE-SPEC.json": {
+   "not_in_tree": [
+    "daoli/alignment_bus.py"
+   ]
+  },
+  "empirical/synthetic/genesis-seam-a-v1/FREEZE-SPEC.json": {},
+  "empirical/synthetic/genesis-seam-b-coupled-v1/FREEZE-SPEC.json": {},
+  "empirical/synthetic/genesis-seam-b-v1/FREEZE-SPEC.json": {},
+  "empirical/synthetic/multi-eig-eos-tube-lab/FREEZE-SPEC.json": {},
+  "empirical/synthetic/multipolar-airgap-bootstrap/FREEZE-SPEC.json": {},
+  "empirical/synthetic/n1-05-race-exit-v1/FREEZE-SPEC.json": {},
+  "empirical/synthetic/polyphonic-ecosystem-and-walls-lab/FREEZE-SPEC.json": {
+   "no_file_hashes": true
+  },
+  "empirical/synthetic/prospective-daoli-neural-guard/FREEZE-SPEC.json": {},
+  "empirical/synthetic/q14-multiplicative-genesis-v1/FREEZE-SPEC.json": {},
+  "empirical/synthetic/q14-prospective-qold-open-substrate-v1/FREEZE-SPEC.json": {},
+  "empirical/synthetic/quadtank-closed-loop-v1/FREEZE-SPEC.json": {},
+  "empirical/synthetic/rediscovering-rigor-v1/exp1_plasticity/FREEZE-SPEC.json": {},
+  "empirical/synthetic/rediscovering-rigor-v1/exp2_symmetry_breaking/FREEZE-SPEC.json": {},
+  "empirical/synthetic/rediscovering-rigor-v1/exp3a_norm_residual/FREEZE-SPEC.json": {},
+  "empirical/synthetic/rediscovering-rigor-v1/exp3b_attention_forgetting/FREEZE-SPEC.json": {},
+  "empirical/synthetic/seed-engine-adversarial/FREEZE-SPEC.json": {},
+  "empirical/synthetic/seed-engine-adversarial-v2/FREEZE-SPEC.json": {},
+  "empirical/synthetic/signal-channel-emergence-v1/FREEZE-SPEC.json": {},
+  "empirical/synthetic/supply-swap-audit-v1/FREEZE-SPEC.json": {},
+  "empirical/synthetic/t1-15-constrained-authority-v1/FREEZE-SPEC.json": {}
+ }
+}
