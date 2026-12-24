@@ -28,7 +28,7 @@ from .mirror_core import (
     reflect_with_provider,
 )
 from .prw_phi import DEFAULT_PRW_PHI_LEDGER, adjudicate_prw_phi_ledger
-from .tool_requests import check_field_names, cite_request, evaluate_action_request, evaluate_claim_request
+from .tool_requests import check_field_names, check_observations, cite_request, evaluate_action_request, evaluate_claim_request
 from .wen_workbench import (
     VALID_WORKBENCH_PRESETS,
     wen_check_preset,
@@ -972,6 +972,7 @@ def make_handler(
 
             try:
                 check_field_names(data, dict.fromkeys(_REFLECT_FIELDS))
+                check_observations(data.get("observations"))
             except ValueError as exc:
                 self._send_json(400, {"error": str(exc)})
                 return

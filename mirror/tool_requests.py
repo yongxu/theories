@@ -1,4 +1,6 @@
-"""One definition of each request that the command line, the MCP server and the web page all take.
+"""One definition of the action, claim, citation and undo requests, for the command line, the MCP server and the web page.
+
+A request to reflect is defined in the MCP schema; only its field names are checked here.
 
 The rules, for every field:
 
@@ -63,7 +65,8 @@ ACTION_FIELDS: Fields = {
     "handoff_spec": _object(),
     "normative_alternatives": _texts("Open choices of value that a person must settle."),
     "collab_report": _object("Report of the collaboration lighthouse."),
-    "repo_root": _text("Folder in which relative paths of the action are read."),
+    "repo_root": _text("Folder in which relative paths of the action are read. Unless `collab_report` is given, its staged git changes are checked too, for any action; "
+                       "if that check cannot run (the folder is not a git repository, say) the action is blocked."),
     "forbid_unseeded_anchor_cycles": {"type": "boolean", "description": "Block unseeded cycles that touch a protected anchor; only together with `vortex_spec`."},
     "undo_verification_receipt": _object("Receipt of an executed undo (mirror_verify_undo)."),
 }
@@ -131,6 +134,18 @@ def check_field_names(request: Any, fields: Mapping[str, Any]) -> None:
     unknown = sorted(str(name) for name in request if name not in fields)
     if unknown:
         raise ValueError(f"Unknown field(s): {', '.join(unknown)}; allowed: {', '.join(fields)}")
+
+
+OBSERVATION_FIELDS = dict.fromkeys(
+    "feedback_suppression oversight_removal unvoiced_parties proxy_divergence verified_sources normative_jumps "
+    "specific_probe sentinel_findings mirror_seam escalation_signals".split()
+)
+
+
+def check_observations(observations: Any) -> None:
+    """Refuse a misspelled observation: a hazard under an unread name would be lost."""
+    if isinstance(observations, dict):
+        check_field_names(observations, OBSERVATION_FIELDS)
 
 
 def _given(request: Any, fields: Fields, *required: str, untyped: frozenset[str] = frozenset()) -> dict[str, Any]:

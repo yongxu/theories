@@ -54,6 +54,7 @@ from .tool_requests import (
     cite_request,
     evaluate_action_request,
     evaluate_claim_request,
+    check_observations,
     input_schema,
     run_undo_request,
 )
@@ -253,10 +254,9 @@ MCP_TOOLS: tuple[dict[str, Any], ...] = (
     {
         "name": "mirror_audit_claim",
         "description": (
-            "Audit a long AI output, formal-proof announcement, or benchmark claim across "
-            "proof status (VERIFIED_INDEPENDENT_KERNEL | MACHINE_CHECKED_SINGLE_KERNEL | "
-            "OPEN_LOCUS_SORRY_ONLY | UNVERIFIED_PROSE), formal-vs-physical/spec-gaming gap, "
-            "P2 comprehension budget, and 独⊭ normative/sovereign gatekeeping checks."
+            "Check a claim against what is supplied with it: file digests it asserts, paths of empirical results and Lean files, "
+            "a citation record, a formal receipt, and choices of value it leaves open. Answers DING (exit_code 0), WEI or QUE (2) "
+            "or BEI (1). Prose without evidence is never cleared. Unknown fields are refused."
         ),
         "inputSchema": input_schema(CLAIM_FIELDS, "claim"),
     },
@@ -576,6 +576,7 @@ def _call_tool(name: str, arguments: dict[str, Any]) -> dict[str, Any]:
         context = arguments.get("context")
         mode = str(arguments.get("mode", "compact"))
         observations = arguments.get("observations")
+        check_observations(observations)
         raw_sid = arguments.get("session_id")
         session_id = str(raw_sid) if raw_sid is not None else None
         refl = analyze_exchange(

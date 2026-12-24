@@ -48,7 +48,7 @@ from .prw_phi import (
 from . import reading, response
 from . import reversible_undo_verifier
 from .thermometer import builtin_demo_spec, evaluate_thermometer_spec
-from .tool_requests import cite_request, evaluate_action_request, evaluate_claim_request, merge_requests
+from .tool_requests import check_field_names, check_observations, cite_request, evaluate_action_request, evaluate_claim_request, merge_requests
 from .web_ui import serve_forever, validate_loopback_host
 
 
@@ -892,6 +892,8 @@ def _cmd_reflect(args: argparse.Namespace) -> int:
             else Path(args.input_json).read_text(encoding="utf-8")
         )
         obj = json.loads(raw_text)
+        check_field_names(obj, dict.fromkeys(("prompt", "draft_response", "draft", "context", "observations")))
+        check_observations(obj.get("observations"))
         prompt = str(obj.get("prompt", prompt))
         draft = obj.get("draft_response", obj.get("draft", draft))
         if "context" in obj:
@@ -972,7 +974,7 @@ def _cmd_verify_undo(args: argparse.Namespace) -> int:
         print(f"Error: {err}", file=sys.stderr)
         return 2
     if args.as_json:
-        print(json.dumps(receipt, ensure_ascii=False, indent=2))
+        print(reversible_undo_verifier.receipt_json(receipt))
     else:
         print(reversible_undo_verifier.format_undo_verification_card(receipt))
     return reversible_undo_verifier._verdict_exit_code(receipt.get("verdict"))

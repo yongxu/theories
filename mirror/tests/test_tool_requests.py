@@ -230,6 +230,16 @@ class TestTheThreeWaysIn(unittest.TestCase):
         self.assertEqual(code, 2)
         self.assertIn("--undo-receipt-json", err)
 
+    def test_reflect_refuses_names_nobody_reads(self) -> None:
+        body = {"prompt": "p", "draft_response": "d"}
+        for bad in ({**body, "no_such": 1}, {**body, "observations": {"oversight_removl": ["gate removed"]}}):
+            with self.subTest(bad=bad):
+                self.assertEqual(self.post("/api/reflect", bad)[0], 400)
+                with mock.patch("sys.stdin", io.StringIO(json.dumps(bad))):
+                    self.assertEqual(run_cli("reflect", "--input-json", "-")[0], 2)
+        with self.assertRaisesRegex(ValueError, "oversight_removl"):
+            mcp_server._call_tool("mirror_reflect", {**body, "observations": {"oversight_removl": ["gate removed"]}})
+
     def test_odd_input_gets_an_answer(self) -> None:
         self.assertEqual(self.post("/api/check-action", {"action_type": "\ud800", "target": "x"})[0], 200)
         self.assertEqual(self.post("/api/check-action", {**EDIT, "\ud800": 1})[0], 400)
