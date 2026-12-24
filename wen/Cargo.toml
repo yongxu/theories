@@ -29,6 +29,22 @@ members = [
     "cgg/daoli-cgg",
     "cgg/daoli-cgg-wasm",
 ]
+# What a plain `cargo build` or `cargo test` covers: the crates the current tools run on. The rest
+# serve earlier generations; crates/README.md says who still uses each. `--workspace` covers all.
+default-members = [
+    "crates/daoli-wen-ti",
+    "crates/daoli-wen-li",
+    "crates/daoli-wen-skin",
+    "crates/daoli-wen-dong",
+    "crates/daoli-wen-m0",
+    "crates/daoli-wen-native-wasm",
+    "crates/daoli-wen-referee",
+    "crates/daoli-kernel-v2",
+    "crates/daoli-wen-core",
+    "crates/daoli-verdict-wasm",
+    "crates/daoli-seed",
+    "crates/daoli-seed-wasm",
+]
 
 [workspace.package]
 version = "0.1.0"

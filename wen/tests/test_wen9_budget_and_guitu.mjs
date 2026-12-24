@@ -55,7 +55,7 @@ function locateArtifact(relCandidates) {
   if (mainRoot !== repoRoot) roots.push(mainRoot);
   for (const r of roots) {
     for (const rel of relCandidates) {
-      const p = path.join(r, "daoli-wasm", rel);
+      const p = path.join(r, "wen", rel);
       if (existsSync(p)) return p;
     }
   }
@@ -162,7 +162,7 @@ function exportOp6(mod, cert, maxAlloc) {
 // ---------------------------------------------------------------------------
 // 1. Wave 2 syntax + automation: e.field, implicit univ, reverse-eq 推/化, congrArg
 // ---------------------------------------------------------------------------
-const suxu = readFileSync(path.join(repoRoot, "daoli-wasm/wen-core/素序.wen"), "utf8");
+const suxu = readFileSync(path.join(repoRoot, "wen/history/wen3-archive/wen-core/素序.wen"), "utf8");
 const sugarSrc = `引 素序;
 构 State : Type 曰 reserve : 数、switched : 然否。
 构 Outer : Type 曰 inner : State。
@@ -228,7 +228,7 @@ assert.equal(badNormRes.ok, false, "FW2 normative taint inside 归图 theorem mu
 // 3. > 16 MiB bundle breaks 16 MiB op 1 ceiling cleanly & passes op 5/op 6 dual-kernel
 // ---------------------------------------------------------------------------
 const baseProbe = readFileSync(
-  path.join(repoRoot, "daoli-wasm/wen-ideal/open_growth_probe.wen"),
+  path.join(repoRoot, "wen/history/wen3-archive/wen-ideal/open_growth_probe.wen"),
   "utf8",
 );
 // Replace terminal root line to attach extra deepNat equality proofs pushing alloc > 16 MiB.

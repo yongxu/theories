@@ -26,7 +26,7 @@ runs:
         node --no-maglev wen/tests/test_kernel_wasm.mjs
         node --no-maglev wen/tests/test_bootstrap_phase4b.mjs
     # Without wen-stage2.wasm, copy_wasm.mjs compiles wen-sitop.wasm with the stage-0 compiler.
-    # Both compilers give the same bytes.
+    # The bytes depend on the compiler: about 757 kB from stage 0, about 149 kB from stage 2.
     - name: Assemble the bundle and check that the frozen kernel is unchanged
       shell: bash
       run: |

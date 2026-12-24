@@ -1,0 +1,92 @@
+// 《素序篇》—— 四柱九域零重复共享基底（compress-v2 古典文，S1 洁净，daoli-goal 独立校验，双核零公理导出）
+序。
+
+// 1. 共享归纳型与记录（Exists / Prod / List / Mem / Dec / Perm / Le / Process / Trace）
+型 Exists.{u} {α:Sort u} (P:α→命):命 曰 mk (w:α) (h:P w)。
+构 Prod.{u,v} (A:Type u) (B:Type v):Type (max u v) 曰 fst:A、snd:B。
+型 List.{u} (α:Type u):Type u 曰 nil、cons (hd:α) (tl:List.{u} α)。
+型 Mem.{u} (α:Type u) (a:α):List.{u} α→命 曰
+  head (tl:List.{u} α):Mem.{u} α a (List.cons.{u} α a tl)、
+  tail (hd:α) (tl:List.{u} α) (h:Mem.{u} α a tl):Mem.{u} α a (List.cons.{u} α hd tl)。
+型 Dec (p:命):型 曰 isFalse (h:~p)、isTrue (h:p)。
+型 Perm.{u} (α:Type u):List.{u} α→List.{u} α→命 曰
+  nil:Perm.{u} α (List.nil.{u} α) (List.nil.{u} α)、
+  cons (x:α) {l1 l2:List.{u} α} (h:Perm.{u} α l1 l2):Perm.{u} α (List.cons.{u} α x l1) (List.cons.{u} α x l2)、
+  swap (x y:α) (l:List.{u} α):Perm.{u} α (List.cons.{u} α y (List.cons.{u} α x l)) (List.cons.{u} α x (List.cons.{u} α y l))、
+  trans {l1 l2 l3:List.{u} α} (h1:Perm.{u} α l1 l2) (h2:Perm.{u} α l2 l3):Perm.{u} α l1 l3。
+型 Le (n:数):数→命 曰 refl:Le n n、step (m:数) (h:Le n m):Le n (继 m)。
+构 Process.{u,v} (S:Type u) (A:Type v):Type (max u v) 曰 step:S→A→S→命。
+型 Trace.{u,v} (S:Type u) (A:Type v) (P:Process.{u,v} S A):S→List.{v} A→S→命 曰
+  nil (s:S):Trace.{u,v} S A P s (List.nil.{v} A) s、
+  cons (s m t:S) (a:A) (as:List.{v} A) (hs:@Process.step.{u,v} S A P s a m) (ht:Trace.{u,v} S A P m as t):Trace.{u,v} S A P s (List.cons.{v} A a as) t。
+
+// 2. 逻辑与相等组合子（S1 洁净；等式核心以 定 导出以便下游 定/构 直接引用且 daoli-goal 独立校验）
+律 exfalso_thm {P:命} (h:悖):P 证 反 h。
+律 fstP {A B:命} (h:A∧B):A 证 拆 h 曰 ⟨a,_⟩、确 a。
+律 sndP {A B:命} (h:A∧B):B 证 拆 h 曰 ⟨_,b⟩、确 b。
+律 ex_elim.{u} {α:Sort u} {P:α→命} {G:命} (e:Exists P) (k:∀ w:α,P w→G):G 证 拆 e 曰 ⟨w,h⟩、确 (k w h)。
+律 iff_symm {P Q:命} (h:P↔Q):Q↔P 证 拆 h 曰 ⟨f,b⟩、确 ⟨b,f⟩。
+定 eq_subst.{u} {A:Type u} (P:A→命) {x y:A} (q:x=y) (hx:P x):P y 曰
+  @同之归.{succ u,0} A x (函 (z:A) (_:x=z)=>P z) hx y q。
+定 eq_symm.{u} {A:Type u} {x y:A} (q:x=y):y=x 曰
+  @eq_subst.{u} A (函 (z:A)=>z=x) x y q (@自同.{succ u} A x)。
+定 eq_trans.{u} {A:Type u} {x y z:A} (p:x=y) (q:y=z):x=z 曰
+  @eq_subst.{u} A (函 (w:A)=>x=w) y z q p。
+定 eq_congr.{u,v} {A:Type u} {B:Type v} (f:A→B) {x y:A} (h:x=y):f x=f y 曰
+  @eq_subst.{u} A (函 (z:A)=>f x=f z) x y h (@自同.{succ v} B (f x))。
+
+// 3. 自然数序、加法幺半群与列表核心（共享于二存耗/三合阻/四展开及九域）
+律 le_of_succ_le {n m:数} (h:Le (继 n) m):Le n m 证
+  确 (Le.rec (继 n) (函 k _=>Le n k) (Le.step n n (Le.refl n)) (函 k _ ih=>Le.step n k ih) m h)。
+定 le_trans {a b c:数} (h1:Le a b) (h2:Le b c):Le a c 曰
+  Le.rec b (函 (z:数) (_:Le b z)=>Le a z) h1 (函 (m:数) (_:Le b m) (ih:Le a m)=>Le.step a m ih) c h2。
+定 da_zero (n:数):加 n 零=n 曰
+  数之归 (函 (x:数)=>加 x 零=x) (@自同.{1} 数 零) (函 (k:数) (ih:加 k 零=k)=>@eq_congr.{0,0} 数 数 (函 (m:数)=>继 m) (加 k 零) k ih) n。
+定 da_succ (n m:数):加 n (继 m)=继 (加 n m) 曰
+  数之归 (函 (x:数)=>加 x (继 m)=继 (加 x m)) (@自同.{1} 数 (继 m)) (函 (k:数) (ih:加 k (继 m)=继 (加 k m))=>@eq_congr.{0,0} 数 数 (函 (u:数)=>继 u) (加 k (继 m)) (继 (加 k m)) ih) n。
+定 da_assoc (a b c:数):加 (加 a b) c=加 a (加 b c) 曰
+  数之归 (函 (x:数)=>加 (加 x b) c=加 x (加 b c)) (@自同.{1} 数 (加 b c)) (函 (k:数) (ih:加 (加 k b) c=加 k (加 b c))=>@eq_congr.{0,0} 数 数 (函 (u:数)=>继 u) (加 (加 k b) c) (加 k (加 b c)) ih) a。
+定 da_comm (a b:数):加 a b=加 b a 曰
+  数之归 (函 (x:数)=>加 x b=加 b x) (@eq_symm.{0} 数 (加 b 零) b (da_zero b))
+    (函 (k:数) (ih:加 k b=加 b k)=>@eq_trans.{0} 数 (继 (加 k b)) (继 (加 b k)) (加 b (继 k))
+      (@eq_congr.{0,0} 数 数 (函 (u:数)=>继 u) (加 k b) (加 b k) ih)
+      (@eq_symm.{0} 数 (加 b (继 k)) (继 (加 b k)) (da_succ b k))) a。
+定 da_congr {a b c d:数} (h1:a=b) (h2:c=d):加 a c=加 b d 曰
+  @eq_trans.{0} 数 (加 a c) (加 b c) (加 b d)
+    (@eq_congr.{0,0} 数 数 (函 (x:数)=>加 x c) a b h1)
+    (@eq_congr.{0,0} 数 数 (函 (y:数)=>加 b y) c d h2)。
+定 da_le_add {a b c d:数} (h1:Le a b) (h2:Le c d):Le (加 a c) (加 b d) 曰
+  @le_trans (加 a c) (加 b c) (加 b d)
+    (Le.rec a (函 (x:数) (_:Le a x)=>Le (加 a c) (加 x c)) (Le.refl (加 a c)) (函 (m:数) (_:Le a m) (ih:Le (加 a c) (加 m c))=>Le.step (加 a c) (加 m c) ih) b h1)
+    (Le.rec c (函 (y:数) (_:Le c y)=>Le (加 b c) (加 b y)) (Le.refl (加 b c)) (函 (m:数) (_:Le c m) (ih:Le (加 b c) (加 b m))=>@eq_subst.{0} 数 (函 (z:数)=>Le (加 b c) z) (继 (加 b m)) (加 b (继 m)) (@eq_symm.{0} 数 (加 b (继 m)) (继 (加 b m)) (da_succ b m)) (Le.step (加 b c) (加 b m) ih)) d h2)。
+律 pred_le_of_succ_le {a b:数} (h:Le (继 a) (继 b)):Le a b 证
+  确 (Le.rec (继 a) (函 k _=>Le a (数之归 (函 _=>数) 零 (函 p _=>p) k)) (Le.refl a) (函 k hk _=>le_of_succ_le hk) (继 b) h)。
+律 le_of_add_le_add_left (k:数) {a b:数} (h:Le (加 k a) (加 k b)):Le a b 证
+  确 (数之归 (函 n=>Le (加 n a) (加 n b)→Le a b) (函 h0=>h0) (函 _ ih hs=>ih (pred_le_of_succ_le hs)) k h)。
+定 total.{q} {α:Type q} (l:List.{q} α) (f:α→数):数 曰
+  List.rec.{q,1} α (函 (_:List.{q} α)=>数) 零 (函 (hd:α) (_:List.{q} α) (ih:数)=>加 (f hd) ih) l。
+定 listMap.{u,v} {A:Type u} {B:Type v} (f:A→B) (l:List.{u} A):List.{v} B 曰
+  List.rec.{u,succ v} A (函 (_:List.{u} A)=>List.{v} B) (List.nil.{v} B) (函 (a:A) (_:List.{u} A) (r:List.{v} B)=>List.cons.{v} B (f a) r) l。
+域.{u} {α:Type u} 曰 {
+  律 mem_nil_absurd {x:α} (h:Mem.{u} α x (List.nil.{u} α)):悖 证
+    确 (Mem.rec.{u} α x (函 l _=>List.rec.{u,1} α (函 _=>命) 悖 (函 _ _ _=>固) l) (函 _=>固然) (函 _ _ _ _=>固然) (List.nil.{u} α) h)。
+  律 mem_cons_cases {x b:α} {l:List.{u} α} (h:Mem.{u} α x (List.cons.{u} α b l)):x=b∨Mem.{u} α x l 证
+    确 (Mem.rec.{u} α x (函 xs _=>List.rec.{u,1} α (函 _=>命) 固 (函 hd tl _=>x=hd∨Mem.{u} α x tl) xs) (函 _=>左择 (自同 x)) (函 _ _ hm _=>右择 hm) (List.cons.{u} α b l) h)。
+}
+
+// 4. 素序总束（全基础原语洁净锚点，daoli-goal 独立可证，语句锁定核心定律）
+律 素序总束 :
+    (∀ (a b c:数), 加 (加 a b) c = 加 a (加 b c)) ∧
+    ((∀ (a b:数), 加 a b = 加 b a) ∧
+     (∀ (a b c d:数), Le a b → Le c d → Le (加 a c) (加 b d))) 证
+  确 (令 _:=@Exists.mk.{1}、令 _:=@Prod.mk.{0,0}、令 _:=@Dec.isTrue、令 _:=@Perm.nil.{0}、
+      令 _:=@Process.mk.{0,0}、令 _:=@Trace.nil.{0,0}、
+      令 _:=@exfalso_thm、令 _:=@fstP、令 _:=@sndP、令 _:=@ex_elim.{0}、令 _:=@iff_symm、
+      令 _:=@eq_subst.{0}、令 _:=@eq_symm.{0}、令 _:=@eq_trans.{0}、令 _:=@eq_congr.{0,0}、
+      令 _:=@le_of_succ_le、令 _:=@le_trans、令 _:=@da_zero、令 _:=@da_succ、
+      令 _:=@da_congr、令 _:=@pred_le_of_succ_le、
+      令 _:=@le_of_add_le_add_left、令 _:=@total.{0}、令 _:=@listMap.{0,0}、
+      令 _:=@mem_nil_absurd.{0}、令 _:=@mem_cons_cases.{0}、
+      并证 (函 (a b c:数)=>da_assoc a b c)
+           (并证 (函 (a b:数)=>da_comm a b)
+                (函 (a b c d:数) (h1:Le a b) (h2:Le c d)=>@da_le_add a b c d h1 h2)))。

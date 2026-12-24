@@ -465,7 +465,7 @@ lane = "manual"
 workflow = ".github/workflows/legacy.yml"
 job = "uncalled-suites"
 kind = "node"
-reason = "Wen3-era suites that until 2026-12-24 no job called (the first eleven only by the old run_all.mjs). None has a recorded CI result, so they are kept out of the release run until someone reads one."
+reason = "Wen3-era suites that until 2026-12-24 no job called (the first eleven only by the old run_all.mjs). None has a recorded CI result, so they are kept out of the release run until someone reads one. One run on a Mac on 2026-12-24, with a stage-0 bundle: 12 of 22 passed, and wen9_budget_and_guitu passed with the self-hosted kernel. daoli_host, wen4a_ide, wen4b_exec_classical and wen7_module_graph_goal stopped for want of the self-hosted files; fb4_live_trace, wen3_repl, wen6_m1_unify_front and wen6_w2_compress name paths that left the tree; kernel_soundness_cross fails, because a definition it expects to pass is refused (E-FW2-TAINT-DROP)."
 files = [
   "wen/tests/test_elab_wasm.mjs",
   "wen/tests/test_fb4_live_trace.mjs",
@@ -514,8 +514,8 @@ lane = "manual"
 workflow = ".github/workflows/legacy.yml"
 job = "uncalled-suites"
 kind = "cargo"
-args = ["--no-fail-fast", "--", "--skip", "prc1_all_67_and_manifest"]
-reason = "Crates of the Wen3 compiler that no job tested. The skipped test needs the prc1-compiler corpus, which is not in this repository."
+args = ["--no-fail-fast", "--", "--skip", "prc1_all_67_and_manifest", "--skip", "prc2_all_132", "--skip", "prc3_all_15", "--skip", "dependent_function_domains_and_omitted_binders"]
+reason = "Crates of the Wen3 compiler that no job tested. The skipped tests read files that left the tree: the prc1-compiler corpus, and two JSON files now only in the tag archive/v1-final (daoli/zh_grammar_golden_v1.json, daoli/projection_audit_golden_v1.json)."
 crates = [
   "daoli-core",
   "daoli-core-wasm",

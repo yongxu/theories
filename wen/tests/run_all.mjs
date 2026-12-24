@@ -580,7 +580,7 @@ const fullCrateSet = plan.cargo_test_crates.length === ALL_CRATES.length;
 
 if (activeStages.has("1")) {
   const pkgFlags = fullCrateSet
-    ? []
+    ? ["--workspace"]
     : plan.cargo_test_crates.flatMap((c) => ["-p", c]);
   const crateDesc = fullCrateSet
     ? "13 crates, 0 external deps"

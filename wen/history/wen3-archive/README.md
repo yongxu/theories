@@ -11,6 +11,8 @@
 
 The legacy Wen 3.0 (`WEN5–WEN9` / `WENLI1–WENLI5`) source directories carried Western type-theory syntax skeletons (`() {} [] -> => : ; .{u,v}`, ASCII identifiers, and retired `04c` tokens `化/称/迭/略/谬/并证`). Under **Wen 4.0 (`05-wen4-first-principles` / `wen4_grammar_v1`)**, every active formal module, Wall-4 stratified self-proof, Seed engine spec, self-hosted kernel, and self-hosted compiler has been rewritten in pure bracketless Classical Chinese (`.wen4`, verified by `wen/tests/verify_m6_zero_western_gate.py`).
 
+[`wen-core/素序.wen`](wen-core/素序.wen) was left out of the move and restored on 2026-12-24 from `archive/v1-final:daoli-wasm/wen-core/素序.wen`, byte for byte: tests of `daoli-goal` and of the old web pages read it.
+
 ## Wen 3.0 → Wen 4.0 Replacement Table
 
 | Retired Wen 3.0 Archive Directory | Historical Role | Active Wen 4.0 (`05-wen4-first-principles`) Replacement |

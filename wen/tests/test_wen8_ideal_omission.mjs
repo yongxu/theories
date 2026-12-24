@@ -166,7 +166,7 @@ assert.equal(jExpU.ok, false);
 assert.equal(jExpU.code, 'E-ELAB-UNKNOWN-IDENT');
 
 // 4. All 5 showcase essays compile with `引 素序;`, zero `.{` subscripts, `goal_origin === "daoli-goal"`, `S1`, dual-kernel parity
-const suxu = readFileSync(path.join(daoliWasmDir, 'wen-core', '素序.wen'), 'utf8');
+const suxu = readFileSync(path.join(daoliWasmDir, 'history', 'wen3-archive', 'wen-core', '素序.wen'), 'utf8');
 for (const [essayName, exportStem] of [
   ['验界简篇', 'FirewallIdealExport'],
   ['观盲简篇', 'ModalIdealExport'],
@@ -174,7 +174,7 @@ for (const [essayName, exportStem] of [
   ['合阻简篇', 'GluingIdealExport'],
   ['展开简篇', 'DiagonalIdealExport'],
 ]) {
-  const src = readFileSync(path.join(daoliWasmDir, 'wen-ideal', '篇章', `${essayName}.wen`), 'utf8');
+  const src = readFileSync(path.join(daoliWasmDir, 'history', 'wen3-archive', 'wen-ideal', '篇章', `${essayName}.wen`), 'utf8');
   assert.equal(src.includes('.{'), false, `${essayName}.wen must have 0 .{ subscripts`);
   const req = { entry: essayName, modules: { '素序': suxu, [essayName]: src }, export_lean4: false };
   const j = invokeJson(elabMod, 1, req);
@@ -192,7 +192,7 @@ for (const [essayName, exportStem] of [
   const op2Wk = invokeJson(wenKernelMod, 2, cert);
   assert.equal(op2Dk.lean4, op2Wk.lean4, `${essayName} dual-kernel op2 mismatch`);
   const onDisk = readFileSync(
-    path.join(daoliWasmDir, 'wen-equivalence', 'WenIdealExport', `${exportStem}.lean`),
+    path.join(daoliWasmDir, 'history', 'wen3-archive', 'wen-equivalence', 'WenIdealExport', `${exportStem}.lean`),
     'utf8',
   );
   assert.equal(onDisk, op2Dk.lean4, `${essayName} exported Lean4 matches disk`);

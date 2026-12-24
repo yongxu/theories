@@ -886,13 +886,13 @@ fn wen8_goal_showcase_essays_compile() {
     use daoli_goal::{encode_goal_graph, USER_ID_FLOOR};
     use std::collections::BTreeMap;
 
-    let suxu = include_str!("../../../wen-core/素序.wen");
+    let suxu = include_str!("../../../history/wen3-archive/wen-core/素序.wen");
     let essays = [
-        ("验界简篇", include_str!("../../../wen-ideal/篇章/验界简篇.wen")),
-        ("观盲简篇", include_str!("../../../wen-ideal/篇章/观盲简篇.wen")),
-        ("存耗简篇", include_str!("../../../wen-ideal/篇章/存耗简篇.wen")),
-        ("合阻简篇", include_str!("../../../wen-ideal/篇章/合阻简篇.wen")),
-        ("展开简篇", include_str!("../../../wen-ideal/篇章/展开简篇.wen")),
+        ("验界简篇", include_str!("../../../history/wen3-archive/wen-ideal/篇章/验界简篇.wen")),
+        ("观盲简篇", include_str!("../../../history/wen3-archive/wen-ideal/篇章/观盲简篇.wen")),
+        ("存耗简篇", include_str!("../../../history/wen3-archive/wen-ideal/篇章/存耗简篇.wen")),
+        ("合阻简篇", include_str!("../../../history/wen3-archive/wen-ideal/篇章/合阻简篇.wen")),
+        ("展开简篇", include_str!("../../../history/wen3-archive/wen-ideal/篇章/展开简篇.wen")),
     ];
     let mut errs = Vec::new();
     for (name, src) in essays {
