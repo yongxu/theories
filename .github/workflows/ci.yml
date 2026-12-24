@@ -8,8 +8,9 @@ on:
     inputs:
       frozen_base:
         description: >
-          Commit the release is compared with for the frozen-floor check, normally the last release
-          or the last commit whose push run was green. It must be an ancestor of this one.
+          Commit the release is compared with for the frozen-floor check: the last release, or the
+          last commit up to which every push run was green. It must be an older ancestor of the
+          commit being released, not that commit itself.
         required: true
         type: string
 

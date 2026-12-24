@@ -2,7 +2,7 @@
 name = "daoli-wen-dong"
 version = "0.1.0"
 edition = "2021"
-license = "UNLICENSED"
+license.workspace = true
 description = "Wen understanding (懂): untrusted analysis over checked daoli-wen-li units. Telescope, usage, shift by deletion, recognition and speaking, where every answer other than 未 carries a witness the law re-checks."
 
 [lib]

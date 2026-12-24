@@ -2,7 +2,7 @@
 name = "daoli-wen-ti"
 version = "0.1.0"
 edition = "2021"
-license = "UNLICENSED"
+license.workspace = true
 description = "Wen Layer 0 native membrane (体): logic-blind, string-free, no_std two-band sealed units with an epistemic wall lattice, a law-gated store, scoped rehearsal and deterministic replay."
 
 [lib]

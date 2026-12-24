@@ -5,8 +5,10 @@ exact integer arithmetic, max line length <= 100 chars.
 
 Limits to know before choosing this machine:
 
-- Validity expires and is never renewed. Once `clock` reaches `valid_until`, this state never
-  fences or dispatches again (decided 24 December 2026).
+- Validity is never renewed. Once `clock` reaches `valid_until`, this state never fences or
+  dispatches again (decided 24 December 2026).
+- The machine authenticates and counts nothing. Vote counts, signatures, authorisations,
+  consent and attestations are whatever the caller says; the host must check them first.
 - No action opens or closes a contestation, and none discharges an obligation.
 - `amendObligation` overwrites the old digest and deadline, and keeps no copy.
 - The lists here grow without bound. The WASM compiled from Lean has fixed tables: when one is

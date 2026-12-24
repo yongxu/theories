@@ -75,7 +75,8 @@ pub(crate) fn cmd_workspace_gov_step(rest: &[String]) -> i32 {
     if rest.is_empty() {
         eprintln!(
             "error: workspace gov-step expects <ws.json> --action-json <path.json|-> [--json]\n\
-             limits: validity expires and is never renewed; no proved action opens or closes a \
+             limits: valid_until is never renewed, and workspace init sets no practical limit; votes, \
+             signatures and consent are taken on the caller's word; no proved action opens or closes a \
              contestation; no action discharges an obligation; an amendment overwrites the old \
              terms"
         );

@@ -2,7 +2,7 @@
 name = "daoli-wen-m0"
 version = "0.1.0"
 edition = "2021"
-license = "UNLICENSED"
+license.workspace = true
 description = "Native M0 dynamic and interactive heart of Wen atop daoli-wen-ti/li/dong/skin: quad-keyed serial stream, CoverSite/ScopedCharts/Cut, no-oracle operator genesis, and 1D multi-agent focusing gates."
 
 [lib]

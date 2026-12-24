@@ -19,12 +19,14 @@
 //!
 //! # Limits to know before choosing this machine
 //!
-//! - Validity expires and is never renewed. Once `clock` reaches `valid_until`, this state
-//!   never fences or dispatches again (decided 24 December 2026).
+//! - Validity is never renewed. Once `clock` reaches `valid_until`, this state never fences or
+//!   dispatches again (decided 24 December 2026). Only `ClockTick` moves the clock, and
+//!   `default_clean` sets no practical limit.
+//! - The machine authenticates and counts nothing. Vote counts, signatures, authorisations,
+//!   consent and attestations are whatever the caller says; the host must check them first.
 //! - No proved action opens or closes a contestation. The ones here are outside the proof.
 //! - No action discharges an obligation, and none refuses to act because one is overdue.
-//! - `AmendObligation` overwrites the old digest and deadline, and keeps no copy. `consent` is
-//!   whatever the caller says.
+//! - `AmendObligation` overwrites the old digest and deadline, and keeps no copy.
 //! - The lists here grow without bound. The WASM compiled from Lean has fixed tables: when one
 //!   is full it refuses a retraction (`lateRefute` returns 0), so its caller must stop releasing
 //!   rather than carry on.
@@ -186,7 +188,8 @@ pub enum GovAction {
         new_dep_id: u64,
         independent_auth: bool,
     },
-    /// Always runs until `clock + sunset_duration`; the caller cannot choose the end.
+    /// Records `clock + sunset_duration` as the end; the caller cannot name another. `RevokeVote`
+    /// may release it earlier, and past the end it stays active until `SunsetRelease`.
     InvokeBrake,
     InvokeBrakeReject,
     SunsetRelease,

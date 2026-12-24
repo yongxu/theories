@@ -158,8 +158,8 @@
 |---|---|
 | 日常改动 | 只跑所改模块的编译或类型检查、受影响的测试及相应的文档或格式检查。<br>**Lean：** 先跑 [`check_architecture.py`](formal/scripts/check_architecture.py)，再在 `formal/` 下用 [`./lakew build Dao.<Module>`](formal/README.md#worktree-dependencies)。改了陈述，把直接导入它的模块也编一遍。改了要求零公理的模块，用临时文件 `import` 它，对新增和改动的声明逐个 `#print axioms`；`Dao.Test.Axioms` 会编整棵树，本机不跑；推送后 CI 的 `formal-axioms` 会跑，自动生成的声明要到那时才查得到，所以汇报里写明整树公理检查还没跑。<br>**Rust：** 只测对应的 crate 或测试文件。<br>**Python：** `python3 -B -m unittest discover -s <目录> -p "<相关测试文件>"`，目录取改动对应的那一个，如 `mirror/tests`、`wen/tests` 或对应实证的离线校验。测试不一定与模块同名，先搜哪些测试导入了它；跑了 0 项不算通过。<br>**《文》单项：** 从仓库根运行 `node --no-maglev wen/tests/run_wen4_all.mjs --only <gate>`。 |
 | 多线汇合 | 编译或类型检查一次，跑各线聚焦检验的并集。 |
-| 每次合入 `main` 前 | 从仓库根运行 `python3 -B -O wen/scripts/cutover_verify.py --static-only`。 |
-| 整体发布之前 | 在服务器上跑一次全量：`formal/` 下的 `./lakew build && ./lakew test`、完整的 [`run_wen4_all.mjs`](wen/tests/run_wen4_all.mjs)，以及 [`cutover_verify.py`](wen/scripts/cutover_verify.py) 的 `--with-lean --with-cargo`。此后只重跑失败项和聚焦检验。 |
+| 每次合入 `main` 前 | 从仓库根运行 `python3 -B -O wen/scripts/cutover_verify.py --static-only --diff-range main..HEAD`。先提交，并把最新的 `main` 合进来：范围为空或 `main` 不是祖先时会报红。 |
+| 整体发布之前 | 在服务器上跑一次全量：`formal/` 下的 `./lakew build && ./lakew test`、完整的 [`run_wen4_all.mjs`](wen/tests/run_wen4_all.mjs)，以及 [`cutover_verify.py`](wen/scripts/cutover_verify.py) 的 `--with-lean --with-cargo --diff-range <上次发布的提交>..HEAD`。此后只重跑失败项和聚焦检验。 |
 
 汇报写明实际跑过的检查、结果和未覆盖的范围。聚焦检验通过只说明覆盖的部分，日常改动注明全量未跑。
 

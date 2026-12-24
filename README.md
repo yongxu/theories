@@ -90,7 +90,7 @@ node --no-maglev wen/web/serve_local.mjs
 
 On data we had not produced, most of our forecasts failed or did no better than a simpler rule. Across all our tests the commonest outcome was mixed, and many of the passes were in small models we had built ourselves. The failures taught us more:
 
-- Training a model to hold on to one refusal made it refuse far fewer harmful requests of other kinds.
+- Training a model to hold on to one refusal made it refuse far fewer harmful requests of other kinds. A comparison model trained on the same examples without the hardening lost much of this too, though less.
 - Our guard for AI agents did worse than one of its own parts, which only tracks where an instruction came from.
 - A probe that seemed to show that models know when they are being tested was reading our labels.
 - Two agents had not formed a new distinction by communicating, as we once said. We had fixed it beforehand.

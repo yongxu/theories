@@ -37,8 +37,10 @@ fn print_usage() {
            workspace status <ws.json> [--json]\n  \
            workspace gov-status <ws.json> [--json]\n  \
            workspace gov-step <ws.json> --action-json <path.json|-> [--json]\n  \
-             (validity expires and is never renewed; no action discharges an obligation;\n  \
-             contestations are outside the proof; an amendment overwrites)\n  \
+             (valid_until is never renewed, and workspace init sets no practical limit;\n  \
+             votes, signatures and consent are taken on the caller's word;\n  \
+             no action discharges an obligation; contestations are outside the proof;\n  \
+             an amendment overwrites)\n  \
            cover-check <spec.json|-> [--json]\n  \
            genesis-probe <env.json|-> [--json]"
     );
