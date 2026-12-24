@@ -575,6 +575,8 @@ class TestPushRangeAndFreezeGates(unittest.TestCase):
         return {"GITHUB_ACTIONS": "true", "GITHUB_EVENT_NAME": event, "GITHUB_EVENT_PATH": str(path)}
 
     def baseline(self, specs: dict) -> None:
+        for rel, entry in specs.items():
+            entry.setdefault("sha256", _sha256_bytes((self.root / rel).read_bytes()))
         self.write(CV.FREEZE_BASELINE_REL, json.dumps({"specs": specs}))
 
     def frozen_study(self) -> str:
@@ -679,6 +681,16 @@ class TestPushRangeAndFreezeGates(unittest.TestCase):
         (self.root / "empirical/old/FREEZE-SPEC.json").unlink()
         self.assertIn("this freeze was removed", CV.check_frozen_spec_files(self.root)["errors"][0])
 
+    def test_rehashing_an_old_freeze_is_red_until_it_is_declared(self) -> None:
+        self.frozen_study()
+        self.write("empirical/old/data.txt", "two\n")
+        self.write("empirical/old/FREEZE-SPEC.json",
+                   json.dumps({"locked_sha256": {"empirical/old/data.txt": _sha256_bytes(b"two\n")}}))
+        self.commit("edit the file and its lock together")
+        self.assertIn("the freeze itself changed", CV.check_frozen_spec_files(self.root)["errors"][0])
+        self.baseline({"empirical/old/FREEZE-SPEC.json": {}})
+        self.assertTrue(CV.check_frozen_spec_files(self.root)["ok"])
+
     def test_a_spec_that_locks_nothing_needs_a_baseline_entry(self) -> None:
         self.frozen_study()
         self.write("empirical/empty/FREEZE-SPEC.json", "{}")
@@ -718,6 +730,41 @@ class TestPushRangeAndFreezeGates(unittest.TestCase):
         self.write(f"{self.STUDY}/results/report.json", "{}")
         self.assertIn("not committed", self.order()[0])
         self.commit("freeze and results together")
+        self.assertIn("in the same commit", self.order()[0])
+
+    def test_results_are_seen_under_the_names_studies_use(self) -> None:
+        for name in ("results/a.json", "RESULTS.md", "results.json", "report_v3.json", "DEV_RESULTS.json",
+                     "runs/legB_results.json", "status.json", "phase2/results/b.json"):
+            self.assertTrue(CV._is_result_path(name), name)
+        for name in ("PROTOCOL.md", "make_report.py", "corpus.json", "FREEZE-SPEC.json", "results/.gitkeep"):
+            self.assertFalse(CV._is_result_path(name), name)
+
+    def test_merging_a_well_ordered_study_passes_and_a_result_added_by_a_merge_is_red(self) -> None:
+        self.frozen_study()
+        trunk = self.git("rev-parse", "--abbrev-ref", "HEAD")
+        self.git("checkout", "-q", "-b", "study")
+        self.new_spec()
+        self.commit("freeze")
+        self.write(f"{self.STUDY}/RESULTS.md", "done\n")
+        self.commit("results")
+        self.git("checkout", "-q", trunk)
+        self.write("note.txt", "meanwhile\n")
+        self.commit()
+        self.git("merge", "-q", "--no-ff", "--no-commit", "study")
+        self.commit("merge")
+        self.assertEqual(self.order(), [])
+
+        self.git("reset", "-q", "--hard", "HEAD~1")
+        self.git("checkout", "-q", "-B", "study", trunk)
+        self.write("other.txt", "x\n")
+        self.commit()
+        self.git("checkout", "-q", trunk)
+        self.write("note.txt", "again\n")
+        self.commit()
+        self.git("merge", "-q", "--no-ff", "--no-commit", "study")
+        self.new_spec()
+        self.write(f"{self.STUDY}/RESULTS.md", "done\n")
+        self.commit("merge that also brings freeze and results")
         self.assertIn("in the same commit", self.order()[0])
 
     def test_new_study_fails_when_the_freeze_is_edited_after_results(self) -> None:

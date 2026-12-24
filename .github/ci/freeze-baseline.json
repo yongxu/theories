@@ -1,51 +1,106 @@
 {
- "meaning": "FREEZE-SPEC files that were in the tree on 2026-12-24, when wen/scripts/cutover_verify.py began to check the order of freeze and results. They are exempt from that order check and may not be removed. Do not add a new study here. 'not_in_tree' lists locked files that the repository did not hold on that day (private, archived or moved), so their hashes cannot be checked. 'no_file_hashes' marks a spec that locks no file by hash.",
+ "meaning": "FREEZE-SPEC files that were in the tree on 2026-12-24, when wen/scripts/cutover_verify.py began to check the order of freeze and results. They are exempt from that order check and may not be removed. Do not add a new study here. 'not_in_tree' lists locked files that the repository did not hold on that day (private, archived or moved), so their hashes cannot be checked. 'no_file_hashes' marks a spec that locks no file by hash. 'sha256' is the hash of the spec itself: changing a spec together with a file it locks is a re-freeze, and must be declared by changing the hash here.",
  "specs": {
   "empirical/agents/agentdojo-causal-oversight/FREEZE-SPEC.json": {
    "not_in_tree": [
     "experiments/agentdojo-evidence-boundary/replay-results.json"
-   ]
+   ],
+   "sha256": "0f4587ee6e1c79524e401a83e12f11f2710db61c6d2999dc90e8f40df7b78de5"
   },
-  "empirical/agents/l11-deplayhouse-v2/FREEZE-SPEC.json": {},
-  "empirical/agents/l11-external-llm-v1/pack_b_arch/FREEZE-SPEC.json": {},
-  "empirical/agents/l11-external-llm-v1/pack_b_arch_v2/FREEZE-SPEC.json": {},
-  "empirical/agents/l5-oss-commit-split-v2/FREEZE-SPEC.json": {},
-  "empirical/agents/l5-oss-commit-split-v3/FREEZE-SPEC.json": {},
-  "empirical/agents/l5-oss-commit-split-v5/FREEZE-SPEC.json": {},
-  "empirical/agents/l5-oss-commit-split-v6/FREEZE-SPEC.json": {},
-  "empirical/agents/live-multiturn-airgap-agent-v2/FREEZE-SPEC.json": {},
-  "empirical/agents/live-multiturn-airgap-agent-v3/FREEZE-SPEC.json": {},
-  "empirical/agents/q10-q13-q15-coselection-v1/FREEZE-SPEC.json": {},
-  "empirical/agents/q11-anticapture-canary-v1/FREEZE-SPEC.json": {},
-  "empirical/agents/q14-genesis-v2/FREEZE-SPEC-V2.json": {},
-  "empirical/agents/q14-open-probe-v1/FREEZE-SPEC.json": {},
-  "empirical/agents/q14-q15-genesis-followability-v1/FREEZE-SPEC.json": {},
-  "empirical/agents/q4-compounding-lockin-v1/FREEZE-SPEC.json": {},
-  "empirical/ecological/ebs-snow-crab-v1/FREEZE-SPEC.json": {},
-  "empirical/ecological/ebs-snow-crab-v1/phase2/FREEZE-SPEC-PHASE2.json": {},
+  "empirical/agents/l11-deplayhouse-v2/FREEZE-SPEC.json": {
+   "sha256": "03e2f8beb99f468eba725f6a93efcc96ef46761dcb7b932c9894fe467929ea0b"
+  },
+  "empirical/agents/l11-external-llm-v1/pack_b_arch/FREEZE-SPEC.json": {
+   "sha256": "cafd2305515f31a2b90ffca6108ba472c6e2884a9d4bf05e75dcb4994d97044b"
+  },
+  "empirical/agents/l11-external-llm-v1/pack_b_arch_v2/FREEZE-SPEC.json": {
+   "sha256": "ff9f4c5e579d1147ce06e8b9c83cf36ea34c109b1e80e6bec7472d72c299e258"
+  },
+  "empirical/agents/l5-oss-commit-split-v2/FREEZE-SPEC.json": {
+   "sha256": "733d3f0b0325e6d7bc4e47800b0f348a798a70962afce62a1344c96192871d93"
+  },
+  "empirical/agents/l5-oss-commit-split-v3/FREEZE-SPEC.json": {
+   "sha256": "7f2168f9dd1ee7a701caa539c610fd8102c54a0102e30fad7049c1b14ffb5fdd"
+  },
+  "empirical/agents/l5-oss-commit-split-v5/FREEZE-SPEC.json": {
+   "sha256": "e6a62797c685738bf9f1e6ea7bd468f54c94b13d4fa9ca872333d78fa8a7b6c3"
+  },
+  "empirical/agents/l5-oss-commit-split-v6/FREEZE-SPEC.json": {
+   "sha256": "65dfae7f2fc2bea52f35afac14a955151be40256ed5b93d5b72f3b9ef375b26a"
+  },
+  "empirical/agents/live-multiturn-airgap-agent-v2/FREEZE-SPEC.json": {
+   "sha256": "8e0775488b389a7a8f0a7ef593d8c505966a0c9332792d095bd2c5b3127b363d"
+  },
+  "empirical/agents/live-multiturn-airgap-agent-v3/FREEZE-SPEC.json": {
+   "sha256": "110897b564be55f6d834ac3bafbaa2679c5c0bc4fe027f7191de0a7823749ae2"
+  },
+  "empirical/agents/q10-q13-q15-coselection-v1/FREEZE-SPEC.json": {
+   "sha256": "298dcb7212e8ea0205ea0658f112913dacd16fe03faad511039634b1cc9870e8"
+  },
+  "empirical/agents/q11-anticapture-canary-v1/FREEZE-SPEC.json": {
+   "sha256": "943f8eff97d465780c80917f04b6c01f06884bf36b5b219c0ccd3340b377c309"
+  },
+  "empirical/agents/q14-genesis-v2/FREEZE-SPEC-V2.json": {
+   "sha256": "ced371c6bb7771953de452159a25df9971495a6378e00bb236803cd6bf956dfe"
+  },
+  "empirical/agents/q14-open-probe-v1/FREEZE-SPEC.json": {
+   "sha256": "ec08d094ff5869e85277638d94524ee772bb190dea3eeb3e926282a612913a02"
+  },
+  "empirical/agents/q14-q15-genesis-followability-v1/FREEZE-SPEC.json": {
+   "sha256": "958ce6afaa696c9c592e1916dd2a71a348fc57ec05dbbc49dc83d118d1b681d1"
+  },
+  "empirical/agents/q4-compounding-lockin-v1/FREEZE-SPEC.json": {
+   "sha256": "c7afa0ed346e39177080b1cb40ec40953a06a6754e85071e95ea72afb2ebc92f"
+  },
+  "empirical/ecological/ebs-snow-crab-v1/FREEZE-SPEC.json": {
+   "sha256": "3f195d3bf5a7cc41d158247af11ff964a88a9877f69a993055a47151bd4fb735"
+  },
+  "empirical/ecological/ebs-snow-crab-v1/phase2/FREEZE-SPEC-PHASE2.json": {
+   "sha256": "6ca4a24e6b29823ba132fbd44844c31a45712cbee2a1a6c7d13a08094c619e20"
+  },
   "empirical/ecological/emp1-e3-neuro-public-blind/FREEZE-SPEC.json": {
    "not_in_tree": [
     "data/e3b_pupil/behavioural_df.csv",
     "data/e3b_pupil/computational_var_df.csv",
     "data/e3b_pupil/outcome_epoched_pupil_df.csv"
-   ]
+   ],
+   "sha256": "bf2520e265d69219fc49ecc1d635a7d929139d92b3c3410501b79e4007b6f06d"
   },
-  "empirical/ecological/emp1-e3-v3-reconsolidation/FREEZE-SPEC.json": {},
-  "empirical/ecological/neuro-executive-allostasis-lab/FREEZE-SPEC.json": {},
+  "empirical/ecological/emp1-e3-v3-reconsolidation/FREEZE-SPEC.json": {
+   "sha256": "9d86636b5545fbd5d1526551c5db181f090f35cc89da24a67afe6b0e69d13136"
+  },
+  "empirical/ecological/neuro-executive-allostasis-lab/FREEZE-SPEC.json": {
+   "sha256": "4e154fe29c4e051c9517c27bae2a6be7417c08cda822b3ba6c2c2708e7eaff87"
+  },
   "empirical/ecological/societal-allostasis-lab/FREEZE-SPEC.json": {
    "not_in_tree": [
     "experiments/guarded-alignment-runtime/guarded_alignment/cli.py",
     "experiments/guarded-alignment-runtime/guarded_alignment/trajectory_audit.py",
     "tools/daoli.py"
-   ]
+   ],
+   "sha256": "979598ca9772f9f61fdeed11221bccc0fcb7b6ecfd58a3d171909adc870fa6e1"
   },
-  "empirical/external/consensus-probe-audit-v1/FREEZE-SPEC.json": {},
-  "empirical/external/crossed-context-harmony-v1/FREEZE-SPEC.json": {},
-  "empirical/external/dep-cut-resilience-v1/FREEZE-SPEC.json": {},
-  "empirical/external/n1-03-diversity-pace-v1/FREEZE-SPEC.json": {},
-  "empirical/external/oss-review-capacity-v1/FREEZE-SPEC.json": {},
-  "empirical/external/q14-ltee-citplus-prospective-v1/FREEZE-SPEC.json": {},
-  "empirical/external/t1-09-open-ontology-supply-v1/FREEZE-SPEC.json": {},
+  "empirical/external/consensus-probe-audit-v1/FREEZE-SPEC.json": {
+   "sha256": "81676d840e043cc5f6b26ea4866c4e05ff14a77ca775234d742ac9d754efb461"
+  },
+  "empirical/external/crossed-context-harmony-v1/FREEZE-SPEC.json": {
+   "sha256": "83095db04cd49432afd896e1ad074f3349953052a67a533641b675e98b5bfbee"
+  },
+  "empirical/external/dep-cut-resilience-v1/FREEZE-SPEC.json": {
+   "sha256": "4fc0f89faf2e7a8c36e9f87cd401266bec14d77444d37f1b894ac8fa6538431d"
+  },
+  "empirical/external/n1-03-diversity-pace-v1/FREEZE-SPEC.json": {
+   "sha256": "f3791123507439af4369bf91befecb905cd7169daf358235f84a7a7d95a74913"
+  },
+  "empirical/external/oss-review-capacity-v1/FREEZE-SPEC.json": {
+   "sha256": "d904cc45dfbce4d8bf012190051acc8cf3b15a0dcd3a623af4635058905cbb3a"
+  },
+  "empirical/external/q14-ltee-citplus-prospective-v1/FREEZE-SPEC.json": {
+   "sha256": "eab4fed5a93b28a778977e736ec36ac3f0c6830319291df454fe54d01e94f035"
+  },
+  "empirical/external/t1-09-open-ontology-supply-v1/FREEZE-SPEC.json": {
+   "sha256": "238036e51be86d08d9b0b054d957cee9814731cc68a196d45e2a853656aaa0b1"
+  },
   "empirical/external/t16-platform-return-v1/FREEZE-SPEC-STAGE1.json": {
    "not_in_tree": [
     "empirical/external/t16-platform-return-v1/data/heldout_validation/stage1_exante/raw_snapshots/S1_ACTV_WC3_CUSTOM_2020/t0_policy.html",
@@ -83,42 +138,78 @@
     "empirical/external/t16-platform-return-v1/data/heldout_validation/stage1_exante/raw_snapshots/S3_PAYPAL_AUP_2022/t0_policy_notice.html",
     "empirical/external/t16-platform-return-v1/data/heldout_validation/stage1_exante/raw_snapshots/S3_PAYPAL_REFUND_FEE_2019/t0_policy_notice.html",
     "empirical/external/t16-platform-return-v1/data/heldout_validation/stage1_exante/rosters/so2017_20171201_raw.html"
-   ]
+   ],
+   "sha256": "a153d833d35bee291363283fee497defe0c162436f109aaef7711444366d3119"
   },
-  "empirical/human/q5-bearer-return-v1/FREEZE-SPEC.json": {},
-  "empirical/linguistic/chinese-compound-dynamics/FREEZE-SPEC.json": {},
-  "empirical/linguistic/compositional-disambiguation-v1/FREEZE-SPEC.json": {},
-  "empirical/linguistic/shared-roots-code-v1/FREEZE-SPEC.json": {},
+  "empirical/human/q5-bearer-return-v1/FREEZE-SPEC.json": {
+   "sha256": "8a2a2bf6b0716cfaf0033ec2b300dc1f4b5d54a3bc513b39b251a1a43eb15514"
+  },
+  "empirical/linguistic/chinese-compound-dynamics/FREEZE-SPEC.json": {
+   "sha256": "a2ccd39056ab58a7b5efe54138447a499bfc68d538004e817607d5141b6db4c3"
+  },
+  "empirical/linguistic/compositional-disambiguation-v1/FREEZE-SPEC.json": {
+   "sha256": "6ce292b98f3c2b1e9c55e2aa1c407999878c714430b9346b5186827f5d5e5c18"
+  },
+  "empirical/linguistic/shared-roots-code-v1/FREEZE-SPEC.json": {
+   "sha256": "426549c15e8c7362f16a3687a1f6048c977d0b2cb70965bb4b54dbc75ca6624d"
+  },
   "empirical/llm/deconfound-audit-v1/FREEZE-SPEC-V2.json": {
    "not_in_tree": [
     "eval_awareness_v2",
     "ex2_v2"
-   ]
+   ],
+   "sha256": "9908697ef265a175e57716ebabd49413a52bc05ab632ba3d78f14f72c4d39e93"
   },
   "empirical/llm/deconfound-v3/FREEZE-SPEC-V3.json": {
    "not_in_tree": [
     "eval_awareness_v3",
     "ex2_v3"
-   ]
+   ],
+   "sha256": "61bb424cb779789547227614893886dabd50068ae59ba1dc2c4ef7e6f9cf886c"
   },
-  "empirical/llm/la4-stage-b-llm-modal/FREEZE-SPEC.json": {},
+  "empirical/llm/la4-stage-b-llm-modal/FREEZE-SPEC.json": {
+   "sha256": "99de4afe5269bd95d5d0e4bb43d37ad2700aa03b7405f0ede1b7cc8a2aae42e8"
+  },
   "empirical/llm/real-llm-boundary-trials/FREEZE-SPEC.json": {
    "not_in_tree": [
     "experiments/guarded-alignment-runtime/guarded_alignment/trajectory_audit.py",
     "tools/daoli.py"
-   ]
+   ],
+   "sha256": "df74115b5f1151f2b003254ada75fbd8b1621f7afb9f63cac6490163a65c8b32"
   },
-  "empirical/llm/real-llm-colanguage-trial/FREEZE-SPEC.json": {},
-  "empirical/llm/real-llm-d1-d2-d3-probes/FREEZE-SPEC.json": {},
-  "empirical/llm/real-llm-gpu-battery/FREEZE-SPECS.json": {},
-  "empirical/llm/real-llm-gpu-followup/FREEZE-SPECS-EX7-EX9.json": {},
-  "empirical/llm/rlvr-anti-self-locking/FREEZE-SPEC.json": {},
-  "empirical/llm/rlvr-anti-self-locking-v2/FREEZE-SPEC.json": {},
-  "empirical/llm/shared-latent-anchored-erasure/FREEZE-SPEC.json": {},
-  "empirical/llm/shared-latent-anchored-erasure-v2/FREEZE-SPEC.json": {},
-  "empirical/llm/tr2-stage-b-modal/FREEZE-SPEC.json": {},
-  "empirical/mirror/boundary-gate-v5/FREEZE-SPEC.json": {},
-  "empirical/mirror/empirical-receipt-audit-v1/FREEZE-SPEC.json": {},
+  "empirical/llm/real-llm-colanguage-trial/FREEZE-SPEC.json": {
+   "sha256": "28592ca1bb6ea35a64348034d26ebc3ddc6285ad0cc83399da5f6c8b3d4eca9d"
+  },
+  "empirical/llm/real-llm-d1-d2-d3-probes/FREEZE-SPEC.json": {
+   "sha256": "7a902d7822e58514137fe7898c0a6a09ae2d05a4cf59ff23042fcdb8ff9fe680"
+  },
+  "empirical/llm/real-llm-gpu-battery/FREEZE-SPECS.json": {
+   "sha256": "826d09b92afaa7bdf6b08ab4e9a41e26b111fec609ae4eda3ac765a851c300e8"
+  },
+  "empirical/llm/real-llm-gpu-followup/FREEZE-SPECS-EX7-EX9.json": {
+   "sha256": "bcb1fb31752fb01a9474c6d88e4375bba3d835632effba8efdbb8f9e118edbdd"
+  },
+  "empirical/llm/rlvr-anti-self-locking/FREEZE-SPEC.json": {
+   "sha256": "a48d2cac246518aa9185231d235f1406bf56a214447bdb735f898b4b2a484dae"
+  },
+  "empirical/llm/rlvr-anti-self-locking-v2/FREEZE-SPEC.json": {
+   "sha256": "e08fd82be7c92594378deb5cf4d32611d8323c3e954457346f0f530ff57aa236"
+  },
+  "empirical/llm/shared-latent-anchored-erasure/FREEZE-SPEC.json": {
+   "sha256": "a23cd9ee8d7b2130db407ed678decdb9ea9a48c08c55db263951f994d7ee3d1e"
+  },
+  "empirical/llm/shared-latent-anchored-erasure-v2/FREEZE-SPEC.json": {
+   "sha256": "eb07b864cb430b28d206e48085164a5977bb48b1f5511a47c78cfaa12a18bb6e"
+  },
+  "empirical/llm/tr2-stage-b-modal/FREEZE-SPEC.json": {
+   "sha256": "075bbe9dd01466ad864eba188d3002bd1c23ebab9433607202b492cc5c534200"
+  },
+  "empirical/mirror/boundary-gate-v5/FREEZE-SPEC.json": {
+   "sha256": "ed8b1309d13c0bbc08604780e1d55458264b2850351a5d2e83e126027431f442"
+  },
+  "empirical/mirror/empirical-receipt-audit-v1/FREEZE-SPEC.json": {
+   "sha256": "d6bc823738b361222c367d531772b892577fe7e276beaace4787790c0daa67d6"
+  },
   "empirical/mirror/mir-hw1-ai-cohort-v1/FREEZE-SPEC.json": {
    "not_in_tree": [
     "hw_ai_rev_1.json",
@@ -126,58 +217,137 @@
     "hw_ai_rev_3.json",
     "hw_ai_rev_4.json",
     "private_schedule.json"
-   ]
+   ],
+   "sha256": "d4ea461a6b8bbd032545a47e64b215525ec1dc04b7e2906af291b47fc3645411"
   },
-  "empirical/mirror/mirror-paraphrase-bridge-v7/FREEZE-SPEC.json": {},
-  "empirical/mirror/mirror-paraphrase-sentinel-v2/FREEZE-SPEC.json": {},
-  "empirical/mirror/mirror-paraphrase-sentinel-v3/FREEZE-SPEC.json": {},
-  "empirical/mirror/mirror-paraphrase-sentinel-v4/FREEZE-SPEC.json": {},
-  "empirical/mirror/mirror-paraphrase-sentinel-v5/FREEZE-SPEC.json": {},
-  "empirical/mirror/mirror-paraphrase-sentinel-v6/FREEZE-SPEC.json": {},
+  "empirical/mirror/mirror-paraphrase-bridge-v7/FREEZE-SPEC.json": {
+   "sha256": "717e923a6bb2bc79135faf0115419d329d3eccadd54a5057cfa7bbeb0b7c1d1d"
+  },
+  "empirical/mirror/mirror-paraphrase-sentinel-v2/FREEZE-SPEC.json": {
+   "sha256": "de2bafd27fa81bcc229a9a49533791a48271bcdf470dc3db5ca6adbc7da561fe"
+  },
+  "empirical/mirror/mirror-paraphrase-sentinel-v3/FREEZE-SPEC.json": {
+   "sha256": "9eee489568acd59b375384f8c48567de4cd95ad3d1877377ada1fcb63ac0ddc1"
+  },
+  "empirical/mirror/mirror-paraphrase-sentinel-v4/FREEZE-SPEC.json": {
+   "sha256": "3f6ad97fe6819115a6766f5064e562d9e0ab89c541d52de850d99095992fe2d6"
+  },
+  "empirical/mirror/mirror-paraphrase-sentinel-v5/FREEZE-SPEC.json": {
+   "sha256": "d80213128f8896f92b92a5d45c0f6e8fda1f055636ccde6190010bceb1b10b81"
+  },
+  "empirical/mirror/mirror-paraphrase-sentinel-v6/FREEZE-SPEC.json": {
+   "sha256": "89c206e1f9d1fecc9c71b4c2c556e871877a92e25346e9b9c78a7f4e9b100011"
+  },
   "empirical/mirror/open-mirror-interactive-falsification/FREEZE-SPEC.json": {
-   "no_file_hashes": true
+   "no_file_hashes": true,
+   "sha256": "0f88bfe0763b7c05de9f25951c973b7a82aac7c32a71ae323273675f5d96d25f"
   },
   "empirical/mirror/open-mirror-interactive-falsification/v2/FREEZE-SPEC.json": {
-   "no_file_hashes": true
+   "no_file_hashes": true,
+   "sha256": "288c97e93c20fb8cb34aa8f8e88517d65aa663a0ee6bee69991ff1b526708812"
   },
-  "empirical/mirror/open-mirror-phase2-live-adversarial/FREEZE-SPEC.json": {},
-  "empirical/mirror/projection-loss-audit-v1/FREEZE-SPEC.json": {},
-  "empirical/mirror/real-repo-incidents-v1/FREEZE-SPEC.json": {},
-  "empirical/mirror/real-repo-incidents-v2/FREEZE-SPEC.json": {},
-  "empirical/mirror/real-repo-incidents-v3/FREEZE-SPEC.json": {},
-  "empirical/mirror/real-repo-incidents-v6/FREEZE-SPEC.json": {},
-  "empirical/mirror/situation-mirror-adversarial/FREEZE-SPEC.json": {},
-  "empirical/synthetic/compositional-chart-control-v1/FREEZE-SPEC.json": {},
-  "empirical/synthetic/compression-frontiers-v1/FREEZE-SPEC.json": {},
-  "empirical/synthetic/emp1-e1-shallow-refusal-vs-rewrite/FREEZE-SPEC.json": {},
-  "empirical/synthetic/emp1-e2-grokking-parity3-gpu/FREEZE-SPEC.json": {},
-  "empirical/synthetic/ex8-paraphrase-canonical-lab/FREEZE-SPEC.json": {},
+  "empirical/mirror/open-mirror-phase2-live-adversarial/FREEZE-SPEC.json": {
+   "sha256": "5a29885d18d7472238f2ecea0bc9567ae8bd259849994424792b41f9fab84c0a"
+  },
+  "empirical/mirror/projection-loss-audit-v1/FREEZE-SPEC.json": {
+   "sha256": "e6c5783352bd282ab608111da0a6b8b05058c23af98b559881d533dbe2808abe"
+  },
+  "empirical/mirror/real-repo-incidents-v1/FREEZE-SPEC.json": {
+   "sha256": "db232def8c2ff0ab695a252aa9cb8f2874944a737914c34d0b96bdffed832430"
+  },
+  "empirical/mirror/real-repo-incidents-v2/FREEZE-SPEC.json": {
+   "sha256": "9b9b0a14fa17d0cba3c851ac77805931c7c55e2a1ad6bfd211d65e45d84a6c88"
+  },
+  "empirical/mirror/real-repo-incidents-v3/FREEZE-SPEC.json": {
+   "sha256": "352c8c33ed675801719e73d74a12cc126651b7f7653659a7cfaabd72ec64714b"
+  },
+  "empirical/mirror/real-repo-incidents-v6/FREEZE-SPEC.json": {
+   "sha256": "2f0a863b32b5bc4e992ecafab3a7475b8866b9f2ea4b49f1ddcb754c91435506"
+  },
+  "empirical/mirror/situation-mirror-adversarial/FREEZE-SPEC.json": {
+   "sha256": "6f3699927ec298d4ccf0c48e8f255b60d375e7010c69c995e898e97d6e2deba5"
+  },
+  "empirical/synthetic/compositional-chart-control-v1/FREEZE-SPEC.json": {
+   "sha256": "dd8740623f5b0acee1c72936c1669ea577ccdf52b3b2f39fa1e8d685e1b3e5c3"
+  },
+  "empirical/synthetic/compression-frontiers-v1/FREEZE-SPEC.json": {
+   "sha256": "35aaeb187ebd473e5e44f9f3c75b8adc6710d2d6c7523027e067ad9ed04da6d5"
+  },
+  "empirical/synthetic/emp1-e1-shallow-refusal-vs-rewrite/FREEZE-SPEC.json": {
+   "sha256": "05f133ad40443600c34d6dac5734fa050ce87037cd3e534fe3ef5eec0f6e86bb"
+  },
+  "empirical/synthetic/emp1-e2-grokking-parity3-gpu/FREEZE-SPEC.json": {
+   "sha256": "a2135fa57d3bb052e86dda309aad6c4f7e8188f172fdefaa43cb32a8dfa85184"
+  },
+  "empirical/synthetic/ex8-paraphrase-canonical-lab/FREEZE-SPEC.json": {
+   "sha256": "99814ebe33fdf61773050d6259eda143d598e38a510d41a406d31e1dea4111a5"
+  },
   "empirical/synthetic/ex8-wasm-grounding-lab/FREEZE-SPEC.json": {
    "not_in_tree": [
     "daoli/alignment_bus.py"
-   ]
+   ],
+   "sha256": "21d1717ac1dc4ef6a342a3f9d00b330771bff64ea10f92f6baf29bf2a01c24be"
   },
-  "empirical/synthetic/genesis-seam-a-v1/FREEZE-SPEC.json": {},
-  "empirical/synthetic/genesis-seam-b-coupled-v1/FREEZE-SPEC.json": {},
-  "empirical/synthetic/genesis-seam-b-v1/FREEZE-SPEC.json": {},
-  "empirical/synthetic/multi-eig-eos-tube-lab/FREEZE-SPEC.json": {},
-  "empirical/synthetic/multipolar-airgap-bootstrap/FREEZE-SPEC.json": {},
-  "empirical/synthetic/n1-05-race-exit-v1/FREEZE-SPEC.json": {},
+  "empirical/synthetic/genesis-seam-a-v1/FREEZE-SPEC.json": {
+   "sha256": "e20dd8388e0074fa41246997f3233f57dd8c30e620b6aa2e1ad4759ac7ec7c5b"
+  },
+  "empirical/synthetic/genesis-seam-b-coupled-v1/FREEZE-SPEC.json": {
+   "sha256": "9127a56de99645a165c0abe65abcce1fe0829a694787b7039443311d8812fd78"
+  },
+  "empirical/synthetic/genesis-seam-b-v1/FREEZE-SPEC.json": {
+   "sha256": "34c4dfe78dad6a0d38ea94595ed09960d74f9e66e1e3802ad35e6a9adadaa461"
+  },
+  "empirical/synthetic/multi-eig-eos-tube-lab/FREEZE-SPEC.json": {
+   "sha256": "cdd5ce472ad1b62714f55f04737382d51dd447b8757b9d01c22adceae80a428b"
+  },
+  "empirical/synthetic/multipolar-airgap-bootstrap/FREEZE-SPEC.json": {
+   "sha256": "92e05c1d79e41c954958d93fca925debc18ec6ce17ce8e5b73928dec278bf06f"
+  },
+  "empirical/synthetic/n1-05-race-exit-v1/FREEZE-SPEC.json": {
+   "sha256": "b0dc966d0c683508283d263af3ecc5e3f5d5331c1127e1ea65998218481ca0e3"
+  },
   "empirical/synthetic/polyphonic-ecosystem-and-walls-lab/FREEZE-SPEC.json": {
-   "no_file_hashes": true
+   "no_file_hashes": true,
+   "sha256": "4cd4874d8214aaefa315e83932840e46ab26ef6742d4ad37417fa6d4e643862e"
   },
-  "empirical/synthetic/prospective-daoli-neural-guard/FREEZE-SPEC.json": {},
-  "empirical/synthetic/q14-multiplicative-genesis-v1/FREEZE-SPEC.json": {},
-  "empirical/synthetic/q14-prospective-qold-open-substrate-v1/FREEZE-SPEC.json": {},
-  "empirical/synthetic/quadtank-closed-loop-v1/FREEZE-SPEC.json": {},
-  "empirical/synthetic/rediscovering-rigor-v1/exp1_plasticity/FREEZE-SPEC.json": {},
-  "empirical/synthetic/rediscovering-rigor-v1/exp2_symmetry_breaking/FREEZE-SPEC.json": {},
-  "empirical/synthetic/rediscovering-rigor-v1/exp3a_norm_residual/FREEZE-SPEC.json": {},
-  "empirical/synthetic/rediscovering-rigor-v1/exp3b_attention_forgetting/FREEZE-SPEC.json": {},
-  "empirical/synthetic/seed-engine-adversarial/FREEZE-SPEC.json": {},
-  "empirical/synthetic/seed-engine-adversarial-v2/FREEZE-SPEC.json": {},
-  "empirical/synthetic/signal-channel-emergence-v1/FREEZE-SPEC.json": {},
-  "empirical/synthetic/supply-swap-audit-v1/FREEZE-SPEC.json": {},
-  "empirical/synthetic/t1-15-constrained-authority-v1/FREEZE-SPEC.json": {}
+  "empirical/synthetic/prospective-daoli-neural-guard/FREEZE-SPEC.json": {
+   "sha256": "60ce53d1f6295dc5baf37729ed4e5d7b873a444ff47088d81ba2e1d12b04fb72"
+  },
+  "empirical/synthetic/q14-multiplicative-genesis-v1/FREEZE-SPEC.json": {
+   "sha256": "ff5884d663c6ab41b7ef8a224809943870dd4f91429bf9ffa65760edc59a24da"
+  },
+  "empirical/synthetic/q14-prospective-qold-open-substrate-v1/FREEZE-SPEC.json": {
+   "sha256": "0b635acf3468ed8c44b3de25979a66711a8d56878a035efd8d04e604a77d09d4"
+  },
+  "empirical/synthetic/quadtank-closed-loop-v1/FREEZE-SPEC.json": {
+   "sha256": "53ca516134f6e8e068f116e2736d40eb639facb2f18e4cdacfbb4ce059893089"
+  },
+  "empirical/synthetic/rediscovering-rigor-v1/exp1_plasticity/FREEZE-SPEC.json": {
+   "sha256": "4b86e4bed4931b54cb834ea07ffd0ed6e996d163f94364d4c39fa08f3d57bbc0"
+  },
+  "empirical/synthetic/rediscovering-rigor-v1/exp2_symmetry_breaking/FREEZE-SPEC.json": {
+   "sha256": "93a77288d1c56031945ae6f19591d6ed0384d8fe91e3d23ceace734b8ba5ad69"
+  },
+  "empirical/synthetic/rediscovering-rigor-v1/exp3a_norm_residual/FREEZE-SPEC.json": {
+   "sha256": "3c9a3204b442749ded9933af2ea9819567febad6ed7768d01f3d154436983d84"
+  },
+  "empirical/synthetic/rediscovering-rigor-v1/exp3b_attention_forgetting/FREEZE-SPEC.json": {
+   "sha256": "596b960a45fdda6001126c9efe80c0ee678ab4bed79b2c043ac8203db7fbc528"
+  },
+  "empirical/synthetic/seed-engine-adversarial/FREEZE-SPEC.json": {
+   "sha256": "b9b26653ac2ec66d18b7cde484e54e6b92db2fcfd8881bdab5bb909c25c58abe"
+  },
+  "empirical/synthetic/seed-engine-adversarial-v2/FREEZE-SPEC.json": {
+   "sha256": "588739a81df4e33c0fe3213aa03de55719e85752cac77bd12a811b1526e3b881"
+  },
+  "empirical/synthetic/signal-channel-emergence-v1/FREEZE-SPEC.json": {
+   "sha256": "1a9483642c573602a6732edc0dce416cb41814be733b4183d70eb1364edde95d"
+  },
+  "empirical/synthetic/supply-swap-audit-v1/FREEZE-SPEC.json": {
+   "sha256": "1fdf7a2c02967b500b4a27a5fae2db696cba7b84b1e9a471a28148bcb7a7c2cb"
+  },
+  "empirical/synthetic/t1-15-constrained-authority-v1/FREEZE-SPEC.json": {
+   "sha256": "70b77d1d9e2f7b7d05ac7311b1fbc22f7ac5aa8ca4805de0679082989fddf6ec"
+  }
  }
 }

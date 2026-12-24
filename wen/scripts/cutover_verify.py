@@ -3081,6 +3081,9 @@ def check_frozen_spec_files(root: Path) -> dict[str, Any]:
         except (OSError, ValueError) as exc:
             errors.append(f"{rel}: unreadable ({exc})")
             continue
+        if rel in baseline and hashlib.sha256((root / rel).read_bytes()).hexdigest() != known.get("sha256"):
+            errors.append(f"{rel}: the freeze itself changed. Restore it, or declare the re-freeze by "
+                          f"recording its new SHA-256 in {FREEZE_BASELINE_REL}")
         verified += report.total_verified
         errors += [f"{rel}: {e.key} does not match its frozen SHA-256" for e in report.mismatched]
         absent = {e.key for e in (*report.missing_required, *report.ambiguous, *report.malformed)}
@@ -3097,9 +3100,10 @@ def check_frozen_spec_files(root: Path) -> dict[str, Any]:
 def _is_result_path(rel: str) -> bool:
     """`rel` is relative to the study folder."""
     name = rel.rsplit("/", 1)[-1]
-    if name.startswith("."):
+    if name.startswith(".") or name.endswith((".py", ".mjs", ".js", ".sh", ".lean")):
         return False
-    return rel.startswith("results/") or name.startswith("RESULTS") or name == "status.json"
+    return (any(part in ("results", "runs") for part in rel.split("/")[:-1]) or name == "status.json"
+            or re.search(r"(?:^|[_-])(?:results?|reports?|receipts?)(?=[._-]|$)", name, re.I) is not None)
 
 
 def _new_study_errors(root: Path, rel: str) -> list[str]:
@@ -3143,7 +3147,7 @@ def _new_study_errors(root: Path, rel: str) -> list[str]:
     frozen_blob = frozen_blob.strip()
     if _git(root, "hash-object", "--", rel)[1].strip() != frozen_blob:
         errors.append(f"{rel}: the freeze was edited after it was committed")
-    rc, log, err = _git(root, "log", "--full-history", "--no-renames", "--diff-filter=A", "--name-only",
+    rc, log, err = _git(root, "log", "--full-history", "--no-renames", "--diff-filter=A", "-c", "--name-only",
                         "--format=%x01%H %P", "HEAD", "--", study)
     if rc != 0:
         return [*errors, f"{rel}: git log failed: {err.strip()}"]
@@ -3155,10 +3159,14 @@ def _new_study_errors(root: Path, rel: str) -> list[str]:
             if not path.startswith(study + "/") or not _is_result_path(path[len(study) + 1:]):
                 continue
             added.add(path)
-            before = _git(root, "rev-parse", "--verify", f"{parents[0]}:{rel}")[1].strip() if parents else ""
-            if before != frozen_blob:
+            # A merge is listed only for a file that none of its parents has.
+            before = {_git(root, "rev-parse", "--verify", f"{parent}:{rel}")[1].strip() for parent in parents}
+            if frozen_blob not in before:
                 errors.append(f"{rel}: {path} was added in {commit[:12]}, before this freeze was committed "
                               "or in the same commit, or the freeze changed later")
+    tracked = set(_git(root, "ls-files", "--", study)[1].splitlines())
+    errors += [f"{rel}: no commit adds {path}, so its order cannot be read"
+               for path in results if path in tracked and path not in added]
     return errors
 
 
@@ -3168,6 +3176,8 @@ def check_new_study_freeze_order(root: Path) -> dict[str, Any]:
 
     Git shows the order of writing, not when the data were first seen. A folder with results and no
     FREEZE-SPEC is not covered. A study with several stages gives each stage its own folder.
+    Results are found by name: a results/ or runs/ folder, status.json, or a file name with the word
+    result, report or receipt. Results under another name are not seen.
     """
     try:
         baseline = _load_freeze_baseline(root)
