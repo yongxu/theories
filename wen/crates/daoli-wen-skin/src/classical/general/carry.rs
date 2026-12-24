@@ -1417,7 +1417,9 @@ impl<'a> Writer<'a> {
                 }
             }
         }
-        self.whole(t, &of, &mut flow)?;
+        // 大旱 in 「大旱 ， 〔P〕」 is the phrase's own; 斤 某 = 3 says what stands in the blanks of =.
+        let by_phrase = self.phrase().is_some_and(|i| self.frames[i].pieces[before[i]..].iter().all(|p| p.blank.is_none()));
+        self.whole(t, &of, by_phrase, &mut flow)?;
         self.spoken.add(&of);
         // The phrase's own words: the longest part without a blank.
         for i in 0..before.len() {
@@ -1472,8 +1474,9 @@ impl<'a> Writer<'a> {
     }
 
     /// `t` was read, and is about `of`. If it is a whole sentence, a stretch around it must turn
-    /// something of it: 明年 (大旱 ∧ 有鱼) reads as if the drought were next year's.
-    fn whole(&mut self, t: &GenTerm, of: &Spoken, flow: &mut Flow) -> R<()> {
+    /// something of it: 明年 (大旱 ∧ 有鱼) reads as if the drought were next year's. `by_phrase`:
+    /// these are words of the phrase at hand, which its reader does not see.
+    fn whole(&mut self, t: &GenTerm, of: &Spoken, by_phrase: bool, flow: &mut Flow) -> R<()> {
         // It is the word itself that says it, and not only some part of the sentence.
         let mut own = false;
         let words = match (t, self.word_of(t)) {
@@ -1518,9 +1521,9 @@ impl<'a> Writer<'a> {
             Some(name) if !s.loose() => return self.two(bystander(&format!("「{}」", s.words), &name)),
             // 明年 ∃ x, 病 x ∧ 在此 x: sickness may be meant to last, or it may not.
             Some(name) if adds => {
-                self.remark(match self.phrase() {
-                    Some(_) => format!("所用的句式里有一句没有说到「{name}」，不随它改"),
-                    None => format!("「{}」不随「{name}」改", s.words),
+                self.remark(match by_phrase {
+                    true => format!("所用的句式里有一句没有说到「{name}」，不随它改"),
+                    false => format!("「{}」不随「{name}」改", s.words),
                 });
             }
             _ => {}

@@ -282,6 +282,51 @@ fn what_is_printed_compiles_to_the_same() {
     assert_eq!(chapter(text).root_hex, bundle.chapters[0].root_hex, "{text}");
 }
 
+/// The names of the parameters in `s` that are written in ( ), and what comes after all of them.
+fn params(s: &str) -> (Vec<&str>, &str) {
+    let (mut names, mut rest) = (Vec::new(), s.trim_start());
+    while rest.starts_with(['(', '{']) {
+        let mut deep = 0;
+        let end = rest.find(|c| {
+            deep += i32::from(matches!(c, '(' | '{')) - i32::from(matches!(c, ')' | '}'));
+            deep == 0
+        });
+        let (one, more) = rest.split_at(end.unwrap() + 1);
+        names.extend(one.strip_prefix('(').map(|one| one.split(':').next().unwrap().trim()));
+        rest = more.trim_start();
+    }
+    (names, rest)
+}
+
+/// What the expansion of `body` says is compiled in a chapter where nothing is stated: a word
+/// must be what it is said to stand for, and a law must prove what it is said to state.
+fn reads_back(body: &str) {
+    let mut checks = String::new();
+    let notes = chapter(body).carried;
+    for (k, note) in notes.iter().enumerate() {
+        let (_, says) = note.whole.trim_end_matches('。').split_once(' ').unwrap();
+        let (names, rest) = params(says);
+        let own = &says[..says.len() - rest.len()];
+        let (word, says) = (format!("{} {}", note.name, names.join(" ")), rest.trim_start_matches(':'));
+        checks += &match note.kind.as_str() {
+            "定义" => format!("律曰 核{k}|c{k} {own} : (({}) = ({word})) 证 := 展。\n", says.split_once(":=").unwrap().1),
+            _ => format!("律曰 核{k}|c{k} {own} : {says} 证 := {word}。\n"),
+        };
+    }
+    assert!(!notes.is_empty());
+    accepted(&format!("{body}\n续篇 S2 「核」 「Check」。\n{checks}"));
+}
+
+#[test]
+fn the_expansion_compiles_to_what_it_expands() {
+    let (_, page) = include_str!("../../../examples/general/jie_ze_er_yu.gwen").split_once("引 通用记法。").unwrap();
+    reads_back(page);
+    reads_back(&format!("{FISH}{PREMISES}律曰 甲|a (x : 鱼) : (明年 无鱼) → (今年 (¬ (在 (数继 今) x))) 证 := λ (无 : 明年 无鱼) (见 : 在 (数继 今) x) => 无 成(x, 见)。 例曰 乙|b : 明年 无鱼 证 := {ONLY_THIS_YEAR}。"));
+    for what in ["∀ (年 : 数), 改 今 为 年; (丰收 → 明年 丰收)", "∃ (几 : 数), 几 年后 (丰收 ∧ 其贫)", "贫 (几年后 3) 甲 → ∀ (某 : 人), 改 甲 为 某; 有欠"] {
+        reads_back(&debts(what));
+    }
+}
+
 /// The laws `short` and `long`, over the same words, say the same.
 fn reads_as(what: &str, params: &str, long: &str) {
     let law = |params: &str, what: &str| format!("律曰 甲|a {params} : ({what}) → 真 证 := λ (_ : _) => 真立。");
@@ -584,9 +629,9 @@ fn a_variable_is_asked_about_wherever_it_is() {
     // Its type is found only by way of a 置, or not at all.
     refused(
         "设 今 : 数。 定义 早|early : 理境 := 今 = 数零。 律曰 甲|a : (置 岁 : Type 0 为 数; ∀ (某 : 岁), 早) → 真 证 := λ (_ : _) => 真立。",
-        "请把变量的型写出来",
+        "请把变量的型都写出来",
     );
-    refused(&says("∀ 某, 有鱼"), "请把变量的型写出来");
+    refused(&says("∀ 某, 有鱼"), "请把变量的型都写出来");
     // The value of a 置 is asked about, and the 置 itself is still seen for what it is.
     accepted(&says("∀ x, 在 今 x → 置 旧 : 数 为 今; (今年 有鱼) ∧ 有鱼").replace("∧ 有鱼) →", "∧ (在 旧 = 在 旧)) →"));
 }
@@ -666,7 +711,7 @@ fn a_refusal_leads_to_what_is_accepted() {
                记法 前缀 反过来 〔P〕 := 改 甲、乙 为 乙、甲; 〔P〕。 律曰 丙|c : ((反过来 有欠) ∧ 有欠) → 真 证 := λ (_ : _) => 真立。";
     refused(two, "请写「改 甲、乙 为 甲、乙; …」");
     accepted(&two.replace("∧ 有欠", "∧ (改 甲、乙 为 甲、乙; 有欠)"));
-    refused(&says("(明年 有鱼) 则来年 无鱼"), "改 今 为 今; 改 今 为 〈从「今」算起的全值〉");
+    refused(&says("(明年 有鱼) → (改 今 为 数继 (数继 今); 无鱼)"), "改 今 为 今; 改 今 为 〈从「今」算起的全值〉");
     accepted(&says("(明年 有鱼) → (改 今 为 今; 改 今 为 数继 (数继 今); 无鱼)"));
     accepted(&says("(明年 有鱼) → (改 今 为 今; 明年 无鱼)"));
     let named = format!("{FISH}设 明年有鱼 : 明年 有鱼。 律曰 甲|a : 明年 有鱼 证 := 明年有鱼。");
