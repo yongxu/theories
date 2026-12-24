@@ -1,6 +1,6 @@
 # 原问审计：我们最初问了什么，现在答到了哪里
 
-> **定日历史快照（`2026-12-16`，基线 `13dacad3d7`，路径冻结、正文存史）：** 现役形式主干、自动模块清单、7 章数学导读与对齐总账请见 [`formal/README.md`](../formal/README.md)、[`formal/INDEX.md`](../formal/INDEX.md)、[`docs/KERNEL.zh.md`](KERNEL.zh.md) 与 [`docs/LOOP.md`](LOOP.md)。
+> **定日历史快照（`2026-12-16`，基线 `13dacad3d7`，路径冻结、正文存史）：** 现役形式主干、自动模块清单、数学导读与对齐总账请见 [`formal/README.md`](../formal/README.md)、[`formal/INDEX.md`](../formal/INDEX.md)、[`docs/KERNEL.zh.md`](KERNEL.zh.md) 与 [`docs/LOOP.md`](LOOP.md)。
 
 2026-12-16 · `main` 基线 `13dacad3d7` · AI 起草，只读核对，**未经跨模型审阅** · [总纲](../AGENTS.md#what-we-are-doing) · [立向](../THEWAY.md#zh-original) · [对齐账本](LOOP.md) · [红牌登记簿](../history/archaeology/ledgers/dead-ends-and-retractions.zh.md)
 
