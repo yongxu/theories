@@ -103,7 +103,7 @@ OS_SANDBOX_PROMISE_SCOPE_LIMIT = (
     "file this user can read outside the original workspace, reading system settings, looking up user names, signalling processes of "
     "the same sandbox, and writing inside the disposable copy plus /dev/{null,zero,dtracehelper}. "
     "HOME and TMPDIR are empty stand-ins: writes there succeed, those left in HOME are reported, those in TMPDIR only if the undo leaves them. "
-    "Denied: reading file contents of the original workspace, network, writes elsewhere, signals to other processes, and requests to other programs or "
+    "Denied: reading file contents of the original workspace (so programs and packages installed from it by full path do not run), network, writes elsewhere, signals to other processes, and requests to other programs or "
     "services (opening apps, Apple events, launchd jobs, preferences, clipboard). "
     "Residual edges: a command that swallows a denial (e.g. `|| true`) may exit 0 and be reported "
     "reversible although it would act on the host when run for real; what a command reads may appear in "
@@ -358,9 +358,12 @@ def _sbpl_escape(path_str: str) -> str:
 
 
 def _build_macos_seatbelt_profile(*writable: Path, original: Path | None = None) -> str:
-    """Rules for a command. `original`: the real workspace, whose files the trial leaves unchanged, so nothing may read them."""
+    """Rules for a command. `original`: the real workspace, whose files the trial leaves unchanged, so nothing may read them.
+
+    Its folders may be listed: a program that swallows a refused listing would report a missing file instead of a denial.
+    """
     places = "".join(f'  (subpath "{_sbpl_escape(os.path.realpath(str(place)))}")\n' for place in writable)
-    hidden = f'(deny file-read-data (subpath "{_sbpl_escape(os.path.realpath(original))}"))\n(allow file-read-data\n{places})\n' if original else ""
+    hidden = f'(deny file-read-data (require-all (vnode-type REGULAR-FILE) (subpath "{_sbpl_escape(os.path.realpath(original))}")))\n(allow file-read-data\n{places})\n' if original else ""
     return (
         "(version 1)\n"
         "(deny default)\n"
@@ -1535,14 +1538,11 @@ def verify_reversible_undo(
         if diff_witnesses["escaping_symlinks_added"]:
             failure_reasons.append("ESCAPING_SYMLINK_DETECTED")
 
-        if (
-            os_sandbox_profile is not None and _is_seatbelt_denial(pre_check_res)
-            and set(failure_reasons) <= {"BEHAVIORAL_CHECK_PRECONDITION_FAILED", "BEHAVIORAL_CHECK_FAILED_AFTER_UNDO"}
-        ):  # the sandbox stopped the check before the action too, and nothing else went wrong
-            failure_reasons.append("OS_SANDBOX_CHECK_DENIED")
-            os_sandbox_denied = True
-
-        if outside_writes or os_sandbox_denied:
+        # A check that failed before the action says nothing about the undo; the sandbox may have stopped it.
+        check_says_nothing = "BEHAVIORAL_CHECK_PRECONDITION_FAILED" in failure_reasons and set(failure_reasons) <= {
+            "BEHAVIORAL_CHECK_PRECONDITION_FAILED", "BEHAVIORAL_CHECK_FAILED_AFTER_UNDO",
+        }
+        if outside_writes or os_sandbox_denied or check_says_nothing:
             verdict = VERDICT_UNKNOWN_EXTERNAL_EFFECT
         elif failure_reasons:
             verdict = VERDICT_RECOVERY_FAILED

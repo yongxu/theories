@@ -181,8 +181,9 @@ usage: python3 -B -m mirror.reversible_undo_verifier [-h]
                                                      {verify,verify-and-gate,validate-receipt}
                                                      ...
 
-Execute action + undo in an isolated disposable sandbox against a frozen
-promise.
+Run an action and its undo in a disposable copy of the workspace and compare
+the copy before and after. The limits of the check are printed with every
+result (promise_scope_limit).
 ```
 
 三个子命令的实际关键参数（实查 `--help`）：
