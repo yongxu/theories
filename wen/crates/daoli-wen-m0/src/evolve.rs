@@ -1,6 +1,9 @@
 //! Native M1 inner evolution loop: reality collision -> `解字` -> MDL gate -> `.wenz`
 //! admission -> `Delta::Tui` retirement -> Zh/En skin round-trip -> `abstract_posits`
 //! -> `daoli-wen-referee` (`daoli-kernel-v2`) independent verification.
+//!
+//! All of it happens in a rehearsal. The caller's store is replaced once, after the referee has
+//! agreed; a rejection or an error spends fuel and changes nothing else.
 
 use alloc::collections::BTreeSet;
 use alloc::format;
@@ -11,10 +14,10 @@ use daoli_wen_dong::situation::{abstract_posits, ask, support};
 use daoli_wen_dong::{
     telescope, Checked, DongError, ItemAt, Limits, Situation, Split, Verdict,
 };
-use daoli_wen_li::Rejection;
+use daoli_wen_li::{Rejection, WenLiLaw};
 use daoli_wen_referee::{verify_unit_cone, RefereeError};
 use daoli_wen_skin::{unit_to_wenz, Skin, SkinError};
-use daoli_wen_ti::{CommitError, Delta, EpochState, FaceId, Fuel, ItemIdx, Receipt, Wall};
+use daoli_wen_ti::{CommitError, Delta, EpochState, FaceId, Fuel, ItemIdx, Receipt, ReplayError, Store, Wall};
 
 use crate::genesis::earns_coalescence;
 use crate::reality::{EmpiricalReceipt, GroundedStore, GroundedVerdict, RealityError, ReceiptFailure};
@@ -74,6 +77,8 @@ pub enum EvolveError {
     Skin(SkinError),
     Commit(CommitError<Rejection>),
     Referee(RefereeError),
+    /// The caller's own log did not replay, so there was nothing to rehearse on.
+    Rehearsal(ReplayError<Rejection>),
     AlreadyRetired(FaceId),
     SameFace(FaceId),
     MissingUnit(FaceId),
@@ -186,7 +191,20 @@ fn audit_cone_walls_for_evolve(
     failures
 }
 
+/// A second store holding what `grounded` holds. Every unit is admitted again on the way.
+fn rehearse(grounded: &GroundedStore, fuel: &mut Fuel) -> Result<GroundedStore, EvolveError> {
+    let store = Store::replay(&WenLiLaw, grounded.store.log(), fuel).map_err(EvolveError::Rehearsal)?;
+    Ok(GroundedStore {
+        store,
+        names: grounded.names.clone(),
+        pool: grounded.pool.clone(),
+        empirical_anchors: grounded.empirical_anchors.clone(),
+    })
+}
+
 /// Drive the inner M1 evolution loop on an empirical `ReopenedQue` collision.
+///
+/// `grounded` changes only when the result is [`EvolutionOutcome::EvolvedAndVerified`].
 pub fn evolve_on_collision(
     grounded: &mut GroundedStore,
     charts: &ScopedCharts,
@@ -263,8 +281,11 @@ pub fn evolve_on_collision(
         return Err(EvolveError::AlreadyRetired(old_face));
     }
 
-    grounded.admit_wenz(&proposal.evolved_wenz_source, proposal.skin, fuel)?;
-    let new_item = grounded.resolve(&proposal.new_law_name)?;
+    // From here on only `rehearsal` is used. `grounded` moves away, so naming it does not compile.
+    let mut rehearsal = rehearse(grounded, fuel)?;
+    let callers = grounded;
+    rehearsal.admit_wenz(&proposal.evolved_wenz_source, proposal.skin, fuel)?;
+    let new_item = rehearsal.resolve(&proposal.new_law_name)?;
     let new_face = new_item.face;
     if new_face == old_face {
         return Err(EvolveError::SameFace(new_face));
@@ -272,30 +293,30 @@ pub fn evolve_on_collision(
 
     // 5. Attach verified receipts and re-ask `new_law_name` via situation::{ask, support} + audit.
     for (item_name, receipt) in &proposal.verified_receipts {
-        grounded.attach_receipt(item_name, receipt.clone())?;
+        rehearsal.attach_receipt(item_name, receipt.clone())?;
     }
 
     let law = telescope(
-        grounded.store.view(),
-        &mut grounded.pool,
+        rehearsal.store.view(),
+        &mut rehearsal.pool,
         new_item,
         Split::At(proposal.new_split_at),
         fuel,
     )?;
     let mut sit = Situation::new();
     for pname in &proposal.new_posit_names {
-        let p_at = grounded.resolve(pname)?;
+        let p_at = rehearsal.resolve(pname)?;
         sit.push(
-            grounded.store.view(),
-            &mut grounded.pool,
+            rehearsal.store.view(),
+            &mut rehearsal.pool,
             p_at,
             Some(pname.clone()),
             fuel,
         )?;
     }
     let answers = ask(
-        &mut grounded.store,
-        &mut grounded.pool,
+        &mut rehearsal.store,
+        &mut rehearsal.pool,
         &law,
         &sit,
         &Limits::default(),
@@ -310,7 +331,7 @@ pub fn evolve_on_collision(
         for ans in &answers {
             let _ = ans
                 .verdict
-                .recheck(&mut grounded.store, fuel)
+                .recheck(&mut rehearsal.store, fuel)
                 .map_err(RealityError::from)?;
         }
         return Ok(EvolutionOutcome::RejectedEvolvedNotGrounded {
@@ -321,7 +342,7 @@ pub fn evolve_on_collision(
     let only = &answers[0];
     let receipts = only
         .verdict
-        .recheck(&mut grounded.store, fuel)
+        .recheck(&mut rehearsal.store, fuel)
         .map_err(RealityError::from)?;
     let Verdict::Ding(witness) = &only.verdict else {
         return Ok(EvolutionOutcome::RejectedEvolvedNotGrounded {
@@ -329,8 +350,8 @@ pub fn evolve_on_collision(
         });
     };
     let checked = receipts[0];
-    let sup = support(grounded.store.view(), witness, &[], fuel)?;
-    let failed = audit_cone_walls_for_evolve(grounded, &sup.posits, &sup.cone);
+    let sup = support(rehearsal.store.view(), witness, &[], fuel)?;
+    let failed = audit_cone_walls_for_evolve(&rehearsal, &sup.posits, &sup.cone);
     if !failed.is_empty() {
         return Ok(EvolutionOutcome::RejectedEvolvedNotGrounded {
             reason: format!(
@@ -341,14 +362,14 @@ pub fn evolve_on_collision(
     }
 
     // 6. Monotonically retire `old_face` with `heir = Some(new_face)`.
-    let retire_receipt = grounded.store.commit(
+    let retire_receipt = rehearsal.store.commit(
         Delta::Tui {
             face: old_face,
             heir: Some(new_face),
         },
         fuel,
     )?;
-    let retired_zi = grounded
+    let retired_zi = rehearsal
         .store
         .get(old_face)
         .ok_or(EvolveError::MissingUnit(old_face))?;
@@ -360,14 +381,14 @@ pub fn evolve_on_collision(
     }
 
     // 7. Render `new_face` back to `.wenz` in BOTH `Skin::Zh` and `Skin::En`.
-    let printed_wenz_zh = unit_to_wenz(grounded.store.view(), &grounded.names, new_face, Skin::Zh)?;
-    let printed_wenz_en = unit_to_wenz(grounded.store.view(), &grounded.names, new_face, Skin::En)?;
+    let printed_wenz_zh = unit_to_wenz(rehearsal.store.view(), &rehearsal.names, new_face, Skin::Zh)?;
+    let printed_wenz_en = unit_to_wenz(rehearsal.store.view(), &rehearsal.names, new_face, Skin::En)?;
 
     // 8. Abstract `验` posits into a closed pure-`理` conditional law, commit via `Delta::Ning`,
     //    confirm pure `理`, and independently verify with `daoli-wen-referee` (`daoli-kernel-v2`).
     let pure_witness = abstract_posits(
-        &mut grounded.store,
-        &mut grounded.pool,
+        &mut rehearsal.store,
+        &mut rehearsal.pool,
         witness,
         &sup.posits,
         &[],
@@ -385,7 +406,7 @@ pub fn evolve_on_collision(
             wall_bits: pure_meta.wall.bits(),
         });
     }
-    let pure_commit_receipt = match grounded
+    let pure_commit_receipt = match rehearsal
         .store
         .commit(Delta::Ning(pure_witness.unit.clone()), fuel)
     {
@@ -393,7 +414,7 @@ pub fn evolve_on_collision(
         Err(CommitError::DuplicateFace(_)) => None,
         Err(e) => return Err(EvolveError::Commit(e)),
     };
-    let committed_pure = grounded
+    let committed_pure = rehearsal
         .store
         .get(pure_face)
         .ok_or(EvolveError::MissingUnit(pure_face))?;
@@ -404,9 +425,10 @@ pub fn evolve_on_collision(
         });
     }
 
-    let referee_verdict = verify_unit_cone(&grounded.store, &[pure_face], None)?;
+    let referee_verdict = verify_unit_cone(&rehearsal.store, &[pure_face], None)?;
 
-    // 9. Return complete evolution record.
+    // 9. Everything held: commit the rehearsal as a whole and return the record.
+    *callers = rehearsal;
     Ok(EvolutionOutcome::EvolvedAndVerified(EvolutionRecord {
         old_face,
         new_face,
