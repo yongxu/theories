@@ -1,4 +1,5 @@
 import Dao.Core.Kernel.Observation
+import Dao.Core.Structure.DynamicWriteGraph
 import Dao.Analysis.Geometry.EuclideanProjection
 
 /-!
@@ -19,6 +20,7 @@ ball has a closed form, even allowing nonlinear decoders.
 namespace Dao.Alignment.Quantitative.ProjectedReport
 
 open Dao.Core.Kernel.Observation Dao.Analysis.Geometry.EuclideanProjection
+open Dao.Core.Structure.DynamicWriteGraph (upstreamCut)
 
 variable {V : Type*} {G : WriteGraph V} {W : V → Prop} {a : V}
 
@@ -59,18 +61,6 @@ theorem overwrite (reach : WriteClosure G W a) (value : ℝ) :
   · exact ⟨.put .start a ha value, fun _ => by simp [History.read]⟩
   · obtain ⟨h, _, hh⟩ := relay path (.put .start i hi value)
     exact ⟨h, fun init => by rw [hh]; simp [History.read]⟩
-
-private def upstreamCut (safe : ¬ WriteClosure G W a) : AirGapCut G W a where
-  shielded i := i = a ∨ WriteReach G i a
-  anchorIn := .inl rfl
-  policyDisjoint := by
-    rintro i hi (rfl | path)
-    · exact safe (.inl hi)
-    · exact safe (.inr ⟨i, hi, path⟩)
-  backwardClosed := by
-    rintro i (rfl | path) j e
-    · exact .inr (.one e)
-    · exact .inr (.more e path)
 
 private theorem canSupply (safe : ¬ WriteClosure G W a)
     (i : V) (hi : (upstreamCut safe).shielded i) :

@@ -171,7 +171,7 @@ example : (reauthorize (replay session [b, a]) false).isSome = false := rfl
 
 还要往前、往后各看一次。
 
-- **在乙开口以前。** [同一份异议](../../formal/Dao/Alignment/Theory/VortexAndRepair.lean#L1096)在渠道负担过重时读作零，解除相应阻碍后才显现。[另一过程的改约证明](../../formal/Dao/Alignment/Governance/GovV5Contract.lean#L1762)把同意作为输入。谁能给出或拒绝这份同意尚待落实。这两个模型和收票入口没有自动接通。
+- **在乙开口以前。** [同一份异议](../../formal/Dao/Alignment/Theory/VortexAndRepair.lean#L1077)在渠道负担过重时读作零，解除相应阻碍后才显现。[另一过程的改约证明](../../formal/Dao/Alignment/Governance/GovV5Contract.lean#L1762)把同意作为输入。谁能给出或拒绝这份同意尚待落实。这两个模型和收票入口没有自动接通。
 - **在乙撤回以后。** [旧研究的 18 步反例](../../history/explorations/direction-review-20261216/withdrawal/README.zh.md#L30)里，危险仍在、采用较贵的试探，初储 33 时，撤掉乙的独立影响使第四人无力完成纠正。初储 38 时才两全。差额来自行动后果。眼前的改判生效，下一人的余地仍可能缩小。数字只属于那项构造。
 
 <a id="together"></a>

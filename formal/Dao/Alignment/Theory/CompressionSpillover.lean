@@ -4,6 +4,7 @@ import Dao.Core.Kernel.Observation
 import Dao.Core.Kernel.Fixpoint
 import Dao.Core.Kernel.Boundaries
 import Dao.Core.Kernel.FiniteLog
+import Dao.Core.Structure.OrderAndCycles
 
 set_option autoImplicit false
 set_option genInjectivity false
@@ -15,15 +16,17 @@ set_option backward.match.sparseCases false
 (`Dao.Alignment.Theory.CompressionSpillover`)
 
 Modernized harvest of the historical Grade-A/B `compression-spillover` suite onto live
-`Dao.Core.Kernel.{Arithmetic,Unfolding,Observation,Fixpoint,Boundaries,FiniteLog}`.
-Strictly `#[]` zero-axiom (`Init` + `Dao.Core.Kernel.*` ONLY; zero Mathlib, zero `Lean`,
-zero `propext`, zero `Classical.choice`, zero `Quot.sound`, zero `funext`, zero `.injEq`,
+`Dao.Core.Kernel.{Arithmetic,Unfolding,Observation,Fixpoint,Boundaries,FiniteLog}` and
+`Dao.Core.Structure.OrderAndCycles`.
+Strictly `#[]` zero-axiom (`Init` + `Dao.Core.*` ONLY; zero Mathlib,
+zero direct `Lean` imports, zero `propext`, zero `Classical.choice`, zero `Quot.sound`,
+zero `funext`, zero `.injEq`,
 zero `sorry`, zero `native_decide`, zero `Becoming.*` imports).
 
 ## Contents
 1. **Part I · Finite-Prefix & Bounded-Capacity Obstructions (`验 ⊭`)**:
    - `finitePrefixRefutesExactOneWaySeparator` & `soundExclusionRuleDropsLatentFeeder`
-   - `noInjectiveIntoShorterList` & `boundedCapacityForcesRegimeFiberSplit`
+   - `boundedCapacityForcesRegimeFiberSplit` (on `OrderAndCycles.noInjectiveIntoShorterList`)
    - `asymmetryOfFiniteRefutationVsCertification` & `natTraceFiniteRefutationVsCertificationWitness`
 2. **Part II · Core Fiber Spillover, Carrying Margin, & Duality**:
    - `ReserveFormation`, `flooredReserveStep`, and `courseViableIffViabilityKernel`
@@ -69,6 +72,7 @@ open Dao.Core.Kernel.Observation
 open Dao.Core.Kernel.Fixpoint
 open Dao.Core.Kernel.Boundaries
 open Dao.Core.Kernel.FiniteLog
+open Dao.Core.Structure.OrderAndCycles (noInjectiveIntoShorterList)
 
 universe u v w
 
@@ -134,17 +138,6 @@ theorem memberAt_ne_of_lt_distinct {α : Type u} (d : α) :
   | _ :: rest, i + 1, j + 1, ⟨_, hRest⟩, hij, hj =>
     memberAt_ne_of_lt_distinct d rest i j hRest
       (Nat.lt_of_succ_lt_succ hij) (Nat.lt_of_succ_lt_succ hj)
-
-/-- Constructive no-injection lemma directly from `Arithmetic.lengthLeOfMatched`. -/
-theorem noInjectiveIntoShorterList {α : Type u} {β : Type v}
-    {xs : List α} {ys : List β} (hDist : Distinct xs) (f : α → β)
-    (hCover : ∀ x, x ∈ xs → f x ∈ ys)
-    (hInj : ∀ x y, x ∈ xs → y ∈ xs → f x = f y → x = y)
-    (hShort : ys.length < xs.length) : False :=
-  Nat.not_le_of_gt hShort
-    (lengthLeOfMatched (S := fun x b => f x = b) hDist
-      (fun x hx => ⟨f x, hCover x hx, rfl⟩)
-      (fun x y _ hx hy hfx hfy => hInj x y hx hy (hfx.trans hfy.symm)))
 
 /-! ## Part I · Finite-Prefix & Bounded-Capacity Obstructions (`验 ⊭`) -/
 

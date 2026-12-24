@@ -5006,7 +5006,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Kernel/Unfolding.lean",
-      "lean_line": 423,
+      "lean_line": 438,
       "lean_name": "Dao.Core.Kernel.Unfolding.Invariant.reach",
       "resolution": "exact"
     },
@@ -5019,7 +5019,7 @@
       ],
       "kind": "structure",
       "lean_file": "formal/Dao/Core/Kernel/Unfolding.lean",
-      "lean_line": 26,
+      "lean_line": 28,
       "lean_name": "Dao.Core.Kernel.Unfolding.Process",
       "resolution": "exact"
     },
@@ -5036,7 +5036,7 @@
       ],
       "kind": "def",
       "lean_file": "formal/Dao/Core/Kernel/Unfolding.lean",
-      "lean_line": 381,
+      "lean_line": 396,
       "lean_name": "Dao.Core.Kernel.Unfolding.Reach",
       "resolution": "exact"
     },
@@ -5049,7 +5049,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Kernel/Unfolding.lean",
-      "lean_line": 399,
+      "lean_line": 414,
       "lean_name": "Dao.Core.Kernel.Unfolding.Reach.lift",
       "resolution": "exact"
     },
@@ -5063,7 +5063,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Kernel/Unfolding.lean",
-      "lean_line": 394,
+      "lean_line": 409,
       "lean_name": "Dao.Core.Kernel.Unfolding.Reach.map",
       "resolution": "exact"
     },
@@ -5076,7 +5076,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Kernel/Unfolding.lean",
-      "lean_line": 387,
+      "lean_line": 402,
       "lean_name": "Dao.Core.Kernel.Unfolding.Reach.ofStep",
       "resolution": "exact"
     },
@@ -5089,7 +5089,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Kernel/Unfolding.lean",
-      "lean_line": 390,
+      "lean_line": 405,
       "lean_name": "Dao.Core.Kernel.Unfolding.Reach.trans",
       "resolution": "exact"
     },
@@ -5103,7 +5103,7 @@
       ],
       "kind": "inductive",
       "lean_file": "formal/Dao/Core/Kernel/Unfolding.lean",
-      "lean_line": 35,
+      "lean_line": 37,
       "lean_name": "Dao.Core.Kernel.Unfolding.Trace",
       "resolution": "exact"
     },
@@ -5118,7 +5118,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Kernel/Unfolding.lean",
-      "lean_line": 260,
+      "lean_line": 262,
       "lean_name": "Dao.Core.Kernel.Unfolding.localExactIffTraceExact",
       "resolution": "exact"
     },
@@ -5133,7 +5133,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Kernel/Unfolding.lean",
-      "lean_line": 244,
+      "lean_line": 246,
       "lean_name": "Dao.Core.Kernel.Unfolding.projectionExactIff",
       "resolution": "exact"
     },
@@ -5146,7 +5146,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Kernel/Unfolding.lean",
-      "lean_line": 55,
+      "lean_line": 57,
       "lean_name": "Dao.Core.Kernel.Unfolding.traceConsIff",
       "resolution": "exact"
     },
@@ -5159,7 +5159,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Kernel/Unfolding.lean",
-      "lean_line": 220,
+      "lean_line": 222,
       "lean_name": "Dao.Core.Kernel.Unfolding.traceLift",
       "resolution": "exact"
     },
@@ -5172,7 +5172,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Kernel/Unfolding.lean",
-      "lean_line": 212,
+      "lean_line": 214,
       "lean_name": "Dao.Core.Kernel.Unfolding.traceMap",
       "resolution": "exact"
     },
@@ -5185,7 +5185,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Kernel/Unfolding.lean",
-      "lean_line": 46,
+      "lean_line": 48,
       "lean_name": "Dao.Core.Kernel.Unfolding.traceNilIff",
       "resolution": "exact"
     },
@@ -5198,7 +5198,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Kernel/Unfolding.lean",
-      "lean_line": 64,
+      "lean_line": 66,
       "lean_name": "Dao.Core.Kernel.Unfolding.traceSingletonIff",
       "resolution": "exact"
     },

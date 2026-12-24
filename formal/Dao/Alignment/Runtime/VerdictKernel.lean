@@ -53,10 +53,10 @@ with `formal_runtime_to_lean_refinement_proved = False`.)*
 
 namespace Dao.Alignment.Runtime.VerdictKernel
 
-open Dao.Core.Communication.Differences (Before Follows Runs cutKeeps cutOrShown)
+open Dao.Core.Communication.Differences (Before Follows cutKeeps cutOrShown)
 open Dao.Core.Kernel.Arithmetic
 open Dao.Core.Kernel.Observation
-open Dao.Core.Kernel.Unfolding (Process)
+open Dao.Core.Kernel.Unfolding (Process Runs)
 open Dao.Core.Structure.DynamicWriteGraph
 open Dao.Alignment.Runtime.AuditGuard
 
@@ -1330,12 +1330,6 @@ private theorem writeReachFwdStep {V : Type} (G : WriteGraph V) (P : V → Prop)
   | _, _, .one hE, pu => hStep _ _ hE pu
   | _, _, .more hE hRest, pu => writeReachFwdStep G P hStep hRest (hStep _ _ hE pu)
 
-private theorem writeReachBwdStep {V : Type} (G : WriteGraph V) (P : V → Prop)
-    (hStep : ∀ u v, G.edge u v → P v → P u) :
-    ∀ {u v}, WriteReach G u v → P v → P u
-  | _, _, .one hE, pv => hStep _ _ hE pv
-  | _, _, .more hE hRest, pv => hStep _ _ hE (writeReachBwdStep G P hStep hRest pv)
-
 /-- **Three-Way Parity & Constructive `AirGapCut` IFF (`evalCutBitmask_iff_airGapCut`,
 `@[pillar P3 construction, refines Dao.Alignment.Runtime.AuditGuard.cutMaskAndTaintPathMutex]`):**
 For any bounded finite graph (`numNodes ≤ 64`, `anchorNode < numNodes`, bounded `edges`, and
@@ -1441,7 +1435,8 @@ theorem evalCutBitmask_iff_airGapCut
     cases hCone with
     | inl hEq => exact hEq ▸ hAnchInSh
     | inr hReach =>
-      exact writeReachBwdStep cert.toGraph (fun w => bitAt sh w = true) hShBack hReach hAnchInSh
+      exact backwardClosedReach (shielded := fun w => bitAt sh w = true)
+        (fun v hv u hE => hShBack u v hE hv) hReach hAnchInSh
   have hBackBool : allBackwardClosed numNodes sh edges = true :=
     (allBackwardClosed_iff numNodes sh edges (fun u v h => (hEdges u v h).1)).mpr hShBack
   have hCutMaskIff : checkCutMask cert = true ↔ masksDisjointBits numNodes policyMask sh = true := by

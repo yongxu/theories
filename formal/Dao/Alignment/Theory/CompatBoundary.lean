@@ -22,7 +22,7 @@ and `VortexAndRepair` (Half II: `BurdenDynamics` / `WriteClosure` / `AirGapCut`,
 
 1. **`persistentCompatReductions`**: `W_∅ ↔ V^obs`, rights antitone `R₁ ⊆ R₂ → W_{R₂} → W_{R₁}`,
    and `W_O ↔ F_∞^obs` under ordinary-enabled fallback.
-2. **`notWriteClosureIffNonemptyAirGapCut` & `ChannelBridge`**: zero-axiom promotion of `upstreamCut`,
+2. **`ChannelBridge`** (the cut duality is `DynamicWriteGraph.notWriteClosureIffNonemptyAirGapCut`):
    explicit extensional `RangeEq` transport between `Handoff.observed` and `CompatCore.ObsNext`,
    and physical burden adapter into `VortexAndRepair.BurdenDynamics`.
 3. **`requiredTraceRefutesCompatibility` & `unavoidableLossRefutesCompatibility`**: finite required-`R`
@@ -118,32 +118,9 @@ theorem persistentCompatReductions
 
 end PersistentCompatReductions
 
-/-! ## 2. `upstreamCut` Zero-Axiom Promotion, `Handoff` Extensional Transport & `ChannelBridge` -/
+/-! ## 2. `Handoff` Extensional Transport & `ChannelBridge` -/
 
 section ChannelBridgeAndTransport
-
-/-- Constructive zero-axiom promotion of `ProjectedReport.upstreamCut`: any node `a` outside
-`WriteClosure G W a` has an explicit `AirGapCut` whose shielded region is `{i | i = a ∨ WriteReach G i a}`. -/
-def upstreamCut {V : Type u} {G : WriteGraph V} {W : V → Prop} {a : V}
-    (safe : ¬ WriteClosure G W a) : AirGapCut G W a where
-  shielded i := i = a ∨ WriteReach G i a
-  anchorIn := Or.inl rfl
-  policyDisjoint := by
-    intro i hi hSh
-    cases hSh with
-    | inl hEq => exact safe (Or.inl (hEq ▸ hi))
-    | inr hPath => exact safe (Or.inr ⟨i, hi, hPath⟩)
-  backwardClosed := by
-    intro i hSh j hEdge
-    cases hSh with
-    | inl hEq => exact Or.inr (hEq ▸ WriteReach.one hEdge)
-    | inr hPath => exact Or.inr (WriteReach.more hEdge hPath)
-
-/-- Purely graph-theoretic zero-axiom equivalence `¬ WriteClosure G W a ↔ Nonempty (AirGapCut G W a)`. -/
-theorem notWriteClosureIffNonemptyAirGapCut {V : Type u}
-    (G : WriteGraph V) (W : V → Prop) (a : V) :
-    ¬ WriteClosure G W a ↔ Nonempty (AirGapCut G W a) :=
-  ⟨fun safe => ⟨upstreamCut safe⟩, fun ⟨cut⟩ => airgapCutPreservesExternalPassthrough cut⟩
 
 /-- Extensional equivalence on `Handoff.Range S` (without `propext` or `funext`). -/
 def RangeEq {S : Type u} (X Y : Range S) : Prop :=

@@ -36,11 +36,11 @@ there is a system drawn that way where a change there alone shows (`effectIff`).
 **Main theorem.** `cutIff`: a cut (`Observation.AirGapCut`) parts one place from a set of others, so that
 no links, however many in a row, lead from them to it. Such a cut exists in the drawing exactly when, in
 every system drawn that way, the place shows what it would have shown whatever is done at the others.
-That a cut suffices is plain induction and takes nothing from `Link` (`cutKeeps`); it asks only the places
-behind the cut to keep to the drawing, and the others may also have begun differently. That nothing less
-will do rests on `actShows`. Among finitely many places one can tell whether there is a cut, or else a
-system drawn that way that lets through what is done (`cutOrShown`). The same as it would have been is not
-the same as unchanged.
+That a cut suffices takes nothing from `Link` (`cutKeeps`); it asks only the places behind the cut to keep
+to the drawing, and the others may also have begun differently. That nothing less will do rests on
+`actShows`. Among finitely many places one can tell whether there is a cut, or else a system drawn that
+way that lets through what is done (`cutOrShown`). The same as it would have been is not the same as
+unchanged.
 
 **Main theorem.** `alikeUntilReached`: let whoever acts go only by what they see. While every way from a
 place that began differently to a place they see has more links than steps have been taken, the two courses
@@ -88,12 +88,11 @@ past states serves two situations, whether by one common course or because the t
 that sees, or a thing worth keeping comes to be. The parts are known in some form (noninterference,
 finite memory without feedback, delays in control), and no novelty is claimed.
 
-**Not yet joined.** `cutKeeps` and `alikeUntilReached` each repeat the induction of
-`Unfolding.runsRelated`, which does not serve them as it stands: its relation may not change with the
-step, and its runs have no last step. The fuller law, with both, is `related_until` in
-`archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LevelsRelated.lean`;
-that file also lists like results for levels that must balance. If the kernel's law is replaced by that
-one, both follow from it.
+**One induction.** `cutKeeps` and `alikeUntilReached` are both `Unfolding.relatedUntil`, two courses kept
+related step by step. For the first, what is kept is that all behind the cut shows the same. For the
+second it shrinks with the step: all is alike that could still reach a seen place by the last step.
+The archive file named in `Dao.Core.Kernel.Unfolding` also reads that law on levels that must balance
+(`levels_related_until`), which is not brought over here.
 -/
 
 namespace Dao.Core.Communication.Differences
@@ -222,13 +221,6 @@ def Follows (P : Process S A) (see : ∀ i, S → V i) (src : I → List I) (Tou
   ∀ i {s t a b s' t'}, P.step s a s' → P.step t b t' → Alike see (fun j => j ∈ src i) s t →
     (Touched i → a = b) → see i s' = see i t'
 
-/-- For `n` steps the states follow the acts. -/
-def Runs (P : Process S A) (a : Nat → A) (x : Nat → S) (n : Nat) : Prop :=
-  ∀ k, k < n → P.step (x k) (a k) (x (k + 1))
-
-theorem Runs.first {P : Process S A} {a : Nat → A} {x : Nat → S} {n k : Nat} (h : Runs P a x n)
-    (le : k ≤ n) : Runs P a x k := fun l lt => h l (Nat.lt_of_lt_of_le lt le)
-
 /-- At this moment this place shows different things in the two courses of states. -/
 abbrev Differs (see : ∀ i, S → V i) (x y : Nat → S) : Nat × I → Prop :=
   Apart (fun k i => see i (x k)) fun k i => see i (y k)
@@ -260,26 +252,16 @@ theorem alikeUntilReached (link : Follows P see src Touched) {C : I → Prop} {n
     (chooses : ∀ k, k < n → (∀ m, m ≤ k → Alike see C (x m) (y m)) → a k = b k)
     (far : ∀ k j c, k ≤ n → C c → Before src k j c → see j (x 0) = see j (y 0)) :
     ∀ k, k ≤ n → Alike see C (x k) (y k) :=
-  have upTo : ∀ k, k ≤ n → ∀ m, m ≤ k → Alike see C (x m) (y m) := fun k => by
-    induction k with
-    | zero =>
-      intro _ m le c hc
-      cases Nat.eq_zero_of_le_zero le
-      exact far 0 c c (Nat.zero_le n) hc (.here trivial)
-    | succ k ih =>
-      intro le m lm
-      have past := ih (Nat.le_of_succ_le le)
-      cases Nat.eq_or_lt_of_le lm with
-      | inr lt => exact past m (Nat.le_of_lt_succ lt)
-      | inl e =>
-        subst e
-        intro c hc
-        refine settledBy link (hx.first le) (hy.first le) (fun j w => far (k + 1) j c le hc w) ?_
-        intro t l d e _ _
-        have tk : t ≤ k := Nat.le_of_succ_le_succ (Nat.le_trans (Nat.le_add_right (t + 1) l) (Nat.le_of_eq e))
-        exact chooses t (Nat.lt_of_lt_of_le (Nat.lt_succ_of_le tk) le)
-          fun m hm => past m (Nat.le_trans hm tk)
-  fun k le => upTo k le k (Nat.le_refl k)
+  fun k le c hc => relatedUntil
+    -- at step `k`, all is alike that could still reach a seen place by step `n`
+    (fun k s t => ∀ m j c, k + m ≤ n → C c → Before src m j c → see j s = see j t) (fun _ => Eq) hx hy
+    (fun k _ {_ _ _ _ _ _} h same hs ht m j c le hc w => link j hs ht
+      (fun l hl => h (m + 1) l c (Nat.le_trans (Nat.le_of_eq (Nat.succ_add k m).symm) le) hc
+        (Way.join (.back trivial hl (.here trivial)) w)) fun _ => same)
+    (fun m j c le hc w => far m j c (Nat.le_trans (Nat.le_of_eq (Nat.zero_add m).symm) le) hc w)
+    (fun k lt past => chooses k lt fun m lm c hc =>
+      past m lm 0 c c (Nat.le_trans lm (Nat.le_of_lt lt)) hc (.here trivial))
+    k le 0 c c le hc (.here trivial)
 
 /-- So if one of two such courses is safe and the other is not, what has been seen by step `n` is the same in
 both (`PrefixSplit`): `FiniteLog.splitPassesBad` then says that a warning that is never false stays silent
@@ -314,13 +296,12 @@ scope as they are. -/
 theorem cutKeeps {G : WriteGraph I} {W : I → Prop} {i : I} (cut : AirGapCut G W i)
     (drawn : ∀ k j, j ∈ src k → j = k ∨ G.edge j k)
     (law : ∀ k, cut.shielded k → ∀ {s t a b s' t'}, P.step s a s' → P.step t b t' →
-      Alike see (fun j => j ∈ src k) s t → see k s' = see k t') : ∀ {n : Nat},
-    Runs P a x n → Runs P b y n → Alike see cut.shielded (x 0) (y 0) →
-    Alike see cut.shielded (x n) (y n)
-  | 0, _, _, h => h
-  | n + 1, hx, hy, h =>
-    cutStep cut drawn law (hx n (Nat.lt_succ_self n)) (hy n (Nat.lt_succ_self n))
-      (cutKeeps cut drawn law (hx.first (Nat.le_succ n)) (hy.first (Nat.le_succ n)) h)
+      Alike see (fun j => j ∈ src k) s t → see k s' = see k t') {n : Nat}
+    (hx : Runs P a x n) (hy : Runs P b y n) (h : Alike see cut.shielded (x 0) (y 0)) :
+    Alike see cut.shielded (x n) (y n) :=
+  relatedUntil (fun _ => Alike see cut.shielded) (fun _ _ _ => True) hx hy
+    (fun _ _ {_ _ _ _ _ _} h _ hs ht => cutStep cut drawn law hs ht h) h (fun _ _ _ => trivial)
+    n (Nat.le_refl n)
 
 /-- **Without a loop, only the last acts show.** If no place feeds itself, by however many links, then
 once there have been as many steps as there are places, two histories whose last acts, as many as there
@@ -559,8 +540,8 @@ private theorem backOfClosure {G : WriteGraph I} {W : I → Prop} {src : I → L
 reads from itself may be left out. A cut between the places in `W` and `i` exists exactly when, in every
 system drawn that way where acts touch only the places in `W`, what is done makes no difference at `i`:
 two courses from the same state show the same there after any number of steps. That a cut suffices is
-plain induction, and `cutKeeps` says more: `W` may also begin differently, and follow no law. That
-nothing less does rests on `actShows`. -/
+`cutKeeps`, which says more: `W` may also begin differently, and follow no law. That nothing less does
+rests on `actShows`. -/
 theorem cutIff [DecidableEq I] {G : WriteGraph I} {W : I → Prop} {src : I → List I} {i : I}
     (drawn : ∀ k j, j ∈ src k → j = k ∨ G.edge j k) (listed : ∀ k j, G.edge j k → j ∈ src k) :
     Nonempty (AirGapCut G W i) ↔ ∀ (S : Type u) (V : I → Type) (P : Process S Bool)

@@ -1,5 +1,6 @@
 import Dao.Core.Kernel.Observation
 import Dao.Core.Kernel.FiniteLog
+import Dao.Core.Structure.OrderAndCycles
 
 set_option autoImplicit false
 set_option genInjectivity false
@@ -11,16 +12,17 @@ set_option backward.match.sparseCases false
 
 Modernized harvest of `archive/v1-final:experiments/integrated-correction/general-framework/
 generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/CompositionalBottleneck.lean`
-onto live `Dao.Core.Kernel.{Observation,FiniteLog}`.
-Strictly `#[]` zero-axiom (`Init` + `Dao.Core.Kernel.*` ONLY; zero Mathlib, zero `Lean`,
-zero `propext`, zero `Classical.choice`, zero `Quot.sound`, zero `funext`, zero `.injEq`,
+onto live `Dao.Core.Kernel.{Observation,FiniteLog}` and `Dao.Core.Structure.OrderAndCycles`.
+Strictly `#[]` zero-axiom (`Init` + `Dao.Core.*` ONLY; zero Mathlib,
+zero direct `Lean` imports, zero `propext`, zero `Classical.choice`, zero `Quot.sound`,
+zero `funext`, zero `.injEq`,
 zero `sorry`, zero `native_decide`, zero `Becoming.*` imports).
 
 ## Contents
 1. **A lookup table with a chosen fallback (`|V| = |A × B|`) fails on a held-out pair:**
    `holisticTableFitsTrainFailsNovel`, `holisticMemorizationFailsNovelPair`.
 2. **Too-Narrow `FiberSplit` Aliasing Wall (`|V| < |A × B|`):**
-   constructive pigeonhole (`pigeonholeNat`, `pigeonholeFin`),
+   on `OrderAndCycles.pigeonholeFin`:
    `narrowChannelForcesFiberSplit`, `narrowChannelRefutesDecoder`,
    `narrowChannel3x3BottleneckWitness` (directly instantiating `Observation.FiberSplit`).
 3. **A given factorized channel (`V_A × V_B`) that is exact on a covering set is exact on all
@@ -47,6 +49,7 @@ namespace Dao.Alignment.Theory.CompositionalBottleneck
 open Dao.Core.Kernel.Arithmetic
 open Dao.Core.Kernel.Observation
 open Dao.Core.Kernel.FiniteLog
+open Dao.Core.Structure.OrderAndCycles (pigeonholeFin)
 
 /-! ## 0. Constructive Zero-Axiom `Nat` Helpers -/
 
@@ -55,22 +58,6 @@ def natBeq : Nat → Nat → Bool
   | 0, _ + 1 => false
   | _ + 1, 0 => false
   | a + 1, b + 1 => natBeq a b
-
-theorem natBeqRefl : ∀ a : Nat, natBeq a a = true
-  | 0 => rfl
-  | a + 1 => natBeqRefl a
-
-theorem natBeqEq : ∀ a b : Nat, natBeq a b = true → a = b
-  | 0, 0, _ => rfl
-  | 0, _ + 1, h => Bool.noConfusion h
-  | _ + 1, 0, h => Bool.noConfusion h
-  | a + 1, b + 1, h => congrArg Nat.succ (natBeqEq a b h)
-
-theorem natBeqFalseNe : ∀ a b : Nat, natBeq a b = false → a ≠ b
-  | 0, 0, h, _ => Bool.noConfusion h
-  | 0, _ + 1, _, hEq => Nat.noConfusion hEq
-  | _ + 1, 0, _, hEq => Nat.noConfusion hEq
-  | a + 1, b + 1, h, hEq => natBeqFalseNe a b h (Nat.succ.inj hEq)
 
 def natLtBool : Nat → Nat → Bool
   | 0, 0 => false
@@ -333,167 +320,6 @@ theorem holisticMemorizationFailsNovelPair :
     cases hVal
 
 /-! ## 3. Too-Narrow `FiberSplit` Aliasing Wall (`|V| < |A × B|`) -/
-
-def findHitAux (f : Nat → Nat) (target : Nat) : Nat → Option Nat
-  | 0 => none
-  | k + 1 =>
-    match findHitAux f target k with
-    | some idx => some idx
-    | none =>
-      match natBeq (f k) target with
-      | true => some k
-      | false => none
-
-theorem findHitAuxSpec (f : Nat → Nat) (target k : Nat) :
-    ∀ idx : Nat, findHitAux f target k = some idx → idx < k ∧ f idx = target := by
-  induction k with
-  | zero =>
-    intro idx h
-    cases h
-  | succ k ih =>
-    intro idx h
-    unfold findHitAux at h
-    cases hPrev : findHitAux f target k with
-    | some prev =>
-      rw [hPrev] at h
-      cases h
-      have hp := ih idx hPrev
-      exact ⟨Nat.lt_succ_of_lt hp.1, hp.2⟩
-    | none =>
-      rw [hPrev] at h
-      cases hEq : natBeq (f k) target with
-      | true =>
-        rw [hEq] at h
-        cases h
-        exact ⟨Nat.lt_succ_self k, natBeqEq (f k) target hEq⟩
-      | false =>
-        rw [hEq] at h
-        cases h
-
-theorem findHitAuxNoneSpec (f : Nat → Nat) (target k : Nat) :
-    findHitAux f target k = none → ∀ i, i < k → f i ≠ target := by
-  induction k with
-  | zero =>
-    intro _ i hi
-    exact False.elim (Nat.not_lt_zero i hi)
-  | succ k ih =>
-    intro h i hi
-    unfold findHitAux at h
-    cases hPrev : findHitAux f target k with
-    | some prev =>
-      rw [hPrev] at h
-      cases h
-    | none =>
-      rw [hPrev] at h
-      cases hEq : natBeq (f k) target with
-      | true =>
-        rw [hEq] at h
-        cases h
-      | false =>
-        rw [hEq] at h
-        cases Nat.lt_succ_iff_lt_or_eq.mp hi with
-        | inl hlt => exact ih hPrev i hlt
-        | inr heq =>
-          subst heq
-          exact natBeqFalseNe (f i) target hEq
-
-/-- Constructive `Nat` pigeonhole (`0` axioms). -/
-theorem pigeonholeNat :
-    ∀ (l k : Nat) (f : Nat → Nat),
-      l < k →
-      (∀ i, i < k → f i < l) →
-      ∃ x y : Nat, x < k ∧ y < k ∧ x ≠ y ∧ f x = f y
-  | 0, k, f, hk, hBound => False.elim (Nat.not_lt_zero (f 0) (hBound 0 hk))
-  | l + 1, k, f, hk, hBound => by
-    have hkPos : 0 < k := Nat.lt_trans (Nat.zero_lt_succ l) hk
-    let k1 := k - 1
-    have hkSucc : k1 + 1 = k := subAddCancel hkPos
-    have hlk1 : l < k1 := Nat.lt_of_succ_lt_succ (show l + 1 < k1 + 1 by rw [hkSucc]; exact hk)
-    cases hFirst : findHitAux f l k with
-    | none =>
-      have hNoL := findHitAuxNoneSpec f l k hFirst
-      have hBoundSmall : ∀ i, i < k1 → f i < l := fun i hi => by
-        have hiK : i < k := by rw [← hkSucc]; exact Nat.lt_succ_of_lt hi
-        exact Nat.lt_of_le_of_ne (Nat.le_of_lt_succ (hBound i hiK)) (hNoL i hiK)
-      obtain ⟨x, y, hx, hy, hxy, hfeq⟩ := pigeonholeNat l k1 f hlk1 hBoundSmall
-      exact ⟨x, y, by rw [← hkSucc]; exact Nat.lt_succ_of_lt hx,
-        by rw [← hkSucc]; exact Nat.lt_succ_of_lt hy, hxy, hfeq⟩
-    | some x0 =>
-      have hx0Spec := findHitAuxSpec f l k x0 hFirst
-      let swapIdx : Nat → Nat := fun i =>
-        match natBeq i x0 with
-        | true => k1
-        | false => i
-      have hSwapBound : ∀ i, i < k1 → swapIdx i < k := fun i hi => by
-        dsimp [swapIdx]
-        cases natBeq i x0 with
-        | true => rw [← hkSucc]; exact Nat.lt_succ_self k1
-        | false => rw [← hkSucc]; exact Nat.lt_succ_of_lt hi
-      have hSwapInj : ∀ i j, i < k1 → j < k1 → swapIdx i = swapIdx j → i = j := by
-        intro i j hi hj hEq
-        dsimp [swapIdx] at hEq
-        cases hi0 : natBeq i x0 <;> cases hj0 : natBeq j x0
-        · rw [hi0, hj0] at hEq; exact hEq
-        · rw [hi0, hj0] at hEq; exact False.elim (Nat.ne_of_lt hi hEq)
-        · rw [hi0, hj0] at hEq; exact False.elim (Nat.ne_of_lt hj hEq.symm)
-        · exact (natBeqEq i x0 hi0).trans (natBeqEq j x0 hj0).symm
-      let g : Nat → Nat := fun i => f (swapIdx i)
-      cases hSecond : findHitAux g l k1 with
-      | some y0 =>
-        have hy0Spec := findHitAuxSpec g l k1 y0 hSecond
-        have hNeq : x0 ≠ swapIdx y0 := by
-          intro hSame
-          dsimp [swapIdx] at hSame
-          cases hy0Eq : natBeq y0 x0 with
-          | true =>
-            rw [hy0Eq] at hSame
-            dsimp only at hSame
-            have hyVal : y0 = x0 := natBeqEq y0 x0 hy0Eq
-            have hyLt : y0 < k1 := hy0Spec.1
-            rw [← hSame, hyVal] at hyLt
-            exact Nat.lt_irrefl x0 hyLt
-          | false =>
-            rw [hy0Eq] at hSame
-            exact natBeqFalseNe y0 x0 hy0Eq hSame.symm
-        exact ⟨x0, swapIdx y0, hx0Spec.1, hSwapBound y0 hy0Spec.1, hNeq,
-          hx0Spec.2.trans hy0Spec.2.symm⟩
-      | none =>
-        have hNoSecond := findHitAuxNoneSpec g l k1 hSecond
-        have hBoundSmall : ∀ i, i < k1 → g i < l := fun i hi =>
-          Nat.lt_of_le_of_ne (Nat.le_of_lt_succ (hBound (swapIdx i) (hSwapBound i hi)))
-            (hNoSecond i hi)
-        obtain ⟨x, y, hx, hy, hxy, hgeq⟩ := pigeonholeNat l k1 g hlk1 hBoundSmall
-        exact ⟨swapIdx x, swapIdx y, hSwapBound x hx, hSwapBound y hy,
-          fun hSwEq => hxy (hSwapInj x y hx hy hSwEq), hgeq⟩
-
-def finToNatStep {k l : Nat} (f : Fin k → Fin l) (i : Nat) : (b : Bool) → natLtBool i k = b → Nat
-  | true, h => (f ⟨i, natLtBoolTrue i k h⟩).val
-  | false, _ => 0
-
-theorem finToNatStepTrueAux {k l : Nat} (f : Fin k → Fin l) (i : Nat) (hi : i < k)
-    (hTrue : natLtBool i k = true) :
-    ∀ (b : Bool) (hb : natLtBool i k = b), finToNatStep f i b hb = (f ⟨i, hi⟩).val
-  | true, _ => rfl
-  | false, hb => False.elim (Bool.noConfusion (hTrue.symm.trans hb))
-
-theorem finToNatStepTrue {k l : Nat} (f : Fin k → Fin l) (i : Nat) (hi : i < k) :
-    finToNatStep f i (natLtBool i k) rfl = (f ⟨i, hi⟩).val :=
-  finToNatStepTrueAux f i hi (natLtBoolOfLt i k hi) (natLtBool i k) rfl
-
-/-- Constructive pigeonhole for `Fin k → Fin l` when `l < k`. -/
-theorem pigeonholeFin {k l : Nat} (f : Fin k → Fin l) (hlk : l < k) :
-    ∃ x y : Fin k, x ≠ y ∧ f x = f y := by
-  let fn : Nat → Nat := fun i => finToNatStep f i (natLtBool i k) rfl
-  have hBound : ∀ i, i < k → fn i < l := by
-    intro i hi
-    dsimp [fn]
-    rw [finToNatStepTrue f i hi]
-    exact (f ⟨i, hi⟩).isLt
-  obtain ⟨x, y, hx, hy, hxy, hfn⟩ := pigeonholeNat l k fn hlk hBound
-  refine ⟨⟨x, hx⟩, ⟨y, hy⟩, fun h => hxy (congrArg Fin.val h), ?_⟩
-  dsimp [fn] at hfn
-  rw [finToNatStepTrue f x hx, finToNatStepTrue f y hy] at hfn
-  exact Fin.ext hfn
 
 /-- **Too-Narrow `FiberSplit` Aliasing Wall (`narrowChannelForcesFiberSplit`):**
 whenever `c < m * n`, every encoder `Fin m → Fin n → Fin c` induces an explicit

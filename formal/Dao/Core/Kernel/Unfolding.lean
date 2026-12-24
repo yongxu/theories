@@ -8,11 +8,13 @@ set_option genInjectivity false
 Distilled from:
 - `GenerativeCore` (`26f6d0b99d`)
 - `Becoming.Frame` (`fb3fdb6313`)
+- `related_until` (`archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LevelsRelated.lean`)
 
 Formalizes discrete action-labelled processes (`Process`), finite execution traces (`Trace`),
 feasibility (`Feasible`), synchronized product composition (`productProcess`), projection/lifting
 exactness (`projectedTraceIff`, `projectionExactIff`, `localExactIffTraceExact`), frames (`Frame`),
-infinite runs (`Run`, `runsRelated`), reachability (`Reach`), one-step relation (`stepRel`), and
+infinite runs (`Run`), courses with a last step (`Runs`) and what keeps two of them related
+(`relatedUntil`), reachability (`Reach`), one-step relation (`stepRel`), and
 invariants (`Invariant`) with strictly `#[]` axioms (`Init` + `Dao.Core.Kernel.Arithmetic` only).
 -/
 
@@ -358,24 +360,37 @@ theorem Run.windowTrace {P : Process S A} (r : Run P) :
     have shift : n + 1 + k = n + (k + 1) := (Nat.succ_add n k).trans (Nat.add_succ n k).symm
     exact .cons (r.step n) (shift ▸ Run.windowTrace r k (n + 1))
 
-/-- Two runs stay related where steps preserve the relation and action selection stays aligned. -/
-theorem runsRelated {S : Type u} {S' : Type v} {A : Type w} {A' : Type x}
+/-- For `n` steps the states follow the acts: a course with a last step, where a `Run` has none. -/
+def Runs (P : Process S A) (a : Nat → A) (x : Nat → S) (n : Nat) : Prop :=
+  ∀ k, k < n → P.step (x k) (a k) (x (k + 1))
+
+theorem Runs.first {P : Process S A} {a : Nat → A} {x : Nat → S} {n k : Nat} (h : Runs P a x n)
+    (le : k ≤ n) : Runs P a x k := fun l lt => h l (Nat.lt_of_lt_of_le lt le)
+
+/-- **Two courses that begin related stay related up to a last step**, if each pair of steps by related
+acts keeps the relation, which may change with the step, and the acts at a step are related whenever the
+courses have been related through that step. So the acts may go by the whole past, as long as related
+pasts bring related acts. -/
+theorem relatedUntil {S : Type u} {S' : Type v} {A : Type w} {A' : Type x}
     {P : Process S A} {P' : Process S' A'}
-    (R : S → S' → Prop) (Act : A → A' → Prop)
-    (keep : ∀ s s' a a' u u', R s s' → Act a a' → P.step s a u → P'.step s' a' u' → R u u')
-    (r : Run P) (r' : Run P') (start : R (r.state 0) (r'.state 0))
-    (acts : ∀ n, (∀ k, k ≤ n → R (r.state k) (r'.state k)) → Act (r.act n) (r'.act n)) :
-    ∀ n k, k ≤ n → R (r.state k) (r'.state k)
-  | 0, k, le => match k, le with
-    | 0, _ => start
-    | _ + 1, le => absurd le (Nat.not_succ_le_zero _)
-  | n + 1, k, le =>
-    have ih := runsRelated R Act keep r r' start acts n
-    match Nat.lt_or_eq_of_le le with
-    | .inl before => ih k (Nat.le_of_lt_succ before)
-    | .inr same =>
-      Eq.subst (motive := fun z => R (r.state z) (r'.state z)) same.symm
-        (keep _ _ _ _ _ _ (ih n (Nat.le_refl n)) (acts n ih) (r.step n) (r'.step n))
+    (R : Nat → S → S' → Prop) (Act : Nat → A → A' → Prop) {N : Nat}
+    {s : Nat → S} {s' : Nat → S'} {a : Nat → A} {a' : Nat → A'}
+    (hs : Runs P a s N) (hs' : Runs P' a' s' N)
+    (keep : ∀ n, n < N → ∀ {t t' b b' u u'}, R n t t' → Act n b b' →
+      P.step t b u → P'.step t' b' u' → R (n + 1) u u')
+    (start : R 0 (s 0) (s' 0))
+    (acts : ∀ n, n < N → (∀ k, k ≤ n → R k (s k) (s' k)) → Act n (a n) (a' n)) :
+    ∀ n, n ≤ N → R n (s n) (s' n) :=
+  have upTo : ∀ n, n ≤ N → ∀ k, k ≤ n → R k (s k) (s' k) := fun n => by
+    induction n with
+    | zero => exact fun _ k le => Nat.eq_zero_of_le_zero le ▸ start
+    | succ n ih =>
+      intro le k lk
+      have past := ih (Nat.le_of_succ_le le)
+      cases Nat.eq_or_lt_of_le lk with
+      | inr lt => exact past k (Nat.le_of_lt_succ lt)
+      | inl e => exact e ▸ keep n le (past n (Nat.le_refl n)) (acts n le past) (hs n le) (hs' n le)
+  fun n le => upTo n le n (Nat.le_refl n)
 
 /-- Some finite admissible path leads from `s` to `t`. -/
 def Reach (P : Process S A) (s t : S) : Prop :=

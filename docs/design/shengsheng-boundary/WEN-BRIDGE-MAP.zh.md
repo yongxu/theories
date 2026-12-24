@@ -64,7 +64,7 @@
 2. **`noCutImpliesSelfRefitClosureWall` 与 `airgapCutPreservesExternalPassthrough`** — **`(b)` 组合可推**：
    - `Observation.noCutImpliesSelfRefitClosureWall`（[`Observation.lean`](../../../formal/Dao/Core/Kernel/Observation.lean#L778-L788)）本身就是 `agreeRefutesClosedCert`（即已桥接的 `闭蕴破证`）在 `Agree a b := ∀ v, WriteClosure G policyWrite v → readNode a v = readNode b v` 上的直接应用；`AirGapCut → ¬ WriteClosure` 亦直接是沿逆边用 [`01_c1_four_laws.wenz`](../../../wen/wen-native/01_c1_four_laws.wenz#L58) `闭守迹|closed_implies_reach_invariant`（在 `WriteReach` 归约上做归纳）。
 3. **`WriteGraph` / `WriteReach` / `WriteClosure` / `AirGapCut` 与通道负担漩涡形成/对偶充要定理** — **`(c)` 原语缺失**：
-   - 缺失原语：[`Dao.Core.Observation` §6](../../../formal/Dao/Core/Kernel/Observation.lean#L709-L788) 的整组写传播图构造（`WriteGraph`、`WriteReach`、`WriteClosure`、`AirGapCut`）均未进入 `wen/wen-native/*.wenz`；且 `x_j(t)` 的三条一般操作假设（单调、因果归因、持续压力进展）与 `(∃ t, L_t(j)) ↔ WriteClosure(E, D ∪ L_0, j)`、`L_0 = ∅` 匹配 `E = ∅` 对照组反事实分离（`∃ j, WriteClosure E D j ∧ ¬ D j`）、以及构造性逆方向 `(∀ t, x_j(t) ≤ C_j) ↔ Nonempty (AirGapCut E S j)`（需采用 [`ProjectedReport.lean`](../../../formal/Dao/Alignment/Quantitative/ProjectedReport.lean#L63-L73) 的 `shielded i := i = anchor ∨ WriteReach G i anchor` 零公理构造）均未收入纯语料。
+   - 缺失原语：[`Dao.Core.Observation` §6](../../../formal/Dao/Core/Kernel/Observation.lean#L709-L788) 的整组写传播图构造（`WriteGraph`、`WriteReach`、`WriteClosure`、`AirGapCut`）均未进入 `wen/wen-native/*.wenz`；且 `x_j(t)` 的三条一般操作假设（单调、因果归因、持续压力进展）与 `(∃ t, L_t(j)) ↔ WriteClosure(E, D ∪ L_0, j)`、`L_0 = ∅` 匹配 `E = ∅` 对照组反事实分离（`∃ j, WriteClosure E D j ∧ ¬ D j`）、以及构造性逆方向 `(∀ t, x_j(t) ≤ C_j) ↔ Nonempty (AirGapCut E S j)`（需采用 [`DynamicWriteGraph.lean`](../../../formal/Dao/Core/Structure/DynamicWriteGraph.lean#L64-L80) 的 `shielded i := i = anchor ∨ WriteReach G i anchor` 零公理构造）均未收入纯语料。
 
 #### 族 5：`voluntaryRepairKeepsFloorReachesCut`（下半部 §3.2）
 1. **预警救主线、`AG EF` 开放未来与锚定耦合保底线** — **`(a)` 特殊模型先行覆盖**：
@@ -275,7 +275,7 @@
 ```
 **要点核对**：
 - 明确带入**匹配无边对照组 `xNoEdge`**：两者共用同一直接压力 `D`、同一容量阈值 `C`、同一初始状态 `hInitEq`（`x i 0 = xNoEdge i 0`）且同在完全未锁初态 `L_0 = ∅`（`hUnlocked`），仅将传播边置空 `(函 ([_ _]) 空)`，从而证出通道 $j$ 上“反馈诱导的额外捕获”**当且仅当** `WriteClosure E D j ∧ ¬ D j`；存在真漩涡即见证 `∃ j, WriteClosure E D j ∧ ¬ D j`（免疫 `DE-05`）。一般含初始锁定集合 `L_0 ≠ ∅` 时的 `WriteClosure E (D ∪ L_0)` 刻画仍作为常规情形保留，此处特化 `L_0 = ∅` 专门用于建立与无边对照组的匹配分离。
-- 对 `AirGapCut` 正向（`∀ t, x j t ≤ C j → Nonempty (AirGapCut E D j)`），按 [`ProjectedReport.lean`](../../../formal/Dao/Alignment/Quantitative/ProjectedReport.lean#L63-L73) 取 `shielded i := ((@ 同 (升 u)) J i j) ∨ WriteReach J E i j`，零经典公理即可构造完成。
+- 对 `AirGapCut` 正向（`∀ t, x j t ≤ C j → Nonempty (AirGapCut E D j)`），按 [`DynamicWriteGraph.lean`](../../../formal/Dao/Core/Structure/DynamicWriteGraph.lean#L64-L80) 取 `shielded i := ((@ 同 (升 u)) J i j) ∨ WriteReach J E i j`，零经典公理即可构造完成。
 
 ### 2.3 草案三：无循环、显式停机与阈值策略构造 `uniformStoppingIff`（对应 Half II §3.3）
 

@@ -291,6 +291,19 @@ theorem natPigeonholeBounded (M : Nat) (J : Nat → Nat)
       (fun n hn => memUpto (hBound n (hLen ▸ hn))) with
   | ⟨i, j, hlt, hle, hEq⟩ => ⟨i, j, hlt, hLen ▸ hle, hEq⟩
 
+/-- The same between finite types: a map into fewer places than there are sends two to one. -/
+theorem pigeonholeFin {k l : Nat} (f : Fin k → Fin l) (hlk : l < k) :
+    ∃ x y : Fin k, x ≠ y ∧ f x = f y :=
+  let g : Nat → Nat := fun i => if h : i < k then (f ⟨i, h⟩).val else 0
+  have hg : ∀ {i} (h : i < k), g i = (f ⟨i, h⟩).val := fun h => dif_pos h
+  have ⟨i, j, hij, hjl, hEq⟩ := natPigeonholeBounded l g fun i hi =>
+    have h := Nat.lt_of_le_of_lt hi hlk
+    hg h ▸ (f ⟨i, h⟩).isLt
+  have hj := Nat.lt_of_le_of_lt hjl hlk
+  have hi := Nat.lt_trans hij hj
+  ⟨⟨i, hi⟩, ⟨j, hj⟩, fun h => Nat.ne_of_lt hij (congrArg Fin.val h),
+    Fin.ext ((hg hi).symm.trans (hEq.trans (hg hj)))⟩
+
 /-- Positive-length reachability along an unlabeled relation `R`. -/
 inductive EdgeReach {α : Type u} (R : α → α → Prop) : α → α → Prop
   | one {a b : α} : R a b → EdgeReach R a b

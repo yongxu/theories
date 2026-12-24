@@ -1,12 +1,14 @@
 篇 DAO-CANON-05-SHENGSHENG-BOUNDARY 「生生之界与信滤典·持相充要·常游全深·持相归约·因果漩涡与气隔切·信滤伴随·无损史与最粗探针」 「DaoCanon05ShengshengBoundary」。
 
 // 纯「理」壁（wall_bits == 0），零立据公设，双语同核（dual_edition_verified = true）。
-// 伴随谱系六：
+// 伴随谱系：
 //   - formal/Dao/Alignment/Theory/CompatCore.lean
 //       (`persistentCompatSubsetObsViable`, `persistentCompatibilityIff`, `freeForeverIffAllDepths`)
 //   - formal/Dao/Alignment/Theory/CompatBoundary.lean
 //       (`persistentCompatEmptyRightsIffObsViable`, `persistentCompatRightsAntitone`,
-//        `persistentCompatReductions`, `notWriteClosureIffNonemptyAirGapCut`)
+//        `persistentCompatReductions`)
+//   - formal/Dao/Core/Structure/DynamicWriteGraph.lean
+//       (`notWriteClosureIffNonemptyAirGapCut`)
 //   - formal/Dao/Alignment/Theory/VortexAndRepair.lean
 //       (`eventualLossIffWriteClosure`, `durableSurvivalIffAirGapCut`)
 //   - formal/Dao/Core/Kernel/BeliefFilter.lean
@@ -611,7 +613,7 @@
       | 写达步 (x y z h _rest ih) => λ (hz : shielded z) => hClosed y (ih hz) x h
     } hb。
 
-// ★ 桥 7 ↔ Dao.Alignment.Theory.CompatBoundary.notWriteClosureIffNonemptyAirGapCut
+// ★ 桥 7 ↔ Dao.Core.Structure.DynamicWriteGraph.notWriteClosureIffNonemptyAirGapCut
 律曰 非写闭即有气隔切|sb_not_write_closure_iff_airgap_cut 设阶 u
   (V : Type u) (E : V → V → 理境) (W : V → 理境) (a : V) :
   (¬ ((@ 写闭 u) V E W a)) ↔ (@ 非空 u) ((@ 气隔切 u) V E W a)

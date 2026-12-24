@@ -1,5 +1,6 @@
 import Dao.Alignment.Theory.KeepingOptions
 import Dao.Core.Kernel.Boundaries
+import Dao.Core.Structure.OrderAndCycles
 
 set_option autoImplicit false
 set_option genInjectivity false
@@ -86,6 +87,7 @@ namespace Dao.Alignment.Theory.CostlyGenerativity
 open Dao.Alignment.Theory.KeepingOptions
 open Dao.Core.Kernel.Arithmetic
 open Dao.Core.Kernel.Boundaries
+open Dao.Core.Structure.OrderAndCycles (pigeonholeFin)
 
 universe u v w r s
 
@@ -1238,59 +1240,6 @@ private theorem neFin3OneTwo :
     (⟨1, Nat.succ_lt_succ (Nat.zero_lt_succ 1)⟩ : Fin 3) ≠ ⟨2, Nat.lt_succ_self 2⟩ := fun h =>
   Nat.noConfusion (Nat.succ.inj (congrArg Fin.val h))
 
-/-- Zero-axiom pigeonhole principle for `Fin 3 → Fin 2`. -/
-theorem pigeonholeFin3Fin2 (c : Fin 3 → Fin 2) :
-    ∃ a b : Fin 3, a ≠ b ∧ c a = c b := by
-  let a0 : Fin 3 := ⟨0, Nat.zero_lt_succ 2⟩
-  let a1 : Fin 3 := ⟨1, Nat.succ_lt_succ (Nat.zero_lt_succ 1)⟩
-  let a2 : Fin 3 := ⟨2, Nat.lt_succ_self 2⟩
-  cases h0 : (c a0).val with
-  | zero =>
-    cases h1 : (c a1).val with
-    | zero =>
-      exact ⟨a0, a1, fun h => Nat.noConfusion (congrArg Fin.val h), Fin.ext (h0.trans h1.symm)⟩
-    | succ v1 =>
-      cases v1 with
-      | zero =>
-        cases h2 : (c a2).val with
-        | zero =>
-          exact ⟨a0, a2, fun h => Nat.noConfusion (congrArg Fin.val h), Fin.ext (h0.trans h2.symm)⟩
-        | succ v2 =>
-          cases v2 with
-          | zero =>
-            exact ⟨a1, a2, neFin3OneTwo, Fin.ext (h1.trans h2.symm)⟩
-          | succ _ =>
-            have hlt := (c a2).isLt; rw [h2] at hlt
-            exact (Nat.not_lt_zero _ (Nat.lt_of_succ_lt_succ (Nat.lt_of_succ_lt_succ hlt))).elim
-      | succ _ =>
-        have hlt := (c a1).isLt; rw [h1] at hlt
-        exact (Nat.not_lt_zero _ (Nat.lt_of_succ_lt_succ (Nat.lt_of_succ_lt_succ hlt))).elim
-  | succ v0 =>
-    cases v0 with
-    | zero =>
-      cases h1 : (c a1).val with
-      | zero =>
-        cases h2 : (c a2).val with
-        | zero =>
-          exact ⟨a1, a2, neFin3OneTwo, Fin.ext (h1.trans h2.symm)⟩
-        | succ v2 =>
-          cases v2 with
-          | zero =>
-            exact ⟨a0, a2, fun h => Nat.noConfusion (congrArg Fin.val h), Fin.ext (h0.trans h2.symm)⟩
-          | succ _ =>
-            have hlt := (c a2).isLt; rw [h2] at hlt
-            exact (Nat.not_lt_zero _ (Nat.lt_of_succ_lt_succ (Nat.lt_of_succ_lt_succ hlt))).elim
-      | succ v1 =>
-        cases v1 with
-        | zero =>
-          exact ⟨a0, a1, fun h => Nat.noConfusion (congrArg Fin.val h), Fin.ext (h0.trans h1.symm)⟩
-        | succ _ =>
-          have hlt := (c a1).isLt; rw [h1] at hlt
-          exact (Nat.not_lt_zero _ (Nat.lt_of_succ_lt_succ (Nat.lt_of_succ_lt_succ hlt))).elim
-    | succ _ =>
-      have hlt := (c a0).isLt; rw [h0] at hlt
-      exact (Nat.not_lt_zero _ (Nat.lt_of_succ_lt_succ (Nat.lt_of_succ_lt_succ hlt))).elim
-
 private theorem noCapLt2OfSplit {Obs : Type v} {S : Type w} {V : Type r}
     (side : Obs → Fin 3 → S) (q : Fin 3 → V) (e : Obs) (a b : Fin 3)
     (hSide : side e a = side e b) (hDiff : q a ≠ q b) :
@@ -1447,7 +1396,7 @@ theorem regimeCWitness : RegimeC sideK3 qMiddle qAll 2 := by
       (fun h => Nat.noConfusion (congrArg Fin.val h))
   have hNo2 : ¬ JointAnswerableAt sideK3 qMiddle qAll 2 := by
     rintro ⟨c, _, hcAll⟩
-    obtain ⟨a, b, hNe, hEq⟩ := pigeonholeFin3Fin2 c
+    obtain ⟨a, b, hNe, hEq⟩ := pigeonholeFin c (Nat.lt_succ_self 2)
     exact hNe (hcAll () a b rfl hEq)
   have hYes3 : JointAnswerableAt sideK3 qMiddle qAll 3 :=
     ⟨qAll, fun _ _ _ _ eq => congrArg qMiddle eq, fun _ _ _ _ eq => eq⟩
@@ -1455,24 +1404,12 @@ theorem regimeCWitness : RegimeC sideK3 qMiddle qAll 2 := by
 
 /-- Any code answering `qAll` under `sideK3` requires alphabet capacity `m ≥ 3`. -/
 theorem sideK3QAllRequiresThree {m : Nat} (c : Fin 3 → Fin m)
-    (hRef : ConfRefines sideK3 c qAll) : 3 ≤ m := by
-  let a0 : Fin 3 := ⟨0, Nat.zero_lt_succ 2⟩
-  let a1 : Fin 3 := ⟨1, Nat.succ_lt_succ (Nat.zero_lt_succ 1)⟩
-  cases m with
-  | zero => exact (Nat.not_lt_zero _ (c a0).isLt).elim
-  | succ m1 =>
-    cases m1 with
-    | zero =>
-      have hEq : c a0 = c a1 :=
-        Fin.ext ((Nat.eq_zero_of_le_zero (Nat.le_of_lt_succ (c a0).isLt)).trans
-                 (Nat.eq_zero_of_le_zero (Nat.le_of_lt_succ (c a1).isLt)).symm)
-      exact Nat.noConfusion (congrArg Fin.val (hRef () a0 a1 rfl hEq))
-    | succ m2 =>
-      cases m2 with
-      | zero =>
-        obtain ⟨a, b, hNe, hEq⟩ := pigeonholeFin3Fin2 c
-        exact (hNe (hRef () a b rfl hEq)).elim
-      | succ _ => exact Nat.succ_le_succ (Nat.succ_le_succ (Nat.succ_le_succ (Nat.zero_le _)))
+    (hRef : ConfRefines sideK3 c qAll) : 3 ≤ m :=
+  match Nat.lt_or_ge m 3 with
+  | .inr h => h
+  | .inl h =>
+    have ⟨a, b, hNe, hEq⟩ := pigeonholeFin c h
+    (hNe (hRef () a b rfl hEq)).elim
 
 /-- **Myopic Private-Payoff Rejection in Regime C:**
 For any reward `R` and strictly increasing alphabet cost `cost` (`cost 2 < cost 3 ≤ R`),

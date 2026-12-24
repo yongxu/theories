@@ -50,7 +50,7 @@ flowchart LR
 
 | 分支 | 它依赖的额外关系/操作 | 为什么不是自然数的单线升级 | 仓内对应锚点 |
 |---|---|---|---|
-| **位置 / 维数** | 分叉结构、正交轴、先后次序 | 贴步数标签（`s, t` 配时间索引）不改变盲策略的投影轨迹；树形库存的左/右分支差异不是长度加一 | `Stock Tag`；[`Unfolding.projectedTraceIff`](../../../formal/Dao/Core/Kernel/Unfolding.lean#L234) |
+| **位置 / 维数** | 分叉结构、正交轴、先后次序 | 贴步数标签（`s, t` 配时间索引）不改变盲策略的投影轨迹；树形库存的左/右分支差异不是长度加一 | `Stock Tag`；[`Unfolding.projectedTraceIff`](../../../formal/Dao/Core/Kernel/Unfolding.lean#L236) |
 | **群阶 / 对称** | 可逆操作、复合律、有限阶 | 群结构不必交换，也不必带非负序；一旦存在**幂等元**，Grothendieck 稳定化将该幂等元本身压至零（`idempotentCollapsesToZeroInGroth`）；**吸收顶元**则是将**整个尺度**压至单位元 `G.one` 的一条**充分条件**（`absorbingCollapsesAllGroth` / `groupHomCollapsesAbsorbingToOne`，非唯一可能原因） | [`GroupStruct`](../../../formal/Dao/Core/Structure/GroupFactorization.lean#L74)、[`boolXorGroup`](../../../formal/Dao/Core/Structure/GroupFactorization.lean#L342) |
 | **概率 / 测度** | 独立合并、可加归一、细分尺度 | 仓内已证的共源反例聚焦于**去重合并与单源中断生存**（非一般概率测度公理化）：共源去重合并破坏 `merge x (add i y) ~ add i (merge x y)`，共源双件计数相同却在单源中断下生存相反；二进芝诺半步（`num / 2^exp → num / 2^(exp+1)`）永不归零 | [`03_c3_compression_and_iso.wenz` `zeno_half`](../../../wen/wen-native/03_c3_compression_and_iso.wenz#L161-L196)、[`ScaleUnit.zenoDyadicDrawInfiniteRunWitness`](../../../formal/Dao/Core/Structure/ZiOperator.lean) |
 | **博弈值 / 偏好** | 多主体让步轮次、跨方案权衡、可比预序 | 序（`不逾`）不决定加法（`量不依序`）；三组严格比较就能推翻分项加总；逐步让步轮次衡量的是协议进度，不是内在效用 | [`scaleAddNotDeterminedByOrderWitness`](../../../formal/Dao/Core/Structure/GroupFactorization.lean#L715)、[`Agreement.lean`](../../../history/explorations/direction-review-20261216/commensurability/Agreement.lean)、[`Trade.lean`](../../../history/explorations/direction-review-20261216/commensurability/Trade.lean) |
@@ -150,7 +150,7 @@ flowchart LR
 
 1. **§1 反「过家家」竞争机制与贴步数投影墙**（[L97–L354](../../../formal/Dao/Alignment/Theory/UnitFormation.lean)）
    - 4 个机制模型在未扰动窗口 `t = 0, 1, 2, 3` 产生**逐位相同**的动作轨迹（`fourRivalsAgreeOnUnperturbedTrace`），4 项反事实干预各自从真实转移函数推导出分歧动作（详见 [§四](#rivals)）。
-   - 调用 [`Unfolding.projectedTraceIff`](../../../formal/Dao/Core/Kernel/Unfolding.lean#L234) 证明 `stepTaggingPreservesBlindPolicy`（只给状态贴上步数索引不会增强盲策略的存活核）与 `openingStepReadoutExpandsControl`（一旦允许策略读取步数，时控能力才真正扩展）。
+   - 调用 [`Unfolding.projectedTraceIff`](../../../formal/Dao/Core/Kernel/Unfolding.lean#L236) 证明 `stepTaggingPreservesBlindPolicy`（只给状态贴上步数索引不会增强盲策略的存活核）与 `openingStepReadoutExpandsControl`（一旦允许策略读取步数，时控能力才真正扩展）。
 2. **§2 同一状态/转移骨架上的 Phase 1–4（诚实标明外部域扩张与选定恢复协议）**（[L356–L881](../../../formal/Dao/Alignment/Theory/UnitFormation.lean)）
    - **Phase 1（安全成一）**：源头互不重叠/成熟度均一（`phase1Domain`）时，标量计数 `totalCount` 精确支撑闭环安全策略 `safeInitialPolicy` 并维持 [`Persistence.ViabilityKernel`](../../../formal/Dao/Core/Kernel/Fixpoint.lean)。
    - **Phase 2（外部扩大容许域：同数不同命）**：注意 `itemNext` 本身不会增加 `juvenile` 或把 `breeding` 从 `2` 降至 `1`；因此 Phase 1→2 是**外部扩大容许域**至 `shiftedDomain = {stateHealthy, stateMixed}`（[L524](../../../formal/Dao/Alignment/Theory/UnitFormation.lean)），而非过程内生的可达漂移。在此域上 `totalCount` 仍精确为 `2`，但 `shiftDestroysScalarPolicy`（[L538](../../../formal/Dao/Alignment/Theory/UnitFormation.lean)）通过 [`Observation.Response.conflict`](../../../formal/Dao/Core/Kernel/Observation.lean#L821) 证伪任何只读 `totalCount` 且满足 **`nonProbeOK`**（明示禁止 `.probe` 并要求单步立即维持 `2 ≤ breeding`）的公共动作；`scalarRewriteCannotHealUnitSplit` 直接调用 [`DistinctionGenesis.coarseRewriteCannotEscapeCollapse`](../../../formal/Dao/Alignment/Theory/DistinctionGenesis.lean#L89)。

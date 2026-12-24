@@ -4,6 +4,7 @@ import Dao.Core.Kernel.Observation
 import Dao.Core.Kernel.Fixpoint
 import Dao.Core.Kernel.FiniteLog
 import Dao.Core.Models.LandedCatch
+import Dao.Core.Structure.DynamicWriteGraph
 
 set_option genInjectivity false
 
@@ -78,6 +79,7 @@ open Dao.Core.Kernel.Unfolding
 open Dao.Core.Kernel.Observation
 open Dao.Core.Kernel.Fixpoint
 open Dao.Core.Kernel.FiniteLog
+open Dao.Core.Structure.DynamicWriteGraph (notWriteClosureIffNonemptyAirGapCut)
 open Dao.Core.Models.LandedCatch
 open Dao.Core.Models.LandedCatch.State
 
@@ -348,35 +350,6 @@ theorem allChannelsLostIffWriteClosure {J : Type u} (sys : BurdenDynamics J) :
       | tail _ hTail =>
         exact lostAtMono sys (leNatMaxRight ta Trest) (hTrest j hTail)
 
-/-- **Constructive Durable-Survival Dual (`durableSurvivalIffAirGapCut`, `#[]` axioms):**
-a channel survives forever (`∀ t, x j t ≤ C j`) **if and only if** there exists an
-`Dao.Core.Kernel.Observation.AirGapCut` shielding `j` from `D ∪ L_0`. -/
-theorem durableSurvivalIffAirGapCut {J : Type u} (sys : BurdenDynamics J) (j : J) :
-    (∀ t, sys.burden j t ≤ sys.ceiling j) ↔
-      Nonempty (AirGapCut sys.edge (fun i => sys.direct i ∨ sys.ceiling i < sys.burden i 0) j) := by
-  constructor
-  · intro hSurv
-    refine ⟨{
-      shielded := fun v => ∀ t, sys.burden v t ≤ sys.ceiling v
-      anchorIn := hSurv
-      policyDisjoint := fun v hSeed hV => by
-        obtain ⟨t, hLost⟩ := eventualLossOfSeed sys hSeed
-        exact Nat.not_le_of_gt hLost (hV t)
-      backwardClosed := fun v hv u hEdge t => by
-        match Nat.lt_or_ge (sys.ceiling u) (sys.burden u t) with
-        | .inr hLe => exact hLe
-        | .inl hLost =>
-          obtain ⟨t', hLostV⟩ := eventualLossOfPressured sys (.inr ⟨u, hLost, hEdge⟩)
-          exact False.elim (Nat.not_le_of_gt hLostV (hv t'))
-    }⟩
-  · rintro ⟨hCut⟩ t
-    have hNotCl : ¬ WriteClosure sys.edge (SeedPressure sys) j :=
-      airgapCutPreservesExternalPassthrough hCut
-    match Nat.lt_or_ge (sys.ceiling j) (sys.burden j t) with
-    | .inr hLe => exact hLe
-    | .inl hLost =>
-      exact False.elim (hNotCl ((eventualLossIffWriteClosure sys j).mp ⟨t, hLost⟩))
-
 theorem durableSurvivalIffNotWriteClosure {J : Type u} (sys : BurdenDynamics J) (j : J) :
     (∀ t, sys.burden j t ≤ sys.ceiling j) ↔
       ¬ WriteClosure sys.edge (fun i => sys.direct i ∨ sys.ceiling i < sys.burden i 0) j :=
@@ -387,6 +360,14 @@ theorem durableSurvivalIffNotWriteClosure {J : Type u} (sys : BurdenDynamics J) 
      match Nat.lt_or_ge (sys.ceiling j) (sys.burden j t) with
      | .inr hLe => hLe
      | .inl hLost => False.elim (hNotCl ((eventualLossIffWriteClosure sys j).mp ⟨t, hLost⟩))⟩
+
+/-- **Constructive Durable-Survival Dual (`durableSurvivalIffAirGapCut`, `#[]` axioms):**
+a channel survives forever (`∀ t, x j t ≤ C j`) **if and only if** there exists an
+`Dao.Core.Kernel.Observation.AirGapCut` shielding `j` from `D ∪ L_0`. -/
+theorem durableSurvivalIffAirGapCut {J : Type u} (sys : BurdenDynamics J) (j : J) :
+    (∀ t, sys.burden j t ≤ sys.ceiling j) ↔
+      Nonempty (AirGapCut sys.edge (fun i => sys.direct i ∨ sys.ceiling i < sys.burden i 0) j) :=
+  (durableSurvivalIffNotWriteClosure sys j).trans (notWriteClosureIffNonemptyAirGapCut _ _ j)
 
 /-- **Loss with and without the edges (`matchedFeedbackCutVortexIff`):**
 let `sys` and `cutSys` both start with no channel above its ceiling and have the same direct

@@ -2,11 +2,13 @@ import WenBridges.General.Common
 import Dao.Alignment.Theory.CompatCore
 import Dao.Alignment.Theory.CompatBoundary
 import Dao.Alignment.Theory.VortexAndRepair
+import Dao.Core.Structure.DynamicWriteGraph
 
 set_option genInjectivity false
 
 /-!
-# General Bridges: `canon_05_shengsheng_boundary.gwen` ↔ `Dao.Alignment.Theory.{CompatCore,CompatBoundary,VortexAndRepair}`
+# General Bridges: `canon_05_shengsheng_boundary.gwen` ↔ `Dao.Alignment.Theory.{CompatCore,CompatBoundary,VortexAndRepair}`,
+`Dao.Core.Structure.DynamicWriteGraph`
 
 Nine strict zero-axiom (`#[]`), bidirectionally verified (`direction: both`, grade `c`) bridges
 connecting pure-`理` Shengsheng Boundary & Causal Vortex laws to Dao:
@@ -24,7 +26,7 @@ connecting pure-`理` Shengsheng Boundary & Causal Vortex laws to Dao:
 6. `持相归约三律|sb_persistent_compat_reductions` ↔
    `Dao.Alignment.Theory.CompatBoundary.persistentCompatReductions`
 7. `非写闭即有气隔切|sb_not_write_closure_iff_airgap_cut` ↔
-   `Dao.Alignment.Theory.CompatBoundary.notWriteClosureIffNonemptyAirGapCut`
+   `Dao.Core.Structure.DynamicWriteGraph.notWriteClosureIffNonemptyAirGapCut`
 8. `终失即写闭|sb_eventual_loss_iff_write_closure` ↔
    `Dao.Alignment.Theory.VortexAndRepair.eventualLossIffWriteClosure`
 9. `长存即有气隔切|sb_durable_survival_iff_airgap_cut` ↔
@@ -2136,13 +2138,12 @@ def spec : Guard.Spec where
 
 end PersistentCompatReductionsBridge
 
-/-! ## 7. `非写闭即有气隔切|sb_not_write_closure_iff_airgap_cut` ↔ `CompatBoundary.notWriteClosureIffNonemptyAirGapCut` -/
+/-! ## 7. `非写闭即有气隔切|sb_not_write_closure_iff_airgap_cut` ↔ `DynamicWriteGraph.notWriteClosureIffNonemptyAirGapCut` -/
 
 namespace NotWriteClosureIffAirGapCutBridge
 
 open WenCone.sb_not_write_closure_iff_airgap_cut
 open Dao.Core.Kernel.Observation
-open Dao.Alignment.Theory.CompatBoundary
 
 theorem falseIff : DaoliKernelV2Export.False ↔ False :=
   ⟨fun h => DaoliKernelV2Export.False.rec (motive := fun _ => False) h,
@@ -2217,7 +2218,7 @@ end DaoEntry
 def DaoStatement.{u1} : Prop :=
   ∀ {V : Type u1} (G : WriteGraph V) (W : V → Prop) (a : V), DaoEntry.conclusion G W a
 theorem daoStatementIsDao : DaoStatement.{u} :=
-  @Dao.Alignment.Theory.CompatBoundary.notWriteClosureIffNonemptyAirGapCut
+  @Dao.Core.Structure.DynamicWriteGraph.notWriteClosureIffNonemptyAirGapCut
 
 section Substitutions
 set_option linter.unusedVariables false
@@ -2235,7 +2236,7 @@ end Substitutions
 
 theorem wenFromDao : WenStatement.{u} :=
   fun V E W a => conclusionGlue V E W a
-    (@Dao.Alignment.Theory.CompatBoundary.notWriteClosureIffNonemptyAirGapCut
+    (@Dao.Core.Structure.DynamicWriteGraph.notWriteClosureIffNonemptyAirGapCut
       (sigmaV V E W a) (sigmaG V E W a) (sigmaW V E W a) (sigmaLowerA V E W a))
 
 theorem daoFromWen : DaoStatement.{u} :=
@@ -2253,8 +2254,8 @@ def spec : Guard.Spec where
   wenUnit := "DAO-CANON-05-SHENGSHENG-BOUNDARY"
   wenFile := "wen/examples/general/canon_05_shengsheng_boundary.gwen"
   wenThm := ``DaoliKernelV2Export.sb_not_write_closure_iff_airgap_cut
-  daoThm := ``Dao.Alignment.Theory.CompatBoundary.notWriteClosureIffNonemptyAirGapCut
-  daoFile := "formal/Dao/Alignment/Theory/CompatBoundary.lean"
+  daoThm := ``Dao.Core.Structure.DynamicWriteGraph.notWriteClosureIffNonemptyAirGapCut
+  daoFile := "formal/Dao/Core/Structure/DynamicWriteGraph.lean"
   wenStatement := ``WenStatement
   daoStatement := ``DaoStatement
   wenStatementIsExport := ``wenStatementIsExport
