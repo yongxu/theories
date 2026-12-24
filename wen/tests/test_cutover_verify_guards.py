@@ -732,6 +732,30 @@ class TestPushRangeAndFreezeGates(unittest.TestCase):
         self.commit("freeze and results together")
         self.assertIn("in the same commit", self.order()[0])
 
+    def test_declaring_a_withheld_file_keeps_the_order_check(self) -> None:
+        self.frozen_study()
+        rel = f"{self.STUDY}/FREEZE-SPEC.json"
+        old = {"empirical/old/FREEZE-SPEC.json": {}}
+        self.new_spec(locked_sha256={"private/notes.txt": _sha256_bytes(b"withheld\n")})
+        self.baseline({**old, rel: {"not_in_tree": ["private/notes.txt"], "check_order": True}})
+        self.commit("freeze")
+        self.write(f"{self.STUDY}/RESULTS.md", "done\n")
+        self.commit("results")
+        self.assertEqual(CV.check_frozen_spec_files(self.root)["errors"], [])
+        res = CV.check_new_study_freeze_order(self.root)
+        self.assertEqual((res["errors"], res["new_specs"], res.get("exempt_specs")), ([], [rel], 1))
+
+        self.git("reset", "-q", "--soft", "HEAD~2")
+        self.commit("freeze and results together")
+        self.assertIn("in the same commit", "\n".join(self.order()))
+        self.baseline({**old, rel: {"not_in_tree": ["private/notes.txt"]}})
+        self.assertEqual(CV.check_new_study_freeze_order(self.root).get("exempt_specs"), 2)
+
+    def test_a_list_of_code_pins_is_refused_with_its_reason(self) -> None:
+        self.frozen_study()
+        self.new_spec(code_snapshot_pins=[{"git_commit": self.first}])
+        self.assertIn("code_snapshot_pins_not_dict", "\n".join(CV.check_frozen_spec_files(self.root)["errors"]))
+
     def test_results_are_seen_under_the_names_studies_use(self) -> None:
         for name in ("results/a.json", "RESULTS.md", "results.json", "report_v3.json", "DEV_RESULTS.json",
                      "runs/legB_results.json", "status.json", "phase2/results/b.json"):

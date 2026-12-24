@@ -3087,9 +3087,9 @@ def check_frozen_spec_files(root: Path) -> dict[str, Any]:
                           f"recording its new SHA-256 in {FREEZE_BASELINE_REL}")
         verified += report.total_verified
         errors += [f"{rel}: {e.key} does not match its frozen SHA-256" for e in report.mismatched]
-        absent = {e.key for e in (*report.missing_required, *report.ambiguous, *report.malformed)}
-        errors += [f"{rel}: {key} is locked but absent or unreadable"
-                   for key in sorted(absent - set(known.get("not_in_tree", [])))]
+        absent = {e.key: e.reason for e in (*report.missing_required, *report.ambiguous, *report.malformed)}
+        errors += [f"{rel}: {key} is locked but absent or unreadable ({absent[key]})"
+                   for key in sorted(set(absent) - set(known.get("not_in_tree", [])))]
         if report.unsupported_layout and not known.get("no_file_hashes"):
             errors.append(f"{rel}: {', '.join(report.unsupported_layout)}")
     if verified == 0:
@@ -3176,7 +3176,8 @@ def check_new_study_freeze_order(root: Path) -> dict[str, Any]:
     commit of the live code it tests.
 
     Git shows the order of writing, not when the data were first seen. A folder with results and no
-    FREEZE-SPEC is not covered. A study with several stages gives each stage its own folder.
+    FREEZE-SPEC is not covered. A new study may stand in the baseline to declare a withheld file, with
+    `"check_order": true`; without that flag it counts in `exempt_specs`. A study with several stages gives each stage its own folder.
     Results are found by name: a results/ or runs/ folder, status.json, or a file name with the word
     result, report or receipt. Results under another name are not seen.
     """
@@ -3184,7 +3185,8 @@ def check_new_study_freeze_order(root: Path) -> dict[str, Any]:
         baseline = _load_freeze_baseline(root)
     except (OSError, ValueError, KeyError, TypeError) as exc:
         return {"ok": False, "errors": [f"cannot read {FREEZE_BASELINE_REL}: {exc}"]}
-    new = [rel for rel in _freeze_specs(root) if rel not in baseline]
+    exempt = {rel for rel, entry in baseline.items() if entry.get("check_order") is not True}
+    new = [rel for rel in _freeze_specs(root) if rel not in exempt]
     errors: list[str] = []
     if new:
         rc, shallow, _ = _git(root, "rev-parse", "--is-shallow-repository")
@@ -3193,7 +3195,7 @@ def check_new_study_freeze_order(root: Path) -> dict[str, Any]:
         else:
             for rel in new:
                 errors += _new_study_errors(root, rel)
-    return {"ok": not errors, "new_specs": new, "errors_count": len(errors), "errors": errors[:40]}
+    return {"ok": not errors, "new_specs": new, "exempt_specs": len(exempt), "errors_count": len(errors), "errors": errors[:40]}
 
 
 def check_doc_ssot_sync(root: Path) -> dict[str, Any]:
