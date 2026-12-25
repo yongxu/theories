@@ -3,26 +3,26 @@
   "generated_date": "2026-12-25",
   "base_main_sha": "ed2052a2ea",
   "summary": {
-    "total_refs": 1587,
-    "distinct_objects": 1425,
-    "unique_only_refs": 871,
-    "unique_only_objects": 821,
-    "in_main_or_v1_refs": 716,
-    "in_main_or_v1_objects": 604,
+    "total_refs": 1595,
+    "distinct_objects": 1433,
+    "unique_only_refs": 878,
+    "unique_only_objects": 828,
+    "in_main_or_v1_refs": 717,
+    "in_main_or_v1_objects": 605,
     "duplicate_object_refs": 162,
     "reachability": {
       "both": 696,
-      "main": 20,
-      "unique": 871
+      "main": 21,
+      "unique": 878
     },
     "types": {
       "blob": 4,
-      "commit": 1583
+      "commit": 1591
     },
     "blob_refs": 4,
-    "commit_refs": 1583,
+    "commit_refs": 1591,
     "families": {
-      "named-historical": 777,
+      "named-historical": 785,
       "branch-cleanup-20261222": 191,
       "branches": 123,
       "worktree-prune": 104,
@@ -17577,6 +17577,94 @@
       "family": "named-historical",
       "subject": "fix(mirror): close 3 residual Astra edge cases in nanoda v3 and anchor resolution",
       "inspect_cmd": "git -c core.fsmonitor=false show --stat refs/salvage/wen-skin-art-pre-archive-20261225"
+    },
+    {
+      "ref": "refs/salvage/agents-split-before-rebase-20261225",
+      "short_ref": "agents-split-before-rebase-20261225",
+      "object": "69082cd1db8edd2a534f495fe2a4ab6e227aa05b",
+      "type": "commit",
+      "date": "2026-12-24",
+      "reachability": "unique",
+      "family": "named-historical",
+      "subject": "docs(agents): propose rule changes found while splitting the root guide",
+      "inspect_cmd": "git -c core.fsmonitor=false show --stat refs/salvage/agents-split-before-rebase-20261225"
+    },
+    {
+      "ref": "refs/salvage/swarm-core-formal-20261225",
+      "short_ref": "swarm-core-formal-20261225",
+      "object": "edbbb041439e69917343c3f4cc2766d2ef4291fe",
+      "type": "commit",
+      "date": "2026-12-23",
+      "reachability": "unique",
+      "family": "named-historical",
+      "subject": "formal(core): fix SignalDecoderDuality audit P0/P1 findings (362/362 zero-axiom)",
+      "inspect_cmd": "git -c core.fsmonitor=false show --stat refs/salvage/swarm-core-formal-20261225"
+    },
+    {
+      "ref": "refs/salvage/swarm-evo-sim-20261225",
+      "short_ref": "swarm-evo-sim-20261225",
+      "object": "63b5fa0f3b57a2d49fa4345883bc82ea2c7c4462",
+      "type": "commit",
+      "date": "2026-12-23",
+      "reachability": "unique",
+      "family": "named-historical",
+      "subject": "fix(empirical): resolve all Phase 3 P0/P1 audit findings in emergence & NoC sims",
+      "inspect_cmd": "git -c core.fsmonitor=false show --stat refs/salvage/swarm-evo-sim-20261225"
+    },
+    {
+      "ref": "refs/salvage/swarm-f1-phase-20261225",
+      "short_ref": "swarm-f1-phase-20261225",
+      "object": "f187e1901da3cd8f6d5aaf4c86a0969c89bb3fec",
+      "type": "commit",
+      "date": "2026-12-23",
+      "reachability": "unique",
+      "family": "named-historical",
+      "subject": "feat(formal,empirical): add Frontier 1 total-cost phase map and unified communication cost bounds",
+      "inspect_cmd": "git -c core.fsmonitor=false show --stat refs/salvage/swarm-f1-phase-20261225"
+    },
+    {
+      "ref": "refs/salvage/swarm-f2-tribes-20261225",
+      "short_ref": "swarm-f2-tribes-20261225",
+      "object": "e72e8fc5e068a56caa569db1acd8c1775aa71cfe",
+      "type": "commit",
+      "date": "2026-12-23",
+      "reachability": "unique",
+      "family": "named-historical",
+      "subject": "feat(f2): add TribalCutAlignment (#[]) and zero-dictionary alignment simulator",
+      "inspect_cmd": "git -c core.fsmonitor=false show --stat refs/salvage/swarm-f2-tribes-20261225"
+    },
+    {
+      "ref": "refs/salvage/swarm-f3-twospeed-20261225",
+      "short_ref": "swarm-f3-twospeed-20261225",
+      "object": "bb20678e4450d06baaf43628cfd5ecbaf625c6e6",
+      "type": "commit",
+      "date": "2026-12-23",
+      "reachability": "unique",
+      "family": "named-historical",
+      "subject": "feat(core,empirical): add TwoSpeedCompression (#[]) and Frontier 3 simulator",
+      "inspect_cmd": "git -c core.fsmonitor=false show --stat refs/salvage/swarm-f3-twospeed-20261225"
+    },
+    {
+      "ref": "refs/salvage/swarm-variational-math-20261225",
+      "short_ref": "swarm-variational-math-20261225",
+      "object": "4d728284c8edce7c0bdb47c85c281d53a287b571",
+      "type": "commit",
+      "date": "2026-12-23",
+      "reachability": "unique",
+      "family": "named-historical",
+      "subject": "feat(analysis): add SignalStructureVariational (6 variational families, standard axioms)",
+      "inspect_cmd": "git -c core.fsmonitor=false show --stat refs/salvage/swarm-variational-math-20261225"
+    },
+    {
+      "ref": "refs/salvage/xing-legacy-meta-pre-retire-20261225",
+      "short_ref": "xing-legacy-meta-pre-retire-20261225",
+      "object": "9dfd10a48be04f7180708718314f801f5ed00270",
+      "type": "commit",
+      "date": "2026-12-25",
+      "reachability": "main",
+      "family": "named-historical",
+      "subject": "fix(phase1): address Codex Astra and Claude Opus 5.6 review findings",
+      "inspect_cmd": "git -c core.fsmonitor=false show --stat refs/salvage/xing-legacy-meta-pre-retire-20261225"
     }
   ]
 }
