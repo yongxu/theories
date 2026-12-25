@@ -1302,7 +1302,7 @@
       "formal/Dao/Core/WenSemantics/XingEnvBoundary.lean": "9910c9a1e630bb26e3904cee9d95d0830f914c074f81359b30d36c0dc7beec16",
       "formal/Dao/Core/WenSemantics/XingInductiveMeta.lean": "4c90c2d029654d00029a8f373d3d1ee4f36817de2199ac16667c75e75876eb5a",
       "formal/Dao/Core/WenSemantics/XingInferSound.lean": "40c398938723bc1d230b22642d14723ea86dc35dab89686d7de08402b70a1851",
-      "formal/Dao/Core/WenSemantics/XingUnifiedMeta.lean": "d753303e3ccd03e8df1a0c1743c22e2483b900d46549e5740fe4e6de35152879",
+      "formal/Dao/Core/WenSemantics/XingUnifiedMeta.lean": "d5448463a67561c2286754e21ef65534a2132cc435354e9b485ef34c88b0e269",
       "formal/Dao/Core.lean": "bfc863e5cf7d9ab5d48ca414b2fc4a23d998ce40498a94563e474c0ea3a97573",
       "formal/Dao/Learning/Discrete/RelationalGenesis.lean": "f26046c16ba2d4b8629b44b4a53c3aea861bd487c1f31a2a28b29f054cbc5c2b",
       "formal/Dao/Learning/Neural/AttentionAndICL.lean": "b22cd763f951f03ba3405db3b23721febf34e4311a46d4739fcc159334c6d7b9",
