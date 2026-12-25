@@ -1,6 +1,6 @@
 {
   "schema_version": "wen-atlas-dynamics-v1",
-  "total_leaf_modules": 319,
+  "total_leaf_modules": 320,
   "modules": [
     "Dao.Alignment.Bridges.Mechanistic",
     "Dao.Alignment.Evidence.OssCommitSplitV5Bridge",
@@ -70,6 +70,7 @@
     "Dao.Alignment.Theory.DistinctionGenesis",
     "Dao.Alignment.Theory.DiversityPaceResilience",
     "Dao.Alignment.Theory.EndogenousLockIn",
+    "Dao.Alignment.Theory.EndogenousSplittingBoundary",
     "Dao.Alignment.Theory.ExitObligationAndEscape",
     "Dao.Alignment.Theory.GenerationalHandoff",
     "Dao.Alignment.Theory.GenesisSeamBridge",
@@ -2619,7 +2620,8 @@
         "Dao.Alignment.Theory.MisspecifiedInquiry",
         "Dao.Alignment.Theory.OnlineDistinctionGenesis",
         "Dao.Alignment.Theory.OpenProbeWall",
-        "Dao.Alignment.Theory.OpenOntologyBoundary"
+        "Dao.Alignment.Theory.OpenOntologyBoundary",
+        "Dao.Alignment.Theory.EndogenousSplittingBoundary"
       ],
       "lean_anchors": [
         "Dao.Alignment.Theory.DistinctionGenesis.promoteQuotient",
@@ -2725,7 +2727,16 @@
         "Dao.Alignment.Theory.OpenOntologyBoundary.fixedFiniteMenuBlindToUnindexed",
         "Dao.Alignment.Theory.OpenOntologyBoundary.fixedQuotientCannotResolveNovelSplit",
         "Dao.Alignment.Theory.OpenOntologyBoundary.selfFlagSameOnMergedStates",
-        "Dao.Alignment.Theory.OpenOntologyBoundary.refinedReadoutRestoresDiscernment"
+        "Dao.Alignment.Theory.OpenOntologyBoundary.refinedReadoutRestoresDiscernment",
+        "Dao.Alignment.Theory.EndogenousSplittingBoundary.singleLifeIrreversibleNoSplit",
+        "Dao.Alignment.Theory.EndogenousSplittingBoundary.populationSelectionSeparatesIff",
+        "Dao.Alignment.Theory.EndogenousSplittingBoundary.noOriginOutsideSupport",
+        "Dao.Alignment.Theory.EndogenousSplittingBoundary.boundedVariationPlusSelectionNoOrigin",
+        "Dao.Alignment.Theory.EndogenousSplittingBoundary.fatalFirstHarmWitness",
+        "Dao.Alignment.Theory.EndogenousSplittingBoundary.populationWithSplitterAmplifiesWitness",
+        "Dao.Alignment.Theory.EndogenousSplittingBoundary.populationWithoutSplitterStaysBlindWitness",
+        "Dao.Alignment.Theory.EndogenousSplittingBoundary.equalSurvivalNoAmplificationWitness",
+        "Dao.Alignment.Theory.EndogenousSplittingBoundary.lineageVariationThenSelectionWitness"
       ],
       "pillar": "P1",
       "wall": "W1",
@@ -2805,7 +2816,8 @@
         "Dao.Alignment.Theory.ConcurrentHandoffBounds",
         "Dao.Alignment.Theory.ExitObligationAndEscape",
         "Dao.Alignment.Theory.RaceExitComparison",
-        "Dao.Alignment.Quantitative.MarketRegimeDynamics"
+        "Dao.Alignment.Quantitative.MarketRegimeDynamics",
+        "Dao.Alignment.Theory.EndogenousSplittingBoundary"
       ],
       "lean_anchors": [
         "Dao.Alignment.Theory.EndogenousLockIn.TrialState",

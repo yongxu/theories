@@ -75,6 +75,7 @@ import Dao.Alignment.Theory.PlatformReturnDynamics
 import Dao.Alignment.Theory.ExitObligationAndEscape
 import Dao.Alignment.Theory.DiscreteSupportObstruction
 import Dao.Alignment.Theory.MetaRevision
+import Dao.Alignment.Theory.EndogenousSplittingBoundary
 
 -- Alignment Governance (`0`-axiom `Init`-only)
 import Dao.Alignment.Governance.GovState
