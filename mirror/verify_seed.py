@@ -1,7 +1,7 @@
 """Single-entrypoint offline verification harness for the Seeing the Way seed.
 
 Runs the deterministic offline verification checks across the zero-axiom Lean core,
-architecture firewall, 30 classical + 63 general cross-kernel bridges, 3-way
+architecture firewall, 30 classical + 59 general cross-kernel bridges, 3-way
 governance parity, Dual-WASM verdict kernel & verified gov-exec WASM parity, Q2
 native definition graph audit, Open Mirror unit tests, EX9 offline replay, static
 repository integrity gates, and optional live independent second-kernel checking
@@ -32,7 +32,7 @@ SEED_VERIFY_SCHEMA = "seeing-the-way-seed-verify/v1"
 
 SCOPE_BOUNDARY_NOTE = (
     "DE-30 / L4 / 验 ⊭ scope boundary: machine-checked scope covers the zero-axiom "
-    "Lean core (formal/core-isolated), import-rank firewall, 30 classical + 63 general "
+    "Lean core (formal/core-isolated), import-rank firewall, 30 classical + 59 general "
     "cross-kernel Wen↔Dao bridges, live Dual-WASM / 3-way Lean-Rust-Python differential "
     "parity, verified gov-exec WASM checks, deterministic offline audits, and optional "
     "independent nanoda_bin proof-term checking. "
@@ -67,7 +67,7 @@ DEFAULT_CHECK_SPECS: tuple[SeedCheckSpec, ...] = (
     ),
     SeedCheckSpec(
         name="wen_general_bridges_63",
-        description="Verify 63/63 general .gwen↔Dao bridges (verify_general_bridges.py)",
+        description="Verify 59/59 general .gwen↔Dao bridges (verify_general_bridges.py)",
     ),
     SeedCheckSpec(
         name="governance_3way_parity",

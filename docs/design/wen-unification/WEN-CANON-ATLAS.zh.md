@@ -8,6 +8,8 @@
 >
 > 「**证**」问给定 `(Γ, p, C)` 对不对（可判定）；「**懂**」问一条证明实际用了哪些境、抽掉哪一项就断（依赖可算，光删行不行要反例）；「**说**」问在眼前处境 `Γ` 里，库里哪些理用得上、还差什么、值得追问什么（搜索）。下面五卷典籍，就是把 `formal/Dao/` 里最坚硬的骨架搬进纯「理」壁，并逐条与 `Dao` 定理做零公理双向机器核对。
 >
+> **合典更新注记（2026-12-25）**：原并列的 `canon_01..04_*.gwen` 独特律与反例已收束并入 [`canon/01..05_*.gwen`](../../../wen/examples/general/canon/01_kernel_canon.gwen)，原 `canon_05_shengsheng_boundary.gwen` 完整归入第六卷 [`canon/06_shengsheng_boundary.gwen`](../../../wen/examples/general/canon/06_shengsheng_boundary.gwen)，使 `wen/examples/general/canon/` 现为 **6 卷 / 14 单元 / 216 条 `律曰`**；现役全库导出与零公理桥总数以 [`general_bridges_ledger.json`](../../../wen/bridges/general/general_bridges_ledger.json) 为准（`59` 座互异 `#[]` 桥 / `18` 模块 / `449` 导出锥）。下表保留 Phase-5A/5B 原始五卷导读与证明剖析。
+>
 > **诚实口径（写作时基于 `main` `5a9f51abcd` 与 5 条 Phase-5B 桥分支，后者现已合入）**：
 > - **五卷 `.gwen` 与 `318` 锥导出**：已合入 `main`（`5a9f51abcd`），[`GeneralCorpus.lean`](../../../wen/bridges/general/export/GeneralCorpus.lean) 含 `23` 单元、`318` 律、`318` 锥（`3,520,825` 字节，零 `sorry` / `axiom`）。
 > - **Phase-5B 五座新桥文件**：下文所引 [`CanonKernelBridge.lean`](../../../wen/bridges/general/CanonKernelBridge.lean)、[`CanonDissipationBridge.lean`](../../../wen/bridges/general/CanonDissipationBridge.lean)、[`CanonStructureBridge.lean`](../../../wen/bridges/general/CanonStructureBridge.lean)、[`CanonCommunicationBridge.lean`](../../../wen/bridges/general/CanonCommunicationBridge.lean)、[`CanonAlignmentBridge.lean`](../../../wen/bridges/general/CanonAlignmentBridge.lean) 均已在各自独立工作树以 `lean -DwarningAsError=true` 与 `GeneralGuard.run` 核验为严格 `#[]` 零公理，现已合入 `main`。

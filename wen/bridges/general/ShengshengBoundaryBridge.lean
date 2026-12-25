@@ -7,7 +7,7 @@ import Dao.Core.Structure.DynamicWriteGraph
 set_option genInjectivity false
 
 /-!
-# General Bridges: `canon_05_shengsheng_boundary.gwen` ↔ `Dao.Alignment.Theory.{CompatCore,CompatBoundary,VortexAndRepair}`,
+# General Bridges: `canon/06_shengsheng_boundary.gwen` ↔ `Dao.Alignment.Theory.{CompatCore,CompatBoundary,VortexAndRepair}`,
 `Dao.Core.Structure.DynamicWriteGraph`
 
 Nine strict zero-axiom (`#[]`), bidirectionally verified (`direction: both`, grade `c`) bridges
@@ -323,8 +323,8 @@ def spec : Guard.Spec where
   id := "sb_persistent_compat_subset_obs_viable"
   wenZh := "持相蕴察活"
   wenEn := "sb_persistent_compat_subset_obs_viable"
-  wenUnit := "DAO-CANON-05-SHENGSHENG-BOUNDARY"
-  wenFile := "wen/examples/general/canon_05_shengsheng_boundary.gwen"
+  wenUnit := "DAO-CANON-06-SHENGSHENG-BOUNDARY"
+  wenFile := "wen/examples/general/canon/06_shengsheng_boundary.gwen"
   wenThm := ``DaoliKernelV2Export.sb_persistent_compat_subset_obs_viable
   daoThm := ``Dao.Alignment.Theory.CompatCore.persistentCompatSubsetObsViable
   daoFile := "formal/Dao/Alignment/Theory/CompatCore.lean"
@@ -648,8 +648,8 @@ def spec : Guard.Spec where
   id := "sb_persistent_compat_iff"
   wenZh := "持相充要"
   wenEn := "sb_persistent_compat_iff"
-  wenUnit := "DAO-CANON-05-SHENGSHENG-BOUNDARY"
-  wenFile := "wen/examples/general/canon_05_shengsheng_boundary.gwen"
+  wenUnit := "DAO-CANON-06-SHENGSHENG-BOUNDARY"
+  wenFile := "wen/examples/general/canon/06_shengsheng_boundary.gwen"
   wenThm := ``DaoliKernelV2Export.sb_persistent_compat_iff
   daoThm := ``Dao.Alignment.Theory.CompatCore.persistentCompatibilityIff
   daoFile := "formal/Dao/Alignment/Theory/CompatCore.lean"
@@ -1035,8 +1035,8 @@ def spec : Guard.Spec where
   id := "sb_free_forever_iff_all_depths"
   wenZh := "常游即全深"
   wenEn := "sb_free_forever_iff_all_depths"
-  wenUnit := "DAO-CANON-05-SHENGSHENG-BOUNDARY"
-  wenFile := "wen/examples/general/canon_05_shengsheng_boundary.gwen"
+  wenUnit := "DAO-CANON-06-SHENGSHENG-BOUNDARY"
+  wenFile := "wen/examples/general/canon/06_shengsheng_boundary.gwen"
   wenThm := ``DaoliKernelV2Export.sb_free_forever_iff_all_depths
   daoThm := ``Dao.Alignment.Theory.CompatCore.freeForeverIffAllDepths
   daoFile := "formal/Dao/Alignment/Theory/CompatCore.lean"
@@ -1372,8 +1372,8 @@ def spec : Guard.Spec where
   id := "sb_persistent_compat_empty_iff"
   wenZh := "空权持相即察活"
   wenEn := "sb_persistent_compat_empty_iff"
-  wenUnit := "DAO-CANON-05-SHENGSHENG-BOUNDARY"
-  wenFile := "wen/examples/general/canon_05_shengsheng_boundary.gwen"
+  wenUnit := "DAO-CANON-06-SHENGSHENG-BOUNDARY"
+  wenFile := "wen/examples/general/canon/06_shengsheng_boundary.gwen"
   wenThm := ``DaoliKernelV2Export.sb_persistent_compat_empty_iff
   daoThm := ``Dao.Alignment.Theory.CompatBoundary.persistentCompatEmptyRightsIffObsViable
   daoFile := "formal/Dao/Alignment/Theory/CompatBoundary.lean"
@@ -1640,8 +1640,8 @@ def spec : Guard.Spec where
   id := "sb_persistent_compat_rights_antitone"
   wenZh := "持相随权反单调"
   wenEn := "sb_persistent_compat_rights_antitone"
-  wenUnit := "DAO-CANON-05-SHENGSHENG-BOUNDARY"
-  wenFile := "wen/examples/general/canon_05_shengsheng_boundary.gwen"
+  wenUnit := "DAO-CANON-06-SHENGSHENG-BOUNDARY"
+  wenFile := "wen/examples/general/canon/06_shengsheng_boundary.gwen"
   wenThm := ``DaoliKernelV2Export.sb_persistent_compat_rights_antitone
   daoThm := ``Dao.Alignment.Theory.CompatBoundary.persistentCompatRightsAntitone
   daoFile := "formal/Dao/Alignment/Theory/CompatBoundary.lean"
@@ -2099,8 +2099,8 @@ def spec : Guard.Spec where
   id := "sb_persistent_compat_reductions"
   wenZh := "持相归约三律"
   wenEn := "sb_persistent_compat_reductions"
-  wenUnit := "DAO-CANON-05-SHENGSHENG-BOUNDARY"
-  wenFile := "wen/examples/general/canon_05_shengsheng_boundary.gwen"
+  wenUnit := "DAO-CANON-06-SHENGSHENG-BOUNDARY"
+  wenFile := "wen/examples/general/canon/06_shengsheng_boundary.gwen"
   wenThm := ``DaoliKernelV2Export.sb_persistent_compat_reductions
   daoThm := ``Dao.Alignment.Theory.CompatBoundary.persistentCompatReductions
   daoFile := "formal/Dao/Alignment/Theory/CompatBoundary.lean"
@@ -2251,8 +2251,8 @@ def spec : Guard.Spec where
   id := "sb_not_write_closure_iff_airgap_cut"
   wenZh := "非写闭即有气隔切"
   wenEn := "sb_not_write_closure_iff_airgap_cut"
-  wenUnit := "DAO-CANON-05-SHENGSHENG-BOUNDARY"
-  wenFile := "wen/examples/general/canon_05_shengsheng_boundary.gwen"
+  wenUnit := "DAO-CANON-06-SHENGSHENG-BOUNDARY"
+  wenFile := "wen/examples/general/canon/06_shengsheng_boundary.gwen"
   wenThm := ``DaoliKernelV2Export.sb_not_write_closure_iff_airgap_cut
   daoThm := ``Dao.Core.Structure.DynamicWriteGraph.notWriteClosureIffNonemptyAirGapCut
   daoFile := "formal/Dao/Core/Structure/DynamicWriteGraph.lean"
@@ -2525,8 +2525,8 @@ def spec : Guard.Spec where
   id := "sb_eventual_loss_iff_write_closure"
   wenZh := "终失即写闭"
   wenEn := "sb_eventual_loss_iff_write_closure"
-  wenUnit := "DAO-CANON-05-SHENGSHENG-BOUNDARY"
-  wenFile := "wen/examples/general/canon_05_shengsheng_boundary.gwen"
+  wenUnit := "DAO-CANON-06-SHENGSHENG-BOUNDARY"
+  wenFile := "wen/examples/general/canon/06_shengsheng_boundary.gwen"
   wenThm := ``DaoliKernelV2Export.sb_eventual_loss_iff_write_closure
   daoThm := ``Dao.Alignment.Theory.VortexAndRepair.eventualLossIffWriteClosure
   daoFile := "formal/Dao/Alignment/Theory/VortexAndRepair.lean"
@@ -2804,8 +2804,8 @@ def spec : Guard.Spec where
   id := "sb_durable_survival_iff_airgap_cut"
   wenZh := "长存即有气隔切"
   wenEn := "sb_durable_survival_iff_airgap_cut"
-  wenUnit := "DAO-CANON-05-SHENGSHENG-BOUNDARY"
-  wenFile := "wen/examples/general/canon_05_shengsheng_boundary.gwen"
+  wenUnit := "DAO-CANON-06-SHENGSHENG-BOUNDARY"
+  wenFile := "wen/examples/general/canon/06_shengsheng_boundary.gwen"
   wenThm := ``DaoliKernelV2Export.sb_durable_survival_iff_airgap_cut
   daoThm := ``Dao.Alignment.Theory.VortexAndRepair.durableSurvivalIffAirGapCut
   daoFile := "formal/Dao/Alignment/Theory/VortexAndRepair.lean"

@@ -5,10 +5,10 @@
   "bridge_ns": "LawvereGapUnsaidBridge",
   "pattern": "relational_prop",
   "wen": {
-    "name_zh": "展隙",
-    "name_en": "ck_lawvere_gap_unsaid",
-    "unit": "DAO-CANON-01-KERNEL-LAWS",
-    "file": "wen/examples/general/canon_01_kernel_laws.gwen"
+    "name_zh": "隙不可言",
+    "name_en": "canon_k_gapUnsaid",
+    "unit": "CANON-K-OPEN",
+    "file": "wen/examples/general/canon/01_kernel_canon.gwen"
   },
   "dao": {
     "import": "Dao.Core.Kernel.Openness",
@@ -17,14 +17,14 @@
   },
   "grade": "c",
   "relation": "instance",
-  "specialised": "universe-polymorphic Lawvere diagonalization across Not/Exists/CkMoves/CkSays/ck_gap (zero carrier restriction)",
+  "specialised": "universe-polymorphic Lawvere diagonalization across Not/Exists/canon_k_Moves/canon_k_Says/canon_k_gap (zero carrier restriction)",
   "binder_names": ["A", "B", "same", "f", "hMoves", "psi"],
   "dao_names": ["A", "B", "same", "f", "moves", "ψ"],
   "dao_implicit_binders": ["A", "B", "same", "f"],
   "dao_const_map": {
-    "CkMoves": "Dao.Core.Kernel.Openness.Moves",
-    "CkSays": "Dao.Core.Kernel.Openness.Says",
-    "ck_gap": "Dao.Core.Kernel.Openness.gap"
+    "canon_k_Moves": "Dao.Core.Kernel.Openness.Moves",
+    "canon_k_Says": "Dao.Core.Kernel.Openness.Says",
+    "canon_k_gap": "Dao.Core.Kernel.Openness.gap"
   },
   "dao_entry_overrides": {
     "hMoves": "Dao.Core.Kernel.Openness.Moves same f",

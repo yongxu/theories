@@ -121,7 +121,7 @@ jobs:
         run: python3 -B -O wen/scripts/cutover_verify.py --static-only
 
   wen-general-bridges-and-parity:
-    name: General Wen Bridges (63) & Lean<->Rust Xing Parity (36)
+    name: General Wen Bridges (59) & Lean<->Rust Xing Parity (36)
     runs-on: ubuntu-latest
     timeout-minutes: 60
     env:
@@ -158,7 +158,7 @@ jobs:
             Dao.Alignment.Theory.VortexAndRepair \
             Dao.Alignment.Runtime.VerdictWasmModule \
             Dao.Alignment.Runtime.GovExecWasmModule
-      - name: Verify 63 General .gwen <-> Dao bridges against fresh Cargo export
+      - name: Verify 59 General .gwen <-> Dao bridges against fresh Cargo export
         run: python3 -B -O wen/bridges/general/verify_general_bridges.py --check --require-fresh --formal-dir formal
       - name: Verify 36-case Lean <-> Rust XingUnifiedMeta shared-vector parity
         run: python3 -B -O wen/scripts/check_xing_lean_rust_parity.py

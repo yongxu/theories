@@ -53,8 +53,8 @@ fn run_cli_example(args: &[&str]) -> String {
 #[test]
 fn dong_over_real_canon_chapters_recheck_and_readable() {
     let mut session = GeneralSession::with_bootstrap().expect("bootstrap");
-    let src = fs::read_to_string(example_path("canon_04_alignment_shengsheng.gwen")).unwrap();
-    session.compile(&src).expect("compile canon_04");
+    let src = fs::read_to_string(example_path("canon/05_alignment_canon.gwen")).unwrap();
+    session.compile(&src).expect("compile canon/05");
 
     // Verify readable Chinese rendering via render_term_readable is non-empty.
     let ch = session.chapters().last().unwrap();
@@ -149,10 +149,10 @@ fn scenario_all_cli_json_and_readable() {
     assert!(readable.contains("前缀监控分裂与主动探针"));
     assert!(readable.contains("模糊阈值漂移与正槛刹车治理"));
 
-    let canon04 = example_path("canon_04_alignment_shengsheng.gwen");
+    let canon05 = example_path("canon/05_alignment_canon.gwen");
     let dong_json = run_cli_example(&[
         "dong",
-        canon04.to_str().unwrap(),
+        canon05.to_str().unwrap(),
         "--law",
         "渔步守账",
         "--drop",

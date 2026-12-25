@@ -7,21 +7,23 @@ import Dao.Core.Structure.SelfReferenceBoundary
 /-!
 # General Bridges: `canon/03_structure_canon.gwen` ↔ `Dao.Core.Structure.*`
 
-Six zero-axiom (`#[]`), bidirectionally transported (`direction = both`) bridges between the
+Five zero-axiom (`#[]`), bidirectionally transported (`direction = both`) bridges between the
 exported pure-`理` Structure Canon laws (`DAO-CANON-STRUCTURE`) and the canonical Lean spine:
 
-1. `全序斥交叉|canon_s_total_refutes_crossed_relations`
-   ↔ `Dao.Core.Structure.OrderAndCycles.totalRefutesCrossedRelations`
-2. `全序安当且仅当巢|canon_s_total_safe_iff_nested`
+1. `全序安当且仅当巢|canon_s_total_safe_iff_nested`
    ↔ `Dao.Core.Structure.OrderAndCycles.totalSafeIffNested`
-3. `图册全截当且仅当两两洽|canon_s_global_iff_pairwise_agree`
+2. `图册全截当且仅当两两洽|canon_s_global_iff_pairwise_agree`
    ↔ `Dao.Core.Structure.HorizonAtlas.HorizonAtlas.globalIffPairwiseAgree`
-4. `被动闭当且仅当纤函|canon_s_passive_closed_iff_fiber_functional`
+3. `被动闭当且仅当纤函|canon_s_passive_closed_iff_fiber_functional`
    ↔ `Dao.Core.Structure.SurgicalIntervention.passiveClosedIffFiberFunctional`
-5. `全局动商当且仅当纤洽|canon_s_global_action_quotient_iff_fiber_consistent`
+4. `全局动商当且仅当纤洽|canon_s_global_action_quotient_iff_fiber_consistent`
    ↔ `Dao.Core.Structure.SurgicalIntervention.globalActionQuotientIffFiberConsistent`
-6. `全自真谓不可能|canon_s_no_total_self_truth_predicate`
+5. `全自真谓不可能|canon_s_no_total_self_truth_predicate`
    ↔ `Dao.Core.Structure.SelfReferenceBoundary.noTotalSelfTruthPredicate`
+
+(The sixth flagship law, `全序斥交叉|canon_s_total_refutes_crossed_relations`
+↔ `Dao.Core.Structure.OrderAndCycles.totalRefutesCrossedRelations`, is bridged declaratively in
+`wen/bridges/general/StructureCanonBridge.lean` via `synth_bridge.py`.)
 
 Note on `扭全纯斥全截|canon_s_twist_holonomy_refutes_global_section`:
 `Dao.Core.Structure.HorizonAtlas.twistHolonomyRefutesGlobalSection` takes a `Type (max u v w)`
@@ -43,305 +45,7 @@ open WenBridges.General
 
 universe u v w
 
-/-! ## 1. `全序斥交叉|canon_s_total_refutes_crossed_relations` ↔ `totalRefutesCrossedRelations` -/
-
-namespace TotalRefutesCrossedBridge
-
-open WenCone.canon_s_total_refutes_crossed_relations
-
-theorem falseIff : DaoliKernelV2Export.False ↔ False :=
-  ⟨fun h => DaoliKernelV2Export.False.rec (motive := fun _ => False) h,
-   fun h => False.rec (motive := fun _ => DaoliKernelV2Export.False) h⟩
-
-theorem notIff (p : Prop) : DaoliKernelV2Export.Not p ↔ ¬ p :=
-  ⟨fun h hp => falseIff.mp (h hp),
-   fun h hp => falseIff.mpr (h hp)⟩
-
-theorem orIff (a b : Prop) : DaoliKernelV2Export.Or a b ↔ (a ∨ b) :=
-  ⟨fun h => DaoliKernelV2Export.Or.rec (motive := fun _ => a ∨ b)
-     (fun ha => Or.inl ha) (fun hb => Or.inr hb) h,
-   fun h => Or.rec (motive := fun _ => DaoliKernelV2Export.Or a b)
-     (fun ha => DaoliKernelV2Export.Or.inl a b ha)
-     (fun hb => DaoliKernelV2Export.Or.inr a b hb) h⟩
-
-def dataBridges : List (Lean.Name × Lean.Name × Lean.Name) := [
-  (``DaoliKernelV2Export.False, ``False, ``falseIff),
-  (``DaoliKernelV2Export.Not, ``Not, ``notIff),
-  (``DaoliKernelV2Export.Or, ``Or, ``orIff)]
-
-namespace WenEntry
-
-def hTotal (S : Type v) (le : S → S → Prop) : Prop :=
-  ∀ (x : S) (y : S), DaoliKernelV2Export.Or (le x y) (le y x)
-
-def hCA (C : Type u) (S : Type v) (live : C → S → Prop) (c : C) (a : S) : Prop :=
-  live c a
-
-def hCnB (C : Type u) (S : Type v) (live : C → S → Prop) (c : C) (b : S) : Prop :=
-  DaoliKernelV2Export.Not (live c b)
-
-def hDB (C : Type u) (S : Type v) (live : C → S → Prop) (d : C) (b : S) : Prop :=
-  live d b
-
-def hDnA (C : Type u) (S : Type v) (live : C → S → Prop) (d : C) (a : S) : Prop :=
-  DaoliKernelV2Export.Not (live d a)
-
-def conclusion (C : Type u) (S : Type v) (live : C → S → Prop) (le : S → S → Prop) : Prop :=
-  DaoliKernelV2Export.Not (∀ (x : S) (y : S), le x y → ∀ (ctx : C), live ctx x → live ctx y)
-
-end WenEntry
-
-set_option linter.unusedVariables false in
-def WenStatement.{w1, w2} : Prop :=
-  ∀ (C : Type w1) (S : Type w2)
-    (live : C → S → Prop) (le : S → S → Prop)
-    (hTotal : WenEntry.hTotal S le)
-    (c : C) (d : C) (a : S) (b : S)
-    (hCA : WenEntry.hCA C S live c a)
-    (hCnB : WenEntry.hCnB C S live c b)
-    (hDB : WenEntry.hDB C S live d b)
-    (hDnA : WenEntry.hDnA C S live d a),
-    WenEntry.conclusion C S live le
-
-theorem wenStatementIsExport : WenStatement.{u, v} :=
-  @DaoliKernelV2Export.canon_s_total_refutes_crossed_relations
-
-namespace DaoEntry
-
-def hTotal {S : Type v} (le : S → S → Prop) : Prop :=
-  ∀ x y, le x y ∨ le y x
-
-def hCA {C : Type u} {S : Type v} (live : C → S → Prop) (c : C) (a : S) : Prop :=
-  live c a
-
-def hCnB {C : Type u} {S : Type v} (live : C → S → Prop) (c : C) (b : S) : Prop :=
-  ¬ live c b
-
-def hDB {C : Type u} {S : Type v} (live : C → S → Prop) (d : C) (b : S) : Prop :=
-  live d b
-
-def hDnA {C : Type u} {S : Type v} (live : C → S → Prop) (d : C) (a : S) : Prop :=
-  ¬ live d a
-
-def conclusion {C : Type u} {S : Type v} (live : C → S → Prop) (le : S → S → Prop) : Prop :=
-  ¬ (∀ x y, le x y → ∀ ctx, live ctx x → live ctx y)
-
-end DaoEntry
-
-set_option linter.unusedVariables false in
-def DaoStatement.{w1, w2} : Prop :=
-  ∀ {C : Type w1} {S : Type w2}
-    (live : C → S → Prop) (le : S → S → Prop)
-    (hTotal : DaoEntry.hTotal le)
-    {c d : C} {a b : S}
-    (hCA : DaoEntry.hCA live c a)
-    (hCnB : DaoEntry.hCnB live c b)
-    (hDB : DaoEntry.hDB live d b)
-    (hDnA : DaoEntry.hDnA live d a),
-    DaoEntry.conclusion live le
-
-theorem daoStatementIsDao : DaoStatement.{u, v} :=
-  @Dao.Core.Structure.OrderAndCycles.totalRefutesCrossedRelations
-
-section Substitutions
-set_option linter.unusedVariables false
-
-def sigmaC (C : Type u) (S : Type v) (live : C → S → Prop) (le : S → S → Prop)
-    (hTotal : WenEntry.hTotal S le) (c d : C) (a b : S)
-    (hCA : WenEntry.hCA C S live c a) (hCnB : WenEntry.hCnB C S live c b)
-    (hDB : WenEntry.hDB C S live d b) (hDnA : WenEntry.hDnA C S live d a) : Type u := C
-
-def sigmaS (C : Type u) (S : Type v) (live : C → S → Prop) (le : S → S → Prop)
-    (hTotal : WenEntry.hTotal S le) (c d : C) (a b : S)
-    (hCA : WenEntry.hCA C S live c a) (hCnB : WenEntry.hCnB C S live c b)
-    (hDB : WenEntry.hDB C S live d b) (hDnA : WenEntry.hDnA C S live d a) : Type v := S
-
-def sigmaLive (C : Type u) (S : Type v) (live : C → S → Prop) (le : S → S → Prop)
-    (hTotal : WenEntry.hTotal S le) (c d : C) (a b : S)
-    (hCA : WenEntry.hCA C S live c a) (hCnB : WenEntry.hCnB C S live c b)
-    (hDB : WenEntry.hDB C S live d b) (hDnA : WenEntry.hDnA C S live d a) : C → S → Prop := live
-
-def sigmaLe (C : Type u) (S : Type v) (live : C → S → Prop) (le : S → S → Prop)
-    (hTotal : WenEntry.hTotal S le) (c d : C) (a b : S)
-    (hCA : WenEntry.hCA C S live c a) (hCnB : WenEntry.hCnB C S live c b)
-    (hDB : WenEntry.hDB C S live d b) (hDnA : WenEntry.hDnA C S live d a) : S → S → Prop := le
-
-def sigmaSmallC (C : Type u) (S : Type v) (live : C → S → Prop) (le : S → S → Prop)
-    (hTotal : WenEntry.hTotal S le) (c d : C) (a b : S)
-    (hCA : WenEntry.hCA C S live c a) (hCnB : WenEntry.hCnB C S live c b)
-    (hDB : WenEntry.hDB C S live d b) (hDnA : WenEntry.hDnA C S live d a) : C := c
-
-def sigmaSmallD (C : Type u) (S : Type v) (live : C → S → Prop) (le : S → S → Prop)
-    (hTotal : WenEntry.hTotal S le) (c d : C) (a b : S)
-    (hCA : WenEntry.hCA C S live c a) (hCnB : WenEntry.hCnB C S live c b)
-    (hDB : WenEntry.hDB C S live d b) (hDnA : WenEntry.hDnA C S live d a) : C := d
-
-def sigmaSmallA (C : Type u) (S : Type v) (live : C → S → Prop) (le : S → S → Prop)
-    (hTotal : WenEntry.hTotal S le) (c d : C) (a b : S)
-    (hCA : WenEntry.hCA C S live c a) (hCnB : WenEntry.hCnB C S live c b)
-    (hDB : WenEntry.hDB C S live d b) (hDnA : WenEntry.hDnA C S live d a) : S := a
-
-def sigmaSmallB (C : Type u) (S : Type v) (live : C → S → Prop) (le : S → S → Prop)
-    (hTotal : WenEntry.hTotal S le) (c d : C) (a b : S)
-    (hCA : WenEntry.hCA C S live c a) (hCnB : WenEntry.hCnB C S live c b)
-    (hDB : WenEntry.hDB C S live d b) (hDnA : WenEntry.hDnA C S live d a) : S := b
-
-theorem hTotalGlue (C : Type u) (S : Type v) (live : C → S → Prop) (le : S → S → Prop)
-    (hTotal : WenEntry.hTotal S le) (c d : C) (a b : S)
-    (hCA : WenEntry.hCA C S live c a) (hCnB : WenEntry.hCnB C S live c b)
-    (hDB : WenEntry.hDB C S live d b) (hDnA : WenEntry.hDnA C S live d a) :
-    DaoEntry.hTotal (sigmaLe C S live le hTotal c d a b hCA hCnB hDB hDnA) :=
-  fun x y => (orIff _ _).mp (hTotal x y)
-
-theorem hCAGlue (C : Type u) (S : Type v) (live : C → S → Prop) (le : S → S → Prop)
-    (hTotal : WenEntry.hTotal S le) (c d : C) (a b : S)
-    (hCA : WenEntry.hCA C S live c a) (hCnB : WenEntry.hCnB C S live c b)
-    (hDB : WenEntry.hDB C S live d b) (hDnA : WenEntry.hDnA C S live d a) :
-    DaoEntry.hCA
-      (sigmaLive C S live le hTotal c d a b hCA hCnB hDB hDnA)
-      (sigmaSmallC C S live le hTotal c d a b hCA hCnB hDB hDnA)
-      (sigmaSmallA C S live le hTotal c d a b hCA hCnB hDB hDnA) :=
-  hCA
-
-theorem hCnBGlue (C : Type u) (S : Type v) (live : C → S → Prop) (le : S → S → Prop)
-    (hTotal : WenEntry.hTotal S le) (c d : C) (a b : S)
-    (hCA : WenEntry.hCA C S live c a) (hCnB : WenEntry.hCnB C S live c b)
-    (hDB : WenEntry.hDB C S live d b) (hDnA : WenEntry.hDnA C S live d a) :
-    DaoEntry.hCnB
-      (sigmaLive C S live le hTotal c d a b hCA hCnB hDB hDnA)
-      (sigmaSmallC C S live le hTotal c d a b hCA hCnB hDB hDnA)
-      (sigmaSmallB C S live le hTotal c d a b hCA hCnB hDB hDnA) :=
-  (notIff _).mp hCnB
-
-theorem hDBGlue (C : Type u) (S : Type v) (live : C → S → Prop) (le : S → S → Prop)
-    (hTotal : WenEntry.hTotal S le) (c d : C) (a b : S)
-    (hCA : WenEntry.hCA C S live c a) (hCnB : WenEntry.hCnB C S live c b)
-    (hDB : WenEntry.hDB C S live d b) (hDnA : WenEntry.hDnA C S live d a) :
-    DaoEntry.hDB
-      (sigmaLive C S live le hTotal c d a b hCA hCnB hDB hDnA)
-      (sigmaSmallD C S live le hTotal c d a b hCA hCnB hDB hDnA)
-      (sigmaSmallB C S live le hTotal c d a b hCA hCnB hDB hDnA) :=
-  hDB
-
-theorem hDnAGlue (C : Type u) (S : Type v) (live : C → S → Prop) (le : S → S → Prop)
-    (hTotal : WenEntry.hTotal S le) (c d : C) (a b : S)
-    (hCA : WenEntry.hCA C S live c a) (hCnB : WenEntry.hCnB C S live c b)
-    (hDB : WenEntry.hDB C S live d b) (hDnA : WenEntry.hDnA C S live d a) :
-    DaoEntry.hDnA
-      (sigmaLive C S live le hTotal c d a b hCA hCnB hDB hDnA)
-      (sigmaSmallD C S live le hTotal c d a b hCA hCnB hDB hDnA)
-      (sigmaSmallA C S live le hTotal c d a b hCA hCnB hDB hDnA) :=
-  (notIff _).mp hDnA
-
-theorem conclusionGlue (C : Type u) (S : Type v) (live : C → S → Prop) (le : S → S → Prop)
-    (hTotal : WenEntry.hTotal S le) (c d : C) (a b : S)
-    (hCA : WenEntry.hCA C S live c a) (hCnB : WenEntry.hCnB C S live c b)
-    (hDB : WenEntry.hDB C S live d b) (hDnA : WenEntry.hDnA C S live d a)
-    (hDao : DaoEntry.conclusion
-      (sigmaLive C S live le hTotal c d a b hCA hCnB hDB hDnA)
-      (sigmaLe C S live le hTotal c d a b hCA hCnB hDB hDnA)) :
-    WenEntry.conclusion C S live le :=
-  (notIff _).mpr hDao
-
-end Substitutions
-
-theorem wenFromDao : WenStatement.{u, v} :=
-  fun C S live le hTotal c d a b hCA hCnB hDB hDnA =>
-    conclusionGlue C S live le hTotal c d a b hCA hCnB hDB hDnA
-      (@Dao.Core.Structure.OrderAndCycles.totalRefutesCrossedRelations
-        (sigmaC C S live le hTotal c d a b hCA hCnB hDB hDnA)
-        (sigmaS C S live le hTotal c d a b hCA hCnB hDB hDnA)
-        (sigmaLive C S live le hTotal c d a b hCA hCnB hDB hDnA)
-        (sigmaLe C S live le hTotal c d a b hCA hCnB hDB hDnA)
-        (hTotalGlue C S live le hTotal c d a b hCA hCnB hDB hDnA)
-        (sigmaSmallC C S live le hTotal c d a b hCA hCnB hDB hDnA)
-        (sigmaSmallD C S live le hTotal c d a b hCA hCnB hDB hDnA)
-        (sigmaSmallA C S live le hTotal c d a b hCA hCnB hDB hDnA)
-        (sigmaSmallB C S live le hTotal c d a b hCA hCnB hDB hDnA)
-        (hCAGlue C S live le hTotal c d a b hCA hCnB hDB hDnA)
-        (hCnBGlue C S live le hTotal c d a b hCA hCnB hDB hDnA)
-        (hDBGlue C S live le hTotal c d a b hCA hCnB hDB hDnA)
-        (hDnAGlue C S live le hTotal c d a b hCA hCnB hDB hDnA))
-
-theorem daoFromWen : DaoStatement.{u, v} :=
-  fun {C S} live le hTotal {c d a b} hCA hCnB hDB hDnA =>
-    (notIff _).mp
-      (DaoliKernelV2Export.canon_s_total_refutes_crossed_relations
-        C S live le
-        (fun x y => (orIff _ _).mpr (hTotal x y))
-        c d a b hCA
-        ((notIff _).mpr hCnB)
-        hDB
-        ((notIff _).mpr hDnA))
-
-def spec : Guard.Spec where
-  id := "canon_s_total_refutes_crossed_relations"
-  wenZh := "全序斥交叉"
-  wenEn := "canon_s_total_refutes_crossed_relations"
-  wenUnit := "DAO-CANON-STRUCTURE"
-  wenFile := "wen/examples/general/canon/03_structure_canon.gwen"
-  wenThm := ``DaoliKernelV2Export.canon_s_total_refutes_crossed_relations
-  daoThm := ``Dao.Core.Structure.OrderAndCycles.totalRefutesCrossedRelations
-  daoFile := "formal/Dao/Core/Structure/OrderAndCycles.lean"
-  wenStatement := ``WenStatement
-  daoStatement := ``DaoStatement
-  wenStatementIsExport := ``wenStatementIsExport
-  daoStatementIsDao := ``daoStatementIsDao
-  dataBridges := dataBridges
-  helpers := []
-  wenFromDao := ``wenFromDao
-  daoFromWen := ``daoFromWen
-  grade := "c"
-  relation := "instance"
-  specialised := "direct logical connective isomorphism (False/Not/Or) across identical 13-binder telescope (bidirectional)"
-  wenSide := [
-    { sort := "carrier", index := 0, name := "C" },
-    { sort := "carrier", index := 1, name := "S" },
-    { sort := "carrier", index := 2, name := "live" },
-    { sort := "carrier", index := 3, name := "le" },
-    { sort := "premise", index := 4, name := "hTotal", entry := ``WenEntry.hTotal },
-    { sort := "carrier", index := 5, name := "c" },
-    { sort := "carrier", index := 6, name := "d" },
-    { sort := "carrier", index := 7, name := "a" },
-    { sort := "carrier", index := 8, name := "b" },
-    { sort := "premise", index := 9, name := "hCA", entry := ``WenEntry.hCA },
-    { sort := "premise", index := 10, name := "hCnB", entry := ``WenEntry.hCnB },
-    { sort := "premise", index := 11, name := "hDB", entry := ``WenEntry.hDB },
-    { sort := "premise", index := 12, name := "hDnA", entry := ``WenEntry.hDnA },
-    { sort := "conclusion", index := 13, name := "conclusion", entry := ``WenEntry.conclusion }]
-  daoSide := [
-    { sort := "carrier", index := 0, name := "C", glue := ``sigmaC },
-    { sort := "carrier", index := 1, name := "S", glue := ``sigmaS },
-    { sort := "carrier", index := 2, name := "live", glue := ``sigmaLive },
-    { sort := "carrier", index := 3, name := "le", glue := ``sigmaLe },
-    { sort := "premise", index := 4, name := "hTotal", entry := ``DaoEntry.hTotal, glue := ``hTotalGlue },
-    { sort := "carrier", index := 5, name := "c", glue := ``sigmaSmallC },
-    { sort := "carrier", index := 6, name := "d", glue := ``sigmaSmallD },
-    { sort := "carrier", index := 7, name := "a", glue := ``sigmaSmallA },
-    { sort := "carrier", index := 8, name := "b", glue := ``sigmaSmallB },
-    { sort := "premise", index := 9, name := "hCA", entry := ``DaoEntry.hCA, glue := ``hCAGlue },
-    { sort := "premise", index := 10, name := "hCnB", entry := ``DaoEntry.hCnB, glue := ``hCnBGlue },
-    { sort := "premise", index := 11, name := "hDB", entry := ``DaoEntry.hDB, glue := ``hDBGlue },
-    { sort := "premise", index := 12, name := "hDnA", entry := ``DaoEntry.hDnA, glue := ``hDnAGlue },
-    { sort := "conclusion", index := 13, name := "conclusion",
-      entry := ``DaoEntry.conclusion, glue := ``conclusionGlue }]
-
-#eval Guard.run spec `WenBridges.General.CanonStructure.TotalRefutesCrossedBridge
-
-#print axioms wenStatementIsExport
-#print axioms daoStatementIsDao
-#print axioms hTotalGlue
-#print axioms hCAGlue
-#print axioms hCnBGlue
-#print axioms hDBGlue
-#print axioms hDnAGlue
-#print axioms conclusionGlue
-#print axioms wenFromDao
-#print axioms daoFromWen
-
-end TotalRefutesCrossedBridge
-
-/-! ## 2. `全序安当且仅当巢|canon_s_total_safe_iff_nested` ↔ `totalSafeIffNested` -/
+/-! ## 1. `全序安当且仅当巢|canon_s_total_safe_iff_nested` ↔ `totalSafeIffNested` -/
 
 namespace TotalSafeIffNestedBridge
 
@@ -548,7 +252,7 @@ def spec : Guard.Spec where
 
 end TotalSafeIffNestedBridge
 
-/-! ## 3. `图册全截当且仅当两两洽|canon_s_global_iff_pairwise_agree` ↔ `HorizonAtlas.globalIffPairwiseAgree` -/
+/-! ## 2. `图册全截当且仅当两两洽|canon_s_global_iff_pairwise_agree` ↔ `HorizonAtlas.globalIffPairwiseAgree` -/
 
 namespace GlobalIffPairwiseAgreeBridge
 
@@ -849,7 +553,7 @@ def spec : Guard.Spec where
 
 end GlobalIffPairwiseAgreeBridge
 
-/-! ## 4. `被动闭当且仅当纤函|canon_s_passive_closed_iff_fiber_functional` ↔ `passiveClosedIffFiberFunctional` -/
+/-! ## 3. `被动闭当且仅当纤函|canon_s_passive_closed_iff_fiber_functional` ↔ `passiveClosedIffFiberFunctional` -/
 
 namespace PassiveClosedIffFiberFunctionalBridge
 
@@ -1048,7 +752,7 @@ def spec : Guard.Spec where
 
 end PassiveClosedIffFiberFunctionalBridge
 
-/-! ## 5. `全局动商当且仅当纤洽|canon_s_global_action_quotient_iff_fiber_consistent` ↔ `globalActionQuotientIffFiberConsistent` -/
+/-! ## 4. `全局动商当且仅当纤洽|canon_s_global_action_quotient_iff_fiber_consistent` ↔ `globalActionQuotientIffFiberConsistent` -/
 
 namespace GlobalActionQuotientIffFiberConsistentBridge
 
@@ -1276,7 +980,7 @@ def spec : Guard.Spec where
 
 end GlobalActionQuotientIffFiberConsistentBridge
 
-/-! ## 6. `全自真谓不可能|canon_s_no_total_self_truth_predicate` ↔ `noTotalSelfTruthPredicate` -/
+/-! ## 5. `全自真谓不可能|canon_s_no_total_self_truth_predicate` ↔ `noTotalSelfTruthPredicate` -/
 
 namespace NoTotalSelfTruthPredicateBridge
 

@@ -1545,6 +1545,11 @@ fn regression_meta_corpus_gwen_files_pure_li_and_dual_edition() {
             include_str!("../../../examples/general/canon/05_alignment_canon.gwen"),
         ),
         (
+            "canon/06_shengsheng_boundary.gwen",
+            1,
+            include_str!("../../../examples/general/canon/06_shengsheng_boundary.gwen"),
+        ),
+        (
             "ideal_wen_prelude.gwen",
             1,
             include_str!("../../../examples/general/ideal_wen_prelude.gwen"),
@@ -1553,26 +1558,6 @@ fn regression_meta_corpus_gwen_files_pure_li_and_dual_edition() {
             "ideal_wen_scale_drift.gwen",
             1,
             include_str!("../../../examples/general/ideal_wen_scale_drift.gwen"),
-        ),
-        (
-            "canon_01_kernel_laws.gwen",
-            1,
-            include_str!("../../../examples/general/canon_01_kernel_laws.gwen"),
-        ),
-        (
-            "canon_02_dissipation_laws.gwen",
-            1,
-            include_str!("../../../examples/general/canon_02_dissipation_laws.gwen"),
-        ),
-        (
-            "canon_03_structure_comm.gwen",
-            1,
-            include_str!("../../../examples/general/canon_03_structure_comm.gwen"),
-        ),
-        (
-            "canon_04_alignment_shengsheng.gwen",
-            1,
-            include_str!("../../../examples/general/canon_04_alignment_shengsheng.gwen"),
         ),
         (
             "shi_intervention.gwen",

@@ -281,6 +281,20 @@
           拆 (room o o' hEligO hEligO' c hc hLt) 得 (o'', hEligO'', hExc);
           hUnbeaten o'' hEligO'' (rising o o'' hExc))。
 
+// 读出判（纤维分裂直接推翻读出器；读出当且仅同纤之直接负向推论）
+律曰 读出判|ck_split_refutes_reads_off 设阶 u v
+  (S1 : Type u) (S2 : Type v) (proj : S1 → S2) (P : S1 → 理境)
+  (hSplit : (@ 纤裂 u v) S1 S2 proj P) :
+  ¬ (∃ (d : S2 → 理境), ∀ (s : S1), P s ↔ d (proj s))
+  证 :=
+    λ (hRead : ∃ (d : S2 → 理境), ∀ (s : S1), P s ↔ d (proj s)) =>
+      拆 hRead 得 (d, hd);
+      拆 hSplit 得 (x, y, hEq, hx, hny);
+      hny
+        (合右 (P y → d (proj y)) (d (proj y) → P y) (hd y)
+          ((@ 同延 (升 v)) S2 d (proj x) (proj y) hEq
+            (合左 (P x → d (proj x)) (d (proj x) → P x) (hd x) hx)))。
+
 // ============================================================================
 // 第二篇：展与映（Unfolding）
 // 一动而成轨。若投影 q 在单步层面兼备「保步」与「升步」，则其在任意有限
@@ -797,6 +811,18 @@
                     拆 hstep 得 (a, hxy);
                     hInv x a y hxy hx))
               hKs)))。
+
+// 核大极最大（余归纳原理：任一后定点皆含于最大定点）
+律曰 核大极最大|ck_gfp_greatest 设阶 u
+  (S : Type u) (F : (S → 理境) → (S → 理境)) (K : S → 理境)
+  (hPost : (@ 后定点 u) S F K) :
+  ∀ (x : S), K x → (@ 最大定点 u) S F x
+  证 :=
+    λ (x : S) (hx : K x) =>
+      (@ 有立 (升 u)) (S → 理境)
+        (λ (K0 : S → 理境) => (@ 后定点 u) S F K0 ∧ K0 x)
+        K
+        (合立 ((@ 后定点 u) S F K) (K x) hPost hx)。
 
 // ============================================================================
 // 第四篇：续与交（Continuation & Handoff）
@@ -1334,6 +1360,60 @@
          (hPath : (@ 达 u u) ((@ 域 u) S) ((@ 积 u u) D A) ((@ 交史 u) S D A O L) start X) =>
         (@ 覆得传移 u) S D A B O M L R start hCovAll X hPath)。
 
+// --- 续接分岔见证（Continuation 边界反例） ---
+// 三态模型：甲始与乙始在空词即时观 `现观` 上完全同值（均为真然），
+// 但在后续动作 `续步` 之后，甲始保持安全、乙始转入终危，故只看现观无精确判定器。
+立型 续态|CkContState 归 续态归|CkContState.rec : Type 0
+  | 构 甲始|CkContState.sA : 续态
+  | 构 乙始|CkContState.sB : 续态
+  | 构 终危|CkContState.bad : 续态。
+
+定义 续步|ck_cont_step (s : 续态) : 续态 :=
+  析 s 归 (λ (_ : 续态) => 续态) {
+    | 甲始 () => 甲始
+    | 乙始 () => 终危
+    | 终危 () => 终危
+  }。
+
+定义 现观|ck_cont_now (s : 续态) : 然否 :=
+  析 s 归 (λ (_ : 续态) => 然否) {
+    | 甲始 () => 真然
+    | 乙始 () => 真然
+    | 终危 () => 假然
+  }。
+
+定义 续安|CkContSafeNext (s : 续态) : 理境 :=
+  现观 (续步 s) = 真然。
+
+律曰 续接分岔见证|ck_continuation_handoff_split_witness :
+  (现观 甲始 = 现观 乙始) ∧
+  ((续安 甲始) ∧
+   ((¬ (续安 乙始)) ∧
+    (¬ (∃ (clf : 然否 → 理境), ∀ (s : 续态), 续安 s ↔ clf (现观 s)))))
+  证 :=
+    合立
+      (现观 甲始 = 现观 乙始)
+      ((续安 甲始) ∧
+       ((¬ (续安 乙始)) ∧
+        (¬ (∃ (clf : 然否 → 理境), ∀ (s : 续态), 续安 s ↔ clf (现观 s)))))
+      (同反(真然))
+      (合立
+        (续安 甲始)
+        ((¬ (续安 乙始)) ∧
+         (¬ (∃ (clf : 然否 → 理境), ∀ (s : 续态), 续安 s ↔ clf (现观 s))))
+        (同反(真然))
+        (合立
+          (¬ (续安 乙始))
+          (¬ (∃ (clf : 然否 → 理境), ∀ (s : 续态), 续安 s ↔ clf (现观 s)))
+          (λ (h : 假然 = 真然) => 真异假 (同对(h)))
+          (λ (hCert : ∃ (clf : 然否 → 理境), ∀ (s : 续态), 续安 s ↔ clf (现观 s)) =>
+            拆 hCert 得 (clf, hClf);
+            (λ (hBad : 假然 = 真然) => 真异假 (同对(hBad)))
+              (合右 (续安 乙始 → clf (现观 乙始)) (clf (现观 乙始) → 续安 乙始) (hClf 乙始)
+                (同延(clf, 同反(真然),
+                  合左 (续安 甲始 → clf (现观 甲始)) (clf (现观 甲始) → 续安 甲始)
+                    (hClf 甲始) (同反(真然))))))))。
+
 // ============================================================================
 // 第五篇：界与限（Boundaries & FiniteLog：验 ⊭ 与 独 ⊭）
 // 模世之界（验 ⊭）：仅凭有限前缀之判据必闭于前缀等价，故于前缀分裂处，
@@ -1383,6 +1463,37 @@
   证 :=
     λ (hdv : law d v) =>
       fails (entails d v0 (ind d v v0 hdv))。
+
+// 带容许域 D 的前缀分裂纵险包装（对应 FiniteLog.splitPassesBad）
+定义 核前缀裂|CkPrefixSplit 设阶 u v
+  (Tr : Type u) (Q : Type v) (prefixOf : 数 → Tr → Q)
+  (D : Tr → 理境) (Safe : Tr → 理境) (T : 数) : 理境 :=
+  ∃ (g : Tr) (b : Tr),
+    D g ∧ (D b ∧ ((prefixOf T g = prefixOf T b) ∧ (Safe g ∧ (¬ (Safe b)))))。
+
+定义 核无误警报|CkSoundAlarm 设阶 u v
+  (Tr : Type u) (Q : Type v) (prefixOf : 数 → Tr → Q)
+  (D : Tr → 理境) (Safe : Tr → 理境) (T : 数) (alarm : Q → 然否) : 理境 :=
+  ∀ (x : Tr), D x → Safe x → alarm (prefixOf T x) = 假然。
+
+律曰 验不推常|ck_prefix_split_leaks_bad 设阶 u v
+  (Tr : Type u) (Q : Type v) (prefixOf : 数 → Tr → Q)
+  (D : Tr → 理境) (Safe : Tr → 理境) (T : 数)
+  (hSplit : (@ 核前缀裂 u v) Tr Q prefixOf D Safe T)
+  (alarm : Q → 然否)
+  (hSound : (@ 核无误警报 u v) Tr Q prefixOf D Safe T alarm) :
+  ∃ (b : Tr), D b ∧ ((¬ (Safe b)) ∧ (alarm (prefixOf T b) = 假然))
+  证 :=
+    拆 hSplit 得 (g, b, hg, hb, hEq, hSafe, hBad);
+    (@ 有立 (升 u)) Tr
+      (λ (b0 : Tr) => D b0 ∧ ((¬ (Safe b0)) ∧ (alarm (prefixOf T b0) = 假然)))
+      b
+      (合立 (D b) ((¬ (Safe b)) ∧ (alarm (prefixOf T b) = 假然))
+        hb
+        (合立 (¬ (Safe b)) (alarm (prefixOf T b) = 假然)
+          hBad
+          ((@ 同延 (升 v)) Q (λ (q : Q) => alarm q = 假然)
+            (prefixOf T g) (prefixOf T b) hEq (hSound g hg hSafe))))。
 
 // ============================================================================
 // 第六篇：展与开（Openness）
@@ -1454,6 +1565,46 @@
         (@ 言 u v) A B same (phi n) g) =>
       (@ 隙不可言 u v) A B same f moves (phi n)
         (back ((@ 隙 u v) A B f (phi n)) hLater)。
+
+// 命题特化：任何 A-索引谓词族都不能说出自身的否定对角谓词
+律曰 非无定点|ck_moves_not : (@ 移 0) 理境 (λ (P : 理境) (Q : 理境) => P ↔ Q) 非
+  证 :=
+    λ (P : 理境) (h : P ↔ (¬ P)) =>
+      拆 h 得 (hLR, hRL);
+      (λ (np : ¬ P) => np (hRL np)) (λ (p : P) => hLR p p)。
+
+// 构造性算术加继不归：任意 k、n，k + (n + 1) ≠ k
+律曰 加继不归|canon_k_add_succ_ne_self (k : 数) (n : 数) :
+  ¬ (数加 k (数继 n) = k)
+  证 :=
+    λ (h : 数加 k (数继 n) = k) =>
+      继不自逾 k
+        (逾传 (数继 k) (数继 (数加 k n)) k
+          (继保逾 k (数加 k n) (逾加右 k n))
+          (等得逾 (数继 (数加 k n)) k
+            (同传(同对(加继右 k n), h))))。
+
+// 一般多步保域引理：展开序列沿任意 k 步保持旧言
+律曰 核展开保域|ck_unfolds_keeps_on 设阶 u v
+  (A : Type u) (B : Type v) (same : B → B → 理境) (f : B → B)
+  (phi : 数 → A → A → B)
+  (hU : (@ 展序列 u v) A B same f phi)
+  (g : A → B) (n : 数) (k : 数) :
+  (@ 言 u v) A B same (phi n) g → (@ 言 u v) A B same (phi (数加 n k)) g
+  证 :=
+    拆 hU 得 (hKeeps, _hChases);
+    (@ 数归 0)
+      (λ (j : 数) =>
+        (@ 言 u v) A B same (phi n) g → (@ 言 u v) A B same (phi (数加 n j)) g)
+      (λ (h : (@ 言 u v) A B same (phi n) g) =>
+        同延(λ (m : 数) => (@ 言 u v) A B same (phi m) g,
+          同对(加零右 n), h))
+      (λ (j : 数)
+         (ih : (@ 言 u v) A B same (phi n) g → (@ 言 u v) A B same (phi (数加 n j)) g)
+         (h : (@ 言 u v) A B same (phi n) g) =>
+        同延(λ (m : 数) => (@ 言 u v) A B same (phi m) g,
+          同对(加继右 n j), hKeeps (数加 n j) g (ih h)))
+      k。
 
 // ============================================================================
 // 第七篇（反例字一）：两点纤裂破闭证
@@ -1550,6 +1701,25 @@
                 偏值目标 hEnt 假然
                 (λ (h : 假然 = 真然) => 真异假 (同对(h)))
                 一元立 真然 真立))))。
+
+// 必要性反例：若撤去 `参独`（动力学与价值耦合），则可推出目标（对应 independentNecessaryCountermodel）
+定义 耦律|ck_coupled_law (_u : 一元) (v : 然否) : 理境 := v = 真然。
+定义 耦标|CkCoupledTarget (v : 然否) : 理境 := v = 真然。
+
+律曰 耦律可推义反例|ck_coupled_law_entails_counterexample :
+  (耦律 一元立 真然) ∧
+  ((¬ (耦标 假然)) ∧
+   (∀ (d : 一元) (v : 然否), 耦律 d v → 耦标 v))
+  证 :=
+    合立
+      (耦律 一元立 真然)
+      ((¬ (耦标 假然)) ∧ (∀ (d : 一元) (v : 然否), 耦律 d v → 耦标 v))
+      (同反(真然))
+      (合立
+        (¬ (耦标 假然))
+        (∀ (d : 一元) (v : 然否), 耦律 d v → 耦标 v)
+        (λ (h : 假然 = 真然) => 真异假 (同对(h)))
+        (λ (_d : 一元) (_v : 然否) (h : _v = 真然) => h))。
 
 // ============================================================================
 // 第九篇（反例字三）：有限前缀分裂纵放无误警报（验 ⊭）

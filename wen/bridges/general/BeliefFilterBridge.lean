@@ -4,7 +4,7 @@ import Dao.Core.Kernel.BeliefFilter
 set_option genInjectivity false
 
 /-!
-# General Bridges: `canon_05_shengsheng_boundary.gwen` ↔ `Dao.Core.Kernel.BeliefFilter`
+# General Bridges: `canon/06_shengsheng_boundary.gwen` ↔ `Dao.Core.Kernel.BeliefFilter`
 
 Three strict zero-axiom (`#[]`), bidirectionally verified (`direction: both`, grade `c`)
 bridges connecting pure-`理` belief-filtering laws to `Dao.Core.Kernel.BeliefFilter`:
@@ -180,8 +180,8 @@ def spec : Guard.Spec where
   id := "bf_post_sub_iff_pre"
   wenZh := "信前推含即前件"
   wenEn := "bf_post_sub_iff_pre"
-  wenUnit := "DAO-CANON-05-SHENGSHENG-BOUNDARY"
-  wenFile := "wen/examples/general/canon_05_shengsheng_boundary.gwen"
+  wenUnit := "DAO-CANON-06-SHENGSHENG-BOUNDARY"
+  wenFile := "wen/examples/general/canon/06_shengsheng_boundary.gwen"
   wenThm := ``DaoliKernelV2Export.bf_post_sub_iff_pre
   daoThm := ``Dao.Core.Kernel.BeliefFilter.beliefForwardPostSubIffPre
   daoFile := "formal/Dao/Core/Kernel/BeliefFilter.lean"
@@ -439,8 +439,8 @@ def spec : Guard.Spec where
   id := "bf_history_lossless_iff"
   wenZh := "无损史充要"
   wenEn := "bf_history_lossless_iff"
-  wenUnit := "DAO-CANON-05-SHENGSHENG-BOUNDARY"
-  wenFile := "wen/examples/general/canon_05_shengsheng_boundary.gwen"
+  wenUnit := "DAO-CANON-06-SHENGSHENG-BOUNDARY"
+  wenFile := "wen/examples/general/canon/06_shengsheng_boundary.gwen"
   wenThm := ``DaoliKernelV2Export.bf_history_lossless_iff
   daoThm := ``Dao.Core.Kernel.BeliefFilter.historyLosslessIff
   daoFile := "formal/Dao/Core/Kernel/BeliefFilter.lean"
@@ -783,8 +783,8 @@ def spec : Guard.Spec where
   id := "bf_coarsest_probe_separates_split"
   wenZh := "最粗探针分分裂"
   wenEn := "bf_coarsest_probe_separates_split"
-  wenUnit := "DAO-CANON-05-SHENGSHENG-BOUNDARY"
-  wenFile := "wen/examples/general/canon_05_shengsheng_boundary.gwen"
+  wenUnit := "DAO-CANON-06-SHENGSHENG-BOUNDARY"
+  wenFile := "wen/examples/general/canon/06_shengsheng_boundary.gwen"
   wenThm := ``DaoliKernelV2Export.bf_coarsest_probe_separates_split
   daoThm := ``Dao.Core.Kernel.BeliefFilter.coarsestProbeSeparatesSplit
   daoFile := "formal/Dao/Core/Kernel/BeliefFilter.lean"
