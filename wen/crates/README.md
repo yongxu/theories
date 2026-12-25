@@ -29,7 +29,8 @@ Kept so that old results can be replayed. They take fixes and no new features.
 
 | Crate | Still used by |
 |---|---|
-| [`daoli-core`](daoli-core/src/lib.rs) | `daoli-seed`, for JSON; tests of `daoli-wen-skin` and `daoli-wen-dong`, for exact fractions |
+| [`daoli-core`](daoli-core/src/lib.rs) | `daoli-seed`, for JSON; tests of `daoli-wen-probe` and `daoli-wen-dong`, for exact fractions |
+| [`daoli-wen-probe`](daoli-wen-probe/src/lib.rs) | Runtime probes (`FocusStack`, `SitOpRoleFrame`, `GradableDriftTracker`, `SingleCharGrammarRegistry`), bounded 5-family finite-carrier counterexample synthesizer, and untrusted-oracle pure-`理` certifier (`#![no_std]` + `alloc`, zero floats, zero `unsafe`). Strictly one-way dependency on `daoli-wen-skin`; `daoli-smt`/`daoli-core` live only in `[dev-dependencies]`. In `[workspace].members` only (not `default-members`). |
 | [`daoli-wen-skin-legacy`](daoli-wen-skin-legacy/src/lib.rs) | Frozen bracketless classical signature skin (S0–S3), extracted from `daoli-wen-skin` with its own frozen snapshots of `tm.rs` and `engine.rs`. Used by `daoli-wen-dong` tests/examples (`read_ask_golden`, `read_ask`) and `classical_gates`. |
 | [`daoli-smt`](daoli-smt/src/lib.rs), [`daoli-smt-wasm`](daoli-smt-wasm/src/lib.rs) | The same tests; the old `sitop` command, which one study runs on every push |
 | [`daoli-cgg`](../cgg/daoli-cgg/src/lib.rs), [`daoli-cgg-wasm`](../cgg/daoli-cgg-wasm/src/lib.rs) | The same study |

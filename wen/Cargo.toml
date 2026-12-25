@@ -20,6 +20,7 @@ members = [
     "crates/daoli-wen-li",
     "crates/daoli-wen-skin",
     "crates/daoli-wen-skin-legacy",
+    "crates/daoli-wen-probe",
     "crates/daoli-wen-referee",
     "crates/daoli-wen-dong",
     "crates/daoli-wen-m0",

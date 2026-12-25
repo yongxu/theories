@@ -24,14 +24,11 @@
 //!    verification (`回填核对`)**.
 
 pub mod bundle;
-pub mod counterexample;
 pub mod elab_bridge;
-pub mod grammar_runtime;
 pub mod json;
 pub mod lexer;
 pub mod library;
 pub mod notation;
-pub mod oracle;
 pub mod parser;
 pub mod precedence;
 pub mod printer;
@@ -44,31 +41,12 @@ pub use bundle::{
     DerivedRuleSnapshot, EquivalenceVerdict, GeneralBundle, IndependentAuthorComparison,
     ReadingClass, ReadingEntry, ReadingReport, SplitObservationCheck, StatedThing, VerifiedChapter,
 };
-pub use counterexample::{
-    emit_gwen, emit_lean, search_with_stats, synthesize, synthesize_all, synthesize_with_max_n,
-    BrokenDiscreteNoetherWitness, CounterexampleFamily, LeakyCarrierExpansionWitness,
-    NonCommutingGeneratorsWitness, NonSymmetricMonoidOrbitWitness,
-    PrefixSplitMonitorFailureWitness, SearchBounds, SearchOutcome, SynthesizedCounterexample,
-    WitnessPayload, ALL_FAMILIES,
-};
 pub use elab_bridge::{DerivedRule, FillBackReport, GeneralError, GeneralSession, BOOTSTRAP_WENZ};
-pub use grammar_runtime::{
-    collect_bootstrap_names, emit_drift_witness_gwen, wenz_surface_keywords, CausalRole,
-    CollisionReport, CollisionSource, DriftFinding, DriftReport, DriftStatus, DriftStep, ExactRat,
-    ExcludedPragmaticScope, FocusEntry, FocusOrigin, FocusResolution, FocusStack, FrameValidation,
-    GradableDriftTracker, GradableVerdict, GrammarCollision, GrammarFamily, GrammarPrimitiveEntry,
-    RoleBinding, RoleSlotSpec, ScaleObservation, SingleCharGrammarRegistry, SitOpRoleFrame,
-    ThresholdBand, EXCLUDED_PRAGMATIC_SCOPES, GENERAL_PARSER_RESERVED_KEYWORDS,
-};
 pub use library::{library_index, replay_library, LibraryEntry, LibraryUnit, NATIVE_LIBRARY, PUBLIC_CHAPTERS};
 pub use lexer::{lex_general, GenTok, GenToken, LexError};
 pub use notation::{
     EqJustification, EqStep, Fixity, GenArm, GenBinder, GenLevel, GenTerm, MixfixPart,
     MixfixTemplate, NotationError, NotationSnapshot, NotationTable, OpNotation,
-};
-pub use oracle::{
-    certify_oracle_candidate, run_oracle_and_certify, CertifiedVerdict, CounterexampleOracle,
-    FiniteExhaustiveOracle, JsonCandidateOracle, OracleCandidate, OracleOutcome, OracleQuery,
 };
 pub use parser::{parse_statement, split_statements, GenCtorDecl, ParseError, Stmt};
 pub use precedence::{

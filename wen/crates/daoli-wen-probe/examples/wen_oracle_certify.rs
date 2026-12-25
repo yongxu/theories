@@ -12,7 +12,7 @@ use daoli_core::rat::Rat;
 use daoli_smt::budget::SolverBudget;
 use daoli_smt::cdcl::{solve_smt, SmtOutcome};
 use daoli_smt::expr::{SmtExpr, Sort};
-use daoli_wen_skin::classical::general::{
+use daoli_wen_probe::{
     certify_oracle_candidate, run_oracle_and_certify, CertifiedVerdict, CounterexampleOracle,
     ExactRat, FiniteExhaustiveOracle, GradableVerdict, JsonCandidateOracle, OracleCandidate,
     OracleOutcome, OracleQuery, ThresholdBand,

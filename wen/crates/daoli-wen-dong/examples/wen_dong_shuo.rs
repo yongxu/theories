@@ -37,11 +37,12 @@ use daoli_wen_dong::usage::usage;
 use daoli_wen_dong::verdict::{attest_que, is_falsum};
 use daoli_wen_dong::{ItemAt, Pool, Shape, Tm};
 use daoli_wen_li::Level;
-use daoli_wen_skin::classical::general::{
-    certify_oracle_candidate, render_term_readable_with_implicits, run_oracle_and_certify, CertifiedVerdict,
-    ExactRat, FiniteExhaustiveOracle, GeneralSession, GradableDriftTracker, GradableVerdict,
-    OracleCandidate, OracleQuery, ScaleObservation, ThresholdBand,
+use daoli_wen_probe::{
+    certify_oracle_candidate, run_oracle_and_certify, CertifiedVerdict, ExactRat,
+    FiniteExhaustiveOracle, GradableDriftTracker, GradableVerdict, OracleCandidate, OracleQuery,
+    ScaleObservation, ThresholdBand,
 };
+use daoli_wen_skin::classical::general::{render_term_readable_with_implicits, GeneralSession};
 use daoli_wen_skin::{parse_wenz, Skin, SkinSideTable};
 use daoli_wen_ti::{Fuel, Wall};
 

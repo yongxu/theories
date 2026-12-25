@@ -12,7 +12,7 @@
 //! (d) `JsonCandidateOracle` end-to-end certification (valid + malformed + lying JSON).
 //! (e) `FiniteExhaustiveOracle` end-to-end certification for
 //!     `NonCommutingActionSplit` and `PrefixSplitTrace`.
-//! (f) Source hygiene: zero float types / `unsafe` tokens in `oracle.rs` and
+//! (f) Source hygiene: zero float types / `unsafe` tokens in `src/oracle/*.rs` and
 //!     `[dependencies]` in `Cargo.toml` untouched.
 
 use std::collections::BTreeMap;
@@ -21,7 +21,7 @@ use daoli_core::rat::Rat;
 use daoli_smt::budget::SolverBudget;
 use daoli_smt::cdcl::{solve_smt, SmtOutcome};
 use daoli_smt::expr::{SmtExpr, Sort};
-use daoli_wen_skin::classical::general::{
+use daoli_wen_probe::{
     certify_oracle_candidate, run_oracle_and_certify, CertifiedVerdict, CounterexampleOracle,
     ExactRat, FiniteExhaustiveOracle, GradableVerdict, JsonCandidateOracle,
     NonCommutingGeneratorsWitness, OracleCandidate, OracleOutcome, OracleQuery,
@@ -515,12 +515,19 @@ fn finite_exhaustive_oracle_certifies_noncomm_and_prefix_split() {
 
 #[test]
 fn oracle_source_hygiene_and_cargo_deps_untouched() {
-    let oracle_src = include_str!("../src/classical/general/oracle.rs");
-    for forbidden in ["f32", "f64", "unsafe", "std::", "daoli_core", "daoli_smt"] {
-        assert!(
-            !oracle_src.contains(forbidden),
-            "oracle.rs must not contain `{forbidden}`"
-        );
+    let oracle_files = [
+        ("src/oracle/mod.rs", include_str!("../src/oracle/mod.rs")),
+        ("src/oracle/query.rs", include_str!("../src/oracle/query.rs")),
+        ("src/oracle/certify.rs", include_str!("../src/oracle/certify.rs")),
+        ("src/oracle/oracles.rs", include_str!("../src/oracle/oracles.rs")),
+    ];
+    for (name, src) in oracle_files {
+        for forbidden in ["f32", "f64", "unsafe", "std::", "daoli_core", "daoli_smt"] {
+            assert!(
+                !src.contains(forbidden),
+                "{name} must not contain `{forbidden}`"
+            );
+        }
     }
 
     let cargo_toml = include_str!("../Cargo.toml");
@@ -532,12 +539,8 @@ fn oracle_source_hygiene_and_cargo_deps_untouched() {
         .next()
         .expect("Cargo.toml must have [dev-dependencies]");
     assert!(
-        deps_section.contains("daoli-wen-ti"),
-        "[dependencies] must retain daoli-wen-ti"
-    );
-    assert!(
-        deps_section.contains("daoli-wen-li"),
-        "[dependencies] must retain daoli-wen-li"
+        deps_section.contains("daoli-wen-skin"),
+        "[dependencies] must depend on daoli-wen-skin"
     );
     assert!(
         !deps_section.contains("daoli-smt"),

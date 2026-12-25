@@ -257,6 +257,8 @@ const steps = [
       "-p",
       "daoli-wen-skin-legacy",
       "-p",
+      "daoli-wen-probe",
+      "-p",
       "daoli-wen-referee",
       "-p",
       "daoli-wen-dong",

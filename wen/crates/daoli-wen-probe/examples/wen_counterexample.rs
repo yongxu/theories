@@ -5,7 +5,7 @@
 
 use std::process;
 
-use daoli_wen_skin::classical::general::{
+use daoli_wen_probe::{
     synthesize, CounterexampleFamily, SearchBounds, WitnessPayload, ALL_FAMILIES,
 };
 

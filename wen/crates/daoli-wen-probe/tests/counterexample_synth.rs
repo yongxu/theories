@@ -10,10 +10,11 @@
 //! 4. All 5 emitted Lean 4 snippets are clean (`Init`-only, zero
 //!    `sorry`/`admit`/`axiom`/`native_decide`/`propext`/`.injEq`, camelCase).
 
-use daoli_wen_skin::classical::general::{
-    search_with_stats, synthesize, synthesize_all, CounterexampleFamily, GeneralSession,
-    SearchBounds, WitnessPayload, ALL_FAMILIES,
+use daoli_wen_probe::{
+    search_with_stats, synthesize, synthesize_all, CounterexampleFamily, SearchBounds,
+    WitnessPayload, ALL_FAMILIES,
 };
+use daoli_wen_skin::classical::general::GeneralSession;
 
 #[test]
 fn minimality_exhaustively_verified_below_minimal_n() {

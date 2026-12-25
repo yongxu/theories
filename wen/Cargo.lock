@@ -144,6 +144,7 @@ dependencies = [
  "daoli-core",
  "daoli-smt",
  "daoli-wen-li",
+ "daoli-wen-probe",
  "daoli-wen-skin",
  "daoli-wen-skin-legacy",
  "daoli-wen-ti",
@@ -178,6 +179,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "daoli-wen-probe"
+version = "0.1.0"
+dependencies = [
+ "daoli-core",
+ "daoli-smt",
+ "daoli-wen-skin",
+]
+
+[[package]]
 name = "daoli-wen-referee"
 version = "0.1.0"
 dependencies = [
@@ -191,8 +201,6 @@ dependencies = [
 name = "daoli-wen-skin"
 version = "0.1.0"
 dependencies = [
- "daoli-core",
- "daoli-smt",
  "daoli-wen-core",
  "daoli-wen-li",
  "daoli-wen-ti",

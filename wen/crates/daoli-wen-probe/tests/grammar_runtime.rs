@@ -1,14 +1,15 @@
-//! Integration tests for `daoli_wen_skin::classical::general::grammar_runtime`
-//! and the new `wen_general` CLI subcommands (`grammar-check`, `focus`, `drift`).
+//! Integration tests for `daoli_wen_probe::grammar_runtime`
+//! and the `wen_probe` CLI subcommands (`grammar-check`, `focus`, `drift`).
 
 use std::process::Command;
 
-use daoli_wen_skin::classical::general::{
+use daoli_wen_probe::{
     CausalRole, CollisionSource, DriftStatus, ExactRat, FocusEntry, FocusOrigin, FocusResolution,
-    FocusStack, FrameValidation, GeneralSession, GradableDriftTracker, GradableVerdict,
-    GrammarFamily, GrammarPrimitiveEntry, RoleBinding, RoleSlotSpec, ScaleObservation,
-    SingleCharGrammarRegistry, SitOpRoleFrame, ThresholdBand, EXCLUDED_PRAGMATIC_SCOPES,
+    FocusStack, FrameValidation, GradableDriftTracker, GradableVerdict, GrammarFamily,
+    GrammarPrimitiveEntry, RoleBinding, RoleSlotSpec, ScaleObservation, SingleCharGrammarRegistry,
+    SitOpRoleFrame, ThresholdBand, EXCLUDED_PRAGMATIC_SCOPES,
 };
+use daoli_wen_skin::classical::general::GeneralSession;
 
 fn assert_pure_li_dual_edition_gwen(src: &str, label: &str) {
     assert!(
@@ -280,15 +281,15 @@ fn gradable_drift_tracker_and_emitted_gwen_witnesses() {
         mc_rep
             .findings
             .iter()
-            .any(|f| matches!(f, daoli_wen_skin::classical::general::DriftFinding::MonotoneContradiction { .. })),
+            .any(|f| matches!(f, daoli_wen_probe::DriftFinding::MonotoneContradiction { .. })),
         "expected MonotoneContradiction finding"
     );
     let mc_finding = mc_rep
         .findings
         .iter()
-        .find(|f| matches!(f, daoli_wen_skin::classical::general::DriftFinding::MonotoneContradiction { .. }))
+        .find(|f| matches!(f, daoli_wen_probe::DriftFinding::MonotoneContradiction { .. }))
         .unwrap();
-    let mc_gwen = daoli_wen_skin::classical::general::emit_drift_witness_gwen(mc_finding).unwrap();
+    let mc_gwen = daoli_wen_probe::emit_drift_witness_gwen(mc_finding).unwrap();
     assert!(
         mc_gwen.contains("定义 判甲|mc_vx : 度判 := 定") && mc_gwen.contains("定义 判乙|mc_vy : 度判 := 悖"),
         "MonotoneContradiction witness must preserve exact verdict ctors:\n{mc_gwen}"
@@ -472,14 +473,14 @@ fn cli_subcommands_grammar_check_focus_and_drift() {
                 "--manifest-path",
                 &manifest,
                 "-p",
-                "daoli-wen-skin",
+                "daoli-wen-probe",
                 "--example",
-                "wen_general",
+                "wen_probe",
                 "--",
             ])
             .args(sub_args)
             .output()
-            .expect("spawn wen_general")
+            .expect("spawn wen_probe")
     };
 
     // 1. grammar-check --json
