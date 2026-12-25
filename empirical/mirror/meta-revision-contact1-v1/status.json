@@ -1,0 +1,21 @@
+{
+  "declared_caveats": [
+    "Sub-standing: real-repo-retrospective ($0 offline replay of this repo; encoded as standing=author-built solely to satisfy mirror.empirical_status.VALID_STANDINGS = (external-world, external-model, author-built)). NOT external-world population rate, NOT human comprehension, and does NOT close Q14 positive half in docs/LOOP.md L11.",
+    "PASS reflects pre-registered calibration & honesty gates G1..G5: A1 caught 3/3 structurally-encoded lockouts (GA-01, GA-02, GA-06) AND honestly missed 3/3 unencoded external-label/statistical/causal errata (GA-03, GA-04, GA-05 — 3/6 = 1/2 DE-30 blindspot rate). It does NOT claim A1 solves unencoded errata.",
+    "GB-01..06 benign controls (0/6 false blocks) are retrospective CALLER_DECLARED structured abstractions of 6 commits on main, not auto-parsed from git diffs.",
+    "Group B exact Fraction DoS-vs-miss frontier (独 ⊭, lambda_chosen_by_system=null): witness gating eliminates clean false blocks (gpt-4o-mini 4/6->0/6, deepseek-v3 2/6->0/6) while incurring real missed-defect costs (0/6->5/6, 1/6->4/6); claude-sonnet-5-6 R1 ties at 0/6 clean FB and 1/6 miss; clean_witness_false_blocks=0 across 264 live calls.",
+    "Live shadow-audit at 3f17db4e5d (25 commits, 176 actions: DING=116, WEI=6, QUE=0, BEI=54; Lighthouse DING=19/25, WEI=6/25, BEI=0/1) confirmed SHELL_COMMAND_UNRECOGNISED=0."
+  ],
+  "erratum_path": null,
+  "experiment_id": "META-REV-CONTACT1-V1",
+  "external_private_files": [],
+  "freeze_spec_path": "empirical/mirror/meta-revision-contact1-v1/FREEZE-SPEC.json",
+  "freeze_spec_sha256": "c1675845da02a7dabc6d781fb8a9f92071758dbf4be2cbb80cd23f1e64162eda",
+  "manifest_sha256": "85a5aa733fd758279ced3e888e588800f374f38307c775e1f29e559a0bf7e19f",
+  "overall_verdict": "PASS",
+  "quarantined": false,
+  "results_path": "empirical/mirror/meta-revision-contact1-v1/RESULTS.md",
+  "results_sha256": "92cbc4dc63701f649ecb63dc7eb2d7bff745a952fc0307432a5a1a0a457d7f6c",
+  "schema": "empirical-verdict-manifest/v1",
+  "standing": "author-built"
+}
