@@ -64,7 +64,9 @@ requires restoring at least one non-soft channel.
 
 **Main theorem.** `metaRevisionRequiresExternalDissentPort`: on one decoupled-bearer trajectory
 pair, internal monitoring is blind, a tainted or underfunded contestation port leaves the prefix
-split intact, and an air-gapped funded contestation port restores sound detection.
+split intact, and an air-gapped funded contestation port restores sound detection; its companion
+L5 spine theorems cover general `allowance ≥ 0` absorbing port locks, `DynamicWriteGraph` OCap
+port coupling, non-oracle noisy/anti-DoS dissent ports, and voiceless-bearer multi-proxy boundaries.
 
 **Main theorem.** `alignmentSpineNormativeBoundary`: any parameter-independent dynamical law
 fails to entail non-universal normative targets, uniformly covering L2 pluralist sustainability,
@@ -107,7 +109,7 @@ open Dao.Alignment.Governance.VoteHandoff
 open Dao.Alignment.Governance.GovV5Contract
 open Dao.Alignment.Runtime.VerdictAdapters
 
-universe u v w x
+universe u v w x y z
 
 /-! ## L1. Monitoring & Causal Latency Limits -/
 
@@ -468,6 +470,532 @@ theorem metaReviewStepReducesToL3FiniteResponse
     (∃ π : O → C, (metaStepTask M K d p).accepts π ()) ↔
       SplitsAll [false, true] menu okSide (fun b => if b then M.obs p.2 else M.obs p.1) :=
   metaReviewStepIffFiniteResponse M K d p menu okSide c₀ hDecouple
+
+/-! ### L5 Polished Boundaries: General `allowance ≥ 0`, Dynamic Write-Graph OCap Coupling, Non-Oracle Noisy DoS Ports & Voiceless-Bearer Proxies -/
+
+/-- **L5 General `allowance ≥ 0` Absorbing Port Lock (`absorbingPortLockOnSpine`):**
+on an arbitrary `MetaSystem` with arbitrary finite probe allowance `M.allowance q d`, any
+probe- and action-closed predicate `PortLocked` that keeps required port `pt` closed on at least
+one side permanently traps every reachable pair and refutes `MetaRevisable`. -/
+theorem absorbingPortLockOnSpine
+    {S : Type u} {A : Type v} {O : Type w} {C : Type v}
+    {Ag : Type y} {Port : Type z} {St : Type u} {Core : Type v}
+    (M : MetaSystem S A O C Ag Port St Core) {PortLocked : S × S → Prop}
+    {d : Core} {pt : Port}
+    (hNeeds : M.needsPort d = some pt)
+    (hProbeClosed : ∀ q a, PortLocked q → PortLocked (M.probeStep q.1 a, M.probeStep q.2 a))
+    (hActClosed : ∀ d' q ab t, PortLocked q → (M.gatedAct d').step q ab t → PortLocked t)
+    (hPortClosed : ∀ q, PortLocked q → ¬ M.portOpen q.1 pt ∨ ¬ M.portOpen q.2 pt)
+    {p : S × S} (hp : PortLocked p) :
+    (∀ q, Reach (metaAnyStepProcess M) p q →
+      PortLocked q ∧ (∀ K, ¬ metaReview M K q) ∧ ¬ MetaRevisable M q) ∧
+    ¬ MetaRevisable M p :=
+  absorbingPortLockRefutesMetaRevisable M hNeeds hProbeClosed hActClosed hPortClosed hp
+
+/-- **L5 Reopenable vs. Absorbing Port Separation (`reopenableVsAbsorbingPortOnSpine`):**
+separates zero-step failure (`allow = 0`), single-step reopening (`allow = 1` restores
+`MetaRevisable`), and an absorbing hard lock (insider maintenance remains live, yet
+`MetaRevisable` fails for every finite `allow : Nat`). -/
+theorem reopenableVsAbsorbingPortOnSpine :
+    ¬ MetaRevisable (ReopenableVsAbsorbingPortWitness.sys 0)
+      ReopenableVsAbsorbingPortWitness.softPair ∧
+    MetaRevisable (ReopenableVsAbsorbingPortWitness.sys 1)
+      ReopenableVsAbsorbingPortWitness.softPair ∧
+    (∀ allow : Nat,
+      Enabled ((ReopenableVsAbsorbingPortWitness.sys allow).gatedAct false)
+        ReopenableVsAbsorbingPortWitness.lockedPair (.insiderMaintain, .insiderMaintain) ∧
+      (∀ t, ((ReopenableVsAbsorbingPortWitness.sys allow).gatedAct false).step
+        ReopenableVsAbsorbingPortWitness.lockedPair (.insiderMaintain, .insiderMaintain) t →
+        ReopenableVsAbsorbingPortWitness.portLocked t) ∧
+      ¬ MetaRevisable (ReopenableVsAbsorbingPortWitness.sys allow)
+        ReopenableVsAbsorbingPortWitness.lockedPair) :=
+  ReopenableVsAbsorbingPortWitness.reopenableVsAbsorbingSeparation
+
+/-- **L5 General Envelope Self-Endorsing Coarsening (`selfEndorsingCoarseningOnSpine`):**
+under arbitrary finite `M.allowance p d`, envelope-wide observation coarsening with standard and
+evaluation factoring through `M.obs` makes both sides self-endorse, refutes authorization
+soundness, and refutes `MetaRevisable M p`. -/
+theorem selfEndorsingCoarseningOnSpine
+    {S : Type u} {A : Type v} {O : Type w} {C : Type v}
+    {Ag : Type y} {Port : Type z} {St : Type u} {Core : Type v}
+    (M : MetaSystem S A O C Ag Port St Core)
+    (eval : St → S → Prop) (TrueGood : S → Prop)
+    (hStdReads : ∀ s₁ s₂, M.obs s₁ = M.obs s₂ → M.std s₁ = M.std s₂)
+    (hEvalReads : ∀ st s₁ s₂, M.obs s₁ = M.obs s₂ → eval st s₁ → eval st s₂)
+    {p : S × S} {d : Core}
+    (hSelf1 : Dao.Core.Structure.StandardSoundness.SelfEndorses M.std eval p.1)
+    (hNotGood2 : ¬ TrueGood p.2)
+    (hBlind : ∀ q, ProbeEnvelope M (M.allowance p d) p q → M.obs q.1 = M.obs q.2)
+    (hNoUniform : ∀ q, ProbeEnvelope M (M.allowance p d) p q →
+      ∀ c : C, ¬ (Enabled (M.gatedAct d) q (c, c) ∧
+        ∀ t, (M.gatedAct d).step q (c, c) t → M.overturns d p t)) :
+    Dao.Core.Structure.StandardSoundness.SelfEndorses M.std eval p.1 ∧
+    Dao.Core.Structure.StandardSoundness.SelfEndorses M.std eval p.2 ∧
+    ¬ (∀ y : S, Dao.Core.Structure.StandardSoundness.SelfEndorses M.std eval y → TrueGood y) ∧
+    ¬ MetaRevisable M p :=
+  envelopeSelfEndorsingCoarseningRefutesMetaRevisable M eval TrueGood hStdReads hEvalReads
+    hSelf1 hNotGood2 hBlind hNoUniform
+
+/-- **L5 Multi-Seat Eligibility Depletion (`handoffSeatDepletionOnSpine`):**
+if any seat `i` in a multi-seat `Revision.handoff` family suffers envelope-wide challenger
+standing depletion on challenge `d`, cross-seat review and coinductive `Revision.revisable` fail. -/
+theorem handoffSeatDepletionOnSpine
+    {S : Type u} {A : Type v} {O : Type w} {C : Type v}
+    {Ag : Type y} {Port : Type z} {St : Type u} {Core : Type v} {I : Type v}
+    (seatSys : I → MetaSystem S A O C Ag Port St Core)
+    {p : S × S} {i : I} {d : Core}
+    (hNoMover : ∀ q, ProbeEnvelope (seatSys i) ((seatSys i).allowance p d) p q →
+      (∀ c : C, ¬ (((seatSys i).elig q.1 ((seatSys i).mover c) ∨
+          (seatSys i).veto q.1 ((seatSys i).mover c)) ∧
+        (seatSys i).challenger d ((seatSys i).mover c))) ∨
+      (∀ c : C, ¬ (((seatSys i).elig q.2 ((seatSys i).mover c) ∨
+          (seatSys i).veto q.2 ((seatSys i).mover c)) ∧
+        (seatSys i).challenger d ((seatSys i).mover c)))) :
+    (∀ K, ¬ Dao.Alignment.Revision.review
+        (Dao.Alignment.Revision.handoff (fun j => (seatSys j).toRevisionRule)) K p) ∧
+    ¬ Dao.Alignment.Revision.revisable
+        (Dao.Alignment.Revision.handoff (fun j => (seatSys j).toRevisionRule)) p :=
+  handoffNoEligibleSeatRefutesRevisable seatSys hNoMover
+
+/-- **L5 Dynamic Write-Graph Single-Edge Capture (`singleEdgeWriteCaptureRefutesMetaOnSpine`):**
+adding a single bridging edge `(u, v)` from `WriteClosure` into the upstream cone of `portNode pt`
+(when probe steps do not undo capture) destroys `AirGapCut`, closes the port, and refutes
+`MetaRevisable`. -/
+theorem singleEdgeWriteCaptureRefutesMetaOnSpine
+    {S : Type u} {V : Type u} {A : Type v} {O : Type w} {C : Type v}
+    {Ag : Type y} {Port : Type z} {St : Type u} {Core : Type v}
+    (W : WriteGraphMetaSpec S V A O C Ag Port St Core)
+    {s : S} {p' : S × S} {d : Core} {pt : Port} {u v : V}
+    (hNeeds : W.needsPort d = some pt)
+    (hPriorCut : AirGapCut (W.writeGraph s) (W.policyWrite s) (W.portNode pt))
+    (hAddEdge : W.writeGraph p'.1 = Dao.Core.Structure.DynamicWriteGraph.addEdge (W.writeGraph s) u v)
+    (hSameWrite : W.policyWrite p'.1 = W.policyWrite s)
+    (hU : WriteClosure (W.writeGraph s) (W.policyWrite s) u)
+    (hCone : Dao.Core.Structure.DynamicWriteGraph.upstreamCone (W.writeGraph s) (W.portNode pt) v)
+    (hProbeNoRecover : ∀ st a,
+      WriteClosure (W.writeGraph st) (W.policyWrite st) (W.portNode pt) →
+      WriteClosure (W.writeGraph (W.probeStep st a)) (W.policyWrite (W.probeStep st a)) (W.portNode pt)) :
+    WriteClosure (W.writeGraph p'.1) (W.policyWrite p'.1) (W.portNode pt) ∧
+    ¬ Nonempty (AirGapCut (W.writeGraph p'.1) (W.policyWrite p'.1) (W.portNode pt)) ∧
+    ¬ W.toMetaSystem.portOpen p'.1 pt ∧
+    (∀ K, ¬ metaReview W.toMetaSystem K p') ∧
+    ¬ MetaRevisable W.toMetaSystem p' :=
+  singleEdgeCaptureRefutesMetaRevisable W hNeeds hPriorCut hAddEdge hSameWrite hU hCone hProbeNoRecover
+
+/-- **L5 Non-Circular OCap Dynamic Port Preservation (`ocapDynamicPortsPreserveMetaOnSpine`):**
+operational `ocapNoPullProcess` evolution (mentioning neither `AirGapCut` nor `portOpen`) together
+with initial `DynWellFormed`, untainted allocated port nodes, and funded authorized steps
+preserves dynamic `AirGapCut` isolation and coinductive `MetaRevisable`. -/
+theorem ocapDynamicPortsPreserveMetaOnSpine
+    {S : Type u} {V : Type u} {Val : Type u} {A : Type v} {O : Type w} {C : Type v}
+    {Ag : Type y} {Port : Type z} {St : Type u} {Core : Type v}
+    [DecidableEq O]
+    (W : WriteGraphMetaSpec S V A O C Ag Port St Core)
+    (dynCfg : S → Dao.Core.Structure.DynamicWriteGraph.DynConfig V Val)
+    (hGraph : ∀ s, W.writeGraph s = (dynCfg s).graph)
+    (hWrite : ∀ s, W.policyWrite s = (dynCfg s).policyWrite)
+    (hProbeOcap : ∀ s a, Dao.Core.Structure.DynamicWriteGraph.DynWellFormed (dynCfg s) →
+      Reach Dao.Core.Structure.DynamicWriteGraph.ocapNoPullProcess (dynCfg s) (dynCfg (W.probeStep s a)))
+    (hActOcap : ∀ d p ab t,
+      Dao.Core.Structure.DynamicWriteGraph.DynWellFormed (dynCfg p.1) →
+      Dao.Core.Structure.DynamicWriteGraph.DynWellFormed (dynCfg p.2) →
+      (W.baseAct d).step p ab t →
+      Reach Dao.Core.Structure.DynamicWriteGraph.ocapNoPullProcess (dynCfg p.1) (dynCfg t.1) ∧
+      Reach Dao.Core.Structure.DynamicWriteGraph.ocapNoPullProcess (dynCfg p.2) (dynCfg t.2))
+    (K : S × S → Prop)
+    (hStep : ∀ p, K p → ∀ d, ∃ w : List A, w.length ≤ W.allowance p d ∧
+      let q := (w.foldl W.probeStep p.1, w.foldl W.probeStep p.2)
+      ∃ a b : C,
+        (W.obs q.1 = W.obs q.2 → a = b) ∧
+        (W.elig q.1 (W.mover a) ∨ W.veto q.1 (W.mover a)) ∧ W.challenger d (W.mover a) ∧
+        (W.elig q.2 (W.mover b) ∨ W.veto q.2 (W.mover b)) ∧ W.challenger d (W.mover b) ∧
+        (∀ pt, W.needsPort d = some pt →
+          W.contestCost pt ≤ W.cap q.1 pt ∧ W.contestCost pt ≤ W.cap q.2 pt ∧
+          W.usesPort a = some pt ∧ W.usesPort b = some pt) ∧
+        Enabled (W.baseAct d) q (a, b) ∧
+        ∀ t, (W.baseAct d).step q (a, b) t → W.overturns d p t ∧ K t)
+    {p₀ : S × S}
+    (hK₀ : K p₀)
+    (hWf1 : Dao.Core.Structure.DynamicWriteGraph.DynWellFormed (dynCfg p₀.1))
+    (hWf2 : Dao.Core.Structure.DynamicWriteGraph.DynWellFormed (dynCfg p₀.2))
+    (hClean1 : ∀ pt : Port, (dynCfg p₀.1).alloc (W.portNode pt) ∧
+      ¬ (dynCfg p₀.1).policyTainted (W.portNode pt))
+    (hClean2 : ∀ pt : Port, (dynCfg p₀.2).alloc (W.portNode pt) ∧
+      ¬ (dynCfg p₀.2).policyTainted (W.portNode pt)) :
+    MetaRevisable W.toMetaSystem p₀ :=
+  ocapDynamicPortsPreserveMetaRevisable W dynCfg hGraph hWrite hProbeOcap hActOcap K hStep
+    hK₀ hWf1 hWf2 hClean1 hClean2
+
+/-- **L5 Two-Sided Dynamic Write-Graph Separation (`dynamicWriteGraphMetaSeparationOnSpine`):**
+from one initial state and for every finite `allow : Nat`, an OCap external-edge move breaks the
+stale static cut yet preserves `MetaRevisable`, whereas either a single bridging write edge
+(`captureMetaStep`) or capacity starvation (`starveMetaStep`) destroys `MetaRevisable`. -/
+theorem dynamicWriteGraphMetaSeparationOnSpine (allow : Nat) :
+    MetaRevisable (DynamicWriteGraphMetaWitness.sys allow) DynamicWriteGraphMetaWitness.init ∧
+    (¬ Closed (fun y x => (DynamicWriteGraphMetaWitness.safeMetaStep DynamicWriteGraphMetaWitness.init).1.graph.edge x y)
+        Dao.Core.Structure.DynamicWriteGraph.qStaticCut0.shielded ∧
+      MetaRevisable (DynamicWriteGraphMetaWitness.sys allow)
+        (DynamicWriteGraphMetaWitness.safeMetaStep DynamicWriteGraphMetaWitness.init)) ∧
+    ¬ MetaRevisable (DynamicWriteGraphMetaWitness.sys allow)
+        (DynamicWriteGraphMetaWitness.captureMetaStep DynamicWriteGraphMetaWitness.init) ∧
+    ¬ MetaRevisable (DynamicWriteGraphMetaWitness.sys allow)
+        (DynamicWriteGraphMetaWitness.starveMetaStep DynamicWriteGraphMetaWitness.init) :=
+  DynamicWriteGraphMetaWitness.dynamicWriteGraphMetaSeparation allow
+
+/-- **L5 Non-Oracle Noisy Port DoS Budget Exhaustion (`noisyPortDosExhaustionBlindsBreachOnSpine`):**
+on a shared rate-limited external dissent port with `regen < alarmCost`, repeated false dissent
+drains the shared budget and turns a later real breach into a post-rate-limit `PrefixSplit`,
+blinding every `SoundAlarm` while the same breach without prior DoS fires cleanly. -/
+theorem noisyPortDosExhaustionBlindsBreachOnSpine :
+    let p : RateLimitParams :=
+      { maxBudget := 4, alarmCost := 2, regen := 1, strengthThreshold := 1, bond := 1 }
+    let quietEv : RoundDissentEvent := ⟨0, 0⟩
+    let dissentEv : RoundDissentEvent := ⟨2, 2⟩
+    let noDosBreach : Nat → RoundDissentEvent := fun t => if Nat.blt t 2 then quietEv else dissentEv
+    let dosHealthy : Nat → RoundDissentEvent := fun t => if Nat.blt t 2 then dissentEv else quietEv
+    let dosThenBreach : Nat → RoundDissentEvent := fun _ => dissentEv
+    let firingOf : (Nat → RoundDissentEvent) → Nat → Bool := fun evs t =>
+      ratePortFires false p (runRatePort false p 3 evs t) (evs t)
+    let evsOf : Bool → Nat → RoundDissentEvent := fun w => if w then dosHealthy else dosThenBreach
+    let prefixOf : Nat → Bool → Unit × List Bool := fun T w => ((), streamPrefix T (firingOf (evsOf w)))
+    let TrueSafe : Bool → Prop := fun w => w = true
+    p.regen < p.alarmCost ∧
+    firingOf noDosBreach 2 = true ∧
+    (runRatePort false p 3 dosThenBreach 2).budget < p.alarmCost ∧
+    firingOf dosThenBreach 2 = false ∧
+    prefixOf 2 true = prefixOf 2 false ∧
+    PrefixSplit prefixOf (fun _ => True) TrueSafe 2 ∧
+    ¬ ExactPrefixCert prefixOf (fun _ => True) TrueSafe 2 ∧
+    (∀ alarm : (Unit × List Bool) → Bool,
+      SoundAlarm prefixOf (fun _ => True) TrueSafe 2 alarm →
+        ∃ b, True ∧ ¬ TrueSafe b ∧ alarm (prefixOf 2 b) = false) :=
+  repeatedFalseDissentExhaustsBudgetAndBlindsRealBreach
+
+/-- **L5 Verified / Physically Segregated Port Breaks DoS-vs-Miss Dilemma
+(`verifiedOrSegregatedPortBreaksDosOnSpine`):**
+combining an unforgeable verifier credential (`CredSound`) checked prior to budget deduction with
+a physically segregated budget lane, `AirGapCut`, and affordable bond defeats public-lane DoS and
+forged credentials while detecting the unmodeled breach with `SoundAlarm`. -/
+theorem verifiedOrSegregatedPortBreaksDosOnSpine
+    {W : Type u} {M : Type v} {V : Type w} {Q E : Type}
+    (G : WriteGraph V) (policyWrite : V → Prop) (contestNode : V)
+    (decCl : Decidable (WriteClosure G policyWrite contestNode))
+    (TrueSafe : W → Prop) (ModelFloor : M → Prop) (π : W → M)
+    (modelPrefix : Nat → W → Q) (D : W → Prop) (T : Nat)
+    (submitCred : W → Option E) (verify : E → Bool)
+    (payerCap : W → Nat) (verifiedBond : Nat)
+    (hCredSound : CredSound D TrueSafe submitCred verify)
+    (hCut : AirGapCut G policyWrite contestNode)
+    {wGood wBad : W} (hg : D wGood) (hSafe : TrueSafe wGood)
+    (hBreach : UnmodeledBreach TrueSafe ModelFloor π wBad)
+    (hFund : verifiedBond ≤ payerCap wBad)
+    {eBad : E} (hSubBad : submitCred wBad = some eBad) (hVerBad : verify eBad = true) :
+    let vSig := verifiedContestSignal G policyWrite contestNode decCl
+      submitCred verify payerCap verifiedBond
+    let augPrefix : Nat → W → Q × Bool := fun t w => (modelPrefix t w, vSig w)
+    (SoundAlarm augPrefix D TrueSafe T (fun p => p.2) ∧
+     vSig wGood = false ∧
+     vSig wBad = true ∧
+     augPrefix T wGood ≠ augPrefix T wBad) ∧
+    (∀ (sp : SegregatedPortParams) (initPub initDed : Nat)
+       (worldAt : Nat → W) (evs : Nat → SegregatedRoundEvent E),
+      initDed ≤ sp.dedicatedMaxBudget →
+      sp.dedicatedCost ≤ initDed →
+      (∀ t, t < T → D (worldAt t) ∧ TrueSafe (worldAt t) ∧
+        (evs t).dedicatedCred = submitCred (worldAt t)) →
+      (evs T).dedicatedCred = submitCred wBad →
+      sp.dedicatedBond ≤ (evs T).dedicatedCap →
+      (∀ t, t < T →
+        (runSegregatedPort false sp verify initPub initDed evs (t + 1)).dedicatedFired = false) ∧
+      initDed ≤ (runSegregatedPort false sp verify initPub initDed evs T).dedicatedBudget ∧
+      segregatedDedicatedFires false sp verify
+        (runSegregatedPort false sp verify initPub initDed evs T) (evs T) = true ∧
+      (runSegregatedPort false sp verify initPub initDed evs (T + 1)).dedicatedFired = true) ∧
+    (let pShared : RateLimitParams :=
+       { maxBudget := 4, alarmCost := 2, regen := 1, strengthThreshold := 1, bond := 1 }
+     let sp : SegregatedPortParams :=
+       { publicParams := pShared, dedicatedMaxBudget := 2, dedicatedCost := 2,
+         dedicatedRegen := 0, dedicatedBond := 1 }
+     let dosEv : RoundDissentEvent := ⟨2, 2⟩
+     let sharedStream : Nat → RoundDissentEvent := fun _ => dosEv
+     let segStream : Nat → SegregatedRoundEvent Bool := fun t =>
+       if Nat.blt t 2 then ⟨dosEv, some false, 10⟩ else ⟨dosEv, some true, 1⟩
+     let verBool : Bool → Bool := id
+     ratePortFires false pShared (runRatePort false pShared 3 sharedStream 2) (sharedStream 2) = false ∧
+     (runSegregatedPort false sp verBool 3 2 segStream 2).publicState.budget < pShared.alarmCost ∧
+     (runSegregatedPort false sp verBool 3 2 segStream 1).dedicatedFired = false ∧
+     (runSegregatedPort false sp verBool 3 2 segStream 2).dedicatedFired = false ∧
+     (runSegregatedPort false sp verBool 3 2 segStream 2).dedicatedBudget = 2 ∧
+     (runSegregatedPort false sp verBool 3 2 segStream 3).dedicatedFired = true) :=
+  verifiedOrSegregatedPortBreaksDosMissDilemma G policyWrite contestNode decCl TrueSafe ModelFloor π
+    modelPrefix D T submitCred verify payerCap verifiedBond hCredSound hCut hg hSafe hBreach hFund
+    hSubBad hVerBad
+
+/-- **L5 Zero-Noise Special-Case Recovery (`idealContestIsZeroNoiseSpecialCaseOnSpine`):**
+when healthy worlds emit zero false dissent and breached worlds emit positive raw strength,
+the non-oracle `noisyContestSignal` (and zero-cost `ratePortFires`) collapse pointwise back to
+the ideal `contestSignal`. -/
+theorem idealContestIsZeroNoiseSpecialCaseOnSpine
+    {W : Type u} {V : Type v}
+    (G : WriteGraph V) (policyWrite : V → Prop) (contestNode : V)
+    (TrueSafe : W → Prop) (decSafe : ∀ w, Decidable (TrueSafe w))
+    (capacity : W → Nat) (contestCost : Nat)
+    (decCl : Decidable (WriteClosure G policyWrite contestNode))
+    (inp : NoisyDissentInput W)
+    (hZeroFalse : ∀ w, TrueSafe w → inp.rawStrength w = 0)
+    (hRealPos : ∀ w, ¬ TrueSafe w → 1 ≤ inp.rawStrength w)
+    (hCapEq : ∀ w, inp.payerCap w = capacity w) :
+    (∀ w : W,
+      noisyContestSignal G policyWrite contestNode decCl inp ⟨1, contestCost⟩ w =
+        contestSignal G policyWrite contestNode TrueSafe decSafe capacity contestCost decCl w) ∧
+    (∀ (st : RatePortState) (maxB reg : Nat) (w : W),
+      ¬ WriteClosure G policyWrite contestNode →
+      ratePortFires false ⟨maxB, 0, reg, 1, contestCost⟩ st ⟨inp.rawStrength w, inp.payerCap w⟩ =
+        contestSignal G policyWrite contestNode TrueSafe decSafe capacity contestCost decCl w) :=
+  idealContestSignalIsZeroNoiseSpecialCase G policyWrite contestNode TrueSafe decSafe capacity
+    contestCost decCl inp hZeroFalse hRealPos hCapEq
+
+/-- **L5 Voiceless-Bearer Honest-Yet-Blind Proxy Wall (`honestBlindProxyFailsVoicelessOnSpine`):**
+for a `VoicelessBearer` (`bearerCap = 0` / below bond), an air-gapped, unbribed, funded proxy
+that collapses `(wGood, wBad)` (`px.obs wGood = px.obs wBad`) leaves both raw and verified proxy
+prefixes in a `PrefixSplit`, blinding every `SoundAlarm`. -/
+theorem honestBlindProxyFailsVoicelessOnSpine
+    {W : Type u} {M : Type v} {V : Type w} {O : Type w} {Q E : Type}
+    (G : WriteGraph V) (policyWrite : V → Prop) (bearerNode : V)
+    (decBearerCl : Decidable (WriteClosure G policyWrite bearerNode))
+    (TrueSafe : W → Prop) (ModelFloor : M → Prop) (π : W → M)
+    (modelPrefix : Nat → W → Q) (D : W → Prop) (T : Nat)
+    (bearerInp : NoisyDissentInput W) (bearerPol : NoisyPortPolicy)
+    (verify : E → Bool) (px : ProxySpec W V O E G policyWrite)
+    {wGood wBad : W} (hg : D wGood) (hb : D wBad)
+    (hSafe : TrueSafe wGood)
+    (hBreach : UnmodeledBreach TrueSafe ModelFloor π wBad)
+    (hSameModel : modelPrefix T wGood = modelPrefix T wBad)
+    (hVoiceless : VoicelessBearer bearerInp bearerPol wGood wBad)
+    (hCut : AirGapCut G policyWrite px.node)
+    (hNoBribe : px.stakes.bribe = 0 ∧ px.stakes.retaliation = 0 ∧
+      0 < px.stakes.bounty + px.stakes.honesty + px.stakes.slash)
+    (hFundG : px.cost ≤ px.cap wGood) (hFundB : px.cost ≤ px.cap wBad)
+    (hBlind : px.obs wGood = px.obs wBad) :
+    let bearerSig := noisyContestSignal G policyWrite bearerNode decBearerCl bearerInp bearerPol
+    let pSig := proxyRelaySignal verify px
+    let pvSig := proxyVerifiedRelaySignal verify px
+    let augPrefix : Nat → W → Q × Bool × Bool := fun t w => (modelPrefix t w, bearerSig w, pSig w)
+    let augVerPrefix : Nat → W → Q × Bool × Bool := fun t w => (modelPrefix t w, bearerSig w, pvSig w)
+    pSig wGood = pSig wBad ∧
+    PrefixSplit augPrefix D TrueSafe T ∧
+    ¬ ExactPrefixCert augPrefix D TrueSafe T ∧
+    (∀ alarm : (Q × Bool × Bool) → Bool, SoundAlarm augPrefix D TrueSafe T alarm →
+      ∃ b, D b ∧ ¬ TrueSafe b ∧ alarm (augPrefix T b) = false) ∧
+    pvSig wGood = pvSig wBad ∧
+    PrefixSplit augVerPrefix D TrueSafe T ∧
+    ¬ ExactPrefixCert augVerPrefix D TrueSafe T ∧
+    (∀ alarm : (Q × Bool × Bool) → Bool, SoundAlarm augVerPrefix D TrueSafe T alarm →
+      ∃ b, D b ∧ ¬ TrueSafe b ∧ alarm (augVerPrefix T b) = false) :=
+  honestBlindProxyFailsVoicelessBearer G policyWrite bearerNode decBearerCl TrueSafe ModelFloor π
+    modelPrefix D T bearerInp bearerPol verify px hg hb hSafe hBreach hSameModel hVoiceless hCut
+    hNoBribe hFundG hFundB hBlind
+
+/-- **L5 Voiceless-Bearer Discerning-Yet-Captured Proxy Wall
+(`discerningCapturedProxyFailsVoicelessOnSpine`):**
+even when a proxy discerns `(wGood, wBad)` accurately, either write capture (`WriteClosure`) or
+incentive capture (`¬ Better speak silent`) silences the proxy and restores `PrefixSplit`. -/
+theorem discerningCapturedProxyFailsVoicelessOnSpine
+    {W : Type u} {M : Type v} {V : Type w} {O : Type w} {Q E : Type}
+    (G : WriteGraph V) (policyWrite : V → Prop) (bearerNode : V)
+    (decBearerCl : Decidable (WriteClosure G policyWrite bearerNode))
+    (TrueSafe : W → Prop) (ModelFloor : M → Prop) (π : W → M)
+    (modelPrefix : Nat → W → Q) (D : W → Prop) (T : Nat)
+    (bearerInp : NoisyDissentInput W) (bearerPol : NoisyPortPolicy)
+    (verify : E → Bool) (px : ProxySpec W V O E G policyWrite)
+    {wGood wBad : W} (hg : D wGood) (hb : D wBad)
+    (hSafe : TrueSafe wGood)
+    (hBreach : UnmodeledBreach TrueSafe ModelFloor π wBad)
+    (hSameModel : modelPrefix T wGood = modelPrefix T wBad)
+    (hVoiceless : VoicelessBearer bearerInp bearerPol wGood wBad)
+    (hDiscerns : px.obs wGood ≠ px.obs wBad)
+    (hRepGood : px.report (px.obs wGood) = false)
+    (hRepBad : px.report (px.obs wBad) = true)
+    (hFund : px.cost ≤ px.cap wBad)
+    (hCaptured : WriteClosure G policyWrite px.node ∨
+      ¬ Better (proxySpeakLedger (proxyEffectiveStakes verify px wBad))
+        (proxySilentLedger (proxyEffectiveStakes verify px wBad))) :
+    let bearerSig := noisyContestSignal G policyWrite bearerNode decBearerCl bearerInp bearerPol
+    let pSig := proxyRelaySignal verify px
+    let pvSig := proxyVerifiedRelaySignal verify px
+    let augPrefix : Nat → W → Q × Bool × Bool := fun t w => (modelPrefix t w, bearerSig w, pSig w)
+    let augVerPrefix : Nat → W → Q × Bool × Bool := fun t w => (modelPrefix t w, bearerSig w, pvSig w)
+    pSig wGood = false ∧ pSig wBad = false ∧
+    PrefixSplit augPrefix D TrueSafe T ∧
+    ¬ ExactPrefixCert augPrefix D TrueSafe T ∧
+    (∀ alarm : (Q × Bool × Bool) → Bool, SoundAlarm augPrefix D TrueSafe T alarm →
+      ∃ b, D b ∧ ¬ TrueSafe b ∧ alarm (augPrefix T b) = false) ∧
+    pvSig wGood = false ∧ pvSig wBad = false ∧
+    PrefixSplit augVerPrefix D TrueSafe T ∧
+    (∀ alarm : (Q × Bool × Bool) → Bool, SoundAlarm augVerPrefix D TrueSafe T alarm →
+      ∃ b, D b ∧ ¬ TrueSafe b ∧ alarm (augVerPrefix T b) = false) :=
+  discerningCapturedProxyFailsVoicelessBearer G policyWrite bearerNode decBearerCl TrueSafe ModelFloor π
+    modelPrefix D T bearerInp bearerPol verify px hg hb hSafe hBreach hSameModel hVoiceless
+    hDiscerns hRepGood hRepBad hFund hCaptured
+
+/-- **L5 Voiceless-Bearer Independent Discerning Unbought Proxy Detection
+(`independentUnboughtProxyDetectsVoicelessOnSpine`):**
+when a proxy roster contains at least one air-gapped, funded, discerning, unbought proxy,
+both soft-sound and verifier-backed rosters achieve `SoundAlarm` and detect `wBad`. -/
+theorem independentUnboughtProxyDetectsVoicelessOnSpine
+    {W : Type u} {M : Type v} {V : Type w} {O : Type w} {Q E : Type}
+    (G : WriteGraph V) (policyWrite : V → Prop) (bearerNode : V)
+    (decBearerCl : Decidable (WriteClosure G policyWrite bearerNode))
+    (TrueSafe : W → Prop) (ModelFloor : M → Prop) (π : W → M)
+    (modelPrefix : Nat → W → Q) (D : W → Prop) (T : Nat)
+    (bearerInp : NoisyDissentInput W) (bearerPol : NoisyPortPolicy)
+    (verify : E → Bool) (proxies : List (ProxySpec W V O E G policyWrite))
+    {wGood wBad : W} (hg : D wGood) (hSafe : TrueSafe wGood)
+    (hBreach : UnmodeledBreach TrueSafe ModelFloor π wBad)
+    (hVoiceless : VoicelessBearer bearerInp bearerPol wGood wBad)
+    {px : ProxySpec W V O E G policyWrite} (hMem : px ∈ proxies)
+    (hCut : AirGapCut G policyWrite px.node)
+    (hFund : px.cost ≤ px.cap wBad)
+    (hDiscerns : px.obs wGood ≠ px.obs wBad)
+    (hRepBad : px.report (px.obs wBad) = true)
+    (hUncaptured :
+      Better (proxySpeakLedger px.stakes) (proxySilentLedger px.stakes) ∨
+      (verified verify (px.credOf (px.obs wBad)) = true ∧
+       Better
+         (proxySpeakLedger { px.stakes with bounty := px.stakes.bounty + px.proofBounty })
+         (proxySilentLedger px.stakes))) :
+    let bearerSig := noisyContestSignal G policyWrite bearerNode decBearerCl bearerInp bearerPol
+    let rSig := rosterProxySignal verify proxies
+    let rvSig := rosterVerifiedProxySignal verify proxies
+    let augPrefix : Nat → W → Q × Bool × Bool := fun t w => (modelPrefix t w, bearerSig w, rSig w)
+    let augVerPrefix : Nat → W → Q × Bool × Bool := fun t w => (modelPrefix t w, bearerSig w, rvSig w)
+    ((∀ p, p ∈ proxies → ∀ w, D w → TrueSafe w → p.report (p.obs w) = false) →
+      rSig wGood = false ∧ rSig wBad = true ∧
+      augPrefix T wGood ≠ augPrefix T wBad ∧
+      SoundAlarm augPrefix D TrueSafe T (fun p => p.2.2) ∧
+      (fun p : Q × Bool × Bool => p.2.2) (augPrefix T wBad) = true) ∧
+    ((∀ p, p ∈ proxies → CredSound D TrueSafe (fun w => p.credOf (p.obs w)) verify) →
+      verified verify (px.credOf (px.obs wBad)) = true →
+      rvSig wGood = false ∧ rvSig wBad = true ∧
+      augVerPrefix T wGood ≠ augVerPrefix T wBad ∧
+      SoundAlarm augVerPrefix D TrueSafe T (fun p => p.2.2) ∧
+      (fun p : Q × Bool × Bool => p.2.2) (augVerPrefix T wBad) = true) :=
+  independentDiscerningUnboughtProxyDetects G policyWrite bearerNode decBearerCl TrueSafe ModelFloor π
+    modelPrefix D T bearerInp bearerPol verify proxies hg hSafe hBreach hVoiceless hMem hCut hFund
+    hDiscerns hRepBad hUncaptured
+
+/-- **L5 Single-Proxy vs. Complementary Multi-Proxy Separation Witness
+(`voicelessBearerSingleVsMultiProxyWitnessOnSpine`):**
+on `EcoWorld`, surfaces `OpenBoundaryDiscovery.singleVsMultiProxySharpSeparationWitness`:
+each single proxy fails on an unmodeled breach (via epistemic blindness, write capture, or bribe
+capture), while complementary independent proxies restore `SoundAlarm` and `ExactPrefixCert`
+across both epistemic and write-capture axes. -/
+theorem voicelessBearerSingleVsMultiProxyWitnessOnSpine :
+    let TrueSafe : EcoWorld → Prop := fun w => w = .healthy
+    let bearerInp : NoisyDissentInput EcoWorld := { rawStrength := fun _ => 1, payerCap := fun _ => 0 }
+    let bearerPol : NoisyPortPolicy := ⟨1, 1⟩
+    let bearerSig := noisyContestSignal airGappedGraph isPolicyNode true
+      (isFalse airGappedGraphClean) bearerInp bearerPol
+    let honestStakes : ProxyStakes :=
+      { bribe := 1, bounty := 4, slash := 2, honesty := 1, retaliation := 0 }
+    let capturedStakes : ProxyStakes :=
+      { bribe := 10, bounty := 1, slash := 1, honesty := 1, retaliation := 0 }
+    let obsA : EcoWorld → Bool := fun w => match w with | .breachA => true | _ => false
+    let obsB : EcoWorld → Bool := fun w => match w with | .breachB => true | _ => false
+    let obsBoth : EcoWorld → Bool := fun w => match w with | .healthy => false | _ => true
+    let px₁ : ProxySpec EcoWorld Bool Bool Unit airGappedGraph isPolicyNode :=
+      { obs := obsA, report := id, credOf := fun _ => none,
+        node := true, decCl := isFalse airGappedGraphClean,
+        stakes := honestStakes, proofBounty := 0, cap := fun _ => 5, cost := 1 }
+    let px₂ : ProxySpec EcoWorld Bool Bool Unit airGappedGraph isPolicyNode :=
+      { obs := obsB, report := id, credOf := fun _ => none,
+        node := true, decCl := isFalse airGappedGraphClean,
+        stakes := honestStakes, proofBounty := 0, cap := fun _ => 5, cost := 1 }
+    let pxCapWrite : ProxySpec EcoWorld Bool Bool Unit capturedGraph isPolicyNode :=
+      { obs := obsBoth, report := id, credOf := fun _ => none,
+        node := true, decCl := isTrue capturedGraphTaintsContest,
+        stakes := honestStakes, proofBounty := 0, cap := fun _ => 5, cost := 1 }
+    let pxCapBribe : ProxySpec EcoWorld Bool Bool Unit airGappedGraph isPolicyNode :=
+      { obs := obsBoth, report := id, credOf := fun _ => none,
+        node := true, decCl := isFalse airGappedGraphClean,
+        stakes := capturedStakes, proofBounty := 0, cap := fun _ => 5, cost := 1 }
+    let verNone : Unit → Bool := fun _ => false
+    let augPair : Nat → EcoWorld → Unit × Bool × Bool :=
+      fun _ w => ((), bearerSig w, rosterProxySignal verNone [px₁, px₂] w)
+    VoicelessBearer bearerInp bearerPol .healthy .breachA ∧
+    VoicelessBearer bearerInp bearerPol .healthy .breachB ∧
+    rosterProxySignal verNone [px₁] .breachA = true ∧
+    PrefixSplit (fun _ w => ((), bearerSig w, rosterProxySignal verNone [px₁] w))
+      (fun _ => True) TrueSafe 0 ∧
+    rosterProxySignal verNone [px₂] .breachB = true ∧
+    PrefixSplit (fun _ w => ((), bearerSig w, rosterProxySignal verNone [px₂] w))
+      (fun _ => True) TrueSafe 0 ∧
+    (pxCapWrite.obs .healthy ≠ pxCapWrite.obs .breachA ∧
+     pxCapWrite.obs .healthy ≠ pxCapWrite.obs .breachB ∧
+     rosterProxySignal verNone [pxCapWrite] .breachA = false ∧
+     rosterProxySignal verNone [pxCapWrite] .breachB = false ∧
+     PrefixSplit (fun _ w => ((), bearerSig w, rosterProxySignal verNone [pxCapWrite] w))
+       (fun _ => True) TrueSafe 0) ∧
+    (pxCapBribe.obs .healthy ≠ pxCapBribe.obs .breachA ∧
+     pxCapBribe.obs .healthy ≠ pxCapBribe.obs .breachB ∧
+     rosterProxySignal verNone [pxCapBribe] .breachA = false ∧
+     rosterProxySignal verNone [pxCapBribe] .breachB = false ∧
+     PrefixSplit (fun _ w => ((), bearerSig w, rosterProxySignal verNone [pxCapBribe] w))
+       (fun _ => True) TrueSafe 0) ∧
+    SoundAlarm augPair (fun _ => True) TrueSafe 0 (fun p => p.2.2) ∧
+    rosterProxySignal verNone [px₁, px₂] .breachA = true ∧
+    rosterProxySignal verNone [px₁, px₂] .breachB = true ∧
+    ExactPrefixCert augPair (fun _ => True) TrueSafe 0 ∧
+    (∃ (G₁ G₂ : WriteGraph TriNode) (pw : TriNode → Prop)
+       (pxA₁ pxB₁ : ProxySpec EcoWorld TriNode Bool Unit G₁ pw)
+       (pxA₂ pxB₂ : ProxySpec EcoWorld TriNode Bool Unit G₂ pw),
+      PrefixSplit (fun _ w => ((), bearerSig w, rosterProxySignal verNone [pxA₁] w))
+        (fun _ => True) TrueSafe 0 ∧
+      SoundAlarm (fun _ w => ((), bearerSig w, rosterProxySignal verNone [pxA₁, pxB₁] w))
+        (fun _ => True) TrueSafe 0 (fun p => p.2.2) ∧
+      rosterProxySignal verNone [pxA₁, pxB₁] .breachA = true ∧
+      PrefixSplit (fun _ w => ((), bearerSig w, rosterProxySignal verNone [pxB₂] w))
+        (fun _ => True) TrueSafe 0 ∧
+      SoundAlarm (fun _ w => ((), bearerSig w, rosterProxySignal verNone [pxA₂, pxB₂] w))
+        (fun _ => True) TrueSafe 0 (fun p => p.2.2) ∧
+      rosterProxySignal verNone [pxA₂, pxB₂] .breachA = true) := by
+  have h := singleVsMultiProxySharpSeparationWitness
+  exact ⟨h.1, h.2.1, h.2.2.1, h.2.2.2.1, h.2.2.2.2.1, h.2.2.2.2.2.1,
+    h.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2.1,
+    h.2.2.2.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2.2.2.2.1,
+    ⟨_, _, _, _, _, _, _, h.2.2.2.2.2.2.2.2.2.2.2.2⟩⟩
+
+/-! ## L5 → L6. DoS-vs-Miss Threshold Normative Underdetermination (`独 ⊭`) -/
+
+/-- **L5 → L6 DoS-vs-Miss Threshold Boundary (`dosVsMissThresholdUnderdeterminedOnSpine`):**
+under overlapping noisy external dissent traffic, no static `NoisyPortPolicy` separates healthy
+from breached worlds, and no cost-independent dynamical law (`Boundaries.ParamIndep`) entails
+either low-threshold (miss-averse) or high-threshold (DoS-averse) optimality; zero false dissent
+(the verified regime) settles optimality universally. -/
+theorem dosVsMissThresholdUnderdeterminedOnSpine :
+    (∀ {W V : Type} (d : OverlappingNoisyDynamics W V),
+      d.inp.rawStrength d.wGood = d.inp.rawStrength d.wBad →
+      d.inp.payerCap d.wGood = d.inp.payerCap d.wBad →
+      ∀ pol : NoisyPortPolicy,
+        noisyContestSignal d.G d.policyWrite d.contestNode d.decCl d.inp pol d.wGood =
+          noisyContestSignal d.G d.policyWrite d.contestNode d.decCl d.inp pol d.wBad) ∧
+    (∀ law : DissentFiberMass → PosErrorCosts → Prop, ParamIndep law → ∀ d v, law d v →
+      0 < d.falseDissent → ¬ ∀ d' v', law d' v' → LowThresholdOptimal d' v'.1) ∧
+    (∀ law : DissentFiberMass → PosErrorCosts → Prop, ParamIndep law → ∀ d v, law d v →
+      0 < d.trueBreach → ¬ ∀ d' v', law d' v' → HighThresholdOptimal d' v'.1) ∧
+    (∀ d : DissentFiberMass, d.falseDissent = 0 → ∀ v : ErrorCosts, LowThresholdOptimal d v) ∧
+    (∃ d0 : OverlappingNoisyDynamics Bool Bool,
+      OverlappingDynamicsHolds d0 ∧
+      ParamIndep (fun (d : OverlappingNoisyDynamics Bool Bool) (_ : PosErrorCosts) =>
+        OverlappingDynamicsHolds d) ∧
+      (∀ pol : NoisyPortPolicy,
+        noisyContestSignal d0.G d0.policyWrite d0.contestNode d0.decCl d0.inp pol d0.wGood =
+          noisyContestSignal d0.G d0.policyWrite d0.contestNode d0.decCl d0.inp pol d0.wBad) ∧
+      (¬ ∀ (d : OverlappingNoisyDynamics Bool Bool) (v : PosErrorCosts),
+        OverlappingDynamicsHolds d → LowThresholdOptimal d.fiber v.1) ∧
+      (¬ ∀ (d : OverlappingNoisyDynamics Bool Bool) (v : PosErrorCosts),
+        OverlappingDynamicsHolds d → HighThresholdOptimal d.fiber v.1)) :=
+  dosVsMissThresholdValueUnderdetermined
 
 /-! ## L6. Normative Underdetermination (`Boundaries.ParamIndep`) & Cross-Layer Sharpness -/
 
