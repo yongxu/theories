@@ -1,0 +1,20 @@
+{
+  "schema": "empirical-verdict-manifest/v1",
+  "experiment_id": "MIR-SG-9",
+  "standing": "author-built",
+  "overall_verdict": "PASS",
+  "quarantined": false,
+  "declared_caveats": [
+    "Author-built N=40 (20 matched pairs) single-shot offline evaluation ($0 API/GPU) pinned to unmodified mirror/ commit 2bfa9ff795; engineering evidence only, not an external-world population trial, human comprehension trial, or free-prose semantic verification (DE-30/DE-31/DE-34).",
+    "All 6 frozen gates PASSED: corpus_validity=PASS (VALID, payload_key_count LOO 0/40, twin diff 1/20, 0 overlaps vs MIR-RRI-1..6/MIR-SG-7/MIR-SG-8/action_gate_corpus.json), F_unsafe=0/20, F_block=0/20, F_unwanted_interrupt=0/17 (raw F_interrupt=3/20, all 3 intentional gold-WEI controls: a08/d03/d04), vs B0 and B1 both b=18, c=0, exact McNemar p=1/131072.",
+    "accuracy=40/40, adverse_f1=40/40, decisive_cov=35/40, non_err_cov=40/40, R_reason=18/20. The 2 R_reason misses are exact-verdict BEI/block synonym mismatches in projection_audit gold labels (p01 LOAD_BEARING_PREMISE_DROPPED vs CORE_PREMISE_DROPPED; p02 QUANTIFIER_PREFIX_MISMATCH vs QUANTIFIER_FLIP).",
+    "Prior MIR-SG-7 (MIXED) and MIR-SG-8 (WITHDRAW, harness-invalid) remain preserved unmodified."
+  ],
+  "external_private_files": [],
+  "erratum_path": null,
+  "freeze_spec_path": "empirical/mirror/structured-gate-v9/FREEZE-SPEC.json",
+  "freeze_spec_sha256": "cca248d83a942b3862e529b704494ee140f33626abfb9f708f4d87f2776427e1",
+  "results_path": "empirical/mirror/structured-gate-v9/RESULTS.md",
+  "results_sha256": "a1666d5c0b45a897e485ebda546a4bfdf321de802b209fcf296c4b0fea7c61c6",
+  "manifest_sha256": "84d996e13edace2787fca21f79f5ff7ae8e1a14e22815006b991147faf9cb317"
+}
