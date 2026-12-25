@@ -9,7 +9,7 @@
 **想读懂它 · To understand it**
 
 1. [全局一页纸](THE-WHOLE-PICTURE.zh.md)（[English](THE-WHOLE-PICTURE.md)）：我们在问什么，什么站得住，什么败了。
-2. 动手试一次判断：[还来得及吗？](LIVING-SEED.zh.md#is-it-still-timely)，用存下的读数，先下初判，再看要不要改口。英文读者可以从[一个小湖的最后期限](../README.md#small-lake)开始。
+2. 动手试一次判断：[还来得及吗？](LIVING-SEED.zh.md#is-it-still-timely)（[English](LIVING-SEED.md#is-it-still-timely)），用存下的读数，先下初判，再看要不要改口。
 3. [实验教会了我们什么](../empirical/README.md)（英文）：按问题讲，败绩和局限都在。
 4. 回到这里，从下面八个问题里挑一个走进去。想看证明，读 [形式主干](../formal/README.md)，再读[数学导读](KERNEL.zh.md)（[English](KERNEL.md)）。
 
@@ -36,9 +36,9 @@
 ### 1. 只从差异、变化与关系出发，什么是不可再约的？ · Starting only from difference, change and relation, what cannot be reduced further?
 
 - **目前的回答。** 一组带前提的律，已在 Lean 里证明，不用额外公理。一个单元在哪里守得住，读它的人在哪里能断定，出自[同一条算子](../formal/Dao/Core/Kernel/OneOperator.lean)。往回看又有一条律：凡是会显出样子的，都叫一个地方；先画出每个地方接下来的样子要看哪些地方，两段经过若在某处不同，这处差别总能顺着连线往回追，追到开头，或追到图上没有交代的一处（[`comesFrom`](../formal/Dao/Core/Communication/Differences.lean)，建在 [`Link`](../formal/Dao/Core/Kernel/Link.lean) 上）。这张图是给定的。阻碍、组合与开放各有自己的前提，不由那条算子得出。纯关系本身什么也不禁止，资源会耗尽是另加的数量前提。
-- **另一种解释。** 四分法反映的只是我们的建模选择。另一组基本概念也许同样能索引这些结果。
+- **另一种解释。** 把问题写成单元、同一条算子与给定的依赖图，本身就是建模选择；另一套基本概念也许能用更少或不同的前提说出同样的边界。
 - **什么会让我们改口。** 出现一类归不进去的阻碍；或一个更简单的起点，用更少的前提推出更多。
-- **从这里读。** [形式主干](../formal/README.md) · 数学导读里的[同一条算子](KERNEL.zh.md#ch4-one-operator)和[这里成立的，是从哪里来的](KERNEL.zh.md#looking-back)。**历史。** [基础与逻辑](../history/pieces/foundations-and-logic/PIECE.md) · [谱系](../history/pieces/foundations-and-logic/theories/LINEAGE.zh.md) · [《中华变化论》](../history/pieces/foundations-and-logic/theories/becoming/history/THE-THEORY-OF-BECOMING-ZHONGHUA.md) · [归档证明：五条前提各推出什么结构](../history/pieces/alignment-and-governance/lean/unification-frontiers/UnificationFrontiers/RelationalNecessity.lean#L49-L81)
+- **从这里读。** [形式主干](../formal/README.md) · 数学导读里的[同一条算子](KERNEL.zh.md#ch4-one-operator)和[这里成立的，是从哪里来的](KERNEL.zh.md#looking-back) · [原问回看（含 Q12 中华思想脉络）](ORIGINAL-QUESTIONS-AUDIT.zh.md)。**历史。** [基础与逻辑](../history/pieces/foundations-and-logic/PIECE.md) · [谱系](../history/pieces/foundations-and-logic/theories/LINEAGE.zh.md) · [十月八章《变化论》底稿](../history/pieces/foundations-and-logic/theories/becoming/chapters/README.md) · [中华思想源流对照](../history/pieces/foundations-and-logic/theories/becoming/history/CHINESE-SOURCES-AND-BECOMING.md) · [《中华变化论》](../history/pieces/foundations-and-logic/theories/becoming/history/THE-THEORY-OF-BECOMING-ZHONGHUA.md) · [归档证明：五条前提各推出什么结构](../history/pieces/alignment-and-governance/lean/unification-frontiers/UnificationFrontiers/RelationalNecessity.lean#L49-L81)
 
 ### 2. 组合与压缩的极限在哪里？ · Where are the limits of composition and compression?
 
@@ -73,7 +73,7 @@
 - **目前的回答。** 写成结构化的句子以后，核对立得住：伪造和篡改会被拒绝。放到平常的散文里，敞镜几轮检验都没有分清好坏；没有参照的数字，它也辨不出真假。
 - **另一种解释。** 一张简单的表格加上人的复核，也许同样有效。
 - **什么会让我们改口。** 在实际使用里，它的提醒改变不了任何决定；或句子都通过了核对，伤害却照样经由散文发生。
-- **从这里读。** [《文》要描述什么，今天还做不到什么](../wen/README.md#aim) · [工作台](../wen/web/README.md) · [核心现在实现了什么](design/wen-unification/WEN-CORE-SPEC-V1.zh.md) · [「懂」与「说」做到了哪里](design/wen-unification/DONG-AND-SHUO-ENGINE.zh.md) · [一份整体设计](design/wen-unification/ONE-WEN.zh.md)（只实施了一部分） · [还没到核的原句](../wen/spec/statement_fidelity_ledger.json) · [执行时略过的子句](../wen/spec/exec_noop_ledger.json) · [与 Lean 的桥](../wen/bridges/README.md) · [敞镜](../mirror/README.md) · [认证 WASM](design/l4-verified-wasm-refinement.zh.md)及其[治理步进器](design/l4-verified-gov-exec-wasm.zh.md)。**历史。** [语言与编码](../history/pieces/language-and-codes/PIECE.md) · [`KERNEL-0` 快照](../history/branches/kernel0-20261211/wen/spec/kernel_vectors/README.md) · [《文4》句法快照](../history/branches/wen4-syntax-metaphor-ops-20261210/wen/README.md)
+- **从这里读。** [《文》要描述什么，今天还做不到什么](../wen/README.md#aim)（现役以 `.gwen` 写作、在冻结 `.wenz` 基础库之上组织[统一典范](../wen/examples/general/canon/)） · [工作台](../wen/web/README.md) · [核心现在实现了什么](design/wen-unification/WEN-CORE-SPEC-V1.zh.md) · [「懂」与「说」做到了哪里](design/wen-unification/DONG-AND-SHUO-ENGINE.zh.md) · [一份整体设计](design/wen-unification/ONE-WEN.zh.md)（只实施了一部分） · [还没到核的原句](../wen/spec/statement_fidelity_ledger.json) · [执行时略过的子句](../wen/spec/exec_noop_ledger.json) · [与 Lean 的零公理桥](../wen/bridges/README.md) · [敞镜](../mirror/README.md) · [认证 WASM](design/l4-verified-wasm-refinement.zh.md)及其[治理步进器](design/l4-verified-gov-exec-wasm.zh.md)。**历史。** [语言与编码](../history/pieces/language-and-codes/PIECE.md) · [中华思想源流对照](../history/pieces/foundations-and-logic/theories/becoming/history/CHINESE-SOURCES-AND-BECOMING.md) · [`KERNEL-0` 快照](../history/branches/kernel0-20261211/wen/spec/kernel_vectors/README.md) · [《文4》句法快照](../history/branches/wen4-syntax-metaphor-ops-20261210/wen/README.md)
 
 <a id="alignment"></a>
 ### 7. 一种做法越成功，越消耗它赖以成功的条件，人和 AI 怎样及时改向？ · When success uses up its own conditions, how can people and AI change course in time?
@@ -83,7 +83,7 @@
 - **目前的回答。** 若两条路此刻记录相同，此后一安一危，只看这段记录又从不误报的警报必会漏掉危险。满足所列前提的锁入，换任何读取节奏都解不开。启用后的刹车在正门槛下无法靠表决撤销，只能等到期。在我们自己搭的模型里，动作太慢或看不见要害，都会让警报白响。另有一个只看谁影响得到谁的必要条件。先把谁接下来的样子要看谁画全，设没有偶然，没有哪一串事先定好的做法两种处境都守得住，而在一种处境里守得住的，在另一种里至少也做得了。若凭看见的再选，两边都守住了，那么必有一处差别有路传到看的人那里，他随后做的事必有路送到要守的东西，而且就在那一刻，也有一处差别影响得到它。少了一条，记性再好也不行（[`mustBeInTime`](../formal/Dao/Core/Communication/Differences.lean)）。做事的人若只凭看得见的来定，走的步数又还不够差别传到看得见的地方，两边的记录就一直相同。这两条路若一安一危，只看到那时为止的记录、又从不误报的警报，就必会漏掉危险（[`splitUntilReached`](../formal/Dao/Core/Communication/Differences.lean)）。有路，也不保证做得到。真实的处境里有没有这些路，要到现场去看。
 - **另一种解释。** 真实的机构和模型未必满足这些前提。锁入也许会被模型以外的人打破，比特币矿池就是这样。
 - **什么会让我们改口。** 前提成立，锁入却自行解开；或在真实的链路上，外面的停止信号按时送到，并且改变了结局。
-- **从这里读。** [对齐账本](LOOP.md) · [还来得及吗？](LIVING-SEED.zh.md#is-it-still-timely) · [协作、生生与元吸引子](design/COOPERATION-AND-RENEWAL.zh.md) · [谁因此更能独立判断？](design/WHO-CAN-CORRECT-WHOM.zh.md) · [上次反思](design/ALIGNMENT-REFLECTION-2026-12-21.zh.md)。**证明。** [及时观察](../formal/Dao/Alignment/Theory/TimelyObservation.lean) · [锁入](../formal/Dao/Alignment/Theory/CompoundingLockIn.lean) · [共同刹车](../formal/Dao/Alignment/Theory/CoAlignment.lean)与[它的复查](../formal/Dao/Alignment/Theory/BrakeReview.lean) · [多季再生](../formal/Dao/Alignment/Theory/MultiSeasonRegen.lean) · [各自看都行得通](../formal/Dao/Alignment/Theory/DecentralizedCompat.lean) · [公平时钟](../formal/Dao/Alignment/Governance/GovFairness.lean)。**工具。** [温度计](../mirror/thermometer.py) · [第二个独立检查器](design/thermometer/CHECKER-FEASIBILITY.md)。**历史。** [对齐与治理](../history/pieces/alignment-and-governance/PIECE.md) · [《大同未来》](../history/pieces/foundations-and-logic/manuscripts/datong-future-2026-11-18.md) · [组织行动快照](../history/branches/organizing-action-20261216/docs/design/direction-review/organizing-action/README.md)
+- **从这里读。** [对齐账本](LOOP.md) · [还来得及吗？](LIVING-SEED.zh.md#is-it-still-timely) · [原问回看（含 Q5 所省之力未归于人）](ORIGINAL-QUESTIONS-AUDIT.zh.md) · [协作、生生与元吸引子](design/COOPERATION-AND-RENEWAL.zh.md) · [谁因此更能独立判断？](design/WHO-CAN-CORRECT-WHOM.zh.md) · [上次反思](design/ALIGNMENT-REFLECTION-2026-12-21.zh.md)。**证明与实证。** [及时观察](../formal/Dao/Alignment/Theory/TimelyObservation.lean) · [锁入与所省之力分配](../formal/Dao/Alignment/Theory/CompoundingLockIn.lean) · [所省之力归属实证](../empirical/human/q5-bearer-return-v1/RESULTS.md) · [共同刹车](../formal/Dao/Alignment/Theory/CoAlignment.lean)与[它的复查](../formal/Dao/Alignment/Theory/BrakeReview.lean) · [多季再生](../formal/Dao/Alignment/Theory/MultiSeasonRegen.lean) · [各自看都行得通](../formal/Dao/Alignment/Theory/DecentralizedCompat.lean) · [公平时钟](../formal/Dao/Alignment/Governance/GovFairness.lean)。**工具。** [温度计](../mirror/thermometer.py) · [第二个独立检查器](design/thermometer/CHECKER-FEASIBILITY.md)。**历史。** [对齐与治理](../history/pieces/alignment-and-governance/PIECE.md) · [《大同未来》](../history/pieces/foundations-and-logic/manuscripts/datong-future-2026-11-18.md) · [组织行动快照](../history/branches/organizing-action-20261216/docs/design/direction-review/organizing-action/README.md)
 
 ### 8. 应当与美从何而来？人为什么珍惜某一种听法？ · Where do ought and beauty come from, and why do people treasure one way of hearing?
 
@@ -104,13 +104,11 @@
 | [**我们怎样求真**](HOW-WE-INQUIRE.zh.md) | 中文 | [总纲](../AGENTS.md)各条规则的理由和例子，以及当下的第一目标（这一节是草稿，待 Ren 定稿） |
 | [**`LOOP.md`**](LOOP.md) · [**`LOOP-NOTES.md`**](LOOP-NOTES.md) | EN | **对齐账本**：每条论断一行，写明答案（已证、有支持、已推翻、未定）和是否还在做。细节、数字与保留意见都在笔记里 |
 | [**实验教会了我们什么**](../empirical/README.md) · [**`TESTS.zh.md`**](../empirical/TESTS.zh.md) · [**`TESTS.md`**](../empirical/TESTS.md) | EN · 中文 | **实证**：前一页按问题讲学到了什么，以及怎样新添一项研究；后两页是每项检验一行的登记册 |
-| [**`LIVING-SEED.zh.md`**](LIVING-SEED.zh.md) · [**`LIVING-SEED.md`**](LIVING-SEED.md) | 中文 · EN | **一体之言与 10 分钟实作入口**：从同一份记录能容许的不同后果，谈 AI 对齐与共同判断 |
+| [**`LIVING-SEED.zh.md`**](LIVING-SEED.zh.md) · [**`LIVING-SEED.md`**](LIVING-SEED.md) | 中文 · EN | **定日旗舰长文与 10 分钟实作入口**（2026-12-10 稿，非现役全局总览；现役总览见[全局一页纸](THE-WHOLE-PICTURE.zh.md)）：从同一份记录能容许的不同后果，谈 AI 对齐与共同判断 |
 | [**`KERNEL.zh.md`**](KERNEL.zh.md) · [**`KERNEL.md`**](KERNEL.md) | 中文 · EN | **形式数学核导读**：从单个观测单元 `Triple`/`ZiCore` 经同一条算子 `BestSound`、有人选择时的 `CanKeep` 和往回看的 `Link`，再经 `SpineBus`、`RecursiveUnit`、`GluingObstruction`、`MorphismTower`、`OpenRevision` 到 `验 ⊭`/`独 ⊭` 与四层主干 |
 | [**`../formal/README.md`**](../formal/README.md) · [**`../formal/INDEX.md`**](../formal/INDEX.md) | EN | **Lean 4 主干一页入口与全自动模块总表**：五句话说清理论、阅读次序、构建命令、隔离证据与自动清单 |
 | [**`SDK.md`**](SDK.md) | EN | **怎样使用这些证明**与不用 Lean 的工具：各到了哪一步，从别的项目怎样引用，按需要找定理 |
 | [**`design/README.md`**](design/README.md) | 中文 · EN | **分层设计档案索引**：区分现役规格、定日审阅与历史/已取代蓝图 |
-| [**`LIVING-INQUIRY-WHOLE-PICTURE.zh.md`**](design/LIVING-INQUIRY-WHOLE-PICTURE.zh.md) | 中文 | **活探究完整图景总账**：六环四列回收、三线谱系纠偏、红牌/败绩保留与 Path-A 真断口判定 |
-| [**`DYNAMICS-ATLAS-QUICKREF.zh.md`**](design/DYNAMICS-ATLAS-QUICKREF.zh.md) | 中文 | **动力学图集一页速查**：八族 272 条动力学归档速查、四级出口与 `drops`、`JOINS` 不完备披露及 `LinearBlankets`/3 态残差反例 |
 | [**`COMMONS.md`**](COMMONS.md) · [**`THIRD-PARTY.md`**](THIRD-PARTY.md) | EN | **共有与署名**：作者为什么放弃一切权利，[CC0 1.0](../LICENSE) 怎样把这份放弃写成法律认得的形式，由谁写成；以及哪些材料是别人的、各按什么条款 |
 | [**`KEYS.toml`**](KEYS.toml) | TOML | **稳定键命名空间登记表**：供 `history/query.py --refs <KEY>` 实时派生反向链接 |
 
@@ -183,6 +181,8 @@
 | [**`ONTOLOGY-100.zh.md`**](ONTOLOGY-100.zh.md) | 中文 | 2026-12-10 v1.0 早期本体综合稿（保存四律、子与蕴的早期阐述） |
 | [**`REVIEW-2026-12-11.md`**](REVIEW-2026-12-11.md) | EN | 2026-12-11 切仓期代码库审阅与复现记录快照 |
 | [**`ORIGINAL-QUESTIONS-AUDIT.zh.md`**](ORIGINAL-QUESTIONS-AUDIT.zh.md) | 中文 | 2026-12-16 原问回看与偏题审计基线（对照早期原问与现役主干/实证落差）。另见[引文今昔对照](design/CONCERN-AND-REVISION.zh.md#named-citations)与[Q10 表决撤销勘误](design/CONCERN-AND-REVISION.zh.md#quorum-correction) |
+| [**`LIVING-INQUIRY-WHOLE-PICTURE.zh.md`**](design/LIVING-INQUIRY-WHOLE-PICTURE.zh.md) | 中文 | 2026-12-23 考古与活探究综合快照（非现役全局总览；现役入口见[全局一页纸](THE-WHOLE-PICTURE.zh.md)、[`LOOP.md`](LOOP.md)与[`formal/INDEX.md`](../formal/INDEX.md)） |
+| [**`DYNAMICS-ATLAS-QUICKREF.zh.md`**](design/DYNAMICS-ATLAS-QUICKREF.zh.md) | 中文 | `archive/v1-final` 动力学图集只读归档速查（出口、`drops`、`JOINS` 不完备披露及 3 态残差反例；非现役全局入口） |
 | [**`MULTI-EIGENVALUE-EOS-TUBE.zh.md`**](MULTI-EIGENVALUE-EOS-TUBE.zh.md) · [**`MULTI-EIGENVALUE-EOS-TUBE.md`**](MULTI-EIGENVALUE-EOS-TUBE.md) | 中文 · EN | 多特征值 EoS 锥投影与亚矫顽稳定管专题说明（对应 `Dao.Learning.Neural.EoS*`） |
 
 ---
@@ -201,7 +201,7 @@
   [`papers/alignment-limits-and-co-alignment/paper-en.md`](papers/alignment-limits-and-co-alignment/paper-en.md)
 - **Compression Spillover, Finite-Prefix Undecidability, and Neural Care Cliffs:**
   [`papers/compression-spillover-and-scope-genesis/paper-en.md`](papers/compression-spillover-and-scope-genesis/paper-en.md)
-- **Unified Compositional Alignment Synthesis (Master Index — `EN` / `中文`):**
+- **Unified Compositional Alignment Synthesis (Dated `2026-12-09` Synthesis — `EN` / `中文`):**
   [`papers/unified-theory-of-compositional-alignment/paper-en.md`](papers/unified-theory-of-compositional-alignment/paper-en.md) · [`paper-zh.md`](papers/unified-theory-of-compositional-alignment/paper-zh.md)
 - **从无前提的变化与结构到四根不可约支柱（How Four Irreducible Pillars Emerged From Nothing But Change and Structure — Internal Chronicle):**
   [`papers/how-four-pillars-emerged-from-change/paper-zh.md`](papers/how-four-pillars-emerged-from-change/paper-zh.md) · [`EN`](papers/how-four-pillars-emerged-from-change/paper-en.md) · [`README`](papers/how-four-pillars-emerged-from-change/README.md)

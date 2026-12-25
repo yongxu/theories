@@ -20,7 +20,7 @@ It asks whether a sign on a door can still answer correctly after the situation 
 
 ## The theory in five sentences
 
-A **unit** is a process, a window through which it is seen, and a guard, which is a condition it must keep. One operator does the work: it takes the largest region inside a guard that is closed under a relation. With "one step" you get where the guard lasts; inside that, with "looks the same", where a reader can tell that it lasts; with both at once, where it lasts through any mix of steps and swaps between look-alikes. When someone chooses the action, the same shape gives where the present reading is always enough to choose safely. Whether units compose, and whether any set of terms can ever be complete, are separate questions with premises of their own.
+A **unit** is a process, a window through which it is seen, and a guard, which is a condition it must keep. One operator (`Fixpoint.BestSound`, gathered into a unifying summary in [`OneOperator`](formal/Dao/Core/Kernel/OneOperator.lean)) takes the largest region inside a guard that is closed under a relation, while most of the Lean library imports the underlying kernel modules (`Unfolding`, `Observation`, `Fixpoint`, `JointKernel`, `Unit`) directly. With "one step" you get where the guard lasts; inside that, with "looks the same", where a reader can tell that it lasts; with both at once, where it lasts through any mix of steps and swaps between look-alikes. When someone chooses the action, a greatest fixed point of the same form, adding a choice of action at each step, gives where the present reading is always enough to choose safely. Whether units compose, and whether any set of terms can ever be complete, are separate questions with premises of their own.
 
 For example, take a pool whose gauge reads steady, waning or empty, with the guard "not dry". From one waning state the pool can only refill; from another it can drain. In the first it lasts, but the gauge cannot tell you so ([LosableUnit](formal/Dao/Core/Models/LosableUnit.lean)).
 
@@ -55,12 +55,13 @@ PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m mirror mcp
 (cd formal/core-isolated && lake build)
 python3 -B -O formal/scripts/check_architecture.py
 
-# 4. Fresh-checkout Dual-WASM bootstrap (matches .github/workflows/ci.yml; builds gitignored WASM artifacts once)
+# 4. Fresh-checkout WASM bootstrap (matches .github/actions/build-wen-dist/action.yml; for only the primary native workbench, see wen/README.md#build-workbench)
 cargo build --manifest-path wen/Cargo.toml --release --target wasm32-unknown-unknown \
   -p daoli-kernel-wasm -p daoli-core-wasm -p daoli-stage0-wasm \
-  -p daoli-elab-wasm -p daoli-smt-wasm -p daoli-cgg-wasm -p daoli-seed-wasm -p daoli-verdict-wasm
+  -p daoli-elab-wasm -p daoli-smt-wasm -p daoli-cgg-wasm -p daoli-seed-wasm -p daoli-verdict-wasm \
+  -p daoli-wen-native-wasm
 node --no-maglev wen/web/copy_wasm.mjs
-cargo test --manifest-path wen/Cargo.toml -p daoli-wen-m0 -p daoli-verdict-wasm
+cargo test --manifest-path wen/Cargo.toml -p daoli-wen-m0 -p daoli-wen-native-wasm -p daoli-verdict-wasm
 
 # 5. Verify Mirror unit tests, EX9 offline replay, and static repository integrity gates
 PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m unittest discover -s mirror/tests -p 'test_*.py' -v
@@ -116,6 +117,6 @@ On data we had not produced, most of our forecasts failed or did no better than 
 | [`formal/`](formal/README.md) | The Lean proofs, with [the state of each module](formal/INDEX.md). [A guide to the mathematics](docs/KERNEL.md) explains them |
 | [`empirical/`](empirical/README.md) | The experiments: what they taught us, every test, and how to add one |
 | [`mirror/`](mirror/README.md) | Open Mirror, which checks digests, citations and undo, and works small decision tables. Python only |
-| [`wen/`](wen/README.md) | Wen (《文》), a language meant to describe anything, with no use fixed in advance ([aim](wen/README.md#aim)). Today it checks what is written, in [an offline workbench](wen/web/README.md), with links to the Lean proofs and ledgers of what is still missing. The compilers that rebuilt themselves bit for bit belong to archived generations; the current Wen does not compile itself |
+| [`wen/`](wen/README.md) | Wen (《文》), a language meant to describe anything, with no use fixed in advance ([aim](wen/README.md#aim)). Today `.gwen` authoring (with its [consolidated canon](wen/examples/general/canon/) built over the frozen `.wenz` foundation library) is checked in [an offline workbench](wen/web/README.md), paired with zero-axiom [Lean bridges](wen/bridges/README.md) and ledgers of what is still missing. The compilers that rebuilt themselves bit for bit belong to archived generations; the current Wen does not compile itself |
 | [`history/`](history/README.md) | Earlier work, kept to be read: pieces, branches, retired claims, and [the read-only archive](history/RAW-ARCHIVE.md) |
 | [`AGENTS.md`](AGENTS.md) | How we work here, for people and AIs who contribute |
