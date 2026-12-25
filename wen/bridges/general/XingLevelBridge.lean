@@ -1,14 +1,14 @@
 import WenBridges.General.Common
 
 /-!
-# General Bridges: `xing_dependent_and_noether_laws.gwen` ↔ `Dao.Core.WenSemantics.XingDependentMeta`
+# General Bridges: `xing_dependent_and_noether_laws.gwen` ↔ `Dao.Core.WenSemantics.XingUnifiedMeta`
 
 Four zero-axiom (`#[]`), bidirectionally transported bridges between the exported pure-`理`
-`XingLevel` laws and their `Dao.Core.WenSemantics.XingDependentMeta` counterparts:
-1. `限阶零右律|imax_zero_right` ↔ `Dao.Core.WenSemantics.XingDependentMeta.imaxZeroRight`
-2. `限阶升右律|imax_succ_right` ↔ `Dao.Core.WenSemantics.XingDependentMeta.imaxSuccRight`
-3. `阶代换保值律|inst_level_eval` ↔ `Dao.Core.WenSemantics.XingDependentMeta.instLevelEval`
-4. `阶代换恒等律|inst_level_id` ↔ `Dao.Core.WenSemantics.XingDependentMeta.instLevelId`
+`XingLevel` laws and their `Dao.Core.WenSemantics.XingUnifiedMeta` counterparts:
+1. `限阶零右律|imax_zero_right` ↔ `Dao.Core.WenSemantics.XingUnifiedMeta.imaxZeroRight`
+2. `限阶升右律|imax_succ_right` ↔ `Dao.Core.WenSemantics.XingUnifiedMeta.imaxSuccRight`
+3. `阶代换保值律|inst_level_eval` ↔ `Dao.Core.WenSemantics.XingUnifiedMeta.instLevelEval`
+4. `阶代换恒等律|inst_level_id` ↔ `Dao.Core.WenSemantics.XingUnifiedMeta.instLevelId`
 -/
 
 namespace WenBridges.General.XingLevelBridge
@@ -42,28 +42,28 @@ theorem wenStatementIsExport : WenStatement :=
 
 namespace DaoEntry
 
-def conclusion (a : Dao.Core.WenSemantics.XingDependentMeta.XingLevel) : Prop :=
-  Dao.Core.WenSemantics.XingDependentMeta.LevelEq (.imax a .zero) .zero
+def conclusion (a : Dao.Core.WenSemantics.XingUnifiedMeta.XingLevel) : Prop :=
+  Dao.Core.WenSemantics.XingUnifiedMeta.LevelEq (.imax a .zero) .zero
 
 end DaoEntry
 
 def DaoStatement : Prop :=
-  ∀ (a : Dao.Core.WenSemantics.XingDependentMeta.XingLevel),
+  ∀ (a : Dao.Core.WenSemantics.XingUnifiedMeta.XingLevel),
     DaoEntry.conclusion a
 
 theorem daoStatementIsDao : DaoStatement :=
-  @Dao.Core.WenSemantics.XingDependentMeta.imaxZeroRight
+  @Dao.Core.WenSemantics.XingUnifiedMeta.imaxZeroRight
 
 def sigmaA (_v : DaoliKernelV2Export.Nat → DaoliKernelV2Export.Nat)
     (a : DaoliKernelV2Export.XingLevel) :
-    Dao.Core.WenSemantics.XingDependentMeta.XingLevel :=
+    Dao.Core.WenSemantics.XingUnifiedMeta.XingLevel :=
   xingLevelToDao a
 
 theorem conclusionGlue (v : DaoliKernelV2Export.Nat → DaoliKernelV2Export.Nat)
     (a : DaoliKernelV2Export.XingLevel)
     (hDao : DaoEntry.conclusion (sigmaA v a)) :
     WenEntry.conclusion v a :=
-  let hEqNat : Dao.Core.WenSemantics.XingDependentMeta.evalLevel
+  let hEqNat : Dao.Core.WenSemantics.XingUnifiedMeta.evalLevel
       (fun n => natToDao (v (natFromDao n))) (.imax (xingLevelToDao a) .zero) = 0 :=
     hDao (fun n => natToDao (v (natFromDao n)))
   let hToDao : natToDao (DaoliKernelV2Export.eval_level v (.imax a .zero)) = 0 :=
@@ -73,7 +73,7 @@ theorem conclusionGlue (v : DaoliKernelV2Export.Nat → DaoliKernelV2Export.Nat)
   (eqIff _ _).mpr hWenEq
 
 theorem wenFromDao : WenStatement :=
-  fun v a => conclusionGlue v a (Dao.Core.WenSemantics.XingDependentMeta.imaxZeroRight (sigmaA v a))
+  fun v a => conclusionGlue v a (Dao.Core.WenSemantics.XingUnifiedMeta.imaxZeroRight (sigmaA v a))
 
 theorem daoFromWen : DaoStatement :=
   fun a val =>
@@ -81,7 +81,7 @@ theorem daoFromWen : DaoStatement :=
       (DaoliKernelV2Export.imax_zero_right
         (fun n => natFromDao (val (natToDao n)))
         (xingLevelFromDao a))
-    let hFrom : natFromDao (Dao.Core.WenSemantics.XingDependentMeta.evalLevel val (.imax a .zero)) = .zero :=
+    let hFrom : natFromDao (Dao.Core.WenSemantics.XingUnifiedMeta.evalLevel val (.imax a .zero)) = .zero :=
       eqTrans (evalLevelFromDao val (.imax a .zero)) hWen
     eqTrans (eqSymm (natRightInv _)) (eqCongrArg natToDao hFrom)
 
@@ -92,8 +92,8 @@ def spec : Guard.Spec where
   wenUnit := "DAO-XING-DEPENDENT-AND-NOETHER-LAWS"
   wenFile := "wen/examples/general/xing_dependent_and_noether_laws.gwen"
   wenThm := ``DaoliKernelV2Export.imax_zero_right
-  daoThm := ``Dao.Core.WenSemantics.XingDependentMeta.imaxZeroRight
-  daoFile := "formal/Dao/Core/WenSemantics/XingDependentMeta.lean"
+  daoThm := ``Dao.Core.WenSemantics.XingUnifiedMeta.imaxZeroRight
+  daoFile := "formal/Dao/Core/WenSemantics/XingUnifiedMeta.lean"
   wenStatement := ``WenStatement
   daoStatement := ``DaoStatement
   wenStatementIsExport := ``wenStatementIsExport
@@ -158,26 +158,26 @@ theorem wenStatementIsExport : WenStatement :=
 
 namespace DaoEntry
 
-def conclusion (a b : Dao.Core.WenSemantics.XingDependentMeta.XingLevel) : Prop :=
-  Dao.Core.WenSemantics.XingDependentMeta.LevelEq (.imax a (.succ b)) (.max a (.succ b))
+def conclusion (a b : Dao.Core.WenSemantics.XingUnifiedMeta.XingLevel) : Prop :=
+  Dao.Core.WenSemantics.XingUnifiedMeta.LevelEq (.imax a (.succ b)) (.max a (.succ b))
 
 end DaoEntry
 
 def DaoStatement : Prop :=
-  ∀ (a b : Dao.Core.WenSemantics.XingDependentMeta.XingLevel),
+  ∀ (a b : Dao.Core.WenSemantics.XingUnifiedMeta.XingLevel),
     DaoEntry.conclusion a b
 
 theorem daoStatementIsDao : DaoStatement :=
-  @Dao.Core.WenSemantics.XingDependentMeta.imaxSuccRight
+  @Dao.Core.WenSemantics.XingUnifiedMeta.imaxSuccRight
 
 def sigmaA (_v : DaoliKernelV2Export.Nat → DaoliKernelV2Export.Nat)
     (a _b : DaoliKernelV2Export.XingLevel) :
-    Dao.Core.WenSemantics.XingDependentMeta.XingLevel :=
+    Dao.Core.WenSemantics.XingUnifiedMeta.XingLevel :=
   xingLevelToDao a
 
 def sigmaB (_v : DaoliKernelV2Export.Nat → DaoliKernelV2Export.Nat)
     (_a b : DaoliKernelV2Export.XingLevel) :
-    Dao.Core.WenSemantics.XingDependentMeta.XingLevel :=
+    Dao.Core.WenSemantics.XingUnifiedMeta.XingLevel :=
   xingLevelToDao b
 
 theorem conclusionGlue (v : DaoliKernelV2Export.Nat → DaoliKernelV2Export.Nat)
@@ -193,7 +193,7 @@ theorem conclusionGlue (v : DaoliKernelV2Export.Nat → DaoliKernelV2Export.Nat)
 
 theorem wenFromDao : WenStatement :=
   fun v a b => conclusionGlue v a b
-    (Dao.Core.WenSemantics.XingDependentMeta.imaxSuccRight (sigmaA v a b) (sigmaB v a b))
+    (Dao.Core.WenSemantics.XingUnifiedMeta.imaxSuccRight (sigmaA v a b) (sigmaB v a b))
 
 theorem daoFromWen : DaoStatement :=
   fun a b val =>
@@ -213,8 +213,8 @@ def spec : Guard.Spec where
   wenUnit := "DAO-XING-DEPENDENT-AND-NOETHER-LAWS"
   wenFile := "wen/examples/general/xing_dependent_and_noether_laws.gwen"
   wenThm := ``DaoliKernelV2Export.imax_succ_right
-  daoThm := ``Dao.Core.WenSemantics.XingDependentMeta.imaxSuccRight
-  daoFile := "formal/Dao/Core/WenSemantics/XingDependentMeta.lean"
+  daoThm := ``Dao.Core.WenSemantics.XingUnifiedMeta.imaxSuccRight
+  daoFile := "formal/Dao/Core/WenSemantics/XingUnifiedMeta.lean"
   wenStatement := ``WenStatement
   daoStatement := ``DaoStatement
   wenStatementIsExport := ``wenStatementIsExport
@@ -284,23 +284,23 @@ theorem wenStatementIsExport : WenStatement :=
 namespace DaoEntry
 
 def conclusion (val : Nat → Nat)
-    (sub : Nat → Dao.Core.WenSemantics.XingDependentMeta.XingLevel)
-    (l : Dao.Core.WenSemantics.XingDependentMeta.XingLevel) : Prop :=
-  Dao.Core.WenSemantics.XingDependentMeta.evalLevel val
-    (Dao.Core.WenSemantics.XingDependentMeta.instLevel sub l) =
-  Dao.Core.WenSemantics.XingDependentMeta.evalLevel
-    (fun p => Dao.Core.WenSemantics.XingDependentMeta.evalLevel val (sub p)) l
+    (sub : Nat → Dao.Core.WenSemantics.XingUnifiedMeta.XingLevel)
+    (l : Dao.Core.WenSemantics.XingUnifiedMeta.XingLevel) : Prop :=
+  Dao.Core.WenSemantics.XingUnifiedMeta.evalLevel val
+    (Dao.Core.WenSemantics.XingUnifiedMeta.instLevel sub l) =
+  Dao.Core.WenSemantics.XingUnifiedMeta.evalLevel
+    (fun p => Dao.Core.WenSemantics.XingUnifiedMeta.evalLevel val (sub p)) l
 
 end DaoEntry
 
 def DaoStatement : Prop :=
   ∀ (val : Nat → Nat)
-    (sub : Nat → Dao.Core.WenSemantics.XingDependentMeta.XingLevel)
-    (l : Dao.Core.WenSemantics.XingDependentMeta.XingLevel),
+    (sub : Nat → Dao.Core.WenSemantics.XingUnifiedMeta.XingLevel)
+    (l : Dao.Core.WenSemantics.XingUnifiedMeta.XingLevel),
     DaoEntry.conclusion val sub l
 
 theorem daoStatementIsDao : DaoStatement :=
-  @Dao.Core.WenSemantics.XingDependentMeta.instLevelEval
+  @Dao.Core.WenSemantics.XingUnifiedMeta.instLevelEval
 
 def sigmaVal (v : DaoliKernelV2Export.Nat → DaoliKernelV2Export.Nat)
     (_s : DaoliKernelV2Export.Nat → DaoliKernelV2Export.XingLevel)
@@ -310,13 +310,13 @@ def sigmaVal (v : DaoliKernelV2Export.Nat → DaoliKernelV2Export.Nat)
 def sigmaSub (_v : DaoliKernelV2Export.Nat → DaoliKernelV2Export.Nat)
     (s : DaoliKernelV2Export.Nat → DaoliKernelV2Export.XingLevel)
     (_l : DaoliKernelV2Export.XingLevel) :
-    Nat → Dao.Core.WenSemantics.XingDependentMeta.XingLevel :=
+    Nat → Dao.Core.WenSemantics.XingUnifiedMeta.XingLevel :=
   fun n => xingLevelToDao (s (natFromDao n))
 
 def sigmaL (_v : DaoliKernelV2Export.Nat → DaoliKernelV2Export.Nat)
     (_s : DaoliKernelV2Export.Nat → DaoliKernelV2Export.XingLevel)
     (l : DaoliKernelV2Export.XingLevel) :
-    Dao.Core.WenSemantics.XingDependentMeta.XingLevel :=
+    Dao.Core.WenSemantics.XingUnifiedMeta.XingLevel :=
   xingLevelToDao l
 
 theorem conclusionGlue (v : DaoliKernelV2Export.Nat → DaoliKernelV2Export.Nat)
@@ -325,10 +325,10 @@ theorem conclusionGlue (v : DaoliKernelV2Export.Nat → DaoliKernelV2Export.Nat)
     (hDao : DaoEntry.conclusion (sigmaVal v s l) (sigmaSub v s l) (sigmaL v s l)) :
     WenEntry.conclusion v s l :=
   let hLhs := eqTrans (evalLevelToDao v (DaoliKernelV2Export.inst_level s l))
-    (eqCongrArg (Dao.Core.WenSemantics.XingDependentMeta.evalLevel (sigmaVal v s l))
+    (eqCongrArg (Dao.Core.WenSemantics.XingUnifiedMeta.evalLevel (sigmaVal v s l))
       (instLevelToDao s l))
   let hRhsInner : ∀ n,
-      Dao.Core.WenSemantics.XingDependentMeta.evalLevel (sigmaVal v s l) (sigmaSub v s l n) =
+      Dao.Core.WenSemantics.XingUnifiedMeta.evalLevel (sigmaVal v s l) (sigmaSub v s l n) =
       natToDao (DaoliKernelV2Export.eval_level v (s (natFromDao n))) :=
     fun n => eqSymm (evalLevelToDao v (s (natFromDao n)))
   let hRhs := eqTrans (evalLevelCongrDao hRhsInner (xingLevelToDao l))
@@ -340,7 +340,7 @@ theorem conclusionGlue (v : DaoliKernelV2Export.Nat → DaoliKernelV2Export.Nat)
 
 theorem wenFromDao : WenStatement :=
   fun v s l => conclusionGlue v s l
-    (Dao.Core.WenSemantics.XingDependentMeta.instLevelEval
+    (Dao.Core.WenSemantics.XingUnifiedMeta.instLevelEval
       (sigmaVal v s l) (sigmaSub v s l) (sigmaL v s l))
 
 theorem daoFromWen : DaoStatement :=
@@ -352,15 +352,15 @@ theorem daoFromWen : DaoStatement :=
     let hWen := (eqIff _ _).mp
       (DaoliKernelV2Export.inst_level_eval v' s' (xingLevelFromDao l))
     let hLhs := eqTrans
-      (evalLevelFromDao val (Dao.Core.WenSemantics.XingDependentMeta.instLevel sub l))
+      (evalLevelFromDao val (Dao.Core.WenSemantics.XingUnifiedMeta.instLevel sub l))
       (eqCongrArg (DaoliKernelV2Export.eval_level v') (instLevelFromDao sub l))
     let hRhsInner : ∀ n,
         DaoliKernelV2Export.eval_level v' (s' n) =
-        natFromDao (Dao.Core.WenSemantics.XingDependentMeta.evalLevel val (sub (natToDao n))) :=
+        natFromDao (Dao.Core.WenSemantics.XingUnifiedMeta.evalLevel val (sub (natToDao n))) :=
       fun n => eqSymm (evalLevelFromDao val (sub (natToDao n)))
     let hRhs := eqTrans (evalLevelCongrWen hRhsInner (xingLevelFromDao l))
       (eqSymm (evalLevelFromDao
-        (fun p => Dao.Core.WenSemantics.XingDependentMeta.evalLevel val (sub p)) l))
+        (fun p => Dao.Core.WenSemantics.XingUnifiedMeta.evalLevel val (sub p)) l))
     let hFrom := eqTrans hLhs (eqTrans hWen hRhs)
     eqTrans (eqSymm (natRightInv _))
       (eqTrans (eqCongrArg natToDao hFrom) (natRightInv _))
@@ -372,8 +372,8 @@ def spec : Guard.Spec where
   wenUnit := "DAO-XING-DEPENDENT-AND-NOETHER-LAWS"
   wenFile := "wen/examples/general/xing_dependent_and_noether_laws.gwen"
   wenThm := ``DaoliKernelV2Export.inst_level_eval
-  daoThm := ``Dao.Core.WenSemantics.XingDependentMeta.instLevelEval
-  daoFile := "formal/Dao/Core/WenSemantics/XingDependentMeta.lean"
+  daoThm := ``Dao.Core.WenSemantics.XingUnifiedMeta.instLevelEval
+  daoFile := "formal/Dao/Core/WenSemantics/XingUnifiedMeta.lean"
   wenStatement := ``WenStatement
   daoStatement := ``DaoStatement
   wenStatementIsExport := ``wenStatementIsExport
@@ -439,20 +439,20 @@ theorem wenStatementIsExport : WenStatement :=
 
 namespace DaoEntry
 
-def conclusion (l : Dao.Core.WenSemantics.XingDependentMeta.XingLevel) : Prop :=
-  Dao.Core.WenSemantics.XingDependentMeta.instLevel
-    Dao.Core.WenSemantics.XingDependentMeta.XingLevel.param l = l
+def conclusion (l : Dao.Core.WenSemantics.XingUnifiedMeta.XingLevel) : Prop :=
+  Dao.Core.WenSemantics.XingUnifiedMeta.instLevel
+    Dao.Core.WenSemantics.XingUnifiedMeta.XingLevel.param l = l
 
 end DaoEntry
 
 def DaoStatement : Prop :=
-  ∀ (l : Dao.Core.WenSemantics.XingDependentMeta.XingLevel), DaoEntry.conclusion l
+  ∀ (l : Dao.Core.WenSemantics.XingUnifiedMeta.XingLevel), DaoEntry.conclusion l
 
 theorem daoStatementIsDao : DaoStatement :=
-  @Dao.Core.WenSemantics.XingDependentMeta.instLevelId
+  @Dao.Core.WenSemantics.XingUnifiedMeta.instLevelId
 
 def sigmaL (l : DaoliKernelV2Export.XingLevel) :
-    Dao.Core.WenSemantics.XingDependentMeta.XingLevel :=
+    Dao.Core.WenSemantics.XingUnifiedMeta.XingLevel :=
   xingLevelToDao l
 
 theorem conclusionGlue (l : DaoliKernelV2Export.XingLevel)
@@ -464,7 +464,7 @@ theorem conclusionGlue (l : DaoliKernelV2Export.XingLevel)
   (eqIff _ _).mpr hWenEq
 
 theorem wenFromDao : WenStatement :=
-  fun l => conclusionGlue l (Dao.Core.WenSemantics.XingDependentMeta.instLevelId (sigmaL l))
+  fun l => conclusionGlue l (Dao.Core.WenSemantics.XingUnifiedMeta.instLevelId (sigmaL l))
 
 theorem daoFromWen : DaoStatement :=
   fun l =>
@@ -480,8 +480,8 @@ def spec : Guard.Spec where
   wenUnit := "DAO-XING-DEPENDENT-AND-NOETHER-LAWS"
   wenFile := "wen/examples/general/xing_dependent_and_noether_laws.gwen"
   wenThm := ``DaoliKernelV2Export.inst_level_id
-  daoThm := ``Dao.Core.WenSemantics.XingDependentMeta.instLevelId
-  daoFile := "formal/Dao/Core/WenSemantics/XingDependentMeta.lean"
+  daoThm := ``Dao.Core.WenSemantics.XingUnifiedMeta.instLevelId
+  daoFile := "formal/Dao/Core/WenSemantics/XingUnifiedMeta.lean"
   wenStatement := ``WenStatement
   daoStatement := ``DaoStatement
   wenStatementIsExport := ``wenStatementIsExport

@@ -10534,12 +10534,12 @@
             "wen": "WenCone.imax_succ_right.DaoliKernelV2Export.Nat"
           },
           {
-            "lean_or_dao": "Dao.Core.WenSemantics.XingDependentMeta.XingLevel",
+            "lean_or_dao": "Dao.Core.WenSemantics.XingUnifiedMeta.XingLevel",
             "theorem": "WenBridges.General.ImaxSuccRight.xingLevelLeftInv",
             "wen": "WenCone.imax_succ_right.DaoliKernelV2Export.XingLevel"
           },
           {
-            "lean_or_dao": "Dao.Core.WenSemantics.XingDependentMeta.evalLevel",
+            "lean_or_dao": "Dao.Core.WenSemantics.XingUnifiedMeta.evalLevel",
             "theorem": "WenBridges.General.ImaxSuccRight.evalLevelToDao",
             "wen": "WenCone.imax_succ_right.DaoliKernelV2Export.eval_level"
           }
@@ -10600,9 +10600,9 @@
         ]
       },
       "dao": {
-        "file": "formal/Dao/Core/WenSemantics/XingDependentMeta.lean",
-        "name": "Dao.Core.WenSemantics.XingDependentMeta.imaxSuccRight",
-        "source_sha256": "8c79168c252dfdd50da414c9bf25abc301fbbbd3dc644095cdd31d720f33ea98"
+        "file": "formal/Dao/Core/WenSemantics/XingUnifiedMeta.lean",
+        "name": "Dao.Core.WenSemantics.XingUnifiedMeta.imaxSuccRight",
+        "source_sha256": "d5448463a67561c2286754e21ef65534a2132cc435354e9b485ef34c88b0e269"
       },
       "export_sha256": "8786d9ff5d5e8ef68e85c7256b88ce51c029bf9690ef48cbe99b38e67d797e47",
       "guard": {
@@ -10756,12 +10756,12 @@
             "wen": "WenCone.imax_zero_right.DaoliKernelV2Export.Nat"
           },
           {
-            "lean_or_dao": "Dao.Core.WenSemantics.XingDependentMeta.XingLevel",
+            "lean_or_dao": "Dao.Core.WenSemantics.XingUnifiedMeta.XingLevel",
             "theorem": "WenBridges.General.ImaxZeroRight.xingLevelLeftInv",
             "wen": "WenCone.imax_zero_right.DaoliKernelV2Export.XingLevel"
           },
           {
-            "lean_or_dao": "Dao.Core.WenSemantics.XingDependentMeta.evalLevel",
+            "lean_or_dao": "Dao.Core.WenSemantics.XingUnifiedMeta.evalLevel",
             "theorem": "WenBridges.General.ImaxZeroRight.evalLevelToDao",
             "wen": "WenCone.imax_zero_right.DaoliKernelV2Export.eval_level"
           }
@@ -10815,9 +10815,9 @@
         ]
       },
       "dao": {
-        "file": "formal/Dao/Core/WenSemantics/XingDependentMeta.lean",
-        "name": "Dao.Core.WenSemantics.XingDependentMeta.imaxZeroRight",
-        "source_sha256": "8c79168c252dfdd50da414c9bf25abc301fbbbd3dc644095cdd31d720f33ea98"
+        "file": "formal/Dao/Core/WenSemantics/XingUnifiedMeta.lean",
+        "name": "Dao.Core.WenSemantics.XingUnifiedMeta.imaxZeroRight",
+        "source_sha256": "d5448463a67561c2286754e21ef65534a2132cc435354e9b485ef34c88b0e269"
       },
       "export_sha256": "8786d9ff5d5e8ef68e85c7256b88ce51c029bf9690ef48cbe99b38e67d797e47",
       "guard": {
@@ -10999,17 +10999,17 @@
             "wen": "WenCone.inst_level_eval.DaoliKernelV2Export.Nat"
           },
           {
-            "lean_or_dao": "Dao.Core.WenSemantics.XingDependentMeta.XingLevel",
+            "lean_or_dao": "Dao.Core.WenSemantics.XingUnifiedMeta.XingLevel",
             "theorem": "WenBridges.General.InstLevelEval.xingLevelLeftInv",
             "wen": "WenCone.inst_level_eval.DaoliKernelV2Export.XingLevel"
           },
           {
-            "lean_or_dao": "Dao.Core.WenSemantics.XingDependentMeta.evalLevel",
+            "lean_or_dao": "Dao.Core.WenSemantics.XingUnifiedMeta.evalLevel",
             "theorem": "WenBridges.General.InstLevelEval.evalLevelToDao",
             "wen": "WenCone.inst_level_eval.DaoliKernelV2Export.eval_level"
           },
           {
-            "lean_or_dao": "Dao.Core.WenSemantics.XingDependentMeta.instLevel",
+            "lean_or_dao": "Dao.Core.WenSemantics.XingUnifiedMeta.instLevel",
             "theorem": "WenBridges.General.InstLevelEval.instLevelToDao",
             "wen": "WenCone.inst_level_eval.DaoliKernelV2Export.inst_level"
           }
@@ -11081,9 +11081,9 @@
         ]
       },
       "dao": {
-        "file": "formal/Dao/Core/WenSemantics/XingDependentMeta.lean",
-        "name": "Dao.Core.WenSemantics.XingDependentMeta.instLevelEval",
-        "source_sha256": "8c79168c252dfdd50da414c9bf25abc301fbbbd3dc644095cdd31d720f33ea98"
+        "file": "formal/Dao/Core/WenSemantics/XingUnifiedMeta.lean",
+        "name": "Dao.Core.WenSemantics.XingUnifiedMeta.instLevelEval",
+        "source_sha256": "d5448463a67561c2286754e21ef65534a2132cc435354e9b485ef34c88b0e269"
       },
       "export_sha256": "8786d9ff5d5e8ef68e85c7256b88ce51c029bf9690ef48cbe99b38e67d797e47",
       "guard": {
@@ -11221,12 +11221,12 @@
             "wen": "WenCone.inst_level_id.DaoliKernelV2Export.Nat"
           },
           {
-            "lean_or_dao": "Dao.Core.WenSemantics.XingDependentMeta.XingLevel",
+            "lean_or_dao": "Dao.Core.WenSemantics.XingUnifiedMeta.XingLevel",
             "theorem": "WenBridges.General.InstLevelId.xingLevelLeftInv",
             "wen": "WenCone.inst_level_id.DaoliKernelV2Export.XingLevel"
           },
           {
-            "lean_or_dao": "Dao.Core.WenSemantics.XingDependentMeta.instLevel",
+            "lean_or_dao": "Dao.Core.WenSemantics.XingUnifiedMeta.instLevel",
             "theorem": "WenBridges.General.InstLevelId.instLevelIdToDao",
             "wen": "WenCone.inst_level_id.DaoliKernelV2Export.inst_level"
           }
@@ -11276,9 +11276,9 @@
         ]
       },
       "dao": {
-        "file": "formal/Dao/Core/WenSemantics/XingDependentMeta.lean",
-        "name": "Dao.Core.WenSemantics.XingDependentMeta.instLevelId",
-        "source_sha256": "8c79168c252dfdd50da414c9bf25abc301fbbbd3dc644095cdd31d720f33ea98"
+        "file": "formal/Dao/Core/WenSemantics/XingUnifiedMeta.lean",
+        "name": "Dao.Core.WenSemantics.XingUnifiedMeta.instLevelId",
+        "source_sha256": "d5448463a67561c2286754e21ef65534a2132cc435354e9b485ef34c88b0e269"
       },
       "export_sha256": "8786d9ff5d5e8ef68e85c7256b88ce51c029bf9690ef48cbe99b38e67d797e47",
       "guard": {
@@ -15026,7 +15026,7 @@
     "formal/Dao/Core/Structure/UnifiedDynamicsBus.lean": "7cdcaf7b5f95b0d61bfbf2261a45f6ee7b302dc6d22b07a3abc74e2b36aa8abb",
     "formal/Dao/Core/Structure/ZiOperator.lean": "80de01e575644bf7277e1d909cf1318654e452a484a7f7a9b130c8838967bd03",
     "formal/Dao/Core/WenSemantics/GradableScaleDrift.lean": "5ba66b038323b0cc671c4cad48feb3e35a177eb6e59920ebeb4678b047c67bc7",
-    "formal/Dao/Core/WenSemantics/XingDependentMeta.lean": "8c79168c252dfdd50da414c9bf25abc301fbbbd3dc644095cdd31d720f33ea98"
+    "formal/Dao/Core/WenSemantics/XingUnifiedMeta.lean": "d5448463a67561c2286754e21ef65534a2132cc435354e9b485ef34c88b0e269"
   },
   "dao_toolchain": "leanprover/lean4:v4.30.0-rc2",
   "export": {

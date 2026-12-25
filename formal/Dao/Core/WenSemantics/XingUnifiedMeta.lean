@@ -13,7 +13,8 @@ matching `wen/crates/daoli-wen-li/src/check.rs` (`Ctx::bind` and `Ctx::define`):
 
 1. **Universe Levels (`XingLevel`, `evalLevel`, `instLevel`, `LevelEq`, `levelNorm`):**
    `zero`, `param`, `succ`, `max`, `imax` with semantic equivalence, impredicative `imax u 0 ≡ 0`,
-   `levelIsAlwaysZero`, and sound local normalization.
+   `levelIsAlwaysZero`, and sound local normalization. `imaxZeroRight`, `imaxSuccRight`,
+   `instLevelEval`, and `instLevelId` back the four `XingLevelBridge` general bridges.
 2. **Four-Bit Monotonic Epistemic Wall Lattice (`WallMask`, `wallJoin`, `wallLe`, `wallOf`):**
    Exact 4-bit encoding matching `daoli-wen-ti/src/wall.rs` (`LI = 0`, `YAN = 1`, `YUAN = 2`,
    `WEN = 4`, `YUN = 8`). Proves lattice laws and monotonic taint preservation.
@@ -572,6 +573,11 @@ theorem levelListEqMap (sub : Nat → XingLevel) :
       rw [instLevelEval val sub _, instLevelEval val sub _]
       exact h (fun p => evalLevel val (sub p)))
     (levelListEqMap sub hs)
+
+theorem imaxZeroRight (a : XingLevel) : LevelEq (.imax a .zero) .zero := fun _ => rfl
+
+theorem imaxSuccRight (a b : XingLevel) : LevelEq (.imax a (.succ b)) (.max a (.succ b)) :=
+  fun _ => rfl
 
 private def normMax (a b : XingLevel) : XingLevel :=
   match a with

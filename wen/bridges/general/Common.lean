@@ -1,5 +1,5 @@
 import WenBridges.General.Export.GeneralCorpus
-import Dao.Core.WenSemantics.XingDependentMeta
+import Dao.Core.WenSemantics.XingUnifiedMeta
 import Dao.Core.Structure.TransformDynamicsBridge
 import Dao.Core.Structure.UnifiedDynamicsBus
 import Lean
@@ -74,13 +74,13 @@ theorem natRightInv : ∀ n, natToDao (natFromDao n) = n
 
 theorem natMaxToDao : ∀ a b,
     natToDao (DaoliKernelV2Export.nat_max a b) =
-      Dao.Core.WenSemantics.XingDependentMeta.natMax (natToDao a) (natToDao b)
+      Dao.Core.WenSemantics.XingUnifiedMeta.natMax (natToDao a) (natToDao b)
   | .zero, _ => Eq.refl _
   | .succ _, .zero => Eq.refl _
   | .succ a, .succ b => eqCongrArg Nat.succ (natMaxToDao a b)
 
 theorem natMaxFromDao : ∀ a b,
-    natFromDao (Dao.Core.WenSemantics.XingDependentMeta.natMax a b) =
+    natFromDao (Dao.Core.WenSemantics.XingUnifiedMeta.natMax a b) =
       DaoliKernelV2Export.nat_max (natFromDao a) (natFromDao b)
   | Nat.zero, _ => Eq.refl _
   | Nat.succ _, Nat.zero => Eq.refl _
@@ -88,24 +88,24 @@ theorem natMaxFromDao : ∀ a b,
 
 theorem natImaxToDao : ∀ a b,
     natToDao (DaoliKernelV2Export.nat_imax a b) =
-      Dao.Core.WenSemantics.XingDependentMeta.imaxNat (natToDao a) (natToDao b)
+      Dao.Core.WenSemantics.XingUnifiedMeta.imaxNat (natToDao a) (natToDao b)
   | _, .zero => Eq.refl Nat.zero
   | a, .succ b => natMaxToDao a (.succ b)
 
 theorem natImaxFromDao : ∀ a b,
-    natFromDao (Dao.Core.WenSemantics.XingDependentMeta.imaxNat a b) =
+    natFromDao (Dao.Core.WenSemantics.XingUnifiedMeta.imaxNat a b) =
       DaoliKernelV2Export.nat_imax (natFromDao a) (natFromDao b)
   | _, Nat.zero => Eq.refl _
   | a, Nat.succ b => natMaxFromDao a (Nat.succ b)
 
-def xingLevelToDao : DaoliKernelV2Export.XingLevel → Dao.Core.WenSemantics.XingDependentMeta.XingLevel
+def xingLevelToDao : DaoliKernelV2Export.XingLevel → Dao.Core.WenSemantics.XingUnifiedMeta.XingLevel
   | .zero => .zero
   | .param idx => .param (natToDao idx)
   | .succ a => .succ (xingLevelToDao a)
   | .max a b => .max (xingLevelToDao a) (xingLevelToDao b)
   | .imax a b => .imax (xingLevelToDao a) (xingLevelToDao b)
 
-def xingLevelFromDao : Dao.Core.WenSemantics.XingDependentMeta.XingLevel → DaoliKernelV2Export.XingLevel
+def xingLevelFromDao : Dao.Core.WenSemantics.XingUnifiedMeta.XingLevel → DaoliKernelV2Export.XingLevel
   | .zero => .zero
   | .param idx => .param (natFromDao idx)
   | .succ a => .succ (xingLevelFromDao a)
@@ -121,26 +121,26 @@ theorem xingLevelLeftInv : ∀ l, xingLevelFromDao (xingLevelToDao l) = l
 
 theorem xingLevelRightInv : ∀ l, xingLevelToDao (xingLevelFromDao l) = l
   | .zero => Eq.refl _
-  | .param idx => eqCongrArg Dao.Core.WenSemantics.XingDependentMeta.XingLevel.param (natRightInv idx)
-  | .succ a => eqCongrArg Dao.Core.WenSemantics.XingDependentMeta.XingLevel.succ (xingLevelRightInv a)
-  | .max a b => eqCongr2 Dao.Core.WenSemantics.XingDependentMeta.XingLevel.max
+  | .param idx => eqCongrArg Dao.Core.WenSemantics.XingUnifiedMeta.XingLevel.param (natRightInv idx)
+  | .succ a => eqCongrArg Dao.Core.WenSemantics.XingUnifiedMeta.XingLevel.succ (xingLevelRightInv a)
+  | .max a b => eqCongr2 Dao.Core.WenSemantics.XingUnifiedMeta.XingLevel.max
       (xingLevelRightInv a) (xingLevelRightInv b)
-  | .imax a b => eqCongr2 Dao.Core.WenSemantics.XingDependentMeta.XingLevel.imax
+  | .imax a b => eqCongr2 Dao.Core.WenSemantics.XingUnifiedMeta.XingLevel.imax
       (xingLevelRightInv a) (xingLevelRightInv b)
 
 theorem evalLevelToDao (v : DaoliKernelV2Export.Nat → DaoliKernelV2Export.Nat) :
     ∀ l, natToDao (DaoliKernelV2Export.eval_level v l) =
-      Dao.Core.WenSemantics.XingDependentMeta.evalLevel (fun n => natToDao (v (natFromDao n))) (xingLevelToDao l)
+      Dao.Core.WenSemantics.XingUnifiedMeta.evalLevel (fun n => natToDao (v (natFromDao n))) (xingLevelToDao l)
   | .zero => Eq.refl Nat.zero
   | .param idx => eqSymm (eqCongrArg (fun k => natToDao (v k)) (natLeftInv idx))
   | .succ a => eqCongrArg Nat.succ (evalLevelToDao v a)
   | .max a b => eqTrans (natMaxToDao _ _)
-      (eqCongr2 Dao.Core.WenSemantics.XingDependentMeta.natMax (evalLevelToDao v a) (evalLevelToDao v b))
+      (eqCongr2 Dao.Core.WenSemantics.XingUnifiedMeta.natMax (evalLevelToDao v a) (evalLevelToDao v b))
   | .imax a b => eqTrans (natImaxToDao _ _)
-      (eqCongr2 Dao.Core.WenSemantics.XingDependentMeta.imaxNat (evalLevelToDao v a) (evalLevelToDao v b))
+      (eqCongr2 Dao.Core.WenSemantics.XingUnifiedMeta.imaxNat (evalLevelToDao v a) (evalLevelToDao v b))
 
 theorem evalLevelFromDao (val : Nat → Nat) :
-    ∀ l, natFromDao (Dao.Core.WenSemantics.XingDependentMeta.evalLevel val l) =
+    ∀ l, natFromDao (Dao.Core.WenSemantics.XingUnifiedMeta.evalLevel val l) =
       DaoliKernelV2Export.eval_level (fun n => natFromDao (val (natToDao n))) (xingLevelFromDao l)
   | .zero => Eq.refl _
   | .param idx => eqSymm (eqCongrArg (fun k => natFromDao (val k)) (natRightInv idx))
@@ -153,8 +153,8 @@ theorem evalLevelFromDao (val : Nat → Nat) :
 def dataBridges : List (Lean.Name × Lean.Name × Lean.Name) := [
   (``DaoliKernelV2Export.Eq, ``Eq, ``eqIff),
   (``DaoliKernelV2Export.Nat, ``Nat, ``natLeftInv),
-  (``DaoliKernelV2Export.XingLevel, ``Dao.Core.WenSemantics.XingDependentMeta.XingLevel, ``xingLevelLeftInv),
-  (``DaoliKernelV2Export.eval_level, ``Dao.Core.WenSemantics.XingDependentMeta.evalLevel, ``evalLevelToDao)]
+  (``DaoliKernelV2Export.XingLevel, ``Dao.Core.WenSemantics.XingUnifiedMeta.XingLevel, ``xingLevelLeftInv),
+  (``DaoliKernelV2Export.eval_level, ``Dao.Core.WenSemantics.XingUnifiedMeta.evalLevel, ``evalLevelToDao)]
 
 end ImaxZeroRight
 
@@ -187,13 +187,13 @@ theorem natRightInv : ∀ n, natToDao (natFromDao n) = n
 
 theorem natMaxToDao : ∀ a b,
     natToDao (DaoliKernelV2Export.nat_max a b) =
-      Dao.Core.WenSemantics.XingDependentMeta.natMax (natToDao a) (natToDao b)
+      Dao.Core.WenSemantics.XingUnifiedMeta.natMax (natToDao a) (natToDao b)
   | .zero, _ => Eq.refl _
   | .succ _, .zero => Eq.refl _
   | .succ a, .succ b => eqCongrArg Nat.succ (natMaxToDao a b)
 
 theorem natMaxFromDao : ∀ a b,
-    natFromDao (Dao.Core.WenSemantics.XingDependentMeta.natMax a b) =
+    natFromDao (Dao.Core.WenSemantics.XingUnifiedMeta.natMax a b) =
       DaoliKernelV2Export.nat_max (natFromDao a) (natFromDao b)
   | Nat.zero, _ => Eq.refl _
   | Nat.succ _, Nat.zero => Eq.refl _
@@ -201,24 +201,24 @@ theorem natMaxFromDao : ∀ a b,
 
 theorem natImaxToDao : ∀ a b,
     natToDao (DaoliKernelV2Export.nat_imax a b) =
-      Dao.Core.WenSemantics.XingDependentMeta.imaxNat (natToDao a) (natToDao b)
+      Dao.Core.WenSemantics.XingUnifiedMeta.imaxNat (natToDao a) (natToDao b)
   | _, .zero => Eq.refl Nat.zero
   | a, .succ b => natMaxToDao a (.succ b)
 
 theorem natImaxFromDao : ∀ a b,
-    natFromDao (Dao.Core.WenSemantics.XingDependentMeta.imaxNat a b) =
+    natFromDao (Dao.Core.WenSemantics.XingUnifiedMeta.imaxNat a b) =
       DaoliKernelV2Export.nat_imax (natFromDao a) (natFromDao b)
   | _, Nat.zero => Eq.refl _
   | a, Nat.succ b => natMaxFromDao a (Nat.succ b)
 
-def xingLevelToDao : DaoliKernelV2Export.XingLevel → Dao.Core.WenSemantics.XingDependentMeta.XingLevel
+def xingLevelToDao : DaoliKernelV2Export.XingLevel → Dao.Core.WenSemantics.XingUnifiedMeta.XingLevel
   | .zero => .zero
   | .param idx => .param (natToDao idx)
   | .succ a => .succ (xingLevelToDao a)
   | .max a b => .max (xingLevelToDao a) (xingLevelToDao b)
   | .imax a b => .imax (xingLevelToDao a) (xingLevelToDao b)
 
-def xingLevelFromDao : Dao.Core.WenSemantics.XingDependentMeta.XingLevel → DaoliKernelV2Export.XingLevel
+def xingLevelFromDao : Dao.Core.WenSemantics.XingUnifiedMeta.XingLevel → DaoliKernelV2Export.XingLevel
   | .zero => .zero
   | .param idx => .param (natFromDao idx)
   | .succ a => .succ (xingLevelFromDao a)
@@ -234,26 +234,26 @@ theorem xingLevelLeftInv : ∀ l, xingLevelFromDao (xingLevelToDao l) = l
 
 theorem xingLevelRightInv : ∀ l, xingLevelToDao (xingLevelFromDao l) = l
   | .zero => Eq.refl _
-  | .param idx => eqCongrArg Dao.Core.WenSemantics.XingDependentMeta.XingLevel.param (natRightInv idx)
-  | .succ a => eqCongrArg Dao.Core.WenSemantics.XingDependentMeta.XingLevel.succ (xingLevelRightInv a)
-  | .max a b => eqCongr2 Dao.Core.WenSemantics.XingDependentMeta.XingLevel.max
+  | .param idx => eqCongrArg Dao.Core.WenSemantics.XingUnifiedMeta.XingLevel.param (natRightInv idx)
+  | .succ a => eqCongrArg Dao.Core.WenSemantics.XingUnifiedMeta.XingLevel.succ (xingLevelRightInv a)
+  | .max a b => eqCongr2 Dao.Core.WenSemantics.XingUnifiedMeta.XingLevel.max
       (xingLevelRightInv a) (xingLevelRightInv b)
-  | .imax a b => eqCongr2 Dao.Core.WenSemantics.XingDependentMeta.XingLevel.imax
+  | .imax a b => eqCongr2 Dao.Core.WenSemantics.XingUnifiedMeta.XingLevel.imax
       (xingLevelRightInv a) (xingLevelRightInv b)
 
 theorem evalLevelToDao (v : DaoliKernelV2Export.Nat → DaoliKernelV2Export.Nat) :
     ∀ l, natToDao (DaoliKernelV2Export.eval_level v l) =
-      Dao.Core.WenSemantics.XingDependentMeta.evalLevel (fun n => natToDao (v (natFromDao n))) (xingLevelToDao l)
+      Dao.Core.WenSemantics.XingUnifiedMeta.evalLevel (fun n => natToDao (v (natFromDao n))) (xingLevelToDao l)
   | .zero => Eq.refl Nat.zero
   | .param idx => eqSymm (eqCongrArg (fun k => natToDao (v k)) (natLeftInv idx))
   | .succ a => eqCongrArg Nat.succ (evalLevelToDao v a)
   | .max a b => eqTrans (natMaxToDao _ _)
-      (eqCongr2 Dao.Core.WenSemantics.XingDependentMeta.natMax (evalLevelToDao v a) (evalLevelToDao v b))
+      (eqCongr2 Dao.Core.WenSemantics.XingUnifiedMeta.natMax (evalLevelToDao v a) (evalLevelToDao v b))
   | .imax a b => eqTrans (natImaxToDao _ _)
-      (eqCongr2 Dao.Core.WenSemantics.XingDependentMeta.imaxNat (evalLevelToDao v a) (evalLevelToDao v b))
+      (eqCongr2 Dao.Core.WenSemantics.XingUnifiedMeta.imaxNat (evalLevelToDao v a) (evalLevelToDao v b))
 
 theorem evalLevelFromDao (val : Nat → Nat) :
-    ∀ l, natFromDao (Dao.Core.WenSemantics.XingDependentMeta.evalLevel val l) =
+    ∀ l, natFromDao (Dao.Core.WenSemantics.XingUnifiedMeta.evalLevel val l) =
       DaoliKernelV2Export.eval_level (fun n => natFromDao (val (natToDao n))) (xingLevelFromDao l)
   | .zero => Eq.refl _
   | .param idx => eqSymm (eqCongrArg (fun k => natFromDao (val k)) (natRightInv idx))
@@ -266,8 +266,8 @@ theorem evalLevelFromDao (val : Nat → Nat) :
 def dataBridges : List (Lean.Name × Lean.Name × Lean.Name) := [
   (``DaoliKernelV2Export.Eq, ``Eq, ``eqIff),
   (``DaoliKernelV2Export.Nat, ``Nat, ``natLeftInv),
-  (``DaoliKernelV2Export.XingLevel, ``Dao.Core.WenSemantics.XingDependentMeta.XingLevel, ``xingLevelLeftInv),
-  (``DaoliKernelV2Export.eval_level, ``Dao.Core.WenSemantics.XingDependentMeta.evalLevel, ``evalLevelToDao)]
+  (``DaoliKernelV2Export.XingLevel, ``Dao.Core.WenSemantics.XingUnifiedMeta.XingLevel, ``xingLevelLeftInv),
+  (``DaoliKernelV2Export.eval_level, ``Dao.Core.WenSemantics.XingUnifiedMeta.evalLevel, ``evalLevelToDao)]
 
 end ImaxSuccRight
 
@@ -300,13 +300,13 @@ theorem natRightInv : ∀ n, natToDao (natFromDao n) = n
 
 theorem natMaxToDao : ∀ a b,
     natToDao (DaoliKernelV2Export.nat_max a b) =
-      Dao.Core.WenSemantics.XingDependentMeta.natMax (natToDao a) (natToDao b)
+      Dao.Core.WenSemantics.XingUnifiedMeta.natMax (natToDao a) (natToDao b)
   | .zero, _ => Eq.refl _
   | .succ _, .zero => Eq.refl _
   | .succ a, .succ b => eqCongrArg Nat.succ (natMaxToDao a b)
 
 theorem natMaxFromDao : ∀ a b,
-    natFromDao (Dao.Core.WenSemantics.XingDependentMeta.natMax a b) =
+    natFromDao (Dao.Core.WenSemantics.XingUnifiedMeta.natMax a b) =
       DaoliKernelV2Export.nat_max (natFromDao a) (natFromDao b)
   | Nat.zero, _ => Eq.refl _
   | Nat.succ _, Nat.zero => Eq.refl _
@@ -314,24 +314,24 @@ theorem natMaxFromDao : ∀ a b,
 
 theorem natImaxToDao : ∀ a b,
     natToDao (DaoliKernelV2Export.nat_imax a b) =
-      Dao.Core.WenSemantics.XingDependentMeta.imaxNat (natToDao a) (natToDao b)
+      Dao.Core.WenSemantics.XingUnifiedMeta.imaxNat (natToDao a) (natToDao b)
   | _, .zero => Eq.refl Nat.zero
   | a, .succ b => natMaxToDao a (.succ b)
 
 theorem natImaxFromDao : ∀ a b,
-    natFromDao (Dao.Core.WenSemantics.XingDependentMeta.imaxNat a b) =
+    natFromDao (Dao.Core.WenSemantics.XingUnifiedMeta.imaxNat a b) =
       DaoliKernelV2Export.nat_imax (natFromDao a) (natFromDao b)
   | _, Nat.zero => Eq.refl _
   | a, Nat.succ b => natMaxFromDao a (Nat.succ b)
 
-def xingLevelToDao : DaoliKernelV2Export.XingLevel → Dao.Core.WenSemantics.XingDependentMeta.XingLevel
+def xingLevelToDao : DaoliKernelV2Export.XingLevel → Dao.Core.WenSemantics.XingUnifiedMeta.XingLevel
   | .zero => .zero
   | .param idx => .param (natToDao idx)
   | .succ a => .succ (xingLevelToDao a)
   | .max a b => .max (xingLevelToDao a) (xingLevelToDao b)
   | .imax a b => .imax (xingLevelToDao a) (xingLevelToDao b)
 
-def xingLevelFromDao : Dao.Core.WenSemantics.XingDependentMeta.XingLevel → DaoliKernelV2Export.XingLevel
+def xingLevelFromDao : Dao.Core.WenSemantics.XingUnifiedMeta.XingLevel → DaoliKernelV2Export.XingLevel
   | .zero => .zero
   | .param idx => .param (natFromDao idx)
   | .succ a => .succ (xingLevelFromDao a)
@@ -347,26 +347,26 @@ theorem xingLevelLeftInv : ∀ l, xingLevelFromDao (xingLevelToDao l) = l
 
 theorem xingLevelRightInv : ∀ l, xingLevelToDao (xingLevelFromDao l) = l
   | .zero => Eq.refl _
-  | .param idx => eqCongrArg Dao.Core.WenSemantics.XingDependentMeta.XingLevel.param (natRightInv idx)
-  | .succ a => eqCongrArg Dao.Core.WenSemantics.XingDependentMeta.XingLevel.succ (xingLevelRightInv a)
-  | .max a b => eqCongr2 Dao.Core.WenSemantics.XingDependentMeta.XingLevel.max
+  | .param idx => eqCongrArg Dao.Core.WenSemantics.XingUnifiedMeta.XingLevel.param (natRightInv idx)
+  | .succ a => eqCongrArg Dao.Core.WenSemantics.XingUnifiedMeta.XingLevel.succ (xingLevelRightInv a)
+  | .max a b => eqCongr2 Dao.Core.WenSemantics.XingUnifiedMeta.XingLevel.max
       (xingLevelRightInv a) (xingLevelRightInv b)
-  | .imax a b => eqCongr2 Dao.Core.WenSemantics.XingDependentMeta.XingLevel.imax
+  | .imax a b => eqCongr2 Dao.Core.WenSemantics.XingUnifiedMeta.XingLevel.imax
       (xingLevelRightInv a) (xingLevelRightInv b)
 
 theorem evalLevelToDao (v : DaoliKernelV2Export.Nat → DaoliKernelV2Export.Nat) :
     ∀ l, natToDao (DaoliKernelV2Export.eval_level v l) =
-      Dao.Core.WenSemantics.XingDependentMeta.evalLevel (fun n => natToDao (v (natFromDao n))) (xingLevelToDao l)
+      Dao.Core.WenSemantics.XingUnifiedMeta.evalLevel (fun n => natToDao (v (natFromDao n))) (xingLevelToDao l)
   | .zero => Eq.refl Nat.zero
   | .param idx => eqSymm (eqCongrArg (fun k => natToDao (v k)) (natLeftInv idx))
   | .succ a => eqCongrArg Nat.succ (evalLevelToDao v a)
   | .max a b => eqTrans (natMaxToDao _ _)
-      (eqCongr2 Dao.Core.WenSemantics.XingDependentMeta.natMax (evalLevelToDao v a) (evalLevelToDao v b))
+      (eqCongr2 Dao.Core.WenSemantics.XingUnifiedMeta.natMax (evalLevelToDao v a) (evalLevelToDao v b))
   | .imax a b => eqTrans (natImaxToDao _ _)
-      (eqCongr2 Dao.Core.WenSemantics.XingDependentMeta.imaxNat (evalLevelToDao v a) (evalLevelToDao v b))
+      (eqCongr2 Dao.Core.WenSemantics.XingUnifiedMeta.imaxNat (evalLevelToDao v a) (evalLevelToDao v b))
 
 theorem evalLevelFromDao (val : Nat → Nat) :
-    ∀ l, natFromDao (Dao.Core.WenSemantics.XingDependentMeta.evalLevel val l) =
+    ∀ l, natFromDao (Dao.Core.WenSemantics.XingUnifiedMeta.evalLevel val l) =
       DaoliKernelV2Export.eval_level (fun n => natFromDao (val (natToDao n))) (xingLevelFromDao l)
   | .zero => Eq.refl _
   | .param idx => eqSymm (eqCongrArg (fun k => natFromDao (val k)) (natRightInv idx))
@@ -377,14 +377,14 @@ theorem evalLevelFromDao (val : Nat → Nat) :
       (eqCongr2 DaoliKernelV2Export.nat_imax (evalLevelFromDao val a) (evalLevelFromDao val b))
 
 theorem evalLevelCongrDao {v₁ v₂ : Nat → Nat} (h : ∀ n, v₁ n = v₂ n) :
-    ∀ l, Dao.Core.WenSemantics.XingDependentMeta.evalLevel v₁ l =
-      Dao.Core.WenSemantics.XingDependentMeta.evalLevel v₂ l
+    ∀ l, Dao.Core.WenSemantics.XingUnifiedMeta.evalLevel v₁ l =
+      Dao.Core.WenSemantics.XingUnifiedMeta.evalLevel v₂ l
   | .zero => Eq.refl Nat.zero
   | .param idx => h idx
   | .succ a => eqCongrArg Nat.succ (evalLevelCongrDao h a)
-  | .max a b => eqCongr2 Dao.Core.WenSemantics.XingDependentMeta.natMax
+  | .max a b => eqCongr2 Dao.Core.WenSemantics.XingUnifiedMeta.natMax
       (evalLevelCongrDao h a) (evalLevelCongrDao h b)
-  | .imax a b => eqCongr2 Dao.Core.WenSemantics.XingDependentMeta.imaxNat
+  | .imax a b => eqCongr2 Dao.Core.WenSemantics.XingUnifiedMeta.imaxNat
       (evalLevelCongrDao h a) (evalLevelCongrDao h b)
 
 theorem evalLevelCongrWen {v₁ v₂ : DaoliKernelV2Export.Nat → DaoliKernelV2Export.Nat}
@@ -398,17 +398,17 @@ theorem evalLevelCongrWen {v₁ v₂ : DaoliKernelV2Export.Nat → DaoliKernelV2
 
 theorem instLevelToDao (s : DaoliKernelV2Export.Nat → DaoliKernelV2Export.XingLevel) :
     ∀ l, xingLevelToDao (DaoliKernelV2Export.inst_level s l) =
-      Dao.Core.WenSemantics.XingDependentMeta.instLevel (fun n => xingLevelToDao (s (natFromDao n))) (xingLevelToDao l)
+      Dao.Core.WenSemantics.XingUnifiedMeta.instLevel (fun n => xingLevelToDao (s (natFromDao n))) (xingLevelToDao l)
   | .zero => Eq.refl _
   | .param idx => eqSymm (eqCongrArg (fun k => xingLevelToDao (s k)) (natLeftInv idx))
-  | .succ a => eqCongrArg Dao.Core.WenSemantics.XingDependentMeta.XingLevel.succ (instLevelToDao s a)
-  | .max a b => eqCongr2 Dao.Core.WenSemantics.XingDependentMeta.XingLevel.max
+  | .succ a => eqCongrArg Dao.Core.WenSemantics.XingUnifiedMeta.XingLevel.succ (instLevelToDao s a)
+  | .max a b => eqCongr2 Dao.Core.WenSemantics.XingUnifiedMeta.XingLevel.max
       (instLevelToDao s a) (instLevelToDao s b)
-  | .imax a b => eqCongr2 Dao.Core.WenSemantics.XingDependentMeta.XingLevel.imax
+  | .imax a b => eqCongr2 Dao.Core.WenSemantics.XingUnifiedMeta.XingLevel.imax
       (instLevelToDao s a) (instLevelToDao s b)
 
-theorem instLevelFromDao (sub : Nat → Dao.Core.WenSemantics.XingDependentMeta.XingLevel) :
-    ∀ l, xingLevelFromDao (Dao.Core.WenSemantics.XingDependentMeta.instLevel sub l) =
+theorem instLevelFromDao (sub : Nat → Dao.Core.WenSemantics.XingUnifiedMeta.XingLevel) :
+    ∀ l, xingLevelFromDao (Dao.Core.WenSemantics.XingUnifiedMeta.instLevel sub l) =
       DaoliKernelV2Export.inst_level (fun n => xingLevelFromDao (sub (natToDao n))) (xingLevelFromDao l)
   | .zero => Eq.refl _
   | .param idx => eqSymm (eqCongrArg (fun k => xingLevelFromDao (sub k)) (natRightInv idx))
@@ -419,9 +419,9 @@ theorem instLevelFromDao (sub : Nat → Dao.Core.WenSemantics.XingDependentMeta.
 def dataBridges : List (Lean.Name × Lean.Name × Lean.Name) := [
   (``DaoliKernelV2Export.Eq, ``Eq, ``eqIff),
   (``DaoliKernelV2Export.Nat, ``Nat, ``natLeftInv),
-  (``DaoliKernelV2Export.XingLevel, ``Dao.Core.WenSemantics.XingDependentMeta.XingLevel, ``xingLevelLeftInv),
-  (``DaoliKernelV2Export.eval_level, ``Dao.Core.WenSemantics.XingDependentMeta.evalLevel, ``evalLevelToDao),
-  (``DaoliKernelV2Export.inst_level, ``Dao.Core.WenSemantics.XingDependentMeta.instLevel, ``instLevelToDao)]
+  (``DaoliKernelV2Export.XingLevel, ``Dao.Core.WenSemantics.XingUnifiedMeta.XingLevel, ``xingLevelLeftInv),
+  (``DaoliKernelV2Export.eval_level, ``Dao.Core.WenSemantics.XingUnifiedMeta.evalLevel, ``evalLevelToDao),
+  (``DaoliKernelV2Export.inst_level, ``Dao.Core.WenSemantics.XingUnifiedMeta.instLevel, ``instLevelToDao)]
 
 end InstLevelEval
 
@@ -452,14 +452,14 @@ theorem natRightInv : ∀ n, natToDao (natFromDao n) = n
   | Nat.zero => Eq.refl Nat.zero
   | Nat.succ n => eqCongrArg Nat.succ (natRightInv n)
 
-def xingLevelToDao : DaoliKernelV2Export.XingLevel → Dao.Core.WenSemantics.XingDependentMeta.XingLevel
+def xingLevelToDao : DaoliKernelV2Export.XingLevel → Dao.Core.WenSemantics.XingUnifiedMeta.XingLevel
   | .zero => .zero
   | .param idx => .param (natToDao idx)
   | .succ a => .succ (xingLevelToDao a)
   | .max a b => .max (xingLevelToDao a) (xingLevelToDao b)
   | .imax a b => .imax (xingLevelToDao a) (xingLevelToDao b)
 
-def xingLevelFromDao : Dao.Core.WenSemantics.XingDependentMeta.XingLevel → DaoliKernelV2Export.XingLevel
+def xingLevelFromDao : Dao.Core.WenSemantics.XingUnifiedMeta.XingLevel → DaoliKernelV2Export.XingLevel
   | .zero => .zero
   | .param idx => .param (natFromDao idx)
   | .succ a => .succ (xingLevelFromDao a)
@@ -475,29 +475,29 @@ theorem xingLevelLeftInv : ∀ l, xingLevelFromDao (xingLevelToDao l) = l
 
 theorem xingLevelRightInv : ∀ l, xingLevelToDao (xingLevelFromDao l) = l
   | .zero => Eq.refl _
-  | .param idx => eqCongrArg Dao.Core.WenSemantics.XingDependentMeta.XingLevel.param (natRightInv idx)
-  | .succ a => eqCongrArg Dao.Core.WenSemantics.XingDependentMeta.XingLevel.succ (xingLevelRightInv a)
-  | .max a b => eqCongr2 Dao.Core.WenSemantics.XingDependentMeta.XingLevel.max
+  | .param idx => eqCongrArg Dao.Core.WenSemantics.XingUnifiedMeta.XingLevel.param (natRightInv idx)
+  | .succ a => eqCongrArg Dao.Core.WenSemantics.XingUnifiedMeta.XingLevel.succ (xingLevelRightInv a)
+  | .max a b => eqCongr2 Dao.Core.WenSemantics.XingUnifiedMeta.XingLevel.max
       (xingLevelRightInv a) (xingLevelRightInv b)
-  | .imax a b => eqCongr2 Dao.Core.WenSemantics.XingDependentMeta.XingLevel.imax
+  | .imax a b => eqCongr2 Dao.Core.WenSemantics.XingUnifiedMeta.XingLevel.imax
       (xingLevelRightInv a) (xingLevelRightInv b)
 
 theorem instLevelIdToDao :
     ∀ l, xingLevelToDao (DaoliKernelV2Export.inst_level DaoliKernelV2Export.XingLevel.param l) =
-      Dao.Core.WenSemantics.XingDependentMeta.instLevel
-        Dao.Core.WenSemantics.XingDependentMeta.XingLevel.param (xingLevelToDao l)
+      Dao.Core.WenSemantics.XingUnifiedMeta.instLevel
+        Dao.Core.WenSemantics.XingUnifiedMeta.XingLevel.param (xingLevelToDao l)
   | .zero => Eq.refl _
   | .param _ => Eq.refl _
-  | .succ a => eqCongrArg Dao.Core.WenSemantics.XingDependentMeta.XingLevel.succ (instLevelIdToDao a)
-  | .max a b => eqCongr2 Dao.Core.WenSemantics.XingDependentMeta.XingLevel.max
+  | .succ a => eqCongrArg Dao.Core.WenSemantics.XingUnifiedMeta.XingLevel.succ (instLevelIdToDao a)
+  | .max a b => eqCongr2 Dao.Core.WenSemantics.XingUnifiedMeta.XingLevel.max
       (instLevelIdToDao a) (instLevelIdToDao b)
-  | .imax a b => eqCongr2 Dao.Core.WenSemantics.XingDependentMeta.XingLevel.imax
+  | .imax a b => eqCongr2 Dao.Core.WenSemantics.XingUnifiedMeta.XingLevel.imax
       (instLevelIdToDao a) (instLevelIdToDao b)
 
 theorem instLevelIdFromDao :
     ∀ l, xingLevelFromDao
-        (Dao.Core.WenSemantics.XingDependentMeta.instLevel
-          Dao.Core.WenSemantics.XingDependentMeta.XingLevel.param l) =
+        (Dao.Core.WenSemantics.XingUnifiedMeta.instLevel
+          Dao.Core.WenSemantics.XingUnifiedMeta.XingLevel.param l) =
       DaoliKernelV2Export.inst_level DaoliKernelV2Export.XingLevel.param (xingLevelFromDao l)
   | .zero => Eq.refl _
   | .param _ => Eq.refl _
@@ -510,8 +510,8 @@ theorem instLevelIdFromDao :
 def dataBridges : List (Lean.Name × Lean.Name × Lean.Name) := [
   (``DaoliKernelV2Export.Eq, ``Eq, ``eqIff),
   (``DaoliKernelV2Export.Nat, ``Nat, ``natLeftInv),
-  (``DaoliKernelV2Export.XingLevel, ``Dao.Core.WenSemantics.XingDependentMeta.XingLevel, ``xingLevelLeftInv),
-  (``DaoliKernelV2Export.inst_level, ``Dao.Core.WenSemantics.XingDependentMeta.instLevel, ``instLevelIdToDao)]
+  (``DaoliKernelV2Export.XingLevel, ``Dao.Core.WenSemantics.XingUnifiedMeta.XingLevel, ``xingLevelLeftInv),
+  (``DaoliKernelV2Export.inst_level, ``Dao.Core.WenSemantics.XingUnifiedMeta.instLevel, ``instLevelIdToDao)]
 
 end InstLevelId
 
