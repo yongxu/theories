@@ -26,7 +26,7 @@ flowchart LR
 
 | 层 | 组件 | 职责 | 信任地位 |
 |---|---|---|---|
-| **语义与桥接** | [`elab_bridge.rs`](../../../wen/crates/daoli-wen-skin/src/classical/general/elab_bridge.rs)（Wave 7 新增 `GeneralSession::with_rehearsal_store`） | 加载 `.gwen`，暴露受断言保护的排练存储，渲染可读中文（`render_term_readable` / `table()`） | 仅用于 `Store::lin` 排练；正常返回时断言 `log().len()` 与 `chain()` 不变（`#![no_std]` 下不保证 panic 安全） |
+| **语义与桥接** | [`elab_bridge/`](../../../wen/crates/daoli-wen-skin/src/classical/general/elab_bridge/mod.rs)（Wave 7 新增 `GeneralSession::with_rehearsal_store`） | 加载 `.gwen`，暴露受断言保护的排练存储，渲染可读中文（`render_term_readable` / `table()`） | 仅用于 `Store::lin` 排练；正常返回时断言 `log().len()` 与 `chain()` 不变（`#![no_std]` 下不保证 panic 安全） |
 | **懂（读证明）** | [`telescope.rs`](../../../wen/crates/daoli-wen-dong/src/telescope.rs) · [`usage.rs`](../../../wen/crates/daoli-wen-dong/src/usage.rs) · [`shift.rs`](../../../wen/crates/daoli-wen-dong/src/shift.rs) · [`ablate.rs`](../../../wen/crates/daoli-wen-dong/src/ablate.rs) | 拆出依赖语境 `Γ`、追踪实际引用、安全内联同单元 `Reach::In` 辅助项、移境留洞与前提消融证 `悖` | 不可信分析；结论经 `Store::lin` 复检 |
 | **说（找道理）** | [`recognize.rs`](../../../wen/crates/daoli-wen-dong/src/recognize.rs) · [`situation.rs`](../../../wen/crates/daoli-wen-dong/src/situation.rs) · [`speak.rs`](../../../wen/crates/daoli-wen-dong/src/speak.rs) · [`probe_split.rs`](../../../wen/crates/daoli-wen-dong/src/probe_split.rs) | 部分辨认留残余律、认证纤维分裂 `缺`、抽取最粗 `验` 探针、有限信念滤波、期限警报、三层帕累托前沿与显式 `愿` 立向 | 不可信搜索；`缺`/`定` 经复检，无默认赢家 |
 | **P2 预言机** | `daoli-smt` / `FiniteExhaustiveOracle` / `GradableDriftTracker`（仅置于 `daoli-wen-dong` `[dev-dependencies]`） | 生成有限反例、漂移见证、`QF_LRA` 边界解与候选分裂对 | **完全不可信**；仅作证人提议 |

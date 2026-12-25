@@ -77,7 +77,7 @@
 ## 3. 归纳类型与归约子模型
 
 - 归纳声明：`立型 Name|EnName 归 RecName|EnRec [设阶 ...] [壁 ...] (params...) : arity | 构 Ctor|EnCtor (fields...) : ret`。
-- 消去/模式匹配：`析 scrutinee 归 motive { | Ctor (fields..., ihs...) => body ... }`，在 `elab_bridge.rs` 中直接降级为真实 `Tm::Rec(g, rec_ls)`（按 `info.large` 决定是否前置动机宇宙阶），绝不使用 `Fix` 或 `Sort(0)` 占位符。
+- 消去/模式匹配：`析 scrutinee 归 motive { | Ctor (fields..., ihs...) => body ... }`，在 `elab_bridge/`（`sugar.rs` / `bidir_sugar.rs`）中直接降级为真实 `Tm::Rec(g, rec_ls)`（按 `info.large` 决定是否前置动机宇宙阶），绝不使用 `Fix` 或 `Sort(0)` 占位符。
 - `拆 ... 得` 可读解包糖：
   - 语法：`拆 s 得 (a, b, ...); body`（或 `unpack s as (a, b, ...); body`）；
   - 严格限定：**仅适用于单构造子、双字段、非递归、无索引的归纳类型**（如 `合`、`积`、`有`、自定义对偶积等），支持右嵌套多层解包；
@@ -95,7 +95,7 @@
 
 ### 3.1 `Sem` 驱动的等式/同余辅助算子（零领域硬编码）
 
-针对基础库 `C1-LOGIC`（[`00_c0_bootstrap.wenz`](../../../wen/wen-native/00_c0_bootstrap.wenz)）中的五个标准等式组合子，`elab_bridge.rs` 提供类型与宇宙阶自动推断，直接生成真实内核 `(@ ...)` 调用并交由 `WenLiLaw` 校验：
+针对基础库 `C1-LOGIC`（[`00_c0_bootstrap.wenz`](../../../wen/wen-native/00_c0_bootstrap.wenz)）中的五个标准等式组合子，`elab_bridge/`（`sugar.rs` / `bidir_sugar.rs`）提供类型与宇宙阶自动推断，直接生成真实内核 `(@ ...)` 调用并交由 `WenLiLaw` 校验：
 
 | 表层简写 | 展开内核项 | 推断来源 |
 |---|---|---|
