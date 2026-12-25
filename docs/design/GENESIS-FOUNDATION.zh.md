@@ -1,8 +1,8 @@
-# 透明 Genesis 地基总账（Genesis Foundation Master Reference）
+# 透明 Genesis 专题综合（2026-12-23 · Scoped Genesis Synthesis）
 
-> **定位（2026-12-23）**：本文件是本仓库 **透明从零（blank-slate / random-init / zero-altruism）Genesis 研究地基** 的唯一正本总账，旨在对抗切仓失忆税（[`DE-32`](../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md)）与怀旧滤镜（[`DE-09`](../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md)）。
+> **定位（`2026-12-23` 专题综合，非全仓总账）**：本文件是本仓库 **透明从零（blank-slate / random-init / zero-altruism）Genesis 研究线** 在 `2026-12-23` 节点的专题综合，旨在对抗切仓失忆税（[`DE-32`](../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md)）与怀旧滤镜（[`DE-09`](../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md)），**并非**全仓总览或竞争总账。全仓现行规范入口、对齐实时裁定与形式模块总表请见[**全局一页纸 (`docs/THE-WHOLE-PICTURE.zh.md`)**](../THE-WHOLE-PICTURE.zh.md)、[**对齐闭环总账 (`docs/LOOP.md`)**](../LOOP.md)（尤其是 `L11` 行）与[**自动模块索引 (`formal/INDEX.md`)**](../../formal/INDEX.md)。
 > **双边界纪律**：`NEVER_CERTIFIED_BY_FINITE_LOGS`（`验 ⊭`，有限观测不认证永久安全） · `PARAM_INDEP_UNDECIDABLE`（`独 ⊭`，动力学不逻辑蕴含规范应当）。
-> **主干接口**：[`docs/LOOP.md`](../LOOP.md)（`L5` / `L6` / `L10` / `L11`） · [`THEWAY.md`](../../THEWAY.md) · [`dead-ends-and-retractions.zh.md`](../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md)
+> **主干接口**：[`docs/THE-WHOLE-PICTURE.zh.md`](../THE-WHOLE-PICTURE.zh.md) · [`docs/LOOP.md`](../LOOP.md)（`L5` / `L6` / `L10` / `L11`） · [`formal/INDEX.md`](../../formal/INDEX.md) · [`THEWAY.md`](../../THEWAY.md) · [`dead-ends-and-retractions.zh.md`](../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md)
 > **汇合与审阅说明（2026-12-23）**：本文件涉及的三项零公理 Lean 模块、预注册实验 `genesis-seam-a-v1` 及勘误 [`ERRATUM.md`](../../empirical/synthetic/genesis-seam-a-v1/ERRATUM.md) **均已合入本地 `main`**，并经 **Claude Opus (`high`)** 与 **Codex Astra (`gpt-6.3-astra/high`)** 独立只读审阅后完成收窄。[`docs/LOOP.md`](../LOOP.md) `L11` 的 `Q14` 正半边仍为 `open`；本文件不杜撰任何未执行的实验数字。
 
 ---

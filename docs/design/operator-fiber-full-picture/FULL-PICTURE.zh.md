@@ -1,5 +1,7 @@
 # 机、缕、象与和：从因果算子到数学、物理、生命与「讲理如乐」的全景底图
 
+> **已取代的历史总览快照（`2026-12-09/10` 切仓前阶段，路径冻结、正文存史）：** 本稿保存 `2026-12-09/10` 的算子纤维早期综合，**不是**现行仓库总览。现行规范入口请先看[**全局一页纸 (`docs/THE-WHOLE-PICTURE.zh.md`)**](../../THE-WHOLE-PICTURE.zh.md)、[**形式数学核 (`docs/KERNEL.zh.md`)**](../../KERNEL.zh.md)、[**形式主干总图 (`formal/README.md`)**](../../../formal/README.md) 与[**对齐闭环总账 (`docs/LOOP.md`)**](../../LOOP.md)（实时模块全表见 [`formal/INDEX.md`](../../../formal/INDEX.md)）。正文中已退役的术语 `缕`、旧表 `WENLI-CORE`、切仓前归档 Lean 模块名（如 `ScaleRenormalization.*`、`WenLi.OperatorFiber`、`CrossScaleUnification.*`）以及下文对 `HVW1` 的阶段性状态描述均为历史口径，请勿当作现役接口引用。
+
 > **源头与定位：** 本稿综合 Ren 2026-12-09 对话原话 (`refs/salvage/20261210-pre-v1-0415:sources/15-codex-theory-conversations/2026-12-09-operators-fibers-isomorphism-harmony-and-life.md`) 与研究组五份专题稿（[`01`](./01-foundations-and-math-science.md)–[`05`](./05-neon-first-principles-deepening.md)），采用**“地面活水 + 地下岩床”**两层结构：正文只用七个活词贯通全局，全部机检定理、前提限定与实证败绩静默沉在文末岩床索引 `[B1]–[B6]`。
 > **认识论地板（[`AGENTS.md`](../../../AGENTS.md) 规则 1–2）：** 全文严分 **`[模内已证]`**（Lean 4 机检，仅保模型前提内成立）、**`[实测]`**（真机或仿真数据，败绩并存）、**`[条件]`**（明示物理/数学前提下成立）、**`[论证]`**（结构推演）、**`[开放]`**（真未决前沿）与 **`【立】`**（[`THEWAY.md`](../../../THEWAY.md) 公开规范立场）。严守两道不可推硬界：**`验 ⊭`**（有限观测永不签发永恒安全证书）与 **`独 ⊭`**（纯因果规律永不推出“应当如何选择”）。
 

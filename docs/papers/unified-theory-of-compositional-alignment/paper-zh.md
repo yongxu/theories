@@ -1,7 +1,9 @@
 # 组合 AI 对齐的减法大统一理论：极简母结构、连续与复杂度深水壁、自指共治及诚实实证败绩
 
-> **文档定位（`Track C` — 仓库内部技术文档）：** 依据 R3 保留为仓库内部技术文档（Row `AF3` 定理与实证总索引 · [English Version](paper-en.md)）；机检 Lean 定理仅在显式模型内成立，有限实证日志按原样留存全部败绩（`NEVER_CERTIFIED_BY_FINITE_LOGS`）。
-> **对齐扩张冻结声明（`AF5`，2026-12-09）：** 暂停新增对齐 Lean 包（`+0`）与对齐论文（`+0`）。本总论将昨晚十二个爆发式波次（`AF1–AF5`、`CAB1`、`TAD1`、`REI1`、`PMBC1`、`PCGT1`、`SLB4–SLB7`、`SD5–SD8`、`RTP1`、`EWV1`）一次性压缩吸收至单一总入口，并同步完成首批旧 L1 包向下折叠减法（`AlignmentLimits` `47/220`、`MindGenesisChain` `96/401`、`AttentionCommonsFraming` `95/359` 直接收归 `Becoming` 底层共享引理，保持 `0` 公理且下游零破裂）。
+> **定日综合说明（`2026-12-09`，`Track C` 存史稿）：** 本文是 `2026-12-09` 切仓前完成的 `Track C` 阶段性综合论文，**不是**仓库现行总索引或实时模块/论文总表（下文 `AF5` 冻结声明与旧包折叠计数均属 `2026-12-09` 当日记录）。仓库现行全景入口、对齐诚实总账与自动模块索引请见[**全局一页纸 (`docs/THE-WHOLE-PICTURE.zh.md`)**](../../THE-WHOLE-PICTURE.zh.md)、[**对齐闭环总账 (`docs/LOOP.md`)**](../../LOOP.md) 与[**自动模块索引 (`formal/INDEX.md`)**](../../../formal/INDEX.md)。
+
+> **文档定位（`Track C` — 仓库内部技术文档）：** 依据 R3 保留为 `2026-12-09` 定日内部技术综合稿（Row `AF3` · [English Version](paper-en.md)）；机检 Lean 定理仅在显式模型内成立，有限实证日志按原样留存全部败绩（`NEVER_CERTIFIED_BY_FINITE_LOGS`）。
+> **历史冻结注记（`AF5`，2026-12-09 当日记录）：** 当日曾声明暂停新增对齐 Lean 包（`+0`）与对齐论文（`+0`），并将前夜十二个波次（`AF1–AF5`、`CAB1`、`TAD1`、`REI1`、`PMBC1`、`PCGT1`、`SLB4–SLB7`、`SD5–SD8`、`RTP1`、`EWV1`）收拢入本综合稿，同步完成首批旧 L1 包向下折叠减法（`AlignmentLimits` `47/220`、`MindGenesisChain` `96/401`、`AttentionCommonsFraming` `95/359` 直接收归 `Becoming` 底层共享引理，保持 `0` 公理且下游零破裂）。
 
 > **两道永久防火墙（前置声明，绝不妥协）：**
 > - **模世之界（`验 ⊭`，规则 2）：** 机器核验的 Lean 定理、Rust/WASM `Op 16` 证书与有限回放日志只核验显式模型前提与有限样本内的性质，永不能替现实世界模型签发永恒安全证书（`overall_certification = NEVER_CERTIFIED_BY_FINITE_LOGS`）。

@@ -1,8 +1,10 @@
 # 结构与动力学全景图（`STRUCTURES-AND-DYNAMICS-MAP`）
 
-> **定位**：`formal/Dao/` 与 `wen/` 中已形式化结构、动力学族、Wave 2–4 伴随模块与验证工具、Wave 5 五卷纯「理」正典与 `318` 锥导出（Phase 5A 已合入 `main` `5a9f51abcd`）及 `GeneralGuard` 跨核桥的总索引。  
+> **已取代的 Wave 5–6 阶段快照（路径冻结、正文存史）：** 本页保存 Phase 5A / Wave 5–6（`main @ 5a9f51abcd` 及同期合入，早于 Step 2A 合典与后续模块扩充）的结构、动力学族与桥接阶段快照，**不是**现役全库总索引。现行权威入口请见[**全局一页纸 (`docs/THE-WHOLE-PICTURE.zh.md`)**](../../THE-WHOLE-PICTURE.zh.md)、[**自动模块索引 (`formal/INDEX.md`)**](../../../formal/INDEX.md)、[`wen/README.md`](../../../wen/README.md)、[`wen/bridges/README.md`](../../../wen/bridges/README.md)、[`WEN-CORE-SPEC-V1.zh.md`](WEN-CORE-SPEC-V1.zh.md) 与 [`DONG-AND-SHUO-ENGINE.zh.md`](DONG-AND-SHUO-ENGINE.zh.md)。正文中「五卷纯『理』正典 / `318` 锥」等均为 Step 2A 之前的历史快照数字（实时通用桥与导出计数以 [`general_bridges_ledger.json`](../../../wen/bridges/general/general_bridges_ledger.json) 为准）。
+>
+> **原阶段记录范围**：盘点写作当时 `formal/Dao/` 与 `wen/` 中已形式化结构、动力学族、Wave 2–4 伴随模块与验证工具、Phase 5A 五卷纯「理」正典与 `318` 锥导出（`main` `5a9f51abcd`）及当时 `GeneralGuard` 跨核桥。  
 > **诚实契约**：严格区分「`#[]` 零公理（`Init`-only）」「Mathlib 标准三公理」「永久数学边界」与「开放欠账」；**不**虚标未合入模块，**不**把局部模型夸大为完备，**不**借用历史档案或未核验实现充数。  
-> **相关入口**：[`DONG-AND-SHUO-ENGINE.zh.md`](DONG-AND-SHUO-ENGINE.zh.md)（**Wave 7 懂与说引擎**） · [`WEN-CANON-ATLAS.zh.md`](WEN-CANON-ATLAS.zh.md)（**《文》五谱系道理总谱**） · [`IDEAL-WEN-GRAMMAR-AND-CANON-ATLAS.zh.md`](IDEAL-WEN-GRAMMAR-AND-CANON-ATLAS.zh.md)（**理想《文》语法—动力学原语谱**） · [`formal/layers.toml`](../../../formal/layers.toml) · [`docs/LOOP.md`](../../LOOP.md) · [`WEN-CORE-SPEC-V1.zh.md`](WEN-CORE-SPEC-V1.zh.md) · [`WEN-SOUL-AND-GENERAL-COMPILER.zh.md`](WEN-SOUL-AND-GENERAL-COMPILER.zh.md) · [`ONE-WEN.zh.md`](ONE-WEN.zh.md)
+> **现役入口与相关档案**：[`wen/README.md`](../../../wen/README.md) · [`wen/bridges/README.md`](../../../wen/bridges/README.md) · [`WEN-CORE-SPEC-V1.zh.md`](WEN-CORE-SPEC-V1.zh.md) · [`DONG-AND-SHUO-ENGINE.zh.md`](DONG-AND-SHUO-ENGINE.zh.md)（**Wave 7 懂与说引擎**） · [`formal/INDEX.md`](../../../formal/INDEX.md) · [`formal/layers.toml`](../../../formal/layers.toml) · [`docs/LOOP.md`](../../LOOP.md) · [`WEN-CANON-ATLAS.zh.md`](WEN-CANON-ATLAS.zh.md) · [`IDEAL-WEN-GRAMMAR-AND-CANON-ATLAS.zh.md`](IDEAL-WEN-GRAMMAR-AND-CANON-ATLAS.zh.md) · [`WEN-SOUL-AND-GENERAL-COMPILER.zh.md`](WEN-SOUL-AND-GENERAL-COMPILER.zh.md) · [`ONE-WEN.zh.md`](ONE-WEN.zh.md)
 
 ---
 
