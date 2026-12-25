@@ -42,8 +42,8 @@ enum Node {
     Arrow(Rc<Reading>, Rc<Reading>),
     /// The body of an operator notation, its blanks in order, and what fills them.
     Filled { body: GenTerm, slots: Vec<String>, words: Vec<bool>, by: Vec<Rc<Reading>>, pattern: Option<String> },
-    /// A `句曰` mixfix template (possibly with binder slots) and its matched sub-readings.
-    FilledMixfix { tmpl: MixfixTemplate, by: Vec<Rc<Reading>> },
+    /// A `句曰` mixfix template (by index into `NotationTable::mixfix_templates()`) and its matched sub-readings.
+    FilledMixfix { tmpl_idx: usize, by: Vec<Rc<Reading>> },
     /// A matched binder slot (`v` or `(v : ty)`).
     Binder { name: String, ty: Option<Rc<Reading>> },
 }
@@ -77,12 +77,14 @@ impl Reading {
     }
 
     /// The pattern that has the word at `at` as its own.
-    fn pattern_with_word(&self, at: usize) -> Option<&str> {
+    fn pattern_with_word<'p>(&'p self, p: &'p Parser, at: usize) -> Option<&'p str> {
         match self.parts().into_iter().find(|part| (part.start..part.end).contains(&at)) {
-            Some(part) => part.pattern_with_word(at),
+            Some(part) => part.pattern_with_word(p, at),
             None => match &self.node {
                 Node::Filled { pattern: Some(pattern), .. } => Some(pattern),
-                Node::FilledMixfix { tmpl, .. } => Some(&tmpl.raw_pattern),
+                Node::FilledMixfix { tmpl_idx, .. } => {
+                    p.notations.mixfix_templates().get(*tmpl_idx).map(|t| t.raw_pattern.as_str())
+                }
                 _ => None,
             },
         }
@@ -96,7 +98,8 @@ impl Reading {
     }
 
     fn term(&self, notes: &NotationTable) -> R<GenTerm> {
-        if let Node::FilledMixfix { tmpl, by } = &self.node {
+        if let Node::FilledMixfix { tmpl_idx, by } = &self.node {
+            let tmpl = &notes.mixfix_templates()[*tmpl_idx];
             let mut expr_said = Vec::new();
             let mut binder_env = BTreeMap::new();
             let mut idx = 0usize;
@@ -267,9 +270,12 @@ struct Sentence<'p, 'a> {
     outside: Vec<bool>,
     /// Some ∀-like form starts outside all brackets.
     has_forms: bool,
-    cells: BTreeMap<(usize, usize, Vec<String>), Cell>,
-    fills: BTreeMap<(usize, usize, usize, usize, Vec<String>), Fills>,
-    atoms: BTreeMap<(usize, Vec<String>), Option<(usize, GenTerm)>>,
+    /// Interned ID of the current `shared.given` snapshot (0 for initial state).
+    given_id: u32,
+    given_ids: BTreeMap<Vec<String>, u32>,
+    cells: BTreeMap<(usize, usize, u32), Cell>,
+    fills: BTreeMap<(usize, usize, usize, usize, u32), Fills>,
+    atoms: BTreeMap<(usize, u32), Option<(usize, GenTerm)>>,
     steps: usize,
 }
 
@@ -278,17 +284,21 @@ impl<'a> Parser<'a> {
     /// writes two of them out if it has several.
     pub(super) fn read_sentence(&self, start: usize, end: usize) -> R<Option<GenTerm>> {
         let outside = self.outside_brackets(start, end);
-        let mut s = Sentence {
+        let mut given_ids = BTreeMap::new();
+        given_ids.insert(self.shared.given.borrow().clone(), 0);
+        let mut s = Box::new(Sentence {
             p: self,
             start,
             end,
             has_forms: (start..end).any(|at| outside[at - start] && self.form_starts(at, end)),
             outside,
+            given_id: 0,
+            given_ids,
             cells: BTreeMap::new(),
             fills: BTreeMap::new(),
             atoms: BTreeMap::new(),
             steps: 0,
-        };
+        });
         let all = s.read(start, end)?;
         match &all[..] {
             [] => Ok(None),
@@ -326,7 +336,7 @@ impl<'a> Parser<'a> {
         for (r, s) in [(a, b), (b, a)] {
             let as_names = r.names(self);
             for at in s.names(self).into_iter().filter(|at| !as_names.contains(at)) {
-                let Some(pattern) = r.pattern_with_word(at) else { continue };
+                let Some(pattern) = r.pattern_with_word(self, at) else { continue };
                 let word = self.slice_text(at, at + 1);
                 return format!(
                     "「{word}」是句式「{pattern}」里的词，又另有定义：写作「({word})」就只指后者；若要用这个句式，请换一个词"
@@ -336,7 +346,12 @@ impl<'a> Parser<'a> {
         if stuck {
             let pattern = [a, b].into_iter().find_map(|r| match &r.node {
                 Node::Filled { pattern: Some(pattern), .. } => Some(format!("句式「{pattern}」")),
-                Node::FilledMixfix { tmpl, .. } => Some(format!("句式「{}」", tmpl.raw_pattern)),
+                Node::FilledMixfix { tmpl_idx, .. } => {
+                    self.notations
+                        .mixfix_templates()
+                        .get(*tmpl_idx)
+                        .map(|t| format!("句式「{}」", t.raw_pattern))
+                }
                 _ => None,
             });
             let which = pattern.unwrap_or_else(|| String::from("没有括号的那一种"));
@@ -419,12 +434,18 @@ impl<'p, 'a> Sentence<'p, 'a> {
         if self.outside[at - self.start] { token_lit(&p.toks[at].tok) } else { None }
     }
 
-    fn given_key(&self) -> Vec<String> {
-        self.p.shared.given.borrow().clone()
+    fn intern_given(&mut self) -> u32 {
+        let g = self.p.shared.given.borrow().clone();
+        if let Some(&id) = self.given_ids.get(&g) {
+            return id;
+        }
+        let id = self.given_ids.len() as u32;
+        self.given_ids.insert(g, id);
+        id
     }
 
     fn read(&mut self, i: usize, j: usize) -> R<Cell> {
-        let key = (i, j, self.given_key());
+        let key = (i, j, self.given_id);
         if let Some(known) = self.cells.get(&key) {
             return Ok(known.clone());
         }
@@ -539,9 +560,10 @@ impl<'p, 'a> Sentence<'p, 'a> {
     /// A 句曰 pattern.
     #[inline(never)]
     fn read_patterns(&mut self, i: usize, j: usize, found: &mut Found) -> R<()> {
-        for (n, tmpl) in self.p.notations.mixfix_templates().iter().enumerate() {
+        let count = self.p.notations.mixfix_templates().len();
+        for n in 0..count {
             for (tail, by) in self.fill(n, 0, i, j)?.iter() {
-                let node = Node::FilledMixfix { tmpl: tmpl.clone(), by: by.clone() };
+                let node = Node::FilledMixfix { tmpl_idx: n, by: by.clone() };
                 found.add(Kind::Pattern, *tail, node);
             }
         }
@@ -550,6 +572,7 @@ impl<'p, 'a> Sentence<'p, 'a> {
 
     /// Match `toks[i..cut]` as a single binder slot (`v`, or `(v : ty)` when `allow_ty`).
     /// Strictly refuses bare `v : ty` (Rule A1 / WEN-CORE-SPEC §4: no `:` in mixfix).
+    #[inline(never)]
     fn match_binder_span(&mut self, i: usize, cut: usize, allow_ty: bool) -> R<Option<(String, Rc<Reading>)>> {
         if i >= cut {
             return Ok(None);
@@ -633,8 +656,9 @@ impl<'p, 'a> Sentence<'p, 'a> {
     }
 
     /// The ways to read `toks[i..j]` by `parts[at..]` of the `n`th pattern.
+    #[inline(never)]
     fn fill(&mut self, n: usize, at: usize, i: usize, j: usize) -> R<Fills> {
-        let key = (n, at, i, j, self.given_key());
+        let key = (n, at, i, j, self.given_id);
         if let Some(known) = self.fills.get(&key) {
             return Ok(known.clone());
         }
@@ -653,16 +677,13 @@ impl<'p, 'a> Sentence<'p, 'a> {
                 found = self.read(i, j)?.iter().map(|r| (r.tail, vec![r.clone()])).collect();
                 keep_two(&mut found);
             }
-            (Some(MixfixPart::Binder { ty, .. }), Some(MixfixPart::Lit(next))) => {
+            (Some(MixfixPart::Binder { ty, .. }), next_part) => {
                 let allow_ty = ty.is_some();
-                let next = next.clone();
-                self.fill_binder_up_to(&next, allow_ty, (n, at, i, j), &mut found)?;
-            }
-            (Some(MixfixPart::Binder { ty, .. }), None) => {
-                let allow_ty = ty.is_some();
-                if let Some((_, br)) = self.match_binder_span(i, j, allow_ty)? {
-                    found.push((false, vec![br]));
-                }
+                let next_lit = match next_part {
+                    Some(MixfixPart::Lit(s)) => Some(s.as_str()),
+                    _ => None,
+                };
+                self.fill_binder(next_lit, allow_ty, (n, at, i, j), &mut found)?;
             }
             _ => {}
         }
@@ -672,13 +693,19 @@ impl<'p, 'a> Sentence<'p, 'a> {
     }
 
     #[inline(never)]
-    fn fill_binder_up_to(
+    fn fill_binder(
         &mut self,
-        next: &str,
+        next: Option<&str>,
         allow_ty: bool,
         (n, at, i, j): (usize, usize, usize, usize),
         found: &mut Vec<(bool, Vec<Rc<Reading>>)>,
     ) -> R<()> {
+        let Some(next) = next else {
+            if let Some((_, br)) = self.match_binder_span(i, j, allow_ty)? {
+                found.push((false, vec![br]));
+            }
+            return Ok(());
+        };
         for cut in i + 1..j {
             if self.word(cut) != Some(next) {
                 continue;
@@ -687,9 +714,14 @@ impl<'p, 'a> Sentence<'p, 'a> {
                 continue;
             };
             let saved_given = self.p.shared.given.borrow().len();
+            let prev_given_id = self.given_id;
             self.p.give(&bname);
+            if self.p.shared.given.borrow().len() != saved_given {
+                self.given_id = self.intern_given();
+            }
             let rest = self.fill(n, at + 2, cut + 1, j);
             self.p.shared.given.borrow_mut().truncate(saved_given);
+            self.given_id = prev_given_id;
             let rest = rest?;
             if rest.is_empty() {
                 continue;
@@ -765,14 +797,14 @@ impl<'p, 'a> Sentence<'p, 'a> {
             head = GenTerm::App { head: Box::new(head), args };
         }
         // One word and no more: what follows starts another item or is a sign.
-        let gk = self.given_key();
-        starts.retain(|&at| matches!(self.atoms.get(&(at, gk.clone())), Some(Some((end, _))) if *end == at + 1));
+        let gid = self.given_id;
+        starts.retain(|&at| matches!(self.atoms.get(&(at, gid)), Some(Some((end, _))) if *end == at + 1));
         Ok(Some((kind, head, starts)))
     }
 
     /// The item at `i` with the postfix signs after it, as far as `j`, and where it ends.
     fn item(&mut self, i: usize, j: usize) -> R<Option<(usize, GenTerm)>> {
-        let akey = (i, self.given_key());
+        let akey = (i, self.given_id);
         if !self.atoms.contains_key(&akey) {
             let mut here = self.p.part(i, self.end);
             let given = here.shared.given.borrow().len();
@@ -783,7 +815,7 @@ impl<'p, 'a> Sentence<'p, 'a> {
                 Err(e) if e.leaves_reading_open() => return Err(e),
                 Err(_) => None,
             };
-            self.atoms.insert(akey.clone(), atom);
+            self.atoms.insert(akey, atom);
         }
         let Some((mut at, mut t)) = self.atoms[&akey].clone() else { return Ok(None) };
         if at > j {

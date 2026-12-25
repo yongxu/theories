@@ -139,19 +139,21 @@ impl LowerScope {
         self.names.iter().rev().position(is).map(|i| i as u32)
     }
 
-    /// Where the variables stand that whoever is speaking can see, innermost first.
-    /// (The compiler's own have no name before the `@`, and `_` is unnamed/unreferable.)
+    /// Where all surface variables stand that have not been stepped out of, innermost first
+    /// (excluding compiler-generated names that have no name before `@`). Used to align
+    /// 1-to-1 with `notation.rs::in_blank` offsets.
     pub(super) fn visible(&self) -> impl Iterator<Item = usize> + '_ {
-        let named = |at: &usize| {
-            let prefix = self.names[*at].split('@').next().unwrap_or("");
-            !prefix.is_empty() && prefix != "_"
-        };
+        let named = |at: &usize| !self.names[*at].starts_with('@') && !self.names[*at].is_empty();
         (0..self.names.len()).rev().filter(named).filter(|at| !self.unseen.contains(at))
     }
 
-    /// The same variables, counted from the innermost.
+    /// The variables in sight that `省境` may refer to, counted from the innermost
+    /// (excluding unnamed wildcard `_` binders).
     pub(super) fn in_sight(&self) -> Vec<u32> {
-        self.visible().map(|at| (self.names.len() - 1 - at) as u32).collect()
+        self.visible()
+            .filter(|at| self.names[*at].split('@').next().unwrap_or("") != "_")
+            .map(|at| (self.names.len() - 1 - at) as u32)
+            .collect()
     }
 
     /// Hide the variables in sight at 0-based innermost offsets `hidden`; returns what was hidden before.
