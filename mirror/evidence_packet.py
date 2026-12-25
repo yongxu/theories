@@ -25,6 +25,7 @@ from .freeze_locks import FreezeLockReport, sha256_file, verify_freeze_spec
 from .lean_obligations import validate_phi_export_decl
 from .receipt_adapters import (
     NANODA_V3_BUNDLE_SCHEMA,
+    NANODA_V3_CONTRADICTED_REASON_CODES,
     NANODA_V3_MODULE_SCHEMA,
     validate_nanoda_v3_receipt,
 )
@@ -868,6 +869,9 @@ def acquire_formal_packet(
                 export_bound = phi_valid is True
                 live_rechecked = False
                 coverage_gaps.append("UNSIGNED_CALLER_RECEIPT_NOT_LIVE_RECHECKED")
+                if v3_res.get("entry_status") == "IMPORT_ONLY":
+                    # A re-export barrel has no proof object: its receipt vouches for no proof.
+                    coverage_gaps.append("IMPORT_ONLY_BARREL_NOT_PROOF_CHECKED")
             elif v3_res.get("tampered") is True:
                 proof_standing = "SUPPLIED_UNVERIFIED"
                 evidence = "conflict"
@@ -880,10 +884,9 @@ def acquire_formal_packet(
                     right_value="MISMATCH",
                     detail=note,
                 ))
-            elif error_code in (
-                "UNPERMITTED_OBSERVED_AXIOM",
-                "RECEIPT_STATUS_NOT_PASS",
-                "TARGET_MODULE_MISMATCH",
+            elif (
+                error_code in NANODA_V3_CONTRADICTED_REASON_CODES
+                or v3_res.get("blocks_action") is True
             ):
                 proof_standing = str(v3_res.get("proof_standing") or "SUPPLIED_UNVERIFIED")
                 evidence = "conflict"

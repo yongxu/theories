@@ -324,7 +324,6 @@ class TestFreezeDecouplingAndUnifiedStack(unittest.TestCase):
         self.assertEqual(real_bundle["schema"], NANODA_V3_BUNDLE_SCHEMA)
         self.assertNotIn("schema", real_bundle["modules"][0])
 
-        # The committed receipt is accepted only while the source it covers is unchanged.
         module = "Dao.Core.Structure.OpenRevision"
         committed_entry = next(m for m in real_bundle["modules"] if m["module"] == module)
         committed = validate_nanoda_v3_receipt(
@@ -332,11 +331,20 @@ class TestFreezeDecouplingAndUnifiedStack(unittest.TestCase):
         )
         real_bundle = _bind_to_current_source(real_bundle, module)
         current_entry = next(m for m in real_bundle["modules"] if m["module"] == module)
-        if committed_entry["source_sha256"] == current_entry["source_sha256"]:
-            self.assertEqual(committed["verdict"], "WEI")
-        else:
+        # The committed receipt is accepted only while its whole binding (source, import closure
+        # and Lean/Lake setup) is unchanged; a source change is reported before a closure change.
+        if committed_entry["source_sha256"] != current_entry["source_sha256"]:
             self.assertEqual(committed["verdict"], "BEI")
             self.assertEqual(committed["reason_code"], "SOURCE_SHA256_MISMATCH")
+        elif committed_entry["closure_sha256"] != current_entry["closure_sha256"]:
+            self.assertEqual(committed["verdict"], "BEI")
+            self.assertEqual(committed["reason_code"], "CLOSURE_SHA256_MISMATCH")
+        elif committed_entry.get("closure_modules") != current_entry["closure_modules"]:
+            self.assertEqual(committed["verdict"], "BEI")
+            self.assertEqual(committed["reason_code"], "CLOSURE_MODULES_MISMATCH")
+        else:
+            self.assertEqual(committed["verdict"], "WEI", committed.get("detail"))
+            self.assertEqual(committed["reason_code"], "CALLER_DECLARED_DIGEST_CONSISTENT")
 
         # Validate specific target in a plural bundle bound to the on-disk OpenRevision.lean
         v_target = validate_nanoda_v3_receipt(
@@ -624,6 +632,242 @@ class TestFreezeDecouplingAndUnifiedStack(unittest.TestCase):
             self._assert_fail_closed(
                 validate_nanoda_v3_receipt(entry("Dao.Gap"), repo_root=root), "CLOSURE_FILE_MISSING"
             )
+
+    def _claim(self, entry_or_bundle: dict, declaration: str, *, root: Path = REPO_ROOT) -> dict:
+        parts = declaration.split(".")
+        rel = next(  # the longest module prefix with a source file is the anchor
+            r
+            for r in ("formal/" + "/".join(parts[:end]) + ".lean" for end in range(len(parts), 1, -1))
+            if (root / r).is_file()
+        )
+        return evaluate_claim(
+            f"{declaration} has zero axioms.",
+            anchor_paths=[rel],
+            formal_declaration=declaration,
+            formal_receipt=entry_or_bundle,
+            repo_root=root,
+        )
+
+    def _assert_claim_blocked(self, res: dict, reason_code: str) -> None:
+        self.assertEqual(res["verdict"], "BEI", res.get("findings"))
+        self.assertTrue(res["blocks_action"])
+        codes = {f.get("reason_code") for f in res.get("findings") or [] if isinstance(f, dict)}
+        self.assertIn(reason_code, codes)
+        contradicted = {
+            f.get("reason_code")
+            for f in res.get("findings") or []
+            if isinstance(f, dict) and f.get("state") == "CONTRADICTED"
+        }
+        self.assertIn(reason_code, contradicted)
+
+    def _toy_repo(self, base: Path) -> Path:
+        """A tiny repo: Dao.Core.Foo (declarations), its child module Dao.Core.Foo.Bar, a barrel
+        Dao.Core.Barrel, Dao.Gap importing a symlink loop Dao.Loop, and the three build inputs."""
+        root = base / "repo"
+        dao = root / "formal" / "Dao"
+        core = dao / "Core"
+        (core / "Foo").mkdir(parents=True)
+        for name in ("lean-toolchain", "lakefile.toml", "lake-manifest.json"):
+            (root / "formal" / name).write_text(name, encoding="utf-8")
+        (core / "Foo.lean").write_text("theorem Dao.Core.Foo.thm : True := trivial\n", encoding="utf-8")
+        (core / "Foo" / "Bar.lean").write_text(
+            "import Dao.Core.Foo\ntheorem t : True := trivial\n", encoding="utf-8"
+        )
+        (core / "Barrel.lean").write_text("import Dao.Core.Foo\nimport Dao.Core.Foo.Bar\n", encoding="utf-8")
+        (dao / "Loop.lean").symlink_to(dao / "Loop.lean")
+        (dao / "Gap.lean").write_text("import Dao.Loop\n", encoding="utf-8")
+        return root
+
+    def _toy_entry(self, root: Path, module: str, status: str = "VERIFIED", **extra: object) -> dict:
+        closure, closure_sha = _v3_compute_closure(root, module)
+        src = root / "formal" / (module.replace(".", "/") + ".lean")
+        entry: dict = {
+            "schema": NANODA_V3_MODULE_SCHEMA,
+            "module": module,
+            "source_sha256": hashlib.sha256(src.read_bytes()).hexdigest(),
+            "closure_sha256": closure_sha,
+            "closure_modules": len(closure),
+            "status": status,
+        }
+        if status != "IMPORT_ONLY":
+            entry.update({"export_sha256": "a" * 64, "checked_declarations": 1, "axioms": []})
+        entry.update(extra)
+        return entry
+
+    def test_v3_barrel_claimed_verified_fails_closed(self) -> None:
+        _bundle, _open_rev, barrel = self._bound_entries()
+        claimed = {
+            "schema": NANODA_V3_MODULE_SCHEMA,
+            **barrel,
+            "status": "VERIFIED",
+            "export_sha256": "a" * 64,
+            "checked_declarations": 5,
+            "axioms": [],
+        }
+        res = validate_nanoda_v3_receipt(claimed, repo_root=REPO_ROOT)
+        self._assert_fail_closed(res, "BARREL_CLAIMED_VERIFIED", tampered=True)
+        self._assert_claim_blocked(self._claim(claimed, _BARREL), "BARREL_CLAIMED_VERIFIED")
+
+    def test_v3_import_only_with_checked_declarations_fails_closed(self) -> None:
+        _bundle, _open_rev, barrel = self._bound_entries()
+        for bad in (3, ["Dao.Core.someDecl"]):
+            with self.subTest(bad=bad):
+                sing = {"schema": NANODA_V3_MODULE_SCHEMA, **barrel, "checked_declarations": bad}
+                res = validate_nanoda_v3_receipt(sing, repo_root=REPO_ROOT)
+                self._assert_fail_closed(res, "IMPORT_ONLY_HAS_CHECKED_DECLARATIONS", tampered=True)
+        for ok in (0, []):
+            with self.subTest(ok=ok):
+                sing = {"schema": NANODA_V3_MODULE_SCHEMA, **barrel, "checked_declarations": ok}
+                res = validate_nanoda_v3_receipt(sing, repo_root=REPO_ROOT)
+                self.assertEqual(res["reason_code"], "CALLER_DECLARED_DIGEST_CONSISTENT", res.get("detail"))
+        self._assert_claim_blocked(
+            self._claim({"schema": NANODA_V3_MODULE_SCHEMA, **barrel, "checked_declarations": 3}, _BARREL),
+            "IMPORT_ONLY_HAS_CHECKED_DECLARATIONS",
+        )
+
+    def test_v3_duplicate_module_in_bundle_fails_closed(self) -> None:
+        bundle, open_rev, barrel = self._bound_entries()
+        dup = self._plural(bundle, [open_rev, barrel, copy.deepcopy(open_rev)])
+        for target in (None, f"{_OPEN_REV}.openRevisionNonCapture"):
+            with self.subTest(target=target):
+                res = validate_nanoda_v3_receipt(dup, repo_root=REPO_ROOT, expected_target=target)
+                self._assert_fail_closed(res, "DUPLICATE_MODULE_IN_BUNDLE", tampered=True)
+        self._assert_claim_blocked(
+            self._claim(dup, f"{_OPEN_REV}.openRevisionNonCapture"), "DUPLICATE_MODULE_IN_BUNDLE"
+        )
+
+    def test_v3_axiom_policy_rejects_nonstandard_axioms_even_when_not_strict(self) -> None:
+        _bundle, open_rev, barrel = self._bound_entries()
+        for entry in (open_rev, barrel):
+            sing = {"schema": NANODA_V3_MODULE_SCHEMA, **entry, "axioms": ["sorryAx"]}
+            with self.subTest(module=entry["module"]):
+                for strict in (True, False):
+                    res = validate_nanoda_v3_receipt(sing, repo_root=REPO_ROOT, require_zero_axioms=strict)
+                    self._assert_fail_closed(res, "UNPERMITTED_OBSERVED_AXIOM")
+                    self.assertIn("sorryAx", res["detail"])
+        standard = {"schema": NANODA_V3_MODULE_SCHEMA, **open_rev, "axioms": ["Classical.choice", "propext"]}
+        loose = validate_nanoda_v3_receipt(standard, repo_root=REPO_ROOT, require_zero_axioms=False)
+        self.assertEqual(loose["reason_code"], "CALLER_DECLARED_DIGEST_CONSISTENT", loose.get("detail"))
+        strict_res = validate_nanoda_v3_receipt(standard, repo_root=REPO_ROOT, require_zero_axioms=True)
+        self._assert_fail_closed(strict_res, "UNPERMITTED_OBSERVED_AXIOM")
+        mixed = {**standard, "axioms": ["Classical.choice", "Dao.myAxiom"]}
+        mixed_res = validate_nanoda_v3_receipt(mixed, repo_root=REPO_ROOT, require_zero_axioms=False)
+        self._assert_fail_closed(mixed_res, "UNPERMITTED_OBSERVED_AXIOM")
+        self.assertIn("Dao.myAxiom", mixed_res["detail"])
+        self._assert_claim_blocked(
+            self._claim({"schema": NANODA_V3_MODULE_SCHEMA, **open_rev, "axioms": ["sorryAx"]},
+                        f"{_OPEN_REV}.openRevisionNonCapture"),
+            "UNPERMITTED_OBSERVED_AXIOM",
+        )
+
+    def test_v3_closure_and_barrel_failures_block_end_to_end(self) -> None:
+        bundle, open_rev, barrel = self._bound_entries()
+        decl = f"{_OPEN_REV}.openRevisionNonCapture"
+        stale_closure = {"schema": NANODA_V3_MODULE_SCHEMA, **open_rev, "closure_sha256": "0" * 64}
+        self._assert_claim_blocked(self._claim(stale_closure, decl), "CLOSURE_SHA256_MISMATCH")
+        bad_count = {
+            "schema": NANODA_V3_MODULE_SCHEMA, **open_rev, "closure_modules": open_rev["closure_modules"] + 1
+        }
+        self._assert_claim_blocked(self._claim(bad_count, decl), "CLOSURE_MODULES_MISMATCH")
+        self._assert_claim_blocked(
+            self._claim(self._plural(bundle, [bad_count]), decl), "CLOSURE_MODULES_MISMATCH"
+        )
+        spoof = {
+            "schema": NANODA_V3_MODULE_SCHEMA,
+            "module": _OPEN_REV,
+            "source_sha256": open_rev["source_sha256"],
+            "closure_sha256": open_rev["closure_sha256"],
+            "status": "IMPORT_ONLY",
+        }
+        self._assert_claim_blocked(self._claim(spoof, _OPEN_REV), "IMPORT_ONLY_NOT_BARREL")
+        child = {"schema": NANODA_V3_MODULE_SCHEMA, **barrel}
+        self._assert_claim_blocked(self._claim(child, "Dao.Core.UnverifiedChild.thm"), "TARGET_MODULE_MISMATCH")
+
+    def test_v3_symlink_loop_and_unreadable_sources_fail_closed(self) -> None:
+        from unittest import mock
+
+        with tempfile.TemporaryDirectory() as tmp_name:
+            root = self._toy_repo(Path(tmp_name).resolve())
+            loop = {
+                "schema": NANODA_V3_MODULE_SCHEMA,
+                "module": "Dao.Loop",
+                "source_sha256": "0" * 64,
+                "closure_sha256": "0" * 64,
+                "status": "IMPORT_ONLY",
+            }
+            self._assert_fail_closed(validate_nanoda_v3_receipt(loop, repo_root=root), "SOURCE_FILE_MISSING")
+            checked_loop = {**loop, "status": "VERIFIED", "export_sha256": "a" * 64,
+                            "checked_declarations": 1, "axioms": []}
+            self._assert_fail_closed(
+                validate_nanoda_v3_receipt(checked_loop, repo_root=root), "SOURCE_FILE_MISSING"
+            )
+            gap_src = root / "formal" / "Dao" / "Gap.lean"
+            gap = {**loop, "module": "Dao.Gap", "source_sha256": hashlib.sha256(gap_src.read_bytes()).hexdigest()}
+            self._assert_fail_closed(validate_nanoda_v3_receipt(gap, repo_root=root), "CLOSURE_FILE_MISSING")
+            self._assert_claim_blocked(self._claim(gap, "Dao.Gap", root=root), "CLOSURE_FILE_MISSING")
+
+        # An unreadable (PermissionError) module source in the real tree fails closed too.
+        _bundle, open_rev, _barrel = self._bound_entries()
+        sing = {"schema": NANODA_V3_MODULE_SCHEMA, **open_rev}
+        real_read = Path.read_bytes
+
+        def deny(path: Path) -> bytes:
+            if path.name == "OpenRevision.lean":
+                raise PermissionError(13, "Permission denied", str(path))
+            return real_read(path)
+
+        with mock.patch.object(Path, "read_bytes", deny):
+            res = validate_nanoda_v3_receipt(sing, repo_root=REPO_ROOT)
+        self._assert_fail_closed(res, "SOURCE_FILE_MISSING")
+
+    def test_v3_verified_module_never_covers_a_child_module_file(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp_name:
+            root = self._toy_repo(Path(tmp_name).resolve())
+            foo = self._toy_entry(root, "Dao.Core.Foo")
+            own = validate_nanoda_v3_receipt(foo, repo_root=root, expected_target="Dao.Core.Foo.thm")
+            self.assertEqual(own["reason_code"], "CALLER_DECLARED_DIGEST_CONSISTENT", own.get("detail"))
+            for target in ("Dao.Core.Foo.Bar", "Dao.Core.Foo.Bar.t"):
+                with self.subTest(target=target):
+                    res = validate_nanoda_v3_receipt(foo, repo_root=root, expected_target=target)
+                    self._assert_fail_closed(res, "TARGET_MODULE_MISMATCH")
+                    self.assertIn("Dao.Core.Foo.Bar", res["detail"])
+                    plural = {
+                        "schema": NANODA_V3_BUNDLE_SCHEMA,
+                        "modules": [{k: v for k, v in foo.items() if k != "schema"}],
+                    }
+                    plural["digest_sha256"] = _bundle_digest(plural)
+                    res_plural = validate_nanoda_v3_receipt(plural, repo_root=root, expected_target=target)
+                    self._assert_fail_closed(res_plural, "TARGET_MODULE_MISMATCH")
+            self._assert_claim_blocked(self._claim(foo, "Dao.Core.Foo.Bar.t", root=root), "TARGET_MODULE_MISMATCH")
+
+            # A toy barrel recorded as VERIFIED is caught in the other direction.
+            barrel_claim = self._toy_entry(root, "Dao.Core.Barrel")
+            self._assert_fail_closed(
+                validate_nanoda_v3_receipt(barrel_claim, repo_root=root), "BARREL_CLAIMED_VERIFIED", tampered=True
+            )
+
+    def test_v3_barrel_only_bundle_vouches_for_no_proof(self) -> None:
+        from mirror.evidence_packet import acquire_formal_packet
+
+        bundle, _open_rev, barrel = self._bound_entries()
+        res = validate_nanoda_v3_receipt(self._plural(bundle, [barrel]), repo_root=REPO_ROOT)
+        self.assertEqual(res["verdict"], "WEI")
+        self.assertEqual(res["exit_code"], 2)
+        self.assertFalse(res["blocks_action"])
+        self.assertEqual(res["reason_code"], "NO_VERIFIED_MODULES_IN_BUNDLE")
+        self.assertEqual(res["proof_standing"], "SUPPLIED_UNVERIFIED")
+        self.assertEqual(res["validated_modules"], [])
+        self.assertEqual(res["import_only_modules"], [_BARREL])
+
+        # A clean barrel receipt reaching the evidence packet is flagged as not proof-checked.
+        packet = acquire_formal_packet(
+            ["formal/Dao/Core.lean"],
+            declaration=_BARREL,
+            receipt={"schema": NANODA_V3_MODULE_SCHEMA, **barrel},
+            repo_root=REPO_ROOT,
+        )
+        self.assertEqual(packet.formal.proof_standing, "DIGEST_CONSISTENT")
+        self.assertIn("IMPORT_ONLY_BARREL_NOT_PROOF_CHECKED", packet.formal.coverage_gaps)
 
     def test_p22_repo_mutation_strict_handoff_and_literal_bools(self) -> None:
         # Clean repo_mutation + valid handoff_spec -> DING (NOT UNKNOWN_ACTION_POLICY)

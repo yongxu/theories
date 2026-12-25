@@ -43,6 +43,7 @@ from .evidence_packet import (
     acquire_empirical_packet,
     acquire_formal_packet,
 )
+from .receipt_adapters import NANODA_V3_CONTRADICTED_REASON_CODES
 from .semantic_review import (
     SemanticReviewCache,
     build_review_input,
@@ -1071,7 +1072,7 @@ def evaluate_claim(
                 required_checks.append(cid)
                 conflict_state = (
                     CheckState.CONTRADICTED
-                    if conflict.code in ("SOURCE_SHA256_MISMATCH", "BUNDLE_DIGEST_TAMPERED")
+                    if conflict.code in NANODA_V3_CONTRADICTED_REASON_CODES
                     else CheckState.UNKNOWN
                 )
                 findings.append(Finding(
@@ -1102,11 +1103,7 @@ def evaluate_claim(
                     },
                     detail=fp.note,
                 ))
-            elif fp.error_code in (
-                "UNPERMITTED_OBSERVED_AXIOM",
-                "RECEIPT_STATUS_NOT_PASS",
-                "TARGET_MODULE_MISMATCH",
-            ):
+            elif fp.error_code in NANODA_V3_CONTRADICTED_REASON_CODES:
                 findings.append(Finding(
                     check_id=cid,
                     subject_id=fp.declaration or "formal",
