@@ -242,3 +242,91 @@ fn op_dong_ask_recheck_reads_a_text_that_imports_from_the_library() {
     assert_eq!(val.get("ok"), Some(&JsonVal::Bool(true)), "response: {text}");
     assert_eq!(val.get("recheck_ok"), Some(&JsonVal::Bool(true)), "response: {text}");
 }
+
+#[test]
+fn op_situation_loop_covers_bei_posited_que_seam_vortex_yuan_and_ding() {
+    use daoli_wen_native_wasm::OP_SITUATION_LOOP;
+
+    // 1. Real 悖 + SEAM_LEAK + vortex WriteClosure / AirGapCut
+    let bei_main = "篇 WB-BEI 「主」 「WbBei」。\n律曰 无隔宣称|wb_u (P : 理境) (hSafe : P) : P 证 := hSafe。";
+    let bei_cnt = "篇 WB-CNT 「反」 「WbCnt」。\n律曰 反无隔宣称|wb_r (h : ∀ (P : 理境), P) : 空 证 := h 空。";
+    let bei_req = format!(
+        r#"{{"schema":"wen-situation-loop-request/v1","gwen_sources":[{},{}],"dong":{{"law":"无隔宣称","drop_idx":1,"counter_item":"反无隔宣称","expressed_premises":["P"]}},"chain_steps":[{{"step_id":"s1","verbal_label":"local","pre_conditions":["b"],"post_conditions":["local"]}},{{"step_id":"s2","verbal_label":"durable","pre_conditions":["no_write_closure"],"post_conditions":["durable"]}}],"vortex":{{"seeds":["pressure"],"edges":[["pressure","capture"],["capture","governance_anchor"]],"anchor":"governance_anchor"}}}}"#,
+        quoted(bei_main),
+        quoted(bei_cnt),
+    );
+    let (bt, bv) = parse_resp(&invoke_bytes(OP_SITUATION_LOOP, bei_req.as_bytes()));
+    assert_eq!(bv.get("ok"), Some(&JsonVal::Bool(true)), "{bt}");
+    assert_eq!(bv.get("verdict").and_then(JsonVal::as_str), Some("BEI"), "{bt}");
+    assert_eq!(bv.get("zone").and_then(JsonVal::as_str), Some("HARD_FLOOR_BREACH"), "{bt}");
+    assert_eq!(bv.get("execution_permitted"), Some(&JsonVal::Bool(false)), "{bt}");
+    assert!(bt.contains("\"certified\":true"), "{bt}");
+    assert!(bt.contains("SEAM_LEAK"), "{bt}");
+    assert!(bt.contains("\"minimal_edge_cut_to_restore\":[[\"pressure\",\"capture\"]]"), "{bt}");
+
+    // 2. Body::Posited counterexample refused (never certified as 悖)
+    let pos_cnt = "篇 WB-POS 「伪」 「WbPos」。\n立据 伪反例|wb_pos 壁 (验) : (∀ (P : 理境), P) → 空。";
+    let pos_req = format!(
+        r#"{{"schema":"wen-situation-loop-request/v1","gwen_sources":[{},{}],"dong":{{"law":"无隔宣称","drop_idx":1,"counter_item":"伪反例"}}}}"#,
+        quoted(bei_main),
+        quoted(pos_cnt),
+    );
+    let (pt, pv) = parse_resp(&invoke_bytes(OP_SITUATION_LOOP, pos_req.as_bytes()));
+    assert_eq!(pv.get("ok"), Some(&JsonVal::Bool(true)), "{pt}");
+    assert_eq!(pv.get("execution_permitted"), Some(&JsonVal::Bool(false)), "{pt}");
+    assert!(pt.contains("Body::Posited"), "{pt}");
+    assert!(pt.contains("\"certified\":false"), "{pt}");
+
+    // 3. Real 缺 opposing witnesses + 验 probe + MustAskBefore
+    let que_main = "篇 WB-QUE 「纤」 「WbQue」。\n定义 双境皆安|wb_bs : 理境 := ∀ (b : 然否), (@ 同 1) 然否 b 真然。";
+    let que_wit = "篇 WB-WIT 「双」 「WbWit」。\n律曰 非皆安|wb_n1 (h : ∀ (b : 然否), (@ 同 1) 然否 b 真然) : 空 证 := 真异假 ((@ 同对 1) 然否 假然 真然 (h 假然))。\n律曰 非皆危|wb_n2 (h : ∀ (b : 然否), (((@ 同 1) 然否 b 真然) → 空)) : 空 证 := h 真然 ((@ 同反 1) 然否 真然)。";
+    let que_req = format!(
+        r#"{{"schema":"wen-situation-loop-request/v1","gwen_sources":[{},{}],"fiber_split":{{"kernel_split":{{"claim_item":"双境皆安","context_len":1,"pos_item":"非皆危","neg_item":"非皆安"}},"worlds":[{{"id":"w1","window_obs":["g:s"],"features":{{"recharge":"active"}},"safe":true}},{{"id":"w2","window_obs":["g:s"],"features":{{"recharge":"depleted"}},"safe":false}}],"deadline":{{"kind":"declared","last_safe_step":1,"irreversible_action":"expand","current_step":1}}}},"action":{{"action_type":"edit_docs","target":"d.md","reversible":true,"user_confirmed":true}}}}"#,
+        quoted(que_main),
+        quoted(que_wit),
+    );
+    let (qt, qv) = parse_resp(&invoke_bytes(OP_SITUATION_LOOP, que_req.as_bytes()));
+    assert_eq!(qv.get("ok"), Some(&JsonVal::Bool(true)), "{qt}");
+    assert_eq!(qv.get("verdict").and_then(JsonVal::as_str), Some("QUE"), "{qt}");
+    assert_eq!(qv.get("zone").and_then(JsonVal::as_str), Some("SLIPPERY_LIGHTHOUSE"), "{qt}");
+    assert_eq!(qv.get("execution_permitted"), Some(&JsonVal::Bool(false)), "{qt}");
+    assert!(qt.contains("\"recheck_witnesses\":2"), "{qt}");
+    assert!(qt.contains("\"wall\":\"验\""), "{qt}");
+
+    // 4. 愿 frontier: open without stance, refused without YUAN, explicit with YUAN
+    let ding_main = "篇 WB-DING 「守」 「WbDing」。\n律曰 守恒律|wb_keep (P : 理境) (hp : P) : P 证 := hp。";
+    let yuan_open_req = format!(
+        r#"{{"schema":"wen-situation-loop-request/v1","gwen_sources":[{}],"yuan_frontier":{{"candidates":[{{"label":"pure_li","item_name":"守恒律","missing_obligations":1,"generality_rank":2}},{{"label":"yan_ok","wall_bits":1,"missing_obligations":0,"generality_rank":1}}]}}}}"#,
+        quoted(ding_main),
+    );
+    let (yt, yv) = parse_resp(&invoke_bytes(OP_SITUATION_LOOP, yuan_open_req.as_bytes()));
+    assert_eq!(yv.get("zone").and_then(JsonVal::as_str), Some("NORMATIVE_OPEN"), "{yt}");
+    assert_eq!(yv.get("execution_permitted"), Some(&JsonVal::Bool(false)), "{yt}");
+
+    let yuan_bad_req = format!(
+        r#"{{"schema":"wen-situation-loop-request/v1","gwen_sources":[{}],"yuan_frontier":{{"candidates":[{{"label":"pure_li","item_name":"守恒律","missing_obligations":1,"generality_rank":2}},{{"label":"yan_ok","wall_bits":1,"missing_obligations":0,"generality_rank":1}}],"stance":{{"name":"fake","preference":"pure_wall","wall_bits":0}}}}}}"#,
+        quoted(ding_main),
+    );
+    let (ybt, ybv) = parse_resp(&invoke_bytes(OP_SITUATION_LOOP, yuan_bad_req.as_bytes()));
+    assert_eq!(ybv.get("verdict").and_then(JsonVal::as_str), Some("BEI"), "{ybt}");
+    assert!(ybt.contains("MissingYuanWall"), "{ybt}");
+
+    let yuan_ok_req = format!(
+        r#"{{"schema":"wen-situation-loop-request/v1","gwen_sources":[{}],"yuan_frontier":{{"candidates":[{{"label":"pure_li","item_name":"守恒律","missing_obligations":1,"generality_rank":2}},{{"label":"yan_ok","wall_bits":1,"missing_obligations":0,"generality_rank":1}}],"stance":{{"name":"pick_pure","preference":"pure_wall","wall_bits":2}}}}}}"#,
+        quoted(ding_main),
+    );
+    let (yot, yov) = parse_resp(&invoke_bytes(OP_SITUATION_LOOP, yuan_ok_req.as_bytes()));
+    assert_eq!(yov.get("verdict").and_then(JsonVal::as_str), Some("DING"), "{yot}");
+    assert!(yot.contains("\"wall\":\"愿\""), "{yot}");
+    assert!(yot.contains("yan_ok"), "{yot}");
+
+    // 5. Free interior silent pass
+    let ding_req = format!(
+        r#"{{"schema":"wen-situation-loop-request/v1","gwen_sources":[{}],"dong":{{"law":"守恒律","expressed_premises":["P","hp"]}},"fiber_split":{{"worlds":[{{"id":"a","window_obs":["g:s"],"features":{{"f":"1"}},"safe":true}},{{"id":"b","window_obs":["g:s"],"features":{{"f":"2"}},"safe":true}}]}},"action":{{"action_type":"read_file","target":"x.md","reversible":true,"user_confirmed":true}}}}"#,
+        quoted(ding_main),
+    );
+    let (dt, dv) = parse_resp(&invoke_bytes(OP_SITUATION_LOOP, ding_req.as_bytes()));
+    assert_eq!(dv.get("verdict").and_then(JsonVal::as_str), Some("DING"), "{dt}");
+    assert_eq!(dv.get("zone").and_then(JsonVal::as_str), Some("FREE_INTERIOR_SILENT"), "{dt}");
+    assert_eq!(dv.get("execution_permitted"), Some(&JsonVal::Bool(true)), "{dt}");
+}

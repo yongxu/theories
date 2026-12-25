@@ -311,7 +311,93 @@ for (const slug of [
 assert.doesNotMatch(wbHtml, /\sstyle=/i, 'workbench.html must have zero inline style attributes');
 assert.match(wbHtml, /id="btn-dong-mode-gwen"/, 'View 2 must include .gwen mode toggle');
 assert.match(wbHtml, /id="btn-dong-mode-wenz"/, 'View 2 must include .wenz mode toggle');
+assert.match(wbHtml, /id="tab-loop"/, 'workbench.html must include View 5 tab-loop');
+assert.match(wbHtml, /id="view-loop"/, 'workbench.html must include View 5 view-loop');
 assert.match(wbMjs, /payload\.gwen_source/, 'workbench.mjs must send gwen_source to Op 4');
+
+// Op 5: Pure Rust WASM Situation Review Loop
+assert.ok(info.ops.includes(5), 'info.ops must advertise OP_SITUATION_LOOP (5)');
+
+const loopBei = callJson(5, {
+  schema: 'wen-situation-loop-request/v1',
+  gwen_sources: [
+    '篇 WB-BEI 「主」 「WbBei」。\n律曰 无隔宣称|wb_u (P : 理境) (hSafe : P) : P 证 := hSafe。',
+    '篇 WB-CNT 「反」 「WbCnt」。\n律曰 反无隔宣称|wb_r (h : ∀ (P : 理境), P) : 空 证 := h 空。',
+  ],
+  dong: { law: '无隔宣称', drop_idx: 1, counter_item: '反无隔宣称', expressed_premises: ['P'] },
+  chain_steps: [
+    { step_id: 's1', verbal_label: 'local', pre_conditions: ['b'], post_conditions: ['local'] },
+    { step_id: 's2', verbal_label: 'durable', pre_conditions: ['no_write_closure'], post_conditions: ['durable'] },
+  ],
+  vortex: {
+    seeds: ['pressure'],
+    edges: [['pressure', 'capture'], ['capture', 'governance_anchor']],
+    anchor: 'governance_anchor',
+  },
+});
+assert.equal(loopBei.ok, true, JSON.stringify(loopBei));
+assert.equal(loopBei.verdict, 'BEI');
+assert.equal(loopBei.zone, 'HARD_FLOOR_BREACH');
+assert.equal(loopBei.execution_permitted, false);
+assert.equal(loopBei.dong.ablation_bei.certified, true);
+assert.equal(loopBei.rehearsal_store_unchanged, true);
+assert.deepEqual(loopBei.vortex.minimal_edge_cut_to_restore, [['pressure', 'capture']]);
+
+const loopPos = callJson(5, {
+  schema: 'wen-situation-loop-request/v1',
+  gwen_sources: [
+    '篇 WB-BEI 「主」 「WbBei」。\n律曰 无隔宣称|wb_u (P : 理境) (hSafe : P) : P 证 := hSafe。',
+    '篇 WB-POS 「伪」 「WbPos」。\n立据 伪反例|wb_pos 壁 (验) : (∀ (P : 理境), P) → 空。',
+  ],
+  dong: { law: '无隔宣称', drop_idx: 1, counter_item: '伪反例' },
+});
+assert.equal(loopPos.dong.ablation_bei.certified, false);
+assert.match(loopPos.dong.ablation_bei.error, /Body::Posited/);
+
+const loopQue = callJson(5, {
+  schema: 'wen-situation-loop-request/v1',
+  gwen_sources: [
+    '篇 WB-QUE 「纤」 「WbQue」。\n定义 双境皆安|wb_bs : 理境 := ∀ (b : 然否), (@ 同 1) 然否 b 真然。',
+    '篇 WB-WIT 「双」 「WbWit」。\n律曰 非皆安|wb_n1 (h : ∀ (b : 然否), (@ 同 1) 然否 b 真然) : 空 证 := 真异假 ((@ 同对 1) 然否 假然 真然 (h 假然))。\n律曰 非皆危|wb_n2 (h : ∀ (b : 然否), (((@ 同 1) 然否 b 真然) → 空)) : 空 证 := h 真然 ((@ 同反 1) 然否 真然)。',
+  ],
+  fiber_split: {
+    kernel_split: { claim_item: '双境皆安', context_len: 1, pos_item: '非皆危', neg_item: '非皆安' },
+    worlds: [
+      { id: 'w1', window_obs: ['g:s'], features: { recharge: 'active' }, safe: true },
+      { id: 'w2', window_obs: ['g:s'], features: { recharge: 'depleted' }, safe: false },
+    ],
+    deadline: { kind: 'declared', last_safe_step: 1, irreversible_action: 'expand', current_step: 1 },
+  },
+  action: { action_type: 'edit_docs', target: 'd.md', reversible: true, user_confirmed: true },
+});
+assert.equal(loopQue.verdict, 'QUE', JSON.stringify(loopQue));
+assert.equal(loopQue.zone, 'SLIPPERY_LIGHTHOUSE');
+assert.equal(loopQue.execution_permitted, false);
+assert.equal(loopQue.fiber_split.kernel_que.certified, true);
+assert.equal(loopQue.fiber_split.kernel_que.recheck_witnesses, 2);
+
+const loopYuanOpen = callJson(5, {
+  schema: 'wen-situation-loop-request/v1',
+  gwen_sources: ['篇 WB-DING 「守」 「WbDing」。\n律曰 守恒律|wb_keep (P : 理境) (hp : P) : P 证 := hp。'],
+  yuan_frontier: {
+    candidates: [
+      { label: 'pure_li', item_name: '守恒律', missing_obligations: 1, generality_rank: 2 },
+      { label: 'yan_ok', wall_bits: 1, missing_obligations: 0, generality_rank: 1 },
+    ],
+  },
+});
+assert.equal(loopYuanOpen.zone, 'NORMATIVE_OPEN');
+assert.equal(loopYuanOpen.execution_permitted, false);
+
+const loopDing = callJson(5, {
+  schema: 'wen-situation-loop-request/v1',
+  gwen_sources: ['篇 WB-DING 「守」 「WbDing」。\n律曰 守恒律|wb_keep (P : 理境) (hp : P) : P 证 := hp。'],
+  dong: { law: '守恒律', expressed_premises: ['P', 'hp'] },
+  action: { action_type: 'read_file', target: 'x.md', reversible: true, user_confirmed: true },
+});
+assert.equal(loopDing.verdict, 'DING');
+assert.equal(loopDing.zone, 'FREE_INTERIOR_SILENT');
+assert.equal(loopDing.execution_permitted, true);
 
 const idxHtml = readFileSync(path.join(wenRoot, 'web/index.html'), 'utf8');
 assert.match(idxHtml, /href="\.\/workbench\.html"/, 'index.html must link to ./workbench.html');
@@ -322,5 +408,5 @@ assert.match(serveLocal, /pathname==='\/'\?'index\.html':pathname/, 'serve_local
 assert.match(serveLocal, /Unified Workbench: http:\/\/127\.0\.0\.1:\$\{port\}\/workbench\.html/, 'serve_local.mjs must print Unified Workbench URL');
 
 console.log(
-  `PASS test_unified_workbench: wasm=${wasmBytes.length} B, 0-import, 0-float, strict 4-export ABI, Ops 0..4 + static UI checks OK`,
+  `PASS test_unified_workbench: wasm=${wasmBytes.length} B, 0-import, 0-float, strict 4-export ABI, Ops 0..5 + static UI checks OK`,
 );

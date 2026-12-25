@@ -21,6 +21,7 @@
       <button type="button" role="tab" id="tab-dong" data-view="dong" aria-selected="false" aria-controls="view-dong">二 · 懂 Understand &amp; Shift</button>
       <button type="button" role="tab" id="tab-airgap" data-view="airgap" aria-selected="false" aria-controls="view-airgap">三 · 隔 Runtime AirGap</button>
       <button type="button" role="tab" id="tab-mirror" data-view="mirror" aria-selected="false" aria-controls="view-mirror">四 · 镜 Receipt Inspector</button>
+      <button type="button" role="tab" id="tab-loop" data-view="loop" aria-selected="false" aria-controls="view-loop">五 · 环 Situation Loop</button>
     </nav>
     <div class="wb-header-actions">
       <button type="button" id="btn-specimens" aria-expanded="false" aria-controls="specimens-drawer">专题标本 (12)</button>
@@ -188,6 +189,79 @@
           <div id="mirror-checks" class="wb-list"></div>
           <div class="wb-row is-warn">验 ⊭ · 有限日志/样例一致永远不能认证全称安全 (NEVER_CERTIFIED_BY_FINITE_LOGS)</div>
           <div class="wb-row is-warn">独 ⊭ · 动力学结论永远不能推出规范取舍 (NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS)</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- View 5: 环 Interactive Situation Review Loop (Pure Rust WASM Op 5) -->
+    <section id="view-loop" class="wb-view" role="tabpanel" aria-labelledby="tab-loop" hidden>
+      <div class="wb-card">
+        <h2>五 · 环 · 情境审视环（纯 Rust WASM Op 5 · Store::lin 实时复检）</h2>
+        <p class="wb-note">把立论 <code>境 Γ</code>、L5 外部异议反例/双原像、语境拐点接缝、<code>WriteClosure</code> 气隔切与显式 <code>愿</code> 墙立向交由零导入零浮点 <code>daoli_wen_native_wasm.wasm</code> (Op 5) 实时复检；浏览器 JS 绝不伪造任何裁决。</p>
+        <div class="wb-toolbar">
+          <button type="button" id="btn-loop-run" class="wb-primary">Op 5 · 运行情境闭环</button>
+          <button type="button" id="btn-loop-preset-bei" class="wb-quiet">预设 1 · 强词夺理反驳 (悖 + 气隔切)</button>
+          <button type="button" id="btn-loop-preset-que" class="wb-quiet">预设 2 · 同投影双原像 (缺 + 验探针)</button>
+          <button type="button" id="btn-loop-preset-yuan" class="wb-quiet">预设 3 · 愿墙帕累托前沿 (独 ⊭)</button>
+          <button type="button" id="btn-loop-preset-ding" class="wb-quiet">预设 4 · 界内自由静默 (定)</button>
+          <button type="button" id="btn-loop-load-canon" class="wb-quiet">加载 06 正典 (.gwen)</button>
+          <span id="loop-status" class="wb-note" role="status" aria-live="polite">等待运行</span>
+        </div>
+        <div class="wb-toolbar">
+          <span class="wb-note">L5 外部异议快捷注入：</span>
+          <button type="button" id="btn-loop-inject-bei" class="wb-quiet">注入 L5 反例 (悖)</button>
+          <button type="button" id="btn-loop-inject-posited" class="wb-quiet">注入伪立据反例 (看内核拒收 Body::Posited)</button>
+          <button type="button" id="btn-loop-inject-que" class="wb-quiet">注入 L5 双原像 (缺)</button>
+          <button type="button" id="btn-loop-clear-dissent" class="wb-quiet">清空 L5 异议</button>
+        </div>
+        <div class="wb-grid-2">
+          <div>
+            <label class="wb-field-label" for="loop-gwen-main"><span>立论境 Γ (.gwen 主章节)</span><span>GeneralSession</span></label>
+            <textarea id="loop-gwen-main" class="wb-compact" spellcheck="false" autocapitalize="off"></textarea>
+          </div>
+          <div>
+            <label class="wb-field-label" for="loop-gwen-dissent"><span>L5 外部异议通道 (.gwen 反例 / 双原像，可选)</span><span>untrusted → Store::lin</span></label>
+            <textarea id="loop-gwen-dissent" class="wb-compact" spellcheck="false" autocapitalize="off"></textarea>
+          </div>
+        </div>
+        <div class="wb-inline-inputs">
+          <label>目标律名 (dong.law)<input id="loop-law" type="text" value="无隔宣称"></label>
+          <label>删参下标 (drop_idx)<input id="loop-drop-idx" type="text" value="1"></label>
+          <label>反例项名 (counter_item)<input id="loop-counter-item" type="text" value="反无隔宣称"></label>
+          <label>话术保留前提 (逗号分隔)<input id="loop-expressed" type="text" value="P"></label>
+          <label>显式 愿 墙立向 (独 ⊭)
+            <select id="loop-yuan-stance">
+              <option value="none">无立向 (独 ⊭ 保持开放)</option>
+              <option value="yuan_pure">愿 · 纯理优先 (wall=愿)</option>
+              <option value="yuan_missing">愿 · 最少缺省优先 (wall=愿)</option>
+              <option value="yuan_general">愿 · 最一般优先 (wall=愿)</option>
+              <option value="fake_li">伪装纯理立向 (wall=理 → 看拒收)</option>
+            </select>
+          </label>
+        </div>
+        <label class="wb-field-label" for="loop-extra-json"><span>附加结构 JSON（chain_steps 接缝 / fiber_split 双原像与期限 / vortex 气隔切 / yuan_frontier / action）</span></label>
+        <textarea id="loop-extra-json" class="wb-compact" spellcheck="false"></textarea>
+      </div>
+
+      <div class="wb-grid-2">
+        <div class="wb-card">
+          <h2>裁决 · 生生之界 · 讲理复检与气隔切</h2>
+          <div id="loop-verdict-badges" class="wb-badges"></div>
+          <div id="loop-summary-kv" class="wb-kv-grid"></div>
+          <h3>境 Γ 参数与消融 (ablation_bei)</h3>
+          <div id="loop-dong-list" class="wb-list"></div>
+          <h3>语境拐点 (SEAM_LEAK) 与漩涡气隔切 (AirGapCut)</h3>
+          <div id="loop-seam-vortex" class="wb-list"></div>
+        </div>
+        <div class="wb-card">
+          <h2>认知边界 (验 ⊭) · 愿墙前沿 (独 ⊭) · 下一步</h2>
+          <div id="loop-epistemic" class="wb-list"></div>
+          <h3>愿 墙帕累托前沿与牺牲项</h3>
+          <div id="loop-yuan-list" class="wb-list"></div>
+          <h3>允许 / 建议下一步</h3>
+          <div id="loop-next-steps" class="wb-list"></div>
+          <h3>原始回执 JSON (wen-situation-loop/v1)</h3>
+          <pre id="loop-raw-json" class="wb-pre">{}</pre>
         </div>
       </div>
     </section>

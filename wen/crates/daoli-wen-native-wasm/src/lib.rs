@@ -24,6 +24,7 @@
 extern crate alloc;
 
 pub mod json;
+pub mod situation;
 
 use alloc::format;
 use alloc::string::String;
@@ -46,6 +47,7 @@ pub const OP_COMPILE_GENERAL: u32 = 1;
 pub const OP_COMPARE_BUNDLES: u32 = 2;
 pub const OP_COMPARE_DEFINITIONS: u32 = 3;
 pub const OP_DONG_ASK_RECHECK: u32 = 4;
+pub const OP_SITUATION_LOOP: u32 = 5;
 
 const DEFAULT_DONG_FUEL: u64 = 5_000_000;
 const MAX_DONG_FUEL: u64 = 50_000_000;
@@ -244,7 +246,7 @@ fn splice_ok_prefix(raw_json: &str, extra_kv: &str) -> Vec<u8> {
 }
 
 fn info_json() -> Vec<u8> {
-    br#"{"ok":true,"schema":"wen-native-wasm-info/v1","kernel":"daoli-wen-native-wasm","version":"0.1.0","zero_imports":true,"zero_floats":true,"ops":[0,1,2,3,4]}"#.to_vec()
+    br#"{"ok":true,"schema":"wen-native-wasm-info/v1","kernel":"daoli-wen-native-wasm","version":"0.1.0","zero_imports":true,"zero_floats":true,"ops":[0,1,2,3,4,5]}"#.to_vec()
 }
 
 fn op_compile_general(input: &[u8]) -> Vec<u8> {
@@ -1026,6 +1028,7 @@ pub fn invoke_bytes(op: u32, input: &[u8]) -> Vec<u8> {
         OP_COMPARE_BUNDLES => op_compare_bundles(input),
         OP_COMPARE_DEFINITIONS => op_compare_definitions(input),
         OP_DONG_ASK_RECHECK => op_dong_ask_recheck(input),
+        OP_SITUATION_LOOP => situation::op_situation_loop(input),
         _ => err_json("E-ABI-UNKNOWN-OP", "unknown operation id", None),
     }
 }

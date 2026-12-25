@@ -9,6 +9,7 @@ const allowedExternal=new Map([
   ['/spec/slot_fiber_atlas.json',await realpath(path.join(root,'../spec/slot_fiber_atlas.json'))],
   ['/spec/compound_dynamics_v1.json',await realpath(path.join(root,'../spec/compound_dynamics_v1.json'))],
   ['/spec/statement_fidelity_ledger.json',await realpath(path.join(root,'../spec/statement_fidelity_ledger.json'))],
+  ['/canon/06_shengsheng_boundary.gwen',await realpath(path.join(root,'../examples/general/canon/06_shengsheng_boundary.gwen'))],
 ]);
 // Archived: `wen_art` moved to wen/history/wen-skin-art-archive/ (refs/salvage/wen-skin-art-pre-archive-20261225).
 // Set WEN_ART_WASM to serve a prebuilt copy from that salvage ref.

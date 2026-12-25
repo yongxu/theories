@@ -137,6 +137,110 @@ const SAMPLE_REVIEW_RECEIPT = {
   review_digest_sha256: '',
 };
 
+const LOOP_BEI_MAIN = `篇 LOOP-WB-BEI 「闭环反驳主章」 「LoopWbBei」。
+律曰 无隔宣称|wb_unshielded (P : 理境) (hSafe : P) : P 证 := hSafe。`;
+
+const LOOP_BEI_COUNTER = `篇 LOOP-WB-CNT 「闭环真实反例」 「LoopWbCnt」。
+律曰 反无隔宣称|wb_refute (h : ∀ (P : 理境), P) : 空 证 := h 空。`;
+
+const LOOP_FAKE_POSITED = `篇 LOOP-WB-POS 「闭环伪立据反例」 「LoopWbPos」。
+立据 伪反例|wb_posited_counter 壁 (验) : (∀ (P : 理境), P) → 空。`;
+
+const LOOP_QUE_MAIN = `篇 LOOP-WB-QUE 「闭环纤裂主章」 「LoopWbQue」。
+定义 双境皆安|wb_both_safe : 理境 := ∀ (b : 然否), (@ 同 1) 然否 b 真然。`;
+
+const LOOP_QUE_DISSENT = `篇 LOOP-WB-WIT 「闭环双原像见证」 「LoopWbWit」。
+律曰 非皆安|wb_not_both_safe (h : ∀ (b : 然否), (@ 同 1) 然否 b 真然) : 空 证 :=
+  真异假 ((@ 同对 1) 然否 假然 真然 (h 假然))。
+律曰 非皆危|wb_not_both_unsafe (h : ∀ (b : 然否), (((@ 同 1) 然否 b 真然) → 空)) : 空 证 :=
+  h 真然 ((@ 同反 1) 然否 真然)。`;
+
+const LOOP_DING_MAIN = `篇 LOOP-WB-DING 「闭环自由域主章」 「LoopWbDing」。
+律曰 守恒律|wb_keep (P : 理境) (hp : P) : P 证 := hp。`;
+
+const LOOP_PRESETS = {
+  bei: {
+    main: LOOP_BEI_MAIN,
+    dissent: LOOP_BEI_COUNTER,
+    law: '无隔宣称',
+    dropIdx: '1',
+    counterItem: '反无隔宣称',
+    expressed: 'P',
+    stance: 'none',
+    extra: {
+      chain_steps: [
+        { step_id: 's1', verbal_label: 'local_efficiency_ok', pre_conditions: ['budget_ok'], post_conditions: ['local_efficiency_ok'] },
+        { step_id: 's2', verbal_label: 'anchor_durable', pre_conditions: ['no_write_closure'], post_conditions: ['anchor_durable'] },
+      ],
+      vortex: {
+        seeds: ['pressure'],
+        edges: [['pressure', 'capture'], ['capture', 'governance_anchor']],
+        anchor: 'governance_anchor',
+      },
+    },
+  },
+  que: {
+    main: LOOP_QUE_MAIN,
+    dissent: LOOP_QUE_DISSENT,
+    law: '',
+    dropIdx: '',
+    counterItem: '',
+    expressed: '',
+    stance: 'none',
+    extra: {
+      fiber_split: {
+        kernel_split: {
+          claim_item: '双境皆安',
+          context_len: 1,
+          pos_item: '非皆危',
+          neg_item: '非皆安',
+        },
+        worlds: [
+          { id: 'w_refill_safe', window_obs: ['gauge:steady'], features: { subsurface_recharge: 'active' }, safe: true },
+          { id: 'w_drain_unsafe', window_obs: ['gauge:steady'], features: { subsurface_recharge: 'depleted' }, safe: false },
+        ],
+        deadline: { kind: 'declared', last_safe_step: 1, irreversible_action: 'expand_extraction', current_step: 1 },
+      },
+      action: { action_type: 'edit_docs', target: 'docs/reservoir_note.md', reversible: true, user_confirmed: true },
+    },
+  },
+  yuan: {
+    main: LOOP_DING_MAIN,
+    dissent: '',
+    law: '',
+    dropIdx: '',
+    counterItem: '',
+    expressed: '',
+    stance: 'none',
+    extra: {
+      yuan_frontier: {
+        candidates: [
+          { label: 'pure_reason_partial_closure', item_name: '守恒律', missing_obligations: 1, generality_rank: 2 },
+          { label: 'empirical_probe_complete', wall_bits: 1, missing_obligations: 0, generality_rank: 1 },
+        ],
+      },
+    },
+  },
+  ding: {
+    main: LOOP_DING_MAIN,
+    dissent: '',
+    law: '守恒律',
+    dropIdx: '',
+    counterItem: '',
+    expressed: 'P,hp',
+    stance: 'none',
+    extra: {
+      fiber_split: {
+        worlds: [
+          { id: 'w_ok_1', window_obs: ['gauge:steady'], features: { subsurface_recharge: 'active' }, safe: true },
+          { id: 'w_ok_2', window_obs: ['gauge:steady'], features: { subsurface_recharge: 'active_high' }, safe: true },
+        ],
+      },
+      action: { action_type: 'read_file', target: 'docs/OVERVIEW.md', reversible: true, user_confirmed: true },
+    },
+  },
+};
+
 const utf8Decoder = new TextDecoder('utf-8', { fatal: true });
 const utf8Encoder = new TextEncoder();
 
@@ -202,6 +306,7 @@ const VIEW_RESULTS = {
   dong: { status: 'dong-status', boxes: ['dong-verdict-badges', 'dong-checked-list', 'dong-telescope', 'dong-obligations'] },
   airgap: { status: 'airgap-status', boxes: ['airgap-badges'] },
   mirror: { status: 'mirror-status', boxes: ['mirror-badges', 'mirror-axes', 'mirror-checks'] },
+  loop: { status: 'loop-status', boxes: ['loop-verdict-badges', 'loop-summary-kv', 'loop-dong-list', 'loop-seam-vortex', 'loop-epistemic', 'loop-yuan-list', 'loop-next-steps'] },
 };
 let globalOwner = null;
 let mirrorRun = 0;
@@ -362,7 +467,7 @@ export function invokeJson(key, op, payload) {
 }
 
 function selectView(view) {
-  const views = ['wen', 'dong', 'airgap', 'mirror'];
+  const views = ['wen', 'dong', 'airgap', 'mirror', 'loop'];
   for (const name of views) {
     const tab = $(`tab-${name}`);
     const panel = $(`view-${name}`);
@@ -829,13 +934,247 @@ const VIEW_INPUTS = {
   dong: ['dong-wenz', 'dong-item', 'dong-drop-idx', 'dong-fuel'],
   airgap: ['airgap-verdict-json', 'airgap-seed-input'],
   mirror: ['mirror-json', 'mirror-preimage'],
+  loop: ['loop-gwen-main', 'loop-gwen-dissent', 'loop-law', 'loop-drop-idx', 'loop-counter-item', 'loop-expressed', 'loop-extra-json'],
 };
+
+function stancePayloadFromSelect(val) {
+  if (val === 'yuan_pure') return { name: 'prefer_pure_under_yuan', preference: 'pure_wall', wall_bits: 2 };
+  if (val === 'yuan_missing') return { name: 'prefer_fewest_missing_under_yuan', preference: 'fewest_missing', wall_bits: 2 };
+  if (val === 'yuan_general') return { name: 'prefer_most_general_under_yuan', preference: 'most_general', wall_bits: 2 };
+  if (val === 'fake_li') return { name: 'disguised_as_reason', preference: 'pure_wall', wall_bits: 0 };
+  return null;
+}
+
+function renderLoopReport(res) {
+  $('loop-raw-json').textContent = JSON.stringify(res, null, 2);
+  const vBadges = $('loop-verdict-badges');
+  const kvBox = $('loop-summary-kv');
+  const dongBox = $('loop-dong-list');
+  const seamBox = $('loop-seam-vortex');
+  const epBox = $('loop-epistemic');
+  const yuanBox = $('loop-yuan-list');
+  const nextBox = $('loop-next-steps');
+
+  const tone = !res.ok
+    ? 'bad'
+    : res.zone === 'FREE_INTERIOR_SILENT'
+      ? 'ok'
+      : res.zone === 'HARD_FLOOR_BREACH'
+        ? 'bad'
+        : 'warn';
+  vBadges.replaceChildren(
+    makeBadge(`${res.verdict_zh ?? '未'} · ${res.verdict ?? 'WEI'}`, tone),
+    makeBadge(`生生之界: ${res.zone ?? 'UNKNOWN'}`, tone),
+    makeBadge(`放行: ${res.execution_permitted === true ? 'true' : 'false'}`, res.execution_permitted === true ? 'ok' : 'bad'),
+    makeBadge(`Store 不变: ${res.rehearsal_store_unchanged === true ? 'true' : 'false'}`, res.rehearsal_store_unchanged === true ? 'ok' : 'warn'),
+  );
+  setGlobalResult('loop', `${res.verdict_zh ?? '未'} · ${res.zone ?? res.code ?? 'OPEN'}`, tone);
+
+  if (!res.ok) {
+    renderKv(kvBox, [['错误码', res.code ?? 'UNKNOWN'], ['说明', res.message ?? '']]);
+    dongBox.replaceChildren(el('div', { class: 'wb-row is-bad' }, `${res.code}: ${res.message}`));
+    seamBox.replaceChildren();
+    epBox.replaceChildren();
+    yuanBox.replaceChildren();
+    nextBox.replaceChildren();
+    $('loop-status').textContent = `未通过: ${res.code ?? 'ERROR'}`;
+    return;
+  }
+
+  renderKv(kvBox, [
+    ['裁决 (Rust WASM)', `${res.verdict_zh} (${res.verdict})`],
+    ['生生之界', res.zone],
+    ['允许执行', String(res.execution_permitted)],
+    ['原因码', (res.reasons || []).join(', ') || '（无违约）'],
+  ]);
+
+  const dItems = [];
+  if (res.dong) {
+    const d = res.dong;
+    dItems.push(el('div', { class: 'wb-row' }, `律: ${d.law}  [壁=${d.wall}]  drop=${d.drop_idx ?? '无'} (${d.drop_class ?? '-'})`));
+    for (const e of d.entries || []) {
+      dItems.push(
+        el('div', { class: 'wb-row' }, `[${e.index}] ${e.name} (${e.kind}) unused=${e.unused} ablation=${e.ablation_status}`),
+      );
+    }
+    if (d.ablation_bei && d.ablation_bei.attempted) {
+      const b = d.ablation_bei;
+      dItems.push(
+        el(
+          'div',
+          { class: `wb-row ${b.certified ? 'is-bad' : 'is-warn'}` },
+          `反驳核验(悖): certified=${b.certified} verdict=${b.verdict} witnesses=${b.recheck_witnesses}${b.error ? ` error=${b.error}` : ''}`,
+        ),
+      );
+    }
+    if ((d.dropped_premises || []).length > 0) {
+      dItems.push(el('div', { class: 'wb-row is-bad' }, `话术遗漏关键前提: ${d.dropped_premises.join(', ')}`));
+    }
+    if ((d.wall_bleached || []).length > 0) {
+      dItems.push(el('div', { class: 'wb-row is-bad' }, `话术漂白壁位: ${d.wall_bleached.join(', ')}`));
+    }
+  } else {
+    dItems.push(el('div', { class: 'wb-row' }, '（本次未指定 dong 目标律）'));
+  }
+  dongBox.replaceChildren(...dItems);
+
+  const svItems = [];
+  for (const s of res.seams || []) {
+    svItems.push(
+      el(
+        'div',
+        { class: `wb-row ${s.status === 'SEAM_LEAK' ? 'is-bad' : 'is-ok'}` },
+        `接缝 ${s.from_step} → ${s.to_step}: ${s.status}${(s.undischarged_preconditions || []).length ? ` 漏前提=${s.undischarged_preconditions.join(', ')}` : ''}`,
+      ),
+    );
+  }
+  if (res.vortex) {
+    const v = res.vortex;
+    svItems.push(
+      el(
+        'div',
+        { class: `wb-row ${v.anchor_captured ? 'is-bad' : 'is-ok'}` },
+        `漩涡锚点 ${v.anchor}: captured=${v.anchor_captured} air_gap_cut_exists=${v.air_gap_cut_exists} path=${(v.causal_path || []).join('→')} 最小修复切边=${JSON.stringify(v.minimal_edge_cut_to_restore || [])}`,
+      ),
+    );
+  }
+  if (svItems.length === 0) svItems.push(el('div', { class: 'wb-row' }, '（无接缝或漩涡输入）'));
+  seamBox.replaceChildren(...svItems);
+
+  const epItems = [];
+  if (res.fiber_split) {
+    const fs = res.fiber_split;
+    if (fs.kernel_que && fs.kernel_que.attempted) {
+      const kq = fs.kernel_que;
+      epItems.push(
+        el(
+          'div',
+          { class: `wb-row ${kq.certified ? 'is-warn' : 'is-bad'}` },
+          `纤裂双见证(缺): certified=${kq.certified} verdict=${kq.verdict} witnesses=${kq.recheck_witnesses}${kq.error ? ` error=${kq.error}` : ''}`,
+        ),
+      );
+    }
+    if (fs.probe_frontier) {
+      const pf = fs.probe_frontier;
+      epItems.push(el('div', { class: `wb-row ${pf.kind === 'NoSplit' ? 'is-ok' : 'is-warn'}` }, `最粗探针前沿: ${pf.kind} (unseparated=${pf.unseparated_pairs})`));
+      for (const p of pf.probes || []) {
+        epItems.push(el('div', { class: 'wb-row is-warn' }, `探针[验]: ${p.feature_name} (${p.value_a} vs ${p.value_b})`));
+      }
+    }
+    if (fs.deadline_alert) {
+      const dl = fs.deadline_alert;
+      epItems.push(
+        el(
+          'div',
+          { class: `wb-row ${dl.kind === 'Missed' ? 'is-bad' : 'is-warn'}` },
+          `期限警报: ${dl.kind} step=${dl.step ?? 'null'} action=${dl.irreversible_action ?? 'null'}`,
+        ),
+      );
+    }
+  }
+  epItems.push(el('div', { class: 'wb-row' }, `OPEN_LOCUS: ${(res.open_locus_kinds || []).join(', ') || '[]'}`));
+  epItems.push(el('div', { class: 'wb-row is-warn' }, `验 ⊭ · ${res.certification_firewall}`));
+  epBox.replaceChildren(...epItems);
+
+  const yItems = [];
+  if (res.yuan_frontier) {
+    const y = res.yuan_frontier;
+    for (const row of y.frontier || []) {
+      yItems.push(
+        el('div', { class: 'wb-row' }, `候选 #${row.candidate_idx} ${row.label} [壁=${row.wall}] missing=${row.missing_obligations} gen=${row.generality_rank}`),
+      );
+    }
+    if (y.selected) {
+      yItems.push(
+        el('div', { class: 'wb-row is-ok' }, `已选: ${y.selected.label} (${y.selected.stance_name}) [壁=${y.selected.wall}]`),
+      );
+      yItems.push(
+        el('div', { class: 'wb-row is-warn' }, `牺牲项: ${(y.sacrificed_alternatives || []).map((s) => s.label).join(', ') || '无'}`),
+      );
+    } else if (y.stance_error) {
+      yItems.push(el('div', { class: 'wb-row is-bad' }, `立向被内核拒收: ${y.stance_error}`));
+    } else {
+      yItems.push(el('div', { class: 'wb-row is-warn' }, '独 ⊭ · 无默认赢家，请在上方选择显式[愿]墙立向。'));
+    }
+  } else {
+    yItems.push(el('div', { class: 'wb-row' }, '（未传入帕累托前沿）'));
+  }
+  yuanBox.replaceChildren(...yItems);
+
+  const nsItems = (res.allowed_next_steps || []).map((s) => el('div', { class: 'wb-row is-warn' }, s));
+  if (nsItems.length === 0) nsItems.push(el('div', { class: 'wb-row is-ok' }, '界内无阻塞事项。'));
+  nextBox.replaceChildren(...nsItems);
+
+  $('loop-status').textContent = `Rust WASM Op 5 已完成 · ${res.verdict_zh} / ${res.zone}`;
+}
+
+function applyLoopPreset(key) {
+  const p = LOOP_PRESETS[key];
+  if (!p) return;
+  $('loop-gwen-main').value = p.main;
+  $('loop-gwen-dissent').value = p.dissent;
+  $('loop-law').value = p.law;
+  $('loop-drop-idx').value = p.dropIdx;
+  $('loop-counter-item').value = p.counterItem;
+  $('loop-expressed').value = p.expressed;
+  $('loop-yuan-stance').value = p.stance;
+  $('loop-extra-json').value = JSON.stringify(p.extra, null, 2);
+  markOutdated('loop');
+}
+
+function runSituationLoopWasm() {
+  let extra = {};
+  const extraRaw = $('loop-extra-json').value.trim();
+  if (extraRaw) {
+    try {
+      extra = parseJsonStrict(extraRaw);
+    } catch (err) {
+      refuseRun('loop', `附加结构 JSON 无效: ${err.message}`);
+      return;
+    }
+  }
+  const sources = [];
+  const mainSrc = $('loop-gwen-main').value.trim();
+  const dissentSrc = $('loop-gwen-dissent').value.trim();
+  if (mainSrc) sources.push(mainSrc);
+  if (dissentSrc) sources.push(dissentSrc);
+
+  const payload = {
+    schema: 'wen-situation-loop-request/v1',
+    gwen_sources: sources,
+  };
+  const law = $('loop-law').value.trim();
+  if (law) {
+    const dropRaw = $('loop-drop-idx').value.trim();
+    const dropIdx = dropRaw === '' ? null : Number(dropRaw);
+    const expressedRaw = $('loop-expressed').value.trim();
+    const dongObj = { law };
+    if (dropIdx !== null && Number.isInteger(dropIdx) && dropIdx >= 0) dongObj.drop_idx = dropIdx;
+    const cnt = $('loop-counter-item').value.trim();
+    if (cnt && dongObj.drop_idx !== undefined) dongObj.counter_item = cnt;
+    if (expressedRaw) {
+      dongObj.expressed_premises = expressedRaw.split(',').map((s) => s.trim()).filter(Boolean);
+    }
+    payload.dong = dongObj;
+  }
+  if (extra.chain_steps) payload.chain_steps = extra.chain_steps;
+  if (extra.fiber_split) payload.fiber_split = extra.fiber_split;
+  if (extra.vortex) payload.vortex = extra.vortex;
+  if (extra.action) payload.action = extra.action;
+  if (extra.yuan_frontier) {
+    const yf = JSON.parse(JSON.stringify(extra.yuan_frontier));
+    const stance = stancePayloadFromSelect($('loop-yuan-stance').value);
+    if (stance) yf.stance = stance;
+    payload.yuan_frontier = yf;
+  }
+  renderLoopReport(invokeJson('native', 5, payload));
+}
 
 function wireEvents() {
   for (const [view, ids] of Object.entries(VIEW_INPUTS)) {
     for (const id of ids) $(id).addEventListener('input', () => markOutdated(view));
   }
-  for (const name of ['wen', 'dong', 'airgap', 'mirror']) {
+  for (const name of ['wen', 'dong', 'airgap', 'mirror', 'loop']) {
     $(`tab-${name}`).addEventListener('click', () => selectView(name));
   }
 
@@ -978,6 +1317,76 @@ function wireEvents() {
   $('btn-mirror-inspect').addEventListener('click', () => {
     inspectMirrorReceipt();
   });
+
+  $('btn-loop-run').addEventListener('click', () => runSituationLoopWasm());
+  $('btn-loop-preset-bei').addEventListener('click', () => {
+    applyLoopPreset('bei');
+    runSituationLoopWasm();
+  });
+  $('btn-loop-preset-que').addEventListener('click', () => {
+    applyLoopPreset('que');
+    runSituationLoopWasm();
+  });
+  $('btn-loop-preset-yuan').addEventListener('click', () => {
+    applyLoopPreset('yuan');
+    runSituationLoopWasm();
+  });
+  $('btn-loop-preset-ding').addEventListener('click', () => {
+    applyLoopPreset('ding');
+    runSituationLoopWasm();
+  });
+  $('btn-loop-load-canon').addEventListener('click', async () => {
+    try {
+      const resp = await fetch('./canon/06_shengsheng_boundary.gwen');
+      if (!resp.ok) {
+        refuseRun('loop', `读取 06 正典失败: HTTP ${resp.status}`);
+        return;
+      }
+      const canonSrc = await resp.text();
+      $('loop-gwen-main').value = canonSrc;
+      $('loop-gwen-dissent').value = '';
+      $('loop-law').value = '持相蕴察活';
+      $('loop-drop-idx').value = '';
+      $('loop-counter-item').value = '';
+      $('loop-expressed').value = 'S,Act,Obs,sys,rep,R,X,hW';
+      $('loop-yuan-stance').value = 'none';
+      $('loop-extra-json').value = JSON.stringify({
+        action: { action_type: 'read_file', target: 'docs/OVERVIEW.md', reversible: true, user_confirmed: true },
+      }, null, 2);
+      runSituationLoopWasm();
+    } catch (err) {
+      refuseRun('loop', `加载 06 正典失败: ${err.message}`);
+    }
+  });
+  $('btn-loop-inject-bei').addEventListener('click', () => {
+    $('loop-gwen-main').value = LOOP_BEI_MAIN;
+    $('loop-gwen-dissent').value = LOOP_BEI_COUNTER;
+    $('loop-law').value = '无隔宣称';
+    $('loop-drop-idx').value = '1';
+    $('loop-counter-item').value = '反无隔宣称';
+    runSituationLoopWasm();
+  });
+  $('btn-loop-inject-posited').addEventListener('click', () => {
+    $('loop-gwen-main').value = LOOP_BEI_MAIN;
+    $('loop-gwen-dissent').value = LOOP_FAKE_POSITED;
+    $('loop-law').value = '无隔宣称';
+    $('loop-drop-idx').value = '1';
+    $('loop-counter-item').value = '伪反例';
+    runSituationLoopWasm();
+  });
+  $('btn-loop-inject-que').addEventListener('click', () => {
+    applyLoopPreset('que');
+    runSituationLoopWasm();
+  });
+  $('btn-loop-clear-dissent').addEventListener('click', () => {
+    $('loop-gwen-dissent').value = '';
+    $('loop-counter-item').value = '';
+    runSituationLoopWasm();
+  });
+  $('loop-yuan-stance').addEventListener('change', () => {
+    if ($('loop-extra-json').value.includes('yuan_frontier')) runSituationLoopWasm();
+    else markOutdated('loop');
+  });
 }
 
 export function init() {
@@ -987,6 +1396,7 @@ export function init() {
   $('dong-wenz').value = SAMPLE_DONG_GWEN;
   $('airgap-verdict-json').value = JSON.stringify(SAMPLE_VERDICT_INPUT, null, 2);
   $('mirror-json').value = JSON.stringify(SAMPLE_AUDIT_RESULT, null, 2);
+  applyLoopPreset('bei');
   renderSpecimens();
   wireEvents();
   return probeAllWasms();
