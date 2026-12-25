@@ -861,6 +861,62 @@ def build_parser() -> argparse.ArgumentParser:
     )
     p_sa.add_argument("--json", action="store_true", dest="as_json")
 
+    # situation-loop
+    p_sl = sub.add_parser(
+        "situation-loop",
+        help=(
+            "Run closed-loop situation audit (wen_m0 dong-audit + projection_audit + "
+            "epistemic boundary map + yuan-wall frontier + action_boundary_gate)."
+        ),
+    )
+    p_sl_src = p_sl.add_mutually_exclusive_group()
+    p_sl_src.add_argument(
+        "--scenario",
+        default="all",
+        choices=(
+            "all",
+            "rationalized_vortex_bei",
+            "same_projection_preimage_split_que",
+            "yuan_frontier_normative_open",
+            "free_interior_silent_ding",
+        ),
+        help="Built-in 06_shengsheng_boundary.gwen scenario (default: all).",
+    )
+    p_sl_src.add_argument(
+        "--input-json",
+        default=None,
+        help="Path to custom situation-loop JSON spec (or '-' for stdin).",
+    )
+    p_sl.add_argument("--repo-root", default=None, help="Repository root path (optional).")
+    p_sl.add_argument("--wen-m0-bin", default=None, help="Explicit path to wen_m0 binary.")
+    p_sl.add_argument("--json", action="store_true", dest="as_json")
+
+    # situation-propose
+    p_sp = sub.add_parser(
+        "situation-propose",
+        help=(
+            "Run the $0 offline Step 2 adversarial dual-proposer calibration suite "
+            "(untrusted proponent vs adversary gated by wen_m0 Store::lin)."
+        ),
+    )
+    p_sp.add_argument(
+        "--case",
+        default="all",
+        choices=(
+            "all",
+            "context_shift_seam_caught",
+            "same_projection_preimages_split",
+            "ker_pi_model_collapse_to_dissent_port",
+            "adversary_hallucination_intercepted_no_false_block",
+            "unencoded_de30_blindspot_honest",
+            "yuan_normative_disagreement_no_default_winner",
+        ),
+        help="Offline Step 2 calibration case (default: all).",
+    )
+    p_sp.add_argument("--repo-root", default=None, help="Repository root path (optional).")
+    p_sp.add_argument("--wen-m0-bin", default=None, help="Explicit path to wen_m0 binary.")
+    p_sp.add_argument("--json", action="store_true", dest="as_json")
+
     return parser
 
 
@@ -1907,6 +1963,45 @@ def main(argv: Sequence[str] | None = None) -> int:
                 ]
             )
             return int(collab_lighthouse.main(sub_argv))
+        if args.command == "situation-loop":
+            sl = importlib.import_module("mirror.situation_loop")
+            if args.input_json is not None:
+                raw_text = (
+                    sys.stdin.read()
+                    if args.input_json == "-"
+                    else Path(args.input_json).read_text(encoding="utf-8")
+                )
+                spec = loads_strict_json(raw_text)
+                if not isinstance(spec, dict):
+                    raise ValueError("--input-json must decode to a JSON object")
+                report = sl.run_situation_loop(
+                    spec,
+                    repo_root=args.repo_root,
+                    wen_m0_bin=args.wen_m0_bin,
+                )
+            else:
+                report = sl.run_builtin_situation_scenarios(
+                    scenario=args.scenario,
+                    repo_root=args.repo_root,
+                    wen_m0_bin=args.wen_m0_bin,
+                )
+            if args.as_json:
+                print(json.dumps(report, ensure_ascii=False, indent=2))
+            else:
+                print(sl.format_situation_loop_card(report))
+            return 0 if "scenarios" in report else int(report.get("exit_code", 2))
+        if args.command == "situation-propose":
+            sp = importlib.import_module("mirror.situation_proposer")
+            suite = sp.run_step2_calibration_suite(
+                case=args.case,
+                repo_root=args.repo_root,
+                wen_m0_bin=args.wen_m0_bin,
+            )
+            if args.as_json:
+                print(json.dumps(suite, ensure_ascii=False, indent=2))
+            else:
+                print(sp.format_calibration_scorecard(suite))
+            return 0
     except (ValueError, KeyError, OSError, RecursionError, ProviderConfigError) as exc:
         print(f"Error: {exc}", file=sys.stderr)
         return 2
