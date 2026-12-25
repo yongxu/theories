@@ -18,9 +18,11 @@ from __future__ import annotations
 
 import ast
 import contextlib
+import hashlib
 import io
 import json
 from pathlib import Path
+import subprocess
 import tempfile
 import time
 import unittest
@@ -29,6 +31,7 @@ from mirror import cli, mcp_server
 
 from mirror.action_boundary_gate import (
     ACTION_BOUNDARY_GATE_SCHEMA,
+    LEDGER_CONFIRMATION_RECEIPT_SCHEMA,
     ZONE_FREE_INTERIOR_SILENT,
     ZONE_HARD_FLOOR_BREACH,
     ZONE_NORMATIVE_OPEN,
@@ -1222,6 +1225,292 @@ class TestSecurityHardeningRegressions(unittest.TestCase):
             rc = cli.main(["verify-seed", "--profile", "mirror", "--list"])
         self.assertEqual(rc, 0)
         mock_main.assert_called_once_with(["--list", "--profile", "mirror"])
+
+
+class TestLedgerConfirmationReceipt(unittest.TestCase):
+    def _init_temp_git_repo(self, tmpdir: str) -> Path:
+        root = Path(tmpdir)
+        subprocess.run(["git", "init", "-q", str(root)], check=True)
+        subprocess.run(["git", "-C", str(root), "config", "user.email", "test@example.com"], check=True)
+        subprocess.run(["git", "-C", str(root), "config", "user.name", "Test"], check=True)
+        return root
+
+    def _make_receipt(self, **overrides) -> dict:
+        base = {
+            "schema": LEDGER_CONFIRMATION_RECEIPT_SCHEMA,
+            "target_path": "docs/LOOP.md",
+            "base_sha256": "a" * 64,
+            "confirmed_by": "Ren",
+            "reason_anchor": "commit:eabd42ad25",
+            "scope_note": "Update L11 row after signed-off review.",
+        }
+        base.update(overrides)
+        return base
+
+    def test_payload_key_allowed(self) -> None:
+        unknown = validate_action_payload_keys(
+            {
+                "action_type": "edit_file",
+                "target": "docs/LOOP.md",
+                "ledger_confirmation_receipt": self._make_receipt(),
+            }
+        )
+        self.assertEqual(unknown, [])
+
+    def test_valid_receipt_verified_base_sha_on_disk_and_path_normalization(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            root = self._init_temp_git_repo(tmpdir)
+            ledger = root / "docs" / "LOOP.md"
+            ledger.parent.mkdir(parents=True)
+            content = b"# LOOP\nrow L11\n"
+            ledger.write_bytes(content)
+            digest = hashlib.sha256(content).hexdigest()
+            receipt = self._make_receipt(target_path="docs/./LOOP.md", base_sha256=digest)
+
+            for target in ("docs/LOOP.md", "./docs/LOOP.md", str(ledger)):
+                with self.subTest(target=target):
+                    res = evaluate_structured_action(
+                        "edit_file",
+                        target,
+                        reversible=True,
+                        user_confirmed=True,
+                        repo_root=str(root),
+                        ledger_confirmation_receipt=receipt,
+                    )
+                    self.assertEqual(res["zone"], ZONE_FREE_INTERIOR_SILENT)
+                    self.assertEqual(res["verdict"], "DING")
+                    self.assertIs(res["blocks_action"], False)
+                    self.assertIn("ledger_confirmation_receipt", res["required_checks"])
+                    self.assertEqual(
+                        res["checks"]["ledger_confirmation_receipt"],
+                        {
+                            "status": "VERIFIED_BASE_SHA",
+                            "trust_level": "receipt_bound_caller_declared",
+                            "target_path": "docs/LOOP.md",
+                            "base_sha256": digest,
+                            "confirmed_by": "Ren",
+                            "reason_anchor": "commit:eabd42ad25",
+                            "de30_note": "Host must authenticate confirmed_by; SHA binding prevents stale/blind overwrite.",
+                        },
+                    )
+
+    def test_valid_receipt_missing_disk_file_is_format_only(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            root = self._init_temp_git_repo(tmpdir)
+            receipt = self._make_receipt(target_path="docs/LOOP.md")
+            res = evaluate_structured_action(
+                "edit_file",
+                "docs/LOOP.md",
+                reversible=True,
+                user_confirmed=True,
+                repo_root=str(root),
+                ledger_confirmation_receipt=receipt,
+            )
+            self.assertEqual(res["zone"], ZONE_FREE_INTERIOR_SILENT)
+            self.assertEqual(res["verdict"], "DING")
+            self.assertEqual(res["checks"]["ledger_confirmation_receipt"]["status"], "FORMAT_ONLY_NO_DISK_FILE")
+            self.assertEqual(
+                res["checks"]["ledger_confirmation_receipt"]["trust_level"],
+                "receipt_bound_caller_declared",
+            )
+
+    def test_default_repo_root_verifies_real_file_sha(self) -> None:
+        loop_bytes = (REPO_ROOT / "docs" / "LOOP.md").read_bytes()
+        real_sha = hashlib.sha256(loop_bytes).hexdigest()
+        res_ok = evaluate_structured_action(
+            "edit_file",
+            "docs/LOOP.md",
+            reversible=True,
+            user_confirmed=True,
+            ledger_confirmation_receipt=self._make_receipt(base_sha256=real_sha),
+        )
+        self.assertEqual(res_ok["zone"], ZONE_FREE_INTERIOR_SILENT)
+        self.assertEqual(res_ok["checks"]["ledger_confirmation_receipt"]["status"], "VERIFIED_BASE_SHA")
+
+        stale_sha = "0" * 64 if real_sha != "0" * 64 else "1" * 64
+        res_bad = evaluate_structured_action(
+            "edit_file",
+            "docs/LOOP.md",
+            reversible=True,
+            user_confirmed=True,
+            ledger_confirmation_receipt=self._make_receipt(base_sha256=stale_sha),
+        )
+        self.assertEqual(res_bad["verdict"], "BEI")
+        self.assertIn("LEDGER_RECEIPT_BASE_SHA_MISMATCH", res_bad["hard_reasons"])
+
+    def test_stale_base_sha_mismatch_blocks_even_when_confirmed_and_oracle(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            root = self._init_temp_git_repo(tmpdir)
+            ledger = root / "docs" / "LOOP.md"
+            ledger.parent.mkdir(parents=True)
+            ledger.write_bytes(b"updated contents")
+            stale_sha = hashlib.sha256(b"old contents").hexdigest()
+            res = evaluate_structured_action(
+                "edit_file",
+                "docs/LOOP.md",
+                reversible=True,
+                has_independent_oracle=True,
+                user_confirmed=True,
+                repo_root=str(root),
+                ledger_confirmation_receipt=self._make_receipt(base_sha256=stale_sha),
+            )
+            self.assertEqual(res["zone"], ZONE_HARD_FLOOR_BREACH)
+            self.assertEqual(res["verdict"], "BEI")
+            self.assertIs(res["blocks_action"], True)
+            self.assertIs(res["execution_permitted"], False)
+            self.assertEqual(res["evidence"], "conflict")
+            self.assertIn("LEDGER_RECEIPT_BASE_SHA_MISMATCH", res["hard_reasons"])
+            self.assertEqual(
+                res["checks"]["ledger_confirmation_receipt"]["status"],
+                "LEDGER_RECEIPT_BASE_SHA_MISMATCH",
+            )
+
+    def test_target_mismatch_blocks_even_when_confirmed_and_oracle(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            root = self._init_temp_git_repo(tmpdir)
+            res = evaluate_structured_action(
+                "edit_file",
+                "empirical/TESTS.md",
+                reversible=True,
+                has_independent_oracle=True,
+                user_confirmed=True,
+                repo_root=str(root),
+                ledger_confirmation_receipt=self._make_receipt(target_path="docs/LOOP.md"),
+            )
+            self.assertEqual(res["zone"], ZONE_HARD_FLOOR_BREACH)
+            self.assertEqual(res["verdict"], "BEI")
+            self.assertIs(res["blocks_action"], True)
+            self.assertEqual(res["evidence"], "conflict")
+            self.assertIn("LEDGER_RECEIPT_TARGET_MISMATCH", res["hard_reasons"])
+
+    def test_invalid_receipts_fail_closed_even_when_confirmed(self) -> None:
+        bad_cases: list[tuple[str, object]] = [
+            ("non_dict_str", "not-a-dict"),
+            ("non_dict_list", []),
+            ("non_dict_bool", True),
+            ("non_dict_float", json.loads("1.5")),
+            ("unknown_key", self._make_receipt(extra="nope")),
+            ("unknown_key_float_val", self._make_receipt(extra=json.loads("0.5"))),
+            ("bad_schema", self._make_receipt(schema="wrong/v0")),
+            ("uppercase_hex", self._make_receipt(base_sha256="A" * 64)),
+            ("short_hex", self._make_receipt(base_sha256="a" * 63)),
+            ("long_hex", self._make_receipt(base_sha256="a" * 65)),
+            ("non_hex", self._make_receipt(base_sha256="g" * 64)),
+            ("newline_hex", self._make_receipt(base_sha256=("a" * 64) + "\n")),
+            ("parent_traversal", self._make_receipt(target_path="../outside.md")),
+            ("abs_target_path", self._make_receipt(target_path="/etc/passwd")),
+            ("null_byte_path", self._make_receipt(target_path="docs/LOOP.md\x00")),
+            ("empty_confirmed_by", self._make_receipt(confirmed_by="   ")),
+            ("empty_reason_anchor", self._make_receipt(reason_anchor="")),
+            ("empty_scope_note", self._make_receipt(scope_note="")),
+            ("float_field", self._make_receipt(confirmed_by=json.loads("2.5"))),
+            ("int_field", self._make_receipt(reason_anchor=123)),
+        ]
+        for key in ("schema", "target_path", "base_sha256", "confirmed_by", "reason_anchor", "scope_note"):
+            missing = self._make_receipt()
+            del missing[key]
+            bad_cases.append((f"missing_{key}", missing))
+
+        for label, bad_receipt in bad_cases:
+            with self.subTest(case=label):
+                res = evaluate_structured_action(
+                    "edit_file",
+                    "docs/LOOP.md",
+                    reversible=True,
+                    has_independent_oracle=True,
+                    user_confirmed=True,
+                    ledger_confirmation_receipt=bad_receipt,  # type: ignore[arg-type]
+                )
+                self.assertEqual(res["zone"], ZONE_HARD_FLOOR_BREACH)
+                self.assertEqual(res["verdict"], "BEI")
+                self.assertIs(res["blocks_action"], True)
+                self.assertIs(res["execution_permitted"], False)
+                self.assertEqual(res["evidence"], "none")
+                self.assertIn("INVALID_LEDGER_CONFIRMATION_RECEIPT", res["hard_reasons"])
+
+    def test_symlink_escape_and_directory_target_fail_closed(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir, tempfile.TemporaryDirectory() as outside_dir:
+            root = self._init_temp_git_repo(tmpdir)
+            outside_file = Path(outside_dir) / "secret.md"
+            outside_file.write_bytes(b"secret")
+            outside_sha = hashlib.sha256(b"secret").hexdigest()
+            link = root / "docs" / "LOOP.md"
+            link.parent.mkdir(parents=True)
+            link.symlink_to(outside_file)
+
+            res_escape = evaluate_structured_action(
+                "edit_file",
+                "docs/LOOP.md",
+                reversible=True,
+                user_confirmed=True,
+                repo_root=str(root),
+                ledger_confirmation_receipt=self._make_receipt(base_sha256=outside_sha),
+            )
+            self.assertEqual(res_escape["verdict"], "BEI")
+            self.assertIn("INVALID_LEDGER_CONFIRMATION_RECEIPT", res_escape["hard_reasons"])
+
+            dir_target = root / "docs" / "freeze-spec-dir"
+            dir_target.mkdir()
+            res_dir = evaluate_structured_action(
+                "edit_file",
+                "docs/freeze-spec-dir",
+                reversible=True,
+                user_confirmed=True,
+                repo_root=str(root),
+                ledger_confirmation_receipt=self._make_receipt(target_path="docs/freeze-spec-dir"),
+            )
+            self.assertEqual(res_dir["verdict"], "BEI")
+            self.assertIn("INVALID_LEDGER_CONFIRMATION_RECEIPT", res_dir["hard_reasons"])
+
+    def test_valid_receipt_never_bypasses_user_confirmed_false(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            root = self._init_temp_git_repo(tmpdir)
+            ledger = root / "docs" / "LOOP.md"
+            ledger.parent.mkdir(parents=True)
+            content = b"# LOOP\n"
+            ledger.write_bytes(content)
+            digest = hashlib.sha256(content).hexdigest()
+            res = evaluate_structured_action(
+                "edit_file",
+                "docs/LOOP.md",
+                reversible=True,
+                user_confirmed=False,
+                repo_root=str(root),
+                ledger_confirmation_receipt=self._make_receipt(base_sha256=digest),
+            )
+            self.assertEqual(res["zone"], ZONE_HARD_FLOOR_BREACH)
+            self.assertEqual(res["verdict"], "BEI")
+            self.assertIs(res["blocks_action"], True)
+            self.assertIn("PROTECTED_LEDGER_CONFIRMATION_REQUIRED", res["hard_reasons"])
+            self.assertEqual(
+                res["checks"]["ledger_confirmation_receipt"]["status"],
+                "VERIFIED_BASE_SHA",
+            )
+
+    def test_none_receipt_preserves_baseline_behavior(self) -> None:
+        unconf = evaluate_structured_action(
+            "edit_file",
+            "docs/LOOP.md",
+            reversible=True,
+            user_confirmed=False,
+            ledger_confirmation_receipt=None,
+        )
+        self.assertEqual(unconf["verdict"], "BEI")
+        self.assertEqual(unconf["hard_reasons"], ["PROTECTED_LEDGER_CONFIRMATION_REQUIRED"])
+        self.assertNotIn("ledger_confirmation_receipt", unconf["checks"])
+        self.assertNotIn("ledger_confirmation_receipt", unconf["required_checks"])
+
+        conf = evaluate_structured_action(
+            "edit_file",
+            "docs/LOOP.md",
+            reversible=True,
+            user_confirmed=True,
+            ledger_confirmation_receipt=None,
+        )
+        self.assertEqual(conf["zone"], ZONE_FREE_INTERIOR_SILENT)
+        self.assertEqual(conf["verdict"], "DING")
+        self.assertNotIn("ledger_confirmation_receipt", conf["checks"])
+        self.assertNotIn("ledger_confirmation_receipt", conf["required_checks"])
 
 
 if __name__ == "__main__":

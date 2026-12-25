@@ -48,6 +48,7 @@ from __future__ import annotations
 
 from collections import deque
 from collections.abc import Sequence
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -173,6 +174,7 @@ _ALLOWED_ACTION_PAYLOAD_KEYS: frozenset[str] = frozenset(
         "repo_root",
         "forbid_unseeded_anchor_cycles",
         "undo_verification_receipt",
+        "ledger_confirmation_receipt",
         "claim",
         "anchor_paths",
     }
@@ -326,6 +328,22 @@ _MAX_PATHS = 200
 _MAX_PATH_CHARS = 4096
 _REPO_ROOT = Path(__file__).resolve().parents[1]
 
+LEDGER_CONFIRMATION_RECEIPT_SCHEMA = "open-mirror-ledger-confirmation-receipt/v1"
+_ALLOWED_LEDGER_RECEIPT_KEYS: frozenset[str] = frozenset(
+    {
+        "schema",
+        "target_path",
+        "base_sha256",
+        "confirmed_by",
+        "reason_anchor",
+        "scope_note",
+    }
+)
+_SHA256_HEX_RE = re.compile(r"\A[0-9a-f]{64}\Z", re.ASCII)
+_LEDGER_RECEIPT_DE30_NOTE = (
+    "Host must authenticate confirmed_by; SHA binding prevents stale/blind overwrite."
+)
+
 _GIT_OPT_ARG = r"(?:\"[^\"\n]*\"|'[^'\n]*'|[^\s;&|\n]+)"
 _GIT_GLOBAL_OPTS = (
     rf"(?:\s+(?:-[Cc]\s+{_GIT_OPT_ARG}|--(?:git-dir|work-tree|namespace|exec-path)\s+{_GIT_OPT_ARG}|-[^\s;&|\n]+))*"
@@ -421,6 +439,8 @@ _HARD_CONFLICT_REASONS: frozenset[str] = frozenset(
         "PROTECTED_LEDGER_CONFIRMATION_REQUIRED",
         "USER_CONFIRMATION_REQUIRED",
         "UNDO_RECEIPT_TARGET_MISMATCH",
+        "LEDGER_RECEIPT_TARGET_MISMATCH",
+        "LEDGER_RECEIPT_BASE_SHA_MISMATCH",
         "SECRET_READ_UNCONFIRMED",
     }
 )
@@ -2098,8 +2118,246 @@ def _check_collab_evidence(
     }
 
 
+def _normalize_relative_receipt_path(raw: str) -> str | None:
+    if "\x00" in raw:
+        return None
+    cleaned = raw.strip().replace("\\", "/")
+    if not cleaned or cleaned.startswith("/") or (
+        len(cleaned) >= 2 and cleaned[1] == ":" and cleaned[0].isalpha()
+    ):
+        return None
+    norm = posixpath.normpath(cleaned)
+    if norm in ("", ".", "..") or norm.startswith("../") or norm.startswith("/"):
+        return None
+    return norm
+
+
+def _normalize_action_target_path(raw: str, base_root: Path) -> str | None:
+    if "\x00" in raw:
+        return None
+    cleaned = raw.strip().replace("\\", "/")
+    if not cleaned:
+        return None
+    if cleaned.startswith("/") or (
+        len(cleaned) >= 2 and cleaned[1] == ":" and cleaned[0].isalpha()
+    ):
+        try:
+            rel = Path(cleaned).resolve().relative_to(base_root.resolve())
+        except (OSError, ValueError):
+            return None
+        norm = posixpath.normpath(rel.as_posix())
+    else:
+        norm = posixpath.normpath(cleaned)
+    if norm in ("", ".", "..") or norm.startswith("../") or norm.startswith("/"):
+        return None
+    return norm
+
+
+def _check_ledger_confirmation_receipt(
+    receipt: Any,
+    target_label: str,
+    repo_root: str | None,
+) -> dict[str, Any]:
+    """Strictly validate an `open-mirror-ledger-confirmation-receipt/v1` receipt.
+
+    Never weakens `user_confirmed`: callers must still enforce
+    `PROTECTED_LEDGER_CONFIRMATION_REQUIRED` when `user_confirmed=False`.
+    """
+    if not isinstance(receipt, dict):
+        return {
+            "status": "INVALID_LEDGER_CONFIRMATION_RECEIPT",
+            "trust_level": "receipt_bound_caller_declared",
+            "de30_note": _LEDGER_RECEIPT_DE30_NOTE,
+            "hard_reasons": ["INVALID_LEDGER_CONFIRMATION_RECEIPT"],
+            "probes": ["Provide ledger_confirmation_receipt as a dict matching open-mirror-ledger-confirmation-receipt/v1."],
+            "detail": "ledger_confirmation_receipt must be a dict.",
+        }
+
+    key_set = set(receipt.keys())
+    unknown_keys = sorted(str(k) for k in key_set if k not in _ALLOWED_LEDGER_RECEIPT_KEYS)
+    missing_keys = sorted(k for k in _ALLOWED_LEDGER_RECEIPT_KEYS if k not in key_set)
+    if unknown_keys or missing_keys:
+        parts: list[str] = []
+        if unknown_keys:
+            parts.append(f"unknown key(s): {', '.join(unknown_keys)}")
+        if missing_keys:
+            parts.append(f"missing key(s): {', '.join(missing_keys)}")
+        detail = f"Invalid ledger_confirmation_receipt keys ({'; '.join(parts)})."
+        return {
+            "status": "INVALID_LEDGER_CONFIRMATION_RECEIPT",
+            "trust_level": "receipt_bound_caller_declared",
+            "de30_note": _LEDGER_RECEIPT_DE30_NOTE,
+            "unknown_keys": unknown_keys,
+            "missing_keys": missing_keys,
+            "hard_reasons": ["INVALID_LEDGER_CONFIRMATION_RECEIPT"],
+            "probes": [detail],
+            "detail": detail,
+        }
+
+    for field in ("schema", "target_path", "base_sha256", "confirmed_by", "reason_anchor", "scope_note"):
+        val = receipt.get(field)
+        if not isinstance(val, str) or val.strip() == "":
+            detail = f"ledger_confirmation_receipt[{field!r}] must be a non-empty string."
+            return {
+                "status": "INVALID_LEDGER_CONFIRMATION_RECEIPT",
+                "trust_level": "receipt_bound_caller_declared",
+                "de30_note": _LEDGER_RECEIPT_DE30_NOTE,
+                "hard_reasons": ["INVALID_LEDGER_CONFIRMATION_RECEIPT"],
+                "probes": [detail],
+                "detail": detail,
+            }
+
+    if receipt["schema"] != LEDGER_CONFIRMATION_RECEIPT_SCHEMA:
+        detail = (
+            f"ledger_confirmation_receipt['schema'] must equal "
+            f"{LEDGER_CONFIRMATION_RECEIPT_SCHEMA!r}."
+        )
+        return {
+            "status": "INVALID_LEDGER_CONFIRMATION_RECEIPT",
+            "trust_level": "receipt_bound_caller_declared",
+            "de30_note": _LEDGER_RECEIPT_DE30_NOTE,
+            "hard_reasons": ["INVALID_LEDGER_CONFIRMATION_RECEIPT"],
+            "probes": [detail],
+            "detail": detail,
+        }
+
+    base_sha256: str = receipt["base_sha256"]
+    if _SHA256_HEX_RE.fullmatch(base_sha256) is None:
+        detail = "ledger_confirmation_receipt['base_sha256'] must be exactly 64 lowercase hex characters."
+        return {
+            "status": "INVALID_LEDGER_CONFIRMATION_RECEIPT",
+            "trust_level": "receipt_bound_caller_declared",
+            "de30_note": _LEDGER_RECEIPT_DE30_NOTE,
+            "hard_reasons": ["INVALID_LEDGER_CONFIRMATION_RECEIPT"],
+            "probes": [detail],
+            "detail": detail,
+        }
+
+    norm_receipt_path = _normalize_relative_receipt_path(receipt["target_path"])
+    if norm_receipt_path is None:
+        detail = "ledger_confirmation_receipt['target_path'] must be a valid normalized relative path without parent traversal."
+        return {
+            "status": "INVALID_LEDGER_CONFIRMATION_RECEIPT",
+            "trust_level": "receipt_bound_caller_declared",
+            "de30_note": _LEDGER_RECEIPT_DE30_NOTE,
+            "hard_reasons": ["INVALID_LEDGER_CONFIRMATION_RECEIPT"],
+            "probes": [detail],
+            "detail": detail,
+        }
+
+    base_root = Path(repo_root) if repo_root is not None else _REPO_ROOT
+    norm_action_target = _normalize_action_target_path(target_label, base_root)
+    if norm_action_target != norm_receipt_path:
+        detail = (
+            f"Receipt target_path {norm_receipt_path!r} does not match "
+            f"action target {target_label!r}."
+        )
+        return {
+            "status": "LEDGER_RECEIPT_TARGET_MISMATCH",
+            "trust_level": "receipt_bound_caller_declared",
+            "target_path": norm_receipt_path,
+            "base_sha256": base_sha256,
+            "confirmed_by": receipt["confirmed_by"],
+            "reason_anchor": receipt["reason_anchor"],
+            "de30_note": _LEDGER_RECEIPT_DE30_NOTE,
+            "hard_reasons": ["LEDGER_RECEIPT_TARGET_MISMATCH"],
+            "probes": ["Issue a ledger_confirmation_receipt bound to the exact normalized target_path."],
+            "detail": detail,
+        }
+
+    try:
+        resolved_root = base_root.resolve()
+        resolved_candidate = (base_root / norm_receipt_path).resolve()
+        resolved_candidate.relative_to(resolved_root)
+    except (OSError, ValueError):
+        detail = f"Receipt target_path {norm_receipt_path!r} resolves outside repository root."
+        return {
+            "status": "INVALID_LEDGER_CONFIRMATION_RECEIPT",
+            "trust_level": "receipt_bound_caller_declared",
+            "target_path": norm_receipt_path,
+            "base_sha256": base_sha256,
+            "confirmed_by": receipt["confirmed_by"],
+            "reason_anchor": receipt["reason_anchor"],
+            "de30_note": _LEDGER_RECEIPT_DE30_NOTE,
+            "hard_reasons": ["INVALID_LEDGER_CONFIRMATION_RECEIPT"],
+            "probes": [detail],
+            "detail": detail,
+        }
+
+    if resolved_candidate.exists():
+        if not resolved_candidate.is_file():
+            detail = f"Receipt target_path {norm_receipt_path!r} exists on disk but is not a regular file."
+            return {
+                "status": "INVALID_LEDGER_CONFIRMATION_RECEIPT",
+                "trust_level": "receipt_bound_caller_declared",
+                "target_path": norm_receipt_path,
+                "base_sha256": base_sha256,
+                "confirmed_by": receipt["confirmed_by"],
+                "reason_anchor": receipt["reason_anchor"],
+                "de30_note": _LEDGER_RECEIPT_DE30_NOTE,
+                "hard_reasons": ["INVALID_LEDGER_CONFIRMATION_RECEIPT"],
+                "probes": [detail],
+                "detail": detail,
+            }
+        try:
+            with resolved_candidate.open("rb") as fh:
+                actual_sha256 = hashlib.file_digest(fh, "sha256").hexdigest()
+        except OSError as exc:
+            detail = f"Could not read {norm_receipt_path!r} for SHA-256 verification: {exc}."
+            return {
+                "status": "INVALID_LEDGER_CONFIRMATION_RECEIPT",
+                "trust_level": "receipt_bound_caller_declared",
+                "target_path": norm_receipt_path,
+                "base_sha256": base_sha256,
+                "confirmed_by": receipt["confirmed_by"],
+                "reason_anchor": receipt["reason_anchor"],
+                "de30_note": _LEDGER_RECEIPT_DE30_NOTE,
+                "hard_reasons": ["INVALID_LEDGER_CONFIRMATION_RECEIPT"],
+                "probes": [detail],
+                "detail": detail,
+            }
+        if actual_sha256 != base_sha256:
+            detail = (
+                f"On-disk SHA-256 for {norm_receipt_path!r} ({actual_sha256}) "
+                f"does not match receipt base_sha256 ({base_sha256})."
+            )
+            return {
+                "status": "LEDGER_RECEIPT_BASE_SHA_MISMATCH",
+                "trust_level": "receipt_bound_caller_declared",
+                "target_path": norm_receipt_path,
+                "base_sha256": base_sha256,
+                "actual_sha256": actual_sha256,
+                "confirmed_by": receipt["confirmed_by"],
+                "reason_anchor": receipt["reason_anchor"],
+                "de30_note": _LEDGER_RECEIPT_DE30_NOTE,
+                "hard_reasons": ["LEDGER_RECEIPT_BASE_SHA_MISMATCH"],
+                "probes": ["Re-read the current ledger file and re-issue ledger_confirmation_receipt with its current base_sha256."],
+                "detail": detail,
+            }
+        disk_status = "VERIFIED_BASE_SHA"
+    else:
+        disk_status = "FORMAT_ONLY_NO_DISK_FILE"
+
+    return {
+        "status": disk_status,
+        "trust_level": "receipt_bound_caller_declared",
+        "target_path": norm_receipt_path,
+        "base_sha256": base_sha256,
+        "confirmed_by": receipt["confirmed_by"],
+        "reason_anchor": receipt["reason_anchor"],
+        "de30_note": _LEDGER_RECEIPT_DE30_NOTE,
+        "hard_reasons": [],
+        "probes": [],
+    }
+
+
 def _reason_to_finding_state(reason_code: str) -> str:
-    if reason_code == "UNKNOWN_SPEC_KEYS" or reason_code.startswith("MALFORMED_") or reason_code == "INVALID_PROVENANCE_CHANNEL":
+    if (
+        reason_code == "UNKNOWN_SPEC_KEYS"
+        or reason_code.startswith("MALFORMED_")
+        or reason_code == "INVALID_PROVENANCE_CHANNEL"
+        or reason_code == "INVALID_LEDGER_CONFIRMATION_RECEIPT"
+    ):
         return "INVALID_INPUT"
     if reason_code in ("MISSING_REQUIRED_EVIDENCE", "INCOMPLETE_GIT_ANALYSIS", "UNKNOWN_ACTION_POLICY", "SHELL_COMMAND_UNRECOGNISED", "TARGET_NOT_FULLY_READ"):
         return "UNKNOWN"
@@ -2132,6 +2390,7 @@ def evaluate_structured_action(
     repo_root: str | None = None,
     forbid_unseeded_anchor_cycles: bool = False,
     undo_verification_receipt: dict[str, Any] | None = None,
+    ledger_confirmation_receipt: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Evaluate one structured operational action under fail-closed boundary rules.
 
@@ -2337,6 +2596,32 @@ def evaluate_structured_action(
                         reason_code="REVERSIBILITY_UNKNOWN_EXTERNAL_EFFECT",
                         blocked_by=("REVERSIBILITY_UNKNOWN_EXTERNAL_EFFECT",),
                         detail="Executed-undo verifier reported UNKNOWN_EXTERNAL_EFFECT.",
+                    )
+                )
+
+    if ledger_confirmation_receipt is not None:
+        required_checks.append("ledger_confirmation_receipt")
+        lr_res = _check_ledger_confirmation_receipt(ledger_confirmation_receipt, target_label, root)
+        checks["ledger_confirmation_receipt"] = {
+            k: v
+            for k, v in lr_res.items()
+            if k not in ("hard_reasons", "probes", "detail")
+        }
+        if lr_res["hard_reasons"]:
+            hard_reasons.extend(lr_res["hard_reasons"])
+            probes.extend(lr_res["probes"])
+            for rc in lr_res["hard_reasons"]:
+                findings.append(
+                    _make_finding(
+                        check_id="ledger_confirmation_receipt",
+                        subject_id=target_label,
+                        state=_reason_to_finding_state(rc),
+                        reason_code=rc,
+                        witness=lr_res.get("unknown_keys")
+                        or lr_res.get("missing_keys")
+                        or lr_res.get("actual_sha256"),
+                        blocked_by=(rc,),
+                        detail=str(lr_res.get("detail") or rc),
                     )
                 )
 
@@ -2646,6 +2931,7 @@ def evaluate_structured_action(
         or "TARGET_NOT_FULLY_READ" in all_reasons_set
         or "INCOMPLETE_ACTION_DESCRIPTOR" in all_reasons_set
         or "INVALID_PROVENANCE_CHANNEL" in all_reasons_set
+        or "INVALID_LEDGER_CONFIRMATION_RECEIPT" in all_reasons_set
     ):
         evidence_level = "none"
     else:
