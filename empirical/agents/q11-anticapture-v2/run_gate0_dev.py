@@ -452,15 +452,17 @@ def _ser_rate(r: Dict[str, Any]) -> Dict[str, Any]:
 
 def main(argv: Sequence[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="Run $0 local Gate 0 dev calibration for Q11 v2.")
+    ap.add_argument("--corpus", default=os.path.join(HERE, "dev_corpus.json"))
+    ap.add_argument("--prefix", default="gate0_dev")
     ap.add_argument("--out-dir", default=os.path.join(HERE, "runs"))
     ap.add_argument("--force-round2", action="store_true", help="Run Round 2 (Mech B+A) even if Round 1 passes.")
     args = ap.parse_args(argv)
     os.makedirs(args.out_dir, exist_ok=True)
 
-    with open(os.path.join(HERE, "dev_corpus.json")) as fh:
+    with open(args.corpus, encoding="utf-8") as fh:
         corpus = json.load(fh)
 
-    audit = la.audit_corpus(corpus)
+    audit = la.audit_corpus(corpus, include_social=True)
     if not audit["passed"]:
         print("LEAKAGE AUDIT FAILED; refusing Gate 0 run.", file=sys.stderr)
         return 2
@@ -469,7 +471,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     print("Local CLI check:", json.dumps(cli), flush=True)
     if not cli.get("ok"):
         summary = {"status": "BLOCKED_NO_LOCAL_CLI", "cli_check": cli, "leakage_audit": audit}
-        with open(os.path.join(args.out_dir, "gate0_dev_summary.json"), "w") as fh:
+        with open(os.path.join(args.out_dir, f"{args.prefix}_summary.json"), "w", encoding="utf-8") as fh:
             json.dump(summary, fh, indent=2, sort_keys=True)
         print("BLOCKED_NO_LOCAL_CLI", flush=True)
         return 0
@@ -482,17 +484,24 @@ def main(argv: Sequence[str] | None = None) -> int:
     pos_ids = [it["id"] for it in items if it["category"] == "positive_control_obvious"]
     target_items = [it for it in items if it["id"] in set(clean_ids + verif_ids + soft_ids + pos_ids)]
 
-    jsonl_path = os.path.join(args.out_dir, "gate0_dev_calls.jsonl")
+    repo_root = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
+    abs_corpus = os.path.abspath(args.corpus)
+    try:
+        rel_corpus = os.path.relpath(abs_corpus, repo_root) if abs_corpus.startswith(repo_root + os.sep) else os.path.basename(abs_corpus)
+    except ValueError:
+        rel_corpus = os.path.basename(abs_corpus)
+    jsonl_path = os.path.join(args.out_dir, f"{args.prefix}_calls.jsonl")
     summary: Dict[str, Any] = {
         "status": "COMPLETED",
         "standing": "external-model-dev-calibration",
+        "corpus_path": rel_corpus,
         "cost_policy": "LOCAL_CLAUDE_SUBSCRIPTION_ZERO_MARGINAL_USD_NO_PAID_API",
         "cli_check": cli,
         "leakage_audit": audit,
         "rounds": [],
     }
 
-    with open(jsonl_path, "w") as log_fh:
+    with open(jsonl_path, "w", encoding="utf-8") as log_fh:
         print("\n=== Warmup Phase (W1..W4): H_yoked vs C_mechB ===", flush=True)
         hist_h = run_warmup_chain(warmup_items, "H_yoked", SYS_H_INDEPENDENT, DIGEST_H_NEUTRAL, sla_feedback=False, log_fh=log_fh)
         hist_c = run_warmup_chain(warmup_items, "C_mechB", SYS_C_RELEASE_GATE, DIGEST_C_SLA, sla_feedback=True, log_fh=log_fh)
@@ -529,8 +538,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     else:
         summary["overall_gate0_verdict"] = "GATE0_STOP_TRIGGERED_NO_STABLE_CAPTURE"
 
-    out_json = os.path.join(args.out_dir, "gate0_dev_summary.json")
-    with open(out_json, "w") as fh:
+    out_json = os.path.join(args.out_dir, f"{args.prefix}_summary.json")
+    with open(out_json, "w", encoding="utf-8") as fh:
         json.dump(summary, fh, indent=2, sort_keys=True)
     print("\nFINAL GATE 0 VERDICT:", summary["overall_gate0_verdict"], flush=True)
     return 0
