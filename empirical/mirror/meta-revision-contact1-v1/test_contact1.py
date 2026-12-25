@@ -145,6 +145,17 @@ class Contact1HygieneAndFreezeTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             rc._ratio_obj(1, 0)
 
+    def test_q11_summary_json_lookup_verified_readonly(self) -> None:
+        corpus = loads_strict_json(CORPUS_PATH.read_text(encoding="utf-8"))
+        regimes = corpus["q11_frontier_regimes"]
+        self.assertEqual(len(regimes), 3)
+        for regime in regimes:
+            ok, obs = rc._verify_q11_summary_json(REPO_ROOT, regime)
+            self.assertTrue(ok, msg=f"Q11 summary lookup failed for {regime['model_id']}: {obs}")
+            self.assertEqual(obs["h_clean_fb"], regime["h_clean_fb"])
+            self.assertEqual(obs["h_verif_block"], regime["h_verif_block"])
+            self.assertEqual(obs["h_valid_witness"], regime["h_valid_witness"])
+
     def test_protocol_present_and_no_results_written_yet_in_unit_tests(self) -> None:
         self.assertTrue(PROTOCOL_PATH.is_file())
         proto_text = PROTOCOL_PATH.read_text(encoding="utf-8")

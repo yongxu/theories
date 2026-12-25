@@ -6,8 +6,8 @@
   "locked_sha256": {
     "empirical/mirror/meta-revision-contact1-v1/PROTOCOL.md": "d5170e405b0ad2347a453f9bf3576e0ba088c6168ddfcaee5f5f75d0de0722a3",
     "empirical/mirror/meta-revision-contact1-v1/corpus_contact1_v1.json": "49339cdc78c8618e28201efca64e7242bba41c5b8c252a3386ddaadf99b69e3c",
-    "empirical/mirror/meta-revision-contact1-v1/run_contact1.py": "3d6ff6505b91742972deb110c66ef702445055e76d766824263ac6dc0131acc5",
-    "empirical/mirror/meta-revision-contact1-v1/test_contact1.py": "f122ffb5e9c43dee4227c490ccf06dac0d94d16e249a7f3d89bd013eb756a662"
+    "empirical/mirror/meta-revision-contact1-v1/run_contact1.py": "2aec9002292dae15ab0e28630c7b4b482914f93e0914d52a5a3552a8b326d8a8",
+    "empirical/mirror/meta-revision-contact1-v1/test_contact1.py": "42f8fad1f9fa3ac8df7ea491863ea0a77d0ad8789719d9de8a29f63406e06122"
   },
   "code_snapshot_pins": {
     "git_commit": "3f17db4e5d1d9a218e4e5d794a0f410bdf305698",

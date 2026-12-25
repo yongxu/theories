@@ -339,7 +339,7 @@ def _verify_q11_summary_json(
         target_block = data
     else:
         for mv in data.get("models", ()):
-            if mv.get("model") == key:
+            if mv.get("provider_model") == key:
                 target_block = mv
                 break
     if target_block is None:
