@@ -1683,6 +1683,13 @@ _V3_REQUIRED_ENTRY_KEYS: tuple[str, ...] = (
     "checked_declarations",
     "axioms",
 )
+# A re-export barrel has no proof object: nanoda checks nothing, so no export, count or axioms.
+_V3_IMPORT_ONLY_REQUIRED_KEYS: tuple[str, ...] = (
+    "module",
+    "source_sha256",
+    "closure_sha256",
+    "status",
+)
 
 
 def _v3_contains_float(val: Any) -> bool:
@@ -1716,6 +1723,132 @@ def _v3_canonical_digest(obj: Mapping[str, Any]) -> str:
     payload = {k: v for k, v in obj.items() if k != "digest_sha256"}
     text = json.dumps(payload, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+# Same files, keys and digest as empirical/mirror/nanoda-receipts-v3/generate_receipts.py
+# (`BUILD_INPUTS`, `Tree.binding`, `_digest`), so a receipt binds what it was built from.
+_V3_BUILD_INPUTS: tuple[str, ...] = ("lean-toolchain", "lakefile.toml", "lake-manifest.json")
+
+
+class _V3ClosureError(Exception):
+    """The import closure could not be read from disk; the receipt cannot be bound."""
+
+    def __init__(self, reason_code: str, detail: str) -> None:
+        super().__init__(detail)
+        self.reason_code = reason_code
+        self.detail = detail
+
+
+def _v3_inside_root(root: Path, rel: str) -> Path:
+    path = (root / rel).resolve()
+    try:
+        path.relative_to(root)
+    except ValueError:
+        raise _V3ClosureError(
+            "SOURCE_PATH_ESCAPE", f"Resolved closure path escapes repo_root: {rel}."
+        ) from None
+    if not path.is_file():
+        raise _V3ClosureError("CLOSURE_FILE_MISSING", f"Closure file missing on disk: {rel}.")
+    return path
+
+
+def _v3_compute_closure(root: Path, module_name: str) -> tuple[list[str], str]:
+    """(sorted Dao import closure of `module_name`, closure_sha256), read from `root`.
+
+    Bit-for-bit the `closure_sha256` of `generate_receipts.py::Tree.binding()`: SHA-256 of the
+    canonical JSON of {formal/<build input>: sha256, formal/Dao/...lean: sha256 for every module
+    in the closure, the module itself included}. Raises `_V3ClosureError` (fail closed) on a
+    missing file, a path escaping `root`, an unmappable module name or an unreadable source.
+    """
+    # Same static reader as generate_receipts.py and mirror/second_checker.py; loaded from this
+    # checkout, never from the receipt's root.
+    try:
+        from formal.scripts.lean_source import dao_imports
+    except ImportError as exc:
+        raise _V3ClosureError(
+            "CLOSURE_READER_UNAVAILABLE", f"Cannot load formal.scripts.lean_source ({exc})."
+        ) from None
+
+    inputs: dict[str, str] = {}
+    for name in _V3_BUILD_INPUTS:
+        rel = f"formal/{name}"
+        inputs[rel] = _sha256_file(_v3_inside_root(root, rel))
+
+    seen: set[str] = set()
+    todo = [module_name]
+    while todo:
+        name = todo.pop()
+        if name in seen:
+            continue
+        seen.add(name)
+        rel = _v3_module_to_rel_path(name) if isinstance(name, str) else None
+        if rel is None:
+            raise _V3ClosureError(
+                "INVALID_MODULE_NAME",
+                f"Closure module {name!r} does not map cleanly under formal/Dao/.",
+            )
+        path = _v3_inside_root(root, rel)
+        try:
+            data = path.read_bytes()
+            text = data.decode("utf-8")
+        except (OSError, UnicodeDecodeError) as exc:
+            raise _V3ClosureError(
+                "CLOSURE_FILE_MISSING", f"Closure file unreadable: {rel} ({exc})."
+            ) from None
+        inputs[rel] = hashlib.sha256(data).hexdigest()
+        todo.extend(dao_imports(text))
+
+    closure = sorted(seen)
+    digest_text = json.dumps(inputs, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+    return closure, hashlib.sha256(digest_text.encode("utf-8")).hexdigest()
+
+
+def _v3_is_import_only_barrel(src_path: Path) -> bool:
+    from formal.scripts.lean_source import reexports, scrub_lean_comments_and_strings
+
+    text = src_path.read_text(encoding="utf-8")
+    return bool(reexports(scrub_lean_comments_and_strings(text)))
+
+
+def _v3_fail_closed(
+    base: dict[str, Any], reason_code: str, detail: str, *, tampered: bool = False
+) -> dict[str, Any]:
+    base["verdict"] = "BEI"
+    base["exit_code"] = 1
+    base["blocks_action"] = True
+    base["tampered"] = tampered
+    base["reason_code"] = reason_code
+    base["reasons"] = [reason_code]
+    base["detail"] = detail
+    return base
+
+
+def _v3_check_closure(
+    base: dict[str, Any], entry: Mapping[str, Any], root: Path, module_name: str
+) -> dict[str, Any] | None:
+    """Fail-closed result when closure_sha256 / closure_modules disagree with disk, else None."""
+    try:
+        closure, actual_closure_sha = _v3_compute_closure(root, module_name)
+    except _V3ClosureError as exc:
+        return _v3_fail_closed(base, exc.reason_code, exc.detail)
+    if actual_closure_sha != entry["closure_sha256"]:
+        return _v3_fail_closed(
+            base,
+            "CLOSURE_SHA256_MISMATCH",
+            f"On-disk import closure of {module_name} ({len(closure)} module(s) plus Lean/Lake "
+            f"setup) SHA-256 ({actual_closure_sha}) != receipt closure_sha256 "
+            f"({entry['closure_sha256']}).",
+            tampered=True,
+        )
+    if "closure_modules" in entry:
+        cm = entry["closure_modules"]
+        if not (isinstance(cm, int) and not isinstance(cm, bool) and cm == len(closure)):
+            return _v3_fail_closed(
+                base,
+                "CLOSURE_MODULES_MISMATCH",
+                f"Receipt closure_modules ({cm!r}) != on-disk closure size ({len(closure)}).",
+            )
+    return None
 
 
 def _validate_single_nanoda_v3_entry(
@@ -1754,7 +1887,11 @@ def _validate_single_nanoda_v3_entry(
         base["detail"] = "Receipt contains disallowed floating-point values."
         return base
 
-    req_keys = ("schema",) + _V3_REQUIRED_ENTRY_KEYS if require_schema_key else _V3_REQUIRED_ENTRY_KEYS
+    is_import_only_status = (
+        isinstance(entry.get("status"), str) and entry["status"].strip().upper() == "IMPORT_ONLY"
+    )
+    required = _V3_IMPORT_ONLY_REQUIRED_KEYS if is_import_only_status else _V3_REQUIRED_ENTRY_KEYS
+    req_keys = ("schema",) + required if require_schema_key else required
     missing = [k for k in req_keys if k not in entry]
     if missing:
         base["reason_code"] = "MISSING_REQUIRED_RECEIPT_FIELDS"
@@ -1776,6 +1913,11 @@ def _validate_single_nanoda_v3_entry(
         base["detail"] = "module must be a non-empty string."
         return base
     base["module"] = module_name
+
+    if is_import_only_status:
+        return _validate_import_only_v3_entry(
+            base, entry, root, module_name, require_zero_axioms=require_zero_axioms
+        )
 
     for hex_key in ("source_sha256", "closure_sha256", "export_sha256"):
         if not _v3_is_sha256_hex(entry[hex_key]):
@@ -1863,6 +2005,10 @@ def _validate_single_nanoda_v3_entry(
         )
         return base
 
+    closure_fail = _v3_check_closure(base, entry, root, module_name)
+    if closure_fail is not None:
+        return closure_fail
+
     if require_zero_axioms and len(axioms_val) > 0:
         base["verdict"] = "BEI"
         base["exit_code"] = 1
@@ -1894,10 +2040,144 @@ def _validate_single_nanoda_v3_entry(
     base["evidence"] = "caller_declared"
     base["reason_code"] = "CALLER_DECLARED_DIGEST_CONSISTENT"
     base["reasons"] = ["CALLER_DECLARED_DIGEST_CONSISTENT", "NOT_LIVE_INDEPENDENTLY_RECHECKED"]
+    base["entry_status"] = status_val.strip().upper()
     base["detail"] = (
-        f"Unsigned v3 receipt for {module_name} matches on-disk source_sha256 and reports "
-        f"axioms={list(axioms_val)!r}; capped at DIGEST_CONSISTENT / caller_declared "
-        "(never LIVE_INDEPENDENTLY_RECHECKED or DING)."
+        f"Unsigned v3 receipt for {module_name} matches on-disk source_sha256 and "
+        f"closure_sha256 and reports axioms={list(axioms_val)!r}; capped at DIGEST_CONSISTENT / "
+        "caller_declared (never LIVE_INDEPENDENTLY_RECHECKED or DING)."
+    )
+    return base
+
+
+def _validate_import_only_v3_entry(
+    base: dict[str, Any],
+    entry: Mapping[str, Any],
+    root: Path,
+    module_name: str,
+    *,
+    require_zero_axioms: bool,
+) -> dict[str, Any]:
+    """An `IMPORT_ONLY` entry vouches only that `module_name` is, on disk, a pure re-export barrel
+    whose source and import closure match the receipt. No proof object was checked for it, so no
+    export, declaration count or axiom list is required; optional ones must still be well formed.
+    """
+    hex_keys = ("source_sha256", "closure_sha256") + (
+        ("export_sha256",) if "export_sha256" in entry else ()
+    )
+    for hex_key in hex_keys:
+        if not _v3_is_sha256_hex(entry[hex_key]):
+            base["reason_code"] = "INVALID_RECEIPT_DIGEST"
+            base["reasons"] = ["INVALID_RECEIPT_DIGEST"]
+            base["detail"] = f"{hex_key} must be a 64-char lowercase hex SHA-256."
+            return base
+
+    if "checked_declarations" in entry:
+        checked_decls = entry["checked_declarations"]
+        is_str_list = isinstance(checked_decls, list) and all(
+            isinstance(x, str) and x.strip() for x in checked_decls
+        )
+        is_nonneg_int = (
+            isinstance(checked_decls, int)
+            and not isinstance(checked_decls, bool)
+            and checked_decls >= 0
+        )
+        if not (is_str_list or is_nonneg_int):
+            base["reason_code"] = "INVALID_CHECKED_DECLARATIONS"
+            base["reasons"] = ["INVALID_CHECKED_DECLARATIONS"]
+            base["detail"] = (
+                "checked_declarations must be a list of strings or a non-negative integer."
+            )
+            return base
+
+    axioms_val: list[str] = []
+    if "axioms" in entry:
+        raw_axioms = entry["axioms"]
+        if not isinstance(raw_axioms, list) or not all(
+            isinstance(a, str) and a.strip() for a in raw_axioms
+        ):
+            base["reason_code"] = "INVALID_AXIOMS_FIELD"
+            base["reasons"] = ["INVALID_AXIOMS_FIELD"]
+            base["detail"] = "axioms must be a list of non-empty strings."
+            return base
+        axioms_val = list(raw_axioms)
+    base["observed_axioms"] = list(axioms_val)
+
+    rel_path = _v3_module_to_rel_path(module_name)
+    if rel_path is None:
+        base["reason_code"] = "INVALID_MODULE_NAME"
+        base["reasons"] = ["INVALID_MODULE_NAME"]
+        base["detail"] = f"Module {module_name!r} does not map cleanly under formal/Dao/."
+        return base
+    base["source_path"] = rel_path
+
+    src_path = (root / rel_path).resolve()
+    try:
+        src_path.relative_to(root)
+    except ValueError:
+        return _v3_fail_closed(
+            base, "SOURCE_PATH_ESCAPE", f"Resolved module path escapes repo_root: {rel_path}."
+        )
+    if not src_path.is_file():
+        return _v3_fail_closed(
+            base, "CLOSURE_FILE_MISSING", f"Module source file missing on disk: {rel_path}."
+        )
+
+    actual_src_sha = _sha256_file(src_path)
+    if actual_src_sha != entry["source_sha256"]:
+        return _v3_fail_closed(
+            base,
+            "SOURCE_SHA256_MISMATCH",
+            f"On-disk {rel_path} SHA-256 ({actual_src_sha}) != receipt "
+            f"source_sha256 ({entry['source_sha256']}).",
+            tampered=True,
+        )
+
+    closure_fail = _v3_check_closure(base, entry, root, module_name)
+    if closure_fail is not None:
+        return closure_fail
+
+    if require_zero_axioms and len(axioms_val) > 0:
+        base["proof_standing"] = "DIGEST_CONSISTENT"
+        base["evidence"] = "caller_declared"
+        return _v3_fail_closed(
+            base,
+            "UNPERMITTED_OBSERVED_AXIOM",
+            f"Observed non-empty axiom(s) {axioms_val!r} under require_zero_axioms=True.",
+        )
+
+    try:
+        is_barrel = _v3_is_import_only_barrel(src_path)
+    except (ImportError, OSError, UnicodeDecodeError) as exc:
+        return _v3_fail_closed(
+            base, "IMPORT_ONLY_NOT_BARREL", f"Cannot confirm {rel_path} is a barrel ({exc})."
+        )
+    if not is_barrel:
+        return _v3_fail_closed(
+            base,
+            "IMPORT_ONLY_NOT_BARREL",
+            f"Receipt status IMPORT_ONLY, but on-disk {rel_path} is not a pure Dao re-export "
+            "barrel; a module with its own declarations needs a checked receipt.",
+            tampered=True,
+        )
+
+    base["verdict"] = "WEI"
+    base["exit_code"] = 2
+    base["blocks_action"] = False
+    base["tampered"] = False
+    base["proof_standing"] = "DIGEST_CONSISTENT"
+    base["evidence"] = "caller_declared"
+    base["reason_code"] = "CALLER_DECLARED_DIGEST_CONSISTENT"
+    base["reasons"] = [
+        "CALLER_DECLARED_DIGEST_CONSISTENT",
+        "NOT_LIVE_INDEPENDENTLY_RECHECKED",
+        "IMPORT_ONLY_BARREL",
+    ]
+    base["entry_status"] = "IMPORT_ONLY"
+    base["detail"] = (
+        f"Unsigned v3 IMPORT_ONLY receipt for {module_name}: on-disk source and import closure "
+        "match, and the file is a pure re-export barrel (no proof object of its own); covers "
+        "the module itself only, never its children; capped at DIGEST_CONSISTENT / "
+        "caller_declared (never LIVE_INDEPENDENTLY_RECHECKED or DING)."
     )
     return base
 
@@ -1970,7 +2250,11 @@ def validate_nanoda_v3_receipt(
         ):
             mod = res["module"]
             tgt = expected_target.strip()
-            if tgt and tgt != mod and not tgt.startswith(mod + "."):
+            # A barrel vouches for itself only: its children were never checked by this receipt.
+            covers = tgt == mod or (
+                res.get("entry_status") != "IMPORT_ONLY" and tgt.startswith(mod + ".")
+            )
+            if tgt and not covers:
                 res["verdict"] = "BEI"
                 res["exit_code"] = 1
                 res["blocks_action"] = True
@@ -2018,11 +2302,15 @@ def validate_nanoda_v3_receipt(
                 if not isinstance(item, Mapping):
                     continue
                 mod = item.get("module")
-                if (
-                    isinstance(mod, str)
-                    and (tgt == mod or tgt.startswith(mod + "."))
-                    and len(mod) > matched_len
-                ):
+                if not isinstance(mod, str):
+                    continue
+                item_status = item.get("status")
+                item_import_only = (
+                    isinstance(item_status, str) and item_status.strip().upper() == "IMPORT_ONLY"
+                )
+                # An IMPORT_ONLY barrel never covers a child module or declaration by prefix.
+                covers = tgt == mod or (not item_import_only and tgt.startswith(mod + "."))
+                if covers and len(mod) > matched_len:
                     matched_entry = item
                     matched_len = len(mod)
             if matched_entry is None:
@@ -2041,6 +2329,7 @@ def validate_nanoda_v3_receipt(
             return res
 
         validated_modules: list[str] = []
+        import_only_modules: list[str] = []
         observed_axioms: list[str] = []
         first_non_clean: dict[str, Any] | None = None
         for item in modules:
@@ -2059,17 +2348,25 @@ def validate_nanoda_v3_receipt(
                     first_non_clean = res
             else:
                 if isinstance(res.get("module"), str):
-                    validated_modules.append(res["module"])
+                    if res.get("entry_status") == "IMPORT_ONLY":
+                        import_only_modules.append(res["module"])
+                    else:
+                        validated_modules.append(res["module"])
                 observed_axioms.extend(res.get("observed_axioms") or ())
 
         if first_non_clean is not None:
             first_non_clean["bundle_module_count"] = len(modules)
             return first_non_clean
 
+        clean_modules = validated_modules + import_only_modules
+        bundle_reasons = ["CALLER_DECLARED_DIGEST_CONSISTENT", "NOT_LIVE_INDEPENDENTLY_RECHECKED"]
+        if import_only_modules:
+            bundle_reasons.append("IMPORT_ONLY_BARREL")
         return {
             "receipt_schema": NANODA_V3_BUNDLE_SCHEMA,
-            "module": validated_modules[0] if len(validated_modules) == 1 else None,
+            "module": clean_modules[0] if len(clean_modules) == 1 else None,
             "validated_modules": validated_modules,
+            "import_only_modules": import_only_modules,
             "bundle_module_count": len(modules),
             "verdict": "WEI",
             "exit_code": 2,
@@ -2078,13 +2375,14 @@ def validate_nanoda_v3_receipt(
             "proof_standing": "DIGEST_CONSISTENT",
             "evidence": "caller_declared",
             "reason_code": "CALLER_DECLARED_DIGEST_CONSISTENT",
-            "reasons": ["CALLER_DECLARED_DIGEST_CONSISTENT", "NOT_LIVE_INDEPENDENTLY_RECHECKED"],
+            "reasons": bundle_reasons,
             "source_path": None,
             "observed_axioms": sorted(set(observed_axioms)),
             "detail": (
-                f"Unsigned v3 bundle validated {len(validated_modules)}/{len(modules)} module(s) "
-                "against on-disk source_sha256 and axioms; capped at DIGEST_CONSISTENT / "
-                "caller_declared (never LIVE_INDEPENDENTLY_RECHECKED or DING)."
+                f"Unsigned v3 bundle validated {len(validated_modules)} checked and "
+                f"{len(import_only_modules)} IMPORT_ONLY barrel module(s) of {len(modules)} "
+                "against on-disk source_sha256, closure_sha256 and axioms; capped at "
+                "DIGEST_CONSISTENT / caller_declared (never LIVE_INDEPENDENTLY_RECHECKED or DING)."
             ),
             "firewall": "验 ⊭ NEVER_CERTIFIED_BY_FINITE_LOGS",
         }

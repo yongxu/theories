@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import copy
 import hashlib
+import importlib.util
 import json
 from pathlib import Path
 import tempfile
@@ -30,6 +31,12 @@ from mirror.evidence_packet import acquire_empirical_packet
 from mirror.second_checker import SECOND_CHECKER_RECEIPT_SCHEMA, compute_receipt_digest
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
+
+# The receipt generator is the reference for source/closure binding (see _bind_to_current_source).
+_GEN_PATH = REPO_ROOT / "empirical" / "mirror" / "nanoda-receipts-v3" / "generate_receipts.py"
+_GEN_SPEC = importlib.util.spec_from_file_location("nanoda_receipts_v3_fixture", _GEN_PATH)
+_GEN = importlib.util.module_from_spec(_GEN_SPEC)
+_GEN_SPEC.loader.exec_module(_GEN)
 
 
 def _make_receipt(
@@ -121,12 +128,13 @@ def _reasons(res: dict) -> set[str]:
 def _bind_to_current_source(bundle: dict, module: str) -> dict:
     """Test fixture, not a checker run: the bundle as if `module` had just been rechecked.
 
-    The committed receipt lapses whenever that source file is edited, comments included.
+    The committed receipt lapses whenever that source file, any file it imports or the Lean/Lake
+    setup is edited, comments included; `source_sha256`, `closure_modules` and `closure_sha256`
+    are recomputed with the receipt generator's own `Tree.binding`, then the bundle digest.
     """
     out = copy.deepcopy(bundle)
     entry = next(m for m in out["modules"] if m["module"] == module)
-    source = REPO_ROOT / "formal" / (module.replace(".", "/") + ".lean")
-    entry["source_sha256"] = hashlib.sha256(source.read_bytes()).hexdigest()
+    entry.update(_GEN.Tree(REPO_ROOT).binding(module))
     out.pop("digest_sha256", None)
     out["digest_sha256"] = hashlib.sha256(
         json.dumps(out, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")

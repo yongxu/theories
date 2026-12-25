@@ -1130,15 +1130,34 @@ class SecondCheckerTests(unittest.TestCase):
                 self.assertEqual(res["reason_code"], "EMPTY_CHECKED_DECLARATIONS")
                 self.assertTrue(res["blocks_action"])
 
-        # IMPORT_ONLY barrel entry with checked_declarations=0 is still permitted.
+        # IMPORT_ONLY barrel entry: no proof object, so checked_declarations=0 is permitted (and
+        # optional). It is judged on its source, its import closure and being a pure barrel on
+        # disk. Rebind it to the current tree so the committed receipt's age does not decide.
+        closure, closure_sha = receipt_adapters._v3_compute_closure(
+            REPO_ROOT, import_only_entry["module"]
+        )
+        source_path = REPO_ROOT / receipt_adapters._v3_module_to_rel_path(import_only_entry["module"])
         imp_sing = {
             "schema": receipt_adapters.NANODA_V3_MODULE_SCHEMA,
             **import_only_entry,
+            "source_sha256": hashlib.sha256(source_path.read_bytes()).hexdigest(),
+            "closure_sha256": closure_sha,
+            "closure_modules": len(closure),
             "checked_declarations": 0,
             "axioms": [],
         }
         imp_res = receipt_adapters.validate_nanoda_v3_receipt(imp_sing, repo_root=REPO_ROOT)
         self.assertNotEqual(imp_res["reason_code"], "EMPTY_CHECKED_DECLARATIONS")
+        self.assertEqual(imp_res["verdict"], "WEI", imp_res.get("detail"))
+        self.assertEqual(imp_res["reason_code"], "CALLER_DECLARED_DIGEST_CONSISTENT")
+        self.assertEqual(imp_res["entry_status"], "IMPORT_ONLY")
+        self.assertIn("IMPORT_ONLY_BARREL", imp_res["reasons"])
+        self.assertEqual(imp_res["proof_standing"], "DIGEST_CONSISTENT")
+        self.assertNotEqual(imp_res["verdict"], "DING")
+        # The same entry without the proof-only fields is equally valid for a barrel.
+        bare = {k: v for k, v in imp_sing.items() if k not in ("checked_declarations", "axioms")}
+        bare_res = receipt_adapters.validate_nanoda_v3_receipt(bare, repo_root=REPO_ROOT)
+        self.assertEqual(bare_res["reason_code"], "CALLER_DECLARED_DIGEST_CONSISTENT")
 
         # Plural bundle missing digest_sha256 fails closed with MISSING_BUNDLE_DIGEST.
         no_digest = {k: v for k, v in bundle.items() if k != "digest_sha256"}
