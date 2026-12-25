@@ -17,11 +17,11 @@ from mirror.contracts import CheckState, EvidenceStanding, Verdict
 # Real JSON captured verbatim from:
 #   cargo run --quiet --manifest-path wen/Cargo.toml -p daoli-wen-dong
 #     --example wen_dong_shuo -- dong
-#     wen/examples/general/canon_04_alignment_shengsheng.gwen
+#     wen/examples/general/canon/05_alignment_canon.gwen
 #     --law 渔步守账 --drop 3 --readable --json
 LIVE_FISHERY_DONG_JSON = json.loads(
     '{"schema":"wen-dong-shuo/v1","mode":"dong",'
-    '"file":"wen/examples/general/canon_04_alignment_shengsheng.gwen",'
+    '"file":"wen/examples/general/canon/05_alignment_canon.gwen",'
     '"telescope":{"law":"渔步守账|ca_fish_step_ledger","wall":"理","wall_bits":0,'
     '"entries":['
     '{"index":0,"name":"s","kind":"物","ty_readable":"渔态","deps":[],"sites":1,"in_types":[3],"in_conclusion":true,"unused":false},'

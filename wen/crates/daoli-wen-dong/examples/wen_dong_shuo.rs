@@ -820,9 +820,9 @@ fn smt_to_exact(r: &Rat) -> ExactRat {
 
 fn run_fishery_scenario() -> Result<(String, String), String> {
     let mut session = GeneralSession::with_bootstrap().map_err(|e| format!("{e:?}"))?;
-    compile_file(&mut session, &example_path("canon_04_alignment_shengsheng.gwen"))?;
+    compile_file(&mut session, &example_path("canon/05_alignment_canon.gwen"))?;
 
-    // Real fishery two-world observation collision & situation chapter compiled on top of canon_04.
+    // Real fishery two-world observation collision & situation chapter compiled on top of canon/05.
     let fishery_sit = r#"
 篇 FISHERY-SITUATION 「小湖捕鱼处境与两界裂证」 「FisherySituation」。
 
@@ -1094,7 +1094,7 @@ fn run_fishery_scenario() -> Result<(String, String), String> {
     let json = jobj(&[
         ("id", jstr("fishery")),
         ("title", jstr("小湖捕鱼与不可逆期限")),
-        ("corpus", jarr(&[jstr("canon_04_alignment_shengsheng.gwen")])),
+        ("corpus", jarr(&[jstr("canon/05_alignment_canon.gwen")])),
         ("split_verdict", que_json),
         ("shift", shift_json),
         ("speak", speak_json),
@@ -1134,7 +1134,7 @@ fn run_fishery_scenario() -> Result<(String, String), String> {
     let readable = [
         "【场景 1】小湖捕鱼与不可逆期限 (fishery)".to_string(),
         format!(
-            "  分裂裁决: {que_verdict_name} (Verdict::recheck={}, wall_bits={que_wall}, 由 canon_04 小湖晚收败绩 证出)",
+            "  分裂裁决: {que_verdict_name} (Verdict::recheck={}, wall_bits={que_wall}, 由 canon/05 小湖晚收败绩 证出)",
             if que_recheck_ok { "PASS" } else { "NONE" },
         ),
         format!("  说(speak): 识别 {speak_count} 个候选，matched_ledger_ding={matched_ledger}"),
@@ -1177,9 +1177,9 @@ fn run_prefix_probe_scenario() -> Result<(String, String), String> {
         ]))
     })?;
 
-    // 2) `canon_01_kernel_laws.gwen` + 4-state "明示零 / 明示一 → 现在选" scenario (ONE-WEN.zh.md:203)
+    // 2) `canon/01_kernel_canon.gwen` + 4-state "明示零 / 明示一 → 现在选" scenario (ONE-WEN.zh.md:203)
     let mut session = GeneralSession::with_bootstrap().map_err(|e| format!("{e:?}"))?;
-    compile_file(&mut session, &example_path("canon_01_kernel_laws.gwen"))?;
+    compile_file(&mut session, &example_path("canon/01_kernel_canon.gwen"))?;
 
     let split_unit = r#"
 篇 PREFIX-SPLIT-FOUR-STATE 「明示零一与现观碰撞」 「PrefixSplitFourState」。
@@ -1204,7 +1204,7 @@ fn run_prefix_probe_scenario() -> Result<(String, String), String> {
 律曰 零动非皆危|act_zero_not_all_bad (h : ∀ (w : 选界), 零动安 w → 空) : 空
   证 := h 明零 真立。
 
-// 构造性证明 `canon_01_kernel_laws` 中的 `读出判`（纤维分裂推翻现观读出器）
+// 构造性证明 `canon/01_kernel_canon` 中的 `读出判`（纤维分裂推翻现观读出器）
 律曰 现观裂推翻读出|now_obs_refutes_memoryless :
   ¬ (∃ (d : 然否 → 理境), ∀ (w : 选界), 零动安 w ↔ d (现选观 w))
   证 :=
@@ -1381,7 +1381,7 @@ fn run_prefix_probe_scenario() -> Result<(String, String), String> {
     let json = jobj(&[
         ("id", jstr("prefix-probe")),
         ("title", jstr("前缀监控分裂与主动探针")),
-        ("corpus", jarr(&[jstr("canon_01_kernel_laws.gwen"), jstr("finite_log_readable.gwen")])),
+        ("corpus", jarr(&[jstr("canon/01_kernel_canon.gwen"), jstr("finite_log_readable.gwen")])),
         ("laws_in_store", laws_count.to_string()),
         ("split_verdict", que_json),
         ("shift", shift_json),
@@ -1470,16 +1470,16 @@ fn run_brake_drift_scenario() -> Result<(String, String), String> {
         ]))
     })?;
 
-    // 2) `canon_04_alignment_shengsheng.gwen` + brake governance situation
+    // 2) `canon/05_alignment_canon.gwen` + brake governance situation
     let mut session = GeneralSession::with_bootstrap().map_err(|e| format!("{e:?}"))?;
-    compile_file(&mut session, &example_path("canon_04_alignment_shengsheng.gwen"))?;
+    compile_file(&mut session, &example_path("canon/05_alignment_canon.gwen"))?;
 
     let brake_sit = r#"
 篇 BRAKE-GOV-SITUATION 「限期刹与正槛刹治理处境」 「BrakeGovSituation」。
 
 律曰 刹治理处境|brake_gov_situation
-  (s : 刹态) (hSafe : 刹安全 s) (k : 数) (t : 刹态) (hR : (@ 衡步达 0) 刹态 刹任意步 k s t) :
-  刹安全 t ∧ (∃ (n : 数), ∃ (u : 刹态), (@ 衡步达 0) 刹态 刹任意步 n t u ∧ 刹已解 u)
+  (s : 刹态) (hSafe : 刹安 s) (k : 数) (t : 刹态) (hR : 刹步达 k s t) :
+  刹安 t ∧ (∃ (n : 数), ∃ (u : 刹态), 刹步达 n t u ∧ 刹复 u)
   证 := 限期刹可解 s hSafe k t hR。
 "#;
     session
@@ -1612,7 +1612,7 @@ fn run_brake_drift_scenario() -> Result<(String, String), String> {
             ("wall", jstr(&wall_label(sunset_wall))),
             ("wall_bits", sunset_wall.bits().to_string()),
             ("property", jstr("timer_expiry_resolution_exists")),
-            ("note", jstr("from any safe brake state, a finite recovery path to 刹已解 exists via timer expiry")),
+            ("note", jstr("from any safe brake state, a finite recovery path to 刹复 exists via timer expiry")),
         ]),
         jobj(&[
             ("law", jstr("正槛刹不可撤|ca_positive_quorum_irrevocable")),
@@ -1620,7 +1620,7 @@ fn run_brake_drift_scenario() -> Result<(String, String), String> {
             ("wall_bits", irrevocable_wall.bits().to_string()),
             ("property", jstr("positive_quorum_blocks_vote_revocation_while_active")),
             ("blocks_timer_expiry", jbool(false)),
-            ("note", jstr("disables 众撤 (vote-based revocation) after invocation and exhibits an infinite 启刹 self-loop; does not refute timer expiry")),
+            ("note", jstr("disables 表决撤 (vote-based revocation) after invocation and exhibits an infinite 引刹 self-loop; does not refute timer expiry")),
         ]),
     ]);
 
@@ -1631,7 +1631,7 @@ fn run_brake_drift_scenario() -> Result<(String, String), String> {
             "corpus",
             jarr(&[
                 jstr("ideal_wen_scale_drift.gwen"),
-                jstr("canon_04_alignment_shengsheng.gwen"),
+                jstr("canon/05_alignment_canon.gwen"),
             ]),
         ),
         ("shift", shift_json),

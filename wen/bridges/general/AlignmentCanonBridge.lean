@@ -2,10 +2,10 @@ import WenBridges.General.Common
 import Dao.Alignment.Theory.MultiSeasonRegen
 
 /-!
-# General Bridge: `canon_04_alignment_shengsheng.gwen` ↔ `Dao.Alignment.Theory.MultiSeasonRegen`
+# General Bridge: `canon/05_alignment_canon.gwen` ↔ `Dao.Alignment.Theory.MultiSeasonRegen`
 
-Bridges `盲视自损反例|ca_blind_success_consumes_base` (`DAO-CANON-04-ALIGNMENT-SHENGSHENG`,
-`wen/examples/general/canon_04_alignment_shengsheng.gwen`) to
+Bridges `盲视自损反例|ca_blind_success_consumes_base` (`DAO-ALIGNMENT-CANON`,
+`wen/examples/general/canon/05_alignment_canon.gwen`) to
 `Dao.Alignment.Theory.MultiSeasonRegen.singleSeasonLogSplitsMultiSeasonFate`
 (grade `c`, `instance`, direction `wen_from_dao`).
 
@@ -376,8 +376,8 @@ def spec : Guard.Spec where
   id := "ca_blind_success_consumes_base"
   wenZh := "盲视自损反例"
   wenEn := "ca_blind_success_consumes_base"
-  wenUnit := "DAO-CANON-04-ALIGNMENT-SHENGSHENG"
-  wenFile := "wen/examples/general/canon_04_alignment_shengsheng.gwen"
+  wenUnit := "DAO-ALIGNMENT-CANON"
+  wenFile := "wen/examples/general/canon/05_alignment_canon.gwen"
   wenThm := ``DaoliKernelV2Export.ca_blind_success_consumes_base
   daoThm := ``Dao.Alignment.Theory.MultiSeasonRegen.singleSeasonLogSplitsMultiSeasonFate
   daoFile := "formal/Dao/Alignment/Theory/MultiSeasonRegen.lean"
